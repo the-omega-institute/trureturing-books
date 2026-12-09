@@ -278,3 +278,51 @@ $$
 $$
 
 The minimum over widths has order $\theta^{-4/3}[1+\log(1/\theta)]^{2/3}$, attained up to constants at $h=\theta^{2/3}[1+\log(1/\theta)]^{-1/3}$. At that width the two terms match up to constants. For smaller widths the inverse-square term is larger within the wide regime, and for larger widths $h[1+\log(1/h)]$ is increasing. Thus the isotropic power and logarithmic sample-cost separation persist for this class of anisotropic detectors.
+
+## Uniform ellipticity alone can suppress the added-pair pulse {#ou-clock-frame-ellipticity-counterexample}
+
+Keep the same conditional retained-zero preparation and either calibrated cutoff. There is a family of smooth, symmetric, uniformly elliptic common post-return detectors with fixed ellipticity constants and no common Lipschitz bound for which the added-pair squared contrast is only of order $\beta^2[1+\log(1/h)]$ at $h=\alpha^{4/5}$. At this width the isotropic squared contrast has order $\beta^2\alpha^2/h^3$. The construction uses a measure-preserving deformation of the round detector confined to the equatorial strip. It commutes with the antipodal map.
+
+Use height $u$ measured along the first output line of the added-pair comparison and longitude $\varphi$ around that line. Write the input as $g=B_a+e$ in these coordinates, with regular part $B_a$ and thin pulse $e$ from the horizontal-axis estimate. The pulse is even in $u$, supported on $|u|\le\alpha$, with $\|e\|_{L^1(du)}\le C\alpha$ and $|\int e\,du|\ge c\alpha$. These bounds are uniform by the calibrated signed mass. The second input is its rotation through angle $\beta=O(\alpha^2)$ about an equatorial axis. A shortest rotation taking the first output line to the second has this form. Denote the induced rotations on densities by $U_b$ and their generator by $X$. With an appropriate longitude origin, the height component of $X$ is $\pm\sqrt{1-u^2}\cos\varphi$ and the longitude component is $O(|u|)$ in the equatorial strip.
+
+Choose $N\equiv2\pmod4$ and $R=\pi/N$ with $R\asymp L\alpha$ for a large fixed $L$. Split the longitude circle into $N$ intervals of length $2R$. In the disk of radius $R$ centered at the equator of each interval, use the polar twist
+$$
+ (r,\vartheta)\longmapsto
+       (r,\vartheta+(-1)^j \pi t\,\chi(r/R)),\qquad 0\le t\le1 ,
+$$
+where $j$ labels the interval and $\chi$ is smooth, equals one up to $1-\kappa$, and vanishes near one, for small fixed $\kappa>0$. Use identity outside the disks, including the remainder of each strip interval. This defines $\Phi_t$. The cylindrical area form is proportional to $du\,d\varphi$, each polar twist preserves it, and the sphere metric is uniformly equivalent to the flat chart metric in the strip. Both $\Phi_t$ and its inverse have uniformly bounded first derivatives and second derivatives bounded by $C/R$ in these charts. Antipodal reflection maps interval $j$ to $j+N/2$, reverses $u$, and reverses the sign of the local twist. Thus $\Phi_t$ commutes with the antipodal map. Conjugating round heat by the unitary pushforward of $\Phi_t$ yields a detector of the stated class with ellipticity controlled by the first derivative bounds.
+
+Write $(\Phi_t)_u$ and $(\Phi_t)_\varphi$ for the two coordinates. The integral of $e(u)\partial_u(\Phi_t)_\varphi$ over any two adjacent intervals is zero. Upon translating one interval onto the other, its twist is conjugated by $u\mapsto-u$, and $e$ is even. For the normal coordinate, the integral of $e(u)\partial_u(\Phi_t)_u$ in a single interval is the same for either sign. Dividing the longitude integral by $2R$, at $t=0$ it equals $\int e\,du$. At $t=1$, the averaged factor $\partial_u(\Phi_t)_u$ on any $|u|\le\alpha$ is $-1+O(\kappa+\alpha/(\kappa R))$. In fact it is $-1$ in the half-turn region, of longitude proportion $1-O(\kappa+\alpha/R)$. In the transition, the formula is
+$$
+ \cos\zeta+\frac{u}{r}\zeta'(r)(s\cos\zeta-u\sin\zeta),
+$$
+where $s$ is longitude from the disk center and $\zeta(r)=\pm\pi\chi(r/R)$. Since $|\zeta'|\le C/(\kappa R)$, the second term is $O(\alpha/(\kappa R))$. In the region outside the disk the factor is one. Take $\kappa$ small and then $L$ large in terms of $c,C$ in the mass bounds. This changes the sign of the integral at $t=1$ relative to $t=0$. Continuity gives one common value of $t$ at which the normal integrals also vanish. Denote the resulting map by $\Phi$.
+
+Let $P_{h^2}$ be round heat and $v=P_{h^2}\psi$ with $\|\psi\|_2=1$. For $R\le h$ the local derivatives obey
+$$
+ \int_0^{2\pi}\sup_{\substack{|u|\le C_0R\\
+          d(\varphi',\varphi)\le C_0R}}
+       |\partial^k v(\varphi',u)|\,d\varphi
+     \le C_k h^{-k-1/2},\qquad k=1,2 .
+$$
+Here $C_0$ is any fixed constant. The derivative Gaussian kernel has bound $C h^{-k-2}\exp(-c d_{S^2}^2/h^2)$. Shifting the output in the specified neighborhood only changes Gaussian constants. Integrating in longitude gains a factor of $h$. Cauchy–Schwarz against the remaining Gaussian in height gains $h^{1/2}$. Points outside a fixed equatorial strip contribute an exponentially small term.
+
+Integration by parts against $v\circ\Phi$ pairs $X e$ with $-eX(v\circ\Phi)$. In each adjacent pair of intervals, replace the height component of $X$ and the two derivatives of $v$ evaluated at $\Phi(\varphi,u)$ by their values at the center longitude of the pair on the equator. Both constant-gradient terms vanish by the two exact integral cancellations. The error for the height component is $O(R)$ and for the derivatives is bounded by $CR$ times the local supremum of second derivatives. The longitude component is $O(\alpha)$ and multiplies bounded coordinate derivatives of $\Phi$. Integrating $|e|$ in height and applying the derivative estimates in longitude gives
+$$
+ \left|\left\langle X e,v\circ\Phi\right\rangle\right|
+     \le C\alpha R h^{-5/2}.
+$$
+To apply the cancellations, take the supremum over a longitude window containing a whole interval pair for every longitude in that pair. Each window has the stated size $O(R)$, so its bound integrates over the pair with no additional counting factor.
+
+Taylor expansion in the rotation angle in the dual pairing gives the remaining bound
+$$
+ \left|\left\langle (U_\beta-I)e-\beta Xe,v\circ\Phi\right\rangle\right|
+   \le C\beta^2\alpha\left(h^{-5/2}+R^{-1}h^{-3/2}\right).
+$$
+This follows by applying the second rotation derivative to the test function along the segment of angles up to $\beta$. The pulse support then stays in the stated chart neighborhoods since $\beta=O(\alpha^2)$. Two derivatives of $v\circ\Phi$ are bounded there by a constant times $|\partial^2v|+R^{-1}|\partial v|$. Thus the conjugated detector applied to the thin-pulse contrast has $L^2$ norm $O(\beta)$ at $h=\alpha^{4/5}$.
+
+For the regular part, the isotropic bound is $C\beta^2[1+\log(1/h)]$ in squared norm, from the bounded equatorial slope and the noncollapsing cusp estimates. Its positive-width majorant obeys the small-width growth needed for the Gamma formula at $s=1/2$. Form comparison at that exponent and the heat upper multiplier bound transfer this upper estimate to any self-adjoint uniformly elliptic detector with these ellipticity constants. Adding the thin-pulse estimate proves an upper bound of order $\beta^2[1+\log(1/h)]$ for the full anisotropic squared contrast.
+
+The lower bound uses the isolated noncollapsed latitude cusp at height near $\sqrt7/4$, a fixed distance from the twist strip. If $w=(U_\beta-I)g$, then the difference between its pushforward by $\Phi$ and $w$ is supported in $|u|\le R$. Its $L^1$ norm is $O(\beta)$ because the rotation modulus of the grid density in $L^1$ is $O(\beta)$ by bounded variation, and axial averaging preserves the corresponding uniform variation bound. Round heat makes this difference $O(\beta h^{-2}e^{-c/h^2})$ on the fixed cusp neighborhood. The known isotropic lower bound on the cusp sector therefore survives. This bounds the squared contrast below by $c\beta^2[1+\log(1/h)]$. Uniform positive density bounds transfer both estimates to squared Hellinger distance.
+
+At the same physical tilt and width, the order-reversal squared contrast still has order $\beta_{\rm ord}^2/h$ by the form argument for the surviving latitude jump. With the same prescribed error probability, the sample ratio for this family is of order $\theta^{-2}h[1+\log(1/h)]$, hence $\theta^{-6/5}[1+\log(1/\theta)]$. This is smaller than the minimum over the isotropic widths by a factor tending to zero. The detector tensor in the construction is selected for the given comparison and held common to its two candidate laws.
