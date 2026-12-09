@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "3097d2a7c2222f95ba2f7c1dc87ecb5cae4c8cd4",
-  "pinned_at": "2026-12-09T15:45:38Z",
+  "pinned_at": "2026-12-09T16:32:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2218,6 +2218,32 @@
       "statement_id": "sha256:826a0cac699d461661ae7f409cc99e8fa47b1d4d57f9541ae2a9bbdfd7927089",
       "line": 295,
       "signature": "theorem weighted_outer_quadratic_gap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x₀",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:9df24ca4a150199c393ea94bfe1b81b1b8f384ecda05490c908119b6ade54a43",
+      "line": 83,
+      "signature": "theorem weighted_anchor_only_no_minimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedZeroInnerTolerance.weighted_zero_inner_transition",
+      "kind": "theorem",
+      "statement_id": "sha256:9df24ca4a150199c393ea94bfe1b81b1b8f384ecda05490c908119b6ade54a43",
+      "line": 250,
+      "signature": "theorem weighted_zero_inner_transition {α γ : ℝ} (hα : 0 < α) (hγ : 0 < γ) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
