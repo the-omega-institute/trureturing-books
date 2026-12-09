@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ff44b5f78aeb9f6a598b2f3e4890ce6c7c66fdd4",
-  "pinned_at": "2026-12-09T23:03:49Z",
+  "commit": "939db89bc297deed5a17c2063e606b5cfcdf7c77",
+  "pinned_at": "2026-12-09T23:47:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2241,7 +2241,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceCrossover.weighted_anchor_share_crossover",
       "kind": "theorem",
-      "statement_id": "sha256:efb69a922a7f89f2b8fa93a9949af95dd1c204606bc8f6619695fd4e56798a99",
+      "statement_id": "sha256:cf866966e95dba26a2c19887629a0517e18f74ff88b3dbe19c46152c60d634ba",
       "line": 974,
       "signature": "theorem weighted_anchor_share_crossover : ∃ scale : ℝ → ℝ, Tendsto (fun η => scale η / η ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (4 * (2 : ℝ) ^ ((2 : ℝ) / 3))) ∧ ∀ η ∈ Ioc (0 : ℝ) (1 / 32), scale η ∈ Ioc (0 : ℝ) 1 ∧ ∀ {γ t p₁ p₂ : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → let cost",
       "axioms": [
@@ -20082,6 +20082,19 @@
         "propext"
       ]
     },
+    "D5/S3/HilbertOperators/DenseMovingInputConvergence.tendsto_of_dense_moving_inputs": {
+      "module": "D5/S3/HilbertOperators/DenseMovingInputConvergence",
+      "name": "D5.S3.HilbertOperators.DenseMovingInputConvergence.tendsto_of_dense_moving_inputs",
+      "kind": "theorem",
+      "statement_id": "sha256:6623219c8221cd44cc059a9a5a28f939ab4ebb87cb43edf459a50c1b00885795",
+      "line": 50,
+      "signature": "public theorem tendsto_of_dense_moving_inputs : let observe : (p : Problem.{u}) → p.E → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/GammaDirectionalSchur.nonnegative_of_directional_schur_bound": {
       "module": "D5/S3/HilbertOperators/GammaDirectionalSchur",
       "name": "D5.S3.HilbertOperators.GammaDirectionalSchur.nonnegative_of_directional_schur_bound",
@@ -20279,6 +20292,19 @@
       "statement_id": "sha256:b2965c0da914c374178f5c1da27353be6230e918f8750aec10ad6490bfe17f55",
       "line": 80,
       "signature": "theorem phase_duality {n : ℕ} [NeZero n] (B : Mat n) (hB : B.PosDef) : ∃ z : Vec n, phase z ∧ (B⁻¹ *ᵥ z) ≠ 0 ∧ (∀ u, phase u → energy B⁻¹ u ≤ energy B⁻¹ z) ∧ (∀ y : Vec n, mass y ^ 2 ≤ energy B⁻¹ z * energy B y) ∧ mass (B⁻¹ *ᵥ z) ^ 2 = energy B⁻¹ z * energy B (B⁻¹ *ᵥ z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/SharpSkewGramPlane.feasible_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/SharpSkewGramPlane",
+      "name": "D5.S3.LinearAlgebra.Matrix.SharpSkewGramPlane.feasible_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2f619f3f563b882d9c95c4eae72f1be17fd051f176458d95d9c7c1abe1e0ae7a",
+      "line": 24,
+      "signature": "public theorem feasible_iff : let feasible : ℝ × ℝ × ℝ → Prop",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
