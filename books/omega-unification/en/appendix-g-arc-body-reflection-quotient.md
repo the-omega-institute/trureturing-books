@@ -522,6 +522,72 @@ Along a sequence with $|\tau|>\tau_q$ the one-block experiment eventually meets 
 
 **Band endpoints.** For a positive-length band $J=[v_-,v_+]$, the same argument gives one-sided limits when ordinates land on the band endpoints at $X_0$. In the one-sided limit with $\operatorname{sgn}(\varepsilon_B)=s$ eventually, retain the interior labels and retain a lower-endpoint ordinate iff $s m_\gamma(X_0)>0$. At the upper endpoint retain it iff $s m_\gamma(X_0)<0$. Indeed, the derivative of $m_\gamma(X)^2$ with respect to $\log X$ is $m_\gamma(X)(1-m_\gamma(X)^2)$, which is nonzero at either endpoint. If the selected one-sided set has positive mass, normalize on that set and repeat the Gram proof. Exact visits to $X_0$ use the full closed band and the $\tau=0$ construction. Thus at $\tau=0$ sequences with different membership behavior can have different subsequential limits. For example, place an isolated reciprocal pair of equal multiplicity at the lower endpoint of a narrow band that contains no other ordinate. At $X_0$ both are included and the limiting one-block power at size $1/2$ is $p<1$. On either side only one is included. Its actual and reflected means stay separated, so the limiting one-block power is one.
 
+### A fixed two-rule program for reciprocal collisions {#ou-hopf-zeta-fixed-program}
+
+`MODEL / ARGUED` A fixed ordered Ω-FRACTRAN program with two bilateral rules suffices to prepare the local reciprocal collision experiment. For a block of $B$ identical pure preparations, each label requires an encoded input of $O(\log B)$ bits and $O(\log B)$ firings to specify its direction. The normalized products use gates from the extension of the 64 Hurwitz letters by one rational bilateral connector. Use the preceding local experiment at $X_B=X_0e^{\tau/\sqrt B}$, with a fixed band away from membership boundaries, a fixed number of independent blocks and the prescribed spectral label law. The two rules execute an already selected preparation word. We obtain that word-length bound from the algebraic spectral gap.
+
+#### Two generators that can be used in either direction
+
+Set $g_j=(3+4j)/5$, $s=(1+i+j+k)/2$, and
+
+$$
+a=i,\qquad b=g_j s\bar g_j=\frac{25+17i+25j-31k}{50}.
+$$
+
+The extended alphabet realizes the pure left factor $i$, the pure left factor $s$, and the bilateral pair $(g_j,g_j)$. Conjugating $(s,1)$ by this pair realizes $(b,1)$. These are fixed words in the extended alphabet. Directly $a^4=b^6=1$. Thus every inverse letter has a positive-word replacement, $a^{-1}=a^3$ or $b^{-1}=b^5$. [Pure factors of the extended alphabet](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+The scalar part of $ab$ is $-17/50$. If $ab$ had finite order, $2\operatorname{Re}(ab)=-17/25$ would be a rational algebraic integer, since it would be the sum of a root of unity and its inverse. Hence the powers of $ab$ are dense on the circle of rotations about its imaginary axis. The closure also contains the circle obtained by conjugating this one by $b$. Conjugation by $b$ has order three on the imaginary quaternions. If it preserved the first axis as an unoriented line, it would fix its oriented unit vector, so $b$ would commute with $ab$ and therefore with $a$. The imaginary part of $b$ has nonzero $j$-coordinate, which excludes commutation with $i$. The two circles have distinct axes. Their Lie algebra generators and their bracket span the imaginary quaternions, so the closure is all of $\mathrm{SU}(2)$.
+
+The symmetric set $a^{\pm1},b^{\pm1}$ is algebraic and generates a dense subgroup of $\mathrm{SU}(2)$. Its complex Zariski closure is $\mathrm{SL}_2(\mathbb C)$ because it contains $\mathrm{SU}(2)$, whose Lie algebra spans $\mathfrak{sl}_2(\mathbb C)$ over $\mathbb C$. For the lazy symmetric walk, the Bourgain–Gamburd gap bounds the absolute deviation from one in the correlation of the normalized indicators of two radius-$r$ balls by $(1-\kappa)^L O(r^{-3})$. Each indicator has integral one and $L^2$ norm $O(r^{-3/2})$. Take the first ball at the identity and the second at a target. A positive correlation then gives a walk word within $2r$ of that target by bi-invariance. Consequently every spinor target has approximants of length $O(\log(1/r))$, also in positive letters after the inverse replacements. For the Hopf map $q\mapsto qi\bar q$, the chordal displacement is at most twice the Euclidean spinor displacement, by adding and subtracting $qi\bar q'$. Round angle is at most $\pi/2$ times chordal distance on the unit sphere. Applying the covering bound to a preimage at a constant multiple of the desired tolerance gives the same word-length order for each Bloch direction. [Bourgain–Gamburd, Theorem 1](https://arxiv.org/pdf/1108.6264v1)
+
+#### One exact program for all selected words
+
+Use $M=50$, $C_A=Ma$, $C_B=Mb$, $X_A=3+2i$, and $X_B=3+2j$. All four quaternions have integer coordinates. With $N(q)=q\bar q$, we have $N(C_A)=N(C_B)=M^2$ and $N(X_A)=N(X_B)=13$. The fixed list is $R_A,R_B$, with
+
+$$
+R_e(Q)=\frac{C_eQ\bar X_e}{13M}\qquad(e=A,B),
+$$
+
+enabled when the full numerator is coordinatewise divisible by $13M$. For a word $w_1\cdots w_L$ in time order define the states
+
+$$
+P_k=C_{w_k}\cdots C_{w_1},\qquad S_k=X_{w_L}\cdots X_{w_{k+1}},\qquad Q_k=M^{L-k}P_kS_k\quad(0\le k\le L),
+$$
+
+with empty products equal to one. At $k<L$, the matching numerator equals $13M^{L-k}P_{k+1}S_{k+1}$. It is divisible by $13M$ and gives precisely $Q_{k+1}$.
+
+For the other rule, use the quaternion representation modulo 13 given by
+
+$$
+\rho(w+xi+yj+zk)=\begin{pmatrix} w+5x&y+5z\\-y+5z&w-5x\end{pmatrix}.
+$$
+
+The images of $i,j$ square to $-I$ and anticommute, their four basis images are independent, and $\det\rho(q)=N(q)$. The rank-one matrices of $X_A,X_B$ are $u_Av_A^{\mathsf T},u_Bv_B^{\mathsf T}$, where $u_A=(0,1)^{\mathsf T}$, $v_A=(0,6)^{\mathsf T}$, $u_B=(3,11)^{\mathsf T}$, and $v_B=(1,5)^{\mathsf T}$. All four contractions $v_e^{\mathsf T}u_f$ are nonzero, with values $6,1,5,6$ in order $AA,AB,BA,BB$. Thus for $k<L$, $\rho(S_k)$ is nonzero and has the right kernel of its rightmost letter $X_{w_{k+1}}$. The image of $\rho(\bar X_e)=\operatorname{adj}(\rho(X_e))$ is the right kernel of $\rho(X_e)$. Since $v_A,v_B$ are nonproportional, only the matching letter makes the product zero modulo 13. The matrices $\rho(C_eP_k)$ are invertible and the scalars $M^{L-k}$ are units because $13\nmid M$, so these factors preserve the zero test. At $k=L$, $S_L=1$ and both numerators are nonzero modulo 13. The empty word therefore halts immediately as well. [Ordered divisibility and the original two-letter suffix construction](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran)
+
+It follows that the program fires exactly $L$ times and halts at $Q_L=P_L$. The normalized output is $Q_L/M^L$, the pure spinor product acting on the fixed preparation seed $1$. From $N(Q_k)=M^{2L}13^{L-k}$, the four integer coordinates throughout the run have $O(L+1)$ bits. The encoded input carries the word through a right suffix, so the intermediate normalized integer states include that suffix. The experiment reads the normalized output at halt.
+
+#### Collision limit
+
+For each direction in the experiment take angular accuracy $\epsilon_B=B^{-1/2-\sigma}$ with fixed $\sigma>0$. For a common tuple of labels from $N_0$ independent blocks, the squared overlap of the ideal and compiled product states is at least $\cos^{2N_0B}(\epsilon_B/2)$. Their half trace distance is bounded by $d=\sqrt{N_0B}\epsilon_B/2$, using $1-(1-u)^m\le mu$ and $\sin(\epsilon_B/2)\le\epsilon_B/2$. Convexity gives the same bound for the two mixtures under each hypothesis. Within either experiment pair the alternative density operator is bounded by $2^{N_0}$ times the null density operator, since the fair reflection coins keep all original preparations with probability $2^{-N_0}$. In the destination experiment, if a transferred effect has size $s>\alpha$, scale it by $\alpha/s$. Its power $p$ drops by $p(s-\alpha)/s\le 2^{N_0}d$, since $p\le 2^{N_0}s$ and $s-\alpha\le d$. Transfer itself changes power by at most $d$, so applying both directions gives uniform convergence of the power curves at rate $O(B^{-\sigma})$ for fixed $N_0$. The angle between the two compiled directions of a reciprocal pair differs from the ideal angle by at most $2\epsilon_B=o(B^{-1/2})$, which preserves its intermediate tensor-overlap limit. [Local reciprocal collision limit](#ou-hopf-zeta-local-collision)
+
+The logarithmic bound here counts firings for a supplied word. For a pair with limiting overlap amplitude $c\in(0,1)$, the relation $\cos^B(d_B/2)\to c$ forces its one-copy angular separation $d_B$ to tend to zero, and the quadratic expansion of $\log\cos(d_B/2)$ gives $Bd_B^2\to-8\log c$. For positive words of length at most $L$ from this alphabet, the two directions have coordinates in $M^{-2L}\mathbb Z$ since the Hopf formula is quadratic. Distinct directions are therefore separated by at least $M^{-2L}$ in chord distance. This gives $L\ge(\log B)/(4\log M)-O(1)$ for the maximum of the two word lengths. Thus the order of the firing bound is sharp for this preparation interface at a nontrivial collision.
+
+#### The cost of requiring the exact Bloch meridian
+
+Place the collision directions in the $i,k$ meridian of the Bloch sphere and start at spinor $1$. If both prepared outputs of a reciprocal pair must lie exactly on that meridian, a nontrivial limiting $B$-copy overlap requires word length at least $c_0 B^{\eta}$ for some $\eta>0$, even in the full extended alphabet. Here length counts normalized gate letters and each preparation uses one repeated pure direction.
+
+Indeed, every length-$L$ normalized word in the extended alphabet has coordinates in $\mathbb Z[1/2,1/5]$ with five-exponents $O(L)$. The quadratic Hopf map preserves this ring and multiplies the denominator exponent bound by at most two. On the meridian a unit output is represented by the complex number $z=x+\mathrm i y$, where $x,y$ are the $i,k$ coordinates. Its primitive common denominator is odd. Otherwise reducing the equation $u^2+v^2=d^2$ modulo four would make both numerator coordinates even, contradicting primitivity. Thus $d=5^e$ with $e=O(L)$. Unique factorization in the Gaussian integers and $5=(2+\mathrm i)(2-\mathrm i)$ give
+$$
+  z=\xi\gamma^n,\qquad
+  \gamma=\frac{2+\mathrm i}{2-\mathrm i}=\frac{3+4\mathrm i}{5},\qquad
+  \xi\in\{1,-1,\mathrm i,-\mathrm i\},\qquad |n|\le e.
+$$
+In detail, a numerator of norm $5^{2e}$ has prime exponents $r,2e-r$ above five. Dividing by $5^e$ gives $n=r-e$. This argument uses the output coordinates, so it also covers words whose intermediate Hopf directions leave the meridian.
+
+For the ratio of two such outputs of depth at most $L$, the corresponding exponent satisfies $|n|=O(L)$. If $n=0$, distinct outputs have chordal distance at least $\sqrt2$. Otherwise $\gamma^{4n}\ne1$ since $\gamma$ has nonintegral rational trace. Write $\gamma=e^{\mathrm i\theta}$, take $m$ to be a nearest integer to $4n\theta/(2\pi)$, and apply the Baker–Wüstholz lower bound to the nonzero form $4n\log\gamma-2m\log(-1)$ with these imaginary logarithms. Since $|m|=O(|n|)$, its absolute value is at least $c_1(1+|n|)^{-A}$ for constants $c_1>0$ and $A\ge1$. This imaginary form lies between $-\mathrm i\pi$ and $\mathrm i\pi$, and its exponential is $\gamma^{4n}$. Consequently $|\gamma^{4n}-1|\ge c_2(1+|n|)^{-A}$. The unit circle inequality $|z^4-1|\le4|z-1|$ removes the fourth-root factor. Distinct exact-meridian directions therefore have chordal separation at least $c_3(1+L)^{-A}$. Combining this with $d_B=\Theta(B^{-1/2})$ gives the stated lower bound with $\eta=1/(2A)$. [Baker and Wüstholz, *Logarithmic forms and group varieties*](https://doi.org/10.1515/crll.1993.442.19)
+
+Exact-meridian approximation is possible with a polynomial length bound. The pure left factor $g_j^2$ belongs to the extended alphabet at bounded cost. Its powers from seed $1$ produce meridian phases $\gamma^{-4n}$, because conjugation doubles the angle of the spinor. Let $q_\ell$ be the continued-fraction denominators of $\alpha=4\theta/(2\pi)$. The same separation inequality gives $q_{\ell+1}\le C q_\ell^A$, using $\|q_\ell\alpha\|<1/q_{\ell+1}$. The first $q_\ell$ multiples of $\alpha$ pass within $1/q_{\ell+1}$ of the corresponding evenly spaced grid for its convergent, so they have covering radius $O(1/q_\ell)$. Take the first denominator exceeding a sufficiently large constant times $1/\epsilon$. Its predecessor is below that threshold, so $q_\ell=O(\epsilon^{-A})$. Thus all directions on the meridian admit exact-meridian approximants at angular error $\epsilon$ with word length $O(\epsilon^{-A})$. Applying the same trace-distance transfer with $\epsilon=\epsilon_B$ gives exact-meridian realization of the collision limit at polynomial depth. [Continued-fraction covering on a fixed axial circle](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-fixed-axis-minimal-depth)
+
 ### Reciprocal overlaps and consecutive zero gaps {#ou-hopf-zeta-reciprocal-spacings}
 
 Keep the fixed band $J=[v_-,v_+]$ with $0<v_-<v_+<1$. Write $Y=T^2$ and $x=X/Y$. Put
