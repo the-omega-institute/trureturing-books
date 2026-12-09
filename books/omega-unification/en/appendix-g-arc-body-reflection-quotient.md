@@ -374,17 +374,93 @@ The sum is bounded for $B\ge C_Jm$ and tends to zero for $B/m\to\infty$. The roo
 
 ### Resolving the discrete sign support with many copies {#ou-hopf-discrete-zeta-support}
 
-Keep the fixed band, preparation and error caps above. At a scale $X$ with positive band mass, let $\mathcal M_X$ be the finite set of actual Pauli $Z$ means $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$ on the band. The reflected law has support $-\mathcal M_X$, and the radially matched null is the equal mixture of the actual law and its reflection. Put
+Keep the fixed band $J\subset(0,1)$, exact meridian preparation and error caps above. Fix $X>0$ with positive band mass. Let $\mathcal M_X$ be the actual means $m_\gamma=(X-\gamma^2)/(X+\gamma^2)$ with $m_\gamma^2\in J$, and merge coincident labels in $\mathcal A_X=\mathcal M_X\cup(-\mathcal M_X)$. On this alphabet define
+$$
+ P(m_\gamma)=\frac{n(\gamma)}{Z_X(X+\gamma^2)},\qquad
+ Z_X=\sum_{\gamma:m_\gamma^2\in J}\frac{n(\gamma)}{X+\gamma^2},\qquad
+ Q(m)=\frac{P(m)+P(-m)}2,
+$$
+where the sum is over distinct positive ordinates, $n(\gamma)$ is their multiplicity, and $P=0$ off the actual support. Thus $Q(m)>0$ on $\mathcal A_X$. For fixed integers $N,B\ge1$, index the tuples in $\mathcal A_X^N$ by $i$, and put
+$$
+ p_i=P^{\otimes N}(i),\quad q_i=Q^{\otimes N}(i),\quad \ell_i=p_i/q_i,\qquad
+ u_m=\begin{pmatrix}\sqrt{(1+m)/2}\\\sqrt{(1-m)/2}\end{pmatrix},\quad
+ U_i(B)=\bigotimes_{b=1}^N u_{m_{i_b}}^{\otimes B}.
+$$
+The null and alternative states are $\sigma_{0,N,B}=\sum_iq_iU_i(B)U_i(B)^*$ and $\sigma_{1,N,B}=\sum_ip_iU_i(B)U_i(B)^*$. Let $R_{N,B}(\alpha)$ be the maximum alternative rejection probability over all joint effects $0\le E\le\mathrm{Id}$ with null rejection probability at most $\alpha$, where $0<\alpha<1$ is fixed. Let $R_N(\alpha)$ be the analogous classical maximum when the tuple itself is observed. Write $q(D)=\sum_{i\in D}q_i$.
+
+**Fixed-scale theorem (written proof).** The symmetry $P=Q$ holds if and only if each included ordinate $\gamma$ has the included partner $\gamma'=X/\gamma$ and
+$$
+ \frac{n(\gamma')}{n(\gamma)}
+ =\frac{X+\gamma'^2}{X+\gamma^2}=\frac{\gamma'}\gamma.
+$$
+In this case the two states agree for every $N,B$, so no block budget meets $\alpha+\beta<1$. Otherwise put $H=\{i:\ell_i=\max\ell\}$ and $K=\{i:\ell_i=\min\ell\}$. With $X,N$ fixed, $R_{N,B}(\alpha)\uparrow R_N(\alpha)$ as $B\to\infty$. Equality holds for all sufficiently large $B$ exactly in the open extreme intervals
+$$
+ 0<\alpha<q(H)\quad\text{or}\quad 1-q(K)<\alpha<1.
+$$
+Throughout the closed middle $q(H)\le\alpha\le1-q(K)$ it is strict at every finite $B$, including both endpoints.
+
+There is an exact finite-copy criterion. In the tuple span let $\Pi_D(B)$ project onto the orthogonal complement of all $U_i(B)$ with $i\notin D$, and set $a_D(B)=\operatorname{tr}(\sigma_{0,N,B}\Pi_D(B))$. Then
+$$
+ R_{N,B}(\alpha)=R_N(\alpha)
+ \quad\Longleftrightarrow\quad
+ \alpha\le a_H(B)\ \text{or}\ 1-\alpha\le a_K(B),
+ \qquad a_D(B)<q(D),\quad a_D(B)\longrightarrow q(D)\quad(D=H,K).
+$$
+For the convergence rate, fix a likelihood multiplier $\lambda\ge0$ and put $C_i=p_i-\lambda q_i$. Define
+$$
+ S(\lambda)=\sum_{C_i>0}C_i,\qquad
+ S_B(\lambda)=\operatorname{tr}\!\left[\left(\sum_i C_iU_i(B)U_i(B)^*\right)_+\right],\qquad
+ a_{ij}=\prod_{b=1}^N\cos\!\left(\frac{\arcsin m_{i_b}-\arcsin m_{j_b}}2\right).
+$$
+Here $A_+$ denotes the positive part of a self-adjoint matrix. If both strict signs occur, let $r_\lambda=\max_{C_i>0>C_j}a_{ij}\in(0,1)$. Then
+$$
+ S(\lambda)-S_B(\lambda)=\Theta_{X,N,\lambda}(r_\lambda^{2B}).
+$$
+If one strict sign is absent, $S_B(\lambda)=S(\lambda)$ for every $B$. At any fixed $\alpha$ in the closed middle, choose a supporting multiplier strictly between adjacent likelihood levels at a vertex of the classical power curve, or equal to the ratio of the partially selected non-extreme tie layer. For this choice,
+$$
+ R_N(\alpha)-R_{N,B}(\alpha)=\Theta_{X,N,\alpha}(r_\lambda^{2B}).
+$$
+The constants in these rates may depend on the fixed $X,N$.
+
+**Proof.** The map $\gamma\mapsto m_\gamma$ is injective, and $m_\gamma=-m_{\gamma'}$ is equivalent to $X=\gamma\gamma'$. Equal masses at these two labels give exactly the multiplicity ratio above. The band excludes $m=0$, so there are no self-pairs. This proves the symmetry criterion.
+
+For distinct tuples, $0<a_{ij}<1$ and $\langle U_i(B),U_j(B)\rangle=a_{ij}^B$. For any subfamily of $d$ tuples its Gram matrix $G_B$ satisfies $\|G_B-I\|\le(d-1)r^B\to0$, where $r<1$ bounds its distinct overlaps (the one-vector case is immediate). Hence its inverse has bounded norm for large $B$. If a unit vector outside that subfamily has overlap column $g$ with it, its squared projection onto the subfamily span is $g^*G_B^{-1}g$. We use this same estimate for every projection below.
+
+The optima exist by compactness of effects on the finite-dimensional tuple span and of classical decisions. Every joint effect induces a classical randomized decision $e_i=\langle U_i(B),EU_i(B)\rangle$ at the same size and power. Thus $R_{N,B}\le R_N$. Discarding an extra copy per block proves monotonicity. Spectral decomposition shows that the maximum of $\operatorname{tr}(E A)$ over effects is $\operatorname{tr}(A_+)$. The maximizing effect takes value one on positive eigenvectors and zero on negative ones. See the spectral testing rule in the review by Barnett and Croke. [Quantum state discrimination](https://arxiv.org/abs/0810.1970)
+
+The loss from any effect at multiplier $\lambda$ is
+$$
+ L_\lambda(E)=\sum_{C_i>0}C_i(1-e_i)+\sum_{C_j<0}|C_j|e_j.
+$$
+For an opposite pair, split its overlap through $E$ and $\mathrm{Id}-E$. Cauchy–Schwarz gives
+$$
+ a_{ij}^B\le\sqrt{e_i e_j}+\sqrt{(1-e_i)(1-e_j)}
+ \le\sqrt{e_j}+\sqrt{1-e_i},\qquad
+ L_\lambda(E)\ge\tfrac12\min(C_i,|C_j|)a_{ij}^{2B}.
+$$
+Choose a pair attaining $r_\lambda$ for the lower bound, valid at every finite $B$. For the upper bound take $E_+$ to project onto the positive-vector span. Positive loss is zero, and for every negative vector the Gram estimate bounds $e_j$ by $O_{X,N}(r_\lambda^{2B})$. Summing proves the multiplier rate. Use the identity when there are no negative coefficients and use zero when there are no positive coefficients.
+
+The classical likelihood test has $R_N(\alpha)=S(\lambda)+\lambda\alpha$ for the stated supporting multiplier. In the closed middle both strict signs occur, including at its endpoints. For a quantum test of size at most $\alpha$, the power gap is $L_\lambda(E)+\lambda(\alpha-\operatorname{tr}(\sigma_{0,N,B}E))$, so the lower bound proves strictness and the claimed fixed-size lower rate. At a vertex choose $\lambda$ between its adjacent levels. There are no zero coefficients, and $E_+$ has size $\alpha+O(r_\lambda^{2B})\ge\alpha$. Multiplying it by $\alpha/\operatorname{tr}(\sigma_{0,N,B}E_+)$ restores exact size with power loss $O(r_\lambda^{2B})$. Inside a non-extreme tie layer take $\lambda$ at that ratio. Let $E_0$ project onto the orthogonal complement of all strict-sign vectors in the tuple span. It is orthogonal to $E_+$ and has zero response on every strict-sign vector. The Gram estimate gives sizes tending to $q(\{C>0\})$ for $E_+$ and $q(\{C=0\})$ for $E_0$. Since $q(\{C>0\})<\alpha<q(\{C>0\})+q(\{C=0\})$, $E_++tE_0$ has exact size $\alpha$ for some $0<t<1$ for large $B$. Its multiplier loss equals that of $E_+$, proving the fixed-size upper rate.
+
+In the upper extreme, classical power is $\alpha\max\ell$. Attaining it forces exact size and zero response outside $H$. Positivity then forces $E$ to annihilate those vectors, so $E\le\Pi_H(B)$ on the tuple span and $\alpha\le a_H(B)$. Scaling $\Pi_H(B)$ realizes every eligible size and attains that power. In the lower extreme apply the argument to $F=\mathrm{Id}-E$. Equality in $R_N(\alpha)=1-\min\ell(1-\alpha)$ forces $F$ to annihilate all vectors outside $K$. If $\min\ell>0$ it also forces exact size. If $\min\ell=0$, power one still forces that annihilation, and $\operatorname{tr}(\sigma_{0,N,B}F)\ge1-\alpha$ gives the same necessity $1-\alpha\le a_K(B)$. Scaling $\Pi_K(B)$ and taking its complement proves sufficiency, including this zero-ratio case. This is an application of Chefles’s unambiguous subspace construction. Their sizes tend to $q(D)$ by the Gram estimate. At finite $B$, each in-$D$ vector has positive overlap with every outside vector and hence projection norm strictly less than one, so $a_D(B)<q(D)$. Together with middle strictness this proves the finite-copy criterion and the eventual extreme intervals. It also proves convergence everywhere. $\square$ [Unambiguous discrimination between linearly independent quantum states](https://arxiv.org/abs/quant-ph/9807022)
+
+Consequently, for $P\ne Q$ and the fixed caps $\alpha,\beta>0$, $\alpha+\beta<1$, the eventual integer block budget is
+$$
+ N_\infty(X)=\min\left\{N\ge1:\ R_N(\alpha)>1-\beta\ \text{or}
+ \bigl[R_N(\alpha)=1-\beta\ \text{and}\ (\alpha<q(H)\ \text{or}\ \alpha>1-q(K))\bigr]\right\},
+ \qquad N_*(X,B)=N_\infty(X)\quad\text{for all sufficiently large }B.
+$$
+Here $H,K,q$ are formed separately for each $N$. To see that the minimum exists, threshold the empirical frequency of any label on which $P,Q$ differ between its two means. Both errors tend to zero by Chebyshev’s inequality as $N\to\infty$. At the first eligible $N$ the theorem gives feasibility for large $B$. Domination and the equality criterion exclude every smaller $N$ at every finite $B$.
+
+In particular, put
 $$
  n_0=\left\lceil\log_2\frac{1-\beta}{\alpha}\right\rceil .
 $$
-If $\mathcal M_X$ and $-\mathcal M_X$ are disjoint, then $N_*(X,B)=n_0$ for all sufficiently large $B$ at this fixed $X$. A collision requires $m_\gamma(X)=-m_{\gamma'}(X)$, equivalently $X=\gamma\gamma'$ for some two positive ordinates. Thus disjointness holds outside a countable set of scales.
+If $\mathcal M_X\cap(-\mathcal M_X)=\varnothing$, then $\max\ell=2^N$, $\min\ell=0$, $q(H)=2^{-N}$ and $R_N(\alpha)=\min\{2^N\alpha,1\}$. Thus $N_\infty(X)=n_0$. When $1-\beta=\alpha2^{n_0}$, the inequality $1-\beta<1$ places $\alpha$ strictly inside the upper extreme interval. Collisions require $X=\gamma\gamma'$, so disjointness holds outside a countable set of scales.
 
 Moreover, for every $\varepsilon>0$ there is $C>0$ such that for every sufficiently large $Y$, outside a subset of $[Y,2Y]$ of length at most $\varepsilon Y$, the bound $N_*(X,B)\le n_0+1$ holds for all $B\ge C Y(\log Y)^2$. The upper bound is $n_0$ if $1-\beta<\alpha 2^{n_0}$.
 
 The null on $N$ blocks contains the actual joint law with mixture weight $2^{-N}$. This identity holds for the full capped quantum blocks and remains valid under a joint decision channel. Hence an alternative rejection probability at least $1-\beta$ forces null rejection at least $2^{-N}(1-\beta)$, and $N\ge n_0$ for every $B$.
-
-For the fixed-scale upper bound, use the pure meridian vector $\psi_m$ associated with a mean $m$. Let $P_B$ project onto the span of $\psi_m^{\otimes B}$ for $m\in-\mathcal M_X$. The Gram matrix of these finitely many distinct states tends to the identity, since different directions have one-copy overlap of magnitude strictly less than one. For any actual mean the overlap vector with these reflected states tends to zero by disjointness. The squared projection equals the overlap vector paired with the inverse Gram matrix, whose norm is bounded for large $B$. The measurement $(\mathrm{Id}-P_B,P_B)$ thus declares an actual block valid with probability $p_B\to1$ and declares a reflected block valid with probability zero. On $n_0$ blocks, reject when all declare validity, with conditional probability $(1-\beta)/p_B^{n_0}$. This lies in $[0,1]$ for large $B$. The rejection probabilities under alternative and null are exactly $1-\beta$ and $2^{-n_0}(1-\beta)$.
 
 For a quantitative upper bound over a scale window, put $H=\sqrt Y$. For $X\in[Y,2Y]$, any ordinate in the band lies in $[c_J H,C_J H]$. The weighted band normalization gives probability at most $C_J/(H\log Y)$ per ordinate occurrence, counting multiplicities. Riemann–von Mangoldt bounds the total number of occurrences in this common range by $C_J H\log Y$. Define $q_X(d)$ to be the actual probability of a mean within $d$ of the reflected set. For each pair of possible ordinates, the derivative with respect to $X$ of $m_\gamma(X)+m_{\gamma'}(X)$ is at least $c_J/Y$, because each derivative is $2\gamma^2/(X+\gamma^2)^2$ at its respective ordinate. Hence the pair is within tolerance on a set of scales of length at most $C_J dY$. Summing over ordered pairs and using the probability bound gives
 $$

@@ -374,17 +374,93 @@ $$
 
 ### 用大量副本分辨离散符号支撑 {#ou-hopf-discrete-zeta-support}
 
-沿用上面的固定谱带、态制备及两类误差上限。在带内质量为正的尺度 $X$，记 $\mathcal M_X$ 为带内实际泡利 $Z$ 均值 $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$ 组成的有限集。反射律的支撑为 $-\mathcal M_X$，径向匹配的零假设是实际律与其反射的等权混合。置
+沿用上面的固定谱带 $J\subset(0,1)$、精确子午线制备及两类误差上限。固定带内质量为正的 $X>0$。记 $\mathcal M_X$ 为满足 $m_\gamma^2\in J$ 的实际均值 $m_\gamma=(X-\gamma^2)/(X+\gamma^2)$ 组成的集合，在 $\mathcal A_X=\mathcal M_X\cup(-\mathcal M_X)$ 中合并重合标签。定义
+$$
+ P(m_\gamma)=\frac{n(\gamma)}{Z_X(X+\gamma^2)},\qquad
+ Z_X=\sum_{\gamma:m_\gamma^2\in J}\frac{n(\gamma)}{X+\gamma^2},\qquad
+ Q(m)=\frac{P(m)+P(-m)}2,
+$$
+其中对互异正零点纵坐标求和，$n(\gamma)$ 为重数，实际支撑外 $P=0$。于是 $Q(m)>0$ 对整个 $\mathcal A_X$ 成立。固定整数 $N,B\ge1$，用 $i$ 编号 $\mathcal A_X^N$ 中的元组，置
+$$
+ p_i=P^{\otimes N}(i),\quad q_i=Q^{\otimes N}(i),\quad \ell_i=p_i/q_i,\qquad
+ u_m=\begin{pmatrix}\sqrt{(1+m)/2}\\\sqrt{(1-m)/2}\end{pmatrix},\quad
+ U_i(B)=\bigotimes_{b=1}^N u_{m_{i_b}}^{\otimes B}.
+$$
+零假设与备择态分别为 $\sigma_{0,N,B}=\sum_iq_iU_i(B)U_i(B)^*$ 和 $\sigma_{1,N,B}=\sum_ip_iU_i(B)U_i(B)^*$。固定 $0<\alpha<1$，令 $R_{N,B}(\alpha)$ 为零假设拒绝概率至多 $\alpha$ 时，任意联合效应 $0\le E\le\mathrm{Id}$ 可达到的最大备择拒绝概率。$R_N(\alpha)$ 为直接观察元组时的经典对应量。记 $q(D)=\sum_{i\in D}q_i$。
+
+**固定尺度定理（书面证明）。** 对称性 $P=Q$ 成立，当且仅当每个带内纵坐标 $\gamma$ 都有带内伙伴 $\gamma'=X/\gamma$，且
+$$
+ \frac{n(\gamma')}{n(\gamma)}
+ =\frac{X+\gamma'^2}{X+\gamma^2}=\frac{\gamma'}\gamma.
+$$
+此时两态对所有 $N,B$ 相同，没有区块预算能满足 $\alpha+\beta<1$。否则置 $H=\{i:\ell_i=\max\ell\}$、$K=\{i:\ell_i=\min\ell\}$。固定 $X,N$，当 $B\to\infty$ 时，$R_{N,B}(\alpha)\uparrow R_N(\alpha)$。对所有充分大的 $B$ 达到等号，当且仅当 $\alpha$ 位于两个开极端区间
+$$
+ 0<\alpha<q(H)\quad\text{或}\quad 1-q(K)<\alpha<1.
+$$
+在闭中间区间 $q(H)\le\alpha\le1-q(K)$ 上，每个有限 $B$ 都严格小于经典功效，包括两个端点。
+
+有限副本还有精确判据。在元组张成空间内，令 $\Pi_D(B)$ 投影到所有 $i\notin D$ 的 $U_i(B)$ 的正交补，置 $a_D(B)=\operatorname{tr}(\sigma_{0,N,B}\Pi_D(B))$。则
+$$
+ R_{N,B}(\alpha)=R_N(\alpha)
+ \quad\Longleftrightarrow\quad
+ \alpha\le a_H(B)\ \text{或}\ 1-\alpha\le a_K(B),
+ \qquad a_D(B)<q(D),\quad a_D(B)\longrightarrow q(D)\quad(D=H,K).
+$$
+为刻画收敛速率，固定似然乘子 $\lambda\ge0$，置 $C_i=p_i-\lambda q_i$，并定义
+$$
+ S(\lambda)=\sum_{C_i>0}C_i,\qquad
+ S_B(\lambda)=\operatorname{tr}\!\left[\left(\sum_i C_iU_i(B)U_i(B)^*\right)_+\right],\qquad
+ a_{ij}=\prod_{b=1}^N\cos\!\left(\frac{\arcsin m_{i_b}-\arcsin m_{j_b}}2\right).
+$$
+这里 $A_+$ 是自伴矩阵的正部。若两种严格符号均出现，令 $r_\lambda=\max_{C_i>0>C_j}a_{ij}\in(0,1)$，则
+$$
+ S(\lambda)-S_B(\lambda)=\Theta_{X,N,\lambda}(r_\lambda^{2B}).
+$$
+若缺少一种严格符号，则对每个 $B$ 都有 $S_B(\lambda)=S(\lambda)$。对闭中间区间内固定的 $\alpha$，在经典功效曲线的顶点处取相邻似然层级之间的支撑乘子，在部分选中的非极端同值层内取该层的似然比为乘子。对这一选择，
+$$
+ R_N(\alpha)-R_{N,B}(\alpha)=\Theta_{X,N,\alpha}(r_\lambda^{2B}).
+$$
+这些速率的常数可依赖固定的 $X,N$。
+
+**证明。** 映射 $\gamma\mapsto m_\gamma$ 单射，且 $m_\gamma=-m_{\gamma'}$ 等价于 $X=\gamma\gamma'$。这两个标签质量相等，恰给出上述重数比。谱带排除了 $m=0$，故无自配对。这证明了对称性判据。
+
+对互异元组，$0<a_{ij}<1$ 且 $\langle U_i(B),U_j(B)\rangle=a_{ij}^B$。任意 $d$ 个元组构成的子族，其 Gram 矩阵满足 $\|G_B-I\|\le(d-1)r^B\to0$，其中 $r<1$ 是互异向量重叠的上界。单向量时 $G_B=I$。因此 $B$ 充分大时逆矩阵范数有界。若该子族之外的单位向量与它的内积列为 $g$，则投影到子族张成空间的范数平方为 $g^*G_B^{-1}g$。以下投影均使用这一估计。
+
+有限维元组空间内的效应集和经典决策集均紧，故最优值可达。任意联合效应诱导经典随机决策 $e_i=\langle U_i(B),EU_i(B)\rangle$，大小与功效均不变，故 $R_{N,B}\le R_N$。舍弃每区块新增的一个副本即得关于 $B$ 的单调性。谱分解给出 $\operatorname{tr}(EA)$ 在效应上的最大值为 $\operatorname{tr}(A_+)$。最优效应在正特征向量上取一，在负特征向量上取零。Barnett 与 Croke 的综述给出了这一谱检验规则。[Quantum state discrimination](https://arxiv.org/abs/0810.1970)
+
+乘子 $\lambda$ 下任一效应的损失为
+$$
+ L_\lambda(E)=\sum_{C_i>0}C_i(1-e_i)+\sum_{C_j<0}|C_j|e_j.
+$$
+对异号的一对，将重叠分成经 $E$ 与 $\mathrm{Id}-E$ 的两项，由 Cauchy–Schwarz 不等式得
+$$
+ a_{ij}^B\le\sqrt{e_i e_j}+\sqrt{(1-e_i)(1-e_j)}
+ \le\sqrt{e_j}+\sqrt{1-e_i},\qquad
+ L_\lambda(E)\ge\tfrac12\min(C_i,|C_j|)a_{ij}^{2B}.
+$$
+取达到 $r_\lambda$ 的一对，得到每个有限 $B$ 都成立的下界。上界取正向量张成空间上的投影 $E_+$，正项损失为零。对每个负向量，Gram 估计给出 $e_j=O_{X,N}(r_\lambda^{2B})$，求和即得乘子速率。无负系数时取恒等效应，无正系数时取零效应。
+
+经典似然检验在所述支撑乘子处满足 $R_N(\alpha)=S(\lambda)+\lambda\alpha$。在闭中间区间，包括两个端点，均有两种严格符号。对大小至多 $\alpha$ 的量子检验，功效差为 $L_\lambda(E)+\lambda(\alpha-\operatorname{tr}(\sigma_{0,N,B}E))$，故上述下界证明严格性和固定大小的下界速率。在顶点处取相邻层级之间的 $\lambda$，无零系数，$E_+$ 的大小为 $\alpha+O(r_\lambda^{2B})\ge\alpha$。乘以 $\alpha/\operatorname{tr}(\sigma_{0,N,B}E_+)$ 即恢复精确大小，功效损失仍为 $O(r_\lambda^{2B})$。在非极端同值层内部，取该层似然比为 $\lambda$。令 $E_0$ 投影到元组张成空间内所有严格正、负系数向量的正交补。它与 $E_+$ 正交，对每个严格符号向量的响应为零。由 Gram 估计，$E_+$ 和 $E_0$ 的大小分别趋于 $q(\{C>0\})$ 和 $q(\{C=0\})$。由 $q(\{C>0\})<\alpha<q(\{C>0\})+q(\{C=0\})$，充分大 $B$ 时，某个 $0<t<1$ 使 $E_++tE_0$ 的大小恰为 $\alpha$。其乘子损失与 $E_+$ 相同，即证固定大小的上界速率。
+
+在上极端区间，经典功效为 $\alpha\max\ell$，达到它强制精确大小和 $H$ 外零响应。由正性，$E$ 消去这些向量，故在元组张成空间上 $E\le\Pi_H(B)$，从而 $\alpha\le a_H(B)$。缩放 $\Pi_H(B)$ 可实现每个符合条件的大小并达到该功效。在下极端区间，对 $F=\mathrm{Id}-E$ 作对应论证。在 $R_N(\alpha)=1-\min\ell(1-\alpha)$ 中达到等号，强制 $F$ 消去 $K$ 外的全部向量。若 $\min\ell>0$，还强制精确大小。若 $\min\ell=0$，功效为一仍强制上述消去，而 $\operatorname{tr}(\sigma_{0,N,B}F)\ge1-\alpha$ 给出相同的必要条件 $1-\alpha\le a_K(B)$。缩放 $\Pi_K(B)$ 再取补即证充分性，也覆盖零比率情形。这些投影应用了 Chefles 的无歧义子空间构造。由 Gram 估计，投影大小趋于 $q(D)$。有限 $B$ 时，每个 $D$ 内向量与每个外部向量都有正重叠，故其投影范数严格小于一，因而 $a_D(B)<q(D)$。结合中间区间的严格性，即得有限副本判据和最终开极端区间，也证明各处的收敛。$\square$ [Unambiguous discrimination between linearly independent quantum states](https://arxiv.org/abs/quant-ph/9807022)
+
+因此，当 $P\ne Q$ 且固定误差上限 $\alpha,\beta>0$、$\alpha+\beta<1$ 时，最终整数区块预算为
+$$
+ N_\infty(X)=\min\left\{N\ge1:\ R_N(\alpha)>1-\beta\ \text{或}
+ \bigl[R_N(\alpha)=1-\beta\ \text{且}\ (\alpha<q(H)\ \text{或}\ \alpha>1-q(K))\bigr]\right\},
+ \qquad N_*(X,B)=N_\infty(X)\quad\text{对所有充分大的 }B.
+$$
+这里对每个 $N$ 分别构造 $H,K,q$。为证明最小值存在，任选一个在 $P,Q$ 下质量不同的标签，将其经验频率与两个均值之间的阈值比较。由 Chebyshev 不等式，两类错误都随 $N\to\infty$ 趋于零。在第一个符合条件的 $N$ 上，定理给出大 $B$ 时的可行性。由经典支配与等号判据，每个更小的 $N$ 对所有有限 $B$ 都不可行。
+
+特别地，置
 $$
  n_0=\left\lceil\log_2\frac{1-\beta}{\alpha}\right\rceil .
 $$
-若 $\mathcal M_X$ 与 $-\mathcal M_X$ 不交，则在此固定 $X$ 上，对所有充分大的 $B$ 都有 $N_*(X,B)=n_0$。支撑相交需要 $m_\gamma(X)=-m_{\gamma'}(X)$，等价于某两个正零点纵坐标满足 $X=\gamma\gamma'$。故仅有可数个尺度可能相交。
+若 $\mathcal M_X\cap(-\mathcal M_X)=\varnothing$，则 $\max\ell=2^N$、$\min\ell=0$、$q(H)=2^{-N}$，且 $R_N(\alpha)=\min\{2^N\alpha,1\}$。故 $N_\infty(X)=n_0$。若 $1-\beta=\alpha2^{n_0}$，由 $1-\beta<1$，$\alpha$ 严格落在上极端开区间。相交需要 $X=\gamma\gamma'$，故仅有可数个尺度可能相交。
 
 此外，对每个 $\varepsilon>0$，存在 $C>0$，使得对每个充分大的 $Y$，除 $[Y,2Y]$ 上长度至多为 $\varepsilon Y$ 的集合外，只要 $B\ge C Y(\log Y)^2$ 就有 $N_*(X,B)\le n_0+1$。若 $1-\beta<\alpha 2^{n_0}$，上界可取 $n_0$。
 
 $N$ 区块的零假设以混合权重 $2^{-N}$ 包含实际联合律。该式对完整的量子区块成立，并经联合决策信道保留。若备择拒绝概率至少为 $1-\beta$，零假设拒绝概率就至少为 $2^{-N}(1-\beta)$，所以对任意 $B$ 都有 $N\ge n_0$。
-
-为得到固定尺度的上界，令 $\psi_m$ 为均值 $m$ 对应的纯子午线态向量。令 $P_B$ 为 $m\in-\mathcal M_X$ 对应的各态 $\psi_m^{\otimes B}$ 所张成子空间的正交投影。不同方向的单副本内积模严格小于一，故这些有限多个互异态的 Gram 矩阵趋于恒等矩阵。由支撑不交，任一实际态与各反射态的内积组成的向量趋于零。投影范数平方是该向量与 Gram 矩阵的逆所给的二次型，逆矩阵范数在 $B$ 足够大时有界。因此测量 $(\mathrm{Id}-P_B,P_B)$ 把实际区块判为有效的概率 $p_B$ 趋于一，把反射区块判为有效的概率为零。在 $n_0$ 个区块全被判为有效时，以条件概率 $(1-\beta)/p_B^{n_0}$ 拒绝。该条件概率在 $B$ 足够大时属于 $[0,1]$。备择与零假设下的拒绝概率分别恰为 $1-\beta$ 与 $2^{-n_0}(1-\beta)$。
 
 为给出尺度区间上的定量上界，置 $H=\sqrt Y$。当 $X\in[Y,2Y]$，所有可能落入带内的零点纵坐标都属于 $[c_JH,C_JH]$。据加权带内归一化，每个按重数计的零点项概率至多为 $C_J/(H\log Y)$。黎曼–冯·曼戈尔特公式给出该公共区间内的总项数上界 $C_JH\log Y$。令 $q_X(d)$ 为实际均值距反射集至多 $d$ 的概率。对任一可能的纵坐标对，$m_\gamma(X)+m_{\gamma'}(X)$ 对 $X$ 的导数至少为 $c_J/Y$，因为两项的导数各为对应纵坐标处的 $2\gamma^2/(X+\gamma^2)^2$。故该对落入容差的尺度集合长度至多为 $C_J dY$。对有序零点对求和并使用概率权重上界，得到
 $$
