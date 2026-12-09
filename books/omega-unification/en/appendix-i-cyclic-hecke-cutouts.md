@@ -455,7 +455,66 @@ Now $a+d=0$, $b+c=\Delta-2j\ge a$, and $b+c+d\ge0$; the remaining reports are no
 
 Thus $a,u,v$ alone exclude poles for every admissible vector exactly when $a=0$ and $|u-v|\le1$. A nonzero base recovers $\mathcal P\le\lfloor|u-v|/2\rfloor$, including common zeros of arbitrarily large equal multiplicity, without a simplicity assumption. An imbalance of two, $(u,v)=(0,2)$, first allows depth one. If $a>0$, even when $u=v=0$, the first witness family permits a quartic pole of depth $a$: balancing the quintic multiplicities cannot remove the effect of a base zero.
 
-**The exact fibre at fixed relative order.** Fix also an integer $r$ and put $Q=3w-r$. From $r=3b+3c+4d+5e$ and $t=d+e$, every admissible vector has the unique form
+**Joint quadratic and quintic Hecke vanishing orders.** Knowing the quadratic function $H$'s order $h$ as well distinguishes forced poles from merely possible ones. This remains a manual derivation (`ARGUED`). Let $\mathcal A_3,\mathcal A_3',\mathcal A_4,\mathcal A_5$ denote the ordinary meromorphic Artin functions of the four nontrivial irreducible characters. Subtracting the existing induction rows, with the inertia-invariant argument retaining ramified factors, gives full meromorphic-germ identities
+
+$$
+\begin{aligned}
+\mathcal A_3&=H/V,&\mathcal A_3'&=H/U,\\
+\mathcal A_4&=UV/(HT),&\mathcal A_5&=T.
+\end{aligned}
+$$
+
+These quotients mean meromorphic germs even at zeros, rather than division of point values. Order additivity and the existing $R=H^2UVT$ give
+
+$$
+\begin{aligned}
+b&=h-v,&c&=h-u,\\
+d&=w-h-e,&r&=2h+w+e.
+\end{aligned}
+$$
+
+The seven reports become exactly $a,e,a+w-h-e,2h-w,h-e,u,v$. Thus, for prescribed integers $a,h,u,v$, the admissible fibre is nonempty exactly when
+
+$$
+a,h,u,v\ge0,\qquad w\le2h,\qquad h\le a+w.
+$$
+
+Every vector is then uniquely $(a,h-v,h-u,w-h-e,e)$, with integer $e$ ranging from $0$ to $e_{\max}=\min(h,a+w-h)$. Necessity follows from the seven nonnegative entries; conversely, every $e$ in this interval makes all seven nonnegative, proving sufficiency and every boundary. Local power germs realize these orders without arithmetic realization. At the center, impose also the even Artin orders already proved above, so $h,u,v,r$ and $e$ must be even too.
+
+Put $C=(\max(u,v)-h)_+$. Since $w\le2h$, both cubic orders cannot be negative simultaneously, while $e\ge0$. The joint reports therefore give the exact depth
+
+$$
+\mathcal P=C+(e+h-w)_+.
+$$
+
+As $e$ increases along its complete integer interval, the right side increases by zero or one at each step. Hence, in the joint fibre without additional central parity conditions, the possible depths are every integer between
+
+$$
+\begin{aligned}
+\mathcal P_{\min}&=C+(h-w)_+,\\
+\mathcal P_{\max}&=C+\min(2h-w,a).
+\end{aligned}
+$$
+
+The lower endpoint occurs at $e=0$; the upper occurs at $e=e_{\max}$, since $(e_{\max}+h-w)_+=\min(2h-w,a)$ and both arguments of the latter minimum are nonnegative. This also proves that no intermediate depth is missed. The joint reports force a pole exactly when $h<\max(u,v)$ or $h>w$; they exclude poles for every admissible vector exactly when $h\ge\max(u,v)$ and ($a=0$ or $w=2h$). These are respectively the conditions $\mathcal P_{\min}>0$ and $\mathcal P_{\max}=0$.
+
+In particular, if the base is nonzero, so $a=0$, then $h\le w$ and $e\le w-h$, giving $d,e\ge0$. The depth bound becomes the exact identity
+
+$$
+\mathcal P=(\max(u,v)-h)_+\qquad(a=0).
+$$
+
+The $\chi_3$ factor has a pole exactly when $v>h$, of depth $v-h$; for $\chi_3'$ the condition is $u>h$. For example, the same $a=0,u=0,v=2$ forces depth one at $h=1$ but excludes every pole at $h=2$. Eliminating the unobserved $h$, whose allowed range is $\lceil w/2\rceil\le h\le w$, recovers exactly the preceding depth set $0,\ldots,\lfloor|u-v|/2\rfloor$. No actual Hecke vanishing orders are acquired here; a conditional criterion forcing a pole is not an arithmetic counterexample to Artin's conjecture.
+
+Adding the relative Dedekind order $r$ recovers every nontrivial Artin order:
+
+$$
+(b,c,d,e)=(h-v,h-u,2w+h-r,r-2h-w).
+$$
+
+Under the displayed feasibility conditions, the allowed $r$ are exactly the integers $2h+w\le r\le2h+w+e_{\max}$; this just rewrites $0\le e\le e_{\max}$, without an extra congruence condition. A base zero can still leave ambiguity before $r$ is observed: $(a,h,u,v)=(1,1,0,1)$ permits $(b,c,d,e)=(0,1,0,0),(0,1,-1,1)$, of depths zero and one, distinguished by $r=3,4$.
+
+**The exact fibre at fixed relative order.** If the quadratic order is unobserved and an integer $r$ is fixed along with $a,u,v$, put $Q=3w-r$. From $r=3b+3c+4d+5e$ and $t=d+e$, every admissible vector has the unique form
 
 $$
 (b,c,d,e)=(u-t,v-t,Q-t,2t-Q).
