@@ -58,6 +58,65 @@ By linearity and real reflection symmetry of the walk, the mirror mode pair $(0,
 ::: {.viz src="walk-spreading" preset="coin" height="500"}
 **Half and half is not enough; it needs the $i$.** The pair from the proof sketch: one bar per position $x$, its lower part the probability of the mode $(0, x)$, its upper part that of the mirror mode $(1, -x)$, with a tick at the half. With the real coin $(1, 1)/\sqrt{2}$, half and half as before, after fifty steps every pair still reaches exactly the dashed outline (the same pair's total with the coin $c_*$), but its two parts are unequal: magenta is how far the lower part is from the half, and within a pair the two parts differ by at most $0.145$. With $c_*$ the two parts are equal and the magenta is gone. The figure shows probabilities, not the geometric entanglement of [@lemma-symmetric-coin-walk].
 :::
+
+**Which coins achieve the same maximum?** For each position $x\in\mathbb Z/p\mathbb Z$, let $a_x,b_x$ be the real amplitudes at mode $(0,x)$ from the two basis input coins $(1,0)$ and $(0,1)$, at the specified step count $n$. For a unit coin $c$, define
+
+$$
+Z=|c_0|^2-|c_1|^2,\qquad X=2\operatorname{Re}(\overline{c_0}c_1),
+\qquad v_x=(a_x^2-b_x^2,2a_xb_x).
+$$
+
+Write $E(c)=\mathrm{geometricEntanglement}(\mathrm{walkState}(p,n,c))$ and $\lambda_c=\mathrm{walkState}(p,n,c)$.
+
+::: {.theorem #thm-walk-coin-entanglement-equality title="Exact equality in the symmetric-coin bound" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_iff"}
+For every $p\ge1$, $n\in\mathbb N$ and unit coin $c$,
+
+$$
+\begin{aligned}
+E(c)=E(c_*)&\iff \forall x,\quad |\lambda_c(0,x)|^2=|\lambda_c(1,-x)|^2\\
+&\iff \forall x,\quad v_x\cdot(Z,X)=0 .
+\end{aligned}
+$$
+:::
+
+::: proof
+The actual mirror-pair probabilities sum to $a_x^2+b_x^2$, and their difference is $(a_x^2-b_x^2)Z+2a_xb_xX$. For the balanced reference profile, absorb the amplitude phases into the local product factors and choose an optimal factorization with nonnegative real coordinates. If any vacuum coordinate is zero, only that mode can contribute. The mirror partner has equal amplitude modulus. Choosing equal local coordinates $1/\sqrt2$ in these two modes and vacuum factors in all others attains at least the original overlap. Consequently an optimum exists with strictly positive vacuum coordinates.
+
+Hold the spectator factors fixed. The two active factors maximize the bilinear expression with matrix $\begin{pmatrix}r&b\\a&0\end{pmatrix}$, where $r$ is the nonnegative spectator contribution and $a,b$ are the two coefficients including their common positive spectator factor. The squared largest singular value is
+
+$$
+\frac{r^2+a^2+b^2+\sqrt{(r^2+a^2+b^2)^2-4a^2b^2}}{2}.
+$$
+
+With $a^2+b^2$ fixed, lowering $a^2b^2$ strictly increases this value. Making even one balanced pair unequal therefore increases the maximum squared overlap strictly. The other pairs can be unbalanced using the nonstrict pair comparison. Conversely, balanced pairs have the same individual probabilities as the reference, so local phase invariance gives equality.
+:::
+
+The [rank-two criterion](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.response_rank_two_iff) follows from the identity
+
+$$
+\det(v_x,v_y)=2(a_xb_y-b_xa_y)(a_xa_y+b_xb_y).
+$$
+
+Thus two real amplitude rows which are neither parallel nor orthogonal imply independent response equations. Norm conservation ensures that at least one response row is nonzero.
+
+::: {.theorem #thm-walk-coin-maximizer-rank title="Rank of the response determines the maximizing rays" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_rank_one D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_iff_circular_of_rank_two"}
+If all two-row determinants vanish, there is a nonzero row $v_x$ and equality is equivalent to the single equation $v_x\cdot(Z,X)=0$. Its intersection with the coin Bloch sphere is a great circle. If a two-row determinant is nonzero, equality is equivalent to $c_1=ic_0$ or $c_1=-ic_0$. The two maximizing rays are then represented by $(1,i)/\sqrt2$ and $(1,-i)/\sqrt2$.
+:::
+
+::: proof
+In rank one, all rows are multiples of a nonzero row. In rank two, the two independent homogeneous equations force $Z=X=0$. For a normalized two-component spinor, these conditions give equal moduli and a relative phase of $\pm\pi/2$. Both choices satisfy all response equations.
+:::
+
+::: {.theorem #thm-walk-coin-all-times title="Common maximizing coins at every step count" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.all_times_iff_circular"}
+For each $p\ge1$ and unit coin $c$, equality $E(c)=E(c_*)$ at every $n\in\mathbb N$ holds exactly when $c_1=\pm ic_0$.
+:::
+
+::: proof
+The [exact first two step conditions](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_zero_one) give $Z=0$ at time zero and $X=0$ at time one. Their conjunction forces the two circular rays. Those rays vanish on both response coordinates and hence maximize at every time.
+:::
+
+There is also a fixed-time example of rank two. For $p\ge5$, the [exact three-step response rows](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.three_step_rows) at positions $-3,-1,1$ are respectively $(1,1),(2,0),(-1,1)$ multiplied by $1/(\sqrt2)^3$. The response rows from the first two positions are independent, so at time three the [maximizing rays](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_three_iff_circular) are precisely the two circular rays. At other finite cycle lengths and times the actual response equations include every collision and cancellation caused by cyclic wrapping.
+
 Two strict boundaries apply to [@lemma-symmetric-coin-walk]:
 
 1. **All-mode single-excitation W-state geometric entanglement versus coin–position bipartite entropy**: Here `geometricEntanglement` measures the single-excitation W-state across all $2p$ modes $\iota = \mathrm{Fin}\,2 \times \mathrm{ZMod}\,p$ relative to modewise product states (`1 - gMax`); it is **not** the reduced von Neumann entropy of the coin after tracing out position.

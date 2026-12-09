@@ -58,6 +58,65 @@ $$
 ::: {.viz src="walk-spreading" preset="coin" height="500"}
 **一半一半还不够，要那个 $i$。** 证明梗概里的那一对：每个位置 $x$ 一根柱，下段是模式 $(0, x)$ 的概率，上段是镜像模式 $(1, -x)$ 的概率，短横标出一半。换成同样一半一半的实硬币 $(1, 1)/\sqrt{2}$，走 $50$ 步：每一对的总高仍正好落在虚线上（虚线是硬币取 $c_*$ 时同一对的总高），两段却一高一低，品红是下段离一半的差，一对里两段最多差 $0.145$。硬币取 $c_*$ 时两段等高，品红消失。图里画的是概率，不是 [@lemma-symmetric-coin-walk] 所说的几何纠缠。
 :::
+
+**哪些硬币态也能取得相同的最大值？** 对位置 $x\in\mathbb Z/p\mathbb Z$，记 $a_x,b_x$ 为在指定步数 $n$ 下，以两个基硬币态 $(1,0)$、$(0,1)$ 出发时模式 $(0,x)$ 的实振幅。对单位硬币态 $c$，定义
+
+$$
+Z=|c_0|^2-|c_1|^2,\qquad X=2\operatorname{Re}(\overline{c_0}c_1),
+\qquad v_x=(a_x^2-b_x^2,2a_xb_x).
+$$
+
+记 $E(c)=\mathrm{geometricEntanglement}(\mathrm{walkState}(p,n,c))$ 与 $\lambda_c=\mathrm{walkState}(p,n,c)$。
+
+::: {.theorem #thm-walk-coin-entanglement-equality title="对称硬币界的精确等号条件" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_iff"}
+对任意 $p\ge1$、$n\in\mathbb N$ 与单位硬币态 $c$，
+
+$$
+\begin{aligned}
+E(c)=E(c_*)&\iff \forall x,\quad |\lambda_c(0,x)|^2=|\lambda_c(1,-x)|^2\\
+&\iff \forall x,\quad v_x\cdot(Z,X)=0 .
+\end{aligned}
+$$
+:::
+
+::: proof
+实际镜像对的概率和为 $a_x^2+b_x^2$，概率差为 $(a_x^2-b_x^2)Z+2a_xb_xX$。对于平衡的参考分布，将振幅相位吸收到局部乘积因子，并取实坐标非负的最优乘积态。若某个真空坐标为零，只有相应的模式能够贡献重叠。其镜像模式具有相同的振幅模长。在该镜像对取两个局部坐标均为 $1/\sqrt2$，其余模式取真空因子，就能达到至少原来的重叠值。因此存在所有真空坐标严格为正的最优乘积态。
+
+固定其余因子。两个活跃因子的双线性表达式对应矩阵 $\begin{pmatrix}r&b\\a&0\end{pmatrix}$，其中 $r$ 是非负的其余模式贡献，$a,b$ 是包含共同正因子的两个系数。最大奇异值的平方为
+
+$$
+\frac{r^2+a^2+b^2+\sqrt{(r^2+a^2+b^2)^2-4a^2b^2}}{2}.
+$$
+
+在 $a^2+b^2$ 固定时，减小 $a^2b^2$ 会使该值严格增加。因此只要一个镜像对从平衡变为不平衡，最大重叠平方就严格增加。其余镜像对应用非严格的成对比较即可。反过来，所有镜像对都平衡时，每个模式的概率与参考分布相同，由局部相位不变性得到等号。
+:::
+
+[秩二判据](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.response_rank_two_iff) 来自恒等式
+
+$$
+\det(v_x,v_y)=2(a_xb_y-b_xa_y)(a_xa_y+b_xb_y).
+$$
+
+因此只要两个实振幅行既不平行也不正交，就有独立的响应方程。范数守恒保证至少一个响应行非零。
+
+::: {.theorem #thm-walk-coin-maximizer-rank title="响应矩阵的秩决定最大值对应的射线" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_rank_one D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_iff_circular_of_rank_two"}
+若任意两个响应行的行列式均为零，则存在非零行 $v_x$，等号条件等价于单一方程 $v_x\cdot(Z,X)=0$。它与硬币 Bloch 球面的交集为一个大圆。若某两个响应行的行列式非零，则等号条件为 $c_1=ic_0$ 或 $c_1=-ic_0$。此时只有分别由 $(1,i)/\sqrt2$ 和 $(1,-i)/\sqrt2$ 表示的两条最大值射线。
+:::
+
+::: proof
+秩为一时，所有响应行都是某个非零行的倍数。秩为二时，两个独立齐次方程强制 $Z=X=0$。对归一化双分量旋量，这意味着两个分量模长相等且相对相位为 $\pm\pi/2$。两种选择都满足全部响应方程。
+:::
+
+::: {.theorem #thm-walk-coin-all-times title="对所有步数同时最优的硬币态" lean="D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.all_times_iff_circular"}
+对于每个 $p\ge1$ 与单位硬币态 $c$，在所有 $n\in\mathbb N$ 均有 $E(c)=E(c_*)$ 当且仅当 $c_1=\pm ic_0$。
+:::
+
+::: proof
+[前两步的精确条件](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_zero_one) 给出零步时 $Z=0$，一步时 $X=0$。两条件共同确定两条圆偏振射线。这两条射线的两个响应坐标均为零，因而在每个步数都取得最大值。
+:::
+
+秩为二也可在固定步数上实现。当 $p\ge5$ 时，位置 $-3,-1,1$ 的[三步精确振幅行](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.three_step_rows) 分别为 $(1,1),(2,0),(-1,1)$ 乘以 $1/(\sqrt2)^3$。前两个位置的响应行线性独立，因此三步时的[最优射线](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_three_iff_circular) 恰为两条圆偏振射线。对于其他有限环长度与步数，实际响应方程包含循环绕回产生的所有碰撞与相消。
+
 在理解 [@lemma-symmetric-coin-walk] 时，必须严格划清两条概念边界：
 
 1. **多模单激发 W 态几何纠缠 vs 硬币—位置二分约化熵**：定理中的 `geometricEntanglement` 是把全部 $2p$ 个（硬币 $\times$ 位置）模式视作单粒子占据模，计算单激发 W 态相对于 $2p$ 个模式逐模乘积态的几何纠缠 $1 - \mathrm{gMax}$，**绝不能将其篡改或简写为通常教材里的“硬币对位置求偏迹后的二分冯·诺依曼纠缠熵”**。
