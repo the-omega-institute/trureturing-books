@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a94b478c086b849696f780d9036ed9368fb7c837",
-  "pinned_at": "2026-12-09T22:07:11Z",
+  "commit": "abb9d97b44a0e0c4b154f2a045437674ba7e5b35",
+  "pinned_at": "2026-12-09T22:52:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -22218,7 +22218,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitOutputDisk.reaches_iff_disk",
       "kind": "theorem",
       "statement_id": "sha256:0e0595107abfbc4bfc76df7cc588f0ca2eb52aeafc4574fc96e6751a86b5f0ae",
-      "line": 738,
+      "line": 681,
       "signature": "theorem reaches_iff_disk (n : ℕ) (c x z : ℝ) : let readout",
       "axioms": [
         "Classical.choice",
@@ -39002,13 +39002,39 @@
       "line": 136,
       "signature": "theorem obstruction {a b c d : ℕ} (M : Fin 3 → Matrix (Fin a) (Fin b) ℂ) (N : Fin 3 → Matrix (Fin d) (Fin c) ℂ) (hc : 0 < c) (hab : 2 * a < b) (lam : ℝ) (hlam : 0 < lam) (hF : (QuantumMaxFlowBound.flow M N)ᴴ * QuantumMaxFlowBound.flow M N = (lam : ℂ) • 1) : 3 * c ≤ d"
     },
+    "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.budget_five_iff": {
+      "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
+      "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.SquareBlockSmallPartitions.budget_five_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
+      "line": 405,
+      "signature": "theorem budget_five_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.least_five_iff": {
+      "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
+      "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.SquareBlockSmallPartitions.least_five_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
+      "line": 421,
+      "signature": "theorem least_five_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.minimum_five": {
       "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.SquareBlockSmallPartitions.minimum_five",
       "kind": "theorem",
-      "statement_id": "sha256:bbcaa201098f8c77bd014740c3970db7e49f950fdaa32b9a54d4cd009a5eb50c",
-      "line": 334,
-      "signature": "public theorem minimum_five {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] (hX : Fintype.card X = 5) (hY : Fintype.card Y = 6) : HasPartition.{u,v,w} X Y 5 ∧ ∀ k, HasPartition.{u,v,w} X Y k → 5 ≤ k",
+      "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
+      "line": 508,
+      "signature": "theorem minimum_five {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] (hX : Fintype.card X = 5) (hY : Fintype.card Y = 6) : HasPartition.{u,v,w} X Y 5 ∧ ∀ k, HasPartition.{u,v,w} X Y k → 5 ≤ k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -39019,9 +39045,9 @@
       "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.SquareBlockSmallPartitions.small_budget_iff",
       "kind": "theorem",
-      "statement_id": "sha256:bbcaa201098f8c77bd014740c3970db7e49f950fdaa32b9a54d4cd009a5eb50c",
-      "line": 325,
-      "signature": "public theorem small_budget_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] (k : ℕ) (_hk : 1 ≤ k) (hfour : k ≤ 4) : HasPartition.{u,v,w} X Y k ↔ BudgetFits k (min (Fintype.card X) (Fintype.card Y)) (max (Fintype.card X) (Fintype.card Y))",
+      "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
+      "line": 341,
+      "signature": "theorem small_budget_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] (k : ℕ) (_hk : 1 ≤ k) (hfour : k ≤ 4) : HasPartition.{u,v,w} X Y k ↔ BudgetFits k (min (Fintype.card X) (Fintype.card Y)) (max (Fintype.card X) (Fintype.card Y))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
