@@ -69,7 +69,7 @@ $$
 
 The quadratic factor $\zeta_K$ is covered by the written Dirichlet factorization in I.2; the new factor $L_K(s,\psi)$ is exactly the unreduced dihedral frontier. Controlling its zeros remains `OPEN`. This reduction also resolves neither zeta-zero simplicity nor an independent complete human-readable RH proof.
 
-## A single-zeta detector for an A5 extension {#sec-ou-appb-a5-cubic-detector}
+## Single-input A5 choices: zeta or a quadratic Hecke function {#sec-ou-appb-a5-cubic-detector}
 
 A nonsolvable extension also admits an exact reduction to one Dedekind zeta zero-location condition. This remains a manual derivation (`ARGUED`), using full Artin induction and classical Hecke holomorphy, without assuming Artin's entireness conjecture. Let $M/k$ be a number-field extension with Galois group $G=A_5$, choose a subgroup $C$ of order three, and put $F_3=M^C$, so $[F_3:k]=20$. The key is to express both $\zeta_{F_3}$ and $\zeta_M$ as products of positive integer powers of the same holomorphic factors.
 
@@ -117,6 +117,140 @@ In particular, $z=0$ if and only if $m=0$, giving $\operatorname{ZL}(Z_3)\Longle
 The bounds are sharp in the local order-observation model, without asserting that actual arithmetic zeros attain them. The trivial character and $\chi_5$ give $m/z=1,5$. More precisely, under nonnegativity of all Hecke orders induced from subgroup linear characters, the integer projection is exactly $z\ge0$, $z\le m\le5z$, $m\equiv z\pmod2$: for such $(z,m)$, take $t=(m-z)/2$, $h=\max(0,t-z)$, $y=t-2h$, $x=z-y-h$. All three are nonnegative, and the genuine character $x\cdot1+y\chi_3'+h\chi_5$ realizes the pair. If $\zeta_k(\rho)\ne0$, then also $2z\le m$: writing the Artin orders as $(a,b,c,d,e)$ gives $a=0$, while the sign character of a dihedral subgroup $D_5$ induces $\chi_3+\chi_3'$, so Hecke holomorphy gives $b+c\ge0$ and hence $m-2z=b+c+3e\ge0$. The pure character $\chi_4$ attains this lower bound.
 
 Minimality of degree twenty is likewise restricted to this universal model of one intermediate-field zeta report. The subgroup classification of $A_5$ gives all indices below twenty as $1,5,6,10,12,15$, with invariant-dimension rows $(1,0,0,0,0)$, $(1,0,0,1,0)$, $(1,0,0,0,1)$, $(1,0,0,1,1)$, $(1,1,1,0,1)$, $(1,0,0,1,2)$, respectively. Index twelve misses $\chi_4$; every other row misses a three-dimensional character. Taking that genuine irreducible as the order vector makes every subgroup linear-character reading nonnegative, that zeta order zero, and the regular order positive. This is neither an actual number-field counterexample nor a comparison of other analytic methods, conductors, or computational costs. For $k=\mathbb Q$, the core of $C$ is trivial, so $F_3$ has normal closure $M$; its zero location remains an open input outside the proved Dirichlet family.
+
+### A quadratic Hecke alternative over a degree-fifteen field {#sec-ou-appb-a5-quadratic-detector}
+
+Separating the base zeta contribution permits a single Hecke input over a degree-fifteen field. This is again a manual derivation (`ARGUED`). Choose a Klein four subgroup $W\le A_5$ and any nontrivial quadratic character $\psi$, and put
+
+$$
+F_2=M^W,\qquad E_2=M^{\ker\psi},\qquad
+H=L_{F_2}(\cdot,\psi),\qquad R=\zeta_M/\zeta_k.
+$$
+
+Here $[F_2:k]=15$, $[E_2:k]=30$, and $E_2/F_2$ is quadratic, with full factorization $\zeta_{E_2}=\zeta_{F_2}H$. The quotient $R$ means the continued meromorphic germ, resolving removable singularities; it is not totalized division at denominator zeros.
+
+The five irreducible characters take values $(1,-1,-1,0,1)$ on involutions. A nontrivial $\psi$ sums to $-1$ over the three nonidentity elements of $W$, so reciprocity gives
+
+$$
+\eta:=\operatorname{Ind}_W^G\psi
+=\left(\frac{\chi(1)-\chi(2A)}4\right)_\chi
+=(0,1,1,1,1).
+$$
+
+Thus all three nontrivial quadratic characters give the same full induced L-function; coefficient conjugation alone would not establish equality at the same argument. Also take the sign character of a dihedral subgroup $D_5$ of order ten and the two pairs of faithful characters of a subgroup of order five. Their induced rows are $(0,1,1,0,0)$, $(0,1,0,1,1)$, and $(0,0,1,1,1)$; denote their entire Hecke functions by $H_D,H_+,H_-$. Together with the preceding $Q,T$ rows, positive character identities give
+
+$$
+H=QT,\qquad R=H^2H_+H_-T,\qquad H^5=RH_DQ.
+$$
+
+These identities retain every ramified factor, by the preceding inertia-invariant determinant proof followed by continuation. The positive product makes $R$ holomorphic on $S$, and the last identity makes its zero set equal to that of $H$. Nonzero Euler products in the half-plane of absolute convergence ensure finite orders of the meromorphic germs.
+
+Put $a=\operatorname{ord}_\rho\zeta_k$, $h=\operatorname{ord}_\rho H$, and $r=\operatorname{ord}_\rho R$. These are nonnegative. The positive products give $2h\le r\le5h$; if $p,q,e$ are the orders of $P,Q,T$, then $h=q+e$ and $a+r=p+3q+5e$, so $a+r-3h=p+2e\ge0$. Consequently
+
+$$
+\max(2h,3h-a)\le r\le5h,\qquad
+\operatorname{ZL}(\zeta_M)
+\Longleftrightarrow
+\operatorname{ZL}(\zeta_k)\ \text{and}\ \operatorname{ZL}(H).
+$$
+
+More strongly, $H(\rho)\ne0$ if and only if every **nontrivial** irreducible Artin factor has neither a zero nor a pole at $\rho$. To prove this, write the signed Artin orders as $(a,b,c,d,e)$ and set $s=b+c$. Nonnegativity of all subgroup linear-character order reports reduces to
+
+$$
+a,\ e,\ a+d,\ s,\ s+d,\ b+d+e,\ c+d+e\ge0.
+$$
+
+These seven entries come from the trivial character and the listed induction rows; the remaining reports are nonnegative integer sums of them. In detail, the trivial rows for $W,C_3,C_2$ give $p+2e,p+q+e,p+q+3e$, their nontrivial rows give $q+e,q+2e,2(q+e)$, and the regular row gives $p+3q+5e$, where $p=a+d,q=s+d$. If $h=s+d+e=0$, then $s+d\ge0$ and $e\ge0$ force $e=0,d=-s$. The last two entries become $-c,-b\ge0$; together with $s\ge0$, this gives $b=c=d=e=0$. The converse is immediate. Hence $\operatorname{ZL}(H)$ is equivalent to confining all nontrivial Artin divisors in the open strip to the critical line; the base factor remains separate.
+
+The complete integer projection of this model is exactly $a,h\ge0$ and the displayed interval for $r$, without a parity restriction. Necessity was proved above. Conversely, for any such integer triple, take
+
+$$
+e=\max(0,r-4h),\quad s=4h+e-r,\quad
+d=h-e-s,\quad b=\min(h,s),\quad c=s-b.
+$$
+
+If $r\le4h$, then $e=0$, $0\le s\le2h$, and $s\le h+a$; if $r\ge4h$, then $s=0$, $0\le e\le h$, and $e\le h+a$. In both cases $s+e\le h+a$ and $0\le b,c\le h$, so all seven reports are nonnegative and $r=3s+4d+5e$. The vectors $(1,1,1,-1,0)$, $(0,1,0,0,0)$, and $(0,0,0,0,1)$ have $h=1$ and respectively $r=2,3,5$, proving sharpness of the general lower bound, the $a=0$ lower bound, and the upper bound, without asserting arithmetic realization. The vector $(0,-1,1,1,0)$ also satisfies all seven reports, with $a=0,h=1,r=4$, but has a three-dimensional Artin pole. Even a simple zero of this input therefore need not exclude on-line Artin poles.
+
+Minimality of fifteen is restricted to the universal observation model of a **single Hecke function induced from a subgroup linear character**. By Lagrange, proper subgroup orders above four can only be $5,6,10,12,15,20,30$; the last three would embed the simple group $A_5$ into a symmetric group of order below sixty through the coset action, so are impossible. An order-twelve subgroup must fix a point in the natural five-point action and is therefore $A_4$; order-ten and order-six subgroups normalize their unique Sylow five- and three-subgroups, giving $D_5,S_3$. Thus the complete induced rows at field indices below fifteen are as follows, listing repeated conjugate-character rows once.
+
+| Field index | Subgroup | Induced rows |
+| ---: | --- | --- |
+| 1 | $A_5$ | $(1,0,0,0,0)$ |
+| 5 | $A_4$ | $(1,0,0,1,0)$; $(0,0,0,0,1)$ |
+| 6 | $D_5$ | $(1,0,0,0,1)$; $(0,1,1,0,0)$ |
+| 10 | $S_3$ | $(1,0,0,1,1)$; $(0,1,1,1,0)$ |
+| 12 | $C_5$ | $(1,1,1,0,1)$; $(0,1,0,1,1)$; $(0,0,1,1,1)$ |
+
+Every row misses a nontrivial irreducible coordinate. Taking that genuine irreducible as the order vector gives $a=0$, all reports nonnegative, the selected input order zero, and the relative regular order positive. Thus even with the base known nonzero, no smaller-index single row universally detects all nontrivial factors. This leaves the degree-twenty minimum for a single **subfield zeta** unchanged and gives neither an arithmetic counterexample nor a conductor or runtime lower bound.
+
+### Exact conductor saving: removing the whole quintic factor {#sec-ou-appb-a5-conductor-comparison}
+
+The comparison between fifteen and twenty extends to conductors and archimedean factors, beyond field degree alone. This remains a manual derivation (`ARGUED`). Retain $E=M^A$, $F_3=M^C$, $F_2=M^W$, and $E_2=M^{\ker\psi}$; all field degrees in this comparison are relative to $k$. Let $D_X=|\operatorname{disc}(X/\mathbb Q)|$, let $\mathfrak f_\psi$ be the finite conductor of the primitive Hecke character attached to the quadratic extension $E_2/F_2$, and put $q_H=D_{F_2}N_{F_2/\mathbb Q}(\mathfrak f_\psi)$. The preceding $Z_3=PQT$ and $H=QT$ already give the full identity; the conductor comparison is
+
+$$
+\begin{aligned}
+\zeta_{F_3}&=H\zeta_E,\\
+q_H&=\frac{D_{E_2}}{D_{F_2}}
+    =\frac{D_{F_3}}{D_E},\\
+D_{E_2}D_E&=D_{F_3}D_{F_2}.
+\end{aligned}
+$$
+
+The conductor identities include wild ramification. To prove them, the preceding induced-character rows give an actual complex representation direct sum
+
+$$
+\operatorname{Ind}_C^G1\simeq
+\eta\oplus\operatorname{Ind}_A^G1,
+\qquad\eta=\operatorname{Ind}_W^G\psi.
+$$
+
+In characteristic zero, equal characters determine isomorphic representations; inertia invariants and Frobenius determinants recover all local factors of the first identity. At a finite prime $v$ of $k$, write $G_i$ for the lower ramification groups in a completion of $M$, with inertia $G_0$. The Artin conductor exponent of a finite-image complex representation $U$ is
+
+$$
+a_v(U)=\sum_{i\ge0}\frac{|G_i|}{|G_0|}
+       \bigl(\dim U-\dim U^{G_i}\bigr).
+$$
+
+Only finitely many terms are nonzero. Each is additive under direct sums, including the contributions from every higher ramification group; checking tame inertia alone would not suffice. Conductor-discriminant for permutation representations and the induction formula, with $\mathfrak d_{X/k}$ denoting the relative discriminant ideal, give
+
+$$
+\begin{aligned}
+\mathfrak d_{F_3/k}
+ &=\mathfrak f_k(\eta)\mathfrak d_{E/k},\\
+\mathfrak f_k(\eta)
+ &=\mathfrak d_{F_2/k}N_{F_2/k}(\mathfrak f_\psi).
+\end{aligned}
+$$
+
+Taking absolute ideal norms and using $D_X=D_k^{[X:k]}N_{k/\mathbb Q}(\mathfrak d_{X/k})$ yields $D_{F_3}/D_E=D_k^{15}N_{k/\mathbb Q}(\mathfrak f_k(\eta))=q_H$. The base discriminant powers cannot be omitted for general $k$. Quadratic conductor-discriminant gives $\mathfrak f_\psi=\mathfrak d_{E_2/F_2}$; the discriminant tower $D_{E_2}=D_{F_2}^2N_{F_2/\mathbb Q}(\mathfrak f_\psi)$ proves the remaining equalities. These use the classical Artin conductor and conductor-discriminant theorems ([Serre, Local Fields, VI §§2–3](https://doi.org/10.1007/978-1-4757-5673-9)); the preceding zero argument does not supply Lean verification of these arithmetic interfaces.
+
+The same direct sum controls infinity. Use $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ and $\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)=\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)$, with $\Lambda_X(s)=D_X^{s/2}\Gamma_{\mathbb R}(s)^{r_1(X)}\Gamma_{\mathbb C}(s)^{r_2(X)}\zeta_X(s)$ and the corresponding primitive Hecke completion. Then $\Lambda_{F_3}=\Lambda_H\Lambda_E$ as a meromorphic identity, without pointwise division at poles. For $k=\mathbb Q$, complex conjugation $c$ is trivial or an involution; the three representations have involution traces $0,-1,1$. The two real-shift multiplicities are $(\dim U\pm\operatorname{tr}c)/2$, giving
+
+| $c$ | $F_3$ signature $(r_1,r_2)$ | Real gamma shifts of $H$ | $E$ signature $(r_1,r_2)$ |
+| --- | --- | --- | --- |
+| $1$ | $(20,0)$ | $0$ fifteen times | $(5,0)$ |
+| $2A$ | $(0,10)$ | $0$ seven times, $1$ eight times | $(1,2)$ |
+
+Thus the quadratic input removes the entire quintic discriminant factor and five **real** gamma factors. In the second row, $E$ has three shifts $0$ and two shifts $1$; these are not five complex gamma factors. For general $k$, apply the same calculation at each real place. Each complex place contributes $\Gamma_{\mathbb C}^{20}$, $\Gamma_{\mathbb C}^{15}$, and $\Gamma_{\mathbb C}^{5}$, respectively, saving $5[k:\mathbb Q]$ real factors in total.
+
+To make analytic size checkable, fix $\mathcal C_U(t)=q_U\prod_\mu(1+|1/2+it+\mu|)$, where $t\in\mathbb R$, the real gamma shifts $\mu$ are listed with multiplicity, and $q_{\zeta_X}=D_X$. This convention is exactly multiplicative here. Still taking $k=\mathbb Q$, put $u=1+\sqrt{t^2+1/4}$ and $v=1+\sqrt{t^2+9/4}$. Then
+
+$$
+\frac{\mathcal C_{Z_3}(t)}{\mathcal C_H(t)}
+=\mathcal C_P(t)
+=\begin{cases}D_Eu^5,&c=1,\\D_Eu^3v^2,&c\in2A,\end{cases}
+\qquad\ge D_E(1+|t|)^5.
+$$
+
+The ratio is asymptotic to $D_E|t|^5$ as $|t|\to\infty$. This compares conductor and archimedean size under the stated normalization, rather than measuring runtime. Constructing the fields and primitive character, obtaining their data, and certifying zeros require separate cost analysis. The base-field input and the quadratic detector's on-line Artin pole obstruction remain.
+
+| Choice | Relative degree of intermediate field | Inputs equivalent to $\operatorname{ZL}(\zeta_M)$ |
+| --- | ---: | --- |
+| One subfield zeta | 20 | $\operatorname{ZL}(Z_3)$ |
+| One quadratic Hecke function, with base separate | 15 | $\operatorname{ZL}(\zeta_k)$ and $\operatorname{ZL}(H)$ |
+| The three quintic-cutout functions below | 12 | $\operatorname{ZL}(Z),\operatorname{ZL}(U),\operatorname{ZL}(V)$ |
+
+For $k=\mathbb Q$, the frozen [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the base input; off the line $a=0$, sharpening the bounds to $3h\le r\le5h$. The normal closure of $F_2$ is $M$. This quadratic Hecke function over a nonnormal degree-fifteen field is not a rational Dirichlet function certified by Dirichlet GRH; its zero location remains `OPEN`. For general $k$, base-field GRH is also a separate input. This self-contained manual comparison adds no green certification.
 
 ## One A5 extension and three Hecke functions {#sec-ou-appb-a5-quintic-cutout}
 
