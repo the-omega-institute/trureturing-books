@@ -161,6 +161,22 @@ $$
 
 固定 $t>0$ 时，锚点份额每增加 $\Delta p$，两个二阶系数分别减少 $r^2t\Delta p/24$ 和 $Br^2t\Delta p/8$。误差界同时适用于 $p=0$、$p=1$、$t=1$，以及趋近零的正尺度。证明在外侧比例为一的切片上把 $x/\eta$ 限制在正的固定区间，再清去驻点方程中的逆平方奇性。首项代价在其最优点有二次增量，因而内侧比例的一阶误差对最优代价只产生二阶影响。
 
+### 最优内侧比例的变号尺度
+
+固定总公差时，把份额移向锚点会降低最优代价。最优内侧比例的变化方向取决于取样尺度。
+
+::: {.theorem #thm-app-m-nyman-anchor-share-crossover title="锚点份额的精确变号尺度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover.weighted_anchor_share_crossover"}
+存在函数 $T$。对 $0<\eta\le1/32$，有 $0<T(\eta)\le1$。固定 $\gamma>0$、$0<t\le1$ 与 $0\le p_1<p_2\le1$，取 $\alpha_i=\gamma\eta^3p_i$、$\beta_i=\gamma\eta^3(1-p_i)$。从两组公差下各取一个原加权逆算子代价的合法最优设计，记其内侧比例为 $x_i$，代价为 $m_i$。则 $m_2<m_1$，且
+$$
+x_2<x_1 \iff t>T(\eta),\qquad
+x_2=x_1 \iff t=T(\eta),\qquad
+x_2>x_1 \iff t<T(\eta).
+$$
+当 $\eta\downarrow0$ 时，$T(\eta)/\eta^2\to4\cdot2^{2/3}$。
+:::
+
+外侧比例为一时，同一内侧比例上的代价差与份额差成正比，且该差对内侧比例的导数恰有一个零点。各分配方案在该点有共同斜率。最优点位于严格凸区间，因而共同斜率的符号决定最优比例的变化方向。把导数零点写成 $x=v/(1+v)$，其尺度为 $t=4v^2(1-v^2)$。在变号点所在区间，共同斜率为零的方程可化为关于 $v$ 的严格单调方程，其去除逆立方因子后的零端点值为 $2$。
+
 ## 移动上限与临界切线
 
 当上限变量 $r=\sqrt{1-t}$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
