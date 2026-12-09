@@ -163,9 +163,141 @@ $$
 
 This also holds for every $F_n$, however large the inserted $M$. Finitely many shifted-function readings can also be included as extra samples in $W$. Neither the strict Hermite–Biehler inequality nor finite positive definite kernels alone require the unshifted zeros to be simple.
 
+## Every pair of heights can pass while three heights fail {#sec-appm-pairwise-pick-localization}
+
+The real-zero products above give positive definite matrices of every order without ensuring simplicity. To use positivity in the reverse direction to localize zeros on the real axis, matrix size also matters: even exact tests at **every pair** of safe imaginary-axis heights can miss nonreal zeros. The following complete manual derivation makes no additional Lean verification claim. Here we temporarily enlarge the comparison class to real-even entire functions allowing nonreal zeros.
+
+For $a,b>0$, define the normalized quartic and its readings by
+
+$$
+\begin{aligned}
+Q(z)&=\frac{((z-a)^2+b^2)((z+a)^2+b^2)}{(a^2+b^2)^2},&
+h&=-Q'/Q,\\
+c&=a^2-b^2,& k&=4a^2b^2,\\
+D(y)&=(y^2+c)^2+k,&
+d(y)&=\frac{\operatorname{Im}h(iy)}y
+=\frac{4(y^2+c)}{D(y)}.
+\end{aligned}
+$$
+
+$Q(0)=1$, and its four zeros $\pm a\pm ib$ are nonreal and simple. Take distinct imaginary-axis probes only at $y_i>b$, using the matrix relative to the **original real axis**,
+
+$$
+P_{ij}=\frac{h(iy_i)-\overline{h(iy_j)}}{i(y_i+y_j)}
+=\frac{y_i d(y_i)+y_j d(y_j)}{y_i+y_j}.
+$$
+
+The denominator remains $y_i+y_j$, without shifting the origin to the strip boundary. This family has a sharp threshold: all distinct two-height matrices are positive semidefinite if and only if $a\ge2b$. In that range they are all positive definite, whereas **every** distinct three-height matrix has exactly two positive eigenvalues and one negative eigenvalue. The quantifiers concern imaginary-axis probes throughout $y>b$, not arbitrary complex nodes or a different lower cutoff.
+
+**The exact two-height threshold.** Expanding the numerator of $Q$ gives $z^4-2cz^2+(a^2+b^2)^2$; differentiation gives $h(iy)=iyd(y)$. Since $y^2+c>a^2>0$, every one-height reading is positive. A general two-height matrix satisfies
+
+$$
+\det P_2=-\frac{(d(x)-d(y))(x^2d(x)-y^2d(y))}{(x+y)^2}.
+$$
+
+Put $A=(x^2+c)(y^2+c)$. Substitution and separate common-denominator factorizations of the two differences give
+
+$$
+\det P_2=
+\frac{16(x-y)^2(A-k)\{cA+k(x^2+y^2+c)\}}
+{D(x)^2D(y)^2}.
+$$
+
+If $a\ge2b$, then $c>0$, $A>a^4\ge k$, and the second bracket is positive, so distinct heights give a positive definite matrix. Conversely, if $0<a<2b$, let $x,y$ approach $b$ from above. The two sign-determining factors tend respectively to
+
+$$
+\begin{aligned}
+A-k&\longrightarrow a^2(a^2-4b^2)<0,\\
+cA+k(x^2+y^2+c)&\longrightarrow
+a^2(a^4+3a^2b^2+4b^4)>0.
+\end{aligned}
+$$
+
+Continuity retains these signs in a neighborhood. Choose distinct $x,y>b$ there to obtain a negative determinant. Although $(x-y)^2=0$ at the limiting coincident pair, the sign at nearby distinct probes is strictly negative. This also proves that equality $a=2b$ belongs to the positive definite regime.
+
+**A negative direction at three heights.** Write
+
+$$
+V=\prod_{i<j}(y_j-y_i),\quad S=\sum_i y_i^2,\quad
+E=\sum_{i<j}y_i^2y_j^2,\quad T=\prod_i y_i^2.
+$$
+
+The exact identity is
+
+$$
+\det P_3=-\frac{64kV^2\{(c^2+k)(c^2-k+cS+E)+cT\}}
+{\prod_{i=1}^3D(y_i)^2}.
+$$
+
+To verify it, put $v(y)=(1,y,y^2,y^3)^T$ and
+
+$$
+M=\begin{pmatrix}
+c(c^2+k)&0&c^2+k&0\\
+0&c^2-k&0&c\\
+c^2+k&0&c&0\\
+0&c&0&1
+\end{pmatrix}.
+$$
+
+Multiplication by $x+y$ and expansion give $P(x,y)=4v(x)^TMv(y)/(D(x)D(y))$. Let $W$ have rows $v(y_i)^T$, and let $e_1,e_2,e_3$ be the elementary symmetric polynomials in the three heights. The signed maximal minors of $W$ are $V$ times the coefficients of $\prod_i(t-y_i)$, up to one common sign. The Cauchy–Binet expansion therefore gives
+
+$$
+\begin{aligned}
+q&=(-e_3,e_2,-e_1,1)^T,\\
+\det(WMW^T)&=V^2q^T\operatorname{adj}(M)q,\\
+q^T\operatorname{adj}(M)q
+&=k(c^2+k)\{k-(e_2-c)^2-ce_1^2+2e_1e_3\}-kce_3^2\\
+&=-k\{(c^2+k)(c^2-k+cS+E)+cT\}.
+\end{aligned}
+$$
+
+The penultimate line follows from the even-coordinate and odd-coordinate $2\times2$ blocks of $M$, whose determinants are $-k(c^2+k)$ and $-k$. For the last line use $S=e_1^2-2e_2$, $E=e_2^2-2e_1e_3$, and $T=e_3^2$. Restoring the three factors $4/D(y_i)^2$ gives the stated determinant.
+
+When $a\ge2b$, we have $c>0$ and $y_i^2>b^2$, so
+
+$$
+c^2-k+cS+E>
+c^2-k+3cb^2+3b^4
+=a^4-3a^2b^2+b^4\ge5b^4>0.
+$$
+
+For the last step put $u=a^2/b^2\ge4$ and use $u^2-3u+1-5=(u-4)(u+1)\ge0$. All remaining factors are positive, and distinct heights give $V\ne0$, hence $\det P_3<0$. Its leading two-height block is positive definite and its Schur complement is negative, proving inertia exactly $(2,1)$. The first failing matrix size in this family is three.
+
+**One counterexample with an infinite real spectrum.** At $a=2,b=1$ and heights $2,3,4$, direct substitution gives
+
+$$
+\begin{aligned}
+P&=\begin{pmatrix}
+28/65&229/650&524/1885\\
+229/650&3/10&919/3770\\
+524/1885&919/3770&76/377
+\end{pmatrix},\\
+\det P&=-\frac{3024}{1154798125},\\
+w&=(30455,-86640,62611)^T,&
+w^TPw&=-\frac{26115264}{13}=-\gamma<0.
+\end{aligned}
+$$
+
+For $R>0$, let $H_R(z)=\prod_{n\ge0}(1-z^2/(R2^n)^2)$. Its inverse-square sum is $4/(3R^2)$, so the product converges locally uniformly and has infinitely many distinct simple real zero pairs. The imaginary-axis kernel of one real pair $\pm t$ is
+
+$$
+K_t(ix,iy)=\frac{2(t^2+xy)}{(t^2+x^2)(t^2+y^2)}.
+$$
+
+This is the positive semidefinite Gram kernel of the two real-root features. Each feature has modulus at most $1/t$, so each entry has absolute value at most $2/t^2$. The paired logarithmic-derivative series converges locally off the divisor and gives kernel additivity. Thus all two-height matrices for $F=QH_R$ remain positive definite, while every added kernel entry has absolute value at most $8/(3R^2)$. At the chosen triple,
+
+$$
+w^TP_Fw\le-\gamma+\frac{8\lVert w\rVert_1^2}{3R^2}.
+$$
+
+At $R=400$ the added upper bound is $2691187203/5000<26115264/13$, so this fixed triple still has a negative direction. This one normalized real-even entire function has only simple zeros in $|\operatorname{Im}z|\le1$ yet passes every two-height test. An arbitrary real-spectrum factor may mask a negative direction; only the chosen triple is retained, without transferring the quartic's every-triple assertion to the product.
+
+The explicit dyadic product $H_R$ has order zero: split $\sum_n\log(1+r^2/(R2^n)^2)$ at $2^n\le r/R$. There are $O(\log(e+r/R))$ terms each at most $O(\log(e+r/R))$, followed by a bounded geometric tail, giving an $O(\log^2(e+r/R))$ bound for the logarithmic maximum modulus. Alternatively, take a sufficiently remote tail of [the order-one product $F_*$ below](#sec-appm-finite-jets-arithmetic-boundary). Then $2\sum_{t>R}m_t/t^2\to0$ retains the same negative vector. Removing finitely many real pairs and adding the quartet changes the count by only $O_R(1)$, preserving its order-one growth and existing counting main term. This preserves neither an Euler product, an arithmetic explicit formula, nor identity with the same $\Xi$ function. The example identifies the matrix quantifiers needed for localization; it neither challenges the established classical RH and Dirichlet GRH proofs nor decides actual zero simplicity or general Hecke, Dedekind, or Artin GRH.
+
 ## When infinitely many exact readings determine every multiplicity {#sec-appm-infinite-pick-uniqueness}
 
-The finite-sampling obstruction does not imply that infinite sampling also fails. Continue with the paired-product class above, write $a_j=u_j^{-1/2}$, and normalize the two functions being compared by $F(0)=G(0)=1$. Put
+The finite-sampling obstruction does not imply that infinite sampling also fails. Return to the real-zero paired-product class above, write $a_j=u_j^{-1/2}$, and normalize the two functions being compared by $F(0)=G(0)=1$. Put
 
 $$
 \begin{aligned}
