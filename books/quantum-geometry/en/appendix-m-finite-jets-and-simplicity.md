@@ -163,6 +163,91 @@ $$
 
 This also holds for every $F_n$, however large the inserted $M$. Finitely many shifted-function readings can also be included as extra samples in $W$. Neither the strict Hermite–Biehler inequality nor finite positive definite kernels alone require the unshifted zeros to be simple.
 
+## When infinitely many exact readings determine every multiplicity {#sec-appm-infinite-pick-uniqueness}
+
+The finite-sampling obstruction does not imply that infinite sampling also fails. Continue with the paired-product class above, write $a_j=u_j^{-1/2}$, and normalize the two functions being compared by $F(0)=G(0)=1$. Put
+
+$$
+\begin{aligned}
+h_F(iy)&=iS_F(y),&
+S_F(y)&=\sum_j\frac{2m_jy}{a_j^2+y^2}>0,\\
+d_F(y)&=K_F(iy,iy)=\frac{S_F(y)}y
+=\sum_j\frac{2m_j}{a_j^2+y^2},& y&>0.
+\end{aligned}
+$$
+
+Thus one diagonal reading determines the full complex value $h_F(iy)=iyd_F(y)$. This uses the real-even paired structure; a diagonal reading of a general Pick function does not determine its real part.
+
+Let the heights $y_n>0$ be pairwise distinct and satisfy
+
+$$
+\sum_{n\ge1}\frac{y_n}{1+y_n^2}=\infty.
+$$
+
+If $d_F(y_n)=d_G(y_n)$ for every $n$, then $F=G$, including every zero multiplicity. Here is the complete manual proof, with no additional Lean verification claim.
+
+Every paired summand of $h_F$ has positive imaginary part in the upper half-plane, so $\operatorname{Im}h_F>0$. The Cayley transform
+
+$$
+B_F(z)=\frac{h_F(z)-i}{h_F(z)+i},\qquad
+|h_F+i|^2-|h_F-i|^2=4\operatorname{Im}h_F>0
+$$
+
+is holomorphic and satisfies $|B_F|<1$. Hence $D=B_F-B_G$ is holomorphic, bounded by two, and vanishes at every $iy_n$.
+
+First establish the finite division estimate. If a holomorphic function $f$ on the unit disk satisfies $|f|\le C$ and $f(b)=0$, division by $b_b(w)=(w-b)/(1-\bar b w)$ has a removable singularity. On $|w|=r>|b|$, the quotient is bounded by $C/\min_{|w|=r}|b_b(w)|$; the maximum principle carries this bound inside the circle. As $r\uparrow1$, the denominator tends uniformly to one, so the quotient remains bounded by $C$. Divide successively at distinct zeros and map the disk back to the upper half-plane. For every finite $N$ this gives
+
+$$
+|D(z)|\le2\prod_{n=1}^N
+\left|\frac{z-iy_n}{z+iy_n}\right|,
+\qquad \operatorname{Im}z>0.
+$$
+
+Fix $z=x+iv$ with $v>0$. Unless it is a sample node, let $r_n\in(0,1)$ denote the successive factor moduli. Then
+
+$$
+1-r_n^2=\frac{4vy_n}{|z+iy_n|^2},\qquad
+\log r_n\le-\frac{1-r_n^2}{2},\qquad
+|z+iy|^2\le2\max\{1,|z|^2\}(1+y^2).
+$$
+
+The assumed divergence forces $\sum_n(1-r_n^2)=\infty$, so the finite products tend to zero and $D(z)=0$; at sample nodes it already vanishes. The Cayley transform is invertible, hence $h_F=h_G$. Neither entire function vanishes in the upper half-plane, so $(F/G)'=0$ there. Taking $z=iy\to0$ and using normalization makes the constant ratio one. The entire identity theorem gives $F=G$ throughout the plane. Without normalization, only a constant ratio and the common zero divisor are determined.
+
+Integer heights $y_n=n$ satisfy the divergence condition because $n/(1+n^2)\ge1/(2n)$, although these sample nodes have no accumulation point in the upper half-plane. If the readings agree only at the first $N$ integer heights, the bound at $z=i/2$ is explicit:
+
+$$
+|B_F(i/2)-B_G(i/2)|
+\le2\prod_{n=1}^N\frac{2n-1}{2n+1}
+=\frac{2}{2N+1}.
+$$
+
+This bounds approximation of a transformed interior reading; it does not identify the function or certify global simplicity from finitely many samples. The divergence condition is sufficient. Its failure, for example at $y_n=2^n$, does not establish nonuniqueness in this paired-product class with positive integer weights.
+
+## Why fixed absolute noise still permits multiple zeros {#sec-appm-infinite-pick-noise}
+
+Uniqueness from infinitely many exact data and stable decisions from noisy data are different questions. Take a function $G$ in the same class with only simple zeros and $G(0)=1$, fix an integer $M\ge2$, and choose $T>0$ outside its positive zero support. Set
+
+$$
+G_T(z)=G(z)(1-z^2/T^2)^M.
+$$
+
+Its zeros at $\pm T$ have exact multiplicity $M$, and all other zeros remain simple. Normalization, real-even symmetry, inverse-square summability and infinite support persist. For $T>R$ the protected disk's zero divisor is unchanged, and $G_T\to G$ locally uniformly as $T\to\infty$ through values avoiding the old support. A finite polynomial factor also preserves any existing finite positive order. The positive-zero counts satisfy
+
+$$
+N_{G_T}(X)-N_G(X)=M\mathbf1_{\{X\ge T\}}.
+$$
+
+Thus any existing smooth counting main term and its $O(1)$ or larger error class persist, but the exact all-height count does not. The strict finite Pick positivity and shifted Hermite–Biehler inequality proved above hold for both functions.
+
+Nevertheless, at every $y>0$ exactly,
+
+$$
+d_{G_T}(y)-d_G(y)=\frac{2M}{T^2+y^2},\qquad
+\sup_{y>0}|d_{G_T}(y)-d_G(y)|=\frac{2M}{T^2}.
+$$
+
+The supremum is approached as $y\downarrow0$. Given any fixed absolute tolerance $\varepsilon>0$, choose $2M/T^2<\varepsilon$. The same all-height report $r(y)=d_G(y)$ is then compatible with both the simple $G$ and nonsimple $G_T$ under the error model $|r(y)-d(y)|\le\varepsilon$. A method sound for the whole comparison class therefore cannot certify global simplicity from this report and tolerance alone, even when the report covers every positive height. The two exact profiles differ at every height, so there is no conflict with exact uniqueness. Relative, weighted or height-dependent tolerances specify different inputs; this counterexample does not exclude them collectively.
+
 ## Explicit comparison classes and the arithmetic boundary {#sec-appm-finite-jets-arithmetic-boundary}
 
 Take $F(z)=\sin(\pi z)/(\pi z)$ with removable value one at zero. The [paired sine product](https://dlmf.nist.gov/4.22.E1) gives $u_j=1/j^2$ and $m_j=1$, so the base has order one and only simple zeros. Choose integer anchors beyond both the disk and every sample modulus, and half-integers $T_n\to\infty$; set $\epsilon_n=T_n^{-2}$ and use the tail satisfying the budget. The inserted points never coincide with old zeros. If $W$ has rational coefficients, the whole compensation formula admits exact rational checking.
