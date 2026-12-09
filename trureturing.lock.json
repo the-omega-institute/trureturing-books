@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1a994151cded1df3887da5236eb62d3dd2b3f04f",
-  "pinned_at": "2026-12-09T14:49:15Z",
+  "commit": "062079b4ac1d43666f66fa0466ede796725f0859",
+  "pinned_at": "2026-12-09T15:50:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2224,6 +2224,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:9df24ca4a150199c393ea94bfe1b81b1b8f384ecda05490c908119b6ade54a43",
+      "line": 83,
+      "signature": "theorem weighted_anchor_only_no_minimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedZeroInnerTolerance.weighted_zero_inner_transition",
+      "kind": "theorem",
+      "statement_id": "sha256:9df24ca4a150199c393ea94bfe1b81b1b8f384ecda05490c908119b6ade54a43",
+      "line": 250,
+      "signature": "theorem weighted_zero_inner_transition {α γ : ℝ} (hα : 0 < α) (hγ : 0 < γ) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic.optimizer_analytic_at_zero": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/ZeroScaleAnalytic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.ZeroScaleAnalytic.optimizer_analytic_at_zero",
@@ -2521,24 +2547,24 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_early_scale",
       "kind": "theorem",
-      "statement_id": "sha256:d37f6bbd107c691969839bac5037f900d946f13a673d576be52e5334ed22bd8e",
-      "line": 619,
+      "statement_id": "sha256:e7bc78b5cf21a7edd23402a5887ad7b7085381b4a6843a785284834377e9bd20",
+      "line": 680,
       "signature": "theorem weighted_outer_early_scale {α β γ t : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (ht : t ∈ Ioc 0 (1/2 : ℝ)) : let cost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedOuter",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedOuter.weighted_outer_endpoint_criterion",
       "kind": "theorem",
-      "statement_id": "sha256:d37f6bbd107c691969839bac5037f900d946f13a673d576be52e5334ed22bd8e",
-      "line": 386,
+      "statement_id": "sha256:e7bc78b5cf21a7edd23402a5887ad7b7085381b4a6843a785284834377e9bd20",
+      "line": 433,
       "signature": "theorem weighted_outer_endpoint_criterion {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
       "kind": "theorem",
-      "statement_id": "sha256:70699bf3a8460d24ae5b60ded1ef2ab50a8d3c482fa65f3ca3f59929179383f7",
-      "line": 511,
+      "statement_id": "sha256:9ba6bd1fd9a891cf72996dc91cc6a17e733840874e4f3b171b9f1cc7600f803d",
+      "line": 604,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
       "axioms": [
         "Classical.choice",
