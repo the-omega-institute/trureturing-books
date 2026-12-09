@@ -432,3 +432,74 @@ $$
                       \exp[-2M(h/\alpha)^2].
 $$
 Write $L_0=\log(e/\alpha)$ and choose $a_0>0$ with $2Ma_0^2\le1/2$. For $\alpha\le h\le a_0\alpha\sqrt{L_0}$ this spectral bound and the order contrast give ratio at least $c\theta^{-3/2}$. For larger $h$, the cusp bound and monotonicity of $h\log(e/h)$ give at least $c\theta^{-1}L_0^{3/2}$. Combining with the narrow widths proves the all-width lower bound. The detector constants in the finite-moment examples can depend on $m$.
+
+## An axisymmetric equatorial belt preserves the pulse {#ou-clock-frame-stratified-detector}
+
+Use the two calibrated cutoffs in the conditional retained-zero preparation. Assume the common post-return detector has bounded measurable, symmetric, uniformly elliptic coefficients and is antipodally covariant. Suppose its coefficients in the cylindrical height-longitude chart about the limiting added-pair output axis depend only on height in a fixed equatorial belt. Outside that belt the tensor may vary with both coordinates. With a sufficiently small fixed preparation cone, both isotropic contrast orders persist, including the added-pair term $\beta_{\rm add}^2\alpha^2/h^3$. The cone size can depend on the ellipticity and the calibrated profiles. At equal positive tilt the minimum sample ratio again has order $\theta^{-4/3}[\log(e/\theta)]^{2/3}$.
+
+**Sign of the limiting profile.** At transverse direction $+z$, the derivative of each profile has one constant signed coefficient times $(1-\xi^2)^{-1/2}$ on each quarter interval of $0<\xi<1$. The Arb replay gives $P(0),P(1/4),P(1/2),P(3/4)<-0.0002$ at both cutoffs. The last interval ends at $P(1)=0$, and the profile is even. Monotonicity on the constituent intervals therefore gives $P(\xi)<0$ on $|\xi|<1$. In a sufficiently small fixed cone, the normalized actual pulse $e_\alpha(\alpha\xi)$ is uniformly as close to this $P$ as desired for small $\alpha$. This follows from the axial ring integral and its uniform threshold continuity. Hence for any measurable coefficient $\lambda_0\le a(u)\le\Lambda_0$ in the belt,
+$$
+ -\int e_\alpha(u)a(u)^{-1}\,du\ge c\alpha .
+$$
+Indeed the limiting profile contributes at least $\alpha\Lambda_0^{-1}\int|P|$, and the uniform error contributes at most $2\alpha\lambda_0^{-1}$ times its size.
+
+**Normal flux for an axial detector.** First extend the axial belt tensor to an axial uniformly elliptic tensor on the whole sphere, interpolating with the round tensor away from the belt. Denote its positive generator by $B$. Cylindrical coordinates $(u,\varphi)$ have constant area density. In the belt write $a,b,d$ for the height, mixed, and longitude entries of its quadratic form matrix. They are bounded there, with $a$ bounded away from zero. The form on longitude mode $m$ is locally
+$$
+ a\left|f_m'+im(b/a)f_m\right|^2 + m^2(d-b^2/a)|f_m|^2 .
+$$
+Put $\kappa(u)=\int_0^u b/a$ and $f_m=e^{-im\kappa}g$. The modal differential expression in this gauge is $-(ag')'+m^2(d-b^2/a)g$.
+
+For a vector $f_m$ in the operator domain, in a smaller fixed belt and at a local width $r$ within the belt margins,
+$$
+ \|g'\|_\infty
+ \le C\left[r^{-3/2}\|f_m\|_2+
+          r^{1/2}(\|B_m f_m\|_2+m^2\|f_m\|_2)\right].
+$$
+The analogous bound for $\|g\|_\infty$ has powers $r^{-1/2}$ and $r^{3/2}$. To see the derivative estimate, let $q=ag'$. On an interval of length comparable to $r$, use the one-dimensional bound for $\|q\|_\infty$ in terms of $r^{-1/2}\|q\|_2+r^{1/2}\|q'\|_2$. The flux derivative is bounded in $L^2$ by $\|B_m f_m\|_2+C m^2\|f_m\|_2$. Testing the modal equation with a local cutoff times $\bar g$ bounds $\|q\|_2$ there by $C[r^{-1}\|g\|_2+r(\|B_m f_m\|_2+m^2\|g\|_2)]$. Sobolev's inequality on the same intervals gives the amplitude bound. These arguments concern weak derivatives and need only measurable coefficients.
+
+Global ellipticity gives $B_m\ge c m^2$ on each mode. For $f_m=e^{-h^2B_m}\psi_m$, set $r=h$ in the local bounds and use the spectral estimates for $B_m$, $|m|B_m$, and $|m|^3$ on heat images. The gauge derivative contributes only $|m|\,|\kappa'|\,|g|$. This gives each normal or angular derivative amplitude at most $C h^{-3/2}\|\psi_m\|_2$, uniformly in $m$. Parseval therefore gives
+$$
+ \operatorname*{ess\,sup}_{u\ {\rm in\ the\ smaller\ belt}}
+       \|\nabla e^{-h^2B}\psi(u,\cdot)\|_{L^2_\varphi}
+       \le C h^{-3/2}\|\psi\|_2 .
+$$
+
+**Matching pulse estimates.** Assume $h\ge K\alpha$ for a fixed large $K$. In the centered output chart the linear source is $X e_\alpha(u)=e_\alpha'(u)\sqrt{1-u^2}\,c(\varphi)$, with $c$ a normalized first longitude harmonic times a uniformly nonzero amplitude. The derivative bound on heat tests gives $\|e^{-h^2B}Xe_\alpha\|_2\le C\alpha h^{-3/2}$ by integration by parts on the sphere.
+
+For the lower bound choose an odd smooth compactly supported real function $\zeta$ with $\zeta(s)=s$ near zero, and write $A_0(u)=\int_0^u a^{-1}$. Use the test with height profile $h^{-1/2}\zeta(A_0(u)/h)$ and longitude factor $c(\varphi-\kappa(u))$. Denote it by $T_h$. It satisfies $\|T_h\|_2+\|h^2 B T_h\|_2\le C$, since its gauged normal flux equals $h^{-3/2}\zeta'(A_0(u)/h)$. On the pulse support this flux is exactly $h^{-3/2}$. Integration by parts in height shows that the pairing of $X e_\alpha$ with $T_h$ has magnitude at least $c\alpha h^{-3/2}$. The leading integral is $\int e_\alpha/a$. The factor $\sqrt{1-u^2}\cos\kappa(u)$ differs from one by $O(\alpha^2)$ there, and its weak derivative is $O(\alpha)$. These estimates absorb the phase and metric errors.
+
+Discard the part of $T_h$ with $h^2 B>M$. Its $L^2$ norm is $O(M^{-1})$ and its $B$-norm is $O(h^{-2})$. The one-mode bounds at $r=h/\sqrt M$ give local gradient amplitude at most $C h^{-3/2}M^{-1/4}$. Integration by parts bounds the change in the pairing by $C\alpha h^{-3/2}M^{-1/4}$. Choose $M$ large and fixed. On the retained subspace, applying the inverse heat operator costs at most $e^M$ in $L^2$. Duality gives $\|e^{-h^2B}Xe_\alpha\|_2\ge c\alpha h^{-3/2}$.
+
+For the actual finite turn, the first output axis differs from its limiting axis by $O(\varepsilon)$, and a turn of size $t\le\beta$ changes its height argument by $O(\varepsilon+t)$. At each fixed height $u$, the pulse difference is bounded pointwise by its height variation measure on $[u-C(\varepsilon+t),u+C(\varepsilon+t)]$. Integrating first in height and using Fubini gives an $L^1_uL^2_\varphi$ bound $C(\varepsilon+t)$ by the uniform variation. In the weak pairing for the finite turn, move that turn onto the pulse and apply the single-derivative test bound. The difference from the centered linear source multiplied by $\beta$ costs $C\beta(\varepsilon+\beta)h^{-3/2}$. Since $\beta=O(\alpha^2)$ and $\varepsilon/\alpha$ is sufficiently small, this absorbs into the pulse estimate. The regular part has squared contrast at most $C\beta^2\log(e/h)$ by the form comparison, and the separated cusp supplies the same lower order for the full contrast. When the pulse dominates this logarithm by a large fixed factor its lower bound survives addition of the regular part. These two cases give the sum of the two terms up to constants.
+
+**Localization to the given belt.** Let $B_*$ be the original generator, which agrees with $B$ on the belt. The heat multiplier has a cosine-wave representation with Gaussian time weight $(4\pi h^2)^{-1/2}e^{-t^2/(4h^2)}$. Insert a smooth time cutoff supported strictly before waves can travel from outside the belt into a smaller fixed belt. Finite propagation for symmetric uniformly elliptic divergence forms makes the two cutoff wave integrals agree on that smaller belt. For the remaining time tail, integration by parts once in the cosine integral bounds its multiplier times $1+|\sqrt B|$ by $C e^{-c/h^2}$, and the same bound holds for $B_*$. Form comparability controls the $L^2\to H^1$ norms of these tails. The finite pulse difference acts on this local $H^1$ error with norm at most $C\beta\sqrt\alpha$ by integration along the rotation and the pulse's $L^2$ bound. Hence the remote coefficient change costs at most $C\beta\sqrt\alpha\,e^{-c/h^2}$ in detected norm. It is absorbed by the logarithmic cusp term. The general cusp and regular estimates apply directly to $B_*$.
+
+Widths below $K\alpha$ use the previous form proof for measurable tensors. Order reversal uses its form proof at all widths. Positive density bounds transfer the resulting squared contrasts to Hellinger distance. The equal-tilt ratio now has its original wide-width order $\theta^{-2}h\log(e/h)+h^{-2}$, and minimizing in $h$ gives the stated sample ratio.
+
+### Dini continuity in longitude
+
+The same laws hold with measurable height dependence and a common longitude modulus $\omega$ on the belt satisfying $\int_0^1\omega(t)\,dt/t<\infty$. This includes any fixed positive longitude Hölder exponent and a uniform heightwise $L^2_\varphi$ bound on the longitude derivatives.
+
+Apply the partial Dini gradient estimate in cylindrical coordinates, with height as the measurable variable and with time-independent coefficients. On a cylinder of radius comparable to $h$ at positive time comparable to $h^2$, the homogeneous estimate and the Gaussian upper bound give
+$$
+ |\nabla_y K_{h^2}(x,y)|\le C h^{-3}\exp[-c\,\operatorname{dist}(x,y)^2/h^2]
+$$
+for source points in a smaller fixed belt. Symmetry gives the same bound for the output variable on that belt. Angular convolution gains $h$ in the $L^1_\varphi$ norm and Cauchy–Schwarz in height gains $h^{1/2}$. Contributions from outside the coordinate strip are exponentially small by the Gaussian. Thus the mixed heat-gradient bound is again $C h^{-3/2}\|\psi\|_2$. [Dong, Theorem 2.1](https://arxiv.org/abs/1201.5146)
+
+For the lower test, mollify $a,b$ in longitude at width $h$, denoting the results by $\widetilde a,\widetilde b$. Use $A(u,\varphi)=\int_0^u \widetilde a(s,\varphi)^{-1}\,ds$ and $T_h=h^{-1/2}\zeta(A/h)c(\varphi)$. Decompose $B_*T_h=G_h-\operatorname{div}F_h$, where
+$$
+\begin{aligned}
+ G_h&=-\partial_u(\widetilde a(T_h)_u)-\partial_\varphi(\widetilde b(T_h)_u),\\
+ F_h&=\big((a-\widetilde a)(T_h)_u+b(T_h)_\varphi,\,
+            (b-\widetilde b)(T_h)_u+d(T_h)_\varphi\big).
+\end{aligned}
+$$
+The normal term of $G_h$ uses the exact flux formula and has $L^2$ norm $O(h^{-2})$. Its angular term has norm $O(h^{-1}+h^{-2}\omega(h))$ by the mollifier derivative bound. On the support $|u|\le Ch$, the scaled flux $h^{3/2}F_h$ has sup norm $O(\omega(h)+h)$ and, in $h$-scaled longitude, modulus at distance $\delta\le1$ bounded by
+$$
+ C[\omega(h\delta)+(\omega(h)+h)\delta].
+$$
+Indeed $a-\widetilde a$ and $b-\widetilde b$ have increments bounded by $\omega(h\delta)+C\omega(h)\delta$. The factor $h^{3/2}(T_h)_u$ has bounded scaled longitude derivative. The scaled amplitude and derivative of $h^{3/2}(T_h)_\varphi$ are $O(\omega(h)+h)$ because $A_\varphi=O(\omega(h))$ and $h A_{\varphi\varphi}=O(\omega(h))$ on the support. The Dini integral of the displayed modulus tends to zero.
+
+Set $V_h=(I+h^2B_*)^{-1}(T_h+h^2G_h)$ and $z=V_h-T_h$. The scaled graph norm of $V_h$ is bounded. The shifted equation for $z$ has source $h^2\operatorname{div} F_h$. The resolvent heat integral and the Gaussian kernel gradient in the source variable give $\|z\|_\infty\le Ch\|F_h\|_\infty$. For time $t h^2$ below a fixed small time the gradient bound integrated over the source belt is $C/(h\sqrt t)$. For larger times split off a fixed short heat step. On $h$-scaled boxes, $Z=h^{1/2}z$ solves a stationary divergence equation with scalar source bounded by $\|Z\|_\infty$ and divergence flux $h^{3/2}F_h$. The partial Dini estimate gives $\|\nabla Z\|_\infty=o(1)$ on smaller boxes in the pulse belt, uniformly as $h$ shrinks. The error in the pulse pairing is therefore $o(\alpha h^{-3/2})$, using its $O(\alpha)$ mass. The signed weighted pairing for $T_h$ gives the same lower bound for $V_h$. [Dong, Theorem 2.1](https://arxiv.org/abs/1201.5146)
+
+For the part of $V_h$ on $h^2B_*>M$, represent the shifted inverse by its heat integral applied to the high projection of $(I+h^2B_*)V_h$. Split each heat time into two halves. The first gives $L^2$ damping $e^{-tM/2}$ and the second gives the local mixed gradient bound $C h^{-3/2}t^{-3/4}$ for small physical times and a bounded operator for larger times. Integration against $e^{-t}$ gives $C h^{-3/2}M^{-1/4}$ for the discarded gradient. A fixed cutoff $M$ and heat inversion on its retained spectrum give the pulse lower bound. With the mixed gradient upper and finite-turn estimates, the separated cusp supplies the full contrast law.
