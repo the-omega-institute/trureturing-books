@@ -63,6 +63,78 @@ In [@prop-two-axis-finite-word], each step chooses any continuous angle from $\m
 **The point nearest the target, and its word.** With $L \le 10$ there are $64$ reachable points. The amber target is at $\theta = 110^\circ$, $\varphi = 200^\circ$: the nearest reachable point is reached by the word $HTHTTTTTH$, $17.04^\circ$ away (the magenta arc); in this direction the flat polytope has support height $h = 0.956$, and the radial gap to the sphere is $1 - h = 0.044$ (the magenta piece of radius).
 :::
 
+**Exact covering geometry at small word budgets.** Use the north-pole initial state $Z=(0,0,1)$, write $X=(1,0,0)$, $Y=(0,1,0)$ and put $d=\sqrt2$, $a=1/d$, $b=d-1$. The Bloch actions are
+
+$$
+H(x,y,z)=(z,-y,x),\qquad T(x,y,z)=(a(x-y),a(x+y),z).
+$$
+
+Appending a letter applies that rotation last. The [finite-orbit membership theorem](lean:D5/S3/Geometry/FiniteGateOrbit/Covering.mem_orbit_iff) identifies the recurrence $S_{L+1}=S_L\cup HS_L\cup TS_L$ with the endpoints of exactly the words of length at most $L$, including the empty word. Write
+
+$$
+h_L(u)=\max_{s\in S_L}u\cdot s,\qquad m_L=\min_{\|u\|=1} h_L(u).
+$$
+
+The signed support margin $m_L$ can be negative when the origin is outside the hull.
+
+::: {.theorem #thm-gate-orbit-covering-support title="Covering radius and centered ball criterion" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.coveringRadius_eq D5/S3/Geometry/FiniteGateOrbit/Covering.closedBall_subset_hull"}
+For every budget $L\in\mathbb N$,
+
+$$
+\varepsilon_L=\arccos(m_L),\qquad
+\overline B(0,r)\subseteq P_L\iff r\le m_L\quad(r\ge0).
+$$
+:::
+
+::: proof
+At each unit direction $u$, minimizing angular distance to a finite set of unit states is equivalent to maximizing the inner product. The function $\arccos$ decreases on $[-1,1]$, so taking the maximum over the compact sphere gives $\arccos(m_L)$. The convex hull is compact and convex. Its supporting halfspaces have bounds $h_L(u)$ in every unit direction, while the centered ball has support height $r$ in every such direction. Separation by a supporting halfspace gives the inclusion equivalence.
+:::
+
+::: {.theorem #thm-gate-orbit-exact-margins title="Sharp support margins through six letters" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.exact_margins"}
+The exact signed support margins for $L=0,1,\ldots,6$ are
+
+$$
+-1,\quad -\frac1{\sqrt2},\quad -\frac1{\sqrt{5-2d}},\quad
+-\frac1{\sqrt{5+2d}},\quad 0,\quad
+\frac1{\sqrt7},\quad\frac1{\sqrt{5-2d}}.
+$$
+:::
+
+::: proof
+The finite certificate uses first arrivals $F_L=S_L\setminus S_{L-1}$, with $F_0=\{Z\}$ and $S_{-1}=\varnothing$. A shortest word cannot have a shorter prefix reaching the same intermediate state, so $F_{L+1}=(HF_L\cup TF_L)\setminus S_L$. Applying the two exact coordinate maps gives the following successive layers.
+
+| $L$ | New states |
+| ---: | --- |
+| 0 | $Z$ |
+| 1 | $X$ |
+| 2 | $(a,a,0)$ |
+| 3 | $Y$, $(0,-a,a)$ |
+| 4 | $(-a,a,0)$, $-Y$, $(1/2,-1/2,a)$ |
+| 5 | $-X$, $(0,-a,-a)$, $(a,-a,0)$, $(a,0,a)$, $(a,1/2,1/2)$ |
+| 6 | $-Z$, $(-a,-a,0)$, $(1/2,-1/2,-a)$, $(0,a,a)$, $(1/2,1/2,a)$, $((1-a)/2,(1+a)/2,1/2)$ |
+
+For $L=0,1,2,3$, choose respectively $v=Z,(1,0,1),(1,b,1),(1,1,1+d)$. In each case $v\cdot s\ge1$ for every state and $v/\|v\|^2\in P_L$. The latter follows by a positive combination of states at equality $v\cdot s=1$. Thus $h_L(u)\ge-1/\|v\|$ for every unit $u$, with equality at $-v/\|v\|$. At $L=4$, the states $Y,-Y$ put zero in the hull while all $z$-coordinates are nonnegative. The direction $-Z$ gives height zero.
+
+For $L=5$, the hull contains a neighborhood of zero. It contains $\pm X,\pm Y,Z$ and a negative multiple of $Z$ on the segment joining $(0,-a,-a)$ to $Y$. Consider its polar $Q_L=\{v:s\cdot v\le1\text{ for all }s\in S_L\}$. The reciprocal of the largest norm in $Q_L$ is $m_L$. At $L=5$ the displayed states give $|x|,|y|\le1$, $-d-y\le z\le1$ and $|x|\le d-y$. When $y\le0$, the squared norm is at most $4$. When $0\le y\le b$, it is at most $1+b^2+(d+b)^2=13-6d<7$. When $b\le y\le1$, it is at most $(d-y)^2+y^2+(d+y)^2=4+3y^2\le7$. The vector $(b,1,-1-d)$ satisfies every polar inequality and has squared norm $7$.
+
+At $L=6$, the two poles and equatorial octagon give $|z|\le1$, $|x|,|y|\le1$ and $|x|+|y|\le d$. Hence $x^2+y^2\le1+b^2$ by maximizing the convex quadratic along the two possible interval endpoints. The squared norm is at most $5-2d$. The vector $(-1,b,-1)$ satisfies every polar inequality and attains this bound. This proves each sharp value.
+:::
+
+The table of first arrivals gives cumulative counts $1,2,3,5,8,13,19$. At length six the exact empty-cap radius is $\arccos(1/\sqrt{5-2\sqrt2})\approx47.27^\circ$, with a worst direction proportional to $(-1,\sqrt2-1,-1)$. At length five it is $\arccos(1/\sqrt7)$. The poles and equatorial octagon at length six already certify the same radius as the full nineteen-point orbit.
+
+::: {.theorem #thm-gate-orbit-wrapping-thresholds title="First centered hull thresholds" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.wrapping_thresholds"}
+For every $L\in\mathbb N$,
+
+$$
+0\in P_L\iff L\ge4,\qquad
+0\in\operatorname{int}P_L\iff L\ge5.
+$$
+:::
+
+::: proof
+At budgets zero through three the signed support margin is negative. At budget four it is zero, and at budget five it is positive. The hulls are nested under increasing word budget, so containment and interior containment persist.
+:::
+
 5. **Liu Hui's three-dimensional *gēyuánshù* analogy and state versus operator error**: Just as Liu Hui's third-century *circle-cutting method* (*gēyuánshù*) approximates a smooth circle by inscribed flat chords, increasing $L$ refines the inscribed chordal polytope $P_L$ inside $S^2$ (with three distinct layers in Figure 16, Panel II: finite vertices $\mathcal{S}_L$, flat chordal faces of $P_L$, and the sphere $S^2$). This is a pedagogical geometric analogy, not a historical claim about quantum compilation or the Solovay–Kitaev exponent. Finally, because the stabilizer circle of $\vv{r}_0$ hides one rotation angle around $\vv{r}_0$, the single-state covering error $\varepsilon_L$ on $S^2$ cannot replace the full operator compilation error $\delta(U, V) = \min_{\varphi}\norm{U - e^{i\varphi}V}_{\mathrm{op}}$ on $\mathrm{PU}(2)/\mathrm{SU}(2)$.
 
 ::: {.viz src="sphere-escape" preset="zu" height="500"}

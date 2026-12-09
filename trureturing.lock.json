@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "06b826c651427bf3061f6a626b3d688961e910bf",
-  "pinned_at": "2026-12-09T04:25:00Z",
+  "commit": "89df702f1cdda934e63029ce621e4ad1871304d9",
+  "pinned_at": "2026-12-09T05:09:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -10818,6 +10818,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.closedBall_subset_hull": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.closedBall_subset_hull",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 223,
+      "signature": "theorem closedBall_subset_hull (n : ℕ) (r : ℝ) (hr : 0 ≤ r) : closedBall (0 : Space) r ⊆ hull n ↔ r ≤ margin n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.coveringRadius_eq": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.coveringRadius_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 202,
+      "signature": "theorem coveringRadius_eq (n : ℕ) : coveringRadius n = Real.arccos (margin n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.exact_margins": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.exact_margins",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 346,
+      "signature": "theorem exact_margins (n : Fin 7) : margin n = ![-1, -1 / Real.sqrt 2, -1 / Real.sqrt (5-2*d), -1 / Real.sqrt (5+2*d), 0, 1 / Real.sqrt 7, 1 / Real.sqrt (5-2*d)] n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.mem_orbit_iff": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.mem_orbit_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 107,
+      "signature": "theorem mem_orbit_iff (n : ℕ) (v : Space) : v ∈ orbit n ↔ ∃ w : List Gate, w.length ≤ n ∧ endpoint w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.wrapping_thresholds": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.wrapping_thresholds",
+      "kind": "theorem",
+      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "line": 657,
+      "signature": "theorem wrapping_thresholds (n : ℕ) : ((0 : Space) ∈ hull n ↔ 4 ≤ n) ∧ ((0 : Space) ∈ interior (hull n) ↔ 5 ≤ n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result": {
       "module": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane",
       "name": "D5.S3.Geometry.FiniteGeometry.SingerTracePlane.result",
@@ -20862,8 +20927,8 @@
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingBiasedBell.biased_bell_calibration_obstruction",
       "kind": "theorem",
-      "statement_id": "sha256:9cba505e0ddad2861cd5927fd077f3403557723a8e808afde2e894c4d039a927",
-      "line": 706,
+      "statement_id": "sha256:b69c99aaa1b8ef21816a1b8151f0fb737aa3c771edad3e0927722a4338c361fc",
+      "line": 722,
       "signature": "theorem biased_bell_calibration_obstruction (axis : Fin 4) (μ : Fin 4 → ℝ) (hnn : ∀ a, 0 ≤ μ a) (htotal : ∑ a, μ a = 1) : let gap",
       "axioms": [
         "Classical.choice",
