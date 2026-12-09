@@ -394,6 +394,61 @@ $$
 
 现在取 $\rho=\theta^{10/7}$ 和 $J=\lceil\theta^{-22/7}\rceil$。目标量级为 $\theta^{18/7}$。低次贡献更小，高于 $J$ 的贡献至多与目标同阶。中间次数的逆谱隙至多为 $O(\theta^{-2})$，故 $n\ge T_*=\lceil C_*\theta^{-2}\log(1/\theta)\rceil$ 的贡献至多为 $C\mu(C)\theta^{-2}e^{-c\theta^2 T_*}$，取大 $C_*$ 即低于目标。$I-P$ 中不小于 $(N+1)^{-1}$ 的谱隙在 $n>N$ 的贡献至多为 $(N+1)\langle h_C,P^Nh_C\rangle=O(\rho^{5/2}/\theta)$。剩余的等价估计只涉及次数 $\lfloor1/\theta\rfloor<\ell\le J$、时间 $N<n<T_*$ 和小于 $(N+1)^{-1}$ 的谱隙。这些谱范围上的协方差非负。此约化使用原始离散旋转。由黎曼猜想输入下的保留零点密度上下界，所得观察界可转移到该制备模型。
 
+## 中间误差范围内的最优 $L^2$ 阶
+
+对原始两种等角垂直控制，观察振幅满足
+$$
+D_2(\theta,\varepsilon,L)\asymp L(\lambda\theta^{-1/2})^{4/7},
+\qquad \lambda=\varepsilon/L.
+$$
+这里 $\theta$ 充分小，且 $C_*\theta^4[\log(1/\theta)]^{7/2}\le\lambda\le c_*\theta^{9/4}$，其中 $C_*$ 固定且充分大，$c_*$ 固定且充分小。在三次误差下，量级为 $L\theta^{10/7}$。证明给出原始离散步行的完整球冠 Green 界 $C\rho^{5/2}/\theta$，适用于 $\theta^2[\log(1/\theta)]^2\le\rho\le a\theta$，其中 $a>0$ 为小绝对常数。
+
+### 交换独立的步段
+
+记 $A_e x=e\times x$ 为单位轴 $e$ 的反对称矩阵。将惰性步写成 $O_i=I+\theta B_i+E_i$，其中 $B_i$ 按步类型等于 $0,\pm A_u,\pm A_v$ 之一。各 $B_i$ 独立、中心化，且 $\|E_i\|\lesssim\theta^2$。令 $M_i=O_i\cdots O_1$。$M_i-I$ 的条件漂移至多为 $O(i\theta^2)$，鞅增量的期望平方和为 $O(i\theta^2)$。在 Frobenius 范数下有 $\mathbb E\|M_i-I\|^2\lesssim i\theta^2+i^2\theta^4$。展开乘积得
+$$
+M_q-I-\theta\sum_{i\le q}B_i
+ =\theta\sum_{i\le q}B_i(M_{i-1}-I)+\sum_{i\le q}E_iM_{i-1}.
+$$
+第一个和为鞅，由上述二阶矩控制。第二个和的范数为 $O(q\theta^2)$。令 $s=\theta\sqrt q$，当 $q\theta^2\to0$ 时，两项除以 $s$ 后都在 $L^2$ 趋零。
+
+当 $q\to\infty$ 时，$q^{-1/2}\sum B_i$ 的两项轴系数趋于协方差为 $I/4$ 的中心高斯。故对任意固定小 $\eta>0$，$M_q-I$ 落入 $sA_u$ 或 $sA_v$ 各自的 $\eta s$ 邻域的概率都有正下界。具体地，先用半径为 $\eta/2$ 的高斯邻域给首项概率取固定正下界，再扣去缩放余项超过 $\eta/2$ 的 Markov 上界。后者一致趋零。若一对独立的 $q$ 步字的两个乘积 $A,B$ 分别落入这两个邻域，称这对字有效。给定两个实际字组成的无序对，有效对的先后顺序为公平比特。互不相交的有效对的顺序比特条件独立，其他对的顺序可固定。令 $A$ 接近 $I+sA_u$、$B$ 接近 $I+sA_v$，正比特取乘积 $AB$，则
+$$
+AB-BA=[A-I,B-I]=s^2 A_{u\times v}+O(\eta s^2).
+$$
+
+### 三组符号
+
+取 $q=\lceil B_0\rho/\theta^2\rceil$，其中 $B_0$ 为大常数。将 $n$ 步分为三个长度约 $n/3$ 的连续段，依次保留原始符号、成对的 $q$ 步字和成对的 $Q$ 步字，其中
+$$
+L_n=\lceil\sqrt{1+n/q}\rceil,\qquad Q=\lceil DqL_n\rceil
+$$
+且 $D$ 为固定大常数。当 $n/q$ 超过足够大的固定常数时使用两类字对，使 $Q\le n/24$。其余 $n$ 使用前面的单组估计。在 $n\le c_0\theta^{-2}$ 内，两类字长均趋于无穷，且 $Q\theta^2\lesssim q\theta^2+\sqrt{q\theta^2}=o(1)$，所以有效概率都有一致正下界。给定无序对、无效对的顺序和多余步。对第一段给定步类型和其中一根轴的符号。余下的原始符号及两组顺序比特均独立公平。比特数量 $m_0,m_1,m_2$ 来自互不相交的步段，二项试验次数依次为 $n,n/q,n/Q$ 量级，成功率均有正下界。同一长度采用相同的判定规则与无条件字分布，因此在给定无序对之前具有二项分布。
+
+若一个字的所有前缀矩阵都在 $I$ 的固定小邻域 $\delta$ 内，称它为良好字。若起点满足 $|(u\times v)\cdot x|<1/2$，取轴坐标绝对值较大的轴为 $u$，并在第一段保留 $v$ 符号。把三组比特格分解为对称链，再将短字对的每条链切成至多含 $L_n$ 个顶点的连续段。由于 $m_1\le n/q$，切分后的链数至多为 $\binom{m_1}{\lfloor m_1/2\rfloor}+2^{m_1}/L_n\lesssim 2^{m_1}/\sqrt{m_1+1}$。
+
+比较同一组三条链乘积中的两个良好字。每组内部的符号改变方向一致。记三组带符号变化数为 $d_0,d_1,d_2$，其中 $|d_1|\le L_n$。把每对字合为一步，记两个字合并后的矩阵为 $A_i,B_i$。乘积之差展开为 $\sum_i A_N\cdots A_{i+1}(B_i-A_i)B_{i-1}\cdots B_1$。后缀与 $I$ 相距至多 $2\delta$，前缀至多 $\delta$。二者均为旋转，所以每项与 $B_i-A_i$ 的算子范数差至多为 $3\delta\|B_i-A_i\|$。这一界同时适用于原始符号和两种交换字长。令 $w=u\times v$，末态差为
+$$
+(2\sin\theta)d_0(v\times x)+\theta^2(qd_1+Qd_2)(w\times x)+E,
+\quad
+|E|\lesssim(\eta+\delta)\bigl(\theta|d_0|+\theta^2q|d_1|+\theta^2Q|d_2|\bigr).
+$$
+若 $d_2\ne0$，则 $Q|d_2|\ge DqL_n\ge Dq|d_1|$。故总有 $|qd_1+Qd_2|\gtrsim q|d_1|+Q|d_2|$。两切向方向的行列式为 $x\cdot(v\times w)=u\cdot x$。选轴的规则给出 $|u\cdot x|^2\ge (1-|w\cdot x|^2)/2\ge3/8$，所以下界覆盖整个区域。取小 $\eta,\delta$，主项控制误差。由 $\rho\le a\theta$ 和 $q\theta^2\ge B_0\rho$，两个不同的字的末态相距大于 $2\rho$。所以每组三条链的乘积至多有一个良好字进入球冠。
+
+条件概率至多为 $C[(m_0+1)(m_1+1)(m_2+1)]^{-1/2}$。对二项计数取平均并使用 $Q\asymp\sqrt{nq}$，得 $C(n+1)^{-1/2}(1+n/q)^{-3/4}$。在 $|w\cdot x|\ge1/2$ 的正则区域，原始两符号组的估计给出 $C/(n+1)$。故一致良好字上界为 $C b(n)$，其中
+$$
+b(n)=(n+1)^{-1}+(n+1)^{-1/2}(1+n/q)^{-3/4}.
+$$
+对无条件进入概率的上确界 $F(n)$ 使用前面的两段递推。若有一段良好，给定另一段，贡献至多为 $O(b(n))$。若两段均不良好，贡献至多为 $p_{\rm bad}(\lfloor n/2\rfloor)F(\lceil n/2\rceil)$。取小 $c_0$，使 $n\le T=\lfloor c_0\theta^{-2}\rfloor$ 时该不良概率至多为 $1/4$。由 $b(\lceil n/2\rceil)\le2^{5/4}b(n)$，归纳得 $F(n)\lesssim b(n)$。
+
+### 完整 Green 界
+
+协方差至多为 $\mu(C)F(n)$。求和至 $T$ 得 $O(\mu(C)\sqrt q)$。$b(n)$ 的第一项累积为 $O(\log(T+2))$，由 $\rho\ge\theta^2[\log(1/\theta)]^2$ 可吸收到 $\sqrt q$。第二项在 $q$ 前的和为 $O(\sqrt q)$，此后按 $n^{-5/4}$ 衰减，仍给同阶。另有 $\theta^{-2}b(T)\lesssim1+q^{3/4}T^{-1/4}\lesssim\sqrt q$。
+
+取 $J=\lceil\theta^{-5}\rceil$。前面的字网估计使不超过 $J$ 的次数的逆谱隙一致至多为 $C\theta^{-2}$。这些次数上，每个 $P$ 的谱值 $p$ 的尾权重 $p^{T+1}/(1-p)$ 至多为 $C\theta^{-2}p^T$。因此这些次数在 $T$ 后的协方差至多为 $C\theta^{-2}\langle h_C,P^Th_C\rangle\lesssim\mu(C)\sqrt q$。由球冠谐波尾界，更高次数在所有时间的贡献为 $O(\theta^{-2}\rho/J)=O(\rho\theta^3)$，在所述半径范围内至多为 $C\rho^{5/2}/\theta$。再用 $\mu(C)=\rho^2/4$ 和 $\sqrt q\asymp\sqrt\rho/\theta$，即得完整 Green 界。前面的短时下界表明，在原始轴端点达到同阶。
+
+对带符号的中心化 $f$，记其最大值为 $M$，在最大点作球冠。由球冠配对、Dirichlet 型和谱 Cauchy–Schwarz 不等式，$M\le L\rho+C\varepsilon\theta^{-1/2}\rho^{-3/4}$。取 $\rho=(\lambda\theta^{-1/2})^{4/7}$，预算条件保证它位于所述半径范围内。振幅参数为 $\rho$ 的小固定倍数的单周期脉冲给出匹配下界。这些估计适用于原始共同钟表返回。在黎曼猜想输入下，保留零点密度的一致正上下界将结果转移到六素数配对制备。
+
 ## 保留零点制备与有限配对读数
 
 将单位切向球按八个等高带和八个等方位扇区划分，每区归一化面积为 $1/64$。给区块编号，使地址取补对应对跖反射。用六素数保留零点律选区，并在选中区内独立均匀取方向。中性与主动设置共用同一初始方向进行配对读数。这项条件输入制备属于观察模型。[静态六素数地址律](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)

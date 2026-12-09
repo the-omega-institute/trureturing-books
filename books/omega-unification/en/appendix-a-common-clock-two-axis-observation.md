@@ -394,6 +394,61 @@ $$
 
 Now take $\rho=\theta^{10/7}$ and $J=\lceil\theta^{-22/7}\rceil$. The target is $\theta^{18/7}$. The low degrees contribute a smaller order and the degrees above $J$ contribute at most the target. For intermediate degrees the inverse gap bound is $O(\theta^{-2})$, so times $n\ge T_*=\lceil C_*\theta^{-2}\log(1/\theta)\rceil$ contribute at most $C\mu(C)\theta^{-2}e^{-c\theta^2 T_*}$, below the target for large $C_*$. Spectral gaps of $I-P$ at least $(N+1)^{-1}$ contribute in times $n>N$ at most $(N+1)\langle h_C,P^Nh_C\rangle=O(\rho^{5/2}/\theta)$. The remaining equivalent estimate concerns the degrees $\lfloor1/\theta\rfloor<\ell\le J$, times $N<n<T_*$ and gaps below $(N+1)^{-1}$. The covariances on these spectral ranges are nonnegative. This reduction uses the original discrete rotations. Its eventual consequence for observations transfers to the bounded retained-zero density under RH.
 
+## The sharp intermediate $L^2$ scale
+
+The two original equal-angle perpendicular controls have the sharp oscillation order
+$$
+D_2(\theta,\varepsilon,L)\asymp L(\lambda\theta^{-1/2})^{4/7},
+\qquad \lambda=\varepsilon/L,
+$$
+for all sufficiently small $\theta$ and $C_*\theta^4[\log(1/\theta)]^{7/2}\le\lambda\le c_*\theta^{9/4}$, with fixed large $C_*$ and small $c_*$. At cubic error this is $L\theta^{10/7}$. The proof bounds the full cap Green function of the original discrete walk by $C\rho^{5/2}/\theta$ for $\theta^2[\log(1/\theta)]^2\le\rho\le a\theta$, with small absolute $a>0$.
+
+### Exchanging independent blocks of steps
+
+Write $A_e x=e\times x$ for the skew matrix of a unit axis $e$. For each lazy step $O_i$, write $O_i=I+\theta B_i+E_i$, where $B_i$ is $0$ or one of $\pm A_u,\pm A_v$ according to its signed axis. The $B_i$ are independent and centered and $\|E_i\|\lesssim\theta^2$. Let $M_i=O_i\cdots O_1$. The conditional mean drift of $M_i-I$ has size $O(i\theta^2)$, and the martingale increments have squared sum in expectation $O(i\theta^2)$. In the Frobenius norm this gives $\mathbb E\|M_i-I\|^2\lesssim i\theta^2+i^2\theta^4$. Expanding the product difference gives
+$$
+M_q-I-\theta\sum_{i\le q}B_i
+ =\theta\sum_{i\le q}B_i(M_{i-1}-I)+\sum_{i\le q}E_iM_{i-1}.
+$$
+The first sum is a martingale, so the second-moment bound for $M_i-I$ controls its squared norm in expectation. The second sum has norm $O(q\theta^2)$. Together the remainder divided by $s=\theta\sqrt q$ tends to zero in $L^2$ as $q\theta^2\to0$.
+
+When also $q\to\infty$, the two axial coefficients of $q^{-1/2}\sum B_i$ converge to a centered Gaussian with covariance $I/4$. Thus $M_q-I$ has probability bounded below of lying within $\eta s$ of $sA_u$, and likewise of $sA_v$, for any fixed small $\eta>0$. For uniformity, first take the leading Gaussian probabilities in balls of radius $\eta/2$ about the two indicated centers. At all sufficiently large $q$ each has a fixed positive lower bound. Subtract the Markov bound on the rescaled remainder exceeding $\eta/2$, which tends uniformly to zero. An independent pair of $q$-step words is active if its two products $A,B$ meet these two respective conditions in some order. This event has probability bounded below uniformly. Condition on the unordered pair of actual words. Its order is a fair bit on the active event. Order bits of disjoint active pairs are conditionally independent. Inactive orders can be fixed. With $A$ close to $I+sA_u$ and $B$ close to $I+sA_v$, choose the positive bit to give product $AB$. The exact difference is
+$$
+AB-BA=[A-I,B-I]=s^2 A_{u\times v}+O(\eta s^2).
+$$
+
+### Three families of signs
+
+Set $q=\lceil B_0\rho/\theta^2\rceil$, with large fixed $B_0$. For $n$ steps use successive segments of approximately $n/3$ steps for original signs, pairs of $q$-step words and pairs of $Q$-step words, where
+$$
+L_n=\lceil\sqrt{1+n/q}\rceil,\qquad Q=\lceil DqL_n\rceil
+$$
+for fixed large $D$. Use the block pairs when $n/q$ exceeds a sufficiently large absolute constant, so that $Q\le n/24$. Otherwise the preceding single-family estimate suffices. Up to $n\le c_0\theta^{-2}$, both block scales tend to infinity and $Q\theta^2\lesssim q\theta^2+\sqrt{q\theta^2}=o(1)$. The probabilities of active pairs at both lengths are therefore bounded below. Condition on unordered pairs, inactive orders and unused steps. In the first segment condition on all types and the signs about one axis. The remaining original signs and the two order-bit families are independent and fair. The counts $m_0,m_1,m_2$ of the three families depend on disjoint segments. Their binomial trial counts have respective orders $n,n/q,n/Q$, each with success probability bounded below. At a fixed length every activation trial uses the same rule and the same unconditional word distribution, which gives the binomial law before conditioning.
+
+Call a word good when all its prefix matrices are within fixed small $\delta$ of $I$. For $|(u\times v)\cdot x|<1/2$, choose $u$ as the original axis with larger absolute coordinate at the starting point $x$, and keep $v$-signs in the first segment. Decompose each bit lattice into symmetric chains as above. Split each short exchange chain into consecutive pieces of at most $L_n$ vertices. For $m_1$ short bits this leaves at most $\binom{m_1}{\lfloor m_1/2\rfloor}+2^{m_1}/L_n\lesssim 2^{m_1}/\sqrt{m_1+1}$ chains, since $m_1\le n/q$.
+
+Compare two good words in any product of three chains. Each family's changes all have the same sign within that family. Let $d_0,d_1,d_2$ count the signed changes, so $|d_1|\le L_n$. Group each pair into one step and write $A_i,B_i$ for the grouped matrices of the two words. The product difference telescopes as $\sum_i A_N\cdots A_{i+1}(B_i-A_i)B_{i-1}\cdots B_1$. The suffix is within $2\delta$ of $I$ and the prefix within $\delta$. Because both are rotations, each summand differs from $B_i-A_i$ by at most $3\delta\|B_i-A_i\|$ in operator norm. This applies to original signs and both lengths of exchange blocks. With $w=u\times v$, the endpoint difference is
+$$
+(2\sin\theta)d_0(v\times x)+\theta^2(qd_1+Qd_2)(w\times x)+E,
+\quad
+|E|\lesssim(\eta+\delta)\bigl(\theta|d_0|+\theta^2q|d_1|+\theta^2Q|d_2|\bigr).
+$$
+If $d_2\ne0$, then $Q|d_2|\ge DqL_n\ge Dq|d_1|$. In all cases $|qd_1+Qd_2|\gtrsim q|d_1|+Q|d_2|$. The two tangent directions have determinant $x\cdot(v\times w)=u\cdot x$. Since the relabeling gives $|u\cdot x|^2\ge (1-|w\cdot x|^2)/2\ge3/8$, the lower bound holds throughout this region. For small fixed $\eta,\delta$ the main term dominates the error, and distinct words have separation greater than $2\rho$ since $\rho\le a\theta$ and $q\theta^2\ge B_0\rho$. Each product of chains therefore contributes at most one good word landing in the cap.
+
+The conditional probability among good words is at most $C[(m_0+1)(m_1+1)(m_2+1)]^{-1/2}$. Average over the binomial counts and use $Q\asymp\sqrt{nq}$ to obtain $C(n+1)^{-1/2}(1+n/q)^{-3/4}$. At regular points, where $|w\cdot x|\ge1/2$, the two-original-sign argument gives $C/(n+1)$ among good words. Thus the uniform good-word bound is $C b(n)$, where
+$$
+b(n)=(n+1)^{-1}+(n+1)^{-1/2}(1+n/q)^{-3/4}.
+$$
+Use the same two-half recurrence as above for the supremum $F(n)$ of unrestricted cap probabilities. One good half costs $O(b(n))$ by conditioning on the other half. Two bad halves cost at most $p_{\rm bad}(\lfloor n/2\rfloor)F(\lceil n/2\rceil)$. Choose $c_0$ so this bad probability is at most $1/4$ for $n\le T=\lfloor c_0\theta^{-2}\rfloor$. Since $b(\lceil n/2\rceil)\le 2^{5/4}b(n)$, induction gives $F(n)\lesssim b(n)$ up to $T$.
+
+### The full Green estimate
+
+The covariance is at most $\mu(C)F(n)$. Summing through $T$ gives $O(\mu(C)\sqrt q)$. The first term in $b(n)$ contributes $O(\log(T+2))$, absorbed by $\sqrt q$ since $\rho\ge\theta^2[\log(1/\theta)]^2$. The second term contributes $O(\sqrt q)$ up to $q$ and is summable beyond $q$ by its $n^{-5/4}$ decay. Also $\theta^{-2}b(T)\lesssim 1+q^{3/4}T^{-1/4}\lesssim\sqrt q$.
+
+The preceding word-net estimate bounds the degreewise inverse gap by $C\theta^{-2}$ through $J=\lceil\theta^{-5}\rceil$. On each spectral value $p$ of $P$ in those degrees, the tail weight $p^{T+1}/(1-p)$ is bounded by $C\theta^{-2}p^T$. The covariance after $T$ in those degrees is thus at most $C\theta^{-2}\langle h_C,P^Th_C\rangle\lesssim\mu(C)\sqrt q$. The higher-degree contribution over all times is $O(\theta^{-2}\rho/J)=O(\rho\theta^3)$ by the cap tail estimate, and this is bounded by $C\rho^{5/2}/\theta$ in the stated radius range. Since $\mu(C)=\rho^2/4$ and $\sqrt q\asymp\sqrt\rho/\theta$, the full Green estimate follows. The short-time lower bound above gives the same order at an original axis point.
+
+For centered signed $f$ with maximum $M$, place the cap at the maximum point. The cap pairing and the Dirichlet form give $M\le L\rho+C\varepsilon\theta^{-1/2}\rho^{-3/4}$ by spectral Cauchy–Schwarz. Set $\rho=(\lambda\theta^{-1/2})^{4/7}$, which fits the stated radius range under the budget conditions. The single-period witness with amplitude parameter a small fixed multiple of $\rho$ attains the matching lower bound. These estimates apply to the actual common-clock returns and transfer to the paired six-prime retained-zero preparation under RH by the bounded positive density comparison.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
