@@ -88,11 +88,17 @@ Set $\beta=0$, with $\alpha>0$ and $\gamma>0$. For every $0<t\le1$, the original
 In the transformed coordinates above, the normalized cost is bounded below by $3\alpha/(4a)$ and by $3\gamma/[4(b-a)]$. The anchor term keeps each sublevel set away from zero inner depth, and the outer term keeps it away from collision. A sublevel through any feasible point lies in a compact subset of the legal triangle, so the minimum is attained. The denominator of the outer term contains $b$ and $b-a$. Together they determine $(a,b)$, so their negative logarithms supply strict convexity along every nonconstant segment. The same nested triangles then give the exact depth cap. The radial comparison at scale $1/2$ puts the optimum at the outer cap there, so $v_*\ge1/2$. The scale-one endpoint comparison uses strict decrease of the anchor contribution when $\gamma\ge\alpha$, and an improvement into the interior when $\gamma<\alpha$.
 :::
 
-::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Nonattainment with only anchor uncertainty" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum"}
-If $\alpha>0$ and $\beta=\gamma=0$, the infimum on the legal triangle is finite and unattained for every $0<t\le1$.
+### Only the anchor reading has uncertainty
+
+::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Exact infimum and limiting collision depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
+Fix $0<t\le1$ and $\alpha>0$, and set $\beta=\gamma=0$. Put $u=\min(3/4,1-\sqrt{1-t})$. Over $0<x<y\le1$, the original weighted cost has the unattained infimum
+$$
+t^3\alpha\frac{4-3u+2u^2}{2u^3(1-u)}.
+$$
+A sequence of legal pairs approaches this infimum in cost exactly when both actual depths $tx$ and $ty$ tend to $\min(t,15/16)$.
 :::
 
-At fixed sum $a+b$, move the two depths a quarter of the gap toward each other. Their product increases, the outer depth decreases, and both depths remain distinct. The normalized anchor cost is strictly decreasing in that product at fixed sum, so this move improves every design. The positive-inner locally analytic and asymptotic results above have their own tolerance hypotheses.
+The anchor contribution extends continuously to a repeated node at each transformed depth $m\in(0,1)$. At fixed mean $m=(a+b)/2$, its excess above that diagonal value controls $(b-a)^2$. The derivative of the diagonal profile has the sign of $4m-3$. Minimizing under the scale cap puts the transformed depth at $u$, with actual depth $u(2-u)=\min(t,15/16)$. The same derivative estimate controls $(m-u)^2$, so both actual depths converge on every minimizing sequence. At $t=1$ the infimum is $368\alpha/27$.
 
 ### Only the outer reading has uncertainty
 
