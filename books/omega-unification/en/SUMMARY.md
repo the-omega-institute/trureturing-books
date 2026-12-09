@@ -107,6 +107,7 @@
     - [D.8.3 Gate Depth and First Return in Finite Zero Samples](appendix-d-finite-gate-depth-and-return.md)
   - [Marked Prime Frequencies in Native Gate Words](appendix-d-marked-native-words.md)
   - [D.9 Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)
+  - [Spectral Cutoffs for Nonuniform Rotation Steps](appendix-d-nonuniform-rotation-cutoff.md)
   - [Prime-power weights at critical spectral bandwidth](appendix-a-prime-weights-at-critical-bandwidth.md)
   - [D.10 Minimum Mutual Information for Finite Cayley Labels](appendix-a-cayley-label-information.md)
 - [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)

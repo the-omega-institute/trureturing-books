@@ -272,6 +272,22 @@ Using these as realignment row indices, and reversing each coordinate pair for t
 This is a thirty-dimensional unitary requiring exactly five terms on the displayed original local partition. It supplies a five-term realization in these dimensions. Whether a different unitary of the same dimensions admits four terms remains open here; the example does not determine the global minimum term count over all such unitaries.
 :::
 
+::: {.theorem #thm-bridge-nonspanning-five-blocks title="The first exceptions to removing a full-side square" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/FiveSquareNonspanning.nonspanning_iff"}
+Let $0<a<b$ be the cardinalities of the row and column sets. A square Cartesian partition with at most five nonempty blocks, in which no block contains all $a$ rows, exists exactly at $(a,b)=(5d,6d)$ and $(6d,7d)$ for a positive integer $d$. Every such partition has five nonempty blocks. With a prescribed finite label set, at least five labels are required. Any surplus labels can carry empty blocks.
+:::
+
+::: {.proof #pf-bridge-nonspanning-five-blocks}
+Every column belongs to at least two blocks. The number of incidences with rows equals the number with columns, since every block has as many rows as columns. Some row therefore belongs to at least three blocks. Each column meets exactly one block through that row and needs another block. If only one outside block were available, it would have to contain every column, and would require $b>a$ rows. Thus exactly three blocks meet the chosen row and two lie outside it.
+
+The column sets of the three blocks through the row partition all columns. The two outside column sets also cover all columns. If they shared a column, their row sets would be disjoint. Their total column cardinality would then be at most $a$, contradicting coverage of $b$ columns. So the two outside column sets form a second partition.
+
+If the outside blocks have the same row set, they fill a band with two equal squares. The remaining three fill the complementary band with three equal squares. Their common column dimension gives $b=2(3d)=3(2d)$ and $a=5d$.
+
+If the two row sets differ, choose a row belonging to one of the outside blocks only. The inside blocks on that row partition the other outside column set. The remaining inside blocks partition the first outside column set. The three nonempty column sets thus split into groups of one and two. In the one-block group the common column set belongs to two squares with complementary row sets, so its width is $a/2$. The other outside set has width $w$. Its two interior squares each have width $a-w$, so $w=2(a-w)$. Thus $b=a/2+2a/3=7a/6$.
+
+For $5d\times6d$, use two bands of rows of sizes $3d$ and $2d$, with two and three squares respectively. For $6d\times7d$, use column bands of widths $3d$ and $4d$. Split the first into two side-$3d$ squares. In the second, use one side-$4d$ square and two side-$2d$ squares in the remaining $2d$ rows.
+:::
+
 ::: {.figure src="ch19-discrete-vs-rt"}
 **What this chapter proves stops on the left.** On the left, the width-three bridge graph, with the green tag for max-flow equal to min-cut in the cone ([@thm-bridge-quantum-maxflow-mincut]); on the right, a disc standing for a slice of continuum spacetime, the cyan arc the boundary region $A$ and the violet arc $\gamma_A$ leaving the ends of $A$ at right angles to the rim, the minimal surface of the RT formula (literature result, not formalized in this book). The crossed-out arrow between them: the continuum limit from left to right is not proved in this book.
 :::
