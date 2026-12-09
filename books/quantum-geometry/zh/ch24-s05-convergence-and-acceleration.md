@@ -1,6 +1,6 @@
 # 24.5 把闭环算到底：真实收敛率、导数加速与有理读数的裂缝宽度 {#sec-ch24-5}
 
-格言说完了，现在把账算清。[@ex-dottie-and-golden-iterations] 的余弦表只列了四行，[@rem-banach-dottie-hairy-ball-literature] 给出的压缩常数 $\sin 1 \approx 0.8415$ 则是整个区间 $[0, 1]$ 上最坏的一处。三个问题还悬着：
+格言说完了，现在把账算清。[@ex-dottie-and-golden-iterations] 的余弦表只列了四行，[@rem-banach-dottie-hairy-ball-literature] 给出的压缩常数 $\sin 1 \approx 0.8415$ 则是整个区间 $[0, 1]$ 上最坏的一处。下面分别回答三个问题。
 
 1. 靠近 $\theta^*$ 之后，每按一次余弦键，误差到底缩小多少？
 
@@ -17,11 +17,11 @@
 3. 一把只有有限分母刻度的尺子，读数离 $\cos q = q$ 最近能到多近？
 
 ::: {.figure src="ch24-three-speeds"}
-**三个问题的数值答案，并排看。** 左栏按步数：青色的点是反复取余弦，沿斜率 $\lg\lambda$（$\lambda \approx 0.674$）的虚线每步下降同样一小格，第 $55$ 步才过 $10^{-10}$；品红的点是牛顿迭代，四步落到 $10^{-21}$。右栏按分母：七个点是 $\theta^*$ 的渐近分数的残差 $\lvert\cos q - q\rvert$，都在虚线 $(1 + \sin 1)/b^2$ 之下，下降却不归零。全部是数值结果；余弦迭代的渐近因子已由 [@thm-dottie-iterate-tendsto] 形式化，牛顿法的速率与残差界是下面注记中的文献结果，未在本书形式化。
+**三个问题的数值答案，并排看。** 左栏按步数：青色的点是反复取余弦，沿斜率 $\lg\lambda$（$\lambda \approx 0.674$）的虚线每步下降同样一小格，第 $55$ 步才过 $10^{-10}$；品红的点是牛顿迭代，四步落到 $10^{-21}$。右栏按分母：七个点是 $\theta^*$ 的渐近分数的残差 $\lvert\cos q - q\rvert$，都在虚线 $(1 + \sin 1)/b^2$ 之下，下降却不归零。图中的数值取自计算。余弦迭代的极限误差比与牛顿法的最佳二次因子分别见 [@thm-dottie-iterate-tendsto] 和 [@thm-dottie-newton-sharp-error]。有理读数的残差界见下方注记。
 :::
 
-::: {.remark #rem-dottie-convergent-residual-literature title="θ* 的渐近压缩率、牛顿二次加速与连分数渐近分数残差双边界（文献结果，未在本书形式化）"}
-**文献结果，未在本书形式化。** 余弦迭代的全局收敛与不命中轨道的渐近误差比 $-\sin\theta^*$ 已由 [@thm-dottie-iterate-tendsto] 形式化；下述高阶展开、牛顿法、连分数界与十进制值仍按文献或数值边界陈述。
+::: {.remark #rem-dottie-convergent-residual-literature title="θ* 的渐近压缩率、牛顿二次加速与连分数渐近分数残差双边界"}
+余弦迭代与牛顿法的收敛分别由 [@thm-dottie-iterate-tendsto] 和 [@thm-dottie-newton-sharp-error] 形式化。下文的泰勒余项与连分数估计采用文字推导。小数为数值结果。
 
 **第一问：位置与收敛率落在同一个单位圆上。** 记误差 $\delta_k = \theta_k - \theta^*$，把 $\cos$ 在 $\theta^*$ 处展开，并用 $\cos\theta^* = \theta^*$ 消去零阶项：
 
@@ -77,6 +77,46 @@ $$
 
 对无穷多个分母 $b$ 成立：裂缝可以按分母的平方收窄，却永不为零。
 :::
+
+**整个区间上的尖锐 牛顿 误差。** 令 $\alpha=\theta^*$ 为余弦不动点，并令 $N(x)=x-(x-\cos x)/(1+\sin x)$。定义
+
+$$
+Q(x)=\frac{\displaystyle\int_0^1 t\cos(\alpha+t(x-\alpha))\,dt}{1+\sin x}.
+$$
+
+::: {.theorem #thm-dottie-newton-sharp-error title="精确二次误差与 牛顿 全区间收敛" lean="D5/S3/Analytic/PowerSeries/DottieNewton.sharp_newton_error"}
+对于 $x\in[0,1]$，牛顿 误差精确满足
+
+$$
+N(x)-\alpha=Q(x)(x-\alpha)^2.
+$$
+
+因子 $Q$ 为正、连续且严格递减，并且
+
+$$
+Q(0)=\frac{1-\alpha}{\alpha^2},\qquad
+Q(\alpha)=\frac{\alpha}{2(1+\sin\alpha)},\qquad
+Q(1)=\frac{N(1)-\alpha}{(1-\alpha)^2}.
+$$
+
+在 $[0,1]$ 上，最佳统一二次下界因子为 $Q(1)$，最佳上界因子为 $Q(0)$。在 $[\alpha,1]$ 上，最佳上界因子为 $Q(\alpha)$。映射将 $[0,1]$ 映到整个 $[\alpha,1]$，其中仅 $x=0$ 映到 $1$。
+
+对每个初值 $x_0\in[0,1]$，迭代 $x_{n+1}=N(x_n)$ 收敛到 $\alpha$。若 $x_0\ne\alpha$，则对所有 $n\ge0$ 有 $\alpha<x_{n+2}<x_{n+1}$，且
+
+$$
+\lim_{n\to\infty}\frac{x_{n+1}-\alpha}{(x_n-\alpha)^2}=Q(\alpha).
+$$
+:::
+
+::: proof
+设 $F(x)=x-\cos x$。对 $(x-\alpha)F'(x)-F(x)$ 求导，得到 $(x-\alpha)\cos x$。从 $\alpha$ 起积分并换元 $u=\alpha+t(x-\alpha)$，即得包含连续延拓值的精确误差式。
+
+对每个 $t>0$，被积函数中的余弦随 $x$ 严格递减。分子始终为正，而分母 $1+\sin x$ 严格递增，因此 $Q$ 严格递减。把端点与不动点代入积分式或 牛顿 公式，即得三个精确值。初值 $0$ 与 $1$ 分别达到整个区间的两个最佳因子。从右侧趋近 $\alpha$ 证明单侧上界的尖锐性。
+
+导数 $N'(x)=F(x)\cos x/(1+\sin x)^2$ 在 $\alpha$ 左侧为负，在右侧为正。最小值为 $N(\alpha)=\alpha$。由于 $N(1)<1$，最大值为 $N(0)=1$，由连续性可得完整的像区间。若 $x>\alpha$，则 $F(x)>0$，因此 $\alpha<N(x)<x$。任一非固定初值在第一步进入这一递减区间。迭代极限只能是固定点 $\alpha$，而 $Q$ 的连续性给出逐步二次因子的极限。完整证明由 Lean 内核检查。
+:::
+
+从端点 $0$ 出发，第一步到达 $1$，误差恰为 $Q(0)\alpha^2$。从 $1$ 出发，第一步使用最小的因子。随后迭代逐步减小并趋近 $\alpha$，因子则逐步增大并趋近 $Q(\alpha)$，每一步的误差等于当前误差的平方乘以该步因子。
 
 回到第一问的答案：不动点停在哪里、闭环合拢多快，是单位圆上同一个点 $(\theta^*, \lambda)$ 的两个坐标。
 
@@ -203,7 +243,7 @@ $f_1$ 的平均很快趋于 $0$：几何和给出界 $\frac{1}{N\lvert\sin(\thet
 在一百步之内，以 $\theta^*$ 为步长的轨道看上去和一个正十七边形几乎没有区别；等分布是在更长的时间尺度上才显形的。有限步的观察者看到的是闭合的多边形，无限步的极限里才是整个圆周。
 
 ::: {.viz src="fixed-point-convergence" height="560"}
-**不动点的收束：完整实验室。** 三个场景画在同一张蛛网图上：迭代（$\cos x$ 或 $1 + 1/x$，可拖动起点、切换镜头）、牛顿、有理读数（可调尺子的分母）。余弦全局收敛与渐近因子见 [@thm-dottie-iterate-tendsto]；牛顿法、数值与残差界保留文献或数值边界；绿色框标出 [@cor-golden-fixed-point-unique] 与 [@thm-dottie-rational-inverse-endpoint]。
+**不动点的收束：完整实验室。** 三个场景画在同一张蛛网图上：迭代（$\cos x$ 或 $1 + 1/x$，可拖动起点、切换镜头）、牛顿、有理读数（可调尺子的分母）。余弦迭代与牛顿法的收敛分别见 [@thm-dottie-iterate-tendsto] 和 [@thm-dottie-newton-sharp-error]。画面采用数值。绿色框标出 [@cor-golden-fixed-point-unique] 与 [@thm-dottie-rational-inverse-endpoint]。
 :::
 
 ## 24.5.1 双螺旋对应：从一维黄金连分数到二维余弦回旋方格 {#sec-ch24-dottie-fibonacci-spirals}
