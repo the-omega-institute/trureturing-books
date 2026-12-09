@@ -243,6 +243,111 @@ $$
 
 沿趋于 $\alpha_0$ 的这类无限逼近列，$Z_{p,q}$ 因而与 $\tau_*^{-1/2}$ 同阶。逼近质量界是独立前提；不能只由坏逼近性推得任意选取分数的质量。渐近分数满足 $M=1$，但这里不假定奇／奇渐近分数一定有无限多个。
 
+## 频率精度决定完整的碰撞指数谱
+
+上面的平方根尺度对应二次逼近精度。若精度降低，碰撞究竟能慢多少？关键是始终固定同一个无理极限，而允许选择不同的有理逼近列。
+
+::: {.remark #rem-appm-rational-collision-spectrum title="固定无理极限下的精度与碰撞指数谱（手工推导）"}
+**手工推导，未在本书形式化。** 固定无理数 $\alpha_0\in(0,1)$。对任意趋于它的约分奇／奇分数列 $p_n/q_n$，记最近临界碰撞高度为 $Z_n$、正的向后阈值裕度为 $\tau_n$，并定义
+
+$$
+E_n=\frac{\log Z_n}{\log(1/\tau_n)}.
+$$
+
+只取 $Z_n>1$、$0<\tau_n<1$ 的最终尾列。所有可达到的 $(\liminf E_n,\limsup E_n)$ 恰为
+
+$$
+\mathcal S_0=\{(L,U):0\le L\le U\le\tfrac12\}.
+$$
+
+若 $\alpha_0$ 还满足前述坏逼近下界，固定 $0<\kappa\le2$，并只考虑存在一个有限常数 $C>0$ 使 $|p_n/q_n-\alpha_0|\le Cq_n^{-\kappa}$ 最终成立的序列，则可达到的对子恰为
+
+$$
+\mathcal S_\kappa=\{(L,U):\kappa/4\le L\le U\le\tfrac12\}.
+$$
+
+当 $0<\kappa<2$ 时，每一对甚至可对任意预先指定的 $C>0$ 实现；当 $\kappa=2$ 时，只断言存在某个有限 $C$，并不保证任意指定常数。坏逼近极限不容许 $\kappa>2$ 的这类无限逼近列。
+:::
+
+**从碰撞位置到指数。** 已证 $r_n\to\infty$，且最终频率落在某个固定紧区间 $K\subset(0,1)$ 内。模逆公式与一致阈值展开给出
+
+$$
+\begin{aligned}
+\log Z_n&=\log r_n+O_K(1),\\
+\log(1/\tau_n)&=2\log q_n+O_K(1),\\
+E_n&=\frac{\log r_n}{2\log q_n}+o(1).
+\end{aligned}
+$$
+
+最后一步使用 $0\le\log r_n\le\log q_n$。这立即把任意序列的上下极限限制在 $[0,1/2]$。
+
+若再有坏逼近下界及误差 $\epsilon\le Cq^{-\kappa}$，由 $c\le\epsilon r^2+r/q$ 分两种情形：$r/q\ge c/2$ 时直接下界 $r$；否则第一项至少为 $c/2$。于是
+
+$$
+r\ge A q^{\kappa/2},\qquad
+A=\min\left(\frac c2,\sqrt{\frac{c}{2C}}\right)>0.
+$$
+
+这里用到 $\kappa\le2$。取对数即得 $\liminf E_n\ge\kappa/4$。若 $\kappa>2$，直接把坏逼近下界用于 $p/q$，得到 $c/q^2\le\epsilon\le C/q^\kappa$，与 $q\to\infty$ 矛盾。
+
+**指定碰撞模逆的奇／奇提升。** 取互素的异奇偶整数 $0<s<r$，固定 $\sigma\in\{-1,1\}$。Bezout 恒等式的全部解为
+
+$$
+pr-qs=\sigma,\qquad
+(p,q)=(p_0+ks,q_0+kr),\quad k\in\mathbb Z.
+$$
+
+模二时，$(s,r)$ 是 $(0,1)$ 或 $(1,0)$。行列式为奇数，故 $(p_0,q_0)$ 既不是零向量，也不是 $(s,r)$；剩余两个非零向量恰有一个是 $(1,1)$，加上 $(s,r)$ 就交换它们。因此恰有一类 $k\pmod2$ 使 $p,q$ 同为奇数，其分母构成步长 $2r$ 的算术级数。对任意实数 $T>2r$，可取其中一个解满足
+
+$$
+T\le q<T+2r,\qquad
+\frac pq=\frac sr+\frac{\sigma}{rq}.
+$$
+
+任何公因子都整除 $\sigma$，所以 $p,q$ 已互素；由 $s\ge1$、$r-s\ge1$ 及 $q>2r$ 得 $0<p<q$。同一个 $r<q/2$ 因而正是这个分数的中心化模逆，没有约分导致的尺度改变。
+
+**在同一个极限处实现每个指数。** 普通连分数的行列式恒等式保证相邻渐近分数不可能最终全为奇／奇，否则行列式模二为零。因此可选分母趋于无穷的异奇偶渐近分数 $s_n/r_n$，最终满足 $0<s_n<r_n$ 及 $|\alpha_0-s_n/r_n|<r_n^{-2}$。这个标准误差界也可直接从完全商 $x>1$ 算出：第 $j$ 个渐近分数的误差绝对值为 $1/[Q_j(Q_jx+Q_{j-1})]$。把上述提升用于这些影子，得到
+
+$$
+\epsilon_n=|p_n/q_n-\alpha_0|
+\le r_n^{-2}+\frac1{r_nq_n}.
+$$
+
+给定 $0<\gamma\le1/2$，令 $a=1/(2\gamma)\ge1$，并取 $T=3r^a$。于是
+
+$$
+\begin{aligned}
+3r^a&\le q<3r^a+2r\le5r^a,\\
+\epsilon&\le\frac4{3r^2},\\
+E_n&\longrightarrow\frac1{2a}=\gamma.
+\end{aligned}
+$$
+
+若目标指数为零，改取 $a_n\to\infty$；此时 $\log q_n=a_n\log r_n+O(1)$，仍有 $E_n\to0$。所有分数始终趋于最初固定的 $\alpha_0$。在有精度约束时，$\gamma\ge\kappa/4$ 等价于 $a\le2/\kappa$，从而有一个共同的有限常数
+
+$$
+\epsilon q^\kappa
+\le\frac43\,5^\kappa r^{a\kappa-2}
+\le\frac{100}{3}.
+$$
+
+对目标对子 $L\le U$，在偶数与奇数指标分别采用目标指数 $L,U$ 的构造；零端点用趋于无穷的 $a_n$。两个子列各有指定极限，故全列的上下极限正是 $L,U$；有精度约束时上式提供同一个 $C$。若要求 $q_n$ 严格增加，每次选下一个影子满足 $r_{n+1}>q_n$ 即可，因为可用的影子分母无界。这证明了两组完整的可达范围。
+
+为证明 $0<\kappa<2$ 时任意指定 $C$ 的加强版，选 $\lambda>0$ 使 $\lambda^\kappa<C$，将目标改为 $T=\max(3r,\lambda r^a)$。当 $a=1$ 时，$q$ 与 $r$ 同阶，故 $\epsilon q^\kappa\to0$。当 $a>1$ 时，$q/r^a\to\lambda$；误差第一项乘以 $q^\kappa$ 后，在 $a\kappa<2$ 时趋零，在 $a\kappa=2$ 时趋于 $\lambda^\kappa<C$。第二项是 $q^{\kappa-1}/r$：$\kappa\le1$ 时直接趋零；$1<\kappa<2$ 时，由 $a(\kappa-1)-1\le1-2/\kappa<0$ 仍趋零。两个交替子列最终均满足同一个指定常数。
+
+**没有精度约束时，可比任意指定发散尺度更慢。** 固定同一个 $\alpha_0$，给定任意正的非减函数 $h(x)\to\infty$，还可选择提升使
+
+$$
+Z_n\longrightarrow\infty,\qquad
+\frac{Z_n}{h(1/\tau_n)}\longrightarrow0.
+$$
+
+取 $\alpha_0$ 周围的固定紧区间 $K\subset(0,1)$。一致展开保证充分大的分母及落在 $K$ 内的频率满足 $1/\tau\ge c_Kq^2$、$Z\le B_Kr$，其中 $c_K,B_K>0$。对每个充分靠后的影子，沿无界提升级数把 $q_n$ 选得足够大，使频率仍在 $K$ 内且 $h(c_Kq_n^2)\ge nB_Kr_n$。单调性给出所需比值至多 $1/n$；影子误差仍使频率收敛，且 $r_n\to\infty$ 保证碰撞确实逃逸。这是依赖给定 $h$ 的存在性选择，不声称任意实数输入下的可计算算法。即使固定坏逼近极限，也不能只从阈值裕度推出统一的最终发散下界；明确的精度前提恰好恢复上述正的下指数。
+
+## 真正渐近分数上的两种逃逸尺度
+
+上述提升通常不再是 $\alpha_0$ 的渐近分数。下面两个例子保留这一额外的序列限制，分别展示稳定的平方根尺度与快部分商造成的慢逃逸。
+
 例如 $\alpha_0=(\sqrt5-1)/2=[0;1,1,\ldots]$ 的奇／奇指标恰为 $n\equiv1\pmod3$。去掉 $n=1$，Fibonacci 递推给出 $Q_{n-2}/Q_n\to\alpha_0^2$：其分母显式式为 $Q_n=(\varphi^{n+1}-(-\varphi)^{-n-1})/\sqrt5$，其中 $\varphi=1/\alpha_0$，可由初值与递推直接核对。由于 $1-\alpha_0^2=\alpha_0$，上面的归一化公式给出正极限
 
 $$
