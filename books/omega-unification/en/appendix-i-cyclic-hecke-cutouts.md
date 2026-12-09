@@ -621,6 +621,95 @@ $$
 
 The conductor term contributes $-i\log(q_{\chi_3})/(z-\overline w)$, with diagonal $-\log(q_{\chi_3})/(2\operatorname{Im}z)$; a real additive constant cancels from the kernel, but this imaginary one does not. Completion preserves divisor orders in the open strip, while changing the kernel. This is a manual conditional comparison (`ARGUED`), with no new Lean verification; it proves neither the open Hecke input nor Artin holomorphy, zero simplicity or an independent human proof of RH. The compact Dirichlet proof and its simplifications remain the baseline in the [proof architecture guide](appendix-i.md).
 
+### Shifted Schur kernels retain pole depth {#sec-ou-appb-shifted-schur-depth}
+
+A logarithmic derivative turns a repeated pole into a simple pole, so the preceding Pick index counts locations. Retaining the same completed quotient $F$, the still-`OPEN` complete Hecke zero-confinement input, and the established paired product, a vertical shift retains multiplicity. This remains a manual conditional derivation (`ARGUED`). Fix any $\alpha>0$ and put
+
+$$
+\begin{aligned}
+S_\alpha(z)&=\frac{F(z-i\alpha)}{F(z+i\alpha)},&
+b_\beta(z)&=\frac{z-\beta}{z-\overline\beta},\\
+\sigma(z,w)&=\frac{i}{z-\overline w},&
+\mathcal K_{S_\alpha}(z,w)&=(1-S_\alpha(z)\overline{S_\alpha(w)})\sigma(z,w).
+\end{aligned}
+$$
+
+Samples lie in the upper half-plane and avoid poles of $S_\alpha$; $\sigma(z,z)=1/(2\operatorname{Im}z)>0$. Substitution into the existing paired product gives the meromorphic identity
+
+$$
+S_\alpha(z)=b_{i\alpha}(z)^{n_0}
+\prod_{\gamma>0}\bigl[b_{\gamma+i\alpha}(z)b_{-\gamma+i\alpha}(z)\bigr]^{n_\gamma}
+=P_\alpha(z)/Q_\alpha(z).
+$$
+
+Positive orders enter $P_\alpha$ and the negatives of negative orders enter $Q_\alpha$, retaining every multiplicity. The bound $\sum_{\gamma>0}|n_\gamma|/\gamma^2<\infty$ gives normal convergence of the paired products; the two separate products are Blaschke products, bounded by one in the upper half-plane, with no common zeros. The retained evenness and order bound exclude an omitted exponential background. A negative order $n_t$ at a real divisor location $t$ produces a pole of exactly order $-n_t$ at $t+i\alpha$; the denominator value $F(t+2i\alpha)$ is finite and nonzero. Thus for even one fixed shift, $F$ is entire if and only if $S_\alpha$ is a Schur function: holomorphic throughout the upper half-plane and bounded by one there.
+
+If $F$ is nonconstant and entire, $E_\alpha(z)=F(z+i\alpha)$ is Hermite–Biehler: it has no real zeros, $E_\alpha^\#(z)=\overline{E_\alpha(\overline z)}=F(z-i\alpha)$, and $|E_\alpha^\#/E_\alpha|<1$ in the upper half-plane, with strictness supplied by any positive-order Blaschke factor. Constant $F$ instead gives $S_\alpha=1$ and a zero kernel, failing the strict condition. With poles, $E_\alpha$ is only meromorphic and supplies no construction of a de Branges Hilbert space.
+
+Define negative index as the supremum of negative-eigenvalue counts over all finite matrices of ordinary samples avoiding the poles. The exact comparison with the preceding Pick index is
+
+$$
+\begin{aligned}
+\operatorname{ind}_{-}K
+ &=2\#\{\gamma>0:n_\gamma<0\}+\mathbf1_{n_0<0},\\
+\operatorname{ind}_{-}\mathcal K_{S_\alpha}
+ &=(-n_0)_++2\sum_{\gamma>0}(-n_\gamma)_+.
+\end{aligned}
+$$
+
+Here $x_+=\max(x,0)$ and infinity is allowed. The second line counts total pole multiplicity, independently of $\alpha$; in this orthogonal $A_5$ setting it is even when finite. A direct proof retains multiplicity. A single Blaschke factor has the positive rank-one kernel
+
+$$
+\mathcal K_{b_\beta}(z,w)
+=\frac{2\operatorname{Im}\beta}{(z-\overline\beta)(\overline w-\beta)},
+\qquad
+\mathcal K_{AB}=\mathcal K_A+A(z)\overline{A(w)}\mathcal K_B.
+$$
+
+Thus a finite product of degree $m$ has a positive semidefinite kernel of rank at most $m$; normal limits preserve positivity. Congruence by the nonzero diagonal $Q_\alpha$ turns $\mathcal K_{S_\alpha}$ into $N=\mathcal K_{P_\alpha}-\mathcal K_{Q_\alpha}$, giving negative index at most $m$ when $Q_\alpha$ has degree $m$. For the lower bound, take any finite collection of zeros $\beta_j$ of $Q_\alpha$, write $m_j$ for their multiplicities, and take derivatives from order zero through $m_j-1$. All those derivatives of $Q_\alpha$ vanish, so the derivative Gram matrix of $N$ is the negative of the corresponding matrix of $P_\alpha(z)\overline{P_\alpha(w)}\sigma(z,w)$. Multiplication by $P_\alpha$ on jets is invertible and triangular because $P_\alpha(\beta_j)\ne0$. The Szegő jet Gram is strictly positive definite: it is the Gram of the linearly independent functions $(it)^r e^{it\beta_j}$ in $L^2(0,\infty)$; applying $\prod_{k\ne j}(D-i\beta_k)^{m_k}$ separates the exponential polynomials and proves independence. Finite differences on distinct ordinary samples approximate these jets and preserve strict negative definiteness, supplying every multiplicity as a negative direction. An infinite denominator degree permits arbitrarily large finite collections. Hence positivity of all finite Schur matrices here is exactly the missing Artin divisor domination, rather than a proof of that arithmetic domination.
+
+**A fixed-height phase can still hide arbitrarily deep poles.** For integers $p>q\ge1$ and $b>0$, construct the even real-type rational model
+
+$$
+\begin{aligned}
+\widetilde A_1&=\widetilde A_5=1,&
+\widetilde A_3&=(z^2-b^2)^p/z^{2q},&
+\widetilde A_3'&=\widetilde A_4=z^{2q},\\
+\widetilde H&=z^{2q}(z^2-b^2)^p,&
+\widetilde H_D&=\widetilde U=(z^2-b^2)^p,&
+\widetilde V&=z^{4q}.
+\end{aligned}
+$$
+
+These satisfy $\widetilde H^2=\widetilde H_D\widetilde U\widetilde V$ and $\widetilde A_3=\widetilde H/\widetilde V$. The five Artin-model orders are $(0,-2q,2q,2q,0)$ at zero and $(0,p,0,0,0)$ at each of $\pm b$; the seven subgroup-linear reports are respectively $(0,0,2q,0,2q,0,4q)$ and $(0,0,0,p,p,p,0)$. Every induced product is therefore a polynomial with only real zeros, allowing constants, and all central orders are even. Their Pick kernels are positive semidefinite and their shifted quotients are Schur functions, yet the cubic quotient has a central pole of depth $2q$.
+
+Now set $F=\widetilde A_3$ only in this model. On the real axis $S_\alpha$ has no zero or pole and has modulus one, so choose a continuous unwrapped phase $\phi_\alpha$. Direct differentiation gives
+
+$$
+\phi_\alpha'(x)=2\operatorname{Im}f(x+i\alpha)
+=2\alpha\left[\frac{p}{(x-b)^2+\alpha^2}
++\frac{p}{(x+b)^2+\alpha^2}-\frac{2q}{x^2+\alpha^2}\right].
+$$
+
+Put $u=x^2,A=\alpha^2,B=b^2$. The bracket is $2N(u)/((u+A)[(u+A+B)^2-4uB])$, with strictly positive denominator and
+
+$$
+N(u)=(p-q)u^2+[2(p-q)A+(p+2q)B]u
++(A+B)[(p-q)A-qB].
+$$
+
+The quadratic and linear coefficients are strictly positive; necessity follows already at $x=0$ and sufficiency from $u\ge0$. The sharp threshold is therefore
+
+$$
+\phi_\alpha'(x)\ge0\ \text{for every real }x
+\quad\Longleftrightarrow\quad
+\alpha^2\ge\frac{qb^2}{p-q}.
+$$
+
+Above threshold the derivative is everywhere positive; at equality it vanishes only at zero, and the phase is still strictly increasing. For any preassigned $\alpha>0$, take $b=\alpha/2,p=2q$. The threshold is strict, yet $\operatorname{ind}_{-}K=1$ and $\operatorname{ind}_{-}\mathcal K_{S_\alpha}=2q$. Jets near the repeated pole resolve depth lost by phase data and the logarithmic derivative's location count. If samples near $i\alpha$ and both of their shifted arguments must remain inside the rotated open critical strip, take $\alpha<1/4$, since the upper argument's height tends to $2\alpha$.
+
+These rational functions provide no number field, arithmetic Euler product, or realization of an actual Artin pole, and are not counterexamples to Artin's conjecture. Strict phase monotonicity at one fixed height cannot replace positivity of all Schur matrices; the comparison supplies neither the open Hecke input nor actual divisor domination. Arithmetic applications still require the completed quotient, retaining conductor and gamma terms.
+
 ## Off-line Artin divisor confinement and the on-line obstruction
 
 Each equivalent zero-location supplier in the table is also equivalent to a precise Artin boundary. For each irreducible character $\chi$ of $A_5$, let $\mathcal A_\chi(s)=L_k(s,\chi)$ be its ordinary Artin function with the meromorphic continuation supplied by Brauer theory. Nonvanishing on $\operatorname{Re}s>1$ ensures a nonzero meromorphic germ at every point, with finite integer order $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$; negative order means a pole. The full regular-representation factorization gives

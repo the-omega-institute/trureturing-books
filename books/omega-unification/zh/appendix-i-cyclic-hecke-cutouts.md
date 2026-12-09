@@ -621,6 +621,95 @@ $$
 
 导子项贡献 $-i\log(q_{\chi_3})/(z-\overline w)$，对角线为 $-\log(q_{\chi_3})/(2\operatorname{Im}z)$；实的加法常数会从核中消去，这个虚常数却不会。完备化保持开条带内的除子阶数，但会改变核。这是手工的条件式比较（`ARGUED`），没有新增 Lean 验证；它既未证明开放的 Hecke 输入，也未证明 Artin 全纯性、零点单重性或 RH 的独立人类证明。紧凑狄利克雷证明及其简化仍以[证明架构导读](appendix-i.md)为基线。
 
+### 平移 Schur 核保留极点深度 {#sec-ou-appb-shifted-schur-depth}
+
+对数导数将一个重极点变成单极点，因而上面的 Pick 指数只统计位置。保留同一个完备商 $F$、仍为 `OPEN` 的完整 Hecke 零点定位输入以及已经建立的成对乘积，可以用垂直平移保留重数。以下仍为手工条件式推导（`ARGUED`）。固定任意 $\alpha>0$，置
+
+$$
+\begin{aligned}
+S_\alpha(z)&=\frac{F(z-i\alpha)}{F(z+i\alpha)},&
+b_\beta(z)&=\frac{z-\beta}{z-\overline\beta},\\
+\sigma(z,w)&=\frac{i}{z-\overline w},&
+\mathcal K_{S_\alpha}(z,w)&=(1-S_\alpha(z)\overline{S_\alpha(w)})\sigma(z,w).
+\end{aligned}
+$$
+
+样本位于上半平面且避开 $S_\alpha$ 的极点；$\sigma(z,z)=1/(2\operatorname{Im}z)>0$。代入已有成对乘积，得到亚纯恒等式
+
+$$
+S_\alpha(z)=b_{i\alpha}(z)^{n_0}
+\prod_{\gamma>0}\bigl[b_{\gamma+i\alpha}(z)b_{-\gamma+i\alpha}(z)\bigr]^{n_\gamma}
+=P_\alpha(z)/Q_\alpha(z).
+$$
+
+正阶因子进入 $P_\alpha$，负阶的相反数进入 $Q_\alpha$，每个因子保留全部重数。$\sum_{\gamma>0}|n_\gamma|/\gamma^2<\infty$ 保证成对乘积正规收敛；分开的两个乘积都是 Blaschke 乘积，在上半平面模长不超过一，且没有公共零点。已有偶性与阶数界排除了遗漏的指数背景。每个实除子位置 $t$ 的负阶 $n_t$，在 $t+i\alpha$ 产生恰为 $-n_t$ 阶的极点；分母中的 $F(t+2i\alpha)$ 有限且非零。因此对任意一个固定平移，$F$ 为整函数当且仅当 $S_\alpha$ 是 Schur 函数，即在上半平面全纯且模长不超过一。
+
+若 $F$ 非常数且为整函数，$E_\alpha(z)=F(z+i\alpha)$ 是 Hermite–Biehler 函数：它无实零点，$E_\alpha^\#(z)=\overline{E_\alpha(\overline z)}=F(z-i\alpha)$，上半平面内 $|E_\alpha^\#/E_\alpha|<1$，严格性来自任一正阶 Blaschke 因子。常数 $F$ 则给出 $S_\alpha=1$ 和零核，不满足严格条件。有极点时 $E_\alpha$ 只是亚纯函数，不能据此宣称构造了 de Branges Hilbert 空间。
+
+以所有避开极点的有限普通样本矩阵的负特征值数上确界定义负指数，可得与前面 Pick 指数的精确比较：
+
+$$
+\begin{aligned}
+\operatorname{ind}_{-}K
+ &=2\#\{\gamma>0:n_\gamma<0\}+\mathbf1_{n_0<0},\\
+\operatorname{ind}_{-}\mathcal K_{S_\alpha}
+ &=(-n_0)_++2\sum_{\gamma>0}(-n_\gamma)_+.
+\end{aligned}
+$$
+
+这里 $x_+=\max(x,0)$，允许无穷。第二行统计总极点重数，与 $\alpha$ 无关；在此正交 $A_5$ 情形，有限时为偶数。证明可直接保留重数。单个 Blaschke 因子的核为正秩一核
+
+$$
+\mathcal K_{b_\beta}(z,w)
+=\frac{2\operatorname{Im}\beta}{(z-\overline\beta)(\overline w-\beta)},
+\qquad
+\mathcal K_{AB}=\mathcal K_A+A(z)\overline{A(w)}\mathcal K_B.
+$$
+
+故次数为 $m$ 的有限乘积的核半正定且秩至多 $m$；正规极限保持半正定。以非零对角矩阵 $Q_\alpha$ 作合同变换，$\mathcal K_{S_\alpha}$ 变为 $N=\mathcal K_{P_\alpha}-\mathcal K_{Q_\alpha}$，若 $Q_\alpha$ 次数为 $m$，负指数至多 $m$。为得下界，在任意有限组 $Q_\alpha$ 零点 $\beta_j$ 处，记重数为 $m_j$，取从零到 $m_j-1$ 阶的导数。$Q_\alpha$ 的这些导数全零，故 $N$ 的导数 Gram 矩阵是 $P_\alpha(z)\overline{P_\alpha(w)}\sigma(z,w)$ 相应矩阵的负值。乘以 $P_\alpha$ 的导数变换为可逆三角矩阵，因为 $P_\alpha(\beta_j)\ne0$。Szegő 导数 Gram 严格正定：它是 $L^2(0,\infty)$ 中线性无关函数 $(it)^r e^{it\beta_j}$ 的 Gram；独立性由依次应用 $\prod_{k\ne j}(D-i\beta_k)^{m_k}$ 分离各指数多项式得到。用互异普通样本的有限差分逼近这些导数，严格负定性保持，给出全部重数的负方向。若分母次数无穷，任取有限组便使负指数无界。这也说明：这里所有有限 Schur 矩阵半正定，恰等价于缺失的 Artin 除子支配，而非已证明了这种算术支配。
+
+**固定高度的相位仍可掩盖任意深极点。** 取整数 $p>q\ge1$、$b>0$，构造偶实型有理模型
+
+$$
+\begin{aligned}
+\widetilde A_1&=\widetilde A_5=1,&
+\widetilde A_3&=(z^2-b^2)^p/z^{2q},&
+\widetilde A_3'&=\widetilde A_4=z^{2q},\\
+\widetilde H&=z^{2q}(z^2-b^2)^p,&
+\widetilde H_D&=\widetilde U=(z^2-b^2)^p,&
+\widetilde V&=z^{4q}.
+\end{aligned}
+$$
+
+它们满足 $\widetilde H^2=\widetilde H_D\widetilde U\widetilde V$ 和 $\widetilde A_3=\widetilde H/\widetilde V$。五个 Artin 模型的阶数在零点为 $(0,-2q,2q,2q,0)$，在 $\pm b$ 各为 $(0,p,0,0,0)$；七个子群线性读数分别为 $(0,0,2q,0,2q,0,4q)$ 和 $(0,0,0,p,p,p,0)$。所以所有诱导乘积都是仅有实零点的多项式，允许常数，中心阶数也全为偶数。它们的 Pick 核半正定，平移商为 Schur 函数，然而三维商在中心有深度 $2q$ 的极点。
+
+现在只在此模型中令 $F=\widetilde A_3$。实轴上的 $S_\alpha$ 无零点、无极点且模长一，故可选连续展开相位 $\phi_\alpha$。直接求导得
+
+$$
+\phi_\alpha'(x)=2\operatorname{Im}f(x+i\alpha)
+=2\alpha\left[\frac{p}{(x-b)^2+\alpha^2}
++\frac{p}{(x+b)^2+\alpha^2}-\frac{2q}{x^2+\alpha^2}\right].
+$$
+
+置 $u=x^2,A=\alpha^2,B=b^2$，括号等于 $2N(u)/((u+A)[(u+A+B)^2-4uB])$，分母严格正，且
+
+$$
+N(u)=(p-q)u^2+[2(p-q)A+(p+2q)B]u
++(A+B)[(p-q)A-qB].
+$$
+
+二次项与一次项系数严格正；必要性由 $x=0$ 已得，充分性由 $u\ge0$ 得到。因此精确门槛为
+
+$$
+\phi_\alpha'(x)\ge0\ \text{对所有实数 }x
+\quad\Longleftrightarrow\quad
+\alpha^2\ge\frac{qb^2}{p-q}.
+$$
+
+严格超过门槛时导数处处正；等号时只在零点为零，相位仍严格递增。对任何预先固定的 $\alpha>0$，取 $b=\alpha/2,p=2q$ 就严格超过门槛，却有 $\operatorname{ind}_{-}K=1$、$\operatorname{ind}_{-}\mathcal K_{S_\alpha}=2q$。重极点附近的导数样本分辨出了相位与对数导数位置计数丢掉的深度。若还要将靠近 $i\alpha$ 的样本及其两个平移参数都留在旋转后的开临界条带内，可取 $\alpha<1/4$，因为上方参数高度趋于 $2\alpha$。
+
+这些有理函数没有数域、算术 Euler 乘积或实际 Artin 极点实现，不是 Artin 猜想的反例。固定高度的严格相位单调性不足以替代全部 Schur 矩阵的正性；此比较既未提供开放的 Hecke 输入，也未证明实际的除子支配。应用于算术函数时仍须使用完备商，保留导子与 gamma 项。
+
 ## Artin 零极点的离线排除与线上障碍
 
 上表中各组等价的零点位置输入，还都等价于 Artin 因子的精确边界。对 $A_5$ 的不可约角色 $\chi$，令 $\mathcal A_\chi(s)=L_k(s,\chi)$ 为通常的 Artin 函数，使用 Brauer 理论给出的亚纯延拓。它们在 $\operatorname{Re}s>1$ 非零，故每点的非零亚纯芽都有有限整数阶 $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$；负阶表示极点。正则表示的完整因子化给出
