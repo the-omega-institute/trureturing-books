@@ -882,7 +882,7 @@ $$
 $$
  d_*((x,y),(x',y'))=|x-x'|+\min\{1,|\log(1+y)-\log(1+y')|\},
 $$
-则精确有限高度读数的 $W_{1,d_*}$ 偏差至多为 $C_{a,b,I,J}T^{-1/6}(\log T)^{1/3}+C_{a,b,I}\sqrt\epsilon$。Pauli 块测量最多增加 $C_{a,b,I}D_T/\sqrt B$。因此在二阶矩有统一上界时，这个有限高度目标的恢复误差上界为 $N^{-1/4}+D_T^{1/2}B^{-1/4}+C_{a,b,I,J}T^{-1/12}(\log T)^{1/6}+\epsilon^{1/4}$ 的常数倍。目标在每个 $T$ 处直接定义。[有限带宽抽样界](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-raw-qubit-error)
+则精确有限高度读数的 $W_{1,d_*}$ 偏差至多为 $C_{a,b,I}(\sqrt\epsilon+(T\epsilon)^{-1/2})$，对充分窄的带一致，要求 $T\sqrt\epsilon$ 充分大。抽取连续的合成纵坐标、进行一次精确参考查询的经典试验亦满足同一界。目标在每个 $T$ 处直接定义。[有限带宽抽样界](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-raw-qubit-error)
 
 ### 区间归一化
 
@@ -925,26 +925,38 @@ $$
 
 ### 运输距离与带宽误差
 
-先用 $d_*$ 比较 $(x,Z)$ 上的精确律和比较律。由比较律的一阶矩及前缀差界，两律在 $R$ 以外的尾质量均为 $O_J(1/R)+O(\delta_T(R))$。把 $Z$ 夹到 $R$ 的代价至多为相应尾概率，因为 $d_*$ 的对数距离以一为上界。截断后前缀差仍至多为 $\delta_T(R)/(b-a)$。在上端点处两个前缀概率都等于共同的高度边缘概率。把 $[a,b]\times[0,\log(1+R)]$ 的各坐标先划分为长度至多为一的区间，每层再把各区间二等分，并给每个矩形选代表点。归一化的 $1$-Lipschitz 测试函数由 $d_*$ 的有界直径控制。第一层阶梯函数与有符号律差的配对至多为 $O((1+\log(1+R))\delta_T(R))$，由矩形差界得到。第 $k$ 层阶梯函数的增量在各小矩形上为 $O(2^{-k})$，且小矩形有 $O((1+\log(1+R))2^{2k})$ 个，故增量的积分为 $O((1+\log(1+R))\delta_T(R)2^k)$。把几何和加到网格宽度 $q$，剩余近似误差为 $O(q)$。优化 $q$ 得到
+对联合观测律作直接比较，得到一致界
 $$
- O_J\left(R^{-1}+\sqrt{\delta_T(R)(1+\log(1+R))}\right).
+ W_{1,d_*}(\mathcal L(x,Y_T),\nu_{\mu_T^*})
+ \le C\left(\sqrt\epsilon+(T\epsilon)^{-1/2}\right).
 $$
-对固定 $J$ 取 $R=T^{1/6}(\log T)^{-1/3}$，得到 $O_J(T^{-1/6}(\log T)^{1/3})$。把 $Z$ 变换为 $2\sqrt{x}\rho_T(\sqrt x)Z$ 之后仍为同阶。尺度因子及其倒数在 $[a,b]$ 上的导数有界，且因子 $c>0$ 改变时，$\log(1+cZ)$ 的改变量至多为 $|\Delta\log c|$。固定 $c$ 时，它对 $\log(1+Z)$ 的导数一致有界。所以这一变换在有界距离下是统一 Lipschitz 的。
+同一界亦适用于经典试验：均匀抽取 $x$，再按密度 $\rho_T(g)/[(x+g^2)C_{T,\rho}(x)]$ 抽取 $\sqrt x K$ 内的连续纵坐标 $g$，于 $\theta_g(x)$ 作一次最近反射参考查询。由前面的取倒数对称性，该密度积分为一。
 
-为与 $\nu_{\mu_T^*}$ 比较，先去掉 $v$ 混合中的条件倾斜因子 $\rho_T(\sqrt{x}v)/\rho_T(\sqrt{x})$。因 $|\log v|=O(\sqrt\epsilon)$，其全变差代价为 $O_I(\sqrt\epsilon/\log T)$。去掉后，对固定 $v$，比较律均匀抽取 $x$，再用 $h=\sqrt{x}/v$ 处的平衡读数除以 $(1+v^{-2})\rho_T(h)/(2\rho_T(\sqrt{x}))$。该因子的对数一致为 $O_I(|v-1|)$。按密度公共部分把 $x/v^2$ 耦合到 $[a,b]$ 上的均匀点。未配对概率、配对部分的第一坐标位移及对数尺度变换代价都为 $O_{a,b,I}(|v-1|)$。积分给出 $O_{a,b,I}(\sqrt\epsilon)$。Pauli 测量误差界由样本均值的方差和 $|m|\le\sqrt{\sup J}$ 上反正弦函数的统一导数界得到，与未截断的抽样界相同。
+记 $D=D_T$、$\rho=\rho_T$、$w(x)=2\sqrt{x}\rho(\sqrt{x})$。令 $\chi$ 为实际实验中的 $\lambda_T$ 或经典试验中的 $\rho(g)\,dg$，限制在 $I$ 上。置
+$$
+ A(g,h)=\frac{g}{(b-a) C_{T,\rho}(gh)(gh+g^2)},\qquad
+ \kappa(g,h)=\frac{w(gh)\sqrt{gh}}{gh+h^2}.
+$$
+记 $\mathcal E(g,h)$ 为 $a\le gh\le b$ 且 $\sqrt{g/h}\in K$。在固定正紧矩形上，$A$ 及其一阶导数为 $O(\epsilon^{-1/2})$，而 $\kappa$、其倒数及一阶导数一致有界。对 $d_*$ 的归一化 $1$-Lipschitz 测试 $F$ 一致有界。在实际实验中用 $C_{T,\rho}$ 替换 $C_T$，由一致相对归一化误差知代价为 $O((T\sqrt\epsilon)^{-1})$。然后作 $h=x/g$，两个试验均得到测度 $\mathbf1_{\mathcal E} A(g,h)\,dh\,d\chi(g)$。
+
+固定 $g$ 时允许的 $h$ 值至多形成两个区间，位于固定纵坐标范围内。记 $\Delta_T=O(T^{-1})$ 为该范围的最大缩放间距。取充分大的固定常数 $L$，剔除所有与尺度或带端点的 $L\Delta_T$ 邻域相交的间距。对每个 $g$，被剔除的区间总长为 $O(\Delta_T)$，因为每个间距最多将有限个边界条带扩展 $\Delta_T$。相应测试误差为 $O((T\sqrt\epsilon)^{-1})$。对每个保留的允许间距，由取倒数对称性知 $\sqrt{h/g}\in K$，由其对 $h$ 的导数一致正下界知它与所在频带分支的端点距离至少为 $cL\Delta_T$。参考端点比值 $h_j/\sqrt{gh}$、$h_{j+1}/\sqrt{gh}$ 与它至多相差 $C\Delta_T$，故整个间距上两端点始终带内合格。取 $x=gh$ 时有 $\theta_g(x)=-\theta_h(x)$，且角度对纵坐标单调，最近参考于是必为两端点之一。
+
+对 $h=h_j+\tau(h_{j+1}-h_j)$，角度导数绝对值 $2\sqrt x/(x+h^2)$ 及因子 $w$ 可冻结在左端点，相对误差 $O(T^{-1})$，因为在紧集上光滑且为正。读数为 $\kappa(g,h_j)s_j\,2\min(\tau,1-\tau)$，相对误差同阶。此误差在对数距离下的代价为 $O(T^{-1})$，零读数时仍成立。尺度移动亦为 $O(T^{-1})$。均匀的 $\tau$ 使 $2\min(\tau,1-\tau)$ 在 $[0,1]$ 上均匀。冻结 $A$ 的代价按间距长度求和为 $O((T\sqrt\epsilon)^{-1})$。零长间距不带质量。加回扩大边界条带中的离散项，代价仍为 $O((T\sqrt\epsilon)^{-1})$。因此 $F$ 的期望与下式的差至多为该量级
+$$
+ \int\mathbf1_{\mathcal E(g,h)} s A(g,h)
+ \int_0^1 F(gh,\kappa(g,h)sv)\,dv\,d\chi(g)\,d\nu_T(h,s).
+$$
+固定 $(h,s)$ 时，被积函数对 $g$ 的上确界及总变差为 $O(s/\sqrt\epsilon)$。这是因为去除 $\epsilon^{-1/2}$ 因子后，光滑因子和有限个允许区间的活动端点导数有界，且把 $F$ 的纵坐标缩放 $\kappa'/\kappa$ 倍的代价至多为 $|\log(\kappa'/\kappa)|$，与 $s,v$ 无关。由累计计数误差和 $\int s\,d\nu_T=O(1)$，用 $\rho(g)\,dg$ 替换 $\lambda_T$ 的代价为 $O((T\sqrt\epsilon)^{-1})$。
+
+记对 $\rho(g)\,dg$ 的内层积分为 $H(h,s)$。其绝对值至多为 $Cs/\sqrt\epsilon$。由同一 Lipschitz 界及允许的 $g$ 区间端点对 $h$ 的 Lipschitz 移动，移动 $h$ 的代价至多为 $Cs|\Delta h|/\sqrt\epsilon$。对 $|\delta|\le1/2$，把 $s$ 改为 $(1+\delta)s$ 的代价至多为 $Cs|\delta|/\sqrt\epsilon$，由对数距离和乘子 $s$ 的变化得到。在每个纵坐标区间 $Q$ 中，把经验左端点按该区间的归一化 $\rho$ 密度展开。再将区间总质量 $n_Q/D$ 替换为 $\int_Q\rho$，相对误差为 $O((T\ell)^{-1})$。最后把各 $s_j$ 改为 $s_j/(m_Q\rho(h))$，相对误差为 $O((T\ell)^{-1}+\ell/\log T)$。这三项代价由间距一阶矩控制，合为 $C(\ell+(T\ell)^{-1})/\sqrt\epsilon$。取 $\ell=T^{-1/2}$ 即为 $O((T\epsilon)^{-1/2})$。
+
+作变换 $x=gh$、$u=\sqrt{g/h}$，Jacobian 为 $1/u$。连续式中，$\rho(h)$ 因子抵消了按长度加权的间距中的 $1/\rho(h)$。对均值为一且律为 $G_{T,h}$ 的 $s^*$，以 $s^*$ 为权重抽样，再乘独立均匀变量，所得为 $y>0$ 上的平衡密度 $\Pr(s^*>y)$。于是新的概率律有均匀的 $x$，条件 $u$ 在 $K$ 内密度为 $\rho(\sqrt xu)/[\rho(\sqrt x)C_J(1+u^2)]$（由取倒数对称性知已归一化）。在 $h=\sqrt x/u$ 的平衡读数乘以
+$$
+ \frac{\kappa(\sqrt xu,\sqrt x/u)}{\rho(\sqrt x/u)}
+ =\frac{2\rho(\sqrt x)}{(1+u^{-2})\rho(\sqrt x/u)} .
+$$
+去掉条件倾斜的全变差代价为 $O(\sqrt\epsilon/\log T)$。固定 $u$，按密度公共部分将尺度 $x/u^2$ 耦合到 $[a,b]$ 的均匀点。未配对概率、配对部分的尺度移动及上述乘子对数的改变量均为 $O(|u-1|)$。由 $|u-1|=O(\sqrt\epsilon)$，得到所述直接运输界。
 
 ### 随样本数变化的带宽
 
-固定足够小的 $\epsilon_0$，使两个纵坐标范围始终在 $I$ 内。对 $0<\epsilon\le\epsilon_0$，$K$ 的两个区间距一为 $O(\sqrt\epsilon)$，总长度与 $\sqrt\epsilon$ 同阶，因此 $C_J\asymp\sqrt\epsilon$。前缀比较可写成显式界
-$$
- \delta_T(R)\le \frac{C}{\sqrt\epsilon}
- \left((1+R)T^{-1/2}+\frac{1+R^2}{D_T}\right).
-$$
-在间距并集论证中，角度导数及直径界对 $\epsilon$ 一致，因为纵坐标和尺度始终处在同一紧区间。只有归一化量的倒数贡献 $\epsilon^{-1/2}$。归一化替换通过 $C_T/C_{T,\rho}=1+O((T\sqrt\epsilon)^{-1})$ 使实际概率改变 $O((T\sqrt\epsilon)^{-1})$。每个权重及所用导数均为 $O(\epsilon^{-1/2})$，且带宽、尺度端点仍是固定有限个一致 Lipschitz 函数。因此第一纵坐标经验测度的替换及第二纵坐标的区间内移动也只需同一因子。这些估计要求 $T\sqrt\epsilon$ 充分大，使所有尺度上的带内归一化实验都有定义。比较律的尾部仍一致为 $O(1/R)$，因为两个重缩放因子有界，$v$ 的混合为概率且倾斜因子有界。对每个 $v$ 积分 $x$ 时使用 $I$ 上同一积分二阶矩界。
-
-记 $H=\sqrt{T\epsilon}/\log T$。当 $H$ 充分大，取 $R=H^{1/3}$ 及与 $1/R$ 同阶的二进网格宽度 $q$。因为 $R\le T^{1/6}$，前缀界适用。且 $\sqrt\epsilon D_T\gg\sqrt{T\epsilon}$，所以在此范围内，$D_T^{-1}$ 贡献的项小于主项 $R/\sqrt{T\epsilon}$。因此二进差项为 $O(R^2\log T/\sqrt{T\epsilon})=O(1/R)$，尾部和网格内代价亦同阶。精确律到比较律的偏差因而为
-$$
- C\left(\frac{\log T}{\sqrt{T\epsilon}}\right)^{1/3}
- =C\,(\log T)^{1/3}(T\epsilon)^{-1/6}.
-$$
-当 $H$ 保持有界且实验有定义时，由固定直径界亦得到同一不等式。取 $\epsilon=c/N$，其中 $c>0$ 固定且充分小。若 $N\lesssim T^{1/4}/\sqrt{\log T}$，则每个尺度的带都非空，且确定性的模型偏差为 $O(N^{-1/2})$。取 $e\asymp N^{-1/4}$，在充分大的 $T$ 下有 $D_Te\sqrt\epsilon\gg1$。在尺度上对 Pauli 测量偏差取平均后，每块使用 $B\gtrsim D_T N^{1/2}$ 份独立拷贝即可使期望联合恢复误差为 $O(N^{-1/4})$。 [尺度平均后的 Pauli 偏差](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-pauli-bias) 在角度转换前作独立的[半计数随机化](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-pauli-dither)，在同样的速率与取样条件下，每块的充分拷贝量进一步降为 $B\gtrsim D_T$。
+对充分窄的带，$C_J\asymp\sqrt\epsilon$ 一致成立。前缀概率的定量界也可以用显式的 $C/\sqrt\epsilon$ 替换带依赖常数，因为归一化量的倒数和每个权重导数为 $O(\epsilon^{-1/2})$，而区间几何在固定紧集上一致。直接运输界中取 $\epsilon=c/N$，其中 $c>0$ 固定且小，则 $N\lesssim T^{1/2}$ 时 $\eta_{\rm model}=O(N^{-1/2})$。取 $e\asymp N^{-1/4}$，由同样的平滑和经验分段方差界，经典试验以 $N$ 次独立精确参考查询、零份 Pauli 拷贝即可得到 $O(N^{-1/4})$ 的期望联合恢复误差。这用所提供的参考查询恢复目标间距律。实际 Pauli 实验在此范围内亦可用 $B\gtrsim D_T N^{1/2}$，或半计数随机化下 $B\gtrsim D_T$ 保持同一速率。确实，$T\sqrt\epsilon$ 及 $D_Te\sqrt\epsilon$ 一致趋于无穷，后者的高斯移位项除以 $e$ 后至多为 $C(N+N^{3/4}\log T)/\sqrt{D_T}$，在该范围一致有界。 [尺度平均后的 Pauli 偏差](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-pauli-bias) · [半计数随机化](appendix-g-paired-reciprocity-spectral-bands.md#ou-zeta-joint-gap-pauli-dither)
