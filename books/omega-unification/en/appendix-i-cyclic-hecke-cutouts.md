@@ -399,25 +399,65 @@ Here $d=(q-\varepsilon)/2\ge0$ and $\sigma=j-\varepsilon\ge0$: this is immediate
 
 If $w=1$, then $w=\sigma+2d+2e$ forces $d=e=0,\sigma=1$. Thus $b=u,c=v$: exactly one matching three-dimensional Artin factor has a simple zero, and all other nontrivial factors have order zero. At $w=2$ a pole is already possible: $(a,b,c,d,e)=(0,-1,1,1,0)$ gives $(u,v)=(0,2)$, $z=0,r=4$, and seven reports $(0,0,1,0,1,0,2)$. At a noncentral point on the line, ordinary germs $(1,t^{-1},t,t,1)$, $t=s-\rho$, realize all products and nonnegative reports while $\chi_3$ has a pole. Combined order two is therefore the smallest value allowing an on-line pole in this base-nonzero model; it need not be a common zero of $U,V$. The central point also obeys completed functional equations and actual root-number constraints; this does not classify that sublattice or assert arithmetic realization.
 
-**Sharp pole-depth fibre at a noncentral on-line point.** The interval for $r$ does not by itself show which Artin factor supplies the order. Fix $a=0$ and fixed nonnegative $u,v$, and put $w=u+v$, $q=d+e$, and $\sigma=b+c$. The two quintic inputs give
+**Sharp total pole depth, including base zeros.** The interval for $r$ does not by itself show which Artin factor supplies the order. Now fix nonnegative integers $a,u,v$, allowing the base zeta to vanish at the point. Put $x_+=\max(0,x)$, $m=\min(u,v)$, $\Delta=|u-v|$, and $w=u+v$. Define the total pole depth of the four nontrivial irreducible Artin factors, without dimension weights, by
 
 $$
-u=b+q,\qquad v=c+q,\qquad w=\sigma+2q,
+\mathcal P=(-b)_++(-c)_++(-d)_++(-e)_+.
 $$
 
-while the subgroup reports give $\sigma,d,e\ge0$. Hence $0\le q\le\lfloor w/2\rfloor$, and the two possibly negative orders are $b=u-q$ and $c=v-q$. Every admissible vector therefore satisfies the pole-depth bound
+In the integer model with all seven subgroup reports nonnegative, leaving $r$ free, the exact possible depths are
 
 $$
-\max\{0,-\min(b,c)\}\le\left\lfloor\frac{|u-v|}{2}\right\rfloor.
+\mathcal P\in\{0,1,\ldots,F(a,u,v)\},\qquad
+F(a,u,v)=\max\left(a,\left\lfloor\frac{a+\Delta}{2}\right\rfloor\right).
 $$
 
-This bound is attained, and every depth $k=0,\ldots,\lfloor|u-v|/2\rfloor$ is attained, by taking
+This is a manual derivation (`ARGUED`). For the upper bound put $t=d+e$. The reports give $e\ge0$, $d\ge-a$, $b+c\ge0$, and $b+c+d\ge0$, while $b=u-t,c=v-t$. Thus $-a\le t\le\lfloor w/2\rfloor$, and at most one cubic order is negative. If $t\le m$, then $b,c\ge0$, so $\mathcal P=(-d)_+\le a$. If $t>m$, order the inputs as $u=m,v=m+\Delta$ and put $j=t-m>0$, $k=(-d)_+$. Then
 
 $$
-q=\min(u,v)+k,\qquad d=q,\qquad e=0,\qquad b=u-q,\qquad c=v-q.
+\begin{aligned}
+b&=-j,&c&=\Delta-j,&2j&\le\Delta,\\
+k&\le a,&k&\le\Delta-2j,&\mathcal P&=j+k.
+\end{aligned}
 $$
 
-Then $\sigma=w-2q\ge0$, so all seven subgroup reports remain nonnegative. Consequently the two input multiplicities alone exclude poles for every admissible vector exactly when $|u-v|\le1$. This includes common zeros of arbitrarily large equal multiplicity and makes no simplicity assumption. An imbalance of two is the first possible pole, and $(u,v)=(0,2)$ has depth one. The base-nonzero hypothesis is essential: the preceding base-zero vector has $u=v=0$ but a degree-four Artin pole. These bounds apply to actual orders under the stated classical analytic inputs; their sharpness concerns abstract meromorphic germs, without arithmetic realization. At the central point, completed functional-equation and root-number parity can further restrict attainment.
+Consequently $2\mathcal P=2j+2k\le a+\Delta$, and integrality proves the bound.
+
+Every permitted depth has an explicit witness. For $0\le p\le a$, take
+
+$$
+(b,c,d,e)=(u+p,v+p,-p,0).
+$$
+
+Here $a+d=a-p\ge0$, $b+c=w+2p$, $b+c+d=w+p$, and the last two reports are exactly $u,v$. All seven are nonnegative, and the depth is $p$. For $a<p\le F$, put $j=p-a$; this range forces $\Delta\ge a+2j$. If $u=m$, take
+
+$$
+(b,c,d,e)=(-j,\Delta-j,-a,m+j+a).
+$$
+
+Now $a+d=0$, $b+c=\Delta-2j\ge a$, and $b+c+d\ge0$; the remaining reports are nonnegative and realize the prescribed $u,v$. The cubic and quartic pole depths sum to $j+a=p$. When $v$ is smaller, exchange $b,c$. This proves attainment of every depth, including the zero boundaries.
+
+Thus $a,u,v$ alone exclude poles for every admissible vector exactly when $a=0$ and $|u-v|\le1$. A nonzero base recovers $\mathcal P\le\lfloor|u-v|/2\rfloor$, including common zeros of arbitrarily large equal multiplicity, without a simplicity assumption. An imbalance of two, $(u,v)=(0,2)$, first allows depth one. If $a>0$, even when $u=v=0$, the first witness family permits a quartic pole of depth $a$: balancing the quintic multiplicities cannot remove the effect of a base zero.
+
+**The exact fibre at fixed relative order.** Fix also an integer $r$ and put $Q=3w-r$. From $r=3b+3c+4d+5e$ and $t=d+e$, every admissible vector has the unique form
+
+$$
+(b,c,d,e)=(u-t,v-t,Q-t,2t-Q).
+$$
+
+The seven nonnegative reports are equivalent to $Q\le2t$, $t\le Q+a$, $2t\le w$, and $3t\le w+Q$. Hence the exact integer fibre is
+
+$$
+\begin{aligned}
+t_-&=\left\lceil Q/2\right\rceil\le t\le t_+,\\
+t_+&=\min\left(Q+a,\lfloor w/2\rfloor,\lfloor(w+Q)/3\rfloor\right),\\
+\mathcal P(t)&=(t-m)_++(t-Q)_+.
+\end{aligned}
+$$
+
+Floors and ceilings have their mathematical meaning for negative values too; no extra condition $t\ge0$ is allowed. The fibre is nonempty exactly when $t_-\le t_+$. Its minimum and maximum depths are then $\mathcal P(t_-),\mathcal P(t_+)$, since both terms are nondecreasing. Intermediate depths can be missing: beyond both $m,Q$, each unit increase in $t$ increases depth by two. For example, $(a,u,v,r)=(1,0,3,9)$ gives $Q=0$ and only $t=0,1$, with $(b,c,d,e)=(0,3,0,0),(-1,2,-1,2)$. The depth set is exactly $\{0,2\}$, rather than an integer interval; both have total Dedekind order $a+r=10$.
+
+Under the stated classical analytic inputs, the bound and fibre constraints apply to actual orders. All depth-attainment witnesses use only abstract germs $(z^a,z^b,z^c,z^d,z^e)$ at a noncentral point, with local coordinate $z=s-\rho$; they supply no number-field realization. At the center, completed functional-equation and root-number parity can restrict attained depths without invalidating the necessary bound. For $k=\mathbb Q$, frozen classical RH locates the base zeros; it neither removes those zeros nor supplies their simplicity.
 
 ## Off-line Artin divisor confinement and the on-line obstruction
 
