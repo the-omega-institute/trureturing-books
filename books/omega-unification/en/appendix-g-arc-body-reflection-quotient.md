@@ -521,3 +521,108 @@ $$
 Along a sequence with $|\tau|>\tau_q$ the one-block experiment eventually meets the target. With $|\tau|<\tau_q$ it eventually falls short. Both statements follow from the strict limiting inequalities and convergence of the power.
 
 **Band endpoints.** For a positive-length band $J=[v_-,v_+]$, the same argument gives one-sided limits when ordinates land on the band endpoints at $X_0$. In the one-sided limit with $\operatorname{sgn}(\varepsilon_B)=s$ eventually, retain the interior labels and retain a lower-endpoint ordinate iff $s m_\gamma(X_0)>0$. At the upper endpoint retain it iff $s m_\gamma(X_0)<0$. Indeed, the derivative of $m_\gamma(X)^2$ with respect to $\log X$ is $m_\gamma(X)(1-m_\gamma(X)^2)$, which is nonzero at either endpoint. If the selected one-sided set has positive mass, normalize on that set and repeat the Gram proof. Exact visits to $X_0$ use the full closed band and the $\tau=0$ construction. Thus at $\tau=0$ sequences with different membership behavior can have different subsequential limits. For example, place an isolated reciprocal pair of equal multiplicity at the lower endpoint of a narrow band that contains no other ordinate. At $X_0$ both are included and the limiting one-block power at size $1/2$ is $p<1$. On either side only one is included. Its actual and reflected means stay separated, so the limiting one-block power is one.
+
+### Reciprocal overlaps and consecutive zero gaps {#ou-hopf-zeta-reciprocal-spacings}
+
+Keep the fixed band $J=[v_-,v_+]$ with $0<v_-<v_+<1$. Write $Y=T^2$ and $x=X/Y$. Put
+$$
+ D_T=\frac{T\log T}{2\pi},\qquad
+ K=\left\{u>0:\left(\frac{1-u^2}{1+u^2}\right)^2\in J\right\},\qquad
+ C_J=\int_K\frac{du}{1+u^2}.
+$$
+At $X=xY$, let $P_X(\gamma)$ be the normalized per-occurrence resolvent weight $1/(X+\gamma^2)$ of an in-band positive zero ordinate. Every sum over ordinates below counts multiplicity. Write $\theta_\gamma(X)=\arcsin m_\gamma(X)$, where $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$. For any $\lambda>0$ and integer sequence $B_T/D_T^2\to\lambda$, the sum of squared overlaps with the reflected $B_T$-copy states has the following limit after averaging over the actual draw and the scale.
+$$
+ \begin{aligned}
+ &\frac1Y\int_Y^{2Y}\ \sum_{\gamma\ {\rm in\ band}}P_X(\gamma)
+ \sum_{\gamma'\ {\rm in\ band}}
+ \cos^{2B_T}\!\left(\frac{\theta_\gamma(X)+\theta_{\gamma'}(X)}2\right)\,dX\\
+ &\hspace{1.6em}\longrightarrow
+ \frac{\sqrt{\pi/\lambda}}{C_J}
+ \left(\int_1^2\sqrt x\,dx\right)
+ \left(\int_K u^{-2}\,du\right).
+ \end{aligned}
+$$
+Here the mean over actual states uses the original draw weights. The inner sum counts each candidate reflected ordinate once per occurrence.
+
+**Proof of the overlap limit.** Set $g=\gamma/T$, $h=\gamma'/T$, and $M(g,x)=(x-g^2)/(x+g^2)$. All eligible $g,h$ lie in the interior of a common compact subinterval $I$ of $(0,\infty)$ as $x$ runs through $[1,2]$. By Riemann–von Mangoldt, the empirical zero-occurrence measure
+$\mu_T=D_T^{-1}\sum_{\gamma/T\in I}\delta_{\gamma/T}$ converges to Lebesgue measure on $I$. Its cumulative mass converges uniformly, because the limiting distribution function is continuous and the cumulative masses are monotone. In particular, the weighted band mass
+$$
+ C_T(x)=\int_{\sqrt{x}K}\frac{d\mu_T(g)}{x+g^2}
+$$
+converges uniformly to $C_J/\sqrt x$. Indeed, $\sqrt{x}K$ consists of two intervals with endpoints in $I$, and endpoint discrepancies are controlled by the uniform cumulative bound. Integration by parts controls the weighted difference by that bound times a uniform bound on the endpoint weights and the total variation of $g\mapsto(x+g^2)^{-1}$. Thus $P_X(\gamma)=[D_TC_T(x)(x+g^2)]^{-1}$.
+
+For fixed $g,h>0$, put $G_{g,h}(x)=\arcsin M(g,x)+\arcsin M(h,x)$. Each term is strictly increasing in $x$, with derivative bounded below on the common compact parameter range. The only root is $x_0=gh$. At that root the derivative is $2/((g+h)\sqrt{x_0})$, because $M(g,x_0)=(h-g)/(h+g)$ and both derivatives $\partial_xM(\cdot,x_0)$ equal $2/(g+h)^2$.
+
+Write the left side of the theorem as $\int_{I^2}K_T(g,h)\,d\mu_T(g)d\mu_T(h)$, where
+$$
+ K_T(g,h)=D_T\int_1^2
+ \frac{\mathbf1_{\{g,h\in\sqrt{x}K\}}}{C_T(x)(x+g^2)}
+ \cos^{2B_T}\bigl(G_{g,h}(x)/2\bigr)\,dx.
+$$
+Change variables to $z=D_TG_{g,h}(x)$. The kernel $\cos^{2B_T}(z/(2D_T))$ tends to $e^{-\lambda z^2/4}$ for bounded $z$. On the common compact parameter range, $\left|G_{g,h}(x)/2\right|<\pi/2$ uniformly. The inequality $\cos t\le e^{-t^2/2}$ there gives an integrable uniform Gaussian bound in $z$ for large $T$. Uniform bounds on the inverse derivative and denominator give a uniform bound on $K_T$. When $1<x_0<2$ and $((h-g)/(h+g))^2$ is in the interior of $J$, its limit is
+$$
+ K_T(g,h)\longrightarrow
+ \frac{2\sqrt{\pi/\lambda}}{(C_J/\sqrt{x_0})(x_0+g^2)\,G'_{g,h}(x_0)}.
+$$
+If the root lies strictly outside the scale window or strictly outside the band at the root, the limit is zero. On compact subsets away from the boundary curves the convergence is uniform. This follows by truncating the Gaussian tails uniformly and observing that bounded $z$ keeps $x$ within $O(D_T^{-1})$ of the root whenever that part of the integral is present. The scale and band boundary curves have planar Lebesgue measure zero. The product measures $\mu_T\otimes\mu_T$ converge weakly to planar Lebesgue measure on $I^2$, so closed shrinking neighborhoods of the curves have arbitrarily small limiting upper mass. The uniform kernel bound and uniform convergence off these neighborhoods justify integrating the limit.
+
+Finally, use $g=\sqrt{x}u$, $h=\sqrt{x}/u$ on the root set. Its Jacobian is $1/u$, and the two band conditions become $u\in K$ and $u^{-1}\in K$, which are equivalent. The factor $1/[(C_J/\sqrt{x})(x+g^2)G'_{g,h}(x)]$ becomes $\sqrt{x}/(2C_Ju)$. The displayed constant follows after multiplying by the Gaussian integral and the Jacobian.
+
+The same proof, with the indicator $\mathbf1_{\{|D_TG_{g,h}(x)|\le\eta\}}$ in place of the overlap, gives the weighted expected count of reflected candidates within angular tolerance $\eta/D_T$.
+$$
+ \frac{\eta}{C_J}
+ \left(\int_1^2\sqrt x\,dx\right)\left(\int_Ku^{-2}\,du\right).
+$$ A matched-pair count combines contributions from all candidates. The next formula resolves the probability of at least one such candidate using consecutive ordinate gaps.
+
+**Probability of a reflected candidate.** Use the same empirical measure $\mu_T$, taking $I$ large enough that all possible in-band $\gamma/T$ lie in its interior. List its ordinate locations as $h_1\le\cdots\le h_M$, with repetitions. Set
+$$
+ \nu_T=\frac1{D_T}\sum_{j=1}^{M-1}\delta_{(h_j,D_T(h_{j+1}-h_j))}.
+$$
+Along any subsequence with $\nu_T\Rightarrow \nu$, the averaged probability tends to
+$$
+ \int_{I\times I\times[0,\infty)}
+ \mathbf1_{\{1<gh<2,\ \sqrt{g/h}\in K^\circ\}}
+ \frac{g\,\min\{s,\,\eta(g+h)\sqrt{gh}/g\}}
+ {(C_J/\sqrt{gh})(gh+g^2)}\; dg\,d\nu(h,s).
+$$
+Subsequential gap measures exist by the uniform bounds on total mass and first moment, and each has Lebesgue $h$-marginal on $I$. If the gap limit is homogeneous, $\nu(dh,ds)=dh\,\mathcal G(ds)$, then the formula reduces to
+$$
+ \frac1{C_J}\int_1^2\int_K
+ \frac{\mathbb E_{s\sim\mathcal G}\min\{s,\eta\sqrt{x}(1+u^{-2})\}}
+ {1+u^2}\,du\,dx.
+$$
+
+**Proof of the gap formula.** In the averaged experiment the measure for the actual ordinate and scale is
+$$
+ \mathbf1_{\{g\in\sqrt{x}K,\ 1\le x\le2\}}
+ \frac{d\mu_T(g)\,dx}{C_T(x)(x+g^2)}.
+$$
+Replace $C_T(x)$ by $C_J/\sqrt x$ at a uniform $o(1)$ cost. Fix $g$ and use $y=x/g$. At $y=h_j$ the actual and reflected angles coincide. The allowed interval $I_g$ of $y$'s then has $1\le gy\le2$ and $\sqrt{g/y}\in K$. Its endpoints consist of the scale endpoints and finitely many band endpoints, with their number bounded independently of $g$. Integrating within $\delta$ of these endpoints costs $O(\delta)$ uniformly in $g$. Away from them, all candidates $\eta/D_T$-close in angle are automatically in the reflected band when $T$ is large. This follows because their scaled ordinate is $O(D_T^{-1})$ from $y$ and $K$ is invariant under inversion.
+
+For a candidate $h_j$, hold $h_j$ fixed while $x=g y$ varies. If $G_{g,h_j}(x)$ is the signed angular mismatch, its $y$-derivative at $y=h_j$ is
+$$
+ g G'_{g,h_j}(g h_j)=\frac{2g}{(g+h_j)\sqrt{g h_j}}.
+$$
+In fact, $\arcsin((x-g^2)/(x+g^2))=\pi/2-2\arctan(g/\sqrt x)$. The tangent addition formula gives
+$$
+ \tan\!\left(G_{g,h}(x)/2\right)=\frac{x-gh}{(g+h)\sqrt x},
+ \qquad
+ \cos^{2B}\!\left(G_{g,h}(x)/2\right)=
+ \left(1+\frac{(x-gh)^2}{(g+h)^2x}\right)^{-B}.
+$$
+In the first identity, set $x=(gh)\exp(e)$ to see that angular tolerance $d\in(0,\pi)$ gives the exact bound
+$\lvert e\rvert\le 2\operatorname{arsinh}((g+h)\tan(d/2)/(2\sqrt{gh}))$.
+The mismatch derivative has a uniform positive lower bound near the roots, and the second derivatives are uniformly bounded. At tolerance $d=\eta/D_T$ the interval in $y$ thus has endpoints
+$$
+ h_j\pm D_T^{-1}r(g,h_j)+O(D_T^{-2}),\qquad
+ r(g,h)=\frac{\eta(g+h)\sqrt{gh}}{2g}.
+$$
+Replacing each of $O(D_T)$ intervals by its symmetric approximation changes total covered length by $O(D_T^{-1})$. Since $r(g,\cdot)$ is uniformly Lipschitz, the left endpoints and the right endpoints of the approximating intervals are each ordered by their centers for all large $T$. In the gap $[h_j,h_{j+1}]$, coverage is therefore exactly
+$$
+ \frac{\min\{D_T(h_{j+1}-h_j),\,r(g,h_j)+r(g,h_{j+1})\}}{D_T}.
+$$
+This expression includes repeated ordinates through zero gaps. Replacing the second radius with $r(g,h_j)$ costs $O(D_T^{-1}\sum_j(h_{j+1}-h_j))=O(D_T^{-1})$, uniformly in $g$.
+
+The maximum gap between successive scaled ordinates in $I$, including the gaps to the two endpoints of $I$, tends to zero by the uniform cumulative limit. In each covered gap, replace the weight $g/[(C_J/\sqrt{gy})(gy+g^2)]$ by its value at $h_j$. Uniform continuity bounds the resulting error by a quantity tending to zero times the total length of $I$. Discard any gap crossing an endpoint of $I_g$. Its length is bounded by the maximum gap, and there are uniformly finitely many such gaps for each $g$. Letting $\delta\downarrow0$ now gives the claimed integral with $d\mu_T(g)d\nu_T(h,s)$ in place of $dg\,d\nu(h,s)$, up to $o(1)$.
+
+Riemann–von Mangoldt bounds the total mass of $\nu_T$ by $M/D_T=O(1)$. Its first moment in $s$ is $\sum_j(h_{j+1}-h_j)\le|I|$. Since $I$ is compact, the bound $\nu_T(s>L)\le |I|/L$ gives tightness. Its $h$-marginal equals $\mu_T-D_T^{-1}\delta_{h_M}$, so the limiting marginal is Lebesgue measure on $I$. Along the subsequence the product measures converge to $dg\,d\nu(h,s)$. The clipped integrand is bounded, and its only discontinuities lie above the scale and band boundary curves in $(g,h)$. Those curves have zero planar Lebesgue measure, which is the $(g,h)$-marginal of the product limit. This justifies the convergence of the integrals. Finally, when the gap limit is homogeneous, substitute $g=\sqrt{x}\,u$, $h=\sqrt{x}/u$. The Jacobian is $1/u$, which cancels the factor $u$ from the weight, and $2r(g,h)=\eta\sqrt{x}(1+u^{-2})$.
