@@ -628,3 +628,36 @@ This expression includes repeated ordinates through zero gaps. Replacing the sec
 The maximum gap between successive scaled ordinates in $I$, including the gaps to the two endpoints of $I$, tends to zero by the uniform cumulative limit. In each covered gap, replace the weight $g/[(C_J/\sqrt{gy})(gy+g^2)]$ by its value at $h_j$. Uniform continuity bounds the resulting error by a quantity tending to zero times the total length of $I$. Discard any gap crossing an endpoint of $I_g$. Its length is bounded by the maximum gap, and there are uniformly finitely many such gaps for each $g$. Letting $\delta\downarrow0$ now gives the claimed integral with $d\mu_T(g)d\nu_T(h,s)$ in place of $dg\,d\nu(h,s)$, up to $o(1)$.
 
 Riemann–von Mangoldt bounds the total mass of $\nu_T$ by $M/D_T=O(1)$. Its first moment in $s$ is $\sum_j(h_{j+1}-h_j)\le|I|$. Since $I$ is compact, the bound $\nu_T(s>L)\le |I|/L$ gives tightness. Its $h$-marginal equals $\mu_T-D_T^{-1}\delta_{h_M}$, so the limiting marginal is Lebesgue measure on $I$. Along the subsequence the product measures converge to $dg\,d\nu(h,s)$. The clipped integrand is bounded, and its only discontinuities lie above the scale and band boundary curves in $(g,h)$. Those curves have zero planar Lebesgue measure, which is the $(g,h)$-marginal of the product limit. This justifies the convergence of the integrals. Finally, when the gap limit is homogeneous, substitute $g=\sqrt{x}\,u$, $h=\sqrt{x}/u$. The Jacobian is $1/u$, which cancels the factor $u$ from the weight, and $2r(g,h)=\eta\sqrt{x}(1+u^{-2})$.
+
+### Recovering consecutive zero-gap laws from contact probabilities {#ou-hopf-zeta-gap-law-inversion}
+
+**One scale window.** Assume a homogeneous subsequential gap limit $\nu(dh,ds)=dh\,\mathcal G(ds)$ on a common $I$ containing all the scaled ordinates used by the bands below. Put $f(t)=\mathbb E_{s\sim\mathcal G}\min(s,t)$. For each fixed $J$, the contact curve is nondecreasing and concave in $\eta$. Its right derivative at zero is
+$$
+ (1-\mathcal G(\{0\}))
+ \frac{\left(\int_1^2\sqrt x\,dx\right)\left(\int_Ku^{-2}\,du\right)}{C_J}.
+$$
+Indeed, $f(t)/t\to\mathcal G((0,\infty))$ by bounded convergence. The limiting atom at zero records both repetitions and positive gaps whose normalized lengths tend to zero.
+
+Let $J_\epsilon=[\epsilon,2\epsilon]$ for $0<\epsilon\le\epsilon_0<1/2$, with $\epsilon_0$ small enough that the scaled ordinates for these bands lie in the interior of $I$. First take the large-$T$ subsequential limit for each fixed band, then let $\epsilon\downarrow0$. Every $u$ in the associated $K$ tends uniformly to one. The measure $C_{J_\epsilon}^{-1}\mathbf1_K(1+u^2)^{-1}du$ is a probability, and $f$ is $1$-Lipschitz. The resulting contact curve is
+$$
+ L(\eta)=\int_1^2 f(2\eta\sqrt x)\,dx.
+$$
+It determines the entire gap law. Define $H(t)=t^2L(t/2)/2$ for $t>0$. Substitution $v=t\sqrt x$ gives $H(t)=\int_t^{\sqrt2t}v f(v)\,dv$. Continuity of $f$ gives $H'(t)/t=2f(\sqrt2t)-f(t)$. Iterating this identity toward zero yields
+$$
+ f(t)=\sum_{j=1}^{\infty}2^{-j}\frac{H'(t/2^{j/2})}{t/2^{j/2}}.
+$$
+The remainder after $n$ terms has absolute value $2^{-n}f(t/2^{n/2})\le t\,2^{-3n/2}$. The right derivative $f'_+(t)=\mathcal G((t,\infty))$ follows by bounded convergence of the difference quotients of $\min(s,t)$, so the formula recovers the distribution including its atom at zero.
+
+**Localized scale windows.** Allow the average over $X$ to run through $[aY,bY]$, where $0<a<b$ and $[\sqrt a,\sqrt b]$ lies in the interior of $I$. Use the same density scale $D_T$ and tolerance $\eta/D_T$. For sufficiently narrow $J_\epsilon=[\epsilon,2\epsilon]$ the band ranges lie inside $I$. The gap proof applies with $a<gh<b$ in place of $1<gh<2$ and with the normalization factor $1/(b-a)$.
+
+Disintegrate the gap limit as $\nu(dh,ds)=dh\,\mathcal G_h(ds)$, and write $f_h(t)=\mathbb E_{s\sim\mathcal G_h}\min(s,t)$. In the gap formula substitute $g=u^2h$ with $h$ held fixed. This gives the contact probability
+$$
+ \frac{1}{(b-a)C_J}\int_K\frac{du}{1+u^2}\int_I
+ \mathbf1_{\{a<u^2h^2<b\}}
+ 2u^2h\, f_h\!\bigl(\eta u h(1+u^{-2})\bigr)\,dh.
+$$
+Indeed, $dg=2uh\,du$ and the weight $g/[(C_J/\sqrt{gh})(gh+g^2)]$ becomes $u/[C_J(1+u^2)]$. For each fixed $\eta$, as $u\to1$ the integrand inside the $h$-integral converges almost everywhere by the $1$-Lipschitz bound on each $f_h$, and it is uniformly bounded on compact $I$. Taking the large-$T$ subsequential limit first and then $\epsilon\downarrow0$ therefore yields
+$$
+ L_{a,b}(\eta)=\frac1{b-a}\int_a^b f_{\sqrt x}(2\eta\sqrt x)\,dx.
+$$
+The data $L_{a,b}(\eta)$ for intervals within the squared interior of $I$ determine $\mathcal G_h$ for almost every $h$. For each positive rational $\eta$, the interval integrals determine $x\mapsto f_{\sqrt x}(2\eta\sqrt x)$ almost everywhere by Lebesgue differentiation. A countable intersection of these full-measure sets supplies the values for every positive rational $\eta$ at almost every height. Continuity of $f_h$ determines the values for every $t>0$, and $f'_{h,+}(t)=\mathcal G_h((t,\infty))$ recovers the tail. The limit as $t\downarrow0$ of the tail recovers the atom at zero.
