@@ -449,6 +449,50 @@ $$
 
 对带符号的中心化 $f$，记其最大值为 $M$，在最大点作球冠。由球冠配对、Dirichlet 型和谱 Cauchy–Schwarz 不等式，$M\le L\rho+C\varepsilon\theta^{-1/2}\rho^{-3/4}$。取 $\rho=(\lambda\theta^{-1/2})^{4/7}$，预算条件保证它位于所述半径范围内。振幅参数为 $\rho$ 的小固定倍数的单周期脉冲给出匹配下界。这些估计适用于原始共同钟表返回。在黎曼猜想输入下，保留零点密度的一致正上下界将结果转移到六素数配对制备。
 
+## 法轴附近的对数增强
+
+记 $S=\log(1/\theta)$，固定 $0<\delta<1$。对充分小的 $\theta$、充分大的固定 $C_\delta$ 和小的固定 $c>0$，原始两控制的观察振幅满足
+$$
+D_2/L\asymp_\delta
+\max\{(\lambda\theta^{-1/2})^{4/7},\ \lambda^{1/2}S^{1/4}\}
+\quad\text{当}\quad
+C_\delta\theta^{6-2\delta}S^{-1/2}\le\lambda\le c\theta^{9/4}.
+$$
+两种行为在 $\lambda=\theta^4 S^{7/2}$ 处交接。特别地，在每个 $4<s<6$ 的固定幂次预算 $\lambda\asymp\theta^s$ 下，相对单球冠的对数增强确实存在。
+
+将 Green 界推广到 $\theta^{3-\delta}\le\rho\le a_0\theta$ 时，取 $q=\max\{q_*,\lceil B_0\rho/\theta^2\rceil\}$，其中 $q_*$ 为固定的大整数。首项高斯近似给出对所有字长至少为 $q_*$ 的有效概率下界。两种字长的缩放矩阵余项仍一致趋零。到 $T$ 为止，返回界 $b(n)$ 的和为 $O(S+\sqrt q)$，且 $\theta^{-2}b(T)=O(\sqrt q)$。将最高次数截断取为 $\lceil\theta^{-6}\rceil$。更高次数的完整尾部为 $O(\rho\theta^4)\lesssim\rho^2$，其余次数在晚时的和由逐次逆谱隙和 $T$ 时的返回界控制。故
+$$
+G_\theta(C)\lesssim \rho^2(S+\sqrt\rho/\theta).
+$$
+
+### 旋转周期格上的对数包络
+
+在两根控制轴的单位法轴附近，使用图册 $(x,y,z)=(x,y,\sqrt{1-x^2-y^2})$。球面面积与平面面积同阶。令 $r=\sqrt{x^2+y^2}$、$R=\theta^{1-\delta/4}$、$M=\log(R/(4\theta))\asymp_\delta S$。给定 $\theta^{3-\delta}\le A\le a_1\theta$，其中 $a_1>0$ 为小常数，取
+$$
+E(r)=\min\{1,\max(0,\log(R/r)/M)\},\qquad
+H(t)=(1-\operatorname{dist}(t,\theta\mathbb Z)/A)_+.
+$$
+在 $r=0$ 处令 $E=1$。观察函数 $f=c_1 L A E(r)H(x)H(y)$ 在图册外延拓为零，振幅为 $c_1 L A$。脉冲导数至多为 $1/A$，包络梯度至多为 $1/(4\theta M)$。取小 $c_1$，由图册及弦距比较得 Lipschitz 预算 $L$。
+
+记非零集为 $F$。数出平面圆盘内的周期方块，可得 $\mu(F\cap\{r\le t\})\lesssim (A^2/\theta^2)(t+\theta)^2$。配对差只支撑在 $F\cup s_j^{-1}F$。两端点的半径相差 $O(\theta)$，故两端的 $r+\theta$ 同阶。由旋转保持面积，并集上的加权积分至多为 $F$ 上同一积分的固定倍数。
+
+由径向导数，包络变化至多为 $C\theta/((r+\theta)M)$。在 $r=O(\theta)$ 时使用平台附近的导数界。绕第一轴旋转保持 $x$ 并将 $y$ 变为 $\cos\theta\,y-\sin\theta\,z$。由 $1-z=O(r^2)$，这个平移与 $-\theta$ 相差至多 $C\theta(r+\theta)^2$。第二轴给出针对 $x$ 的同阶估计，符号相反。由周期性，变化的脉冲因子至多改变 $C\theta(r+\theta)^2/A$。故在支撑并集上绝对配对差至多为
+$$
+CL\left[\frac{A\theta}{(r+\theta)M}+\theta(r+\theta)^2\right].
+$$
+用二进环带和圆盘计数，得 $\int_F(r+\theta)^{-2}\,d\mu\lesssim(A^2/\theta^2)(1+\log(R/\theta))$。另一项满足 $\int_F(r+\theta)^4\,d\mu\lesssim(A^2/\theta^2)R^6$。因此每项平方偏差至多为 $C_\delta L^2(A^4/S+A^2R^6)\lesssim_\delta L^2 A^4/S$，其中用了 $R^3/A\le\theta^{\delta/4}$。
+
+对以法轴端点为中心的球冠，取 $A$ 为 $\rho$ 的固定大倍数，并取小 $a_0$。见证除以振幅后，在球冠上有固定正下界，由面积计数其均值为 $o(1)$。它与 $h_C$ 的配对至少为 $c\rho^2$，能量至多为 $C_\delta\rho^2/S$。Green 不等式给出 $G_\theta(C)\gtrsim_\delta\rho^2 S$。当 $\rho\ge\theta^2$ 时，原始轴端点的短时下界还给出 $\rho^{5/2}/\theta$。由此证实扩大范围内球冠 Green 上确界的最优阶。
+
+### 两种观察尺度
+
+球冠不等式给出
+$$
+M_f\le L\rho+C\varepsilon\left[\frac{\sqrt S}{\rho}
+                                     +\theta^{-1/2}\rho^{-3/4}\right],
+$$
+其中 $M_f$ 为选好符号的中心化观察的最大值。取 $\rho$ 与结论中两种振幅尺度的最大值同阶。预算条件保证其适用。若第一项占优，半径至少为 $\theta^2 S^2$，单周期见证达到该界。若第二项占优，取 $A$ 为 $\lambda^{1/2}S^{1/4}$ 的小固定倍数，法轴见证满足预算并达到该阶。在黎曼猜想输入下，保留零点制备密度具有一致正上下界，故只改变固定常数。
+
 ## 保留零点制备与有限配对读数
 
 将单位切向球按八个等高带和八个等方位扇区划分，每区归一化面积为 $1/64$。给区块编号，使地址取补对应对跖反射。用六素数保留零点律选区，并在选中区内独立均匀取方向。中性与主动设置共用同一初始方向进行配对读数。这项条件输入制备属于观察模型。[静态六素数地址律](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)

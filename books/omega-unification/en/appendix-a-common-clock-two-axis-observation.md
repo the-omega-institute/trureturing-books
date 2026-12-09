@@ -449,6 +449,50 @@ The preceding word-net estimate bounds the degreewise inverse gap by $C\theta^{-
 
 For centered signed $f$ with maximum $M$, place the cap at the maximum point. The cap pairing and the Dirichlet form give $M\le L\rho+C\varepsilon\theta^{-1/2}\rho^{-3/4}$ by spectral Cauchy–Schwarz. Set $\rho=(\lambda\theta^{-1/2})^{4/7}$, which fits the stated radius range under the budget conditions. The single-period witness with amplitude parameter a small fixed multiple of $\rho$ attains the matching lower bound. These estimates apply to the actual common-clock returns and transfer to the paired six-prime retained-zero preparation under RH by the bounded positive density comparison.
 
+## Logarithmic enhancement near the normal axis
+
+Let $S=\log(1/\theta)$ and fix $0<\delta<1$. For sufficiently small $\theta$, large fixed $C_\delta$ and small fixed $c>0$, the actual two-control observation has the sharp order
+$$
+D_2/L\asymp_\delta
+\max\{(\lambda\theta^{-1/2})^{4/7},\ \lambda^{1/2}S^{1/4}\}
+\quad\text{if}\quad
+C_\delta\theta^{6-2\delta}S^{-1/2}\le\lambda\le c\theta^{9/4}.
+$$
+The change of order is at $\lambda=\theta^4 S^{7/2}$. In particular the logarithmic enhancement over a single cap occurs at every fixed polynomial budget $\lambda\asymp\theta^s$ with $4<s<6$.
+
+To extend the Green estimate to a cap with $\theta^{3-\delta}\le\rho\le a_0\theta$, choose $q=\max\{q_*,\lceil B_0\rho/\theta^2\rceil\}$, where $q_*$ is a fixed large integer. The leading Gaussian approximation gives the uniform activation probabilities for every block length at least $q_*$. The scaled matrix remainder still tends to zero uniformly for both block lengths. The return bound $b(n)$ then sums to $O(S+\sqrt q)$ through $T$, and $\theta^{-2}b(T)=O(\sqrt q)$. Use degree cutoff $\lceil\theta^{-6}\rceil$. The complete higher-degree tail is $O(\rho\theta^4)\lesssim\rho^2$, while the lower-degree late time sum is handled by the degreewise inverse gap and the return bound at $T$. This gives
+$$
+G_\theta(C)\lesssim \rho^2(S+\sqrt\rho/\theta).
+$$
+
+### A logarithmic envelope on the rotation lattice
+
+Use the chart $(x,y,z)=(x,y,\sqrt{1-x^2-y^2})$ near the unit normal to the control axes. Sphere area is comparable to planar area there. Set $r=\sqrt{x^2+y^2}$, $R=\theta^{1-\delta/4}$ and $M=\log(R/(4\theta))\asymp_\delta S$. For $\theta^{3-\delta}\le A\le a_1\theta$ with small $a_1>0$, set
+$$
+E(r)=\min\{1,\max(0,\log(R/r)/M)\},\qquad
+H(t)=(1-\operatorname{dist}(t,\theta\mathbb Z)/A)_+.
+$$
+At $r=0$ set $E=1$. The observation $f=c_1 L A E(r)H(x)H(y)$ extends by zero from the chart. Its oscillation is $c_1 L A$. The pulse derivatives are at most $1/A$, and the envelope gradient is at most $1/(4\theta M)$. Chart and chord-distance comparison give the Lipschitz budget $L$ when $c_1$ is small.
+
+Write $F$ for its nonzero set. The squares of the period lattice in a disk give $\mu(F\cap\{r\le t\})\lesssim (A^2/\theta^2)(t+\theta)^2$. The paired difference is supported on $F\cup s_j^{-1}F$. At either endpoint the radius changes by at most $O(\theta)$, so the factors $r+\theta$ for the two endpoints are comparable. Rotation invariance therefore lets us bound weighted integrals on the union by fixed multiples of the same weighted integrals on $F$.
+
+The envelope changes at most $C\theta/((r+\theta)M)$ by its radial derivative, using the plateau derivative bound when $r=O(\theta)$. Rotation about the first axis fixes $x$ and replaces $y$ by $\cos\theta\,y-\sin\theta\,z$. The shift differs from $-\theta$ by at most $C\theta(r+\theta)^2$, using $1-z=O(r^2)$. Rotation about the second axis gives the same estimate with $x$ and the other sign. Periodicity bounds the changed pulse by $C\theta(r+\theta)^2/A$. On the union the absolute paired difference is therefore bounded by
+$$
+CL\left[\frac{A\theta}{(r+\theta)M}+\theta(r+\theta)^2\right].
+$$
+The disk count on dyadic annuli gives $\int_F(r+\theta)^{-2}\,d\mu\lesssim (A^2/\theta^2)(1+\log(R/\theta))$. The other weighted integral is $\int_F(r+\theta)^4\,d\mu\lesssim(A^2/\theta^2)R^6$. Thus each squared discrepancy is at most $C_\delta L^2(A^4/S+A^2R^6)\lesssim_\delta L^2 A^4/S$, since $R^3/A\le\theta^{\delta/4}$.
+
+For a cap centered at the normal axis, take $A$ a fixed large multiple of $\rho$ and $a_0$ small enough that the construction applies. The witness divided by its amplitude is bounded below on the cap, and its mean is $o(1)$ by the support area bound. Its pairing with $h_C$ is at least $c\rho^2$ and its energy is at most $C_\delta\rho^2/S$. The Green inequality gives $G_\theta(C)\gtrsim_\delta\rho^2 S$. The short return lower bound at an original axis supplies the other term $\rho^{5/2}/\theta$ when $\rho\ge\theta^2$. Thus the upper bound for the supremum of the cap Green form is sharp on the extended radius range.
+
+### The two observation scales
+
+The cap inequality gives
+$$
+M_f\le L\rho+C\varepsilon\left[\frac{\sqrt S}{\rho}
+                                     +\theta^{-1/2}\rho^{-3/4}\right],
+$$
+where $M_f$ is the maximum of a suitable signed centered observation. Choose $\rho$ comparable to the maximum of the two amplitude scales in the claimed rate. The budget conditions ensure its eligibility. If the first scale dominates, the radius is at least $\theta^2 S^2$ and the single-period witness attains the bound. If the second dominates, choose $A$ as a small fixed multiple of $\lambda^{1/2}S^{1/4}$ and use the normal-axis witness. Its amplitude and discrepancy bounds match the required rate. The associated retained-zero preparation under RH changes only fixed constants through its bounded positive density.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
