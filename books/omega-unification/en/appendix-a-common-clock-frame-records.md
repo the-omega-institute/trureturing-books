@@ -630,3 +630,62 @@ For the second condition define $A_i=\int_0^1 \xi(P_i'(\xi))_+\,d\xi$ and $B_i=\
 The wide pulse upper bound holds for any such bi-Lipschitz conjugation, including images that are not graphs. The image of the rotated pulse is within $C\alpha$ of the image equator $\Gamma$. Its area in any ball of radius $r$ is at most $C\alpha r$, by pulling back the ball and intersecting the input strip. Dualize the finite turn against one heat-kernel derivative. Its Gaussian bound, integrated over the mapped strip, gives a pointwise upper bound $C\beta\alpha h^{-2}\exp[-c\,\operatorname{dist}(x,\Gamma)^2/h^2]$ for $h\ge K\alpha$. The integral of the squared exponential is $O(h)$ by the area bound for the $h$-neighborhood of $\Gamma$. The pulse norm is therefore at most $C\beta\alpha h^{-3/2}$. Add the regular part using form comparison. The narrow widths and order reversal use the preceding measurable-tensor estimates. This gives the full contrast orders and the stated minimum ratio.
 
 **A rough example.** A shear $(S,V)=(\varphi,u+g(\varphi))$ has $q_\varphi(u)=u$. A periodic Lipschitz $g$ with $g(\varphi+\pi)=-g(\varphi)$ can have slope jumps at a dense set. For example on $[0,\pi]$ sum $(\varphi-s_n)_+$ with positive summable coefficients at distinct dense $s_n$, and remove the linear chord so the endpoints vanish. Extend antipodally and scale the amplitude small. The resulting shear extends to a global antipodally covariant area-preserving bi-Lipschitz map as the time-one flow of a Hamiltonian $G(\varphi)\chi_0(u)$, with $G'=-g$, an antipodally odd choice of primitive, and an even height cutoff equal to one on a band containing the entire local shear. Its image equator has no open $C^1$ arc and nevertheless retains the full pulse.
+
+## Pulse recovery on a positive fraction of logarithmic scales {#ou-clock-frame-log-scale-recovery}
+
+Use a fixed antipodally covariant, area-preserving bi-Lipschitz conjugation of round heat, with no regular-arc assumption on the image equator. At both calibrated cutoffs of the conditional retained-zero model, allow positive tilts in a sufficiently small fixed cone $\varepsilon\le c_0\alpha$. There is a fixed length $L_0$ such that every sufficiently small interval of scales of length $L_0$ in $\log\alpha$ contains a positive fraction of scales at which both cutoffs retain the full isotropic contrast laws. The fraction has a uniform positive lower bound. On those scales, the equal-tilt sample ratio minimized over heat widths has order $\theta^{-4/3}[\log(e/\theta)]^{2/3}$.
+
+The good scales are shared by the allowed tilt directions. The fraction is measured in the continuous angle model. For rationally compiled choices one can prescribe $\varepsilon=\theta^3$ along a fixed direction at the first output and pull its axis back through $R_1$. The resulting $\alpha\asymp\theta$ is smooth and strictly increasing near zero. The good set contains an open interval in each log window, hence also admits rationally compiled choices.
+
+**A signed-distance heat test.** Let $\Gamma$ be the image equator and $d$ the signed spherical distance to $\Gamma$, positive in the image of the positive input hemisphere. Since $\Gamma$ separates the sides, $d$ is globally Lipschitz. It is antipodally odd. For input longitude $\varphi$ let $z_\varphi=\Phi(\varphi,0)$ and $q_\varphi(u)=d(\Phi(\varphi,u))$. Bi-Lipschitz comparison of distance to the equator gives constants $0<a<b$ with
+$$
+ a\le q_\varphi(u)/u\le b
+$$
+at all sufficiently small nonzero input heights.
+
+For almost every $\varphi$ the bi-Lipschitz parametrization of $\Gamma$ has a nonzero derivative at $\varphi$. Write $n_\varphi$ for its oriented unit normal in the tangent plane of the sphere. In any fixed bounded rescaled neighborhood of $z_\varphi$, the curve tends to its tangent line. The normal sign follows from local blow-ups of $\Phi$ and its inverse. Every subsequential bi-Lipschitz limit maps the input half-planes to the two half-planes of this line with the same orientation of the parametrized boundary. The signed distance therefore converges uniformly on bounded rescaled neighborhoods to the oriented linear height. The scaled gradients are bounded by $1+o(1)$ in Euclidean charts. Weak convergence to a unit vector and that bound give strong local $L^2$ convergence by expanding the squared difference. At scale $\alpha$ the same uniform distance convergence gives
+$$
+ \sup_{|u|\le\alpha}
+ |q_\varphi(u)-n_\varphi\cdot(\Phi(\varphi,u)-z_\varphi)|=o_\varphi(\alpha)
+$$
+in a local orthonormal chart.
+
+The centered first longitude harmonic $c_\alpha$ has amplitude bounded above and below, since the comparison axis is perpendicular to the first output axis, which tends to $y$. Fix small $\kappa>0$. In the input belt use the weight $c_\alpha/(c_\alpha^2+\kappa^2)$ times an even height cutoff equal to one near zero. Its pushforward $\chi_\alpha$ is antipodally odd and uniformly Lipschitz at fixed $\kappa$. In the centered pairing the weight is $W_\alpha=c_\alpha^2/(c_\alpha^2+\kappa^2)$, with $\|1-W_\alpha\|_{L^1_\varphi}=O(\kappa)$ uniformly in phase, by integration across the simple zeros. For an odd smooth compactly supported $f$ with $f'=1$ on a large fixed interval $[-L,L]$, take $\psi_h=h^{-1/2}\chi_\alpha f(d/h)$. Its $L^2$ norm is bounded and its $L^1$ norm is $O(h^{1/2})$ by the tubular area bound. Its gradient is $O(h^{-3/2})$ in sup norm.
+
+Round Killing fields commute with heat. Each such field applied to $P_{h^2}\psi_h$ therefore averages its derivative on the initial test. At $x=\Phi(\varphi,u)$, $|u|\le\alpha$ and $h\ge K\alpha$, the leading gradient of that initial test is $h^{-3/2}\chi_\alpha f'(d/h)\nabla d$. On a ball of radius bounded by a sufficiently small fixed multiple of $Lh$ about $z_\varphi$, the factor $f'$ is one. The kernel mass outside that ball is exponentially small in $L^2$. The variation of the Killing fields and $\chi_\alpha$ over heat neighborhoods gives $O(h)$ after scaling the gradient by $h^{3/2}$. The distance-gradient convergence and the Gaussian kernel bound show that the remaining error in the scaled derivative is $o(1)$ in input longitude after integrating against the pulse, uniformly on widths $h\ge K\alpha$ tending to zero. In detail, the kernel bound reduces its local integral to the rescaled $L^1$ error of the normals at each differentiability angle. The envelope is bounded independently of angle and width, so dominated convergence applies. To replace the derivative of the oriented linear height by $q_\varphi'(u)$ in the pulse pairing, integrate by parts. Their primitives differ by $o_\varphi(\alpha)$ and the pulse variation is uniformly bounded. The error has a common $O(\alpha)$ envelope, so dominated convergence also applies to this replacement.
+
+Thus the centered pulse pairing, before multiplying by $\beta$, is
+$$
+ h^{-3/2}\int W_\alpha(\varphi)
+                 \left[-\int e_\alpha(u)q_\varphi'(u)\,du\right]d\varphi
+ +O(\alpha h^{-3/2}e^{-cL^2})+o(\alpha h^{-3/2}).
+$$
+Here one integrates by parts in the input height. The even metric factor in the linearized source differs from one by $O(\alpha^2)$ and its derivative by $O(\alpha)$ on the pulse. Replacing $W_\alpha$ by one costs at most $C\kappa\alpha h^{-3/2}$ by the uniform Lipschitz bound of the fiber distances. The finite turn and the axis replacement alter the pairing by at most $C\beta(\varepsilon+\beta)h^{-3/2}$ after multiplying the linear pairing by $\beta$. This follows by moving the rotation to the pulse, applying the $L^1$ height variation bound and using the gradient sup norm of the heat test. The regular contrast gives $O(\beta h^{1/2})$ in this test, by its bounded slope in an input belt and the exponentially small heat tail away from that belt.
+
+**A joint logarithmic window.** Put $t=\log\alpha$ and define
+$$
+ B(t)=\int\left[
+       \frac{q_\varphi(e^t)}{e^t}
+       +\frac{q_\varphi(-e^t)}{-e^t}\right]d\varphi .
+$$
+There are fixed $0<B_-\le B_+$ bounding this function for all sufficiently negative $t$. The scaled fiber pairing can replace the normalized actual pulse derivative with $P_i'$ by uniform primitive approximation and the Lipschitz bound of $q_\varphi$. The error is uniformly as small as desired by shrinking the tilt cone and upper angle, using continuity of the projected profile in its transverse direction. Oddness of $P_i'$ gives, up to that small error, the normalized leading coefficient
+$$
+ \int_0^\infty K_i(r)B(t-r)\,dr,
+ \qquad K_i(r)=e^{-2r}P_i'(e^{-r}),
+$$
+for cutoff $i$. Both kernels are integrable with a finite first absolute moment. Their first-end singularity is $O(r^{-1/2})$ and the other end decays exponentially.
+
+Take $K_\wedge(r)=\min\{K_1(r),K_2(r)\}$. Its integral equals the common lower radial moment $\int_0^1 \xi\min\{P_1'(\xi),P_2'(\xi)\}\,d\xi$. Arb bounds this moment above $0.0003$, using the constant row jump on each quarter interval and the exact radical antiderivative. Write $\mu_\wedge$ for that positive integral. Since $B\ge0$, convolution with $K_\wedge$ is a lower bound for both leading coefficients. On any sufficiently negative interval $I$ of length $L_0$,
+$$
+ \int_I (K_\wedge*B)(t)\,dt
+ \ge \mu_\wedge B_- L_0-2 B_+\int_0^\infty r|K_\wedge(r)|\,dr .
+$$
+To obtain the error, shift the integration interval by $r$ and bound the two end pieces by their lengths times $B_+$. Choose $L_0$ so that the right side is at least $\mu_\wedge B_- L_0/2$. The integrand is uniformly bounded. Hence it exceeds $\mu_\wedge B_-/4$ on a uniform positive fraction of the window. Convolution is continuous uniformly in $t$ by $L^1$ translation continuity of $K_\wedge$, so the good set contains subintervals with a strict lower margin.
+
+The same good set can be chosen at the nominal scale $t_0=\log(\sin\theta)$. Since the nominal preparation axis has transverse component of size $\sin\theta$, the actual component satisfies $|\alpha-\sin\theta|\le\varepsilon$. Hence $|\log\alpha-t_0|\le C c_0$ in the allowed cone. The uniform continuity of the convolution comes from the $L^1$ translation modulus of $K_\wedge$ and the uniform bound on $B$. Shrinking the cone preserves a positive margin at the actual scale for every allowed direction whenever the nominal scale belongs to the strict good set. The change from $t_0$ to $\log\theta$ has derivative tending to one, so a fixed positive fraction also persists on logarithmic physical-angle windows, with a fixed enlargement of the window length if needed.
+
+At those scales choose small $\kappa$ and a small tilt cone, then large $L$ and a small upper width, to absorb the pairing errors. This gives pulse norm at least $c\beta\alpha h^{-3/2}$ whenever the pulse scale dominates the regular logarithmic term. The cusp lower bound handles the complementary widths. The arbitrary-conjugation wide upper bound, narrow-width form estimates and the order comparison give the full isotropic laws at both cutoffs. Thus for a fixed conjugation the suppression can occur on special sequences, while every sufficiently small logarithmic window contains a definite fraction of jointly recovered scales.
+
+### A distortion condition for every scale
+
+If the range ratio $B_+/B_-$ is below $5.15$, recovery holds at every sufficiently small scale. In fact at cutoff $i$ the convolution is at least $B_- A_i-B_+ B_i$, with $A_i=\int_0^1 \xi(P_i')_+\,d\xi$ and $B_i=\int_0^1 \xi(P_i')_-\,d\xi$. The two certified ratios $A_i/B_i$ are both above $5.15$. The same error absorption therefore gives the full law at all widths and scales. For a conjugation with bi-Lipschitz bound $D$, the signed-distance ratio $q_\varphi(u)/u$ lies between $D^{-1}$ and $D(1+O(u^2))$, because the round distance to the input equator is $\arcsin|u|$. In particular $D^2<5.15$ suffices, for any image curve. The condition on $B$ also allows larger local distortion when its angular average varies little with height.
