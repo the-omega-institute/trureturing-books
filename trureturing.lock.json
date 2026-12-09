@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "b0636ae9d21b8074c022da1fc883f54c7a45336d",
-  "pinned_at": "2026-12-09T17:47:31Z",
+  "pinned_at": "2026-12-09T18:23:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -624,6 +624,32 @@
       "statement_id": "sha256:0711b0acf1a066d33ef6b75f82f22ba4f01249fa4455c41dba1a5eed0761f4c2",
       "line": 40,
       "signature": "theorem golden_fixed_point_unique : 0 < (1 + Real.sqrt 5) / 2 ∧ goldenReciprocalMap ((1 + Real.sqrt 5) / 2) = (1 + Real.sqrt 5) / 2 ∧ ∀ x : Real, 0 < x → (goldenReciprocalMap x = x ↔ x = (1 + Real.sqrt 5) / 2)"
+    },
+    "D5/S1/FixedPoints/FairPruningStabilization.exact_stabilization_time": {
+      "module": "D5/S1/FixedPoints/FairPruningStabilization",
+      "name": "D5.S1.FixedPoints.FairPruningStabilization.exact_stabilization_time",
+      "kind": "theorem",
+      "statement_id": "sha256:e91d6b43ba808bff0769c5f015177e6fae033613cea864af0e84725777376788",
+      "line": 344,
+      "signature": "public theorem exact_stabilization_time {m B : ℕ} (hm : 0 < m) : let calls",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/FairPruningStabilization.fair_stabilizes_at_core": {
+      "module": "D5/S1/FixedPoints/FairPruningStabilization",
+      "name": "D5.S1.FixedPoints.FairPruningStabilization.fair_stabilizes_at_core",
+      "kind": "theorem",
+      "statement_id": "sha256:e91d6b43ba808bff0769c5f015177e6fae033613cea864af0e84725777376788",
+      "line": 84,
+      "signature": "public theorem fair_stabilizes_at_core [Finite X] (hmono : ∀ r, Monotone (U r)) (hdel : ∀ r A, U r A ⊆ A) (hfair : Fair σ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize": {
       "module": "D5/S1/FixedPoints/FiniteContractingStability",
