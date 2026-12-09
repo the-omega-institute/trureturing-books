@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a94b478c086b849696f780d9036ed9368fb7c837",
-  "pinned_at": "2026-12-09T22:07:11Z",
+  "commit": "fc5379e3f386e13b3756b72a9545bf65ee9f2bce",
+  "pinned_at": "2026-12-09T22:40:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1136,6 +1136,19 @@
       "statement_id": "sha256:7f11301cc17a1c56939f478b2ad7e735dd2b978f0ec397048bbf89003ee8d72c",
       "line": 600,
       "signature": "theorem physical_window_operator_deficit {A : ℝ} (hA : 0 < A) (n : ℕ) (hn : 1 ≤ n) : 2 * Real.pi - A * (1 - Real.exp (-(2 * Real.pi / A))) ≤ 2 * Real.pi - A * ‖physicalOperator hA‖ ∧ 2 * Real.pi - A * ‖physicalOperator hA‖ ≤ 8 * Real.pi * n / A + 8 * (1 / 4 : ℝ) ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy.hinge_chord_integral": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowHingeEntropy.hinge_chord_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:f3a1ce05260125aa5b584975ea70a4c7a525a376396cce77dfe48b72a60b5f8f",
+      "line": 22,
+      "signature": "theorem hinge_chord_integral (t : ℝ) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) : IntegrableOn (fun s => (max (s - t) 0 - s * (1 - t)) / (s * (1 - s))) (Ioo 0 1) volume ∧ (∫ s in Ioo (0 : ℝ) 1, (max (s - t) 0 - s * (1 - t)) / (s * (1 - s))) = -Real.binEntropy t",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -22218,7 +22231,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitOutputDisk.reaches_iff_disk",
       "kind": "theorem",
       "statement_id": "sha256:0e0595107abfbc4bfc76df7cc588f0ca2eb52aeafc4574fc96e6751a86b5f0ae",
-      "line": 738,
+      "line": 681,
       "signature": "theorem reaches_iff_disk (n : ℕ) (c x z : ℝ) : let readout",
       "axioms": [
         "Classical.choice",
@@ -39006,9 +39019,9 @@
       "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.SquareBlockSmallPartitions.minimum_five",
       "kind": "theorem",
-      "statement_id": "sha256:bbcaa201098f8c77bd014740c3970db7e49f950fdaa32b9a54d4cd009a5eb50c",
-      "line": 334,
-      "signature": "public theorem minimum_five {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] (hX : Fintype.card X = 5) (hY : Fintype.card Y = 6) : HasPartition.{u,v,w} X Y 5 ∧ ∀ k, HasPartition.{u,v,w} X Y k → 5 ≤ k",
+      "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
+      "line": 508,
+      "signature": "theorem minimum_five {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] (hX : Fintype.card X = 5) (hY : Fintype.card Y = 6) : HasPartition.{u,v,w} X Y 5 ∧ ∀ k, HasPartition.{u,v,w} X Y k → 5 ≤ k",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -39019,9 +39032,9 @@
       "module": "D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions",
       "name": "D5.S3.Quantum.TensorNetworks.BridgeGraph.SquareBlockSmallPartitions.small_budget_iff",
       "kind": "theorem",
-      "statement_id": "sha256:bbcaa201098f8c77bd014740c3970db7e49f950fdaa32b9a54d4cd009a5eb50c",
-      "line": 325,
-      "signature": "public theorem small_budget_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] (k : ℕ) (_hk : 1 ≤ k) (hfour : k ≤ 4) : HasPartition.{u,v,w} X Y k ↔ BudgetFits k (min (Fintype.card X) (Fintype.card Y)) (max (Fintype.card X) (Fintype.card Y))",
+      "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
+      "line": 341,
+      "signature": "theorem small_budget_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] (k : ℕ) (_hk : 1 ≤ k) (hfour : k ≤ 4) : HasPartition.{u,v,w} X Y k ↔ BudgetFits k (min (Fintype.card X) (Fintype.card Y)) (max (Fintype.card X) (Fintype.card Y))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
