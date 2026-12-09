@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dd06a8dfa44d985b88bc969d27ca6029e9092e9c",
-  "pinned_at": "2026-12-09T00:18:11Z",
+  "commit": "63185f022feaf2e0fd83ec4ad53ca657f4ea77f2",
+  "pinned_at": "2026-12-09T01:22:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1108,7 +1108,7 @@
       "name": "D5.S3.Analytic.Fourier.CauchyWindowDeficit.physical_window_operator_deficit",
       "kind": "theorem",
       "statement_id": "sha256:7f11301cc17a1c56939f478b2ad7e735dd2b978f0ec397048bbf89003ee8d72c",
-      "line": 601,
+      "line": 600,
       "signature": "theorem physical_window_operator_deficit {A : ℝ} (hA : 0 < A) (n : ℕ) (hn : 1 ≤ n) : 2 * Real.pi - A * (1 - Real.exp (-(2 * Real.pi / A))) ≤ 2 * Real.pi - A * ‖physicalOperator hA‖ ∧ 2 * Real.pi - A * ‖physicalOperator hA‖ ≤ 8 * Real.pi * n / A + 8 * (1 / 4 : ℝ) ^ n",
       "axioms": [
         "Classical.choice",
@@ -1120,7 +1120,7 @@
       "module": "D5/S3/Analytic/Fourier/CauchyWindowOperator",
       "name": "D5.S3.Analytic.Fourier.CauchyWindowOperator.physical_window_operator_strict_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:9e6f50c9da0bd0935a3fe97d4bc4734ccf31f342a6b2e1767bcc3009649f5707",
+      "statement_id": "sha256:e541bb581ac256cf4e0320aa975f0d364ab93a5888e9c4a92d42c35cb02d9ae7",
       "line": 115,
       "signature": "theorem physical_window_operator_strict_comparison {A B : ℝ} (hA : 0 < A) (hAB : A < B) : (A / B) * ‖physicalOperator hA‖ < ‖physicalOperator (hA.trans hAB)‖ ∧ ‖physicalOperator (hA.trans hAB)‖ < ‖physicalOperator hA‖",
       "axioms": [
@@ -2002,6 +2002,19 @@
       "statement_id": "sha256:a2915c1bea85f7d1c72ff87bdd5ee8566c2cedfee7492be616839b92144c6e5c",
       "line": 361,
       "signature": "theorem weighted_optimizer_root_analytic {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : ∃ branch : ℝ → ℝ × ℝ, AnalyticAt ℝ branch 0 ∧ branch 0 = ((opt 0).1, 0) ∧ branch =ᶠ[𝓝[>] (0 : ℝ)] fun δ => ((opt δ).1, Real.sqrt (1 - (opt δ).2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAttainedValue.weighted_attained_value_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAttainedValue",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionAttainedValue.weighted_attained_value_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:a10a4e1ed49f16b5e2ad72b035e314fdd0ea35972c7e2f9c7a171296c0087ff4",
+      "line": 326,
+      "signature": "theorem weighted_attained_value_curvature {α β ε : ℝ} (hα : 0 < α) (hβ : 0 < β) (hε : 0 < ε) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Ioo (-ε) ε, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
