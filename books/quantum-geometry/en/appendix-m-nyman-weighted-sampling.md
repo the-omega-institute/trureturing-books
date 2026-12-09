@@ -177,6 +177,25 @@ As $\eta\downarrow0$, $T(\eta)/\eta^2\to4\cdot2^{2/3}$.
 
 At outer ratio one, the cost difference at a common inner ratio is proportional to the difference in shares. Its derivative in the inner ratio has exactly one zero. All allocations have the same slope there. The optimizing ratios lie in a strictly convex interval, so the sign of the common slope determines the order of the minimizers. Writing the zero as $x=v/(1+v)$ gives the scale $t=4v^2(1-v^2)$. On the interval containing the crossover, the common zero-slope equation is strictly monotone in $v$. After clearing the inverse-cube factor, its limiting numerator at zero is $2$.
 
+### When the crossover reaches scale one
+
+Let $w=1/\sqrt{2}$, write $s(v)=\sqrt{1-4v^3(1-v)}$, and set
+$$
+K(v)=\frac{(2-v)(1+v)(1+s(v))}{2v^3(1-v)}
+      +\frac{1+v}{s(v)},\qquad
+\eta_\star=K(w)^{-1/3}.
+$$
+
+::: {.theorem #thm-app-m-nyman-anchor-share-saturation title="The anchor-share crossover over the full endpoint regime" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturation.weighted_anchor_share_saturation"}
+Fix $0<\eta\le1$, $\gamma>0$ and $0<t\le1$. For every share $p\in[0,1]$, the original weighted inverse cost with tolerances $(\gamma\eta^3p,\gamma\eta^3(1-p),\gamma)$ attains its minimum over $0<x<y\le1$. For any $p_1<p_2$, the corresponding minima satisfy $m_2<m_1$. Write $x_i$ for the inner ratio of any minimizing design at $p_i$.
+
+- If $\eta<\eta_\star$, there is a unique tie scale $T(\eta)\in(0,1)$, independent of the shares and $\gamma$. Then $x_2>x_1$ below $T(\eta)$, $x_2=x_1$ at $T(\eta)$, and $x_2<x_1$ above $T(\eta)$.
+- If $\eta=\eta_\star$, then $x_2>x_1$ for $t<1$ and $x_2=x_1$ at $t=1$.
+- If $\eta>\eta_\star$, then $x_2>x_1$ at every legal scale.
+:::
+
+The outer endpoint criterion places both designs on $y=1$, including the zero-inner-tolerance case. At the zero of the derivative of the cost difference, $x=v/(1+v)$ and $t=4v^2(1-v^2)$. The common slope has the sign of $1-\eta^3K(v)$. Strict convexity in the transformed depth orders the optimal ratios from this slope, and strict decrease of $K$ on $(0,w]$ identifies the only possible tie. The range $\eta\le1$ ensures that the anchor tolerance is at most the outer tolerance for every share.
+
 ## The moving cap along the threshold tangent
 
 When the cap root $r=\sqrt{1-t}$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
