@@ -222,7 +222,109 @@ whose absolute value is at most $2/t^2$. The added kernel is positive semidefini
 
 To retain entire order one and an RH-shaped counting main term as well, instead use the paired tail of [the simple real-zero function $F_*$ below](#sec-appm-finite-jets-arithmetic-boundary), beyond sufficiently large $R$. Its inverse-square tail tends to zero, so the same bound preserves the negative witness. Removing finitely many supports and adding the finitely many zeros of $F_k$ changes the eventual count by $O_{k,R}(1)$ and retains order one. Arbitrary uncontrolled real-spectrum additions need not preserve a specified negative witness.
 
-The quantifier is one $F_k$ for each $k$, not a single function passing all orders. A known complete finite degree permits a matrix as large as the full root count; without such a source bound, no prescribed order cap suffices. These functions do not carry the required Euler product or arithmetic explicit formula, are not counterexamples for $\Xi$, and supply no missing arithmetic input to an independent RH route. We now return to the original all-real-zero class and the exact preservation of finite readings.
+The quantifier is one $F_k$ for each $k$, not a single function passing all orders. A known complete finite degree permits a matrix as large as the full root count; without such a source bound, no prescribed order cap suffices. These functions do not carry the required Euler product or arithmetic explicit formula, are not counterexamples for $\Xi$, and supply no missing arithmetic input to an independent RH route.
+
+**Two probes moving with a heat collision: complete manual derivation.** The obstruction in a fixed high half-plane does not imply failure for two probes approaching a collision. Let $F(t,z)$ be jointly holomorphic near $(0,a)$, with $a\in\mathbb R$, satisfying $F_t=-F_{zz}$ and $F(\bar t,\bar z)=\overline{F(t,z)}$, and suppose
+
+$$
+F(0,a+w)=a_mw^m+a_{m+1}w^{m+1}+\cdots,\qquad
+a_m\ne0,\quad m\ge1,\quad b=a_{m+1}/a_m\in\mathbb R.
+$$
+
+For real times and nonzero-value points, retain $h_t=-F_z/F$ and the original-real-axis kernel $K_t(z,w)=(h_t(z)-\overline{h_t(w)})/(z-\overline w)$. If $m\ge2$, fix $A>B$ above the largest root of the Hermite polynomial below. For all sufficiently small $\tau>0$, the function values at
+
+$$
+z_A(\tau)=a-2b\tau+iA\sqrt\tau,\qquad
+z_B(\tau)=a-2b\tau+iB\sqrt\tau
+$$
+
+satisfy $F(-\tau,z_A(\tau))\ne0$ and $F(-\tau,z_B(\tau))\ne0$. Their order-two matrix $[K_{-\tau}(z_j(\tau),z_k(\tau))]_{j,k\in\{A,B\}}$ has positive diagonal entries but strictly negative determinant. The choice $A=4m$, $B=2m$ works for every $m\ge2$. The following proof gives both the scaled limit and its error; it requires neither a finite global zero divisor nor reality of remote zeros.
+
+First define the local model by integer-coefficient polynomials:
+
+$$
+\begin{aligned}
+Q_m(u)&=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{m!}{j!(m-2j)!}u^{m-2j},\\
+P_m(y)&=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{(-1)^jm!}{j!(m-2j)!}y^{m-2j},\qquad Q_m(iy)=i^mP_m(y).
+\end{aligned}
+$$
+
+Comparing coefficients gives $Q_{m+1}=uQ_m+2Q_m'$, $Q_m'=mQ_{m-1}$ and $P_{m+1}=yP_m-2mP_{m-1}$. The polynomial $P_m$ is the characteristic polynomial of the real symmetric tridiagonal matrix $J_m$ with zero diagonal and adjacent off-diagonal entries $\sqrt{2j}$, $1\le j<m$: expanding the determinant along its last row gives the same recurrence and initial values $P_0=1,P_1=y$. Thus all roots are real. The first coordinate of an eigenvector determines every subsequent coordinate through the successive rows; if it vanishes, the vector is zero. Every eigenspace has dimension at most one, so diagonalizability of a real symmetric matrix makes all roots simple. Alternating coordinate signs conjugates $J_m$ to $-J_m$, giving opposite root pairs; for $m\ge2$ the matrix is nonzero, so at least one nonzero pair occurs. The maximum absolute row sum bounds each root modulus by $2\sqrt{2(m-1)}<2m$.
+
+Write the positive roots as $r_j>0$ and let $w_0\in\{0,1\}$ record the zero root. Then $Q_m(u)=u^{w_0}\prod_j(u^2+r_j^2)$. For $y>\max_jr_j$, put
+
+$$
+\begin{aligned}
+g(y)&=\frac{P_m'(y)}{P_m(y)}
+=\frac{w_0}{y}+\sum_j\frac{2y}{y^2-r_j^2}>0,\\
+g'(y)&=-\frac{w_0}{y^2}-\sum_j\frac{2(y^2+r_j^2)}{(y^2-r_j^2)^2}<0,\\
+(yg(y))'&=-\sum_j\frac{4yr_j^2}{(y^2-r_j^2)^2}<0.
+\end{aligned}
+$$
+
+The nonzero root pair makes the last two inequalities strict. Since $-Q_m'(iy)/Q_m(iy)=ig(y)$, the model matrix is
+
+$$
+L_m=\begin{pmatrix}
+g(A)/A&(g(A)+g(B))/(A+B)\\
+(g(A)+g(B))/(A+B)&g(B)/B
+\end{pmatrix}.
+$$
+
+Both diagonal entries are positive, whereas direct factorization gives
+
+$$
+\det L_m=
+\frac{(Ag(A)-Bg(B))(Ag(B)-Bg(A))}{AB(A+B)^2}<0.
+$$
+
+The first factor is negative because $yg(y)$ strictly decreases; the second is positive because $g(B)>g(A)>0$ and $A>B$. Two probes therefore already detect one negative direction, which a single positive diagonal reading cannot detect. For $m=1$, $Q_1=u$ and $g(y)=1/y$ give a positive semidefinite rank-one limiting matrix with determinant zero.
+
+The model must still be transferred to the original analytic function. Set $s=\sqrt\tau$. The heat equation gives the Taylor coefficient of $t^kw^\ell$ as $(-1)^k(\ell+2k)!a_{\ell+2k}/(k!\ell!)$, so every term of parabolic weight $\ell+2k<m$ vanishes. Convergence of the joint Taylor series therefore makes
+
+$$
+\frac{F(-s^2,a+su)}{a_ms^m}
+=Q_m(u)+bsQ_{m+1}(u)+O(s^2)
+$$
+
+extend holomorphically across $s=0$, locally uniformly for bounded $u$. This starts with an existing jointly holomorphic heat family; it does not assert convergent heat evolution for arbitrary analytic initial data. Apply the real horizontal drift correction and use $Q_{m+1}=uQ_m+2Q_m'$ to obtain
+
+$$
+\begin{aligned}
+G(s,u)&=\frac{F(-s^2,a-2bs^2+su)}{a_ms^m}
+=Q_m(u)(1+bsu)+O(s^2),\\
+r_s(u)&=-\frac{G_u(s,u)}{G(s,u)}
+=-\frac{Q_m'(u)}{Q_m(u)}-bs+O(s^2).
+\end{aligned}
+$$
+
+On sufficiently small closed neighborhoods of $iA,iB$, the polynomial $Q_m$ is nonzero. The locally uniform expansion and its $u$ derivative keep $G$ nonzero for small $s$ and justify the quotient expansion. The real constant $-bs$ cancels from the kernel numerator, and the drift center remains real. Hence
+
+$$
+\begin{aligned}
+s^2K_{-s^2}(a-2bs^2+su,a-2bs^2+sv)
+&=\frac{r_s(u)-\overline{r_s(v)}}{u-\overline v},\\
+\tau\bigl[K_{-\tau}(z_j(\tau),z_k(\tau))\bigr]_{j,k\in\{A,B\}}
+&=L_m+O(\tau).
+\end{aligned}
+$$
+
+The denominators are $i(A+B)$, $2iA$ or $2iB$, all nonzero. Reality makes the matrix Hermitian; continuity transfers the positive diagonals and negative determinant to the original family. Without the drift correction, the same limit holds, but the entry error supplied by this expansion is generally only $O(\sqrt\tau)$.
+
+**Error margin and scope.** At the fixed rational choice $A=4m,B=2m$, the identity $g=P_m'/P_m$ makes every entry of $L_m$ rational. Write $L_m=\left(\begin{smallmatrix}\alpha&c\\c&\beta\end{smallmatrix}\right)$ and $\Delta=c^2-\alpha\beta>0$. Then $v=(c,-\alpha)$ satisfies $v^TL_mv=-\alpha\Delta$. If the maximum absolute entry error of the scaled matrix is bounded by $E\tau$, then
+
+$$
+v^*\bigl(\tau[K_{-\tau}]+\tau N\bigr)v
+\le-\alpha\Delta+(E\tau+\tau\|N\|_{\max})(c+\alpha)^2.
+$$
+
+Thus a strict margin making the right side negative tolerates a Hermitian measurement perturbation $N$ of the original matrix; $\|N\|_{\max}$ denotes its maximum absolute entry. The constant $E$ and the expansion's valid time range depend on the original analytic germ and fixed bank, rather than giving a uniform effective bound for an unknown function. Even when a finite-time matrix already has negative determinant, the fixed model vector need not yet have a negative reading: the margin must actually hold. For $m=1$, the zero limiting determinant does not control the sign of smaller corrections. A negative reading at an arbitrary finite time is not itself a converse multiplicity criterion, because the analytic background and other zeros also contribute.
+
+These probes have heights proportional to $\sqrt\tau$ and eventually leave every fixed positive-height region, consistently with the high-half-plane counterexample above. This is a structural connection between local heat deformation and the original-axis Pick kernel. It supplies none of the compact RH proof's arithmetic upper-bound, spanning or determinant inputs, and neither establishes nor excludes multiple zeros of the actual $\Xi$. Classical RH and Dirichlet GRH retain their established proof status; this bridge does not resolve actual zero simplicity or the open general Hecke, Dedekind and Artin GRH frontiers.
+
+We now return to the original all-real-zero class and the exact preservation of finite readings.
 
 **Preserving the same matrix.** Suppose $F_\epsilon$ and $F$ have equal derivatives through order $p+1$ at a nonzero-value point $s$, and write $D=F_\epsilon-F$. In a neighborhood where both are nonzero,
 
