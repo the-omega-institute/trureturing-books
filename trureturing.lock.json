@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "44ea6963ecb89a7db26b32da744b54999aab7df7",
-  "pinned_at": "2026-12-09T19:00:38Z",
+  "commit": "2672a8674e5aea661ea6d16a50698cb82a6fc95c",
+  "pinned_at": "2026-12-09T20:07:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -30326,6 +30326,19 @@
       "statement_id": "sha256:095bd393f474a774b25c6e103f6bbb92ae6ecc72551192f64521dd2de5d75e9f",
       "line": 132,
       "signature": "public theorem radiation_pressure_branch : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RadiationQuarticThresholds.isolation_sound": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationQuarticThresholds",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationQuarticThresholds.isolation_sound",
+      "kind": "theorem",
+      "statement_id": "sha256:390eb892cbacd87d801282d5daab0ae9f51e49a83570d0038b49735d11870fc5",
+      "line": 76,
+      "signature": "public theorem isolation_sound : let roots : ℝ[X] → Multiset ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
