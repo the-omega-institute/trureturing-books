@@ -597,9 +597,28 @@ $$
 
    归中使基点回到单位旋子。若直接把端点比值 $U_{xy}=a_x^{-1}a_y$ 当作边输运，闭路上的因子逐一抵消。取 $a_0=1$、$a_1=(3+4i)/5$、$a_2=(3+4j)/5$，边 $1\to 2$ 的 $k$ 分量为 $-16/25$，三角闭路却满足 $U_{01}U_{12}U_{20}=1$。单边叉乘项描述两旋子之间的相对方向。要得到时空潮汐曲率，模型需要给出能产生非平凡闭路输运的边规则。
 
-   同一个三角形也可以检验单位三球面上的列维－奇维塔边规则。沿非反足端点 $a,b$ 的最短弧，先在 $a$ 处作测地反射，再在中点作测地反射。写 $m=a+b$，两次反射的复合为 $x\mapsto m\bar a x\bar a m/\lVert m\rVert^2$。它把 $a$ 送到 $b$，在弧所在的二维平面内作最短旋转，并固定该平面的正交补。沿上述三角形正向绕一周，这个复合固定 $1,k$，把 $i$ 送到 $(15i+8j)/17$。然而 $1$ 与 $i$ 的固定轴霍普夫读数原本相同，闭路之后分别为 $i$ 与 $(161i+240j)/289$。因而不存在一个只接受该固定轴 Hopf 读数、却能对每个单位四元数给出正确闭路输出读数的函数。Lean 核对了三个显式反射复合与这一反例。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result)
+   同一个三角形也可以检验单位三球面上的列维–奇维塔输运。沿非对跖端点 $a,b$ 的最短弧，取三元迁移 $[p,q,r]=pq^{-1}r$，在 $a$ 与弧中点依次作测地反射 $s_p(q)=[p,q,p]$。中点的单位四元数为 $m/\lVert m\rVert$，其中 $m=a+b$。两次反射的复合为 $\tau_{a\to b}(q)=m\bar a q\bar a m/\lVert m\rVert^2$。对单位 $p$，线性延拓 $q\mapsto p\bar q p$ 固定 $\mathbb Rp$ 并反转其正交补，因此这两次反射在弧的平面中合成从 $a$ 到 $b$ 的旋转，固定平面的正交补。沿单位速大圆弧 $\gamma$，切向量 $\dot\gamma$ 的环境导数为 $-\gamma$，所以切向投影为零。平面正交补的常向量也始终切于球面，且导数为零。这些方向张成沿弧的切空间，故旋转在切空间上的限制正是平行输运。重合端点给出恒等，反足端点则需要另选弧。
 
-   对一般的单位四元数三角形 $a\to b\to c\to a$，要求三条边的端点均非反足。写 $x=\langle a,b\rangle$、$y=\langle b,c\rangle$、$z=\langle a,c\rangle$，令 $D=1+x+y+z$，$\Delta=\det G_3$，$v=\operatorname{Im}(\bar a b)\times\operatorname{Im}(\bar a c)$。闭路在以 $a$ 为基点的坐标里，是单位四元数 $(D+v)/\sqrt N$ 的共轭，其中 $\lVert v\rVert^2=\Delta$，$N=D^2+\Delta=2(1+x)(1+y)(1+z)>0$。当 $\Delta>0$ 时，按 $v$ 定向的转角满足 $\cos E=(D^2-\Delta)/N$、$\sin E=2D\sqrt{\Delta}/N$。反向绕行给出逆映射。$D=0$ 时为半转，$\Delta=0$ 时为恒等。仅当 $D\ne0$ 时，半角公式可写成 $\tan^2(E/2)=\Delta/D^2$。 [冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy.signed_transport_spec) · [完整矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c31d44fd9210349a6658eb397bf7f7693c5a503d/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+   对单位四元数三角形 $a\to b\to c\to a$，设三条边均非对跖。令 $B=\bar a b$、$C=\bar a c$，并写 $x=\langle a,b\rangle$、$y=\langle b,c\rangle$、$z=\langle a,c\rangle$。左乘 $\bar a$ 是等距变换，把起点移到 $1$。在这组坐标中，把每条边的左因子写成 $1+b\bar a$ 的相应形式，则闭路的左分子为
+
+   $$
+   (1+\bar C)(1+C\bar B)(1+B)=2(D+v),
+   \qquad D=1+x+y+z,\quad v=\operatorname{Im}B\times\operatorname{Im}C.
+   $$
+
+   展开时，$C\bar B+\bar C B=2(y+v)$，其余项给出 $2(1+x+z)$。投影掉基点方向后，$\Delta=\det G_3=(1-x^2)(1-z^2)-(y-xz)^2=\lVert v\rVert^2$。三个边分母的乘积为 $8(1+x)(1+y)(1+z)=4N$，其中 $N=D^2+\Delta>0$。左分子 $L=2(D+v)$ 的模方正是 $4N$，而闭路固定 $1$，故右分子为 $4N L^{-1}=\bar L$。于是闭路在基点坐标中是单位旋子 $(D+v)/\sqrt N$ 的共轭。它固定实方向和 $v$ 轴。当 $\Delta>0$ 时，对垂直于 $v$ 的虚向量 $X$ 展开共轭，得到
+
+   $$
+   X\longmapsto \frac{D^2-\Delta}{N}\,X+\frac{2D}{N}\,v\times X.
+   $$
+
+   因而按 $v$ 定向有 $\cos E=(D^2-\Delta)/N$、$\sin E=2D\sqrt\Delta/N$。交换 $b,c$ 保持 $D,\Delta$ 并将 $v$ 变号，得到逆映射。在同一条定向轴上，反向角是 $-E$（模 $2\pi$）。$D\ne0$ 时，由半角公式得 $\tan^2(E/2)=\Delta/D^2$。$D=0$ 时，$N>0$ 保证 $\Delta>0$，垂直于轴的平面转过半圈。例如 $1,(3+4i)/5,(-2-2i+j)/3$ 给出 $D=0$、$\Delta=16/225$，各边仍非对跖。$\Delta=0$ 时，旋子为实数 $\pm1$，闭路为恒等。这条冻结声明核对了四元数复合、平面系数、反向与两个退化边界。将边规则解释为列维–奇维塔输运用到上面的几何论证。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SignedTriangleHolonomy.signed_transport_spec) · [完整矩阵复算](https://github.com/the-omega-institute/trureturing-experiments/blob/c31d44fd9210349a6658eb397bf7f7693c5a503d/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
+
+   对开头的三角形，闭路固定 $1,k$，把 $i$ 送到 $(15i+8j)/17$。然而 $1$ 与 $i$ 的固定轴 Hopf 读数原本相同，闭路之后分别为 $i$ 与 $(161i+240j)/289$。因而不存在一个只接受该固定轴 Hopf 读数、却能对每个单位四元数给出正确闭路输出读数的函数。Lean 核对了三个显式反射复合与这一反例。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result)
+
+   这里的输入是固定的单位圆度规、按序给定的顶点和最短弧。格拉姆数据给出转角余弦，定向后的完整输运还用到切空间中的轴 $v$。八分片克莱因瓶还需给定各面度规与边等距粘合，包括反向接缝。八个单位球面八分片在正则部分给出 $K_G=1$，四个锥点各有锥角 $3\pi$ 与角亏 $-\pi$，合并面内的 $4\pi$ 得总曲率零。闭路穿越反向接缝的奇偶性决定其定向符号。球面展开的标架变化也依赖粘合，相关冻结声明覆盖在四个顶点均为简单分支的二重粘合上的有限闭路四面体置换。锥角与曲率积分来自球面度规及高斯–博内手算。[§39.11 八分片粘合与球面展开](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2) · [有限闭路置换的冻结声明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport.branched_cover_full_holonomy)
+
+   本节下文的洛伦兹输运又需要凸正规邻域内的带符号测地间隔、带标定的端点切标架及探针位置。它从这些数据估计混合导数并取极分解的等距因子，近似短边的平行输运，从小闭路的二阶项读取曲率作用。圆球面闭路和锥度量计算各使用其给定度规，三种构造的输入中都没有捏合率或纯度亏损。[间隔边输运的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2f43144a406588d5fe62b5043aa85fb0f80c5a42/experiments/quantum-geometry/geodesic-interval-edge)
 
    若另加一条制备规则，给定射线后均匀抽取相位再输运，结果就变成一个平均操作。写闭路为 $q\mapsto LqR^{-1}$，令 $c$ 为 $R^{-1}iR$ 在 $i$ 轴上的分量。相位平均消去垂直分量，使布洛赫向量先按比例 $c$ 缩放，再由 $L$ 转动。在最后一次旋转之前，保迹映射为 $D_c(X)=cX+(1-c)\operatorname{Tr}(X)I_2/2$。归一化 Choi 矩阵沿 Bell 态的特征值为 $(1+3c)/4$，其三维正交补上的特征值为 $(1-c)/4$。这个平均操作能作用于任意复合态的一侧，当且仅当 $c\ge-1/3$。Lean 核对了均匀相位平均、两点等权平均以及完全正性阈值。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PhaseAverageChannel.phase_average_spec) 把原三角形整体转到和乐轴与 $i$ 重合的位置，和乐角保持不变，$c$ 却从 $15/17$ 变为 $1$。所以即使采用均匀相位制备，和乐角也不足以确定去极化量。[有理算例与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/b6f8c04a52f525737be667c02df47bdebd208d9d/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
 
