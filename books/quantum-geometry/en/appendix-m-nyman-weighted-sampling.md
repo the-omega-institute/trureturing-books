@@ -77,7 +77,7 @@ $$
 
 The exact outer stationarity equation expresses $q(\delta)/\delta$ as a quotient along the analytic optimizer branch. At the baseline, inner stationarity cancels the terms in the quotient rule that contain the derivative of the inner depth. The remaining derivative is $E$.
 
-**Manual derivation.** For fixed $\lambda$, take $r=C\delta+\lambda\delta^2$. For all sufficiently small positive $\delta$, the cap is slack when $\lambda<E$ and the normalized optimal costs agree. When $\lambda>E$, the cap clips the design and strictly raises the normalized optimal cost. Thus the linear tangent $r=C\delta$ lies on the slack side. At $\lambda=E$, the second-order root limit leaves eventual cap activity undecided. [Exact outer-depth law](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
+**Manual derivation.** For fixed $\lambda$, take $r=C\delta+\lambda\delta^2$. For all sufficiently small positive $\delta$, the cap is slack when $\lambda<E$ and the normalized optimal costs agree. When $\lambda>E$, the cap clips the design and strictly raises the normalized optimal cost. Thus the linear tangent $r=C\delta$ lies on the slack side. At $\lambda=E$, the cubic term determines cap activity. [Exact outer-depth law](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition.weighted_outer_unique_transition)
 
 The cost difference along the tangent depends on the actual clipping distance. If the scale-one outer root is $q(\delta)$, the moving cap increases that root by $d=(r-q(\delta))_+$. The second-order root law gives $d/\delta^2\to(\lambda-E)_+$.
 
@@ -91,4 +91,33 @@ $$
 
 :::
 
-Minimize over the inner depth at each fixed outer root. For sufficiently small positive $\delta$, the resulting cost is stationary at the actual scale-one root $q(\delta)$. Expanding about that stationary point gives the increment $Kd^2/2+o(d^2)$. The estimate covers $d=0$, so it also applies when $\lambda=E$. The fourth-order limit is zero there, and the eventual clipping decision requires a higher-order comparison of the outer roots.
+Minimize over the inner depth at each fixed outer root. For sufficiently small positive $\delta$, the resulting cost is stationary at the actual scale-one root $q(\delta)$. Expanding about that stationary point gives the increment $Kd^2/2+o(d^2)$. The estimate covers $d=0$, so it also applies when $\lambda=E$. The fourth-order limit is zero there because the cap is eventually slack.
+
+### The exact quadratic threshold
+
+::: {.theorem #thm-nyman-weighted-outer-root-cubic title="Positive cubic displacement of the scale-one outer root" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_outer_root_cubic"}
+Fix the positive tolerances $\alpha,\beta$. Define $x_\delta,v_\delta$ using the original scale-one minimum over $0<x<v\le1$ with $\gamma=\alpha-\delta$ for every $\delta\le\alpha$. Keep $s,D,C,E$ and $q(\delta)=\sqrt{1-v_\delta}$ as above. Write $a$ for the derivative of the optimal inner depth $x_\delta$ at zero. As $\delta\downarrow0$,
+
+$$
+\frac{q(\delta)-C\delta-E\delta^2}{\delta^3}\longrightarrow
+\frac{2}{D}\left((2s+1)E+
+\left(3s+\frac12-\alpha sC\right)C^2+\frac{aC}{2s}\right)>0.
+$$
+
+:::
+
+Expand the numerator and denominator of the exact stationarity quotient for $q(\delta)/\delta$ to degree two. The baseline inner stationarity equation cancels the second derivative of the inner depth. Its first derivative contributes through the identity $A''(x_0)a=1/(2s)$ for the scale-one inner cost term $A$.
+
+::: {.theorem #thm-nyman-weighted-quadratic-threshold-slack title="Strict slack on the quadratic equality path" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_quadratic_threshold_slack"}
+For each scale $u\in(0,1]$ and $\delta\le\alpha$, write $v_u(\delta)$ for the optimal outer ratio and $m_u(\delta)$ for the attained cost of the original weighted problem over $0<x<v\le1$ at outer tolerance $\alpha-\delta$. Use the same positive $\alpha,\beta$ and baseline $x_0=x_1(0)$. With $r(\delta)=C\delta+E\delta^2$ and $t(\delta)=1-r(\delta)^2$, every sufficiently small positive $\delta$ satisfies
+
+$$
+0<t(\delta)\le1,\qquad
+v_1(\delta)<t(\delta),\qquad
+t(\delta)v_{t(\delta)}(\delta)=v_1(\delta),\qquad
+\frac{m_{t(\delta)}(\delta)}{t(\delta)^3}=m_1(\delta).
+$$
+
+:::
+
+The positive cubic term places the scale-one root above the cap root. The exact cap law therefore retains the scale-one physical outer depth, and the same minimized inner slice gives both normalized costs.

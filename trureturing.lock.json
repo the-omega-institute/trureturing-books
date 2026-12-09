@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8c04f1baf0b5e5c6043f6b132ef3e669cbd5a7aa",
-  "pinned_at": "2026-12-09T07:39:48Z",
+  "commit": "b91eb8446fa8bf2e8a68528383a90e844f36e2f5",
+  "pinned_at": "2026-12-09T09:29:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2028,6 +2028,32 @@
       "statement_id": "sha256:eece6db338ea4e77c19a4189a76e254ba59d0c709128b21c25e5cbfa4cfbaf7c",
       "line": 517,
       "signature": "theorem weighted_moving_scale_penalty {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_outer_root_cubic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterRootCubic.weighted_outer_root_cubic",
+      "kind": "theorem",
+      "statement_id": "sha256:2a6f920e65b015e24be726a3304cce2c668338329f2a97e9e76001dfe2d4d85a",
+      "line": 341,
+      "signature": "theorem weighted_outer_root_cubic {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ≤ α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_quadratic_threshold_slack": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterRootCubic.weighted_quadratic_threshold_slack",
+      "kind": "theorem",
+      "statement_id": "sha256:2a6f920e65b015e24be726a3304cce2c668338329f2a97e9e76001dfe2d4d85a",
+      "line": 467,
+      "signature": "theorem weighted_quadratic_threshold_slack {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -31588,8 +31614,8 @@
       "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
       "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_iff_unique_skew_contraction",
       "kind": "theorem",
-      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
-      "line": 487,
+      "statement_id": "sha256:0e4ea2f18992c03d3c23b43c1893d8508b50163308f3f6e7c214efdba57bdc6c",
+      "line": 429,
       "signature": "theorem normalized_flat2_iff_unique_skew_contraction [DecidableEq ι] [Nonempty ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) : let defect",
       "axioms": [
         "Classical.choice",
@@ -31601,8 +31627,8 @@
       "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
       "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_purity_eq_iff_rank",
       "kind": "theorem",
-      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
-      "line": 521,
+      "statement_id": "sha256:0e4ea2f18992c03d3c23b43c1893d8508b50163308f3f6e7c214efdba57bdc6c",
+      "line": 463,
       "signature": "theorem normalized_flat2_purity_eq_iff_rank [Nonempty ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) (hP : B.PosSemidef) (hF : UnitFlat2 B) : let rank",
       "axioms": [
         "Classical.choice",
@@ -31614,8 +31640,8 @@
       "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
       "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_purity_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
-      "line": 353,
+      "statement_id": "sha256:0e4ea2f18992c03d3c23b43c1893d8508b50163308f3f6e7c214efdba57bdc6c",
+      "line": 295,
       "signature": "theorem normalized_flat2_purity_sharp [Nonempty ι] : IsGreatest {p : ℝ | ∃ B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ, B.PosSemidef ∧ UnitFlat2 B ∧ (B*B).trace = p} ((Fintype.card ι : ℝ)⁻¹ - (Fintype.card ι % 2 : ℕ) / (2 * (Fintype.card ι : ℝ)^2))",
       "axioms": [
         "Classical.choice",
