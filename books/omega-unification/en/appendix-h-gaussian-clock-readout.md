@@ -102,6 +102,35 @@ For the reverse estimate, truncate $e^{-nu^2}$ to $[-1,1]$. Plancherel and the s
 
 For $A\ge4$, choosing $n=\lceil\log_4 A\rceil$ bounds the error in the limiting squared gain by $(4\pi\lceil\log_4 A\rceil+4)/A^2$. This concerns the limiting gain obtained at each fixed $A$ under the cutoff assumptions above.
 
+### The first wide-window correction {#sec-ou-gaussian-tail-wide-remainder}
+
+The wide-window error has a logarithmic leading term. Write $D(A)=2\pi-A L(A)$ as above. As $A\to\infty$, the written estimate gives
+$$
+A D(A)=4\log A+O\bigl((\log A)^{1/3}\bigr),
+\qquad
+\frac{L(A)}2=\frac{\pi}{A}
+-\frac{2\log A}{A^2}
++O\!\left(\frac{(\log A)^{1/3}}{A^2}\right).
+$$
+The Gaussian-tail cutoff limit is taken at each fixed $A$ before using this expansion in $A$.
+
+The lower estimate for $D(A)$ uses the compressed Hilbert transform in the coordinate $x=\tanh t$ on the unit window. In the angular-frequency convention the negative-frequency weight in the new coordinate is $(1+e^{\pi\xi})^{-1}$. Shift the contour for the Fourier transfer by $-i\eta$ and retain its decay in $t$. The following angular integral controls the amplitude after the substitution $\sin v=\tanh t$.
+
+::: {.theorem #thm-ou-sine-gaussian-integral title="Sine–Gaussian integral bound and equality" lean="D5/S3/Analytic/Fourier/SineGaussianIntegral.angularIntegral_le"}
+For $b\ge0$, put $J(b)=\int_{-\pi/2}^{\pi/2}e^{-b\sin^2 v}\,dv$. Then $J(b)\le\pi/\sqrt{1+b}$, with equality precisely at $b=0$.
+:::
+
+::: proof
+Differentiating $J$ with respect to $b$ gives minus the second sine moment with the same weight. Integrating the derivative in $v$ of $\sin v\cos v\,e^{-b\sin^2 v}$ relates that moment to $J$ and the fourth sine moment. As a result,
+$$
+\frac{d}{db}\bigl(\sqrt{1+b}\,J(b)\bigr)
+=-\frac{b}{\sqrt{1+b}}\int_{-\pi/2}^{\pi/2}\sin^4 v\,e^{-b\sin^2 v}\,dv.
+$$
+This derivative is negative for $b>0$, and $J(0)=\pi$.
+:::
+
+In the contour estimate, $b=s\tan\eta$ at physical frequency $s\ge0$. The integral supplies a factor of order $(1+s\eta)^{-1/2}$. Integrating the resulting leakage over all cutoffs up to the threshold costs $O((\log A)^{1/3})$ with $\eta$ of order $(\log A)^{-1/3}$. For the upper estimate for $D(A)$, use a trial state with a compact Fourier envelope of width $w$ and a fixed Gaussian multiplier in the transformed coordinate. Modulation by $(\log A)/\pi+w$ bounds the negative-frequency mass by $O(A^{-1})$. The real-space localization and the modulation shift cost order $(\log A)/w^2+w$, giving the same remainder at $w=(\log A)^{1/3}$. [Written norm proof](https://github.com/the-omega-institute/trureturing-books/issues/9255#issuecomment-7541430656) · [Angular bound](https://github.com/the-omega-institute/trureturing-books/issues/9255#issuecomment-7541490788)
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel

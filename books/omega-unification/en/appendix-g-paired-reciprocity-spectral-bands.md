@@ -437,3 +437,78 @@ $$
 +O_J(T_X^{-1}).
 $$
 If up to $m$ pairs are allowed, embed the smaller cubes by padding with zeros. The maximum uses all $m$ pairs. For error caps summing to less than one, the test is feasible exactly when $2\eta<\|F_X\|_\infty$. At the maximizing query, reject when the reply magnitude exceeds $\eta$. If $2\eta\ge\|F_X\|_\infty$, the midpoint function $F_X/2$ is legal for both the actual assignment and the null at every query point. This blocks even unrestricted randomized adaptive testing, including at equality.
+
+## Stable recovery of consecutive zero gaps {#ou-zeta-gap-wasserstein-tails}
+
+Set $x=X/T^2\in[1,2]$, $D_T=T\log T/(2\pi)$, and $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$. An eligible ordinate satisfies $m_\gamma(X)^2\in J$ for a fixed closed band $J\subset(0,1)$ of positive length. Its angular coordinate is $\theta_\gamma(X)=\arcsin m_\gamma(X)$. Put
+$$
+ K=\left\{u>0:\left(\frac{1-u^2}{1+u^2}\right)^2\in J\right\},\qquad
+ C_J=\int_K\frac{du}{1+u^2}.
+$$
+The narrow-band contact curve of a homogeneous consecutive-gap law $\mathcal G$ is $L(\eta)=\int_1^2 f(2\eta\sqrt{x})\,dx$, with $f(t)=\int\min(s,t)\,d\mathcal G(s)$. For two such curves write $g=f_1-f_2$, $H(t)=t^2[L_1(t/2)-L_2(t/2)]/2$, and $A(t)=H'(t)/t$. The identity $2g(t)=A(t/\sqrt2)+g(t/\sqrt2)$ and the compact-interval stability estimates follow from the [contact inversion formula](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-gap-law-inversion).
+
+**Global stability for actual gap laws with tails.** Let $\mathcal G_1,\mathcal G_2$ be unit-mean gap laws with second moments at most $M$. Observe their homogeneous contact curves up to $T_0/2$, with uniform difference at most $\delta$. Then
+$$
+ W_1(\mathcal G_1,\mathcal G_2)
+ \le C M^{2/3}\delta^{1/3}+\frac{2M}{T_0}.
+$$
+Here $C$ is absolute. If the curves are observed on the whole positive axis, the $2M/T_0$ term drops out. The compactly supported examples in the [integrated-tail proof](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-gap-law-inversion) have second moments at most two, since they have mean one and support in $[0,2]$. They already make the global exponent $1/3$ sharp in the moment-bounded class.
+
+Use the notation just defined. Unit means give $g(t)=-\int(s-t)_+\,d(\mathcal G_1-\mathcal G_2)(s)$, so $|g(t)|\le2M/t$ and the tail and variation bounds for $g'$ on arguments of order $r$ are $O(M/r^2)$. For the variation, the signed difference of the two tails has total variation bounded by the sum of the two laws' masses above the left endpoint. Markov's inequality bounds both masses. Thus on $[3r/4,9r/4]$, $A$ is $O(M/r)$, $A'$ has sup norm and total variation $O(M/r^2)$, and $H''=A+tA'$ has sup norm and total variation $O(M/r)$.
+
+Take $U=T_0/\sqrt2$ and a dyadic interval $[r,2r]\subset(0,U]$. For $r\le1$ the unweighted triangle-kernel estimate in the contact inversion proof gives $O(\delta^{1/3}r^{2/3})$ for $\int_r^{2r}|A'|$. For $r>1$, suppose first that $\delta r\le M/64$ and $\delta>0$. For every $t\in[r,2r]$ the forward difference at step $k=\sqrt{\delta r^3/M}\le r/4$ gives
+$$
+ |A(t)|\le C\bigl(\delta r/k+Mk/r^2\bigr)
+       \le C\sqrt{M\delta/r}.
+$$
+Indeed, the data bound estimates the difference quotient of $H$ divided by $t$, and the bound on $H''$ divided by $t$ estimates its error. The triangle-kernel argument at step $h=(\delta r^4/M)^{1/3}\le r/4$ estimates $H''$ in $L^1([r,2r])$, with data term $O(\delta r^3/h^2)$ and approximation term $O(Mh/r)$. The identity $A'=H''/t-A/t$ then yields
+$$
+ \int_r^{2r}|A'|\le C\bigl(\delta r^2/h^2+Mh/r^2+\sqrt{M\delta/r}\bigr)
+ \le C M^{2/3}\delta^{1/3}r^{-2/3}.
+$$
+The square-root term is bounded by the final term because $\delta r\le M/64$. If $\delta r>M/64$, integrating the $O(M/r^2)$ bound for $A'$ gives $O(M/r)$, which satisfies the same estimate. All sampled arguments remain in $(0,T_0)$ since $2r+\max(h,k)\le9U/8$. Summation gives $\|A'\|_{L^1(0,U)}\le C M^{2/3}\delta^{1/3}$, using $M\ge1$. The $\delta=0$ case follows by exact inversion on the observed domain. Differentiating the displayed inversion identity controls $\|g'\|_{L^1(0,T_0)}$ by this bound. For the tail of the integral, $\int_{T_0}^\infty\mathcal G_i((t,\infty))\,dt=\int(s-T_0)_+\,d\mathcal G_i\le M/T_0$. Integrating the absolute difference of tails gives $W_1$, as seen from the monotone quantile coupling.
+
+**Why the moment assumption holds for the homogeneous zeta subsequential limits.** Fix a compact scaled ordinate interval $I=[a,b]\subset(0,\infty)$ of positive length. Write $\ell_T=\log T/(2\pi)$, $D_T=T\ell_T$, and order the zero occurrences $\gamma_j$ in $TI$, counting repetitions. Put $h_j=\gamma_j/T$ and $s_j=\ell_T(\gamma_{j+1}-\gamma_j)$ to define the consecutive-gap measure $\nu_T=D_T^{-1}\sum_j\delta_{(h_j,s_j)}$. For $1\le x\le\ell_T$, set $u=x/\ell_T\le1$. A gap of length $d$ supplies $(d-u)_+$ empty interval starts. These sets are disjoint across gaps, up to endpoints. Thus
+$$
+ \int(s-x)_+\,d\nu_T
+ \le T^{-1}\operatorname{meas}\{t\in TI:N(t+u)=N(t)\}
+ \ll_I \frac{\log(2+x)}{x^2}.
+$$
+For the last inequality, the Riemann–von Mangoldt formula on $TI$ gives $N(t+u)-N(t)=x+S(t+u)-S(t)+O_I(u+T^{-1})$ away from the countable endpoints. An empty interval has $|S(t+u)-S(t)|\ge x/2$ for large $T$. Fujii's second-moment estimate at height $bT$ bounds the integral of that squared difference by $O_I(T\log(2+x))$, uniformly for $0<u\le1$. [Goldston, Lee, Schettler and Suriajaya, Proposition 2, equation (5.6)](https://arxiv.org/pdf/2503.15449v4#page=4)
+
+The Riemann–von Mangoldt remainder $S(t)=O(\log t)$ also gives a fixed upper bound on unscaled gaps inside $TI$: the main count in an interval of sufficiently large constant length exceeds the remainder there. Thus $s_j=O_I(\ell_T)$. For $x>\ell_T$ the clipped excess is bounded by its value at $\ell_T$ until it becomes zero at $C_I\ell_T$. For $0\le x\le1$, it is at most $\int s\,d\nu_T\le |I|$ by telescoping the gaps. Integrating the displayed excess bound in $x$ gives a uniform second moment for $\nu_T$, since $s^2=2\int_0^\infty(s-x)_+\,dx$. This gives uniform integrability of first moments as well.
+
+For every continuous $\varphi$ on $I$, $\int\varphi(h)s\,d\nu_T=\sum_j\varphi(h_j)(h_{j+1}-h_j)$ tends to $\int_I\varphi(h)\,dh$. The maximum scaled gap, including the endpoint gaps, tends to zero by the same counting estimate. Uniform integrability passes the identity to every weak subsequential limit $\nu(dh,ds)=dh\,\mathcal G_h(ds)$. It follows that $\mathcal G_h$ has mean one almost everywhere, and its second moment is integrable over $I$. If the limit is homogeneous on $I$, its common gap law $\mathcal G$ therefore has mean one and a bounded second moment. The global Wasserstein stability bound applies to two such homogeneous laws with any common second-moment bound.
+
+## Estimating the reciprocal contact curve from qubit blocks {#ou-hopf-zeta-contact-qubit-estimation}
+
+Use a fixed band $J\subset(0,1)$ of positive length. At each of $N$ independent trials, draw $X$ uniformly from $[T^2,2T^2]$, record $X$, and receive $B$ pure qubits prepared with the actual band mean $m_\gamma(X)$, with $\gamma$ drawn using the normalized resolvent weights. The supplied reflected reference set at $X$ permits nearest-angle queries but need not reveal the actual label drawn for any block. The unobserved nearest angular distance, multiplied by $D_T$, is
+$$
+ Z=D_T\min_{\gamma'\,\mathrm{in\,band}}
+   |\theta_\gamma(X)+\theta_{\gamma'}(X)|.
+$$
+Write $C_{T,J}(\eta)=\Pr(Z\le\eta)$. For all sufficiently large $T$ and $0<\alpha<1$, a block measurement and an empirical curve $\widehat C$ give the following bound with probability at least $1-\alpha$.
+$$
+ \sup_{\eta\ge0}|\widehat C(\eta)-C_{T,J}(\eta)|
+ \le C_J'\frac{D_T}{\sqrt B}
+       +\sqrt{\frac{\log(2/\alpha)}{2N}} .
+$$
+The constant $C_J'$ can depend on the fixed band. This result uses an addressed reflected reference query, along with independent block preparations. It makes no assumption that the gate word generating the sampled actual label is revealed.
+
+First establish the uniform margin bound $\Pr(|Z-\eta|\le e)\le K_J e$. If the event occurs, at least one eligible pair of ordinates attains the minimum and has scaled mismatch within $e$ of $\eta$. The possible scaled ordinates $g,h$ lie in a fixed compact interval $I\subset(0,\infty)$. Here $G_{g,h}(x)=\arcsin((x-g^2)/(x+g^2))+\arcsin((x-h^2)/(x+h^2))$. Its derivative is bounded below by a positive constant on $x\in[1,2]$, uniformly for $g,h\in I$. Its preimage of the union of the two intervals specified by $\big||D_TG_{g,h}(x)|-\eta\big|\le e$ has length $O(e/D_T)$. There are $O(D_T^2)$ ordered candidate pairs by the counting formula, with repetitions counted. On its allowed set the actual first ordinate has weight $O_J(D_T^{-1})$ by the uniform band mass estimate in the [averaged overlap proof](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-reciprocal-spacings). Integrating over $x$ and summing the pair bounds proves the margin bound for all large $T$.
+
+Measure Pauli $Z$ on every qubit in the block. Its outcomes are in $\{-1,1\}$ with mean $m_\gamma(X)$. Clip their average to $[-\sqrt{\sup J},\sqrt{\sup J}]$, then apply arcsine to get $\widehat\theta$. Clipping decreases distance to the true mean, and arcsine on that interval has a finite Lipschitz constant. The nearest-angle reference query at $\widehat\theta$ gives $\widehat Z$. The distance to a fixed set is $1$-Lipschitz in the query angle, so, conditional on $X,\gamma$,
+$$
+ \Pr(|\widehat Z-Z|\ge y\mid X,\gamma)
+ \le 2\exp(-c_JB y^2/D_T^2).
+$$
+Here the right-hand side follows from Hoeffding's inequality. If the events $\widehat Z\le\eta$ and $Z\le\eta$ differ, the distance error is at least $M_\eta=|Z-\eta|$. The conditional estimate therefore bounds the difference of the two event probabilities by $2\,\mathbb E e^{-aM_\eta^2}$, where $a=c_J B/D_T^2$. The identity $e^{-am^2}=\int_m^\infty 2ar e^{-ar^2}dr$ and the margin bound give this expectation as $O_J(a^{-1/2})$, uniformly in $\eta$. Thus the distribution function of a single $\widehat Z$ has a uniform error $O_J(D_T/\sqrt B)$. The empirical distribution function of the $N$ independent $\widehat Z$'s satisfies the displayed estimate by the Dvoretzky–Kiefer–Wolfowitz inequality. [Massart, sharp constant in the empirical distribution bound](https://doi.org/10.1214/aop/1176990746)
+
+For a homogeneous consecutive-gap subsequential limit $dh\,\mathcal G(ds)$ on a common compact ordinate interval $I$, use the **probability of a reflected candidate** theorem. It gives the fixed-$J$ pointwise limit of $C_{T,J}$ as
+$$
+ \frac{1}{C_J}\int_1^2\int_K
+ \frac{f\bigl(\eta\sqrt{x}(1+u^{-2})\bigr)}{1+u^2}\,du\,dx.
+$$
+Its proof computes the union length in every consecutive reflected-ordinate gap, including zero gaps, with the actual resolvent weights. Define $\Delta_{T,J}(T_0)=\sup_{0\le\eta\le T_0/2}|C_{T,J}(\eta)-L_\mathcal G(\eta)|$. The fixed-band convergence is uniform on compact tolerance intervals by the finite-$T$ margin bound and a finite mesh. For $J=[\epsilon,2\epsilon]$, the measure $C_J^{-1}\mathbf1_K(1+u^2)^{-1}du$ is a probability and $|(1+u^{-2})-2|=O(\sqrt\epsilon)$ uniformly on $K$. Lipschitz continuity of the clipped mean gives $\limsup_T\Delta_{T,J}(T_0)\ll T_0\sqrt\epsilon$ along the subsequence. [Nearest-candidate gap formula and its union-length proof](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-reciprocal-spacings)
+
+One recovery rule takes the law with mean one and second moment at most $M$ whose contact curve best fits $\widehat C$ uniformly on $[0,T_0/2]$. The true $\mathcal G$ belongs to this class by the preceding moment estimate for any sufficiently large $M$. The class is compact in $W_1$ by tightness, uniform integrability of the means, and lower semicontinuity of the second moment. The map from the law to its contact curve is $1$-Lipschitz from $W_1$ to uniform norm, since $s\mapsto\min(s,t)$ is $1$-Lipschitz. A minimizer exists. For a measurable fit within any positive tolerance $\xi$, use the first law in a fixed countable dense list whose loss is less than the infimum plus $\xi$. Each loss is measurable because the supremum is taken over right-continuous functions and may be evaluated at a countable dense subset together with the right endpoint. The inferred curve differs from $L_\mathcal G$ by at most twice the sum of $\Delta_{T,J}(T_0)$ and the statistical bound, plus $\xi$. The preceding inverse estimate bounds $W_1$ of the fitted gap law by $C M^{2/3}$ times the cube root of that curve error plus $2M/T_0$. This keeps the large-$T$ limit at fixed band before narrowing the band and allows the copy counts to control angular resolution separately from the number of sampled blocks.

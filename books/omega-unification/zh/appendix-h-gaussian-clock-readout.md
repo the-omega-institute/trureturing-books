@@ -102,6 +102,35 @@ $$
 
 当 $A\ge4$ 时，取 $n=\lceil\log_4 A\rceil$，极限平方增益的误差至多为 $(4\pi\lceil\log_4 A\rceil+4)/A^2$。这个估计适用于在上述截尾假设下、对各固定 $A$ 取极限所得到的增益。
 
+### 宽窗增益的首个修正项 {#sec-ou-gaussian-tail-wide-remainder}
+
+宽窗误差的首项是对数项。沿用 $D(A)=2\pi-A L(A)$。当 $A\to\infty$ 时，书面估计给出
+$$
+A D(A)=4\log A+O\bigl((\log A)^{1/3}\bigr),
+\qquad
+\frac{L(A)}2=\frac{\pi}{A}
+-\frac{2\log A}{A^2}
++O\!\left(\frac{(\log A)^{1/3}}{A^2}\right).
+$$
+先对每个固定的 $A$ 取高斯尾部的截尾极限，再对 $A$ 使用这个展开。
+
+$D(A)$ 的下界使用单位窗上的压缩 Hilbert 变换，并作坐标变换 $x=\tanh t$。采用角频率约定，新坐标中的负频权重为 $(1+e^{\pi\xi})^{-1}$。把傅里叶变换坐标之间的积分核沿围道平移 $-i\eta$，保留其在 $t$ 方向的衰减。代换 $\sin v=\tanh t$ 后，下列角积分控制该核的振幅。
+
+::: {.theorem #thm-ou-sine-gaussian-integral title="正弦高斯积分上界与等号条件" lean="D5/S3/Analytic/Fourier/SineGaussianIntegral.angularIntegral_le"}
+设 $b\ge0$，令 $J(b)=\int_{-\pi/2}^{\pi/2}e^{-b\sin^2 v}\,dv$。则 $J(b)\le\pi/\sqrt{1+b}$，等号恰在 $b=0$ 时成立。
+:::
+
+::: proof
+对 $J$ 关于 $b$ 求导，得到同一权重下二阶正弦矩的相反数。对 $\sin v\cos v\,e^{-b\sin^2 v}$ 关于 $v$ 的导数积分，可将该矩与 $J$ 和四阶正弦矩联系起来。因此
+$$
+\frac{d}{db}\bigl(\sqrt{1+b}\,J(b)\bigr)
+=-\frac{b}{\sqrt{1+b}}\int_{-\pi/2}^{\pi/2}\sin^4 v\,e^{-b\sin^2 v}\,dv.
+$$
+该导数在 $b>0$ 时为负，且 $J(0)=\pi$。
+:::
+
+在围道估计中，物理频率 $s\ge0$ 对应 $b=s\tan\eta$。角积分给出 $(1+s\eta)^{-1/2}$ 阶的因子。取 $\eta$ 为 $(\log A)^{-1/3}$ 阶，并对阈值以下的各个频率截点积分，得到总泄漏为 $O((\log A)^{1/3})$。估计 $D(A)$ 的上界时，在变换后的坐标中选取频域包络有紧支集且宽度为 $w$ 的试探态，并乘上固定宽度的高斯函数。将频率平移 $(\log A)/\pi+w$ 后，负频质量为 $O(A^{-1})$。空间局域化与频移的代价为 $(\log A)/w^2+w$ 阶，取 $w=(\log A)^{1/3}$ 即得相同阶的余量。 [算子范数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9255#issuecomment-7541430656) · [角积分上界](https://github.com/the-omega-institute/trureturing-books/issues/9255#issuecomment-7541490788)
+
 ### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
 
 令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。
