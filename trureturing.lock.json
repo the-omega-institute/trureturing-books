@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6c82041e5898ef7584f030378f93e729d478eeb0",
-  "pinned_at": "2026-12-09T16:25:58Z",
+  "commit": "6ca24519451af40d68988f5b571e88fc416081a7",
+  "pinned_at": "2026-12-09T17:04:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18404,11 +18404,63 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.common_lift_origin_equality": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.common_lift_origin_equality",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 834,
+      "signature": "theorem common_lift_origin_equality (n : ℕ) (hn : 0 < n) (a : ℕ → ℝ) (mass : ∑ k ∈ Finset.range (n+1), a k = 1) (origin : a 0=1/((n:ℝ)+1)) : (∀ θ, 0 ≤ commonLiftScore n a θ) ↔ ∀ k : ℕ, 1 ≤ k → k ≤ n → a k = 2*((n:ℝ)+1-k)/((n:ℝ)+1)^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.common_lift_origin_floor": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.common_lift_origin_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 802,
+      "signature": "theorem common_lift_origin_floor (n : ℕ) (a : ℕ → ℝ) (mass : ∑ k ∈ Finset.range (n+1), a k = 1) (stable : ∀ θ, 0 ≤ commonLiftScore n a θ) : 1/((n:ℝ)+1) ≤ a 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.eight_exposure_address_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.eight_exposure_address_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 901,
+      "signature": "theorem eight_exposure_address_counts (d : Fin 8) : (Finset.univ.filter fun p : Fin 8 × Fin 8 => p.1.val-p.2.val+(p.2.val-p.1.val)=d.val).card = (![8,14,12,10,8,6,4,2] : Fin 8 → ℕ) d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.eight_exposure_schedule_attains": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.eight_exposure_schedule_attains",
+      "kind": "theorem",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
+      "line": 914,
+      "signature": "theorem eight_exposure_schedule_attains : (∑ k ∈ Finset.range (7+1), eightExposureWeight k) = 1 ∧ (∀ θ, 0 ≤ commonLiftScore 7 eightExposureWeight θ) ∧ eightExposureWeight 0 = 1/8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign.minimax_attaining_clock": {
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.minimax_attaining_clock",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 772,
       "signature": "theorem minimax_attaining_clock (n : ℕ) (hn : 3 ≤ n) (w : ℕ → ℝ) (mass : ∑ k ∈ Finset.range n, w k = 1) : ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ Symmetric μ ∧ condition (pooled n w μ 1) = ((3 * (n : ℝ) / (n - 2) : ℝ) : WithTop ℝ)",
       "axioms": [
@@ -18421,7 +18473,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.one_or_two_singular",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 780,
       "signature": "theorem one_or_two_singular (n : ℕ) (small : n = 1 ∨ n = 2) (w : ℕ → ℝ) (mass : ∑ k ∈ Finset.range n, w k = 1) : ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ Symmetric μ ∧ condition (pooled n w μ 1) = ⊤",
       "axioms": [
@@ -18434,7 +18486,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.triangle_positive_square",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 179,
       "signature": "theorem triangle_positive_square {n : ℕ} (hn : 0 < n) (θ : ℝ) : 1/(n:ℝ) + (∑ k ∈ Finset.range n, triangle n k * Real.cos ((k+1 : ℕ)*θ)) = Complex.normSq (phasorSum n θ) / ((n:ℝ) * (n+1 : ℕ))",
       "axioms": [
@@ -18447,7 +18499,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.triangular_minimax_weights",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 725,
       "signature": "theorem triangular_minimax_weights (n : ℕ) (hn : 3 ≤ n) (w : ℕ → ℝ) (positive : ∀ k ∈ Finset.range n, 0 ≤ w k) (mass : ∑ k ∈ Finset.range n, w k = 1) : MeetsBound n w ↔ ∀ k < n, w k = triangle n k",
       "axioms": [
