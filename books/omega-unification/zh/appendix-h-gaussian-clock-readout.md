@@ -200,6 +200,41 @@ $$
 
 在 Dirichlet Airy 基下应用谱隙估计。第 \(j\) 个极限模态的前 \(j-1\) 个坐标为零，能量至多为 \(-a_j\)，正谱隙迫使它在第 \(j\) 个特征方向之外的分量为零。若改为在缩放后的变换频率中要求与前 \(j-1\) 个极限模态正交，也得到相同的极限增益和模态。 [固定阶数的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9314#issuecomment-7551745410) · [经典 Dirichlet 谱](https://arxiv.org/abs/2205.09275)
 
+### 多少个模态能保留指定比例的迹 {#sec-ou-gaussian-tail-trace-capture}
+
+复算子 \(P_A\) 的迹为一。在测度为 \(du/2\) 的单位概率窗上，它的二次型是傅里叶能量 \(|F_f(s)|^2\) 在 \(s>0\) 上对密度 \(r e^{-rs}\) 的平均，其中 \(r=2/A\)，\(F_f(s)=\int_{-1}^1 f(u)e^{-isu}\,du/2\)。每个傅里叶相位的范数都是一。对一组标准正交基用 Parseval 恒等式，再用 Tonelli 定理交换求和与积分，得到算子迹等于密度的积分。仍先固定 \(A\)，取高斯截断极限。
+
+记 \(S_k(A)=\sum_{j=1}^k\mu_j(A)\)，并设 \(S_0(A)=0\)。它是投影到 \(k\) 个正交模态时可保留的最大迹比例。令 \(T=2\pi/A\) 和 \(b=T/(e^T-1)\)。对每个整数 \(k\ge 0\)，有限窗宽下有
+$$
+0\le 1-e^{-Tk}-S_k(A)
+\le (1-b)(1-e^{-Tk})+\frac{2T}{\pi^2}\sum_{j=1}^k\frac{e^{-Tj}}{j}.
+$$
+当 \(A\to\infty\) 时，右端有与 \(k\) 无关的上界 \(E(T)=1-b+(2T/\pi^2)\log(1/(1-e^{-T}))=O(\log A/A)\)。特别地，若 \(k/A\to c\ge0\)，则 \(S_k(A)\to1-e^{-2\pi c}\)。
+
+Ky Fan 变分公式把 \(S_k\) 写成 \(k\) 个标准正交向量的二次型之和的最大值。Bessel 不等式给出相应傅里叶密度之和至多为一，角频率下的 Plancherel 恒等式给出总质量 \(k\pi\)。在正半轴上用递减指数权重积分时，将密度一填满 \((0,k\pi)\) 给出上界。下界采用标准正交模态 \(f_j(u)=e^{i\pi ju}\)，其中 \(1\le j\le k\)。它们的傅里叶轮廓是 \(\operatorname{sinc}(s-\pi j)\)。
+
+::: {.theorem #thm-ou-gaussian-tail-shifted-sinc-energy title="平移 sinc 平方的加权能量下界" lean="D5/S3/Analytic/Fourier/CauchyWindowSincTrace.shifted_sinc_sq_energy_ge"}
+对任意 \(r,R>0\)，令 \(\operatorname{sinc}(0)=1\)，则
+$$
+r e^{-rR}\left(\pi-\frac{2}{R}\right)
+\le \int_0^\infty r e^{-rs}\operatorname{sinc}^2(s-R)\,ds.
+$$
+:::
+
+::: proof
+把能量积分限制到 \(0<s<2R\)，将偏移 \(s-R\) 与 \(R-s\) 配对。提取 \(e^{-rR}\) 后，两处的指数因子平均值至少为一。sinc 平方在全实线上的质量为 \(\pi\)，而 \([-R,R]\) 外每一侧的尾部质量至多为 \(\int_R^\infty t^{-2}\,dt=1/R\)。
+:::
+
+在下界中代入 \(r=2/A\) 和 \(R=\pi j\)。主项求和得 \(b(1-e^{-Tk})\)，其余各项给出所列有限窗宽误差。
+
+固定 \(0<\varepsilon<1\)。令 \(K_\varepsilon(A)\) 为保留迹比例 \(1-\varepsilon\) 所需的最小秩。当 \(E(T)<\varepsilon\) 时，
+$$
+\left\lceil\frac{\log(1/\varepsilon)}{T}\right\rceil
+\le K_\varepsilon(A)
+\le \left\lceil\frac{\log(1/(\varepsilon-E(T)))}{T}\right\rceil.
+$$
+因此 \(K_\varepsilon(A)=A\log(1/\varepsilon)/(2\pi)+O_\varepsilon(\log A)\)。例如，保留一半的迹需要 \(A\log 2/(2\pi)+O(\log A)\) 个模态。若 \(k/A\to c>0\)，单个模态的增益还满足 \(A\mu_k(A)\to2\pi e^{-2\pi c}\)。由特征值的顺序，用前后两组各 \(\lfloor hA\rfloor\) 个模态的平均值夹住增益。先固定 \(0<h<c\) 令 \(A\to\infty\)，再令 \(h\downarrow0\)。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9349#issuecomment-7560954236) · [Ky Fan 变分原理](https://doi.org/10.1073/pnas.37.11.760)
+
 ### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
 
 令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。
