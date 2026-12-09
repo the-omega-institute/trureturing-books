@@ -246,6 +246,7 @@
   - [I.2 Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
     - [I.2.1 Chosen-Level Central Characters and Hecke Projections](appendix-b-hecke-central-characters.md)
     - [I.2.2 Comparison-Family First Exit and Conditional Hybrid Hecke Bounds](appendix-b-hecke-hybrid-and-exit.md)
+    - [I.2.3 Cyclic Class Fields and the Finite-Order Hecke Zero Boundary](appendix-i-cyclic-hecke-cutouts.md)
   - [I.3 CM Prime Errors, Explicit Formulas, and Weil Positivity](appendix-b-cm-arithmetic-tests.md)
   - [I.4 CM Weil Localization and Short-Window Obstructions](appendix-b-cm-localization.md)
     - [I.4.1 Complete Mixed Lower Bounds for Five, Seven, and Nine Sectors](appendix-b-cm-five-sector.md)
