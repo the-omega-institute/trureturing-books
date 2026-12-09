@@ -600,6 +600,60 @@ Take $\rho$ on the line, put $t=s-\rho$, and model the local germs by $\mathcal 
 
 In this same on-line model, $\operatorname{ord}Z_3=1$, $m=3$, and $(\operatorname{ord}P,\operatorname{ord}Q,\operatorname{ord}T)=(0,1,0)$. Noncyclic subgroups do not exclude it either: nonnegativity of all subgroup linear-character induction rows reduces to $a,e,a+d,b+c,b+c+d,b+d+e,c+d+e\ge0$, whose seven entries here are $(1,0,0,2,1,0,0)$. The single-zeta detector therefore retains the on-line pole obstruction and does not imply zero simplicity.
 
+**From orders to Pick kernels: positivity need not survive a quotient.** The joint-order identity $b=h-v$ has an analytic model: logarithmic derivatives turn products into sums and quotients into differences. The following self-contained finite rational model (`MODEL / ARGUED`, manual derivation) shows that positive semidefinite kernels in every induced channel can coexist with an indefinite Artin quotient kernel.
+
+Take distinct real $\gamma_\ell$ and nonzero integers $n_\ell$, and set
+
+$$
+\begin{aligned}
+F(z)&=\prod_{\ell=1}^N(z-\gamma_\ell)^{n_\ell},&
+f(z)&=-F'(z)/F(z)=\sum_{\ell=1}^N\frac{n_\ell}{\gamma_\ell-z},\\
+P_f(z,w)&=\frac{f(z)-\overline{f(w)}}{z-\overline w}
+=\sum_{\ell=1}^N\frac{n_\ell}{(\gamma_\ell-z)(\gamma_\ell-\overline w)}.
+\end{aligned}
+$$
+
+Here $\operatorname{Im}z,\operatorname{Im}w>0$; the last identity follows by subtracting each reciprocal. On any finite sample list the Pick matrix is $B\operatorname{diag}(n_\ell)B^*$, where $B_{i\ell}=1/(\gamma_\ell-z_i)$. Nonnegative weights therefore give a positive semidefinite kernel. With $N$ distinct samples, $B$ is invertible: $Bc=0$ makes the numerator of $\sum c_\ell/(\gamma_\ell-z)$, of degree at most $N-1$, vanish at $N$ distinct points. It vanishes identically, and the coefficient at each pole gives $c=0$. Invariance of Hermitian inertia under congruence makes the negative index exactly the number of negative weights. Thus all-order Pick positivity is equivalent to pole-freeness in this finite model; negative directions count distinct pole locations, not pole depths.
+
+Apply the preceding seven subgroup reports to these five even real rational functions modeling the Artin factors:
+
+$$
+\begin{aligned}
+\widetilde A_1&=\widetilde A_5=1,&
+\widetilde A_3&=\frac{(z^2-9)^6}{z^2-1},&
+\widetilde A_3'&=\widetilde A_4=z^2-1,\\
+\widetilde H&=(z^2-1)(z^2-9)^6,&
+\widetilde U&=(z^2-9)^6,&
+\widetilde V&=(z^2-1)^2,\\
+\widetilde T&=1,&\widetilde A_3&=\widetilde H/\widetilde V.
+\end{aligned}
+$$
+
+At $\gamma=\pm1$, their orders are $(0,-1,1,1,0)$, with seven reports $(0,0,1,0,1,0,2)$; at $\gamma=\pm3$, the orders are $(0,6,0,0,0)$, with reports $(0,0,0,6,6,6,0)$. There are no other zeros or poles. Every subgroup-linear induced product is consequently a polynomial with only real zeros, allowing constants, and its Pick kernel is positive semidefinite on every finite sample list. But $f_{\widetilde A_3}=f_{\widetilde H}-f_{\widetilde V}$ has weights $-1$ at $\pm1$ and $6$ at $\pm3$: subtracting a positive kernel need not preserve positivity.
+
+Even every scalar test above a fixed height can pass. For $z=x+iy$ with $y\ge1$,
+
+$$
+P_{f_{\widetilde A_3}}(z,z)
+=\sum_{\varepsilon=\pm1}
+\left(\frac6{(x-3\varepsilon)^2+y^2}
+-\frac1{(x-\varepsilon)^2+y^2}\right)>0.
+$$
+
+Putting each bracket over its positive common denominator gives numerator $5(x-3\varepsilon/5)^2+5y^2-24/5\ge1/5$, proving the claim on this unbounded region. Yet $z_1=i,z_2=1+i$, at the same height, already give
+
+$$
+P=\begin{pmatrix}
+1/5&(212+189i)/425\\
+(212-189i)/425&6/17
+\end{pmatrix},\qquad
+\det P=-47/125.
+$$
+
+Both diagonal readings are positive, but the joint matrix is indefinite. Scaling all supports and samples by any $Y>0$ changes the scalar-positive region to $\operatorname{Im}z\ge Y$ and the displayed determinant to $-47/(125Y^4)$. In the rotated coordinate $s=1/2+iz$, only $0<\operatorname{Im}z<1/2$ lies in the left half of the critical strip; $Y=1/4$, for example, puts both samples there. The model is nonzero at the origin and imposes no odd central order. Raising all five factors to the same positive integer power $p$ preserves every induced kernel's positivity and keeps the quotient kernel's maximum negative index equal to two, while its total pole depth becomes $2p$.
+
+These rational functions supply no arithmetic Euler product or number-field realization and are not counterexamples to Artin's conjecture. They expose the missing comparison between induced channels. A global Pick criterion for an actual Artin function additionally needs its canonical product, real normalization, convergence and treatment of gamma factors. Pole-freeness alone is insufficient: $F(z)=e^{z^2}$ has no zeros or poles, but $-F'/F=-2z$ has constant kernel $-2$. Frozen Dirichlet GRH supplies none of these additional interfaces and leaves general Hecke, Dedekind and Artin GRH and zero simplicity open.
+
 ## Formalization boundary
 
 This section is a manual class-field, character, and analytic-continuation argument. Mathlib’s totalized `NumberField.dedekindZeta` ideal `LSeries`, and the imported Hecke theory’s real continuation near $s=1$, do not by themselves provide the complex critical-strip continuation used here. The Artin argument additionally needs full local induction and nonzero meromorphic-germ orders linked to the actual arithmetic functions. Consequently this bridge adds no frozen GID or `LEAN ✓` badge. A future formalization must supply these analytic and arithmetic interfaces; merely assuming them would not prove general GRH.
