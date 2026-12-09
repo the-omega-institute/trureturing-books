@@ -115,9 +115,25 @@ $$
 
 The first factor is at least $L/y^3$, and $y^{-3}\ge1+3(1-y)$. The extra term in parentheses is at least $3x/4$ because $ty\le1$ and $y-x\le1$. Together these bounds give $C_t-L\ge L[3(1-y)+3x/4]$, so both coordinates are controlled by the cost excess. The displayed formula extends continuously to $(0,1)$ even at $t=1$. For instance, $y_n=1$ and $x_n=1/[2(n+1)]$ give legal pairs that approach the infimum. The scale stays fixed throughout the sequence. At zero outer tolerance all three tolerances vanish and the cost is zero for every legal design.
 
+### Positive anchor tolerance approaching zero
+
+As the anchor tolerance decreases, the optimal design approaches the boundary identified in [@thm-app-m-nyman-weighted-outer-only-infimum]. The inner ratio shrinks on the scale of the cube root of the tolerance ratio.
+
+::: {.theorem #thm-app-m-nyman-vanishing-anchor title="Uniform estimates as anchor tolerance vanishes" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedVanishingAnchor.weighted_vanishing_anchor_estimates"}
+Fix outer tolerance $\gamma>0$ and take $\alpha=\gamma\eta^3$, $\beta=0$, and $0<\eta\le1/168$. At any scale $0<t\le1$ let $(x,y)$ be an optimal design and $m$ its cost. Set $L=4(1+\sqrt{1-t})$, $B=L(1-t/4)$, and $r=(4/(1+\sqrt{1-t}))^{1/3}$. Then $y=1$ and
+
+$$
+(x/\eta-r)^2\le31000\eta,\qquad
+\left|\frac{m/\gamma-L}{\eta}-\frac32Br\right|\le3280\eta.
+$$
+
+:::
+
+The estimates give the leading inner-ratio and cost laws uniformly over the full scale interval. The cost on $y=1$ has competing terms of order $x$ and $\eta^3/x^2$ near $x=0$. With $u=x/\eta$, the leading normalized excess is $(8-2t)/u^2+Bu$. The exact scalar identity bounds the rescaled minimizing ratio inside a fixed positive interval, and the excess of the leading profile controls $(u-r)^2$ there.
+
 ## The moving cap along the threshold tangent
 
-When $r$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
+When the cap root $r=\sqrt{1-t}$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
 
 ::: {.theorem #thm-nyman-weighted-outer-root-second-order title="Positive second-order displacement of the scale-one outer root" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootSecondOrder.weighted_outer_root_second_order"}
 Fix positive tolerances $\alpha,\beta$. For each $\delta\in[0,\alpha]$, let $(x_\delta,v_\delta)$ be the optimal design for the original weighted inverse problem at scale $1$, with outer-reading tolerance $\gamma=\alpha-\delta$ and domain $0<x<v\le1$. Use the same $x_0,s,D,C$ and write $q(\delta)=\sqrt{1-v_\delta}$. As $\delta\downarrow0$,

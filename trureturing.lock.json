@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "58a7718e8911e556c416d9dd62b3e3ad0050d880",
-  "pinned_at": "2026-12-09T19:24:20Z",
+  "pinned_at": "2026-12-09T19:39:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2270,6 +2270,19 @@
       "statement_id": "sha256:826a0cac699d461661ae7f409cc99e8fa47b1d4d57f9541ae2a9bbdfd7927089",
       "line": 295,
       "signature": "theorem weighted_outer_quadratic_gap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x₀",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedVanishingAnchor.weighted_vanishing_anchor_estimates": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedVanishingAnchor",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedVanishingAnchor.weighted_vanishing_anchor_estimates",
+      "kind": "theorem",
+      "statement_id": "sha256:883f9107ec715c3c65b939e5ecba34184b09a9e7f7d6afde3a4a47a123ef6160",
+      "line": 343,
+      "signature": "theorem weighted_vanishing_anchor_estimates {γ η t : ℝ} (hγ : 0 < γ) (hη : 0 < η) (hη' : η ≤ 1 / 168) (ht : t ∈ Ioc (0 : ℝ) 1) : let r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
