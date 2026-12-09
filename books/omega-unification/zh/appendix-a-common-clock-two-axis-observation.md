@@ -654,3 +654,38 @@ $$
 记 $F(s)=\sum_j\sigma_j(s)\log p_j/\sqrt{p_j}$。以 RH 为输入的保留零点展开给出区块 $s$ 上的制备密度 $64P_T(s)=1-(2a_T/\pi)F(s)+O(e_T)$。若可积评分 $h$ 的区块均值为 $h_s$，其制备期望与球面均值之差为 $-(2a_T/(64\pi))\sum_s F(s)h_s+O(e_T\|h\|_1)$。对跖偶评分的首项消失。奇评分的球面均值为零，与反射制备律作差时，其期望恰好加倍。制备律下的配对 $L^p$ 差分界，乘以 $(1-(2a_T/\pi)\|F\|_\infty-Ce_T)^{-1/p}$ 即给出球面面积律下的界。偶的幂次评分可将因子改进到 $(1-Ce_T)^{-1/p}$。用距各自子区不超过弦距离 $h$ 的有限代表点时，配对 $L^p$ 差分至多增加 $2Lh$。
 
 在独立制备方向上取得精确配对读数时，区分“两条 $L^p$ 差分均至多 $\varepsilon$”与“至少一条达到 $2\varepsilon$”，在错误概率 $\delta<1/4$ 下恰需 $\Theta_p((L/\varepsilon)^{2p/(p+2)}\log(1/\delta))$ 个方向，对充分大的 $T$ 一致。上界将绝对差分截到 $M=C L^{2/(p+2)}\varepsilon^{p/(p+2)}$。差分的 $2L$-Lipschitz 性使超过 $M$ 的值在弦半径 $M/(4L)$ 的球冠内仍至少为 $M/2$。固定的大 $C$ 保证此时截断后的幂次均值仍至少为 $(2\varepsilon)^p$。没有截断时均值保持原值。以 $M^p$ 归一化再用有界变量 Chernoff 界，即得所需样本数。下界比较零函数与一个避开固定轴、半径正比于 $(\varepsilon/L)^{p/(p+2)}$ 的 Lipschitz 球冠函数。后者满足大差分条件。若所有制备方向都避开该球冠及其两个旋转逆像，则两种读数记录完全相同。该并集质量至多为半径平方阶，由此得到匹配的样本下界和对数置信因子。
+
+### 固定法向投影的尖锐误差与单元格三阶障碍 {#ou-native-tangent-cubic}
+
+固定单位法向 $n$。设 $x(0)=n$、$x'=\omega e\times x$，其中 $e$ 是垂直于 $n$ 的可测单位水平轴，$\omega$ 可积。令 $P=I-nn^{\mathsf T}$、$y=\int\omega e\times n$。若累计绝对物理 $SO(3)$ 角 $T=\int|\omega|\le\pi$，则
+$$
+\|Px(T)-y(T)\|\le T-\sin T\le T^3/6.
+$$
+此处以累计绝对角 $T$ 表示终点。对每个 $T$，第一个界都可达到。对 $N$ 步绝对物理角均为 $\theta$ 的路径，$N\theta\to0$ 时的尖锐上界首项为 $N^3\theta^3/6$。
+
+旋转保持 $x$ 的模长。以绝对弧角 $s$ 为参数，记 $z=x\cdot n$，令 $w$ 是 $\omega e\times n$ 的单位水平方向。则 $(Px)'=zw$、$y'=w$。由自 $n$ 走过的球面距离至多为 $s$，有 $z\ge\cos s$。积分 $y'-(Px)'$ 即得上界。当 $w=a$ 恒定时，精确路径为 $x(s)=\cos s\,n+\sin s\,a$，达到等号。对应的带符号单位四元数提升逐步保持平方模，固定法向的加法向量 $n+y$ 的平方模则为 $1+\|y\|^2$。
+
+等号条件可定量化。对 $0<T\le\pi$，令 $\epsilon=T-\sin T-\|y(T)-Px(T)\|$。当 $y(T)-Px(T)$ 非零时取其单位方向 $a$，否则任取单位水平方向 $a$。有
+$$
+\begin{aligned}
+\epsilon&=\int_0^T(z-\cos s)\,ds+\int_0^T(1-z)(1-a\cdot w)\,ds,\\
+\int_0^T(1-\cos s)\|w-a\|^2\,ds&\le4\epsilon.
+\end{aligned}
+$$
+首式的两项均非负。由 $1-\cos s=(1-z)+(z-\cos s)$ 和 $0\le1-a\cdot w\le2$ 得第二式。故达到等号时 $w$ 几乎处处等于 $a$。当 $\epsilon>0$，在 $s_0=\epsilon^{1/3}\le T$ 处分段，用 $1-\cos s\ge2s^2/\pi^2$ 在后段施加 Cauchy–Schwarz，得到
+$$
+\int_0^T\|w-a\|\,ds\le (2+\sqrt2\pi)\epsilon^{1/3}.
+$$
+同一界控制 $x(s)$ 到 $\cos s\,n+\sin s\,a$ 的最大弦距。由 $x'=(n\times w)\times x$，对两个旋转方程之差用常数变易公式，弦距由两轴之差的积分控制。
+
+在 $n=(0,0,1)$ 取相同物理角的两旋转 $A=R_y(\theta)$、$B=R_x(\theta)$，则
+$$
+\|ABn-BAn\|=\sqrt2\sin\theta(1-\cos\theta).
+$$
+对满足 $\|F(u)-F(v)\|\ge m\|u-v\|$ 的坐标图 $F$ 与固定平移向量 $a_0,b_0$，记 $d_A(x)=F(Ax)-F(x)-a_0$ 和 $d_B(x)=F(Bx)-F(x)-b_0$。有四项恒等式
+$$
+F(ABx)-F(BAx)=d_A(Bx)+d_B(x)-d_B(Ax)-d_A(x).
+$$
+因此以 $n$ 为基点的单元格上，四个缺陷的最大值至少为 $m\sqrt2\sin\theta(1-\cos\theta)/4$。正交投影坐标达到三阶。在与 $n$ 的弦距至多 $2\theta$ 的输入上，减去平移 $(\sin\theta,0)$ 和 $(0,-\sin\theta)$。由 $1-z=\|x-n\|^2/2$ 和 $1-\cos\theta\le\theta^2/2$，各坐标缺陷绝对值至多为 $3\theta^3$。
+
+取 $0<\theta\le1/4$，记 $C$ 为弦半径 $\theta/16$ 的球冠，令 $U=C\cup A(C)\cup B(C)$。用整体归一化球面面积 $\mu$，限制在 $U$ 上的 $L^p(U,\mu)$ 缺陷在 $1\le p\le\infty$ 的尖锐阶为 $\theta^{3+2/p}$。由 $\|AB-BA\|\le2\theta^2$ 和 $\|(AB-BA)n\|\ge\theta^3/2$，在 $C$ 上的弦距差至少为 $\theta^3/4$。对四项恒等式取 $L^p$ 范数，再用面积不变性，得到最大缺陷的下界 $m\theta^3\mu(C)^{1/p}/16$，其中 $\mu(C)=\theta^2/1024$。由于 $\mu(U)\le3\mu(C)$，在 $U$ 用正交投影图即达到同阶。在角半径 $3\theta$ 的较大球冠上，由球面图像公式，正交投影的距离下界常数至少为 $\cos(3/4)>1/2$。若用 $U$ 上条件归一化的面积，则各 $p$ 对应的阶均为 $\theta^3$。
