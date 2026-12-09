@@ -480,6 +480,66 @@ The Riemann–von Mangoldt remainder $S(t)=O(\log t)$ also gives a fixed upper b
 
 For every continuous $\varphi$ on $I$, $\int\varphi(h)s\,d\nu_T=\sum_j\varphi(h_j)(h_{j+1}-h_j)$ tends to $\int_I\varphi(h)\,dh$. The maximum scaled gap, including the endpoint gaps, tends to zero by the same counting estimate. Uniform integrability passes the identity to every weak subsequential limit $\nu(dh,ds)=dh\,\mathcal G_h(ds)$. It follows that $\mathcal G_h$ has mean one almost everywhere, and its second moment is integrable over $I$. If the limit is homogeneous on $I$, its common gap law $\mathcal G$ therefore has mean one and a bounded second moment. The global Wasserstein stability bound applies to two such homogeneous laws with any common second-moment bound.
 
+## Recovering the joint height and gap law from a fixed starting point {#ou-zeta-prefix-gap-law}
+
+Fix $0<a<b$ with $[\sqrt a,\sqrt b]$ in the interior of the scaled ordinate interval. For a measurable family of gap laws $\mathcal G_h$, let $\mu$ be the law of $(h,s)$ obtained by drawing $x=h^2$ uniformly on $[a,b]$ and then $s$ from $\mathcal G_{\sqrt x}$. The cumulative contact data from the localized scale-window formula are
+$$
+ P(x,t)=(x-a)L_{a,x}(t)=\int_a^x\int\min(s,2t\sqrt y)\,d\mathcal G_{\sqrt y}(s)\,dy,
+ \qquad P(a,t)=0 .
+$$
+[Localized scale-window formula](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-gap-law-inversion)
+
+For two such laws assume $\int s^2\,d\mu_i\le M$. For $0<U\le\infty$, if $|P_1(x,t)-P_2(x,t)|\le\delta$ for $a\le x\le b$ and $0\le t\le U$, then
+$$
+ W_1(\mu_1,\mu_2)\le C_{a,b}\left((1+M)^{2/3}\delta^{1/3}+\frac{M}{U}\right)
+$$
+for the metric $|h-h'|+|s-s'|$. With readings for all $t\ge0$ the term $M/U$ is zero. The exponent $1/3$ is sharp even for conditional gap laws of mean one supported on $[0,2]$, with data on the whole positive axis. The upper bound applies to measurable height dependence. For a consecutive-zero subsequential limit $\nu(dh,ds)=dh\,\mathcal G_h(ds)$, the law $\mu$ is the restriction of $\nu$ to $[\sqrt a,\sqrt b]$ weighted by $2h/(b-a)$, so it has a finite second moment by the preceding estimate.
+
+Write $w(x)=2\sqrt x$ and $u=s/w(x)$. Let $\widetilde\mu_i$ be the law of $(x,u)$ and set $d\lambda=w(x)d(\widetilde\mu_1-\widetilde\mu_2)$. For finite $U>0$, replacing $u$ by $\min(u,U)$ preserves the data on $[0,U]$. The clipped data are constant for $t\ge U$, so the same data error holds on the whole axis for the clipped laws. Coupling each original gap with its clipped value costs at most $\int w(x)(u-U)_+\,d\widetilde\mu_i\le M/(2\sqrt a\,U)$ for each law, since $w(x)(u-U)_+\le s^2/(w(x)U)$. Clipping also decreases the second moment. It suffices to prove the estimate for data on the whole axis.
+
+The signed measure $\lambda$ has height marginal zero. Also $\int(1+u^2)\,d|\lambda|\le C_{a,b}(1+M)$. Let $\varphi(h,s)$ be a $1$-Lipschitz test and put
+$$
+ \Phi(x,u)=\frac{\varphi(\sqrt x,w(x)u_+)-\varphi(\sqrt x,0)}{w(x)},\qquad u_+=\max(u,0).
+$$
+Then $\int\varphi\,d(\mu_1-\mu_2)=\int\Phi\,d\lambda$. We have $|\Phi|\le u_+$, Lipschitz constant at most one in $u$, and Lipschitz constant at most $C_{a,b}(1+|u|)$ in $x$. The last bound follows by subtracting the two numerators and using the Lipschitz bounds of $w,1/w,\sqrt x$ on $[a,b]$.
+
+Choose a smooth even cutoff $\theta$ equal to one on $[-1,1]$, vanishing outside $[-2,2]$ and decreasing from one to zero on $[1,2]$. Set $R_j=2^j$, $\beta_0(u)=\theta(u)$ and $\beta_j(u)=\theta(u/R_j)-\theta(2u/R_j)$ for $j\ge1$. The sum of $\beta_j$ is one by telescoping. Let $\psi_j=\beta_j\Phi$. Each has Lipschitz constants $O(1)$ in $u$ and $O_{a,b}(R_j)$ in $x$. For $j\ge1$ its support in $u$ is contained in $[R_j/2,2R_j]$ because $\Phi$ vanishes for $u\le0$. The support for $j=0$ is contained in $[0,2]$.
+
+For $0<e\le1/8$, retain the indices with $R_j\le 1/(8e)$. Convolve each retained $\psi_j$ in $u$ with a smooth probability kernel of radius $r_j=eR_j^2$ obtained by dilating a single fixed kernel. Denote the result by $q_j$. On its enlarged support the approximation error is $O(r_j)$ and it vanishes outside that support. The enlarged supports for $j\ge1$ lie in $[3R_j/8,17R_j/8]$ and have bounded overlap. On each of them $R_j^2\le C(1+u^2)$, including the analogous bound for $j=0$. Every discarded term is supported at $u>1/(16e)$, and their sum has absolute value at most $u$ there by the nonnegative partition. Consequently
+$$
+ \left|\int\left(\Phi-\sum_j q_j\right)d\lambda\right|
+ \le C_{a,b}(1+M)e .
+$$
+
+For $u\ge0$, the compactly supported function $q_j(x,\cdot)$ satisfies
+$$
+ q_j(x,u)-q_j(x,0)=-\int_0^\infty\min(u,t)\,\partial_t^2q_j(x,t)\,dt .
+$$
+This identity follows by differentiating in $u$ and using the vanishing derivative at infinity. The height marginal cancels the term $q_j(x,0)$. For each $t$, the signed measure $\int\min(u,t)\,d\lambda(x,u)$ in $x$ has cumulative function $F(x,t)=(P_1(x,t)-P_2(x,t))/(b-a)$. Its integral against $\partial_t^2q_j$ is therefore a sum of the endpoint term at $b$ and an integral against $\partial_x\partial_t^2q_j$ by integration by parts. The term at $a$ vanishes since $F(a,t)=0$. The test is Lipschitz in $x$, and the cumulative function is absolutely continuous.
+
+The bounds on $\psi_j$ give $|\partial_t^2q_j|\le C/r_j$ by placing one derivative on $\psi_j$ and one on the kernel. Placing both derivatives on the kernel bounds the Lipschitz constant in $x$ of $\partial_t^2q_j$ by $C_{a,b}R_j/r_j^2$. Both functions vanish outside an interval in $t$ of length $O(R_j)$. Thus
+$$
+ \left|\int q_j\,d\lambda\right|
+ \le C_{a,b}\delta\left(\frac{R_j}{r_j}+\frac{R_j^2}{r_j^2}\right).
+$$
+Summing the geometric series gives a bound $C_{a,b}\delta e^{-2}$. Kantorovich–Rubinstein duality applies because the laws have finite first moments. Optimizing the sum $(1+M)e+\delta e^{-2}$ with $e=(\delta/(1+M))^{1/3}$ gives the result for $e\le1/8$. For larger $e$ the bound follows by coupling at the same height and using $\int s\,d\mu_i\le\sqrt M$. At $\delta=0$ let $e\downarrow0$.
+
+For sharpness, take the common baseline with each $s$ uniform on $[0,2]$. Its conditional density in $u$ is $\sqrt x\,\mathbf1_{[0,1/\sqrt x]}(u)$. Fix nonzero smooth functions $\zeta,\chi$ with compact supports in $(a,b)$ and $(0,1/\sqrt b)$ respectively. Write $v_n(u)=\chi(u)\cos(nu)$. Perturb the two conditional densities in $u$ by
+$$
+ \pm c n^{-2}\zeta(x)\sin(nx)\,v_n''(u)
+$$
+with a positive fixed $c$ sufficiently small. The perturbations are uniformly bounded in absolute value by $C c$, on a set where the baseline is at least $\sqrt a$. Integration by parts shows that their conditional masses and first moments vanish. The two gap laws thus have support in $[0,2]$ and mean one at each height.
+
+The clipped-mean difference in the $u$ coordinate is $-2c n^{-2}\zeta(x)\sin(nx)v_n(t)$, since $\int\min(u,t)v_n''(u)\,du=-v_n(t)$ for every $t\ge0$. One integration by parts bounds every prefix integral of $w(x)\zeta(x)\sin(nx)$ by $C/n$, giving a uniform cumulative data error $O(n^{-3})$. Because the height cutoff is supported away from $a$, division by $x-a$ gives the same order for the normalized contact curves. The test $n^{-1}\zeta(x)\sin(nx)v_n(u)$ has uniformly bounded Lipschitz constant in $(h,s)$ under $x=h^2$ and $u=s/(2h)$. On its gap support the derivative of $u$ with respect to $h$ is bounded, and the derivatives of the test vanish outside that support. Pairing it with the signed difference of the two laws gives, in absolute value,
+$$
+ \frac{2c}{(b-a)n^3}
+ \left(\int_a^b\zeta(x)^2\sin^2(nx)\,dx\right)
+ \left(\int_0^\infty |v_n'(u)|^2\,du\right).
+$$
+The first integral tends to $\frac12\int\zeta^2>0$ by integration by parts of the double-frequency term. The second divided by $n^2$ tends to $\frac12\int\chi^2>0$, by the same argument and the expansion $v_n'=\chi'\cos(nu)-n\chi\sin(nu)$. The Wasserstein distance is therefore at least a positive multiple of $n^{-1}$, which excludes every larger Hölder exponent.
+
+For finite $U$, the cutoff loss is also necessary. Fix $M>1$ and take $R=2\sqrt b\,U$ sufficiently large that $p=(M-1)/(10R^2)$ satisfies $3Rp\le1/2$ and $R\ge1$. Put $r=(1-3Rp)/(1-p)\in[0,1]$. At every height compare the gap laws $(1-p)\delta_r+p\delta_{3R}$ and $(1-p)\delta_r+\tfrac p2(\delta_{2R}+\delta_{4R})$, where $\delta_v$ denotes the point mass at $v$. Both have mean one and second moment at most $1+10R^2p=M$. The data agree for $t\le U$ since $2t\sqrt x\le R$ and both tails contribute the same clipped value. The $1$-Lipschitz test $|s-3R|$ gives a joint Wasserstein distance at least $pR=(M-1)/(20\sqrt b\,U)$.
+
 ## Estimating the reciprocal contact curve from qubit blocks {#ou-hopf-zeta-contact-qubit-estimation}
 
 Use a fixed band $J\subset(0,1)$ of positive length. At each of $N$ independent trials, draw $X$ uniformly from $[T^2,2T^2]$, record $X$, and receive $B$ pure qubits prepared with the actual band mean $m_\gamma(X)$, with $\gamma$ drawn using the normalized resolvent weights. The supplied reflected reference set at $X$ permits nearest-angle queries but need not reveal the actual label drawn for any block. The unobserved nearest angular distance, multiplied by $D_T$, is
