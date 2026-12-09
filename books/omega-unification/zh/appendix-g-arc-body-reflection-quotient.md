@@ -634,6 +634,41 @@ $$
 $$
 前 $n$ 项后的余项绝对值为 $2^{-n}f(t/2^{n/2})\le t\,2^{-3n/2}$。对 $\min(s,t)$ 的右差商使用有界收敛，得 $f'_+(t)=\mathcal G((t,\infty))$，从而恢复整个分布及其零点原子。
 
+**接触曲线误差与最优稳定性。** 对 $[0,\infty)$ 上的齐次概率律 $\mathcal G$，写 $f(t)=\int\min(s,t)\,d\mathcal G(s)$、$L(\eta)=\int_1^2 f(2\eta\sqrt x)\,dx$。任取两种这样的概率律及 $T_0>0$、$\delta\ge0$，有
+
+$$
+ \sup_{0\le\eta\le T_0/2}|L_1(\eta)-L_2(\eta)|\le\delta
+ \quad\Longrightarrow\quad
+ |f_1(t)-f_2(t)|\le C\sqrt{\delta t}\quad(0\le t\le T_0)
+$$
+
+其中 $C$ 为绝对常数。即使把概率律限制为均值一，在任意固定区间 $[0,T_0]$ 上，指数 $1/2$ 也是最优的。该估计控制截断均值函数，其右导数给出间距尾部概率。在原子处，接触数据的任意小误差仍允许尾部概率的点值有固定大小的误差。
+
+令 $g=f_1-f_2$、$D(t)=L_1(t/2)-L_2(t/2)$、$H(t)=t^2D(t)/2$。当 $t>0$，
+
+$$
+ H(t)=\int_t^{\sqrt2 t}v g(v)\,dv,\qquad
+ H'(t)=t\bigl[2g(\sqrt2t)-g(t)\bigr].
+$$
+
+对 $0\le x\le y$，两个增量 $f_i(y)-f_i(x)$ 都在 $[0,y-x]$ 中，故 $g$ 的 Lipschitz 常数至多为一，且 $|g(t)|\le t$。写 $A(t)=H'(t)/t$。$\operatorname{Lip}(A)$ 与 $|A(t)|/t$ 均不超过 $2\sqrt2+1$。当 $0<h\le t/4$、$0\le z\le h$ 时，将 $(t+z)A(t+z)-tA(t)$ 分成 $t[A(t+z)-A(t)]+zA(t+z)$，得到 $|H'(t+z)-H'(t)|\le C_1 t z$。若 $t\le T_0/\sqrt2$，则 $t+h<T_0$。因此
+
+$$
+ |A(t)|\le
+ \frac{|H(t+h)-H(t)|}{th}+C_2 h
+ \le C_3\bigl(\delta t/h+h\bigr).
+$$
+
+当 $t\ge16\delta>0$ 时取 $h=\sqrt{\delta t}$。当 $t<16\delta$ 时用 $|A(t)|\le(2\sqrt2+1)t$。当 $\delta=0$ 时，$H$ 与其导数在 $(0,T_0)$ 上为零。各情形均得 $|A(t)|\le C_4\sqrt{\delta t}$，其中 $0<t\le T_0/\sqrt2$。改写 $2g(t)=A(t/\sqrt2)+g(t/\sqrt2)$ 并迭代，得
+
+$$
+ g(t)=\sum_{j\ge1}2^{-j}A(t/2^{j/2}) \qquad(0<t\le T_0).
+$$
+
+保留前 $n$ 项的余项绝对值不超过 $t2^{-3n/2}$。对几何界求和即得所述估计，且 $g(0)=0$。
+
+为证最优性，固定 $x\in(0,\min\{T_0,1\})$，选 $0<\epsilon<x/2$ 且 $x+\epsilon<T_0$。取 $\mathcal G_1=\frac12\delta_x+\frac12\delta_{2-x}$、$\mathcal G_2=\frac14\delta_{x-\epsilon}+\frac14\delta_{x+\epsilon}+\frac12\delta_{2-x}$，两者均值都为一。两截断均值之差为支撑在 $[x-\epsilon,x+\epsilon]$ 上的非负三角形，峰值为 $\epsilon/4$。若积分区间 $[t,\sqrt2t]$ 与支撑相交，则 $t\ge(x-\epsilon)/\sqrt2$。由三角形的面积知 $\int_{t}^{\sqrt2t}v g(v)\,dv\le (x+\epsilon)\epsilon^2/4$。所以 $\|D\|_\infty\le C_5\epsilon^2/x$，而 $g(x)=\epsilon/4$ 排除了高于 $1/2$ 的 Hölder 指数。对于尾部概率的点值，改用 $(\delta_{x+\epsilon}+\delta_{2-x-\epsilon})/2$ 与 $(\delta_{x-\epsilon}+\delta_{2-x+\epsilon})/2$，并令 $x+\epsilon<1$。它们的均值仍都为一，在 $x$ 处的尾部概率相差 $1/2$，但它们的截断均值及接触数据的一致误差都是 $O(\epsilon)$。
+
 **局部尺度窗。** 将 $X$ 的平均范围改为 $[aY,bY]$，其中 $0<a<b$，且 $[\sqrt a,\sqrt b]$ 在 $I$ 内部。仍使用密度尺度 $D_T$ 和容差 $\eta/D_T$。当 $J_\epsilon=[\epsilon,2\epsilon]$ 足够窄时，其带的范围均包含于 $I$。此前间距证明同样适用，只需用 $a<gh<b$ 代替 $1<gh<2$，并乘以归一化因子 $1/(b-a)$。
 
 将间距极限写成条件测度 $\nu(dh,ds)=dh\,\mathcal G_h(ds)$，令 $f_h(t)=\mathbb E_{s\sim\mathcal G_h}\min(s,t)$。在间距公式中固定 $h$ 并换元 $g=u^2h$，得到接近概率
