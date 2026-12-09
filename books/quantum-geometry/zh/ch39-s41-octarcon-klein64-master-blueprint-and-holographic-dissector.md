@@ -477,7 +477,7 @@ $$
 :::
 
 ::: {.proof #pf-klein64-cone-address-extension}
-一个 $3\pi$ 锥角使展开标架绕顶点轴转半圈，交换八个地址中的四对。该置换有两个四维特征空间，故与它可交换的代数是 $M_4(\mathbb Q)\oplus M_4(\mathbb Q)$。填入四个顶点会在基本群中杀掉这些周线的正规闭包。半转在四面体上诱导双换位，在展开群中其共轭元生成四元群 $N=V_4$。平坦子局部系统能通过填点延拓，当且仅当这些周线逐点固定其纤维。于是所求最大纤维就是与 $N$ 可交换的全体算子。 [三种交换代数的 Lean 坐标](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#thm-klein64-commutant-coordinates)
+一个 $3\pi$ 锥角使展开标架绕顶点轴转半圈，交换八个地址中的四对。该置换有两个四维特征空间，故与它可交换的代数是 $M_4(\mathbb Q)\oplus M_4(\mathbb Q)$。填入四个顶点会在基本群中杀掉这些周线的正规闭包。半转在四面体上诱导双换位，在展开群中其共轭元生成四元群 $N=V_4$。平坦子局部系统能通过填点延拓，当且仅当这些周线逐点固定其纤维。于是所求最大纤维就是与 $N$ 可交换的全体算子。 [三种交换代数的 Lean 坐标](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#thm-klein64-commutant-coordinates) · [原始边界环路的 Lean 证明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OperatorExtension.original_meridians_commutant)
 
 将互为对跖的两个四面体按顶点配对。$N$ 在二者上同时作正则置换，每个有理符号特征出现两次。四个二维重数空间给出 $M_2(\mathbb Q)^4$。剩余的 $S_4/N=S_3$ 固定平凡特征，置换另三个特征。坐标置换固定两个互为对跖的基准顶点，因而在配对的两份重数坐标上无需额外换基。全局平行截面恰在后三块取同一个矩阵，给出 $M_2(\mathbb Q)^2$。十二副本的 Gram 矩阵在平凡特征与每个非平凡特征上的限制分别正比于
 $$
@@ -486,7 +486,7 @@ H_1=\begin{pmatrix}728&-64\\-64&728\end{pmatrix}.
 $$
 事实上，同一四面体内不同顶点的内积为 $1/729$，两四面体间的非对跖内积为 $64/729$。对四个地址取常数向量或符号和即得两式。每块的物理伴随为 $X\mapsto H_i^{-1}X^TH_i$。
 
-取去点 Klein 瓶的表示 $a^2 b^2\mu_1\mu_2\mu_3\mu_4=1$。将四个周线 $\mu_i$ 都送到 $\mathbb Z/2$ 的非零元，$a,b$ 的像可任取。得到四个连通二重覆盖，补点后每个周线映到 $\mu_i^2$，在纤维上作用为恒等。一次覆盖已因一个锥顶的非平凡半转而失败。这四个覆盖子群在 $S_4$ 中的像都是全群，否则指数二迫使其像为 $A_4$，而覆盖特征与符号特征在周线上取值不同。覆盖也不可定向，因为定向二重覆盖的特征在周线上取零。补点曲面的 Euler 示性数为 $2\chi(K)-4=-4$，故不可定向亏格为六。四个新锥角各为 $6\pi$，面内积分曲率 $8\pi$ 与顶点亏量 $-16\pi$ 合为 $2\pi\chi=-8\pi$。[平坦延拓与最小分支覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429766986)
+取去点 Klein 瓶的表示 $a^2 b^2\mu_1\mu_2\mu_3\mu_4=1$。将四个周线 $\mu_i$ 都送到 $\mathbb Z/2$ 的非零元，$a,b$ 的像可任取。得到四个连通二重覆盖，补点后每个周线映到 $\mu_i^2$，在纤维上作用为恒等。一次覆盖已因一个锥顶的非平凡半转而失败。这四个覆盖子群在 $S_4$ 中的像都是全群，否则指数二迫使其像为 $A_4$，而覆盖特征与符号特征在周线上取值不同。覆盖也不可定向，因为定向二重覆盖的特征在周线上取零。补点曲面的 Euler 示性数为 $2\chi(K)-4=-4$，故不可定向亏格为六。四个新锥角各为 $6\pi$，面内积分曲率 $8\pi$ 与顶点亏量 $-16\pi$ 合为 $2\pi\chi=-8\pi$。[平坦延拓与最小分支覆盖](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429766986) [最小覆盖次数的 Lean 证明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDegree.minimum_cover_degree) · [双覆盖保持完整和乐群的 Lean 证明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport.branched_cover_full_holonomy)
 :::
 
 输运会置换同一四面体内的四个顶点。若发送者和接收者只共享这两个四面体的区分，输入所属的四面体仍是一个可测的比特。读出这个比特，要先约定仪器能否回答“无法判定”。 若收发双方的相对朝向未知，[附录 J.8](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-quantum-reference) 给出了读取同一符号所需的参考比特数。同一附录还给出[八类地址读出](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-eight-orbit-readout)与[副本转换的成功率](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-heralded-copy-frontier)。 [同一参考态与读出器的联合设计](appendix-j-s08-heralded-cube-conversions.md#thm-klein64-gram-detector)把逐顶点正确率固定为 $1/40$，平均误报率低于 $0.002291$。若两端各发七份顶点态，要求每个有序胞都有正概率被无误读出，14、15、16 个参考量子位分别需要至少 36、8、1 种制备标签。[全部 64 胞的读出阈值](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)

@@ -473,7 +473,7 @@ $$
 
 **从一个 64 门帧跳到下一帧，需要几次才能精确抽到一枚有理旋子？** 设每次遇到喉道，都重新独立、均匀地抽取六十四个地址中的一个。解码器只能用已读地址决定输出还是再读一帧。这给出了检验重启代价的一种概率模型。沿同一空间方向连续细分时，帧间地址的相关性需要另行测量。[Octarcon 的跨帧读数](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7435451411)
 
-::: {.proposition #prop-ou-variable-depth-phase-sampling title="用独立均匀地址抽取有理相位的最少平均帧数" status="written-proof" proof="pf-ou-variable-depth-phase-sampling" source="Issue #6142, comment 7435451411" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1591"}
+::: {.proposition #prop-ou-variable-depth-phase-sampling title="用独立均匀地址抽取有理相位的最少平均帧数" lean="D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/UniformFrameSampling/BoundedObstruction.no_bounded_rational_phase_decoder D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/UniformFrameSampling/OptimalDecoder.optimal_exact_sampler D5/S3/Arith/Congruence/RationalTangentFourMoments/Attainment.four_harmonics_attained"}
 用独立均匀的六十四元地址作唯一随机源，任何有固定最大帧数的确定性解码器都无法输出第四复矩为零的有理平面单位旋子分布。考虑概率为 $n_i/2304$ 的指定十相位制备，其中重数依次为
 
 $$

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0baa2b6e7e12c650483481d129b8591e4a78d5a0",
-  "pinned_at": "2026-12-09T13:49:00Z",
+  "commit": "1a994151cded1df3887da5236eb62d3dd2b3f04f",
+  "pinned_at": "2026-12-09T14:49:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17988,6 +17988,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport.branched_cover_full_holonomy": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.DevelopingTransport.branched_cover_full_holonomy",
+      "kind": "theorem",
+      "statement_id": "sha256:8d08157d65a6a426272cdb40f178b164d974d43dfa0f7a248f8080331fee8480",
+      "line": 257,
+      "signature": "theorem branched_cover_full_holonomy (x : Labels) (branch : SimplyBranched x) (σ : Equiv.Perm Vertex) : ∃ path : List Edge, ∀ v, follow x ⟨0,false,tetrahedron v⟩ path = some ⟨0,false,tetrahedron (σ v)⟩",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDegree.minimum_cover_degree": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDegree",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.MinimumDegree.minimum_cover_degree",
+      "kind": "theorem",
+      "statement_id": "sha256:9874cb9eefb21402536e838db1b7912c5ae4063e4d8938aa2a72f902436753b6",
+      "line": 71,
+      "signature": "theorem minimum_cover_degree : IsLeast {d : ℕ | 0 < d ∧ ExtendsAtDegree d} 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OperatorExtension.original_meridians_commutant": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OperatorExtension",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OperatorExtension.original_meridians_commutant",
+      "kind": "theorem",
+      "statement_id": "sha256:c2f6b4aac1cc6e65b6215bf1875bbdffa4ce85348f66c4b310cc86df853eb675",
+      "line": 98,
+      "signature": "theorem original_meridians_commutant : fixedAlgebra addressMeridian = fixedAlgebra normalMove",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.all_cones_iff": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.all_cones_iff",
@@ -19422,6 +19461,32 @@
       "statement_id": "sha256:59f07a3ebbe37479df25911a5db4445028e47ff3dfb5dfa59d6f5e35486158bf",
       "line": 161,
       "signature": "theorem attain (m : ℕ) (positive : 0 < m) : ∃ (z : Fin (2*m) → ℂ) (w : Fin (2*m) → ℚ), Function.Injective z ∧ (∀ i, rationalUnit (z i)) ∧ (∀ i, 0 < w i) ∧ moment z (fun i => (w i : ℝ)) 0 = 1 ∧ ∀ k, 0 < k → k ≤ m → moment z (fun i => (w i : ℝ)) k = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/UniformFrameSampling/BoundedObstruction.no_bounded_rational_phase_decoder": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/UniformFrameSampling/BoundedObstruction",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.UniformFrameSampling.no_bounded_rational_phase_decoder",
+      "kind": "theorem",
+      "statement_id": "sha256:40b3d13918b28601db5859e7733eb60fe37622f5b1d6ac436e3e52ed46e4975b",
+      "line": 84,
+      "signature": "theorem no_bounded_rational_phase_decoder (depth : ℕ) (x y : Fin (radix^depth) → ℚ) (unit : ∀ i, x i^2+y i^2=1) : (∑ i, (Complex.mk (x i : ℝ) (y i : ℝ))^4) ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/UniformFrameSampling/OptimalDecoder.optimal_exact_sampler": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/UniformFrameSampling/OptimalDecoder",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.UniformFrameSampling.optimal_exact_sampler",
+      "kind": "theorem",
+      "statement_id": "sha256:6ae441c8d68e5fe9352a4309af0d8da30409488d275717aaee044e9b77d426b8",
+      "line": 391,
+      "signature": "theorem optimal_exact_sampler : ∃ D : Decoder, IsExact D ∧ Tendsto (remainingMass D) atTop (𝓝 0) ∧ (∀ d, remainingMass D d = optimalTail d) ∧ expectedFrames D = ENNReal.ofReal (4351/4032) ∧ ∀ other : Decoder, IsExact other → (∀ d, remainingMass D d ≤ remainingMass other d) ∧ expectedFrames D ≤ expectedFrames other",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -31791,8 +31856,8 @@
       "module": "D5/S3/Quantum/Foundation/RealProductBlockPurity",
       "name": "D5.S3.Quantum.Foundation.RealProductBlockPurity.normalized_purity_bound_and_rank",
       "kind": "theorem",
-      "statement_id": "sha256:aed371ca4d79ea9a8ac4e1649c9d883a5339f4428f2884f2381f549ad48244c8",
-      "line": 281,
+      "statement_id": "sha256:33da8b0bd1e91fd71dca768517752f9983aa514faa6b744daf413503a1f70d0d",
+      "line": 282,
       "signature": "theorem normalized_purity_bound_and_rank {m n : Type*} [Fintype m] [Fintype n] [Nonempty m] [Nonempty n] (B : Matrix (m × n) (m × n) ℝ) (hB : B.PosSemidef) (hflat : ∀ (u : m → ℝ) (v : n → ℝ), let w",
       "axioms": [
         "Classical.choice",
@@ -31804,8 +31869,8 @@
       "module": "D5/S3/Quantum/Foundation/RealProductBlockPurity",
       "name": "D5.S3.Quantum.Foundation.RealProductBlockPurity.purity_cap_attained_iff_norm_composition",
       "kind": "theorem",
-      "statement_id": "sha256:aed371ca4d79ea9a8ac4e1649c9d883a5339f4428f2884f2381f549ad48244c8",
-      "line": 349,
+      "statement_id": "sha256:33da8b0bd1e91fd71dca768517752f9983aa514faa6b744daf413503a1f70d0d",
+      "line": 350,
       "signature": "theorem purity_cap_attained_iff_norm_composition {m n : Type*} [Fintype m] [Fintype n] [Nonempty m] [Nonempty n] : (∃ B : Matrix (m × n) (m × n) ℝ, B.PosSemidef ∧ (∀ (u : m → ℝ) (v : n → ℝ), let w",
       "axioms": [
         "Classical.choice",
