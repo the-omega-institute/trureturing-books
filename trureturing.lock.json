@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "837f9c718ae0607cf45876459311ba4677717d22",
-  "pinned_at": "2026-12-09T04:15:51Z",
+  "pinned_at": "2026-12-09T04:35:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17651,6 +17651,19 @@
       "statement_id": "sha256:503c8143f218c64d0ca35b167577a8623019e98ed896ccbd4c5636a81b1d6f02",
       "line": 444,
       "signature": "theorem universal_descent_iff {p : E} (hp : ‖p‖ = 1) {η : ℝ} (hη : 0 < η) : (∀ x : E, ‖x‖ = 1 → x ≠ p → x ≠ -p → ⟪p, step p η x⟫_ℝ < ⟪p, x⟫_ℝ) ↔ η ≤ 2 ∨ ¬ ∃ u : E, ‖u‖ = 1 ∧ ⟪p, u⟫_ℝ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word": {
+      "module": "D5/S3/Geometry/Rotations/AxisWordLatitude",
+      "name": "D5.S3.Geometry.Rotations.AxisWordLatitude.prescribed_axis_word",
+      "kind": "theorem",
+      "statement_id": "sha256:4c467f7b2bbfcb0407e13bfe7772b95c04d75ba32c582ef9fca1f76014597df7",
+      "line": 351,
+      "signature": "theorem prescribed_axis_word (axes : List Space) (x : Space) (hx : ‖x‖ = 1) (ha : ∀ a ∈ axes, ‖a‖ = 1) : latitudeBand (links x axes) = foldedBand (links x axes) ∧ (let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
