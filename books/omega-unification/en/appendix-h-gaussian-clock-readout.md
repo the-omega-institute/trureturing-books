@@ -274,6 +274,39 @@ $$
 $$
 The preceding upper rank estimate gives the same logarithmic order. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9362#issuecomment-7563195163)
 
+### The binary-entropy profile of the trace deficit {#sec-ou-gaussian-tail-trace-entropy}
+
+The coefficient of the logarithmic error depends on how many modes are kept. Write \(T=2\pi/A\) and \(H(t)=-t\log t-(1-t)\log(1-t)\), with \(H(0)=H(1)=0\). After the Gaussian cutoff limit at fixed \(A\), the complex probability-window operator satisfies
+$$
+\sup_{k\in\mathbb{Z}_{\ge 0}}\left|\frac{A\,d_k(A)}{\log A}
+-\frac{H(e^{-Tk})}{\pi}\right|\longrightarrow 0
+\qquad (A\to\infty).
+$$
+The error here is absolute and uniform in the integer rank. The fixed-index Airy expansion gives the finer scale \(d_k(A)\sim4k\log A/A^2\) for each fixed \(k>0\).
+
+To see where \(H\) appears, represent \(P_A/T\) as the spatial compression to \([-A,A]\) of the Fourier multiplier \(e^{-2\xi}\mathbf{1}_{\xi>0}\). At a threshold \(t\), the hinge \(f_t(s)=\max(s-t,0)\) counts only the portion of an eigenvalue above \(t\). The trace coefficient uses the chord joining \(f_t(0)\) and \(f_t(1)\).
+
+::: {.theorem #thm-ou-gaussian-tail-hinge-entropy title="The hinge chord integral is negative binary entropy" lean="D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy.hinge_chord_integral"}
+For every \(t\in[0,1]\), the function
+$$
+s\longmapsto\frac{\max(s-t,0)-s(1-t)}{s(1-s)}
+$$
+is Lebesgue integrable on \((0,1)\) and its integral equals \(-H(t)\).
+:::
+
+::: proof
+For \(0<t<1\), the quotient is \(-(1-t)/(1-s)\) on \(0<s<t\) and \(-t/s\) on \(t<s<1\). The denominators stay away from zero on their respective intervals. Integrating gives \((1-t)\log(1-t)+t\log t\). At \(t=0\) and \(t=1\) the numerator vanishes.
+:::
+
+The canonical Wiener–Hopf determinant gives the logarithmic trace coefficient for polynomials. The cross-window Schatten estimate allows the hinge to be smoothed uniformly in \(t\), including both endpoints. The bulk hinge objective after adding \(kt\) is \(T^{-1}(1-t+t\log t)+kt\). Its minimum is at \(t=e^{-Tk}\), and its curvature is at least \(1/T\) in the interior. The compressed hinge trace differs by \(O(\log A)\) uniformly in \(t\), so its minimizing threshold is within \(O(\sqrt{T\log A})\) of \(e^{-Tk}\), independently of \(k\). Comparing the two minima gives the stated profile. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9403#issuecomment-7566251490) · [Canonical determinant](https://arxiv.org/pdf/2611.24656v1#page=18)
+
+The largest deficit is asymptotic to \((\log 2/\pi)\log A/A\). A sequence of ranks comes within \(o(\log A/A)\) of it exactly when \(k/A\to \log 2/(2\pi)\), since \(H\) attains its unique maximum at \(1/2\). For each fixed \(0<\varepsilon<1\), the minimum rank retaining \(1-\varepsilon\) has the sharper expansion
+$$
+K_\varepsilon(A)=\frac{A}{2\pi}\log\frac1\varepsilon
++\frac{H(\varepsilon)}{2\pi^2\varepsilon}\log A+o_\varepsilon(\log A).
+$$
+In particular, retaining half the trace adds \((\log 2/\pi^2)\log A+o(\log A)\) modes to the leading rank \(A\log 2/(2\pi)\).
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel
