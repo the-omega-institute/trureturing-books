@@ -165,6 +165,16 @@ Each fixed coordinate direction gives orthonormal columns in the other factor. S
 
 For $d=n=3$, positivity bounds the squared Frobenius norm of each of the three skew blocks and gives the sharper purity bound $7/27$. The dot-and-cross-product construction attains it at rank four, with normalized nonzero spectrum $(1/3,2/9,2/9,2/9)$. The rational replay verifies the Gram construction directly. [Sharp three-level bound](lean:D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/QutritSharpPurity.sharp_flat_purity) · [Exact replay](https://github.com/the-omega-institute/trureturing-experiments/pull/2334)
 
+::: {.theorem #thm-ch39-five-by-five-eight-coordinate-compression title="Purity of the five-by-five compression of an eight-dimensional norm composition" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression.sharp_compression_purity"}
+Let a real bilinear map $F:\mathbb R^8\times\mathbb R^8\to\mathbb R^8$ satisfy $\|F(x,y)\|=\|x\|\,\|y\|$. Restrict both inputs to their first five coordinates. Write $G_5$ for the resulting coefficient matrix and $G_5^{\mathsf T}G_5/25$ for its normalized Gram state. Over all such $F$, the largest purity of the compressed state is $89/625$.
+:::
+
+::: proof
+Split each input into its five-dimensional subspace and three-dimensional orthogonal complement. The product norm identity writes the raw squared trace of the five-by-five compression as $68$ plus the raw squared trace of the three-by-three complement. The normalized three-by-three upper bound $7/27$ gives a raw bound of $21$. The corresponding coordinate compression of octonion multiplication attains equality. [Exact replay of the octonion compression](https://github.com/the-omega-institute/trureturing-experiments/pull/2354)
+:::
+
+For arbitrary rank, the flat Gram equivalence gives a norm composition whose output covariance carries the nonzero spectrum. The same research issue records the written sharp bound and formalization progress. [Unrestricted derivation](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552803848)
+
 Treating the spectator as a single real system of dimension $n$ gives a stronger test. Every real rank-one projection on that system must have the same product expectation as in the uniform state. Let $n\ge1$ and index the blocks by the two computational basis labels of the two-level factor. A real symmetric matrix $B$ is positive semidefinite with those product statistics exactly when there is a unique real skew matrix $K$ such that
 $$
 2nB=\begin{pmatrix} I_n&K\\K^{\mathsf T}&I_n\end{pmatrix},
