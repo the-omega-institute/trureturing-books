@@ -614,6 +614,11 @@ $$
 
    若等概率制备四种 Bell 态并按输入和输出标签的 XOR 评分，无噪声的两支共轭固定 $I,Z$，交换 $X,Y$。所得 XOR 律与局部律相同。将两侧分别在 $\{I,Z\}$ 上独立均匀的表与全均匀表按噪声权重混合，可以同时实现三组校准和零读数。 [两种操作校准的精确容差](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellCalibration.correlated_phase_bell_calibration) · [33 个噪声值的复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2214)
 
+   对所有固定的双量子比特完全正保迹信道，要求两个循环方向各自都有一张非负联合表，同时匹配两侧层析律、Bell 输入输出 XOR 律和该方向的三项有符号读数。这个要求成立当且仅当四种 Bell 输入等概率。表可以随信道和循环方向而变。逆向证明只需要四个输入权重为实数且总和为一。
+
+   若权重不均匀，取一个满足 $M=mu(I)+mu(t)
+e 1/2$ 的非单位轴 $t$。以等概率实施 $U_+otimes U_+$ 和 $U_-otimes U_-$ 的共轭，其中 $U_pm=(Ipm isigma_t)/sqrt{2}$。两侧层析律都在 ${I,t}$ 上等概率，Bell 零 XOR 质量为 $M$。每个循环中恰有一对轴都避开 $t$，它的有符号读数为零。任何具有上述两侧边际的非负表，在这对轴的系数都等于 $2m_0-1$，其中 $m_0$ 是表自己的零 XOR 质量。一旦再匹配 Bell 校准，该系数就是 $2M-1$，与零读数矛盾。同一信道使两个循环都不相容。 [均匀 Bell 抽样的充要条件](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellSampling.uniform_bell_sampling_cycle_iff) · [精确有理复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2228)
+
    偏置的 Bell 抽样还能使三组校准分布本身就排除同一张非负联合表。令 $\mu$ 为相对于单态标记的四个 Bell 输入标签的分布。若 $\mu$ 非均匀，至少有一个非单位泡利轴 $t$ 使 $\mu(I)+\mu(t)\ne 1/2$。记这对标签与其补对中较重一对的概率为 $M>1/2$。在两端都绕 $t$ 旋转，按哪一对较重选取同向或反向角度，再将同时反转两个角度所得的信道等权混合。这个混合使两端的局部泡利传输都对角化。令 $\lambda$ 为转角参数的平方正弦，两端局部校准律都是 $(1-\lambda)\delta_I+\lambda\delta_t$。Bell 抽样中，较重的一对以概率 $4\lambda(1-\lambda)$ 互换，其余一对保持原标签。因此同一信道测出的 XOR 质量为 $q(t)=4M\lambda(1-\lambda)$。
 
    若共同非负表有这么两条局部边缘，出现 XOR $t$ 至少要求一端出现 $t$，故 $q(t)\le 2\lambda$。在 $\lambda=(2M-1)/(4M)$，观测超过此上界的差额为 $(2M-1)^2/(4M)>0$。这是固定轴上、该混合旋转族内所有角度与两种方向选择可达到的最大差额。例如，输入始终取单态时，$M=1$，在 $\lambda=1/4$ 有 $q(t)=3/4$，而共同表的上界是 $1/2$。这个反例只用两组局部校准与一组 Bell 校准。 [偏置 Bell 抽样的校准差额](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell.biased_bell_calibration_obstruction) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2259)
