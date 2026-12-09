@@ -490,6 +490,66 @@ $$
 
 对 $I$ 上每个连续函数 $\varphi$，$\int\varphi(h)s\,d\nu_T=\sum_j\varphi(h_j)(h_{j+1}-h_j)$ 趋于 $\int_I\varphi(h)\,dh$。由同一计数估计，缩放纵坐标中的最大间距 $h_{j+1}-h_j$ 连同两端至最近纵坐标的距离都趋于零。一致可积性使该恒等式传到每个弱子序列极限 $\nu(dh,ds)=dh\,\mathcal G_h(ds)$。故对几乎每个 $h$，$\mathcal G_h$ 的均值为一，且它的二阶矩在 $I$ 上可积。若极限在 $I$ 上齐次，共同间距律 $\mathcal G$ 因而均值一且二阶矩有界。对任何两个这样的齐次律，取共同的二阶矩界就能应用全局 Wasserstein 稳定性结论。
 
+## 从固定起点恢复高度与间距的联合分布 {#ou-zeta-prefix-gap-law}
+
+取 $0<a<b$，使 $[\sqrt a,\sqrt b]$ 位于缩放纵坐标区间的内部。给定可测的间距律族 $\mathcal G_h$，先从 $[a,b]$ 均匀抽取 $x=h^2$，再从 $\mathcal G_{\sqrt x}$ 抽取 $s$，所得 $(h,s)$ 的联合律记为 $\mu$。局域尺度窗公式给出的累计接触数据为
+$$
+ P(x,t)=(x-a)L_{a,x}(t)=\int_a^x\int\min(s,2t\sqrt y)\,d\mathcal G_{\sqrt y}(s)\,dy,
+ \qquad P(a,t)=0 .
+$
+[局域尺度窗公式](appendix-g-arc-body-reflection-quotient.md#ou-hopf-zeta-gap-law-inversion)
+
+对两个这样的联合律，设 $\int s^2\,d\mu_i\le M$。取 $0<U\le\infty$。若对 $a\le x\le b$、$0\le t\le U$ 有 $|P_1(x,t)-P_2(x,t)|\le\delta$，则
+$$
+ W_1(\mu_1,\mu_2)\le C_{a,b}\left((1+M)^{2/3}\delta^{1/3}+\frac{M}{U}\right),
+$$
+其中距离取 $|h-h'|+|s-s'|$。若可读取所有 $t\ge0$，则 $M/U$ 项为零。即使每个条件间距律都支撑在 $[0,2]$ 上、均值为一，且数据覆盖整个正半轴，指数 $1/3$ 仍然最优。上界适用于对高度仅可测的条件律。给定相邻零点间距的子序列极限 $\nu(dh,ds)=dh\,\mathcal G_h(ds)$，在 $[\sqrt a,\sqrt b]$ 上限制 $\nu$，再乘上权 $2h/(b-a)$ 即得 $\mu$。由上文的估计，此联合律具有有限二阶矩。
+
+记 $w(x)=2\sqrt x$，$u=s/w(x)$，令 $\widetilde\mu_i$ 为 $(x,u)$ 的联合律，并设 $d\lambda=w(x)d(\widetilde\mu_1-\widetilde\mu_2)$。当 $0<U<\infty$ 时，以 $\min(u,U)$ 替代 $u$ 保持 $[0,U]$ 上的数据。截断后的数据在 $t\ge U$ 恒定，故数据误差界对整个正半轴成立。将原间距和它的截断值耦合，每个律的代价至多为 $\int w(x)(u-U)_+\,d\widetilde\mu_i\le M/(2\sqrt a\,U)$，因为 $w(x)(u-U)_+\le s^2/(w(x)U)$。截断也使二阶矩下降。因此只需证明全轴数据的估计。
+
+有符号测度 $\lambda$ 的高度边缘为零，且 $\int(1+u^2)\,d|\lambda|\le C_{a,b}(1+M)$。取任意 $1$-Lipschitz 测试函数 $\varphi(h,s)$，令
+$$
+ \Phi(x,u)=\frac{\varphi(\sqrt x,w(x)u_+)-\varphi(\sqrt x,0)}{w(x)},\qquad u_+=\max(u,0).
+$$
+于是 $\int\varphi\,d(\mu_1-\mu_2)=\int\Phi\,d\lambda$。有 $|\Phi|\le u_+$。它对 $u$ 的 Lipschitz 常数至多为一，对 $x$ 的 Lipschitz 常数至多为 $C_{a,b}(1+|u|)$。后一个估计直接来自两个分子的差，以及 $w,1/w,\sqrt x$ 在 $[a,b]$ 上的 Lipschitz 界。
+
+取光滑偶截断函数 $\theta$，在 $[-1,1]$ 上等于一，在 $[-2,2]$ 外为零，并在 $[1,2]$ 上从一单调降至零。令 $R_j=2^j$，$\beta_0(u)=\theta(u)$，当 $j\ge1$ 时令 $\beta_j(u)=\theta(u/R_j)-\theta(2u/R_j)$。望远镜求和给出 $\sum_j\beta_j=1$。置 $\psi_j=\beta_j\Phi$。各项对 $u$ 的 Lipschitz 常数为 $O(1)$，对 $x$ 的 Lipschitz 常数为 $O_{a,b}(R_j)$。因 $\Phi$ 在 $u\le0$ 时为零，当 $j\ge1$ 时 $\psi_j$ 在 $u$ 方向的支撑包含于 $[R_j/2,2R_j]$。第零项的支撑包含于 $[0,2]$。
+
+取 $0<e\le1/8$，保留满足 $R_j\le1/(8e)$ 的项。把同一个固定的光滑概率核缩放至半径 $r_j=eR_j^2$，再对 $\psi_j$ 作关于 $u$ 的卷积，记结果为 $q_j$。扩大后的支撑内近似误差为 $O(r_j)$，支撑外两者均为零。对于 $j\ge1$，扩大后的支撑包含于 $[3R_j/8,17R_j/8]$，这些区间的重叠重数有界。每个扩大区间上都有 $R_j^2\le C(1+u^2)$，第零项上也有同样的界。被舍弃的项都支撑在 $u>1/(16e)$，且由非负单位分解可知，它们的和的绝对值在该处至多为 $u$。因此
+$$
+ \left|\int\left(\Phi-\sum_j q_j\right)d\lambda\right|
+ \le C_{a,b}(1+M)e .
+$$
+
+对 $u\ge0$，紧支撑函数 $q_j(x,\cdot)$ 满足
+$$
+ q_j(x,u)-q_j(x,0)=-\int_0^\infty\min(u,t)\,\partial_t^2q_j(x,t)\,dt .
+$$
+对 $u$ 求导并用导数在无穷远为零即可验证该恒等式。高度边缘使 $q_j(x,0)$ 项抵消。对每个 $t$，沿 $u$ 积分得到的 $x$ 上有符号测度 $\int\min(u,t)\,d\lambda(x,u)$，其累计函数为 $F(x,t)=(P_1(x,t)-P_2(x,t))/(b-a)$。对 $\partial_t^2q_j$ 分部积分得到 $b$ 处的边界项和以 $\partial_x\partial_t^2q_j$ 乘 $F$ 的积分项。因 $F(a,t)=0$，$a$ 处的边界项消失。测试函数对 $x$ 是 Lipschitz 的，累计函数则绝对连续。
+
+把一个导数放在 $\psi_j$ 上、另一个放在核上，得到 $|\partial_t^2q_j|\le C/r_j$。把两个导数都放在核上，得到 $\partial_t^2q_j$ 对 $x$ 的 Lipschitz 常数至多为 $C_{a,b}R_j/r_j^2$。两者都在长度 $O(R_j)$ 的 $t$ 区间外消失。因此
+$$
+ \left|\int q_j\,d\lambda\right|
+ \le C_{a,b}\delta\left(\frac{R_j}{r_j}+\frac{R_j^2}{r_j^2}\right).
+$$
+求和得到 $C_{a,b}\delta e^{-2}$。两个律有有限一阶矩，因此可以应用 Kantorovich–Rubinstein 对偶。取 $e=(\delta/(1+M))^{1/3}$ 平衡 $(1+M)e+\delta e^{-2}$，得到 $e\le1/8$ 时的结论。若 $e>1/8$，在相同高度耦合两律，并用 $\int s\,d\mu_i\le\sqrt M$ 即得所需上界。若 $\delta=0$，令 $e\downarrow0$。
+
+为证最优性，以各高度处 $s$ 在 $[0,2]$ 上均匀分布为共同基准。它在 $u$ 坐标中的条件密度为 $\sqrt x\,\mathbf1_{[0,1/\sqrt x]}(u)$。取非零光滑函数 $\zeta,\chi$，分别紧支撑在 $(a,b)$ 和 $(0,1/\sqrt b)$ 中，记 $v_n(u)=\chi(u)\cos(nu)$。对两个条件密度在 $u$ 坐标中分别加上扰动
+$$
+ \pm c n^{-2}\zeta(x)\sin(nx)\,v_n''(u),
+$$
+其中 $c>0$ 固定且充分小。扰动的绝对值一致有界于 $Cc$，而其支撑上基准密度至少为 $\sqrt a$。分部积分表明扰动的条件质量和一阶矩均为零。因此两个间距律在每个高度都支撑于 $[0,2]$，均值为一。
+
+两个律在 $u$ 坐标中的截断均值之差为 $-2c n^{-2}\zeta(x)\sin(nx)v_n(t)$，因为对每个 $t\ge0$ 都有 $\int\min(u,t)v_n''(u)\,du=-v_n(t)$。对 $w(x)\zeta(x)\sin(nx)$ 分部积分一次，任意累计积分的绝对值都至多为 $C/n$，故累计数据误差一致为 $O(n^{-3})$。由于高度截断函数的支撑远离 $a$，除以 $x-a$ 后，归一化接触曲线的误差仍为同阶。在 $x=h^2$、$u=s/(2h)$ 的变换下，测试函数 $n^{-1}\zeta(x)\sin(nx)v_n(u)$ 对 $(h,s)$ 的 Lipschitz 常数一致有界。在其间距支撑上，$u$ 对 $h$ 的导数有界，支撑外测试函数的导数消失。将此测试函数与两律之差配对，所得绝对值为
+$$
+ \frac{2c}{(b-a)n^3}
+ \left(\int_a^b\zeta(x)^2\sin^2(nx)\,dx\right)
+ \left(\int_0^\infty |v_n'(u)|^2\,du\right).
+$$
+对倍频项分部积分可知，第一个积分趋于 $\frac12\int\zeta^2>0$。展开 $v_n'=\chi'\cos(nu)-n\chi\sin(nu)$ 并用同样的估计，第二个积分除以 $n^2$ 后趋于 $\frac12\int\chi^2>0$。因此 Wasserstein 距离至少为 $n^{-1}$ 的一个正倍数，排除了所有更大的 Hölder 指数。
+
+当 $U$ 有限时，截断损失也不可避免。固定 $M>1$，取 $R=2\sqrt b\,U$ 足够大，使 $p=(M-1)/(10R^2)$ 满足 $3Rp\le1/2$ 和 $R\ge1$。置 $r=(1-3Rp)/(1-p)\in[0,1]$。在每个高度比较间距律 $(1-p)\delta_r+p\delta_{3R}$ 与 $(1-p)\delta_r+\tfrac p2(\delta_{2R}+\delta_{4R})$，其中 $\delta_v$ 表示位于 $v$ 的点质量。两律的均值均为一，二阶矩至多为 $1+10R^2p=M$。因 $2t\sqrt x\le R$，两律尾部对截断均值的贡献相同，故 $t\le U$ 时数据一致。$1$-Lipschitz 测试函数 $|s-3R|$ 给出的联合 Wasserstein 距离下界为 $pR=(M-1)/(20\sqrt b\,U)$。
+
 ## 从量子比特块估计倒数接触曲线 {#ou-hopf-zeta-contact-qubit-estimation}
 
 固定正长度的频带 $J\subset(0,1)$。在 $N$ 次独立试验中的每一次，从 $[T^2,2T^2]$ 均匀抽取并记录 $X$，按归一化预解权重抽取实际带内纵坐标 $\gamma$，并接收以实际均值 $m_\gamma(X)$ 制备的 $B$ 个纯量子比特。在给定尺度 $X$ 处，反射参考集提供最近角度的查询，实际抽到的标签可以保持隐蔽。未观测的最近角距离乘上 $D_T$ 为
