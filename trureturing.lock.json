@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "89df702f1cdda934e63029ce621e4ad1871304d9",
-  "pinned_at": "2026-12-09T05:09:02Z",
+  "commit": "1541cec920cf1485e0ac342d2bf5e66c0d210147",
+  "pinned_at": "2026-12-09T05:42:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2021,11 +2021,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootSecondOrder.weighted_outer_root_second_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootSecondOrder",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterRootSecondOrder.weighted_outer_root_second_order",
+      "kind": "theorem",
+      "statement_id": "sha256:d2ce212a15e130f7fa249f850416ea93a9aec852b2be7111e494c439148531db",
+      "line": 103,
+      "signature": "theorem weighted_outer_root_second_order {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAnalytic.weighted_optimizer_root_analytic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAnalytic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionAnalytic.weighted_optimizer_root_analytic",
       "kind": "theorem",
-      "statement_id": "sha256:a2915c1bea85f7d1c72ff87bdd5ee8566c2cedfee7492be616839b92144c6e5c",
+      "statement_id": "sha256:27d7298d469bbf3361fa0d51cb55ea5e7d9d4df67c3b612dd5535e6d56fa3f94",
       "line": 361,
       "signature": "theorem weighted_optimizer_root_analytic {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : ∃ branch : ℝ → ℝ × ℝ, AnalyticAt ℝ branch 0 ∧ branch 0 = ((opt 0).1, 0) ∧ branch =ᶠ[𝓝[>] (0 : ℝ)] fun δ => ((opt δ).1, Real.sqrt (1 - (opt δ).2))",
       "axioms": [
@@ -2051,8 +2064,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionInnerCurvature.weighted_inner_depth_curvature_jump",
       "kind": "theorem",
-      "statement_id": "sha256:b46eaf46bac017f478e4d49143bade56b9c33db9389347e74300525d91f4e7f0",
-      "line": 487,
+      "statement_id": "sha256:3cda041aa44bd1ebcd35b064a0d03846e728208cc2587f29580e68b717a89f8f",
+      "line": 498,
       "signature": "theorem weighted_inner_depth_curvature_jump {α β ε : ℝ} (hα : 0 < α) (hβ : 0 < β) (hε : 0 < ε) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Ioo (-ε) ε, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
       "axioms": [
         "Classical.choice",
