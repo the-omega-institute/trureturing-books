@@ -106,10 +106,10 @@ $$
 
 :::
 
-把 $q(\delta)/\delta$ 的精确驻点商的分子和分母展开到二次。基准处的内驻点方程消去内深度的二阶导数。一阶导数通过 $A''(x_0)a=1/(2s)$ 进入结果，其中 $A$ 是尺度一的内成本项。
+沿 $\delta>0$ 时与最优内深度重合的解析分支 $X(\delta)$，把 $q(\delta)/\delta$ 的精确驻点商的分子和分母展开到二次。基准处的内驻点方程消去 $X''(0)$，一阶导数则通过 $A''(x_0)a=1/(2s)$ 进入结果。这里 $A$ 是尺度一的内成本函数，$A(x_0)=A_0$。
 
 ::: {.theorem #thm-nyman-weighted-quadratic-threshold-slack title="二次等号路径上的严格松弛" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_quadratic_threshold_slack"}
-在每个尺度 $u\in(0,1]$ 与 $\delta\le\alpha$，记原加权问题在 $0<x<v\le1$ 上、外容差为 $\alpha-\delta$ 时的最优外比率和最优成本为 $v_u(\delta)$ 和 $m_u(\delta)$。沿用正容差 $\alpha,\beta$，基准内深度取 $x_0=x_1(0)$。令 $r(\delta)=C\delta+E\delta^2$、$t(\delta)=1-r(\delta)^2$。对充分小的正 $\delta$，
+对每个尺度 $u\in(0,1]$ 与 $\delta\le\alpha$，记原加权问题在 $0<x<v\le1$ 上、外容差为 $\alpha-\delta$ 时的最优设计为 $(x_u(\delta),v_u(\delta))$，最优成本为 $m_u(\delta)$。沿用正容差 $\alpha,\beta$，基准内深度取 $x_0=x_1(0)$。令 $r(\delta)=C\delta+E\delta^2$、$t(\delta)=1-r(\delta)^2$。对充分小的正 $\delta$，
 
 $$
 0<t(\delta)\le1,\qquad
