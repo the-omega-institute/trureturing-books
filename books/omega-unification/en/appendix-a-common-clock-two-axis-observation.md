@@ -689,3 +689,31 @@ $$
 Consequently the maximum of the four defects on the cell based at $n$ is at least $m\sqrt2\sin\theta(1-\cos\theta)/4$. The orthographic chart attains the cubic order. For inputs at chord distance at most $2\theta$ from $n$, subtract the translations $(\sin\theta,0)$ and $(0,-\sin\theta)$. Each remaining coordinate defect has absolute value at most $3\theta^3$ by $1-z=\|x-n\|^2/2$ and $1-\cos\theta\le\theta^2/2$.
 
 For $0<\theta\le1/4$ let $C$ be the chord cap of radius $\theta/16$ and let $U=C\cup A(C)\cup B(C)$. With normalized spherical area $\mu$, the sharp order of the unconditioned $L^p(U,\mu)$ defects is $\theta^{3+2/p}$ for $1\le p\le\infty$. In fact $\|AB-BA\|\le2\theta^2$ and $\|(AB-BA)n\|\ge\theta^3/2$, so their chord gap on $C$ is at least $\theta^3/4$. Taking $L^p$ norms in the four-term identity and using area invariance bounds the maximum defect below by $m\theta^3\mu(C)^{1/p}/16$, with $\mu(C)=\theta^2/1024$. The orthographic bound on $U$ gives the matching power, since $\mu(U)\le3\mu(C)$. On the larger cap of angular radius $3\theta$ its lower distance constant is at least $\cos(3/4)>1/2$ by the graph formula for the sphere. Normalizing the area on $U$ gives order $\theta^3$.
+
+### Paired sample complexity for shrinking angles
+
+Let $\lambda=\varepsilon/L$ and $\eta=\lambda/\theta$. For $1\le p<\infty$, sufficiently small positive $\eta,\theta$, and uniformly for large $T$, the sharp number of independent prepared directions for the same paired test at error probability $\delta<1/4$ is
+$$
+\Theta_p\!\left(
+\min\left\{\lambda^{-2p/(p+2)},\ \eta^{-p}\right\}
+\log(1/\delta)\right).
+$$
+The preparation has density bounded above and below by positive absolute constants under the retained-zero RH input. The result also applies to independent uniform directions.
+
+Every paired difference is bounded by $L\theta$ since the rotation moves a unit direction by chord distance at most $\theta$. In the bounded-variable test above clip instead at $M=\min\{C_p L\lambda^{p/(p+2)},L\theta\}$. If the second threshold is smaller, no values are clipped. If the first is smaller, its cap argument still ensures a clipped mean power of at least $(2\varepsilon)^p$ in the large alternative. Thus the upper sample bound is $O_p((M/\varepsilon)^p\log(1/\delta))$.
+
+For the lower bound, center a chord tent of height $Lr$ at a direction perpendicular to the first rotation axis. Its paired difference is that of two equal tents with centers $a,b$ at separation $s=2\sin(\theta/2)$. On a set of area at least $c r^2$, the difference has size at least $cL\min(r,\theta)$. If $s\ge r/2$, use the cap of radius $r/16$ about $a$ and the triangle inequality. If $s<r/2$, put $a=(0,0,1)$ and $b=(\sin\theta,0,\cos\theta)$, and take the chart rectangle $-r/2\le x_1\le-r/4$, $|x_2|\le r/8$, $x_3>0$. It has area of order $r^2$, and
+$$
+d(x,b)^2-d(x,a)^2
+=2[-x_1\sin\theta+x_3(1-\cos\theta)]
+\ge c r\theta.
+$$
+Both distances are of order at most $r$, while $d(x,a)\le 3r/4$. If the second tent is positive, dividing by the sum of distances gives a difference of order at least $L\theta$. If it vanishes, the first value is at least $Lr/4$.
+
+Take $r=C_p\max\{\lambda^{p/(p+2)},\eta^{p/2}\}$, which makes that discrepancy at least $2\varepsilon$. The paired transcript is identical to that of the zero observation on every direction outside the cap and its two rotated pullbacks. Their union has prepared mass $O(r^2)$. Under the two hypotheses the joint laws agree on the event of avoiding that union, so the sum of the two error probabilities is at least $(1-Cr^2)^N$ for $N$ directions. This gives the matching sample lower bound. The maximum of this tent and its antipodal copy is even and has the same rates. Its absolute paired power scores cancel the leading odd prime contribution.
+
+#### Fixed-bin scalar quantization
+
+Suppose each of the three reads is quantized by $Q_h(v)=h\lfloor v/h\rfloor$ with bin width $h$. For $h\le\varepsilon/8$ the same sharp sample order holds. The two individual floor errors lie in $[0,h)$, so the absolute paired difference changes by at most $h$. Clipping the exact and quantized differences at the same threshold $M$ preserves this perturbation bound. The clipped $L^p$ norms of the quantized scores are at most $\varepsilon+h$ in the small alternative and at least $2\varepsilon-h$ for one axis in the large alternative. The fixed multiplicative gap gives the same Chernoff upper bound. Exact coincident transcripts also coincide after quantization, so the lower bound persists.
+
+For $h\ge C_p\varepsilon$ there are indistinguishable small and large alternatives for every number of samples. Use $f_0=h/2$. In height and longitude $(z,\phi)$ about the first axis, choose a smooth height cutoff $\chi$ equal to one on $|z|\le1/4$ and zero on $|z|\ge1/2$, with $0\le\chi\le1$. Let $n$ be an integer nearest to $\pi/\theta$ and set $f_1=h/2+a\chi(z)\cos(n\phi)$ with $a=C_p'\varepsilon$. With $h\ge4a$, all three readings quantize to the same bin under $f_0$ and $f_1$ on every direction. On the middle band, however, the first paired difference of $f_1$ has magnitude $2a|\sin(n\theta/2)\sin(n\phi+n\theta/2)|$. Its prepared $L^p$ norm is bounded below by $c_pa$ because the density is bounded below, the band has fixed area, and $|\sin(n\theta/2)|$ is bounded away from zero. The cutoff keeps the Lipschitz bound at $O(an)=O(a/\theta)$, which is within $L$ when $\eta$ is small. Taking $C'_p$ large gives the large alternative. Thus the bin-width threshold has order $\varepsilon$ in this paired model.
