@@ -149,6 +149,56 @@ Keep the mathematical contract of [@thm-two-axis-finite-word] exact:
 **The smaller the angle, the more the turns.** With the violet axes only $10^\circ$ apart, each turn about $b$ pushes the point at most $20^\circ$ further out, and the cyan dashed circle creeps outward one step at a time; the same target, $110^\circ$ from $N$, now takes twelve turns. Shrink the angle further and the spiral winds ever tighter; at an angle of $0$ both turns fix $N$ and the point cannot take a single step. This is the page's construction, not a shortest word.
 :::
 
+**Exact state reachability for a prescribed word.** Suppose the axes are specified in chronological order $a_1,\ldots,a_n$, all unit vectors, and the initial state $x$ is a unit vector. At step $i$ we can choose any $R_i\in\operatorname{axisCircle}(a_i)$. We ask which unit targets $y$ have the form $y=R_n\cdots R_1x$. Write $d(u,v)=\arccos\langle u,v\rangle$ for spherical distance and define the links
+
+$$
+s_1=d(x,a_1),\qquad s_i=d(a_{i-1},a_i)\quad (2\le i\le n).
+$$
+
+Start with $L=U=0$ and process each link $s$ by
+
+$$
+(L,U)\longmapsto
+\left(\max(0,L-s,s-U),\ \min(\pi,U+s,2\pi-L-s)\right).
+$$
+
+The first link produces the singleton $[s_1,s_1]$. In particular, an arbitrary rotation about the first axis fills the circle of that colatitude.
+
+::: {.theorem #thm-prescribed-axis-word-latitude title="Exact latitude band of a prescribed rotation word" lean="D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word"}
+For any chronological list of unit axes and any unit input $x$, the recurrence gives the same endpoint pair as the following closed form. Fold each link to $b_i=\min(s_i,\pi-s_i)$ and put
+
+$$
+S=\sum_i b_i,\qquad M=\max_i b_i,\qquad
+A=\max(0,2M-S),\qquad B=\min(\pi,S),
+$$
+
+where the empty maximum is zero. Let $p$ be the number of links strictly greater than $\pi/2$. Then
+
+$$
+[L,U]=
+\begin{cases}
+[A,B] & p\text{ even},\\
+[\pi-B,\pi-A] & p\text{ odd}.
+\end{cases}
+$$
+
+Set $a_*=a_n$ for a nonempty word and $a_*=x$ for the empty word. A unit target $y$ is reachable exactly when $L\le d(a_*,y)\le U$. Moreover $L\le U$, and every colatitude in this closed interval is realized by a reachable unit state.
+:::
+
+::: proof
+A rotation in the full axis circle preserves colatitude, and the circle acts transitively at every fixed colatitude. Suppose the preceding band is $[L,U]$ about one axis and the new axis lies at spherical distance $s$ from it. A preceding point with colatitude $r$ can have colatitude $t$ about the new axis precisely when
+
+$$
+|r-t|\le s,\qquad s\le r+t,\qquad r+t+s\le2\pi.
+$$
+
+These are the spherical triangle feasibility conditions for side lengths in $[0,\pi]$. A triangle with the specified axes and these lengths can be constructed on the unit sphere, including coincident and antipodal vertices. Equivalently, $r$ must lie in $[|s-t|,\min(s+t,2\pi-s-t)]$. Intersect this interval with $[L,U]$. The condition of nonempty intersection reduces to the recurrence bounds on $t$. Transitivity about the new axis then gives every target at each allowed colatitude.
+
+For folded links $0\le b\le\pi/2$, the recurrence preserves the pair $(\max(0,2M-S),\min(\pi,S))$ when the sum is updated to $S+b$ and the maximum to $\max(M,b)$. Supplementing a link changes the output band by $(L,U)\mapsto(\pi-U,\pi-L)$. This reflection commutes with a further recurrence update and cancels with itself. Induction on the word therefore gives the stated parity formula. For the empty word the band is $[0,0]$ measured about $x$, and the only reachable unit state is $x$.
+:::
+
+The upper endpoint for links at most a right angle depends on their sum, while the lower endpoint detects the excess of the largest link over the others. For instance, two links of $30^\circ$ give $[0^\circ,60^\circ]$, whereas links of $10^\circ$ and $50^\circ$ give $[40^\circ,60^\circ]$. Both lists can be realized on a great circle. Their total angular separation is the same but only the first permits a target at the final axis. Repeated or antipodal axes, polar targets, and the two endpoints are included. The theorem uses full continuous rotation circles at each specified slot. Hamada's two-axis minimum-length operator factorization is a related problem with the entire rotation prescribed [Hamada, 2014](https://doi.org/10.1098/rsos.140145).
+
 **Cut the rotations fine and alternate them: the Lie–Trotter formula.** [@thm-two-axis-finite-word] only says that finite words in two axes exist; it does not say how to build them. One construction needs no thought at all: cut the rotation about $a$ and the rotation about $b$ into $n$ small rotations each, and alternate them for $n$ rounds. As $n \to \infty$, the product converges to the single rotation obtained by simply adding the two "generators". This is not special to rotations: it holds in every complete normed algebra.
 
 ::: {.theorem #thm-lie-trotter title="The Lie–Trotter Product Formula" lean="D5/S3/Quantum/Analysis/TrotterProduct.trotter_product"}
