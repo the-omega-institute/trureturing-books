@@ -131,6 +131,8 @@ $$
 
 The estimates give the leading inner-ratio and cost laws uniformly over the full scale interval. The cost on $y=1$ has competing terms of order $x$ and $\eta^3/x^2$ near $x=0$. With $u=x/\eta$, the leading normalized excess is $(8-2t)/u^2+Bu$. The exact scalar identity bounds the rescaled minimizing ratio inside a fixed positive interval, and the excess of the leading profile controls $(u-r)^2$ there.
 
+## Allocation at fixed total tolerance
+
 ### Comparing allocations at fixed total tolerance and unit scale
 
 Both the anchor and the inner reading can amplify the inverse cost near zero inner depth. Keep their total tolerance fixed and compare assigning it entirely to the inner reading with assigning it entirely to the anchor.
