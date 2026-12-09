@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ba248f4ee73533950a3bbf67f4e6e42300de4469",
-  "pinned_at": "2026-12-09T07:33:36Z",
+  "commit": "8c04f1baf0b5e5c6043f6b132ef3e669cbd5a7aa",
+  "pinned_at": "2026-12-09T07:39:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1133,7 +1133,7 @@
       "module": "D5/S3/Analytic/Fourier/CauchyWindowShort",
       "name": "D5.S3.Analytic.Fourier.CauchyWindowShort.physical_window_operator_short_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:bacc63e31e2152e2c0be2b632c3a8b8c7c99d44c062806913bb83fff04b03623",
+      "statement_id": "sha256:b62342ddca267d3781d0abfb01467a3d41e50f569e2b672270755fdf2bb80f2b",
       "line": 576,
       "signature": "theorem physical_window_operator_short_expansion {A : ℝ} (hA : 0 < A) (hsmall : A ≤ 1 / 2) : 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 - (17 / 560) * A ^ 6 ≤ ‖physicalOperator hA‖ ∧ ‖physicalOperator hA‖ ≤ 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 + (35 / 1728) * A ^ 6",
       "axioms": [
@@ -2025,7 +2025,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedMovingScalePenalty.weighted_moving_scale_penalty",
       "kind": "theorem",
-      "statement_id": "sha256:1580a3f7d2dc5070f26739e8af119c07776ceafb1d88ce47d8349a97366fa67e",
+      "statement_id": "sha256:eece6db338ea4e77c19a4189a76e254ba59d0c709128b21c25e5cbfa4cfbaf7c",
       "line": 517,
       "signature": "theorem weighted_moving_scale_penalty {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
       "axioms": [
@@ -2041,6 +2041,19 @@
       "statement_id": "sha256:d2ce212a15e130f7fa249f850416ea93a9aec852b2be7111e494c439148531db",
       "line": 103,
       "signature": "theorem weighted_outer_root_second_order {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedQuadraticCapPenalty.weighted_quartic_moving_cap": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedQuadraticCapPenalty",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedQuadraticCapPenalty.weighted_quartic_moving_cap",
+      "kind": "theorem",
+      "statement_id": "sha256:b221cc941d35227e4b0f8baad6bfb842b2a6e2d41fed0ed64a112c050d6e29d4",
+      "line": 106,
+      "signature": "theorem weighted_quartic_moving_cap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (offset : ℝ) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -10211,7 +10224,7 @@
       "module": "D5/S3/Fourier/Concentration/FiniteSincCollisionMoment",
       "name": "D5.S3.Fourier.Concentration.FiniteSincCollisionMoment.exists_bounded_tail_window",
       "kind": "theorem",
-      "statement_id": "sha256:71f1ee89d8aeb13147de4e353695e50ac0e18d606da0cb71f3c658706c8f394a",
+      "statement_id": "sha256:0e5809078282b4dd2bc41e979b3cbaf50a157258d9ed50e3199d6e79411f5585",
       "line": 500,
       "signature": "theorem exists_bounded_tail_window {J : Type*} [Fintype J] [DecidableEq J] (g w : J → ℝ) (hw : ∀ j, 0 ≤ w j) (p : ℕ) {N : ℕ} {L H δ : ℝ} (hL : 0 < L) (hN : 0 < N) (hδ : 0 ≤ δ) (hbudget : (3 + Real.pi ^ 2 / 3) * (N : ℝ) * tailCollisionMass g w p (2 / L) < δ ^ (2 * p)) (A : ℝ) : ∃ b ∈ Ioo A (A + 2 * L), ∀ t ∈ Icc b (b + H), |∑ j, w j * Real.sin (g j * t)| < δ + (H / N / 2) * ∑ j, w j * |g j|"
     },
@@ -10219,7 +10232,7 @@
       "module": "D5/S3/Fourier/Concentration/FiniteSincCollisionMoment",
       "name": "D5.S3.Fourier.Concentration.FiniteSincCollisionMoment.sum_bin_mass_sq_le_nearCollisionMass",
       "kind": "theorem",
-      "statement_id": "sha256:71f1ee89d8aeb13147de4e353695e50ac0e18d606da0cb71f3c658706c8f394a",
+      "statement_id": "sha256:0e5809078282b4dd2bc41e979b3cbaf50a157258d9ed50e3199d6e79411f5585",
       "line": 115,
       "signature": "theorem sum_bin_mass_sq_le_nearCollisionMass {I : Type*} (s : Finset I) (x c : I → ℝ) (b : I → ℤ) (r : ℝ) (hc : ∀ i ∈ s, 0 ≤ c i) (hsame : ∀ i ∈ s, ∀ j ∈ s, b i = b j → |x i - x j| ≤ r) : (∑ k ∈ s.image b, (∑ i ∈ s with b i = k, c i) ^ 2) ≤ nearCollisionMass s x c r"
     },
@@ -10227,7 +10240,7 @@
       "module": "D5/S3/Fourier/Concentration/FiniteSincCollisionMoment",
       "name": "D5.S3.Fourier.Concentration.FiniteSincCollisionMoment.tail_moment_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:71f1ee89d8aeb13147de4e353695e50ac0e18d606da0cb71f3c658706c8f394a",
+      "statement_id": "sha256:0e5809078282b4dd2bc41e979b3cbaf50a157258d9ed50e3199d6e79411f5585",
       "line": 447,
       "signature": "theorem tail_moment_comparison {J : Type*} [Fintype J] [DecidableEq J] (g w : J → ℝ) (hw : ∀ j, 0 ≤ w j) (p : ℕ) {L : ℝ} (hL : 0 < L) (center : ℝ) : tailCollisionMass g w p (2 / L) * Real.sin 1 ^ 2 ≤ doubleMean (L / 2) (fun t => ‖complexScore g w t‖ ^ (2 * p)) 0 ∧ doubleMean (L / 2) (fun t => ‖complexScore g w t‖ ^ (2 * p)) center ≤ doubleMean (L / 2) (fun t => ‖complexScore g w t‖ ^ (2 * p)) 0 ∧ doubleMean (L / 2) (fun t => ‖complexScore g w t‖ ^ (2 * p)) 0 ≤ (3 + Real.pi ^ 2 / 3) * tailCollisionMass g w p (2 / L)"
     },
