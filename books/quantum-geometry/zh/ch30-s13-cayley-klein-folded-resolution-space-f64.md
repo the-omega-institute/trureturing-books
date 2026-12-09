@@ -2,7 +2,7 @@
 
 > *“既然线性空间是一种越远误差越大的空间, 那么我们完全构建一种空间, 把远处的误差,折到一个固定空间的分辨率上”*
 
-在[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)与[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)中，我们证明了正卦限八分之一球原胞 $\mathcal{E}_{1/8}$ 在第三层 $L_{\max} = 3$（孔径 $\varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8}$，$4^3 = 64$ 枚凸球面胞）触发五重停机，并与 `Chair44` 七实一空角插槽合拢为基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`）。然而，一道横亘在有限原胞硬件与宏观无界宇宙之间的空间表征难题随之浮出水面：**既然任何有限带宽物理观察者的单帧分辨率被永久封顶在固定的 $64$ 胞八分球网格之上，它究竟如何表征横跨微观量子尺度与百亿光年天体尺度的无界三维有理空间 $\mathbb{Q}^3$，而不在远处重演平直笛卡尔线性空间的误差发散灾难？**
+在[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)中，模型选取 $L_{\max}=3$，由边和规则数出正卦限八分之一球原胞 $\mathcal E_{1/8}$ 的 $4^3=64$ 枚凸球面胞，名义尺度为 $\varepsilon_{\mathrm{self}}=2^{-3}=\frac18$。[§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md)沿用这套网格，与 `Chair44` 七实一空角插槽一起构造基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`）。然而，一道横亘在有限原胞硬件与宏观无界宇宙之间的空间表征难题随之浮出水面：**既然模型把单帧分辨率固定在 $64$ 胞八分球网格上，它究竟如何表征横跨微观量子尺度与百亿光年天体尺度的无界三维有理空间 $\mathbb{Q}^3$，而不在远处重演平直笛卡尔线性空间的误差发散灾难？**
 
 题记一语道破了几何反转的机关：平直笛卡尔空间之所以“越远误差越大”，是因为它强行用局部原点的切平面去硬铺整座弯曲射影流形；反过来，只要用无根号有理凯莱球极映射配对克莱因对径八分折叠，把切空间发散模方 $\mathcal{E} = r^2$ 直接收编为有理压缩分母 $D = 1 + r^2$，远处无界膨胀的误差便被原封不动地折回固定八分球原胞 $\mathcal{E}_{1/8}$ 的 $\frac{1}{8}$ 喉道吸收槽内！在展开推导之前，我们严明本节的**四层认识论契约**：第一，在本版锁文件解析出的提交下，二阶射流腰点展开与三阶幂零律、正交半步三元余量、`S5` 六生成元模方与保真度、赫维茨模 $5$ 秩一分裂与互逆零积及标量 `Fractran` 停机稳定性的 $7$ 条纯 `OmegaMath` 声明满足 `declarations[<gid>].axioms = []`，佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章；第二，射影圆闭合、双卡无奇点分母、四维共形反演与特殊共形重聚焦、各向同性史瓦西喉道对合、四分深度整数界及单卡解码不连续性的 $13$ 条通用冻结声明佩戴绿色 **`LEAN ✓`** 徽章；第三，远场角向杠杆反转、宏微同址着陆与双星变焦分账标为 **`手工推导` / `NUM`**；第四，凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 统一架构标为 **`MODEL`**，连续统爱因斯坦场方程与视界幺正性前沿保持红色 **`OPEN`**。
 
@@ -76,7 +76,7 @@ $$
 \Phi(8, 0, 0) = \Bigl(-\frac{63}{65},\; \frac{16}{65},\; 0,\; 0\Bigr)\;(\sigma_{\mathrm{waist}} = 1), \qquad \Phi\Bigl(\frac{1}{8}, 0, 0\Bigr) = \Bigl(+\frac{63}{65},\; \frac{16}{65},\; 0,\; 0\Bigr)\;(\sigma_{\mathrm{waist}} = 0) \quad\Longrightarrow\quad \Pi_{\mathcal{E}} = \Bigl(\frac{63}{65},\; \frac{16}{65},\; 0,\; 0\Bigr).
 $$
 
-3. **第三步：闭式雅可比阻尼折叠弦度规 $d_{\mathbb{F}}^2$ 与 $\frac{1}{8}$ 喉道吸收锁**。将 $S^3$ 单位球面上欧氏弦距平方的四分之一沿 $\Phi$ 拉回 $\mathbb{Q}^3$，记 $A := \lVert\mathbf{u}\rVert^2, B := \lVert\mathbf{v}\rVert^2$，展开分子 $(1+A)(1+B) - [(1-A)(1-B) + 4\langle\mathbf{u},\mathbf{v}\rangle] \equiv 2(A + B - 2\langle\mathbf{u},\mathbf{v}\rangle) = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，立得双端径向雅可比阻尼闭合式；再按 $L_{\max} = 3$ 自指停机孔径 $\varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8}$（[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)）施行八分格量化 $\mathrm{quantizeOctant}_8(a_0,a_1,a_2,a_3) := \bigl(\min(7,\lfloor 8a_0\rfloor),\dots,\min(7,\lfloor 8a_3\rfloor)\bigr)$：
+3. **第三步：闭式雅可比阻尼折叠弦度规 $d_{\mathbb{F}}^2$ 与 $\frac{1}{8}$ 喉道吸收锁**。将 $S^3$ 单位球面上欧氏弦距平方的四分之一沿 $\Phi$ 拉回 $\mathbb{Q}^3$，记 $A := \lVert\mathbf{u}\rVert^2, B := \lVert\mathbf{v}\rVert^2$，展开分子 $(1+A)(1+B) - [(1-A)(1-B) + 4\langle\mathbf{u},\mathbf{v}\rangle] \equiv 2(A + B - 2\langle\mathbf{u},\mathbf{v}\rangle) = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，立得双端径向雅可比阻尼闭合式；再沿用模型在第三层选定的名义尺度 $\varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8}$（[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)）施行八分格量化 $\mathrm{quantizeOctant}_8(a_0,a_1,a_2,a_3) := \bigl(\min(7,\lfloor 8a_0\rfloor),\dots,\min(7,\lfloor 8a_3\rfloor)\bigr)$：
 
 $$
 \begin{aligned}
@@ -156,7 +156,7 @@ $$
 我们将凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 的五元组形式定义、全链路精确有理算术对账与四层认识论边界完整定格如下：
 
 ::: {.definition #def-ch30-cayley-klein-folded-resolution-space title="凯莱—克莱因折叠分辨率空间 F_64：有理球极折叠、八分球极性对偶、雅可比阻尼弦度规与中央凹变焦（MODEL）"}
-在基础量子时空原胞 $\mathcal{Q}_\Omega$ 的 $L_{\max} = 3$（$4^3 = 64$ 胞，孔径 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$）固定分辨率硬件之上，定义**凯莱—克莱因折叠分辨率空间**为五元组 $\mathbb{F}_{64} := \bigl(\mathbb{Q}^3,\, \Phi,\, \mathcal{E}_{1/8} \times \mathbb{Z}_2,\, d_{\mathbb{F}}^2,\, \mathrm{quantizeOctant}_8\bigr)$（标为 **`MODEL`**）：
+在基础量子时空原胞 $\mathcal{Q}_\Omega$ 选定的 $L_{\max} = 3$（$4^3 = 64$ 胞，名义尺度 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$）固定分辨率硬件之上，定义**凯莱—克莱因折叠分辨率空间**为五元组 $\mathbb{F}_{64} := \bigl(\mathbb{Q}^3,\, \Phi,\, \mathcal{E}_{1/8} \times \mathbb{Z}_2,\, d_{\mathbb{F}}^2,\, \mathrm{quantizeOctant}_8\bigr)$（标为 **`MODEL`**）：
 
 1. **无界有理切输入域 $\mathbb{Q}^3$**：承载相对于当前观察者焦点原点的任意三维有理相对位移 $\mathbf{u} = (u_x, u_y, u_z) \in \mathbb{Q}^3$ 及其切模长失真泛函 $\mathcal{E}(\mathbf{u}) := \lVert\mathbf{u}\rVert^2 \in \mathbb{Q}_{\ge 0}$；
 
@@ -234,7 +234,7 @@ $$
 4. **统一模型建构与两大未闭合开放前沿（`MODEL` / `OPEN`）**：将无界有理空间折入固定 $64$ 胞原胞硬件的五元组 $\mathbb{F}_{64}$（[@def-ch30-cayley-klein-folded-resolution-space]）及中央凹变焦—素旋子游标双机制属本书 **`MODEL`** 理论综合；从离散折叠分辨率网格严格导出连续统 $3+1$ 维动态自旋-$2$ 爱因斯坦场方程及物质耦合（[@prob-ch34-gravity-dynamics-and-coupling]），以及弯曲黑洞／宇宙学视界幺正演化的有限观察者完备重构（[@prob-appendix-d-time-horizon]），仍诚实标为红色 **`OPEN`**。
 :::
 
-至此，第三十章十三节从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)内割弦隧穿与[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md)极小圆弧微积分启程，历经双弧时空体 $\mathcal{B}_\Omega$、八分球原胞 $\mathcal{E}_{1/8}$、太极克莱因喉道、`Spectre`/`Chair44` 强非周期单砖、同源 $\theta^*$ 时间引力、$L_{\max} = 3$ 五重停机锁与基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`），最终在凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 中把无界远场误差彻底收拢进固定 $64$ 胞分辨率，并将全章的自对偶赤道腰环 $r = 1 \iff \kappa^* = 1 - \kappa^* = \frac{1}{2}$ 与连续素数寄存器精准对准下一章的算术核心：
+至此，第三十章十三节从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)内割弦隧穿与[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md)极小圆弧微积分启程，历经双弧时空体 $\mathcal{B}_\Omega$、八分球原胞 $\mathcal{E}_{1/8}$、太极克莱因喉道、`Spectre`/`Chair44` 强非周期单砖、同源 $\theta^*$ 时间引力、选定的三层截止 $L_{\max}=3$与基础量子时空原胞 $\mathcal{Q}_\Omega$（`64 = 56 + 8`），最终在凯莱—克莱因折叠分辨率空间 $\mathbb{F}_{64}$ 中把无界远场误差彻底收拢进固定 $64$ 胞分辨率，并将全章的自对偶赤道腰环 $r = 1 \iff \kappa^* = 1 - \kappa^* = \frac{1}{2}$ 与连续素数寄存器精准对准下一章的算术核心：
 
 $$
 \begin{aligned}
