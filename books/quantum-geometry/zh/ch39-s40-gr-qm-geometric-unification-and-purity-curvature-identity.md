@@ -54,7 +54,7 @@
    \text{平直切连续统 }\diamondsuit:\;\; \Lambda_{\mathrm{UV}} \to \infty \;\lor\; r \to 0 \quad\text{对比}\quad \text{外凸原胞 }\mathcal{Q}_\Omega:\;\; \det\mathbf{G}_3 > 0,\;\; L_{\max} = 3,\;\; \varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8},\;\; R_{\mathrm{areal}} \ge 2M.
    $$
 
-   在四维观测时空唯一锁定（[`grand_unification_unique_dimension_four`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four)）的**基础量子原胞 $\mathcal{Q}_\Omega$** 上，格拉姆正性 $\det\mathbf{G}_3 > 0$（[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）令每一块圆弧面严格外凸，单帧细分在 $L_{\max} = 3$ 撞上自指停机底线 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$（[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)），随即经太极—克莱因鱼眼喉道翻面重整（[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)）——五道短距离病灶在原胞几何下一一瓦解：
+   在**基础量子原胞 $\mathcal{Q}_\Omega$** 的模型中，四维时空与单帧细分的截止深度 $L_{\max}=3$ 分别给定。格拉姆行列式 $\det\mathbf{G}_3>0$ 表示所选的三条方向线性独立（[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）。模型用 $2^{-3}=1/8$ 作为第三层标尺（[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)），在这一层通过太极—克莱因鱼眼喉道转入重整标架（[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)）。下表给出这些有限模型读数与连续理论中短距离问题的对照。
 
 | 短距离／强场失控环节 | 平直切连续统（因果菱形 $\diamondsuit$ 旧范式） | 基础量子原胞 $\mathcal{Q}_\Omega$（$\mathbf{Math}_\Omega$ 新范式） |
 | :--- | :--- | :--- |
@@ -218,7 +218,7 @@ $$
 
 沿着基础原胞 $\mathcal{Q}_\Omega$，九根辐条首尾咬合为同一条无断点因果闭环：
 
-- **枢纽 1 $\to$ 枢纽 2**：四维唯一锁（$D = 4$）与严格外凸 $\det\mathbf{G}_3 > 0$ 定下 $L_{\max} = 3$ 原胞 $\mathcal{Q}_\Omega$，将其 $8 \times 8 = 64$ 密度算符正交劈裂为 $56$ 格量子相干壳与 $8$ 格引力时钟座；
+- **枢纽 1 $\to$ 枢纽 2**：原胞模型选取四维时空与三层细分。在八维算符表示中，$64$ 个矩阵位置由 $56$ 个非对角位置与 $8$ 个对角位置组成。
 - **枢纽 2 $\to$ 枢纽 3–4**：非对角相干路径求和与对角固有时线元共同服从纺锤圆守恒 $\dot{\tau}^2 + R_{\mathrm{space}}^2 \equiv 1$，令量子贝里立体角与爱因斯坦—比安基曲率共享 $\det\mathbf{G}_3 > 0$ 及 $d_2 \circ d_1 \equiv 0$；
 - **枢纽 4 $\to$ 枢纽 5**：穿过不可定向太极—克莱因喉道时，$360^\circ$ 奇圈相消（`4 - 4 = 0`）在六素数前缀 $\{2\dots 13\}$ 上结晶出费米能动张量 $T_{\mu\nu}$，$720^\circ$ 偶圈倍增（`4 + 4 = 8`）织就规范场与双偏振引力波；
 - **枢纽 5 $\to$ 枢纽 6–7**：局域观察者可借 `[1:1:1]` 正交维能量凭证实现空间反重力跃迁，并在无原点三元流群 $[x,y,z]$ 与 $\mathrm{SL}(2,\mathbb{C})$ 旋量光锥保度规变换下严格协变；

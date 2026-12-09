@@ -1,5 +1,5 @@
-/* OMEGA//LMAX-3 · 八分之一球的三层停机、连续六素数天花板与克莱因喉道重整 · octant three-level halting, the contiguous
-   six-prime ceiling and Klein throat renormalization (Chapter 30, §30.11)
+/* OMEGA//LMAX-3 · 八分之一球的三层模型截止、连续六素数前缀与克莱因喉道重整 · the octant three-level model cutoff, the
+   contiguous six-prime prefix and Klein throat renormalization (Chapter 30, §30.11)
    World (kit.solid): z up, and five pictures:
      aperture  the unit ball cut by x = 0, y = 0 and z = 0 one after another: the kept violet solid shrinks 1 → 1/2 → 1/4
                → 1/8 to the octant ℰ_{1/8}, the ink ruler halves with it, and two cyan prime registers 3 and 2 carry the
@@ -13,7 +13,7 @@
                8_R and the divisor 2^a₁ 3^a₂ 5^a₃ 7^b₁ 11^b₂ 13^b₃ of 30030 on six prime bits; the violet column over the
                cell is its 8 radial sub-cores (8 × 64 = 512);
      corridor  the octant at level L inside a ring of the 16 prime pillars 2 … 53: a prime is lit when it divides the
-               norm x² + y² + z² of a vertex; L = 0 … 3 light a gap-free prefix (2 … 13 at L = 3), the counterfactual
+               norm x² + y² + z² of a vertex; L = 0 … 3 light a gap-free prefix (2 … 13 at L = 3), the unrenormalized
                L = 4 lights 17 … 53 but skips 31, 37 and 47 (magenta broken pillars);
      throat    the areal radius A(r) = (1 + r)²/r of isotropic Schwarzschild with M = 2, revolved over ln r: a chosen
                cell of level 3 enters at r = 1/8 ([8:1:0:0]), passes the waist r = 1 ([1:1:0:0]) and leaves at r = 8
@@ -1124,7 +1124,7 @@
     ['克莱因喉道与四拍呼吸（MODEL）', 'KLEIN THROAT & FOUR-BEAT BREATH (MODEL)']
   ];
   const SCENE_NAME = {
-    aperture: [['八分之一的孔径 · (1/2)³ = 1/8', 'THE EIGHTH APERTURE · (1/2)³ = 1/8'], ['三拍到停机 · L<sub>max</sub> = 3', 'THREE BEATS TO THE HALT · L<sub>max</sub> = 3']],
+    aperture: [['八分之一的孔径 · (1/2)³ = 1/8', 'THE EIGHTH APERTURE · (1/2)³ = 1/8'], ['三拍到截止 · L<sub>max</sub> = 3', 'THREE BEATS TO THE CUTOFF · L<sub>max</sub> = 3']],
     jet: [['有理四叉树 · 4<sup>L</sup> 个胞', 'RATIONAL QUADTREE · 4<sup>L</sup> CELLS'], ['射流截断 · η³ ≡ 0', 'JET TRUNCATION · η³ ≡ 0']],
     register: [['六十四个胞 · 4³ = 2⁶', 'SIXTY-FOUR CELLS · 4³ = 2⁶'], ['双侧卦门 · 8<sub>L</sub> × 8<sub>R</sub>', 'BILATERAL HEXAGRAM GATES · 8<sub>L</sub> × 8<sub>R</sub>']],
     corridor: [['素数谱 · P<sub>L</sub>', 'PRIME SPECTRUM · P<sub>L</sub>'], ['寄存器天花板 · M₆ = 30030', 'REGISTER CEILING · M₆ = 30030']],
@@ -1179,7 +1179,7 @@
       if (!x) return L(`第 ${g.k + 1} 刀正在切入：保留份额 ${approx(g.shape.share, 3)}，一颗方块正从 3 号寄存器移到 2 号。`, `Cut ${g.k + 1} is going in: kept share ${approx(g.shape.share, 3)}, and one block is moving from register 3 to register 2.`);
       const [e2, e3] = x.exps;
       if (tiny) return `${fstr(x.share)} · n = ${x.n} = 2<sup>${e2}</sup>·3<sup>${e3}</sup>${g.halted ? L(' · 停机', ' · halted') : ''}`;
-      if (lens) return g.halted ? L(`三拍走完（MODEL）：第 ${Math.min(3, g.k)} 拍之后 3 号寄存器空了，没有规则可用，原子在 L<sub>max</sub> = 3 停下${g.k === 4 ? '；再走一拍仍是 8' : ''}。`, `Three beats done (MODEL): after beat ${Math.min(3, g.k)} register 3 is empty, no rule applies, and the atom stops at L<sub>max</sub> = 3${g.k === 4 ? '; one more beat still gives 8' : ''}.`) : L(`第 ${g.k} 拍（MODEL）：切 ${g.k} 刀、标尺减半 ${g.k} 次、规则 2/3 触发 ${g.k} 次，三者同步。`, `Beat ${g.k} (MODEL): ${g.k} cut${g.k === 1 ? '' : 's'}, ${g.k} halving${g.k === 1 ? '' : 's'} of the ruler and ${g.k} firing${g.k === 1 ? '' : 's'} of the rule 2/3, in step.`);
+      if (lens) return g.halted ? L(`三拍走完（MODEL）：第 ${Math.min(3, g.k)} 拍之后 3 号寄存器空了，因子 3 用尽，FRACTRAN 程序停机${g.k === 4 ? '，再走一拍仍是 8' : ''}；原子只画到选定的截止 L<sub>max</sub> = 3，细分本身还能继续。`, `Three beats done (MODEL): after beat ${Math.min(3, g.k)} register 3 is empty, the factor 3 is used up and the FRACTRAN program halts${g.k === 4 ? '; one more beat still gives 8' : ''}. The atom is drawn only to the chosen cutoff L<sub>max</sub> = 3; the subdivision itself could go on.`) : L(`第 ${g.k} 拍（MODEL）：切 ${g.k} 刀、标尺减半 ${g.k} 次、规则 2/3 触发 ${g.k} 次，三者同步。`, `Beat ${g.k} (MODEL): ${g.k} cut${g.k === 1 ? '' : 's'}, ${g.k} halving${g.k === 1 ? '' : 's'} of the ruler and ${g.k} firing${g.k === 1 ? '' : 's'} of the rule 2/3, in step.`);
       return L(`切 ${Math.min(3, g.k)} 刀，保留份额 (1/2)<sup>${Math.min(3, g.k)}</sup> = ${fstr(x.share)}；FRACTRAN 状态 ${x.n} = 2<sup>${e2}</sup>·3<sup>${e3}</sup>${g.halted ? '，没有分母整除 8，停机' + (g.k === 4 ? '；再走一步仍是 8' : '') : ''}。`, `${Math.min(3, g.k)} cut${g.k === 1 ? '' : 's'}, kept share (1/2)<sup>${Math.min(3, g.k)}</sup> = ${fstr(x.share)}; FRACTRAN state ${x.n} = 2<sup>${e2}</sup>·3<sup>${e3}</sup>${g.halted ? ', no denominator divides 8, halted' + (g.k === 4 ? '; one more step still gives 8' : '') : ''}.`);
     }
     if (s === 'jet') {
@@ -1215,7 +1215,7 @@
     if (!x) return L(`λ ${approx(g.lam, 2)}：r ${approx(g.r, 3)}，A ${approx(g.A, 3)}，对腰的保真度 ${approx(g.fid, 3)}，尺度 ${approx(g.s, 3)}。`, `λ ${approx(g.lam, 2)}: r ${approx(g.r, 3)}, A ${approx(g.A, 3)}, fidelity to the waist ${approx(g.fid, 3)}, scale ${approx(g.s, 3)}.`);
     if (tiny) return `[${x.pt.join(':')}:0:0] · A = ${fstr(x.A)} · ${fstr(x.fid)}`;
     if (lens) {
-      const beat = [L('胞在第三层停下，等待重整', 'the cell has stopped at the third level and waits'), L('穿过喉道的四分之一', 'a quarter of the way through the throat'), L('在腰部，J 固定这一点', 'at the waist, the point J fixes'), L('J 的镜像一侧', 'on the mirror side of J'), L('成了新原子，可以再走 0 → 1 → 2 → 3', 'a fresh atom, ready for 0 → 1 → 2 → 3 again')][x.k];
+      const beat = [L('模型选定在第三层重置，胞在左口等待重整', 'the model resets at the third level, and the cell waits at the left mouth'), L('穿过喉道的四分之一', 'a quarter of the way through the throat'), L('在腰部，J 固定这一点', 'at the waist, the point J fixes'), L('J 的镜像一侧', 'on the mirror side of J'), L('成了新原子，可以再走 0 → 1 → 2 → 3', 'a fresh atom, ready for 0 → 1 → 2 → 3 again')][x.k];
       return L(`重整呼吸（MODEL）：${beat}。`, `Renormalization breath (MODEL): ${beat}.`);
     }
     return L(`[${x.pt.join(':')}:0:0]：r = ${fstr(x.r)}，A = ${fstr(x.A)}，对腰的保真度 ${fstr(x.fid)}${x.k === 2 ? '' : '（展度 ' + fstr(x.wspread) + '）'}${x.scale ? '，尺度 ' + fstr(x.scale) : ''}。`, `[${x.pt.join(':')}:0:0]: r = ${fstr(x.r)}, A = ${fstr(x.A)}, fidelity to the waist ${fstr(x.fid)}${x.k === 2 ? '' : ' (spread ' + fstr(x.wspread) + ')'}${x.scale ? ', scale ' + fstr(x.scale) : ''}.`);
@@ -1251,8 +1251,8 @@
         two('整个球，保留份额 1；FRACTRAN 状态 27 = 3³，三颗青色方块都在 3 号寄存器里，墨色标尺满格。', 'The whole ball, kept share 1; the FRACTRAN state is 27 = 3³, all three cyan blocks sit in register 3, and the ink ruler is full.'),
         two('第一刀 x = 0 留下半球，份额 1/2；规则 2/3 触发一次，27 → 18 = 2·3²，一颗方块从 3 号移到 2 号。', 'The first cut x = 0 leaves half the ball, share 1/2; the rule 2/3 fires once, 27 → 18 = 2·3², and one block moves from register 3 to register 2.'),
         two('第二刀 y = 0 留下四分之一，份额 1/4；18 → 12 = 2²·3。', 'The second cut y = 0 leaves a quarter, share 1/4; 18 → 12 = 2²·3.'),
-        two('第三刀 z = 0 留下八分体 ℰ<sub>1/8</sub>，份额 (1/2)³ = 1/8；12 → 8 = 2³，3 号寄存器空了，没有分母整除 8，程序在 L<sub>max</sub> = 3 停机。', 'The third cut z = 0 leaves the octant ℰ<sub>1/8</sub>, share (1/2)³ = 1/8; 12 → 8 = 2³, register 3 is empty, no denominator divides 8, and the program halts at L<sub>max</sub> = 3.'),
-        two('停机之后再走一步：状态仍是 8，标尺停在 1/8，八分体不再变（run(prog, 3 + 1, 27) = 8）。', 'One more step after the halt: the state is still 8, the ruler stays at 1/8, and the octant no longer changes (run(prog, 3 + 1, 27) = 8).')
+        two('第三刀 z = 0 留下八分体 ℰ<sub>1/8</sub>，份额 (1/2)³ = 1/8；12 → 8 = 2³，3 号寄存器空了，因子 3 用尽，没有分母整除 8，程序走完三步后停机。标尺上的 1/8 对应本书选定的截止 L = 3。', 'The third cut z = 0 leaves the octant ℰ<sub>1/8</sub>, share (1/2)³ = 1/8; 12 → 8 = 2³, register 3 is empty, the factor 3 is used up, no denominator divides 8, and the program halts after its three steps. The 1/8 on the ruler marks the cutoff L = 3 chosen by the book.'),
+        two('停机之后再走一步：状态仍是 8（run(prog, 3 + 1, 27) = 8）。三刀已经切完，画面不变；停机只冻结程序的状态，不让细分停下。', 'One more step after the halt: the state is still 8 (run(prog, 3 + 1, 27) = 8). The three cuts are done and the picture stays; the halt freezes the state of the program, not the subdivision.')
       ];
       const FIG = [two('整个球，状态 27 = 3³。', 'The whole ball, state 27 = 3³.'), two('一刀：份额 1/2，27 → 18。', 'One cut: share 1/2, 27 → 18.'), two('两刀：份额 1/4，18 → 12。', 'Two cuts: share 1/4, 18 → 12.'), two('三刀：ℰ<sub>1/8</sub>，12 → 8，停机。', 'Three cuts: ℰ<sub>1/8</sub>, 12 → 8, halted.'), two('停机后再走一步，仍是 8 与 1/8。', 'One step after the halt: still 8 and 1/8.')];
       return { long: LONG[g.k], fig: FIG[g.k] };
@@ -1285,7 +1285,7 @@
         two('L = 1：6 个顶点，范数 {1, 2}，点亮 2。', 'L = 1: 6 vertices, norms {1, 2}, and 2 is lit.'),
         two('L = 2：15 个顶点，范数 {1, 2, 5, 6}，点亮 2、3、5。', 'L = 2: 15 vertices, norms {1, 2, 5, 6}, and 2, 3 and 5 are lit.'),
         two('L = 3：45 个顶点全部本原，范数 {1, 2, 5, 6, 10, 13, 14, 18, 21, 22}，点亮连续的 2 到 13；7 由 14 = 2·7 与 21 = 3·7 带进来，青色零缺口弧连起六根柱。', 'L = 3: all 45 vertices are primitive, the norms {1, 2, 5, 6, 10, 13, 14, 18, 21, 22} light the contiguous run 2 to 13; 7 comes in through 14 = 2·7 and 21 = 3·7, and the cyan zero-gap arc joins the six pillars.'),
-        two('反事实的 L = 4：256 个胞、153 个顶点、28 个范数（最大 86 = 5² + 5² + 6²），点亮 17、19、23、29、41、43、53，却跳过 31、37、47：三根品红断柱。', 'The counterfactual L = 4: 256 cells, 153 vertices and 28 norms (largest 86 = 5² + 5² + 6²) light 17, 19, 23, 29, 41, 43 and 53 but skip 31, 37 and 47: three magenta broken pillars.')
+        two('越过截止、未重整的 L = 4：256 个胞、153 个顶点、28 个范数（最大 86 = 5² + 5² + 6²），点亮 17、19、23、29、41、43、53，却跳过 31、37、47：三根品红断柱。', 'The unrenormalized L = 4 past the cutoff: 256 cells, 153 vertices and 28 norms (largest 86 = 5² + 5² + 6²) light 17, 19, 23, 29, 41, 43 and 53 but skip 31, 37 and 47: three magenta broken pillars.')
       ];
       const FIG = [two('L = 0：没有素数。', 'L = 0: no prime.'), two('L = 1：P₁ = {2}。', 'L = 1: P₁ = {2}.'), two('L = 2：P₂ = {2, 3, 5}。', 'L = 2: P₂ = {2, 3, 5}.'), two('L = 3：连续的 2 到 13，7 经 14 与 21 进入。', 'L = 3: the run 2 to 13, 7 through 14 and 21.'), two('L = 4：点亮 17 到 53 中的七根，缺 31、37、47。', 'L = 4: seven of 17 to 53 lit, 31, 37, 47 missing.')];
       return { long: LONG[g.k], fig: FIG[g.k] };
@@ -1297,7 +1297,7 @@
       two('[2:1:0:0]：A = 9/2，对腰的保真度 9/10，尺度 1/4。', '[2:1:0:0]: A = 9/2, fidelity to the waist 9/10, scale 1/4.'),
       two('腰部 [1:1:0:0]：A = 4 = 2M 最小，J(q) = <span class="ov">q</span> i 固定这一点；两端看腰的保真度都是 81/130。', 'The waist [1:1:0:0]: A = 4 = 2M is least and J(q) = <span class="ov">q</span> i fixes this point; both ends see the waist with fidelity 81/130.'),
       two('[1:2:0:0]：J 把它与 [2:1:0:0] 交换，A = 9/2 相同，尺度 1/2。', '[1:2:0:0]: J swaps it with [2:1:0:0], A = 9/2 is the same, scale 1/2.'),
-      two('[1:8:0:0]：胞出了右口，长成青色的 L′ = 0 原子，尺度 1，可以重新走 0 → 1 → 2 → 3。', '[1:8:0:0]: the cell leaves the right mouth as a cyan atom at L′ = 0, scale 1, ready to run 0 → 1 → 2 → 3 again.')
+      two('[1:8:0:0]：胞出了右口。模型在这里重置，把它记作青色的 L′ = 0 原子，尺度 1，可以重新走 0 → 1 → 2 → 3。', '[1:8:0:0]: the cell leaves the right mouth. The model resets here and counts it as a cyan atom at L′ = 0, scale 1, ready to run 0 → 1 → 2 → 3 again.')
     ];
     const FIG = [two('左口 [8:1:0:0]，尺度 1/8。', 'Left mouth [8:1:0:0], scale 1/8.'), two('[2:1:0:0]，A = 9/2。', '[2:1:0:0], A = 9/2.'), two('腰部 [1:1:0:0]，A = 4。', 'Waist [1:1:0:0], A = 4.'), two('[1:2:0:0]，A = 9/2。', '[1:2:0:0], A = 9/2.'), two('右口 [1:8:0:0]：新的 L′ = 0 原子。', 'Right mouth [1:8:0:0]: a new atom at L′ = 0.')];
     return { long: LONG[g.k], fig: FIG[g.k] };
@@ -1326,7 +1326,7 @@
       N('ap-p2', add(REG.two, [0, 0, -0.14]), '2', 'c-ik');
       const ex = g.exact ? g.exact.exps : null;
       N('ap-n', add(mixv(REG.two, REG.three, 0.5), [0, 0, 1.32]), g.exact ? `n = ${g.exact.n} = 2<sup>${ex[0]}</sup>·3<sup>${ex[1]}</sup>` : '× 2/3', 'c-cy');
-      if (g.halted) N('ap-halt', add(NOTCH, [0, 0, -0.2]), lens ? L('第四拍不动', 'no fourth beat') : L('停机 · 仍是 8', 'halted · still 8'), 'c-ik');
+      if (g.halted) N('ap-halt', add(NOTCH, [0, 0, -0.2]), lens ? L('截止 L = 3 · 程序已停', 'cutoff L = 3 · program halted') : L('停机 · 仍是 8', 'halted · still 8'), 'c-ik');
       return;
     }
     if (s === 'jet') {
@@ -1764,7 +1764,7 @@
   function readNote() {
     switch (state.scene) {
       case 'aperture':
-        return L('三刀把单位球切成 (1/2)³ = 1/8。FRACTRAN [2/3] 每一步把一个 3 换成一个 2：27 = 3³ → 18 → 12 → 8 = 2³。没有分母整除 8 时程序停机，之后再走多少步状态都不变。2 的指数、切口数与标尺的减半次数一起走到 3。', 'Three cuts leave (1/2)³ = 1/8 of the unit ball. FRACTRAN [2/3] trades one 3 for one 2 at each step: 27 = 3³ → 18 → 12 → 8 = 2³. When no denominator divides 8 the program halts, and any number of further steps leaves the state alone. The exponent of 2, the number of cuts and the number of halvings of the ruler reach 3 together.');
+        return L('三刀把单位球切成 (1/2)³ = 1/8。FRACTRAN [2/3] 每一步把一个 3 换成一个 2：27 = 3³ → 18 → 12 → 8 = 2³。没有分母整除 8 时程序停机，之后再走多少步状态都不变。2 的指数、切口数与标尺的减半次数一起走到 3。三者是同步并排的画法：L = 3 是本书选定的截止，程序停机不让细分停下。', 'Three cuts leave (1/2)³ = 1/8 of the unit ball. FRACTRAN [2/3] trades one 3 for one 2 at each step: 27 = 3³ → 18 → 12 → 8 = 2³. When no denominator divides 8 the program halts, and any number of further steps leaves the state alone. The exponent of 2, the number of cuts and the number of halvings of the ruler reach 3 together. They are drawn in step: L = 3 is the cutoff chosen by the book, and the halt of the program does not stop the subdivision.');
       case 'jet':
         return L('整数中点：三角形 (a, b, c) 的边中点取 a + b、b + c、c + a，不约分也都是本原向量。detGram3 = det[a b c]²/(‖a‖²‖b‖²‖c‖²)。对称类型按坐标置换的稳定子数：6 是 S₃，2 是 C<sub>s</sub>，1 是 C₁；C₁ 的手性按范数排序后 det 的符号。射流 ℚ[η]/(η³) 里 η³ = 0。', 'Integer midpoints: the midpoints of a triangle (a, b, c) are a + b, b + c and c + a, all primitive without reduction. detGram3 = det[a b c]²/(‖a‖²‖b‖²‖c‖²). The kind of symmetry counts the coordinate permutations fixing the cell: 6 for S₃, 2 for C<sub>s</sub>, 1 for C₁; the hand of a C₁ cell is the sign of det with its corners ordered by norm. In the jet ℚ[η]/(η³), η³ = 0.');
       case 'register':
@@ -1868,7 +1868,7 @@
       case 'register':
         return `n = ${clamp(Math.round(v), 0, 63)}`;
       case 'corridor':
-        return f > 0 ? `L ${approx(v, 2)}` : k === 4 ? L('L = 4 · 反事实', 'L = 4 · override') : `L = ${k}`;
+        return f > 0 ? `L ${approx(v, 2)}` : k === 4 ? L('L = 4 · 越过截止', 'L = 4 · override') : `L = ${k}`;
       default:
         return f > 0 ? `λ ${approx(v / 4, 2)}` : `λ = ${LAM_TEXT[k]}`;
     }

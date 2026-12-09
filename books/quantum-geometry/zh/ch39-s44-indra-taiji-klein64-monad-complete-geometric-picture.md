@@ -59,7 +59,7 @@
 
    每一枚观察者焦点 $a$ 都借精确整旋量乘法 $\overline{a}\cdot p$ 将全网其余单子无除零地重定心（再经有限分箱映射投映至自身 $64$ 胞视界），虚部末项 $-\mathbf{x}_a \times \mathbf{x}_p$ 原生承载托马斯—维格纳进动与黎曼潮汐张力——这正是华严“**一珠映一切珠、无外因陀罗网**”的精确代数真身！
 
-2. **器官 1——$d = 3$ 空间维数龙骨（闭合 `Klein64` 六重唯一性不动点）**：如[§32.9](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md) 所证，单子内部之所以全部是零泄漏的三维场，是因为在一切正整数维数中唯有 **$d = 3$**（配对时空维数 $D = 3 + 1 = 4$ 恰好解锁 [`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five) 的 $2$ 个引力子偏振态）同时锁死六道算术—拓扑判据——同维外微分旋度闭合 $\binom{d}{2} = d$、赫维茨赋范可除结合旋量边界 $\mathbb{H}(\mathbb{Q})$（$1 + 3 = 4$，由 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 与 [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five) 锚定，避开 $d = 7$ 八元数结合子非零泄漏）、保单形中点鱼眼中心核 $\Delta(3, 2)$（`1 + 3 = 4` 纯三角单形，避开 $d = 4$ 六顶点正八面体 $\Delta(4, 2)$ 碎裂）、$L_{\max} = 3$ 算符—原胞零泄漏双射 `64 == 64`、跨越 $d = 2$ 漏失 `{3, 7, 11}` 的费马 $4k+3$ 素数盲洞完整点亮连续六素数 `{2, 3, 5, 7, 11, 13}`（$M_6 = 30{,}030$），以及无毛球奇点 $\chi(\mathbb{RP}^3) = 0$ 配霍普夫双核圆拓扑互锁：
+2. **器官 1——$d=3$ 空间维数龙骨**：[§32.9](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md) 给出各项条件的适用范围。同维旋度要求 $\binom{d}{2}=d$，在正整数维数中给出 $d=3$。在这个维数，结合的四元数旋量、三角形中点细分与 $\chi(\mathbb{RP}^3)=0$ 可分别计算。三层的 $64$ 胞和连续六素数来自所选的细分。再给定一个时间维，时空维数为 $D=4$，相应的无质量引力子偏振态有两个（[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)）。
 
    $$
    \begin{aligned}
