@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7b129a04d84b3a2cd736aa6ccc2975ae9e06f551",
-  "pinned_at": "2026-12-09T17:13:01Z",
+  "commit": "ead5500f5f21ef21caed16f552db59e5e72f6cf1",
+  "pinned_at": "2026-12-09T17:47:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -624,6 +624,32 @@
       "statement_id": "sha256:0711b0acf1a066d33ef6b75f82f22ba4f01249fa4455c41dba1a5eed0761f4c2",
       "line": 40,
       "signature": "theorem golden_fixed_point_unique : 0 < (1 + Real.sqrt 5) / 2 ∧ goldenReciprocalMap ((1 + Real.sqrt 5) / 2) = (1 + Real.sqrt 5) / 2 ∧ ∀ x : Real, 0 < x → (goldenReciprocalMap x = x ↔ x = (1 + Real.sqrt 5) / 2)"
+    },
+    "D5/S1/FixedPoints/FairPruningStabilization.exact_stabilization_time": {
+      "module": "D5/S1/FixedPoints/FairPruningStabilization",
+      "name": "D5.S1.FixedPoints.FairPruningStabilization.exact_stabilization_time",
+      "kind": "theorem",
+      "statement_id": "sha256:e91d6b43ba808bff0769c5f015177e6fae033613cea864af0e84725777376788",
+      "line": 344,
+      "signature": "public theorem exact_stabilization_time {m B : ℕ} (hm : 0 < m) : let calls",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/FairPruningStabilization.fair_stabilizes_at_core": {
+      "module": "D5/S1/FixedPoints/FairPruningStabilization",
+      "name": "D5.S1.FixedPoints.FairPruningStabilization.fair_stabilizes_at_core",
+      "kind": "theorem",
+      "statement_id": "sha256:e91d6b43ba808bff0769c5f015177e6fae033613cea864af0e84725777376788",
+      "line": 84,
+      "signature": "public theorem fair_stabilizes_at_core [Finite X] (hmono : ∀ r, Monotone (U r)) (hdel : ∀ r A, U r A ⊆ A) (hfair : Fair σ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize": {
       "module": "D5/S1/FixedPoints/FiniteContractingStability",
@@ -18447,7 +18473,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.minimax_attaining_clock",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 772,
       "signature": "theorem minimax_attaining_clock (n : ℕ) (hn : 3 ≤ n) (w : ℕ → ℝ) (mass : ∑ k ∈ Finset.range n, w k = 1) : ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ Symmetric μ ∧ condition (pooled n w μ 1) = ((3 * (n : ℝ) / (n - 2) : ℝ) : WithTop ℝ)",
       "axioms": [
@@ -18460,7 +18486,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.one_or_two_singular",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 780,
       "signature": "theorem one_or_two_singular (n : ℕ) (small : n = 1 ∨ n = 2) (w : ℕ → ℝ) (mass : ∑ k ∈ Finset.range n, w k = 1) : ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ Symmetric μ ∧ condition (pooled n w μ 1) = ⊤",
       "axioms": [
@@ -18473,7 +18499,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.triangle_positive_square",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 179,
       "signature": "theorem triangle_positive_square {n : ℕ} (hn : 0 < n) (θ : ℝ) : 1/(n:ℝ) + (∑ k ∈ Finset.range n, triangle n k * Real.cos ((k+1 : ℕ)*θ)) = Complex.normSq (phasorSum n θ) / ((n:ℝ) * (n+1 : ℕ))",
       "axioms": [
@@ -18486,7 +18512,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/PositiveLagFrameDesign",
       "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.PositiveLagFrameDesign.triangular_minimax_weights",
       "kind": "theorem",
-      "statement_id": "sha256:eca4461dc51fda190cc5184441cd45890c507a3c3dec908e468bbfaa6e311c1f",
+      "statement_id": "sha256:b927156977b5bfc39520dedfa97e0f778a5c0dc615117e69713a268eebdd2cf7",
       "line": 725,
       "signature": "theorem triangular_minimax_weights (n : ℕ) (hn : 3 ≤ n) (w : ℕ → ℝ) (positive : ∀ k ∈ Finset.range n, 0 ≤ w k) (mass : ∑ k ∈ Finset.range n, w k = 1) : MeetsBound n w ↔ ∀ k < n, w k = triangle n k",
       "axioms": [
