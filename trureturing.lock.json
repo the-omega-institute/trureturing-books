@@ -20936,6 +20936,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellSampling.uniform_bell_sampling_cycle_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellSampling",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingBellSampling.uniform_bell_sampling_cycle_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:72660287208ad8284ef2c7c434bc336cee3375ad9f8c31b7feaef14a25c53ae8",
+      "line": 307,
+      "signature": "theorem uniform_bell_sampling_cycle_iff (μ : Fin 4 → ℝ) (total : ∑ a, μ a = 1) : let q0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell.biased_bell_calibration_obstruction": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingBiasedBell.biased_bell_calibration_obstruction",
