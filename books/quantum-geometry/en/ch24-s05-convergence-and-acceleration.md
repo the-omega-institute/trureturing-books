@@ -1,6 +1,6 @@
 # 24.5 Carrying the Loop Through: True Convergence Rate, Derivative Speed-Up, and the Width of the Rational Seam {#sec-ch24-5}
 
-The aphorism is stated; now let us do the arithmetic. The cosine table in [@ex-dottie-and-golden-iterations] lists only four rows, and the contraction constant $\sin 1 \approx 0.8415$ of [@rem-banach-dottie-hairy-ball-literature] is the worst case over the whole interval $[0, 1]$. Three questions are still open:
+The aphorism is stated; now let us do the arithmetic. The cosine table in [@ex-dottie-and-golden-iterations] lists only four rows, and the contraction constant $\sin 1 \approx 0.8415$ of [@rem-banach-dottie-hairy-ball-literature] is the worst case over the whole interval $[0, 1]$. The section addresses three questions.
 
 1. Close to $\theta^*$, by how much does one press of the cosine key actually shrink the error?
 
@@ -17,11 +17,11 @@ The aphorism is stated; now let us do the arithmetic. The cosine table in [@ex-d
 3. How close to $\cos q = q$ can a ruler with finitely many rational tick marks get?
 
 ::: {.figure src="ch24-three-speeds"}
-**The three questions, answered numerically side by side.** Left, by step: the cyan points, repeated cosine, go down one equal notch per step along the dashed line of slope $\lg\lambda$ ($\lambda \approx 0.674$) and pass $10^{-10}$ only at step $55$; the magenta points, Newton's method, reach $10^{-21}$ in four steps. Right, by denominator: seven points are the residuals $\lvert\cos q - q\rvert$ of the convergents of $\theta^*$, all under the dashed bound $(1 + \sin 1)/b^2$, falling but never zero. All are numerical results; the asymptotic factor of the cosine iteration is formalized in [@thm-dottie-iterate-tendsto], while the Newton rate and the residual bound are literature results in the note below, not formalized in this book.
+**The three questions, answered numerically side by side.** Left, by step: the cyan points, repeated cosine, go down one equal notch per step along the dashed line of slope $\lg\lambda$ ($\lambda \approx 0.674$) and pass $10^{-10}$ only at step $55$; the magenta points, Newton's method, reach $10^{-21}$ in four steps. Right, by denominator: seven points are the residuals $\lvert\cos q - q\rvert$ of the convergents of $\theta^*$, all under the dashed bound $(1 + \sin 1)/b^2$, falling but never zero. The plotted values are numerical. The limiting cosine ratio and the sharp Newton factors are given by [@thm-dottie-iterate-tendsto] and [@thm-dottie-newton-sharp-error]. The rational residual bound is discussed below.
 :::
 
-::: {.remark #rem-dottie-convergent-residual-literature title="Asymptotic Contraction Rate, Newton's Quadratic Speed-Up, and Continued-Fraction Convergent Residual Bounds for θ* (Literature Result, Not Formalized in This Book)"}
-**Literature result, not formalized in this book.** Global convergence of cosine iteration and the asymptotic error ratio $-\sin\theta^*$ along orbits avoiding $\theta^*$ are formalized in [@thm-dottie-iterate-tendsto]. The higher-order expansion, Newton method, continued-fraction bounds, and decimals below retain their separate literature or numerical status.
+::: {.remark #rem-dottie-convergent-residual-literature title="Asymptotic Contraction Rate, Newton's Quadratic Speed-Up, and Continued-Fraction Convergent Residual Bounds for θ*"}
+The cosine and Newton iteration results are [@thm-dottie-iterate-tendsto] and [@thm-dottie-newton-sharp-error]. The Taylor remainders and continued-fraction estimates below are written arguments. The decimal values are numerical.
 
 **First question: position and rate lie on one unit circle.** Write the error as $\delta_k = \theta_k - \theta^*$, expand $\cos$ about $\theta^*$, and cancel the zeroth-order term with $\cos\theta^* = \theta^*$:
 
@@ -77,6 +77,46 @@ $$
 
 for infinitely many denominators $b$: the seam narrows like the square of the denominator, yet never closes.
 :::
+
+**Sharp Newton error on the entire interval.** Let $\alpha=\theta^*$ be the cosine fixed point and let $N(x)=x-(x-\cos x)/(1+\sin x)$. Define
+
+$$
+Q(x)=\frac{\displaystyle\int_0^1 t\cos(\alpha+t(x-\alpha))\,dt}{1+\sin x}.
+$$
+
+::: {.theorem #thm-dottie-newton-sharp-error title="Exact quadratic error and global Newton convergence" lean="D5/S3/Analytic/PowerSeries/DottieNewton.sharp_newton_error"}
+On $[0,1]$ the Newton error is exactly
+
+$$
+N(x)-\alpha=Q(x)(x-\alpha)^2.
+$$
+
+The factor $Q$ is positive, continuous and strictly decreasing, with
+
+$$
+Q(0)=\frac{1-\alpha}{\alpha^2},\qquad
+Q(\alpha)=\frac{\alpha}{2(1+\sin\alpha)},\qquad
+Q(1)=\frac{N(1)-\alpha}{(1-\alpha)^2}.
+$$
+
+The best uniform lower and upper quadratic factors on $[0,1]$ are $Q(1)$ and $Q(0)$, respectively. The best upper factor on $[\alpha,1]$ is $Q(\alpha)$. The map sends $[0,1]$ onto $[\alpha,1]$, and only $x=0$ maps to $1$.
+
+For every seed $x_0\in[0,1]$ the iterates $x_{n+1}=N(x_n)$ converge to $\alpha$. A nonfixed seed satisfies $\alpha<x_{n+2}<x_{n+1}$ for all $n\ge0$, and
+
+$$
+\lim_{n\to\infty}\frac{x_{n+1}-\alpha}{(x_n-\alpha)^2}=Q(\alpha).
+$$
+:::
+
+::: proof
+For $F(x)=x-\cos x$, differentiate $(x-\alpha)F'(x)-F(x)$ to obtain $(x-\alpha)\cos x$. Integrating from $\alpha$ and substituting $u=\alpha+t(x-\alpha)$ gives the exact error identity, including the continuous extension of its factor at $\alpha$.
+
+At each $t>0$, the cosine in the integrand strictly decreases with $x$. The numerator stays positive, and $1+\sin x$ strictly increases. This proves the strict decrease of $Q$. At the endpoints and the root the stated evaluations follow from the integral or Newton formula. Starting at $0$ and $1$ attains the two global factors. Approaching $\alpha$ from above certifies the sharp right-hand bound.
+
+The derivative $N'(x)=F(x)\cos x/(1+\sin x)^2$ is negative below $\alpha$ and positive above it. The minimum is $N(\alpha)=\alpha$, and the maximum is $N(0)=1$ since $N(1)<1$. Continuity gives the exact image. For $x>\alpha$, $F(x)>0$ and the step therefore satisfies $\alpha<N(x)<x$. A nonfixed seed enters this decreasing regime after one step. The limit must be the fixed point $\alpha$. Continuity of $Q$ then gives the limiting quadratic factor. The Lean kernel checks the full proof.
+:::
+
+For the endpoint seed $0$, the first iterate is $1$, and the first error equals $Q(0)\alpha^2$. Starting from $1$ uses the smallest factor at the first step. As the iterates decrease toward $\alpha$, their factors increase toward $Q(\alpha)$ and each new error is the square of the current error multiplied by its factor.
 
 Back to the answer to the first question: where the fixed point sits and how fast the loop closes are the two coordinates of one point $(\theta^*, \lambda)$ on the unit circle.
 
@@ -203,7 +243,7 @@ The average of $f_1$ tends to $0$ quickly: the geometric sum gives the bound $\f
 Within a hundred steps, the orbit with step $\theta^*$ looks almost indistinguishable from a regular heptadecagon; equidistribution shows itself only on a longer time scale. An observer with finitely many steps sees a closed polygon; the whole circle appears only in the limit of infinitely many.
 
 ::: {.viz src="fixed-point-convergence" height="560"}
-**How fixed points close in: the full lab.** Three scenes on one cobweb plane: iteration ($\cos x$ or $1 + 1/x$, with a draggable start and three cameras), Newton's method, and rational readings (with an adjustable ruler). Global cosine convergence and its asymptotic factor are formalized in [@thm-dottie-iterate-tendsto]; Newton's method, numerical values, and residual bounds retain their literature or numerical boundaries; the green boxes mark [@cor-golden-fixed-point-unique] and [@thm-dottie-rational-inverse-endpoint].
+**How fixed points close in: the full lab.** Three scenes on one cobweb plane: iteration ($\cos x$ or $1 + 1/x$, with a draggable start and three cameras), Newton's method, and rational readings (with an adjustable ruler). The cosine and Newton convergence results are [@thm-dottie-iterate-tendsto] and [@thm-dottie-newton-sharp-error]. The display uses numerical values. The green boxes mark [@cor-golden-fixed-point-unique] and [@thm-dottie-rational-inverse-endpoint].
 :::
 
 ## 24.5.1 Twin-Spiral Correspondence: From the One-Dimensional Golden Continued Fraction to Two-Dimensional Cosine Whirling Squares {#sec-ch24-dottie-fibonacci-spirals}
