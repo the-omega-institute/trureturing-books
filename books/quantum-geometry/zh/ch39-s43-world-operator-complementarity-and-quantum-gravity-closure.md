@@ -176,37 +176,43 @@ $B\preceq I_{dn}/\max(d,n)$ 和 $\operatorname{Tr}(B^2)\le 1/\max(d,n)$。纯度
 
 ::: {.theorem #thm-ch39-five-by-five-flat-product-purity title="五乘五实平坦乘积态的最大纯度" lean="D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity"}
 设 $B$ 是 $\mathbb R^5\otimes\mathbb R^5$ 上迹为 $1$ 的实半正定矩阵，对所有实向量 $x,y$ 满足
+
 $$
 \langle x\otimes y,B(x\otimes y)\rangle
 =\frac{\|x\|^2\|y\|^2}{25}.
 $$
+
 这类态的最大纯度 $\operatorname{Tr}(B^2)$ 为 $89/625$，由八元数乘法的五坐标压缩达到。
 :::
 
 ::: proof
-取 $25B$ 的半正定平方根作为系数矩阵。相应的双线性映射保持输入范数的乘积，其输出协方差的迹为 $25$。前两项特征值至多为 $5$ 和 $4$，第五项还受首项的限制。两个双线性零点定理分别迫使前六项和前七项的总和至多为 $22$ 和 $23$。对这些谱约束作主序比较，原始谱的平方和至多为 $89$。除以 $25^2$ 得到归一化上界。 [精确回放](https://github.com/the-omega-institute/trureturing-experiments/pull/2375)
+取 $G$ 为 $25B$ 的半正定平方根。相应的双线性映射保持输入范数的乘积，未归一化的输出格拉姆算子 $GG^{\mathsf T}$ 的迹为 $25$。将特征值按降序排列并计入重数。前两项至多为 $5$ 和 $4$。当 $\lambda_1\ge4$ 时，第五项满足 $\lambda_5\le4-2\sqrt{\lambda_1-4}$。两个双线性零点定理分别将前六项和前七项的和限制在 $22$ 和 $23$ 以内。对这些谱约束作主序比较，原始谱的平方和至多为 $89$。除以 $25^2$ 得到归一化上界。 [谱松弛的精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2375)
 :::
 
 若把旁观部分视为一个 $n$ 维实系统，测试条件可以加强为对该系统的任意实秩一投影都给出均匀态的读数。设 $n\ge1$，用二能级因子的两个计算基标签排列矩阵。实对称矩阵 $B$ 是满足这些实乘积统计的半正定态，当且仅当存在唯一的实反对称矩阵 $K$，使
+
 $$
 2nB=\begin{pmatrix} I_n&K\\K^{\mathsf T}&I_n\end{pmatrix},
 \qquad I_n-K^{\mathsf T}K\succeq0.
 $$
+
 此时 $\operatorname{rank}B=n+\operatorname{rank}(I_n-K^{\mathsf T}K)$，其中的缺陷矩阵由 $B$ 的右上块确定。 [唯一的分块与秩](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_iff_unique_skew_contraction)
 
 这个条件强制 $\operatorname{Tr}B=1$。纯度的最大值为 $1/n-(n\bmod2)/(2n^2)$，等号恰在秩为 $n+(n\bmod2)$ 时成立。要取到这两个界，可把 $K$ 选为互不重叠的二维四分之一转，并在奇数维补一个零方向。例如 $n=3$ 时，最大纯度为 $5/18$，对应最小秩为 $4$。 [纯度锐界](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_sharp) · [等号与秩](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_eq_iff_rank) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2340)
 
 ::: {.theorem #thm-ch39-finite-spectator-rebit-disk title="任意有限旁观系统的二能级输出圆盘" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitFiniteDisk.reaches_iff_parity_disk"}
-设 $n\ge1$。输入是 $\mathbb R^2\otimes\mathbb R^2\otimes\mathbb R^n$ 上的实半正定迹一矩阵，对每个由三个实秩一投影组成的乘积测试，都给出与 $I_{4n}/(4n)$ 相同的读数。按本节的 $T_c$ 做一次归一化平方，取第一个二能级因子的约化态 $M$。记 $x=M_{01}+M_{10}$，$z=M_{00}-M_{11}$。所有可能的 $(x,z)$ 恰好构成圆盘
+设 $n\ge1$ 为整数，且 $c\in\mathbb R$。输入是 $\mathbb R^2\otimes\mathbb R^2\otimes\mathbb R^n$ 上的实半正定迹一矩阵，对每个由三个实秩一投影组成的乘积测试，都给出与 $I_{4n}/(4n)$ 相同的读数。按本节的 $T_c$ 做一次归一化平方，取第一个二能级因子的约化态 $M$。记 $x=M_{01}+M_{10}$，$z=M_{00}-M_{11}$。固定 $n,c$ 后，存在这样的输入产生读数 $(x,z)$，当且仅当它落在圆盘内
+
 $$
 x^2+z^2\le \left(\frac{c^2 e_n}{2n+c^2 e_n}\right)^2,
 \qquad e_n=n-(n\bmod 2).
 $$
-边界可以达到。$n=1$ 或 $c=0$ 时，圆盘缩为原点。
+
+每个边界点都可达到。$n=1$ 或 $c=0$ 时，圆盘缩为原点。
 :::
 
 ::: proof
-可先将输入乘以 $4n$，使对角元都为 $1$。这一缩放在归一化平方中消去。将矩阵按第一个因子的两个标签分块，两个对角块都满足上一段的平坦乘积条件。该纯度锐界连同跨块平方项的估计给出最大半径。取一个达到纯度锐界的对角块和一个均匀块，可达到竖直端点。把前一块连续混合到均匀块，给出从端点到原点的各个半径。第一个因子的实旋转把这些半径带到任意方向。 [奇偶维数有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2340)
+可先将输入乘以 $4n$，使对角元都为 $1$。这一缩放在归一化平方中消去。将矩阵按第一个因子的两个标签分块。两个对角块各除以 $2n$，便是 $\mathbb R^2\otimes\mathbb R^n$ 上的平坦乘积态。跨块平方项在 $z$ 的分子中抵消，在分母中只增加非负项。结合纯度锐界得到竖直方向的最大读数。取一个达到纯度锐界的对角块和一个均匀块，可达到竖直端点。把前一块连续混合到均匀块，可取遍端点到原点的线段。对输入的第一个因子做实正交共轭。乘积平坦条件保证共轭前后的对角矩阵都是同一个标量矩阵，因而保留步骤与该共轭可交换。用这个旋转遍历所有方向，便得到整个圆盘。 [维数 1 至 10 的精确有理数见证](https://github.com/the-omega-institute/trureturing-experiments/pull/2340)
 :::
 
 把八个等概率钟记录平分为正负两组。用同样制备的钟测两个正交干涉模式：一个把八项等幅同相叠加，另一个将负组的四项反相。半捏合给出的概率分别为 $9/16$ 和 $1/16$。若同一制备上的质量计不接收钟的分组结果，对于预先选定的任一质量阈值，两组超过阈值的条件概率相差至多 $1-(\sqrt{9/16}-\sqrt{1/16})^2=3/4$。这个界可以达到：在一种两源制备中，钟的组别与源的正负标记以 $7/8$ 的概率一致。若独立校准还表明每种源制备内的质量均值与钟的组别无关，分组均值差至多为两源均值差的 $3/4$。检验这一预测需要同时校准钟的干涉概率与质量响应。[钟记录与质量分布](https://github.com/the-omega-institute/trureturing-experiments/blob/b9274adc17118a457fe2f3bdc12ab969058d7aab/experiments/quantum-geometry/interior-clock-mass/balanced-record-mass.md) · [径向质量响应](https://github.com/the-omega-institute/trureturing-experiments/blob/c996fa63316e5df6f7ac8e641ec5cc9d27c0a057/experiments/quantum-geometry/interior-clock-mass/radial-flux-mass.md)

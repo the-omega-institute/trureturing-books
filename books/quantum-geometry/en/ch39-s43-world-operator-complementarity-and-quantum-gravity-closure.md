@@ -175,37 +175,43 @@ Split each input into its five-dimensional subspace and three-dimensional orthog
 
 ::: {.theorem #thm-ch39-five-by-five-flat-product-purity title="Maximum purity for real five-by-five flat product states" lean="D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity"}
 Let $B$ be a real positive semidefinite matrix of trace $1$ on $\mathbb R^5\otimes\mathbb R^5$ and assume that every pair of real vectors $x,y$ satisfies
+
 $$
 \langle x\otimes y,B(x\otimes y)\rangle
 =\frac{\|x\|^2\|y\|^2}{25}.
 $$
+
 The largest purity $\operatorname{Tr}(B^2)$ among these states is $89/625$. The five-coordinate compression of octonion multiplication attains it.
 :::
 
 ::: proof
-Use the positive semidefinite square root of $25B$ as the coefficient matrix. Its bilinear map preserves the product of the input norms, and its output covariance has trace $25$. The first two eigenvalues are at most $5$ and $4$, and the fifth is bounded in terms of the first. Two bilinear zero theorems bound the sums of the first six and first seven eigenvalues by $22$ and $23$, respectively. A majorization comparison gives a raw squared spectral sum of at most $89$. Dividing by $25^2$ gives the normalized bound. [Exact replay](https://github.com/the-omega-institute/trureturing-experiments/pull/2375)
+Let $G$ be the positive semidefinite square root of $25B$. Its bilinear map preserves the product of the input norms, and the unnormalized output Gram operator $GG^{\mathsf T}$ has trace $25$. Order the eigenvalues from largest to smallest with multiplicity. The first two are at most $5$ and $4$. If $\lambda_1\ge4$, the fifth satisfies $\lambda_5\le4-2\sqrt{\lambda_1-4}$. Two bilinear zero theorems bound the first six and first seven eigenvalue sums by $22$ and $23$, respectively. Majorization gives a raw squared spectral sum of at most $89$. Dividing by $25^2$ gives the normalized bound. [Exact check of the spectral relaxations](https://github.com/the-omega-institute/trureturing-experiments/pull/2375)
 :::
 
 Treating the spectator as a single real system of dimension $n$ gives a stronger test. Every real rank-one projection on that system must have the same product expectation as in the uniform state. Let $n\ge1$ and index the blocks by the two computational basis labels of the two-level factor. A real symmetric matrix $B$ is positive semidefinite with those product statistics exactly when there is a unique real skew matrix $K$ such that
+
 $$
 2nB=\begin{pmatrix} I_n&K\\K^{\mathsf T}&I_n\end{pmatrix},
 \qquad I_n-K^{\mathsf T}K\succeq0.
 $$
+
 The rank is $\operatorname{rank}B=n+\operatorname{rank}(I_n-K^{\mathsf T}K)$. The upper-right block of $2nB$ determines the defect matrix. [Unique block form and rank](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_iff_unique_skew_contraction)
 
 These conditions force $\operatorname{Tr}B=1$. The maximum purity is $1/n-(n\bmod2)/(2n^2)$, with equality exactly at rank $n+(n\bmod2)$. Disjoint quarter-turn blocks in $K$, with one extra zero direction in odd dimension, attain both bounds. At $n=3$, for example, the maximum purity is $5/18$ and the corresponding minimum rank is $4$. [Sharp purity bound](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_sharp) · [Equality and rank](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_eq_iff_rank) · [Exact rational replay](https://github.com/the-omega-institute/trureturing-experiments/pull/2340)
 
 ::: {.theorem #thm-ch39-finite-spectator-rebit-disk title="The two-level output disk for any finite spectator" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitFiniteDisk.reaches_iff_parity_disk"}
-Let $n\ge1$. The input is a real positive semidefinite matrix of trace one on $\mathbb R^2\otimes\mathbb R^2\otimes\mathbb R^n$. Every product of three real rank-one projectors has the same expectation in the input as in $I_{4n}/(4n)$. Apply the normalized-square update $T_c$ and take the reduced state $M$ of the first two-level factor. Put $x=M_{01}+M_{10}$ and $z=M_{00}-M_{11}$. The attainable pairs $(x,z)$ form exactly the disk
+Let $n\ge1$ be an integer and $c\in\mathbb R$. The input is a real positive semidefinite matrix of trace one on $\mathbb R^2\otimes\mathbb R^2\otimes\mathbb R^n$. Every product of three real rank-one projectors has the same expectation in the input as in $I_{4n}/(4n)$. Apply the normalized-square update $T_c$ and take the reduced state $M$ of the first two-level factor. Put $x=M_{01}+M_{10}$ and $z=M_{00}-M_{11}$. For fixed $n,c$, an input of this kind produces the pair $(x,z)$ exactly when it lies in the disk
+
 $$
 x^2+z^2\le \left(\frac{c^2 e_n}{2n+c^2 e_n}\right)^2,
 \qquad e_n=n-(n\bmod 2).
 $$
+
 Every boundary point is attainable. When $n=1$ or $c=0$, the disk is the origin.
 :::
 
 ::: proof
-First scale the input by $4n$, so its diagonal entries are one. The scaling cancels in the normalized square. Partition the matrix by the two labels of the first factor. Both diagonal blocks satisfy the flat-product condition of the preceding result. The sharp purity bound and the estimate for the cross-block square terms give the maximal radius. Use a purity-maximizing block and a uniform block to reach the vertical endpoint. Mixing the first block continuously with the uniform one gives every intermediate radius. Real rotations of the first factor give all directions. [Rational replay in even and odd dimensions](https://github.com/the-omega-institute/trureturing-experiments/pull/2340)
+First scale the input by $4n$, so its diagonal entries are one. The scaling cancels in the normalized square. Partition the matrix by the two labels of the first factor. Dividing each diagonal block by $2n$ gives a flat-product state on $\mathbb R^2\otimes\mathbb R^n$. The cross-block square terms cancel in the numerator of $z$ and add nonnegative terms to its denominator. The sharp purity bound then bounds the vertical readout. A purity-maximizing block and a uniform block attain the vertical endpoint. Mixing the first block continuously with the uniform one fills the segment from the endpoint to the origin. Conjugate the input by a real rotation on the first factor. Both inputs have the same scalar diagonal matrix by flatness, so the retention step commutes with this conjugation. Rotating the readout fills the disk. [Exact rational witnesses for dimensions 1–10](https://github.com/the-omega-institute/trureturing-experiments/pull/2340)
 :::
 
 Divide eight equiprobable clock records into two groups of four, labeled plus and minus. On identically prepared clocks, measure two orthogonal interference modes. The first adds all eight amplitudes in phase. The second reverses the four minus-group amplitudes. Half pinching predicts probabilities $9/16$ and $1/16$. If a mass meter samples the same preparation without receiving the clock group, the conditional probabilities of exceeding any preselected mass threshold can differ between groups by at most $1-(\sqrt{9/16}-\sqrt{1/16})^2=3/4$. This limit is attainable. In one two-source preparation, the clock group agrees with the source label with probability $7/8$. If independent calibration also shows that the mean mass within each source preparation is independent of clock group, the group means can differ by at most $3/4$ of the source mean difference. Testing this prediction requires calibrating both the interference probabilities and the mass response. [Clock records and mass distributions](https://github.com/the-omega-institute/trureturing-experiments/blob/b9274adc17118a457fe2f3bdc12ab969058d7aab/experiments/quantum-geometry/interior-clock-mass/balanced-record-mass.md) · [Radial mass response](https://github.com/the-omega-institute/trureturing-experiments/blob/c996fa63316e5df6f7ac8e641ec5cc9d27c0a057/experiments/quantum-geometry/interior-clock-mass/radial-flux-mass.md)
