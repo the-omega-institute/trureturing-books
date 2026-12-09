@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "63185f022feaf2e0fd83ec4ad53ca657f4ea77f2",
-  "pinned_at": "2026-12-09T01:22:34Z",
+  "pinned_at": "2026-12-09T01:35:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1123,6 +1123,19 @@
       "statement_id": "sha256:e541bb581ac256cf4e0320aa975f0d364ab93a5888e9c4a92d42c35cb02d9ae7",
       "line": 115,
       "signature": "theorem physical_window_operator_strict_comparison {A B : ℝ} (hA : 0 < A) (hAB : A < B) : (A / B) * ‖physicalOperator hA‖ < ‖physicalOperator (hA.trans hAB)‖ ∧ ‖physicalOperator (hA.trans hAB)‖ < ‖physicalOperator hA‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowShort.physical_window_operator_short_expansion": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowShort",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowShort.physical_window_operator_short_expansion",
+      "kind": "theorem",
+      "statement_id": "sha256:bacc63e31e2152e2c0be2b632c3a8b8c7c99d44c062806913bb83fff04b03623",
+      "line": 576,
+      "signature": "theorem physical_window_operator_short_expansion {A : ℝ} (hA : 0 < A) (hsmall : A ≤ 1 / 2) : 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 - (17 / 560) * A ^ 6 ≤ ‖physicalOperator hA‖ ∧ ‖physicalOperator hA‖ ≤ 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 + (35 / 1728) * A ^ 6",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

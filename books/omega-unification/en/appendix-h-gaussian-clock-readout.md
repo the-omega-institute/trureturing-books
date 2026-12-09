@@ -63,6 +63,26 @@ The limiting worst-case squared gain decreases strictly as the half-width increa
 
 As $A\downarrow0$, the rescaled kernel converges uniformly to the constant $1$, so $L(A)\to1$. As $A\to\infty$, Plancherel gives $AL(A)\le2\pi$. Modulating a fixed unit vector by $e^{i\sqrt A u}$ shifts its frequencies by $\sqrt A$. Shifting back in the integral and applying dominated convergence gives $AL(A)\to2\pi$. The normalized squared gain of a wide window is therefore asymptotic to $\pi/A$.
 
+### Saturation at short widths {#sec-ou-gaussian-tail-window-short}
+
+The normalized limiting squared gain is $L(A)/2$. The next estimate gives its first two corrections near $A=0$.
+
+::: {.theorem #thm-ou-gaussian-tail-window-short title="Two-sided short-window gain expansion" lean="D5/S3/Analytic/Fourier/CauchyWindowShort.physical_window_operator_short_expansion"}
+For $0<A\le 1/2$, let $P_A$ be the physical probability-window operator defined above, and write $L(A)=\|P_A\|$ and $S(A)=1-A^2/12+19A^4/720$. Then
+
+$$
+S(A)-\frac{17}{560}A^6\le L(A)\le S(A)+\frac{35}{1728}A^6.
+$$
+:::
+
+::: proof
+Rescale the window to $[-1,1]$ with probability measure $du/2$. For $t=Au/2$ and $s=Aw/2$, the Cauchy denominator is $D-ts$, where $D=(1-it)(1+is)$. Expand its inverse through the second power of $ts/D$. The three retained terms give positive rank-one operators. Both $|D|$ and $|D-ts|$ are at least one, and $|ts|\le A^2/4$. The remaining kernel has absolute value at most $A^6/64$, which also bounds the remaining operator norm.
+
+The leading rank-one vector has squared norm $1-A^2/12+A^4/80$ up to an error of sixth order. Its squared overlaps with the other two vectors contribute another $A^4/72$. A Rayleigh bound on the orthogonal complement of the leading vector controls the optimization error. Combining the lower and upper estimates gives the two displayed constants.
+:::
+
+At each fixed $A$ in the stated range, take the cutoff limit and divide both bounds by two. The normalized squared gain lies between $S(A)/2-(17/1120)A^6$ and $S(A)/2+(35/3456)A^6$. For the unmodulated constant input, the original Rayleigh quotient has second-order coefficient $-1/6$, obtained by averaging the second power of $A(u-w)/2$ against the probability window. The optimized coefficient is $-1/12$.
+
 ### A finite-width error bound {#sec-ou-gaussian-tail-window-deficit}
 
 The limiting squared gain at half-width $A$ is $L(A)/2$. Its difference from the wide-window approximation $\pi/A$ is $D(A)/(2A)$, where $D(A)=2\pi-A L(A)$.

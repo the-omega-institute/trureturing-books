@@ -493,6 +493,50 @@ M_f\le L\rho+C\varepsilon\left[\frac{\sqrt S}{\rho}
 $$
 where $M_f$ is the maximum of a suitable signed centered observation. Choose $\rho$ comparable to the maximum of the two amplitude scales in the claimed rate. The budget conditions ensure its eligibility. If the first scale dominates, the radius is at least $\theta^2 S^2$ and the single-period witness attains the bound. If the second dominates, choose $A$ as a small fixed multiple of $\lambda^{1/2}S^{1/4}$ and use the normal-axis witness. Its amplitude and discrepancy bounds match the required rate. The associated retained-zero preparation under RH changes only fixed constants through its bounded positive density.
 
+## The fine transition at the cubic word scale
+
+Uniformly for small $\theta$ and $0<\lambda\le c\theta^{9/4}$, the sharp order for the two original controls is
+$$
+D_2/L\asymp
+\max\left\{(\lambda\theta^{-1/2})^{4/7},\
+\sqrt{\lambda}\,[1+\log_+(\sqrt{\lambda}/\theta^3)]^{1/4}\right\}.
+$$
+At $\lambda$ of order $\theta^6$ or smaller this gives the isolated-cap order $\sqrt{\lambda}$.
+
+Write $w=u\times v$. In the regular region $|w\cdot x|\ge1/2$, keep the original $u$ and $v$ signs in separate thirds of a word. In the final third use successive disjoint blocks of a fixed number of steps. Put $U=R_u(\theta),V=R_v(\theta)$ and $W=[V,[V,U]]$, with $[g,h]=ghg^{-1}h^{-1}$. Its two written words $W$ and $W^{-1}$ have the same length, and their products differ by
+$$
+W^{-1}-W=2\theta^3A_u+O(\theta^4),
+$$
+since $[A_v,[A_v,A_u]]=-A_u$. A block is active when it takes one of these two lists. Its orientation among them is an independent fair bit after conditioning on the active flags and all inactive data. Both lists have exactly the same probability because each specified signed step has probability $1/8$. The three bit counts each have order $n$ in expectation with binomial lower-tail bounds.
+
+Use products of symmetric chains, splitting the fine chains into pieces of at most $\lceil\sqrt{n+1}\rceil$ vertices. This keeps at most a constant times the original chain-count order. If at least one of the two original sign counts changes, its leading displacement combined with the other coarse term is at least $c\theta$ by the tangent determinant. The fine chain shifts by at most $O(\theta^3\sqrt{n+1})=O(\theta^2)$ for $n\le c_0\theta^{-2}$. The splicing error is bounded by a small constant times the sum of the three displacement scales. Thus successful good words in one product of chains have the same two coarse positions for a cap radius $\rho\le a_0\theta$. With the coarse positions fixed, the fine endpoint difference is bounded below by $c\theta^3$ times the difference of their fine ranks. At most $C(1+\rho/\theta^3)$ fine positions fit in the cap.
+
+In the regular region, the joint probability that the word is good and its endpoint enters the cap is at most $C(1+\rho/\theta^3)(n+1)^{-3/2}$. The original two-axis estimate still gives $C/(n+1)$. Near the rank-defect plane keep the two-scale exchange bound with $q=\max(q_*,\lceil B_0\rho/\theta^2\rceil)$. The same two-half induction works for the sum
+$$
+b(n)=\min\{(n+1)^{-1},(1+\rho/\theta^3)(n+1)^{-3/2}\}
+    +(n+1)^{-1/2}(1+n/q)^{-3/4},
+$$
+since $b(\lceil n/2\rceil)\le 2^{3/2}b(n)$. Summing to $T\asymp\theta^{-2}$ gives $O(1+\log(1+\rho/\theta^3)+\sqrt q)$.
+
+While $\log(1/\rho)\le C_0\log(1/\theta)\log(2+\log(1/\theta))$, choose the harmonic cutoff $J=\lceil(\rho\theta^3)^{-1}\rceil$. The higher-degree contribution is $O(\rho^2\theta)$ times a fixed power of $1+\log(2J)/\log(1/\theta)$, hence $O(\rho^2)$. Below the cutoff the time tail is bounded by the inverse gap times $\mu(C) b(T)$. For $\rho\ge\theta^3$ the logarithmic factor in the inverse gap is bounded. For $\rho<\theta^3$ the counts use fixed $q$ and $\theta^{-2}b(T)=O(\theta^{1/2})$, which absorbs the larger logarithmic factor. The full Green estimate is thus
+$$
+G_\theta(C)\lesssim \rho^2[1+\log(1+\rho/\theta^3)+\sqrt\rho/\theta].
+$$
+
+In the normal-axis witness take the envelope radius $R=8\theta(A/\theta^3)^{1/6}$ for $\theta^3\le A\le c_1\theta$. Then $M=\log(R/(4\theta))\asymp1+\log(A/\theta^3)$, and $R^6/A^2=8^6\theta^3/A=O(1/M)$. The same weighted support estimates give squared discrepancy $O(L^2 A^4/M)$, with amplitude of order $LA$. This now covers the gradual log transition down to $A$ of order $\theta^3$.
+
+Take $\rho$ to be the maximum of the two displayed amplitude scales. The spectral cap bound gives the upper rate since $\sqrt{1+\log(1+r/\theta^3)}/r$ decreases, and the log at $r=\sqrt\lambda[1+\log_+(\sqrt\lambda/\theta^3)]^{1/4}$ is comparable to the log in that expression. Below the adaptive fine-scale threshold, the preceding pure-cap theorem already gives the required upper bound. For matching lower bounds use the single-period witness when the first scale dominates. In this case $\lambda/\theta^4\gtrsim [\log(1/\theta)]^{7/2}$, so its width exceeds a fixed multiple of $\theta^2$. When the second scale dominates use a small constant times it as $A$ in the variable-radius normal-axis witness, or the isolated cap if the log stays bounded. All bounds transfer to the retained-zero preparation under RH.
+
+Combining this with the continuum estimate gives the full joint order at every positive budget,
+$$
+D_2/L\asymp\min\!\left(1,\,
+\max\left\{(\lambda/\theta)^{4/5},\
+(\lambda\theta^{-1/2})^{4/7},\
+\sqrt{\lambda}[1+\log_+(\sqrt{\lambda}/\theta^3)]^{1/4}
+\right\}\right).
+$$
+For $\lambda\gtrsim\theta^{9/4}$ and small $\lambda/\theta$, the continuum upper error $O(\theta)$ is absorbed by its main scale. That scale also bounds the other two up to constants on this range. Below $\theta^{9/4}$ the continuum term is at most the single-period term. At budgets comparable to $\theta$ or larger, a coordinate observation and the diameter bound give order one after dividing by $L$.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
