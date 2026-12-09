@@ -235,6 +235,45 @@ $$
 $$
 The bounds give \(K_\varepsilon(A)=A\log(1/\varepsilon)/(2\pi)+O_\varepsilon(\log A)\). For example, retaining half the trace takes \(A\log 2/(2\pi)+O(\log A)\) modes. The individual gain at proportional rank satisfies \(A\mu_k(A)\to2\pi e^{-2\pi c}\) when \(k/A\to c>0\). Ordered eigenvalues bound the gain between averages over neighboring blocks of \(\lfloor hA\rfloor\) modes. First take \(A\to\infty\) at fixed \(0<h<c\), then let \(h\downarrow0\). [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9349#issuecomment-7560954236) · [Ky Fan's variational principle](https://doi.org/10.1073/pnas.37.11.760)
 
+### Why the logarithmic trace error is necessary {#sec-ou-gaussian-tail-trace-deficit}
+
+Let \(d_k(A)=1-e^{-2\pi k/A}-S_k(A)\). The preceding estimate bounds it by \(O(\log A/A)\) uniformly in \(k\) as \(A\to\infty\). To obtain a lower bound, compare the second moment of the spectrum of \(P_A\) with that of the geometric comparison spectrum.
+
+::: {.theorem #thm-ou-gaussian-tail-kernel-square title="The squared-kernel integral on the probability window" lean="D5/S3/Analytic/Fourier/CauchyWindowTraceSquare.physical_window_kernel_sq_integral"}
+For \(A>0\), let \(\nu_A\) be the probability measure \(dx/(2A)\) on \([-A,A]\). Both integrals
+$$
+\iint\frac{d\nu_A(x)d\nu_A(y)}{1+((x-y)/2)^2},
+\qquad
+\iint \left|\frac{1}{1-i(x-y)/2}\right|^2\,d\nu_A(x)d\nu_A(y)
+$$
+equal \(2\arctan(A)/A-\log(1+A^2)/A^2\).
+:::
+
+::: proof
+The modulus-squared integrand is the real Cauchy profile. Under the product measure, \(t=x-y\) has density \((2A-|t|)/(4A^2)\) on \([-2A,2A]\), from the overlap of the translated intervals. By evenness and the substitution \(t=2u\), the integral is \((2/A^2)\int_0^A(A-u)/(1+u^2)\,du\). The arctangent and logarithm primitives give the formula.
+:::
+
+Since \(P_A\) is self-adjoint, Parseval and Tonelli identify this integral with \(\operatorname{Tr}(P_A^2)=\sum_j\mu_j(A)^2\). For \(q=e^{-2\pi/A}\), the comparison eigenvalues \(v_j=(1-q)q^{j-1}\) have square sum \(\tanh(\pi/A)\). Their square sum exceeds the operator's by \(\Delta_A=(2\log A+2)/A^2+O(A^{-3})\). Summation by parts gives
+$$
+\Delta_A+\sum_{j\ge1}(v_j-\mu_j(A))^2
+=2(1-q)\sum_{j\ge1}v_j d_j(A).
+$$
+The weights \(v_j\) sum to one. Since \(2(1-q)\sim4\pi/A\), the normalized worst-rank deficit satisfies
+$$
+\liminf_{A\to\infty}\frac{A}{\log A}\sup_{k\ge0}d_k(A)\ge\frac{1}{2\pi}.
+$$
+A fixed interval of ranks proportional to \(A\) contains a deficit of this order. To see this, place all but a small fraction of the geometric weight inside the interval and bound the outside contribution with the uniform upper estimate.
+
+There is also a lower bound at every prescribed proportion \(k/A\to c>0\). Let \(\lambda_0=e^{-2\pi c}\). In Fourier coordinates, the spatial window gives a projection with sine kernel. Across the frequency jump at zero, the Hilbert–Schmidt norm squared between fixed adjacent frequency intervals grows as \(\log A/(2\pi^2)\). The threshold \(\lambda=e^{-2\pi k/A}\) gives positive weights on the two intervals. Comparing the overlap with the retained and discarded subspaces yields
+$$
+\liminf_{A\to\infty}\frac{A}{\log A}d_k(A)\ge\frac{\lambda_0(1-\lambda_0)}{\pi}.
+$$
+For any fixed \(0<\varepsilon<1\), apply this to ranks near \(\ell_A=A\log(1/\varepsilon)/(2\pi)\). At \(k=\lceil\ell_A+C\log A\rceil\), the geometric benchmark exceeds \(1-\varepsilon\) by \((2\pi\varepsilon C+o(1))\log A/A\). For \(C<(1-\varepsilon)/(2\pi^2)\) the deficit exceeds that amount at large \(A\). Hence
+$$
+\liminf_{A\to\infty}\frac{K_\varepsilon(A)-\ell_A}{\log A}\ge\frac{1-\varepsilon}{2\pi^2}.
+$$
+The preceding upper rank estimate gives the same logarithmic order. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9362#issuecomment-7563195163)
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel

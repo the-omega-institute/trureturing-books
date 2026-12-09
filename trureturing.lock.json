@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "80c389af74151f09fba7795f2755eaef7d88ff2e",
-  "pinned_at": "2026-12-09T20:17:02Z",
+  "commit": "47dc72ab1283d9784e37c7c28ba7f14b1456a7fb",
+  "pinned_at": "2026-12-09T20:50:49Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1175,6 +1175,19 @@
       "statement_id": "sha256:22b86bb343bf145223413cb5f8421df83ceec3a17fde3e375e3f94adc69f2f37",
       "line": 61,
       "signature": "theorem shifted_sinc_sq_energy_ge {r R : ℝ} (hr : 0 < r) (hR : 0 < R) : r * Real.exp (-r * R) * (Real.pi - 2 / R) ≤ ∫ s in Ioi (0 : ℝ), r * Real.exp (-r * s) * Real.sinc (s - R) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowTraceSquare.physical_window_kernel_sq_integral": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowTraceSquare",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowTraceSquare.physical_window_kernel_sq_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:77b994f069d5e930e17888643ea935b6199b344b0d788a32bad8e66eaf0d5999",
+      "line": 99,
+      "signature": "theorem physical_window_kernel_sq_integral {A : ℝ} (hA : 0 < A) : (∫ p : ℝ × ℝ, (1 + ((p.1 - p.2) / 2) ^ 2)⁻¹ ∂((physicalMeasure A).prod (physicalMeasure A))) = 2 * Real.arctan A / A - Real.log (1 + A ^ 2) / A ^ 2 ∧ (∫ p : ℝ × ℝ, ‖(1 - Complex.I * (((p.1 - p.2) / 2 : ℝ) : ℂ))⁻¹‖ ^ 2 ∂((physicalMeasure A).prod (physicalMeasure A))) = 2 * Real.arctan A / A - Real.log (1 + A ^ 2) / A ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
