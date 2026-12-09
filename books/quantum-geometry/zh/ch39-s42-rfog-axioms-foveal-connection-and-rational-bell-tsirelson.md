@@ -4,7 +4,7 @@
 
 在[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)完成八分弧元（`Octarcon`, $\mathcal{Q}_\Omega$ / `Klein64`, $\mathcal{K}_{64}$）六层全规格结构蓝图与全息解剖之后，一个关乎理论自足性与实验可证伪性的终极问题摆在我们面前：**能否将散见于各章的射影三元流形、[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md) 的克莱因折叠分辨率空间 $\mathbb{F}_{64}$、严格外凸格拉姆正性、三阶幂零停机射流与恒定带宽内部观察者收束为一组极简的零无理数公理体系，并仅用纯有理整数比算术导出相对论托马斯—维格纳进动与量子贝尔—齐雷尔松纠缠相变，同时给出超越连续统标准范式的可证伪物理预言？**
 
-本节正式建立这一统一公理化动力学框架——**有理折叠弧元几何动力学（Rational Folded-Octarcon Geometrodynamics，简称 `RFOG`）**。全文分三步展开：第一，在[§39.12.1](#sec-ch39-42-1)立起 `RFOG` 的五条零无理数基础公理，严格推导 $\mathbb{F}_{64}$ 上的四元数希尔伯特定理 90 折叠图册、宇观—微观倒数反演等距对偶、单格喉道吸收界（$r \ge 15$）以及在 $w = 0$ 视界喉道处依然全局非奇异的**免除零内禀中央凹旋子联络** $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$（直接涌现射影速度阻尼与非阿贝尔托马斯—维格纳进动）；第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项观测方案与四层认识论审计，交棒本章收官巅峰[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；`RFOG` 五公理、`Octarcon-64` 工程范式与三项观测方案标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
+本节正式建立这一统一公理化动力学框架——**有理折叠弧元几何动力学（Rational Folded-Octarcon Geometrodynamics，简称 `RFOG`）**。全文分三步展开：第一，在[§39.12.1](#sec-ch39-42-1)从母模型导出 `RFOG` 的前三项基础结构并选定余下两条条件，严格推导 $\mathbb{F}_{64}$ 上的四元数希尔伯特定理 90 折叠图册、宇观—微观倒数反演等距对偶、单格喉道吸收界（$r \ge 15$）以及在 $w = 0$ 视界喉道处依然全局非奇异的**免除零内禀中央凹旋子联络** $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$（直接涌现射影速度阻尼与非阿贝尔托马斯—维格纳进动）；第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项观测方案与四层认识论审计，交棒本章收官巅峰[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；`RFOG` 五公理、`Octarcon-64` 工程范式与三项观测方案标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
 
 ---
 
@@ -28,35 +28,62 @@
 第 1、2 款在 `IntRatio`、`QSqrt2` 与 `Jet2` 整数交叉相乘等价关系下直接展开核验 $\operatorname{detGram3} \approx \frac{1}{4}$、$(2\sqrt{2})^2 \approx 8$、$\operatorname{kappaJetAt}(1) \approx \langle\frac{1}{2},-\frac{1}{2},\frac{1}{4}\rangle$ 与 $\varepsilon^3 \equiv 0$。第 3 款逐枚计算十二枚 `Hurwitz.Core` 与六枚 `S5.Generator` 的整四元数模方与平方比。第 4 款对 `VertexChain` 作结构归纳消去相邻差项，在交换加群上展开 $H_1(\mathrm{base},e)(x) = e(\mathrm{base},x)$ 与 $H_2(\mathrm{base},F)(x,y) = F(\mathrm{base},x,y)$ 得同伦恒等式及 $d_2(d_1 e) = 0$，并对分数表与附加步数 `extra` 作归纳证得自动机停机幂等。完整证明由 Lean 内核检查。
 :::
 
-依托上述零公理算术骨架，**有理折叠弧元几何动力学（`RFOG`）** 将全部时空运动学与量子演化压缩进**五条零无理数公理**（标为 **`MODEL`**），彻底免除实连续统 $\mathbb{R}$、超越数 $\pi, e$、无理根式 $\sqrt{2}$ 与外置平直容器：
+**从母模型到有理射线（手工推导）。** [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) 的完备秩五母模型取实单位四元数 $A=S^3=\mathrm{Sp}(1)$，$[x,y,z]=xy^{-1}z$，$\kappa_A(x,y)=(1+\langle x,y\rangle)/2$。对径符号构成中心子群 $\{\pm1\}$，故商映射 $\pi:S^3\to P=S^3/\{\pm1\}\cong\mathbb{RP}^3$ 保持三元迁移。取商后采用符号无关的读数 $\kappa_P(\pi x,\pi y)=\langle x,y\rangle^2$，即实射影模型的公开定义（两代表元任意变号不改平方），见 [`projectiveModel`](https://github.com/the-omega-institute/trureturing/blob/47dc72ab1283d9784e37c7c28ba7f14b1456a7fb/D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.lean#L145-L148)。令 $T(k)=(2k-1)^2$，$d=\arccos\langle x,y\rangle$ 为实单位球的角距，则
 
-1. **公理 I（无外射影旋量底空间与双覆叠）**：物理基本构型空间是无边界纯有理三维射影三元流形 $\mathbb{T}_3(\mathbb{Q}) := (\mathbb{Q}^4 \setminus \{\mathbf{0}\})/\mathbb{Q}^\times \cong \mathbb{QP}^3$（$\partial\mathbb{T}_3 = \emptyset$），由本原齐次整四元数射线 $[w : x : y : z]$（$[q] \equiv [-q]$）编码，其带号旋量双覆叠为 $\widetilde{\mathbb{T}}_3(\mathbb{Q})$（拓扑原型对应 $\pi_1(\mathbb{RP}^3) \cong \mathbb{Z}_2$），两点内禀比较度规唯一取齐次有理保真重叠核 $\kappa(p, q) := \frac{\langle p, q\rangle^2}{\lVert p\rVert^2\,\lVert q\rVert^2} \in \mathbb{Q} \cap [0, 1]$；
+$$
+\begin{aligned}
+\kappa_A(x,y)&=\cos^2(d/2),\\
+\kappa_P(\pi x,\pi y)&=\cos^2 d=T(\kappa_A(x,y))=\kappa_A(x,[y,x,y]).
+\end{aligned}
+$$
 
-2. **公理 II（四元数希尔伯特 90 凯莱折叠图册与 $\mathbb{F}_{64}$ 紧化）**：对局部有理三维坐标 $\mathbf{u} = (u_x, u_y, u_z) \in \mathbb{Q}^3$，构造四元数 $q(\mathbf{u}) := 1 + u_x\mathbf{i} + u_y\mathbf{j} + u_z\mathbf{k} \in \mathbb{H}(\mathbb{Q})$（模方 $\lVert q(\mathbf{u})\rVert^2 = 1 + \lVert\mathbf{u}\rVert^2$）。利用 $\overline{q(\mathbf{u})}^{-1} = q(\mathbf{u})/\lVert q(\mathbf{u})\rVert^2$，希尔伯特定理 90 乘法上边缘自动将无界平直 $\mathbb{Q}^3$ 零根号地折叠进单位有理三维球面 $S^3(\mathbb{Q})$：
+末一等式来自 $c=x^{-1}y$ 为单位四元数，$x^{-1}[y,x,y]=c^2$，$\operatorname{Re}(c^2)=2(\operatorname{Re}c)^2-1$。这就是 §39.1 的往返律在符号商上的读数含义。
+
+实射影模型的确切冻结结论是该三元比较结构非交换、链连通、触零且读数完备，存在 $r$ 维特征实现当且仅当 $10\le r$，且每点有两个不同点与其读数为零（[`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)）。所以其最小特征秩为十，母公理法则 (III) 则要求五。
+
+**有理限制与完备性（手工推导）。** 有理射影空间 $P_{\mathbb{Q}}=\mathbb{QP}^3$ 是 $P$ 的稠密子集（以有理坐标逼近任意实非零代表元）。取非零有理代表元 $p,q$，实归一化即得 $\kappa_P([p],[q])=\langle p,q\rangle^2/(\lVert p\rVert^2\lVert q\rVert^2)$，迁移由 $[p\bar q r]$ 给出（用逆元只改变标量）。实双覆盖 $S^3\to P$ 在有理射线上的限制仍取实单位代表元。有理双叶则用本原整向量的两个符号编码，即 $(\mathbb{Q}^4\setminus\{0\})/\mathbb{Q}_{>0}$。例如 $[1:1:0:0]$ 的单位代表元有无理坐标，故 $S^3(\mathbb{Q})\to P_{\mathbb{Q}}$ 只覆盖有理单位代表元存在的射线。十维对称矩阵特征 $qq^\top/\lVert q\rVert^2$（其 Frobenius 内积即射影读数） 在有理限制上仍有十个线性无关见证：四个坐标轴及六条 $[3e_i+4e_j]$（$i<j$），后六条各提供唯一非零非对角项。因此有理限制的特征秩也为十。
+
+取 $r_n\in\mathbb{Q}$ 且 $r_n\to\sqrt2$，令 $p_n=[1:r_n:0:0]$。在 $P$ 中 $p_n\to u=[1:\sqrt2:0:0]$，读数连续，故 $\kappa_P(p_m,p_n)\to1$ 对充分大的 $m,n$ 一致。若有 $a\in P_{\mathbb{Q}}$ 使 $\kappa_P(p_n,a)\to1$，则 $\kappa_P(u,a)=1$，由柯西–施瓦茨等号条件得 $a=u$。但任何非零有理代表元的第二坐标与第一坐标之比须为 $\sqrt2$，矛盾。这正是读数完备性的反例（[`ReadingComplete`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.ReadingComplete) 的双指标柯西条件）。实射影模型读数完备，有理限制缺少这列序列的极限。秩十与这一缺失分别违反母公理的法则 (III) 与载体完备条件。
+
+**平方折叠与两种半读数（手工推导）。** 定义 $\Phi([q])=q^2/\lVert q\rVert^2$，非零代表元乘任意非零标量均不改变结果，且模方可乘性使结果为单位四元数。因此 $\Phi\circ\pi(x)=x^2$，对有理射线 $\Phi([q])\in S^3(\mathbb{Q})$，无需开根号。取 $c=\bar p q$，$\operatorname{Re}c=\langle p,q\rangle$ 且 $\lVert c\rVert^2=\lVert p\rVert^2\lVert q\rVert^2$，便有
+
+$$
+\kappa_A(1,\Phi([\bar p q]))=\frac{(\operatorname{Re}c)^2}{\lVert c\rVert^2}=\kappa_P([p],[q]).
+$$
+
+在 $w\ne0$ 的射影图册取 $q=[1:\mathbf{u}]$，折叠为下列 II 的凯莱公式，其逆为 $\mathbf{u}=\operatorname{Im}Q/(1+\operatorname{Re}Q)$（$Q\ne-1$），所以图册与 $S^3\setminus\{-1\}$ 双射，限制到有理点仍双射。整个射影赤道 $w=0$ 经 $\Phi$ 压到 $-1$，两者是喉道的射影与折叠坐标。射影读数自身的倍弧律另有精确冻结结论，对非零整四元组 $a,b:\mathrm{Quad4}$，[`geodesic_doubling_kappa`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_kappa) 给出 $\kappa(a,\operatorname{triad}(b,a,b))\approx (2\kappa(a,b)-1)^2$（$\operatorname{triad}(b,a,b)=b\bar a b$，`IntRatio.Equivalent`）。清分母并利用齐次性即得到有理射线上的 $\kappa_P(a,[b,a,b])=T(\kappa_P(a,b))$，与 §39.6 的倍角式同形。
+
+母读数的半值点 $\kappa_A(1,x)=\frac12$ 在 $\pi$ 下给出 $\kappa_P([1],\pi x)=T(\frac12)=0$。RFOG 腰环 $\kappa^*=\frac12$ 指 $\kappa_P([1],[1:\mathbf{u}])=1/(1+\lVert\mathbf{u}\rVert^2)=\frac12$，即 $\lVert\mathbf{u}\rVert=1$；经 $\Phi$ 得到母球的半值赤道 $\kappa_A(1,\Phi([1:\mathbf{u}]))=\frac12$。两处半值由平方折叠对应，对径商将母半值对应到射影零值。
+
+以下 I、II、III 是从母模型导出的有理表示、平方折叠和格拉姆正性，IV、V 则为 RFOG 的模型条件（`MODEL`），包括选定的有限分辨率与观察协议。
+
+1. **I（导出：无外射影旋量底空间与双覆叠）**：取 $\mathbb{T}_3(\mathbb{Q})=(\mathbb{Q}^4\setminus\{\mathbf{0}\})/\mathbb{Q}^\times\cong\mathbb{QP}^3$，用本原齐次整四元数射线 $[w:x:y:z]$（$[q]=[-q]$）及其带号双叶 $\widetilde{\mathbb{T}}_3(\mathbb{Q})$ 编码。沿用上述射影读数 $\kappa=\kappa_P\in\mathbb{Q}\cap[0,1]$；
+
+2. **II（导出：四元数希尔伯特 90 凯莱折叠图册与 $\mathbb{F}_{64}$ 紧化）**：对局部有理三维坐标 $\mathbf{u} = (u_x, u_y, u_z) \in \mathbb{Q}^3$，构造四元数 $q(\mathbf{u}) := 1 + u_x\mathbf{i} + u_y\mathbf{j} + u_z\mathbf{k} \in \mathbb{H}(\mathbb{Q})$（模方 $\lVert q(\mathbf{u})\rVert^2 = 1 + \lVert\mathbf{u}\rVert^2$）。利用 $\overline{q(\mathbf{u})}^{-1} = q(\mathbf{u})/\lVert q(\mathbf{u})\rVert^2$，希尔伯特定理 90 乘法上边缘自动将无界平直 $\mathbb{Q}^3$ 零根号地折叠进除南极外的单位有理三维球面 $S^3(\mathbb{Q})$：
 
    $$
    \Phi(\mathbf{u}) \;:=\; q(\mathbf{u})\,\overline{q(\mathbf{u})}^{-1} \;=\; \frac{q(\mathbf{u})^2}{\lVert q(\mathbf{u})\rVert^2} \;=\; \left(\frac{1 - \lVert\mathbf{u}\rVert^2}{1 + \lVert\mathbf{u}\rVert^2},\;\; \frac{2\mathbf{u}}{1 + \lVert\mathbf{u}\rVert^2}\right) \;\in\; S^3(\mathbb{Q}),
    $$
 
-   补入无穷远单点视界喉道 $\mathfrak{t}_\infty := (-1, 0, 0, 0)$ 并叠合太极—克莱因不可定向奇偶商，即生成[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md) 的有限有理折叠分辨率空间 $\mathbb{F}_{64}$；
+   补入无穷远单点视界喉道 $\mathfrak{t}_\infty := (-1, 0, 0, 0)$ ，再选取太极—克莱因不可定向奇偶商与有限分辨率（`MODEL`），即生成[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md) 的有限有理折叠分辨率空间 $\mathbb{F}_{64}$；
 
-3. **公理 III（格拉姆严格外凸正性公理）**：任意有限组射线的有理巴格曼—格拉姆矩阵满足半正定性 $\det\mathbf{G}_n \ge 0$，且八分弧元 $\mathcal{E}_{1/8}$ 上任意三枚线性无关锚点满足严格正性 $\det\mathbf{G}_3 > 0$（正交半步基准见证为 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 的 $\frac{1}{4}$），在纯有理代数内强制每一块圆弧面片处处严格向外鼓起（[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)）；
+3. **III（导出：格拉姆正性）**：任意有限组非零有理代表元的归一化实内积格拉姆矩阵 $\mathbf{G}_n$ 半正定，故 $\det\mathbf{G}_n\ge0$（手工推导：它是归一化向量的内积矩阵）。三枚非零整四元组的归一化格拉姆行列式非负由 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg) 给出（`IntRatio.Le`）。八分片上线性无关三锚点的行列式严格为正，正交半步见证为 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 的 $\frac14$。射影平方核自身的格拉姆半正定性则来自十维二次特征内积，圆弧面片外凸的模型解释见 [§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)；
 
-4. **公理 IV（三阶幂零射流与 $L_{\max} = 3$ 幂等停机锁）**：无穷小局部微分运算定义在二阶有理射流商环 $\mathcal{J}_2(\mathbb{Q}) := \mathbb{Q}[\eta]/(\eta^3)$ 上（$\eta^3 \equiv 0$，[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)），与单帧四叉细分深度上限 $L_{\max} = 3$（自指分辨率底线 $\varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8}$，$4^3 = 64$ 凸胞，[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）同步封顶，杜绝高阶奥斯特罗格拉茨基不稳定与紫外无限细分；
+4. **公理 IV（三阶幂零射流与 $L_{\max} = 3$ 幂等停机锁）**：无穷小局部微分运算定义在二阶有理射流商环 $\mathcal{J}_2(\mathbb{Q}) := \mathbb{Q}[\eta]/(\eta^3)$ 上（$\eta^3 \equiv 0$，[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)），与单帧四叉细分深度上限 $L_{\max} = 3$（自指分辨率底线 $\varepsilon_{\mathrm{self}} = 2^{-3} = \frac{1}{8}$，$4^3 = 64$ 凸胞，[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）配合，深度三为模型选定的单帧封顶条件；
 
-5. **公理 V（恒定带宽内部观察者与自指腰环锁）**：每一位内部观察者是一组有限三元数据 $\mathfrak{O} = (a, \Pi_{\mathcal{A}}, \eta)$——注视焦点旋量 $a \in \widetilde{\mathbb{T}}_3(\mathbb{Q})$、正交测量基投影代数 $\Pi_{\mathcal{A}}$ 与有理注意力捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$——其全局比较速率预算恒为 $\mathcal{R}_\Omega \equiv 1$，无外层根自指均衡点唯一锁定黎曼—凯莱自对偶腰环 $\kappa^* = 1 - \kappa^* = \frac{1}{2}$（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）。
+5. **公理 V（恒定带宽内部观察者与自指腰环锁）**：每一位内部观察者是一组有限三元数据 $\mathfrak{O} = (a, \Pi_{\mathcal{A}}, \eta)$——注视焦点旋量 $a \in \widetilde{\mathbb{T}}_3(\mathbb{Q})$、正交测量基投影代数 $\Pi_{\mathcal{A}}$ 与有理注意力捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$——其全局比较速率预算恒为 $\mathcal{R}_\Omega \equiv 1$，无外层根自指均衡点唯一锁定黎曼—凯莱自对偶腰环 $\kappa^*=\kappa_P([1],[1:\mathbf{u}])=1-\kappa^*=\frac12$（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）。
 
-下表汇总 `RFOG` 五公理的核心有理数学对象、所革除的连续统预设与冻结形式锚点：
+下表汇总 `RFOG` 五项结构与条件的核心有理数学对象、所革除的连续统预设与冻结形式锚点：
 
 | `RFOG` 公理 | 纯有理核心数学对象 | 革除的传统连续统脚手架 | 冻结形式核验锚点 |
 | :--- | :--- | :--- | :--- |
-| **公理 I：无外旋量底空间** | $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$，双覆叠 $\widetilde{\mathbb{T}}_3(\mathbb{Q})$，$\kappa(p,q)$ | 外部绝对坐标原点与实无理连续统 $\mathbb{R}^4$ | [`exists_unitQuaternion_equiv`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonIsomorphism.exists_unitQuaternion_equiv)、[`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five) |
-| **公理 II：希尔伯特 90 折叠** | $\Phi(\mathbf{u}) = q(\mathbf{u})\overline{q(\mathbf{u})}^{-1} \in S^3(\mathbb{Q})$，喉道 $\mathfrak{t}_\infty \to \mathbb{F}_{64}$ | 无界欧氏距离发散与平方根归一化 | [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md) |
-| **公理 III：格拉姆外凸正性** | $\det\mathbf{G}_n \ge 0$，八分弧元三锚点 $\det\mathbf{G}_3 > 0$ | 平直切线折角棱与零体积退化塌缩 | [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)（$= \frac{1}{4}$） |
+| **I（导出）：无外旋量底空间** | $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$，双覆叠 $\widetilde{\mathbb{T}}_3(\mathbb{Q})$，$\kappa(p,q)$ | 外部绝对坐标原点与实无理连续统 $\mathbb{R}^4$ | 实商 [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)，有理限制为手工推导 |
+| **II（导出）：希尔伯特 90 折叠** | $\Phi(\mathbf{u}) = q(\mathbf{u})\overline{q(\mathbf{u})}^{-1} \in S^3(\mathbb{Q})$，喉道 $\mathfrak{t}_\infty \to \mathbb{F}_{64}$ | 无界欧氏距离发散与平方根归一化 | 手工推导，[§30.13](ch30-s13-cayley-klein-folded-resolution-space-f64.md) |
+| **III（导出）：格拉姆外凸正性** | $\det\mathbf{G}_n \ge 0$，八分弧元三锚点 $\det\mathbf{G}_3 > 0$ | 平直切线折角棱与零体积退化塌缩 | [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg) · [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)（$= \frac{1}{4}$） |
 | **公理 IV：三阶幂零与停机** | $\mathcal{J}_2(\mathbb{Q}) = \mathbb{Q}[\eta]/(\eta^3)$，$L_{\max} = 3$，$\varepsilon_{\mathrm{self}} = \frac{1}{8}$ | 无限阶泰勒余项与紫外动量截断 $\Lambda_{\mathrm{UV}} \to \infty$ | [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) |
 | **公理 V：恒定带宽观察者** | $\mathfrak{O} = (a, \Pi_{\mathcal{A}}, \eta)$，$\mathcal{R}_\Omega \equiv 1$，腰点 $\kappa^* = \frac{1}{2}$ | 上帝视角外部读数器与人为波包坍缩公设 | [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`unread_state_orthogonal_projection`](lean:D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection) |
 
-无需引入任何连续流形极限，仅从公理 I–II 出发即可在纯有理代数中严格导出 $\mathbb{F}_{64}$ 的**三项内禀微分与共形几何性质**（`手工推导`）：
+无需引入任何连续流形极限，仅从导出的 I–II 出发即可在纯有理代数中严格导出 $\mathbb{F}_{64}$ 的**三项内禀微分与共形几何性质**（`手工推导`）：
 
 1. **雅可比阻尼闭式度规、宇观—微观倒数反演等距对偶与 $r \ge 15$ 单格喉道吸收**：将折叠映射 $\Phi(\mathbf{u}), \Phi(\mathbf{v}) \in S^3(\mathbb{Q})$ 代入四分之一弦距平方 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{1 - \langle\Phi(\mathbf{u}), \Phi(\mathbf{v})\rangle}{2}$，分子展开 $(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2) - (1-\lVert\mathbf{u}\rVert^2)(1-\lVert\mathbf{v}\rVert^2) - 4\mathbf{u}\cdot\mathbf{v} = 2\lVert\mathbf{u}-\mathbf{v}\rVert^2$，立即化简为无根号有理闭式：
 
@@ -194,10 +221,10 @@
 
 ## 39.12.3 计算工程范式（Octarcon-64）、三项观测方案与认识论边界 {#sec-ch39-42-3}
 
-我们将 `RFOG` 五公理体系、中央凹旋子联络与有理贝尔—齐雷尔松纠缠律正式凝练为统一模型定义，并在具体整数基准上完成全链路算术核验：
+我们将 `RFOG` 的五项结构与条件、中央凹旋子联络与有理贝尔—齐雷尔松纠缠律正式凝练为统一模型定义，并在具体整数基准上完成全链路算术核验：
 
 ::: {.definition #def-ch39-rfog-five-axiom-and-foveal-spinor-model title="有理折叠弧元几何动力学（RFOG）五公理、中央凹旋子联络与有理贝尔阶梯模型（MODEL）"}
-在无边界射影三元载体 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 及其折叠分辨率空间 $\mathbb{F}_{64}$ 上，定义**有理折叠弧元几何动力学（`RFOG`）**（标为 **`MODEL`**）为满足公理 I–V 的离散旋量—密度几何动力学系统：其观察者重定心联络与单胞 `64 = 56 + 8` 勾股贝尔关联同步由以下一对零无理数主律统摄：
+在有理射影三元载体 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 及其折叠分辨率空间 $\mathbb{F}_{64}$ 上，定义**有理折叠弧元几何动力学（`RFOG`）**（标为 **`MODEL`**）为采用导出的 I–III 并满足模型条件 IV–V 的离散旋量—密度几何动力学系统：其观察者重定心联络与单胞 `64 = 56 + 8` 勾股贝尔关联同步由以下一对零无理数主律统摄：
 
 $$
 p \ominus_{\mathcal{Q}} a \;:=\; \overline{a}\cdot p \quad\Bigl(\kappa(p\ominus_{\mathcal{Q}} a,\, q\ominus_{\mathcal{Q}} a) \equiv \kappa(p,q)\Bigr), \qquad \langle\mathcal{C}\rangle_\eta \;=\; \frac{a + b}{c}(2 - \eta), \qquad \mathcal{P}(\eta) + S_\Omega(\eta) \;\equiv\; 1.
@@ -262,7 +289,7 @@ $$
 
 2. **第二层——外部经典文献与有限精确算术边界（`文献结果` + `手工推导` / `NUM`）**：循环域乘法上边缘希尔伯特定理 90 源出 D. Hilbert（*Jahresber. Deutsch. Math.-Verein.* **4**, 175–546, 1897, Satz 90）；旋量与扭量几何及非共线洛伦兹助推自旋进动见 É. Cartan（1913）、P. A. M. Dirac（1928）、R. Penrose（1967）、L. H. Thomas（*Nature* **117**, 514, 1926）与 E. P. Wigner（*Ann. of Math.* **40**, 149–204, 1939）；局域隐变量不等式、量子齐雷尔松界与对合算符平方代数见 J. S. Bell（*Physics* **1**, 195–200, 1964）、J. F. Clauser, M. A. Horne, A. Shimony & R. A. Holt（*Phys. Rev. Lett.* **23**, 880–884, 1969）、B. S. Cirel'son［Tsirelson］（*Lett. Math. Phys.* **4**, 93–100, 1980）与 L. J. Landau（*Phys. Lett. A* **120**, 54–56, 1987），二进制浮点与锥形精度替代格式见 `IEEE Std 754` 及 J. L. Gustafson & I. T. Yonemoto（2017），以上归入 **`文献结果`**；而四元数希尔伯特 90 折叠度规闭式、倒数反演等距、中央凹共轭联络、单胞 $\mathbb{Q}^8$ 上勾股 CHSH 迹公式与 [@ex-ch39-rfog-foveal-transport-and-pell-chsh-audit] 全部有理账本属 **`手工推导` / `NUM`**；
 
-3. **第三层——模型及其观测方案（`MODEL`）**：`RFOG` 五公理（[@def-ch39-rfog-five-axiom-and-foveal-spinor-model]）和 `Octarcon-64` 工程范式属于这一层。上表给出三项观测方案，本节目前没有无拟合、可用来区分模型与标准理论的定量预测。CHSH 项已能从给定的 $C$ 计算，回声和低多极矩项还需要上表所列的动力学及观测输入。
+3. **第三层——模型及其观测方案（`MODEL`）**：`RFOG` 的动力学模型（[@def-ch39-rfog-five-axiom-and-foveal-spinor-model]）和 `Octarcon-64` 工程范式属于这一层。上表给出三项观测方案，本节目前没有无拟合、可用来区分模型与标准理论的定量预测。CHSH 项已能从给定的 $C$ 计算，回声和低多极矩项还需要上表所列的动力学及观测输入。
 
 4. **第四层——四大红色未闭合开放问题（`OPEN`）**：
    - 不预设单胞内部三刀张量积分解、直接从类空分离多枚原胞比较动力学涌现非定域贝尔违背（承接[§30.12.4](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-4)）；
