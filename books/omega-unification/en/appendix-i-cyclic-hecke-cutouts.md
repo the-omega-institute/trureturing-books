@@ -224,7 +224,56 @@ $$
 
 Taking absolute ideal norms and using $D_X=D_k^{[X:k]}N_{k/\mathbb Q}(\mathfrak d_{X/k})$ yields $D_{F_3}/D_E=D_k^{15}N_{k/\mathbb Q}(\mathfrak f_k(\eta))=q_H$. The base discriminant powers cannot be omitted for general $k$. Quadratic conductor-discriminant gives $\mathfrak f_\psi=\mathfrak d_{E_2/F_2}$; the discriminant tower $D_{E_2}=D_{F_2}^2N_{F_2/\mathbb Q}(\mathfrak f_\psi)$ proves the remaining equalities. These use the classical Artin conductor and conductor-discriminant theorems ([Serre, Local Fields, VI §§2–3](https://doi.org/10.1007/978-1-4757-5673-9)); the preceding zero argument does not supply Lean verification of these arithmetic interfaces.
 
-The same direct sum controls infinity. Use $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ and $\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)=\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)$, with $\Lambda_X(s)=D_X^{s/2}\Gamma_{\mathbb R}(s)^{r_1(X)}\Gamma_{\mathbb C}(s)^{r_2(X)}\zeta_X(s)$ and the corresponding primitive Hecke completion. Then $\Lambda_{F_3}=\Lambda_H\Lambda_E$ as a meromorphic identity, without pointwise division at poles. For $k=\mathbb Q$, complex conjugation $c$ is trivial or an involution; the three representations have involution traces $0,-1,1$. The two real-shift multiplicities are $(\dim U\pm\operatorname{tr}c)/2$, giving
+These characters also give arithmetic bounds that include wild ramification, still by a manual derivation (`ARGUED`):
+
+$$
+\begin{aligned}
+D_E^3&\le q_H\le\frac{D_E^5}{D_k^{10}},\\
+D_E^4&\le D_{F_3}\le\frac{D_E^6}{D_k^{10}}.
+\end{aligned}
+$$
+
+More strongly, there are integral ideal divisibilities
+
+$$
+\mathfrak d_{E/k}^3\mid\mathfrak f_k(\eta)
+\mid\mathfrak d_{E/k}^5.
+$$
+
+For the proof, put $\Pi=\operatorname{Ind}_A^G1$, the five-point permutation representation. Its trace counts fixed points in the natural action. The quadratic extension also gives $\operatorname{Ind}_{\ker\psi}^G1=\operatorname{Ind}_W^G1+\eta$; at element orders $1,2,3,5$, the two permutation characters have values $(30,2,0,0)$ and $(15,3,0,0)$. These count fixed cosets: an involution has centralizer of order four, while $\ker\psi$ and $W$ contain one and three involutions; neither subgroup contains elements of order three or five. Thus
+
+| Element order | $1$ | $2$ | $3$ | $5$ |
+| --- | ---: | ---: | ---: | ---: |
+| $\operatorname{tr}\Pi(g)$ | 5 | 1 | 2 | 0 |
+| $\operatorname{tr}\eta(g)$ | 15 | -1 | 0 | 0 |
+
+Both classes of five-cycles have the displayed values. For any subgroup $\Delta\le G$, let $n_j(\Delta)$ count its elements of order $j$, and put $b_\Delta=5-\dim\Pi^\Delta$ and $a_\Delta=15-\dim\eta^\Delta$. Character averaging gives invariant dimensions, so
+
+$$
+\begin{aligned}
+a_\Delta-3b_\Delta
+ &=\frac{4n_2(\Delta)+6n_3(\Delta)}{|\Delta|}\ge0,\\
+5b_\Delta-a_\Delta
+ &=\frac{4n_2(\Delta)+10n_5(\Delta)}{|\Delta|}\ge0.
+\end{aligned}
+$$
+
+The first difference vanishes exactly for trivial $\Delta$ or $C_5$, and the second exactly for trivial $\Delta$ or $C_3$: after the numerator excludes other element orders, apply Cauchy's theorem and $|\Delta|\mid60$. Summing with the original lower ramification weights gives
+
+$$
+\begin{aligned}
+a_v(\eta)-3a_v(\Pi)
+ &=\frac{\sum_{i\ge0}(4n_2(G_i)+6n_3(G_i))}{|G_0|}\ge0,\\
+5a_v(\Pi)-a_v(\eta)
+ &=\frac{\sum_{i\ge0}(4n_2(G_i)+10n_5(G_i))}{|G_0|}\ge0.
+\end{aligned}
+$$
+
+Since $\mathfrak f_k(\Pi)=\mathfrak d_{E/k}$, this proves the ideal divisibilities at every prime, including wild ones. Combining $D_E=D_k^5N_{k/\mathbb Q}(\mathfrak d_{E/k})$ with the preceding normalization of $q_H$, the two integral ideal quotients have norms $q_H/D_E^3$ and $D_E^5/(D_k^{10}q_H)$, both positive integers. Thus $D_E^3\mid q_H$ and $D_k^{10}q_H\mid D_E^5$; over $k=\mathbb Q$ this is $D_E^3\mid q_H\mid D_E^5$. Multiplying by $D_E$ proves the bounds for $D_{F_3}$.
+
+At a ramified prime the $i=0$ weight is one. Hence the lower bound for $q_H$ is an equality exactly when every ramified finite prime of $M/k$ has inertia $C_5$, and the upper bound exactly when all have inertia $C_3$. Sufficiency uses that every higher ramification group lies in inertia. With no finite ramification, both conditions are vacuous and the endpoints coincide. The local constants $3,5$ are attained already by tame inertia $C_5,C_3$, with $(a_v(\eta),a_v(\Pi))=(12,4),(10,2)$, respectively. Actual cyclic local extensions realize these cases, for example $\mathbb Q_{11}(11^{1/5})/\mathbb Q_{11}$ and $\mathbb Q_7(7^{1/3})/\mathbb Q_7$: Hensel lifting places the needed roots of unity in the base fields, and the defining polynomials are Eisenstein. This proves local conductor optimality without asserting globally extremal $A_5$ number fields. These arithmetic conclusions require neither GRH nor complex strip continuation and supply no zero or runtime certification.
+
+With the finite-place bounds established, the same direct sum controls infinity. Use $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ and $\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)=\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)$, with $\Lambda_X(s)=D_X^{s/2}\Gamma_{\mathbb R}(s)^{r_1(X)}\Gamma_{\mathbb C}(s)^{r_2(X)}\zeta_X(s)$ and the corresponding primitive Hecke completion. Then $\Lambda_{F_3}=\Lambda_H\Lambda_E$ as a meromorphic identity, without pointwise division at poles. For $k=\mathbb Q$, complex conjugation $c$ is trivial or an involution; the three representations have involution traces $0,-1,1$. The two real-shift multiplicities are $(\dim U\pm\operatorname{tr}c)/2$, giving
 
 | $c$ | $F_3$ signature $(r_1,r_2)$ | Real gamma shifts of $H$ | $E$ signature $(r_1,r_2)$ |
 | --- | --- | --- | --- |

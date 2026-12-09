@@ -224,7 +224,56 @@ $$
 
 对理想取绝对范数，并用 $D_X=D_k^{[X:k]}N_{k/\mathbb Q}(\mathfrak d_{X/k})$，得到 $D_{F_3}/D_E=D_k^{15}N_{k/\mathbb Q}(\mathfrak f_k(\eta))=q_H$。基域的判别式幂在一般 $k$ 时不可省略。二次导子—判别式公式给出 $\mathfrak f_\psi=\mathfrak d_{E_2/F_2}$；再用判别式塔 $D_{E_2}=D_{F_2}^2N_{F_2/\mathbb Q}(\mathfrak f_\psi)$ 即得其余等式。这里使用经典 Artin 导子与导子—判别式定理（[Serre, Local Fields, VI §§2–3](https://doi.org/10.1007/978-1-4757-5673-9)）；这些算术接口不因前面的零点推导而获得 Lean 验证。
 
-无穷处也保留同一个直和。采用 $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$、$\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)=\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)$，并以 $\Lambda_X(s)=D_X^{s/2}\Gamma_{\mathbb R}(s)^{r_1(X)}\Gamma_{\mathbb C}(s)^{r_2(X)}\zeta_X(s)$ 及对应的本原 Hecke 完成式作归一化，则 $\Lambda_{F_3}=\Lambda_H\Lambda_E$。这是亚纯恒等式，不是在极点处作逐点相除。$k=\mathbb Q$ 时，复共轭 $c$ 为单位元或二阶元，三个表示在二阶元上的迹分别为 $0,-1,1$。以 $(\dim U\pm\operatorname{tr}c)/2$ 计算两种实移位的重数，得到
+这些角色还给出包含野分歧的算术界，仍为手工推导（`ARGUED`）：
+
+$$
+\begin{aligned}
+D_E^3&\le q_H\le\frac{D_E^5}{D_k^{10}},\\
+D_E^4&\le D_{F_3}\le\frac{D_E^6}{D_k^{10}}.
+\end{aligned}
+$$
+
+更强的结论是整理想整除关系
+
+$$
+\mathfrak d_{E/k}^3\mid\mathfrak f_k(\eta)
+\mid\mathfrak d_{E/k}^5.
+$$
+
+证明时置 $\Pi=\operatorname{Ind}_A^G1$，即五点置换表示。其迹是自然作用的不动点数。二次扩张的置换表示还给出 $\operatorname{Ind}_{\ker\psi}^G1=\operatorname{Ind}_W^G1+\eta$；两项的迹按元素阶数 $1,2,3,5$ 分别为 $(30,2,0,0)$ 与 $(15,3,0,0)$。这是陪集不动点计数：二阶元的中心化子有四元，而 $\ker\psi$、$W$ 分别有一个、三个二阶元；三阶与五阶元在这两个子群中均不存在。因此
+
+| 元素阶数 | $1$ | $2$ | $3$ | $5$ |
+| --- | ---: | ---: | ---: | ---: |
+| $\operatorname{tr}\Pi(g)$ | 5 | 1 | 2 | 0 |
+| $\operatorname{tr}\eta(g)$ | 15 | -1 | 0 | 0 |
+
+两类五循环有相同的表中数值。对任意子群 $\Delta\le G$，令 $n_j(\Delta)$ 为其 $j$ 阶元素数，并置 $b_\Delta=5-\dim\Pi^\Delta$、$a_\Delta=15-\dim\eta^\Delta$。角色平均给出不变空间维数，故
+
+$$
+\begin{aligned}
+a_\Delta-3b_\Delta
+ &=\frac{4n_2(\Delta)+6n_3(\Delta)}{|\Delta|}\ge0,\\
+5b_\Delta-a_\Delta
+ &=\frac{4n_2(\Delta)+10n_5(\Delta)}{|\Delta|}\ge0.
+\end{aligned}
+$$
+
+第一差为零当且仅当 $\Delta$ 平凡或为 $C_5$，第二差为零当且仅当它平凡或为 $C_3$：分子排除其他元素阶数后，由 Cauchy 定理与 $|\Delta|\mid60$ 即得。把两式按原来的低编号分歧权重求和，得到
+
+$$
+\begin{aligned}
+a_v(\eta)-3a_v(\Pi)
+ &=\frac{\sum_{i\ge0}(4n_2(G_i)+6n_3(G_i))}{|G_0|}\ge0,\\
+5a_v(\Pi)-a_v(\eta)
+ &=\frac{\sum_{i\ge0}(4n_2(G_i)+10n_5(G_i))}{|G_0|}\ge0.
+\end{aligned}
+$$
+
+由 $\mathfrak f_k(\Pi)=\mathfrak d_{E/k}$ 即得理想整除关系，包括所有野分歧素数。结合 $D_E=D_k^5N_{k/\mathbb Q}(\mathfrak d_{E/k})$ 与上面的 $q_H$ 归一化，两项整理想商的范数分别为 $q_H/D_E^3$ 与 $D_E^5/(D_k^{10}q_H)$，都是正整数。因此 $D_E^3\mid q_H$ 且 $D_k^{10}q_H\mid D_E^5$；对 $k=\mathbb Q$，即 $D_E^3\mid q_H\mid D_E^5$。再乘以 $D_E$ 便得到 $D_{F_3}$ 的界。
+
+在分歧素数处，$i=0$ 的权重为一，所以 $q_H$ 的下界取等，当且仅当 $M/k$ 的每个分歧有限素处惯性群均为 $C_5$；上界取等，当且仅当它们均为 $C_3$。充分性使用所有高分歧群都包含于惯性群。没有有限分歧时，两条件均为空条件，两端相同。局部常数 $3,5$ 已分别在温和惯性 $C_5,C_3$ 时取到：$(a_v(\eta),a_v(\Pi))$ 为 $(12,4)$、$(10,2)$。这些确有循环局部扩张实现，例如 $\mathbb Q_{11}(11^{1/5})/\mathbb Q_{11}$ 与 $\mathbb Q_7(7^{1/3})/\mathbb Q_7$；所需单位根由 Hensel 提升位于基域，相应多项式为 Eisenstein 多项式。这里只断言局部导子界最优，不断言存在达到全局等号的 $A_5$ 数域。这些算术结论不需要 GRH 或复临界带延拓，也不提供零点或运行时间的认证。
+
+有限处的界确定之后，无穷处仍保留同一个直和。采用 $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$、$\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)=\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)$，并以 $\Lambda_X(s)=D_X^{s/2}\Gamma_{\mathbb R}(s)^{r_1(X)}\Gamma_{\mathbb C}(s)^{r_2(X)}\zeta_X(s)$ 及对应的本原 Hecke 完成式作归一化，则 $\Lambda_{F_3}=\Lambda_H\Lambda_E$。这是亚纯恒等式，不是在极点处作逐点相除。$k=\mathbb Q$ 时，复共轭 $c$ 为单位元或二阶元，三个表示在二阶元上的迹分别为 $0,-1,1$。以 $(\dim U\pm\operatorname{tr}c)/2$ 计算两种实移位的重数，得到
 
 | $c$ | $F_3$ 的签名 $(r_1,r_2)$ | $H$ 的实 gamma 移位 | $E$ 的签名 $(r_1,r_2)$ |
 | --- | --- | --- | --- |
