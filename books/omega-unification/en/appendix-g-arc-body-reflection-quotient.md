@@ -815,3 +815,50 @@ $$
  L_{a,b}(\eta)=\frac1{b-a}\int_a^b f_{\sqrt x}(2\eta\sqrt x)\,dx.
 $$
 The data $L_{a,b}(\eta)$ for intervals within the squared interior of $I$ determine $\mathcal G_h$ for almost every $h$. For each positive rational $\eta$, the interval integrals determine $x\mapsto f_{\sqrt x}(2\eta\sqrt x)$ almost everywhere by Lebesgue differentiation. A countable intersection of these full-measure sets supplies the values for every positive rational $\eta$ at almost every height. Continuity of $f_h$ determines the values for every $t>0$, and $f'_{h,+}(t)=\mathcal G_h((t,\infty))$ recovers the tail. The limit as $t\downarrow0$ of the tail recovers the atom at zero.
+
+## Joint gap recovery at a fixed positive band {#ou-zeta-fixed-band-gap-law}
+
+Fix a closed interval $J\subset(0,1)$ of positive length. Use $K,C_J$ from the reciprocal contact formula. Under $z=\log v$ the probability measure $C_J^{-1}\mathbf1_K(v)\,dv/(1+v^2)$ becomes $dm(z)=(2C_J\cosh z)^{-1}\mathbf1_{\log K}(z)\,dz$. Compare two measurable families of gap laws that coincide off a compact height interval $I_0=[h_0,h_1]\subset(0,\infty)$. The observed scale interval $[A,B]$ contains $\{v^2h^2:v\in K,\ h\in I_0\}$ in its interior and lies in the range where the fixed-band formula applies. Write $L_{J;A,x}(t)$ for the fixed-band contact probability on the scale window $[A,x]$. The cumulative readings are $P_J(x,t)=(x-A)L_{J;A,x}(t)$ for $A\le x\le B$ and $t>0$.
+
+**Exact recovery.** Equality of the two cumulative functions implies equality of the gap laws almost everywhere in height, for arbitrary nonnegative gaps.
+
+Write $\mathcal H_h$ for the law of $s/(2h)$ and put
+$$
+ f_H(t)=\int\min(u,t)\,d\bigl(\mathcal H^{(1)}_{e^H}-\mathcal H^{(2)}_{e^H}\bigr)(u).
+$$
+
+In the fixed-band formula substitute $y=v^2 h^2$ at each $v\in K$, where $y$ is scale. The factor $2v^2h\,dh$ becomes $dy$, and the clipping argument becomes $t\sqrt y(1+v^{-2})$. At $y=e^{2H}$ and $v=e^z$ the height is $e^{H-z}$. Dividing the clipping argument by $2e^{H-z}$ gives $t\cosh z$. The resulting difference of the derivatives of the two prefixes at $x=e^{2H}$, divided by $2e^H$, is
+$$
+ D(H,t)=\int e^{-z} f_{H-z}(t\cosh z)\,dm(z).
+$$
+For each positive rational $t$, absolute continuity gives $D(H,t)=0$ for almost every $H$ in the observed interval. The right side vanishes outside the interval by the compact support in $H$ and the scale coverage assumption. The intersection of the full-measure height sets, and continuity of $D(H,\cdot)$, give $D(H,t)=0$ for every $t>0$ at almost every $H$.
+
+Let $\sigma_H$ be the difference of the two normalized gap laws restricted to $u>0$ and pushed forward by $\log u$. Then $\sigma(dH,d\tau)=dH\,\sigma_H(d\tau)$ is finite because $\|\sigma_H\|_{\rm TV}\le2$ and the height support is compact. The right derivative of $D(H,t)$ is
+$$
+ \int e^{-z}\cosh z\,\sigma_{H-z}\big((\log t+\log\cosh z,\infty)\big)\,dm(z).
+$$
+In fact, the right derivative of $\min(u,t)$ is $\mathbf1_{\{u>t\}}$ and the difference quotients are bounded by one, so dominated convergence applies twice. This derivative is the tail at $\log t$ of the conditional signed measure at $H$ of
+$$
+ \int e^{-z}\cosh z\,(S_z)_*\sigma\,dm(z),
+ \qquad S_z(H,\tau)=(H+z,\tau-\log\cosh z).
+$$
+The tails vanish at every threshold for almost every $H$, so this finite measure is zero. With Fourier convention $e^{-i(\xi H+\eta\tau)}$, its multiplier is $\int e^{-z}\cosh z\,e^{-i\xi z+i\eta\log\cosh z}\,dm(z)$. This is real analytic because the shifts are bounded and is positive at $(0,0)$. Its nonzero set is dense. The Fourier transform of $\sigma$ is continuous and vanishes on that set, hence everywhere. By Fourier uniqueness for finite measures, $\sigma=0$. This gives equality of the conditional positive-gap laws almost everywhere. The conditional masses are one, which also determines the atoms at zero.
+
+**Instability from a fixed positive band.** Even on unit-mean conditional laws supported on $[0,2]$, uniform prefix error on the entire tolerance axis cannot control joint $W_1$ with an exponent above $1/4$. Take the joint height marginal to be uniform in $h^2$ on $I_0$ as in the narrow-band result, and the distance to be $|h-h'|+|s-s'|$.
+
+Start with $s$ uniform on $[0,2]$ at every height, so $u=s/(2h)$ has conditional density $h\mathbf1_{[0,1/h]}$. Fix nonzero smooth cutoffs $\zeta$ and $\chi$ with supports inside $(\log h_0,\log h_1)$ and $(0,1/h_1)$ respectively. Set $v_n(u)=\chi(u)\cos(n\log u)$. Use opposite density perturbations $\pm c n^{-2}\zeta(H)\sin(nH)v_n''(u)$ with $c>0$ small. Their conditional masses and first moments are zero by integration by parts. They are uniformly bounded by $Cc$ because the gap cutoff is away from zero, so the baseline guarantees positivity. The identity $\int\min(u,t)v_n''(u)\,du=-v_n(t)$ gives $f_H(t)=-2c n^{-2}\zeta(H)\sin(nH)v_n(t)$.
+
+Apply the derivative formula and integrate with $dx=2e^{2H}dH$. Expanding the sine and cosine expresses the prefix difference as a sum of fixed multiples of the real or imaginary parts of
+$$
+ n^{-2}\int_{\log K}\int_{\frac12\log A}^{\frac12\log x}
+ b(H,z,t)e^{in[H-z\ \pm\ (\log t+\log\cosh z)]}\,dH\,dz ,
+$$
+where $b$ is a fixed smooth factor in $H,z$ times $\zeta(H-z)\chi(t\cosh z)$. The $H$ derivatives through order one and their first $z$ derivatives are uniformly bounded. The factor involving $t$ and its $z$ derivative vanish unless $t$ is in a fixed positive compact interval because $\log K$ is compact and $\chi$ is supported away from zero. Integrating by parts in $H$ gives $1/n$ in both boundary terms and the integral containing $\partial_H b$. In each of these terms integrate by parts in $z$ separately on the two component intervals of $\log K$. The $z$-phase derivative is $-1\pm\tanh z$, bounded away from zero on these intervals, and its first derivative is bounded. Every boundary and integral term is bounded by an additional $C_J/n$ uniformly in $x,t$. Thus the uniform prefix difference is $O_J(n^{-4})$.
+
+The test $n^{-1}\zeta(\log h)\sin(n\log h)v_n(s/(2h))$ has a Lipschitz constant uniformly bounded in $n$ since its derivatives are supported in a compact set with $h,u>0$. Its signed integral in absolute value is
+$$
+ 2c n^{-3}
+ \left(\int_{\log h_0}^{\log h_1}\frac{2e^{2H}}{h_1^2-h_0^2}\zeta(H)^2\sin^2(nH)\,dH\right)
+ \left(\int_0^\infty |v_n'(u)|^2\,du\right).
+$$
+The first integral tends to half its positive nonoscillatory counterpart. The second divided by $n^2$ tends to $\frac12\int_0^\infty\chi(u)^2/u^2\,du$ by expanding the derivative and using the variable $\log u$ in the oscillatory term. Therefore $W_1\ge c'/n$. The $O(n^{-4})$ data error excludes exponents above $1/4$. For any fixed finite collection of bands, the same perturbations satisfy the bound simultaneously, with the maximum of the finitely many constants, provided the scale interval covers each band.
