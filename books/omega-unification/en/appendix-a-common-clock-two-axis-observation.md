@@ -952,3 +952,28 @@ $$
 \exp\!\left[-\sum_i A_i(u-w)\right],
 $$
 where $A_i$ is extended homogeneously from axes. The negative log affinity of Poisson intensities is half the integral of their squared root difference. On each arc this difference occupies the strip between the two thresholds, of width $|h_e(u-w,s)|$. This recovers the directional Hellinger coefficient and gives a nondegenerate local experiment on the $1/n$ angle scale. Applying it to the common-clock words gives finite nontrivial separation when $n\theta$ tends to a positive finite constant for the one-pair versus two-pair comparison, and when $n\theta^2$ does so for the two opposite orders.
+
+## Heat blur and the transition to Gaussian angular readings
+
+Fix the same calibrated cutoff densities and apply spherical heat blur of time $h^2$, using the generator $\Delta$. At each cutoff take $n$ independent readings and let $h\to0$. Near an edge between values $c_{i,e}^\pm$, the profile at signed normal height $ht$ is
+$$
+q_{i,e}(t)=c_{i,e}^-+(c_{i,e}^+-c_{i,e}^-)\Phi(t/\sqrt2),
+$$
+where $\Phi$ is the standard normal distribution function. Write $L_{i,e}=\sqrt{q_{i,e}}$ and $g_e(v,s)=(v\times x_e(s))\cdot n_e(s)$. If the relative angle satisfies $d/h\to r\in(0,\infty)$, the sum of the single-cutoff Hellinger squares is
+$$
+\frac{h}{8\pi}\sum_{i,e}\int_e\int_{\mathbb R}
+     [L_{i,e}(t-rg_e(v,s))-L_{i,e}(t)]^2\,dt\,ds+o(h).
+$$
+The expansion is uniform on bounded $d/h$ intervals with the expression evaluated at $r=d/h$, and uniform in the axis $v$. The small-time heat kernel on the sphere tends on the $h$ scale to the planar Gaussian of covariance $2I$. Away from vertices the two cells tend to half-planes, giving the displayed profile. The rotated boundary has normal shift $dg_e(v,s)+O(d^2)$. The Gaussian upper bound controls the tails because the unblurred contrast is supported in a width-$d$ boundary tube. Removing arcs of length $\varepsilon$ at the vertices costs $O(\varepsilon h+h^2)$ within any fixed rescaled normal window. In the remaining strips the area element is $h(1+O(h))\,dt\,ds$, divided by $4\pi$ for normalized area. Taking the window large and then $\varepsilon$ small gives the integral. When $h/d\to0$ and $d\to0$, the unblurred coefficient $d\sum_i A_i(v)$ is recovered, since the heat perturbation of each root density is $O(\sqrt h)$ in $L^2$.
+
+If $nh\to\rho\in(0,\infty)$, use rotations $\exp([u]_\times/n)$ with $u$ bounded. The limit is the independent Poisson experiment on each edge times $\mathbb R$, with intensity $q_{i,e}((t-g_e(u,s))/\rho)/(4\pi)$ relative to $ds\,dt$. To see the two-way comparison, first restrict to $|t|\le B$ in the $1/n$ normal coordinate. The retained probabilities are $O(B/n)$, so the binomial-to-Poisson error is $O(B^2/n)$. The profile approximation gives convergence in $L^1$ of the intensities there. For the complement, reconstruct the unobserved samples from the baseline conditional law. The total contrast neglected in the vertex patches is $O_B(1/n)$ after multiplying by $n$. The Gaussian tube tail beyond $B/n$ makes the remaining reconstruction error tend to zero uniformly in bounded $u$ as $B\to\infty$. The same bound permits attaching baseline Poisson points outside $|t|\le B$. The total intensity on the full strip is infinite, and the difference of intensities is integrable. Its integral is zero after summing the edge fluxes at each cutoff, as in the unblurred proof. If $nh\to0$, the sample TV error of replacing the heat-blurred law by the unblurred law is $O(nh)$ and the step-intensity Poisson limit applies.
+
+If $d/h\to0$, the sum of the one-observation Hellinger squares instead equals $(d^2/h)[B(v,v)+o(1)]$, where the bilinear form is
+$$
+B(u,v)=\frac1{8\pi}\sum_{i,e}
+\left(\int_e g_e(u,s)g_e(v,s)\,ds\right)
+\left(\int_{\mathbb R} L_{i,e}'(t)^2\,dt\right).
+$$
+The rotation generator $X_v$ applied to the step density is a signed arc measure with density given by the jump times the normal speed, up to sign. Heating that measure and integrating the tangential Gaussian gives $hX_vp_{i,h}(s,ht)\to\pm(c_{i,e}^+-c_{i,e}^-)g_e(v,s)\Phi'(t/\sqrt2)/\sqrt2$. Gaussian bounds on the heated arc measure justify its squared integral and give $\|X_vp_{i,h}\|_\infty=O(h^{-1})$, $\|X_vp_{i,h}\|_2=O(h^{-1/2})$. A first spatial derivative of its heat kernel also gives $\|X_v^2p_{i,h}\|_2=O(h^{-3/2})$. The same last bound holds for the square root by positivity and the product estimate for the square of the first derivative. Thus the rotation Taylor remainder of the root density in $L^2$ is $O(d^2h^{-3/2})$, smaller than the leading scale $d/\sqrt h$. The profile derivative gives the displayed form, which is positive definite at the certified cutoffs.
+
+When $nh\to\infty$, use angular perturbation $\exp([u]_\times\sqrt{h/n})$. Under the baseline, the log likelihoods for any finite set of local parameters converge to $Z(u)-I(u,u)/2$, where $Z$ is centered Gaussian with covariance $I(u,v)=8B(u,v)$. The centered rotation score is bounded by $O(1/\sqrt{nh})$ per observation, and its aggregate covariance converges to $8B$ by the root-density formula. The second-derivative bound makes the centered difference between the true relative density contrast and the score negligible in the sum of $n$ observations. The squared relative contrasts have sum converging in probability to $I(u,u)$ by the same sup bound. The cubic log remainder tends to zero, proving the likelihood limit by the triangular-array central limit theorem. The resolved scale is therefore $1/n$ when $nh$ is bounded and $\sqrt{h/n}$ when it diverges. In the two common-clock comparisons these scales apply to the relative angles of order $\theta$ and $\theta^2$, respectively.
