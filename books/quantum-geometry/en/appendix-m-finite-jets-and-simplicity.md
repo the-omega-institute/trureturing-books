@@ -244,6 +244,132 @@ Thus, for $M\ge2$, among real polynomials of degree at most $M$, $M$ probes are 
 
 The bridge from finite positivity to zero localization here is complete root-count control, without assuming RH. A finite degree cannot be silently assigned to the completed Riemann function; infinite products require separate convergence, normalization and global spectral control. Simplicity remains another layer of information: positive definiteness can read it under a complete finite degree bound, whereas the preceding infinite real support can make every finite bank positive definite despite multiple zeros. Next, infinitely many exact samples supply a different completeness condition.
 
+## Why a root-mass budget saves one probe {#sec-appm-mass-budget-pick}
+
+The preceding minimal probe count concerns the uncentered $K_p$ alone. Using the complete integer degree bound as a mass budget saves one finite probe. This gives a direct bridge between finite Cauchy features, Schur complements and Nevanlinna reduction. The following remains a **complete manual derivation, without additional Lean verification**.
+
+First take the quadratic $p_s(z)=(z-a)^2+s$, with real $a,s$. At an upper-half-plane point $z$ that is not a root, put $H=h_{p_s}(z)$. Direct calculation gives
+
+$$
+\begin{aligned}
+K_{p_s}(z,z)&=\frac{2(|z-a|^2-s)}{|(z-a)^2+s|^2},\\
+K_{p_s}(z,z)-\frac{|H|^2}{2}&=\frac{-2s}{|(z-a)^2+s|^2}.
+\end{aligned}
+$$
+
+For $s>0$ there is a nonreal conjugate pair: the first line can remain positive, whereas the second is negative. At $s=0$ the repeated real root gives zero in the second line; for $s<0$ the two simple real roots give a positive value. The subtraction uses the known total degree two; its anchor is not arbitrary.
+
+Retain $C,W,h_p,K_p$ from the preceding section. Suppose $p$ has degree $N\le M$, where the integer $M\ge2$, and take $n\ge M-1$ distinct upper-half-plane probes avoiding the roots. Write $H_i=h_p(z_i)$ as a column vector $H$, and define
+
+$$
+G_M=K_p-\frac{HH^*}{M},\qquad
+A_M=\begin{pmatrix}K_p&-H\\-H^*&M\end{pmatrix}.
+$$
+
+Then $G_M\succeq0$ if and only if every root of $p$ is real. More precisely, if $d$ counts distinct roots and $q$ counts distinct nonreal conjugate pairs, the inertia in positive, negative, zero order is
+
+$$
+\operatorname{inertia}(G_M)=
+\begin{cases}
+(d-q-1,q,n+1-d),&N=M,\\
+(d-q,q,n-d),&N<M.
+\end{cases}
+$$
+
+Consequently, at $n=M-1$, $G_M\succ0$ if and only if all roots are real and simple and $N\in\{M-1,M\}$. With exact degree $M$, this gives a finite simplicity certificate; semidefiniteness alone still permits repeated real roots. Constant polynomials belong to the second case, with $d=q=0$ and $G_M=0$.
+
+**A constant feature row supplies one direction.** Let $\mathbf1$ be the all-ones column in root coordinates. The preceding factorization also gives
+
+$$
+\begin{aligned}
+CW\mathbf1&=-H,&\mathbf1^*W\mathbf1&=N,\\
+T&=\begin{pmatrix}C\\\mathbf1^*\end{pmatrix},&
+A_N&=TWT^*.
+\end{aligned}
+$$
+
+A polynomial satisfies $(iy)h_p(iy)\to-N$. Send an additional probe $iy$ to infinity and multiply its Cauchy feature row by $iy$: the row tends to the constant row because $(iy)/(iy-r_j)\to1$. The corresponding column is multiplied by $-iy$. Thus the bottom entry of $A_N$ is the actual total mass at infinity. When $M>N$, $A_M$ adds positive slack $M-N$; $M$ must not be called the actual total mass.
+
+If $d\ge2$ and $Tv=0$, then $\sum_jv_j=0$ and the rational function $\sum_jv_j/(z-r_j)$ vanishes at every probe. Multiplying by $\prod_j(z-r_j)$ gives a numerator whose leading coefficient is $\sum_jv_j=0$, so its degree is at most $d-2$. Its $n\ge d-1$ distinct nonpole zeros force it to vanish identically; evaluation at each $r_j$ then gives $v=0$. For $d=1$, the constant row proves injectivity directly. Hence $T$ has full column rank with one fewer finite probe than the ordinary Cauchy matrix.
+
+When $N=M$, $d\le M$, so the full-column-rank factorization and the same congruence argument as above give $\operatorname{inertia}(A_M)=(d-q,q,n+1-d)$. Explicit block elimination gives
+
+$$
+\begin{pmatrix}I&H/M\\0&1\end{pmatrix}
+A_M
+\begin{pmatrix}I&0\\H^*/M&1\end{pmatrix}
+=\operatorname{diag}(G_M,M).
+$$
+
+Removing the positive scalar pivot proves the first inertia formula. If $0<N<M$, integrality gives $d\le N\le M-1\le n$, so the ordinary $C$ already has full column rank. Now
+
+$$
+A_M=
+\begin{pmatrix}C&0\\\mathbf1^*&1\end{pmatrix}
+\operatorname{diag}(W,M-N)
+\begin{pmatrix}C&0\\\mathbf1^*&1\end{pmatrix}^{*}.
+$$
+
+This feature matrix also has full column rank: its top block first eliminates the root coordinates, and its bottom row then eliminates the slack coordinate. The positive slack adds one positive direction; removing the pivot $M$ proves the second formula. The case $N=0$ is direct. In both cases the negative index is exactly $q$, proving the real-rootedness criterion. At $n=M-1$, comparison of $d$ with the total degree $N$ gives the stated strictness and simplicity classification.
+
+**Every smaller prescribed centered bank can still miss a pair.** Fix $0\le n<M-1$ probes and use the preceding $p_s=((z-a)^2+s)\prod_{j=1}^{M-2}(z-b_j)$, with all real $a,b_j$ distinct. At $s=0$ there are $M-1$ distinct real supports. A row relation for $T$ corresponds to
+
+$$
+\alpha_\infty+\sum_{i=1}^n\frac{\alpha_i}{z_i-x}
+$$
+
+vanishing at these supports. Clearing its $n$ denominators gives a numerator of degree at most $n$ with at least $n+1$ zeros, hence the zero polynomial. Its value at infinity and its principal parts give every coefficient zero. Thus $T$ has full row rank; positive weights give $A_0\succ0$ and its Schur complement $G_{M,0}\succ0$. Continuity keeps both positive definite for sufficiently small $s>0$, although $p_s$ now has the nonreal pair $a\pm i\sqrt{s}$.
+
+For $n\ge1$, retain $\eta,\rho$ from above but set $\lambda_0=\lambda_{\min}(A_0)>0$. The same logarithmic-derivative difference bounds give
+
+$$
+\begin{aligned}
+\|A_s-A_0\|_{\rm op}&\le Bs,&
+B&=\frac4{\rho^3}\max\{n/\eta+1,n\},\\
+0<s&<\min\{\rho^2/2,\lambda_0/B\}.
+\end{aligned}
+$$
+
+The last line is a sufficient positivity budget. For $n=0$, the empty-bank criterion is vacuous and no undefined $\eta,\rho$ is used. This proves the sharp threshold $M-1$ for this centered semidefinite test, not a lower bound for every algorithm with coefficients or other data.
+
+**Covariance and reciprocal transformation.** When all roots are real and $N>0$, let $c_j$ be column $j$ of $C$ and put $\mu=-H/N$. Expansion gives
+
+$$
+\begin{aligned}
+G_N&=\sum_jm_j(c_j-\mu)(c_j-\mu)^*,\\
+G_M&=G_N+(1/N-1/M)HH^*.
+\end{aligned}
+$$
+
+Centering removes one total-mass direction. If every sampled $H_i\ne0$, define $g=-N/h_p-z=Np/p'-z$. Direct divided differences give
+
+$$
+K_g=N\operatorname{diag}(1/H_i)G_N\operatorname{diag}(1/H_i)^*.
+$$
+
+This expresses the same finite certificate as an infinity-normalized reciprocal Nevanlinna reduction; no novelty is claimed for that method. The augmented-bank criterion itself does not require $H_i\ne0$. Budget and probe count must be used together: in the quadratic example, replacing the anchor two by $\alpha>2$ while retaining one probe changes the centered scalar's numerator to $2(1-2/\alpha)|z-a|^2-2s$, which can again be positive for small $s>0$.
+
+**An infinite real spectrum rejects every finite budget.** Return to this page's infinite paired product and write $a_j=u_j^{-1/2}$. At $iy$,
+
+$$
+\begin{aligned}
+h_F(iy)&=iyd_F(y),&
+d_F(y)&=\sum_j\frac{2m_j}{a_j^2+y^2}>0,\\
+y^2d_F(y)&=\sum_j\frac{2m_jy^2}{a_j^2+y^2}\longrightarrow\infty.
+\end{aligned}
+$$
+
+Weighted summability makes every reading finite. The divergence needs no termwise asymptotic of an infinite total mass. For any finite set of supports, its summands increase to $2m_j$, and every omitted summand is nonnegative. Choose enough supports first and then take $y$ large enough: that finite prefix exceeds any prescribed bound. Monotonicity keeps it above the bound thereafter.
+
+Thus every fixed finite $M>0$ satisfies
+
+$$
+G_M(iy,iy)=d_F(y)\left(1-\frac{y^2d_F(y)}M\right)<0
+\quad\text{for all sufficiently large }y.
+$$
+
+For example, in the simple-real-zero paired product $a_j=j,m_j=1$, if $M$ is a positive integer and $y\ge M+1$, the first $M+1$ summands are each at least one, already proving negativity. The finite budget fails even when every zero is real and simple. This finite-dimensional bridge therefore supplies no finite root mass for $\Xi$: an actual arithmetic route needs a separately justified normalization or complete infinite-tail control. It neither decides actual zero multiplicities nor gives new Hecke, Dedekind or Artin GRH results. The next section's infinite exact sampling uses a different completeness premise.
+
 ## When infinitely many exact readings determine every multiplicity {#sec-appm-infinite-pick-uniqueness}
 
 The finite-sampling obstruction does not imply that infinite sampling also fails. Continue with the paired-product class above, write $a_j=u_j^{-1/2}$, and normalize the two functions being compared by $F(0)=G(0)=1$. Put
