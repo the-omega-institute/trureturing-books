@@ -84,6 +84,78 @@ $$
 **离目标最近的点与它的门字。** 门长 $L \le 10$ 时有 $64$ 个可达点。琥珀色的目标在 $\theta = 110^\circ$、$\varphi = 200^\circ$：离它最近的可达点由门字 $HTHTTTTTH$ 到达，相隔 $17.04^\circ$（品红的弧）；平直多面体在这个方向的支持高度 $h = 0.956$，与球皮之间的径向间隙 $1 - h = 0.044$（品红的半径段）。
 :::
 
+**小门长预算下的精确覆盖几何。** 取北极初态 $Z=(0,0,1)$，记 $X=(1,0,0)$、$Y=(0,1,0)$，并令 $d=\sqrt2$、$a=1/d$、$b=d-1$。Bloch 向量上的作用为
+
+$$
+H(x,y,z)=(z,-y,x),\qquad T(x,y,z)=(a(x-y),a(x+y),z).
+$$
+
+在词尾追加字母即最后施加该旋转。[有限轨道成员定理](lean:D5/S3/Geometry/FiniteGateOrbit/Covering.mem_orbit_iff) 将递推 $S_{L+1}=S_L\cup HS_L\cup TS_L$ 与长度至多为 $L$ 的门字终点精确等同，包含空字。记
+
+$$
+h_L(u)=\max_{s\in S_L}u\cdot s,\qquad m_L=\min_{\|u\|=1}h_L(u).
+$$
+
+原点位于凸包外部时，带符号的支撑余量 $m_L$ 可以为负。
+
+::: {.theorem #thm-gate-orbit-covering-support title="覆盖半径与中心球判据" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.coveringRadius_eq D5/S3/Geometry/FiniteGateOrbit/Covering.closedBall_subset_hull"}
+对于每个门长预算 $L\in\mathbb N$，
+
+$$
+\varepsilon_L=\arccos(m_L),\qquad
+\overline B(0,r)\subseteq P_L\iff r\le m_L\quad(r\ge0).
+$$
+:::
+
+::: proof
+在每个单位方向 $u$ 上，最小化到有限个单位状态的角距离等价于最大化内积。反余弦在 $[-1,1]$ 上递减，故在紧致球面上取最大角距离得到 $\arccos(m_L)$。凸包是紧致凸集，各单位方向上的支撑半空间边界由 $h_L(u)$ 给出，而中心球在每个单位方向的支撑高度均为 $r$。由支撑半空间分离得到包含关系的等价式。
+:::
+
+::: {.theorem #thm-gate-orbit-exact-margins title="六步以内的精确支撑余量" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.exact_margins"}
+对于 $L=0,1,\ldots,6$，带符号的精确支撑余量依次为
+
+$$
+-1,\quad -\frac1{\sqrt2},\quad -\frac1{\sqrt{5-2d}},\quad
+-\frac1{\sqrt{5+2d}},\quad 0,\quad
+\frac1{\sqrt7},\quad\frac1{\sqrt{5-2d}}.
+$$
+:::
+
+::: proof
+有限证书使用首次到达集合 $F_L=S_L\setminus S_{L-1}$，其中 $F_0=\{Z\}$，$S_{-1}=\varnothing$。最短门字的前缀不能由更短的门字到达同一中间状态，否则原门字也可缩短。因此 $F_{L+1}=(HF_L\cup TF_L)\setminus S_L$。应用两种精确坐标变换，得到下列各层新增状态。
+
+| $L$ | 新增状态 |
+| ---: | --- |
+| 0 | $Z$ |
+| 1 | $X$ |
+| 2 | $(a,a,0)$ |
+| 3 | $Y$、$(0,-a,a)$ |
+| 4 | $(-a,a,0)$、$-Y$、$(1/2,-1/2,a)$ |
+| 5 | $-X$、$(0,-a,-a)$、$(a,-a,0)$、$(a,0,a)$、$(a,1/2,1/2)$ |
+| 6 | $-Z$、$(-a,-a,0)$、$(1/2,-1/2,-a)$、$(0,a,a)$、$(1/2,1/2,a)$、$((1-a)/2,(1+a)/2,1/2)$ |
+
+当 $L=0,1,2,3$ 时，分别取 $v=Z,(1,0,1),(1,b,1),(1,1,1+d)$。对于每个状态都有 $v\cdot s\ge1$，且 $v/\|v\|^2\in P_L$。后一个事实来自满足 $v\cdot s=1$ 的状态的正系数组合。因此每个单位方向均满足 $h_L(u)\ge-1/\|v\|$，在 $-v/\|v\|$ 处取得等号。当 $L=4$ 时，$Y,-Y$ 使原点位于凸包中，而所有 $z$ 坐标非负。方向 $-Z$ 的支撑高度为零。
+
+当 $L=5$ 时，凸包包含原点的一个邻域。它包含 $\pm X,\pm Y,Z$，以及连接 $(0,-a,-a)$ 与 $Y$ 的线段上的负 $Z$ 方向一点。考虑极集 $Q_L=\{v: s\cdot v\le1\text{ 对所有 }s\in S_L\}$。$Q_L$ 中最大范数的倒数为 $m_L$。在 $L=5$ 时，上表状态给出 $|x|,|y|\le1$、$-d-y\le z\le1$ 和 $|x|\le d-y$。$y\le0$ 时平方范数至多为 $4$。$0\le y\le b$ 时至多为 $1+b^2+(d+b)^2=13-6d<7$。$b\le y\le1$ 时至多为 $(d-y)^2+y^2+(d+y)^2=4+3y^2\le7$。向量 $(b,1,-1-d)$ 满足全部极集约束，平方范数为 $7$。
+
+当 $L=6$ 时，两个极点与赤道八边形给出 $|z|\le1$、$|x|,|y|\le1$ 和 $|x|+|y|\le d$。在相应区间端点上最大化凸二次式，可得 $x^2+y^2\le1+b^2$。平方范数至多为 $5-2d$。向量 $(-1,b,-1)$ 满足全部极集约束并达到该界。这就证明了各个精确值。
+:::
+
+由首次到达的各层可得累积状态数 $1,2,3,5,8,13,19$。六步时的精确空球冠半径为 $\arccos(1/\sqrt{5-2\sqrt2})\approx47.27^\circ$，最坏方向之一与 $(-1,\sqrt2-1,-1)$ 平行。五步时半径为 $\arccos(1/\sqrt7)$。六步时的两极与赤道八边形已能证明与完整十九点轨道相同的覆盖半径。
+
+::: {.theorem #thm-gate-orbit-wrapping-thresholds title="原点进入凸包的最小门长" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.wrapping_thresholds"}
+对于每个 $L\in\mathbb N$，
+
+$$
+0\in P_L\iff L\ge4,\qquad
+0\in\operatorname{int}P_L\iff L\ge5.
+$$
+:::
+
+::: proof
+零至三步的带符号支撑余量为负，四步时为零，五步时为正。随着门长预算增加，凸包相互嵌套，因此原点进入凸包或者其内部后，该性质持续成立。
+:::
+
 5. **刘徽“三维割圆术”的教学类比与单态/全门误差区分**：公元三世纪中国数学家刘徽在《九章算术注》中创立“割圆术”，用内接正多边形的平直弦段逼近圆周（“割之弥细，所失弥少，割之又割，以至于不可割”）。在三维量子门编译中，随着门字预算 $L$ 递增，有限顶点层 $\mathcal{S}_L$、内接平直弦面层 $P_L$ 与外包光滑球面层 $S^2$ 构成了鲜明的**三维割圆术**图像（注：这纯粹是“用越来越细的离散弦面逼近光滑曲面”的几何教学类比，绝非声称古代割圆术已证明现代量子编译或给出 Solovay–Kitaev 误差指数）。最后务必牢记：单态球面覆盖误差 $\varepsilon_L$ 会放过绕初态 $\vv{r}_0$ 旋转的稳定子相位，因此不能直接代替整个门算子在 $\mathrm{PU}(2)/\mathrm{SU}(2)$ 上的算子范数编译误差 $\delta(U, V) = \min_{\varphi \in \mathbb{R}}\norm{U - e^{i\varphi}V}_{\mathrm{op}}$。
 
 ::: {.viz src="sphere-escape" preset="zu" height="500"}
