@@ -163,6 +163,87 @@ $$
 
 This also holds for every $F_n$, however large the inserted $M$. Finitely many shifted-function readings can also be included as extra samples in $W$. Neither the strict Hermite–Biehler inequality nor finite positive definite kernels alone require the unshifted zeros to be simple.
 
+## When a complete degree bound makes finite positivity decisive {#sec-appm-complete-degree-pick}
+
+Why can the preceding infinite support make every finite kernel strictly positive despite a multiple zero? Three questions must be separated: whether the total spectral size is known, whether every zero is real, and whether each zero is simple. For real polynomials with a complete degree bound, finite positivity does decide real-rootedness. The following is a **complete manual derivation, without additional Lean verification**; the polynomial need not be even here.
+
+Let a nonzero real polynomial $p$ have $d$ distinct complex roots $r_j$, with positive integer multiplicities $m_j$, including $q$ distinct nonreal conjugate pairs. Conjugation induces an involution $\sigma$ with $r_{\sigma(j)}=\overline{r_j}$ and $m_{\sigma(j)}=m_j$. Take $n$ distinct upper-half-plane probes $z_i$, none a root of $p$, and define
+
+$$
+\begin{aligned}
+h_p(z)&=-\frac{p'(z)}{p(z)}=-\sum_{j=1}^d\frac{m_j}{z-r_j},\\
+(K_p)_{ik}&=\frac{h_p(z_i)-\overline{h_p(z_k)}}{z_i-\overline{z_k}},\\
+C_{ij}&=\frac1{z_i-r_j},\qquad
+W_{jk}=\begin{cases}m_j,&k=\sigma(j),\\0,&k\ne\sigma(j).\end{cases}
+\end{aligned}
+$$
+
+The kernel denominator has imaginary part $\operatorname{Im}z_i+\operatorname{Im}z_k>0$. Reindexing the conjugated partial fractions and subtracting directly gives
+
+$$
+(K_p)_{ik}=\sum_j\frac{m_j}{(z_i-r_j)(\overline{z_k}-r_j)},
+\qquad K_p=CWC^*.
+$$
+
+**Conjugate pairs create negative directions; repeated real roots only change positive weights.** A real root gives $W$ a positive block $(m_j)$; a nonreal conjugate pair gives a block $\left(\begin{smallmatrix}0&m_j\\m_j&0\end{smallmatrix}\right)$ with eigenvalues $m_j,-m_j$. Thus $W$ has inertia $(d-q,q,0)$, counting positive, negative and zero eigenvalues in that order. Columns correspond to distinct roots; multiplicity must not be treated as distinct columns.
+
+When $n\ge d$, $C$ has full column rank. If $Cv=0$, multiply $\sum_jv_j/(z-r_j)$ by $Q(z)=\prod_j(z-r_j)$ to obtain a polynomial of degree at most $d-1$. It vanishes at at least $d$ distinct nonpole points, so it is zero; evaluation at $r_j$ gives $v_j\prod_{\ell\ne j}(r_j-r_\ell)=0$, hence $v=0$. Choose an invertible row transformation $S$ with $SC=[I_d;0]$. Then $SK_pS^*=\operatorname{diag}(W,0_{n-d})$. Hermitian congruence preserves inertia, giving
+
+$$
+\operatorname{inertia}(K_p)=(d-q,q,n-d),\qquad n\ge d.
+$$
+
+A constant polynomial has $d=q=0$ and the zero matrix. For arbitrary $n$, the negative index is at most $q$: a negative definite subspace for $K_p$ maps injectively under $C^*$ to one for $W$. With too few samples, this upper bound need not be attained.
+
+In particular, if $\deg p\le M$ is known and there are $M$ distinct upper-half-plane probes avoiding the roots, then
+
+$$
+K_p\succeq0\quad\Longleftrightarrow\quad p\text{ has only real roots},
+\qquad \operatorname{rank}K_p=d.
+$$
+
+The same $M\times M$ matrix is positive definite if and only if $p$ has degree exactly $M$ and $M$ simple real roots. Positive semidefiniteness alone does not exclude repetition: for example, $p(z)=z^M$ has a rank-one bank when $M\ge2$. The complete degree bound and nonpole probes are premises. With known coefficients one can check $p(z_i)\ne0$ and replace excluded points; unknown nonreal roots cannot simply be assumed to avoid a predetermined bank.
+
+**Every smaller prescribed bank can miss a nonreal pair.** Fix $M\ge2$, $1\le n<M$, and any $n$ distinct upper-half-plane probes. Choose distinct real numbers $a,b_1,\ldots,b_{M-2}$ and set
+
+$$
+p_s(z)=((z-a)^2+s)\prod_{j=1}^{M-2}(z-b_j),\qquad s\ge0.
+$$
+
+The product is empty when $M=2$. At $s=0$ there are $M-1$ distinct real support points, with weight two at $a$. Any $n$ columns of the corresponding $n$-row Cauchy matrix form an invertible square matrix by the denominator-clearing argument above. It therefore has full row rank, and its positive-weight factorization gives $K_0\succ0$. Put
+
+$$
+\eta=\min_i\operatorname{Im}z_i>0,\qquad
+\rho=\min_i|z_i-a|>0,\qquad
+\lambda_0=\lambda_{\min}(K_0)>0.
+$$
+
+For $u=z-a$, the other real-root contributions cancel, giving the exact identity
+
+$$
+h_{p_s}(z)-h_{p_0}(z)=\frac{2s}{u(u^2+s)}.
+$$
+
+If $0<s\le\rho^2/2$, every probe avoids the new roots, and the absolute difference at each probe is at most $4s/\rho^3$. Since $|z_i-\overline{z_k}|\ge2\eta$, it follows that
+
+$$
+|(K_s-K_0)_{ik}|\le\frac{4s}{\eta\rho^3},\qquad
+\|K_s-K_0\|_{\rm op}\le\frac{4ns}{\eta\rho^3}.
+$$
+
+The second bound uses the maximum absolute row sum for a Hermitian matrix. The Rayleigh quotient therefore gives $\lambda_{\min}(K_s)\ge\lambda_0-4ns/(\eta\rho^3)$. Every parameter satisfying
+
+$$
+0<s<\min\left\{\frac{\rho^2}{2},
+\frac{\lambda_0\eta\rho^3}{4n}\right\}
+$$
+
+keeps the prescribed matrix positive definite although $p_s$ has exactly the nonreal pair $a\pm i\sqrt{s}$. One may take integer $a,b_j$ and sufficiently small positive rational $s$; clearing coefficient denominators gives an integer polynomial of the same degree without changing $h_p,K_p$.
+
+Thus, for $M\ge2$, among real polynomials of degree at most $M$, $M$ probes are necessary and sufficient when positive semidefiniteness of the prescribed bank is the sole acceptance condition. A zero-probe condition is vacuous, and a nonreal quadratic pair already gives a counterexample. The case $M=1$ is exceptional because real polynomials of degree at most one are real-rooted without any probe. This is not a lower bound for all algorithms using coefficients, other data or nonlinear reconstruction.
+
+The bridge from finite positivity to zero localization here is complete root-count control, without assuming RH. A finite degree cannot be silently assigned to the completed Riemann function; infinite products require separate convergence, normalization and global spectral control. Simplicity remains another layer of information: positive definiteness can read it under a complete finite degree bound, whereas the preceding infinite real support can make every finite bank positive definite despite multiple zeros. Next, infinitely many exact samples supply a different completeness condition.
+
 ## When infinitely many exact readings determine every multiplicity {#sec-appm-infinite-pick-uniqueness}
 
 The finite-sampling obstruction does not imply that infinite sampling also fails. Continue with the paired-product class above, write $a_j=u_j^{-1/2}$, and normalize the two functions being compared by $F(0)=G(0)=1$. Put
