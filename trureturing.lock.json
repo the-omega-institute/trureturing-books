@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "77045ff772f7a1ac8e861da90c0d3e184cee825a",
-  "pinned_at": "2026-12-09T11:09:17Z",
+  "commit": "d838a43529da7bad6cabe938ea32f1d7cd909ec2",
+  "pinned_at": "2026-12-09T11:53:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18746,6 +18746,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/OctantLaunchCatalogue.native_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantLaunchCatalogue",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantLaunchCatalogue.native_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:0c7354ae54801f10de34bdd8d405d2d4b32095d4280a88aeac0e65783d8731c7",
+      "line": 387,
+      "signature": "theorem native_counts : eligibleSchedules.toFinset.card = 60 ∧ canonicalSchedules.card = 30",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision.result": {
       "module": "D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision",
       "name": "D5.S3.Geometry.UnitQuaternions.OctantLaunchLabelCollision.result",
@@ -24009,6 +24022,97 @@
       "statement_id": "sha256:9c1d00e6b651dc99e12dec0f63a54e3f0fc6b014038e38950dca8e08138965ff",
       "line": 171,
       "signature": "theorem rayKernel_isGreatest_and_integral (x y : unitary ℍ[ℝ]) : IsGreatest {r | ∃ c ∈ phaseCircle, r = quaternionModel.kappa y (quaternionModel.tri (x * c) y (x * c))} (rayKernel x y) ∧ IsGreatest {r | ∃ c ∈ phaseCircle, r = (2 * quaternionModel.kappa (x * c) y - 1) ^ 2} (rayKernel x y) ∧ ∫ χ in (0 : ℝ)..(2 * Real.pi), ⟪(x : ℍ[ℝ]) * ⟨Real.cos χ, Real.sin χ, 0, 0⟩, (y : ℍ[ℝ])⟫_ℝ ^ 2 = Real.pi * rayKernel x y"
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/AttainableSets.attainable_compact": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/AttainableSets",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.attainable_compact",
+      "kind": "theorem",
+      "statement_id": "sha256:84cbc60ced52ab9ab5eed27c135cd18b761c146680a7476e1bc22e63253d07ea",
+      "line": 111,
+      "signature": "theorem attainable_compact : IsCompact {p | DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/AttainableSets.attainable_semialgebraic": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/AttainableSets",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.attainable_semialgebraic",
+      "kind": "theorem",
+      "statement_id": "sha256:84cbc60ced52ab9ab5eed27c135cd18b761c146680a7476e1bc22e63253d07ea",
+      "line": 237,
+      "signature": "theorem attainable_semialgebraic : IsSemialgebraic {p : (I × I) → ℝ | DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading.attainable_iff_rank_bounded_gram": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.attainable_iff_rank_bounded_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:a1e62eb61c733fd4f1efcf2040cd13266dbb95518347c5a8ae255c38ce54d42d",
+      "line": 145,
+      "signature": "theorem attainable_iff_rank_bounded_gram {p : I → I → ℝ} (total : ∑ i, ∑ j, p i j = 1) : DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading.mix_density_tables": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.mix_density_tables",
+      "kind": "theorem",
+      "statement_id": "sha256:a1e62eb61c733fd4f1efcf2040cd13266dbb95518347c5a8ae255c38ce54d42d",
+      "line": 194,
+      "signature": "theorem mix_density_tables {p₁ p₂ : I → I → ℝ} (attain₁ : DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/FourLabelWitness.complex_four_label_realization": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/FourLabelWitness",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.complex_four_label_realization",
+      "kind": "theorem",
+      "statement_id": "sha256:6f2ffe6ed58f0adc11b3ccbecdbf36b5840cce69faa36d5e9282f273539f726f",
+      "line": 44,
+      "signature": "theorem complex_four_label_realization : DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/FourLabelWitness.real_four_label_obstruction": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/FourLabelWitness",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.real_four_label_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:6f2ffe6ed58f0adc11b3ccbecdbf36b5840cce69faa36d5e9282f273539f726f",
+      "line": 131,
+      "signature": "theorem real_four_label_obstruction (Y : Matrix (Fin 4) (Fin 4) ℝ) (psd : Y.PosSemidef) (read : ∀ i j, Y i j ^ 2 / trace (Y*Y) = fourTable i j) : False",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/Realification.realify_density": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/Realification",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.realify_density",
+      "kind": "theorem",
+      "statement_id": "sha256:bae45999eeb41503842ce1f5dfa6b8f786114a5ec8d1011a8ae958b8e795cc48",
+      "line": 108,
+      "signature": "theorem realify_density {p : I → I → ℝ} (h : DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64ClosedFamilies.closed_family_iff": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64ClosedFamilies",
