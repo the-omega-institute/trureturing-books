@@ -109,6 +109,20 @@ $$
 
 第一个因子至少为 $L/y^3$，且 $y^{-3}\ge1+3(1-y)$。由于 $ty\le1$ 和 $y-x\le1$，括号内的增量至少为 $3x/4$。合并得到 $C_t-L\ge L[3(1-y)+3x/4]$，因此代价超额同时控制两个坐标。即使在 $t=1$，上式也能连续延拓到 $(0,1)$。例如，取 $y_n=1$、$x_n=1/[2(n+1)]$，所得合法设计的代价趋于下确界。序列中的尺度保持固定。若外读数公差也为零，三个公差全部为零，每个合法设计的代价都为零。
 
+### 正锚点公差趋于零
+
+随着锚点公差减小，最优设计趋向 [@thm-app-m-nyman-weighted-outer-only-infimum] 中的边界。内侧取样比例按两种公差之比的立方根缩小。
+
+::: {.theorem #thm-app-m-nyman-vanishing-anchor title="锚点公差趋零的统一估计" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedVanishingAnchor.weighted_vanishing_anchor_estimates"}
+固定外读数公差 $\gamma>0$，取 $\alpha=\gamma\eta^3$、$\beta=0$ 和 $0<\eta\le1/168$。对每个尺度 $0<t\le1$，取最优设计 $(x,y)$，记其代价为 $m$。令 $L=4(1+\sqrt{1-t})$、$B=L(1-t/4)$、$r=(4/(1+\sqrt{1-t}))^{1/3}$，则 $y=1$ 且
+$$
+(x/\eta-r)^2\le31000\eta,\qquad
+\left|\frac{m/\gamma-L}{\eta}-\frac32Br\right|\le3280\eta.
+$$
+:::
+
+这两个估计在整个尺度区间上给出内侧比例与最优代价的统一首项。在外侧比例 $y=1$ 且 $x$ 接近零时，代价中有 $x$ 阶和 $\eta^3/x^2$ 阶的两项。用 $u=x/\eta$ 表示，归一化超额的首项为 $(8-2t)/u^2+Bu$。原代价的标量恒等式把最优的 $u$ 限制在一个固定的正区间内，首项函数在该区间内的代价超额控制 $(u-r)^2$。
+
 ## 移动上限与临界切线
 
 当 $r$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
