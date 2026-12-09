@@ -202,7 +202,7 @@
 5. **六素数及模四。** 给定第三层本原边和顶点规则，素因子须覆盖 $\{2,3,5,7,11,13\}$，每个生成模方还须满足 $N\equiv1,2\pmod4$。
 6. **商空间与链环。** 要求 $\chi(\mathbb{RP}^d)=0$，并要求载体中指定的核圆以余维二形成非平凡霍普夫链环。
 
-在这些条件下，第 1 项已把 $d$ 限为 $3$，其余各项由上文的三维构造核对。第 3 项的同维核计数重用了第 1 项的方程，第 4 项固定了深度，第 6 项中的欧拉条件单独只约束奇偶。这里的单点解说的是上述条件的合取。若模型另取一个时间维，$D=d+1=4$。[`grand_unification_unique_dimension_four`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four) 验证的是含横偏振条件 $D-2=2$ 的四项合取，单凭该横偏振条件已经定出 $D=4$。
+在这些条件下，第 1 项已把 $d$ 限为 $3$，其余各项由上文的三维构造核对。第 3 项的同维核计数重用了第 1 项的方程，第 4 项固定了深度，第 6 项中的欧拉条件单独只约束奇偶。这里的单点解说的是上述条件的合取。若模型另取一个时间维，$D=d+1=4$。[`grand_unification_unique_dimension_four`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.grand_unification_unique_dimension_four) 在自然数 $D\ge3$ 的范围内验证四项合取，其中霍奇二形式次数条件 $D-2=2$ 已定出 $D=4$。引力子偏振态的计数由单独的声明给出。
 :::
 
 下面用整数与有理算术复核五项模型读数（`手工推导` / `NUM`）。
