@@ -68,3 +68,21 @@ A\le \max_\lambda D_\lambda\le (1+\rho)A,\qquad
 $$
 
 At the lower cutoff the upper witness multiplied by $1+\rho$ is still smaller than $0.586390\cdot10^{-6}$. Hence every minimizer of the lower-cutoff Chernoff coefficient lies in the boxes where the replay verifies $A_+-A_-<-10^{-10}$. The maximum possible Chernoff excess at the upper cutoff is smaller than $10^{-10}$, from $\rho$ times the sum of the edge weights multiplied by arc lengths. At a minimizing axis for the pure lower-cutoff design, the upper-cutoff Chernoff coefficient is therefore strictly smaller. The maximum over $\lambda$ of any mixed coefficient is at most the same mixture of the single-cutoff maxima. Evaluating it at that axis proves that the pure lower-cutoff allocation uniquely maximizes the worst-axis leading Chernoff information in the fixed frame.
+
+## Three recorded cube frames in the sharp cutoff experiment {#ou-sharp-three-cube-frames}
+
+Use the calibrated cutoffs $T_-=4597.82$ and $T_+=4597.83$. A design draws a proper signed coordinate permutation $F$ together with a cutoff and records both choices. Write $A_j(v)$ for the squared Hellinger slope at cutoff $j$ in the fixed frame, with $H^2=1-\mathrm{affinity}$. In the convention that $F$ maps the test axis into the registered coordinates, the recorded design has slope $\sum_{F,j}w_{F,j}A_j(Fv)$. We minimize this slope over all unit axes $v$. Choosing a cutoff conditional on a frame is allowed.
+
+Let $B_\square$ be the worst-axis slope of the uniform 24-frame design using $T_+$ throughout. The coordinate-axis certificate above gives $1.199504<10^6B_\square<1.199506$. This is also the best worst-axis Hellinger slope over all recorded cube-frame designs. To see it, average any design over all right translations $F\mapsto FG$ in the cube rotation group. For each $v$ the new slope averages the old slopes at $Gv$, so it is at least the old worst-axis slope. The averaged design is uniform in frames at each cutoff. Both uniform cutoff slopes attain their minima on the coordinate axes and the upper-cutoff minimum is larger. Thus all observations can be assigned to $T_+$ to attain $B_\square$.
+
+Now use $T_+$ for every observation and draw just these three frames, with the listed probabilities.
+
+| $F(x,y,z)$ | Probability |
+| --- | ---: |
+| $(x,y,z)$ | $33744494/10^8$ |
+| $(x,z,-y)$ | $30348190/10^8$ |
+| $(-z,y,x)$ | $35907316/10^8$ |
+
+For an edge whose normal velocity has coefficient vectors $c,d$, the frame replaces them by $F^{\mathsf T}c,F^{\mathsf T}d$. Give the rotated edge its original squared root-density jump weight times the frame probability. The resulting homogeneous slope is a sum of nonnegative multiples of absolute edge fluxes. In each of the three projective coordinate charts, the midpoint of each tested box supplies a linear supporting bound, constructed by choosing a fixed sign function along each edge. Certifying that the sum of these linear forms exceeds $1.19810\|v\|$ at each corner in units of $10^{-6}$ gives the same inequality throughout the box by linearity and the triangle inequality. Arb interval arithmetic covers all axes with 991 tested boxes. Evaluating at the axis proportional to $(-0.94474306810,-0.16791953471,1)$ gives an upper witness. Thus the minimum in units of $10^{-6}$ lies in $(1.19810,1.198105)$, and this design retains more than $99.88\%$ of $B_\square$.
+
+For any design using at most two proper cube frames, choose the axis that the heavier frame sends to $e_z$. At either cutoff, $10^6A_j(e_z)<0.644972$. The lighter frame sends this axis to a signed coordinate vector, where $10^6A_j<1.514334$ at either cutoff. The first bound applies to at least half the observations. The second bound exceeds the first, so the design has worst-axis slope less than $1.079653\cdot10^{-6}$. The strip bound above gives the same witness for optimized leading Chernoff information, bounded there by $(1+\rho)1.079653\cdot10^{-6}<0.901B_\square$. The uniform cube design has the same worst-axis Hellinger and leading Chernoff slopes. Three recorded proper cube frames are therefore necessary and sufficient to retain $99.88\%$ of the uniform cube benchmark in either slope.
