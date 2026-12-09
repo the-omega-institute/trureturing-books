@@ -639,6 +639,10 @@ e 1/2$ 的非单位轴 $t$。以等概率实施 $U_+otimes U_+$ 和 $U_-otimes U
 
    若共同非负表有这么两条局部边缘，出现 XOR $t$ 至少要求一端出现 $t$，故 $q(t)\le 2\lambda$。在 $\lambda=(2M-1)/(4M)$，观测超过此上界的差额为 $(2M-1)^2/(4M)>0$。这是固定轴上、该混合旋转族内所有角度与两种方向选择可达到的最大差额。例如，输入始终取单态时，$M=1$，在 $\lambda=1/4$ 有 $q(t)=3/4$，而共同表的上界是 $1/2$。这个反例只用两组局部校准与一组 Bell 校准。 [偏置 Bell 抽样的校准差额](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell.biased_bell_calibration_obstruction) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2259)
 
+   如果每次 Bell 实验都制备单态，可求出所有双量子比特完全正迹保持信道中的最大校准差。用同一信道得到两侧泡利校准律 $p,r$ 和指定非单位轴 $t$ 的 Bell XOR 概率。对具有边际 $p,r$ 的非负表，XOR 等于 $t$ 的最大概率恰为 $\sum_i\min(p_i,r_{i\mathbin{\oplus}t})$。每个目标格子的共同质量可先取其两侧边际的较小者，再配对剩余质量。[固定边际的锐界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingSingleXorMass.sharp_single_xor_mass)
+
+   实测 Bell XOR 概率减去这个上界，在全部这样的信道中最大为 $3(1+\sqrt{129})/64$。迹保持的四 Kraus 算符构造在每个非单位轴上达到等号。有理复算给出一组相邻控制，实测概率为 $467/492$，非负表上界为 $91/246$，相差 $95/164$。这里固定了单态输入，并用同一信道进行两侧校准。[单态锐差额](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingSharpSingletGap.sharp_singlet_matching_gap) · [三个轴的精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2288)
+
    固定任意可由共同联合表实现的两侧边际和 XOR 分布后，还能精确限制某一符号型的概率。对选定循环的任一符号乘积为正的三元组 $t$，四个对应格恰好各交每个行、列、XOR 标签及三个二元 Klein 切割中的每个联合格一次。在四格中的每一格，取对应三个单标签概率和三个切割格概率的最小值，四个最小值之和是可达到的最大符号型概率。读数为 $h$ 时，该符号型概率等于 $(1+t\cdot h)/4$，因此上界可直接与三项读数对照。一组有理校准中，单标签概率允许上界 $1/3$，而切割约束使最大概率为零。[符号型概率的可达上界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass.sharp_pattern_mass) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2138)
 
    例如，取 $c=3/5$、$w=8/25$、$d=17/25$。在同一单胞信道下，所有各向同性输出均有 $t\ge9/25>1/3$，所以都含纠缠。另一个满足相同边缘的联合表给出三轴反关联强度 $(9/25,9/25,1/5)$。按这三个权重混合对应轴上的反向泡利本征乘积态，再把余下的 $2/25$ 给完全混合态，就得到可分输出。 [联合表与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9d16431d7bbc81e27d3d57a59e0ed5afb09c64e1/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#全部-bell-对角输出的切割条件)

@@ -894,3 +894,61 @@ This gives a uniform lower bound for the two-cutoff menu at the scale of its mea
 For an explicit menu, cutoffs $4597.82$ and $4597.83$ bracket the $4096$th zero ordinate. Ball arithmetic encloses that ordinate and its two neighbors on the required sides of the cutoffs and verifies that the 32 folded density levels of that ordinate differ by more than $1/500$.
 
 At these concrete cutoffs each cumulative folded law also identifies the rotation on its own. Summing the enclosed contributions of the first $4095$ and $4096$ zeros gives pair-level gaps greater than $3.7cdot10^{-6}$ and $1.6cdot10^{-6}$, respectively. Thus an equality of either observed law forces preservation of every cell pair and hence the identity relative rotation.
+
+## Directional resolution of the calibrated line readout
+
+Use the two calibrated cutoffs above and draw $N$ independent unoriented directions at each cutoff. For candidate returns $R,S$, let $H_i^2$ be the single-sample squared Hellinger distance at cutoff $i$, with $H^2=1-\operatorname{affinity}$. Each error at most $\delta<1/4$ requires and suffices for $N$ of order $\log(1/\delta)/(H_-^2+H_+^2)$. Indeed the affinity of the entire experiment is $[(1-H_-^2)(1-H_+^2)]^N$. The likelihood-ratio upper bound and the Cauchy–Schwarz converse give this order, since the exact product model bounds each cell density between $(1-\kappa)^6$ and $(1+\kappa)^6$.
+
+Let $d$ and $v$ be the principal angle and its unit axis for $S^{-1}R$. Lift each projective law to its even density on the sphere, which preserves affinity. For each geometric edge $e$ of the 64-cell grid, let $n_e(x)$ denote its sphere conormal and $J_{i,e}$ the difference of the two root densities at cutoff $i$. Write $M$ for the largest root-density difference between any two cells at either cutoff. Uniformly in the unit axis,
+$$
+H_-^2+H_+^2=d\,[A_-(v)+A_+(v)]+O(d^2M^2),\qquad
+A_i(v)=\frac{1}{8\pi}\sum_e J_{i,e}^2\int_e |(v\times x)\cdot n_e(x)|\,ds.
+$$
+Count each edge once. Removing balls of radius $Cd$ at the finitely many vertices costs $O(d^2M^2)$. Outside them a changed cell crosses one edge, since the incident edge angles have a fixed positive lower bound. Its rotated normal graph has displacement $d(v\times x)\cdot n_e(x)+O(d^2)$. The absolute width of this strip and its area Jacobian give the stated integral, including where the first-order speed vanishes. The identity $H^2=\frac12\int(\sqrt f-\sqrt g)^2d\mu$ with $d\mu=dA/(4\pi)$ gives the normalization.
+
+Writing $m=N_+-N_-$ for the isolated ordinate's multiplicity, the weighted total variation bound above and the $O(d)$ area of changed cells imply
+$$
+c\,\frac{m^2}{N_-^2+N_+^2}\,d\ \le\ H_-^2+H_+^2
+\ \le\ C(e_{T_-}^2+e_{T_+}^2)d.
+$$
+For the lower bound use $\operatorname{TV}_i\le C\sqrt{dH_i^2}$ and then weighted Cauchy–Schwarz. The upper bound uses the even residuals. For this fixed cutoff pair, the sum of the two single-cutoff sign scores has mean gap of order $d$, variance $O(d)$, and off-candidate bias bounded by a constant times the angular perturbation. The rotation-net proof therefore gives optimal worst-case mean angle error of order $1/N$ for large $N$, with constants depending on the menu.
+
+### Computed slopes for the common-clock axes
+
+Use $x=u_1$, $y=u_2$, and $z=u_1\times u_2$ in the registered frame. Give the southern bands from bottom to equator indices $i=0,\ldots,3$ and the azimuth sectors from $j\pi/4$ to $(j+1)\pi/4$ indices $j=0,\ldots,7$. Assign address $8i+j$ there and the complementary address at the antipodal cell. This fixes one calibration for the following numbers.
+
+On a latitude edge of height $h$, its normal-speed integral is $\sqrt{1-h^2}\int |v_x\sin\phi-v_y\cos\phi|\,d\phi$ over the sector. On a meridian of azimuth $\phi$, it is $\int |v_z\cos\lambda-(v_x\cos\phi+v_y\sin\phi)\sin\lambda|\,d\lambda$ over the latitude band. For coordinate axes the zeros of these integrands occur at the given sector or equator boundaries, so each coefficient uses elementary integrals. Enclosing the cumulative cell densities in ball arithmetic gives the following rounded values in units of $10^{-6}$.
+
+| Cutoff | $A(x)$ | $A(y)$ | $A(z)$ | Mean over axes |
+|---|---:|---:|---:|---:|
+| $4597.82$ | $1.474333$ | $1.441593$ | $0.628343$ | $1.279059$ |
+| $4597.83$ | $1.514333$ | $1.439210$ | $0.644971$ | $1.294976$ |
+| Sum | $2.988666$ | $2.880803$ | $1.273314$ | $2.574036$ |
+
+The ordering is certified by the interval endpoints. For a one-active-pair and a two-active-pair return with equal small active angles $\theta$, the relative axis tends to that of the added pair and the angle is $\theta$. The two opposite orders have relative angle $\theta^2+O(\theta^4)$ and axis tending to $z$ up to sign. The horizontal and normal entries thus give the respective leading coefficients in $\theta$ and $\theta^2$.
+
+### Registration and worst-axis sensitivity
+
+Rotate the prepared direction by a known frame $F$ before applying the same return and record $F$ with the output. Conditional sensitivities use the relative axis $F^{-1}v$. The joint squared Hellinger distance is their average, since $F$ has the same law in both settings. Its average over $v$ is independent of the distribution of $F$. Haar registration attains this average for every $v$ and maximizes the worst-axis distance for each fixed angle and cutoff. Its slope is $\overline A_i=\frac1{16\pi}\sum_e J_{i,e}^2\,\operatorname{length}(e)$ because the mean absolute projection of a uniform axis onto a fixed unit vector is $1/2$. When recording both the chosen cutoff and the frame, the best local worst-axis slope per observation is the larger single-cutoff mean, attained here at $4597.83$. When the Haar frame is omitted from the record, the prepared directions average to the uniform sphere law and all returns give the same line law.
+
+The 24 orientation-preserving signed coordinate permutations provide a finite recorded frame menu with worst-axis slope at least $2/3$ of the Haar slope. For a uniform permutation frame $F$ the second moment of $v\cdot Fn$ is $1/3$ for unit $v,n$. Its mean absolute value is at least $1/3$ and at most $1/\sqrt3$. No finite recorded frame menu with a nonzero jump has an exactly isotropic slope in this grid. All vectors $x\times n_e(x)$ along an edge lie in a single plane. At a unit axis perpendicular to that plane, a transverse perturbation yields a nonzero symmetric first-order difference from its absolute-projection integral. All other edge contributions are convex in the axis vector, so their symmetric differences are nonnegative. A positive multiple of the Euclidean norm is differentiable at this axis and cannot have that first-order difference.
+
+## Poisson limit at the angular resolution scale
+
+Fix a calibrated finite menu of positive folded cell densities and take $n$ independent line observations per cutoff. Center at a known return and use local rotations $\exp([u]_\times/n)$ with $\|u\|\le K$, where $[u]_\times x=u\times x$. For each edge $e$ orient its conormal $n_e(s)$ from the minus cell to the plus cell and put $h_e(u,s)=(u\times x_e(s))\cdot n_e(s)$. Write $c_{i,e}^\pm$ for the adjacent density levels at cutoff $i$. For any fixed $B>K+1$, the experiment can be converted in both directions with uniform total variation error $O_K(1/n)$ to independent Poisson processes on the edge strips $e\times[-B,B]$ for each cutoff and edge. Their intensities relative to arclength and scaled normal distance $ds\,dt$ are
+$$
+\lambda_{i,e}^{u}(s,t)
+=\frac{c_{i,e}^-\mathbf 1_{t<h_e(u,s)}+
+        c_{i,e}^+\mathbf 1_{t>h_e(u,s)}}{4\pi}.
+$$
+The constants can depend on the calibration menu and grid.
+
+To obtain the processes, assign independent fair antipodal signs to the line observations. This gives the even sphere laws and can be reversed by projecting back. In the normal coordinate at distance $t/n$ retain strips of width $B/n$, trimming $C/n$ from each arc end for a sufficiently large fixed $C$. The strips are disjoint because the incident angles at vertices, including the poles, have a fixed positive minimum. A cell change outside the strips lies in vertex neighborhoods of total area $O_K(n^{-2})$. In the retained strips the rotated edge height is $h_e(u,s)/n+O_K(n^{-2})$ by the smooth normal graph formula.
+
+Keep the strip observations with their rescaled positions and edge labels. Given their count and positions, the discarded observations are independent draws from the complement with random interleaving in the original sample order. The conditional law on the complement differs from its baseline law in total variation by $O_K(n^{-2})$, since the density difference is confined to the vertex neighborhoods and the complement has mass $1-O_K(n^{-1})$. Reconstructing with this baseline costs $O_K(n^{-1})$ for the full sample. For each cutoff the retained count is binomial with success probability $O_K(1/n)$. Replacing it by a Poisson count of the same mean while preserving its conditional position law costs $O_K(1/n)$. The resulting intensity differs from the displayed intensity in $L^1$ by $O_K(1/n)$. The trim removes arclength $O_K(1/n)$, the area Jacobian is $1+O_K(1/n)$ after rescaling, and each threshold error in scaled distance is $O_K(1/n)$. Coupling on the common intensity gives the same order in total variation for the Poisson processes. In the reverse map, use a fixed output if there are more than $n$ points at a cutoff or a point lies in a trimmed portion. These events are already included in the coupling error.
+
+For parameters $u,w$ the Poisson log likelihood is the sum of pointwise log intensity ratios. The total-intensity difference vanishes at each cutoff. Its integral is proportional to $\sum_e(c_{i,e}^--c_{i,e}^+)\int_e h_e(u-w,s)\,ds$, the cell-density-weighted outward flux of a divergence-free rotation field. The resulting likelihood has a compound-Poisson law for two fixed parameters. Its affinity is
+$$
+\exp\!\left[-\sum_i A_i(u-w)\right],
+$$
+where $A_i$ is extended homogeneously from axes. The negative log affinity of Poisson intensities is half the integral of their squared root difference. On each arc this difference occupies the strip between the two thresholds, of width $|h_e(u-w,s)|$. This recovers the directional Hellinger coefficient and gives a nondegenerate local experiment on the $1/n$ angle scale. Applying it to the common-clock words gives finite nontrivial separation when $n\theta$ tends to a positive finite constant for the one-pair versus two-pair comparison, and when $n\theta^2$ does so for the two opposite orders.
