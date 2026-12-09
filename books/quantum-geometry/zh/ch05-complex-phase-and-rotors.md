@@ -211,7 +211,7 @@ $$
 
 设相对平面相位因子 $z=x+iy$ 出现的概率为 $w$，它对第 $k$ 阶谐波的贡献为 $wz^k$。计数使用的单位圆坐标就是 $z$。所有贡献之和为零时，这一阶谐波便被消掉。这里计算互不相同的有理单位相位数，并允许各点具有不同的正权重。
 
-::: {.proposition #prop-qg-dyadic-rational-planar-rule title="消掉二幂阶以内谐波的最小支撑" status="written-proof" proof="pf-qg-dyadic-rational-planar-rule" source="Issue #6142, comment 7435148463" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1589"}
+::: {.proposition #prop-qg-dyadic-rational-planar-rule title="消掉二幂阶以内谐波的最小支撑" lean="D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction.lower D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/SharpSupport.attain"}
 令 $m=2^a$，其中 $a\ge0$ 为整数。在有理单位圆 $C(\mathbb Q)=\{x+iy:x,y\in\mathbb Q,\ x^2+y^2=1\}$ 上，对所有满足 $M_k=\mathbb E[z^k]=0$（$1\le k\le m$）的有限支撑正概率测度，支撑点数的最小值为 $2m$。有理正权重即可达到这个下界，即使允许任意正实权重，最小值也相同。
 :::
 
@@ -225,7 +225,7 @@ $1,z,\ldots,z^m$ 的格拉姆矩阵有矩阵元 $M_{k-j}$。由 $M_0=1$ 及 $M_{
 
 当 $m=4$ 时，给 $1,-1$ 各分配 $39/256$，给 $i,-i$ 各分配 $11/144$，再给 $(\pm3\pm4i)/5$ 的四种符号组合各分配 $625/4608$。权重和为一，前四个复矩均为零。当 $m=32$ 时，定理给出的最小带权节点数恰为 $64$。[两项算例的精确有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3307644b12088cb7f216a75622a19f007ced919d/experiments/ch39-omega-research/replay/route-readout-certificates/dyadic_planar_phases.py)
 
-改用等权时，即使允许重复选点，$64$ 项也无法消掉第四谐波。事实上，奇数的平方模八为一，因而本原三元组里的偶直角边一定能被四整除。由 $x=A/D$、$y=B/D$ 和 $D$ 为奇数，在奇分母有理数环中有 $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod{128}$。于是 $64$ 个四次幂的实部之和模 $128$ 为 $64$。这项计算的对象是平面单位相位。Octarcon 的双侧门由一对四元数旋子作用。[Octarcon 门模型](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
+改用等权时，即使允许重复选点，$64$ 项也无法消掉第四谐波。事实上，奇数的平方模八为一，因而本原三元组里的偶直角边一定能被四整除。由 $x=A/D$、$y=B/D$ 和 $D$ 为奇数，在奇分母有理数环中有 $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod{128}$。于是 $64$ 个四次幂的实部之和模 $128$ 为 $64$。这项计算的对象是平面单位相位。Octarcon 的双侧门由一对四元数旋子作用。[Octarcon 门模型](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) [Lean 验证](lean:D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth.equal_weight_fourth)
 
 ## 5.3 全局相位与相对相位：为什么单根线的自转不可见，唯有一组线的夹角才张出面积？ {#sec-global-vs-relative-phase}
 
