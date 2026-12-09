@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ead5500f5f21ef21caed16f552db59e5e72f6cf1",
-  "pinned_at": "2026-12-09T17:47:57Z",
+  "commit": "8ea7c597141a0414eacaf02ac750554f08a5f22a",
+  "pinned_at": "2026-12-09T18:38:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1162,6 +1162,19 @@
       "statement_id": "sha256:b62342ddca267d3781d0abfb01467a3d41e50f569e2b672270755fdf2bb80f2b",
       "line": 576,
       "signature": "theorem physical_window_operator_short_expansion {A : ℝ} (hA : 0 < A) (hsmall : A ≤ 1 / 2) : 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 - (17 / 560) * A ^ 6 ≤ ‖physicalOperator hA‖ ∧ ‖physicalOperator hA‖ ≤ 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 + (35 / 1728) * A ^ 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowSincTrace.shifted_sinc_sq_energy_ge": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowSincTrace",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowSincTrace.shifted_sinc_sq_energy_ge",
+      "kind": "theorem",
+      "statement_id": "sha256:22b86bb343bf145223413cb5f8421df83ceec3a17fde3e375e3f94adc69f2f37",
+      "line": 61,
+      "signature": "theorem shifted_sinc_sq_energy_ge {r R : ℝ} (hr : 0 < r) (hR : 0 < R) : r * Real.exp (-r * R) * (Real.pi - 2 / R) ≤ ∫ s in Ioi (0 : ℝ), r * Real.exp (-r * s) * Real.sinc (s - R) ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -39087,7 +39100,7 @@
       "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
       "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "statement_id": "sha256:9c57501923e308e3b4fde26abedd475bf1c12e3e46c5a082466f41ed84e53f01",
       "line": 58,
       "signature": "theorem matrix_deficit {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsHermitian) (r : ι) (hr : hA.eigenvalues r = 1) : let M",
       "axioms": [
@@ -39100,7 +39113,7 @@
       "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
       "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_prefix",
       "kind": "theorem",
-      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "statement_id": "sha256:9c57501923e308e3b4fde26abedd475bf1c12e3e46c5a082466f41ed84e53f01",
       "line": 108,
       "signature": "theorem matrix_prefix {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℕ} (A : Fin (k + 1) → Matrix ι ι ℝ) (hA : ∀ i, (A i).IsHermitian) (r : Fin (k + 1) → ι) (hr : ∀ i, (hA i).eigenvalues (r i) = 1) (hspec : ∀ i j, (hA i).eigenvalues j ∈ Set.Icc (0 : ℝ) 1) (s₀ : ℝ) (hs₀ : 0 < s₀) (loss : Fin (k + 1) → ℝ) (hfirst : loss 0 * (A 0).trace = s₀) (hstep : ∀ i : Fin k, loss i.succ * (A i.succ).trace = (A i.castSucc ^ 2).trace) : let M",
       "axioms": [
