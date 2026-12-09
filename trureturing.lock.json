@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "837f9c718ae0607cf45876459311ba4677717d22",
-  "pinned_at": "2026-12-09T04:35:46Z",
+  "pinned_at": "2026-12-09T05:10:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2002,6 +2002,19 @@
       "statement_id": "sha256:594f948a9718fdcfc7075358f38a0fbf48f4002ee013de333cb017a700d9b8e8",
       "line": 158,
       "signature": "theorem quotient_minimizer_right_slope : let profile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty.weighted_moving_scale_penalty": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedMovingScalePenalty.weighted_moving_scale_penalty",
+      "kind": "theorem",
+      "statement_id": "sha256:1580a3f7d2dc5070f26739e8af119c07776ceafb1d88ce47d8349a97366fa67e",
+      "line": 517,
+      "signature": "theorem weighted_moving_scale_penalty {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
