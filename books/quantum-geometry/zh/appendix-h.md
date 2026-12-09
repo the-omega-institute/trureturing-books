@@ -100,7 +100,7 @@ $$
 回到一般（不必有限的）状态空间 $X$：当两个底层状态 $x, x' \in X$ 给出完全相同的无穷未来读出序列 $\operatorname{completeItinerary}(F, q)(x) = \operatorname{completeItinerary}(F, q)(x')$ 时，对于一切只关心未来读出预测的任务而言，区分 $x$ 与 $x'$ 纯属冗余。将这类“预测等价”的状态粘合在一起，便得到**预测完备商状态空间**及其典范商投影：
 
 $$
-\operatorname{CompletedState}(F, q) \;:=\; X \big/ \ker\bigl(\operatorname{completeItinerary}(F, q)\bigr), \qquad
+\operatorname{CompletedState}(F, q) \;:=\; X / \ker\bigl(\operatorname{completeItinerary}(F, q)\bigr), \qquad
 \operatorname{completionProjection}(F, q) : X \to \operatorname{CompletedState}(F, q),\quad x \longmapsto [x].
 $$
 

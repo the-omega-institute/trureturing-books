@@ -354,19 +354,113 @@ $$
 
 最后，等质量格的得分误差为 $O_J(m_X^{-1})$。泡利样本均值估计代表值的 $-\tanh$，均方误差至多为 $1/B_X$。用 $-\operatorname{artanh}$ 的有界利普希茨延拓，可将原始得分的均方误差控制为 $O_J(m_X^{-2}+B_X^{-1})$。在参照律下，条件期望给出的观测得分误差至多为此值。当 $N/L^2$ 有界时，有限到连续的转移误差趋于零，故由高斯似然极限达到潜变量常数。即使精确方向在同一副本上限下已能分辨离散谱，该区间制备也保留潜变量的统计极限。
 
+### 原生方向的线性副本代价 {#ou-hopf-zeta-native-record-copies}
+
+固定整数 $m\ge2$ 和 $B\ge1$，沿用区间记录。用增补一个有理门后的固定字母表，从同一固定种子为每个标签生成一个归一化原生 Hopf 方向。接收方得到 $B$ 个相同量子比特副本，门字与标签均不报告。协议可以舍弃多余的副本。对至多 $m$ 个区间标签的这类制备和任意区块内联合测量，令 $\mathcal D_{m,B}$ 为重建参照得分 $U$ 的均方误差下确界。则
+$$
+ \mathcal D_{m,B}\ge\max\{D_m,c_J/(B+1)^2\}.
+$$
+当 $B\ge C_Jm$ 时，用深度 $O_J(\log m)$ 的门字和两个泡利轴上的单独测量，可使 $\mathcal D_{m,B}=O_J(m^{-2})$。达到 $m^{-2}$ 阶均方误差所需的副本数和深度分别以线性阶和对数阶为最优。当 $m\to\infty$ 且 $B/m\to\infty$ 时， $m^2\mathcal D_{m,B}\to\frac1{12}(\int_K f^{1/3})^3$。
+
+直接观察标签支配态制备，给出下界 $D_m$。若估计的均方误差为 $D$，以估计值为均值、以 $D$ 为方差的高斯密度作条件参照，条件相对熵非负给出测量结果 $Y$ 的信息界 $I(U;Y)\ge h(U)-\frac12\log(2\pi eD)$。得分的微分熵 $h(U)$ 有限。补齐后的区块态支撑在维度 $B+1$ 的对称副本空间，Holevo 界给出 $I(U;Y)\le\log(B+1)$。令参照方差趋于零，同一论证排除零误差。固定有限字母表的门字数量随深度至多指数增长。只用 $M$ 个方向重建，均方误差至少为 $D_M\gtrsim_J M^{-2}$，故深度至少为 $\Omega_J(\log m)$。
+
+为得上界，在每个得分分支取 $n=\lfloor m/2\rfloor$ 个等 $f^{1/3}$ 质量的格。互异指标 $i,i'$ 的中点值相差至多 $C_J|i-i'|/n$。在坐标图 $(x,z)\mapsto(x,\sqrt{1-x^2-z^2},z)$ 上，用沿 $x$ 轴分开的两个固定小正方形编码两分支。每个正方形内，在两个坐标上各立深度 $\ell=\lceil\log_4 n\rceil$ 的二叉树。第 $j$ 层的两个子区间相隔 $g_j=\kappa 2^{-\ell}\sqrt{\ell-j+1}$。坐标总跨度 $\sum_j2^{j-1}g_j$ 至多为常数乘 $\kappa$，故固定充分小的 $\kappa$ 时两棵树都能放入。每层的两个二进制位组成一个四进制位。将第 $i$ 格编码为 $\lfloor i4^\ell/n\rfloor$，并把各编码方向逼近到测地误差至多 $g_\ell/8$。原生逼近的门字深度为 $O_J(\log m)$。[归一化原生方向](#ou-hopf-native-direction-menu)
+
+用两个泡利样本均值判断正方形，再逐层将各坐标与当前间隙中点比较。若解出的整数编码未被分配，就取最近的已分配编码。由 Hoeffding 不等式，误判正方形的概率至多为 $Ce^{-cB}$。若正方形正确，但首次在第 $j$ 层误判，则至少一个样本均值跨过真父区间的间隙中点，该中点距其期望至少为 $3g_j/8$。此事件的概率至多为 $4e^{-cBg_j^2}$。此时解码和真编码共享前 $j-1$ 位，取最近值前的整数差小于 $4^{\ell-j+1}$，取最近值后至多翻倍。相邻已分配编码至少相差一，故中点得分误差为 $O_J(4^{\ell-j+1}/n)$。因此解码中点与真中点间的均方差至多为
+$$
+ C_J e^{-cB}+\frac{C_J}{n^2}\sum_{k=1}^{\ell}16^k\exp[-c'(B/n)k].
+$$
+当 $B\ge C_Jm$ 时和式有界，当 $B/m\to\infty$ 时和式趋于零。用均方根的三角不等式与中点量化损失合并。由于 $2n/m\to1$，中点量化达到上述锐系数。标签数较小时可直接使用两个分离的正方形。有限与参照标签律的比较仍适用于该制备。若 $m=m_X\to\infty$、$L^2m_X/(T\log\log T)\to0$ 且 $B\ge C_Jm_X$，解码得分误差趋于零，有限检验达到同一个高斯区块数首项常数。
+
 ### 用大量副本分辨离散符号支撑 {#ou-hopf-discrete-zeta-support}
 
-沿用上面的固定谱带、态制备及两类误差上限。在带内质量为正的尺度 $X$，记 $\mathcal M_X$ 为带内实际泡利 $Z$ 均值 $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$ 组成的有限集。反射律的支撑为 $-\mathcal M_X$，径向匹配的零假设是实际律与其反射的等权混合。置
+沿用上面的固定谱带 $J\subset(0,1)$、精确子午线制备及两类误差上限。固定带内质量为正的 $X>0$。记 $\mathcal M_X$ 为满足 $m_\gamma^2\in J$ 的实际均值 $m_\gamma=(X-\gamma^2)/(X+\gamma^2)$ 组成的集合，在 $\mathcal A_X=\mathcal M_X\cup(-\mathcal M_X)$ 中合并重合标签。定义
+$$
+ P(m_\gamma)=\frac{n(\gamma)}{Z_X(X+\gamma^2)},\qquad
+ Z_X=\sum_{\gamma:m_\gamma^2\in J}\frac{n(\gamma)}{X+\gamma^2},\qquad
+ Q(m)=\frac{P(m)+P(-m)}2,
+$$
+其中对互异正零点纵坐标求和，$n(\gamma)$ 为重数，实际支撑外 $P=0$。于是 $Q(m)>0$ 对整个 $\mathcal A_X$ 成立。固定整数 $N,B\ge1$，用 $i$ 编号 $\mathcal A_X^N$ 中的元组，置
+$$
+ p_i=P^{\otimes N}(i),\quad q_i=Q^{\otimes N}(i),\quad \ell_i=p_i/q_i,\qquad
+ u_m=\begin{pmatrix}\sqrt{(1+m)/2}\\\sqrt{(1-m)/2}\end{pmatrix},\quad
+ U_i(B)=\bigotimes_{b=1}^N u_{m_{i_b}}^{\otimes B}.
+$$
+零假设与备择态分别为 $\sigma_{0,N,B}=\sum_iq_iU_i(B)U_i(B)^*$ 和 $\sigma_{1,N,B}=\sum_ip_iU_i(B)U_i(B)^*$。固定 $0<\alpha<1$，令 $R_{N,B}(\alpha)$ 为零假设拒绝概率至多 $\alpha$ 时，任意联合效应 $0\le E\le\mathrm{Id}$ 可达到的最大备择拒绝概率。$R_N(\alpha)$ 为直接观察元组时的经典对应量。记 $q(D)=\sum_{i\in D}q_i$。
+
+**固定尺度定理（书面证明）。** 对称性 $P=Q$ 成立，当且仅当每个带内纵坐标 $\gamma$ 都有带内伙伴 $\gamma'=X/\gamma$，且
+$$
+ \frac{n(\gamma')}{n(\gamma)}
+ =\frac{X+\gamma'^2}{X+\gamma^2}=\frac{\gamma'}\gamma.
+$$
+此时两态对所有 $N,B$ 相同，没有区块预算能满足 $\alpha+\beta<1$。否则置 $H=\{i:\ell_i=\max\ell\}$、$K=\{i:\ell_i=\min\ell\}$。固定 $X,N$，当 $B\to\infty$ 时，$R_{N,B}(\alpha)\uparrow R_N(\alpha)$。对所有充分大的 $B$ 达到等号，当且仅当 $\alpha$ 位于两个开极端区间
+$$
+ 0<\alpha<q(H)\quad\text{或}\quad 1-q(K)<\alpha<1.
+$$
+在闭中间区间 $q(H)\le\alpha\le1-q(K)$ 上，每个有限 $B$ 都严格小于经典功效，包括两个端点。
+
+有限副本还有精确判据。在元组张成空间内，令 $\Pi_D(B)$ 投影到所有 $i\notin D$ 的 $U_i(B)$ 的正交补，置 $a_D(B)=\operatorname{tr}(\sigma_{0,N,B}\Pi_D(B))$。则
+$$
+ R_{N,B}(\alpha)=R_N(\alpha)
+ \quad\Longleftrightarrow\quad
+ \alpha\le a_H(B)\ \text{或}\ 1-\alpha\le a_K(B),
+ \qquad a_D(B)<q(D),\quad a_D(B)\longrightarrow q(D)\quad(D=H,K).
+$$
+为刻画收敛速率，固定似然乘子 $\lambda\ge0$，置 $C_i=p_i-\lambda q_i$，并定义
+$$
+ S(\lambda)=\sum_{C_i>0}C_i,\qquad
+ S_B(\lambda)=\operatorname{tr}\!\left[\left(\sum_i C_iU_i(B)U_i(B)^*\right)_+\right],\qquad
+ a_{ij}=\prod_{b=1}^N\cos\!\left(\frac{\arcsin m_{i_b}-\arcsin m_{j_b}}2\right).
+$$
+这里 $A_+$ 是自伴矩阵的正部。若两种严格符号均出现，令 $r_\lambda=\max_{C_i>0>C_j}a_{ij}\in(0,1)$，则
+$$
+ S(\lambda)-S_B(\lambda)=\Theta_{X,N,\lambda}(r_\lambda^{2B}).
+$$
+若缺少一种严格符号，则对每个 $B$ 都有 $S_B(\lambda)=S(\lambda)$。对闭中间区间内固定的 $\alpha$，在经典功效曲线的顶点处取相邻似然层级之间的支撑乘子，在部分选中的非极端同值层内取该层的似然比为乘子。对这一选择，
+$$
+ R_N(\alpha)-R_{N,B}(\alpha)=\Theta_{X,N,\alpha}(r_\lambda^{2B}).
+$$
+这些速率的常数可依赖固定的 $X,N$。
+
+**证明。** 映射 $\gamma\mapsto m_\gamma$ 单射，且 $m_\gamma=-m_{\gamma'}$ 等价于 $X=\gamma\gamma'$。这两个标签质量相等，恰给出上述重数比。谱带排除了 $m=0$，故无自配对。这证明了对称性判据。
+
+对互异元组，$0<a_{ij}<1$ 且 $\langle U_i(B),U_j(B)\rangle=a_{ij}^B$。任意 $d$ 个元组构成的子族，其 Gram 矩阵满足 $\|G_B-I\|\le(d-1)r^B\to0$，其中 $r<1$ 是互异向量重叠的上界。单向量时 $G_B=I$。因此 $B$ 充分大时逆矩阵范数有界。若该子族之外的单位向量与它的内积列为 $g$，则投影到子族张成空间的范数平方为 $g^*G_B^{-1}g$。以下投影均使用这一估计。
+
+有限维元组空间内的效应集和经典决策集均紧，故最优值可达。任意联合效应诱导经典随机决策 $e_i=\langle U_i(B),EU_i(B)\rangle$，大小与功效均不变，故 $R_{N,B}\le R_N$。舍弃每区块新增的一个副本即得关于 $B$ 的单调性。谱分解给出 $\operatorname{tr}(EA)$ 在效应上的最大值为 $\operatorname{tr}(A_+)$。最优效应在正特征向量上取一，在负特征向量上取零。Barnett 与 Croke 的综述给出了这一谱检验规则。[Quantum state discrimination](https://arxiv.org/abs/0810.1970)
+
+乘子 $\lambda$ 下任一效应的损失为
+$$
+ L_\lambda(E)=\sum_{C_i>0}C_i(1-e_i)+\sum_{C_j<0}|C_j|e_j.
+$$
+对异号的一对，将重叠分成经 $E$ 与 $\mathrm{Id}-E$ 的两项，由 Cauchy–Schwarz 不等式得
+$$
+ a_{ij}^B\le\sqrt{e_i e_j}+\sqrt{(1-e_i)(1-e_j)}
+ \le\sqrt{e_j}+\sqrt{1-e_i},\qquad
+ L_\lambda(E)\ge\tfrac12\min(C_i,|C_j|)a_{ij}^{2B}.
+$$
+取达到 $r_\lambda$ 的一对，得到每个有限 $B$ 都成立的下界。上界取正向量张成空间上的投影 $E_+$，正项损失为零。对每个负向量，Gram 估计给出 $e_j=O_{X,N}(r_\lambda^{2B})$，求和即得乘子速率。无负系数时取恒等效应，无正系数时取零效应。
+
+经典似然检验在所述支撑乘子处满足 $R_N(\alpha)=S(\lambda)+\lambda\alpha$。在闭中间区间，包括两个端点，均有两种严格符号。对大小至多 $\alpha$ 的量子检验，功效差为 $L_\lambda(E)+\lambda(\alpha-\operatorname{tr}(\sigma_{0,N,B}E))$，故上述下界证明严格性和固定大小的下界速率。在顶点处取相邻层级之间的 $\lambda$，无零系数，$E_+$ 的大小为 $\alpha+O(r_\lambda^{2B})\ge\alpha$。乘以 $\alpha/\operatorname{tr}(\sigma_{0,N,B}E_+)$ 即恢复精确大小，功效损失仍为 $O(r_\lambda^{2B})$。在非极端同值层内部，取该层似然比为 $\lambda$。令 $E_0$ 投影到元组张成空间内所有严格正、负系数向量的正交补。它与 $E_+$ 正交，对每个严格符号向量的响应为零。由 Gram 估计，$E_+$ 和 $E_0$ 的大小分别趋于 $q(\{C>0\})$ 和 $q(\{C=0\})$。由 $q(\{C>0\})<\alpha<q(\{C>0\})+q(\{C=0\})$，充分大 $B$ 时，某个 $0<t<1$ 使 $E_++tE_0$ 的大小恰为 $\alpha$。其乘子损失与 $E_+$ 相同，即证固定大小的上界速率。
+
+在上极端区间，经典功效为 $\alpha\max\ell$，达到它强制精确大小和 $H$ 外零响应。由正性，$E$ 消去这些向量，故在元组张成空间上 $E\le\Pi_H(B)$，从而 $\alpha\le a_H(B)$。缩放 $\Pi_H(B)$ 可实现每个符合条件的大小并达到该功效。在下极端区间，对 $F=\mathrm{Id}-E$ 作对应论证。在 $R_N(\alpha)=1-\min\ell(1-\alpha)$ 中达到等号，强制 $F$ 消去 $K$ 外的全部向量。若 $\min\ell>0$，还强制精确大小。若 $\min\ell=0$，功效为一仍强制上述消去，而 $\operatorname{tr}(\sigma_{0,N,B}F)\ge1-\alpha$ 给出相同的必要条件 $1-\alpha\le a_K(B)$。缩放 $\Pi_K(B)$ 再取补即证充分性，也覆盖零比率情形。这些投影应用了 Chefles 的无歧义子空间构造。由 Gram 估计，投影大小趋于 $q(D)$。有限 $B$ 时，每个 $D$ 内向量与每个外部向量都有正重叠，故其投影范数严格小于一，因而 $a_D(B)<q(D)$。结合中间区间的严格性，即得有限副本判据和最终开极端区间，也证明各处的收敛。$\square$ [Unambiguous discrimination between linearly independent quantum states](https://arxiv.org/abs/quant-ph/9807022)
+
+因此，当 $P\ne Q$ 且固定误差上限 $\alpha,\beta>0$、$\alpha+\beta<1$ 时，最终整数区块预算为
+$$
+ N_\infty(X)=\min\left\{N\ge1:\ R_N(\alpha)>1-\beta\ \text{或}
+ \bigl[R_N(\alpha)=1-\beta\ \text{且}\ (\alpha<q(H)\ \text{或}\ \alpha>1-q(K))\bigr]\right\},
+ \qquad N_*(X,B)=N_\infty(X)\quad\text{对所有充分大的 }B.
+$$
+这里对每个 $N$ 分别构造 $H,K,q$。为证明最小值存在，任选一个在 $P,Q$ 下质量不同的标签，将其经验频率与两个均值之间的阈值比较。由 Chebyshev 不等式，两类错误都随 $N\to\infty$ 趋于零。在第一个符合条件的 $N$ 上，定理给出大 $B$ 时的可行性。由经典支配与等号判据，每个更小的 $N$ 对所有有限 $B$ 都不可行。
+
+特别地，置
 $$
  n_0=\left\lceil\log_2\frac{1-\beta}{\alpha}\right\rceil .
 $$
-若 $\mathcal M_X$ 与 $-\mathcal M_X$ 不交，则在此固定 $X$ 上，对所有充分大的 $B$ 都有 $N_*(X,B)=n_0$。支撑相交需要 $m_\gamma(X)=-m_{\gamma'}(X)$，等价于某两个正零点纵坐标满足 $X=\gamma\gamma'$。故仅有可数个尺度可能相交。
+若 $\mathcal M_X\cap(-\mathcal M_X)=\varnothing$，则 $\max\ell=2^N$、$\min\ell=0$、$q(H)=2^{-N}$，且 $R_N(\alpha)=\min\{2^N\alpha,1\}$。故 $N_\infty(X)=n_0$。若 $1-\beta=\alpha2^{n_0}$，由 $1-\beta<1$，$\alpha$ 严格落在上极端开区间。相交需要 $X=\gamma\gamma'$，故仅有可数个尺度可能相交。
 
 此外，对每个 $\varepsilon>0$，存在 $C>0$，使得对每个充分大的 $Y$，除 $[Y,2Y]$ 上长度至多为 $\varepsilon Y$ 的集合外，只要 $B\ge C Y(\log Y)^2$ 就有 $N_*(X,B)\le n_0+1$。若 $1-\beta<\alpha 2^{n_0}$，上界可取 $n_0$。
 
 $N$ 区块的零假设以混合权重 $2^{-N}$ 包含实际联合律。该式对完整的量子区块成立，并经联合决策信道保留。若备择拒绝概率至少为 $1-\beta$，零假设拒绝概率就至少为 $2^{-N}(1-\beta)$，所以对任意 $B$ 都有 $N\ge n_0$。
-
-为得到固定尺度的上界，令 $\psi_m$ 为均值 $m$ 对应的纯子午线态向量。令 $P_B$ 为 $m\in-\mathcal M_X$ 对应的各态 $\psi_m^{\otimes B}$ 所张成子空间的正交投影。不同方向的单副本内积模严格小于一，故这些有限多个互异态的 Gram 矩阵趋于恒等矩阵。由支撑不交，任一实际态与各反射态的内积组成的向量趋于零。投影范数平方是该向量与 Gram 矩阵的逆所给的二次型，逆矩阵范数在 $B$ 足够大时有界。因此测量 $(\mathrm{Id}-P_B,P_B)$ 把实际区块判为有效的概率 $p_B$ 趋于一，把反射区块判为有效的概率为零。在 $n_0$ 个区块全被判为有效时，以条件概率 $(1-\beta)/p_B^{n_0}$ 拒绝。该条件概率在 $B$ 足够大时属于 $[0,1]$。备择与零假设下的拒绝概率分别恰为 $1-\beta$ 与 $2^{-n_0}(1-\beta)$。
 
 为给出尺度区间上的定量上界，置 $H=\sqrt Y$。当 $X\in[Y,2Y]$，所有可能落入带内的零点纵坐标都属于 $[c_JH,C_JH]$。据加权带内归一化，每个按重数计的零点项概率至多为 $C_J/(H\log Y)$。黎曼–冯·曼戈尔特公式给出该公共区间内的总项数上界 $C_JH\log Y$。令 $q_X(d)$ 为实际均值距反射集至多 $d$ 的概率。对任一可能的纵坐标对，$m_\gamma(X)+m_{\gamma'}(X)$ 对 $X$ 的导数至少为 $c_J/Y$，因为两项的导数各为对应纵坐标处的 $2\gamma^2/(X+\gamma^2)^2$。故该对落入容差的尺度集合长度至多为 $C_J dY$。对有序零点对求和并使用概率权重上界，得到
 $$
@@ -375,3 +469,361 @@ $$
 取任意固定的小 $q>0$，置 $d=\kappa/(H\log Y)$ 并使 $C_J\kappa\le\varepsilon q$。由 Markov 不等式，除长度至多为 $\varepsilon Y$ 的尺度集合外，均有 $q_X(d)\le q$。
 
 在这些尺度上，对区块的全部副本测量泡利 $Z$，将观测均值判给两个支撑集合中较近的一方。若真均值距另一支撑大于 $d$，则观测误差小于 $d/2$ 时判定正确。Hoeffding 不等式把较大误差的概率控制为 $2e^{-Bd^2/8}$。零假设的生成可写成对一次实际抽样独立地以一半概率翻转符号。故在任一假设下，观测标签与实际或反射的混合分量标签不一致的概率至多为 $q+2e^{-Bd^2/8}$。在理想标签下，所有标签均有效的事件在备择下概率为一，在零假设下概率为 $2^{-N}$。若 $1-\beta<\alpha 2^{n_0}$，取 $N=n_0$，否则取 $N=n_0+1$。全有效时以 $(1-\beta,\min\{1,\alpha 2^N\})$ 内的概率随机拒绝，两类误差上限均有严格余量。先选充分小的 $q$，再选充分大的 $C$，使 $B\ge C Y(\log Y)^2$ 时标签误差的联合上界 $N(q+2e^{-Bd^2/8})$ 小于两个余量。由此实测检验也满足两类误差上限。
+### 零点倒数碰撞附近的局部极限 {#ou-hopf-zeta-local-collision}
+
+沿用上一节的精确子午线态和固定闭带 $J\subset(0,1)$。固定正带质量的尺度 $X_0>0$，先假设没有零点纵坐标在 $X_0$ 给出落在带端点的平方均值。令 $X_B=X_0\exp(\varepsilon_B)$，其中 $\varepsilon_B\to0$。对每个固定区块数 $N$，只要 $\sqrt B\,\varepsilon_B\to\tau$ 于扩充实直线，检验的最优功效就收敛到一个有限量子实验的功效。原本重合的读数在该极限中对应重叠依赖于 $\tau$ 的两个态。在 $X_0$ 均值互异的标签分属正交子空间。
+
+每个入带纵坐标 $\gamma$ 有实际标签与反射标签，其均值分别为 $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$ 和 $-m_\gamma(X)$。对单个区块，备择把归一化预解式权重 $w_\gamma(X)\propto n(\gamma)/(X+\gamma^2)$ 放在实际标签上。零假设向两个标签各分配 $w_\gamma(X)/2$。按标签在 $X_0$ 的共同带符号均值 $m$ 分组。每组是单标签，或由 $\gamma$ 的实际标签与 $\gamma'=X_0/\gamma$ 的反射标签组成的倒数配对。
+
+给每组一个正交直和分量。单标签用一个单位向量表示，配对用两个单位向量表示，其实内积为
+$$
+ c_m(\tau)=\exp[-(1-m^2)\tau^2/8],\qquad c_m(\pm\infty)=0.
+$$
+
+在这些向量上沿用实际与反射的权重分配，并把权重固定在 $X_0$。两混合态的 $N$ 重乘积定义极限功效曲线。对固定 $N$，收敛在零假设拒绝率上限 $\alpha\in[0,1]$ 上一致。对精确参数化 $X_B=X_0\exp(\tau/\sqrt B)$，误差在 $\tau$ 的每个固定紧区间上一致为 $O(B^{-1/2})$。$\tau=0$ 时每对标签给出同一态，功效为合并标签的经典功效。$|\tau|=\infty$ 时可直接读出实际与反射标签，极限功效为 $\min(2^N\alpha,1)$。极限功效随 $|\tau|$ 单调不减。
+
+**证明。** 当 $X$ 在 $X_0$ 的紧邻域内变化时，所有可能入带的纵坐标都在同一个紧区间内。零点的局部有限性给出有限个候选，且在 $X_0$ 没有候选恰在带界。因此当 $\left|\log(X/X_0)\right|$ 足够小时，入带集合固定，归一化权重关于 $\log X$ 是 Lipschitz 的。
+
+子午线单位向量取为 $u_m=(\sqrt{(1+m)/2},\sqrt{(1-m)/2})$。完整区块的 Gram 矩阵元素为 $\cos((\arcsin m_i-\arcsin m_j)/2)^B$，其中均值取自 $X_B$ 的各标签。当 $X_B$ 足够接近 $X_0$ 时，不同分组间的角距有一致正下界，其 Gram 元素随 $B$ 指数衰减。对在 $X_0$ 有共同带符号均值 $m$ 的倒数配对，令 $b=\operatorname{artanh}m$、$\theta(x)=\arcsin(\tanh x)$。两角之差为
+$$
+ \theta(b+\varepsilon_B/2)-\theta(b-\varepsilon_B/2)
+ =\sqrt{1-m^2}\,\varepsilon_B+O(\varepsilon_B^3).
+$$
+
+这由 $\theta'(b)=\operatorname{sech}b$ 得到。展开 $\log\cos$ 得到 Gram 元素的对数为 $-B(1-m^2)\varepsilon_B^2/8+O(B\varepsilon_B^4)$。有限 $\tau$ 时收敛到所述对数。$|\tau|=\infty$ 时余项为 $o(B\varepsilon_B^2)$，故该元素趋于零。对精确参数化及有界 $\tau$，Gram 矩阵每个元素与极限相差 $O(B^{-1})$。
+
+Gram 矩阵的正平方根各列给出同一族态的另一种实现。任意线性组合的范数平方由同一个 Gram 二次型确定，因此两种实现的张成空间等距。设两个半正定 Gram 矩阵 $A,D$ 的算子范数差为 $h>0$。各加上 $hI$ 后，差 $Z=\sqrt{A+hI}-\sqrt{D+hI}$ 满足 $SZ+ZT=A-D$，其中 $S=\sqrt{A+hI}$、$T=\sqrt{D+hI}$。在 $t\ge0$ 上积分 $e^{-tS}(A-D)e^{-tT}$，得到 $\|Z\|\le\sqrt h/2$。去除两个正则项的代价至多为 $2\sqrt h$。这既给出平方根的连续性，也表明精确参数化时各列误差为 $O(B^{-1/2})$，包括 $\tau=0$。权重误差为 $O(B^{-1/2})$，两个单位向量态间的迹范数距离至多为向量范数距离的两倍，故两种混合态有同阶误差。对固定 $N$，三角不等式和张量积逐项替换给出两种 $N$ 区块态的收敛和相同阶的误差。
+
+每对 $N$ 区块态均满足算子序 $\rho_{1,N}\le2^N\rho_{0,N}$。若两对态的零假设态与备择态各自相差至多迹范数 $d$，第一对中大小至多为 $\alpha$ 的效应在第二对中的大小为 $a\le\alpha+d$。若 $a>\alpha$，把效应乘以 $\alpha/a$。由算子序，第二对的功效至多下降 $2^N(a-\alpha)$，而原效应在两对态上的功效差至多为 $d$。再交换两对态，便得每个 $\alpha$ 的最优功效差至多为 $(1+2^N)d$。
+
+$\tau=0$ 时每组的态只依赖合并标签，组间正交，故得到合并标签的经典检验。$|\tau|=\infty$ 时所有实际与反射标签都互相正交。$N$ 个可读标签的似然比在全部标签都为实际时等于 $2^N$，其余情形为零。最后，设 $0\le t_1\le t_2\le\infty$。对满足 $c_m(t_1)>0$ 的配对，选内积为 $c_m(t_2)/c_m(t_1)$ 的两个环境单位向量。将每个源向量映到相应目标向量与环境向量的张量积，保持配对内的 Gram 矩阵。不同分组仍正交，故这些映射合成一个等距映射。对环境取部分迹便把 $t_2$ 的实验变成 $t_1$ 的实验。若 $c_m(t_1)=0$，两边标签都正交，直接使用等距映射即可。该信道保持两种混合态的权重分配，逐区块使用可得最优功效关于 $|\tau|$ 的单调性。
+
+若带内恰有等重数的倒数配对 $\gamma<\gamma'$，则 $N=1$、$\alpha=1/2$ 时的极限功效为
+$$
+ \frac{1+\sqrt{1-(1-m^2)e^{-(1-m^2)\tau^2/4}}}{2},
+ \qquad m=\frac{\gamma'-\gamma}{\gamma'+\gamma}.
+$$
+
+令 $p=(1+m)/2$、$r=1-p$，并取向量重叠为 $c=c_m(\tau)$ 的秩一态 $A,D$。对齐两个均值分量，使每个分量中的零假设块均为 $(pA+rD)/2$。备择块在正分量为 $pA$，在负分量为 $rD$。故备择态减去零假设态的两个块分别为 $(pA-rD)/2$ 及其负。$c<1$ 时，两块的正谱投影在上述对齐下互补，总零假设拒绝率恰为 $1/2$。这个大小下的最优功效为 $1/2+\|pA-rD\|_1/2$。在两个向量的张成空间上，$pA-rD$ 的迹为 $p-r$、行列式为 $-pr(1-c^2)$，故 $\|pA-rD\|_1=\sqrt{1-4prc^2}$。当 $c=1$ 时，直接使用合并标签的检验可得同一公式。功效随 $|\tau|$ 从零增至无穷而从 $p$ 严格增至一。
+
+对大小 $1/2$ 和目标功效 $p<q<1$，临界重标度位移为
+$$
+ \tau_q=\frac{2}{\sqrt{1-m^2}}
+ \sqrt{\log\!\left(\frac{1-m^2}{4q(1-q)}\right)}.
+$$
+
+若极限满足 $|\tau|>\tau_q$，则单区块检验最终达到目标。若 $|\tau|<\tau_q$，则最终低于目标。这两条都由严格的极限不等式和功效收敛推出。
+
+**带端点。** 对正长度的带 $J=[v_-,v_+]$，同一论证也给出有纵坐标在 $X_0$ 落于带端点时的单侧极限。若最终 $\operatorname{sgn}(\varepsilon_B)=s$，保留带内部的纵坐标，并在 $s m_\gamma(X_0)>0$ 时保留下端点纵坐标，在 $s m_\gamma(X_0)<0$ 时保留上端点纵坐标。因为 $m_\gamma(X)^2$ 关于 $\log X$ 的导数为 $m_\gamma(X)(1-m_\gamma(X)^2)$，它在两个端点均非零。若单侧选出的集合有正质量，就在该集合上归一化并重复 Gram 论证。恰取 $X=X_0$ 时使用整个闭带和 $\tau=0$ 的构造。因此在 $\tau=0$ 时，不同入带行为可给出不同子序列极限。例如，令仅有的一对等重数倒数纵坐标落在窄带下端点。恰在 $X_0$ 时两者均入带，大小 $1/2$ 下单区块极限功效为 $p<1$。任一侧只保留一条纵坐标，它的实际与反射均值保持分离，故单区块极限功效为一。
+
+### 倒数碰撞的固定双规则程序 {#ou-hopf-zeta-fixed-program}
+
+`MODEL / ARGUED` 一个固定的双侧 Ω-FRACTRAN 双规则程序足以制备局部倒数碰撞实验的方向。对含 $B$ 次相同纯态制备的块，每个标签需要 $O(\log B)$ 位的编码输入和 $O(\log B)$ 次触发来指定方向。归一化乘积由原生 64 个 Hurwitz 门加上一个有理双侧连接门生成。仍取 $X_B=X_0e^{\tau/\sqrt B}$，频带固定且避开成员变动的边界，独立块数固定，标签服从给定的谱律。双规则执行已选定的制备词，代数谱隙给出该词的长度界。
+
+#### 两个可正反使用的生成元
+
+令 $g_j=(3+4j)/5$、$s=(1+i+j+k)/2$，并取
+
+$$
+a=i,\qquad b=g_j s\bar g_j=\frac{25+17i+25j-31k}{50}.
+$$
+
+扩展字母表可实现纯左因子 $i$、$s$ 和双侧对 $(g_j,g_j)$。用该双侧对共轭 $(s,1)$ 就得到 $(b,1)$，因此两个纯左操作都是固定长度的门词。直接有 $a^4=b^6=1$，所以逆字母可用正字母代替，即 $a^{-1}=a^3$、$b^{-1}=b^5$。 [扩展字母表的纯因子](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+$ab$ 的实部是 $-17/50$。若 $ab$ 有限阶，$2\operatorname{Re}(ab)=-17/25$ 将是一个单位根和其逆的和，因而是有理代数整数。这不可能，所以 $ab$ 的幂稠密于其虚部方向对应的圆。闭包还含该圆经 $b$ 共轭所得的圆。$b$ 在虚四元数上的共轭作用为三阶，若它保持第一条无向轴，便固定其有向单位向量。此时 $b$ 与 $ab$ 交换，进而与 $a$ 交换。但 $b$ 有非零的 $j$ 分量，故不与 $i$ 交换。两个圆的轴不同，其李代数生成元和括号张成全部虚四元数，故闭包是 $\mathrm{SU}(2)$。
+
+对称生成集 $a^{\pm1},b^{\pm1}$ 由代数元素构成，并生成 $\mathrm{SU}(2)$ 的稠密子群。其复 Zariski 闭包含 $\mathrm{SU}(2)$，后者的李代数在复数上张成 $\mathfrak{sl}_2(\mathbb C)$，所以复 Zariski 闭是 $\mathrm{SL}_2(\mathbb C)$。对惰性对称随机游走，Bourgain–Gamburd 谱隙将两个半径 $r$ 球的归一化示性函数的相关值与 $1$ 的偏差界在 $(1-\kappa)^L O(r^{-3})$ 内。每个函数的积分为 $1$，$L^2$ 范数为 $O(r^{-3/2})$。第一球以单位元为中心，第二球以目标为中心。相关值为正时，双不变度量保证有一个游走词距目标至多 $2r$。于是长度 $O(\log(1/r))$ 足以逼近每个旋子目标，替换逆字母后，正字母词仍满足这一阶数。对 Hopf 映射 $q\mapsto qi\bar q$，加减 $qi\bar q'$ 得到弦长位移至多为旋子欧氏位移的两倍。球面角距至多为弦长的 $\pi/2$ 倍。对目标的一个原像应用覆盖界，并选取期望误差的适当常数倍作为旋子容差，即得到任意 Bloch 方向的同阶词长。 [Bourgain–Gamburd 定理 1](https://arxiv.org/pdf/1108.6264v1)
+
+#### 同一程序精确执行所有选定词
+
+取 $M=50$、$C_A=Ma$、$C_B=Mb$、$X_A=3+2i$、$X_B=3+2j$。这四个四元数的坐标都是整数。以 $N(q)=q\bar q$ 记平方范数，则 $N(C_A)=N(C_B)=M^2$，且 $N(X_A)=N(X_B)=13$。固定规则表按 $R_A,R_B$ 排列，其中
+
+$$
+R_e(Q)=\frac{C_eQ\bar X_e}{13M}\qquad(e=A,B),
+$$
+
+要求完整分子的每个坐标均可被 $13M$ 整除。对按时间顺序给定的词 $w_1\cdots w_L$，定义
+
+$$
+P_k=C_{w_k}\cdots C_{w_1},\qquad S_k=X_{w_L}\cdots X_{w_{k+1}},\qquad Q_k=M^{L-k}P_kS_k\quad(0\le k\le L),
+$$
+
+空积取 $1$。若 $k<L$，匹配规则的分子等于 $13M^{L-k}P_{k+1}S_{k+1}$。整除条件成立，执行后恰得 $Q_{k+1}$。
+
+为排除另一个规则，使用模 $13$ 的四元数表示
+
+$$
+\rho(w+xi+yj+zk)=\begin{pmatrix} w+5x&y+5z\\-y+5z&w-5x\end{pmatrix}.
+$$
+
+$i,j$ 的像平方均为 $-I$ 且反交换，四个基元的像线性独立，并有 $\det\rho(q)=N(q)$。$X_A,X_B$ 的像分别为秩一矩阵 $u_Av_A^{\mathsf T},u_Bv_B^{\mathsf T}$，其中 $u_A=(0,1)^{\mathsf T}$、$v_A=(0,6)^{\mathsf T}$、$u_B=(3,11)^{\mathsf T}$、$v_B=(1,5)^{\mathsf T}$。按 $AA,AB,BA,BB$ 的顺序，四个 $v_e^{\mathsf T}u_f$ 分别是 $6,1,5,6$，均非零。因此 $k<L$ 时 $\rho(S_k)$ 非零，且右核等于最右字母 $X_{w_{k+1}}$ 的右核。$\rho(\bar X_e)=\operatorname{adj}(\rho(X_e))$ 的像就是 $\rho(X_e)$ 的右核。$v_A,v_B$ 不成比例，故只有匹配的字母使乘积模 $13$ 为零。由 $13\nmid M$，$\rho(C_eP_k)$ 可逆，$M^{L-k}$ 是单位，这两个因子不影响零测试。到了 $k=L$，$S_L=1$，两个规则的分子模 $13$ 均非零。空词也立即停机。 [有序整除与原双字母后缀构造](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran)
+
+程序恰好触发 $L$ 次并停在 $Q_L=P_L$。归一化输出 $Q_L/M^L$ 是作用于固定制备种子 $1$ 的纯旋子乘积。由 $N(Q_k)=M^{2L}13^{L-k}$，运行中四个整数坐标均用 $O(L+1)$ 位。编码输入以右后缀携带门词，中间归一化整数态仍带有该后缀。实验读取停机后的归一化输出。
+
+#### 碰撞极限
+
+以 $\epsilon_B=B^{-1/2-\sigma}$ 逼近每个方向，其中 $\sigma>0$ 固定。给定 $N_0$ 个独立块的同一标签组，理想与编译后纯态乘积的平方重叠至少为 $\cos^{2N_0B}(\epsilon_B/2)$。由 $1-(1-u)^m\le mu$ 和 $\sin(\epsilon_B/2)\le\epsilon_B/2$，半迹距离至多为 $d=\sqrt{N_0B}\epsilon_B/2$。凸性使每个假设下的混合态也满足该界。在两种实验中，备择态均在算子序下不超过零假设态的 $2^{N_0}$ 倍，因为公平的反射硬币以概率 $2^{-N_0}$ 保留全部原制备。转用同一测试效应后，若其在目标实验中的检验水平为 $s>\alpha$，乘以 $\alpha/s$ 即恢复水平上界。功效 $p$ 的损失为 $p(s-\alpha)/s\le 2^{N_0}d$，因为 $p\le 2^{N_0}s$ 且 $s-\alpha\le d$。测试效应转用本身造成的功效变化至多为 $d$。交换两种实验得到功效曲线的一致误差 $O(B^{-\sigma})$。一对倒数方向的夹角在编译后变化至多 $2\epsilon_B=o(B^{-1/2})$，所以中间值的张量重叠极限也保持。 [倒数碰撞的局部极限](#ou-hopf-zeta-local-collision)
+
+上述对数界计量给定门词的触发次数。若一对制备的重叠振幅极限为 $c\in(0,1)$，则 $\cos^B(d_B/2)\to c$ 迫使单次角距 $d_B$ 趋于零，$\log\cos(d_B/2)$ 的二阶展开给出 $Bd_B^2\to-8\log c$。长度至多 $L$ 的正字母词所生成的两个 Hopf 方向坐标都在 $M^{-2L}\mathbb Z$ 中，因为 Hopf 公式是二次的。不同方向的弦距至少为 $M^{-2L}$。于是两词的最大长度满足 $L\ge(\log B)/(4\log M)-O(1)$。在非平凡碰撞处，这个制备接口的触发次数阶数是最优的。
+
+#### 要求输出精确留在 Bloch 子午线的代价
+
+把理想碰撞方向放在 Bloch 球的 $i,k$ 子午线，并从旋子 $1$ 开始。如果一对倒数制备的两个输出都必须精确落在该子午线上，那么非平凡的 $B$ 次重叠极限要求词长至少为 $c_0 B^{\eta}$，其中 $\eta>0$。该下界适用于整个扩展字母表。这里词长计归一化门字母，每个标签重复使用同一个纯态方向。
+
+长度 $L$ 的扩展门词的坐标都在 $\mathbb Z[1/2,1/5]$ 中，分母的五指数为 $O(L)$。二次 Hopf 映射保留这个环，并使分母指数界至多加倍。子午线上的输出写成复数 $z=x+\mathrm i y$，其中 $x,y$ 是 $i,k$ 坐标。其既约公分母为奇数，否则把 $u^2+v^2=d^2$ 模四化简会使两个分子都为偶数，与既约性矛盾。所以 $d=5^e$，其中 $e=O(L)$。高斯整数的唯一分解和 $5=(2+\mathrm i)(2-\mathrm i)$ 给出
+
+$$
+  z=\xi\gamma^n,\qquad
+  \gamma=\frac{2+\mathrm i}{2-\mathrm i}=\frac{3+4\mathrm i}{5},\qquad
+  \xi\in\{1,-1,\mathrm i,-\mathrm i\},\qquad |n|\le e.
+$$
+
+具体而言，范数为 $5^{2e}$ 的分子在五上方两个素元的指数是 $r,2e-r$，除以 $5^e$ 后得到 $n=r-e$。这里只用到输出坐标，因此允许中间 Hopf 方向离开子午线。
+
+两条深度至多 $L$ 的输出之比所对应的指数满足 $|n|=O(L)$。若 $n=0$，不同输出的弦距至少为 $\sqrt2$。否则 $\gamma^{4n}\ne1$，因为 $\gamma$ 的有理迹不是整数。写 $\gamma=e^{\mathrm i\theta}$，取 $m$ 为最接近 $4n\theta/(2\pi)$ 的整数。Baker–Wüstholz 下界适用于非零线性形式 $4n\log\gamma-2m\log(-1)$，其中取对应的纯虚对数。因为 $|m|=O(|n|)$，该形式的绝对值至少为 $c_1(1+|n|)^{-A}$，其中 $c_1>0$、$A\ge1$。该纯虚值介于 $-\mathrm i\pi$ 和 $\mathrm i\pi$，指数为 $\gamma^{4n}$，故 $|\gamma^{4n}-1|\ge c_2(1+|n|)^{-A}$。单位圆上的 $|z^4-1|\le4|z-1|$ 消去四次单位根因子。于是不同精确子午线方向的弦距至少为 $c_3(1+L)^{-A}$。结合 $d_B=\Theta(B^{-1/2})$ 得到 $\eta=1/(2A)$ 的下界。 [Baker 与 Wüstholz 的线性对数形式定理](https://doi.org/10.1515/crll.1993.442.19)
+
+精确子午线逼近也有多项式长度上界。扩展字母表能以固定代价实现纯左因子 $g_j^2$。由共轭作用将旋子角加倍，从种子 $1$ 施加它的幂会给出相位 $\gamma^{-4n}$。记 $q_\ell$ 为 $\alpha=4\theta/(2\pi)$ 的连分数分母。同一间距下界结合 $\|q_\ell\alpha\|<1/q_{\ell+1}$ 给出 $q_{\ell+1}\le C q_\ell^A$。前 $q_\ell$ 个倍数与该收敛分数的等距格点逐一相差至多 $1/q_{\ell+1}$，故覆盖半径为 $O(1/q_\ell)$。取首个超过 $1/\epsilon$ 的充分大常数倍的分母，其前一个分母低于该阈值，于是 $q_\ell=O(\epsilon^{-A})$。因此可用长度 $O(\epsilon^{-A})$ 将子午线上任意方向逼近到角距 $\epsilon$，并使输出精确留在子午线上。令 $\epsilon=\epsilon_B$ 并用同一半迹距离传递，即以多项式深度实现碰撞极限。 [固定轴圆上的连分数覆盖](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-fixed-axis-minimal-depth)
+
+#### 有限制备方向集的整条功效曲线存在正误差 {#ou-hopf-zeta-native-randomization-obstruction}
+
+考虑一对孤立、等重数倒数零点的单块极限。写 $p=(1+m)/2$、$r=1-p$，其中 $m\in(0,1)$。在 $0<|\tau|<\infty$ 时，极限重叠振幅为 $c=\exp[-(1-m^2)\tau^2/8]$。以 $R_*(\alpha)$ 记检验水平为 $\alpha$ 的极限功效。固定一个种子并使用原生 64 个 Hurwitz 门。允许两假设各自以任意依赖 $B$ 的权重抽取门词，再把抽到的纯态方向重复制备 $B$ 次。其功效 $R_B$ 满足
+
+$$
+ \liminf_{B\to\infty}\ \sup_{\alpha\in[0,1]}|R_B(\alpha)-R_*(\alpha)|
+ \ \ge\ \frac{c^2(1-c^2)p^2r^2}{2(M+1)^2},
+$$
+
+其中 $M$ 是从种子出发可达的不同 Hopf 方向数。从种子 $1$ 出发，可达四元数在带符号的 Hurwitz 单位群中。该群的共轭作用恰把 $i$ 送到六条有向坐标轴之一，故在允许全部原生门词时 $M=6$。 [原生双侧因子](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+对状态对 $(\rho_0,\rho_1)$，取支持函数 $h(\lambda)=\operatorname{tr}(\rho_1-\lambda\rho_0)_+$，其中 $\lambda\ge0$。对测试效应取最大值得 $h(\lambda)=\sup_{\alpha\in[0,1]}(R(\alpha)-\lambda\alpha)$。每个效应的水平可作一个候选 $\alpha$，达到 $R(\alpha)$ 的效应又有水平至多 $\alpha$。所以功效曲线的一致误差界也是支持函数的一致误差界。
+
+有限方向集在两假设下的权重分别记为 $\mu_i(B),\nu_i(B)$。$M$ 个块向量的 Gram 矩阵以指数速度趋于单位阵。不同方向的单次重叠振幅至多为某个固定 $a<1$，故非对角元至多为 $a^B$。用正 Gram 平方根的列表示这些状态，由 $\|\sqrt G-I\|=\|(G-I)(\sqrt G+I)^{-1}\|\le\|G-I\|$，每列与其坐标向量的范数距离为 $O(a^B)$。两个混合态分别与权重的对角矩阵相差 $O(a^B)$ 的迹范数，误差关于权重一致。对相应的经典假设取支持函数
+
+$$
+ h_B^{\rm cl}(\lambda)=\sum_{i=1}^{M}\big(\nu_i(B)-\lambda\mu_i(B)\big)_+.
+$$
+
+这个函数至多有 $M$ 个折点。由对效应取最大值的表达式，它与有限制备的支持函数在 $[1/2,3/2]$ 上相差 $O(a^B)$。
+
+对倒数实验，识别两个直和分量，使每一块的零假设态都是 $(pA+rD)/2$，两个备择块分别为 $pA$ 和 $rD$，纯态 $A,D$ 的向量重叠为 $c$。在 $0<\lambda<2$ 时，$\rho_1-\lambda\rho_0$ 的每块形如 $uA-vD$ 或 $uD-vA$，且 $u,v>0$。由迹 $u-v$ 和行列式 $-uv(1-c^2)$，唯一正特征值是
+
+$$
+ \frac{u-v+\sqrt{u^2+v^2+2(1-2c^2)uv}}2 .
+$$
+
+两块的系数对分别为 $(p(1-\lambda/2),r\lambda/2)$ 和 $(r(1-\lambda/2),p\lambda/2)$。把根号记为 $f=\sqrt{x^{\mathsf T}Gx}$，其中 $x=(u,v)$，$G$ 的对角元为 $1$，非对角元为 $1-2c^2$。$G$ 正定且行列式为 $4c^2(1-c^2)$。因 $x$ 对 $\lambda$ 为仿射函数，求两次导数得
+
+$$
+ f''=\frac{(x^{\mathsf T}Gx)(x'^{\mathsf T}Gx')-(x^{\mathsf T}Gx')^2}{f^3}
+      =\frac{\det(G)\det(x,x')^2}{f^3}.
+$$
+
+两个块都有 $\det(x,x')=pr/2$。每个根号满足 $f\le u+v$，四个系数之和为一，故 $f_++f_-\le1$。由 $s^{-3}$ 的凸性，$f_+^{-3}+f_-^{-3}\ge16$。两块正特征值之和 $h_*$ 因而满足 $h_*''\ge8c^2(1-c^2)p^2r^2$。有限折点把 $[1/2,3/2]$ 至多分成 $M+1$ 段，其中至少一段长度 $s\ge1/(M+1)$，且 $h_B^{\rm cl}$ 在该段上为仿射函数。对二阶导数下界为 $\kappa$ 的函数，两端点值的平均比中点值至少大 $\kappa s^2/8$。从原函数减去 $\kappa\lambda^2/2$ 后应用凸性即得。任意仿射逼近至少在该段上产生 $\kappa s^2/16$ 的一致误差。将此用于 $h_*$，扣去 $O(a^B)$ 的 Gram 误差，再用支持函数误差受功效曲线误差控制，得到所述结论。 [两个零点的极限实验](#ou-hopf-zeta-local-collision)
+
+若经典输出及两假设下的分布都可自由选取，$M^{-2}$ 阶可以达到。两个系数对在闭区间 $[0,2]$ 上均非零，故两个被开方项在该区间上有正最小值。公式使 $h_*''$ 从区间内部到两端均有有界上界。在 $[0,2]$ 的均匀 $J$ 段网格上线性插值，得到一致误差 $O(J^{-2})$ 的连续分段仿射函数 $h_J$。插值函数凸且不增，满足 $h_J(0)=1$、$h_J(2)=0$，在 $\lambda\ge2$ 延拓为零。
+
+对每个正网格点 $\lambda_i$（包括 $2$），令 $\mu_i$ 是 $h_J$ 的非负斜率跃量，并置 $\nu_i=\lambda_i\mu_i$。匹配斜率跃量和零尾部可得 $h_J(\lambda)=\sum_i\mu_i(\lambda_i-\lambda)_+$，所以 $\sum\nu_i=1$。正网格点上的 $\mu_i$ 总质量等于第一段割线斜率的相反数。因为效应 $E$ 的 $\operatorname{tr}(\rho_0E)\le1$，任意检验支持函数的 Lipschitz 常数至多为一，故该总质量至多为一。在似然比为零的位置补足 $\mu$ 的质量，相应 $\nu=0$。这给出至多 $J+1$ 个输出的经典实验，支持函数恰为 $h_J$。混合测试效应得出功效曲线的凹性，放宽检验水平上界得出单调性。该实验和两个零点的极限都满足似然上界二，故缩放效应可把功效斜率界在 $[0,2]$ 内。因此由支撑直线有 $R(\alpha)=\inf_{0\le\lambda\le2}\{h(\lambda)+\lambda\alpha\}$，在端点也成立。于是两条功效曲线的一致误差至多 $\|h_J-h_*\|_\infty=O(J^{-2})$。结合曲率下界，当目标一致误差 $\delta\downarrow0$ 时，可自由选择的经典输出数阶数恰为 $\Theta(\delta^{-1/2})$。
+
+对含额外标签的有限频带，任意一对正权重 $w_1,w_2$ 的倒数标签都贡献同样的两个直和分量，其支持函数整体乘以 $s=w_1+w_2$，此处 $p=w_1/s$、$r=w_2/s$。其余分量贡献凸函数，故同一分离证明给出乘以 $s$ 的下界。每个单标签分量在 $[0,2]$ 上的贡献为仿射函数，每个成对分量在该区间内部的二阶导数有界。因此插值上界也适用于整个频带。
+
+### 倒数配对的重叠与相邻零点间距 {#ou-hopf-zeta-reciprocal-spacings}
+
+沿用闭带 $J=[v_-,v_+]$，其中 $0<v_-<v_+<1$。记 $Y=T^2$、$x=X/Y$，并置
+$$
+ D_T=\frac{T\log T}{2\pi},\qquad
+ K=\left\{u>0:\left(\frac{1-u^2}{1+u^2}\right)^2\in J\right\},\qquad
+ C_J=\int_K\frac{du}{1+u^2}.
+$$
+令 $P_X(\gamma)$ 为带内正零点纵坐标的归一化逐重预解式权重，与 $1/(X+\gamma^2)$ 成正比。下文对零点的每个求和均计重数。记 $\theta_\gamma(X)=\arcsin m_\gamma(X)$，其中 $m_\gamma(X)=(X-\gamma^2)/(X+\gamma^2)$。若 $\lambda>0$，且整数序列 $B_T/D_T^2\to\lambda$，则 $B_T$ 副本实际态与各反射态的平方重叠之和，在对实际抽样和尺度取平均后具有如下极限。
+$$
+ \begin{aligned}
+ &\frac1Y\int_Y^{2Y}\ \sum_{\gamma\ {\rm in\ band}}P_X(\gamma)
+ \sum_{\gamma'\ {\rm in\ band}}
+ \cos^{2B_T}\!\left(\frac{\theta_\gamma(X)+\theta_{\gamma'}(X)}2\right)\,dX\\
+ &\hspace{1.6em}\longrightarrow
+ \frac{\sqrt{\pi/\lambda}}{C_J}
+ \left(\int_1^2\sqrt x\,dx\right)
+ \left(\int_K u^{-2}\,du\right).
+ \end{aligned}
+$$
+外层实际零点按原抽样律加权，内层每个反射候选按重数计入。
+
+**重叠极限的证明。** 令 $g=\gamma/T$、$h=\gamma'/T$、$M(g,x)=(x-g^2)/(x+g^2)$。当 $x\in[1,2]$ 时，所有可能入带的 $g,h$ 均落在同一个正紧区间 $I$ 的内部。由 Riemann–von Mangoldt 公式，逐重经验测度 $\mu_T=D_T^{-1}\sum_{\gamma/T\in I}\delta_{\gamma/T}$ 弱收敛到 $I$ 上的 Lebesgue 测度。因极限累计函数连续，单调性使累计质量一致收敛。于是
+$$
+ C_T(x)=\int_{\sqrt{x}K}\frac{d\mu_T(g)}{x+g^2}
+$$
+一致收敛到 $C_J/\sqrt x$。具体而言，$\sqrt{x}K$ 由两个区间组成。累计质量的一致误差控制端点的质量差，在两段上分部积分，再用权函数 $(x+g^2)^{-1}$ 的一致有界变差，即得归一化误差。故 $P_X(\gamma)=[D_TC_T(x)(x+g^2)]^{-1}$。
+
+记 $G_{g,h}(x)=\arcsin M(g,x)+\arcsin M(h,x)$。两个加数均随 $x$ 严格递增，且导数在共同紧范围内有正下界。唯一零点为 $x_0=gh$。因为 $M(g,x_0)=(h-g)/(h+g)$，且两个均值在 $x_0$ 的导数均为 $2/(g+h)^2$，故 $G'_{g,h}(x_0)=2/((g+h)\sqrt{x_0})$。所求尺度平均等于 $\int_{I^2} K_T(g,h)\,d\mu_T(g)d\mu_T(h)$，其中
+$$
+ K_T(g,h)=D_T\int_1^2
+ \frac{\mathbf1_{\{g,h\in\sqrt{x}K\}}}{C_T(x)(x+g^2)}
+ \cos^{2B_T}\bigl(G_{g,h}(x)/2\bigr)\,dx.
+$$
+换元 $z=D_TG_{g,h}(x)$。对有界 $z$，核 $\cos^{2B_T}(z/(2D_T))$ 趋于 $e^{-\lambda z^2/4}$。在共同紧参数范围内 $|G_{g,h}(x)/2|$ 一致小于 $\pi/2$，由 $\cos t\le e^{-t^2/2}$ 得到关于 $z$ 的一致可积高斯上界。逆导数和分母的一致界又给出 $K_T$ 的一致上界。当 $1<x_0<2$ 且 $((h-g)/(h+g))^2$ 位于 $J$ 内部时，
+$$
+ K_T(g,h)\longrightarrow
+ \frac{2\sqrt{\pi/\lambda}}{(C_J/\sqrt{x_0})(x_0+g^2)\,G'_{g,h}(x_0)}.
+$$
+若根严格在尺度窗之外，或在根处严格出带，极限为零。远离尺度与带的边界曲线时，先一致截去高斯尾部，再用有界 $z$ 将 $x$ 限制在距根 $O(D_T^{-1})$ 内，便得一致收敛。边界曲线的平面 Lebesgue 测度为零。乘积测度 $\mu_T\otimes\mu_T$ 弱收敛到 $I^2$ 上的平面 Lebesgue 测度，故边界曲线的闭邻域可取任意小的极限上质量。一致核界和邻域外的一致收敛允许对极限积分。
+
+最后在根集合上代入 $g=\sqrt{x}u$、$h=\sqrt{x}/u$，Jacobian 为 $1/u$。带条件化为 $u\in K$ 与 $u^{-1}\in K$，两者等价。因子 $1/[(C_J/\sqrt{x})(x+g^2)G'_{g,h}(x)]$ 化为 $\sqrt x/(2C_Ju)$，乘以高斯积分与 Jacobian 即得所示常数。若改用指示函数 $\mathbf1_{\{|D_TG_{g,h}(x)|\le\eta\}}$，同样的论证给出角容差 $\eta/D_T$ 内反射候选的加权期望数
+$$
+ \frac{\eta}{C_J}
+ \left(\int_1^2\sqrt x\,dx\right)\left(\int_Ku^{-2}\,du\right).
+$$
+这个期望数计入全部候选。以下用相邻纵坐标的间距求至少一个候选落入容差的概率。
+
+**至少一个反射候选的概率。** 用同一个逐重测度 $\mu_T$，按顺序列出纵坐标 $h_1\le\cdots\le h_M$，保留重复项。置
+$$
+ \nu_T=\frac1{D_T}\sum_{j=1}^{M-1}\delta_{(h_j,D_T(h_{j+1}-h_j))}.
+$$
+在 $[Y,2Y]$ 均匀抽取 $X$，再按 $P_X$ 抽取实际零点。沿任何使 $\nu_T\Rightarrow \nu$ 的子序列，存在一条带内反射角与实际角之差至多为 $\eta/D_T$ 的概率趋于
+$$
+ \int_{I\times I\times[0,\infty)}
+ \mathbf1_{\{1<gh<2,\ \sqrt{g/h}\in K^\circ\}}
+ \frac{g\,\min\{s,\,\eta(g+h)\sqrt{gh}/g\}}
+ {(C_J/\sqrt{gh})(gh+g^2)}\; dg\,d\nu(h,s).
+$$
+总质量和一阶矩的一致界保证存在间距测度的弱收敛子序列，每个极限的 $h$ 边际均为 $I$ 上的 Lebesgue 测度。若极限齐次，即 $\nu(dh,ds)=dh\,\mathcal G(ds)$，则概率极限化为
+$$
+ \frac1{C_J}\int_1^2\int_K
+ \frac{\mathbb E_{s\sim\mathcal G}\min\{s,\eta\sqrt{x}(1+u^{-2})\}}
+ {1+u^2}\,du\,dx.
+$$
+
+**间距公式的证明。** 实际纵坐标与尺度的联合测度为
+$$
+ \mathbf1_{\{g\in\sqrt{x}K,\ 1\le x\le2\}}
+ \frac{d\mu_T(g)\,dx}{C_T(x)(x+g^2)}.
+$$
+以 $C_J/\sqrt x$ 替换 $C_T(x)$ 的误差一致为 $o(1)$。固定 $g$，换元 $y=x/g$。在 $y=h_j$ 处，实际角与反射角重合。允许的 $y$ 集合 $I_g$ 由 $1\le gy\le2$ 和 $\sqrt{g/y}\in K$ 确定。其端点数有与 $g$ 无关的上界。对每个 $g$，距这些端点 $\delta$ 以内的积分代价至多为 $O(\delta)$。离开这些端点后，所有在角容差 $\eta/D_T$ 内的候选，其纵坐标距 $y$ 至多 $O(D_T^{-1})$，由 $K$ 的倒数不变性可知它们自动满足反射带条件。
+
+固定候选 $h_j$，让 $x=g y$ 变化。记带符号角差为 $G_{g,h_j}(x)$，在 $y=h_j$ 处关于 $y$ 的导数为
+$$
+ g G'_{g,h_j}(g h_j)=\frac{2g}{(g+h_j)\sqrt{g h_j}}.
+$$
+由 $\arcsin((x-g^2)/(x+g^2))=\pi/2-2\arctan(g/\sqrt x)$ 和正切加法公式，可直接得到
+$$
+ \tan\!\left(G_{g,h}(x)/2\right)=\frac{x-gh}{(g+h)\sqrt x},
+ \qquad
+ \cos^{2B}\!\left(G_{g,h}(x)/2\right)=
+ \left(1+\frac{(x-gh)^2}{(g+h)^2x}\right)^{-B}.
+$$
+在第一式中置 $x=(gh)\exp(e)$。角容差 $d\in(0,\pi)$ 给出精确界 $|e|\le 2\operatorname{arsinh}((g+h)\tan(d/2)/(2\sqrt{gh}))$。根附近的角差导数有一致正下界，二阶导数一致有界。故在角容差 $d=\eta/D_T$ 下，$y$ 区间的两个端点为
+$$
+ h_j\pm D_T^{-1}r(g,h_j)+O(D_T^{-2}),\qquad
+ r(g,h)=\frac{\eta(g+h)\sqrt{gh}}{2g}.
+$$
+共有 $O(D_T)$ 个候选区间，换成对称近似后总覆盖长度误差为 $O(D_T^{-1})$。由于 $r(g,\cdot)$ 一致为 Lipschitz 函数，大 $T$ 时近似区间的左端点和右端点都随中心有序。于是间距 $[h_j,h_{j+1}]$ 内的覆盖长度恰为
+$$
+ \frac{\min\{D_T(h_{j+1}-h_j),\,r(g,h_j)+r(g,h_{j+1})\}}{D_T}.
+$$
+重复纵坐标给出零间距。以 $r(g,h_j)$ 替换第二个半径时，总误差一致为 $O(D_T^{-1}\sum_j(h_{j+1}-h_j))=O(D_T^{-1})$。
+
+累计质量的一致收敛使 $I$ 内相邻缩放纵坐标的最大间距趋于零，这里也计入到 $I$ 两端的间距。在每个被覆盖的间距中，把权函数 $g/[(C_J/\sqrt{gy})(gy+g^2)]$ 冻结在 $h_j$。由一致连续性，该误差至多为趋零量乘 $I$ 的长度。去掉跨过 $I_g$ 端点的间距，其个数一致有界，长度至多为最大间距。令 $\delta\downarrow0$，便得到以 $d\mu_T(g)d\nu_T(h,s)$ 代替 $dg\,d\nu(h,s)$ 的所示积分，误差为 $o(1)$。
+
+由 Riemann–von Mangoldt 公式，$\nu_T$ 总质量为 $O(1)$。其 $s$ 的一阶矩为 $\sum_j(h_{j+1}-h_j)\le|I|$。由于 $I$ 紧，$\nu_T(s>L)\le |I|/L$ 给出紧性。其 $h$ 边际等于 $\mu_T-D_T^{-1}\delta_{h_M}$，故极限边际为 $I$ 上的 Lebesgue 测度。沿子序列乘积测度收敛到 $dg\,d\nu(h,s)$。截断被积函数有界，不连续点仅位于 $(g,h)$ 的尺度与带的边界曲线上方。这些曲线的平面 Lebesgue 测度为零，而平面 Lebesgue 测度正是极限乘积的 $(g,h)$ 边际，故可对极限积分。齐次时换元 $g=\sqrt{x}\,u$、$h=\sqrt{x}/u$。Jacobian $1/u$ 与权中的因子 $u$ 抵消，且 $2r(g,h)=\eta\sqrt{x}(1+u^{-2})$。
+
+### 由接近概率恢复相邻零点间距律 {#ou-hopf-zeta-gap-law-inversion}
+
+**一个尺度窗。** 假设在同一个紧区间 $I$ 上，子序列间距测度有齐次极限 $\nu(dh,ds)=dh\,\mathcal G(ds)$，并选用下述缩放纵坐标都在 $I$ 内的谱带。记 $f(t)=\mathbb E_{s\sim\mathcal G}\min(s,t)$。对每个固定 $J$，接近概率随 $\eta$ 单调不减且为凹函数。在零处的右导数为
+$$
+ (1-\mathcal G(\{0\}))
+ \frac{\left(\int_1^2\sqrt x\,dx\right)\left(\int_Ku^{-2}\,du\right)}{C_J}.
+$$
+由有界收敛，$f(t)/t\to\mathcal G((0,\infty))$。极限在零处的原子计入重复零点和归一化长度趋于零的正间距。
+
+令 $J_\epsilon=[\epsilon,2\epsilon]$，其中 $0<\epsilon\le\epsilon_0<1/2$，取 $\epsilon_0$ 足够小，使这些带的缩放纵坐标都落在 $I$ 内部。对每个固定带先取大 $T$ 的子序列极限，再令 $\epsilon\downarrow0$。相应 $K$ 中的 $u$ 一致趋于一。$C_{J_\epsilon}^{-1}\mathbf1_K(1+u^2)^{-1}du$ 为概率测度，且 $f$ 为 $1$-Lipschitz，故所得接近曲线是
+$$
+ L(\eta)=\int_1^2 f(2\eta\sqrt x)\,dx.
+$$
+这条曲线确定整个间距律。对 $t>0$ 令 $H(t)=t^2L(t/2)/2$。换元 $v=t\sqrt x$ 得 $H(t)=\int_t^{\sqrt2t}v f(v)\,dv$。由 $f$ 连续，$H'(t)/t=2f(\sqrt2t)-f(t)$。向零迭代该等式得到
+$$
+ f(t)=\sum_{j=1}^{\infty}2^{-j}\frac{H'(t/2^{j/2})}{t/2^{j/2}}.
+$$
+前 $n$ 项后的余项绝对值为 $2^{-n}f(t/2^{n/2})\le t\,2^{-3n/2}$。对 $\min(s,t)$ 的右差商使用有界收敛，得 $f'_+(t)=\mathcal G((t,\infty))$，从而恢复整个分布及其零点原子。
+
+**接触曲线误差与最优稳定性。** 对 $[0,\infty)$ 上的齐次概率律 $\mathcal G$，写 $f(t)=\int\min(s,t)\,d\mathcal G(s)$、$L(\eta)=\int_1^2 f(2\eta\sqrt x)\,dx$。任取两种这样的概率律及 $T_0>0$、$\delta\ge0$，有
+
+$$
+ \sup_{0\le\eta\le T_0/2}|L_1(\eta)-L_2(\eta)|\le\delta
+ \quad\Longrightarrow\quad
+ |f_1(t)-f_2(t)|\le C\sqrt{\delta t}\quad(0\le t\le T_0)
+$$
+
+其中 $C$ 为绝对常数。即使把概率律限制为均值一，在任意固定区间 $[0,T_0]$ 上，指数 $1/2$ 也是最优的。该估计控制截断均值函数，其右导数给出间距尾部概率。在原子处，接触数据的任意小误差仍允许尾部概率的点值有固定大小的误差。
+
+令 $g=f_1-f_2$、$D(t)=L_1(t/2)-L_2(t/2)$、$H(t)=t^2D(t)/2$。当 $t>0$，
+
+$$
+ H(t)=\int_t^{\sqrt2 t}v g(v)\,dv,\qquad
+ H'(t)=t\bigl[2g(\sqrt2t)-g(t)\bigr].
+$$
+
+对 $0\le x\le y$，两个增量 $f_i(y)-f_i(x)$ 都在 $[0,y-x]$ 中，故 $g$ 的 Lipschitz 常数至多为一，且 $|g(t)|\le t$。写 $A(t)=H'(t)/t$。$\operatorname{Lip}(A)$ 与 $|A(t)|/t$ 均不超过 $2\sqrt2+1$。当 $0<h\le t/4$、$0\le z\le h$ 时，将 $(t+z)A(t+z)-tA(t)$ 分成 $t[A(t+z)-A(t)]+zA(t+z)$，得到 $|H'(t+z)-H'(t)|\le C_1 t z$。若 $t\le T_0/\sqrt2$，则 $t+h<T_0$。因此
+
+$$
+ |A(t)|\le
+ \frac{|H(t+h)-H(t)|}{th}+C_2 h
+ \le C_3\bigl(\delta t/h+h\bigr).
+$$
+
+当 $t\ge16\delta>0$ 时取 $h=\sqrt{\delta t}$。当 $t<16\delta$ 时用 $|A(t)|\le(2\sqrt2+1)t$。当 $\delta=0$ 时，$H$ 与其导数在 $(0,T_0)$ 上为零。各情形均得 $|A(t)|\le C_4\sqrt{\delta t}$，其中 $0<t\le T_0/\sqrt2$。改写 $2g(t)=A(t/\sqrt2)+g(t/\sqrt2)$ 并迭代，得
+
+$$
+ g(t)=\sum_{j\ge1}2^{-j}A(t/2^{j/2}) \qquad(0<t\le T_0).
+$$
+
+保留前 $n$ 项的余项绝对值不超过 $t2^{-3n/2}$。对几何界求和即得所述估计，且 $g(0)=0$。
+
+为证最优性，固定 $x\in(0,\min\{T_0,1\})$，选 $0<\epsilon<x/2$ 且 $x+\epsilon<T_0$。取 $\mathcal G_1=\frac12\delta_x+\frac12\delta_{2-x}$、$\mathcal G_2=\frac14\delta_{x-\epsilon}+\frac14\delta_{x+\epsilon}+\frac12\delta_{2-x}$，两者均值都为一。两截断均值之差为支撑在 $[x-\epsilon,x+\epsilon]$ 上的非负三角形，峰值为 $\epsilon/4$。若积分区间 $[t,\sqrt2t]$ 与支撑相交，则 $t\ge(x-\epsilon)/\sqrt2$。由三角形的面积知 $\int_{t}^{\sqrt2t}v g(v)\,dv\le (x+\epsilon)\epsilon^2/4$。所以 $\|D\|_\infty\le C_5\epsilon^2/x$，而 $g(x)=\epsilon/4$ 排除了高于 $1/2$ 的 Hölder 指数。对于尾部概率的点值，改用 $(\delta_{x+\epsilon}+\delta_{2-x-\epsilon})/2$ 与 $(\delta_{x-\epsilon}+\delta_{2-x+\epsilon})/2$，并令 $x+\epsilon<1$。它们的均值仍都为一，在 $x$ 处的尾部概率相差 $1/2$，但它们的截断均值及接触数据的一致误差都是 $O(\epsilon)$。
+
+**积分尾差的最优稳定性。** 在同一接触数据误差条件下，间距尾部概率之差满足
+
+$$
+ \int_0^{T_0}\left|\mathcal G_1((t,\infty))-\mathcal G_2((t,\infty))\right|\,dt
+ \le C T_0^{2/3}\delta^{1/3}.
+$$
+
+两种概率律都支撑在 $[0,T_0]$ 时，左式等于 Wasserstein-1 距离。任取耦合，在每个阈值处，尾差绝对值不超过两变量分处阈值两侧的概率。单调分位数耦合在每个阈值同时取等，积分即得该距离恒等式。即使只考虑支撑在 $[0,2]$ 上、均值一的概率律，并在整个正半轴上一致控制接触曲线误差，指数 $1/3$ 也是最优的。
+
+证明上界时沿用 $H,t,A,g$，于是 $H'=tA$。导数 $g'$ 几乎处处等于两尾部函数之差，上确界范数至多一，总变差至多二。由 $A(t)=2g(\sqrt2t)-g(t)$，$A'$ 在正半轴上的上确界范数和总变差都有绝对常数界。因此 $H''=A+tA'$ 在每个 $[3r/4,9r/4]$ 上总变差为 $O(r)$。第一项用 Lipschitz 性，第二项应用总变差的乘积估计。
+
+取 $U=T_0/\sqrt2$ 并考虑 $[r,2r]\subset(0,U]$。若 $h\le r/4$，把 $H$ 的中心二阶差分除以 $h^2$，等于用 $[-h,h]$ 上的三角核 $(h-|s|)/h^2$ 平均 $H''(t+s)$，对 $H''$ 积分两次即得。若函数在扩大区间上的总变差为 $V$，则其平移 $s$ 后和原函数在 $[r,2r]$ 上的 $L^1$ 距离至多为 $V|s|$，这是对 $t$ 与 $t+s$ 之间的变差测度积分所得。因此二阶差分对 $H''$ 在 $L^1([r,2r])$ 上的逼近误差为 $O(rh)$。因为 $2r+h\le9U/8<T_0$，数据界 $|H(t)|\le\delta t^2/2$ 给出二阶差分本身的 $L^1$ 界 $O(\delta r^3/h^2)$。由 $A'=H''/t-A/t$ 和 $|A(t)|\le C\sqrt{\delta t}$ 得
+
+$$
+ \int_r^{2r}|A'(t)|\,dt\le C\bigl(\delta r^2/h^2+h+\sqrt{\delta r}\bigr).
+$$
+
+若 $0<\delta\le r/64$，取 $h=(\delta r^2)^{1/3}$，上界为 $C\delta^{1/3}r^{2/3}$。若 $\delta>r/64$，用 $A'$ 有界所得的 $O(r)$ 也满足该界。零误差情形由精确反演给出。在划分 $(0,U]$ 的二进区间上求和得 $\|A'\|_{L^1(0,U)}\le C\delta^{1/3}T_0^{2/3}$。对精确恒等式 $g(t)=[A(t/\sqrt2)+g(t/\sqrt2)]/2$ 几乎处处求导，并在各积分内换元，得到
+
+$$
+ \|g'\|_{L^1(0,T_0)}
+ \le\frac12\|A'\|_{L^1(0,U)}+\frac12\|g'\|_{L^1(0,U)}
+ \le\|A'\|_{L^1(0,U)}.
+$$
+
+最后一步将右端的第二项用 $\frac12\|g'\|_{L^1(0,T_0)}$ 控制，再移到左端。这就证明了上界。
+
+为证最优性，取支撑在 $(1/4,3/4)$、在 $[3/8,5/8]$ 上等于一的光滑截断 $\chi$。对正整数 $n$ 定义 $g_n(t)=a n^{-2}\chi(t)\sin(nt)$，其中 $a>0$ 是固定的小常数。分部积分给出有符号密度 $\sigma_n=-g_n''(t)\,dt$ 的总质量与一阶矩均为零，其总变差一致地由 $a$ 的常数倍控制。正部和负部因此有相同质量 $b_n\le1/2$ 及相同一阶矩 $m_n$。给两者各加同一个位于 $(1-m_n)/(1-b_n)$、质量 $1-b_n$ 的原子。结果是两种支撑在 $[0,2]$ 上、均值一的概率律，因为 $0\le m_n\le(3/4)b_n$。它们的截断均值之差为 $g_n$。这是因为差的二阶导数等于 $g_n''$，而差及其导数在零点附近为零。在 $[3/8,5/8]$ 上，$g_n'$ 等于 $a n^{-1}\cos(nt)$，计入完整周期可知所述区间上它的绝对值积分对充分大的 $n$ 至少为 $c/n$。另一方面，
+
+$$
+ \left|\int_t^{\sqrt2t} v g_n(v)\,dv\right|=O(n^{-3})
+$$
+
+对 $t>0$ 一致成立，对 $v\chi(v)\sin(nv)$ 分部积分一次即可。积分可能非零时 $t\ge1/(4\sqrt2)$，所以除以 $t^2/2$ 后得到一致接触曲线误差 $O(n^{-3})$。这排除了积分尾差和 Wasserstein-1 在一般情形下高于 $1/3$ 的指数。
+
+**局部尺度窗。** 将 $X$ 的平均范围改为 $[aY,bY]$，其中 $0<a<b$，且 $[\sqrt a,\sqrt b]$ 在 $I$ 内部。仍使用密度尺度 $D_T$ 和容差 $\eta/D_T$。当 $J_\epsilon=[\epsilon,2\epsilon]$ 足够窄时，其带的范围均包含于 $I$。此前间距证明同样适用，只需用 $a<gh<b$ 代替 $1<gh<2$，并乘以归一化因子 $1/(b-a)$。
+
+将间距极限写成条件测度 $\nu(dh,ds)=dh\,\mathcal G_h(ds)$，令 $f_h(t)=\mathbb E_{s\sim\mathcal G_h}\min(s,t)$。在间距公式中固定 $h$ 并换元 $g=u^2h$，得到接近概率
+$$
+ \frac{1}{(b-a)C_J}\int_K\frac{du}{1+u^2}\int_I
+ \mathbf1_{\{a<u^2h^2<b\}}
+ 2u^2h\, f_h\!\bigl(\eta u h(1+u^{-2})\bigr)\,dh.
+$$
+此时 $dg=2uh\,du$，而权重 $g/[(C_J/\sqrt{gh})(gh+g^2)]$ 化为 $u/[C_J(1+u^2)]$。对每个固定 $\eta$，每个 $f_h$ 都为 $1$-Lipschitz。因而当 $u\to1$ 时，$h$ 积分内的被积函数几乎处处收敛，且在紧区间 $I$ 上一致有界。先取大 $T$ 的子序列极限，再令 $\epsilon\downarrow0$，得到
+$$
+ L_{a,b}(\eta)=\frac1{b-a}\int_a^b f_{\sqrt x}(2\eta\sqrt x)\,dx.
+$$
+$I$ 内部的平方区间内，各尺度窗对应的 $L_{a,b}(\eta)$ 确定几乎每个 $h$ 的 $\mathcal G_h$。对每个正有理 $\eta$，由 Lebesgue 微分定理，区间积分几乎处处确定 $x\mapsto f_{\sqrt x}(2\eta\sqrt x)$。取可数个满测集的交集，便得到几乎每个高度处所有正有理 $\eta$ 对应的值。再由 $f_h$ 连续，得到任意 $t>0$ 的值。右导数 $f'_{h,+}(t)=\mathcal G_h((t,\infty))$ 恢复尾分布，令 $t\downarrow0$ 即恢复零点原子。

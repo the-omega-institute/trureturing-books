@@ -129,6 +129,40 @@
 
 实验舱用有理数复算两组见证。$c=1/2$ 时两组的指定读数均为 $-1/9$ 与 $1/9$。这给出了指定非线性更新中，初始局部乘积读数遗漏的信息怎样进入下一拍。 [实验舱复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ba93a18309fafa4faef0aa307ca1453f9e7bd64d/experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py)
 
+上面的锐界还可写成任意胞数的单点结论。设共有 $k+1$ 个实二能级因子，其中 $k\ge1$，记 $m=2^k$。把读出胞放在最先的矩阵指标。初始实密度矩阵与 $I_{2m}/(2m)$ 在所有实秩一局部投影的乘积上有相同期望。实对称局部测试由秩一投影线性张成，因此给出同一条件。
+
+::: {.theorem #thm-ch39-real-throat-output-disk title="相同实局部乘积统计下的单点输出圆盘" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk.reaches_iff_disk"}
+对任意保留率 $c$，下一拍读出胞的两个实布洛赫分量 $(x,z)$ 的可达集合为
+$$
+x^2+z^2\le\left(\frac{c^2(m-2)}{4+c^2(m-2)}\right)^2.
+$$
+这里允许 $c$ 为任意实数。把保留步骤解释为退相干混合时，取 $0\le c\le1$。
+:::
+
+::: proof
+按读出胞的计算基投影取两个条件块。局部投影规定块的对角值与配对零元，所以归一化块的纯度至多为 $1/2$。平方后，跨块项进入分母，在 $Z$ 的分子中相消。一个块用 Wootters 的秩二态，另一个块用均匀态，达到边界。将这张态与均匀态混合可取遍半径，读出胞的实正交共轭可取遍方向。
+
+完整证明由 Lean 内核检查。
+:::
+
+$c=1/2$ 时，三、四、五胞的单点读数直径依次为 $2/9$、$6/11$、$14/15$。[Wootters，式 (21)–(24)](https://doi.org/10.1007/s10701-010-9488-1) · [复算两到五胞及有理旋转](https://github.com/the-omega-institute/trureturing-experiments/blob/fec9a9a4fbb0d30ca863ecfc04ae43f760b38d17/experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py)
+
+对两个非空实因子，设维数为 $d,n$。若实半正定态 $B$ 对每个实秩一乘积投影的期望都与 $I_{dn}/(dn)$ 相同，则可取一个恰有 $\operatorname{rank}B$ 行的 Gram 因子 $G$，使 $G^{\mathsf T}G=dn B$。因子诱导的双线性映射 $(x,y)\mapsto G(x\otimes y)$ 保持两输入范数的乘积。反过来，任一这样的映射都给出同秩、迹为一的平坦态。[最小 Gram 因子](lean:D5/S3/Quantum/Foundation/FlatRealCompositionGram.exists_rank_gram_of_flat) · [归一化 Gram 等价](lean:D5/S3/Quantum/Foundation/FlatRealCompositionGram.normalized_gram_density_iff)
+
+每个固定基方向给出一组正交单位列。对相应的投影求和，并允许交换两个因子，可得
+$B\preceq I_{dn}/\max(d,n)$ 和 $\operatorname{Tr}(B^2)\le 1/\max(d,n)$。纯度达到上界当且仅当秩为 $\max(d,n)$。这样的态存在当且仅当存在输出维数为 $\max(d,n)$ 的保范双线性乘法。[纯度上界与秩等号](lean:D5/S3/Quantum/Foundation/RealProductBlockPurity.normalized_purity_bound_and_rank) · [乘法判据](lean:D5/S3/Quantum/Foundation/RealProductBlockPurity.purity_cap_attained_iff_norm_composition)
+
+当 $d=n=3$ 时，正性限制三个反对称块各自的平方 Frobenius 范数，给出更尖锐的上界 $7/27$。点积和叉积给出的秩四态达到上界，归一化非零谱为 $(1/3,2/9,2/9,2/9)$。有理回放可以逐项核对其产物。[三能级锐上界](lean:D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/QutritSharpPurity.sharp_flat_purity) · [精确回放](https://github.com/the-omega-institute/trureturing-experiments/pull/2334)
+
+若把旁观部分视为一个 $n$ 维实系统，测试条件可以加强为对该系统的任意实秩一投影都给出均匀态的读数。设 $n\ge1$，用二能级因子的两个计算基标签排列矩阵。实对称矩阵 $B$ 是满足这些实乘积统计的半正定态，当且仅当存在唯一的实反对称矩阵 $K$，使
+$$
+2nB=\begin{pmatrix} I_n&K\\K^{\mathsf T}&I_n\end{pmatrix},
+\qquad I_n-K^{\mathsf T}K\succeq0.
+$$
+此时 $\operatorname{rank}B=n+\operatorname{rank}(I_n-K^{\mathsf T}K)$，其中的缺陷矩阵由 $B$ 的右上块确定。 [唯一的分块与秩](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_iff_unique_skew_contraction)
+
+这个条件强制 $\operatorname{Tr}B=1$。纯度的最大值为 $1/n-(n\bmod2)/(2n^2)$，等号恰在秩为 $n+(n\bmod2)$ 时成立。要取到这两个界，可把 $K$ 选为互不重叠的二维四分之一转，并在奇数维补一个零方向。例如 $n=3$ 时，最大纯度为 $5/18$，对应最小秩为 $4$。 [纯度锐界](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_sharp) · [等号与秩](lean:D5/S3/Quantum/Foundation/RectangularSkewPurity.normalized_flat2_purity_eq_iff_rank) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2340)
+
 把八个等概率钟记录平分为正负两组。用同样制备的钟测两个正交干涉模式：一个把八项等幅同相叠加，另一个将负组的四项反相。半捏合给出的概率分别为 $9/16$ 和 $1/16$。若同一制备上的质量计不接收钟的分组结果，对于预先选定的任一质量阈值，两组超过阈值的条件概率相差至多 $1-(\sqrt{9/16}-\sqrt{1/16})^2=3/4$。这个界可以达到：在一种两源制备中，钟的组别与源的正负标记以 $7/8$ 的概率一致。若独立校准还表明每种源制备内的质量均值与钟的组别无关，分组均值差至多为两源均值差的 $3/4$。检验这一预测需要同时校准钟的干涉概率与质量响应。[钟记录与质量分布](https://github.com/the-omega-institute/trureturing-experiments/blob/b9274adc17118a457fe2f3bdc12ab969058d7aab/experiments/quantum-geometry/interior-clock-mass/balanced-record-mass.md) · [径向质量响应](https://github.com/the-omega-institute/trureturing-experiments/blob/c996fa63316e5df6f7ac8e641ec5cc9d27c0a057/experiments/quantum-geometry/interior-clock-mass/radial-flux-mass.md)
 
 只占据三条等幅路径时，三对条纹的可见度和纯度也可能完全符合标量捏合。三条路径依次把同一真空模式位移到复平面上同一圆周的三个等分点，三个非对角元沿闭环的乘积便能带上一个重新选择路径相位也消不掉的相位。当位移后的平均占据数为 $\pi/(3\sqrt{3})$ 时，模型差别最大。即使重新拟合所有路径相位和 $\eta$，最小迹距离仍约为 $0.116559547$。用两个独立制备的拷贝测纯度，再用三个独立拷贝测循环置换的实部 $\operatorname{Tr}\rho^3$，即可检验模型。按泊松分布抽取一个经典随机整数来控制三条路径的相移，也能精确重现这个三路径态。把读数归因于引力辐射还需要独立的源与耦合校准。[三路径拟合与拷贝检验](https://github.com/the-omega-institute/trureturing-experiments/blob/3bdfca471cc2553f0feeac780675afa634aaa0bd/experiments/quantum-geometry/interior-clock-mass/tt-three-path-fit.md)
@@ -596,9 +630,17 @@ $$
 
    若等概率制备四种 Bell 态并按输入和输出标签的 XOR 评分，无噪声的两支共轭固定 $I,Z$，交换 $X,Y$。所得 XOR 律与局部律相同。将两侧分别在 $\{I,Z\}$ 上独立均匀的表与全均匀表按噪声权重混合，可以同时实现三组校准和零读数。 [两种操作校准的精确容差](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellCalibration.correlated_phase_bell_calibration) · [33 个噪声值的复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2214)
 
+   对所有固定的双量子比特完全正保迹信道，要求两个循环方向各自都有一张非负联合表，同时匹配两侧层析律、Bell 输入输出 XOR 律和该方向的三项有符号读数。这个要求成立当且仅当四种 Bell 输入等概率。表可以随信道和循环方向而变。逆向证明只需要四个输入权重为实数且总和为一。
+
+   若权重不均匀，取一个满足 $M=\mu(I)+\mu(t)\ne 1/2$ 的非单位轴 $t$。以等概率实施 $U_+\otimes U_+$ 和 $U_-\otimes U_-$ 的共轭，其中 $U_{\pm}=(I\pm i\sigma_t)/\sqrt{2}$。两侧层析律都在 $\{I,t\}$ 上等概率，Bell 零 XOR 质量为 $M$。每个循环中恰有一对轴都避开 $t$，它的有符号读数为零。任何具有上述两侧边际的非负表，在这对轴的系数都等于 $2m_0-1$，其中 $m_0$ 是表自己的零 XOR 质量。一旦再匹配 Bell 校准，该系数就是 $2M-1$，与零读数矛盾。同一信道使两个循环都不相容。 [均匀 Bell 抽样的充要条件](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellSampling.uniform_bell_sampling_cycle_iff) · [精确有理复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2228)
+
    偏置的 Bell 抽样还能使三组校准分布本身就排除同一张非负联合表。令 $\mu$ 为相对于单态标记的四个 Bell 输入标签的分布。若 $\mu$ 非均匀，至少有一个非单位泡利轴 $t$ 使 $\mu(I)+\mu(t)\ne 1/2$。记这对标签与其补对中较重一对的概率为 $M>1/2$。在两端都绕 $t$ 旋转，按哪一对较重选取同向或反向角度，再将同时反转两个角度所得的信道等权混合。这个混合使两端的局部泡利传输都对角化。令 $\lambda$ 为转角参数的平方正弦，两端局部校准律都是 $(1-\lambda)\delta_I+\lambda\delta_t$。Bell 抽样中，较重的一对以概率 $4\lambda(1-\lambda)$ 互换，其余一对保持原标签。因此同一信道测出的 XOR 质量为 $q(t)=4M\lambda(1-\lambda)$。
 
    若共同非负表有这么两条局部边缘，出现 XOR $t$ 至少要求一端出现 $t$，故 $q(t)\le 2\lambda$。在 $\lambda=(2M-1)/(4M)$，观测超过此上界的差额为 $(2M-1)^2/(4M)>0$。这是固定轴上、该混合旋转族内所有角度与两种方向选择可达到的最大差额。例如，输入始终取单态时，$M=1$，在 $\lambda=1/4$ 有 $q(t)=3/4$，而共同表的上界是 $1/2$。这个反例只用两组局部校准与一组 Bell 校准。 [偏置 Bell 抽样的校准差额](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBiasedBell.biased_bell_calibration_obstruction) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2259)
+
+   如果每次 Bell 实验都制备单态，可求出所有双量子比特完全正迹保持信道中的最大校准差。用同一信道得到两侧泡利校准律 $p,r$ 和指定非单位轴 $t$ 的 Bell XOR 概率。对具有边际 $p,r$ 的非负表，XOR 等于 $t$ 的最大概率恰为 $\sum_i\min(p_i,r_{i\mathbin{\oplus}t})$。每个目标格子的共同质量可先取其两侧边际的较小者，再配对剩余质量。[固定边际的锐界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingSingleXorMass.sharp_single_xor_mass)
+
+   实测 Bell XOR 概率减去这个上界，在全部这样的信道中最大为 $3(1+\sqrt{129})/64$。迹保持的四 Kraus 算符构造在每个非单位轴上达到等号。有理复算给出一组相邻控制，实测概率为 $467/492$，非负表上界为 $91/246$，相差 $95/164$。这里固定了单态输入，并用同一信道进行两侧校准。[单态锐差额](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingSharpSingletGap.sharp_singlet_matching_gap) · [三个轴的精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2288)
 
    固定任意可由共同联合表实现的两侧边际和 XOR 分布后，还能精确限制某一符号型的概率。对选定循环的任一符号乘积为正的三元组 $t$，四个对应格恰好各交每个行、列、XOR 标签及三个二元 Klein 切割中的每个联合格一次。在四格中的每一格，取对应三个单标签概率和三个切割格概率的最小值，四个最小值之和是可达到的最大符号型概率。读数为 $h$ 时，该符号型概率等于 $(1+t\cdot h)/4$，因此上界可直接与三项读数对照。一组有理校准中，单标签概率允许上界 $1/3$，而切割约束使最大概率为零。[符号型概率的可达上界](lean:D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingPatternMass.sharp_pattern_mass) · [精确有理数复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2138)
 
