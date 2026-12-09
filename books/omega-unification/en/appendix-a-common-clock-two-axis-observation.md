@@ -537,6 +537,85 @@ D_2/L\asymp\min\!\left(1,\,
 $$
 For $\lambda\gtrsim\theta^{9/4}$ and small $\lambda/\theta$, the continuum upper error $O(\theta)$ is absorbed by its main scale. That scale also bounds the other two up to constants on this range. Below $\theta^{9/4}$ the continuum term is at most the single-period term. At budgets comparable to $\theta$ or larger, a coordinate observation and the diameter bound give order one after dividing by $L$.
 
+## Mean-power rates beyond $p=2$
+
+For the same two perpendicular rotations, let $\lambda=\varepsilon/L$. For each fixed $2<p<3$, set $a=(\lambda\theta^{-(1-1/p)})^{2p/(p+5)}$. The sharp order is $D_p\asymp_p La$ whenever $C_p\theta^{2/(p-1)}\le a\le c_p\theta$. In power budgets $\lambda\asymp\theta^s$, this covers $3(p+1)/(2p)<s<1+6/[p(p-1)]$. A separate estimate gives $D_p\asymp_p L\lambda^{p/(p+2)}$ for every fixed $1<p<3$ throughout $0<\lambda\le c_p\theta^{3+6/p}$.
+
+### Return bounds with more than two exchange lengths
+
+Fix an integer $m\ge1$ and put $q=\max(q_*,\lceil B\rho/\theta^2\rceil)$ for cap radius $\rho\le a_0\theta$. The lazy walk return probability obeys
+$$
+F(n)\lesssim_m (n+1)^{-1}
+  +(n+1)^{-1/2}(1+n/q)^{-(1-2^{-m})},
+\qquad 0\le n\le c_0\theta^{-2}.
+$$
+As above, at regular points the two original sign families give the first term among good words. Near the rank-defect plane, retain one original sign family and put $m$ independent families of block pairs in disjoint segments. Use lengths $q_1=q$ and $q_{j+1}=\lceil D q_j L_j\rceil$, where $L_j=\lceil\sqrt{1+n/q_j}\rceil$ and $D$ is a large fixed constant. When $n/q$ exceeds a large constant depending on $m$, the lengths are comparable to $n^{1-2^{-(j-1)}}q^{2^{-(j-1)}}$ and fit in their segments. The limit $q_j\theta^2=o(1)$ holds uniformly by induction, so the common Gaussian activation estimate applies. For bounded $n/q$ the single-sign estimate suffices.
+
+Use products of symmetric chains and cut each chain of an exchange family $i<m$ into pieces of at most $L_i$ vertices. A chain of length $\ell$ contributes at most $1+\ell/L_i$ pieces. The lengths sum to $2^M$, so the total count is at most $\binom M{\lfloor M/2\rfloor}+2^M/L_i\lesssim 2^M/\sqrt{M+1}$ for $M$ bits, since $M\le n/q_i$. Under the fixed conditioning, the full word fiber is a uniform product of the bit cubes. The products of pieces partition this fiber before the good-word and cap tests. Let $d_i$ be the signed rank changes for two good words. If $j$ is the largest changed exchange index, then
+$$
+\sum_{i<j}q_i|d_i|\le\sum_{i<j}q_i L_i
+ \le D^{-1}\sum_{i<j}q_{i+1}\le q_j/(D-1).
+$$
+Thus the last changed family dominates all earlier exchange displacements. The two tangent columns have determinant of absolute value at least $\sqrt{3/8}$ and largest singular value at most $\sqrt2$, so the main term controls the sum of absolute displacement scales. Exact splicing between the two good words adds an error smaller than half that lower bound for small fixed tolerances. For distinct words the remaining separation exceeds $2\rho$ by $q\theta^2\ge B\rho$ and $\rho\le a_0\theta$. Hence each product of chains contains at most one word that is good and hits the cap. Averaging the counts yields $(n+1)^{-1/2}$ from the original signs and powers $2^{-j}$ of $(1+n/q)^{-1}$ from the exchange families. Their sum is $1-2^{-m}$. The same bad-half recurrence applies, since the time bound grows by at most a factor $2^{3/2}$ when $n$ is replaced by its longer half.
+
+### From return probabilities to $L^p$ cap averages
+
+For $p\ge2$, a stationary reversible path $(X_i)$ satisfies $\|f(X_n)-f(X_0)\|_p\lesssim_p\sqrt n\,\varepsilon$. In fact $D_i^+=f(X_i)-Pf(X_{i-1})$ and $D_i^-=f(X_{i-1})-Pf(X_i)$ are martingale differences in the forward and reverse directions. The difference of their sums telescopes to the increment of $f+Pf$. Each difference has $L^p$ norm $O(\varepsilon)$ by conditional Jensen. Burkholder's square-function inequality and Minkowski in $L^{p/2}$ give $O_p(\sqrt n\,\varepsilon)$ for the sums. The endpoint corrections from $f-Pf$ have norm $O(\varepsilon)$. Conditioning on the initial position also gives $\|f-P^nf\|_{L^p(\mu)}\lesssim_p\sqrt n\,\varepsilon$.
+
+Center $f$ and take its sign so that the maximum is at least half of its oscillation. For a radius-$\rho$ cap at the maximum, put $\nu_n=P^n\mathbf1_C/\mu(C)$. This probability density satisfies $\|\nu_n\|_{p/(p-1)}\le(F(n)/\mu(C))^{1/p}$. Hence the difference between the averages against $\nu_n$ and $\nu_{2n}$ costs at most $C_p\varepsilon \sqrt n(F(n)/\mu(C))^{1/p}$. The first step costs $C\varepsilon\mu(C)^{-1/p}$. Take the dyadic times up to a power of two $T\asymp\theta^{-2}$. At fixed polynomial budgets the word-net estimate gives $\|f\|_p\lesssim_p\varepsilon/\theta$, so the last average costs at most the same order as the dyadic summand at $T$.
+
+Choose $m$ with $3/2-2^{-m}>p/2$. For the exchange term the dyadic sum rises to time $q$ and falls geometrically thereafter. Its order is at most $q^{(p-1)/(2p)}$. The regular term costs at most $T^{1/2-1/p}$. Including the Lipschitz cap error gives
+$$
+\max f\lesssim_p L\rho+
+ \varepsilon\rho^{-2/p}\bigl[q^{(p-1)/(2p)}+\theta^{-1+2/p}\bigr].
+$$
+When $\rho=a$ satisfies the two radius conditions, the regular term is absorbed by the exchange term. Its resulting contribution is of order $L a$. The single-period pulse with width a small fixed multiple of $a$ has both discrepancies bounded by $C_p L\theta^{1-1/p}a^{(p+5)/(2p)}$, with the corresponding small constant factor. Its width is between $\theta^2$ and $\theta/8$, so it gives the matching lower bound.
+
+### Fine budgets
+
+For $1<p\le2$, write $a_f=\operatorname{osc}(f)/L$. The effective $L^2$ budget after division by $L$ is at most $\lambda^{p/2}a_f^{1-p/2}$. Put $\alpha=1-p/2$ and $a_*=\lambda^{p/(p+2)}$. If $a_f=x a_*$ with $x\ge1$, the effective budget is $a_*^2x^\alpha$. For $a_*\le\theta^3$, the explicit $L^2$ scales at that budget are at most $C a_*x^{4\alpha/5}(1+\log x)^{1/4}$. The power terms follow by their exponents, and for the log term use $a_*\le\theta^3$. The resulting inequality for $x$ bounds it by a constant because $4\alpha/5<1$.
+
+For $2<p<3$, refine the regular-start bound by the earlier cubic word to $\min((n+1)^{-1},(1+\rho/\theta^3)(n+1)^{-3/2})$. The two-half recurrence and cap averages then give, at polynomial budgets, the stronger comparison
+$$
+\max f\lesssim_p L\rho+\varepsilon\rho^{-2/p}
+\left[(1+\rho/\theta^2)^{(p-1)/(2p)}
+ +(1+\min(\theta^{-1},\rho/\theta^3))^{1-2/p}\right].
+$$
+The second term in brackets follows by summing around the smaller of $T$ and $(1+\rho/\theta^3)^2$. In the fine region take $\rho=\lambda^{p/(p+2)}\lesssim\theta^3$, where both $q$ and $1+\rho/\theta^3$ are bounded. Both probability terms then decay faster than $(n+1)^{-p/2}$ and the dyadic sum stays bounded. Above the established adaptive fine threshold, the logarithmic word-net factor at $T$ is at most a fixed power of $\log(2+\log(1/\theta))$. The terminal summand decays as a positive power of $\theta$, absorbing this factor. Below that threshold use the adaptive estimate directly. In either case the upper order is $L\rho$, using $\lambda\rho^{-2/p}=\rho$. An isolated chord tent supplies the matching lower bound for every $1<p<3$. The bounds transfer, with fixed comparison constants, to the retained-zero preparation under RH.
+
+### Polynomial thresholds for every finite $p$
+
+For fixed $2\le p<\infty$, let $r$ be a positive integer with $r+2>p$ and set $k=2r+1$. The fine bound $D_p\asymp_p L\lambda^{p/(p+2)}$ holds for $0<\lambda\le c_p\theta^{k(p+2)/p}$, with constants allowed to depend on $r$. One can take $r=\lfloor p\rfloor-1$. For $p<2$ the preceding comparison with $L^2$ already gives the stated polynomial threshold.
+
+At a regular point, retain the two original sign families in separate segments. Near the defect plane, retain the $v$ signs and in a second segment use disjoint pairs of steps. A pair is active if its two steps are $U=R_u(\theta)$ and $V=R_v(\theta)$, both positive. Its order is conditionally fair, with replacement difference $UV-VU=\theta^2 A_{u\times v}+O(\theta^3)$. The two positive orders have the same original probability $8^{-2}$. In the two regions this supplies tangent directions with the same uniform determinant bounds as above.
+
+In both regions allocate $r$ further segments to fixed words of odd orders $j=3,5,\ldots,k$. Take $W_1=V$ and $W_{j+1}=[U,W_j]$. Its first deviation from $I$ is $\theta^j\operatorname{ad}_{A_u}^{j-1}A_v$. At odd $j$ this is $\pm\theta^j A_v$. A block is active when its step list is the written $W_j$ or its written inverse. These equally long lists have identical probabilities and yield conditionally fair bits. Their orientation can be fixed so each positive replacement is $2\theta^j A_v+O_j(\theta^{j+1})$. All $r+2$ counts have binomial lower tails and means comparable to $n$, since the number of families and all block lengths are fixed.
+
+Split the fine-family chains into pieces of at most $\lceil\sqrt{n+1}\rceil$ vertices. This changes each chain count by at most a constant factor. Compare good words by exact product splicing. Among changes along $v\times x$, the first changed order dominates the sum of all finer magnitudes, since adjacent orders differ by at least two and $n\le c_0\theta^{-2}$. Thus the signed coefficient controls the sum of the absolute scales of changes along that direction. The tangent determinant handles changes in the other direction, and the relative splicing and Taylor errors are absorbed by small fixed prefix tolerance and small $\theta$. Distinct words in a product of chains are separated by at least $c\theta^k$. If $\rho\le b_p\theta^k$, with small $b_p$, every such product contributes at most one good word in the cap. The probability is therefore at most $C_p(n+1)^{-(r+2)/2}$. In the same two-half induction choose the bad-half probability less than half of $2^{-(r+2)/2}$, which is possible for $n\le c_0\theta^{-2}$ with small $c_0$ depending on $p,r$. This gives the same bound for the unrestricted return probability.
+
+With $\rho=\lambda^{p/(p+2)}$ the cap lies in this range, and $r+2>p$ makes the dyadic sum of $\sqrt n F(n)^{1/p}$ bounded. The terminal factor decays as a positive power of $\theta$, absorbing the word-net logarithm above the adaptive fine threshold. Below that threshold the adaptive bound applies directly. Thus $\max f\lesssim_p L\rho+\varepsilon\rho^{-2/p}$, and the isolated cap attains the matching lower order.
+
+### An upper bound between successive word scales
+
+For $r\ge2$, $k=2r+1$ and $\rho\le b_r\theta^{k-2}$, the same count gives
+$$
+F(n)\lesssim_r (n+1)^{-(r+1)/2}
+ \min\{1,(1+\rho/\theta^k)(n+1)^{-1/2}\},
+\qquad n\le c_r\theta^{-2}.
+$$
+Indeed, in a product of chains any changed position at exponent at most $k-2$ separates the two endpoints by more than $2\rho$. With these positions fixed, separation is at least $c_r\theta^k$ times the last rank difference, allowing at most $C_r(1+\rho/\theta^k)$ successful last positions. Omitting the last family gives the first bound in the minimum. Both good-word estimates pass through the same two-half recurrence.
+
+Write $Z=\min(\theta^{-1},1+\rho/\theta^k)$. For polynomial budgets the cap-average error, in addition to $L\rho$, is at most $C_{p,r}\varepsilon\rho^{-2/p}$ times $1$ for $p<r+1$, $1+\log Z$ for $p=r+1$, and $Z^{1-(r+1)/p}$ for $r+1<p<r+2$. These factors follow by splitting the dyadic sum at the smaller of $T$ and $(1+\rho/\theta^k)^2$.
+
+### Quantitative comparison with retained-zero preparation
+
+If the prepared density lies in $[1-d,1+d]$ relative to area, with $0\le d<1$, the oscillations at the same discrepancy and Lipschitz budgets satisfy
+$$
+(1+d)^{-1/p}D_p^{\rm area}\ \le\ D_p^{\rm prepared}
+ \ \le\ (1-d)^{-1/p}D_p^{\rm area}.
+$$
+The two inequalities follow by scaling an observer for the area law by $(1+d)^{-1/p}$ and one for the prepared law by $(1-d)^{1/p}$, respectively. The first-harmonic retained-zero density gives $d=O(a_T+e_T)$ in the notation of the antipodal preparation below. On the class of antipodally even observers, the same comparison holds with $d=O(e_T)$ and both oscillations restricted to that class. Each paired power score is even, since rotations commute with the antipodal map. Its integral uses only the antipodally averaged density, in which the leading prime term cancels.
+
 ## Retained-zero preparation and finite paired readouts
 
 Partition the unit tangent sphere into eight equal height bands and eight equal azimuth sectors, each of normalized area $1/64$. Label the cells so address complement is antipodal reflection. Use the six-prime retained-zero law to select a cell and sample an independent uniform direction within it. Paired readouts use the same direction for the neutral and active settings. This conditional direction preparation is part of the observation model. [Static six-prime address law](appendix-g-finite-prime-readout-calibration.md#ou-static-detector-prime-transport)
