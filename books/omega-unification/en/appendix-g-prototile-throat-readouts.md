@@ -396,7 +396,7 @@ For a unit-phase calibration use the book’s classical RH input [@thm-ou-ch03-i
 $$
 [u]\ne[v],\qquad [u]\ne[Jv],\qquad u_x^2\lVert v\rVert^2=v_y^2\lVert u\rVert^2.
 $$
-The reflected reverse is $(Jv,Ju)$. An independent Lean computation counts $60$ ordered schedules in this filtered list and $30$ pairs after choosing one representative per mirror orbit. [Count and replay](https://github.com/the-omega-institute/trureturing-requests/issues/1411#issuecomment-7403149801)
+The reflected reverse is $(Jv,Ju)$. The integer test selects $60$ distinct ordered schedules. Choosing the lexicographically earlier departure in each mirror pair gives $30$ representatives. [Lean verification](lean:D5/S3/Geometry/UnitQuaternions/OctantLaunchCatalogue.native_counts)
 
 ::: {.theorem #thm-ou-octant-launch-ternary title="The ternary launch comparison separates every eligible mirror pair" lean="D5/S3/Geometry/UnitQuaternions/OctantLaunchLabelCollision.result"}
 For every eligible $(u,v)$, comparing $u_z$ with $u_y$ gives a different ordering (less, equal or greater) from comparing $v_z$ with $v_x$.

@@ -107,9 +107,11 @@ $$
 
 <a id="mirror-arc-qomega-simultaneous-cuts"></a>
 
-**两次正交切割何时可合为原胞上的一次测量？** `MODEL / ARGUED` 采用[八槽密度矩阵](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-prototile-inherited-cut)。先后作两次理想投影测量，两次都丢弃结果，中间无额外演化。令两组正交投影为 $\{P_i\}$ 和 $\{Q_j\}$，每组之和都是单位阵。我们要求对**每个输入态**，两次测量的末态都等于某一次未读投影测量的末态。充要条件是对所有 $i,j$ 有 $P_iQ_j=Q_jP_i$。条件成立时，一次测量的各端口可取非零的 $P_iQ_j$。代入 $\mathcal D_P(X)=\sum_i P_iXP_i$ 即得 $\mathcal D_Q\mathcal D_P(X)=\sum_{i,j}(P_iQ_j)X(P_iQ_j)$。
+::: {.proposition #prop-ou-unread-projective-composition title="两次未读投影测量的复合" lean="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.single_cut_iff D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.single_quantum_channel_iff D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.nonzero_joint_realizes D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.every_realizing_port D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.ray_of_port"}
+**两次正交切割何时可合为原胞上的一次测量？** 采用[八槽密度矩阵](appendix-g-prototile-throat-readouts.md#mirror-arc-qomega-prototile-inherited-cut)。先后作两次理想投影测量，两次都丢弃结果，中间无额外演化。令两组正交投影为 $\{P_i\}$ 和 $\{Q_j\}$，每组之和都是单位阵。我们要求对**每个输入态**，两次测量的末态都等于某一次未读投影测量的末态。充要条件是对所有 $i,j$ 有 $P_iQ_j=Q_jP_i$。条件成立时，一次测量的各端口可取非零的 $P_iQ_j$。代入 $\mathcal D_P(X)=\sum_i P_iXP_i$ 即得 $\mathcal D_Q\mathcal D_P(X)=\sum_{i,j}(P_iQ_j)X(P_iQ_j)$。
 
 反向也可用原胞内的纯态检验。假定一次测量 $\{E_k\}$ 复现两次测量。取一组与各 $E_k$ 相容的完备正交基。每个基向量 $u$ 的纯态 $X=uu^\dagger$ 都被一次测量固定。对希尔伯特–施密特内积，$\mathcal D_P$ 与 $\mathcal D_Q$ 各自正交投影到对应的分块对角矩阵空间。于是 $\|X\|_2=\|\mathcal D_Q\mathcal D_P X\|_2\le\|\mathcal D_P X\|_2\le\|X\|_2$；正交投影取等必固定输入。故 $X$ 逐次被两组测量固定，每个 $u$ 都是全部 $P_i,Q_j$ 的共同本征向量。它们在这组基上同时对角化。这给出整个密度矩阵的操作等价判据。比较特定路径的端点、经过的拍数或某个观察方向，只要求相应读数一致。
+:::
 
 <a id="mirror-arc-qomega-arc-purity-clock"></a>
 
@@ -119,9 +121,11 @@ $$\mathcal P_m=\tfrac12(1+c^{4m-2}),\qquad 1-\mathcal P_1=\tfrac12 R^2.$$
 
 <a id="mirror-arc-qomega-walsh-two-cuts"></a>
 
-**哪两次切割会让八槽原胞的纯度对所有输入都到达 $1/8$？** `MODEL / ARGUED / CERT` 在[未读投影测量](#mirror-arc-qomega-simultaneous-cuts)中，先测三位坐标地址 $i$，再测沃尔什地址 $j$，丢弃两次结果。令 $h_j(i)=(-1)^{i\cdot j}/\sqrt8$，点积按二进制位计算。任意两基端口的重叠概率都是 $1/8$。若输入为 $\rho$，第一步后权重为 $\rho_{ii}$，第二步每个 $j$ 的权重都是 $\sum_i\rho_{ii}/8=1/8$。于是末态为 $I_8/8$，纯度为 $1/8$。从任一纯输入出发，线性熵增加 $7/8$。沃尔什投影矩阵的各项都是 $\pm1/8$，可在有理数内复算。单次理想未读投影测量总会保留其某个端口内的纯态，因此无法在全部输入上给出上述恒定输出。
+::: {.proposition #prop-ou-walsh-two-cut-choi-rank title="八模坐标与沃尔什测量" lean="D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"}
+**哪两次切割会让八槽原胞的纯度对所有输入都到达 $1/8$？** 在[未读投影测量](#mirror-arc-qomega-simultaneous-cuts)中，先测三位坐标地址 $i$，再测沃尔什地址 $j$，丢弃两次结果。令 $h_j(i)=(-1)^{i\cdot j}/\sqrt8$，点积按二进制位计算。任意两基端口的重叠概率都是 $1/8$。若输入为 $\rho$，第一步后权重为 $\rho_{ii}$，第二步每个 $j$ 的权重都是 $\sum_i\rho_{ii}/8=1/8$。于是末态为 $I_8/8$，纯度为 $1/8$。从任一纯输入出发，线性熵增加 $7/8$。沃尔什投影矩阵的各项都是 $\pm1/8$，可在有理数内复算。单次理想未读投影测量总会保留其某个端口内的纯态，因此无法在全部输入上给出上述恒定输出。
 
 这里的 $64$ 还可用一次独立实验解释。对两次测量都记端口，分支算子为 $K_{ji}=\langle h_j|i\rangle\,|h_j\rangle\langle i|$。它们的 $64$ 个希尔伯特–施密特方向两两正交且全部非零，因此信道的 Choi 矩阵秩为 $64$，任意 Kraus 表示至少需要 $64$ 项。密度矩阵的 $8$ 个对角位置与 $56$ 个有序非对角位置是另一种计数。要把这些测量分支逐一落实为 §38.18 的双侧旋子门，还需给出实现同一信道的门作用。沃尔什列内积及全部八个坐标输入的输出系数已用有限整数求和逐项复算。[八槽系数证书与形式化请求](https://github.com/the-omega-institute/trureturing-requests/issues/1389)
+:::
 
 <a id="mirror-arc-qomega-partial-walsh-sectors"></a>
 

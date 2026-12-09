@@ -94,9 +94,11 @@ $$
 
 <a id="mirror-arc-qomega-pure-memory-pell"></a>
 
-**纯记忆可以多接近原位？** `ARGUED` 要求数据中的平面门 $T=A/\sqrt2,\ A=\left(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\right)$ 完全精确。记忆初态取 $e_0$，数据取第一坐标射线，设有理正交联合门的最小公分母为 $H$。联合门的这列乘 $H$ 后为整数，指定的纯数据输出迫使每个记忆分量中的数据都落在 $(1,1)$ 射线上，所以联合输出可写为 $(a_0,\ldots,a_{k-1})\otimes(1,1)/H$，其中 $a_j$ 为整数。归一化给出 $2\sum a_j^2=H^2$。测记忆时错过初始位置 $0$ 的概率至少为 $2/H^2$，因为若其余 $a_j$ 全零，便有 $2a_0^2=H^2$，与 $H>0$ 及 $\sqrt2$ 无理矛盾。这个下界适用于任意有限的记忆维数。
+::: {.proposition #prop-ou-pell-pure-memory-gate title="有限高度的纯记忆佩尔门" lean="D5/S3/Quantum/Measurement/Dephasing/PellPureMemoryGate.joint_gate_lower D5/S3/Quantum/Measurement/Dephasing/PellPureMemoryGate.gate_norm_and_square D5/S3/Quantum/Measurement/Dephasing/PellPureMemoryGate.pell_family_attains D5/S3/Quantum/Measurement/Dephasing/PellPureMemoryGate.actual_schedule_miss"}
+**纯记忆可以多接近原位？** 要求数据中的平面门 $T=A/\sqrt2,\ A=\left(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\right)$ 完全精确。记忆初态取 $e_0$，数据取第一坐标射线，设有理正交联合门的最小公分母为 $H$。联合门的这列乘 $H$ 后为整数，指定的纯数据输出迫使每个记忆分量中的数据都落在 $(1,1)$ 射线上，所以联合输出可写为 $(a_0,\ldots,a_{k-1})\otimes(1,1)/H$，其中 $a_j$ 为整数。归一化给出 $2\sum a_j^2=H^2$。测记忆时错过初始位置 $0$ 的概率至少为 $2/H^2$，因为若其余 $a_j$ 全零，便有 $2a_0^2=H^2$，与 $H>0$ 及 $\sqrt2$ 无理矛盾。这个下界适用于任意有限的记忆维数。
 
-取 $a^2-2d^2=-1$，联合门为 $\left(\begin{smallmatrix}a&1\\1&-a\end{smallmatrix}\right)\otimes A/(2d)$。由 $(a,d)=(1,1)$ 递推至 $(3a+4d,2a+3d)$，因矩阵含有分子为 $1$ 的元，最小公分母正是 $2d$。它在 $H=2,10,58,338,\ldots$ 达到下界。连续走两拍，记忆精确返回原射线，数据完成一次正交；中途观测会改变最后的记忆读数。若在指定拍末执行位置投影测量，反复用同一二态佩尔门，将制备以及直到末次读出的历次记忆测量列成有序序列，取两相邻事件的间隔，并平均所有中间读数，设其中有 $k$ 个奇数间隔。每个奇数间隔对应翻转概率 $\epsilon=2/H^2$，偶数间隔恢复原位。故最终错位概率为 $(1-(1-2\epsilon)^k)/2$。在 $H=10$ 时，只在两拍正中多测一次，就将最后错位的概率由 $0$ 提高到 $49/1250$。独立、尚未冻结的 Lean 文件核查整数四元组的齐次范数、两拍和佩尔递推恒等式，以及 $(7,5)$ 实例。分母与测量概率由以上书面计算给出。[整数范数、两拍恒等式及佩尔递推的本地内核核验](https://github.com/the-omega-institute/trureturing-requests/issues/1432#issuecomment-7407895165)。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407869097)
+取 $a^2-2d^2=-1$，联合门为 $\left(\begin{smallmatrix}a&1\\1&-a\end{smallmatrix}\right)\otimes A/(2d)$。由 $(a,d)=(1,1)$ 递推至 $(3a+4d,2a+3d)$，因矩阵含有分子为 $1$ 的元，最小公分母正是 $2d$。它在 $H=2,10,58,338,\ldots$ 达到下界。连续走两拍，记忆精确返回原射线，数据完成一次正交；中途观测会改变最后的记忆读数。若在指定拍末执行位置投影测量，反复用同一二态佩尔门，将制备以及直到末次读出的历次记忆测量列成有序序列，取两相邻事件的间隔，并平均所有中间读数，设其中有 $k$ 个奇数间隔。每个奇数间隔对应翻转概率 $\epsilon=2/H^2$，偶数间隔恢复原位。故最终错位概率为 $(1-(1-2\epsilon)^k)/2$。在 $H=10$ 时，将 $(a,d)=(7,5)$ 代入排程公式。间隔 $[2]$ 的错位概率为 $0$，中途读数把间隔变为 $[1,1]$，错位概率为 $49/1250$。[完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407869097)
+:::
 
 <a id="mirror-arc-qomega-purity-forces-route-difference"></a>
 
