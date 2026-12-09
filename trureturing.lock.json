@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "44ea6963ecb89a7db26b32da744b54999aab7df7",
-  "pinned_at": "2026-12-09T18:42:28Z",
+  "pinned_at": "2026-12-09T19:00:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2112,6 +2112,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum",
+      "kind": "theorem",
+      "statement_id": "sha256:8e67e70f245a2b970a6d2ca805ffbef91335c905194aad081d96a9f67c4a4f60",
+      "line": 315,
+      "signature": "theorem weighted_anchor_only_infimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty.weighted_moving_scale_penalty": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedMovingScalePenalty.weighted_moving_scale_penalty",
@@ -2270,19 +2283,6 @@
       "statement_id": "sha256:883f9107ec715c3c65b939e5ecba34184b09a9e7f7d6afde3a4a47a123ef6160",
       "line": 343,
       "signature": "theorem weighted_vanishing_anchor_estimates {γ η t : ℝ} (hγ : 0 < γ) (hη : 0 < η) (hη' : η ≤ 1 / 168) (ht : t ∈ Ioc (0 : ℝ) 1) : let r",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum",
-      "kind": "theorem",
-      "statement_id": "sha256:9df24ca4a150199c393ea94bfe1b81b1b8f384ecda05490c908119b6ade54a43",
-      "line": 83,
-      "signature": "theorem weighted_anchor_only_no_minimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
