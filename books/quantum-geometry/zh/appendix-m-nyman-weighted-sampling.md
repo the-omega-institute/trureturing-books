@@ -88,11 +88,17 @@ $$
 沿用上面的变换坐标，归一化代价分别以 $3\alpha/(4a)$ 和 $3\gamma/[4(b-a)]$ 为下界。锚点项使次水平集远离零内深度，外读数项使它远离节点碰撞。经过任意合法点的次水平集都包含于合法三角形内的一个紧集，因而最小值能够取到。外读数项的分母含 $b$ 和 $b-a$，两者共同确定 $(a,b)$。它们的负对数之和沿任意非退化线段严格凸。由同样的嵌套三角形论证得到精确的外深度上限。尺度 $1/2$ 的径向比较使最优点取到该尺度的外端点，因而 $v_*\ge1/2$。尺度一的端点比较在 $\gamma\ge\alpha$ 时利用锚点项严格下降，在 $\gamma<\alpha$ 时利用向内移动带来的改进。
 :::
 
-::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="仅锚点有公差时下确界不取到" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum"}
-若 $\alpha>0$ 且 $\beta=\gamma=0$，则对每个 $0<t\le1$，合法三角形上的代价下确界有限，但没有合法设计取到它。
+### 仅锚点读数有公差
+
+::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="精确下确界与节点合并深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
+固定 $0<t\le1$ 和 $\alpha>0$，令 $\beta=\gamma=0$。记 $u=\min(3/4,1-\sqrt{1-t})$。原加权代价在 $0<x<y\le1$ 上的下确界为
+$$
+t^3\alpha\frac{4-3u+2u^2}{2u^3(1-u)}
+$$
+且没有合法点取到它。对合法设计序列，代价趋于该下确界当且仅当实际深度 $tx$ 和 $ty$ 都趋于 $\min(t,15/16)$。
 :::
 
-固定深度和 $a+b$，让两个深度各自向对方移动原间距的四分之一。两者的乘积增大，外深度降低，而且两个深度仍然不同。当深度和固定时，归一化锚点代价随深度乘积严格下降，因而每个合法设计都能这样改进。上面的局部解析结论和渐近结论各自带有正内公差的条件。
+在每个变换深度 $m\in(0,1)$，锚点项都能连续延拓到重合节点。固定平均深度 $m=(a+b)/2$，代价相对于该对角线值的超额控制 $(b-a)^2$。对角线代价的导数和 $4m-3$ 同号，施加尺度上限后，最优变换深度为 $u$，对应的实际深度为 $u(2-u)=\min(t,15/16)$。同一导数估计还控制 $(m-u)^2$，因此任意极小化序列的两个实际深度都收敛。在 $t=1$ 时，下确界为 $368\alpha/27$。
 
 ### 仅外读数有公差
 

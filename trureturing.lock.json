@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ead5500f5f21ef21caed16f552db59e5e72f6cf1",
-  "pinned_at": "2026-12-09T17:47:57Z",
+  "commit": "b0636ae9d21b8074c022da1fc883f54c7a45336d",
+  "pinned_at": "2026-12-09T18:23:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2112,6 +2112,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum",
+      "kind": "theorem",
+      "statement_id": "sha256:8e67e70f245a2b970a6d2ca805ffbef91335c905194aad081d96a9f67c4a4f60",
+      "line": 315,
+      "signature": "theorem weighted_anchor_only_infimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty.weighted_moving_scale_penalty": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedMovingScalePenalty.weighted_moving_scale_penalty",
@@ -2257,19 +2270,6 @@
       "statement_id": "sha256:826a0cac699d461661ae7f409cc99e8fa47b1d4d57f9541ae2a9bbdfd7927089",
       "line": 295,
       "signature": "theorem weighted_outer_quadratic_gap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x₀",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedZeroInnerTolerance.weighted_anchor_only_no_minimum",
-      "kind": "theorem",
-      "statement_id": "sha256:9df24ca4a150199c393ea94bfe1b81b1b8f384ecda05490c908119b6ade54a43",
-      "line": 83,
-      "signature": "theorem weighted_anchor_only_no_minimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -39087,7 +39087,7 @@
       "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
       "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "statement_id": "sha256:9c57501923e308e3b4fde26abedd475bf1c12e3e46c5a082466f41ed84e53f01",
       "line": 58,
       "signature": "theorem matrix_deficit {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ} (hA : A.IsHermitian) (r : ι) (hr : hA.eigenvalues r = 1) : let M",
       "axioms": [
@@ -39100,7 +39100,7 @@
       "module": "D5/S3/QuantumBounds/SpectralTracePrefix",
       "name": "D5.S3.QuantumBounds.SpectralTracePrefix.matrix_prefix",
       "kind": "theorem",
-      "statement_id": "sha256:a88c8f7efa2e0ac5b7ff7a7cc61bf79f1662e57927a51d5af9966d4aa4ce6d57",
+      "statement_id": "sha256:9c57501923e308e3b4fde26abedd475bf1c12e3e46c5a082466f41ed84e53f01",
       "line": 108,
       "signature": "theorem matrix_prefix {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℕ} (A : Fin (k + 1) → Matrix ι ι ℝ) (hA : ∀ i, (A i).IsHermitian) (r : Fin (k + 1) → ι) (hr : ∀ i, (hA i).eigenvalues (r i) = 1) (hspec : ∀ i j, (hA i).eigenvalues j ∈ Set.Icc (0 : ℝ) 1) (s₀ : ℝ) (hs₀ : 0 < s₀) (loss : Fin (k + 1) → ℝ) (hfirst : loss 0 * (A 0).trace = s₀) (hstep : ∀ i : Fin k, loss i.succ * (A i.succ).trace = (A i.castSucc ^ 2).trace) : let M",
       "axioms": [
