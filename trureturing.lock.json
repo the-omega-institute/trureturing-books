@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "dd06a8dfa44d985b88bc969d27ca6029e9092e9c",
-  "pinned_at": "2026-12-08T23:39:20Z",
+  "pinned_at": "2026-12-09T00:18:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -36547,6 +36547,162 @@
       "statement_id": "sha256:8aaa69adf6180ea252efe4003828671b2d2b4c902d4f92d383b71506b3fe76e7",
       "line": 50,
       "signature": "lemma reciprocal_square_shifted_finite_tail_le (a : Real) (n : Nat) (ha : 0 < a) : (∑ k ∈ Finset.range n, 1 / (a + (k : Real)) ^ 2) <= 1 / a ^ 2 + 1 / a"
+    },
+    "D5/S3/Quantum/QPECircularTailMaximum.circularTail_boundary_or_midpoint_maximum": {
+      "module": "D5/S3/Quantum/QPECircularTailMaximum",
+      "name": "QuantumPhaseEstimationGeneral.circularTail_boundary_or_midpoint_maximum",
+      "kind": "theorem",
+      "statement_id": "sha256:6a0c421138d95a9d1306d17b05a608a48cd4c4d99842949d79da98b845fd5f38",
+      "line": 225,
+      "signature": "theorem circularTail_boundary_or_midpoint_maximum (n m : ℕ) (θ ε s : ℝ) (hm : m < 2 ^ n) (hs : s ∈ Ioo (1 / 2) 1) (hr : (↑(2 * 2 ^ n : ℕ) : ℝ) * ε = (m : ℝ) + s) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailMaximum.circularTail_large_radius": {
+      "module": "D5/S3/Quantum/QPECircularTailMaximum",
+      "name": "QuantumPhaseEstimationGeneral.circularTail_large_radius",
+      "kind": "theorem",
+      "statement_id": "sha256:6a0c421138d95a9d1306d17b05a608a48cd4c4d99842949d79da98b845fd5f38",
+      "line": 407,
+      "signature": "theorem circularTail_large_radius (n : ℕ) (θ ε : ℝ) (hε : 1 / 2 ≤ ε) : circularTail n θ ε = if n = 0 ∧ ε = 1 / 2 ∧ foldedOffset 1 θ = 1 / 2 then 1 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailMaximum.circularTail_midpoint_maximum": {
+      "module": "D5/S3/Quantum/QPECircularTailMaximum",
+      "name": "QuantumPhaseEstimationGeneral.circularTail_midpoint_maximum",
+      "kind": "theorem",
+      "statement_id": "sha256:6a0c421138d95a9d1306d17b05a608a48cd4c4d99842949d79da98b845fd5f38",
+      "line": 186,
+      "signature": "theorem circularTail_midpoint_maximum (n m : ℕ) (θ ε s : ℝ) (hm : m < 2 ^ n) (hs : s ∈ Icc 0 (1 / 2)) (hr₀ : 1 / 2 < (m : ℝ) + s) (hr : (↑(2 * 2 ^ n : ℕ) : ℝ) * ε = (m : ℝ) + s) : circularTail (n + 1) θ ε ≤ evenGridFixedTail (2 ^ n) (2 * m) (1 / 2) ∧ (circularTail (n + 1) θ ε = evenGridFixedTail (2 ^ n) (2 * m) (1 / 2) ↔ foldedOffset (2 * 2 ^ n) θ = 1 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailMaximum.evenGridFixedTail_unique_radius_switch": {
+      "module": "D5/S3/Quantum/QPECircularTailMaximum",
+      "name": "QuantumPhaseEstimationGeneral.evenGridFixedTail_unique_radius_switch",
+      "kind": "theorem",
+      "statement_id": "sha256:6a0c421138d95a9d1306d17b05a608a48cd4c4d99842949d79da98b845fd5f38",
+      "line": 343,
+      "signature": "theorem evenGridFixedTail_unique_radius_switch (n m : ℕ) (hm : 2 * m + 2 < 2 * 2 ^ n) : ∃! b : ℝ, b ∈ Ioo 0 (1 / 2) ∧ evenGridFixedTail (2 ^ n) (2 * m + 1) b = evenGridFixedTail (2 ^ n) (2 * m + 2) (1 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailThreshold.circularTail_eq_evenGridFixedTail": {
+      "module": "D5/S3/Quantum/QPECircularTailThreshold",
+      "name": "QuantumPhaseEstimationGeneral.circularTail_eq_evenGridFixedTail",
+      "kind": "theorem",
+      "statement_id": "sha256:f3990461da92a06818ddc741f43f6efd1d783c42abf1f3b0ef7e18630f6f38be",
+      "line": 578,
+      "signature": "theorem circularTail_eq_evenGridFixedTail (n : ℕ) (θ ε : ℝ) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailThreshold.circularTail_eq_one_iff": {
+      "module": "D5/S3/Quantum/QPECircularTailThreshold",
+      "name": "QuantumPhaseEstimationGeneral.circularTail_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:f3990461da92a06818ddc741f43f6efd1d783c42abf1f3b0ef7e18630f6f38be",
+      "line": 89,
+      "signature": "theorem circularTail_eq_one_iff (n : ℕ) (θ ε : ℝ) : circularTail n θ ε = 1 ↔ (2 : ℝ) ^ n * ε ≤ foldedOffset (2 ^ n) θ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailThreshold.circularTail_two": {
+      "module": "D5/S3/Quantum/QPECircularTailThreshold",
+      "name": "QuantumPhaseEstimationGeneral.circularTail_two",
+      "kind": "theorem",
+      "statement_id": "sha256:f3990461da92a06818ddc741f43f6efd1d783c42abf1f3b0ef7e18630f6f38be",
+      "line": 243,
+      "signature": "theorem circularTail_two (θ ε : ℝ) : circularTail 1 θ ε = if 2 * ε ≤ foldedOffset 2 θ then 1 else if 2 * ε ≤ 1 - foldedOffset 2 θ then Real.sin (Real.pi * (foldedOffset 2 θ / 2)) ^ 2 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailThreshold.circularTail_two_middle": {
+      "module": "D5/S3/Quantum/QPECircularTailThreshold",
+      "name": "QuantumPhaseEstimationGeneral.circularTail_two_middle",
+      "kind": "theorem",
+      "statement_id": "sha256:f3990461da92a06818ddc741f43f6efd1d783c42abf1f3b0ef7e18630f6f38be",
+      "line": 291,
+      "signature": "theorem circularTail_two_middle (θ ε : ℝ) (hl : 1 / 4 < ε) (hu : ε < 1 / 2) : circularTail 1 θ ε ≤ Real.sin (Real.pi * (1 / 2 - ε)) ^ 2 ∧ (circularTail 1 θ ε = Real.sin (Real.pi * (1 / 2 - ε)) ^ 2 ↔ foldedOffset 2 θ = 1 - 2 * ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailThreshold.evenGridFixedTail_eq_kernel": {
+      "module": "D5/S3/Quantum/QPECircularTailThreshold",
+      "name": "QuantumPhaseEstimationGeneral.evenGridFixedTail_eq_kernel",
+      "kind": "theorem",
+      "statement_id": "sha256:f3990461da92a06818ddc741f43f6efd1d783c42abf1f3b0ef7e18630f6f38be",
+      "line": 615,
+      "signature": "theorem evenGridFixedTail_eq_kernel (n N : ℕ) {a : ℝ} (ha : a ∈ Set.Icc 0 (1 / 2)) : let M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailThreshold.evenGrid_fold": {
+      "module": "D5/S3/Quantum/QPECircularTailThreshold",
+      "name": "QuantumPhaseEstimationGeneral.evenGrid_fold",
+      "kind": "theorem",
+      "statement_id": "sha256:f3990461da92a06818ddc741f43f6efd1d783c42abf1f3b0ef7e18630f6f38be",
+      "line": 502,
+      "signature": "theorem evenGrid_fold (M : ℕ) (hM : 0 < M) (θ : ℝ) : let Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPECircularTailThreshold.probability_circular_kernel": {
+      "module": "D5/S3/Quantum/QPECircularTailThreshold",
+      "name": "QuantumPhaseEstimationGeneral.probability_circular_kernel",
+      "kind": "theorem",
+      "statement_id": "sha256:f3990461da92a06818ddc741f43f6efd1d783c42abf1f3b0ef7e18630f6f38be",
+      "line": 154,
+      "signature": "theorem probability_circular_kernel (n : ℕ) (θ : ℝ) (j : Fin (2 ^ n)) : probability (2 ^ n) θ j = if circularDistance (2 ^ n) θ j = 0 then 1 else (Real.sin (Real.pi * foldedOffset (2 ^ n) θ) / ((2 : ℝ) ^ n * Real.sin (Real.pi * circularDistance (2 ^ n) θ j))) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/QPEFixedTailMonotonicity.evenGridFixedTail_strictMonoOn_and_continuousOn": {
+      "module": "D5/S3/Quantum/QPEFixedTailMonotonicity",
+      "name": "QuantumPhaseEstimationGeneral.evenGridFixedTail_strictMonoOn_and_continuousOn",
+      "kind": "theorem",
+      "statement_id": "sha256:f79f576d5866ef0a9ca47bfa42907f4e34a07288c58478c9c35f5361fbda13ea",
+      "line": 432,
+      "signature": "theorem evenGridFixedTail_strictMonoOn_and_continuousOn (n N : ℕ) (hN : 0 < N) (hQ : N < 2 * 2 ^ n) : StrictMonoOn (evenGridFixedTail (2 ^ n) N) (Icc 0 (1 / 2)) ∧ ContinuousOn (evenGridFixedTail (2 ^ n) N) (Icc 0 (1 / 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/QuantumChannels/FiniteRecordCosineObstruction.coefficient_gamma_le_cosine": {
       "module": "D5/S3/Quantum/QuantumChannels/FiniteRecordCosineObstruction",

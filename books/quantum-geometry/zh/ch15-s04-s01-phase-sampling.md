@@ -210,3 +210,125 @@ $$
 
 上述结果给出实际输入的边缘分布、归一化和最近格点的逐点下界。下文增加 $N^2\le Q$，先处理条件候选成员资格，再通过各相位分量上的同一事件求和，得到单次列表成员概率下界，并在显式独立重置前提下推导恰好两次观察的全配对最小公倍数列表事件下界；逐次精确选阶认证、整数分解、任意相关重复与完整门复杂度仍保留 [@rem-grover-qft-shor-literature] 的边界。这里也没有给出任意非二幂 $Q$、每一条条件后验梳子或硬件实现的保证。
 :::
+
+## 圆周窗口的精确最坏相位
+
+定义包含边界的尾部概率与折叠偏移量
+
+$$
+T_Q(\theta,\varepsilon)=\sum_{\varepsilon\le d_Q(\theta,j)}p_Q(\theta,j),
+\qquad a=\operatorname{dist}(Q\theta,\mathbb Z)\in[0,1/2],
+\qquad r=Q\varepsilon.
+$$
+
+半径 $r$ 以格点间距为单位。折叠偏移量 $a$ 忽略格点平移与反射。每个 $a\in[0,1/2]$ 都可以由相位 $\theta=a/Q$ 实现。[圆周核公式](lean:D5/S3/Quantum/QPECircularTailThreshold.probability_circular_kernel) 给出 $d_Q=0$ 时概率为 $1$，正距离时则为
+
+$$
+p_Q(\theta,j)=\left(\frac{\sin(\pi a)}{Q\sin(\pi d_Q(\theta,j))}\right)^2.
+$$
+
+::: {.theorem #thm-qpe-tail-full-mass title="尾部概率为一的精确阈值" lean="D5/S3/Quantum/QPECircularTailThreshold.circularTail_eq_one_iff"}
+对任意 $Q=2^n$（$n\in\mathbb N$）及实数 $\theta,\varepsilon$，有
+
+$$
+T_Q(\theta,\varepsilon)=1\quad\Longleftrightarrow\quad r\le a.
+$$
+:::
+
+::: proof
+以格点间距为单位的最小圆周距离为 $a$。取 $Q\theta$ 的最近整数即可得到实现此距离的标签，其概率为正。若 $r\le a$，所有标签都进入尾部。若 $r>a$，该正概率标签被排除，由归一化知剩余总概率严格小于一。
+:::
+
+因此当 $0<r\le1/2$ 时，最大值为一，恰由 $a\ge r$ 的偏移量实现。$r\le0$ 时所有相位的尾部概率均为一。
+
+对于偶数格点数 $Q=2M$，[折叠置换](lean:D5/S3/Quantum/QPECircularTailThreshold.evenGrid_fold) 将以格点间距为单位的距离排为
+
+$$
+a,\;1-a,\;1+a,\;2-a,\;2+a,\;\dots,\;(M-1)-a,\;(M-1)+a,\;M-a.
+$$
+
+当 $M=1$ 时列表只有 $a,1-a$。相邻序号在 $a=0$ 或 $a=1/2$ 处出现并列。记 $D_i(a)$ 为从零开始编号的第 $i$ 个距离，$F_N(a)$ 为相位 $a/Q$ 排除前 $N$ 个标签后的剩余概率。[序号求和公式](lean:D5/S3/Quantum/QPECircularTailThreshold.evenGridFixedTail_eq_kernel) 对 $i\ge N$ 的序号求和圆周核。[含边界的计数恒等式](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_eq_evenGridFixedTail) 给出，当 $M=2^k$ 时
+
+$$
+T_Q(\theta,\varepsilon)=F_{N(a,r)}(a),\qquad
+N(a,r)=\#\{i:D_i(a)<r\}.
+$$
+
+计数采用严格不等式，因此半径边界上的标签全部保留在尾部。
+
+::: {.theorem #thm-qpe-fixed-count-monotonicity title="排除标签数固定时的严格单调性" lean="D5/S3/Quantum/QPEFixedTailMonotonicity.evenGridFixedTail_strictMonoOn_and_continuousOn"}
+对于 $Q=2^{k+1}$ 与整数 $1\le N<Q$，$F_N$ 在 $[0,1/2]$ 上连续且严格递增。
+:::
+
+::: proof
+概率的公共分子为 $\sin^2(\pi a)$。当 $N$ 为奇数时，保留距离配成 $j-a,j+a$，最后剩余单项 $M-a$。正弦平方倒数的凸性使每对分母的倒数权重之和随 $a$ 非减。当 $N$ 为偶数时，每对距离以半整数为中心。令 $b=\pi/Q$、$t=b(1/2-a)$，记 $G(t)$ 为一对正弦平方倒数权重之和，其角度均位于 $[b,\pi/2]$。由 $G'(0)=0$、$G''\le(2+6/b^2)G$ 与 $G$ 的单调性，得 $G'(t)\le(2+6/b^2)tG(t)$。结合 $2+6/b^2<2Q^2$ 与 $\tan(Qt)\ge Qt$，可知成对概率 $\cos^2(Qt)G(t)/Q^2$ 随 $t$ 严格递减。有限 Fourier 振幅和给出包含端点的连续性。
+:::
+
+现在取 $1/2<r<M$，写成 $r=m+s$，其中 $m\in\mathbb N$、$0\le s<1$。
+
+::: {.theorem #thm-qpe-tail-midpoint title="中点最大值" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_midpoint_maximum"}
+在上述半径范围内，设 $Q=2^{k+1}$、$m<M$ 且 $0\le s\le1/2$。则
+
+$$
+T_Q(\theta,\varepsilon)\le F_{2m}(1/2),
+$$
+
+且等号恰在 $a=1/2$ 时成立。
+:::
+
+::: proof
+正偏移量下，$a<s$ 时严格好事件的计数为 $2m+1$，$a\ge s$ 时为 $2m$。当 $a=0$ 时，全部概率集中于中心标签，而该半径范围排除了中心。排除更多标签不会增加剩余概率，故严格单调性将每个正偏移量的概率限制在中点值之下。中点处计数为 $2m$。
+:::
+
+::: {.theorem #thm-qpe-tail-boundary-maximum title="半径边界与中点候选" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_boundary_or_midpoint_maximum"}
+设 $Q=2^{k+1}$、$0\le m<M$ 且 $1/2<s<1$。令
+
+$$
+b=1-s,\qquad L=F_{2m+1}(b),\qquad U=F_{2m+2}(1/2).
+$$
+
+则 $T_Q(\theta,\varepsilon)\le\max(L,U)$，等号恰在下列条件之一成立时取得
+
+$$
+(a=b\ \text{且}\ U\le L)\quad\text{或}\quad
+(a=1/2\ \text{且}\ L\le U).
+$$
+:::
+
+::: proof
+在 $0<a\le b$ 上，严格好事件计数为 $2m+1$。在 $b<a\le1/2$ 上，计数为 $2m+2$。第一个区间包含距离恰等于半径的点。两个区间内非空的剩余概率和严格递增，因此最大值在各自右端点取得。若 $2m+2=Q$，第二个概率和为零，而 $L>0$。中心处尾部概率为零。
+:::
+
+::: {.theorem #thm-qpe-tail-unique-switch title="候选之间的唯一切换点" lean="D5/S3/Quantum/QPECircularTailMaximum.evenGridFixedTail_unique_radius_switch"}
+若 $Q=2^{k+1}$ 且 $2m+2<Q$，存在唯一的 $b\in(0,1/2)$ 满足
+
+$$
+F_{2m+1}(b)=F_{2m+2}(1/2).
+$$
+:::
+
+::: proof
+左侧严格递增且连续，从零开始，终值超过右侧的正数。两者在中点的差为序号 $2m+1$ 的概率，在中点该概率为正。介值定理给出唯一交点。
+:::
+
+半径小数部分 $s$ 增加时，$b=1-s$ 减小。穿过该交点之前，半径边界候选胜出，之后由中点胜出，等号处两个候选均为最大值。若中点的剩余概率和为空，整个区间均由边界候选胜出。
+
+::: {.theorem #thm-qpe-tail-antipodal title="对跖半径及更大的半径" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_large_radius"}
+对于任意 $Q=2^n$ 与 $\varepsilon\ge1/2$，
+
+$$
+T_Q(\theta,\varepsilon)=
+\begin{cases}
+1 & Q=1,\ \varepsilon=1/2,\ a=1/2,\\
+0 & \text{其他情形}.
+\end{cases}
+$$
+:::
+
+::: proof
+圆周距离不能超过 $1/2$。在偶数格点情形，等号只可能来自格点中心相位的对跖标签，而此时全部概率集中在中心。单格点情形的唯一标签概率为一，其距离为 $a$。
+:::
+
+结合尾部概率为一的阈值，即可得到单格点对任意实数半径的完整分类。
+
+对于两个标签，[精确尾部公式](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_two) 在 $r\le a$ 时为 $1$，在 $a<r\le1-a$ 时为 $\sin^2(\pi a/2)$，其余情形为 $0$。特别地，当 $1/4<\varepsilon<1/2$ 时，[双标签最大值](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_two_middle) 为 $\sin^2(\pi(1/2-\varepsilon))$，恰在 $a=1-2\varepsilon$ 时取得。取 $Q=2,\varepsilon=1/3$，相位 $\theta=1/3$ 的尾部概率为 $1/4$，而格点中点相位 $\theta=1/4$ 的尾部概率为零。这个算例的最坏相位由精确半径边界决定。

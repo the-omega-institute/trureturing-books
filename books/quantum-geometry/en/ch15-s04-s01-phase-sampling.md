@@ -210,3 +210,125 @@ The frozen declarations above retain their upstream Apache 2.0 notice and source
 
 The results above establish the actual-input marginal, its normalization, and a pointwise nearest-grid lower bound. Below we add $N^2\le Q$, establish conditional candidate membership, and sum the same event within each phase component to obtain a single-run list-membership probability bound. An explicit independent-reset premise then yields an all-pairs least-common-multiple list-event bound for exactly two observations. Certification of each exact-order return, integer factorization, arbitrary correlated repetitions, and full gate complexity retain the boundaries in [@rem-grover-qft-shor-literature]. No guarantee for arbitrary non-power-of-two $Q$, every conditioned posterior comb, or hardware implementation follows here.
 :::
+
+## Exact worst phases for the circular window
+
+Define the inclusive tail and the folded offset by
+
+$$
+T_Q(\theta,\varepsilon)=\sum_{\varepsilon\le d_Q(\theta,j)}p_Q(\theta,j),
+\qquad a=\operatorname{dist}(Q\theta,\mathbb Z)\in[0,1/2],
+\qquad r=Q\varepsilon.
+$$
+
+The radius $r$ is measured in grid spacings. The offset $a$ identifies a phase up to grid translation and reflection. For each $a\in[0,1/2]$ the phase $\theta=a/Q$ realizes it. The [circular kernel formula](lean:D5/S3/Quantum/QPECircularTailThreshold.probability_circular_kernel) gives probability $1$ at $d_Q=0$, and at positive distance gives
+
+$$
+p_Q(\theta,j)=\left(\frac{\sin(\pi a)}{Q\sin(\pi d_Q(\theta,j))}\right)^2.
+$$
+
+::: {.theorem #thm-qpe-tail-full-mass title="Exact threshold for full tail mass" lean="D5/S3/Quantum/QPECircularTailThreshold.circularTail_eq_one_iff"}
+For every $Q=2^n$ with $n\in\mathbb N$, and all real $\theta,\varepsilon$,
+
+$$
+T_Q(\theta,\varepsilon)=1\quad\Longleftrightarrow\quad r\le a.
+$$
+:::
+
+::: proof
+The minimum circular label distance in grid units is $a$. A nearest-integer lift of $Q\theta$ realizes this distance and gives a label of positive probability. If $r\le a$ every label enters the tail. If $r>a$ this positive-probability label is excluded, and normalization makes the remaining mass strictly smaller than one.
+:::
+
+Thus for $0<r\le1/2$ the maximum is one, attained precisely at offsets $a\ge r$. For $r\le0$ every phase has tail one.
+
+For an even grid $Q=2M$, the [folding permutation](lean:D5/S3/Quantum/QPECircularTailThreshold.evenGrid_fold) orders the distances in grid units as
+
+$$
+a,\;1-a,\;1+a,\;2-a,\;2+a,\;\dots,\;(M-1)-a,\;(M-1)+a,\;M-a.
+$$
+
+For $M=1$ this list consists of $a,1-a$. Consecutive ranks tie at $a=0$ or $a=1/2$. Write $D_i(a)$ for rank $i$, starting at zero, and let $F_N(a)$ denote the probability mass after discarding the first $N$ ranks at phase $a/Q$. The [rank-sum formula](lean:D5/S3/Quantum/QPECircularTailThreshold.evenGridFixedTail_eq_kernel) sums the circular kernel over ranks $i\ge N$. The [inclusive count identity](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_eq_evenGridFixedTail) gives, for $M=2^k$,
+
+$$
+T_Q(\theta,\varepsilon)=F_{N(a,r)}(a),\qquad
+N(a,r)=\#\{i:D_i(a)<r\}.
+$$
+
+The strict inequality in the count keeps every boundary label in the tail.
+
+::: {.theorem #thm-qpe-fixed-count-monotonicity title="Strict increase at fixed excluded count" lean="D5/S3/Quantum/QPEFixedTailMonotonicity.evenGridFixedTail_strictMonoOn_and_continuousOn"}
+For $Q=2^{k+1}$ and integers $1\le N<Q$, $F_N$ is continuous and strictly increasing on $[0,1/2]$.
+:::
+
+::: proof
+The common probability numerator is $\sin^2(\pi a)$. For odd $N$, retained distances pair as $j-a,j+a$ with a final singleton $M-a$. Convexity of the reciprocal squared sine makes the denominator weights in each pair nondecreasing with $a$. For even $N$, the pairs are centered at half-integers. Put $b=\pi/Q$ and $t=b(1/2-a)$. If $G(t)$ sums the two reciprocal squared sine weights of a pair, its angles belong to $[b,\pi/2]$. The bounds $G'(0)=0$, $G''\le(2+6/b^2)G$ and monotonicity of $G$ give $G'(t)\le(2+6/b^2)tG(t)$. Since $2+6/b^2<2Q^2$ and $\tan(Qt)\ge Qt$, the pair probability $\cos^2(Qt)G(t)/Q^2$ strictly decreases with $t$. The finite Fourier amplitude expression gives continuity, including the endpoints.
+:::
+
+Now take $1/2<r<M$ and write $r=m+s$ with $m\in\mathbb N$ and $0\le s<1$.
+
+::: {.theorem #thm-qpe-tail-midpoint title="Midpoint maximum" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_midpoint_maximum"}
+For $Q=2^{k+1}$, $m<M$ and $0\le s\le1/2$ in the preceding radius range,
+
+$$
+T_Q(\theta,\varepsilon)\le F_{2m}(1/2)
+$$
+
+with equality exactly at $a=1/2$.
+:::
+
+::: proof
+At positive offset, the strict good count is $2m+1$ for $a<s$ and $2m$ for $a\ge s$. At $a=0$ the entire probability is at the center rank, which is excluded in this radius range. Since excluding more ranks cannot increase mass, strict monotonicity bounds each positive offset by the midpoint, where the count is $2m$.
+:::
+
+::: {.theorem #thm-qpe-tail-boundary-maximum title="Boundary and midpoint candidates" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_boundary_or_midpoint_maximum"}
+For $Q=2^{k+1}$, $0\le m<M$ and $1/2<s<1$, set
+
+$$
+b=1-s,\qquad L=F_{2m+1}(b),\qquad U=F_{2m+2}(1/2).
+$$
+
+Then $T_Q(\theta,\varepsilon)\le\max(L,U)$, with equality exactly when
+
+$$
+(a=b\ \text{and}\ U\le L)\quad\text{or}\quad
+(a=1/2\ \text{and}\ L\le U).
+$$
+:::
+
+::: proof
+On $0<a\le b$, the strict good count is $2m+1$. On $b<a\le1/2$, it is $2m+2$. The first interval includes the exact radius-equality point. Each nonempty retained sum increases strictly on its interval, so the largest values occur at their right endpoints. If $2m+2=Q$, the second sum is zero while $L>0$. The center has tail zero.
+:::
+
+::: {.theorem #thm-qpe-tail-unique-switch title="Unique switch between candidates" lean="D5/S3/Quantum/QPECircularTailMaximum.evenGridFixedTail_unique_radius_switch"}
+If $Q=2^{k+1}$ and $2m+2<Q$, there is a unique $b\in(0,1/2)$ satisfying
+
+$$
+F_{2m+1}(b)=F_{2m+2}(1/2).
+$$
+:::
+
+::: proof
+The strictly increasing continuous function on the left starts at zero and ends above the positive value on the right. The difference at the midpoint is the probability of rank $2m+1$, which is positive there. The intermediate value theorem gives a unique crossing.
+:::
+
+As the fractional radius $s$ increases, $b=1-s$ decreases. The boundary candidate wins before this crossing and the midpoint wins after it, with both maximizing at equality. If the midpoint sum is empty, the boundary candidate wins throughout.
+
+::: {.theorem #thm-qpe-tail-antipodal title="Antipodal and larger radii" lean="D5/S3/Quantum/QPECircularTailMaximum.circularTail_large_radius"}
+For every $Q=2^n$ and $\varepsilon\ge1/2$,
+
+$$
+T_Q(\theta,\varepsilon)=
+\begin{cases}
+1 & Q=1,\ \varepsilon=1/2,\ a=1/2,\\
+0 & \text{otherwise}.
+\end{cases}
+$$
+:::
+
+::: proof
+A distance greater than $1/2$ is impossible on the circle. At equality on an even grid the antipodal label can occur only for a grid-center phase, whose mass is entirely at its center. On the singleton grid the sole label has probability one and its distance is $a$.
+:::
+
+Together with the full-mass threshold, this also classifies the singleton grid at every real radius.
+
+For two labels the [exact tail formula](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_two) is $1$ if $r\le a$, $\sin^2(\pi a/2)$ if $a<r\le1-a$, and $0$ otherwise. In particular, for $1/4<\varepsilon<1/2$ the [two-label maximum](lean:D5/S3/Quantum/QPECircularTailThreshold.circularTail_two_middle) is $\sin^2(\pi(1/2-\varepsilon))$, attained precisely at $a=1-2\varepsilon$. At $Q=2,\varepsilon=1/3$, phase $\theta=1/3$ has tail $1/4$, while the midpoint phase $\theta=1/4$ has tail zero. The exact radius boundary determines the worst phase in this example.
