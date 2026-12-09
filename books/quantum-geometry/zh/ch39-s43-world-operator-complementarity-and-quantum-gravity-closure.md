@@ -610,7 +610,7 @@ $$
 
    对开头的三角形，闭路固定 $1,k$，把 $i$ 送到 $(15i+8j)/17$。然而 $1$ 与 $i$ 的固定轴 Hopf 读数原本相同，闭路之后分别为 $i$ 与 $(161i+240j)/289$。因而不存在一个只接受该固定轴 Hopf 读数、却能对每个单位四元数给出正确闭路输出读数的函数。Lean 核对了三个显式反射复合与这一反例。[冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result)
 
-   这里的输入是固定的单位圆度规、按序给定的顶点和最短弧。格拉姆数据给出转角余弦，定向后的完整输运还用到切空间中的轴 $v$。八分片克莱因瓶还需给定各面度规与边等距粘合，包括反向接缝。八个单位球面八分片在正则部分给出 $K_G=1$，四个锥点各有锥角 $3\pi$ 与角亏 $-\pi$，合并面内的 $4\pi$ 得总曲率零。闭路穿越反向接缝的奇偶性决定其定向符号。球面展开的标架变化也依赖粘合，相关冻结声明覆盖单分支二重粘合上的有限闭路四面体置换。锥角与曲率积分来自球面度规及高斯–博内手算。[§39.11 八分片粘合与球面展开](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2) · [有限闭路置换的冻结声明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport.branched_cover_full_holonomy)
+   这里的输入是固定的单位圆度规、按序给定的顶点和最短弧。格拉姆数据给出转角余弦，定向后的完整输运还用到切空间中的轴 $v$。八分片克莱因瓶还需给定各面度规与边等距粘合，包括反向接缝。八个单位球面八分片在正则部分给出 $K_G=1$，四个锥点各有锥角 $3\pi$ 与角亏 $-\pi$，合并面内的 $4\pi$ 得总曲率零。闭路穿越反向接缝的奇偶性决定其定向符号。球面展开的标架变化也依赖粘合，相关冻结声明覆盖在四个顶点均为简单分支的二重粘合上的有限闭路四面体置换。锥角与曲率积分来自球面度规及高斯–博内手算。[§39.11 八分片粘合与球面展开](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2) · [有限闭路置换的冻结声明](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/DevelopingTransport.branched_cover_full_holonomy)
 
    本节下文的洛伦兹输运又需要凸正规邻域内的带符号测地间隔、带标定的端点切标架及探针位置。它从这些数据估计混合导数并取极分解的等距因子，近似短边的平行输运，从小闭路的二阶项读取曲率作用。圆球面闭路和锥度量计算各使用其给定度规，三种构造的输入中都没有捏合率或纯度亏损。[间隔边输运的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/tree/2f43144a406588d5fe62b5043aa85fb0f80c5a42/experiments/quantum-geometry/geodesic-interval-edge)
 
