@@ -399,6 +399,26 @@ Here $d=(q-\varepsilon)/2\ge0$ and $\sigma=j-\varepsilon\ge0$: this is immediate
 
 If $w=1$, then $w=\sigma+2d+2e$ forces $d=e=0,\sigma=1$. Thus $b=u,c=v$: exactly one matching three-dimensional Artin factor has a simple zero, and all other nontrivial factors have order zero. At $w=2$ a pole is already possible: $(a,b,c,d,e)=(0,-1,1,1,0)$ gives $(u,v)=(0,2)$, $z=0,r=4$, and seven reports $(0,0,1,0,1,0,2)$. At a noncentral point on the line, ordinary germs $(1,t^{-1},t,t,1)$, $t=s-\rho$, realize all products and nonnegative reports while $\chi_3$ has a pole. Combined order two is therefore the smallest value allowing an on-line pole in this base-nonzero model; it need not be a common zero of $U,V$. The central point also obeys completed functional equations and actual root-number constraints; this does not classify that sublattice or assert arithmetic realization.
 
+**Sharp pole-depth fibre at a noncentral on-line point.** The interval for $r$ does not by itself show which Artin factor supplies the order. Fix $a=0$ and fixed nonnegative $u,v$, and put $w=u+v$, $q=d+e$, and $\sigma=b+c$. The two quintic inputs give
+
+$$
+u=b+q,\qquad v=c+q,\qquad w=\sigma+2q,
+$$
+
+while the subgroup reports give $\sigma,d,e\ge0$. Hence $0\le q\le\lfloor w/2\rfloor$, and the two possibly negative orders are $b=u-q$ and $c=v-q$. Every admissible vector therefore satisfies the pole-depth bound
+
+$$
+\max\{0,-\min(b,c)\}\le\left\lfloor\frac{|u-v|}{2}\right\rfloor.
+$$
+
+This bound is attained, and every depth $k=0,\ldots,\lfloor|u-v|/2\rfloor$ is attained, by taking
+
+$$
+q=\min(u,v)+k,\qquad d=q,\qquad e=0,\qquad b=u-q,\qquad c=v-q.
+$$
+
+Then $\sigma=w-2q\ge0$, so all seven subgroup reports remain nonnegative. Consequently the two input multiplicities alone exclude poles for every admissible vector exactly when $|u-v|\le1$. This includes common zeros of arbitrarily large equal multiplicity and makes no simplicity assumption. An imbalance of two is the first possible pole, and $(u,v)=(0,2)$ has depth one. The base-nonzero hypothesis is essential: the preceding base-zero vector has $u=v=0$ but a degree-four Artin pole. These bounds apply to actual orders under the stated classical analytic inputs; their sharpness concerns abstract meromorphic germs, without arithmetic realization. At the central point, completed functional-equation and root-number parity can further restrict attainment.
+
 ## Off-line Artin divisor confinement and the on-line obstruction
 
 Each equivalent zero-location supplier in the table is also equivalent to a precise Artin boundary. For each irreducible character $\chi$ of $A_5$, let $\mathcal A_\chi(s)=L_k(s,\chi)$ be its ordinary Artin function with the meromorphic continuation supplied by Brauer theory. Nonvanishing on $\operatorname{Re}s>1$ ensures a nonzero meromorphic germ at every point, with finite integer order $n_\chi=\operatorname{ord}_\rho\mathcal A_\chi$; negative order means a pole. The full regular-representation factorization gives
