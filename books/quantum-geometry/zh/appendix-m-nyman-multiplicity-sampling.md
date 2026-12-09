@@ -157,6 +157,20 @@ $$
 
 在带符号的外坐标下，同一个尺度 $1$ 的最优设计可作实解析延拓。固定正容差 $\alpha,\beta$，在 $\delta=0$ 的邻域内存在实解析函数 $X,Q$，满足 $X(0)=x_0$、$Q(0)=0$。对所有充分小的 $\delta>0$，区域 $0<x<v\le1$ 上的唯一最优点满足 $x_\delta=X(\delta)$、$\sqrt{1-v_\delta}=Q(\delta)$。阈值处的带符号代价关于外坐标为偶函数，因此内驻点方程对外坐标的偏导为零。外驻点方程沿内坐标轴恒为零。其余两个偏导均严格为正，最优设计对阈值处最优点的收敛使解析隐函数分支与正侧的实际最优解一致。当 $\gamma\ge\alpha$ 时，实际最优外深度仍为 $1$。[解析最优分支](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAnalytic.weighted_optimizer_root_analytic) 令 $\delta=\alpha-\gamma$ 在零的两侧变化，实际最优内深度在阈值附近连续可微。记 $H_{xx}$ 为基准代价在 $(x_0,1)$ 处固定外深度后对 $x$ 的二阶导数，则对 $\delta$ 求导可得 $x'_0=3/((1-x_0)^2H_{xx})>0$。当 $\delta\le0$ 时，端点代价关于内深度严格凸，因此局部解析驻点给出实际最优内深度。阈值处内驻点方程对外坐标的偏导为零，所以两侧分支的一阶导数相同。[跨阈值的内深度导数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerThreshold.weighted_inner_threshold_contDiff) 实际最优外深度在零附近也连续可微，且 $v'(0)=0$。其一阶导数在零处的左、右导数分别为 $0$ 和 $-2C^2$，因此 $v''(0)$ 不存在。左侧的 $v$ 为常数，右侧有 $v=1-Q^2$，其中 $Q(0)=0$ 且 $Q'(0)=C$。[外深度的单侧二阶导数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionOuterRegularity.weighted_outer_depth_sharp_regularity) 内深度的一阶导数在零处也有两个单侧导数，右值减左值为 $C x'_0>0$，所以内深度在阈值处不存在双侧二阶导数。对右支的内驻点方程求二阶导数时，带符号外根贡献 $-3C/(1-x_0)^2$。两侧内深度的一阶导数相同，其余链式法则项相消，得到 $H_{xx}(x''_+(0)-x''_-(0))=3C/(1-x_0)^2$。这一论证只使用阈值邻域内的最优设计。[内深度二阶导数的跳跃](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionInnerCurvature.weighted_inner_depth_curvature_jump) 同一阈值也改变最优成本的曲率。记 $m(\delta)$ 为上述尺度 $1$ 的原加权成本在 $0<x<v\le1$ 上的最小值，取 $\delta=0$ 附近的一段区间，令 $s=1-x_0$、$D=4A_0+\alpha(2-x_0)$。以外深度固定在 $1$ 时的基准内深度曲率 $H_{xx}$ 表示，$m$ 在零附近连续可微，$m'(0)=-(4-x_0)/s$。$m'$ 在零处的左导数为 $L=-9/(s^4H_{xx})$，右导数为 $R=L-(4-x_0)/D$，且 $R<L<0$，所以 $m$ 在阈值处没有二阶导数。固定当前最优设计来改变容差，其成本曲线从上方与最优值曲线相切。这给出最优值的一阶导数，再沿两条最优分支求导。内深度斜率在两侧相同，右侧外坐标的斜率 $s/D$ 产生额外的负项。[最优成本的单侧曲率](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAttainedValue.weighted_attained_value_curvature)
 
+尺度与容差同时变化时，外深度上限也随之移动。把深度换成 $(tx,tv)$ 后，除以 $t^3$ 的原成本成为外深度受限于 $t$ 的尺度 $1$ 成本。因此可以直接比较有外深度上限和原尺度 $1$ 的最小值。
+
+::: {.theorem #thm-nyman-weighted-moving-scale-penalty title="移动尺度上限的联合成本增量" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty.weighted_moving_scale_penalty"}
+固定正容差 $\alpha,\beta$，令 $m_t(\delta)$ 为 $\gamma=\alpha-\delta$ 时原加权成本在 $0<x<v\le1$ 上的最小值。沿 $0<t\le1$、$\delta\le\alpha$ 令 $(t,\delta)\to(1,0)$。沿用基准内深度 $x_0$、$s=1-x_0$、$D=4A_0+\alpha(2-x_0)$ 和 $C=s/D$，记 $r=\sqrt{1-t}$、$K=(4-x_0)D/s^2$ 及 $z_+=\max(z,0)$。则
+
+$$
+\frac{m_t(\delta)}{t^3}-m_1(\delta)
+ =\frac K2\bigl[(r-C\delta)_+^2-(-C\delta)_+^2\bigr]
+   +o\bigl((r+|\delta|)^2\bigr).
+$$
+:::
+
+给定外根后，在内深度上最小化。将两个切片的最优内深度互换，分别给成本差一个上界和一个下界。两界的二次项与混合项在基准处具有相同系数，配平方后得到上述表达式。$t=1$ 时两成本完全相等，$\delta=0$ 时首项为 $K(1-t)/2$。对 $\delta>0$，当 $r\le C\delta$ 时二阶项为零。精确截断由 $r$ 与尺度 $1$ 的实际外根 $\sqrt{1-v_\delta}$ 比较，只有 $r$ 严格大于该外根时，移动上限才增加成本。
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
