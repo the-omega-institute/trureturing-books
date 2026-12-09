@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ff44b5f78aeb9f6a598b2f3e4890ce6c7c66fdd4",
-  "pinned_at": "2026-12-09T23:03:49Z",
+  "commit": "cadaf9f8ba76acbc09e800ab4e5d4e9b44d507f8",
+  "pinned_at": "2026-12-09T23:54:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2241,7 +2241,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceCrossover.weighted_anchor_share_crossover",
       "kind": "theorem",
-      "statement_id": "sha256:efb69a922a7f89f2b8fa93a9949af95dd1c204606bc8f6619695fd4e56798a99",
+      "statement_id": "sha256:cf866966e95dba26a2c19887629a0517e18f74ff88b3dbe19c46152c60d634ba",
       "line": 974,
       "signature": "theorem weighted_anchor_share_crossover : ∃ scale : ℝ → ℝ, Tendsto (fun η => scale η / η ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (4 * (2 : ℝ) ^ ((2 : ℝ) / 3))) ∧ ∀ η ∈ Ioc (0 : ℝ) (1 / 32), scale η ∈ Ioc (0 : ℝ) 1 ∧ ∀ {γ t p₁ p₂ : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → let cost",
       "axioms": [
@@ -21874,6 +21874,110 @@
       "statement_id": "sha256:200a6dbeda78d3fafa28cf65b02ce941952c920094edb9c1119565ad62d2eb8f",
       "line": 173,
       "signature": "theorem exists_hopfWernerTensor_iff (c d t : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (hcd : c ≤ d) (hnd : -c ≤ d) (hcp : 2*d ≤ 1+c) (hR : R.transpose * R = 1) : (∃ m, HasPauliMarginals ((1+c+2*d)/4) ((1-c)/4) ((1+c-2*d)/4) m ∧ R * singletTensor m * R.transpose = (-t) • 1) ↔ max (-(1:ℝ)/3) (2*d-1) ≤ t ∧ t ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_minimax": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzMinimax.native_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:5c403166fc3b66bd7299ad847a8134e46d07f9811e4040f0d1e4588f36ea993c",
+      "line": 874,
+      "signature": "theorem native_minimax : (∀ (word : List Gate) (x : ℍ[ℚ]), operatorFidelity (wordAction word) x ≠ 1/2) ∧ (∀ word : List Gate, (1/4 : ℚ) ≤ |operatorFidelity (wordAction word) 1 - 1/2|) ∧ (∃ word : List Gate, ∀ x : ℍ[ℚ], Quaternion.normSq x ≠ 0 → |operatorFidelity (wordAction word) x - 1/2| = 1/4)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_word_second_nonorthogonal": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzMinimax.native_word_second_nonorthogonal",
+      "kind": "theorem",
+      "statement_id": "sha256:5c403166fc3b66bd7299ad847a8134e46d07f9811e4040f0d1e4588f36ea993c",
+      "line": 836,
+      "signature": "theorem native_word_second_nonorthogonal (word : List Gate) : ∃ x : ℍ[ℚ], (star x * wordAction word (wordAction word x)).re ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_word_twelfth": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzMinimax.native_word_twelfth",
+      "kind": "theorem",
+      "statement_id": "sha256:5c403166fc3b66bd7299ad847a8134e46d07f9811e4040f0d1e4588f36ea993c",
+      "line": 144,
+      "signature": "theorem native_word_twelfth (w : List Gate) : (wordAction w)^[12] = id",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.noncentral_error_isLUB": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzMinimax.noncentral_error_isLUB",
+      "kind": "theorem",
+      "statement_id": "sha256:5c403166fc3b66bd7299ad847a8134e46d07f9811e4040f0d1e4588f36ea993c",
+      "line": 904,
+      "signature": "theorem noncentral_error_isLUB (i j : Fin 24) (hi : (unit i).re^2 < 1) (hj : (unit j).re^2 < 1) : IsLUB {e : ℝ | ∃ x : ℍ[ℚ], Quaternion.normSq x ≠ 0 ∧ e = ((|fidelity (unit i) (unit j) x - 1/2| : ℚ) : ℝ)} (1/2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.optimal_native_length_two": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzMinimax.optimal_native_length_two",
+      "kind": "theorem",
+      "statement_id": "sha256:5c403166fc3b66bd7299ad847a8134e46d07f9811e4040f0d1e4588f36ea993c",
+      "line": 795,
+      "signature": "theorem optimal_native_length_two (i : Fin 2 × Fin 16) : (∃ word : List Gate, word.length = 2 ∧ wordAction word = optimalOperator i) ∧ ∀ word : List Gate, word.length < 2 → wordAction word ≠ optimalOperator i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.optimal_native_operators": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzMinimax.optimal_native_operators",
+      "kind": "theorem",
+      "statement_id": "sha256:5c403166fc3b66bd7299ad847a8134e46d07f9811e4040f0d1e4588f36ea993c",
+      "line": 708,
+      "signature": "theorem optimal_native_operators (f : ℍ[ℚ] → ℍ[ℚ]) : ((∃ word, wordAction word = f) ∧ ∀ x : ℍ[ℚ], Quaternion.normSq x ≠ 0 → |operatorFidelity f x - 1/2| ≤ 1/4) ↔ ∃ i : Fin 2 × Fin 16, optimalOperator i = f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.projective_operator_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzMinimax.projective_operator_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5c403166fc3b66bd7299ad847a8134e46d07f9811e4040f0d1e4588f36ea993c",
+      "line": 522,
+      "signature": "theorem projective_operator_iff (i j : Fin 2 × Fin 16) : ((∀ x, optimalOperator i x = optimalOperator j x) ∨ (∀ x, optimalOperator i x = -(optimalOperator j x))) ↔ projectiveClass i = projectiveClass j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzRealOverlap.signed_overlap_interval": {
+      "module": "D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzRealOverlap",
+      "name": "D5.S3.Quantum.AURICOmega.Hurwitz.NativeHurwitzRealOverlap.signed_overlap_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:a706e07d82ae0c99e13d63897ef2f3d64cf15693e4bd2d120529cee283d46b89",
+      "line": 128,
+      "signature": "theorem signed_overlap_interval (u v : unitary ℍ[ℝ]) : Set.range (fun x : unitary ℍ[ℝ] => (star (x : ℍ[ℝ]) * (u : ℍ[ℝ]) * x * star (v : ℍ[ℝ])).re) = let center",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
