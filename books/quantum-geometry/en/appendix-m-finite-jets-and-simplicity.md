@@ -350,6 +350,120 @@ $$
 
 Even across the entire continuum of heights, this positive-tolerance contract therefore cannot certify global simplicity throughout the comparison class. Exact reports still distinguish the two divisors. Relative errors, faster-than-polynomial decay and additional arithmetic identities are outside this conclusion.
 
+## The precision threshold for transverse approach to the real axis {#sec-appm-transverse-pick-precision}
+
+The preceding readings stay on the imaginary axis. Allowing the center to range over every real number and the height to approach zero reveals an integer multiplicity signal that cannot be arbitrarily reduced. This is still a **manual derivation, without additional Lean verification**. Retain the normalized pure paired products
+
+$$
+F(z)=\prod_j(1-z^2/a_j^2)^{m_j},\qquad
+a_j>0\text{ distinct},\quad m_j\in\mathbb N_{>0},\quad
+\sum_j\frac{m_j}{a_j^2}<\infty,
+$$
+
+with infinite support and no additional zero-free exponential factor. Write $m_F(x)$ for the multiplicity at $x$, or zero when it is not a zero. The full diagonal reading and extended nonnegative supremum are
+
+$$
+\begin{aligned}
+k_F(x,y)&=K_F(x+iy,x+iy)
+=\sum_j\sum_{\sigma\in\{-1,1\}}
+\frac{m_j}{(x-\sigma a_j)^2+y^2},\\
+E_p(F,G)&=\sup_{x\in\mathbb R,\ 0<y\le1}
+y^p|k_F(x,y)-k_G(x,y)|\in[0,\infty].
+\end{aligned}
+$$
+
+This is not a truncated spectral sum, and $p$ may be any real number. There are three regimes: for $p<2$, different divisors give $E_p=\infty$; at $p=2$, they give $E_2\ge1$; for every fixed $p>2$, one fixed simple reference can instead have nonsimple approximants with $E_p\to0$. The critical exponent is exactly two.
+
+**The boundary limit reads integer multiplicity.** Inverse-square summability first makes the real support locally finite. Fix $x$ and take $R>2(|x|+1)$. For $|\lambda|>R$ and $0<y\le1$, each support term obeys
+
+$$
+0\le\frac{m_F(\lambda)y^2}{(x-\lambda)^2+y^2}
+\le\frac{4m_F(\lambda)y^2}{\lambda^2}.
+$$
+
+The tail sum therefore tends to zero. Among the finitely many remaining terms, the one at $\lambda=x$ equals $m_F(x)$, and every other term tends to zero. Thus
+
+$$
+\lim_{y\downarrow0}y^2k_F(x,y)=m_F(x).
+$$
+
+If two divisors differ at some $x$, the difference limit is a nonzero integer, giving $E_2\ge1$. Multiplying by the unbounded $y^{p-2}$ proves the claim for $p<2$. If one arbitrary real-valued report $r(x,y)$ satisfies the error contract for both functions,
+
+$$
+y^2|r(x,y)-k_F(x,y)|\le\varepsilon
+\qquad(x\in\mathbb R,\ 0<y\le1),
+$$
+
+the triangle inequality gives $E_2(F,G)\le2\varepsilon$. Consequently $\varepsilon<1/2$ determines the divisor uniquely, and the pure-product convention determines the normalized function. Integer multiplicities supply the unit gap; arbitrary positive real weights have no such gap, and the divisor does not determine a zero-free exponential factor.
+
+**The half-unit endpoint is attained exactly.** Take $a>0$, $0<\delta\le\min(a/2,1)$ and $b=a+\delta$. Choose any common simple infinite product avoiding $a,b$, and call it $H$. Put
+
+$$
+F(z)=H(z)(1-z^2/a^2)(1-z^2/b^2),\qquad
+G(z)=H(z)(1-z^2/a^2)^2.
+$$
+
+The former is simple; the latter has exact doubles at $\pm a$. With $f_y(t)=y^2/(t^2+y^2)$, cancellation of the common background gives
+
+$$
+D(x,y)=y^2(k_G-k_F)(x,y)
+=f_y(x-a)-f_y(x-b)+f_y(x+a)-f_y(x+b).
+$$
+
+Since $D$ is even in $x$, consider $x\ge0$. The last two terms have nonnegative difference, so $D\ge-1$. If $x\ge\delta/2$, then
+
+$$
+(x+a)^2-(x-b)^2=(a+b)(2x-\delta)\ge0,
+$$
+
+so $f_y(x+a)\le f_y(x-b)$; cancellation gives $D\le f_y(x-a)\le1$. If $0\le x<\delta/2$, both differences are positive. Integrate
+
+$$
+|f_y'(t)|=\frac{2y^2|t|}{(t^2+y^2)^2}
+\le\frac1{2|t|}\qquad(t\ne0)
+$$
+
+over the two intervals of length $\delta$, each at distance at least $a-\delta/2$ from zero. This gives $0\le D\le\delta/(a-\delta/2)\le2/3$. Hence, for all $x$ and $y>0$, we have $|D|\le1$, while $D(a,y)\to1$. Therefore $E_2(F,G)=1$ exactly. The midpoint report $r=(k_F+k_G)/2$ is compatible with opposite simplicity answers at $\varepsilon=1/2$. A report is not promised to be the kernel of an integer-multiplicity product; this endpoint example addresses precisely that arbitrary-report model.
+
+**Weaker transverse weights permit ambiguity again.** Since $|f_y'|\le1/y$, each pair of shifted terms differs by at most both one and $\delta/y$. Consequently
+
+$$
+|k_G-k_F|(x,y)\le\min\left(\frac2{y^2},\frac{2\delta}{y^3}\right),
+\qquad
+E_p(F,G)\le2\delta^{\min(p-2,1)}\quad(p>2).
+$$
+
+For $2<p<3$, split the two bounds at $y=\delta$; for $p\ge3$, use $y^{p-3}\le1$. On a fixed resolution strip $\eta\le y\le1$, with $0<\eta\le1$, even the unweighted error is at most $2\delta/\eta^3$ and can be arbitrarily small despite full real-center coverage.
+
+To fix the reference function, start with any simple product $H$ in this class. In each interval $(e^{2^n}+1,e^{2^n}+2)$ choose $a_n$ outside its support, then choose $0<\delta_n\le\min(2^{-n},a_n/2,1)$ so that $[a_n,b_n]$ avoids the old support, where $b_n=a_n+\delta_n$. Local finiteness ensures these choices, and the bands are disjoint. Define directly
+
+$$
+\begin{aligned}
+F(z)&=H(z)\prod_{j\ge1}(1-z^2/a_j^2)(1-z^2/b_j^2),\\
+F_n(z)&=H(z)(1-z^2/a_n^2)^2
+\prod_{j\ge1,\ j\ne n}(1-z^2/a_j^2)(1-z^2/b_j^2).
+\end{aligned}
+$$
+
+The added inverse-square sum is finite, so this defines entire functions directly. Every zero of $F$ is simple; $F_n$ only merges the two positive supports in band $n$ into a double at $a_n$, with the symmetric negative change. Each compact divisor eventually agrees exactly. On that compact disk the replaced factors both tend to one and the denominator is eventually zero-free, giving $F_n\to F$ locally uniformly. Common kernel terms cancel, and the preceding estimates yield
+
+$$
+E_2(F_n,F)=1\quad\text{for every }n,\qquad
+E_p(F_n,F)\longrightarrow0\quad\text{for each fixed }p>2.
+$$
+
+For each fixed $\alpha>0$, convergence is also uniform over all $p\ge2+\alpha$, since the supremum of these errors is $E_{2+\alpha}$. However, every $n$ satisfies $\sup_{p>2}E_p(F_n,F)=1$: fix an observation where $|D|$ is close to one, then let $p\downarrow2$. Convergence for each fixed exponent cannot be replaced by uniform convergence up to the critical endpoint.
+
+Counting positive zeros with multiplicity gives exactly
+
+$$
+N_{F_n}(T)-N_F(T)=\mathbf1_{[a_n,b_n)}(T).
+$$
+
+Counts agree outside the band and differ by one inside it. No additional preservation of finite derivative samples or higher moments is asserted here. The added support has count $O(1+\log\log T)$, and its negative powers of every positive degree are summable. The preceding maximum-modulus estimate therefore makes the added product order zero. Taking [the next section's $F_*$](#sec-appm-finite-jets-arithmetic-boundary) for $H$ gives order-one examples with the same RH-shaped counting main term and $O(\log T)$ error. Strict finite Pick positivity and the shifted Hermite–Biehler inequality persist as well.
+
+This boundary requires every real center and arbitrarily small positive heights. It is an identifiability result, not a finite query algorithm, and uses different data from the weighted-noise example on the fixed imaginary axis. Transfer to actual $\Xi$ also requires the full response identity and coordinate normalization. The comparison argument determines no actual zero multiplicity and settles no broader arithmetic GRH.
+
 ## Explicit comparison classes and the arithmetic boundary {#sec-appm-finite-jets-arithmetic-boundary}
 
 Take $F(z)=\sin(\pi z)/(\pi z)$ with removable value one at zero. The [paired sine product](https://dlmf.nist.gov/4.22.E1) gives $u_j=1/j^2$ and $m_j=1$, so the base has order one and only simple zeros. Choose integer anchors beyond both the disk and every sample modulus, and half-integers $T_n\to\infty$; set $\epsilon_n=T_n^{-2}$ and use the tail satisfying the budget. The inserted points never coincide with old zeros. If $W$ has rational coefficients, the whole compensation formula admits exact rational checking.
