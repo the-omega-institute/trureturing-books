@@ -26,7 +26,7 @@
 
 ## I.0 专题目录与证据边界 {#sec-ou-appi-index}
 
-专题沿“**局部素数系数界与公共前因子（I.1、I.1.1） $\to$ Hecke 特殊值、中心特征与 GRH 范数下降边界（I.2–I.2.2） $\to$ CM 显式公式、Weil 局部化与多层舒尔证书（I.3–I.6）**”递进组织：
+专题沿“**局部素数系数界与公共前因子（I.1、I.1.1） $\to$ Hecke 特殊值、中心特征与 GRH 范数下降边界（I.2–I.2.3） $\to$ CM 显式公式、Weil 局部化与多层舒尔证书（I.3–I.6）**”递进组织：
 
 | 分节 | 专题入口 | 核心内容 | 对应的数学物理与算术谱角色 |
 | :---: | :--- | :--- | :--- |
@@ -34,7 +34,7 @@
 | **I.1.1** | [Theta 链的公共前因子与绝对尺度](appendix-i-common-prefactor-composites.md#sec-ou-common-prefactor) | 原 seesaw 公共因子、清分母、绝对尺度与同一行的提升复合 | 在原 Good、自由等级与有效输入条件下连接局部系数和同一族的体积界 |
 | **I.2** | [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md) | 伴随 theta 提升的混合 Rallis 公式、分裂处 Hecke 多项式正交分离、凯莱零点相位增益与有限阶角色范数下降到 Dirichlet GRH 的精确边界 | 自守 Hecke 算子谱分离、Rallis 内积与既有 GRH 覆盖边界 |
 | **I.2.1** | [所选级别的中心特征与 Hecke 投影](appendix-b-hecke-central-characters.md) | 选定主等级上的中心特征标分解与 Hecke 本征子空间投影 | 中心对称扇区约化与 Hecke 谱投影算符 |
-| **I.2.2** | [循环类域与有限阶 Hecke 的零点边界](appendix-i-cyclic-hecke-cutouts.md) | 完整局部因子、循环切出、非负零点阶数与 $\mathbb Q$ 上的阿贝尔情形 | 有限阶 Hecke／Dedekind 前沿的耦合；三次二面体因子仍待控制 |
+| **I.2.3** | [循环类域与有限阶 Hecke 的零点边界](appendix-i-cyclic-hecke-cutouts.md) | 完整局部因子、循环切出、非负零点阶数、$\mathbb Q$ 上的阿贝尔情形与 $A_5$ 三函数约化 | Hecke／Dedekind 前沿的耦合与 Artin 离线零极点排除；线上极点仍是独立缺口 |
 | **I.3** | [CM 素数误差、显式公式与 Weil 正性](appendix-b-cm-arithmetic-tests.md) | 复乘（CM）$L$ 函数的素数误差项、显式公式数值核验与 Weil 二次型正性检验 | 素数—零点显式公式与谱正性准则（量子混沌迹公式对偶） |
 | **I.4** | [CM Weil 局部化与短窗障碍](appendix-b-cm-localization.md) | 短频谱窗口内 CM Weil 局部化的符号障碍与分辨率下界 | 有限带限测试函数在谱正性检验中的局部化障碍 |
 | **I.5** | [CM 格 Schur 证书与逆界](appendix-b-cm-schur-inverses.md) | CM 格点 Gram 矩阵的 Schur 补正定性证书与严格逆算子范数界 | 格拉姆—舒尔正定性矩阵证书与线性反演条件数控制 |
