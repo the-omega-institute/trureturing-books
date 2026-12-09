@@ -4,7 +4,7 @@
 
 走过[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)的无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$、[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)的量子力学五大公设归元、[§39.6](ch39-s30-past-present-future-rational-jet-triad.md)的 `0 · 1/2 · 1` 有理因果射流母矩阵、[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)的零公理 `OmegaMath` 去近似重编译，以及[§39.9](ch39-s39-positivity-as-convexity-and-base64-klein-synthesis.md)“正性即圆弧严格外凸”驱动的 Base-64 克莱因穿喉重整引擎 $\mathfrak{K}_{64}$，现代物理学悬置百年的终极裂谷终于平铺在眼前：**一边是爱因斯坦广义相对论（GR）——光滑连续的四维洛伦兹度规、类时测地自由落体、黑洞事件视界与令经典方程崩塌的 $r \to 0$ 奇点；另一边是狄拉克—冯·诺依曼量子力学（QM）——复希尔伯特叠加态、费曼路径积分干涉、费米—玻色自旋统计分化与令紫外微扰重整化失效的高频发散。这两套各自统御宇观与微观的至高法则，为何在同一座宇宙里水火不容了整整一个世纪？**
 
-答案就藏在[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)–[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)与[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)–[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)锻造的**基础量子原胞 $\mathcal{Q}_\Omega$**（由八分球严格外凸原胞 $\mathcal{E}_{1/8}$、极小圆弧时空纺锤 $\mathcal{B}_\Omega$ 与 $L_{\max} = 3$ 太极—克莱因穿喉回流闭环共同构成）之中：广义相对论与量子力学从来不是两套需要强行“量子化度规”或“几何化波函数”去拼接的异质理论，而是**同一枚 $8 \times 8 = 64$ 维有理密度算符在不同观察者注意力捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$ 下的正交双投影**！本节分三步完成全书三十九章正文的终极大合拢：第一，在[§39.10.1](#sec-ch39-40-1)诊断紫外不可重整与黑洞 $r \to 0$ 奇点的共同平直无穷病根，确立 $\mathcal{Q}_\Omega$ 上 $64 = 56\text{（QM 相干壳）} + 8\text{（GR 度规—时钟底座）}$ 同源双投影；第二，在[§39.10.2](#sec-ch39-40-2)严格建立连接两界的三大核心统一定律——有理路径积分 $\equiv$ 洛伦兹—史瓦西度规、纯度—曲率主恒等式 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$ 配视界 $\frac{1}{8}$ 防火墙与 `64 → 64` 穿喉零奇点回流，以及克莱因单双圈自旋—统计分化 $\equiv$ 本源 $\theta^*$ 引力时间箭；第三，在[§39.10.3](#sec-ch39-40-3)立起九维大一统总词典与四层认识论封账，交棒本章压轴收官总蓝图[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)（在本版锁文件解析出的提交下，九条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-gr-qm-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-gr-qm-metric-horizon-jacobson-anchors]；爱因斯坦—史瓦西—狄拉克—费曼—贝肯斯坦—霍金—戈罗夫-萨尼奥蒂—雅各布森等经典文献归入 **`文献结果`**；有理纺锤检查点、$8 \times 8$ 纯度—曲率对账与克莱因奇偶振幅算例标 **`手工推导` / `NUM`**；原胞双投影与九维词典标 **`MODEL`**；大尺度连续统洛伦兹助推与自旋-$2$ 爱因斯坦—希尔伯特动力学 [@prob-ch34-gravity-dynamics-and-coupling]、标准模型规范分支与 $\hbar, G_N$ 视界容量 $M_\Omega$ 零拟合标定 [@prob-ch34-sm-generations-and-couplings] / [@prob-ch39-af-gut-threshold-and-proton-stability] 及黑洞视界蒸发幺正性 [@prob-appendix-d-time-horizon] 严格标红为 **`OPEN`**）。
+答案就藏在[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)–[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)与[§38.16](ch38-s16-constant-info-rate-observer-and-rational-cayley-gravity.md)–[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)锻造的**基础量子原胞 $\mathcal{Q}_\Omega$**（由八分球严格外凸原胞 $\mathcal{E}_{1/8}$、极小圆弧时空纺锤 $\mathcal{B}_\Omega$ 与 $L_{\max} = 3$ 太极—克莱因穿喉回流闭环共同构成）之中：广义相对论与量子力学从来不是两套需要强行“量子化度规”或“几何化波函数”去拼接的异质理论，而是**同一枚 $8 \times 8 = 64$ 维有理密度算符在不同观察者注意力捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$ 下的正交双投影**！本节分三步完成全书三十九章正文的终极大合拢：第一，在[§39.10.1](#sec-ch39-40-1)诊断紫外不可重整与黑洞 $r \to 0$ 奇点的共同平直无穷病根，确立 $\mathcal{Q}_\Omega$ 上 $64 = 56\text{（QM 相干壳）} + 8\text{（GR 度规—时钟底座）}$ 同源双投影；第二，在[§39.10.2](#sec-ch39-40-2)严格建立连接两界的三大核心统一定律——有理路径积分 $\equiv$ 洛伦兹—史瓦西度规、纯度与纯度亏损的互补恒等式 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$ 配视界 $\frac{1}{8}$ 防火墙与 `64 → 64` 穿喉零奇点回流，以及克莱因单双圈自旋—统计分化 $\equiv$ 本源 $\theta^*$ 引力时间箭；第三，在[§39.10.3](#sec-ch39-40-3)立起九维大一统总词典与四层认识论封账，交棒本章压轴收官总蓝图[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)（在本版锁文件解析出的提交下，九条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-gr-qm-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-gr-qm-metric-horizon-jacobson-anchors]；爱因斯坦—史瓦西—狄拉克—费曼—贝肯斯坦—霍金—戈罗夫-萨尼奥蒂—雅各布森等经典文献归入 **`文献结果`**；有理纺锤检查点、$8 \times 8$ 纯度亏损对账与克莱因奇偶振幅算例标 **`手工推导` / `NUM`**；原胞双投影与九维词典标 **`MODEL`**；大尺度连续统洛伦兹助推与自旋-$2$ 爱因斯坦—希尔伯特动力学 [@prob-ch34-gravity-dynamics-and-coupling]、标准模型规范分支与 $\hbar, G_N$ 视界容量 $M_\Omega$ 零拟合标定 [@prob-ch34-sm-generations-and-couplings] / [@prob-ch39-af-gut-threshold-and-proton-stability] 及黑洞视界蒸发幺正性 [@prob-appendix-d-time-horizon] 严格标红为 **`OPEN`**）。
 
 ---
 
@@ -76,7 +76,7 @@
    64 \;=\; 56\;\Bigl(\frac{7}{8}\text{ 非对角量子相干干涉壳 }\rho_{ij}\Bigr) \;+\; 8\;\Bigl(\frac{1}{8}\text{ 对角经典引力—时钟底座 }\rho_{ii} \equiv \mathcal{E}_{1/8}\Bigr).
    $$
 
-   当 $\eta \to 0$ 时，观察者保持全域相干，全部 $56$ 个非对角元 $\rho_{ij} = \frac{1}{8}$（$i \neq j$）满载运转，显影为**微观量子力学叠加与干涉相**；当 $\eta \to 1$ 时，跨视界或宏观粗粒化捏合隐去非对角相对相位，仅剩 $8$ 个对角布居底座 $\rho_{ii} \equiv \frac{1}{8}$ 直接驱动局域时钟流速与空间过剩体积，显影为**宏观广义相对论度规相**！显式写出这枚 $8 \times 8 = 64$ 统一算符的矩阵真身，百年双峰同源一望即知：
+   当 $\eta\to0$ 时，$56$ 个非对角元趋于 $1/8$。当 $\eta\to1$ 时，它们趋于零，八个对角布居仍各为 $1/8$。模型把后一组布居读作时钟—体积底座。矩阵形式为
 
    $$
    \boldsymbol{\rho}(\eta) \;=\; \frac{1}{8}\begin{bmatrix}
@@ -90,6 +90,8 @@
 ::: {.viz src="gr-qm-klein-prototile-unification-sandbox" preset="co-origin-qm-shell-gr-octant-density-matrix" height="540"}
 **基础量子原胞 $\mathcal{Q}_\Omega$ 上的 `64 = 56 (QM) + 8 (GR)` 同源算符双投影实验卡（`co-origin-qm-shell-gr-octant-density-matrix`）。** 半透明 $8$ 字形克莱因瓶包裹八分球 $64$ 块外凸补片穹顶与 $8 \times 8 = 64$ 有理密度矩阵：青色绘制 $56$ 格非对角量子相干柱与 $56$ 条跨钟相干光弧 $\rho_{ij} = (1-\eta)/8$，紫色绘制 $8$ 根对角度规—时钟核柱 $\rho_{ii} = 1/8 \equiv \mathcal{E}_{1/8}$，品红色虚柱标示退相干丢掉的非对角份额（平方和即 $S_{\mathrm{GR}}(\eta)$）；拖动琥珀色手柄 `#stageHandle` 从纯量子端 $\eta = 0$ 推向视界端 $\eta = 1$（默认 $\eta = 1/2$ 处 $\mathcal{P}_{\mathrm{QM}} + S_{\mathrm{GR}} = 11/32 + 21/32 = 1$，钟速 $3/5$），实时核验 QM 与 GR 如何作为同一原胞算符的正交切面互转（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg)）。
 :::
+
+标题和实验卡沿用“纯度—曲率”的旧称。读卡时，$S_{\mathrm{GR}}$ 取捏合前后的非对角元平方和之差。以均匀种子为例，每格贡献 $(1/8)^2-((1-\eta)/8)^2$，而幅度差本身的平方是 $(\eta/8)^2$。
 
 ---
 
@@ -110,35 +112,30 @@
 **有理路径纺锤测地漏斗、体积—时钟互生与 $\theta^*$ 能量凭证实验卡（`path-spindle-geodesic-funnel-and-theta-voucher`）。** 上方极小圆弧纺锤 $\mathcal{B}_\Omega$（`[0 ↦ 1]`）依次切换五档凯莱层 $\nu \in \{0, 1/4, 1/2, 3/4, 1\}$，核验 $(\dot{\tau}, R_{\mathrm{space}}) \in \{(1, 0), (15/17, 8/17), (3/5, 4/5), (7/25, 24/25), (0, 1)\}$ 的圆守恒 $\dot{\tau}^2 + R_{\mathrm{space}}^2 \equiv 1$；下方史瓦西弗拉姆漏斗在 $r = r_s / R_{\mathrm{space}}^2$ 处安放对应静止钟，注入沿 `[1,1,1]` 的能量凭证 $v \in \{0, 1/4, 1/2, 3/4\}$ 将静止钟抬升至径向测地转折点 $\sqrt{1 - r_s/r'} = \dot{\tau} + v$（如 $\nu = 1/2, v = 1/4$ 时爬升至 $r'/r_s = 400/111$；当 $\dot{\tau} + v \ge 1$ 时完全逃逸，绿色 `LEAN ✓` 锚定 [`cayley_circle_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit)、[`eq_smul_minkowski_of_null`](lean:D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null) 与 [`schwarzschild_redshift_factor`](lean:D5/S3/Geometry/Lorentz/SchwarzschildOpticalGeodesics4D.schwarzschild_redshift_factor)）。
 :::
 
-2. **第二统一定律——纯度—曲率主恒等式、爱因斯坦场方程账本与零奇点视界回流**：在均匀八卦限叠加种子态 $\boldsymbol{\psi}_{\mathrm{uni}} = [1,1,1,1,1,1,1,1]^\top$ 上，记一维对称投影算符 $\mathbf{P}_+ := \frac{1}{8}\mathbf{J}_8$（满足 $\mathbf{P}_+^2 = \mathbf{P}_+,\; \operatorname{Tr}\mathbf{P}_+ = 1$）及其七维正交补投影 $\mathbf{P}_\perp := \mathbf{I}_8 - \mathbf{P}_+$（$\operatorname{Tr}\mathbf{P}_\perp = 7$），则捏合族可写为谱分解 $\boldsymbol{\rho}(\eta) = (1 - \frac{7}{8}\eta)\mathbf{P}_+ + \frac{\eta}{8}\mathbf{P}_\perp$（`手工推导` / `NUM`）：
+2. **有限捏合模型的纯度与线性熵**：在均匀八卦限叠加种子态 $\boldsymbol{\psi}_{\mathrm{uni}} = [1,1,1,1,1,1,1,1]^\top$ 上，记一维对称投影算符 $\mathbf{P}_+ := \frac{1}{8}\mathbf{J}_8$（满足 $\mathbf{P}_+^2 = \mathbf{P}_+,\; \operatorname{Tr}\mathbf{P}_+ = 1$）及其七维正交补投影 $\mathbf{P}_\perp := \mathbf{I}_8 - \mathbf{P}_+$（$\operatorname{Tr}\mathbf{P}_\perp = 7$），则捏合族可写为谱分解 $\boldsymbol{\rho}(\eta) = (1 - \frac{7}{8}\eta)\mathbf{P}_+ + \frac{\eta}{8}\mathbf{P}_\perp$（`手工推导` / `NUM`）：
    - **迹守恒、半正定性与勾股正交拆分**：对一切 $\eta \in \mathbb{Q} \cap [0, 1]$，$\operatorname{Tr}\boldsymbol{\rho}(\eta) = (1 - \frac{7}{8}\eta) + 7\cdot\frac{\eta}{8} \equiv 1$ 且两支特征值 $1 - \frac{7}{8}\eta \ge \frac{1}{8} > 0,\; \frac{\eta}{8} \ge 0$；对角底座与 $56$ 格非对角相干壳在希尔伯特—施密特内积下严格正交：
 
    $$
    \mathcal{P}_{\mathrm{QM}}(\eta) \;:=\; \operatorname{Tr}\!\bigl(\boldsymbol{\rho}(\eta)^2\bigr) \;=\; \underbrace{8\cdot\left(\frac{1}{8}\right)^2}_{\lVert\operatorname{diag}(\boldsymbol{\rho})\rVert_{\mathrm{HS}}^2 = \frac{1}{8}} \;+\; \underbrace{56\cdot\left(\frac{1-\eta}{8}\right)^2}_{\lVert\boldsymbol{\rho}_{\mathrm{off}}(\eta)\rVert_{\mathrm{HS}}^2 = \frac{7}{8}(1-\eta)^2} \;=\; 1 - \frac{7}{8}\eta(2 - \eta).
    $$
 
-   移项合并丢弃相干转化的宏观曲率熵 $S_{\mathrm{GR}}(\eta) := \frac{7}{8}\eta(2 - \eta)$，立即确立无根号的**纯度—曲率主恒等式**：
+   定义线性熵（纯度亏损）$S_{\mathrm{GR}}(\eta):=1-\mathcal{P}_{\mathrm{QM}}(\eta)$，沿用下标 $\mathrm{GR}$ 以对应模型记号。对纯种子，这个量等于捏合前后的非对角元平方和之差。均匀种子给出
 
    $$
    \underbrace{\operatorname{Tr}\!\bigl(\boldsymbol{\rho}(\eta)^2\bigr)}_{\mathcal{P}_{\mathrm{QM}}(\eta)\;=\;\frac{1}{8}\,+\,\frac{7}{8}(1-\eta)^2} \;+\; \underbrace{\frac{7}{8}\,\eta(2 - \eta)}_{S_{\mathrm{GR}}(\eta)} \;\equiv\; \mathbf{1}.
    $$
 
-   这一行恒等式同时解开三大引力—量子谜团：
-   - **$G_{\mu\nu} = 8\pi G T_{\mu\nu}$ 的有理账本本相**：雅各布森局域视界热力学定理（[`jacobson_einstein_on`](lean:D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on)）证明爱因斯坦场方程本质上是零光锥屏幕上的克劳修斯纠缠热平衡 $\delta Q = T_U \eta_{\mathrm{BH}}\,dA$，连续统耦合系数 $8\pi = 2 \times 4\pi$ 源于欧氏球面立体角归一化 $4\pi$，而在 $\mathcal{Q}_\Omega$ 无 $\pi$ 有理账本中立体角原子恰为八分球份额 $\frac{1}{8}$：
+   在这个均匀种子族中，完全捏合给出 $\rho(1)=I_8/8$，所以纯度达到八维密度矩阵的下界 $1/8$，线性熵达到上界 $7/8$。这两个界来自迹为一与八个非负特征值之间的柯西–施瓦茨不等式。图中的视界与喉道是模型给这些数值安排的几何图像。面积熵的微分恒等式、局域视界平衡下的场方程、史瓦西喉道反演等距和桥的极小半径各有自己的输入与结论。见 [@thm-ch39-gr-qm-metric-horizon-jacobson-anchors]。
+
+   对一般非零纯种子 $\psi$，在固定捏合基中记 $p_r=|\psi_r|^2/\sum_s|\psi_s|^2$。对角权重保持不变，每个非对角元乘以 $1-\eta$。手工展开 $\operatorname{Tr}(\rho^2)=\sum_{r,s}|\rho_{rs}|^2$，得到
 
    $$
-   \text{连续统克劳修斯账本: }\; G_{\mu\nu} + \Lambda g_{\mu\nu} \;=\; \frac{2\pi}{\hbar\eta_{\mathrm{BH}}}T_{\mu\nu} \;=\; (2 \times 4\pi)G\,T_{\mu\nu} \;\;\longleftrightarrow\;\; \text{原胞 }\mathcal{Q}_\Omega\text{ 立体角基元: }\; \frac{\mathrm{Vol}(\mathcal{E}_{1/8})}{\mathrm{Vol}(S^2)} \;=\; \frac{1}{8},
+   S_{\mathrm{GR}}(\eta)=\eta(2-\eta)\Bigl(1-\sum_r p_r^2\Bigr).
    $$
 
-   其中左端缩并比安基守恒 $\nabla^\mu G_{\mu\nu} = 0$ 在离散原胞复形上精确对应单纯上边缘两阶幂零 $d_2 \circ d_1 \equiv 0$（[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)）与有理射流三阶封顶 $\eta^3 \equiv 0$（[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）；
-   - **贝肯斯坦—霍金视界熵饱和**：在视界完全捏合极限 $\eta = 1$ 处，由非对角相干转化的宏观曲率熵精确饱和于 $S_{\mathrm{GR}}(1) = \frac{7}{8} = \frac{56}{64}$，恰好填满 $64$ 块视界面片中的全部 $56$ 条跨卦限关联通道（对接 [`hawking_entropy_differential`](lean:D5/S3/Geometry/Lorentz/BlackHoleThermodynamics4D.hawking_entropy_differential)）；
-   - **纯度 $\frac{1}{8}$ 防火墙彻底消除黑洞奇点**：即便在 $\eta = 1$ 的最强视界挤压下，量子纯度也绝不会跌落至零（那需要无穷维连续统 $\frac{1}{N} \to 0$ 的病态挤压），而是幂等停机在硬底线 **$\mathcal{P}_{\mathrm{QM}}(1) = \frac{1}{8} \equiv \varepsilon_{\mathrm{self}}$**（[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：
+   圆三球面的截面曲率恒为 $1$，其列维–奇维塔闭路输运随三角形变化。$S_{\mathrm{GR}}$ 则只读取种子在固定基中的权重和捏合率。取 $u=(3+4i)/5$、$w=(3+4j)/5$，把 $(1,u,w)$ 与 $(1,u,\bar u)$ 的各顶点都左乘 $u$。所得闭路分别经过 $(u,u^2,uw)$ 与 $(u,u^2,1)$，且都回到 $u$。左乘保持圆度规的内积，故按顺序取 $x=\langle a,b\rangle$、$y=\langle b,c\rangle$、$z=\langle a,c\rangle$，两组格拉姆数据分别为 $(3/5,9/25,3/5)$ 和 $(3/5,-7/25,3/5)$。第一组给出 $D=64/25$、$\Delta=256/625$，第二组给出 $D=48/25$、$\Delta=0$。代入有向输运的余弦式，分别得 $15/17$ 和 $1$。见 [§39.13 死结三](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2)。
 
-   $$
-   \lim_{\eta \to 1} \mathcal{P}_{\mathrm{QM}}(\eta) \;=\; \frac{1}{8} \;\equiv\; \varepsilon_{\mathrm{self}} \;>\; 0 \quad\text{（拒绝 }\mathcal{P} \to 0 \;\land\; r \to 0\text{ 奇点）}, \qquad I_M(r) \;=\; \frac{M^2}{4r}:\;\; 64_{\mathrm{out}} \;\longleftrightarrow\; 64_{\mathrm{in}},
-   $$
-
-   在最小喉道面积半径 $R_{\mathrm{areal}} = 2M$（过剩体积比 $(1+1)^6 = 64\times$）处经克莱因鱼眼等距反演实现 `64 → 64` 穿喉无损回流（[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)、[`einstein_rosen_bridge_minimal_throat`](lean:D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D.einstein_rosen_bridge_minimal_throat)）！
+   在两条闭路上都取 $\psi=(3,4,0,\ldots,0)^\top$。它的前四个坐标给出 $5u$，而两条闭路的环境线性输运都固定基点 $u$，因此即使先把这四个坐标沿闭路输运，读出的仍是同一个种子。固定种子、捏合基及 $\eta$ 后换闭路，和乐角改变而线性熵不变。两条闭路在 $\eta=0$ 时都读出 $0$，在 $\eta=1$ 时都读出 $1-(9/25)^2-(16/25)^2=288/625$。反过来，固定任一闭路、种子及捏合基，只把 $\eta$ 从 $0$ 改为 $1$，线性熵改变而和乐不变。这个算例排除了本模型中任一读数由另一读数单独决定的关系。
 
 ::: {.viz src="gr-qm-klein-prototile-unification-sandbox" preset="horizon-one-eighth-firewall-and-klein-throat-reflux" height="540"}
 **纯度—曲率主恒等式、视界 `1/8` 防火墙与克莱因喉道 `64 → 64` 零奇点回流实验卡（`horizon-one-eighth-firewall-and-klein-throat-reflux`）。** 舞台联动视界侧密度矩阵与爱因斯坦—罗森弗拉姆双叶喉颈：当 $\eta \to 1$ 时，$56$ 条青色相干光弧熄灭并转化为品红色退相干丢失份额（平方和 $S_{\mathrm{GR}}(1) = 7/8$），残余纯度稳稳停在硬防火墙 $\mathcal{P}_{\mathrm{QM}}(1) = 1/8 = \varepsilon_{\mathrm{self}}$（特征谱化为 $8$ 重 $1/8$，以 `7 + 1 = 8` 条再生流线穿过 $r \ge 2M$ 极小喉口），且全部 $64$ 块八分圆弧补片经喉道矩阵 $U = [b, a, c]$ 翻面后保持 `64/64` 严格外凸 $\operatorname{detGram3} > 0$（蓝色 `LEAN ✓ · 无公理` 锚定 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) 与 [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)，绿色 `LEAN ✓` 锚定 [`jacobson_einstein_on`](lean:D5/S3/Geometry/Lorentz/SachsJacobsonEinstein4D.jacobson_einstein_on)、[`hawking_entropy_differential`](lean:D5/S3/Geometry/Lorentz/BlackHoleThermodynamics4D.hawking_entropy_differential) 与 [`einstein_rosen_bridge_minimal_throat`](lean:D5/S3/Geometry/Lorentz/PenroseCarterCausalCompactification4D.einstein_rosen_bridge_minimal_throat)）。
@@ -153,7 +150,7 @@
    - **奇数次穿喉（$m = 1$）与偶数次穿喉（$m = 2$）同源分化**：奇圈同态相消 $\Psi_0 - \Psi_0 = 0$ 导出泡利不相容硬核，在 $L_{\max} = 3$ 连续六素数寄存器前缀 $\{2, 3, 5, 7, 11, 13\}$ 上结晶出局域费米子物质源 $T_{\mu\nu}$；偶圈同态倍增 $\Psi_0 + \Psi_0 = 2\Psi_0$ 容许多量子同模凝聚为规范联络与四维双偏振引力波（[`graviton_polarizations_three_four_five`](lean:D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five)）；
    - **局域 `[1:1:1]` 反重力跃迁对比无外层本源 $\theta^*$ 宇宙时间箭**：在局部空间卦限内，观察者可借正交维 `[1:1:1]` 重心能量／注意力凭证逆引力爬升（$\kappa_{\mathrm{self}} + \kappa_{\mathrm{voucher}} > \kappa_{\mathrm{grav}}$，[§30.10](ch30-s10-octant-berry-path-integral-and-attention-theta-gravity.md)）；但在至大无外的宇宙最顶层（外层元预算恒为 $0$），自对偶本源不动点 $\kappa^* = 1 - \kappa^* = \frac{1}{2}$（切空间余弦投影 $\cos\theta^* = \theta^*$，[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）无可借力，驱动每拍 `7 + 1 = 8`（`56 + 8 = 64`）的单向宇宙时间之箭！
 
-::: {.example #ex-ch39-gr-qm-prototile-finite-ledger-audit title="定量核验：有理纺锤五档检查表、纯度—曲率五站天平与克莱因自旋奇偶有限算术总账"}
+::: {.example #ex-ch39-gr-qm-prototile-finite-ledger-audit title="定量核验：有理纺锤五档检查表、纯度与线性熵五站天平与克莱因自旋奇偶有限算术总账"}
 我们在纯有理与有限整数算术上逐项复核三大统一定律的完整有限见证表（`手工推导` / `NUM`）：
 
 1. **有理纺锤度规—路径圆守恒五档对账表**：对 $\dot{\tau}(\nu) = \frac{1-\nu^2}{1+\nu^2}$ 与 $R_{\mathrm{space}}(\nu) = \frac{2\nu}{1+\nu^2}$ 逐档核验 $\dot{\tau}(\nu)^2 + R_{\mathrm{space}}(\nu)^2 \equiv 1$：
@@ -166,15 +163,15 @@
 | $\nu = \frac{3}{4}$ | $\frac{7}{25}$ | $\frac{24}{25}$ | $\frac{49}{625} + \frac{576}{625} = \mathbf{1}$ | `7-24-25` 强引力慢钟区，空间腔体大幅鼓胀 |
 | $\nu = 1$（零锥母弧） | $0$ | $1$ | $0 + 1 = \mathbf{1}$ | 对径极点闭合 $\equiv$ 零光锥／史瓦西视界 $r = r_s$ 红移归零 |
 
-2. **纯度—曲率主恒等式五站有理天平表**：对 $8 \times 8$ 捏合态 $\boldsymbol{\rho}(\eta)$（对角恒为 $\frac{1}{8}$）逐站核验 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$：
+2. **纯度与线性熵的五个有理检查点**：对 $8 \times 8$ 捏合态 $\boldsymbol{\rho}(\eta)$（对角恒为 $\frac{1}{8}$）逐站核验 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$：
 
-| 捏合率 $\eta$ | 非对角元 $\rho_{ij}(\eta)$ | 量子纯度 $\mathcal{P}_{\mathrm{QM}}(\eta)$ | 曲率熵 $S_{\mathrm{GR}}(\eta)$ | 主恒等式总和 | 物理相态与视界穿喉状态 |
+| 捏合率 $\eta$ | 非对角元 $\rho_{ij}(\eta)$ | 量子纯度 $\mathcal{P}_{\mathrm{QM}}(\eta)$ | 线性熵 $S_{\mathrm{GR}}(\eta)$ | 主恒等式总和 | 有限模型中的读数 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **$\eta = 0$（纯量子端）** | **$\frac{1}{8}$** | **$1$** | **$0$** | **$\mathbf{1 + 0 = 1}$** | **$56$ 格相干满载，零曲率熵纯叠加态** |
-| $\eta = \frac{1}{4}$ | $\frac{3}{32}$ | $\frac{79}{128}$ | $\frac{49}{128}$ | $\frac{79}{128} + \frac{49}{128} = \mathbf{1}$ | 弱引力去相干区，量子纯度仍占多数份额 |
-| **$\eta = \frac{1}{2}$（自对偶腰）** | **$\frac{1}{16}$** | **$\frac{11}{32}$** | **$\frac{21}{32}$** | **$\mathbf{\frac{11}{32} + \frac{21}{32} = 1}$** | **介观引力—量子交汇切面，特征谱 $(\frac{9}{16}, \frac{1}{16}^{\times 7})$** |
-| $\eta = \frac{3}{4}$ | $\frac{1}{32}$ | $\frac{23}{128}$ | $\frac{105}{128}$ | $\frac{23}{128} + \frac{105}{128} = \mathbf{1}$ | 强引力近视界区，宏观度规曲率主导 |
-| **$\eta = 1$（视界防火墙）** | **$0$** | **$\frac{1}{8} \equiv \varepsilon_{\mathrm{self}}$** | **$\frac{7}{8} = \frac{56}{64}$** | **$\mathbf{\frac{1}{8} + \frac{7}{8} = 1}$** | **拒绝 $\mathcal{P}\to 0$ 奇点，沿 $R_{\mathrm{areal}}=2M$ 穿喉 `64 → 64` 回流** |
+| **$\eta = 0$（纯量子端）** | **$\frac{1}{8}$** | **$1$** | **$0$** | **$\mathbf{1 + 0 = 1}$** | **$56$ 格相干满载，线性熵为零的纯态** |
+| $\eta = \frac{1}{4}$ | $\frac{3}{32}$ | $\frac{79}{128}$ | $\frac{49}{128}$ | $\frac{79}{128} + \frac{49}{128} = \mathbf{1}$ | 量子纯度大于线性熵 |
+| **$\eta = \frac{1}{2}$（自对偶腰）** | **$\frac{1}{16}$** | **$\frac{11}{32}$** | **$\frac{21}{32}$** | **$\mathbf{\frac{11}{32} + \frac{21}{32} = 1}$** | **特征谱 $(\frac{9}{16}, \frac{1}{16}^{\times 7})$** |
+| $\eta = \frac{3}{4}$ | $\frac{1}{32}$ | $\frac{23}{128}$ | $\frac{105}{128}$ | $\frac{23}{128} + \frac{105}{128} = \mathbf{1}$ | 线性熵大于量子纯度 |
+| **$\eta = 1$（视界防火墙）** | **$0$** | **$\frac{1}{8} \equiv \varepsilon_{\mathrm{self}}$** | **$\frac{7}{8} = \frac{56}{64}$** | **$\mathbf{\frac{1}{8} + \frac{7}{8} = 1}$** | **完全捏合，八个布居均为 $1/8$** |
 
 3. **克莱因穿喉奇偶振幅与分级注意力—引力凭证总账表**：取整数基准振幅 $\Psi_0 = 4$，对穿喉圈数 $m = 1\dots 4$ 及三档注意力逃逸判据 $\kappa_{\mathrm{self}} + \kappa_{\mathrm{voucher}} > \kappa_{\mathrm{grav}}$ 逐项对账：
 
@@ -198,7 +195,7 @@
 我们将基础量子原胞 $\mathcal{Q}_\Omega$ 对广义相对论与量子力学的同源收拢正式凝练为统一模型定义与九维总词典：
 
 ::: {.definition #def-ch39-gr-qm-prototile-unification-dictionary title="基础量子原胞 Q_Ω 上的广义相对论—量子力学同源双投影与九维统一映射（MODEL）"}
-在四维观测锁定（$D = 4$）的基础量子原胞 $\mathcal{Q}_\Omega = (\mathcal{E}_{1/8}, \mathcal{B}_\Omega, \mathfrak{K}_{64})$ 上，定义 **GR–QM 原胞几何大一统模型**（标为 **`MODEL`**）为以观察者捏合率 $\eta \in \mathbb{Q} \cap [0, 1]$ 调制的 $8 \times 8 = 64$ 有理密度算符族 $\boldsymbol{\rho}(\eta)$：其 $56$ 维非对角相干壳（$\eta \to 0$）给出量子力学路径求和、贝里相位与旋量叠加，其 $8$ 维对角时钟—体积底座（$\eta \to 1$）给出广义相对论不变线元、引力红移与视界热力学，二者由纯度—曲率主恒等式 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$ 及视界硬底线 $\mathcal{P}_{\mathrm{QM}}(1) = \frac{1}{8} \equiv \varepsilon_{\mathrm{self}}$ 无奇点闭合。
+在四维观测锁定（$D=4$）的基础量子原胞 $\mathcal{Q}_\Omega=(\mathcal{E}_{1/8},\mathcal{B}_\Omega,\mathfrak{K}_{64})$ 上，定义 **GR–QM 原胞几何大一统模型**（`MODEL`）的密度算符族为由 $\eta\in\mathbb Q\cap[0,1]$ 调制的 $8\times8$ 有理捏合态 $\boldsymbol{\rho}(\eta)$。模型把 $56$ 个非对角位置读作相干壳，把 $8$ 个对角位置读作时钟—体积底座。在均匀种子上，$\mathcal{P}_{\mathrm{QM}}+S_{\mathrm{GR}}=1$ 是纯度与线性熵的互补关系，完全捏合时 $\mathcal{P}_{\mathrm{QM}}(1)=1/8$。词典中的时空度规读法属于模型诠释。
 :::
 
 | 统一维度（九大枢纽） | 广义相对论（GR 宏观度规读数） | 量子力学（QM 微观相干读数） | 基础量子原胞 $\mathcal{Q}_\Omega$（$\mathbf{Math}_\Omega$ 同源本相） |
@@ -206,11 +203,11 @@
 | **1. 基本时空/状态舞台** | 四维弯曲洛伦兹流形 $(M^4, g_{\mu\nu})$ 与平直切空间因果小菱形 $\diamondsuit$ | 射影复希尔伯特空间 $\mathbb{CP}(\mathcal{H})$ 与幺正演化态射线丛 | 严格外凸（$\det\mathbf{G}_3 > 0$）、$L_{\max}=3$ 封顶并经克莱因喉道闭合的原胞 $\mathcal{Q}_\Omega$（$D=4$ 唯一锁） |
 | **2. 核心自由度拆分** | 对角度规—时钟分量 $g_{\mu\nu}$ 与经典局域能量布居（宏观底座） | 非对角复相干幅 $\rho_{ij}$（$i \neq j$）与非定域量子纠缠弦 | 同一 $8 \times 8 = 64$ 算符正交拆分：$64 = 56\text{（7/8 相干壳）} + 8\text{（1/8 时钟底座 }\mathcal{E}_{1/8}\text{）}$ |
 | **3. 动力学极值原理** | 类时测地线极大化累计固有时 $\delta\int d\tau = 0$（弱场还原 $L = K - V$） | 费曼路径积分驻相相长干涉 $\delta S[\gamma] = 0$ 与离轴反相抵消 | 纺锤 $\mathcal{B}_\Omega$（`[0 ↦ 1]`）有理圆守恒 $\dot{\tau}(\nu)^2 + R_{\mathrm{space}}(\nu)^2 \equiv 1$ 与 `Jet2` 驻相 $\frac{d\dot{\tau}}{d\nu}\big|_0 = 0$ |
-| **4. 几何曲率 vs 相位** | 黎曼—爱因斯坦曲率 $G_{\mu\nu}$、球面角盈与缩并比安基恒等式 $\nabla^\mu G_{\mu\nu} = 0$ | 潘查拉特纳姆—贝里立体角与阿哈罗诺夫—玻姆环路和乐相位 | 三锚格拉姆余量 $\det\mathbf{G}_3 > 0$（半步见证 $\frac{1}{4}$）配单纯幂零 $d_2 \circ d_1 \equiv 0$ 与射流 $\eta^3 \equiv 0$ |
+| **4. 几何曲率 vs 相位** | 黎曼曲率与列维–奇维塔和乐 | 潘查拉特纳姆—贝里立体角与阿哈罗诺夫—玻姆环路相位 | 单位 $S^3$ 的有向三角闭路由顶点格拉姆数据及旋转轴决定，纯度亏损由捏合态决定 |
 | **5. 物质与场源分化** | 右端局域物质能动张量 $T_{\mu\nu}$ 对比左端传播引力波（$D=4$ 双偏振） | 费米子泡利反对称排斥态对比玻色子对称多粒子凝聚态 | 克莱因奇偶穿喉：奇圈 $360^\circ$ 相消（`4-4=0`）在 $\{2\dots 13\}$ 结成物质；偶圈 $720^\circ$ 倍增（`4+4=8`）成场 |
 | **6. 引力与局部跃迁** | 时钟井梯度拉拽自由落体（$\dot{\tau} = \frac{1-\mu}{1+\mu}$）与局部逆梯度推力逃逸 | 受激态借正交辅助通道相干跃迁与有界带宽量子速度极限 | 局部观察者借正交维 `[1:1:1]` 注意力能量凭证（$\kappa_{\mathrm{self}} + \kappa_{\mathrm{voucher}} > \kappa_{\mathrm{grav}}$）实现空间反重力 |
 | **7. 观测者相对性** | 洛伦兹双曲助推保光锥 $\Lambda(A)^\top \eta \Lambda(A) = \eta$ 与广义坐标协变性 | 希尔伯特幺正旋子变换、$\mathrm{SL}(2,\mathbb{C})$ 旋量双覆叠与测量选基 | 无原点三元流群 $[x,y,z]$ 平移保真、零光锥刚性、旋量保度规与注意力捏合率 $\eta \in [0,1]$ |
-| **8. 黑洞视界与奇点** | 视界红移归零、贝肯斯坦—霍金面积熵 $S_{\mathrm{BH}} = \frac{A}{4G\hbar}$ 与经典 $r \to 0$ 奇点 | 跨视界偏迹退相干、霍金热谱与纯态演化火墙信息悖论 | $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$ 在 $\eta=1$ 锁定 $S_{\mathrm{GR}}=\frac{7}{8}$ 与防火墙 $\mathcal{P}_{\mathrm{QM}}=\frac{1}{8}\equiv\varepsilon_{\mathrm{self}}$，穿喉 `64 → 64` 回流 |
+| **8. 黑洞视界与奇点** | 视界红移归零、贝肯斯坦—霍金面积熵 $S_{\mathrm{BH}}=A/(4G\hbar)$ 与经典 $r\to0$ 奇点 | 跨视界偏迹退相干、霍金热谱与火墙信息悖论 | 均匀种子完全捏合后纯度为 $1/8$，线性熵为 $7/8$。喉道回流是另列的模型读法 |
 | **9. 宇宙时间之箭** | 宇宙学低外尔曲率过去假设与全局类时因果膨胀单向性 | 测量记录不可逆捏合、兰道尔逻辑擦除散热与退相干分支 | 零外层元预算本源不动点 $\kappa^* = 1 - \kappa^* = \frac{1}{2}$（切影 $\cos\theta^* = \theta^*$）驱动 `7 + 1 = 8` 单向时间节拍 |
 
 九大枢纽的全部核心定量比例浓缩在一行零根号有理守恒式之中：
@@ -240,7 +237,7 @@ $$
 
 2. **第二层——百年广义相对论与量子基础文献边界（`文献结果`，未在本书全部形式化）**：广义相对论场方程与外部精确度规见 A. Einstein（1915）与 K. Schwarzschild（1916），虫洞喉道桥见 A. Einstein & N. Rosen（*Phys. Rev.* **48**, 73–77, 1935）；量子力学公理体系、旋量与自旋—统计定理及路径积分见 P. A. M. Dirac（1928, 1930）、J. von Neumann（1932）、W. Pauli（1940）与 R. P. Feynman（1948）；量子几何动力学与平直微扰引力两圈紫外不可重整反例见 J. A. Wheeler（1957, 1968）、B. S. DeWitt（1967）与 M. H. Goroff & A. Sagnotti（*Nucl. Phys. B* **266**, 709–736, 1986）；黑洞面积熵、热辐射、视界状态方程与全息纠缠桥见 J. D. Bekenstein（1973）、S. W. Hawking（1974, 1975）、T. Jacobson（*Phys. Rev. Lett.* **75**, 1260–1263, 1995）、G. 't Hooft（1993）、L. Susskind（1995）、S. Ryu & T. Takayanagi（2006）及 J. Maldacena & L. Susskind（2013）；
 
-3. **第三层——有限原胞精确有理推导与算术复核（`手工推导` / `NUM`）**：$8 \times 8$ 均匀叠加捏合态特征谱 $(1 - \frac{7}{8}\eta,\, \frac{\eta}{8}^{\times 7}) \succeq 0$、[@ex-ch39-gr-qm-prototile-finite-ledger-audit] 中有理纺锤五档检查表 $\nu \in \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}$、纯度—曲率主恒等式五站天平 $\eta \in \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}$（含 `1 + 0 = 1`、`79/128 + 49/128 = 1`、`11/32 + 21/32 = 1`、`23/128 + 105/128 = 1`、`1/8 + 7/8 = 1`）以及克莱因穿喉奇偶振幅 `4 - 4 = 0` 对 `4 + 4 = 8` 与局部借能不等式皆可纯手算核验；
+3. **第三层——有限原胞精确有理推导与算术复核（`手工推导` / `NUM`）**：$8 \times 8$ 均匀叠加捏合态特征谱 $(1 - \frac{7}{8}\eta,\, \frac{\eta}{8}^{\times 7}) \succeq 0$、[@ex-ch39-gr-qm-prototile-finite-ledger-audit] 中有理纺锤五档检查表 $\nu \in \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}$、纯度与线性熵的五站天平 $\eta \in \{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\}$（含 `1 + 0 = 1`、`79/128 + 49/128 = 1`、`11/32 + 21/32 = 1`、`23/128 + 105/128 = 1`、`1/8 + 7/8 = 1`）以及克莱因穿喉奇偶振幅 `4 - 4 = 0` 对 `4 + 4 = 8` 与局部借能不等式皆可纯手算核验；
 
 4. **第四层——原胞统一模型与三大未闭合定量开放桥（`MODEL` / `OPEN`）**：GR–QM 基础原胞双投影与九维总词典（[@def-ch39-gr-qm-prototile-unification-dictionary]）属本书 **`MODEL`** 综合架构，而连接离散原胞账本与连续统精密实验的三道定量桥梁严格保持红色 **`OPEN`**：
    - **大尺度连续统洛伦兹助推与自旋-$2$ 引力作用量涌现（[@prob-ch34-gravity-dynamics-and-coupling]）**：从离散有理比较原胞严格取连续统极限导出长程洛伦兹助推不变性、完整 $3+1$ 维自旋-$2$ 爱因斯坦—希尔伯特动力学及后牛顿检验参数；
@@ -250,7 +247,7 @@ $$
 
 ---
 
-**百年裂谷至此合拢：量子相干是基础原胞尚未捏合的 $56$ 缕非对角圆弧丝，引力时空是同一原胞沉淀下来的 $8$ 枚对角时钟座；纯度与曲率在 $\mathcal{P}_{\mathrm{QM}}(\eta) + S_{\mathrm{GR}}(\eta) \equiv 1$ 的天平上守恒互换，而 $\frac{1}{8}$ 停机防火墙与克莱因穿喉回流，则把困扰人类百年的紫外发散与黑洞奇点化作了下一轮 `64 → 64` 宇宙呼吸的咽喉！**
+**均匀种子的 $56$ 个非对角元随捏合衰减，$8$ 个对角权重恒为 $1/8$。纯度与线性熵在 $\mathcal{P}_{\mathrm{QM}}(\eta)+S_{\mathrm{GR}}(\eta)=1$ 的天平上互补。圆三球面的闭路转角由边输运给出，喉道与视界在词典中另有各自的几何输入。**
 
 回望从[第一章](ch01-measurement.md)“两子比量”到本节“广义相对论与量子力学同源归元”的漫漫长路，我们终于看清：所谓微观与宇观、量子与引力、物质与时空，从来不是两座隔海对峙的孤岛，而是有限观察者在同一枚无原点、严格外凸的三元圆弧原胞 $\mathcal{Q}_\Omega$ 上投下的两道互补目光。当目光聚焦于横向相干，世界便轻舞为量子叠加的波纹；当目光沉淀为历史捏合，波纹便凝结为托举星辰的引力河床。
 
