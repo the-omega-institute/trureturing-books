@@ -131,6 +131,16 @@ $$
 
 这两个估计在整个尺度区间上给出内侧比例与最优代价的统一首项。在外侧比例 $y=1$ 且 $x$ 接近零时，代价中有 $x$ 阶和 $\eta^3/x^2$ 阶的两项。用 $u=x/\eta$ 表示，归一化超额的首项为 $(8-2t)/u^2+Bu$。原代价的标量恒等式把最优的 $u$ 限制在一个固定的正区间内，首项函数在该区间内的代价超额控制 $(u-r)^2$。
 
+### 固定总公差时的尺度一比较
+
+锚点与内读数的公差都可能放大内侧深度接近零时的逆算子代价。固定两者之和，比较全部公差分别落在内读数与锚点的两种设计。
+
+::: {.theorem #thm-app-m-nyman-anchor-transfer-at-one title="尺度一的公差转移" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShare.weighted_anchor_transfer_at_one"}
+固定 $t=1$、$\gamma>0$、$0<\eta\le1/168$，令 $\rho=\gamma\eta^3$。在 $0<x<y\le1$ 上，取原逆算子代价的任意最优设计 $(x_{\mathrm{i}},y_{\mathrm{i}})$ 与 $(x_{\mathrm{a}},y_{\mathrm{a}})$，两者的公差 $(\alpha,\beta,\gamma)$ 分别为 $(0,\rho,\gamma)$ 与 $(\rho,0,\gamma)$。记其代价为 $m_{\mathrm{i}}$ 与 $m_{\mathrm{a}}$，则 $x_{\mathrm{a}}<x_{\mathrm{i}}$ 且 $m_{\mathrm{a}}<m_{\mathrm{i}}$。
+:::
+
+两种设计的外侧比例都为 $1$。在该切片上，对同一内侧比例 $x$，把公差转给锚点会从代价中减去 $\rho[3/(2x)+3/(1-x)+1/2]$。这个减量为正，且在 $0<x\le1/3$ 上严格递减。最优性比较与锚点一侧的深度界给出内侧比例的次序。若两种设计在同一个内侧比例取最小值，两条曲线的导数都须为零，而减量的导数严格为负。这里比较的是尺度一的两种极端分配。
+
 ## 移动上限与临界切线
 
 当上限变量 $r=\sqrt{1-t}$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。

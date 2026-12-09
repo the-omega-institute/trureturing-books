@@ -131,6 +131,16 @@ $$
 
 The estimates give the leading inner-ratio and cost laws uniformly over the full scale interval. The cost on $y=1$ has competing terms of order $x$ and $\eta^3/x^2$ near $x=0$. With $u=x/\eta$, the leading normalized excess is $(8-2t)/u^2+Bu$. The exact scalar identity bounds the rescaled minimizing ratio inside a fixed positive interval, and the excess of the leading profile controls $(u-r)^2$ there.
 
+### Comparing allocations at fixed total tolerance and unit scale
+
+Both the anchor and the inner reading can amplify the inverse cost near zero inner depth. Keep their total tolerance fixed and compare assigning it entirely to the inner reading with assigning it entirely to the anchor.
+
+::: {.theorem #thm-app-m-nyman-anchor-transfer-at-one title="Tolerance transfer at unit scale" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShare.weighted_anchor_transfer_at_one"}
+Fix $t=1$, $\gamma>0$, and $0<\eta\le1/168$, and set $\rho=\gamma\eta^3$. On $0<x<y\le1$, let $(x_{\mathrm{i}},y_{\mathrm{i}})$ and $(x_{\mathrm{a}},y_{\mathrm{a}})$ be any minimizers of the original inverse cost with tolerances $(\alpha,\beta,\gamma)$ equal to $(0,\rho,\gamma)$ and $(\rho,0,\gamma)$, respectively. Write $m_{\mathrm{i}}$ and $m_{\mathrm{a}}$ for their costs. Then $x_{\mathrm{a}}<x_{\mathrm{i}}$ and $m_{\mathrm{a}}<m_{\mathrm{i}}$.
+:::
+
+Both designs have outer ratio $1$. On this slice, at a common inner ratio $x$, transferring tolerance to the anchor subtracts $\rho[3/(2x)+3/(1-x)+1/2]$ from the cost. This reduction is positive and strictly decreases on $0<x\le1/3$. Comparing the two optima and using the depth bound for the anchor-only design orders the inner ratios. A common minimizing ratio would make both derivatives vanish, but the derivative of the reduction is strictly negative there. The comparison covers the two extreme allocations at unit scale.
+
 ## The moving cap along the threshold tangent
 
 When the cap root $r=\sqrt{1-t}$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
