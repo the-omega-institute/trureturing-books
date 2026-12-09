@@ -21222,6 +21222,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingSharpSingletGap.sharp_singlet_matching_gap": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingSharpSingletGap",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingSharpSingletGap.sharp_singlet_matching_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:f204029fde502f39743da4cac919f8b1d9f26448ad42f685c5ba1e7ec0834ab3",
+      "line": 448,
+      "signature": "theorem sharp_singlet_matching_gap (t : Fin 4) (channel : QuantumChannel (QubitIndex 2) (QubitIndex 2)) (ht : t ≠ 0) : let Λ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingSingleXorMass.sharp_single_xor_mass": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingSingleXorMass",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingSingleXorMass.sharp_single_xor_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:6a33cc8945e5e4b30c2a2127d2baa7140e70bff9cf4152355f2285db8cd9ebeb",
+      "line": 88,
+      "signature": "theorem sharp_single_xor_mass (t : Fin 4) (laws : (Fin 4 → ℝ) × (Fin 4 → ℝ)) (hp : ∀ i, 0 ≤ laws.1 i) (hr : ∀ i, 0 ≤ laws.2 i) (hmass : (∑ i, laws.1 i) = ∑ i, laws.2 i) : let cap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingTriangleReadout.sharp_single_readout": {
       "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingTriangleReadout",
       "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingTriangleReadout.sharp_single_readout",
