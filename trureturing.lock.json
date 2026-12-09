@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8c04f1baf0b5e5c6043f6b132ef3e669cbd5a7aa",
-  "pinned_at": "2026-12-09T07:39:48Z",
+  "commit": "7384e2fafa1e2f0c15906a81769d29dc40d862e8",
+  "pinned_at": "2026-12-09T09:02:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -31614,8 +31614,8 @@
       "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
       "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_iff_unique_skew_contraction",
       "kind": "theorem",
-      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
-      "line": 487,
+      "statement_id": "sha256:0e4ea2f18992c03d3c23b43c1893d8508b50163308f3f6e7c214efdba57bdc6c",
+      "line": 429,
       "signature": "theorem normalized_flat2_iff_unique_skew_contraction [DecidableEq ι] [Nonempty ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) : let defect",
       "axioms": [
         "Classical.choice",
@@ -31627,8 +31627,8 @@
       "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
       "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_purity_eq_iff_rank",
       "kind": "theorem",
-      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
-      "line": 521,
+      "statement_id": "sha256:0e4ea2f18992c03d3c23b43c1893d8508b50163308f3f6e7c214efdba57bdc6c",
+      "line": 463,
       "signature": "theorem normalized_flat2_purity_eq_iff_rank [Nonempty ι] (B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) (hP : B.PosSemidef) (hF : UnitFlat2 B) : let rank",
       "axioms": [
         "Classical.choice",
@@ -31640,8 +31640,8 @@
       "module": "D5/S3/Quantum/Foundation/RectangularSkewPurity",
       "name": "D5.S3.Quantum.Foundation.RectangularSkewPurity.normalized_flat2_purity_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:a79aef8eefa459897fd970685e3029eab7b11785b5c271c2a99187aedc4c262a",
-      "line": 353,
+      "statement_id": "sha256:0e4ea2f18992c03d3c23b43c1893d8508b50163308f3f6e7c214efdba57bdc6c",
+      "line": 295,
       "signature": "theorem normalized_flat2_purity_sharp [Nonempty ι] : IsGreatest {p : ℝ | ∃ B : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ, B.PosSemidef ∧ UnitFlat2 B ∧ (B*B).trace = p} ((Fintype.card ι : ℝ)⁻¹ - (Fintype.card ι % 2 : ℕ) / (2 * (Fintype.card ι : ℝ)^2))",
       "axioms": [
         "Classical.choice",
@@ -36900,6 +36900,19 @@
       "statement_id": "sha256:b1bcaba28401bd8438d4f90abc83eed60a1bb8107fa04ac10cfd096e537c5f49",
       "line": 29,
       "signature": "theorem pure_record_distinguishability_coherence_complementarity {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (recordLeft recordRight : E) (hLeft : ‖recordLeft‖ = 1) (hRight : ‖recordRight‖ = 1) : let c"
+    },
+    "D5/S3/Quantum/PureState/SingleOutcomeQuantumErasure.probability_visibility": {
+      "module": "D5/S3/Quantum/PureState/SingleOutcomeQuantumErasure",
+      "name": "D5.S3.Quantum.PureState.SingleOutcomeQuantumErasure.probability_visibility",
+      "kind": "theorem",
+      "statement_id": "sha256:a2472f51b6a7a54853e42a686c83d2e117cdb253d2f95bc6c02abb801c51fd8f",
+      "line": 333,
+      "signature": "theorem probability_visibility (p q g v : ℝ) (hp : 0 < p) (hq : 0 < q) (hpq : p + q = 1) (hg : 0 ≤ g) (hg1 : g < 1) (hv : v ∈ Set.Icc (0 : ℝ) 1) : (∀ m : Readout, 0 < probability p q g m) ∧ (let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization": {
       "module": "D5/S3/Quantum/PureState/UnitGramIndistinguishability",
