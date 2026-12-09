@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "47dc72ab1283d9784e37c7c28ba7f14b1456a7fb",
-  "pinned_at": "2026-12-09T20:50:49Z",
+  "commit": "02bacd7cafbcd799e1253fae6efff851574f8f92",
+  "pinned_at": "2026-12-09T21:49:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -22187,12 +22187,25 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitFiniteDisk.reaches_iff_parity_disk": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitFiniteDisk",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitFiniteDisk.reaches_iff_parity_disk",
+      "kind": "theorem",
+      "statement_id": "sha256:90226a16c5485c3b51eb6b86d6b53f4fcf4233166256fe35e89b32288d31a150",
+      "line": 514,
+      "signature": "theorem reaches_iff_parity_disk {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (c x z : ℝ) : let n : ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk.reaches_iff_disk": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitOutputDisk.reaches_iff_disk",
       "kind": "theorem",
       "statement_id": "sha256:0e0595107abfbc4bfc76df7cc588f0ca2eb52aeafc4574fc96e6751a86b5f0ae",
-      "line": 738,
+      "line": 681,
       "signature": "theorem reaches_iff_disk (n : ℕ) (c x z : ℝ) : let readout",
       "axioms": [
         "Classical.choice",
@@ -36631,6 +36644,19 @@
       "statement_id": "sha256:81e5d4c3c54523623d1cb3ffa11631f8043a86425e6161a03f1519b3710777e3",
       "line": 104,
       "signature": "theorem marginal_entropy_change_eq_mutual_information_change (U : Matrix (A × B) (A × B) ℂ) (hU : U ∈ Matrix.unitaryGroup (A × B) ℂ) (rho : DensityState (A × B)) : let final"
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:09af9ca6accdd9c06329dfc2dc31d7bbbaf25bcf53fea7822ff2b7de9276d473",
+      "line": 407,
+      "signature": "theorem sharp_normalized_flat_five_by_five_purity : IsGreatest {q : ℝ | ∃ B : Matrix Joint Joint ℝ, B.PosSemidef ∧ B.trace = 1 ∧ (∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) ∧ (B ^ 2).trace = q} ((89 : ℝ) / 625)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.cycle_realization_iff": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
