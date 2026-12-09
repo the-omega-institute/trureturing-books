@@ -211,7 +211,7 @@ A lone $-1$ is an overall sign, and by the discussion of the next section it cha
 
 Let the relative planar phase factor $z=x+iy$ occur with probability $w$. The circle coordinate being counted is $z$ itself. Its $k$th harmonic contributes $wz^k$. A collection cancels that harmonic when its contributions sum to zero. We count distinct rational unit phases and allow different positive weights.
 
-::: {.proposition #prop-qg-dyadic-rational-planar-rule title="Sharp support for dyadic harmonic cancellation" status="written-proof" proof="pf-qg-dyadic-rational-planar-rule" source="Issue #6142, comment 7435148463" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1589"}
+::: {.proposition #prop-qg-dyadic-rational-planar-rule title="Sharp support for dyadic harmonic cancellation" lean="D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction.lower D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/SharpSupport.attain"}
 Let $m=2^a$ for an integer $a\ge0$. Among finite positive probability measures on $C(\mathbb Q)=\{x+iy:x,y\in\mathbb Q,\ x^2+y^2=1\}$ whose moments $M_k=\mathbb E[z^k]$ vanish for $1\le k\le m$, the minimum support size is $2m$. Positive rational weights attain the minimum, even when arbitrary positive real weights are allowed in the comparison.
 :::
 
@@ -225,7 +225,7 @@ To attain the bound, start with the uniform measure on the $2m$-th roots of unit
 
 At $m=4$, give $1$ and $-1$ weight $39/256$ each, $i$ and $-i$ weight $11/144$ each, and each of the four values $(\pm3\pm4i)/5$ weight $625/4608$. These weights sum to one and their first four complex moments vanish. At $m=32$, the same theorem gives exactly $64$ weighted nodes. [Exact rational replay of both examples](https://github.com/the-omega-institute/trureturing-experiments/blob/3307644b12088cb7f216a75622a19f007ced919d/experiments/ch39-omega-research/replay/route-readout-certificates/dyadic_planar_phases.py)
 
-With equal weights, even $64$ entries, with repetitions allowed, cannot cancel the fourth harmonic. Indeed, odd squares equal one modulo eight, hence the even leg of the primitive triple is divisible by four. Since $x=A/D$, $y=B/D$ and $D$ is odd, $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod{128}$ in the rationals with odd denominator. The real parts of $64$ fourth powers sum to $64$ modulo $128$. This calculation concerns planar unit phases. The bilateral gates in the Octarcon act by a pair of quaternionic rotors. [Octarcon gate model](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3)
+With equal weights, even $64$ entries, with repetitions allowed, cannot cancel the fourth harmonic. Indeed, odd squares equal one modulo eight, hence the even leg of the primitive triple is divisible by four. Since $x=A/D$, $y=B/D$ and $D$ is odd, $\operatorname{Re}(z^4)=1-8x^2y^2\equiv1\pmod{128}$ in the rationals with odd denominator. The real parts of $64$ fourth powers sum to $64$ modulo $128$. This calculation concerns planar unit phases. The bilateral gates in the Octarcon act by a pair of quaternionic rotors. [Octarcon gate model](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-3) [Lean verification](lean:D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth.equal_weight_fourth)
 
 ## 5.3 Global Phase versus Relative Phase: Why Spinning a Single Line Is Invisible, and Only a Pair of Lines Spans an Area {#sec-global-vs-relative-phase}
 

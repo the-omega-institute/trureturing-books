@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "54af44713c0be5b958180b8f6166fd87135618dc",
-  "pinned_at": "2026-12-09T06:27:09Z",
+  "pinned_at": "2026-12-09T06:59:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19264,6 +19264,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction.lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/DyadicObstruction",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.lower",
+      "kind": "theorem",
+      "statement_id": "sha256:d8d952530daedc1702c42e04fca6cf08c7090a09612f31156caa76272c47b40a",
+      "line": 251,
+      "signature": "theorem lower {A : Type*} [Fintype A] (z : A → ℂ) (w : A → ℝ) (a : ℕ) (rational : ∀ i, rationalUnit (z i)) (mass : moment z w 0 = 1) (vanish : ∀ k, 0 < k → k ≤ 2^a → moment z w k = 0) : 2 * 2^a ≤ Fintype.card A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth.equal_weight_fourth": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/EqualWeightFourth",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.equal_weight_fourth",
+      "kind": "theorem",
+      "statement_id": "sha256:9ed6331a53f6eb2238fe1f15848232b1247fec8e0ecda1d5819dcc31a4258669",
+      "line": 116,
+      "signature": "theorem equal_weight_fourth (x y : Fin 64 → ℚ) (unit : ∀ i, x i^2+y i^2=1) : fourthSignal x y ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/SharpSupport.attain": {
+      "module": "D5/S3/Geometry/UnitQuaternions/RationalPlanarHarmonics/SharpSupport",
+      "name": "D5.S3.Geometry.UnitQuaternions.RationalPlanarHarmonics.attain",
+      "kind": "theorem",
+      "statement_id": "sha256:59f07a3ebbe37479df25911a5db4445028e47ff3dfb5dfa59d6f5e35486158bf",
+      "line": 161,
+      "signature": "theorem attain (m : ℕ) (positive : 0 < m) : ∃ (z : Fin (2*m) → ℂ) (w : Fin (2*m) → ℚ), Function.Injective z ∧ (∀ i, rationalUnit (z i)) ∧ (∀ i, 0 < w i) ∧ moment z (fun i => (w i : ℝ)) 0 = 1 ∧ ∀ k, 0 < k → k ≤ m → moment z (fun i => (w i : ℝ)) k = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/TerminalBearingProjectiveObstruction.result": {
       "module": "D5/S3/Geometry/UnitQuaternions/TerminalBearingProjectiveObstruction",
       "name": "D5.S3.Geometry.UnitQuaternions.TerminalBearingProjectiveObstruction.result",
@@ -20943,6 +20982,19 @@
       "statement_id": "sha256:799c67a275f9ab8aec750657bdfc38ccc03703829fb7cadb0875902a5432b0a0",
       "line": 610,
       "signature": "theorem correlated_phase_bell_calibration (ε : ℝ) (he0 : 0 ≤ ε) (he1 : ε ≤ 1) (reverse : Bool) : let tolerance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellSampling.uniform_bell_sampling_cycle_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/HopfTransport/PauliCouplingBellSampling",
+      "name": "D5.S3.Quantum.AURICOmega.HopfTransport.PauliCouplingBellSampling.uniform_bell_sampling_cycle_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:72660287208ad8284ef2c7c434bc336cee3375ad9f8c31b7feaef14a25c53ae8",
+      "line": 307,
+      "signature": "theorem uniform_bell_sampling_cycle_iff (μ : Fin 4 → ℝ) (total : ∑ a, μ a = 1) : let q0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
