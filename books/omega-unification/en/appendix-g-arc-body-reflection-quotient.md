@@ -522,6 +522,106 @@ Along a sequence with $|\tau|>\tau_q$ the one-block experiment eventually meets 
 
 **Band endpoints.** For a positive-length band $J=[v_-,v_+]$, the same argument gives one-sided limits when ordinates land on the band endpoints at $X_0$. In the one-sided limit with $\operatorname{sgn}(\varepsilon_B)=s$ eventually, retain the interior labels and retain a lower-endpoint ordinate iff $s m_\gamma(X_0)>0$. At the upper endpoint retain it iff $s m_\gamma(X_0)<0$. Indeed, the derivative of $m_\gamma(X)^2$ with respect to $\log X$ is $m_\gamma(X)(1-m_\gamma(X)^2)$, which is nonzero at either endpoint. If the selected one-sided set has positive mass, normalize on that set and repeat the Gram proof. Exact visits to $X_0$ use the full closed band and the $\tau=0$ construction. Thus at $\tau=0$ sequences with different membership behavior can have different subsequential limits. For example, place an isolated reciprocal pair of equal multiplicity at the lower endpoint of a narrow band that contains no other ordinate. At $X_0$ both are included and the limiting one-block power at size $1/2$ is $p<1$. On either side only one is included. Its actual and reflected means stay separated, so the limiting one-block power is one.
 
+### A fixed two-rule program for reciprocal collisions {#ou-hopf-zeta-fixed-program}
+
+`MODEL / ARGUED` A fixed ordered Ω-FRACTRAN program with two bilateral rules suffices to prepare the local reciprocal collision experiment. For a block of $B$ identical pure preparations, each label requires an encoded input of $O(\log B)$ bits and $O(\log B)$ firings to specify its direction. The normalized products use gates from the extension of the 64 Hurwitz letters by one rational bilateral connector. Use the preceding local experiment at $X_B=X_0e^{\tau/\sqrt B}$, with a fixed band away from membership boundaries, a fixed number of independent blocks and the prescribed spectral label law. The two rules execute an already selected preparation word. We obtain that word-length bound from the algebraic spectral gap.
+
+#### Two generators that can be used in either direction
+
+Set $g_j=(3+4j)/5$, $s=(1+i+j+k)/2$, and
+
+$$
+a=i,\qquad b=g_j s\bar g_j=\frac{25+17i+25j-31k}{50}.
+$$
+
+The extended alphabet realizes the pure left factor $i$, the pure left factor $s$, and the bilateral pair $(g_j,g_j)$. Conjugating $(s,1)$ by this pair realizes $(b,1)$. These are fixed words in the extended alphabet. Directly $a^4=b^6=1$. Thus every inverse letter has a positive-word replacement, $a^{-1}=a^3$ or $b^{-1}=b^5$. [Pure factors of the extended alphabet](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+The scalar part of $ab$ is $-17/50$. If $ab$ had finite order, $2\operatorname{Re}(ab)=-17/25$ would be a rational algebraic integer, since it would be the sum of a root of unity and its inverse. Hence the powers of $ab$ are dense on the circle of rotations about its imaginary axis. The closure also contains the circle obtained by conjugating this one by $b$. Conjugation by $b$ has order three on the imaginary quaternions. If it preserved the first axis as an unoriented line, it would fix its oriented unit vector, so $b$ would commute with $ab$ and therefore with $a$. The imaginary part of $b$ has nonzero $j$-coordinate, which excludes commutation with $i$. The two circles have distinct axes. Their Lie algebra generators and their bracket span the imaginary quaternions, so the closure is all of $\mathrm{SU}(2)$.
+
+The symmetric set $a^{\pm1},b^{\pm1}$ is algebraic and generates a dense subgroup of $\mathrm{SU}(2)$. Its complex Zariski closure is $\mathrm{SL}_2(\mathbb C)$ because it contains $\mathrm{SU}(2)$, whose Lie algebra spans $\mathfrak{sl}_2(\mathbb C)$ over $\mathbb C$. For the lazy symmetric walk, the Bourgain–Gamburd gap bounds the absolute deviation from one in the correlation of the normalized indicators of two radius-$r$ balls by $(1-\kappa)^L O(r^{-3})$. Each indicator has integral one and $L^2$ norm $O(r^{-3/2})$. Take the first ball at the identity and the second at a target. A positive correlation then gives a walk word within $2r$ of that target by bi-invariance. Consequently every spinor target has approximants of length $O(\log(1/r))$, also in positive letters after the inverse replacements. For the Hopf map $q\mapsto qi\bar q$, the chordal displacement is at most twice the Euclidean spinor displacement, by adding and subtracting $qi\bar q'$. Round angle is at most $\pi/2$ times chordal distance on the unit sphere. Applying the covering bound to a preimage at a constant multiple of the desired tolerance gives the same word-length order for each Bloch direction. [Bourgain–Gamburd, Theorem 1](https://arxiv.org/pdf/1108.6264v1)
+
+#### One exact program for all selected words
+
+Use $M=50$, $C_A=Ma$, $C_B=Mb$, $X_A=3+2i$, and $X_B=3+2j$. All four quaternions have integer coordinates. With $N(q)=q\bar q$, we have $N(C_A)=N(C_B)=M^2$ and $N(X_A)=N(X_B)=13$. The fixed list is $R_A,R_B$, with
+
+$$
+R_e(Q)=\frac{C_eQ\bar X_e}{13M}\qquad(e=A,B),
+$$
+
+enabled when the full numerator is coordinatewise divisible by $13M$. For a word $w_1\cdots w_L$ in time order define the states
+
+$$
+P_k=C_{w_k}\cdots C_{w_1},\qquad S_k=X_{w_L}\cdots X_{w_{k+1}},\qquad Q_k=M^{L-k}P_kS_k\quad(0\le k\le L),
+$$
+
+with empty products equal to one. At $k<L$, the matching numerator equals $13M^{L-k}P_{k+1}S_{k+1}$. It is divisible by $13M$ and gives precisely $Q_{k+1}$.
+
+For the other rule, use the quaternion representation modulo 13 given by
+
+$$
+\rho(w+xi+yj+zk)=\begin{pmatrix} w+5x&y+5z\\-y+5z&w-5x\end{pmatrix}.
+$$
+
+The images of $i,j$ square to $-I$ and anticommute, their four basis images are independent, and $\det\rho(q)=N(q)$. The rank-one matrices of $X_A,X_B$ are $u_Av_A^{\mathsf T},u_Bv_B^{\mathsf T}$, where $u_A=(0,1)^{\mathsf T}$, $v_A=(0,6)^{\mathsf T}$, $u_B=(3,11)^{\mathsf T}$, and $v_B=(1,5)^{\mathsf T}$. All four contractions $v_e^{\mathsf T}u_f$ are nonzero, with values $6,1,5,6$ in order $AA,AB,BA,BB$. Thus for $k<L$, $\rho(S_k)$ is nonzero and has the right kernel of its rightmost letter $X_{w_{k+1}}$. The image of $\rho(\bar X_e)=\operatorname{adj}(\rho(X_e))$ is the right kernel of $\rho(X_e)$. Since $v_A,v_B$ are nonproportional, only the matching letter makes the product zero modulo 13. The matrices $\rho(C_eP_k)$ are invertible and the scalars $M^{L-k}$ are units because $13\nmid M$, so these factors preserve the zero test. At $k=L$, $S_L=1$ and both numerators are nonzero modulo 13. The empty word therefore halts immediately as well. [Ordered divisibility and the original two-letter suffix construction](appendix-a-ordered-mark-native-optimum.md#ou-ordered-fixed-fractran)
+
+It follows that the program fires exactly $L$ times and halts at $Q_L=P_L$. The normalized output is $Q_L/M^L$, the pure spinor product acting on the fixed preparation seed $1$. From $N(Q_k)=M^{2L}13^{L-k}$, the four integer coordinates throughout the run have $O(L+1)$ bits. The encoded input carries the word through a right suffix, so the intermediate normalized integer states include that suffix. The experiment reads the normalized output at halt.
+
+#### Collision limit
+
+For each direction in the experiment take angular accuracy $\epsilon_B=B^{-1/2-\sigma}$ with fixed $\sigma>0$. For a common tuple of labels from $N_0$ independent blocks, the squared overlap of the ideal and compiled product states is at least $\cos^{2N_0B}(\epsilon_B/2)$. Their half trace distance is bounded by $d=\sqrt{N_0B}\epsilon_B/2$, using $1-(1-u)^m\le mu$ and $\sin(\epsilon_B/2)\le\epsilon_B/2$. Convexity gives the same bound for the two mixtures under each hypothesis. Within either experiment pair the alternative density operator is bounded by $2^{N_0}$ times the null density operator, since the fair reflection coins keep all original preparations with probability $2^{-N_0}$. In the destination experiment, if a transferred effect has size $s>\alpha$, scale it by $\alpha/s$. Its power $p$ drops by $p(s-\alpha)/s\le 2^{N_0}d$, since $p\le 2^{N_0}s$ and $s-\alpha\le d$. Transfer itself changes power by at most $d$, so applying both directions gives uniform convergence of the power curves at rate $O(B^{-\sigma})$ for fixed $N_0$. The angle between the two compiled directions of a reciprocal pair differs from the ideal angle by at most $2\epsilon_B=o(B^{-1/2})$, which preserves its intermediate tensor-overlap limit. [Local reciprocal collision limit](#ou-hopf-zeta-local-collision)
+
+The logarithmic bound here counts firings for a supplied word. For a pair with limiting overlap amplitude $c\in(0,1)$, the relation $\cos^B(d_B/2)\to c$ forces its one-copy angular separation $d_B$ to tend to zero, and the quadratic expansion of $\log\cos(d_B/2)$ gives $Bd_B^2\to-8\log c$. For positive words of length at most $L$ from this alphabet, the two directions have coordinates in $M^{-2L}\mathbb Z$ since the Hopf formula is quadratic. Distinct directions are therefore separated by at least $M^{-2L}$ in chord distance. This gives $L\ge(\log B)/(4\log M)-O(1)$ for the maximum of the two word lengths. Thus the order of the firing bound is sharp for this preparation interface at a nontrivial collision.
+
+#### The cost of requiring the exact Bloch meridian
+
+Place the collision directions in the $i,k$ meridian of the Bloch sphere and start at spinor $1$. If both prepared outputs of a reciprocal pair must lie exactly on that meridian, a nontrivial limiting $B$-copy overlap requires word length at least $c_0 B^{\eta}$ for some $\eta>0$, even in the full extended alphabet. Here length counts normalized gate letters and each preparation uses one repeated pure direction.
+
+Indeed, every length-$L$ normalized word in the extended alphabet has coordinates in $\mathbb Z[1/2,1/5]$ with five-exponents $O(L)$. The quadratic Hopf map preserves this ring and multiplies the denominator exponent bound by at most two. On the meridian a unit output is represented by the complex number $z=x+\mathrm i y$, where $x,y$ are the $i,k$ coordinates. Its primitive common denominator is odd. Otherwise reducing the equation $u^2+v^2=d^2$ modulo four would make both numerator coordinates even, contradicting primitivity. Thus $d=5^e$ with $e=O(L)$. Unique factorization in the Gaussian integers and $5=(2+\mathrm i)(2-\mathrm i)$ give
+$$
+  z=\xi\gamma^n,\qquad
+  \gamma=\frac{2+\mathrm i}{2-\mathrm i}=\frac{3+4\mathrm i}{5},\qquad
+  \xi\in\{1,-1,\mathrm i,-\mathrm i\},\qquad |n|\le e.
+$$
+In detail, a numerator of norm $5^{2e}$ has prime exponents $r,2e-r$ above five. Dividing by $5^e$ gives $n=r-e$. This argument uses the output coordinates, so it also covers words whose intermediate Hopf directions leave the meridian.
+
+For the ratio of two such outputs of depth at most $L$, the corresponding exponent satisfies $|n|=O(L)$. If $n=0$, distinct outputs have chordal distance at least $\sqrt2$. Otherwise $\gamma^{4n}\ne1$ since $\gamma$ has nonintegral rational trace. Write $\gamma=e^{\mathrm i\theta}$, take $m$ to be a nearest integer to $4n\theta/(2\pi)$, and apply the Baker–Wüstholz lower bound to the nonzero form $4n\log\gamma-2m\log(-1)$ with these imaginary logarithms. Since $|m|=O(|n|)$, its absolute value is at least $c_1(1+|n|)^{-A}$ for constants $c_1>0$ and $A\ge1$. This imaginary form lies between $-\mathrm i\pi$ and $\mathrm i\pi$, and its exponential is $\gamma^{4n}$. Consequently $|\gamma^{4n}-1|\ge c_2(1+|n|)^{-A}$. The unit circle inequality $|z^4-1|\le4|z-1|$ removes the fourth-root factor. Distinct exact-meridian directions therefore have chordal separation at least $c_3(1+L)^{-A}$. Combining this with $d_B=\Theta(B^{-1/2})$ gives the stated lower bound with $\eta=1/(2A)$. [Baker and Wüstholz, *Logarithmic forms and group varieties*](https://doi.org/10.1515/crll.1993.442.19)
+
+Exact-meridian approximation is possible with a polynomial length bound. The pure left factor $g_j^2$ belongs to the extended alphabet at bounded cost. Its powers from seed $1$ produce meridian phases $\gamma^{-4n}$, because conjugation doubles the angle of the spinor. Let $q_\ell$ be the continued-fraction denominators of $\alpha=4\theta/(2\pi)$. The same separation inequality gives $q_{\ell+1}\le C q_\ell^A$, using $\|q_\ell\alpha\|<1/q_{\ell+1}$. The first $q_\ell$ multiples of $\alpha$ pass within $1/q_{\ell+1}$ of the corresponding evenly spaced grid for its convergent, so they have covering radius $O(1/q_\ell)$. Take the first denominator exceeding a sufficiently large constant times $1/\epsilon$. Its predecessor is below that threshold, so $q_\ell=O(\epsilon^{-A})$. Thus all directions on the meridian admit exact-meridian approximants at angular error $\epsilon$ with word length $O(\epsilon^{-A})$. Applying the same trace-distance transfer with $\epsilon=\epsilon_B$ gives exact-meridian realization of the collision limit at polynomial depth. [Continued-fraction covering on a fixed axial circle](appendix-a-endpoint-axis-and-trace-noise.md#ou-body-fixed-axis-minimal-depth)
+
+#### A finite preparation set cannot reproduce the full power curve {#ou-hopf-zeta-native-randomization-obstruction}
+
+Consider the one-block limit for an isolated equal-multiplicity reciprocal pair. Use $p=(1+m)/2$, $r=1-p$, and the limiting amplitude $c=\exp[-(1-m^2)\tau^2/8]$, with $0<|\tau|<\infty$ and $m\in(0,1)$. Write $R_*(\alpha)$ for the limiting size-$\alpha$ power. Fix a seed and use only the original 64 Hurwitz letters. Even if the program draws a random word by arbitrary $B$-dependent probabilities, and even if each of the two hypotheses can choose its own word distribution, its power curve $R_B$ satisfies
+$$
+ \liminf_{B\to\infty}\ \sup_{\alpha\in[0,1]}|R_B(\alpha)-R_*(\alpha)|
+ \ \ge\ \frac{c^2(1-c^2)p^2r^2}{2(M+1)^2},
+$$
+where $M$ is the number of distinct Hopf directions reachable from the seed. The preparation draws one direction per block and supplies $B$ identical pure copies conditional on the draw. For seed $1$, the reachable quaternions lie in the signed Hurwitz unit group. Its conjugation action sends $i$ to exactly the six signed coordinate axes, so $M=6$ when the full native word set is available. [Native bilateral factors](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+For hypotheses with states $(\rho_0,\rho_1)$, use the supporting function $h(\lambda)=\operatorname{tr}(\rho_1-\lambda\rho_0)_+$ for $\lambda\ge0$. Maximizing over effects gives $h(\lambda)=\sup_{\alpha\in[0,1]}(R(\alpha)-\lambda\alpha)$: the size of any effect furnishes an admissible $\alpha$, and an effect attaining $R(\alpha)$ has size at most $\alpha$. Hence power curves within uniform error $\delta$ have supporting functions within $\delta$.
+
+For the finite preparation set, let $\mu_i(B)$ and $\nu_i(B)$ be the probabilities of direction $i$ under the two hypotheses. The Gram matrix of the $M$ block vectors converges to the identity at an exponential rate. Indeed, an off-diagonal entry has absolute value at most $a^B$ with a fixed $a<1$, since the directions are distinct. Using the columns of the positive Gram square root to represent the states, their distance to the individual coordinate vectors is $O(a^B)$ in norm. This follows from $\|\sqrt G-I\|=\|(G-I)(\sqrt G+I)^{-1}\|\le\|G-I\|$. The two mixtures therefore differ from the diagonal matrices of $\mu_i(B)$ and $\nu_i(B)$ by $O(a^B)$ in trace norm, uniformly in the weights. By the variational formula over effects, on $[1/2,3/2]$ each resulting supporting function differs by $O(a^B)$ from
+$$
+ h_B^{\rm cl}(\lambda)=\sum_{i=1}^{M}\big(\nu_i(B)-\lambda\mu_i(B)\big)_+.
+$$
+This function has at most $M$ breakpoints.
+
+For the reciprocal experiment, identify its two summands so the null in each is $(pA+rD)/2$ and the alternatives are $pA$ and $rD$, with pure $A,D$ of vector overlap $c$. On $0<\lambda<2$, each block of $\rho_1-\lambda\rho_0$ is of the form $uA-vD$ or $uD-vA$, with $u,v>0$. Its only positive eigenvalue is
+$$
+ \frac{u-v+\sqrt{u^2+v^2+2(1-2c^2)uv}}2 .
+$$
+This follows from trace $u-v$ and determinant $-uv(1-c^2)$. The two coefficient pairs are $(p(1-\lambda/2),r\lambda/2)$ and $(r(1-\lambda/2),p\lambda/2)$. Write the square root as $f=\sqrt{x^{\mathsf T}Gx}$ with $x=(u,v)$ and $G$ having diagonal entries one and off-diagonal entry $1-2c^2$. This matrix is positive definite with determinant $4c^2(1-c^2)$. For affine $x$, twice differentiating gives
+$$
+ f''=\frac{(x^{\mathsf T}Gx)(x'^{\mathsf T}Gx')-(x^{\mathsf T}Gx')^2}{f^3}
+      =\frac{\det(G)\det(x,x')^2}{f^3}.
+$$
+In either block $\det(x,x')=pr/2$. The two roots $f_+,f_-$ have $f_++f_-\le1$ because each $f\le u+v$ and the four coefficients sum to one. Convexity of $s^{-3}$ gives $f_+^{-3}+f_-^{-3}\ge16$. Thus the sum $h_*$ of the two positive eigenvalues has $h_*''\ge8c^2(1-c^2)p^2r^2$. The finite breakpoints partition $[1/2,3/2]$ into at most $M+1$ intervals. One interval has length $s\ge1/(M+1)$ and $h_B^{\rm cl}$ is affine there. For a twice differentiable function with second derivative bounded below by $\kappa$, the mean of its values at the endpoints exceeds its midpoint value by at least $\kappa s^2/8$, by subtracting $\kappa\lambda^2/2$ and applying convexity. A uniform affine approximation on the interval therefore errs by at least $\kappa s^2/16$. Apply this to $h_*$, subtract the $O(a^B)$ Gram error, and use the inequality between the errors of power curves and supporting functions. This proves the bound. [The two-zero limiting experiment](#ou-hopf-zeta-local-collision)
+
+The $M^{-2}$ order is attained if classical outcomes and both hypothesis laws are freely chosen. In the block formula each coefficient pair is nonzero on the closed interval $[0,2]$, so its radicand has a positive minimum there. The formula gives a finite upper bound on $h_*''$ up to each endpoint from inside the interval. Interpolating $h_*$ on a uniform grid of $J$ intervals in $[0,2]$ therefore gives a continuous piecewise-affine function $h_J$ with uniform error $O(J^{-2})$, by the usual interpolation remainder for a bounded second derivative. The interpolant is convex and nonincreasing, satisfies $h_J(0)=1$ and $h_J(2)=0$, and extends by zero for $\lambda\ge2$.
+
+At the positive knots $\lambda_i$, including $2$, let $\mu_i$ be the nonnegative slope jumps of $h_J$, and set $\nu_i=\lambda_i\mu_i$. The identity $h_J(\lambda)=\sum_i\mu_i(\lambda_i-\lambda)_+$ follows by matching slope jumps and the zero tail. Thus $\sum\nu_i=1$. The positive-knot $\mu_i$ sum to minus the first secant slope, which is at most one because every testing support function changes by at most $|\lambda-\lambda'|$, as $\operatorname{tr}(\rho_0 E)\le1$ for every effect $E$. Add the missing $\mu$-mass at likelihood ratio zero, with $\nu=0$. This yields a classical experiment on at most $J+1$ outcomes with support function $h_J$. Mixing effects gives concavity of the power curves, and enlarging the size cap gives monotonicity. Both this experiment and the two-zero limit satisfy the likelihood bound two, so scaling effects down bounds the slopes in $[0,2]$. Consequently $R(\alpha)=\inf_{0\le\lambda\le2}\{h(\lambda)+\lambda\alpha\}$, by a supporting line at $\alpha$ and the slope bounds at the endpoints. In particular, the uniform power-curve error is at most $\|h_J-h_*\|_\infty=O(J^{-2})$. Together with the curvature lower bound, this gives the order $\Theta(\delta^{-1/2})$ for the number of freely chosen classical outcomes required for uniform power error $\delta\downarrow0$.
+
+For a finite band with additional labels, any one reciprocal pair with positive weights $w_1,w_2$ contributes the same two-summand support multiplied by $s=w_1+w_2$, with $p=w_1/s$, $r=w_2/s$. The other summands add convex functions, so the same separation proof gives the lower bound multiplied by $s$. Each singleton summand contributes an affine function on $[0,2]$, and every pair summand has bounded second derivative there from the interior. The interpolation upper bound therefore extends to the whole band.
+
 ### Reciprocal overlaps and consecutive zero gaps {#ou-hopf-zeta-reciprocal-spacings}
 
 Keep the fixed band $J=[v_-,v_+]$ with $0<v_-<v_+<1$. Write $Y=T^2$ and $x=X/Y$. Put
@@ -628,3 +728,90 @@ This expression includes repeated ordinates through zero gaps. Replacing the sec
 The maximum gap between successive scaled ordinates in $I$, including the gaps to the two endpoints of $I$, tends to zero by the uniform cumulative limit. In each covered gap, replace the weight $g/[(C_J/\sqrt{gy})(gy+g^2)]$ by its value at $h_j$. Uniform continuity bounds the resulting error by a quantity tending to zero times the total length of $I$. Discard any gap crossing an endpoint of $I_g$. Its length is bounded by the maximum gap, and there are uniformly finitely many such gaps for each $g$. Letting $\delta\downarrow0$ now gives the claimed integral with $d\mu_T(g)d\nu_T(h,s)$ in place of $dg\,d\nu(h,s)$, up to $o(1)$.
 
 Riemann–von Mangoldt bounds the total mass of $\nu_T$ by $M/D_T=O(1)$. Its first moment in $s$ is $\sum_j(h_{j+1}-h_j)\le|I|$. Since $I$ is compact, the bound $\nu_T(s>L)\le |I|/L$ gives tightness. Its $h$-marginal equals $\mu_T-D_T^{-1}\delta_{h_M}$, so the limiting marginal is Lebesgue measure on $I$. Along the subsequence the product measures converge to $dg\,d\nu(h,s)$. The clipped integrand is bounded, and its only discontinuities lie above the scale and band boundary curves in $(g,h)$. Those curves have zero planar Lebesgue measure, which is the $(g,h)$-marginal of the product limit. This justifies the convergence of the integrals. Finally, when the gap limit is homogeneous, substitute $g=\sqrt{x}\,u$, $h=\sqrt{x}/u$. The Jacobian is $1/u$, which cancels the factor $u$ from the weight, and $2r(g,h)=\eta\sqrt{x}(1+u^{-2})$.
+
+### Recovering consecutive zero-gap laws from contact probabilities {#ou-hopf-zeta-gap-law-inversion}
+
+**One scale window.** Assume a homogeneous subsequential gap limit $\nu(dh,ds)=dh\,\mathcal G(ds)$ on a common $I$ containing all the scaled ordinates used by the bands below. Put $f(t)=\mathbb E_{s\sim\mathcal G}\min(s,t)$. For each fixed $J$, the contact curve is nondecreasing and concave in $\eta$. Its right derivative at zero is
+$$
+ (1-\mathcal G(\{0\}))
+ \frac{\left(\int_1^2\sqrt x\,dx\right)\left(\int_Ku^{-2}\,du\right)}{C_J}.
+$$
+Indeed, $f(t)/t\to\mathcal G((0,\infty))$ by bounded convergence. The limiting atom at zero records both repetitions and positive gaps whose normalized lengths tend to zero.
+
+Let $J_\epsilon=[\epsilon,2\epsilon]$ for $0<\epsilon\le\epsilon_0<1/2$, with $\epsilon_0$ small enough that the scaled ordinates for these bands lie in the interior of $I$. First take the large-$T$ subsequential limit for each fixed band, then let $\epsilon\downarrow0$. Every $u$ in the associated $K$ tends uniformly to one. The measure $C_{J_\epsilon}^{-1}\mathbf1_K(1+u^2)^{-1}du$ is a probability, and $f$ is $1$-Lipschitz. The resulting contact curve is
+$$
+ L(\eta)=\int_1^2 f(2\eta\sqrt x)\,dx.
+$$
+It determines the entire gap law. Define $H(t)=t^2L(t/2)/2$ for $t>0$. Substitution $v=t\sqrt x$ gives $H(t)=\int_t^{\sqrt2t}v f(v)\,dv$. Continuity of $f$ gives $H'(t)/t=2f(\sqrt2t)-f(t)$. Iterating this identity toward zero yields
+$$
+ f(t)=\sum_{j=1}^{\infty}2^{-j}\frac{H'(t/2^{j/2})}{t/2^{j/2}}.
+$$
+The remainder after $n$ terms has absolute value $2^{-n}f(t/2^{n/2})\le t\,2^{-3n/2}$. The right derivative $f'_+(t)=\mathcal G((t,\infty))$ follows by bounded convergence of the difference quotients of $\min(s,t)$, so the formula recovers the distribution including its atom at zero.
+
+**Sharp stability under contact error.** For a homogeneous probability law $\mathcal G$ on $[0,\infty)$, write $f(t)=\int\min(s,t)\,d\mathcal G(s)$ and $L(\eta)=\int_1^2 f(2\eta\sqrt x)\,dx$. For any two such laws, any $T_0>0$ and any $\delta\ge0$, the implication
+$$
+ \sup_{0\le\eta\le T_0/2}|L_1(\eta)-L_2(\eta)|\le\delta
+ \quad\Longrightarrow\quad
+ |f_1(t)-f_2(t)|\le C\sqrt{\delta t}\quad(0\le t\le T_0)
+$$
+holds with an absolute constant $C$. The exponent $1/2$ is optimal even among unit-mean laws, on any fixed positive interval $[0,T_0]$. The estimate concerns the clipped-mean function, whose right derivative is the gap tail. At atoms, a small error in contact data allows order-one error in the pointwise tail.
+
+Let $g=f_1-f_2$, $D(t)=L_1(t/2)-L_2(t/2)$, and $H(t)=t^2D(t)/2$. On $t>0$,
+$$
+ H(t)=\int_t^{\sqrt2 t}v g(v)\,dv,\qquad
+ H'(t)=t\bigl[2g(\sqrt2t)-g(t)\bigr].
+$$
+For $0\le x\le y$, each $f_i(y)-f_i(x)$ belongs to $[0,y-x]$. Thus $g$ is $1$-Lipschitz and $|g(t)|\le t$. Write $A(t)=H'(t)/t$. Both $\operatorname{Lip}(A)$ and $|A(t)|/t$ are at most $2\sqrt2+1$. For $0<h\le t/4$ and $0\le z\le h$, expand $(t+z)A(t+z)-tA(t)$ as $t[A(t+z)-A(t)]+zA(t+z)$. This bounds $|H'(t+z)-H'(t)|$ by $C_1 t z$. For $t\le T_0/\sqrt2$, we also have $t+h<T_0$. Consequently
+$$
+ |A(t)|\le
+ \frac{|H(t+h)-H(t)|}{th}+C_2 h
+ \le C_3\bigl(\delta t/h+h\bigr).
+$$
+If $t\ge16\delta>0$, take $h=\sqrt{\delta t}$. If $t<16\delta$, use $|A(t)|\le(2\sqrt2+1)t$. If $\delta=0$, $H$ and its derivative vanish on $(0,T_0)$. In every case $|A(t)|\le C_4\sqrt{\delta t}$ for $0<t\le T_0/\sqrt2$. Rearranging $2g(t)=A(t/\sqrt2)+g(t/\sqrt2)$ and iterating gives
+$$
+ g(t)=\sum_{j\ge1}2^{-j}A(t/2^{j/2}) \qquad(0<t\le T_0).
+$$
+The remainder after $n$ terms has magnitude at most $t2^{-3n/2}$. The resulting geometric sum proves the estimate, and $g(0)=0$.
+
+For optimality, fix $x\in(0,\min\{T_0,1\})$ and take $0<\epsilon<x/2$ with $x+\epsilon<T_0$. Use $\mathcal G_1=\frac12\delta_x+\frac12\delta_{2-x}$ and $\mathcal G_2=\frac14\delta_{x-\epsilon}+\frac14\delta_{x+\epsilon}+\frac12\delta_{2-x}$. Both have mean one. Their clipped means differ by a nonnegative triangle supported on $[x-\epsilon,x+\epsilon]$ with peak $\epsilon/4$. If the integration interval $[t,\sqrt2t]$ meets that support, $t\ge(x-\epsilon)/\sqrt2$, while $\int_{t}^{\sqrt2t}v g(v)\,dv\le (x+\epsilon)\epsilon^2/4$ by the area of the triangle. Hence $\|D\|_\infty\le C_5\epsilon^2/x$, and $g(x)=\epsilon/4$ excludes any Hölder exponent above $1/2$. For the pointwise tail, use instead the unit-mean laws $(\delta_{x+\epsilon}+\delta_{2-x-\epsilon})/2$ and $(\delta_{x-\epsilon}+\delta_{2-x+\epsilon})/2$ with $x+\epsilon<1$. Their tails at $x$ differ by $1/2$, yet their clipped-mean functions, and hence their contact data, differ uniformly by $O(\epsilon)$.
+
+**Sharp stability of integrated gap tails.** Under the same contact error assumption, the difference of the gap tails satisfies
+$$
+ \int_0^{T_0}\left|\mathcal G_1((t,\infty))-\mathcal G_2((t,\infty))\right|\,dt
+ \le C T_0^{2/3}\delta^{1/3}.
+$$
+In particular, this bounds the Wasserstein-1 distance when both laws are supported on $[0,T_0]$. Indeed, the absolute tail difference at each level is at most the probability that a coupling straddles that level. The monotone quantile coupling attains equality simultaneously at all levels, and integration gives the Wasserstein-1 identity. The exponent $1/3$ is optimal even for unit-mean laws supported on $[0,2]$, with uniform error control of the contact curve on the whole positive axis.
+
+To prove the upper bound, retain $H,t,A,g$ from the preceding argument, so $H'=tA$. The derivative $g'$ is the difference of the two tails almost everywhere. It has sup norm at most one and total variation at most two. By $A(t)=2g(\sqrt2t)-g(t)$, the derivative $A'$ has bounded sup norm and total variation on the positive axis with absolute bounds. The function $H''=A+tA'$ thus has total variation $O(r)$ on $[3r/4,9r/4]$ for every $r>0$. The first term has that variation bound by Lipschitz continuity, and the product bound for total variation gives it for $tA'$.
+
+Set $U=T_0/\sqrt2$ and consider an interval $[r,2r]\subset(0,U]$. For $h\le r/4$, the centered second difference of $H$, divided by $h^2$, is the average of $H''(t+s)$ against the triangle kernel $(h-|s|)/h^2$ on $[-h,h]$. This follows by integrating $H''$ twice. For a function with total variation $V$ on the enlarged interval, the $L^1([r,2r])$ distance of its translate by $s$ is at most $V|s|$, by integrating the variation measure over the intervals between $t$ and $t+s$. Therefore the second difference approximates $H''$ in $L^1([r,2r])$ with error $O(rh)$. Since $2r+h\le9U/8<T_0$, the data bound $|H(t)|\le\delta t^2/2$ bounds the second difference itself in $L^1$ by $O(\delta r^3/h^2)$. Using $A'=H''/t-A/t$ and $|A(t)|\le C\sqrt{\delta t}$ gives
+$$
+ \int_r^{2r}|A'(t)|\,dt\le C\bigl(\delta r^2/h^2+h+\sqrt{\delta r}\bigr).
+$$
+For $0<\delta\le r/64$, take $h=(\delta r^2)^{1/3}$, yielding an upper bound $C\delta^{1/3}r^{2/3}$. If $\delta>r/64$, the boundedness of $A'$ gives the same bound from $O(r)$. The zero-error case follows from exact inversion. Summing over the dyadic intervals that partition $(0,U]$ gives $\|A'\|_{L^1(0,U)}\le C\delta^{1/3}T_0^{2/3}$. Differentiating the exact identity $g(t)=[A(t/\sqrt2)+g(t/\sqrt2)]/2$ almost everywhere and changing variables in each integral gives
+$$
+ \|g'\|_{L^1(0,T_0)}
+ \le\frac12\|A'\|_{L^1(0,U)}+\frac12\|g'\|_{L^1(0,U)}
+ \le\|A'\|_{L^1(0,U)}.
+$$
+The last inequality follows by moving the upper bound $\frac12\|g'\|_{L^1(0,T_0)}$ to the left. This proves the result.
+
+For optimality, fix a smooth cutoff $\chi$ supported in $(1/4,3/4)$ and equal to one on $[3/8,5/8]$. For positive integers $n$, put $g_n(t)=a n^{-2}\chi(t)\sin(nt)$ with $a>0$ fixed and small. The signed density $\sigma_n=-g_n''(t)\,dt$ has total mass and first moment zero by integration by parts, and has uniformly bounded total variation proportional to $a$. Its positive and negative parts have the same mass $b_n\le1/2$ and the same first moment $m_n$. Add the same atom of mass $1-b_n$ at $(1-m_n)/(1-b_n)$ to each part. The two resulting unit-mean probabilities are supported on $[0,2]$, since $0\le m_n\le(3/4)b_n$. Their clipped means differ by $g_n$, as both second derivatives agree with $g_n''$ in the difference and both the difference and its derivative vanish near zero. On $[3/8,5/8]$ the derivative of $g_n$ equals $a n^{-1}\cos(nt)$. Its integral in absolute value on this interval is bounded below by $c/n$ for all large $n$, by counting complete periods. On the other hand,
+$$
+ \left|\int_t^{\sqrt2t} v g_n(v)\,dv\right|=O(n^{-3})
+$$
+uniformly in $t>0$, by one integration by parts of $v\chi(v)\sin(nv)$. When the integral can be nonzero, $t\ge1/(4\sqrt2)$, so dividing by $t^2/2$ gives uniform contact error $O(n^{-3})$. This rules out an exponent above $1/3$ for integrated tails and Wasserstein-1.
+
+**Localized scale windows.** Allow the average over $X$ to run through $[aY,bY]$, where $0<a<b$ and $[\sqrt a,\sqrt b]$ lies in the interior of $I$. Use the same density scale $D_T$ and tolerance $\eta/D_T$. For sufficiently narrow $J_\epsilon=[\epsilon,2\epsilon]$ the band ranges lie inside $I$. The gap proof applies with $a<gh<b$ in place of $1<gh<2$ and with the normalization factor $1/(b-a)$.
+
+Disintegrate the gap limit as $\nu(dh,ds)=dh\,\mathcal G_h(ds)$, and write $f_h(t)=\mathbb E_{s\sim\mathcal G_h}\min(s,t)$. In the gap formula substitute $g=u^2h$ with $h$ held fixed. This gives the contact probability
+$$
+ \frac{1}{(b-a)C_J}\int_K\frac{du}{1+u^2}\int_I
+ \mathbf1_{\{a<u^2h^2<b\}}
+ 2u^2h\, f_h\!\bigl(\eta u h(1+u^{-2})\bigr)\,dh.
+$$
+Indeed, $dg=2uh\,du$ and the weight $g/[(C_J/\sqrt{gh})(gh+g^2)]$ becomes $u/[C_J(1+u^2)]$. For each fixed $\eta$, as $u\to1$ the integrand inside the $h$-integral converges almost everywhere by the $1$-Lipschitz bound on each $f_h$, and it is uniformly bounded on compact $I$. Taking the large-$T$ subsequential limit first and then $\epsilon\downarrow0$ therefore yields
+$$
+ L_{a,b}(\eta)=\frac1{b-a}\int_a^b f_{\sqrt x}(2\eta\sqrt x)\,dx.
+$$
+The data $L_{a,b}(\eta)$ for intervals within the squared interior of $I$ determine $\mathcal G_h$ for almost every $h$. For each positive rational $\eta$, the interval integrals determine $x\mapsto f_{\sqrt x}(2\eta\sqrt x)$ almost everywhere by Lebesgue differentiation. A countable intersection of these full-measure sets supplies the values for every positive rational $\eta$ at almost every height. Continuity of $f_h$ determines the values for every $t>0$, and $f'_{h,+}(t)=\mathcal G_h((t,\infty))$ recovers the tail. The limit as $t\downarrow0$ of the tail recovers the atom at zero.
