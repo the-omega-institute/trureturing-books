@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b0636ae9d21b8074c022da1fc883f54c7a45336d",
-  "pinned_at": "2026-12-09T18:23:51Z",
+  "commit": "8ea7c597141a0414eacaf02ac750554f08a5f22a",
+  "pinned_at": "2026-12-09T19:15:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1162,6 +1162,19 @@
       "statement_id": "sha256:b62342ddca267d3781d0abfb01467a3d41e50f569e2b672270755fdf2bb80f2b",
       "line": 576,
       "signature": "theorem physical_window_operator_short_expansion {A : ℝ} (hA : 0 < A) (hsmall : A ≤ 1 / 2) : 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 - (17 / 560) * A ^ 6 ≤ ‖physicalOperator hA‖ ∧ ‖physicalOperator hA‖ ≤ 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 + (35 / 1728) * A ^ 6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowSincTrace.shifted_sinc_sq_energy_ge": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowSincTrace",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowSincTrace.shifted_sinc_sq_energy_ge",
+      "kind": "theorem",
+      "statement_id": "sha256:22b86bb343bf145223413cb5f8421df83ceec3a17fde3e375e3f94adc69f2f37",
+      "line": 61,
+      "signature": "theorem shifted_sinc_sq_energy_ge {r R : ℝ} (hr : 0 < r) (hR : 0 < R) : r * Real.exp (-r * R) * (Real.pi - 2 / R) ≤ ∫ s in Ioi (0 : ℝ), r * Real.exp (-r * s) * Real.sinc (s - R) ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
