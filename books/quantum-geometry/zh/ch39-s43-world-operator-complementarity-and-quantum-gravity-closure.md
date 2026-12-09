@@ -166,6 +166,16 @@ $B\preceq I_{dn}/\max(d,n)$ 和 $\operatorname{Tr}(B^2)\le 1/\max(d,n)$。纯度
 
 当 $d=n=3$ 时，正性限制三个反对称块各自的平方 Frobenius 范数，给出更尖锐的上界 $7/27$。点积和叉积给出的秩四态达到上界，归一化非零谱为 $(1/3,2/9,2/9,2/9)$。有理回放可以逐项核对其产物。[三能级锐上界](lean:D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/QutritSharpPurity.sharp_flat_purity) · [精确回放](https://github.com/the-omega-institute/trureturing-experiments/pull/2334)
 
+::: {.theorem #thm-ch39-five-by-five-eight-coordinate-compression title="八维保范乘法的五乘五压缩纯度" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression.sharp_compression_purity"}
+设实双线性映射 $F:\mathbb R^8\times\mathbb R^8\to\mathbb R^8$ 满足 $\|F(x,y)\|=\|x\|\,\|y\|$。将两个输入都限制在前五个坐标，所得系数矩阵记为 $G_5$，归一化 Gram 态为 $G_5^{\mathsf T}G_5/25$。对所有这样的 $F$，压缩态的最大纯度为 $89/625$。
+:::
+
+::: proof
+将每个输入分成五维空间及其三维正交补。保范等式把五乘五压缩的原始平方迹写成三乘三正交补的原始平方迹加 $68$。三乘三情形的归一化上界为 $7/27$，对应原始上界 $21$。八元数乘法的同一组坐标压缩达到等号。[八元数压缩的精确回放](https://github.com/the-omega-institute/trureturing-experiments/pull/2354)
+:::
+
+任意秩时可先用平坦 Gram 等价转到保范乘积，再分析其输出协方差。锐界的书面推导与形式化进度见同一数学问题。 [任意秩的数学推导](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552803848)
+
 若把旁观部分视为一个 $n$ 维实系统，测试条件可以加强为对该系统的任意实秩一投影都给出均匀态的读数。设 $n\ge1$，用二能级因子的两个计算基标签排列矩阵。实对称矩阵 $B$ 是满足这些实乘积统计的半正定态，当且仅当存在唯一的实反对称矩阵 $K$，使
 $$
 2nB=\begin{pmatrix} I_n&K\\K^{\mathsf T}&I_n\end{pmatrix},

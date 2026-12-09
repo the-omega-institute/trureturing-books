@@ -21823,6 +21823,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression.sharp_compression_purity": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RealCompositionCompression.sharp_compression_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:aa3f78ac348eb5c704cd88396897617257145938442ca75110d34160bd82d7c0",
+      "line": 247,
+      "signature": "theorem sharp_compression_purity : IsGreatest {q : ℝ | ∃ G : Factor, NormComposing G ∧ ((compression G) * (compression G)).trace = q} (89 / 625)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk.reaches_iff_disk": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitOutputDisk.reaches_iff_disk",
