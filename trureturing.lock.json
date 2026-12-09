@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0f59158ba2d0c1b6918979bc26003fb952e1b1d0",
-  "pinned_at": "2026-12-09T02:58:13Z",
+  "commit": "618dc478634a4d9290522b143ec0746db8692d03",
+  "pinned_at": "2026-12-09T03:52:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -17657,11 +17657,24 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word": {
+      "module": "D5/S3/Geometry/Rotations/AxisWordLatitude",
+      "name": "D5.S3.Geometry.Rotations.AxisWordLatitude.prescribed_axis_word",
+      "kind": "theorem",
+      "statement_id": "sha256:4c467f7b2bbfcb0407e13bfe7772b95c04d75ba32c582ef9fca1f76014597df7",
+      "line": 351,
+      "signature": "theorem prescribed_axis_word (axes : List Space) (x : Space) (hx : ‖x‖ = 1) (ha : ∀ a ∈ axes, ‖a‖ = 1) : latitudeBand (links x axes) = foldedBand (links x axes) ∧ (let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/TwoAxisFiniteRotation.moving_axis_invariance": {
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.moving_axis_invariance",
       "kind": "theorem",
-      "statement_id": "sha256:d9ac78339e3f77f3c7873f510e3ffa6aef7877aa70cf744da6778d4611420194",
+      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
       "line": 369,
       "signature": "theorem moving_axis_invariance {Y : Type*} (F : (Space × Space) → Y) (p : Space × Space) (a b : Space) (hab : ⟪a, b⟫_ℝ ^ 2 < ‖a‖ ^ 2 * ‖b‖ ^ 2) (hlocal : ∀ (O : Orthogonal), determinant O = 1 → ∀ (T : Orthogonal), (T ∈ axisCircle (O a) ∨ T ∈ axisCircle (O b)) → F (rotatePair T (rotatePair O p)) = F (rotatePair O p)) (R : Orthogonal) (hR : determinant R = 1) : F (rotatePair R p) = F p"
     },
@@ -17669,7 +17682,7 @@
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.two_axis_finite_word",
       "kind": "theorem",
-      "statement_id": "sha256:d9ac78339e3f77f3c7873f510e3ffa6aef7877aa70cf744da6778d4611420194",
+      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
       "line": 327,
       "signature": "theorem two_axis_finite_word (a b : Space) (hab : ⟪a, b⟫_ℝ ^ 2 < ‖a‖ ^ 2 * ‖b‖ ^ 2) (R : Orthogonal) (hR : determinant R = 1) : ∃ l : List Orthogonal, IsAxisWord a b l ∧ l.prod = R"
     },
@@ -17677,7 +17690,7 @@
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.unit_perpendicular_pair",
       "kind": "theorem",
-      "statement_id": "sha256:d9ac78339e3f77f3c7873f510e3ffa6aef7877aa70cf744da6778d4611420194",
+      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
       "line": 120,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
@@ -20589,7 +20602,7 @@
       "module": "D5/S3/QuadraticForms/CycleRankThreePsdCompletion",
       "name": "D5.S3.QuadraticForms.CycleRankThreePsdCompletion.cycle_rank_three_iff",
       "kind": "theorem",
-      "statement_id": "sha256:3d82d7f6ca94a92ff9fe7e8ef4634892d1dfc30bb020babc4e162226697beb34",
+      "statement_id": "sha256:2b2bc9ffa7ed690b01949a229263c1430cc43c6ca12d7b3fcf1fa610864fa584",
       "line": 581,
       "signature": "theorem cycle_rank_three_iff {n : ℕ} (hn : 3 ≤ n) (a : Fin n → ℝ) (ha : ∀ i, -1 ≤ a i ∧ a i ≤ 1) : (∃ B : Matrix (Fin n) (Fin n) ℝ, B.PosSemidef ∧ B.rank ≤ 3 ∧ (∀ i, B i i = 1) ∧ ∀ i, B i (finRotate n i) = a i) ↔ ∀ F : Finset (Fin n), Odd F.card → (∑ i ∈ F, arccos (a i)) - (∑ i ∈ Finset.univ \\ F, arccos (a i)) ≤ ((F.card : ℝ) - 1) * π"
     },
