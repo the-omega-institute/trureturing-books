@@ -235,6 +235,45 @@ $$
 $$
 因此 \(K_\varepsilon(A)=A\log(1/\varepsilon)/(2\pi)+O_\varepsilon(\log A)\)。例如，保留一半的迹需要 \(A\log 2/(2\pi)+O(\log A)\) 个模态。若 \(k/A\to c>0\)，单个模态的增益还满足 \(A\mu_k(A)\to2\pi e^{-2\pi c}\)。由特征值的顺序，用前后两组各 \(\lfloor hA\rfloor\) 个模态的平均值夹住增益。先固定 \(0<h<c\) 令 \(A\to\infty\)，再令 \(h\downarrow0\)。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9349#issuecomment-7560954236) · [Ky Fan 变分原理](https://doi.org/10.1073/pnas.37.11.760)
 
+### 为什么迹的误差需要对数因子 {#sec-ou-gaussian-tail-trace-deficit}
+
+记 \(d_k(A)=1-e^{-2\pi k/A}-S_k(A)\)。前面的估计给出 \(A\to\infty\) 时对所有 \(k\) 一致的 \(O(\log A/A)\) 上界。为了得到下界，比较 \(P_A\) 的谱与几何比较谱的二阶矩。
+
+::: {.theorem #thm-ou-gaussian-tail-kernel-square title="概率窗上的平方核积分" lean="D5/S3/Analytic/Fourier/CauchyWindowTraceSquare.physical_window_kernel_sq_integral"}
+设 \(A>0\)，令 \(\nu_A\) 为 \([-A,A]\) 上的概率测度 \(dx/(2A)\)。下列两个积分
+$$
+\iint\frac{d\nu_A(x)d\nu_A(y)}{1+((x-y)/2)^2},
+\qquad
+\iint \left|\frac{1}{1-i(x-y)/2}\right|^2\,d\nu_A(x)d\nu_A(y)
+$$
+都等于 \(2\arctan(A)/A-\log(1+A^2)/A^2\)。
+:::
+
+::: proof
+复核的模平方等于实柯西轮廓。在乘积概率测度下，\(t=x-y\) 在 \([-2A,2A]\) 上的密度为 \((2A-|t|)/(4A^2)\)，由平移后两个区间的重叠长度给出。由偶性及代换 \(t=2u\)，积分等于 \((2/A^2)\int_0^A(A-u)/(1+u^2)\,du\)。利用反正切和对数的原函数即得所列公式。
+:::
+
+由于 \(P_A\) 自伴，Parseval 恒等式和 Tonelli 定理把这个积分写成 \(\operatorname{Tr}(P_A^2)=\sum_j\mu_j(A)^2\)。令 \(q=e^{-2\pi/A}\)。比较特征值 \(v_j=(1-q)q^{j-1}\) 的平方和是 \(\tanh(\pi/A)\)，比算子谱的平方和多 \(\Delta_A=(2\log A+2)/A^2+O(A^{-3})\)。分部求和给出
+$$
+\Delta_A+\sum_{j\ge1}(v_j-\mu_j(A))^2
+=2(1-q)\sum_{j\ge1}v_j d_j(A).
+$$
+权重 \(v_j\) 的总和为一，且 \(2(1-q)\sim4\pi/A\)。因此最大秩亏损满足
+$$
+\liminf_{A\to\infty}\frac{A}{\log A}\sup_{k\ge0}d_k(A)\ge\frac{1}{2\pi}.
+$$
+取一个固定的比例秩区间，使几何权重在区间外的总量足够小，再用一致上界控制外部贡献。这样可在该比例秩区间内找到同阶的亏损。
+
+每个预先指定的比例 \(k/A\to c>0\) 也有下界。令 \(\lambda_0=e^{-2\pi c}\)。在傅里叶坐标中，空间窗给出带正弦核的正交投影。跨越零频跳跃的两个固定相邻区间之间，Hilbert–Schmidt 范数的平方以 \(\log A/(2\pi^2)\) 增长。阈值 \(\lambda=e^{-2\pi k/A}\) 给两个区间分配正权重。把跨区间的重叠分解到保留与舍弃子空间，得到
+$$
+\liminf_{A\to\infty}\frac{A}{\log A}d_k(A)\ge\frac{\lambda_0(1-\lambda_0)}{\pi}.
+$$
+固定 \(0<\varepsilon<1\)，把这个结论用于 \(\ell_A=A\log(1/\varepsilon)/(2\pi)\) 附近的秩。当 \(k=\lceil\ell_A+C\log A\rceil\) 时，几何比较值比 \(1-\varepsilon\) 高 \((2\pi\varepsilon C+o(1))\log A/A\)。若 \(C<(1-\varepsilon)/(2\pi^2)\)，足够宽的窗中亏损超过这段差值。因此
+$$
+\liminf_{A\to\infty}\frac{K_\varepsilon(A)-\ell_A}{\log A}\ge\frac{1-\varepsilon}{2\pi^2}.
+$$
+前面的秩上界给出同样的对数级修正。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9362#issuecomment-7563195163)
+
 ### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
 
 令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。
