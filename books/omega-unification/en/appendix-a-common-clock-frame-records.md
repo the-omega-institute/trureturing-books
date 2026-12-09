@@ -27,3 +27,30 @@ The first is the result of conjugating $R_2$ by $R_1$. For the second, the spin 
 Average the preparation over independently drawn rotations about an axis $a$ with the label omitted. The resulting even density depends only on $a\cdot x$. If it is nonconstant, its stabilizer consists precisely of rotations preserving the unoriented line of $a$. Indeed, an additional symmetry would conjugate the axial circle to one with a nonparallel axis. The two generators and their bracket span the rotation Lie algebra and would force a constant density. Rotations reversing the axis already preserve the law by its evenness.
 
 The axial average preserves $\mathbb E[(\widehat a\cdot X)^2]$ for the unit representative $\widehat a$. Integrating the two moment matrices on the 64 cells and contracting with the exact axes gives signed deviations from $1/3$ of about $-9.17873\cdot10^{-5}$ and $+1.57335\cdot10^{-5}$ for $p,q$ at $4597.82$, and $-8.65443\cdot10^{-5}$ and $+1.85524\cdot10^{-5}$ at $4597.83$. The interval replay certifies all four deviations as nonzero. Therefore hidden averaging about $q$ gives the exact classes $\{B,C\}$ and $\{A\}$ on the three physical returns. Hidden averaging about $p$ instead gives $\{A,B\}$ and $\{C\}$. A rotation of angle strictly between zero and $\pi$ preserves an unoriented axis only when it is its own rotation axis. These exact classes also hold after common finite-time spherical heat blur.
+
+## Resolution when the hidden axial registration tilts
+
+Keep the physical comparison fixed and let $a_0$ be its nominal cancelling axis $p$ or $q$. Tilt the hidden axial average to a calibrated axis $a$ at angle $\varepsilon$ from $a_0$. If the relative return has angle $\theta_*$, the two output axes have unoriented separation
+$$
+\beta=2\arcsin(|\sin(\theta_*/2)\sin\varepsilon|).
+$$
+This follows from $a\cdot Qa=1-2\sin^2(\theta_*/2)\sin^2\varepsilon$ for the relative rotation $Q$, with the dot product positive for small tilt. The two physical relative angles are fixed and nonzero here, so $\beta$ and $\varepsilon$ are comparable. At zero tilt the laws agree. At small nonzero tilt, for either calibrated cutoff,
+$$
+H^2\asymp \beta^2\log(1/\beta)
+$$
+with no heat blur. At fixed positive heat width the corresponding order is $\beta^2$. The testing sample size for error at most $\delta<1/4$ is of order $\log(1/\delta)/H^2$.
+
+For the sharp lower bound use the southern latitude $z=-3/4$. Its height under the axial coordinate $u=a\cdot x$ attains a maximum $t_a=-3a_z/4+\sqrt7\,\sqrt{a_x^2+a_y^2}/4$. At the nominal axis this maximum lies at azimuth edge 2 for $p$ and 7 for $q$. The exact interval replay separates its height by more than $0.004$ from other supporting-circle extrema and other grid vertices. The sum of the two adjacent jumps across the latitude has magnitude greater than $0.0002$ at both cutoffs and nominal axes.
+
+In the local coordinates of height $u$ and azimuth $y$ about $a$, the latitude is the graph of a smooth function with a nondegenerate maximum at $y_a$. At $u=t_a-r$ its two roots have the form $y_a\pm K(a)\sqrt r+O(r)$, where $K(a)>0$. Their derivatives in $u$ are $\mp K(a)/(2\sqrt r)+O(1)$ by smooth inversion of the squared local coordinate. The meridian is a smooth azimuth graph, at distance $O(\varepsilon+r)$ from $y_a$. It lies between the roots when $C\beta\le r\le r_0$, for small fixed $r_0$. The two jump contributions then add in the derivative of the azimuth-averaged density. Their certified jump sum makes this derivative have one sign and magnitude at least $c/\sqrt r$. Other crossings contribute bounded derivatives by the certified height separation. A positive fraction of azimuths shift $u$ by between $c\beta$ and $C\beta$ under the relative axial tilt. Integrating the squared change over $C'\beta\le r\le r_0/2$ gives the lower bound.
+
+For the sharp upper bound, the derivative of axial averaging in a horizontal rotation direction is dominated as a measure by the sum of axial averages of edge arclength. This follows by rotating the edge measure formula for the derivative of a step density. The height pushforward of each circular arc is bounded by that of its supporting circle. Its density has at most inverse-square-root singularities at the two extreme heights by the cosine change of variable. The nominal axes are nonparallel to every supporting-plane normal, so the sinusoid amplitudes are uniformly positive nearby. On any closed interior height interval this gives the same inverse-square-root bound on the averaged density derivative. Squaring the displacement estimate outside height bands of width $O(\beta)$ gives $O(\beta^2\log(1/\beta))$. Inside the bands the integrated derivative gives a square-root modulus, and those bands contribute $O(\beta^2)$.
+
+Near each projected pole the nominal axis lies in one meridian and away from every other edge. If $b$ is the dot product of the tilted axis with the meridian normal, then $b=O(\varepsilon)$. At polar radius $r$ the two cell weights are controlled by the fraction of azimuths satisfying $b\cos r+\sqrt{1-b^2}\sin r\cos\phi>0$. Its derivative in $r$ is $O(\varepsilon/r^2)$ for $r\ge C\varepsilon$. The cap $r\le C'\varepsilon$ contributes $O(\varepsilon^2)$ by boundedness. Outside it the squared displacement integrates to $O(\beta^2\varepsilon^2\int_{C'\varepsilon}r^{-3}dr)=O(\beta^2)$. Bounded positive densities then transfer the two-sided squared displacement estimate to Hellinger distance.
+
+At positive fixed heat width $h$, write the smooth even axial density as $g_{i,a,h}(u)$. The Hellinger expansion is
+$$
+H_i^2=\frac{\beta^2}{8}\int_{-1}^1(1-u^2)
+              \left(\frac{d}{du}\sqrt{g_{i,a,h}(u)}\right)^2du+O_h(\beta^3).
+$$
+The horizontal rotation derivative contributes a squared azimuthal sine with mean $1/2$, normalized spherical height has density $1/2$, and Hellinger adds its factor $1/2$. The certified degree-two axial moment remains nonzero nearby and is multiplied by $e^{-6h^2}$ under the heat operator. Hence the integral stays positive, giving the stated quadratic order for fixed $h$.
