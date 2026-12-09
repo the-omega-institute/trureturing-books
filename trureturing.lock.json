@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "13c555578ff0541c64a7c560649eb7989b488d94",
-  "pinned_at": "2026-12-09T10:07:32Z",
+  "commit": "7f990361d4087d6793c81699ed596f39ca041443",
+  "pinned_at": "2026-12-09T11:13:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -36543,6 +36543,19 @@
       "statement_id": "sha256:321cfd4072bc24c4b5cd7da3ab28b7f9bd01e92602b2efbc23079d595a1c30a5",
       "line": 39,
       "signature": "def scalarB (t : ℝ) (a : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 2) (Fin 2) ℂ"
+    },
+    "D5/S3/Quantum/Measurement/ConditionalPreparation/NormalizedSquareTwoCopy.physical_two_copy_iff": {
+      "module": "D5/S3/Quantum/Measurement/ConditionalPreparation/NormalizedSquareTwoCopy",
+      "name": "D5.S3.Quantum.Measurement.ConditionalPreparation.NormalizedSquareTwoCopy.physical_two_copy_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a7ab6167de6113fbb13ef15d48d9640829426667ebf94637045a0081912b1f26",
+      "line": 285,
+      "signature": "theorem physical_two_copy_iff (c : ℝ) : (∃ (m : ℕ) (K : Fin m → Matrix Bit Pair ℂ), ((1 : Matrix Pair Pair ℂ) - ∑ k, (K k)ᴴ * K k).PosSemidef ∧ ∀ p z, (rebit p z).PosSemidef → Conditioned K c p z) ↔ c = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect.boost_pinching_trace_norm_attained": {
       "module": "D5/S3/Quantum/Measurement/Dephasing/FixedPinchingBoostDefect",

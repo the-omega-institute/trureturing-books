@@ -115,6 +115,18 @@ One control distinguishes the same preparations. Apply the preceding section’s
 
 In the [beat model of §39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-2), first retain the diagonal of a real density matrix $\rho$ in the fixed computational basis and multiply its off-diagonal entries by $c$. This gives $F_c(\rho)=c\rho+(1-c)\operatorname{diag}\rho$. The next state is $T_c(\rho)=F_c(\rho)^2/\operatorname{Tr}(F_c(\rho)^2)$, with $c=1-\eta$ supplied by the model. For three rebits, the local product statistics are the expectations of tensor products of three real symmetric single-site observables.
 
+::: {.theorem #thm-ch39-conditional-retained-square title="Exact conditional preparation from two copies" lean="D5/S3/Quantum/Measurement/ConditionalPreparation/NormalizedSquareTwoCopy.physical_two_copy_iff"}
+Take two independently prepared copies of the same real two-level state. One fixed trace-nonincreasing completely positive operation can have positive acceptance probability on every such state and return $T_c(\rho)$ after conditioning precisely when $c=0$.
+:::
+
+::: proof
+At $c=0$, measure the two computational labels, accept equal labels and return the matched state. If the first diagonal probability is $p$, the acceptance probability is $p^2+(1-p)^2$.
+
+For necessity, the two pure basis inputs fix the accepted pure outputs. The three diagonal mixtures with $p=1/3,1/2,2/3$ force every accepted Kraus operator to vanish on the two unequal-label input basis vectors. The input states with diagonal $(1/2,1/2)$ and real off-diagonals $1/4$ and $-1/4$ then have the same accepted output. Their target off-diagonals are $2c/(4+c^2)$ and $-2c/(4+c^2)$. Matching both requires $c=0$. [Exact seven-state replay](https://github.com/the-omega-institute/trureturing-experiments/pull/2358)
+:::
+
+Virtual distillation obtains ratios of observable expectations from copy measurements. The condition above concerns the state actually returned by an accepted operation. [Huggins et al., virtual distillation](https://doi.org/10.1103/PhysRevX.11.041036)
+
 ::: {.theorem #thm-ch39-klein64-sharp-third-site-tomography title="The sharp range of a one-beat readout at fixed real product statistics" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitTomography.sharp_third_Z_tomography_diameter"}
 Among real density matrices with the product statistics of $I_8/8$, the absolute expectation of $Z$ on the third site after the beat is at most $c^2/(2+c^2)$. Two matrices attain a difference of $2c^2/(2+c^2)$, the exact diameter of this set of readouts.
 :::
