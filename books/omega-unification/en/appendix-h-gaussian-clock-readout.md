@@ -102,6 +102,29 @@ For the reverse estimate, truncate $e^{-nu^2}$ to $[-1,1]$. Plancherel and the s
 
 For $A\ge4$, choosing $n=\lceil\log_4 A\rceil$ bounds the error in the limiting squared gain by $(4\pi\lceil\log_4 A\rceil+4)/A^2$. This concerns the limiting gain obtained at each fixed $A$ under the cutoff assumptions above.
 
+### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
+
+Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel
+$$
+C(u,w)=\int_{\mathbb R}\cos\bigl(A(Z+r/2)(u-w)\bigr)\,d\mu(r).
+$$
+For a physical half-width $A>0$, the coordinates $x=Au$ and $y=Aw$ carry the normalized measure $dx/(2A)$.
+
+::: {.theorem #thm-ou-gaussian-tail-signed-covariance title="Mean-centered comparison for the signed gain" lean="D5/S3/Analytic/Fourier/SignedCosineCovariance.abs_norm_signedCovariance_sub_sinc_le"}
+The operator norm satisfies
+$$
+\left|\|C\|-\frac{1+|\operatorname{sinc}(2AZ+Am)|}{2}\right|
+\le \frac{1/3+1/\sqrt5}{8}\,A^2\sigma^2.
+$$
+Here $\operatorname{sinc}(0)=1$, and $\operatorname{sinc}(t)=\sin(t)/t$ for $t\ne0$.
+:::
+
+::: proof
+At offset $m$, the two unit phase vectors are $u\mapsto e^{\pm i A(Z+m/2)u}$. Their overlap is $\operatorname{sinc}(2AZ+Am)$. The two-vector Gram matrix has eigenvalues $1\pm|\operatorname{sinc}(2AZ+Am)|$, and the covariance gives each phase vector weight $1/2$. Centering at $m$ cancels the average linear Taylor term. The remaining kernel is bounded in absolute value by $A^2\sigma^2(u-w)^2/8$. The operator with kernel $(u-w)^2$ has norm $1/3+1/\sqrt5$, obtained from its action on the span of $1,u,u^2$.
+:::
+
+In the positive Gaussian tail of this appendix, $Z=vH^2$ and $R=2vH(\gamma-H)$ for $\gamma>H$, under weights proportional to $m_\gamma e^{-v\gamma^2}$. The strict-tail moment estimate gives $m\to1$ and $\sigma^2\to1$ in the stated cutoff regime. For moments through order two, multiply the density by $r^j$ and apply the same Stieltjes integration by parts, with the right-continuous count at $H$. The smooth normalized moments tend to $j!$ by dominated convergence. [Moment derivation](https://github.com/the-omega-institute/trureturing-books/issues/9196#issuecomment-7533406339) Thus if $A\to0$ and $AZ\to\tau<\infty$, the normalized squared gain tends to $(1+|\operatorname{sinc}(2\tau)|)/2$. The value is $1$ at $\tau=0$ and $1/2$ at $\tau=k\pi/2$ for integers $k\ge1$. In particular, $v=H^{-3/2}$ and $A=H^{-1}$ give gain tending to $1$, while the function $L(A)/2$ from the fixed-width limit tends to $1/2$ along the same widths.
+
 ## A calibrated readout of the matched geometric delay
 
 The matched one-turn and two-turn paths have overlap-clock gap $K\log\rho$. Choose gain $z/(HK\log\rho)$ in the log-clock input and register the one-turn center at zero. The two-turn center is then one in the scaled window. At $A=1$ their limiting normalized squared energies are $\pi/8$ and $\arctan(2)/4$. Their difference is greater than $0.115$, as checked by the interval replay. This is a calibrated energy comparison of the signed tail on a log-clock interval. [Exact overlap-clock gap](appendix-g-zero-pis-signed-pointer.md#ou-zero-pis-literal-seam-turns)

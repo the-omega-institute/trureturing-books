@@ -102,6 +102,29 @@ $$
 
 当 $A\ge4$ 时，取 $n=\lceil\log_4 A\rceil$，极限平方增益的误差至多为 $(4\pi\lceil\log_4 A\rceil+4)/A^2$。这个估计适用于在上述截尾假设下、对各固定 $A$ 取极限所得到的增益。
 
+### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
+
+令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。
+$$
+C(u,w)=\int_{\mathbb R}\cos\bigl(A(Z+r/2)(u-w)\bigr)\,d\mu(r).
+$$
+物理半宽 $A>0$ 时，坐标 $x=Au$、$y=Aw$ 对应归一化测度 $dx/(2A)$。
+
+::: {.theorem #thm-ou-gaussian-tail-signed-covariance title="带符号增益的均值中心化比较" lean="D5/S3/Analytic/Fourier/SignedCosineCovariance.abs_norm_signedCovariance_sub_sinc_le"}
+算子范数满足
+$$
+\left|\|C\|-\frac{1+|\operatorname{sinc}(2AZ+Am)|}{2}\right|
+\le \frac{1/3+1/\sqrt5}{8}\,A^2\sigma^2.
+$$
+这里 $\operatorname{sinc}(0)=1$，当 $t\ne0$ 时 $\operatorname{sinc}(t)=\sin(t)/t$。
+:::
+
+::: proof
+把偏移量取为 $m$ 时，两支载波的单位相位向量为 $u\mapsto e^{\pm i A(Z+m/2)u}$。其内积为 $\operatorname{sinc}(2AZ+Am)$。两个向量的 Gram 矩阵的特征值为 $1\pm|\operatorname{sinc}(2AZ+Am)|$，协方差给每个相位向量的权重为 $1/2$。在均值处展开后，Taylor 一次项的平均为零。剩余核的绝对值至多为 $A^2\sigma^2(u-w)^2/8$。核为 $(u-w)^2$ 的算子范数为 $1/3+1/\sqrt5$，可从它在 $1,u,u^2$ 张成空间上的作用算出。
+:::
+
+本附录的正频高斯尾部取 $Z=vH^2$。对 $\gamma>H$，偏移量为 $R=2vH(\gamma-H)$，权重正比于 $m_\gamma e^{-v\gamma^2}$。在本附录的截尾条件下，严格尾部的矩估计给出 $m\to1$ 和 $\sigma^2\to1$。计算不超过二阶的矩时，将密度乘以 $r^j$，并用相同的 Stieltjes 分部积分，在 $H$ 处取右连续的零点计数。由控制收敛，平滑部分归一化后的各阶矩趋于 $j!$。 [矩估计的推导](https://github.com/the-omega-institute/trureturing-books/issues/9196#issuecomment-7533406339)于是若 $A\to0$ 且 $AZ\to\tau<\infty$，归一化平方增益趋于 $(1+|\operatorname{sinc}(2\tau)|)/2$。在 $\tau=0$ 时极限为 $1$，在 $\tau=k\pi/2$ 且整数 $k\ge1$ 时为 $1/2$。特别地，取 $v=H^{-3/2}$ 和 $A=H^{-1}$，平方增益趋于 $1$，而把同一序列代入固定窗宽极限对应的函数 $L(A)/2$ 得到 $1/2$。
+
 ## 匹配几何钟差的校准读法
 
 共终点的一转和二转有重叠钟差 $K\log\rho$。取对数钟输入的增益为 $z/(HK\log\rho)$，并将一转的中心登记为零。二转在缩放窗口的中心便为一。在 $A=1$ 时，两者归一化平方能量的极限分别是 $\pi/8$ 和 $\arctan(2)/4$。区间复演核验了差值大于 $0.115$。这是在校准对数钟区间上对带符号尾项进行的能量比较。[精确的重叠钟差](appendix-g-zero-pis-signed-pointer.md#ou-zero-pis-literal-seam-turns)

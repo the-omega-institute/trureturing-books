@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d68e25793199fe0b675e0046f2e358c9fe3a8bf2",
-  "pinned_at": "2026-12-09T06:19:49Z",
+  "commit": "306ed810aa58fbdd5c0c02bdd35eb21204861179",
+  "pinned_at": "2026-12-09T07:16:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1133,7 +1133,7 @@
       "module": "D5/S3/Analytic/Fourier/CauchyWindowShort",
       "name": "D5.S3.Analytic.Fourier.CauchyWindowShort.physical_window_operator_short_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:bacc63e31e2152e2c0be2b632c3a8b8c7c99d44c062806913bb83fff04b03623",
+      "statement_id": "sha256:b62342ddca267d3781d0abfb01467a3d41e50f569e2b672270755fdf2bb80f2b",
       "line": 576,
       "signature": "theorem physical_window_operator_short_expansion {A : ℝ} (hA : 0 < A) (hsmall : A ≤ 1 / 2) : 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 - (17 / 560) * A ^ 6 ≤ ‖physicalOperator hA‖ ∧ ‖physicalOperator hA‖ ≤ 1 - A ^ 2 / 12 + 19 * A ^ 4 / 720 + (35 / 1728) * A ^ 6",
       "axioms": [
@@ -1165,6 +1165,19 @@
       "statement_id": "sha256:025fb59352444e3a6f3da2fa86b4371e27f0667d1ec5ac8a5623b3e79e9fd143",
       "line": 24,
       "signature": "theorem smul {f : ℝ → ℂ} (hf : PositiveDefinite f) {a : ℝ} (ha : 0 ≤ a) : PositiveDefinite (fun t => (a : ℂ) * f t)"
+    },
+    "D5/S3/Analytic/Fourier/SignedCosineCovariance.abs_norm_signedCovariance_sub_sinc_le": {
+      "module": "D5/S3/Analytic/Fourier/SignedCosineCovariance",
+      "name": "D5.S3.Analytic.Fourier.SignedCosineCovariance.abs_norm_signedCovariance_sub_sinc_le",
+      "kind": "theorem",
+      "statement_id": "sha256:31439c84e09534ce3cf757e291130240fa44a4e4943398fc188e99a1919a42b8",
+      "line": 457,
+      "signature": "theorem abs_norm_signedCovariance_sub_sinc_le {A : ℝ} (Z : ℝ) (μ : Measure ℝ) [IsProbabilityMeasure μ] (hμ : MemLp (fun r : ℝ => r) 2 μ) : |‖signedCovariance A Z μ‖ - (1 + |Real.sinc (2 * A * Z + A * (∫ r, r ∂μ))|) / 2| ≤ ((1 / 3 + 1 / Real.sqrt 5) / 8) * A ^ 2 * Var[(fun r : ℝ => r); μ]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/XiThetaTransform.source_theta_fourier_eq_xi": {
       "module": "D5/S3/Analytic/Fourier/XiThetaTransform",
@@ -10198,7 +10211,7 @@
       "module": "D5/S3/Fourier/Concentration/FiniteSincCollisionMoment",
       "name": "D5.S3.Fourier.Concentration.FiniteSincCollisionMoment.exists_bounded_tail_window",
       "kind": "theorem",
-      "statement_id": "sha256:71f1ee89d8aeb13147de4e353695e50ac0e18d606da0cb71f3c658706c8f394a",
+      "statement_id": "sha256:0e5809078282b4dd2bc41e979b3cbaf50a157258d9ed50e3199d6e79411f5585",
       "line": 500,
       "signature": "theorem exists_bounded_tail_window {J : Type*} [Fintype J] [DecidableEq J] (g w : J → ℝ) (hw : ∀ j, 0 ≤ w j) (p : ℕ) {N : ℕ} {L H δ : ℝ} (hL : 0 < L) (hN : 0 < N) (hδ : 0 ≤ δ) (hbudget : (3 + Real.pi ^ 2 / 3) * (N : ℝ) * tailCollisionMass g w p (2 / L) < δ ^ (2 * p)) (A : ℝ) : ∃ b ∈ Ioo A (A + 2 * L), ∀ t ∈ Icc b (b + H), |∑ j, w j * Real.sin (g j * t)| < δ + (H / N / 2) * ∑ j, w j * |g j|"
     },
@@ -10206,7 +10219,7 @@
       "module": "D5/S3/Fourier/Concentration/FiniteSincCollisionMoment",
       "name": "D5.S3.Fourier.Concentration.FiniteSincCollisionMoment.sum_bin_mass_sq_le_nearCollisionMass",
       "kind": "theorem",
-      "statement_id": "sha256:71f1ee89d8aeb13147de4e353695e50ac0e18d606da0cb71f3c658706c8f394a",
+      "statement_id": "sha256:0e5809078282b4dd2bc41e979b3cbaf50a157258d9ed50e3199d6e79411f5585",
       "line": 115,
       "signature": "theorem sum_bin_mass_sq_le_nearCollisionMass {I : Type*} (s : Finset I) (x c : I → ℝ) (b : I → ℤ) (r : ℝ) (hc : ∀ i ∈ s, 0 ≤ c i) (hsame : ∀ i ∈ s, ∀ j ∈ s, b i = b j → |x i - x j| ≤ r) : (∑ k ∈ s.image b, (∑ i ∈ s with b i = k, c i) ^ 2) ≤ nearCollisionMass s x c r"
     },
@@ -10214,7 +10227,7 @@
       "module": "D5/S3/Fourier/Concentration/FiniteSincCollisionMoment",
       "name": "D5.S3.Fourier.Concentration.FiniteSincCollisionMoment.tail_moment_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:71f1ee89d8aeb13147de4e353695e50ac0e18d606da0cb71f3c658706c8f394a",
+      "statement_id": "sha256:0e5809078282b4dd2bc41e979b3cbaf50a157258d9ed50e3199d6e79411f5585",
       "line": 447,
       "signature": "theorem tail_moment_comparison {J : Type*} [Fintype J] [DecidableEq J] (g w : J → ℝ) (hw : ∀ j, 0 ≤ w j) (p : ℕ) {L : ℝ} (hL : 0 < L) (center : ℝ) : tailCollisionMass g w p (2 / L) * Real.sin 1 ^ 2 ≤ doubleMean (L / 2) (fun t => ‖complexScore g w t‖ ^ (2 * p)) 0 ∧ doubleMean (L / 2) (fun t => ‖complexScore g w t‖ ^ (2 * p)) center ≤ doubleMean (L / 2) (fun t => ‖complexScore g w t‖ ^ (2 * p)) 0 ∧ doubleMean (L / 2) (fun t => ‖complexScore g w t‖ ^ (2 * p)) 0 ≤ (3 + Real.pi ^ 2 / 3) * tailCollisionMass g w p (2 / L)"
     },
@@ -20945,8 +20958,8 @@
       "module": "D5/S3/Quantum/AURICOmega/GramRankFeatureMap",
       "name": "D5.S3.Quantum.AURICOmega.GramRankFeatureMap.gramRankLE_iff_hasFeatureRank",
       "kind": "theorem",
-      "statement_id": "sha256:d262113575d5c2b34079d92c043ec0b832cc8457866f21cdbfcc5bfd7e51e791",
-      "line": 105,
+      "statement_id": "sha256:844088b2a4e3382f93f909719160d1ee2f225bc5079d05dc6f6222fc0e84c4bb",
+      "line": 62,
       "signature": "theorem gramRankLE_iff_hasFeatureRank {M : Type*} (C : TernaryComparison M) (r : ℕ) : C.GramRankLE r ↔ C.HasFeatureRank r"
     },
     "D5/S3/Quantum/AURICOmega/HopfTransport/DescentRefutation.result": {
