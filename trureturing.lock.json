@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "47dc72ab1283d9784e37c7c28ba7f14b1456a7fb",
-  "pinned_at": "2026-12-09T20:50:49Z",
+  "commit": "a94b478c086b849696f780d9036ed9368fb7c837",
+  "pinned_at": "2026-12-09T21:44:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2218,6 +2218,32 @@
       "statement_id": "sha256:bb11e92aab6a6e9fb853df7c76f629585e8f2572898c6aefd28486ac781c005b",
       "line": 106,
       "signature": "theorem weighted_quartic_moving_cap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (offset : ℝ) (opt : ℝ × ℝ → ℝ × ℝ) (hopt : ∀ p ∈ Ioc (0 : ℝ) 1 ×ˢ Iic α, opt p ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - p.2) p.1 z.1 z.2) legalRatios (opt p)) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceExpansion.weighted_tolerance_expansion": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceExpansion",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceExpansion.weighted_tolerance_expansion",
+      "kind": "theorem",
+      "statement_id": "sha256:4bfa3a78369d6d7e1c915385a4fa74890833706ca498d37457f5606373081ffc",
+      "line": 494,
+      "signature": "theorem weighted_tolerance_expansion {γ η t p : ℝ} (hγ : 0 < γ) (hη : 0 < η) (hη' : η ≤ 1 / 32) (ht : t ∈ Ioc (0 : ℝ) 1) (hp : p ∈ Icc (0 : ℝ) 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShare.weighted_anchor_transfer_at_one": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShare",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceShare.weighted_anchor_transfer_at_one",
+      "kind": "theorem",
+      "statement_id": "sha256:98554c2da2d5a940debb4c8de9ea3d33d5e4645cb878294c13b393ff11bec85c",
+      "line": 127,
+      "signature": "theorem weighted_anchor_transfer_at_one {γ η : ℝ} (hγ : 0 < γ) (hη : 0 < η) (hη' : η ≤ 1 / 168) : let innerOnly",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
