@@ -121,10 +121,12 @@ As the anchor tolerance decreases, the optimal design approaches the boundary id
 
 ::: {.theorem #thm-app-m-nyman-vanishing-anchor title="Uniform estimates as anchor tolerance vanishes" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedVanishingAnchor.weighted_vanishing_anchor_estimates"}
 Fix outer tolerance $\gamma>0$ and take $\alpha=\gamma\eta^3$, $\beta=0$, and $0<\eta\le1/168$. At any scale $0<t\le1$ let $(x,y)$ be an optimal design and $m$ its cost. Set $L=4(1+\sqrt{1-t})$, $B=L(1-t/4)$, and $r=(4/(1+\sqrt{1-t}))^{1/3}$. Then $y=1$ and
+
 $$
 (x/\eta-r)^2\le31000\eta,\qquad
 \left|\frac{m/\gamma-L}{\eta}-\frac32Br\right|\le3280\eta.
 $$
+
 :::
 
 The estimates give the leading inner-ratio and cost laws uniformly over the full scale interval. The cost on $y=1$ has competing terms of order $x$ and $\eta^3/x^2$ near $x=0$. With $u=x/\eta$, the leading normalized excess is $(8-2t)/u^2+Bu$. The exact scalar identity bounds the rescaled minimizing ratio inside a fixed positive interval, and the excess of the leading profile controls $(u-r)^2$ there.

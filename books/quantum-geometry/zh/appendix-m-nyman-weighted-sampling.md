@@ -121,10 +121,12 @@ $$
 
 ::: {.theorem #thm-app-m-nyman-vanishing-anchor title="锚点公差趋零的统一估计" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedVanishingAnchor.weighted_vanishing_anchor_estimates"}
 固定外读数公差 $\gamma>0$，取 $\alpha=\gamma\eta^3$、$\beta=0$ 和 $0<\eta\le1/168$。对每个尺度 $0<t\le1$，取最优设计 $(x,y)$，记其代价为 $m$。令 $L=4(1+\sqrt{1-t})$、$B=L(1-t/4)$、$r=(4/(1+\sqrt{1-t}))^{1/3}$，则 $y=1$ 且
+
 $$
 (x/\eta-r)^2\le31000\eta,\qquad
 \left|\frac{m/\gamma-L}{\eta}-\frac32Br\right|\le3280\eta.
 $$
+
 :::
 
 这两个估计在整个尺度区间上给出内侧比例与最优代价的统一首项。在外侧比例 $y=1$ 且 $x$ 接近零时，代价中有 $x$ 阶和 $\eta^3/x^2$ 阶的两项。用 $u=x/\eta$ 表示，归一化超额的首项为 $(8-2t)/u^2+Bu$。原代价的标量恒等式把最优的 $u$ 限制在一个固定的正区间内，首项函数在该区间内的代价超额控制 $(u-r)^2$。
