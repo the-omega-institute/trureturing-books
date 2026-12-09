@@ -518,6 +518,22 @@ Nondegeneracy in dimension $4$ gives a symplectic Darboux isomorphism from $U$ t
 
 Two scope boundaries keep [@thm-doily-negative-line-parity] sharp (see [Appendix G](appendix-g.md) for the broader stabilizer and contextuality synthesis). First, an odd number of negative lines in the 15-point doily $W(3,2)$ does **not** yield a noncontextual-valuation contradiction simply by multiplying all $15$ line equations together: in the full doily, every point lies on **$3$ lines** (an odd incidence degree rather than $2$), so multiplying all $15$ lines leaves $\prod_v \nu(v)^3 = \prod_v \nu(v)$ uncancelled; [@thm-doily-negative-line-parity] proves the intrinsic symplectic parity invariant `Odd (negativeLines U).card`, whereas the valuation impossibility above comes from the standalone degree-$2$ Peres–Mermin 9-point subgrid calculation. Second, Kochen–Specker contextuality across overlapping commuting contexts obstructs global noncontextual truth-value assignments to noncommuting observables; it neither contradicts ambient unitary reconstruction from a single state family's positive-semidefinite Gram matrix $G = A^* A$ nor reduces to geometric Gram incompatibility ($\det G < 0$).
 
+**Which contexts can a best classical assignment miss?** The 15 line equations share the same 15 point values. Use an edge of the complete graph on six vertices for each point and a perfect matching for each line. Each split of the six vertices into two triples gives a grid of six crossing matchings. A ruling is a triple of these matchings that share no edge. Each grid has two rulings.
+
+::: {.theorem #thm-doily-optimal-assignments title="Exact mismatch patterns and optimal assignments in one doily" lean="D5/S3/Quantum/Contextuality/DoilyOptimalAssignments.result"}
+For the 15 labeled contexts, encode the point valuation by a binary vector $x$ and the quantum line signs by a binary vector $s$. If the quantum signs have odd parity in each of the ten grids, the attainable mismatch sets are exactly those that meet every grid oddly. There are 1,024 such sets and each has exactly 32 labeled point valuations.
+
+At least three contexts are missed. A set of three occurs exactly when it is one of the two rulings of one grid. There are 20 distinct optimal sets and 640 optimal labeled valuations. The standard two-qubit Pauli doily gives the stated incidence model and satisfies the odd-grid hypothesis. Flipping a representative sign along with the assigned value at that point preserves every mismatch.
+:::
+
+::: proof
+Let $A$ add the point bits along each line and let $G$ add the line bits in each grid. Then the mismatch is $s+Ax$. Each point occurs twice or zero times in each grid, so $GA=0$. The incidence equations give $\ker G=\operatorname{im}A$ and exactly five free binary coordinates in $\ker A$. Thus grid parity is sufficient, and each attainable set has $2^5$ assignments.
+
+A missed line belongs to four grids. Three misses give twelve grid incidences and force one grid to contain all three and each other grid one. Two lines sharing a point in the first grid would lie together in a second grid, so the missed lines are disjoint. Conversely, each pair of lines in a ruling has its own grid as their only common grid. The nine remaining incidences go one apiece to the other grids. Every ruling therefore meets all the odd checks. The full proof is checked by the Lean kernel.
+:::
+
+A best valuation satisfies twelve of the fifteen constraints. This strengthens the one-grid contradiction by identifying every way to place the three misses across one full labeled doily. The contextuality degree three is established in [Muller et al., Proposition 1](https://arxiv.org/html/2206.03599v2#S2.SS3). The grid incidence and ruling necessity also appear in [Li, Gupta and Ganesh, §4](https://arxiv.org/html/2610.26465v1#S4).
+
 ::: {.remark #rem-gram-hairy-ball-literature title="Hairy Ball and Hopf Obstructions: Literature Sources and Scope Summary (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** Classical sources and scope boundaries for the differential topology, geometric phase, and causal philosophy used in Sections 1, 3, and 4 (with explicit formulas already stated in [@rem-berry-pancharatnam-holonomy-literature] and [@rem-hopf-dirac-monopole-literature]):
 
