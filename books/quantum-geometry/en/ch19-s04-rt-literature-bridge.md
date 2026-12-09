@@ -230,6 +230,23 @@ Unique coverage of $X\times Y$ by the rectangles $I_t\times J_t$ routes each inp
 
 The exact width concerns this constructed operator $U$: it needs precisely $|T_+|$ product terms. Whether another unitary with the same local dimensions admits fewer terms is a separate question. No physical swap is composed with the operator to transfer the result to a different local operator-Schmidt partition.
 
+::: {.theorem #thm-bridge-square-block-small-partitions title="Exact square-block counts through four" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.small_budget_iff"}
+Let $X,Y$ be nonempty finite sets. Partition $X\times Y$ into Cartesian blocks $I_t\times J_t$ of equal side cardinalities $|I_t|=|J_t|$, counting only nonempty blocks. Up to exchanging the two dimensions and multiplying both by a positive integer, the pairs with minimum block count at most four are exactly those in the table.
+
+| Minimum block count | Dimension pairs |
+| :--- | :--- |
+| 1 | $(1,1)$ |
+| 2 | $(1,2)$ |
+| 3 | $(1,3),(2,3)$ |
+| 4 | $(1,4),(2,5),(3,4),(3,5)$ |
+:::
+
+::: {.proof #pf-bridge-square-block-small-partitions}
+Write $a=|X|<b=|Y|$. If no block contains all $a$ rows, every column lies in at least two blocks. Each block contributes equally many row and column incidences, so there are at least $2b>2a$ row incidences. Some row lies in at least three blocks. Each column shares exactly one block with that row and needs another block outside its block set. With four blocks there is room for at most one such block. That block must contain all $b$ columns and would need $b$ rows. Thus a block contains every row and spans exactly $a$ columns.
+
+The other blocks avoid those columns. Removing the square leaves dimensions $a$ and $b-a$ and uses one fewer block. Restoring it extends any partition of the remainder. A square needs one block. Starting with a square and restoring up to three strips gives the table, with each pair at the first count where it appears.
+:::
+
 ::: {.example #ex-bridge-rectangular-partition-5-6 title="A thirty-dimensional unitary requiring exactly five terms"}
 Take $X=\{0,1,2,3,4\}$ and $Y=\{0,1,2,3,4,5\}$, partitioned into the five rectangles below:
 
@@ -270,6 +287,14 @@ $$
 Using these as realignment row indices, and reversing each coordinate pair for the column indices, gives an actual $5\times5$ identity submatrix. The five blocks also supply a five-term decomposition, so the lower bound is attained.
 
 This is a thirty-dimensional unitary requiring exactly five terms on the displayed original local partition. It supplies a five-term realization in these dimensions. Whether a different unitary of the same dimensions admits four terms remains open here; the example does not determine the global minimum term count over all such unitaries.
+:::
+
+::: {.theorem #thm-bridge-square-block-five-by-six title="The five-block routing minimum at dimensions five and six" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.minimum_five"}
+A square Cartesian partition of a $5\times 6$ grid has at least five nonempty blocks. A partition with five exists.
+:::
+
+::: {.proof #pf-bridge-square-block-five-by-six}
+The ordered ratio $6/5$ does not occur in the table. The displayed example attains five using two side-three squares and three side-two squares. By [@thm-bridge-rectangular-partition], five is therefore the minimum exact product rank among the unitaries produced by this routing construction on those local spaces. The question for general unitaries of the same local dimensions remains open here.
 :::
 
 ::: {.theorem #thm-bridge-nonspanning-five-blocks title="The first exceptions to removing a full-side square" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/FiveSquareNonspanning.nonspanning_iff"}
