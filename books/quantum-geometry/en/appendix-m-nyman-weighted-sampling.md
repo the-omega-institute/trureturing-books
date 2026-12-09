@@ -106,7 +106,7 @@ $$
 
 :::
 
-Expand the numerator and denominator of the exact stationarity quotient for $q(\delta)/\delta$ to degree two along the analytic branch $X(\delta)$ that agrees with the optimal inner depth for $\delta>0$. The baseline inner stationarity equation cancels $X''(0)$. The first derivative contributes through $A''(x_0)a=1/(2s)$, where $A$ is the scale-one inner cost function with $A(x_0)=A_0$.
+Expand the numerator and denominator of the exact stationarity quotient for $q(\delta)/\delta$ to degree two along the analytic branch $X(\delta)$ that agrees with the optimal inner depth for sufficiently small positive $\delta$. The baseline inner stationarity equation cancels $X''(0)$. The first derivative contributes through $A''(x_0)a=1/(2s)$, where $A$ is the scale-one inner cost function with $A(x_0)=A_0$.
 
 ::: {.theorem #thm-nyman-weighted-quadratic-threshold-slack title="Strict slack on the quadratic equality path" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_quadratic_threshold_slack"}
 For each scale $u\in(0,1]$ and $\delta\le\alpha$, let $(x_u(\delta),v_u(\delta))$ be the optimal design for the original weighted problem over $0<x<v\le1$ at outer tolerance $\alpha-\delta$, and let $m_u(\delta)$ be its attained cost. Use the same positive $\alpha,\beta$ and baseline $x_0=x_1(0)$. With $r(\delta)=C\delta+E\delta^2$ and $t(\delta)=1-r(\delta)^2$, every sufficiently small positive $\delta$ satisfies
