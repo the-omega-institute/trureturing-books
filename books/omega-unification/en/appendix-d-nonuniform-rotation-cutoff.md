@@ -117,3 +117,45 @@ Integer convexity gives the exact cube minimum \(s_b\) by moving a tick from a l
  \frac{(N-m)G(M'/(N-m))}{N G(M/N)}\longrightarrow1 .
 \]
 Use continuity for a positive finite limit of \(M/N\), \(G(x)=x\) near zero, and \(G(x)/x^3\to1\) for divergence. Thus the phase density comparison with \(x^3/12\) applies at scale \(T_b\). Its strictness supplies the criterion for ratio one.
+
+### Three quaternion instructions for the balanced Cayley clock {#balanced-cayley-quaternion-clock}
+
+For positive integers \(M,N\) and a rational total angle \(\theta=a/b\) with \(b>0\), three ordered instructions generate the balanced schedule and multiply the spinor by its Cayley factors. The program uses the first-enabled model of [quaternion Ω-FRACTRAN](../../omega-math/en/ch16-omega-fractran-and-nonabelian-stack.md). In the Gaussian integer plane inside the integer quaternions, \((A,p)\) sends \(X\) to \(XA/p\) when \(p\) divides both coordinates of \(XA\).
+
+Write \(M=Nq+r\) with \(0\le r<N\). For a tick count \(k\in\{q,q+1\}\), reduce the pair \((2bM,ak)\) to coprime integers \((x_k,y_k)\) with \(x_k>0\). Set \(h_k=2\) when both are odd and \(h_k=1\) otherwise, and put
+\[
+ V_k=\frac{(x_k+i y_k)^2}{h_k},\qquad
+ D_k=\frac{x_k^2+y_k^2}{h_k}.
+\]
+Then \(V_k\) has integral coordinates, \(|V_k|=D_k>0\), and \(V_k/D_k\) is the Cayley factor for the angle \(\theta k/M\). Each \(D_k\) is odd by the parity reduction. Every prime \(p\equiv3\pmod4\) is coprime to \(D_k\). Indeed, \(p\mid x_k^2+y_k^2\) would force either a square root of \(-1\) modulo \(p\) or a common divisor of \(x_k,y_k\). This permits the fixed register primes \(2,3,7,11,19\) for all rational angles.
+
+Start at \(2\cdot19^N\) and use the ordered list
+\[
+ (3\cdot7^r11^q,38),\qquad
+ (22V_{q+1},3\cdot7^N),\qquad
+ (2V_q,3).
+\]
+Let \(J_j=\lfloor jM/N\rfloor\), \(k_j=J_j-J_{j-1}\) and \(W_j=\prod_{\ell=1}^{j}V_{k_\ell}\), with \(W_0=1\). After \(j\) returns to control prime 2, the state is
+\[
+ X_j=2\cdot19^{N-j}\cdot7^{jr\bmod N}\cdot11^{J_j} W_j .
+\]
+The squared norms of \(W_j\) and each \(V_k\) are coprime to all register primes. For each register prime, the quaternion payload therefore has a coordinate coprime to that prime, and the exponent in the scalar registers determines coordinatewise divisibility by any power of that prime.
+
+For \(j<N\) the first instruction consumes one factor of 19 and sets control prime 3. It adds \(r\) to the exponent of 7 and \(q\) to the tick count at 11. The second instruction opens exactly when the new exponent of 7 reaches \(N\), in which case it subtracts \(N\), adds one tick, and appends \(V_{q+1}\). Otherwise the third instruction appends \(V_q\) with no carry. Both instructions return to control prime 2. This proves the invariant by induction. At \(j=N\), the first instruction lacks a factor of 19 and the other two lack control prime 3, so the run halts after exactly \(2N\) transitions. At each return half the exponent of 11 in \(|X_j|^2\) is \(J_j\), and \(X_j/|X_j|=\prod_{\ell\le j} V_{k_\ell}/D_{k_\ell}\) gives the signed spinor.
+
+The prime 19 matters for this choice of registers. If it is replaced by 5, take \(M=7,N=3,\theta=4\). Then \(V_2=33+56i\) and \(V_3=13+84i\), so \(V_2V_3\) has both coordinates divisible by 5. The intended terminal payload \(V_2^2V_3\) lets the first instruction fire again. An exact coordinatewise replay with prime 19 checked all returns and halting for 9,216 clocks and 230,400 transitions, including zero ticks and signed rational angles.
+
+Put \(w_\ell=k_\ell/M\) and let \(\Phi_j=\sum_{\ell\le j}2\arctan(\theta w_\ell/2)\) be the unwrapped angle of the return. Its deviation from the uniform clock is
+\[
+ \theta j/N-\Phi_j
+ =\frac{\theta}{M}\{jM/N\}
+   +\sum_{\ell\le j}\bigl(\theta w_\ell-2\arctan(\theta w_\ell/2)\bigr).
+\]
+Each nonzero term has the sign of \(\theta\). For real \(y\), the absolute value of \(y-2\arctan(y/2)\) is at most \(|y|^3/12\), by integrating \(t^2/(4+t^2)\). The largest fractional part over the returns is \((N-\gcd(M,N))/N\). Thus the supremum of the absolute deviation at all returns, and on the affine interpolation of the unwrapped phase between successive returns, is bounded by
+\[
+ \frac{|\theta|(N-\gcd(M,N))}{MN}
+ +\frac{|\theta|^3}{12}s_b .
+\]
+The first term vanishes at the final return. The signed spinor chord is at most the absolute phase error.
+
+For a real input angle, use a rational calibration \(\widehat\theta\). Each Cayley angle as a function of its input has derivative \(w_\ell/(1+(\theta w_\ell/2)^2)\), and the prefix weights sum to at most one. The calibration therefore changes any return phase and its affine interpolation by at most \(|\widehat\theta-\theta|\). On a retained zero window with \(\theta=\omega\Gamma\), uniform calibration error \(\varepsilon\) changes the square root of the conditional mean squared endpoint chord error by at most \(\varepsilon\), by the \(L^2\) triangle inequality. The exact arithmetic applies to the calibrated input. The actual-ordinate asymptotics above supply the spectral estimate under RH.
