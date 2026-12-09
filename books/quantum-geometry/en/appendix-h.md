@@ -100,7 +100,7 @@ Finiteness caveat: finiteness of $Y$ is strictly indispensable. On the countably
 Returning to an arbitrary (not necessarily finite) state carrier $X$: whenever two states $x, x' \in X$ generate identical infinite readout sequences $\operatorname{completeItinerary}(F, q)(x) = \operatorname{completeItinerary}(F, q)(x')$, distinguishing between $x$ and $x'$ adds zero predictive power for future readouts. Quotienting $X$ by complete-itinerary equivalence yields the **predictive completion quotient** together with its canonical projection:
 
 $$
-\operatorname{CompletedState}(F, q) \;:=\; X \big/ \ker\bigl(\operatorname{completeItinerary}(F, q)\bigr), \qquad
+\operatorname{CompletedState}(F, q) \;:=\; X / \ker\bigl(\operatorname{completeItinerary}(F, q)\bigr), \qquad
 \operatorname{completionProjection}(F, q) : X \to \operatorname{CompletedState}(F, q),\quad x \longmapsto [x].
 $$
 
