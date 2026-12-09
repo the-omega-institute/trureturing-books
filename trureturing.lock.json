@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9795781f1354bff4f15bcc6cfada5bbf48003cb2",
-  "pinned_at": "2026-12-09T00:43:32Z",
+  "commit": "63185f022feaf2e0fd83ec4ad53ca657f4ea77f2",
+  "pinned_at": "2026-12-09T01:35:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2015,6 +2015,19 @@
       "statement_id": "sha256:a2915c1bea85f7d1c72ff87bdd5ee8566c2cedfee7492be616839b92144c6e5c",
       "line": 361,
       "signature": "theorem weighted_optimizer_root_analytic {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : ∃ branch : ℝ → ℝ × ℝ, AnalyticAt ℝ branch 0 ∧ branch 0 = ((opt 0).1, 0) ∧ branch =ᶠ[𝓝[>] (0 : ℝ)] fun δ => ((opt δ).1, Real.sqrt (1 - (opt δ).2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAttainedValue.weighted_attained_value_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTransitionAttainedValue",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTransitionAttainedValue.weighted_attained_value_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:a10a4e1ed49f16b5e2ad72b035e314fdd0ea35972c7e2f9c7a171296c0087ff4",
+      "line": 326,
+      "signature": "theorem weighted_attained_value_curvature {α β ε : ℝ} (hα : 0 < α) (hβ : 0 < β) (hε : 0 < ε) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Ioo (-ε) ε, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
