@@ -143,6 +143,7 @@
       - [Segmented Octant Clocks and Prime Readouts](appendix-g-octant-path-clock-readouts.md)
         - [Finite Zero Tables and Trigram Gate Moments](appendix-g-finite-trigram-channel-moments.md)
       - [Exact Calibration at the S-Arc Junction](appendix-g-s-arc-junction-calibration.md)
+      - [Native Midpoint and Cayley Route Calibration](appendix-g-native-seam-cayley-calibration.md)
       - [Recovering Native Path Mixtures from Clocks and Phases](appendix-g-native-path-mixture-recovery.md)
       - [Guarded Phase Returns on the S Arc](appendix-g-s-arc-guarded-phase-return.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)
