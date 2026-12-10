@@ -751,32 +751,32 @@ The bounded-shift profile theorem, applied at a fixed cutoff shift $\delta$, giv
 Put $m_\infty(B)=\min_{B(z)\le B}\int_0^\infty e^{-v/2}|R_z(v)|\,dv$, where the controls have real output and $B(z)$ is their total dimensionless energy. The finite-budget compactness argument also applies to this weighted $L^1$ norm.
 
 **Budget transition.** For $0\le B\le2$,
-$
+$$
  m_\infty(B)=8(1-\sqrt{B/8})^2,
  \qquad z_+(t)=z_-(t)=-\sqrt{B/2}\,e^{-t/2}
-$
+$$
 is the unique minimizing pair. As $h\downarrow0$,
-$
+$$
  m_\infty(2+h)=2-h+\frac{16\sqrt6}{5}h^{5/2}+o(h^{5/2}).
-$
+$$
 For every minimizing pair at $B=2+2d^2$, the rescaled output $d^{-4}R_z(du)$ converges locally uniformly to $u^4/96-u^2/2$ on $u\ge0$.
 
 Put $\psi(t)=e^{-t/2}$, $a_\pm=\|z_\pm\|_2$, $\ell_\pm=\int z_\pm\psi$, $\beta=a_+^2+a_-^2$, and $p=a_++a_-$. Absolute Fubini gives the signed integral
-$
+$$
  L(z)=\int_0^\infty e^{-v/2}R_z(v)\,dv
  =8(1+\ell_+/2)\overline{(1+\ell_-/2)} .
-$
+$$
 For the budgets considered here $a_\pm\le\sqrt B<2$. Both factors before conjugation have positive real parts, so their real product after conjugation is positive. Using $|1+\ell_\pm/2|\ge1+\operatorname{Re}\ell_\pm/2\ge1-a_\pm/2$ gives
-$
+$$
  L(z)\ge8(1-a_+/2)(1-a_-/2)=4-\beta+(p-2)^2 .
-$
+$$
 If $B\le2$, then $p\le\sqrt{2B}\le2$. Thus $L(z)\ge4-B+(2-\sqrt{2B})^2=8(1-\sqrt{B/8})^2$. Equality forces $\beta=B$, $a_+=a_-$ and $z_\pm=-a_\pm\psi$. These controls have $1+z_\pm\ge0$, so their output is nonnegative and attains the bound.
 
 For $B=2+2d^2$ try $z_\pm=-(1\pm d)\psi$. Then $L(z)=4-B$ and $R_z=R_*-d^2U$, with $R_*$ and $U$ the triangle integrals of $(1-\psi(x))(1-\psi(t))$ and $\psi(x)\psi(t)$, respectively. For $v\le1$, $R_*(v)\ge v^4/384$ follows from $1-\psi(t)\ge t/4$, and $U(v)\le v^2/2$. For $v\ge1$, $R_*(v)\ge1/384$ and $U(v)\le4$. The negative part is therefore supported in $[0,14d]$ for small $d$. On compact $u$-intervals,
-$
+$$
  d^{-4}\bigl(R_*(du)-d^2U(du)\bigr)\longrightarrow
  q(u)=u^4/96-u^2/2.
-$
+$$
 This follows by substituting $x=dx'$, $t=dt'$ in the triangle integral and expanding $\psi$. Since $\int e^{-v/2}|R_z|=L(z)+2\int e^{-v/2}(-R_z)_+$, the trial gives $m_\infty(B)\le4-B+2d^5\int_0^\infty(-q)_++o(d^5)$.
 
 For any minimizer the same estimate shows $B-\beta=O(d^5)$, $(p-2)^2=O(d^5)$ and $L(z)-8(1-a_+/2)(1-a_-/2)=O(d^5)$, as each is a nonnegative part of the excess over $4-B$. Both lower factors stay bounded away from zero, so the product gap implies $\operatorname{Re}\ell_\pm+a_\pm=O(d^5)$. Thus $\|z_\pm+a_\pm\psi\|_2^2=2a_\pm(\operatorname{Re}\ell_\pm+a_\pm)=O(d^5)$. Also $(a_+-a_-)^2=2\beta-p^2=4d^2+O(d^{5/2})$. After interchanging the controls if needed, $a_\pm=1\pm d+o(d)$. The interchange conjugates the output and hence preserves it. Under the rescaling $x\mapsto dx$, the factors $d^{-1}(1+z_\pm(dx))$ converge in local $L^2$ to $x/2\mp1$, since their errors relative to the exponential approximations are $O(d^{-3/2}d^{5/2})$ in $L^2$ on each compact interval. Cauchy–Schwarz on the triangles yields the stated locally uniform limit.
