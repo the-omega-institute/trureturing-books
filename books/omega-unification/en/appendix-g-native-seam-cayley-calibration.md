@@ -193,3 +193,50 @@ The rescaled length excess of the broken route over the direct minimum is greate
 ### Signed prime-window readout at the join
 
 In the local angular frame the incoming and outgoing forward tangent dots with the angular unit vector differ by $(p_{01}-p_{12})/f(\lambda_1)>3/1000$. The direct geodesic has equal one-sided dots at the same latitude. The [prime-two parity calibration](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime) reads those dots through a common pair of isolated prime windows. The incoming expectation exceeds the outgoing expectation by more than $\Delta/2000$ for $\Delta=Y_0-Y_1>0$, so absolute raw expectation errors below $\Delta/4000$ preserve the strict sign. RH gives the paired critical-line spectral representation of these same window expectations.
+
+## The signed first variation at the symmetric native seed {#native-seam-first-variation}
+
+**MODEL / ARGUED / CERT.** Use the exact round subdivision family for $6006$ and $154\to2730$ in the fixed arc-body frame. Write the canonical seed as $v=(1,t(s),r(s))$, with $r(s)=-e^{-s}$. The analytic solution $t(0)=0$ of $1-rt-t^3+r^3=0$ exists since the partial derivative in $t$ at the symmetric seed is one. Use the unit normalization and the same physical frame as in the [asymmetric Clairaut test](#native-asymmetric-clairaut). The strict regular-belt, tip-exclusion and turn-exclusion bounds at the symmetric seed persist for sufficiently small $|s|$. In particular the two single-leg turn bounds at $s=0$ are at least $\sqrt2\arccos(f(b)/f(0))>\pi/(2\sqrt2)$ for $b=\pi/6$. This exceeds their angular distance $\arccos(-1/3)/2<\pi/3$. The full arc has the strict turn bound from the symmetric case. Each minimum thus stays latitude-monotone and has an analytic momentum root, since the derivative of its angular advance with respect to momentum is positive and the root at zero stays strictly below the endpoint radii.
+
+### Reflection and the first variation
+
+Reciprocity $r(-s)=1/r(s)$ interchanges the first and third canonical coordinates, followed by a change of sign in the unit representative. Indeed $t(-s)=t(s)/r(s)$ by uniqueness, and the unit representative transforms by $(x,y,z)\mapsto(-z,-y,-x)$. With $v,Uv,Gv$ the three canonical vertices, the transformation reverses their order in the latitude and angular-distance data and negates the latitudes. This follows by multiplying the matrices of $U,G$ in the canonical basis and comparing the three pairwise dots and the axial components. Thus the two small-leg momenta interchange, the direct momentum is even, the signed momentum jump is odd, and the length excess is even.
+
+Write $K(\lambda,p)=p/[f(\lambda)\sqrt{f(\lambda)^2-p^2}]$ in twice the induced metric, with $f(\lambda)=\cos\lambda-1/\sqrt2$ and $F=f(0)$. Let $p_*$ be the common momentum at the symmetric seed. Define
+
+$$
+\int_0^b K(\lambda,p_*)\,d\lambda=\frac{\arccos(-1/3)}2,\qquad
+M=\int_0^b \frac{f(\lambda)}{(f(\lambda)^2-p_*^2)^{3/2}}\,d\lambda ,
+$$
+
+$$
+D=\frac{13}{3\sqrt2}-\frac{K(b,p_*)}{2\sqrt3}-\frac32K(0,p_*).
+$$
+
+The derivative of the pure imaginary seed before normalization is $(0,-3,1)$. In the physical mounting the latitude derivatives at the three vertices are $1/(2\sqrt3),-3/2,1/(2\sqrt3)$. For each angular distance first subtract the product of the axial normal components from the signed spinor dot, then divide by the product of the two latitude cosines. Differentiation gives angular derivatives $13/(3\sqrt2),-13/(3\sqrt2),0$ for the first, second and direct arms. On the first leg, differentiation of the two moving integration limits at fixed momentum contributes $K(b,p_*)/(2\sqrt3)+(3/2)K(0,p_*)$. Thus the first momentum has derivative $D/M$, the second has derivative $-D/M$, and the direct momentum has derivative zero.
+
+Let $\delta(s)$ be the native intermediate azimuth minus the azimuth of the direct minimum at that latitude. Since the direct momentum has zero first derivative, differentiating this difference gives $\delta'(0)=D$. Reflection makes both $\delta(s)$ and the momentum jump odd. It follows that
+
+$$
+\delta(s)=D s+O(s^3),\qquad p_{01}(s)-p_{12}(s)=\frac{2D}{M}s+O(s^3).
+$$
+
+The signed gap opens on every sufficiently small nonzero perturbation. The direct route keeps the same terminal native operator throughout the family.
+
+### Quadratic length loss and prime-window response
+
+At a given intermediate latitude, regard the summed lengths of the two unique monotone geodesics as a function of the intermediate azimuth. Its minimum occurs at the direct crossing. The first derivative is the difference of the two momenta. At the symmetric seed the second derivative is $2/M$, since each angular derivative of momentum is $1/M$. Taylor expansion at the minimizing azimuth with displacement $\delta(s)$ gives the coefficient $D^2/M$. Reflection eliminates the cubic term. For the lengths in twice the induced metric this gives
+
+$$
+L_{01}+L_{12}-L_{02}=\frac{D^2}{M}s^2+O(s^4).
+$$
+
+The replay brackets $p_*$ between $0.092240$ and $0.092243$ by monotone Darboux sums with Arb outward interval arithmetic. It gives $0.0699<D<0.0701$, $12.72<M<12.73$, $0.0109<2D/M<0.0111$ and $0.00038<D^2/M<0.00039$ in this normalization. The symbolic check verifies the latitude and angular derivatives and the exact reflection identities.
+
+The signed difference between the incoming and outgoing tangent dots with the angular unit vector is $(p_{01}-p_{12})/f(\lambda_1)$. The join radius is even under reflection. For the two isolated prime-two windows with contrast $\Delta=Y_0-Y_1>0$, the outgoing expectation minus the incoming one therefore equals
+
+$$
+-\frac{\Delta D}{3MF}s+O(s^3).
+$$
+
+Use the unit-circle Cayley calibration supplied by the frozen RH theorem. One choice of preparation at nonzero signed zero ordinate $\gamma$ is $s=2\arctan(1/(2\gamma))$. Then the signed window response is $-\Delta D/(3MF\gamma)+O(|\gamma|^{-3})$, while the rescaled length loss is $D^2/(M\gamma^2)+O(|\gamma|^{-4})$. The sign of the spectral calibration reverses the tangent witness and leaves the length loss even. For the original metric divide the length coefficient by $\sqrt2$. If both routes move at constant speed over a common elapsed time $T>L_0$, where $L_0$ is their common original-metric length at zero, the direct route has proper-time advantage $L_0D^2/(\sqrt2 M\sqrt{T^2-L_0^2}\,\gamma^2)+O(|\gamma|^{-4})$. RH supplies the critical-line Cayley input and the explicit-formula representation of the fixed prime windows. [Prime-two tangent readout](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
