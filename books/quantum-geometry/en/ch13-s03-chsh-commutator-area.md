@@ -97,7 +97,7 @@ This corollary is an operator identity, and the Lean file says explicitly that i
 **When one side asks the same question twice, S cannot pass 2.** Alice's two solid arrows coincide on $Z$; her magenta area shrinks to a line, and the magenta mark on the gauge drops to $2$, onto the dashed classical bound. The rail turns Bob's dashed pair, and the amber bar rises and falls as $2\cos\varphi$, touching $2$ at most; the figure stops at $\varphi = -40^\circ$, with the bar at $2\cos 40^\circ \approx 1.53$ below the magenta mark ([@cor-chsh-local-commuting-collapse]).
 :::
 
-**Both sides open their area partway.** Back to qubits: let Alice's two axes meet at angle $\alpha$ and Bob's at angle $\beta$, so that $\norm{\vv{a}_0 \times \vv{a}_1} = \sin\alpha$ and $\norm{\vv{b}_0 \times \vv{b}_1} = \sin\beta$. A Pauli direction operator $\vv{u}\cdot\vv{\sigma}$ has eigenvalues $\pm\norm{\vv{u}}$, so by the hand formula above $C$ has exactly two eigenvalues, $\pm 4\sin\alpha\sin\beta$ (a manual derivation). The commutator term takes one pair of opposite values, which is precisely the hypothesis of the next proposition.
+**Both sides open their area partway.** Back to qubits: let Alice's two axes meet at angle $\alpha$ and Bob's at angle $\beta$, so that $\norm{\vv{a}_0 \times \vv{a}_1} = \sin\alpha$ and $\norm{\vv{b}_0 \times \vv{b}_1} = \sin\beta$. A Pauli direction operator $\vv{u}\cdot\vv{\sigma}$ has eigenvalues $\pm\norm{\vv{u}}$, so by the hand formula above $C$ has real spectrum contained in $\{N,-N\}$ for $N=4\sin\alpha\sin\beta$. For $N>0$ both values occur, and for $N=0$ they coincide. The next proposition requires $0<N<4$, so in this qubit model both pairs must be noncollinear and at least one pair must be nonorthogonal.
 
 ::: {.proposition #prop-chsh-four-point-spectrum title="If the Commutator Term Has Spectrum in ±N, the Real Spectrum of the CHSH Operator Lies on Four Square Roots" lean="D5/S3/QuantumBounds/CHSHSpectrum.chsh_spectrum"}
 Let $N \in \mathbb{R}$ with $0 < N < 4$; let $m, n$ be finite index types with decidable equality, and let $A_0, A_1 \in M_m(\mathbb{C})$ and $B_0, B_1 \in M_n(\mathbb{C})$ each be Hermitian with square equal to the identity. Let $S$ and $C$ be as in [@prop-landau-area-square]:
@@ -120,10 +120,38 @@ $$
 The source first shows that $S$ is Hermitian: a Kronecker product of Hermitian matrices is Hermitian (the private lemma `hermitian_kronecker`), and so are sums and differences of Hermitian matrices. Hence the real spectrum of $S$ is exactly its set of eigenvalues. Take an eigenvalue $x$. By the power rule for spectra (Mathlib's `spectrum.pow_mem_pow`), $x^2$ lies in the spectrum of $S^2$; by [@prop-landau-area-square], $S^2 = 4 \cdot 1 + C$, and a scalar shift moves the whole spectrum (`spectrum.add_mem_add_iff`), so $x^2 - 4$ lies in the spectrum of $C$. By hypothesis $x^2 - 4 = N$ or $x^2 - 4 = -N$, that is, $x^2 = 4 + N$ or $x^2 = 4 - N$; both numbers are positive, so $x$ is plus or minus the corresponding square root. The full proof is checked by the Lean kernel.
 :::
 
-Two points in this proposition need careful reading. First, it gives only an inclusion: the eigenvalues of $S$ cannot escape these four points, but it does not say that all four occur. Second, the hypothesis is the strict $0 < N < 4$. For qubits $N = 4\sin\alpha\sin\beta$, so the hypothesis says that neither pair of axes is collinear and that the two pairs are not both orthogonal. When both pairs are orthogonal, $N = 4$ and the proposition does not apply. A hand computation then gives the eigenvalues $8, 8, 0, 0$ for $S^2$ (the proof of [@cor-fixed-chsh-tsirelson] in the next section finds the same values for the fixed operator) and the spectrum $\{2\sqrt{2}, -2\sqrt{2}, 0\}$ for $S$.
+The preceding proposition gives spectral inclusion under the two-point hypothesis and the strict interior condition $0<N<4$. The sector argument below gives occurrence and multiplicity and treats the endpoints.
+
+#### Dimensions of the commutator sectors {#sec-chsh-sector-multiplicity}
+
+::: {.theorem #thm-chsh-sector-multiplicities title="Exact multiplicities of the CHSH spectrum" lean="D5/S3/QuantumBounds/CHSHSectorMultiplicity.areaSpectrumBounds D5/S3/QuantumBounds/CHSHSectorMultiplicity.sectorDimension D5/S3/QuantumBounds/CHSHSectorMultiplicity.rootsOfArea D5/S3/QuantumBounds/CHSHSectorMultiplicity.lowerEndpoint D5/S3/QuantumBounds/CHSHSectorMultiplicity.zeroSectorTrace D5/S3/QuantumBounds/CHSHSectorMultiplicity.twoPointMultiplicity"}
+For the four Hermitian involutions above, let $D$ be the ambient dimension. Let $d(c)$ and $m(s)$ be the complex dimensions of the eigenspaces of $C$ at $c$ and of $S$ at $s$.
+
+- Every real spectral value of $C$ is in $[-4,4]$. For $c>-4$ and $r=\sqrt{4+c}$, the multiplicities at $r$ and $-r$ sum to $d(c)$. If $c\ne0$ and belongs to the spectrum, both roots occur with multiplicity $d(c)/2$.
+- The $C$-eigenspace at $-4$ is $\ker S$. At $c=0$, the difference $m(2)-m(-2)$ equals $\operatorname{Re}\Tr(S)/2$.
+- If the real spectrum of $C$ lies in $\{N,-N\}$ with $0<N\le4$, every nonzero real root of $s^2=4+N$ or $s^2=4-N$ has multiplicity $D/4$. At $N=4$, the zero root has multiplicity $D/2$.
+:::
+
+Write $E_M(x)=\ker(M-xI)$ for the complex eigenspace of $M$. Set $d(c)=\dim E_C(c)$ and $m(s)=\dim E_S(s)$. By [@prop-landau-area-square], $C=S^2-4I$. The Hermitian matrix $S$ has an orthonormal eigenbasis, and that same basis diagonalizes $C$.
+
+Put $K=[A_0,A_1]$, $L=[B_0,B_1]$, $P=K\otimes_{\mathrm K} I$, and $Q=I\otimes_{\mathrm K} L$. The involution equations give $A_jK=-KA_j$ and $B_jL=-LB_j$ for $j=0,1$. Consequently $PS=-SP$, $QS=-SQ$, and $PQ=QP=-C$. Multiplication by $P$ exchanges $E_S(s)$ and $E_S(-s)$ when $s^2\ne 4$, with inverse $-Q/(s^2-4)$ on the target space. The equation $A_0^2=I$ alone makes $A_0\otimes_{\mathrm K}I$ an involution that exchanges $E_C(c)$ and $E_C(-c)$, so $d(c)=d(-c)$. For $c\in\operatorname{spectrum}_{\mathbb R}C$, the square law gives $c\ge -4$ and this symmetry gives $c\le 4$.
+
+For $c>-4$, let $r=\sqrt{4+c}$. Each $v\in E_C(c)$ splits uniquely into $(v+Sv/r)/2\in E_S(r)$ and $(v-Sv/r)/2\in E_S(-r)$. Thus $m(r)+m(-r)=d(c)$. For $c\ne 0$ the sign exchange makes each multiplicity $d(c)/2$. In particular, whenever $0<c<4$ occurs, all four roots $\pm\sqrt{4+c}$ and $\pm\sqrt{4-c}$ occur with the same multiplicity. At $c=-4$, $\|Sv\|^2=\langle v,S^2v\rangle$ gives $E_C(-4)=\ker S$. Hence $m(0)=d(4)$, while $m(2\sqrt 2)=m(-2\sqrt 2)=d(4)/2$.
+
+In the sector $c=0$, $m(2)+m(-2)=d(0)$. The other sectors contribute zero to the trace, by sign pairing and the kernel identity. Therefore
+$$
+m(2)-m(-2)=\frac{\operatorname{Re}\Tr S}{2},\qquad
+m(\pm2)=\frac{d(0)}{2}\pm\frac{\operatorname{Re}\Tr S}{4}.
+$$
+The dimensions $d(c)$ and the real part of $\Tr S$ therefore determine the spectrum with multiplicities. To compute the trace from the local data, expand the four terms using `Matrix.trace_add` and `Matrix.trace_sub`, apply `Matrix.trace_kronecker` to each, and factor the result by distributivity. This gives $\Tr S=\Tr A_0(\Tr B_0+\Tr B_1)+\Tr A_1(\Tr B_0-\Tr B_1)$. If all four observables are identities, then $C=0$ and $S=2I$, giving $m(2)=D$ and $m(-2)=0$ in any ambient dimension $D$. Taking both Bob observables equal to $-I$ instead gives $S=-2I$.
+
+Under the two-point hypothesis $\operatorname{spectrum}_{\mathbb R}C\subseteq\{N,-N\}$ with $0<N\le 4$, the two sectors fill the whole space and each has dimension $D/2$. For $0<N<4$ the four roots each have multiplicity $D/4$. For $N=4$, zero has multiplicity $D/2$ and each of $\pm 2\sqrt 2$ has multiplicity $D/4$. For $D>0$ these multiplicities ensure occurrence. For $D=0$ all the dimensions vanish and the spectrum is empty. To obtain the characteristic polynomial, multiply the factors $X-s$ in the Hermitian eigenbasis, counting each eigenvalue with its multiplicity as in `Matrix.IsHermitian.charpoly_eq`. The paired quadratic factors are $X^2-(4+N)$ and $X^2-(4-N)$, with the latter equal to $X^2$ at $N=4$. The nonzero outer roots show that $4$ divides $D$ in positive dimension. The counts thus give $\chi_S(X)=((X^2-4)^2-N^2)^{D/4}$, with the empty product equal to $1$ at $D=0$.
+
+
+The two-qubit roots appear in the CHSH analysis of Valcarce, Zivy, Sangouard, and Sekatski. Kaniewski uses Jordan's lemma to reduce pairs of Hermitian involutions to blocks of size at most two. The argument here gives the multiplicities directly on the commutator eigenspaces. [Valcarce et al.](https://doi.org/10.1103/PhysRevResearch.4.013049) · [Kaniewski](https://doi.org/10.1103/PhysRevResearch.2.033420)
 
 ::: {.figure src="ch13-spectrum"}
-**The CHSH spectrum follows the area parameter $N$ alone.** The four magenta curves are $\pm\sqrt{4 + N}$ and $\pm\sqrt{4 - N}$: at $N = 0$ they meet at $\pm 2$ on the dim dashed lines; as $N$ grows the outer two open towards $\pm 2\sqrt{2}$ and the inner two close towards $0$. The filled points are the spectra of the rows $N = 1, 2, 3$ of the table below ($\pm\sqrt{7}$ and $\pm 1$ at $N = 3$), lying on the four points of [@prop-chsh-four-point-spectrum]. The hollow points at the ends lie outside its hypothesis $0 < N < 4$: $N = 0$ follows from [@cor-chsh-local-commuting-collapse] with the hand argument $\lambda^2 = 4$, and $N = 4$ is computed by hand from [@prop-landau-area-square].
+**Two-qubit CHSH roots as the area parameter varies.** The four magenta curves are $\pm\sqrt{4+N}$ and $\pm\sqrt{4-N}$. For $0<N<4$ each root occurs once in the two-qubit example. At $N=0$ the roots meet at $\pm2$, each twice for the traceless Pauli observables used here. At $N=4$ the inner roots meet at zero, of multiplicity two, while each outer root occurs once.
 :::
 
 ::: {.example #ex-chsh-spectrum-angle-table title="The Area Parameter N, the CHSH Spectrum, and the Bell-State Expectation at Five Angle Pairs"}
@@ -145,15 +173,15 @@ with eigenvalues $\pm\sqrt{25/4 + 3/4} = \pm\sqrt{7}$.
 
 The five angle pairs are summarized below. The last column is $\langle S\rangle_{\Phi^+} = 1 + \cos\beta + \cos\alpha - \cos(\alpha + \beta)$; numbers are rounded to four decimal places:
 
-| $\alpha$ | $\beta$ | $N = 4\sin\alpha\sin\beta$ | spectrum of $S$ | frozen result | $\langle S\rangle_{\Phi^+}$ |
+| $\alpha$ | $\beta$ | $N = 4\sin\alpha\sin\beta$ | spectrum of $S$ | multiplicity basis | $\langle S\rangle_{\Phi^+}$ |
 | :---: | :---: | :---: | :--- | :--- | :---: |
-| $0^\circ$ | $60^\circ$ | $0$ | $\pm 2$ (each twice) | [@cor-chsh-local-commuting-collapse] | $2$ |
-| $30^\circ$ | $30^\circ$ | $1$ | $\pm\sqrt{5} \approx \pm 2.2361$, $\pm\sqrt{3} \approx \pm 1.7321$ | [@prop-chsh-four-point-spectrum] | $\frac{1}{2} + \sqrt{3} \approx 2.2321$ |
-| $60^\circ$ | $60^\circ$ | $3$ | $\pm\sqrt{7} \approx \pm 2.6458$, $\pm 1$ | [@prop-chsh-four-point-spectrum] | $\frac{5}{2} = 2.5$ |
-| $90^\circ$ | $30^\circ$ | $2$ | $\pm\sqrt{6} \approx \pm 2.4495$, $\pm\sqrt{2} \approx \pm 1.4142$ | [@prop-chsh-four-point-spectrum] | $\frac{3}{2} + \frac{\sqrt{3}}{2} \approx 2.3660$ |
-| $90^\circ$ | $90^\circ$ | $4$ | $\pm 2\sqrt{2} \approx \pm 2.8284$, $0$ (twice) | none ($N = 4$ lies outside the proposition; hand computation from [@prop-landau-area-square]) | $2$ |
+| $0^\circ$ | $60^\circ$ | $0$ | $\pm 2$ (each twice) | [§13.3](#sec-chsh-sector-multiplicity) | $2$ |
+| $30^\circ$ | $30^\circ$ | $1$ | $\pm\sqrt{5} \approx \pm 2.2361$, $\pm\sqrt{3} \approx \pm 1.7321$ | [§13.3](#sec-chsh-sector-multiplicity) | $\frac{1}{2} + \sqrt{3} \approx 2.2321$ |
+| $60^\circ$ | $60^\circ$ | $3$ | $\pm\sqrt{7} \approx \pm 2.6458$, $\pm 1$ | [§13.3](#sec-chsh-sector-multiplicity) | $\frac{5}{2} = 2.5$ |
+| $90^\circ$ | $30^\circ$ | $2$ | $\pm\sqrt{6} \approx \pm 2.4495$, $\pm\sqrt{2} \approx \pm 1.4142$ | [§13.3](#sec-chsh-sector-multiplicity) | $\frac{3}{2} + \frac{\sqrt{3}}{2} \approx 2.3660$ |
+| $90^\circ$ | $90^\circ$ | $4$ | $\pm 2\sqrt{2} \approx \pm 2.8284$, $0$ (twice) | [§13.3](#sec-chsh-sector-multiplicity) | $2$ |
 
-The "frozen result" column only names the frozen result that confines the spectrum to the listed points (the first row also needs the manual $\lambda^2 = 4$ step above); whether every listed point occurs, with which multiplicity, and the last column are manual derivations, checked numerically. The spectrum depends on the two angles only through $N$, and as soon as both areas are nonzero the top eigenvalue $\sqrt{4 + N}$ exceeds $2$. In the last row the spectrum already reaches $2\sqrt{2}$, yet the Bell-state expectation is only $2$: Bob's cross is in the wrong place. Where to put it is the $45^\circ$ question of the next section.
+The multiplicities follow from the sector dimensions above. The Pauli observables are traceless, so at $N=0$ the trace formula gives two copies of each sign. The last column follows from the Bell-state correlation formula. For $N>0$ the top eigenvalue $\sqrt{4+N}$ exceeds $2$. In the final row the Bell-state expectation is still $2$, even though the top eigenvalue is $2\sqrt{2}$. The next section varies Bob's axes to reach that bound.
 :::
 
 ::: {.viz src="chsh-dial" preset="sixty" height="500"}

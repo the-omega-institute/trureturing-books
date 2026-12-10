@@ -779,3 +779,89 @@ $$
 对任一极小对，同一估计给出 $B-\beta=O(d^5)$、$(p-2)^2=O(d^5)$ 以及 $L(z)-8(1-a_+/2)(1-a_-/2)=O(d^5)$，因为这些都是超出 $4-B$ 的非负项。两个下界因子一致远离零，因此乘积差控制 $\operatorname{Re}\ell_\pm+a_\pm=O(d^5)$，从而 $\|z_\pm+a_\pm\psi\|_2^2=2a_\pm(\operatorname{Re}\ell_\pm+a_\pm)=O(d^5)$。又有 $(a_+-a_-)^2=2\beta-p^2=4d^2+O(d^{5/2})$。必要时交换两控制，得到 $a_\pm=1\pm d+o(d)$。交换只将输出取共轭，故实输出不变。在尺度 $x\mapsto dx$ 上，因相对指数近似的误差在每个紧区间的 $L^2$ 范数为 $O(d^{-3/2}d^{5/2})$，两个因子 $d^{-1}(1+z_\pm(dx))$ 在局部 $L^2$ 中趋向 $x/2\mp1$。在三角域上用 Cauchy–Schwarz 不等式，得到所述局部一致极限。
 
 使用 $L(z)\ge4-B$，仅在缩放后的区间 $[0,\sqrt{48}]$ 积分输出负部，即得匹配的 $d^5$ 阶下界。由 $2\int_0^{\sqrt{48}}(-q(u))\,du=128\sqrt3/5$，代入 $d=\sqrt{h/2}$ 即得展开。因此 $e^{(2+h)/2}m_\infty(2+h)=2e-eh^2/4+O(h^{5/2})$。全高度定理的恢复构造给出 $C_{\rm all}<4e/(\pi c^2)$。
+
+### 指数尾部与有限网格近似 {#ou-zeta-all-height-exponential-tails}
+
+**手工推导。** 设 $J(R)=\int_0^\infty e^{-v/2}|R(v)|\,dv$。固定 $B>0$，令 $L=6B$。$m_\infty(B)$ 的每一对实极小化控制都有连续代表元，并在 $x\ge L$ 上满足 $z_i(x)=a_i e^{-x/2}$。在同一能量约束下，将两个控制限制为在 $[0,L)$ 的 $N$ 个等长格上常值、在 $[L,\infty)$ 上为指数函数，记所得最小值为 $m_{\infty,N}(B)$。令 $p_B=e^{-L/2}(L^2+4L+8)/6$ 和 $M_B^+=2(1+(4+\sqrt{2\pi B})/p_B)/p_B$，则
+
+$$
+0\le m_{\infty,N}(B)-m_\infty(B)\le4(2+\sqrt B)M_B^+(L/N)^2.
+$$
+
+若端点 $i$ 的能量为正，[预算严格下降](#ou-zeta-strict-budget-descent)中的逐端点最优性论证给出乘子 $\lambda_i\ge J(R_z)/2$。令 $F_j(y)=\int_0^y(1+z_j(t))\,dt$，并在 $y\le0$ 时置零。最优性恒等式给出
+
+$$
+z_i(x)=-(2\lambda_i)^{-1}\int_0^\infty e^{-v/2}\sigma_i(v)F_j(v-x)\,dv.
+$$
+
+代表函数 $\sigma_i$ 所定义的泛函受 $J$ 在 $R_z$ 处的右方向导数支配。用每个方向及其负方向检验，得到 $\|\sigma_i\|_\infty\le1$。用 $R_z$ 及 $-R_z$ 检验，得到 $\int e^{-v/2}\sigma_i R_z=J(R_z)$，故在 $R_z>0$ 处几乎处处有 $\sigma_i=1$。三角域估计给出 $v\ge L$ 时 $R_z(v)\ge v^2/12$，积分给出 $J(R_z)\ge p_B$。对 $x\ge L$，恒等式中只有 $v>x$ 的部分有贡献，此处 $\sigma_i=1$。代入 $u=v-x$ 即得指数尾部。零能量端点的控制恒为零。
+
+由同一恒等式和 $|F_j(y)|\le y+\sqrt{By}$ 得 $\|1+z_i\|_\infty\le1+(4+\sqrt{2\pi B})/p_B$。因此 $F_j$ 在实线上是 Lipschitz 函数，$z_i$ 的 Lipschitz 常数由 $M_B^+$ 控制。将两端点在每个格内替换为均值并保留尾部，能量不增。每个差函数 $h$ 的原函数 $H$ 在格端和 $L$ 之后为零，且 $\|H\|_\infty\le M_B^+(L/N)^2$。固定另一端点，分部积分将输出差写成 $\int_0^v H(x)(1+z_j(v-x))\,dx$。由 Fubini 定理和 Cauchy–Schwarz 不等式，其加权范数至多为 $2(2+\sqrt B)\|H\|_\infty$。依次替换两端点，并对已取均值的控制使用同一能量界，得到上式。有限维约束集紧，故最小值存在。
+
+对每个可行控制对，目标等于有符号 Laplace 乘积 $2\prod_i\int_0^\infty e^{-x/2}(1+z_i(x))\,dx$ 加上 $2\int_0^L e^{-v/2}(-R_z(v))_+\,dv$。在 $[0,L]$ 上，阶梯核形是平移的阶跃函数之和，故 $R_z$ 是若干 $(v-kL/N)_+^2/2$ 项的线性组合，在该区间连续且分段为至多二次的多项式。
+
+### 全高度系数的有效包围 {#ou-zeta-all-height-effective}
+
+写 $G=\pi c^2 C_{\rm all}/2$、$c=c_*$ 和 $g(B)=e^{B/2}m_\infty(B)$。于是 $G=\inf_{B\ge0}g(B)$ 且 $0<G\le2e<6$、$1\le c<3$。记 $S(r)=r^3e^{c/(2r)}$。
+
+**手工推导。** 令 $C=480$。对每个 $R\ge1$，记 $\omega=e^{-R/6}$。若 $B\ge R+C\omega$，则
+
+$$
+G\le g(B)\le e^{C\omega}G.
+$$
+
+取 $r\downarrow0$ 时独立误差的全高度近极小化序列。由全高度系数定理及素数幂比较，$P(K)/S(r)\to G/c^2$，其中 $P(K)=\sum_p p^{-1/2}|F(\log p)|$。因此最终 $P(K)\le6S(r)/c^2$。令 $A=c/r$、$a=A+R$、$D=\int_{|u|>a}|F(u)|du$。对 $[a,\infty)$ 上的 $|F|$ 使用 Fourier 尾部证明的 Stieltjes 素数定理估计。由矩界 $|F'|\le r$ 与 $u e^{-u/2}\le a e^{-a/2}$，当 $u\ge a\ge3$ 时有 $D\le2ae^{-a/2}P(K)+O(e^{-\kappa\sqrt a})$。先固定 $R$ 后除以 $r^2e^{-R/2}$，得上极限至多为 $12/c\le12$，所以最终 $D\le16r^2\omega^3$。
+
+令平滑带宽 $s=36\omega$，取 $w(x)=\operatorname{sinc}^4(x/4)$，约定 $\operatorname{sinc}0=1$。其 Fourier 概率密度 $\phi$ 是 $[-1/4,1/4]$ 上四个均匀密度的卷积。故 $0\le w\le1$、$1-w(x)\le|x|$，且在 $0\le j\le4$ 时对其中 $j$ 个卷积因子求导得到 $\|\phi^{(j)}\|_{\rm TV}\le4^j$。将区间 $[-a-3s/2,a+3s/2]$ 的示性函数与 $[-s/8,s/8]$ 上四个均匀概率密度卷积，得到截断 $\chi$。它在 $[-a-s,a+s]$ 上等于一，支撑于 $[-a-2s,a+2s]$，满足 $0\le\chi\le1$ 及 $\|\chi^{(j)}\|_\infty\le(8/s)^j$。
+
+设 $G_0=F*\phi_s$，其中 $\phi_s(u)=s^{-1}\phi(u/s)$。令 $E$ 为 $(1-\chi)G_0$ 按逆变换因子 $1/(2\pi)$ 所得的函数。$1-\chi$ 消去 $F$ 在 $[-a,a]$ 上部分的卷积。对余项用 Young 不等式和乘积法则，得到变换的 $L^1$ 范数至多为 $D$，第四弱导数的 $L^1$ 范数至多为 $12^4D/s^4$。令 $\eta=s/12=3\omega$。两项 Fourier 界给出 $|E(x)|\le D/[\pi(1+(\eta x)^4)]$，由此 $\int|x||E(x)|dx\le D/(2\eta^2)$。余项变换在零处为零，故 $\int E=0$。
+
+取 $b(x)=\operatorname{sinc}^4x+\operatorname{sinc}^4(x-\pi/2)+\operatorname{sinc}^4(x+\pi/2)$。若 $|x|\ge\pi/4$，较小的平移后绝对值至多为 $|x|$，故正弦与平移的余弦项之和至少为 $1/(2|x|^4)$，平移后为零处由连续取值覆盖。若 $|x|\le\pi/4$，由正弦的凹性有 $\operatorname{sinc}^4x\ge64/\pi^4>1/2$。所以 $b(x)\ge1/[2(1+x^4)]$。积分 $\operatorname{sinc}^4x\le\min(1,|x|^{-4})$ 得每个未平移项的质量至多为 $8/3$、一阶绝对矩至多为 $2$。平移后用三角不等式得 $\int |x|b(x)dx\le6+8\pi/3<17$，且其变换支撑在 $[-4,4]$。
+
+修复后的未归一化密度为
+
+$$
+Q(x)=K(x)w(sx)-E(x)+D b(\eta x).
+$$
+
+由 $\pi>2$ 可知 $Q\ge0$。其质量 $N_0\ge1-rs$，且因新增质量至多为 $8D/\eta$，有 $N_0\to1$。其未归一化矩至多为 $r+18D/\eta^2$。变换等于 $\chi G_0+D\widehat{b(\eta\cdot)}$，在 $r$ 充分小时支撑于 $[-a-2s,a+2s]$。归一化后以 $q=\max(1,m(Q/N_0)/r)$ 伸缩来恢复矩界。对 $rs\le1/2$，
+
+$$
+q-1\le2rs+36D/(r\eta^2)\le136r\omega.
+$$
+
+因 $2s=72\omega$ 且 $136c\le408$，在固定 $R$ 时带宽至多为 $A+R+C\omega+o(1)$。
+
+附加变换的支撑在有界低频内。对归一化修复核，$\log p<A/2$ 的贡献为 $O(e^{A/4})=o(S(r))$。在其余素数上，用权 $W(u)=e^{u/2}/u$ 对有限频带作 Stieltjes 素数定理比较。原核和修复核的特征函数均有界于一且 Lipschitz 常数至多为 $r$。在 $[A/2-O_R(1), A+O_R(1)]$ 上，$W|F|$ 及其 Lipschitz 界均为 $O_R(e^{A/2})$。由此该频带各子区间的比较误差均为 $o_R(S(r))$，含端点。弃去 $\chi\le1$ 后，对卷积中 $|t|\le s$ 的平移取平均。代入 $u=q(v+t)$ 后原特征函数 $|F(v)|$ 仍在同类频带上，$|u-v|\le444\omega+o(1)$，且相应的 Jacobian 权比 $qW(u)/W(v)=(v/(v+t))e^{(u-v)/2}\le e^{C\omega}(1+o(1))$。再次对无振荡权插值，原积分至多为 $P(K)+o_R(S(r))$，因为素数项非负。故修复后的素数振幅满足 $P(K')\le e^{C\omega}P(K)+o_R(S(r))$。在每个固定 $r$ 下，可用原约化引理中趋于一的正带限 Schwartz 窗相乘，再归一化和伸缩恢复矩。由支配收敛、特征函数连续性及固定加宽带内只有有限多个素数，可使带宽与 $P$ 的改变量分别为 $o(1)$ 和 $o(S(r))$。
+
+对这些修复核的子列应用[有界偏移刻画](#ou-zeta-finite-cutoff-profiles)，得极限偏移 $\delta\le R+C\omega$ 与能量至多为 $\delta$ 的输出 $R_z$，素数振幅的归一化极限为 $e^{\delta/2}J(R_z)/c^2$。因此当 $B\ge R+C\omega$ 时，$g(B)\le g(\delta)\le e^{\delta/2}J(R_z)\le e^{C\omega}G$。这里精确延迟保证 $g$ 单调不增，其极限为 $G$。
+
+**有限包围。** 对这样的 $B>0$，置 $L=6B$ 和 $\Delta=L/N$，沿用 $p_B,M_B^+$。每个格用 $L^2$ 归一化示性函数表示，尾部用单位范数的 $e^{-(x-L)/2}\mathbf1_{x\ge L}$ 表示。两端点的系数落在维数 $d=2N+2$、平方范数至多为 $B$ 的球内。设 $V=V(B,N,h)$ 是球内 $h\mathbb Z^d$ 各点目标值的最小值，其中 $h>0$。置
+
+$$
+\mathcal E=4(2+\sqrt B)\big(M_B^+\Delta^2+h\sqrt{2N+2}\big).
+$$
+
+则
+
+$$
+e^{-C\omega}e^{B/2}(V-\mathcal E)\le G\le e^{B/2}V.
+$$
+
+网格投影给出 $m_{\infty,N}(B)-m_\infty(B)\le4(2+\sqrt B)M_B^+\Delta^2$。对球内两对实控制，分次替换端点。由三角域中的绝对 Fubini、$\|e^{-x/2}\|_2=1$ 及 $\int e^{-x/2}|1+z_j(x)|dx\le2+\sqrt B$，每次输出差的加权 $L^1$ 范数至多为 $2(2+\sqrt B)\|\Delta z_i\|_2$。目标值之差因而至多为两对系数欧氏距离的 $4(2+\sqrt B)$ 倍。将有限维极小化者每个坐标朝零舍入到 $h$ 的整数倍，总能量不增，距离至多 $h\sqrt d$。因此 $m_\infty(B)\in[V-\mathcal E,V]$，再使用预算界即得包围。
+
+给定有理数精度 $\varepsilon>0$，可选整数 $R$ 使 $C\omega<1$ 且 $6(e^{C\omega}-1)<\varepsilon/4$。取 $B=R+1$，再选 $N$ 和有理数 $h$ 使 $e^{B/2}\mathcal E<\varepsilon/4$。这些选择只使用显式常数。有限维目标由有符号 Laplace 乘积和有限个带指数权的分段二次式的负部积分给出。也可由多项式给出的 Lipschitz 界对 $[0,L]$ 作有误差证书的求积。因而逐点枚举可将 $V$ 包围至任意精度。若 $V_-\le V\le V_+$ 且 $e^{B/2}(V_+-V_-)<\varepsilon/4$，将它们代入上下界，向外舍入前的宽度至多为 $6(e^{C\omega}-1)+e^{B/2}\mathcal E+e^{B/2}(V_+-V_-)$。因此无量纲系数 $G$ 可计算。
+
+### Cauchy 归一化的可计算性 {#ou-zeta-cauchy-computability}
+
+在 $I=[-1/2,1/2]$ 上，$c_*$ 是所有支撑在 $I$ 上的单位 $L^2$ 函数的能量 $\int |\xi||\widehat u(\xi)|^2d\xi$ 的下确界，采用酉角频率 Fourier 变换。对整数 $M\ge1$，将 $|\xi|$ 截为 $\min(|\xi|,M)$，记所得下确界为 $c_M$。由 $(M-|\xi|)_+$ 的 Fourier 逆变换，有 $c_M=M-\lambda_{\max}(T_M)$，其中 $T_M$ 是 $I$ 上的正积分算子，核为
+
+$$
+k_M(x-y)=\frac{1-\cos(M(x-y))}{\pi(x-y)^2},\qquad k_M(0)=\frac{M^2}{2\pi}.
+$$
+
+直接估计 Fourier 积分的导数得 $k_M$ 的 Lipschitz 常数至多为 $M^3/(6\pi)$。在网格间距为 $h$ 的等距剖分上，用两个格中心处的核值替代格内核值。由于 $|I|=1$，所得算子与 $T_M$ 的算子范数差至多为 $hM^3/(6\pi)$。在归一化的格示性基下，其矩阵元素为 $hk_M(x_i-x_j)$。矩阵最大特征值可算至任意精度，例如在单位球的有理数网格上极大化二次型并用范数控制误差。因此 $c_M$ 可计算。
+
+数列 $c_M$ 递增到 $c_*$。事实上，取单位近极小化者 $u_M$，其截断能量至多为 $c_M+1/M$。对 $M\ge K\ge1$，其 Fourier 质量在 $[-K,K]$ 外至多为 $(c_*+1)/K$。固定空间支撑以及此频率尾界由 Plancherel 定理给出 $L^2$ 平移的等度连续性。由 $L^2$ 紧性判据，存在强收敛子列，其极限为支撑在 $I$ 上的单位函数。先对任一固定截断能量取极限，再令截断趋于无穷，可知该极限的能量至多为 $\lim c_M$。因此 $c_M$ 给出收敛的下界。
+
+取 $I$ 上的正弦基的非零有限线性组合，系数取自 $\mathbb Q+i\mathbb Q$，零延拓后的能量与平方范数之比给出上界。这些函数在支撑于 $I$ 的 $H^{1/2}$ 能量空间中稠密。先伸缩使支撑进入区间内部，再用磨光近似。所得紧支撑光滑函数可在 $H^1_0(I)$ 中用有限正弦和近似，系数再用 $\mathbb Q+i\mathbb Q$ 中的数近似。每个有限正弦和的 Fourier 能量在有限频带上可计算，频带 $[-K,K]$ 外的能量由 Plancherel 定理界为 $\|u'\|_2^2/K$。交替计算上下界直到间距达到给定精度。结合无量纲系数 $G$ 的有限包围以及 $c_*\ge1$，可知原系数 $C_{\rm all}=2G/(\pi c_*^2)$ 也可计算。
