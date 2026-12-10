@@ -912,10 +912,10 @@ $$
 
 计数公式给出固定 $H>0$，使充分大的 $T$ 下，固定正缩放紧集内任意 $t$ 的两个区间 $(t-H,t)$ 及 $(t,t+H)$ 均有正零点。这是因为长度 $H$ 的主项增量为 $(H/(2\pi)+o(1))\log T$，故取 $H/(2\pi)$ 大于两计数余项界中常数的和即可。在 $[t-H-1,t+H+1]$ 内扫描网格，步长至多为 $1/(s\sqrt k)$ 并包含端点。两个阈值蕴涵表明从 $t$ 到标记点的最小距离与真实最近零点距离相差至多为 $\Delta$。网格含 $O((\log T)\sqrt k/\delta)$ 个中心；所有测试复用同一有限素数幂数据。
 
-**反射角观测。** 在合成试验中按有限高度传递抽取 $x,g$，其中 $g$ 位于互反频带 $\sqrt xK$，密度为 $\rho_T(g)/[(x+g^2)C_{T,\rho}(x)]$。置 $h_0=x/g$、$t=T h_0$。因 $K$ 在取倒数下不变，$h_0$ 具有带内资格。标准角度 $\theta_h(x)=\arcsin((x-h^2)/(x+h^2))$ 在正 $h$ 上递减，导数为 $-2\sqrt x/(x+h^2)$，且 $\theta_{h_0}=-\theta_g$。若 $h_0$ 距频带四端点均大于 $H/T$，则其两侧的相邻零点均在带内。此时精确反射最小值即为所有正零点上的最小值。以 $t$ 周围网格中的标记点上 $|\theta_g(x)+\theta_{y/T}(x)|$ 的最小值替代它。实际取最小点距某标记点至多为 $\Delta$，而每个标记点距某实零点至多为 $\Delta$。由单调性及紧集上的有界导数知角度误差至多为 $C\Delta/T$。
+**反射角观测。** 令 $D_T=T\log T/(2\pi)$、$\rho_T(h)=1+\log(h/(2\pi))/\log T$，充分大的 $T$ 下后者在固定正紧集上具有一致上下界。对于 $K=\{u>0:((1-u^2)/(1+u^2))^2\in[\epsilon,2\epsilon]\}$，两区间长度均与 $\sqrt\epsilon$ 同阶。故 $C_{T,\rho}(x)=\int_{\sqrt xK}\rho_T(g)/(x+g^2)\,dg\asymp\sqrt\epsilon$。在合成试验中按有限高度传递抽取 $x,g$，其中 $g$ 位于互反频带 $\sqrt xK$，密度为 $\rho_T(g)/[(x+g^2)C_{T,\rho}(x)]$。置 $h_0=x/g$、$t=T h_0$。因 $K$ 在取倒数下不变，$h_0$ 具有带内资格。标准角度 $\theta_h(x)=\arcsin((x-h^2)/(x+h^2))$ 在正 $h$ 上递减，导数为 $-2\sqrt x/(x+h^2)$，且 $\theta_{h_0}=-\theta_g$。若 $h_0$ 距频带四端点均大于 $H/T$，则其两侧的相邻零点均在带内。此时精确反射最小值即为所有正零点上的最小值。以 $t$ 周围网格中的标记点上 $|\theta_g(x)+\theta_{y/T}(x)|$ 的最小值替代它。实际取最小点距某标记点至多为 $\Delta$，而每个标记点距某实零点至多为 $\Delta$。由单调性及紧集上的有界导数知角度误差至多为 $C\Delta/T$。
 
-沿用充分窄的频带 $0<\epsilon<1/4$ 且 $T\sqrt\epsilon$ 充分大。条件合成密度至多为 $C/\sqrt\epsilon$，且变换 $g\mapsto x/g$ 的 Jacobian 及其倒数有界。因此宽度 $H/T$ 的四个端点条带概率为 $O(1/(T\sqrt\epsilon))$。在条带内亦采用同一有限查询，在 $d_*$ 下竖直代价有界。将角残差乘以 $2\sqrt x\rho_T(\sqrt x)D_T$，在有界对数度量下新增观测律误差至多为
+沿用充分窄的频带 $0<\epsilon<1/4$ 且 $T\sqrt\epsilon$ 充分大。条件合成密度至多为 $C/\sqrt\epsilon$，且变换 $g\mapsto x/g$ 的 Jacobian 及其倒数有界。因此宽度 $H/T$ 的四个端点条带概率为 $O(1/(T\sqrt\epsilon))$。在条带内亦采用同一有限查询，在 $d_*$ 下竖直代价有界。将角残差乘以 $2\sqrt x\rho_T(\sqrt x)D_T$，则条带外的逐点误差为 $O(D_T\Delta/T)=O(\delta)$。在有界对数度量下新增观测律误差至多为
 $$
  C\left(\delta+\frac1{T\sqrt\epsilon}\right).
 $$
-耦合对两查询使用相同的 $x,g$。故有限高度比较的模型误差为 $C(\sqrt\epsilon+(T\epsilon)^{-1/2}+\delta+1/(T\sqrt\epsilon))$。在 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/2}$ 及 $\delta=N^{-1/2}$ 时，此界为 $O(N^{-1/2})$。取平滑参数 $e\asymp N^{-1/4}$ 的经典拟合保持期望联合 $W_1$ 误差 $O(N^{-1/4})$，所需素数幂截断为 $T^{O(\sqrt N\log\log T)}$。这是使用已知解析项及固定绝对查询精度的有限数据访问界。
+耦合对两查询使用相同的 $x,g$。故有限高度比较在 $d_*$ 下的模型误差为 $\eta_{\rm model}\le C(\sqrt\epsilon+(T\epsilon)^{-1/2}+\delta+1/(T\sqrt\epsilon))$。在 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/2}$ 及 $\delta=N^{-1/2}$ 时，此界为 $O(N^{-1/2})$。取平滑参数 $e\asymp N^{-1/4}$ 的经典拟合保持期望联合 $W_1$ 误差 $O(N^{-1/4})$，所需素数幂截断为 $T^{O(\sqrt N\log\log T)}$。这是使用已知解析项及固定绝对查询精度的有限数据访问界。
