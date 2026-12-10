@@ -233,3 +233,242 @@ The smallest singular value has leading coefficient $(2a^2m/3)\operatorname{dist
 For more general smooth relative phase calibration, write $r=vF(vy)$ with fixed one-sided smooth $F$, continuous at zero and $F'_+(0)-F'_-(0)=2m(1+D_0/g_0^2)>0$. When $F(0)=0$ this jump is $4m$. The same column argument gives three regimes. If $F(0)\ne0$, subtract $vF(0)^2 C_1/(2a^2m)$ from $r^2$. Its leading term has order $v^3$ and is the piecewise linear function $2F(0)F'_\pm(0)y$, whose slope jump is nonzero. This function is independent of the four geometric leading polynomials. The singular powers are then $v,v^3,v^4,v^4,v^6$. If $F(0)=0$ and $F'_+(0)^2\ne F'_-(0)^2$, the leading term of $r^2$ is the piecewise quadratic $v^4F'_\pm(0)^2y^2$, which again is independent of the four geometric leading polynomials. The powers are $v,v^4,v^4,v^4,v^6$. In the remaining case the two slopes are $-2m,2m$. Subtract $C_2/a$ as in the analytic calibration. The order-$v^5$ term is $F'_\pm(0)F''_\pm(0)y^3$. At least one coefficient is nonzero by the sided second-derivative jump $F''_+(0)-F''_-(0)=4m(3m+1)$. This piecewise cubic is independent of the four geometric polynomials, giving the analytic calibration's same five powers. These results provide uniform rates on compact parameter and calibration ranges inside each regime when the stated nonzero coefficient bounds are uniform.
 
 The weakest physical derivative has order $v^6$ in all three fixed-calibration regimes. In particular a uniformly bounded linear compression of the prefix curves cannot improve this exponent. For the analytic calibration at least five fixed distinct prefix stations away from the common integration origin achieve the powers, because evaluating the five integrated monomials is an invertible shifted Vandermonde map at five such points. A speed-dependent division of the weakest column by $v^6$ reconditions parameter coordinates, while amplifying errors in those coordinates by the inverse factor. These powers concern the physical parameter norm and the prefix identity. The conditioning of the raw two-record inverse with the full admissible calibration constraint is a separate question.
+
+### Conditioning on a fixed seam-coordinate window {#native-s-arc-clock-long-window}
+
+Let the pilot speed $v_0>0$ tend to zero and observe a fixed physical interval for each pilot, of the form $I_{v_0}=\sigma_0+[\alpha,\beta]/v_0$ with $\alpha<0<\beta$. Use the same interval for all candidate parameters within this experiment. Set $x=v_0(t-\sigma_0)$, $q=v/v_0$, and $\zeta=v_0(\sigma-\sigma_0)$. For a compact positive range of $a,m,b,q$ and uniformly interior $\zeta$, keep the candidate seam-coordinate windows in the chart. The exact prefix equation in the physical record becomes
+$$
+ \frac{A_{\rm data}}{v_0}
+ =\int_{\alpha}^{x}
+       \frac{a^2m q^2}{(1+m\sin^2(q(s-\zeta)))^2}\,ds
+       + b^2\,\frac{Q}{v_0}.
+$$
+At a true fixed calibration $r=v_0qF(q(x-\zeta))$, so $Q/v_0=\int_\alpha^x q^2F(q(s-\zeta))^2\,ds$. The five-parameter derivative of the right-hand side in coordinates $(a,q,m,\zeta,b^2)$ is exactly the fixed-window derivative studied above, with the dimensionless relative speed $q$. Holding the observed $Q/v_0$ fixed, it has a uniform positive singular-value bound on compact admissible parameter and calibration sets with the chart and positive-gap assumptions of the preceding section. The proof of injectivity uses the same derivative identities on the interval $[\alpha,\beta]$.
+
+Returning to physical parameters and the unscaled physical prefix residual yields the derivative in the normalized $L^2$ norm of $I_{v_0}$ as a uniformly bounded invertible-on-its-range map times the column scalings
+$$
+ (v_0,\ 1,\ v_0,\ v_0^2,\ v_0).
+$$
+Hence the five singular values in decreasing order are $\Theta(1),\Theta(v_0),\Theta(v_0),\Theta(v_0),\Theta(v_0^2)$. This hierarchy is independent of the three fixed-window calibration regimes. The normalization of the record interval fixes the output units in this comparison.
+
+With deterministic value errors at most $\varepsilon$ in both physical records, the angular and clock slope bounds on this family are $|r|=O(v_0)$, $\operatorname{Lip}(r)=O(v_0^2)$, $|u|=O(1)$, and $\operatorname{Lip}(u)=O(v_0^3)$. The last bound follows by differentiating the positive square root of $1-E-b^2r^2$. Use a grid of physical spacing $h$ comparable to $\sqrt{\varepsilon}/v_0$ within the interval, equivalent to mesh spacing comparable to $\sqrt{\varepsilon}$ in the $x$ coordinate. The square-prefix error formula above, with length $O(v_0^{-1})$, gives
+$$
+ e_A=O(\varepsilon),\qquad e_Q=O(v_0\varepsilon).
+$$
+For example, the clock variance, linear-noise and quadratic-noise terms are respectively $O(v_0^3\varepsilon)$, $O(\varepsilon)$ and $O(v_0\varepsilon)$. The corresponding inner-angle terms are all $O(v_0\varepsilon)$. Interpolation to the whole interval in the normalized coordinate adds at most $O(v_0\varepsilon)$ to either physical prefix error, by the bounds on their second derivatives in $x$. A grid with $O(\varepsilon^{-1/2})$ nodes suffices on this fixed seam-coordinate interval. The physical time covered grows like $1/v_0$.
+
+If $\varepsilon/v_0$ is sufficiently small, fit the prefix residual divided by $v_0$ over the compact dimensionless parameter range. The exact whole-curve uniqueness and compact derivative bound give errors $O(\varepsilon/v_0)$ in all five dimensionless coordinates. In physical units this bounds errors in $a,m,b^2$ by $O(\varepsilon/v_0)$, in $v$ by $O(\varepsilon)$, and in $\sigma$ by $O(\varepsilon/v_0^2)$. These are upper bounds for the raw-record estimator based on the prefix identity. The singular hierarchy gives matching local directions for perturbations in the prefix observation space with $Q/v_0$ held fixed. Raw-record perturbations that must maintain an admissible common calibration can have further restrictions.
+
+The raw angle also estimates the seam without the energy transformation. In the $x$ coordinate the jump of its second derivative is $2mq^2(1+D_0/g_0^2)$, uniformly positive on the stated compact ranges, and its one-sided third derivative is uniformly bounded for the fixed smooth calibration family. Apply the scalar angle sampling result above in this coordinate. It gives $|\widehat\zeta-\zeta|=O(\varepsilon^{2/3})$ and hence $|\widehat\sigma-\sigma|=O(\varepsilon^{2/3}/v_0)$. Selecting the two estimators according to their certified deterministic bounds gives
+$$
+ |\widehat\sigma-\sigma|
+ =O\!\left(\min\{\varepsilon/v_0^2,\varepsilon^{2/3}/v_0\}\right).
+$$
+The additional scalar angle grid has $O(\varepsilon^{-1/3})$ nodes, so it preserves the total grid-size bound above.
+
+There is a matching raw-record obstruction for both absolute metric scales. Keeping $k=b/a$, $m,v,\sigma$ and the relative calibration fixed, multiply both $a,b$ by the same factor $1+\delta$. The balancing phase and normalized spatial speed are unchanged. Thus the two angle records coincide, while the common clock rate changes by $O(v_0^2|\delta|)$ uniformly on the window, provided its timelike margin is fixed. With matched offsets the two clock records differ by at most $C v_0|\delta|$ in supremum norm on the interval. For an admissible metric range allowing such common rescalings choose $|\delta|=c\varepsilon/v_0$ with a sufficiently small fixed $c$. The midpoint record is compatible with both parameters, even under adaptive query times. Their horizontal scale and squared vertical scale differ by order $\varepsilon/v_0$. Thus neither scale can have a uniformly better deterministic error order in this joint raw-record model, in the regime $\varepsilon/v_0\to0$.
+
+### Sharp raw-record rates for analytic common-clock calibration
+
+Restrict to the analytic common-clock calibration constructed earlier. In this submodel the normalized inner-angle slope is independent of both metric scales. More precisely put $y=x-\zeta$ and let
+$$
+ H_m(z)=\delta(z)/k,
+$$
+using the two analytic extensions of the phase derivatives from the clock construction. Then the derivative of the normalized angular record with respect to $x$ is $\operatorname{sign}(y)qH_m(qy)/2$. Its local expansion on the outgoing side follows from the literal chart formula
+$$
+ H_m(z)=4mz+2m(3m+1)z^2+\tfrac43m(6m^2-5)z^3+O(z^4).
+$$
+The signed second-derivative jump identifies the sole seam in the chart. The outgoing slope coefficients of $y$ and $y^3$ are $2mq^2$ and $(2/3)m(6m^2-5)q^4$, respectively. Their normalized ratio, dividing the latter by $(mq^2)^2$, is $4m-10/(3m)$, a strictly increasing function of $m>0$. Thus the exact normalized angular record identifies $m$ and then the positive $q$ as well as $\zeta$. This argument also covers the radius where the first two nonconstant coefficients alone have a differential rank defect.
+
+The normalized angular map with offsets fixed at $\alpha$ has an injective derivative in $(m,q,\zeta)$ as a map into continuous functions. The seam-translation derivative has a first-derivative jump of magnitude $4mq^2$, whereas the $m,q$ derivatives are continuously differentiable. Hence a null combination has zero translation coefficient. The outgoing coefficients just computed have an invertible derivative in $m,q$, so the remaining coefficients vanish. The map and its derivative depend continuously on these parameters in supremum norm. Indeed the two branches of the slope are analytic on a common chart and match continuously at the seam, and the angular record is their integral. Differentiation of an integral with a moving seam has no boundary term because the two slope values coincide there. The translation derivative of the record is a difference of two slope values.
+
+On compact parameter ranges with a uniformly interior seam and a uniform nonsingular chart, the derivative has a positive lower bound. Its uniform continuity gives a local inverse Lipschitz estimate, and global injectivity and compactness give the estimate at separated parameters. A sufficiently fine fixed grid also retains a uniform inverse bound: the normalized differences of angular records for distinct parameters have a uniformly bounded modulus of continuity. For nearby parameters this follows by integrating the continuous derivative on their connecting segment and using its uniform continuity in time. For separated parameters it follows by compactness. Thus a predetermined finite design recovers $(m,q,\zeta)$ to $O(\varepsilon)$ in the raw angular record alone.
+
+With these estimates, the normalized energy prefix is a linear fit in $a^2,b^2$. Its two columns are the kinetic profile without $a^2$ and the square of the measured angular slope, integrated over the dimensionless interval. They are independent because their density values at the true seam are respectively $mq^2>0$ and zero, while the angular square is nonzero off the seam. The compact derivative bound gives a uniform inverse estimate for this two-column fit. The angular parameter errors perturb its kinetic prefix by $O(\varepsilon)$, and the normalized prefix observation errors are at most $O(\varepsilon/v_0)$. Hence the physical raw-record error bounds in the analytic calibration are
+$$
+ |\widehat m-m|=O(\varepsilon),\qquad
+ |\widehat v-v|=O(v_0\varepsilon),\qquad
+ |\widehat\sigma-\sigma|=O(\varepsilon/v_0),\qquad
+ |\widehat a-a|+|\widehat{b^2}-b^2|=O(\varepsilon/v_0).
+$$
+On compact ranges containing interior parameter neighborhoods these rates are sharp individually. For any of $m,q,\zeta$, two nearby analytic-calibration geometries separated by $c\varepsilon$ in that coordinate have normalized angular differences $O(c\varepsilon)$ by bounded derivatives. Their physical clock differences are $O(v_0c\varepsilon)$, since the squared spatial speeds are $v_0^2$ times uniformly Lipschitz dimensionless profiles and the physical interval length is $O(1/v_0)$. Sufficiently small fixed $c$ gives common midpoint reports for either candidate, even with adaptive readings. The common metric rescaling construction above gives the corresponding lower bounds for $a,b^2$. All these rates concern simultaneous unknown physical parameters under the specified analytic common-clock calibration.
+
+### Matching speed and radius lower bounds for unknown calibration
+
+The general prefix upper bounds for the speed and radius are sharp for a compact family allowing $C^3$ relative phase calibration. Work at $\sigma=\sigma_0=0$ on a sufficiently short fixed dimensionless interval containing zero, set $a=1$, and prescribe the same normalized inner angular slope $R(x)$ for a family of geometries:
+$$
+ R(x)=
+ \begin{cases}
+ 0,& x\le0,\\
+ 4x-8x^2,&x\ge0.
+ \end{cases}
+$$
+Let $q$ vary in a sufficiently small closed interval about one, take $m=q^{-2}$ and $v=v_0q$, and set
+$$
+ D_0=\frac{m^2(m+2)}{(1+m)^2},\qquad
+ k(q)=\frac{q\sqrt{D_0}}{16}\bigl(4m(3m+1)q^3+16\bigr),\qquad b=k(q).
+$$
+These are positive and smooth in $q$. In the seam coordinate $z=qx$, prescribe $F(z)=R(z/q)/q$, so the physical rate is $r=vF$ and the normalized angular record is exactly the integral of the fixed $R$.
+
+To produce the corresponding phase calibration use
+$$
+ g=kF+\sqrt{k^2F^2+D(z)},\qquad \psi'=-g/k-P'(z).
+$$
+Here $D(z)=m((1+m\sin^2z)^{-2}-(1+m)^{-2})$ is positive on a short common window. The formulas $X_S=(-g+D/g)/2$ and $r=-vX_S/k$ give the prescribed rate. Both the clock and phase balances hold exactly. At the seam $F=0$ and $D'=0$. Hence
+$$
+ [g'/k]=[F'],\qquad
+ [g''/k]=[F'']+\frac{k}{\sqrt{D_0}}[F'^2].
+$$
+The chosen slope has $[R']=4$, $[R'']=-16$, and $[R'^2]=16$. Since $m=q^{-2}$, the first jump is $4/q^2=4m$. For the second,
+$$
+ [g''/k]=-\frac{16}{q^3}+\frac{16k}{q^4\sqrt{D_0}}
+        =4m(3m+1).
+$$
+These are precisely the opposite jumps of $P''$ and $P'''$. The value of $g$ is continuous, as is $P'$. Thus the two analytic expressions for $\psi'$ have matching derivatives through order two, and integration with a shared seam constant gives a $C^3$ relative calibration. The resulting family is compact in $C^3$ on a sufficiently short fixed seam-coordinate window. All parameters can stay in positive compact ranges, and the normalized spatial speeds are bounded smoothly in $q$ on each side of the seam. For sufficiently small $v_0$ the common clocks have a uniform timelike margin.
+
+The raw angle records, with common offsets, are identical for every $q$. The common squared clock-rate deficits are
+$$
+ 1-u^2=v_0^2\left[
+   \frac{m q^2}{(1+m\sin^2(qx))^2}+k(q)^2 R(x)^2
+ \right].
+$$
+The bracket is uniformly Lipschitz in $q$ on the fixed window. Matched-offset physical clock records therefore differ in supremum norm by at most $C v_0|q_1-q_2|$. Taking $|q_1-q_2|=c\varepsilon/v_0$ for small fixed $c$ yields compatible reports for the two models, including adaptively chosen read times. Their physical speeds differ by order $\varepsilon$ and their radii by order $\varepsilon/v_0$ as $\varepsilon/v_0\to0$. Thus these two rates from the general long-window prefix estimator cannot be improved uniformly over such unknown calibration families. The construction uses relative phase bias of class $C^3$ with a continuous second derivative of $\psi'$ across the seam.
+
+### Seam-location lower bounds for compact smooth calibration families
+
+Fix $q=1$ and positive $a,b,m$, and let $R_0(x)$ be the normalized inner angular slope (in the $x$ coordinate) of the analytic common-clock calibration with seam zero. It has two analytic branches and is Lipschitz across zero. On a fixed sufficiently short window choose a smooth cutoff $\chi$ equal to one on $[-1/2,1/2]$ and zero outside $[-1,1]$. For $0<d<h/4$ compare seam zero with seam $d$, prescribing the second normalized angle slope by
+$$
+ R_d(x)=R_0(x)+\chi(x/h)\bigl(R_0(x-d)-R_0(x)\bigr).
+$$
+The formula equals the translated analytic calibration near both seams, so the old kink disappears and the seam at $d$ has its original sided jets. Away from this central region the two arguments of $R_0$ lie on the same analytic side. In the translated seam coordinate $z=x-d$, set $F_d(z)=R_d(z+d)$ and use $g=kF_d+\sqrt{k^2F_d^2+D(z)}$, $\psi'_d=-g/k-P'(z)$. This gives exact clock and phase equality. It is the prescribed smooth analytic bias in a neighborhood of its own seam, and is smooth everywhere else on the short chart.
+
+The difference of the normalized slope profiles is supported in $[-h,h]$ and bounded by $C d$, so the angle records after aligning offsets differ by at most $Cdh$. In either annular transition region the difference between the two translated analytic slope branches and each of its first three derivatives is $O(d)$. Multiplying by the cutoff gives derivative bounds of order $dh^{-j}$ through order $j=3$. Choose $h=d^{1/3}$. The third derivatives of the one-sided slopes are then uniformly bounded, and the first two derivative differences in the seam coordinate tend uniformly to zero away from the seam. Near the new seam the bias equals the original analytic bias. Thus the resulting family of relative calibrations is compact in $C^3$, with uniformly Lipschitz third derivative on a common seam-coordinate window.
+
+For the physical common clock the squared rate deficit is $v_0^2$ times the sum of the translated geometric density and $b^2 R_d(x)^2$. The density translation and slope modification each change this dimensionless sum by at most $Cd$. Timelikeness holds with a fixed margin for sufficiently small $v_0$, so the matched-offset clock records differ by at most $C v_0d$. Taking $d=c\min(\varepsilon/v_0,\varepsilon^{3/4})$ with a sufficiently small fixed $c>0$ provides common midpoint records for two different physical seam times. Therefore a compact family with uniformly Lipschitz third phase derivative has the raw-record lower bound
+$$
+ \Omega\!\left(\min\{\varepsilon/v_0^2,\varepsilon^{3/4}/v_0\}\right).
+$$
+
+For a compact $C^3$ family without a uniform Lipschitz condition on the third derivative, choose instead $h=\sqrt d\log(1/d)$ for sufficiently small $d$. Then the modified second slope derivatives converge because $d/h^2=1/\log^2(1/d)$. The reconstructed biases converge in $C^3$ on the common seam-coordinate window. The angular differences are bounded by $C d^{3/2}\log(1/d)$ and the clock differences have the same bound $C v_0d$ as before. This gives a compact $C^3$ family with lower bound
+$$
+ \Omega\!\left(\min\{\varepsilon/v_0^2,
+                     (\varepsilon/\log(1/\varepsilon))^{2/3}/v_0\}\right)
+$$
+as $\varepsilon/v_0\to0$. The two constructions quantify how the permissible modulus of continuity of the phase derivatives affects seam localization. In the wider $C^3$ class the latter lower bound is within a logarithmic factor of the raw angle upper bound proved above.
+
+### Matching seam estimator with one-sided fourth derivative bounds
+
+When the third phase derivative is uniformly Lipschitz, the normalized angular record is $C^1$ with a uniformly positive second-derivative jump and uniformly bounded one-sided fourth derivatives in the almost-everywhere sense. This follows by composing the positive-$g$ chart formulas with the phase bias, then integrating. The scalar seam estimator above improves to $O(\varepsilon^{3/4})$ in dimensionless time.
+
+First use the earlier scalar angle estimate to locate the dimensionless seam within $O(\varepsilon^{2/3})$ of a center $c$. Choose $h=\varepsilon^{1/4}$ in fixed normalized units. For sufficiently small noise the seam lies in $[c-h/2,c+h/2]$. Obtain four records on each side at $c+jh$ and $c-jh$ for $j=1,2,3,4$, and interpolate a cubic to each group. Call these cubics $p_+$ and $p_-$. On the central interval, the derivative difference of the cubics is within $O(h^3+\varepsilon/h)$ of
+$$
+ J(x-\zeta)+\tfrac12 K(x-\zeta)^2,
+ \qquad J=[f''],\quad K=[f'''] .
+$$
+Indeed the one-sided third-order Taylor polynomial at the true seam has value remainder $O(h^4)$ on each of these four nodes. In normalized node coordinates, the cardinal interpolation polynomials and their derivatives are bounded on $[-1/2,1/2]$ by absolute constants. Thus the errors of cubic interpolation of the Taylor remainder and the value noise have derivatives bounded by $O((h^4+\varepsilon)/h)$. The difference of the two Taylor derivatives has the displayed form because the true value and first derivative agree at the seam. This argument needs only the uniform Lipschitz bound on the one-sided third derivatives.
+
+On the central interval the displayed polynomial has magnitude at least $(J_0/2)|x-\zeta|$ for sufficiently small $h$, where $J\ge J_0>0$ and $K$ is uniformly bounded. Minimize $|p_+'(x)-p_-'(x)|$ on the central interval. At $\zeta$ this objective is $O(h^3+\varepsilon/h)$, so its minimizer differs from $\zeta$ by $O(\varepsilon^{3/4})$. Returning to physical time and combining with the prefix estimate gives
+$$
+ |\widehat\sigma-\sigma|
+ =O\!\left(\min\{\varepsilon/v_0^2,\varepsilon^{3/4}/v_0\}\right).
+$$
+The first coarse grid and eight extra samples suffice for the new angular estimator. The blending construction attains the same order over a compact relative calibration family with uniformly Lipschitz third phase derivative. Together these results establish the sharp physical seam rate in that class.
+
+### Seam minimax rate for a declared concave modulus
+
+Suppose the calibrated third phase derivative has a common nonzero continuous nondecreasing concave modulus $\omega$ with $\omega(0)=0$. The modulus bound is understood up to a fixed constant on the common compact chart. The one-sided third derivatives of the normalized angle record then have modulus $O(\omega)$ as well. The chart formulas are smooth compositions with strictly positive denominators, and their terms proportional to distance are bounded by a constant times $\omega$, by concavity.
+
+For sufficiently small $\varepsilon>0$, define $h_\varepsilon$ by $h_\varepsilon^3\omega(h_\varepsilon)=\varepsilon$ and $d_\varepsilon=h_\varepsilon^2\omega(h_\varepsilon)=\varepsilon/h_\varepsilon$. The product defining $h_\varepsilon$ is continuous and strictly increasing where positive. The earlier coarse localization error $O(\varepsilon^{2/3})$ is $o(h_\varepsilon)$, since the modulus is bounded on the fixed window. Take the eight cubic interpolation nodes with spacing $h_\varepsilon$. Now the sided third-order Taylor remainder is $O(h_\varepsilon^3\omega(h_\varepsilon))$, and the difference of the two extrapolated derivatives has error $O(h_\varepsilon^2\omega(h_\varepsilon)+\varepsilon/h_\varepsilon)=O(d_\varepsilon)$. The uniformly positive second-derivative jump gives the same localization argument as in the Lipschitz case. Combining this with the energy prefix estimate bounds the physical seam error by
+$$
+ O\!\left(\min\{\varepsilon/v_0^2,\ d_\varepsilon/v_0\}\right).
+$$
+
+A compact admissible C³ family attains a matching lower bound. In the earlier blending construction use a parameter $h$ tending to zero and displacement $d(h)=c_0h^2\omega(h)$ with a fixed sufficiently small $c_0>0$. For small $h$ the two seams are inside the central cutoff region. In the translated seam coordinate the slope perturbation relative to the original analytic slope has one-sided $C^2$ norm $O(d/h^2)=O(\omega(h))$ and piecewise third derivative bounded by $O(d/h^3)=O(\omega(h)/h)$. It is zero near its own seam. The same estimates hold for the difference $E_h=\psi_h'''-\psi_0'''$ after reconstructing the phase calibration by the positive-$g$ formula. In particular $E_h$ has uniform norm $O(\omega(h))$ and global Lipschitz constant $O(\omega(h)/h)$. For two seam-coordinate points separated by $r$, their difference is bounded by
+$$
+ C\min\{\omega(h),\,\omega(h)r/h\}\le C\omega(r).
+$$
+Concavity gives the inequality for $r\le h$ and monotonicity for $r\ge h$. The baseline analytic calibration itself has a bounded modulus of this form. Thus the family obeys the declared modulus and converges in $C^3$ at $h=0$, yielding compactness over a closed short parameter interval of $h$.
+
+For a target noise choose $h'\le h_\varepsilon$ such that $d(h')=c_0\min(\varepsilon/v_0,d_\varepsilon)$. This is possible by continuity and monotonicity. The shared-offset angle difference is bounded by $Cd(h')h'\le Cc_0\varepsilon$, and the clock difference by $Cv_0d(h')\le Cc_0\varepsilon$. A sufficiently small $c_0$ gives common midpoint reports. Consequently the preceding rate is sharp over the modulus-constrained class in the regime $\varepsilon/v_0\to0$ and for parameter ranges permitting small seam shifts. For $\omega(h)=h^\gamma$, $0<\gamma\le1$, the dimensionless angular error has order $\varepsilon^{(2+\gamma)/(3+\gamma)}$.
+
+### Optimal four-node cubic derivative design in a guarded sampling band
+
+For the local refinement, suppose each side permits four distinct nodes in its fixed normalized band $[1,4]$ or $[-4,-1]$, with independent bounded value errors $\varepsilon$ and central evaluation coordinate $u\in[-1/2,1/2]$. Here $u=(x-c)/h$. For cubic extrapolation the minimum worst-case absolute error of the derivative difference with respect to the dimensionless time $x$ is
+$$
+ \frac{\varepsilon}{h}\frac{380}{9}.
+$$
+For the derivative with respect to physical time, multiply the displayed error by $v_0$. The optimal node sets are the two reflected sets of four extrema of the scaled cubic Chebyshev polynomial:
+$$
+ 1,\quad 7/4,\quad 13/4,\quad 4.
+$$
+To prove this, put $T(u)=4((2u-5)/3)^3-3((2u-5)/3)$. Its absolute value on $[1,4]$ is at most one, and its values at the displayed nodes alternate $-1,1,-1,1$. For interpolation at four arbitrary increasing nodes in this band, the derivative of the $j$th Lagrange cardinal polynomial has sign $(-1)^j$ on the central evaluation interval. Indeed its cubic numerator is a product of three negative factors with positive derivative, and its denominator alternates in sign. Since interpolation reproduces $T$, any such derivative stencil has total absolute coefficient sum at least $T'(u)$. The four extrema attain equality because their values of $T$ agree with the derivative-weight signs. For the other side use reflection. Therefore the total weight sum at $u$ is exactly
+$$
+ T'(u)+T'(-u)=\frac{4(16u^2+91)}9,
+$$
+and its maximum is $380/9$. This is also a lower bound for any estimator of the derivative difference on the unrestricted two-cubic model from samples in these bands. The cubics $\pm\varepsilon T(u)$ and their reflected analogues, chosen with signs making the derivative difference add, produce the same zero reports and attain the bound at a central endpoint. The optimality statement concerns this local polynomial extrapolation problem, for which there is no additional matching condition between the cubics. The actual common seam imposes matching value and first derivative and is handled by the localization argument.
+
+With a one-sided third-derivative modulus bounded by $M\omega$, Taylor expansion about the true seam has remainder at any of these nodes at most
+$$
+ \frac{M(9h/2)^3}{6}\omega(9h/2)
+ \ \le\ \frac{M}{6}(9/2)^4h^3\omega(h).
+$$
+Thus in the calibrated seam problem the Chebyshev design gives the derivative-difference error bound
+$$
+ E_h=\frac{380}{9}\left(\varepsilon/h+\frac{M}{6}(9/2)^4 h^2\omega(h)\right).
+$$
+Whenever the coarse center error is at most $h/2$ and the true derivative-difference Taylor polynomial has absolute slope at least $J_0/2$ in the sense used above, the localization error is at most $4E_h/J_0$. This keeps the full concave-modulus rate while specifying the physical sampling positions and an explicitly attained optimum for the polynomial noise amplification.
+
+### Adaptive query budget for the modulus-constrained seam
+
+The angular part of the sharp modulus rate can be attained with a fixed initial coarse grid and $O(\log\log(1/\varepsilon))$ additional value queries. Take a fixed sufficiently fine coarse spacing $h_0>0$ in the dimensionless window. The earlier third-difference mass and centroid estimator gives a confidence interval of radius at most $C_0h_0^2$ for sufficiently small noise, using the uniform third-derivative bound. Choose this initial radius and the interior guard small enough for the local cubic estimates below. The coarse reading count depends only on the fixed class and window.
+
+Suppose the current interval has center $c$ and certified radius $r$. If $2r>h_\varepsilon$, perform the eight-node guarded cubic refinement with spacing $h=2r$. The true seam lies in its central evaluation interval. The explicit derivative-error bound and jump bound give a new certified radius
+$$
+ r_{\rm new}\le C(h^2\omega(h)+\varepsilon/h).
+$$
+Because $h\ge h_\varepsilon$, the second term is at most the first. Thus $r_{\rm new}\le K r^2$ for a fixed constant $K$, using the bounded modulus on the short window. Take the initial radius $r_0$ with $Kr_0<1/2$ and the initial guard large enough that all later local nodes fit. After $j$ refinements,
+$$
+ r_j\le K^{-1}(Kr_0)^{2^j}
+$$
+until the stopping criterion is reached. Once $2r_j\le h_\varepsilon$, use one final eight-node refinement with spacing $h_\varepsilon$. This achieves dimensionless angular error $O(d_\varepsilon)$. At most
+$$
+ 1+\max\left(0,\left\lceil
+ \log_2\frac{\log(2/(K h_\varepsilon))}
+                   {\log(1/(Kr_0))}
+ \right\rceil\right)
+$$
+local refinements are sufficient whenever the logs are positive and the initial small-noise conditions hold. The physical sampling spacing is $h/v_0$ and final physical seam error is $O(d_\varepsilon/v_0)$. This bound concerns angle-based refinement. When the energy-prefix error gives a smaller certified timing error, one can additionally use the prefix fit. The full metric estimation by that fit retains its previously stated reading budget.
+
+### Matching deterministic angle-only query lower bound
+
+The double-logarithmic query count is optimal in order for deterministic angle-only acquisition over a compact family satisfying the declared concave modulus. In dimensionless time keep a centered analytic reference slope $R_0$, and build a binary tree of admissible slopes. At level $j$ let the current seam be $c_j$ and let the slope equal $R_0(x-c_j)$ throughout $I_j=(c_j-h_j,c_j+h_j)$. This holds initially on a fixed short interval contained in the chart. Define
+$$
+ d_j=c\,2^{-j}h_j^2\omega(h_j),\qquad
+ c_{j+1}=c_j\pm d_j,\qquad h_{j+1}=d_j/4
+$$
+for a fixed sufficiently small positive $c$. The child intervals are disjoint and contained in the central half of $I_j$.
+
+Inside $I_j$ add to the current slope the increment
+$$
+ \chi((x-c_j)/h_j)
+    [R_0(x-c_{j+1})-R_0(x-c_j)]
+$$
+and a smooth correction bump supported in an outer annulus of $I_j$. Take a fixed normalized bump of integral one there, scale it to width proportional to $h_j$, and multiply it by minus the integral of the displayed increment. The slope difference is $O(d_j)$ with support in $I_j$, and the integrated difference is exactly zero across the entire interval. Consequently the angle records with common left-endpoint offset agree exactly outside $I_j$. On $I_{j+1}$ the new slope is the translated analytic reference and retains the prescribed seam jump. The correction bump and cutoff transitions have derivatives of order $O(d_j/h_j^\ell)$ through order $\ell=3$.
+
+Every finite or infinite path of this binary tree defines an admissible phase calibration. To see the uniform modulus, express a finite slope as the analytic reference centered at its latest seam plus a sum of smooth corrections. The level-$j$ correction is the translated slope difference times $\chi-1$, plus the integral-correcting bump. It is smooth across the two possible seam points because $\chi-1$ vanishes there, and has $C^2$ bound $O(2^{-j}\omega(h_j))$ and second-derivative Lipschitz bound $O(2^{-j}\omega(h_j)/h_j)$. The two bounds and concavity give a modulus $O(2^{-j}\omega(r))$ for its second derivative. The sum of these modulus constants converges. After translating to the final seam coordinate the bounds still hold. At the limiting seam each earlier correction vanishes in a neighborhood, so uniform $C^2$ convergence preserves its zero jets there. The centered slope in that coordinate is the analytic reference plus this smooth $C^2$ perturbation. Reconstruct the phase using the positive-$g$ formula. Its composition has uniformly bounded derivatives on the fixed compact chart, and the matching jets at the seam give a $C^3$ phase with the required third-derivative modulus. The centered calibrations form a compact family by the summable uniform tail bounds and convergence of centers, including the infinite paths. The slopes and clock profiles can be kept in a common positive compact geometric range by the small initial interval and small $c$.
+
+An adversary for a deterministic angle query algorithm answers each new query using a child whose interior interval excludes that query point. Such a child exists since their intervals are disjoint. Earlier replies are preserved because the modifications are supported in the parent interval with zero integral, and all earlier query points lie outside that parent. This remains true when a query is outside the parent, in which case either child preserves it. After $N$ queries, both children of the current node agree with every received angle value while their seam locations differ by $2d_N$. This argument uses exact replies and therefore also applies with bounded noise.
+
+For a nonzero concave modulus on the fixed window one has $\omega(h)\ge c_1h$ at small $h$. Hence $\log(1/h_{j+1})\le3\log(1/h_j)+O(j+1)$ and $d_N\ge\exp(-C3^N)$ for a fixed $C$. Since $d_\varepsilon=\varepsilon/h_\varepsilon$ tends to zero polynomially in $\varepsilon$ up to fixed power bounds, a uniform angular error of order $d_\varepsilon$ requires $\Omega(\log\log(1/\varepsilon))$ queries. Together with the adaptive estimator this gives the exact order of deterministic angle-only query complexity. The clock record can carry additional global density information in the joint-acquisition problem.
+
+The explicit budget bound can use $B=2187M/32$, $C=1520/(9J_0)$ and $D=4CB=46170M/J_0$. Define $h_*$ by $Bh_*^3\omega(h_*)=\varepsilon$, and $r_*=2C\varepsilon/h_*$. At a stage with spacing $h\ge h_*$, the guarded Chebyshev estimator has radius $R_\varepsilon(h)=C(\varepsilon/h+B h^2\omega(h))$. Start at a certified radius $h_0/2$ with $h_*\le h_0$ and $\vartheta=D h_0\omega(h_0)\le1/2$. Update centers by clipping the minimizing estimate to the admissible interior seam interval and set
+$$
+ h_{j+1}=\max(h_*,2R_\varepsilon(h_j)).
+$$
+Since $2R_\varepsilon(h)\le D h^2\omega(h)$ for $h\ge h_*$, induction gives $h_j\le\max(h_*,h_0\vartheta^{2^j-1})$. If $K$ eight-read local rounds are available, the resulting physical uncertainty is at most
+$$
+ \frac1{v_0}\max\{r_*,(h_0/2)\vartheta^{2^K-1}\}.
+$$
+For a power modulus $\omega(h)=h^\gamma$ replace the exponent by $((2+\gamma)^K-1)/(1+\gamma)$.
+
+For an explicit initial bracket use $N_0=n_0+1$ equispaced angle readings over the dimensionless window of length $L$, spacing $H=L/n_0$ and $h_0=H/2$. Let $\delta$ be its interior margin, and $L_3$ the sided third-derivative bound. Require $H\le\min(\delta/12,J_0/(136L_3))$, $h_0\le J_0/(2L_3)$, $\vartheta\le1/2$, and $\varepsilon\le J_0 H^2/1088$. The third-difference remainder is at most $L_3H+8\varepsilon/H^2\le J_0/68$. The five-center centroid estimator hence has error at most $17H/68=H/4$ and supplies the initial radius. Substituting $K=\lfloor(N-N_0)/8\rfloor$ gives the finite-budget estimate at a total angle reading budget $N$. A supplied initial bracket requires its own measured acquisition cost. The local stencil assumes specified-time random access, or repeated reproducible experiments with the same calibration. Single forward-only traversal has a different time constraint. All dimensionless node times translate by $t=t_0+x/v_0$.
