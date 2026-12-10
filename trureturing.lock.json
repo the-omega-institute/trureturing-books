@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7851357f4b201e8aac87f168f3dfa058f4d401b4",
-  "pinned_at": "2026-12-10T04:58:34Z",
+  "commit": "0042d825689f348552ec7cd363d2127b3461c8bc",
+  "pinned_at": "2026-12-10T05:35:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20534,6 +20534,19 @@
       "statement_id": "sha256:4e44827b7612707e3812a67fa00e1543e28ec6df70bb51a8b151a13c242b5c24",
       "line": 21,
       "signature": "theorem norm_rankOne_projection_commutator (P : H →L[𝕜] H) (hP : P.toLinearMap.IsSymmetricProjection) (v : H) : ‖rankOne 𝕜 v v ∘L P - P ∘L rankOne 𝕜 v v‖ = ‖P v‖ * ‖v - P v‖"
+    },
+    "D5/S3/HilbertOperators/ReciprocalLaurentGreen.modal_extraction": {
+      "module": "D5/S3/HilbertOperators/ReciprocalLaurentGreen",
+      "name": "D5.S3.HilbertOperators.ReciprocalLaurentGreen.modal_extraction",
+      "kind": "theorem",
+      "statement_id": "sha256:e345bd2469730c1094fad3e961308cbe658ff9b7316b4d3564be9686233256f1",
+      "line": 448,
+      "signature": "public theorem modal_extraction : ∀ p : Problem, let observe : (ℕ → ℂ) → Fin (2*p.m) → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/HilbertOperators/SchurQuadraticRange.bounded_and_attained_iff": {
       "module": "D5/S3/HilbertOperators/SchurQuadraticRange",
