@@ -44,3 +44,31 @@ $$
 =O\bigl(\sqrt{h/D}+1/\alpha\bigr).
 $$
 在全窗宽 $A$ 上，同一损失界给出 $\alpha(1-\Lambda(A))=O(\alpha\log A/A)=o(1)$。因此 $\Lambda(A)^\alpha\to1$，除以 $\Lambda(A)^\alpha$ 得到中心化幂迹的等价式。将 $\operatorname{Tr}(P_A^\alpha)=(2\pi/A)^\alpha\operatorname{Tr}(X_A^\alpha)$ 代入 Rényi 熵的定义，取对数后得到所述熵展开。
+
+## 缓慢增长阶的 Gibbs 态 {#sec-ou-gaussian-tail-renyi-slow-gibbs}
+
+在同一个单位窗上比较两个宽度的算子。对 $A>0$、实数 $\alpha\ge2$，保留 $D=A/\alpha$，并置 $T=\operatorname{Tr}(X_A^\alpha)$、$Q=D/(2\pi)$ 及 $\delta=1-T/Q$。由幂迹上界，$0<T\le Q$。定义
+$$
+\rho_{A,\alpha}=\frac{X_A^\alpha}{T},\qquad
+\sigma_D=\frac{X_D}{Q}=U_DP_DU_D^* .
+$$
+两个态都在 $L^2([-1,1],du)$ 上。书面证明给出
+$$
+\|\rho_{A,\alpha}-\sigma_D\|_1\le 2\sqrt{\delta}.
+$$
+由此，对于任意有界算子 $B$，两个态下的期望之差至多为 $2\|B\|\sqrt{\delta}$。比较态 $\sigma_D$ 是单位平面波的概率混合，每个平面波的空间概率密度都是 $1/2$。用 $2M_E-I$ 测试迹为零的态差，其中 $M_E$ 是可测集 $E$ 的乘法投影，得到 $\rho_{A,\alpha}$ 的空间概率与均匀律的总变差距离至多为 $\sqrt{\delta}$。上节的幂迹误差保证 $\delta\to0$。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9576#issuecomment-7577450786)
+
+这一比较来自两个 Hilbert–Schmidt 算子的 Gram 算子。令 $V$ 表示将单位窗向量延拓为零并作归一化傅里叶变换的等距映射。两个因子分别为 $R=VX_A^{\alpha/2}$ 和 $S=M_{a_A^{\alpha/2}}V$，其中 $M_{a_A^{\alpha/2}}$ 表示乘子。它们的 Gram 算子是 $X_A^\alpha$ 和 $X_D$，因为 $a_A^\alpha=a_D$。在 $X_A$ 的每个单位特征向量上，阶数 $\alpha/2$ 的标量 Jensen 不等式给出两列内积的实部至少为左列的平方范数。对列求和可知，归一化因子 $F=R/\sqrt{T}$ 和 $G=S/\sqrt{Q}$ 的 Hilbert–Schmidt 内积实部 $c$ 至少为 $\sqrt{T/Q}$。用 $F+G$ 和 $F-G$ 展开两个 Gram 算子之差，再用迹范数的 Hilbert–Schmidt 乘积界，得到 $2\sqrt{1-c^2}\le 2\sqrt{\delta}$。
+
+在 $\alpha\to\infty$ 且 $\alpha\log A/A\to0$ 时，态 $\rho_{A,\alpha}$ 的 von Neumann 熵满足
+$$
+-\operatorname{Tr}(\rho_{A,\alpha}\log\rho_{A,\alpha})
+=\log\frac{A}{2\pi\alpha}+1+o(1).
+$$
+写 $f_A(r)=\log\operatorname{Tr}(X_A^r)$。对 $r>1$，Hölder 不等式给出凸性，可求和的谱幂给出在该区间逐项求导的控制。熵恰为 $f_A(\alpha)-\alpha f_A'(\alpha)$。要得到常数 $+1$，在 $t=1$ 处分析函数 $g_A(t)=f_A(t\alpha)-f_A(\alpha)$ 的导数。
+
+::: {.theorem #thm-ou-gaussian-tail-renyi-convex-derivative-limit title="逐点收敛的凸函数族在内点的导数收敛" lean="D5/S3/Analytic/Convexity/PointwiseDerivativeLimit.tendsto_deriv_of_convexOn"}
+设 $\mathcal F$ 是任意指标集上的滤子，$S\subseteq\mathbb R$，$x\in\operatorname{int}S$。实函数族 $F_i:\mathbb R\to\mathbb R$ 沿 $\mathcal F$ 最终在 $S$ 上凸且在 $x$ 可微。若对每个 $y\in S$，$F_i(y)$ 沿 $\mathcal F$ 趋于 $f(y)$，且 $f$ 在 $x$ 可微，则 $F_i'(x)$ 沿 $\mathcal F$ 趋于 $f'(x)$。
+:::
+
+对每个固定 $t\in(1/2,2)$，阶数 $t\alpha$ 仍满足上节的增长条件，故 $g_A(t)\to-\log t$。$g_A$ 最终在该区间凸，并在 $1$ 可微。应用定理得 $g_A'(1)=\alpha f_A'(\alpha)\to-1$。将这个极限与 $f_A(\alpha)=\log(D/(2\pi))+o(1)$ 代入熵恒等式，得到展开。

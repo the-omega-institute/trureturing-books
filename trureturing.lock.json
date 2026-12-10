@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2882afff00aba75d4fbf75339d3ca237942c4588",
-  "pinned_at": "2026-12-10T16:59:39Z",
+  "commit": "5f1bb01d92f79c036c93b564d2a7931573620ef4",
+  "pinned_at": "2026-12-10T17:28:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1346,6 +1346,19 @@
       "statement_id": "sha256:010b6b3186f9db57c7929223015281762789626acc803a805c2e3bc2aabcc7e9",
       "line": 206,
       "signature": "theorem completed_zeta_mellin_reconstruction : let theta : ℝ → ℂ"
+    },
+    "D5/S3/Analytic/Convexity/PointwiseDerivativeLimit.tendsto_deriv_of_convexOn": {
+      "module": "D5/S3/Analytic/Convexity/PointwiseDerivativeLimit",
+      "name": "D5.S3.Analytic.Convexity.PointwiseDerivativeLimit.tendsto_deriv_of_convexOn",
+      "kind": "theorem",
+      "statement_id": "sha256:a51ab1d6e10c6833d326ebc8703bc1c3790835435b2b34bcbb46e2946ae9ca69",
+      "line": 18,
+      "signature": "theorem tendsto_deriv_of_convexOn {ι : Type*} {l : Filter ι} {S : Set ℝ} {x : ℝ} {F : ι → ℝ → ℝ} {f : ℝ → ℝ} (hx : x ∈ interior S) (hF : ∀ᶠ i in l, ConvexOn ℝ S (F i) ∧ DifferentiableAt ℝ (F i) x) (hlim : ∀ y ∈ S, Tendsto (fun i => F i y) l (𝓝 (f y))) (hf : DifferentiableAt ℝ f x) : Tendsto (fun i => deriv (F i) x) l (𝓝 (deriv f x))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ExponentialSum/DescartesRule.exact_sign": {
       "module": "D5/S3/Analytic/ExponentialSum/DescartesRule",
