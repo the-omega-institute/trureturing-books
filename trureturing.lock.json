@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "c477af399162a1551c3ca7e7eae42fe091b4a5b7",
-  "pinned_at": "2026-12-10T10:55:37Z",
+  "pinned_at": "2026-12-10T11:24:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20648,6 +20648,45 @@
       "statement_id": "sha256:91c653c50acfe493f4680efe7eba0c98f1fb6f5f808a3ace954597d327139f50",
       "line": 241,
       "signature": "theorem waist_spin_strict (a b c p q : ℝ) (same : Bool) (ha : 0<a) (hb : 0<b) (hc : 0<c) (lengths : p+q=a+b+c) (angles : p<π/2 ∧ q<π/2) (sameEndpoint : cos (2*p)*cos (2*q) = cos (2*a)*cos (2*b)*cos (2*c) + (if same then 1 else -1)*sin (2*a)*sin (2*c)) : spinAngle (twoSpin a b c same) < spinAngle (oneSpin p q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/BalancedRecordCodes.balanced_record_code": {
+      "module": "D5/S3/HilbertOperators/BalancedRecordCodes",
+      "name": "D5.S3.HilbertOperators.BalancedRecordCodes.balanced_record_code",
+      "kind": "theorem",
+      "statement_id": "sha256:9a16827fc5b4af98c82e922271b081fb0afa09a484438fd167a582a7c234d359",
+      "line": 329,
+      "signature": "public theorem balanced_record_code : ∀ p : Problem.{u}, let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/ComplementaryRecordCodes.complementary_codes": {
+      "module": "D5/S3/HilbertOperators/ComplementaryRecordCodes",
+      "name": "D5.S3.HilbertOperators.ComplementaryRecordCodes.complementary_codes",
+      "kind": "theorem",
+      "statement_id": "sha256:965dc2cf3e19363e043a5c515eec717293d8dd7192165523778f07ab738cc9a1",
+      "line": 415,
+      "signature": "public theorem complementary_codes : ∀ p : Problem.{u}, let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/ComplementaryRecordCodes.heralded_inverse_iff": {
+      "module": "D5/S3/HilbertOperators/ComplementaryRecordCodes",
+      "name": "D5.S3.HilbertOperators.ComplementaryRecordCodes.heralded_inverse_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:965dc2cf3e19363e043a5c515eec717293d8dd7192165523778f07ab738cc9a1",
+      "line": 350,
+      "signature": "public theorem heralded_inverse_iff : ∀ p : InverseProblem.{u}, let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
