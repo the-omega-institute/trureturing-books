@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1b15c852e3981f2654b5734dc46e1e2a9ceca96e",
-  "pinned_at": "2026-12-10T08:02:44Z",
+  "commit": "967f5f05fe64d4af6e39955acbbf0de9b1772485",
+  "pinned_at": "2026-12-10T08:50:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18408,6 +18408,32 @@
       "statement_id": "sha256:4c467f7b2bbfcb0407e13bfe7772b95c04d75ba32c582ef9fca1f76014597df7",
       "line": 351,
       "signature": "theorem prescribed_axis_word (axes : List Space) (x : Space) (hx : ‖x‖ = 1) (ha : ∀ a ∈ axes, ‖a‖ = 1) : latitudeBand (links x axes) = foldedBand (links x axes) ∧ (let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff": {
+      "module": "D5/S3/Geometry/Rotations/TwoAxisPaidRotation",
+      "name": "D5.S3.Geometry.Rotations.TwoAxisPaidRotation.aba_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:cf4a1cd0c78593a4ae99d7d5f0e74272d6389404fdc0ca9305bbd29a349236f5",
+      "line": 170,
+      "signature": "theorem aba_iff {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : ⟪a, b⟫_ℝ ^ 2 < 1) (R : Orthogonal) (hR : determinant R = 1) : (∃ T S U : Orthogonal, T ∈ axisCircle a ∧ S ∈ axisCircle b ∧ U ∈ axisCircle a ∧ T * S * U = R) ↔ 2 * ⟪a, b⟫_ℝ ^ 2 - 1 ≤ ⟪a, R a⟫_ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/TwoAxisPaidRotation.second_axis_count": {
+      "module": "D5/S3/Geometry/Rotations/TwoAxisPaidRotation",
+      "name": "D5.S3.Geometry.Rotations.TwoAxisPaidRotation.second_axis_count",
+      "kind": "theorem",
+      "statement_id": "sha256:cf4a1cd0c78593a4ae99d7d5f0e74272d6389404fdc0ca9305bbd29a349236f5",
+      "line": 287,
+      "signature": "theorem second_axis_count {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : ⟪a, b⟫_ℝ ^ 2 < 1) (R : Orthogonal) (hR : determinant R = 1) : let n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -28,6 +28,36 @@ $$
 The strict inequality $\langle a, b\rangle_{\mathbb{R}}^2 < \norm{a}^2 \norm{b}^2$ ensures that $a$ and $b$ are linearly independent in $\mathbb{R}^3$. Because each letter may be chosen with an **arbitrary continuous rotation angle** from the full circle $\mathrm{axisCircle}(a)$ or $\mathrm{axisCircle}(b)$, alternating a finite number of rotations around $a$ and $b$ (generalized Euler-angle factorization) transports the axis $a$ to $R(a)$ and then aligns the orthogonal plane via a final rotation in $\mathrm{axisCircle}(a)$, yielding $l.\mathrm{prod} = R$ exactly. The full proof is checked by the Lean kernel.
 :::
 
+For the continuous factorization, we can count how many times the second circle is used. Let $a,b$ be nonparallel unit vectors, let $A$ and $B$ be their axis circles, and put
+\[
+\delta=\arccos|\langle a,b\rangle|,\qquad \beta=\arccos\langle a,Ra\rangle .
+\]
+Each letter is labeled by the circle selected for that factor, including any factor equal to the identity.
+
+::: {.theorem #thm-two-axis-exact-aba title="Exactly when one second-axis rotation suffices" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff"}
+For a proper rotation $R$, there exist $T,U\in A$ and $S\in B$ with $R=TSU$ if and only if
+\[
+\langle a,Ra\rangle\ge 2\langle a,b\rangle^2-1,
+\]
+or equivalently $\beta\le 2\delta$.
+:::
+
+::: {.proof #pf-two-axis-exact-aba}
+Orient $b$ so $c=\langle a,b\rangle\ge0$. This leaves $B$ unchanged. Write $a=cb+v$ with $v\perp b$. As $S$ rotates $b^\perp$ by angle $\theta$, the inner product $\langle a,Sa\rangle=c^2+(1-c^2)\cos\theta$ ranges from $2c^2-1$ to $1$. The circle $A$ is transitive on each latitude about $a$. If $Ra$ is within the stated cap, choose $S$ and then $T\in A$ with $TSa=Ra$. The rotation $U=(TS)^{-1}R$ fixes $a$. Conversely $U$ fixes $a$ and $T$ preserves its latitude, so $R=TSU$ gives the same range.
+:::
+
+::: {.theorem #thm-two-axis-second-axis-minimum title="The minimum number of second-axis letters" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.second_axis_count"}
+The minimum number of letters labeled $B$ in a word for $R$ is
+\[
+n=\left\lceil \frac{\beta}{2\delta}\right\rceil .
+\]
+An attaining word has $n$ letters labeled $B$ and $n+1$ slots labeled $A$, including any identity factors.
+:::
+
+::: {.proof #pf-two-axis-second-axis-minimum}
+One $B$-letter changes the angular distance to $a$ by at most $2\delta$. Indeed a rotation fixing $b$ moves $a$ itself by at most $2\delta$, by the spherical triangle inequality through $b$. A letter from $A$ preserves the angular distance to $a$. Following $a$ under the word from its start to $Ra$ therefore gives $\beta\le 2n\delta$. For the other direction, move from $a$ to $Ra$ along a meridian in $n$ steps of angular length at most $2\delta$. The meridian rotation in each step admits the factorization above. Adjacent $A$-factors combine. Any residual rotation fixing $a$ fits in the final $A$-slot. If $\beta=0$, the rotation already lies in $A$.
+:::
+
 **Crucial distinction: never confuse continuous two-axis generation ([@prop-two-axis-finite-word]) with discrete $\{H, T\}$ gate compilation!**
 
 In [@prop-two-axis-finite-word], each step chooses any continuous angle from $\mathrm{axisCircle}(a)$ or $\mathrm{axisCircle}(b)$, giving no bound on word length $L$ or discretization error $\varepsilon$. For a finite discrete gate set $\{H, T\}$, we use distinct notation to formulate **the finite-$L$ state orbit and Liu Hui's three-dimensional *gēyuánshù* (*circle-cutting* polytope approximation)** (Figure 16, Panel II):
