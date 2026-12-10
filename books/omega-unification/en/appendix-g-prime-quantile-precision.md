@@ -93,3 +93,45 @@ $$
 Thus $|f|^2=K$ almost everywhere and $\|f\|_2=1$. Each $f_N$ has distributional Fourier support in $[-1/2,1/2]$. Its common real-axis bound and local convergence imply convergence against Schwartz tests by dominated convergence. The support property passes to the limit and to its $L^2$ Fourier transform. Conversely for $g$ of norm one supported in this frequency interval, $|\mathcal F^{-1}g|^2$ has characteristic function given by the $L^2$ autocorrelation of $g$ and thus vanishes outside $[-1,1]$. Symmetrizing the density preserves the moment. This proves the variational identity. The displayed quadratic form is that of $|D|$ by Plancherel, and the attained minimum yields the weak ground-state eigenfunction equation by variation in its supported form domain.
 
 For the actual gap-law reconstruction, take any fixed smooth bandwidth-one $K_0$ with $m_0$ arbitrarily close to $c_*$, and dilate it to moment $r=\eta/\log T$. The same random-window and quantile proof uses mean displacement $r$ and expected crossing mass $O(\eta)$: the remote-zero estimate follows from Schwartz decay of the fixed shape at scale $r$. Hence for $T^{-1/2}\le\eta\le1$ the cutoff $e^{m_0/r}$ permits expected joint $W_1$ error $O(\eta)$, with a constant depending on that fixed shape. Under componentwise relative errors of magnitude $\varepsilon_p$, the worst-case error on the stated endpoint intervals equals $\varepsilon_p M_T(K)$. The coefficient-sum upper bound $C\varepsilon_p e^{m_0/(2r)}$ holds on every interval needed by the cumulative reconstruction, and analytic evaluation errors enter its accuracy additively. The optimal exponent concerns this linear functional with a first-moment resolution constraint. The gap-law reconstruction retains its upper error guarantee.
+
+## Rigidity of the optimal smoothing profile {#ou-zeta-optimal-prime-kernel-rigidity}
+
+The bandwidth-one moment minimum $c_*$ has a unique minimizing probability density $K_*$, which is even. There is a constant $C$ such that every nonnegative probability density $K$ whose characteristic function is supported in $[-1,1]$, with $m(K)\le c_*+\delta$ and $0\le\delta\le1$, satisfies
+$$
+ \|K-K_*\|_1+W_1(K\,dx,K_*\,dx)\le C\sqrt\delta.
+$$
+For the unrestricted-bandwidth arithmetic optimization, let $r_j\downarrow0$, $T_j\ge1$ and admissible $K_j$ satisfy $m(K_j)\le r_j$ and $r_j\log(1+M_{T_j}(K_j))\to c_*/2$. If $X_j$ has density $K_j$, then the law of $c_*X_j/r_j$ converges in $W_1$ to $K_*\,dx$, and $m(K_j)/r_j\to1$. This holds for both perturbation models of the exponent theorem.
+
+### The ground state and its gap
+
+Put $I=[-1/2,1/2]$, $E(g)=\int |x||\mathcal F^{-1}g(x)|^2\,dx$ and $\mathcal H=\{g\in L^2(\mathbb R):\operatorname{supp}g\subset I,E(g)<\infty\}$. The preceding factorization identifies $c_*$ with the infimum of $E$ on norm-one functions in $\mathcal H$, with attainment. For arbitrary $g\in L^2(\mathbb R)$ the identity of extended nonnegative quantities
+$$
+ E(g)=\frac1{2\pi}\iint_{\mathbb R^2}\frac{|g(x)-g(y)|^2}{|x-y|^2}\,dx\,dy
+$$
+follows by setting $y=x+h$, applying Plancherel to the integral over $x$, then using Tonelli and $\int_{\mathbb R}(1-\cos(\xi h))/h^2\,dh=\pi|\xi|$. Replacing $g$ by $|g|$ preserves norm and support and reduces energy weakly. Equality of finite energies forces $\operatorname{Re}(g(x)\overline{g(y)})=|g(x)||g(y)|$ for almost all pairs. By Fubini, using one nonzero value fixes a common phase almost everywhere on the nonzero set. Consequently every minimizer is a phase multiple of a nonnegative function.
+
+Choose a nonnegative normalized minimizer $g_*$. Polarize the form as $E(g,h)=\int |x|(\mathcal F^{-1}g)(x)\overline{(\mathcal F^{-1}h)(x)}\,dx$. Variation in real and imaginary directions gives $E(g,h)=c_*\langle g,h\rangle$ for every normalized minimizer $g$ and $h\in\mathcal H$. Any nonzero linear combination of minimizers is therefore itself a minimizer upon normalization. If the ground-state space had dimension at least two, there would be a normalized minimizer orthogonal to $g_*$. After phase adjustment it would be nonnegative, so orthogonality implies disjoint nonzero supports almost everywhere. The difference of these two functions changes sign on sets of positive measure, contradicting the constant-phase property. Thus the space is one-dimensional, and reflection symmetry makes $g_*$ even.
+
+The infimum of $E$ over norm-one members of $\mathcal H$ orthogonal to $g_*$ is attained. This class is nonempty since smooth functions compactly supported inside $I$ form an infinite-dimensional subspace. Bounded-energy normalized sequences have fixed compact support and, by Plancherel,
+$$
+ \|g(\cdot+h)-g\|_2^2\le C|h|E(g).
+$$
+The translation estimate follows from $|e^{i\xi h}-1|^2\le C|\xi h|$. The Kolmogorov–Riesz criterion gives an $L^2$ convergent subsequence. Support, norm and orthogonality are closed conditions. Lower semicontinuity of $E$ follows by truncating the frequency weight and taking the supremum of the bounded continuous quadratic forms. The orthogonal minimum is strictly above $c_*$ by uniqueness. Denote their positive difference by $\lambda$. This proves the needed gap. For the numerical scale, the enclosure (11.1) of Kulczycki, Kwaśnicki, Małecki and Stós for the Dirichlet-exterior Cauchy operator on $(-1,1)$ gives $1.1577<\lambda_1<1.1578$. Scaling to the interval of length one doubles this eigenvalue, so $1.1577<c_*/2<1.1578$. [Spectral properties of the Cauchy process on half-line and interval](https://arxiv.org/abs/0906.3113).
+
+### Stability of the moment minimizer
+
+Write $f_*=\mathcal F^{-1}g_*$ and $K_*=|f_*|^2$. It is even, has unit mass and characteristic support in $[-1,1]$, and $m(K_*)=c_*$. Any density attaining the moment minimum factors as $K=|\mathcal F^{-1}g|^2$ by the preceding bandwidth-one factorization, with $\|g\|_2=1$ and $E(g)=c_*$. Ground-state uniqueness implies equality of the densities. The factorization works for non-even densities as well.
+
+For any such density $K$ with $d=m(K)-c_*\le\delta$, factor it using a norm-one $g$, adjust its phase so $a=\langle g,g_*\rangle\ge0$, and write $g=a g_*+h$ with $h\perp g_*$. Then $1=a^2+\|h\|_2^2$ and $E(g)=a^2c_*+E(h)$ by the weak ground-state equation. The gap gives $d\ge\lambda\|h\|_2^2$, so
+$$
+ \|g-g_*\|_2^2=2(1-a)\le2d/\lambda,\qquad E(g-g_*)=d+2c_*(1-a)\le(1+2c_*/\lambda)d.
+$$
+With $f=\mathcal F^{-1}g$, the inequality $\big||f|^2-|f_*|^2\big|\le |f-f_*||f+f_*|$, Cauchy–Schwarz and Plancherel yield $\|K-K_*\|_1\le2\|g-g_*\|_2$ and
+$$
+ \int|x||K(x)-K_*(x)|\,dx\le\sqrt{E(g-g_*)E(g+g_*)}\le C\sqrt\delta.
+$$
+Here $E(g+g_*)\le2E(g)+2E(g_*)\le4c_*+2\delta$. By Kantorovich duality with one-Lipschitz tests vanishing at zero, the last weighted integral bounds the $W_1$ distance. This gives the asserted estimate, including equality at $\delta=0$.
+
+### The rescaled arithmetic optimizer
+
+For the asymptotically optimal kernels $K_j$, the laws of $X_j/r_j$ are tight by their moments at most one. Every weak limit $P$ is even and has first absolute moment at most one. If its characteristic function were nonzero at any $s>c_*$, the prime-band lower bound of the exponent theorem with $u_0=s/r_j$ would force a lower exponent at least $s/2>c_*/2$ along that subsequence. Hence the characteristic support of $P$ lies in $[-c_*,c_*]$. Its dilation by $c_*$ has characteristic support in $[-1,1]$ and moment at most $c_*$. Fourier inversion gives its continuous density. The unique moment minimizer therefore identifies this dilation with $K_*\,dx$. Every convergent subsequence has this same rescaled limit, yielding weak convergence of the laws of $c_*X_j/r_j$. Lower semicontinuity of the moment and the common upper bound $c_*$ give moment convergence to $c_*$. Weak convergence together with first moment convergence implies $W_1$ convergence. Thus the optimum exponent selects a unique limiting kernel profile and asymptotic saturation of the mean-displacement constraint.
