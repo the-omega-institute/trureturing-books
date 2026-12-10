@@ -186,6 +186,16 @@ The largest purity $\operatorname{Tr}(B^2)$ among these states is $89/625$. The 
 Let $G$ be the positive semidefinite square root of $25B$. Its bilinear map preserves the product of the input norms, and the unnormalized output Gram operator $GG^{\mathsf T}$ has trace $25$. Order the eigenvalues from largest to smallest with multiplicity. The first two are at most $5$ and $4$. If $\lambda_1\ge4$, the fifth satisfies $\lambda_5\le4-2\sqrt{\lambda_1-4}$. Two bilinear zero theorems bound the first six and first seven eigenvalue sums by $22$ and $23$, respectively. Majorization gives a raw squared spectral sum of at most $89$. Dividing by $25^2$ gives the normalized bound. [Exact check of the spectral relaxations](https://github.com/the-omega-institute/trureturing-experiments/pull/2375)
 :::
 
+::: {.theorem #thm-ch39-five-by-five-flat-maximizer-orbit title="Local rotation orbit of the five-by-five purity maximizers" lean="D5/S3/Quantum/Information/GramGeometry/FiveByFiveMaximizerOrbit.maximal_flat_purity_same_special_orthogonal_orbit"}
+Let $B,C$ be real flat product states as in the preceding theorem and assume $\operatorname{Tr}(B^2)=\operatorname{Tr}(C^2)=89/625$. There exist $P,Q\in SO(5)$ such that
+$$
+B=(P\otimes Q)^{\mathsf T}C(P\otimes Q).
+$$
+Thus every maximizer can be obtained from the five-coordinate octonion witness by two independent local rotations.
+:::
+
+The classification also constrains near-maximizers. Set $G=25B$ and $\epsilon=89-\operatorname{Tr}(G^2)$, and let $T$ be the sum of the smallest seventeen eigenvalues of $G$. As $\epsilon$ tends to zero along a feasible sequence, compactness makes the distance to the maximizing orbit tend to zero. Otherwise a convergent subsequence would attain maximal purity outside the orbit. The existing neighborhood estimate therefore applies along every such sequence. For $\epsilon>0$, the limit superior of $(T-\tfrac7{40}\epsilon)/\epsilon^2$ is at most $157/64000$. The rank-thirteen segment in the experiment attains this coefficient. [Neighborhood estimate and exact rational certificate](https://github.com/the-omega-institute/trureturing-experiments/pull/2459)
+
 Treating the spectator as a single real system of dimension $n$ gives a stronger test. Every real rank-one projection on that system must have the same product expectation as in the uniform state. Let $n\ge1$ and index the blocks by the two computational basis labels of the two-level factor. A real symmetric matrix $B$ is positive semidefinite with those product statistics exactly when there is a unique real skew matrix $K$ such that
 
 $$

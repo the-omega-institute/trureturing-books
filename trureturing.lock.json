@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "695e5e06d097642428557ec72636e1737e4e7b31",
-  "pinned_at": "2026-12-10T02:23:04Z",
+  "commit": "571a15afc29a74f587b99b2522bb64eb71c8e0f6",
+  "pinned_at": "2026-12-10T03:14:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -37115,6 +37115,19 @@
       "statement_id": "sha256:837be18776eff3f0c272369d2d9c72810600807d2c7dc5386080915074d72b9a",
       "line": 451,
       "signature": "theorem sharp_normalized_flat_five_by_five_purity : IsGreatest {q : ℝ | ∃ B : Matrix Joint Joint ℝ, B.PosSemidef ∧ B.trace = 1 ∧ (∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) ∧ (B ^ 2).trace = q} ((89 : ℝ) / 625)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FiveByFiveMaximizerOrbit.maximal_flat_purity_same_special_orthogonal_orbit": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FiveByFiveMaximizerOrbit",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FiveByFiveMaximizerOrbit.maximal_flat_purity_same_special_orthogonal_orbit",
+      "kind": "theorem",
+      "statement_id": "sha256:1e3b7f968abb2d8e923a39151de313822e0650a614bcc9d6d163d809599cc574",
+      "line": 313,
+      "signature": "theorem maximal_flat_purity_same_special_orthogonal_orbit (B C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hC : C.PosSemidef) (hflatB : ∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (hflatC : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (hmaxB : (B ^ 2).trace = (89 : ℝ) / 625) (hmaxC : (C ^ 2).trace = (89 : ℝ) / 625) : ∃ P Q : Matrix (Fin 5) (Fin 5) ℝ, Pᵀ * P = 1 ∧ P.det = 1 ∧ Qᵀ * Q = 1 ∧ Q.det = 1 ∧ B = (P ⊗ₖ Q)ᵀ * C * (P ⊗ₖ Q)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
