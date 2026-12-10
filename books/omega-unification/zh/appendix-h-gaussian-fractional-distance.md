@@ -167,3 +167,23 @@ c_r=\int_0^1 h_r(s)\,ds .
 每个缩放条带内的整个局部越窗算子在 Hilbert–Schmidt 范数下收敛，因此其 Gram 算子在迹范数下收敛，并控制条带内所有可测子集。对内部深度条带求和，以总质量控制剩余部分，再应用谱截断逼近，就得到全变差极限。
 
 若将固定分箱换成逐个谱值的测量，则出现一个精确的阻碍。有限窗的压缩算子是紧算子，因而精确谱读出只有可数支撑。连续的极限谱密度在该支撑上的质量为零。在归一化记录有定义的每个有限宽度上，逐个谱值的记录与连续乘积测度的全变差距离均为 \(2\)。对有符号亏损记录也成立，因为标量谱 Jensen 不等式保证每个单独特征空间上的亏损压缩非负。[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9735#issuecomment-7595197984)
+
+## 反转两次区间测量的顺序 {#sec-ou-gaussian-tail-reverse-depth}
+
+沿用 \(r>2\)、固定有限谱区间划分与正算子态 \(T=H_r/\operatorname{Tr}H_r\)。记 \(F=\mathbf1_J(B)\) 为谱区间投影，\(M=M_{\{\operatorname{side}=\varepsilon,\ U_A\in V\}}\) 为空间侧别及深度区间 \(V\) 对应的投影。两次 Lüders 投影在先测谱区间时给出分支算子 \(MFTFM\)，在先测空间区间时给出 \(FMTMF\)。两者的迹权重有相同的渐近值
+\[
+\frac{1}{2c_r}\left(\int_J h_r(s)\,ds\right)|V\cap[0,1]|+o(1).
+\]
+该误差对两侧及所有深度区间一致成立，包括端点随 \(A\) 变化的区间。深度区间数量固定时，两种有限记录趋于相同的乘积分布。端点变化时，乘积分布的权重采用当前宽度对应的区间。
+
+令 \(X=C h_r(B)^{1/2}\)，于是 \(H_r=X^*X\)。书面证明得到加权交换子估计
+\[
+\|X[M,F]\|_2=o(\sqrt{\log A}).
+\]
+对每个累积深度截断作光滑逼近，可使其 \(1/2\) 阶分数 Sobolev 半范数一致有界。Cauchy 核由此控制光滑截断与 \(B\) 的 Hilbert–Schmidt 交换子。精确截断与光滑截断的差支撑在数量有界的深度条带及内部区域。结合局部越窗估计、多项式逼近与谱边界截断，便得到对 \(V\) 一致成立的上述估计。
+
+利用 \(XMF\) 与 \(XFM\) 的 Gram 算子，通过 Hilbert–Schmidt 乘积的迹范数界，可进一步得到
+\[
+\|FMTMF-MFTFM\|_1=o(1).
+\]
+以 \(T=E_r/\operatorname{Tr}E_r\) 作有符号输入时也成立。分支算子保留各自的结果权重。[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9747#issuecomment-7596609215)
