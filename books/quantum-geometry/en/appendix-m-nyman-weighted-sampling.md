@@ -262,6 +262,29 @@ The estimate includes $t=1$ and holds uniformly for arbitrarily small positive s
 At every attained optimizer the outer ratio is one. The second-order depth estimate keeps the inner ratio above $3u\eta/4$ and gives a reciprocal expansion with error of order $\eta$. The normalized same-design cost difference at that optimizer is consequently within $392\eta$ of the displayed center with its share in place of $\bar p$. Testing each optimizer at the other share gives lower and upper bounds for the difference of minima on any subinterval. On repeated bisection these differences telescope, and the affine center averages exactly to its midpoint value. The extra error from using the endpoint centers tends to zero with the mesh. The full proof is checked by the Lean kernel.
 :::
 
+### The first correction for the share-interval width
+
+Two share intervals can have the same midpoint and span different widths. The next term in the normalized gain measures this distinction.
+
+::: {.theorem #thm-app-m-nyman-width-share-gain title="Uniform share-width correction for the attained gain" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceWidth.weighted_anchor_share_gain_width"}
+Keep the hypotheses and notation of the midpoint estimate. Set $s=u\eta$, $K=(8-2t)O(t)$, $h(p)=(3-(1+p)t/4)/6$ and
+$$
+R=G-\frac{J}{s}-K-2tA(t)-\frac{J}{6}\left(3+\frac{(1+\bar p)t}{4}\right).
+$$
+If $\eta\le1/32$, then
+$$
+\left|R-s\left[K+J\left(h(\bar p)^2+
+      \frac{t^2(p_2-p_1)^2}{6912}\right)\right]\right|\le552\eta^2.
+$$
+The bound is uniform up to $t=1$ and for every positive share gap.
+:::
+
+::: proof
+The quadratic contribution from the square-root profile cancels in the normalized stationary numerator. A cubic trial ratio and a lower bound for the divided difference then control the depth error. The lower bound on the optimal depth transfers this error to the reciprocal part of the discount. The resulting order-$\eta$ discount coefficient is quadratic in the share. Its exact average adds the square of the share width to the midpoint term with the coefficient shown above. Testing each optimizer at the opposite share on successive subintervals keeps the total error proportional to the share gap before normalization. The full proof is checked by the Lean kernel.
+:::
+
+For two intervals of widths $w_2>w_1>0$ with the same midpoint, subtract the two bounds at common $q,\gamma,t$. The wider interval has the larger gain whenever $\eta\le1/32$ and $\eta<uJt^2(w_2^2-w_1^2)/(6912\cdot1104)$. This sufficient threshold depends on the scale and the width separation.
+
 ## The moving cap along the threshold tangent
 
 When the cap root $r=\sqrt{1-t}$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.
