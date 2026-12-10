@@ -307,6 +307,34 @@ K_\varepsilon(A)=\frac{A}{2\pi}\log\frac1\varepsilon
 $$
 In particular, retaining half the trace adds \((\log 2/\pi^2)\log A+o(\log A)\) modes to the leading rank \(A\log 2/(2\pi)\).
 
+### Rényi spectral entropy of the probability window {#sec-ou-gaussian-tail-renyi}
+
+The eigenvalues \(\mu_j(A)\) of the trace-one operator \(P_A\) form a sequence of probability weights. Take the Gaussian cutoff limit first at fixed \(A\). For \(\alpha>0\) and \(\alpha\ne1\), define
+\(\mathcal H_\alpha(A)=\log(\sum_j\mu_j(A)^\alpha)/(1-\alpha)\).
+At \(\alpha=1\), set \(\mathcal H_1(A)=-\sum_j\mu_j(A)\log\mu_j(A)\), with \(0\log 0=0\). These sums converge at each finite width \(A>0\).
+
+As \(A\to\infty\),
+$$
+\mathcal H_\alpha(A)=\log\frac{A}{2\pi}+\frac{\log\alpha}{\alpha-1}
++C_\alpha\frac{\log A}{A}+o\!\left(\frac{\log A}{A}\right),
+\qquad
+C_\alpha=\frac{\alpha}{\pi}\int_0^1
+\frac{1-s^{\alpha-1}}{(\alpha-1)(1-s)}\,ds.
+$$
+The remainder is uniform on each compact interval of positive orders. At order \(1\), the leading additive constant is \(1\), and the quotient in the integrand has the continuous extension \(-\log s/(1-s)\).
+
+The proof takes the trace of \(F_\alpha(s)=(s^\alpha-s)/(1-\alpha)\), with \(F_1(s)=-s\log s\). For orders in a fixed compact positive interval, the only smoothing is near \(s=0\). The cross-window Schatten estimate controls the resulting trace error and gives trace class even below order one. Retaining the factor \(1-\alpha\) before expanding the logarithm gives a uniform remainder through order one. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9461#issuecomment-7570697905)
+
+::: {.theorem #thm-ou-gaussian-tail-bose-coefficient title="The Bose integral with a Gamma weight" lean="D5/S3/Arith/Robin/PrimePrefixMacroProfile.Bose.actual_prefix_q_integral_binding"}
+For every real \(u>0\), the function
+$$
+t\longmapsto \frac{t}{1-e^{-t}}\frac{e^{-t}t^{u-1}}{\Gamma(u)}
+$$
+is Lebesgue integrable on \((0,\infty)\), and its integral equals \(u\,\operatorname{Re}\zeta(1+u)\).
+:::
+
+Take \(u=1\) and substitute \(s=e^{-t}\). Since \(\Gamma(1)=1\), the coefficient integral at order \(1\) becomes \(\int_0^\infty t/(e^t-1)\,dt=\zeta(2)=\pi^2/6\), giving \(C_1=\pi/6\). The integrand at order \(2\) is \(1\), giving \(C_2=2/\pi\). The squared-kernel formula above gives the same coefficient directly because \(\mathcal H_2(A)=-\log\operatorname{Tr}(P_A^2)\). The uniform remainder holds on fixed compact positive order intervals. Orders that grow with \(A\) can enter the regime governed by the largest eigenvalue.
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel
