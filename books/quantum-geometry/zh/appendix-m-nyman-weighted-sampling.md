@@ -361,6 +361,45 @@ $$
 
 份额可以趋向任一端点。两个尺度条件分别影响对应的常数。取 $t_n=1$、$p_n=1/2$、$\eta_n=1/(n+1)$，第一个归一化商趋于 $1/4$。取 $t_n=1/(n+1)$、$p_n=1/2$ 和固定的 $\eta=(2/9)^{1/3}$，第二个商趋于 $3/\eta$。这两个解析边界算例来自端点代价及其导数公式。
 
+### 跨公差比例的统一误差界
+
+::: {.theorem #thm-app-m-nyman-uniform-ratio-saturation-curvature title="小尺度份额曲率的统一相对误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceUniformRatioCurvature.weighted_anchor_share_uniform_ratio_saturation_curvature"}
+固定 $\gamma>0$、$0<t\le1$ 和 $0<\eta\le1$。对每个内点份额 $r$，令 $m(r)$ 为原加权逆代价在 $0<x<y\le1$ 上的最小值，其中公差为 $(\gamma\eta^3r,\gamma\eta^3(1-r),\gamma)$。令
+$$
+v=\sqrt{(1-\sqrt{1-t})/2},\qquad \delta=1-\eta^3K(v),\qquad s=2^{1/3}\eta/v.
+$$
+若 $v+\eta\le1/1024$，则对每个 $0<p<1$，存在 $R$ 满足
+$$
+-m''(p)=\gamma v^7\delta^2\,
+  \frac{2s^3(s+1)^2}{3(1+s+s^2)^2}(1+R),
+\qquad |R|\le640(v+\eta).
+$$
+求导时固定 $t,\eta,\gamma$，只改变份额。该界适用于尺度条件允许的每个正比例 $s$，且在精确平局处直接给出 $m''(p)=0$。
+:::
+
+::: proof
+令 $h=v+\eta$、$a=2^{1/3}\eta$、$c=v/(1+v)$、$L=8-2t$、$O=1-v^2$。在实际最小化比例 $X$ 处，从端点梯度清除倒数因子得到 $f(X)=\eta^3$，其中 $f(x)=x^3A(x)$。记份额 $p$ 下的端点剖面为 $\phi(x)$，则正则系数为
+$$
+ A(x)=\frac{O}{(2-3x)\phi(x)-x(1-x)\phi'(x)+pO^2x^3}.
+$$
+在 $[0,1/4]$ 上，系数满足 $1/6\le A\le1$、$|A'|\le5$ 和 $|2A(x)-1|\le2v^2+5x$。最优点满足 $0<X<2\eta$ 和 $|X/a-1|\le10h$。在 $c$ 处，梯度公式给出 $K(v)f(c)=1$。
+
+对 $f$ 与 $x^3$ 应用柯西中值定理，得到
+$$
+ f(X)-f(c)=(X-c)(X^2+Xc+c^2)E/2,\qquad |E-1|\le19h.
+$$
+等式在 $X=c$ 时也成立。$X$ 处的折扣斜率含因子 $X-c$，而端点 Hessian 为 $3\gamma LOJ/[X(1-X)^2]$，其中 $J=1+XA'(X)/(3A(X))$ 且 $|J-1|\le20h$。将割线恒等式和 Hessian 代入实际最小值的精确曲率式，得到定理中的系数乘以
+$$
+T=\frac{(L/8)O(2A(X)) U^2(2A(c))^2}{(1+v)^4(1-X)^2 W^2 E^2 J},
+\quad
+U=\frac{X+v(1-X)}{a+v},\qquad
+W=\frac{X^2+Xc+c^2}{a^2+av+v^2}.
+$$
+由 $X/a$ 和 $c/v$ 的界可得 $|U-1|\le12h$ 和 $|W-1|\le21h$。十个底数均为正，其到 $1$ 的偏差按指数绝对值加权后总和至多为 $160h$。因此 $|\log T|\le320h$ 且 $|T-1|\le640h$。取 $R=T-1$ 即得结论。
+
+完整证明由 Lean 内核检查。
+:::
+
 ### 转移公差带来的锐代价增益
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="原加权代价的统一锐增益" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}

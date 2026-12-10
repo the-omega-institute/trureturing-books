@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "8679a507ca74dbf2d28cd6e5a982679cb0060fe9",
-  "pinned_at": "2026-12-10T20:28:24Z",
+  "pinned_at": "2026-12-10T20:15:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2484,19 +2484,6 @@
         "propext"
       ]
     },
-    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterTransitionSign.weighted_outer_transition_sign": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterTransitionSign",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterTransitionSign.weighted_outer_transition_sign",
-      "kind": "theorem",
-      "statement_id": "sha256:96b5fb1e279bf449e51ee1134b430a31f182e22b622139ae6bcf24d2493256b9",
-      "line": 229,
-      "signature": "theorem weighted_outer_transition_sign {α : ℝ} : let readCost",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedQuadraticCapPenalty.weighted_quartic_moving_cap": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedQuadraticCapPenalty",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedQuadraticCapPenalty.weighted_quartic_moving_cap",
@@ -2686,6 +2673,19 @@
       "statement_id": "sha256:4807adc8ba898228e3e19859e77f5e9d8bdbd3acc3c8809b78d7663fdada0558",
       "line": 306,
       "signature": "theorem weighted_anchor_share_gain_sharp {q γ t : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceUniformRatioCurvature.weighted_anchor_share_uniform_ratio_saturation_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceUniformRatioCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceUniformRatioCurvature.weighted_anchor_share_uniform_ratio_saturation_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:b337d3e51761f3be6d55ee6e61bfec1c0682b43e9392debb006cc95039520cf9",
+      "line": 812,
+      "signature": "theorem weighted_anchor_share_uniform_ratio_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

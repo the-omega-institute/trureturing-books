@@ -361,6 +361,45 @@ In the first regime $v_n\to0$, so $\eta_n=(\eta_n/v_n)v_n\to0$ and $X_n/v_n\to0$
 
 The shares may approach either endpoint. The two scale assumptions affect the constants. With $t_n=1$, $p_n=1/2$ and $\eta_n=1/(n+1)$, the first normalized quotient tends to $1/4$. With $t_n=1/(n+1)$, $p_n=1/2$ and constant $\eta=(2/9)^{1/3}$, the second quotient tends to $3/\eta$. These analytic boundary examples follow by evaluating the endpoint cost and its derivatives.
 
+### A uniform error bound across tolerance ratios
+
+::: {.theorem #thm-app-m-nyman-uniform-ratio-saturation-curvature title="Uniform relative error for small-scale share curvature" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceUniformRatioCurvature.weighted_anchor_share_uniform_ratio_saturation_curvature"}
+Fix $\gamma>0$, $0<t\le1$ and $0<\eta\le1$. For each interior share $r$, let $m(r)$ be the minimum of the original weighted inverse cost over $0<x<y\le1$, with tolerances $(\gamma\eta^3r,\gamma\eta^3(1-r),\gamma)$. Set
+$$
+v=\sqrt{(1-\sqrt{1-t})/2},\qquad \delta=1-\eta^3K(v),\qquad s=2^{1/3}\eta/v.
+$$
+If $v+\eta\le1/1024$, then for every $0<p<1$ there is an $R$ such that
+$$
+-m''(p)=\gamma v^7\delta^2\,
+  \frac{2s^3(s+1)^2}{3(1+s+s^2)^2}(1+R),
+\qquad |R|\le640(v+\eta).
+$$
+The derivative varies the share at fixed $t,\eta,\gamma$. The bound holds for every positive ratio $s$ allowed by the scale condition, and the equality gives $m''(p)=0$ at an exact tie.
+:::
+
+::: proof
+Put $h=v+\eta$, $a=2^{1/3}\eta$, $c=v/(1+v)$, $L=8-2t$ and $O=1-v^2$. At the actual minimizing ratio $X$, clearing the reciprocal factors of the endpoint gradient gives $f(X)=\eta^3$ for $f(x)=x^3A(x)$. Let $\phi(x)$ be the endpoint profile at share $p$. The regular coefficient is
+$$
+ A(x)=\frac{O}{(2-3x)\phi(x)-x(1-x)\phi'(x)+pO^2x^3}.
+$$
+On $[0,1/4]$ the coefficient satisfies $1/6\le A\le1$, $|A'|\le5$ and $|2A(x)-1|\le2v^2+5x$. The optimizer satisfies $0<X<2\eta$ and $|X/a-1|\le10h$. At $c$, the gradient formula gives $K(v)f(c)=1$.
+
+The Cauchy mean value theorem, applied to $f$ and $x^3$, gives
+$$
+ f(X)-f(c)=(X-c)(X^2+Xc+c^2)E/2,\qquad |E-1|\le19h.
+$$
+The identity holds when $X=c$ as well. The discount slope at $X$ has the factor $X-c$, and the endpoint Hessian is $3\gamma LOJ/[X(1-X)^2]$ with $J=1+XA'(X)/(3A(X))$ and $|J-1|\le20h$. Substituting the secant and Hessian into the exact attained curvature yields the displayed coefficient times
+$$
+T=\frac{(L/8)O(2A(X)) U^2(2A(c))^2}{(1+v)^4(1-X)^2 W^2 E^2 J},
+\quad
+U=\frac{X+v(1-X)}{a+v},\qquad
+W=\frac{X^2+Xc+c^2}{a^2+av+v^2}.
+$$
+The bounds on $X/a$ and $c/v$ give $|U-1|\le12h$ and $|W-1|\le21h$. All ten bases are positive. Their deviations from $1$, weighted by the absolute exponents, sum to at most $160h$. Hence $|\log T|\le320h$ and $|T-1|\le640h$. This yields the estimate with $R=T-1$.
+
+The full proof is checked by the Lean kernel.
+:::
+
 ### Sharp cost gain from transferring tolerance
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="Sharp uniform gain in the original weighted cost" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}
