@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "bfca092be84312be2030d92032a42572ac210dfa",
-  "pinned_at": "2026-12-10T14:25:54Z",
+  "commit": "3dbe9ef4ac46aff328d5fc6371700309d9c5e13a",
+  "pinned_at": "2026-12-10T15:04:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2488,7 +2488,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceCrossover.weighted_anchor_share_crossover",
       "kind": "theorem",
-      "statement_id": "sha256:29e7751dadb7686a9ac77aa35b1a39d1eaf033f51c2a3cb92b5e4296b24ebdf4",
+      "statement_id": "sha256:fbd95aaff8e848cf5f0d0c7de83dbd5804797ffbe65aa5af97e1108b7a05fb00",
       "line": 974,
       "signature": "theorem weighted_anchor_share_crossover : ∃ scale : ℝ → ℝ, Tendsto (fun η => scale η / η ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (4 * (2 : ℝ) ^ ((2 : ℝ) / 3))) ∧ ∀ η ∈ Ioc (0 : ℝ) (1 / 32), scale η ∈ Ioc (0 : ℝ) 1 ∧ ∀ {γ t p₁ p₂ : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → let cost",
       "axioms": [
@@ -2517,6 +2517,19 @@
       "statement_id": "sha256:b70ae171f002af839fd94285da9e0dd2a3afd56a281203dd730b51116d3fabe6",
       "line": 143,
       "signature": "theorem weighted_anchor_share_gain_first_order {q γ t p₁ p₂ : ℕ → ℝ} (hq : ∀ n, 0 < q n) (hγ : ∀ n, 0 < γ n) (ht : ∀ n, t n ∈ Ioc (0 : ℝ) 1) (hp₁ : ∀ n, p₁ n ∈ Icc (0 : ℝ) 1) (hp₂ : ∀ n, p₂ n ∈ Icc (0 : ℝ) 1) (hp : ∀ n, p₁ n < p₂ n) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:f5c0fb221583fb031c723c615a755e83d94112885c87ca5c6b1701d36b30058f",
+      "line": 424,
+      "signature": "theorem weighted_anchor_share_joint_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2566,7 +2579,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturationCurvatureRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturationCurvatureRate.weighted_anchor_share_saturation_curvature_rate",
       "kind": "theorem",
-      "statement_id": "sha256:0063ededda8166a55d0cbc438d4bc15bb5f0fb92638a3d948a38cfcdc37ef97f",
+      "statement_id": "sha256:c3e5eafa0f90b049a225c42a105af077ee7a550d1db23d58925d3e5f9c870fdb",
       "line": 220,
       "signature": "theorem weighted_anchor_share_saturation_curvature_rate {γ t : ℝ} (hγ : 0 < γ) (ht : t ∈ Ioc 0 1) : let readCost",
       "axioms": [
