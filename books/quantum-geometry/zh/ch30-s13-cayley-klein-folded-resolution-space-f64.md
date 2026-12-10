@@ -166,7 +166,7 @@ $$
 
 4. **雅可比阻尼折叠弦度规 $d_{\mathbb{F}}^2$**：赋予任意两点有界有理弦距平方 $d_{\mathbb{F}}^2(\mathbf{u}, \mathbf{v}) := \frac{1}{4}\lVert\Phi(\mathbf{u}) - \Phi(\mathbf{v})\rVert^2 = \frac{\lVert\mathbf{u} - \mathbf{v}\rVert^2}{(1+\lVert\mathbf{u}\rVert^2)(1+\lVert\mathbf{v}\rVert^2)} \in \mathbb{Q} \cap [0, 1]$；
 
-5. **固定 $\frac{1}{8}$ 八分格量化器 $\mathrm{quantizeOctant}_8$ 与动态变焦接口**：将每个正卦限分量按孔径 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 量化至整数八分槽 $\mathrm{quantizeOctant}_8(a_0,a_1,a_2,a_3) := \bigl(\min(7,\lfloor 8a_0\rfloor),\dots,\min(7,\lfloor 8a_3\rfloor)\bigr) \in \{0,\dots,7\}^4$，配合中央凹重定心 $\mathbf{u} \mapsto \mathbf{u} - \mathbf{u}_{\mathrm{focus}}$ 与 $p = 5$ 素旋子缠绕游标 $\mathbf{r}_5 = \frac{1}{5}[3:4:0:0]$ 实现固定 $64$ 胞硬件上的无界多尺度表征。 这里的归中是输入图卡上的平移。比较 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 在单位四元数上使用的左乘 $\overline a p$。 这里的归中是输入图卡上的平移。比较 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 在单位四元数上使用的左乘 $\overline a p$。
+5. **固定 $\frac{1}{8}$ 八分格量化器 $\mathrm{quantizeOctant}_8$ 与动态变焦接口**：将每个正卦限分量按孔径 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 量化至整数八分槽 $\mathrm{quantizeOctant}_8(a_0,a_1,a_2,a_3) := \bigl(\min(7,\lfloor 8a_0\rfloor),\dots,\min(7,\lfloor 8a_3\rfloor)\bigr) \in \{0,\dots,7\}^4$，配合中央凹重定心 $\mathbf{u} \mapsto \mathbf{u} - \mathbf{u}_{\mathrm{focus}}$ 与 $p = 5$ 素旋子缠绕游标 $\mathbf{r}_5 = \frac{1}{5}[3:4:0:0]$ 实现固定 $64$ 胞硬件上的无界多尺度表征。 这里的归中是输入图卡上的平移。比较 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 在单位四元数上使用的左乘 $\overline a p$。
 :::
 
 我们将 $\mathbb{F}_{64}$ 五元部件的代数映射、内核锚点与物理分辨率职责汇总于下表：
