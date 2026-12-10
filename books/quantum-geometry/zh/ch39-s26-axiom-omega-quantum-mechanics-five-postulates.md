@@ -49,6 +49,8 @@
 **只有乘积构型时（手工推导）。** 两个系统时，只用乘积构型分辨不了两个分量：只含乘积的两分量模型满足除 (5) 以外的全部输入（$2 \otimes n$ 中不存在不可扩展乘积基，D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin & B. M. Terhal, *Commun. Math. Phys.* **238**, 379–410, 2003）。三个系统时，只用乘积构型连归一性都不满足：C. H. Bennett, D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin & B. M. Terhal（*Phys. Rev. Lett.* **82**, 5385–5388, 1999）的不可扩展乘积基 $\{\lvert 0, 1, {+}\rangle, \lvert 1, {+}, 0\rangle, \lvert {+}, 0, 1\rangle, \lvert {-}, {-}, {-}\rangle\}$ 是极大正交族，$\lvert 000\rangle$ 对它的权重之和为 $\frac{1}{8}$。
 
 **从单胞到复合态空间（模型条件）。** 对每个因子采用 $\mathbb C^2$ 的时钟读出，并取上面的六条条件和左迁移等变性，单扇区态空间为 $(\mathbb C^2)^{\otimes k}$，维数 $2^k$。附录 E 的局域层析条件 H7 可从可观测量看清：单胞的 $I,X,Y,Z$ 张成实空间 $\mathrm{Herm}(2,\mathbb C)$，其张量积张成 $\mathrm{Herm}(2^k,\mathbb C)$。只允许实对称单胞测试时，每胞只剩 $I,X,Z$，三胞乘积读数给 $27$ 个方向，三胞实对称矩阵空间却是 $36$ 维。[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) 在独立中心翻转的条件下极小化读数秩，得到比较群 $\mathrm{SU}(2)^k$。这里的复振幅和联合读出使用本节的复合条件。
+
+三胞基矢的词序、对称部分与两种素数计数见[§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#rem-ch30-11-order-and-lyndon-counts)。
 :::
 
 ::: {.remark #rem-ch39-axiom-omega-systems-of-other-dimensions title="其他维数的系统"}

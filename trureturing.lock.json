@@ -1112,6 +1112,14 @@
       "line": 847,
       "signature": "theorem adm_phi_fiber_common_endpoint {n : Nat} {M N : Multiset (Fin n → Bool)} (hM : NativeRows M) (hN : NativeRows N) (hc : M.card = N.card) (hm : ∀ i, occupancyCount M i = occupancyCount N i) : NativePath M N ∧ nativeCanonical M = nativeCanonical N ∧ (∃ k, 2 * k + energy (phiRows M) ≤ M.card * n ^ 2 ∧ k ≤ M.card * n ^ 2 / 2 ∧ ForwardRoute (phiRows M) (phiRows (nativeCanonical M)) k ∧ NativePath M (nativeCanonical M)) ∧ (∀ X, NativePath M X → NativeRows X ∧ X.card = M.card ∧ ∀ i, occupancyCount X i = occupancyCount M i)"
     },
+    "D5/S1/Words/Complexity/LyndonBrackets/LyndonFactorizationUnique.nonincreasing_lyndon_factorization_unique": {
+      "module": "D5/S1/Words/Complexity/LyndonBrackets/LyndonFactorizationUnique",
+      "name": "D5.S1.Words.Complexity.LyndonBrackets.LyndonFactorizationUnique.nonincreasing_lyndon_factorization_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:b9420142067923957db2510c2b335120ad5a53693d0a69bc8d27a4b4ce498a61",
+      "line": 71,
+      "signature": "theorem nonincreasing_lyndon_factorization_unique (fs gs : List (List A)) (hfs : ∀ w ∈ fs, IsLyndon w) (hfsO : fs.Pairwise (fun u v => v ≤ u)) (hgs : ∀ w ∈ gs, IsLyndon w) (hgsO : gs.Pairwise (fun u v => v ≤ u)) (heq : fs.flatten = gs.flatten) : fs = gs"
+    },
     "D5/S1/Words/Mechanical/MechanicalBalance.lowerMechanicalWindowTrueCount_eq_floor": {
       "module": "D5/S1/Words/Mechanical/MechanicalBalance",
       "name": "D5.S1.Words.Mechanical.lowerMechanicalWindowTrueCount_eq_floor",
