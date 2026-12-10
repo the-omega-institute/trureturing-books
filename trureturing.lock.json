@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8679a507ca74dbf2d28cd6e5a982679cb0060fe9",
-  "pinned_at": "2026-12-10T20:54:10Z",
+  "commit": "76dfac28ef07a8cc82a4a2df783a927ac51c0f39",
+  "pinned_at": "2026-12-10T21:22:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33193,6 +33193,19 @@
       "statement_id": "sha256:a2d34efe78c170bfc94768d05442bbe94b65188b4d568e8608b6acb309f634d5",
       "line": 73,
       "signature": "theorem sum_eval_div_nodal_eq_coeff {ι K : Type*} [DecidableEq ι] [Field K] [CharZero K] (μ : ι → ℤ) (A : Finset ι) (hμ : Set.InjOn μ A) (f : ℤ[X]) : ∑ k ∈ A, (((f.eval (μ k) : ℤ) : K) / ∏ l ∈ A.erase k, ((μ k : K) - μ l)) = (((f %ₘ ∏ l ∈ A, (X - C (μ l))).coeff (A.card - 1) : ℤ) : K)"
+    },
+    "D5/S3/Quantum/Dynamics/PowerCompression/CompleteTracePowerDefect.compressed_power_defect_traceNorm_le": {
+      "module": "D5/S3/Quantum/Dynamics/PowerCompression/CompleteTracePowerDefect",
+      "name": "D5.S3.Quantum.Dynamics.PowerCompression.CompleteTracePowerDefect.compressed_power_defect_traceNorm_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6e3f9db24d93a4b4ef8bafb9170f1c711bce0697a4573a59a31a354230020ad4",
+      "line": 25,
+      "signature": "theorem compressed_power_defect_traceNorm_le (P S : H →L[ℂ] H) (hP : IsStarProjection P) (hS : IsSelfAdjoint S) (hS_norm : ‖S‖ ≤ 1) {w : Set H} (b : HilbertBasis w ℂ H) (hC : IsHilbertSchmidt ((1 - P) * S * P)) (n : ℕ) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow.evolvedDensity": {
       "module": "D5/S3/Quantum/Dynamics/ProjectionProbabilityFlow",

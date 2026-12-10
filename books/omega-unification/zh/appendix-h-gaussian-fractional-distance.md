@@ -130,6 +130,16 @@ c_r=\int_0^1 h_r(s)\,ds .
 \]
 :::
 
+::: {.theorem #thm-ou-complete-trace-power-defect title="压缩幂亏损的迹范数界" lean="D5/S3/Quantum/Dynamics/PowerCompression/CompleteTracePowerDefect.compressed_power_defect_traceNorm_le"}
+设 \(P\) 为完备复 Hilbert 空间上的正交投影，\(S=S^*\)、\(\|S\|\le1\)，越窗算子 \(L=(1-P)SP\) 是 Hilbert–Schmidt 算子。任取 Hilbert 基 \((b_i)\) 和整数 \(n\ge0\)，算子 \(D_n\) 是迹类并满足
+\[
+D_n=PS^nP-(PSP)^nP,\qquad
+\|D_n\|_1\le\binom n2\sum_i\|L b_i\|^2.
+\]
+:::
+
+当 \(n=0\) 时，角域中的恒等算子零延拓为 \(P\)，故亏损为零。正阶幂中末尾的 \(P\) 可省略。对于下文二项级数，取 \(S=1-K_A\)，则 \(L=-C\)，而 \(PSP\) 在窗内等于 \(1-B\)。压缩幂亏损零延拓到全空间时保留迹范数，因此每个整数阶项都有统一的二项系数界。
+
 证明首先利用幂的越窗核 \(C_n=QK_A^nP\) 与 \(C\) 的 Hilbert–Schmidt 差一致有界。逐幂压缩的递推式得到多项式亏损的迹范数逼近，二项级数则推广到每个固定实数 \(r>2\)。采用正平方亏损的多项式加权逼近，再用局部越窗核与交换子的 Hilbert–Schmidt 极限，对二倍深度条带计数即可得到深度分布。平方亏损的总迹计算沿用[平方态](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)中的冻结平方核积分。 [固定高阶的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9681#issuecomment-7589226377)
 
 ## 谱区间与端点深度的联合分布 {#sec-ou-gaussian-tail-spectral-depth}
