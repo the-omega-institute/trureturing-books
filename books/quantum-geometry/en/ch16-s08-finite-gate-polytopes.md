@@ -58,9 +58,34 @@ An attaining word has $n$ letters labeled $B$ and $n+1$ slots labeled $A$, inclu
 One $B$-letter changes the angular distance to $a$ by at most $2\delta$. Indeed a rotation fixing $b$ moves $a$ itself by at most $2\delta$, by the spherical triangle inequality through $b$. A letter from $A$ preserves the angular distance to $a$. Following $a$ under the word from its start to $Ra$ therefore gives $\beta\le 2n\delta$. For the other direction, move from $a$ to $Ra$ along a meridian in $n$ steps of angular length at most $2\delta$. The meridian rotation in each step admits the factorization above. Adjacent $A$-factors combine. Any residual rotation fixing $a$ fits in the final $A$-slot. If $\beta=0$, the rotation already lies in $A$.
 :::
 
-**Crucial distinction: never confuse continuous two-axis generation ([@prop-two-axis-finite-word]) with discrete $\{H, T\}$ gate compilation!**
+If both axis circles cost one per use, a shortest word can alternate between them. Two adjacent factors from the same circle combine into one. Choose the signs of the unit axes so their angle is $\delta\in(0,\pi/2]$. Write an alternating schedule in the order in which the rotations act. Let $x$ be its first axis, $y$ its last axis and $\ell$ its length.
 
-In [@prop-two-axis-finite-word], each step chooses any continuous angle from $\mathrm{axisCircle}(a)$ or $\mathrm{axisCircle}(b)$, giving no bound on word length $L$ or discretization error $\varepsilon$. For a finite discrete gate set $\{H, T\}$, we use distinct notation to formulate **the finite-$L$ state orbit and Liu Hui's three-dimensional *gēyuánshù* (*circle-cutting* polytope approximation)** (Figure 16, Panel II):
+::: {.theorem #thm-two-axis-alternating-length title="A prescribed alternating schedule" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff"}
+For $\ell\ge 3$, a proper rotation $R$ fits this schedule exactly when
+\[
+\angle(y,Rx)\le(\ell-1)\delta.
+\]
+For two slots the criterion is $\angle(y,Rx)=\delta$. A single slot requires $Rx=x$, and the empty word represents the identity.
+:::
+
+::: {.proof #pf-two-axis-alternating-length}
+Start at $x$ and track the angle to the axis in use. The first rotation fixes $x$. A change of axis accounts for one side of length $\delta$ in the [prescribed-axis latitude band](lean:D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word). For $\ell\ge3$ the side list $0,\delta,\ldots,\delta$ gives exactly the angles from $0$ to $\min\{\pi,(\ell-1)\delta\}$ about $y$. For two slots the band is the singleton $\{\delta\}$. If a product $S$ with the prescribed slots sends $x$ to $Rx$, then $S^{-1}R$ fixes $x$. Multiply this residual into the first rotation to obtain $R$ with the same schedule.
+:::
+
+For each odd length only the two same-axis endpoint angles are needed. For each even length only the two crossed endpoint angles are needed. Testing the small lengths separately gives the minimum for an individual rotation.
+
+::: {.theorem #thm-two-axis-uniform-length title="Lowenthal's sharp uniform length" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.uniform_word_length"}
+With $n=\lceil\pi/\delta\rceil$, every proper rotation has a word of length at most $n+1$, and some proper rotation needs $n+1$.
+:::
+
+::: {.proof #pf-two-axis-uniform-length}
+An alternating schedule of $n+1$ slots reaches every latitude because $n\delta\ge\pi$. For sharpness, if $n$ is odd, take the half-turn about the normal to the plane of $a,b$. It sends each axis to its negative. If $n$ is even, take the half-turn about $a-b$. It sends $a$ to $-b$ and $b$ to $-a$. In each case a positive length $\ell\le n$ of the same parity as $n$ would need endpoint angle $\pi$. A length of the other parity would need $\pi-\delta$ and satisfies $\ell\le n-1$. Both cases contradict the angular bound because $(n-1)\delta<\pi$. The half-turn is nonidentity, so zero slots also fail.
+:::
+
+Lowenthal proved the uniform formula in 1971. Hamada gives the endpoint minima in Lemma 6, equations (48)–(49), and the uniform bound in Theorem 1 and Appendix F.
+[Lowenthal, *Uniform Finite Generation of the Rotation Group*](https://doi.org/10.1216/RMJ-1971-1-4-575) · [Hamada, *The Minimum Number of Rotations About Two Axes for Constructing an Arbitrarily Fixed Rotation*](https://arxiv.org/pdf/1401.0153v2)
+
+The length bound above uses arbitrary continuous angles. We now fix the gate alphabet $\{H,T\}$ and describe **the finite-$L$ state orbit and Liu Hui's three-dimensional *gēyuánshù* (*circle-cutting* polytope approximation)** (Figure 16, Panel II):
 
 1. **Operator groups $\mathrm{SU}(2)/\mathrm{PU}(2)$ versus the Bloch sphere $S^2$**: Let $H = (X + Z)/\sqrt{2}$ and $T = \operatorname{diag}(1, e^{i\pi/4})$. Modulo global phase, $[H], [T] \in \mathrm{PU}(2) \cong \mathrm{SO}(3)$; in $\mathrm{SU}(2)$, we take unimodular lifts $\tilde{H} = i H$ and $\tilde{T} = e^{-i\pi/8} T$ with $\det\tilde{H} = \det\tilde{T} = 1$. Recall that $\mathrm{SU}(2) \to \mathrm{SO}(3)$ is a $2$-to-$1$ cover with $\mathrm{SU}(2) \cong S^3$ and $\mathrm{SO}(3) \cong \mathbb{R}\mathrm{P}^3$ — neither $3$-dimensional group manifold equals the $2$-sphere $S^2$!
 2. **The finite-word reachable orbit $\mathcal{S}_L \subset S^2$ of a fixed initial state**: Fix an initial Bloch vector $\vv{r}_0 \in S^2$ (e.g., $\vv{r}_0 = \vv{e}_z$). For each word-length budget $L \in \mathbb{N}$, define the word set $\mathcal{W}_L = \{w \in \{H, T\}^* : |w| \le L\}$ (including the empty word) and the reachable state orbit
