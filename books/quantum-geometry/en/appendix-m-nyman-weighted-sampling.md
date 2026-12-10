@@ -196,6 +196,22 @@ Fix $0<\eta\le1$, $\gamma>0$ and $0<t\le1$. For every share $p\in[0,1]$, the ori
 
 The outer endpoint criterion places both designs on $y=1$, including the zero-inner-tolerance case. At the zero of the derivative of the cost difference, $x=v/(1+v)$ and $t=4v^2(1-v^2)$. The common slope has the sign of $1-\eta^3K(v)$. Strict convexity in the transformed depth orders the optimal ratios from this slope, and strict decrease of $K$ on $(0,w]$ identifies the only possible tie. The range $\eta\le1$ ensures that the anchor tolerance is at most the outer tolerance for every share.
 
+### When the minimum is affine in the share
+
+The same saturation tie determines whether interpolation between two shares gives equality in the concavity of the attained cost.
+
+::: {.theorem #thm-app-m-nyman-share-chord title="Equality in the attained cost's share concavity" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareConcavity.weighted_anchor_share_chord"}
+Use the saturation theorem's tolerances, legal ratios, and choice of scale $T(\eta)$ for $0<\eta\le1$. For $0\le p_1<p_2\le1$ and $0<a<1$, set $p=(1-a)p_1+ap_2$. If $m(r)$ is the attained minimum at share $r$, then
+$$
+m(p)\ge(1-a)m(p_1)+a m(p_2).
+$$
+Equality holds exactly when $\eta\le\eta_\star$ and $t=T(\eta)$. In particular, the minimum is affine in the share at the unit-scale tie $\eta=\eta_\star$, $t=1$. When $\eta>\eta_\star$, the chord inequality is strict at every allowed scale.
+:::
+
+::: proof
+At a minimizing design for the mixed share, the cost is the same weighted average of the costs at the endpoint shares. Subtracting the chord leaves the weighted sum of the two excess costs above their attained minima. Both weights are positive, so equality forces a common minimizing design. Conversely, at the tie the endpoint minimizers have equal inner ratios and both outer ratios are one. Using their common design at the mixed share gives equality. The full proof is checked by the Lean kernel.
+:::
+
 ### Sharp cost gain from transferring tolerance
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="Sharp uniform gain in the original weighted cost" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}

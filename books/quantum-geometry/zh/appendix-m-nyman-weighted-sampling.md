@@ -196,6 +196,22 @@ $$
 
 外侧端点判据把两种最优设计都限制在 $y=1$，其中包括内侧公差为零的情形。在代价差的导数零点，$x=v/(1+v)$ 且 $t=4v^2(1-v^2)$。共同斜率的符号由 $1-\eta^3K(v)$ 给出。变换后的深度坐标具有严格凸性，由此可用共同斜率比较最优比例。$K$ 在 $(0,w]$ 上严格递减，所以相等尺度至多一个。范围 $\eta\le1$ 保证任一份额下锚点公差均不超过外侧公差。
 
+### 最小代价何时随份额仿射变化
+
+同一个饱和平局条件决定了两个份额之间的插值能否在最小代价的凹性不等式中取等。
+
+::: {.theorem #thm-app-m-nyman-share-chord title="实际最小代价关于份额的凹性与等号条件" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareConcavity.weighted_anchor_share_chord"}
+沿用饱和定理的容差、合法比例和尺度 $T(\eta)$，其中 $0<\eta\le1$。对 $0\le p_1<p_2\le1$ 和 $0<a<1$，令 $p=(1-a)p_1+ap_2$。记份额 $r$ 处取得的最小代价为 $m(r)$，则
+$$
+m(p)\ge(1-a)m(p_1)+a m(p_2).
+$$
+取等当且仅当 $\eta\le\eta_\star$ 且 $t=T(\eta)$。特别地，在单位尺度的平局 $\eta=\eta_\star$、$t=1$ 处，最小代价是份额的仿射函数。若 $\eta>\eta_\star$，则弦不等式在每个允许的尺度上都严格成立。
+:::
+
+::: proof
+在混合份额的一个最优设计处，代价等于该设计在两个端点份额处代价的加权平均。减去弦值，得到两项超出各自最小代价的差值及其加权和。两个权重均为正，因此取等迫使两个端点份额共享同一个最优设计。反过来，在平局尺度，两端的最优设计内侧比例相等，外侧比例都为一。把这个共同设计代入混合份额的代价即可得到等号。完整证明由 Lean 内核检查。
+:::
+
 ### 转移公差带来的锐代价增益
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="原加权代价的统一锐增益" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}
