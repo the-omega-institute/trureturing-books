@@ -1,0 +1,462 @@
+# Quartic reconstruction from prescribed heat times
+
+The [collision and known-degree comparison](appendix-m-heat-pick-collisions.md) leads to a distinct acquisition question: what can prescribed heat times reveal at one fixed height? The universal finite-reading threshold is four; a designed pair works conditionally on finite readings; with poles recorded exactly, three prescribed times are necessary and sufficient for whole normalized quartic reconstruction. Among initially real-rooted quartics, identifying the known zero's multiplicity needs only two suitably prescribed times, characterized exactly below. All arguments below are manual derivations, without Lean verification.
+
+## Finite readings: universal and designed banks
+
+**One fixed height, varying times: the quartic threshold remains four, a manual derivation.** Can samples be saved by fixing the probe at $iy$, with $y>0$, and reading at different negative times? Keep an initial real polynomial $f$ of exact degree four with $f(0)=0$, but now write $P_f(\tau,z)=F_f(-\tau,z)=\exp(\tau D_z^2)f(z)$. When $P_f(\tau,iy)\ne0$, read $h_f(\tau,iy)=-\partial_zP_f(\tau,iy)/P_f(\tau,iy)$. For each fixed $y>0$ and integer $n\ge0$, require that, for every pair of such initially real-rooted polynomials and every bank of $n$ distinct positive times $\tau_j$ valid for both, equal full complex readings imply equal initial multiplicities. This guarantee again holds if and only if $n\ge4$.
+
+First normalize to monic polynomials, retaining $f=z^4+bz^3+cz^2+dz$ and $g=f+uz^3+vz^2+wz$, and put $s=y^2$. The observed values expand directly as
+
+$$
+\begin{aligned}
+P_f(\tau,iy)&=A+iyB,&\quad \partial_zP_f(\tau,iy)&=C+iyD,\\
+A&=s^2-(c+12\tau)s+2\tau c+12\tau^2,& B&=d+(6\tau-s)b,\\
+C&=d+(6\tau-3s)b,&D&=2c+24\tau-4s.
+\end{aligned}
+$$
+
+Set $W=(\partial_zP_f)P_g-P_f\partial_zP_g$. With both denominators nonzero, matching readings are equivalent to $W(\tau,iy)=0$. Writing $W(\tau,iy)=R(\tau)+iyI(\tau)$, real-coefficient expansion gives
+
+$$
+I(\tau)=2\{s(du-bw)+(12\tau^2-4s\tau+s^2)v\}.
+$$
+
+Three distinct times force this polynomial of degree at most two to vanish identically, so $v=0$ and $du=bw$. With $v=0$, the real part is $R=\alpha u+\beta w$, where
+
+$$
+\begin{aligned}
+\alpha&=-72\tau^3-12(3s+c)\tau^2+6s^2\tau-s^2(s+c),\\
+\beta&=-12\tau^2-2(6s+c)\tau+s(3s-c).
+\end{aligned}
+$$
+
+Four distinct times also make this polynomial of degree at most three identically zero. Its cubic coefficient $-72u$ gives $u=0$, then its quadratic coefficient $-12w$ gives $w=0$. Thus four readings recover the whole normalized initial quartic; sufficiency does not require initial real-rootedness. For explicit reconstruction, split each equation $\partial_zP_f(\tau_j,iy)+h_jP_f(\tau_j,iy)=0$ into real affine equations in $b,c,d$. The true polynomial is a solution. Any candidate solution, even before its denominator is known to be nonzero, gives the same zeros of $W$ by cross multiplication with the true solution; the degree argument still forces equality. Hence the system has exactly one solution, whose validity follows as well.
+
+For the failure with three readings, first take $y=1$:
+
+$$
+\begin{aligned}
+f&=z^4-100z^2=z^2(z-10)(z+10),\\
+g&=z^4+z^3-100z^2-(19/20)z=zq(z),\\
+q(z)&=z^3+z^2-100z-19/20,\\
+F_f(t,z)&=z^4-(100+12t)z^2+200t+12t^2,\\
+F_g(t,z)&=F_f(t,z)+z^3+(-19/20-6t)z.
+\end{aligned}
+$$
+
+Both heat families satisfy $F_t=-F_{zz}$, and their initial zero orders are two and one. The roots of $f$ are real; for $q$ the endpoint values are
+
+$$
+\begin{aligned}
+(q(-11),q(-10))&=(-2219/20,1981/20),\\
+(q(-1),q(0))&=(1981/20,-19/20),\\
+(q(9),q(10))&=(-1819/20,1981/20).
+\end{aligned}
+$$
+
+The intermediate value theorem gives a root in each of the disjoint intervals $(-11,-10)$, $(-1,0)$ and $(9,10)$, exhausting the cubic degree. Thus $g$ too is real-rooted, with four distinct roots. At $z=i$,
+
+$$
+\begin{aligned}
+P_f(\tau,i)&=A_0(\tau)=12\tau^2-212\tau+101,\\
+P_g(\tau,i)&=A_0(\tau)+i(6\tau-39/20),\\
+20W(\tau,i)&=K(\tau)=-1440\tau^3+23508\tau^2-3452\tau+23.
+\end{aligned}
+$$
+
+$K$ has a distinct positive root in each of $(0,1/100)$, $(1/10,1/5)$ and $(16,17)$: the respective endpoint pairs are $(23,-114633/12500)$, $(-2214/25,1307/5)$ and $(64599,-339569)$. All three readings must also be valid. In the first two intervals, $A_0(\tau)>101-212/5=293/5>0$; in the third,
+
+$$
+A_0(17)-A_0(\tau)=(17-\tau)\{12(17+\tau)-212\}>0,
+\qquad A_0(17)=-35.
+$$
+
+Hence all three $P_f$ values are nonzero; all three $P_g$ values have the same nonzero real parts. At the three positive roots of $K$, the full complex readings therefore agree exactly despite different initial multiplicities. The third time's large separation is a genuine feature of this permitted bank; no claim is made for a prescribed bounded time window or evenly spaced times.
+
+Finally, for any $a>0$ put $f_a(z)=a^4f(z/a)$ and $g_a(z)=a^4g(z/a)$, with heat families $a^4F_f(t/a^2,z/a)$ and its counterpart for $g$. At the same fixed height $y=a$ and the three times $a^2\tau_j$,
+
+$$
+P_{f_a}(a^2\tau_j,ia)=a^4P_f(\tau_j,i),\qquad
+h_{f_a}(a^2\tau_j,ia)=\frac{h_f(\tau_j,i)}a,
+$$
+
+and likewise for $g$. Scaling preserves the heat equation, initial real-rootedness, exact degree, multiplicity and nonzero denominators. Thus every positive height has one failing three-time bank; subsets exclude $n=0,1,2$, completing the exact threshold together with four-time sufficiency. This remains a guarantee over every valid bank: it neither says that every three-time bank fails nor provides a lower bound for designed, adaptive or noisy sampling.
+
+**Two designed times and their exact resonance: a manual derivation.** The universal threshold quantifies over every valid bank. A fixed two-time bank can nevertheless recover many quartics. Fix $y=1$ and $\tau_1=1,\tau_2=2$, and compare arbitrary monic real quartics
+
+$$
+f=z^4+bz^3+cz^2+dz,\qquad g=f+uz^3+vz^2+wz,
+$$
+
+with valid full complex readings at both probes. Use the same $P_f$, $W$, $R$ and $I$ as above. Equality of the readings gives $I(1)=I(2)=0$, while
+
+$$
+I(2)-I(1)=64v.
+$$
+
+Thus $v=0$ and $du=bw$. The remaining real equations are
+
+$$
+\begin{pmatrix}-103-13c&-21-3c\\-709-49c&-69-5c\end{pmatrix}
+\begin{pmatrix}u\\w\end{pmatrix}=0,\qquad
+\Delta(c)=-2(41c^2+872c+3891).
+$$
+
+If $\Delta(c)\ne0$, both $u$ and $w$ vanish, so this two-time bank recovers the entire normalized quartic, without requiring initial real-rootedness. For example, the previously used real-rooted baseline $f=z^4-7z^2$ has $\Delta(-7)=408\ne0$ and
+
+$$
+P_f(1,i)=-6,\quad P_f(2,i)=4,\qquad
+h_f(1,i)=i,\quad h_f(2,i)=-15i/2.
+$$
+
+Both denominators are nonzero. Any valid monic quartic with a zero at the origin and these two full readings must equal $f$, including its double initial zero.
+
+The exceptional coefficients are real and negative:
+
+$$
+c_\pm=\frac{-436\pm\sqrt{30565}}{41},\qquad
+r(c)=-\frac{103+13c}{21+3c}.
+$$
+
+For either $c=c_\pm$, the matrix has rank one, with kernel $w=r(c)u$. Its denominator is nonzero because $41(-7)^2+872(-7)+3891=-204\ne0$. The additional equation $du=bw$ therefore gives an exact alternative: if $d\ne b r(c)$, the same two readings still force $g=f$; if $d=b r(c)$, their complete monic-quartic fiber is
+
+$$
+g_u=z^4+(b+u)z^3+cz^2+r(c)(b+u)z,\qquad u\in\mathbb R.
+$$
+
+All members of this fiber have valid readings: their observed real parts at $\tau=1,2$ are respectively $1+c$ and $25+3c$, both nonzero. Indeed, the quadratic $Q(c)=41c^2+872c+3891$ satisfies $Q(-1)=3060$ and $Q(-25/3)=-4756/9$. The kernel equations make both $W$ values zero, proving that all these valid full readings agree. Conversely, the equations just derived exclude every other candidate.
+
+The resonance can hide initial multiplicity even within the real-rooted class. Set $b=d=0$ and choose either exceptional $c$. Then $f=z^2(z^2+c)$ is real-rooted with initial order two, while for sufficiently small nonzero $u$,
+
+$$
+g_u=z\{z^3+uz^2+cz+r(c)u\}
+$$
+
+has initial order one and is also real-rooted. To check the latter claim, the cubic factor has discriminant
+
+$$
+-4c^3+\{c^2+18c r(c)-27r(c)^2\}u^2-4r(c)u^4>0
+$$
+
+for all sufficiently small $|u|$, since $c<0$. Thus it has three distinct real roots. Also $r(c)\ne0$, since $Q(-103/13)=-75060/169\ne0$, so zero is not one of these cubic roots. This supplies valid simple/double counterexamples at the very same two designed times. The nonresonance criterion and exact exceptional fibers complement the universal four-probe theorem; they provide neither a uniform two-probe guarantee nor a positive noise margin, actual $\Xi$ multiplicity result, or independent arithmetic RH proof.
+
+**Two prescribed times are already optimal: a manual derivation.** The resonance at times one and two is not an obstruction for every two-time bank. Fix any $y>0$ and, before the polynomial is known, prescribe
+
+$$
+s=y^2,\qquad r=\sqrt{19},\qquad
+a=\frac{s(r-2)}6,\qquad b=\frac{s(r+2)}6.
+$$
+
+Both times are positive and distinct. For real polynomials of exact degree four with a known initial zero at the origin, these two valid full complex readings recover the entire normalized polynomial, without requiring initial real-rootedness. Conversely, at every positive height and every single prescribed positive time, there exist initially real-rooted quartics with valid matching readings but initial zero orders two and one. Thus two is the minimum number of prescribed temporal readings for multiplicity identification, conditional on reading validity.
+
+For reconstruction, normalize to monic polynomials and retain $f,g,P_f,W,R,I,\alpha,\beta$, temporarily denoting the cubic coefficient of $f$ by $B$ to distinguish it from time $b$. Matching full readings give $W(a)=W(b)=0$, while
+
+$$
+I(b)-I(a)=\frac{16}3(r-1)s^2v,
+$$
+
+so $v=0$. Put
+
+$$
+\begin{aligned}
+A(\tau)&=s^2-(c+12\tau)s+2\tau c+12\tau^2,&D(\tau)&=2c+24\tau-4s,\\
+E(\tau)&=(6\tau-s)u+w,&J(\tau)&=E(\tau)-2su.
+\end{aligned}
+$$
+
+Now $P_g-P_f=iyE$, $\partial_zP_g-\partial_zP_f=J$ and $\operatorname{Im}\partial_zP_f=yD$, giving
+
+$$
+\begin{aligned}
+R(\tau)&=-sD(\tau)E(\tau)-A(\tau)J(\tau)=\alpha(\tau)u+\beta(\tau)w,\\
+\alpha(a)\beta(b)-\alpha(b)\beta(a)&=4(9+2r)sA(a)A(b),\\
+A(a)&=\frac{s(r-5)}3(c+2rs),\\
+A(b)&=\frac{s(r-1)}3\left(c+\frac23(r-2)s\right).
+\end{aligned}
+$$
+
+These identities follow by expansion using $r^2=19$. If $A(a)A(b)\ne0$, the two real equations $R(a)=R(b)=0$ have nonzero determinant, giving $u=w=0$. A zero determinant does not itself imply ambiguity. Choose a sampled time with $A(\tau_0)=0$; the identities
+
+$$
+\begin{aligned}
+A(\tau)-(\tau-s/2)D(\tau)&=-(12\tau^2-4s\tau+s^2),\\
+12\tau^2-4s\tau+s^2&=12(\tau-s/6)^2+\frac23s^2>0
+\end{aligned}
+$$
+
+give $D(\tau_0)\ne0$. Since $R(\tau_0)=-sD(\tau_0)E(\tau_0)=0$, we obtain $E(\tau_0)=0$. The candidate value difference is therefore zero there, and the derivative difference is $-2su$. The full complex equation becomes $0=W(\tau_0)=2suP_f(\tau_0,iy)$. True denominator validity forces $u=0$, then $E=0$ gives $w=0$. Together with $v=0$, this proves equality of the monic polynomials. Here $A=0$ means only that the real part vanishes; odd coefficients may still give a nonzero true denominator, so the full complex equation is essential.
+
+Given true valid readings, split $\partial_zP_g(\tau,iy)+h_\tau P_g(\tau,iy)=0$ for $\tau=a,b$ into four real affine equations in the three monic coefficients. The true polynomial supplies a solution. Cross multiplication of any candidate solution with the true denominator gives the two Wronskian zeros above, without dividing by a candidate denominator. Thus the system has exactly one solution and also excludes candidate poles. This is exact algebraic reconstruction, with no numerical conditioning guarantee.
+
+To show that one reading never suffices, fix arbitrary $y,\tau>0$. The displayed $A,\alpha,\beta$ are nonzero affine polynomials in $c$: the latter two have $c$ coefficients $-(12\tau^2+s^2)$ and $-(2\tau+s)$, respectively. The coefficient in $A$ is $2\tau-s$; if it vanishes, the constant term is $-2s^2\ne0$. Hence at most three values of $c$ are excluded by $A\alpha\beta=0$, leaving at least one of $-s,-2s,-3s,-4s$ available. Choose such a negative value and put
+
+$$
+q=-\frac{\alpha}{\beta}\ne0,\qquad
+f=z^2(z^2+c),\qquad g_u=z\{z^3+uz^2+cz+qu\},\qquad u\ne0.
+$$
+
+Both denominators have the same nonzero real part $A$, while $I=0$ and $R=u\alpha+qu\beta=0$, so their full readings are valid and equal. The polynomial $f$ is real-rooted with a double zero; $g_u$ has a simple zero at the origin. Its cubic factor has discriminant
+
+$$
+\operatorname{Disc}(u)=-4c^3+(c^2+18cq-27q^2)u^2-4qu^4.
+$$
+
+This is strictly positive at $u=0$, so continuity gives three distinct real roots for all sufficiently small nonzero $u$. The constant term $qu\ne0$ excludes a zero cubic root. Thus $g_u$ has four distinct real roots. The same counterexample also excludes zero readings, completing optimality.
+
+The two-reading validity condition cannot be dropped: the initially real-rooted $f=z^4-2rsz^2$ has a zero denominator at $\tau=a$. At $y=1$, the perturbation $f_0,f_\epsilon$ below also applies to this optimal bank: its common observed real parts $A(a),A(b)$ are nonzero because $c=-7$ equals neither $-2\sqrt{19}$ nor $-\frac23(\sqrt{19}-2)$; the imaginary difference is $\epsilon(6\tau-8)$. As $\epsilon\to0$, both reading differences tend to zero while the initial zero orders remain two and one. For any positive noise radius, sufficiently small $\epsilon$ places each pair's midpoint inside both error disks, so exact reconstruction still gives no uniform positive noise tolerance. This optimal count makes no claim about adaptive sampling or probes whose heights change with time.
+
+## Projective reconstruction with exact poles
+
+**Three prescribed equally spaced times eliminate resonance: a pole-inclusive manual derivation.** Recording poles as exact readings gives a three-time scheme without excluding sample zeros. Fix arbitrary $y>0$ and $\delta>0$, and use the same probe at $\tau=\delta,2\delta,3\delta$. For real polynomials of exact degree four with a known initial zero at the origin, define the homogeneous reading $Q_f(\tau)=[-\partial_zP_f(\tau,iy):P_f(\tau,iy)]$: nonzero complex pairs are identified up to a common nonzero factor; a nonzero denominator gives $h=-P'_f/P_f$, while a zero denominator is recorded as $\infty=[1:0]$.
+
+This reading is defined at every real time. After normalization, retain the preceding $A,D,s$. If $P_f=P'_f=0$, then $A=D=0$, contradicting the proved identity $A-(\tau-s/2)D=-\{12(\tau-s/6)^2+2s^2/3\}<0$. Thus equality of two homogeneous readings is exactly $W=0$, including at poles. The elimination below then proves that the three prescribed readings uniquely recover the monic polynomial, without initial real-rootedness.
+
+The known-zero condition cannot simply be dropped: $f=(z^2-s)(z^2-9s)$ initially has four distinct real roots, but $P_f(s,z)=(z^2+s)^2$ has both value and derivative zero at $iy$. Here $f(0)=9s^2\ne0$, outside the stated class.
+
+Divide by their nonzero leading coefficients, retain the preceding $f,g,P_f,W,R,I$, and put $s=y^2>0$. The three imaginary parts vanish, while
+
+$$
+I(3\delta)-2I(2\delta)+I(\delta)=48\delta^2v,
+$$
+
+so $v=0$. Thus $R=\alpha u+\beta w$, with the coefficient polynomials expanded above. Set
+
+$$
+\begin{aligned}
+E_2&=w+(c+3s+36\delta)u,\\
+E_1&=(c+6s)w-(3s^2+396\delta^2)u.
+\end{aligned}
+$$
+
+Direct subtraction gives
+
+$$
+\begin{aligned}
+R(3\delta)-2R(2\delta)+R(\delta)&=-24\delta^2E_2,\\
+R(2\delta)-R(\delta)&=-36\delta^2E_2-2\delta E_1.
+\end{aligned}
+$$
+
+Both left sides vanish, giving $E_2=E_1=0$ successively. The decisive elimination identity is
+
+$$
+\begin{aligned}
+(c+6s)E_2-E_1&=M(c,s,\delta)u,\\
+M(c,s,\delta)&=c^2+(9s+36\delta)c+21s^2+216s\delta+396\delta^2\\
+&=\left(c+\frac{9s+36\delta}{2}\right)^2
++\frac{3s^2+216s\delta+288\delta^2}{4}>0.
+\end{aligned}
+$$
+
+Strict positivity uses $s,\delta>0$, so $u=0$, and then $E_2=0$ gives $w=0$. Together with $v=0$, this proves equality of the monic polynomials; no unknown coefficient was divided out. At $y=\delta=1$, the positive multiplier is $(c+45/2)^2+507/4$, so time three excludes both resonance fibers of times one and two.
+
+This also gives exact reconstruction including poles. Given true records $[N_j:D_j]$, put $N_g=-\partial_zP_g$ and $D_g=P_g$, and split
+
+$$
+N_g(j\delta,iy)D_j-D_g(j\delta,iy)N_j=0,\qquad j=1,2,3,
+$$
+
+into six real affine equations in the three monic coefficients. The true polynomial supplies a solution. Any candidate solution gives the same three Wronskian zeros, so the same elimination forces equality with the true solution, even when some $D_j=0$. Finite readings use $[N_j:D_j]=[h_j:1]$, recovering the original affine system. The lower bound below makes this projective count sharp for whole-polynomial reconstruction; no numerical conditioning guarantee follows.
+
+**The complete pole fiber of the optimal finite-reading pair: a manual derivation.** The conditionally optimal $a,b$ above do not remain injective after adding poles. Retain $r=\sqrt{19}$ and $s=y^2$. The complete monic fiber of the records $(\infty,i/(2y))$ is
+
+$$
+g_u(z)=z^4+uz^3-2rsz^2+(3-r)suz,\qquad u\in\mathbb R.
+$$
+
+Indeed, $A(a)=s(r-5)(c+2rs)/3$ and $\operatorname{Im}P_f(a,iy)/y=d+(r-3)sB$. Since $4<r<5$, the first record being a pole forces $c=-2rs$ and $d=(3-r)sB$. Putting $u=B$, direct expansion gives
+
+$$
+\begin{aligned}
+P_{g_u}(a,iy)&=0,&P'_{g_u}(a,iy)&=-2su-12iys,\\
+P_{g_u}(b,iy)&=-8s^2+4iysu,&P'_{g_u}(b,iy)&=2su+4iys.
+\end{aligned}
+$$
+
+The first derivative is nonzero, the second value has nonzero real part, and $P'_{g_u}(b,iy)+(i/(2y))P_{g_u}(b,iy)=0$. Thus every $u$ gives the stated record pair; conversely, the pole equations have already excluded every other candidate.
+
+The whole fiber is initially real-rooted. Write $q=(3-r)s<0$, $c=-2rs$ and $L=\sqrt{-q}>0$. Then $g_u=zC_u$, $C_u=z^3+uz^2+cz+qu$, and
+
+$$
+C_u(-L)=-L(c-q)>0,\qquad C_u(L)=L(c-q)<0,\qquad c-q=-(r+3)s<0.
+$$
+
+Together with the cubic's signs at the two infinities, the intermediate value theorem gives one root in each of $(-\infty,-L)$, $(-L,L)$ and $(L,\infty)$, all distinct. For $u\ne0$, $C_u(0)=qu\ne0$, yielding four distinct real roots; at $u=0$, the polynomial is $z^2(z^2-2rs)$, with a double zero at the origin. This ambiguity refutes projective recovery only for this particular two-time bank and lies wholly outside its finite-reading theorem's domain. An exact pole label also carries more information than an unclassified acquisition failure; it supplies neither a pole-identifying instrument nor guaranteed finite readings.
+
+## Why every two-time projective bank fails to reconstruct the quartic {#sec-appm-projective-quartic-minimum}
+
+The three-time upper bound is sharp, even for initially real-rooted quartics. We give a complete manual lower-bound proof. Normalize first to $y=1$ and prescribe arbitrary $0<a<b$. Take $f=z^4+cz^2$ and $g_u=z^4+uz^3+cz^2+\kappa uz$. The earlier Wronskian formulas give $I=0$ and $R=u(\alpha+\kappa\beta)$. Put $p=a+b$ and $q=ab$. Direct expansion gives
+
+$$
+\begin{aligned}
+\alpha(a)\beta(b)-\alpha(b)\beta(a)&=2(a-b)F(c),\\
+F(c)&=Cc^2+Lc+V,\\
+C&=12q+6p-1,\\
+L&=36p^2+72pq-6p+72q-10,\\
+V&=432q^2+432pq+360q-108p^2-60p+3.
+\end{aligned}
+$$
+
+A negative root of $F$ always exists, including when $C=0$. Set $c_*=-6p-3<0$ and $K(t)=12t^2-4t+1>0$. The identities needed for the sign argument are
+
+$$
+\begin{aligned}
+F(c_*)&=12(18pq+3p+36q^2+21q+2)>0,\\
+c_t&=\frac{-12t^2-12t+3}{2t+1},\\
+\beta(t;c_t)&=0,&\alpha(t;c_t)&=-\frac{4K(t)}{2t+1},\\
+F(c_t)&=-\frac{12K(t)(4q+2p+3)}{(2t+1)^2}<0,\qquad t=a,b,\\
+c_b-c_*&=6a+\frac6{2b+1}>0.
+\end{aligned}
+$$
+
+If $C<0$, then $F(c)\to-\infty$ as $c\to-\infty$, so the intermediate value theorem gives a root below $c_*$. If $C\ge0$ and $b\ge1/4$, then $c_b<0$: its numerator is negative at $1/4$ and strictly decreases for positive $t$. The opposite signs at $c_*,c_b$ give a root between these negative points.
+
+In the remaining case $C\ge0$ and $b<1/4$, we have $0<p<1/2$ and $q\le p^2/4$. Also $p>1/7$, since otherwise $C\le3p^2+6p-1\le-4/49<0$. Consequently
+
+$$
+\begin{aligned}
+F(0)&\le27p^4+108p^3-18p^2-60p+3\\
+&\le3-\frac{237}{8}p<0.
+\end{aligned}
+$$
+
+The second bound uses $p^4\le p/8$, $p^3\le p/4$ and $-18p^2\le0$. The intermediate value theorem again gives a root in $(c_*,0)$. This covers every prescribed pair without assuming a nonzero quadratic coefficient.
+
+Choose such a root $c<0$. Neither $\beta(a)$ nor $\beta(b)$ vanishes: their unique zeros as affine functions of $c$ are $c_a,c_b$, where $F$ is strictly negative. Thus $\kappa=-\alpha(a)/\beta(a)$ is defined, and $F(c)=0$ implies both $\alpha(a)+\kappa\beta(a)=0$ and $\alpha(b)+\kappa\beta(b)=0$. Every $g_u$ therefore has the same two projective readings as $f$. No observed denominator was divided out; the preceding no-common-zero identity validates both records, including poles.
+
+These ambiguities can retain initial real-rootedness. Put $L_0=\sqrt{-c}>0$. The cubic $z^3+cz$ has values $-6L_0^3,3L_0^3/8,-3L_0^3/8,6L_0^3$ at $-2L_0,-L_0/2,L_0/2,2L_0$, respectively. Choose
+
+$$
+0<|u|<\frac{3L_0^3}{8(4L_0^2+|\kappa|)}.
+$$
+
+The perturbation $u(z^2+\kappa)$ is smaller than $3L_0^3/8$ at all four endpoints. Their alternating signs persist, giving three distinct real cubic roots in the intervening disjoint intervals. Hence $g_u=z(z^3+uz^2+cz+\kappa u)$ is an initially real-rooted monic quartic, different from the also real-rooted $f=z^2(z^2+c)$.
+
+For arbitrary height $y>0$ and prescribed times $t_1<t_2$, apply this construction at $a=t_1/y^2$, $b=t_2/y^2$, and set $f_y(z)=y^4f(z/y)$, $g_y(z)=y^4g_u(z/y)$. At scaled times, the values and derivatives acquire factors $y^4$ and $y^3$, respectively. The same invertible diagonal transformation of both homogeneous pairs preserves equality. Monicity, the known zero and real-rootedness are preserved. Repeating a time provides no additional information, so no bank of at most two prescribed positive times is injective. Together with the equally spaced upper bound, this proves that three is the minimum for whole-polynomial projective reconstruction.
+
+This lower bound must be distinguished from multiplicity identification. If $\kappa\ne0$, the perturbed known zero is simple while the seed's is double. But $\kappa=0$ is not excluded: then $g_u=z^2(z^2+uz+c)$ and both have a double known zero. We next classify exactly which two-time banks leave only multiplicity-preserving real-rooted ambiguities. The conditional finite-reading minimum two, the particular simple/double pole fiber above and the universal-bank threshold four retain their respective quantifiers.
+
+## When two projective heat times determine multiplicity {#sec-appm-projective-multiplicity-criterion}
+
+**The exact boundary between coefficient ambiguity and multiplicity identification: a manual derivation.** Fix $y>0$ and two prescribed positive times $t_1<t_2$. Retain real-coefficient polynomials of exact degree four with a known zero at the origin, acquiring complete projective records, including exact poles. Put
+
+$$
+a=t_1/y^2,\qquad b=t_2/y^2,\qquad p=a+b,\qquad q=ab,\qquad
+H(p,q)=144q^2+12p^2+4p-1.
+$$
+
+On the initially real-rooted class, this bank determines the multiplicity at the origin if and only if $H(p,q)=0$. Here determination means that any two class members with the same record pair have the same initial zero order; recovering all coefficients is not required. Such times exist: take
+
+$$
+a=\frac{\sqrt{597}-18}{78},\qquad b=\frac1{12},\qquad
+t_1=y^2a,\qquad t_2=y^2b.
+$$
+
+The bounds $18<\sqrt{597}<49/2$ give $0<a<b$, and substitution yields $H(a+b,ab)=13a^2+6a-7/12=0$. Thus the minimum number of prescribed projective readings for multiplicity identification on this real-rooted class is two, while whole-quartic reconstruction still requires three. Without initial real-rootedness, multiplicity identification also requires exactly three.
+
+For the proof, first take $y=1$. Retain the preceding $F,C,L,V,\alpha,\beta$, write the cubic coefficient of $f$ as $B$, and set $f=z^4+Bz^3+cz^2+dz$, $g-f=uz^3+vz^2+wz$. If $p\ne1/3$, two matching records give
+
+$$
+I(b)-I(a)=8(b-a)(3p-1)v=0,
+$$
+
+so $v=0$ and $du=Bw$. If $g\ne f$, the two real equations force $F(c)=0$. The previously proved strict negativity of $F(c_a),F(c_b)$ excludes $\beta(a)=0$ and $\beta(b)=0$, giving $u\ne0$, $w=\kappa u$ and $d=\kappa B$, with $\kappa=-\alpha(a;c)/\beta(a;c)$. Conversely, these conditions make both Wronskians zero. Thus all nonsingleton fibers are exactly
+
+$$
+f_B=z^4+Bz^3+cz^2+\kappa Bz,\qquad B\in\mathbb R,\qquad F(c)=0.
+$$
+
+The no-common-zero identity validates every projective record without dividing by an observed denominator. To decide when $\kappa=0$, put
+
+$$
+c_0=-6p-3+\frac{6q+1/2}{p}.
+$$
+
+Divide $\alpha(t;c)$ by $t^2-pt+q$. The remainder's linear coefficient is $-12p(c-c_0)$; at $c=c_0$, its constant coefficient is $H/(2p)$. Since $a,b$ are distinct and $p>0$, this proves
+
+$$
+\alpha(a;c)=\alpha(b;c)=0
+\quad\Longleftrightarrow\quad H=0\ \text{ and }\ c=c_0.
+$$
+
+When this holds, $c_0<0$, because
+
+$$
+c_0=-\frac{72a^3+36a^2-6a+1}{12a^2+1},\qquad
+36a^2-6a+1=(6a-1/2)^2+3/4>0.
+$$
+
+Now suppose $H=0$. Then $144q^2=(1-6p)(1+2p)>0$, so $0<p<1/6$ and in particular $p\ne1/3$. Also
+
+$$
+(12q)^2-(1-6p)^2=8p(1-6p)>0,
+$$
+
+giving $C=12q-(1-6p)>0$. Since $q\le p^2/4$, a value $p\le1/7$ would imply $C\le-4/49<0$, a contradiction. Hence $p>1/7$, and the preceding estimate for $V=F(0)$ applies, yielding $V\le3-(237/8)p<0$. Therefore $F$ has exactly one negative and one positive root. The negative root is $c_0$: both $\alpha$ values vanish there, so the determinant is zero. Denote the positive root by $c_1$. Every nonsingleton fiber consequently belongs to one of two classes:
+
+- At $c=c_0<0$, we have $\kappa=0$, and every member is $z^2(z^2+Bz+c_0)$. Since $B^2-4c_0>0$ and $c_0\ne0$, every member is initially real-rooted with zero order exactly two. Coefficients remain ambiguous.
+- At $c=c_1>0$, the common-$\alpha$ criterion gives $\kappa\ne0$. Only $B=0$ produces a nonsimple zero at the origin, but that member, $z^2(z^2+c_1)$, is not real-rooted. Every initially real-rooted member of this fiber therefore has a simple known zero.
+
+All other fibers are singletons; since $F(0)=V<0$, triple and quadruple zeros at the origin are recovered individually too. This proves sufficiency of $H=0$ on the initially real-rooted class. It also shows why that class restriction matters: in the positive-root fiber, take $B=0$ and any $B\ne0$. Their records agree, but their zero orders are two and one.
+
+If $H\ne0$, the preceding construction still supplies a negative root $c<0$ for every bank, and the common-$\alpha$ criterion forces $\kappa\ne0$. Its $f=z^2(z^2+c)$ and $g_u=z(z^3+uz^2+cz+\kappa u)$ for sufficiently small nonzero $u$ are therefore real-rooted double/simple counterexamples. The explicit perturbation bound retains three distinct real cubic roots, and the nonzero constant $\kappa u$ excludes zero among them. Here the seed has $B=d=0$, and $v=0$, so $I$ vanishes at every time; this also covers $p=1/3$, without dividing by $3p-1$. Necessity follows.
+
+No single prescribed time suffices: append a different positive time making the normalized sum $p>1/6$. Then $H>0$, and restricting the resulting two-time counterexample to the original record gives a one-time counterexample. The explicit bank with $H=0$ proves that two suffice. On all real-coefficient quartics, the negative-root counterexample when $H\ne0$ and the positive-root counterexample when $H=0$ exclude every two-time bank; the earlier equally spaced three-time reconstruction supplies the upper bound.
+
+Finally, at arbitrary height use $f_y(z)=y^4f(z/y)$. Values and derivatives acquire factors $y^4$ and $y^3$; the same invertible transformation of both homogeneous pairs preserves matching records, initial real-rootedness and multiplicity. The criterion concerns exact noiseless records throughout. It supplies no pole-identifying instrument, uniform positive noise margin or simplicity conclusion for the actual $\Xi$ function.
+
+**Rational clocks and the limits of exact timing: a manual derivation.** Two positive rational normalized times also attain the minimum count two. Take
+
+$$
+a_0=\frac{353937161}{4417725878},\qquad
+b_0=\frac{784824775}{9157866738}.
+$$
+
+Exact rational comparison gives $80/1000<a_0<81/1000<85/1000<b_0<86/1000$. The following rational certificate verifies the criterion directly, without numerical approximation. Put
+
+$$
+\begin{aligned}
+r&=-\frac{468203808}{860717377},\\
+S&=-\frac{6r+1}{3(12r^2+1)},&
+T&=\frac{12r^2+4r-1}{12(12r^2+1)}.
+\end{aligned}
+$$
+
+Cross multiplication gives $a_0+b_0=S$ and $a_0b_0=T$; substituting the expressions for $S,T$ and expanding gives the identity $144T^2+12S^2+4S-1=0$. All denominators are positive, in particular $12r^2+1>0$. Thus $H(a_0+b_0,a_0b_0)=0$, and the complete classification above proves that this rational bank determines the known zero's multiplicity throughout the initially real-rooted class. The single-time counterexample still applies, so the minimum remains exactly two when normalized times are restricted to rationals. Only the clocks are restricted; polynomial coefficients remain arbitrary real numbers. Whole-polynomial projective reconstruction still needs exactly three records, attained by normalized times $1,2,3$.
+
+The actual times are $t_1=y^2a_0$ and $t_2=y^2b_0$. If $y^2>0$ is rational, both are positive rationals; at an arbitrary real height, only the normalized times and their ratio are guaranteed rational. Conversely, if both actual times are rational and satisfy the exact criterion, put $Y=y^2$ and clear positive denominators to obtain
+
+$$
+Y^4-4(t_1+t_2)Y^3-12(t_1+t_2)^2Y^2-144t_1^2t_2^2=0.
+$$
+
+Transcendental squared height therefore excludes an identifying bank of rational actual times in this two-record model. No classification of the remaining algebraic heights is given here.
+
+Rationality supplies no timing tolerance either. Put $G(a,b)=H(a+b,ab)$. For $a,b>0$,
+
+$$
+\partial_bG(a,b)=288a^2b+24(a+b)+4>0.
+$$
+
+Hence every $\epsilon>0$ gives $G(a_0,b_0+\epsilon)>0$. Arbitrarily small positive rational timing perturbations keep the clocks rational but destroy the exact multiplicity guarantee over the whole quartic class, by the necessity direction of the criterion. This does not say that every particular input becomes ambiguous and supplies no measurement-noise margin.
+
+## Acquisition and noise
+
+Valid readings still have to be acquired. For example, at $y=\delta=1$, the initially real-rooted $f=z^4-z^2$ has $P_f(1,i)=0$, so the prescribed bank is not free of poles throughout the class. Exact reconstruction also supplies no uniform positive noise margin. At the same bank, put
+
+$$
+f_0=z^2(z^2-7),\qquad f_\epsilon=z(z+\epsilon)(z^2-7),\qquad 0<\epsilon<1.
+$$
+
+Both are initially real-rooted, with zero orders two and one at the origin. At the three times, the former has observed values $A_j=(-6,4,38)_j$; the latter has the same nonzero real parts and imaginary parts $\epsilon(6j-8)$. Their Wronskian values are respectively $(-12,-128,-844)\epsilon$, so
+
+$$
+|h_\epsilon(j,i)-h_0(j,i)|
+=\frac{|W(j,i)|}{|P_{f_\epsilon}(j,i)P_{f_0}(j,i)|}
+\le\frac{|W(j,i)|}{A_j^2}\le8\epsilon,\qquad j=1,2,3.
+$$
+
+For any noise radius $\eta>0$, choose $0<\epsilon<\min(1,\eta/4)$. The midpoint of each pair of readings lies inside both error disks of radius $\eta$. Thus three exact readings reconstruct the coefficients but cannot distinguish simple from double zeros under uniform positive noise. This successful equally spaced three-time bank and the optimal two-time bank above are both consistent with the four-time threshold quantified over every valid bank; they neither prove success for all shorter banks nor determine the minimum for adaptive sampling.
+
+These finite polynomial inverse results do not acquire or exclude actual multiple $\Xi$ zeros, supply an independent arithmetic RH proof, or resolve general Hecke, Dedekind or Artin GRH.
