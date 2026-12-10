@@ -762,3 +762,29 @@ $$
  \chi=2w(j\cdot k)=\frac{D(1+r/U)}{2\sqrt{1-g^2}}.
 $$
 In every feasible trace coincidence, $r/U=-\xi$ with $y(x+z)<\xi<xz<1$. The local-right residual circle gives $|D|=\sin a\sin b\sin d\sqrt{1-(\xi/(xz))^2}>0$. Hence $\chi\ne0$. A closed two-leg right route has axis perpendicular to the endpoint direction, so its $\chi$ is zero, including after any rotation of the tangent reference about $k$. This proves that a common fixed endpoint direction always distinguishes the full rotations in these local-right trace coincidences. The common-frame trace forgets precisely the additional endpoint-axis information used here. For the exact five-rational-vertex example, direct transport of all three tangent basis vectors confirms $\chi^2=8381499392/35712761343802173$ for the triple and zero for the pair.
+
+### Uniform tilt threshold in collapsing trace coincidences {#ou-local-right-trace-axis-tilt}
+
+For a local-right trace coincidence retain $X=x^2,Y=y^2,Z=z^2,t=xz$, $u=\xi/t$, $\alpha=y(x+z)/t$, and $P=t(1+\alpha-u)/(1-tu)$, the product of the matching two half-angle tangents. Denote the absolute latitude of the three-leg rotation axis relative to the plane perpendicular to the endpoint direction by $\Lambda\in(0,\pi/2]$. Since the two-leg right triangle has Spin scalar squared $1/(1+P^2)$, its common three-leg counterpart has imaginary part squared $P^2/(1+P^2)$. The endpoint-axis formula above and the exact local-right Gram determinant give
+$$
+ \sin^2\Lambda=\frac{(1+P^2)(1-tu)^2Y(1-u^2)}{(1+\alpha-u)^2[X+Y+Z+XYZ+2(1+Y)tu]}.
+$$
+Indeed $D^2=64t^2Y(1-u^2)/D_3^2$, $\prod_i(1+s_i)=8/D_3$ and $D_3(1-g)=2[X+Y+Z+XYZ+2(1+Y)tu]$, where $D_3=(1+X)(1+Y)(1+Z)$. The difference terms $XYZ+2Ytu$ are bounded by $O(L^2)(X+Y+Z+2tu)$. The prefactor $(1+P^2)(1-tu)^2=1+O(L^2)$ is uniform. Consequently
+$$
+ \sin^2\Lambda=\frac{Y(1-u^2)}{(1+\alpha-u)^2(X+Y+Z+2tu)}(1+O(L^2))
+$$
+uniformly as the total angular length $L\downarrow0$, even for legs collapsing at unequal rates.
+
+For equal outer legs put $\lambda=y/x$. In the joint limit $L\to0,\lambda\to0$ the lower root satisfies $u_{\rm low}\sim2\lambda$, and the upper root satisfies $1-u_{\rm high}\sim2\lambda^2$, from $(1-u)(u-2\lambda)=\lambda^2(1+u)$. Their latitudes obey
+$$
+ \Lambda_{\rm low}\sim\lambda/\sqrt2,\qquad
+ \Lambda_{\rm high}\sim\lambda/2.
+$$
+If each readhead independently may tilt by at most $\eta$, with free azimuth and roll, the two possible axis sets intersect for the first time at $\eta=\Lambda/2$. The spherical latitude has Lipschitz constant one for angular distance, and the matching axes on a common meridian attain the threshold. The equal rotation angle then gives equality of the entire observed rotation, including the native gate readings derived from it. A common synchronous frame rotation preserves relative axis separation and has no such effect.
+
+In the two native composite three-leg analytic branches of the earlier classification, $w=Rz_\pm(R)$ and $\lambda\sim\sqrt2|z_\pm(0)|R$. The residual parameter $u=\xi/t$ tends to zero, so both branches use the lower trace root. The total length satisfies $L^2\sim8R$. The corresponding sharp independent tilt threshold therefore has the common quadratic scale
+$$
+ \eta_*\sim\frac{|z_\pm(0)|}{16}L^2,
+ \qquad z_+(0)=\frac1{4\sqrt2-2},\quad z_-(0)=-\frac1{4\sqrt2+2}.
+$$
+This is a threshold for a native triple and its continuous two-leg counterpart under endpoint-referenced independent observer tilts.
