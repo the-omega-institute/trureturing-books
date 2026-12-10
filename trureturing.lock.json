@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d2ad77dbd73e96c8454c2c6e32d589bb41e2e2a3",
-  "pinned_at": "2026-12-10T16:24:38Z",
+  "commit": "79ff507b3f096ed270ff7d8a36dd9e3c994e90b8",
+  "pinned_at": "2026-12-10T17:08:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -23495,6 +23495,123 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.advantages_at_cancellation": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.advantages_at_cancellation",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 668,
+      "signature": "theorem advantages_at_cancellation : bellDifference (1705/1819) = 236903403/181900000000 ∧ rayReturnTwo (1705/1819) 0 - rayReturnOne 0 = 83801927/45475000000 ∧ (590131 - 643*(1705/1819 : ℝ))/1200000000 = 178725329/363800000000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.bell_difference": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.bell_difference",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 631,
+      "signature": "theorem bell_difference (c : ℝ) : bellDifference c = (522973 - 2155*c)/400000000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.checkCertificate_sound": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.checkCertificate_sound",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 403,
+      "signature": "theorem checkCertificate_sound {I J left right joint Label : Type} [Fintype I] [Fintype J] [Fintype left] [Fintype right] [Fintype joint] [Fintype Label] [DecidableEq left] [DecidableEq right] [DecidableEq joint] (counts : I → J → ℕ) (leftRotation : I → J → Matrix left left ℚ) (rightRotation : I → J → Matrix right right ℚ) (jointRotation : I → J → Matrix joint joint ℚ) (rays : Label → joint → ℚ) (bellScale rayScale : ℚ) (certificate : ReadoutCertificate Label) (checked : checkCertificate counts leftRotation rightRotation jointRotation rays bellScale rayScale certificate = true) (c : ℝ) (lo : -",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.experiment_full_label_optimum": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.experiment_full_label_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 787,
+      "signature": "theorem experiment_full_label_optimum (c : ℝ) (lo : -1 ≤ c) (hi : c ≤ 1) : let optimum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.experiment_two_class_optimum": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.experiment_two_class_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 779,
+      "signature": "theorem experiment_two_class_optimum (c : ℝ) (lo : -1 ≤ c) (hi : c ≤ 1) (labels : Finset (Fin 12)) : let optimum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.only_average_cancellation": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.only_average_cancellation",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 652,
+      "signature": "theorem only_average_cancellation (c : ℝ) (lo : -1 ≤ c) (hi : c ≤ 1) : 0 < bellDifference c ∧ (rayMeanDifference c = 0 ↔ c = 1705/1819) ∧ ∀ i, rayReturnTwo c i - rayReturnOne i ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.rayGap_of_table": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.rayGap_of_table",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 609,
+      "signature": "theorem rayGap_of_table (c : ℝ) (i : Fin 12) : rayReturnTwo c i - rayReturnOne i = difference c i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.ray_mean_difference": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.ray_mean_difference",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 645,
+      "signature": "theorem ray_mean_difference (c : ℝ) : rayMeanDifference c = (1705 - 1819*c)/300000000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.reflected_means": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ReflectionMemoryReturns.reflected_means",
+      "kind": "theorem",
+      "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
+      "line": 36,
+      "signature": "theorem reflected_means {A : Type*} [Ring A] [Algebra ℝ A] (S D : A) (correlation : ℝ) : (1 / 2 : ℝ) • ((S + D) + (S - D)) = S ∧ ((1 + correlation) / 4) • ((S + D) * (S + D) + (S - D) * (S - D)) + ((1 - correlation) / 4) • ((S + D) * (S - D) + (S - D) * (S + D)) = S * S + correlation • (D * D)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg": {
       "module": "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector",
       "name": "D5.S3.Quantum.AURICOmega.NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg",
@@ -38157,8 +38274,8 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le",
       "kind": "theorem",
-      "statement_id": "sha256:8c50c73e61346a15eec8f61cb74cde991a779dacd32932ee1b5d251653d5539c",
-      "line": 162,
+      "statement_id": "sha256:8f52e6c8602a424b5a03f672deb8618ea7479e4369042db19afc3a5b260c541e",
+      "line": 476,
       "signature": "theorem raw_product_bounded_rectangular_prefix_odd_le {m n : ℕ} (hm : 2 ≤ m) (hodd : Odd n) (B : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) (hB : B.PosSemidef) (hbound : ∀ (x : Fin m → ℝ) (y : Fin n → ℝ), productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : (∑ a : Fin n, hB.isHermitian.eigenvalues₀ (Fin.castLE (show n ≤ Fintype.card (Fin m × Fin n) by simpa only [Fintype.card_prod, Fintype.card_fin, one_mul] using (Nat.mul_le_mul_right n (show 1 ≤ m by omega))) a)) ≤ ((n : ℝ) - 1) * (m : ℝ) + 1",
       "axioms": [
         "Classical.choice",
