@@ -297,3 +297,43 @@ z_S=z_Pz_{P^c}\,\overline{z_{S^c}} .
 $$
 
 This recovers the missing value directly on the circle even when phase wraps by a full turn. If each surviving record has angular error at most $\eta$, the triangle inequality for circle distance bounds the reconstructed error by $3\eta$. Measure each finite-bin setting and its complement. All original settings can then be recovered whenever at least one member of every pair and both members of at least one pair survive. Starting with the 64 settings of the 64-bin design gives at most 126 distinct settings because the first and last sliding half-windows already form a complementary pair. This reconstruction uses redundant observations with a single history and calibration. Removing a physical arc changes the evolution and requires checking the product identity for that new evolution.
+
+## Which signed clock laws can the native gates realize? {#ou-signed-clock-stochastic-order}
+
+`MODEL / ARGUED` Take the constant-speed two-leg signed spin preparation with positive durations $a,b$, total $S=a+b\le h\le1/32$, inner radius $d=|a-b|$, fair first spin and flip-symmetric joint signs. Its direct law is $\mu_D=\mathbb E U_S$ and its broken law is $\mu_B=\mathbb E[(1-\beta)U_S+\beta U_d]$, where $U_r=(\delta_r+\delta_{-r})/2$ and $\beta$ is the conditional probability of opposite signs. The native right trigram $(1+i-j-k)/2$ realizes $\beta=1$ and $(1+i+j+k)/2$ realizes $\beta=0$. Indeed the two spin axes $i,j$ have transported correlation $(xy+z)/2$ for the trigram $(1+xi+yj+zk)/2$. Settings and durations are chosen before the spin measurement. This is the signed-clock preparation described for the four-leg routes. [Native spin preparation and correlation](ch03-s04-s02-four-leg-orthogonal-routes.md)
+
+Let $\eta$ be the pushforward of $\mu_D-\mu_B$ by absolute value to $[0,h]$. The following conditions characterize exactly the possible differences in this model:
+
+$$
+\eta([0,h])=0,\qquad
+H(r):=\eta((r,h])\ge0\quad(0\le r\le h),\qquad
+M:=\eta^+([0,h])\le1.
+$$
+
+Necessity follows from $\eta=\mathbb E[\beta(\delta_S-\delta_d)]$ since $d<S$. Each directed interval contributes a nonnegative tail and the positive part of the difference has mass at most $\mathbb E\beta$. Conversely, if $M>0$, the normalized Jordan parts $\eta^+/M,\eta^-/M$ are probability laws ordered by stochastic dominance. Couple them by their quantiles to obtain $S\ge d$. Their mutual singularity forces equality to have probability zero, because the mass on the diagonal would give a common submeasure. Therefore $S>d\ge0$. With probability $M$ use this coupling and the opposite-sign native trigram, selecting durations $(S+d)/2,(S-d)/2$. The remaining mass can have any positive durations of total at most $h$ and the aligned trigram. This realizes $\eta$ exactly. For $M=0$ the aligned trigram alone suffices.
+
+The entire range of possible opposite-sign probabilities is
+
+$$
+\{\mathbb E\beta\}=
+\begin{cases}
+\{0\},&\eta=0,\\
+[M,1],&\eta\ne0.
+\end{cases}
+$$
+
+The lower endpoint follows from the positive mass bound. For any $q\in[M,1]$ subdivide each strict interval from the preceding coupling into $N$ equal positive subintervals, with $NM\ge q$. Telescoping their endpoint differences preserves $\eta$ and changes the total directed mass from $M$ to $NM$. A convex combination of the original directed measure and its subdivided version gives total mass exactly $q$, after which an aligned preparation fills the unused probability $1-q$. Every subinterval has upper radius at most $h$ and strictly positive leg durations. The same construction can make $\beta=q$ constant by first normalizing the directed measure by $q$ and then choosing an opposite or aligned native gate independently of its durations with probabilities $q,1-q$. When $\eta=0$, the identity $\int r\,d\eta=\mathbb E\beta(S-d)$ and strict positivity of $S-d$ give $\beta=0$ almost surely.
+
+Two identifiable geometric moments are
+
+$$
+W_1(\mu_D,\mu_B)=\int_0^h H(r)\,dr=2\mathbb E[\beta\min(a,b)],
+\qquad
+\int_0^h r^2\,d\eta(r)=\int_0^h2rH(r)\,dr=4\mathbb E[\beta ab].
+$$
+
+The first equality uses the ordered radial laws. Their Wasserstein distance equals the distance of the original even laws: the absolute-value map is one-Lipschitz and a radial coupling can be lifted by one common fair sign without increasing its cost. The last identities follow from $S-d=2\min(a,b)$ and $S^2-d^2=4ab$. These formulas show exactly which two weighted duration statistics the full direct-minus-broken law fixes, and why the opposite-sign probability itself may vary.
+
+There is also a fixed-total realization of every even increment law $\mu$ on $[-h,h]$. Set $S=h$ in every preparation. Draw $r$ with law $|X|$ for $X\sim\mu$. For $r<h$ use durations $(h+r)/2,(h-r)/2$ and the opposite-sign native gate. For $r=h$ use any positive split of $h$ and the aligned gate. The resulting broken law is precisely $\mu$, while the direct law is always $U_h$. Thus the finite scalar prime-mean ambiguity constructions can be realized by actual native trigrams in this random-duration signed-clock model with the same constant total duration for both hidden preparations. [Finite prime-mean ambiguity and recovery](appendix-a-native-observer-prime-residues.md#native-prime-finite-mean-nullspace)
+
+Even a gate label sampled uniformly from all 64 native addresses independently of duration gives $\beta=1/2$. With fixed $S=h$ this realizes $(U_h+\mu)/2$ for every even law with no atom at $|x|=h$. Consequently every pair of smooth interior laws from the finite-mean nullspace construction is realizable under the uniform native-gate preparation as well. Their readout differences and their Wasserstein or total-variation separations are multiplied by exactly $1/2$. A constant gate mismatch probability $\beta_0\in(0,1]$ gives the analogous factor $\beta_0$. These statements apply to the declared signed spin preparation with continuously randomized positive durations.
