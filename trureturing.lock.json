@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d2ad77dbd73e96c8454c2c6e32d589bb41e2e2a3",
-  "pinned_at": "2026-12-10T16:24:38Z",
+  "commit": "2882afff00aba75d4fbf75339d3ca237942c4588",
+  "pinned_at": "2026-12-10T16:59:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2510,6 +2510,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceExtremeRatioCurvature.weighted_anchor_share_extreme_ratio_saturation_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceExtremeRatioCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceExtremeRatioCurvature.weighted_anchor_share_extreme_ratio_saturation_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:fa176797dc7046a015d89481c4a24e28f1529bbbf079720e7a0483ab9ebd998c",
+      "line": 33,
+      "signature": "theorem weighted_anchor_share_extreme_ratio_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceFirstOrder.weighted_anchor_share_gain_first_order": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceFirstOrder",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceFirstOrder.weighted_anchor_share_gain_first_order",
@@ -2523,11 +2536,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature.weighted_anchor_share_finite_ratio_saturation_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceJointSaturationCurvature.weighted_anchor_share_finite_ratio_saturation_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:a989b6f30bf3fe5b89c27182308f3b94db9cdf6438e6ddea6399e0f3cf29ddeb",
+      "line": 602,
+      "signature": "theorem weighted_anchor_share_finite_ratio_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature",
       "kind": "theorem",
-      "statement_id": "sha256:3335c87d5effed9028c5dbc3959b2a1ecc2f103c3fab5d963bfed5bebefa15a8",
+      "statement_id": "sha256:a989b6f30bf3fe5b89c27182308f3b94db9cdf6438e6ddea6399e0f3cf29ddeb",
       "line": 455,
       "signature": "theorem weighted_anchor_share_joint_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
@@ -38183,8 +38209,8 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le",
       "kind": "theorem",
-      "statement_id": "sha256:8c50c73e61346a15eec8f61cb74cde991a779dacd32932ee1b5d251653d5539c",
-      "line": 162,
+      "statement_id": "sha256:8f52e6c8602a424b5a03f672deb8618ea7479e4369042db19afc3a5b260c541e",
+      "line": 476,
       "signature": "theorem raw_product_bounded_rectangular_prefix_odd_le {m n : ℕ} (hm : 2 ≤ m) (hodd : Odd n) (B : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) (hB : B.PosSemidef) (hbound : ∀ (x : Fin m → ℝ) (y : Fin n → ℝ), productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : (∑ a : Fin n, hB.isHermitian.eigenvalues₀ (Fin.castLE (show n ≤ Fintype.card (Fin m × Fin n) by simpa only [Fintype.card_prod, Fintype.card_fin, one_mul] using (Nat.mul_le_mul_right n (show 1 ≤ m by omega))) a)) ≤ ((n : ℝ) - 1) * (m : ℝ) + 1",
       "axioms": [
         "Classical.choice",
