@@ -127,6 +127,30 @@ The full proof is checked by the Lean kernel.
 
 The estimate uses the exact partial derivative at the attained inner minimizer. To apply it to an approximate evaluation $\widehat G$, an independent bound $|\widehat G-G(b)|\le\varepsilon$ gives the physical error bound $16(|\widehat G|+\varepsilon)/(27\beta)$. Obtaining that evaluation bound and finding the optimal uniform slope coefficient remain separate questions.
 
+### A certificate from both partial derivatives at a trial design
+
+::: {.theorem #thm-app-m-nyman-trial-gradient title="Both partials bound both physical depth errors" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTrialGradient.weighted_trial_gradient_certificate"}
+Assume $\alpha>\gamma\ge0$ and $\beta>0$. Let $(a_*,b_*)$ be the interior stationary design for the scale-one transformed cost $F$, with $a_*=X(b_*)$. For any trial pair $0<a<b<1$, suppose $|\partial_a F(a,b)|\le r_a$ and $|\partial_b F(a,b)|\le r_b$. Write $u(s)=s(2-s)$. Then each of the two errors $|u(a)-u(a_*)|$ and $|u(b)-u(b_*)|$ is at most
+$$
+\frac{64}{81\beta}\sqrt{r_a^2+r_b^2}.
+$$
+:::
+
+::: proof
+In the logarithm of the inner-weight summand, the quadratic contributions from two copies of $-\log a$ and one copy of $-\log(b-a)$ satisfy
+$$
+a^2+\frac{(b-a)^2}{2}-\frac{a^2+b^2}{4}
+=\frac{(2a-b)^2+a^2}{4}.
+$$
+The right side is convex. The logarithm stays convex after subtracting $(a^2+b^2)/4$. As above, the floor $81\beta/16$ and the exponential tangent bound give convexity of $F-(81\beta/64)(a^2+b^2)$.
+
+Let $d=(a-a_*,b-b_*)$. Compare the endpoint derivatives of the shifted cost along that segment. The original gradient vanishes at the stationary endpoint, giving $(81\beta/32)\|d\|_2^2\le\nabla F(a,b)\cdot d$. By Cauchy–Schwarz, $\|d\|_2\le32\sqrt{r_a^2+r_b^2}/(81\beta)$. The depth map has Lipschitz constant two on $[0,1]$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The two derivative bounds must hold at the same legal trial pair. For $(\alpha,\beta,\gamma)=(1,1,0)$ and $(a,b)=(0.50446777,0.96664807)$, exact rational evaluation bounds each partial in magnitude by $10^{-5}$. Each physical depth error is at most $3/250000$.
+
 ## Exact inner readings
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="The depth transition for exact inner readings" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
