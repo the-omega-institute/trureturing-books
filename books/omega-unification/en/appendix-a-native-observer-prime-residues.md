@@ -661,3 +661,107 @@ $$
 d_{\rm TV}(\mu,\widetilde\mu)\le C\sqrt{V W_1(\mu,\widetilde\mu)}.
 $$
 Choose a feasible law within the density class to obtain $O(\sqrt{Vh/m})$ exact-data error uniformly for $h\le d/3$. The noisy bound follows by inserting the displayed transport bound. This is a sufficient rate for the stated variation class.
+
+### Sharp finite-mean total variation rate for bounded-variation laws {#native-prime-finite-mean-bv-rate}
+
+For $V\ge1/h$ let $\mathcal C_{h,V}$ consist of even probability densities supported on $[-h,h]$ whose zero extensions have total variation at most $V$. Use the inverse-variance probes $v_j=h^2/(2j)$ at $t_0=\log2$ from the previous section. With $a=e^{-1}$ and the normalized means $M_j$, there is a universal constant $C$ for $0<h<\log(3/2)/2$ such that two densities in this class satisfy
+
+$$
+d_{\rm TV}(\mu,\widetilde\mu)\le
+C\left(\frac{hV}{m}+7^m\max_{1\le j\le m}|M_j(\mu)-M_j(\widetilde\mu)|\right).
+$$
+
+Moreover for any deterministic adaptive protocol of $m$ exact scalar mean queries and $r$ fixed continuous linear calibrations, its worst total-variation reconstruction error on $\mathcal C_{h,V}$ is at least
+
+$$
+c\min\left\{1,\frac{hV-1}{m+r+1}\right\}.
+$$
+
+Consequently without extra calibrations, for $hV\ge2$ the exact minimax rate is $\Theta(\min\{1,hV/m\})$ uniformly over the stated support range. The lower bound records the slack above the smallest possible variation, $1/h$. All bounds use the complete two-sided prime-power measure.
+
+To prove the upper bound use the weighted measure $\eta_\mu$ in the preceding section, where $y=e^{-(t_0-z)^2/h^2}$ for the convolved position $z$. Push this measure to the circle using $\theta=\arccos(2y-1)$ and distribute its mass equally on the two angles $\pm\theta$. For a density $\rho$ the resulting measure has an even density $q_\rho(\theta)$. Its Fourier coefficients obey
+
+$$
+\widehat q_\rho(k)=\int T_{|k|}(2y-1)d\eta_\mu(y),\qquad
+\widehat q_\rho(k)=\int_{-\pi}^{\pi}e^{-ik\theta}q_\rho(\theta)d\theta.
+$$
+
+Here $T_k$ is the Chebyshev polynomial, so the coefficients for $|k|<m$ are linear combinations of the measured normalized means. We show that the periodic variation of $q_\rho$ is at most $ChV$, uniformly over the full prime measure.
+
+For a signed prime-power center $z_n$ of weight $w_n$, let $u=|z_n+x-t_0|/h$. Along a monotone branch the angle is $2\arccos(e^{-u^2/2})$. Dilation, the Jacobian and the factor $y$ give an angular density $w_n h J(u)\rho(x)$ before the symmetric splitting, with
+
+$$
+J(u)=\frac{e^{-u^2/2}\sqrt{1-e^{-u^2}}}{2u},\qquad J(0)=1/2.
+$$
+
+This function is nonnegative and decreasing since $e^{-u^2/2}$ and $(1-e^{-u^2})/u^2$ are decreasing. For $z_n\ne t_0$, the sign inside the absolute value is fixed over $[-h,h]$. The variation of the branch density, including the zero-extension endpoints, is bounded by $Cw_n h V J((|z_n-t_0|-h)/h)$, using invariance of variation under monotone reparameterization, the product inequality, and $\|\rho\|_\infty\le V/2$. The latter inequality follows by moving from zero outside the support to a near-maximal value and back to zero. The reflected half-circle has the same bound. The target branch at $z_n=t_0$ folds the even density at zero and doubles its contribution on $[0,\pi]$ before splitting. The angular factor $J$ is decreasing and bounded, and the even extension across zero has no jump. Its variation is also bounded by $C w_2 hV$. For the other branches $J(u)\le \tfrac12e^{-u^2/2}$ and $u\ge2|z_n-t_0|/d-1$, $d=\log(3/2)$. The weighted sum converges by Gaussian decay in $\log n$. Hence the sum of angular densities converges in $L^1$ and total variation is at most $ChV$ by lower semicontinuity.
+
+Put $q=q_\rho-q_{\widetilde\rho}$ and convolve on the circle with the positive unit-integral Jackson kernel of degree at most $m-1$ from the preceding proof. The angular translation inequality and its first moment bound give $\|q-q*J_m\|_1\le ChV/m$. In exact data, every Fourier coefficient of $q$ of order $|k|<m$ is zero, hence $q*J_m=0$. For noisy data, the shifted Chebyshev coefficient sum bound $7^{|k|}$ gives $|\widehat q(k)|\le7^{|k|}\max_j|\Delta M_j|$. The normalized Jackson kernel has Fourier coefficients of magnitude at most one and none outside $|k|<m$. Fourier inversion of its finite expansion gives $\|q*J_m\|_1\le C7^m\max_j|\Delta M_j|$. The arc $|\theta|\le2\arccos\sqrt a$ contains only the target branch by the strict prime-two gap. There the angular change of variables and the evenness of both laws imply that the integral of $|q|$ is $w_2\int_{-h}^h e^{-x^2/h^2}|\rho(x)-\widetilde\rho(x)|dx\ge w_2a\|\rho-\widetilde\rho\|_1$. Combining the two convolution estimates gives the asserted upper bound. An estimator selects a compatible density within the variation class. For data errors at most $\epsilon$ in normalized means one uses $2\epsilon$ in the pairwise bound.
+
+For the lower bound write $k=m+r$ and $N=2(k+1)$. Use the disjoint smooth even probability bumps $b_i$ from the adaptive construction above. Each has variation at most $C_b N/h$ for an absolute constant $C_b$ fixed by the normalized bump shape. The uniform density $u_h=(2h)^{-1}\mathbf1_{[-h,h]}$ has variation $1/h$. Set $t=\min\{1,(hV-1)/(C_b N)\}$ and run the protocol at the baseline $(1-t)u_h+tN^{-1}\sum_i b_i$. Its transcript fixes the $m+r$ functions. The same cube-nullspace argument gives $c_i\in[-1,1]$ with zero sum, all linear measurements zero and $\sum_i|c_i|\ge N-(k+1)=N/2$. The two alternatives
+
+$$
+\rho_\pm=(1-t)u_h+\frac{t}{N}\sum_i(1\pm c_i)b_i
+$$
+
+are nonnegative and normalized, with variation at most $1/h+t C_bN/h\le V$. They share the baseline calibration and sequential transcript. Disjoint supports of the bumps give total-variation distance $t\sum_i|c_i|/N\ge t/2$. The estimator therefore incurs error at least $t/4$ on one of the alternatives. Finally $N=2(k+1)$ gives the claimed lower order. Every density in the class has variation at least $1/h$ by the supremum bound and normalization, so this slack is meaningful. Once $hV\ge2$, $hV-1\ge hV/2$ and the upper bound capped by one matches the lower bound for $r=0$.
+
+### Sharp noise barrier for the fixed-center inverse-variance family {#native-prime-fixed-center-noise-rate}
+
+Allow at most $m$ queries at $t=t_0$ with arbitrary real inverse-variance parameter $j=h^2/(2v)\ge1$. Assume each normalized mean has deterministic absolute error at most $0<\epsilon\le1/2$. Put $\ell=1+\log(1/\epsilon)$ and $Q=\min\{m,\ell\}$. Without extra calibrations the minimax Wasserstein-one error on all even laws on $[-h,h]$ is $\Theta(h/Q)$ uniformly for $h\le d/3$. For the bounded-variation class above with $hV\ge2$, the minimax total-variation error is $\Theta(\min\{1,hV/Q\})$ uniformly for $h<d/2$. These lower bounds hold even for adaptive selection of the inverse variance within the given family.
+
+For the upper bounds use only the first $q$ integer moments, with $q=\min\{m,\max(1,\lfloor\log(1/\epsilon)/(2\log7)\rfloor)\}$. Then $q$ is comparable to $Q$, and for sufficiently small $\epsilon$ the noise amplification $7^q\epsilon\le\sqrt\epsilon=O(1/q)$. For the remaining bounded interval of $\epsilon$ the diameter bounds $2h$ and one suffice. Insert this choice into the preceding two estimates.
+
+For the noise lower bound, work with the positive absolute radius $x=hu$ restricted to $1/2\le u\le3/4$. The normalized probe function on an even shell is
+
+$$
+L_{j,h}(u)=\frac12\sum_n w_n
+\left(e^{-j(D_n+u)^2}+e^{-j(D_n-u)^2}\right),
+\qquad D_n=(z_n-t_0)/h .
+$$
+
+The sum includes both signs of every prime-power center. On the complex disk $|u-5/8|\le1/4$, $3/8\le\Re u\le7/8$, $|\Im u|\le1/4$. For the target $D_n=0$ the real part of $u^2$ is at least $5/64>0$. For every other center $|D_n|\ge d/h>2$, and $\Re(D_n\pm u)^2\ge(|D_n|-7/8)^2-1/16$. Hence the sum is holomorphic on the disk interior and uniformly bounded up to its boundary, independently of $j\ge1$ and $h<d/2$. The other-center bound is summable against $w_n$ even after replacing $|D_n|$ by $2|z_n-t_0|/d$, by Gaussian decay in $\log n$. Cauchy's coefficient estimate on the disk gives a degree-$L$ Taylor polynomial in $u-5/8$ with error at most $C2^{-L}$ on $[1/2,3/4]$, uniformly in $j,h$, since this interval has radius $1/8$.
+
+Take $L+2$ smooth even probability bumps with their positive-radius supports disjoint and separated by $ch/(L+2)$ inside $[h/2,3h/4]$, and their reflections at negative radii. The $L+1$ functions $1,u,\ldots,u^L$ on the absolute radius yield a nonzero null vector on the bump integrals, with zero coefficient sum. Normalizing its positive and negative parts yields two probability densities $\mu_+,\mu_-$ sharing all these polynomial means. Their supports are disjoint, their Wasserstein distance is at least $ch/(L+2)$, and each variation is at most $C_b(L+2)/h$. Their normalized prime means differ at most $2C2^{-L}$ for every allowed $j$. Choose $L=\lceil C_1\ell\rceil$ with an absolute $C_1$ large enough that this bound is at most $2\epsilon$. The midpoint of their normalized mean values at every probe is an admissible noisy response for both. Even an adaptive sequence has the same transcript on these responses. Hence the worst Wasserstein error is at least $ch/\ell$.
+
+For the bounded-variation class replace the two alternatives by $(1-t)u_h+t\mu_\pm$, with $t=\min\{1,(hV-1)/(C_b(L+2))\}$ and uniform density $u_h$. They have variation at most $V$, total-variation distance $t$, and their mean differences only decrease. This gives a worst total-variation error at least $c\min\{1,(hV-1)/\ell\}$. Independently the exact-query adaptive lower bounds remain valid at every noise allowance. Taking their maximum with these noise lower bounds yields the asserted rates. The logarithmic noise barrier concerns the fixed-center normalized-mean family; a protocol free to change the probe center has a different design space.
+
+### Moving-center probes and polynomial noise recovery {#native-prime-moving-center-bv-rate}
+
+Allow $t\in[t_0-h,t_0+h]$, $0<v\le h^2/2$, with deterministic absolute error at most $\epsilon$ in the normalized reading $M_{t,v}=\sqrt{2\pi v}F_{\mu,v}(t)$. For $0<h\le d/3$ and $hV\ge2$, the minimax total-variation error on $\mathcal C_{h,V}$, under at most $m\ge1$ queries, satisfies
+
+$$
+R_{m,\epsilon}\asymp\min\left\{1,\frac{hV}{m}+\sqrt{hV\epsilon}\right\},
+\qquad 0\le\epsilon\le1/2.
+$$
+
+The constants are universal. The upper bound uses a nonadaptive grid and the lower bound permits adaptive choices of both center and variance.
+
+For the upper bound, divide $[-h,h]$ into $q\le m$ equal cells of length $\Delta=2h/q$, with midpoints $x_i$. Set $s=h/q$ and query $(t_0+x_i,s^2/2)$. Write $g=\rho-\widetilde\rho$ for two compatible densities in the BV class, and $G_s$ for the normalized Gaussian of variance $s^2/2$. The target prime-two contribution to their normalized data difference is $w_2\sqrt\pi s\,(G_s*g)(x_i)$. For every non-target signed prime-power center $z_n$, the distance from the query to its translate by an increment in $[-h,h]$ is at least $|z_n-t_0|-2h$. Since $h\le d/3$, its normalized Gaussian factor is bounded by $\exp(-q^2(3|z_n-t_0|/d-2)^2)$. The weighted sum of these terms is $O(e^{-c q^2})$ uniformly, because $3|z_n-t_0|/d-2\ge1$ and the remaining Gaussian in $\log n$ is summable. Therefore compatibility implies
+
+$$
+\max_i |(G_s*g)(x_i)|\le C s^{-1}(\epsilon+e^{-c q^2}).
+$$
+
+The BV translation estimate gives $\|g-G_s*g\|_1\le CVs$. Also $\operatorname{Var}(G_s*g)\le2V$. On each cell the integral of the deviation from its midpoint value is at most $\Delta$ times the variation on the cell. The interior cell sample integrals are thus at most $2h\max_i|(G_s*g)(x_i)|+2V\Delta$. Applying these inequalities on the support of $g$ yields
+
+$$
+\|g\|_1\le C(hV/q+q\epsilon+qe^{-cq^2})\le C(hV/q+q\epsilon).
+$$
+
+We used $hV\ge2$ in absorbing the last term. Choosing any compatible density in the class defines a recovery rule. For $\epsilon>0$ use $q=\min\{m,\lceil\sqrt{hV/\epsilon}\rceil\}$, and for $\epsilon=0$ use $q=m$. Capping the TV radius at one proves the upper bound.
+
+For the noise lower bound put $B=hV-1\ge1$. For any positive integer $k$ take even densities
+
+$$
+\rho_\pm(x)=\frac1{2h}\pm A\cos(k\pi x/h)
+\quad (|x|\le h),
+\qquad
+A=\min\left\{\frac1{4h},\frac{V-1/h}{6k}\right\},
+$$
+
+extended by zero. They are nonnegative probabilities with variation at most $1/h+(4k+2)A\le V$. The interior variation is $4kA$, and the boundary jumps sum to at most $1/h+2A$. Their TV distance is $4Ah/\pi$. For every admissible query the normalized prime kernel as a function of $x$ is $\sum_n w_n\exp(-(t-z_n-x)^2/(2v))$. Its variation on $[-h,h]$ is at most a universal constant. The target term has variation at most $2w_2$. Every other term is monotone on the interval and its variation is bounded by its Gaussian supremum there. The same distance and summability argument as for the grid bounds the sum uniformly, now using $v\le h^2/2$.
+
+The cumulative integral of $\rho_+-\rho_-$ is $2Ah\sin(k\pi x/h)/(k\pi)$ on the interval and zero outside. Integration by parts therefore bounds the difference in **every** admissible normalized readout by $CAh/k$. If $B\epsilon\le1$, choose $k=\lceil C_1\sqrt{B/\epsilon}\rceil$, and otherwise choose $k=\lceil C_1/\epsilon\rceil$, with a sufficiently large absolute $C_1$. Then the readout difference is at most $2\epsilon$, and $Ah\ge c\min\{1,\sqrt{B\epsilon}\}$. The common midpoint response at each query is admissible for both laws, including along an adaptive transcript. The triangle inequality forces worst-case TV error at least half their separation. The exact adaptive lower bound from the BV theorem also applies, giving $c\min\{1,B/m\}$. Their maximum is comparable to the claimed rate since $B\le hV\le2B$.
+
+Moving the center thus permits a polynomial noisy TV rate on this density class, while the preceding fixed-center family has the logarithmic rate. Both results retain the entire positive and negative prime-power catalogue with their original coefficients.
