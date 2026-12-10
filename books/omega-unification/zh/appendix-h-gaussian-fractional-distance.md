@@ -131,3 +131,18 @@ c_r=\int_0^1 h_r(s)\,ds .
 :::
 
 证明首先利用幂的越窗核 \(C_n=QK_A^nP\) 与 \(C\) 的 Hilbert–Schmidt 差一致有界。逐幂压缩的递推式得到多项式亏损的迹范数逼近，二项级数则推广到每个固定实数 \(r>2\)。采用正平方亏损的多项式加权逼近，再用局部越窗核与交换子的 Hilbert–Schmidt 极限，对二倍深度条带计数即可得到深度分布。平方亏损的总迹计算沿用[平方态](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)中的冻结平方核积分。 [固定高阶的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9681#issuecomment-7589226377)
+
+## 谱区间与端点深度的联合分布 {#sec-ou-gaussian-tail-spectral-depth}
+
+沿用固定实阶数 \(r>2\)，制备态 \(H_r/\operatorname{Tr}(H_r)\)，其中 \(H_r=h_r(B)^{1/2}E_2h_r(B)^{1/2}\) 是上一节的正算子逼近。取 \([0,1]\) 上固定的有限不交区间划分 \((J_k)\)，记 \(F_k=\mathbf1_{J_k}(B)\)。先用 Lüders 测量读取所属的谱区间，得到结果 \(k\) 时的未归一化态为 \(F_kH_rF_k/\operatorname{Tr}(H_r)\)。再读出端点侧别 \(\varepsilon\) 与深度 \(U_A\)。
+
+记 \(S_{\varepsilon,t}=\{u:\operatorname{side}(u)=\varepsilon,\ U_A(u)\le t\}\)，并令 \(F(t)=\min(1,\max(0,t))\)。书面证明给出
+\[
+\frac{\operatorname{Tr}(M_{S_{\varepsilon,t}}F_kH_rF_k)}{\operatorname{Tr}H_r}
+\longrightarrow \frac{F(t)}{2c_r}\int_{J_k}h_r(s)\,ds,
+\]
+且对 \(t\in\mathbb R\) 一致收敛。极限中的谱区间、侧别和对数深度相互独立。谱区间的权重由密度 \(h_r(s)/c_r\) 决定，两侧的概率各为 \(1/2\)。当 \(r=3\) 时，谱的下半区间和上半区间的极限概率分别为 \(5/12\) 和 \(7/12\)。
+
+对实系数多项式 \(p\)，在 \(q\to0\)、\(Aq\to\infty\) 时，单侧距端点 \(q\) 至 \(2q\) 的深度条带的未归一化质量趋于 \((\log 2)/(4\pi^2)\int_0^1p(s)^2\,ds\)。将多项式 \(-s(1-s)p(s)^2\) 代入固定多项式的压缩迹公式，即可确定该系数。对任意多项式权重应用同一迹公式可知，正谱测度 \(J\mapsto\operatorname{Tr}(E_2\mathbf1_J(B))/\log A\) 弱收敛到 \(ds/(2\pi^2)\)，其极限在区间端点处的质量为零。利用端点附近的连续截断和 Hilbert–Schmidt 乘积估计，可将一致深度极限推广至每个精确的谱区间。
+
+以 \(E_r/\operatorname{Tr}(E_r)\) 作有符号迹配对，得到相同的联合极限。对谱区间、侧别和深度的任意绝对值不超过一的有界实函数，相应的顺序测量算子的算子范数不超过一。根据[已冻结的迹配对不等式](appendix-h-gaussian-airy-operator.md#thm-ou-gaussian-tail-airy-trace-pairing)，有符号读出与制备态读出之间的差至多为 \(2\|E_r-H_r\|_1/\operatorname{Tr}(E_r)=o(1)\)，并且对上述函数一致成立。[联合分布的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9721#issuecomment-7593310926)

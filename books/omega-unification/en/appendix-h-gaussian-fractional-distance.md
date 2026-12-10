@@ -131,3 +131,18 @@ Let \(R,S\) be Hilbert–Schmidt operators on a complete complex Hilbert space w
 :::
 
 The crossing kernels \(C_n=QK_A^nP\) differ from \(C\) by a uniformly bounded Hilbert–Schmidt operator for each fixed integer \(n\). The compression recursion yields the trace-norm approximation for polynomial defects, and the binomial series extends it to each fixed real \(r>2\). Polynomial weights on the positive square defect allow the localized Hilbert–Schmidt limits of the crossing kernel and commutator to give the depth law by counting bands of twice the inner depth. The total square-defect trace uses the frozen squared-kernel integral in the [square-state result](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary). [Full written proof for fixed higher orders](https://github.com/the-omega-institute/trureturing-books/issues/9681#issuecomment-7589226377)
+
+## Joint spectral-bin and endpoint-depth law {#sec-ou-gaussian-tail-spectral-depth}
+
+Keep the fixed real order \(r>2\), and prepare the state \(H_r/\operatorname{Tr}(H_r)\), where \(H_r=h_r(B)^{1/2}E_2h_r(B)^{1/2}\) is the positive approximation above. Choose a fixed finite partition \((J_k)\) of \([0,1]\) into disjoint intervals and put \(F_k=\mathbf1_{J_k}(B)\). First measure the spectral bin with the Lüders instrument, which leaves the unnormalized state \(F_kH_rF_k/\operatorname{Tr}(H_r)\) for outcome \(k\). Next record the endpoint side \(\varepsilon\) and depth \(U_A\).
+
+With \(S_{\varepsilon,t}=\{u:\operatorname{side}(u)=\varepsilon,\ U_A(u)\le t\}\) and \(F(t)=\min(1,\max(0,t))\), the written proof gives
+\[
+\frac{\operatorname{Tr}(M_{S_{\varepsilon,t}}F_kH_rF_k)}{\operatorname{Tr}H_r}
+\longrightarrow \frac{F(t)}{2c_r}\int_{J_k}h_r(s)\,ds,
+\]
+uniformly in \(t\in\mathbb R\). The limiting spectral bin, side and logarithmic depth are independent. The bin weights come from the density \(h_r(s)/c_r\), and each side has probability \(1/2\). For \(r=3\), the lower and upper spectral halves carry limiting probabilities \(5/12\) and \(7/12\), respectively.
+
+For a real polynomial \(p\), the one-side depth band at distance between \(q\) and \(2q\) from the endpoint, with \(q\to0\) and \(Aq\to\infty\), has limiting unnormalized mass \((\log 2)/(4\pi^2)\int_0^1p(s)^2\,ds\). To identify this coefficient, take the polynomial \(-s(1-s)p(s)^2\) in the fixed-polynomial compression trace formula. The same trace formula for arbitrary polynomial weights shows that the positive spectral measures \(J\mapsto\operatorname{Tr}(E_2\mathbf1_J(B))/\log A\) converge weakly to \(ds/(2\pi^2)\). Their limiting mass at interval boundaries is zero. Continuous cutoffs near those boundaries and the Hilbert–Schmidt product estimate extend the uniform depth limit to each sharp spectral bin.
+
+The same joint limit holds for the signed pairing obtained with \(E_r/\operatorname{Tr}(E_r)\). For any bounded real function of the finite spectral bin, side and depth, of absolute value at most one, its corresponding sequential measurement operator is a contraction. The [frozen trace-pairing inequality](appendix-h-gaussian-airy-operator.md#thm-ou-gaussian-tail-airy-trace-pairing) bounds the discrepancy between the signed record and the prepared-state record by \(2\|E_r-H_r\|_1/\operatorname{Tr}(E_r)=o(1)\), uniformly over these functions. [Full written proof of the joint law](https://github.com/the-omega-institute/trureturing-books/issues/9721#issuecomment-7593310926)
