@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2b20e2fb65d9ba3622cfe3570741f7d94f84d686",
-  "pinned_at": "2026-12-10T00:08:31Z",
+  "commit": "46838b0b40cc52e5901d5ae6ed81caa8723bc602",
+  "pinned_at": "2026-12-10T00:39:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20121,6 +20121,19 @@
         "propext"
       ]
     },
+    "D5/S3/HilbertOperators/DenseMovingInputConvergence.tendsto_of_dense_moving_inputs": {
+      "module": "D5/S3/HilbertOperators/DenseMovingInputConvergence",
+      "name": "D5.S3.HilbertOperators.DenseMovingInputConvergence.tendsto_of_dense_moving_inputs",
+      "kind": "theorem",
+      "statement_id": "sha256:6623219c8221cd44cc059a9a5a28f939ab4ebb87cb43edf459a50c1b00885795",
+      "line": 50,
+      "signature": "public theorem tendsto_of_dense_moving_inputs : let observe : (p : Problem.{u}) → p.E → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/GammaDirectionalSchur.nonnegative_of_directional_schur_bound": {
       "module": "D5/S3/HilbertOperators/GammaDirectionalSchur",
       "name": "D5.S3.HilbertOperators.GammaDirectionalSchur.nonnegative_of_directional_schur_bound",
@@ -20226,6 +20239,19 @@
       "line": 26,
       "signature": "theorem visible_two_step_defect (hT : T.toLinearMap.IsSymmetric) : (∀ v : V, defectForm V T v = ‖T v - V.starProjection (T v)‖ ^ 2) ∧ ((∀ v : V, defectForm V T v = 0) ↔ ∀ v : V, T v ∈ V)"
     },
+    "D5/S3/HilbertOperators/WeakInnerProductDefect.weak_inner_product_defect": {
+      "module": "D5/S3/HilbertOperators/WeakInnerProductDefect",
+      "name": "D5.S3.HilbertOperators.WeakInnerProductDefect.weak_inner_product_defect",
+      "kind": "theorem",
+      "statement_id": "sha256:19a2f73041329731fa4d98c3fad49afe153810609a4335e68ce7601add4f9bd8",
+      "line": 60,
+      "signature": "public theorem weak_inner_product_defect : let observe : (p : Problem.{u}) → p.K → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/WoldDecomposition.exists_wold_decomposition": {
       "module": "D5/S3/HilbertOperators/WoldDecomposition",
       "name": "D5.S3.HilbertOperators.WoldDecomposition.exists_wold_decomposition",
@@ -20318,6 +20344,19 @@
       "statement_id": "sha256:b2965c0da914c374178f5c1da27353be6230e918f8750aec10ad6490bfe17f55",
       "line": 80,
       "signature": "theorem phase_duality {n : ℕ} [NeZero n] (B : Mat n) (hB : B.PosDef) : ∃ z : Vec n, phase z ∧ (B⁻¹ *ᵥ z) ≠ 0 ∧ (∀ u, phase u → energy B⁻¹ u ≤ energy B⁻¹ z) ∧ (∀ y : Vec n, mass y ^ 2 ≤ energy B⁻¹ z * energy B y) ∧ mass (B⁻¹ *ᵥ z) ^ 2 = energy B⁻¹ z * energy B (B⁻¹ *ᵥ z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/LinearAlgebra/Matrix/SharpSkewGramPlane.feasible_iff": {
+      "module": "D5/S3/LinearAlgebra/Matrix/SharpSkewGramPlane",
+      "name": "D5.S3.LinearAlgebra.Matrix.SharpSkewGramPlane.feasible_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:2f619f3f563b882d9c95c4eae72f1be17fd051f176458d95d9c7c1abe1e0ae7a",
+      "line": 24,
+      "signature": "public theorem feasible_iff : let feasible : ℝ × ℝ × ℝ → Prop",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
