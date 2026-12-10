@@ -637,4 +637,59 @@ $$
 
 For any noise radius $\eta>0$, choose $0<\epsilon<\min(1,\eta)$. The midpoint of the two readings lies inside both error disks of radius $\eta$. The same obstruction holds for any fixed finite bank of positive heights: the observed slice of $g$ never vanishes on the positive imaginary axis, since its real part can vanish only at $y=1$, where its imaginary part is two. Hence, as $\epsilon\to0$, all denominators in the finite bank remain nonzero and all reading differences tend to zero. This is a noisy fixed-bank obstruction, not an adaptive-sampling lower bound; exact identifiability cannot replace an acquired coefficient separation or another error margin.
 
-Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee. Different families can disagree at later times, consistently with the three-sample limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
+**Exact quartic degree still has universal threshold four: a manual derivation.** The cubic saving does not extend automatically. Fix $\tau>0$, let the initial real polynomial $f$ have exact degree four and $f(0)=0$, put $F_f(t,z)=\exp(-tD_z^2)f(z)$ and $P_f(z)=F_f(-\tau,z)$, and, only when $P_f(iy)\ne0$, read the full complex number $h_f(iy)=-P_f'(iy)/P_f(iy)$. For an integer $n\ge0$, require that, for every pair of such initially real-rooted polynomials and every bank of $n$ distinct positive heights valid for both, equal readings imply equal initial multiplicities. This guarantee holds if and only if $n\ge4$.
+
+First prove sufficiency, without needing initial real-rootedness. After monic normalization, write
+
+$$
+\begin{aligned}
+f&=z^4+bz^3+cz^2+dz,\\
+g&=f+uz^3+vz^2+wz,\\
+P_f&=z^4+bz^3+(c+12\tau)z^2+(d+6\tau b)z+2\tau c+12\tau^2,\\
+P_g-P_f&=uz^3+vz^2+(w+6\tau u)z+2\tau v.
+\end{aligned}
+$$
+
+Set $W=P_f'P_g-P_fP_g'$. The degree-seven terms cancel, so its degree is at most six unless it vanishes. Four matching valid readings give four positive imaginary roots; real coefficients supply their four negative imaginary conjugates. These eight distinct roots force $W=0$. Its coefficients in degrees six, five and four are respectively $u$, $2v$ and $(6\tau-c)u+bv+3w$, giving $u=v=w=0$ successively. Thus four readings even recover the whole normalized polynomial; with more readings, take any four.
+
+Necessity requires initial slices of the same quartic degree. At $\tau=1$ take
+
+$$
+\begin{aligned}
+f&=z^4-7z^2=z^2(z^2-7),\\
+g&=z^4+z^3-7z^2+4z=zq(z),\qquad q(z)=z^3+z^2-7z+4,\\
+F_f(t,z)&=z^4-(7+12t)z^2+14t+12t^2,\\
+F_g(t,z)&=F_f(t,z)+z^3+(4-6t)z.
+\end{aligned}
+$$
+
+Direct differentiation verifies the heat equation and initial values. The initial zero orders are two and one. The former is visibly real-rooted; for the latter, $q(-4)=-16$, $q(-3)=7$, $q(0)=4$, $q(1)=-1$ and $q(2)=2$ give a root in each of the disjoint intervals $(-4,-3)$, $(0,1)$ and $(1,2)$, exhausting the cubic degree. It too is real-rooted. At observation time $-1$, write
+
+$$
+\begin{aligned}
+P&=z^4+5z^2-2,\qquad Q=P+z^3+10z,\\
+P'Q-PQ'&=(z^2+2)(z^4+23z^2+10),\\
+s_0&=2,\qquad s_\pm=\frac{23\pm\sqrt{489}}2,\qquad y_j=\sqrt{s_j}.
+\end{aligned}
+$$
+
+The latter two are roots of $s^2-23s+10$; their positive sum, positive product and positive discriminant make them distinct and positive, while $2^2-23\cdot2+10=-32$ excludes two. Thus the three positive heights are distinct and the Wronskian vanishes at their probes.
+
+Each denominator must also be nonzero. With $s=y^2$,
+
+$$
+P(iy)=A(s):=s^2-5s-2,\qquad Q(iy)=A(s)+iy(10-s).
+$$
+
+At $s_0=2$ we have $A=-8$; at either other root, $A=18s-12$, which could vanish only at $s=2/3$, whereas $(2/3)^2-23(2/3)+10=-44/9\ne0$. All three $P$ values are therefore nonzero, and all three $Q$ values have the same nonzero real parts. The three full complex readings agree exactly despite different initial multiplicities. Ordinary Pick matrices formed from these readings agree as well; no positivity is needed or asserted here.
+
+Finally put $a=\sqrt\tau>0$, replace the initial polynomials by $f_a(z)=a^4f(z/a)$ and $g_a(z)=a^4g(z/a)$, and use the heat families $a^4F_f(t/a^2,z/a)$ and its counterpart for $g$. The chain rule preserves the heat equation, while real-rootedness, exact degree and multiplicity are preserved too. At time $-\tau$,
+
+$$
+P_{f_a}(z)=a^4P(z/a),\qquad P_{g_a}(z)=a^4Q(z/a),\qquad
+h_{f_a}(iay)=\frac{h_f(iy)}a,\qquad h_{g_a}(iay)=\frac{h_g(iy)}a.
+$$
+
+The three scaled heights therefore give valid matching readings at every positive observation scale; subsets refute every smaller number of readings, including zero. This proves necessity. The lower bound concerns a guarantee over all valid banks; it neither says that every three-probe bank fails nor excludes a shorter designed or adaptive acquisition.
+
+Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee; the universal exact-quartic threshold nevertheless remains four. Different families can disagree at later times, consistently with the three-sample limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
