@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cd20aca3becc9bd56f58abec4b03865ce8a77f2f",
-  "pinned_at": "2026-12-10T03:00:55Z",
+  "commit": "0003063b30f027429204bf22e91b9a902d3128a2",
+  "pinned_at": "2026-12-10T03:53:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2345,7 +2345,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceCrossover.weighted_anchor_share_crossover",
       "kind": "theorem",
-      "statement_id": "sha256:cf866966e95dba26a2c19887629a0517e18f74ff88b3dbe19c46152c60d634ba",
+      "statement_id": "sha256:29e7751dadb7686a9ac77aa35b1a39d1eaf033f51c2a3cb92b5e4296b24ebdf4",
       "line": 974,
       "signature": "theorem weighted_anchor_share_crossover : ∃ scale : ℝ → ℝ, Tendsto (fun η => scale η / η ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (4 * (2 : ℝ) ^ ((2 : ℝ) / 3))) ∧ ∀ η ∈ Ioc (0 : ℝ) (1 / 32), scale η ∈ Ioc (0 : ℝ) 1 ∧ ∀ {γ t p₁ p₂ : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → let cost",
       "axioms": [
@@ -2361,6 +2361,19 @@
       "statement_id": "sha256:4bfa3a78369d6d7e1c915385a4fa74890833706ca498d37457f5606373081ffc",
       "line": 494,
       "signature": "theorem weighted_tolerance_expansion {γ η t p : ℝ} (hγ : 0 < γ) (hη : 0 < η) (hη' : η ≤ 1 / 32) (ht : t ∈ Ioc (0 : ℝ) 1) (hp : p ∈ Icc (0 : ℝ) 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceNearSharp.weighted_anchor_share_gain_tendsto_eight_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceNearSharp",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceNearSharp.weighted_anchor_share_gain_tendsto_eight_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b776ae5944b8eab0bb7ffbe45a82912e2e952c0e612692dc7a0ffc3272e03fa2",
+      "line": 387,
+      "signature": "theorem weighted_anchor_share_gain_tendsto_eight_iff {q γ t p₁ p₂ : ℕ → ℝ} (hq : ∀ n, 0 < q n) (hγ : ∀ n, 0 < γ n) (ht : ∀ n, t n ∈ Ioc (0 : ℝ) 1) (hp₁ : ∀ n, p₁ n ∈ Icc (0 : ℝ) 1) (hp₂ : ∀ n, p₂ n ∈ Icc (0 : ℝ) 1) (hp : ∀ n, p₁ n < p₂ n) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2397,7 +2410,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:2213e32b187ef4cd7a814cf49e375c8d4276abd32acba39b6559d25ff8859b8c",
+      "statement_id": "sha256:4807adc8ba898228e3e19859e77f5e9d8bdbd3acc3c8809b78d7663fdada0558",
       "line": 306,
       "signature": "theorem weighted_anchor_share_gain_sharp {q γ t : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
       "axioms": [
