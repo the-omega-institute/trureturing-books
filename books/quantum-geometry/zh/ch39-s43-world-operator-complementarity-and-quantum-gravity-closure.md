@@ -888,11 +888,7 @@ $$
 **贝尔协议的适用条件。** 在复合模型内，两个因子的单态给 $E(a,b)=-a\cdot b$，用独立的局部泡利测量可取到 CHSH 的 $2\sqrt2$。在折叠几何中实现类空分离的两胞实验仍是开放问题。它还需给出两个读数代数在各自类空区域的实现、可以独立选择的局部设置，以及保持单态关联的制备与传输规则。
 
 ::: {.theorem #thm-ch39-octonion-single-singlet-herald title="八元数压缩态的单支单态预告最优概率" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression.optimal_singlet_herald"}
-取八元数乘法的标准前五坐标 Gram 态 $\rho=G_5^{\mathsf T}G_5/25$，在 $\mathbb C^5\otimes\mathbb C^5$ 上使用它。令 $A,B:\mathbb C^2\to\mathbb C^5$ 为两个局部成功收缩映射的伴随，满足 $A^\dagger A,B^\dagger B\preceq I_2$。若
-$$
-(A\otimes B)^\dagger\rho(A\otimes B)
-$$
-是单态投影的倍数，则其迹至多为 $4/25$，并且存在 $A,B$ 取到此值。
+取八元数乘法的标准前五坐标 Gram 态 $\rho=G_5^{\mathsf T}G_5/25$，在 $\mathbb C^5\otimes\mathbb C^5$ 上使用它。令 $A,B:\mathbb C^2\to\mathbb C^5$ 为两个局部成功收缩映射的伴随，满足 $A^\dagger A,B^\dagger B\preceq I_2$。若未归一化输出 $(A\otimes B)^\dagger\rho(A\otimes B)$ 是单态投影的倍数，则其迹至多为 $4/25$，并且存在 $A,B$ 取到此值。
 :::
 
 **有限预告模型。** 在每翼固定局部仪器的模型中，可在两侧各保留两个成功旗标。四种旗标配对各以 $4/25$ 的概率发生，经局部修正后给同一个单态。任意有限个固定局部结果的总成功率至多为 $16/25$。同一上界也适用于接收方可按发送方旗标选择仪器的单向协议，最终接受信号由接收方持有。测量设置可在预定时刻独立选择，随后按预告结果汇合记录。[固定局部仪器与精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2583) · [单向协议及分离仪器](https://github.com/the-omega-institute/trureturing-experiments/pull/2594)

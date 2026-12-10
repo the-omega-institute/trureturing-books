@@ -887,11 +887,7 @@ The table compares standard quantum mechanics, classical general relativity, and
 **Assumptions for the Bell protocol.** In the composite model the singlet on two factors gives $E(a,b)=-a\cdot b$. Independently chosen local Pauli measurements attain the CHSH value $2\sqrt2$. Realizing the experiment on two spacelike-separated cells of the folded geometry remains open. It requires an implementation of each readout algebra in its own spacelike region, independent local settings, and a preparation and transport rule that preserves the singlet correlations.
 
 ::: {.theorem #thm-ch39-octonion-single-singlet-herald title="Optimal singlet herald from one branch of the octonion compression" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression.optimal_singlet_herald"}
-Take the canonical first-five-coordinate octonion Gram state $\rho=G_5^{\mathsf T}G_5/25$ and use it on $\mathbb C^5\otimes\mathbb C^5$. Let $A,B:\mathbb C^2\to\mathbb C^5$ be adjoints of local success contractions, so $A^\dagger A,B^\dagger B\preceq I_2$. If
-$$
-(A\otimes B)^\dagger\rho(A\otimes B)
-$$
-is a multiple of the singlet projector, its trace is at most $4/25$. Some $A,B$ attain this value.
+Take the canonical first-five-coordinate octonion Gram state $\rho=G_5^{\mathsf T}G_5/25$ and use it on $\mathbb C^5\otimes\mathbb C^5$. Let $A,B:\mathbb C^2\to\mathbb C^5$ be adjoints of local success contractions, so $A^\dagger A,B^\dagger B\preceq I_2$. If the unnormalized output $(A\otimes B)^\dagger\rho(A\otimes B)$ is a multiple of the singlet projector, its trace is at most $4/25$. Some $A,B$ attain this value.
 :::
 
 **Finite herald model.** Two success flags per wing suffice when both local instruments are fixed. Each of the four successful flag pairs occurs with probability $4/25$ and gives the same singlet after local corrections. Arbitrary finite fixed local instruments have total success at most $16/25$. The same bound holds in a one-way protocol where the receiver can choose an instrument based on the sender's flag and retains the final accept bit. The wings can draw their settings independently at a scheduled time and match their records to the herald afterward. [Fixed local instruments and exact replay](https://github.com/the-omega-institute/trureturing-experiments/pull/2583) · [One-way protocol and separable instrument](https://github.com/the-omega-institute/trureturing-experiments/pull/2594)
