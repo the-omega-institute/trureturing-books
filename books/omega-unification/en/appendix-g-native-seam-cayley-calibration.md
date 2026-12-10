@@ -899,3 +899,65 @@ $$
 This has the strict sign of $G''$ by the ordered secant slopes. The absolute first weight is therefore smaller than the second. Since $0<H_1<H_2$ on the negative band, the incoming coefficient is nonzero. Thus the combined derivative in $p,b,a,\eta$ is nonsingular except at most one seam in any given mixed interval, as $I(t)/U(t)$ strictly increases. At an interior nonexceptional seam choose a sufficiently small genuine fold. The same derivative stays nonsingular, so the implicit function theorem allows the seam to move while those four parameters keep all four data fixed.
 
 For an adaptive deterministic strategy, feed its first three readings from the nominal direct path to fix its fourth trigger. Choose a nonexceptional seam for these positions. The nuisance derivative for the first three distinct positions has full row rank because the normalized columns are $1,y,G$, with strictly signed curvature of $G$. Repeated positions have the same condition. Adjust the nuisance parameters so a small genuine fold at the chosen seam preserves these first readings exactly. The fourth trigger is unchanged. The fixed-design construction at this fold gives a second fold with a different seam and the same complete transcript. All variables stay inside their admissible neighborhoods.
+
+## Prime-window information with unknown latitude and angle calibration {#native-seam-calibration-information}
+
+**MODEL / ARGUED.** Fix one asymmetric mounting, and use the guarded negative-latitude band of the exact reconstruction. The calibrated endpoints and the direct momentum $p_d$ are known. At nominal latitude $x$ write $k(x)=K(x,p_d)$ and $I(x)=\int_{\lambda_0}^x K_p(v,p_d)\,dv$. The scaled coordinate $s(x)=I(x)/I(\lambda_2)$ makes the first-order angular signal of a folded route $d\sigma H_{s(x)}(t)$, with $d$ the unsigned seam deviation, $\sigma\in\{-1,1\}$ and $H_s(t)=s/t$ for $s\le t$ and $(1-s)/(1-t)$ for $s\ge t$. The allowed seam coordinates form a compact interior interval $T\subset(0,1)$. Let $X$ be a compact interval of sample latitudes in the calibrated band containing the guarded design used below. The prime-two window label follows the calibrated binary parity law and has its paired real-ordinate reading with RH as input. [Guarded affine reconstruction](#native-seam-affine-calibration) · [Prime-window experiment](#native-seam-parity-design)
+
+The nuisance score vector for latitude translation and angular offset is $g(x)=(1,k(x))$. With unknown affine gain it is $g(x)=(1,k(x),(x-\lambda_1)k(x))$. Indeed the shift at $x$ is $b+(a-1)(x-\lambda_1)$, and its first-order azimuth effect is $k(x)$ times that shift. The reference drift adds a constant. Use $m=\dim\operatorname{span}g$, so $m=2$ or $3$.
+
+### Exact local information with adaptive latitude choices
+
+For a probability design $\mu$ on $X$, let
+
+$$
+ E(\mu)=\min_{t\in T}\inf_{c\in\mathbb R^m}
+  \int_X\bigl(H_{s(x)}(t)-c\cdot g(x)\bigr)^2\,d\mu(x),
+ \qquad V=\max_\mu E(\mu).
+$$
+
+Consider a local experiment in which the calibration coefficients under either hypothesis have Euclidean norm at most $r_d$, with $d=o(r_d)$ and $r_d=o(\sqrt d)$. The coefficients are measured relative to nominal calibration and signs can be absorbed into $c$. The optimal worst-case direct-to-folded transcript relative entropy divided by $Nd^2$ tends to $V/18$ as $d\to0$, uniformly over positive integer budgets $N$. The optimization permits randomized adaptive latitude and reference choices. The radius assumptions describe the experiment in which the full nuisance tangent space is accessible. A fixed coefficient constraint at scale $d$ instead gives a constrained approximation problem.
+
+At the quadrature reference, the difference of probabilities between the folded and direct hypothesis is
+
+$$
+ -\frac16\bigl(d\sigma H_{s(x)}(t)+g(x)\cdot(\beta_B-\beta_D)+o(d)\bigr).
+$$
+
+The $o(d)$ is uniform in $x,t,\sigma$ and the allowed calibration. The smooth direct angle contributes a Taylor remainder $O(r_d^2)$. The first-order tent as a function of the sample latitude is uniformly Lipschitz on the compact seam interval, so evaluation at the displaced trigger costs $O(dr_d)$. The same estimate holds at a seam crossing because the tent is continuous there. The remaining geometric error is $O(d^2)$ and the sine Taylor remainder is $O((r_d+d)^3)$. Both probabilities tend uniformly to $1/2$. Consequently their Bernoulli relative entropy is $(2+o(1))$ times the square of the probability difference, by Taylor's formula on a compact interior probability range. Independent draws from any fixed $\mu$ with the quadrature reference give a lower bound of $E(\mu)/18+o(1)$: the square root of the projected squared residual changes by at most the $L^2(\mu)$ norm of the uniform $o(1)$ angle remainder after division by $d$. The design maximum exists since the infimum of continuous linear functionals of $\mu$ is upper semicontinuous on the compact space of probability designs.
+
+For the upper bound on an adaptive policy, first fix the nominal direct calibration. Its transcript law determines one expected empirical measure $\mu_{N,d}$ of sample latitudes for the whole policy. Choose a fixed full-rank design $\mu_0$ with Gram matrix $\int gg^{\mathsf T}\,d\mu_0\succeq g_0\,\mathrm{Id}$, $g_0>0$. For any $0<\kappa<1$ optimize the residual under the mixed design $(1-\kappa)\mu_{N,d}+\kappa\mu_0$. The fitted projection has norm at most one because $|H|\le1$. Therefore its coefficient norm is at most $(\kappa g_0)^{-1/2}$. Choose its worst seam and this fitted coefficient for the folded hypothesis, using an actual offset of size $d$ times the coefficient. It lies within the allowed radius for small $d$ at fixed $\kappa$. Its residual against $\mu_{N,d}$ has squared norm at most $V/(1-\kappa)$. For any chosen reference the angular Fisher information is at most $1/9$. The chain rule under the fixed direct transcript law gives a normalized relative entropy at most $V/[18(1-\kappa)]+O_\kappa(d)$. The remainder is uniform in the policy and budget because the chosen coefficients are bounded. Taking $d\to0$ and then $\kappa\to0$ gives the adaptive upper bound.
+
+### Positive information and optimal placement
+
+The guarded incoming design uses $m+1$ latitudes on the incoming side of every allowed seam. There $H_{s(x)}(t)=I(x)/I(\lambda(t))$, where $\lambda(t)$ is the seam latitude in the scaled coordinate. The previous calibration Jacobians show that the sampled $I$ column together with the nuisance columns is independent. Thus a contrast $w_i$ on these latitudes can annihilate all nuisance columns and satisfy $\sum_i w_i I(x_i)=1$. For positive sampling masses $p_i$, the exact projected squared residual on this support is
+
+$$
+ \frac{1}{I(\lambda(t))^2\sum_i w_i^2/p_i}.
+$$
+
+The weighted orthogonal complement of the nuisance values is one-dimensional, spanned by $(w_i/p_i)_i$. Cauchy–Schwarz shows that $p_i=|w_i|/\sum_j|w_j|$ minimizes the denominator. These masses simultaneously optimize all seams for that support. All weights are nonzero by independence of any $m$ nuisance rows. On the whole compact interval of incoming-only latitudes the same separation of variables gives a closed design characterization using the uniform approximation of $I(x)$ by the nuisance space.
+
+More generally, for one known seam the exact value is
+
+$$
+ V_t=\bigl(\min_c\|H_{s(\cdot)}(t)-c\cdot g\|_\infty\bigr)^2.
+$$
+
+The pointwise uniform fit gives the upper bound. The uniform minimizer exists because evaluating on a full-rank set bounds its coefficients on each sublevel set. At its extreme residual points, zero belongs to the convex hull of the signed nuisance vectors. Otherwise a strict separating hyperplane yields a perturbation improving the uniform error, by continuity and compactness. Carathéodory's theorem gives a probability design on at most $m+1$ extreme points. Its residual is orthogonal to the nuisance columns and has constant squared size $V_t$ on the support, giving the reverse bound. The nuisance space, after division by $k$, is spanned by $(1,1/k)$ or $(1,x-\lambda_1,1/k)$. Strict monotonicity of $1/k$ or the certified strict sign of its second derivative makes every $m$ rows independent. When the uniform error is positive the design has $m+1$ rows and their residual signs alternate by the signs of the signed minors. An interior seam gives positive error since its tent has a nonzero slope jump. The full guarded design gives positivity uniformly even when all its samples are before the seam.
+
+For the movable seam one can approximate $V$ with certified error by finite linear programs. Restrict $\|c\|_2\le B$ and call the resulting maximum $V_B$. The full-rank mixture with mass $\kappa$ shows $V\ge(1-\kappa)V_B$ for $B\ge(\kappa g_0)^{-1/2}$, since the minimizing projection of the mixture has coefficient norm at most $B$. Thus $0\le V_B-V\le\kappa$. Put covering grids on $X,T$ and the coefficient ball, with radii $h_X,h_T,h_C$. On the sample grid maximize $z$ over probability masses, with one linear constraint $z\le\sum_i p_i(H_{s(x_i)}(t)-c\cdot g(x_i))^2$ per grid pair $(t,c)$. If $M=\sup_X\|g\|_2$, and $L_X,L_T,L_g$ are Lipschitz bounds for the tent in $x,t$ and for $g$ in $x$, the finite optimum differs from $V_B$ by at most
+
+$$
+ 2(1+BM)\bigl((L_X+BL_g)h_X+L_T h_T+M h_C\bigr).
+$$
+
+Indeed moving each sample to a nearest grid point changes each squared residual by at most the sample part of that bound. Moving the minimizing seam and coefficients to grid points changes it by at most the other part. The bounds are uniform. Mixing the computed design with mass $\kappa$ on $\mu_0$ makes its coefficient truncation exact. Its unrestricted value is at least $(1-\kappa)$ times its grid value minus the opponent grid error. This gives a design and a value certificate with arbitrarily small prescribed error.
+
+### Finite-bit discrimination
+
+For the full guarded calibration boxes, the $m+1$ incoming means already separate the direct and folded routes. Their inverse gives the incoming momentum with a uniform Lipschitz constant. Its gap from $p_d$ is at least a constant times $d$, by the bounded derivative of the full incoming shooting advance. The two sets of mean vectors are therefore at distance at least a constant times $d$. Repeating the guarded trials at each latitude and choosing the nearest set of means gives both errors at most $\varepsilon$ with $O(d^{-2}\log(1/\varepsilon))$ labels by Hoeffding's inequality and a union bound. This uses three incoming latitudes for translation and four for affine calibration. Those counts concern discrimination. Recovering the seam latitude uses the additional outgoing measurement.
+
+Any adaptive policy has the matching order lower bound for $0<\varepsilon\le1/8$. Match the two calibrations at nominal values and take one allowed folded route. Its angular difference from the direct route at each latitude is at most $d$. For every reference the probability gap is at most $d/6$, and both probabilities belong to $[1/3,2/3]$. The one-trial relative entropy is at most $d^2/8$ by the Bernoulli chi-square bound. The chain rule and binary data processing then require $Nd^2/8\ge(1-2\varepsilon)\log((1-\varepsilon)/\varepsilon)$.
+
+With at most $m$ exact-mean queries, even a deterministic adaptive strategy can have an exact direct/fold ambiguity. Fix its nominal direct transcript and choose an interior seam avoiding those queried positions. At the direct route the derivatives of the decoded angles in the nuisance parameters have full row rank at the distinct latitudes by the independent-row property above. Repeated latitudes give the same angle condition. The implicit function theorem keeps all those angles exactly fixed for a sufficiently small genuine fold by adjusting the nuisance coefficients. The alternative then presents the same means and induces the same triggers. Thus $m+1$ locations suffice for finite-sample discrimination and the lower count holds in the exact-mean trigger experiment just specified.
