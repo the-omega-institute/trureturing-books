@@ -383,7 +383,7 @@ $$
 
 **两步之间保留一个反射符号，哪些终端读数仍能辨别深度？** 沿用上一命题的一万条正记录与同一条记录上的双素数钟。每一步独立重抽正记录。符号 $\sigma,\tau\in\{-1,1\}$ 与正记录独立，各自等概率，并同时决定当步两只钟的方向。令 $c=\mathbb E(\sigma\tau)\in[-1,1]$，故两步同号的概率为 $(1+c)/2$。无论符号如何相关，一步的边缘分布相同。
 
-::: {.proposition #prop-ou-reflection-memory-returns title="带反射记忆的回返与一位制备标签" status="written-proof" proof="pf-ou-reflection-memory-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Which readout equates a one-step route and a two-step route with reflection memory?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1642"}
+::: {.proposition #prop-ou-reflection-memory-returns title="带反射记忆的回返与一位制备标签" lean="D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.bell_difference D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.ray_mean_difference D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.only_average_cancellation D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.experiment_two_class_optimum D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.experiment_full_label_optimum D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.advantages_at_cancellation"}
 在上述硬分箱样本上，记 $\Delta T$ 为两步减一步的回返概率差。最大纠缠态与十二条实射线的等权平均分别给出
 $$
 \Delta T_B(c)=\frac{522973-2155c}{400000000},\qquad
@@ -404,6 +404,8 @@ $$
 令 $T_{ij}$ 为作用 $x\mapsto e_ix\bar e_j$ 的九个实对称矩阵（$i,j=1,2,3$），$v(q)_{ij}=q^\top T_{ij}q/(q^\top q)$。对单条射线，在关联块上置 $x_q=v(q)^\top(S^2-S)v(q)/4$，$y_q=-v(q)^\top D^2v(q)/4$，其回返差即 $x_q-cy_q$。用认证箱号的有理矩阵逐项代入得到全部十二条射线皆满足 $|x_q|>y_q>0$，且 $x_q>0$ 的编号恰为所列六个。因而每个差值在整个区间保持同一严格符号。例如在 $c_*$ 处，$e_0$ 的回返差为 $83801927/45475000000$。
 
 深度先验相等时，完整编号连同回返位给出的优势为 $\sum_q|x_q-cy_q|/24$。正类回返或负类未回返就判为两步，其余判为一步。该决策只需要编号的符号类。若一类混入两个相反符号，有符号差相加后取绝对值会严格损失优势。对十二个绝对值求和即得上式。在平滑分箱的先高度、后分辨率极限中，所有反对称块除以 $H/N(H)$ 后趋于零，故对 $|c|\le1$，两种平均差在二次兰道尺度的极限仍由上一命题给出。[完整推导与十二条射线逐项复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aef15d6e7ded2cc9fced2d5ce8bdffdb3c63950a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/reflected-sign-memory.md)
+
+[表述反射后的平均](lean:D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.reflected_means) · [十二条射线的回返差](lean:D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.rayGap_of_table) · [回返证书的正确性](lean:D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.checkCertificate_sound)
 :::
 
 **同一条匿名射线能否留下门深度的信息？** 在前述十二射线实验中，等概率抽取一条射线 $q$，制备两个独立信号。两者使用同一条射线、同一隐藏深度 $j\in\{1,2\}$，各自重新抽取门历史。在每个二步历史内，两个反射符号的相关系数为 $c\in[-1,1]$。观察者只收到两个回返位 $X_1,X_2$。以下概率均使用前述一万个正零点记录的离散分箱。[十二射线的反射记忆](#prop-ou-reflection-memory-returns)
