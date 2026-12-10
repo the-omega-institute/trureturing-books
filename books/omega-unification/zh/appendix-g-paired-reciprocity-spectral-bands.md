@@ -990,3 +990,5 @@ $$
  \mathbb E W_1(\widehat\mu_T,\mu_T)\le C(\eta+\ell+(T\ell)^{-1})=O(\eta).
 $$
 该构造使用有限数据密度的精确区间质量及分位数，截断为 $e^A=T^{1/\eta}$。
+
+[素数数据重建的精度](appendix-g-prime-quantile-precision.md)

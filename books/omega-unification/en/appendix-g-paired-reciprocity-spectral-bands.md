@@ -972,3 +972,5 @@ $$
  \mathbb E W_1(\widehat\mu_T,\mu_T)\le C(\eta+\ell+(T\ell)^{-1})=O(\eta).
 $$
 The construction uses exact interval masses and quantiles of the finite-data density, with cutoff $e^A=T^{1/\eta}$.
+
+[Precision of the prime-data reconstruction](appendix-g-prime-quantile-precision.md)
