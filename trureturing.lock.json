@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "59f5f1f5ffd5209b6a422d3a45e927ae9af6dfb5",
-  "pinned_at": "2026-12-10T01:34:11Z",
+  "commit": "8502ead7b71386df564c201612cadb6e36689187",
+  "pinned_at": "2026-12-10T02:38:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11241,7 +11241,7 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.closedBall_subset_hull",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
       "line": 223,
       "signature": "theorem closedBall_subset_hull (n : ℕ) (r : ℝ) (hr : 0 ≤ r) : closedBall (0 : Space) r ⊆ hull n ↔ r ≤ margin n",
       "axioms": [
@@ -11254,7 +11254,7 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.coveringRadius_eq",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
       "line": 202,
       "signature": "theorem coveringRadius_eq (n : ℕ) : coveringRadius n = Real.arccos (margin n)",
       "axioms": [
@@ -11267,9 +11267,35 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.exact_margins",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
-      "line": 346,
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 581,
       "signature": "theorem exact_margins (n : Fin 7) : margin n = ![-1, -1 / Real.sqrt 2, -1 / Real.sqrt (5-2*d), -1 / Real.sqrt (5+2*d), 0, 1 / Real.sqrt 7, 1 / Real.sqrt (5-2*d)] n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.margin_plateau": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.margin_plateau",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 931,
+      "signature": "theorem margin_plateau (n : ℕ) (hn : 6 ≤ n) (h₈ : n ≤ 8) : margin n = 1 / Real.sqrt (5 - 2*d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.margin_strict": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.margin_strict",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 951,
+      "signature": "theorem margin_strict (n : ℕ) (hn : 9 ≤ n) : 1 / Real.sqrt (5 - 2*d) < margin n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -11280,9 +11306,22 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.mem_orbit_iff",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
       "line": 107,
       "signature": "theorem mem_orbit_iff (n : ℕ) (v : Space) : v ∈ orbit n ↔ ∃ w : List Gate, w.length ≤ n ∧ endpoint w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.plateau_minimizers": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.plateau_minimizers",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 921,
+      "signature": "theorem plateau_minimizers (n : Fin 3) (u : Space) : (‖u‖ = 1 ∧ height (6 + n) u = 1 / Real.sqrt (5 - 2*d)) ↔ Real.sqrt (5 - 2*d) • u ∈ plateauDirections n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -11293,8 +11332,8 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.wrapping_thresholds",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
-      "line": 657,
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 763,
       "signature": "theorem wrapping_thresholds (n : ℕ) : ((0 : Space) ∈ hull n ↔ 4 ≤ n) ∧ ((0 : Space) ∈ interior (hull n) ↔ 5 ≤ n)",
       "axioms": [
         "Classical.choice",
@@ -18364,8 +18403,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_frame_invariant",
       "kind": "theorem",
-      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
-      "line": 69,
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 73,
       "signature": "theorem address_masses_frame_invariant (ρ : StateMatrix) (p : Equiv.Perm Corner) (k : Slot) : addressMass (ρ.submatrix (transport p) (transport p)) k = addressMass ρ k",
       "axioms": [
         "Classical.choice",
@@ -18377,8 +18416,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_normalize",
       "kind": "theorem",
-      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
-      "line": 63,
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 67,
       "signature": "theorem address_masses_normalize (ρ : StateMatrix) (nonzero : denominator ρ ≠ 0) : (∑ k, addressMass ρ k) = 1",
       "axioms": [
         "Classical.choice",
