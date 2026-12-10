@@ -292,6 +292,34 @@ $$
 
 即便序列无限多次落在平局点，分解仍成立。若 $\delta_n$ 最终非零，约去 $\delta_n^2$ 就得到两种归一化下的商的极限。偏差相对 $t_n$ 的趋近速率任意。份额可以在开单位区间内随序号变化。
 
+### 公差比与临界参数成有限正比例时的曲率
+
+曲率系数的极限取决于公差比相对于临界参数的尺度。
+
+::: {.theorem #thm-app-m-nyman-finite-ratio-saturation-curvature title="有限正比例下的小尺度曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature.weighted_anchor_share_finite_ratio_saturation_curvature"}
+固定 $\gamma>0$。令 $0<t_n\le1$ 趋于零，取 $0<\eta_n\le1$ 和 $0<p_n<1$，并令
+$$
+v_n=\sqrt{(1-\sqrt{1-t_n})/2},\qquad \delta_n=1-\eta_n^3K(v_n).
+$$
+设 $\eta_n/v_n\to\lambda$，其中 $0<\lambda<\infty$，令 $s=2^{1/3}\lambda$。对每个序号 $n$ 和内部份额 $r$，在 $0<x<y\le1$ 上选取尺度 $t_n$、公差 $(\gamma\eta_n^3r,\gamma\eta_n^3(1-r),\gamma)$ 下原加权逆算子代价的任意最优设计。记相应的最小值为 $m_n(r)$。存在实数序列 $A_n$，使充分大的 $n$ 满足
+$$
+-m_n''(p_n)=\gamma v_n^7\delta_n^2 A_n,
+$$
+且
+$$
+A_n\longrightarrow \frac{2s^3(s+1)^2}{3(1+s+s^2)^2}.
+$$
+对份额求导时，各序号的 $t_n$ 与 $\eta_n$ 固定。
+:::
+
+::: proof
+统一最优比例展开给出实际最优内侧比例 $X_n$ 满足 $X_n/\eta_n\to2^{1/3}$，因而 $X_n/v_n\to s$。端点代价在 $X_n$ 处的 Hessian 乘以 $X_n/\gamma$ 后趋于 $24$。其主项是 $6/X_n^4$ 乘以锚点与内侧的总公差 $\gamma\eta_n^3$、系数 $8-2t_n$ 和一个趋于一的剖面因子。折扣斜率趋于 $8(1-s^{-2})$，且 $\delta_n\to1-s^3$。
+
+当 $s\ne1$ 时，偏差最终非零。把 Hessian 和折扣斜率的极限代入精确曲率恒等式，再用 $1-s^3=(1-s)(1+s+s^2)$ 化简。当 $s=1$ 时，[@thm-app-m-nyman-joint-saturation-curvature] 给出系数 $8/27$ 及含精确平局的恒等式。完整证明由 Lean 内核检查。
+:::
+
+分解允许偏差异号，内部份额也可以任意变化。$\eta_n/v_n\to0$ 和 $\eta_n/v_n\to\infty$ 需要各自的极限。
+
 ### 转移公差带来的锐代价增益
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="原加权代价的统一锐增益" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}
