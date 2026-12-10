@@ -92,6 +92,8 @@ $$
 
    对 [§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md) 的三层单帧，取 $L_{\max}=\lfloor\log_2 M_\Omega\rfloor=3$，可得 $8\le M_\Omega\le15$。若要求寄存器有 $4^3$ 个无平方因子约数，则 $\pi(M_\Omega)=6$。$13,14,15$ 的截止深度、六素数清单和乘积相同。本书沿用最大的 $15$，所以阈值为 $1/15$，最后一层的名义步长为 $1/8$。若容量上限为 $N_\Omega$，容纳这六个寄存器需要 $N_\Omega\ge M_6=30{,}030$。
 
+从细分树读出寄存器时，取顶点方向的半周转动，并保留其旋量范数平方类中的素数。按 [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) 的精确枚举，第三层的读数是 $2,3,5,7,11,13$。此时素数前缀 $p\le M_\Omega$ 与深度记法 $L=\lfloor\log_2 M_\Omega\rfloor$ 有共同的整数视界 $13,14,15$。下图用 $15$ 演示按需成核模型的截断。
+
 ::: {.viz src="primorial-cascade-vernier-horizon-sandbox" preset="jit-allocator-epsilon-horizon-cap" height="500"}
 **按需寄存器成核状态机与 $\varepsilon_{\mathrm{self}}$ 视界封顶实验卡（`jit-allocator-epsilon-horizon-cap`）。** 舞台停驻在视界 `M_Ω = 15`（`ε_self = 1/15`）：紫色三元球顶点标出零槽位单位元 `q⁰ = 1 · [1 : 0 : 0 : 0]`，上方五态环（`S0`–`S4`，琥珀圈停于 `S4 停机`）从种子 `2` 铸造出 `6` 座寄存器 `2, 3, 5, 7, 11, 13`（`13` 为最新琥珀珠，其余为青珠，积 `30,030`），品红候选素数 `17 > 15` 在 `S3 p ≤ M_Ω` 处被品红墙阻断，右侧面板以对数范数柱在墨色横梁上平衡核验有限支撑账本 `|r|_∞ · ∏ |r|_p = 1`（`r = 12/5`）；拖动底部时间轴可逐拍回放铸造与封顶全过程。
 :::
