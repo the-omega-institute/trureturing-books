@@ -244,6 +244,24 @@ $$
 
 若 $t_n/\eta_n\to\lambda$ 且 $\lambda\ge0$ 有限，则增益趋于 $8+2\lambda/c$。若 $t_n/\eta_n^2\to a$ 且 $a\ge0$ 有限，则 $(G_n-8)/\eta_n\to 8c+2a/c$。特别地，取 $t_n=\eta_n^2$ 时，首阶系数为 $8c+2/c$。
 
+### 正尺度下的份额中点修正
+
+固定正尺度时，增益含有一项与 $1/\eta$ 成正比。扣除这一项后，修正量由两个份额的中点决定。
+
+::: {.theorem #thm-app-m-nyman-midpoint-share-gain title="归一化增益的一致中点修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceMidpoint.weighted_anchor_share_gain_midpoint"}
+取 $q,\gamma>0$、$0<t\le1$ 和 $0\le p_1<p_2\le1$。设 $m_i$ 是尺度 $t$、公差 $(qp_i,q(1-p_i),\gamma)$ 下在 $0<x<y\le1$ 上取得的最小值。记 $G=(m_1-m_2)/[q(p_2-p_1)]$、$\eta=(q/\gamma)^{1/3}$ 和 $\bar p=(p_1+p_2)/2$。令 $O(t)=(1+\sqrt{1-t})/2$、$A(t)=O(t)-t/4$、$u=(2/O(t))^{1/3}$、$J=(8-2t)t/4$。若 $\eta\le1/32$，则
+$$
+\left|G-\frac{J}{u\eta}-(8-2t)O(t)-2tA(t)
+      -\frac{J}{6}\left(3+\frac{(1+\bar p)t}{4}\right)\right|
+\le392\eta.
+$$
+估计涵盖 $t=1$，对任意小的正份额差一致成立。
+:::
+
+::: proof
+每个实际最优设计的外侧比例都等于一。内侧比例的二阶估计给出下界 $3u\eta/4$，并使倒数展开的误差为 $\eta$ 量级。因此，把公式中的 $\bar p$ 换成该设计的份额，就得到误差不超过 $392\eta$ 的同设计归一化代价差。将两个最优设计交叉代入，可在任意子区间上夹住最小值之差。反复二分后，各段最小值之差望远镜相消，仿射中心的平均恰等于其在中点的值。使用各段端点中心引入的额外误差随网格宽度趋于零。完整证明由 Lean 内核检查。
+:::
+
 ## 移动上限与临界切线
 
 当上限变量 $r=\sqrt{1-t}$ 沿 $C\delta$ 的切线移动时，真实外根的二阶偏移决定它与上限的位置关系。
