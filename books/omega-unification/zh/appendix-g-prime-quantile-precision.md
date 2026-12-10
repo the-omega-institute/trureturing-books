@@ -273,3 +273,93 @@ $$
 对于满足 $M_T(K)\le C_0r^3e^{c_*/(2r)}$、$m(K)\le r$ 的核，在 $a=c_*/r-1$ 处的尾部界给出 $D_a=O(r^3)$。取 $\epsilon=r$ 修复 $p_a$，则 $N=1+O(r)$ 且 $\int|x||Q-p_aw(r\cdot)|\,dx=O(r)$。归一化后放大的修复密度之矩不少于最小值，故 $m(Q)\ge N c_* /(1+2r)=c_*-O(r)$，而 $m(p_a)\le c_*-r$。扣除修复项的矩贡献可得 $\int|x|p_a(x)(1-w(rx))\,dx=O(r)$。所以由刚性证明中的加权密度差界，归一化给出 $W_1(p_a\,dx,Q\,dx/N)=O(r)$。放大至带宽一的 $W_1$ 代价为 $O(r)$，所得矩位于 $[c_*,c_*+O(r)]$。刚性估计将其与 $K_*\,dx$ 的距离界为 $O(\sqrt r)$，将 $aX$ 替换为 $c_*X/r$ 的代价至多为 $r$。这便证明了定量稳定性。
 
 对于反向关系，置 $x=c_*/(2r)$，则 $r^3e^{c_*/(2r)}=(c_*/2)^3e^x/x^3$。在充分大的 $x$ 上此表达式严格递增。当 $x=L+3\log L\pm C_1$ 时，比值 $e^{x-L}/x^3$ 趋于 $e^{\pm C_1}$。取充分大的固定 $C_1$，由显式上界构造知负号处可行，而由下界知正号处及每个更小的 $r$ 均不可行。故一致反向公式成立。以上三个结论均适用于原本不限带宽的可用核类别。此阶亦允许任意大的实际带宽。将上界核与质量比例为 $e^{-B}$ 的固定光滑正核混合，后者伸缩至远大于 $1/r$ 的实际带宽 $B$，其矩为 $O(1/B)$ 且系数上界为 $O(e^{B/2})$。因此混合仍保持相同的精度阶，而 Fourier 支撑到达 $B$。
+
+## 尖锐核形稳定性与最优分辨率的直接重建 {#ou-zeta-sharp-prime-profile-stability}
+
+尖锐算术放大阶下的 $O(\sqrt r)$ 稳定性速率能够取到。对每个固定 $\kappa>0$，存在严格正的可用核 $K_r$，满足 $m(K_r)=r$，且在任一种模型中有 $\sup_{T\ge1}M_T(K_r)\le C_\kappa r^3e^{c_*/(2r)}$，并存在常数 $d>0$ 使得
+$$
+ W_1(\mathcal L(c_*X_r/r),K_*\,dx)=d\sqrt r+O(r),\qquad X_r\sim K_r\,dx.
+$$
+原有光滑上界构造的重缩放距离为 $O(r)$。两族核都满足实际间距律重建所需的一致端点跨越估计。
+
+### 一阶核形扰动
+
+取与 $g_*$ 正交的范数一实偶函数 $h\in C_c^\infty((-1/2,1/2))$。置 $g_t=(g_*+th)/\sqrt{1+t^2}$、$f_h=\mathcal F^{-1}h$ 及 $k_t=|\mathcal F^{-1}g_t|^2$。由特征函数方程得 $m(k_t)=c_*+(E(h)-c_*)t^2/(1+t^2)$，谱间隙给出 $E(h)>c_*$。有符号一阶变分 $H=2f_*f_h$ 是实偶 Schwartz 函数，积分为零，且 $\int |x|H(x)\,dx=0$。由于 $f_*,f_h$ 是非零实整函数，$H$ 非零。故其 Kantorovich–Rubinstein 范数 $D_h=\sup_{\operatorname{Lip}(\varphi)\le1,\,\varphi(0)=0}|\int\varphi H|$ 有限而严格为正（在非零同号区间内取紧支撑的 Lipschitz 测试函数）。展开密度并使用有限一阶矩，得 $\int|x||k_t-K_*-tH|\,dx=O(t^2)$，从而 $W_1(k_t\,dx,K_*\,dx)=|t|D_h+O(t^2)$。
+
+取 $t=\kappa\sqrt r$ 并使用上述窗函数 $w$。记 $S_r=k_tw(r\cdot)/Z_r$，其中 $Z_r\ge1-Cr$，且 $\mu_r^0=m(S_r)$。其带宽至多为 $1+r$，故 $\mu_r^0\ge c_* /(1+r)$ 且 $\mu_r^0\le m(k_t)/Z_r=c_*+O(r)$。特别地，
+$$
+ \int|x|k_t(x)(1-w(rx))\,dx=m(k_t)-Z_r\mu_r^0=O(r).
+$$
+加权密度比较给出 $W_1(S_r\,dx,k_t\,dx)=O(r)$。应用此前权重为 $1,r,r$、移位量为 $b_r\in[1,2]$ 的对称混合，得到严格正的偶 Schwartz 密度 $P_r$。平移耦合的代价至多为 $4r$，其矩 $\mu_r=c_*+O(r)$ 满足 $(1+r)\mu_r\ge c_*$。在自变量中伸缩 $q_r=\mu_r/r$ 倍，得 $K_r(x)=q_rP_r(q_rx)$。将 $P_r$ 的随机变量放大 $c_*/\mu_r$ 倍的 $W_1$ 代价为 $|c_* -\mu_r|=O(r)$。这给出所述距离，其中 $d=\kappa D_h$，当 $\kappa=0$ 时得到 $O(r)$。
+
+由于 $h$ 紧支撑于区间内部，$g_t$ 在 $I$ 上具有一致界 $C\sqrt{\operatorname{dist}(s,\partial I)}$，故自相关的绝对值有界于 $C(1-|s|)_+^2$。正窗卷积及平移乘子如前保持边缘估计。因此物理截断 $A_r=(1+r)\mu_r/r=c_*/r+O(1)$ 满足 $|\widehat K_r(u)|\le Cr^2(A_r-|u|)_+^2$。同一 Chebyshev 分格求和将绝对系数范数 $\mathfrak M(K_r)=\frac2\pi\sum_{n\ge2}\Lambda(n)n^{-1/2}|\widehat K_r(\log n)|/\log n$ 界为 $Cr^3e^{c_*/(2r)}$，对于实轴上全部累计区间端点一致成立。尖锐性结论适用于依赖 $h,\kappa$ 的充分大固定放大常数。
+
+### 一致尾部与秩估计器
+
+对未扰动的 $K_*$，前述 $t=0$ 的窗函数矩估计可使用任一充分小的窗参数 $\epsilon$ 代替 $r$。取固定的大 $a_0$ 使 $|z|\ge a_0$ 时 $w(z)\le1/2$，令 $\epsilon=a_0/R$，得 $\int_{|x|>R}|x|K_*(x)\,dx\le C/R$ 以及 $\mathbb P_{K_*}(|x|>R)\le C/R^2$，其中 $R\ge1$。原始扰动密度 $k_t\le2K_*+2t_0^2|f_h|^2$ 在 $|t|\le t_0$ 时一致满足同一尾部界。在最终律的每个平移分量中，物理位移为 $(Y+b)/q_r$，其中 $Y$ 的密度为 $S_r$ 且 $|b|\le2$。对 $q_r R\ge4$，事件 $|Y+b|>q_r R$ 要求 $|Y|>q_r R/2$。在该事件上，由 $rq_r=\mu_r$ 上下有界，$w(rY)\le C_N(1+R)^{-N}$。原始尾部界及归一化给出对所有 $R>0$ 及固定 $N\ge1$ 的估计（在 $q_r R<4$ 时增大常数）
+$$
+ \mathbb P(|X_r|>R)\le C_N\min\{1,(r/R)^2\}(1+R)^{-N}.
+$$
+此界对两族核均成立。$g_*$ 的精确边界迹意味着 $\int x^2K_*(x)\,dx=\infty$。否则 Plancherel 给出 $g_*\in H^1(\mathbb R)$，其零延拓将满足 $|g_*(1/2-d)|\le\sqrt d(\int_{1/2-d}^{1/2}|g_*'|^2)^{1/2}=o(\sqrt d)$。故在全部缩放位移上的共同三次尾部界 $C\min(1,(r/R)^3)$ 将迫使弱重缩放极限具有有限二阶矩，产生矛盾。
+
+在经典 RH 下，使用半出现项定理中的同一随机窗口及按格归一化目标。对 $|\gamma|\le C_1T$ 的 $O(T\log T)$ 个带符号出现项，将固定位移对端点窗口平均给出跨越概率至多为 $Cr/T$。对远处出现项，固定充分大的 $C_1$ 下跨越要求 $|X_r|\ge |\gamma|/2$。全局零点计数及二进壳层给出 $\sum_{|\gamma|>C_1T}|\gamma|^{-q}\le C_q T^{1-q}\log T$，其中 $q>1$。上述尾部将全部远处跨越质量界为 $C_N r^2T^{-N-1}\log T$，故 $\mathbb E Q\le Cr\log T$。抖动耦合的代价至多为 $r$，从而半出现项秩证明对每一满足一致精度及可测性要求且 $0\le\sigma<1/2$ 的累计观测给出
+$$
+ \mathbb E W_1(\widehat\mu_T,\mu_T^*)\le C\min\left(1,\frac{T^{-1/2}+r\log T}{1-2\sigma}\right).
+$$
+具体地，在 $Q\le(1/2-\sigma)/2$ 上，缩放秩位移总和至多为 $Cr\log T/(1/2-\sigma)$，且加权间距比较增加 $O(T^{-1/2})$；补事件的概率至多为 $Cr\log T/(1/2-\sigma)$，备用输出损失有界。
+
+取固定算术及解析误差预算 $\sigma_{\rm ar}>0$、$\sigma_{\rm an}\ge0$，使其和 $\sigma<1/2$，并置 $L=\log(1/\varepsilon_p)$。对充分大的固定 $d_0$，取 $r_L=c_*/[2(L+3\log L-d_0)]$。全局系数界给出 $\varepsilon_p\mathfrak M(K_{r_L})\le C(c_*/2)^3 e^{-d_0}[L/(L+3\log L-d_0)]^3\le\sigma_{\rm ar}$。故累计秩直接实现此分辨率，对数输入截断为 $A_{r_L}=2L+6\log L+O(1)$。在固定 $\sigma$ 下，若 $T\to\infty$ 且 $L/\log T\to\infty$，上述期望风险趋零。
+
+## 标准精度前因子的严格改进 {#ou-zeta-prime-prefactor-gap}
+
+记 $c=c_*$、$S(r)=r^3e^{c/(2r)}$，两种扰动模型为 $I_T^{\rm ind},I_T^{\rm sh}$。标准伸缩核为 $K_A(x)=AK_*(Ax)$，其中 $A=c/r$，其范数由有限算术系数和定义。对正半轴上非负可积权重 $w_0$ 定义
+$$
+ \mathcal V_T(w_0)=\sup_{U\in TJ_0,\,t\in TJ_1,\,\alpha,\beta\in\mathbb R/(2\pi\mathbb Z)}\int_0^\infty w_0(v)|\sin(\alpha-tv)-\sin(\beta-Uv)|\,dv.
+$$
+置 $v\ge0$ 时 $\rho(v)=v^2e^{-v/2}/16$，$H_T=\mathcal V_T(\rho)$。对任一模型 $m$ 及每个固定 $T\ge1$，标准伸缩核满足
+$$
+ \lim_{r\downarrow0}\frac{M_T^m(K_{c/r})}{S(r)}=C_T^{\rm can}=\frac{8H_T}{\pi c^2}.
+$$
+标准核的范数除以 $S(r)$ 后对 $T\ge1$ 取上确界，其极限为 $16/(\pi c^2)$。存在同矩的可用核严格改进其首项系数。事实上
+$$
+ \limsup_{r\downarrow0}\frac{I_T^m(r)}{S(r)}\le \frac{499}{500}C_T^{\rm can},\qquad \limsup_{r\downarrow0}\frac{\sup_{T\ge1}I_T^m(r)}{S(r)}\le\frac{499}{500}\frac{16}{\pi c^2}.
+$$
+第一项上界的余项在每个固定的 $T$ 紧区间上一致成立。此外，充分小的 $r$ 下有 $0\le I_T^{\rm ind}(r)-I_T^{\rm sh}(r)\le C\log(1/r)$，对 $T\ge1$ 一致成立。故两模型的归一化下确界具有相同的下极限及上极限。
+
+### 边界变分及其极限范数
+
+取实函数 $\eta\in H^{1/2}(\mathbb R)$，支撑于有限区间 $[0,L_0]$，在 $y\ge0$ 时满足 $0\le\eta(y)\le k\sqrt y$，其中 $k<1$。记 $y\ge0$ 时 $\psi_\eta(y)=\sqrt y-\eta(y)$、$J_\eta(v)=\int_0^v\psi_\eta(y)\psi_\eta(v-y)\,dy$，并回顾 $b=2\sqrt{c/\pi}$。取 $\epsilon=r/c$，从 $g_*$ 中减去两个边界项
+$$
+ h_\epsilon(s)=b\sqrt\epsilon\left[\eta((s+1/2)/\epsilon)+\eta((1/2-s)/\epsilon)\right],\qquad G_\epsilon=(g_*-h_\epsilon)/\|g_*-h_\epsilon\|_2.
+$$
+充分小的 $\epsilon$ 下，两个支撑不交，且由边界商估计得 $0\le g_*-h_\epsilon\le g_*$。由于每个边界项的范数平方及其与 $g_*$ 的内积均为 $O(\epsilon^2)$，有 $N_\epsilon=\|g_*-h_\epsilon\|_2^2=1+O(\epsilon^2)$。伸缩二次型 $E$ 给出每个边界项能量为 $b^2\epsilon E(\eta)$。由二次型积分，两个边界项的交叉项为 $O(\epsilon^3)$，因为它们的距离趋于一且 $L^1$ 范数为 $O(\epsilon^{3/2})$。弱特征函数方程给出
+$$
+ \mu_\epsilon=E(G_\epsilon)=c+\frac{E(h_\epsilon)-c\|h_\epsilon\|_2^2}{N_\epsilon}=c+2b^2\epsilon E(\eta)+o(\epsilon).
+$$
+密度 $P_\epsilon=|\mathcal F^{-1}G_\epsilon|^2$ 的矩为 $\mu_\epsilon$。将其伸缩至矩 $r$，得频率截断 $q_\epsilon=\mu_\epsilon/r=A+8 E(\eta)/\pi+o(1)$，记所得核为 $K_r^\eta$。在 $P_\epsilon$ 变换的重叠积分中使用 $g_*$ 的边界展开及正半轴各紧区间中的 $v$，由一致边界商估计及控制收敛（两因子分别有界于 $C\sqrt y$ 及 $C\sqrt{v-y}$），得 $\epsilon^{-2}\widehat P_\epsilon(1-\epsilon v)\to b^2J_\eta(v)$ 局部一致成立。同时实轴上有 $0\le\widehat P_\epsilon(s)\le C(1-|s|)_+^2$。重叠函数 $J_\eta$ 连续，因为在任意 $v$ 紧区间上它是紧截断的平方可积因子的卷积。由于 $q_\epsilon\epsilon\to1$，得到 $A^2\widehat K_r^\eta(q_\epsilon-v)\to b^2J_\eta(v)$，且同样局部一致成立。
+
+仅素数的范数为绝对正弦差对 $p^{-1/2}\widehat K_r^\eta(\log p)/\pi$ 求和的上确界。$u=\log p<q_\epsilon/2$ 部分贡献为 $O(e^{q_\epsilon/4})$。在剩余区间，对 Fourier 尾部证明的 $d\mu$ 积分测试函数 $e^{u/2}\widehat K_r^\eta(u)|\sin(tu)-\sin(Uu)|/u$。固定 $T$ 时，利用矩界及 $U,t=O(T)$，测试函数及其 Lipschitz 常数均为 $O_T(e^{q_\epsilon/2})$。对 $d\mu-du=dq+q\,du$ 积分给出误差 $o(e^{A/2}A^{-3})$，在端点及固定 $T$ 紧区间上一致成立。置 $v=q_\epsilon-u$，提出 $e^{q_\epsilon/2}A^{-3}$ 后，二次界给出可积包络 $C v^2e^{-v/2}$。由控制收敛得到以 $e^{-v/2}J_\eta(v)$ 为权重、以 $tq_\epsilon,Uq_\epsilon$ 模 $2\pi$ 为相位的积分。每个端点均可在窗口内移动至多 $2\pi/q_\epsilon$ 以实现任意指定相位。因权重具有有限一阶矩，积分的斜率变化仅产生 $O(1/q_\epsilon)$ 的代价。高次素数幂的振幅为 $O(\log(2+q_\epsilon))$，对 $T$ 一致成立，因为平方项有界于素数倒数和，且更高次幂的总和有界。故两种模型均满足
+$$
+ \lim_{r\downarrow0}\frac{M_T^m(K_r^\eta)}{S(r)}=\frac4{\pi^2c^2}\exp(4 E(\eta)/\pi)\mathcal V_T(e^{-v/2}J_\eta(v)).
+$$
+在每个固定 $r$ 下，使用 Fourier 宽度趋零的窗乘法、归一化及恢复矩 $r$ 的伸缩，以可用 Schwartz 核逼近该密度。原密度的各阶导数有界，且控制收敛保证此步成立。逼近带宽趋于 $q_\epsilon$，故有限系数向量在共同的素数幂集合上收敛，范数差对 $T$ 一致趋零。因此对所述 $\eta$ 的极限系数取下确界，给出不限带宽的归一化上极限的上界。
+
+当 $\eta=0$ 时，重叠函数等于 $\pi v^2/8$。其加权积分为 $2\pi$，给出所述标准系数。标准核对 $T$ 取上确界的上界是其素数振幅乘以 $2/\pi$。有限多个 $\log p$ 有理独立，故该项渐近可达。由特征判据连续环面流稠密，而由紧性知其对任意开相位盒的回归相对稠密。随着 $T$ 增大，两个端点区间的长度任意大，故在所有支撑内的素数上可实现同时任意接近 $+1,-1$ 的正弦值。高次幂贡献至多为 $O(\log A)$。由此前标准素数振幅的精确公式，得到上确界的所述极限。
+
+### 显式改进
+
+取 $Q(y)=\sqrt{y_+}(1-y/24)_+$、$\eta=\theta Q$，其中 $\theta=1/100$。为界定其能量，取 $Q_1(x)=\sqrt{x}(1-x)$ 于 $[0,1]$ 上，其余为零。$E(Q_1)$ 的外部贡献为 $\pi^{-1}\int_0^1 Q_1(x)^2(1/x+1/(1-x))\,dx=1/(2\pi)$。在内部双重积分中置 $x=s^2,y=t^2$，含 Jacobian 的被积函数为 $4st(1-s^2-st-t^2)^2/(s+t)^2\le4$ 于 $[0,1]^2$ 上。故 $E(Q_1)\le5/(2\pi)$ 且由伸缩知 $E(Q)=24E(Q_1)\le60/\pi$。
+
+置 $w_0(v)=(\pi/8)v^2e^{-v/2}$、$w_\theta(v)=e^{-v/2}J_\eta(v)$。全局有 $w_\theta\le w_0$，且 $v\le12$ 时有 $w_\theta\le(1-\theta/2)^2 w_0$。$w_0$ 在 12 以后尾部的比例为 $\tau=25e^{-6}<1/8$。由乘积恒等式 $\sin x-\sin y=2\cos((x+y)/2)\sin((x-y)/2)$ 及 Haar 平均，两个独立均匀相位的正弦绝对差均值为 $8/\pi^2$。故 $\mathcal V_T(w_0)\ge (8/\pi^2)\int w_0$。记 $s_\theta=1-(1-\theta/2)^2$，逐点比较给出
+$$
+ \frac{\mathcal V_T(w_\theta)}{\mathcal V_T(w_0)}\le1-s_\theta(1-\pi^2\tau/4)\le1-\theta/2.
+$$
+最后一步利用 $s_\theta\ge3\theta/4$、$\pi^2<10$、$\tau<1/8$。指数代价至多为 $\exp(240\theta^2/\pi^2)<\exp(1/375)$。故极限范数比值至多为 $(199/200)(375/374)=1-7/2992<499/500$。这证明了严格改进。对全体高度取上确界时，使用同一候选及两倍素数振幅的界。非振荡积分极限由同一定量素数定理估计及 $\int w_\theta/\int w_0\le1-s_\theta(1-\tau)\le1-\theta/2$ 得到，故一致地给出所述最坏高度界。不限带宽的固定高度归一化极限是否存在及其确切值仍是开放问题。
+
+### 两种误差模型的归一化极限相等
+
+对任意竞争核 $K$，令 $R(K)=\sum_{p,k\ge2}p^{-k/2}|F(k\log p)|/k$，其中求和遍及素数及整数 $k\ge2$。逐点三角不等式及与仅素数范数的比较给出 $0\le M_T^{\rm ind}(K)-M_T^{\rm sh}(K)\le4R(K)/\pi$。$k\ge3$ 的幂振幅总和有界，且 $\log p<a/2$ 的平方贡献为 $O(\log a)$。对剩余的平方项，在 $[a/2,\infty)$ 上将 $H(u)=|F(2u)|/u$ 对 $d\mu$ 积分。利用 $H\le1/u$、$|H'|\le2r/u+1/u^2$ 及素数定理差异界得
+$$
+ \sum_{\log p\ge a/2}\frac{|F(2\log p)|}{p}\le\int_a^\infty |F(v)|/v\,dv+Ce^{-\kappa\sqrt a}\le D_a/2+Ce^{-\kappa\sqrt a}.
+$$
+前述共享素数谐波估计给出 $D_a\le Ce^{-a/2}M_T^{\rm sh}(K)+Ce^{-\kappa'\sqrt a}$。沿 $I_T^{\rm sh}(r)$ 的下确界趋近序列得到 $I_T^{\rm ind}(r)\le(1+Ce^{-a/2})I_T^{\rm sh}(r)+C\log a$。取 $a=c/r-1$ 并使用一致尖锐上界 $I_T^{\rm sh}(r)\le CS(r)$，新增乘性项为 $O(r^3)$，故所述差值界及归一化下、上极限相等均得证。
