@@ -298,7 +298,7 @@ $$
 最后，单纯的转置 $(i,j)\mapsto(j,i)$ 与同时重排两端以及反转箭头都可交换。若指定一个镜面恰为转置，三个共轭镜面便只能给出同一个变换，两镜面之积就固定全部槽。但相应三阶转动会移动角子面。单个镜面仍可单独取作转置：它在每个不变父面内固定中央和一个角，因此在深度 $L$ 固定 $2^L$ 个面，恰与转置固定的对角槽数相等。其余面和槽都两两交换，可逐对编号。在非空位置集上，[字面转置障碍](lean:D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.literal_transpose_obstruction)直接用全取同一角的词区分两种作用顺序。完整证明由 Lean 内核检查。
 :::
 
-要在同一地址空间中同时计算两端的复合与全部坐标置换，可以明确指定允许的运算。以 $V=M_8(\mathbb Q)$ 的 $64$ 个矩阵单位为地址基，允许左乘 $L_A(X)=AX$ 和右乘 $R_B(X)=XB$。例如，从地址 $(i,j)$ 到地址 $(a,b)$ 的单独跃迁为
+**细面地址与矩阵坐标（手工推导）。** 按 [§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md) 的逐层规则，第 $\ell$ 个细分位读作第 $\ell$ 个二能级因子上的 $I,X,Y,Z$ 指标。$2^L$ 给出复合态空间维数，$2^d$ 给出坐标卦限数。深度三的泡利串和矩阵单位分别是 $M_8(\mathbb C)$ 的两组复基。泡利串也是 $\mathrm{Herm}(8,\mathbb C)$ 的实基，其中含偶数个 $Y$ 的 $3^3+3\cdot3=36$ 个串张成实对称子空间，适用于 [§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md) 的实种子算例。 要在同一地址空间中同时计算两端的复合与全部坐标置换，可以明确指定允许的运算。以 $V=M_8(\mathbb Q)$ 的 $64$ 个矩阵单位为地址基，允许左乘 $L_A(X)=AX$ 和右乘 $R_B(X)=XB$。例如，从地址 $(i,j)$ 到地址 $(a,b)$ 的单独跃迁为
 
 $$
 L_{E_{ai}}R_{E_{jb}}(E_{k\ell})=\delta_{ik}\delta_{j\ell}E_{ab}.
