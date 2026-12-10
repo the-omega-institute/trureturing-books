@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dd57ad60a828cf4e1c5e9a4a48c35e9298f667be",
-  "pinned_at": "2026-12-10T22:02:46Z",
+  "commit": "8ef7ef3e9fb5a902b7d4c30d85df4e0d003089fa",
+  "pinned_at": "2026-12-10T22:56:33Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1280,6 +1280,19 @@
       "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
       "line": 265,
       "signature": "theorem sharp_remainder_bounds (N : ℕ) (L U : ℝ) : (∀ ρ ∈ Icc (0 : ℝ) 1, L * ρ ^ N ≤ normalizedProfile ρ - truncation N ρ ∧ normalizedProfile ρ - truncation N ρ ≤ U * ρ ^ N) ↔ L ≤ coefficient N ∧ 1 - truncation N 1 ≤ U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/PeriodicRiccatiBarrier.positive_range": {
+      "module": "D5/S3/Analysis/PeriodicRiccatiBarrier",
+      "name": "D5.S3.Analysis.PeriodicRiccatiBarrier.positive_range",
+      "kind": "theorem",
+      "statement_id": "sha256:76afad02e16d994e2ce99b8146f0e071692024ae14454b372f6ae38d509a640e",
+      "line": 131,
+      "signature": "theorem positive_range (p : Problem) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -32350,6 +32363,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RadiationAcousticEntropy.acoustic_entropy_differential": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationAcousticEntropy",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationAcousticEntropy.acoustic_entropy_differential",
+      "kind": "theorem",
+      "statement_id": "sha256:69889420a7420194565d684639805cba32ae8678a2d76675bd63c87612d4d732",
+      "line": 74,
+      "signature": "theorem acoustic_entropy_differential (p : PrimitivePath) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/RadiationPressureBranch.radiation_pressure_branch": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationPressureBranch",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationPressureBranch.radiation_pressure_branch",
@@ -32513,6 +32539,19 @@
       "statement_id": "sha256:e7a39efcafc98563d2e7c0bde4ccd259337c4d43157fb72a92b90ddda09addb9",
       "line": 121,
       "signature": "theorem weighted_frozen_jacobi : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WeightedTransportVariation.weighted_transport_first_variation": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WeightedTransportVariation",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WeightedTransportVariation.weighted_transport_first_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:287a023567668a9f2a3c7f95b749c5962ef138644f0488db3e8acbebd935b8fa",
+      "line": 91,
+      "signature": "theorem weighted_transport_first_variation (φ : ℝ → ℝ) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
