@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "967f5f05fe64d4af6e39955acbbf0de9b1772485",
-  "pinned_at": "2026-12-10T08:50:02Z",
+  "commit": "6aa43be79671d2c0030c0ab205e0313aabeb6d16",
+  "pinned_at": "2026-12-10T09:43:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,7 +2553,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturation",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturation.weighted_anchor_share_saturation",
       "kind": "theorem",
-      "statement_id": "sha256:e4e9b3bd36f4c5a3a46cb5e7bd5634b51a615807b244cfbb9fb6f0cd91bc9f2a",
+      "statement_id": "sha256:ab58719948c44139e36ce74f6ad51f8f16a9b0c247d5e32f12a2ba0e1e56fc91",
       "line": 648,
       "signature": "theorem weighted_anchor_share_saturation : anchorShareSaturationTolerance ∈ Ioo (0 : ℝ) 1 ∧ ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → let cost",
       "axioms": [
@@ -2569,6 +2569,19 @@
       "statement_id": "sha256:98554c2da2d5a940debb4c8de9ea3d33d5e4645cb878294c13b393ff11bec85c",
       "line": 127,
       "signature": "theorem weighted_anchor_transfer_at_one {γ η : ℝ} (hγ : 0 < γ) (hη : 0 < η) (hη' : η ≤ 1 / 168) : let innerOnly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareConcavity.weighted_anchor_share_chord": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareConcavity",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceShareConcavity.weighted_anchor_share_chord",
+      "kind": "theorem",
+      "statement_id": "sha256:54e21d7eca0d829bad1c6fe991498412ad778273be18be9c6a3700c6feeefe93",
+      "line": 62,
+      "signature": "theorem weighted_anchor_share_chord : ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t p₁ p₂ a : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → a ∈ Ioo (0 : ℝ) 1 → let p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
