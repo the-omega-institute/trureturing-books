@@ -156,6 +156,30 @@ $$
 零至三步的带符号支撑余量为负，四步时为零，五步时为正。随着门长预算增加，凸包相互嵌套，因此原点进入凸包或者其内部后，该性质持续成立。
 :::
 
+::: {.theorem #thm-gate-orbit-plateau-directions title="六、七、八字母预算下的全部最坏方向" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.plateau_minimizers"}
+记 $R=\sqrt{5-2d}$。下表中，在每个预算 $L$ 下，满足 $h_L(u)=1/R$ 的单位方向恰是缩放坐标 $Ru$ 出现在该行的方向。这三个预算的最小支撑高度都是 $1/R$。
+
+| 预算 $L$ | 全部最坏方向的缩放坐标 $Ru$ |
+| --- | --- |
+| 6 | $(-1,\pm b,\pm1)$、$(1,b,-1)$、$(\pm b,1,-1)$ |
+| 7 | $(-1,-b,1)$、$(-1,b,-1)$、$(-1,-b,-1)$ |
+| 8 | $(-1,-b,-1)$ |
+
+$(-1,\pm b,\pm1)$ 中的两个符号独立取值。
+:::
+
+::: {.proof #pf-gate-orbit-plateau-directions}
+置 $q=Ru$。支撑裕量单调不减，且 $m_6=1/R$，所以高度等于 $1/R$ 当且仅当对每个 $s\in S_L$ 都有 $q\cdot s\le1$。两极和赤道八边形要求 $|q_z|\le1$、$|q_x|,|q_y|\le1$ 和 $|q_x|+|q_y|\le d$。当 $\|q\|=R$ 时，等号要求 $|q_z|=1$，横向坐标的绝对值必须是 $1,b$，顺序任意。将十六个候选代入 $S_6$ 另外九个点给出的不等式，留下七个。每增加一个字母，候选向量及其两个转置像都必须满足上一预算的不等式。这来自 $q\cdot Gs=(G^{\mathsf T}q)\cdot s$，而两个转置都保持 $\|q\|$。筛选两次后，七字母预算下剩三个方向，八字母预算下剩一个。
+:::
+
+::: {.theorem #thm-gate-orbit-first-improvement title="六字母之后的首次严格改善" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.margin_plateau D5/S3/Geometry/FiniteGateOrbit/Covering.margin_strict"}
+当 $6\le L\le8$ 时，最小支撑高度为 $1/R$。所有 $L\ge9$ 的最小支撑高度都严格大于 $1/R$。六字母之后，覆盖半径在九字母预算时首次变小。
+:::
+
+::: {.proof #pf-gate-orbit-first-improvement}
+前三个预算都存在达到下界 $1/R$ 的方向。到九字母预算时，八字母预算唯一留下的缩放向量 $q=(-1,-b,-1)$ 无法通过转置条件，因为 $H^{\mathsf T}q=(-1,b,-1)$ 不在八字母的候选行中。紧致球面上必定取得最小值，因此 $m_9>1/R$。轨道随预算扩大，所以更大的预算也满足这个严格界。$\arccos$ 在 $[-1,1]$ 上严格递减，支撑裕量增大使覆盖半径缩小。
+:::
+
 5. **刘徽“三维割圆术”的教学类比与单态/全门误差区分**：公元三世纪中国数学家刘徽在《九章算术注》中创立“割圆术”，用内接正多边形的平直弦段逼近圆周（“割之弥细，所失弥少，割之又割，以至于不可割”）。在三维量子门编译中，随着门字预算 $L$ 递增，有限顶点层 $\mathcal{S}_L$、内接平直弦面层 $P_L$ 与外包光滑球面层 $S^2$ 构成了鲜明的**三维割圆术**图像（注：这纯粹是“用越来越细的离散弦面逼近光滑曲面”的几何教学类比，绝非声称古代割圆术已证明现代量子编译或给出 Solovay–Kitaev 误差指数）。最后务必牢记：单态球面覆盖误差 $\varepsilon_L$ 会放过绕初态 $\vv{r}_0$ 旋转的稳定子相位，因此不能直接代替整个门算子在 $\mathrm{PU}(2)/\mathrm{SU}(2)$ 上的算子范数编译误差 $\delta(U, V) = \min_{\varphi \in \mathbb{R}}\norm{U - e^{i\varphi}V}_{\mathrm{op}}$。
 
 ::: {.viz src="sphere-escape" preset="zu" height="500"}
