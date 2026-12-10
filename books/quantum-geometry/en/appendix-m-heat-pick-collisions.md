@@ -1,6 +1,6 @@
 # Pick inertia and multiplicity recovery at heat collisions
 
-The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing these with one-sample identification and its noise limits when the degree is exactly three. Every argument is a manual derivation.
+The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing exact-cubic one-sample identification and its noise limits with exact-quartic spatial and temporal sampling thresholds. Every argument is a manual derivation.
 
 ## Two moving probes and the local heat model {#sec-appm-heat-pick-collisions}
 
@@ -692,4 +692,83 @@ $$
 
 The three scaled heights therefore give valid matching readings at every positive observation scale; subsets refute every smaller number of readings, including zero. This proves necessity. The lower bound concerns a guarantee over all valid banks; it neither says that every three-probe bank fails nor excludes a shorter designed or adaptive acquisition.
 
-Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee; the universal exact-quartic threshold nevertheless remains four. Different families can disagree at later times, consistently with the three-sample limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
+**One fixed height, varying times: the quartic threshold remains four, a manual derivation.** Can samples be saved by fixing the probe at $iy$, with $y>0$, and reading at different negative times? Keep an initial real polynomial $f$ of exact degree four with $f(0)=0$, but now write $P_f(\tau,z)=F_f(-\tau,z)=\exp(\tau D_z^2)f(z)$. When $P_f(\tau,iy)\ne0$, read $h_f(\tau,iy)=-\partial_zP_f(\tau,iy)/P_f(\tau,iy)$. For each fixed $y>0$ and integer $n\ge0$, require that, for every pair of such initially real-rooted polynomials and every bank of $n$ distinct positive times $\tau_j$ valid for both, equal full complex readings imply equal initial multiplicities. This guarantee again holds if and only if $n\ge4$.
+
+First normalize to monic polynomials, retaining $f=z^4+bz^3+cz^2+dz$ and $g=f+uz^3+vz^2+wz$, and put $s=y^2$. The observed values expand directly as
+
+$$
+\begin{aligned}
+P_f(\tau,iy)&=A+iyB,&\quad \partial_zP_f(\tau,iy)&=C+iyD,\\
+A&=s^2-(c+12\tau)s+2\tau c+12\tau^2,& B&=d+(6\tau-s)b,\\
+C&=d+(6\tau-3s)b,&D&=2c+24\tau-4s.
+\end{aligned}
+$$
+
+Set $W=(\partial_zP_f)P_g-P_f\partial_zP_g$. With both denominators nonzero, matching readings are equivalent to $W(\tau,iy)=0$. Writing $W(\tau,iy)=R(\tau)+iyI(\tau)$, real-coefficient expansion gives
+
+$$
+I(\tau)=2\{s(du-bw)+(12\tau^2-4s\tau+s^2)v\}.
+$$
+
+Three distinct times force this polynomial of degree at most two to vanish identically, so $v=0$ and $du=bw$. With $v=0$, the real part is $R=\alpha u+\beta w$, where
+
+$$
+\begin{aligned}
+\alpha&=-72\tau^3-12(3s+c)\tau^2+6s^2\tau-s^2(s+c),\\
+\beta&=-12\tau^2-2(6s+c)\tau+s(3s-c).
+\end{aligned}
+$$
+
+Four distinct times also make this polynomial of degree at most three identically zero. Its cubic coefficient $-72u$ gives $u=0$, then its quadratic coefficient $-12w$ gives $w=0$. Thus four readings recover the whole normalized initial quartic; sufficiency does not require initial real-rootedness. For explicit reconstruction, split each equation $\partial_zP_f(\tau_j,iy)+h_jP_f(\tau_j,iy)=0$ into real affine equations in $b,c,d$. The true polynomial is a solution. Any candidate solution, even before its denominator is known to be nonzero, gives the same zeros of $W$ by cross multiplication with the true solution; the degree argument still forces equality. Hence the system has exactly one solution, whose validity follows as well.
+
+For the failure with three readings, first take $y=1$:
+
+$$
+\begin{aligned}
+f&=z^4-100z^2=z^2(z-10)(z+10),\\
+g&=z^4+z^3-100z^2-(19/20)z=zq(z),\\
+q(z)&=z^3+z^2-100z-19/20,\\
+F_f(t,z)&=z^4-(100+12t)z^2+200t+12t^2,\\
+F_g(t,z)&=F_f(t,z)+z^3+(-19/20-6t)z.
+\end{aligned}
+$$
+
+Both heat families satisfy $F_t=-F_{zz}$, and their initial zero orders are two and one. The roots of $f$ are real; for $q$ the endpoint values are
+
+$$
+\begin{aligned}
+(q(-11),q(-10))&=(-2219/20,1981/20),\\
+(q(-1),q(0))&=(1981/20,-19/20),\\
+(q(9),q(10))&=(-1819/20,1981/20).
+\end{aligned}
+$$
+
+The intermediate value theorem gives a root in each of the disjoint intervals $(-11,-10)$, $(-1,0)$ and $(9,10)$, exhausting the cubic degree. Thus $g$ too is real-rooted, with four distinct roots. At $z=i$,
+
+$$
+\begin{aligned}
+P_f(\tau,i)&=A_0(\tau)=12\tau^2-212\tau+101,\\
+P_g(\tau,i)&=A_0(\tau)+i(6\tau-39/20),\\
+20W(\tau,i)&=K(\tau)=-1440\tau^3+23508\tau^2-3452\tau+23.
+\end{aligned}
+$$
+
+$K$ has a distinct positive root in each of $(0,1/100)$, $(1/10,1/5)$ and $(16,17)$: the respective endpoint pairs are $(23,-114633/12500)$, $(-2214/25,1307/5)$ and $(64599,-339569)$. All three readings must also be valid. In the first two intervals, $A_0(\tau)>101-212/5=293/5>0$; in the third,
+
+$$
+A_0(17)-A_0(\tau)=(17-\tau)\{12(17+\tau)-212\}>0,
+\qquad A_0(17)=-35.
+$$
+
+Hence all three $P_f$ values are nonzero; all three $P_g$ values have the same nonzero real parts. At the three positive roots of $K$, the full complex readings therefore agree exactly despite different initial multiplicities. The third time's large separation is a genuine feature of this permitted bank; no claim is made for a prescribed bounded time window or evenly spaced times.
+
+Finally, for any $a>0$ put $f_a(z)=a^4f(z/a)$ and $g_a(z)=a^4g(z/a)$, with heat families $a^4F_f(t/a^2,z/a)$ and its counterpart for $g$. At the same fixed height $y=a$ and the three times $a^2\tau_j$,
+
+$$
+P_{f_a}(a^2\tau_j,ia)=a^4P_f(\tau_j,i),\qquad
+h_{f_a}(a^2\tau_j,ia)=\frac{h_f(\tau_j,i)}a,
+$$
+
+and likewise for $g$. Scaling preserves the heat equation, initial real-rootedness, exact degree, multiplicity and nonzero denominators. Thus every positive height has one failing three-time bank; subsets exclude $n=0,1,2$, completing the exact threshold together with four-time sufficiency. This remains a guarantee over every valid bank: it neither says that every three-time bank fails nor provides a lower bound for designed, adaptive or noisy sampling.
+
+Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee; for exact quartics, varying heights at one fixed time or varying times at one fixed height both have universal threshold four. These use different information from the three-sample moving-time limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
