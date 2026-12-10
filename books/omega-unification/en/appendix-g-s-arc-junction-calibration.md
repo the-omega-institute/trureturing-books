@@ -158,3 +158,93 @@ $$
 $$
 
 On compact nondegenerate split ranges, a denominator clipped below at half its positive lower bound gives an $O(\varepsilon^{2/3})$ estimate of this ratio. The imported RH statement makes the exact ratio zero for the calibrated critical-line zeros. The geometric diagnostic retains that identity through a common frame rotation and clock change. On bounded $\beta$ ranges and large $|\gamma|$, a candidate off the line has a ratio of order $|1-2\beta|/\gamma^2$, the scale that the readout has to resolve. [Critical-line input and readouts](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
+
+## A split-independent angle and its prime readout {#s-arc-dihedral-prime}
+
+**MODEL / ARGUED.** Use the circular S split with radius parameter $R$ and ordered Bloch curvatures $a<b$. At the seam let $S$ be the unit Bloch vector, $T$ the common forward tangent and $N=S\times T$. Orient each circle-plane normal by traversal. A circle of signed geodesic curvature $k$ has normal $n_k=(kS+N)/\sqrt{1+k^2}$, since $n_k\times S$ is a positive multiple of $T$ and its signed offset divided by the plane-circle radius is $k$. If $\theta$ is the directed turn from $n_a$ to $n_b$ around $T$, then $0<\theta<\pi$ and
+
+$$
+\cot\theta=\frac{1+ab}{b-a}=\frac{R-R^{-1}}2,\qquad
+c:=n_a\cdot n_b=\cos\theta=\frac{R^2-1}{R^2+1}.
+$$
+
+The cross-product numerator in the sine is $(b-a)T$. The registered outer semicircle has flux magnitude $\pi R^2/(1+R^2)=\pi(1+c)/2$, so either S split yields the same outer flux through this pair of normals. The angle retains an oriented radial sign and removes the unknown split. It survives a common proper rotation and any increasing reparametrization of the arcs.
+
+Use the Cayley radius $R=|(\rho-1)/\rho|$ and write $\rho=1/2+u+i\gamma$, $B=\gamma^2+1/4$. Direct substitution gives
+
+$$
+c=-\frac{u}{B+u^2}.
+$$
+
+On the critical line the two circle planes are orthogonal. The frozen RH theorem puts every nontrivial zero on that line, so this angle is exactly a right angle for every ordinate in this calibration. In the strip comparison at fixed $|\gamma|\ge1$, $u\mapsto c$ is strictly decreasing and its derivative at zero is $-1/B$. The nearby signal has order $|u|/\gamma^2$. [Imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### Four positions in the exact circular model
+
+Use the marked seam and two ordered positions on one side and one on the other. For a position $X$ on side $e\in\{-1,1\}$ put $d=|X-S|$, $q_d=d/\sqrt{4-d^2}$ and $U=e[X-(S\cdot X)S]/|X-(S\cdot X)S|$. The circle equation gives $N\cdot X=k(1-S\cdot X)=kd^2/2$. On the near-seam branch the bearing satisfies $U=\sqrt{1-k^2q_d^2}\,T+e kq_d N$. For the two same-side points write $q_2>q_1$. The difference $q_2U_1-q_1U_2$ is a positive multiple of $T$ with norm at least $q_2-q_1$. Normalize this difference and then compute $N=S\times T$ and $k=e(N\cdot U)/q_d$ on either side. The formulas also cover a great-circle arm.
+
+On compact interior ranges of $R$ and the split, take all chord distances comparable to $h$ and the two same-side distances separated by a constant times $h$. When each position is perturbed by at most $\varepsilon\le c_0h^2$ for sufficiently small $c_0$, normalize the sphere reports first. The $q_d$ errors are $O(\varepsilon)$ and the bearing errors are $O(\varepsilon/h)$. The tangent numerator changes by $O(\varepsilon)$ and the normalized tangent changes by $O(\varepsilon/h)$. Both reconstructed curvatures and $c$ then have error $O(\varepsilon/h^2)$.
+
+Four reports are minimal among these designs with a seam reading and unspecified sample progress. With one interior reading per side, turn the candidate tangent through a small angle $\tau$ at $S$. If the two bearings had angles $\beta_e$ in the initial tangent frame, set $k_e(\tau)=e\sin(\beta_e-\tau)/q_e$, preserving the observed points. On the near-seam branch $\cos(\beta_e-\tau)>0$, so $k_+(\tau)$ strictly decreases and $k_-(\tau)$ strictly increases. The normal angle $\arctan k_+ -\arctan k_-$ changes. The variations stay in the circular S family locally, since $c$ recovers $R$ and $a=R-(1+R^2)/(2pR)$ then recovers the split $p$ with nonzero derivative. With both interior readings on one side, the other curvature can vary freely near the true configuration.
+
+This order is sharp for positions throughout a local chord window of radius $h$, under an unknown increasing clock. Fix any interior split and vary $R$ while holding the seam and its frame fixed. At signed chord coordinate $ed$, the exact position on the side of curvature $k$ is
+
+$$
+X=(1-d^2/2)S+e d\sqrt{1-(1+k^2)d^2/4}\,T+(kd^2/2)N.
+$$
+
+The position derivative in $R$ is uniformly $O(h^2)$ on the window. Since $dc/dR=4R/(1+R^2)^2$, two nearby radii separated by order $\min(1,\varepsilon/h^2)$ give that order of separation in $c$. Using signed chord as each route's clock makes the midpoint of the two position functions a common admissible record even for adaptive queries. At fixed $|\gamma|\ge1$, the resulting minimax order for $u$ on a compact substrip is $\min(1,B\varepsilon/h^2)$. This uses the exact circular model and the stated chord window.
+
+### Two quantum preparations and one isolated prime power
+
+Prepare one pure qubit with Bloch direction $n_a$ and one with direction $n_b$ in a shared, unknown orientation. Measuring the antisymmetric projector $(I-\mathrm{Swap})/2$ gives a singlet with probability
+
+$$
+q=\frac{1-c}{4}.
+$$
+
+Indeed the expectation of the swap is the squared overlap $(1+c)/2$. The spin-zero and spin-one representations of the common $SU(2)$ action are inequivalent and each occurs once. Hence the two outcomes of this measurement suffice to simulate every two-qubit common-rotation-invariant POVM by classical randomization. In particular the right angle gives singlet probability $1/4$.
+
+The singlet bit can choose between two fixed windows, each isolating the prime power $2$. In the positive-logarithm prime term $\mathcal P(g)=\sum_{n\ge2}\Lambda(n)n^{-1/2}g(\log n)$, use even smooth test windows
+
+$$
+g_i(t)=\phi(t-\ell_i)+\phi(t+\ell_i),\qquad
+\ell_0=\log 2,\quad \ell_1=\ell_0+d.
+$$
+
+Take a nonnegative even smooth bump supported in $[-r,r]$ with $\phi(0)=1$ and $\phi(d)=1/2$ for some $0<d<r$, and take $2r<\min(\log 2,\log(3/2))$. The prime terms are $\mathcal P(g_0)=\log 2/\sqrt2$ and $\mathcal P(g_1)=\mathcal P(g_0)/2$. These same values follow from the paired zero sums with the pole and gamma contributions accounted for, using the Guinand–Weil formula for the Fourier transforms of the windows. Compact smooth support gives rapid Fourier decay on the real line. RH supplies real ordinates for the spectral readings.
+
+Let $Y_i$ be the calibrated response of window $i$ in a common affine channel with positive gain, so $\Delta=Y_0-Y_1>0$. Use window $1$ upon a singlet and window $0$ otherwise. The resulting expectation $Y$ satisfies
+
+$$
+4Y-3Y_0-Y_1=\Delta c.
+$$
+
+The prepared geometry thus fixes the sign of a centered prime-window response. With deterministic errors of magnitude at most $E$ in each of the three reported expectations the error of this score is at most $8E$. The error box attains both extremes, so $8E<\Delta|c|$ is the sharp strict sign condition for this score. The three reports share one affine channel. [Prime-frequency windows in the explicit formula](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+### What the local native gates can read
+
+Apply the bilateral native words separately to each preparation and use only local Hopf measurements and classical control, with no shared entangled ancilla. Each joint outcome effect is then separable, even with adaptive controls. The singlet projector has a negative partial-transpose eigenvalue, so this class cannot implement the singlet bit. Both triplet and singlet probabilities are attainable by adding one standard CNOT to the two qubits. In the lab basis, CNOT maps the singlet to $|-\rangle_x\otimes|1\rangle_z$. A local $X$ measurement on the first and a local $Z$ measurement on the second, with that one outcome designated a singlet, give the desired projectors. Thus one entangling gate is necessary and sufficient in this extension of the model.
+
+The best local rotation-invariant substitute also has two outcomes. Choose an axis uniformly from an orthonormal triple, measure both directions along that axis, and retain just whether the outcomes are opposite. With $P_0,P_1$ the spin-zero and spin-one projectors, the same and opposite effects are $(2/3)P_1$ and $P_0+(1/3)P_1$. Indeed the same effect is $I/2+\sum_{\ell=1}^3 \sigma_\ell\otimes\sigma_\ell/6=(I+\mathrm{Swap})/3$. Any separable invariant effect has the form $E=e_0P_0+e_1P_1$ with $e_0\le 3e_1$ by partial-transpose positivity. It is $e_0$ times the opposite effect plus $(3e_1-e_0)/2$ times the same effect. Over any POVM those coefficients sum to one for each of the two parity effects. Hence the native parity record simulates every separable invariant POVM by classical randomization.
+
+For the native axis implementation, write $g=(1+i+j+k)/2$, with sign indices $7$ for $g$ and $0$ for $\bar g$, and encode the pair of indices as $8\ell+r$. The fixed Hopf analyzer gives the $i$ direction. Ordered words $(63,56)$ and $(7,0)$ have right product $1$ and left products $g^2,\bar g^2$, respectively. Pulling $i$ back through these products gives $j,k$. Use the same uniformly drawn axis on both independent preparations and erase the axis label at the parity output. The resulting opposite-bit probability is $(3-c)/6$, with Fisher information $1/9$ in $c$ at the right angle. Choosing window $1$ on the opposite result gives $2Y-Y_0-Y_1=\Delta c/3$, with a sharp strict sign condition $12E<\Delta|c|$ in the same error model. Thus the local native readout retains the sign while the optional joint operation improves its sensitivity. [Bilateral gate and endpoint conventions](appendix-g-s-arc-common-native-readout.md)
+
+### The information in several unregistered pairs
+
+Supply $m$ identical copies of each pure direction and let $j=m/2$. The directions occupy the two spin-$j$ symmetric spaces. In their tensor product the total spin $L$ ranges from zero to $m$, with each irreducible representation occurring once. Thus measuring $L$ suffices to simulate every rotation-invariant measurement on this state family. Equivalently measure $Z=\mathbf J_a\cdot\mathbf J_b$, which is an affine function of the total squared spin. Its expectation is $j^2c$. The unbiased readout $Z/j^2$ has variance
+
+$$
+\operatorname{Var}(Z/j^2)=\frac{2(1-c^2)}{m}+\frac{(1-c)^2}{m^2}.
+$$
+
+In a spin-$j$ coherent state with direction $n$, the ordered second moment of $J_r,J_s$ is $j^2n_rn_s+(j/2)(\delta_{rs}-n_rn_s+i\epsilon_{rst}n_t)$. Contract the two ordered moment matrices entry by entry and subtract $j^4c^2$ to get $j^3(1-c^2)+(j^2/4)(1-c)^2$. The Cauchy–Schwarz bound on the covariance of $Z/j^2$ with the likelihood score then gives $I_m(c)\ge1/\operatorname{Var}(Z/j^2)$ for the total-spin Fisher information.
+
+An upper bound follows by taking the two directions symmetrically at angles $\pm\theta/2$ about a fixed bisector, which is permitted because the measurement is rotation invariant. In the real spinor representation each single-qubit vector then has derivative norm $1/4$ in $\theta$ and zero inner product with its derivative. The pure-state Fisher bound for $2m$ qubits is $m/2$ in $\theta$, hence $m/[2(1-c^2)]$ in $c$. Combining gives
+
+$$
+\frac{1}{2(1-c^2)/m+(1-c)^2/m^2}\le I_m(c)\le\frac{m}{2(1-c^2)}.
+$$
+
+For fixed $-1<c<1$, total spin attains the asymptotic invariant information per copy pair. At the critical line the limit of $I_m(u)/m$ is $1/(2B^2)$. For $m=2$ put $x=(1+c)/2$. Coupling two spin-one states gives probabilities $(1-x)^2/3$, $(1-x^2)/2$, and $(1+4x+x^2)/6$ for $L=0,1,2$. To obtain them, align one spin to its highest weight and expand the other with squared weights $x^2,2x(1-x),(1-x)^2$. The three corresponding magnetic sectors have weights $(0,0,1)$, $(0,1/2,1/2)$, and $(1/3,1/2,1/6)$ across the total spins. Thus at $u=0$ this four-qubit block gives information $32/(39B^2)$, a factor $16/13$ over two separate singlet tests.
+
+At fixed $|\gamma|\ge1$, distinguishing $u=0$ from a given nonzero $u$ with both errors at most $1/3$ takes order $B^2/u^2$ independent preparations of each direction even allowing collective measurements. For the lower bound choose hypotheses with the first direction fixed and the second directions separated by $\alpha=|\arcsin c|$. The squared overlap of the two full pure states is $\cos^{2m}(\alpha/2)$. A measurement with the stated errors requires trace distance at least $1/3$, while the pure-state trace distance is at most $\sqrt{m}\,|\sin(\alpha/2)|$. For the matching upper bound, use independent singlet bits and a midpoint threshold with probability gap $|c|/4$. A standard bounded-variable tail estimate gives both errors at most $1/3$ with $O(c^{-2})$ pairs. The prime-window selection preserves this information when the selected window label is retained.
