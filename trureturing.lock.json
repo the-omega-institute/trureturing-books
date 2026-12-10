@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "59f5f1f5ffd5209b6a422d3a45e927ae9af6dfb5",
-  "pinned_at": "2026-12-10T01:34:11Z",
+  "commit": "571a15afc29a74f587b99b2522bb64eb71c8e0f6",
+  "pinned_at": "2026-12-10T02:40:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18364,8 +18364,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_frame_invariant",
       "kind": "theorem",
-      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
-      "line": 69,
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 73,
       "signature": "theorem address_masses_frame_invariant (ρ : StateMatrix) (p : Equiv.Perm Corner) (k : Slot) : addressMass (ρ.submatrix (transport p) (transport p)) k = addressMass ρ k",
       "axioms": [
         "Classical.choice",
@@ -18377,8 +18377,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_normalize",
       "kind": "theorem",
-      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
-      "line": 63,
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 67,
       "signature": "theorem address_masses_normalize (ρ : StateMatrix) (nonzero : denominator ρ ≠ 0) : (∑ k, addressMass ρ k) = 1",
       "axioms": [
         "Classical.choice",
@@ -37089,6 +37089,19 @@
       "statement_id": "sha256:837be18776eff3f0c272369d2d9c72810600807d2c7dc5386080915074d72b9a",
       "line": 451,
       "signature": "theorem sharp_normalized_flat_five_by_five_purity : IsGreatest {q : ℝ | ∃ B : Matrix Joint Joint ℝ, B.PosSemidef ∧ B.trace = 1 ∧ (∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) ∧ (B ^ 2).trace = q} ((89 : ℝ) / 625)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FiveByFiveMaximizerOrbit.maximal_flat_purity_same_special_orthogonal_orbit": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FiveByFiveMaximizerOrbit",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FiveByFiveMaximizerOrbit.maximal_flat_purity_same_special_orthogonal_orbit",
+      "kind": "theorem",
+      "statement_id": "sha256:1e3b7f968abb2d8e923a39151de313822e0650a614bcc9d6d163d809599cc574",
+      "line": 313,
+      "signature": "theorem maximal_flat_purity_same_special_orthogonal_orbit (B C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hC : C.PosSemidef) (hflatB : ∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (hflatC : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (hmaxB : (B ^ 2).trace = (89 : ℝ) / 625) (hmaxC : (C ^ 2).trace = (89 : ℝ) / 625) : ∃ P Q : Matrix (Fin 5) (Fin 5) ℝ, Pᵀ * P = 1 ∧ P.det = 1 ∧ Qᵀ * Q = 1 ∧ Q.det = 1 ∧ B = (P ⊗ₖ Q)ᵀ * C * (P ⊗ₖ Q)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
