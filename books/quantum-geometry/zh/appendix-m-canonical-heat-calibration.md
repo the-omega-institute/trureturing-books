@@ -1,0 +1,368 @@
+# 典范乘积的热读出与规范校准
+
+局部热碰撞给出重数的渐近信息；认证有限正时间的读数还需全局控制。本页先以可求和零点质量与漂移预算证明一次读出的分类，再以精确已知的指数规范和有效热时钟替换漂移界，最后说明固定高度的整条热路径为何仍会丧失一致的原始弦距噪声容限。所有结果均为手工推导，不附加 Lean 验证。
+
+## 用可求和零点质量替代次数上限 {#sec-appm-canonical-heat-budgets}
+
+[Riccati 极限](appendix-m-heat-pick-collisions.md#sec-appm-heat-riccati-multiplicity)需要逐芽的有效时间界。[按孤立间隙选择高度](appendix-m-quartic-heat-times.md#sec-appm-gap-calibrated-height)则在四次多项式中给出一次正时间读出的显式设计。推广到无穷乘积时，远处零点的总贡献和指数因子的漂移必须另行控制。下面给出包含热积分收敛性的完整手工推导，不附加 Lean 验证。
+
+以已知零点为原点，考虑实整函数
+
+$$
+\begin{aligned}
+F(z)&=Cz^m e^{az-bz^2}\prod_j(1-z/r_j)e^{z/r_j},\\
+&C\in\mathbb R\setminus\{0\},\quad m\in\mathbb Z_{\ge1},\quad a\in\mathbb R,\quad b\ge0,\\
+&r_j\in\mathbb R\setminus\{0\},\quad\sum_jr_j^{-2}<\infty.
+\end{aligned}
+$$
+
+乘积可有限或可数无穷；重复因子按重数计。其一阶典范因子局部一致收敛。全实零点是输入。对已知高度 $y>0$ 定义
+
+$$
+\begin{aligned}
+L_0&=F'(iy)/F(iy),&q_0&=-yL_0,&B&=|q_0|,\\
+S&=2b+m/y^2+\sum_j(r_j^2+y^2)^{-1},&A&=y^2S,\\
+T(y)&=2by^2+\sum_j\frac{y^2}{r_j^2+y^2}.&&&
+\end{aligned}
+$$
+
+假设已知共同常数 $K\ge1$，使每个候选都满足 $B\le K$。简单类要求 $m=1$ 且 $T(y)\le1/4$；重零点类只要求 $m\ge2$，不另限间隙或尾项，但仍须满足共同的 $B\le K$。使用正向热卷积
+
+$$
+\begin{aligned}
+P_F(t,z)&=\frac1{\sqrt{4\pi t}}\int_{\mathbb R}e^{-s^2/(4t)}F(z+s)\,ds,\\
+q_F(t,y)&=-y\frac{\partial_zP_F(t,iy)}{P_F(t,iy)},&
+0<t&\le\frac{y^2}{4096K^2}.
+\end{aligned}
+$$
+
+我们将证明 $P_F(t,\cdot)$ 为整函数、分母非零，且
+
+$$
+\begin{aligned}
+|q_F(t,y)-q_0|&<33/640<1/8,\\
+m=1,\ T(y)\le1/4&\Longrightarrow\operatorname{Im}q_F(t,y)<11/8,\\
+m\ge2&\Longrightarrow\operatorname{Im}q_F(t,y)>15/8.
+\end{aligned}
+$$
+
+因此以 $13/8$ 为阈值，一次读出即可区分承诺的两类；**归一化仿射坐标**内模小于 $1/4$ 的复加性误差仍保留标签。只须知道实际时间处于所示窗口，无须知道其精确值。常数只作充分界，不声称最优。
+
+**初始留数及可获取的预算。** 在实零点之外，逐项求导给出
+
+$$
+\begin{aligned}
+\frac{F'(z)}{F(z)}&=\frac mz+a-2bz+\sum_j\left(\frac1{z-r_j}+\frac1{r_j}\right),\\
+\operatorname{Im}q_0&=m+2by^2+\sum_j\frac{y^2}{r_j^2+y^2}=A=m+T(y),\\
+0<A&\le B\le K.
+\end{aligned}
+$$
+
+修正后的求和项为 $z/[r_j(z-r_j)]$，故在避开零点的紧集上绝对且一致收敛；不能把未修正的 $1/r_j$ 单独求和。简单类的初始虚部在 $[1,5/4]$ 内，重零点类至少为二。若独立估计给出 $2b+\sum_jr_j^{-2}\le C_{\rm tail}$，则 $T(y)\le C_{\rm tail}y^2$；当 $C_{\rm tail}>0$ 时，$y\le1/(2\sqrt{C_{\rm tail}})$ 足够。$C_{\rm tail}=0$ 时尾项为零。
+
+漂移预算也有不预先判定标签的充分证书。由 $|iy-r_j|\ge|r_j|$ 及同一修正级数，
+
+$$
+B\le m+|a|y+\left(2b+\sum_jr_j^{-2}\right)y^2.
+$$
+
+因此已知 $m\le M$、$|a|\le a_{\max}$ 和 $C_{\rm tail}$ 时，可取 $K=M+a_{\max}y+C_{\rm tail}y^2$。$M$ 是重数上界，并非简单或重零点的答案；也可直接使用独立的 $B$ 上界。定性有限性并不自动给出已知的共同数值证书。
+
+**全局乘积控制与水平方向漂移。** 由 $1+x\le e^x$ 应用于 $x=2\operatorname{Re}w+|w|^2\ge-1$ 得
+
+$$
+|1+w|\le\exp(\operatorname{Re}w+|w|^2/2).
+$$
+
+先取有限乘积，将每个线性因子在 $z_0=iy$ 处写成比值：原点因子为 $(1+\zeta/z_0)^m$，其余因子为 $(1+\zeta/(z_0-r_j))e^{\zeta/r_j}$。保留全部线性项为 $L_0\zeta$，并用 $-b\operatorname{Re}\zeta^2\le b|\zeta|^2$，得到
+
+$$
+\left|\frac{F(iy+\zeta)}{F(iy)}\right|
+\le\exp\left(\operatorname{Re}(L_0\zeta)+\frac S2|\zeta|^2\right).
+$$
+
+有限乘积的对数导数与平方和分别收敛，乘积局部一致收敛，故穷尽零点序列即可得到无穷乘积的同一界。这里始终保留修正后的级数。记 $L=F'/F$。对实 $w$，相减消去实线性项，得
+
+$$
+\begin{aligned}
+L(iy+w)-L_0&=-2bw-w\sum_r\frac1{(iy-r)(iy+w-r)},\\
+|iy-r|&\le(1+|w|/y)|iy+w-r|,\\
+|L(iy+w)-L_0|&\le S|w|(1+|w|/y).
+\end{aligned}
+$$
+
+求和包含 $m$ 个 $r=0$，其余零点仍按重数计。最后一步使用绝对收敛的逆平方和；改用逆一次方的绝对和可能发散。
+
+**高斯卷积及其导数。** 置 $u=t/y^2$，令 $v$ 为均值零、方差 $2u$ 的实高斯变量，并定义
+
+$$
+R(v)=F(iy+yv)/F(iy),\qquad W(v)=e^{B|v|+Av^2/2}.
+$$
+
+上述两界给出下列估计；第三式沿从零到 $v$ 的实线段积分第二式，并使用 $W$ 随 $|v|$ 单调增加：
+
+$$
+\begin{aligned}
+|R(v)|&\le W(v),\\
+|R'(v)|&\le[B+A|v|(1+|v|)]W(v),\\
+|R(v)-1|&\le[B|v|+(A/2)v^2+(A/3)|v|^3]W(v),\\
+\left|\frac{yF'(iy+yv)}{F(iy)}-yL_0R(v)\right|
+&\le A|v|(1+|v|)W(v).
+\end{aligned}
+$$
+
+因 $u\le1/(4096K^2)$、$A,B\le K$，有 $uA\le1/4096<1/8$。配方给出
+
+$$
+B|v|\le v^2/(16u)+4uB^2,\qquad (A/2)v^2\le v^2/(16u).
+$$
+
+乘入方差 $2u$ 的高斯密度，对每个整数 $k\ge0$ 得
+
+$$
+\mathbb E[|v|^kW(v)]\le c\,\mathbb E|V|^k,
+\qquad c=\sqrt2e^{4uB^2},\qquad V\sim N(0,4u).
+$$
+
+所需矩估计为 $\mathbb E|V|\le2\sqrt u$、$\mathbb E|V|^2=4u$、$\mathbb E|V|^3\le16u^{3/2}$。第一式由 Cauchy–Schwarz 得出；第三式由 $\mathbb EV^4=3(4u)^2$ 及 $\mathbb E|V|^3\le\sqrt{\mathbb EV^2\mathbb EV^4}=8\sqrt3u^{3/2}<16u^{3/2}$ 得出。
+
+热积分本身也须成立。全局乘积界在 $\zeta=s+\delta$、$\delta$ 遍历任意复紧集时提供高斯可积控制，因为 $2tS=2uA<1$。在该紧集外围的固定小圆上应用 Cauchy 公式，也得到复导数的可积控制。因此卷积为整函数，且可在积分下对 $z$ 求导。同一控制允许对热核求导与分部积分：边界项是多项式因子乘严格衰减的高斯。故 $\partial_tP_F=\partial_z^2P_F$，且 $t\downarrow0$ 时局部趋于 $F$。对多项式，高斯矩恰给出有限和 $e^{tD^2}F$。这是前文多项式读出的**正向热符号**；通常算术 $H_\tau$ 族的符号相反，识别时必须另外核对归一化及 $\tau=-t$。这里未使用正向热流保持实零点。
+
+**分母非零与统一误差。** 因 $4uB^2\le1/1024$，有 $c<3/2$；一个有理证书是 $\sqrt2<17/12$、$e^{1/1024}\le1024/1023$，两者乘积小于 $3/2$。令 $\eta=\mathbb E|R-1|$，由上述三阶矩控制得
+
+$$
+\begin{aligned}
+\eta&\le c[2B\sqrt u+2Au+(16/3)Au^{3/2}]\\
+&<\frac32\left(\frac1{32}+\frac1{2048}+\frac1{49152}\right)
+=\frac{1561}{32768}<\frac1{16}.
+\end{aligned}
+$$
+
+于是 $P_F(t,iy)/F(iy)=\mathbb ER$ 的模大于 $15/16$，特别地分母非零。中心化商恒等式及第四个估计给出
+
+$$
+\begin{aligned}
+q_F(t,y)-q_0
+&=-\frac{\mathbb E[yF'(iy+yv)/F(iy)-yL_0R(v)]}{\mathbb ER(v)},\\
+|\text{numerator}|&\le cA(2\sqrt u+4u)
+<\frac32\left(\frac1{32}+\frac1{1024}\right)=\frac{99}{2048},\\
+|q_F(t,y)-q_0|&<\frac{99/2048}{15/16}=\frac{33}{640}<\frac18.
+\end{aligned}
+$$
+
+结合初始虚部区间，即得所述端点、阈值与加性误差保证。这完成了包含无穷乘积和热积分步骤的证明。
+
+**射影误差和预算边界。** 对有限坐标，归一化弦距为
+
+$$
+d([\alpha:1],[\beta:1])=
+\frac{|\alpha-\beta|}{\sqrt{(1+|\alpha|^2)(1+|\beta|^2)}}.
+$$
+
+两类读数的模都小于 $K+1/8$，虚部差大于 $1/2$，即使实际时间在窗口内不同亦然。因此类间归一化弦距至少为 $1/[2(1+(K+1/8)^2)]$。由三角不等式，弦距误差小于 $1/[4(1+(K+1/8)^2)]$ 的射影观察点不能同时拟合两类，包括观察点为无穷远的情形。这是集合可识别性保证；显式虚部阈值适用的是其自身的仿射加性误差模型。
+
+三个算例说明预算的实质。
+
+1. 单有间隙不能在无次数上限时保证小尾项。$F(z)=z(z-\epsilon)^N$、$y=\epsilon/4$ 在零热时间给出 $\operatorname{Im}q_0=1+N/17\ge2$（$N\ge17$），尽管原点简单且有孤立间隙。这反驳从间隙直接推出无次数尾项界，未反驳一切估计方法。
+2. 零点几何不能控制热漂移。$F_a(z)=e^{az}z$ 的零点尾项及 $b$ 均为零，而
+
+   $$
+   P_{F_a}(t,z)=e^{az+a^2t}(z+2at),\qquad
+   \operatorname{Im}q_{F_a}(t,y)=\frac{y^2}{y^2+4a^2t^2}\longrightarrow0
+   \quad(|a|\to\infty).
+   $$
+
+   初始虚部却为一。指数共轭使评价点平移 $2at$，所以不能从本证明删去漂移控制；这未排除使用额外先验的其他推断法。
+3. 归一化余量不必在原始坐标中统一。取 $F=z$、$G=z^2$、共同 $K=2$、$t=uy^2$、$u=1/16384$。两者属于承诺的相反类别，归一化读数为 $i,ic$，其中 $c=2/(1-2u)>1$。原始记录的距离为
+
+   $$
+   d([i/y:1],[ic/y:1])=
+   \frac{y(c-1)}{\sqrt{(y^2+1)(y^2+c^2)}}<y\longrightarrow0.
+   $$
+
+   每个已知 $y>0$ 的对角归一化仍可逆；误差校准并不随 $y\downarrow0$ 一致。
+
+这确实包含无穷零点实例。$F=\sin z$、$G=\sin^2z$ 的一阶典范乘积经对称配对后有 $a=b=0$，初始读数虚部分别为 $y\coth y$、$2y\coth y$。当 $0<y\le1/4$ 时，由 $\sinh y\ge y$ 及 $(2k)!\ge2^k$，有 $y\coth y\le\cosh y\le1/(1-y^2/2)\le32/31$。简单类尾项小于 $1/4$，两者的 $B$ 都小于三，故共同 $K=3$ 适用。直接卷积给出
+
+$$
+P_F(t,z)=e^{-t}\sin z,\qquad
+P_G(t,z)=\frac{1-e^{-4t}\cos(2z)}2.
+$$
+
+## 精确校准指数因子与有效热时钟 {#sec-appm-calibrated-heat-gauge}
+
+漂移界并不是零点几何的推论。另一种可行设计是精确知道指数因子，并随它移动采样点。这改变了测量协议：以精确的 $a,b,t$、移动点和校准后的误差代替固定轴上的漂移预算，未从旧输入推出这些新数据。以下仍是完整手工推导，不附加 Lean 验证。
+
+把上面的函数写成 $F(z)=e^{az-bz^2}f(z)$，其中
+
+$$
+f(z)=Cz^m\prod_j(1-z/r_j)e^{z/r_j}.
+$$
+
+设共同已知预算为 $1\le m\le M$、$\sum_jr_j^{-2}\le C_0$，其中 $M$ 为正整数、$C_0\ge0$；$a\in\mathbb R$、$b\ge0$ 精确已知。对已知 $y>0$ 令
+
+$$
+K_0=M+C_0y^2,\qquad \tau_*=\frac{y^2}{4096K_0^2}.
+$$
+
+简单类要求 $m=1$ 且 $\sum_jy^2/(r_j^2+y^2)\le1/4$；重根类要求 $m\ge2$。两类都服从共同的 $M,C_0$ 预算。条件 $C_0y^2\le1/4$ 足以认证简单类的尾项约束。对精确已知的物理时间 $t>0$ 定义
+
+$$
+\begin{aligned}
+\Delta&=1+4bt,&s&=t/\Delta,&z_t&=\Delta iy-2at,\\
+P(t,z)&=P_F(t,z),&
+\widehat q(t)&=-y\left[\Delta\frac{\partial_zP(t,z_t)}{P(t,z_t)}-a+2bz_t\right].
+\end{aligned}
+$$
+
+只要 $s\le\tau_*$，热卷积是整函数，$P(t,z_t)\ne0$，且
+
+$$
+\begin{aligned}
+|\widehat q(t)-q_f(0,y)|&<33/640<1/8,&|\widehat q(t)|&<K_0+1/8,\\
+\text{简单类}&:\quad\operatorname{Im}\widehat q(t)<11/8,\\
+\text{重根类}&:\quad\operatorname{Im}\widehat q(t)>15/8.
+\end{aligned}
+$$
+
+这里 $q_f(0,y)=-yf'(iy)/f(iy)$。阈值 $13/8$ 容许校准坐标内模长小于 $1/4$ 的复加性误差。没有要求 $|a|$ 或 $b$ 小；代价是精确校准和移动测量。有效时间条件等价于
+
+$$
+\begin{cases}
+0<t\le\tau_* /(1-4b\tau_*),&4b\tau_*<1,\\
+\text{任意有限 }t>0,&4b\tau_*\ge1.
+\end{cases}
+$$
+
+等号处每个有限 $t$ 的有效时间都严格小于 $\tau_*$。全时间情形不声称能免费取得远处移动点的认证读数。
+
+**热积分的规范变换。** 对剥去指数因子的 $f$，前节的完整乘积估计给出
+
+$$
+\begin{aligned}
+L_f&=f'(iy)/f(iy),&S_f&=m/y^2+\sum_j(r_j^2+y^2)^{-1},\\
+|-yL_f|&\le K_0,&y^2S_f&\le K_0,\\
+\left|\frac{f(iy+\zeta)}{f(iy)}\right|
+&\le\exp\left(\operatorname{Re}(L_f\zeta)+S_f|\zeta|^2/2\right).
+\end{aligned}
+$$
+
+校正后的对数导数每一项模长不超过 $y/r_j^2$，故这里未拆开可能发散的一阶逆根和。因 $2sS_f\le1/(2048K_0)<1$，$P_f(s,\cdot)$ 存在且为整函数。对任意复紧集上的 $z$，$P_F(t,z)$ 的积分变量 $h$ 的绝对被积函数，其二次指数系数为
+
+$$
+-\frac1{4t}-b+\frac{S_f}2=-\frac{\Delta}{4t}+\frac{S_f}2<0.
+$$
+
+余项至多是依赖该紧集的 $O(|h|)+O(1)$。严格衰减的高斯函数控制积分；在稍大紧集上用 Cauchy 公式控制导数，即得整性和积分下求导。
+
+先取实数 $z$。配方并作实变量平移，令 $h_0=2t(a-2bz)/\Delta$，有
+
+$$
+\begin{aligned}
+-\frac{h^2}{4t}+a(z+h)-b(z+h)^2
+&=-\frac{\Delta(h-h_0)^2}{4t}+\frac{az-bz^2+a^2t}{\Delta},\\
+z+h_0&=\frac{z+2at}{\Delta}.
+\end{aligned}
+$$
+
+连同高斯归一化，这给出
+
+$$
+P_F(t,z)=\Delta^{-1/2}
+\exp\left(\frac{az-bz^2+a^2t}{\Delta}\right)
+P_f\left(s,\frac{z+2at}{\Delta}\right).
+$$
+
+$\Delta^{-1/2}$ 取正实根。两侧均为整函数，恒等定理把实轴上的等式延拓到全部复数；没有直接平移复积分路径。对空间变量求导，并在 $z_t$ 使用 $(z_t+2at)/\Delta=iy$，得到
+
+$$
+\begin{aligned}
+\frac{\partial_zP_F(t,z)}{P_F(t,z)}
+&=\frac{a-2bz}{\Delta}+\frac1\Delta
+\frac{\partial_zP_f(s,(z+2at)/\Delta)}{P_f(s,(z+2at)/\Delta)},\\
+\widehat q(t)&=q_f(s,y).
+\end{aligned}
+$$
+
+前节的完整高斯矩证明应用于 $f$ 和预算 $K_0$，给出相对分母偏差小于 $1561/32768<1/16$、中心化分子小于 $99/2048$，故分母非零且商误差小于 $33/640$。初始虚部为 $m+\sum_jy^2/(r_j^2+y^2)$，简单类在 $[1,5/4]$ 内，重根类至少为二；这证明全部分类结论。解不等式 $t/(1+4bt)\le\tau_*$ 就得到上述物理时间范围。本计算采用正向热号；与算术 $H_\tau$ 家族的规范及时间符号仍须另行比较。
+
+**原始误差必须随坐标校准。** 写
+
+$$
+q_{\rm raw}=-y\frac{\partial_zP(t,z_t)}{P(t,z_t)},\qquad
+c_t=y(a-2bz_t),\qquad \widehat q=\Delta q_{\rm raw}+c_t.
+$$
+
+$q_{\rm raw}$ 中小于 $1/(4\Delta)$ 的加性误差足够；若原始读数是 $-P_z/P$，则须小于 $1/(4y\Delta)$。此前固定轴设计只需知道时间落在窗口内，本移动设计需要精确的时间。若 $a,b,t$ 仅近似已知，还需控制采样点位移，不能只代入上面的代数误差界。
+
+在归一化弦距 $d$ 下，异类校准读数的距离大于
+
+$$
+\delta_0=\frac1{2(1+(K_0+1/8)^2)}.
+$$
+
+令 $B_t=\left(\begin{smallmatrix}\Delta&c_t\\0&1\end{smallmatrix}\right)$ 作用于射影坐标，$\kappa$ 为其欧氏奇异值条件数。楔积公式给出包括无穷远点在内的
+
+$$
+\begin{aligned}
+d(B_tx,B_tz)&\le\kappa d(x,z),\\
+\kappa&=\frac{\sigma_{\max}}{\sigma_{\min}}
+\le\frac{\Delta^2+|c_t|^2+1}{\Delta}=:\kappa_{\rm bd}.
+\end{aligned}
+$$
+
+第一式由 $|\det B_t|/\sigma_{\min}^2=\kappa$ 得到；第二式用 Frobenius 范数平方上界及 $|\det B_t|=\Delta$。将同一噪声记录推到校准坐标，再用三角不等式，得到原始射影坐标内小于 $\delta_0/(2\kappa_{\rm bd})$ 的充分误差预算。这个误差模型中两候选共享精确的校准数据。校准坐标的一致间隔并不提供原始坐标的一致间隔。
+
+## 固定高度全正时间路径的锐噪声障碍 {#sec-appm-whole-path-gauge-noise}
+
+即使在固定高度读取所有正热时间，若不控制指数因子与原始误差之间的关系，也没有类上一致的弦距噪声容限。只需一次与二次多项式：令 $a>0$，
+
+$$
+F_a(z)=e^{az}z,\qquad G_a(z)=e^{az}z^2.
+$$
+
+两者零点尾项为零，共享已知中心、重数上界二及相同的 $a$；零点分别单重与二重。高斯矩直接给出
+
+$$
+\begin{aligned}
+P_{F_a}(t,z)&=e^{az+a^2t}(z+2at),\\
+P_{G_a}(t,z)&=e^{az+a^2t}((z+2at)^2+2t).
+\end{aligned}
+$$
+
+在未移动的点 $iy$，令 $A=ay\ge8$、$u=t/y^2$、$w=2Au+i$，归一化原始读数为
+
+$$
+q_1=-A-1/w,\qquad q_2=-A-2w/(w^2+2u).
+$$
+
+由 $(2Au-1)^2\ge0$，对全部 $u\ge0$ 有
+
+$$
+v=\frac{2u}{|w|^2}=\frac{2u}{1+4A^2u^2}\le\frac1{2A}<1,
+\qquad R_A=\frac{1+1/(2A)}{1-1/(2A)}.
+$$
+
+因此所有分母均非零，并且
+
+$$
+\begin{aligned}
+|q_1+A|&\le1,&|q_2+A|&\le\frac2{1-1/(2A)}\le4,\\
+|q_2-q_1|&=\frac{|w^2-2u|}{|w|\,|w^2+2u|}
+\le\frac{R_A}{|w|}\le R_A.
+\end{aligned}
+$$
+
+令 $D_A=\sup_{t>0}d([q_1(t):1],[q_2(t):1])$。由两读数模长至少为 $A-4$ 得到上界；令 $t\downarrow0$，读数趋于 $-A+i,-A+2i$，得到下界：
+
+$$
+\frac1{\sqrt{(A^2+2)(A^2+5)}}\le D_A
+\le\frac{R_A}{1+(A-4)^2},\qquad
+\lim_{A\to\infty}A^2D_A=1.
+$$
+
+左右两界乘 $A^2$ 后都趋于一，所以平方阶及首项常数均锐。这个上确界包含任意早和任意晚的正时间。对任意拟议的一致正弦距容限，取足够大的 $A$，把 $q_1$ 的精确整条路径作为观察结果：它与简单候选的误差为零，与重根候选在每个时间的误差都低于该容限。因而无限多次固定高度读数也不能提供此类上一致的对抗噪声保证。这是稳定性障碍；没有声称无噪声路径完全相同。
+
+初始仿射读数差仍为一，塌缩发生在射影度量中。已知 $a$ 时，移动点 $iy-2at$ 可恢复剥去指数因子的读数，但原始射影噪声的换算仍承担上述条件数。精确已知规范、对规范给出数值界与认证原始误差是不同的获取要求。
+
+可求和质量和漂移控制替代了次数上限，但没有获取实际算术输入。应用于 $\Xi$ 的某个零点仍须给出该零点的精确位置、相容的典范归一化、已知尾项预算及漂移数值界或精确规范／时间校准，以及具有认证误差的读数。原有算术 RH 与狄利克雷 GRH 使用各自的冻结证据；这里没有新的实际零点单重性结论、独立算术 RH 证明或一般 Hecke、Dedekind、Artin GRH；实际零点单重性及这些一般推广仍为开放问题。有限多项式的[信息边界](appendix-m-heat-pick-collisions.md#sec-appm-fixed-time-degree-bound)保留其不同的先验条件。
