@@ -89,3 +89,68 @@ The last bound permits common-frame reconstruction from the ordered endpoint pai
 Reject the direct route as soon as its plane score magnitude exceeds $\delta/2$. Reject the two-letter family if a reading has score magnitude above $\delta/2$ for all its leg planes. If $53\eta<\delta/4$, progressively finer dyadic time samples eventually reach a witness neighborhood by continuity, with no false rejection. This terminates for each individual continuous increasing clock. If the spinor speed is bounded by $V$, Hopf speed is at most $2V$. A uniform time mesh of spacing at most $\delta/(4V)$ then suffices by taking the nearest time to the witness. Arbitrarily flexible clocks give no uniform finite query budget at positive noise. Along the transcript where every queried interior time reports the start, both routes can stay within the noise tolerance until the last such time and then complete the remaining progress before the common terminal time.
 
 Each plane score with a nonzero normal can also be implemented by comparing the observed vector to the normal direction through the prime-two window pair. The calibrated additive offset is the same plane constant used above. Under the frozen RH input the window values agree with the paired critical-line spectral readings. The score therefore transfers the continuous geometric witness to the isolated prime power through the same invariant comparison. [Prime-window calibration](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
+
+## Native subdivisions in the induced arc-body metric {#native-induced-subdivision}
+
+**MODEL / ARGUED / CERT.** Fix the signed axial normal coordinate to be the real quaternion coordinate. Set $a=1/\sqrt2$ and write the unit Gauss normal as $(\sin\lambda,\cos\lambda\,\omega)$ with $\omega\in S^2$ and $|\lambda|<\pi/4$. Twice the induced metric is $d\lambda^2+f(\lambda)^2d\Omega^2$, where $f=\cos\lambda-a$. In this section lengths and angular momenta use this rescaled metric unless stated otherwise. First ask which exact, positive-length round subdivisions keep their whole inverse-Gauss trace as an induced geodesic.
+
+### Classification in the fixed body frame
+
+The common-arc criterion leaves a waist great circle or a pure meridian. In fact, at round unit speed the angular momentum $h=\cos^2\lambda\,\dot\varphi$ is constant. For $c=\cos\lambda$, the squared Clairaut momentum computed on the inverse-Gauss trace is
+
+$$
+p^2(c)=\frac{h^2(c-a)^4}{c^4-h^2(2ac-a^2)} .
+$$
+
+For nonzero $h$ and varying $c$ this cannot be constant, by comparing the cubic coefficients after clearing the denominator. A great circle of constant latitude lies on the waist, and $h=0$ gives a meridian. [Common arcs in the induced metric](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-short-leg-clock)
+
+Use the positive-product round subdivision normal form from the native continuous comparison. Both factors of the target are sent to $g=(1+i+j+k)/2$ and both first factors to $u=(1+i+j-k)/2$. The canonical maps on the pure imaginary space are $Gv=(v_3,v_1,v_2)$ and $Uv=(v_2,-v_3,-v_1)$. An exact subdivision satisfies $Uv=\alpha v+\beta Gv$ with $\alpha,\beta>0$. For $s=\alpha+\beta\in(1,2]$ its endpoint dot product is
+
+$$
+v\cdot Gv=1-\frac{s^2-1}{2\alpha\beta}
+         =\frac{1-2s-s^2}{2(s^2+s+1)}\in[-1/2,-1/3).
+$$
+
+Every such arc has length greater than $\pi/2$ in the round normal metric. A connected regular meridian segment has normal length less than $\pi/2$, so any common arc here must lie on the waist. The negative-product word is two copies of the inverse target and has no positive-length round subdivision. [Signed subdivision normal form](#native-continuous-hopf)
+
+The conjugating rotations for each ordered target and first-factor pair are unique signed coordinate permutations of determinant one. The sign triples agree in two entries, so their sum and difference specify the two perpendicular lines, with their orientations and cross product fixing the rotation. There are 24 ordered pairs on each side and all 24 rotations occur. If the two canonicalizing spin lifts are $L,R$, the physical axial normal becomes $m=L\bar R$ in the canonical coordinates. The waist condition for the canonical plane $\operatorname{span}(v,Gv)$ is orthogonality to $\Im m$. If $m$ is real every subdivision plane satisfies it.
+
+The nonzero imaginary axes of the possible $m$ range over thirteen unoriented lines. For a representative $d$, the waist condition puts $v$ in the joint kernel of the three rows $d^\mathsf T,d^\mathsf TG,d^\mathsf TU$. Up to an arbitrary scale the nonzero cases are as follows.
+
+| Axis $d$ | Kernel vector $v$ | Relation for $Uv$ |
+|---|---|---|
+| $(0,1,-1)$ | $(1,1,1)$ | $Gv=v$ |
+| $(1,0,1)$ | $(-1,-1,1)$ | $v$ |
+| $(1,1,0)$ | $(-1,1,1)$ | $Gv$ |
+| $(1,-1,1)$ | $(1,1,0)$ | $v-Gv$ |
+| $(1,1,-1)$ | $(0,1,1)$ | $Gv-v$ |
+| $(1,1,1)$ | $(-1,0,1)$ | $v+Gv$ |
+
+The remaining seven axes have zero kernel. Only the axis of $g$ admits a positive subdivision. If the canonicalizing rotations agree, the two original target factors and the two first factors agree between left and right. If the relative rotation has axis $g$, it is one of the two nontrivial trigonally symmetric rotations about $g$, and the original target factors still agree with each other. Conversely, when the two target factors agree, the relative rotation fixes $g$. This gives exactly 72 of the 576 positive-product factorizations admitting a positive-length inverse-Gauss subdivision that is a physical geodesic. In 24, the first factors also agree and the whole round subdivision locus survives. In 48, the first factors differ and only the two antipodal midpoints in the canonical normal form survive.
+
+These waist arcs are globally shortest. In the band $|\lambda|\le\pi f(0)/2$, convexity of $1-\cos$ gives $f(\lambda)\ge f(0)\cos(\lambda/f(0))$. The map to the round sphere of radius $f(0)$ preserving $\lambda$ as meridian distance and preserving $\omega$ decreases length. It bounds length from below by the usual short waist arc distance, attained by the waist arc. A path leaving the band and returning costs at least $\pi f(0)$ in latitude travel alone. The short waist arc is unique since the round comparison has a unique minimizing arc for angular distance below $\pi$. At literal addresses $30030$ and $462\to910$, the waist pilot $(i-k)/\sqrt2$ gives two sublegs each of original metric length $\pi(1/\sqrt2-1/2)/3$. At the same speed they and the single leg have the same elapsed and proper times in the static product model.
+
+### An oblique induced geodesic can still contain the native intermediate vertex
+
+For the literal target $6006$ and the word $154\to2730$, take the equal-norm integer representatives
+
+$$
+x=(1,1,-1,-1),\quad y=(0,0,0,-2),\quad z=(-1,-1,1,-1).
+$$
+
+Their normalized normals satisfy $y=x+z$ after the common normalization. Multiplication on the left by $(1+i)/\sqrt2$ gives the canonical midpoint example. The original endpoints have latitudes $\pm b$, with $b=\pi/6$, and their angular directions have separation $\varphi=\arccos(-1/3)$. The intermediate angular direction bisects their unique short angular arc at latitude zero. The direct normal great circle is tilted and remains inside the belt, since the maximum absolute axial coordinate on its circle is $1/\sqrt3$. Its inverse-Gauss image has nonconstant physical Clairaut momentum.
+
+The actual minimizing geodesic between these endpoints is unique and still passes through the indicated intermediate vertex. A competitor interpolating latitude and azimuth linearly has length at most $\sqrt{(\pi/3)^2+(f(0)\varphi)^2}<\pi\sqrt{13}/9<\pi/2$. Touching either tip requires at least $\pi/2$ of latitude travel. A shortest path exists in the compact completed length space and therefore stays in the regular belt in this case. Its angular variation equals $\varphi$, since any longer angular track can be replaced by the unique shorter great-circle angular track at the same fractional progress, shortening the full path.
+
+If the minimizer turns in latitude, write its conserved momentum as $p=f(\lambda_*)\le f(b)$ at the turning point. The angular advance includes twice the integral from $0$ to $|\lambda_*|$ of $p/[f\sqrt{f^2-p^2}]$. Using $|f'|\le1/\sqrt2$ gives the lower bound $2\sqrt2\arccos(p/f(0))$. Since $f(b)/f(0)<1/\sqrt2$, this is greater than $\pi/\sqrt2>2\pi/3>\varphi$. Hence the minimizing latitude is monotone. For the monotone solution the angular advance $2\int_0^b p/[f\sqrt{f^2-p^2}]\,d\lambda$ is strictly increasing in $p$. This proves uniqueness. Its even integrand makes the waist crossing exactly the angular midpoint. The two native sublegs can therefore use the corresponding portions of this unique actual geodesic, with equal lengths and the same signed geometric path as their direct actual geodesic. This result concerns the native vertices and the induced geodesic chosen between them. The inverse-Gauss image of the round trace is a different curve.
+
+### A prime-window test of the oblique correction
+
+The rescaled Clairaut momentum at a point is $f(\lambda)$ times the signed dot of the physical unit tangent with the local angular unit tangent. Both tangents can be expressed in their common three-dimensional orthonormal frame. The local parity construction reads that dot through the two windows isolating prime $2$. Measure at the first endpoint and the waist. On the actual geodesic the two reconstructed momenta coincide. On the inverse-Gauss normal arc $h^2=2/3$, and the squared momenta are
+
+$$
+p_{\rm waist}^2=(2-\sqrt2)^3/16,\qquad
+p_{\rm end}^2=(374-152\sqrt6)/313.
+$$
+
+In the forward angular convention $p_{\rm waist}-p_{\rm end}>19/500$. Thus an absolute error below $19/1000$ in the difference resolves the two path prescriptions, even if they are assigned the same total elapsed time. With a uniform error bound $\epsilon$ on each decoded tangent dot, the error in that difference is at most $(f(0)+f(b))\epsilon$. RH supplies the critical-line zero representation of the window expectations. The geometric contrast is between the induced minimum and the inverse-Gauss continuation. Both gate counts still share the same minimum in this example. [Prime-two dot-product calibration](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
