@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "695e5e06d097642428557ec72636e1737e4e7b31",
-  "pinned_at": "2026-12-10T02:23:04Z",
+  "commit": "f4c8ee622ec874cbeb23e96ca81796119e63592f",
+  "pinned_at": "2026-12-10T03:01:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20436,6 +20436,19 @@
       "statement_id": "sha256:19a2f73041329731fa4d98c3fad49afe153810609a4335e68ce7601add4f9bd8",
       "line": 60,
       "signature": "public theorem weak_inner_product_defect : let observe : (p : Problem.{u}) → p.K → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/WeightedHermitianFlux.weighted_probability_derivative": {
+      "module": "D5/S3/HilbertOperators/WeightedHermitianFlux",
+      "name": "D5.S3.HilbertOperators.WeightedHermitianFlux.weighted_probability_derivative",
+      "kind": "theorem",
+      "statement_id": "sha256:07657d8eb42488b85bcb121d0c85048b2d37bdf829a057c5f5a3f8252fb9093c",
+      "line": 59,
+      "signature": "public theorem weighted_probability_derivative : let observe : Problem.{u} → ℝ → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
