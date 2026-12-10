@@ -235,6 +235,37 @@ Set $s=1-u$, $c=1-b$ and $L=b^2(2-b)$. The outer summand in the transformed cost
 
 The curvature formula and the saturation criterion together give strictly negative curvature at every interior share away from the tie. In particular, at $t=1$ it is strictly negative when $\eta\ne\eta_\star$.
 
+The phase defect also determines the rate at which the curvature approaches zero. Keep the scale and the share fixed while varying the tolerance ratio. For each legal ratio and interior share, select an actual minimizing design. Such designs exist by the attainment result in [@thm-app-m-nyman-anchor-share-saturation].
+
+::: {.theorem #thm-app-m-nyman-saturation-curvature-rate title="Quadratic vanishing at the saturation tie" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturationCurvatureRate.weighted_anchor_share_saturation_curvature_rate"}
+Fix $\gamma>0$, $0<t\le1$ and $0<p<1$. For any choice of minimizing designs over $0<x<y\le1$ at all $0<\eta\le1$ and interior shares, let $a(\eta)$ be the chosen inner depth at share $p$, and let $m_\eta$ be the attained cost as a function of the share. Put
+$$
+v=\sqrt{(1-\sqrt{1-t})/2},\quad x_c=\frac{v}{1+v},\quad
+a_c=1-\sqrt{1-tx_c},\quad
+\eta_0=K(v)^{-1/3},\quad \delta(\eta)=1-\eta^3 K(v).
+$$
+With $F_\eta$ denoting the endpoint cost in the depth coordinate at tolerance weight $q=\gamma\eta^3$, define
+$$
+q_0=\gamma\eta_0^3,\qquad H_0=\partial_u^2F_{\eta_0}(p,a_c),\qquad
+C=\frac{2(1-a_c)}{t}\frac{(8-2t)\gamma(1-v^2)}{(1-x_c)^2}.
+$$
+Then $0<\eta_0<1$, $\delta(\eta_0)=0$, $0<a_c<1-\sqrt{1-t}$ and $a(\eta_0)=a_c$. The Hessian $H_0$ is positive. The limits through legal $\eta\ne\eta_0$ from both sides are
+$$
+\lim_{\eta\to\eta_0}\frac{a(\eta)-a_c}{\delta(\eta)}=-\frac{C}{H_0},
+\qquad
+\lim_{\eta\to\eta_0}\frac{-m_\eta''(p)}{\delta(\eta)^2}
+=\frac{q_0^2\bigl(CD''(a_c)\bigr)^2}{H_0^3}>0.
+$$
+:::
+
+::: proof
+Write $G_\eta(u)=\partial_u F_\eta(p,u)$. The exact critical gradient is $G_\eta(a_c)=C\delta(\eta)$. At the tie $G_{\eta_0}(a_c)=0$ and $G_{\eta_0}'(a_c)=H_0>0$. At any two legal depths bracketing $a_c$, the tie gradient has strict opposite signs. Those signs persist for nearby $\eta$, so strict gradient monotonicity puts the actual stationary depth between the two test depths. Thus $a(\eta)\to a_c$.
+
+The affine dependence on $q$ gives $G_\eta=G_{\eta_0}+\delta(\eta)B$, with $B=G_0-G_{\eta_0}$ and $B(a_c)=C$. At $a(\eta)$ the left side vanishes. Dividing by the secant slope of $G_{\eta_0}$ from $a_c$ to $a(\eta)$ gives the displacement limit. Since $D'(a_c)=0$ and $D''(a_c)>0$, the corresponding secant slope of $D'$ gives $D'(a(\eta))/\delta(\eta)\to -CD''(a_c)/H_0$. The depth Hessian at the optimum tends to $H_0$, so the curvature formula supplies the second limit. The full proof is checked by the Lean kernel.
+:::
+
+The convergence is for each fixed scale, including $t=1$, and each fixed interior share. The coefficient measures the response to the signed phase defect at that scale.
+
 ### Sharp cost gain from transferring tolerance
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="Sharp uniform gain in the original weighted cost" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}
