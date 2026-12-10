@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5f1bb01d92f79c036c93b564d2a7931573620ef4",
-  "pinned_at": "2026-12-10T17:28:52Z",
+  "commit": "abfb7e0644020fa28124234a53baf06c8c135c10",
+  "pinned_at": "2026-12-10T18:03:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18418,7 +18418,7 @@
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
       "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.arrivalRadius_increases",
       "kind": "theorem",
-      "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
+      "statement_id": "sha256:729cfae43ed73674f8ea1c31b2ba8f8a9e5c65a05439b95c416cdfb815f61440",
       "line": 425,
       "signature": "theorem arrivalRadius_increases {η : ℝ} (hη : 1 < η) : StrictMono (arrivalRadius η) ∧ Tendsto (arrivalRadius η) atTop (𝓝 π)",
       "axioms": [
@@ -18431,7 +18431,7 @@
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
       "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.first_inner_entry",
       "kind": "theorem",
-      "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
+      "statement_id": "sha256:729cfae43ed73674f8ea1c31b2ba8f8a9e5c65a05439b95c416cdfb815f61440",
       "line": 516,
       "signature": "theorem first_inner_entry {η r : ℝ} (hη : 1 < η) (k : ℕ) (hr : r ∈ Ioo (arrivalRadius η k) (arrivalRadius η (k+1))) : (∀ n < k, reversalRadius η < (radialStep η)^[n] r) ∧ (∀ n, (radialStep η)^[k+n] r ∈ Ioo 0 (reversalRadius η))",
       "axioms": [
@@ -18444,7 +18444,7 @@
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
       "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.first_south_iff",
       "kind": "theorem",
-      "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
+      "statement_id": "sha256:729cfae43ed73674f8ea1c31b2ba8f8a9e5c65a05439b95c416cdfb815f61440",
       "line": 570,
       "signature": "theorem first_south_iff {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 1 < η) (k : ℕ) : ((step p η)^[k] x = -p ∧ ∀ n < k, (step p η)^[n] x ≠ -p) ↔ radius p x = arrivalRadius η k",
       "axioms": [
@@ -18457,7 +18457,7 @@
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
       "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.outerStep_bijective",
       "kind": "theorem",
-      "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
+      "statement_id": "sha256:729cfae43ed73674f8ea1c31b2ba8f8a9e5c65a05439b95c416cdfb815f61440",
       "line": 354,
       "signature": "theorem outerStep_bijective {η : ℝ} (hη : 1 < η) : StrictMonoOn (outerStep η) (Icc (reversalRadius η) π) ∧ BijOn (outerStep η) (Icc (reversalRadius η) π) (Icc 0 π)",
       "axioms": [
@@ -18470,7 +18470,7 @@
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
       "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.radialStep_lt_self",
       "kind": "theorem",
-      "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
+      "statement_id": "sha256:729cfae43ed73674f8ea1c31b2ba8f8a9e5c65a05439b95c416cdfb815f61440",
       "line": 150,
       "signature": "theorem radialStep_lt_self {η r : ℝ} (hη : 0 < η) (h₂ : η ≤ 2) (hr : r ∈ Ioo 0 π) : radialStep η r < r",
       "axioms": [
@@ -18483,7 +18483,7 @@
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
       "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.step_meridian",
       "kind": "theorem",
-      "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
+      "statement_id": "sha256:729cfae43ed73674f8ea1c31b2ba8f8a9e5c65a05439b95c416cdfb815f61440",
       "line": 59,
       "signature": "theorem step_meridian {p u : E} (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫_ℝ = 0) (η r : ℝ) : step p η (meridian p u r) = meridian p u (r - turning η r)",
       "axioms": [
@@ -18496,7 +18496,7 @@
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
       "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.supercritical_basin",
       "kind": "theorem",
-      "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
+      "statement_id": "sha256:729cfae43ed73674f8ea1c31b2ba8f8a9e5c65a05439b95c416cdfb815f61440",
       "line": 899,
       "signature": "theorem supercritical_basin {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 2 < η) : (∃ k : ℕ, radius p x = arrivalRadius η k ∧ (step p η)^[k] x = -p ∧ ∀ n < k, (step p η)^[n] x ≠ -p) ∨ (∃ (k : ℕ) (u : E), ‖u‖ = 1 ∧ ⟪p, u⟫_ℝ = 0 ∧ x = meridian p u (radius p x) ∧ radius p x ∈ Ioo (arrivalRadius η k) (arrivalRadius η (k+1)) ∧ (∀ n < k, reversalRadius η < radius p ((step p η)^[n] x)) ∧ (∀ n, radius p ((step p η)^[k+n] x) ∈ Ioo 0 (reversalRadius η)) ∧ Tendsto (fun n : ℕ => radius p ((step p η)^[n] x)) atTop (𝓝 (criticalRadius η)) ∧ let c",
       "axioms": [
@@ -18509,7 +18509,7 @@
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
       "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.tendsto_south",
       "kind": "theorem",
-      "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
+      "statement_id": "sha256:729cfae43ed73674f8ea1c31b2ba8f8a9e5c65a05439b95c416cdfb815f61440",
       "line": 317,
       "signature": "theorem tendsto_south {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 0 < η) (h₂ : η ≤ 2) : Tendsto (fun n : ℕ => (step p η)^[n] x) atTop (𝓝 (-p))",
       "axioms": [
@@ -18603,6 +18603,19 @@
       "statement_id": "sha256:aa5c3717475ca74bd4df4f6cbb3e6046db10d6bd5b36c8806434459b6e440125",
       "line": 445,
       "signature": "theorem universal_descent_iff {p : E} (hp : ‖p‖ = 1) {η : ℝ} (hη : 0 < η) : (∀ x : E, ‖x‖ = 1 → x ≠ p → x ≠ -p → ⟪p, step p η x⟫_ℝ < ⟪p, x⟫_ℝ) ↔ η ≤ 2 ∨ ¬ ∃ u : E, ‖u‖ = 1 ∧ ⟪p, u⟫_ℝ = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightTwoCycleRate.supercritical_orbit_rate": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightTwoCycleRate",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightTwoCycleRate.supercritical_orbit_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:3c07e400b02428264a2b23345c295538ab9e17249d1c245ab0fef85a261e36c5",
+      "line": 514,
+      "signature": "theorem supercritical_orbit_rate {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 2 < η) (hbasin : ∀ k, radius p x ≠ arrivalRadius η k) : let X",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -41374,11 +41387,50 @@
         "propext"
       ]
     },
+    "D5/S3/Topology/Measures/SphericalFourthStrictTail.isGreatest_strict_tail_iff": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthStrictTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthStrictTail.isGreatest_strict_tail_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:ac8d877595d86f702b8972f7754490518e0286dbb30db6cb47f7d2a2f9d93d48",
+      "line": 647,
+      "signature": "theorem isGreatest_strict_tail_iff {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) {c r : ℝ} (hc : c ∈ Icc (1 / (d : ℝ)) 1) (hr : StrictBoundary d t c r) : IsGreatest {p | ∃ μ : Measure (Fin d → ℝ), SphereLaw μ ∧ (d : ℝ) * (∫ x, (x i)^4 ∂μ) = c ∧ strictTail μ i t = p} (r / (d : ℝ)) ↔ t = 1 ∨ c = 1 / (d : ℝ) ∨ c = 1 ∨ c ∈ Ioo (strictPlateauStart d t) (upperEnergy t (strictMaxCount d t))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthStrictTail.isLUB_strict_tail": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthStrictTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthStrictTail.isLUB_strict_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:ac8d877595d86f702b8972f7754490518e0286dbb30db6cb47f7d2a2f9d93d48",
+      "line": 88,
+      "signature": "theorem isLUB_strict_tail {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) {c : ℝ} (hc : c ∈ Icc (1 / (d : ℝ)) 1) : IsLUB {p | ∃ μ : Measure (Fin d → ℝ), SphereLaw μ ∧ (d : ℝ) * (∫ x, (x i)^4 ∂μ) = c ∧ strictTail μ i t = p} (sSup (insert 0 {p | ∃ u ∈ Ioc t 1, ∃ r, Boundary d u c r ∧ p = r / (d : ℝ)}))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthStrictTail.sharp_strict_tail": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthStrictTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthStrictTail.sharp_strict_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:ac8d877595d86f702b8972f7754490518e0286dbb30db6cb47f7d2a2f9d93d48",
+      "line": 416,
+      "signature": "theorem sharp_strict_tail {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) {c : ℝ} (hc : c ∈ Icc (1 / (d : ℝ)) 1) : (∃ r, StrictBoundary d t c r) ∧ ∀ r, StrictBoundary d t c r → IsLUB {p | ∃ μ : Measure (Fin d → ℝ), SphereLaw μ ∧ (d : ℝ) * (∫ x, (x i)^4 ∂μ) = c ∧ strictTail μ i t = p} (r / (d : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Topology/Measures/SphericalFourthTail.sharp_closed_tail": {
       "module": "D5/S3/Topology/Measures/SphericalFourthTail",
       "name": "D5.S3.Topology.Measures.SphericalFourthTail.sharp_closed_tail",
       "kind": "theorem",
-      "statement_id": "sha256:2d45456b488b5c7e73bc26fdf98dc7a81d0eff4ae42987f5e8e03dbd182d52c4",
+      "statement_id": "sha256:fa6ac1df65516e1a836b1f04b19dfe175cab92fcaca7625a1d77a054c53b0d05",
       "line": 763,
       "signature": "theorem sharp_closed_tail {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) (c : ℝ) : (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → c ∈ Icc (1/(d : ℝ)) 1) ∧ (c ∈ Icc (1/(d : ℝ)) 1 → ∃ r, Boundary d t c r) ∧ ∀ r, Boundary d t c r → (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → tail μ i t ≤ r/(d : ℝ)) ∧ (∃ (a b : Fin d → ℝ) (w : ℝ), (∑ j, (a j)^2) = 1 ∧ (∑ j, (b j)^2) = 1 ∧ w ∈ Icc (0 : ℝ) 1 ∧ let μ",
       "axioms": [
