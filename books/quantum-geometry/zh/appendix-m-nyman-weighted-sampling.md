@@ -96,6 +96,37 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+### 由外侧导数给出的误差界
+
+::: {.theorem #thm-app-m-nyman-outer-residual title="导数残差控制阈值误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterResidual.weighted_outer_residual"}
+仍设 $\alpha>\gamma\ge0$ 且 $\beta>0$。令 $G(b)=\partial_b F(X(b),b)$，并令 $b_*$ 为其内点零点。对任意 $0<b_1<b_2<1$，
+$$
+G(b_2)-G(b_1)\ge\frac{27\beta}{8}(b_2-b_1).
+$$
+因此，对每个 $0<b<1$，
+$$
+|b-b_*|\le\frac{8|G(b)|}{27\beta},
+\qquad
+|b(2-b)-b_*(2-b_*)|\le\frac{16|G(b)|}{27\beta}.
+$$
+:::
+
+::: proof
+记内侧权重项为 $W$。展开 $(3a-2b)^2(3a+b)\ge0$ 可得 $a^2(b-a)\le4b^3/27$。分母其余正因子的乘积至多为四，分子至少为 $3\beta$，因此合法三角形上 $W\ge81\beta/16$。
+
+函数 $-\log x-x^2/2$ 在 $0<x\le1$ 上凸。将其对 $a$ 使用两次，对 $b-a$ 使用一次，再用恒等式
+$$
+a^2+\tfrac12(b-a)^2=\tfrac32(a-b/3)^2+\tfrac13 b^2
+$$
+可知 $\log W-b^2/3$ 凸。其余对数项在合法三角形上也凸。在线段上取端点权重 $\theta$ 和 $1-\theta$，得到至少为 $\theta(1-\theta)(b_2-b_1)^2/3$ 的对数 Jensen 差。结合 $e^x\ge1+x$ 与 $W\ge81\beta/16$，可得 $W-(27\beta/16)b^2$ 凸。加上其余权重的凸性贡献后，$F$ 减同一二次项也凸。
+
+沿连接两个 $(X(b_i),b_i)$ 的线段，端点处的内侧偏导均为零。比较 $F-(27\beta/16)b^2$ 沿线段的端点导数即得斜率下界。再与零点 $b_*$ 比较，并用 $|b(2-b)-b_*(2-b_*)|=|b-b_*|(2-b-b_*)$，即得两个误差界。
+
+完整证明由 Lean 内核核验。
+:::
+
+估计使用在实际取到的内侧最小点处求得的精确偏导。若替换为近似值 $\widehat G$，独立的求值误差界 $|\widehat G-G(b)|\le\varepsilon$ 可给出物理误差界 $16(|\widehat G|+\varepsilon)/(27\beta)$。如何取得该求值误差界，以及均匀斜率系数的最优值，仍是两个待解问题。
+
 ## 精确内读数
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
