@@ -135,3 +135,41 @@ Here $E(g+g_*)\le2E(g)+2E(g_*)\le4c_*+2\delta$. By Kantorovich duality with one-
 ### The rescaled arithmetic optimizer
 
 For the asymptotically optimal kernels $K_j$, the laws of $X_j/r_j$ are tight by their moments at most one. Every weak limit $P$ is even and has first absolute moment at most one. If its characteristic function were nonzero at any $s>c_*$, the prime-band lower bound of the exponent theorem with $u_0=s/r_j$ would force a lower exponent at least $s/2>c_*/2$ along that subsequence. Hence the characteristic support of $P$ lies in $[-c_*,c_*]$. Its dilation by $c_*$ has characteristic support in $[-1,1]$ and moment at most $c_*$. Fourier inversion gives its continuous density. The unique moment minimizer therefore identifies this dilation with $K_*\,dx$. Every convergent subsequence has this same rescaled limit, yielding weak convergence of the laws of $c_*X_j/r_j$. Lower semicontinuity of the moment and the common upper bound $c_*$ give moment convergence to $c_*$. Weak convergence together with first moment convergence implies $W_1$ convergence. Thus the optimum exponent selects a unique limiting kernel profile and asymptotic saturation of the mean-displacement constraint.
+
+## The half-occurrence threshold for cumulative readouts {#ou-zeta-half-occurrence-robustness}
+
+Use the random-window reconstruction of the actual joint law $\mu_T^*$ with a fixed-shape nonnegative smoothing kernel scaled to first absolute moment $r\le C\eta/\log T$ and sufficiently rapid fixed-shape tails as in the direct theorem. Let $T^{-1/2}\le\eta\le1$. Suppose the cumulative mass $F(t)=\int_U^t S(v)\,dv$ on every realized window $I=[U,V]$ is supplied to uniform absolute error $\sigma<1/2$, with the same measurability assumption as the monotone correction above. Using unnormalized ranks yields an estimator satisfying
+$$
+ \mathbb E W_1(\widehat\mu_T,\mu_T^*)\le C\min\left(1,\frac{\eta}{1-2\sigma}\right),\qquad 0\le\sigma<1/2.
+$$
+In particular each fixed error tolerance below half an occurrence preserves the $O(\eta)$ reconstruction rate as $T\to\infty$. The threshold is sharp for the associated unknown positive-spectrum model with cumulative smoothing data: at error $1/2$ two spectra with the same local count and gap bounds can have identical observed data on all windows and separated joint gap laws.
+
+### Integer ranks and transport
+
+For a realized window, let $\mu_0=\sum_{j=1}^n\delta_{\gamma_j}$ be the actual ordered occurrence measure, with multiplicity. Let $\nu_0$ be the jitter-and-clipping count measure from the direct proof, of mass $n$, and put $H(t)=\nu_0([U,t])$. The crossing comparison with crossing mass $Q$ gives $\sup_I|H-F|\le Q$ including clipped endpoint atoms. Recall $\mathbb E Q\le C\eta$, $n\asymp T\log T$ and $W_1(\mu_0/n,\nu_0/n)\le r$.
+
+Take the nonnegative monotone correction $G$ of the observed cumulative function as above, so $|G-F|\le\sigma$ and $|G-H|\le\sigma+Q$. Let $n_G$ be the nearest nonnegative integer to $G(V)$ with fixed ties. If $n_G\ge2$, reconstruct $n_G$ ordered ordinates by unnormalized ranks
+$$
+ \widehat\gamma_j=\inf\{t\in I:G(t)\ge j-1/2\},\qquad j=1,\ldots,n_G.
+$$
+Each threshold is positive and at most $G(V)$ by rounding. If $n_G<2$, use the unit-gap fallback. Apply the same weighted ordered-gap model and normalization threshold as in the direct proof. The first gap moment of every returned law is bounded by telescoping of the ordered points in the fixed enclosing scaled compact (or by the fallback), so its $W_1$ loss against the unit-mean target is uniformly bounded.
+
+Put $b_0=1/2-\sigma>0$ and first consider the event $Q\le b_0/2$. Then $e=\sigma+Q\le1/2-b_0/2<1/2$, so $|G(V)-n|\le e$ and $n_G=n$. Define the unnormalized quantile functions $q_H(v)=\inf\{t\in I:H(t)\ge v\}$ and $q_0(v)=\gamma_j$ for $j-1<v<j$. For $p_j=j-1/2$, the uniform cumulative error yields
+$$
+ q_H(p_j-e)\le\widehat\gamma_j\le q_H(p_j+e).
+$$
+Indeed before $q_H(p_j-e)$ one has $H<p_j-e$ and hence $G<p_j$. At $q_H(p_j+e)$, right-continuity gives $H\ge p_j+e$ and hence $G\ge p_j$. Both bounding mass coordinates are strictly inside the $j$-th unit bin. If $\widehat\gamma_j\ge\gamma_j$, monotonicity implies $q_H(v)\ge\widehat\gamma_j$ for $p_j+e\le v<j$. If $\widehat\gamma_j\le\gamma_j$, use $j-1<v\le p_j-e$ instead. Integrating each inequality and summing gives
+$$
+ \sum_{j=1}^n|\widehat\gamma_j-\gamma_j|\le\frac{\int_0^n|q_H(v)-q_0(v)|\,dv}{1/2-e}=\frac{n W_1(\nu_0/n,\mu_0/n)}{1/2-e}\le\frac{2nr}{b_0}.
+$$
+This also covers repeated true or reconstructed ordinates. The scaled displacement $\sum_j|\widehat\gamma_j/T-\gamma_j/T|$ is at most $C\eta/b_0$. On correct count the weighted gap comparison of the direct proof bounds the loss by this displacement times a constant plus $CT^{-1/2}$, including the low-mass fallback. On the complement event $Q>b_0/2$, Markov gives probability at most $C\eta/b_0$. The bounded loss there and the constraint $\eta\ge T^{-1/2}$ give the claimed rate after combining with the uniform loss bound.
+
+### Sharpness for unknown positive spectra
+
+Fix a positive scaled compact $[h_0,h_1]$ with margins around all target and reconstruction windows. For $\rho_T(h)=1+\log(h/(2\pi))/\log T$ and $D_T=T\log T/(2\pi)$, let $\Phi_T(h)=D_T\int_{h_0}^h\rho_T(v)\,dv$. It is strictly increasing for large $T$. For $j=0,\ldots,N_T-1$, $N_T=\lfloor\Phi_T(h_1)\rfloor$, define two finite positive spectra by clock coordinates
+$$
+ a_j=j+1/4,\qquad b_j=j+1/4+\tfrac12\mathbf1_{j\text{ odd}},\qquad \gamma_j^{A}=T\Phi_T^{-1}(a_j),\quad \gamma_j^{B}=T\Phi_T^{-1}(b_j).
+$$
+Both are simple and have one point per whole clock cell. On subintervals of the enclosing compact their counts differ from $D_T\int\rho_T$ by $O(1)$, and their consecutive scaled $h$ gaps are $O(1/D_T)$. The clock gaps of the first spectrum are identically one, and those of the second alternate $3/2$ and $1/2$. On each target cell of size comparable to $\ell=T^{-1/2}$ there are $n_A\asymp D_T\ell$ starting occurrences. By the mean-value theorem the scaled gaps $D_T(h_{j+1}-h_j)$ are the clock gaps divided by the intermediate density $\rho_T$, which varies relatively by $O(\ell+1/D_T)$ within a cell including the final successor. The alternating gaps have proportions $1/2+O(1/n_A)$ and clock mean $1+O(1/n_A)$ there. After cell mean normalization and uniform $x$ weighting, the joint laws converge in $W_1$ to uniform $x$ times $\delta_1$ and uniform $x$ times $(\delta_{1/2}+\delta_{3/2})/2$, respectively. In particular the one-Lipschitz test $|s-1|$ separates them by a quantity tending to $1/2$.
+
+Let $C_A,C_B$ be the right-continuous cumulative counts of the full finite spectra in ordinate coordinates. Interlacing $\gamma_j^A\le\gamma_j^B<\gamma_{j+1}^A$ gives $0\le C_A-C_B\le1$ everywhere. For any nonnegative probability smoothing density $K$, the smoothed full cumulative difference equals $(C_A-C_B)*K$ by Fubini and remains in $[0,1]$. Subtracting its value at the left endpoint $U$ gives $|F_A^U(t)-F_B^U(t)|\le1$ for every $U\le t$. The common readout $(F_A^U+F_B^U)/2$ is therefore within absolute error $1/2$ of both exact cumulative functions on every possible window. For any estimator using this observed information, the joint distribution of the inputs including the random window is identical in the two models. The triangle inequality then bounds its maximum expected $W_1$ loss below by half the distance of the target laws, which stays positive. For finite positive spectra with the same local count bounds and fixed enclosing compact, the upper argument uses the same crossing estimate: summing the expected endpoint-crossing probabilities $O(r/T)$ over $O(T\log T)$ occurrences gives $\mathbb E Q=O(\eta)$. Thus the half-occurrence threshold applies to this unknown-spectrum model as well as the upper rank guarantee for actual signed-zero smoothing under RH.
