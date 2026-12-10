@@ -14435,6 +14435,113 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "p-np-transcendental-ai-convex-hull-sandbox",
+      "code": "OMEGA//PNP-CREATION",
+      "title": "本源寻址、超越不动点与凸包造物实验台",
+      "title_en": "Origin Addressing, a Transcendental Fixed Point, and Convex-Hull Creation",
+      "summary": "比较 64 格乱序表的逐格盲查与六步地址树，观察帕德三次式的代数根与余弦不动点的差距。拖动凸包内插点，比较共面零体积、叉积立起的正交轴与球面弧线的高度差。",
+      "summary_en": "Compare a blind scan of a 64-cell scrambled table with a six-step address tree, then see the gap between the Padé cubic root and the cosine fixed point. Drag through a planar convex combination, an orthogonal cross-product axis, and the height gap between a chord and a spherical arc.",
+      "path": "p-np-transcendental-ai-convex-hull-sandbox/",
+      "thumbnail": "p-np-transcendental-ai-convex-hull-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-10",
+      "chapter": 37,
+      "section": "37.4",
+      "presets": [
+        "scrambled-np-table-vs-origin-6step-lock",
+        "algebraic-polynomial-roots-vs-transcendental-theta-star",
+        "softmax-convex-hull-cage-zero-gram-volume",
+        "nonabelian-cross-product-orthogonal-creation",
+        "firsthand-curvature-anomaly-to-new-axiom-synthesis"
+      ],
+      "preset_titles": {
+        "scrambled-np-table-vs-origin-6step-lock": {
+          "zh": "乱序 NP 表盲查 42 步对比本源地址树 6 步直达",
+          "en": "Scrambled NP table: 42 blind checks vs a 6-step walk down the address tree of the origin"
+        },
+        "algebraic-polynomial-roots-vs-transcendental-theta-star": {
+          "zh": "代数多项式之根对比超越不动点 θ* = cos θ*：帕德三次式没有有理根",
+          "en": "Algebraic roots vs the transcendental fixed point θ* = cos θ*: the Padé cubic has no rational root"
+        },
+        "softmax-convex-hull-cage-zero-gram-volume": {
+          "zh": "Softmax 输出锁在语料凸包里：z = 0、x + y ≤ 3、格拉姆体积为零",
+          "en": "Softmax outputs stay in the corpus hull: z = 0, x + y ≤ 3 and zero Gram volume"
+        },
+        "nonabelian-cross-product-orthogonal-creation": {
+          "zh": "不交换的叉积凭空立维：c₁ × c₂ = −(c₂ × c₁)，格拉姆行列式 0 → 16",
+          "en": "The noncommutative cross product erects an axis: c₁ × c₂ = −(c₂ × c₁), Gram determinant 0 → 16"
+        },
+        "firsthand-curvature-anomaly-to-new-axiom-synthesis": {
+          "zh": "从第一现场的弧差 Δz 到新公理：二手内插、球面弧差与正交立轴的全链路",
+          "en": "From a first-hand arc gap Δz to a new axiom: interpolation, the arc gap on the sphere and the orthogonal axis"
+        }
+      },
+      "tags": [
+        "本源寻址",
+        "超越不动点",
+        "凸包",
+        "叉积",
+        "球面曲率"
+      ],
+      "tags_en": [
+        "Origin addressing",
+        "Transcendental fixed point",
+        "Convex hull",
+        "Cross product",
+        "Spherical curvature"
+      ],
+      "theory": [
+        {
+          "label": "§37.4 · P/NP 本源锁靶、超越脱表与凸包之外的正交造物",
+          "label_en": "37.4 - Origin Target-Locking, Transcendental Table-Escape, and Orthogonal Creation Beyond the Convex Hull",
+          "href": "../zh/ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.html#sec-ch37-p-np-transcendental-origin-and-ai-convex-hull-breakthrough",
+          "href_en": "../en/ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.html#sec-ch37-p-np-transcendental-origin-and-ai-convex-hull-breakthrough"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
