@@ -321,6 +321,28 @@ Let $k$ be the number of coordinates with $y_i\ge t$ on one draw, and let $q=\su
 
 For $d=3$, $a=1/5$ and $t=1/2$, we have $c=3/5$. Give weight $4/5$ to the orbit with squared coordinates $(1/2,1/2,0)$ and weight $1/5$ to the axis orbit. The first has two coordinates at the closed threshold and the second has one. The resulting tail is $(\frac45\cdot2+\frac15\cdot1)/3=3/5$. The second- and fourth-moment Markov bounds give $2/3$ and $4/5$, respectively.
 
+A single-coordinate tail measures how often one specified coordinate crosses a threshold. To count simultaneous crossings by two different coordinates, use the number $N_t$ of coordinates with $X_i^2\ge t$. There are $N_t(N_t-1)$ ordered pairs of qualifying coordinates. Permutation invariance gives each specified ordered pair the same probability.
+
+::: {.theorem #thm-spherical-fourth-pair-tail title="Sharp simultaneous spherical coordinate tail" lean="D5/S3/Topology/Measures/SphericalFourthPairTail.sharp_closed_pair_tail"}
+Let $d\ge2$, $0<t\le1$ and $c=d\,\mathbb E X_i^4\in[1/d,1]$. Keep the closed count cap $K$ and the knots $L_j$, $m$ and $U$ from the single-coordinate result. Put $W_j=j(j-1)$. The maximum simultaneous probability for two specified distinct coordinates is $G(c)/(d(d-1))$. If $K=1$, then $G(c)=0$ throughout. For $K\ge2$, the formula is as follows.
+
+- When $t>1/d$, set $J=\min(K,\lfloor d/2\rfloor+1)$. The increasing part of $G$ connects $(1/d,0)$ directly to $(L_J,W_J)$, then connects $(L_j,W_j)$ to $(L_{j+1},W_{j+1})$ for each $J\le j<K$.
+- On $m\le c\le U$, the value is $W_K$. For $t\le1/d$, this is the first interval and $m=1/d$.
+- On $U\le c\le1$, the value is $K(1-c)/(2t-Kt^2)$.
+
+In the regime $t>1/d$, if $d$ is even and $K\ge d/2+1$, the lower knot with count $d/2$ also lies on the first chord. In the regime $t>1/d$, a consecutive segment with a new slope occurs exactly when $K\ge\lfloor d/2\rfloor+2$. At $t=1/k$ with $2\le k\le d$, the profile uniform on $k$ coordinates attains the count cap with all $k$ of those coordinates at the threshold. The plateau reduces to its common endpoint. At $c=1/d$, the optimum is one when $t\le1/d$ and zero when $t>1/d$. At $c=1$, it is zero.
+
+Each line segment is attained by mixing the signed-permutation orbits of its two endpoint profiles.
+
+:::
+
+::: {.proof #pf-spherical-fourth-pair-tail}
+The first chord follows from the slopes from the uniform profile. With $A=(dt-1)^2/d$, the slope to the $j$th lower knot for $1\le j\le K$ is $(j-1)(d-j)/A$, which is largest at $J$ among the available counts. For $J\le j<K$, the line through two consecutive lower knots is above every lower knot. Its excess at a count $0\le k\le K$ is $(k-j)(k-j-1)(k+2j-d)/(d-k)\ge0$. These lines have positive slope, so the same bounds hold for any energy at or above its lower knot. On the final interval, multiply the single-count support inequality $(N_t-1)(2t-Kt^2)\le1-\sum_i X_i^4$ by $N_t$, then use $N_t\le K$. Taking expectations gives the corresponding bounds on the pair count.
+
+:::
+
+For $d=6$, $t=1/5$ and $c=17/100$, take the uniform squared profile with weight $3/4$ and $(1/5,1/5,1/5,1/5,1/10,1/10)$ with weight $1/4$. The latter profile has fourth energy $9/50$ and contributes twelve ordered pairs each time it is chosen. The mixture has average pair count three, so the maximum probability for a specified pair is $3/30=1/10$.
+
 A strict threshold can change the optimum when the closed optimizer puts mass on the boundary. In the example above, $d=3$, $c=3/5$ and $t=1/2$, at most one squared coordinate can exceed $1/2$. The closed optimizer at threshold $3/5$ attains $1/3$, and its threshold event is contained in the strict event at $1/2$. Thus the strict maximum is $1/3$.
 
 ::: {.theorem #thm-spherical-fourth-strict-tail title="Sharp strict coordinate tail and attainment" lean="D5/S3/Topology/Measures/SphericalFourthStrictTail.isLUB_strict_tail D5/S3/Topology/Measures/SphericalFourthStrictTail.sharp_strict_tail D5/S3/Topology/Measures/SphericalFourthStrictTail.isGreatest_strict_tail_iff"}

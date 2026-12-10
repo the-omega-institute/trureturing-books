@@ -167,3 +167,23 @@ In the rescaled half-line model, the local trace measure of the crossing operato
 The whole localized crossing operator converges in Hilbert–Schmidt norm on each rescaled band. Its Gram operator therefore converges in trace norm, controlling all measurable subsets of the band. Summing these bounds over the interior depth bands, controlling the remaining tails by their total mass, and applying the spectral cutoff approximation proves the variation limit.
 
 There is an exact obstruction to replacing the fixed bins by individual spectral values. The finite-width compressed operator is compact, so the exact spectral readout has countable support. Its continuous limiting spectral density assigns that support zero mass. The unbinned record and the continuous product measure have full variation distance \(2\) at every finite width where the normalized record is defined. The same value holds for the signed defect record because each individual eigenspace compression of the defect is positive by scalar spectral Jensen. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9735#issuecomment-7595197984)
+
+## Reversing the two interval measurements {#sec-ou-gaussian-tail-reverse-depth}
+
+Keep \(r>2\), the fixed finite spectral interval partition, and the positive state \(T=H_r/\operatorname{Tr}H_r\). Write \(F=\mathbf1_J(B)\) for a spectral bin and \(M=M_{\{\operatorname{side}=\varepsilon,\ U_A\in V\}}\) for a spatial side and depth interval \(V\). The two successive Lüders projections give branch operators \(MFTFM\) when the spectral bin is measured first and \(FMTMF\) when the spatial cell is measured first. Their trace weights have the same asymptotic value
+\[
+\frac{1}{2c_r}\left(\int_J h_r(s)\,ds\right)|V\cap[0,1]|+o(1).
+\]
+The error is uniform over both sides and all depth intervals, including intervals whose endpoints depend on \(A\). The two finite records therefore approach the same product law for a fixed number of depth intervals. With moving endpoints the product weights use the intervals at the current width.
+
+Put \(X=C h_r(B)^{1/2}\), so \(H_r=X^*X\). The written proof obtains the weighted commutator estimate
+\[
+\|X[M,F]\|_2=o(\sqrt{\log A}).
+\]
+A smooth approximation to each cumulative depth cutoff has a uniformly bounded fractional Sobolev seminorm of order \(1/2\). The Cauchy kernel then controls its Hilbert–Schmidt commutator with \(B\). The discrepancy from the sharp cutoff is supported on a bounded number of depth bands and an interior region. The localized crossing estimates, polynomial approximation, and spectral boundary taper yield the displayed estimate uniformly in \(V\).
+
+Using the Gram operators of \(XMF\) and \(XFM\), the trace-norm bound on Hilbert–Schmidt products strengthens the comparison to
+\[
+\|FMTMF-MFTFM\|_1=o(1).
+\]
+This also holds with \(T=E_r/\operatorname{Tr}E_r\) as a signed input. The branch operators retain their outcome weights. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9747#issuecomment-7596609215)

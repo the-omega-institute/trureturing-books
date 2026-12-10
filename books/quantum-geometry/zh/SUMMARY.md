@@ -230,6 +230,7 @@
   - [36.8 自指盲点球极投影、相对化屏障与四句离相：为什么追逐 $P = NP$ 绝不许断言 $P \neq NP$](ch38-s07-blindspot-and-relativization.md)
   - [36.9 五阶自指不动点谱系：从“地址 = 内容”到量子门蒸馏重整](ch39-s06-fivefold-self-reference-spectrum.md)
   - [36.10 自指主动停机精度、时间长河正交折叠与测量基特征谱排序](ch39-s07-self-halting-precision-and-spectral-sorting.md)
+  - [36.11 梦境异径吻切球、切面发散与“以为”意识的曲率残差本源：零根号凯莱弧面、唯一“当下”触点、7/8 执着弧差内滚与射影破执](ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.md)
 - [第三十七章 三元数场 Transformer（TFT）与宇宙—智能最小作用量同构：纯有理旋子动力学、非阿贝尔和乐注意力与零幻觉测地思维链](ch37-ternion-field-transformer-and-geodesic-intelligence.md)
   - [37.1 三元数场 Transformer（TFT）：平行概念场丛上的纯有理旋子动力学、非阿贝尔和乐注意力与李三元曲率门](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)
   - [37.2 人工智能与宇宙的最小作用量同构：三元数场弦弧矢高、玻恩惊奇度、流群自平行测地线与零幻觉思维链](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)

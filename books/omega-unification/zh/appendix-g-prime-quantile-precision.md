@@ -572,6 +572,72 @@ $$
 
 仅去除精确延迟并不能推出全局紧性。核形在 $(0,s)$ 上几乎处处为零当且仅当其控制在此区间等于 $-1$，因为连续应用两次 $\mathcal I$ 后对原函数求导即可。此类延迟可在不改变目标值的情况下去除。然而，若 $P_\pm$ 的最大精确延迟为零，将二者皆替为 $(1-\theta)P_\pm(\cdot-s)+\theta P_\pm$，其中 $\theta=e^{-s}$，新核形仍具有零最大精确延迟。对应卷积为 $(1-\theta)^2R_z(\cdot-2s)+2\theta(1-\theta)R_z(\cdot-s)+\theta^2R_z$，保持实值。由范数恒等式及 Cauchy–Schwarz，其控制能量为 $B+2s+O(\theta(B+s))$。加权范数除以 $e^{-s}\mathcal V_T(e^{-v/2}|R_z|)$ 后趋于一，由三角不等式、反向形式及相位平移不变性，相对误差为 $O(\theta+\theta e^{s/2}+\theta^2e^s)$。沿任意极小化序列取 $s\ge B+j$，即使去除了所有精确延迟，仍可得到能量发散的极小化序列。全局取值性是独立问题。
 
+## 实值端点与能量平衡 {#ou-zeta-real-boundary-controls}
+
+给定复控制对 $z_\pm$ 产生的任一实输出 $R_z$，有实控制对 $w_\pm$ 逐点产生同一输出并达到最低能量。这里把 $B$ 写成控制对的函数 $B(z)=\|z_+\|_2^2+\|z_-\|_2^2$。令 $F_\pm(s)=1+s\mathcal L z_\pm(s)$，记 $V^\#(s)=\overline{V(\bar s)}$，在虚轴上取几乎处处存在的边界值。最低能量满足
+$$
+ B(w)= B(z)-\frac1{2\pi}\int_{\mathbb R}
+ \frac{(|F_+(i\xi)|-|F_-^\#(i\xi)|)^2}{\xi^2}\,d\xi .
+$$
+固定输出后，控制对使能量达到最小，当且仅当两因子的边界模长相等。固定高度与全高度的变分下确界都可以只在实控制上取，有限能量预算亦然。带能量惩罚的目标和定预算的范数若达到极小值，极小者都具有相等的边界模长。
+
+**解析因子的平衡。** 置 $F=F_+$、$G=F_-^\#$。三角域积分的 Laplace 变换是 $FG/s^3$，故 $FG=(FG)^\#$。对右半平面上的解析因子 $V$，记 $D(V)=\|(V-1)/s\|_{H^2}^2$，其中边界范数的测度取 $d\xi/(2\pi)$。Laplace 变换等距性给出 $D(F)+D(G)=B(z)$。
+
+先设 $F,G$ 在 $s=0$ 附近可解析延拓，且 $F(0)=G(0)=1$。对 $F/(1+s)$ 与 $G/(1+s)$ 用 $H^2$ 内外分解，把 $1+s$ 并入外因子，写成 $F=I_F O_F$、$G=I_G O_G$。外因子的对数模长是原 Hardy 函数边界对数模长的 Poisson 积分。原函数在 $s=0$ 附近可取解析对数，从该 Poisson 积分减去局部对数的实部所得的调和函数在该虚轴区间边界值为零，故由 Schwarz 反射延拓。取局部调和共轭并指数化，外因子得到非零延拓，内因子再由相除延拓，且在该区间模长为一。可唯一调整常相位，使四个因子在 $s=0$ 都取值一。[Garcia–Ross，定理 2.16 与注 2.19](https://arxiv.org/abs/1312.5018v1)。
+
+若 $I$ 是如此归一化且在零点附近解析的内因子，则 $(1-I)/s\in H^2\ominus I H^2$。把求值核 $1/(s+a)$（$a>0$）投影到此正交补，得 $(1-\overline{I(a)}I(s))/(s+a)$。令 $a\downarrow0$，核在 $H^2$ 中收敛到 $(1-I)/s$。在零点附近分子为 $O(a+|\xi|)$，其余虚轴部分用 $2/|\xi|$ 控制，由支配收敛可得此结论。将 $(IV-1)/s$ 分成 $I(V-1)/s$ 与 $(I-1)/s$，由正交性得
+$$
+ D(IV)=D(I)+D(V).
+$$
+
+取 $S_F=\sqrt{O_F}$、$S_G=\sqrt{O_G}$，在零点处两者都取一，置 $O=S_FS_G$。$O_F,O_G,S_F,S_G,O$ 除以 $1+s$ 都属于 $H^2$。对两个平方根及乘积，在每条竖直线上由 Cauchy–Schwarz 不等式及 $O_F/(1+s),O_G/(1+s),(1+s)^{-1}$ 的一致范数界即得。对这些因子 $V$，$(V-1)/s$ 也在 $H^2$ 内。零点附近由解析性有界，远离零点则用 $(V-1)/s=(1+1/s)V/(1+s)-1/s$。
+
+记 $Q=(S_F-S_G)/s$。$Q\in H^2$ 的边界函数的逆 Fourier 变换支撑于正半轴，故由 Plancherel 定理，它与自身共轭反射的内积为零，即 $\int_{\mathbb R}Q(i\xi)^2d\xi=0$。用 $O_F+O_G-2O=(S_F-S_G)^2$ 展开三个能量，实部交叉项因该积分而消失，得
+$$
+ D(O_F)+D(O_G)-2D(O)=
+ \frac1{2\pi}\int_{\mathbb R}\frac{(|O_F(i\xi)|-|O_G(i\xi)|)^2}{\xi^2}\,d\xi .
+$$
+对 $FG/(1+s)^2$ 使用 $H^1$ 分解的唯一性，其内因子为 $I=I_F I_G$，外因子为 $O^2/(1+s)^2$。因 $FG=(FG)^\#$ 且因子在 $s=0$ 归一化，$I=I^\#$、$O^2=(O^2)^\#$，再由平方根在 $s=0$ 的取值知 $O=O^\#$。替代因子 $IO,O$ 对应实控制，乘积仍为 $FG$。由内因子能量的可加性、上式和 $|O_F|=|F|$、$|O_G|=|G|$，得到所述能量差。替代对的总能量 $D(I)+2D(O)$ 仅由 $FG$ 决定。
+
+**边界极限。** 对原因子 $V=1+s\mathcal L v(s)$，用 $V_\epsilon(s)=V(s+\epsilon)/V(\epsilon)$。估计 $|V(\epsilon)-1|\le\sqrt{\epsilon/2}\|v\|_2$ 保证分母在充分小的正 $\epsilon$ 下非零。$(V_\epsilon-1)/s$ 对应的控制为
+$$
+ v_\epsilon(t)=\frac{e^{-\epsilon t}v(t)-\epsilon\int_t^\infty e^{-\epsilon u}v(u)\,du}{V(\epsilon)}.
+$$
+尾积分算子由核 $\epsilon e^{-\epsilon(u-t)}\mathbf1_{u\ge t}$ 控制，故其 $L^2$ 算子范数至多为一。对有界支撑的控制，尾积分项的 $L^2$ 范数趋于零，再由稠密性推出 $v_\epsilon\to v$ 强收敛。
+
+$F_\epsilon G_\epsilon$ 保持实对称，因为分母 $F(\epsilon)G(\epsilon)$ 为实且非零。对此乘积应用解析情形，所得实控制的能量一致有界。平移因子的边界模差除以 $\xi$ 在 $L^2(\mathbb R)$ 中强收敛。对每个原因子 $V$，这是由估计
+$$
+ \left|\frac{|V_\epsilon(i\xi)|-|V(i\xi)|}{\xi}\right|
+ \le \left|\frac{V_\epsilon(i\xi)-V(i\xi)}{\xi}\right|
+$$
+和平移控制的强收敛得到的。因此替代对的能量收敛到 $B(z)$ 减去上式中的模差积分。平移后的乘积只由 $FG$ 决定，同一输出的任一表示都得到同一个能量极限。每个表示的能量至少为此极限，且仅在其模差为零时取等。
+
+从实替代控制取弱收敛子列。右半平面逐点的 Laplace 求值是连续线性泛函，故极限控制的因子乘积为 $FG$。由 Laplace 变换唯一性及三角域积分的连续性，输出逐点为 $R_z$。弱下半连续性给出实极限控制的能量至多等于共同极限，前述下界迫使等号成立，故固定输出的最低能量可取到。
+
+两个带惩罚的目标都只由同一输出与能量决定，输出范数严格为正。若边界模长不平衡，实控制严格降低目标。对固定预算的范数问题，若节省下正能量，把一个端点作等量的精确延迟，由前述延迟公式可严格减小输出范数。这证明定预算的取等必要条件。
+
+## 输出的标量判据与最低能量 {#ou-zeta-scalar-output-energy}
+
+令 $P(s)=s^3\mathcal L R_z(s)$。最低控制能量 $\mathcal E(P)=\min B$ 只由 $P$ 决定，所对应的两个边界剖面能量之和为 $c\mathcal E(P)$。给定右半平面上的解析函数 $P$，它来自一个可实现的实输出，当且仅当 $P^\#=P$、$P(a)\to1$（实轴上 $a\downarrow0$）、$P/(1+s)^2\in H^1$，且以下非负量的下极限有限：
+$$
+ A_\epsilon(P)=\frac1\pi\int_{\mathbb R}
+ \frac{|P(\epsilon+i\xi)|/P(\epsilon)-1}{\xi^2}\,d\xi
+ -\frac{P'(\epsilon)}{P(\epsilon)},\qquad \epsilon\downarrow0 .
+$$
+这里 $\epsilon>0$ 充分小，使 $P(\epsilon)>0$。此时整个极限存在且等于 $\mathcal E(P)$。因此输出在预算 $B_0$ 内可实现，当且仅当该极限不超过 $B_0$。
+
+**边界积分。** 设 $V=V^\#$ 在 $s=0$ 附近解析，$V(0)=1$，且 $U=(V-1)/s\in H^2$。则
+$$
+ \frac1\pi\int_{\mathbb R}\frac{\operatorname{Re}V(i\xi)-1}{\xi^2}\,d\xi=V'(0).
+$$
+先将分母改为 $a^2+\xi^2$，其中 $a>0$。代入 $V(i\xi)-1=i\xi U(i\xi)$，把 $i\xi/(a^2+\xi^2)$ 写成 $(a-i\xi)^{-1}$ 与 $(a+i\xi)^{-1}$ 之差的一半。第一个核在测度 $d\xi/(2\pi)$ 下取出 $U(a)$。另一项的积分由两个 Hardy 因子的因果 Fourier 支撑而为零。因此带正则分母的积分等于 $\operatorname{Re}U(a)$。实对称性给出 $\operatorname{Re}V(i\xi)-1=O(\xi^2)$，远处则用 $|U(i\xi)|/|\xi|$ 控制。由 Cauchy–Schwarz 与支配收敛得所述等式。
+
+**平移后的能量。** 设前三个条件成立，置 $P_\epsilon(s)=P(s+\epsilon)/P(\epsilon)$。平移并乘以有界因子 $[(1+s+\epsilon)/(1+s)]^2/P(\epsilon)$，给出 $P_\epsilon/(1+s)^2\in H^1$。它在 $s=0$ 附近非零且解析。作 $H^1$ 内外分解，写 $P_\epsilon=I_\epsilon O_\epsilon^2$，其中 $O_\epsilon/(1+s)$ 是 Hardy 外因子的平方根。如前一节所证，内因子与外平方根可在零处归一化并保持实对称。$F_\epsilon=I_\epsilon O_\epsilon$ 和 $G_\epsilon=O_\epsilon$ 除以 $1+s$ 后在 $H^2$ 中，再由零处的解析性与归一化，$(F_\epsilon-1)/s$ 和 $(G_\epsilon-1)/s$ 也在 $H^2$ 中。两者对应实控制，其边界模长的平方均为 $|P_\epsilon|$，故达到此平移乘积的最低能量。
+
+展开两个能量并分别应用边界积分公式。由 $F'_\epsilon(0)+G'_\epsilon(0)=P'_\epsilon(0)=P'(\epsilon)/P(\epsilon)$，所得之和为 $A_\epsilon(P)$。积分绝对收敛，因为实对称性使分子在零处为 $O(\xi^2)$，尾部则由 $P_\epsilon/(1+s)^2$ 的 $H^1$ 边界范数控制。
+
+**必要性与充分性。** 对已实现的输出，两个因子除以 $1+s$ 后均在 $H^2$ 中，故乘积除以 $(1+s)^2$ 后在 $H^1$ 中。估计 $|a\mathcal L z(a)|\le\sqrt{a/2}\|z\|_2$ 给出正实轴的归一化。前一节中平移控制和边界模差的强收敛给出 $A_\epsilon(P)\to\mathcal E(P)$。反过来，取达到有限下极限的 $\epsilon$ 子列。对应的实控制能量有共同上界，由此取弱极限。右半平面逐点的 Laplace 求值保持弱收敛，且 $P_\epsilon(s)\to P(s)$，故极限实控制产生乘积 $P$。对这对控制应用必要性，即得完整极限与其值。固定输出时最低能量可取到，由此得到预算条件。对精确延迟 $P(s)=e^{-\sigma s}$，模长积分为零，对数导数给出的能量恰为 $\sigma$。
+
 ## 精确的非负 Laplace 极值 {#ou-zeta-nonnegative-laplace}
 
 对实非负 $P(y)=b\sqrt{y_+}+h(y)$ 且 $h\in\mathcal X$，置 $L(P)=\int_0^\infty e^{-y/2}P(y)\,dy$、$L_0=b\sqrt{2\pi}=\sqrt{8c}$、$L_*=L_0/2$。给定 $L>0$ 的精确能量极小值为

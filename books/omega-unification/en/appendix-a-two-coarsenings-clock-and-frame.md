@@ -332,3 +332,115 @@ An adaptive policy reads the first prefix. Outside the two regions, the compleme
 The scalar edges $(1,1),(3,2),(10,3)$ each have normalized gap below $1852$ throughout the band. With capacity factors $p_1+p_2$ on the left and $p_1$ on the right, their endpoints are disjoint and can carry $p_1^2,p_1p_2,(p_1+p_2)p_{10}$ respectively. Writing $S_j=\gamma_j^2+1/4$, the two nontrivial capacity comparisons are $S_1+S_2>S_3$ and $(S_1+S_2)S_3<S_2S_{10}$. The widened Platt ordinate intervals verify both inequalities and give $(p_1+p_2)p_{10}/2>0.0027$. Hence the adaptive policy improves on the entire family above by more than $0.0027$ in the short-arc limit. [First ten Platt ordinates](https://www.lmfdb.org/zeros/zeta/list?N=1&limit=10&format=plain)
 
 A lower bound on the unrestricted value keeps the full two-read continuation. For any budget $N\ge2$, couple a mass $J_L$ of the first draws along joint edges. On that mass, fix a common report at each address and use it on every read of the first draw. Conditional on any matched pair, the two routes still have equal weights and the fresh samples have their original independent law. Simulating all reads of the first draw leaves at most $N-1$ reads on fresh samples. The adversary can use a separate continuation for each pair, obtaining $V_L^{(N)}\ge J_LV_L^{(N-1)}$. This argument also applies by taking finite joint flows with masses approaching $J_L$. In particular the third-plateau unrestricted three-read risk is bounded below by $(p_1+p_3)[F_L(U,p_1)+p_3]/2+O(r_L)$.
+
+## Fixed endpoints, clock imbalance and relative transport {#ou-right-corner-holonomy-clock-fiber}
+
+`MODEL / ARGUED` Work on the unit round spinor sphere $S^3$. Fix signed endpoints $P,R$ with $c=P\cdot R\in(0,1)$, and a positive acute right join through $Q$. Write $u=P\cdot Q=\cos a$, $v=Q\cdot R=\cos b$. Orthogonality at $Q$ gives $uv=c$. In the logarithmic overlap calibration $A=-K\log u$, $B=-K\log v$ with $K>0$, the direct and broken clock totals coincide at $S=-K\log c=A+B$. Every positive split of this fixed total is possible with continuous geometric waypoints. To see it, put $e=(R-cP)/\sqrt{1-c^2}$ and choose any unit $w$ perpendicular to $P,R$. For the desired $u,v$ define
+
+$$
+Q=uP+\frac{v(1-u^2)}{\sqrt{1-c^2}}e
++\sqrt{\frac{(1-u^2)(1-v^2)}{1-c^2}}\,w .
+$$
+
+Its norm is one and its two endpoint inner products are $u,v$. The tangent dot product at $Q$ is proportional to $c-uv=0$. Thus all positive time splits are attained with the same fixed endpoints by this calibration. Conversely the endpoint inner products determine the two displayed in-plane coefficients, leaving precisely the choice of $w$ on the transverse unit circle.
+
+The relative round parallel transport has principal rotation angle $\mathcal E$ equal to the spherical excess of the right triangle in the totally geodesic two-sphere spanned by $P,Q,R$. Let $\delta=|A-B|$. Then
+
+$$
+\boxed{\displaystyle
+\cos\mathcal E=\frac{u+v}{1+c}
+=\frac{\cosh(\delta/(2K))}{\cosh(S/(2K))}.}
+$$
+
+Indeed the right spherical triangle gives $\tan(\mathcal E/2)=\tan(a/2)\tan(b/2)$, so its square is $(1-u)(1-v)/((1+u)(1+v))$. The cosine of twice the arctangent yields $(u+v)/(1+uv)$. Substituting the exponential overlaps gives the hyperbolic expression. This uses the round holonomy calibration of the preceding sections. In particular the relative angle is strictly positive for positive legs and is largest for equal legs.
+
+Given the endpoints and the relative transport angle, the unordered pair of overlaps is the root pair of $X^2-(1+c)\cos\mathcal E\,X+c=0$. Equivalently the inner signed-clock radius is
+$$
+\delta=2K\operatorname{arcosh}\!\bigl(\cos\mathcal E\cosh(S/(2K))\bigr).
+$$
+Viewing relative transport as a rotation at $P$, it fixes the normal to the plane $\operatorname{span}(e,w)\subset T_PS^3$. The rotation on that plane has angle $\mathcal E$ with sign fixed by the chosen orientation of the loop. Its action on $e$ is $\cos\mathcal E\,e\pm\sin\mathcal E\,w$. Thus the full oriented relative transport recovers $w$ through the nonzero sine. The sign is fixed for all positive splits with that orientation, by continuity without degeneracy. The two possible orders of the root pair then give the only possible intermediate points, coalescing for equal legs. Recording the first leg's length resolves the order.
+
+The inverse has sharp square-root sensitivity at the equal-leg configuration. For two possible imbalances $\delta_1,\delta_2$, at the same total,
+$$
+|\delta_1-\delta_2|
+\le 2K\sqrt{2\cosh(S/(2K))\,|\cos\mathcal E_1-\cos\mathcal E_2|}.
+$$
+This follows from $\cosh x-\cosh y\ge(x^2-y^2)/2\ge(x-y)^2/2$ for $x\ge y\ge0$. At $\delta=0$ the change of cosine is asymptotic to $\delta^2/(8K^2\cosh(S/(2K)))$, so the exponent $1/2$ is sharp. On $\delta\ge\delta_0>0$ the inverse is Lipschitz with constant $2K\cosh(S/(2K))/\sinh(\delta_0/(2K))$ in the cosine variable.
+
+If one also fixes the total angular length $L=a+b$ at constant arc-length speed, its compatibility with the endpoint enforces
+$$
+\cos(a-b)=2c-\cos L,\qquad
+\arccos c<L\le2\arccos\sqrt c .
+$$
+The lower inequality is the strict geodesic triangle inequality. The upper bound follows from $2c-\cos L\le1$, attained by equal lengths. Every intervening value occurs by continuity of the positive splits, with $L\to\arccos c$ at a vanishing leg. Thus imposing this additional measured total fixes the unordered angular and logarithmic lengths. If only the logarithmic total is held fixed, each imbalance $0\le\delta<S$ is possible. Combined with the [signed native spin preparation](appendix-a-observed-clock-composition.md#ou-signed-clock-stochastic-order), any broken-law even increment distribution supported in $[-S,S]$ can be obtained at the same endpoints when the corner is a continuous waypoint and the sign gate is mounted independently. At the radius $S$ one uses an aligned sign gate with positive legs.
+
+### Finite waypoint orbits give a finite prime-mean inverse {#ou-fixed-orbit-finite-prime-inverse}
+
+If the intermediate point must belong to the fixed start's orbit under products of native Hurwitz letters, the allowed waypoint set is finite because every product is a bilateral Hurwitz action. This restricts the possible imbalances to a finite catalogue. The aligned branch adds the outer total radius. Let $r_1,\ldots,r_N$ be the distinct known radii, all in $[0,h]$ with $h<\log(3/2)/2$. The unknown even law is $\sum_i p_i U_{r_i}$. First, $N$ sufficiently narrow prime-two means suffice to identify all weights. Use the normalized inverse-variance probes from the finite-mean theorem, with $j=J,J+1,\ldots,J+N-1$. Put $y_i=\exp(-r_i^2/h^2)$, $a_*=e^{-1}$, $b_*=\exp[-(\log(3/2)/h-1)^2]<a_*$ and $w_2=\log2/\sqrt2$. The response matrix has entries
+
+$$
+C_{k,i}=w_2y_i^{J+k}+E_{k,i},\qquad |E_{k,i}|\le C_0 b_*^{J+k-1},\qquad 0\le k<N .
+$$
+
+The remainder follows by the separated prime branches and the uniformly finite first weighted moment of their pushforward. Divide each column by $w_2y_i^J$. The resultant matrix converges to the Vandermonde $V_{k,i}=y_i^k$, since the error entries are bounded by $C_1(b_*/a_*)^{J-1}$. Distinct radii give distinct $y_i$, hence invertibility for sufficiently large $J$. More explicitly for $N\ge2$ put $\Delta_y=\min_{i\ne j}|y_i-y_j|$. Lagrange interpolation bounds $\|V^{-1}\|_\infty\le(2/\Delta_y)^{N-1}$, because each row is the coefficient vector of a Lagrange basis polynomial with monomial coefficient sum bounded by the product of $(1+y_j)/|y_i-y_j|$. Choose $J$ such that $NC_1(b_*/a_*)^{J-1}(2/\Delta_y)^{N-1}\le1/2$. A Neumann series then gives
+
+$$
+\|C^{-1}\|_\infty\le\frac{2}{w_2a_*^J}(2/\Delta_y)^{N-1}.
+$$
+
+For one radius its weight is already fixed by probability normalization. For larger catalogues this yields an explicit finite-data error bound on the weights. This argument keeps all prime-power contributions, including reflected centers. The conditioning depends on the known radii and the required variance scale. [Normalized prime-mean design](appendix-a-native-observer-prime-residues.md#native-prime-finite-mean-matching-upper)
+
+Probability normalization removes one query, giving the sharp exact count $N-1$ in the unrestricted probability simplex on these radii. Order the $y_i$ so $y_N$ is the smallest and eliminate $p_N=1-\sum_{i<N}p_i$. Take $J,J+1,\ldots,J+N-2$. In the resulting square matrix of differences $C_{k,i}-C_{k,N}$, divide column $i<N$ by $w_2y_i^J$. Its target part is $y_i^k-(y_N/y_i)^Jy_N^k$, and the non-target errors again tend uniformly to zero. Since each $y_N/y_i<1$, the matrix tends to the Vandermonde on the remaining $N-1$ points, which is invertible. Conversely for any deterministic adaptive protocol using fewer than $N-1$ exact scalar means, run it on the uniform weights. The resulting transcript fixes its probe rows. There is a nonzero vector annihilating those rows and the all-ones normalization row, by dimension. Small positive and negative perturbations of the uniform weights along this vector stay in the simplex and produce the same sequential transcript. Thus no such protocol identifies every law on the catalogue.
+
+## A strict trace gap for one and two joins with the full product clock {#ou-product-clock-trace-obstruction}
+
+`MODEL / ARGUED` Consider a two-leg and a three-leg round route with positive acute legs. Impose the cosine product rule on every contiguous subpath of each route. Suppose they have the same signed endpoints with overlap $c\in(0,1)$, and the same total logarithmic clock $S=-K\log c$. Write $s_i=\cos a_i$ for the leg overlaps. Close each route by the same direct short return arc, and let $M_m=\operatorname{tr}F_m/3$ be the normalized tangent transport trace for $m$ legs. The positive scalar part $w_m$ of the corresponding short-loop Spin lift satisfies
+
+$$
+w_m^2=\frac{\prod_{i=1}^m(1+s_i)}{2^{m-1}(1+c)}
+=\frac{\prod_{i=1}^m\cosh(A_i/(2K))}{\cosh(S/(2K))},
+\qquad M_m=\frac{4w_m^2-1}{3},\quad m=2,3 ,
+$$
+
+where $A_i=-K\log s_i$. For two legs this is the preceding right-triangle holonomy formula. For three legs choose an orthonormal basis with $q_0=e_0$, $q_1=s_1 q_0+\sqrt{1-s_1^2}e_1$, $q_2=s_2 q_1+\sqrt{1-s_2^2}e_2$, and $q_3=s_3 q_2+\sqrt{1-s_3^2}e_3$. Such a basis exists by the full Gram product rule. Split the closed loop along the shared diagonal $q_0q_2$ into triangles $012$ and $023$. Each is right. Their holonomies based at $q_0$ have perpendicular axes, since the first has normal $e_3$ and the second lies in the tangent plane generated by $e_3$ and the projection of $q_2$. The direct diagonal transports cancel in the composition. The scalar part of the product of the two Spin lifts equals the product of the scalar parts because their axes are perpendicular. Their squared scalars are $(1+s_1)(1+s_2)/(2(1+s_1s_2))$ and $(1+s_1s_2)(1+s_3)/(2(1+c))$, respectively. This proves the formula.
+
+At fixed $S>0$ alone the possible squared scalar values for each $m$ fill the interval
+$$
+\left[\frac{\cosh^m(S/(2mK))}{\cosh(S/(2K))},1\right).
+$$
+The lower endpoint follows by strict convexity of $\log\cosh$ and occurs exactly at equal logarithmic times. The supremum follows by concentrating all time in one leg, with the remaining positive legs tending to zero. The positive simplex is connected, and the value is strictly less than one at every interior point because $\cosh(x+y)>\cosh x\cosh y$ for positive $x,y$. The three-leg minimum is strictly below the two-leg minimum since $x\mapsto\log\cosh x/x$ increases strictly on the positive axis. Consequently at fixed endpoints and logarithmic clock, every two-leg trace can also be produced by some three-leg route.
+
+### Recording the common total angular length eliminates trace equality
+
+Suppose the two routes also have the same total angular length $L$. Denote the two-leg angles by $A,B$ and three-leg angles by $a,b,d$. Put
+$$
+p=\tan(A/2),\quad q=\tan(B/2),\quad P=pq,
+\qquad x=\tan(a/2),\quad y=\tan(b/2),\quad z=\tan(d/2),
+$$
+$$
+Q=xy+xz+yz,\qquad E=(xy)^2+(xz)^2+(yz)^2,
+\qquad B_*=Q^2-E=2xyz(x+y+z)>0.
+$$
+Since the acute two-leg route has $L<\pi$, all of $P,Q$ are in $(0,1)$ by the half-angle cosine formula for the common $L$. Let $D_2=(1+p^2)(1+q^2)$ and $D_3=(1+x^2)(1+y^2)(1+z^2)$. Adding the numerator and denominator of the product of the leg cosines gives
+$$
+D_2(1+c)=2(1+P^2),\qquad D_3(1+c)=2(1+E).
+$$
+The squared cosine of half the common total gives $(1-P)^2/D_2=(1-Q)^2/D_3$. Consequently, with $R=2\cos^2(L/2)/(1+c)$ and $f(t)=(1-t)^2/(1+t^2)$,
+$$
+R=f(P)=\frac{(1-Q)^2}{1+E}>\frac{(1-Q)^2}{1+Q^2}=f(Q).
+$$
+The function $f$ decreases strictly on $[0,1)$, hence $Q>P$. Using $w_2^2=R/(1-P)^2$ and $w_3^2=R/(1-Q)^2$ yields the strict transport trace separation
+$$
+\boxed{\displaystyle M_3-M_2=\frac{4(P^2-E)}{3(1+P^2)(1+E)}>0.}
+$$
+Thus the three-leg rotation is strictly smaller in principal angle whenever the total angular length and full product-rule clock both agree. For a fixed such pair, absolute trace error strictly below half the gap on each route guarantees discrimination, and midpoint reports attain the threshold.
+
+The gap has a uniform small-angle law, including positive legs collapsing at unequal rates. As $L\downarrow0$, $Q=O(L^2)$, $P<Q$ and
+$$
+f(P)-f(Q)=\frac{(1-Q)^2 B_*}{(1+E)(1+Q^2)}=O(B_*).
+$$
+Since $f'$ is bounded away from zero near zero, $Q-P=O(B_*)$. Thus $P^2-E=B_*-(Q-P)(Q+P)=B_*(1+O(L^2))$. Each half-angle tangent equals half its angle times $1+O(L^2)$ uniformly for positive angles bounded by $L$. It follows that
+$$
+M_3-M_2=\frac{abdL}{6}(1+O(L^2)).
+$$
+The bound depends on the three positive leg lengths and remains a relative asymptotic when one of those lengths is much smaller than the others. This gives an additional scalar invariant for the full product-rule preparations with matched physical length. [Full contiguous Gram rule and its equal-length preparations](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)

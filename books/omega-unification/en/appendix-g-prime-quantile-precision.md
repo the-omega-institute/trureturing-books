@@ -572,6 +572,72 @@ Monotonicity and $R=B_0-1$ extend the relative error $O(e^{-B_0/6})$ to all suff
 
 Exact delay removal does not itself give global compactness. A profile vanishes almost everywhere on $(0,s)$ if and only if its control equals $-1$ there: apply $\mathcal I$ twice and differentiate the primitive. Such delays can be removed without changing the objective. However, if $P_\pm$ have zero maximal exact delays, replace both by $(1-\theta)P_\pm(\cdot-s)+\theta P_\pm$ for $\theta=e^{-s}$. The new profiles still have zero maximal exact delays. Their convolution becomes $(1-\theta)^2R_z(\cdot-2s)+2\theta(1-\theta)R_z(\cdot-s)+\theta^2R_z$. It remains real. Their control energy is $B+2s+O(\theta(B+s))$ by the norm identity and Cauchy–Schwarz. The weighted norm divided by $e^{-s}\mathcal V_T(e^{-v/2}|R_z|)$ tends to one, using the triangle and reverse triangle inequalities and phase translation invariance; the relative error is $O(\theta+\theta e^{s/2}+\theta^2e^s)$. Taking $s\ge B+j$ along any minimizing sequence gives another minimizing sequence with divergent energies, even after exact delays have been removed. Global attainment remains a separate question.
 
+## Real endpoint controls and energy balance {#ou-zeta-real-boundary-controls}
+
+Every real output $R_z$ of a complex control pair $z_\pm$ has a real control pair $w_\pm$ producing it pointwise with minimum energy. Write $B(z)=\|z_+\|_2^2+\|z_-\|_2^2$, set $F_\pm(s)=1+s\mathcal L z_\pm(s)$, and write $V^\#(s)=\overline{V(\bar s)}$. Use almost-everywhere boundary values on the imaginary axis. The minimum satisfies
+$$
+ B(w)= B(z)-\frac1{2\pi}\int_{\mathbb R}
+ \frac{(|F_+(i\xi)|-|F_-^\#(i\xi)|)^2}{\xi^2}\,d\xi .
+$$
+For a prescribed output, a pair minimizes the energy if and only if its two boundary moduli agree. The fixed-height and all-height variational infima can both be taken over real controls, including at every finite energy budget. Equality of the two boundary moduli is necessary for minimizers of either penalized objective and for norm minimizers subject to a fixed energy budget.
+
+**Balancing analytic factors.** Put $F=F_+$ and $G=F_-^\#$. The Laplace transform of the triangle integral is $FG/s^3$, hence $FG=(FG)^\#$. For an analytic factor $V$ on the right half-plane, put $D(V)=\|(V-1)/s\|_{H^2}^2$, with boundary measure $d\xi/(2\pi)$. The Laplace isometry gives $D(F)+D(G)=B(z)$.
+
+First assume that $F,G$ extend analytically across $s=0$ and equal one there. Apply the $H^2$ inner–outer factorization to $F/(1+s)$ and $G/(1+s)$, absorbing $1+s$ into the outer factors to obtain $F=I_F O_F$ and $G=I_G O_G$. The logarithmic modulus of each Hardy outer factor is the Poisson integral of the original Hardy function's boundary logarithmic modulus. Near zero the original function has a local analytic logarithm. Subtracting its real part gives a harmonic function with zero boundary values on a small imaginary interval. Schwarz reflection followed by exponentiation of a local harmonic conjugate pair gives nonvanishing continuation of the outer factor. Division continues the inner factor, which has modulus one on the interval. A unique phase makes each factor equal one at zero. [Garcia–Ross, Theorem 2.16 and Remark 2.19](https://arxiv.org/abs/1312.5018v1).
+
+For an inner factor $I$ normalized in this way, $(1-I)/s$ belongs to $H^2\ominus I H^2$. The evaluation kernel $1/(s+a)$ for $a>0$ projects onto this orthogonal complement as $(1-\overline{I(a)}I(s))/(s+a)$. As $a\downarrow0$ the projected kernels converge in $H^2$ to $(1-I)/s$. Near zero the numerator on the boundary is $O(a+|\xi|)$, and away from zero the quotient is bounded by $2/|\xi|$. Splitting $(IV-1)/s$ into $I(V-1)/s$ and $(I-1)/s$ now gives
+$$
+ D(IV)=D(I)+D(V).
+$$
+
+Take the analytic square roots $S_F=\sqrt{O_F}$ and $S_G=\sqrt{O_G}$ equal to one at zero and put $O=S_FS_G$. The five functions $O_F,O_G,S_F,S_G,O$ divided by $1+s$ are in $H^2$. For the square roots and their product this follows from Cauchy–Schwarz on each vertical line and the uniform Hardy norms of $O_F/(1+s),O_G/(1+s),(1+s)^{-1}$. For each of the five functions $V$, the quotient $(V-1)/s$ then belongs to $H^2$. It is bounded near zero by analyticity, and away from zero one uses $(V-1)/s=(1+1/s)V/(1+s)-1/s$.
+
+Put $Q=(S_F-S_G)/s\in H^2$. Its boundary function has inverse Fourier transform in $L^2$ supported on the positive half-line, so by Plancherel its pairing with its complex-conjugate reflection vanishes. Thus $\int_{\mathbb R}Q(i\xi)^2d\xi=0$. Using $O_F+O_G-2O=(S_F-S_G)^2$, expand the three energies. The real-part cross term vanishes by this integral, leaving
+$$
+ D(O_F)+D(O_G)-2D(O)=
+ \frac1{2\pi}\int_{\mathbb R}\frac{(|O_F(i\xi)|-|O_G(i\xi)|)^2}{\xi^2}\,d\xi .
+$$
+Apply uniqueness of the $H^1$ factorization to $FG/(1+s)^2$, whose inner factor is $I=I_F I_G$ and outer factor is $O^2/(1+s)^2$. Since $FG=(FG)^\#$ and the factors are normalized at zero, $I=I^\#$ and $O^2=(O^2)^\#$. The branch at zero gives $O=O^\#$. The replacement factors $IO,O$ correspond to real controls and have product $FG$. Additivity of the inner-factor energy together with $|O_F|=|F|$ and $|O_G|=|G|$ gives the stated energy difference. Their total energy $D(I)+2D(O)$ depends only on $FG$.
+
+**Passing to arbitrary controls.** For $V=1+s\mathcal L v(s)$ use $V_\epsilon(s)=V(s+\epsilon)/V(\epsilon)$. The bound $|V(\epsilon)-1|\le\sqrt{\epsilon/2}\|v\|_2$ ensures nonzero denominators for all sufficiently small positive $\epsilon$. The control corresponding to $(V_\epsilon-1)/s$ is
+$$
+ v_\epsilon(t)=\frac{e^{-\epsilon t}v(t)-\epsilon\int_t^\infty e^{-\epsilon u}v(u)\,du}{V(\epsilon)}.
+$$
+The tail operator has $L^2$ norm at most one by domination by the one-sided convolution kernel $\epsilon e^{-\epsilon(u-t)}\mathbf1_{u\ge t}$. It tends to zero in $L^2$ on bounded-support controls and hence by density on all controls, giving $v_\epsilon\to v$ strongly.
+
+The product $F_\epsilon G_\epsilon$ stays real-symmetric because its denominator $F(\epsilon)G(\epsilon)$ is real and nonzero. Apply the analytic case to obtain real replacement controls bounded in $L^2$. The shifted modulus difference divided by $\xi$ converges strongly in $L^2(\mathbb R)$. For each original factor $V$ this follows from
+$$
+ \left|\frac{|V_\epsilon(i\xi)|-|V(i\xi)|}{\xi}\right|
+ \le \left|\frac{V_\epsilon(i\xi)-V(i\xi)}{\xi}\right|
+$$
+and strong convergence of the shifted controls. Thus the replacement energies converge to $B(z)$ minus the displayed modulus-gap integral. The shifted products depend only on $FG$, so this limit is the same for every representation of a given output. In particular every representation has energy at least that limit, with equality exactly when its modulus gap is zero.
+
+Take a weak limit of a subsequence of the real replacement controls. Each Laplace evaluation in the open half-plane is a continuous linear functional, so the limiting factor product is $FG$. Laplace uniqueness and continuity of the triangle integral give the same output pointwise. Weak lower semicontinuity bounds the real limit's energy by the common limit of the replacement energies. The preceding lower bound forces equality, so the real limit attains the minimum energy for this output.
+
+Each penalized objective depends only on the output and energy, and its output norm is positive. Unequal boundary moduli therefore give a strict decrease. At a fixed budget any energy saved by balancing can be filled by an exact delay of one endpoint. The delay identity then strictly reduces the output norm, which proves the necessary condition for these minimizers.
+
+## A scalar criterion for the output and its minimum energy {#ou-zeta-scalar-output-energy}
+
+Put $P(s)=s^3\mathcal L R_z(s)$. The minimum control energy $\mathcal E(P)=\min B$ depends only on $P$. The corresponding sum of the two boundary-profile energies is $c\mathcal E(P)$. An analytic function $P$ on the right half-plane represents an admissible real output if and only if $P^\#=P$, $P(a)\to1$ as $a\downarrow0$ on the real axis, $P/(1+s)^2\in H^1$, and the following nonnegative quantity has finite lower limit:
+$$
+ A_\epsilon(P)=\frac1\pi\int_{\mathbb R}
+ \frac{|P(\epsilon+i\xi)|/P(\epsilon)-1}{\xi^2}\,d\xi
+ -\frac{P'(\epsilon)}{P(\epsilon)},\qquad \epsilon\downarrow0 .
+$$
+Take $\epsilon>0$ small enough that $P(\epsilon)>0$. The full limit then exists and equals $\mathcal E(P)$. The output is feasible under budget $B_0$ exactly when the limit is at most $B_0$.
+
+**Boundary integral.** Suppose $V=V^\#$ extends analytically across zero with $V(0)=1$ and $U=(V-1)/s\in H^2$. Then
+$$
+ \frac1\pi\int_{\mathbb R}\frac{\operatorname{Re}V(i\xi)-1}{\xi^2}\,d\xi=V'(0).
+$$
+First replace the denominator by $a^2+\xi^2$, where $a>0$. Substitute $V(i\xi)-1=i\xi U(i\xi)$ and write $i\xi/(a^2+\xi^2)$ as half the difference of $(a-i\xi)^{-1}$ and $(a+i\xi)^{-1}$. The first kernel reproduces $U(a)$ under measure $d\xi/(2\pi)$. The other integral vanishes by the causal Fourier support of the two Hardy factors in the product. Hence the regularized integral is $\operatorname{Re}U(a)$. Near zero, real symmetry gives $\operatorname{Re}V(i\xi)-1=O(\xi^2)$. The absolute tail is bounded by $|U(i\xi)|/|\xi|$. Cauchy–Schwarz and dominated convergence give the identity.
+
+**Energy of the shifted product.** Assume the first three conditions and set $P_\epsilon(s)=P(s+\epsilon)/P(\epsilon)$. Translating and multiplying by the bounded factor $[(1+s+\epsilon)/(1+s)]^2/P(\epsilon)$ put $P_\epsilon/(1+s)^2$ in $H^1$. It is nonvanishing and analytic near zero. Factor it in $H^1$ and write $P_\epsilon=I_\epsilon O_\epsilon^2$, with $O_\epsilon/(1+s)$ the square root of the Hardy outer factor. The local continuation argument above gives factors normalized at zero and real-symmetric. The factors $F_\epsilon=I_\epsilon O_\epsilon$ and $G_\epsilon=O_\epsilon$ divided by $1+s$ are in $H^2$. Analyticity and normalization at zero give the same property for $(F_\epsilon-1)/s$ and $(G_\epsilon-1)/s$. They correspond to real controls. Each squared boundary modulus equals $|P_\epsilon|$, so these controls minimize the energy of the shifted product.
+
+Expand the two energies and use the boundary integral on each. The derivative terms sum to $F'_\epsilon(0)+G'_\epsilon(0)=P'_\epsilon(0)=P'(\epsilon)/P(\epsilon)$, giving exactly $A_\epsilon(P)$. The integral converges absolutely, since its numerator is $O(\xi^2)$ near zero by symmetry and the $H^1$ boundary norm of $P_\epsilon/(1+s)^2$ controls the tail.
+
+**Necessity and sufficiency.** An admitted pair gives two $H^2$ factors after division by $1+s$, so the product divided by $(1+s)^2$ lies in $H^1$. The bound $|a\mathcal L z(a)|\le\sqrt{a/2}\|z\|_2$ gives the real-axis normalization. The strong convergence of the shifted controls and divided boundary gaps in the preceding section gives $A_\epsilon(P)\to\mathcal E(P)$. Conversely, choose a subsequence attaining the finite lower limit. Its real controls have bounded energy and hence a weakly convergent subsequence. Laplace evaluation in the open half-plane is weakly continuous and $P_\epsilon(s)\to P(s)$, so the limiting real controls have product $P$. Necessity applied to this pair gives the full limit and its value. Attainment for a prescribed output then gives the budget criterion. For an exact delay $P(s)=e^{-\sigma s}$ the modulus integral is zero and the logarithmic derivative gives energy $\sigma$.
+
 ## The exact nonnegative Laplace extremum {#ou-zeta-nonnegative-laplace}
 
 For real nonnegative $P(y)=b\sqrt{y_+}+h(y)$ with $h\in\mathcal X$, put $L(P)=\int_0^\infty e^{-y/2}P(y)\,dy$, $L_0=b\sqrt{2\pi}=\sqrt{8c}$ and $L_*=L_0/2$. The exact energy minimum at a prescribed $L>0$ is
