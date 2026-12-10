@@ -618,3 +618,46 @@ $$
  =\frac e4\,\frac{16}{\pi c^2}.
 $$
 The lower bound from the Laplace minimum applies to the nonnegative-profile subclass. Equality of that subclass's fixed-height optimum with the full complex optimum remains open.
+
+## One kernel across all heights {#ou-zeta-all-height-precision}
+
+Define
+$$
+ J^m(r)=\inf_{\substack{K\ {\rm admissible}\\ m(K)\le r}}\sup_{T\ge1}M_T^m(K),
+ \qquad C_{\rm all}=\frac2{\pi c^2}
+ \inf_{\substack{z_\pm\in L^2(0,\infty)\\R_z\ {\rm real}}}
+ e^{B/2}\int_0^\infty e^{-v/2}|R_z(v)|\,dv.
+$$
+The two error models have $\lim_{r\downarrow0}J^m(r)/S(r)=C_{\rm all}$. The infimum in the definition of $C_{\rm all}$, if restricted to two nonnegative profiles $P_\pm$, equals $4e/(\pi c^2)$ and is attained. In the full real-output complex class it is strictly smaller. Here the same kernel is used at all heights.
+
+**Arithmetic localization.** For a fixed admissible kernel put $P(K)=\sum_p p^{-1/2}|F(\log p)|$ and $H(K)=\sum_{p,k\ge2}p^{-k/2}|F(k\log p)|/k$. Both sums are finite. Then
+$$
+ \frac2\pi P(K)\le \sup_T M_T^{\rm ind}(K)
+ \le \frac2\pi P(K)+\frac2\pi H(K),\qquad
+ \sup_T M_T^{\rm sh}(K)\ge \frac2\pi P(K)-\frac2\pi H(K).
+$$
+The logarithms of the finitely many primes entering $P(K)$ have no nontrivial integral relation by unique factorization. Their continuous torus flow is dense and visits any open box relatively densely by compactness. The two allowed endpoint intervals both have lengths tending to infinity as $T\to\infty$. Hence their phases on all the finitely many primes can simultaneously approach the two prescribed sine extrema $+1,-1$, giving the prime-only lower bound. In the shared model the reverse triangle inequality subtracts the higher-power amplitude. Both upper bounds follow pointwise from $|\sin a-\sin b|\le2$.
+
+For any sharp-order competitor with $\sup_TM_T^m(K)\le C_0S(r)$, the earlier first-harmonic estimate at even one fixed height and the higher-power estimate at $a=c/r-1$ give $H(K)=O(\log(1/r))$, uniformly in the original bandwidth. Therefore its all-height norm differs from $2P(K)/\pi$ by $o(S(r))$, for either model. A near minimizer of $J^m$ is sharp-order by the already-established uniform smooth witnesses.
+
+Apply the positive-cutoff localization proof with $A=c/r,\,a=A+R,\,\omega=e^{-R/6}$. Its tail estimate and repair are identical and yield a probability density of moment at most $r$ and actual bandwidth at most $A+R+C\omega+o(1)$. The cost comparison is simpler here. Use the same finite strip and replace the sine difference by one throughout. The convolution and dilation change the prime integral weight including its Jacobian by at most $e^{C\omega}(1+o(1))$. The positive correction has bounded low-frequency support, the low primes are $o(S(r))$, and PNT interpolation on the finite strip gives $o_R(S(r))$. This proves $P(K')\le e^{C\omega}P(K)+o_R(S(r))$, including the same final Schwartz approximation. The latter changes finitely many Fourier coefficients and so can preserve this inequality with an additional $o(S(r))$. The localized bandwidth makes its higher-power sum $O(\log A)$, so the all-height cost has the same multiplicative error bound. The comparison uses only nonoscillatory weights, uniformly over the original endpoint ranges.
+
+The bounded-shift profile theorem, applied at a fixed cutoff shift $\delta$, gives prime amplitude normalized by $S(r)$ tending to $e^{\delta/2}c^{-3}\int e^{-v/2}|Q_h(v)|\,dv$, by the same global polynomial envelope and nonoscillatory PNT. Here $Q_h=cR_z$, and the all-height norms of both models converge to $2/\pi$ times that value by the preceding comparisons. The energy constraint gives $B\le\delta$, so every such subsequential cost is at least $C_{\rm all}$. Localizing an unrestricted near-minimizer, taking $r\to0$ at fixed $R$, and then $R\to\infty$ proves the lower limit. For the upper limit use the profile recovery for every real-output pair at $\delta=B$, for all sufficiently small $r$, and take the infimum. This proves the exact all-height coefficient for both models.
+
+**Nonnegative versus signed profiles.** If $P_\pm\ge0$, the preceding exact Laplace theorem says $\inf e^{B/2}\int e^{-v/2}Q_h(v)\,dv=2ec$. Dividing by $c$ and inserting $2/(\pi c^2)$ proves the restricted optimum and the attained equality for the two copies of $P_*$ with delays.
+
+For $0<d\ll1$ use the same real control at both endpoints, $z_-=z_+=-(1+d)e^{-y/2}$. The corresponding $P_\pm$ are admissible profiles and are signed near zero. Write $a_0(y)=1-e^{-y/2}$, $a_d(y)=a_0(y)-de^{-y/2}$, and $R_d(v)=\int_{x,t\ge0,\ x+t\le v}a_d(x)a_d(t)\,dx\,dt$. In this paragraph $R_0$ is the output of $a_0$, not the canonical output of the constant function. The signed weighted integral is explicit by absolute Fubini:
+$$
+ \int_0^\infty e^{-v/2} R_d(v)\,dv
+ =2\left(\int_0^\infty e^{-t/2}a_d(t)\,dt\right)^2
+ =2(1-d)^2.
+$$
+Here $B=2(1+d)^2$, so the corresponding signed objective is
+$$
+ 2e^{(1+d)^2}(1-d)^2=2e\exp\!\left(-\tfrac23d^3+O(d^4)\right).
+$$
+The absolute-value correction is only $O(d^5)$. Indeed when $0\le v\le1$, $t/4\le a_0(t)\le t/2$ on $0\le t\le1$. Thus the unperturbed triangle integral is at least $v^4/384$, the magnitude of the sum of the two linear perturbations is at most $dv^3/6$, and the quadratic perturbation is nonnegative. Hence $R_d(v)\ge0$ for $64d\le v\le1$. For $v\ge1$, the square $[v/4,v/2]^2$ lies in the triangle and $a_0$ there is at least $1-e^{-1/8}>1/10$, giving the unperturbed triangle integral at least $v^2/1600$. The two linear terms have magnitude at most $dv^2$, so $R_d(v)\ge0$ there when $d\le1/1600$. On $0\le v\le64d$ one has $|a_d(t)|\le d+v/2$ throughout the triangle, thus $|R_d(v)|\le(v^2/2)(d+v/2)^2=O(d^4)$ with an absolute constant. Therefore $\int e^{-v/2}(|R_d|-R_d)=O(d^5)$. Multiplication by the bounded penalty $e^{(1+d)^2}$ leaves that error order unchanged. The strict negative cubic term proves that for every sufficiently small positive $d$,
+$$
+ e^{(1+d)^2}\int_0^\infty e^{-v/2}|R_d(v)|\,dv<2e.
+$$
+The full real-output class contains these signed symmetric witnesses. This proves $C_{\rm all}<4e/(\pi c^2)$, including recovery by actual admissible kernels in both error models. The nonnegative subclass has exact all-height boundary-profile optimum $4e/(\pi c^2)$; the result makes no assertion about equality between the two classes at a prescribed finite height $T$.
