@@ -309,3 +309,90 @@ Use the same tangent fixed point. On the radius-$1/1000$ tangent ball, its unsca
 The weighted-envelope proof now covers the whole cone intersected with the unit ball. With $A$ the selected ambient gradient matrix at $w_*$, the bounds give $\|A-N\|<7\theta$, $\|A^{-1}\|<6$, and $\|A^{-\top}w_*-\lambda/g\|<1/10$. The frozen positive weights obtained by normalizing $A^{-\top}w_*$ have weighted gradient $c w_*$ with $c>1/10$. On the cone-ball the retained selected projections are less than one, since $\lambda_i n_i\cdot w\le g w_0\cdot w$. The unobserved selected endpoint projections have magnitude below three: for every column $r_j$ of $R$ and every selected endpoint $x$, exact arithmetic gives $|x\cdot r_j|<3w_0\cdot r_j$ and $w_0\cdot r_j>0$. Write $w=Rs$ with $s\ge0$ and sum those inequalities. The weighted gap Hessian norm is consequently at most $24\theta$ on the cone-ball. Taylor's inequality bounds its difference from the attained gap by $(-c/2+12\theta)\|w-w_*\|^2$, strictly negative away from $w_*$. A nonpositive selected oriented gap already gives zero separation. This proves global optimality on the enlarged interval.
 
 Further branch continuation is certified by interval inclusions for the tangent fixed point and its differentiated equations on 1,000 closed angle subintervals in each model. With the direction retained, the first new constraint on this branch is the normal $(3,-5,-5,-3)$ at an angle in $(0.00970104621,0.00970104623)$, with positive common gap. With direction unobserved the branch reaches zero in $(0.01379198146,0.01379198149)$ before another pair becomes active. The retained new constraint has derivative in $(-5,-4)$ with respect to $\tan\theta$ for the cosine-divided gap margin, and the corresponding unobserved branch gap derivative lies in $(-9,-8)$. The replay encloses all other margins above $1/50$ except the selected active margins and the retained new constraint. These are first events of the continued branches. Beyond the certified global interval, comparison against other orbits remains open.
+
+### Global optimality through the first continued-branch events {#native-fractran-first-joint-tilt-global}
+
+On the first joint projective plateau, both analytic branches are globally optimal up to their respective first events. For retained direction this is the first contact of $(3,-5,-5,-3)$ in $(0.00970104621,0.00970104623)$ radians. For unobserved direction the optimal gap vanishes in $(0.01379198146,0.01379198149)$ radians, and remains zero for larger allowed tilt by cap nesting.
+
+Write $\tau=\tan\theta$, $h=G/\cos\theta$ for the selected branch. The contraction bounds give $\|w_*-w_0\|\le A\tau$ with $A=1.05$ for retained direction on $0\le\tau\le9702/10^6$, and $A=0.38$ for unobserved direction on $0\le\tau\le13793/10^6$. Multiplying the four equal-gap equations by $\lambda$ gives $h=g\sqrt{1-\|z\|^2}-\tau\lambda\cdot P(w_*)$. The nominal weighted penalties are below $7.02$ and $8.175$, respectively, and the selected penalty-vector derivative bounds are $0.61$ and $5$. Using $1-\sqrt{1-\|z\|^2}\le\|z\|^2$ gives branch lower lines $0.112780-7.1\tau$ and $0.112780-8.25\tau$ throughout the two stated intervals.
+
+Reduce directions to the positive simplex as above. For each dyadic box outside the supporting cone $K$, obtain outward rational bounds $U$ on the absolute nominal normal projection and $L$ on the penalty from the projection bounds of that box. For the unobserved case the penalty lower bound is the sum of the two endpoint square-root lower bounds. The signed gap divided by $\cos\theta$ is at most $U-L\tau$ for that pair. This remains an upper bound before clamping when an actual endpoint saturates, since the formula-based intervals are contained in the true intervals.
+
+Subtract the corresponding affine lower branch line from every such upper line. Exclude a box if one line is strictly negative over the whole interval, or two lines have strictly overlapping negative intervals covering it. Cross-multiplication of the rational crossing times verifies the latter condition. At scale $S=10^6$, the replay uses integer rounding of every projected absolute value upward and every square-root penalty downward. The retained subdivision has 4,463 outside-simplex boxes, 17 cone boxes, 36,562 excluded boxes and 5,863 subdivisions, including 171 two-line exclusions. The unobserved subdivision has 1,233 outside, 6 cone and 22,324 excluded boxes, with 3,366 subdivisions and 23 two-line exclusions. This excludes all other orbits through both event brackets.
+
+For optimality on $K$, use the cosine-divided gaps $n_i\cdot w-\tau P_i(w)$ and put $q=(N-\tau DP)^{-\top}w_*$ at the branch. Interval inclusions on 200 subintervals of each event bracket verify positive components of $q$ bounded respectively by $(3/2,7/2,3,5/2)$. For retained direction their sum is below ten. The weighted gap with frozen weights $q$ has gradient $w_*$ at the branch. Each retained selected projection is below one on the cone-ball, so each penalty Hessian has norm below $9.2$. The total weighted Hessian norm, after multiplication by $\tau$, is less than $92(9702/10^6)<1$.
+
+For unobserved direction the bounds for the four selected pairs' absolute endpoint projections on the cone-ball are $(.65,.39)$, $(2.21,1.90)$, $(.20,.20)$ and $(.25,.25)$. Verify these on each ray $R_j$ after dividing by $w_0\cdot R_j>0$. Their respective square-root Hessian coefficients are bounded above by $(1/4,1/4)$, $(2/5,7/20)$, $(1/4,1/4)$ and $(1/4,1/4)$. In positive-semidefinite order the unscaled weighted penalty Hessian is then bounded by
+$$
+ M=\begin{pmatrix}
+107/4&-4/5&-71/10&-75/4\\
+-4/5&301/8&11/4&-317/40\\
+-71/10&11/4&29&53/20\\
+-75/4&-317/40&53/20&135/8
+\end{pmatrix}.
+$$
+The four leading principal minors of $50I-M$ are positive. Thus $\tau\|M\|<1$ on the unobserved bracket. In either model, Taylor's inequality on the convex cone-ball and the unit-sphere identity $w_*\cdot(w-w_*)=-\|w-w_*\|^2/2$ give a strict weighted upper bound away from $w_*$. Nonpositive oriented gaps already imply zero physical separation. Combine this with the exact box exclusion and the earlier branch feasibility certificates. In particular, at the unobserved branch zero every direction has zero minimum physical gap. This completes the first joint plateau's global collision threshold in the unobserved model.
+
+### The exact global retained-direction collision radius
+
+In the retained model a normal $n$ admits a collision when $\sin\theta\ge |n\cdot w|/\|n\|$. Thus the global collision angle is the arcsine of the largest over unit $w$ of the minimum of these normalized projections.
+
+On the first joint plateau its exact value is
+$$
+ \theta_{\rm r}=\arcsin(1/\sqrt{M}),\qquad
+ M=\frac{9896+194\sqrt{130}+2110\sqrt2+1068\sqrt{10}
+                 +604\sqrt{65}+1524\sqrt{13}+3216\sqrt5}{9}.
+$$
+Interval replay gives $\theta_{\rm r}=0.0158065808079461365\ldots$ radians.
+
+For the certificate take the four oriented normal rows
+$$
+ D=\begin{pmatrix}
+ 0&0&-6&2\\
+ -1&3&1&-3\\
+ -1&1&-5&5\\
+ 2&-4&4&0
+ \end{pmatrix}.
+$$
+Let $\ell$ be their positive Euclidean lengths, $V=D^{-1}\ell$, and choose $w_{\rm r}=V/\sqrt M$ with $M=V\cdot V$. Exact radical arithmetic gives the displayed $M$, $D^{-\top}V>0$, and verifies strictly larger normalized projections for every nonactive normal at this direction.
+
+In the cone $Dw\ge0$, put $\gamma=\min_i(D_iw/\ell_i)$ and $q=D^{-\top}V$. Then $\gamma M=\gamma q\cdot\ell\le q\cdot Dw=V\cdot w\le\sqrt M$. This bounds the minimum over all normals and attains equality at $w_{\rm r}$. For the complement use the same dyadic simplex method. A box is excluded if some normal gives the scaled integer upper projection $U$ and length lower bound $L$ satisfying $4003U^2<4L\|n\|^2$. Its squared normalized projection is then below $1/4003<1/M$. The subdivision terminates at scale 1024, with 6,187 outside-simplex boxes, 20 cone boxes and 53,686 excluded boxes after 8,556 subdivisions. This proves the global collision radius. Together with the earlier unobserved-direction result it determines both collision thresholds for the first joint plateau.
+
+
+### Complete retained-direction positive-gap frontier
+
+Let $A,E,D$ be the ordered matrices of normal rows
+$$
+ A=\begin{pmatrix}-3&-3&5&5\\3&-5&-5&-3\\0&8&2&-2\\2&-2&-8&0\end{pmatrix},
+ \qquad
+ E=\begin{pmatrix}0&0&-6&2\\-1&3&1&-3\\-1&1&3&3\\2&-4&4&0\end{pmatrix},
+$$
+with $D$ as above. For each such matrix $N$, define $s_i(G,\theta)=G\cos\theta+\sin\theta\sqrt{\|N_i\|^2-G^2}$, and let $G_N$ be the continued root of
+$$
+ \|N^{-1}s(G,\theta)\|^2=1,\qquad w_N=N^{-1}s(G_N,\theta).
+$$
+The positive retained frontier after the first contact $\theta_1$ is
+$$
+ G_{\rm ret}(\theta)=
+ \begin{cases}
+ G_A(\theta),&\theta_1\le\theta\le\theta_2,\\
+ G_E(\theta),&\theta_2\le\theta\le\theta_3,\\
+ G_D(\theta),&\theta_3\le\theta\le\theta_{\rm r}.
+ \end{cases}
+$$
+Here $0.01352986291<\theta_2<0.01352986293$ is the unique equality $G_A=G_E$, and $0.01429200354<\theta_3<0.01429200357$ is the contact of the third row of $D$ with the $E$ branch. At $\theta_3$ the two optimizing directions coincide. Beyond $\theta_{\rm r}$ the physical minimum gap is zero.
+
+For a positively oriented row $n$, positive retained gap at least $G$ requires $n\cdot w\ge s_i(G,\theta)$. This follows by monotonicity in $n\cdot w$ of the cosine-minus-sine formula on the positive projection interval. The same threshold gives an upper-bound test for any signed continued value $G_N$ in the small interval used here. On every certified branch $q=N^{-\top}w_N$ has positive components. Consequently, a unit $w$ in the selected cone with strictly larger gap than $G_N$ would satisfy
+$$
+ 1=q\cdot s(G_N,\theta)<q\cdot Nw=w_N\cdot w\le1,
+$$
+a contradiction. Equality forces the same direction. This test applies even to an infeasible continued candidate, as an upper bound within its cone.
+
+For each matrix the scalar root and its derivatives were enclosed by endpoint signs and interval Newton intersections in 500 equal slabs covering $[0.00970104621,0.01580658081]$. The initial floating root guess is checked by outward-rounded endpoint evaluations. The differentiated norm equation gives
+$$
+ G_N'=-\frac{q\cdot s_\theta}{q\cdot s_G},\qquad
+ w_N'=N^{-1}(s_GG_N'+s_\theta).
+$$
+Throughout that interval the derivative ranges for $A,E,D$ respectively are $(-8.5,-8),(-5.6,-5.2),(-5.9,-5.5)$. All nonselected absolute-projection margins are strictly positive except the single changing row in each case. The omitted old row $(0,-4,2,0)$ on $A$ has signed margin derivative between $2$ and $5$. At the first contact the old branch satisfies all four $A$ equalities, and the positive dual identifies the continued root uniquely there. Hence $A$ is feasible until the crossover. On $E$ the third row of $D$ has signed margin derivative between $-3$ and $-1/2$, with the indicated sign change at $\theta_3$. On $D$ the third row of $E$ has derivative between $1/2$ and $4$. The positive dual gives equality of the $E,D$ solutions at contact, so $E$ is feasible before it and $D$ after it. The separated derivative intervals show that $G_A-G_E$ and $G_A-G_D$ decrease strictly. Interval endpoint signs isolate the crossover and contact in the displayed brackets. At the last angle $D^{-1}s(0,\theta_{\rm r})=V/\sqrt M$, identifying the zero.
+
+For global exclusion use the two cones $Aw\ge0$ and $Dw\ge0,\ E_3\cdot w\ge0$. Within the latter all oriented rows of either $E$ or $D$ are available. For $\tau=\tan\theta$ the fixed unit directions proportional to $A^{-1}\ell_A$ and $D^{-1}\ell_D$ supply respective cosine-divided lower lines $0.123700-8.250000\tau$ on $[0.009701,0.013502]$ and $0.070680-4.472000\tau$ on $[0.013502,0.015809]$. Endpoint interval checks for every normal suffice because their fixed-direction cosine-divided gaps are affine in $\tau$. The exact integer dyadic exclusion described above covers the complement of the two cones on both intervals. The first subdivision has 5,949 outside-simplex boxes, 43 cone boxes, 55,658 excluded boxes and 8,807 subdivisions through scale 2048. The second has 6,574 outside-simplex boxes, 43 cone boxes, 58,197 excluded boxes and 9,259 subdivisions through scale 8192. Both use scale $10^6$ for rational projection and penalty bounds, with exact integer comparisons of overlapping exclusion intervals. Thus every optimum lies in one of these cones. The dual upper bounds there and the branch feasibility just proved give the displayed global frontier, including both transitions.

@@ -530,3 +530,91 @@ $$
  = \mathcal C_T^{\mathrm{finite}}.
 $$
 For the lower limit take an infimizing sequence for the independent model along $r_n\downarrow0$. The sharp upper bound supplies a common $C_0$. At fixed $R$ the repaired kernels have bounded actual cutoff shift, since the minimum moment at their cutoff also gives bandwidth at least $A$. The bounded-shift theorem supplies a convergent subsequence of their normalized costs with value at least $\mathcal C_T^{\mathrm{finite}}$. Thus $\mathcal C_T^{\mathrm{finite}}\le e^{C_1e^{-R/6}}\liminf I_T^{\rm ind}(r)/S(r)$. Now let $R\to\infty$. Conversely, each finite-energy admissible pair of boundary corrections has a recovery family indexed by all sufficiently small $r$, with limiting coefficient equal to its variational value at the least allowed cutoff shift. Taking the infimum of those values bounds the unrestricted limsup. The shared error model follows from the previously proved $O(\log(1/r))$ difference of infima. The result does not assert attainment of the boundary variational infimum or uniformity as $T\to\infty$.
+
+## Half-integral coordinates and compact energy budgets {#ou-zeta-boundary-control}
+
+The homogeneous half-line energy has a useful causal representation. For a complex function $z$ supported on the positive half-line write
+$$
+ (\mathcal I z)(y)=\frac1{\sqrt\pi}\int_0^y\frac{z(t)}{\sqrt{y-t}}\,dt\quad(y>0),
+ \qquad \mathcal I z=0\quad(y<0).
+$$
+This is an isometric bijection from $L^2(0,\infty)$ onto $\mathcal X$ with $E(\mathcal I z)=\|z\|_2^2$. Indeed, the kernel $e^{-\epsilon y}\mathbf1_{y>0}/\sqrt{\pi y}$ has Fourier multiplier $(\epsilon+i\xi)^{-1/2}$. Plancherel gives energy $\int |\xi|(\epsilon^2+\xi^2)^{-1/2}|\mathcal F z(\xi)|^2\,d\xi$. The energy multipliers $\sqrt{|\xi|}(\epsilon+i\xi)^{-1/2}$ converge boundedly almost everywhere. Dominated convergence shows that these convolutions are Cauchy in energy with limit energy $\|z\|_2^2$. The Hardy inequality gives completeness of $\mathcal X$ by local $L^2$ convergence and Fatou on differences. Local Young estimates identify the limit with $\mathcal I z$. For $h\in C_c^\infty(0,\infty)$, take $z=\mathcal I h'$, which is in $L^2$ by its $O(y^{-3/2})$ tail from $\int h'=0$. The beta integral gives $\mathcal I^2 h'=\int_0^y h'(t)\,dt=h$. Energy density of these $h$ and closedness of the isometric range prove surjectivity.
+
+Since $\mathcal I1=2\sqrt{y/\pi}$, write $h_\pm=\sqrt c\,\mathcal I z_\pm$ and $P_\pm=\sqrt c\,\mathcal I(1+z_\pm)$ with arbitrary complex $z_\pm\in L^2(0,\infty)$. Put $B=\|z_+\|_2^2+\|z_-\|_2^2$ and
+$$
+ R_z(v)=\int_{\substack{x,t\ge0\\x+t\le v}}(1+z_+(x))\overline{(1+z_-(t))}\,dx\,dt
+ \quad(v\ge0),\qquad R_z(v)=0\quad(v<0).
+$$
+Fubini and the beta integral on the intervening convolution variable give $Q_h=cR_z$. The absolute integral is finite on compact intervals by local $L^2$ integrability. Thus the unrestricted fixed-height coefficient is exactly
+$$
+ \mathcal C_T^{\rm finite}=\frac1{\pi c^2}\inf_{\substack{z_\pm\in L^2(0,\infty)\\R_z\ {\rm real}}}
+ e^{B/2}\mathcal V_T(e^{-v/2}|R_z(v)|).
+$$
+Expanding the triangle integral and applying Cauchy–Schwarz to the two linear and one quadratic terms gives
+$$
+ |R_z(v)-v^2/2|\le\sqrt{2B/3}\,v^{3/2}+(B/2)v.
+$$
+
+For separate delays $s_\pm\ge0$ of the full profiles, the corresponding controls are $-1$ for $0<y<s_\pm$ and $z_\pm(y-s_\pm)$ thereafter. Their dimensionless energies increase by $s_\pm$ and their convolution is delayed by $S=s_++s_-$. The weighted norm decreases by $e^{-S/2}$, because substituting $v'=v-S$ in its integral changes only the two free phases. Hence the objective is exactly invariant. The same argument for a single profile gives $E(P(\cdot-s)-b\sqrt{y_+})=E(P-b\sqrt{y_+})+cs$, including orthogonality of the delayed correction and the pure delay correction.
+
+Let $m_T(B_0)$ be the minimum of $\mathcal V_T(e^{-v/2}|R_z|)$ over real-output pairs with $B\le B_0$. This minimum exists. Under weak convergence in a bounded control ball, each linear term in $R_z(v)$ converges and its bilinear term converges by compactness of the Hilbert–Schmidt integral operator with kernel $\mathbf1_{x+t\le v}$ on the square $[0,v]^2$. These kernels are continuous in Hilbert–Schmidt norm as $v$ varies in a compact interval, as are the linear kernels in $L^2$. Thus the convergence is locally uniform and preserves reality. The polynomial envelope above gives convergence of the weighted output in $L^1$. The norm $\mathcal V_T$ is $2$-Lipschitz in this norm of the nonnegative weight. Weak compactness proves existence. For every such pair $R_z(v)/v^2\to1/2$. Averaging the free phases gives $\mathcal V_T(w)\ge (8/\pi^2)\int w$ for $w\ge0$, so the attained minimum is positive. Any minimizer saturates $B_0$, since adding a positive exact delay otherwise reduces the norm while staying feasible.
+
+Set $g_T(B_0)=e^{B_0/2}m_T(B_0)$. Adding a delay to a minimizer proves that $g_T$ is nonincreasing. Weak compactness gives right continuity in $B_0$. For left continuity at $B_0>0$ replace $z_\pm(y)$ by $z_\pm(y/\lambda)$ with $\lambda\uparrow1$ from below. This scales the energy by $\lambda$ and gives $R_{z_\lambda}(v)=\lambda^2R_z(v/\lambda)$, preserving its reality. Weighted convergence follows from the envelope and local continuity. At zero use the expansion bound. Therefore $g_T$ is continuous and
+$$
+ \pi c^2\mathcal C_T^{\rm finite}=\lim_{B_0\to\infty}g_T(B_0).
+$$
+The infimum over unbounded energy is attained if and only if $g_T$ reaches its limiting value at finite energy; after that budget it is constant. Moreover, the localization lemma gives an exponential error estimate. For fixed $R$, take localized near minimizers with limiting shift $\delta\le B_R=R+C_1e^{-R/6}$ and normalized cost at most $e^{C_1e^{-R/6}}\mathcal C_T^{\rm finite}$. Their limiting controls have energy budget $B\le\delta$, and replacing the cutoff penalty by the exact endpoint energy only decreases the objective. Delaying them to fill $B_R$ proves
+$$
+ \mathcal C_T^{\rm finite}\le\frac{g_T(B_R)}{\pi c^2}
+ \le e^{C_1e^{-R/6}}\mathcal C_T^{\rm finite}.
+$$
+Monotonicity and $R=B_0-1$ extend the relative error $O(e^{-B_0/6})$ to all sufficiently large budgets. This gives a convergent sequence of compact variational problems.
+
+Exact delay removal does not itself give global compactness. A profile vanishes almost everywhere on $(0,s)$ if and only if its control equals $-1$ there: apply $\mathcal I$ twice and differentiate the primitive. Such delays can be removed without changing the objective. However, if $P_\pm$ have zero maximal exact delays, replace both by $(1-\theta)P_\pm(\cdot-s)+\theta P_\pm$ for $\theta=e^{-s}$. The new profiles still have zero maximal exact delays. Their convolution becomes $(1-\theta)^2R_z(\cdot-2s)+2\theta(1-\theta)R_z(\cdot-s)+\theta^2R_z$. It remains real. Their control energy is $B+2s+O(\theta(B+s))$ by the norm identity and Cauchy–Schwarz. The weighted norm divided by $e^{-s}\mathcal V_T(e^{-v/2}|R_z|)$ tends to one, using the triangle and reverse triangle inequalities and phase translation invariance; the relative error is $O(\theta+\theta e^{s/2}+\theta^2e^s)$. Taking $s\ge B+j$ along any minimizing sequence gives another minimizing sequence with divergent energies, even after exact delays have been removed. Global attainment remains a separate question.
+
+## The exact nonnegative Laplace extremum {#ou-zeta-nonnegative-laplace}
+
+For real nonnegative $P(y)=b\sqrt{y_+}+h(y)$ with $h\in\mathcal X$, put $L(P)=\int_0^\infty e^{-y/2}P(y)\,dy$, $L_0=b\sqrt{2\pi}=\sqrt{8c}$ and $L_*=L_0/2$. The exact energy minimum at a prescribed $L>0$ is
+$$
+ \min_{P\ge0,\ L(P)=L} E(h)=
+ \begin{cases}
+ c(1+2\log(L_*/L)),&0<L\le L_*,\\
+ (L-L_0)^2/2,&L\ge L_*.
+ \end{cases}
+$$
+The minimizer is unique at each fixed $L$. In particular the minimum of $e^{E(h)/(2c)}L(P)$ is $\sqrt{2ec}$, with equality exactly for the nonnegative delays of
+$$
+ P_*(y)=b\sqrt y\left[1-\int_0^1 e^{-y(1-v^2)/2}\,dv\right]\quad(y>0),
+ \qquad P_*(y)=0\quad(y\le0).
+$$
+
+To prove this use the half-integral coordinates $P=\sqrt c\,\mathcal I(1+z)$, with real $z$. Write $\psi(y)=e^{-y/2}$ on the positive half-line. The Laplace transform of the half-integral kernel at $1/2$ is $\sqrt2$, so
+$$
+ L(P)=L_0+\sqrt{2c}\int_0^\infty \psi(y)z(y)\,dy,\qquad
+ E(h)=c\|z\|_2^2.
+$$
+Absolute Fubini follows from Cauchy–Schwarz since $\psi$ has norm one, and $L(P)>0$ since $P=0$ would give $z=-1$ everywhere. For $L\ge L_*$, Cauchy–Schwarz gives the displayed energy lower bound, with equality uniquely for $z=[(L-L_0)/\sqrt{2c}]\psi$. Its coefficient is at least $-1$, so $1+z\ge0$ and $P\ge0$. At $L=L_*$ this gives $z_*=-\psi$. Applying the half-integral to $1-\psi$ gives the stated $P_*$ by the substitution $t=y(1-v^2)$, with energy $c$ and Laplace value $L_*$.
+
+For $0<L<L_*$, let $s=2\log(L_*/L)>0$ and $z_s=-1$ on $(0,s)$, $z_s(y)=-e^{-(y-s)/2}$ for $y>s$. It gives $P_s=P_*(\cdot-s)$, the required Laplace value, and energy $c(1+s)$. For any competing real $z$ of the same $L$, $\langle\psi,z-z_s\rangle=0$. Thus
+$$
+ \langle z_s,z-z_s\rangle
+ =\int_0^s \bigl(e^{(s-y)/2}-1\bigr)(1+z(y))\,dy\ge0.
+$$
+The inequality uses the full positivity constraint $P\ge0$, which need not force $1+z\ge0$. To see it, denote by $\mathcal I_{s-}$ the right-sided half-integral on $(0,s)$, that is, $(\mathcal I_{s-}f)(y)=\pi^{-1/2}\int_y^s f(t)/\sqrt{t-y}\,dt$. The weight $w(y)=e^{(s-y)/2}-1$ satisfies $w=\mathcal I_{s-}\eta$ with $\eta=\mathcal I_{s-}(-w')\ge0$, by the beta integral and $w(s)=0$. Fubini then makes the last integral equal to $\int_0^s\eta(y)(\mathcal I(1+z))(y)\,dy\ge0$. All these pairings are on the bounded interval with integrable kernels, locally square-integrable controls and bounded $\eta$. Expanding squared norms now gives $E(h)\ge E(h_s)+c\|z-z_s\|_2^2$. In particular $E(h)\ge E(h_s)$ with equality only at $z_s$. This proves the two branches. On the first branch $0<L\le L_*$ the exponential Laplace objective is constant. For $L\ge L_*$ its logarithm is $(L-L_0)^2/(4c)+\log L$, with derivative $(L-L_*)^2/(2cL)$, strictly positive for $L>L_*$. This proves all equality cases.
+
+For two nonnegative profiles, Tonelli gives $\int_0^\infty e^{-v/2}Q_h(v)\,dv=L(P_+)L(P_-)$. It follows that
+$$
+ \min_{P_\pm\ge0}e^{(E(h_-)+E(h_+))/(2c)}\int_0^\infty e^{-v/2}Q_h(v)\,dv=2ec,
+$$
+with precisely the two independently delayed copies of $P_*$. Therefore the nonnegative-profile coefficient has lower bound $16e/(\pi^3c^2)$, by the phase average. The pair $P_*=P_+=P_-$ gives an upper bound for the full fixed-height coefficient even more precisely. In the control coordinates take $z_\pm=-e^{-y/2}$ and write $R_0(v)=v^2/2$ for the canonical value. Then $R_z=R_0*k$ where $k(v)=v e^{-v/2}/4$ for $v\ge0$ (zero otherwise), since $1-e^{-y/2}$ is the convolution of the positive constant function with $(1/2)e^{-y/2}$. Consequently $e^{-v/2}R_z=(e^{-v/2}R_0)*(e^{-v/2}k)$. For nonnegative integrable $a,k$ the free-phase translation identity gives $\mathcal V_T(a*k)\le\|k\|_1\mathcal V_T(a)$ by averaging translations. Here $\|e^{-v/2}k\|_1=1/4$ and $B=2$. Thus
+$$
+ \mathcal C_T^{\rm finite}\le\frac e4 C_T^{\rm can}
+ =\frac{2eH_T}{\pi c^2}.
+$$
+The two nonnegative profiles are realized by the symmetric recovery construction at minimum shift $\delta=2$. Their correction $h_*=P_*-b\sqrt{y_+}$ lies between $-b\sqrt{y_+}$ and zero. Multiplying $-h_*/b$ by compact truncations with strict barrier factor $1-1/j$ gives the nonnegative-factor witnesses of the preceding section, converging in energy. For the resulting exact-moment Schwartz recovery family, the uniform boundary polynomial envelope and the PNT without sine factors give prime amplitude divided by $S(r)$ tending to $e\,c^{-3}\int e^{-v/2}Q_h(v)dv=2e/c^2$. Each actual sine difference is bounded by two and higher prime powers contribute $O(\log A)$ uniformly in the endpoints. Hence
+$$
+ \limsup_{r\downarrow0}\frac{\sup_{T\ge1}I_T^m(r)}{S(r)}
+ \le \frac{4e}{\pi c^2}
+ =\frac e4\,\frac{16}{\pi c^2}.
+$$
+The lower bound from the Laplace minimum applies to the nonnegative-profile subclass. Equality of that subclass's fixed-height optimum with the full complex optimum remains open.

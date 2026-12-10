@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a032a8753815e5b4a6b18446371114f8626bebb8",
-  "pinned_at": "2026-12-10T15:35:14Z",
+  "pinned_at": "2026-12-10T16:25:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18473,6 +18473,19 @@
       "statement_id": "sha256:b7ada770d5be854b264c9381ee1b1aa20052cff90504cbb51c65f23b33be680c",
       "line": 317,
       "signature": "theorem tendsto_south {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 0 < η) (h₂ : η ≤ 2) : Tendsto (fun n : ℕ => (step p η)^[n] x) atTop (𝓝 (-p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightRates.south_convergence_rates": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightRates",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightRates.south_convergence_rates",
+      "kind": "theorem",
+      "statement_id": "sha256:2b34fbd3c07ff095778df5a61b74da6eae389f4a5befe329a4940d92f156c5a1",
+      "line": 245,
+      "signature": "theorem south_convergence_rates {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 0 < η) (h₂ : η ≤ 2) : let e",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
