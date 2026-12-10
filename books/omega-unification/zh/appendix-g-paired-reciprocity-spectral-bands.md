@@ -919,3 +919,24 @@ $$
  C\left(\delta+\frac1{T\sqrt\epsilon}\right).
 $$
 耦合对两查询使用相同的 $x,g$。故有限高度比较在 $d_*$ 下的模型误差为 $\eta_{\rm model}\le C(\sqrt\epsilon+(T\epsilon)^{-1/2}+\delta+1/(T\sqrt\epsilon))$。在 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/2}$ 及 $\delta=N^{-1/2}$ 时，此界为 $O(N^{-1/2})$。取平滑参数 $e\asymp N^{-1/4}$ 的经典拟合保持期望联合 $W_1$ 误差 $O(N^{-1/4})$，所需素数幂截断为 $T^{O(\sqrt N\log\log T)}$。这是使用已知解析项及固定绝对查询精度的有限数据访问界。
+
+### 多项式素数截断的平均查询 {#ou-zeta-joint-gap-average-prime-reference}
+
+在固定精度 $0<\eta\le1/4$ 下，合成纵坐标查询可使用关于 $T$ 的多项式素数幂截断。对依赖于 $\eta$ 的充分大的 $T$，在 $d_*$ 下新增观测律误差至多为 $C(\eta+1/(T\sqrt\epsilon))$，所用素数幂至多为 $T^{O(\eta^{-1}(1+\log(1/\eta)))}$。这一改进使用随机查询位置及[积分间距二阶矩](#ou-zeta-gap-wasserstein-tails)。
+
+给定 $x$，由绝对 Jacobian，互反目标 $h_0=x/g$ 在 $\sqrt xK$ 上的密度为 $\rho_T(x/h)/[(x+h^2)C_{T,\rho}(x)]$，至多为 $C/\sqrt\epsilon$。对固定 $h$，可能的尺度位于 $h^2K^{-2}\cap[a,b]$，总长度为 $O(\sqrt\epsilon)$。对均匀尺度积分，知 $h_0$ 的边际密度有常数界。因此 $t=T h_0$ 及其每个确定性有界平移，在固定的扩大缩放紧集上密度至多为 $C/T$。
+
+记 $d(h)$ 为到最近缩放正零点的普通距离。长度 $L$ 的完整相邻间距对 $\int d(h)\,dh$ 的贡献为 $L^2/4$。已证二阶矩控制扩大紧集上的 $D_T\sum_j L_j^2$，且可选紧集包含与目标相交的完整间距。因此 $\mathbb E[(\log T)\operatorname{dist}(t,\{\gamma\})]\le C$。对 $R\ge1$，Markov 不等式给出最近零点距 $t$ 大于 $R/\log T$ 的概率为 $O(1/R)$。另舍去宽度 $H/T$ 的四个带端点条带，其概率与逐点查询相同为 $O(1/(T\sqrt\epsilon))$。在其补集上，无限制角度最小值与带内最小值相同。若某零点距 $t$ 至多为 $R/\log T$ 且 $R/\log T\le1$，则由包含两侧相邻零点的紧集上角度导数绝对值的一致正上下界，取最小值的零点距 $t$ 至多为 $C_0R/\log T$。
+
+使用前述正测试 $\psi(v)=\operatorname{sinc}^{2k}(sv)$、$S(y)=\sum_\gamma\psi(\gamma-y)$，其中 $\Delta=\eta/\log T$、$s=8/\Delta$，计算误差至多为 $1/12$。每个距零点至多 $1/(s\sqrt k)$ 的查询中心在阈值 $1/2$ 下被标记。若标记点距所有零点至少为 $\Delta$，称为错误标记。此事件下分离和至少为 $5/12$。对 $t$ 的每个 $O(1)$ 确定性平移 $y$，控制该和的期望。
+
+取充分大的固定 $C_1$ 使 $y$ 的支撑包含于 $[-C_1T/2,C_1T/2]$。$|\gamma|\le C_1T$ 的带符号出现项有 $O(T\log T)$ 个。由密度界，其分离贡献的期望至多为
+$$
+ C\log T\int_{|v|\ge\Delta}\psi(v)\,dv
+ \le C\log T\,\frac{2s^{-2k}\Delta^{1-2k}}{2k-1}\le C\eta\,8^{-2k}.
+$$
+对 $|\gamma|>C_1T$，有 $|\gamma-y|\ge|\gamma|/2$。取 $C_1\ge2$ 后，二倍壳层及零点计数给出 $\sum_{|\gamma|>C_1T}|\gamma|^{-2k}\le C T^{1-2k}\log T$，对 $k\ge2$ 一致。因 $\Delta/T\le1/4$，其期望贡献至多为 $C(2/s)^{2k}T^{1-2k}\log T\le C\eta8^{-2k}$。故 Markov 不等式给出每个中心的错误标记概率至多为 $C\eta8^{-2k}$。
+
+取 $R=1/\eta$。相对于 $t$，在 $[-C_0 R/\log T-\Delta,C_0 R/\log T+\Delta]$ 中扫描具有确定性偏移的等距中心，以区间长度乘 $s\sqrt k$ 后向上取整为子区间数。对使 $R/\log T\le1$ 的充分大的 $T$，偏移有界。共有 $O(R\sqrt k/\eta)$ 个中心。并集界使任意错误标记的概率至多为 $CR\sqrt k8^{-2k}$。取阶为 $O(1+\log(1/\eta))$ 的 $k\ge2$，使此界至多为 $\eta$。
+
+在端点条带、最近距离尾事件及错误标记事件之外，取最小值的零点距某标记中心至多为 $\Delta$，每个标记点距某正零点至多为 $\Delta$。故标记点上的最小反射残差与精确角残差之差至多为 $C\Delta/T$。若无标记则返回零。耦合使用相同的合成 $x,g$，将角残差乘 $2\sqrt x\rho_T(\sqrt x)D_T$，在良好事件上对 $d_*$ 的代价为 $O(\eta)$，而有界竖直代价控制概率为 $O(\eta+1/(T\sqrt\epsilon))$ 的例外。全部网格中心复用同一素数表，截断为 $T^{16k/\eta}$。结合一致查询，在所述规模条件下可取较小的指数 $O(\eta^{-1}\min(\log\log T,1+\log(1/\eta)))$。
