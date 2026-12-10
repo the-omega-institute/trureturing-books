@@ -1,6 +1,6 @@
 # Canonical-product heat readings and gauge calibration
 
-Local heat collisions reveal asymptotic multiplicity information; certifying a finite positive-time reading also needs global control. This page first proves a one-reading classifier under summable zero-mass and drift budgets, then replaces the drift bound by a known exponential gauge and an effective heat clock, with explicit position and error budgets for approximate calibration. It then compares the position obstruction for finite spatial banks with positive-width and exact zero gauges, before showing why the whole fixed-height heat path can still lose uniform raw chordal noise tolerance. All results are manual derivations, with no additional Lean verification.
+Local heat collisions reveal asymptotic multiplicity information; certifying a finite positive-time reading also needs global control. This page first proves a one-reading classifier under summable zero-mass and drift budgets, then replaces the drift bound by a known exponential gauge and an effective heat clock, with explicit position and error budgets for approximate calibration. It then compares the position obstruction for two-probe and general finite spatial banks with exact zero gauges, before showing why the whole fixed-height heat path can still lose uniform raw chordal noise tolerance. All results are manual derivations, with no additional Lean verification.
 
 ## Replacing a degree cap by summable zero mass {#sec-appm-canonical-heat-budgets}
 
@@ -513,144 +513,173 @@ Take $y=1$, $K=2$, $t=1$, $b\ge8192$, $\theta=1/(8b^2)$. Actual effective time i
 
 ## Finite spatial readings still need a position certificate {#sec-appm-two-spatial-position-obstruction}
 
-Can one more spatial reading replace the preceding displacement guarantee? With unrestricted common real position error, even two full complex readings can agree exactly for opposite simplicity labels. We first give the complete degree-six, multiplicity-cap-two manual proof, then treat any finite bank with exact zero gauge. No additional Lean verification is claimed. The spatial bank is prescribed; adaptive reacquisition is a different protocol.
+Can one more spatial reading replace the preceding displacement guarantee? With unrestricted common real position error, even two full complex readings can agree exactly for opposite simplicity labels. This already occurs at degree six, multiplicity cap two and exact zero canonical gauge; extending to any finite bank requires a different degree and multiplicity tradeoff. Here is the complete manual proof, without additional Lean verification. The spatial bank is prescribed; adaptive reacquisition is a different protocol.
 
-**Fix the acquisition data first.** Take any $y>0$, $C_0>0$, $\alpha>0$ and distinct real $x_1,x_2$. Use the common multiplicity cap $M=2$ and fix
+**Fix the acquisition data first.** Take any $y,C_0,t>0$ and distinct real $x_1,x_2$. There exist monic degree-six real sources $F_s,F_m$ and one common real displacement $X>0$, which can be arbitrarily large: all six roots of $F_s$ are simple and real, including the origin; $F_m$ has exactly a double origin and four other simple real roots. Their nonzero roots, counted with multiplicity, satisfy
 
 $$
-K=2+C_0y^2,\qquad \tau=\frac{y^2}{4096K^2},\qquad 0<t\le\tau/2.
+\begin{aligned}
+F_i(z)&=C_i z^{m_i}\prod_{r\ne0}(1-z/r)e^{z/r},&a_i&=b_i=0,&C_i&\in\mathbb R\setminus\{0\},\\
+m_s&=1,&m_m&=2,&\sum_{F_i,\ r\ne0}r^{-2}&\le C_0,\\
+\sum_{F_s,\ r\ne0}\frac{y^2}{r^2+y^2}&\le\frac14.&&&&
+\end{aligned}
 $$
 
-There exist two degree-six real polynomial sources $F_s,F_m$ and one common real displacement $X>0$, with origin multiplicities one and two respectively and all initial zeros real. Both have the preceding corrected canonical presentation $F_i=e^{a_i z}f_i$, with $b=0$, $|a_i|<\alpha$ and $\sum_{r\ne0}r^{-2}\le C_0$; the simple source also satisfies $\sum_{r\ne0}y^2/(r^2+y^2)\le1/4$. Time is exactly known. At both actual positions $z_j=x_j+X+iy$, the heat denominators are nonzero and
+At the actual positions $z_j=X+x_j+iy$, the actual forward Gaussian heat denominators are nonzero and
 
 $$
 \frac{\partial_zP_{F_s}(t,z_j)}{P_{F_s}(t,z_j)}
 =\frac{\partial_zP_{F_m}(t,z_j)}{P_{F_m}(t,z_j)},\qquad j=1,2.
 $$
 
-Thus nominal positions $x_j+iy$, nominal gauge $a_h=0$ and any positive-width certified interval $|a_i-a_h|\le\alpha$, together with an exact clock, $b=b_h=0$ and zero readout noise, still admit opposite labels with identical records. The missing input is a position certificate. The construction checks initial roots, canonical gauges and the actual heat integrals together.
+Gauge, clock and readouts are exact. In particular, one may fix the common classifier window before constructing the sources:
 
-**Construct a nondegenerate confluent interpolation system.** In a dimensionless variable $u$, put
+$$
+M=2,\qquad K=2+C_0y^2,\qquad \tau=\frac{y^2}{4096K^2},\qquad 0<t\le\tau/2.
+$$
+
+**Start with a local cubic/quadratic readout collision.** Center the two nominal positions at their midpoint and put
 
 $$
 \begin{aligned}
-q(u)&=u^2(u^2-1)(u^2-4)=u^6-5u^4+4u^2,\\
-h(u)&=u+c_2u^2+c_3u^3+c_4u^4+c_5u^5,\qquad \varepsilon_*=1/100,\\
-T_s v&=\sum_{k=0}^{\lfloor\deg(v)/2\rfloor}\frac{s^k}{k!}v^{(2k)},\\
-W_s(h,q)&=(T_s h)'(T_s q)-(T_s h)(T_s q)'.
+\mu&=(x_1+x_2)/2,&d&=|x_2-x_1|/2>0,\\
+c&=2(y^2-d^2),&k&=(d^2+y^2)^2,\\
+\sigma&=\frac{-c+\sqrt{c^2+12k}}6,&\rho&=\frac{c+\sqrt{c^2+12k}}2.
 \end{aligned}
 $$
 
-For $s>0$, Gaussian moments give $T_s v=P_v(s,\cdot)$, so the heat integral and its spatial derivative exist and equal the finite polynomials used here. First impose $W_0(h,q)^{(k)}(3)=0$, $k=0,1,2,3$. The coefficient matrix for $c_2,c_3,c_4,c_5$ has determinant $793437161472000\ne0$. Direct rational algebra gives its unique solution and factorization
+Since $\sqrt{c^2+12k}>|c|$, we have $\rho,\sigma>0$, with $\rho-3\sigma=c$ and $\rho\sigma=k$. The finite polynomial heat operator is
+
+$$
+T_t v=\sum_{j=0}^{\lfloor\deg(v)/2\rfloor}\frac{t^j}{j!}v^{(2j)}.
+$$
+
+Gaussian moments of variance $2t$ prove $T_t v=P_v(t,\cdot)$, including existence of the integral and spatial derivatives. The initial polynomials $P_0(u)=u^3-(\rho+6t)u$ and $Q_0(u)=u^2-(\sigma+2t)$ have only simple real roots. Their heat images are $p_0=u^3-\rho u$ and $q_0=u^2-\sigma$, so
 
 $$
 \begin{aligned}
-h_*(u)&=\frac{u(15u^4-95u^3+270u^2-401u+243)}{243},\\
-W_0(h_*,q)&=-\frac{u^2(u-3)^4(15u^4-10u^3-45u^2+16u+12)}{243}.
+p_0'q_0-p_0q_0'&=u^4+(\rho-3\sigma)u^2+\rho\sigma\\
+&=[(u-d)^2+y^2][(u+d)^2+y^2]=:B_*(u).
 \end{aligned}
 $$
 
-If the four remainder coefficients modulo $(u-3)^4$ are used as equations instead, the determinant is $66119763456000$. The factor $0!1!2!3!=12$ comes from converting Taylor coefficients to derivatives.
+At $u=\pm d+iy$ both denominators are nonzero: $u\ne0$ and $\operatorname{Im}(u^2-\rho)=\operatorname{Im}(u^2-\sigma)=\pm2dy\ne0$. Thus the local full logarithmic derivatives already agree. We next embed them in sources of the same degree six with opposite origin labels and exact zero gauge, correcting the readout equations exactly.
 
-For $L>0$ define
-
-$$
-s_L=t/L^2,\qquad
-B_L(u)=\prod_{j=1}^2\left[(u-3-x_j/L)^2+(y/L)^2\right].
-$$
-
-The monic quartic $B_L$ tends to $(u-3)^4$. The four coefficients of $\operatorname{rem}(W_{s_L}(h,q),B_L)$ are affine linear in $c_2,\ldots,c_5$. Division by a monic polynomial uses only additions and multiplications of coefficients, so this system's matrix and constant term depend continuously on $1/L$. Its limiting determinant is nonzero by the calculation above. Thus for every sufficiently large $L$ there is a unique real polynomial $h_L$ satisfying
-
-$$
-B_L\mid W_{s_L}(h_L,q),\qquad h_L\longrightarrow h_*.
-$$
-
-Divisibility follows from a concrete invertible system; equality of readings has not been assumed as a property of the sources.
-
-**Retain initial real roots and opposite labels.** Set $p_L=q+\varepsilon_*h_L$, $p_*=q+\varepsilon_*h_*$. The monic quintic $p_*/u$ has strictly opposite endpoint signs on these five disjoint intervals:
-
-$$
-\begin{array}{c|c}
-\text{interval}&\text{signs}\\
-(-201/100,-2)&(-,+)\\
-(-1,-99/100)&(+,-)\\
-(-3/1000,-1/500)&(-,+)\\
-(1,101/100)&(+,-)\\
-(199/100,2)&(-,+)
-\end{array}
-$$
-
-These signs follow by direct substitution into the rational coefficients above. Coefficient convergence preserves each strict sign, so for sufficiently large $L$, $p_L/u$ has a real root in each interval. Its degree is exactly five, so those five nonzero roots are distinct and simple. Since $p_L'(0)=\varepsilon_*\ne0$, all six roots of $p_L$ are simple. The reference $q$ has a double origin and the other roots $-2,-1,1,2$. No preservation of real roots by forward heat is used.
-
-All five nonzero roots have modulus greater than $1/500$, and four have modulus greater than $99/100$, so their inverse-square sum is less than
-
-$$
-250000+4(100/99)^2<250010.
-$$
-
-The corresponding sum for $q$ is $5/2$. Now take the actual polynomial sources and common position error
-
-$$
-F_s(z)=L^6p_L(z/L),\qquad F_m(z)=L^6q(z/L),\qquad X=3L.
-$$
-
-Roots scale by $L$, while origin multiplicities remain unchanged. Choose $L$ still larger so that
-
-$$
-\frac{250010}{L^2}\le\min\left(C_0,\frac1{4y^2}\right).
-$$
-
-Both sources then meet the originally fixed $C_0$ budget and the simple-class tail restriction, since $y^2/(r^2+y^2)\le y^2/r^2$. The common $K$ and fixed time window have not been relaxed with the construction.
-
-**Check the canonical gauge, retaining the linear counterterm.** For each actual source let $S_i$ be the sum of its inverse nonzero roots. Finite real factorization gives some real $C_i\ne0$ with
+**Cancel each inverse-root sum using two auxiliary roots.** Vary four real coefficients near the base point:
 
 $$
 \begin{aligned}
-f_i(z)&=e^{S_i z}F_i(z)
-=C_i z^{m_i}\prod_{r\ne0}(1-z/r)e^{z/r},\\
-F_i(z)&=e^{a_i z}f_i(z),\qquad a_i=-S_i.
+P(u)&=u^3+Bu+C,&Q(u)&=u^2+Du+E,\\
+(B_0,C_0^{\rm loc},D_0,E_0)&=(-\rho-6t,0,0,-\sigma-2t).
 \end{aligned}
 $$
 
-Symmetry gives $S_m=0$. From the constant coefficient $\varepsilon_*$ and linear coefficient $4+\varepsilon_*c_2(L)$ of $p_L/u$, the root-coefficient identity yields
-
-$$
-S_s=-\frac{400+c_2(L)}L,\qquad a_s=\frac{400+c_2(L)}L.
-$$
-
-Since $c_2(L)\to-401/243$, enlarging $L$ makes $|a_i|<\alpha$. For example, eventually $|400+c_2(L)|<500$, after which $L>500/\alpha$ suffices. Any positive-width interval centered at $a_h=0$ therefore contains both gauges; their exact canonical gauges have not been assumed equal. The Gaussian coefficient remains zero.
-
-**Derive equality of both full complex readings from divisibility.** Finite Gaussian moments give the exact scaling
-
-$$
-P_{L^6v(\cdot/L)}(t,z)=L^6(T_{t/L^2}v)(z/L).
-$$
-
-At the actual positions $z_j=x_j+3L+iy$, put $w_j=3+(x_j+iy)/L$. Both $w_j$ are roots of $B_L$. Linearity and divisibility give
+Here $C_0^{\rm loc}=0$ is unrelated to the fixed positive tail budget $C_0$. Put $\varepsilon=1/R$. The logarithmic derivative at zero gives the inverse-root sums of the translated local factors:
 
 $$
 \begin{aligned}
-&(T_{s_L}p_L)'(w_j)(T_{s_L}q)(w_j)
--(T_{s_L}p_L)(w_j)(T_{s_L}q)'(w_j)\\
-&\hspace{2em}=\varepsilon_*W_{s_L}(h_L,q)(w_j)=0.
+S_P&=-P'(-R)/P(-R)=\varepsilon\gamma_P,&
+\gamma_P&=\frac{3+B\varepsilon^2}{1+B\varepsilon^2-C\varepsilon^3},\\
+S_Q&=-Q'(-R)/Q(-R)=\varepsilon\gamma_Q,&
+\gamma_Q&=\frac{2-D\varepsilon}{1-D\varepsilon+E\varepsilon^2}.
 \end{aligned}
 $$
 
-Both denominators are nonzero for sufficiently large $L$, since their respective limits are
+Both rational expressions are real analytic near $\varepsilon=0$, with values three and two there. Near the base parameters and for sufficiently small $\varepsilon>0$, their denominators are nonzero and $S_P,S_Q>0$. Define the actual monic sources
 
 $$
-q(3)=360,\qquad p_*(3)=360+2/135,\qquad h_*(3)=40/27.
+\begin{aligned}
+F_s(z)&=zP(z-R)(z+3/S_P)(z+3/(2S_P)),\\
+F_m(z)&=z^2Q(z-R)(z+3/S_Q)(z+3/(2S_Q)).
+\end{aligned}
 $$
 
-Divide by those nonzero denominators and use scaling: each physical logarithmic derivative is $1/L$ times the corresponding dimensionless derivative, so the full complex readings agree. The continuity, strict-sign and quantitative requirements impose only finitely many sufficiently-large-$L$ conditions and can all be met simultaneously. This completes the construction, including actual heat integrals, denominators, root labels and gauges.
+Both have degree six. The two added roots of each source are $-3/S_i$ and $-3/(2S_i)$; their inverse sum is $-S_i/3-2S_i/3=-S_i$, cancelling the local inverse-root sum exactly. This cancellation does not use the readout equations.
 
-**The precise information boundary.** Both candidates and both readings use the same position error $X$. This proves label nonidentifiability; it does not prove that the displacement parameter itself is nonidentifiable. Multiplication by $-y$ or a shared nominal projective calibration preserves equality. Original affine and chordal distances are zero. This failure uses neither large readings nor a diverging projective condition number; changing metrics cannot separate identical points.
+**Construct a nonsingular four-equation correction.** To retain finite coefficients at $\varepsilon=0$, use the local coordinate $u=z-R$ and $V=1+\varepsilon u$ to define
 
-This agrees with the preceding sufficient position certificate: the actual common shift is $3L$, whereas the gauge-induced moving correction is only $O(t/L)$ and cannot cancel it. The construction violates the small-displacement premise and does not refute its sufficient budget $y/(16K)$. Known actual positions, correctly calibrated moving probes, bounded displacement and adaptive spatial scans are different protocols. The case $C_0=0$ is outside this construction. The next argument treats exact zero gauge and additional prescribed readings with different degree and multiplicity conditions. Retain the preceding Gaussian-bias and original-metric budgets: this $b=0$ subclass exhibits an independent position obstruction without eliminating the other error sources.
+$$
+\begin{aligned}
+G_s(u)&=\frac{VP(u)(1+\gamma_PV/3)(1+2\gamma_PV/3)}6,\\
+G_m(u)&=\frac{V^2Q(u)(1+\gamma_QV/3)(1+2\gamma_QV/3)}{35/9}.
+\end{aligned}
+$$
+
+These are polynomials of degree at most six with real analytic coefficients. At $\varepsilon=0$ they satisfy $G_s=P$, $G_m=Q$; for $\varepsilon>0$ direct multiplication gives the exact identities
+
+$$
+G_s(u)=\frac{\varepsilon S_P^2}{27}F_s(R+u),\qquad
+G_m(u)=\frac{2\varepsilon^2S_Q^2}{35}F_m(R+u).
+$$
+
+Both multipliers are nonzero; these are constant normalizations and a translation, with no change of physical time or sampling height. Let $\Phi(\varepsilon,B,C,D,E)\in\mathbb R^4$ be the coefficients in ascending powers from zero to three of the remainder
+
+$$
+\operatorname{rem}\big((T_tG_s)'(T_tG_m)-(T_tG_s)(T_tG_m)',B_*\big).
+$$
+
+Division by the fixed monic polynomial, the finite heat operator and differentiation use only finite algebraic operations on coefficients. Thus $\Phi$ is real analytic and vanishes at the base point. Write $\widehat B=B+6t$, $\widehat E=E+2t$. At $\varepsilon=0$ the Wronskian is
+
+$$
+W_0=u^4+2Du^3+(3\widehat E-\widehat B)u^2-2Cu+(\widehat B\widehat E-CD).
+$$
+
+Its leading coefficient is always one, so reduction subtracts only the fixed $B_*$. The full Jacobian at the base point, in column order $B,C,D,E$, is therefore
+
+$$
+J=\begin{pmatrix}
+-\sigma&0&0&-\rho\\
+0&-2&0&0\\
+-1&0&0&3\\
+0&0&2&0
+\end{pmatrix},\qquad \det J=-4(\rho+3\sigma)\ne0.
+$$
+
+The real analytic implicit-function theorem gives exact real analytic coefficients $B(\varepsilon),C(\varepsilon),D(\varepsilon),E(\varepsilon)$ tending to their base values, such that for every sufficiently small positive $\varepsilon$,
+
+$$
+B_*\mid (T_tG_s)'(T_tG_m)-(T_tG_s)(T_tG_m)'.
+$$
+
+This proves the four constraints from a concrete map and a nonsingular derivative, without assuming equal readings. The result is existential: truncated Taylor expansions are not exact solutions, and no explicit certified $R_0$ for general acquisition inputs is given here.
+
+**Check initial real roots, multiplicities and fixed tail budgets.** The limiting roots of $P_0$ are $0,\pm\sqrt{\rho+6t}$, and those of $Q_0$ are $\pm\sqrt{\sigma+2t}$, all distinct and real. Choose disjoint small real intervals about each root with strictly opposite endpoint signs. Coefficient continuity preserves these finitely many signs. The intermediate value theorem gives three and two roots respectively; degree counting makes every root simple. This argument does not assume that forward heat preserves real-rootedness.
+
+Contain all local root intervals in a fixed $[-A,A]$, then take $R>2A$. The translated local roots are positive and exceed $R/2$; the two auxiliary roots are negative and distinct, avoiding the origin and all local roots. Thus every root of $F_s$ is simple and real, while only the origin of $F_m$ is double. Require also $0<\gamma_P,\gamma_Q<4$. Each auxiliary pair has inverse-square sum $5S_i^2/9<80/(9R^2)$, giving
+
+$$
+\begin{aligned}
+\sum_{F_s,\ r\ne0}r^{-2}&<\frac{12+80/9}{R^2}<\frac{21}{R^2},\\
+\sum_{F_m,\ r\ne0}r^{-2}&<\frac{8+80/9}{R^2}<\frac{17}{R^2},\\
+\frac{21}{R^2}&\le\min\left(C_0,\frac1{4y^2}\right).
+\end{aligned}
+$$
+
+The final line follows by increasing $R$ further. Since $y^2/(r^2+y^2)\le y^2/r^2$, the simple-class tail promise also holds. The budget $C_0$, height $y$, nominal positions and physical time remain fixed before the sources throughout. The construction does not cover $C_0=0$.
+
+**Transfer exact gauges to actual heat records.** The inverse sum of the nonzero roots is exactly zero. Finite real factorization supplies nonzero real constants $C_i$ with
+
+$$
+F_i(z)=C_i z^{m_i}\prod_{r\ne0}(1-z/r)
+=C_i z^{m_i}\prod_{r\ne0}(1-z/r)e^{z/r},\qquad \sum_{r\ne0}1/r=0.
+$$
+
+This is precisely the corrected genus-one presentation with $a_i=b_i=0$, rather than a small-gauge limit. At $\varepsilon=0$ both local heat denominators are nonzero at $u=\pm d+iy$. Continuity of the heat coefficients and the implicit coefficients keeps all four denominators nonzero for sufficiently small positive $\varepsilon$. Divisibility makes the Wronskian vanish there, giving equal full logarithmic derivatives. The Gaussian integral commutes with translation and nonzero constant scaling, so the exact normalization identities give
+
+$$
+\frac{(T_tG_i)'(u)}{(T_tG_i)(u)}
+=\frac{\partial_zP_{F_i}(t,R+u)}{P_{F_i}(t,R+u)}.
+$$
+
+Take $X=R-\mu>0$. The actual sample points are exactly $R\pm d+iy$, up to order. All integrals and spatial derivatives exist because the sources are polynomials; nonzero constants transfer nonzero denominators as well. Root intervals, tail bounds, the implicit solution and denominators impose only finitely many sufficiently-large-$R$ conditions and can be met simultaneously. Physical time is never rescaled. This completes the joint construction of actual records, exact gauges and opposite labels.
+
+**The precise information boundary.** Both candidates and both readings use the same $X$. This proves label nonidentifiability, not nonidentifiability of the displacement parameter itself. Equality of full records makes the original affine and chordal distances zero; multiplication by $-y$ or a common nominal calibration cannot separate them. No large readings or diverging condition number is needed.
+
+With exact $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include unrestricted $X+x_j$, violating the small-displacement premise, so they do not refute the sufficient budget $y/(16K)$. This construction does not settle degree-six exact-zero-gauge banks of three or more probes, the smallest possible degree, multiple-time or adaptive acquisition. The next proof treats every finite prescribed bank with its different degree and multiplicity conditions. Gaussian bias and original-metric errors still require separate budgets; this $b=0$, exact-clock subclass exhibits an additional position obstruction.
 
 ### Exact zero gauge and any finite prescribed bank {#sec-appm-zero-gauge-finite-bank}
 
-The preceding construction retains degree six and multiplicity cap two, but controls only a positive-width gauge interval. Allowing degree to grow with the bank size lets us fix the gauge exactly at zero while preserving simplicity ambiguity for every finite prescribed spatial bank. Here is the complete manual proof, without additional Lean verification. This gives a different degree and multiplicity tradeoff alongside the degree-six simple/double comparison.
+The two-probe degree-six construction already fixes the gauge exactly at zero. Allowing degree to grow with the bank size extends the same position obstruction to every finite prescribed spatial bank. The following complete manual proof retains exact zero gauge but compares simple and triple origins, giving a different degree and multiplicity tradeoff without additional Lean verification.
 
 **Fix the entire bank first.** Take any integer $n\ge1$, pairwise distinct real $x_1,\ldots,x_n$ and $y,C_0,t>0$. There exist monic real polynomials $F_s,F_m$ of the same degree and one common real displacement $X>0$ such that
 
@@ -804,7 +833,7 @@ $$
 
 There are only finitely many probes, so one sufficiently large $L$ makes every denominator nonzero. Divide the Wronskian equation by these denominators and use the common $1/L$ scaling of physical logarithmic derivatives to obtain equality of full complex readings at every actual $z_j$. Invertibility, root signs, tails and denominators impose only finitely many sufficiently-large-$L$ conditions and can all be realized together.
 
-**Quantifiers and the degree tradeoff.** The bank may be chosen deterministically from $y,C_0,t$; the result still applies provided it is fixed before the two sources. No finite bank can replace a position guarantee by an exact zero gauge and clock in this class without a fixed degree cap. Two probes give degree eleven with simple versus triple origins. This leaves the degree-six, multiplicity-cap-two, exact-zero-gauge boundary unsettled, and does not assert that $4n+3$ is optimal.
+**Quantifiers and the degree tradeoff.** The bank may be chosen deterministically from $y,C_0,t$; the result still applies provided it is fixed before the two sources. No finite bank can replace a position guarantee by an exact zero gauge and clock in this class without a fixed degree cap. For two probes this construction gives degree eleven with simple versus triple origins; the preceding local-cluster construction achieves degree six with simple versus double origins at the same exact zero gauge. The general-bank degree $4n+3$ is not asserted optimal.
 
 The same $X$ is used for both candidates and every probe, so the conclusion is label ambiguity. Equality of full readings makes original affine and chordal distances exactly zero; a common nominal calibration cannot separate them. With $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include the unrestricted $cL$, so they do not refute its position certificate. Fixed degree caps, a fixed infinite bank, multiple-time or adaptive acquisition, and $C_0=0$ are outside this result. When gauge or clock errors are present, the earlier Gaussian-bias and original-metric conditions still need separate verification. Simplicity of actual $\Xi$ zeros is not resolved.
 
