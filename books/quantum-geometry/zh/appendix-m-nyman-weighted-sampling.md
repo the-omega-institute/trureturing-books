@@ -78,6 +78,22 @@ $$
 
 特别地，在 $\delta<0$ 且 $0<r=o(|\delta|)$ 的路径上，$d=r$，故归一化成本差为 $(KC+o(1))|\delta|r$。此时 $r^2=o(|\delta|r)$。
 
+### 外侧阈值的单变量符号判据
+
+::: {.theorem #thm-app-m-nyman-outer-transition-sign title="由外侧偏导数定位截断阈值" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterTransitionSign.weighted_outer_transition_sign"}
+固定锚点、内侧和外侧公差 $\alpha>\gamma\ge0$ 与 $\beta>0$。在变换坐标 $0<a<b\le1$ 中，物理深度为 $u=a(2-a)$ 和 $v=b(2-b)$。记 $F(a,b)$ 为尺度一的原加权逆算子代价在该坐标下的表达式。对每个 $0<b<1$，开区间 $0<a<b$ 上的内侧切片有唯一最小化点 $X(b)$。偏导数
+$$
+G(b)=\partial_b F(X(b),b)
+$$
+严格递增，且在 $(0,1)$ 中有唯一零点 $b_*$。在 $b_*$ 的左侧为负，右侧为正。对每个合法尺度 $t$，原问题最优设计的物理外侧深度为 $\min\{t,b_*(2-b_*)\}$。
+:::
+
+::: proof
+内侧权重项给出 $F(a,b)\ge3\beta/[4a^2(b-a)]$。该项分子含有 $(1-b)^2+3\ge3$，分母其余正因子满足 $(2-a)(2-a-b)\le4$。固定外侧坐标时，代价在内侧切片的两端趋于无穷，因此最小值在一个紧子区间上达到。严格凸性给出唯一性，内点最小值满足 $\partial_aF=0$。
+
+对 $b_1<b_2$，令 $z_i=(X(b_i),b_i)$。限制在连接 $z_1$ 和 $z_2$ 的线段上，严格凸性使两端导数严格有序。内侧方向的项消失，故 $(b_2-b_1)G(b_1)<(b_2-b_1)G(b_2)$。当 $\gamma<\alpha$ 时，尺度一的原问题最优外侧深度位于内部。其变换坐标中的内侧坐标是该切片的最小化点，外侧偏导数在该点消失。由物理深度的截断定律得到所述阈值。
+:::
+
 ## 精确内读数
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
