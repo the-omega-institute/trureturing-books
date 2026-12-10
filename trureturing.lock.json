@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "abfb7e0644020fa28124234a53baf06c8c135c10",
-  "pinned_at": "2026-12-10T18:03:54Z",
+  "commit": "8aaa02a01300abb8d651dd306e4da07526dd6d0e",
+  "pinned_at": "2026-12-10T19:46:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,7 +2553,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceJointSaturationCurvature.weighted_anchor_share_finite_ratio_saturation_curvature",
       "kind": "theorem",
-      "statement_id": "sha256:a989b6f30bf3fe5b89c27182308f3b94db9cdf6438e6ddea6399e0f3cf29ddeb",
+      "statement_id": "sha256:c6d0423bd30ff428ce5452ad96d98ef5265119d4aebbcc857a086f6bde38166b",
       "line": 602,
       "signature": "theorem weighted_anchor_share_finite_ratio_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
@@ -2566,7 +2566,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature",
       "kind": "theorem",
-      "statement_id": "sha256:a989b6f30bf3fe5b89c27182308f3b94db9cdf6438e6ddea6399e0f3cf29ddeb",
+      "statement_id": "sha256:c6d0423bd30ff428ce5452ad96d98ef5265119d4aebbcc857a086f6bde38166b",
       "line": 455,
       "signature": "theorem weighted_anchor_share_joint_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
@@ -18965,6 +18965,110 @@
       "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
       "line": 198,
       "signature": "theorem six_masses_affine_span : let sample : Slot → Slot → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.kl_le_quartic": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCategoricalTesting.kl_le_quartic",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb33fca0b31f90d60e1a540644e364c094128d6326ec3922a954c37ebff722c",
+      "line": 218,
+      "signature": "theorem kl_le_quartic (p q : I → ℝ) (hpsum : ∑ i, p i = 1) (hqsum : ∑ i, q i = 1) (hp : ∀ i, 0 < p i) (c ε : ℝ) (c0 : 0 < c) (qFloor : ∀ i, c ≤ q i) (distance : ∀ i, |p i-q i| ≤ ε^2) : klDivergence p q ≤ (Fintype.card I:ℝ)*ε^4/c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.reading_separation": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCategoricalTesting.reading_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb33fca0b31f90d60e1a540644e364c094128d6326ec3922a954c37ebff722c",
+      "line": 276,
+      "signature": "theorem reading_separation (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (η : ℝ) (η0 : 0 < η) (η1 : η ≤ 1) (impure : ∀ P : StateMatrix, P.PosSemidef → P.trace = 1 → P*P=P → η ≤ traceNorm (ρ-P)/2) : ∃ a : Slot, (η/1200)^2 < |addressMass ρ a-reference a|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.six_readings_categorical_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCategoricalTesting.six_readings_categorical_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb33fca0b31f90d60e1a540644e364c094128d6326ec3922a954c37ebff722c",
+      "line": 305,
+      "signature": "theorem six_readings_categorical_lower (η ξ : ℝ) (etaPositive : 0 < η) (etaSmall : η ≤ 1/12) (errorPositive : 0 < ξ) (errorSmall : ξ ≤ 1/4) : ∃ ρ : StateMatrix, ∃ pos : ρ.PosSemidef, ρ.trace = 1 ∧ (∀ j, pos.isHermitian.eigenvalues j ≤ 1-η) ∧ ∀ (n : ℕ) (reject : Finset (IidSpace Slot n)), (∑ z ∈ reject, iidPower reference n z) ≤ ξ → (∑ z ∈ rejectᶜ, iidPower (addressMass ρ) n z) ≤ ξ → Real.log (1/ξ)/(73728*η^4) ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.six_readings_categorical_upper": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCategoricalTesting.six_readings_categorical_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb33fca0b31f90d60e1a540644e364c094128d6326ec3922a954c37ebff722c",
+      "line": 378,
+      "signature": "theorem six_readings_categorical_upper {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {n : ℕ} (hn : 0 < n) (observation : Fin n → Ω → Slot) (indep : iIndepFun observation μ) (meas : ∀ i, Measurable (observation i)) (ρ : StateMatrix) (pos : ρ.PosSemidef) (tr : ρ.trace = 1) (marginal : ∀ i a, μ.real {ω | observation i ω = a} = addressMass ρ a) (η ξ : ℝ) (η0 : 0 < η) (η1 : η ≤ 1) (ξ0 : 0 < ξ) (count : Real.log (12/ξ)/(2*((η/1200)^2/2)^2) ≤ n) : (addressMass ρ = reference → μ.real (rejectEvent observation reference ((η/1200)^2/2)) ≤ ξ) ∧ ((∀ P : StateMatrix, P.PosSemidef →",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.reject_probability": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCopyTesting.reject_probability",
+      "kind": "theorem",
+      "statement_id": "sha256:163550658cce5770bc8eb55d536f58eb77a43703db1442ac2e80d227dca3a01c",
+      "line": 104,
+      "signature": "theorem reject_probability (ρ : Matrix I I ℂ) (traceOne : ρ.trace = 1) : (rejectEffect * (ρ ⊗ₖ ρ)).trace.re = (1 - (ρ*ρ).trace.re)/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.signed_class_recovers_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCopyTesting.signed_class_recovers_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:163550658cce5770bc8eb55d536f58eb77a43703db1442ac2e80d227dca3a01c",
+      "line": 254,
+      "signature": "theorem signed_class_recovers_readout (ρ : StateMatrix) (herm : ρ.IsHermitian) (nonzero : ρ ≠ 0) : let contrast : Slot → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.six_readings_collective_copy_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCopyTesting.six_readings_collective_copy_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:163550658cce5770bc8eb55d536f58eb77a43703db1442ac2e80d227dca3a01c",
+      "line": 608,
+      "signature": "theorem six_readings_collective_copy_lower (η : ℝ) (etaPositive : 0 < η) (etaSmall : η ≤ 1/2) : ∃ P Q : StateMatrix, P.PosSemidef ∧ Q.PosSemidef ∧ P.trace = 1 ∧ Q.trace = 1 ∧ P*P=P ∧ Q*Q=Q ∧ P*Q=0 ∧ (∀ k, addressMass P k = reference k) ∧ let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.six_readings_copy_upper": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCopyTesting.six_readings_copy_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:163550658cce5770bc8eb55d536f58eb77a43703db1442ac2e80d227dca3a01c",
+      "line": 649,
+      "signature": "theorem six_readings_copy_upper (n : ℕ) : let E",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -38365,8 +38469,8 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le",
       "kind": "theorem",
-      "statement_id": "sha256:8f52e6c8602a424b5a03f672deb8618ea7479e4369042db19afc3a5b260c541e",
-      "line": 476,
+      "statement_id": "sha256:54fadc5046f8bcb04fea60cf4c246c6858944a00dd89cf7d396cb4a2e1ff3201",
+      "line": 479,
       "signature": "theorem raw_product_bounded_rectangular_prefix_odd_le {m n : ℕ} (hm : 2 ≤ m) (hodd : Odd n) (B : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) (hB : B.PosSemidef) (hbound : ∀ (x : Fin m → ℝ) (y : Fin n → ℝ), productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : (∑ a : Fin n, hB.isHermitian.eigenvalues₀ (Fin.castLE (show n ≤ Fintype.card (Fin m × Fin n) by simpa only [Fintype.card_prod, Fintype.card_fin, one_mul] using (Nat.mul_le_mul_right n (show 1 ≤ m by omega))) a)) ≤ ((n : ℝ) - 1) * (m : ℝ) + 1",
       "axioms": [
         "Classical.choice",
@@ -41560,8 +41664,8 @@
       "module": "D5/S3/Topology/Measures/SphericalFourthTail",
       "name": "D5.S3.Topology.Measures.SphericalFourthTail.sharp_closed_tail",
       "kind": "theorem",
-      "statement_id": "sha256:fa6ac1df65516e1a836b1f04b19dfe175cab92fcaca7625a1d77a054c53b0d05",
-      "line": 763,
+      "statement_id": "sha256:767eec8e0d09d50983e8f3065b3521cffb8309e0bb8b7a4fe636b7930387c6fc",
+      "line": 794,
       "signature": "theorem sharp_closed_tail {d : ℕ} (i : Fin d) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) (c : ℝ) : (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → c ∈ Icc (1/(d : ℝ)) 1) ∧ (c ∈ Icc (1/(d : ℝ)) 1 → ∃ r, Boundary d t c r) ∧ ∀ r, Boundary d t c r → (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ)*(∫ x, (x i)^4 ∂μ) = c → tail μ i t ≤ r/(d : ℝ)) ∧ (∃ (a b : Fin d → ℝ) (w : ℝ), (∑ j, (a j)^2) = 1 ∧ (∑ j, (b j)^2) = 1 ∧ w ∈ Icc (0 : ℝ) 1 ∧ let μ",
       "axioms": [
         "Classical.choice",
