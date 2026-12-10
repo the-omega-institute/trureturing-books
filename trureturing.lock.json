@@ -31154,6 +31154,14 @@
       "line": 28,
       "signature": "theorem positive_interior_grid_algebraic_obstruction (r ur ui vr vi s t : ℝ) (hr_pos : 0 < r) (hr_lt_one : r < 1) (hsum_re : ur + vr = 2) (hsum_im : ui + vi = 0) (he_re : ur * s + vr * t + s * t + 3 - 3 * (s + t) = 0) (he_im : ui * s + vi * t = 0) (hs : s = ur ^ 2 + ui ^ 2) (ht : t = vr ^ 2 + vi ^ 2) (hnorm : (ur * vr - ui * vi) ^ 2 + (ur * vi + ui * vr) ^ 2 = r ^ 2) : False"
     },
+    "D5/S3/Quantum/Analysis/TraceClass/Pairing.norm_tracePairingLinearMap_apply_le": {
+      "module": "D5/S3/Quantum/Analysis/TraceClass/Pairing",
+      "name": "TraceClass.norm_tracePairingLinearMap_apply_le",
+      "kind": "theorem",
+      "statement_id": "sha256:ace2a5ad3e59c922d9510bea6610ac4e109eeb38a6a08cdf3e249ba233055099",
+      "line": 109,
+      "signature": "theorem norm_tracePairingLinearMap_apply_le (A : H →L[ℂ] H) (T : TraceClass H) : ‖tracePairingLinearMap A T‖ ≤ ‖A‖ * ‖T‖"
+    },
     "D5/S3/Quantum/Analysis/TraceClass/TruncationCount.card_mul_sq_retention_le_tsum": {
       "module": "D5/S3/Quantum/Analysis/TraceClass/TruncationCount",
       "name": "HilbertSchmidt.card_mul_sq_retention_le_tsum",
