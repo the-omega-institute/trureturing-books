@@ -129,10 +129,10 @@
    为何在 $L_{\max} = 3$ 封顶时，任选一块子面片 $\Delta_k = (\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3)$ 都能重整为新母体再分 $64$ 次？恰恰因为每一块子面片都严守**严格外凸 $\det\mathbf{G}_3(\Delta_k) > 0$**！由 [`three_anchor_gram_det_pos_iff`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff) 及行列式递推生成多项式 $(3 + 2x)^3 = 27 + 27(2x) + 9(4x^2) + 8x^3$，以三顶点为列拼成的整矩阵 $\mathbf{U}_k = [\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3] \in \mathbb{Z}^{3\times 3}$ 在有理数域上百分之百满秩可逆（这里须精确辨析：$\mathbf{U}_k$ 是将倾斜子面片拉回正交母卦限的满秩有理线性标架 $\mathrm{GL}_3(\mathbb{Q})$，而非环境欧氏正交阵 $\mathrm{O}(3)$；一旦失去外凸压扁为 $\det\mathbf{G}_3 = 0$，则 $\det\mathbf{U}_k = 0$，重整当场奇异崩塌）：
 
    $$
-   \det\mathbf{G}_3(\Delta_k) > 0 \;\Longleftrightarrow\; \lvert\det\mathbf{U}_k\rvert = 2^{c_k} \in \{1, 2, 4, 8\} \neq 0 \;\Longleftrightarrow\; \mathbf{U}_k \in \mathrm{GL}_3(\mathbb{Q}).
+   \det\mathbf{G}_3(\Delta_k)>0 \;\Longleftrightarrow\; \det\mathbf{U}_k\ne0 \;\Longleftrightarrow\; \mathbf{U}_k\in\mathrm{GL}_3(\mathbb{Q}).
    $$
 
-   在此满秩通行证之上，两道拓扑机制联手将 `64 → 64` 从无限缩微套娃树闭合成有限无内外的克莱因流形：
+   在这 $64$ 个子胞中，若地址里有 $c_k$ 次中央步，则 $\lvert\det\mathbf U_k\rvert=2^{c_k}\in\{1,2,4,8\}$。在此满秩条件下，两道拓扑机制联手将 `64 → 64` 从无限缩微套娃树闭合成有限无内外的克莱因流形：
 
 ::: {.definition #def-ch39-base64-convex-klein-renormalization-engine title="Base-64 严格外凸克莱因穿喉翻面重整引擎与尺度首尾认同环"}
 在齐次有理射影空间 $\mathbb{T}_3(\mathbb{Q})$ 的正卦限原胞 $\mathcal{E}_{1/8}$ 及其 $L_{\max} = 3$ 的 $64$ 块本原凸面片族 $\{\Delta_k\}_{k=0}^{63}$ 上，定义如下模型层面的 **Base-64 外凸克莱因重整引擎** $\mathfrak{K}_{64}$，由两项耦合机制构成：

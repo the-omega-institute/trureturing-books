@@ -129,10 +129,10 @@ Gauss–Bonnet fixes the integral of intrinsic Gaussian curvature on each closed
    Why can *any* chosen patch $\Delta_k = (\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3)$ at $L_{\max} = 3$ be renormalized into a fresh parent to subdivide $64$ times again? Precisely because every patch maintains **strict outward convexity $\det\mathbf{G}_3(\Delta_k) > 0$**! By [`three_anchor_gram_det_pos_iff`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff) and the determinant generating polynomial $(3 + 2x)^3 = 27 + 27(2x) + 9(4x^2) + 8x^3$, the integer vertex matrix $\mathbf{U}_k = [\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3] \in \mathbb{Z}^{3\times 3}$ is 100% invertible over $\mathbb{Q}$ (note carefully: $\mathbf{U}_k$ is a full-rank rational linear frame in $\mathrm{GL}_3(\mathbb{Q})$ pulling $\Delta_k$ back to the orthogonal parent octant, rather than an ambient $\mathrm{O}(3)$ matrix; if convexity ever collapsed to $\det\mathbf{G}_3 = 0$, $\det\mathbf{U}_k = 0$ would turn singular and renormalization would break):
 
    $$
-   \det\mathbf{G}_3(\Delta_k) > 0 \;\Longleftrightarrow\; \lvert\det\mathbf{U}_k\rvert = 2^{c_k} \in \{1, 2, 4, 8\} \neq 0 \;\Longleftrightarrow\; \mathbf{U}_k \in \mathrm{GL}_3(\mathbb{Q}).
+   \det\mathbf{G}_3(\Delta_k)>0 \;\Longleftrightarrow\; \det\mathbf{U}_k\ne0 \;\Longleftrightarrow\; \mathbf{U}_k\in\mathrm{GL}_3(\mathbb{Q}).
    $$
 
-   Built upon that full-rank passport, two coupled topological operations turn `64 → 64` from an infinite Russian-doll tree into a finite inside/outside-free Klein manifold:
+   For these $64$ cells, an address with $c_k$ central steps has $\lvert\det\mathbf U_k\rvert=2^{c_k}\in\{1,2,4,8\}$. With these full-rank frames, two coupled topological operations turn `64 → 64` from an infinite Russian-doll tree into a finite inside/outside-free Klein manifold:
 
 ::: {.definition #def-ch39-base64-convex-klein-renormalization-engine title="Base-64 Strictly Convex Klein Throat Flip Renormalization Engine and Scale Ring Closure"}
 On the positive-octant atom $\mathcal{E}_{1/8} \subset \mathbb{T}_3(\mathbb{Q})$ and its $L_{\max} = 3$ family of $64$ primitive convex patches $\{\Delta_k\}_{k=0}^{63}$, the model-level **Base-64 Convex Klein Renormalization Engine** $\mathfrak{K}_{64}$ comprises two coupled operations:
