@@ -91,7 +91,7 @@
 **基础量子原胞 $\mathcal{Q}_\Omega$ 上的 `64 = 56 (QM) + 8 (GR)` 同源算符双投影实验卡（`co-origin-qm-shell-gr-octant-density-matrix`）。** 半透明 $8$ 字形克莱因瓶包裹八分球 $64$ 块外凸补片穹顶与 $8 \times 8 = 64$ 有理密度矩阵：青色绘制 $56$ 格非对角量子相干柱与 $56$ 条跨钟相干光弧 $\rho_{ij} = (1-\eta)/8$，紫色绘制 $8$ 根对角度规—时钟核柱 $\rho_{ii} = 1/8 \equiv \mathcal{E}_{1/8}$，品红色虚柱标示捏合前后非对角幅度的高度差。每格捏合前后的高度平方之差相加，得到 $S_{\mathrm{GR}}(\eta)$；拖动琥珀色手柄 `#stageHandle` 从纯量子端 $\eta = 0$ 推向视界端 $\eta = 1$（默认 $\eta = 1/2$ 处 $\mathcal{P}_{\mathrm{QM}} + S_{\mathrm{GR}} = 11/32 + 21/32 = 1$，钟速 $3/5$），可对照捏合中同一算符的相干读数与纯度亏损（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg)）。
 :::
 
-标题和实验卡沿用“纯度—曲率”的旧称。读卡时，$S_{\mathrm{GR}}$ 取捏合前后的非对角元平方和之差。以均匀种子为例，每格贡献 $(1/8)^2-((1-\eta)/8)^2$，而幅度差本身的平方是 $(\eta/8)^2$。
+标题和实验卡沿用“纯度—曲率”的旧称。读卡时，$S_{\mathrm{GR}}$ 取捏合前后的非对角元平方和之差。以均匀种子为例，每格贡献 $(1/8)^2-((1-\eta)/8)^2$，而幅度差本身的平方是 $(\eta/8)^2$。 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 的贝尔种子沿用同一个捏合强度 $\eta$，而非均匀种子的初始布居。 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) 的贝尔种子采用同一个捏合系数 $\eta$，初始布居则取该种子自身的值。
 
 ---
 
@@ -225,7 +225,7 @@ $$
 - **枢纽 7 $\to$ 枢纽 8–9 $\to$ 枢纽 1**：无外层本源不动点 $\kappa^* = \frac{1}{2}$（$\theta^*$）驱动 `7 + 1 = 8` 时间之箭推向视界饱和 $S_{\mathrm{GR}}(1) = \frac{7}{8}$，最终在纯度硬防火墙 $\mathcal{P}_{\mathrm{QM}}(1) = \frac{1}{8} \equiv \varepsilon_{\mathrm{self}}$ 处经克莱因喉道 `64 → 64` 反演回流，重生为下一拍原胞 $\mathcal{Q}_\Omega$！
 
 ::: {.viz src="gr-qm-klein-prototile-unification-sandbox" preset="nine-spoke-gr-qm-omega-unification-wheel" height="540"}
-**九辐 GR—QM—Ω 统一轮实验卡（`nine-spoke-gr-qm-omega-unification-wheel`）。** 围绕青色克莱因腰环 $\kappa^* = 1/2$，九根墨色辐条依次陈列词典九行——`1 光锥与配对`、`2 洛伦兹群与旋量`、`3 固有时与红移`、`4 喉与下限`、`5 熵与面积`、`6 场方程与正合`、`7 维数与引力子`、`8 正性与外凸`、`9 不动点与停机`——每根辐条同步挂出紫色 GR 节点、青色 QM 节点与墨色 $\Omega$ 节点；拨动琥珀色手柄逐行核验各自精确不变量与对应冻结锚点（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十五项冻结声明）。
+**九辐 GR—QM—Ω 统一轮实验卡（`nine-spoke-gr-qm-omega-unification-wheel`）。** 围绕青色克莱因腰环 $\kappa^* = 1/2$，九根墨色辐条按图上的顺序给出九个实验主题——`1 光锥与配对`、`2 洛伦兹群与旋量`、`3 固有时与红移`、`4 喉与下限`、`5 熵与面积`、`6 场方程与正合`、`7 维数与引力子`、`8 正性与外凸`、`9 不动点与停机`——每根辐条同步挂出紫色 GR 节点、青色 QM 节点与墨色 $\Omega$ 节点；拨动琥珀色手柄逐辐查看相应读数与对应冻结锚点（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十五项冻结声明）。
 :::
 
 在全书三十九章正文收官之际，我们按四层认识论契约对本节全部结论作终极边界封账：
