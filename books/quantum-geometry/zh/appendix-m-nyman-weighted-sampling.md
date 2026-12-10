@@ -292,6 +292,57 @@ $$
 
 即便序列无限多次落在平局点，分解仍成立。若 $\delta_n$ 最终非零，约去 $\delta_n^2$ 就得到两种归一化下的商的极限。偏差相对 $t_n$ 的趋近速率任意。份额可以在开单位区间内随序号变化。
 
+### 公差比与临界参数成有限正比例时的曲率
+
+曲率系数的极限取决于公差比相对于临界参数的尺度。
+
+::: {.theorem #thm-app-m-nyman-finite-ratio-saturation-curvature title="有限正比例下的小尺度曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature.weighted_anchor_share_finite_ratio_saturation_curvature"}
+固定 $\gamma>0$。令 $0<t_n\le1$ 趋于零，取 $0<\eta_n\le1$ 和 $0<p_n<1$，并令
+$$
+v_n=\sqrt{(1-\sqrt{1-t_n})/2},\qquad \delta_n=1-\eta_n^3K(v_n).
+$$
+设 $\eta_n/v_n\to\lambda$，其中 $0<\lambda<\infty$，令 $s=2^{1/3}\lambda$。对每个序号 $n$ 和内部份额 $r$，在 $0<x<y\le1$ 上选取尺度 $t_n$、公差 $(\gamma\eta_n^3r,\gamma\eta_n^3(1-r),\gamma)$ 下原加权逆算子代价的任意最优设计。记相应的最小值为 $m_n(r)$。存在实数序列 $A_n$，使充分大的 $n$ 满足
+$$
+-m_n''(p_n)=\gamma v_n^7\delta_n^2 A_n,
+$$
+且
+$$
+A_n\longrightarrow \frac{2s^3(s+1)^2}{3(1+s+s^2)^2}.
+$$
+对份额求导时，各序号的 $t_n$ 与 $\eta_n$ 固定。
+:::
+
+::: proof
+统一最优比例展开给出实际最优内侧比例 $X_n$ 满足 $X_n/\eta_n\to2^{1/3}$，因而 $X_n/v_n\to s$。端点代价在 $X_n$ 处的 Hessian 乘以 $X_n/\gamma$ 后趋于 $24$。其主项是 $6/X_n^4$ 乘以锚点与内侧的总公差 $\gamma\eta_n^3$、系数 $8-2t_n$ 和一个趋于一的剖面因子。折扣斜率趋于 $8(1-s^{-2})$，且 $\delta_n\to1-s^3$。
+
+当 $s\ne1$ 时，偏差最终非零。把 Hessian 和折扣斜率的极限代入精确曲率恒等式，再用 $1-s^3=(1-s)(1+s+s^2)$ 化简。当 $s=1$ 时，[@thm-app-m-nyman-joint-saturation-curvature] 给出系数 $8/27$ 及含精确平局的恒等式。完整证明由 Lean 内核检查。
+:::
+
+分解允许偏差异号，内部份额也可以任意变化。
+
+### 两个尺度分离时的曲率
+
+::: {.theorem #thm-app-m-nyman-extreme-ratio-saturation-curvature title="极端比例下的小尺度曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceExtremeRatioCurvature.weighted_anchor_share_extreme_ratio_saturation_curvature"}
+固定 $\gamma>0$。取 $0<t_n\le1$、$0<\eta_n\le1$。对每个 $n$ 和每个内点份额 $r$，令 $m_n(r)$ 为原加权逆代价在 $0<x<y\le1$ 上任一最小化点处的取值，其中尺度为 $t_n$，公差为 $(\gamma\eta_n^3r,\gamma\eta_n^3(1-r),\gamma)$。记 $v_n=\sqrt{(1-\sqrt{1-t_n})/2}$。对任意内点份额序列 $0<p_n<1$，有
+$$
+\begin{aligned}
+t_n\to0,\quad \eta_n/v_n\to0 &\quad\Longrightarrow\quad
+  \frac{-m_n''(p_n)}{\gamma\eta_n^3v_n^4}\to\frac43,\\
+\eta_n\to0,\quad v_n/\eta_n\to0 &\quad\Longrightarrow\quad
+  \frac{-m_n''(p_n)}{\gamma\eta_n^7}\to\frac83\,2^{1/3}.
+\end{aligned}
+$$
+求导时固定 $t_n$ 与 $\eta_n$，只改变份额。
+:::
+
+::: proof
+令 $X_n$ 为份额 $p_n$ 对应的实际最小化点的内侧比值。记 $E_n(x)$ 为该份额下在 $(x,1)$ 处的代价，$d_n(x)$ 为比值坐标中的折扣。最优点展开给出 $X_n/\eta_n\to2^{1/3}$，端点 Hessian 经 $X_n/\gamma$ 归一化后满足 $B_n=X_n E_n''(X_n)/\gamma\to24$。记 $D_n=d_n'(X_n)$ 为比值坐标中的折扣斜率。份额曲率取负后恰为 $\gamma^2\eta_n^6D_n^2/E_n''(X_n)$。斜率 $D_n$ 等于 $(8-2t_n)$ 乘以 $(1-v_n^2)/(1-X_n)^2$ 与 $t_n/(4X_n^2)$ 的差。
+
+第一种情形中 $v_n\to0$，故 $\eta_n=(\eta_n/v_n)v_n\to0$，且 $X_n/v_n\to0$。把显式斜率乘以 $(X_n/v_n)^2$ 得到 $S_n\to-8$，其中正则项消失，且 $t_n/v_n^2\to4$。第一个商恰等于 $(\eta_n/X_n)^3 S_n^2/B_n$。第二种情形中 $v_n=(v_n/\eta_n)\eta_n\to0$，故 $t_n=4v_n^2(1-v_n^2)\to0$。此时 $v_n/X_n\to0$，$D_n$ 中的奇异项消失，故 $D_n\to8$。第二个商恰等于 $(X_n/\eta_n)D_n^2/B_n$。代入这些极限即得两个常数。Lean 证明核验了两个极限。
+:::
+
+份额可以趋向任一端点。两个尺度条件分别影响对应的常数。取 $t_n=1$、$p_n=1/2$、$\eta_n=1/(n+1)$，第一个归一化商趋于 $1/4$。取 $t_n=1/(n+1)$、$p_n=1/2$ 和固定的 $\eta=(2/9)^{1/3}$，第二个商趋于 $3/\eta$。这两个解析边界算例来自端点代价及其导数公式。
+
 ### 转移公差带来的锐代价增益
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="原加权代价的统一锐增益" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}

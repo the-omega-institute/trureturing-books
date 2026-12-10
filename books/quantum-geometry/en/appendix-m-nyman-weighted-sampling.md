@@ -292,6 +292,57 @@ The endpoint gradients are $E_n'(X_n)=0$ and $E_n'(c_n)=C_n\delta_n$, where $C_n
 
 The factorization applies even if the sequence hits the tie infinitely often. If $\delta_n$ is eventually nonzero, cancelling $\delta_n^2$ gives the quotient limits under the two normalizations. No bound on the speed of approach relative to $t_n$ is needed. The shares may vary throughout the open unit interval.
 
+### Curvature at finite positive tolerance-to-critical-parameter ratios
+
+The limiting coefficient depends on how the tolerance ratio scales with the critical parameter.
+
+::: {.theorem #thm-app-m-nyman-finite-ratio-saturation-curvature title="Small-scale curvature across finite positive ratios" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature.weighted_anchor_share_finite_ratio_saturation_curvature"}
+Fix $\gamma>0$. Let $0<t_n\le1$ tend to zero, take $0<\eta_n\le1$ and $0<p_n<1$, and set
+$$
+v_n=\sqrt{(1-\sqrt{1-t_n})/2},\qquad \delta_n=1-\eta_n^3K(v_n).
+$$
+Suppose $\eta_n/v_n\to\lambda$ with $0<\lambda<\infty$ and put $s=2^{1/3}\lambda$. For each index $n$ and interior share $r$, choose any minimizer of the original weighted inverse cost over $0<x<y\le1$ with tolerances $(\gamma\eta_n^3r,\gamma\eta_n^3(1-r),\gamma)$ and scale $t_n$. Let $m_n(r)$ be its attained value. There exists a sequence $A_n$ such that
+$$
+-m_n''(p_n)=\gamma v_n^7\delta_n^2 A_n
+$$
+for all sufficiently large $n$, and
+$$
+A_n\longrightarrow \frac{2s^3(s+1)^2}{3(1+s+s^2)^2}.
+$$
+The share derivative keeps $t_n$ and $\eta_n$ fixed at each index.
+:::
+
+::: proof
+The uniform optimizer expansion gives $X_n/\eta_n\to 2^{1/3}$ for the actual minimizing inner ratio $X_n$. Thus $X_n/v_n\to s$. At $X_n$ the endpoint Hessian multiplied by $X_n/\gamma$ tends to $24$. Its leading term is the product of $6/X_n^4$, the total anchor and inner tolerance $\gamma\eta_n^3$, the coefficient $8-2t_n$, and a profile tending to one. The exact discount slope tends to $8(1-s^{-2})$ and $\delta_n\to 1-s^3$.
+
+When $s\ne1$ the defect is eventually nonzero. Substitute the Hessian and slope limits into the exact curvature identity and simplify using $1-s^3=(1-s)(1+s+s^2)$. At $s=1$ the joint limit in [@thm-app-m-nyman-joint-saturation-curvature] gives the coefficient $8/27$ and the identity through exact ties. The full proof is checked by the Lean kernel.
+:::
+
+The factorization allows both signs of the defect and arbitrary variation of the interior shares.
+
+### Curvature when the two scales separate
+
+::: {.theorem #thm-app-m-nyman-extreme-ratio-saturation-curvature title="Small-scale curvature at extreme ratios" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceExtremeRatioCurvature.weighted_anchor_share_extreme_ratio_saturation_curvature"}
+Fix $\gamma>0$. Take scales $0<t_n\le1$ and tolerance ratios $0<\eta_n\le1$. For every index $n$ and interior share $r$, let $m_n(r)$ be the value of the original weighted inverse cost at any minimizer over $0<x<y\le1$, with scale $t_n$ and tolerances $(\gamma\eta_n^3r,\gamma\eta_n^3(1-r),\gamma)$. Write $v_n=\sqrt{(1-\sqrt{1-t_n})/2}$. For any sequence of interior shares $0<p_n<1$,
+$$
+\begin{aligned}
+t_n\to0,\quad \eta_n/v_n\to0 &\quad\Longrightarrow\quad
+  \frac{-m_n''(p_n)}{\gamma\eta_n^3v_n^4}\to\frac43,\\
+\eta_n\to0,\quad v_n/\eta_n\to0 &\quad\Longrightarrow\quad
+  \frac{-m_n''(p_n)}{\gamma\eta_n^7}\to\frac83\,2^{1/3}.
+\end{aligned}
+$$
+The derivatives vary the share at fixed $t_n$ and $\eta_n$.
+:::
+
+::: proof
+Let $X_n$ be the inner ratio at the actual minimizer for share $p_n$. Let $E_n(x)$ be the cost at $(x,1)$ with share $p_n$ and $d_n(x)$ its discount in the ratio coordinate. The optimizer expansion gives $X_n/\eta_n\to2^{1/3}$, and the endpoint Hessian normalized by $X_n/\gamma$ gives $B_n=X_n E_n''(X_n)/\gamma\to24$. Let $D_n=d_n'(X_n)$ be the discount slope in the ratio coordinate. The exact negative share curvature is $\gamma^2\eta_n^6D_n^2/E_n''(X_n)$. The slope $D_n$ is $(8-2t_n)$ times the difference between $(1-v_n^2)/(1-X_n)^2$ and $t_n/(4X_n^2)$.
+
+In the first regime $v_n\to0$, so $\eta_n=(\eta_n/v_n)v_n\to0$ and $X_n/v_n\to0$. Multiplying the explicit slope by $(X_n/v_n)^2$ gives $S_n\to-8$ since the regular term vanishes and $t_n/v_n^2\to4$. The first quotient equals $(\eta_n/X_n)^3 S_n^2/B_n$. In the second regime $v_n=(v_n/\eta_n)\eta_n\to0$ and $t_n=4v_n^2(1-v_n^2)\to0$. Then $v_n/X_n\to0$ and the singular term in $D_n$ vanishes, giving $D_n\to8$. The second quotient equals $(X_n/\eta_n)D_n^2/B_n$. These identities give the two constants. The Lean proof checks both limits.
+:::
+
+The shares may approach either endpoint. The two scale assumptions affect the constants. With $t_n=1$, $p_n=1/2$ and $\eta_n=1/(n+1)$, the first normalized quotient tends to $1/4$. With $t_n=1/(n+1)$, $p_n=1/2$ and constant $\eta=(2/9)^{1/3}$, the second quotient tends to $3/\eta$. These analytic boundary examples follow by evaluating the endpoint cost and its derivatives.
+
 ### Sharp cost gain from transferring tolerance
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="Sharp uniform gain in the original weighted cost" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}
