@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "76dfac28ef07a8cc82a4a2df783a927ac51c0f39",
-  "pinned_at": "2026-12-10T21:22:03Z",
+  "commit": "dd57ad60a828cf4e1c5e9a4a48c35e9298f667be",
+  "pinned_at": "2026-12-10T22:02:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2445,6 +2445,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterResidual.weighted_outer_residual": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterResidual",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterResidual.weighted_outer_residual",
+      "kind": "theorem",
+      "statement_id": "sha256:746f0a64188e0f0718d5d267fbb5931485f09be0a422d3c97a832dd736f76643",
+      "line": 256,
+      "signature": "theorem weighted_outer_residual {α : ℝ} : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic.weighted_outer_root_cubic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterRootCubic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterRootCubic.weighted_outer_root_cubic",
@@ -2488,7 +2501,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterTransitionSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterTransitionSign.weighted_outer_transition_sign",
       "kind": "theorem",
-      "statement_id": "sha256:96b5fb1e279bf449e51ee1134b430a31f182e22b622139ae6bcf24d2493256b9",
+      "statement_id": "sha256:0c21426d23d48571a39699c96f79af692a4df497cb53de836872523721645a45",
       "line": 229,
       "signature": "theorem weighted_outer_transition_sign {α : ℝ} : let readCost",
       "axioms": [
@@ -3135,7 +3148,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
       "kind": "theorem",
-      "statement_id": "sha256:c59cf9fff5f72c44c132a8a0de1b2e41562e450ee65801b46f4300ebe2d58b20",
+      "statement_id": "sha256:f54e384d11bedd7cb77aa27fb47e46370752e8134aacf49d969e959b60218a27",
       "line": 604,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
       "axioms": [
