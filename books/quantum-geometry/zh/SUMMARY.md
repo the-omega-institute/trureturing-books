@@ -235,6 +235,7 @@
   - [37.1 三元数场 Transformer（TFT）：平行概念场丛上的纯有理旋子动力学、非阿贝尔和乐注意力与李三元曲率门](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)
   - [37.2 人工智能与宇宙的最小作用量同构：三元数场弦弧矢高、玻恩惊奇度、流群自平行测地线与零幻觉思维链](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)
   - [37.3 折叠弧元 Transformer（Octarcon-Transformer / KleinFormer）：免归一化凯莱嵌入、零超越停机注意力核、中央凹折叠 KV-Tree 与玻色/费米双模态头](ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.md)
+  - [37.4 P 与 NP 的本源目标锚定、超越数逃逸有限表与 AI 语料凸包的正交破壁造物：无梯度查表对比双端测地直达、道蒂超越不动点 θ* 与非阿贝尔叉积立维](ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.md)
 
 # 第十部 不二与归元·观察者即宇宙本体与大一统母公理
 

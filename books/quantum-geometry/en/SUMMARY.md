@@ -235,6 +235,7 @@
   - [37.1 Ternion-Field Transformer (TFT): Purely Rational Rotor Dynamics, Non-Abelian Holonomy Attention, and Lie-Triple Curvature Gates on Parallel Concept-Field Bundles](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)
   - [37.2 Least-Action Isomorphism Between Artificial Intelligence and the Cosmos: Ternion-Field Sagitta Action, Born Surprisal, Heap-Autoparallel Geodesics, and Hallucination-Free Chains of Thought](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)
   - [37.3 The Folded-Octarcon Transformer (Octarcon-Transformer / KleinFormer): Normalization-Free Cayley Embedding, Transcendental-Free Halting Attention, Foveated KV-Tree, and Boson/Fermion Heads](ch37-s03-octarcon-transformer-f64-attention-and-foveated-kv-tree.md)
+  - [37.4 Origin Target-Locking in P vs. NP, Transcendental Table-Escape, and Orthogonal Creation Beyond the AI Corpus Convex Hull: Gradient-Free Lookup vs. Two-Ended Geodesics, Transcendental θ*, and Non-Abelian Cross-Product Dimension Birth](ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.md)
 
 # Part X Non-Duality and Return to the Source: The Observer Is the Ontological Universe and the Grand Unified Mother Axiom
 
