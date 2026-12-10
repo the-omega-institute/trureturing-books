@@ -220,6 +220,26 @@ At $\eta=2$, write the height drop as
 This follows from $D-1=4h(2-h)/(D+1)$. Since $h^+/h\to1$, the consecutive reciprocal differences $1/h_{n+1}-1/h_n$ tend to $12$. Summing and dividing by $n$ gives $1/(nh_n)\to12$, hence $ne_n^2\to1/6$.
 :::
 
+For steps above two, the rate of convergence to the two-cycle depends on the step size. At one exceptional step, the radial error converges quadratically and the norm error along each fixed parity converges at order four.
+
+::: {.theorem #thm-spherical-height-two-cycle-rates title="Exact rates near the spherical height two-cycle" lean="D5/S3/Geometry/Riemannian/SphericalHeightTwoCycleRate.supercritical_orbit_rate"}
+Take a unit height axis $p$, a unit start $x_0\ne p$, and a fixed step $\eta>2$. Assume the initial radius lies in an open band $(b_k,b_{k+1})$ from the basin classification. Write $r_n$ for the angular distance from $x_n$ to the south pole and $e_n=r_n-q$ for the signed error at the critical radius $q$.
+
+If some $r_N=q$, then $x_{N+1}\ne x_N$, $x_{N+2}=x_N$, and the radius remains $q$ at every later step. Otherwise, let
+\[
+s=\frac{1+\sqrt{1+2\eta^2}}{2},\qquad m(\eta)=\frac{s}{(s-1)^2}-1.
+\]
+Then $e_{n+1}/e_n\to m(\eta)$. The multiplier decreases strictly as $\eta>2$ increases, lies in $(-1,1)$, and vanishes at the single step $\eta_*=\sqrt{4+2\sqrt5}$. Write $\varphi=(1+\sqrt5)/2$ and $K=\sqrt\varphi\bigl(1+1/(2\varphi^2)\bigr)$. At $\eta_*$, the sharper limit is $e_{n+1}/e_n^2\to-K$.
+
+For an orbit that never reaches $q$ and for $j\in\{0,1\}$, let $d_n$ be the norm distance from $x_{2n+j}$ to its corresponding limit point in the two-cycle. For either fixed parity, $d_{n+1}/d_n\to m(\eta)^2$ at $\eta\ne\eta_*$. At $\eta_*$, $d_{n+1}/d_n^4\to K^3$.
+:::
+
+::: {.proof #pf-spherical-height-two-cycle-rates}
+Near $q$ the radial update is $A(r)-r$, where $A(r)=\arctan(\eta\sin r)$. At $q$ we have $\eta\cos q=s$, $\eta^2=2s(s-1)$ and $1+\eta^2\sin^2q=(s-1)^2$. The first derivative of the update is $m(\eta)$. The function $s$ increases from $2$ with $\eta$, and $s/(s-1)^2$ decreases from $2$ to $0$. Its value is $1$ at $s=\varphi^2$, giving $\eta_*$. At that step, the Taylor coefficient $A''(q)/2$ equals $-K$.
+
+A finite hit at $q$ places the orbit on the exact two-cycle. For the other orbits, the established radial convergence to $q$ turns the local Taylor expansion into the successive ratios. Applying it twice gives the signed two-step limits $m(\eta)^2$ at order one and $-K^3$ at order four. The meridian direction is eventually fixed along each parity. On that meridian the chord error is $2|\sin((r_{2n+j}-q)/2)|$, and its ratio to $|r_{2n+j}-q|$ tends to one. This gives the positive norm constants for both parities.
+:::
+
 ## 12.4 Equator Concentration and Conditions for Barren Plateaus {#sec-equator-concentration-limits}
 
 When we scale from a single qubit to $n$ qubits with dimension $d = 2^n$, why do high-dimensional state spaces become overwhelmingly orthogonal to any fixed measurement axis (Panel III of Figure 12; [@rem-sphere-equator-markov-literature])?
@@ -300,6 +320,26 @@ The formulas agree at shared endpoints. A mixture of at most two finite signed-p
 Let $k$ be the number of coordinates with $y_i\ge t$ on one draw, and let $q=\sum_i y_i^2$. Permutation invariance gives $\mathbb E k=d\,\Pr(X_i^2\ge t)$ and $\mathbb E q=c$. For a fixed $k\ge1$, subtract $t$ from each counted coordinate and concentrate the remaining mass in one coordinate to get the largest $q$. When $t>1/d$, set each counted coordinate to $t$ and split the remaining mass equally to get the smallest $q=L_k$. These endpoints give piecewise affine bounds on the count. Take the square roots of the adjoining extremal profiles, average over signed permutations, and mix at weights that yield the prescribed $c$.
 
 For $d=3$, $a=1/5$ and $t=1/2$, we have $c=3/5$. Give weight $4/5$ to the orbit with squared coordinates $(1/2,1/2,0)$ and weight $1/5$ to the axis orbit. The first has two coordinates at the closed threshold and the second has one. The resulting tail is $(\frac45\cdot2+\frac15\cdot1)/3=3/5$. The second- and fourth-moment Markov bounds give $2/3$ and $4/5$, respectively.
+
+A strict threshold can change the optimum when the closed optimizer puts mass on the boundary. In the example above, $d=3$, $c=3/5$ and $t=1/2$, at most one squared coordinate can exceed $1/2$. The closed optimizer at threshold $3/5$ attains $1/3$, and its threshold event is contained in the strict event at $1/2$. Thus the strict maximum is $1/3$.
+
+::: {.theorem #thm-spherical-fourth-strict-tail title="Sharp strict coordinate tail and attainment" lean="D5/S3/Topology/Measures/SphericalFourthStrictTail.isLUB_strict_tail D5/S3/Topology/Measures/SphericalFourthStrictTail.sharp_strict_tail D5/S3/Topology/Measures/SphericalFourthStrictTail.isGreatest_strict_tail_iff"}
+Under the same assumptions on the spherical law and the fourth moment, the supremum of $\Pr(X_i^2>t)$ for $0<t<1$ is the right-hand limit of the closed optima as the threshold decreases to $t$. At $t=1$, the strict event is empty.
+
+For $0<t<1$, let $K$ be the largest integer $0\le j\le d$ with $jt<1$. In particular, at $t=1/k$ with $2\le k\le d$, we have $K=k-1$. Use this $K$ in the formula for $U$ above. If $t>1/d$, use the same knots $L_j$ and set $m=L_K$. If $t\le1/d$, set $m=1/d$. The strict supremum is the following count divided by $d$.
+
+- At $c=1/d$, the count is $d$ when $t<1/d$ and zero otherwise.
+- For $c>1/d$ and $t>1/d$, interpolate from $j$ to $j+1$ on $L_j<c\le L_{j+1}$ for each $0\le j<K$.
+- For $m<c<U$, the count is $K$. For $U\le c\le1$, it is $1+(1-c)/(2t-Kt^2)$.
+
+For $0<t<1$, an admissible law attaining the supremum exists exactly when $c=1/d$, $c=1$, or $m<c<U$. At $t=1$, every admissible law attains zero.
+:::
+
+::: {.proof #pf-spherical-fourth-strict-tail}
+Fix an admissible law. As the threshold decreases to $t$ from above, the closed events increase to the strict event. Continuity from below bounds its probability by the limit of the closed optima. Each closed optimizer at a higher threshold has strict probability at least as large as its closed probability there. This gives the reverse inequality. In a sufficiently small right-hand neighborhood of $t$, the closed count cap equals $K$. Taking the limits of the affine pieces gives the formula. At $t=c=1/d$, the smallest fourth moment forces every squared coordinate to equal $1/d$, so the strict count is zero.
+
+The equal-coordinate and axis profiles attain the bounds at the two moment endpoints. In the interior of the plateau, the closed optimizer at a sufficiently close higher threshold still has optimal count $K$ and supplies a strict optimizer. On the increasing pieces above $1/d$, the lower support inequality is strict whenever the strict count is positive. A law with the proposed positive optimal count must give such profiles positive probability, so equality in the integrated bound is impossible. On the final piece below $c=1$, the upper support inequality is strict whenever $\sum_i X_i^4<1$. These profiles have positive probability because $\mathbb{E}\sum_i X_i^4=c<1$. This excludes the remaining cases.
+:::
 
 Separately from uniform sphere measure and random-circuit gradient laws, when a nonnegative summable sequence $\lambda_j \ge 0$ obeys a finite trace identity $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$, the frozen theorem in `FiniteRankConcentrationModeBound` provides a **sufficient counting upper bound** on the number of modes above any threshold $\tau > 0$. (Keep its scope exact: summability is a sufficient condition for the upper bound $RW/(\pi\tau)$, not a necessary condition even for finite superlevel sets — for instance, the non-summable harmonic sequence $\lambda_j = 1/(j+1)$ also has finitely many terms above each $\tau > 0$ — and a finite trace budget neither prevents zero gradients nor provides an escape from barren plateaus, as finite-dimensional density matrices already have unit trace.)
 
