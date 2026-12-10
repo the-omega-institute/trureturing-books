@@ -1278,6 +1278,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/SingularIntegratingFactor.branch_flux_mass": {
+      "module": "D5/S3/Analysis/SingularIntegratingFactor",
+      "name": "D5.S3.Analysis.SingularIntegratingFactor.branch_flux_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:fe596c5a8a1b1a266c621e2e10588f29c1d7ddc562bb9f0d24770e45cbb134fa",
+      "line": 151,
+      "signature": "theorem branch_flux_mass (p : Branch) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases.accumulated_sagitta_bounds": {
       "module": "D5/S3/Analytic/Asymptotics/AccumulatedSagittaPhases",
       "name": "D5.S3.Analytic.Asymptotics.AccumulatedSagittaPhases.accumulated_sagitta_bounds",
@@ -21044,6 +21057,19 @@
         "propext"
       ]
     },
+    "D5/S3/HilbertOperators/CenteredUnitaryConjugation.centered_bound": {
+      "module": "D5/S3/HilbertOperators/CenteredUnitaryConjugation",
+      "name": "D5.S3.HilbertOperators.CenteredUnitaryConjugation.centered_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:2cd484bb9c47ee1c3c4c939a55755987752158958fa401017281f8ff04d2001d",
+      "line": 117,
+      "signature": "theorem centered_bound (s : System) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/ComplementaryRecordCodes.complementary_codes": {
       "module": "D5/S3/HilbertOperators/ComplementaryRecordCodes",
       "name": "D5.S3.HilbertOperators.ComplementaryRecordCodes.complementary_codes",
@@ -32375,6 +32401,19 @@
       "statement_id": "sha256:3ef34a6b42af566ba4903dac515df36c932c2139e25a8b97ccf2daae50bcd87b",
       "line": 28,
       "signature": "theorem tendsto_commutator_entry {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] (A : E →L[ℂ] F) (x dx : ℕ → E) (y dy : ℕ → F) (energy boundX boundY : ℝ) (hx : ∀ n, ‖x n‖ ≤ boundX) (hy : ∀ n, ‖y n‖ ≤ boundY) (hix : Tendsto (fun n => ‖dx n - (energy : ℂ) • x n‖) atTop (𝓝 0)) (hfy : Tendsto (fun n => ‖dy n - (energy : ℂ) • y n‖) atTop (𝓝 0)) : let difference : ℂ → ℂ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/ScaledRadiationPressure.derivative_and_reciprocal_bound": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/ScaledRadiationPressure",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.ScaledRadiationPressure.derivative_and_reciprocal_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:55cb21dd1918a04f60dfc72d30b5b22689c232fef176af27fd459e25e8abdc65",
+      "line": 138,
+      "signature": "theorem derivative_and_reciprocal_bound (p : Branch) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
