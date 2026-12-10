@@ -601,6 +601,67 @@ $$
 
 又因 $g$ 至少有两个零根，故 $|B|\le2R$。在三个时刻均有 $|W|=d(Q_f,Q_g)N_fN_g$，从而 $T\le M_R^2d_3(f,g)$，并得到 $|f'(0)|=|w|\le C_Rd_3(f,g)$。而 $f$ 的三个非零根 $r_1,r_2,r_3$ 满足 $|f'(0)|=|r_1r_2r_3|\ge\epsilon^3$，这就证明了对整个非单根类的下界。
 
+**两个固定时刻已足够。** 同一三次阶也适用于前面精确识别重数的双时间组，包括所列的有理时间组。固定 $0<a<b$，令 $p=a+b$、$q=ab$，并要求 $H_{a,b}=144q^2+12p^2+4p-1=0$。定义
+
+$$
+\begin{aligned}
+d_2(f,g)&=\max\{d(Q_f(a),Q_g(a)),d(Q_f(b),Q_g(b))\},\\
+\delta&=b-a,&A(t)&=12t^2+1,\\
+C&=12q+6p-1,&\gamma&=\frac{6(1+4p-12q)}C,\\
+D&=4\delta(1-3p),&J&=\frac{K(a)}D+\frac12,\\
+U&=\frac{A(a)+A(b)}{2\delta C},&
+L_{a,b,R}&=\frac{U+RJ/2}{\gamma},\\
+C_{a,b,R}&=L_{a,b,R}M_R^2.
+\end{aligned}
+$$
+
+这些常数都严格为正。事实上，$H_{a,b}=0$ 给出 $144q^2=(1-6p)(1+2p)>0$，故 $0<p<1/6$；又有 $(12q)^2-(1-6p)^2=8p(1-6p)>0$，所以 $C>0$。由 $q\le p^2/4$ 得 $1+4p-12q\ge1+4p-3p^2>0$，于是 $\gamma,D,J,U,L_{a,b,R}>0$。
+
+沿用上面的 $g,f-g,W,R_0,I_0,\alpha_c,\beta_c$。对任意 $a,b,c$，直接展开给出
+
+$$
+\begin{aligned}
+A(b)\alpha_c(a)-A(a)\alpha_c(b)&=6\delta H_{a,b},\\
+A(b)\beta_c(a)-A(a)\beta_c(b)
+&=2\delta[6(1+4p-12q)-Cc].
+\end{aligned}
+$$
+
+因此在 $H_{a,b}=0$ 时，$u$ 项与 $Bv$ 项同时消去，留下
+
+$$
+A(b)R_0(a)-A(a)R_0(b)=-2\delta C(c-\gamma)w.
+$$
+
+令 $T_2=\max\{|W(a)|,|W(b)|\}$。由 $K(a)-K(b)=D$ 与虚部公式，得到
+
+$$
+\begin{aligned}
+|v|&\le T_2/D,\\
+|Bw|&\le K(a)|v|+|I_0(a)|/2\le JT_2,\\
+|c-\gamma|\,|w|&\le UT_2.
+\end{aligned}
+$$
+
+此处利用非单根参照的初始全实根性：其余两根 $r,s\in[-R,R]$ 给出 $B=-(r+s)$、$c=rs\le B^2/4$ 与 $|B|\le2R$。于是
+
+$$
+\begin{aligned}
+\gamma|w|&\le |c-\gamma|\,|w|+(B^2/4)|w|\\
+&\le UT_2+(|B|/4)|Bw|\le(U+RJ/2)T_2,\\
+|w|&\le L_{a,b,R}T_2.
+\end{aligned}
+$$
+
+这里未除以 $B$ 或 $c-\gamma$；即使实部消元在 $c=\gamma$ 退化，实根约束仍让虚部控制 $Bw$，负共振中不可见的三次系数也不妨碍控制 $w$。因 $a,b<1/6$，先前的范数界适用，故 $T_2\le M_R^2d_2(f,g)$。再由 $|w|=|f'(0)|\ge\epsilon^3$，得到
+
+$$
+d_2(f,g)\ge\frac{\epsilon^3}{C_{a,b,R}}
+\qquad(f\in\mathcal S_{R,\epsilon},\ g\in\mathcal N_R).
+$$
+
+这个两时刻估计不要求重构全部系数，也不把射影极点删去。实根性在证明中承担了实质作用，不能从三时刻的无实根系数估计直接删去一个样本。
+
 三次阶也不能提高。取 $0<\epsilon\le\min(1,R/3)$，沿用上面的单根输入，并让参照匹配它的二次系数：
 
 $$
@@ -627,10 +688,85 @@ $$
 \le18L(1+7\epsilon^2)\epsilon^3<243\epsilon^3.
 $$
 
-这包含所有正时间、极点和任意大时间。该对输入并非在每个时间都不同：$\beta_{-7\epsilon^2}$ 的常数项为正、首项系数为负，两个根的乘积为负，故恰有一个正时间的记录相等。这不影响整条轨迹的上界或三时刻的下界。结合 $d_3\le\Delta$，对每个固定 $R$，两类之间最小的三点距离和最小的整轨迹距离都有精确的三次间距阶；这里没有声称最优常数或最少稳健取样数。
+这包含所有正时间、极点和任意大时间。该对输入并非在每个时间都不同：$\beta_{-7\epsilon^2}$ 的常数项为正、首项系数为负，两个根的乘积为负，故恰有一个正时间的记录相等。这不影响整条轨迹的上界或上述取样下界。结合 $d_2,d_3\le\Delta$，对每个固定 $R$ 和上述固定双时间组，两类之间双点距离、三点距离和整轨迹距离的下确界都有精确的三次间距阶；这里不声称最优常数。
 
 具体地，若已知输入属于 $\mathcal S_{R,\epsilon}$ 或 $\mathcal N_R$，且三个观测的弦距误差各不超过 $\eta<\epsilon^3/(2C_R)$，则不可能同时兼容两种标签，否则三角不等式给出 $d_3\le2\eta$，与下界矛盾。这是可识别性保证，并非已实现的分类算法。反过来，当 $\eta\ge243\epsilon^3$，整条观测路径 $Q_{g_\epsilon}(t)$ 对后者误差为零、对前者处处小于 $\eta$；任何只使用这些记录的判别方法都无法对两者始终正确，有限、可数或自适应取样同样如此。误差是对抗性的统一界，见证随 $\epsilon$ 变化。没有正隔离间距承诺时，令 $\epsilon$ 趋零仍排除任何统一正噪声容差；单有根半径界不够。
 
+两时刻方案同样只需 $\eta<\epsilon^3/(2C_{a,b,R})$ 即能排除两标签兼容。其最小取样数二甚至允许单时刻随已知间距重新选择：对每个 $R>0$，存在与时间无关的显式间距范围，使其中每个间距在每个非负时间都有精确混淆。下面给出完整手工构造。令
+
+$$
+\begin{aligned}
+r&=R/4,&\epsilon_0(R)&=\frac{r}{256(1+r^2)}=\frac{R}{64(R^2+16)},\\
+0<\epsilon&\le\epsilon_0(R),&t&\ge0.
+\end{aligned}
+$$
+
+从 $\{r,2r\}$ 中选使 $|\alpha_{-\ell^2}(t)|$ 最大的 $\ell$，相等时取 $r$。沿用 $A(t)=12t^2+1$，有
+
+$$
+\begin{aligned}
+\alpha_{-4r^2}(t)-\alpha_{-r^2}(t)&=3r^2A(t),\\
+|\alpha_{-\ell^2}(t)|&\ge(3r^2/2)A(t)>0,\\
+\sigma&=\frac{\beta_{-\ell^2}(t)}{\alpha_{-\ell^2}(t)},&C_*&=\frac2{r^2}+\frac{16}3.
+\end{aligned}
+$$
+
+第二行由三角不等式得出。这个双参照选择对所有时间统一控制 $|\sigma|$。确实，令 $\beta_0=-12t^2-12t+3$，则
+
+$$
+\begin{aligned}
+3A-\beta_0&=48t^2+12t\ge0,\\
+3A+\beta_0&=6(4t^2-2t+1)>0,\\
+2A-(2t+1)&=24(t-1/24)^2+23/24>0,\\
+\beta_{-\ell^2}&=\beta_0+\ell^2(2t+1),\\
+|\sigma|&\le\frac{3+8r^2}{3r^2/2}=C_*.
+\end{aligned}
+$$
+
+这里 $4t^2-2t+1=4(t-1/4)^2+3/4>0$。只需除以 $\alpha$，不要求 $\beta$ 非零。定义
+
+$$
+\begin{aligned}
+w_\epsilon&=\frac{\epsilon(\ell^2-\epsilon^2)}{1-\sigma\epsilon^2},&u_\epsilon&=-\sigma w_\epsilon,\\
+g(z)&=z^2(z^2-\ell^2),\\
+f_\epsilon(z)&=zq_\epsilon(z),&q_\epsilon(z)&=z^3+u_\epsilon z^2-\ell^2z+w_\epsilon.
+\end{aligned}
+$$
+
+这些式子均有定义。由 $\epsilon\le\epsilon_0(R)$ 得 $\epsilon<r/4\le\ell/4$，且
+
+$$
+C_*\epsilon^2\le\frac{2+(16/3)r^2}{256^2(1+r^2)^2}\le\frac6{256^2}<\frac12.
+$$
+
+故 $1-\sigma\epsilon^2>1/2$、$w_\epsilon>0$、$|w_\epsilon|\le2\epsilon\ell^2$、$|u_\epsilon|\le2C_*\epsilon\ell^2$，并且 $q_\epsilon(\epsilon)=\epsilon^3-\ell^2\epsilon+(1-\sigma\epsilon^2)w_\epsilon=0$。未扰动的 $z^3-\ell^2z$ 在 $-3\ell/2,-\ell/2,\ell/2,3\ell/2$ 的值依次为 $-15\ell^3/8,3\ell^3/8,-3\ell^3/8,15\ell^3/8$。这些端点处的扰动满足
+
+$$
+\begin{aligned}
+|u_\epsilon z^2+w_\epsilon|
+&\le2\epsilon\ell^2[(9/4)C_*\ell^2+1]\\
+&\le2\epsilon\ell^2(19+48r^2)\\
+&\le\frac{r\ell^2(19+48r^2)}{128(1+r^2)}
+<\frac{3r\ell^2}8\le\frac{3\ell^3}8.
+\end{aligned}
+$$
+
+严格不等式来自 $19+48r^2<48(1+r^2)$，在间距上端点也成立。四个符号因而不变，介值定理在三个相邻区间各给出一根，穷尽次数。中间根即 $\epsilon$；另两根的绝对值严格介于 $\ell/2$ 与 $3\ell/2\le3R/4<R$ 之间。因此 $f_\epsilon$ 有四个互异实根、最近的非零根恰为 $\epsilon$，且属于 $\mathcal S_{R,\epsilon}$；$g\in\mathcal N_R$ 在原点恰为二重根。
+
+另一方面，取 $c=-\ell^2$、$B=v=0$，有 $I_0(t)=0$、$R_0(t)=\alpha_c(t)u_\epsilon+\beta_c(t)w_\epsilon=0$。此前的非共零恒等式在 $t=0$ 也成立，故两射影记录均有效，且由 $W(t)=0$ 得 $Q_{f_\epsilon}(t)=Q_g(t)$，允许分母为零的精确极点记录。两个可能的参照 $g$ 只依赖 $R$；选择哪个可依赖 $t$，单根输入可依赖 $t,\epsilon$。这里不是说同一对输入在所有时间都有相同记录。
+
+对任何仅由已知先验选时的确定性规则 $T(R,\epsilon)\ge0$，代入 $t=T(R,\epsilon)$ 即得到同一时间、同一记录而标签相反的两个输入。因此即使选时随间距趋零或趋无穷，单次精确取样也不能保证识别；精确混淆同样排除对抗噪声保证。结合双时间下界，在固定高度和上述小间距范围，最少且恰好需要两个时刻。这里未判定随间距改变探针高度、随机统计保证或额外测量的方案，也未引入计时误差容限或能够辨认极点的实物仪器。
+
 固定高度 $y>0$ 时，沿用 $h_y(z)=y^4h(z/y)$ 与 $\tau=t/y^2$ 的归一化，三时刻变为 $y^2/6,y^2/3,y^2/2$，根半径和隔离间距均乘以 $y$。对物理量先验，应取 $R=R_{\rm phys}/y$、$\epsilon=\epsilon_{\rm phys}/y$ 后应用上述界。原始射影记录与归一化记录之间的对角变换及其逆变换，弦距 Lipschitz 常数均至多为 $\max(y,1/y)$，故固定高度下三次阶不变。这里不推出跨高度统一的原始度量常数，也不把弦距误差换成极点附近的仿射误差。固定参照 $z^4$ 的二次根半径结论保持原来的适用范围。
+
+同一归一化把双时间组改为 $\{y^2a,y^2b\}$，并使用同样的物理量先验替换；固定高度下的双时间三次阶因而也保持。归一化有理时刻变为实际有理时刻仍须另查 $y^2$ 的有理性。
+
+单次取样的精确混淆也在同一可逆对角变换下保持，物理量间距范围为
+
+$$
+0<\epsilon_{\rm phys}\le\frac{R_{\rm phys}y^2}{64(R_{\rm phys}^2+16y^2)}.
+$$
+
+对每个固定高度，这个范围统一覆盖所有所选时间；不据此声称高度也可随间距任意选择时仍有同一结论。
 
 这些有限多项式反演结果没有获取或排除实际 $\Xi$ 的重零点，不给出独立算术 RH 证明，也不解决一般 Hecke、Dedekind、Artin GRH。

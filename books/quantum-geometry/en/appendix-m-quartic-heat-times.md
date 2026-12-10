@@ -601,6 +601,67 @@ $$
 
 Since $g$ has at least two zero roots, $|B|\le2R$. At the three times, $|W|=d(Q_f,Q_g)N_fN_g$, so $T\le M_R^2d_3(f,g)$ and $|f'(0)|=|w|\le C_Rd_3(f,g)$. The three nonzero roots $r_1,r_2,r_3$ of $f$ satisfy $|f'(0)|=|r_1r_2r_3|\ge\epsilon^3$. This proves the lower bound against the entire nonsimple class.
 
+**Two fixed times suffice.** The same cubic order holds for the earlier two-time multiplicity banks, including the displayed rational bank. Fix $0<a<b$, put $p=a+b$ and $q=ab$, and require $H_{a,b}=144q^2+12p^2+4p-1=0$. Define
+
+$$
+\begin{aligned}
+d_2(f,g)&=\max\{d(Q_f(a),Q_g(a)),d(Q_f(b),Q_g(b))\},\\
+\delta&=b-a,&A(t)&=12t^2+1,\\
+C&=12q+6p-1,&\gamma&=\frac{6(1+4p-12q)}C,\\
+D&=4\delta(1-3p),&J&=\frac{K(a)}D+\frac12,\\
+U&=\frac{A(a)+A(b)}{2\delta C},&
+L_{a,b,R}&=\frac{U+RJ/2}{\gamma},\\
+C_{a,b,R}&=L_{a,b,R}M_R^2.
+\end{aligned}
+$$
+
+All these constants are strictly positive. Indeed, $H_{a,b}=0$ gives $144q^2=(1-6p)(1+2p)>0$, hence $0<p<1/6$. Also $(12q)^2-(1-6p)^2=8p(1-6p)>0$, so $C>0$. From $q\le p^2/4$ we obtain $1+4p-12q\ge1+4p-3p^2>0$, giving $\gamma,D,J,U,L_{a,b,R}>0$.
+
+Retain $g,f-g,W,R_0,I_0,\alpha_c,\beta_c$ above. For arbitrary $a,b,c$, direct expansion gives
+
+$$
+\begin{aligned}
+A(b)\alpha_c(a)-A(a)\alpha_c(b)&=6\delta H_{a,b},\\
+A(b)\beta_c(a)-A(a)\beta_c(b)
+&=2\delta[6(1+4p-12q)-Cc].
+\end{aligned}
+$$
+
+Thus at $H_{a,b}=0$, both the $u$ and $Bv$ terms cancel, leaving
+
+$$
+A(b)R_0(a)-A(a)R_0(b)=-2\delta C(c-\gamma)w.
+$$
+
+Put $T_2=\max\{|W(a)|,|W(b)|\}$. Since $K(a)-K(b)=D$, the imaginary-part equations give
+
+$$
+\begin{aligned}
+|v|&\le T_2/D,\\
+|Bw|&\le K(a)|v|+|I_0(a)|/2\le JT_2,\\
+|c-\gamma|\,|w|&\le UT_2.
+\end{aligned}
+$$
+
+Now use initial real-rootedness of the nonsimple reference. Its remaining roots $r,s\in[-R,R]$ give $B=-(r+s)$, $c=rs\le B^2/4$ and $|B|\le2R$. Therefore
+
+$$
+\begin{aligned}
+\gamma|w|&\le |c-\gamma|\,|w|+(B^2/4)|w|\\
+&\le UT_2+(|B|/4)|Bw|\le(U+RJ/2)T_2,\\
+|w|&\le L_{a,b,R}T_2.
+\end{aligned}
+$$
+
+No division by $B$ or $c-\gamma$ is used. Even where real elimination degenerates at $c=\gamma$, the real-root constraint lets the imaginary equation control $Bw$; the invisible cubic coefficient in the negative resonance does not prevent control of $w$. Since $a,b<1/6$, the earlier norm bound applies, giving $T_2\le M_R^2d_2(f,g)$. Combining this with $|w|=|f'(0)|\ge\epsilon^3$ yields
+
+$$
+d_2(f,g)\ge\frac{\epsilon^3}{C_{a,b,R}}
+\qquad(f\in\mathcal S_{R,\epsilon},\ g\in\mathcal N_R).
+$$
+
+This two-time estimate requires no reconstruction of all coefficients and retains projective poles. Real-rootedness does substantive work here; one cannot simply remove a sample from the three-time coefficient estimate without real-root assumptions.
+
 The cubic order cannot be improved. Take $0<\epsilon\le\min(1,R/3)$, retain the simple input above, and match its quadratic coefficient in the reference:
 
 $$
@@ -627,10 +688,85 @@ $$
 \le18L(1+7\epsilon^2)\epsilon^3<243\epsilon^3.
 $$
 
-This covers all positive times, poles and arbitrarily large times. These inputs do not differ at every time: $\beta_{-7\epsilon^2}$ has positive constant term, negative leading coefficient and negative root product, so their records agree at exactly one positive time. This affects neither the whole-path upper bound nor the three-sample lower bound. Together with $d_3\le\Delta$, the estimates show that, for each fixed $R$, both the smallest three-sample distance and the smallest whole-path distance between the classes have sharp cubic gap order. No optimal constants or minimum robust sample count are claimed.
+This covers all positive times, poles and arbitrarily large times. These inputs do not differ at every time: $\beta_{-7\epsilon^2}$ has positive constant term, negative leading coefficient and negative root product, so their records agree at exactly one positive time. This affects neither the whole-path upper bound nor the sampling lower bounds. Together with $d_2,d_3\le\Delta$, the estimates show that, for each fixed $R$ and the fixed two-time bank above, the infima of the two-sample, three-sample and whole-path distances between the classes have sharp cubic gap order. No optimal constants are claimed.
 
 Specifically, suppose the input is promised to belong to $\mathcal S_{R,\epsilon}$ or $\mathcal N_R$, and each of the three observed samples has chordal error at most $\eta<\epsilon^3/(2C_R)$. No observations can fit both labels: the triangle inequality would give $d_3\le2\eta$, contradicting the lower bound. This is an identifiability guarantee, not an implemented classification algorithm. Conversely, when $\eta\ge243\epsilon^3$, the entire observed path $Q_{g_\epsilon}(t)$ has zero error for the latter input and error less than $\eta$ everywhere for the former. No decision rule using only these records can always classify both correctly; finite, countable or adaptive sampling inherits the obstruction. Errors are uniform adversarial bounds, and the witnesses depend on $\epsilon$. Without a positive isolation-gap promise, letting $\epsilon$ tend to zero still excludes any uniform positive noise margin; a root-radius bound alone is insufficient.
 
+The two-time scheme likewise excludes compatibility with both labels whenever $\eta<\epsilon^3/(2C_{a,b,R})$. The minimum sample count two even allows the competing one-time design to choose its time anew from the known gap: for each $R>0$, an explicit time-independent gap range admits exact ambiguities at every gap in that range and every nonnegative time. Here is a complete manual construction. Put
+
+$$
+\begin{aligned}
+r&=R/4,&\epsilon_0(R)&=\frac{r}{256(1+r^2)}=\frac{R}{64(R^2+16)},\\
+0<\epsilon&\le\epsilon_0(R),&t&\ge0.
+\end{aligned}
+$$
+
+Choose $\ell\in\{r,2r\}$ to maximize $|\alpha_{-\ell^2}(t)|$, breaking ties in favor of $r$. Retaining $A(t)=12t^2+1$, we have
+
+$$
+\begin{aligned}
+\alpha_{-4r^2}(t)-\alpha_{-r^2}(t)&=3r^2A(t),\\
+|\alpha_{-\ell^2}(t)|&\ge(3r^2/2)A(t)>0,\\
+\sigma&=\frac{\beta_{-\ell^2}(t)}{\alpha_{-\ell^2}(t)},&C_*&=\frac2{r^2}+\frac{16}3.
+\end{aligned}
+$$
+
+The second line follows from the triangle inequality. This two-reference choice bounds $|\sigma|$ uniformly over time. Indeed, put $\beta_0=-12t^2-12t+3$. Then
+
+$$
+\begin{aligned}
+3A-\beta_0&=48t^2+12t\ge0,\\
+3A+\beta_0&=6(4t^2-2t+1)>0,\\
+2A-(2t+1)&=24(t-1/24)^2+23/24>0,\\
+\beta_{-\ell^2}&=\beta_0+\ell^2(2t+1),\\
+|\sigma|&\le\frac{3+8r^2}{3r^2/2}=C_*.
+\end{aligned}
+$$
+
+Here $4t^2-2t+1=4(t-1/4)^2+3/4>0$. Only $\alpha$ is divided out; $\beta$ may vanish. Define
+
+$$
+\begin{aligned}
+w_\epsilon&=\frac{\epsilon(\ell^2-\epsilon^2)}{1-\sigma\epsilon^2},&u_\epsilon&=-\sigma w_\epsilon,\\
+g(z)&=z^2(z^2-\ell^2),\\
+f_\epsilon(z)&=zq_\epsilon(z),&q_\epsilon(z)&=z^3+u_\epsilon z^2-\ell^2z+w_\epsilon.
+\end{aligned}
+$$
+
+All these quantities are defined. The bound $\epsilon\le\epsilon_0(R)$ gives $\epsilon<r/4\le\ell/4$ and
+
+$$
+C_*\epsilon^2\le\frac{2+(16/3)r^2}{256^2(1+r^2)^2}\le\frac6{256^2}<\frac12.
+$$
+
+Hence $1-\sigma\epsilon^2>1/2$, $w_\epsilon>0$, $|w_\epsilon|\le2\epsilon\ell^2$ and $|u_\epsilon|\le2C_*\epsilon\ell^2$. Also $q_\epsilon(\epsilon)=\epsilon^3-\ell^2\epsilon+(1-\sigma\epsilon^2)w_\epsilon=0$. At $-3\ell/2,-\ell/2,\ell/2,3\ell/2$, the unperturbed $z^3-\ell^2z$ has values $-15\ell^3/8,3\ell^3/8,-3\ell^3/8,15\ell^3/8$, respectively. The perturbation at these endpoints satisfies
+
+$$
+\begin{aligned}
+|u_\epsilon z^2+w_\epsilon|
+&\le2\epsilon\ell^2[(9/4)C_*\ell^2+1]\\
+&\le2\epsilon\ell^2(19+48r^2)\\
+&\le\frac{r\ell^2(19+48r^2)}{128(1+r^2)}
+<\frac{3r\ell^2}8\le\frac{3\ell^3}8.
+\end{aligned}
+$$
+
+The strict inequality follows from $19+48r^2<48(1+r^2)$, even at the gap endpoint. All four signs are unchanged, so IVT supplies one root in each intervening interval, exhausting the degree. The middle root is $\epsilon$; the other two have absolute values strictly between $\ell/2$ and $3\ell/2\le3R/4<R$. Thus $f_\epsilon$ has four distinct real roots, its nearest nonzero root is exactly $\epsilon$, and it belongs to $\mathcal S_{R,\epsilon}$. Meanwhile $g\in\mathcal N_R$ has exactly a double zero at the origin.
+
+With $c=-\ell^2$ and $B=v=0$, we have $I_0(t)=0$ and $R_0(t)=\alpha_c(t)u_\epsilon+\beta_c(t)w_\epsilon=0$. The earlier no-common-zero identity holds at $t=0$ too, so both projective records are valid, and $W(t)=0$ gives $Q_{f_\epsilon}(t)=Q_g(t)$, including exact poles where the denominator vanishes. The two possible references $g$ depend only on $R$; their selection may depend on $t$, and the simple input may depend on $t,\epsilon$. This does not assert that one pair has equal records at all times.
+
+For any deterministic timing rule $T(R,\epsilon)\ge0$ using only the known priors, substitute $t=T(R,\epsilon)$ to obtain two inputs with the same time and record but opposite labels. Thus one exact sample cannot guarantee identification even when its time tends to zero or infinity with the gap; exact ambiguity also excludes an adversarial-noise guarantee. Combined with the two-time lower bound, the exact minimum is two samples at fixed height throughout the stated small-gap range. This does not settle schemes varying the probe height with the gap, randomized statistical guarantees or side measurements, and introduces no clock-error tolerance or physical instrument able to identify poles.
+
 At fixed height $y>0$, use the earlier normalization $h_y(z)=y^4h(z/y)$ and $\tau=t/y^2$. The three times become $y^2/6,y^2/3,y^2/2$, and both root radius and isolation gap are multiplied by $y$. For physical priors, apply the estimates with $R=R_{\rm phys}/y$ and $\epsilon=\epsilon_{\rm phys}/y$. The diagonal transformation between raw and normalized projective records, and its inverse, both have chordal Lipschitz constant at most $\max(y,1/y)$, preserving cubic order at each fixed height. This supplies neither a raw-metric constant uniform in height nor an affine error estimate near poles. The quadratic root-radius comparison with the fixed reference $z^4$ retains its original scope.
+
+The same normalization changes the two-time bank to $\{y^2a,y^2b\}$ and uses the same physical-prior substitutions, so its cubic order also persists at fixed height. Rational normalized times still require a separate check of rationality of $y^2$ to yield rational actual times.
+
+Exact one-sample ambiguity also survives the same invertible diagonal transformation, with physical gap range
+
+$$
+0<\epsilon_{\rm phys}\le\frac{R_{\rm phys}y^2}{64(R_{\rm phys}^2+16y^2)}.
+$$
+
+At each fixed height this range is uniform over all selected times; it does not establish the same conclusion when the height itself may vary with the gap.
 
 These finite polynomial inverse results do not acquire or exclude actual multiple $\Xi$ zeros, supply an independent arithmetic RH proof, or resolve general Hecke, Dedekind or Artin GRH.
