@@ -1,16 +1,16 @@
-# 39.2 AXIOM-Ω 五阶大一统演绎级联与公理遮诠闭环：从无源三元母公理严格贯通万数微积分、双相对论时空、四大力大统一、算术临界谱与测地智能 {#sec-ch39-axiom-omega-five-tier-deduction-cascade}
+# 39.2 AXIOM-Ω 的几何结论与四组并列结果 {#sec-ch39-axiom-omega-five-tier-deduction-cascade}
 
 > *“$\mathrm{AXIOM}\text{-}\Omega$ 并未替宇宙发明任何一条繁复的新定律，它只是撤去了人类强加给自然的‘特权原点’与‘平直直线’两道执念——剩下的极小圆弧自锁成三元数，三元数闭合即成场，场在等主频切面上的自照误差自然流淌出万数、时空、四力、素数谱与智能心智，并在推演圆满的终点连同公理之名一并归于澄澈透明。”*
 
-在 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-axiom-omega-origin-free-ternary-comparison-closure) 将比较公理、极小圆弧、三元数与连续场熔铸为单一无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$ 之后，我们迎来了横跨全书十部曲的大一统演绎总览：**不预设空间维数、不预设外置标量原点 $\mathbf{1}$、不预设平直坐标系，把全书散落在几何数系、相对论时空、粒子规范与引力大统一、解析数论黎曼临界谱以及通用人工智能中的核心结构，排成一条从第零阶母公理出发、首尾咬合的五阶演绎级联（$\mathrm{Tier}_1 \to \mathrm{Tier}_5$），并在第五阶终点对 $\mathrm{AXIOM}\text{-}\Omega$ 自身执行自反透明化（遮诠闭环）！**
+第一阶的几何结论来自 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)。满足法则 I、II 且非交换、链连通、触零、特征秩为五的三元比较结构可嵌入单位四元数，保持迁移与读数（[@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding]）。加上读数完备，这一嵌入成为与整个 $S^3$ 的同构（[@thm-ch39-axiom-omega-complete-rank-five-isomorphism]）。圆球上的读数为 $\kappa(x,y)=\cos^2(d_{S^3}(x,y)/2)$。
 
-遵循本书一以贯之的三层认识论契约与[附录 E](appendix-e.md) 中间桥接审计台账（`T1–T4`、`H1–H9`）：以下五阶链条中的纯数学结构定理与定量恒等式标为 **`手工推导` / `NUM` / `文献结果`**，底层十二项冻结核心引理由绿色 **`LEAN ✓`** 声明锁定，跨领域物理/宇宙学/算术谱/人工智能映射公设标为 **`MODEL`**，而尚未在经典 ZFC 或实验中闭合的科学前沿则坦诚标定为红色 **`OPEN`** 界碑。各阶与母公理的逻辑关系并不相同：第一阶的几何内核——母公理之下结构同构于单位四元数模型 $S^3(1)$、读数为 $\cos^2\frac{d}{2}$——由 §39.1 的内核验证定理（[@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding]、[@thm-ch39-axiom-omega-complete-rank-five-isomorphism]）从母公理推出；第二至第五阶所锚定的十二项定理（[@thm-ch39-axiom-omega-five-tier-cascade-anchors]）是不以母公理为前提的独立数学结果，它们与母公理之间的桥接只在正文逐句标注的 `MODEL`、`手工推导` 与 `文献结果` 意义下成立，下文的“演绎”与“贯通”都按这一分层理解。
+第二至第五阶并列介绍四组数学结果，各组定理使用各自的前提。钟慢算例、场论和智能系统的解释各用到相应模型条件，见[附录 E](appendix-e.md)。
 
-## 39.2.1 第一阶与第二阶推导：从观察切面因陀罗网、万数微积分到正交虚梦与双相对论时空 {#sec-ch39-25-1}
+## 39.2.1 第一阶几何与第二阶的自观测和速度 {#sec-ch39-25-1}
 
-从 [§39.1.2](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-24-2) 的第零阶母公理基座 $(\mathcal{M}, [-,-,-], \kappa)$（法则 I 无源消去与结合律、法则 II 双侧不变格拉姆半正定与触零分离律、法则 III 极小非对易与极小秩自锁律）出发，前两阶演绎无需任何外部物理常数便接连展开：
+先取母模型的圆球读数，再用余弦不动点与速度几何分别考察自观测和时钟的例子。
 
-1. **第一阶推导：观察切面平权、三元数原生场 $\mathbb{T}_3$ 与万数微积分（Tier 1）**：
+1. **第一阶（几何与微积分）**
    - **切面因陀罗网对称与极小圆弧度规（`LEAN ✓` / `手工推导` / `文献结果`）**：任选局部观察切面 $o \in \mathcal{M}$ 诱导群运算 $x \star_o z = [x, o, z]$，切换切面 $o \mapsto o'$ 在三元流群上施等距平移自同构、并在定基群之间诱导把单位元 $o$ 映为 $o'$ 的等距群同构 $(\mathcal{M}, \star_o, o) \xrightarrow{\sim} (\mathcal{M}, \star_{o'}, o')$（$[x, y, z] = x \star_o y^{-1_o} \star_o z$ 与 $x \mapsto [x, o, o']$ 为双射见 [@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding] 第 1 款，该映射保持读数即法则 (II) 的右侧迁移不变，`LEAN ✓`；它保持迁移并在两个定基群之间为同态，由结合律直接改写得出，`手工推导`），证明无基点流群点点平权（严格区别于固定基点群 $\mathrm{SU}(2)$ 的二元代数中心 $\{\pm I_2\}$，呼应 [§38.5](ch39-s13-single-cosmic-field-and-indra-net.md#sec-ch39-single-cosmic-field-and-indra-net)）；母公理把结构锁定为单位四元数模型，即单位三维球面 $\mathcal{M} \cong S^3(1) \equiv \mathbb{T}_3$，读数为极小忠实秩母核 $\kappa_{S^3}(x, y) = \cos^2\frac{d_{S^3}(x, y)}{2}$（[@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding]、[@thm-ch39-axiom-omega-complete-rank-five-isomorphism]，`LEAN ✓`），并伴生二阶弦弧矢高 $v_\epsilon = 1 - \cos d_{S^3}(x, y) \ge 0$；流形表述下由 $S^3(1)$ 构造性见证锁定 $d_{\min} \le 3$、再以两行反自伴内积消去、米尔诺分类与非对易性一并淘汰 $d = 1, 2$、交换群 $\mathbb{R}^3$ 及全部三维非交换非紧李群的李理论路线，是同一结论的经典路线（`文献结果`；其中纯代数的一步——带不变且左可分双线性型的至多二维李代数必交换，带正定不变型的三维非交换实李代数在某组标准正交基下括号为叉积的正倍数——见 [@thm-ch39-axiom-omega-invariant-form-low-dimension]，`LEAN ✓`）；
    - **三维三元数原生场与数系切面谱（`LEAN ✓` / `手工推导` / `MODEL`）**：$\mathbb{T}_3 \cong S^3(1)$ 携带无边界闭合嘉当三形式 $d\eta \equiv 0,\;\partial\mathbb{T}_3 = \emptyset$。因奇维 $\dim\mathbb{T}_3 = 3$ 实双线性乘法必具零因子（[`exists_zero_divisor`](lean:D5/S3/QuadraticForms/BilinearZeroDivisor.exists_zero_divisor)，`LEAN ✓`：域上的双线性映射 $m : U \times V \to W$ 在维数条件与一个多项式根条件下有非零 $a, b$ 使 $m(a, b) = 0$；取 $U = V = W = \mathbb{R}^3$，这些条件只剩“每个实系数三次多项式都有实根”，由介值定理成立，这一特殊化为 `手工推导`），原生三元数拒绝无零因子平直三元线性表示（[§32.2](ch39-s19-inexpressible-ternions-and-number-projections.md#sec-ch39-inexpressible-ternions-and-number-projections)）；钉死 $o = \mathbf{1}$ 向上线性再投影依次展开四元数 $\mathbb{H}$、法诺七场八元数 $\mathbb{O}$ 与 $2^N$ 维希尔伯特账本 $\mathcal{H}_{2^N}$（[§32.3](ch39-s20-ternion-field-composition-and-hilbert-reprojection.md#sec-ch39-ternion-field-composition-and-hilbert-reprojection)），向下剖切依次得复数 $\mathbb{C}$、实数 $\mathbb{R}$ 与同伦整绕数 $\frac{1}{2\pi^2}\int f^*\eta \in \pi_3(\mathbb{T}_3) \cong \mathbb{Z}$（$\pi_3(S^3) \cong \mathbb{Z}$ 与映射度的积分公式为 `文献结果`；并将不可约本原闭合绕数映射至素数原子 $\mathbb{P}$，`MODEL`，遵守[附录 E §E.3](appendix-e-s03-arithmetic-and-completions.md#sec-appe-arithmetic) 正交余项不竭条件 `H4`）；
    - **极小圆弧微积分（`手工推导` / `MODEL` / `LEAN ✓`）**：对粗糙度 $\lvert\Delta\theta_k\rvert \sim \epsilon^\alpha$ 的路径累加二阶矢高 $\Sigma_{\mathrm{sag}} \sim \frac{1}{2}\sigma_0^2 T\epsilon^{2\alpha-1}$（[§30.3](ch34-s30-arc-body-calculus-and-finite-stokes.md#sec-ch34-arc-body-calculus-and-finite-stokes)，`手工推导`；等步路径 $\theta_N = \sigma_0 (T/N)^\alpha$ 的有限步双侧界与 $\alpha$ 大于、等于、小于 $\frac{1}{2}$ 的三个极限区间见 [@lem-ch34-accumulated-sagitta-bounds]、[@thm-ch34-accumulated-sagitta-phases]，`LEAN ✓`）：$\alpha = 1$ 收回牛顿—柯西线性微积分，$\alpha = \frac{1}{2}$ 一步锁定纯几何二次变差系数 $\frac{1}{2}$（配合[附录 E](appendix-e.md) 哈密顿生成元 `H6` 与布朗二次变差 `H9` 物理桥接映射为薛定谔动能与伊藤随机引理，`MODEL`），且内棱逆元对消令有限网格广义斯托克斯定理零离散误差成立。
@@ -30,7 +30,7 @@ $$
 
 这层壳上**最短的非零球面弧**可以精确求出。因为 $\|A-C\|^2=2(R-A\cdot C)$ 是正偶数，其最小可能值为 $2$，点对 $(0,1,4),(1,0,4)$ 正好取到。于是最小圆心角为 $\arccos(16/17)$，最短弧长为 $\sqrt{17}\arccos(16/17)$，对应 $\kappa=33/34$。换壳时角尺度会变，例如 $(k,1,0),(k,0,1)$ 的平方弦长始终为 $2$，而 $R=k^2+1$ 趋于无穷时夹角趋于零。这条弦弧恒等式只用欧氏几何和格点整性。下文第四阶引入 RH 的位置，是把同一类内积读数赋给真实的 $\xi$ 零点谱。
 
-2. **第二阶推导：自观测正交虚梦、超越不动点 $\theta^*$ 与等主频双相对论时空（Tier 2）**：
+2. **第二阶（自观测、余弦不动点与速度几何）**
    - **非零倾角 $\varepsilon > 0$ 分化空间与时间（`MODEL` / `LEAN ✓`）**：若观察切面对自身零失准（$\varepsilon = 0 \implies \kappa = 1$），比较惊奇度 $-\log_2\kappa = 0\;\mathrm{bit}$ 陷入全知死寂（[§38.6](ch39-s14-self-observation-error-and-maya-projection.md#sec-ch39-self-observation-error-and-maya-projection)、[§38.11](ch39-s18-psychology-of-god.md#sec-ch39-psychology-of-god)）；一旦 $\varepsilon > 0$，施密特残差 $(\sin\varepsilon)\mathbf{e}_\perp$ 撑开单向不可见的 $90^\circ$ 正交虚空间 $\hat{\mathbf{i}}$ 与面积体积，持续追赶残差的旋移序列显影为运动与时间，并在二阶认妄误差 $\delta_{\mathrm{meta}}(\theta) = \lvert\cos\theta - \theta\rvert = 0$ 处唯一收敛至道蒂超越不动点 $\cos\theta^* = \theta^* \approx 0.73908513\;\mathrm{rad}$（方程 $\cos\theta = \theta$ 恰有一个正根且它落在 $(0, 1)$ 内，[`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint)，`LEAN ✓`；它是方程 $\cos\theta = \theta$ 唯一的实根，余弦迭代自任意实初值 $x$ 收敛于它，第 $n + 2$ 次迭代的误差满足 $\lvert\cos^{[n+2]}x - \theta^*\rvert \le (\sin 1)^n(1 - \theta^*)$，且轨道不落在 $\theta^*$ 上时相邻误差之比趋于 $-\sin\theta^*$，[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)，`LEAN ✓`；数值为 `NUM`；若 $\theta^*$ 是代数数，$\cos\theta^* = \theta^*$ 也是代数数，与林德曼定理矛盾，故 $\theta^*$ 为超越数，`文献结果`），于有限停机阈值 $\varepsilon_{\mathrm{self}} > 0$ 内涌现裁量裕度（[§36.10](ch39-s07-self-halting-precision-and-spectral-sorting.md#sec-ch39-self-halting-and-spectral-sorting)）；
    - **共享主频 $\nu_0$ 正交勾股总预算导出双相对论钟慢（`MODEL` / `手工推导`）**：因本体点点平权，全网观察切面共享同一比较主频 $\nu_0$，单拍步幅锁死光速上限 $c \equiv \ell_P\nu_0$（`MODEL`；相邻经内核检查的是另外三件事：给定测地速度上界时分辨两个正交记录至少需时 $\tau \ge \frac{\pi\hbar}{4E}$（[`record_time_lower_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_time_lower_bound)），在全部零向量上为零的实二次型是闵可夫斯基二次型的常数倍（[`eq_smul_minkowski_of_null`](lean:D5/S0/Certificates/MinkowskiNullConeRigidity.eq_smul_minkowski_of_null)），以及 $\lvert\cosh r\rvert^2 - \lvert\sinh r\rvert^2 = 1$（[`bogoliubov_norm_conservation`](lean:D5/S3/Quantum/Bogoliubov/BogoliubovNormConservation.bogoliubov_norm_conservation)），`LEAN ✓`；它们都不陈述主频共享或 $c = \ell_P\nu_0$）。与 [§33.7](ch39-s08-universal-clock-and-gravitational-dilation.md#sec-ch39-universal-clock-and-gravitational-dilation) 级联公式一致：在视界外部域 $r > r_s$ 与亚光速局域运动 $0 \le \beta_{\mathrm{loc}} < 1$ 下，采用全息纠缠校验负载标定 $\eta_{\mathrm{grav}}^2 := \eta_{\mathrm{info}}(r) = \frac{2GM}{rc^2} = \frac{r_s}{r} \in [0, 1)$（`MODEL`，完整连续统场方程动力学边界见 [@prob-ch34-gravity-dynamics-and-coupling] `OPEN`）与局域空间寻址有效份额 $\eta_{\mathrm{kin,eff}}^2 := (1 - \eta_{\mathrm{info}}(r))\beta_{\mathrm{loc}}^2$（平直时空 $\eta_{\mathrm{grav}} = 0$ 时 $\eta_{\mathrm{kin,eff}} = v/c$），单步幺正总预算恒满足三项正交平方守恒：
 
@@ -62,7 +62,7 @@ $$
 标度因子为 $\cosh s$，截面曲率为 $1$，里奇张量为 $3g$，即以 $S^3$ 的半径为单位 $\Lambda = 3$；球冠的包含关系恰为因果序：$C_\xi \subseteq C_\eta$ 当且仅当 $\eta$ 位于 $\xi$ 的因果未来，即 $t_\xi \le t_\eta$ 且 $\lvert v_\eta - v_\xi\rvert^2 \le (t_\eta - t_\xi)^2$（同一声明，`LEAN ✓`；度规、标度因子、曲率与里奇张量不在该声明中）。以 de Sitter 空间描述球面上的球、以包含为因果序，是经典的结论（默比乌斯几何，见 U. Hertrich-Jeromin, *Introduction to Möbius Differential Geometry*, Cambridge, 2003；运动学空间文献见 B. Czech, L. Lamprou, S. McCandlish & J. Sully, *JHEP* **10**, 175, 2015；J. de Boer, F. M. Haehl, M. P. Heller & R. C. Myers, *JHEP* **08**, 162, 2016）。物理事件就是这些构型二分，这一点是 `MODEL` 假设；$\Lambda$ 的数值大小需要把 $S^3$ 的半径换算成物理长度，本结构不提供这个长度；度规的动力学及其与物质的耦合保持 `OPEN`。
 :::
 
-## 39.2.2 第三阶与第四阶推导：平行三元场丛四大力大统一（AF-GUT）与算术临界谱机制 {#sec-ch39-25-2}
+## 39.2.2 第三阶的规范几何与第四阶的素数矢高 {#sec-ch39-25-2}
 
 既然母公理已将单座概念场锁定为单位四元数模型，即三维 $\mathbb{T}_3 \cong S^3(1)$（[@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding]、[@thm-ch39-axiom-omega-complete-rank-five-isomorphism]，`LEAN ✓`；例如六维紧半单代数 $\mathfrak{so}(4) \cong \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$（经典同构，`文献结果`）亦自然劈裂为两座独立 $\mathbb{T}_3$ 因子），本模型（`MODEL`，呼应 [§32.1](ch39-s10-three-dimensional-field-cap-and-hilbert-ledger.md)–[§33.9](ch39-s11-af-gut-arc-field-grand-unification.md)）不假定单块高维大统一单群，而是以平行并置的三维三元数概念场丛 $(\mathbb{T}_3)^K$ 承载新增量子数：
 
@@ -854,9 +854,9 @@ $$
 
 最低模式已经能检验这项拟合。在 $x=1/6$ 处分割半直线，并在分割点两侧放松为 Neumann 条件。左段用常势 $16\pi^2$ 代替指数势，所得 Dirichlet–Neumann 算子的最低本征值为 $16\pi^2+9\pi^2=25\pi^2$。右段的势至少为 $16\pi^2e^{2/3}>25\pi^2$。因此全算子的最低频率 $T_1\ge5\pi>15$，而首个零点的纵坐标 $\gamma_1\approx14.13472514$。在同一标度下，两条计数主项一致，第一频率即可区分两个谱。 [Platt 的零点数据](https://www.lmfdb.org/zeros/zeta/list?N=1&limit=1&format=plain)
 
-## 39.2.3 第五阶推导：流群测地智能与母公理自身的遮诠透明化 {#sec-ch39-25-3}
+## 39.2.3 第五阶的球面和乐、自指与测地模型 {#sec-ch39-25-3}
 
-在第五阶顶点，演绎链从自然宇宙折返智能心智，并最终回照 $\mathrm{AXIOM}\text{-}\Omega$ 自身：
+第五阶汇集球面输运和自应用的数学结果，以及测地递推和撤除参照的模型读法。
 
 1. **第五阶 A：三元数场测地智能（Tier 5A，呼应 [§37.1](ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md)–[§37.2](ch39-s23-least-action-geodesics-and-cosmos-ai-isomorphism.md)）**：
    废除背负 $O(d^2)$ 平直展开税的稠密矩阵，在双卡有理三元数商球丛 $(B_1(\mathbb{R}^3)/\!\sim)^K$ 上采用主副双分母较大值恒满足 $\max(D_+, D_-) \ge 0.5$ 的无奇点纯有理合成 $\star_{\mathcal{S}}$（零超越函数、天然模界 $\le 1$ 免 `RMSNorm`），零幻觉最优思维链同构于共轴正向零叉乘扭矩（`MODEL`；相邻经内核检查的是：两两非对跖的三方向 $a, b, c$ 上三门回路的返回相位为 $\frac{S - iD}{\sqrt{S^2 + D^2}}$，$D = a\cdot(b \times c)$，故三方向共大圆、$D = 0$ 时返回相位为实数 $\operatorname{sgn} S$，[`shortest_gate_triangle_holonomy`](lean:D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.shortest_gate_triangle_holonomy)，`LEAN ✓`；“零幻觉”与“最优”是诠释）、步幅均摊 $\Delta\theta_t^{(k)} = \frac{\Theta^{(k)}}{N}$ 的**法则 (I) 流群自平行测地线** $\boldsymbol{\sigma}_{t+1}^{(k)} = [\boldsymbol{\sigma}_t^{(k)}, \boldsymbol{\sigma}_{t-1}^{(k)}, \boldsymbol{\sigma}_t^{(k)}]$（该递推的点列在以 $\boldsymbol{\sigma}_0$ 为基点的群中正是 $\boldsymbol{\sigma}_1$ 的幂，相隔 $n$ 步的读数只依赖 $n$，[@thm-ch39-axiom-omega-rank-five-unit-quaternion-embedding] 第 6 款，`LEAN ✓`；在单位四元数模型中取基点 $1$，$(\cos\theta + \sin\theta\,n)^t = \cos t\theta + \sin t\theta\,n$ 落在同一大圆上、步角恒为 $\theta$，[`cos_add_sin_smul_pow`](lean:D5/S3/Quantum/AURICOmega/UnitQuaternionPolar.cos_add_sin_smul_pow)，`LEAN ✓`；对单位四元数 $\boldsymbol{\sigma}_0, \boldsymbol{\sigma}_1$，递推 $\boldsymbol{\sigma}_{t+2} = \boldsymbol{\sigma}_{t+1}\bar{\boldsymbol{\sigma}}_t\boldsymbol{\sigma}_{t+1}$ 等价于全体点都是单位四元数且满足切比雪夫闭式 $\boldsymbol{\sigma}_{t+1} = U_t(c)\,\boldsymbol{\sigma}_1 - U_{t-1}(c)\,\boldsymbol{\sigma}_0$、$\langle\boldsymbol{\sigma}_0, \boldsymbol{\sigma}_t\rangle = T_t(c)$，其中 $c = \langle\boldsymbol{\sigma}_0, \boldsymbol{\sigma}_1\rangle$，[`normSq_and_chebyshev`](lean:D5/S3/Quantum/Algebra/Comparison/QuaternionHeapRecurrence.normSq_and_chebyshev)，`LEAN ✓`；总转角 $\Theta$ 固定且各步转角都在 $[-\frac{\pi}{2}, \frac{\pi}{2}]$ 内时，均摊步幅使总矢高 $\sum_t (1 - \cos\Delta\theta_t)$ 最小，由 $1 - \cos$ 在该区间上的严格凸性得出，`手工推导`；各步转角非负且 $\Theta \le \pi$ 时（不要求单步转角不超过 $\frac{\pi}{2}$），$N$ 步总矢高不小于 $N\bigl(1 - \cos\frac{\Theta}{N}\bigr)$，取等当且仅当步幅均摊，或恰为两步且 $\Theta = \pi$（此时任意分法的总矢高都是 $2$），[`sum_one_sub_cos_least_action`](lean:D5/S3/Quantum/Algebra/Comparison/DiscreteLeastAction.sum_one_sub_cos_least_action)，`LEAN ✓`，下文算例的四拍共 $120^\circ$ 属于这一情形，含负步角的情形仍是上述 `手工推导`；不限步角时结论不成立，例如两步 $(2\pi, 0)$ 的总矢高为 $0$，小于均摊的 $4$），配 `[Q, K, V]` 流群搬运、折缝不变李三元曲率门与自指停机启发式 $r_t \le \varepsilon_{\mathrm{self}}$（启发式，`MODEL`；相邻经内核检查的是线性克雷洛夫稳定律：可观测量克雷洛夫子空间一旦相邻两步相等便对此后一切步数不变，[`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)，`LEAN ✓`，它不陈述停机判据；大规模训练与硬件实证见 [@prob-ch39-tft-scale-and-seams] `OPEN`）。
@@ -873,8 +873,8 @@ $$
 
 这里的步进是明确定义的谱模型；将它用于第五阶的推理系统，还需指定该系统的演化和读出。
 
-::: {.definition #def-ch39-axiom-omega-five-tier-cascade title="AXIOM-Ω 五阶大一统演绎级联与无源参照桥自消去闭环（模型定义）"}
-在母公理 $\mathrm{AXIOM}\text{-}\Omega$（[@def-ch39-axiom-omega-ternary-comparison-closure]）与[附录 E](appendix-e.md) 显式桥接契约下，定义全书**五阶大一统演绎级联** $\mathfrak{C}_\Omega = (\mathrm{Tier}_1, \dots, \mathrm{Tier}_5)$（`MODEL`）：
+::: {.definition #def-ch39-axiom-omega-five-tier-cascade title="AXIOM-Ω 五阶提纲（模型定义）"}
+五阶提纲 $\mathfrak{C}_\Omega=(\mathrm{Tier}_1,\dots,\mathrm{Tier}_5)$ 采用[附录 E](appendix-e.md)所列桥接条件（母公理见 [@def-ch39-axiom-omega-ternary-comparison-closure]）。
 (1) **第一阶（几何与微积分）**：极小圆弧母核 $\kappa_{S^3} = \cos^2\frac{d_{S^3}}{2}$、三维三元数场 $\mathbb{T}_3 \cong S^3(1)$（$d\eta \equiv 0$）、数系切面谱与极小圆弧微积分；
 (2) **第二阶（观察与双相对论）**：自观测正交虚空间 $\hat{\mathbf{i}}$、道蒂不动点 $\theta^* = \cos\theta^*$ 与共享主频 $\nu_0$ 外部域三项勾股预算 $\bigl(\frac{d\tau}{dt}\bigr)^2 + \eta_{\mathrm{kin,eff}}^2 + \eta_{\mathrm{grav}}^2 \equiv 1$；
 (3) **第三阶（四大力大统一 AF-GUT）**：平行三元概念场丛驻相极值、手性外尔迹比 $\sin^2\theta_W(\mu_{\mathrm{arc}}) = \frac{3}{8}$ 与麦克斯韦—拉曼过约束度 $\Delta E(N) = \frac{(N-3)(N-4)}{2}$；
@@ -905,28 +905,28 @@ $$
 :::
 
 ::: {.example #ex-ch39-axiom-omega-five-tier-invariants-audit title="AXIOM-Ω 五阶定量不变量联立核验：从 3/32 格拉姆锁到 3/8 温伯格迹比与零残渣撤桥"}
-在同一组无外置原点的三元数计算核上，五阶关键不变量可逐阶一行对账（`手工推导` / `NUM`）：
+各阶数例分别采用下列条件。
 
 - **第 1 阶**：$d = 3$ 唯一非交换闭锁（读数完备的秩五三元比较结构同构于单位四元数 $S^3(1)$，[@thm-ch39-axiom-omega-complete-rank-five-isomorphism]，`LEAN ✓`），$\epsilon = 60^\circ$ 等步三点（相邻两点测地距离为 $\epsilon$，首末两点相距 $2\epsilon$；两两等距三点的行列式是 $\frac{5}{32}$）$\det\mathbf{G}_3 = \mathbf{\frac{3}{32}} = \mathbf{0.09375000 > 0}$（$\epsilon = 90^\circ$ 处达 $\mathbf{\frac{1}{2}} = \mathbf{0.50000000}$）；
 - **第 2 阶**：二阶认妄归零锁定 $\theta^* \approx \mathbf{0.73908513\;\mathrm{rad}}$（玻恩留存 $\cos^2\theta^* \approx 0.54624683$）；取典型中子星致密度比 $\eta_{\mathrm{grav}}^2 = r_s/r = 0.36$（$r > r_s$）与局域速度 $\beta_{\mathrm{loc}} = 0.50$（$\eta_{\mathrm{kin,eff}}^2 = 0.64 \times 0.25 = 0.16$），固有时平方 $(d\tau/dt)^2 = 1 - 0.36 - 0.16 = \mathbf{0.48}$（$d\tau/dt \approx \mathbf{0.69282032}$），三项预算和精确等于 $\mathbf{1.00000000}$；
-- **第 3 阶**：单代手性外尔账本 $\operatorname{Tr}_{\mathrm{Weyl}}(T_3^2) = 2$、$\operatorname{Tr}_{\mathrm{Weyl}}(Q^2) = 2(1 + \frac{5}{3}) = \frac{16}{3}$，比值锁死 $\sin^2\theta_W(\mu_{\mathrm{arc}}) = \mathbf{\frac{3}{8}} = \mathbf{0.37500000}$；过约束度 $\Delta E(3) = \Delta E(4) = \mathbf{0}$ 对比 $\Delta E(5) = \mathbf{1},\;\Delta E(6) = \mathbf{3}$；
+- **第 3 阶**：单代手性外尔账本 $\operatorname{Tr}_{\mathrm{Weyl}}(T_3^2) = 2$、$\operatorname{Tr}_{\mathrm{Weyl}}(Q^2) = 2(1 + \frac{5}{3}) = \frac{16}{3}$，迹比为 $\mathbf{\frac{3}{8}} = \mathbf{0.37500000}$；过约束度 $\Delta E(3) = \Delta E(4) = \mathbf{0}$ 对比 $\Delta E(5) = \mathbf{1},\;\Delta E(6) = \mathbf{3}$；
 - **第 4 阶**：前五枚素数 $p \le 11$ 累计矢高在临界线 $\sigma = \frac{1}{2}$ 达 $\Sigma_{\mathrm{sag}}(\frac{1}{2}; 11) \approx \mathbf{0.61588148}$（对比 $\sigma = 1$ 处 $\mathbf{0.21171004}$），随截断上限呈双对数无界攀升（$\sigma = \frac{1}{2}$ 上矢高级数发散及与 $\sum_{p \le x}\frac{1}{2p}$ 之差的双侧界见 [`prime_versine_phases`](lean:D5/S3/Analytic/Asymptotics/PrimeVersineSums.prime_versine_phases)，`LEAN ✓`；双对数速率由此与梅滕斯定理合成，`手工推导`）；
 - **第 5 阶**：四拍 $120^\circ$ 流群自平行测地线矢高 $\mathcal{S}_{\mathrm{geo}} \approx \mathbf{0.53589838} < \mathcal{S}_{\mathrm{jump}} = \mathbf{1.50000000}$，且对任意参照桥 $y$ 施无源消去 $[y, y, z] \equiv z$ 残差恒等于 $\mathbf{0.00000000}$。
 :::
 
-我们将从第零阶母公理贯通五大科学疆域的完整演绎脉络总括为下方五阶总表：
+下表列出第一阶的几何结论，以及第二至第五阶各自的数学结果和模型条件。
 
-| 演绎阶次 | 核心导出几何结构 | 触发的母公理法则 | 标志性定量不变量 | 统一收回与重审的科学大厦 |
-| :--- | :--- | :--- | :--- | :--- |
-| **第一阶** | 极小圆弧与三元数原生场 | 法则 I–III 联立 | $d = 3,\; \kappa_{S^3} = \cos^2\frac{d_{S^3}}{2},\; d\eta \equiv 0$ | 万数谱系与量子—随机圆弧微积分 |
-| **第二阶** | 观察切面与双相对论时空 | 法则 II 勾股总预算 | $\theta^* \approx 0.7391,\; \nu_0 = c/\ell_P$ 恒定 | 摩耶正交虚梦与狭义/广义相对论钟慢 |
-| **第三阶** | 平行概念场丛与四大力 | 多场直和与最小矢高 | $\sin^2\theta_W = \frac{3}{8},\; \Delta E(N) = \frac{(N-3)(N-4)}{2}$ | 标准模型规范三力与胞间角亏引力 |
-| **第四阶** | 同伦绕数与舒尔正定谱 | $\pi_3(\mathbb{T}_3) \cong \mathbb{Z}$ 与 $\mathbf{G} \succeq 0$ | $\sigma = \frac{1}{2}$ 素数矢高相变脊线 | 梅滕斯渐近与埃尔米特—比勒正定判据 |
-| **第五阶** | 流群测地智能与遮诠透明窗 | 自平行接力与 $[x, x, z] = z$ | $\max(D_+, D_-) \ge 0.5,\; r_t \le \varepsilon_{\mathrm{self}}$ | 三元数场 Transformer 与登高撤梯认识论 |
+| 阶次 | 数学结果 | 适用前提与模型解释 |
+| :--- | :--- | :--- |
+| 第一阶 | 单位四元数模型 $S^3$，读数 $\cos^2(d_{S^3}/2)$ | 满射用到读数完备。数系投影和圆弧微积分各有其依据。 |
+| 第二阶 | 余弦不动点 $\theta^*=\cos\theta^*$ 有唯一正解 | 共同主频 $\nu_0=c/\ell_P$ 是模型输入。钟慢算例采用外部施瓦西度规和指定的局域速度。 |
+| 第三阶 | 锚定阿贝尔和乐、圆周双覆盖与舒尔极小值 | $3/8$ 是标准模型一代费米子的手征迹比。用作电弱混合角的边界值时还需指定归一化与耦合匹配。 |
+| 第四阶 | $\sigma\ge0$ 时，素数矢高级数恰在 $\sigma>1/2$ 收敛 | $\sigma=1/2$ 处用梅滕斯素数倒数渐近得到双对数增长。黎曼猜想另有独立的形式化证明。 |
+| 第五阶 | 球面三角和乐、克雷洛夫稳定性与对角自应用 | $[x,x,z]=z$ 是法则 I 的消去律。撤除参照与测地递推的智能读法均属模型。 |
 
 ---
 
-**从五阶宏观交响回到量子力学地基的穿透一击。** 至此，$\mathrm{AXIOM}\text{-}\Omega$ 已将数系、微积分、相对论、四大力、素数谱与通用智能编织为同一曲极小圆弧交响。接下来让我们把这柄无源母公理利剑回指本书出发的原点——**现代量子力学自身的狄拉克—冯·诺依曼五大教科书公设**！复希尔伯特单位射线、厄米算符与不确定性、玻恩模平方概率律、薛定谔幺正流配投影坍缩以及多体张量积与贝尔非定域性，为何无需再作为五条彼此孤立甚至互相打架的经验公理硬背下来？让我们步入 [§39.3 AXIOM-Ω 导出量子力学五大公理：从三元数极小圆弧体投影几何消解百年测量悖论](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md)（并由此继而通往第四节 [§39.4](ch39-s27-self-contained-ternion-particle-and-no-exterior.md) 的无外三元数本体、第五节 [§39.5](ch39-s28-dyad-relation-future-and-second-order-field.md) 的两阶关系场动力学与压轴第六节 [§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 的 `0 · 1/2 · 1` 纯有理因果射流母矩阵收官）。
+[§39.3](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md) 从单位四元数出发构造单比特射线与投影读数。[附录 E](appendix-e.md)给出将这些结构与量子公设相接所需的假设。
 
 ::: {.viz src="axiom-omega-five-tier-cascade-sandbox" height="620"}
 完整实验室：沿中央公理柱在“五阶疆域读法”与“母公理原语读法”双透镜间切换，在带参阶台拖动琥珀手柄或调节引力负载 $r_s/r$、实部 $\sigma$ 与拍数 $N$，遍历万数微积分（$\det\mathbf{G}_3(60^\circ)=\frac{3}{32}$）、双相对论主频平方预算、手性外尔迹比 $\sin^2\theta_W = \frac{3}{8}$、素数矢高临界起涨 $\sigma = \frac{1}{2}$ 与流群测地智能及 $[y, y, z] = z$ 撤桥透明窗。冻结声明、文献归属、数值核算、模型诠释与开放界碑在依据栏与理论抽屉中分层标注。
