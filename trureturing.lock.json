@@ -25373,6 +25373,19 @@
       "line": 159,
       "signature": "theorem invariant_submodule_eq_bot_or_top {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (𝒰 : Subgroup (E ≃ₗᵢ[ℝ] E)) (hdim : Module.finrank ℝ E ≤ 4) (hfix : ∀ v : E, (∀ T ∈ 𝒰, T v = v) → v = 0) (hgen : Subgroup.closure {T : E ≃ₗᵢ[ℝ] E | T ∈ 𝒰 ∧ ∀ v : E, T v = -v → v = 0} = 𝒰) (hnc : ∃ S ∈ 𝒰, ∃ T ∈ 𝒰, S * T ≠ T * S) (X : Submodule ℝ E) (hX : ∀ T ∈ 𝒰, ∀ x ∈ X, T x ∈ X) : X = ⊥ ∨ X = ⊤"
     },
+    "D5/S3/Quantum/AURICOmega/SpinorNorm/QuaternionNormCommutator.normSq_eq_one_iff_commutator": {
+      "module": "D5/S3/Quantum/AURICOmega/SpinorNorm/QuaternionNormCommutator",
+      "name": "D5.S3.Quantum.AURICOmega.SpinorNorm.QuaternionNormCommutator.normSq_eq_one_iff_commutator",
+      "kind": "theorem",
+      "statement_id": "sha256:a01ae2bad877e667ee1e00f2bcab02ff7eda87a33015655ac1fca3d29f2283e1",
+      "line": 45,
+      "signature": "theorem normSq_eq_one_iff_commutator (q : ℍ[F]) : normSq q = 1 ↔ ∃ x u : ℍ[F], x ≠ 0 ∧ u ≠ 0 ∧ q = x * u * x⁻¹ * u⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/TangentInvariantForms.conj_invariant_bilinear_eq_smul_inner": {
       "module": "D5/S3/Quantum/AURICOmega/TangentInvariantForms",
       "name": "D5.S3.Quantum.AURICOmega.TangentInvariantForms.conj_invariant_bilinear_eq_smul_inner",
