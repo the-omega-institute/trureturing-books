@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "bfca092be84312be2030d92032a42572ac210dfa",
-  "pinned_at": "2026-12-10T14:25:54Z",
+  "commit": "e5f4e0de4b4975749111b689430e52d3a1f2cf02",
+  "pinned_at": "2026-12-10T15:11:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2488,7 +2488,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceCrossover.weighted_anchor_share_crossover",
       "kind": "theorem",
-      "statement_id": "sha256:29e7751dadb7686a9ac77aa35b1a39d1eaf033f51c2a3cb92b5e4296b24ebdf4",
+      "statement_id": "sha256:fbd95aaff8e848cf5f0d0c7de83dbd5804797ffbe65aa5af97e1108b7a05fb00",
       "line": 974,
       "signature": "theorem weighted_anchor_share_crossover : ∃ scale : ℝ → ℝ, Tendsto (fun η => scale η / η ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (4 * (2 : ℝ) ^ ((2 : ℝ) / 3))) ∧ ∀ η ∈ Ioc (0 : ℝ) (1 / 32), scale η ∈ Ioc (0 : ℝ) 1 ∧ ∀ {γ t p₁ p₂ : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → let cost",
       "axioms": [
@@ -2566,7 +2566,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturationCurvatureRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturationCurvatureRate.weighted_anchor_share_saturation_curvature_rate",
       "kind": "theorem",
-      "statement_id": "sha256:0063ededda8166a55d0cbc438d4bc15bb5f0fb92638a3d948a38cfcdc37ef97f",
+      "statement_id": "sha256:c3e5eafa0f90b049a225c42a105af077ee7a550d1db23d58925d3e5f9c870fdb",
       "line": 220,
       "signature": "theorem weighted_anchor_share_saturation_curvature_rate {γ t : ℝ} (hγ : 0 < γ) (ht : t ∈ Ioc 0 1) : let readCost",
       "axioms": [
@@ -23044,7 +23044,7 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
       "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.fixed_cell_count",
       "kind": "theorem",
-      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
+      "statement_id": "sha256:e4af62cb36c16be35714edaac02c7b936f8fe26be58752a22c14d82c44ead172",
       "line": 73,
       "signature": "theorem fixed_cell_count [Fintype ι] [DecidableEq ι] (π : Equiv.Perm (ι × ι)) (σ : Equiv.Perm ι) (compatible : Compatible π σ) (cube : π ^ 3 = 1) : Fintype.card {c : ι × ι // π c = c} = (Fintype.card {i : ι // σ i = i})^2",
       "axioms": [
@@ -23057,8 +23057,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
       "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.realizable_iff",
       "kind": "theorem",
-      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
-      "line": 236,
+      "statement_id": "sha256:e4af62cb36c16be35714edaac02c7b936f8fe26be58752a22c14d82c44ead172",
+      "line": 238,
       "signature": "theorem realizable_iff (π : Equiv.Perm (ι × ι)) : Realizable π ↔ ∃ σ : Equiv.Perm ι, Compatible π σ",
       "axioms": [
         "Classical.choice",
@@ -23070,8 +23070,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
       "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.realizable_order_three_fixed_slots",
       "kind": "theorem",
-      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
-      "line": 292,
+      "statement_id": "sha256:e4af62cb36c16be35714edaac02c7b936f8fe26be58752a22c14d82c44ead172",
+      "line": 294,
       "signature": "theorem realizable_order_three_fixed_slots (π : Equiv.Perm (Fin 8 × Fin 8)) (realizable : Realizable π) (cube : π ^ 3 = 1) : let f",
       "axioms": [
         "Classical.choice",
@@ -23099,6 +23099,32 @@
       "statement_id": "sha256:4012fbdc6e63f9f62f9958bed7e966d29f9907224630a2bbb0557bc729c6734d",
       "line": 258,
       "signature": "theorem physically_realizable_semidirect_product : Function.Injective (orderedCellAction (I",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/ProbeSeparation.invalid_has_failing_probe": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/ProbeSeparation",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.ProbeSeparation.invalid_has_failing_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:e0f021a4aba750e59a529fef49d1619ffefcf87d75a0c3b33140dffbdea1f2b7",
+      "line": 312,
+      "signature": "theorem invalid_has_failing_probe (π : Equiv.Perm (I × I)) (invalid : ¬Realizable π) : ∃ S : Finset I, (S.card = 1 ∨ S.card = 2) ∧ ∀ X : Matrix I I ℂ, Density X → threshold ≤ totalVariation (target π S) (fun c => physicalReadout X c.1 c.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/ProbeSeparation/Attainment.attains_all_probes_of_labels": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/ProbeSeparation/Attainment",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.ProbeSeparation.Attainment.attains_all_probes_of_labels",
+      "kind": "theorem",
+      "statement_id": "sha256:75d27165e4bb904c6abf39c7c76b45c2bc35ac152e4a4a6b3d5756c9d1c77ac5",
+      "line": 372,
+      "signature": "theorem attains_all_probes_of_labels {x y z : I} (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z) : ¬Realizable (edgeSwap x y z) ∧ ∀ S : Finset I, S.card = 1 ∨ S.card = 2 → ∃ Y : Matrix I I ℂ, Density Y ∧ totalVariation (target (edgeSwap x y z) S) (fun c => physicalReadout Y c.1 c.2) = if S = {x,y} ∨ S = {x,z} then threshold else 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
