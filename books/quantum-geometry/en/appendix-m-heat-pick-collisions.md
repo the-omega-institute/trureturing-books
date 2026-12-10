@@ -1,6 +1,6 @@
 # Pick inertia and multiplicity recovery at heat collisions
 
-The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Every argument is a manual derivation.
+The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing these with one-sample identification and its noise limits when the degree is exactly three. Every argument is a manual derivation.
 
 ## Two moving probes and the local heat model {#sec-appm-heat-pick-collisions}
 
@@ -333,4 +333,308 @@ $$
 
 For $c=1$, $\tau=1/16$ and $y=1/2$, we get $J_\tau=-3/2$; at any fixed positive $\tau$, taking $|c|\to\infty$ instead makes this reading tend to zero. For every fixed $c$, it still tends to one as $\tau\downarrow0$. Thus the sign or rounding at an arbitrary finite time cannot certify multiplicity, and this observable has no common time threshold over all permitted analytic germs. This is not an impossibility theorem for every algorithm using additional data.
 
-The inertia count and the Riccati observable use different information. The latter uses a known base point, the heat equation, actual values and their variation, and a moving-time limit. It therefore respects the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). It neither acquires nor excludes actual multiple $\Xi$ zeros, nor supplies the inputs of an independent arithmetic RH proof.
+## A degree certificate for finite-time ambiguity {#sec-appm-fixed-time-degree-bound}
+
+The preceding counterexample concerns one Riccati observable. How much can an arbitrary finite bank of readings identify at a fixed time? The following complete manual argument in real polynomial heat families gives a quantitative answer: a finite bank can agree with any initial multiplicity at an explicit degree bound; a known degree cap, in turn, permits recovery from sufficiently many exact readings. The statements use different prior information. Neither has additional Lean verification.
+
+**Preserving observed jets while prescribing initial jets.** Translate the known real base point $a$, using $x=z-a$. Fix $\tau>0$, distinct positive heights $y_1,\ldots,y_n$ and nonnegative integers $K_i$. Prescribe arbitrary complex data $b_{i,k}$ at $t=-\tau$, $x=iy_i$, for $0\le k\le K_i$, with conjugate data at $-iy_i$. Put
+
+$$
+\begin{aligned}
+r_i&=\left\lceil\frac{K_i+1}{2}\right\rceil,\qquad
+R(x)=\prod_{i=1}^n(x^2+y_i^2)^{r_i},\\
+d&=2\sum_{i=1}^n r_i,\qquad q(x)=R(x)^2.
+\end{aligned}
+$$
+
+For every integer $m\ge0$ and real numbers $\beta_0,\ldots,\beta_m$, there is a real polynomial $S$ of degree at most $2d+m$ such that
+
+$$
+\begin{aligned}
+F(t,a+x)&=\exp(-(t+\tau)D_x^2)S(x),\\
+D_x^kF(-\tau,a+iy_i)&=b_{i,k}\quad(0\le k\le K_i),\\
+D_x^jF(0,a)&=\beta_j\quad(0\le j\le m).
+\end{aligned}
+$$
+
+The exponential of the differential operator is a finite sum on polynomials. Thus $F$ is entire in $(t,z)$, respects real conjugation, satisfies $F_t=-F_{zz}$ and retains the spatial degree bound. Taking $\beta_j=0$ for $j<m$ and $\beta_m=m!$ gives exact initial vanishing order $m$ at $a$; for $m=0$ the value is one, so this is not a zero. If $a$ is known to be a zero, use only $m\ge1$. For an empty bank take $R=q=1$, $d=0$.
+
+First let $N=2\sum_i(K_i+1)$. Ordinary polynomial Hermite interpolation gives a unique $S_0$ of degree less than $N$: homogeneous jet data force divisibility by all the appropriate powers of the distinct-node factors, whose product has degree $N$. A homogeneous solution of degree less than $N$ is therefore zero, making the linear map between equal-dimensional finite spaces surjective. Conjugate compatibility and uniqueness make $S_0$ real. For the empty bank use $S_0=0$. Since $2r_i\ge K_i+1$, every candidate below preserves the observations exactly and has degree at most $2d+m$:
+
+$$
+S(x)=S_0(x)+q(x)\sum_{\ell=0}^m c_\ell x^\ell.
+$$
+
+The remaining target equations involve a time separation. Define the real matrix and target difference
+
+$$
+\begin{aligned}
+A_{j\ell}&=\left[D_x^j\exp(-\tau D_x^2)(q(x)x^\ell)\right]_{x=0},\\
+\delta_j&=\beta_j-\left[D_x^j\exp(-\tau D_x^2)S_0(x)\right]_{x=0},
+\qquad 0\le j,\ell\le m.
+\end{aligned}
+$$
+
+It suffices to solve $Ac=\delta$. Ordinary node interpolation alone does not guarantee that this matrix is invertible; the square factor $q$ is essential.
+
+**A Gaussian Gram determinant guarantees invertibility.** Let $X$ have the standard real Gaussian law, let $\sigma=\sqrt{2\tau}$, and let $\mathrm{He}_j$ be the monic probabilists' Hermite polynomial, namely $(-1)^je^{X^2/2}D_X^je^{-X^2/2}$. Comparing monomials and Gaussian moments, then integrating by parts $j$ times, gives for every complex polynomial $P$
+
+$$
+\begin{aligned}
+\left[\exp(-\tau D_x^2)P(x)\right]_{x=0}
+&=\mathbb E P(i\sigma X),\\
+\mathbb E P^{(j)}(i\sigma X)
+&=(i\sigma)^{-j}\mathbb E[\mathrm{He}_j(X)P(i\sigma X)].
+\end{aligned}
+$$
+
+The first identity uses vanishing odd Gaussian moments and $\mathbb E X^{2k}=(2k)!/(2^kk!)$. In the second, all boundary terms vanish because a polynomial times any derivative of the Gaussian density tends to zero at both ends; the chain rule contributes $(i\sigma)^j$. These are finite polynomial identities and require no heat evolution of arbitrary analytic germs.
+
+Since $R$ is real and even, $W(X)=R(i\sigma X)$ is a real polynomial of degree $d$, with leading coefficient $\gamma=(i\sigma)^d$. Define
+
+$$
+H_{j\ell}=\mathbb E[X^{j+\ell}W(X)^2],\qquad
+B_{j\ell}=\mathbb E[\mathrm{He}_j(X)X^\ell W(X)^2].
+$$
+
+The matrix $H$ is positive definite: the square of a nonzero real polynomial times $W^2$ vanishes at only finitely many points and has strictly positive Gaussian integral. The coefficient matrix $T$ expressing $\mathrm{He}_j$ in monomials is lower unit triangular, so $B=TH$. The Gaussian identities also give
+
+$$
+\begin{aligned}
+A_{j\ell}&=(i\sigma)^{\ell-j}B_{j\ell},\qquad
+A=D_0^{-1}BD_0,\quad (D_0)_{jj}=(i\sigma)^j,\\
+\det A&=\det B=\det H>0.
+\end{aligned}
+$$
+
+Thus $Ac=\delta$ has a unique real solution, completing the construction. The matrix $A$ is generally nonsymmetric; the positive definite object is the Gaussian Gram matrix $H$.
+
+The proof also supplies an explicit lower bound. Expand $WX^\ell$ in $\mathrm{He}_k$, with coefficients $C_{k\ell}$, for $0\le k\le d+m$. The same integration by parts gives Hermite orthogonality and squared norms $k!$, hence
+
+$$
+H=C^T\operatorname{diag}(0!,1!,\ldots,(d+m)!)C.
+$$
+
+Rows $d,\ldots,d+m$ of $C$ form an upper triangular square block: for $\ell<j$, the degree of $WX^\ell$ is less than $d+j$, so $C_{d+j,\ell}=0$, and all diagonal entries are $\gamma$. Every term in the Cauchy–Binet expansion is a squared real minor times positive factorials. Retaining just this row set gives
+
+$$
+\det A\ge L:=(2\tau)^{d(m+1)}\prod_{j=0}^m(d+j)!>0.
+$$
+
+For a supplied positive bound $M\ge\max_{j,\ell}|A_{j\ell}|$, expanding each cofactor into its $m!$ terms further gives
+
+$$
+\|A^{-1}\|_\infty\le\frac{(m+1)m!M^m}{L},\qquad
+\max_\ell|c_\ell|\le\frac{(m+1)m!M^m}{L}\max_j|\delta_j|.
+$$
+
+The matrix norm is maximum absolute row sum; for $m=0$ the empty cofactor is one. This is not a uniform stability conclusion for every interpolation stage: close observation nodes can make $S_0$ ill-conditioned, and matrix entries can grow with height. If $\tau,y_i$ are positive rational numbers, $b_{i,k}\in\mathbb Q(i)$ and $\beta_j\in\mathbb Q$, then $S_0,q,A,\delta,S$ are rational data, constructible by exact elimination within the stated degree. When all $K_i$ are odd, $N=2d$; arbitrary observation and target jets have $N+m+1$ independent real coordinates, too many for a polynomial space of degree less than $N+m$. The universal degree bound is then optimal for full jet interpolation, without claiming optimality for a particular reading transcript.
+
+**Identical finite readings, different initial multiplicities.** For $n$ ordinary readings of $h=-F_z/F$, take $K_i=1$, giving $2d=4n$. Use the nonzero observed values and first derivatives of the stationary family $F(t,a+x)=x$ as data. For every $m\ge1$, the construction gives a heat family of degree at most $4n+m$ and exact initial order $m$, preserving all $F,F_z$ and therefore all readings $h=-1/(iy_i)$. To preserve jets of $h$ through order $k_i$, it suffices to preserve $F$ through $K_i=k_i+1$, because the preserved denominators are nonzero.
+
+A double-zero example that can be checked by hand is $\tau=y_1=1$ and
+
+$$
+\begin{aligned}
+S(x)&=x+(x^2+1)^2\left(\frac{98}{433}-\frac{x}{49}+\frac{9x^2}{433}\right),\\
+f(x)&=\exp(-D_x^2)S(x)\\
+&=x^2+\frac{18}{49}x^3-\frac{154}{433}x^4
+-\frac1{49}x^5+\frac9{433}x^6.
+\end{aligned}
+$$
+
+Direct substitution gives $S(i)=i$ and $S'(i)=1$, while $f$ has order two at zero. Its value, derivative and logarithmic derivative at $t=-1,z=i$ therefore agree exactly with the stationary family whose initial zero is simple.
+
+In particular, suppose a degree cap $D\ge2$ is known. If a deterministic algorithm using only ordinary $h$ readings at one fixed negative time on this vertical line stops on the stationary baseline after $n$ distinct heights, with $4n+2\le D$, the identical complete transcript also comes from a double-zero family within the same degree cap. Adaptive heights do not distinguish this transcript: after fitting the final finite bank, induction in query order gives the same answers and next deterministic choices. Thus every universally correct algorithm of this kind needs at least $\lfloor(D-2)/4\rfloor+1$ distinct readings on that baseline before certifying simplicity. Repeated queries add no constraint. This is a sufficient ambiguity bound, not an exact minimum query count.
+
+**Reconstruction with a known degree.** Conversely, let $D\ge1$. Suppose nonzero real polynomials $S,T$ of degree at most $D$ are nonzero and have the same logarithmic derivative at $D$ distinct positive imaginary nodes. Their Wronskian $S' T-ST'$ vanishes at those nodes and their conjugates, giving $2D$ zeros. Its degree is at most $2D-2$: if both degrees are $D$, the leading terms cancel; otherwise the sum of the degrees minus one is already at most this bound. The Wronskian therefore vanishes identically. On a real open interval where $T$ is nonzero, $S/T$ has derivative zero, and the polynomial identity principle gives $S=cT$ for $c\in\mathbb R\setminus\{0\}$. Heat evolution preserves proportionality and therefore initial multiplicity.
+
+Given exact algebraic values of $\tau,y_i,h_i$, solve the real homogeneous linear equations in degree at most $D$
+
+$$
+S'(iy_i)+h_iS(iy_i)=0,\qquad 1\le i\le D.
+$$
+
+The true observed slice is a nonzero solution. Even if a candidate vanishes at a probe, the linear relation still makes its Wronskian with the true slice zero there; the same argument forces every nonzero solution to be proportional to the true slice. The solution space is therefore one-dimensional, and all its nonzero members have nonzero observed values. Apply $\exp(-\tau D_x^2)$ and read the first nonzero target coefficient to obtain the initial multiplicity. This requires a valid degree cap, $D$ probes with nonzero true denominators and exact arithmetic; these inputs are not acquired for actual $\Xi$.
+
+**The exact threshold for a guarantee over every bank: manual derivation.** Write $h_S=-S'/S$. For integers $D\ge1$ and $n\ge0$, let $U(D,n)$ mean: for every bank of $n$ distinct positive heights $y_i$ and every pair of nonzero real polynomials $S,T$ of degree at most $D$, if all $S(iy_i)T(iy_i)\ne0$ and $h_S(iy_i)=h_T(iy_i)$, then the polynomials are proportional. Precisely,
+
+$$
+U(D,n)\quad\Longleftrightarrow\quad n\ge D.
+$$
+
+The Wronskian argument above proves sufficiency. Necessity only requires constructing one bank of $D-1$ valid nodes; it does not say that every such bank fails, and is not an adaptive query lower bound. Constants, $D=0$, need no readings; for $D=1,n=0$ use $S=z,T=1$. We now construct a counterexample for every $D\ge2$, retaining real-rooted initial slices and a known zero when $D\ge3$.
+
+Fix $\tau>0$, write $N=D-1$, and define the finite heat polynomials
+
+$$
+Q_n(z)=\exp(\tau D_z^2)z^n,\qquad P_n(y)=i^{-n}Q_n(iy).
+$$
+
+Comparing coefficients in the finite sums gives $Q_n'=nQ_{n-1}$, while $P_n$ is real and monic with the parity of $n$, satisfying
+
+$$
+P_0=1,\qquad P_1=y,\qquad
+P_{n+1}=yP_n-2\tau nP_{n-1}.
+$$
+
+Induction shows that $P_n$ has $n$ simple real roots and consecutive root sets interlace. Indeed, if $r_1<\cdots<r_n$ are the roots of $P_n$, interlacing and monicity give $\operatorname{sgn}P_{n-1}(r_j)=(-1)^{n-j}$. The recurrence gives $P_{n+1}(r_j)$ sign $(-1)^{n-j+1}$, placing a root in every adjacent gap. Its rightmost value is negative and its sign at positive infinity is positive; its leftmost value has sign $(-1)^n$ and its sign at negative infinity is $(-1)^{n+1}$, giving one further root on each side. These $n+1$ distinct roots exhaust its degree, are all simple, and establish the next interlacing step; $P_0,P_1$ start the induction.
+
+Let $A$ be the roots of $P_N$ and choose a positive lower bound $\delta$ on their pairwise separation; when $N=1$, $A=\{0\}$ and any $\delta>0$ suffices. Set
+
+$$
+\begin{aligned}
+0<\epsilon&\le\frac{\delta^2}{64N},\qquad r=\frac\delta4,\\
+P(y)&=\prod_{a\in A}(y-a),\qquad
+R(y)=y+\epsilon\sum_{a\in A}\frac1{y-a},\\
+V(y)&=P(y)^2+\epsilon\bigl(P''(y)P(y)-P'(y)^2\bigr).
+\end{aligned}
+$$
+
+The root set is symmetric about zero, so $R$ is odd and $V$ is a real even monic polynomial of degree $2N$. Away from the poles $V=P^2R'$; at each pole $a$, $V(a)=-\epsilon P'(a)^2<0$. At $a\pm r$, all other poles are at least $3\delta/4$ away, so
+
+$$
+\epsilon\sum_{b\in A}\frac1{(a\pm r-b)^2}
+\le\frac{\epsilon}{\delta^2}\left(16+\frac{16(N-1)}9\right)
+\le\frac14.
+$$
+
+Thus $V(a\pm r)>0$. The intermediate value theorem supplies a root in each of $(a-r,a)$ and $(a,a+r)$. These $2N$ intervals are disjoint, so the roots exhaust the degree of $V$, are all simple and nonzero, and occur in opposite pairs. Exactly $N$ roots $y_1,\ldots,y_N$ are positive, and none is a pole.
+
+The critical values must also be nonzero for the readings to be valid. At any critical point $y$, Cauchy–Schwarz gives
+
+$$
+\left|\epsilon\sum_{a\in A}\frac1{y-a}\right|
+\le\epsilon\sqrt{N\sum_{a\in A}\frac1{(y-a)^2}}
+=\sqrt{N\epsilon}\le\frac\delta8.
+$$
+
+If its interval adjoins a nonzero pole $a$, symmetry and separation give $|a|\ge\delta/2$ and $|y|>\delta/4$, hence $|R(y)|>\delta/8$. If it adjoins the central pole, then $0<|y|<\delta/4$; write the other poles as $\pm a_j$, where $a_j\ge\delta$ and $k=(N-1)/2$. Then
+
+$$
+\frac{R(y)}y=1+\frac\epsilon{y^2}
++2\epsilon\sum_{j=1}^k\frac1{y^2-a_j^2},\qquad
+\left|2\epsilon\sum_{j=1}^k\frac1{y^2-a_j^2}\right|
+\le\frac{32\epsilon k}{15\delta^2}<\frac1{60}.
+$$
+
+Thus $R(y)/y>0$ in the central case as well. Now take the real monic observed slices
+
+$$
+T(z)=\prod_{a\in A}(z-ia)=Q_N(z),\qquad
+S(z)=zT(z)-\epsilon T'(z).
+$$
+
+Symmetry makes the coefficients real; their degrees are $N$ and $N+1=D$. The identity $S(z)/T(z)=iR(-iz)$ gives $(S/T)'(iy_j)=R'(y_j)=0$, and nonzero critical values give $S(iy_j)T(iy_j)\ne0$. Hence all $N=D-1$ ordinary complex readings agree although the polynomials are not proportional. Taking subsets also disproves every $n<D-1$, completing necessity for $U$.
+
+**Even with real-rooted initial slices and a known zero.** Place these observed slices at time $-\tau$: take $F_S(t,z)=\exp(-(t+\tau)D_z^2)S(z)$, and similarly for $F_T$. The finite heat operator is invertible and preserves degree; the families satisfy $F_t=-F_{zz}$. For $j\ge1$, termwise differentiation gives $D_z^{2j}(zT)=zD_z^{2j}T+2jD_z^{2j-1}T$; inserting the $j=0$ term directly then gives
+
+$$
+\begin{aligned}
+\exp(-\tau D_z^2)(zT)
+&=(z-2\tau D_z)\exp(-\tau D_z^2)T,\\
+F_T(0,z)&=z^N,\\
+F_S(0,z)&=z^{N-1}\bigl(z^2-N(2\tau+\epsilon)\bigr).
+\end{aligned}
+$$
+
+Both initial slices are real-rooted, with exact orders at zero $N$ and $N-1$. When $D\ge3$, both have a known zero, so even in this restricted class the threshold guaranteeing identification of initial multiplicity for every valid bank is exactly $D$. This does not require every root to be simple.
+
+Small degrees differ. When $D=1$ and a zero is known, no readings are needed to know its order is one. For $D=2$, write the initial slices as $az^2+bz$ and $cz^2+dz$; at time $-\tau$ the slices are $a(z^2+2\tau)+bz$ and $c(z^2+2\tau)+dz$. Their Wronskian is
+
+$$
+(ad-bc)(z^2-2\tau).
+$$
+
+At $z=iy$ with $y>0$ the second factor is nonzero, so one valid matching reading forces proportionality; zero readings cannot distinguish $z$ from $z^2$. Thus the thresholds in the class with a known initial zero and real-rooted initial slices are $0,1,D$ for $D=1,2,\ge3$, respectively.
+
+**An explicit cubic example with a simple and a double zero.** Set $\tau=1$. The observed slices $S=z^3+z$ and $T=z^2+2$ come from
+
+$$
+F_S(t,z)=z^3-(5+6t)z,\qquad F_T(t,z)=z^2-2t.
+$$
+
+Both families satisfy the heat equation. Their initial slices are $z(z^2-5)$ and $z^2$, with a simple and a double zero at zero, respectively; both remain real-rooted for every real $t\ge0$. Direct calculation gives
+
+$$
+S'T-ST'=z^4+5z^2+2,\qquad
+y_\pm=\sqrt{\frac{5\pm\sqrt{17}}2}.
+$$
+
+The two heights are distinct and positive, and neither squared height is $1$ or $2$, so $S(iy_\pm)T(iy_\pm)\ne0$, while both Wronskian values vanish. The ordinary $h$ readings agree exactly at these two valid probes at the same time $-1$. This example preserves only those logarithmic derivatives, not unobserved $F,F_z$ values or higher derivatives. These results concern a degree cap; a supplied exact degree is different information, and a worst bank does not supply an adaptive minimum query count.
+
+**One complex reading identifies multiplicity when the degree is exactly three: manual derivation.** The preceding example compares polynomials of different degrees. Knowing that the initial polynomial has exact degree three and a zero at zero supplies different information. After division by the nonzero leading coefficient, every such real polynomial and its heat family take the form
+
+$$
+\begin{aligned}
+f_{b,c}(z)&=z^3+bz^2+cz,\qquad b,c\in\mathbb R,\\
+F_{b,c}(t,z)&=z^3+bz^2+(c-6t)z-2bt,\\
+P_{b,c}(z)&=F_{b,c}(-\tau,z)
+=z^3+bz^2+(c+6\tau)z+2\tau b,\qquad \tau>0.
+\end{aligned}
+$$
+
+Direct differentiation gives $F_t=-F_{zz}$. The initial order at zero is one, two or three according as $c\ne0$, $c=0,b\ne0$ or $b=c=0$. For any $y>0$ with $P_{b,c}(iy)\ne0$, read the full complex number $h_{b,c}(iy)=-P_{b,c}'(iy)/P_{b,c}(iy)$. One such valid reading uniquely determines the initial multiplicity; this conditional result does not even require initial real-rootedness.
+
+The proof identifies coefficients rather than invoking a generic rank count. Compare $(b,c)$ and $(B,C)$, writing $P=P_{b,c}$ and $Q=P_{B,C}$. Direct expansion gives
+
+$$
+W(z):=P'Q-PQ'
+=(B-b)(z^4+12\tau^2)+2(C-c)z^3
++(bC-cB)(z^2-2\tau).
+$$
+
+When both denominators are nonzero, equal readings are equivalent to $W(iy)=0$. Its imaginary part is $-2(C-c)y^3$, so $C=c$; its real part is then
+
+$$
+(B-b)\bigl(y^4+c(y^2+2\tau)+12\tau^2\bigr)=0.
+$$
+
+If $c\ne0$, both initial zeros are simple. If $c=0$, the bracket is strictly positive, so $B=b$, distinguishing double from triple zeros as well. This exhausts the cases. Normalizing a nonmonic polynomial changes neither its logarithmic derivative, multiplicity nor denominator nonvanishing. Zero readings cannot distinguish the initially real-rooted polynomials $z^3-z,z^3+z^2,z^3$, so the threshold over valid banks in the exact-cubic class is precisely one full complex probe. This leaves the three-probe threshold for degree cap three intact and supplies no formula for other exact degrees.
+
+**Multiplicity identification need not reconstruct the polynomial.** The same calculation describes the complete fiber: provided both samples are valid, readings agree if and only if
+
+$$
+C=c,\qquad \bigl(B=b\ \lor\ c=c_*\bigr),\qquad
+c_*:=-\frac{y^4+12\tau^2}{y^2+2\tau}.
+$$
+
+If $y^2\ne2\tau$, every real $b$ in the exceptional fiber gives a valid sample, since
+
+$$
+\begin{aligned}
+P_{b,c_*}(iy)&=(2\tau-y^2)
+\left(b+\frac{2iy^3}{y^2+2\tau}\right)\ne0,\\
+h_{b,c_*}(iy)&=\frac{2iy}{y^2-2\tau}.
+\end{aligned}
+$$
+
+The bracket has positive imaginary part. Since $c_*<0$, the initial quadratic factor has discriminant $b^2-4c_*>0$ and nonzero roots. Thus the entire exceptional fiber is initially real-rooted with all roots simple. At $\tau=1/2,y=2$, the polynomials $z^3-(19/5)z$ and $z^3+z^2-(19/5)z$ both give $4i/3$. If $y^2=2\tau$, then $c_*=-4\tau$ and every member of the exceptional fiber vanishes at the probe, so none counts as a valid reading. Conversely, at this special height with $c\ne-4\tau$, put $u=\operatorname{Re}h$ and $r=y\operatorname{Im}h$. Direct substitution gives
+
+$$
+h=-\frac{2b}{c+4\tau}+\frac{ic}{y(c+4\tau)},\qquad
+c=\frac{4\tau r}{1-r},\qquad b=-\frac{2\tau u}{1-r}.
+$$
+
+Here $r\ne1$, so a valid reading at the special height even reconstructs the normalized cubic, but does not guarantee acquisition of a valid reading throughout the class.
+
+**Safe acquisition and noisy identification still need separate arguments.** In the initially real-rooted exact-cubic class, a height is valid for every member if and only if $y^2>6\tau$. Indeed,
+
+$$
+P_{b,c}(iy)=b(2\tau-y^2)+iy(c+6\tau-y^2).
+$$
+
+If this vanished with $y^2>6\tau$, it would first force $b=0$ and then $c=y^2-6\tau>0$, contradicting real-rootedness of $z(z^2+c)$. Conversely, for $0<y^2\le6\tau$, the initially real-rooted polynomial $z^3+(y^2-6\tau)z$ has observed slice $z^3+y^2z$, which vanishes at $iy$, including the equality boundary.
+
+A single Pick diagonal cannot replace the full complex reading. At $\tau=1/2,y=1$, taking $c=0$ gives $h=-b$. The initial polynomials $z^3$ and $z^3+z^2$ have valid readings $0,-1$, but both have $K_h(i,i)=\operatorname{Im}h(i)=0$, where $K_h(z,w)=(h(z)-\overline{h(w)})/(z-\bar w)$.
+
+Even full complex readings supply no uniform positive noise tolerance. Still at $\tau=1/2,y=1$, the initial polynomials $f_\epsilon=z^3+z^2-\epsilon z$ and $g=z^3+z^2$ have simple and double zeros, respectively, for $0<\epsilon<1$. The former has quadratic-factor discriminant $1+4\epsilon>0$, and the latter factors as $z^2(z+1)$, so both are real-rooted, and
+
+$$
+h_\epsilon=\frac{-2-i\epsilon}{2-\epsilon},\qquad h_g=-1,\qquad
+|h_\epsilon-h_g|=\frac{\sqrt2\epsilon}{2-\epsilon}\le\sqrt2\epsilon.
+$$
+
+For any noise radius $\eta>0$, choose $0<\epsilon<\min(1,\eta)$. The midpoint of the two readings lies inside both error disks of radius $\eta$. The same obstruction holds for any fixed finite bank of positive heights: the observed slice of $g$ never vanishes on the positive imaginary axis, since its real part can vanish only at $y=1$, where its imaginary part is two. Hence, as $\epsilon\to0$, all denominators in the finite bank remain nonzero and all reading differences tend to zero. This is a noisy fixed-bank obstruction, not an adaptive-sampling lower bound; exact identifiability cannot replace an acquired coefficient separation or another error margin.
+
+Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee. Different families can disagree at later times, consistently with the three-sample limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
