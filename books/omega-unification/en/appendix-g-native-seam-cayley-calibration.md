@@ -240,3 +240,45 @@ $$
 $$
 
 Use the unit-circle Cayley calibration supplied by the frozen RH theorem. One choice of preparation at nonzero signed zero ordinate $\gamma$ is $s=2\arctan(1/(2\gamma))$. Then the signed window response is $-\Delta D/(3MF\gamma)+O(|\gamma|^{-3})$, while the rescaled length loss is $D^2/(M\gamma^2)+O(|\gamma|^{-4})$. The sign of the spectral calibration reverses the tangent witness and leaves the length loss even. For the original metric divide the length coefficient by $\sqrt2$. If both routes move at constant speed over a common elapsed time $T>L_0$, where $L_0$ is their common original-metric length at zero, the direct route has proper-time advantage $L_0D^2/(\sqrt2 M\sqrt{T^2-L_0^2}\,\gamma^2)+O(|\gamma|^{-4})$. RH supplies the critical-line Cayley input and the explicit-formula representation of the fixed prime windows. [Prime-two tangent readout](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
+
+## A certified height range and sample counts under hidden sign {#native-seam-finite-window}
+
+**MODEL / ARGUED / CERT.** Continue the exact round subdivision family for $6006$ and $154\to2730$. For the positive branch put $\xi=1-e^{-s}$ and use $0\le\xi\le3/40$. The other branch is obtained by the reflection that exchanges the legs. Write $\delta$ for the native intermediate azimuth minus that of the direct physical minimum at the intermediate latitude. In twice the induced metric the following inequalities hold at every $\xi>0$ in the interval:
+
+$$
+\frac{\xi}{50}<\delta<\frac{13\xi}{50},\qquad
+\frac{\delta}{45}<p_{01}-p_{12}<\frac{\delta}{2},\qquad
+\frac{\delta^2}{90}<L_{01}+L_{12}-L_{02}<\frac{\delta^2}{4}.
+$$
+
+On the reflected branch the azimuth and momentum differences change sign. The length bounds use $|\delta|$ and hold on both branches.
+
+### Uniform verification of the geometric inequalities
+
+Write the canonical seed as $(1,t,r)$ with $r=-1+\xi$ and $1-rt-t^3+r^3=0$. For the stated range there is a unique solution in $[-26/100,0]$ and it decreases with $r$. The polynomial has opposite signs at these two ends, including equality at zero for $r=-1$. Its $t$ derivative $-r-3t^2$ is positive throughout this box. Divide the $\xi$ interval into 512 equal rational cells. Bracket $t$ at each pair of endpoints by rational bisection and use its monotonicity to enclose the entire cell. With the exact determinant zero, interval Gram tests verify the positive coefficients of the middle vertex and strict inclusion of the full normal great circle in the regular belt. The angle and latitude inequalities from the [asymmetric test](#native-asymmetric-clairaut) exclude all tip passages and latitude turns for each of the three pairs. The minimizing geodesics are therefore unique and monotone in latitude.
+
+At fixed momentum let $B_{ij}=\partial_\xi(\Phi_{ij}-A_{I_{ij}})$, evaluated at the direct momentum $p_{02}$, and $M_{ij}=\partial_p A_{I_{ij}}$. Differentiating the shooting equation gives
+
+$$
+\delta'(\xi)=B_{01}-\frac{M_{01}}{M_{02}}B_{02}.
+$$
+
+In each cell the replay encloses $p_{02}$ and the two integrals for $M_{ij}$ by monotone Darboux sums with 384 panels per hemisphere interval. A floating-point approximation selects the rational test momenta only. Enclosed advance values prove the bracket independently. The enclosures verify $0.091<p_{02}<0.096$ and $1/50<\delta'<13/50$ throughout. Integrate from $\delta(0)=0$ to obtain the first inequality.
+
+For either subinterval and for $0.085\le p\le0.105$ the bounds on its latitude span and radius give $4<\partial_p A_I<90$. Indeed each span is between $0.36$ and $0.7$, $f\ge0.15$, and $f\le F$. The lower derivative is at least $|I|/F^2$. The upper bound follows from the maximum of $f/(f^2-p^2)^{3/2}$ at the smallest radius and largest momentum. From the certified direct bracket, changes in the angular advance at the corridor ends exceed the largest allowed $|\delta|$. This puts each subleg momentum throughout the azimuth interpolation in the same corridor. Giving angle $\delta$ extra to the first leg and taking it from the second makes the momentum difference lie between $2\delta/90$ and $2\delta/4$. Integrating that difference in the intermediate azimuth gives the length bounds.
+
+### Which records resolve a hidden Cayley sign
+
+For the RH-calibrated choice $|s|=2\arctan(1/(2|\gamma|))$, every $|\gamma|\ge14$ lies in the verified interval and $\xi\asymp|\gamma|^{-1}$. The [prime-two tangent bit](#native-seam-first-variation) has probabilities $q+Sa$ and $q-Sa$ at the two sides, where $q$ is their mean, $S$ is the sign and $a=|p_{01}-p_{12}|/(12f(\lambda_1))$. The geometric bounds give $a\asymp|\gamma|^{-1}$ uniformly. Here $q$ lies between $1/3$ and $1/2$. In the following comparison the null has the same center $q$ in both marginal probabilities. This tests the odd response after matching the center. An independently calibrated even center could supply a separate observable.
+
+If a fresh fair $S$ is drawn before every observation, both single-bit laws are exactly Bernoulli with probability $q$. If $S$ is drawn once per fair two-observation block, the law in order $11,10,01,00$ is
+
+$$
+(q^2-a^2,\ q(1-q)+a^2,\ q(1-q)+a^2,\ (1-q)^2-a^2).
+$$
+
+It retains both the marginal and the negative covariance when only the count in each block is reported. Relative to the null, its chi-squared divergence is $a^4/[q^2(1-q)^2]$. The centered product $(X-q)(Y-q)$ has mean $-a^2$ under the alternative and zero under the null. A bounded-variable tail bound supplies the upper sample order $a^{-4}\log(1/\eta)$ for each error at most $\eta$. The chi-squared bound on relative entropy and the two-hypothesis testing inequality give the matching lower order for $0<\eta\le1/8$. If $q$ is fixed and unknown, use two independent blocks with counts $C_1,C_2$ and statistic $(\mathbf 1_{C_1=2}+\mathbf 1_{C_2=2})/2-C_1C_2/4$. Its mean is again $-a^2$ and its range is bounded.
+
+If the unknown $S$ stays fixed over the entire experiment and the two sides retain their labels, the mean of $X-Y$ is $\pm2a$. The magnitude of its average gives sample order $a^{-2}\log(1/\eta)$ and the bound is sharp by restricting the alternative to one sign. The common center can vary across pairs because it cancels in their difference. Erasing the order separately in each pair gives the same count law as the fair block mixture and restores the fourth-power sample order.
+
+For the fair block mixture a freely varying common center can mask a cross-side pair. A center chosen independently at $q_0\pm a$ with equal probabilities under the alternative yields exactly the null law at $q_0$. If the drift is fixed before measurement settings are chosen, randomly alternate two same-side preparations with two cross-side preparations. Multiply the product of the two bits by $+1$ for the former setting and by $-1$ for the latter. Conditional on the center, the same-side product has mean $q^2+a^2$ and the cross-side product has mean $q^2-a^2$. Equal setting probabilities give mean $a^2$ under the alternative and zero under the null, restoring the fourth-power bound. With a signed critical-line ordinate the second- and fourth-power orders are respectively $|\gamma|^2$ and $|\gamma|^4$ times the confidence logarithm.
