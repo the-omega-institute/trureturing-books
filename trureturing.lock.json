@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f24f20862d7b8215edc8e88094b262bfef3c2d21",
-  "pinned_at": "2026-12-10T10:46:10Z",
+  "commit": "245b34e694ccd85aeec3b44e7fba8aa117a47c78",
+  "pinned_at": "2026-12-10T11:38:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,7 +2553,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturation",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturation.weighted_anchor_share_saturation",
       "kind": "theorem",
-      "statement_id": "sha256:ab58719948c44139e36ce74f6ad51f8f16a9b0c247d5e32f12a2ba0e1e56fc91",
+      "statement_id": "sha256:5219e5c34eb7b26e0e8bde98392c51fc8c85d96f94bd5ce58382be768065c9ab",
       "line": 648,
       "signature": "theorem weighted_anchor_share_saturation : anchorShareSaturationTolerance ∈ Ioo (0 : ℝ) 1 ∧ ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → let cost",
       "axioms": [
@@ -20842,6 +20842,19 @@
         "propext"
       ]
     },
+    "D5/S3/HilbertOperators/TransportedResidualGram.transported_residual_gram": {
+      "module": "D5/S3/HilbertOperators/TransportedResidualGram",
+      "name": "D5.S3.HilbertOperators.TransportedResidualGram.transported_residual_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:50261cc9310c1bc1ddfc276e9f70a52f5bd5b41d3480e9b17056c75ddcca83fa",
+      "line": 179,
+      "signature": "public theorem transported_residual_gram : ∀ p : Problem.{u}, let observe : (ℕ × ℝ × IntervalInput p × IntervalInput p) → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/UnitaryPowerDilation.exists_unitary_power_dilation": {
       "module": "D5/S3/HilbertOperators/UnitaryPowerDilation",
       "name": "D5.S3.HilbertOperators.UnitaryPowerDilation.exists_unitary_power_dilation",
@@ -23044,8 +23057,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RealCompositionCompression.sharp_compression_purity",
       "kind": "theorem",
-      "statement_id": "sha256:aa3f78ac348eb5c704cd88396897617257145938442ca75110d34160bd82d7c0",
-      "line": 247,
+      "statement_id": "sha256:e8a5b6d4da5f829c58a5a369e91d2a82eb2009e5fd8e1a127525be09f19cecb9",
+      "line": 249,
       "signature": "theorem sharp_compression_purity : IsGreatest {q : ℝ | ∃ G : Factor, NormComposing G ∧ ((compression G) * (compression G)).trace = q} (89 / 625)",
       "axioms": [
         "Classical.choice",
