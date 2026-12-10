@@ -18581,6 +18581,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry.full_lift_link_cycle": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OctantGeometry.full_lift_link_cycle",
+      "kind": "theorem",
+      "statement_id": "sha256:40d3b99d03b75260d890d26753454739f3bbd4e3365890988d6a6a0bb066ca0e",
+      "line": 133,
+      "signature": "theorem full_lift_link_cycle (x : Labels) (v : Vertex) : linkParity x v = true ↔ ∃ e : Fin 12 ≃ (Fin 6 × Bool), e 0 = (0,false) ∧ ∀ i, e (i+1) = nextCorner x v (e i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry.simply_branched_nonorientable": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OctantGeometry.simply_branched_nonorientable",
+      "kind": "theorem",
+      "statement_id": "sha256:40d3b99d03b75260d890d26753454739f3bbd4e3365890988d6a6a0bb066ca0e",
+      "line": 80,
+      "signature": "theorem simply_branched_nonorientable (x : Labels) (branch : SimplyBranched x) : ¬ ∃ positive, ConsistentOrientation x positive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OperatorExtension.original_meridians_commutant": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OperatorExtension",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OperatorExtension.original_meridians_commutant",
