@@ -135,6 +135,30 @@ $$
 At budgets zero through three the signed support margin is negative. At budget four it is zero, and at budget five it is positive. The hulls are nested under increasing word budget, so containment and interior containment persist.
 :::
 
+::: {.theorem #thm-gate-orbit-plateau-directions title="Worst directions at budgets six, seven and eight" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.plateau_minimizers"}
+Let $R=\sqrt{5-2d}$. At each budget $L$ below, the unit directions with $h_L(u)=1/R$ are exactly those for which $Ru$ occurs in the corresponding row. For these budgets $1/R$ is the minimum height.
+
+| Budget $L$ | All scaled worst directions $Ru$ |
+| --- | --- |
+| 6 | $(-1,\pm b,\pm1)$, $(1,b,-1)$, $(\pm b,1,-1)$ |
+| 7 | $(-1,-b,1)$, $(-1,b,-1)$, $(-1,-b,-1)$ |
+| 8 | $(-1,-b,-1)$ |
+
+The two signs in $(-1,\pm b,\pm1)$ vary independently.
+:::
+
+::: {.proof #pf-gate-orbit-plateau-directions}
+Write $q=Ru$. Since the margins are nondecreasing and $m_6=1/R$, the height equals $1/R$ exactly when $q\cdot s\le1$ for every $s\in S_L$. The poles and the equatorial octagon force $|q_z|\le1$, $|q_x|,|q_y|\le1$ and $|q_x|+|q_y|\le d$. With $\|q\|=R$, equality requires $|q_z|=1$ and absolute horizontal coordinates $1,b$ in either order. Checking those sixteen candidates against the other nine points of $S_6$ leaves seven. For each new budget the vector and both transpose images must satisfy the preceding budget's inequalities. Indeed $q\cdot Gs=(G^{\mathsf T}q)\cdot s$ for either gate and the transposes preserve $\|q\|$. Applying this criterion to the seven candidates leaves three at budget seven and one at budget eight.
+:::
+
+::: {.theorem #thm-gate-orbit-first-improvement title="The first strict improvement after six letters" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.margin_plateau D5/S3/Geometry/FiniteGateOrbit/Covering.margin_strict"}
+The minimum support height is $1/R$ for $6\le L\le8$ and strictly greater for every $L\ge9$. The covering radius first decreases at budget nine after budget six.
+:::
+
+::: {.proof #pf-gate-orbit-first-improvement}
+A direction in each of the first three rows attains the lower bound $1/R$. At budget nine the sole remaining scaled direction $q=(-1,-b,-1)$ fails the transpose criterion because $H^{\mathsf T}q=(-1,b,-1)$ is absent from the budget-eight row. The minimum is attained on the compact sphere, so $m_9>1/R$. Nesting preserves that strict bound at larger budgets. Since $\arccos$ strictly decreases on $[-1,1]$, a larger margin gives a smaller covering radius.
+:::
+
 5. **Liu Hui's three-dimensional *gēyuánshù* analogy and state versus operator error**: Just as Liu Hui's third-century *circle-cutting method* (*gēyuánshù*) approximates a smooth circle by inscribed flat chords, increasing $L$ refines the inscribed chordal polytope $P_L$ inside $S^2$ (with three distinct layers in Figure 16, Panel II: finite vertices $\mathcal{S}_L$, flat chordal faces of $P_L$, and the sphere $S^2$). This is a pedagogical geometric analogy, not a historical claim about quantum compilation or the Solovay–Kitaev exponent. Finally, because the stabilizer circle of $\vv{r}_0$ hides one rotation angle around $\vv{r}_0$, the single-state covering error $\varepsilon_L$ on $S^2$ cannot replace the full operator compilation error $\delta(U, V) = \min_{\varphi}\norm{U - e^{i\varphi}V}_{\mathrm{op}}$ on $\mathrm{PU}(2)/\mathrm{SU}(2)$.
 
 ::: {.viz src="sphere-escape" preset="zu" height="500"}
