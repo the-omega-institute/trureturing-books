@@ -413,6 +413,7 @@
   - [Recovery and Sampling of Nyman Multiplicity Weights](appendix-m-nyman-multiplicity-sampling.md)
     - [Optimal Depths and Costs in Weighted Three-Reading Sampling](appendix-m-nyman-weighted-sampling.md)
   - [Finite jets and the boundary of global simplicity](appendix-m-finite-jets-and-simplicity.md)
+  - [Pick inertia and multiplicity recovery at heat collisions](appendix-m-heat-pick-collisions.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)
   - [O.1 Cross-Cut $1^K$ Prohibition and Attainable Schmidt Ranks of Direct Encoders](ch39-s05-s07-cut-entanglement.md)

@@ -1,0 +1,336 @@
+# Pick inertia and multiplicity recovery at heat collisions
+
+The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Every argument is a manual derivation.
+
+## Two moving probes and the local heat model {#sec-appm-heat-pick-collisions}
+
+**Two probes moving with a heat collision: complete manual derivation.** The [obstruction in a fixed high half-plane](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) does not imply failure for two probes approaching a collision. Let $F(t,z)$ be jointly holomorphic near $(0,a)$, with $a\in\mathbb R$, satisfying $F_t=-F_{zz}$ and $F(\bar t,\bar z)=\overline{F(t,z)}$, and suppose
+
+$$
+F(0,a+w)=a_mw^m+a_{m+1}w^{m+1}+\cdots,\qquad
+a_m\ne0,\quad m\ge1,\quad b=a_{m+1}/a_m\in\mathbb R.
+$$
+
+For real times and nonzero-value points, retain $h_t=-F_z/F$ and the original-real-axis kernel $K_t(z,w)=(h_t(z)-\overline{h_t(w)})/(z-\overline w)$. If $m\ge2$, fix $A>B$ above the largest root of the Hermite polynomial below. For all sufficiently small $\tau>0$, the function values at
+
+$$
+z_A(\tau)=a-2b\tau+iA\sqrt\tau,\qquad
+z_B(\tau)=a-2b\tau+iB\sqrt\tau
+$$
+
+satisfy $F(-\tau,z_A(\tau))\ne0$ and $F(-\tau,z_B(\tau))\ne0$. Their order-two matrix $[K_{-\tau}(z_j(\tau),z_k(\tau))]_{j,k\in\{A,B\}}$ has positive diagonal entries but strictly negative determinant. The choice $A=4m$, $B=2m$ works for every $m\ge2$. The following proof gives both the scaled limit and its error; it requires neither a finite global zero divisor nor reality of remote zeros.
+
+First define the local model by integer-coefficient polynomials:
+
+$$
+\begin{aligned}
+Q_m(u)&=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{m!}{j!(m-2j)!}u^{m-2j},\\
+P_m(y)&=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{(-1)^jm!}{j!(m-2j)!}y^{m-2j},\qquad Q_m(iy)=i^mP_m(y).
+\end{aligned}
+$$
+
+Comparing coefficients gives $Q_{m+1}=uQ_m+2Q_m'$, $Q_m'=mQ_{m-1}$ and $P_{m+1}=yP_m-2mP_{m-1}$. The polynomial $P_m$ is the characteristic polynomial of the real symmetric tridiagonal matrix $J_m$ with zero diagonal and adjacent off-diagonal entries $\sqrt{2j}$, $1\le j<m$: expanding the determinant along its last row gives the same recurrence and initial values $P_0=1,P_1=y$. Thus all roots are real. The first coordinate of an eigenvector determines every subsequent coordinate through the successive rows; if it vanishes, the vector is zero. Every eigenspace has dimension at most one, so diagonalizability of a real symmetric matrix makes all roots simple. Alternating coordinate signs conjugates $J_m$ to $-J_m$, giving opposite root pairs; for $m\ge2$ the matrix is nonzero, so at least one nonzero pair occurs. The maximum absolute row sum bounds each root modulus by $2\sqrt{2(m-1)}<2m$.
+
+Write the positive roots as $r_j>0$ and let $w_0\in\{0,1\}$ record the zero root. Then $Q_m(u)=u^{w_0}\prod_j(u^2+r_j^2)$. For $y>\max_jr_j$, put
+
+$$
+\begin{aligned}
+g(y)&=\frac{P_m'(y)}{P_m(y)}
+=\frac{w_0}{y}+\sum_j\frac{2y}{y^2-r_j^2}>0,\\
+g'(y)&=-\frac{w_0}{y^2}-\sum_j\frac{2(y^2+r_j^2)}{(y^2-r_j^2)^2}<0,\\
+(yg(y))'&=-\sum_j\frac{4yr_j^2}{(y^2-r_j^2)^2}<0.
+\end{aligned}
+$$
+
+The nonzero root pair makes the last two inequalities strict. Since $-Q_m'(iy)/Q_m(iy)=ig(y)$, the model matrix is
+
+$$
+L_m=\begin{pmatrix}
+g(A)/A&(g(A)+g(B))/(A+B)\\
+(g(A)+g(B))/(A+B)&g(B)/B
+\end{pmatrix}.
+$$
+
+Both diagonal entries are positive, whereas direct factorization gives
+
+$$
+\det L_m=
+\frac{(Ag(A)-Bg(B))(Ag(B)-Bg(A))}{AB(A+B)^2}<0.
+$$
+
+The first factor is negative because $yg(y)$ strictly decreases; the second is positive because $g(B)>g(A)>0$ and $A>B$. Two probes therefore already detect one negative direction, which a single positive diagonal reading cannot detect. For $m=1$, $Q_1=u$ and $g(y)=1/y$ give a positive semidefinite rank-one limiting matrix with determinant zero.
+
+The model must still be transferred to the original analytic function. Set $s=\sqrt\tau$. The heat equation gives the Taylor coefficient of $t^kw^\ell$ as $(-1)^k(\ell+2k)!a_{\ell+2k}/(k!\ell!)$, so every term of parabolic weight $\ell+2k<m$ vanishes. Convergence of the joint Taylor series therefore makes
+
+$$
+\frac{F(-s^2,a+su)}{a_ms^m}
+=Q_m(u)+bsQ_{m+1}(u)+O(s^2)
+$$
+
+extend holomorphically across $s=0$, locally uniformly for bounded $u$. This starts with an existing jointly holomorphic heat family; it does not assert convergent heat evolution for arbitrary analytic initial data. Apply the real horizontal drift correction and use $Q_{m+1}=uQ_m+2Q_m'$ to obtain
+
+$$
+\begin{aligned}
+G(s,u)&=\frac{F(-s^2,a-2bs^2+su)}{a_ms^m}
+=Q_m(u)(1+bsu)+O(s^2),\\
+r_s(u)&=-\frac{G_u(s,u)}{G(s,u)}
+=-\frac{Q_m'(u)}{Q_m(u)}-bs+O(s^2).
+\end{aligned}
+$$
+
+On sufficiently small closed neighborhoods of $iA,iB$, the polynomial $Q_m$ is nonzero. The locally uniform expansion and its $u$ derivative keep $G$ nonzero for small $s$ and justify the quotient expansion. The real constant $-bs$ cancels from the kernel numerator, and the drift center remains real. Hence
+
+$$
+\begin{aligned}
+s^2K_{-s^2}(a-2bs^2+su,a-2bs^2+sv)
+&=\frac{r_s(u)-\overline{r_s(v)}}{u-\overline v},\\
+\tau\bigl[K_{-\tau}(z_j(\tau),z_k(\tau))\bigr]_{j,k\in\{A,B\}}
+&=L_m+O(\tau).
+\end{aligned}
+$$
+
+The denominators are $i(A+B)$, $2iA$ or $2iB$, all nonzero. Reality makes the matrix Hermitian; continuity transfers the positive diagonals and negative determinant to the original family. Without the drift correction, the same limit holds, but the entry error supplied by this expansion is generally only $O(\sqrt\tau)$.
+
+**Error margin and scope.** At the fixed rational choice $A=4m,B=2m$, the identity $g=P_m'/P_m$ makes every entry of $L_m$ rational. Write $L_m=\left(\begin{smallmatrix}\alpha&c\\c&\beta\end{smallmatrix}\right)$ and $\Delta=c^2-\alpha\beta>0$. Then $v=(c,-\alpha)$ satisfies $v^TL_mv=-\alpha\Delta$. If the maximum absolute entry error of the scaled matrix is bounded by $E\tau$, then
+
+$$
+v^*\bigl(\tau[K_{-\tau}]+\tau N\bigr)v
+\le-\alpha\Delta+(E\tau+\tau\|N\|_{\max})(c+\alpha)^2.
+$$
+
+Thus a strict margin making the right side negative tolerates a Hermitian measurement perturbation $N$ of the original matrix; $\|N\|_{\max}$ denotes its maximum absolute entry. The constant $E$ and the expansion's valid time range depend on the original analytic germ and fixed bank, rather than giving a uniform effective bound for an unknown function. Even when a finite-time matrix already has negative determinant, the fixed model vector need not yet have a negative reading: the margin must actually hold. For $m=1$, the zero limiting determinant does not control the sign of smaller corrections. A negative reading at an arbitrary finite time is not itself a converse multiplicity criterion, because the analytic background and other zeros also contribute.
+
+**From one negative direction to the full inertia.** Two probes reveal one negative direction. Can all negative directions at the same collision be counted exactly? The following continues the manual derivation, with no additional Lean verification claim. Write inertia as the counts of positive, negative and zero eigenvalues $(n_+,n_-,n_0)$.
+
+First take distinct real supports $r_1,\ldots,r_d$ with positive weights $\omega_\ell$, and require the weighted support to be invariant under $r\mapsto-r$; one zero support is allowed. Put $R=\max_\ell|r_\ell|$, choose distinct fixed heights $x_1,\ldots,x_n>R$, and set
+
+$$
+\begin{aligned}
+g(x)&=\sum_{\ell=1}^d\frac{\omega_\ell}{x-r_\ell},\\
+L_{ik}&=\sum_{\ell=1}^d
+\frac{\omega_\ell}{(x_i-r_\ell)(x_k+r_\ell)}
+=\frac{g(x_i)+g(x_k)}{x_i+x_k}.
+\end{aligned}
+$$
+
+The last equality follows by a common denominator and reflection pairing; reflection also makes $L$ real symmetric. Write $V(x)=\prod_{i<k}(x_k-x_i)$ and let $V(r_S)$ be the Vandermonde product for a subset $S$ in its inherited order. The two Cauchy matrices $A_{i\ell}=1/(x_i-r_\ell)$ and $B_{i\ell}=1/(x_i+r_\ell)$ give $L=A\operatorname{diag}(\omega)B^T$, hence
+
+$$
+\det L=(-1)^{n(n-1)/2}V(x)^2
+\sum_{\substack{S\subset\{1,\ldots,d\}\\|S|=n}}
+\frac{V(r_S)^2\prod_{\ell\in S}\omega_\ell}
+{\prod_{i=1}^n\prod_{\ell\in S}(x_i^2-r_\ell^2)}.
+$$
+
+To check the sign, the two square minors are
+
+$$
+\det A_S=\frac{(-1)^{n(n-1)/2}V(x)V(r_S)}
+{\prod_{i,\ell\in S}(x_i-r_\ell)},\qquad
+\det B_S=\frac{V(x)V(r_S)}
+{\prod_{i,\ell\in S}(x_i+r_\ell)},
+$$
+
+where each abbreviated product runs over all $n$ heights in its first index. The ordinary plus-sign Cauchy formula has a direct proof: after clearing all denominators, the determinant is alternating in each variable family and has total degree $n(n-1)$, so it is a constant times the two Vandermonde products. Taking the residue at $x_n=-r_n$ cancels the cross factors and reduces the constant inductively to one at $n=1$. Replacing the second variable family by $-r$ gives the minus-sign formula. Now expand $A\operatorname{diag}(\omega)B^T$ by determinant multilinearity: repeated selected columns give zero, and grouping the remaining terms by their selected subset gives precisely the Cauchy–Binet sum above.
+
+For $n\le d$, every summand is strictly positive. Thus each leading principal minor $\Delta_k$ satisfies
+
+$$
+\operatorname{sgn}\Delta_k=(-1)^{k(k-1)/2},
+\qquad 1\le k\le n\le d,\qquad \Delta_0=1.
+$$
+
+Nonzero leading minors allow symmetric elimination, giving $L=TDT^T$ with $T$ invertible unit lower triangular and $D_{kk}=\Delta_k/\Delta_{k-1}$. At each step, eliminate the first column and row together using their nonzero pivot and recurse on the Schur complement; the pivot products are exactly the corresponding leading minors. The pivot signs are therefore $+,-,+,-,\ldots$. Invertible congruence preserves inertia, so
+
+$$
+\operatorname{inertia}(L)=
+\begin{cases}
+(\lceil n/2\rceil,\lfloor n/2\rfloor,0),&n\le d,\\
+(\lceil d/2\rceil,\lfloor d/2\rfloor,n-d),&n>d.
+\end{cases}
+$$
+
+The second line also uses the feature factorization's rank bound $d$ and nonsingularity of any principal $d$-node block: that block's positive and negative subspaces already exhaust the full matrix's nonzero rank. Reordering the heights does not affect the result. Reflection pairing with equal reflected weights is necessary for the symmetry and inertia argument.
+
+For the heat collision, use all $m$ real roots of $P_m$, including the negative roots and possible zero, with $d=m$ and $\omega_\ell=1$. Their distinctness and modulus bound below $2m$ were proved above, so rational heights $x_i=2m+i$, $1\le i\le n$, are available. Every entry of
+
+$$
+L_{ik}=\frac{P_m'(x_i)/P_m(x_i)+P_m'(x_k)/P_m(x_k)}{x_i+x_k}
+$$
+
+is then rational; approximating Hermite roots is unnecessary. The preceding analytic expansion works on every fixed finite bank by choosing root-free neighborhoods of all the $ix_i$. Consequently, for $z_i(\tau)=a-2b\tau+ix_i\sqrt\tau$,
+
+$$
+\tau[K_{-\tau}(z_i(\tau),z_k(\tau))]_{i,k=1}^n
+=L+O(\tau).
+$$
+
+If $n\le m$, the model has no zero eigenvalues. Continuity of Hermitian eigenvalues transfers its entire inertia for all sufficiently small $\tau>0$, rather than only one negative direction. Set $q=\lfloor m/2\rfloor\ge1$. Then $2q$ probes recover all $q$ model negative directions, while any smaller such fixed bank has at most $q-1$. Even multiplicity therefore needs $m$ probes, whereas odd multiplicity needs only $m-1$. This minimum concerns distinct fixed imaginary-axis model heights above the root strip and their small-time limit; it makes no claim about arbitrary complex probes, confluent jets or nodes inside the strip. Moreover, the same order-$n$ inertia occurs for every $m\ge n$: it provides no upper bound on an unknown multiplicity and does not distinguish $m=2q$ from $m=2q+1$. A complete negative-direction count still requires independently acquired multiplicity information.
+
+Rational elimination also supplies an explicit negative subspace. If the columns of $U$ are the even-position standard basis vectors, then $V=T^{-T}U$ satisfies $V^TLV=\operatorname{diag}(D_{22},D_{44},\ldots)\prec0$. To control the full inertia of the actual matrix, take any positive $M\ge\max_{i,k}|L_{ik}|$ and put
+
+$$
+B=nM,\qquad \delta_0=\frac{|\det L|}{B^{n-1}}>0
+\qquad(n\le m).
+$$
+
+The row-sum bound puts every eigenvalue's modulus below or equal to $B$, and their absolute product is $|\det L|$, so every modulus is at least $\delta_0$. Rational heights allow rational $M,\delta_0$. If the maximum entry error is bounded by $E\tau$ on an acquired interval $0<\tau<\tau_1$, and $N_\tau$ is Hermitian noise in the original matrix, a sufficient condition is
+
+$$
+n\tau\bigl(E+\|N_\tau\|_{\max}\bigr)<\delta_0.
+$$
+
+The left side bounds the total scaled perturbation's operator norm, so the straight-line path from $L$ to the perturbed matrix encounters no zero eigenvalue. The constants $E$ and $\tau_1$ must be supplied separately. An $O(\tau)$ expansion and a rational model gap alone give no uniform effective detection time for an unknown actual multiple zero.
+
+**Why the model's zero modes do not transfer with a fixed sign.** For $n>m$, continuity preserves at least $\lceil m/2\rceil$ positive and $\lfloor m/2\rfloor$ negative directions. The analytic background can determine the remaining signs. Consider the real polynomial heat family
+
+$$
+F_c(t,z)=z^2-2t+c(z^4-12tz^2+12t^2),\qquad c\ne0.
+$$
+
+Direct differentiation gives $F_t=-F_{zz}$. For either sign of $c$, the zero at $(t,z)=(0,0)$ has exact multiplicity two and $b=0$. The scaled polynomial is $Q_2(u)+c\tau Q_4(u)$. Put $v=c\tau$ and $R_v(y)=P_2(y)-vP_4(y)$, and at $x=(4,5,6)$ set
+
+$$
+A(v)_{ik}=\frac{R_v'(x_i)/R_v(x_i)+R_v'(x_k)/R_v(x_k)}{x_i+x_k}.
+$$
+
+This is the actual scaled order-three matrix, since $Q_2(iy)+vQ_4(iy)=-R_v(y)$. Here $P_2=y^2-2$ and $P_4=y^4-12y^2+12$. Substitution into these rational functions gives
+
+$$
+\begin{aligned}
+w&=(7,-23,17)^T,& A(0)w&=0,& \sum_iw_i&=1,\\
+w^TA'(0)w&=-2,&
+\left.\frac{d}{dv}\det A(v)\right|_{v=0}
+&=\frac4{49\cdot529\cdot289}>0.
+\end{aligned}
+$$
+
+For example, the derivative requires only $\left.\partial_v(R_v'/R_v)\right|_0=-(P_4/P_2)'=-2y-16y/(y^2-2)^2$. In the invertible basis $(e_1,e_2,w)$, the leading order-two block retains one positive and one negative direction near zero. Its cross terms with $w$ are $O(v)$, while the final diagonal entry is $-2v+O(v^2)$. The final Schur complement is therefore also $-2v+O(v^2)$. For all sufficiently small $\tau>0$,
+
+$$
+\operatorname{inertia}(A(c\tau))=
+\begin{cases}(1,2,0),&c>0,\\(2,1,0),&c<0.\end{cases}
+$$
+
+The same local double collision thus gives opposite signs for the extra direction. The $c>0$ initial polynomial already has distant nonreal roots. This refutes only an exact full-inertia claim for oversized banks under local heat hypotheses alone; it is not a counterexample under an additional global real-divisor assumption.
+
+These probes have heights proportional to $\sqrt\tau$ and eventually leave every fixed positive-height region, consistently with the high-half-plane counterexample on the companion page. This is a structural connection between local heat deformation and the original-axis Pick kernel. It supplies none of the compact RH proof's arithmetic upper-bound, spanning or determinant inputs, and neither establishes nor excludes multiple zeros of the actual $\Xi$. Classical RH and Dirichlet GRH retain their established proof status; this bridge does not resolve actual zero simplicity or the open general Hecke, Dedekind and Artin GRH frontiers.
+
+## A Riccati reading without a prior multiplicity bound {#sec-appm-heat-riccati-multiplicity}
+
+The fixed-order inertia above is the same for every $m\ge n$. The heat equation and variation of the readings with height supply different information: a nonlinear scalar tends directly to the multiplicity, without a prior upper bound. This remains a **complete manual derivation, with no additional Lean verification**. A known real base point $a$ and an existing jointly holomorphic real heat family remain inputs; RH does not acquire these data, and no heat evolution from arbitrary analytic initial data is constructed.
+
+Retain $F_t=-F_{zz}$ and $h_t=-F_z/F$, now allowing the finite vanishing order of $F(0,a+w)$ to be $m\ge0$; $m=0$ means the base point is not a zero. For $\tau>0$ define
+
+$$
+\begin{aligned}
+g_\tau(y)&=\sqrt\tau\,\operatorname{Im}h_{-\tau}(a+iy\sqrt\tau),\\
+J_\tau(y)&=yg_\tau(y)-2g_\tau(y)^2-2g_\tau'(y).
+\end{aligned}
+$$
+
+There exist $0<r<1/4$, $\tau_0>0$ and finite nonnegative constants $A,G,M_3$, depending on this analytic germ, such that all readings are defined for $0<\tau\le\tau_0$ and $|y-1/2|\le r$, with
+
+$$
+|J_\tau(1/2)-m|\le A\tau,\qquad
+|g_\tau(1/2)|\le G,\qquad
+\sup_{|y-1/2|\le r}|g_\tau'''(y)|\le M_3.
+$$
+
+**Why one model height works for every finite multiplicity.** The polynomial $P_m$ above is monic and integral: each coefficient's absolute value is the integer $\binom m{2k}(2k)!/k!$. Comparing coefficients gives
+
+$$
+2P_m''(y)-yP_m'(y)+mP_m(y)=0,\qquad
+2^mP_m(1/2)=1+\sum_{k=1}^{\lfloor m/2\rfloor}
+\frac{(-1)^km!4^k}{k!(m-2k)!}\equiv1\pmod4.
+$$
+
+Each integer coefficient in the sum is multiplied by $4^k$, so the right side is nonzero, including when $m=0,1$. Thus height $1/2$ avoids every $P_m$ root without an estimate of the largest root. On a root-free neighborhood of that point put $g=P_m'/P_m$; dividing the differential equation by $P_m$ yields
+
+$$
+g'(y)=\frac{yg(y)-m}{2}-g(y)^2,\qquad
+yg(y)-2g(y)^2-2g'(y)=m.
+$$
+
+No positivity or monotonicity of $g$ is needed; the height can lie below the top transverse pole. A common nonzero model height does not supply a root-free neighborhood or denominator lower bound uniform over all $m$.
+
+**Evenness cancels the first complete-background correction.** Put $s=\sqrt\tau$ without a horizontal drift and define
+
+$$
+U(s,u)=\frac{F(-s^2,a+su)}{a_ms^m},\qquad
+R(s,u)=-\frac{U_u(s,u)}{U(s,u)}.
+$$
+
+The joint Taylor coefficient formula above still applies to $m=0$. Every term of parabolic weight below $m$ vanishes, so $U$ extends jointly holomorphically across $s=0$, with $U(0,u)=Q_m(u)$. Since $Q_m(i/2)\ne0$, choose a small product neighborhood of $(0,i/2)$ where $U$ never vanishes; on a smaller closed box, $R$ and every fixed-order derivative are bounded. For real $s,y$, reality gives
+
+$$
+\begin{aligned}
+U(-s,iy)&=(-1)^m\overline{U(s,iy)},\\
+U_u(-s,iy)&=(-1)^{m+1}\overline{U_u(s,iy)},\\
+R(-s,iy)&=-\overline{R(s,iy)},\qquad
+R(0,iy)=i\frac{P_m'(y)}{P_m(y)}.
+\end{aligned}
+$$
+
+Consequently $\operatorname{Im}R(s,iy)$ is even in $s$. Its real-analytic Taylor expansion and fixed-order $y$ derivatives are uniform on a smaller closed interval, giving $g_\tau=g+O(\tau)$ and $g_\tau'=g'+O(\tau)$, with a uniform third $y$ derivative bound. Substitution into the model identity gives the stated $A,G,M_3$. Their existence does not supply computable values for an unknown analytic germ.
+
+**Three ordinary readings implement the derivative.** For integers $n\ge3$ take
+
+$$
+\tau_n=n^{-6},\qquad \delta_n=1/n,\qquad
+z_{n,j}=a+in^{-3}(1/2+j/n),\quad j=-1,0,1.
+$$
+
+The three points are distinct and lie in the upper half-plane. If complex measurements satisfy $|\widehat h_{n,j}-h_{-\tau_n}(z_{n,j})|\le\varepsilon$, set
+
+$$
+\widehat g_{n,j}=n^{-3}\operatorname{Im}\widehat h_{n,j},\qquad
+\widehat m_n=\tfrac12\widehat g_{n,0}-2\widehat g_{n,0}^2
+-n(\widehat g_{n,1}-\widehat g_{n,-1}).
+$$
+
+Whenever $n^{-6}\le\tau_0$ and $1/n\le r$, the complete error bound is
+
+$$
+\begin{aligned}
+|\widehat m_n-m|\le{}&\frac A{n^6}+\frac{M_3}{3n^2}
++\left(\tfrac12+4G\right)\frac\varepsilon{n^3}\\
+&+\frac{2\varepsilon^2}{n^6}+\frac{2\varepsilon}{n^2}.
+\end{aligned}
+$$
+
+To prove it, expand each endpoint of a real $C^3$ function $f$ to degree two. Each Taylor remainder has magnitude at most $\delta^3\sup|f'''|/6$, hence
+
+$$
+\left|\frac{f(y+\delta)-f(y-\delta)}{2\delta}-f'(y)\right|
+\le\frac{\delta^2}{6}\sup|f'''|.
+$$
+
+Each scaled reading has error at most $\eta=n^{-3}\varepsilon$, so the central difference pays another $\eta/\delta$; the derivative's coefficient in $J$ is two. If $|\widehat f-f|\le\eta$, expanding the square gives
+
+$$
+|y\widehat f-2\widehat f^2-(yf-2f^2)|
+\le(|y|+4|f|)\eta+2\eta^2.
+$$
+
+Take $y=1/2$ and $\delta=1/n$, then add $A\tau_n$ to obtain the bound. The physical adjacent spacing is $n^{-4}$, not $1/n$. For every fixed finite $\varepsilon$, the right side tends to zero, so rounding $\widehat m_n$ to the nearest integer eventually recovers $m$ exactly. Certifying a particular $n$ still requires the actual validity box and constants, and the **complete right side must be strictly below $1/2$**. Each time uses only three readings, but the guarantee concerns a sequence of moving-time experiments, rather than a global algorithm with three fixed queries.
+
+**Why finite times need an analytic-germ error bound.** For any real $c$, the entire family
+
+$$
+F_c(t,z)=e^{cz-c^2t}(z-2ct)
+$$
+
+directly satisfies $F_t=-F_{zz}$, and $F_c(0,z)=e^{cz}z$ has exact multiplicity one at zero. Put $x=2c\sqrt\tau$. The real exponential factor contributes only a real constant to $h$, so
+
+$$
+g_\tau(y)=\frac y{x^2+y^2},\qquad
+J_\tau(y)=\frac{y^2}{x^2+y^2}
+-\frac{2x^2}{(x^2+y^2)^2}.
+$$
+
+For $c=1$, $\tau=1/16$ and $y=1/2$, we get $J_\tau=-3/2$; at any fixed positive $\tau$, taking $|c|\to\infty$ instead makes this reading tend to zero. For every fixed $c$, it still tends to one as $\tau\downarrow0$. Thus the sign or rounding at an arbitrary finite time cannot certify multiplicity, and this observable has no common time threshold over all permitted analytic germs. This is not an impossibility theorem for every algorithm using additional data.
+
+The inertia count and the Riccati observable use different information. The latter uses a known base point, the heat equation, actual values and their variation, and a moving-time limit. It therefore respects the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). It neither acquires nor excludes actual multiple $\Xi$ zeros, nor supplies the inputs of an independent arithmetic RH proof.
