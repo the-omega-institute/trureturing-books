@@ -165,6 +165,29 @@ Conversely, when two points exchange, symmetry of their mutual inner product for
 The full proof is checked by the Lean kernel.
 :::
 
+The one-step height comparison leaves open the fate of a full orbit. Measure angular distance from the south pole by $r=\arccos(-\langle p,x\rangle)$. On each meridian the step turns toward the south pole by $A(r)=\arctan(\eta\sin r)$. If this angle exceeds $r$, the orbit crosses the pole and continues on the other side of the same meridian. Graldi, Orvieto and Koloskova give the normalized turning angle in Proposition 2.2 and treat the linear height objective on a cap at small steps in Appendix D. [Graldi, Orvieto and Koloskova, Proposition 2.2 and Proposition D.1](https://arxiv.org/html/2611.29579v1)
+
+::: {.theorem #thm-spherical-height-forward-basins title="Where the spherical height iteration converges" lean="D5/S3/Geometry/Riemannian/SphericalHeightBasin.step_meridian D5/S3/Geometry/Riemannian/SphericalHeightBasin.radialStep_lt_self D5/S3/Geometry/Riemannian/SphericalHeightBasin.tendsto_south D5/S3/Geometry/Riemannian/SphericalHeightBasin.outerStep_bijective D5/S3/Geometry/Riemannian/SphericalHeightBasin.arrivalRadius_increases D5/S3/Geometry/Riemannian/SphericalHeightBasin.first_inner_entry D5/S3/Geometry/Riemannian/SphericalHeightBasin.first_south_iff D5/S3/Geometry/Riemannian/SphericalHeightBasin.supercritical_basin"}
+Take a unit height axis $p$, a unit starting point and $\eta>0$. Both poles are fixed. For $0<\eta\le2$, every starting point other than $p$ converges to $-p$.
+
+For any $\eta>1$, let $r_*=\arccos(1/\eta)$ and $H(r)=r-A(r)$ on $[r_*,\pi]$. This branch is an increasing bijection onto $[0,\pi]$. Thus $b_0=0$ and $b_{j+1}=H^{-1}(b_j)$ define an increasing sequence tending to $\pi$, with $b_1=r_*$. A nonpolar starting point reaches $-p$ in finitely many steps exactly when its initial radius is $b_j$ for some $j\ge1$. It first arrives at step $j$.
+
+A starting radius in $(b_j,b_{j+1})$ enters the interval $(0,r_*)$ at step $j$ and the iterates change meridian side on every subsequent step. For $\eta>2$ put $c=\operatorname{criticalHeight}(\eta)$ as above. If $u$ is the initial transverse unit direction, the even and odd iterates converge respectively to
+\[
+cp+(-1)^j\sqrt{1-c^2}\,u,\qquad cp-(-1)^j\sqrt{1-c^2}\,u .
+\]
+:::
+
+::: {.proof #pf-spherical-height-forward-basins}
+Write a point on the chosen meridian as $-\cos r\,p+\sin r\,u$. The tangent increment has length $\eta\sin r$ and points toward the south pole. Radial normalization therefore gives new radius $|r-A(r)|$. For $\eta\le2$ this is smaller than $r$ at each nonpolar point. The limit must be a fixed radius, so it is zero. For $\eta>1$, $A(r)>r$ exactly on $(0,r_*)$, and $A$ increases there to $r_*$. This interval is invariant under $A(r)-r$. Outside the interval, $H$ strictly increases and lowers every interior radius. Pulling back zero along $H$ gives the arrival latitudes and the intervals of fixed entry time.
+
+Above step size 2, let $q=\arccos(-c)$. In the invariant interval the height comparison tells us that $A(r)-r$ moves toward $q$ in the order on the meridian. The strict increase of $A$ also controls an overshoot because
+\[
+|A(r)-r-q|^2-|r-q|^2=(A(r)-2r)(A(r)-2q).
+\]
+The factors have opposite signs away from $q$ and the pole. If a radius $r_N$ lies in $(0,q)$, put $d=q-r_N$. All later radii stay in $[q-d,q+d]\subset(0,r_*)$, since $2q=A(q)<A(r_*)=r_*$. Their distances to $q$ decrease to a limit. Take a subsequence of radii converging to $v$ in that compact interval. By continuity, the shifted subsequence converges to $A(v)-v$. Both subsequences have the same limiting distance to $q$, so strict decrease away from $q$ forces $v=q$. The limiting distance is therefore zero. An orbit that stays at or above $q$ decreases to a fixed radius at or above $q$, which must be $q$. Before entry, $H(r)>0$, so the original transverse direction is still $u$ at step $j$. The sign at step $m\ge j$ is therefore $(-1)^{m-j}$. Continuity of $-\cos r\,p+\sin r\,u$ in the radial and signed transverse coordinates gives the two stated limits.
+:::
+
 ## 12.4 Equator Concentration and Conditions for Barren Plateaus {#sec-equator-concentration-limits}
 
 When we scale from a single qubit to $n$ qubits with dimension $d = 2^n$, why do high-dimensional state spaces become overwhelmingly orthogonal to any fixed measurement axis (Panel III of Figure 12; [@rem-sphere-equator-markov-literature])?
