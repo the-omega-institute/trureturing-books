@@ -1,6 +1,6 @@
 # 典范乘积的热读出与规范校准
 
-局部热碰撞给出重数的渐近信息；认证有限正时间的读数还需全局控制。本页先以可求和零点质量与漂移预算证明一次读出的分类，再以精确已知的指数规范和有效热时钟替换漂移界，最后说明固定高度的整条热路径为何仍会丧失一致的原始弦距噪声容限。所有结果均为手工推导，不附加 Lean 验证。
+局部热碰撞给出重数的渐近信息；认证有限正时间的读数还需全局控制。本页先以可求和零点质量与漂移预算证明一次读出的分类，再以已知的指数规范和有效热时钟替换漂移界，推导近似校准所需的位置与误差预算，最后说明固定高度的整条热路径为何仍会丧失一致的原始弦距噪声容限。所有结果均为手工推导，不附加 Lean 验证。
 
 ## 用可求和零点质量替代次数上限 {#sec-appm-canonical-heat-budgets}
 
@@ -293,7 +293,7 @@ q_{\rm raw}=-y\frac{\partial_zP(t,z_t)}{P(t,z_t)},\qquad
 c_t=y(a-2bz_t),\qquad \widehat q=\Delta q_{\rm raw}+c_t.
 $$
 
-$q_{\rm raw}$ 中小于 $1/(4\Delta)$ 的加性误差足够；若原始读数是 $-P_z/P$，则须小于 $1/(4y\Delta)$。此前固定轴设计只需知道时间落在窗口内，本移动设计需要精确的时间。若 $a,b,t$ 仅近似已知，还需控制采样点位移，不能只代入上面的代数误差界。
+$q_{\rm raw}$ 中小于 $1/(4\Delta)$ 的加性误差足够；若原始读数是 $-P_z/P$，则须小于 $1/(4y\Delta)$。此前固定轴设计只需知道时间落在窗口内，本移动设计需要精确的时间。若 $a,b,t$ 仅近似已知，还需控制采样点位移；[下面的位置证书](#sec-appm-approximate-heat-calibration)同时量化这两类误差。
 
 在归一化弦距 $d$ 下，异类校准读数的距离大于
 
@@ -312,6 +312,204 @@ d(B_tx,B_tz)&\le\kappa d(x,z),\\
 $$
 
 第一式由 $|\det B_t|/\sigma_{\min}^2=\kappa$ 得到；第二式用 Frobenius 范数平方上界及 $|\det B_t|=\Delta$。将同一噪声记录推到校准坐标，再用三角不等式，得到原始射影坐标内小于 $\delta_0/(2\kappa_{\rm bd})$ 的充分误差预算。这个误差模型中两候选共享精确的校准数据。校准坐标的一致间隔并不提供原始坐标的一致间隔。
+
+## 近似规范与时钟校准的位置预算 {#sec-appm-approximate-heat-calibration}
+
+实际仪器只给出规范与时钟的认证区间时，必须同时约束有效时间、移动采样点和校准后的偏差。下面沿用剥去指数因子的 $f$、两类标签及共同预算，记 $K=K_0$、$\tau=\tau_*$、$q_0=-yf'(iy)/f(iy)$。这些区间与位置保证是额外获取的输入，不由实零点几何推出。本节给出完整手工推导；其充分时间窗口 $\tau/2$ 不改变上一节精确情形的较宽窗口 $\tau$，也不声称常数最优。
+
+**先把热估计推广到复邻域。** 对 $|\delta|\le y/(16K)$、$w=iy+\delta$ 和 $0<s\le\tau/2$，将证明
+
+$$
+\begin{aligned}
+q(s,w)&=-y\frac{\partial_zP_f(s,w)}{P_f(s,w)},\\
+|q(s,w)-q_0|&<73/600<1/8,&|q(s,w)|&<K+1/8.
+\end{aligned}
+$$
+
+热积分为整函数，所用分母非零，归一化仍为原来的 $y$。令 $L=f'/f$，$S_0=\sum_r|iy-r|^{-2}$，把原点按重数 $m$ 计入求和，并设
+
+$$
+e=|\delta|/y\le1/(16K),\qquad v=\operatorname{Im}w,\qquad
+K_w=K\frac{1+e}{1-e}.
+$$
+
+修正对数导数相减时，实的常数反项消去；绝对收敛的逆平方和及 $y^2S_0\le K$、$|yL(iy)|\le K$ 给出
+
+$$
+\begin{aligned}
+|w-r|&\ge(1-e)|iy-r|,&v&\ge y(1-e)>0,\\
+|L(w)-L(iy)|&\le\frac{|\delta|S_0}{1-e},&v|L(w)|&\le K_w,\\
+A_w:=v^2\sum_r|w-r|^{-2}
+&=\operatorname{Im}[-vL(w)]\le v|L(w)|\le K_w.
+\end{aligned}
+$$
+
+最后一式只用零点为实数及反项为实数，不要求 $\operatorname{Re}w$ 本身是零点。令 $S_w=A_w/v^2$。有限因子乘法及局部一致穷尽，把前述乘积估计与水平差分估计推广为：对任意复数 $\xi$ 和实数 $h$，
+
+$$
+\begin{aligned}
+|f(w+\xi)/f(w)|&\le e^{\operatorname{Re}(L(w)\xi)+S_w|\xi|^2/2},\\
+|L(w+h)-L(w)|&\le S_w|h|(1+|h|/v).
+\end{aligned}
+$$
+
+具体地，置 $u=s/v^2$、$B_w=v|L(w)|$，取 $X\sim N(0,2u)$，并定义 $R(X)=f(w+vX)/f(w)$、$W(X)=e^{B_w|X|+A_wX^2/2}$。沿实线段积分导数，得到
+
+$$
+\begin{aligned}
+|R|&\le W,\\
+|R-1|&\le[B_w|X|+(A_w/2)X^2+(A_w/3)|X|^3]W,\\
+|vf'(w+vX)/f(w)-vL(w)R|&\le A_w|X|(1+|X|)W.
+\end{aligned}
+$$
+
+若 $u\le1/(4096K_w^2)$，配方后各加权矩至多为 $\sqrt2e^{4uB_w^2}<3/2$ 乘以 $V\sim N(0,4u)$ 的对应矩。沿用已证的 $\mathbb E|V|\le2\sqrt u$、$\mathbb EV^2=4u$、$\mathbb E|V|^3\le16u^{3/2}$，于是
+
+$$
+\begin{aligned}
+\mathbb E|R-1|&<1561/32768<1/16,\\
+\mathbb E|vf'(w+vX)/f(w)-vL(w)R|&<99/2048,\\
+\left|-v\frac{\partial_zP_f(s,w)}{P_f(s,w)}+vL(w)\right|&<33/640.
+\end{aligned}
+$$
+
+相对分母 $\mathbb ER$ 的模长大于 $15/16$。乘积估计在复紧集上给出可积控制，因为 $2sS_w=2uA_w<1$；在稍大紧集上用柯西公式控制导数，便证明热积分存在、为整函数且可在积分号下求导。故这里得到的是真实非零分母，而非形式商的假设。所选时间满足所需条件，因为
+
+$$
+\frac{v^2/(4096K_w^2)}{\tau}
+\ge\frac{(1-e)^4}{(1+e)^2}
+\ge\frac{50625}{73984}>\frac12.
+$$
+
+初始空间变化的误差至多 $1/15$；将热误差按 $y/v\le16/15$ 换回原归一化，得到小于 $11/200$。两者之和为 $73/600$，证明复邻域结论，也覆盖可数无穷乘积。
+
+**只用认证区间形成证书。** 取实的名义值 $a_h$、$b_h\ge0$、$t_h>0$，以及非负半径 $\alpha,\beta,\theta$，满足
+
+$$
+|a-a_h|\le\alpha,\qquad |b-b_h|\le\beta,\qquad
+|t-t_h|\le\theta<t_h.
+$$
+
+实际 $b\ge0$。定义全部可知的量
+
+$$
+\begin{aligned}
+t_-&=t_h-\theta,&t_+&=t_h+\theta,\\
+b_-&=\max(0,b_h-\beta),&b_+&=b_h+\beta,&a_+&=|a_h|+\alpha,\\
+d_-&=1+4b_-t_-,&d_h&=1+4b_ht_h,\\
+D&=4(b_+\theta+t_h\beta),&A&=a_+\theta+t_h\alpha,\\
+\rho&=D/d_-,&r_+&=d_h/d_-,&J&=(\beta+4b_+b_h\theta)/d_-.
+\end{aligned}
+$$
+
+命令位置为 $\bar z=d_hiy-2a_ht_h$；实际位置为 $z=\bar z+\eta$，认证 $|\eta|\le\zeta$，其中 $\zeta\ge0$。处理只使用 $\bar z$，不假定未知的 $\eta$ 可观测。认证条件是
+
+$$
+\frac{t_+}{1+4b_-t_+}\le\frac\tau2,\qquad
+h:=\frac{yD+2A+\zeta}{d_-}\le\frac{y}{16K}.
+$$
+
+令实际 $d=1+4bt$、$s=t/d$、$r=d_h/d$。函数 $t/(1+4bt)$ 随 $t$ 递增、随 $b$ 递减，故首项约束实际有效时间。区间代数给出
+
+$$
+\begin{aligned}
+d&\ge d_-,&|d-d_h|&\le D,&|at-a_ht_h|&\le A,\\
+|r-1|&\le\rho,&0<r&\le r_+,\\
+w=\frac{z+2at}{d}&=iy+\delta,&
+\delta&=\frac{iy(d_h-d)+2(at-a_ht_h)+\eta}{d},&|\delta|&\le h,\\
+rb-b_h&=\frac{b-b_h+4bb_h(t_h-t)}d,&|rb-b_h|&\le J.
+\end{aligned}
+$$
+
+最后的消去式保留了高斯校准误差的正确尺度。若 $4b_-(\tau/2)\ge1$，有效时间约束在所有有限物理时间均成立；位置约束及下列误差预算仍需独立核对。
+
+**虚部分类保留的消去。** 真实热函数 $P=P_F$ 由上一节的积分恒等式给出
+
+$$
+\frac{P_z(t,z)}{P(t,z)}=\frac{a-2bz}d+
+\frac1d\frac{\partial_zP_f(s,w)}{P_f(s,w)}.
+$$
+
+有效时间条件保证同一高斯控制，故 $P$ 为整函数；位移条件及已证的复邻域估计保证采样分母非零。此恒等式来自真实积分的实轴配方与整函数恒等定理，不移动未经论证的复积分路径。设真实归一化原始读数 $R=-yP_z(t,z)/P(t,z)$，仪器给出 $|R_{\rm obs}-R|\le\epsilon$。使用名义校准
+
+$$
+Q_{\rm obs}=d_hR_{\rm obs}+y(a_h-2b_h\bar z).
+$$
+
+把无读数噪声的值记作 $Q$，则精确残差为
+
+$$
+\begin{aligned}
+Q&=r q(s,w)+y[a_h-ra+2(rb-b_h)\bar z+2rb\eta],\\
+\operatorname{Im}Q&=r\operatorname{Im}q(s,w)
++2d_hy^2(rb-b_h)+2yrb\operatorname{Im}\eta.
+\end{aligned}
+$$
+
+线性反项 $a_h-ra$ 为实数，只从虚部消去。其不确定性仍通过位置预算起作用；完整复数误差与射影误差中也不能删去它。定义
+
+$$
+B_I=\rho(K+1/8)+2d_hy^2J+2yr_+b_+\zeta.
+$$
+
+由精确残差和复邻域估计，
+
+$$
+\begin{aligned}
+|\operatorname{Im}Q_{\rm obs}-\operatorname{Im}q_0|
+&<73/600+B_I+d_h\epsilon,\\
+B_I+d_h\epsilon\le1/4
+&\Longrightarrow
+\begin{cases}
+\operatorname{Im}Q_{\rm obs}<13/8-1/300,&m=1,\\
+\operatorname{Im}Q_{\rm obs}>13/8+1/300,&m\ge2.
+\end{cases}
+\end{aligned}
+$$
+
+第一分支仍须简单类的尾项承诺。余量来自 $3/8-73/600-1/4=1/300$。所有独立对抗误差均可在认证区间内变化，阈值仍为 $13/8$。若原始坐标是 $-P_z/P$，其加性误差先乘以 $y$ 再作为 $\epsilon$ 使用。不需要对热读数的时间导数给界：每个允许的实际时间均直接与同一初始读数比较。
+
+**原始弦距是另一种误差模型。** 不再假定仿射 $\epsilon$，而要求 $B_I\le1/4$。完整无噪声名义值的共同模长界及虚部间隙为
+
+$$
+\begin{aligned}
+N&=r_+(K+1/8)+y[\alpha+\rho a_++2J|\bar z|+2r_+b_+\zeta],\\
+e_I&=73/600+B_I,&g&=3/4-2e_I\ge1/150.
+\end{aligned}
+$$
+
+模长界由精确残差和 $|a_h-ra|\le\alpha+\rho a_+$ 得到。异类的虚部相隔大于 $g$，故名义弦距大于 $g/(1+N^2)$。共同名义校准矩阵和条件数界为
+
+$$
+B_h=\begin{pmatrix}d_h&c_h\\0&1\end{pmatrix},\qquad
+c_h=y(a_h-2b_h\bar z),\qquad
+\kappa_{\rm bd}=\frac{d_h^2+|c_h|^2+1}{d_h}.
+$$
+
+即使实际规范不精确，这个名义映射也是共同且精确已知的。由前述楔积与奇异值估计，其弦距 Lipschitz 常数至多为 $\kappa_{\rm bd}$。因此原始射影噪声半径满足
+
+$$
+\epsilon_{\rm ch}<\frac{g}{2\kappa_{\rm bd}(1+N^2)}.
+$$
+
+若同一观察结果同时拟合两类，其名义像到两个无噪声候选的距离都不超过 $\kappa_{\rm bd}\epsilon_{\rm ch}$，违反三角不等式。论证包括无穷远观察点。这是集合可识别性；显式虚部阈值使用前述仿射误差模型。实反项从虚部消去，不意味着射影预算可省去 $N$ 或条件数。
+
+**两种时钟误差分别击中不同条件。** 首先取 $y=1$、$M=2$、$C_0=0$、$K=2$、$0<t\le1/32768$，比较共同且精确已知 $a>0$ 下的 $e^{az}z$ 与 $e^{az}z^2$。令唯一误差为以 $t_h=t+\theta$、$\theta>0$ 命令采样位置；$b=0$，没有额外位置误差。此时 $d=d_h=r=1$、$\bar z=i-2a(t+\theta)$、$w=i-2a\theta$，校准残差的加性偏差恰为零，但
+
+$$
+Q_1=-1/w,\qquad Q_2=-2w/(w^2+2t).
+$$
+
+写 $w=x+i$、$x=-2a\theta$。$w\ne0$；$x\ne0$ 时另一分母的虚部为 $2x$，而 $x=0$ 时所选时间也排除零分母。固定任意正 $\theta$ 并增大 $a$，两个仿射读数都趋于零，重根类最终被阈值误判。实际有效时间始终合格。位置预算在这个子例中要求 $2|a|\theta\le y/(16K)$，即 $\theta\le y/(32K|a|)$。因此只凭有效时间及代数校准精度，不能为本规则给出与规范无关的正时钟容限；没有声称该充分常数锐，也没有声称两条精确读数相等或排除其他推断协议。
+
+其次取简单函数 $F(z)=e^{-bz^2}z$，精确已知 $a=0,b$，无额外位置误差，仍使用 $t_h=t+\theta$。此时 $d_h=d+4b\theta$、$r=d_h/d$、$w=riy$，而剥去指数后的热函数就是 $z$。精确残差给出
+
+$$
+\operatorname{Im}Q=1+8b^2y^2r\theta,\qquad
+\left.\frac{d}{d\theta}\operatorname{Im}Q\right|_{\theta=0}=8b^2y^2.
+$$
+
+取 $y=1$、$K=2$、$t=1$、$b\ge8192$、$\theta=1/(8b^2)$。实际有效时间不超过 $\tau/2$，空间位移小于 $y/(16K)$，且 $r-1=1/[2b(1+4b)]\to0$，但 $\operatorname{Im}Q=1+r>2$，简单零点被误判。高斯反项的时钟灵敏度具有精确的局部尺度 $8b^2y^2$；单有很小的空间位移或相对时钟误差也不足以控制它。未知虚向位置误差还独立贡献 $2yrb\operatorname{Im}\eta$。因此有效时间、采样位移和校准偏差三项证书必须同时成立。
 
 ## 固定高度全正时间路径的锐噪声障碍 {#sec-appm-whole-path-gauge-noise}
 
@@ -365,4 +563,4 @@ $$
 
 初始仿射读数差仍为一，塌缩发生在射影度量中。已知 $a$ 时，移动点 $iy-2at$ 可恢复剥去指数因子的读数，但原始射影噪声的换算仍承担上述条件数。精确已知规范、对规范给出数值界与认证原始误差是不同的获取要求。
 
-可求和质量和漂移控制替代了次数上限，但没有获取实际算术输入。应用于 $\Xi$ 的某个零点仍须给出该零点的精确位置、相容的典范归一化、已知尾项预算及漂移数值界或精确规范／时间校准，以及具有认证误差的读数。原有算术 RH 与狄利克雷 GRH 使用各自的冻结证据；这里没有新的实际零点单重性结论、独立算术 RH 证明或一般 Hecke、Dedekind、Artin GRH；实际零点单重性及这些一般推广仍为开放问题。有限多项式的[信息边界](appendix-m-heat-pick-collisions.md#sec-appm-fixed-time-degree-bound)保留其不同的先验条件。
+可求和质量和漂移控制替代了次数上限，但没有获取实际算术输入。应用于 $\Xi$ 的某个零点仍须给出该零点的精确位置、相容的典范归一化、已知尾项预算及漂移数值界或满足上述证书的规范／时间／位置校准，以及具有认证误差的读数。原有算术 RH 与狄利克雷 GRH 使用各自的冻结证据；这里没有新的实际零点单重性结论、独立算术 RH 证明或一般 Hecke、Dedekind、Artin GRH；实际零点单重性及这些一般推广仍为开放问题。有限多项式的[信息边界](appendix-m-heat-pick-collisions.md#sec-appm-fixed-time-degree-bound)保留其不同的先验条件。

@@ -1,6 +1,6 @@
 # Canonical-product heat readings and gauge calibration
 
-Local heat collisions reveal asymptotic multiplicity information; certifying a finite positive-time reading also needs global control. This page first proves a one-reading classifier under summable zero-mass and drift budgets, then replaces the drift bound by an exactly known exponential gauge and an effective heat clock. Finally it shows why the whole fixed-height heat path can still lose uniform raw chordal noise tolerance. All results are manual derivations, with no additional Lean verification.
+Local heat collisions reveal asymptotic multiplicity information; certifying a finite positive-time reading also needs global control. This page first proves a one-reading classifier under summable zero-mass and drift budgets, then replaces the drift bound by a known exponential gauge and an effective heat clock, with explicit position and error budgets for approximate calibration. Finally it shows why the whole fixed-height heat path can still lose uniform raw chordal noise tolerance. All results are manual derivations, with no additional Lean verification.
 
 ## Replacing a degree cap by summable zero mass {#sec-appm-canonical-heat-budgets}
 
@@ -293,7 +293,7 @@ q_{\rm raw}=-y\frac{\partial_zP(t,z_t)}{P(t,z_t)},\qquad
 c_t=y(a-2bz_t),\qquad \widehat q=\Delta q_{\rm raw}+c_t.
 $$
 
-Additive error less than $1/(4\Delta)$ in $q_{\rm raw}$ suffices; if the raw reading is $-P_z/P$, the bound is $1/(4y\Delta)$. The earlier fixed-axis design only needed time to lie in its window; this moving design needs the exact time. Approximate $a,b,t$ would also require control of sample-point displacement, beyond the displayed algebraic error bound.
+Additive error less than $1/(4\Delta)$ in $q_{\rm raw}$ suffices; if the raw reading is $-P_z/P$, the bound is $1/(4y\Delta)$. The earlier fixed-axis design only needed time to lie in its window; this moving design needs the exact time. Approximate $a,b,t$ also require sample-point displacement control; the [position certificate below](#sec-appm-approximate-heat-calibration) quantifies both sources of error.
 
 In normalized chordal distance $d$, opposite calibrated classes have separation greater than
 
@@ -312,6 +312,204 @@ d(B_tx,B_tz)&\le\kappa d(x,z),\\
 $$
 
 The first bound uses $|\det B_t|/\sigma_{\min}^2=\kappa$; the second uses the squared Frobenius norm and $|\det B_t|=\Delta$. Push a common noisy record into calibrated coordinates and apply the triangle inequality. A sufficient budget in the original projective coordinate is less than $\delta_0/(2\kappa_{\rm bd})$. In this error model the two candidates share the exact calibration data. A uniform calibrated margin does not supply a uniform original-coordinate margin.
+
+## Position budgets for approximate gauge and clock calibration {#sec-appm-approximate-heat-calibration}
+
+When an instrument supplies certified intervals for the gauge and clock, effective time, sample displacement and calibration bias must all be controlled. Retain the stripped product $f$, the two labels and their common budgets, and write $K=K_0$, $\tau=\tau_*$, $q_0=-yf'(iy)/f(iy)$. These intervals and position guarantees are additional acquisition inputs, not consequences of real-zero geometry. The following complete manual derivation uses a sufficient window $\tau/2$; it preserves the sharper exact-case window $\tau$ above and claims no optimal constants.
+
+**Extend the heat estimate to a complex neighborhood first.** For $|\delta|\le y/(16K)$, $w=iy+\delta$ and $0<s\le\tau/2$, we will prove
+
+$$
+\begin{aligned}
+q(s,w)&=-y\frac{\partial_zP_f(s,w)}{P_f(s,w)},\\
+|q(s,w)-q_0|&<73/600<1/8,&|q(s,w)|&<K+1/8.
+\end{aligned}
+$$
+
+The heat convolution is entire, its sample denominator is nonzero, and the normalization remains the original $y$. Put $L=f'/f$, $S_0=\sum_r|iy-r|^{-2}$, including the origin with multiplicity $m$, and set
+
+$$
+e=|\delta|/y\le1/(16K),\qquad v=\operatorname{Im}w,\qquad
+K_w=K\frac{1+e}{1-e}.
+$$
+
+The real constant counterterms cancel when corrected logarithmic derivatives are subtracted. The absolutely convergent inverse-square sum, $y^2S_0\le K$ and $|yL(iy)|\le K$ give
+
+$$
+\begin{aligned}
+|w-r|&\ge(1-e)|iy-r|,&v&\ge y(1-e)>0,\\
+|L(w)-L(iy)|&\le\frac{|\delta|S_0}{1-e},&v|L(w)|&\le K_w,\\
+A_w:=v^2\sum_r|w-r|^{-2}
+&=\operatorname{Im}[-vL(w)]\le v|L(w)|\le K_w.
+\end{aligned}
+$$
+
+The last identity uses real zeros and real counterterms; $\operatorname{Re}w$ need not itself be a zero. Set $S_w=A_w/v^2$. Finite-factor multiplication and locally uniform exhaustion extend the earlier product and horizontal-difference estimates: for every complex $\xi$ and real $h$,
+
+$$
+\begin{aligned}
+|f(w+\xi)/f(w)|&\le e^{\operatorname{Re}(L(w)\xi)+S_w|\xi|^2/2},\\
+|L(w+h)-L(w)|&\le S_w|h|(1+|h|/v).
+\end{aligned}
+$$
+
+Explicitly, put $u=s/v^2$, $B_w=v|L(w)|$, take $X\sim N(0,2u)$ and define $R(X)=f(w+vX)/f(w)$, $W(X)=e^{B_w|X|+A_wX^2/2}$. Integrating the derivative along a real segment gives
+
+$$
+\begin{aligned}
+|R|&\le W,\\
+|R-1|&\le[B_w|X|+(A_w/2)X^2+(A_w/3)|X|^3]W,\\
+|vf'(w+vX)/f(w)-vL(w)R|&\le A_w|X|(1+|X|)W.
+\end{aligned}
+$$
+
+When $u\le1/(4096K_w^2)$, completing the square bounds each weighted moment by $\sqrt2e^{4uB_w^2}<3/2$ times the corresponding moment of $V\sim N(0,4u)$. Using the already proved bounds $\mathbb E|V|\le2\sqrt u$, $\mathbb EV^2=4u$, $\mathbb E|V|^3\le16u^{3/2}$ yields
+
+$$
+\begin{aligned}
+\mathbb E|R-1|&<1561/32768<1/16,\\
+\mathbb E|vf'(w+vX)/f(w)-vL(w)R|&<99/2048,\\
+\left|-v\frac{\partial_zP_f(s,w)}{P_f(s,w)}+vL(w)\right|&<33/640.
+\end{aligned}
+$$
+
+The relative denominator $\mathbb ER$ has modulus greater than $15/16$. The product estimate gives an integrable majorant on complex compact sets because $2sS_w=2uA_w<1$; Cauchy's formula on a larger compact set controls derivatives. Thus the integral exists, is entire and admits spatial differentiation under the integral, establishing a genuinely nonzero denominator. The chosen time meets the required condition because
+
+$$
+\frac{v^2/(4096K_w^2)}{\tau}
+\ge\frac{(1-e)^4}{(1+e)^2}
+\ge\frac{50625}{73984}>\frac12.
+$$
+
+The initial spatial error is at most $1/15$. Rescaling the heat error by $y/v\le16/15$ makes it less than $11/200$. Their sum is $73/600$, proving the complex-neighborhood claim, including countably infinite products.
+
+**Form a certificate using only calibrated intervals.** Take real nominal values $a_h$, $b_h\ge0$, $t_h>0$ and nonnegative radii $\alpha,\beta,\theta$ satisfying
+
+$$
+|a-a_h|\le\alpha,\qquad |b-b_h|\le\beta,\qquad
+|t-t_h|\le\theta<t_h.
+$$
+
+The actual $b$ is nonnegative. Define the known quantities
+
+$$
+\begin{aligned}
+t_-&=t_h-\theta,&t_+&=t_h+\theta,\\
+b_-&=\max(0,b_h-\beta),&b_+&=b_h+\beta,&a_+&=|a_h|+\alpha,\\
+d_-&=1+4b_-t_-,&d_h&=1+4b_ht_h,\\
+D&=4(b_+\theta+t_h\beta),&A&=a_+\theta+t_h\alpha,\\
+\rho&=D/d_-,&r_+&=d_h/d_-,&J&=(\beta+4b_+b_h\theta)/d_-.
+\end{aligned}
+$$
+
+The commanded point is $\bar z=d_hiy-2a_ht_h$; the actual point is $z=\bar z+\eta$, with certified $|\eta|\le\zeta$, $\zeta\ge0$. Processing uses $\bar z$, without assuming that the unknown $\eta$ is observed. Require
+
+$$
+\frac{t_+}{1+4b_-t_+}\le\frac\tau2,\qquad
+h:=\frac{yD+2A+\zeta}{d_-}\le\frac{y}{16K}.
+$$
+
+Put $d=1+4bt$, $s=t/d$, $r=d_h/d$ for the actual parameters. The function $t/(1+4bt)$ increases in $t$ and decreases in $b$, so the first condition bounds actual effective time. Interval algebra gives
+
+$$
+\begin{aligned}
+d&\ge d_-,&|d-d_h|&\le D,&|at-a_ht_h|&\le A,\\
+|r-1|&\le\rho,&0<r&\le r_+,\\
+w=\frac{z+2at}{d}&=iy+\delta,&
+\delta&=\frac{iy(d_h-d)+2(at-a_ht_h)+\eta}{d},&|\delta|&\le h,\\
+rb-b_h&=\frac{b-b_h+4bb_h(t_h-t)}d,&|rb-b_h|&\le J.
+\end{aligned}
+$$
+
+The final cancellation retains the correct scale of Gaussian calibration error. If $4b_-(\tau/2)\ge1$, the effective-time condition holds for every finite physical time; the position and error budgets still need separate checks.
+
+**Cancellation in the imaginary-part classifier.** For the actual heat function $P=P_F$, the integral identity above gives
+
+$$
+\frac{P_z(t,z)}{P(t,z)}=\frac{a-2bz}d+
+\frac1d\frac{\partial_zP_f(s,w)}{P_f(s,w)}.
+$$
+
+The effective-time condition ensures the same Gaussian domination, so $P$ is entire; the displacement condition and the proved neighborhood estimate ensure a nonzero sample denominator. The identity comes from real-axis completion of the square and the entire identity theorem, without an unjustified complex contour translation. Let $R=-yP_z(t,z)/P(t,z)$ be the true normalized raw reading, with observed $|R_{\rm obs}-R|\le\epsilon$. Apply the nominal calibration
+
+$$
+Q_{\rm obs}=d_hR_{\rm obs}+y(a_h-2b_h\bar z).
+$$
+
+Writing $Q$ for the value without readout noise, the exact residual is
+
+$$
+\begin{aligned}
+Q&=r q(s,w)+y[a_h-ra+2(rb-b_h)\bar z+2rb\eta],\\
+\operatorname{Im}Q&=r\operatorname{Im}q(s,w)
++2d_hy^2(rb-b_h)+2yrb\operatorname{Im}\eta.
+\end{aligned}
+$$
+
+The linear counterterm $a_h-ra$ is real and cancels only from the imaginary part. Its uncertainty still acts through the position budget; it must remain in full complex and projective error estimates. Define
+
+$$
+B_I=\rho(K+1/8)+2d_hy^2J+2yr_+b_+\zeta.
+$$
+
+The exact residual and neighborhood estimate yield
+
+$$
+\begin{aligned}
+|\operatorname{Im}Q_{\rm obs}-\operatorname{Im}q_0|
+&<73/600+B_I+d_h\epsilon,\\
+B_I+d_h\epsilon\le1/4
+&\Longrightarrow
+\begin{cases}
+\operatorname{Im}Q_{\rm obs}<13/8-1/300,&m=1,\\
+\operatorname{Im}Q_{\rm obs}>13/8+1/300,&m\ge2.
+\end{cases}
+\end{aligned}
+$$
+
+The first branch retains the simple-class tail promise. The margin follows from $3/8-73/600-1/4=1/300$. All independently adversarial errors may vary within their certified intervals; the threshold remains $13/8$. If the raw coordinate is $-P_z/P$, multiply its additive-error bound by $y$ before using $\epsilon$. No bound on the heat reading's time derivative is needed: every admissible actual time is compared directly with the same initial reading.
+
+**Original chordal noise is a separate error model.** Drop the affine $\epsilon$ assumption and require $B_I\le1/4$. A common magnitude bound for the full noiseless nominal value and its imaginary-part gap are
+
+$$
+\begin{aligned}
+N&=r_+(K+1/8)+y[\alpha+\rho a_++2J|\bar z|+2r_+b_+\zeta],\\
+e_I&=73/600+B_I,&g&=3/4-2e_I\ge1/150.
+\end{aligned}
+$$
+
+The magnitude bound follows from the exact residual and $|a_h-ra|\le\alpha+\rho a_+$. Opposite labels have imaginary-part separation greater than $g$, hence nominal chordal separation greater than $g/(1+N^2)$. The common nominal calibration matrix and condition bound are
+
+$$
+B_h=\begin{pmatrix}d_h&c_h\\0&1\end{pmatrix},\qquad
+c_h=y(a_h-2b_h\bar z),\qquad
+\kappa_{\rm bd}=\frac{d_h^2+|c_h|^2+1}{d_h}.
+$$
+
+Even with an uncertain true gauge, this nominal map is common and exactly known. The preceding wedge-product and singular-value estimates bound its chordal Lipschitz constant by $\kappa_{\rm bd}$. Thus a sufficient original projective noise radius is
+
+$$
+\epsilon_{\rm ch}<\frac{g}{2\kappa_{\rm bd}(1+N^2)}.
+$$
+
+If a common observation fitted both labels, its nominal image would be within $\kappa_{\rm bd}\epsilon_{\rm ch}$ of each noiseless candidate, contradicting the triangle inequality. The argument includes observations at infinity. It proves set identifiability; the explicit imaginary-part threshold uses the earlier affine error model. Cancellation of a real counterterm from the imaginary part does not remove $N$ or the condition number from a projective budget.
+
+**Two clock errors attack different conditions.** First take $y=1$, $M=2$, $C_0=0$, $K=2$, $0<t\le1/32768$, and compare $e^{az}z$ with $e^{az}z^2$ for the same exactly known $a>0$. Let the only error be commanding the point with $t_h=t+\theta$, $\theta>0$; set $b=0$ and allow no extra position error. Then $d=d_h=r=1$, $\bar z=i-2a(t+\theta)$, $w=i-2a\theta$, and the additive calibration bias is exactly zero, but
+
+$$
+Q_1=-1/w,\qquad Q_2=-2w/(w^2+2t).
+$$
+
+Write $w=x+i$, $x=-2a\theta$. We have $w\ne0$; for $x\ne0$ the other denominator has imaginary part $2x$, and at $x=0$ the chosen time also excludes a pole. For every fixed positive $\theta$, increasing $a$ sends both affine readings to zero, eventually misclassifying the multiple label. Actual effective time remains valid. Here the position budget requires $2|a|\theta\le y/(16K)$, or $\theta\le y/(32K|a|)$. Effective-time membership and accurate algebraic conversion alone therefore give no gauge-independent positive clock tolerance for this rule. The sufficient constant is not claimed sharp, the exact readings are not claimed equal, and other inference protocols are not excluded.
+
+Second, take the simple function $F(z)=e^{-bz^2}z$, with exactly known $a=0,b$, no extra position error and again $t_h=t+\theta$. Now $d_h=d+4b\theta$, $r=d_h/d$, $w=riy$, and the stripped heat function is just $z$. The exact residual gives
+
+$$
+\operatorname{Im}Q=1+8b^2y^2r\theta,\qquad
+\left.\frac{d}{d\theta}\operatorname{Im}Q\right|_{\theta=0}=8b^2y^2.
+$$
+
+Take $y=1$, $K=2$, $t=1$, $b\ge8192$, $\theta=1/(8b^2)$. Actual effective time is at most $\tau/2$, displacement is below $y/(16K)$, and $r-1=1/[2b(1+4b)]\to0$, yet $\operatorname{Im}Q=1+r>2$: a simple zero is misclassified. The Gaussian counterterm has exact local clock sensitivity $8b^2y^2$; small displacement or small relative clock error alone does not control it. An unobserved imaginary position error separately contributes $2yrb\operatorname{Im}\eta$. Effective time, sample displacement and calibration bias must therefore all be certified.
 
 ## A sharp noise obstruction for the whole positive-time path {#sec-appm-whole-path-gauge-noise}
 
@@ -365,4 +563,4 @@ Both bounds multiplied by $A^2$ tend to one, so the quadratic order and leading 
 
 The initial affine reading difference remains one; the collapse occurs in the projective metric. With known $a$, the moving point $iy-2at$ recovers the stripped-product readings, but transferring original projective noise still incurs the condition number above. Knowing a gauge exactly, bounding it numerically and certifying raw error are distinct acquisition requirements.
 
-Summable mass and drift control replace a degree cap, without acquiring actual arithmetic inputs. Applying the result at a $\Xi$ zero still requires its exact location, a compatible canonical normalization, known numerical tail budgets and either drift bounds or exact gauge/time calibration, and a record with certified error. The existing arithmetic RH and Dirichlet GRH results retain their own frozen evidence; this supplies no new actual-zero simplicity result, independent arithmetic RH proof or general Hecke, Dedekind or Artin GRH; actual zero simplicity and these general extensions remain open. The finite-polynomial [information boundary](appendix-m-heat-pick-collisions.md#sec-appm-fixed-time-degree-bound) retains its different priors.
+Summable mass and drift control replace a degree cap, without acquiring actual arithmetic inputs. Applying the result at a $\Xi$ zero still requires its exact location, a compatible canonical normalization, known numerical tail budgets and either drift bounds or gauge/time/position calibration meeting the certificates above, and a record with certified error. The existing arithmetic RH and Dirichlet GRH results retain their own frozen evidence; this supplies no new actual-zero simplicity result, independent arithmetic RH proof or general Hecke, Dedekind or Artin GRH; actual zero simplicity and these general extensions remain open. The finite-polynomial [information boundary](appendix-m-heat-pick-collisions.md#sec-appm-fixed-time-degree-bound) retains its different priors.
