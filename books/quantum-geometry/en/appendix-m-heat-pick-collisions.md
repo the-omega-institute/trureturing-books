@@ -1,6 +1,6 @@
 # Pick inertia and multiplicity recovery at heat collisions
 
-The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing exact-cubic one-sample identification and its noise limits with exact-quartic spatial and temporal sampling thresholds, precise designed-bank resonances, optimal two-time reconstruction and an equally spaced three-time alternative. Every argument is a manual derivation.
+The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing exact-cubic one-sample identification and its noise limits with exact-quartic spatial and temporal sampling thresholds, precise designed-bank resonances, optimal two-time reconstruction for finite readings and a pole-inclusive equally spaced three-time scheme. Every argument is a manual derivation.
 
 ## Two moving probes and the local heat model {#sec-appm-heat-pick-collisions}
 
@@ -894,7 +894,11 @@ This is strictly positive at $u=0$, so continuity gives three distinct real root
 
 The two-reading validity condition cannot be dropped: the initially real-rooted $f=z^4-2rsz^2$ has a zero denominator at $\tau=a$. At $y=1$, the perturbation $f_0,f_\epsilon$ below also applies to this optimal bank: its common observed real parts $A(a),A(b)$ are nonzero because $c=-7$ equals neither $-2\sqrt{19}$ nor $-\frac23(\sqrt{19}-2)$; the imaginary difference is $\epsilon(6\tau-8)$. As $\epsilon\to0$, both reading differences tend to zero while the initial zero orders remain two and one. For any positive noise radius, sufficiently small $\epsilon$ places each pair's midpoint inside both error disks, so exact reconstruction still gives no uniform positive noise tolerance. This optimal count makes no claim about adaptive sampling or probes whose heights change with time.
 
-**Three prescribed equally spaced times eliminate resonance: a manual derivation.** If equally spaced times are required, three readings give another simple elimination scheme. Fix arbitrary $y>0$ and $\delta>0$, and read the full complex values at the same probe at $\tau=\delta,2\delta,3\delta$. For any two real polynomials of exact degree four with a known initial zero at the origin, valid matching readings at all three times force the polynomials to be proportional, hence to have the same initial multiplicity. Initial real-rootedness is unnecessary.
+**Three prescribed equally spaced times eliminate resonance: a pole-inclusive manual derivation.** Recording poles as exact readings gives a three-time scheme without excluding sample zeros. Fix arbitrary $y>0$ and $\delta>0$, and use the same probe at $\tau=\delta,2\delta,3\delta$. For real polynomials of exact degree four with a known initial zero at the origin, define the homogeneous reading $Q_f(\tau)=[-\partial_zP_f(\tau,iy):P_f(\tau,iy)]$: nonzero complex pairs are identified up to a common nonzero factor; a nonzero denominator gives $h=-P'_f/P_f$, while a zero denominator is recorded as $\infty=[1:0]$.
+
+This reading is defined at every real time. After normalization, retain the preceding $A,D,s$. If $P_f=P'_f=0$, then $A=D=0$, contradicting the proved identity $A-(\tau-s/2)D=-\{12(\tau-s/6)^2+2s^2/3\}<0$. Thus equality of two homogeneous readings is exactly $W=0$, including at poles. The elimination below then proves that the three prescribed readings uniquely recover the monic polynomial, without initial real-rootedness.
+
+The known-zero condition cannot simply be dropped: $f=(z^2-s)(z^2-9s)$ initially has four distinct real roots, but $P_f(s,z)=(z^2+s)^2$ has both value and derivative zero at $iy$. Here $f(0)=9s^2\ne0$, outside the stated class.
 
 Divide by their nonzero leading coefficients, retain the preceding $f,g,P_f,W,R,I$, and put $s=y^2>0$. The three imaginary parts vanish, while
 
@@ -933,7 +937,38 @@ $$
 
 Strict positivity uses $s,\delta>0$, so $u=0$, and then $E_2=0$ gives $w=0$. Together with $v=0$, this proves equality of the monic polynomials; no unknown coefficient was divided out. At $y=\delta=1$, the positive multiplier is $(c+45/2)^2+507/4$, so time three excludes both resonance fibers of times one and two.
 
-This also gives exact reconstruction. Given the true valid readings $h_j$, split $\partial_zP_g(j\delta,iy)+h_jP_g(j\delta,iy)=0$ into six real affine equations in the three monic coefficients. The true polynomial supplies a solution. Cross multiplication of any candidate solution with the true nonzero denominator gives the same three Wronskian zeros, without assuming candidate denominators are nonzero. Thus the same elimination forces the candidate to equal the true solution, and the affine system has exactly one solution, whose denominators are valid as well. This is algebraic uniqueness, with no numerical conditioning guarantee.
+This also gives exact reconstruction including poles. Given true records $[N_j:D_j]$, put $N_g=-\partial_zP_g$ and $D_g=P_g$, and split
+
+$$
+N_g(j\delta,iy)D_j-D_g(j\delta,iy)N_j=0,\qquad j=1,2,3,
+$$
+
+into six real affine equations in the three monic coefficients. The true polynomial supplies a solution. Any candidate solution gives the same three Wronskian zeros, so the same elimination forces equality with the true solution, even when some $D_j=0$. Finite readings use $[N_j:D_j]=[h_j:1]$, recovering the original affine system. Three is an unconditional upper bound for homogeneous readings; this proves neither the minimum over all prescribed projective time banks nor numerical conditioning.
+
+**The complete pole fiber of the optimal finite-reading pair: a manual derivation.** The conditionally optimal $a,b$ above do not remain injective after adding poles. Retain $r=\sqrt{19}$ and $s=y^2$. The complete monic fiber of the records $(\infty,i/(2y))$ is
+
+$$
+g_u(z)=z^4+uz^3-2rsz^2+(3-r)suz,\qquad u\in\mathbb R.
+$$
+
+Indeed, $A(a)=s(r-5)(c+2rs)/3$ and $\operatorname{Im}P_f(a,iy)/y=d+(r-3)sB$. Since $4<r<5$, the first record being a pole forces $c=-2rs$ and $d=(3-r)sB$. Putting $u=B$, direct expansion gives
+
+$$
+\begin{aligned}
+P_{g_u}(a,iy)&=0,&P'_{g_u}(a,iy)&=-2su-12iys,\\
+P_{g_u}(b,iy)&=-8s^2+4iysu,&P'_{g_u}(b,iy)&=2su+4iys.
+\end{aligned}
+$$
+
+The first derivative is nonzero, the second value has nonzero real part, and $P'_{g_u}(b,iy)+(i/(2y))P_{g_u}(b,iy)=0$. Thus every $u$ gives the stated record pair; conversely, the pole equations have already excluded every other candidate.
+
+The whole fiber is initially real-rooted. Write $q=(3-r)s<0$, $c=-2rs$ and $L=\sqrt{-q}>0$. Then $g_u=zC_u$, $C_u=z^3+uz^2+cz+qu$, and
+
+$$
+C_u(-L)=-L(c-q)>0,\qquad C_u(L)=L(c-q)<0,\qquad c-q=-(r+3)s<0.
+$$
+
+Together with the cubic's signs at the two infinities, the intermediate value theorem gives one root in each of $(-\infty,-L)$, $(-L,L)$ and $(L,\infty)$, all distinct. For $u\ne0$, $C_u(0)=qu\ne0$, yielding four distinct real roots; at $u=0$, the polynomial is $z^2(z^2-2rs)$, with a double zero at the origin. This ambiguity refutes projective recovery only for this particular two-time bank and lies wholly outside its finite-reading theorem's domain. An exact pole label also carries more information than an unclassified acquisition failure; it supplies neither a pole-identifying instrument nor guaranteed finite readings.
 
 Valid readings still have to be acquired. For example, at $y=\delta=1$, the initially real-rooted $f=z^4-z^2$ has $P_f(1,i)=0$, so the prescribed bank is not free of poles throughout the class. Exact reconstruction also supplies no uniform positive noise margin. At the same bank, put
 
@@ -951,4 +986,4 @@ $$
 
 For any noise radius $\eta>0$, choose $0<\epsilon<\min(1,\eta/4)$. The midpoint of each pair of readings lies inside both error disks of radius $\eta$. Thus three exact readings reconstruct the coefficients but cannot distinguish simple from double zeros under uniform positive noise. This successful equally spaced three-time bank and the optimal two-time bank above are both consistent with the four-time threshold quantified over every valid bank; they neither prove success for all shorter banks nor determine the minimum for adaptive sampling.
 
-Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee; for exact quartics, varying heights at one fixed time or varying times at one fixed height both have universal threshold four, while two suitably prescribed times conditionally recover the normalized polynomial and three equally spaced times give an alternative. These use different information from the three-sample moving-time limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
+Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee; for exact quartics, varying heights at one fixed time or varying times at one fixed height both have universal threshold four, while two suitably prescribed times conditionally recover the normalized polynomial and three equally spaced times unconditionally recover the same polynomial class when poles are recorded exactly. These use different information from the three-sample moving-time limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
