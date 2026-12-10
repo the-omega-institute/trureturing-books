@@ -18438,6 +18438,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/AlgebraicCommutants.cone_commutant_alg_equiv": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/AlgebraicCommutants",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.AlgebraicCommutants.cone_commutant_alg_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:4595f71a7b88dbb600dfe49cdf4e52a65f59406739e7730580d65e757df3ff81",
+      "line": 61,
+      "signature": "theorem cone_commutant_alg_equiv : Nonempty (MeridianFixed ≃ₐ[ℚ] (MeridianMatrix × MeridianMatrix))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CellGluing.branch_gluing_unique": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CellGluing",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CellGluing.branch_gluing_unique",
