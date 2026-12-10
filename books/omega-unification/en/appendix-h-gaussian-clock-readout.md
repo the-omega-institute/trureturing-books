@@ -274,6 +274,16 @@ $$
 $$
 The preceding upper rank estimate gives the same logarithmic order. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9362#issuecomment-7563195163)
 
+### The Boundary Defect of the Squared State {#sec-ou-gaussian-tail-square-boundary}
+
+Transport the probability window to $I=[-1,1]$ and write $X_A=(A/(2\pi))U_AP_AU_A^*$, where $(U_Af)(u)=f(Au)/\sqrt2$. Compare the trace-normalized square $\rho_A=X_A^2/T$ with the half-width state $\sigma_A=X_{A/2}/Q$, where $T=\operatorname{Tr}X_A^2$, $Q=A/(4\pi)$, and $\delta_A=1-T/Q$. The written proof gives
+$$
+\|\rho_A-\sigma_A\|_1\sim2\delta_A\sim\frac4\pi\frac{\log A}{A}.
+$$
+Let $\Pi$ multiply by $\mathbf1_I$ and let $K_A$ be the operator with angular multiplier $\mathbf1_{\{s\ge0\}}e^{-2s/A}$ on the line. The positive defect $E_A=X_{A/2}-X_A^2=\Pi K_A(1-\Pi)K_A\Pi$ has trace $Q-T=(\log A+1)/(2\pi^2)+O(A^{-2})$ by the squared-kernel integral above. With $\eta_A=E_A/(Q-T)$, the identity $\sigma_A=(1-\delta_A)\rho_A+\delta_A\eta_A$ gives the upper trace-norm bound $2\delta_A$.
+
+The spatial defect density is proportional to $F_b(d)+F_b(2-d)$, where $d=1-|u|$, $b=2/A$, and $F_b(d)=\int_d^\infty(b^2+s^2)^{-1}\,ds$. It comes from integrating the kernel modulus squared over the exterior. Under the normalized defect, the distribution function of $-\log d/\log A$ is uniformly within $O(1/\log A)$ of the uniform law on $[0,1]$. The two sides have exactly equal mass and are independent of depth. The multiplication projection onto the two strips of width $1/\log A$ gives probability discrepancy asymptotic to $\delta_A$ and supplies the matching trace-norm lower bound. The optimal spatial projection also uses two endpoint strips, and spatial total variation is $\frac{2}{\pi A}(\log A-\log\log A-\log2+O(1/\log A))$. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9584#issuecomment-7578119658)
+
 ### The binary-entropy profile of the trace deficit {#sec-ou-gaussian-tail-trace-entropy}
 
 The coefficient of the logarithmic error depends on how many modes are kept. Write \(T=2\pi/A\) and \(H(t)=-t\log t-(1-t)\log(1-t)\), with \(H(0)=H(1)=0\). After the Gaussian cutoff limit at fixed \(A\), the complex probability-window operator satisfies
