@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "46838b0b40cc52e5901d5ae6ed81caa8723bc602",
-  "pinned_at": "2026-12-10T00:39:27Z",
+  "commit": "59f5f1f5ffd5209b6a422d3a45e927ae9af6dfb5",
+  "pinned_at": "2026-12-10T01:34:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18282,6 +18282,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CellGluing.branch_gluing_unique": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CellGluing",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CellGluing.branch_gluing_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:3dab0391de1570c046d7a295bc58f7dd604cd330dc97ebd57ee2f00915844907",
+      "line": 210,
+      "signature": "theorem branch_gluing_unique (x : Labels) (branch : SimplyBranched x) : ∃! ab : Bool × Bool, ∃ p : Face → Bool, renameSheets p x = normalLabels ab.1 ab.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CellGluing.simply_branched_euler": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CellGluing",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CellGluing.simply_branched_euler",
+      "kind": "theorem",
+      "statement_id": "sha256:3dab0391de1570c046d7a295bc58f7dd604cd330dc97ebd57ee2f00915844907",
+      "line": 329,
+      "signature": "theorem simply_branched_euler (x : Labels) (branch : SimplyBranched x) : (Nat.card (CoverVertex x) : ℤ) - Nat.card (Edge × Bool) + Nat.card (Face × Bool) = -4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CoarseMassRegion.coarse_region_iff",
@@ -18364,9 +18390,22 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCharacterGram.commutant_adjoint_iff",
       "kind": "theorem",
-      "statement_id": "sha256:220a75a6c23e6585d0de4fe07375df7d6bfdb57b9082fa7bf28d4843855b26c0",
+      "statement_id": "sha256:72b5fac82b62db9da2b0a8b02598dad14c43ef57bad65fa4113e156b7ddcfbb0",
       "line": 351,
       "signature": "theorem commutant_adjoint_iff (A B : fixedAlgebra normalMove) : phaseFixedGram * B.val = A.val.transpose * phaseFixedGram ↔ ∀ t, Matrix.blockDiag (fourier B.val) t = (twelveCopyBlock t)⁻¹ * (Matrix.blockDiag (fourier A.val) t).transpose * twelveCopyBlock t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram.normal_commutant_alg_equiv": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCharacterGram.normal_commutant_alg_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:72b5fac82b62db9da2b0a8b02598dad14c43ef57bad65fa4113e156b7ddcfbb0",
+      "line": 367,
+      "signature": "theorem normal_commutant_alg_equiv : Nonempty (fixedAlgebra normalMove ≃ₐ[ℚ] (Corner → Matrix Side Side ℚ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18377,9 +18416,22 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCharacterGram.phase_fixed_character_pairing",
       "kind": "theorem",
-      "statement_id": "sha256:220a75a6c23e6585d0de4fe07375df7d6bfdb57b9082fa7bf28d4843855b26c0",
+      "statement_id": "sha256:72b5fac82b62db9da2b0a8b02598dad14c43ef57bad65fa4113e156b7ddcfbb0",
       "line": 173,
       "signature": "theorem phase_fixed_character_pairing (s t : Corner) (i j : Side) : phaseFixedPairing s t i j = (if s=t then twelveCopyBlock t i j else 0)/729",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram.twelve_copy_blocks": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCharacterGram.twelve_copy_blocks",
+      "kind": "theorem",
+      "statement_id": "sha256:72b5fac82b62db9da2b0a8b02598dad14c43ef57bad65fa4113e156b7ddcfbb0",
+      "line": 127,
+      "signature": "theorem twelve_copy_blocks (t : Corner) : twelveCopyBlock t = if t=0 then !![732,192;192,732] else !![728,-64;-64,728]",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18390,8 +18442,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.all_cones_iff",
       "kind": "theorem",
-      "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
-      "line": 120,
+      "statement_id": "sha256:79d89d4bd568ce6a95f585c64bfa950c5ce149fd275f1ebe3de52fd4dba11bdc",
+      "line": 121,
       "signature": "theorem all_cones_iff (A : Operator) : (∀ p : Equiv.Perm Corner, A ∈ fixedAlgebra (markedCone p)) ↔ A ∈ fixedAlgebra normalMove",
       "axioms": [
         "Classical.choice",
@@ -18403,9 +18455,22 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.flat_coordinates",
       "kind": "theorem",
-      "statement_id": "sha256:846b8c5c2764aaae3f3c358b45e88b196f7fc044ec2911a514bff09c6f8d53ef",
-      "line": 135,
+      "statement_id": "sha256:79d89d4bd568ce6a95f585c64bfa950c5ce149fd275f1ebe3de52fd4dba11bdc",
+      "line": 136,
       "signature": "theorem flat_coordinates : (∃ e : fixedAlgebra coneMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × (Fin 2 × Fin 2 × Fin 2)) → ℚ), ∀ A i j s t d, e A (i,j,s,t,d) = A.val (i,(0,s)) (j,(d,t))) ∧ (∃ e : fixedAlgebra normalMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Corner) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,0) (j,d)) ∧ (∃ e : fixedAlgebra (id : Equiv.Perm Corner → _) ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Bool) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,(0,0)) (j,if d then (0,0) else (0,1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants.full_commutant_alg_equiv": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.full_commutant_alg_equiv",
+      "kind": "theorem",
+      "statement_id": "sha256:79d89d4bd568ce6a95f585c64bfa950c5ce149fd275f1ebe3de52fd4dba11bdc",
+      "line": 225,
+      "signature": "theorem full_commutant_alg_equiv : Nonempty (Full ≃ₐ[ℚ] (SideOperators × SideOperators))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -24849,8 +24914,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/Realification",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.realify_density",
       "kind": "theorem",
-      "statement_id": "sha256:bae45999eeb41503842ce1f5dfa6b8f786114a5ec8d1011a8ae958b8e795cc48",
-      "line": 108,
+      "statement_id": "sha256:279abaaf8236612c5710f517f910b04fb6d764b8936792f0d4ec433a2de02867",
+      "line": 163,
       "signature": "theorem realify_density {p : I → I → ℝ} (h : DensityAttainable (H",
       "axioms": [
         "Classical.choice",
@@ -24891,6 +24956,32 @@
       "statement_id": "sha256:19362810a6d5961139b3b2de55d54e029ff9caa63ebfed427aaef97eb55b27fe",
       "line": 129,
       "signature": "theorem indexed_variation (k : ℕ) : totalVariation (fun a b => (rationalTable k a b : ℝ)) (parameterTable 0) = displacement k + displacement k ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper.gaussian_density_error_upper": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralDenominatorUpper.gaussian_density_error_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:f67c4d245c5647b472248a705b14350dec38c39e99bf94d2c3c5bd62090c54df",
+      "line": 492,
+      "signature": "theorem gaussian_density_error_upper : ∃ C : ℝ, 0 < C ∧ ∃ D₀ : ℕ, ∀ D ≥ D₀, ∃ (Y : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) ℂ) (G : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) GaussianInt) (d : ℕ), Y.PosSemidef ∧ Y.trace = 1 ∧ 0 < d ∧ d ≤ D ∧ Y = (1 / (d : ℝ) : ℝ) • G.map GaussianInt.toComplex ∧ totalVariation (parameterTable 0) (densityReading Y) ≤ C / (D : ℝ)^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper.real_density_error_upper": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralDenominatorUpper",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralDenominatorUpper.real_density_error_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:f67c4d245c5647b472248a705b14350dec38c39e99bf94d2c3c5bd62090c54df",
+      "line": 563,
+      "signature": "theorem real_density_error_upper : ∃ C : ℝ, 0 < C ∧ ∃ D₀ : ℕ, ∀ D ≥ D₀, ∃ (Y : Matrix (CellLabel × (Fin 1 × Bool)) (CellLabel × (Fin 1 × Bool)) ℝ) (G : Matrix (CellLabel × (Fin 1 × Bool)) (CellLabel × (Fin 1 × Bool)) ℤ) (d : ℕ), Y.PosSemidef ∧ Y.trace = 1 ∧ 0 < d ∧ d ≤ D ∧ Y = (1 / (d : ℝ) : ℝ) • G.map (Int.cast : ℤ → ℝ) ∧ totalVariation (parameterTable 0) (realDensityReading Y) ≤ C / (D : ℝ)^2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
