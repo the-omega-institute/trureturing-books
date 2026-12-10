@@ -18633,6 +18633,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry.full_lift_link_cycle": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OctantGeometry.full_lift_link_cycle",
+      "kind": "theorem",
+      "statement_id": "sha256:40d3b99d03b75260d890d26753454739f3bbd4e3365890988d6a6a0bb066ca0e",
+      "line": 133,
+      "signature": "theorem full_lift_link_cycle (x : Labels) (v : Vertex) : linkParity x v = true ↔ ∃ e : Fin 12 ≃ (Fin 6 × Bool), e 0 = (0,false) ∧ ∀ i, e (i+1) = nextCorner x v (e i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry.simply_branched_nonorientable": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OctantGeometry.simply_branched_nonorientable",
+      "kind": "theorem",
+      "statement_id": "sha256:40d3b99d03b75260d890d26753454739f3bbd4e3365890988d6a6a0bb066ca0e",
+      "line": 80,
+      "signature": "theorem simply_branched_nonorientable (x : Labels) (branch : SimplyBranched x) : ¬ ∃ positive, ConsistentOrientation x positive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OperatorExtension.original_meridians_commutant": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OperatorExtension",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OperatorExtension.original_meridians_commutant",
@@ -18692,6 +18718,45 @@
       "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
       "line": 198,
       "signature": "theorem six_masses_affine_span : let sample : Slot → Slot → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability.half_parameter_certificate": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassSpectralStability.half_parameter_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:52fdb15b79e664baa6ee3ccb5293903eef3913825fd48ff47cd45cf71f177fb2",
+      "line": 697,
+      "signature": "theorem half_parameter_certificate (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (hx : 0 < coarseMass ρ 0) (hy : 0 < coarseMass ρ 1) (hz : 0 < coarseMass ρ 2) (cosine : 1-1/1000000 ≤ coarseMass ρ 2/(2*Real.sqrt (coarseMass ρ 0*coarseMass ρ 1))) (residual : let α",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability.largest_eigenvalue_from_six_readings": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassSpectralStability.largest_eigenvalue_from_six_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:52fdb15b79e664baa6ee3ccb5293903eef3913825fd48ff47cd45cf71f177fb2",
+      "line": 528,
+      "signature": "theorem largest_eigenvalue_from_six_readings (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (t : ℝ) (ht : 0 < t) (ht1 : t < 1) (hx : 0 < coarseMass ρ 0) (hy : 0 < coarseMass ρ 1) (hz : 0 < coarseMass ρ 2) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability.largest_eigenvalue_from_six_readings_swapped": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassSpectralStability.largest_eigenvalue_from_six_readings_swapped",
+      "kind": "theorem",
+      "statement_id": "sha256:52fdb15b79e664baa6ee3ccb5293903eef3913825fd48ff47cd45cf71f177fb2",
+      "line": 758,
+      "signature": "theorem largest_eigenvalue_from_six_readings_swapped (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (t : ℝ) (ht : 0 < t) (ht1 : t < 1) (hx : 0 < coarseMass ρ 0) (hy : 0 < coarseMass ρ 1) (hz : 0 < coarseMass ρ 2) : let x",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
