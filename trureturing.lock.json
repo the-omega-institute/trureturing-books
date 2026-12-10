@@ -18479,6 +18479,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff": {
+      "module": "D5/S3/Geometry/Rotations/TwoAxisUniformRotation",
+      "name": "D5.S3.Geometry.Rotations.TwoAxisUniformRotation.alternating_schedule_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5d6ed740dbb9bc1dadffe863f7bba9f28b8bb34ba07534983ab7f36708f4a779",
+      "line": 118,
+      "signature": "theorem alternating_schedule_iff {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hd : angle a b ≤ π / 2) (length : ℕ) (R : Orthogonal) (hR : determinant R = 1) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/TwoAxisUniformRotation.uniform_word_length": {
+      "module": "D5/S3/Geometry/Rotations/TwoAxisUniformRotation",
+      "name": "D5.S3.Geometry.Rotations.TwoAxisUniformRotation.uniform_word_length",
+      "kind": "theorem",
+      "statement_id": "sha256:5d6ed740dbb9bc1dadffe863f7bba9f28b8bb34ba07534983ab7f36708f4a779",
+      "line": 330,
+      "signature": "theorem uniform_word_length {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hd₀ : 0 < angle a b) (hd : angle a b ≤ π / 2) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow.projective_flow_lyapunov": {
       "module": "D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow",
       "name": "D5.S3.Geometry.Symplectic.ProjectiveQuarticFlow.projective_flow_lyapunov",
