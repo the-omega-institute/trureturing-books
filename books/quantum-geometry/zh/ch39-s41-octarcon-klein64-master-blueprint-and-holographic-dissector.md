@@ -832,10 +832,10 @@ $$
    当 $\eta=1$ 时，只剩各叶的四个对角读数。取一个叶内输出坐标 $e$，令 $w=T_{u,v}^\top J^\top e$。该坐标对输入块 $X$ 的读数是 $\mathbb E[w^\top Xw]$。它对每个单叶输入都等于 $\operatorname{Tr}(X)/4$ 当且仅当 $\mathbb E[ww^\top]=I_4/4$。右边的秩为四，故至少需要四个门。固定 $u$，等概率抽取同一符号乘积的四个 $v$。对每个 $e$，四个向量 $w=\bar u(J^\top e)v$ 都是将这四个 $v$ 同时左乘一个单位四元数所得，仍成正交基。故同样的四个门就能复现全部对角读数。
 
    对有理平面相位，消去前 32 阶谐波最少恰需 64 个带正权重的节点。这个计数采用同一个平面相位坐标。[推导与等权障碍](ch05-complex-phase-and-rotors.md#sec-qg-dyadic-rational-planar-rule)
-3. **本源时间引力核 $\theta^*$ 与高阶注意力能量借用凭证**：至大无外的最顶层根注意力（$\partial\mathcal{S} = \emptyset$）无外部维度可借，施控者与受控态对角重合（[`diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)），锁定于零参数**自指不动点 $\theta^*$**（[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）并统摄跨 `[1:1:1]` 角槽的**能量借用凭证**复式账本：
+3. **本源时间引力核 $\theta^*$ 与高阶注意力能量借用凭证**。至大无外的最顶层根注意力（$\partial\mathcal{S} = \emptyset$）无外部维度可借，施控者与受控态对角重合（[对角着陆声明](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed)）。模型用余弦迭代的不动点 $\cos\theta^*=\theta^*$ 刻画自指锁相（[余弦迭代的收敛性](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)）。有理模型另取射影读数的补值不动点 $\kappa^*=1-\kappa^*=\frac{1}{2}$，见 [§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)。下式给出跨 `[1:1:1]` 角槽的**能量借用凭证**复式账本。
 
    $$
-   \cos\theta^* \;=\; \theta^* \;\longleftrightarrow\; \kappa^* \;=\; 1 - \kappa^* \;=\; \mathbf{\frac{1}{2}}, \qquad S_k' \;=\; S_k - v, \qquad S_{\mathrm{parent}}' \;=\; S_{\mathrm{parent}} + v + \tau_{\mathrm{tax}},
+   S_k' = S_k-v, \qquad S_{\mathrm{parent}}' = S_{\mathrm{parent}}+v+\tau_{\mathrm{tax}}.
    $$
 
    其中本金净差 $(-v) + (+v) \equiv 0$ 严格守恒热力学第一定律（闭合回路势差归零见 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)），而正穿喉摩擦税 $\tau_{\mathrm{tax}} > 0$ 则锁定第二定律总熵单向汇归本源核 $\theta^*$（切线投影 $\approx 0.7391\;\mathrm{rad} \approx 42.35^\circ$）。
@@ -958,7 +958,7 @@ $$
 | **6. 代数分账** | `Chair44` 密度算符 | $\mathbf{64} = \mathbf{56}\,\text{非对角}(\frac{7}{8}) + \mathbf{8}\,\text{对角}(\frac{1}{8})$ | $\frac{7}{8}$ 量子叠加干涉壳 $\oplus$ $\frac{1}{8}$ 引力去相干事件槽 |
 | **7. 跨级生时** | 手性非周期替换核 | $\mathbf{M}=\begin{pmatrix}7&6\\1&1\end{pmatrix},\; \operatorname{Tr}=\mathbf{8},\; \det=\mathbf{1}$ | $7$ 外胞抱 $1$ 鱼眼核跨级翻面，有限视界内斩断死循环 |
 | **8. 热力引力** | 纯度—曲率主方程 | $\mathcal{P}(\eta) + S_\Omega(\eta) \equiv \mathbf{1},\; S_{\max}=\mathbf{\frac{7}{8}}$ | 去相干记相对熵账压慢时钟，锁底 $\mathcal{P}_{\min}=\frac{1}{8}$ 消奇点 |
-| **9. 本源引擎** | 自指根注意力 $\theta^*$ | $\kappa^* = 1 - \kappa^* = \mathbf{\frac{1}{2}}$（投影 $42.35^\circ$） | 签发跨层能量借用凭证抗局部重力，单向锁定时间箭 |
+| **9. 本源引擎** | 角度与腰环读数 | $\kappa^* = 1 - \kappa^* = \mathbf{\frac{1}{2}}$。另有余弦不动点 $\theta^* \approx 42.35^\circ$ | 签发跨层能量借用凭证抗局部重力，单向锁定时间箭 |
 
 九层规格的核心守恒常数浓缩于一行无根号有理总纲式，并沿五道啮合锁扣首尾闭合：
 
@@ -970,10 +970,10 @@ $$
 - **第 3 层 $\to$ 第 4–5 层（满秩凸胞接通克莱因穿喉与自旋统计）**：$64$ 胞整顶点矩阵满秩可逆（$\lvert\det\mathbf{V}\rvert = 2^{n_0} \ge 1$），穿过 $\mathcal{K}_\Omega$ 的 $\frac{1}{2}$ 腰环执行 `64 → 64` 翻面重整，模型再把奇偶定向符号读作波包的相对相位；
 - **第 5 层 $\to$ 第 6–7 层（拓扑奇偶嵌入 `Chair44` 密度算符与生时核）**：同一 $8 \times 8 = 64$ 算符按 `Chair44` 的 `7 + 1 = 8` 拆为 $56$ 相干壳与 $8$ 事件槽，由幺模矩阵 $\mathbf{M}$ 驱动永不重播的非周期结构时间；
 - **第 7 层 $\to$ 第 8 层（非周期去相干写入纯度—曲率引力账）**：注意力捏合 $\eta$ 将相干权重沉淀为曲率熵 $S_\Omega(\eta)$ 压慢局域固有时钟，并在视界硬底线 $\mathcal{P}_{\min} = \frac{1}{8}$ 处阻断奇点；
-- **第 8 层 $\to$ 第 9 层 $\to$ 第 1 层（本源 $\theta^*$ 牵引穿喉重生）**：无外层自指核 $\theta^*$（$\kappa^* = \frac{1}{2}$）统筹跨层能量凭证与正穿喉税，牵引饱和视界经克莱因喉道回流为下一拍新生八分弧元 $\mathcal{Q}_\Omega$！密度态这一层何时逐拍闭合，见上文第 2 式后的闭合帧。
+- **第 8 层 $\to$ 第 9 层 $\to$ 第 1 层（本源 $\theta^*$ 牵引穿喉重生）**：模型在本源分别采用余弦不动点 $\theta^*$ 与补值不动点 $\kappa^* = \frac{1}{2}$，并统筹跨层能量凭证与正穿喉税，牵引饱和视界经克莱因喉道回流为下一拍新生八分弧元 $\mathcal{Q}_\Omega$！密度态这一层何时逐拍闭合，见上文第 2 式后的闭合帧。
 
 ::: {.viz src="octarcon-klein64-holographic-blueprint-dissector" preset="nine-tier-octarcon-klein64-master-blueprint" height="540"}
-**八分弧元（`Octarcon` / `Klein64`）九层全规格蓝图与四维定名合龙实验卡（`nine-tier-octarcon-klein64-master-blueprint`）。** 三维舞台同步点亮全部三大全息解剖图层——外凸 `64` 胞球面网、太极克莱因单侧腰环与喉道、`Superchair44`（`56 + 8`）骨架与 $8\times 8$ 密度场——环绕排布九大规格站位 `1..9`（`底层流形 QP³` 至 `本源引擎 θ*`）及四维定名读数（`Octarcon Q_Ω`、`Klein64 K_64`、`Kleinoplex Δ_Ω`、`Taiji Prototile T_Ω`）；拨动舞台琥珀色手柄逐站巡检九层精确不变量并停驻于第 `9` 站自指核 $\theta^*$（$\kappa^* = 1/2$，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十六项冻结声明）。
+**八分弧元（`Octarcon` / `Klein64`）九层全规格蓝图与四维定名合龙实验卡（`nine-tier-octarcon-klein64-master-blueprint`）。** 三维舞台同步点亮全部三大全息解剖图层——外凸 `64` 胞球面网、太极克莱因单侧腰环与喉道、`Superchair44`（`56 + 8`）骨架与 $8\times 8$ 密度场——环绕排布九大规格站位 `1..9`（`底层流形 QP³` 至 `本源引擎 θ*`）及四维定名读数（`Octarcon Q_Ω`、`Klein64 K_64`、`Kleinoplex Δ_Ω`、`Taiji Prototile T_Ω`）；拨动舞台琥珀色手柄逐站巡检九层精确不变量并停驻于第 `9` 站，分别读取余弦不动点 $\theta^*$ 和射影读数的补值不动点 $\kappa^* = 1/2$（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 联合锚定全部二十六项冻结声明）。
 :::
 
 ::: {.remark #rem-ch39-octarcon-epistemic-boundary title="四层认识论边界审计：十项无公理锚点、十六项通用冻结定理、经典文献与有限算账及三大开放前沿（文献结果 / OPEN）"}
