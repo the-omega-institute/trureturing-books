@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e5f5f90c0f34846d379f18dea59757b5649fdc04",
-  "pinned_at": "2026-12-10T12:41:07Z",
+  "pinned_at": "2026-12-10T13:18:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20813,6 +20813,19 @@
       "line": 117,
       "signature": "theorem exists_mulEquiv_orthogonal (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : ∃ e : pointwiseStabilizer K ≃* (Kᗮ ≃ₗᵢ[𝕜] Kᗮ), (∀ (U : pointwiseStabilizer K) (y : Kᗮ), ((e U y : Kᗮ) : E) = (U : E ≃ₗᵢ[𝕜] E) y) ∧ (FiniteDimensional 𝕜 E → ∀ U : pointwiseStabilizer K, LinearMap.det ((U : E ≃ₗᵢ[𝕜] E).toLinearEquiv : E →ₗ[𝕜] E) = LinearMap.det ((e U).toLinearEquiv : Kᗮ →ₗ[𝕜] Kᗮ))"
     },
+    "D5/S3/HilbertOperators/PositiveLaplaceSupport.positive_laplace_support": {
+      "module": "D5/S3/HilbertOperators/PositiveLaplaceSupport",
+      "name": "D5.S3.HilbertOperators.PositiveLaplaceSupport.positive_laplace_support",
+      "kind": "theorem",
+      "statement_id": "sha256:6d4f6c8dd3f3ab38dab97eae689c685ae2180ec8444d866cf19fdec1115f3dcf",
+      "line": 222,
+      "signature": "public theorem positive_laplace_support : ∀ p : Problem.{u}, let observe : EnergyTest p.C → (p.H →L[ℂ] p.H)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/PrincipalMinorSpectralReadout.charpoly_delete_eval_at_simple_eigenvalue": {
       "module": "D5/S3/HilbertOperators/PrincipalMinorSpectralReadout",
       "name": "D5.S3.HilbertOperators.PrincipalMinorSpectralReadout.charpoly_delete_eval_at_simple_eigenvalue",
@@ -20888,6 +20901,19 @@
       "statement_id": "sha256:181448447dad9223ab241f0a4a10924c7c33c1d8519bf9267f44ac8ea95fff6f",
       "line": 239,
       "signature": "public theorem continuous_record_cocycle : ∀ p : Problem.{u}, let observe : (ℝ × ℝ × WithLp 2 (p.H × p.K)) → WithLp 2 (p.H × p.K)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/TransportedResidualGram.transported_residual_gram": {
+      "module": "D5/S3/HilbertOperators/TransportedResidualGram",
+      "name": "D5.S3.HilbertOperators.TransportedResidualGram.transported_residual_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:50261cc9310c1bc1ddfc276e9f70a52f5bd5b41d3480e9b17056c75ddcca83fa",
+      "line": 179,
+      "signature": "public theorem transported_residual_gram : ∀ p : Problem.{u}, let observe : (ℕ × ℝ × IntervalInput p × IntervalInput p) → ℂ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
