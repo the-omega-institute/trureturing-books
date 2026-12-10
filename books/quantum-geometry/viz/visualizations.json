@@ -14327,6 +14327,114 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "dream-osculating-arc-consciousness-sandbox",
+      "code": "OMEGA//DREAM-ARC",
+      "title": "梦的密切球：弧差与自我意识实验台",
+      "title_en": "Osculating Spheres of the Dream: Arc Error and Ego Consciousness Sandbox",
+      "summary": "拖动实验台上的圆环，比较平切面的无界误差与凯莱弧面的有界误差。改变半径，观察两球单点相吻、内摆线纯滚动与等半径重合，再用射影约化比较同一条射线的不同尺度。",
+      "summary_en": "Drag the stage handle to compare the unbounded error of the tangent plane with the bounded error of a Cayley arc. Vary the radii to see single-point tangency, hypocycloid rolling, and coincidence at equal radii, then reduce scaled representatives of the same projective ray.",
+      "path": "dream-osculating-arc-consciousness-sandbox/",
+      "thumbnail": "dream-osculating-arc-consciousness-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-10",
+      "chapter": 36,
+      "section": "36.11",
+      "presets": [
+        "tangent-plane-divergence-vs-cayley-arc",
+        "unequal-spheres-singleton-now-kissing",
+        "seven-eighths-arc-gap-and-hypocycloid-rolling",
+        "coincidence-crystal-silence-at-equal-radii",
+        "projective-scale-release-t3q-awakening"
+      ],
+      "preset_titles": {
+        "tangent-plane-divergence-vs-cayley-arc": {
+          "zh": "切平面无界发散对比零根号凯莱弧面",
+          "en": "Unbounded tangent-plane divergence vs the radical-free Cayley arc"
+        },
+        "unequal-spheres-singleton-now-kissing": {
+          "zh": "不等半径两球只在“当下”一点相吻",
+          "en": "Unequal spheres kiss only at the singleton \"Now\""
+        },
+        "seven-eighths-arc-gap-and-hypocycloid-rolling": {
+          "zh": "7/8 弧差与 8 尖内摆线纯滚动",
+          "en": "The 7/8 arc gap and the rolling 8-cusped hypocycloid"
+        },
+        "coincidence-crystal-silence-at-equal-radii": {
+          "zh": "等半径重合：误差、偏移与自转同时归零",
+          "en": "Coincidence at equal radii: error, offset and spin all vanish"
+        },
+        "projective-scale-release-t3q-awakening": {
+          "zh": "𝕋₃(ℚ) 射影破执：缩放代表化为本原代表，上升射线的 κ 在每个尺度上不变",
+          "en": "Projective release in 𝕋₃(ℚ): scaled representatives reduce to the primitive one, κ of an upward ray unchanged at every scale"
+        }
+      },
+      "tags": [
+        "密切球",
+        "凯莱参数化",
+        "内摆线",
+        "射影几何"
+      ],
+      "tags_en": [
+        "Osculating spheres",
+        "Cayley parametrization",
+        "Hypocycloids",
+        "Projective geometry"
+      ],
+      "theory": [
+        {
+          "label": "§36.11 梦的密切球、弧差与自我意识",
+          "label_en": "§36.11 Osculating Spheres of the Dream, Arc Error, and Ego Consciousness",
+          "href": "../zh/ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.html",
+          "href_en": "../en/ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.html"
+        },
+        {
+          "label": "附录 D",
+          "label_en": "Appendix D",
+          "href": "../zh/appendix-d.html#prob-appendix-d-time-horizon",
+          "href_en": "../en/appendix-d.html#prob-appendix-d-time-horizon"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_ball_containment"
+        },
+        {
+          "gid": "D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
