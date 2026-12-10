@@ -197,6 +197,12 @@ $$
 
 近极值态也受到这条分类的约束。令 $G=25B$，取 $\epsilon=89-\operatorname{Tr}(G^2)$，并令 $T$ 为 $G$ 最小十七个特征值的和。当一列可行态的 $\epsilon$ 趋于零时，紧致性保证它们到极值轨道的距离趋于零。否则其中一个收敛子列会在轨道外达到最大纯度。于是沿所有这样的序列，已有的邻域估计都适用。对于 $\epsilon>0$，$(T-\tfrac7{40}\epsilon)/\epsilon^2$ 的上极限至多为 $157/64000$。实验中的秩十三线段达到这个常数。 [邻域估计及精确有理证书](https://github.com/the-omega-institute/trureturing-experiments/pull/2459)
 
+::: {.theorem #thm-ch39-flat-five-by-five-fifth-prefix title="实平坦乘积态的前五个原始特征值" lean="D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five,D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five_of_leading_tie"}
+设 $B$ 是上述实平坦乘积态。将 $25 B$ 的特征值按从大到小排列为 $\lambda_1,\ldots,\lambda_{25}$，重数计入。前五个的和 $p_5=\sum_{j=1}^5\lambda_j$ 严格小于 $19243/1000$。若 $\lambda_1=\lambda_2$，则 $p_5\le95681/5019$。
+:::
+
+这里的原始特征值和以 $\operatorname{Tr}(25B)=25$ 为归一化约定。八元数见证的前五个特征值是 $5,4,4,4,2$，所以 $p_5=19$。找出全类的精确最大值仍是开放问题。[谱界与精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2559)
+
 若把旁观部分视为一个 $n$ 维实系统，测试条件可以加强为对该系统的任意实秩一投影都给出均匀态的读数。设 $n\ge1$，用二能级因子的两个计算基标签排列矩阵。实对称矩阵 $B$ 是满足这些实乘积统计的半正定态，当且仅当存在唯一的实反对称矩阵 $K$，使
 
 $$
@@ -880,6 +886,12 @@ $$
 **三种 64。** 细分地址有 $4^3$ 个，逐层把中央与三个角标成 $I,X,Y,Z$，便给这一坐标约定下的 $64$ 个泡利串。泡利串和矩阵单位都是复矩阵代数的基，可以线性换基。其中泡利串也是厄米算符的实基，含偶数个 $Y$ 的 $36$ 个串张成实对称子空间。在第三层，反射的奇偶障碍排除了细面到单个矩阵单位的全等变双射（[@thm-klein64-slot-symmetry]）。$8_L\times8_R$ 个双侧四元数门来自两次独立的单位选择，作用在 §39.11 的四元数载荷上。
 
 **贝尔协议的适用条件。** 在复合模型内，两个因子的单态给 $E(a,b)=-a\cdot b$，用独立的局部泡利测量可取到 CHSH 的 $2\sqrt2$。在折叠几何中实现类空分离的两胞实验仍是开放问题。它还需给出两个读数代数在各自类空区域的实现、可以独立选择的局部设置，以及保持单态关联的制备与传输规则。
+
+::: {.theorem #thm-ch39-octonion-single-singlet-herald title="八元数压缩态的单支单态预告最优概率" lean="D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression.optimal_singlet_herald"}
+取八元数乘法的标准前五坐标 Gram 态 $\rho=G_5^{\mathsf T}G_5/25$，在 $\mathbb C^5\otimes\mathbb C^5$ 上使用它。令 $A,B:\mathbb C^2\to\mathbb C^5$ 为两个局部成功收缩映射的伴随，满足 $A^\dagger A,B^\dagger B\preceq I_2$。若未归一化输出 $(A\otimes B)^\dagger\rho(A\otimes B)$ 是单态投影的倍数，则其迹至多为 $4/25$，并且存在 $A,B$ 取到此值。
+:::
+
+**有限预告模型。** 两翼共用一份上述压缩态。除这份输入外，共享量子资源为空。每翼用一个有限的固定局部仪器和预先约定的旗标接受规则，任一成功配对都须在局部修正后产生精确单态。每翼各保留两个成功旗标时，四种配对各占 $4/25$，总成功率 $16/25$ 达到锐界。单向协议也有同一锐界，此时接收方可以按发送方的旗标选择仪器，并在设置抽取前从预告记录确定接受信号。两翼在预定时刻逐轮独立抽取新设置，抽取与上游记录独立，事后再按已确定的预告汇合记录。[固定局部仪器与精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2583) · [单向协议及分离仪器](https://github.com/the-omega-institute/trureturing-experiments/pull/2594)
 
 ::: {.definition #def-ch39-world-operator-and-complementarity-circle title="有理世界算符、纯度亏损与贝尔种子的互补圆（MODEL）"}
 在给定计算基底中，世界算符 $\mathbf{\Omega}(\boldsymbol{\psi},\eta)$ 是纯种子密度矩阵经固定基捏合的结果。$\mathcal G_\Omega$ 与 $\mathcal T_\Omega$ 表示同一个线性熵，互补圆则采用上述贝尔种子和指定的 CHSH 设置。对角布居与线性熵的引力读法属于模型。

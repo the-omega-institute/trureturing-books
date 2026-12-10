@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f24f20862d7b8215edc8e88094b262bfef3c2d21",
-  "pinned_at": "2026-12-10T10:46:10Z",
+  "commit": "c477af399162a1551c3ca7e7eae42fe091b4a5b7",
+  "pinned_at": "2026-12-10T11:35:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -23040,12 +23040,25 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression.optimal_singlet_herald": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RealCompositionCompression.optimal_singlet_herald",
+      "kind": "theorem",
+      "statement_id": "sha256:e8a5b6d4da5f829c58a5a369e91d2a82eb2009e5fd8e1a127525be09f19cecb9",
+      "line": 549,
+      "signature": "theorem optimal_singlet_herald : let input",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression.sharp_compression_purity": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RealCompositionCompression.sharp_compression_purity",
       "kind": "theorem",
-      "statement_id": "sha256:aa3f78ac348eb5c704cd88396897617257145938442ca75110d34160bd82d7c0",
-      "line": 247,
+      "statement_id": "sha256:e8a5b6d4da5f829c58a5a369e91d2a82eb2009e5fd8e1a127525be09f19cecb9",
+      "line": 249,
       "signature": "theorem sharp_compression_purity : IsGreatest {q : ℝ | ∃ G : Factor, NormComposing G ∧ ((compression G) * (compression G)).trace = q} (89 / 625)",
       "axioms": [
         "Classical.choice",
@@ -37733,6 +37746,32 @@
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 265,
       "signature": "theorem rank_two_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram a b c d z).rank = 2 ↔ a = c ∧ b = d ∧ a ^ 2 + b ^ 2 = 1 ∧ z = -1"
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five",
+      "kind": "theorem",
+      "statement_id": "sha256:b129cf4a2566ef3b39b9120c2bd6de215eaf6cc0ba27f2509c21cec5d815f8ad",
+      "line": 328,
+      "signature": "theorem raw_flat_five_by_five_prefix_five (C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hC : C.PosSemidef) (hflat : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (x ⬝ᵥ x) * (y ⬝ᵥ y)) : (∑ i : Fin 5, hC.isHermitian.eigenvalues₀ (Fin.castLE (by decide) i)) < 19243 / 1000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five_of_leading_tie": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five_of_leading_tie",
+      "kind": "theorem",
+      "statement_id": "sha256:b129cf4a2566ef3b39b9120c2bd6de215eaf6cc0ba27f2509c21cec5d815f8ad",
+      "line": 335,
+      "signature": "theorem raw_flat_five_by_five_prefix_five_of_leading_tie (C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hC : C.PosSemidef) (hflat : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (x ⬝ᵥ x) * (y ⬝ᵥ y)) (htie : hC.isHermitian.eigenvalues₀ ⟨0, by decide⟩ = hC.isHermitian.eigenvalues₀ ⟨1, by decide⟩) : (∑ i : Fin 5, hC.isHermitian.eigenvalues₀ (Fin.castLE (by decide) i)) ≤ 95681 / 5019",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram.complete_corank_two": {
       "module": "D5/S3/Quantum/Information/GramGeometry/WeightedCycleGram",
