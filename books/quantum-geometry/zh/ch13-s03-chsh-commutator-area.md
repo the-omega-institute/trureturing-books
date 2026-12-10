@@ -97,7 +97,7 @@ $$
 **一侧的两次提问重合，S 就越不过 2。** Alice 的两支实线箭头重合在 $Z$ 上，她那块品红面积缩成一条线，量尺上品红的刻度落到 $2$，与经典上界的虚线重合；时间轴转动 Bob 的一对虚线箭头，琥珀色的横线按 $2\cos\varphi$ 起落，最高只碰到 $2$；图停在 $\varphi = -40^\circ$，横线在 $2\cos 40^\circ \approx 1.53$，品红的刻度在它上方（[@cor-chsh-local-commuting-collapse]）。
 :::
 
-**两侧面积都只张开一部分。** 回到单比特：设 Alice 两轴的夹角为 $\alpha$、Bob 两轴的夹角为 $\beta$，则 $\norm{\vv{a}_0 \times \vv{a}_1} = \sin\alpha$，$\norm{\vv{b}_0 \times \vv{b}_1} = \sin\beta$。泡利方向算子 $\vv{u}\cdot\vv{\sigma}$ 的特征值是 $\pm\norm{\vv{u}}$，所以由上面的手算公式，$C$ 只有两个特征值 $\pm 4\sin\alpha\sin\beta$（手工推导）。换位子项只取一对相反的值，这正是下面这条命题的前提。
+**两侧面积都只张开一部分。** 回到单比特：设 Alice 两轴的夹角为 $\alpha$、Bob 两轴的夹角为 $\beta$，则 $\norm{\vv{a}_0 \times \vv{a}_1} = \sin\alpha$，$\norm{\vv{b}_0 \times \vv{b}_1} = \sin\beta$。泡利方向算子 $\vv{u}\cdot\vv{\sigma}$ 的特征值是 $\pm\norm{\vv{u}}$，所以由上面的手算公式，$C$ 的实谱包含于 $\{N,-N\}$，其中 $N=4\sin\alpha\sin\beta$。当 $N>0$ 时两值都出现，当 $N=0$ 时两值重合。下面的命题要求 $0<N<4$，因此在这个双比特模型中，两侧的轴都不能共线，且至少一侧的两轴不正交。
 
 ::: {.proposition #prop-chsh-four-point-spectrum title="换位子项的谱落在 ±N 上时 CHSH 算子的实谱落在四个平方根上" lean="D5/S3/QuantumBounds/CHSHSpectrum.chsh_spectrum"}
 设 $N \in \mathbb{R}$ 满足 $0 < N < 4$；$m, n$ 为有限可判等指标类型，$A_0, A_1 \in M_m(\mathbb{C})$ 与 $B_0, B_1 \in M_n(\mathbb{C})$ 均为厄米矩阵且平方为单位阵；$S$ 与 $C$ 同 [@prop-landau-area-square]：
@@ -120,10 +120,38 @@ $$
 源码先证 $S$ 是厄米矩阵：厄米矩阵的克罗内克积仍是厄米的（私有引理 `hermitian_kronecker`），厄米矩阵的和与差也是。于是 $S$ 的实谱恰好是它的特征值集合。任取特征值 $x$：由谱的幂映射（Mathlib 的 `spectrum.pow_mem_pow`），$x^2$ 属于 $S^2$ 的谱；由 [@prop-landau-area-square]，$S^2 = 4 \cdot 1 + C$，标量平移把谱整体平移（`spectrum.add_mem_add_iff`），故 $x^2 - 4$ 属于 $C$ 的谱。按假设 $x^2 - 4 = N$ 或 $x^2 - 4 = -N$，即 $x^2 = 4 + N$ 或 $x^2 = 4 - N$；两数都为正，所以 $x$ 是对应平方根的正值或负值。完整证明由 Lean 内核检查。
 :::
 
-这条命题有两处要读准。其一，它只给包含关系：$S$ 的特征值逃不出这四个点，但它没有说四个点都会出现。其二，前提是严格的 $0 < N < 4$。单比特情形 $N = 4\sin\alpha\sin\beta$，前提等于说两侧都不共线、且两侧不同时正交；两侧都正交时 $N = 4$，落在命题之外。那时手算得 $S^2$ 的特征值为 $8, 8, 0, 0$（下一节 [@cor-fixed-chsh-tsirelson] 的证明对固定算子算出的也是这组值），$S$ 的谱为 $\{2\sqrt{2}, -2\sqrt{2}, 0\}$。
+上面的命题在两点谱假设和严格条件 $0<N<4$ 下给出谱的包含关系。下面的扇区论证进一步确定哪些特征值出现、各有几重，并处理两个端点。
+
+#### 换位子谱扇区的维数 {#sec-chsh-sector-multiplicity}
+
+::: {.theorem #thm-chsh-sector-multiplicities title="CHSH 谱的精确重数" lean="D5/S3/QuantumBounds/CHSHSectorMultiplicity.areaSpectrumBounds D5/S3/QuantumBounds/CHSHSectorMultiplicity.sectorDimension D5/S3/QuantumBounds/CHSHSectorMultiplicity.rootsOfArea D5/S3/QuantumBounds/CHSHSectorMultiplicity.lowerEndpoint D5/S3/QuantumBounds/CHSHSectorMultiplicity.zeroSectorTrace D5/S3/QuantumBounds/CHSHSectorMultiplicity.twoPointMultiplicity"}
+对上述四个厄米对合算子，记总维数为 $D$。令 $d(c)$ 与 $m(s)$ 分别表示 $C$ 在 $c$ 处和 $S$ 在 $s$ 处的复特征空间维数。
+
+- $C$ 实谱中的每个值都在 $[-4,4]$ 内。对 $c>-4$，令 $r=\sqrt{4+c}$，则 $r$ 与 $-r$ 的重数之和为 $d(c)$。若 $c\ne0$ 且 $c$ 在谱中，两个根均出现，重数各为 $d(c)/2$。
+- $C$ 在 $-4$ 处的特征空间为 $\ker S$。在 $c=0$ 的扇区，重数差 $m(2)-m(-2)$ 等于 $\operatorname{Re}\Tr(S)/2$。
+- 若 $C$ 的实谱包含于 $\{N,-N\}$ 且 $0<N\le4$，则 $s^2=4+N$ 或 $s^2=4-N$ 的每个非零实根的重数均为 $D/4$。当 $N=4$ 时，零根的重数为 $D/2$。
+:::
+
+记 $E_M(x)=\ker(M-xI)$ 为 $M$ 的复特征空间，并令 $d(c)=\dim E_C(c)$、$m(s)=\dim E_S(s)$。由 [@prop-landau-area-square]，$C=S^2-4I$。厄米矩阵 $S$ 有一组标准正交特征基，同一组基也把 $C$ 对角化。
+
+令 $K=[A_0,A_1]$、$L=[B_0,B_1]$、$P=K\otimes_{\mathrm K} I$、$Q=I\otimes_{\mathrm K} L$。由各算子的平方等于单位阵可得 $A_jK=-KA_j$、$B_jL=-LB_j$（$j=0,1$），进而有 $PS=-SP$、$QS=-SQ$ 和 $PQ=QP=-C$。当 $s^2\ne 4$ 时，乘以 $P$ 给出 $E_S(s)$ 到 $E_S(-s)$ 的同构，其逆是在目标空间上乘以 $-Q/(s^2-4)$。仅用 $A_0^2=I$ 即可证明 $A_0\otimes_{\mathrm K}I$ 是交换 $E_C(c)$ 与 $E_C(-c)$ 的对合算子，所以 $d(c)=d(-c)$。对 $C$ 实谱中的任意 $c$，平方恒等式给出 $c\ge -4$，再由符号对称性得 $c\le 4$。
+
+当 $c>-4$ 时，取 $r=\sqrt{4+c}$。每个 $v\in E_C(c)$ 唯一分解为 $(v+Sv/r)/2\in E_S(r)$ 与 $(v-Sv/r)/2\in E_S(-r)$ 之和，故 $m(r)+m(-r)=d(c)$。若 $c\ne 0$，符号交换使两者的重数各为 $d(c)/2$。特别地，若 $0<c<4$ 出现在 $C$ 的谱中，则四个根 $\pm\sqrt{4+c}$、$\pm\sqrt{4-c}$ 都出现，且重数相等。在 $c=-4$ 处，由 $\|Sv\|^2=\langle v,S^2v\rangle$ 得 $E_C(-4)=\ker S$，所以 $m(0)=d(4)$，而 $m(2\sqrt 2)=m(-2\sqrt 2)=d(4)/2$。
+
+在 $c=0$ 扇区，$m(2)+m(-2)=d(0)$。其余扇区的特征值成对抵消或为零，所以对迹的贡献为零。于是
+$$
+m(2)-m(-2)=\frac{\operatorname{Re}\Tr S}{2},\qquad
+m(\pm2)=\frac{d(0)}{2}\pm\frac{\operatorname{Re}\Tr S}{4}.
+$$
+因此，维数 $d(c)$ 与 $\Tr S$ 的实部确定了带重数的谱。要从局部观测量计算迹，先用 `Matrix.trace_add` 和 `Matrix.trace_sub` 展开四项，再逐项使用 `Matrix.trace_kronecker`，最后提取公因子，得到 $\Tr S=\Tr A_0(\Tr B_0+\Tr B_1)+\Tr A_1(\Tr B_0-\Tr B_1)$。若四个观测量都是单位阵，则 $C=0$、$S=2I$，在任意总维数 $D$ 下都有 $m(2)=D$、$m(-2)=0$。若改取 Bob 的两个观测量均为 $-I$，则 $S=-2I$。
+
+在两点谱假设 $\operatorname{spectrum}_{\mathbb R}C\subseteq\{N,-N\}$、$0<N\le 4$ 下，两个扇区张成整个空间，各有维数 $D/2$。当 $0<N<4$ 时，四个根各有重数 $D/4$。当 $N=4$ 时，零的重数为 $D/2$，$\pm2\sqrt 2$ 各有重数 $D/4$。若 $D>0$，这些重数保证相应特征值都出现。若 $D=0$，各维数均为零，谱为空。由厄米矩阵的特征基公式 `Matrix.IsHermitian.charpoly_eq`，按上述重数将各特征值 $s$ 对应的因子 $X-s$ 相乘，即得特征多项式。两对根给出的二次因子分别是 $X^2-(4+N)$ 和 $X^2-(4-N)$，后者在 $N=4$ 时为 $X^2$。当 $D>0$ 时，外侧两个非零根的重数表明 $D$ 能被 $4$ 整除。由此得到 $\chi_S(X)=((X^2-4)^2-N^2)^{D/4}$，而 $D=0$ 时空积为 $1$。
+
+
+Valcarce、Zivy、Sangouard 和 Sekatski 的 CHSH 分析给出了双比特的根。Kaniewski 用 Jordan 引理把厄米对合算子对约化成至多二维的块。这里的论证直接在换位子特征空间上确定重数。[Valcarce 等](https://doi.org/10.1103/PhysRevResearch.4.013049) · [Kaniewski](https://doi.org/10.1103/PhysRevResearch.2.033420)
 
 ::: {.figure src="ch13-spectrum"}
-**CHSH 算子的谱只随面积参数 $N$ 走。** 四条品红的曲线是 $\pm\sqrt{4 + N}$ 与 $\pm\sqrt{4 - N}$：$N = 0$ 时汇成暗色虚线上的 $\pm 2$，$N$ 增大时外侧两条张向 $\pm 2\sqrt{2}$，内侧两条收向 $0$。实心点是下例表中 $N = 1, 2, 3$ 三行的谱（$N = 3$ 处是 $\pm\sqrt{7}$ 与 $\pm 1$），落在 [@prop-chsh-four-point-spectrum] 的四个点上；两端的空心点超出命题的前提 $0 < N < 4$，$N = 0$ 由 [@cor-chsh-local-commuting-collapse] 与 $\lambda^2 = 4$ 的手工推导给出，$N = 4$ 由 [@prop-landau-area-square] 手算。
+**双比特 CHSH 的根随面积参数变化。** 四条品红曲线为 $\pm\sqrt{4+N}$ 与 $\pm\sqrt{4-N}$。当 $0<N<4$ 时，双比特算例中四个根各出现一次。当 $N=0$ 时，根汇合为 $\pm2$，这里的无迹泡利观测量使两者各有两重。当 $N=4$ 时，内侧两根汇合为两重的零，外侧两根各出现一次。
 :::
 
 ::: {.example #ex-chsh-spectrum-angle-table title="五组夹角下的面积参数 N、CHSH 谱与贝尔态上的期望值"}
@@ -145,15 +173,15 @@ $$
 
 五组夹角汇总如下。末列按 $\langle S\rangle_{\Phi^+} = 1 + \cos\beta + \cos\alpha - \cos(\alpha + \beta)$ 计算，数值四舍五入到四位小数：
 
-| $\alpha$ | $\beta$ | $N = 4\sin\alpha\sin\beta$ | $S$ 的谱 | 冻结依据 | $\langle S\rangle_{\Phi^+}$ |
+| $\alpha$ | $\beta$ | $N = 4\sin\alpha\sin\beta$ | $S$ 的谱 | 重数依据 | $\langle S\rangle_{\Phi^+}$ |
 | :---: | :---: | :---: | :--- | :--- | :---: |
-| $0^\circ$ | $60^\circ$ | $0$ | $\pm 2$（各两重） | [@cor-chsh-local-commuting-collapse] | $2$ |
-| $30^\circ$ | $30^\circ$ | $1$ | $\pm\sqrt{5} \approx \pm 2.2361$，$\pm\sqrt{3} \approx \pm 1.7321$ | [@prop-chsh-four-point-spectrum] | $\frac{1}{2} + \sqrt{3} \approx 2.2321$ |
-| $60^\circ$ | $60^\circ$ | $3$ | $\pm\sqrt{7} \approx \pm 2.6458$，$\pm 1$ | [@prop-chsh-four-point-spectrum] | $\frac{5}{2} = 2.5$ |
-| $90^\circ$ | $30^\circ$ | $2$ | $\pm\sqrt{6} \approx \pm 2.4495$，$\pm\sqrt{2} \approx \pm 1.4142$ | [@prop-chsh-four-point-spectrum] | $\frac{3}{2} + \frac{\sqrt{3}}{2} \approx 2.3660$ |
-| $90^\circ$ | $90^\circ$ | $4$ | $\pm 2\sqrt{2} \approx \pm 2.8284$，$0$（两重） | 无（$N = 4$ 超出命题前提；由 [@prop-landau-area-square] 手算） | $2$ |
+| $0^\circ$ | $60^\circ$ | $0$ | $\pm 2$（各两重） | [§13.3](#sec-chsh-sector-multiplicity) | $2$ |
+| $30^\circ$ | $30^\circ$ | $1$ | $\pm\sqrt{5} \approx \pm 2.2361$，$\pm\sqrt{3} \approx \pm 1.7321$ | [§13.3](#sec-chsh-sector-multiplicity) | $\frac{1}{2} + \sqrt{3} \approx 2.2321$ |
+| $60^\circ$ | $60^\circ$ | $3$ | $\pm\sqrt{7} \approx \pm 2.6458$，$\pm 1$ | [§13.3](#sec-chsh-sector-multiplicity) | $\frac{5}{2} = 2.5$ |
+| $90^\circ$ | $30^\circ$ | $2$ | $\pm\sqrt{6} \approx \pm 2.4495$，$\pm\sqrt{2} \approx \pm 1.4142$ | [§13.3](#sec-chsh-sector-multiplicity) | $\frac{3}{2} + \frac{\sqrt{3}}{2} \approx 2.3660$ |
+| $90^\circ$ | $90^\circ$ | $4$ | $\pm 2\sqrt{2} \approx \pm 2.8284$，$0$（两重） | [§13.3](#sec-chsh-sector-multiplicity) | $2$ |
 
-“冻结依据”一栏只说明哪条冻结结论把谱限制在所列的点上（第一行还要接上前面 $\lambda^2 = 4$ 那段手工推导）；所列的点是否都出现、出现几重，以及末列，都是手工推导，并经数值核对。谱只通过 $N$ 依赖两个夹角；只要两侧面积都不为零，最大特征值 $\sqrt{4 + N}$ 就超过 $2$。末行的谱已经顶到 $2\sqrt{2}$，贝尔态上的期望值却只有 $2$：Bob 的十字架摆错了位置。怎么摆，是下一节 $45^\circ$ 的问题。
+各重数由上面的扇区维数给出。泡利观测量的迹为零，所以 $N=0$ 时迹公式给出正负各两重。末列由贝尔态的关联公式得到。当 $N>0$ 时，最大特征值 $\sqrt{4+N}$ 超过 $2$。末行的最大特征值达到 $2\sqrt{2}$，而贝尔态上的期望值仍为 $2$。下一节通过旋转 Bob 的轴达到这个上界。
 :::
 
 ::: {.viz src="chsh-dial" preset="sixty" height="500"}
