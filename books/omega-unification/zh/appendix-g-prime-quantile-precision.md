@@ -530,3 +530,91 @@ $$
  =\mathcal C_T^{\mathrm{finite}}.
 $$
 对于下极限，沿 $r_n\downarrow0$ 取独立模型的下确界逼近序列，尖锐上界给出共同的 $C_0$。固定 $R$，由于其实际截断处的最小矩也给出带宽至少为 $A$，修复核具有有界实际截断偏移。有界偏移定理给出归一化代价收敛的子序列，极限值至少为 $\mathcal C_T^{\mathrm{finite}}$。故 $\mathcal C_T^{\mathrm{finite}}\le e^{C_1e^{-R/6}}\liminf I_T^{\rm ind}(r)/S(r)$，再令 $R\to\infty$。反之，每对有限能量可行边界修正在全部充分小的 $r$ 上有恢复族，其极限系数等于最小允许截断偏移处的变分值。对这些值取下确界，得到不限带宽的上极限。两模型的下确界之差已有 $O(\log(1/r))$ 界，故共享模型的结论亦成立。边界变分下确界是否取到以及 $T\to\infty$ 时的行为是独立问题。
+
+## 半积分坐标与紧能量预算 {#ou-zeta-boundary-control}
+
+齐次半轴能量具有因果表示。对于支撑在正半轴上的复函数 $z$，记
+$$
+ (\mathcal I z)(y)=\frac1{\sqrt\pi}\int_0^y\frac{z(t)}{\sqrt{y-t}}\,dt\quad(y>0),
+ \qquad \mathcal I z=0\quad(y<0).
+$$
+此映射是从 $L^2(0,\infty)$ 到 $\mathcal X$ 的等距双射，$E(\mathcal I z)=\|z\|_2^2$。确实，核 $e^{-\epsilon y}\mathbf1_{y>0}/\sqrt{\pi y}$ 的 Fourier 乘子为 $(\epsilon+i\xi)^{-1/2}$。由 Plancherel，其卷积能量为 $\int |\xi|(\epsilon^2+\xi^2)^{-1/2}|\mathcal F z(\xi)|^2\,d\xi$。能量乘子 $\sqrt{|\xi|}(\epsilon+i\xi)^{-1/2}$ 有界且几乎处处收敛。由控制收敛，这些卷积形成能量 Cauchy 序列，极限能量为 $\|z\|_2^2$。Hardy 不等式给出 $\mathcal X$ 的完备性，因为能量 Cauchy 序列局部 $L^2$ 收敛，且对差应用 Fatou 即得能量收敛。局部 Young 估计将极限识别为 $\mathcal I z$。对 $h\in C_c^\infty(0,\infty)$ 取 $z=\mathcal I h'$，由于 $\int h'=0$，其尾部为 $O(y^{-3/2})$，故在 $L^2$ 中。Beta 积分给出 $\mathcal I^2h'=\int_0^y h'(t)\,dt=h$。由此类 $h$ 的能量稠密性及等距像的闭性得到满射性。
+
+由于 $\mathcal I1=2\sqrt{y/\pi}$，对任意复函数 $z_\pm\in L^2(0,\infty)$ 写 $h_\pm=\sqrt c\,\mathcal I z_\pm$、$P_\pm=\sqrt c\,\mathcal I(1+z_\pm)$。置 $B=\|z_+\|_2^2+\|z_-\|_2^2$，以及
+$$
+ R_z(v)=\int_{\substack{x,t\ge0\\x+t\le v}}(1+z_+(x))\overline{(1+z_-(t))}\,dx\,dt
+ \quad(v\ge0),\qquad R_z(v)=0\quad(v<0).
+$$
+Fubini 与中间卷积变量上的 Beta 积分给出 $Q_h=cR_z$。由于局部 $L^2$ 可积性，绝对积分在紧区间上有限。因此不限带宽的固定高度系数恰为
+$$
+ \mathcal C_T^{\rm finite}=\frac1{\pi c^2}\inf_{\substack{z_\pm\in L^2(0,\infty)\\R_z\ {\rm real}}}
+ e^{B/2}\mathcal V_T(e^{-v/2}|R_z(v)|).
+$$
+展开三角域积分，对两个线性项及一个二次项应用 Cauchy–Schwarz，得
+$$
+ |R_z(v)-v^2/2|\le\sqrt{2B/3}\,v^{3/2}+(B/2)v.
+$$
+
+若完整核形各自延迟 $s_\pm\ge0$，对应控制量在 $0<y<s_\pm$ 为 $-1$，之后为 $z_\pm(y-s_\pm)$。其无量纲能量各增加 $s_\pm$，而卷积延迟 $S=s_++s_-$。加权范数乘以 $e^{-S/2}$，因为在积分中换元 $v'=v-S$ 只改变两个自由相位。故目标值完全不变。相同论证用于单个核形，给出 $E(P(\cdot-s)-b\sqrt{y_+})=E(P-b\sqrt{y_+})+cs$，并得到延迟修正与纯延迟修正正交。
+
+令 $m_T(B_0)$ 为在 $B\le B_0$ 且输出实值的所有控制对中 $\mathcal V_T(e^{-v/2}|R_z|)$ 的极小值。此值存在。在有界控制球内弱收敛时，$R_z(v)$ 的各线性项均收敛，其双线性项由正方形 $[0,v]^2$ 上核为 $\mathbf1_{x+t\le v}$ 的 Hilbert–Schmidt 积分算子的紧性也收敛。这些核随 $v$ 在紧区间上以 Hilbert–Schmidt 范数连续，线性核也以 $L^2$ 范数连续。因此收敛局部一致且保持实值。上述多项式包络给出加权输出在 $L^1$ 中收敛。范数 $\mathcal V_T$ 对非负权重的此范数是 $2$-Lipschitz 的，由弱紧性得到极小值。对于每个这样的控制对，$R_z(v)/v^2\to1/2$。自由相位平均给出 $w\ge0$ 时 $\mathcal V_T(w)\ge(8/\pi^2)\int w$，故极小值为正。任何极小化者必须用满预算 $B_0$，否则增加精确延迟可降低范数且仍可行。
+
+置 $g_T(B_0)=e^{B_0/2}m_T(B_0)$。给极小化者增加延迟知 $g_T$ 单调不增。弱紧性给出关于 $B_0$ 的右连续性。对 $B_0>0$ 的左连续性，将 $z_\pm(y)$ 替为 $z_\pm(y/\lambda)$，令 $\lambda$ 从下方趋于一。此时能量乘以 $\lambda$，且 $R_{z_\lambda}(v)=\lambda^2R_z(v/\lambda)$，保持实值。包络与局部连续性给出加权收敛。零预算处由展开界得到连续性。因此 $g_T$ 连续，且
+$$
+ \pi c^2\mathcal C_T^{\rm finite}=\lim_{B_0\to\infty}g_T(B_0).
+$$
+不限能量的下确界取到当且仅当 $g_T$ 在有限能量处达到其极限值，此后保持常数。并且截断约化引理给出指数误差估计。固定 $R$，取约化后的近极小化者，其极限偏移 $\delta\le B_R=R+C_1e^{-R/6}$ 且归一化代价至多为 $e^{C_1e^{-R/6}}\mathcal C_T^{\rm finite}$。其极限控制的能量预算 $B\le\delta$，将截断代价替为精确端点能量只会降低目标值。将它们延迟至用满 $B_R$，得
+$$
+ \mathcal C_T^{\rm finite}\le\frac{g_T(B_R)}{\pi c^2}
+ \le e^{C_1e^{-R/6}}\mathcal C_T^{\rm finite}.
+$$
+由单调性及取 $R=B_0-1$，相对误差 $O(e^{-B_0/6})$ 推广至全部充分大的预算，于是得到收敛的紧变分问题序列。
+
+仅去除精确延迟并不能推出全局紧性。核形在 $(0,s)$ 上几乎处处为零当且仅当其控制在此区间等于 $-1$，因为连续应用两次 $\mathcal I$ 后对原函数求导即可。此类延迟可在不改变目标值的情况下去除。然而，若 $P_\pm$ 的最大精确延迟为零，将二者皆替为 $(1-\theta)P_\pm(\cdot-s)+\theta P_\pm$，其中 $\theta=e^{-s}$，新核形仍具有零最大精确延迟。对应卷积为 $(1-\theta)^2R_z(\cdot-2s)+2\theta(1-\theta)R_z(\cdot-s)+\theta^2R_z$，保持实值。由范数恒等式及 Cauchy–Schwarz，其控制能量为 $B+2s+O(\theta(B+s))$。加权范数除以 $e^{-s}\mathcal V_T(e^{-v/2}|R_z|)$ 后趋于一，由三角不等式、反向形式及相位平移不变性，相对误差为 $O(\theta+\theta e^{s/2}+\theta^2e^s)$。沿任意极小化序列取 $s\ge B+j$，即使去除了所有精确延迟，仍可得到能量发散的极小化序列。全局取值性是独立问题。
+
+## 精确的非负 Laplace 极值 {#ou-zeta-nonnegative-laplace}
+
+对实非负 $P(y)=b\sqrt{y_+}+h(y)$ 且 $h\in\mathcal X$，置 $L(P)=\int_0^\infty e^{-y/2}P(y)\,dy$、$L_0=b\sqrt{2\pi}=\sqrt{8c}$、$L_*=L_0/2$。给定 $L>0$ 的精确能量极小值为
+$$
+ \min_{P\ge0,\ L(P)=L} E(h)=
+ \begin{cases}
+ c(1+2\log(L_*/L)),&0<L\le L_*,\\
+ (L-L_0)^2/2,&L\ge L_*.
+ \end{cases}
+$$
+每个固定 $L$ 的极小化者唯一。特别地，$e^{E(h)/(2c)}L(P)$ 的极小值为 $\sqrt{2ec}$，等号恰由以下核形的非负延迟给出
+$$
+ P_*(y)=b\sqrt y\left[1-\int_0^1 e^{-y(1-v^2)/2}\,dv\right]\quad(y>0),
+ \qquad P_*(y)=0\quad(y\le0).
+$$
+
+证明使用半积分坐标 $P=\sqrt c\,\mathcal I(1+z)$，其中 $z$ 为实函数。记正半轴上的 $\psi(y)=e^{-y/2}$。半积分核在 $1/2$ 处的 Laplace 变换是 $\sqrt2$，故
+$$
+ L(P)=L_0+\sqrt{2c}\int_0^\infty \psi(y)z(y)\,dy,\qquad
+ E(h)=c\|z\|_2^2.
+$$
+因为 $\psi$ 的范数为一，Cauchy–Schwarz 保证绝对 Fubini。并且 $L(P)>0$，因为 $P=0$ 将推出 $z=-1$ 处处成立。对 $L\ge L_*$，由 Cauchy–Schwarz 得所述能量下界，仅当 $z=[(L-L_0)/\sqrt{2c}]\psi$ 时取等。其系数至少为 $-1$，故 $1+z\ge0$ 且 $P\ge0$。在 $L=L_*$ 得 $z_*=-\psi$。对 $1-\psi$ 取半积分并换元 $t=y(1-v^2)$，得到所述 $P_*$，能量为 $c$，Laplace 值为 $L_*$。
+
+对 $0<L<L_*$，令 $s=2\log(L_*/L)>0$，在 $(0,s)$ 上置 $z_s=-1$，在 $y>s$ 时置 $z_s(y)=-e^{-(y-s)/2}$。它给出 $P_s=P_*(\cdot-s)$、所需 Laplace 值及能量 $c(1+s)$。对于同一 $L$ 的任意竞争实控制 $z$，有 $\langle\psi,z-z_s\rangle=0$，故
+$$
+ \langle z_s,z-z_s\rangle
+ =\int_0^s [e^{(s-y)/2}-1](1+z(y))\,dy\ge0.
+$$
+此不等式使用完整正性约束 $P\ge0$，该约束未必推出 $1+z\ge0$。为证之，记 $\mathcal I_{s-}$ 为 $(0,s)$ 上的右侧半积分，即 $(\mathcal I_{s-}f)(y)=\pi^{-1/2}\int_y^s f(t)/\sqrt{t-y}\,dt$。权重 $w(y)=e^{(s-y)/2}-1$ 满足 $w=\mathcal I_{s-}\eta$，其中 $\eta=\mathcal I_{s-}(-w')\ge0$，由 Beta 积分及 $w(s)=0$ 即得。由 Fubini，最后的积分等于 $\int_0^s \eta(y)(\mathcal I(1+z))(y)\,dy\ge0$。所有这些配对均在有界区间上，核可积、控制局部平方可积且 $\eta$ 有界。展开平方范数得 $E(h)\ge E(h_s)+c\|z-z_s\|_2^2$。特别地 $E(h)\ge E(h_s)$，仅在 $z=z_s$ 时取等。这证明了两个分支。在第一分支 $0<L\le L_*$ 上，指数 Laplace 目标值为常数。对 $L\ge L_*$，其对数为 $(L-L_0)^2/(4c)+\log L$，导数为 $(L-L_*)^2/(2cL)$，当 $L>L_*$ 时严格为正。由此得到全部等号情形。
+
+对两个非负核形，Tonelli 给出 $\int_0^\infty e^{-v/2}Q_h(v)\,dv=L(P_+)L(P_-)$，因此
+$$
+ \min_{P_\pm\ge0}e^{(E(h_-)+E(h_+))/(2c)}\int_0^\infty e^{-v/2}Q_h(v)\,dv=2ec,
+$$
+等号恰由 $P_*$ 的两个独立延迟给出。因此由相位平均，非负核形系数的下界为 $16e/(\pi^3c^2)$。控制坐标还给出对完整固定高度系数的更精确上界。取 $z_\pm=-e^{-y/2}$，记标准值 $R_0(v)=v^2/2$，则 $R_z=R_0*k$，其中对 $v\ge0$ 有 $k(v)=v e^{-v/2}/4$（否则为零），因为 $1-e^{-y/2}$ 是正半轴常数函数与 $(1/2)e^{-y/2}$ 的卷积。因此 $e^{-v/2}R_z=(e^{-v/2}R_0)*(e^{-v/2}k)$。对非负可积 $a,k$，自由相位平移恒等式及对平移平均给出 $\mathcal V_T(a*k)\le\|k\|_1\mathcal V_T(a)$。此处 $\|e^{-v/2}k\|_1=1/4$ 且 $B=2$，故
+$$
+ \mathcal C_T^{\rm finite}\le\frac e4 C_T^{\rm can}
+ =\frac{2eH_T}{\pi c^2}.
+$$
+两个非负核形由最小偏移 $\delta=2$ 的对称恢复构造实现。其修正 $h_*=P_*-b\sqrt{y_+}$ 介于 $-b\sqrt{y_+}$ 与零之间。将 $-h_*/b$ 乘以紧截断窗及严格障碍因子 $1-1/j$，给出前节的非负因子见证，且在能量中收敛。对于恢复所得的精确矩 Schwartz 核族，一致边界多项式包络与不含正弦因子的素数定理给出素数振幅除以 $S(r)$ 后趋于 $e\,c^{-3}\int e^{-v/2}Q_h(v)dv=2e/c^2$。每个实际正弦差至多为二，高阶素数幂对于全部端点一致贡献 $O(\log A)$，故
+$$
+ \limsup_{r\downarrow0}\frac{\sup_{T\ge1}I_T^m(r)}{S(r)}
+ \le \frac{4e}{\pi c^2}
+ =\frac e4\,\frac{16}{\pi c^2}.
+$$
+Laplace 极小值导出的下界适用于非负核形子类。该子类的固定高度最优值是否等于完整复数最优值仍是开放问题。
