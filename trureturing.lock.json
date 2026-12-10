@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c477af399162a1551c3ca7e7eae42fe091b4a5b7",
-  "pinned_at": "2026-12-10T11:35:27Z",
+  "commit": "486f4d7794f8ed8f61ffbf3808e458bbb26a7646",
+  "pinned_at": "2026-12-10T12:13:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,7 +2553,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturation",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturation.weighted_anchor_share_saturation",
       "kind": "theorem",
-      "statement_id": "sha256:ab58719948c44139e36ce74f6ad51f8f16a9b0c247d5e32f12a2ba0e1e56fc91",
+      "statement_id": "sha256:5219e5c34eb7b26e0e8bde98392c51fc8c85d96f94bd5ce58382be768065c9ab",
       "line": 648,
       "signature": "theorem weighted_anchor_share_saturation : anchorShareSaturationTolerance ∈ Ioo (0 : ℝ) 1 ∧ ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → let cost",
       "axioms": [
@@ -18431,8 +18431,8 @@
       "module": "D5/S3/Geometry/Rotations/TwoAxisPaidRotation",
       "name": "D5.S3.Geometry.Rotations.TwoAxisPaidRotation.aba_iff",
       "kind": "theorem",
-      "statement_id": "sha256:cf4a1cd0c78593a4ae99d7d5f0e74272d6389404fdc0ca9305bbd29a349236f5",
-      "line": 170,
+      "statement_id": "sha256:b6c991a75fa2c7a64efd106151b590d8f43cd493b6cbb1dbdd43a12e591e96c2",
+      "line": 152,
       "signature": "theorem aba_iff {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : ⟪a, b⟫_ℝ ^ 2 < 1) (R : Orthogonal) (hR : determinant R = 1) : (∃ T S U : Orthogonal, T ∈ axisCircle a ∧ S ∈ axisCircle b ∧ U ∈ axisCircle a ∧ T * S * U = R) ↔ 2 * ⟪a, b⟫_ℝ ^ 2 - 1 ≤ ⟪a, R a⟫_ℝ",
       "axioms": [
         "Classical.choice",
@@ -18444,8 +18444,8 @@
       "module": "D5/S3/Geometry/Rotations/TwoAxisPaidRotation",
       "name": "D5.S3.Geometry.Rotations.TwoAxisPaidRotation.second_axis_count",
       "kind": "theorem",
-      "statement_id": "sha256:cf4a1cd0c78593a4ae99d7d5f0e74272d6389404fdc0ca9305bbd29a349236f5",
-      "line": 287,
+      "statement_id": "sha256:b6c991a75fa2c7a64efd106151b590d8f43cd493b6cbb1dbdd43a12e591e96c2",
+      "line": 269,
       "signature": "theorem second_axis_count {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : ⟪a, b⟫_ℝ ^ 2 < 1) (R : Orthogonal) (hR : determinant R = 1) : let n",
       "axioms": [
         "Classical.choice",
@@ -18470,24 +18470,24 @@
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.moving_axis_invariance",
       "kind": "theorem",
-      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
-      "line": 369,
+      "statement_id": "sha256:59e6d10a35f7d1cd552a0717c1aae17583b0d0b8795d7834911991fe271eb91d",
+      "line": 374,
       "signature": "theorem moving_axis_invariance {Y : Type*} (F : (Space × Space) → Y) (p : Space × Space) (a b : Space) (hab : ⟪a, b⟫_ℝ ^ 2 < ‖a‖ ^ 2 * ‖b‖ ^ 2) (hlocal : ∀ (O : Orthogonal), determinant O = 1 → ∀ (T : Orthogonal), (T ∈ axisCircle (O a) ∨ T ∈ axisCircle (O b)) → F (rotatePair T (rotatePair O p)) = F (rotatePair O p)) (R : Orthogonal) (hR : determinant R = 1) : F (rotatePair R p) = F p"
     },
     "D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word": {
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.two_axis_finite_word",
       "kind": "theorem",
-      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
-      "line": 327,
+      "statement_id": "sha256:59e6d10a35f7d1cd552a0717c1aae17583b0d0b8795d7834911991fe271eb91d",
+      "line": 332,
       "signature": "theorem two_axis_finite_word (a b : Space) (hab : ⟪a, b⟫_ℝ ^ 2 < ‖a‖ ^ 2 * ‖b‖ ^ 2) (R : Orthogonal) (hR : determinant R = 1) : ∃ l : List Orthogonal, IsAxisWord a b l ∧ l.prod = R"
     },
     "D5/S3/Geometry/TwoAxisFiniteRotation.unit_perpendicular_pair": {
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.unit_perpendicular_pair",
       "kind": "theorem",
-      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
-      "line": 120,
+      "statement_id": "sha256:59e6d10a35f7d1cd552a0717c1aae17583b0d0b8795d7834911991fe271eb91d",
+      "line": 131,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
     "D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff": {
@@ -22786,8 +22786,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/Optimum",
       "name": "D5.S3.Quantum.AURICOmega.Klein64.HellingerReadout.Optimum.hellinger_minimum",
       "kind": "theorem",
-      "statement_id": "sha256:37618bdffc4eff48a83aefcaf320b5823d8e5fb039584e210186d084cded1d19",
-      "line": 373,
+      "statement_id": "sha256:f63f62a750407d44be787fd72931fdc230ba0e3952f137147ecaf699c9250459",
+      "line": 378,
       "signature": "theorem hellinger_minimum [Nonempty ι] (p : Matrix ι ι ℝ) (hp : ∀ i j, 0 ≤ p i j) (total : ∑ i, ∑ j, p i j = 1) : ∃ (M : Matrix ι ι ℂ) (lift : PhaseLift (symmetricRoots p) M) (Y : Matrix ι ι ℂ), Density Y ∧ hellingerSq p (physicalReadout Y) = 1 - ‖hermPosPart lift.1‖ ∧ (∀ Z : Matrix ι ι ℂ, Density Z → hellingerSq p (physicalReadout Y) ≤ hellingerSq p (physicalReadout Z)) ∧ ∀ (N : Matrix ι ι ℂ) (other : PhaseLift (symmetricRoots p) N), ‖hermPosPart other.1‖ ≤ ‖hermPosPart lift.1‖"
     },
     "D5/S3/Quantum/AURICOmega/Klein64/HellingerReadout/PhaseGauge.phase_forest_reduction": {
@@ -22813,6 +22813,71 @@
       "statement_id": "sha256:6af459e5a13c100ea1a617276aab5488d93a514af0651fad3b7df3b7e64acf5b",
       "line": 209,
       "signature": "theorem marked_lift_fibers (full : Bool) : (∀ p : ProjectiveOrbits full, fiberSize full p = 0 ∨ fiberSize full p = 2 ∨ fiberSize full p = 4) ∧ (countClassesWith full 0, countClassesWith full 2, countClassesWith full 4) = (if full then (2,2,7) else (2,2,10)) ∧ liftableCount full = (if full then 9 else 12)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.fixed_cell_count",
+      "kind": "theorem",
+      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
+      "line": 73,
+      "signature": "theorem fixed_cell_count [Fintype ι] [DecidableEq ι] (π : Equiv.Perm (ι × ι)) (σ : Equiv.Perm ι) (compatible : Compatible π σ) (cube : π ^ 3 = 1) : Fintype.card {c : ι × ι // π c = c} = (Fintype.card {i : ι // σ i = i})^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.realizable_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.realizable_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
+      "line": 236,
+      "signature": "theorem realizable_iff (π : Equiv.Perm (ι × ι)) : Realizable π ↔ ∃ σ : Equiv.Perm ι, Compatible π σ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.realizable_order_three_fixed_slots": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.realizable_order_three_fixed_slots",
+      "kind": "theorem",
+      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
+      "line": 292,
+      "signature": "theorem realizable_order_three_fixed_slots (π : Equiv.Perm (Fin 8 × Fin 8)) (realizable : Realizable π) (cube : π ^ 3 = 1) : let f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/CompletelyPositive.completely_positive_monomial": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/CompletelyPositive",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.CompletelyPositive.completely_positive_monomial",
+      "kind": "theorem",
+      "statement_id": "sha256:c987f7a00e9844f1b62980ec46f75ca5b83cdb292488014f2c335c776950e5d8",
+      "line": 399,
+      "signature": "theorem completely_positive_monomial (Φ : CompletelyPositiveMap (CStarMatrix I I ℂ) (CStarMatrix I I ℂ)) (π : Equiv.Perm (I × I)) : ((∀ X, Density X → (action Φ X).trace.re ≤ 1) ∧ (∀ X, Density X → ∀ a b, physicalReadout (action Φ X) (π (a,b)).1 (π (a,b)).2 = physicalReadout X a b)) ↔ (∃ σ : Equiv.Perm I, Compatible π σ ∧ ∃ p : ℝ, 0 < p ∧ p ≤ 1 ∧ ∃ phase : I → ℂ, (∀ i, ‖phase i‖ = 1) ∧ monomial σ phase ∈ Matrix.unitaryGroup I ℂ ∧ (∀ X : Matrix I I ℂ, action Φ X = (p:ℂ) • (monomial σ phase * X * (monomial σ phase)ᴴ)) ∧ ∀ X : Matrix I I ℂ, Density X → (action Φ X).trace.re = p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/EdgeFlipGroup.physically_realizable_semidirect_product": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/EdgeFlipGroup",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.EdgeFlipGroup.physically_realizable_semidirect_product",
+      "kind": "theorem",
+      "statement_id": "sha256:4012fbdc6e63f9f62f9958bed7e966d29f9907224630a2bbb0557bc729c6734d",
+      "line": 258,
+      "signature": "theorem physically_realizable_semidirect_product : Function.Injective (orderedCellAction (I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
