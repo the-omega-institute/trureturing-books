@@ -337,3 +337,52 @@ The first equality uses the ordered radial laws. Their Wasserstein distance equa
 There is also a fixed-total realization of every even increment law $\mu$ on $[-h,h]$. Set $S=h$ in every preparation. Draw $r$ with law $|X|$ for $X\sim\mu$. For $r<h$ use durations $(h+r)/2,(h-r)/2$ and the opposite-sign native gate. For $r=h$ use any positive split of $h$ and the aligned gate. The resulting broken law is precisely $\mu$, while the direct law is always $U_h$. Thus the finite scalar prime-mean ambiguity constructions can be realized by actual native trigrams in this random-duration signed-clock model with the same constant total duration for both hidden preparations. [Finite prime-mean ambiguity and recovery](appendix-a-native-observer-prime-residues.md#native-prime-finite-mean-nullspace)
 
 Even a gate label sampled uniformly from all 64 native addresses independently of duration gives $\beta=1/2$. With fixed $S=h$ this realizes $(U_h+\mu)/2$ for every even law with no atom at $|x|=h$. Consequently every pair of smooth interior laws from the finite-mean nullspace construction is realizable under the uniform native-gate preparation as well. Their readout differences and their Wasserstein or total-variation separations are multiplied by exactly $1/2$. A constant gate mismatch probability $\beta_0\in(0,1]$ gives the analogous factor $\beta_0$. These statements apply to the declared signed spin preparation with continuously randomized positive durations.
+
+## The actual matched pair split separates at the fourth-order clock scale {#ou-induced-matched-split-zero-drift}
+
+`MODEL / ARGUED` In the continuous induced-geodesic matching family with common endpoint, physical length, reset clock and endpoint-rolled transport, the freely optimized two-leg crossover leaves an additional question. We compute the first displacement of the actual geometrically matched split. Let $a=7/25$ denote the fixed geometric shape parameter, let the outer and middle normal angles of the triple be $\epsilon a,\epsilon b(\epsilon),\epsilon$, with $b(\epsilon)=O(\epsilon^2)$, and let the first normal angle of the matched pair be $\epsilon p(\epsilon)$. The second is fixed by the common normal product. Use the leading waist coordinates and constants from the endpoint roll equivalence, $u=\cos\alpha$, $v=\sin\alpha$, $Z=au+v$, $H=u-av$, $c_1=1/(2D)$, $c_2=1/(2r)$, where $D=1/\sqrt2$, $r=D-1/2$ is the waist radius. The leading pair displacement is $U=jJ+kE_2$ where $j=a^2/H$ and $j^2+k^2=a^2$. Choose orientation $K\times J=E_2$.
+
+Define
+$$
+\begin{aligned}
+F_1&=c_1a^3u,\\
+F_m&=-\frac{a^3u}{2}(2c_2u^2-c_1v^2),\\
+F_p&=\frac v2(2c_2v^2-c_1u^2),\\
+F_c&=\frac{v-au}{2}(2c_2Z^2-c_1H^2),\\
+\Delta&=\frac{-aZF_1+avF_m-uF_p+(aZ+H)F_c}{12}.
+\end{aligned}
+$$
+Then the actual matched split obeys
+$$
+\boxed{\displaystyle p(\epsilon)=a+p_2\epsilon^2+O(\epsilon^3),\qquad p_2=-\frac{2\Delta}{1-a^2}<0.}
+$$
+
+To derive this, use the intrinsic-versus-round first area variation already established for a segment with leading displacement $d=d_KK+d_h$ and midpoint latitude $\lambda_{\rm mid}$. Its skew-vector correction at order $\epsilon^4$, with the common area orientation, is
+$$
+\frac1{12}\lambda_{\rm mid}(2c_2d_K^2-c_1|d_h|^2)K\times d_h.
+$$
+At the leading triple configuration $b=0$, the first two nonzero forward displacements are $aV=auK-avJ$ and $E_3=vK+uJ$. The closing displacement is $-ZK-HJ$. The unit leading triple area axis is $E_2$. Its projection of the sum of the three corrections is therefore $(-avF_m+uF_p-HF_c)/12$.
+
+The pair forward displacements are $U$ and $ZK+HJ-U$. Its unit leading area axis is $(-kHK+kZJ-jZE_2)/a$. Projecting onto this axis, the first forward correction contributes $-aZF_1/12$. The second contributes zero because its angular cross product is $(H-j)E_2+kJ$, whose dot with the axis is $Z(-jH+j^2+k^2)/a=0$. The closing correction contributes $aZF_c/12$. Hence the difference between the intrinsic-minus-round norm corrections for the pair and triple is $\epsilon^4\Delta+O(\epsilon^5)$. The common aggregate orientation sign has no effect on the norm corrections. Both area norms have positive leading term $a\epsilon^2/2$.
+
+At $b=0,p=a$ the round pair and triple principal angles agree exactly, by the normal right triangle formula. The round principal rotation magnitude is analytic after division by $\epsilon^2$ near this positive leading coefficient. The triple magnitude is even in $b$ by reflection in the $E_2$ direction, and the pair magnitude is even in $b$ because it depends only on its leg angles, whose overlap product is even. For $p=a$ along the thin branch $b=O(\epsilon^2)$ the round norm gap is thus $O(\epsilon^2 b^2)=O(\epsilon^6)$. The limiting pair area magnitude divided by $\epsilon^2$ is $p\sqrt{1+a^2-p^2}/2$ at $b=0$, with derivative $(1-a^2)/2$ at $p=a$. Writing the exact equality of the actual principal angles using the above norm corrections, this nonzero derivative first gives $p-a=O(\epsilon^2)$, and then yields the displayed coefficient $p_2$.
+
+For the sign at the explicit shape, the waist length root gives $1/5<v<11/50$. The earlier lower endpoint proof applies at $v=1/5$. At $v=11/50$ use $u<0.98$, $B_1<1.24$, $A_1>3.33$, where $A_1=\sqrt{1+Cu^2}$, $B_1=\sqrt{1+Cv^2}$ and $C=5+4\sqrt2$. Then $u(B_1-a)<0.98(1.24-0.28)<0.22(3.33+1)<v(A_1+1)$ with the final strict inequality coming from the bound on $A_1$. The monotone length root thus lies in the claimed interval. In particular $0.975<u<0.98$, $0.707<c_1<0.71$, $2.414<c_2<2.415$. These rational bounds in the above formula give
+$$
+-aZF_1>-0.003,\quad avF_m>-0.004,\quad -uF_p>0.04,\quad (aZ+H)F_c>-0.025,
+$$
+so $12\Delta>0.008$. The analytical coefficient is approximately $p_2=-0.0044566710$. The original induced-geodesic shooting replay, evaluating the solved first-leg parameter, gives $(p-a)/\epsilon^2=-0.00445792,-0.00445698,-0.00445657$ at $\epsilon=0.04,0.02,0.01$, respectively.
+
+### The fixed geometric split under actual-zero observation
+
+Denote logarithmic reset durations by $a_c,b_c,d_c$ for the triple, $A_c,B_c$ for the matched pair, and put $S_c=a_c+b_c+d_c=A_c+B_c$. The positive calibration constant is $\kappa$ with duration $-\kappa\log\cos\theta$ (the geometric axis $K$ remains a vector). The expansion gives
+$$
+A_c-a_c=\kappa a p_2\epsilon^4+O(\epsilon^5),\qquad b_c\asymp\epsilon^6,
+$$
+so the actual first pair duration is shorter than the corresponding triple outer duration at sufficiently small positive $\epsilon$. Let $\beta=-2\kappa a p_2>0$. In the independently fair signed-reset preparation the actual pair's inner radius differs from the triple inner reference $t=S_c-2a_c$ by $\beta\epsilon^4+O(\epsilon^5)$. The signed clock laws are precisely the pair and triple of the high-zero crossover result, now with the radius fixed by geometry.
+
+If $T\epsilon^2\to\infty$ and $T\epsilon^4\to\tau\in[0,\infty)$, then $Tb_c\to0$ and the actual pair radius has scaled offset $T(r-t)\to\beta\tau$ from the interior cluster. The same sinc-kernel computation therefore gives the exact fixed-split limit
+$$
+\boxed{\displaystyle\lim\mathcal E_T(\mu_2-\mu_3)=\frac{1-\operatorname{sinc}(\beta\tau)}4.}
+$$
+If $T\epsilon^4\to\infty$, the actual inner radius has scaled distance tending to infinity from every triple radius and from zero. The residual at the fixed common outer radius together with the three other triple radial masses has energy tending to $1/8$: its two intra-cluster terms cancel for every $Tb_c$, including unbounded $Tb_c$, and all inter-cluster terms vanish. The independent self energy of the actual pair's inner radius is $1/8$. Hence the fixed-split limit is $1/4$. The actual matched geometric split is thus resolved already at the fourth-order scale $T\asymp\epsilon^{-4}$, while the best unrestricted split can keep the middle-duration distortion small until the sixth-order scale $T\asymp\epsilon^{-6}$. These conclusions use the explicit continuous geometric equivalence and the independent signed-clock preparation with the RH actual-zero input.
