@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e5f5f90c0f34846d379f18dea59757b5649fdc04",
-  "pinned_at": "2026-12-10T12:41:07Z",
+  "commit": "58754fdd1e4a7f99d19baa17268d1c648ed6f9f9",
+  "pinned_at": "2026-12-10T13:12:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18361,6 +18361,110 @@
       "statement_id": "sha256:d2d84f9aaaba9680028befa6be5b742d24165cea34dd02b325e023472e121c5e",
       "line": 157,
       "signature": "theorem S2_dissipation {T : ℝ} (hT : 0 < T) (V : M → ℝ) (x : ℝ → M) (hV : ContMDiff 𝕀 IR 1 V) (hx : ContMDiffOn IR 𝕀 1 x (Icc (0 : ℝ) T)) (hflow : ∀ t ∈ Icc (0 : ℝ) T, mfderivWithin IR 𝕀 x (Icc (0 : ℝ) T) t 1 = -actualGradient V (x t)) : IntervalIntegrable (fun t => ‖mfderiv IR 𝕀 x t 1‖) volume 0 T ∧ IntervalIntegrable (fun t => ‖mfderiv IR 𝕀 x t 1‖ ^ 2) volume 0 T ∧ V (x 0) - V (x T) = ∫ t in (0 : ℝ)..T, ‖mfderiv IR 𝕀 x t 1‖ ^ 2"
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightBasin.arrivalRadius_increases": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.arrivalRadius_increases",
+      "kind": "theorem",
+      "statement_id": "sha256:e569362bd6882a54f4ad5f85e0450609e27b9fa806ab2c3f9629802b25a291f9",
+      "line": 425,
+      "signature": "theorem arrivalRadius_increases {η : ℝ} (hη : 1 < η) : StrictMono (arrivalRadius η) ∧ Tendsto (arrivalRadius η) atTop (𝓝 π)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightBasin.first_inner_entry": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.first_inner_entry",
+      "kind": "theorem",
+      "statement_id": "sha256:e569362bd6882a54f4ad5f85e0450609e27b9fa806ab2c3f9629802b25a291f9",
+      "line": 516,
+      "signature": "theorem first_inner_entry {η r : ℝ} (hη : 1 < η) (k : ℕ) (hr : r ∈ Ioo (arrivalRadius η k) (arrivalRadius η (k+1))) : (∀ n < k, reversalRadius η < (radialStep η)^[n] r) ∧ (∀ n, (radialStep η)^[k+n] r ∈ Ioo 0 (reversalRadius η))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightBasin.first_south_iff": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.first_south_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e569362bd6882a54f4ad5f85e0450609e27b9fa806ab2c3f9629802b25a291f9",
+      "line": 570,
+      "signature": "theorem first_south_iff {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 1 < η) (k : ℕ) : ((step p η)^[k] x = -p ∧ ∀ n < k, (step p η)^[n] x ≠ -p) ↔ radius p x = arrivalRadius η k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightBasin.outerStep_bijective": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.outerStep_bijective",
+      "kind": "theorem",
+      "statement_id": "sha256:e569362bd6882a54f4ad5f85e0450609e27b9fa806ab2c3f9629802b25a291f9",
+      "line": 354,
+      "signature": "theorem outerStep_bijective {η : ℝ} (hη : 1 < η) : StrictMonoOn (outerStep η) (Icc (reversalRadius η) π) ∧ BijOn (outerStep η) (Icc (reversalRadius η) π) (Icc 0 π)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightBasin.radialStep_lt_self": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.radialStep_lt_self",
+      "kind": "theorem",
+      "statement_id": "sha256:e569362bd6882a54f4ad5f85e0450609e27b9fa806ab2c3f9629802b25a291f9",
+      "line": 150,
+      "signature": "theorem radialStep_lt_self {η r : ℝ} (hη : 0 < η) (h₂ : η ≤ 2) (hr : r ∈ Ioo 0 π) : radialStep η r < r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightBasin.step_meridian": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.step_meridian",
+      "kind": "theorem",
+      "statement_id": "sha256:e569362bd6882a54f4ad5f85e0450609e27b9fa806ab2c3f9629802b25a291f9",
+      "line": 59,
+      "signature": "theorem step_meridian {p u : E} (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫_ℝ = 0) (η r : ℝ) : step p η (meridian p u r) = meridian p u (r - turning η r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightBasin.supercritical_basin": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.supercritical_basin",
+      "kind": "theorem",
+      "statement_id": "sha256:e569362bd6882a54f4ad5f85e0450609e27b9fa806ab2c3f9629802b25a291f9",
+      "line": 899,
+      "signature": "theorem supercritical_basin {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 2 < η) : (∃ k : ℕ, radius p x = arrivalRadius η k ∧ (step p η)^[k] x = -p ∧ ∀ n < k, (step p η)^[n] x ≠ -p) ∨ (∃ (k : ℕ) (u : E), ‖u‖ = 1 ∧ ⟪p, u⟫_ℝ = 0 ∧ x = meridian p u (radius p x) ∧ radius p x ∈ Ioo (arrivalRadius η k) (arrivalRadius η (k+1)) ∧ (∀ n < k, reversalRadius η < radius p ((step p η)^[n] x)) ∧ (∀ n, radius p ((step p η)^[k+n] x) ∈ Ioo 0 (reversalRadius η)) ∧ Tendsto (fun n : ℕ => radius p ((step p η)^[n] x)) atTop (𝓝 (criticalRadius η)) ∧ let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightBasin.tendsto_south": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightBasin.tendsto_south",
+      "kind": "theorem",
+      "statement_id": "sha256:e569362bd6882a54f4ad5f85e0450609e27b9fa806ab2c3f9629802b25a291f9",
+      "line": 317,
+      "signature": "theorem tendsto_south {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 0 < η) (h₂ : η ≤ 2) : Tendsto (fun n : ℕ => (step p η)^[n] x) atTop (𝓝 (-p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/Riemannian/SphericalHeightRetraction.critical_two_cycle": {
       "module": "D5/S3/Geometry/Riemannian/SphericalHeightRetraction",
