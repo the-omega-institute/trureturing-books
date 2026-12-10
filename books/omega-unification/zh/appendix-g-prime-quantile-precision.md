@@ -195,3 +195,81 @@ Guinand–Weil 显式公式的紧带宽用法及素数和绝对值的指数估�
 Büthe 的完整性方法使用正性，在残差低于规定的单个零点质量比例时认证给定的零点名单（定理 3.2 及定理 4.3 的有限 zeta 认证）。此处秩定理研究从受一致扰动的累计数据重建位置和间距律，包括两谱阈值。[Büthe](https://doi.org/10.1090/S0025-5718-2015-02922-6)。
 
 带宽减半的因式分解亦可由 Carneiro–Littmann 的引理 14 导出，取 Hermite–Biehler 函数 $E(z)=e^{-iz/2}$ 及相应 Paley–Wiener 空间。Cauchy 区间谱及其单重性见 Kulczycki–Kwaśnicki–Małecki–Stós 的定理 6 及式 (11.1)。算术指数定理通过素数带下界及紧性使用这些谱结构，核形与精度分辨率结论来自所述变分论证。[Carneiro–Littmann](https://arxiv.org/abs/1406.5456v1) · [Kulczycki–Kwaśnicki–Małecki–Stós](https://arxiv.org/abs/0906.3113v2)。
+
+## 尖锐的对数次阶修正 {#ou-zeta-prime-subleading-precision}
+
+在上述任一种算术扰动模型中，置 $I_T(r)=\inf_{K\text{ 可用},\,m(K)\le r}M_T(K)$。存在与 $T\ge1$ 及竞争核带宽无关的正常数 $c,C,r_0$，使得
+$$
+ c r^3 e^{c_*/(2r)}\le I_T(r)\le C r^3 e^{c_*/(2r)},\qquad 0<r<r_0.
+$$
+特别地，$\log I_T(r)=c_*/(2r)-3\log(1/r)+O(1)$。上界阶可由严格正的 Schwartz 核实现。进一步，对任意固定 $C_0$，若 $X$ 具有可用密度 $K$，且 $m(K)\le r$、$M_T(K)\le C_0r^3e^{c_*/(2r)}$，则
+$$
+ W_1(\mathcal L(c_*X/r),K_*\,dx)\le C_{C_0}\sqrt r.
+$$
+因此对固定 $0<\sigma<1/2$，令 $L=\log(1/\varepsilon_p)\to\infty$，反向分辨率满足下式，对 $T\ge1$ 一致成立。
+$$
+ R_T(\varepsilon_p,\sigma)=\frac{c_*}{2(L+3\log L+O(1))}.
+$$
+三次幂来自 Cauchy 基态的二次 Fourier 边缘及素数权重中的逆对数因子。为证明其在不限带宽的类别中的最优性，我们控制积分 Fourier 尾部，并在拟定截断处修复正性。
+
+### Fourier 尾部的算术采样
+
+记 $F=\widehat K$，对充分大的 $a$ 置 $S_a=\sum_{\log p\ge a}p^{-1/2}|F(\log p)|$。在共享素数扰动模型中，定义实三角多项式
+$$
+ H_p(\theta)=\sum_{k\ge1}p^{-k/2}F(k\log p)\sin(k\theta)/k.
+$$
+对 $[0,2\pi]$ 上独立均匀相位 $\theta,\phi$，正交性给出 $\mathbb E[(H_p(\theta)-H_p(\phi))\sin\theta]=p^{-1/2}F(\log p)/2$，故绝对差的均值至少为 $p^{-1/2}|F(\log p)|/2$。在端点 $U\in TJ_0,t\in TJ_1$ 处，共享误差的算子范数为 $\pi^{-1}\sum_p|H_p(t\log p)-H_p(U\log p)|$。当 $\log p\ge a$ 且 $a$ 充分大时，每个相位区间均包含占固定比例的完整周期，对 $T\ge1$ 一致成立。在这些周期内平均非负绝对差并求和，得 $M_T(K)\ge cS_a$。独立素数幂扰动包含共享扰动，故两种模型均有此下界。
+
+记 $\vartheta(x)=\sum_{p\le x}\log p$、$q(u)=e^{-u}\vartheta(e^u)-1$。定量素数定理给出 $q(u)=O(e^{-\gamma\sqrt u})$，其中 $\gamma>0$（RH 的误差界亦足够）。对 $d\mu=\sum_p(\log p)/p\,\delta_{\log p}$，有 $d\mu-du=dq+q\,du$。函数 $h=|F|$ 紧支撑，有界于一且 Lipschitz 常数至多为 $r$。于是对 $[a,\infty)$ 上的积分作分部积分，将 $|\int h\,d\mu-\int h\,du|$ 界为
+$$
+ C\big(e^{-\gamma\sqrt a}+(1+r)\int_a^\infty e^{-\gamma\sqrt u}\,du\big)\le C e^{-\kappa\sqrt a},
+$$
+其中 $r\le1$，并可取较小的 $\kappa>0$。端点原子亦满足此界。由于 $u e^{-u/2}$ 在 $u\ge3$ 时递减，$\int_a^\infty |F(u)|\,du\le a e^{-a/2}S_a+Ce^{-\kappa\sqrt a}$。随机变量 $aX$ 的密度 $p_a(y)=K(y/a)/a$ 的矩至多为 $ar$，Fourier 变换为 $F(as)$。故
+$$
+ D_a=\int_{|s|>1}|F(as)|\,ds\le C e^{-a/2}M_T(K)+Ce^{-\kappa'\sqrt a}.
+$$
+全部界均与频率支撑上端无关。
+
+### 拟定带宽处的正性修复
+
+对任意偶的带限非负概率密度 $p$，若 $m(p)\le M_0$，记 $f=\widehat p$、$D=\int_{|s|>1}|f(s)|\,ds$。我们证明 $c_*\le m(p)+C_{M_0} D^{1/3}$。取偶的非负光滑紧支撑函数 $\zeta$，支撑于 $[-1/2,1/2]$ 且积分为一。其不含 $2\pi$ 因子的逆角频率变换为 $\psi(x)=\int\zeta(s)e^{isx}\,ds$。置 $w=\psi^2$。它是偶的 Schwartz 函数，满足 $0\le w\le1$、$w(0)=1$、$1-w(x)\le C|x|$，且 $\widehat w/(2\pi)=\phi$ 是支撑于 $[-1,1]$ 的光滑概率密度。对充分小的 $\epsilon>0$，$p_{\epsilon}=pw(\epsilon\cdot)$ 的质量为 $Z_{\epsilon}\ge1-C\epsilon M_0$，矩至多为 $m(p)$，Fourier 变换为 $f_{\epsilon}=f*\phi_{\epsilon}$，其中 $\phi_{\epsilon}(s)=\epsilon^{-1}\phi(s/\epsilon)$。
+
+取偶的光滑截断 $\chi_{\epsilon}$，在 $[-1-\epsilon,1+\epsilon]$ 上为一，支撑于 $[-1-2\epsilon,1+2\epsilon]$，且其 $j$ 阶导数有界于 $C_j \epsilon^{-j}$。定义 $R_{\epsilon}=(1-\chi_{\epsilon})f_{\epsilon}$ 及 $E_{\epsilon}(x)=(2\pi)^{-1}\int R_{\epsilon}(s)e^{isx}\,ds$。由于 $f$ 的 $[-1,1]$ 内部分与 $\phi_{\epsilon}$ 卷积后被 $1-\chi_{\epsilon}$ 消去，由 Young 不等式及乘积法则，对 $j=0,4$ 有 $\|R_{\epsilon}^{(j)}\|_1\le C_j D \epsilon^{-j}$。分部积分得
+$$
+ |E_{\epsilon}(x)|\le\frac{CD}{1+(\epsilon x)^4},\qquad \int|x||E_{\epsilon}(x)|\,dx\le CD/\epsilon^2,
+$$
+且由 $R_{\epsilon}(0)=0$ 知 $\int E_{\epsilon}=0$。函数 $p_{\epsilon}-E_{\epsilon}$ 的 Fourier 支撑位于 $[-1-2\epsilon,1+2\epsilon]$。
+
+令 $B(x)=\operatorname{sinc}^4 x+\operatorname{sinc}^4(x+\pi/2)+\operatorname{sinc}^4(x-\pi/2)$，其中 $\operatorname{sinc} x=\sin x/x$ 作连续延拓。其偶的非负包络满足 $B(x)\ge b/(1+x^4)$，其中 $b>0$，因为正弦及余弦分子无共同零点，且在无穷远处分母可比。它具有有限一阶绝对矩及带宽四。取充分大的固定 $b_1$，得 $Q=p_{\epsilon}-E_{\epsilon}+b_1 D B(\epsilon\cdot)$ 非负，充分小的 $\epsilon$ 下带宽至多为 $1+2\epsilon$，质量为 $N=Z_{\epsilon}+b_1D \epsilon^{-1}\int B\ge1-C\epsilon M_0$，矩至多为 $m(p)+CD/\epsilon^2$。将 $Q$ 除以 $N$ 并将对应随机变量放大 $1+2\epsilon$ 倍，即得带宽一的概率密度。由矩最小值的定义有
+$$
+ c_*\le(1+2\epsilon)\frac{m(p)+CD/\epsilon^2}{1-C\epsilon M_0}\le m(p)+C(\epsilon+D/\epsilon^2).
+$$
+对充分小的正 $D$ 取 $\epsilon=D^{1/3}$。当 $D=0$ 时原密度已具有带宽一，当 $D$ 远离零时只需增大常数。因此修复估计成立。取 $a=c_*/r-1$ 将其应用于 $p_a$，此时 $m(p_a)\le c_*-r$，故 $D_a\ge c r^3$。算术尾部界的余项为 $e^{-\kappa'\sqrt a}=o(r^3)$，从而对每个竞争核均有 $M_T(K)\ge c r^3e^{c_*/(2r)}$。
+
+### Cauchy 边缘及匹配的光滑核
+
+区间 $I=[-1/2,1/2]$ 上的非负基态 $g_*$ 是有界的。$I$ 上的区间外吸收的 Cauchy 半群受自由 Poisson 半群支配，其核为 $t/[\pi(t^2+x^2)]$。对任意 $t>0$，在半群的特征函数恒等式 $g_*=e^{tc_*}P_t^I g_*$ 中应用此支配及 Cauchy–Schwarz，得 $\|g_*\|_\infty\le e^{tc_*}\|t/[\pi(t^2+x^2)]\|_2$。区间扭转函数 $\tau(s)=\sqrt{(1/4-s^2)_+}$ 在 $I$ 上满足 $|D|\tau=1$。利用弱最大值原理与 $c_*\|g_*\|_\infty\tau$ 比较（以差的负部作测试函数），得 $g_*(s)\le C\sqrt{\operatorname{dist}(s,\partial I)}$。这些半群及扭转函数公式见 Cauchy 谱及分数阶 Dirichlet 问题文献。[Kulczycki 等，第 2 节](https://arxiv.org/abs/0906.3113v2) · [Ros-Oton 与 Serra，式 (1.4)](https://arxiv.org/abs/1207.5985v1)。
+
+变换 $F_*=\widehat K_*$ 是 $g_*$ 的自相关。在 $s=1-h$、$0\le h\le1$ 时，其自相关 $\int_0^h g_*(-1/2+v)g_*(1/2-h+v)\,dv$ 有界于 $C\int_0^h\sqrt{v(h-v)}\,dv=Ch^2$，故实轴上 $0\le F_*(s)\le C(1-|s|)_+^2$。用上述窗函数，取 $K_{\epsilon}=K_*w(\epsilon\cdot)/Z_{\epsilon}$，其中归一化量 $Z_{\epsilon}\ge1-C\epsilon$。$K_*$ 的有界导数保证这是 Schwartz 密度，其矩 $\mu_{\epsilon}\le c_*+C\epsilon$ 且带宽至多为 $B_{\epsilon}=1+\epsilon$。与 $\phi_{\epsilon}$ 的卷积给出 $|\widehat K_{\epsilon}(s)|\le C(B_{\epsilon}-|s|)_+^2$。为实现严格正性，将 $K_{\epsilon}$ 替换为 $(K_{\epsilon}(x)+\epsilon K_{\epsilon}(x-b_{\epsilon})+\epsilon K_{\epsilon}(x+b_{\epsilon}))/(1+2\epsilon)$，其中 $b_{\epsilon}\in[1,2]$ 取在非零整函数密度的实零点差的可数集合之外。增加的矩至多为 $4\epsilon$，且 Fourier 乘子绝对值至多为一。对此严格正密度及其矩保留记号 $K_{\epsilon},\mu_{\epsilon}$。由带宽归一化可知 $B_{\epsilon}\mu_{\epsilon}\ge c_*$。
+
+置 $\epsilon=r$ 并将密度在自变量中伸缩 $\mu_r/r$ 倍，使矩等于 $r$。记所得核为 $K^{(r)}$。其带宽至多为 $A_r=B_r\mu_r/r$，其中 $c_*/r\le A_r\le c_*/r+C$，且变换有界于 $Cr^2(A_r-|u|)_+^2$。对 $\log n>A_r/2$，将素数幂分成单位对数格 $A_r-j-1\le\log n\le A_r-j$。由 $\sum_{n\le x}\Lambda(n)$ 的 Chebyshev 估计，该部分的绝对系数和有界于 $Cr^2e^{A_r/2}A_r^{-1}\sum_{j\ge0}(j+1)^2e^{-j/2}$。较低频率贡献为 $O(e^{A_r/4})$。故两种扰动模型均有 $M_T(K^{(r)})\le Cr^3e^{c_*/(2r)}$。
+
+### 标准核形的精确边缘
+
+Ros-Oton 与 Serra 的边界商定理给出 $g_*/\sqrt d\in C^\alpha(\overline I)$，其中某个 $0<\alpha<1/2$，且 $d(s)=\operatorname{dist}(s,\partial I)$。由上面的有界性及区间外取零的方程 $|D|g_*=c_*g_*$，满足其假设。偶性给出两端点共同的非负迹 $b$。在分数阶 Pohozaev 恒等式中取维数一、指数 $1/2$ 及非线性项 $f(z)=c_*z$。乘以 $2s-n$ 的能量项消失，且边界积分中每个端点贡献 $x\nu=1/2$。由 $\|g_*\|_2=1$ 及 $\Gamma(3/2)^2=\pi/4$，恒等式为 $c_*=(\pi/4)b^2$。故
+$$
+ g_*(1/2-d)=2\sqrt{c_*/\pi}\sqrt d+O(d^{1/2+\alpha}),\qquad F_*(1-h)=\frac{c_*}{2}h^2+O(h^{2+\alpha}).
+$$
+第二式由将两端点展开代入上述重叠积分得到，其中 $\int_0^h\sqrt{v(h-v)}\,dv=\pi h^2/8$。[Ros-Oton 与 Serra，定理 1.2](https://arxiv.org/abs/1207.5985v1) · [Pohozaev 恒等式，定理 1.1](https://arxiv.org/abs/1207.5986v2)。
+
+对 Fourier 变换为 $F_*(u/A)$ 的标准伸缩核，端点正弦差之前的素数振幅为
+$$
+ \sum_{p\le e^A}p^{-1/2}F_*(\log p/A)=8c_* e^{A/2}A^{-3}(1+O(A^{-\alpha})).
+$$
+确实，$u=\log p<A/2$ 的部分为 $O(e^{A/4})$。在 $[A/2,A]$ 上将求和写为 $e^{u/2}F_*(u/A)/u$ 对上述 $d\mu$ 的积分。因 $F_*$ 的 Lipschitz 常数为 $c_*$，测试函数的绝对值及 Lipschitz 界均为 $O(e^{A/2})$。应用 $d\mu-du=dq+q\,du$ 并分部积分，误差为 $O((1+A)e^{A/2}e^{-\kappa\sqrt A})$，其中某个 $\kappa>0$。主积分置 $v=A-u$，提出 $e^{A/2}A^{-3}$ 后的首项系数为 $(c_*/2)\int_0^\infty v^2e^{-v/2}\,dv=8c_*$。边缘余项给出相对误差 $O(A^{-\alpha})$，在 $0\le v\le A/2$ 中以 $1/A$ 替换 $1/(A-v)$ 由指数可积性给出相对误差 $O(1/A)$，将积分延伸至无穷远的误差为指数小量。此系数刻画标准核形的素数振幅，上述变分定理确定完整算术泛函的一致对数阶。
+
+### 稳定性及反向精度
+
+对于满足 $M_T(K)\le C_0r^3e^{c_*/(2r)}$、$m(K)\le r$ 的核，在 $a=c_*/r-1$ 处的尾部界给出 $D_a=O(r^3)$。取 $\epsilon=r$ 修复 $p_a$，则 $N=1+O(r)$ 且 $\int|x||Q-p_aw(r\cdot)|\,dx=O(r)$。归一化后放大的修复密度之矩不少于最小值，故 $m(Q)\ge N c_* /(1+2r)=c_*-O(r)$，而 $m(p_a)\le c_*-r$。扣除修复项的矩贡献可得 $\int|x|p_a(x)(1-w(rx))\,dx=O(r)$。所以由刚性证明中的加权密度差界，归一化给出 $W_1(p_a\,dx,Q\,dx/N)=O(r)$。放大至带宽一的 $W_1$ 代价为 $O(r)$，所得矩位于 $[c_*,c_*+O(r)]$。刚性估计将其与 $K_*\,dx$ 的距离界为 $O(\sqrt r)$，将 $aX$ 替换为 $c_*X/r$ 的代价至多为 $r$。这便证明了定量稳定性。
+
+对于反向关系，置 $x=c_*/(2r)$，则 $r^3e^{c_*/(2r)}=(c_*/2)^3e^x/x^3$。在充分大的 $x$ 上此表达式严格递增。当 $x=L+3\log L\pm C_1$ 时，比值 $e^{x-L}/x^3$ 趋于 $e^{\pm C_1}$。取充分大的固定 $C_1$，由显式上界构造知负号处可行，而由下界知正号处及每个更小的 $r$ 均不可行。故一致反向公式成立。以上三个结论均适用于原本不限带宽的可用核类别。此阶亦允许任意大的实际带宽。将上界核与质量比例为 $e^{-B}$ 的固定光滑正核混合，后者伸缩至远大于 $1/r$ 的实际带宽 $B$，其矩为 $O(1/B)$ 且系数上界为 $O(e^{B/2})$。因此混合仍保持相同的精度阶，而 Fourier 支撑到达 $B$。

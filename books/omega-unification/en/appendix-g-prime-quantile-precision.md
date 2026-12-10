@@ -195,3 +195,81 @@ The compact-bandwidth use of Guinand–Weil and the exponential absolute prime-s
 Büthe's completeness method uses positivity to certify a supplied list of zeros when the residual is less than a specified fraction of one zero (Theorem 3.2 and the finite zeta certificate in Theorem 4.3). The rank theorem here addresses position and gap-law recovery from uniformly perturbed cumulative data, including the two-spectrum threshold. [Büthe](https://doi.org/10.1090/S0025-5718-2015-02922-6).
 
 The bandwidth-halving factorization also follows from Carneiro–Littmann, Lemma 14, with the Hermite–Biehler function $E(z)=e^{-iz/2}$ and the corresponding Paley–Wiener space. The Cauchy interval spectrum and its simplicity are treated by Kulczycki–Kwaśnicki–Małecki–Stós, Theorem 6 and equation (11.1). The arithmetic exponent theorem uses these spectral structures through the prime-band lower bound and compactness, and the profile and precision-resolution conclusions follow from the stated variational argument. [Carneiro–Littmann](https://arxiv.org/abs/1406.5456v1) · [Kulczycki–Kwaśnicki–Małecki–Stós](https://arxiv.org/abs/0906.3113v2).
+
+## The sharp logarithmic correction {#ou-zeta-prime-subleading-precision}
+
+In either arithmetic perturbation model above, put $I_T(r)=\inf_{K\text{ admissible},\,m(K)\le r}M_T(K)$. There are positive constants $c,C,r_0$, independent of $T\ge1$ and of the bandwidth of the competing kernels, for which
+$$
+ c r^3 e^{c_*/(2r)}\le I_T(r)\le C r^3 e^{c_*/(2r)},\qquad 0<r<r_0.
+$$
+In particular $\log I_T(r)=c_*/(2r)-3\log(1/r)+O(1)$. The upper order is attained by strictly positive Schwartz kernels. Moreover, for any fixed $C_0$, if $X$ has an admissible density $K$ with $m(K)\le r$ and $M_T(K)\le C_0r^3e^{c_*/(2r)}$, then
+$$
+ W_1(\mathcal L(c_*X/r),K_*\,dx)\le C_{C_0}\sqrt r.
+$$
+For fixed $0<\sigma<1/2$, the inverse resolution consequently satisfies, uniformly for $T\ge1$ and $L=\log(1/\varepsilon_p)\to\infty$,
+$$
+ R_T(\varepsilon_p,\sigma)=\frac{c_*}{2(L+3\log L+O(1))}.
+$$
+The power three comes from a quadratic Fourier edge of the Cauchy ground state together with the inverse logarithmic prime weight. To establish its optimality over unrestricted bandwidth, we control the integrated Fourier tail and repair positivity at a proposed cutoff.
+
+### Arithmetic sampling of the Fourier tail
+
+Write $F=\widehat K$, and for sufficiently large $a$ put $S_a=\sum_{\log p\ge a}p^{-1/2}|F(\log p)|$. In the shared-prime model, define the real trigonometric polynomial
+$$
+ H_p(\theta)=\sum_{k\ge1}p^{-k/2}F(k\log p)\sin(k\theta)/k.
+$$
+For independent uniform phases $\theta,\phi$ on $[0,2\pi]$, orthogonality gives $\mathbb E[(H_p(\theta)-H_p(\phi))\sin\theta]=p^{-1/2}F(\log p)/2$. Thus the mean absolute difference is at least $p^{-1/2}|F(\log p)|/2$. At endpoints $U\in TJ_0,t\in TJ_1$, the norm over shared errors is $\pi^{-1}\sum_p|H_p(t\log p)-H_p(U\log p)|$. Each phase interval contains a fixed fraction of complete periods for $\log p\ge a$ sufficiently large, uniformly in $T\ge1$. Averaging the nonnegative difference over those periods and summing gives $M_T(K)\ge cS_a$. Independent prime-power perturbations include the shared ones, so the same lower bound holds for both.
+
+Let $\vartheta(x)=\sum_{p\le x}\log p$ and $q(u)=e^{-u}\vartheta(e^u)-1$. The quantitative prime number theorem gives $q(u)=O(e^{-\gamma\sqrt u})$ for some $\gamma>0$ (the RH error also suffices). For $d\mu=\sum_p(\log p)/p\,\delta_{\log p}$ one has $d\mu-du=dq+q\,du$. The function $h=|F|$ is compactly supported, bounded by one and Lipschitz with constant at most $r$. Integration by parts on $[a,\infty)$ thus bounds $|\int h\,d\mu-\int h\,du|$ there by
+$$
+ C\big(e^{-\gamma\sqrt a}+(1+r)\int_a^\infty e^{-\gamma\sqrt u}\,du\big)\le C e^{-\kappa\sqrt a}
+$$
+for $r\le1$ and a possibly smaller $\kappa>0$. Endpoint atoms obey the same bound. Since $u e^{-u/2}$ decreases for $u\ge3$, $\int_a^\infty |F(u)|\,du\le a e^{-a/2}S_a+Ce^{-\kappa\sqrt a}$. The density $p_a(y)=K(y/a)/a$ of $aX$ has moment at most $ar$ and Fourier transform $F(as)$. Hence
+$$
+ D_a=\int_{|s|>1}|F(as)|\,ds\le C e^{-a/2}M_T(K)+Ce^{-\kappa'\sqrt a}.
+$$
+All bounds are independent of the upper frequency support.
+
+### A positivity repair at a proposed bandwidth
+
+For every even bandlimited nonnegative probability density $p$ with $m(p)\le M_0$, write $f=\widehat p$ and $D=\int_{|s|>1}|f(s)|\,ds$. We prove $c_*\le m(p)+C_{M_0} D^{1/3}$. Choose an even smooth nonnegative bump $\zeta$ supported on $[-1/2,1/2]$, with integral one. Its inverse angular transform without the $2\pi$ factor is $\psi(x)=\int\zeta(s)e^{isx}\,ds$. Put $w=\psi^2$. It is even, Schwartz, $0\le w\le1$, $w(0)=1$, $1-w(x)\le C|x|$, and $\widehat w/(2\pi)=\phi$ is a smooth probability density supported in $[-1,1]$. For $0<\epsilon$ small, $p_{\epsilon}=pw(\epsilon\cdot)$ has mass $Z_{\epsilon}\ge1-C\epsilon M_0$, moment at most $m(p)$, and Fourier transform $f_{\epsilon}=f*\phi_{\epsilon}$, where $\phi_{\epsilon}(s)=\epsilon^{-1}\phi(s/\epsilon)$.
+
+Choose a smooth even cutoff $\chi_{\epsilon}=1$ on $[-1-\epsilon,1+\epsilon]$, supported on $[-1-2\epsilon,1+2\epsilon]$, with derivatives of order $j$ bounded by $C_j \epsilon^{-j}$. Define $R_{\epsilon}=(1-\chi_{\epsilon})f_{\epsilon}$ and $E_{\epsilon}(x)=(2\pi)^{-1}\int R_{\epsilon}(s)e^{isx}\,ds$. Since the convolution of the part of $f$ supported on $[-1,1]$ with $\phi_{\epsilon}$ is killed by $1-\chi_{\epsilon}$, Young's inequality and the product rule give $\|R_{\epsilon}^{(j)}\|_1\le C_j D \epsilon^{-j}$ for $j=0,4$. By integration by parts,
+$$
+ |E_{\epsilon}(x)|\le\frac{CD}{1+(\epsilon x)^4},\qquad \int|x||E_{\epsilon}(x)|\,dx\le CD/\epsilon^2,
+$$
+and $\int E_{\epsilon}=0$ since $R_{\epsilon}(0)=0$. The function $p_{\epsilon}-E_{\epsilon}$ has support of its Fourier transform inside $[-1-2\epsilon,1+2\epsilon]$.
+
+Let $B(x)=\operatorname{sinc}^4 x+\operatorname{sinc}^4(x+\pi/2)+\operatorname{sinc}^4(x-\pi/2)$ with $\operatorname{sinc} x=\sin x/x$ continuously extended. Its even nonnegative envelope satisfies $B(x)\ge b/(1+x^4)$ for some $b>0$ since the sine and cosine numerators have no common zero and their denominators are comparable at infinity. It has finite first absolute moment and bandwidth four. For a fixed sufficiently large $b_1$, $Q=p_{\epsilon}-E_{\epsilon}+b_1 D B(\epsilon\cdot)$ is nonnegative, has bandwidth at most $1+2\epsilon$ for small $\epsilon$, and mass $N=Z_{\epsilon}+b_1D \epsilon^{-1}\int B\ge1-C\epsilon M_0$. Its moment is at most $m(p)+CD/\epsilon^2$. Normalize $Q$ by $N$ and dilate its random variable by $1+2\epsilon$ to obtain bandwidth one. The defining moment minimum gives
+$$
+ c_*\le(1+2\epsilon)\frac{m(p)+CD/\epsilon^2}{1-C\epsilon M_0}\le m(p)+C(\epsilon+D/\epsilon^2).
+$$
+For positive small $D$ choose $\epsilon=D^{1/3}$. At $D=0$ the original density already has bandwidth one, and for $D$ bounded away from zero the inequality follows by increasing the constant. This proves the repair estimate. Apply it to $p_a$ at $a=c_*/r-1$, so $m(p_a)\le c_*-r$ and $D_a\ge c r^3$. The arithmetic tail bound has residual $e^{-\kappa'\sqrt a}=o(r^3)$ and gives $M_T(K)\ge c r^3e^{c_*/(2r)}$ for every competitor.
+
+### The Cauchy edge and the matching smooth kernels
+
+To bound the nonnegative ground state $g_*$ on $I=[-1/2,1/2]$, use domination of the killed Cauchy semigroup on $I$ by the free Poisson semigroup with kernel $t/[\pi(t^2+x^2)]$. The eigenfunction identity $g_*=e^{tc_*}P_t^I g_*$ and Cauchy–Schwarz for any $t>0$ give $\|g_*\|_\infty\le e^{tc_*}\|t/[\pi(t^2+x^2)]\|_2$. The interval torsion function $\tau(s)=\sqrt{(1/4-s^2)_+}$ satisfies $|D|\tau=1$ on $I$. Comparison with $c_*\|g_*\|_\infty\tau$ by the weak maximum principle (test the difference with its negative part) yields $g_*(s)\le C\sqrt{\operatorname{dist}(s,\partial I)}$. These semigroup and torsion formulas appear in the Cauchy spectral and fractional Dirichlet literature. [Kulczycki et al., §2](https://arxiv.org/abs/0906.3113v2) · [Ros-Oton and Serra, Eq. (1.4)](https://arxiv.org/abs/1207.5985v1).
+
+The transform $F_*=\widehat K_*$ is the autocorrelation of $g_*$. At $s=1-h$, $0\le h\le1$, the autocorrelation $\int_0^h g_*(-1/2+v)g_*(1/2-h+v)\,dv$ is bounded by $C\int_0^h\sqrt{v(h-v)}\,dv=Ch^2$. Thus $0\le F_*(s)\le C(1-|s|)_+^2$ on the real line. With the window above, take $K_{\epsilon}=K_*w(\epsilon\cdot)/Z_{\epsilon}$ with normalization $Z_{\epsilon}\ge1-C\epsilon$. Bounded derivatives of $K_*$ make this a Schwartz density, of moment $\mu_{\epsilon}\le c_*+C\epsilon$ and bandwidth at most $B_{\epsilon}=1+\epsilon$. Convolution with $\phi_{\epsilon}$ gives $|\widehat K_{\epsilon}(s)|\le C(B_{\epsilon}-|s|)_+^2$. Strict positivity can be achieved by replacing $K_{\epsilon}$ with $(K_{\epsilon}(x)+\epsilon K_{\epsilon}(x-b_{\epsilon})+\epsilon K_{\epsilon}(x+b_{\epsilon}))/(1+2\epsilon)$, choosing $b_{\epsilon}\in[1,2]$ outside the countable set of differences of real zeros of the nonzero entire density. The added moment is at most $4\epsilon$ and the Fourier multiplier has absolute value at most one. Keep the notation $K_{\epsilon},\mu_{\epsilon}$ for this positive density and its moment. By cutoff normalization, $B_{\epsilon}\mu_{\epsilon}\ge c_*$.
+
+Set $\epsilon=r$ and dilate the density by $\mu_r/r$ in its argument so the moment equals $r$. Call the resulting kernel $K^{(r)}$. It has bandwidth at most $A_r=B_r\mu_r/r$ with $c_*/r\le A_r\le c_*/r+C$ and transform bounded by $Cr^2(A_r-|u|)_+^2$. For $\log n>A_r/2$, partition the prime powers into unit logarithmic bins $A_r-j-1\le\log n\le A_r-j$. The Chebyshev estimate for $\sum_{n\le x}\Lambda(n)$ gives a contribution to the absolute coefficient sum bounded by $Cr^2e^{A_r/2}A_r^{-1}\sum_{j\ge0}(j+1)^2e^{-j/2}$. The lower frequencies contribute $O(e^{A_r/4})$. Thus $M_T(K^{(r)})\le Cr^3e^{c_*/(2r)}$ for either model.
+
+### Exact edge of the canonical profile
+
+The boundary quotient theorem of Ros-Oton and Serra gives $g_*/\sqrt d\in C^\alpha(\overline I)$ for some $0<\alpha<1/2$, where $d(s)=\operatorname{dist}(s,\partial I)$. Its hypotheses hold by the boundedness above and the equation $|D|g_*=c_*g_*$ with zero exterior data. Evenness gives a common nonnegative endpoint trace $b$. In the fractional Pohozaev identity take dimension one, exponent $1/2$ and nonlinearity $f(z)=c_*z$. The energy term multiplied by $2s-n$ vanishes, and each endpoint contributes $x\nu=1/2$ to the boundary integral. Since $\|g_*\|_2=1$ and $\Gamma(3/2)^2=\pi/4$, the identity is $c_*=(\pi/4)b^2$. Thus
+$$
+ g_*(1/2-d)=2\sqrt{c_*/\pi}\sqrt d+O(d^{1/2+\alpha}),\qquad F_*(1-h)=\frac{c_*}{2}h^2+O(h^{2+\alpha}).
+$$
+The second equation follows by substituting the two endpoint expansions into the overlap integral above, since $\int_0^h\sqrt{v(h-v)}\,dv=\pi h^2/8$. [Ros-Oton and Serra, Theorem 1.2](https://arxiv.org/abs/1207.5985v1) · [Pohozaev identity, Theorem 1.1](https://arxiv.org/abs/1207.5986v2).
+
+For the canonical dilation with transform $F_*(u/A)$ its prime-only amplitude before the endpoint sine differences is
+$$
+ \sum_{p\le e^A}p^{-1/2}F_*(\log p/A)=8c_* e^{A/2}A^{-3}(1+O(A^{-\alpha})).
+$$
+Indeed the part with $u=\log p<A/2$ is $O(e^{A/4})$. On $[A/2,A]$ write the sum as the integral of $e^{u/2}F_*(u/A)/u$ against $d\mu$ above. The test's absolute value and Lipschitz bound are $O(e^{A/2})$, since $F_*$ has Lipschitz constant $c_*$. Using $d\mu-du=dq+q\,du$ and integration by parts, the discrepancy is $O((1+A)e^{A/2}e^{-\kappa\sqrt A})$ for some $\kappa>0$. The main integral, with $v=A-u$, has leading coefficient $(c_*/2)\int_0^\infty v^2e^{-v/2}\,dv=8c_*$ after taking out $e^{A/2}A^{-3}$. The edge remainder contributes a relative $O(A^{-\alpha})$, while replacing $1/(A-v)$ by $1/A$ on $0\le v\le A/2$ contributes a relative $O(1/A)$ by exponential integrability. Extending the integral to infinity has exponentially small error. This coefficient describes the canonical prime amplitude. The variational theorem above determines the uniform logarithmic order of the full arithmetic functional.
+
+### Stability and inverse precision
+
+For a kernel with $M_T(K)\le C_0 r^3e^{c_*/(2r)}$ and $m(K)\le r$, the tail bound at $a=c_*/r-1$ gives $D_a=O(r^3)$. Repair $p_a$ with $\epsilon=r$. Then $N=1+O(r)$ and $\int|x||Q-p_aw(r\cdot)|\,dx=O(r)$. The moment minimum for the normalized dilated repair gives $m(Q)\ge N c_* /(1+2r)=c_*-O(r)$, whereas $m(p_a)\le c_*-r$. Subtracting the moment contribution of the repair terms shows $\int|x|p_a(x)(1-w(rx))\,dx=O(r)$. Normalization therefore yields $W_1(p_a\,dx,Q\,dx/N)=O(r)$ by the weighted density difference bound from the rigidity proof. Dilation to bandwidth one costs $O(r)$ in $W_1$ and leaves a moment in $[c_*,c_*+O(r)]$. The rigidity estimate gives distance $O(\sqrt r)$ from $K_*\,dx$, and replacing $aX$ by $c_*X/r$ costs at most $r$. This proves the stated quantitative stability.
+
+For the inverse, set $x=c_*/(2r)$ so $r^3e^{c_*/(2r)}=(c_*/2)^3e^x/x^3$. For all large $x$ this expression strictly increases in $x$. At $x=L+3\log L\pm C_1$ the ratio $e^{x-L}/x^3$ tends to $e^{\pm C_1}$. A sufficiently large fixed $C_1$ gives feasibility at the minus sign by the explicit upper construction and impossibility at the plus sign, including every smaller $r$, by the lower bound. This gives the claimed uniform inverse formula. All three conclusions use the original unrestricted admissible class. The order also admits arbitrarily large actual bandwidth. Mix the upper kernel with mass $e^{-B}$ of a fixed smooth positive kernel dilated to actual bandwidth $B$ much larger than $1/r$. Its moment is $O(1/B)$ and its upper coefficient bound is $O(e^{B/2})$, so the mixture retains the same precision order while its Fourier support reaches $B$.
