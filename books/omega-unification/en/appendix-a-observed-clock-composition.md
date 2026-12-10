@@ -386,3 +386,123 @@ $$
 \boxed{\displaystyle\lim\mathcal E_T(\mu_2-\mu_3)=\frac{1-\operatorname{sinc}(\beta\tau)}4.}
 $$
 If $T\epsilon^4\to\infty$, the actual inner radius has scaled distance tending to infinity from every triple radius and from zero. The residual at the fixed common outer radius together with the three other triple radial masses has energy tending to $1/8$: its two intra-cluster terms cancel for every $Tb_c$, including unbounded $Tb_c$, and all inter-cluster terms vanish. The independent self energy of the actual pair's inner radius is $1/8$. Hence the fixed-split limit is $1/4$. The actual matched geometric split is thus resolved already at the fourth-order scale $T\asymp\epsilon^{-4}$, while the best unrestricted split can keep the middle-duration distortion small until the sixth-order scale $T\asymp\epsilon^{-6}$. These conclusions use the explicit continuous geometric equivalence and the independent signed-clock preparation with the RH actual-zero input.
+
+## Uniform fourth-order drift and arbitrarily thin rolled matches {#ou-induced-shape-drift-and-thinner-matches}
+
+`MODEL / ARGUED / CERT` The preceding fourth-order matched-split drift has a fixed strictly positive coefficient $\Delta$ on the entire horizontal-first waist branch $0<a<1-1/\sqrt2$. At two interior shape parameters the leading axial-skew coefficient vanishes. These zeros allow the middle normal arc to become arbitrarily thin while retaining positive arc length and exact geometrical equivalence with the two-leg route.
+
+### Uniform sign of the clock displacement
+
+Use the constants of the preceding drift calculation, and write $t=v/u=\tan\alpha$, $q=2c_2/c_1=4+2\sqrt2$. Direct substitution of $Z=u(a+t)$, $H=u(1-at)$ and $u^2=1/(1+t^2)$ into the formula for $\Delta$ gives
+$$
+\frac{24\Delta}{a c_1u^4}=Q(a,t),
+$$
+where
+$$
+\begin{aligned}
+Q(a,t)={}&-(q+t^2+2)a^4-2t(q+t^2+2)a^3\\
+&+((q+3)t^2-q+1)a^2+((q-1)t^2-q-3)ta\\
+&+(q+2)t^2+1.
+\end{aligned}
+$$
+For every allowed $a$, the simple length root has $1/5<t<1/2$. Indeed it satisfies $B-a=t(A+1)$ with $A=\sqrt{1+C/(1+t^2)}$, $B=\sqrt{1+Ct^2/(1+t^2)}$, $C=5+4\sqrt2$. At $t=1/5$, $B>1.18$ and $A<3.36$, so $B-a>.88>.872>t(A+1)$ because $a<.3$. The length-root function $u/(A+1)-v/(B-a)$ is strictly decreasing in $\alpha$ and strictly decreasing in $a$. At $a=0$ its root has $v<1/3$ by the earlier endpoint-skew calculation, giving $t<1/\sqrt8<1/2$ for all positive $a$.
+
+Every coefficient of positive powers of $a$ in $Q$ is negative for $6<q<7$, $1/5\le t\le1/2$. Thus $Q(a,t)>Q(3/10,t)$. Also
+$$
+\partial_tQ(3/10,t)=\frac{(4500q-5310)t^2+(10900q+22619)t-1770q-5040}{5000}.
+$$
+Dropping the positive quadratic term and using $t\ge1/5$ gives $\partial_tQ(3/10,t)\ge.082q-.10324>0$. Therefore
+$$
+Q(a,t)>Q(3/10,1/5)=\frac{239961-30725q}{250000}>\frac{12443}{125000}.
+$$
+In particular
+$$
+\boxed{\displaystyle \Delta>\frac{a c_1u^4}{24}\frac{12443}{125000}>0.}
+$$
+The horizontal-first matching branch cannot eliminate the fourth-order split coefficient by varying a fixed shape within the allowed interval. Its coefficient $p_2=-2\Delta/(1-a^2)$ is strictly negative everywhere. This conclusion concerns the leading coefficient at each interior shape and also applies along a shape curve converging to any such shape.
+
+### Two axial-coefficient zeros
+
+Let $D_t=1+t^2$. The length-root relation explicitly parametrizes shape by
+$$
+a(t)=B-t(1+A),\qquad A=\sqrt{1+C/D_t},\quad B=\sqrt{1+Ct^2/D_t}.
+$$
+The signed leading axial-skew coefficient of the pair is, up to the orientation sign and nonzero geometric prefactors, $F_1-F_2$ from the endpoint-roll construction. That difference has the exact form
+$$
+F_1-F_2=\frac{c_1u}{2D_t}W(t),\qquad
+W(t)=2a(t)^3D_t-(t-a(t))\bigl[q(a(t)+t)^2-1+2a(t)t+a(t)^2\bigr].
+$$
+The provided Arb replay verifies by outward-rounded 160-bit interval arithmetic on the 150 closed cells $[j/1000,(j+1)/1000]$, $200\le j<350$, that $a'(t)<-1.9$ and $W''(t)>19$. The endpoints $a(1/5)>1-1/\sqrt2$ and $a(7/20)<0$ enclose the whole allowed shape interval. For reproducibility, put $a_1=a'$, $a_2=a''$, $p=t-a$, $M=q(a+t)^2-1+2at+a^2$. The derivative formulas used in the replay are
+$$
+\begin{aligned}
+A'&=-Ct/(D_t^2A),& B'&=Ct/(D_t^2B),\\
+A''&=-C/(D_t^2A)+4Ct^2/(D_t^3A)+CtA'/(D_t^2A^2),\\
+B''&=C/(D_t^2B)-4Ct^2/(D_t^3B)-CtB'/(D_t^2B^2),\\
+a_1&=B'-1-A-tA',&a_2&=B''-2A'-tA'',\\
+M'&=2q(a+t)(a_1+1)+2a_1t+2a+2aa_1,\\
+M''&=2q((a_1+1)^2+(a+t)a_2)+2a_2t+4a_1+2a_1^2+2aa_2,\\
+W''&=12aa_1^2D_t+6a^2a_2D_t+24a^2a_1t+4a^3+a_2M-2(1-a_1)M'-pM''.
+\end{aligned}
+$$
+The same replay certifies opposite endpoint signs, first positive to negative and then negative to positive, on the following two rational intervals for $t$:
+$$
+\begin{aligned}
+&(0.2441113377985499137548,\ 0.2441113377985499137549),\\
+&(0.3109840817851992589415,\ 0.3109840817851992589416).
+\end{aligned}
+$$
+Both brackets have their shape images strictly in the allowed interval. Strict convexity gives at most two zeros on the entire certified interval, and the two sign changes give exactly two. Each zero is simple, since the derivative of a strictly convex function with a negative value between two roots is strictly negative at the left root and strictly positive at the right root. The corresponding shape parameters are approximately $0.2087954914069716286$ and $0.0636974422724251969$. The leading signed axial-skew coefficient has a simple zero at each shape, because $a'(t)$ and the remaining geometric prefactors are nonzero.
+
+### Prescribing an arbitrarily thin positive middle leg
+
+The analytic implicit matching construction for rightness, principal angle and physical length extends in $a$ near either of these interior shapes. In the two routes whose forward joins are right in both metrics, the signed axial skews have the forms from the endpoint-roll theorem
+$$
+\chi_3=\epsilon^2 b\,\mathcal A(\epsilon,b,a),\qquad
+\chi_2=\epsilon^4\mathcal B(\epsilon,b,a),
+$$
+where $\mathcal A(0,0,a)=a/(2\sqrt{1+a^2})>0$, and $\mathcal B(0,0,a)$ has the two simple shape zeros just proved. Choose one bearing orientation locally near either zero. The equation
+$$
+\mathcal B(\epsilon,\epsilon^2s,a)-s\mathcal A(\epsilon,\epsilon^2s,a)=0
+$$
+has nonzero shape derivative at $(\epsilon,s,a)=(0,0,a_*)$. The analytic implicit function theorem gives a shape $a=a(\epsilon,s)$ near $a_*$. For every sufficiently small positive $\epsilon,s$, the triple middle coefficient is exactly $b=\epsilon^2s>0$ and the signed axial skews coincide. The three earlier exact matching equations remain valid. Thus endpoints, physical length, reset clock and full endpoint-rolled transport all coincide between the two-leg and three-leg routes. The middle normal arc has length $\epsilon^3s$ and its physical waist arc has length $r\epsilon^3s$.
+
+In particular setting $s=\epsilon^m$ for any integer $m\ge1$ gives an analytic shape curve with strictly positive middle arc of order $\epsilon^{m+3}$. The two-parameter construction also allows any sufficiently small positive choice $s(\epsilon)\to0$, including one that decays faster than all powers of $\epsilon$. The leading fourth-order clock drift persists with coefficient evaluated at $a_*$ since $b=o(\epsilon^2)$ and $a\to a_*$. This yields exact equivalence under the declared endpoint-rolled geometry at arbitrarily thin scales, together with a strictly nonvanishing leading drift for the independent signed-clock projection.
+
+### The horizontal short leg at the end of the pair
+
+The other order of the same leading leg lengths gives an additional local matching branch. Place the long displacement $ZK+HJ-U$ first and the short horizontal displacement $U=jJ+kE_2$ second. The two round angles remain constrained by the common normal product, using the short angle $\epsilon p$ near $\epsilon a$ as the free parameter. The leading rightness equation has the same transverse bearing derivative, the limiting trace has the same nonzero short-angle derivative, and the leading physical length function is unchanged by reversing these two displacements. The analytic three-variable implicit function theorem therefore gives exact physical length, normal reset and principal angle matching with both right joins as before.
+
+The actual-minus-round skew norm correction at order four changes because the short horizontal segment now has midpoint latitude $v$. Its force coefficient is $F_l=-c_1a^2v$. The unit pair area axis is the negative of the preceding pair axis. Its projection against the long forward correction still vanishes, and the short and closing projections are $-c_1a^3vZ/12$ and $-aZF_c/12$. Consequently
+$$
+\Delta_l=\frac{-c_1a^3vZ+avF_m-uF_p+(H-aZ)F_c}{12},\qquad
+\frac{24\Delta_l}{a c_1u^4}=Q_l(a,t),
+$$
+where
+$$
+\begin{aligned}
+Q_l(a,t)={}&(q-t^2)a^4+2t(q-t^2)a^3+((q+1)t^2-q-1)a^2\\
+&-t((3q+5)t^2+q+3)a-2qt^4+(q+4)t^2+1.
+\end{aligned}
+$$
+The length root has the stronger bound $t<7/20$: at this endpoint and $a=0$, $B<1.48$ and $A>3.23$ give $B<t(A+1)$, and increasing $a$ lowers the root. On the rectangle $0\le a\le3/10$, $1/5\le t\le7/20$, $6\le q\le7$, the derivative of $Q_l$ in $a$ is strictly negative. The potentially positive terms $a(q-t^2)(4a^2+6ta)$ are dominated by $2a(q+1)(1-t^2)$ because $7(.36+.63)<14(1-.1225)$, and the remaining linear-in-$a$ coefficient in $Q_l$ is negative. Write $R(t)=Q_l(3/10,t)$. Then $R'''(t)=-3(16qt+9q/5+777/250)<0$, so $R'$ is concave. Its two endpoint values are $(450q+13657)/25000$ and $(277247-31350q)/200000$, both positive. Thus $R$ is increasing and
+$$
+Q_l(a,t)>R(1/5)=\frac{220211-24475q}{250000}>\frac{24443}{125000}.
+$$
+The short normal angle scale again drifts by $p-a=-2\Delta_l\epsilon^2/(1-a^2)+O(\epsilon^3)$, with strictly negative coefficient. The fourth-order signed-clock displacement follows exactly as for the horizontal-first branch.
+
+The leading pair axial skew in the horizontal-last branch is proportional to $F_2-F_l$. Its numerator in the same parametrization, up to the positive factor $c_1u/(2D_t)$, is
+$$
+W_l(t)=2a(t)^2tD_t+(t-a(t))M(t).
+$$
+In terms of the derivative formulas above,
+$$
+W_l''=4(a_1^2+aa_2)tD_t+8aa_1(1+3t^2)+12a^2t-a_2M+2(1-a_1)M'+(t-a)M''.
+$$
+The same Arb replay verifies $-113<W_l''<-14$ on all 150 closed cells. It certifies endpoint signs negative to positive and positive to negative, respectively, on the brackets
+$$
+\begin{aligned}
+&(0.22161391637928522863645,\ 0.22161391637928522863646),\\
+&(0.31279942393580800274649,\ 0.31279942393580800274650).
+\end{aligned}
+$$
+The strict concavity and sign changes prove exactly two simple roots, at shape parameters approximately $0.2624068395819612818574$ and $0.0600117312423470709000$. The two-parameter implicit construction prescribing $b=\epsilon^2s$ applies at both roots. Away from the roots a reflected bearing can instead choose the positive nonzero axial coefficient and give the original cubic-middle construction. Thus both placements of the shorter horizontal leg support exact rolled equivalence with arbitrarily thin positive middle arc under shape adjustment, and both retain strictly signed fourth-order clock drift throughout the declared shape interval.
