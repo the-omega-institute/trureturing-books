@@ -1,6 +1,6 @@
 # Pick inertia and multiplicity recovery at heat collisions
 
-The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap. Every argument is a manual derivation.
+The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing these with one-sample identification and its noise limits when the degree is exactly three. Every argument is a manual derivation.
 
 ## Two moving probes and the local heat model {#sec-appm-heat-pick-collisions}
 
@@ -563,4 +563,78 @@ $$
 
 The two heights are distinct and positive, and neither squared height is $1$ or $2$, so $S(iy_\pm)T(iy_\pm)\ne0$, while both Wronskian values vanish. The ordinary $h$ readings agree exactly at these two valid probes at the same time $-1$. This example preserves only those logarithmic derivatives, not unobserved $F,F_z$ values or higher derivatives. These results concern a degree cap; a supplied exact degree is different information, and a worst bank does not supply an adaptive minimum query count.
 
-Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Different families can disagree at later times, consistently with the three-sample limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
+**One complex reading identifies multiplicity when the degree is exactly three: manual derivation.** The preceding example compares polynomials of different degrees. Knowing that the initial polynomial has exact degree three and a zero at zero supplies different information. After division by the nonzero leading coefficient, every such real polynomial and its heat family take the form
+
+$$
+\begin{aligned}
+f_{b,c}(z)&=z^3+bz^2+cz,\qquad b,c\in\mathbb R,\\
+F_{b,c}(t,z)&=z^3+bz^2+(c-6t)z-2bt,\\
+P_{b,c}(z)&=F_{b,c}(-\tau,z)
+=z^3+bz^2+(c+6\tau)z+2\tau b,\qquad \tau>0.
+\end{aligned}
+$$
+
+Direct differentiation gives $F_t=-F_{zz}$. The initial order at zero is one, two or three according as $c\ne0$, $c=0,b\ne0$ or $b=c=0$. For any $y>0$ with $P_{b,c}(iy)\ne0$, read the full complex number $h_{b,c}(iy)=-P_{b,c}'(iy)/P_{b,c}(iy)$. One such valid reading uniquely determines the initial multiplicity; this conditional result does not even require initial real-rootedness.
+
+The proof identifies coefficients rather than invoking a generic rank count. Compare $(b,c)$ and $(B,C)$, writing $P=P_{b,c}$ and $Q=P_{B,C}$. Direct expansion gives
+
+$$
+W(z):=P'Q-PQ'
+=(B-b)(z^4+12\tau^2)+2(C-c)z^3
++(bC-cB)(z^2-2\tau).
+$$
+
+When both denominators are nonzero, equal readings are equivalent to $W(iy)=0$. Its imaginary part is $-2(C-c)y^3$, so $C=c$; its real part is then
+
+$$
+(B-b)\bigl(y^4+c(y^2+2\tau)+12\tau^2\bigr)=0.
+$$
+
+If $c\ne0$, both initial zeros are simple. If $c=0$, the bracket is strictly positive, so $B=b$, distinguishing double from triple zeros as well. This exhausts the cases. Normalizing a nonmonic polynomial changes neither its logarithmic derivative, multiplicity nor denominator nonvanishing. Zero readings cannot distinguish the initially real-rooted polynomials $z^3-z,z^3+z^2,z^3$, so the threshold over valid banks in the exact-cubic class is precisely one full complex probe. This leaves the three-probe threshold for degree cap three intact and supplies no formula for other exact degrees.
+
+**Multiplicity identification need not reconstruct the polynomial.** The same calculation describes the complete fiber: provided both samples are valid, readings agree if and only if
+
+$$
+C=c,\qquad \bigl(B=b\ \lor\ c=c_*\bigr),\qquad
+c_*:=-\frac{y^4+12\tau^2}{y^2+2\tau}.
+$$
+
+If $y^2\ne2\tau$, every real $b$ in the exceptional fiber gives a valid sample, since
+
+$$
+\begin{aligned}
+P_{b,c_*}(iy)&=(2\tau-y^2)
+\left(b+\frac{2iy^3}{y^2+2\tau}\right)\ne0,\\
+h_{b,c_*}(iy)&=\frac{2iy}{y^2-2\tau}.
+\end{aligned}
+$$
+
+The bracket has positive imaginary part. Since $c_*<0$, the initial quadratic factor has discriminant $b^2-4c_*>0$ and nonzero roots. Thus the entire exceptional fiber is initially real-rooted with all roots simple. At $\tau=1/2,y=2$, the polynomials $z^3-(19/5)z$ and $z^3+z^2-(19/5)z$ both give $4i/3$. If $y^2=2\tau$, then $c_*=-4\tau$ and every member of the exceptional fiber vanishes at the probe, so none counts as a valid reading. Conversely, at this special height with $c\ne-4\tau$, put $u=\operatorname{Re}h$ and $r=y\operatorname{Im}h$. Direct substitution gives
+
+$$
+h=-\frac{2b}{c+4\tau}+\frac{ic}{y(c+4\tau)},\qquad
+c=\frac{4\tau r}{1-r},\qquad b=-\frac{2\tau u}{1-r}.
+$$
+
+Here $r\ne1$, so a valid reading at the special height even reconstructs the normalized cubic, but does not guarantee acquisition of a valid reading throughout the class.
+
+**Safe acquisition and noisy identification still need separate arguments.** In the initially real-rooted exact-cubic class, a height is valid for every member if and only if $y^2>6\tau$. Indeed,
+
+$$
+P_{b,c}(iy)=b(2\tau-y^2)+iy(c+6\tau-y^2).
+$$
+
+If this vanished with $y^2>6\tau$, it would first force $b=0$ and then $c=y^2-6\tau>0$, contradicting real-rootedness of $z(z^2+c)$. Conversely, for $0<y^2\le6\tau$, the initially real-rooted polynomial $z^3+(y^2-6\tau)z$ has observed slice $z^3+y^2z$, which vanishes at $iy$, including the equality boundary.
+
+A single Pick diagonal cannot replace the full complex reading. At $\tau=1/2,y=1$, taking $c=0$ gives $h=-b$. The initial polynomials $z^3$ and $z^3+z^2$ have valid readings $0,-1$, but both have $K_h(i,i)=\operatorname{Im}h(i)=0$, where $K_h(z,w)=(h(z)-\overline{h(w)})/(z-\bar w)$.
+
+Even full complex readings supply no uniform positive noise tolerance. Still at $\tau=1/2,y=1$, the initial polynomials $f_\epsilon=z^3+z^2-\epsilon z$ and $g=z^3+z^2$ have simple and double zeros, respectively, for $0<\epsilon<1$. The former has quadratic-factor discriminant $1+4\epsilon>0$, and the latter factors as $z^2(z+1)$, so both are real-rooted, and
+
+$$
+h_\epsilon=\frac{-2-i\epsilon}{2-\epsilon},\qquad h_g=-1,\qquad
+|h_\epsilon-h_g|=\frac{\sqrt2\epsilon}{2-\epsilon}\le\sqrt2\epsilon.
+$$
+
+For any noise radius $\eta>0$, choose $0<\epsilon<\min(1,\eta)$. The midpoint of the two readings lies inside both error disks of radius $\eta$. The same obstruction holds for any fixed finite bank of positive heights: the observed slice of $g$ never vanishes on the positive imaginary axis, since its real part can vanish only at $y=1$, where its imaginary part is two. Hence, as $\epsilon\to0$, all denominators in the finite bank remain nonzero and all reading differences tend to zero. This is a noisy fixed-bank obstruction, not an adaptive-sampling lower bound; exact identifiability cannot replace an acquired coefficient separation or another error margin.
+
+Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee. Different families can disagree at later times, consistently with the three-sample limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
