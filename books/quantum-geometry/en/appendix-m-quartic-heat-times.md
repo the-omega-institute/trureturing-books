@@ -1,6 +1,6 @@
 # Quartic reconstruction from prescribed heat times
 
-The [collision and known-degree comparison](appendix-m-heat-pick-collisions.md) leads to a distinct acquisition question: what can prescribed heat times reveal at one fixed height? The universal finite-reading threshold is four; a designed pair works conditionally on finite readings; with poles recorded exactly, three prescribed times are necessary and sufficient for whole normalized quartic reconstruction. Among initially real-rooted quartics, identifying the known zero's multiplicity needs only two suitably prescribed times, characterized exactly below. All arguments below are manual derivations, without Lean verification.
+The [collision and known-degree comparison](appendix-m-heat-pick-collisions.md) leads to a distinct acquisition question: what can prescribed heat times reveal at one fixed height? The universal finite-reading threshold is four; a designed pair works conditionally on finite readings; with poles recorded exactly, three prescribed times are necessary and sufficient for whole normalized quartic reconstruction. Among initially real-rooted quartics, identifying the known zero's multiplicity needs only two suitably prescribed times, characterized exactly below. If the height can be chosen from a known isolation gap, one positive-time reading already distinguishes a simple zero from a multiple zero; this changes the measurement conditions and error calibration. All arguments below are manual derivations, without Lean verification.
 
 ## Finite readings: universal and designed banks
 
@@ -755,7 +755,7 @@ The strict inequality follows from $19+48r^2<48(1+r^2)$, even at the gap endpoin
 
 With $c=-\ell^2$ and $B=v=0$, we have $I_0(t)=0$ and $R_0(t)=\alpha_c(t)u_\epsilon+\beta_c(t)w_\epsilon=0$. The earlier no-common-zero identity holds at $t=0$ too, so both projective records are valid, and $W(t)=0$ gives $Q_{f_\epsilon}(t)=Q_g(t)$, including exact poles where the denominator vanishes. The two possible references $g$ depend only on $R$; their selection may depend on $t$, and the simple input may depend on $t,\epsilon$. This does not assert that one pair has equal records at all times.
 
-For any deterministic timing rule $T(R,\epsilon)\ge0$ using only the known priors, substitute $t=T(R,\epsilon)$ to obtain two inputs with the same time and record but opposite labels. Thus one exact sample cannot guarantee identification even when its time tends to zero or infinity with the gap; exact ambiguity also excludes an adversarial-noise guarantee. Combined with the two-time lower bound, the exact minimum is two samples at fixed height throughout the stated small-gap range. This does not settle schemes varying the probe height with the gap, randomized statistical guarantees or side measurements, and introduces no clock-error tolerance or physical instrument able to identify poles.
+For any deterministic timing rule $T(R,\epsilon)\ge0$ using only the known priors, substitute $t=T(R,\epsilon)$ to obtain two inputs with the same time and record but opposite labels. Thus one exact sample cannot guarantee identification even when its time tends to zero or infinity with the gap; exact ambiguity also excludes an adversarial-noise guarantee. Combined with the two-time lower bound, the exact minimum is two samples at fixed height throughout the stated small-gap range. The variable-height design below changes these measurement conditions. Randomized statistical guarantees and side measurements remain outside this fixed-height conclusion; it introduces no clock-error tolerance or physical instrument able to identify poles.
 
 At fixed height $y>0$, use the earlier normalization $h_y(z)=y^4h(z/y)$ and $\tau=t/y^2$. The three times become $y^2/6,y^2/3,y^2/2$, and both root radius and isolation gap are multiplied by $y$. For physical priors, apply the estimates with $R=R_{\rm phys}/y$ and $\epsilon=\epsilon_{\rm phys}/y$. The diagonal transformation between raw and normalized projective records, and its inverse, both have chordal Lipschitz constant at most $\max(y,1/y)$, preserving cubic order at each fixed height. This supplies neither a raw-metric constant uniform in height nor an affine error estimate near poles. The quadratic root-radius comparison with the fixed reference $z^4$ retains its original scope.
 
@@ -768,5 +768,110 @@ $$
 $$
 
 At each fixed height this range is uniform over all selected times; it does not establish the same conclusion when the height itself may vary with the gap.
+
+## Choosing height from the isolation gap: one positive-time reading {#sec-appm-gap-calibrated-height}
+
+**Simple versus multiple zeros and normalized noise margins: a complete manual derivation.** The one-sample obstruction above fixes the height. Now let the probe approach the origin with the known isolation gap; the imaginary part of the logarithmic derivative can then emphasize the zero roots. Given $\epsilon>0$, consider initially real-rooted real monic quartics vanishing at the origin. Let $\mathcal S_\epsilon$ consist of those with a simple zero there and three other roots of absolute value at least $\epsilon$; those three roots may repeat. Let $\mathcal N$ consist of those with zero order at least two, without gap or radius restrictions on the remaining roots. Choose
+
+$$
+\begin{aligned}
+y&=\epsilon/4,&0<t&\le y^2/1024=\epsilon^2/16384,\\
+P_h(t,z)&=h(z)+t h''(z)+(t^2/2)h''''(z),\\
+\widetilde Q_h(t,y)&=[-y\partial_zP_h(t,iy):P_h(t,iy)],&
+q_h(t,y)&=-y\partial_zP_h(t,iy)/P_h(t,iy).
+\end{aligned}
+$$
+
+We prove that every denominator in this window is nonzero and that
+
+$$
+\begin{aligned}
+h\in\mathcal S_\epsilon&\Longrightarrow\operatorname{Im}q_h(t,y)<177/136,\\
+h\in\mathcal N&\Longrightarrow\operatorname{Im}q_h(t,y)>15/8=255/136.
+\end{aligned}
+$$
+
+Thus use threshold $27/17$: declare a simple zero below it and a multiple zero above it. Each class lies more than $39/136$ from the threshold. Any complex additive error of modulus less than $39/136$ in this **normalized affine coordinate** preserves the label. The rule only requires the actual time to lie in the displayed window, without exact knowledge of it. All constants are sufficient bounds, without an optimality claim.
+
+List the initial real roots as $r_1,\ldots,r_4$, retaining multiplicities. Since $y>0$, $h(iy)\ne0$. Differentiating the four-factor product gives
+
+$$
+\begin{aligned}
+q_h(0,y)&=\sum_{j=1}^4\frac{-y}{iy-r_j},&|q_h(0,y)|&\le4,\\
+\operatorname{Im}q_h(0,y)&=\sum_{j=1}^4\frac{y^2}{r_j^2+y^2},\\
+h\in\mathcal S_\epsilon&\Longrightarrow1\le\operatorname{Im}q_h(0,y)\le1+\frac{3y^2}{\epsilon^2+y^2}=20/17,\\
+h\in\mathcal N&\Longrightarrow\operatorname{Im}q_h(0,y)\ge2.
+\end{aligned}
+$$
+
+Every zero root contributes exactly one, and the other contributions are nonnegative. This is a finite Poisson-kernel residue reading of the initial roots, without an assumption on root locations after heat evolution.
+
+We must also control the positive-time perturbation uniformly, without bounding distant roots. For $1\le k\le4$, each term of the product's $k$th derivative differentiates exactly $k$ distinct linear factors, and each subset occurs in $k!$ orders. Hence
+
+$$
+\begin{aligned}
+\frac{h^{(k)}(iy)}{h(iy)}
+&=k!\sum_{\substack{I\subset\{1,2,3,4\}\\|I|=k}}
+\prod_{j\in I}(iy-r_j)^{-1},\\
+\left|\frac{h^{(k)}(iy)}{h(iy)}\right|
+&\le\frac{k!\binom{4}{k}}{y^k}.
+\end{aligned}
+$$
+
+Here $|iy-r_j|\ge y$; the four numerator constants are $4,12,24,24$. Put $u=t/y^2$, $E=(P_h(t,iy)-h(iy))/h(iy)$ and $q_0=q_h(0,y)$. The finite heat formula gives
+
+$$
+\begin{aligned}
+|E|&\le12u+12u^2=:\eta(u)<1,\\
+y\frac{|\partial_zP_h(t,iy)-h'(iy)|}{|h(iy)|}&\le24u,\\
+q_h(t,y)-q_0&=\frac{-yt h'''(iy)/h(iy)-q_0E}{1+E},\\
+|q_h(t,y)-q_0|&\le\frac{24u+4\eta(u)}{1-\eta(u)}
+=\frac{72u+48u^2}{1-12u-12u^2}<\frac18.
+\end{aligned}
+$$
+
+Since $0<u\le1/1024$, we have $\eta(u)<1$, so $P_h(t,iy)=h(iy)(1+E)\ne0$. The final strict bound is equivalent to $588u+396u^2<1$, which follows from the endpoint inequality $588/1024+396/1024^2<1$. Combining with the initial imaginary-part bounds gives $20/17+1/8=177/136$ and $2-1/8=15/8$, as claimed, and $|q_h(t,y)|<33/8$. The threshold and error margin are the midpoint and half-difference of the two endpoints. This completes the one-sample positive-time classification proof, without using preservation of real-rootedness by the heat flow.
+
+The same estimates separate the classes in **normalized projective chordal distance**. Use the distance $d$ defined earlier and take any $f\in\mathcal S_\epsilon$, $g\in\mathcal N$; their actual times may even differ within the same allowed window. The imaginary-part gap exceeds $39/68$, and both norms are less than $33/8$. Therefore
+
+$$
+d(\widetilde Q_f,\widetilde Q_g)
+\ge\frac{39/68}{1+(33/8)^2}=\frac{624}{19601}.
+$$
+
+By the triangle inequality, one normalized projective observation with chordal error less than $312/19601$ cannot fit both labels, even if the observation is infinity. This is a set-identifiability guarantee; the explicit imaginary-part threshold above applies to its own additive-error model.
+
+**The raw metric does not inherit the uniform constant.** The raw record is $[-\partial_zP_h:P_h]=[q_h/y:1]$. The diagonal transformation is invertible at every $y>0$, but its condition number has no uniform bound as $y\to0$. Take
+
+$$
+\begin{aligned}
+f_\epsilon(z)&=z(z-\epsilon)(z-2\epsilon)(z-3\epsilon),\\
+g_\epsilon(z)&=z^2(z-\epsilon)(z-2\epsilon),\\
+y&=\epsilon/4,&t&=\epsilon^2/16384.
+\end{aligned}
+$$
+
+They belong to $\mathcal S_\epsilon$ and $\mathcal N$, respectively. Their root radii are at most $3\epsilon$, so they also meet any given positive radius bound $R$ whenever $\epsilon\le R/3$. For $h_\epsilon(z)=\epsilon^4h(z/\epsilon)$, heat scaling gives
+
+$$
+\begin{aligned}
+P_{h_\epsilon}(\epsilon^2s,\epsilon z)&=\epsilon^4P_h(s,z),\\
+q_{h_\epsilon}(\epsilon^2s,\epsilon v)&=q_h(s,v).
+\end{aligned}
+$$
+
+Thus this pair's normalized coordinates $a,b$ are independent of $\epsilon$. The initial lower bounds and perturbation estimate give $|a|\ge7/8$, $|b|\ge15/8$, and $|a-b|\le33/4$. Consequently the distance between raw records satisfies
+
+$$
+\begin{aligned}
+d([a/y:1],[b/y:1])
+&=\frac{y|a-b|}{\sqrt{(y^2+|a|^2)(y^2+|b|^2)}}\\
+&\le\frac{y(33/4)}{(7/8)(15/8)}=\frac{44}{35}\epsilon\longrightarrow0.
+\end{aligned}
+$$
+
+For any positive raw chordal error budget, sufficiently small gaps make the exact record of $g_\epsilon$ a permitted noisy record of $f_\epsilon$ too. This excludes a positive raw chordal margin uniform over gaps for this design. It excludes neither exact identification at each known gap nor all other variable-height designs. Normalization changes error calibration; raw errors must be propagated through the transformation.
+
+The fixed-height minimum two and cubic noise order retain their original hypotheses. Choosing height from the gap changes the available measurements, and one positive-time reading already has a sufficient design. The known zero location, degree four, initial real-rootedness and positive isolation gap are genuine inputs. Infinite products need separate tail and degree budgets; the four-term residue bound cannot be transferred directly.
 
 These finite polynomial inverse results do not acquire or exclude actual multiple $\Xi$ zeros, supply an independent arithmetic RH proof, or resolve general Hecke, Dedekind or Artin GRH.
