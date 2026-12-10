@@ -1,0 +1,80 @@
+# 分数阶迹距离与端点深度 {#sec-ou-gaussian-tail-fractional-distance}
+
+比较同一单位窗 $I=[-1,1]$ 上的两个量子态。一是原概率窗 $P_A$ 的迹归一化幂，二是半宽为 $A/\alpha$ 的概率窗。采用[平方态](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)的酉变换 $U_A$ 与缩放 $X_A=(A/(2\pi))U_AP_AU_A^*$。先在固定 $A$ 上取高斯截断极限，再令 $A\to\infty$，并固定实数 $1<\alpha<2$。置
+$$
+T=\operatorname{Tr}(X_A^\alpha),\qquad
+W=\frac{A}{2\pi\alpha},\qquad
+\rho_A=\frac{X_A^\alpha}{T},\qquad
+\sigma_A=\frac{X_{A/\alpha}}{W}.
+$$
+此时书面证明给出
+$$
+\|\sigma_A-\rho_A\|_1\sim\frac{2\alpha c_\alpha}{\pi}\frac{\log A}{A},
+\qquad
+c_\alpha=\int_0^1\frac{1-s^{\alpha-1}}{1-s}\,ds.
+$$
+任取宽度 $q_A\to0$ 且 $\log(1/q_A)=o(\log A)$，例如 $q_A=1/\log A$。在单位窗上测量两端条带的并集，得到的概率差渐近于迹距离的一半，也就是两态空间分布的总变差。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7579397118)
+
+## 压缩预解算子与正亏损
+
+::: {.theorem #thm-ou-complete-resolvent-remainder title="完全希尔伯特空间上的压缩预解算子余项" lean="D5/S3/Quantum/Dynamics/ResolventCompression/CompleteResolventRemainder.compressed_resolvent_gram_remainder"}
+设 \(F:\mathcal H\to\mathcal E\) 为同一实或复数域上的完全希尔伯特空间之间的有界线性算子，满足 \(FF^*=1\)。设 \(S\) 为 \(\mathcal H\) 上的有界自伴算子，\(S\ge a1\) 且 \(a>0\)，取 \(u\ge0\)。定义
+\[
+\begin{aligned}
+Q&=1-F^*F,&R&=(S+u1)^{-1},&R_{\mathcal E}&=(FSF^*+u1)^{-1},\\
+J&=QSF^*R_{\mathcal E},&D&=FRF^*-R_{\mathcal E}.
+\end{aligned}
+\]
+则 \(D=J^*RJ\)、\(0\le D\)，且 \(\|D\|\le\|QSF^*\|^2/(a+u)^3\)。
+:::
+
+对概率窗取 \(F\) 为限制到单位窗的算子。其伴随是零延拓，\(F^*F=P\)。在定理中令 \(S=K_A+t1\)、\(a=t>0\)、\(u=0\)。此时 \(QF^*=0\)，因此越窗因子只含 \(K_A\)。窗外块 \(R_{QQ}(t)\) 取自全线逆算子。
+
+令 $K_A$ 为全实线上的角频率傅里叶乘子算子，符号为 $a_A(s)=\mathbf1_{\{s\ge0\}}e^{-2s/A}$。用 $P$ 表示到单位窗的正交投影，$Q=I-P$。在保留子空间上 $B=PK_AP=X_A$，而 $PK_A^\alpha P=X_{A/\alpha}$。记 $C=QK_AP$、$R_B(t)=(B+tI)^{-1}$，并以 $R_{QQ}(t)$ 表示全线预解算子 $(K_A+tI)^{-1}$ 的窗外块。所用的正余项有因式分解
+$$
+P(K_A+tI)^{-1}P-R_B(t)=R_B(t)C^*R_{QQ}(t)C R_B(t).
+$$
+这里所有左侧算子均作用于保留子空间。将其乘以 $t^\alpha\sin(\pi(\alpha-1))/\pi$ 后在 $t>0$ 上积分，得到正亏损 $E_\alpha=X_{A/\alpha}-X_A^\alpha$。这一表示来自 $s^\alpha$ 的标量积分公式，压缩时常数项和一次项相消。
+
+## 两端条带测量
+
+用截断函数 $\chi$ 保留窗内离端点至少 $q_A$ 的区域。$\|C\chi\|_{\mathrm{HS}}^2$ 至多以 $\log(1/q_A)$ 增长。交换子 $[B,\chi]$ 的核含有 $\chi(u)-\chi(v)$。它仅在至少一个变量进入条带时可能非零，且 Lipschitz 控制抵消了核在对角线处的奇性，因此其 Hilbert–Schmidt 范数一致有界。把 $\chi$ 移过 $R_B(t)$，即可用这两个量控制 $t\ge\varepsilon$ 的积分。对于 $0<t<\varepsilon$，用任一固定 $1<\beta<\alpha$ 的正亏损迹作比较，取得额外因子 $\varepsilon^{\alpha-\beta}$。由[固定阶迹展开](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-renyi)，$\operatorname{Tr}(E_\alpha)\sim c_\alpha\log A/(2\pi^2)$。因此归一化亏损 $\eta_A=E_\alpha/\operatorname{Tr}(E_\alpha)$ 的空间质量集中到两端，各占一半。
+
+令 $\delta_A=\operatorname{Tr}(E_\alpha)/W$，则 $\sigma_A=(1-\delta_A)\rho_A+\delta_A\eta_A$，给出迹距离上界 $2\delta_A$。比较态的空间律均匀，故两端条带在 $\sigma_A$ 下的概率趋于零，在 $\eta_A$ 下趋于一。于是同一个空间投影在 $\rho_A$ 和 $\sigma_A$ 下的概率差渐近于 $\delta_A$，给出匹配的下界。
+
+## 端点的对数深度 {#sec-ou-gaussian-tail-fractional-depth}
+
+在亏损态 \(\eta_A\) 的空间读出 \(u\) 下，令 \(d=1-|u|\)，\(U_A=\log(1/d)/\log A\)。当 \(A\to\infty\) 时，\(U_A\) 的分布函数在整条实线上一致趋于 \([0,1]\) 均匀分布的分布函数。共轭反射 \(f(u)\mapsto\overline{f(-u)}\) 保持亏损算子，在每个有限 \(A\) 上使每个给定深度集合的质量由两侧平分。
+
+设 \(S_q=\{u:d\le q\}\)，\(M_{S_q}\) 为相应的乘法投影。由比较态的空间律均匀及上述混合恒等式，得到
+\[
+\frac{\operatorname{Tr}\bigl(M_{S_q}(\sigma_A-\rho_A)\bigr)}{\delta_A}
+ =
+1-\min\!\left(1,\frac{\log(1/q)}{\log A}\right)-q+o(1),
+\qquad 0<q\le1 .
+\]
+误差对 \(q\) 一致。取 \(q=A^{-\theta}\) 且 \(0<\theta<1\)，两端条带合起来读出渐近比例 \(1-\theta\) 的领先概率差。对于随 \(A\) 变化的宽度 \(q_A\)，达到全部领先概率差恰好要求 \(q_A\to0\) 且 \(\log(1/q_A)=o(\log A)\)。
+
+证明在距单端点 \(q\) 到 \(2q\) 的条带上按 \(q\) 缩放坐标。若 \(q\to0\) 且 \(Aq\to\infty\)，频率乘子趋于正频率投影，空间窗趋于半直线。用光滑截断控制越窗核及交换子，在每个固定 \(t>0\) 上得到局部预解算子余项的 Hilbert–Schmidt 范数平方极限。积分取 \(t\ge\varepsilon>0\) 时，外侧深度是内侧深度两倍的各条带得到同一个极限质量。先固定 \(\varepsilon\) 对条带计数，再令 \(\varepsilon\downarrow0\) 并控制略去的迹，最后由总迹系数归一化，即得上述均匀分布。 [对数深度的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7581606832)
+
+## 阶数 \(1\) 处的态差导数 {#sec-ou-gaussian-tail-order-one-derivative}
+
+在任一固定紧区间 \(\mathcal I\subset(0,2)\) 上，可将正亏损写成同一个连续族。记 \(K=K_A\)，\(B=X_A\)，并令
+\[
+G_r=\frac{PK^rP-B^r}{r-1}\quad(r\ne1),
+\qquad
+G_1=P(K\log K)P-B\log B .
+\]
+两侧的幂积分以及 \(r=1\) 的对数积分都给出 \(G_r=k(r)\int_0^\infty t^r\Delta_A(t)\,dt\)。这里 \(\Delta_A(t)=P(K+tI)^{-1}P-(B+tI)^{-1}\) 作用于保留子空间，\(k(r)=\sin(\pi(r-1))/(\pi(r-1))\)，\(k(1)=1\)。归一化的 \(G_r\) 仍给出均匀对数深度极限，且分布函数的误差对阶数和深度一致。
+
+将 \(\rho_A,\sigma_A\) 中的 \(\alpha\) 替换为 \(r\)，记为 \(\rho_r,\sigma_r\)。在每个固定 \(A\) 上，\((\sigma_r-\rho_r)/(r-1)\) 有迹范数极限
+\[
+D_1=\left.\frac{d}{dr}(\sigma_r-\rho_r)\right|_{r=1}
+   =\frac{G_1-e_1\sigma_1}{A/(2\pi)},
+\qquad e_1=\operatorname{Tr}(G_1).
+\]
+在 \(r=1\) 时两态相同。它们的有符号差的导数满足
+\[
+\frac12\|D_1\|_1\sim\frac{\pi}{6}\frac{\log A}{A}.
+\]
+宽度 \(1/\log A\) 的两端条带达到这个领先值。精确的熵恒等式是 \(e_1/(A/(2\pi))=S_1(A)-\log(A/(2\pi))-1\)。因此空间测量读出的领先系数也出现在冯·诺依曼熵的修正项中。 [跨越阶数一的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7583089487)
