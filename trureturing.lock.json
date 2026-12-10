@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "cadaf9f8ba76acbc09e800ab4e5d4e9b44d507f8",
-  "pinned_at": "2026-12-09T23:54:46Z",
+  "pinned_at": "2026-12-10T00:30:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1136,6 +1136,19 @@
       "statement_id": "sha256:7f11301cc17a1c56939f478b2ad7e735dd2b978f0ec397048bbf89003ee8d72c",
       "line": 600,
       "signature": "theorem physical_window_operator_deficit {A : ℝ} (hA : 0 < A) (n : ℕ) (hn : 1 ≤ n) : 2 * Real.pi - A * (1 - Real.exp (-(2 * Real.pi / A))) ≤ 2 * Real.pi - A * ‖physicalOperator hA‖ ∧ 2 * Real.pi - A * ‖physicalOperator hA‖ ≤ 8 * Real.pi * n / A + 8 * (1 / 4 : ℝ) ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy.hinge_chord_integral": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowHingeEntropy.hinge_chord_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:f3a1ce05260125aa5b584975ea70a4c7a525a376396cce77dfe48b72a60b5f8f",
+      "line": 22,
+      "signature": "theorem hinge_chord_integral (t : ℝ) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) : IntegrableOn (fun s => (max (s - t) 0 - s * (1 - t)) / (s * (1 - s))) (Ioo 0 1) volume ∧ (∫ s in Ioo (0 : ℝ) 1, (max (s - t) 0 - s * (1 - t)) / (s * (1 - s))) = -Real.binEntropy t",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
