@@ -759,6 +759,53 @@ $$
 
 原七个正诱导通道也全部保留。取五个模型因子 $(1,C A^m/Q^m,Q^m,Q^m,1)$，七个乘积依次为 $(1,1,Q^m,C A^m,C A^mQ^m,C A^m,Q^{2m})$；它们均为只有实零点的整多项式，允许常数，且中心无除子。极点位置甚至可选在任意给定的非空正实开区间及其负像内。这排除了仅凭预定有限精确读数推断全局无极点；已知次数界、系数、全局解析界或完整算术数据不属于这个受限推断。它不产生数域、Euler 乘积、导子或 gamma 因子，也不提供实际 Artin 极点或反例。一般 Hecke 零点控制、Artin 全纯性和零点单重性仍需各自的开放输入。
 
+**完整次数上界改变了有限采样的结论。** 前述有限读数构造允许次数增长。若另已取得完整次数信息，同一个移位 Schur 核就有精确的有限判据。以下仍是自足的有限有理模型手工推导（`MODEL / ARGUED`）。设 $F=C/D$ 已约分，非零实多项式 $C,D$ 的全部根均为实数。按重数列为 $a_1,\ldots,a_p$ 与 $b_1,\ldots,b_q$，故 $p=\deg C,q=\deg D,N=p+q$。固定 $\alpha>0$，写
+
+$$
+\begin{aligned}
+\beta_j&=a_j+i\alpha,&\gamma_k&=b_k+i\alpha,\\
+P(z)&=\prod_{j=1}^{p}b_{\beta_j}(z),&
+Q(z)&=\prod_{k=1}^{q}b_{\gamma_k}(z),&
+S_\alpha(z)&=P(z)/Q(z).
+\end{aligned}
+$$
+
+取任意 $n$ 个互异上半平面普通节点，要求 $Q(z_i)\ne0$；允许 $S_\alpha(z_i)=0$。令 $K=[\mathcal K_{S_\alpha}(z_i,z_j)]$。那么
+
+$$
+n\ge N\quad\Longrightarrow\quad
+\bigl(\operatorname{ind}_{+}K,\operatorname{ind}_{-}K,
+\dim\ker K\bigr)=(p,q,n-N).
+$$
+
+所以另已取得 $N\le B$ 时，任意 $B$ 个这样的节点都精确恢复零点总重数与极点总深度。更强的是，只需取得非负整数上界 $p\le d$，一个 $d+1$ 点矩阵的半正定性就等价于 $q=0$；不必预设极点总深度的上界。常数情形 $N=0$ 给零矩阵。同号根可以重复，分子分母的共同根必须先约去，采样节点不能重复。
+
+证明可直接读出有限特征空间。置 $d_P(z)=\prod_j(z-\overline\beta_j)$、$d_Q(z)=\prod_k(z-\overline\gamma_k)$、$a_Q(z)=\prod_k(z-\gamma_k)$，并定义
+
+$$
+h_j^P(z)=\prod_{\ell<j}(z-\beta_\ell)
+             \prod_{\ell>j}(z-\overline\beta_\ell),
+\qquad
+h_k^Q(z)=\prod_{\ell<k}(z-\gamma_\ell)
+             \prod_{\ell>k}(z-\overline\gamma_\ell).
+$$
+
+前述 Blaschke 核乘积恒等式给出
+
+$$
+\begin{aligned}
+K&=2\alpha H\operatorname{diag}(I_p,-I_q)H^*,\\
+H_{i,j}^{+}&=\frac{h_j^P(z_i)d_Q(z_i)}{d_P(z_i)a_Q(z_i)},\\
+H_{i,k}^{-}&=\frac{h_k^Q(z_i)d_P(z_i)}{d_P(z_i)a_Q(z_i)}.
+\end{aligned}
+$$
+
+每组 $h$ 都是相应次数以下多项式的基：归纳时，先前各项带有最后一个共轭根的线性因子，最后一项在该共轭根处非零，因为上下半平面不交。合并后的分子也线性无关：若 $A d_Q+B d_P=0$、$\deg A<p,\deg B<q$，互素性迫使 $d_P$ 整除 $A$，于是两者均零。因此这些分子构成次数小于 $N$ 的多项式空间的基；互异点求值使 $H$ 的秩为 $\min(n,N)$。当 $n\ge N$ 时，Hermitian 合同即得所述惯性与零空间维数。当 $n\le N$ 且 $n>p$ 时，$H^*$ 单射，而 $(H^+)^*$ 有非零核向量；该向量的负块不为零，故其二次型严格为负。结合前一种情形，$q>0$ 时任何 $d+1$ 点矩阵都有负方向。反之 $q=0$ 时所有有限矩阵均半正定。
+
+这个阈值是尖锐的。任给 $p\ge1$ 个互异上半平面节点，取次数为 $p$ 的实根多项式 $C$，再取 $D_R(z)=(z-R)^q$，其中任意整数 $q\ge1$ 固定，实数 $R$ 足够大且避开 $C$ 的根。该采样上 $C$ 的 Schur 矩阵严格正定；当 $R\to\infty$ 时 $Q\to1$ 且其核趋零，故商的矩阵仍可严格正定，同时保留深度恰为 $q$ 的极点。偶实型版本取偶次数 $p$、偶实根 $C$ 及 $D_R=(z^2-R^2)^m$；五个模型因子 $(1,C/D_R,D_R,D_R,1)$ 的七项乘积是 $(1,1,D_R,C,C D_R,C,D_R^2)$，仍全为实根多项式（允许常数）。
+
+完整次数上界是额外输入，不能从采样秩推断。这里既未给实际完备 Hecke 或 Artin 乘积取得有限次数，也未证明一般 GRH、Artin 全纯性或零点单重性；前述无次数上界的有限读数障碍与局部单极点证书仍各自适用。
+
 **固定高度的相位仍可掩盖任意深极点。** 取整数 $p>q\ge1$、$b>0$，构造偶实型有理模型
 
 $$

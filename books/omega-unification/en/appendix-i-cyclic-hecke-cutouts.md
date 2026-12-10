@@ -759,6 +759,53 @@ $$
 
 All seven original positive induced channels survive. Take the five model factors $(1,C A^m/Q^m,Q^m,Q^m,1)$; their seven products are $(1,1,Q^m,C A^m,C A^mQ^m,C A^m,Q^{2m})$, all entire real-rooted polynomials, allowing constants, with no central divisor. The pole locations can even lie in any prescribed nonempty positive real open interval and its negative image. This excludes inferring global pole-freeness solely from prescribed finite exact readings; known degree bounds, coefficients, global analytic bounds or complete arithmetic data fall outside that restricted inference. The model supplies no number field, Euler product, conductor or gamma factor, nor an actual Artin pole or counterexample. General Hecke zero control, Artin holomorphy and zero simplicity still require their separate open inputs.
 
+**A complete degree bound changes what finite samples certify.** The preceding finite-reading construction allows the degree to grow. An acquired complete degree bound gives the same shifted Schur kernel an exact finite test. This is again a self-contained manual derivation in a finite rational model (`MODEL / ARGUED`). Let $F=C/D$ be reduced, with every root of the nonzero real polynomials $C,D$ real. List the roots with multiplicity as $a_1,\ldots,a_p$ and $b_1,\ldots,b_q$, so $p=\deg C,q=\deg D,N=p+q$. Fix $\alpha>0$ and write
+
+$$
+\begin{aligned}
+\beta_j&=a_j+i\alpha,&\gamma_k&=b_k+i\alpha,\\
+P(z)&=\prod_{j=1}^{p}b_{\beta_j}(z),&
+Q(z)&=\prod_{k=1}^{q}b_{\gamma_k}(z),&
+S_\alpha(z)&=P(z)/Q(z).
+\end{aligned}
+$$
+
+Take any $n$ distinct ordinary upper-half-plane nodes with $Q(z_i)\ne0$; readings $S_\alpha(z_i)=0$ are allowed. Put $K=[\mathcal K_{S_\alpha}(z_i,z_j)]$. Then
+
+$$
+n\ge N\quad\Longrightarrow\quad
+\bigl(\operatorname{ind}_{+}K,\operatorname{ind}_{-}K,
+\dim\ker K\bigr)=(p,q,n-N).
+$$
+
+Thus an acquired bound $N\le B$ lets any $B$ such nodes recover total zero multiplicity and total pole depth exactly. More strongly, an acquired nonnegative integer bound $p\le d$ alone makes positive semidefiniteness of one $d+1$-point matrix equivalent to $q=0$; no bound on total pole depth is needed. The constant case $N=0$ gives the zero matrix. Same-sign roots may repeat, common numerator/denominator roots must first be cancelled, and sample nodes must be distinct.
+
+The proof reads off the finite feature space. Put $d_P(z)=\prod_j(z-\overline\beta_j)$, $d_Q(z)=\prod_k(z-\overline\gamma_k)$ and $a_Q(z)=\prod_k(z-\gamma_k)$, and define
+
+$$
+h_j^P(z)=\prod_{\ell<j}(z-\beta_\ell)
+             \prod_{\ell>j}(z-\overline\beta_\ell),
+\qquad
+h_k^Q(z)=\prod_{\ell<k}(z-\gamma_\ell)
+             \prod_{\ell>k}(z-\overline\gamma_\ell).
+$$
+
+The preceding Blaschke kernel product identity gives
+
+$$
+\begin{aligned}
+K&=2\alpha H\operatorname{diag}(I_p,-I_q)H^*,\\
+H_{i,j}^{+}&=\frac{h_j^P(z_i)d_Q(z_i)}{d_P(z_i)a_Q(z_i)},\\
+H_{i,k}^{-}&=\frac{h_k^Q(z_i)d_P(z_i)}{d_P(z_i)a_Q(z_i)}.
+\end{aligned}
+$$
+
+Each $h$ family is a basis for polynomials below the corresponding degree: inductively, the earlier members contain the last conjugate root's linear factor, while the last member is nonzero there because the upper and lower half-planes are disjoint. The combined numerators are also independent: if $A d_Q+B d_P=0$ with $\deg A<p,\deg B<q$, coprimality forces $d_P$ to divide $A$, so both vanish. Hence they form a basis for polynomials of degree below $N$; evaluation at distinct nodes gives $H$ rank $\min(n,N)$. For $n\ge N$, Hermitian congruence gives the stated inertia and nullity. For $n\le N$ and $n>p$, $H^*$ is injective, while $(H^+)^*$ has a nonzero kernel vector; its negative block is nonzero, giving a strictly negative quadratic form. Together, these cases force a negative direction in every $d+1$-point matrix when $q>0$. Conversely, $q=0$ makes every finite matrix positive semidefinite.
+
+The threshold is sharp. Given any $p\ge1$ distinct upper-half-plane nodes, choose a real-rooted polynomial $C$ of degree $p$ and put $D_R(z)=(z-R)^q$, with any fixed integer $q\ge1$ and real $R$ sufficiently large and outside the roots of $C$. The sampled Schur matrix of $C$ is positive definite; as $R\to\infty$, $Q\to1$ and its kernel tends to zero, so the quotient's matrix can remain positive definite despite a pole of exact depth $q$. An even real-type version takes even degree $p$, even real-rooted $C$ and $D_R=(z^2-R^2)^m$; the five model factors $(1,C/D_R,D_R,D_R,1)$ have seven products $(1,1,D_R,C,C D_R,C,D_R^2)$, all still real-rooted polynomials, allowing constants.
+
+The complete degree bound is an additional input, not inferred from sampled rank. This acquires no finite degree for an actual completed Hecke or Artin product and proves neither general GRH, Artin holomorphy nor zero simplicity. The preceding finite-reading obstruction without a degree bound and the local single-pole certificate retain their respective scopes.
+
 **A fixed-height phase can still hide arbitrarily deep poles.** For integers $p>q\ge1$ and $b>0$, construct the even real-type rational model
 
 $$
