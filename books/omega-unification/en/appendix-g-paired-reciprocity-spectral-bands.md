@@ -974,3 +974,5 @@ $$
 The construction uses exact interval masses and quantiles of the finite-data density, with cutoff $e^A=T^{1/\eta}$.
 
 [Precision of the prime-data reconstruction](appendix-g-prime-quantile-precision.md)
+
+[Unlabelled gap recovery through interval voids](appendix-g-unlabelled-void-recovery.md)
