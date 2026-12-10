@@ -363,3 +363,129 @@ $$
  \sum_{\log p\ge a/2}\frac{|F(2\log p)|}{p}\le\int_a^\infty |F(v)|/v\,dv+Ce^{-\kappa\sqrt a}\le D_a/2+Ce^{-\kappa\sqrt a}.
 $$
 The earlier shared-prime harmonic estimate gives $D_a\le Ce^{-a/2}M_T^{\rm sh}(K)+Ce^{-\kappa'\sqrt a}$. Taking an infimizing sequence for $I_T^{\rm sh}(r)$ yields $I_T^{\rm ind}(r)\le(1+Ce^{-a/2})I_T^{\rm sh}(r)+C\log a$. Set $a=c/r-1$ and use the uniform sharp upper bound $I_T^{\rm sh}(r)\le CS(r)$. The added multiplicative term is $O(r^3)$, which proves the claimed difference bound and equality of normalized lower and upper limits.
+
+## An explicit unrestricted lower coefficient and duality {#ou-zeta-prime-explicit-prefactor-lower}
+
+With $c=c_*$ and $S(r)=r^3e^{c/(2r)}$, both perturbation models satisfy
+$$
+ \liminf_{r\downarrow0}\inf_{T\ge1}\frac{I_T^m(r)}{S(r)}\ge\frac{32}{9\pi^2c^2}>\frac1{15}.
+$$
+Thus $I_T^m(r)\ge S(r)/15$ for all sufficiently small $r$, uniformly in height and actual bandwidth. The lower coefficient follows from an explicit positive-law estimate across all nearby frequency cutoffs.
+
+### Scalar positivity modulus
+
+For $0<\Delta<c$ set $d(\Delta)=\inf_P D(P)$ over even probability laws of first absolute moment at most $c-\Delta$, where $D(P)=\int_{|s|>1}|F_P(s)|\,ds$ and infinite values are allowed. Weak compactness from the moment bound and Fatou's lemma give attainment (a small-moment Gaussian has finite tail). Denote $\kappa_*=\liminf_{\Delta\downarrow0}d(\Delta)/\Delta^3$. We prove
+$$
+ \frac\pi{54c^2}\le\kappa_*\le\frac1{3c^2}.
+$$
+Use the torsion function $\tau(s)=\sqrt{(1/4-s^2)_+}$ on $I$, with $|D|\tau=1$, $\int\tau=E(\tau)=\pi/8$. Define $g_0=8\sqrt{2\pi}\tau/\pi$ and the auxiliary window $w_{\rm tor}=|\mathcal F^{-1}g_0|^2$. Its inverse-transform factor is the characteristic function of $8\tau/\pi$, so $0\le w_{\rm tor}\le1$, $w_{\rm tor}(0)=1$. Its Fourier transform divided by $2\pi$ is a nonnegative probability density $\phi$ of support $[-1,1]$ (the convolution of two copies of $8\tau/\pi$), of variance $1/8$ by integrating the semicircle density. Thus $1-w_{\rm tor}(x)\le\min(1,x^2/16)\le |x|/4$. The form and norm give $\int|x|w_{\rm tor}(x)\,dx=16$, $\int w_{\rm tor}=64/(3\pi)$. The moment 16 is optimal among integrable nonnegative bandwidth-one functions $v$ with $v(0)=1$ and finite first moment. Factor $v=|\mathcal F^{-1}g|^2$ with factor support in $I$, so $|\int g|^2=2\pi$. The torsion equation gives $2\pi=|E(g,\tau)|^2\le E(g)E(\tau)=(\pi/8)m(v)$, with equality for $g_0$ up to phase.
+
+For a law $P$ of moment $m\le c$ and finite $D=D(P)$, $f=F_P$ is integrable and the law has a continuous density $p$. Let $e(x)=(2\pi)^{-1}\int_{|s|>1} f(s)e^{isx}\,ds$ and $q=p-e$. Then $|e|\le D/(2\pi)$, $\widehat q$ is supported on $[-1,1]$, and $Q_\epsilon=(q+D/(2\pi))w_{\rm tor}(\epsilon\cdot)$ is nonnegative with bandwidth at most $1+\epsilon$ for $0<\epsilon<1$. Its mass is $N_\epsilon=Z_\epsilon+(D/(2\pi\epsilon))\int w_{\rm tor}$, where $Z_\epsilon=\int pw_{\rm tor}(\epsilon\cdot)\ge1-\epsilon m/4$. The integral of $ew_{\rm tor}(\epsilon\cdot)$ vanishes by disjoint Fourier supports. For the signed error in the moment, the distributional identity $\widehat{|x|}=-2\operatorname{Fp}(1/s^2)$ gives, outside $[-\epsilon,\epsilon]$,
+$$
+ \widehat{|x|w_{\rm tor}(\epsilon\cdot)}(s)=-2\int_{-\epsilon}^{\epsilon}\frac{\phi_\epsilon(y)}{(s-y)^2}\,dy,\qquad \phi_\epsilon(y)=\epsilon^{-1}\phi(y/\epsilon).
+$$
+The finite-part convolution is an ordinary integral on this separated set (one may also regularize $|x|$ by a decaying exponential). Fubini yields $|\int |x|e(x)w_{\rm tor}(\epsilon x)\,dx|\le D/[\pi(1-\epsilon)^2]$. Thus
+$$
+ m(Q_\epsilon)\le m+\frac{8D}{\pi\epsilon^2}+\frac{D}{\pi(1-\epsilon)^2},\qquad c\le\frac{1+\epsilon}{N_\epsilon}m(Q_\epsilon).
+$$
+Here $m(Q_\epsilon)$ denotes the unnormalized first absolute moment. The second inequality normalizes the density and dilates its variable by $1+\epsilon$ to bandwidth one.
+
+Along any sequence $\Delta\downarrow0$ with $m(P)\le c-\Delta$ and $D(P)=O(\Delta^3)$, every weak limit has characteristic support in $[-1,1]$ by Fatou and moment at most $c$. It has moment $c$ by extremality, which forces moment convergence to $c$ and uniform integrability of $|x|$ along the sequence. For fixed $t>0$ put $\epsilon=t\Delta$. On compact sets $(1-w_{\rm tor}(\epsilon x))/\epsilon$ tends uniformly to zero, and it is bounded by $|x|/4$. Consequently $1-Z_\epsilon=o(\Delta)$ and $N_\epsilon=1+o(\Delta)$, since the added mass is $O(D/\epsilon)=O(\Delta^2)$. Substitution into the preceding moment inequality gives $\Delta\le ct\Delta+8D/(\pi t^2\Delta^2)+o(\Delta)$, hence $\liminf D/\Delta^3\ge(\pi/8)t^2(1-ct)$. At $t=2/(3c)$ this is $\pi/(54c^2)$. Every bounded subsequence realizing a finite scalar lower limit obeys this argument, and an infinite lower limit satisfies the bound.
+
+For the opposite bound use the dilated canonical law $p_\delta(x)=(1+\delta)K_*((1+\delta)x)$, whose deficit is $\Delta=c\delta/(1+\delta)$. Its exact quadratic edge gives $D(p_\delta)=2(1+\delta)\int_{1/(1+\delta)}^1F_*(s)\,ds=\Delta^3/(3c^2)(1+o(1))$. In particular a bandwidth-one repair of this family must raise its first moment by at least $\Delta$ and incur $W_1$ cost at least $\Delta$. This gives a sharp obstruction to a repair with moment error $o(D^{1/3})$.
+
+### Integration over nearby prime cutoffs
+
+For an admissible competitor of moment at most $r$ write $A=c/r$, $h(u)=|F(u)|$, and $H(a)=\int_{[a,\infty)}h\,d\mu$ with the prime measure $d\mu$ above. The quantitative PNT discrepancy gives $H(a)=\int_a^\infty h(u)\,du+O(e^{-\gamma_0\sqrt a})$ uniformly in bandwidth. At $a=A-z$ the law of $aX$ has moment at most $c-zr$, giving $\int_a^\infty h(u)\,du\ge(a/2)d(zr)$. Fix $R>0$ and $0<\kappa<\kappa_*$. Uniformly for $0\le z\le R$, $H(A-z)\ge(\kappa/2)(A-z)z^3r^3-o(r^N)$ for any fixed $N$, using nonnegativity at $z=0$. With $W(a)=e^{a/2}/a$ increasing for $a>2$, Tonelli gives
+$$
+ \sum_{\log p\ge A-R}p^{-1/2}h(\log p)=W(A-R)H(A-R)+\int_{A-R}^\infty W'(a)H(a)\,da.
+$$
+Keep the integral up to $A$ and substitute the lower bound. Dividing by $S(r)$ yields a uniform lower limit $(\kappa/2)R^3e^{-R/2}+(\kappa/4)\int_0^R z^3e^{-z/2}\,dz$. As $R\to\infty$ and $\kappa\uparrow\kappa_*$ this is $24\kappa_*$. Each frequency $u\ge A-R$ has two independent uniform endpoint phases whose average absolute sine difference tends uniformly to its Haar value $8/\pi^2$ for $T\ge1$ by the complete-period fractions. Thus the independent arithmetic norm divided by $S(r)$ has uniform lower limit at least $192\kappa_*/\pi^3$. The previously proved difference of the infima of the two models is $O(\log(1/r))$, so the same lower limit holds for the shared model. Substituting $\kappa_*\ge\pi/(54c^2)$ proves the stated explicit bound. The inequality $32/(9\pi^2c^2)>1/15$ follows from $\pi<22/7$ and $c<2.3156$.
+
+### Exact convex duals
+
+For $m>0$ let $\mathcal P_m$ be the weakly compact convex set of even probability laws of moment at most $m$. When $0<m<c$, the scalar tail problem has the exact dual
+$$
+ d(c-m)=\sup_{R>1,\,q,\,\lambda\ge0}\left\{\inf_x\left[\int q(s)\cos(sx)\,ds+\lambda|x|\right]-\lambda m\right\},
+$$
+where $q$ is real, even, measurable, supported in $1<|s|<R$, and $|q|\le1$. For finite $R$ the truncated tail is the supremum of these linear Fourier tests and is continuous on $\mathcal P_m$ by dominated convergence. Sion's minimax theorem interchanges the infimum over laws with the supremum over $q$. For any bounded continuous even $V$, the one-moment dual is $\inf_{P\in\mathcal P_m}\int V\,dP=\sup_{\lambda\ge0}\{\inf_x(V(x)+\lambda|x|)-\lambda m\}$. Indeed the left side as a function of $m>0$ is finite, convex and nonincreasing. A supporting slope $-\lambda\le0$ at $m$ and the test law equally supported at $\pm x$ give the reverse of weak duality (at $x=0$ use continuity and the limit of the same test laws). For increasing $R$ the minima of the truncated functionals converge to the minimum of their supremum, by weak compactness and testing each fixed truncated functional at a subsequential limit of minimizers. This proves the dual.
+
+For an even probability law $P$ extend the independent arithmetic norm $\mathscr J_T(P)$ by the same endpoint supremum of the sum of absolute coefficients over all prime powers, with infinite cost allowed. The unrestricted infimum is exactly $I_T^{\rm ind}(r)=\min_{P\in\mathcal P_r}\mathscr J_T(P)$. Existence follows from weak compactness and lower semicontinuity as a supremum of continuous finite tests; there is finite cost by an admissible kernel. To approximate any finite-cost law, first mix in a small mass of an admissible law of strictly smaller moment, creating strict slack and increasing the cost by at most a vanishing amount by convexity. Convolve with a bandlimited Schwartz probability approximate identity of sufficiently small moment. This respects the moment constraint and decreases each independent coefficient by a Fourier multiplier of absolute value at most one. Now the density has finite bandwidth and bounded derivatives. Multiply it by a shrinking-frequency nonnegative Schwartz window tending to one, then normalize. Dominated convergence gives moment convergence, and the finite coefficient vectors converge on a common set, uniformly in endpoints. The resulting admissible kernels retain moment below $r$ and approximate the cost from above. This proves the equality.
+
+Let $\mathcal B_T$ be the set of all finite convex mixtures of the trigonometric polynomials
+$$
+ b(x)=\frac1\pi\sum_{p^k\le N}\frac{p^{-k/2}\xi_{p,k}}k|\sin(tk\log p)-\sin(Uk\log p)|\cos(k\log p\,x),\qquad |\xi_{p,k}|\le1,
+$$
+for finite $N$ and allowed endpoints. Then $\mathscr J_T(P)=\sup_{b\in\mathcal B_T}\int b\,dP$. Sion on $\mathcal P_r$ and $\mathcal B_T$ followed by the one-moment dual gives the exact identity
+$$
+ I_T^{\rm ind}(r)=\sup_{b\in\mathcal B_T,\,\lambda\ge0}\{\inf_x[b(x)+\lambda|x|]-\lambda r\}.
+$$
+Hence finite polynomial mixtures with $b(x)+\lambda|x|\ge a$ for all $x$ certify $I_T^{\rm ind}(r)\ge a-\lambda r$. The normalized lower limit is equivalently the supremum over feasible $r$-dependent certificate families of their normalized lower limits, by choosing each certificate within $o(S(r))$ of its optimum.
+
+Two attainment restrictions follow. A finite signed exterior Fourier measure $\nu$, supported in $|s|\ge1$, cannot certify $|x|-c+\int\cos(sx)\,d\nu(s)\ge0$ everywhere. Integrating against $K_*$ would give equality because its characteristic function vanishes on the exterior and $K_*>0$ almost everywhere by its entire factor. Continuity would force equality everywhere, contrary to boundedness of the Fourier potential. Also a finite arithmetic polynomial cannot attain a positive dual optimum. A finite-cost minimizing law has integrable characteristic function by endpoint average sampling and the PNT discrepancy (apply it first on bounded intervals and pass monotonically to infinity). It has continuous density positive on some open interval. Complementary slackness would give $b(x)+\lambda|x|$ constant there. On one half-line analyticity and boundedness force $b$ constant and $\lambda=0$, and the absence of zero frequency gives $b=0$, a zero dual value. The exact optimal leading coefficient and existence of its normalized limit remain open.
+
+## Complete boundary profiles at bounded cutoff shift {#ou-zeta-finite-cutoff-profiles}
+
+The leading coefficient at an actual bandwidth $A=c/r+O(1)$ has a two-profile variational characterization. Let $\mathcal X$ be the complex measurable functions zero almost everywhere on the negative half-line with finite homogeneous form $E$ defined above. Exterior integration gives
+$$
+ \frac1\pi\int_0^\infty |h(y)|^2\frac{dy}{y}\le E(h),\qquad h\in\mathcal X.
+$$
+For $h_-,h_+\in\mathcal X$ let $P_\pm(y)=b\sqrt y+h_\pm(y)$ on $y\ge0$, where $b=2\sqrt{c/\pi}$, and put
+$$
+ Q_h(v)=\int_0^v P_+(v-y)\overline{P_-(y)}\,dy\quad(v\ge0),\qquad Q_h(v)=0\quad(v<0).
+$$
+The factors are locally square integrable and $Q_h$ is continuous. Hardy's bound and Cauchy–Schwarz imply $|Q_h(v)|\le C_b(v^2+v[E(h_-)+E(h_+)])$ for $v\ge0$.
+
+Consider any sequence of even nonnegative probability densities $K_n$ with first moments $m_n\le r_n\downarrow0$, and actual bandwidths $A_n=c/r_n+\delta_n$ with $\delta_n$ bounded. Along a subsequence $\delta_n\to\delta\ge0$ and $\nu_n=A_n(A_nm_n-c)\to\nu\in[0,c\delta]$. There are $h_\pm\in\mathcal X$ and a supported form-domain vector $w\perp g_*$ such that
+$$
+ E(h_-)+E(h_+)+E(w)-c\|w\|_2^2\le\nu,\qquad A_n^2F_n(A_n-v)\longrightarrow Q_h(v)
+$$
+locally uniformly in $v$. Here $Q_h$ is real and $A_n^2(r_n-m_n)\to c\delta-\nu$. Conversely, every such real profile $Q_h$ with $E(h_-)+E(h_+)\le\nu\le c\delta$ is realized by Schwartz admissible densities with these limiting parameters. In particular one may prescribe exact moments $m_n=r_n$ when $\nu=c\delta$. For each fixed $T$ the normalized arithmetic norm along the subsequence has limit
+$$
+ \frac{e^{\delta/2}}{\pi c^3}\mathcal V_T(e^{-v/2}|Q_h(v)|).
+$$
+All these are statements about bounded actual cutoff shifts.
+
+### Compactness and energy at the two endpoints
+
+The law of $A_nX_n$ has unit cutoff and moment $\mu_n=A_nm_n\ge c$ by extremality. Thus $\delta_n\ge0$ and $0\le\nu_n\le A_nr_n\delta_n=c\delta_n+o(1)$. Factor that law by a complex norm-one factor $f_n$ supported in $I$. Align the constant phase and write $f_n=a_ng_*+A_n^{-1/2}z_n$ with $a_n\ge0$, $z_n\perp g_*$. The weak eigenfunction equation and spectral gap $\lambda>0$ give $\nu_n=E(z_n)-c\|z_n\|_2^2$, $\lambda\|z_n\|_2^2\le\nu_n$ and $E(z_n)\le(1+c/\lambda)\nu_n$. Hence $a_n\to1$. By compactness in the supported form domain, pass to $z_n\rightharpoonup w$ in that domain and $z_n\to w$ in $L^2(I)$.
+
+The two functions $H_{-,n}(y)=z_n(-1/2+y/A_n)$ and $H_{+,n}(y)=z_n(1/2-y/A_n)$ have energy $E(z_n)$ by critical scaling, and vanish outside $[0,A_n]$. The half-line Hardy bound and local half-order seminorm bound give compactness in local $L^2$ by Rellich's theorem. Along a diagonal subsequence $H_{\pm,n}\to h_\pm$ in every bounded $L^2$ interval, and Fatou gives finite energy. For the fixed interior limit $w$, exterior integration gives $\int_I|w(s)|^2/\operatorname{dist}(s,\partial I)\,ds<\infty$. In particular $\int_0^R|w(-1/2+y/A_n)|^2dy\le R\int_0^{R/A_n}|w(-1/2+d)|^2\,dd/d\to0$, and likewise at the other endpoint. Thus the rescalings of $z_n-w$ have the same local limits. Restrict the nonnegative form integral of $z_n-w$ to the two disjoint squares centered at the endpoints of radius $R/A_n$. After changing variables and applying Fatou, its lower limit is at least the sum of the energies of $h_\pm$ restricted to $[-R,R]^2$. Let $R\to\infty$. Weak form convergence and strong $L^2$ convergence give the desired energy bound $\nu=E(w)-c\|w\|_2^2+\lim E(z_n-w)\ge E(w)-c\|w\|_2^2+E(h_-)+E(h_+)$. The interior contribution is nonnegative.
+
+Put $P_{-,n}(y)=\sqrt{A_n}f_n(-1/2+y/A_n)$ and $P_{+,n}(y)=\sqrt{A_n}f_n(1/2-y/A_n)$. The square-root boundary expansion and local $L^2$ convergence imply $P_{\pm,n}\to P_\pm$ strongly on each compact interval of the half-line. The exact overlap formula for $0\le v\le A_n$ is
+$$
+ A_n^2F_n(A_n-v)=\int_0^v P_{+,n}(v-y)\overline{P_{-,n}(y)}\,dy.
+$$
+Cauchy–Schwarz bounds the supremum of convolution differences on $[0,R]$ by the products of the two local $L^2$ errors and bounded $L^2$ norms, proving local uniform convergence. Negative $v$ gives zero on both sides, and evenness of the density implies real $Q_h$. In canonical coordinates $(c/r_n)^2F_n(c/r_n+v)\to Q_h(\delta-v)$. The moment slack identity follows from $A_n^2(r_n-m_n)=A_nr_n\delta_n-\nu_n$. The global square-root bound for $g_*$ and the Hardy estimates for $H_{\pm,n}$ give $\|P_{\pm,n}\|_{L^2(0,v)}^2\le C(v^2+v)$, hence $A_n^2|F_n(A_n-v)|\le C(v^2+v)$ for $0\le v\le A_n$.
+
+For the arithmetic passage use the primes-only absolute coefficient norm. The part $u=\log p<A_n/2$ is $O(e^{A_n/4})$. On the remaining interval integrate $e^{u/2}|F_n(u)||\sin(tu)-\sin(Uu)|/u$ against the prime measure. Its magnitude and Lipschitz constant are $O_T(e^{A_n/2})$, so the PNT discrepancy is $o(e^{A_n/2}A_n^{-3})$ uniformly in endpoints and compact $T$ intervals. After extracting that scale, the weights $e^{-v/2}A_n^2|F_n(A_n-v)|A_n/(A_n-v)$ on $0\le v\le A_n/2$ converge in $L^1((1+v)dv)$ to $e^{-v/2}|Q_h(v)|$ by the global envelope. Relax the two phases using the endpoint movements of size $2\pi/A_n$ as in the canonical calculation. Higher prime powers contribute $O(\log A_n)$. Since $e^{A_n/2}A_n^{-3}/S(r_n)\to e^{\delta/2}/c^3$, the claimed arithmetic limit follows.
+
+### Recovery and minimum energy penalty
+
+Smooth functions with compact support in $(0,\infty)$ are energy-dense in $\mathcal X$. To verify this, choose a smooth cutoff $\chi$ equal to one on $[-1,1]$, zero off $[-2,2]$, and $0\le\chi\le1$. For a multiplier $a$, the product difference inequality gives
+$$
+ E(ah)\le\frac1\pi\iint |a(x)|^2\frac{|h(x)-h(y)|^2}{|x-y|^2}\,dxdy+\frac1\pi\int |h(y)|^2 B_a(y)\,dy,\quad B_a(y)=\int\frac{|a(x)-a(y)|^2}{|x-y|^2}\,dx.
+$$
+For $a=\chi(\cdot/L)$ or $1-\chi(\cdot/L)$, scaling and the Lipschitz bound on the compact support give $B_a(y)\le CL/(L+|y|)^2\le C/y$ for $y>0$. Taking $L\to\infty$ for $1-\chi(\cdot/L)$ and $L\downarrow0$ for $\chi(\cdot/L)$ makes both terms tend to zero by dominated convergence and Hardy's bound. Truncate first at infinity and then near zero, and mollify the resulting ordinary $H^{1/2}$ functions with support separated from zero. This yields energy approximation and local $L^2$ convergence.
+
+First take smooth compactly supported $h_\pm$ in the positive half-line, and choose real smooth interior $w\perp g_*$ with $E(w)-c\|w\|_2^2=\nu-E(h_-)-E(h_+)$, using a scaled nonzero orthogonal function and the gap (or zero if the right side vanishes). Set $\epsilon=r/c$ and
+$$
+ k_\epsilon(s)=\sqrt\epsilon\left[w(s)+h_-((s+1/2)/\epsilon)+h_+((1/2-s)/\epsilon)\right],\qquad f_\epsilon=(g_*+k_\epsilon)/\|g_*+k_\epsilon\|_2.
+$$
+Their three supports are disjoint for small $\epsilon$. The endpoint terms have squared norms and ground-state pairings $O(\epsilon^2)$, hence $\|g_*+k_\epsilon\|_2^2=1+\epsilon\|w\|_2^2+O(\epsilon^2)$. Their energies are $\epsilon E(h_\pm)$ by scaling. Cross form pairings of disjoint supports are bounded by their $L^1$ norm products divided by $\pi$ times their squared separation. These costs are $O(\epsilon^3)$ between the two endpoints and $O(\epsilon^2)$ with the interior vector. The exact identity $E(f_\epsilon)-c=(E(k_\epsilon)-c\|k_\epsilon\|_2^2)/\|g_*+k_\epsilon\|_2^2$ therefore gives $\mu_\epsilon=c+\nu\epsilon+o(\epsilon)$.
+
+The density from this factor may be asymmetric. Symmetrization in physical space preserves moment and replaces its characteristic function by its real part. Near the extreme frequency edge the factors still equal the positive ground state divided by their normalizer, since the endpoint corrections vanish on a small neighborhood of zero. Hence the symmetrized transform is positive immediately below one and its actual cutoff is one. Dilate in the argument by $q_\epsilon=\mu_\epsilon/r+\delta-\nu/c=c/r+\delta+o(1)$. Its moment is $\mu_\epsilon/q_\epsilon\le r$, with equality if $\nu=c\delta$. Since $q_\epsilon\epsilon\to1$, the overlap formula yields the real profile $Q_h$, the specified energy limit and slack. For general $h_\pm$, approximate in energy by the above density lemma. Convolution converges locally uniformly by local $L^2$ convergence. Keep the interior vector corresponding to the original prescribed $\nu$ and choose the approximation index tending to infinity sufficiently slowly that the fixed-index errors in normalized energy and local profiles tend to zero; the limiting shifts converge to $\delta$. This diagonal recovery retains the global envelope by the gap and Hardy estimates.
+
+To arrange Schwartz regularity at each fixed physical cutoff, multiply the density by $w(\tau\cdot)$ with a nonnegative window from an even smooth frequency bump positive in its interior, normalize, and dilate to restore its moment. The transform of the window is positive throughout its open support, so convolution extends the actual edge by exactly its width: immediately below the new edge only the positive near-edge part of the original transform contributes. The first moment and normalization converge and the absolute uniform Fourier error tends to zero. Choose $\tau$ small enough at each fixed $r$ that the cutoff change is $o(1)$, the uniform Fourier error is $o(A_r^{-2})$, and the arithmetic norm changes by $o(S(r))$ (finite coefficient convergence on a common prime-power set holds at that fixed $r$). This preserves the local edge limit and the stated slack and energy limits. The recovery proof is complete.
+
+For continuous real $Q$ define $\mathcal D(Q)=\inf\{E(h_-)+E(h_+):h_\pm\in\mathcal X,\ Q_h=Q\}$, with value $+\infty$ for an empty representation class. A bounded-energy minimizing sequence has local $L^2$ compactness, and Fatou with local uniform convolution convergence gives attainment whenever finite. Hence the possible $(\delta,Q,\nu)$ are exactly those with $\mathcal D(Q)\le\nu\le c\delta$. The infimum of all obtainable normalized arithmetic subsequential limits over families with bounded actual shifts is
+$$
+ \mathcal C_T^{\rm finite}=\inf_{h_\pm\in\mathcal X,\,Q_h\ {\rm real}}\frac{\exp((E(h_-)+E(h_+))/(2c))}{\pi c^3}\mathcal V_T(e^{-v/2}|Q_h(v)|).
+$$
+The lower bound follows from the energy penalty and the limit formula, and recovery with $\nu=c\delta=E(h_-)+E(h_+)$ gives the upper bound.
+
+### The subclass with real even nonnegative factors
+
+Suppose the cutoff-one spectral factors can be chosen real, even and nonnegative. Their endpoint limits then coincide with a real $h$, with $P=b\sqrt y+h\ge0$. Replacing $h$ by $h_0=\min(h,0)$ contracts the energy and gives $0\le P_0=b\sqrt y+h_0\le P$, so the nonnegative convolution $P_0*P_0$ decreases pointwise. Since $c\delta\ge2E(h)$, the limiting coefficient is bounded below by $e^{E(h_0)/c}\mathcal V_T(e^{-v/2}(P_0*P_0)(v))/(\pi c^3)$, where the weight is the pointwise product of $e^{-v/2}$ with the convolution. Put $\eta=-h_0/b$ so $0\le\eta\le\sqrt y$ and $\eta\in\mathcal X$. The compact truncations $(1-1/j)\chi(\cdot/L_j)\eta$ with $L_j\to\infty$ converge in energy by the truncation lemma, satisfy the strict barrier of the preceding boundary-variation class and have ordinary $H^{1/2}$ regularity. Their weighted convolutions converge by the local bounds and domination. Therefore the restricted variational upper bound in the preceding section is also a lower bound within this factor subclass. Conversely those earlier boundary-subtraction witnesses admit real even nonnegative factors and retain this property under window convolution and dilation. The resulting subclass optimum equals the restricted infimum.
+
+In the general class, evenness of the density forces reality of $Q_h$. A real even signed factor can already produce negative values. For example on $y\ge0$ choose smooth $m$ with $|m|\le1$, equal to $-1$ on $[0,9/10]$ and $1$ on $[11/10,\infty)$. The common correction $h=b\sqrt{y_+}(m(y)-1)$ has finite energy: its exterior term is integrable and the interior square-root difference reduces to a bounded-domain integral of $C/(\sqrt x+\sqrt y)^2$, which is finite. At $v=2$ the product $m(y)m(2-y)=-1$ outside $[9/10,11/10]$, so $Q_h(2)/b^2\le-\pi/2+2/5<0$. Recovery realizes this signed profile with a bounded cutoff shift. Equality between the complex two-profile optimum and the restricted nonnegative-factor optimum, and the connection of either to the unrestricted normalized infimum, remain open.
