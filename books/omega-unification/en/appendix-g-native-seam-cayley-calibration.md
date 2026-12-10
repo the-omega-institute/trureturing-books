@@ -602,3 +602,62 @@ $$
 $$
 
 The smallest squared proper-time difference occurs at the realizations $T-r_T$ and $T+r_T$, where it equals the right-hand side minus $4Tr_T$. The exact intrinsic length expansion at each root makes this clock tolerance quadratic in $|u-u_*|$, whereas the angular readout tolerance is linear. These are the accuracy requirements for the same pair of physical paths under the stated observer and constant-speed clock interfaces.
+
+## Position readings at the asymmetric native seam {#native-off-symmetry-position-samples}
+
+**MODEL / ARGUED / CERT.** On either asymmetric branch, take the unique increasing-latitude direct minimum $D$ and the two increasing-latitude minima concatenated at the native join $B$. Use the twice-induced metric and its Clairaut advance $A_I$. A position reading at a marked latitude returns the angular unit direction $\omega\in S^2$ of the Gauss normal there. The latitude trigger and direction reading may share a passive frame with the mounted axis and the endpoints. Because each latitude is crossed exactly once, arbitrary increasing retiming leaves these data unchanged.
+
+An actual boundary position $(U,W)$ supplies both quantities. Its regular meridian obeys $(U-1/2)^2+(|W|+1/2)^2=1/2$. The outward normal gives $U=1/2+\sin\lambda/\sqrt2$ and $W=R(\lambda)\omega$ with $R(\lambda)=f(\lambda)/\sqrt2>0$. Triggering on the axial coordinate and normalizing the transverse position therefore gives the stated sample. At fixed seam latitude the two actual positions have Euclidean chord distance $2R(\lambda_1)\sin(|\delta|/2)$. If the position output instead has a Euclidean error radius $e$ in the ambient coordinate space, one seam reading distinguishes the candidates exactly when $e<R(\lambda_1)\sin(|\delta|/2)$. This is the disjoint-ball criterion for that single sample. [Actual body coordinates](appendix-a-actual-body-transport.md)
+
+Let $\theta_B(\lambda),\theta_D(\lambda)$ be angular advances from the common initial direction along the ordered short great circle. For $\lambda\le\lambda_1$ their difference is $A_{[\lambda_0,\lambda]}(p_1)-A_{[\lambda_0,\lambda]}(p_d)$. For $\lambda\ge\lambda_1$ it is $A_{[\lambda,\lambda_2]}(p_d)-A_{[\lambda,\lambda_2]}(p_2)$. At the join both expressions equal $\delta=\Phi_{01}-A_{[\lambda_0,\lambda_1]}(p_d)$. The integrand $p/[f\sqrt{f^2-p^2}]$ increases strictly with $p$. Hence the difference has the sign of $\delta$ and increases in absolute value from zero to $|\delta|$ on the incoming leg, then decreases to zero. The total angular span is below $\pi$, so the same formula gives the spherical distance between the two angular positions at each latitude. Its maximum is exactly $|\delta|$, attained at the seam.
+
+With per-reading angular error bounded by $\epsilon$ in spherical distance, the two route families of reports are uniformly distinguishable exactly when $2\epsilon<|\delta|$. For sufficiency, one reading at $\lambda_1$ distinguishes the two disjoint angular balls. If the inequality fails, the two reports can be the same at every latitude by selecting the spherical midpoint of the two positions. This also provides a common report against adaptive latitude queries. The argument includes errors out of the route plane. It assumes the mounted candidate paths and the seam latitude are known. At equality of the paths there is a single physical history under the common constant-speed clock. For $u\ne u_*$ near either asymmetric root the maximal position signal has a nonzero term of order $|u-u_*|$.
+
+The existing local parity readout gives a prime-two implementation of the position comparison when the angular directions of the initial point and the observed crossing can be prepared as the two pointers. Their dot product is $\cos\theta$, so the probability of window 1 is $(3-\cos\theta)/6$. The folded minus direct position signal in probability units is
+
+$$
+q_B-q_D=\frac{\cos A_{[\lambda_0,\lambda_1]}(p_d)-\cos\Phi_{01}}{6}
+       =\frac{\sin\Phi_{01,*}}6\,\delta+O((u-u_*)^2).
+$$
+
+Both mounts have $0<\Phi_{01,*}<\pi$. The dot product is invariant under a common passive rotation. With exact position pointers, independent local parity trials give order $|u-u_*|^{-2}\log(1/\eta)$ for error probability at most $\eta\le1/8$. Hoeffding bounds nearest-mean decoding, and the Bernoulli relative entropy bound on $[1/3,2/3]$ with binary data processing gives the matching lower bound in this window experiment. The frozen critical-line input supplies the paired-zero representation of the same two means. [Native prime-two parity calibration](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
+
+### Recovering the signed tangent gap from positions
+
+With the endpoint directions supplied, the single exact seam crossing also determines both advances by its spherical distances from the endpoints. Invert $A_{[\lambda_0,\lambda_1]}$ and $A_{[\lambda_1,\lambda_2]}$ on the monotone branches. This recovers both momenta even when the readout uses no precomputed momentum for either candidate.
+
+Use the three exact crossings $\lambda_1-w,\lambda_1,\lambda_1+w$ with fixed $w>0$ inside the two legs. For each consecutive pair take their spherical distance. This is their unsigned azimuth advance, which is the forward advance in the positive momentum convention. Solving $A_I(p)$ equal to the reported advance separately on the two intervals recovers $(p_-,p_+)=(p_d,p_d)$ on $D$ or $(p_1,p_2)$ on $B$. Thus $\arcsin(p_-/f_1)-\arcsin(p_+/f_1)$ recovers the signed forward tangent gap. This uses the two measured advances and the metric rather than the predicted momenta. The three crossing directions and the mounted latitude suffice throughout these monotone neighborhoods.
+
+The reconstruction has a uniform error bound. Set $F=f(0)$. The shooting derivative on each length-$w$ interval is at least $w/F^2$, since $f/(f^2-p^2)^{3/2}\ge1/f^2\ge1/F^2$. If each position direction has spherical error at most $\epsilon$, each pairwise distance has error at most $2\epsilon$. Clip each distance to the image of a compact momentum interval $[0,P]$ containing the true momenta and lying below the minimum $f$ on the sampled intervals. Clipping can only improve the error relative to the actual advance. The error of the recovered gap is at most
+
+$$
+\frac{4F^2\epsilon}{w\sqrt{f_1^2-P^2}}.
+$$
+
+When latitude triggers have error at most $\zeta<w/2$, use four nominal levels $\lambda_1-2w,\lambda_1-w,\lambda_1+w,\lambda_1+2w$. Each pair stays strictly on its own side. On a common compact domain let $K$ bound $p/[f\sqrt{f^2-p^2}]$. The advance over each actual pair differs from that over its nominal interval by at most $2K\zeta$. The same inversion bound holds with $\epsilon+K\zeta$ in place of $\epsilon$. The focused replay verifies $w=1/50$, $K<7$, and a gap error bound of $120(\epsilon+7\zeta)$ throughout the two supplied root brackets. This is a spatial crossing acquisition model for the specified geodesic branches. The prime-window implementation also requires a direction-to-pointer preparation at a crossing.
+
+For one nominal seam crossing whose true latitude is unreported and may differ by $\zeta$ under either hypothesis, the angular directions covered by each route form a short arc. If $\delta>0$, the two arcs are separated by
+
+$$
+D_\zeta=\left[\delta-A_{[\lambda_1-\zeta,\lambda_1]}(p_1)-A_{[\lambda_1,\lambda_1+\zeta]}(p_d)\right]_+.
+$$
+
+The leftmost folded direction and rightmost direct direction attain this difference when the arcs are disjoint. If $\delta<0$, use $|\delta|$ and replace $(p_1,p_d)$ in the two subtractions by $(p_d,p_2)$. These formulas follow from the ordering of the two angular profiles at each latitude. With directional error $\epsilon$, one report distinguishes the candidates exactly when $2\epsilon<D_\zeta$. Writing $K_*=p_*/[f_{1,*}\sqrt{f_{1,*}^2-p_*^2}]>0$, the unclipped separation is $|\delta|-2K_*\zeta+O((|u-u_*|+\zeta)\zeta)$. This quantifies the first-order cost of uncertainty in the trigger when only the direction is reported.
+
+### Sampling an unknown seam latitude
+
+Keep the direct geodesic and exact latitude triggers. In the model where the seam may move, allow a two-leg monotone route through any interior latitude with a specified small azimuth deviation of magnitude $d>0$ there. Define $K_\lambda(p)=p/[f(\lambda)\sqrt{f(\lambda)^2-p^2}]$ and the coordinate
+
+$$
+s(\lambda)=\frac{\int_{\lambda_0}^{\lambda}\partial_pK_x(p_d)\,dx}{\int_{\lambda_0}^{\lambda_2}\partial_pK_x(p_d)\,dx}.
+$$
+
+Assume the unknown seam coordinate $t$ ranges in $[a,b]\subset(0,1)$. Both signs of the seam deviation are realizable for every $t$ when $d$ is sufficiently small. The two separate shooting functions increase with derivatives uniformly bounded below because both legs have widths bounded away from zero and $p_d$ lies in the regular interior. Adjust their advances by $\pm d$ on the first leg and by the opposite amount on the second. In particular the maximum change $\rho$ of either leg momentum from $p_d$ is $O(d)$ uniformly in $t$.
+
+In either leg the finite difference of its angular density from the direct density, divided by the momentum difference, is the average of $\partial_pK_\lambda$ between the two momenta. The derivative of $\log\partial_pK_\lambda$ with respect to $p$ is $3p/(f^2-p^2)$, bounded by some $L$ on a compact neighborhood. The average therefore lies within factors $\exp(\pm L\rho)$ of $\partial_pK_\lambda(p_d)$. Dividing the partial difference by its value at the seam shows that the angular position signal divided by $d$ is within factors $\exp(\pm2L\rho)$ of
+
+$$
+H_s(t)=\begin{cases}s/t,&s\le t,\\(1-s)/(1-t),&s\ge t.\end{cases}
+$$
+
+For $n\ge1$ samples the optimal guaranteed leading fraction of the seam signal is $c=n/(n+b-a)$. Indeed $H_s(t)\ge c$ means $1-(1-s)/c\le t\le s/c$, an interval of width $(1-c)/c$. Covering $[a,b]$ requires $n(1-c)/c\ge b-a$. Equality is realized by the sampling coordinates $s_j=c(a+j(b-a)/n)$ for $1\le j\le n$, whose intervals meet consecutively. Under pointwise bounded direction errors the leading threshold for uniform discrimination is consequently $\epsilon/d=c/2$ as $d\to0$. For the lower bound even a deterministic adaptive query algorithm can be fed the same response on every query, namely the direct position shifted forward by $\epsilon$ on the common great circle. These replies are allowed on the direct route. Once its $n$ sample coordinates on this transcript are fixed, choose a seam $t$ at a worst-covered position and take the positive deviation. Its true signals at those coordinates are nonnegative and at most $d c\exp(2L\rho)$. Whenever this upper bound is at most $2\epsilon$, the same transcript is allowed on the broken route. The construction with the displayed fixed samples gives the complementary sufficient bound $2\epsilon<d c\exp(-2L\rho)$ using the uniform bound on $\rho$. The movable-seam model concerns all nearby monotone two-leg routes and treats the native mounting with specified seam as the case $a=b$.
