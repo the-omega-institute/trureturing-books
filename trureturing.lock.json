@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "939db89bc297deed5a17c2063e606b5cfcdf7c77",
-  "pinned_at": "2026-12-09T23:47:07Z",
+  "pinned_at": "2026-12-10T00:08:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1136,6 +1136,19 @@
       "statement_id": "sha256:7f11301cc17a1c56939f478b2ad7e735dd2b978f0ec397048bbf89003ee8d72c",
       "line": 600,
       "signature": "theorem physical_window_operator_deficit {A : ℝ} (hA : 0 < A) (n : ℕ) (hn : 1 ≤ n) : 2 * Real.pi - A * (1 - Real.exp (-(2 * Real.pi / A))) ≤ 2 * Real.pi - A * ‖physicalOperator hA‖ ∧ 2 * Real.pi - A * ‖physicalOperator hA‖ ≤ 8 * Real.pi * n / A + 8 * (1 / 4 : ℝ) ^ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy.hinge_chord_integral": {
+      "module": "D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy",
+      "name": "D5.S3.Analytic.Fourier.CauchyWindowHingeEntropy.hinge_chord_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:f3a1ce05260125aa5b584975ea70a4c7a525a376396cce77dfe48b72a60b5f8f",
+      "line": 22,
+      "signature": "theorem hinge_chord_integral (t : ℝ) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) : IntegrableOn (fun s => (max (s - t) 0 - s * (1 - t)) / (s * (1 - s))) (Ioo 0 1) volume ∧ (∫ s in Ioo (0 : ℝ) 1, (max (s - t) 0 - s * (1 - t)) / (s * (1 - s))) = -Real.binEntropy t",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -22265,6 +22278,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitFiniteDisk.reaches_iff_parity_disk": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitFiniteDisk",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitFiniteDisk.reaches_iff_parity_disk",
+      "kind": "theorem",
+      "statement_id": "sha256:90226a16c5485c3b51eb6b86d6b53f4fcf4233166256fe35e89b32288d31a150",
+      "line": 514,
+      "signature": "theorem reaches_iff_parity_disk {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (c x z : ℝ) : let n : ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk.reaches_iff_disk": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RebitOutputDisk",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RebitOutputDisk.reaches_iff_disk",
@@ -36722,6 +36748,19 @@
       "statement_id": "sha256:81e5d4c3c54523623d1cb3ffa11631f8043a86425e6161a03f1519b3710777e3",
       "line": 104,
       "signature": "theorem marginal_entropy_change_eq_mutual_information_change (U : Matrix (A × B) (A × B) ℂ) (hU : U ∈ Matrix.unitaryGroup (A × B) ℂ) (rho : DensityState (A × B)) : let final"
+    },
+    "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity",
+      "name": "D5.S3.Quantum.Information.GramGeometry.FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity",
+      "kind": "theorem",
+      "statement_id": "sha256:09af9ca6accdd9c06329dfc2dc31d7bbbaf25bcf53fea7822ff2b7de9276d473",
+      "line": 407,
+      "signature": "theorem sharp_normalized_flat_five_by_five_purity : IsGreatest {q : ℝ | ∃ B : Matrix Joint Joint ℝ, B.PosSemidef ∧ B.trace = 1 ∧ (∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) ∧ (B ^ 2).trace = q} ((89 : ℝ) / 625)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.cycle_realization_iff": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",

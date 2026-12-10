@@ -274,6 +274,39 @@ $$
 $$
 前面的秩上界给出同样的对数级修正。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9362#issuecomment-7563195163)
 
+### 迹缺口的二元熵曲线 {#sec-ou-gaussian-tail-trace-entropy}
+
+对数误差的系数随保留模态数而变。记 \(T=2\pi/A\)，\(H(t)=-t\log t-(1-t)\log(1-t)\)，端点取 \(H(0)=H(1)=0\)。在固定 \(A\) 先取高斯截断极限后，复概率窗算子满足
+$$
+\sup_{k\in\mathbb{Z}_{\ge 0}}\left|\frac{A\,d_k(A)}{\log A}
+-\frac{H(e^{-Tk})}{\pi}\right|\longrightarrow 0
+\qquad (A\to\infty).
+$$
+这是对所有整数秩一致的绝对误差估计。固定 \(k>0\) 时，前面的 Airy 展开给出更细的尺度 \(d_k(A)\sim4k\log A/A^2\)。
+
+把 \(P_A/T\) 写成傅里叶乘子 \(e^{-2\xi}\mathbf{1}_{\xi>0}\) 在空间窗 \([-A,A]\) 上的压缩。给定阈值 \(t\)，函数 \(f_t(s)=\max(s-t,0)\) 只计入特征值超过阈值的那一段。迹的对数项由 \(f_t\) 相对端点弦线的积分给出。
+
+::: {.theorem #thm-ou-gaussian-tail-hinge-entropy title="正部函数的弦差积分等于负二元熵" lean="D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy.hinge_chord_integral"}
+对每个 \(t\in[0,1]\)，函数
+$$
+s\longmapsto\frac{\max(s-t,0)-s(1-t)}{s(1-s)}
+$$
+在 \((0,1)\) 上勒贝格可积，积分等于 \(-H(t)\)。
+:::
+
+::: proof
+当 \(0<t<1\) 时，被积式在 \(0<s<t\) 上化为 \(-(1-t)/(1-s)\)，在 \(t<s<1\) 上化为 \(-t/s\)。各自的分母在积分区间上都有正下界。积分得到 \((1-t)\log(1-t)+t\log t\)。当 \(t=0\) 或 \(t=1\) 时，分子恒为零。
+:::
+
+标准 Wiener–Hopf 行列式给出多项式的对数迹系数。跨越空间窗边界的 Schatten 估计让平滑近似对所有阈值一致有效，也覆盖两个端点。连续频率的正部迹加上 \(kt\) 后为 \(T^{-1}(1-t+t\log t)+kt\)，在 \(t=e^{-Tk}\) 处最小，区间内部的二阶导数至少为 \(1/T\)。压缩后的正部迹与连续频率上的正部迹相差至多 \(O(\log A)\)，所以压缩后的极小阈值与 \(e^{-Tk}\) 相差至多 \(O(\sqrt{T\log A})\)，常数与秩无关。比较两个极小值便得到上式。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9403#issuecomment-7566251490) · [标准行列式渐近](https://arxiv.org/pdf/2611.24656v1#page=18)
+
+最大迹缺口渐近于 \((\log 2/\pi)\log A/A\)。因为 \(H\) 只在 \(1/2\) 取到最大值，与最大缺口相差 \(o(\log A/A)\) 的秩序列恰好满足 \(k/A\to \log 2/(2\pi)\)。固定 \(0<\varepsilon<1\) 时，保留 \(1-\varepsilon\) 比例的迹所需最小秩为
+$$
+K_\varepsilon(A)=\frac{A}{2\pi}\log\frac1\varepsilon
++\frac{H(\varepsilon)}{2\pi^2\varepsilon}\log A+o_\varepsilon(\log A).
+$$
+例如保留一半的迹时，除了首项 \(A\log 2/(2\pi)\)，还需要 \((\log 2/\pi^2)\log A+o(\log A)\) 个模态。
+
 ### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
 
 令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。

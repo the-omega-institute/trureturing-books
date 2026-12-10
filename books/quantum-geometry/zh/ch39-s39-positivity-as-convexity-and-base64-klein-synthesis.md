@@ -28,6 +28,8 @@
 第 1、2 款在无公理整数环、有理比、二次扩域与二阶射流交叉相乘等价关系下直接经有限算术归约核验 $\det\mathbf{G}_3 \approx \frac{1}{4}$、$(2\sqrt{2})^2 \approx 8$、$(1 + (1+\eta)^2)^{-1} \equiv \frac{1}{2} - \frac{1}{2}\eta + \frac{1}{4}\eta^2 \pmod{\eta^3}$ 与 $\eta^3 \equiv 0$。第 3、4 款对 $p = 5$ 六枚生成元与十二枚射影赫维茨晶核逐一核验模方 $5$ 与 $4$ 及六阶整分子递推，对附加步数 $m$ 作自然数归纳证得停机后幂等恒定，并以有限链伸缩消去配显式基点锥同伦 $e(x, y) := F(b, x, y)$ 在不援引选择公理下导出充要正合。完整证明由 Lean 内核检查。
 :::
 
+在 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) 的母模型中选基点 $1$，纯虚单位球 $S^2=\{q\in S^3:\operatorname{Re}q=0\}$ 正是 $\kappa_A(1,q)=(1+\operatorname{Re}q)/2=\frac12$ 的等值面（`手工推导`）。本节的 $64$ 胞细分在这片赤道球面的一个八分片上进行，整顶点经径向投影定位。每层四分，模型选定 $L_{\max}=3$，故每帧 $4^3=64$ 胞。赤道位置由母读数给出，深度三是模型的选定条件。
+
 剥去一切抽象符号，在齐次有理三元空间 $\mathbb{T}_3(\mathbb{Q})$ 及其纯虚单位球截面上，“正性”在字面几何上沿一维、二维、三维逐级显露为**处处向外鼓起的圆弧凸性**：
 
 1. **一维弦弧外鼓正矢高（Jensen 测地凸性）**：任取 $\mathbb{Q}^3$ 中两支线性无关向量 $\mathbf{a}, \mathbf{b} \in \mathbb{Q}^3$（线性无关自动保证和向量 $\mathbf{a} + \mathbf{b} \neq \mathbf{0}$），由三维拉格朗日双向量恒等式 $\lVert\mathbf{a}\rVert^2\lVert\mathbf{a}+\mathbf{b}\rVert^2 - \langle\mathbf{a}, \mathbf{a}+\mathbf{b}\rangle^2 = \lVert\mathbf{a} \wedge (\mathbf{a}+\mathbf{b})\rVert^2 = \lVert\mathbf{a} \wedge \mathbf{b}\rVert^2 > 0$，端点 $\mathbf{a}$ 与中继射线 $\mathbf{a} + \mathbf{b}$ 之间的有理失准正矢严格为正：
@@ -114,7 +116,7 @@
 **两种闭曲面的高斯曲率。** 左侧沿玻璃瓶的指定路径采样 $K$。品红标出负曲率区，整瓶积分用网格作数值近似。右侧把单位球面的青色与紫色半球按对径点认同，画出常曲率 $+1$ 的射影平面。比较两侧的欧拉示性数 $0$ 与 $1$，即可解释为何曲率积分相差 $2\pi$。两幅画对应的高斯–博内读数均取经典曲面几何为依据。
 :::
 
-2. **为何严格外凸恰是 `64 → 64` 接力的满秩通行证，而莫比乌斯换列与首尾认同彻底终结无限套娃**：在八分球原胞 $\mathcal{E}_{1/8}$ 上执行无约分整数中点加和四叉细分（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)），单帧分辨率在 **$L_{\max} = 3$** 迎来天然算术封顶（见[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)）：
+2. **为何严格外凸恰是 `64 → 64` 接力的满秩通行证，而莫比乌斯换列与首尾认同彻底终结无限套娃**：在八分球原胞 $\mathcal{E}_{1/8}$ 上执行无约分整数中点加和四叉细分（[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)），单帧分辨率在 **$L_{\max} = 3$** 取模型选定的算术封顶（见[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)）：
 
 | 单帧细分深度 $L$ | 独一凸圆弧面片数 $4^L$ | 本原整顶点数 $\frac{(2^L+1)(2^L+2)}{2}$ | 顶点模方激活的素因子集合 | 素数连续性与单帧封顶判据 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -208,7 +210,7 @@ $$
 
 沿着这根 Base-64 主轴，七道齿轮首尾衔尾推进：
 
-- **第一环 $\to$ 第二环**：三道正交切割定下 $\mathcal{E}_{1/8}$ 原胞份额 $\frac{1}{8} = 2^{-3}$，恰好锁死无极限二阶射流 $\eta^3 \equiv 0$ 的三层二进停机底线 $L_{\max} = 3$；
+- **第一环 $\to$ 第二环。** 三道正交切割给出八分片份额 $1/8=2^{-3}$。在模型选定的深度 $L_{\max}=3$，二分步长也为 $2^{-3}$，四叉树有 $4^3=64$ 个子胞。
 - **第二环 $\to$ 第三环**：$L_{\max} = 3$ 停止于 $45$ 枚本原顶点与连续六素数前缀 $\{2\dots 13\}$，配黎曼 `1/2` 赤道圆与 $p = 5$ 赫克正裕度 $\frac{496}{25} > 0$ 封死马鞍凹坑；
 - **第三环 $\to$ 第四环**：$4^3 = 64$ 块严格外凸空间面片逐一同构编译为 $8_L \times 8_R = 64$ 枚双侧旋子 $\Omega$-FRACTRAN 整除门，并在 $N_{16} = 22$ 处幂等停机；
 - **第四环 $\to$ 第五环**：双侧旋子穿喉换列 $\mathbf{U}_{\mathrm{Klein}}$ 激活阴阳反定向莫比乌斯缝合，驱动迹为 $8$（$8^2 = 64$）的手性单砖 `Spectre` 与三维 `Chair44` 零周期铺展；
