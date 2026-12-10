@@ -992,3 +992,5 @@ $$
 该构造使用有限数据密度的精确区间质量及分位数，截断为 $e^A=T^{1/\eta}$。
 
 [素数数据重建的精度](appendix-g-prime-quantile-precision.md)
+
+[通过区间空置的无标签间距重建](appendix-g-unlabelled-void-recovery.md)
