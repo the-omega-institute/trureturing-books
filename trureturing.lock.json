@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0042d825689f348552ec7cd363d2127b3461c8bc",
-  "pinned_at": "2026-12-10T05:35:53Z",
+  "commit": "b8306ab2bb62a7fb68616068f891d35173bf012a",
+  "pinned_at": "2026-12-10T06:07:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -624,6 +624,58 @@
       "statement_id": "sha256:0711b0acf1a066d33ef6b75f82f22ba4f01249fa4455c41dba1a5eed0761f4c2",
       "line": 40,
       "signature": "theorem golden_fixed_point_unique : 0 < (1 + Real.sqrt 5) / 2 ∧ goldenReciprocalMap ((1 + Real.sqrt 5) / 2) = (1 + Real.sqrt 5) / 2 ∧ ∀ x : Real, 0 < x → (goldenReciprocalMap x = x ↔ x = (1 + Real.sqrt 5) / 2)"
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChainExactPeriods.even_exact_period_count": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChainExactPeriods",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChainExactPeriods.even_exact_period_count",
+      "kind": "theorem",
+      "statement_id": "sha256:76fcb521ce3d6b15d6dce567ecf8a4046f756c8b5ef925f9a4a2b74163ecb218",
+      "line": 98,
+      "signature": "theorem even_exact_period_count (n : Fin k → ℕ) (h : ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (hh : 0 < h) : (Nat.card (ExactStates n f h) : ℤ) = delta (fun t => Nat.card (Equilibria n f) ^ gcd k t) h ∧ delta (fun t => Nat.card (Equilibria n f) ^ gcd k t) h = (h : ℤ) * (Nat.card (OrbitClasses (periodicTick n f hb) h) : ℤ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChainExactPeriods.odd_exact_period_count": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChainExactPeriods",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChainExactPeriods.odd_exact_period_count",
+      "kind": "theorem",
+      "statement_id": "sha256:76fcb521ce3d6b15d6dce567ecf8a4046f756c8b5ef925f9a4a2b74163ecb218",
+      "line": 109,
+      "signature": "theorem odd_exact_period_count (n : Fin k → ℕ) (h : ℕ) (f : Fin k → ℕ → ℕ) (seam : Fin k) (hf : SingleSeam f seam) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (hn : ∀ i, 0 < n i) (hh : 0 < h) : (Nat.card (ExactStates n f h) : ℤ) = delta (twistedFixedCounts k (periodicRanks n f (seam + 1)).card) h ∧ delta (twistedFixedCounts k (periodicRanks n f (seam + 1)).card) h = (h : ℤ) * (Nat.card (OrbitClasses (periodicTick n f hb) h) : ℤ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts.even_fixed_iterate_count": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChainOrbitCounts.even_fixed_iterate_count",
+      "kind": "theorem",
+      "statement_id": "sha256:97b2e52e842fb914e19cf32bc986d3465bb165d5b46c0e3fc99cd09b868ba90c",
+      "line": 297,
+      "signature": "theorem even_fixed_iterate_count (n : Fin k → ℕ) (t : ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) : Nat.card {x : {x : Fin k → ℕ // Valid n x ∧ x ∈ periodicPts (tick f)} // IsPeriodicPt (tick f) t x.val} = Nat.card (Equilibria n f) ^ gcd k t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts.odd_fixed_iterate_count": {
+      "module": "D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts",
+      "name": "D5.S1.FixedPoints.CyclicFiniteChainOrbitCounts.odd_fixed_iterate_count",
+      "kind": "theorem",
+      "statement_id": "sha256:97b2e52e842fb914e19cf32bc986d3465bb165d5b46c0e3fc99cd09b868ba90c",
+      "line": 307,
+      "signature": "theorem odd_fixed_iterate_count (n : Fin k → ℕ) (t : ℕ) (f : Fin k → ℕ → ℕ) (seam : Fin k) (hf : OddCyclicFiniteChains.SingleSeam f seam) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (hn : ∀ i, 0 < n i) : (Nat.card {x : {x : Fin k → ℕ // Valid n x ∧ x ∈ periodicPts (tick f)} // IsPeriodicPt (tick f) t x.val} = if gcd (2 * k) t ∣ k then (if Odd (OddCyclicFiniteChains.periodicRanks n f (seam + 1)).card then 1 else 0) else (OddCyclicFiniteChains.periodicRanks n f (seam + 1)).card ^ (gcd (2 * k) t / 2)) ∧ ((if gcd (2 * k) t ∣ k then (if Odd (OddCyclicFiniteChains.periodicRanks n f (seam + 1)).card th",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/FixedPoints/CyclicFiniteChains.even_sign_reorientation": {
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
@@ -18442,7 +18494,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CellGluing",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CellGluing.branch_gluing_unique",
       "kind": "theorem",
-      "statement_id": "sha256:3dab0391de1570c046d7a295bc58f7dd604cd330dc97ebd57ee2f00915844907",
+      "statement_id": "sha256:ff09b94fbc24efd5690e67b8e3bfc928da44be7ba664f03e56f8394ec27519a9",
       "line": 210,
       "signature": "theorem branch_gluing_unique (x : Labels) (branch : SimplyBranched x) : ∃! ab : Bool × Bool, ∃ p : Face → Bool, renameSheets p x = normalLabels ab.1 ab.2",
       "axioms": [
@@ -18455,8 +18507,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CellGluing",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CellGluing.simply_branched_euler",
       "kind": "theorem",
-      "statement_id": "sha256:3dab0391de1570c046d7a295bc58f7dd604cd330dc97ebd57ee2f00915844907",
-      "line": 329,
+      "statement_id": "sha256:ff09b94fbc24efd5690e67b8e3bfc928da44be7ba664f03e56f8394ec27519a9",
+      "line": 331,
       "signature": "theorem simply_branched_euler (x : Labels) (branch : SimplyBranched x) : (Nat.card (CoverVertex x) : ℤ) - Nat.card (Edge × Bool) + Nat.card (Face × Bool) = -4",
       "axioms": [
         "Classical.choice",

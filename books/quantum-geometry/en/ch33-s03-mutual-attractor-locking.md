@@ -106,4 +106,39 @@ To attain equality, set $h=m-r$. Put $r$ recurrent ranks in the center. Put tran
 Starting with $u_0$, the travelling value first reaches a recurrent rank after $h$ circuits and the additional $L$ ticks. The other initial coordinates can start among recurrent ranks. If $h=L=0$, take a recurrent start and attain zero. Reflecting the orders transfers the bound and the witness to any prescribed odd sign pattern.
 :::
 
+### How many periodic states have each period?
+
+Let $F(t)$ be the number of valid periodic states fixed after $t$ ticks. In particular $F(0)$ counts the whole periodic restriction. Let $r$ be the size of the common periodic alphabet, with the ordinary rotation for even reversal parity and the reversing seam for odd reversal parity.
+
+::: {.theorem #thm-finite-chain-fixed-iterate-count title="The number of periodic states fixed by an iterate" lean="D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts.even_fixed_iterate_count D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts.odd_fixed_iterate_count"}
+Set $g=\gcd(k,t)$ and let $f_r=1$ for odd $r$ and $f_r=0$ for even $r$. The even and odd counts are
+$$
+F_{\mathrm{even}}(t)=r^g,\qquad
+F_{\mathrm{odd}}(t)=
+\begin{cases}
+ r^g & \text{if }t/g\text{ is even},\\
+ f_r & \text{if }t/g\text{ is odd}.
+\end{cases}
+$$
+At $t=0$ both counts are $r^k$.
+:::
+
+::: {.proof #pf-finite-chain-fixed-iterate-count}
+The coordinate permutation given by a shift of $t$ sites has $g$ cycles. An ordinary word fixed by this shift is constant along each cycle, giving one free label per cycle. With a reversing seam, each coordinate cycle traverses the seam $t/g$ times before returning. An even number of traversals permits any initial label and determines the others. An odd number requires the label to be fixed by $a\mapsto r-1-a$. There is exactly one such label for odd $r$, and there are none for even $r$. The conjugacy from the preceding sections transfers both word counts to the periodic states of the finite chains.
+:::
+
+::: {.theorem #thm-finite-chain-exact-period-count title="The numbers of states and orbits of least period h" lean="D5/S1/FixedPoints/CyclicFiniteChainExactPeriods.even_exact_period_count D5/S1/FixedPoints/CyclicFiniteChainExactPeriods.odd_exact_period_count"}
+For either parity, let $N_h$ count states of least positive period $h$. With $\mu$ the Möbius function,
+$$
+ N_h=\sum_{d\mid h}\mu(h/d)F(d).
+$$
+There are exactly $N_h/h$ orbits of length $h$.
+:::
+
+::: {.proof #pf-finite-chain-exact-period-count}
+A state of least period $d$ is fixed by the $h$-th iterate exactly when $d$ divides $h$. Partitioning the fixed states by their least periods gives $F(h)=\sum_{d\mid h}N_d$. Möbius inversion gives the displayed formula. Each class of states on the same periodic orbit has exactly $h$ elements when its least period is $h$.
+:::
+
+With two sites, three periodic labels and one reversing edge, one state is fixed after two ticks and all nine are fixed after four. There is one equilibrium and there are two orbits of length four.
+
 ---
