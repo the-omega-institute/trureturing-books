@@ -274,6 +274,16 @@ $$
 $$
 前面的秩上界给出同样的对数级修正。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9362#issuecomment-7563195163)
 
+### 平方态的端点亏损 {#sec-ou-gaussian-tail-square-boundary}
+
+将概率窗酉移到单位窗 $I=[-1,1]$，记 $X_A=(A/(2\pi))U_AP_AU_A^*$，其中 $(U_Af)(u)=f(Au)/\sqrt2$。比较迹归一化的平方态 $\rho_A=X_A^2/T$ 与半宽减半的态 $\sigma_A=X_{A/2}/Q$，其中 $T=\operatorname{Tr}X_A^2$、$Q=A/(4\pi)$、$\delta_A=1-T/Q$。书面证明给出
+$$
+\|\rho_A-\sigma_A\|_1\sim2\delta_A\sim\frac4\pi\frac{\log A}{A}.
+$$
+记 $\Pi$ 为乘以 $\mathbf1_I$ 的正交投影，$K_A$ 为实线上角频率乘子 $\mathbf1_{\{s\ge0\}}e^{-2s/A}$ 对应的算子。正亏损 $E_A=X_{A/2}-X_A^2=\Pi K_A(1-\Pi)K_A\Pi$ 的迹 $Q-T=(\log A+1)/(2\pi^2)+O(A^{-2})$ 来自上面的平方核积分。令 $\eta_A=E_A/(Q-T)$。混合式 $\sigma_A=(1-\delta_A)\rho_A+\delta_A\eta_A$ 给出迹范数上界 $2\delta_A$。
+
+亏损的空间密度正比于 $F_b(d)+F_b(2-d)$，其中 $d=1-|u|$、$b=2/A$、$F_b(d)=\int_d^\infty(b^2+s^2)^{-1}\,ds$。这是将核的模平方积分到窗外所得。归一化亏损中，$-\log d/\log A$ 的分布函数与 $[0,1]$ 上均匀分布的误差一致为 $O(1/\log A)$。左右两侧恰好各半，且与深度独立。两端宽度 $1/\log A$ 的乘法投影测得的概率差渐近于 $\delta_A$，给出匹配的迹范数下界。最优空间投影也是两端条带，空间总变差等于 $\frac{2}{\pi A}(\log A-\log\log A-\log2+O(1/\log A))$。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9584#issuecomment-7578119658)
+
 ### 迹缺口的二元熵曲线 {#sec-ou-gaussian-tail-trace-entropy}
 
 对数误差的系数随保留模态数而变。记 \(T=2\pi/A\)，\(H(t)=-t\log t-(1-t)\log(1-t)\)，端点取 \(H(0)=H(1)=0\)。在固定 \(A\) 先取高斯截断极限后，复概率窗算子满足
