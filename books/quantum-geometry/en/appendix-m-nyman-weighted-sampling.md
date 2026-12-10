@@ -244,6 +244,24 @@ Both optimal outer ratios are eventually one and both inner ratios satisfy $x/\e
 
 If $t_n/\eta_n\to\lambda$ for a finite $\lambda\ge0$, the gain tends to $8+2\lambda/c$. If $t_n/\eta_n^2\to a$ for finite $a\ge0$, then $(G_n-8)/\eta_n\to 8c+2a/c$. In particular the family $t_n=\eta_n^2$ has leading coefficient $8c+2/c$.
 
+### The midpoint correction at positive scale
+
+For a fixed positive scale, the gain has a term proportional to $1/\eta$. The correction after subtracting this term depends on the midpoint of the two shares.
+
+::: {.theorem #thm-app-m-nyman-midpoint-share-gain title="Uniform midpoint correction for the normalized gain" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceMidpoint.weighted_anchor_share_gain_midpoint"}
+Take $q,\gamma>0$, $0<t\le1$ and $0\le p_1<p_2\le1$. Let $m_i$ be the attained minimum with tolerances $(qp_i,q(1-p_i),\gamma)$ on $0<x<y\le1$ at scale $t$. Put $G=(m_1-m_2)/[q(p_2-p_1)]$, $\eta=(q/\gamma)^{1/3}$ and $\bar p=(p_1+p_2)/2$. Write $O(t)=(1+\sqrt{1-t})/2$, $A(t)=O(t)-t/4$, $u=(2/O(t))^{1/3}$ and $J=(8-2t)t/4$. If $\eta\le1/32$, then
+$$
+\left|G-\frac{J}{u\eta}-(8-2t)O(t)-2tA(t)
+      -\frac{J}{6}\left(3+\frac{(1+\bar p)t}{4}\right)\right|
+\le392\eta.
+$$
+The estimate includes $t=1$ and holds uniformly for arbitrarily small positive share gaps.
+:::
+
+::: proof
+At every attained optimizer the outer ratio is one. The second-order depth estimate keeps the inner ratio above $3u\eta/4$ and gives a reciprocal expansion with error of order $\eta$. The normalized same-design cost difference at that optimizer is consequently within $392\eta$ of the displayed center with its share in place of $\bar p$. Testing each optimizer at the other share gives lower and upper bounds for the difference of minima on any subinterval. On repeated bisection these differences telescope, and the affine center averages exactly to its midpoint value. The extra error from using the endpoint centers tends to zero with the mesh. The full proof is checked by the Lean kernel.
+:::
+
 ## The moving cap along the threshold tangent
 
 When the cap root $r=\sqrt{1-t}$ follows the tangent $C\delta$, the second-order displacement of the actual outer root determines whether the cap is active.

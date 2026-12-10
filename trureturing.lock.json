@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a28dc9095008a71cbe64499d6d9217b00dc214ae",
-  "pinned_at": "2026-12-10T06:43:40Z",
+  "pinned_at": "2026-12-10T07:12:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2517,6 +2517,19 @@
       "statement_id": "sha256:b70ae171f002af839fd94285da9e0dd2a3afd56a281203dd730b51116d3fabe6",
       "line": 143,
       "signature": "theorem weighted_anchor_share_gain_first_order {q γ t p₁ p₂ : ℕ → ℝ} (hq : ∀ n, 0 < q n) (hγ : ∀ n, 0 < γ n) (ht : ∀ n, t n ∈ Ioc (0 : ℝ) 1) (hp₁ : ∀ n, p₁ n ∈ Icc (0 : ℝ) 1) (hp₂ : ∀ n, p₂ n ∈ Icc (0 : ℝ) 1) (hp : ∀ n, p₁ n < p₂ n) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceMidpoint.weighted_anchor_share_gain_midpoint": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceMidpoint",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceMidpoint.weighted_anchor_share_gain_midpoint",
+      "kind": "theorem",
+      "statement_id": "sha256:464a5c3bbc2ebd980b6b68dd1cd271ae3099a35423bd9fefc7e1be70b3156569",
+      "line": 224,
+      "signature": "theorem weighted_anchor_share_gain_midpoint {q γ t p₁ p₂ : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) (hp₁ : p₁ ∈ Icc (0 : ℝ) 1) (hp₂ : p₂ ∈ Icc (0 : ℝ) 1) (hp : p₁ < p₂) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42860,6 +42873,14 @@
       "statement_id": "sha256:359a0d38892efb483e21237f3e31b78cd16a2e2b2e6ce79fda83d84b0b0057ad",
       "line": 279,
       "signature": "theorem EF_lit_zetaZeroConfig : Zeta23.EF.EF_lit zetaZeroConfig"
+    },
+    "D5/S3/Weil/ZetaGamma/FormCore/LineFourier.angular_extended_plancherel": {
+      "module": "D5/S3/Weil/ZetaGamma/FormCore/LineFourier",
+      "name": "D5.S3.Weil.ZetaGamma.FormCore.LineFourier.angular_extended_plancherel",
+      "kind": "theorem",
+      "statement_id": "sha256:bcc487897c3c80b0c670c3d82424e1ade45664578f8763065405f96ddfd25689",
+      "line": 157,
+      "signature": "theorem angular_extended_plancherel {f : ℝ → ℂ} (hf₁ : Integrable f) (hf₂ : MemLp f 2) : (∫⁻ x : ℝ, ‖f x‖ₑ ^ 2) = ENNReal.ofReal (1 / (2 * Real.pi)) * ∫⁻ t : ℝ, ‖angularFourier f t‖ₑ ^ 2"
     },
     "D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series": {
       "module": "D5/S3/Weil/ZetaGamma/GammaSeries",

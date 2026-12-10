@@ -242,6 +242,7 @@
     - [H.2.3 圆弧体内在度量上的正转移](appendix-h-actual-guarded-intrinsic-epoch.md)
       - [实际 θ 素数幂钟的精确误差](appendix-h-actual-theta-clock-errors.md)
       - [用高斯零点尾读取重叠钟](appendix-h-gaussian-clock-readout.md)
+      - [概率窗的缓慢增长阶 Rényi 熵](appendix-h-gaussian-growing-renyi.md)
       - [概率窗的 Airy 算子极限](appendix-h-gaussian-airy-operator.md)
       - [高斯重叠钟的联合登记](appendix-h-gaussian-clock-joint-registration.md)
     - [半圆停向的固定时延检验](appendix-h-stopped-semicircle-test.md)
