@@ -1,6 +1,6 @@
 # Quartic reconstruction from prescribed heat times
 
-The [collision and known-degree comparison](appendix-m-heat-pick-collisions.md) leads to a distinct acquisition question: what can prescribed heat times reveal at one fixed height? The universal finite-reading threshold is four; a designed pair works conditionally on finite readings; with poles recorded exactly, three prescribed times are necessary and sufficient for whole normalized quartic reconstruction. All arguments below are manual derivations, without Lean verification.
+The [collision and known-degree comparison](appendix-m-heat-pick-collisions.md) leads to a distinct acquisition question: what can prescribed heat times reveal at one fixed height? The universal finite-reading threshold is four; a designed pair works conditionally on finite readings; with poles recorded exactly, three prescribed times are necessary and sufficient for whole normalized quartic reconstruction. Among initially real-rooted quartics, identifying the known zero's multiplicity needs only two suitably prescribed times, characterized exactly below. All arguments below are manual derivations, without Lean verification.
 
 ## Finite readings: universal and designed banks
 
@@ -335,7 +335,76 @@ The perturbation $u(z^2+\kappa)$ is smaller than $3L_0^3/8$ at all four endpoint
 
 For arbitrary height $y>0$ and prescribed times $t_1<t_2$, apply this construction at $a=t_1/y^2$, $b=t_2/y^2$, and set $f_y(z)=y^4f(z/y)$, $g_y(z)=y^4g_u(z/y)$. At scaled times, the values and derivatives acquire factors $y^4$ and $y^3$, respectively. The same invertible diagonal transformation of both homogeneous pairs preserves equality. Monicity, the known zero and real-rootedness are preserved. Repeating a time provides no additional information, so no bank of at most two prescribed positive times is injective. Together with the equally spaced upper bound, this proves that three is the minimum for whole-polynomial projective reconstruction.
 
-This lower bound must be distinguished from multiplicity identification. If $\kappa\ne0$, the perturbed known zero is simple while the seed's is double. But $\kappa=0$ is not excluded: then $g_u=z^2(z^2+uz+c)$ and both have a double known zero. The construction therefore does not establish multiplicity ambiguity for every two-time bank. The conditional finite-reading minimum two, the particular simple/double pole fiber above and the universal-bank threshold four retain their respective quantifiers.
+This lower bound must be distinguished from multiplicity identification. If $\kappa\ne0$, the perturbed known zero is simple while the seed's is double. But $\kappa=0$ is not excluded: then $g_u=z^2(z^2+uz+c)$ and both have a double known zero. We next classify exactly which two-time banks leave only multiplicity-preserving real-rooted ambiguities. The conditional finite-reading minimum two, the particular simple/double pole fiber above and the universal-bank threshold four retain their respective quantifiers.
+
+## When two projective heat times determine multiplicity {#sec-appm-projective-multiplicity-criterion}
+
+**The exact boundary between coefficient ambiguity and multiplicity identification: a manual derivation.** Fix $y>0$ and two prescribed positive times $t_1<t_2$. Retain real-coefficient polynomials of exact degree four with a known zero at the origin, acquiring complete projective records, including exact poles. Put
+
+$$
+a=t_1/y^2,\qquad b=t_2/y^2,\qquad p=a+b,\qquad q=ab,\qquad
+H(p,q)=144q^2+12p^2+4p-1.
+$$
+
+On the initially real-rooted class, this bank determines the multiplicity at the origin if and only if $H(p,q)=0$. Here determination means that any two class members with the same record pair have the same initial zero order; recovering all coefficients is not required. Such times exist: take
+
+$$
+a=\frac{\sqrt{597}-18}{78},\qquad b=\frac1{12},\qquad
+t_1=y^2a,\qquad t_2=y^2b.
+$$
+
+The bounds $18<\sqrt{597}<49/2$ give $0<a<b$, and substitution yields $H(a+b,ab)=13a^2+6a-7/12=0$. Thus the minimum number of prescribed projective readings for multiplicity identification on this real-rooted class is two, while whole-quartic reconstruction still requires three. Without initial real-rootedness, multiplicity identification also requires exactly three.
+
+For the proof, first take $y=1$. Retain the preceding $F,C,L,V,\alpha,\beta$, write the cubic coefficient of $f$ as $B$, and set $f=z^4+Bz^3+cz^2+dz$, $g-f=uz^3+vz^2+wz$. If $p\ne1/3$, two matching records give
+
+$$
+I(b)-I(a)=8(b-a)(3p-1)v=0,
+$$
+
+so $v=0$ and $du=Bw$. If $g\ne f$, the two real equations force $F(c)=0$. The previously proved strict negativity of $F(c_a),F(c_b)$ excludes $\beta(a)=0$ and $\beta(b)=0$, giving $u\ne0$, $w=\kappa u$ and $d=\kappa B$, with $\kappa=-\alpha(a;c)/\beta(a;c)$. Conversely, these conditions make both Wronskians zero. Thus all nonsingleton fibers are exactly
+
+$$
+f_B=z^4+Bz^3+cz^2+\kappa Bz,\qquad B\in\mathbb R,\qquad F(c)=0.
+$$
+
+The no-common-zero identity validates every projective record without dividing by an observed denominator. To decide when $\kappa=0$, put
+
+$$
+c_0=-6p-3+\frac{6q+1/2}{p}.
+$$
+
+Divide $\alpha(t;c)$ by $t^2-pt+q$. The remainder's linear coefficient is $-12p(c-c_0)$; at $c=c_0$, its constant coefficient is $H/(2p)$. Since $a,b$ are distinct and $p>0$, this proves
+
+$$
+\alpha(a;c)=\alpha(b;c)=0
+\quad\Longleftrightarrow\quad H=0\ \text{ and }\ c=c_0.
+$$
+
+When this holds, $c_0<0$, because
+
+$$
+c_0=-\frac{72a^3+36a^2-6a+1}{12a^2+1},\qquad
+36a^2-6a+1=(6a-1/2)^2+3/4>0.
+$$
+
+Now suppose $H=0$. Then $144q^2=(1-6p)(1+2p)>0$, so $0<p<1/6$ and in particular $p\ne1/3$. Also
+
+$$
+(12q)^2-(1-6p)^2=8p(1-6p)>0,
+$$
+
+giving $C=12q-(1-6p)>0$. Since $q\le p^2/4$, a value $p\le1/7$ would imply $C\le-4/49<0$, a contradiction. Hence $p>1/7$, and the preceding estimate for $V=F(0)$ applies, yielding $V\le3-(237/8)p<0$. Therefore $F$ has exactly one negative and one positive root. The negative root is $c_0$: both $\alpha$ values vanish there, so the determinant is zero. Denote the positive root by $c_1$. Every nonsingleton fiber consequently belongs to one of two classes:
+
+- At $c=c_0<0$, we have $\kappa=0$, and every member is $z^2(z^2+Bz+c_0)$. Since $B^2-4c_0>0$ and $c_0\ne0$, every member is initially real-rooted with zero order exactly two. Coefficients remain ambiguous.
+- At $c=c_1>0$, the common-$\alpha$ criterion gives $\kappa\ne0$. Only $B=0$ produces a nonsimple zero at the origin, but that member, $z^2(z^2+c_1)$, is not real-rooted. Every initially real-rooted member of this fiber therefore has a simple known zero.
+
+All other fibers are singletons; since $F(0)=V<0$, triple and quadruple zeros at the origin are recovered individually too. This proves sufficiency of $H=0$ on the initially real-rooted class. It also shows why that class restriction matters: in the positive-root fiber, take $B=0$ and any $B\ne0$. Their records agree, but their zero orders are two and one.
+
+If $H\ne0$, the preceding construction still supplies a negative root $c<0$ for every bank, and the common-$\alpha$ criterion forces $\kappa\ne0$. Its $f=z^2(z^2+c)$ and $g_u=z(z^3+uz^2+cz+\kappa u)$ for sufficiently small nonzero $u$ are therefore real-rooted double/simple counterexamples. The explicit perturbation bound retains three distinct real cubic roots, and the nonzero constant $\kappa u$ excludes zero among them. Here the seed has $B=d=0$, and $v=0$, so $I$ vanishes at every time; this also covers $p=1/3$, without dividing by $3p-1$. Necessity follows.
+
+No single prescribed time suffices: append a different positive time making the normalized sum $p>1/6$. Then $H>0$, and restricting the resulting two-time counterexample to the original record gives a one-time counterexample. The explicit bank with $H=0$ proves that two suffice. On all real-coefficient quartics, the negative-root counterexample when $H\ne0$ and the positive-root counterexample when $H=0$ exclude every two-time bank; the earlier equally spaced three-time reconstruction supplies the upper bound.
+
+Finally, at arbitrary height use $f_y(z)=y^4f(z/y)$. Values and derivatives acquire factors $y^4$ and $y^3$; the same invertible transformation of both homogeneous pairs preserves matching records, initial real-rootedness and multiplicity. The criterion concerns exact noiseless records throughout. It supplies no pole-identifying instrument, uniform positive noise margin or simplicity conclusion for the actual $\Xi$ function.
 
 ## Acquisition and noise
 
