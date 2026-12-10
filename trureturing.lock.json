@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6aa43be79671d2c0030c0ab205e0313aabeb6d16",
-  "pinned_at": "2026-12-10T10:02:58Z",
+  "commit": "696f29eed956d53552c75b5eaf38af31f3bad616",
+  "pinned_at": "2026-12-10T11:09:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,7 +2553,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturation",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturation.weighted_anchor_share_saturation",
       "kind": "theorem",
-      "statement_id": "sha256:ab58719948c44139e36ce74f6ad51f8f16a9b0c247d5e32f12a2ba0e1e56fc91",
+      "statement_id": "sha256:5219e5c34eb7b26e0e8bde98392c51fc8c85d96f94bd5ce58382be768065c9ab",
       "line": 648,
       "signature": "theorem weighted_anchor_share_saturation : anchorShareSaturationTolerance ∈ Ioo (0 : ℝ) 1 ∧ ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → let cost",
       "axioms": [
@@ -2582,6 +2582,19 @@
       "statement_id": "sha256:54e21d7eca0d829bad1c6fe991498412ad778273be18be9c6a3700c6feeefe93",
       "line": 62,
       "signature": "theorem weighted_anchor_share_chord : ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t p₁ p₂ a : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → a ∈ Ioo (0 : ℝ) 1 → let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareCurvature.weighted_anchor_share_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceShareCurvature.weighted_anchor_share_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:3783953968d2c5acafd4a8df405108fad7a5dc16a2d4194991b1b7ecc99f5b4d",
+      "line": 376,
+      "signature": "theorem weighted_anchor_share_curvature {γ η t : ℝ} (hγ : 0 < γ) (hη : η ∈ Ioc 0 1) (ht : t ∈ Ioc 0 1) : let q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -23005,8 +23018,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RealCompositionCompression.sharp_compression_purity",
       "kind": "theorem",
-      "statement_id": "sha256:aa3f78ac348eb5c704cd88396897617257145938442ca75110d34160bd82d7c0",
-      "line": 247,
+      "statement_id": "sha256:e8a5b6d4da5f829c58a5a369e91d2a82eb2009e5fd8e1a127525be09f19cecb9",
+      "line": 249,
       "signature": "theorem sharp_compression_purity : IsGreatest {q : ℝ | ∃ G : Factor, NormComposing G ∧ ((compression G) * (compression G)).trace = q} (89 / 625)",
       "axioms": [
         "Classical.choice",
