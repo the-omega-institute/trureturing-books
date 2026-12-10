@@ -242,6 +242,7 @@
     - [H.2.3 Positive Transfer on the Intrinsic Arc Body](appendix-h-actual-guarded-intrinsic-epoch.md)
       - [Sharp Errors of the Actual Theta Clock](appendix-h-actual-theta-clock-errors.md)
       - [Reading the Overlap Clock from Gaussian Zero Tails](appendix-h-gaussian-clock-readout.md)
+      - [Fractional Trace Distance and Endpoint Depth](appendix-h-gaussian-fractional-distance.md)
       - [Slowly Growing Rényi Orders of the Probability Window](appendix-h-gaussian-growing-renyi.md)
       - [The Airy Operator Limit of the Probability Window](appendix-h-gaussian-airy-operator.md)
       - [Joint Registration of the Gaussian Overlap Clock](appendix-h-gaussian-clock-joint-registration.md)
