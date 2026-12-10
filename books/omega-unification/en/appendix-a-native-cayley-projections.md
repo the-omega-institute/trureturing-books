@@ -573,3 +573,161 @@ $$
 The bit probability is exactly $\beta^2 E\sin^2\theta$. Its normalized Fisher efficiency is $E\cos^2\theta/(1-\beta^2 E\sin^2\theta)$, so the loss is $O(k^{-2})$ uniformly on the height band.
 
 The calibrated success state gives a lower bound on the loss of any such failure bit. Keep the bit and also retain the success flag and calibrated ray in the complement of the reported event. Quantum Fisher information of this block-diagonal output is at least the bit's Fisher information plus the success probability times the calibrated ray's quantum Fisher information. This is the classical chain rule on the flag together with additivity of the weighted within-flag contribution. Quantum Fisher information of the output is at most that of the input. In input-angle coordinates the calibrated angle is $2\arctan(k\tan(\theta/2))$. With $u=\tan(\theta/2)$, its derivative is $k(1+u^2)/(1+k^2u^2)$ and the success probability is $4\lambda^2(1+k^2u^2)^2/(1+u^2)^2$. Their Fisher product is exactly $16\lambda^2 k^2$. For the balanced preparation and exact success block here $\lambda=1/(2\sqrt2 k^2)$ and the input information is $2$. Hence every failure bit has efficiency at most $1-1/k^2$. The coarse Walsh construction attains that order of loss.
+
+### A coherent failure readout at the minimum filter width {#cayley-min-path-coherent-readout}
+
+For power-of-two gain $k$, use the exact balanced calibration with the minimum $N=2k^2$ equal paths. Let $V$ be its full path isometry, including the planar projection flag. Write $K$ for the accepted block and $V_F$ for its failure block. In the input coordinates $(j,1,i)$ the two rows of $K$ are $(-a,b,0)$ and $(0,0,c)$ with $c=1/k$. Thus $K i$ is orthogonal to both $K1$ and $Kj$. The failed tangent $V_F i$ has squared norm $1-c^2$ and is orthogonal to $V_F1,V_Fj$. A projection onto its normalized ray gives a failure-only bit with probability $\beta^2(1-c^2)\sin^2\theta$. The projection here acts on the coherent failed carrier.
+
+A native inverse implements a related readout without increasing the width of the filter's path register. On failure, run the unitary path circuit backward on the same register and accept its initial ancilla state. Then project the returned spinor onto $i$. This last projection uses native multiplication sending $i$ to the real coordinate and the scalar-port readout. The amplitude is the $i$ coordinate of $(I-K^*K)\psi$, which is exactly $\beta(1-c^2)\sin\theta$. Record the joint event of failure, ancilla return and the $i$ click as a single bit. The normalized Fisher efficiency is
+
+$$
+\frac{(1-c^2)^2\cos^2\theta}{1-\beta^2(1-c^2)^2\sin^2\theta}.
+$$
+
+This gives loss $O(k^{-2})$ uniformly at the minimum calibrated filter width. The success branch keeps its original filter and success probability. The inverse is an additional coherent readout stage. The Walsh-union construction uses a fixed Walsh recombiner and classical port grouping, whereas this construction uses the retained failed amplitude before recording its bit.
+
+### A parity bound for Walsh events that are dark at zero angle {#cayley-min-path-dark-parity}
+
+For the same minimum-width success block, an event formed from Walsh ports can have zero probability at $\theta=0$ only if each retained port annihilates $1+j$. Write $g_x=\operatorname{Re}(M_x(1+j))$ for each leaf $x\in(\mathbb Z/2)^d$. Each saturated native row contributes $g_x\in\{-1,0,1\}$ and $\sum_x g_x=N(b-a)=2$. Let $h$ be the binary sum of the indices with $g_x$ odd. For every frequency $t$,
+
+$$
+\sum_x(-1)^{t\cdot x}g_x\equiv2-2(t\cdot h)\pmod4 .
+$$
+
+Thus every retained frequency has $t\cdot h=1$. If $h=0$ there are no such frequencies.
+
+For $h\ne0$, pair leaves $x$ and $x+h$. The frequencies with $t\cdot h=0$ carry the energy of the pairwise mean of the $i$ columns. For any two Hurwitz units, their mean $m$ is zero or has norm at least $1/2$, giving $\|m\|^2\ge |m_i|/2$. Since the global mean has $i$ component $c=1/k$, the even frequencies carry at least $c/2$ of the total $i$-column energy. Let $Q$ map the input to all the retained ports in direct sum, and put $L=1-\|Qi\|^2$. Parseval gives $L\ge c/2$ and $|\langle Q1,Qi\rangle|\le\sqrt L$ by orthogonality of the full $1$ and $i$ columns. Dark at zero implies $p=\|Q\psi\|^2=O(k^{-2})$ on the band. Cauchy–Schwarz bounds the normalized Fisher efficiency by
+
+$$
+\frac{\|\cos\theta\,Qi-\sin\theta\,Q1\|^2}{1-p}
+\le 1-L+O(k^{-1}\sqrt L+k^{-2})
+\le 1-\frac1{2k}+O(k^{-3/2}) .
+$$
+
+The last inequality follows from maximizing $-L+O(k^{-1})\sqrt L$ over $L\ge1/(2k)$. This rules out second-order loss at minimum width for unions with exact zero-angle darkness. The general Walsh grouping problem includes events with a nonzero zero-angle probability.
+
+For a union consisting of all nonzero frequencies in a linear Walsh subspace, the minimum-width obstruction extends to low but nonzero event probabilities. At any point in the band with $p=O(c^2)$, write $\epsilon$ for the Fisher efficiency deficit. Then $\epsilon=\Omega(c^{3/2})$. To prove this, the same complementary orthogonality estimate gives $L=O(\epsilon+c^2)$. Write $q=Qi$, $g=Q(1+j)$, and $e=Q1$. The squared projection of $xq-ye$ onto the unit output direction is $(1-\epsilon)(1-p)$. Its full norm is at most one. The orthogonal component of $q$ is therefore $O(\sqrt\epsilon+c)$, since $y=O(c)$. The output itself is $\beta[g+(x-1)e+yq]$ and has norm $O(c)$. When $\epsilon$ is small, these estimates give
+
+$$
+g=\lambda q+R,\qquad |\lambda|=O(c),\qquad \|R\|=O(c\sqrt\epsilon+c^2).
+$$
+
+Let $B$ be the size of the Walsh subspace. Average the native columns over the $B$ equal path cells dual to the subspace. In cell $b$, write $v_b$ for the mean $i$ column, $u_b$ for the mean $1+j$ column and $s_b$ for a most frequent Hurwitz $i$ column. Parseval gives $\mathbb E_b(1-\|v_b\|^2)\le L$. As in the preceding Hurwitz estimate, the mean fraction of leaves outside the cell's most frequent column is at most $2L$. Each leaf's $1+j$ column is perpendicular to its $i$ column, so $\mathbb E_b|u_b\cdot s_b|=O(L)$ and $\mathbb E_b\|v_b-s_b\|=O(L)$.
+
+Inverting the cell Walsh transform yields $u_b=d+\lambda v_b+R_b$ with $d$ constant and root mean square residual $O(c\sqrt\epsilon+c^2)$. For any unit $s$ occurring as $s_b$ with frequency at least a fixed $\delta>0$, average the dot product with $s$ over those cells to obtain $d\cdot s+\lambda=O(L+c\sqrt\epsilon+c^2)$. The constant may depend on $\delta$. For sufficiently small fixed $\delta$, the convex hull of these frequent units contains zero when $\epsilon$ and $c$ are small. Indeed $\|\mathbb E_b v_b\|\le\sqrt L$ since the zero port is omitted. Rounding to $s_b$ costs $O(L)$ in the mean, and discarding infrequent units costs at most $48\delta$ after normalization. Among the finitely many subsets of the 24 units whose convex hull omits zero, the minimum distance of that hull from zero is positive. Taking a convex combination of the dot-product bounds now gives $|\lambda|=O(\epsilon+c^2)$ and $\|g\|=O(\epsilon+c^2)$.
+
+If $\epsilon$ exceeds a sufficiently small fixed multiple of $c$, the claimed bound already follows. Otherwise the mean $i$ component of the rounded units is $c+O(L)$ and has magnitude comparable to $c$. It lies on the grid $\mathbb Z/(2B)$, so $B$ is at least of order $k$. The parity identity gives a real ground coefficient of magnitude at least $2/N$ on at least $B/2-1$ retained frequencies. Thus $\|g\|=\Omega(\sqrt B/N)=\Omega(c^{3/2})$. Combining the two bounds proves the deficit estimate.
+
+An arbitrary low-probability Walsh union with second-order loss would require at least $\Omega(\log k)$ coordinate-permutation paths. Let $M$ be the number of these paths. Suppose $p=O(c^2)$ and $\epsilon=O(c^2)$. The preceding projection argument, which applies before choosing a Walsh subspace, gives $L=O(c^2)$ and $g=\lambda q+O(c^2)$ in the retained direct sum. At each leaf the real ground column and real $i$ column have product zero. The former is $\pm1$ on coordinate paths and zero on half-unit paths. The latter is zero on coordinate paths and $\pm1/2$ on half-unit paths. By Parseval the full real ground norm is $\sqrt{M/N}$. If $M\le N/2$, the retained real $i$ column has squared norm at least $(1-M/N)/4-L$, bounded away from zero for large $k$. The retained real inner product between ground and tangent equals the negative of its complement, hence is $O(\sqrt{M/N}\sqrt L)=O(c^2\sqrt M)$. The projection relation now gives $|\lambda|=O(c^2\sqrt M)$ and the same bound for the retained real ground norm.
+
+The parity identity therefore allows only $O(M)$ retained frequencies with $t\cdot h=0$. Let their span have size $B$. The pairwise mean of the $i$ columns under translation by $h$ has Fourier support in $t\cdot h=0$ and has squared residual $O(c^2)$ outside this span, since the omitted nonzero modes carry at most $L$. If $h=0$, take the unchanged column as its own pairwise mean. The conditional mean on the $B$ dual cells is consequently within root mean square $O(c)$ of the pairwise means. These means lie in a fixed finite subset of the quarter-integer lattice. Variance within a cell bounds the minority mass outside its most frequent lattice value up to a constant, by the positive minimum separation of distinct values. Rounding each cell to its most frequent value thus changes the global mean by $O(c^2)$. Its $i$ component is $c+O(c^2)$ on the grid $\mathbb Z/(4B)$, forcing $B=\Omega(k)$. Since $B\le 2^{O(M)}$, this gives $M=\Omega(\log k)$. The same conclusion already holds for $M>N/2$.
+
+### The first-order bound for any single Walsh failure port {#cayley-single-port-global-bound}
+
+At the minimum width $N=2k^2$ with balanced input $\beta=1/\sqrt2$ and the exact calibrated success block, the best Fisher efficiency of a single nonzero Walsh port is $1-1/k+O(k^{-2})$, uniformly over the height band. This extends the low-probability single-port estimate above. Put $c=1/k$, $g_0=(1+j)/\sqrt2$, and let $Z$ be the signed average defining the selected port. Its two-outcome probability is $p=\|Z\psi\|^2$.
+
+First, no sequence with $p$ bounded away from zero and one can approach unit efficiency. By compactness take a limiting signed average and let the input angle tend to zero. Put $E=Z^*Z$. At zero angle, equality in the Fisher bound requires
+
+$$
+\langle i,Eg_0\rangle^2 = p(1-p),\qquad p=\langle g_0,Eg_0\rangle .
+$$
+
+The inequalities $\langle i,Eg_0\rangle^2\le\|Eg_0\|^2-p^2\le p-p^2$ follow from projection onto $g_0^\perp$ and $E^2\le E$. Equality forces $Eg_0$ to lie in $\operatorname{span}(g_0,i)$ and forces $(E-E^2)g_0=0$. Thus on this plane $Z$ has a mixed unit direction $w$ that it preserves in norm and a perpendicular direction that it annihilates.
+
+All signed native words in the limiting average agree on $w$, by equality in the triangle inequality. Relative to one word they belong to the stabilizer of $1+j+t i$, with finite nonzero $t$. Checking the 288 Hurwitz bilateral matrices shows that only $t\in\{-2,-1,1,2\}$ have nontrivial stabilizer. Each of these stabilizers has three elements. The images of $t(1+j)-2i$ have equal length and pairwise dot products equal to minus half that squared length. One can verify the table by comparing $M(1+j)-(1+j)$ and $Mi-i$, solving their linear relation over the rationals. The orbit sum then vanishes exactly for equal weights on all three maps. But the linear functional $M\mapsto\operatorname{Re}(M(1-j))$ is $1$ for every unsigned word by success saturation. On each signed word it equals the Walsh sign. Three equal weights on signs $\pm1$ cannot have mean zero. This contradicts balanced Walsh signs.
+
+Consider a sequence whose efficiency is at least $1-2c$. By the preceding argument its probabilities can accumulate only at zero or one. Write $b_1=Zi$, $e=Z1$, $g=Zg_0$, and $\psi=g_0+\beta((x-1)1+y i)$. If $p\to0$, let $d_i=1-\|b_1\|^2$. The most frequent signed $i$ column accounts for all but $O(d_i)$ of the leaf weight. Each signed $1$ or $g_0$ column at those leaves is perpendicular to that dominant column. Thus $|e\cdot b_1|+|g\cdot b_1|=O(d_i)$. The Fisher bound $\|x b_1-y e\|^2/(1-p)$ gives $d_i=O(p+c)$, and $p'=O(d_i+c)$. A positive efficiency bound gives $\sqrt p=O(p+c)$, so $p=O(c^2)$. The low-probability single-port result now supplies $1-c+O(c^2)$.
+
+If $p\to1$, let $d_g=1-\|g\|^2$. The signed ground outputs form a fixed finite set of unit vectors. Their minimum separation gives a dominant output with all but $O(d_g)$ of the leaf weight, so $g\cdot b_1=O(d_g)$. Consequently $1-p=d_g+O(c d_g+c^2)$ and $p'=O(d_g+c)$. The Fisher bound away from zero gives $\sqrt{1-p}=O(1-p+c)$ and hence $1-p=O(c^2)$. Let $G$ and $B$ denote the full ground and $i$ columns on the complementary event consisting of all other Walsh ports. Since its probability is $O(c^2)$ and its efficiency is at least $1-2c$, the projection estimate for low-probability events gives $G=\lambda B+O(c^{3/2})$ and $\|B\|^2=1-O(c)$. Orthogonality of the full columns gives $G\cdot B=-g\cdot b_1=O(c^2)$, so $\|G\|=O(c^{3/2})$. This contradicts the minimum-width parity bound. At least $N/2-1$ complementary ports have real ground coefficient of magnitude at least $\sqrt2/N$, so $\|G\|=\Omega(c)$. These alternatives give the uniform bound. The half-unit construction above attains its leading coefficient.
+
+### A finite-probability Walsh event at the minimum path count {#cayley-min-path-bright-union}
+
+At the minimum exact filter width $N=2k^2$, a classical bit formed by grouping Walsh ports achieves the optimal Fisher loss order $k^{-2}$ while keeping the calibrated success state and probability. The event probability tends to $1/3$ uniformly over the band. Use $k$ a power of two and the same balanced input as above.
+
+Write $w=1+j+2i$ and $z=1+j-i$. They are perpendicular. Each row below gives a target image of $w$ and three native words in chronological address order. The first word is a signed coordinate permutation. The other two have half-integer entries. All three give the listed image of $w$, and their three images of $z$ sum to zero. The two half-integer words in each of the first four rows have respective $i$-row entries $(-1/2,-1/2)$ and $(1/2,1/2)$ on columns $(1,j)$. For the fifth row both entries are $(1/2,1/2)$. These are finite rational matrix identities.
+
+| Image of $w$ | Coordinate word | First half-integer word | Second half-integer word |
+|---|---|---|---|
+| $(1,0,2,1)$ | $30030$ | $(7,390)$ | $(2,39)$ |
+| $(1,0,-2,-1)$ | $33$ | $(11,3003)$ | $(2,210)$ |
+| $(-1,0,1,2)$ | $(1,390)$ | $2730$ | $(2,3)$ |
+| $(-1,0,-1,-2)$ | $(2,70)$ | $429$ | $66$ |
+| $(1,2,1,0)$ | $(1,30030)$ | $13$ | $2310$ |
+
+Use scalar-first quaternion coordinates for the images in the table. Split the paths into $k$ equal cells of $2k$ leaves each. Give the first four rows $k/4$ cells each, then replace one first-row cell by the fifth row. In each cell use the coordinate word $n_0=2\lfloor k/3\rfloor$ times and each half-integer word $m=k-n_0/2$ times. In $m$ of the ordinary cells change one copy of the second half-integer word to the first. In a third-row cell, replace one coordinate word $(1,390)$ by $30030$.
+
+Every word saturates the first-row mass. Equal numbers of positive and negative coordinate cells initially give $b-a=0$, and the last replacement makes $b-a=2/N$. The half-integer count is the same in every cell, so the real component of the mean $i$ column vanishes by cancellation between positive and negative cells. The exceptional cell adds $m$ to each of the two off-diagonal $i$-row sums. Each change from the second to the first half-integer word removes one, and the last coordinate replacement preserves those sums. Finally the sum of the $i$ components of the images of $w$ equals $4k$, all supplied by the exceptional cell. The two off-diagonal sums vanish, so the mean $i$-to-$i$ coefficient is $2k/N=1/k$. These are precisely the earlier success-block coefficients.
+
+Let the bit report all nonzero Walsh frequencies that depend only on the cell label. This is a single event formed by grouping ports after the same balanced recombination. Let $Q$ denote its amplitude map and $Q^\perp$ the amplitude map for the complementary ports, so their direct sum is the full isometry. Before the final coordinate replacement each cell's image of $w$ is constant over its paths. The one altered leaf contributes a squared error $O(1/N)$ to the energy outside the cell-dependent frequencies. The mean of the listed images is $O(k^{-1})$ because the positive and negative imaginary components pair up except at the exceptional cell. Hence $\|Q^\perp w\|=O(k^{-1})$. Each cell's three gate proportions differ from $1/3$ by $O(k^{-1})$, so its mean image of $z$ is $O(k^{-1})$. Parseval gives $\|Qz\|=O(k^{-1})$.
+
+At zero angle the squared projection of the balanced input onto $w/\sqrt6$ is $1/3$. The input and its derivative in the band lie in $\operatorname{span}(w,z)$ up to respective errors $O(k^{-2})$ and $O(k^{-1})$. In the reported event the state and derivative therefore both lie along $Qw$ up to $O(k^{-1})$. In the complement they lie along $Q^\perp z$ to the same accuracy. Both state norms are bounded below, since the probabilities tend to $1/3$ and $2/3$. For real amplitudes the Fisher information lost in a two-outcome projection is four times the sum of the two squared norms of the projected derivatives perpendicular to their respective projected states. This gives loss $O(k^{-2})$. The success-flag information bound above gives loss at least $k^{-2}$ in normalized units. Thus the order is optimal with the same success matrix at the least exact-calibration width.
+
+### The second-order coefficient from integer cell occupancies {#cayley-bright-fisher-coefficient}
+
+Use the five triples of the minimum-path construction and keep its exceptional cell and single coordinate replacement. Let $\eta$ be the one-bit Fisher efficiency and $\tau=k\tan(\theta/2)=k/(2\gamma)\in[1,4]$. Mixing two integer occupancies gives
+
+$$
+\eta=1-\frac{2\tau^2+21/8}{k^2}+O(k^{-3})
+$$
+
+uniformly over the band. The worst coefficient is $277/8$. It is sharp within the four ordinary cell families with bounded rounding of each of their three gate counts about $2k/3$, the same exceptional cell, and the same one-leaf replacement.
+
+Put $q=\lfloor k/3\rfloor$ and let $r=k-3q$ be $1$ or $2$. Set the odd coordinate count to $2q+1$. Set the nearest even count to $2q$ for $r=1$ and $2q+2$ for $r=2$. Use the even count in $k/2-q$ cells of each of rows two and three. Use the odd count everywhere else, including the exceptional cell. In an ordinary cell the first half-integer count minus the second is two at even coordinate count and one at odd coordinate count. In the exceptional cell take the difference one. The two signs of the coordinate word occur with equal total counts before the one-leaf replacement. The sum of half-count differences over ordinary cells equals the exceptional cell's total half-integer count. Thus both off-diagonal $i$-row sums vanish and the earlier exact success coefficients are preserved.
+
+For the coefficient calculation, write $a=w/\sqrt6$, $b=z/\sqrt3$, and $n=(1-j)/\sqrt2$. In each ordinary cell let $e=(3n_0-2k)/2$, where $n_0$ is its coordinate count, and let $s$ be half the difference of its half-integer counts. The coordinate word sends $z$ to a vector $(\sigma,0,\xi,-\xi)$, with the four pairs $(\sigma,\xi)\in\{-1,1\}^2$ occurring equally often in the limit. The first half-integer word minus the second sends $z$ to $-3i$. Thus the mean cell image of $z$ is $(e(\sigma,0,\xi,-\xi)-3s i)/(2k)$. The success-block equations give limiting means $\mathbb E(e\sigma)=0$ and $\mathbb E s=2/3$.
+
+Let $Q$ keep the nonzero cell Walsh frequencies. The single replacement gives an omitted within-cell squared $w$ response of $3/k^2+O(k^{-3})$ because the changed $w$ column differs by $(2,0,1,-1)$. The omitted mean contributes another $6/k^2+O(k^{-3})$ because the exceptional image differs from the original by $(0,2,-1,-1)$. Consequently $k^2(1-\|Qa\|^2)\to3/2$. Parseval gives $k^2\|Qb\|^2\to V/12$, with
+
+$$
+V=3\mathbb E e^2-2(\mathbb E e\xi)^2+9\operatorname{Var}(s).
+$$
+
+The cross entries $\langle Qa,Qb\rangle$, $\langle Qa,Qn\rangle$, and $\langle Qb,Qn\rangle$ are $O(k^{-2})$. For the first two, each unmodified cell's $w$ image is orthogonal to its other two images, and the leading omitted mean of the $n$ column lies along the real axis. For the third, the leading cell mean of the unnormalized $1-j$ has no $i$ component and is orthogonal to $(\sigma,0,\xi,-\xi)$. The real part of the leading mean of the normalized $z$ column vanishes by $\mathbb E(e\sigma)=0$. All these column statements follow by multiplying the listed matrices.
+
+The loss equals twice the sum of the squares of the projected angle derivatives perpendicular to their respective projected states, in normalized Fisher units. At zero angle the state coefficients along $(a,b)$ are $(1/\sqrt3,\sqrt{2/3})$ and the derivative coefficients are $(1/\sqrt3,-1/\sqrt6)$. Subtracting along each measured state gives factors $-\sqrt{3/2}$ on the small $Qb$ component and $\sqrt3/2$ on the small complementary $a$ component. The $n$ derivative is $-\tau/k+O(k^{-3})$. Its two projected squared norms sum to one at leading order. The resulting second-order deficit is $2\tau^2+9/4+V/4$. The explicit cell weights are affine in $1/k$ for each residue, so the expansions have uniform $O(k^{-3})$ remainders. For the original even-count layout this gives constants $7/2$ and $23/4$ for residues one and two. The uniform odd-count choice gives $11/4$ for both. In the mixed choice, the even cells occupy limiting mass $1/3$ concentrated on one sign of $\xi$. Here $\mathbb E e^2=1/2$, $|\mathbb E e\xi|=1/2$, and $\operatorname{Var}(s)=1/18$, giving $V=3/2$.
+
+To prove optimality in this family, it suffices to use residue one since reflecting $e$ treats residue two. If $p$ is the mass with even coordinate count, then $e\in-1+3\mathbb Z$ on even cells and $e\in1/2+3\mathbb Z$ on odd cells. The variable $s$ is integral or half-integral, respectively. With mean $2/3$, its minimum variance is $5/36-p/4$ for $p\le1/3$, attained using $1$ on even cells and $1/2,3/2$ on odd cells. For $p\ge1/3$ it is $p/4-1/36$, attained using $0,1$ on even cells and $1/2$ on odd cells. The two supporting lines to $s^2$ on the available grids have slopes two and one.
+
+Put $u=\mathbb E(e\xi)$. Since $V\ge\mathbb E e^2$ by Cauchy–Schwarz, it suffices to consider $|u|\le\sqrt{3/2}$ when testing for $V<3/2$. Use $-2u^2=\min_t(2t^2-4tu)$, with its minimum at $t=u$, and reflect $\xi$ to take $t\ge0$. For each fixed $t$, minimize $3e^2-4t\xi e$ on the two grids. The odd grid selects $e=1/2$. The even grid selects $e=-1$ for $\xi=-1$ and also for $\xi=1$ up to $t=3/4$, after which that last choice is $e=2$. The cost increase from choosing an even cell is smaller at $\xi=-1$, so fill that sign first up to mass $1/2$. Combining these choices with the two variance bounds and minimizing the resulting quadratics in $t$ gives
+
+$$
+V\ \ge\
+\begin{cases}
+2-9p^2/2 & 0\le p\le1/3,\\
+1/2+9p/2-9p^2/2 & 1/3\le p\le1/2,\\
+-4+27p/2-9p^2/2 & 1/2\le p\le1.
+\end{cases}
+$$
+
+Each bound is at least $3/2$ and the mixed choice attains it at $p=1/3$.
+
+A bound for the larger class comes from the full derivative in the calibrated success plane. For any failure-port union with $1-p\ge\kappa>0$, the complement contains that plane. Its lost derivative is $Q^\perp(\psi'-\alpha\psi)$, where $|\alpha|\le\|\psi'\|/\sqrt\kappa$. Projecting this vector onto the success plane gives $K\psi'-\alpha K\psi$. The exact calibration has $\|K\psi\|=O(k^{-2})$ and
+
+$$
+\|K\psi'\|^2=\beta^2\bigl(b_0^2\sin^2\theta+c_0^2\cos^2\theta\bigr),
+\qquad b_0=\frac{k^2+1}{2k^2},\quad c_0=\frac1k .
+$$
+
+The radial subtraction changes the squared norm by at most $O(k^{-3})$. Dividing by $\beta^2$ gives $1-\eta\ge(1+\tau^2)/k^2-O(k^{-3})$ uniformly on the band. In particular the leading worst-case loss of any such family is at least $17/k^2$.
+
+### Reducing the worst coefficient with different cell images {#cayley-bright-fisher-asymmetric-cells}
+
+The following four triples give the indicated images of $w$, with all other conventions as above. Use the same exceptional triple as before.
+
+| Image of $w$ | Coordinate word | First half-integer word | Second half-integer word | Number of cells before the exceptional cell |
+|---|---|---|---|---:|
+| $(1,0,2,1)$ | $30030$ | $(13,30030)$ | $(5,26)$ | $3k/8$ |
+| $(1,0,-2,1)$ | $14$ | $(35,2730)$ | $(13,14)$ | $k/8$ |
+| $(-1,0,-1,2)$ | $(1,22)$ | $70$ | $2$ | $k/8$ |
+| $(-1,0,-1,-2)$ | $(13,429)$ | $429$ | $66$ | $3k/8$ |
+
+Replace one first-row cell by the exceptional cell and one coordinate word in a third-row cell by $14$. Put $m=k/2-q$. For residue one, choose $m-k/8,k/8,0,m$ even-count cells in the respective rows. For residue two, choose $m,0,k/8,m-k/8$. All other cells use odd counts, and the differences of the half-integer counts are as in the preceding mixture. The two signs of the coordinate row again have equal total counts before the one-leaf replacement. Exact multiplication gives the same two-row success block.
+
+For replication, if $A_j$ is the mean matrix in cell $j$, put $\bar A=k^{-1}\sum_j A_j$ and $G=k^{-1}\sum_j A_j^*A_j-\bar A^*\bar A$. This is the Gram matrix of all nonzero cell frequencies. With $X=(\cos\theta,\sin\theta,1,0)$, set $p=X^*GX/2$ and $D=X'^*GX$. Then $\eta=D^2/[2p(1-p)]$. For both residue classes, exact expansion from the table gives $p=1/3+4\tau/(3k)+O(k^{-2})$. The constant and first-order terms of $2p(1-p)-D^2$ vanish, and its second-order coefficient is $(512\tau^2-304\tau+699)/576$. The denominator has constant term $4/9$. Thus the efficiency loss is
+
+$$
+1-\eta
+=\frac{2\tau^2-19\tau/16+699/256}{k^2}+O(k^{-3}),
+$$
+
+with uniform remainder and worst coefficient $7675/256$ at $\tau=4$. The changed cell directions keep the same path number and success coefficients.
