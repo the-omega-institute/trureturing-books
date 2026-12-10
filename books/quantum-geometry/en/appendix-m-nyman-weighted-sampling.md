@@ -151,6 +151,31 @@ The full proof is checked by the Lean kernel.
 
 The two derivative bounds must hold at the same legal trial pair. For $(\alpha,\beta,\gamma)=(1,1,0)$ and $(a,b)=(0.50446777,0.96664807)$, exact rational evaluation bounds each partial in magnitude by $10^{-5}$. Each physical depth error is at most $3/250000$.
 
+### A trial certificate at finite scale
+
+::: {.theorem #thm-app-m-nyman-capped-trial title="The adjusted gradient and cap slack bound both physical depth errors" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedTrial.weighted_capped_trial_certificate"}
+Assume $0<t<1$, $\alpha,\gamma\ge0$, and $\beta>0$. Let $c=1-\sqrt{1-t}$ and $\mu=81\beta/32$. For a feasible trial $(a,b)$ with $0<a<b\le c$, choose $\lambda\ge0$ and a bound
+$$
+R\ge\sqrt{\bigl(\partial_a F(a,b)\bigr)^2+\bigl(\partial_b F(a,b)+\lambda\bigr)^2}.
+$$
+Relative to the attained minimum at the same scale, the Euclidean distance in transformed coordinates is at most half of the following bound. The two physical depth errors are each at most
+$$
+\frac{R+\sqrt{R^2+4\mu\lambda(c-b)}}{\mu}.
+$$
+:::
+
+::: proof
+Let $\Delta$ be the vector from the minimizing design to the trial in transformed coordinates. Both endpoints lie in the same capped triangle. The directional derivative at the minimum along this segment is nonnegative. The convexity of $F$ after subtracting $\mu(a^2+b^2)/2$ implies $\mu\|\Delta\|_2^2\le\nabla F(a,b)\cdot\Delta$. Add and subtract $\lambda$ in the outer component. Because the minimizer's transformed outer coordinate is at most $c$, Cauchy–Schwarz gives
+$$
+\mu\|\Delta\|_2^2\le R\|\Delta\|_2+\lambda(c-b).
+$$
+Solve the quadratic inequality and use the Lipschitz constant two of the physical depth map.
+
+The full proof is checked by the Lean kernel.
+:::
+
+At the cap the slack term vanishes, including for a strictly positive multiplier. With weights $(1,1,0)$ and $t=399/400$, the trial $(25210203/50000000,19/20)$ lies at the cap. The multiplier $3302293/500000$ makes both adjusted partials at most $10^{-5}$ in magnitude, as checked by exact rational evaluation. Both physical depth errors are at most $3/250000$. With inexact arithmetic, the enclosure for $R$ must account for the errors in both adjusted partials at the same feasible point.
+
 ## Exact inner readings
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="The depth transition for exact inner readings" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
