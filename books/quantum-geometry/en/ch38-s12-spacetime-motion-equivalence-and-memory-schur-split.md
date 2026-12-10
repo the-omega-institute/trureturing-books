@@ -82,7 +82,7 @@ Next, consider **dual-observer simultaneity tilt and horizon signature flip** (c
 
 ## 38.12.4 Three Regimes of Memory Capacity $M$: From Timeless Photons and Spaceless Ontology to Space-by-Forgetting and `KV-Cache` Duality {#sec-ch38-12-4}
 
-Because spacetime classification depends on the observer's memory dimension $M = \dim\mathcal{W}_M$ (inside a carrier of total distinguishable rank $M_\Omega$), sweeping $M$ across its three structural regimes within our observer model yields three distinct modes of physical and cognitive existence:
+Because spacetime classification depends on the observer's memory dimension $M = \dim\mathcal{W}_M$ (inside a carrier of total distinguishable rank $M_\Omega$), sweeping $M$ across its three structural regimes within our observer model yields three distinct modes of physical and cognitive existence. Here $M_\Omega$ denotes the carrier dimension, which is $8$ in the experiment card. For the prime-register horizon see [§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md).
 
 | Memory Window Capacity $M$ | Physical / Cognitive System (Observer Model) | Temporal Share $\kappa_{\mathrm{time}}$ | Spatial Share $\kappa_{\mathrm{space}}$ | Spacetime Experience Under Memory Classification |
 | :--- | :--- | :---: | :---: | :--- |
