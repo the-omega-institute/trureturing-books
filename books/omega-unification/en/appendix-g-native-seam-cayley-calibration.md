@@ -437,3 +437,60 @@ The same precision bound holds for the direct length and the sum of the leg leng
 The acceptance probability in the coherent preparation is $N_h(t)/(1+t+t^2)^2$. It is independent of the mounting. At $h=0$ its derivative at $t=1/4$ is $2/49$, so near symmetry the observed acceptance rate gives the signed parameter $h$ to an error linear in the rate error. At that setting the distinct squared base levels are separated. Within any pair of templates that share a nonzero base level, the first derivatives of their squared levels differ, as the exact replay checks. Their squared levels at common $h$ differ by at least a constant times $|h|$, which controls differences in their lengths. In the zero class the diagonal axis and zero axis have an order-$h^2$ gap, which controls the order-$h^2$ length discrepancy there.
 
 Use the acceptance estimate of $h$ to form the candidate squared levels and choose the one nearest the observed squared dot. Since changing $h$ perturbs both the levels and lengths by at most linear order, the total reconstruction error is linear in the acceptance-rate and squared-level errors near symmetry. Away from symmetry use the single adaptive axial setting with the endpoint report as above. The acceptance and axial rates can be obtained in the same trials. Their three outcomes are rejection, acceptance with the axial projection, and acceptance without it. The acceptance probability is at least $1/4$, so converting the joint frequencies to the conditional squared axial rate has bounded sensitivity. This gives uniform linear precision with one setting when both rates are observed. The one-scalar lower bound uses only the conditional axial reading.
+
+## Which symmetric native subdivisions preserve intrinsic time {#native-seam-symmetric-classification}
+
+**MODEL / ARGUED / CERT.** On the positive-product native family, use the balance $h=\alpha-\beta$ of the coefficients in $Uv=\alpha v+\beta Gv$. Require the entire ordered short normal arc to stay in the regular belt. Of the 576 literal two-letter factorizations, exactly 288 meet this requirement at $h=0$. Exactly 144 of those have the join on an intrinsic shortest path. For every sufficiently small nonzero $h$, exactly 288 factorizations still meet the regularity requirement, and exactly 24 have the join on an intrinsic shortest path. The counts describe the factorizations with their normalized kernel seeds, up to the common antipodal sign.
+
+### The relative rotations and the three regular shapes
+
+The two canonicalizing rotations separately range over the 24 proper rotations of a cube. Each relative rotation is therefore represented by 24 literal factorizations. Use the fixed canonical seed $(-1,0,1)/\sqrt2$ at $h=0$. The endpoints have dot $-1/2$, and the join is their sum. For axial coordinates $(a,b,c)$ at the three vertices, the squared tilt of the full plane is $4(a^2+ac+c^2)/3$. The axial census gives 12 relative rotations with tilt squared below $1/2$. Modulo common axial sign and route reversal, they have three shapes. Three rotations give $(0,0,0)$, including the identity and the two nontrivial rotations with axis $(1,1,1)$. Three give $(-1/2,0,1/2)$. Six give $(0,1/2,1/2)$.
+
+The 12 other rotations fall into three classes. Three have a vertex beyond the regular belt. Six have neighboring vertices at the same boundary latitude, with axial sine $\pm1/\sqrt2$. Their round midpoint already lies beyond the regular belt. Those nine rotations remain inadmissible under perturbation. The remaining three rotations have opposite boundary sines at the endpoints. Their endpoint sine derivatives are equal and nonzero, so either sign of a small perturbation sends one endpoint beyond the belt. This proves the asserted regular count in a neighborhood of zero.
+
+### The full regularity intervals of the normal short arcs
+
+Put $u=\alpha+\beta\in(1,2]$. Route reversal conjugates the finite mounting list, so it suffices to give the table for $h\ge0$. Let $u_1,u_2,u_3$ be the unique roots in $(1,2)$ of $2u^3-3u-3$, $u^4-4u-1$, and $u^6+6u^4-18u^2-18u-3$, respectively, in increasing order. Let $e_1,e_2,e_3$ be the coordinate vectors in the canonical imaginary space and set $D=e_1+e_2+e_3$. Axial vectors are taken up to a common sign. The regular parameter sets are
+
+| Axial vector | Regular values of $u$ |
+|---|---|
+| $0$, $D/2$, $e_i/\sqrt2$ for $i=1,2,3$, $(e_1+e_3)/\sqrt2$ | $(1,2]$ |
+| $e_1$, $e_3$, $e_2-D/2$ | $(1,u_2)$ |
+| $(e_2+e_3)/\sqrt2$ | $(u_1,2]$ |
+| $(e_1+e_2)/\sqrt2$ | $(u_3,2]$ |
+| $e_2$, $e_1-D/2$, $e_3-D/2$, $(e_i-e_j)/\sqrt2$ for $i<j$ | empty |
+
+For the exact check, let the ordered endpoint dot be $d$ and the axial sines be $a,c$. There is at most one stationary point of the axial sine along the short arc unless the whole arc is at the waist. Its endpoint derivatives have signs of $c-da$ and $dc-a$. The maximum absolute sine on the arc is attained at a vertex unless the derivatives have opposite signs. In that case its square is $(a^2+c^2-2dac)/(1-d^2)$. Thus it suffices to test the two strict endpoint inequalities and, when applicable, the strict interior inequality with threshold $1/2$ in squared coordinates.
+
+Insert the raw kernel vector and the rational function $d(u)$. Clear the positive denominators and reduce each inequality to the sign of $A(u)+B(u)h$ using $h^2=(4+u^2-u^3)/(3u+1)$. Its possible zeros are isolated by the polynomial numerator of $A(u)^2-B(u)^2h^2$. At an algebraic candidate root the signs of $A,B$ and their squared difference decide which signed branch is attained. The replay uses exact rational polynomial root isolation, tests one point in each cell, and tests all boundary roots. When an endpoint derivative changes sign the critical point passes through that endpoint. Therefore the derivative sign can change admissibility only at the listed endpoint or interior threshold roots. The resulting numbers of literal regular factorizations on $(1,u_1)$, $(u_1,u_2)$, $(u_2,u_3)$, and $(u_3,2]$ are respectively 336, 360, 264, and 288.
+
+### Intrinsic equality in the regular shapes
+
+The four types of axial vectors among the regular rotations are zero, the diagonal $(1,1,1)/2$, the two crossing templates, and the four shoulder templates. The zero vector gives the waist for the whole family. At $h=0$ the diagonal is also a waist case, and the crossing shapes give the symmetric oblique shortest path through the join. The shoulder shapes have positive length excess at zero by the [same-tilt obstruction](#native-seam-length-from-momentum). They keep positive excess nearby by continuity of the intrinsic distance.
+
+The diagonal obstruction holds for the entire interior family away from $h=0$. After choosing a common axial sign, both endpoint latitudes equal $b>0$. With endpoint dot $d$, we have $\sin^2 b=(1+2d)/4$ by summing the coordinates of the canonical unit seed. Hence $b<3/10$, and the angular short span $\Phi$ satisfies $\cos\Phi=(2d-1)/(3-2d)\ge-1/2$. The round normal arc stays at latitude at most $\pi/6$, since its largest squared axial coordinate is $(1+2d)/(2(1+d))\le1/4$.
+
+A constant-latitude competitor has length $f(b)\Phi\le F(2\pi/3)<\pi/2-2b$ with $F=f(0)$, excluding tips. A minimizing curve stays north of the waist. Reflecting any part below the waist to the north preserves length and makes a kink at a transverse crossing, which a minimum in the smooth belt cannot have. A tangency to the waist would force the geodesic to stay there by uniqueness of the initial-value problem. The minimum uses the angular short arc. Its latitude is strictly concave as a function of arclength, with one maximum $m$. Put $R=f(b)$ and $p=f(m)>0$. The two angular advances to the maximum agree. With the change of variable $t=\arccos(p/f(\lambda))$, each equals an integral of $1/\sin\lambda$ with respect to $t$, and so
+
+$$
+\frac\Phi2\ge\frac{\arccos(p/R)}{\sin m}
+\ge\sqrt{\frac{1-(b/m)^2}{F}}.
+$$
+
+For the second inequality use $\arccos x\ge\sqrt{2(1-x)}$, $R\le F$, and $\cos b-\cos m\ge (\sin m/m)(m^2-b^2)/2$, obtained by integrating $\sin\lambda\ge\lambda\sin m/m$. Thus $m<5b/4$. In particular $m<3/8$, $f(m)>11/50$, and $R/f(m)<9/8$ since $R-f(m)\le(m^2-b^2)/2$. For the latitude $\lambda_P(\phi)$ of any direct minimum, Clairaut's first integral now gives
+
+$$
+ (\lambda_P')^2\le F^2[(9/8)^2-1],\qquad
+ -\lambda_P''=\sin\lambda_P\big(f(\lambda_P)+2(\lambda_P')^2/f(\lambda_P)\big)<2b/3.
+$$
+
+The round short arc has latitude $\lambda_R\ge b$ and satisfies $-\lambda_R''\ge\sin\lambda_R\cos\lambda_R>4b/5$. These derivatives use the same angular coordinate $\phi$. The strict curvature bounds follow from $F<3/10$, $\lambda_P\le5b/4$, $\sin b\ge49b/50$, and $b\le\lambda_R\le\pi/6$. The function $\lambda_R-\lambda_P$ is strictly concave with zero endpoint values, so it is positive throughout the open arc. The native join on the round trace cannot lie on any direct minimum for $h\ne0$.
+
+For the crossing shapes take axial vectors $(-1,0,0)/\sqrt2$ and $(0,1,1)/\sqrt2$ after a common sign choice. Their latitudes at zero are $(\pi/6,0,-\pi/6)$. In both cases the direct angular span has zero first derivative and the endpoint latitude derivatives coincide, so the direct Clairaut momentum has zero derivative. Let $K_b,K_0$ be the angular advance density at latitude $b=\pi/6$ and at the waist with the common symmetric momentum. Differentiating the native middle azimuth minus the direct azimuth at that latitude gives, respectively,
+
+$$
+-\frac{13\sqrt2}{24}+\frac{\sqrt3 K_b}{24}+\frac{3K_0}{8},\qquad
+-\frac{17\sqrt2}{24}+\frac{5\sqrt3 K_b}{24}-\frac{K_0}{8}.
+$$
+
+The exact first jets and rigorous momentum bracket give the intervals $(-0.018,-0.017)$ and $(0.47,0.48)$. The unique direct minimum therefore misses the native join for small nonzero $h$ in both crossings. Uniqueness persists from the strict monotone-geodesic estimates at the symmetric seed. Only the identity relative rotation still gives equality for sufficiently small nonzero $h$. At a common elapsed time greater than both original-metric lengths, with constant speeds and light speed one, proper times agree precisely in the counted cases.
