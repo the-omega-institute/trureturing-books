@@ -173,3 +173,25 @@ $$
 二者均为单重谱，且每个完整钟格恰含一个点。在外包紧区间的子区间上，其计数与 $D_T\int\rho_T$ 之差为 $O(1)$，相继缩放 $h$ 间距为 $O(1/D_T)$。第一个谱的钟间距恒为一，第二个谱的钟间距在 $3/2$ 与 $1/2$ 之间交替。在每个尺寸与 $\ell=T^{-1/2}$ 同阶的目标格上，有 $n_A\asymp D_T\ell$ 个起始出现项。由中值定理，缩放间距 $D_T(h_{j+1}-h_j)$ 等于钟间距除以中间密度 $\rho_T$，该密度在一格（包括最后的后继点）上相对变化为 $O(\ell+1/D_T)$。交替间距在每格中的比例为 $1/2+O(1/n_A)$，且钟间距均值为 $1+O(1/n_A)$。按格均值归一化及均匀 $x$ 加权后，联合律在 $W_1$ 中分别收敛到均匀 $x$ 乘以 $\delta_1$，及均匀 $x$ 乘以 $(\delta_{1/2}+\delta_{3/2})/2$。特别地，1-Lipschitz 测试 $|s-1|$ 将二者分离，差趋于 $1/2$。
 
 令 $C_A,C_B$ 为完整有限谱在纵坐标下的右连续累计计数。交错关系 $\gamma_j^A\le\gamma_j^B<\gamma_{j+1}^A$ 给出各处 $0\le C_A-C_B\le1$。对任意非负概率平滑密度 $K$，由 Fubini，完整平滑累计差等于 $(C_A-C_B)*K$，仍位于 $[0,1]$。减去其在左端点 $U$ 的值即得每个 $U\le t$ 上 $|F_A^U(t)-F_B^U(t)|\le1$。因此共同读数 $(F_A^U+F_B^U)/2$ 在每个可能窗口上均距两个准确累计函数的绝对误差至多为 $1/2$。对于利用此观测信息的任意估计器，包含随机窗口的输入联合分布在两模型中相同。三角不等式遂将最大期望 $W_1$ 损失下界为目标律距离的一半，保持正值。对于具有同样局部计数界及固定外包紧区间的有限正谱，上界论证使用相同的跨越估计：将期望端点跨越概率 $O(r/T)$ 在 $O(T\log T)$ 个出现项上求和得 $\mathbb E Q=O(\eta)$。因此半出现项阈值适用于这个未知谱模型，秩上界亦适用于 RH 下的实际带符号零点平滑。
+
+## 精度约束下的分辨率 {#ou-zeta-prime-precision-resolution}
+
+固定算术累计误差容差 $0<\sigma<1/2$ 及素数权重相对误差 $0<\varepsilon_p<1$，定义
+$$
+ R_T(\varepsilon_p,\sigma)=\inf\{m(K): K\ \text{可用},\ \varepsilon_p M_T(K)\le\sigma\}.
+$$
+这是给定线性读数误差预算下最好的平均位移分辨率。两种扰动模型的精确首阶关系均为
+$$
+ \lim_{\varepsilon_p\downarrow0}\log(1/\varepsilon_p)R_T(\varepsilon_p,\sigma)=\frac{c_*}{2},
+$$
+对 $T\ge1$ 一致成立。为得上界，置 $L=\log(1/\varepsilon_p)$，取矩 $m_0\le c_*+\delta$ 的固定光滑带宽一核 $K_0$。充分大的 $L$ 下将其缩放至矩 $r=m_0/[2(L-d_0)]$，其中固定 $d_0>0$ 使此前系数和估计给出 $\varepsilon_p M_T(K)\le C e^{-d_0}\le\sigma$。故 $\limsup L R_T\le(c_*+\delta)/2$，再令 $\delta\downarrow0$。为得下界，设沿某个 $L\to\infty$ 且 $T\ge1$ 的序列有 $L R_T\le c_*/2-\delta$。由下确界定义，存在满足误差预算且矩 $m(K)\le r=(c_*/2-\delta/2)/L$ 的核（取 $0<\delta<c_*/2$）。一致精度指数定理给出 $r\log(1+M_T(K))\ge c_*/2-o(1)$。但预算给出 $\log(1+M_T(K))\le\log(1+\sigma e^L)=L+O(1)$，矛盾。极限得证。若一族核满足 $Lm(K)\to c_*/2$ 且满足误差预算，由同样的界知其在 $r=m(K)$ 的指数收敛到 $c_*/2$，故由刚性其重缩放核形收敛到 $K_*$。
+
+对于实际间距律重建，将算术项及解析项各分配固定误差预算，二者之和小于 $1/2$。固定核形的上界构造控制每个累计区间的算术误差，因此可用半出现项定理。当 $L/\log T\to\infty$ 时，选 $r=m_0/[2(L-d_0)]$ 及 $\eta=\max(T^{-1/2},r\log T)$，得到期望误差 $O_{K_0,\sigma}(T^{-1/2}+\log T/L)$。故线性素数数据的指数精度及整数秩稳定性共同给出具有所示速率的一致重建。尖锐分辨率极限针对非负带限累计读数合同。
+
+### 与既有成果的关系
+
+Guinand–Weil 显式公式的紧带宽用法及素数和绝对值的指数估计是经典工具，见 Goldston–Gonek 的引理 1–2 及式 (14)–(15)，和 Carneiro–Chandee–Milinovich 的引理 5–6 及式 (15)。此处截断与有序间距重建结合这些工具、非负平滑、随机窗口及分位数输运。[Goldston–Gonek](https://arxiv.org/abs/math/0511092v1) · [Carneiro–Chandee–Milinovich](https://doi.org/10.1007/s00208-012-0876-z)。
+
+Büthe 的完整性方法使用正性，在残差低于规定的单个零点质量比例时认证给定的零点名单（定理 3.2 及定理 4.3 的有限 zeta 认证）。此处秩定理研究从受一致扰动的累计数据重建位置和间距律，包括两谱阈值。[Büthe](https://doi.org/10.1090/S0025-5718-2015-02922-6)。
+
+带宽减半的因式分解亦可由 Carneiro–Littmann 的引理 14 导出，取 Hermite–Biehler 函数 $E(z)=e^{-iz/2}$ 及相应 Paley–Wiener 空间。Cauchy 区间谱及其单重性见 Kulczycki–Kwaśnicki–Małecki–Stós 的定理 6 及式 (11.1)。算术指数定理通过素数带下界及紧性使用这些谱结构，核形与精度分辨率结论来自所述变分论证。[Carneiro–Littmann](https://arxiv.org/abs/1406.5456v1) · [Kulczycki–Kwaśnicki–Małecki–Stós](https://arxiv.org/abs/0906.3113v2)。
