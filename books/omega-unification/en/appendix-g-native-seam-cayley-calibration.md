@@ -33,3 +33,59 @@ For arbitrary unit pilots, the positive-product group contains an opposite pair 
 The midpoint and start directions can instead be compared by the local randomized native parity measurement in the [S-arc prime-window model](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime). For each pair let $s=x\cdot y$. The parity result that chooses window $1$ has probability $(3-s)/6$. With reference expectations $Y_0>Y_1$, the invariant scalar is exactly $s=3(2Y-Y_0-Y_1)/(Y_0-Y_1)$. Under the frozen RH input the same window expectations are computed from the paired critical-line ordinates via the explicit formula for the isolated prime $2$.
 
 With deterministic absolute error at most $E$ in each of $Y,Y_0,Y_1$, the estimated scalar has error at most $12E/(\Delta-2E)$ for $\Delta=Y_0-Y_1>2E$. Indeed the three coefficients in the error numerator are $6,-3-s,-3+s$, whose absolute values sum to twelve. Consequently $(24+2\delta)E<\Delta\delta$ suffices for all histories to decode at score gap $\delta$. If the window labels themselves are retained in independent preparations, the probability gap is $\delta/6$. A nearest-level decoder has error at most $2\exp(-n\delta^2/72)$ after $n$ pairs by Hoeffding's inequality. The equal endpoint and the distinct midpoint responses are simultaneously realized in this model.
+
+## Continuous Hopf paths with the same signed endpoint {#native-continuous-hopf}
+
+**MODEL / ARGUED / CERT.** Use the same native one-letter gate and ten two-letter factorizations of its signed operator. For a unit pilot let $x,y,z$ be the initial, intermediate and final signed spinors of the two-letter route. A leg is the minor round geodesic on the signed unit quaternion sphere. The one-letter route runs the leg from $x$ to $z$. Both routes can fit the same elapsed time by changing speed. Use independent continuous strictly increasing clocks on the two routes and a single common proper observer frame. Remove zero-length legs when comparing the ordered paths.
+
+### The exact equivalence under clock changes
+
+For distinct nonantipodal endpoints $u,v$, a minor leg has the form $\exp(tn)u$ for $0\le t\le d(u,v)<\pi$, with $n=\Im(v\bar u)/|\Im(v\bar u)|$. Along the leg the fixed-axis Hopf vector $H_g(q)=qg\bar q$ rotates about $n$ through angle $2t$. It is constant exactly when the leg lies in a Hopf fiber for $g$. Otherwise its nonconstant trace determines a unique support plane with normal along $n$, and its forward direction determines the sign of $n$.
+
+If the direct Hopf path is nonconstant and the two projected routes agree under increasing reparametrization, both nonzero legs must be nonconstant. They must have the same support plane and forward normal as the direct projection, and their rotation angles must add to its angle. The direct angular span is strictly below $2\pi$, so equality of the ordered circle paths fixes the total lifted angular progress. The two legs then follow the same signed great circle as the direct leg, with $y$ on the oriented minor arc. Conversely that condition gives the same signed path and all the same Hopf paths after a clock change. If the direct projection is constant, equality holds exactly when all three signed vertices lie in one fiber. Such an observation can erase reversals and additional travel within that fiber.
+
+### Seed-dependent exact subdivisions
+
+For the nine factorizations with positive one-sided products, apply a fixed bilateral isometry to the signed sphere. Independently on each side rotate the target trigram to $(1+i+j+k)/2$ and the first factor to $(1+i+j-k)/2$. This is possible because each of the three positive first factors differs from its target in one sign, giving the same angle between their imaginary axes on each side. The isometry sends the target and first gate to conjugations preserving the real coordinate. On the imaginary coordinates write the resulting actions as $Gv=(v_3,v_1,v_2)$ and $Uv=(v_2,-v_3,-v_1)$.
+
+Three distinct signed vertices on one great circle must have zero common real coordinate in this form. With nonzero common real coordinate, their affine plane of constant real part would meet their two-dimensional linear span in an affine line, which meets the sphere in at most two points. For a unit pure imaginary start $v$, the condition for a nondegenerate subdivision of the direct minor arc is
+
+$$
+Uv=\lambda v+\mu Gv,\qquad \lambda,\mu>0.
+$$
+
+Cases where $v=Gv$ give no positive subdivision. For distinct endpoints the positive span describes the interior minor arc exactly. In this normal form $\det(U-\lambda I-\mu G)=1-\lambda^3-\mu^3+\lambda\mu$. The condition therefore has the following parameterization. Choose $s\in(1,2]$, take $\lambda,\mu$ to be the two roots with sum $s$ and product $(s^3-1)/(3s+1)$ in either order, and take a unit real kernel vector of $U-\lambda I-\mu G$. The positivity of the roots follows from the product and discriminant $(4+s^2-s^3)/(3s+1)$. Necessity of $s>1$ follows from the norm of a positive combination of distinct unit endpoints. A fixed point of $G$ cannot be one of these kernel vectors since $\|Uv\|=1$ and $s>1$. The target is never antipodal to its input, as a native gate acts as a rotation of $2\pi/3$ on one plane and fixes the complementary plane.
+
+For example $v=(i-k)/\sqrt2$ has $Uv=v+Gv$. This is the midpoint of a direct $2\pi/3$ arc with two $\pi/3$ sublegs. For the negative-product factorization both gates are $G^{-1}$. The triple $(x,G^{-1}x,Gx)$ has equal pair distances. A nonzero such triple cannot give a subdivision, since subdivision requires one distance to equal the sum of the other two. A constant Hopf observation of the triple is still possible when the entire path lies in a fiber.
+
+### One native pilot separates every alias at every fixed Hopf axis
+
+Use the integer pilot $q=(0,1,1,4)$ of squared norm $18$, which is executable for every native address. Replay all 640 pairs of known endpoint and two-letter realization. In each case the normalized $3$ by $3$ Gram determinant of $x,y,z$ is positive, with minimum $2/243$. This rules out a shared signed great circle and hence a shared fixed-axis Hopf path under clock changes for every axis.
+
+The test has a lower bound independent of the Hopf axis. Write $m=\Im(z\bar x)$, using equal-norm integer representatives of $x,y,z$. At the corner $y$ and at the two leg midpoints use the representatives $p=y,\ x+y,\ y+z$. Form the real matrix $M$ with rows
+
+$$
+\frac{\Im(\bar p m p)}{|p|^2}-\frac{\Im(\bar x m x)}{|x|^2}.
+$$
+
+For any unit $g$, the three signed distances to the support plane of the direct Hopf path are the components of $Mg/|m|$. The same plane still contains the direct observation if it is constant. Each $M$ is invertible. The squared minimum of $\|Mg\|_\infty/|m|$ over unit $g$ is
+
+$$
+\frac{1}{|m|^2\max_{\sigma\in\{-1,1\}^3}\|M^{-1}\sigma\|^2}.
+$$
+
+Indeed the largest Euclidean norm in the inverse image of the unit cube is attained at one of its vertices. Exact rational enumeration gives the minimum $4/258635$ across the 640 cases. Thus one of these three points is at Euclidean distance at least $2/\sqrt{258635}$ from every point of the direct Hopf trace, irrespective of clock or common frame.
+
+### Finite readings when progress is unknown
+
+Use the fixed axis $i$ and the integer pilot $(1,2,4,17)$ for an experiment that takes only the two endpoint vectors as frame references. For equal-norm unit spinors define $m_{uv}=\Im(v\bar u)$, with $|m_{uv}|\le1$. The plane score for a sample $W$ on the Hopf sphere is $m_{uv}\cdot(W-H_i(u))$. On the $(u,v)$ track it vanishes. The exact replay gives the following simultaneous bounds over all native endpoint families.
+
+- The score magnitude of the two-letter corner in the direct plane is at least $2/775$.
+- The score magnitude of the direct midpoint in **each** allowed two-letter leg plane is at least $4/2015$.
+- The squared sine between the two common endpoint Hopf vectors is at least $1595529/23088025>1/16$.
+
+The last bound permits common-frame reconstruction from the ordered endpoint pair. Normalize the noisy first vector to get the first basis vector, normalize the component of the noisy second vector perpendicular to it to get the second, and take their cross product. For per-vector Euclidean error at most $\eta$ and true endpoint sine $\sigma\ge1/4$, the basis errors are at most $2\eta$, $6\eta/\sigma$, and their sum. In this estimated frame rotate each known plane normal and retain its known scalar offset. Every measured plane score then has error at most $53\eta$. The uniform true witness margin is at least $\delta=1/600$.
+
+Reject the direct route as soon as its plane score magnitude exceeds $\delta/2$. Reject the two-letter family if a reading has score magnitude above $\delta/2$ for all its leg planes. If $53\eta<\delta/4$, progressively finer dyadic time samples eventually reach a witness neighborhood by continuity, with no false rejection. This terminates for each individual continuous increasing clock. If the spinor speed is bounded by $V$, Hopf speed is at most $2V$. A uniform time mesh of spacing at most $\delta/(4V)$ then suffices by taking the nearest time to the witness. Arbitrarily flexible clocks give no uniform finite query budget at positive noise. Along the transcript where every queried interior time reports the start, both routes can stay within the noise tolerance until the last such time and then complete the remaining progress before the common terminal time.
+
+Each plane score with a nonzero normal can also be implemented by comparing the observed vector to the normal direction through the prime-two window pair. The calibrated additive offset is the same plane constant used above. Under the frozen RH input the window values agree with the paired critical-line spectral readings. The score therefore transfers the continuous geometric witness to the isolated prime power through the same invariant comparison. [Prime-window calibration](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
