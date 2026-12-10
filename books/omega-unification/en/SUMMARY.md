@@ -76,6 +76,7 @@
     - [C.7.2 Orthogonal Gate Paths and Endpoint Readouts](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
       - [Midpoint Reports with a Limited Endpoint Label](ch03-s04-s18-s01-midpoint-endpoint-label-budget.md)
       - [Exact Repair of a Native Six-Cycle](appendix-c-native-six-cycle-repair.md)
+      - [Rational Six-Cycle Denominator Frontiers](appendix-c-native-rational-denominator-frontiers.md)
     - [C.7.3 Three Exposures, Finite Spectral Windows and Clock Sharing](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
       - [Prime Weights in the Exact Fourth Moment](ch03-s04-s19-prime-four-zero-proper-powers.md)
     - [Reunion readouts for three-state populations](ch03-three-state-population-reunion.md)
