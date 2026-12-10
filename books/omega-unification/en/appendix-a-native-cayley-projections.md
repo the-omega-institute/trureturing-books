@@ -412,3 +412,127 @@ The half-turn contribution has coefficient $C_*$ as at the equal ratio. The equa
 For the two nonparallel modes that nearly coincide at equal height, write $F_e=\mathsf H_{ei,+}(a)\cdot\mathsf H_{ej,-}(t)$ with $e=\pm1$. Their gaps from $1/3$ at $w=s$ are $e x^5/6+x^6/3+O(x^7)$ and their $w$-derivatives are $-4e/3+O(x^2)$. The two analytic zero curves are $w_e=s+x^5/8+e x^6/4+O(x^7)$. In the window $|w-s|=O(x^5)$, the error equals $\frac12\min_e|w-w_e|(1+O(x^2))$ uniformly. This follows from the nonzero derivative, the two gradient norms $2/3+O(x^2)$, and the remainder quadratic in the cap radius. For the other two ordinary modes with vanishing cubic deviation near $\lambda_1=1/2$, the exact equations use $\mathsf H_{ei,-}(a),\mathsf H_{ej,-}(t)$ and the same required dot $1/3$. Their roots are $w=x+5x^5/4+e x^6/4+9x^7/4+9e x^8/8+O(x^9)$. The first-order cap and antiparallel comparisons exclude all additional equality curves in any fixed bounded $\lambda_1$ interval containing zero and one half in its interior. For positive turn the two right-direction choices use addresses $4290,78$ and $30,42$, respectively. For negative turn the right $i$ direction reverses and the terminal address is unchanged.
 
 At fixed continuous Cayley height ratio $\gamma_1/\gamma_2=\lambda_0$, one has $w=\lambda_0x-\lambda_0(1+\lambda_0^2)x^3/4+O(x^5)$. In particular the half and double ratios give projected coefficients $13/16$ of $x^4$ and $3/(4\sqrt2)$ of $x^3$, respectively. The two near-equal zero curves closest to $w=s$ have continuous height offsets $\gamma_2-\gamma_1=-1/(8\gamma_1^3)-e/(4\gamma_1^4)+O(\gamma_1^{-5})$. The other two have offset asymptotic to $-1/(2\gamma_1)$. The actual zero-height comparison uses the calibrated angles or windows in which the prescribed ordinates lie.
+
+## Finite resolution of Cayley zero ordinates {#cayley-zero-ordinate-spacing}
+
+Use the critical-line identity $\rho=1/2+i\gamma$. The ordinary Cayley readout $(\rho-1)/\rho$ is $C_{1/2}(\gamma)$, where $C_A(\gamma)=(i\gamma-A)/(i\gamma+A)$ for a calibrated scale $A>0$. For distinct positive ordinates $u,v$ its chord per unit of height is [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+$$
+\frac{|C_A(v)-C_A(u)|}{|v-u|}
+=\frac{2A}{\sqrt{A^2+u^2}\sqrt{A^2+v^2}}.
+$$
+
+For a finite list of distinct ordinates, the smallest chord is attained by successive entries in increasing order. Their images are ordered on an open semicircle, where the chord increases with angular separation. Bounded Euclidean error of radius $\eta$ permits every entry to be decoded exactly when the smallest chord exceeds $2\eta$. At equality or above that radius, the two error disks of a closest pair share a possible report.
+
+On the whole band $[T,B]$, the sharp lower chord gain is $2A/(A^2+B^2)$, approached by two ordinates tending to $B$. Its maximum over $A>0$ is $1/B$, attained at $A=B$. For a prescribed finite list, the adjacent chord for $u<v$ instead peaks at $A=\sqrt{uv}$, as differentiation gives a derivative with the sign of $u^2v^2-A^4$. Every such chord is strictly increasing and then strictly decreasing. At a strict interior point of any interval in $A$, all the adjacent chords exceed the smaller of their two endpoint values. The smallest adjacent chord has this same property, tends to zero at both ends of the positive $A$ axis, and therefore has a unique optimal scale within the range of the adjacent geometric means.
+
+For all sufficiently large $T$, the band $[T,4T]$ contains $\gg T\log T$ distinct simple critical-line ordinates. The simple-zero proportion $0.4058$ and the Riemann–von Mangoldt count give this since $N(T)/N(4T)\to1/4$. Two successive ordinates in that band have gap $O(1/\log T)$. At $A=1/2$ their chord is $O(1/(T^2\log T))$. At the band-calibrated scale $A=4T$, each chord gain is between $1/(4T)$ and $8/(17T)$, so any fixed pair gains a factor comparable to $T$ over the ordinary Cayley readout. The actual recovery threshold depends on the smallest ordinate gap in the list. [Simple-zero proportion, Theorem 1.1](https://arxiv.org/abs/1002.4127)
+
+### What can the native gates do to a Cayley scale? {#cayley-native-scale-obstruction}
+
+Use a signed spinor in the fixed plane $\operatorname{span}(1,i)$. A fixed word in the 64 native gates acts as $F(q)=Lq\overline R$ with Hurwitz units $L,R$. Put $z=C_{1/2}(\gamma)$ and $Z=C_{4T}(\gamma)$ for $T\le\gamma\le4T$. For $T\ge32$, the least possible worst-case signed chord error over all native words is
+
+$$
+\min_F\max_{T\le\gamma\le4T}\lVert F(z)-Z\rVert
+=\sqrt{2-\cos\theta_* -\sin\theta_*},
+\qquad \theta_*=2\arctan(1/(8T)).
+$$
+
+This tends to $1$. The single gate at address $30$ attains the bound. The error compares signed spinors in a common frame. [Native gate and address conventions](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+
+To prove it, maximize the least overlap. The columns $v=F(1)$ and $w=F(i)$ are either both signed coordinate units or both half units. Indeed $w=(LiL^{-1})v$, with $LiL^{-1}$ a signed coordinate axis. At $\gamma=4T$ the target is $i$, so a half-unit frame has overlap at most $(\cos\theta_*+\sin\theta_*)/2$. A coordinate frame with $v\ne i$ has overlap at most $\sin\theta_*$. With $v=i$, evaluate at $\gamma=T$, where $Z=(-15+8i)/17$. Using $w\perp v$ and $\sin(2\arctan(1/(2T)))\le1/T$ bounds the overlap there by $(8+15/T)/17<1/2$.
+
+Gate $30$ gives $v=(-1+i+j+k)/2$ and $w=(-1+i-j-k)/2$. Its overlap is $(\cos\theta+\sin\theta)(\cos\phi+\sin\phi)/2$, where $\theta=2\arctan(1/(2\gamma))$ and $\phi=2\arctan(\gamma/(4T))$. The first factor is at least $\cos\theta_*+\sin\theta_*$ since $0<\theta_*\le\theta\le\pi/4$. The second is at least one since $0<\phi\le\pi/2$. Both reach their lower values at the right end. With the critical-line input, Littlewood's zero count places actual ordinates within $O(1/\log\log T)$ of each band end on the inside. Both endpoint overlaps change by $O(1/(T\log\log T))$ uniformly over the finite group. Hence the optimal signed error restricted to actual ordinates is $1-1/(8T)+O(1/(T\log\log T))$. [Critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Zero ordinate spacing from Littlewood's remainder](appendix-a-window-cutoffs-and-path-memory.md)
+
+**A filter for a half-angle input.** If the input is supplied as the normalized ray $(1,r)$ with $r=1/(2\gamma)$, write $d=1/(8T)$. Apply the success operator $K=\operatorname{diag}(d,1)$. The successful ray is $(d,r)$, whose doubled-angle report is $C_{4T}(\gamma)$. On this plane the native conjugation $q\mapsto jq\bar j$ gives the sign operator $Z_0=\operatorname{diag}(1,-1)$. A coherent splitter and recombiner using branch weights $(1+d)/2$ for the identity and $(1-d)/2$ for the negative of $Z_0$ realize $K$ upon accepting the common path flag. These weights specify amplitudes after recombination. The success probability is $(d^2+r^2)/(1+r^2)$, with band minimum $2d^2/(1+d^2)$. This probability is pointwise maximal for an exact one-copy filter on the whole interval. Every success Kraus operator must send $(1,r)$ to the ray $(d,r)$. Equating the coefficients of the resulting quadratic collinearity identity forces each operator on the input plane to be proportional to $K$. The sum of the squared proportionality constants is at most one by the contraction inequality on $(0,1)$. Balanced splitting with $N$ equal paths can approximate $d$ within $1/N$. The doubled-angle chord change is at most $2|d-d'|/r\le16T/N$ for the rounded $d'$.
+
+**Exact conversion from full-angle copies.** Suppose the only height-dependent input is $n$ copies of the full-angle ray $C_{1/2}(\gamma)$. On $M$ distinct ordinates in this band, the minimum copy count for an exact conditional converter with positive probability at every label is $\lceil(M-1)/2\rceil$. Set $u=1/(2\gamma)$ and $k=8T$. For one success Kraus operator the two output coordinates, after clearing the input denominators, are polynomials $P_0,P_1$ of degree at most $2n$, homogeneous of degree $n$ in $(1-u^2,2u)$. Collinearity requires
+
+$$
+W(u)=2kuP_0(u)-(1-k^2u^2)P_1(u)=0 .
+$$
+
+An identically zero wedge cannot contribute to success. In signed circle coordinates $(x,y)$, the unnormalized targets of the antipodal inputs have coordinate vectors $((1-k^2)\pm(1+k^2)x,\pm2ky)$. They lie on distinct rays for $y\ne0$. The input tensor powers at antipodal points differ only by a scalar sign, forcing both outputs to vanish on the target plane there.
+
+If a nonzero $W$ has $2n+2$ band roots, it has full degree. Its constant term is $-P_1(0)$ and its leading coefficient is $k^2(-1)^nP_1(0)$. The root product is therefore $(-1)^{n+1}/k^2$. For even $n$ it is negative. For odd $n$ the product is at most $(4/k)^{2n+2}<1/k^2$, since $k>16$. Thus at most $2n+1$ band labels can share a nonzero exact branch with the required collinearity. Positive success forces the lower bound on $n$.
+
+For attainment, a single label permits constant preparation. For $n\ge1$, the wedge map is injective on pairs of degree-$n$ homogeneous forms by the antipodal argument. Its image has dimension $2n+2$, exactly the space of polynomials of degree at most $2n+2$ with coefficient at degree $2n+2$ equal to $(-1)^{n+1}k^2 W(0)$. Pad the specified inputs to $2n+1$ distinct band values $u_j$ and choose $W$ with these roots and one additional root
+
+$$
+r_* = \frac{(-1)^{n+1}}{k^2\prod_j u_j}.
+$$
+
+This polynomial lies in the image. Its extra root is positive for odd $n$. For even $n\ge2$ its magnitude is at least $k^{2n-1}/4^{2n+1}>k$ at $k\ge256$. Thus $W(-1/u_j)\ne0$ in both cases. Direct substitution gives $(k^2-1)(1+u^2)P_1(u)=W(u)+(-1)^n u^{2n+2}W(-1/u)$, so every prescribed output is nonzero. The corresponding linear map on the symmetric tensor space can be rescaled to a contraction. This attains exact conditional conversion at the stated copy count with arbitrary conditional operations and positive success probabilities that may be small. On actual distinct ordinates in $[T,4T]$, the minimum count has order $T\log T$.
+
+**One full-angle readout with a coherent reference.** Suppose the supplied state is instead $(\alpha,\beta x,\beta y)$ in an orthogonal direct sum, where $(x,y)$ is the signed full-angle spinor, $\alpha,\beta>0$, and $\alpha^2+\beta^2=1$. This preparation fixes the relative phase between the reference and the angle register. The map with rows $((1-k^2)/\alpha,(1+k^2)/\beta,0)$ and $(0,0,2k/\beta)$ gives the required affine numerator. Its operator norm is the length of the first row. Every exact success map on the continuum is proportional to this map on the supplied space. After multiplication by $1+u^2$, any output has two polynomials of degree at most two. Collinearity with the two coprime target polynomials $1-k^2u^2,2ku$ forces a constant multiplier. Thus all accepted branches share the contraction bound of the same map. Minimizing its norm over $\alpha,\beta$ gives $2k^2$ at $\alpha^2=(k^2-1)/(2k^2)$ by Cauchy–Schwarz. The optimal success probability at each height is $\bigl((k^{-2}+u^2)/(1+u^2)\bigr)^2$, with band minimum $\bigl(2/(k^2+1)\bigr)^2$. The contraction uses arbitrary calibrated conditional control on the direct sum.
+
+### The exact path count for a native coherent reference filter {#cayley-equal-native-paths}
+
+Prepare the coherent spinor $\alpha j+\beta(x+iy)$, where $x+iy=C_{1/2}(\gamma)$, $\alpha,\beta>0$, and $\alpha^2+\beta^2=1$. Split into $N$ equal paths, with $N$ a power of two. Apply a native word on each path, recombine at the equal-amplitude port, and accept the projection onto $\operatorname{span}(1,i)$. The projected amplitude is the corresponding block of the average of the $N$ native actions. The fixed projection can itself be realized as the mean of the identity and $q\mapsto iq\bar i$, using a separate two-path success port. Here $N$ counts paths before this projection.
+
+Let $k=8T$, $P=k^2-1$, $Q=k^2+1$, and $R=2k$. Exactness on the height band forces the projected matrix in columns $(j,1,i)$ to have first row $(-a,b,0)$ and second row $(0,0,c)$. The coefficients are positive up to a common sign, which can be absorbed into the output. By the polynomial collinearity argument above, they must satisfy
+
+$$
+a=\lambda P/\alpha,\qquad b=\lambda Q/\beta,\qquad c=\lambda R/\beta
+$$
+
+for some $\lambda>0$. Each native matrix is either a signed coordinate permutation or a matrix with every entry of modulus $1/2$. Consequently $a+b\le1$ by the triangle inequality on the two first-row coordinates. A zero in the projected block forces an even number of half-entry paths. All three coefficients must therefore be multiples of $1/N$.
+
+These conditions suffice. Use the identity, the conjugation by $s=(1+i+j+k)/2$ that sends $i$ to $j$ and $j$ to $k$, and right multiplication by $j$. In the chosen block their only entries are respectively $(b,c)=(1,1)$, $b=1$, and $a=1$. Use them with multiplicities $Nc,N(b-c),Na$. Here $0<c<b$ since $k>1$. To fill any remaining paths, replace a leaf $U$ by the two native leaves $sU$ and $\bar sU$, with multiplication on the left of the output. Their unnormalized sum is $U$ since $s+\bar s=1$. This adds one path while preserving the sum. Exact rational enumeration gives address words $(1,30030)$, $(30030)$ and $(1,390)$ for the three actions. [Native address convention](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+
+For fixed $\alpha,\beta$, exact conversion is possible precisely when the coefficient ratios are rational and the primitive positive integer triple $(a_0,b_0,c_0)$ on their ray satisfies $N\ge a_0+b_0$. The largest feasible triple is that primitive triple times $\lfloor N/(a_0+b_0)\rfloor/N$. For adjustable $\alpha,\beta$, write $R/Q=v/w$ in lowest terms. Exact conversion is possible precisely when $R/Q$ is rational and $N\ge w+1$. At fixed $N$, the best exact success uses $b=mw/N$, $c=mv/N$, $a=1-b$, where $1\le m\le\lfloor(N-1)/w\rfloor$. For each such $m$ the band minimum success is
+
+$$
+\frac{\bigl(4k^2/(k^2+1)\bigr)^2}{P^2/(1-b)^2+Q^2/b^2}.
+$$
+
+This follows by choosing $\alpha=\lambda P/a$, $\beta=\lambda Q/b$ and using the norm of the affine target numerator at $\gamma=4T$. For fixed $b$, taking $a=1-b$ maximizes success. For integral even $k$, $w=k^2+1$, so the least path count is the first power of two at least $k^2+2$. At $k=256$ it is $131{,}072$.
+
+With arbitrary convex weights the optimal signal coefficient is $b_*=Q^{2/3}/(P^{2/3}+Q^{2/3})$. The denominator of the success formula there is $(P^{2/3}+Q^{2/3})^3$. Dividing by the best arbitrary conditional success from the preceding construction gives a ratio tending to $1/2$ as $k\to\infty$. Even when $R/Q$ is rational, no finite power-of-two path count attains this convex optimum for $k>1$. Indeed saturation and optimality would give integer counts $A=Nb$, $B=Na$, $C=Nc$ with $A+B=N$, $0<B<A$ and $A^3-B^3=AC^2$. Each prime dividing $A$ would divide $B$, hence would divide $N$. It would follow that $A$ is a power of two and divides $B$, contradicting $0<B<A$.
+
+For an arbitrary real gain $k\ge256$ and $N\ge4k$, set $\rho=R/Q$. First round $\rho b_*N$ to the nearest integer $h$. Then round $h/\rho$ to the nearest integer $m$. Use $c=h/N$, $b=m/N$ and $a=1-b$. This gives $|c-\rho b|\le\rho/(2N)$ and $|b-b_*|\le1/(2\rho N)+1/(2N)$. In particular $1/4\le b\le3/4$ and $0<c<b$. Adjust the reference amplitudes with $a,b$ so only the imaginary coordinate differs from the intended affine output. The perturbation before normalization is at most $8/(k^2N)$ because $|y|\le8/k$. The intended amplitude has norm at least $3/(8k^2)$ by $Q-Px\ge3$ and the formula for $\lambda$. Thus the uniform conditional chord error is at most $44/N$. At rational $R/Q$, choosing the nearest feasible exact $b=mw/N$ instead preserves exact output. For $N\ge4w$ its relative loss in minimum success is $O((w/N)^2)$ by the vanishing first derivative at $b_*$ and the uniform second-derivative bound for the denominator divided by $k^4$.
+
+The increased conditional chord has a preparation cost. For two heights with separation $\Delta$ in the band, let $A_1,A_2$ be their unnormalized success vectors and record every failure as the same flag. The root fidelity $F$ of the two resulting states satisfies
+
+$$
+1-F=\frac12\left(\|A_1-A_2\|^2+
+\left|\sqrt{1-\|A_1\|^2}-\sqrt{1-\|A_2\|^2}\right|^2\right).
+$$
+
+The target rays occupy an arc shorter than a right angle, so their overlap is positive and the success term in the fidelity is $\langle A_1,A_2\rangle$. For an exact filter with $\lambda$ comparable to $k^{-2}$, $\|A_1-A_2\|$ is comparable to $\Delta/T^3$. Indeed the differences in $(x,y)$ have respective orders $\Delta/T^3$ and $\Delta/T^2$, and the output multiplies them by $\lambda Q$ and $\lambda R$. The failure contribution is bounded by a constant times the squared success-vector difference. Hence $1-F$ has order $\Delta^2/T^6$. The pure input states before filtering have root fidelity deficit of order $\Delta^2/T^4$, since $\beta$ stays bounded away from zero and the raw Cayley angle difference has order $\Delta/T^2$. Fidelity multiplies across independent preparations. The fidelity and trace-distance inequalities then give fixed-error binary discrimination costs of order $T^6/\Delta^2$ with the success output and common failure flag, and $T^4/\Delta^2$ with access to the original pure states.
+
+Keep the entire failure amplitude coherent within its flag. The filter is an isometry followed by the two flag projections. The failure inner product is the input inner product minus $\langle A_1,A_2\rangle$. This is positive for large $T$, since the source overlap tends to one uniformly and $\|A_j\|=O(T^{-2})$. The root fidelity of the two flag blocks is now exactly the input overlap. Thus the preparation exponent is recovered with access to the retained carrier.
+
+There is also a native readout attaining that exponent. On the failure flag, reverse the path circuit and accept its initial path ancilla state. If $K$ is the success block, this return has amplitude $(I-K^*K)\psi$ for input $\psi$. This follows by inserting the coherent failure projector into the isometry and its adjoint. Project the returned spinor onto $s=(1+i+j+k)/2$ by left multiplication by $\bar s$ followed by the scalar-port readout. In the saturated palette the joint probability of failure, ancilla return and the scalar click is the square of
+
+$$
+\frac{\alpha+\beta x+\beta(1-c^2)y+(a-b)\lambda(Qx-P)}2 .
+$$
+
+The amplitude is bounded away from zero. Its derivative in $\gamma$ is negative and of order $T^{-2}$ uniformly on the band. The $y$ term has this derivative and the derivative of the remaining terms is $O(T^{-3})$. Bernoulli observations of this joint event therefore distinguish heights separated by $\Delta$ in $O(T^4/\Delta^2)$ trials at fixed error. The inverse path circuit uses the same native group, and the single failure flag must preserve coherence between its different path outcomes.
+
+### One classical failure bit preserves the height resolution {#cayley-walsh-failure-port}
+
+Use the same saturated equal-path filter and retain the whole output of the balanced Hadamard recombiner until the port is detected. Label its $N=2^d$ paths by binary strings $\ell$. The amplitude at port $t$ is $N^{-1}\sum_\ell(-1)^{t\cdot\ell}U_\ell\psi$, where $U_\ell$ is the word on path $\ell$ and $\psi=\alpha j+\beta(x+iy)$. The successful ray still comes from port zero and its planar projection. A permutation of path assignments leaves that port unchanged.
+
+Choose a nonzero port $t$ along one register bit. Pair paths that differ in that bit. Arrange as many pairs as possible with the cycle $D=\operatorname{Ad}_s$ on the positive leaf of the Walsh character and right multiplication $J$ by $j$ on the negative leaf. Pair the remaining paths with identical words apart from at most one mixed pair. Let $m$ be the number of $D,J$ pairs. The chosen port has amplitude
+
+$$
+\frac mN(D-J)\psi+\frac1N E\psi,
+$$
+
+where $E$ is zero or the signed difference of the two leftover words. For $\lambda$ comparable to $k^{-2}$, the saturated multiplicities of $D$ and $J$ are each bounded below by a fixed fraction of $N$. Indeed $a,b$ are bounded below and $c/b=2k/(1+k^2)$ tends to zero. Thus $m/N$ is bounded below.
+
+In the quaternion coordinates of these words the overlap is
+
+$$
+\langle D\psi,J\psi\rangle=-\alpha\beta x+\beta^2xy+\alpha\beta y .
+$$
+
+Its derivative in $\gamma$ is negative of order $T^{-2}$, from $y'=-\Theta(T^{-2})$, $x'=O(T^{-3})$, and the positive coefficient $\beta^2x+\alpha\beta$. The selected port probability is the squared norm of its amplitude, so its derivative is positive of order $T^{-2}$. The leftover changes this derivative by $O(1/(NT^2))$, using $\|E\|\le2$ and $\|\psi'\|=O(T^{-2})$. Reporting whether a failure occurred at this port suffices for fixed-error discrimination at the raw-input cost $\Theta(T^4/\Delta^2)$ for two heights separated by $\Delta$. The statistic may also be conditioned on failure, since the success probability has derivative $O(T^{-5})$ and is $O(T^{-4})$. The lower bound for the raw input applies by data processing.
+
+Two classical failure labels are necessary and sufficient in the model that retains the calibrated success state and discards the failed spinors. With a single failure label the preceding fidelity calculation gives preparation cost $\Theta(T^6/\Delta^2)$. With two labels the detector records one bit per failure. For $k=256$ and $N=131{,}072$, take $m=65{,}025$. The remaining $512$ identity paths and $510$ right-$j$ paths form identical-word pairs. The selected port probability is exactly $(65025/131072)^2(2+x-xy-y)$, while the calibrated ray and success probability agree with the earlier circuit.
+
+The bit can also attain the raw-input Fisher information asymptotically. Take $k$ a power of two, $N=2k^2$, $\alpha=\beta=1/\sqrt2$, and write $S=\operatorname{Ad}_j$. Use four native words $U,V,US,VS$, with chronological addresses $(13,30030),(5,286),(7,35),(455,455)$ respectively. Both $U,V$ send $i$ to $s$. In the first row their coordinates on $(1,j)$ are $(1/2,-1/2)$. The second rows on those columns are $(-1/2,-1/2)$ and $(1/2,1/2)$ respectively. Since $S$ fixes $1,j$ and negates $i$, an equal block of four such paths has projected coefficients $a=b=1/2$, $c=0$. Assigning its first two paths positive Walsh signs and its last two negative signs gives the chosen port amplitude $\beta y s$ per unit block weight.
+
+Use $k(k-2)/2$ such blocks and fill the remaining $4k$ paths with $2k$ identity paths, one $D$ and $2k-1$ copies of $J$. Put the leftover $D,J$ pair on opposite signs and all other remaining paths in identical-word pairs. The zero port then has projected coefficients $a=(k^2-1)/N$, $b=(k^2+1)/N$, $c=2k/N$, giving the exact scaled ray and the same success as the three-word construction. The selected failure port has amplitude $\sigma\beta y s+H/N$, where $\sigma=1-2/k$ and $H=(D-J)\psi$. Directly $\langle s,H\rangle=\alpha$, so the squared norm is $p=L^2+W$ for $L=\sigma\beta y+\alpha/N$, $W=\|H-\alpha s\|^2/N^2$. With $\theta$ the input angle, $L=\Theta(k^{-1})$, $L'=\sigma\beta\cos\theta$, and $W,W'=O(k^{-4})$ uniformly on the band. The bit's Fisher information $(p')^2/[p(1-p)]$ divided by the input pure-state quantum Fisher information $4\beta^2$ is therefore $\sigma^2+O(k^{-2})=1-4/k+O(k^{-2})$. Under reparametrization by height the same ratio applies. The proof uses the exact rational gate matrices.
