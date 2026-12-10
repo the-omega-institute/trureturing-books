@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "59f5f1f5ffd5209b6a422d3a45e927ae9af6dfb5",
-  "pinned_at": "2026-12-10T01:34:11Z",
+  "commit": "695e5e06d097642428557ec72636e1737e4e7b31",
+  "pinned_at": "2026-12-10T02:23:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18364,8 +18364,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_frame_invariant",
       "kind": "theorem",
-      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
-      "line": 69,
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 73,
       "signature": "theorem address_masses_frame_invariant (ρ : StateMatrix) (p : Equiv.Perm Corner) (k : Slot) : addressMass (ρ.submatrix (transport p) (transport p)) k = addressMass ρ k",
       "axioms": [
         "Classical.choice",
@@ -18377,9 +18377,35 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_normalize",
       "kind": "theorem",
-      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
-      "line": 63,
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 67,
       "signature": "theorem address_masses_normalize (ρ : StateMatrix) (nonzero : denominator ρ ≠ 0) : (∑ k, addressMass ρ k) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.combine_transport": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.combine_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 50,
+      "signature": "theorem combine_transport (w : Cell → ℝ) (p : Equiv.Perm Corner) (k : Slot) : combine (w ∘ bothPorts p) k = combine w k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.six_masses_affine_span": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.six_masses_affine_span",
+      "kind": "theorem",
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 198,
+      "signature": "theorem six_masses_affine_span : let sample : Slot → Slot → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
