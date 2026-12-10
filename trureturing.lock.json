@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f4c8ee622ec874cbeb23e96ca81796119e63592f",
-  "pinned_at": "2026-12-10T02:25:55Z",
+  "pinned_at": "2026-12-10T03:01:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18380,6 +18380,32 @@
       "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
       "line": 67,
       "signature": "theorem address_masses_normalize (ρ : StateMatrix) (nonzero : denominator ρ ≠ 0) : (∑ k, addressMass ρ k) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.combine_transport": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.combine_transport",
+      "kind": "theorem",
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 50,
+      "signature": "theorem combine_transport (w : Cell → ℝ) (p : Equiv.Perm Corner) (k : Slot) : combine (w ∘ bothPorts p) k = combine w k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.six_masses_affine_span": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.six_masses_affine_span",
+      "kind": "theorem",
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 198,
+      "signature": "theorem six_masses_affine_span : let sample : Slot → Slot → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
