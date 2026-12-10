@@ -266,6 +266,32 @@ The affine dependence on $q$ gives $G_\eta=G_{\eta_0}+\delta(\eta)B$, with $B=G_
 
 The convergence is for each fixed scale, including $t=1$, and each fixed interior share. The coefficient measures the response to the signed phase defect at that scale.
 
+The exact fixed-scale rate also has a small-scale counterpart. In this regime the critical ratio tends to the lower endpoint, so the Hessian must be controlled on the interval between the critical and minimizing ratios.
+
+::: {.theorem #thm-app-m-nyman-joint-saturation-curvature title="Joint small-scale and saturation curvature limit" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature"}
+Fix $\gamma>0$. Take sequences of scales $0<t_n\le1$ with $t_n\to0$, tolerance ratios $0<\eta_n\le1$, and shares $0<p_n<1$. Put
+$$
+v_n=\sqrt{(1-\sqrt{1-t_n})/2},\qquad \delta_n=1-\eta_n^3K(v_n).
+$$
+Suppose $\delta_n\to0$. For each $n$ and each interior share $r$, choose any minimizing design over $0<x<y\le1$ at scale $t_n$ and tolerances $(\gamma\eta_n^3r,\gamma\eta_n^3(1-r),\gamma)$. Write $m_n(r)$ for the attained minimum of the original weighted inverse cost. There exist real sequences $A_v(n)\to8/27$ and $A_t(n)\to1/432$ such that for all sufficiently large $n$,
+$$
+-m_n''(p_n)
+=\gamma v_n^7\delta_n^2 A_v(n)
+=\gamma t_n^{7/2}\delta_n^2 A_t(n).
+$$
+In the share derivative, the scale and tolerance ratio are fixed at their values for that index.
+:::
+
+::: proof
+Write $X_n$ for the minimizing inner ratio, $c_n=v_n/(1+v_n)$ for the critical ratio, $E_n$ for the outer endpoint cost in ratio coordinates at share $p_n$, and $d_n(x)=\mathrm{discount}(t_n,x)$ for the same-design discount in those coordinates. The threshold formula gives $v_n^3 K(v_n)\to2$, so $\eta_n^3/v_n^3\to1/2$. The uniform minimizing-ratio estimate gives $X_n/v_n\to1$, and $c_n/v_n\to1$ by definition.
+
+For any sequence of points on the segment between $X_n$ and $c_n$, division of the point by $v_n$ tends to one. On this segment the explicit second derivative formulas give $v_n E_n''/\gamma\to24$ and $v_n d_n''\to16$. The first limit comes from the term $6/x^4$ in the second derivative of the reciprocal factor, multiplied by the inner tolerance and the coefficient $8-2t_n$. The second comes from $(8-2t_n)t_n/(2x^3)$. The remaining terms vanish with the stated normalizations.
+
+The endpoint gradients are $E_n'(X_n)=0$ and $E_n'(c_n)=C_n\delta_n$, where $C_n/\gamma\to8$. Also $d_n'(c_n)=0$. The exact secant identities give $X_n-c_n=v_n\delta_n B_n$ and $d_n'(X_n)=\delta_n S_n$ eventually, with $B_n\to-1/3$ and $S_n\to-16/3$. At coincident endpoints, the secant identity holds at the common point. Stationarity cancels the change of depth coordinate in the curvature formula, so the first coefficient is $(1/2)^2(16/3)^2/24$. The identity $t_n=4v_n^2(1-v_n^2)$ gives the second coefficient. The full proof is checked by the Lean kernel.
+:::
+
+The factorization applies even if the sequence hits the tie infinitely often. If $\delta_n$ is eventually nonzero, cancelling $\delta_n^2$ gives the quotient limits under the two normalizations. No bound on the speed of approach relative to $t_n$ is needed. The shares may vary throughout the open unit interval.
+
 ### Sharp cost gain from transferring tolerance
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="Sharp uniform gain in the original weighted cost" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}
