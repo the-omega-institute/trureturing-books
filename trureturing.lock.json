@@ -38374,6 +38374,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16",
+      "kind": "theorem",
+      "statement_id": "sha256:4ac70fb10c49218e59551d528954951159128045acaec21fcc9f0484a70f74e9",
+      "line": 604,
+      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le",
