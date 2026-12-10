@@ -146,3 +146,24 @@ uniformly in \(t\in\mathbb R\). The limiting spectral bin, side and logarithmic 
 For a real polynomial \(p\), the one-side depth band at distance between \(q\) and \(2q\) from the endpoint, with \(q\to0\) and \(Aq\to\infty\), has limiting unnormalized mass \((\log 2)/(4\pi^2)\int_0^1p(s)^2\,ds\). To identify this coefficient, take the polynomial \(-s(1-s)p(s)^2\) in the fixed-polynomial compression trace formula. The same trace formula for arbitrary polynomial weights shows that the positive spectral measures \(J\mapsto\operatorname{Tr}(E_2\mathbf1_J(B))/\log A\) converge weakly to \(ds/(2\pi^2)\). Their limiting mass at interval boundaries is zero. Continuous cutoffs near those boundaries and the Hilbert–Schmidt product estimate extend the uniform depth limit to each sharp spectral bin.
 
 The same joint limit holds for the signed pairing obtained with \(E_r/\operatorname{Tr}(E_r)\). For any bounded real function of the finite spectral bin, side and depth, of absolute value at most one, its corresponding sequential measurement operator is a contraction. The [frozen trace-pairing inequality](appendix-h-gaussian-airy-operator.md#thm-ou-gaussian-tail-airy-trace-pairing) bounds the discrepancy between the signed record and the prepared-state record by \(2\|E_r-H_r\|_1/\operatorname{Tr}(E_r)=o(1)\), uniformly over these functions. [Full written proof of the joint law](https://github.com/the-omega-institute/trureturing-books/issues/9721#issuecomment-7593310926)
+
+## Full variation of the binned record {#sec-ou-gaussian-tail-depth-variation}
+
+For the same fixed finite spectral partition, the preceding joint limit holds in full variation norm, defined by \(\|\nu\|_{\mathrm{var}}=\sup_{|f|\le1}|\int f\,d\nu|\) over bounded measurable real tests. Write \(\mathbb P_A\) for the record of the prepared positive proxy, and \(\mathbb S_A\) for the signed record of the normalized power defect. The limiting product record \(\Pi\) has sections
+\[
+\Pi(k,\varepsilon,V)=\frac{\int_{J_k}h_r(s)\,ds}{2c_r}\,|V\cap[0,1]|,
+\]
+where \(|\cdot|\) denotes Lebesgue measure. Then
+\[
+\|\mathbb P_A-\Pi\|_{\mathrm{var}}\to0,
+\qquad \|\mathbb S_A-\Pi\|_{\mathrm{var}}\to0.
+\]
+In particular both limits control every bounded depth test, even if the test depends on \(A\).
+
+In the rescaled half-line model, the local trace measure of the crossing operator weighted by a real polynomial \(p\) is invariant under positive dilations. Passing to the logarithm turns it into a translation-invariant locally finite measure. Its density in the inward coordinate \(x\) is
+\[
+\frac{1}{4\pi^2}\left(\int_0^1p(s)^2\,ds\right)\frac{dx}{x}.
+\]
+The whole localized crossing operator converges in Hilbert–Schmidt norm on each rescaled band. Its Gram operator therefore converges in trace norm, controlling all measurable subsets of the band. Summing these bounds over the interior depth bands, controlling the remaining tails by their total mass, and applying the spectral cutoff approximation proves the variation limit.
+
+There is an exact obstruction to replacing the fixed bins by individual spectral values. The finite-width compressed operator is compact, so the exact spectral readout has countable support. Its continuous limiting spectral density assigns that support zero mass. The unbinned record and the continuous product measure have full variation distance \(2\) at every finite width where the normalized record is defined. The same value holds for the signed defect record because each individual eigenspace compression of the defect is positive by scalar spectral Jensen. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9735#issuecomment-7595197984)

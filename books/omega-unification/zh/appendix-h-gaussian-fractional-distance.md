@@ -146,3 +146,24 @@ c_r=\int_0^1 h_r(s)\,ds .
 对实系数多项式 \(p\)，在 \(q\to0\)、\(Aq\to\infty\) 时，单侧距端点 \(q\) 至 \(2q\) 的深度条带的未归一化质量趋于 \((\log 2)/(4\pi^2)\int_0^1p(s)^2\,ds\)。将多项式 \(-s(1-s)p(s)^2\) 代入固定多项式的压缩迹公式，即可确定该系数。对任意多项式权重应用同一迹公式可知，正谱测度 \(J\mapsto\operatorname{Tr}(E_2\mathbf1_J(B))/\log A\) 弱收敛到 \(ds/(2\pi^2)\)，其极限在区间端点处的质量为零。利用端点附近的连续截断和 Hilbert–Schmidt 乘积估计，可将一致深度极限推广至每个精确的谱区间。
 
 以 \(E_r/\operatorname{Tr}(E_r)\) 作有符号迹配对，得到相同的联合极限。对谱区间、侧别和深度的任意绝对值不超过一的有界实函数，相应的顺序测量算子的算子范数不超过一。根据[已冻结的迹配对不等式](appendix-h-gaussian-airy-operator.md#thm-ou-gaussian-tail-airy-trace-pairing)，有符号读出与制备态读出之间的差至多为 \(2\|E_r-H_r\|_1/\operatorname{Tr}(E_r)=o(1)\)，并且对上述函数一致成立。[联合分布的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9721#issuecomment-7593310926)
+
+## 分箱记录的全变差极限 {#sec-ou-gaussian-tail-depth-variation}
+
+对相同的固定有限谱区间划分，上一节的联合极限可以加强为全变差范数收敛。这里 \(\|\nu\|_{\mathrm{var}}=\sup_{|f|\le1}|\int f\,d\nu|\)，上确界取遍相应的有界可测实函数。记正逼近制备态的记录为 \(\mathbb P_A\)，归一化幂亏损的有符号记录为 \(\mathbb S_A\)。极限乘积记录 \(\Pi\) 的各分量为
+\[
+\Pi(k,\varepsilon,V)=\frac{\int_{J_k}h_r(s)\,ds}{2c_r}\,|V\cap[0,1]|,
+\]
+其中 \(|\cdot|\) 为 Lebesgue 测度。则
+\[
+\|\mathbb P_A-\Pi\|_{\mathrm{var}}\to0,
+\qquad \|\mathbb S_A-\Pi\|_{\mathrm{var}}\to0.
+\]
+因此，即使深度测试函数随 \(A\) 变化，该极限也控制每个有界测试。
+
+在重新缩放的半直线模型中，实系数多项式 \(p\) 加权的越窗算子的局部迹测度在正伸缩下不变。取对数便得到平移不变的局部有限测度。用向内坐标 \(x\) 表示，其密度为
+\[
+\frac{1}{4\pi^2}\left(\int_0^1p(s)^2\,ds\right)\frac{dx}{x}.
+\]
+每个缩放条带内的整个局部越窗算子在 Hilbert–Schmidt 范数下收敛，因此其 Gram 算子在迹范数下收敛，并控制条带内所有可测子集。对内部深度条带求和，以总质量控制剩余部分，再应用谱截断逼近，就得到全变差极限。
+
+若将固定分箱换成逐个谱值的测量，则出现一个精确的阻碍。有限窗的压缩算子是紧算子，因而精确谱读出只有可数支撑。连续的极限谱密度在该支撑上的质量为零。在归一化记录有定义的每个有限宽度上，逐个谱值的记录与连续乘积测度的全变差距离均为 \(2\)。对有符号亏损记录也成立，因为标量谱 Jensen 不等式保证每个单独特征空间上的亏损压缩非负。[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9735#issuecomment-7595197984)
