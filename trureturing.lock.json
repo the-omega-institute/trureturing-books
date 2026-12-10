@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f24f20862d7b8215edc8e88094b262bfef3c2d21",
-  "pinned_at": "2026-12-10T10:46:10Z",
+  "commit": "5eee6614154c8f991ff0c6ae28e8811a147f0da2",
+  "pinned_at": "2026-12-10T11:25:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,7 +2553,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturation",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturation.weighted_anchor_share_saturation",
       "kind": "theorem",
-      "statement_id": "sha256:ab58719948c44139e36ce74f6ad51f8f16a9b0c247d5e32f12a2ba0e1e56fc91",
+      "statement_id": "sha256:5219e5c34eb7b26e0e8bde98392c51fc8c85d96f94bd5ce58382be768065c9ab",
       "line": 648,
       "signature": "theorem weighted_anchor_share_saturation : anchorShareSaturationTolerance ∈ Ioo (0 : ℝ) 1 ∧ ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → let cost",
       "axioms": [
@@ -18431,8 +18431,8 @@
       "module": "D5/S3/Geometry/Rotations/TwoAxisPaidRotation",
       "name": "D5.S3.Geometry.Rotations.TwoAxisPaidRotation.aba_iff",
       "kind": "theorem",
-      "statement_id": "sha256:cf4a1cd0c78593a4ae99d7d5f0e74272d6389404fdc0ca9305bbd29a349236f5",
-      "line": 170,
+      "statement_id": "sha256:b6c991a75fa2c7a64efd106151b590d8f43cd493b6cbb1dbdd43a12e591e96c2",
+      "line": 152,
       "signature": "theorem aba_iff {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : ⟪a, b⟫_ℝ ^ 2 < 1) (R : Orthogonal) (hR : determinant R = 1) : (∃ T S U : Orthogonal, T ∈ axisCircle a ∧ S ∈ axisCircle b ∧ U ∈ axisCircle a ∧ T * S * U = R) ↔ 2 * ⟪a, b⟫_ℝ ^ 2 - 1 ≤ ⟪a, R a⟫_ℝ",
       "axioms": [
         "Classical.choice",
@@ -18444,9 +18444,35 @@
       "module": "D5/S3/Geometry/Rotations/TwoAxisPaidRotation",
       "name": "D5.S3.Geometry.Rotations.TwoAxisPaidRotation.second_axis_count",
       "kind": "theorem",
-      "statement_id": "sha256:cf4a1cd0c78593a4ae99d7d5f0e74272d6389404fdc0ca9305bbd29a349236f5",
-      "line": 287,
+      "statement_id": "sha256:b6c991a75fa2c7a64efd106151b590d8f43cd493b6cbb1dbdd43a12e591e96c2",
+      "line": 269,
       "signature": "theorem second_axis_count {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : ⟪a, b⟫_ℝ ^ 2 < 1) (R : Orthogonal) (hR : determinant R = 1) : let n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff": {
+      "module": "D5/S3/Geometry/Rotations/TwoAxisUniformRotation",
+      "name": "D5.S3.Geometry.Rotations.TwoAxisUniformRotation.alternating_schedule_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5d6ed740dbb9bc1dadffe863f7bba9f28b8bb34ba07534983ab7f36708f4a779",
+      "line": 118,
+      "signature": "theorem alternating_schedule_iff {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hd : angle a b ≤ π / 2) (length : ℕ) (R : Orthogonal) (hR : determinant R = 1) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/TwoAxisUniformRotation.uniform_word_length": {
+      "module": "D5/S3/Geometry/Rotations/TwoAxisUniformRotation",
+      "name": "D5.S3.Geometry.Rotations.TwoAxisUniformRotation.uniform_word_length",
+      "kind": "theorem",
+      "statement_id": "sha256:5d6ed740dbb9bc1dadffe863f7bba9f28b8bb34ba07534983ab7f36708f4a779",
+      "line": 330,
+      "signature": "theorem uniform_word_length {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hd₀ : 0 < angle a b) (hd : angle a b ≤ π / 2) : let d",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18470,24 +18496,24 @@
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.moving_axis_invariance",
       "kind": "theorem",
-      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
-      "line": 369,
+      "statement_id": "sha256:59e6d10a35f7d1cd552a0717c1aae17583b0d0b8795d7834911991fe271eb91d",
+      "line": 374,
       "signature": "theorem moving_axis_invariance {Y : Type*} (F : (Space × Space) → Y) (p : Space × Space) (a b : Space) (hab : ⟪a, b⟫_ℝ ^ 2 < ‖a‖ ^ 2 * ‖b‖ ^ 2) (hlocal : ∀ (O : Orthogonal), determinant O = 1 → ∀ (T : Orthogonal), (T ∈ axisCircle (O a) ∨ T ∈ axisCircle (O b)) → F (rotatePair T (rotatePair O p)) = F (rotatePair O p)) (R : Orthogonal) (hR : determinant R = 1) : F (rotatePair R p) = F p"
     },
     "D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word": {
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.two_axis_finite_word",
       "kind": "theorem",
-      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
-      "line": 327,
+      "statement_id": "sha256:59e6d10a35f7d1cd552a0717c1aae17583b0d0b8795d7834911991fe271eb91d",
+      "line": 332,
       "signature": "theorem two_axis_finite_word (a b : Space) (hab : ⟪a, b⟫_ℝ ^ 2 < ‖a‖ ^ 2 * ‖b‖ ^ 2) (R : Orthogonal) (hR : determinant R = 1) : ∃ l : List Orthogonal, IsAxisWord a b l ∧ l.prod = R"
     },
     "D5/S3/Geometry/TwoAxisFiniteRotation.unit_perpendicular_pair": {
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.unit_perpendicular_pair",
       "kind": "theorem",
-      "statement_id": "sha256:5fd974e38cefc2096e77ae5725aec971a16a0367a67a6e2af7947f6259426b6a",
-      "line": 120,
+      "statement_id": "sha256:59e6d10a35f7d1cd552a0717c1aae17583b0d0b8795d7834911991fe271eb91d",
+      "line": 131,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
     "D5/S3/Geometry/UnitQuaternions/AlternatingAddressCommutant.alternating_commutes_iff": {
@@ -23044,8 +23070,8 @@
       "module": "D5/S3/Quantum/AURICOmega/Klein64OctantFixedFrames/RealCompositionCompression",
       "name": "D5.S3.Quantum.AURICOmega.Klein64OctantFixedFrames.RealCompositionCompression.sharp_compression_purity",
       "kind": "theorem",
-      "statement_id": "sha256:aa3f78ac348eb5c704cd88396897617257145938442ca75110d34160bd82d7c0",
-      "line": 247,
+      "statement_id": "sha256:e8a5b6d4da5f829c58a5a369e91d2a82eb2009e5fd8e1a127525be09f19cecb9",
+      "line": 249,
       "signature": "theorem sharp_compression_purity : IsGreatest {q : ℝ | ∃ G : Factor, NormComposing G ∧ ((compression G) * (compression G)).trace = q} (89 / 625)",
       "axioms": [
         "Classical.choice",
