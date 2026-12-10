@@ -197,3 +197,28 @@ D_n=PS^nP-(PSP)^nP,\qquad
 \|FMTMF-MFTFM\|_1=o(1).
 \]
 以 \(T=E_r/\operatorname{Tr}E_r\) 作有符号输入时也成立。分支算子保留各自的结果权重。[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9747#issuecomment-7596609215)
+
+## 不读取谱区间测量结果时的态扰动 {#sec-ou-gaussian-tail-unread-spectral-pinching}
+
+将 \([0,1]\) 划分为 \(m_A\) 个不交区间 \(J_k\)，令 \(F_k=\mathbf1_{J_k}(B)\)。读出所属区间后丢弃测量结果，对算子的作用是 \(\Pi_A(X)=\sum_k F_k X F_k\)。此映射保持迹并压缩迹范数，且精确保留 \(B\) 的谱边缘分布。
+
+记 \(T_2=E_2/\operatorname{Tr}E_2\)、\(\nu_A(J)=\operatorname{Tr}(T_2\mathbf1_J(B))\)，并定义
+\[
+d_A=\sup_{0\le s\le1}|\nu_A([0,s])-s|,\qquad
+\epsilon_A=\|[B,T_2]\|_1.
+\]
+前面的谱测度极限给出 \(d_A\to0\)，越窗核差的 Hilbert–Schmidt 界给出 \(\epsilon_A=O((\log A)^{-1/2})\)。令 \(N_\delta\) 为所有区间端点及 \(0,1\) 的闭 \(\delta\) 邻域在 \([0,1]\) 中的并集。书面证明得到常数 \(M<\infty\)，使每个 \(\delta>0\) 均满足
+\[
+\|\Pi_A(T_2)-T_2\|_1\le 4\sqrt{\nu_A(N_\delta)}+2M\epsilon_A/\delta.
+\]
+对 \(e^{itB}T_2e^{-itB}\) 作频域支撑受限的正概率平均，可去掉谱间距超过 \(\delta\) 的矩阵元，代价至多 \(M\epsilon_A/\delta\)。再移去所有端点邻域的谱投影，剩余不同区间之间的矩阵元为零。Hilbert–Schmidt 乘积界控制移去端点邻域所造成的迹范数误差。
+
+由 \(\nu_A(N_\delta)\le\min\{1,2(2m_A+2)(\delta+d_A)\}\)，只要 \(m_A=o(\sqrt{\log A})\) 且 \(m_A d_A\to0\)，上述迹范数趋于零，且与端点的选择无关。特别地，任意固定数量的谱区间均可随 \(A\) 移动。因 \(h_r(B)^{1/2}\) 与所有谱投影交换，正逼近态 \(H_r/\operatorname{Tr}H_r\) 也有此性质。再由 \(\|E_r-H_r\|_1=o(\log A)\) 及迹范数压缩性，结论推广到有符号算子 \(E_r/\operatorname{Tr}E_r\)（固定 \(r>2\)）。
+
+原来的两宽度态差满足
+\[
+\|\Pi_A(\sigma_r-\rho_r)-(\sigma_r-\rho_r)\|_1=o(\log A/A),
+\]
+因为 \(\Pi_A\) 精确固定 \(B^r\)，而 \(\operatorname{Tr}(PK_A^rP)=A/(2\pi r)\)。因此原有迹距离及端点条带测量的领先系数保持不变。
+
+对于抽象的近似交换态和连续极限谱测度，任意精细谱划分会有实质障碍。取 \(2n\) 个均匀中点谱值，将每对相邻基向量的等权叠加态以权重 \(1/n\) 混合。交换子的迹范数为 \(1/(2n)\)，谱累积分布误差为 \(1/(4n)\)。把每对拆成两个区间会造成恰为 \(1\) 的迹范数扰动。对二进制细分序列，固定的两个 Borel 集也能拆开这些对。此反例确定了抽象前提的适用边界。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9785#issuecomment-7601891289)

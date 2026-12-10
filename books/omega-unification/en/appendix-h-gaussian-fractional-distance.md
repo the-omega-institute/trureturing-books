@@ -197,3 +197,28 @@ Using the Gram operators of \(XMF\) and \(XFM\), the trace-norm bound on Hilbert
 \|FMTMF-MFTFM\|_1=o(1).
 \]
 This also holds with \(T=E_r/\operatorname{Tr}E_r\) as a signed input. The branch operators retain their outcome weights. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9747#issuecomment-7596609215)
+
+## Disturbance when the spectral outcome is discarded {#sec-ou-gaussian-tail-unread-spectral-pinching}
+
+Partition \([0,1]\) into \(m_A\) disjoint intervals \(J_k\) and put \(F_k=\mathbf1_{J_k}(B)\). Measuring the spectral interval and discarding the outcome acts on an operator by \(\Pi_A(X)=\sum_k F_k X F_k\). This map preserves the trace, contracts the trace norm, and preserves the spectral marginal of \(B\) exactly.
+
+Write \(T_2=E_2/\operatorname{Tr}E_2\), \(\nu_A(J)=\operatorname{Tr}(T_2\mathbf1_J(B))\), and define
+\[
+d_A=\sup_{0\le s\le1}|\nu_A([0,s])-s|,\qquad
+\epsilon_A=\|[B,T_2]\|_1.
+\]
+The preceding spectral-measure limit gives \(d_A\to0\), and the Hilbert–Schmidt estimate for the difference of crossing kernels gives \(\epsilon_A=O((\log A)^{-1/2})\). Let \(N_\delta\) be the union in \([0,1]\) of the closed \(\delta\)-neighborhoods of all interval endpoints and of \(0,1\). The written proof gives a constant \(M<\infty\) such that for every \(\delta>0\),
+\[
+\|\Pi_A(T_2)-T_2\|_1\le 4\sqrt{\nu_A(N_\delta)}+2M\epsilon_A/\delta.
+\]
+A positive probability average of \(e^{itB}T_2e^{-itB}\) with compact Fourier support removes matrix entries at spectral gaps exceeding \(\delta\), at a cost of at most \(M\epsilon_A/\delta\). Removing the spectral projections in all endpoint neighborhoods then leaves zero matrix entries between different bins. The Hilbert–Schmidt product estimate controls the trace-norm error from removing the neighborhoods.
+
+Since \(\nu_A(N_\delta)\le\min\{1,2(2m_A+2)(\delta+d_A)\}\), the trace-norm disturbance tends to zero uniformly in the cut locations whenever \(m_A=o(\sqrt{\log A})\) and \(m_A d_A\to0\). In particular any bounded number of spectral intervals may move with \(A\). The positive proxy \(H_r/\operatorname{Tr}H_r\) inherits the result because \(h_r(B)^{1/2}\) commutes with every spectral projection. The estimate \(\|E_r-H_r\|_1=o(\log A)\) and trace-norm contractivity transfer it to the signed operator \(E_r/\operatorname{Tr}E_r\) for fixed \(r>2\).
+
+The original contrast of the two widths satisfies
+\[
+\|\Pi_A(\sigma_r-\rho_r)-(\sigma_r-\rho_r)\|_1=o(\log A/A),
+\]
+since \(\Pi_A\) fixes \(B^r\) exactly and \(\operatorname{Tr}(PK_A^rP)=A/(2\pi r)\). The leading coefficients of both the trace distance and the endpoint-strip measurement are consequently preserved.
+
+There is an abstract obstruction to arbitrarily fine spectral partitions under the near-commutation and continuous limiting spectral measure hypotheses. Take \(2n\) equally spaced midpoint spectral values, and mix the equal superpositions of consecutive disjoint pairs of basis vectors with weights \(1/n\). The commutator trace norm is \(1/(2n)\) and the spectral cumulative error is \(1/(4n)\). Splitting each pair into two intervals gives trace-norm disturbance exactly \(1\). Along a dyadic sequence of refinements, a fixed partition into two Borel sets can also split the pairs. This example identifies the scope of the abstract hypotheses. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9785#issuecomment-7601891289)
