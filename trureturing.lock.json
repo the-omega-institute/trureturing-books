@@ -23131,6 +23131,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/ProbeSeparation.invalid_has_failing_probe": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/ProbeSeparation",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.ProbeSeparation.invalid_has_failing_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:e0f021a4aba750e59a529fef49d1619ffefcf87d75a0c3b33140dffbdea1f2b7",
+      "line": 312,
+      "signature": "theorem invalid_has_failing_probe (π : Equiv.Perm (I × I)) (invalid : ¬Realizable π) : ∃ S : Finset I, (S.card = 1 ∨ S.card = 2) ∧ ∀ X : Matrix I I ℂ, Density X → threshold ≤ totalVariation (target π S) (fun c => physicalReadout X c.1 c.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/ProbeSeparation/Attainment.attains_all_probes_of_labels": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/ProbeSeparation/Attainment",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.ProbeSeparation.Attainment.attains_all_probes_of_labels",
+      "kind": "theorem",
+      "statement_id": "sha256:75d27165e4bb904c6abf39c7c76b45c2bc35ac152e4a4a6b3d5756c9d1c77ac5",
+      "line": 372,
+      "signature": "theorem attains_all_probes_of_labels {x y z : I} (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z) : ¬Realizable (edgeSwap x y z) ∧ ∀ S : Finset I, S.card = 1 ∨ S.card = 2 → ∃ Y : Matrix I I ℂ, Density Y ∧ totalVariation (target (edgeSwap x y z) S) (fun c => physicalReadout Y c.1 c.2) = if S = {x,y} ∨ S = {x,z} then threshold else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts.fixed_frame_counts": {
       "module": "D5/S3/Quantum/AURICOmega/Klein64KleinLoopLifts",
       "name": "D5.S3.Quantum.AURICOmega.Klein64KleinLoopLifts.fixed_frame_counts",
