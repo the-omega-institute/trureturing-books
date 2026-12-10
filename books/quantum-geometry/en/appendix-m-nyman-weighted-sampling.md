@@ -212,6 +212,27 @@ Equality holds exactly when $\eta\le\eta_\star$ and $t=T(\eta)$. In particular, 
 At a minimizing design for the mixed share, the cost is the same weighted average of the costs at the endpoint shares. Subtracting the chord leaves the weighted sum of the two excess costs above their attained minima. Both weights are positive, so equality forces a common minimizing design. Conversely, at the tie the endpoint minimizers have equal inner ratios and both outer ratios are one. Using their common design at the mixed share gives equality. The full proof is checked by the Lean kernel.
 :::
 
+### How fast the marginal gain changes with the share
+
+The chord equality describes interpolation over a finite share interval. At an interior share, the second derivative measures how fast the marginal benefit of transferring tolerance changes.
+
+::: {.theorem #thm-app-m-nyman-share-curvature title="Share curvature of the attained weighted cost" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareCurvature.weighted_anchor_share_curvature"}
+Fix $\gamma>0$, $0<\eta\le1$ and $0<t\le1$, and put $q=\gamma\eta^3$. Write $m(p)$ for the attained minimum with tolerances $(qp,q(1-p),\gamma)$. The minimizing design has outer ratio one. Set $b=1-\sqrt{1-t}$ and $x(u)=u(2-u)/t$. Let $F(p,u)$ be the original cost at $(x(u),1)$ and let $a(p)$ be the minimizing inner depth, so $0<a(p)<b$ and $m(p)=F(p,a(p))$. Define $O=(1+\sqrt{1-t})/2$ and the same-design discount
+$$
+D(u)=(8-2t)\left(\frac{t}{4x(u)}+\frac{O}{1-x(u)}\right)+2t(O-t/4).
+$$
+For every $0<p<1$, the depth Hessian $H=F_{uu}(p,a(p))$ is strictly positive, and
+$$
+m'(p)=-qD(a(p)),\qquad
+m''(p)=-\frac{q^2D'(a(p))^2}{H}.
+$$
+With $v=\sqrt{(1-\sqrt{1-t})/2}$, the second derivative vanishes exactly when $\eta^3K(v)=1$. Thus every interior share has negative curvature away from the saturation tie, including at $t=1$ when $\eta\ne\eta_\star$.
+:::
+
+::: proof
+Set $s=1-u$, $c=1-b$ and $L=b^2(2-b)$. The outer summand in the transformed cost at unit outer weight is $(1+(3+c^2)/(s^2-c^2))/L$. Its second derivative in $u$ is strictly positive on $0<u<b$. The other weighted terms together have nonnegative second derivative by convexity. The stationary depth therefore has a differentiable local branch, and uniqueness identifies that branch with the actual optimum. Since $F(p_2,u)-F(p_1,u)=-q(p_2-p_1)D(u)$, differentiating the stationarity equation gives $a'=qD'/H$. The envelope derivative then gives the stated curvature. A zero of $D'$ makes the same depth stationary at every share, which the saturation law characterizes by $\eta^3K(v)=1$. The full proof is checked by the Lean kernel.
+:::
+
 ### Sharp cost gain from transferring tolerance
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="Sharp uniform gain in the original weighted cost" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}
