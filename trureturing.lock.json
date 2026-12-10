@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "38c49b2e1fff93dac31891d2041ece2b5b488b46",
-  "pinned_at": "2026-12-10T12:10:45Z",
+  "commit": "e5f5f90c0f34846d379f18dea59757b5649fdc04",
+  "pinned_at": "2026-12-10T12:41:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,9 +2553,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturation",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturation.weighted_anchor_share_saturation",
       "kind": "theorem",
-      "statement_id": "sha256:5219e5c34eb7b26e0e8bde98392c51fc8c85d96f94bd5ce58382be768065c9ab",
+      "statement_id": "sha256:fac4fe5dad68ddc20905836816652c1e4d208de3afe4018c76818f97cc65f129",
       "line": 648,
       "signature": "theorem weighted_anchor_share_saturation : anchorShareSaturationTolerance ∈ Ioo (0 : ℝ) 1 ∧ ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturationCurvatureRate.weighted_anchor_share_saturation_curvature_rate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturationCurvatureRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturationCurvatureRate.weighted_anchor_share_saturation_curvature_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:0063ededda8166a55d0cbc438d4bc15bb5f0fb92638a3d948a38cfcdc37ef97f",
+      "line": 220,
+      "signature": "theorem weighted_anchor_share_saturation_curvature_rate {γ t : ℝ} (hγ : 0 < γ) (ht : t ∈ Ioc 0 1) : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2592,7 +2605,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceShareCurvature.weighted_anchor_share_curvature",
       "kind": "theorem",
-      "statement_id": "sha256:3783953968d2c5acafd4a8df405108fad7a5dc16a2d4194991b1b7ecc99f5b4d",
+      "statement_id": "sha256:27c82f872b1f65bce1a8793dcd3245242d7ce4a4ca67b5d19475147c067dd421",
       "line": 376,
       "signature": "theorem weighted_anchor_share_curvature {γ η t : ℝ} (hγ : 0 < γ) (hη : η ∈ Ioc 0 1) (ht : t ∈ Ioc 0 1) : let q",
       "axioms": [
@@ -18460,6 +18473,32 @@
       "statement_id": "sha256:b6c991a75fa2c7a64efd106151b590d8f43cd493b6cbb1dbdd43a12e591e96c2",
       "line": 269,
       "signature": "theorem second_axis_count {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hab : ⟪a, b⟫_ℝ ^ 2 < 1) (R : Orthogonal) (hR : determinant R = 1) : let n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff": {
+      "module": "D5/S3/Geometry/Rotations/TwoAxisUniformRotation",
+      "name": "D5.S3.Geometry.Rotations.TwoAxisUniformRotation.alternating_schedule_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5d6ed740dbb9bc1dadffe863f7bba9f28b8bb34ba07534983ab7f36708f4a779",
+      "line": 118,
+      "signature": "theorem alternating_schedule_iff {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hd : angle a b ≤ π / 2) (length : ℕ) (R : Orthogonal) (hR : determinant R = 1) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/TwoAxisUniformRotation.uniform_word_length": {
+      "module": "D5/S3/Geometry/Rotations/TwoAxisUniformRotation",
+      "name": "D5.S3.Geometry.Rotations.TwoAxisUniformRotation.uniform_word_length",
+      "kind": "theorem",
+      "statement_id": "sha256:5d6ed740dbb9bc1dadffe863f7bba9f28b8bb34ba07534983ab7f36708f4a779",
+      "line": 330,
+      "signature": "theorem uniform_word_length {a b : Space} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hd₀ : 0 < angle a b) (hd : angle a b ≤ π / 2) : let d",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

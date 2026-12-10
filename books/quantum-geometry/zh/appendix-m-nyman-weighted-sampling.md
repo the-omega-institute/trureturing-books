@@ -235,6 +235,37 @@ $$
 
 结合曲率公式与饱和平局条件可知，在平局之外，每个内部份额处的曲率都严格为负。特别地，在 $t=1$ 时，只要 $\eta\ne\eta_\star$，曲率就严格为负。
 
+相位偏差还决定了曲率趋于零的速度。固定尺度和份额，只改变公差比。对所有合法公差比和内部份额选取一个实际最优设计。其存在性由 [@thm-app-m-nyman-anchor-share-saturation] 的取到性结论给出。
+
+::: {.theorem #thm-app-m-nyman-saturation-curvature-rate title="饱和平局处曲率按平方衰减" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturationCurvatureRate.weighted_anchor_share_saturation_curvature_rate"}
+固定 $\gamma>0$、$0<t\le1$ 和 $0<p<1$。对每个 $0<\eta\le1$ 和每个内部份额，在 $0<x<y\le1$ 中选取最优设计。记 $a(\eta)$ 为份额 $p$ 时所选设计的内侧深度，$m_\eta$ 为最小代价关于份额的函数。令
+$$
+v=\sqrt{(1-\sqrt{1-t})/2},\quad x_c=\frac{v}{1+v},\quad
+a_c=1-\sqrt{1-tx_c},\quad
+\eta_0=K(v)^{-1/3},\quad \delta(\eta)=1-\eta^3 K(v).
+$$
+记 $F_\eta$ 为公差权重 $q=\gamma\eta^3$ 时用深度坐标表示的外侧端点代价，定义
+$$
+q_0=\gamma\eta_0^3,\qquad H_0=\partial_u^2F_{\eta_0}(p,a_c),\qquad
+C=\frac{2(1-a_c)}{t}\frac{(8-2t)\gamma(1-v^2)}{(1-x_c)^2}.
+$$
+则 $0<\eta_0<1$、$\delta(\eta_0)=0$、$0<a_c<1-\sqrt{1-t}$ 且 $a(\eta_0)=a_c$。深度 Hessian $H_0$ 为正。由不同于 $\eta_0$ 的合法 $\eta$ 从两侧趋近，得到
+$$
+\lim_{\eta\to\eta_0}\frac{a(\eta)-a_c}{\delta(\eta)}=-\frac{C}{H_0},
+\qquad
+\lim_{\eta\to\eta_0}\frac{-m_\eta''(p)}{\delta(\eta)^2}
+=\frac{q_0^2\bigl(CD''(a_c)\bigr)^2}{H_0^3}>0.
+$$
+:::
+
+::: proof
+记 $G_\eta(u)=\partial_u F_\eta(p,u)$。临界深度的精确梯度为 $G_\eta(a_c)=C\delta(\eta)$。平局处有 $G_{\eta_0}(a_c)=0$ 且 $G_{\eta_0}'(a_c)=H_0>0$。在 $a_c$ 两侧各取一个合法深度，平局梯度严格异号。该异号关系对邻近的 $\eta$ 仍成立，由梯度严格单调性，实际驻点深度夹在两个测试深度之间。因此 $a(\eta)\to a_c$。
+
+梯度关于 $q$ 的仿射依赖给出 $G_\eta=G_{\eta_0}+\delta(\eta)B$，其中 $B=G_0-G_{\eta_0}$ 且 $B(a_c)=C$。等式左边在 $a(\eta)$ 处为零。用 $G_{\eta_0}$ 从 $a_c$ 到 $a(\eta)$ 的割线斜率相除，得到位移极限。又因 $D'(a_c)=0$ 且 $D''(a_c)>0$，对 $D'$ 取相应割线斜率，得到 $D'(a(\eta))/\delta(\eta)\to -CD''(a_c)/H_0$。最优点处的深度 Hessian 趋于 $H_0$，代入曲率公式即得第二个极限。完整证明由 Lean 内核检查。
+:::
+
+收敛对每个固定尺度（含 $t=1$）和每个固定内部份额成立。系数给出该尺度下曲率对有符号相位偏差的响应。
+
 ### 转移公差带来的锐代价增益
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="原加权代价的统一锐增益" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}

@@ -60,9 +60,34 @@ n=\left\lceil \frac{\beta}{2\delta}\right\rceil .
 一个 $B$ 字母使到 $a$ 的角距离至多改变 $2\delta$。固定 $b$ 的转动使 $a$ 自身移动至多 $2\delta$，这由经过 $b$ 的球面三角不等式得到。一个 $A$ 字母保持到 $a$ 的角距离。跟随初始方向 $a$ 到终点 $Ra$，可得 $\beta\le 2n\delta$。构造等号时，沿子午线走 $n$ 步，每步角长度至多 $2\delta$，并对每步的子午线转动使用上面的分解。相邻的 $A$ 因子可以合并，剩余的固定 $a$ 的转动并入最后一个 $A$ 位置。若 $\beta=0$，$R$ 本身就在 $A$ 中。
 :::
 
-**关键警示：切勿把 [@prop-two-axis-finite-word] 的“连续两轴有限字精确可达”误当作离散量子门 $\{H, T\}$ 的性质！**
+如果两个转动圆每用一次都计一，最短字可以取成两轴交替的形式，因为同轴的相邻两个因子可以合并。给单位轴选取方向，使它们的夹角为 $\delta\in(0,\pi/2]$。按实际作用次序排列交替轴，设首轴为 $x$，末轴为 $y$，长度为 $\ell$。
 
-在 [@prop-two-axis-finite-word] 中，每一个字母都可以从无穷连续圆 $\mathrm{axisCircle}(a)$ 或 $\mathrm{axisCircle}(b)$ 中任选连续实角度，而且定理没有对字长或离散化误差给出定量约束。与此相反，在离散量子门编译中，我们必须严格采用与上面连续字群不同的记号，直面**有限字长 $L$ 下的离散轨道与刘徽三维割圆术几何**（见图 16 面板 II）：
+::: {.theorem #thm-two-axis-alternating-length title="指定交替轴序列的判据" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff"}
+当 $\ell\ge3$ 时，保向转动 $R$ 可以按给定轴序列分解，当且仅当
+\[
+\angle(y,Rx)\le(\ell-1)\delta.
+\]
+两个位置的判据是 $\angle(y,Rx)=\delta$。一个位置要求 $Rx=x$，空字表示恒等转动。
+:::
+
+::: {.proof #pf-two-axis-alternating-length}
+从 $x$ 出发，跟踪运动点与当前转轴的夹角。第一次转动固定 $x$，每换一次轴就给[指定轴序列的纬度带](lean:D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word)添一条长度为 $\delta$ 的边。若 $\ell\ge3$，边长表 $0,\delta,\ldots,\delta$ 恰好给出关于 $y$ 的全部夹角，从 $0$ 到 $\min\{\pi,(\ell-1)\delta\}$。两个位置只给出夹角 $\delta$。若按给定序列组成的 $S$ 把 $x$ 送到 $Rx$，则 $S^{-1}R$ 固定 $x$。把这个剩余转动并入最先作用的因子，原轴序列就能给出 $R$。
+:::
+
+对每个奇数长度，只需比较两个同轴首尾角。对每个偶数长度，只需比较两个异轴首尾角。再单独检查短字，便能确定给定转动的最短字长。
+
+::: {.theorem #thm-two-axis-uniform-length title="Lowenthal 的最优统一字长" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.uniform_word_length"}
+令 $n=\lceil\pi/\delta\rceil$。每个保向转动都能用至多 $n+1$ 个字母写出，并且有转动恰需 $n+1$ 个字母。
+:::
+
+::: {.proof #pf-two-axis-uniform-length}
+因为 $n\delta\ge\pi$，$n+1$ 个交替位置可以到达每条纬线。要证明上界可取到，若 $n$ 为奇数，就取绕 $a,b$ 所在平面法线的半转，使两轴都变为各自的反向。若 $n$ 为偶数，就取绕 $a-b$ 的半转，把 $a,b$ 分别送到 $-b,-a$。这两种情形下，若正长度 $\ell\le n$ 与 $n$ 同奇偶，所需首尾角为 $\pi$。若奇偶相反，所需首尾角为 $\pi-\delta$，同时 $\ell\le n-1$。由 $(n-1)\delta<\pi$，两种长度都无法满足夹角上界。半转也无法由空字给出。
+:::
+
+Lowenthal 在 1971 年证明了统一字长公式。Hamada 在引理 6 的式 (48)–(49) 给出指定首尾轴的最短长度，并在定理 1 和附录 F 给出统一界。
+[Lowenthal，《Uniform Finite Generation of the Rotation Group》](https://doi.org/10.1216/RMJ-1971-1-4-575) · [Hamada，《The Minimum Number of Rotations About Two Axes for Constructing an Arbitrarily Fixed Rotation》](https://arxiv.org/pdf/1401.0153v2)
+
+上面的长度界适用于任意连续角度。现在固定门字母表 $\{H,T\}$，考察给定初态的**有限字长 $L$ 下的离散轨道与刘徽三维割圆术几何**（见图 16 面板 II）：
 
 1. **门算子群 $\mathrm{SU}(2)/\mathrm{PU}(2)$ 与单比特状态球面 $S^2$ 的拓扑区分**：单比特 Hadamard 门与 $T$ 门定义为
 

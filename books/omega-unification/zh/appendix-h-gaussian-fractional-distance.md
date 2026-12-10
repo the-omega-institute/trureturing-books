@@ -78,3 +78,20 @@ D_1=\left.\frac{d}{dr}(\sigma_r-\rho_r)\right|_{r=1}
 \frac12\|D_1\|_1\sim\frac{\pi}{6}\frac{\log A}{A}.
 \]
 宽度 \(1/\log A\) 的两端条带达到这个领先值。精确的熵恒等式是 \(e_1/(A/(2\pi))=S_1(A)-\log(A/(2\pi))-1\)。因此空间测量读出的领先系数也出现在冯·诺依曼熵的修正项中。 [跨越阶数一的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7583089487)
+
+## 从两侧趋近阶数 \(2\) {#sec-ou-gaussian-tail-order-two-bridge}
+
+令 \(h=r-2\)，记平方亏损为 \(G_2=C^*C\)，并写 \(e_i=\operatorname{Tr}(G_i)\)（\(i=1,2\)）。平方亏损是大 \(t\) 时 \(t^3\Delta_A(t)\) 的迹范数极限。把这项从积分中提取出来，得到同一条两侧界
+\[
+  \|G_{2+h}-G_2\|_1\le |h|(2e_1+16e_2),
+  \qquad |h|\le \tfrac12 .
+\]
+小 \(t\) 部分由阶数 \(1\) 的正积分控制，大 \(t\) 部分由 \(\|t^3\Delta_A(t)-G_2\|_1\le 3e_2/t\) 控制。由于 \(e_1,e_2\) 同为 \(\log A\) 阶，归一化亏损在阶数 \(2\) 附近相差 \(O(|h|)\) 的迹范数。结合[平方亏损的深度律](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)，任一固定 \([a,2]\)（\(0<a\le2\)）上的对数深度分布函数一致趋于均匀分布。
+
+对任意 \(r(A)\to2\)，包括从 \(2\) 上方趋近，\(G_r/e_r\) 的有符号深度读出有同一极限。若 \(S_A\) 是两端宽为 \(1/\log A\) 的条带并集，则
+\[
+  \operatorname{Tr}\bigl(M_{S_A}(\sigma_r-\rho_r)\bigr)
+  \sim \tfrac12\|\sigma_r-\rho_r\|_1
+  \sim \frac{2}{\pi}\frac{\log A}{A}.
+\]
+这里 \(\rho_r,\sigma_r\) 均为量子态。上方阶数的论证用迹范数同时控制亏损算子的正负部分。 [跨越阶数二的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7585828892)

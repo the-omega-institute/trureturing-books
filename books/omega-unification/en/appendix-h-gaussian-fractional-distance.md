@@ -78,3 +78,20 @@ The states agree at \(r=1\). The derivative of their signed difference satisfies
 \frac12\|D_1\|_1\sim\frac{\pi}{6}\frac{\log A}{A}.
 \]
 The two endpoint strips of width \(1/\log A\) attain the leading value. The exact entropy identity is \(e_1/(A/(2\pi))=S_1(A)-\log(A/(2\pi))-1\). The same leading coefficient therefore appears in the correction to the von Neumann entropy. [Full written proof through order one](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7583089487)
+
+## Approaching order \(2\) from either side {#sec-ou-gaussian-tail-order-two-bridge}
+
+Set \(h=r-2\), write \(G_2=C^*C\) for the square defect, and put \(e_i=\operatorname{Tr}(G_i)\) for \(i=1,2\). The square defect is the trace-norm limit of \(t^3\Delta_A(t)\) as \(t\) grows. Extracting it from the integral gives a bound on both sides,
+\[
+  \|G_{2+h}-G_2\|_1\le |h|(2e_1+16e_2),
+  \qquad |h|\le \tfrac12 .
+\]
+The positive integral at order one controls the small-\(t\) part. The bound \(\|t^3\Delta_A(t)-G_2\|_1\le 3e_2/t\) controls the large-\(t\) part. Both \(e_1\) and \(e_2\) are of order \(\log A\), so the normalized defects differ by \(O(|h|)\) in trace norm near order two. With the [square-defect depth law](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary), the logarithmic-depth distribution functions converge uniformly to the uniform law on every fixed range \([a,2]\) with \(0<a\le2\).
+
+Along any \(r(A)\to2\), including approaches from above, the signed depth readout of \(G_r/e_r\) has the same limit. Let \(S_A\) be the union of the two endpoint strips of width \(1/\log A\). Then
+\[
+  \operatorname{Tr}\bigl(M_{S_A}(\sigma_r-\rho_r)\bigr)
+  \sim \tfrac12\|\sigma_r-\rho_r\|_1
+  \sim \frac{2}{\pi}\frac{\log A}{A}.
+\]
+The operators \(\rho_r,\sigma_r\) are states. For orders above two, the trace-norm comparison controls both the positive and negative parts of the defect. [Full written proof through order two](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7585828892)
