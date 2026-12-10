@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dd57ad60a828cf4e1c5e9a4a48c35e9298f667be",
-  "pinned_at": "2026-12-10T22:02:46Z",
+  "commit": "1e93b896732f317a0aa0525071baa675dc0a7dc5",
+  "pinned_at": "2026-12-10T22:46:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2470,7 +2470,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterResidual",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterResidual.weighted_outer_residual",
       "kind": "theorem",
-      "statement_id": "sha256:746f0a64188e0f0718d5d267fbb5931485f09be0a422d3c97a832dd736f76643",
+      "statement_id": "sha256:f30c54e969fc66668529d4c1f2d853c3e9f41b5dc318ef499406d2c11768deaf",
       "line": 256,
       "signature": "theorem weighted_outer_residual {α : ℝ} : let readCost",
       "axioms": [
@@ -2824,6 +2824,19 @@
       "statement_id": "sha256:826a0cac699d461661ae7f409cc99e8fa47b1d4d57f9541ae2a9bbdfd7927089",
       "line": 295,
       "signature": "theorem weighted_outer_quadratic_gap {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (opt : ℝ → ℝ × ℝ) (hopt : ∀ δ ∈ Icc (0 : ℝ) α, opt δ ∈ legalRatios ∧ IsMinOn (fun z : ℝ × ℝ => weightedCost α β (α - δ) 1 z.1 z.2) legalRatios (opt δ)) : let x₀",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTrialGradient.weighted_trial_gradient_certificate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTrialGradient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTrialGradient.weighted_trial_gradient_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:313614d8d01b0556b959791524681ff8f74d4c55f7aa3a4e710761902fc2ec37",
+      "line": 224,
+      "signature": "theorem weighted_trial_gradient_certificate {α : ℝ} : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

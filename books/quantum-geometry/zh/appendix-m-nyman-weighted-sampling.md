@@ -127,6 +127,30 @@ $$
 
 估计使用在实际取到的内侧最小点处求得的精确偏导。若替换为近似值 $\widehat G$，独立的求值误差界 $|\widehat G-G(b)|\le\varepsilon$ 可给出物理误差界 $16(|\widehat G|+\varepsilon)/(27\beta)$。如何取得该求值误差界，以及均匀斜率系数的最优值，仍是两个待解问题。
 
+### 用试算设计的两个偏导认证误差
+
+::: {.theorem #thm-app-m-nyman-trial-gradient title="两个偏导共同控制两个物理深度误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTrialGradient.weighted_trial_gradient_certificate"}
+设 $\alpha>\gamma\ge0$ 且 $\beta>0$。令 $(a_*,b_*)$ 为尺度一变换代价 $F$ 的内点驻点，其中 $a_*=X(b_*)$。对任意试算点 $0<a<b<1$，设 $|\partial_a F(a,b)|\le r_a$ 且 $|\partial_b F(a,b)|\le r_b$。记 $u(s)=s(2-s)$。则两个误差 $|u(a)-u(a_*)|$ 与 $|u(b)-u(b_*)|$ 分别不超过
+$$
+\frac{64}{81\beta}\sqrt{r_a^2+r_b^2}.
+$$
+:::
+
+::: proof
+在内侧权重项的对数中，两份 $-\log a$ 与一份 $-\log(b-a)$ 提供的二次项满足
+$$
+a^2+\frac{(b-a)^2}{2}-\frac{a^2+b^2}{4}
+=\frac{(2a-b)^2+a^2}{4}.
+$$
+右端为凸函数。因此减去 $(a^2+b^2)/4$ 后，对数仍为凸函数。沿用下界 $81\beta/16$ 与指数切线估计，可得 $F-(81\beta/64)(a^2+b^2)$ 凸。
+
+令 $d=(a-a_*,b-b_*)$。比较减去二次项后的函数在线段两端的导数。原函数在驻点一端的梯度为零，因而 $(81\beta/32)\|d\|_2^2\le\nabla F(a,b)\cdot d$。由柯西–施瓦茨不等式，$\|d\|_2\le32\sqrt{r_a^2+r_b^2}/(81\beta)$。深度映射在 $[0,1]$ 上的 Lipschitz 常数为二。
+
+完整证明由 Lean 内核核验。
+:::
+
+两个偏导界须在同一个合法试算点成立。取 $(\alpha,\beta,\gamma)=(1,1,0)$ 和 $(a,b)=(0.50446777,0.96664807)$。用精确有理数求值可知，两个偏导的绝对值都不超过 $10^{-5}$。每个物理深度误差都不超过 $3/250000$。
+
 ## 精确内读数
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
