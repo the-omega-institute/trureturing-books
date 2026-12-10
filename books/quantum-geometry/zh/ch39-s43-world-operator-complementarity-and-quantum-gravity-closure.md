@@ -891,7 +891,7 @@ $$
 取八元数乘法的标准前五坐标 Gram 态 $\rho=G_5^{\mathsf T}G_5/25$，在 $\mathbb C^5\otimes\mathbb C^5$ 上使用它。令 $A,B:\mathbb C^2\to\mathbb C^5$ 为两个局部成功收缩映射的伴随，满足 $A^\dagger A,B^\dagger B\preceq I_2$。若未归一化输出 $(A\otimes B)^\dagger\rho(A\otimes B)$ 是单态投影的倍数，则其迹至多为 $4/25$，并且存在 $A,B$ 取到此值。
 :::
 
-**有限预告模型。** 在每翼固定局部仪器的模型中，可在两侧各保留两个成功旗标。四种旗标配对各以 $4/25$ 的概率发生，经局部修正后给同一个单态。任意有限个固定局部结果的总成功率至多为 $16/25$。同一上界也适用于接收方可按发送方旗标选择仪器的单向协议，最终接受信号由接收方持有。测量设置可在预定时刻独立选择，随后按预告结果汇合记录。[固定局部仪器与精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2583) · [单向协议及分离仪器](https://github.com/the-omega-institute/trureturing-experiments/pull/2594)
+**有限预告模型。** 两翼共用一份上述压缩态。除这份输入外，共享量子资源为空。每翼用一个有限的固定局部仪器和预先约定的旗标接受规则，任一成功配对都须在局部修正后产生精确单态。每翼各保留两个成功旗标时，四种配对各占 $4/25$，总成功率 $16/25$ 达到锐界。单向协议也有同一锐界，此时接收方可以按发送方的旗标选择仪器，并在设置抽取前从预告记录确定接受信号。两翼在预定时刻逐轮独立抽取新设置，抽取与上游记录独立，事后再按已确定的预告汇合记录。[固定局部仪器与精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2583) · [单向协议及分离仪器](https://github.com/the-omega-institute/trureturing-experiments/pull/2594)
 
 ::: {.definition #def-ch39-world-operator-and-complementarity-circle title="有理世界算符、纯度亏损与贝尔种子的互补圆（MODEL）"}
 在给定计算基底中，世界算符 $\mathbf{\Omega}(\boldsymbol{\psi},\eta)$ 是纯种子密度矩阵经固定基捏合的结果。$\mathcal G_\Omega$ 与 $\mathcal T_\Omega$ 表示同一个线性熵，互补圆则采用上述贝尔种子和指定的 CHSH 设置。对角布居与线性熵的引力读法属于模型。
