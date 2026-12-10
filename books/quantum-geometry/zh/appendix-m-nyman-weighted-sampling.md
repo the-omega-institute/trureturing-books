@@ -78,7 +78,7 @@ $$
 
 特别地，在 $\delta<0$ 且 $0<r=o(|\delta|)$ 的路径上，$d=r$，故归一化成本差为 $(KC+o(1))|\delta|r$。此时 $r^2=o(|\delta|r)$。
 
-### 外侧阈值的单变量符号判据
+## 外侧阈值的单变量符号判据
 
 ::: {.theorem #thm-app-m-nyman-outer-transition-sign title="由外侧偏导数定位截断阈值" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterTransitionSign.weighted_outer_transition_sign"}
 固定锚点、内侧和外侧公差 $\alpha>\gamma\ge0$ 与 $\beta>0$。在变换坐标 $0<a<b\le1$ 中，物理深度为 $u=a(2-a)$ 和 $v=b(2-b)$。记 $F(a,b)$ 为尺度一的原加权逆算子代价在该坐标下的表达式。对每个 $0<b<1$，开区间 $0<a<b$ 上的内侧切片有唯一最小化点 $X(b)$。偏导数

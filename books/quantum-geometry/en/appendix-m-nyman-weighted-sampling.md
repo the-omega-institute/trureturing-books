@@ -78,7 +78,7 @@ Both costs come from the same function minimized over the inner depth, evaluated
 
 In particular, along paths with $\delta<0$ and $0<r=o(|\delta|)$, we have $d=r$, and the normalized cost increase is $(KC+o(1))|\delta|r$. On these paths $r^2=o(|\delta|r)$.
 
-### A scalar sign test for the outer threshold
+## A scalar sign test for the outer threshold
 
 ::: {.theorem #thm-app-m-nyman-outer-transition-sign title="The outer gradient locates the cap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterTransitionSign.weighted_outer_transition_sign"}
 Fix anchor, inner and outer tolerances $\alpha>\gamma\ge0$ and $\beta>0$. Write $u=a(2-a)$ and $v=b(2-b)$ for the physical depths in transformed coordinates, with $0<a<b\le1$. Let $F(a,b)$ be the original weighted inverse cost at scale one in these coordinates. For each $0<b<1$, the open inner slice $0<a<b$ has a unique minimizer $X(b)$. The partial derivative
