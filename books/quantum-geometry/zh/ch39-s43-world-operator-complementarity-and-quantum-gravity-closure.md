@@ -10,8 +10,6 @@
 
 ## 39.13.1 有理世界算符、捏合纯度与互补圆 {#sec-ch39-43-1}
 
-我们先在本版锁文件解析出的提交下，集中定格十条传递公理闭包严格为空集（`axioms = []`）的零公理冻结定理，统一佩戴蓝色 **`LEAN ✓ · 无公理`** 徽章：
-
 ::: {.theorem #thm-ch39-world-op-omega-axiom-free-anchors title="零公理正交三射线四分之一余量与二次扩域贝尔平方恒八、自对偶腰环二阶射流与三阶幂零、单纯两阶幂零与无选择公理二上链正合、赫维茨十二晶核与引力子偏振维数及 FRACTRAN 确定性停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
 在 `OmegaMath` 零公理巴格曼—格拉姆几何、二次扩域、二阶有理射流、单纯上链正合复形、赫维茨晶核、无质量引力子横向无迹偏振计数与有理自动机模块中，以下四组十项无公理命题（`axioms = []`）严格成立：
 
@@ -888,6 +886,12 @@ $$
 | **5. 惯性与等效原理** | 质量 $m$ 作为薛定谔／狄拉克方程外置参数 | 经验假定 $m_i \equiv m_g$，测地自由落体消力 | 同源读取对角占空比预算；共动联络 $\overline{a}_{\mathrm{fall}}\cdot p$ 提供端点归中，潮汐需要独立的闭路读数 |
 | **6. 物质与几何关系** | 费米／玻色量子场手工耦合于背景几何 | “大理石” $G_{\mu\nu}$ 与“木头” $T_{\mu\nu}$ 异质并置 | 克莱因（$\chi = 0$）穿喉奇偶绕数：奇圈 $-1$ 费米排斥物质，偶圈 $+1$ 玻色引力场 |
 | **7. 视界与奇点归宿** | 量子态及其与参考系的关联 | 史瓦西空间切片的喉道反演 | 均匀布居时线性熵 $7/8$，辐射动力学中的相位恢复开放 |
+
+**三个二能级因子与实种子（模型）。** 采用 [@rem-ch39-axiom-omega-one-clock-for-composites] 的复合读出，三个二能级因子给 $\mathcal H=(\mathbb C^2)^{\otimes3}$，所以可观测量写作 $8\times8$ 矩阵。确定这一因子数可采用额外的算符模型条件：共同背景门恰为母模型的 $\mathrm{SU}(2)$ 左迁移，在各因子上逐个作用，且对易代数由点张成，为 $\mathbb C\oplus M_2(\mathbb C)$。由对易代数读出不可约扇区的重数为 $1$ 与 $2$。当张量积至少有两个因子、每个因子维数至少为二时，角动量加法给出最细分解为三个自旋 $1/2$。把其中两个合记为一胞时，它们的表示合为自旋 $0\oplus1$。本节具体算例取固定基中的实整数种子和有理捏合系数，因此矩阵为实对称、有理。复合读出也容许用 $\mathbb Q(i)$ 的振幅计算相位算例。
+
+**三种 64。** 细分地址有 $4^3$ 个，逐层把中央与三个角标成 $I,X,Y,Z$，便给这一坐标约定下的 $64$ 个泡利串。泡利串和矩阵单位都是复矩阵代数的基，可以线性换基。其中泡利串也是厄米算符的实基，含偶数个 $Y$ 的 $36$ 个串张成实对称子空间。在第三层，反射的奇偶障碍排除了细面到单个矩阵单位的全等变双射（[@thm-klein64-slot-symmetry]）。$8_L\times8_R$ 个双侧四元数门来自两次独立的单位选择，作用在 §39.11 的四元数载荷上。
+
+**贝尔协议的适用条件。** 在复合模型内，两个因子的单态给 $E(a,b)=-a\cdot b$，用独立的局部泡利测量可取到 CHSH 的 $2\sqrt2$。在折叠几何中实现类空分离的两胞实验仍是开放问题。它还需给出两个读数代数在各自类空区域的实现、可以独立选择的局部设置，以及保持单态关联的制备与传输规则。
 
 ::: {.definition #def-ch39-world-operator-and-complementarity-circle title="有理世界算符、纯度亏损与贝尔种子的互补圆（MODEL）"}
 在给定计算基底中，世界算符 $\mathbf{\Omega}(\boldsymbol{\psi},\eta)$ 是纯种子密度矩阵经固定基捏合的结果。$\mathcal G_\Omega$ 与 $\mathcal T_\Omega$ 表示同一个线性熵，互补圆则采用上述贝尔种子和指定的 CHSH 设置。对角布居与线性熵的引力读法属于模型。
