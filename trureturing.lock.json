@@ -25209,6 +25209,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.gaussian_rational_tetrahedral_exact_cost": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.gaussian_rational_tetrahedral_exact_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "line": 556,
+      "signature": "theorem gaussian_rational_tetrahedral_exact_cost : IsLeast {h : ℕ | gaussianRationalTetrahedral h} 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_rational_tetrahedral_exact_cost": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.real_rational_tetrahedral_exact_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "line": 576,
+      "signature": "theorem real_rational_tetrahedral_exact_cost : IsLeast {h : ℕ | realRationalTetrahedral h} 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_two_level_obstruction": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.real_two_level_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "line": 351,
+      "signature": "theorem real_two_level_obstruction (Y : TetraJoint (Fin 2) ℚ) (symm : Yᵀ = Y) (positive : (RationalTetraRead Y).PosSemidef) (normal : trace Y = 1) : densityReading (RationalTetraRead Y) ≠ parameterTable 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64ClosedFamilies.closed_family_iff": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64ClosedFamilies",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.Klein64ClosedFamilies.closed_family_iff",

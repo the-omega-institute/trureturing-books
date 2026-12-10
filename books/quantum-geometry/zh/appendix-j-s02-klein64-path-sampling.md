@@ -277,20 +277,20 @@ $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正�
 
 把八个母标签配成四对。每个对角胞的概率为 $1/32$，同一对中两个不同标签之间为零。来自不同对的两个标签同号时为 $1/96$，异号时为 $1/48$。取量子比特 Bloch 球上四个正四面体顶点及其对跖点，八个单位自旋向量的 Gram 矩阵经迹一归一化就给出这张表。若要求制备态的实部与虚部逐项有理，还需要多少子能级？
 
-::: {.theorem #thm-klein64-gaussian-tetra title="四面体表的有理实现" status="written-proof" proof="pf-klein64-gaussian-tetra" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Rational realizations of the tetrahedral table" request="https://github.com/the-omega-institute/trureturing-requests/issues/1518"}
+::: {.theorem #thm-klein64-gaussian-tetra title="四面体表的有理实现" lean="D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.gaussian_rational_tetrahedral_exact_cost D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_rational_tetrahedral_exact_cost"}
 按母胞块的 Frobenius 范数平方归一化读数。若联合密度矩阵的条目限于高斯有理数 $\mathbb Q(i)$，则精确给出这张表所需的最小子系统维数为二。若条目限于实有理数，所需的最小维数恰为三。
 :::
 
 ::: {.proof #pf-klein64-gaussian-tetra}
-维数为一时，两个异对同号标签之间的概率与对角概率之比为 $1/3$，它必须是一个高斯有理数的模方。整数的两个平方之和若被三整除，两个整数都被三整除，因此非零高斯有理模方在三处的赋值总是偶数。$1/3$ 的赋值为负一。
+维数为一时，两个异对同号标签之间的概率与对角概率之比为 $1/3$，它必须是一个高斯有理数的模方。整数的两个平方之和若被三整除，两个整数都被三整除，因此非零高斯有理模方在三处的赋值总是偶数。$1/3$ 的赋值为负一。 [单能级下界](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/GaussianTetrahedralLower.gaussian_density_error_lower)
 
 在有理四元数上取 $a=(1+i+j)/3$。令 $u$ 遍历三个纯虚四元数，其坐标依次为 $(2,2,0),(-2,0,2),(0,-2,-2)$。四个正号向量取 $e_1$ 以及 $v=(a,ua/2)$。这些向量均有范数一。两个不同的 $u$ 点积为 $-4$，叉积长度平方为 $48$，故 $|1+\bar u_i u_j/4|^2=3$。于是异对正号向量内积的模方都是 $1/3$。给 $e_1$ 配上 $e_2$；给每个 $v$ 配上 $(e_2-v\langle v,e_2\rangle)(1+i+j)$，它与 $v$ 正交且归一。每对是四元数二维空间的正交归一基，故异对异号内积模方为 $2/3$，异对负号之间为 $1/3$。
 
-将 $z+wj$ 替换为两行分别为 $(z,w),(-\bar w,\bar z)$ 的复矩阵。这一表示保持乘法与共轭转置。有理四元数的像有高斯有理条目。对上述八个向量的 Gram 矩阵作此替换，得到迹为 $16$ 的正半定矩阵，每一块的 Frobenius 范数平方为对应四元数模方的两倍。归一化后即在两个子能级上得到所求表。
+将 $z+wj$ 替换为两行分别为 $(z,w),(-\bar w,\bar z)$ 的复矩阵。这一表示保持乘法与共轭转置。有理四元数的像有高斯有理条目。对上述八个向量的 Gram 矩阵作此替换，得到迹为 $16$ 的正半定矩阵，每一块的 Frobenius 范数平方为对应四元数模方的两倍。归一化后即在两个子能级上得到所求表。 [高斯有理最小维数](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.gaussian_rational_tetrahedral_exact_cost)
 
-在实有理数上，把六个坐标标成四元集合的二元子集。给第 $i$ 个正号标签挑出含 $i$ 的三个坐标，负号挑出余下三个。将每个标签的三个坐标行向量叠成三行块，再叠起八个块得到 $B$。异对同号选择交于一个坐标，异对异号交于两个。故 $BB^{\mathsf T}$ 经迹一归一化就是三能级的实有理实现。[有理构造与精确内积](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427915618)
+在实有理数上，把六个坐标标成四元集合的二元子集。给第 $i$ 个正号标签挑出含 $i$ 的三个坐标，负号挑出余下三个。将每个标签的三个坐标行向量叠成三行块，再叠起八个块得到 $B$。异对同号选择交于一个坐标，异对异号交于两个。故 $BB^{\mathsf T}$ 经迹一归一化就是三能级的实有理实现。[有理构造与精确内积](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7427915618) [实有理最小维数](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_rational_tetrahedral_exact_cost)
 
-为排除实有理的两个能级，设 $Y$ 是这样的联合态，$H$ 是它的像，$P$ 是投影到 $H$ 的正交投影。它可由像空间的有理基算出，有有理条目。令 $D_a$ 为母标签的坐标投影，取未归一化因子 $G_a=Y^{1/2}D_aY^{1/2}$。各对因子的和相等，因为各对和的差的平方范数由表算得为零。公共和为 $T=Y/4$。每对支撑正交，故在 $H$ 上，正号因子等于 $TE_i$，其中 $E_i$ 是与 $T$ 可交换的支撑投影。消去两侧的 $Y^{1/2}$ 得 $E_i=4PD_{i,+}P$，所以这些投影在 $H$ 上有理。每个因子秩至多为二，故 $\dim H\le4$。
+为排除实有理的两个能级，设 $Y$ 是这样的联合态，$H$ 是它的像，$P$ 是投影到 $H$ 的正交投影。它可由像空间的有理基算出，有有理条目。令 $D_a$ 为母标签的坐标投影，取未归一化因子 $G_a=Y^{1/2}D_aY^{1/2}$。各对因子的和相等，因为各对和的差的平方范数由表算得为零。公共和为 $T=Y/4$。每对支撑正交，故在 $H$ 上，正号因子等于 $TE_i$，其中 $E_i$ 是与 $T$ 可交换的支撑投影。消去两侧的 $Y^{1/2}$ 得 $E_i=4PD_{i,+}P$，所以这些投影在 $H$ 上有理。每个因子秩至多为二，故 $\dim H\le4$。 [两能级障碍](lean:D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_two_level_obstruction)
 
 令 $A_i=2E_i-I$。由表可算得四个正号因子之和为 $2T$，故 $\sum_i A_i=0$。将 $A_1$ 分别与 $A_2,A_3,A_4$ 取半和，记为 $U,V,W$。四个 $A_i$ 分别是这三个轴按 $+++,+--,-+-,--+$ 取和。把它们的平方和 $I$ 逐个比较，可得三轴两两反交换且 $U^2+V^2+W^2=I$。以 $\operatorname{tr}(T^2\,\cdot)/\operatorname{tr}(T^2)$ 取均值，表的各项给出每轴均值为零、平方均值为 $1/3$。
 
