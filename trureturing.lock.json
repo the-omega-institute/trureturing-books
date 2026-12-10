@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7cd45e61833e69f1ff8925f8fc2d9ecdababe600",
-  "pinned_at": "2026-12-10T23:14:48Z",
+  "pinned_at": "2026-12-10T23:59:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -38714,6 +38714,19 @@
       "statement_id": "sha256:b129cf4a2566ef3b39b9120c2bd6de215eaf6cc0ba27f2509c21cec5d815f8ad",
       "line": 335,
       "signature": "theorem raw_flat_five_by_five_prefix_five_of_leading_tie (C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hC : C.PosSemidef) (hflat : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (x ⬝ᵥ x) * (y ⬝ᵥ y)) (htie : hC.isHermitian.eigenvalues₀ ⟨0, by decide⟩ = hC.isHermitian.eigenvalues₀ ⟨1, by decide⟩) : (∑ i : Fin 5, hC.isHermitian.eigenvalues₀ (Fin.castLE (by decide) i)) ≤ 95681 / 5019",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFourthEigenvalueRigidity.raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFourthEigenvalueRigidity",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveFourthEigenvalueRigidity.raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four",
+      "kind": "theorem",
+      "statement_id": "sha256:7dfd5c6f5686313650a1585d4381c063c6744eee78ad52cd5afb3ffa11199ee9",
+      "line": 420,
+      "signature": "theorem raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
