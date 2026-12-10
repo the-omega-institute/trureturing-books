@@ -223,3 +223,89 @@ In the negative chamber use $d_-=(79,6,36,-17)$ and normals $(0,-4,0,-2)$, $(0,8
 For the rest, bisect the three homogeneous coordinates into dyadic boxes. For lower corner $(i,j,k)/s$, $s=2^l$, discard boxes with $i+j+k>s$. Boxes where all four certificate normals have nonnegative projection are covered by their weighted sum. For another box, let $U$ be twice the scaled maximum absolute projection of a selected normal across that box and $L=s^2+i^2+j^2+k^2$. If $3931U^2<200L$, that box has raw unit gap strictly below $10/\sqrt{7862}$. All comparisons are integers. In each chamber the subdivision closes at depth nine, with 18,805 strictly excluded boxes, 18 weighted-sum boxes, and 1,184 boxes outside the simplex. The replay also verifies the minimum raw gap ten at the two candidate vectors. This proves the global optimum and confines every maximizing direction to the symmetry orbits of the two displayed directions.
 
 At the second boundary, absolute Hopf dot product 304 adds 1,536 eligible pairs and 636 unoriented raw normals disjoint from the first set. Each of the two displayed optimal directions has minimum absolute projection one on the new normals. The reduced symmetry group preserves the Hopf eligibility relation itself. Left multiplication rotates every Hopf line by the same rotation, while conjugation by $Q_8$ also preserves the right-axis line. Thus every first-boundary optimizer loses its previous gap, and compactness gives a strict drop in the optimized gap at this second boundary.
+
+### Small analyzer tilt after the first cross-fiber boundary {#native-fractran-first-joint-tilt}
+
+Work with the same eligible pairs as on the first cross-fiber interval, $\arcsin(1/9)\le\eta<\tfrac12\arccos(76/81)$. Let $\theta$ be the allowed analyzer tilt and optimize the nominal unit direction. For all sufficiently small nonnegative $\theta$, the best normalized scalar gap lies on a single analytic branch up to the symmetries of the eligible pairs. At zero its value is $10/\sqrt{18\cdot7862}$. Its initial loss per radian is approximately $1.65451267$ if the actual direction is recorded and $1.92668394$ if it is unobserved.
+
+Here are the equations for both branches. Use raw payload norms $\sqrt{18}$ until the final division. Put $d=(79,6,17,36)$, $w_0=d/\sqrt{7862}$, and $g=10/\sqrt{7862}$. The zero-tilt active normals, oriented so that each has dot product ten with $d$, are
+$$
+\begin{split}
+n_0&=(-3,-3,5,5),&n_1&=(-2,4,0,4),&n_2&=(-1,-1,-5,5),\\
+n_3&=(0,-4,2,0),&n_4&=(0,8,2,-2),&n_5&=(2,-2,-8,0).
+\end{split}
+$$
+For a recorded direction, the local raw gap of normal $n_i$ is
+$$
+ f_i(w,\theta)=(n_i\cdot w)\cos\theta-P_i(w)\sin\theta,\qquad
+ P_i(w)=\sqrt{\|n_i\|^2-(n_i\cdot w)^2}.
+$$
+For an unobserved actual direction take $P_i(w)=\sqrt{18-(x_i\cdot w)^2}+\sqrt{18-(y_i\cdot w)^2}$, where $y_i-x_i=n_i$. Choose the pairs, in the displayed normal order, by the following rows.
+$$
+\begin{array}{c|r|r|r}
+i&x_i&y_i&(x_i\cdot d,y_i\cdot d)\\ \hline
+0&(1,2,-3,-2)&(-2,-1,2,3)&(-32,-22)\\
+1&(1,0,1,-4)&(-1,4,1,0)&(-48,-38)\\
+2&(0,1,1,-4)&(-1,0,-4,1)&(-121,-111)\\
+3&(-3,2,-1,2)&(-3,-2,1,2)&(-170,-160)\\
+4&(0,-4,-1,1)&(0,4,1,-1)&(-5,5)\\
+5&(-1,1,4,0)&(1,-1,-4,0)&(-5,5)
+\end{array}
+$$
+At a fixed gap, the sum of the two square roots is strictly decreasing in the absolute midpoint by strict concavity and symmetry. Exact enumeration shows that each row and its simultaneous sign reversal with swapped order attain the smallest absolute midpoint at $w_0$. Those two pairs give the same penalty function throughout the neighborhood, and all other pairs with that normal have strict midpoint clearance. All square roots in these rows are positive. Nonactive normals remain separated by their strict zero-tilt gaps.
+
+Set $J=(0,3,4,5)$ and $\lambda=(1934,5624,4475,3691)/15724$ in this order. The raw branch $(w(\theta),G(\theta))$ is the unique solution near $(w_0,g)$ of
+$$
+ \|w(\theta)\|^2=1,\qquad f_i(w(\theta),\theta)=G(\theta)\quad(i\in J).
+$$
+The four rows $n_i$, $i\in J$, form an invertible matrix. The exact identity $\sum_{i\in J}\lambda_i n_i=10d/7862=g w_0$ and $\sum_{i\in J}\lambda_i=1$ give an invertible derivative for this system. Indeed a kernel direction satisfies $w_0\cdot\delta w=0$ and $n_i\cdot\delta w=\delta G$ for all four rows. Taking the weighted sum gives $\delta G=0$ and then $\delta w=0$. The analytic implicit function theorem applies.
+
+Write $p_i=P_i(w_0)$. Differentiation gives the normalized loss coefficient
+$$
+ -\frac{G'(0)}{\sqrt{18}}=\frac{1}{\sqrt{18}}\sum_{i\in J}\lambda_i p_i .
+$$
+For either penalty model the derivatives of the two remaining margins $f_1-G$ and $f_2-G$ are
+$$
+ p_0-p_3+(p_4+p_5)/2-p_1,\qquad p_0-p_3+p_5-p_2 .
+$$
+Both are strictly positive by rational square-root enclosures. Thus the branch attains the actual minimum gap in its neighborhood at small positive tilt.
+
+For a global upper bound, the four selected gap gradients in a local tangent chart admit weights summing to one and having weighted gradient zero at the branch solution. The linear system for these weights is invertible at zero by the same derivative argument, so its solution stays positive. At each tilt, freeze these weights at the branch solution. At zero the weighted sum of the four gaps on the unit sphere is $g\,w_0\cdot w$. In the chart $w=w_0\sqrt{1-\|z\|^2}+z$, $z\perp w_0$, its Hessian at the origin is $-gI$. The weighted gap retains a negative definite Hessian in a fixed convex tangent ball for sufficiently small tilt. Its maximum therefore occurs at the branch solution, providing a local upper bound for the unweighted minimum. The eligible pair set is preserved by the left Hurwitz and $Q_8$ symmetries used above, and by $(a,b,c,e)\mapsto(a,b,e,-c)$. The latter symmetry, checked on all eligible pairs, interchanges the two displayed zero-tilt representatives. Moving an analyzer by at most $\theta$ changes a raw projection by at most $2\sqrt{18}\sin(\theta/2)$. Thus the finite cap-gap objective converges uniformly as $\theta\to0$, putting every global optimizer near the nominal maximizing orbits. The local bounds therefore give the global branch throughout some positive tilt interval. The interval endpoint is left implicit in this result.
+
+### An explicit globally certified tilt interval
+
+Both analytic branches above are globally optimal at least for $0\le\theta\le10^{-12}$ radians. The following bounds give an explicit common interval, with a conservative endpoint.
+
+First reuse the exact nominal box certificate in the parent section. For each strictly excluded box, $3931U^2<200L$ and $L\le4\cdot512^2$, with $U,L$ integers. Its raw gap squared is at most $U^2/(4L)$. Hence the nominal raw gap is at least $1/(8\cdot3931\cdot4\cdot512^2)>3\cdot10^{-11}$ below $g$ there. The weighted-sum boxes instead give the bound $g\,w_0\cdot w$, after the appropriate symmetry. At tilt $\theta$, optimizing at least over the nominal maximizer gives raw gap at least $g-9\theta$: the change of two endpoint projections is at most $2\sqrt{18}\theta<9\theta$. The tilted gap cannot exceed the nominal gap at the same direction. Thus no maximizing direction lies in the strictly excluded boxes on the stated interval. In the weighted-sum boxes every maximizing direction obeys
+$$
+ \|w-w_0\|^2=2(1-w_0\cdot w)\le 18\theta/g .
+$$
+Here $1/10<g<1$, so all maximizing directions are within $10^{-4}$ of a nominal optimizing orbit.
+
+For existence on this interval let $N$ be the matrix of the four selected rows, $R=N^{-1}$, and $B=(I-w_0w_0^\top)R$. Exact inversion gives $\|R\|_{\mathrm F}^2=1103/50<25$ and $R\mathbf 1=w_0/g$. Write $w(z)=w_0\sqrt{1-\|z\|^2}+z$ with $z\perp w_0$. The equal-gap equations are equivalent in this chart to
+$$
+ z=\tan\theta\,B(P_i(w(z)))_{i\in J}.
+$$
+Indeed the tangent projection removes the common unknown gap. On $\|z\|\le10^{-4}$ one has $\|w(z)-w_0\|\le2\|z\|$, and the map $w(z)$ is 2-Lipschitz. For the six selected or margin penalties, the square roots have positive arguments on the ambient ball $\|w-w_0\|\le1/100$. In the recorded case $\|n_i\|\le9$, $\|n_i\|>4$, and $|n_i\cdot w|<1$. In the unobserved case $|x_i\cdot w|,|y_i\cdot w|<3$ and $\|x_i\|=\|y_i\|=\sqrt{18}$. Differentiating $\sqrt{L^2-s^2}$ shows that each penalty and its first two ambient derivatives have norms at most $1000$ there. Each penalty is at most nine on the sphere. Thus the tangent map sends the closed $10^{-4}$ ball into the ball of radius $180\theta$, and has Lipschitz constant at most $40000\theta$: use $\|B\|<5$, four components, $\tan\theta\le2\theta$, and the 2-Lipschitz coordinate map. It is a strict contraction. Its solution satisfies $\|w_*-w_0\|\le360\theta$.
+
+At this solution the four equal gaps are positive. Inactive normals had a nominal gap clearance of at least $1/\sqrt{7862}>1/100$, since their dot products with $d$ are integers. Moving both the nominal direction and cap by the stated bounds cannot consume that clearance. The strict midpoint ordering used for the unobserved penalties also persists, because distinct integer absolute midpoint sums at $d$ are separated by at least one, whereas comparing two such sums changes their difference by at most $4\sqrt{18}\,\|w_*-w_0\|$. Finally the two remaining active margins equal $\sin\theta$ times the same penalty combinations as in the derivative calculation above, now evaluated at $w_*$. Their values before multiplication by $\sin\theta$ at zero exceeded $0.8$ in both models. They change by at most $4\cdot1000\cdot360\theta$. Thus all six constraints have the required order throughout this interval.
+
+For local optimality use the four ambient gradient rows of $f_i$ at $w_*$ in a matrix $A$. Then $\|A-N\|\le2010\theta$, by the derivative bounds and $1-\cos\theta\le\theta^2/2$. This yields $\|A^{-1}\|\le10$ by the inverse perturbation inequality. Put $q=A^{-\top}w_*$ and $q_0=N^{-\top}w_0=\lambda/g$. Since $\|q_0\|\le10$ and each component exceeds $0.1$,
+$$
+ \|q-q_0\|\le10(360\theta+2010\theta\cdot10)<3\cdot10^5\theta .
+$$
+The components stay positive, and their sum is less than twenty. Normalize them to weights $\alpha_i=q_i/\sum q_i$. The ambient gradient of the weighted gap $\sum\alpha_i f_i$ at the branch is $c w_*$ with $c=1/\sum q_i>1/20$. Its ambient Hessian norm throughout the $1/100$ ball is at most $1000\theta$. For any nearby unit $w$, the difference of the weighted gaps is therefore at most
+$$
+ (-c/2+500\theta)\|w-w_*\|^2,
+$$
+by Taylor's inequality and $w_*\cdot(w-w_*)=-\|w-w_*\|^2/2$. This is strictly negative away from the branch solution. The minimum of the four constraints is no greater than their weighted gap. The previously established localization covers every global maximizer, proving the explicit common interval.
+
+### Enlarged certified interval and continued-branch events
+
+A sharper integer box certificate proves the same global branches on $0\le\theta\le3/10000$ radians. Let $K=\{w:n_i\cdot w\ge0,\ i\in J\}$. Reduce the nominal direction to $(1,x,y,z)$ in the simplex by the eligible-pair symmetries, including the quarter turn between the two signed chambers. For a dyadic cube with lower corner $(i,j,k)/s$, retain it in $K$ if each selected projection is nonnegative on the whole cube. Exclude cubes outside the simplex and cubes where some unoriented normal has integer upper absolute projection $U$ in units $1/(2s)$ satisfying $10000U^2<484L$, $L=s^2+i^2+j^2+k^2$. The integer subdivision closes at $s\le2048$, with 1,184 outside cubes, 32 cone cubes and 24,993 excluded cubes. The largest excluded squared bound is $32/2645<121/10000$. Thus outside $K$ the nominal gap is below $11/100$. Since $g-9\theta>11/100$ on this interval, every global maximizer lies in a symmetry image of $K$.
+
+Use the same tangent fixed point. On the radius-$1/1000$ tangent ball, its unscaled map $BP(w(z))$ is 40-Lipschitz and has norm at zero below one in both models. These bounds follow by differentiating the square-root penalties, using $\|R\|_{\rm F}<5$ and the selected endpoint projection bounds $(0.41,0.30)$, $(1.97,1.86)$, $(0.10,0.10)$, $(0.10,0.10)$ on the radius-$0.0101$ ambient ball. Since $\tan\theta<301/10^6$, contraction gives $\|w_*-w_0\|<1/3000$. All nonactive normals have nominal clearance at least $2/\sqrt{7862}$. Together with the exact margin combinations and midpoint clearances this proves feasibility throughout the enlarged interval.
+
+The weighted-envelope proof now covers the whole cone intersected with the unit ball. With $A$ the selected ambient gradient matrix at $w_*$, the bounds give $\|A-N\|<7\theta$, $\|A^{-1}\|<6$, and $\|A^{-\top}w_*-\lambda/g\|<1/10$. The frozen positive weights obtained by normalizing $A^{-\top}w_*$ have weighted gradient $c w_*$ with $c>1/10$. On the cone-ball the retained selected projections are less than one, since $\lambda_i n_i\cdot w\le g w_0\cdot w$. The unobserved selected endpoint projections have magnitude below three: for every column $r_j$ of $R$ and every selected endpoint $x$, exact arithmetic gives $|x\cdot r_j|<3w_0\cdot r_j$ and $w_0\cdot r_j>0$. Write $w=Rs$ with $s\ge0$ and sum those inequalities. The weighted gap Hessian norm is consequently at most $24\theta$ on the cone-ball. Taylor's inequality bounds its difference from the attained gap by $(-c/2+12\theta)\|w-w_*\|^2$, strictly negative away from $w_*$. A nonpositive selected oriented gap already gives zero separation. This proves global optimality on the enlarged interval.
+
+Further branch continuation is certified by interval inclusions for the tangent fixed point and its differentiated equations on 1,000 closed angle subintervals in each model. With the direction retained, the first new constraint on this branch is the normal $(3,-5,-5,-3)$ at an angle in $(0.00970104621,0.00970104623)$, with positive common gap. With direction unobserved the branch reaches zero in $(0.01379198146,0.01379198149)$ before another pair becomes active. The retained new constraint has derivative in $(-5,-4)$ with respect to $\tan\theta$ for the cosine-divided gap margin, and the corresponding unobserved branch gap derivative lies in $(-9,-8)$. The replay encloses all other margins above $1/50$ except the selected active margins and the retained new constraint. These are first events of the continued branches. Beyond the certified global interval, comparison against other orbits remains open.
