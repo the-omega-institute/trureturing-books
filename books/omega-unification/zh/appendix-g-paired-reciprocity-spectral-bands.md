@@ -892,3 +892,30 @@ $$
 **概率输出。** 符号估计量 $\widehat\nu=\sum_{k=0}^{R-2}(-1)^k\widehat\nu_k$ 的期望全变差由各正测度的期望质量之和所界。对任意有界单位 Lipschitz 测试，其相对于目标的误差一致依概率趋于零。为对所有这样的测试同时取得一致性，先用 Markov 不等式以任意大的固定常数高概率控制符号全变差，再在固定紧集的有界单位 Lipschitz 函数族上取有限一致范数网，并使用网上的逐点误差估计。这给出 $d_{\rm BL}(\widehat\nu,\mu)\to0$ 一致依概率成立，其中 $d_{\rm BL}$ 对 $\|f\|_\infty\le1$ 和 $\operatorname{Lip}(f)\le1$ 的测试取上确界。
 
 在此紧集的概率律空间中取确定性的 $W_1$ 有限 $1/T$-网，输出使与 $\widehat\nu$ 的 $d_{\rm BL}$ 距离最小的网内概率律，并规定固定的平局判别次序。上确界可在可数稠密测试集上取，故判据可测。三角不等式给出 $d_{\rm BL}(\widehat\mu,\mu)\le2d_{\rm BL}(\widehat\nu,\mu)+1/T$。对此紧集内的概率律，将 Lipschitz 输运测试减去固定点取值并缩放，可得 $W_1$ 至多为 $\max(1,\operatorname{diam})d_{\rm BL}$。故风险一致依概率趋于零，且由直径有界得到期望收敛。有限样本尚不满足正性及组大小条件时，使用固定概率律。由此得到由两个间距界之比决定的有限阶充分条件。
+
+### 有限素数幂参考查询 {#ou-zeta-joint-gap-prime-reference}
+
+[有限高度传递](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)的经典合成纵坐标试验可由素数幂取得近似参考查询。使用已冻结的经典 RH 定理，非平凡零点的带符号纵坐标为实数，计入重数。对 $0<\delta\le1$，令 $\Delta=\delta/\log T$，并按下文取阶为 $O(\log\log T)$ 的整数 $k\ge2$。以下构造使用到 $X=T^{16k/\delta}$ 的 von Mangoldt 数据及显式公式的已知解析项，在固定正缩放紧集内的每个高度近似最近零点距离，误差至多为 $\Delta$。
+
+**正谱测试。** 令 $s=8/\Delta$、$\psi(v)=\operatorname{sinc}^{2k}(sv)$，其中 $\operatorname{sinc}(u)=\sin u/u$ 在零处取一，并令 $P_y(z)=(\psi(z-y)+\psi(z+y))/2$。由对称性得 $S(y)=\sum_\gamma P_y(\gamma)=\sum_\gamma\psi(\gamma-y)\ge0$。这一偶整函数测试在任一固定水平带内衰减为 $O((1+|\Re z|)^{-2k})$。取角频率 Fourier 约定 $\widehat h(u)=\int_{\mathbb R}h(v)e^{-iuv}\,dv$，由均匀区间密度的卷积知其变换支撑在 $[-2ks,2ks]$。[Guinand–Weil 显式公式](appendix-c.md#ou-overlapping-prime-power-windows)给出
+$$
+ S(y)=P_y(i/2)+P_y(-i/2)+\frac1{2\pi}\int_{\mathbb R}P_y(v)\left[\Re\frac{\Gamma'}{\Gamma}(1/4+iv/2)-\log\pi\right]dv
+ -\frac1\pi\sum_{2\le n\le e^{2ks}}\frac{\Lambda(n)}{\sqrt n}\widehat P_y(\log n).
+$$
+由水平带内衰减与双伽马因子的对数增长知积分收敛。有限和内所有算术数据均有 $n\le X$，其余各项为测试参数的已知函数。构造允许将其计算到固定绝对精度。
+
+**阈值与局部网格。** 由 Riemann–von Mangoldt 公式及对称性，每个实单位区间 $[u,u+1]$ 内的带符号出现项数为 $O(\log(3+|u|))$。若所有零点与扩大有界距离后的缩放紧集内中心 $y$ 的距离至少为 $\Delta$，则由半径一的壳层及随后的单位壳层得
+$$
+ S(y)\le C\log T\,8^{-2k}+Cs^{-2k}\sum_{j\ge1}\log(3+T+j)j^{-2k}\le C'\log T\,8^{-2k}.
+$$
+当 $k\ge2$ 时，由 $\log(3+T+j)\le\log(3+T)+\log(1+j)$ 及可和的四次幂尾项得此级数界。取 $k$ 使最终界至多为 $1/4$。反之，若某零点距 $y$ 至多为 $1/(s\sqrt k)$，则由正弦界及 Bernoulli 不等式知其贡献至少为 $(1-1/(6k))^{2k}\ge2/3$。非负性使用 RH。因此将 $S(y)$ 以至多 $1/12$ 的绝对误差计算，并取阈值 $1/2$，可标记所有距零点至多 $1/(s\sqrt k)$ 的中心，且每个标记中心距某零点至多为 $\Delta$。
+
+计数公式给出固定 $H>0$，使充分大的 $T$ 下，固定正缩放紧集内任意 $t$ 的两个区间 $(t-H,t)$ 及 $(t,t+H)$ 均有正零点。这是因为长度 $H$ 的主项增量为 $(H/(2\pi)+o(1))\log T$，故取 $H/(2\pi)$ 大于两计数余项界中常数的和即可。在 $[t-H-1,t+H+1]$ 内扫描网格，步长至多为 $1/(s\sqrt k)$ 并包含端点。两个阈值蕴涵表明从 $t$ 到标记点的最小距离与真实最近零点距离相差至多为 $\Delta$。网格含 $O((\log T)\sqrt k/\delta)$ 个中心；所有测试复用同一有限素数幂数据。
+
+**反射角观测。** 在合成试验中按有限高度传递抽取 $x,g$，其中 $g$ 位于互反频带 $\sqrt xK$，密度为 $\rho_T(g)/[(x+g^2)C_{T,\rho}(x)]$。置 $h_0=x/g$、$t=T h_0$。因 $K$ 在取倒数下不变，$h_0$ 具有带内资格。标准角度 $\theta_h(x)=\arcsin((x-h^2)/(x+h^2))$ 在正 $h$ 上递减，导数为 $-2\sqrt x/(x+h^2)$，且 $\theta_{h_0}=-\theta_g$。若 $h_0$ 距频带四端点均大于 $H/T$，则其两侧的相邻零点均在带内。此时精确反射最小值即为所有正零点上的最小值。以 $t$ 周围网格中的标记点上 $|\theta_g(x)+\theta_{y/T}(x)|$ 的最小值替代它。实际取最小点距某标记点至多为 $\Delta$，而每个标记点距某实零点至多为 $\Delta$。由单调性及紧集上的有界导数知角度误差至多为 $C\Delta/T$。
+
+沿用充分窄的频带 $0<\epsilon<1/4$ 且 $T\sqrt\epsilon$ 充分大。条件合成密度至多为 $C/\sqrt\epsilon$，且变换 $g\mapsto x/g$ 的 Jacobian 及其倒数有界。因此宽度 $H/T$ 的四个端点条带概率为 $O(1/(T\sqrt\epsilon))$。在条带内亦采用同一有限查询，在 $d_*$ 下竖直代价有界。将角残差乘以 $2\sqrt x\rho_T(\sqrt x)D_T$，在有界对数度量下新增观测律误差至多为
+$$
+ C\left(\delta+\frac1{T\sqrt\epsilon}\right).
+$$
+耦合对两查询使用相同的 $x,g$。故有限高度比较的模型误差为 $C(\sqrt\epsilon+(T\epsilon)^{-1/2}+\delta+1/(T\sqrt\epsilon))$。在 $\epsilon\asymp N^{-1}$、$N\lesssim T^{1/2}$ 及 $\delta=N^{-1/2}$ 时，此界为 $O(N^{-1/2})$。取平滑参数 $e\asymp N^{-1/4}$ 的经典拟合保持期望联合 $W_1$ 误差 $O(N^{-1/4})$，所需素数幂截断为 $T^{O(\sqrt N\log\log T)}$。这是使用已知解析项及固定绝对查询精度的有限数据访问界。
