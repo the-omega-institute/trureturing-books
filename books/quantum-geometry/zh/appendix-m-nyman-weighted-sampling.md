@@ -1,6 +1,6 @@
 # 三点加权取样的最优深度与成本
 
-三点反演中的取样深度与读数容差共同决定误差放大率。这里沿用原始三点读数及其反演矩阵 $L_{x,y}(t)$。[重数权重的恢复与取样](appendix-m-nyman-multiplicity-sampling.md)
+三点反演中的取样深度与读数容差共同决定误差放大率。这里沿用原始三点读数及其反演矩阵 $L_{x,y}(t)$。[重数权重的恢复与取样](appendix-m-nyman-multiplicity-sampling.md) 固定总公差后，我们比较不同分配，并刻画哪些参数序列能逼近锐增益下界。
 
 同一组三点也可以有不同的读数精度。分别用 $\alpha,\beta,\gamma$ 约束深度 $0,tx,ty$ 处原始读数的绝对误差。让误差向量遍历这三个区间的笛卡尔积，考察线性反演后每个权重的绝对误差。下式给出其中的最大值，乘上了归一化因子 $\pi t^3$。
 
@@ -207,6 +207,42 @@ $$
 :::
 
 把尺度改为 $ty$，比例改为 $(x/y,1)$，物理深度 $tx$ 与 $ty$ 保持相同，代价乘以 $y^3$。在这个外侧端点切片上，平方项给出份额差中内侧比例部分的下界，正多项式控制剩余的尺度项。对于逼近锐界的参数族，一致最优点展开给出份额为一时的 $\eta/2\le x\le3\eta$。在这一设计上计算两组代价，得到最小代价增益的上界。严格下界也适用于 $q>\gamma$，此时最优外侧比例可落在内部。
+
+### 归一化增益何时趋于八
+
+当 $\eta_n\to0$ 时，上面的锐性族取 $t_n=\eta_n^2$。若取 $t_n=\eta_n$，尺度同样趋于零，此时 $t_n/\eta_n=1$。下面的判据区分这两种情形。
+
+::: {.theorem #thm-app-m-nyman-near-sharp-share-gain title="逼近归一化锐增益的序列" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceNearSharp.weighted_anchor_share_gain_tendsto_eight_iff"}
+对每个指标 $n$，取 $q_n,\gamma_n>0$、$0<t_n\le1$ 及 $0\le p_{1,n}<p_{2,n}\le1$。令 $m_{i,n}$ 为尺度 $t_n$、公差 $(q_np_{i,n},q_n(1-p_{i,n}),\gamma_n)$ 下原加权逆算子代价在 $0<x<y\le1$ 上的最小值。记 $\eta_n=(q_n/\gamma_n)^{1/3}$。则
+$$
+\frac{m_{1,n}-m_{2,n}}{q_n(p_{2,n}-p_{1,n})}\longrightarrow 8
+\quad\Longleftrightarrow\quad
+\eta_n\longrightarrow 0\ \text{且}\ \frac{t_n}{\eta_n}\longrightarrow 0 .
+$$
+判据也适用于 $p_{2,n}-p_{1,n}\to0$ 的序列。
+:::
+
+::: proof
+在每套最优设计上记 $s=ty$、$r=x/y$。在较低份额的最优设计上计算两组代价，得到归一化增益的下界。在较高份额的最优设计上计算则给出上界。若增益趋于八，下界迫使 $s$、$r$ 和 $s/r$ 都趋于零。用合法设计 $(1/2,1)$ 作比较，当 $r\le1/8$ 时得到 $q/\gamma\le16r^2$，所以 $\eta\to0$。小公差展开给出充分大指标时的 $y=1$，并在 $t\to0$ 时给出 $x/\eta\to2^{1/3}$。在较低份额的最优设计上，一旦 $y=1$，便有 $t/\eta=(s/r)(x/\eta)$。反过来，两个速率条件成立时，较高份额的最优设计有 $x\to0$ 且 $t/x\to0$，所以上界趋于八。完整证明由 Lean 内核检查。
+:::
+
+### 超出八的首阶项
+
+两个小尺度各贡献一项。最优内侧比例贡献 $\eta_n$ 量级的项，逆代价中的 $t_n/x_n$ 则贡献 $t_n/\eta_n$ 量级的项。
+
+::: {.theorem #thm-app-m-nyman-first-order-share-gain title="归一化增益的首阶超额" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceFirstOrder.weighted_anchor_share_gain_first_order"}
+沿用上文的合法参数序列和实际最小值。记 $G_n=(m_{1,n}-m_{2,n})/[q_n(p_{2,n}-p_{1,n})]$，并令 $c=2^{1/3}$。若 $\eta_n\to0$ 且 $t_n\to0$，则
+$$
+\frac{G_n-8}{8c\eta_n+2t_n/(c\eta_n)}\longrightarrow 1.
+$$
+正份额差可以趋于零，比例 $t_n/\eta_n$ 可以无界。
+:::
+
+::: proof
+两个最优外侧比例最终都等于一，两个最优内侧比例都满足 $x/\eta_n\to c$。在任一最优设计处，同设计归一化差等于端点折扣。折扣超出八的部分可拆成 $x$ 乘以趋于八的系数，以及 $t_n/x$ 乘以趋于二的系数。按定理中的分母归一化后，每项等于相应权重乘以一个趋于一的因子，两权重之和为一。实际增益夹在两套最优设计给出的同设计差之间。完整证明由 Lean 内核检查。
+:::
+
+若 $t_n/\eta_n\to\lambda$ 且 $\lambda\ge0$ 有限，则增益趋于 $8+2\lambda/c$。若 $t_n/\eta_n^2\to a$ 且 $a\ge0$ 有限，则 $(G_n-8)/\eta_n\to 8c+2a/c$。特别地，取 $t_n=\eta_n^2$ 时，首阶系数为 $8c+2/c$。
 
 ## 移动上限与临界切线
 

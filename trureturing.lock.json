@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9ca363c6949d7db310b6e6aaf1fbee8d03821912",
-  "pinned_at": "2026-12-10T04:28:51Z",
+  "commit": "7851357f4b201e8aac87f168f3dfa058f4d401b4",
+  "pinned_at": "2026-12-10T04:58:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2452,6 +2452,32 @@
       "statement_id": "sha256:4bfa3a78369d6d7e1c915385a4fa74890833706ca498d37457f5606373081ffc",
       "line": 494,
       "signature": "theorem weighted_tolerance_expansion {γ η t p : ℝ} (hγ : 0 < γ) (hη : 0 < η) (hη' : η ≤ 1 / 32) (ht : t ∈ Ioc (0 : ℝ) 1) (hp : p ∈ Icc (0 : ℝ) 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceFirstOrder.weighted_anchor_share_gain_first_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceFirstOrder",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceFirstOrder.weighted_anchor_share_gain_first_order",
+      "kind": "theorem",
+      "statement_id": "sha256:b70ae171f002af839fd94285da9e0dd2a3afd56a281203dd730b51116d3fabe6",
+      "line": 143,
+      "signature": "theorem weighted_anchor_share_gain_first_order {q γ t p₁ p₂ : ℕ → ℝ} (hq : ∀ n, 0 < q n) (hγ : ∀ n, 0 < γ n) (ht : ∀ n, t n ∈ Ioc (0 : ℝ) 1) (hp₁ : ∀ n, p₁ n ∈ Icc (0 : ℝ) 1) (hp₂ : ∀ n, p₂ n ∈ Icc (0 : ℝ) 1) (hp : ∀ n, p₁ n < p₂ n) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceNearSharp.weighted_anchor_share_gain_tendsto_eight_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceNearSharp",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceNearSharp.weighted_anchor_share_gain_tendsto_eight_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bd3036cfa5a5db70bbca0d9cc38f81eb2b7ef32433d48ce1604de96e06687474",
+      "line": 387,
+      "signature": "theorem weighted_anchor_share_gain_tendsto_eight_iff {q γ t p₁ p₂ : ℕ → ℝ} (hq : ∀ n, 0 < q n) (hγ : ∀ n, 0 < γ n) (ht : ∀ n, t n ∈ Ioc (0 : ℝ) 1) (hp₁ : ∀ n, p₁ n ∈ Icc (0 : ℝ) 1) (hp₂ : ∀ n, p₂ n ∈ Icc (0 : ℝ) 1) (hp : ∀ n, p₁ n < p₂ n) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18598,8 +18624,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.all_cones_iff",
       "kind": "theorem",
-      "statement_id": "sha256:79d89d4bd568ce6a95f585c64bfa950c5ce149fd275f1ebe3de52fd4dba11bdc",
-      "line": 121,
+      "statement_id": "sha256:836975e3b56f53b76dccfd40520d3715d94740af9019a50ea4b869acfa99fd0e",
+      "line": 123,
       "signature": "theorem all_cones_iff (A : Operator) : (∀ p : Equiv.Perm Corner, A ∈ fixedAlgebra (markedCone p)) ↔ A ∈ fixedAlgebra normalMove",
       "axioms": [
         "Classical.choice",
@@ -18611,8 +18637,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.flat_coordinates",
       "kind": "theorem",
-      "statement_id": "sha256:79d89d4bd568ce6a95f585c64bfa950c5ce149fd275f1ebe3de52fd4dba11bdc",
-      "line": 136,
+      "statement_id": "sha256:836975e3b56f53b76dccfd40520d3715d94740af9019a50ea4b869acfa99fd0e",
+      "line": 138,
       "signature": "theorem flat_coordinates : (∃ e : fixedAlgebra coneMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × (Fin 2 × Fin 2 × Fin 2)) → ℚ), ∀ A i j s t d, e A (i,j,s,t,d) = A.val (i,(0,s)) (j,(d,t))) ∧ (∃ e : fixedAlgebra normalMove ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Corner) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,0) (j,d)) ∧ (∃ e : fixedAlgebra (id : Equiv.Perm Corner → _) ≃ₗ[ℚ] ((Fin 2 × Fin 2 × Bool) → ℚ), ∀ A i j d, e A (i,j,d) = A.val (i,(0,0)) (j,if d then (0,0) else (0,1)))",
       "axioms": [
         "Classical.choice",
@@ -18624,8 +18650,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCommutants",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCommutants.full_commutant_alg_equiv",
       "kind": "theorem",
-      "statement_id": "sha256:79d89d4bd568ce6a95f585c64bfa950c5ce149fd275f1ebe3de52fd4dba11bdc",
-      "line": 225,
+      "statement_id": "sha256:836975e3b56f53b76dccfd40520d3715d94740af9019a50ea4b869acfa99fd0e",
+      "line": 227,
       "signature": "theorem full_commutant_alg_equiv : Nonempty (Full ≃ₐ[ℚ] (SideOperators × SideOperators))",
       "axioms": [
         "Classical.choice",
@@ -25031,8 +25057,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.attainable_iff_rank_bounded_gram",
       "kind": "theorem",
-      "statement_id": "sha256:a1e62eb61c733fd4f1efcf2040cd13266dbb95518347c5a8ae255c38ce54d42d",
-      "line": 145,
+      "statement_id": "sha256:d77e3e6765f34f4cab125b26f2fa55995d58afdc64c3a2c0e50bdf056ed54b90",
+      "line": 146,
       "signature": "theorem attainable_iff_rank_bounded_gram {p : I → I → ℝ} (total : ∑ i, ∑ j, p i j = 1) : DensityAttainable (H",
       "axioms": [
         "Classical.choice",
@@ -25044,8 +25070,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.mix_density_tables",
       "kind": "theorem",
-      "statement_id": "sha256:a1e62eb61c733fd4f1efcf2040cd13266dbb95518347c5a8ae255c38ce54d42d",
-      "line": 194,
+      "statement_id": "sha256:d77e3e6765f34f4cab125b26f2fa55995d58afdc64c3a2c0e50bdf056ed54b90",
+      "line": 195,
       "signature": "theorem mix_density_tables {p₁ p₂ : I → I → ℝ} (attain₁ : DensityAttainable (H",
       "axioms": [
         "Classical.choice",
@@ -25109,7 +25135,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/GaussianTetrahedralLower",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.gaussian_density_error_lower",
       "kind": "theorem",
-      "statement_id": "sha256:61717a8994efef83af02799361257c341c02d51e2f62c724e0a36a57dbf13230",
+      "statement_id": "sha256:2a0f3a49f3dc0f9cf23b396aedf15800c532deed34f838b5dd2134fd34666b11",
       "line": 175,
       "signature": "theorem gaussian_density_error_lower (Y : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) ℂ) (positive : Y.PosSemidef) (traceOne : Y.trace = 1) (G : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) GaussianInt) (d D : ℕ) (hd : 0 < d) (budget : d ≤ D) (rational : Y = (1 / (d : ℝ) : ℝ) • G.map GaussianInt.toComplex) : 2/(5 * (D : ℝ)^2) ≤ totalVariation (parameterTable 0) (densityReading Y)",
       "axioms": [
@@ -25161,8 +25187,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.tetrahedral_limit",
       "kind": "theorem",
-      "statement_id": "sha256:858c15654bf9cb0a5de53542c6add0800273a4aa709dd8bb11e08b7d6d726a80",
-      "line": 151,
+      "statement_id": "sha256:f637471acb7eaa434c7be07e5ded810f6c709e0fa3f6d1ba57d0a850a72ba0f9",
+      "line": 152,
       "signature": "theorem tetrahedral_limit : DensityAttainable (H",
       "axioms": [
         "Classical.choice",
