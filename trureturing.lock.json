@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f100f70994ff8027045cf6799db3cb80d9ae971f",
-  "pinned_at": "2026-12-10T15:41:33Z",
+  "commit": "d2ad77dbd73e96c8454c2c6e32d589bb41e2e2a3",
+  "pinned_at": "2026-12-10T16:24:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2527,8 +2527,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature",
       "kind": "theorem",
-      "statement_id": "sha256:f5c0fb221583fb031c723c615a755e83d94112885c87ca5c6b1701d36b30058f",
-      "line": 424,
+      "statement_id": "sha256:3335c87d5effed9028c5dbc3959b2a1ecc2f103c3fab5d963bfed5bebefa15a8",
+      "line": 455,
       "signature": "theorem weighted_anchor_share_joint_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
         "Classical.choice",
@@ -38147,6 +38147,19 @@
       "statement_id": "sha256:b129cf4a2566ef3b39b9120c2bd6de215eaf6cc0ba27f2509c21cec5d815f8ad",
       "line": 335,
       "signature": "theorem raw_flat_five_by_five_prefix_five_of_leading_tie (C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hC : C.PosSemidef) (hflat : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (x ⬝ᵥ x) * (y ⬝ᵥ y)) (htie : hC.isHermitian.eigenvalues₀ ⟨0, by decide⟩ = hC.isHermitian.eigenvalues₀ ⟨1, by decide⟩) : (∑ i : Fin 5, hC.isHermitian.eigenvalues₀ (Fin.castLE (by decide) i)) ≤ 95681 / 5019",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le",
+      "kind": "theorem",
+      "statement_id": "sha256:8c50c73e61346a15eec8f61cb74cde991a779dacd32932ee1b5d251653d5539c",
+      "line": 162,
+      "signature": "theorem raw_product_bounded_rectangular_prefix_odd_le {m n : ℕ} (hm : 2 ≤ m) (hodd : Odd n) (B : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) (hB : B.PosSemidef) (hbound : ∀ (x : Fin m → ℝ) (y : Fin n → ℝ), productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : (∑ a : Fin n, hB.isHermitian.eigenvalues₀ (Fin.castLE (show n ≤ Fintype.card (Fin m × Fin n) by simpa only [Fintype.card_prod, Fintype.card_fin, one_mul] using (Nat.mul_le_mul_right n (show 1 ≤ m by omega))) a)) ≤ ((n : ℝ) - 1) * (m : ℝ) + 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
