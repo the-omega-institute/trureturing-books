@@ -188,6 +188,38 @@ Above step size 2, let $q=\arccos(-c)$. In the invariant interval the height com
 The factors have opposite signs away from $q$ and the pole. If a radius $r_N$ lies in $(0,q)$, put $d=q-r_N$. All later radii stay in $[q-d,q+d]\subset(0,r_*)$, since $2q=A(q)<A(r_*)=r_*$. Their distances to $q$ decrease to a limit. Take a subsequence of radii converging to $v$ in that compact interval. By continuity, the shifted subsequence converges to $A(v)-v$. Both subsequences have the same limiting distance to $q$, so strict decrease away from $q$ forces $v=q$. The limiting distance is therefore zero. An orbit that stays at or above $q$ decreases to a fixed radius at or above $q$, which must be $q$. Before entry, $H(r)>0$, so the original transverse direction is still $u$ at step $j$. The sign at step $m\ge j$ is therefore $(-1)^{m-j}$. Continuity of $-\cos r\,p+\sin r\,u$ in the radial and signed transverse coordinates gives the two stated limits.
 :::
 
+At the south pole, the step size also controls how fast a trajectory converges. Let $e_n=\|x_n+p\|$ be the distance from the $n$th iterate to the south pole.
+
+::: {.theorem #thm-spherical-height-convergence-rates title="Exact convergence rates at the south pole" lean="D5/S3/Geometry/Riemannian/SphericalHeightRates.south_convergence_rates"}
+In a real inner-product space, take a unit height axis $p$, a unit start $x_0\ne p$, and a fixed step $0<\eta\le2$ for the normalized step above. If the orbit reaches $-p$ at a finite step, its error is zero thereafter. For an orbit that never reaches $-p$,
+\[
+\begin{aligned}
+\lim_{n\to\infty}\frac{e_{n+1}}{e_n}&=|1-\eta|,
+  &&0<\eta\le2,\\
+\lim_{n\to\infty}\frac{e_{n+1}}{e_n^3}&=\frac12,
+  &&\eta=1,\\
+\lim_{n\to\infty}n e_n^2&=\frac16,
+  &&\eta=2.
+\end{aligned}
+\]
+:::
+
+::: {.proof #pf-spherical-height-convergence-rates}
+Write $h=1+\langle p,x\rangle=e^2/2$, $u=1-h$, and $q=1-u^2$. The raw step has southward component $B=u+\eta q$ and norm $D=\sqrt{1+\eta^2q}$. The next height error is $h^+=1-B/D$. For an orbit that lands, the fixed-point property keeps every later point at $-p$. Otherwise $h_n>0$ and $D+B$ tends to $2$. For all sufficiently late steps, the identity $D^2-B^2=q(1-\eta u)^2$ gives
+\[
+\frac{h^+}{h}=\frac{(2-h)(1-\eta+\eta h)^2}{D(D+B)}.
+\]
+The basin theorem gives $h_n\to0$, and the denominator tends to $2$. Taking the nonnegative square root gives the norm ratio. At $\eta=1$, the last squared factor is $h^2$, so $h^+/h^3\to1$. Substitution of $e^2=2h$ yields the cubic constant.
+
+At $\eta=2$, write the height drop as
+\[
+\frac{h-h^+}{h^2}
+=\frac{2(2-h)}{D(D+1)}
+ \left(2+\frac{4(2-h)}{D+1}\right)\longrightarrow12.
+\]
+This follows from $D-1=4h(2-h)/(D+1)$. Since $h^+/h\to1$, the consecutive reciprocal differences $1/h_{n+1}-1/h_n$ tend to $12$. Summing and dividing by $n$ gives $1/(nh_n)\to12$, hence $ne_n^2\to1/6$.
+:::
+
 ## 12.4 Equator Concentration and Conditions for Barren Plateaus {#sec-equator-concentration-limits}
 
 When we scale from a single qubit to $n$ qubits with dimension $d = 2^n$, why do high-dimensional state spaces become overwhelmingly orthogonal to any fixed measurement axis (Panel III of Figure 12; [@rem-sphere-equator-markov-literature])?
