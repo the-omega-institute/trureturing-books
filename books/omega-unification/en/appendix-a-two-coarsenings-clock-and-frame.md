@@ -788,3 +788,123 @@ $$
  \qquad z_+(0)=\frac1{4\sqrt2-2},\quad z_-(0)=-\frac1{4\sqrt2+2}.
 $$
 This is a threshold for a native triple and its continuous two-leg counterpart under endpoint-referenced independent observer tilts.
+
+## Induced geodesics with equal endpoint-registered transport orbits {#ou-induced-full-endpoint-roll-equivalence}
+
+`MODEL / ARGUED` The thin induced-geodesic matching construction gives a stronger equivalence after adjusting the middle length at a different scale. For some fixed positive $a<1-1/\sqrt2$ there are continuous two- and three-leg induced-geodesic routes with common signed endpoints, physical lengths, normal reset clocks and relative transport angles, and the same signed axial component of the rotation about the common endpoint direction. Consequently their positive-scalar Spin lifts agree after an appropriate roll of the registered observation frame about that direction. All forward legs are positive, and all joins are right in both the normal and induced-geodesic metrics as in the underlying construction.
+
+Use the [analytic matching family](appendix-g-matched-clock-prime-readouts.md) with parameters $(\epsilon,b)$. The three normal leg angles are $\epsilon a,\epsilon b,\epsilon$, and the three matching parameters of the two-leg route and the meridian orientation are analytic in $(\epsilon,b)$ near $(0,0)$. Keep the notation $N_1,V,E_2,E_3$, $K=\cos\alpha V+\sin\alpha E_3$, and $J=-\sin\alpha V+\cos\alpha E_3$. Let $n$ be the unit normal-sphere direction from the shared start to the shared finish. Define $\chi_m$ to be the signed projection of the skew vector $\sin\Omega_m\,\widehat n_m$ of the actual closed transport on $n$ in an oriented tangent frame.
+
+At $b=0$ all three-route vertices are in the subspace spanned by $N_1,V,E_3$, which contains the meridian axis. Reflection in the remaining direction $E_2$ is an induced-metric isometry and fixes every short geodesic between these vertices. Their Gauss-normal path also lies in that subspace, so transport fixes $E_2$ and $\chi_3(\epsilon,0)=0$. The normal full-product transport formula, with matching orientation, gives
+$$
+\chi_{3,\rm round}=\frac{\sin(\epsilon a)\sin(\epsilon b)\sin\epsilon}{2\sqrt{1-H_0^2}},
+\qquad H_0=\cos(\epsilon a)\cos(\epsilon b)\cos\epsilon .
+$$
+The analytic comparison between physical and round geodesics from the matching construction gives a transport error $O(\epsilon^4)$ uniformly for $b$ near zero. The unit endpoint direction is analytic after division of its numerator and norm by $\epsilon$. Therefore the axial difference between actual and round three-route transports is analytic, divisible by $\epsilon^4$, and vanishes at $b=0$. It has the factor $\epsilon^4 b$. Hence
+$$
+\chi_3=\epsilon^2b\,A(\epsilon,b),\qquad
+A(0,0)=\frac{a}{2\sqrt{1+a^2}}>0.
+$$
+The normal two-leg return has zero axial skew identically, and the same comparison gives $\chi_2=\epsilon^4 B(\epsilon,b)$ with analytic $B$. We compute its value at the base of the matching family.
+
+### The leading intrinsic correction to the pair's axial skew
+
+At the waist use coordinates $(\lambda,h)$ where $\lambda$ is normal latitude and $h$ are angular normal coordinates in the unit two-sphere perpendicular to $K$, centered at $N_1$. The induced and round metrics are $D^2 d\lambda^2+f(\lambda)^2g_{S^2}$ and $d\lambda^2+\cos^2\lambda g_{S^2}$, with $D=1/\sqrt2$, $f(\lambda)=D\cos\lambda-1/2$, and $r=f(0)$. Both Christoffel arrays vanish at the chart origin. Their linear difference, evaluated on an arbitrary tangent displacement $d=d_K K+d_h$, is
+$$
+\Delta\Gamma(\lambda,h)(d,d)
+=-\lambda\bigl(c_1|d_h|^2K+2c_2d_Kd_h\bigr),
+\qquad c_1=1/(2D),\quad c_2=1/(2r).
+$$
+Indeed the meridional array has angular entries $-ff'/D^2$ in the induced metric and $\cos\lambda\sin\lambda$ in the round metric. The mixed angular entries are $f'/f$ and $-\tan\lambda$. The intrinsic angular Christoffel arrays are common. Taylor expansion gives the stated formula.
+
+For a segment with leading scaled endpoints $P,Q$ and $d=Q-P$, the coordinate difference between its physical geodesic and its round geodesic is $\epsilon^3 z(t)+O(\epsilon^4)$ on $0\le t\le1$, with the same estimate for first derivatives. The geodesic equation and common boundary values give
+$$
+z''(t)=-\Delta\Gamma(P+td)(d,d),\qquad z(0)=z(1)=0.
+$$
+Thus $\int_0^1 z(t)\,dt=\Delta\Gamma((P+Q)/2)(d,d)/12$, because the Dirichlet Green weight in this integral is $t(1-t)/2$ and the forcing is affine.
+
+The body tangent connection transported through the Gauss map is the spherical tangent connection. In a radial parallel frame the connection has linear term given by one half of the unit sphere curvature tensor applied to the coordinate position. Consequently the leading difference of the skew vectors of the two closed returns is, up to the fixed orientation convention, the first variation of the Euclidean area vector $\tfrac12\oint x\times dx$ in the chart. Terms of connection order at least two contribute $O(\epsilon^5)$ to this difference, and the commutator terms in the transport composition contribute $O(\epsilon^6)$ because each leading transport increment is $O(\epsilon^2)$ and its change is $O(\epsilon^4)$. On one segment the first area variation is $\epsilon^4\int_0^1 z\times d\,dt$, by integration by parts using the zero boundary values. Thus its coefficient, before a common orientation sign, equals
+$$
+\frac1{12}\lambda_{\rm mid}
+(2c_2d_K^2-c_1|d_h|^2)K\times d_h.
+$$
+
+At $\epsilon=b=0$ the leading scaled start and finish are $-aV,E_3$. Put $u=\cos\alpha$, $v=\sin\alpha$, $Z=au+v$, $H=u-av>0$. Their difference is $ZK+HJ$. The first pair displacement $U$ is horizontal, of length $a$, with $U\cdot(HJ)=a^2$. Consequently it has $J$ component $j=a^2/H$ and $E_2$ component $k=\pm\sqrt{a^2-j^2}$. Both bearings belong to the original matching construction because the intersection with the horizontal plane is transverse. The return segment has zero $E_2$ displacement. On the first forward segment the meridional midpoint is $-au$, the meridional displacement is zero, and $|d_h|=a$. On the second these quantities are $(v-au)/2,Z$, and $|d_h|^2=H^2-a^2$. Taking the axial projection of the area expression gives, in absolute value,
+$$
+|B(0,0)|=\frac{H|k|}{12\sqrt{1+a^2}}|F_1-F_2|,
+$$
+$$
+F_1=c_1a^3u,\qquad F_2=\frac{v-au}{2}\bigl(2c_2Z^2-c_1(H^2-a^2)\bigr).
+$$
+
+This coefficient is nonzero for all sufficiently small fixed $a>0$. To verify this, the simple angle root of the length equation at $b=0$ extends continuously to $a=0$ using the function $f_a$ in the matching proof. At $a=0$ it obeys $uB_1=v(A_1+1)$, where $A_1=\sqrt{1+C u^2}$, $B_1=\sqrt{1+C v^2}$ and $C=5+4\sqrt2$. The root is in $(0,\pi/4)$. At $v=1/3$, $u=\sqrt8/3$, one has $(A_1+1)^2-8B_1^2=2A_1-6>0$ since $C>9$. The strict decrease of the root function gives $0<v<1/3$ at $a=0$. There the bracket in $F_2$ is strictly less than $(2c_2-8c_1)/9=(2-2\sqrt2)/9<0$. Thus $F_2<0$ while $F_1=0$ in the limit. It follows by continuity that $F_1-F_2>0$ for sufficiently small fixed positive $a$. Also $k\ne0$ by $a<H$. Reflecting the pair bearing across the plane spanned by $K,J$ reverses its axial skew sign at $b=0$ while the rest of this limiting geometry is fixed. Choose the bearing that gives $B(0,0)>0$.
+
+### Exact equivalence at a cubic middle length
+
+The equality of signed axial skews within the matched family now reduces to the analytic equation
+$$
+b A(\epsilon,b)-\epsilon^2 B(\epsilon,b)=0 .
+$$
+Its $b$ derivative at the origin equals $A(0,0)>0$. The implicit function theorem gives an analytic choice
+$$
+b(\epsilon)=\epsilon^2\frac{B(0,0)}{A(0,0)}+O(\epsilon^3)>0
+$$
+for sufficiently small positive $\epsilon$. The middle normal angle and physical waist length are respectively $\epsilon b(\epsilon)$ and $r\epsilon b(\epsilon)$, both of order $\epsilon^3$. All three matching equations remain exact along this choice, so the principal transport angle, induced length and normal reset clock coincide. The signed axial skew also coincides. For small nonzero $\epsilon$, the common rotation has positive-scalar lift $(w,\mathbf v)$ with $w>0$ and $\sin\Omega\,\widehat n=2w\mathbf v$. Hence both routes have the same $w$ and the same $\mathbf v\cdot n$. These two numbers determine the orbit under rotations fixing $n$, since the length of the transverse component follows from unit norm. The returns therefore have identical transport in suitably rolled endpoint-registered frames. At any common subluminal constant speed the physical lengths also give equal elapsed time and proper time. This produces exact equivalence in the specified observation quotient using the continuous induced geodesics, with the middle leg retained at every positive scale.
+
+### Required roll and common-frame distance
+
+The same family has a strictly positive limiting roll between its two equivalent endpoint-registered frames. Keep the base parameters $u,v,H,Z,j,k$ above. At $b=0$ the leading three-leg Euclidean area vector is $aV\times E_3/2=aK\times J/2$. The two-leg area is $U\times(S-U)/2=U\times S/2$, where $U=jJ+kE_2$ and $S=ZK+HJ$. Since $|U|=a$, $|S-U|=1$ and these displacements are perpendicular, the two area vectors have the common norm $a/2$. The limiting oriented axes consequently have inner product $-jZ/a=-aZ/H$, obtained by taking the $E_2$ component of $U\times S$. The fixed orientation convention of the closed transport multiplies both area vectors by the same sign. The principal angle between the limiting axes is
+$$
+\beta_0=\arccos(-aZ/H)\in(\pi/2,\pi).
+$$
+Strictness follows from $Z>0$ and $k\ne0$. Along the cubic-middle equivalence branch let $t$ be the common axial component of the unit rotation axes relative to $n$. It is $O(\epsilon^2)$ by the just-derived axial skew and the rotation magnitude of order $\epsilon^2$. Then the least magnitude of a relative roll about $n$ aligning the two axes is exactly
+$$
+\beta(\epsilon)=\arccos\frac{\widehat n_2\cdot\widehat n_3-t^2}{1-t^2}
+=\beta_0+O(\epsilon).
+$$
+
+Let the common positive Spin scalar be $w$ and imaginary radius $\sigma=a\epsilon^2/4+O(\epsilon^3)$. With a single fixed frame the two relative tangent rotations $F_2,F_3$ have operator distance
+$$
+\|F_3-F_2\|_{\rm op}=2\sqrt{1-M^2}
+=a\epsilon^2\sqrt{\frac{1+aZ/H}{2}}+O(\epsilon^3),
+\qquad M=w^2+\sigma^2\widehat n_2\cdot\widehat n_3.
+$$
+The exact equality uses the principal rotation of the quotient of their signed Spin lifts, whose scalar inner product is positive here. More generally suppose each mounting may independently roll about the common endpoint direction by an angle of magnitude at most $\delta\ge0$ from the shared fixed frame. The attainable difference of rolls covers the interval $[-2\delta,2\delta]$ modulo $2\pi$. The shortest residual azimuth separation is therefore $\beta_\delta=\max(\beta(\epsilon)-2\delta,0)$. Taking the two transverse components to their closest attainable directions gives the exact minimum operator distance
+$$
+2\sqrt{1-M_\delta^2},\qquad
+M_\delta=1-\sigma^2(1-t^2)(1-\cos\beta_\delta).
+$$
+The positive scalar inner product of every mounted pair ensures that maximizing the inner product minimizes the rotation distance. In the unconstrained matrix-report error model with a closed operator-norm error radius on each route, half this minimum is the exact common-report threshold, attained at the midpoint of closest mounted matrices. With exact readouts, equivalence under the permitted rolls first occurs at $\delta=\beta(\epsilon)/2$, which tends to a value strictly larger than $\pi/4$. The shared clock and same endpoint-registered transport orbit thus coexist with a definite required observation-frame change.
+
+### A concrete parameter and geodesic shooting diagnostic
+
+The nonzero axial coefficient also holds at the explicit $a=7/25$, which lies in $(0,1-1/\sqrt2)$. The simple angle root of the length equation satisfies $1/5<v<1/4$. Indeed $213/20<C<533/50$. At $v=1/5$ we have $u>97/100$, $B_1>119/100$, $A_1<34/10$, so $u(B_1-a)> (97/100)(91/100)> (1/5)(44/10)>v(A_1+1)$. At $v=1/4$ the bounds $u<1$, $B_1<13/10$, $A_1>33/10$ give the opposite inequality. The monotonicity of the length-root function proves the claimed bracket. Consequently $u>24/25$, $v-au<0$, $Z>9/20$ and $H<1$. Since $c_2>12/5$ and $c_1<3/4$, the bracket in $F_2$ is strictly positive, bounded below by $(24/5)(9/20)^2-3/4>0$. Thus $F_2<0<F_1$ at this explicit choice. The same analytic existence proof applies.
+
+A floating-point geodesic shooting replay at $a=7/25$ solves all four divided matching equations directly, using the actual induced metric and projected transport equations. At $\epsilon=0.04,0.02,0.01$ respectively, it gives $b/\epsilon^2=0.00495710825,0.00495683749,0.00495677018$, approaching the analytic coefficient $0.00495674751$. The required roll angles in degrees are $98.46819846,98.46993495,98.47036904$, approaching $98.47051373$. The largest of the scaled numerical residuals is below $5\cdot10^{-11}$. These computations check the analytic construction and its leading coefficient numerically.
+
+### Projectively rational approximations with exact normal clocks
+
+The continuous matching family admits projectively rational waypoint approximations preserving all normal overlap identities exactly. For fixed $a=7/25$, let $0<\delta\ll\epsilon^3$ be a desired waypoint error. There are projectively rational marked two- and three-leg routes with common signed normal endpoints and all contiguous normal products, whose corresponding unit normals differ from the continuous family by $O(\delta)$. Their physical length difference is $O(\delta)$, physical right-angle errors are $O(\delta/\epsilon^3)$, and the operator difference of their actual closed transports after endpoint-frame roll is $O(\epsilon\delta)$.
+
+For the three-leg route use its orthonormal residual frame and approximate it by a rational orthogonal matrix within $O(\delta)$. Rational orthogonal matrices are dense because rational tangent-half-angle plane rotations approximate arbitrary plane rotations. Approximate each of the three half-angle tangents by a rational with error at most $\delta$, and express sine and cosine by the usual rational tangent-half-angle formulas. Recursively applying the Gram product construction then gives rational unit vertices $p_0,p_1,p_2,p_3$ with exact contiguous overlap products and the required accuracy, including a positive middle angle because $\delta\ll\epsilon^3$.
+
+For the two-leg intermediate point, fix these rational endpoints and put $g=p_0\cdot p_3$. The homogeneous quadric
+$$
+F(X)=(p_0\cdot X)(p_3\cdot X)-g|X|^2=0
+$$
+is exactly the right-corner condition after normalizing $X$. Its rational point $p_0$ provides a secant parametrization. Write $B$ for its polar form, so $2B(p_0,d)=(p_3-gp_0)\cdot d$. Let $Q_*$ be the continuous two-leg intermediate normal before approximation and $d_*=Q_*-p_{0,*}$ the vector from its original start. For the unperturbed quadratic and overlap $g_*=p_{0,*}\cdot p_{3,*}$, we have $F_*(d_*)=-2B_*(p_{0,*},d_*)=-(v-g_*u)$, where $u=p_{0,*}\cdot Q_*$, $v=p_{3,*}\cdot Q_*$ and $uv=g_*$. Thus $v-g_*u=g_*(1/u-u)$ has order $\epsilon^2$ with positive leading coefficient, since the first pair leg is asymptotic to $a\epsilon$. Approximate $d_*$ by a rational vector $d$ within $\delta$. The point
+$$
+X=p_0-\frac{2B(p_0,d)}{F(d)}d
+$$
+is rational and satisfies $F(X)=0$ by quadratic polarization. Both the numerator and denominator of the secant ratio change by $O(\epsilon\delta)$ from their unperturbed values because $|d_*|=O(\epsilon)$ and the vector $p_{3,*}-g_*p_{0,*}$ has order $\epsilon$. Hence the coefficient $-2B(p_0,d)/F(d)$ differs from one by $O(\delta/\epsilon)$. Multiplying by $|d|=O(\epsilon)$ gives $X=Q_*+O(\delta)$. Normalizing produces the projectively rational intermediate normal with exact overlap product and positive acute legs. Both marked routes therefore have exactly the same signed endpoints and reset normal clock.
+
+For an explicit height bound take $\delta=1/q$ for an integer $q$ with $q^{-1}\ll\epsilon^3$. Approximate the residual frame in a fixed rational Cayley chart near its limiting orthogonal frame. After one fixed rational orthogonal multiplication it has the form $(I-C)(I+C)^{-1}$ for a bounded skew matrix $C$. Rounding the independent entries of $C$ to denominator $q$ gives a rational frame with common denominator $O(q^4)$ by the four-dimensional determinant formula. The three half-angle approximations with denominator $q$ have sine and cosine denominators $O(q^2)$, so all three-route vertices have common denominator $D=O(q^{10})$. Write $p_0=P/D$, $p_3=T/D$ and $d=W/q$ with integer vectors. The cleared coordinates of the secant point are
+$$
+NP-MW,\qquad N=(P\cdot W)(T\cdot W)-(P\cdot T)|W|^2,\quad
+M=(D^2T-(P\cdot T)P)\cdot W .
+$$
+Their absolute magnitudes are $O(D^3q^2)=O(q^{32})$. Clearing common factors can only reduce the projective coordinate height.
+
+The body inverse Gauss map and the short induced-geodesic boundary-value maps are analytic in a common regular neighborhood. Lengths vary by $O(\delta)$, and initial and final geodesic velocities in a unit parameter interval vary by $O(\delta)$. Dividing by the original positive leg lengths, whose minimum has order $\epsilon^3$, gives the stated normalized tangent and right-angle error. In a radial tangent frame the spherical connection coefficients along these curves are $O(\epsilon)$. The curves and their derivatives vary by $O(\delta)$, so their transport equation coefficients vary by $O(\epsilon\delta)$ and the loop transport matrices have the same variation bound. The common endpoint direction changes by $O(\delta/\epsilon)$, and changing the roll axis by that amount changes the conjugation of a loop matrix of the form $I+O(\epsilon^2)$ by $O(\epsilon\delta)$. Thus the original exact relative roll still gives the asserted approximate equivalence at the new endpoint direction. In particular choosing $\delta=O(\epsilon^N)$ for any $N>3$ retains exact normal clocks while the remaining physical and transport errors decrease at the corresponding arbitrarily high algebraic orders.
+
+At $\epsilon=0.04$ the rational construction has also been replayed using exact rational arithmetic for the frame, every triple overlap and the pair quadric. With approximation denominators $q=2^{28},2^{32},2^{36}$ the maximum waypoint errors were approximately $3.44\cdot10^{-9},2.98\cdot10^{-10},2.28\cdot10^{-11}$. The corresponding numerical physical length differences were $6.24\cdot10^{-10},2.11\cdot10^{-11},5.44\cdot10^{-12}$ and the rolled transport differences were $9.37\cdot10^{-11},2.56\cdot10^{-12},3.93\cdot10^{-13}$. All exact normal product checks passed. The length, physical angle and transport errors were calculated by induced-geodesic shooting.
