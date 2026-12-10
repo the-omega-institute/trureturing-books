@@ -437,3 +437,137 @@ The same precision bound holds for the direct length and the sum of the leg leng
 The acceptance probability in the coherent preparation is $N_h(t)/(1+t+t^2)^2$. It is independent of the mounting. At $h=0$ its derivative at $t=1/4$ is $2/49$, so near symmetry the observed acceptance rate gives the signed parameter $h$ to an error linear in the rate error. At that setting the distinct squared base levels are separated. Within any pair of templates that share a nonzero base level, the first derivatives of their squared levels differ, as the exact replay checks. Their squared levels at common $h$ differ by at least a constant times $|h|$, which controls differences in their lengths. In the zero class the diagonal axis and zero axis have an order-$h^2$ gap, which controls the order-$h^2$ length discrepancy there.
 
 Use the acceptance estimate of $h$ to form the candidate squared levels and choose the one nearest the observed squared dot. Since changing $h$ perturbs both the levels and lengths by at most linear order, the total reconstruction error is linear in the acceptance-rate and squared-level errors near symmetry. Away from symmetry use the single adaptive axial setting with the endpoint report as above. The acceptance and axial rates can be obtained in the same trials. Their three outcomes are rejection, acceptance with the axial projection, and acceptance without it. The acceptance probability is at least $1/4$, so converting the joint frequencies to the conditional squared axial rate has bounded sensitivity. This gives uniform linear precision with one setting when both rates are observed. The one-scalar lower bound uses only the conditional axial reading.
+
+## Which symmetric native subdivisions preserve intrinsic time {#native-seam-symmetric-classification}
+
+**MODEL / ARGUED / CERT.** On the positive-product native family, use the balance $h=\alpha-\beta$ of the coefficients in $Uv=\alpha v+\beta Gv$. Require the entire ordered short normal arc to stay in the regular belt. Of the 576 literal two-letter factorizations, exactly 288 meet this requirement at $h=0$. Exactly 144 of those have the join on an intrinsic shortest path. For every sufficiently small nonzero $h$, exactly 288 factorizations still meet the regularity requirement, and exactly 24 have the join on an intrinsic shortest path. The counts describe the factorizations with their normalized kernel seeds, up to the common antipodal sign.
+
+### The relative rotations and the three regular shapes
+
+The two canonicalizing rotations separately range over the 24 proper rotations of a cube. Each relative rotation is therefore represented by 24 literal factorizations. Use the fixed canonical seed $(-1,0,1)/\sqrt2$ at $h=0$. The endpoints have dot $-1/2$, and the join is their sum. For axial coordinates $(a,b,c)$ at the three vertices, the squared tilt of the full plane is $4(a^2+ac+c^2)/3$. The axial census gives 12 relative rotations with tilt squared below $1/2$. Modulo common axial sign and route reversal, they have three shapes. Three rotations give $(0,0,0)$, including the identity and the two nontrivial rotations with axis $(1,1,1)$. Three give $(-1/2,0,1/2)$. Six give $(0,1/2,1/2)$.
+
+The 12 other rotations fall into three classes. Three have a vertex beyond the regular belt. Six have neighboring vertices at the same boundary latitude, with axial sine $\pm1/\sqrt2$. Their round midpoint already lies beyond the regular belt. Those nine rotations remain inadmissible under perturbation. The remaining three rotations have opposite boundary sines at the endpoints. Their endpoint sine derivatives are equal and nonzero, so either sign of a small perturbation sends one endpoint beyond the belt. This proves the asserted regular count in a neighborhood of zero.
+
+### The full regularity intervals of the normal short arcs
+
+Put $u=\alpha+\beta\in(1,2]$. Route reversal conjugates the finite mounting list, so it suffices to give the table for $h\ge0$. Let $u_1,u_2,u_3$ be the unique roots in $(1,2)$ of $2u^3-3u-3$, $u^4-4u-1$, and $u^6+6u^4-18u^2-18u-3$, respectively, in increasing order. Let $e_1,e_2,e_3$ be the coordinate vectors in the canonical imaginary space and set $D=e_1+e_2+e_3$. Axial vectors are taken up to a common sign. The regular parameter sets are
+
+| Axial vector | Regular values of $u$ |
+|---|---|
+| $0$, $D/2$, $e_i/\sqrt2$ for $i=1,2,3$, $(e_1+e_3)/\sqrt2$ | $(1,2]$ |
+| $e_1$, $e_3$, $e_2-D/2$ | $(1,u_2)$ |
+| $(e_2+e_3)/\sqrt2$ | $(u_1,2]$ |
+| $(e_1+e_2)/\sqrt2$ | $(u_3,2]$ |
+| $e_2$, $e_1-D/2$, $e_3-D/2$, $(e_i-e_j)/\sqrt2$ for $i<j$ | empty |
+
+For the exact check, let the ordered endpoint dot be $d$ and the axial sines be $a,c$. There is at most one stationary point of the axial sine along the short arc unless the whole arc is at the waist. Its endpoint derivatives have signs of $c-da$ and $dc-a$. The maximum absolute sine on the arc is attained at a vertex unless the derivatives have opposite signs. In that case its square is $(a^2+c^2-2dac)/(1-d^2)$. Thus it suffices to test the two strict endpoint inequalities and, when applicable, the strict interior inequality with threshold $1/2$ in squared coordinates.
+
+Insert the raw kernel vector and the rational function $d(u)$. Clear the positive denominators and reduce each inequality to the sign of $A(u)+B(u)h$ using $h^2=(4+u^2-u^3)/(3u+1)$. Its possible zeros are isolated by the polynomial numerator of $A(u)^2-B(u)^2h^2$. At an algebraic candidate root the signs of $A,B$ and their squared difference decide which signed branch is attained. The replay uses exact rational polynomial root isolation, tests one point in each cell, and tests all boundary roots. When an endpoint derivative changes sign the critical point passes through that endpoint. Therefore the derivative sign can change admissibility only at the listed endpoint or interior threshold roots. The resulting numbers of literal regular factorizations on $(1,u_1)$, $(u_1,u_2)$, $(u_2,u_3)$, and $(u_3,2]$ are respectively 336, 360, 264, and 288.
+
+### Intrinsic equality in the regular shapes
+
+The four types of axial vectors among the regular rotations are zero, the diagonal $(1,1,1)/2$, the two crossing templates, and the four shoulder templates. The zero vector gives the waist for the whole family. At $h=0$ the diagonal is also a waist case, and the crossing shapes give the symmetric oblique shortest path through the join. The shoulder shapes have positive length excess at zero by the [same-tilt obstruction](#native-seam-length-from-momentum). They keep positive excess nearby by continuity of the intrinsic distance.
+
+The diagonal obstruction holds for the entire interior family away from $h=0$. After choosing a common axial sign, both endpoint latitudes equal $b>0$. With endpoint dot $d$, we have $\sin^2 b=(1+2d)/4$ by summing the coordinates of the canonical unit seed. Hence $b<3/10$, and the angular short span $\Phi$ satisfies $\cos\Phi=(2d-1)/(3-2d)\ge-1/2$. The round normal arc stays at latitude at most $\pi/6$, since its largest squared axial coordinate is $(1+2d)/(2(1+d))\le1/4$.
+
+A constant-latitude competitor has length $f(b)\Phi\le F(2\pi/3)<\pi/2-2b$ with $F=f(0)$, excluding tips. A minimizing curve stays north of the waist. Reflecting any part below the waist to the north preserves length and makes a kink at a transverse crossing, which a minimum in the smooth belt cannot have. A tangency to the waist would force the geodesic to stay there by uniqueness of the initial-value problem. The minimum uses the angular short arc. Its latitude is strictly concave as a function of arclength, with one maximum $m$. Put $R=f(b)$ and $p=f(m)>0$. The two angular advances to the maximum agree. With the change of variable $t=\arccos(p/f(\lambda))$, each equals an integral of $1/\sin\lambda$ with respect to $t$, and so
+
+$$
+\frac\Phi2\ge\frac{\arccos(p/R)}{\sin m}
+\ge\sqrt{\frac{1-(b/m)^2}{F}}.
+$$
+
+For the second inequality use $\arccos x\ge\sqrt{2(1-x)}$, $R\le F$, and $\cos b-\cos m\ge (\sin m/m)(m^2-b^2)/2$, obtained by integrating $\sin\lambda\ge\lambda\sin m/m$. Thus $m<5b/4$. In particular $m<3/8$, $f(m)>11/50$, and $R/f(m)<9/8$ since $R-f(m)\le(m^2-b^2)/2$. For the latitude $\lambda_P(\phi)$ of any direct minimum, Clairaut's first integral now gives
+
+$$
+ (\lambda_P')^2\le F^2[(9/8)^2-1],\qquad
+ -\lambda_P''=\sin\lambda_P\big(f(\lambda_P)+2(\lambda_P')^2/f(\lambda_P)\big)<2b/3.
+$$
+
+The round short arc has latitude $\lambda_R\ge b$ and satisfies $-\lambda_R''\ge\sin\lambda_R\cos\lambda_R>4b/5$. These derivatives use the same angular coordinate $\phi$. The strict curvature bounds follow from $F<3/10$, $\lambda_P\le5b/4$, $\sin b\ge49b/50$, and $b\le\lambda_R\le\pi/6$. The function $\lambda_R-\lambda_P$ is strictly concave with zero endpoint values, so it is positive throughout the open arc. The native join on the round trace cannot lie on any direct minimum for $h\ne0$.
+
+For the crossing shapes take axial vectors $(-1,0,0)/\sqrt2$ and $(0,1,1)/\sqrt2$ after a common sign choice. Their latitudes at zero are $(\pi/6,0,-\pi/6)$. In both cases the direct angular span has zero first derivative and the endpoint latitude derivatives coincide, so the direct Clairaut momentum has zero derivative. Let $K_b,K_0$ be the angular advance density at latitude $b=\pi/6$ and at the waist with the common symmetric momentum. Differentiating the native middle azimuth minus the direct azimuth at that latitude gives, respectively,
+
+$$
+-\frac{13\sqrt2}{24}+\frac{\sqrt3 K_b}{24}+\frac{3K_0}{8},\qquad
+-\frac{17\sqrt2}{24}+\frac{5\sqrt3 K_b}{24}-\frac{K_0}{8}.
+$$
+
+The exact first jets and rigorous momentum bracket give the intervals $(-0.018,-0.017)$ and $(0.47,0.48)$. The unique direct minimum therefore misses the native join for small nonzero $h$ in both crossings. Uniqueness persists from the strict monotone-geodesic estimates at the symmetric seed. Only the identity relative rotation still gives equality for sufficiently small nonzero $h$. At a common elapsed time greater than both original-metric lengths, with constant speeds and light speed one, proper times agree precisely in the counted cases.
+
+## An intrinsic native subdivision away from symmetry {#native-off-symmetry-subdivision}
+
+**MODEL / ARGUED / CERT.** For the literal target $2002$ and the word $770\to546$, there is exactly one parameter on the full regular positive balance branch for which the native join lies on the actual shortest route. Its value is in $(137/100,139/100)$. This supplies an intrinsic equality away from the symmetric seed of the [local classification](#native-seam-symmetric-classification).
+
+With right canonical mounting, left multiplication by $i$ puts the two gates in the canonical form $G,U$. In canonical imaginary space the physical axial reading is the first coordinate. Set $h=\sqrt{(4+u^2-u^3)/(3u+1)}$, $\alpha=(u+h)/2$, and $\beta=(u-h)/2$. The normalized kernel vector is proportional to $(-1-\alpha\beta,\beta^2-\alpha,\alpha^2+\beta)$. The three endpoints are $v,Uv,Gv$. The relation $Uv=\alpha v+\beta Gv$ gives an exact ordered spherical subdivision, since both coefficients are positive. The two endpoint axial derivatives along the short spherical arc are positive, and the endpoint axial sines lie in the regular belt. This proves regularity of the entire short trace. The three latitudes obey $\lambda_0<\lambda_1<0<\lambda_2$.
+
+Write $F=f(0)$, $R=f(\lambda_2)$ and $Q=f(\lambda_0)$, so $0<R<Q<F$. The straight latitude-and-angle competitor has length below $\pi/2-|\lambda_0+\lambda_2|$. This excludes a tip passage. The two sides of any latitude turn give the lower angular bound $\sqrt2[2\arccos(R/F)-\arccos(R/Q)]$ from the [Clairaut turn estimate](#native-asymmetric-clairaut). The replay encloses this bound strictly above the specified direct angle throughout 256 interval cells. Therefore the actual minimum is unique and latitude-monotone. It has a positive momentum $p_d$ satisfying $A_{02}(p_d)=\Phi_{02}$.
+
+Let $\delta=\Phi_{01}-A_{01}(p_d)$ be the signed azimuthal error of the native join. At $u=137/100$, Darboux sums put $p_d$ between $0.02746$ and $0.02751$ and give $\delta<-0.004$. At $u=139/100$, they give $0.02579<p_d<0.02584$ and $\delta>0.009$. The intermediate latitude belongs to the direct minimum exactly when $\delta=0$.
+
+The same interval cells bracket $p_d$ between $0.0255$ and $0.0278$. Write $K_i$ for the angular density at $\lambda_i$ and $M_{ij}=\partial_p A_{ij}(p_d)$. Differentiation of the direct shooting equation gives $p_d'=(\Phi_{02}'+K_0\lambda_0'-K_2\lambda_2')/M_{02}$. Inserting this in $\delta'=\Phi_{01}'+K_0\lambda_0'-K_1\lambda_1'-M_{01}p_d'$ gives a strictly positive interval bound in each cell. The $M_{ij}$ checks use monotone Darboux bounds in sine latitude for $f/(f^2-p_d^2)^{3/2}$ with the sine-coordinate Jacobian. Hence the zero is unique in the stated interval. At this parameter the folded route can take the two parts of the same intrinsic minimum, so it has the same length and the same proper time as the direct route at common admissible constant-speed elapsed time. On either side the calibrated seam window response distinguishes the two tangent momenta when the two legs are monotone. The signed azimuth residual itself already witnesses failure of intrinsic subdivision there.
+
+### A second literal mounting
+
+The word $154\to455$ with target $10010$ has exactly one such parameter on the entire positive balance branch. Its zero is in $(135/100,138/100)$. The left mounting is given by $(1+k)/\sqrt2$, with $k$ the quaternion unit. Use the common axial reflection to take the axis $-e_3/\sqrt2$, giving the same latitude order as above. The regularity and tip comparisons persist. Here $R$ is the radius at the first endpoint. A turn on either side has angular advance at least $A_{02}(p)+2\sqrt2\arccos(p/R)$. To bound it on $p/R\in[i/16,(i+1)/16]$, evaluate the increasing first term at the lower endpoint and the decreasing second term at the upper endpoint. Every such sum exceeds the direct angle in the 256 parameter cells of the root interval. The derivative test applies with $0.1280<p_d<0.1292$. It is strictly positive throughout, and the endpoint residuals lie below $-0.001$ and above $0.002$, respectively.
+
+Outside the root interval use a normalized residual to keep the shrinking leg at $u=1$ well conditioned. If $a,b,c$ are the three axial sines, then $\sin\Phi_{01}=\beta T$ with $T=\cos\lambda_2\sin\Phi_{02}/\cos\lambda_1$, by the positive-coefficient relation between the projected angular vectors. The sine difference satisfies $b-a=\beta X$, where $X=c-(2\alpha d+\beta)a/(1+\alpha)$. This follows by subtracting $1$ from the squared norm of $\alpha x+\beta z$. In these coordinates $\alpha>1>\beta>0$ when $1<u<2$, because $h^2-(2-u)^2=4u(u-1)(2-u)/(3u+1)>0$. The axial order $a<b<0<c$ follows from the kernel coordinates. In particular $(b-a)\sqrt{2}\|v_{\rm raw}\|=(\alpha-1)(\alpha+1-\beta)$. Also $|a|\ge c$, so the smaller endpoint radius is consistently $R$.
+
+The normalized angle $\Phi_{01}/\beta$ is $\arcsin(\beta T)/\beta$. At the degenerate end the replay encloses it between $T$ and $T/\sqrt{1-(\beta T)^2}$. Write $H(s,p)$ for the angular density in the sine coordinate, including the Jacobian. Then $A_{01}(p)/\beta=X\int_0^1 H(a+\beta Xr,p)\,dr$. The density decreases on this negative-sine interval, giving monotone Darboux enclosures without subtracting two nearby cumulative integrals. The replay repeats the direct minimum and momentum checks on the outer parameter intervals, refining the last turn bins near $p/R=1$. It certifies $\delta/\beta<0$ up to $u=135/100$ and $\delta/\beta>0$ from $u=138/100$ to $2$. Thus there are no other intrinsic subdivisions on this positive balance branch.
+
+For the first word $2002$, the regular interval ends at the quartic cutoff $u_2$ in the [regularity table](#native-seam-symmetric-classification). Its final latitude approaches the north tip. Throughout the open regular interval $\lambda_2\ge|\lambda_0|$, since the raw difference of the endpoint sine magnitudes is $(\alpha-1)(\alpha+1-\beta)$. A meridian followed by the final latitude arc has length $\lambda_2-\lambda_0+R\Phi_{02}$. It is strictly shorter than passing through the north tip because $R\le(\pi/4-\lambda_2)/\sqrt2$ and $\Phi_{02}<2\sqrt2$. The north tip is the nearer of the two tip routes. The lower bound on a latitude turn from the first proof then applies all along the branch. On the last cells one may use $\arccos(R/Q)\le\pi/2$ and an upper bound on $R$ in the other term.
+
+The same $\beta$-normalized expressions apply to this mounting. In the cells touching the quartic cutoff it suffices to place $p_d$ between zero and the upper bound on $R$, since the residual integral is over the negative-latitude first leg, where $f\ge Q>R$. No division by a vanishing endpoint radius is needed in that integral. The replay checks $\delta/\beta<0$ up to $u=137/100$ and $\delta/\beta>0$ from $u=139/100$ to the end of the regular interval, using a rational enclosure of $u_2$ on the final cells. This excludes any second equality in the first mounting.
+
+At either isolated root in this section, write $u_*$ for the root and $M_{1,*},M_{2,*}$ for the two shooting derivatives at its common physical momentum. The two minimizing legs are restrictions of the unique monotone direct geodesic at the root. The strict regularity and the positive shooting derivatives keep the minimizing legs monotone on a neighborhood. Varying the join azimuth at its latitude therefore gives
+
+$$
+E(u)=\frac12\big(M_{1,*}^{-1}+M_{2,*}^{-1}\big)\delta'(u_*)^2(u-u_*)^2+O(|u-u_*|^3).
+$$
+
+Indeed the azimuth derivative of the summed length is the difference of the two momenta. Its value at the direct crossing is zero, and its derivative there is $M_1^{-1}+M_2^{-1}$. Since $\delta'(u_*)>0$, the transverse change of the seam momentum is linear and the length loss is quadratic at each of the asymmetric equalities.
+
+### Two mountings excluded by the turning angle
+
+On the positive balance branch, neither axial template $e_2/\sqrt2$ nor $e_2-D/2$ gives an intrinsic subdivision anywhere in its regular parameter interval. Use a common axial sign so that their sine latitudes have the order $0<a<c\le b$, where $b$ denotes the join. For the raw kernel coordinates $(x,y,z)$, we have $x<y<0<z$ and $z>|x|$ when $1<u<2$. For $-e_2/\sqrt2$ the sines are $(-y,z,-x)/(\sqrt2\|v_{\rm raw}\|)$. For $D/2-e_2$ they are $(x-y+z,y+z-x,y+z-x)/(2\|v_{\rm raw}\|)$ by the formulas for $U$ and $G$. This proves the order. The symmetric value $u=2$ for $e_2/\sqrt2$ is the known shoulder shape with positive excess.
+
+A meridian followed by the final latitude arc excludes both tips: the north tip is nearer, and the angular span is below $2\sqrt2$. The minimum stays in positive latitude by waist reflection and geodesic uniqueness. Suppose it passed through the join. Its latitude is strictly concave and it has a turn at or above the join. Write $R_b=f(\arcsin b)$ and let $p\le R_b$ be the momentum. For the second template the join and final latitude agree. An earlier turn would give strictly decreasing latitude between them, which is impossible. For the first template the replay verifies $\cos\Phi_{01}>R_b/f(\arcsin a)$. If the turn occurred before or at the join, the first leg would already have angular advance at least $\sqrt2\arccos(p/f(\arcsin a))>\Phi_{01}$, by changing variables from latitude to radius. Thus the first leg would have to be monotone in either case.
+
+The normalized first-leg shooting integral at $p=3R_b/5$ exceeds its prescribed angle throughout both intervals. The replay uses the same $\beta$-normalized representation and increasing Darboux lower sums in positive sine latitude. Therefore any such geodesic has $p<3R_b/5$. Both sides from join latitude to the outward turn contribute, giving total angle at least $2\sqrt2\arccos(p/R_b)>2\sqrt2\arccos(3/5)$. The replay verifies that the actual endpoint angular separation is below the last quantity. This excludes the supposed intrinsic subdivision throughout both regular intervals, including approaches to a boundary latitude.
+
+### The original crossing has only its symmetric equality
+
+For $6006$ with $154\to2730$, the axial template is $e_1/\sqrt2$. In canonical coordinates $\lambda_0<\lambda_1<0<\lambda_2$ and $\lambda_2\ge|\lambda_0|$ on the positive balance branch. As in the $2002$ comparison, the parallel competitor excludes tips and the crossing turn estimate excludes turns on $1<u\le99/50$. A lower enclosure for $p_d$ comes from the exact test $A_{02}(p_{\rm low})<\Phi_{02}$. The replay checks $A_{01}(p_{\rm low})/\beta>\Phi_{01}/\beta$ on 3562 cells. The angle advance is increasing in momentum, so $\delta<0$ there.
+
+On $99/50\le u<2$ the canonical seed ratio has $1<|z/x|<40/37$. In fact $|z/x|-1=(\alpha-1)(\alpha+1-\beta)/(1+\alpha\beta)$, and $0<h<152/1000$ on that interval gives the claimed bound. In the signed Cayley coordinate $z/x=-e^{-s}$, this is inside the reflected half of the [certified finite window](#native-seam-finite-window). Its nonzero seam residual rules out intrinsic equality there. Only the symmetric seed $u=2$ gives equality in this mounting, using route reversal for the other balance branch.
+
+### The other crossing templates
+
+For $e_3$, use the common reflection to take axial sines proportional to $(-z,x,-y)$ from the raw kernel vector $(x,y,z)$. The first latitude is negative and has largest absolute value. The direct arc crosses the waist, and the same exclusion of tips and latitude turns applies. On the portion away from the first tip, a lower enclosure for $p_d$ bounds $A_{01}(p_d)/\beta$ strictly above the normalized prescribed angle. Near the quartic cutoff, write $\delta=A_{12}(p_d)-\Phi_{12}$ by additivity. The radius $R$ at the first vertex bounds $p_d$ from above. The second leg stays at radii bounded away from zero, so its angle at an upper enclosure of $R$ remains strictly below $\Phi_{12}$. The 2218 cells exclude every residual zero on the regular interval of $e_3$.
+
+For $(e_2+e_3)/\sqrt2$ reflect to take sines proportional to $(-(y+z),z+x,-(x+y))$. The join is north of the waist for $h>0$. The direct path remains latitude-monotone by the tip and turn inequalities. On the portion $u_1<u\le99/50$, bound $p_d$ from above and enclose $A_{01}(p_d)$ by the sum of the two hemisphere integrals. This gives $\delta>0$ on 2788 cells. Near $u=2$ use $h$ instead of $u$, with $du/dh=-2(3u+1)h/(3u^2-2u+3h^2)$. The derivative formula for $\delta$ gives $d\delta/dh>0$ on 256 cells covering $0\le h\le0.152$. Here $\delta(0)=0$ and that balance interval reaches past $u=99/50$. This crossing therefore has only the symmetric equality.
+
+### The two remaining tilted templates
+
+For $(e_1+e_3)/\sqrt2$, the three sine latitudes $a,b,c$ are proportional to $(x+z,y-x,y+z)$ and satisfy $0<a<b<c=a+b$ in the interior. The meridian and parallel competitor excludes tips, since $\Phi_{02}<2\sqrt2$. The direct minimum stays north of the waist by reflection and uniqueness, and its latitude is strictly concave along arclength. If it passed through the join, its first leg would be monotone in latitude. It would then either remain monotone, or turn once north of the final latitude.
+
+Use $\tau=u-1$ and write the sines as $\tau S_i$ and momentum as $p=F-\tau^2 P$. Let $C(y)=\sqrt{1-\tau^2y^2}$, $L(y)=y^2/(1+C(y))$, and $f_y=F-\tau^2 L(y)$. Dividing the first angular equation by $\tau$ removes the degenerate leg. In fact $S_1-S_0=\tau B$ for an analytic bounded $B>0$. To evaluate these expressions at $\tau=0$, put $w=\beta/\tau=2(u^2+u+1)/((3u+1)(u+h))$. The seed equation gives $w-3/4=7\tau^2/[4(3\tau+4)(4+\tau-4\tau w)]$, which removes the last cancellation in $B$. In the scaled sine variable the integration density is
+
+$$
+\frac{p}{C(y) f_y \sqrt{(P-L(y))(f_y+p)}}.
+$$
+
+Monotone Darboux sums bracket $P$ from the first angular equation, then enclose the full monotone advance below $\Phi_{02}$. For a turning continuation the two endpoint-to-turn integrals are bounded below using $1/\sin m$, where $m$ is the turn latitude. Using $\arccos x\ge\sqrt{2(1-x)}$, the sum of the lower bounds is
+
+$$
+\sum_{i\in\{0,2\}}
+   \frac{\sqrt{2(P-L(S_i))/f_{S_i}}}{\sqrt{2P-P^2\tau^2}}.
+$$
+
+It is strictly greater than $\Phi_{02}$ on the same 2558 parameter cells. Both continuations are excluded. The symmetric endpoint of this template is a shoulder and has positive excess.
+
+For $(e_1+e_2)/\sqrt2$, reflect to take sines proportional to $(-x-y,z-y,-z-x)$. The start is north, the end south, and the join is north of the start. The nearest tip is excluded by the parallel competitor at the start latitude. A minimum through the join has to turn on the north side, with momentum at most the radius $R_b$ at the join. For start radius $R$, its angular advance is at least $A_{02}(p)+2\sqrt2\arccos(p/R)$. The 112 parameter cells check this lower bound against the prescribed angle on $0\le p/R\le R_b/R$. In each momentum bin use the monotone advance at its left endpoint and the turn term at the right endpoint, splitting bins as needed. This excludes equality throughout the regular interval. The symmetric endpoint is again a shoulder.
+
+### Count over the full regular family
+
+The two roots above are distinct. Stricter endpoint sign checks put the $10010$ root in $(1.3607,1.3608)$ and the $2002$ root in $(1.3764,1.3765)$. Over all 576 positive factorizations, the number of regular intrinsic subdivisions is $144$ at $u=2$, $72$ at the first root, $48$ at the second root, and $24$ at every other value $1<u<2$. The identity relative rotation always contributes 24. The axial vector $e_3/\sqrt2$ comes from two relative rotations, adding 48 at the first root. The vector $e_1$ comes from one relative rotation, adding 24 at the second root. A sign change of $h$ exchanges the endpoint-weight order and permutes the mounting templates by $GJ$, preserving all counts. Hence these numbers apply to both balance branches. With both paths run at constant speed over the same admissible elapsed time, the same counts classify equality of proper times.

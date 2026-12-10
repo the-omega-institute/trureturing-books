@@ -30,6 +30,36 @@ $$
 条件 $\langle a, b\rangle_{\mathbb{R}}^2 < \norm{a}^2 \norm{b}^2$ 保证 $a, b$ 线性无关，张成 $\mathbb{R}^3$ 的一个二维平面且两单位轴方向夹角 $\alpha \in (0, \pi)$ 满足 $\sin\alpha > 0$。在源码中，首先利用绕轴 $a$ 与绕轴 $b$ 的连续旋转可以调整向量在轴向上的投影高度（广义欧拉角分解）：因为每一步允许从完整连续圆群 $\mathrm{axisCircle}(a)$ 或 $\mathrm{axisCircle}(b)$ 中选取**任意连续实角度**，通过交替绕 $a$ 与 $b$ 的有限次旋转即可将轴 $a$ 搬运到球面上任意目标方向 $R(a)$，最后再补乘一个属于 $\mathrm{axisCircle}(a)$ 的轴向旋转对齐垂直平面方向，从而以有限字乘积 $l.\mathrm{prod}$ 精确拼出任意满足 $\mathrm{determinant}(R) = 1$ 的三维旋转 $R$。完整证明由 Lean 内核检查。
 :::
 
+在连续角度的分解中，还可以数清第二个转动圆需要用几次。设 $a,b$ 是不共线的单位轴，$A,B$ 是对应的转动圆，并记
+\[
+\delta=\arccos|\langle a,b\rangle|,\qquad \beta=\arccos\langle a,Ra\rangle .
+\]
+每个因子都按选用的转动圆标记，恒等因子也一样。
+
+::: {.theorem #thm-two-axis-exact-aba title="一次第二轴转动的精确判据" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff"}
+设 $R$ 保向。存在 $T,U\in A$ 和 $S\in B$ 使 $R=TSU$，当且仅当
+\[
+\langle a,Ra\rangle\ge 2\langle a,b\rangle^2-1,
+\]
+也就是 $\beta\le 2\delta$。
+:::
+
+::: {.proof #pf-two-axis-exact-aba}
+选取 $b$ 的方向使 $c=\langle a,b\rangle\ge0$，这保留同一个转动圆 $B$。写 $a=cb+v$，其中 $v\perp b$。若 $S$ 将 $b^\perp$ 转过 $\theta$，内积 $\langle a,Sa\rangle=c^2+(1-c^2)\cos\theta$ 可取从 $2c^2-1$ 到 $1$ 的任意值。$A$ 可在关于 $a$ 的每条纬线上将任一点移到另一点。若 $Ra$ 在上述球冠内，依次选 $S$ 和 $T\in A$ 使 $TSa=Ra$，于是 $U=(TS)^{-1}R$ 固定 $a$。反过来，$U$ 固定 $a$，$T$ 保持该纬度，所以 $R=TSU$ 时内积仍在同一范围。
+:::
+
+::: {.theorem #thm-two-axis-second-axis-minimum title="第二轴字母的最少次数" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.second_axis_count"}
+分解 $R$ 所需的最少 $B$ 标签数为
+\[
+n=\left\lceil \frac{\beta}{2\delta}\right\rceil .
+\]
+达到下界的分解有 $n$ 个 $B$ 标签和 $n+1$ 个 $A$ 标签位置，其中允许恒等因子。
+:::
+
+::: {.proof #pf-two-axis-second-axis-minimum}
+一个 $B$ 字母使到 $a$ 的角距离至多改变 $2\delta$。固定 $b$ 的转动使 $a$ 自身移动至多 $2\delta$，这由经过 $b$ 的球面三角不等式得到。一个 $A$ 字母保持到 $a$ 的角距离。跟随初始方向 $a$ 到终点 $Ra$，可得 $\beta\le 2n\delta$。构造等号时，沿子午线走 $n$ 步，每步角长度至多 $2\delta$，并对每步的子午线转动使用上面的分解。相邻的 $A$ 因子可以合并，剩余的固定 $a$ 的转动并入最后一个 $A$ 位置。若 $\beta=0$，$R$ 本身就在 $A$ 中。
+:::
+
 **关键警示：切勿把 [@prop-two-axis-finite-word] 的“连续两轴有限字精确可达”误当作离散量子门 $\{H, T\}$ 的性质！**
 
 在 [@prop-two-axis-finite-word] 中，每一个字母都可以从无穷连续圆 $\mathrm{axisCircle}(a)$ 或 $\mathrm{axisCircle}(b)$ 中任选连续实角度，而且定理没有对字长或离散化误差给出定量约束。与此相反，在离散量子门编译中，我们必须严格采用与上面连续字群不同的记号，直面**有限字长 $L$ 下的离散轨道与刘徽三维割圆术几何**（见图 16 面板 II）：
