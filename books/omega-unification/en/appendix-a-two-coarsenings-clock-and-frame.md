@@ -687,3 +687,78 @@ If both are feasible, reading their endpoint overlaps with error strictly below 
 Every finite signed bilateral Hurwitz word is a rational orthogonal matrix. From a common rational projective seed, division by the common squared seed norm makes all signed endpoint and leg overlaps rational. This theorem excludes the continuous critical locus for every such route with the stated local-right and acute geometry. For roots of positive discriminant, further orbit and oriented-volume conditions may be needed. The result uses the exact route equation and arithmetic descent, independently of the prime spectral evaluation.
 
 For an example of the remaining arithmetic requirement, choose equal outer half-angle tangents $x=z=1/5$ and $y=3/70$. Then $A=B=3/14$, $\Delta=(23/196)^2$, and the two roots are $u=3/4$ and $u=31/49$. The positive rational overlaps are $g=2449041/3318484$ and $g=30706421/40651429$, respectively. The angular total is below $\pi/2$, so the local residual circle and matching two-leg construction realize both continuous routes. However their oriented four-volume magnitudes, obtained from $\sin^2 a\sin b\sqrt{1-u^2}$, are $2625\sqrt7/829621$ and $18000\sqrt{10}/5807347$. A common rational projective seed forces rational oriented four-volume as well, since each of the four rational numerator vectors is divided by the same square root of the squared seed norm. Both candidates therefore fail that native-reachability condition. All displayed rational values and radicals are verified by exact arithmetic.
+
+### Density of rational simple trace coincidences and rational-volume realization {#ou-native-rational-simple-trace}
+
+For each rational $0<A<1$, set $c=1-A$, $k_0=c+4A/c$ and $k_* = k_0+\sqrt{k_0^2-c^2}$. For rational $k$ in $(k_0,k_*)$ put
+$$
+ B=\frac{2c(k-k_0)}{k^2-c^2},\qquad \delta=c-kB.
+$$
+Direct substitution gives $\delta^2=[(1-A)(1-B)]^2-8AB$. Moreover $B$ increases strictly from zero to the critical positive root $B_*(A)$ on this interval, since its derivative has the sign of $-k^2+2k_0k-c^2$. At $k_*$, $\delta=0$. The discriminant decreases strictly in $B$ on $[0,1]$, and its value at $B=1-A$ is negative, so $B_*(A)<1-A$. For $0<B<B_*(A)$ the discriminant is positive, and both roots of the normalized alias equation lie in $(A+B,1)$ by the threshold theorem. Rational choices of $k$ therefore give rational simple roots dense in this interval of middle-to-outer ratios. Varying rational $A$ gives density in the strict feasible ratio region.
+
+For each of these rational ratio pairs and either rational root $u$, fix any positive rational $r$ and choose
+$$
+ C=1-u^2,\qquad x=\sqrt C\,r,\qquad y=A x,\qquad z=(A/B)x.
+$$
+All three leg cosines and $\xi=u xz$ are rational. By taking $r$ sufficiently small, the angular total is below $\pi/2$, so the preceding converse realizes both continuous routes. The oriented four-volume magnitude $\sin a\sin b\sin d\sqrt{1-u^2}$ is rational: each sine belongs to $\sqrt C\,\mathbb Q$ and the product has the factor $C^2$. Hence the rational oriented-volume obstruction can be removed by choosing the common half-angle square class appropriately.
+
+A stronger rational-coordinate realization is available when $C=s_1^2+s_2^2$ for rational $s_1,s_2$. Take orthonormal vectors in $\mathbb R^4$ given by
+$$
+ e_0=(1,0,0,0),\quad e_1=(0,s_1,s_2,0)/\sqrt C,\quad
+ e_2=(0,-s_2,s_1,0)/\sqrt C,\quad e_3=(0,0,0,1).
+$$
+Let $q_0=e_0$, $q_1=\cos a\,e_0+\sin a\,e_1$, $q_2=\cos b\,q_1+\sin b\,e_2$ and $n=-\sin a\,e_0+\cos a\,e_1$. Put
+$$
+ q_3=\cos d\,q_2+\sin d\,(u n+\sqrt C\,e_3).
+$$
+The displayed vectors are rational unit vertices. The tangent along each incoming arc is orthogonal to the chosen outgoing tangent at both joins. The endpoint overlap is $g=g_0-u\sin a\sin d$, as required by the trace equation. For example $A=B=3/14$ and $u=31/49$ give $C=(12/49)^2+(36/49)^2$, so the rational realization holds at arbitrarily small positive total angle. These vertices realize the local-right three-leg route and have a continuous two-leg counterpart with exactly the same total angle, endpoint and transport trace. The previously proved exclusion for two fully native composite routes applies at small angles, so common membership of these vertex sets in a native orbit is a further constraint. The construction also leaves rational coordinate realization of the two-leg counterpart as an additional condition.
+
+### An exact pair and triple with rational unit vertices
+
+Both routes can also have rational vertices at once. Set $C=8/9$, $u=1/3$, and choose the three half-angle tangents and the two half-angle tangents as follows:
+$$
+ (x,y,z)=\sqrt C\,(1/20,1/120,1/15),\qquad
+ (p,q)=\sqrt C\,(5/56,207/5780).
+$$
+The ratio pair is $A=1/6,B=1/8$. It satisfies $(1-u)(u-A-B)=AB(1+u)=1/36$. Since $C=(2/3)^2+(2/3)^2$, use the preceding rational three-leg construction with $s_1=s_2=2/3$. Its endpoint overlap is $g=14612025367/14854421483$. For the two-leg route, take the initial midpoint $m=\cos(2\arctan p)e_0+\sin(2\arctan p)e_1$ and endpoint $q'_3=\cos(2\arctan q)m+\sin(2\arctan q)e_2$. The cosine product is exactly $g$. Both are rational unit vectors. If $q'_3\ne q_3$, the rational orthogonal reflection in the hyperplane normal to $q'_3-q_3$ fixes $e_0$ and maps $q'_3$ to $q_3$. Apply it to $m$ to get the desired two-leg midpoint. The local right condition is preserved.
+
+Equality of total angle follows from the addition formula for the half angles. Canceling their common factor $\sqrt C$ gives the exact equality
+$$
+ \frac{1/20+1/120+1/15-C/(20\cdot120\cdot15)}{1-C(1/(20\cdot120)+1/(20\cdot15)+1/(120\cdot15))}
+ =\frac{5/56+207/5780}{1-C(5/56)(207/5780)}.
+$$
+Both denominators are positive, and both totals are less than $1/4$ by the short-angle bound for the triple and the injectivity of tangent on $(0,\pi/2)$. The exact normalized common trace is $196440863/196442979$, obtained independently from the two Spin scalar formulas as well as the alias equation. Thus all five vertices, both corner conditions, the common endpoint, angular total and normalized trace admit simultaneous rational realization. The signed endpoint clock defect of the triple remains positive. The exact rational-coordinate construction includes no native orbit assumption.
+
+### A uniform finite-radius stabilizer bound for native routes {#ou-native-stabilizer-plane-bound}
+
+`ARGUED` For every finite collection of signed native composite paths from the same starting spinor, each with total round angular length at most $L\le1/4$, their cumulative actions have a common unit fixed point $q_*$. The squared transverse radius $R$ of every vertex around this point is bounded by
+$$
+ R\le \frac53 L^2 .
+$$
+In particular, every exact local-right three-leg native trace coincidence with a continuous two-leg right counterpart at the same endpoint and total angle $L\le1/4$ has equal outer leg angles. If both routes are composite-native, no such exact coincidence exists for $0<L\le1/72$.
+
+For the finite group of signed bilateral Hurwitz actions, compute the rational matrix $Q_G=(I-G)^{\mathsf T}(I-G)$ for each action. The exact replay enumerates all 288 matrices using the 24 doubled Hurwitz units on each side. The identity is the sole zero. For the 205 nonsingular matrices, $Q_G>I/4$ in the positive-definite order. Each of the remaining 82 nonidentity matrices satisfies $Q_G=k E$ for $k=3$ or $4$, where $E$ is the orthogonal projection onto the complement of its two-dimensional fixed plane. There are 50 distinct such planes. For the 721 disjoint pairs their projection complements satisfy $E_i+E_j>I/18$. For every pair of distinct intersecting planes, the positive spectrum of $E_i+E_j$ is at least $2/5$. For the 696 triples whose planes intersect pairwise but have trivial collective intersection, $E_i+E_j+E_k>I/6$. These are exact rational comparisons. The certificate checks positive definiteness by leading principal minors, and the positive-spectrum estimate by nonnegativity of the principal minors of $(E_i+E_j)^2-(2/5)(E_i+E_j)$.
+
+Write every vertex as $h p_0$ for a cumulative action $h$ of its own path, where $p_0$ is the common start. Its Euclidean displacement from $p_0$ is at most its round distance, and hence at most $L$. All nonidentity $h$ must have fixed planes since $L\le1/4$. For such a plane with complement projection $E$, $\|Ep_0\|^2\le L^2/3$. Any two disjoint planes would give a sum of squared projection distances greater than $1/18$, whereas $2L^2/3\le1/24$. Any three pairwise-intersecting planes with trivial common intersection give a sum greater than $1/6$, whereas $L^2\le1/16$. Consequently all planes share a nonzero subspace. In fact, two distinct planes share a line, and any further plane must contain that line by the triple condition. For two such planes the positive-spectrum bound gives the squared distance from $p_0$ to their line at most $(5/2)(2L^2/3)$. For a single distinct plane the bound is at most $L^2/3$. In either case the projection of $p_0$ onto the common subspace is nonzero. Normalize it to obtain $q_*$. Each cumulative action fixes $q_*$, so after left translation it acts by a tetrahedral conjugation, and $R$ is identical at all vertices.
+
+The discrete normal-form argument in the earlier composite trace theorem up to equality of the two outer overlaps now applies for $L\le1/4$. Indeed $\cos(L/2)\ge127/128>109/110$, giving the same middle chord bound $C_2<11/25$. The two-leg endpoint lower ratio $(1-L^2/24)/\sqrt 2$ still exceeds $7/10>750/1097$, which preserves the axis and limiting-direction exclusions. The two local-right equations in the resulting signed cyclic normal form force the two signs to agree when $R<1/4$, guaranteed by $R\le5/48$. Thus the outer overlaps are exactly equal. The unequal outer angles of the exhibited rational five-vertex trace coincidence at total angle below $1/4$ rule out native reachability of its triple even after changing the common frame.
+
+For $L\le1/72$, the stronger bound $R\le5/15552<1/3000$ satisfies every remaining small-transverse-radius comparison in the explicit composite-native exclusion. That result therefore applies with the improved angular radius $1/72$. No approximation to the finite-group matrices or their spectrum is used in the certificate or the exclusion.
+
+### The endpoint-axis observation separates every local-right trace coincidence {#ou-local-right-trace-axial-obstruction}
+
+Let the closed three-leg round route have vertices $p_0,p_1,p_2,p_3$ and return by the direct minor arc. Write $s_i=p_{i-1}\cdot p_i$, $g=p_0\cdot p_3$, $c=p_0\cdot p_2$, and $D=\det(p_0,p_1,p_2,p_3)$ in an oriented ambient frame. Assume the joins use short arcs, $0<g<1$ and $c>-1$. In an oriented tangent basis at $p_0$, put $v_i=p_i-(p_i\cdot p_0)p_0$ and $k=v_3/\sqrt{1-g^2}$. If the Spin lift of the closed transport is $(w,j)$ with the convention obtained by positive short-arc transport around the fan triangles, then
+$$
+ j\cdot k=\frac{D}{2\sqrt{(1-g)(1+s_1)(1+s_2)(1+s_3)}}.
+$$
+To verify this, close the first two legs via $p_2\to p_0$, then transport around the triangle $p_0,p_2,p_3$. The two unit-quaternion numerators are $(A_1,v_1\times v_2)$ and $(A_2,v_2\times v_3)$ with $A_1=1+s_1+s_2+c$, $A_2=1+c+s_3+g$. Their respective squared normalization factors are $N_1^2=2(1+s_1)(1+s_2)(1+c)$ and $N_2^2=2(1+c)(1+s_3)(1+g)$. In the chronological product the imaginary numerator is
+$$
+ A_2(v_1\times v_2)+A_1(v_2\times v_3)+(v_2\times v_3)\times(v_1\times v_2).
+$$
+Taking its dot product with $v_3$ gives $D(A_2-v_2\cdot v_3)=D(1+c)(1+g)$, since the double cross product is $-Dv_2$. Division by $N_1N_2\sqrt{1-g^2}$ proves the formula.
+
+For two local right joins let $r=g-s_1s_2s_3$ and $U=(1+s_1)(1+s_3)$. If $H$ is the closed rotation matrix, the axial vector of $(H-H^{\mathsf T})/2$ is $2wj$. The earlier scalar formula therefore gives the exact signed endpoint-axis observation
+$$
+ \chi=2w(j\cdot k)=\frac{D(1+r/U)}{2\sqrt{1-g^2}}.
+$$
+In every feasible trace coincidence, $r/U=-\xi$ with $y(x+z)<\xi<xz<1$. The local-right residual circle gives $|D|=\sin a\sin b\sin d\sqrt{1-(\xi/(xz))^2}>0$. Hence $\chi\ne0$. A closed two-leg right route has axis perpendicular to the endpoint direction, so its $\chi$ is zero, including after any rotation of the tangent reference about $k$. This proves that a common fixed endpoint direction always distinguishes the full rotations in these local-right trace coincidences. The common-frame trace forgets precisely the additional endpoint-axis information used here. For the exact five-rational-vertex example, direct transport of all three tangent basis vectors confirms $\chi^2=8381499392/35712761343802173$ for the triple and zero for the pair.
