@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "59f5f1f5ffd5209b6a422d3a45e927ae9af6dfb5",
-  "pinned_at": "2026-12-10T01:34:11Z",
+  "commit": "f4c8ee622ec874cbeb23e96ca81796119e63592f",
+  "pinned_at": "2026-12-10T02:25:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18364,8 +18364,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_frame_invariant",
       "kind": "theorem",
-      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
-      "line": 69,
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 73,
       "signature": "theorem address_masses_frame_invariant (ρ : StateMatrix) (p : Equiv.Perm Corner) (k : Slot) : addressMass (ρ.submatrix (transport p) (transport p)) k = addressMass ρ k",
       "axioms": [
         "Classical.choice",
@@ -18377,8 +18377,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_normalize",
       "kind": "theorem",
-      "statement_id": "sha256:c37948ad4b43f3cf8cdcddabe58c6e0a7426c4e3c441a8c52489124aa0da8e5b",
-      "line": 63,
+      "statement_id": "sha256:0576990cbb9d8cc69120395686d1cb1bdd13e4a3c8d6308b33a8130dce6e03ca",
+      "line": 67,
       "signature": "theorem address_masses_normalize (ρ : StateMatrix) (nonzero : denominator ρ ≠ 0) : (∑ k, addressMass ρ k) = 1",
       "axioms": [
         "Classical.choice",
@@ -20410,6 +20410,19 @@
       "statement_id": "sha256:19a2f73041329731fa4d98c3fad49afe153810609a4335e68ce7601add4f9bd8",
       "line": 60,
       "signature": "public theorem weak_inner_product_defect : let observe : (p : Problem.{u}) → p.K → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/WeightedHermitianFlux.weighted_probability_derivative": {
+      "module": "D5/S3/HilbertOperators/WeightedHermitianFlux",
+      "name": "D5.S3.HilbertOperators.WeightedHermitianFlux.weighted_probability_derivative",
+      "kind": "theorem",
+      "statement_id": "sha256:07657d8eb42488b85bcb121d0c85048b2d37bdf829a057c5f5a3f8252fb9093c",
+      "line": 59,
+      "signature": "public theorem weighted_probability_derivative : let observe : Problem.{u} → ℝ → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
