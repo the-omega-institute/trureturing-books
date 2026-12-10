@@ -130,6 +130,16 @@ Let \(R,S\) be Hilbert–Schmidt operators on a complete complex Hilbert space w
 \]
 :::
 
+::: {.theorem #thm-ou-complete-trace-power-defect title="Trace-norm bound for the compressed power defect" lean="D5/S3/Quantum/Dynamics/PowerCompression/CompleteTracePowerDefect.compressed_power_defect_traceNorm_le"}
+Let \(P\) be an orthogonal projection on a complete complex Hilbert space, \(S=S^*\) with \(\|S\|\le1\), and assume the crossing \(L=(1-P)SP\) is Hilbert–Schmidt. For every Hilbert basis \((b_i)\) and integer \(n\ge0\), the operator \(D_n\) is trace class and satisfies
+\[
+D_n=PS^nP-(PSP)^nP,\qquad
+\|D_n\|_1\le\binom n2\sum_i\|L b_i\|^2.
+\]
+:::
+
+At \(n=0\), the identity on the corner extends by zero to \(P\), giving zero defect. For positive powers the last \(P\) can be dropped. In the binomial series below take \(S=1-K_A\), so \(L=-C\) and \(PSP\) equals \(1-B\) on the window. Extending the compressed power defect by zero to the whole space preserves its trace norm, giving the same binomial coefficient bound for each integer-order term.
+
 The crossing kernels \(C_n=QK_A^nP\) differ from \(C\) by a uniformly bounded Hilbert–Schmidt operator for each fixed integer \(n\). The compression recursion yields the trace-norm approximation for polynomial defects, and the binomial series extends it to each fixed real \(r>2\). Polynomial weights on the positive square defect allow the localized Hilbert–Schmidt limits of the crossing kernel and commutator to give the depth law by counting bands of twice the inner depth. The total square-defect trace uses the frozen squared-kernel integral in the [square-state result](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary). [Full written proof for fixed higher orders](https://github.com/the-omega-institute/trureturing-books/issues/9681#issuecomment-7589226377)
 
 ## Joint spectral-bin and endpoint-depth law {#sec-ou-gaussian-tail-spectral-depth}
