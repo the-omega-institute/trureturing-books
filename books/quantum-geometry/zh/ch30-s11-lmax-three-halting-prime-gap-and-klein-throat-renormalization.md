@@ -197,6 +197,14 @@ $$
 
 在[§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md)的余数读出中，使用前 $r$ 枚素数时，$[0,N]$ 上的单射性等价于 $N<P_r\#$。这条冻结结论适用于给定前缀。第四层的连续前缀止于 $29$，谱中还有 $41,43,53$。第四层所缺的 $37$ 在第五层出现，$31$ 与 $47$ 在第六层出现。这些缺口刻画固定标架中的有限谱，第三层是否重置由模型指定。第四张实验卡比较第三层和第四层。
 
+**任一素数的首次出现层（手工推导）。** 记 $d(\ell)$ 为素数 $\ell$ 首次整除某个顶点模方的深度。沿第一角走 $k$ 步，再沿第二角走 $m$ 步，得到顶点 $(k(m+1),m,1)$。对奇素数 $\ell$，模 $\ell$ 的 $a^2$ 与 $-1-b^2$ 各取 $(\ell+1)/2$ 个值，因此有 $a^2+b^2+1=0$ 的解。必要时把 $b$ 换成 $-b$，使 $b\ne -1$。令 $m\equiv b$、$k\equiv a/(b+1)$。利用 $a$ 的符号自由度取 $0\le k\le(\ell-1)/2$、$0\le m\le\ell-1$，就有 $d(\ell)\le 3(\ell-1)/2$。$\ell=2$ 在第一层的 $(1,1,0)$ 出现。
+
+相应的模方是 $Q(k,m)=k^2(m+1)^2+m^2+1$。在上述解上，若 $k\not\equiv0$，则 $\partial_k Q=2k(m+1)^2\not\equiv0$。若 $k\equiv0$，则 $m^2\equiv-1$，故 $\partial_m Q\not\equiv0$。将相应参数加 $\ell$ 会改变 $Q$ 模 $\ell^2$ 的值，所以在原顶点和新顶点中，至少一个的模方恰被 $\ell$ 整除一次。这就证明每个素数也会出现在旋量范数读数中。如果按奇数次整除计首次出现层，此构造给出的通用上界为 $3(\ell-1)/2+\ell$。
+
+深度 $L$ 以内的最大顶点模方是 $X_L=(4^L+2)/3$。第一层的最大模方为 $2$。以后每个新顶点满足 $N(a+b)=2N(a)+2N(b)-N(a-b)$。若 $N(a-b)\ge2$，便得到 $N(a+b)\le4X_L-2$。若 $N(a-b)=1$，两端模方奇偶不同，而 $X_L$ 为偶数，界仍成立。只走中央步时三列的模方始终相同，两列之差的模方保持为 $2$，故逐层取等。因此 $d(\ell)\ge\lceil\log_4(3\ell-2)\rceil$。
+
+平方和给两个更短的上界。$\ell\equiv1\pmod 4$ 时，写 $\ell=x^2+y^2$，取根棱上的 $(x,y,0)$。$\ell\equiv1\pmod 3$ 时，写 $\ell=m^2+mn+n^2$，取第一层内棱上的 $(m+n,m,n)$，其模方为 $2\ell$。这两个表示来自高斯整数与艾森斯坦整数中的分裂。两种环都可以通过将两系数舍入到最近整数作欧几里得除法。对应的本原四次或六次单位根使定义多项式模 $\ell$ 分裂，因而 $\ell$ 在环中可约，非平凡因子的模方为 $\ell$。用单位及共轭可把坐标取到第一象限或 $60^\circ$ 扇区。棱上的逆地址每步使两个互素坐标的最大值至少减一，直至两者都为 $1$。这给出 $\lfloor\sqrt{\ell}\rfloor$ 与 $1+\lfloor\sqrt{\ell}\rfloor$ 两个上界，分别计入从根棱或从第一层内棱出发的深度。这两种构造下的模方中，$\ell$ 的指数都是 $1$。
+
 ::: {.viz src="octant-lmax-three-prime-gap-throat-sandbox" preset="contiguous-six-prime-ceiling-vs-l4-fracture" height="540"}
 **$L = 3$ 连续六素数谱封顶（$\mathcal{P}_3 = \{2,3,5,7,11,13\},\; M_6 = 30{,}030$）对比未重整 $L = 4$ 素数断口 $\{31, 37, 47\}$ 实验卡（`contiguous-six-prime-ceiling-vs-l4-fracture`）。** 在 $L = 3$ 档位下，$45$ 枚本原格点的 $10$ 个模方立起六根青色连续无缺口素数晶柱 $\{2, 3, 5, 7, 11, 13\}$（含 $(1,2,3) \mapsto 14 = 2\cdot 7$ 与 $(1,2,4) \mapsto 21 = 3\cdot 7$ 对勒让德受阻素数 $7$ 的合数模方救援）；强行切入未重整 $L = 4$ 越界档位后，紫色外围素数柱 $\{17,19,23,29,41,43,53\}$ 虽升起，中间却当场暴露三根品红色缺失断口警报柱 $\{31, 37, 47\}$（绿色 `LEAN ✓` 锚定 [`euclid_prime_escape`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape) 与 [`residue_reading_injOn_iff_primorial_gt`](lean:D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt)）。
 :::
