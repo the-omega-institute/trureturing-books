@@ -266,6 +266,32 @@ $$
 
 收敛对每个固定尺度（含 $t=1$）和每个固定内部份额成立。系数给出该尺度下曲率对有符号相位偏差的响应。
 
+固定尺度的精确衰减率还有一个小尺度版本。在这个区域，临界比例趋向下端点，因此需要控制临界比例与最优比例之间整段上的二阶导数。
+
+::: {.theorem #thm-app-m-nyman-joint-saturation-curvature title="小尺度与饱和同时趋近时的曲率极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature"}
+固定 $\gamma>0$。取尺度序列 $0<t_n\le1$ 且 $t_n\to0$、公差比 $0<\eta_n\le1$ 及份额 $0<p_n<1$。令
+$$
+v_n=\sqrt{(1-\sqrt{1-t_n})/2},\qquad \delta_n=1-\eta_n^3K(v_n).
+$$
+设 $\delta_n\to0$。对每个 $n$ 和每个内部份额 $r$，在 $0<x<y\le1$ 中选取尺度 $t_n$、公差 $(\gamma\eta_n^3r,\gamma\eta_n^3(1-r),\gamma)$ 下的任意最优设计。记原加权逆算子代价的最小值为 $m_n(r)$。存在实数序列 $A_v(n)\to8/27$ 与 $A_t(n)\to1/432$，使得对充分大的 $n$，
+$$
+-m_n''(p_n)
+=\gamma v_n^7\delta_n^2 A_v(n)
+=\gamma t_n^{7/2}\delta_n^2 A_t(n).
+$$
+对份额求导时，尺度和公差比固定为对应序号的值。
+:::
+
+::: proof
+记 $X_n$ 为最优内侧比例，$c_n=v_n/(1+v_n)$ 为临界比例，$E_n$ 为份额 $p_n$ 时用比例坐标表示的外侧端点代价，$d_n(x)=\mathrm{discount}(t_n,x)$ 为该坐标下的同设计折扣。阈值公式给出 $v_n^3K(v_n)\to2$，故 $\eta_n^3/v_n^3\to1/2$。统一最优比例估计给出 $X_n/v_n\to1$，由定义也有 $c_n/v_n\to1$。
+
+在 $X_n$ 与 $c_n$ 的连线段内任取一列点，除以 $v_n$ 后趋于一。显式二阶导数公式给出在这列点处 $v_n E_n''/\gamma\to24$ 和 $v_n d_n''\to16$。前者来自倒数因子二阶导数中的 $6/x^4$ 项。该项乘以锚点与内侧的总公差 $q_n=\gamma\eta_n^3$、系数 $8-2t_n$ 和一个趋于一的剖面因子。后者来自 $(8-2t_n)t_n/(2x^3)$。其余项在相应归一化下趋于零。
+
+端点代价的梯度满足 $E_n'(X_n)=0$ 与 $E_n'(c_n)=C_n\delta_n$，其中 $C_n/\gamma\to8$。折扣满足 $d_n'(c_n)=0$。两个精确割线恒等式给出 $X_n-c_n=v_n\delta_n B_n$ 与 $d_n'(X_n)=\delta_n S_n$ 最终成立，其中 $B_n\to-1/3$、$S_n\to-16/3$。两端重合时，取公共端点即可使恒等式成立。由驻点条件，曲率公式中的深度坐标变换因子相消，所以第一个系数为 $(1/2)^2(16/3)^2/24$。由 $t_n=4v_n^2(1-v_n^2)$ 得第二个系数。完整证明由 Lean 内核检查。
+:::
+
+即便序列无限多次落在平局点，分解仍成立。若 $\delta_n$ 最终非零，约去 $\delta_n^2$ 就得到两种归一化下的商的极限。偏差相对 $t_n$ 的趋近速率任意。份额可以在开单位区间内随序号变化。
+
 ### 转移公差带来的锐代价增益
 
 ::: {.theorem #thm-app-m-nyman-sharp-share-gain title="原加权代价的统一锐增益" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp"}
