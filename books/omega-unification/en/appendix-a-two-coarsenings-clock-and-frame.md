@@ -564,3 +564,126 @@ L\ge r(C_1+C_3)>r\sqrt{3213}/20,
 \qquad \frac{|p_3-p_0|}{L}<\frac{40}{\sqrt{3213}}.
 $$
 For any two positive acute legs of angles $A,B$ and a right join with $A+B=L$, its signed endpoint chord has square $2(1-\cos A\cos B)\ge1-\cos L$. Its ratio to $L$ is therefore at least $(1-L^2/24)/\sqrt2$, using the sine Taylor bound. On $0<L\le2^{-16}$ this strictly exceeds $40/\sqrt{3213}$, as is checked by squaring positive quantities. Thus the endpoints cannot agree. The finite bound combines the continuous trace-coincidence constraint with the exact native stabilizer geometry. [Native small-route stabilizer reduction](appendix-g-matched-clock-prime-readouts.md)
+
+## Classification of short composite Hurwitz trace coincidences {#ou-native-composite-trace-alias-classification}
+
+`ARGUED` Now allow any finite product of the original native letters as the action of each leg. For a sufficiently short positive three-leg local-right route, equality of endpoint, length and transport trace to a continuous two-leg right route forces one of two analytic families with a coordinate half-turn on the middle leg. In both families the two outer leg angles are equal. Both families exist. If the two-leg counterpart is also required to use composite native actions, the coincidences are excluded for all sufficiently small positive total lengths.
+
+Use the same group average as in the original-letter obstruction, with $L\le2^{-16}$. After the fixed-point translation every positive leg is a nonidentity tetrahedral rotation about a body diagonal with angle magnitude $2\pi/3$, or a half-turn about a coordinate axis. Write each vertex as $q_*(\sqrt{1-R}+\sqrt R\,v_j)$ where $|v_j|=1$, $R=r^2>0$. The average bound gives $r\le1148L$. As before let $C_j=|v_j-v_{j-1}|$, and put $B=C_2<11/25$ from the necessary continuous trace condition. Adjacent rotations around the same axis line have equal chord magnitudes and are excluded by that condition.
+
+If the middle rotation has angle magnitude $2\pi/3$, its nearest axis direction $n$ has angle $\theta$ to $v_1,v_2$ with $\sin\theta=B/\sqrt3$. For a different diagonal outer axis its projective angle to $n$ is $\arccos(1/3)$, giving an outer chord lower bound $\sqrt{8/3}\cos\theta-B/3$. For a coordinate half-turn axis it is $\arccos(1/\sqrt3)$, giving $\sqrt{8/3}\cos\theta-2B/3$. Both follow by the spherical triangle inequality for distance to the unoriented axis followed by the chord formula. Thus
+$$
+C_1+B+C_3\ge2\sqrt{8/3}\sqrt{1-B^2/3}-B/3>1097/375>2\sqrt2 .
+$$
+Here $\sqrt{8/3}>8/5$ and $\sqrt{1-(11/25)^2/3}>24/25$. This bounds the signed endpoint chord divided by total angle above by $750/1097$, below $(1-L^2/24)/\sqrt2$, the two-leg lower bound. Thus the middle rotation is a coordinate half-turn.
+
+In that case $\sin\theta=B/2<11/50$, so $\cos\theta>97/100$ and the distance of $v_1,v_2$ to their nearest middle axis direction $n$ is less than $2/9$. An outer coordinate half-turn about a distinct axis gives chord at least $2\cos\theta$ and an outer diagonal rotation gives at least $\sqrt2\cos\theta-B/2$. Even one outer half-turn gives total tangent chord length at least $(2+\sqrt2)\cos\theta+B/2$, too large for endpoint chord at most two and the two-leg lower bound. Both outer rotations are therefore diagonal rotations. If the outer limiting coordinate directions $n_0=G_1^{-1}n$ and $n_3=G_3n$ are not antipodal, the endpoint tangent chord is at most $\sqrt2+4/9$ while the total is at least $2\sqrt2\cos\theta$, giving ratio below $7/10$, again excluding a match. The antipodal case permits a signed permutation of coordinates putting $n=e_1,n_0=e_2,n_3=-e_2$.
+
+Write
+$$
+v_1=(u,v,w),\quad v_2=(u,-v,-w),\quad
+v_0=(\sigma w,u,\sigma v),\quad v_3=(\tau w,-u,-\tau v),
+\qquad \sigma,\tau\in\{-1,1\}.
+$$
+These are all the signed cyclic permutations on the two outer legs with the indicated limiting directions. Put $D=v^2+w^2$, $A_\sigma=1-uv-\sigma w(u+v)$, $A_\tau=1-uv-\tau w(u+v)$. The two exact local-right equations are
+$$
+v(u+\sigma w)=D(1-RA_\sigma),\qquad
+v(u+\tau w)=D(1-RA_\tau).
+$$
+Indeed each right join enforces $1-RD_{02}=(1-RD_{01})(1-RD_{12})$ in chord deficit coordinates $D_{ij}=1-v_i\cdot v_j$, and substitution gives the equations. Positive middle length and $u>97/100$ exclude $w=0$, since that would require $u=v(1-RA_\sigma)$ with $|v|<11/50$. If $\sigma\ne\tau$, subtracting the equations gives $v=RD(u+v)$, and substitution gives $1-RA_\sigma=R(u+v)(u+\sigma w)$. By Cauchy–Schwarz the right side has magnitude at most $2R$ and the left side is at least $1-2R$. But $R\le(1148L)^2<1/4$. Thus $\sigma=\tau$, and a signed change of the third coordinate gives $\sigma=\tau=1$.
+
+### Exhaustive small-scale branches
+
+In this normal form set $u=\sqrt{1-v^2-w^2}$ and $A=1-uv-w(u+v)$. The local equation is $v(u+w)=D(1-RA)$. The outer overlaps are both $s_a=1-RA$, the middle is $s_b=1-2RD$, and the endpoint overlap is $g=1-2R(1-w^2)$. With $g_0=s_a^2s_b$ and $r_{\rm def}=g-g_0$, the local equation gives $A=1-D-uw+RAD$ and
+$$
+-r_{\rm def}=2Rw(u-w)+R^2(A^2+2AD)-2R^3A^2D\le2R\sqrt D+8R^2.
+$$
+The outer chord lower bound above gives $A>1/2$, and $U=(2-RA)^2>3$. Writing the half-angle tangents as $x$ on each outer leg and $y$ on the middle, we have $2x\ge\sqrt R$ and $y\ge\sqrt{RD}$. The preceding necessary trace-coincidence defect bound then gives $-r_{\rm def}>Uy(2x+y)>3R\sqrt D$. Hence $\sqrt D<8R$ for any short coincidence.
+
+The local equation has a unique analytic solution $v=v(R,w)$ near the origin by the implicit function theorem, since its derivative with respect to $v$ at $w=v=0$ is one. Its expansion is $v(R,w)=(1-R)w^2+O(w^3)$ with $v(R,0)=0$. Put $w=Rz$. The bound just proved ensures $z$ is bounded, and the expansions are
+$$
+A=1-Rz+O(R^2),\quad s_a=1-R+R^2z+O(R^3),\quad s_b=1-2R^3z^2+O(R^5),\quad
+g=1-2R+2R^3z^2,
+$$
+$$
+\eta:=r_{\rm def}/U=-R^2(1+2z)/4+O(R^3),\qquad
+x=\sqrt{R/2}(1+O(R)),\quad y=R^{3/2}|z|(1+O(R^2)).
+$$
+The last expansion is uniform for bounded $z$ because the analytic solution has the factor $w^2$. The trace-coincidence quadratic from the local-right theorem, now with equal outer half angles, is $F(\eta)=\eta^2+(x^2+2xy-y^2)\eta+x^2y(2x+y)=0$. Dividing gives the uniform limit
+$$
+R^{-3}F(\eta)\longrightarrow -\frac{1+2z}{8}+\frac{|z|}{\sqrt2}.
+$$
+There are exactly two simple roots
+$$
+z_+=\frac1{4\sqrt2-2},\qquad z_-=-\frac1{4\sqrt2+2}.
+$$
+On a neighborhood of either fixed-sign root, factor the half tangents as $x=\sqrt R X(R,z)$, $y=R^{3/2}|z|Y(R,z)$ with positive analytic $X,Y$. Also $\eta$ has an analytic factor $R^2$. Consequently $F/R^3$ extends analytically there through $R=0$. Its derivative in $z$ is nonzero at each root, so the implicit function theorem gives unique analytic branches $z=z_\pm(R)$ with these limits. Their middle legs are positive, their overlaps are positive, and the trace quadratic and residual conditions give continuous acute two-leg counterparts of exactly the same total angle and endpoint. The rotations in the displayed normal form are tetrahedral rotations, hence are generated by the original trigrams and can be mounted as bilateral conjugations with left and right words equal. This realizes both families. Conversely every shrinking sequence has bounded $z$ and every limit solves the displayed two-root equation. It eventually lies in the implicit-function neighborhoods, proving exhaustiveness at sufficiently small scales.
+
+### Exclusion when both paths use native composite actions
+
+Suppose both matched paths were native along a sequence $L\to0$. In the initial average include the generators from both paths, which retain the same displacement bound and finite group. This gives a common $q_*$ and tangent orbit. In the normal form the three-leg initial and final directions tend to $e_2,-e_2$. A native midpoint direction $m$ of the two-leg route tends to a coordinate axis on a fixed-action subsequence. In fact it must tend to one perpendicular to $e_2$. The endpoint chord divided by $\sqrt R$ tends to two and total length divided by $\sqrt R$ tends to $2\sqrt2$. The local right join gives, at leading order, the sum of squared two tangent leg chords equal to four. Together with the sum of the two chord lengths tending to $2\sqrt2$, this forces each to tend to $\sqrt2$.
+
+The exact right overlap equation of the two-leg counterpart is
+$$
+2w(w-m_1)=R(1-v_0\cdot m)(1-v_3\cdot m).
+$$
+It follows by expanding $g=(1-R(1-v_0\cdot m))(1-R(1-v_3\cdot m))$ and using $v_0+v_3=(2w,0,0)$. Divide by $R$ and pass to a limit on either branch. This requires $-2z_\pm\lim m_1=1$. The limit component belongs to $\{-1,0,1\}$ and neither $|z_+|$ nor $|z_-|$ is $1/2$. The contradiction proves that no both-native composite trace coincidence exists below some positive total-angle threshold. The explicit $2^{-16}$ reduction used above applies to every hypothetical sufficiently short pair, and the final exclusion uses the limiting analytic classification.
+
+### Explicit exclusion radius for composite actions on both paths {#ou-native-composite-explicit-trace-exclusion}
+
+The limiting two-native exclusion can be strengthened to the same explicit radius $0<L\le2^{-16}$ as the finite stabilizer reduction. In the common normal form obtained above, $R\le(1148L)^2<1/3000$ and $\sqrt D<8R$. Hence $u>99/100$ and $|A-1|\le16R+64R^2<1/100$. We have
+$$
+U=(2-RA)^2>39/10,\qquad
+2x\ge\sqrt{2RA}>(7/5)\sqrt R,\qquad y\ge\sqrt{RD}.
+$$
+The trace coincidence requires $-r_{\rm def}>Uy(2x+y)>(273/50)R\sqrt D$. But the exact normal-form defect bound can now be sharpened using $A^2+2AD<21/20$ to give $-r_{\rm def}<2R\sqrt D+(21/20)R^2$. Together these imply
+$$
+\frac{\sqrt D}{R}<\frac{105}{346}.
+$$
+
+Include the generators of both routes in the initial group average. The two-leg native midpoint direction $m$ is a signed coordinate permutation of $v_0=(w,u,v)$ and therefore has one large component $\pm u$. If this component is along $e_2$, then $m$ lies within $12R$ of one of $e_2,-e_2$. The respective endpoint directions $v_0,v_3$ are also within $12R$ of these two directions because their squared distance is $2D/(1+u)$ and $\sqrt D<8R$. Thus the tangent chord sum of the two-leg route is at most $2+24R$. Its total round angle divided by $\sqrt R$ is at most $(2+24R)/\sqrt{1-R}<21/10$, using $\arcsin t\le t/\sqrt{1-t^2}$. However the three-leg angle divided by $\sqrt R$ is greater than $2(\sqrt2u-\sqrt D)>27/10$ by the outer chord bound. This contradicts equal total angle.
+
+Otherwise $|m_2|\le8R$ and $|v_0\cdot m|,|v_3\cdot m|\le20R$, since $|v|+|w|\le\sqrt{2D}<12R$. The exact two-leg right overlap equation gives
+$$
+2w(w-m_1)=R(1-v_0\cdot m)(1-v_3\cdot m)
+\quad\Longrightarrow\quad
+\frac{|w|}{R}\ge\frac{(1-20R)^2}{2(1+8R)}>\frac{12}{25}.
+$$
+This contradicts $|w|/R\le\sqrt D/R<105/346$. All numerical inequalities used here reduce to rational comparisons at $R=1/3000$, with positive quantities squared when required. Hence for any two- and three-leg signed composite-native round paths of positive acute legs, local right joins, and total angle at most $2^{-16}$, exact equality of endpoint, total angle and closed-loop transport trace is impossible.
+
+### Rational overlap excludes the critical trace alias for arbitrary outer legs {#ou-native-rational-critical-trace}
+
+`ARGUED` Keep the local-right trace equation above. Suppose the three positive acute leg cosines and the signed endpoint overlap are rational. Then every exact trace coincidence forces $x/y$, $z/y$ and $xz$ to be rational. In particular the critical double root of the middle-leg threshold is impossible, even for unequal outer legs.
+
+Indeed put $X=x^2$, $Y=y^2$, $Z=z^2$. These and $\xi$ are rational by the half-angle and residual-overlap formulas. Expanding the trace equation gives
+$$
+ (\xi-Y)xz+(\xi-Z)xy+(\xi-X)yz=\xi(\xi+Y),
+ \qquad y(x+z)<\xi<xz.
+$$
+If $X,Y,Z$ have distinct square classes in $\mathbb Q_{>0}^\times/(\mathbb Q^\times)^2$, then $xz,xy,yz$ are the three nontrivial square roots in a biquadratic extension. Together with one they are linearly independent over $\mathbb Q$, contradicting the strictly positive right side. If precisely two classes agree, the irrational part must vanish. For $X,Z$ in the same class that part is $y(x+z)(\xi-xz)$, strictly negative. For $X,Y$ in the same class it is $z(x+y)(\xi-xy)$, strictly positive. For $Y,Z$ in the same class it is $x(y+z)(\xi-yz)$, also strictly positive. All three classes therefore agree, so the pairwise products and ratios of $x,y,z$ are rational.
+
+Write $A=y/x$, $B=y/z$, $\alpha=A+B$, $\beta=AB$, and $u=\xi/(xz)$. The feasibility inequality gives $A,B>0$ and $A+B<u<1$. The quadratic $(1-u)(u-\alpha)=\beta(1+u)$ has discriminant
+$$
+ \Delta=(1+\alpha-\beta)^2-4(\alpha+\beta)
+       =[(1-A)(1-B)]^2-8AB.
+$$
+Its root $u$ is rational, hence $\Delta$ is a rational square. If $\Delta=0$, the equation $[(1-A)(1-B)]^2=8AB$, considered as a quadratic in $B$, has discriminant $32A(1+A^2)$. Since $B$ is rational and $0<A<1$, there is a positive rational $w$ with $w^2=2A(1+A^2)$. Set $P=2A$, $Q=2w$. Then $0<P<2$ and $Q^2=P^3+4P$. The rational substitution
+$$
+ U=P+4/P>4,\qquad V=Q(P^2-4)/P^2\ne0
+$$
+gives $V^2=U^3-16U$ by direct multiplication. Hence
+$$
+ \ell=\frac{U^2-16}{|V|},\qquad r=\frac{8U}{|V|},\qquad h=\frac{U^2+16}{|V|}
+$$
+are positive rational numbers with $\ell^2+r^2=h^2$ and $\ell r/2=4$. Dividing each by two yields a rational right triangle of area one. Fermat's right-triangle theorem excludes this. For completeness, clearing denominators and dividing out the common integer factor would yield a primitive integer right triangle with square area. Its legs have the form $2mn,m^2-n^2$, where $m>n>0$ are coprime and of opposite parity. The four factors $m,n,m+n,m-n$ of the area are pairwise coprime, so each is a square. Write $m=r_0^2,n=s_0^2,m+n=t_0^2,m-n=u_0^2$. The odd squares $t_0^2,u_0^2$ differ by $2s_0^2$, so $s_0$ is even. The positive integer legs $(t_0+u_0)/2,(t_0-u_0)/2$ have hypotenuse $r_0$ and square area $(s_0/2)^2$, giving a triangle of strictly smaller hypotenuse. Repeating contradicts the least positive integer hypotenuse. Thus $\Delta>0$.
+
+If $n_A,n_B$ are the reduced denominators of $A,B$, the nonzero square $\Delta$ has denominator dividing $(n_A n_B)^2$. In particular $\sqrt\Delta\ge1/(n_A n_B)$. The two algebraic endpoint-overlap candidates differ by exactly
+$$
+ \sin a\sin d\sqrt\Delta
+ \ge\frac{\sin a\sin d}{n_A n_B}.
+$$
+If both are feasible, reading their endpoint overlaps with error strictly below half this gap separates the two candidates. With all three cosine denominators at most $H$, the half-angle ratios satisfy $n_A^2<2H^2$ and $n_B^2<2H^2$ by writing $A^2=Y/X$ and $B^2=Y/Z$ in terms of the reduced rational cosines. Thus the gap is at least $\sin a\sin d/(2H^2)$.
+
+Every finite signed bilateral Hurwitz word is a rational orthogonal matrix. From a common rational projective seed, division by the common squared seed norm makes all signed endpoint and leg overlaps rational. This theorem excludes the continuous critical locus for every such route with the stated local-right and acute geometry. For roots of positive discriminant, further orbit and oriented-volume conditions may be needed. The result uses the exact route equation and arithmetic descent, independently of the prime spectral evaluation.
+
+For an example of the remaining arithmetic requirement, choose equal outer half-angle tangents $x=z=1/5$ and $y=3/70$. Then $A=B=3/14$, $\Delta=(23/196)^2$, and the two roots are $u=3/4$ and $u=31/49$. The positive rational overlaps are $g=2449041/3318484$ and $g=30706421/40651429$, respectively. The angular total is below $\pi/2$, so the local residual circle and matching two-leg construction realize both continuous routes. However their oriented four-volume magnitudes, obtained from $\sin^2 a\sin b\sqrt{1-u^2}$, are $2625\sqrt7/829621$ and $18000\sqrt{10}/5807347$. A common rational projective seed forces rational oriented four-volume as well, since each of the four rational numerator vectors is divided by the same square root of the squared seed norm. Both candidates therefore fail that native-reachability condition. All displayed rational values and radicals are verified by exact arithmetic.
