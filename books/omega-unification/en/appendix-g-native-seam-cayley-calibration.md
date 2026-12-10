@@ -154,3 +154,42 @@ p_{\rm end}^2=(374-152\sqrt6)/313.
 $$
 
 In the forward angular convention $p_{\rm waist}-p_{\rm end}>19/500$. Thus an absolute error below $19/1000$ in the difference resolves the two path prescriptions, even if they are assigned the same total elapsed time. With a uniform error bound $\epsilon$ on each decoded tangent dot, the error in that difference is at most $(f(0)+f(b))\epsilon$. RH supplies the critical-line zero representation of the window expectations. The geometric contrast is between the induced minimum and the inverse-Gauss continuation. Both gate counts still share the same minimum in this example. [Prime-two dot-product calibration](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
+
+## An asymmetric native obstruction to physical subdivision {#native-asymmetric-clairaut}
+
+**MODEL / ARGUED / CERT.** Use the fixed body frame, twice the induced metric, and the literal address pair $6006$ and $154\to2730$ from the [symmetric example](#native-induced-subdivision). Write $f(\lambda)=\cos\lambda-1/\sqrt2$ and $F=f(0)$. Keep the same operators and change the seed. In the canonical pure imaginary coordinates take $v=(1,t,r)$, where $r=-93/100$ and $t$ is the unique root of $1-rt-t^3+r^3=0$ in the rational interval $(-0.222158620569092,-0.222158620569091)$. The physical unit seed is the normalized $v$ left multiplied by $(1-i)/\sqrt2$. This is an algebraic seed for the geometric action of the literal operators.
+
+The polynomial is the determinant of the three columns $v,Uv,Gv$ for the canonical first and target gates. The exact root condition gives coplanarity. The two coefficients of $Uv$ in the basis $v,Gv$ are positive, as checked by their Gram formulas. Hence the three signed normals define an exact round subdivision. Their full great circle lies strictly inside the regular belt. The two latitude steps are strictly decreasing with the first crossing the waist, and the angular projections of the three vertices lie on the same ordered short arc.
+
+### A criterion from the intrinsic geodesics
+
+For a monotone latitude leg with interval $I$ and total angular advance $\Phi$, the Clairaut momentum $p>0$ must satisfy
+
+$$
+\Phi=A_I(p)=\int_I\frac{p}{f(\lambda)\sqrt{f(\lambda)^2-p^2}}\,d\lambda .
+$$
+
+The function $A_I$ is strictly increasing in $p$ below the smallest radius of the leg. Suppose the three endpoint pairs admit unique minimizing legs with monotone latitude, the two latitude intervals concatenate, and the ordered angular spans add. The middle point lies on the direct physical minimum exactly when the two separate momentum roots coincide. A shared root gives the direct angle by additivity of the integral. Conversely restriction of the direct minimum preserves its Clairaut momentum. This criterion also gives a signed tangent witness at the join whenever those roots differ.
+
+For the stated seed, the three angular spans lie respectively in $(1.186,1.188)$, $(0.722,0.723)$, and $(1.909,1.910)$. The linear latitude-and-angle competitors have lengths at most $\sqrt{(\lambda_i-\lambda_j)^2+(F\Phi)^2}$. Each bound is strictly below $\pi/2-|\lambda_i+\lambda_j|$, the lower bound on length through a tip. Thus the global minima stay in the smooth belt. Their angular variation must equal the short angular distance, since replacing a longer angular track at the same fractional progress shortens the actual curve.
+
+To rule out a latitude turn for endpoints across the waist, let $R\le Q$ be their endpoint radii and let $p\le R$ be the momentum at the turning point. Along either half of the belt, $|f'|\le1/\sqrt2$. Integrating the mandatory legs to and from the turning point gives a lower bound
+
+$$
+\sqrt2\,[2\arccos(p/F)+\arccos(p/R)-\arccos(p/Q)]
+\ \ge\ \sqrt2\,[2\arccos(R/F)-\arccos(R/Q)].
+$$
+
+The smaller lower bound uses a turn on the side of radius $R$. The inequality follows by differentiation in $p$. For the same-side pair an outward turn gives a lower bound $\sqrt2\arccos(R/Q)$ and an opposite-side turn gives $2\sqrt2\arccos(R/F)$. The replay checks that each relevant bound exceeds the required angular span. Each minimum is therefore latitude-monotone and unique by the momentum equation.
+
+### Certified failure at the middle vertex
+
+For the first leg $A_I(947/10000)<\Phi$ and for the second leg $A_I(937/10000)>\Phi$. To check the signs use $w=\sin|\lambda|$, put $c=\sqrt{1-w^2}$, and bound the integral with upper and lower Darboux sums on 1024 equal panels on each hemisphere interval. The integrand $p/[c(c-a)\sqrt{(c-a)^2-p^2}]$ with $a=1/\sqrt2$ is increasing in $w$. Arb enclosures in the replay include the algebraic seed, angular spans, and all endpoint rounding. The resulting momenta satisfy $p_{01}-p_{12}>1/1000$. The physical broken route has a signed tangent discontinuity at the exact round subdivision point.
+
+Let $p_{02}$ be the direct momentum. The additivity and strict increase of $A_I$ put it between $p_{12}$ and $p_{01}$. At the native intermediate latitude the direct line falls short in azimuth by a positive $\delta$ equal to both $\Phi_{01}-A_{I_{01}}(p_{02})$ and $A_{I_{12}}(p_{02})-\Phi_{12}$. Since $A_I'(p)\ge |I|/F^2$, the momentum gap is bounded above by $F^2(1/|I_{01}|+1/|I_{12}|)\delta<\delta/2$. In particular the direct line falls short by more than $1/500$ radians.
+
+The rescaled length excess of the broken route over the direct minimum is greater than $10^{-6}$. For an angular change of a monotone leg with fixed latitude endpoints, the derivative of length with respect to the angle is $p$. Differentiate the length integral $\int_I f/\sqrt{f^2-p^2}$ and divide by $A_I'(p)$. Move the intermediate point backward along its latitude by angular distance $1/500$, retaining the endpoint azimuths. The first angular span decreases by that amount and the second increases by it. The same monotone solution branches cover this range, as checked for the second leg at $p=1/10$. Their summed length as a function of the intermediate azimuth has second derivative at most $F^2(1/|I_{01}|+1/|I_{12}|)<1/2$. The decrease in summed length exceeds $(1/500)(1/1000)-(1/4)(1/500)^2=10^{-6}$. In the original induced metric the bound is divided by $\sqrt2$. At equal elapsed time $T$ and constant speeds with light speed one, the proper times are $\sqrt{T^2-L^2}$ for the respective original-metric lengths $L$, so the shorter direct route records larger proper time for $T$ above both lengths.
+
+### Signed prime-window readout at the join
+
+In the local angular frame the incoming and outgoing forward tangent dots with the angular unit vector differ by $(p_{01}-p_{12})/f(\lambda_1)>3/1000$. The direct geodesic has equal one-sided dots at the same latitude. The [prime-two parity calibration](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime) reads those dots through a common pair of isolated prime windows. The outgoing expectation exceeds the incoming expectation by more than $\Delta/2000$ for $\Delta=Y_0-Y_1>0$, so absolute raw expectation errors below $\Delta/4000$ preserve the strict sign. RH gives the paired critical-line spectral representation of these same window expectations.
