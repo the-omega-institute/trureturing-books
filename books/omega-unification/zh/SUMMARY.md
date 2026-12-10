@@ -75,6 +75,7 @@
     - [两条比较读数恢复有限带符号 Hopf 输运](ch03-s04-s01-finite-signed-hopf-grid.md)
     - [C.7.2 正交门路径与端点读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
       - [端点标签有限时的中点报告](ch03-s04-s18-s01-midpoint-endpoint-label-budget.md)
+      - [原生六循环的精确修复](appendix-c-native-six-cycle-repair.md)
     - [C.7.3 三次曝光、有限谱窗与时钟共享](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
       - [精确四阶矩中的素数权重](ch03-s04-s19-prime-four-zero-proper-powers.md)
     - [三态母体的重逢读数](ch03-three-state-population-reunion.md)
