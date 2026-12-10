@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "8679a507ca74dbf2d28cd6e5a982679cb0060fe9",
-  "pinned_at": "2026-12-10T20:15:48Z",
+  "pinned_at": "2026-12-10T20:54:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18984,6 +18984,110 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.kl_le_quartic": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCategoricalTesting.kl_le_quartic",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb33fca0b31f90d60e1a540644e364c094128d6326ec3922a954c37ebff722c",
+      "line": 218,
+      "signature": "theorem kl_le_quartic (p q : I → ℝ) (hpsum : ∑ i, p i = 1) (hqsum : ∑ i, q i = 1) (hp : ∀ i, 0 < p i) (c ε : ℝ) (c0 : 0 < c) (qFloor : ∀ i, c ≤ q i) (distance : ∀ i, |p i-q i| ≤ ε^2) : klDivergence p q ≤ (Fintype.card I:ℝ)*ε^4/c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.reading_separation": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCategoricalTesting.reading_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb33fca0b31f90d60e1a540644e364c094128d6326ec3922a954c37ebff722c",
+      "line": 276,
+      "signature": "theorem reading_separation (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (η : ℝ) (η0 : 0 < η) (η1 : η ≤ 1) (impure : ∀ P : StateMatrix, P.PosSemidef → P.trace = 1 → P*P=P → η ≤ traceNorm (ρ-P)/2) : ∃ a : Slot, (η/1200)^2 < |addressMass ρ a-reference a|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.six_readings_categorical_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCategoricalTesting.six_readings_categorical_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb33fca0b31f90d60e1a540644e364c094128d6326ec3922a954c37ebff722c",
+      "line": 305,
+      "signature": "theorem six_readings_categorical_lower (η ξ : ℝ) (etaPositive : 0 < η) (etaSmall : η ≤ 1/12) (errorPositive : 0 < ξ) (errorSmall : ξ ≤ 1/4) : ∃ ρ : StateMatrix, ∃ pos : ρ.PosSemidef, ρ.trace = 1 ∧ (∀ j, pos.isHermitian.eigenvalues j ≤ 1-η) ∧ ∀ (n : ℕ) (reject : Finset (IidSpace Slot n)), (∑ z ∈ reject, iidPower reference n z) ≤ ξ → (∑ z ∈ rejectᶜ, iidPower (addressMass ρ) n z) ≤ ξ → Real.log (1/ξ)/(73728*η^4) ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.six_readings_categorical_upper": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCategoricalTesting.six_readings_categorical_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb33fca0b31f90d60e1a540644e364c094128d6326ec3922a954c37ebff722c",
+      "line": 378,
+      "signature": "theorem six_readings_categorical_upper {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {n : ℕ} (hn : 0 < n) (observation : Fin n → Ω → Slot) (indep : iIndepFun observation μ) (meas : ∀ i, Measurable (observation i)) (ρ : StateMatrix) (pos : ρ.PosSemidef) (tr : ρ.trace = 1) (marginal : ∀ i a, μ.real {ω | observation i ω = a} = addressMass ρ a) (η ξ : ℝ) (η0 : 0 < η) (η1 : η ≤ 1) (ξ0 : 0 < ξ) (count : Real.log (12/ξ)/(2*((η/1200)^2/2)^2) ≤ n) : (addressMass ρ = reference → μ.real (rejectEvent observation reference ((η/1200)^2/2)) ≤ ξ) ∧ ((∀ P : StateMatrix, P.PosSemidef →",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.reject_probability": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCopyTesting.reject_probability",
+      "kind": "theorem",
+      "statement_id": "sha256:163550658cce5770bc8eb55d536f58eb77a43703db1442ac2e80d227dca3a01c",
+      "line": 104,
+      "signature": "theorem reject_probability (ρ : Matrix I I ℂ) (traceOne : ρ.trace = 1) : (rejectEffect * (ρ ⊗ₖ ρ)).trace.re = (1 - (ρ*ρ).trace.re)/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.signed_class_recovers_readout": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCopyTesting.signed_class_recovers_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:163550658cce5770bc8eb55d536f58eb77a43703db1442ac2e80d227dca3a01c",
+      "line": 254,
+      "signature": "theorem signed_class_recovers_readout (ρ : StateMatrix) (herm : ρ.IsHermitian) (nonzero : ρ ≠ 0) : let contrast : Slot → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.six_readings_collective_copy_lower": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCopyTesting.six_readings_collective_copy_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:163550658cce5770bc8eb55d536f58eb77a43703db1442ac2e80d227dca3a01c",
+      "line": 608,
+      "signature": "theorem six_readings_collective_copy_lower (η : ℝ) (etaPositive : 0 < η) (etaSmall : η ≤ 1/2) : ∃ P Q : StateMatrix, P.PosSemidef ∧ Q.PosSemidef ∧ P.trace = 1 ∧ Q.trace = 1 ∧ P*P=P ∧ Q*Q=Q ∧ P*Q=0 ∧ (∀ k, addressMass P k = reference k) ∧ let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.six_readings_copy_upper": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassCopyTesting.six_readings_copy_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:163550658cce5770bc8eb55d536f58eb77a43703db1442ac2e80d227dca3a01c",
+      "line": 649,
+      "signature": "theorem six_readings_copy_upper (n : ℕ) : let E",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassLocalStability.local_trace_distance_bound": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassLocalStability",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassLocalStability.local_trace_distance_bound",
@@ -23710,6 +23814,149 @@
       "statement_id": "sha256:fe12c5c833bf0716698304c6720d93fa9c0ebec957bd9f7cb96e9bc12b2ffa46",
       "line": 36,
       "signature": "theorem reflected_means {A : Type*} [Ring A] [Algebra ℝ A] (S D : A) (correlation : ℝ) : (1 / 2 : ℝ) • ((S + D) + (S - D)) = S ∧ ((1 + correlation) / 4) • ((S + D) * (S + D) + (S - D) * (S - D)) + ((1 - correlation) / 4) • ((S + D) * (S - D) + (S - D) * (S + D)) = S * S + correlation • (D * D)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.agreement_gap": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.agreement_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 291,
+      "signature": "theorem agreement_gap (c : ℝ) : agreement (rayReturnTwo c) - agreement rayReturnOne = (-492295796373 + 363792263614*c + 6503951*c^2) / 60000000000000000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.agreement_gap_increases": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.agreement_gap_increases",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 515,
+      "signature": "theorem agreement_gap_increases : StrictMonoOn (fun c => agreement (rayReturnTwo c) - agreement rayReturnOne) (Set.Icc (-1 : ℝ) 1) ∧ ∀ c ∈ Set.Icc (-1 : ℝ) 1, agreement (rayReturnTwo c) < agreement rayReturnOne",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.mean_at_cancellation": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.mean_at_cancellation",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 345,
+      "signature": "theorem mean_at_cancellation : mean rayReturnOne = 1/4 ∧ mean (rayReturnTwo (cancellation : ℝ)) = 1/4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.minimax_experiment": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.minimax_experiment",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 318,
+      "signature": "theorem minimax_experiment : success rayReturnOne (rayReturnTwo 1) disagreement = 1/2 + 5354042867/5000000000000000 ∧ (∀ c ∈ Set.Icc (-1 : ℝ) 1, 1/2 + 5354042867/5000000000000000 ≤ success rayReturnOne (rayReturnTwo c) disagreement) ∧ ∀ decoder : Bool × Bool → ℝ, (∀ b, decoder b ∈ Set.Icc 0 1) → success rayReturnOne (rayReturnTwo 1) decoder ≤ 1/2 + 5354042867/5000000000000000 ∧ (success rayReturnOne (rayReturnTwo 1) decoder = 1/2 + 5354042867/5000000000000000 → decoder = disagreement)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.physical_rates": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.physical_rates",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 573,
+      "signature": "theorem physical_rates (c : ℝ) (hc : c ∈ Set.Icc (-1 : ℝ) 1) (i : Fin 12) : rayReturnOne i ∈ Set.Icc 0 1 ∧ rayReturnTwo c i ∈ Set.Icc 0 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.redraw_equal_at_cancellation": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.redraw_equal_at_cancellation",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 376,
+      "signature": "theorem redraw_equal_at_cancellation {n : ℕ} (reports : Fin n → Bool) : redrawLaw rayReturnOne reports = redrawLaw (rayReturnTwo (cancellation : ℝ)) reports",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.repeated_error_le": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.repeated_error_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 609,
+      "signature": "theorem repeated_error_le {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] {n : ℕ} (hn : 0 < n) (X : Fin n → Ω → ℝ) (meas : ∀ k, AEMeasurable (X k) μ) (bounded : ∀ k, ∀ᵐ ω ∂μ, X k ω ∈ Set.Icc (0 : ℝ) 1) (independent : Pairwise fun i j => X i ⟂ᵢ[μ] X j) (i : Fin 12) : ((∀ k, μ[X k] = rayReturnOne i) → μ {ω | chooseTwo rayReturnOne (rayReturnTwo (cancellation : ℝ)) (frequency X ω) ≠ false} ≤ ENNReal.ofReal (1 / ((n : ℝ) * (separation : ℝ)^2))) ∧ ((∀ k, μ[X k] = rayReturnTwo (cancellation : ℝ) i) → μ {ω | chooseTwo rayReturnOne (rayReturnTwo (cancellation : ℝ)) (frequency X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.repeated_error_tends_to_zero": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.repeated_error_tends_to_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 626,
+      "signature": "theorem repeated_error_tends_to_zero {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (i : Fin 12) (depth : Bool) (X : (n : ℕ) → Fin n → Ω → ℝ) (meas : ∀ n k, AEMeasurable (X n k) μ) (bounded : ∀ n k, ∀ᵐ ω ∂μ, X n k ω ∈ Set.Icc (0 : ℝ) 1) (independent : ∀ n, Pairwise fun i j => X n i ⟂ᵢ[μ] X n j) (rates : ∀ n k, μ[X n k] = if depth then rayReturnTwo (cancellation : ℝ) i else rayReturnOne i) : Filter.Tendsto (fun n => μ {ω | chooseTwo rayReturnOne (rayReturnTwo (cancellation : ℝ)) (frequency (X n) ω) ≠ depth}) Filter.atTop (𝓝 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.separation_is_minimum": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.separation_is_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 556,
+      "signature": "theorem separation_is_minimum : IsLeast (Set.range (fun ij : Fin 12 × Fin 12 => |rayReturnOne ij.1 - rayReturnTwo (cancellation : ℝ) ij.2|)) (separation : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.shared_pair_second_moment": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.shared_pair_second_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 362,
+      "signature": "theorem shared_pair_second_moment : jointLaw (rayReturnTwo (cancellation : ℝ)) (true,true) - jointLaw rayReturnOne (true,true) = -41717226411968879 / 33087610000000000000000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.single_return_minimax": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.single_return_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 541,
+      "signature": "theorem single_return_minimax : (∀ c : ℝ, singleSuccess rayReturnOne (rayReturnTwo c) (fun _ => 0) = 1/2) ∧ (∀ decoder : Bool → ℝ, singleSuccess rayReturnOne (rayReturnTwo (cancellation : ℝ)) decoder = 1/2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

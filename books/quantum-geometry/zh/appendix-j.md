@@ -220,7 +220,7 @@ $$
 六项依次为第一侧、第二侧、跨侧的角标相同和不同质量。在 $m_0$，取 $t=1/2$ 有 $1-c=D=0$。三组质量为正时各函数光滑，故附近 $1-c,D=O(\delta)$。为证明最优性，取 $u=(0,1,-1,0)/\sqrt2$。令 $p_1=3/4-\varepsilon/8$、$q_1=1/2-\varepsilon/16$，并把两侧各自的余量均分到另外三个角。八个二维 Gram 向量分别为 $(\sqrt{p_i},\sqrt\varepsilon\,u_i)$ 与 $(\sqrt{q_i},\sqrt{\varepsilon/8}\,u_i)$。两侧外积之和分别为 $\operatorname{diag}(1,\varepsilon)$、$\operatorname{diag}(1,\varepsilon/8)$，故迹归一化密度矩阵的第二本征值为 $9\varepsilon/(16+9\varepsilon)$。三组质量的分子是 $1+\varepsilon^2$、$1+\varepsilon^2/64$、$2+\varepsilon^2/4$，公分母为 $4+(9\varepsilon/8)^2$。三组同角标质量的分子依次为 $\sum(p_i+\varepsilon u_i^2)^2$、$\sum(q_i+\varepsilon u_i^2/8)^2$、$2\sum(\sqrt{p_iq_i}+\varepsilon u_i^2/\sqrt8)^2$。六个读数的一次项都消失，二次项系数依次为 $(1289,811,-268,-656,-202,-974)/12288$。因此 $\delta=\Theta(\varepsilon^2)$，到最近纯态的迹距离则为 $\Theta(\varepsilon)$。[稳定性界与六读数见证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438486537)
 :::
 
-::: {.corollary #cor-klein64-six-mass-testing title="检验六质量见证的观测数与副本数" status="written-proof" proof="pf-klein64-six-mass-testing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438535632" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.corollary #cor-klein64-six-mass-testing title="检验六质量见证的观测数与副本数" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.six_readings_categorical_upper D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.six_readings_categorical_lower D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.six_readings_copy_upper D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.six_readings_collective_copy_lower"}
 区分 $m=m_0$ 与 $1-\lambda_{\max}(\rho)\ge\eta$，要求两种错误的概率各不超过 $0<\xi\le1/4$，其中 $\eta>0$ 充分小。若每次独立按归一化的六个概率返回一个类别，最优样本数为 $\Theta(\eta^{-4}\log(1/\xi))$。若可对独立制备的量子副本做联合测量，最优副本数为 $\Theta(\eta^{-1}\log(1/\xi))$。
 :::
 
@@ -228,6 +228,8 @@ $$
 由稳定性界，每个备择态的六概率与 $m_0$ 的最大坐标差均至少为常数乘 $\eta^2$，固定邻域外的备择态也满足此界。以该间距的一半为阈值检验六个经验频率，由 Hoeffding 不等式得到样本上界。在上文的两列见证中取 $\varepsilon=16\eta/[9(1-\eta)]$。因 $m_0$ 各项严格为正，单次观测的相对熵至多为 $\sum_i(m_i-m_{0i})^2/m_{0i}=O(\eta^4)$。独立样本的相对熵相加，而压缩到二元判决仍至少为 $(1-2\xi)\log((1-\xi)/\xi)$，故得下界。
 
 在两个物理副本上，每个类别都包含端点交换后的地址，故六个类别的投影 $P_j$ 与交换算子 $F$ 对易。测量 $P_j(I\pm F)/2$ 同时返回类别和符号。每类中正负两种概率之差给出该类未经归一化的矩阵元模方权重，除以六个差的总和即得 $m_j$。检验时第一次出现负号就拒绝。在纯态原假设下其概率为零；在备择态下，由 $\operatorname{tr}(\rho^2)\le\lambda_{\max}$，每对独立副本出现负号的概率至少为 $\eta/2$。反过来，任选一个原假设纯态 $\psi$，以权重 $\eta$ 混入与之正交的纯态。在 $n$ 个副本中，全为 $\psi$ 的分量权重是 $(1-\eta)^n$，任何测量接受这个备择态的概率都至少为 $(1-\eta)^n(1-\xi)$。由此得到也适用于集体测量的副本数下界。[两种观测模型与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438535632)
+
+[六读数的分离界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.reading_separation) · [单次观测的相对熵上界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.kl_le_quartic) · [由交换测量恢复物理读数](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.signed_class_recovers_readout) · [交换测量的拒绝概率](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.reject_probability)
 :::
 
 ::: {.corollary #cor-klein64-six-mass-boundary-stability title="精确粗质量边界上的线性稳定性" status="written-proof" proof="pf-klein64-six-mass-boundary-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438747589" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
