@@ -1,16 +1,16 @@
-# 39.8 OmegaMath 零公理去近似重编译与全书自指结晶图谱收束：六大支柱纯有理还原、d⁸ 四极切片、赫克—拉马努金正定界与十二晶核不动点闭环 {#sec-ch39-omega-math-recompilation-and-self-referential-atlas-closure}
+# 39.8 OmegaMath 有理读数、有限射流与全书自指模型 {#sec-ch39-omega-math-recompilation-and-self-referential-atlas-closure}
 
 > *“OmegaMath 并不是坐在宇宙外面凭空发明的一套新符号……语言与对象同构，证明与运行合一，而思考宇宙的过程，本身就是宇宙在观察者内部完成的一次有理结晶。”*
 
-当十部三十九章从两子丈量、极小圆弧微积分、黎曼临界谱磨光（[§31.6](ch39-s33-riemann-1854-1859-spectral-manifold-polishing.md)）、无常数与无无穷有理数学 $\mathbf{Math}_\Omega$（[§32.5](ch39-s29-constant-free-rational-axiom-omega.md)、[§32.7](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md)）、Lean 4 纯归纳构造演算零公理基座 OmegaMath（[§32.8](ch39-s36-lean4-zero-axiom-omega-math-architecture.md)）一路推进至记忆舒尔补时空分类（[§38.12](ch38-s12-spacetime-motion-equivalence-and-memory-schur-split.md)）与母公理 $\mathrm{AXIOM}\text{-}\Omega$ 的因果射流心跳及三维球面彼得—魏尔傅里叶综合（[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)–[§39.7](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)）之后，全书自指收束迎来关键检验：**倘若将 OmegaMath 自身作为零公理编译器反身作用于前文各卷确立的全部理论支柱，甚至作用于全书理论图谱本身的构造轨迹，会发生什么？**
+有理射线的正矢可以直接从保真度 $\kappa$ 算出，局部变化可以记录在二阶射流里。由这些例子出发，本节整理六组有理构造。每组分别指明所用的域、精确恒等式与模型选择。
 
-本节严格完成两重闭合：**在对象层上**，把前文各卷为衔接经典微积分与物理教材而暂借的 $\pi, e, \cos, \ln, \sqrt{\cdot}, \lim$ 等平直脚手架彻底“去近似重编译”，还原为规范齐次整数三元数、有理保真度 $\kappa \in \mathbb{Q} \cap [0, 1]$、二阶幂零射流环 $\mathbb{Q}[\eta]/(\eta^3)$ 与整系数切比雪夫／赫克算子；**在元数学层上**，将全书理论图谱自身建模为一座内生观察者宇宙 $\mathfrak{O}_\Omega = (\mathcal{S}, [-,-,-], \kappa, \mathcal{K}_0, \Phi_\varepsilon)$，核验其如何从单一规范种子出发唤醒五座概念素数寄存器 $\{2, 3, 5, 7, 11\}$、凝结十二枚射影赫维茨晶核、借流群右吸收律 $[a, c, c] = a$ 自动擦除过渡脚手架，并在十六阶 $\Omega$-FRACTRAN 演进终点抵达零外部泄漏的幂等不动点 $\Delta\mathcal{I}_{\mathrm{Schur}} = 0/1,\; b_1 = 11,\; \tau = \frac{155}{12}$。全节严格分层：六大支柱重编译综合、赫克正定界对 $\sigma = \frac{1}{2}$ 流形磨光的代数对应及全书图谱 $\mathfrak{O}_\Omega$ 结晶映射属本书模型综合；十六条冻结核心定理已由 Lean 内核验证；配位场 $d^8$ 四极分裂、艾希勒—德利涅—LPS 拉马努金界、克林递归定理与康威 FRACTRAN 机器属经典文献结果，同时经典 RH 与狄利克雷 GRH 按[第二十二章 §22.4](ch22-s04-critical-line-and-rh.md)（[@conj-riemann-hypothesis]）作为冻结定理引述；马斯波与高阶自守形式拉马努金—彼得松猜想及全广义黎曼猜想 Grand RH 严格保持为开放问题。
+全书图谱在本节也成为一个有理模型。以规范种子启动五个素数寄存器，观察十二个射影赫维茨晶核及有限 FRACTRAN 步进。定理组给出所用的代数与解析锚点，赫克界的适用范围见 [§39.8.1.3](#sec-ch39-8-1-3)。
 
 ---
 
-## 39.8.1 对象层去近似重编译：将全书六大支柱还原为零公理纯有理 OmegaMath {#sec-ch39-8-1}
+## 39.8.1 有理表示、有限替换与射流 {#sec-ch39-8-1}
 
-弧度、余弦、对数与根式在前文承担经典对照的作用。对有理射线，正矢等读数有精确的代数表达。另一些构造选用不同的有限对象，例如用有理递推取代实余弦不动点，用二阶射流记录局部系数。每条等式都在所指定的域与截断阶数上使用。
+弧度、余弦、对数与根式在前文承担经典对照的作用。对有理射线，正矢等读数有精确的代数表达。另一些构造选用不同的有限对象，例如另取射影读数的补值不动点，用二阶射流记录局部系数。每条等式都在所指定的域与截断阶数上使用。
 
 ### 39.8.1.1 最小作用量、自指不动点与时空量子公设的无超越数还原 {#sec-ch39-8-1-1}
 
