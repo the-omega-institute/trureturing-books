@@ -95,3 +95,39 @@ Along any \(r(A)\to2\), including approaches from above, the signed depth readou
   \sim \frac{2}{\pi}\frac{\log A}{A}.
 \]
 The operators \(\rho_r,\sigma_r\) are states. For orders above two, the trace-norm comparison controls both the positive and negative parts of the defect. [Full written proof through order two](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7585828892)
+
+## Fixed orders greater than two {#sec-ou-gaussian-tail-fixed-above-two}
+
+Fix \(r>2\) and keep the common unit-window operators, states, and cutoff-first limit. Write \(E_r=PK_A^rP-B^r=(r-1)G_r\) and \(E_2=C^*C\). Define
+\[
+h_r(x)=\frac{1-x^{r-1}}{1-x},\qquad h_r(1)=r-1,\qquad
+c_r=\int_0^1 h_r(s)\,ds .
+\]
+The written proof gives the positive operator approximation
+\[
+\left\|E_r-h_r(B)^{1/2}E_2h_r(B)^{1/2}\right\|_1=o(\log A).
+\]
+Consequently the trace of the negative part is \(o(\log A)\). The signed spatial measure of \(E_r\) divided by its trace still has a cumulative logarithmic-depth law converging uniformly to the uniform law on \([0,1]\). Conjugate reflection still divides the mass of each depth set equally between the two sides.
+
+The union \(S_A\) of the endpoint strips of width \(1/\log A\) satisfies
+\[
+\operatorname{Tr}\bigl(M_{S_A}(\sigma_r-\rho_r)\bigr)
+\sim \tfrac12\|\sigma_r-\rho_r\|_1
+\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
+\]
+For example, \(r=3\) gives \(c_3=3/2\) and leading coefficient \(9/(2\pi)\).
+
+Two frozen Hilbert–Schmidt product estimates underlie the trace-norm bounds. On a common complete complex Hilbert space, the crossing maps can be treated as endomorphisms by extending them by zero.
+
+::: {.theorem #thm-ou-gaussian-hs-product-class title="Hilbert–Schmidt products are trace class" lean="D5/S3/Quantum/Analysis/TraceClass/GeneralProduct.isTraceClass_mul_of_isHilbertSchmidt"}
+If \(R,S\) are Hilbert–Schmidt operators on a complete complex Hilbert space, then \(RS\) is trace class.
+:::
+
+::: {.theorem #thm-ou-gaussian-hs-product-bound title="Trace-norm bound for a Hilbert–Schmidt product" lean="D5/S3/Quantum/Analysis/TraceClass/IdealNorm.traceNorm_mul_le_of_isHilbertSchmidt"}
+Let \(R,S\) be Hilbert–Schmidt operators on a complete complex Hilbert space with \(RS\) trace class. For every Hilbert basis \((b_i)\),
+\[
+\|RS\|_1\le \left(\sum_i\|Rb_i\|^2\right)^{1/2}\left(\sum_i\|Sb_i\|^2\right)^{1/2}.
+\]
+:::
+
+The crossing kernels \(C_n=QK_A^nP\) differ from \(C\) by a uniformly bounded Hilbert–Schmidt operator for each fixed integer \(n\). The compression recursion yields the trace-norm approximation for polynomial defects, and the binomial series extends it to each fixed real \(r>2\). Polynomial weights on the positive square defect allow the localized Hilbert–Schmidt limits of the crossing kernel and commutator to give the depth law by counting bands of twice the inner depth. The total square-defect trace uses the frozen squared-kernel integral in the [square-state result](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary). [Full written proof for fixed higher orders](https://github.com/the-omega-institute/trureturing-books/issues/9681#issuecomment-7589226377)
