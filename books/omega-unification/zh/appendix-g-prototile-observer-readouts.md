@@ -49,9 +49,9 @@ $$
 
 <a id="mirror-arc-qomega-native-half-gap"></a>
 
-§38.18 的指令作用为 $H(x)=u x\bar v$，任意指令串的左右因子都在 $24$ 个 Hurwitz 单位中。原生门保范，故有理输入 $x$ 与 $Hx$ 的保真度等于有理数 $x^\top Hx/(x^\top x)$ 的平方，不能精确取到 $1/2$。章中两个坐标平面各占一半的读数仍可直接得到。若只要求 $H^2x$ 对所有 $x$ 都与 $x$ 正交，极化给出 $H^2$ 反对称，从而 $H^4=-I$。两因子的阶均整除 $12$，所以 $H^{12}=I$，与此条件矛盾。
+§38.18 的指令作用为 $H(x)=u x\bar v$，任意指令串的左右因子都在 $24$ 个 Hurwitz 单位中。原生门保范，故有理输入 $x$ 与 $Hx$ 的保真度等于有理数 $x^\top Hx/(x^\top x)$ 的平方，不能精确取到 $1/2$。章中两个坐标平面各占一半的读数仍可直接得到。若只要求 $H^2x$ 对所有 $x$ 都与 $x$ 正交，极化给出 $H^2$ 反对称，从而 $H^4=-I$。两因子的阶均整除 $12$，所以 $H^{12}=I$，与此条件矛盾。 [十二次迭代的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_word_twelfth) · [二次迭代障碍的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_word_second_nonorthogonal)
 
-以所有有理输入上的保真度绝对误差上确界评价单个固定指令串，最小值为 $1/4$。输入 $1$ 的输出是 Hurwitz 单位，保真度只有 $0,1/4,1$。仅作左乘或右乘且乘子的实部为 $\pm1/2$ 时，每个输入都达到 $1/4$。若两因子的实部分别是 $\alpha,\beta$，在实单位球上有向重叠度的值域以 $\alpha\beta$ 为中心、半宽为 $\sqrt{(1-\alpha^2)(1-\beta^2)}$。两个因子都非中心时区间包含零，由有理射线稠密性，误差上确界为 $1/2$。达到最优的 $32$ 个带号算符均恰需两条指令；按整体正负认同后剩 $16$ 个。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407651273)
+以所有有理输入上的保真度绝对误差上确界评价单个固定指令串，最小值为 $1/4$。输入 $1$ 的输出是 Hurwitz 单位，保真度只有 $0,1/4,1$。仅作左乘或右乘且乘子的实部为 $\pm1/2$ 时，每个输入都达到 $1/4$。若两因子的实部分别是 $\alpha,\beta$，在实单位球上有向重叠度的值域以 $\alpha\beta$ 为中心、半宽为 $\sqrt{(1-\alpha^2)(1-\beta^2)}$。两个因子都非中心时区间包含零，由有理射线稠密性，误差上确界为 $1/2$。达到最优的 $32$ 个带号算符均恰需两条指令；按整体正负认同后剩 $16$ 个。 [完整推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407651273) [最优误差的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_minimax) · [带符号重叠区间的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzRealOverlap.signed_overlap_interval) · [最优算子的 Lean 分类](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.optimal_native_operators) · [最短指令数的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.optimal_native_length_two) · [射影等价类的 Lean 验证](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.projective_operator_iff) [非中心情形的误差上确界](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.noncentral_error_isLUB)
 
 <a id="mirror-arc-qomega-real-clock-twist"></a>
 
