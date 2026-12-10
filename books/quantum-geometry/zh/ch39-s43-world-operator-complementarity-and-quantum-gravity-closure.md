@@ -197,11 +197,11 @@ $$
 
 近极值态也受到这条分类的约束。令 $G=25B$，取 $\epsilon=89-\operatorname{Tr}(G^2)$，并令 $T$ 为 $G$ 最小十七个特征值的和。当一列可行态的 $\epsilon$ 趋于零时，紧致性保证它们到极值轨道的距离趋于零。否则其中一个收敛子列会在轨道外达到最大纯度。于是沿所有这样的序列，已有的邻域估计都适用。对于 $\epsilon>0$，$(T-\tfrac7{40}\epsilon)/\epsilon^2$ 的上极限至多为 $157/64000$。实验中的秩十三线段达到这个常数。 [邻域估计及精确有理证书](https://github.com/the-omega-institute/trureturing-experiments/pull/2459)
 
-::: {.theorem #thm-ch39-flat-five-by-five-fifth-prefix title="实平坦乘积态的前五个原始特征值" lean="D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five,D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five_of_leading_tie"}
-设 $B$ 是上述实平坦乘积态。将 $25 B$ 的特征值按从大到小排列为 $\lambda_1,\ldots,\lambda_{25}$，重数计入。前五个的和 $p_5=\sum_{j=1}^5\lambda_j$ 严格小于 $19243/1000$。若 $\lambda_1=\lambda_2$，则 $p_5\le95681/5019$。
+::: {.theorem #thm-ch39-flat-five-by-five-fifth-prefix title="实乘积 Gram 的原始谱前缀界" lean="D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five,D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFifthPrefix.raw_flat_five_by_five_prefix_five_of_leading_tie,D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le"}
+设 $B$ 是上述实平坦乘积态。将 $25 B$ 的特征值按从大到小排列为 $\lambda_1,\ldots,\lambda_{25}$，重数计入。前五个的和 $p_5=\sum_{j=1}^5\lambda_j$ 严格小于 $19243/1000$。若 $\lambda_1=\lambda_2$，则 $p_5\le95681/5019$。 此外，设 $C$ 是 $\mathbb R^m\otimes\mathbb R^n$ 上的实半正定 Gram，$m\ge2$ 且 $n$ 为奇数。若对所有实向量 $x,y$ 有 $(x\otimes y)^{\mathsf T}C(x\otimes y)\le\|x\|^2\|y\|^2$，则 $C$ 的前 $n$ 个特征值之和至多 $(n-1)m+1$。
 :::
 
-这里的原始特征值和以 $\operatorname{Tr}(25B)=25$ 为归一化约定。八元数见证的前五个特征值是 $5,4,4,4,2$，所以 $p_5=19$。找出全类的精确最大值仍是开放问题。[谱界与精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2559)
+这里的原始特征值和以 $\operatorname{Tr}(25B)=25$ 为归一化约定。八元数见证的前五个特征值是 $5,4,4,4,2$，所以 $p_5=19$。找出五乘五全类的精确最大值仍是开放问题。奇数列宽界来自领先特征空间中方阵铅笔的奇阶行列式。[五乘五谱界与复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2559) · [奇数列宽的等号分类与复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2686)
 
 若把旁观部分视为一个 $n$ 维实系统，测试条件可以加强为对该系统的任意实秩一投影都给出均匀态的读数。设 $n\ge1$，用二能级因子的两个计算基标签排列矩阵。实对称矩阵 $B$ 是满足这些实乘积统计的半正定态，当且仅当存在唯一的实反对称矩阵 $K$，使
 
