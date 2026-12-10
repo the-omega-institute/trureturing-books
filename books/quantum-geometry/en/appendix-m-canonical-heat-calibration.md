@@ -1,6 +1,6 @@
 # Canonical-product heat readings and gauge calibration
 
-Local heat collisions reveal asymptotic multiplicity information; certifying a finite positive-time reading also needs global control. This page first proves a one-reading classifier under summable zero-mass and drift budgets, then replaces the drift bound by a known exponential gauge and an effective heat clock, with explicit position and error budgets for approximate calibration. Finally it shows why the whole fixed-height heat path can still lose uniform raw chordal noise tolerance. All results are manual derivations, with no additional Lean verification.
+Local heat collisions reveal asymptotic multiplicity information; certifying a finite positive-time reading also needs global control. This page first proves a one-reading classifier under summable zero-mass and drift budgets, then replaces the drift bound by a known exponential gauge and an effective heat clock, with explicit position and error budgets for approximate calibration. It then proves that two spatial readings cannot replace a position guarantee, before showing why the whole fixed-height heat path can still lose uniform raw chordal noise tolerance. All results are manual derivations, with no additional Lean verification.
 
 ## Replacing a degree cap by summable zero mass {#sec-appm-canonical-heat-budgets}
 
@@ -510,6 +510,143 @@ $$
 $$
 
 Take $y=1$, $K=2$, $t=1$, $b\ge8192$, $\theta=1/(8b^2)$. Actual effective time is at most $\tau/2$, displacement is below $y/(16K)$, and $r-1=1/[2b(1+4b)]\to0$, yet $\operatorname{Im}Q=1+r>2$: a simple zero is misclassified. The Gaussian counterterm has exact local clock sensitivity $8b^2y^2$; small displacement or small relative clock error alone does not control it. An unobserved imaginary position error separately contributes $2yrb\operatorname{Im}\eta$. Effective time, sample displacement and calibration bias must therefore all be certified.
+
+## Two spatial readings still need a position certificate {#sec-appm-two-spatial-position-obstruction}
+
+Can one more spatial reading replace the preceding displacement guarantee? With unrestricted common real position error, even two full complex readings can agree exactly for opposite simplicity labels. We give a complete manual proof, with no additional Lean verification. The bank consists of two prescribed points; adaptive reacquisition is a different protocol.
+
+**Fix the acquisition data first.** Take any $y>0$, $C_0>0$, $\alpha>0$ and distinct real $x_1,x_2$. Use the common multiplicity cap $M=2$ and fix
+
+$$
+K=2+C_0y^2,\qquad \tau=\frac{y^2}{4096K^2},\qquad 0<t\le\tau/2.
+$$
+
+There exist two degree-six real polynomial sources $F_s,F_m$ and one common real displacement $X>0$, with origin multiplicities one and two respectively and all initial zeros real. Both have the preceding corrected canonical presentation $F_i=e^{a_i z}f_i$, with $b=0$, $|a_i|<\alpha$ and $\sum_{r\ne0}r^{-2}\le C_0$; the simple source also satisfies $\sum_{r\ne0}y^2/(r^2+y^2)\le1/4$. Time is exactly known. At both actual positions $z_j=x_j+X+iy$, the heat denominators are nonzero and
+
+$$
+\frac{\partial_zP_{F_s}(t,z_j)}{P_{F_s}(t,z_j)}
+=\frac{\partial_zP_{F_m}(t,z_j)}{P_{F_m}(t,z_j)},\qquad j=1,2.
+$$
+
+Thus nominal positions $x_j+iy$, nominal gauge $a_h=0$ and any positive-width certified interval $|a_i-a_h|\le\alpha$, together with an exact clock, $b=b_h=0$ and zero readout noise, still admit opposite labels with identical records. The missing input is a position certificate. The construction checks initial roots, canonical gauges and the actual heat integrals together.
+
+**Construct a nondegenerate confluent interpolation system.** In a dimensionless variable $u$, put
+
+$$
+\begin{aligned}
+q(u)&=u^2(u^2-1)(u^2-4)=u^6-5u^4+4u^2,\\
+h(u)&=u+c_2u^2+c_3u^3+c_4u^4+c_5u^5,\qquad \varepsilon_*=1/100,\\
+T_s v&=\sum_{k=0}^{\lfloor\deg(v)/2\rfloor}\frac{s^k}{k!}v^{(2k)},\\
+W_s(h,q)&=(T_s h)'(T_s q)-(T_s h)(T_s q)'.
+\end{aligned}
+$$
+
+For $s>0$, Gaussian moments give $T_s v=P_v(s,\cdot)$, so the heat integral and its spatial derivative exist and equal the finite polynomials used here. First impose $W_0(h,q)^{(k)}(3)=0$, $k=0,1,2,3$. The coefficient matrix for $c_2,c_3,c_4,c_5$ has determinant $793437161472000\ne0$. Direct rational algebra gives its unique solution and factorization
+
+$$
+\begin{aligned}
+h_*(u)&=\frac{u(15u^4-95u^3+270u^2-401u+243)}{243},\\
+W_0(h_*,q)&=-\frac{u^2(u-3)^4(15u^4-10u^3-45u^2+16u+12)}{243}.
+\end{aligned}
+$$
+
+If the four remainder coefficients modulo $(u-3)^4$ are used as equations instead, the determinant is $66119763456000$. The factor $0!1!2!3!=12$ comes from converting Taylor coefficients to derivatives.
+
+For $L>0$ define
+
+$$
+s_L=t/L^2,\qquad
+B_L(u)=\prod_{j=1}^2\left[(u-3-x_j/L)^2+(y/L)^2\right].
+$$
+
+The monic quartic $B_L$ tends to $(u-3)^4$. The four coefficients of $\operatorname{rem}(W_{s_L}(h,q),B_L)$ are affine linear in $c_2,\ldots,c_5$. Division by a monic polynomial uses only additions and multiplications of coefficients, so this system's matrix and constant term depend continuously on $1/L$. Its limiting determinant is nonzero by the calculation above. Thus for every sufficiently large $L$ there is a unique real polynomial $h_L$ satisfying
+
+$$
+B_L\mid W_{s_L}(h_L,q),\qquad h_L\longrightarrow h_*.
+$$
+
+Divisibility follows from a concrete invertible system; equality of readings has not been assumed as a property of the sources.
+
+**Retain initial real roots and opposite labels.** Set $p_L=q+\varepsilon_*h_L$, $p_*=q+\varepsilon_*h_*$. The monic quintic $p_*/u$ has strictly opposite endpoint signs on these five disjoint intervals:
+
+$$
+\begin{array}{c|c}
+\text{interval}&\text{signs}\\
+(-201/100,-2)&(-,+)\\
+(-1,-99/100)&(+,-)\\
+(-3/1000,-1/500)&(-,+)\\
+(1,101/100)&(+,-)\\
+(199/100,2)&(-,+)
+\end{array}
+$$
+
+These signs follow by direct substitution into the rational coefficients above. Coefficient convergence preserves each strict sign, so for sufficiently large $L$, $p_L/u$ has a real root in each interval. Its degree is exactly five, so those five nonzero roots are distinct and simple. Since $p_L'(0)=\varepsilon_*\ne0$, all six roots of $p_L$ are simple. The reference $q$ has a double origin and the other roots $-2,-1,1,2$. No preservation of real roots by forward heat is used.
+
+All five nonzero roots have modulus greater than $1/500$, and four have modulus greater than $99/100$, so their inverse-square sum is less than
+
+$$
+250000+4(100/99)^2<250010.
+$$
+
+The corresponding sum for $q$ is $5/2$. Now take the actual polynomial sources and common position error
+
+$$
+F_s(z)=L^6p_L(z/L),\qquad F_m(z)=L^6q(z/L),\qquad X=3L.
+$$
+
+Roots scale by $L$, while origin multiplicities remain unchanged. Choose $L$ still larger so that
+
+$$
+\frac{250010}{L^2}\le\min\left(C_0,\frac1{4y^2}\right).
+$$
+
+Both sources then meet the originally fixed $C_0$ budget and the simple-class tail restriction, since $y^2/(r^2+y^2)\le y^2/r^2$. The common $K$ and fixed time window have not been relaxed with the construction.
+
+**Check the canonical gauge, retaining the linear counterterm.** For each actual source let $S_i$ be the sum of its inverse nonzero roots. Finite real factorization gives some real $C_i\ne0$ with
+
+$$
+\begin{aligned}
+f_i(z)&=e^{S_i z}F_i(z)
+=C_i z^{m_i}\prod_{r\ne0}(1-z/r)e^{z/r},\\
+F_i(z)&=e^{a_i z}f_i(z),\qquad a_i=-S_i.
+\end{aligned}
+$$
+
+Symmetry gives $S_m=0$. From the constant coefficient $\varepsilon_*$ and linear coefficient $4+\varepsilon_*c_2(L)$ of $p_L/u$, the root-coefficient identity yields
+
+$$
+S_s=-\frac{400+c_2(L)}L,\qquad a_s=\frac{400+c_2(L)}L.
+$$
+
+Since $c_2(L)\to-401/243$, enlarging $L$ makes $|a_i|<\alpha$. For example, eventually $|400+c_2(L)|<500$, after which $L>500/\alpha$ suffices. Any positive-width interval centered at $a_h=0$ therefore contains both gauges; their exact canonical gauges have not been assumed equal. The Gaussian coefficient remains zero.
+
+**Derive equality of both full complex readings from divisibility.** Finite Gaussian moments give the exact scaling
+
+$$
+P_{L^6v(\cdot/L)}(t,z)=L^6(T_{t/L^2}v)(z/L).
+$$
+
+At the actual positions $z_j=x_j+3L+iy$, put $w_j=3+(x_j+iy)/L$. Both $w_j$ are roots of $B_L$. Linearity and divisibility give
+
+$$
+\begin{aligned}
+&(T_{s_L}p_L)'(w_j)(T_{s_L}q)(w_j)
+-(T_{s_L}p_L)(w_j)(T_{s_L}q)'(w_j)\\
+&\hspace{2em}=\varepsilon_*W_{s_L}(h_L,q)(w_j)=0.
+\end{aligned}
+$$
+
+Both denominators are nonzero for sufficiently large $L$, since their respective limits are
+
+$$
+q(3)=360,\qquad p_*(3)=360+2/135,\qquad h_*(3)=40/27.
+$$
+
+Divide by those nonzero denominators and use scaling: each physical logarithmic derivative is $1/L$ times the corresponding dimensionless derivative, so the full complex readings agree. The continuity, strict-sign and quantitative requirements impose only finitely many sufficiently-large-$L$ conditions and can all be met simultaneously. This completes the construction, including actual heat integrals, denominators, root labels and gauges.
+
+**The precise information boundary.** Both candidates and both readings use the same position error $X$. This proves label nonidentifiability; it does not prove that the displacement parameter itself is nonidentifiable. Multiplication by $-y$ or a shared nominal projective calibration preserves equality. Original affine and chordal distances are zero. This failure uses neither large readings nor a diverging projective condition number; changing metrics cannot separate identical points.
+
+This agrees with the preceding sufficient position certificate: the actual common shift is $3L$, whereas the gauge-induced moving correction is only $O(t/L)$ and cannot cancel it. The construction violates the small-displacement premise and does not refute its sufficient budget $y/(16K)$. Known actual positions, correctly calibrated moving probes, bounded displacement, adaptive spatial scans and additional readings are different protocols. The boundary cases $C_0=0$ or exactly specified canonical gauges for both sources, $\alpha=0$, are also outside this construction. Retain the preceding Gaussian-bias and original-metric budgets: this $b=0$ subclass exhibits an independent position obstruction without eliminating the other error sources.
 
 ## A sharp noise obstruction for the whole positive-time path {#sec-appm-whole-path-gauge-noise}
 
