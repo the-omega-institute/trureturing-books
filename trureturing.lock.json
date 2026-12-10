@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "33cdb83b865de7d79fcb509856986d0bbdfbb47f",
-  "pinned_at": "2026-12-10T19:28:15Z",
+  "commit": "3ca0cf0d29f6ca911e48e1c28f15631d1a119ebf",
+  "pinned_at": "2026-12-10T20:08:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1272,6 +1272,19 @@
       "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
       "line": 265,
       "signature": "theorem sharp_remainder_bounds (N : ℕ) (L U : ℝ) : (∀ ρ ∈ Icc (0 : ℝ) 1, L * ρ ^ N ≤ normalizedProfile ρ - truncation N ρ ∧ normalizedProfile ρ - truncation N ρ ≤ U * ρ ^ N) ↔ L ≤ coefficient N ∧ 1 - truncation N 1 ≤ U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/SingularIntegratingFactor.branch_flux_mass": {
+      "module": "D5/S3/Analysis/SingularIntegratingFactor",
+      "name": "D5.S3.Analysis.SingularIntegratingFactor.branch_flux_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:fe596c5a8a1b1a266c621e2e10588f29c1d7ddc562bb9f0d24770e45cbb134fa",
+      "line": 151,
+      "signature": "theorem branch_flux_mass (p : Branch) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -20914,6 +20927,19 @@
         "propext"
       ]
     },
+    "D5/S3/HilbertOperators/CenteredUnitaryConjugation.centered_bound": {
+      "module": "D5/S3/HilbertOperators/CenteredUnitaryConjugation",
+      "name": "D5.S3.HilbertOperators.CenteredUnitaryConjugation.centered_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:2cd484bb9c47ee1c3c4c939a55755987752158958fa401017281f8ff04d2001d",
+      "line": 117,
+      "signature": "theorem centered_bound (s : System) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/ComplementaryRecordCodes.complementary_codes": {
       "module": "D5/S3/HilbertOperators/ComplementaryRecordCodes",
       "name": "D5.S3.HilbertOperators.ComplementaryRecordCodes.complementary_codes",
@@ -32102,6 +32128,19 @@
       "statement_id": "sha256:3ef34a6b42af566ba4903dac515df36c932c2139e25a8b97ccf2daae50bcd87b",
       "line": 28,
       "signature": "theorem tendsto_commutator_entry {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] (A : E →L[ℂ] F) (x dx : ℕ → E) (y dy : ℕ → F) (energy boundX boundY : ℝ) (hx : ∀ n, ‖x n‖ ≤ boundX) (hy : ∀ n, ‖y n‖ ≤ boundY) (hix : Tendsto (fun n => ‖dx n - (energy : ℂ) • x n‖) atTop (𝓝 0)) (hfy : Tendsto (fun n => ‖dy n - (energy : ℂ) • y n‖) atTop (𝓝 0)) : let difference : ℂ → ℂ → ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/ScaledRadiationPressure.derivative_and_reciprocal_bound": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/ScaledRadiationPressure",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.ScaledRadiationPressure.derivative_and_reciprocal_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:55cb21dd1918a04f60dfc72d30b5b22689c232fef176af27fd459e25e8abdc65",
+      "line": 138,
+      "signature": "theorem derivative_and_reciprocal_bound (p : Branch) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
