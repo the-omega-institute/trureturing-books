@@ -176,6 +176,7 @@
         - [双侧原胞寄存器的观测设置](appendix-g-prototile-observer-readouts.md)
         - [参照标架、记忆与有理时钟](appendix-g-prototile-reference-clocks.md)
     - [由原生横向探针恢复轴向预算](appendix-a-native-calibration-inversion.md)
+    - [共同固有钟的三阶接缝](appendix-g-s-arc-clock-cubic.md)
   - [G.9 实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
     - [圆弧体的反射商与固有时](appendix-g-arc-body-reflection-quotient.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)

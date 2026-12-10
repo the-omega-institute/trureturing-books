@@ -176,6 +176,7 @@
         - [Observer settings for the bilateral prototile register](appendix-g-prototile-observer-readouts.md)
         - [Reference frames, memory and rational clocks](appendix-g-prototile-reference-clocks.md)
     - [Recovering axial budgets from native transverse probes](appendix-a-native-calibration-inversion.md)
+    - [The Cubic Seam of a Common Proper Clock](appendix-g-s-arc-clock-cubic.md)
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
     - [Reflection Quotients and Proper Time of the Arc Body](appendix-g-arc-body-reflection-quotient.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
