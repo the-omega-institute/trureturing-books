@@ -709,3 +709,40 @@ $$
 For example, first write $H_z=K_p/K-HK_z/K$, with $K_p/K=f^2/(pD)$ and $K_z/K=-f'(1/f+f/D)$. The replay bounds the integral in $H$ above by $(\lambda_1-\lambda_0)\,K_p(\lambda_0,p_{\max})$ and its denominator below by $K(\lambda_1,p_{\min})$. These bounds use the monotonicity in radius and momentum on the negative-latitude first leg. Subdividing the sampling band and the admitted momentum interval each in four certifies $H_{zz}>100$ for target $2002$ and $H_{zz}>20$ for target $10010$ throughout their respective root brackets.
 
 The equation $z_3(p)-2z_2(p)+z_1(p)=0$ imposes the affine trigger condition. At any solution its derivative is strictly negative by the strict convexity of $H$ at three equally spaced positions. If there were two admissible solutions, all three $z_i(p)$ would exist throughout the interval between the two momenta, since the shooting map increases in both the upper integration bound and momentum. Each $z_i(p)$ stays between its two endpoint values and therefore in the certified band. Each zero on the interval is crossed with negative derivative, which precludes two zeros. The incoming momentum is consequently unique. Two recovered latitudes determine $a,b$, and the known total span determines the outgoing momentum. The Jacobian is nonsingular because the three columns, after dividing each row by $K(z_i,p)$, have entries $H(z_i,p),1,x_i-\lambda_1$. Strict convexity gives a nonzero second difference in the first column. The reconstruction thus has a uniform Lipschitz inverse on the image of the compact domain. With only two incoming samples and both affine parameters in their interior, every nearby $p$ gives two recovered $z_i(p)$ and a unique nearby affine trigger. Adjusting the outgoing momentum to preserve the fixed endpoints then gives exact two-sample aliases with a nonzero seam angle in the same class of nearby routes.
+
+## Optimal parity readings for an unknown seam {#native-seam-parity-design}
+
+**MODEL / ARGUED.** In the movable-seam experiment use the integrated shooting derivative coordinate, with seam $t\in[a,b]\subset(0,1)$ and a signed azimuth deviation $\sigma d$, $\sigma\in\{-1,1\}$. The broken minus direct angle at sample coordinate $s\in[0,1]$ is $\Delta=\sigma d H_s(t)(1+O(d))$, with $H_s(t)=s/t$ for $s\le t$ and $H_s(t)=(1-s)/(1-t)$ for $s\ge t$. The relative estimate is uniform in both coordinates and signs because the two momenta remain $O(d)$ from the direct momentum on the compact regular belt. [Position readings and the shooting derivative coordinate](#native-off-symmetry-position-samples)
+
+For $r\ge1$ the largest worst-seam value of $\int H_s(t)^r\,d\mu(s)$ over probability measures $\mu$ is $v_r=1/[1+r(b-a)]$. An optimal distribution of readings and a dual distribution of seams are
+
+$$
+\begin{aligned}
+\mu_*&=v_r\bigl[a\delta_a+(1-b)\delta_b+(r+1)\mathbf 1_{[a,b]}(s)\,ds\bigr],\\
+\nu_*&=v_r\bigl[(1-a)\delta_a+b\delta_b+(r-1)\mathbf 1_{[a,b]}(t)\,dt\bigr].
+\end{aligned}
+$$
+
+Here $\delta_x$ is unit mass at $x$. Both measures have mass one, including when $a=b$. For $t\in[a,b]$, split the $\mu_*$ integral at $t$ and divide by $v_r$. The two terms are
+
+$$
+\frac{a^{r+1}+(r+1)\int_a^t s^r\,ds}{t^r}=t,\qquad
+\frac{(1-b)^{r+1}+(r+1)\int_t^b(1-s)^r\,ds}{(1-t)^r}=1-t.
+$$
+
+The corresponding $\nu_*$ integral at $s\in[a,b]$, divided by $v_r$, has terms
+
+$$
+(1-s)^r\left[(1-a)^{1-r}+(r-1)\int_a^s(1-t)^{-r}\,dt\right]=1-s,
+\qquad s^r\left[b^{1-r}+(r-1)\int_s^b t^{-r}\,dt\right]=s.
+$$
+
+For samples outside $[a,b]$, the dual potential is $v_r(s/a)^r$ on the left and $v_r((1-s)/(1-b))^r$ on the right. Thus the average over dual seams for any design is at most $v_r$, and the displayed design attains $v_r$ at every seam. For $r>1$ the design is unique. Equality in the dual bound confines it to $[a,b]$, and continuity plus full support of $\nu_*$ makes its response constant on $[a,b]$. At an interior seam a sample atom would produce a nonzero jump in the derivative of the response, so there are no interior atoms. Writing $A(t)=\int_{[a,t]}s^r\,d\mu(s)$ and $B(t)=\int_{(t,b]}(1-s)^r\,d\mu(s)$, the constant response and its zero derivative give $A=v_rt^{r+1}$ and $B=v_r(1-t)^{r+1}$. These determine the density and both endpoint masses. When $a=b$, the single unit atom at $a$ is the only optimal design.
+
+For the local parity trial, prepare the angular crossing direction and a reference direction $R$ in their shared orientation. If $e$ is the known direct angular direction and $T$ its unit tangent in the positive azimuth direction, let $c_0=R\cdot e$ and $z=R\cdot T$. Under an angle difference $\Delta$ their dot product is $c=c_0\cos\Delta+z\sin\Delta$. The retained prime-two window label has probability $q=(3-c)/6$ for window $1$. The Fisher information in $\Delta$ at zero is $z^2/(9-c_0^2)\le1/9$, since $c_0^2+z^2\le1$. Preparing $R=T$ at each sampled latitude attains equality. The two means are then $1/2$ and $1/2-\sin\Delta/6$. This design uses known direct geometry, an exact latitude trigger and direction-to-pointer preparation. With RH as input the two fixed window expectations also have the paired real-ordinate representation of the existing calibration. [Local parity and the prime-two explicit formula](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
+
+For $N$ trials let $P_D$ denote the direct-route transcript law and $P_{t,\sigma}$ the broken-route law. Retain action choices and the parity labels. For any randomized adaptive policy the law of each action conditional on the transcript is shared by the hypotheses. The relative entropy chain rule thus averages single-trial Bernoulli divergences under $P_D$. For each chosen reference these are $\Delta^2 z^2/[2(9-c_0^2)]+O(|\Delta|^3)$, uniformly because the probabilities stay in $[1/3,2/3]$. If $\mu_N$ is the expected empirical distribution of sampled coordinates under $P_D$, the divergence per trial is at most $d^2\int H_s(t)^2\,d\mu_N(s)/18+O(d^3)$. By the dual bound its worst-seam leading coefficient is at most $v_2/18$. Independent draws from $\mu_*$ with $r=2$ and the quadrature reference attain this for every seam and sign. The optimal worst-case leading coefficient of $D(P_D\Vert P_{t,\sigma})/(Nd^2)$ is therefore $1/[18(1+2(b-a))]$, including adaptive latitude and reference choices.
+
+Both decision errors can be made at most $\eta\le1/8$ in order $d^{-2}\log(1/\eta)$ trials for a fixed compact seam interval. The lower bound follows from binary data processing, since the transcript divergence is then at least $(1-2\eta)\log[(1-\eta)/\eta]$. For the upper bound draw the coordinates independently from the optimal design. The conditional biases have the same sign and $\int H_s(t)\,d\mu_*\ge\int H_s(t)^2\,d\mu_*=v_2$. The absolute bias of the independent parity bits is at least $dv_2/12$ for small $d$. A two-sided sample-mean test at distance $dv_2/24$ from $1/2$ gives the bound by Hoeffding's inequality.
+
+An unknown additive baseline in the binary readout cancels exactly if it is shared by opposite reference preparations at the same latitude. Use an independent fair sign $\kappa$ and prepare $R=\kappa T$. If the probability of bit $1$ is $q_0(s)-\kappa\sin(\Delta)/6$, flip the bit for $\kappa=-1$ and retain the corrected bit with its latitude. Its probability of $1$ is then $1/2-\sin(\Delta)/6$, even if $q_0(s)$ differs between the route hypotheses. The same cancellation holds given earlier trials when the current baseline is fixed before drawing the sign. The optimal design and uniform testing bound therefore apply to this additive bias model as well. Rotating the actual reference direction changes the angle inside the sine, which is a different measurement model.
