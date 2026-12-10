@@ -44,3 +44,31 @@ $$
 =O\bigl(\sqrt{h/D}+1/\alpha\bigr).
 $$
 At the full width $A$, the same deficit bound gives $\alpha(1-\Lambda(A))=O(\alpha\log A/A)=o(1)$. Thus $\Lambda(A)^\alpha\to1$, and division by $\Lambda(A)^\alpha$ gives the centered trace equivalent. Substitute $\operatorname{Tr}(P_A^\alpha)=(2\pi/A)^\alpha\operatorname{Tr}(X_A^\alpha)$ into the Rényi entropy definition and take logarithms to get the stated expansion.
+
+## Gibbs States at Slowly Growing Orders {#sec-ou-gaussian-tail-renyi-slow-gibbs}
+
+Compare two widths on the same unit window. For $A>0$ and real $\alpha\ge2$, keep $D=A/\alpha$ and put $T=\operatorname{Tr}(X_A^\alpha)$, $Q=D/(2\pi)$, and $\delta=1-T/Q$. The power-trace bound gives $0<T\le Q$. Define
+$$
+\rho_{A,\alpha}=\frac{X_A^\alpha}{T},\qquad
+\sigma_D=\frac{X_D}{Q}=U_DP_DU_D^* .
+$$
+Both states act on $L^2([-1,1],du)$. The written proof gives
+$$
+\|\rho_{A,\alpha}-\sigma_D\|_1\le 2\sqrt{\delta}.
+$$
+For every bounded operator $B$, the difference between its expectations in the two states is at most $2\|B\|\sqrt{\delta}$. The comparison state $\sigma_D$ is a probability mixture of unit plane waves, each with constant spatial density $1/2$. Testing the trace-zero state difference against $2M_E-I$, where $M_E$ is the multiplication projection for a measurable set $E$, bounds the total variation distance from the spatial law of $\rho_{A,\alpha}$ to the uniform law by $\sqrt{\delta}$. The preceding power-trace error gives $\delta\to0$. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9576#issuecomment-7577450786)
+
+The comparison comes from the Gram operators of two Hilbert–Schmidt maps. Let $V$ extend a unit-window vector by zero and take its normalized Fourier transform. The factors are $R=VX_A^{\alpha/2}$ and $S=M_{a_A^{\alpha/2}}V$, with $M_{a_A^{\alpha/2}}$ denoting multiplication by the symbol. Their Gram operators are $X_A^\alpha$ and $X_D$, since $a_A^\alpha=a_D$. On each unit eigenvector of $X_A$, scalar Jensen at order $\alpha/2$ bounds the real inner product of the two columns below by the squared norm of the left column. Summing over the basis gives a real Hilbert–Schmidt overlap $c\ge\sqrt{T/Q}$ for the unit factors $F=R/\sqrt{T}$ and $G=S/\sqrt{Q}$. Expanding the Gram difference with $F+G$ and $F-G$ and applying the Hilbert–Schmidt product bound gives $2\sqrt{1-c^2}\le2\sqrt{\delta}$.
+
+When $\alpha\to\infty$ and $\alpha\log A/A\to0$, the von Neumann entropy of $\rho_{A,\alpha}$ satisfies
+$$
+-\operatorname{Tr}(\rho_{A,\alpha}\log\rho_{A,\alpha})
+=\log\frac{A}{2\pi\alpha}+1+o(1).
+$$
+Write $f_A(r)=\log\operatorname{Tr}(X_A^r)$. Hölder gives convexity for $r>1$, and summable spectral powers control termwise differentiation there. The entropy is exactly $f_A(\alpha)-\alpha f_A'(\alpha)$. To obtain the constant $+1$, consider the derivative of $g_A(t)=f_A(t\alpha)-f_A(\alpha)$ at $t=1$.
+
+::: {.theorem #thm-ou-gaussian-tail-renyi-convex-derivative-limit title="Derivative convergence of a pointwise convergent convex family at an interior point" lean="D5/S3/Analytic/Convexity/PointwiseDerivativeLimit.tendsto_deriv_of_convexOn"}
+Let $\mathcal F$ be a filter on any index set, let $S\subseteq\mathbb R$, and take $x\in\operatorname{int}S$. Suppose the real-valued functions $F_i:\mathbb R\to\mathbb R$ are eventually convex on $S$ and differentiable at $x$ along $\mathcal F$. If $F_i(y)\to f(y)$ along $\mathcal F$ for each $y\in S$, and $f$ is differentiable at $x$, then $F_i'(x)\to f'(x)$ along $\mathcal F$.
+:::
+
+For each fixed $t\in(1/2,2)$, the order $t\alpha$ still satisfies the preceding growth condition, so $g_A(t)\to-\log t$. The functions $g_A$ are eventually convex on that interval and differentiable at $1$. The theorem gives $g_A'(1)=\alpha f_A'(\alpha)\to-1$. Substituting this limit and $f_A(\alpha)=\log(D/(2\pi))+o(1)$ into the entropy identity gives the expansion.
