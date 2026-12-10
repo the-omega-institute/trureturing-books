@@ -335,6 +335,77 @@ is Lebesgue integrable on \((0,\infty)\), and its integral equals \(u\,\operator
 
 Take \(u=1\) and substitute \(s=e^{-t}\). Since \(\Gamma(1)=1\), the coefficient integral at order \(1\) becomes \(\int_0^\infty t/(e^t-1)\,dt=\zeta(2)=\pi^2/6\), giving \(C_1=\pi/6\). The integrand at order \(2\) is \(1\), giving \(C_2=2/\pi\). The squared-kernel formula above gives the same coefficient directly because \(\mathcal H_2(A)=-\log\operatorname{Tr}(P_A^2)\). The uniform remainder holds on fixed compact positive order intervals. Orders that grow with \(A\) can enter the regime governed by the largest eigenvalue.
 
+### Growing-order Rényi entropy and the Airy heat trace {#sec-ou-gaussian-tail-renyi-airy-heat}
+
+The preceding expansion applies on fixed compact intervals of positive orders. At the growing orders considered here, gaps from the largest eigenvalue determine the normalized power trace.
+
+At fixed physical half-width $A$ and center $\theta$, first take the Gaussian cutoff limit $H\to\infty$, $z=vH^2\to\infty$, $vH\log(2+H)\to0$. On the positive ordinates $\gamma>H$, use probability weights proportional to $m_\gamma e^{-v\gamma^2}$, where $m_\gamma$ is the analytic multiplicity. Removing the carrier gives the original, full-weight complex probability-window operator $P_A$ on $L^2([-A,A],dx/(2A))$, with kernel $(1-i(x-y)/2)^{-1}$. This positive operator averages the rank-one projections onto the unit vectors $x\mapsto e^{irx/2}$ against $e^{-r}\,dr$ for $r\ge0$, so $\operatorname{Tr}P_A=1$. Take powers of this limiting operator and then let $A\to\infty$.
+
+Set $L=\log A$ and order the eigenvalues as $\mu_1(A)\ge\mu_2(A)\ge\cdots>0$, counting complex multiplicities. Write $\lambda_j=-a_j$, where $a_1>a_2>\cdots$ are the negative zeros of $\operatorname{Ai}$. The $\lambda_j$ are the eigenvalues of the half-line operator $-d^2/d\rho^2+\rho$ with the Dirichlet condition at the origin. Define the heat trace centered at the lowest level by
+
+$$
+Z(\tau)=\sum_{j\ge1}\exp\!\bigl[-2\pi^{-1/3}\tau(\lambda_j-\lambda_1)\bigr].
+$$
+
+Keep the spectral-entropy notation $\mathcal H_\alpha(A)$ and write $\mathcal H_\infty(A)=-\log\mu_1(A)$. If $\alpha_A>0$ and $\alpha_A L^{1/3}/A\to\tau>0$, then
+
+$$
+\begin{aligned}
+\frac{\operatorname{Tr}(P_A^{\alpha_A})}{\mu_1(A)^{\alpha_A}}
+&\longrightarrow Z(\tau),\\
+\frac{A}{L^{1/3}}\left(
+\mathcal H_{\alpha_A}(A)-\frac{\alpha_A}{\alpha_A-1}\mathcal H_\infty(A)
+\right)&\longrightarrow-\frac{\log Z(\tau)}{\tau}.
+\end{aligned}
+$$
+
+At the exact order $\alpha_A=\tau A/L^{1/3}$, both limits are uniform on every compact subset of $(0,\infty)$. Factoring $\mu_1(A)^\alpha$ out of the power trace gives the entropy center. For $\alpha>1$, subtracting $\alpha\mathcal H_\infty(A)/(\alpha-1)$ leaves exactly the logarithm of the normalized power trace divided by $1-\alpha$. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9510#issuecomment-7572409562)
+
+Passing from the fixed-index expansion to the full power trace requires a count of the modes near the top of the spectrum. For sufficiently large $A$, set
+
+$$
+k=\frac{L-3\log L}{\pi},\qquad w=k^{1/3},\qquad
+m_j=\frac{A(2\pi-A\mu_j(A))}{4\pi},\qquad E_j=\frac{m_j-k}{w}.
+$$
+
+The earlier Airy expansion gives $E_j\to\lambda_j$ for each fixed $j$. The written proof uses two frequency truncations to count modes with $E_j\le E$. The following estimate converts the norm errors of those truncations into an upper bound on the count.
+
+::: {.theorem #thm-ou-gaussian-tail-heat-trace-count title="Counting orthonormal modes from two truncation errors" lean="D5/S3/Quantum/Analysis/TraceClass/TruncationCount.card_mul_sq_retention_le_tsum"}
+Let $H$ be a complete complex normed inner product space, $I$ a finite index set, $(v_i)_{i\in I}$ an orthonormal family in $H$, and $(h_j)_{j\in W}$ a Hilbert basis indexed by a subset $W\subseteq H$. Let $U,P,Q:H\to H$ be bounded complex-linear operators with $\|U\|\le1$ and $\|P\|\le1$. Take real numbers $a,b$ satisfying $a\ge0$, $b\ge0$ and $a+b\le1$. Assume that for every $i\in I$,
+
+$$
+\|Uv_i\|=1,\qquad \|v_i-Qv_i\|\le a,\qquad \|Uv_i-PUv_i\|\le b.
+$$
+
+If the real family $(\|PUQh_j\|^2)_{j\in W}$ is summable, then
+
+$$
+|I|(1-a-b)^2\le \sum_{j\in W}\|PUQh_j\|^2.
+$$
+
+Here $|I|$ is the cardinality of the finite set $I$, viewed as a real number in the inequality.
+:::
+
+Express the spectral modes in transformed frequency coordinates and let $U$ be the isometric transfer to physical frequency. The input projection $Q$ keeps $\xi\ge k$, and the output projection $P$ keeps $0\le s\le k+wR$, with $R$ a sufficiently large fixed multiple of $1+E$.
+
+For $0\le E\le L^2$ and sufficiently large $A$, the written proof bounds the discarded input mass (squared norm) by $1/16$. For the untruncated transfer, the discarded output has mass at most $1/8$ on each of $s<0$ and $s>k+wR$. Adding the two output masses and taking square roots gives $a=1/4$ for the input and $b=1/2$ for the output. Each mode therefore retains norm at least $1/4$.
+
+The contour estimate bounds the squared Hilbert–Schmidt norm of $PUQ$ by $O((1+E)^3)$. Applying the inequality to any finite orthonormal family of eigenvectors in this spectral span gives
+
+$$
+N_A(E)=\#\{j:E_j\le E\}\le C_2(1+E)^3,\qquad 0\le E\le L^2.
+$$
+
+The identity $\mu_j(A)=(2\pi/A)(1-2m_j/A)$ gives a bound valid across the spectrum
+
+$$
+\log\frac{\mu_j(A)}{\mu_1(A)}\le -\frac{2w}{A}(E_j-E_1).
+$$
+
+For fixed $j$, the limits $E_j\to\lambda_j$ and $w/L^{1/3}\to\pi^{-1/3}$ also give $(A/L^{1/3})\log(\mu_j/\mu_1)\to-2\pi^{-1/3}(\lambda_j-\lambda_1)$. Within $E_j\le L^2$, the count and the global logarithmic inequality give a summable bound $C e^{-c j^{1/3}}$ for the normalized power-trace terms, with constants independent of $A$ and uniform on any compact interval of positive $\tau$.
+
+For $E_j>L^2$, factor $(\mu_j/\mu_1)^\alpha$ as the product of $(\mu_j/\mu_1)^{\alpha-1}$ and $\mu_j/\mu_1$, and apply the global logarithmic bound to the first factor. Trace one bounds the sum of these remaining factors by $1/\mu_1(A)=O(A)$. At $\alpha=\tau A/L^{1/3}$ with $\tau$ in any compact positive interval, $E_1$ stays bounded and $(\alpha-1)w/A$ stays bounded away from zero. The entire high-energy tail is therefore $O(Ae^{-cL^2})$. The count through $(\log A)^2$ and the trace-one normalization together extend the fixed-index limit to the full power trace.
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel
