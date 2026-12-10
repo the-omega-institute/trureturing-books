@@ -106,4 +106,39 @@ $r$ 为奇数时恰有一个平衡点，为偶数时没有平衡点。两个位�
 从 $u_0$ 出发，读数走完 $h$ 圈再走 $L$ 拍，才首次到达周期秩。其他坐标可以从周期秩出发。当 $h=L=0$ 时，令全体坐标从周期秩出发，即达到零拍。反转选定全序集的次序，就能把上界和构造用于任意给定的奇数条反序边。
 :::
 
+### 每种最小周期有多少状态
+
+令 $F(t)$ 表示 $t$ 拍后回到原状态的有效周期状态数。特别地，$F(0)$ 是全部有效周期状态的个数。公共周期秩位有 $r$ 个。反序边总数为偶数时，周期标签字串作普通轮转。总数为奇数时，字串经过接缝还要反转标签。
+
+::: {.theorem #thm-finite-chain-fixed-iterate-count title="迭代固定的周期状态数" lean="D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts.even_fixed_iterate_count D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts.odd_fixed_iterate_count"}
+设 $g=\gcd(k,t)$。$r$ 为奇数时令 $f_r=1$，为偶数时令 $f_r=0$。两种反序奇偶性的计数分别为
+$$
+F_{\mathrm{even}}(t)=r^g,\qquad
+F_{\mathrm{odd}}(t)=
+\begin{cases}
+ r^g & t/g\text{ 为偶数},\\
+ f_r & t/g\text{ 为奇数}.
+\end{cases}
+$$
+$t=0$ 时，两种计数都是 $r^k$。
+:::
+
+::: {.proof #pf-finite-chain-fixed-iterate-count}
+平移 $t$ 个位置得到的坐标置换有 $g$ 个循环。固定的普通字串在每个循环内取同一标签，所以每个循环可独立选一个标签。有反转接缝时，一个坐标沿所在循环返回原位之前经过接缝 $t/g$ 次。经过偶数次时，初始标签可以任选，其余标签随之确定。经过奇数次时，初始标签须被 $a\mapsto r-1-a$ 固定。$r$ 为奇数时恰有一个这样的标签，为偶数时没有。利用前文的共轭，这两个字串计数就是有限链的周期状态数。
+:::
+
+::: {.theorem #thm-finite-chain-exact-period-count title="最小周期为 h 的状态数和轨道数" lean="D5/S1/FixedPoints/CyclicFiniteChainExactPeriods.even_exact_period_count D5/S1/FixedPoints/CyclicFiniteChainExactPeriods.odd_exact_period_count"}
+对于任一种反序奇偶性，令 $N_h$ 表示最小正周期为 $h$ 的状态数，$\mu$ 表示莫比乌斯函数。则
+$$
+ N_h=\sum_{d\mid h}\mu(h/d)F(d).
+$$
+长度为 $h$ 的轨道恰有 $N_h/h$ 条。
+:::
+
+::: {.proof #pf-finite-chain-exact-period-count}
+最小周期为 $d$ 的状态被第 $h$ 次迭代固定，当且仅当 $d$ 整除 $h$。将固定状态按最小周期划分，得到 $F(h)=\sum_{d\mid h}N_d$。莫比乌斯反演给出所求公式。最小周期为 $h$ 的每条轨道恰含 $h$ 个状态。
+:::
+
+若有两个位置、三个周期标签和一条反序边，两拍后只有一个状态回到原位，四拍后九个状态全部回到原位。因此有一个平衡点和两条长度为四的轨道。
+
 ---
