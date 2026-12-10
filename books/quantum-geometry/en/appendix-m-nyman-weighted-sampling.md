@@ -78,6 +78,24 @@ Both costs come from the same function minimized over the inner depth, evaluated
 
 In particular, along paths with $\delta<0$ and $0<r=o(|\delta|)$, we have $d=r$, and the normalized cost increase is $(KC+o(1))|\delta|r$. On these paths $r^2=o(|\delta|r)$.
 
+## A scalar sign test for the outer threshold
+
+::: {.theorem #thm-app-m-nyman-outer-transition-sign title="The outer gradient locates the cap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterTransitionSign.weighted_outer_transition_sign"}
+Fix anchor, inner and outer tolerances $\alpha>\gamma\ge0$ and $\beta>0$. Write $u=a(2-a)$ and $v=b(2-b)$ for the physical depths in transformed coordinates, with $0<a<b\le1$. Let $F(a,b)$ be the original weighted inverse cost at scale one in these coordinates. For each $0<b<1$, the open inner slice $0<a<b$ has a unique minimizer $X(b)$. The partial derivative
+$$
+G(b)=\partial_b F(X(b),b)
+$$
+is strictly increasing and has one zero $b_*$ in $(0,1)$. The sign is negative below $b_*$ and positive above it. At any legal scale $t$, the physical outer depth of the original optimum is $\min\{t,b_*(2-b_*)\}$.
+:::
+
+::: proof
+The inner-weight term gives $F(a,b)\ge3\beta/[4a^2(b-a)]$. Its numerator contains $(1-b)^2+3\ge3$, and the remaining positive denominator factors satisfy $(2-a)(2-a-b)\le4$. The cost tends to infinity at both ends of each fixed inner slice, so the minimum is attained on a compact subinterval. Strict convexity gives uniqueness and the interior minimum satisfies $\partial_aF=0$.
+
+Let $z_i=(X(b_i),b_i)$ for $b_1<b_2$. The strictly convex function along the segment joining $z_1$ and $z_2$ has strictly ordered endpoint derivatives. The terms in the inner direction vanish, leaving $(b_2-b_1)G(b_1)<(b_2-b_1)G(b_2)$. At scale one the original minimum has an interior outer depth when $\gamma<\alpha$. Its transformed inner coordinate is the slice minimizer, and the outer partial derivative vanishes there. The physical cap law turns this zero into the stated threshold.
+
+The full proof is checked by the Lean kernel.
+:::
+
 ## Exact inner readings
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="The depth transition for exact inner readings" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
