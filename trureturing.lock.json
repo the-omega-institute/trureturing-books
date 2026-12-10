@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "abfb7e0644020fa28124234a53baf06c8c135c10",
-  "pinned_at": "2026-12-10T18:03:54Z",
+  "commit": "e8064a738787de969a8352b5a89647899521098d",
+  "pinned_at": "2026-12-10T19:23:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,7 +2553,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceJointSaturationCurvature.weighted_anchor_share_finite_ratio_saturation_curvature",
       "kind": "theorem",
-      "statement_id": "sha256:a989b6f30bf3fe5b89c27182308f3b94db9cdf6438e6ddea6399e0f3cf29ddeb",
+      "statement_id": "sha256:c6d0423bd30ff428ce5452ad96d98ef5265119d4aebbcc857a086f6bde38166b",
       "line": 602,
       "signature": "theorem weighted_anchor_share_finite_ratio_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
@@ -2566,7 +2566,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceJointSaturationCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceJointSaturationCurvature.weighted_anchor_share_joint_saturation_curvature",
       "kind": "theorem",
-      "statement_id": "sha256:a989b6f30bf3fe5b89c27182308f3b94db9cdf6438e6ddea6399e0f3cf29ddeb",
+      "statement_id": "sha256:c6d0423bd30ff428ce5452ad96d98ef5265119d4aebbcc857a086f6bde38166b",
       "line": 455,
       "signature": "theorem weighted_anchor_share_joint_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
@@ -2673,6 +2673,19 @@
       "statement_id": "sha256:4807adc8ba898228e3e19859e77f5e9d8bdbd3acc3c8809b78d7663fdada0558",
       "line": 306,
       "signature": "theorem weighted_anchor_share_gain_sharp {q γ t : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceUniformRatioCurvature.weighted_anchor_share_uniform_ratio_saturation_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceUniformRatioCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceUniformRatioCurvature.weighted_anchor_share_uniform_ratio_saturation_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:b337d3e51761f3be6d55ee6e61bfec1c0682b43e9392debb006cc95039520cf9",
+      "line": 812,
+      "signature": "theorem weighted_anchor_share_uniform_ratio_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -38365,8 +38378,8 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le",
       "kind": "theorem",
-      "statement_id": "sha256:8f52e6c8602a424b5a03f672deb8618ea7479e4369042db19afc3a5b260c541e",
-      "line": 476,
+      "statement_id": "sha256:54fadc5046f8bcb04fea60cf4c246c6858944a00dd89cf7d396cb4a2e1ff3201",
+      "line": 479,
       "signature": "theorem raw_product_bounded_rectangular_prefix_odd_le {m n : ℕ} (hm : 2 ≤ m) (hodd : Odd n) (B : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) (hB : B.PosSemidef) (hbound : ∀ (x : Fin m → ℝ) (y : Fin n → ℝ), productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : (∑ a : Fin n, hB.isHermitian.eigenvalues₀ (Fin.castLE (show n ≤ Fintype.card (Fin m × Fin n) by simpa only [Fintype.card_prod, Fintype.card_fin, one_mul] using (Nat.mul_le_mul_right n (show 1 ≤ m by omega))) a)) ≤ ((n : ℝ) - 1) * (m : ℝ) + 1",
       "axioms": [
         "Classical.choice",
