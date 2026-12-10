@@ -960,3 +960,33 @@ $$
 在此事件上，所有条件标称数据律相同。固定带宽下因 $N/D\to0$ 标称近似误差趋于零，故实际混合律的 $1-\operatorname{TV}$ 在该子序列上有正常数下界。以估计量对 $F$ 的期望与阈值 $c_*/2$ 比较，借助目标分离及等先验检验不等式得到正的最坏期望 $W_1$ 损失。这证明有界碰撞强度时的必要性。
 
 当 $m=2$ 时，使用[四点构造](#ou-zeta-joint-gap-labelled-threshold)，取 $0<\alpha<1/6$，使 $(1+2\alpha)/(1-2\alpha)<2$。由 $\rho_T$ 一致趋于一，存在固定间距界满足 $1<C/c<2$。当固定带宽且 $N^2/D$ 有界时，该处下界即使给定出现项标签也成立，因而亦适用于无标签数据。$R=2$ 的容斥上界给出充分性。这完成所构造固定间距比模型类的精确层级。
+
+### 由素数幂直接重建间距律 {#ou-zeta-joint-gap-prime-quantiles}
+
+使用经典 RH 与[有限高度归一化](appendix-g-arc-body-reflection-quotient.md#ou-zeta-finite-height-gap-transfer)，可由有限素数幂数据经分位数投影恢复其中定义的格归一化联合间距律 $\mu_T=\mu_T^*$。对充分大的 $T$ 及 $T^{-1/2}\le\eta\le1$，截断 $X=T^{1/\eta}$ 足以使联合 $W_1$ 的期望误差为 $O(\eta)$，代价为 $|x-x'|+|s-s'|$。沿用 $D=D_T$、$\ell=T^{-1/2}$、$\rho=\rho_T$。此处期望来自重建窗口的两个随机端点。
+
+**平滑计数。** 令 $A=\log T/\eta$，取 $K_A(v)=3A\operatorname{sinc}^4(Av/4)/(8\pi)$。它是非负单位质量核，角频率支撑为 $[-A,A]$，第一绝对矩为 $O(A^{-1})$，由缩放知距零大于 $r$ 的尾质量至多为 $C\min(1,(Ar)^{-3})$。对 $P_t(z)=(K_A(z-t)+K_A(z+t))/2$，由对称性得 $S_A(t)=\sum_\gamma K_A(t-\gamma)=\sum_\gamma P_t(\gamma)$。这一偶整函数测试在水平带内有四次幂衰减，故前述显式公式用 $e^A$ 以内的素数幂及已知极点、伽马项表达 $S_A(t)$。在任意有限 $t$ 区间积分此测试，支撑及衰减保持，给出非负密度 $S_A(t)$ 的对应质量。有限算术数据确定这些区间质量及其分位数。
+
+**计数与有序位置。** 固定正数 $c_0<c_1<\sqrt a<\sqrt b<c_2<c_3$。独立均匀选端点 $U\in[c_0T,c_1T]$、$V\in[c_2T,c_3T]$，令 $I=[U,V]$。由 Riemann–von Mangoldt，$I$ 内的真实计数 $n$ 与 $T\log T$ 同阶。令 $Z$ 有密度 $K_A$，记 $Q$ 为所有带符号零点中 $\gamma,\gamma+Z$ 跨越两端点的概率之和。$|\gamma|\le C_1T$ 的出现项数为 $O(T\log T)$。对长度与 $T$ 同阶的均匀端点区间取平均，每个跨越概率至多为 $C\mathbb E|Z|/T$。对其它零点，取充分大的 $C_1$ 后，跨越要求 $|Z|\ge|\gamma|/2$，由计数界和二倍壳层知它们的跨越总质量至多为 $CA^{-3}\sum_{|\gamma|>C_1T}|\gamma|^{-3}=O(A^{-3}T^{-2}\log T)$。故 $\mathbb E Q=O(\log T/A)=O(\eta)$。
+
+记 $\mu_0$ 为 $I$ 上真实计数测度，$\nu_0$ 为其各原子经独立核位移后截断回 $I$ 所得的测度（对位移取平均），并令 $\nu=S_A(t)\mathbf1_I(t)dt$、质量为 $M$。则 $\nu_0$ 质量为 $n$，且 $W_1(\mu_0/n,\nu_0/n)\le C/A$。内部流出后截断到端点的质量及外部流入质量构成 $\nu_0,\nu$ 的有符号差，故 $\|\nu_0-\nu\|_{\rm TV}\le Q$、$|M-n|\le Q$。将 $M$ 四舍五入至最近非负整数 $\widehat n$，取固定的平局约定。$\widehat n\ne n$ 的概率至多为 $2\mathbb E Q=O(\eta)$。在 $\widehat n=n$ 时，缩放至等质量给出 $\|\nu_0/n-\nu/M\|_{\rm TV}\le2Q/n$，且窗口直径为 $O(T)$，故
+$$
+ W_1(\mu_0/n,\nu/M)\le C/A+CQ/\log T.
+$$
+当 $M>0$ 且 $\widehat n\ge2$，取 $\nu/M$ 在概率 $(j-1/2)/\widehat n$ 处的有序分位数。它们在所有 $\widehat n$ 个等质量原子的经验律上最小化 $W_1$：一维距离是分位数绝对差的积分，每个质量格的最佳常数为在格中点取得的中位数。计数正确时真实经验律为可行对象，故由三角不等式，拟合律与真实律之差至多为所示界的两倍。按递增顺序计入重数，记 $h_j=\gamma_j/T$、$\widehat h_j=\widehat\gamma_j/T$，并在计数正确时记 $S=\sum_j|h_j-\widehat h_j|$。分位数距离给出 $S\le C(\log T/A+Q)$，故 $\mathbb E[\mathbf1_{\widehat n=n}S]\le C\eta$。
+
+**联合间距模型。** 设 $\chi_\ell$ 为连续分段线性截断，在 $[\sqrt a+\ell,\sqrt b-\ell]$ 上为一，在 $[\sqrt a,\sqrt b]$ 外为零，两条带线性过渡。置 $a_\ell(h)=2h\chi_\ell(h)/[(b-a)\rho(h)]$ 及 $s_j=\rho(h_j)D(h_{j+1}-h_j)$。真实加权有限测度为
+$$
+ \nu_{\rm gap}=D^{-1}\sum_{j<n}a_\ell(h_j)\delta_{(h_j^2,s_j)}.
+$$
+其质量一致趋于一，归一化后在 $W_1$ 下与 $\mu_T$ 相差 $O(\ell+(T\ell)^{-1})$。确实，舍去与宽度 $\ell$ 边界条带相交的格。其尺度质量为 $O(\ell)$、条件均值为一，由计数和望远镜求和知其中经验质量与第一间距矩为 $O(\ell+1/T)$（最大缩放纵坐标间距为 $O(1/T)$）。对其余格 $A_0$，有 $n_{A_0}=D\int_{A_0}\rho+O(\log T)$，缩放间距均值为 $\bar\rho_{A_0}^{-1}(1+O((T\ell)^{-1}))$。由光滑性，各权重 $a_\ell(h_j)/D$ 与 $|A_0^2|/[(b-a)n_{A_0}]$ 之差为相对 $O(\ell+(T\ell)^{-1})$，且各 $s_j$ 与格归一化间距的相对误差同阶。将尺度移至格中点平方处的代价为 $O(\ell)$。对在 $(a,0)$ 取零的单位 Lipschitz 测试求和，利用单位格均值和有界加权经验第一矩。质量比较及归一化的代价同阶，故得所述近似。
+
+以 $\widehat h_j$ 替换构造 $\widehat\nu_{\rm gap}$。当 $M>0$、$\widehat n\ge2$ 且其质量至少为二分之一时，返回其归一化律 $\widehat\mu_T$，否则返回均匀尺度及间距一。各情形损失均有共同常数界，因为 $a_\ell,\rho$ 有界，且由排序及固定扩大紧集知估计第一间距矩至多为 $C\sum_j(\widehat h_{j+1}-\widehat h_j)\le C$。
+
+在计数正确时，记 $w_j=a_\ell(h_j)/D$、$\widehat w_j=a_\ell(\widehat h_j)/D$、$\Delta_w=\sum|w_j-\widehat w_j|$。截断的 Lipschitz 常数为 $O(1/\ell)$，故 $\Delta_w\le CS/(D\ell)$，两权重至多为 $C/D$。由相邻差及密度的有界 Lipschitz 性，间距特征差满足 $D^{-1}\sum|s_j-\widehat s_j|\le CS$。尺度特征差至多为 $C|h_j-\widehat h_j|$。故权重公共部分对锚定单位 Lipschitz 测试的代价为 $O(S)$。由最大间距界，真实特征有 $s_j\le C\log T$，故真实侧未匹配权重贡献至多为 $C\log T\Delta_w\le CS/(T\ell)$。由 $\widehat s_j\le s_j+|\widehat s_j-s_j|$，估计侧额外至多为 $CS$。计入水平代价和质量归一化，估计质量至少二分之一时有 $W_1(\widehat\mu_T,\nu_{\rm gap}/\nu_{\rm gap}(1))\le CS$。否则充分大的 $T$ 下 $\Delta_w\ge1/4$，故有界备用输出损失亦受此界控制。
+
+在计数正确时取期望，并用计数错误的概率 $O(\eta)$ 及其有界损失，得到
+$$
+ \mathbb E W_1(\widehat\mu_T,\mu_T)\le C(\eta+\ell+(T\ell)^{-1})=O(\eta).
+$$
+该构造使用有限数据密度的精确区间质量及分位数，截断为 $e^A=T^{1/\eta}$。
