@@ -734,6 +734,31 @@ $$
 
 The upper height is at most $2\alpha/(1-r)<1/2$; the lower height is at least $-2\alpha r/(1+r)>-1/2$. The lower argument need not lie in the upper half-plane. This construction turns a supplied local pole into a finite matrix certificate. It acquires no arithmetic $G,R,c$ and proves neither existence nor absence of actual poles. General Hecke zero control, Artin holomorphy and zero simplicity remain separate open inputs.
 
+**A prescribed finite bank can miss arbitrarily deep poles.** The local certificate above requires an acquired pole and a zero-free neighborhood; finite readings alone cannot replace those inputs. Here is a self-contained analytic model construction (`MODEL / ARGUED`, manual derivation). Given any finite collection of upper-half-plane nodes, positive shifts and finite derivative orders, for every integer $m\ge1$ there are even real-type functions $F_{\rm good}=C$ and $F_{\rm bad}=C(A/Q)^m$: the former is a real-rooted polynomial and the latter has real poles of exact depth $m$, yet all requested derivatives of $-F'/F$ and $F(z-i\alpha)/F(z+i\alpha)$ agree and are finite. After merging repeated requests, every sampled Gram matrix can even be strictly positive definite, including confluent derivative matrices; no divisor-support or degree bound is prescribed here.
+
+The construction uses real-root perturbation and finite interpolation. For a Schur reading through derivative order $r-1$, assign multiplicity $r$ to both shifted arguments; for a Pick reading assign multiplicity $r+1$ to its node. Close these points under negation and conjugation, taking the largest multiplicity at overlaps, and round the multiplicity at zero up to an even integer. The resulting monic polynomial $P$ is real and even; use $P=1$ if there are no readings. Put $p=\deg P$, $d=p/2+1$, choose distinct positive real $t_k$ whose signs $\pm t_k$ avoid every interpolation point, and set
+
+$$
+\begin{aligned}
+Q(w)&=\prod_{k=1}^{d}(w^2-t_k^2),\qquad A(w)=Q(w)+\varepsilon P(w),\\
+\varepsilon&=\min_{x\in E}\frac{|Q(x)|}{2(1+|P(x)|)}>0.
+\end{aligned}
+$$
+
+Here $E$ consists of the endpoints of disjoint small real intervals around the roots of $Q$; the intervals avoid zero and occur in symmetric pairs. At every endpoint $A$ and $Q$ have the same sign, so the intermediate value theorem gives one root of $A$ in each interval. Its degree $\deg A=2d>p$ equals the number of intervals, so these are all its roots and are simple and real. Also $A(\pm t_k)=\varepsilon P(\pm t_k)\ne0$, excluding cancellation. Thus $A/Q$ tends to $1$, has $2d$ simple real poles, and equals $1$ to the required order at every interpolation point.
+
+Choose an even real polynomial $C$ with simple real roots outside these intervals and interpolation points. Local Taylor expansion gives the requested Schur-quotient derivative agreement; the Pick difference is $-m(A/Q)'/(A/Q)$, whose prescribed derivatives vanish because of the one extra interpolation order. Taking $\deg C$ at least the total derivative multiplicity in each bank also ensures strict positivity: the Pick kernel of $C$ has Cauchy features and its shifted quotient has finite-Blaschke-product features; over their respective common denominators, both feature numerators span the polynomials of degree below $\deg C$. Hermite interpolation gives full row rank for the requested derivative evaluations. Equal function jets give equal kernel-jet matrices, since the kernel denominators are nonzero at upper-half-plane node pairs.
+
+There is no conflict with the global indices. Both indices vanish for $F_{\rm good}$, whereas the preceding divisor/Cauchy and confluent Blaschke arguments give
+
+$$
+\operatorname{ind}_{-}K_{f_{\rm bad}}=2d,\qquad
+\operatorname{ind}_{-}\mathcal K_{S_{{\rm bad},\alpha}}=2dm
+\quad\text{for every }\alpha>0.
+$$
+
+All seven original positive induced channels survive. Take the five model factors $(1,C A^m/Q^m,Q^m,Q^m,1)$; their seven products are $(1,1,Q^m,C A^m,C A^mQ^m,C A^m,Q^{2m})$, all entire real-rooted polynomials, allowing constants, with no central divisor. The pole locations can even lie in any prescribed nonempty positive real open interval and its negative image. This excludes inferring global pole-freeness solely from prescribed finite exact readings; known degree bounds, coefficients, global analytic bounds or complete arithmetic data fall outside that restricted inference. The model supplies no number field, Euler product, conductor or gamma factor, nor an actual Artin pole or counterexample. General Hecke zero control, Artin holomorphy and zero simplicity still require their separate open inputs.
+
 **A fixed-height phase can still hide arbitrarily deep poles.** For integers $p>q\ge1$ and $b>0$, construct the even real-type rational model
 
 $$
