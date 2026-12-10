@@ -570,7 +570,7 @@ $$
 $$
 Monotonicity and $R=B_0-1$ extend the relative error $O(e^{-B_0/6})$ to all sufficiently large budgets. This gives a convergent sequence of compact variational problems.
 
-Exact delay removal does not itself give global compactness. A profile vanishes almost everywhere on $(0,s)$ if and only if its control equals $-1$ there: apply $\mathcal I$ twice and differentiate the primitive. Such delays can be removed without changing the objective. However, if $P_\pm$ have zero maximal exact delays, replace both by $(1-\theta)P_\pm(\cdot-s)+\theta P_\pm$ for $\theta=e^{-s}$. The new profiles still have zero maximal exact delays. Their convolution becomes $(1-\theta)^2R_z(\cdot-2s)+2\theta(1-\theta)R_z(\cdot-s)+\theta^2R_z$. It remains real. Their control energy is $B+2s+O(\theta(B+s))$ by the norm identity and Cauchy–Schwarz. The weighted norm divided by $e^{-s}\mathcal V_T(e^{-v/2}|R_z|)$ tends to one, using the triangle and reverse triangle inequalities and phase translation invariance; the relative error is $O(\theta+\theta e^{s/2}+\theta^2e^s)$. Taking $s\ge B+j$ along any minimizing sequence gives another minimizing sequence with divergent energies, even after exact delays have been removed. Global attainment remains a separate question.
+Exact delay removal does not itself give global compactness. A profile vanishes almost everywhere on $(0,s)$ if and only if its control equals $-1$ there: apply $\mathcal I$ twice and differentiate the primitive. Such delays can be removed without changing the objective. However, if $P_\pm$ have zero maximal exact delays, replace both by $(1-\theta)P_\pm(\cdot-s)+\theta P_\pm$ for $\theta=e^{-s}$. The new profiles still have zero maximal exact delays. Their convolution becomes $(1-\theta)^2R_z(\cdot-2s)+2\theta(1-\theta)R_z(\cdot-s)+\theta^2R_z$. It remains real. Their control energy is $B+2s+O(\theta(B+s))$ by the norm identity and Cauchy–Schwarz. The weighted norm divided by $e^{-s}\mathcal V_T(e^{-v/2}|R_z|)$ tends to one, using the triangle and reverse triangle inequalities and phase translation invariance; the relative error is $O(\theta+\theta e^{s/2}+\theta^2e^s)$. Taking $s\ge B+j$ along any minimizing sequence gives another minimizing sequence with divergent energies, even after exact delays have been removed. Every minimizing sequence has diverging energy by [strict budget descent](#ou-zeta-strict-budget-descent).
 
 ## Real endpoint controls and energy balance {#ou-zeta-real-boundary-controls}
 
@@ -637,6 +637,40 @@ First replace the denominator by $a^2+\xi^2$, where $a>0$. Substitute $V(i\xi)-1
 Expand the two energies and use the boundary integral on each. The derivative terms sum to $F'_\epsilon(0)+G'_\epsilon(0)=P'_\epsilon(0)=P'(\epsilon)/P(\epsilon)$, giving exactly $A_\epsilon(P)$. The integral converges absolutely, since its numerator is $O(\xi^2)$ near zero by symmetry and the $H^1$ boundary norm of $P_\epsilon/(1+s)^2$ controls the tail.
 
 **Necessity and sufficiency.** An admitted pair gives two $H^2$ factors after division by $1+s$, so the product divided by $(1+s)^2$ lies in $H^1$. The bound $|a\mathcal L z(a)|\le\sqrt{a/2}\|z\|_2$ gives the real-axis normalization. The strong convergence of the shifted controls and divided boundary gaps in the preceding section gives $A_\epsilon(P)\to\mathcal E(P)$. Conversely, choose a subsequence attaining the finite lower limit. Its real controls have bounded energy and hence a weakly convergent subsequence. Laplace evaluation in the open half-plane is weakly continuous and $P_\epsilon(s)\to P(s)$, so the limiting real controls have product $P$. Necessity applied to this pair gives the full limit and its value. Attainment for a prescribed output then gives the budget criterion. For an exact delay $P(s)=e^{-\sigma s}$ the modulus integral is zero and the logarithmic derivative gives energy $\sigma$.
+
+## Strict budget descent and nonattainment {#ou-zeta-strict-budget-descent}
+
+Let $z_+,z_-\in L^2(0,\infty)$, write $f_\pm=1+z_\pm$, and let $R_z(v)=\int_{x,t\ge0,\ x+t\le v}f_+(x)\overline{f_-(t)}\,dx\,dt$ be real. Put $B(z)=\sum_\pm\|z_\pm\|_2^2$ and $w(v)=e^{-v/2}$. Take $J(R)$ to be either $\int_0^\infty w(v)|R(v)|\,dv$ or the fixed-height norm $\mathcal V_T(w|R|)$. Write $m(B)=\min_{B(z)\le B}J(R_z)$. We use finite-budget existence and positivity, the real-control reduction at the same output and no greater energy, and the exact delay identity. Both norms are convex and Lipschitz on the real space $L^1(w\,dv)$. In the fixed-height norm the defining multipliers are nonnegative and bounded by two. Translation of the output by $s\ge0$ multiplies either norm by $e^{-s/2}$. For the fixed-height norm, substitution in the integral also translates the two free phases.
+
+**Written derivation.** For either norm, $e^{B/2}m(B)$ is strictly decreasing on $B\ge0$. Every finite budget has a minimizer. Every minimizing sequence for the unrestricted fixed-height or all-height coefficient has energy tending to infinity.
+
+Suppose that a real budget minimizer has both $f_+$ and $f_-$ zero on $(0,s)$ for some $s>0$. Fix one endpoint and vary the other. If $z_i$ is the variable endpoint, put $b_i=\|z_i\|_2^2\ge s>0$. Let $n_i(b)$ be the infimum of the norm with the opposite endpoint fixed and the variable real control restricted to squared norm at most $b$. This is finite, nonincreasing and convex. To see convexity, mix two admissible controls and use the affinity of the output in the variable control and the convexity of both the norm and squared energy. The pair realizes $n_i(b_i)=J(R_z)>0$, since any improvement would stay within the original budget.
+
+A supporting slope $-\lambda_i$ at $b_i>0$ gives $n_i(b)\ge n_i(b_i)-\lambda_i(b-b_i)$ for $b>0$. Monotonicity gives the same inequality at zero by passage from the right. Delaying just the variable endpoint by $h>0$ increases its energy by $h$ and reduces the norm by the factor $e^{-h/2}$. The supporting inequality then gives $\lambda_i\ge (1-e^{-h/2})J(R_z)/h$. Thus $\lambda_i\ge J(R_z)/2>0$, and $z_i$ minimizes the unconstrained convex functional consisting of the output norm plus $\lambda_i\|z_i\|_2^2$, with the opposite control fixed.
+
+For the opposite index $j$, put $F_j(y)=\int_0^y f_j(t)\,dt$ for $y>0$, and zero for $y\le0$. Varying $z_i$ by a real $h\in L^2$ changes the output by
+
+$$
+ (A_jh)(v)=\int_0^v h(x)F_j(v-x)\,dx.
+$$
+The operator maps $L^2$ boundedly into $L^1(w\,dv)$ since $\|A_jh\|_{L^1(w\,dv)}\le\|wh\|_1\|wF_j\|_1$, $w\in L^2$, and $|F_j(y)|\le y+\sqrt y\|z_j\|_2$ for $y>0$. The directional derivative of the norm at $R_z$ is a continuous sublinear functional of the direction, bounded in absolute value by a constant times its $L^1(w\,dv)$ norm. By minimality it dominates the functional $A_jh\mapsto-2\lambda_i\langle z_i,h\rangle$. Considering both signs of $h$ when $A_jh=0$ proves this functional is well defined. Hahn–Banach extends it to the whole output space and $L^1$ duality represents it by $\sigma_i\in L^\infty(w\,dv)$. Fubini, justified by the same weighted bound, gives
+
+$$
+ f_i(x)=1-\frac1{2\lambda_i}\int_0^\infty w(v)\sigma_i(v)F_j(v-x)\,dv .
+\tag{1}
+$$
+
+Equation (1) gives bounded continuous representatives on $[0,\infty)$ for both endpoints. The bound $v+\sqrt v\|z_j\|_2$ for $|F_j(v-x)|$ holds for all $x\ge0$, and $F_j$ is continuous. The representatives vanish on $[0,s)$. Extend them by zero to the negative half-line. The antiderivatives $F_j$ are now continuously differentiable on the line. Differentiating (1) under the integral gives a bounded continuous derivative. At every subsequent order, the zero interval makes the extension of every derivative already obtained smooth across zero to that order. Dominated differentiation gives, inductively,
+
+$$
+ \|f_i^{(k)}\|_\infty\le\frac{\|\sigma_i\|_\infty}{\lambda_i}\|f_j^{(k-1)}\|_\infty
+ \qquad (k\ge1),
+$$
+using $\int_0^\infty w(v)\,dv=2$. Thus the order-$k$ bound is $MC^k$ for $M=\max_i\|f_i\|_\infty$ and $C=\max_i\|\sigma_i\|_\infty/\lambda_i$. All derivatives vanish at zero. Taylor's theorem gives $|f_i(x)|\le M(Cx)^k/k!$ for every $x\ge0$ and $k\ge1$. It follows that $f_i\equiv0$, contradicting $f_i-1\in L^2(0,\infty)$.
+
+Now fix $0\le B_1<B_2$. Take a real minimizer at $B_1$. It uses all of $B_1$, since any slack could fund a positive delay that strictly lowers the norm. Delay each endpoint by $(B_2-B_1)/2$. This pair has energy $B_2$ and norm $e^{-(B_2-B_1)/2}m(B_1)$. Equality with $m(B_2)$ would make it a real minimizer with two positive delays, which the preceding argument excludes. This proves strict descent. The limit equals the unrestricted infimum by the definition of $m$ and saturation of each finite budget. For any fixed $B$ and a pair with energy $b=B(z)\le B$, its normalized norm satisfies $e^{b/2}J(R_z)\ge e^{b/2}m(b)\ge e^{B/2}m(B)$, strictly above the limit. Hence every minimizing sequence eventually exceeds each finite budget.
+
+**Consequence for actual bandwidth.** In either error model, let $r_n\downarrow0$ and take kernels of moment at most $r_n$ whose arithmetic norms divided by $S(r_n)$ tend to the unrestricted coefficient for a fixed height or for one kernel across all heights. Their actual bandwidths $A_n$ satisfy $A_n-c/r_n\to\infty$. Otherwise a subsequence has bounded shifts, and the [bounded-shift characterization](#ou-zeta-finite-cutoff-profiles) gives a further subsequence with limiting shift $\delta<\infty$ and a real output $R_z$ with $B(z)\le\delta$. For the fixed-height objective its normalized cost limit is $e^{\delta/2}J(R_z)/(\pi c^2)$. For the [all-height objective](#ou-zeta-all-height-precision) the same formula has the prefactor $2/(\pi c^2)$ in place of $1/(\pi c^2)$. In either case $e^{\delta/2}J(R_z)\ge e^{\delta/2}m(\delta)>\lim_{B\to\infty}e^{B/2}m(B)$, a contradiction.
 
 ## The exact nonnegative Laplace extremum {#ou-zeta-nonnegative-laplace}
 
@@ -717,32 +751,32 @@ The bounded-shift profile theorem, applied at a fixed cutoff shift $\delta$, giv
 Put $m_\infty(B)=\min_{B(z)\le B}\int_0^\infty e^{-v/2}|R_z(v)|\,dv$, where the controls have real output and $B(z)$ is their total dimensionless energy. The finite-budget compactness argument also applies to this weighted $L^1$ norm.
 
 **Budget transition.** For $0\le B\le2$,
-$
+$$
  m_\infty(B)=8(1-\sqrt{B/8})^2,
  \qquad z_+(t)=z_-(t)=-\sqrt{B/2}\,e^{-t/2}
-$
+$$
 is the unique minimizing pair. As $h\downarrow0$,
-$
+$$
  m_\infty(2+h)=2-h+\frac{16\sqrt6}{5}h^{5/2}+o(h^{5/2}).
-$
+$$
 For every minimizing pair at $B=2+2d^2$, the rescaled output $d^{-4}R_z(du)$ converges locally uniformly to $u^4/96-u^2/2$ on $u\ge0$.
 
 Put $\psi(t)=e^{-t/2}$, $a_\pm=\|z_\pm\|_2$, $\ell_\pm=\int z_\pm\psi$, $\beta=a_+^2+a_-^2$, and $p=a_++a_-$. Absolute Fubini gives the signed integral
-$
+$$
  L(z)=\int_0^\infty e^{-v/2}R_z(v)\,dv
  =8(1+\ell_+/2)\overline{(1+\ell_-/2)} .
-$
+$$
 For the budgets considered here $a_\pm\le\sqrt B<2$. Both factors before conjugation have positive real parts, so their real product after conjugation is positive. Using $|1+\ell_\pm/2|\ge1+\operatorname{Re}\ell_\pm/2\ge1-a_\pm/2$ gives
-$
+$$
  L(z)\ge8(1-a_+/2)(1-a_-/2)=4-\beta+(p-2)^2 .
-$
+$$
 If $B\le2$, then $p\le\sqrt{2B}\le2$. Thus $L(z)\ge4-B+(2-\sqrt{2B})^2=8(1-\sqrt{B/8})^2$. Equality forces $\beta=B$, $a_+=a_-$ and $z_\pm=-a_\pm\psi$. These controls have $1+z_\pm\ge0$, so their output is nonnegative and attains the bound.
 
 For $B=2+2d^2$ try $z_\pm=-(1\pm d)\psi$. Then $L(z)=4-B$ and $R_z=R_*-d^2U$, with $R_*$ and $U$ the triangle integrals of $(1-\psi(x))(1-\psi(t))$ and $\psi(x)\psi(t)$, respectively. For $v\le1$, $R_*(v)\ge v^4/384$ follows from $1-\psi(t)\ge t/4$, and $U(v)\le v^2/2$. For $v\ge1$, $R_*(v)\ge1/384$ and $U(v)\le4$. The negative part is therefore supported in $[0,14d]$ for small $d$. On compact $u$-intervals,
-$
+$$
  d^{-4}\bigl(R_*(du)-d^2U(du)\bigr)\longrightarrow
  q(u)=u^4/96-u^2/2.
-$
+$$
 This follows by substituting $x=dx'$, $t=dt'$ in the triangle integral and expanding $\psi$. Since $\int e^{-v/2}|R_z|=L(z)+2\int e^{-v/2}(-R_z)_+$, the trial gives $m_\infty(B)\le4-B+2d^5\int_0^\infty(-q)_++o(d^5)$.
 
 For any minimizer the same estimate shows $B-\beta=O(d^5)$, $(p-2)^2=O(d^5)$ and $L(z)-8(1-a_+/2)(1-a_-/2)=O(d^5)$, as each is a nonnegative part of the excess over $4-B$. Both lower factors stay bounded away from zero, so the product gap implies $\operatorname{Re}\ell_\pm+a_\pm=O(d^5)$. Thus $\|z_\pm+a_\pm\psi\|_2^2=2a_\pm(\operatorname{Re}\ell_\pm+a_\pm)=O(d^5)$. Also $(a_+-a_-)^2=2\beta-p^2=4d^2+O(d^{5/2})$. After interchanging the controls if needed, $a_\pm=1\pm d+o(d)$. The interchange conjugates the output and hence preserves it. Under the rescaling $x\mapsto dx$, the factors $d^{-1}(1+z_\pm(dx))$ converge in local $L^2$ to $x/2\mp1$, since their errors relative to the exponential approximations are $O(d^{-3/2}d^{5/2})$ in $L^2$ on each compact interval. Cauchy–Schwarz on the triangles yields the stated locally uniform limit.
