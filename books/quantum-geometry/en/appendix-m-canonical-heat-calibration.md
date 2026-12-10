@@ -1,6 +1,6 @@
 # Canonical-product heat readings and gauge calibration
 
-Local heat collisions reveal asymptotic multiplicity information; certifying a finite positive-time reading also needs global control. This page first proves a one-reading classifier under summable zero-mass and drift budgets, then replaces the drift bound by a known exponential gauge and an effective heat clock, with explicit position and error budgets for approximate calibration. It then proves that two spatial readings cannot replace a position guarantee, before showing why the whole fixed-height heat path can still lose uniform raw chordal noise tolerance. All results are manual derivations, with no additional Lean verification.
+Local heat collisions reveal asymptotic multiplicity information; certifying a finite positive-time reading also needs global control. This page first proves a one-reading classifier under summable zero-mass and drift budgets, then replaces the drift bound by a known exponential gauge and an effective heat clock, with explicit position and error budgets for approximate calibration. It then compares the position obstruction for finite spatial banks with positive-width and exact zero gauges, before showing why the whole fixed-height heat path can still lose uniform raw chordal noise tolerance. All results are manual derivations, with no additional Lean verification.
 
 ## Replacing a degree cap by summable zero mass {#sec-appm-canonical-heat-budgets}
 
@@ -511,9 +511,9 @@ $$
 
 Take $y=1$, $K=2$, $t=1$, $b\ge8192$, $\theta=1/(8b^2)$. Actual effective time is at most $\tau/2$, displacement is below $y/(16K)$, and $r-1=1/[2b(1+4b)]\to0$, yet $\operatorname{Im}Q=1+r>2$: a simple zero is misclassified. The Gaussian counterterm has exact local clock sensitivity $8b^2y^2$; small displacement or small relative clock error alone does not control it. An unobserved imaginary position error separately contributes $2yrb\operatorname{Im}\eta$. Effective time, sample displacement and calibration bias must therefore all be certified.
 
-## Two spatial readings still need a position certificate {#sec-appm-two-spatial-position-obstruction}
+## Finite spatial readings still need a position certificate {#sec-appm-two-spatial-position-obstruction}
 
-Can one more spatial reading replace the preceding displacement guarantee? With unrestricted common real position error, even two full complex readings can agree exactly for opposite simplicity labels. We give a complete manual proof, with no additional Lean verification. The bank consists of two prescribed points; adaptive reacquisition is a different protocol.
+Can one more spatial reading replace the preceding displacement guarantee? With unrestricted common real position error, even two full complex readings can agree exactly for opposite simplicity labels. We first give the complete degree-six, multiplicity-cap-two manual proof, then treat any finite bank with exact zero gauge. No additional Lean verification is claimed. The spatial bank is prescribed; adaptive reacquisition is a different protocol.
 
 **Fix the acquisition data first.** Take any $y>0$, $C_0>0$, $\alpha>0$ and distinct real $x_1,x_2$. Use the common multiplicity cap $M=2$ and fix
 
@@ -646,7 +646,167 @@ Divide by those nonzero denominators and use scaling: each physical logarithmic 
 
 **The precise information boundary.** Both candidates and both readings use the same position error $X$. This proves label nonidentifiability; it does not prove that the displacement parameter itself is nonidentifiable. Multiplication by $-y$ or a shared nominal projective calibration preserves equality. Original affine and chordal distances are zero. This failure uses neither large readings nor a diverging projective condition number; changing metrics cannot separate identical points.
 
-This agrees with the preceding sufficient position certificate: the actual common shift is $3L$, whereas the gauge-induced moving correction is only $O(t/L)$ and cannot cancel it. The construction violates the small-displacement premise and does not refute its sufficient budget $y/(16K)$. Known actual positions, correctly calibrated moving probes, bounded displacement, adaptive spatial scans and additional readings are different protocols. The boundary cases $C_0=0$ or exactly specified canonical gauges for both sources, $\alpha=0$, are also outside this construction. Retain the preceding Gaussian-bias and original-metric budgets: this $b=0$ subclass exhibits an independent position obstruction without eliminating the other error sources.
+This agrees with the preceding sufficient position certificate: the actual common shift is $3L$, whereas the gauge-induced moving correction is only $O(t/L)$ and cannot cancel it. The construction violates the small-displacement premise and does not refute its sufficient budget $y/(16K)$. Known actual positions, correctly calibrated moving probes, bounded displacement and adaptive spatial scans are different protocols. The case $C_0=0$ is outside this construction. The next argument treats exact zero gauge and additional prescribed readings with different degree and multiplicity conditions. Retain the preceding Gaussian-bias and original-metric budgets: this $b=0$ subclass exhibits an independent position obstruction without eliminating the other error sources.
+
+### Exact zero gauge and any finite prescribed bank {#sec-appm-zero-gauge-finite-bank}
+
+The preceding construction retains degree six and multiplicity cap two, but controls only a positive-width gauge interval. Allowing degree to grow with the bank size lets us fix the gauge exactly at zero while preserving simplicity ambiguity for every finite prescribed spatial bank. Here is the complete manual proof, without additional Lean verification. This gives a different degree and multiplicity tradeoff alongside the degree-six simple/double comparison.
+
+**Fix the entire bank first.** Take any integer $n\ge1$, pairwise distinct real $x_1,\ldots,x_n$ and $y,C_0,t>0$. There exist monic real polynomials $F_s,F_m$ of the same degree and one common real displacement $X>0$ such that
+
+$$
+\begin{aligned}
+d&=\deg F_s=\deg F_m=4n+3,&m_s&=1,&m_m&=3,\\
+F_i(z)&=C_i z^{m_i}\prod_{r\ne0}(1-z/r)e^{z/r},&a_i&=b_i=0,&C_i&\in\mathbb R\setminus\{0\},\\
+\sum_{F_i,\ r\ne0}r^{-2}&\le C_0,&
+\sum_{F_s,\ r\ne0}\frac{y^2}{r^2+y^2}&\le\frac14.
+\end{aligned}
+$$
+
+All initial roots are real. Every root of $F_s$ is simple; those of $F_m$ are simple except for its triple origin. Sums and products count multiplicity. The nominal gauge $a_h=b_h=0$, clock and readouts are exact. At every actual position $z_j=x_j+X+iy$, both heat denominators are nonzero and
+
+$$
+\frac{\partial_zP_{F_s}(t,z_j)}{P_{F_s}(t,z_j)}
+=\frac{\partial_zP_{F_m}(t,z_j)}{P_{F_m}(t,z_j)},\qquad 1\le j\le n.
+$$
+
+This holds at any prescribed positive $t$. To remain within the preceding classifier's common short-time window, first fix
+
+$$
+M=3,\qquad K=3+C_0y^2,\qquad
+\tau=\frac{y^2}{4096K^2},\qquad 0<t\le\tau/2.
+$$
+
+Choose the sources afterward, without changing $t,y,C_0$ or the bank.
+
+**Odd polynomials give an invertible confluent system.** Using the finite heat operator $T_s$ and $W_s$ defined above, put
+
+$$
+\begin{aligned}
+c&=2n+1,&D&=c^{4n+2},\\
+q(u)&=u^3\prod_{k=1}^{2n}(u^2-k^2),&
+h(u)&=u+\sum_{k=1}^{2n}a_k u^{2k+1}.
+\end{aligned}
+$$
+
+The polynomial $q$ is monic of degree $d$; $h$ is odd, has degree at most $d-2$ and has linear coefficient one. First require $(u-c)^{2n}\mid W_0(h,q)$, a square system in $2n$ real unknowns. A homogeneous candidate $v$ lies in the span of $u^3,u^5,\ldots,u^{4n+1}$. Since $q(c)\ne0$, the identity
+
+$$
+(v/q)'=W_0(v,q)/q^2
+$$
+
+shows that if $W_0(v,q)$ vanishes to order at least $2n$ at $c$, then $v-Aq$, with $A=v(c)/q(c)$, vanishes to order at least $2n+1$ there: expand the quotient where the denominator is nonzero; its Taylor coefficients of orders $1$ through $2n$ vanish. Oddness gives the same order at $-c$, and $u^3$ divides $v-Aq$. These three points are distinct, so
+
+$$
+u^3(u-c)^{2n+1}(u+c)^{2n+1}\mid v-Aq.
+$$
+
+The divisor has degree $4n+5$, whereas the dividend has degree at most $4n+3$, so $v=Aq$. The bound $\deg v\le4n+1$ then forces $A=0$ and $v=0$. The homogeneous map is injective, hence its square matrix is invertible. The unique affine solution is
+
+$$
+h_*(u)=\frac{q(u)-u(u^2-c^2)^{2n+1}}D.
+$$
+
+The leading terms cancel and its linear coefficient is one. The subtracted polynomial vanishes to order $2n+1$ at $c$, so its Wronskian with $q$ vanishes to order at least $2n$, verifying all equations directly.
+
+For $L>0$ define
+
+$$
+s_L=t/L^2,\qquad
+B_L(u)=\prod_{j=1}^n\left[(u-c-x_j/L)^2+(y/L)^2\right].
+$$
+
+The monic $B_L$ tends to $(u-c)^{2n}$. The $2n$ coefficients of $\operatorname{rem}(W_{s_L}(h,q),B_L)$ are affine linear in the $a_k$. Monic division uses polynomial operations on coefficients, so this system depends continuously on $1/L$. Its limiting matrix is invertible; matrix inversion is continuous at a nonzero determinant. Thus every sufficiently large $L$ has a unique real solution
+
+$$
+B_L\mid W_{s_L}(h_L,q),\qquad h_L\longrightarrow h_*
+\quad\text{coefficientwise}.
+$$
+
+**Keep all initial roots real using strict sign intervals.** Put $Q=q/u$, $H=h_*/u$, and choose a finite set of positive rational numbers and one fixed positive rational number
+
+$$
+\begin{aligned}
+E&=\{1/2\}\cup\{k-1/4,k+1/4:1\le k\le2n\},\\
+\varepsilon&=\min\left(\frac1{100},\min_{e\in E}
+\frac{|Q(e)|}{4(|H(e)|+1)}\right)>0,\\
+p_L&=q-\varepsilon h_L,&p_*&=q-\varepsilon h_*.
+\end{aligned}
+$$
+
+The polynomial $Q$ is nonzero on $E$. The choice ensures that $Q-\varepsilon H$ has the same sign as $Q$ at each endpoint. We have $Q(1/2)>0$ and $(p_*/u)(0)=-\varepsilon<0$. Each interval $(k-1/4,k+1/4)$ contains exactly one positive simple root of $Q$, so its endpoint signs are opposite. The negative perturbation sign matters: the cubic coefficient of $q$ is the positive number $((2n)!)^2$.
+
+To keep the new nonzero roots uniformly away from the origin, write
+
+$$
+\frac{p_*(u)}u=-\varepsilon+u^2R(u),\qquad
+C=\sum_\ell|[u^\ell]R|,\qquad
+\delta=\min\left(\frac14,\frac{\varepsilon}{2(C+1)}\right)>0.
+$$
+
+For $0\le u\le1$, $|R(u)|\le C$, hence $(p_*/u)(\delta)<-\varepsilon/2$. Thus $p_*/u$ has strictly opposite endpoint signs on $(\delta,1/2)$ and the other $2n$ positive intervals. It is even, so their negative intervals have the same property. Coefficient convergence preserves these finitely many strict signs. The intermediate value theorem gives $4n+2$ distinct nonzero real roots of $p_L/u$; its monic degree is exactly $4n+2$, so they exhaust its roots and are all simple. Also $p_L'(0)=-\varepsilon\ne0$, whereas $q$ has just a triple origin and the simple roots $\pm1,\ldots,\pm2n$. No preservation of real roots by forward heat is needed.
+
+All these nonzero roots of $p_L$ have modulus greater than $\delta$ or the corresponding $k-1/4$. A finite bound on the inverse-square sums for both $p_L$ and $q$ is therefore
+
+$$
+C_n=\frac2{\delta^2}+2\sum_{k=1}^{2n}(k-1/4)^{-2}.
+$$
+
+Take the actual sources and common displacement
+
+$$
+F_s(z)=L^d p_L(z/L),\qquad F_m(z)=L^d q(z/L),\qquad X=cL,
+\qquad
+\frac{C_n}{L^2}\le\min\left(C_0,\frac1{4y^2}\right).
+$$
+
+Increasing $L$ further meets the last inequality and hence both originally fixed tail budgets.
+
+**The canonical gauges are exactly zero.** Both sources are odd polynomials. Their nonzero real roots occur in opposite pairs, so the finite sum $\sum_{r\ne0}1/r=0$ holds exactly. Finite real factorization first gives $F_i=C_i z^{m_i}\prod_{r\ne0}(1-z/r)$. Inserting the canonical exponential factors multiplies this by $\exp(z\sum1/r)=1$. Thus $a_i=b_i=0$ exactly, without a small-gauge limit. The opposite root pairs also give
+
+$$
+q_{0,i}=-y\frac{F_i'(iy)}{F_i(iy)}
+=i\left(m_i+\sum_{F_i,\ r\ne0}\frac{y^2}{r^2+y^2}\right),
+\qquad |q_{0,i}|\le3+C_0y^2=K.
+$$
+
+The common drift bound and simple-class tail condition therefore hold when using the short-time choice above.
+
+**Check the actual heat integrals, denominators and every full reading.** Gaussian moments give, term by term,
+
+$$
+P_{u^j}(s,u)=\sum_{k=0}^{\lfloor j/2\rfloor}
+\frac{j!}{k!(j-2k)!}s^ku^{j-2k},\qquad s>0.
+$$
+
+Polynomials and their derivatives are Gaussian integrable, so $P_v=T_s v$, spatial differentiation is valid, and
+
+$$
+P_{L^dv(\cdot/L)}(t,z)=L^d(T_{t/L^2}v)(z/L).
+$$
+
+Set $w_j=c+(x_j+iy)/L$, so $B_L(w_j)=0$. Linearity and the constructed divisibility give
+
+$$
+\begin{aligned}
+&(T_{s_L}p_L)'(w_j)(T_{s_L}q)(w_j)
+-(T_{s_L}p_L)(w_j)(T_{s_L}q)'(w_j)\\
+&\hspace{2em}=-\varepsilon W_{s_L}(h_L,q)(w_j)=0.
+\end{aligned}
+$$
+
+Because $w_j\to c$, $s_L\to0$ and $h_L\to h_*$, the two denominators tend respectively to
+
+$$
+q(c)>0,\qquad p_*(c)=(1-\varepsilon/D)q(c)>0,
+\qquad h_*(c)=q(c)/D.
+$$
+
+There are only finitely many probes, so one sufficiently large $L$ makes every denominator nonzero. Divide the Wronskian equation by these denominators and use the common $1/L$ scaling of physical logarithmic derivatives to obtain equality of full complex readings at every actual $z_j$. Invertibility, root signs, tails and denominators impose only finitely many sufficiently-large-$L$ conditions and can all be realized together.
+
+**Quantifiers and the degree tradeoff.** The bank may be chosen deterministically from $y,C_0,t$; the result still applies provided it is fixed before the two sources. No finite bank can replace a position guarantee by an exact zero gauge and clock in this class without a fixed degree cap. Two probes give degree eleven with simple versus triple origins. This leaves the degree-six, multiplicity-cap-two, exact-zero-gauge boundary unsettled, and does not assert that $4n+3$ is optimal.
+
+The same $X$ is used for both candidates and every probe, so the conclusion is label ambiguity. Equality of full readings makes original affine and chordal distances exactly zero; a common nominal calibration cannot separate them. With $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include the unrestricted $cL$, so they do not refute its position certificate. Fixed degree caps, a fixed infinite bank, multiple-time or adaptive acquisition, and $C_0=0$ are outside this result. When gauge or clock errors are present, the earlier Gaussian-bias and original-metric conditions still need separate verification. Simplicity of actual $\Xi$ zeros is not resolved.
 
 ## A sharp noise obstruction for the whole positive-time path {#sec-appm-whole-path-gauge-noise}
 
