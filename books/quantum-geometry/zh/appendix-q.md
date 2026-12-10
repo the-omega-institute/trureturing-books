@@ -139,7 +139,7 @@ $$
 $$
 Q_c(b)=1-I_{c,b}^*I_{c,b}-V(b,c)V(b,c)^*\ge0.
 $$
-临界正向记录等距映射的正交补空间具有此算符作为体态压缩。若该空间非零，则 $r\downarrow c$ 时 $\|Q_c(r)\|\to1$，尽管 $Q_c(r)\to0$ 强收敛。可能的临界原子集中在归一化径向尺度零处。弱零入口轨迹的反占据数估计及修正纵向比较模型的量子鞍点逃逸判据约束了这一可能性。实际临界层的相空间紧性与 $Q_c$ 的消失仍是开放问题。 [临界反向原子](https://github.com/the-omega-institute/trureturing-experiments/blob/8c704f727f5c92f6f9563812ebd4233de602cd87/experiments/quantum-geometry/radiation-coupled-critical-record-defect/README.md) · [入口与鞍点估计](https://github.com/the-omega-institute/trureturing-experiments/blob/a32b1d96cd5a7743d499ccae4c57a9f07ce7b371/experiments/quantum-geometry/radiation-critical-saddle-uncertainty/README.md)
+临界正向记录等距映射的正交补空间具有此算符作为体态压缩。若该空间非零，则 $r\downarrow c$ 时 $\|Q_c(r)\|\to1$，尽管 $Q_c(r)\to0$ 强收敛。可能的临界原子集中在归一化径向尺度零处。弱零入口轨迹的反占据数估计及修正纵向比较模型的量子鞍点逃逸判据约束了这一可能性。下文的完整局域化论证证明 $Q_c$ 在第一段耦合跨临界邻域内消失。 [临界反向原子](https://github.com/the-omega-institute/trureturing-experiments/blob/8c704f727f5c92f6f9563812ebd4233de602cd87/experiments/quantum-geometry/radiation-coupled-critical-record-defect/README.md) · [入口与鞍点估计](https://github.com/the-omega-institute/trureturing-experiments/blob/a32b1d96cd5a7743d499ccae4c57a9f07ce7b371/experiments/quantum-geometry/radiation-critical-saddle-uncertainty/README.md)
 
 通常的移动出射尾在临界时刻附近归一化后弱收敛至零，因为纵向对数相位发散。仅凭源时刻连续性仍无法决定临界源的正向亏损。对半线上的明确比较表达式 $\kappa t x^4-a\operatorname{Op}^w(x^2\xi^2)$，自相似变量 $t x^{4/3}$ 给出连续的临界逃逸参考与严格正的初始损失率。 [临界自相似比较](https://github.com/the-omega-institute/trureturing-experiments/blob/2530c93a121b85ce85b6b9f73bd65b8f3b0afe55/experiments/quantum-geometry/radiation-critical-selfsimilar-model/README.md) · [移动通道的连续性障碍](https://github.com/the-omega-institute/trureturing-experiments/blob/2530c93a121b85ce85b6b9f73bd65b8f3b0afe55/experiments/quantum-geometry/radiation-critical-selfsimilar-model/critical-source-obstruction.md)
 
@@ -167,7 +167,18 @@ s_k(U_\delta(t,s))\le \exp[-c_0\delta(t-s)k].
 $$
 下移传播子为紧算符，且对任意 $p>0$ 有 $\sum_k s_k^p\le(e^{pc_0\delta(t-s)}-1)^{-1}$。固定下移量时，两端带权占据估计使零延拓有限截断按算符范数及 Schatten 类收敛。混合射线区间上的实极限本质范数为一，故 $\|U_\delta-V\|\ge1$，同时对每个固定初态有 $U_\delta\psi\to V\psi$。 [耦合下移奇异值](https://github.com/the-omega-institute/trureturing-experiments/blob/524462bdec0145d83d24ba241ebf3747f887aa43/experiments/quantum-geometry/radiation-coupled-shift-singular-values/README.md)
 
-实占据截断与解析下移的联合去截断极限还取决于下移消失的速度。对一切趋零的下移量 $\delta_M$，零延拓截断均具有同一个联合弱极限 $V$。若 $\delta_M(M+1)^2\to0$，下移截断在保留空间上按算符范数逼近实有限幺正传播，故每个固定初态在极限中保留其范数。若 $\delta_M(M+1)\to\infty$，下移截断在每个固定初态上强收敛于 $V$。中间尺度的固定初态范数极限仍待确定。 [耦合下移的联合极限](https://github.com/the-omega-institute/trureturing-experiments/blob/1282c184d5b604f3115f5c9706b302b92b489dc8/experiments/quantum-geometry/radiation-diagonal-shift-limits/README.md)
+实占据截断与解析下移的联合去截断极限还取决于下移消失的速度。对一切趋零的下移量 $\delta_M$，零延拓截断均具有同一个联合弱极限 $V$。若 $\delta_M(M+1)^2\to0$，下移截断在保留空间上按算符范数逼近实有限幺正传播，故每个固定初态在极限中保留其范数。若 $\delta_M(M+1)\to\infty$，下移截断在每个固定初态上强收敛于 $V$。下面进一步分析有界平方尺度以及剩余的增长下移问题。 [耦合下移的联合极限](https://github.com/the-omega-institute/trureturing-experiments/blob/1282c184d5b604f3115f5c9706b302b92b489dc8/experiments/quantum-geometry/radiation-diagonal-shift-limits/README.md)
+
+对有限带矩阵作 $\exp(\theta W)$ 指数共轭，若 $\theta/\delta$ 充分小则仍保持下移强制性。当 $t-s\ge\delta$ 时，零延拓截断满足 $\|U_{\delta,M}-U_\delta\|\le C\exp[-c\delta(M+1)]$。结合奇异值估计可得到定量 Schatten 收敛。 [指数占据尾部](https://github.com/the-omega-institute/trureturing-experiments/blob/40eb3fd1260c392e56c43fb6feef85ddeb85d22f/experiments/quantum-geometry/radiation-exponential-cutoff-tail/README.md)
+
+固定时间对，记 $\lambda_M=\delta_M(M+1)^2$ 及 $H_M(t)=P_M A(t)P_M/(M+1)^2$。解析竖直传播与紧支撑谱测度给出每个有界平方尺度子序列上的范数轮廓
+$$
+n_x(\lambda)=\|V(t,s)x\|^2+\int_{[0,C]}e^{-2\lambda e}\,d\mu_x(e),
+\qquad \mu_x([0,C])=\|O_{t,s}x\|^2 .
+$$
+即使终点 Hamilton 算符不定，实际下移收缩性也迫使极限谱支撑非负。 若 Laplace 上界在稠密生成族上成立，则连续能量测试的正保单位泛函消去所有在非负区间上为零的测试。 [Lean 验证的正谱支撑](lean:D5/S3/HilbertOperators/PositiveLaplaceSupport.positive_laplace_support)在任何有损输入上，有界 $\lambda_M$ 保留正比例的记录范数。严格区间内、固定终点 $b$ 的这些测度来自物理出射记录空间上的公共正算符值测度 $\mathsf P_b$。其一阶矩满足 $0\le B_b\le C_1\mathcal M_{b-r}$，其中乘子为剩余时长。因此任意有限 $\lambda$ 的记录 Laplace 算符 $\int e^{-2\lambda e}d\mathsf P_b(e)$ 的本质范数为一。 [平方尺度下移的范数轮廓](https://github.com/the-omega-institute/trureturing-experiments/blob/db3a05c74a31bbe8ff3b50544ce4ab05907964e2/experiments/quantum-geometry/radiation-cutoff-shift-profile/README.md) · [记录谱的时长约束](https://github.com/the-omega-institute/trureturing-experiments/blob/37eb5e4e9fecaa642f00876b6167f584e05da6b4/experiments/quantum-geometry/radiation-cutoff-profile-time-bound/README.md)
+
+若 $\lambda_M\to\infty$ 且 $\lambda_M=o(M+1)$，在余项谱测度收敛到 $\mu_x$ 的任意子序列上，余项范数平方的上极限至多为 $\mu_x(\{0\})$。充分缓慢增长的对角方案达到该原子。若固定时间对的几乎每个公共实时间平移都不存在此类原子，则解析 Poisson 控制与短源时间估计推出所有趋零且平方乘积发散的下移方案的体空间强收敛。实际零能谱原子仍是开放问题。 [增长平方尺度下移准则](https://github.com/the-omega-institute/trureturing-experiments/blob/ee987f482745ba818125de7b7a837ca7ec4f6be4/experiments/quantum-geometry/radiation-growing-quadratic-shift/README.md)
 
 对可能具有弱零临界入口值的轨道 $u(c+h)$，若其范数不超过 $M$，实际有限带方程给出 $\|P_{\lfloor b/h\rfloor}u(c+h)\|\le M\exp(-b\log 2/(2h))$，其中 $b>0$ 为充分小的固定常数。在更大的纵向临界尺度 $x=h^{-3/4}X$、$\eta=h^{-1/4}P$ 上，若紧相空间区域的反向主流以有限坐标到达临界时刻，则有实际亏损估计
 $$
@@ -190,14 +201,50 @@ $$
 $$
 \|(\chi^w\otimes\Pi_{I,\sqrt h})\mathcal D_h u(c+h)\|\longrightarrow0 .
 $$
-可能的临界入口态必须离开这些联合紧窗口。无界缩放区域的质量控制仍是开放问题。 [归一化作用量的鞍点估计](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c5fa2912c3833f15b8eee0dfe4c4c9948214bb/experiments/quantum-geometry/radiation-critical-saddle-uncertainty/README.md) · [零位置线与联合紧窗口排除](https://github.com/the-omega-institute/trureturing-experiments/blob/38d52328d9e263f56fb0820ea318404e26fffdba/experiments/quantum-geometry/radiation-critical-zero-line/README.md)
+可能的临界入口态必须离开这些联合紧窗口。下面进一步分析无界缩放区域。 [归一化作用量的鞍点估计](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c5fa2912c3833f15b8eee0dfe4c4c9948214bb/experiments/quantum-geometry/radiation-critical-saddle-uncertainty/README.md) · [零位置线与联合紧窗口排除](https://github.com/the-omega-institute/trureturing-experiments/blob/38d52328d9e263f56fb0820ea318404e26fffdba/experiments/quantum-geometry/radiation-critical-zero-line/README.md)
+
+实际临界齐次四次主符号在反向演化中非负，只在纯临界直线上为零，且法向二次 Hessian 正定。其完备经典流在紧初始区域上具有指数半径界。采用纵向对数及横向径向相位适配坐标后，增长的有界能量流管中的切变分方程具有一致有界的系数。嵌套输运截断的半经典展开进而给出
+$$
+\bigl\|Q_c(c+h)^{1/2}\mathbf1_{\{W\le\nu_*h^{-1}\log(1/h)\}}\bigr\|
+\le C_M h^M
+$$
+其中 $\nu_*>0$ 固定，任意固定 $M$ 均成立。 [对数各向同性尺度排除](https://github.com/the-omega-institute/trureturing-experiments/blob/f8562607e2727037f975783a35aae9efe4290cc3/experiments/quantum-geometry/radiation-critical-logarithmic-scale/README.md)
+
+充分大的对数时间系数使某些固定纯纵向初始数据失去紧流管正则性，因为其实际反向轨道严格提前逃逸至无穷。在更大半径的出射区域，统一补偿波包估计对有界横向作用量及去除二次相位后的有界对数动量给出贯穿整个无界径向尾部的 $O(h^{1/4})$ 亏损振幅界。 [大半径提前逃逸](https://github.com/the-omega-institute/trureturing-experiments/blob/bad2946c790775b88ef4d7d8ef95810d02ef0ff8/experiments/quantum-geometry/radiation-critical-high-radius-escape/README.md) · [全局出射尾部窗口](https://github.com/the-omega-institute/trureturing-experiments/blob/0a488119089debdb22aaaeb099946ad05448ccd1/experiments/quantum-geometry/radiation-critical-global-outgoing-tail/README.md)
+
+具有非负反向 Hamilton 导数且终点符号为零的移动截断，在物理半径 $Lh^{-3/4}$ 以上的小出射角向锥内给出 $O(h^{1/4})$ 临界压缩界。证明控制其输运导数的 Weyl 二次型以及正则化终端伴随能量不等式。横向限制仅取决于角坐标，允许任意大的横向占据数。 [移动角向锥截断](https://github.com/the-omega-institute/trureturing-experiments/blob/81dd08f7d8cac8f581b56f09db0ad97b099940ee/experiments/quantum-geometry/radiation-critical-moving-cone/README.md)
+
+在无量纲角变量 $y=Y/\sqrt{\kappa/a}$、$j=Z^TB_0Z/\kappa$ 中，$j\ge0$ 时出射根的主流吸引域恰为 $\Delta=y+1-j/2>0$。令 $r=1/\Delta$、$v=j/\Delta$、$u=r-(1+v)/2$，在角时间中有 $v'=-4v$、$u'=-8u$。显式的剩余逃逸时间给出该吸引域每个固定紧部分的移动截断，包含起初向内运动后转向外部的射线。对应实际量子亏损振幅对充分大物理半径一致为 $O(h^{1/4})$，不限制占据数。下文的适配能量界进一步处理其余角向区域。 [角向吸引域穷尽](https://github.com/the-omega-institute/trureturing-experiments/blob/eb25e9547b5217aa9cff6bf40c30d74564923dd5/experiments/quantum-geometry/radiation-critical-angular-basin/README.md)
+
+在出射吸引域的补区域可证明高适配能量的紧性。令 $\epsilon=\sqrt h$，在瞬时临界坐标中取 $\mathcal G_h=1+X^4+X^2(P^2+|Q|^2)+\epsilon^2(P^2+|Q|^2)^2$，其中 $Q=h^{1/4}U$ 为缩放横向正则对。在出射吸引域截断之外，对 $h^2H$ 加入向内区域的能量修正，高能部分可控制 $\mathcal G_h$，并沿反向 Hamilton 流递减。其 Weyl 二次型误差为 $O(h^{-1/2})$，在临界时刻可积。在有界适配能量下，对数半径
+$$
+\mathcal R=\log(\sqrt h\,|x|)+2ahx\eta
+$$
+的对数时间导数为 $-1/2-4aX^2Q^{\mathsf T}B_0Q+8a\kappa X^4$，误差由 $C_M(\epsilon+\epsilon/X^2+\epsilon^2/X^4)$ 控制。利用初始时刻与 $X=0$ 分离的紧窗口排除，递减阈值可控制中间径向尺度。剩余截断的物理占据尺度满足 $hW=O(1)$，已被对数各向同性估计覆盖。三个截断穷尽可能的补空间态的相空间。其体空间范数必趋零，而精确反向记录输运使该范数趋于补空间向量的范数。因此在第一段耦合跨临界短邻域内，
+$$
+Q_c(b)=0,\qquad \mathcal K_b=\{0\}.
+$$
+临界记录等距映射满射，普通的入射与出射记录给出幺正映射。下移体空间传播及其伴随在紧有序时间方块上对每个固定向量一致强收敛。 [临界补记录闭合](https://github.com/the-omega-institute/trureturing-experiments/blob/b19e59248ff928957affbe2e55c22f8936cc5f93/experiments/quantum-geometry/radiation-critical-complement-energy/README.md)
 
 实硬占据截断 $U_M$ 为幺正传播，其联合弱极限为实际体空间收缩传播 $V$。给定区间 $(s,t)$ 及公共终点 $b$，输运余项
 $$
 F_M(t,s)x=U_M(b,s)x-U_M(b,t)V(t,s)x
 $$
-弱收敛至零。任意两个输运余项的 Gram 配对收敛至实际时间分辨出射记录 $O_{t,s}x$ 与 $O_{v,r}y$ 的 Gram 配对。不相交的时间区间给出正交性。利用齐次记录的稠密张成及有限前缀 Gram 归一化，可将完整物理入射与出射 Hilbert 记录表示于移动的高占据子空间 $J_M^i,J_M^o$。对于严格超临界物理幺正散射 $\mathcal U$ 及 $K_M^j(x,h)=x+J_M^j h$，每个固定联合初态满足
+弱收敛至零。任意两个输运余项的 Gram 配对收敛至实际时间分辨出射记录 $O_{t,s}x$ 与 $O_{v,r}y$ 的 Gram 配对。不相交的时间区间给出正交性。 [Lean 验证的输运余项 Gram 恒等式](lean:D5/S3/HilbertOperators/TransportedResidualGram.transported_residual_gram) 利用齐次记录的稠密张成及有限前缀 Gram 归一化，可将完整物理入射与出射 Hilbert 记录表示于移动的高占据子空间 $J_M^i,J_M^o$。对于严格超临界物理幺正散射 $\mathcal U$ 及 $K_M^j(x,h)=x+J_M^j h$，每个固定联合初态满足
 $$
 \|U_M(b,a)K_M^i(x,h)-K_M^o\mathcal U(b,a)(x,h)\|\longrightarrow0 .
 $$
-临界源则有类似的表示，其完整入射记录坐标为 $\mathcal R_i(c,b)\oplus\mathcal K_b$。反向截断余项包含 $I_{c,b}\eta$ 及 $P_{\mathcal K_b}(\eta,0)$ 两个极限正交分量，范数平方分别为 $\|I_{c,b}\eta\|^2$ 与 $\langle\eta,Q_c(b)\eta\rangle$。上述关系在幺正占据截断中识别了物理记录的 Gram 结构及可能的临界缺失分量。 [严格超临界截断记录表示](https://github.com/the-omega-institute/trureturing-experiments/blob/90700485f6c3e661add12e1b6daa43641fbce8c0/experiments/quantum-geometry/radiation-finite-cutoff-records/README.md) · [临界截断补全](https://github.com/the-omega-institute/trureturing-experiments/blob/d7ef570f4c3359414540c934d3d81edd17d779eb/experiments/quantum-geometry/radiation-critical-cutoff-completion/README.md)
+临界源则有类似的表示，其完整入射记录坐标为 $\mathcal R_i(c,b)\oplus\mathcal K_b$。抽象补全表示中的反向截断余项包含入射与补空间两个极限正交分量，范数平方分别为 $\|I_{c,b}\eta\|^2$ 与 $\langle\eta,Q_c(b)\eta\rangle$。由临界闭合证明，实际耦合模型中后者为零。上述关系在幺正占据截断中识别了物理记录的 Gram 结构及可能的临界缺失分量。 [严格超临界截断记录表示](https://github.com/the-omega-institute/trureturing-experiments/blob/90700485f6c3e661add12e1b6daa43641fbce8c0/experiments/quantum-geometry/radiation-finite-cutoff-records/README.md) · [临界截断补全](https://github.com/the-omega-institute/trureturing-experiments/blob/d7ef570f4c3359414540c934d3d81edd17d779eb/experiments/quantum-geometry/radiation-critical-cutoff-completion/README.md)
+
+
+在严格区间 $[a,b]$ 的任意中间时刻 $t$，物理散射使终点体空间与记录 Hilbert 空间具有规范正交分解 $\mathcal R_o(a,t)\oplus H\oplus\mathcal R_i(t,b)$。输运到 $b$ 的有限归一化能量，给出该固定历史空间上的公共子序列正算符值谱测度。过去出射块具有非负谱支撑，当前体空间块为零能点质量，未来入射块具有非正谱支撑。其自伴一阶矩随 $t$ 单调且按算符范数 Lipschitz 连续，两个记录块的能量模均受相应时间间隔的乘子控制。几乎处处存在的正弱导数消去当前体空间。两个记录零能原子仍是开放问题。 [有符号历史能谱](https://github.com/the-omega-institute/trureturing-experiments/blob/3a60df6cfb343f643e0b97f1fad3be9d68115595/experiments/quantum-geometry/radiation-signed-history-spectrum/README.md)
+
+波数为 $1,2,3$ 的三个实际驻波已改变临界机制。带符号 Fourier 递推重建振幅的全部三次及四次系数。四次式在 $0<X\le10^{-8}$ 内严格负定。在 $X=1/125$ 时，原始振幅向量 $(12,1,0,0,-1,7)$ 给出精确的正四次型值 $238346659447/729000000000$，而每个纯模方向仍严格为负。故第一次失去负椭圆性早于纯第三模阈值 $\zeta/9$，第一临界点的每条零方向均有混合模支撑。这为将双模的纯轴论证外推到三驻波提供了反例。 [三驻波混合临界反例](https://github.com/the-omega-institute/trureturing-experiments/blob/2d2a16c46f135b28535275d5700e96ffca016407/experiments/quantum-geometry/radiation-three-standing-threshold-obstruction/README.md)
+
+利用负四次式的精确有理 Gram 控制及显式的混合正值见证，三驻波的第一临界值满足
+$$
+0.0076661949773761<X_c^{(1,2,3)}<0.007668.
+$$
+有理区间压缩映射证书及根处的正 Gram 型确定 $X_c^{(1,2,3)}=0.00766765909908700263952\ldots$。唯一射影零点位于混合奇数模空间，物理四次式的五个横向 Hessian 方向严格为负，临界开启导数为正。差商 Gram 证书排除精确根之前的所有零点。半周期平移使纯奇数模三次式为零。 [全局临界区间](https://github.com/the-omega-institute/trureturing-experiments/blob/651e8234e7d98c38f3b52cfcd1de8e86e8a1d084/experiments/quantum-geometry/radiation-three-standing-global-bracket/README.md) · [唯一混合临界射线](https://github.com/the-omega-institute/trureturing-experiments/blob/dab1edcd24c9244edcf59c6c8d5d2a1feecf3411/experiments/quantum-geometry/radiation-three-standing-critical-geometry/README.md)
+
+固定物理正交量下的导数 $(\mathcal L-200)F_4$ 在 $0.00766\le X\le0.00768$ 内对每个非零六维振幅严格为正。解析时钟变换及标量平移再次给出一致控制占据数平方的正型导数。在奇数双模子空间作光滑保数旋转以追踪临界驻定方向。负四次式具有各向异性比较 $\epsilon x^4+x^2|Y|^2+|Y|^4$，其中 $Y$ 含五个横向相坐标，$\epsilon\asymp t_c-t$。实际三次式包含非零项 $x^2L_{\mathrm{even}}(Y)$，由混合二次项及能量中新添的固定正 $x^2$ 项控制。奇数模联合反号对称性使它的纵向动量导数消失。Weyl 交换子估计给出可积增长界 $C(1+\epsilon^{-1/2})$。故完整相互作用三模 Hamilton 算符具有互逆的强入射幺正端点，唯一联合弱占据截断极限通过该幺正映射精确分解，在 $s<t_c<t$ 时满足 $V(t,s)=V(t,t_c)U(t_c,s)$。该较大模型的严格超临界迹与记录饱和仍需研究。 [固定坐标精确漂移](https://github.com/the-omega-institute/trureturing-experiments/blob/95f6b6c558282044398b4bb7ae2e487d275ad83b/experiments/quantum-geometry/radiation-three-standing-positive-drift/README.md) · [三驻波入射端点](https://github.com/the-omega-institute/trureturing-experiments/blob/f44cab55d59c9f25a84877543477f5e5b428a42e/experiments/quantum-geometry/radiation-three-standing-incoming-endpoint/README.md)
