@@ -598,7 +598,7 @@ Absolute Fubini follows from Cauchy–Schwarz since $\psi$ has norm one, and $L(
 For $0<L<L_*$, let $s=2\log(L_*/L)>0$ and $z_s=-1$ on $(0,s)$, $z_s(y)=-e^{-(y-s)/2}$ for $y>s$. It gives $P_s=P_*(\cdot-s)$, the required Laplace value, and energy $c(1+s)$. For any competing real $z$ of the same $L$, $\langle\psi,z-z_s\rangle=0$. Thus
 $$
  \langle z_s,z-z_s\rangle
- =\int_0^s [e^{(s-y)/2}-1](1+z(y))\,dy\ge0.
+ =\int_0^s \bigl(e^{(s-y)/2}-1\bigr)(1+z(y))\,dy\ge0.
 $$
 The inequality uses the full positivity constraint $P\ge0$, which need not force $1+z\ge0$. To see it, denote by $\mathcal I_{s-}$ the right-sided half-integral on $(0,s)$, that is, $(\mathcal I_{s-}f)(y)=\pi^{-1/2}\int_y^s f(t)/\sqrt{t-y}\,dt$. The weight $w(y)=e^{(s-y)/2}-1$ satisfies $w=\mathcal I_{s-}\eta$ with $\eta=\mathcal I_{s-}(-w')\ge0$, by the beta integral and $w(s)=0$. Fubini then makes the last integral equal to $\int_0^s\eta(y)(\mathcal I(1+z))(y)\,dy\ge0$. All these pairings are on the bounded interval with integrable kernels, locally square-integrable controls and bounded $\eta$. Expanding squared norms now gives $E(h)\ge E(h_s)+c\|z-z_s\|_2^2$. In particular $E(h)\ge E(h_s)$ with equality only at $z_s$. This proves the two branches. On the first branch $0<L\le L_*$ the exponential Laplace objective is constant. For $L\ge L_*$ its logarithm is $(L-L_0)^2/(4c)+\log L$, with derivative $(L-L_*)^2/(2cL)$, strictly positive for $L>L_*$. This proves all equality cases.
 

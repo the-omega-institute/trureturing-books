@@ -598,7 +598,7 @@ $$
 对 $0<L<L_*$，令 $s=2\log(L_*/L)>0$，在 $(0,s)$ 上置 $z_s=-1$，在 $y>s$ 时置 $z_s(y)=-e^{-(y-s)/2}$。它给出 $P_s=P_*(\cdot-s)$、所需 Laplace 值及能量 $c(1+s)$。对于同一 $L$ 的任意竞争实控制 $z$，有 $\langle\psi,z-z_s\rangle=0$，故
 $$
  \langle z_s,z-z_s\rangle
- =\int_0^s [e^{(s-y)/2}-1](1+z(y))\,dy\ge0.
+ =\int_0^s \bigl(e^{(s-y)/2}-1\bigr)(1+z(y))\,dy\ge0.
 $$
 此不等式使用完整正性约束 $P\ge0$，该约束未必推出 $1+z\ge0$。为证之，记 $\mathcal I_{s-}$ 为 $(0,s)$ 上的右侧半积分，即 $(\mathcal I_{s-}f)(y)=\pi^{-1/2}\int_y^s f(t)/\sqrt{t-y}\,dt$。权重 $w(y)=e^{(s-y)/2}-1$ 满足 $w=\mathcal I_{s-}\eta$，其中 $\eta=\mathcal I_{s-}(-w')\ge0$，由 Beta 积分及 $w(s)=0$ 即得。由 Fubini，最后的积分等于 $\int_0^s \eta(y)(\mathcal I(1+z))(y)\,dy\ge0$。所有这些配对均在有界区间上，核可积、控制局部平方可积且 $\eta$ 有界。展开平方范数得 $E(h)\ge E(h_s)+c\|z-z_s\|_2^2$。特别地 $E(h)\ge E(h_s)$，仅在 $z=z_s$ 时取等。这证明了两个分支。在第一分支 $0<L\le L_*$ 上，指数 Laplace 目标值为常数。对 $L\ge L_*$，其对数为 $(L-L_0)^2/(4c)+\log L$，导数为 $(L-L_*)^2/(2cL)$，当 $L>L_*$ 时严格为正。由此得到全部等号情形。
 
