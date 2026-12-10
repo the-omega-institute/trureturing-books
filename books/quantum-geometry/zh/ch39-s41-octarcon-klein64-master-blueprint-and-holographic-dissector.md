@@ -536,7 +536,7 @@ $$
 
      若 $c$ 也未知，这组基的读数分布与 $c$ 无关。仅给定任意固定有限数目 $n$ 份 $R$，即使允许联合测量和后选择，也无法对所有这类输入以正成功率精确实现这条律。记 $E$ 为“成功且报出 $(0,1)$”的测量效应。均匀初态在 $c=0$ 时给出忠实态 $R=I_8/8$，此时 $q_{01}=0$，故 $\operatorname{Tr}((I_8/8)^{\otimes n}E)=0$。若正定矩阵与半正定效应的乘积迹为零，则该效应为零（[`faithfulTraceZero`](lean:D5/S3/Quantum/FixedPointProjection.faithfulTraceZero)）。于是 $E=0$，但同一初态在 $c=1/2$ 时给出 $R=(I_8+J_8)/16$（$J_8$ 是全一矩阵），正成功率与 $q_{01}=1/88$ 要求该事件有正概率。这个采样构造和反例均为手工推导。多拍独立读数在什么条件下仍能逼近整条理想历史，见[附录 J.2](appendix-j-s02-klein64-path-sampling.md)。
 
-::: {.theorem #thm-klein64-physical-slot-permutations title="哪些地址换标可以由量子设备实现" status="written-proof" proof="pf-klein64-physical-slot-permutations" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Physical permutations of the squared-modulus readout" request="https://github.com/the-omega-institute/trureturing-requests/issues/1503"}
+::: {.theorem #thm-klein64-physical-slot-permutations title="哪些地址换标可以由量子设备实现" lean="D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.realizable_iff D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/EdgeFlipGroup.physically_realizable_semidirect_product D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/CompletelyPositive.completely_positive_monomial"}
 固定读出基与地址标签。对 $d\ge2$ 维密度矩阵，令 $q_{ij}(R)=|R_{ij}|^2/\operatorname{tr}(R^2)$。要求同一设备先把输入变成密度矩阵，再按 $q$ 读出，使每个输入的分布都成为原分布的指定置换。全部可实现的置换构成 $C_2^{\binom d2}\rtimes S_d$。一个基标签置换同时作用于两个端点，每条无向边的方向还可独立交换。实现给定换标的单拷贝完全正成功分支，若处处有正成功概率，恰为一个常数 $0<p\le1$ 乘以单项式幺正共轭，其中基置换由对角地址确定。
 :::
 
@@ -545,7 +545,7 @@ $$
 
 消去 $\sigma$ 后，每个 Kraus 算子都将 $|i\rangle$ 送到它自身张成的直线上，因为这个输入的输出支撑只有该直线。成功分支于是把 $R_{ij}$ 乘以某个正半定 Gram 矩阵的元素 $C_{ij}$。基态成功概率是 $C_{ii}>0$。等幅二态的两个对角权重相等，故 $C_{ii}=C_{jj}=p$；四个权重全等，又给出 $|C_{ij}|=p$。柯西–施瓦茨取等表明全部 Gram 向量共线，只余逐基相位。还原 $\sigma$ 得到所述幺正，保迹时 $p=1$。
 
-三阶换标若固定 $f$ 个基标签，只可能固定两个端点均不动的无向边。它在每条这样的边上也固定两个方向，因为三阶作用不能交换两个元素。因此恰有 $f^2$ 个不动槽。八个标签给出 $f=2,5,8$，而三级几何轮换只固定一个面。
+三阶换标若固定 $f$ 个基标签，只可能固定两个端点均不动的无向边。它在每条这样的边上也固定两个方向，因为三阶作用不能交换两个元素。因此恰有 $f^2$ 个不动槽。八个标签给出 $f=2,5,8$，而三级几何轮换只固定一个面。 [不动槽计数](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count) · [八标签障碍](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.realizable_order_three_fixed_slots)
 :::
 
 把 $(e_0+e_1)/\sqrt2$ 的选胞表与其向前平移一格的表各取一半。第零与第二个标签之间的权重为零，但它们各自与第一个标签都有正权重。母系统单独输出一个密度态时，与这张目标表至少相差多少？用平方 Hellinger 距离 $H^2(p,q)=1-\sum_{ij}\sqrt{p_{ij}q_{ij}}$，可以同时回答这个例子和任意 $64$ 胞目标。

@@ -18789,6 +18789,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassLocalStability.local_trace_distance_bound": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassLocalStability",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassLocalStability.local_trace_distance_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:30ff8e53ea3ed4d3f3c7c442d9e54c6af35e54ea51fba819153d1e2499175875",
+      "line": 205,
+      "signature": "theorem local_trace_distance_bound (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (δ : ℝ) (small : δ ≤ 1/1000000) (nearby : ∀ k : Slot, |addressMass ρ k - ![(7/48 : ℝ),5/48,1/12,1/6,5/24,7/24] k| ≤ δ) : ∃ P : StateMatrix, P.PosSemidef ∧ P.trace = 1 ∧ P*P=P ∧ traceNorm (ρ-P)/2 ≤ 600*Real.sqrt δ ∧ ∀ Q : StateMatrix, Q.PosSemidef → Q.trace = 1 → Q*Q=Q → traceNorm (ρ-P)/2 ≤ traceNorm (ρ-Q)/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability.half_parameter_certificate": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassSpectralStability.half_parameter_certificate",
@@ -22865,6 +22878,71 @@
       "statement_id": "sha256:6af459e5a13c100ea1a617276aab5488d93a514af0651fad3b7df3b7e64acf5b",
       "line": 209,
       "signature": "theorem marked_lift_fibers (full : Bool) : (∀ p : ProjectiveOrbits full, fiberSize full p = 0 ∨ fiberSize full p = 2 ∨ fiberSize full p = 4) ∧ (countClassesWith full 0, countClassesWith full 2, countClassesWith full 4) = (if full then (2,2,7) else (2,2,10)) ∧ liftableCount full = (if full then 9 else 12)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.fixed_cell_count",
+      "kind": "theorem",
+      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
+      "line": 73,
+      "signature": "theorem fixed_cell_count [Fintype ι] [DecidableEq ι] (π : Equiv.Perm (ι × ι)) (σ : Equiv.Perm ι) (compatible : Compatible π σ) (cube : π ^ 3 = 1) : Fintype.card {c : ι × ι // π c = c} = (Fintype.card {i : ι // σ i = i})^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.realizable_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.realizable_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
+      "line": 236,
+      "signature": "theorem realizable_iff (π : Equiv.Perm (ι × ι)) : Realizable π ↔ ∃ σ : Equiv.Perm ι, Compatible π σ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.realizable_order_three_fixed_slots": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.realizable_order_three_fixed_slots",
+      "kind": "theorem",
+      "statement_id": "sha256:d8726d5816e6aaca4cbc866541524eb51a88a6a0d61566c14b54e03afabcbcbb",
+      "line": 292,
+      "signature": "theorem realizable_order_three_fixed_slots (π : Equiv.Perm (Fin 8 × Fin 8)) (realizable : Realizable π) (cube : π ^ 3 = 1) : let f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/CompletelyPositive.completely_positive_monomial": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/CompletelyPositive",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.CompletelyPositive.completely_positive_monomial",
+      "kind": "theorem",
+      "statement_id": "sha256:c987f7a00e9844f1b62980ec46f75ca5b83cdb292488014f2c335c776950e5d8",
+      "line": 399,
+      "signature": "theorem completely_positive_monomial (Φ : CompletelyPositiveMap (CStarMatrix I I ℂ) (CStarMatrix I I ℂ)) (π : Equiv.Perm (I × I)) : ((∀ X, Density X → (action Φ X).trace.re ≤ 1) ∧ (∀ X, Density X → ∀ a b, physicalReadout (action Φ X) (π (a,b)).1 (π (a,b)).2 = physicalReadout X a b)) ↔ (∃ σ : Equiv.Perm I, Compatible π σ ∧ ∃ p : ℝ, 0 < p ∧ p ≤ 1 ∧ ∃ phase : I → ℂ, (∀ i, ‖phase i‖ = 1) ∧ monomial σ phase ∈ Matrix.unitaryGroup I ℂ ∧ (∀ X : Matrix I I ℂ, action Φ X = (p:ℂ) • (monomial σ phase * X * (monomial σ phase)ᴴ)) ∧ ∀ X : Matrix I I ℂ, Density X → (action Φ X).trace.re = p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/EdgeFlipGroup.physically_realizable_semidirect_product": {
+      "module": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations/EdgeFlipGroup",
+      "name": "D5.S3.Quantum.AURICOmega.Klein64.PhysicalReadoutPermutations.EdgeFlipGroup.physically_realizable_semidirect_product",
+      "kind": "theorem",
+      "statement_id": "sha256:4012fbdc6e63f9f62f9958bed7e966d29f9907224630a2bbb0557bc729c6734d",
+      "line": 258,
+      "signature": "theorem physically_realizable_semidirect_product : Function.Injective (orderedCellAction (I",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -38903,6 +38981,19 @@
       "statement_id": "sha256:a2472f51b6a7a54853e42a686c83d2e117cdb253d2f95bc6c02abb801c51fd8f",
       "line": 333,
       "signature": "theorem probability_visibility (p q g v : ℝ) (hp : 0 < p) (hq : 0 < q) (hpq : p + q = 1) (hg : 0 ≤ g) (hg1 : g < 1) (hv : v ∈ Set.Icc (0 : ℝ) 1) : (∀ m : Readout, 0 < probability p q g m) ∧ (let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TraceDistance.top_projection_minimizes_trace_distance": {
+      "module": "D5/S3/Quantum/PureState/TraceDistance",
+      "name": "D5.S3.Quantum.PureState.TraceDistance.top_projection_minimizes_trace_distance",
+      "kind": "theorem",
+      "statement_id": "sha256:1f87834d0a49200bd2da377f9d67ebbe35827a2c090b25e6dc908e41d9b4ed0e",
+      "line": 125,
+      "signature": "theorem top_projection_minimizes_trace_distance (ρ : Matrix n n ℂ) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (k : n) (largest : ∀ j, pos.isHermitian.eigenvalues j ≤ pos.isHermitian.eigenvalues k) : let c",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
