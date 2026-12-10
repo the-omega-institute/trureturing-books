@@ -21013,6 +21013,19 @@
         "propext"
       ]
     },
+    "D5/S3/HilbertOperators/MonotonePositiveOperator.exists_strong_lub": {
+      "module": "D5/S3/HilbertOperators/MonotonePositiveOperator",
+      "name": "D5.S3.HilbertOperators.MonotonePositiveOperator.exists_strong_lub",
+      "kind": "theorem",
+      "statement_id": "sha256:d98e10c7a046739684e193bd5eeb8921b17115feb4778aa7b695db07c2e74646",
+      "line": 137,
+      "signature": "theorem exists_strong_lub (p : Problem.{u,v}) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/PointwiseStabilizer.exists_mulEquiv_orthogonal": {
       "module": "D5/S3/HilbertOperators/PointwiseStabilizer",
       "name": "D5.S3.HilbertOperators.PointwiseStabilizer.exists_mulEquiv_orthogonal",
