@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "76dfac28ef07a8cc82a4a2df783a927ac51c0f39",
-  "pinned_at": "2026-12-10T21:22:03Z",
+  "commit": "cc80e6119a51dfd9013875317a8c600a6531773b",
+  "pinned_at": "2026-12-10T22:30:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2509,7 +2509,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterTransitionSign",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterTransitionSign.weighted_outer_transition_sign",
       "kind": "theorem",
-      "statement_id": "sha256:96b5fb1e279bf449e51ee1134b430a31f182e22b622139ae6bcf24d2493256b9",
+      "statement_id": "sha256:0c21426d23d48571a39699c96f79af692a4df497cb53de836872523721645a45",
       "line": 229,
       "signature": "theorem weighted_outer_transition_sign {α : ℝ} : let readCost",
       "axioms": [
@@ -3156,7 +3156,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
       "kind": "theorem",
-      "statement_id": "sha256:c59cf9fff5f72c44c132a8a0de1b2e41562e450ee65801b46f4300ebe2d58b20",
+      "statement_id": "sha256:f54e384d11bedd7cb77aa27fb47e46370752e8134aacf49d969e959b60218a27",
       "line": 604,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
       "axioms": [
@@ -41857,6 +41857,32 @@
       "statement_id": "sha256:6ef01c8425d34312ad250663f615f7ce5f3af062d6df1b16c7889e7ef5e77fc1",
       "line": 36,
       "signature": "theorem fourth_moment_correction {d : ℕ} (μ : Measure (Fin d → ℝ)) [IsProbabilityMeasure μ] (hsphere : ∀ᵐ x ∂μ, (∑ k, (x k) ^ 2) = 1) (hperm : ∀ σ : Equiv.Perm (Fin d), μ.map (fun (x : Fin d → ℝ) k => x (σ k)) = μ) (hflip : ∀ k : Fin d, μ.map (fun (x : Fin d → ℝ) l => if l = k then -x l else x l) = μ) (i j : Fin d) (hij : i ≠ j) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema.boundary_exists": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTailExtrema.boundary_exists",
+      "kind": "theorem",
+      "statement_id": "sha256:194ad1a02fd4b721e7c997ec6ab0c493a6cab947ad1a43379d87d211faa1b1f1",
+      "line": 169,
+      "signature": "theorem boundary_exists {d : ℕ} (i : Fin d) {t c : ℝ} (ht₁ : t ≤ 1) (hc : c ∈ Icc (1 / (d : ℝ)) 1) : ∃ (p q : ℝ) (attained : Prop), Boundary d t c p q attained",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema.sharp_lower_tails": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTailExtrema.sharp_lower_tails",
+      "kind": "theorem",
+      "statement_id": "sha256:194ad1a02fd4b721e7c997ec6ab0c493a6cab947ad1a43379d87d211faa1b1f1",
+      "line": 481,
+      "signature": "theorem sharp_lower_tails {d : ℕ} (i : Fin d) {t c p q : ℝ} {attained : Prop} (ht : 0 < t) (ht₁ : t ≤ 1) (hc : c ∈ Icc (1 / (d : ℝ)) 1) (h : Boundary d t c p q attained) : IsLeast (Values i (fun μ => strictTail μ i t) c) p ∧ IsGLB (Values i (fun μ => tail μ i t) c) q ∧ (IsLeast (Values i (fun μ => tail μ i t) c) q ↔ attained)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
