@@ -582,3 +582,82 @@ $$
  H_2(I_j)=\sum_{\log p\in I_j}(\log p)^2/p\ll LH .
 $$
 The last bound follows by partial summation from the Chebyshev prime bound on each dyadic interval. For all but $O(L^{-\varepsilon})$ of the proportion of full blocks, $M_j\ll L^\varepsilon H/L$ by the bound on the total mass and the number of blocks $\asymp L/H$. Apply $\sigma_a\ll (\log L)/L^{3/2}$ and the physical normalization of order $L^{-1}$ for the packet already divided by $T$. The relative bound is $O(L^{\varepsilon/2}H/\sqrt L)=O(L^{-\varepsilon/2})$. The exceptional blocks are defined by actual zero energy. A signed estimate after summing the entire central interval remains open.
+
+## Finite prime means and quantitative nonidentifiability {#native-prime-finite-mean-nullspace}
+
+Use the full signed prime-power measure from [the prime frequency filters](ch03-s04-s04-prime-frequency-clock-filters.md),
+$$
+ \sigma=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+ (\delta_{\log n}+\delta_{-\log n}),\qquad
+ P_v=\sigma*g_v,quad
+ g_v(y)=(2\pi v)^{-1/2}e^{-y^2/(2v)}.
+$$
+The scalar mean of an increment law is $F_{\mu,v}(t)=\int P_v(t-x)d\mu(x)$. Fix $m$ probe settings $(v_j,t_j)$ with positive known variance, $r$ additional continuous linear calibration means, and $0<h<\log(3/2)/2$. Put $k=m+r$.
+
+There are even smooth probability densities supported strictly inside $(-h,h)$ having identical finite data, including all calibrations, with total variation distance one and Wasserstein-one distance at least $h/[2(k+3)]$. In fact choose $N=k+2$ disjoint even smooth probability bumps $b_i$ centered at $\pm ih/(N+1)$ and supported within radius $h/[4(N+1)]$ of these centers. Distinct bump supports have gap $\Delta=h/[2(N+1)]$. Form a real matrix with $N$ columns indexed by the bumps. Its first row is all ones, and the other $k$ rows contain the probe means and calibration integrals of each bump. A nonzero null vector $c$ has zero sum. Normalize its positive and negative parts by their shared mass and use them as the two bump mixtures. The nullspace gives identical data, the disjoint supports give total variation one, and their separation gives Wasserstein distance at least $\Delta$. Thus the worst-case reconstruction error from such exact means is at least $1/2$ in total variation and $h/[4(k+3)]$ in Wasserstein-one distance.
+
+Each bump mixture is even, so identifying reflected laws leaves the same ambiguity. Their full mean curves nevertheless differ on every nonempty open interval at every fixed $v>0$. To see this, let $\nu$ be their difference. The complex Gaussian sum $(\sigma*\nu*g_v)(z)$ is entire by local uniform convergence, since its tails are dominated by $e^{-(\log n)^2/(2v)+O(\log n)}$ times the prime-power coefficients. If the full curve vanished on an open real interval, it would vanish identically. At $z=iv\xi$, completing the square extracts the Fourier transform of the finite signed measure $e^{-y^2/(2v)}d(\sigma*\nu)(y)$, up to a nonzero scalar. Fourier uniqueness implies $\sigma*\nu=0$. But inside $(\log2-h,\log2+h)$ this convolution has just the translate of $\nu$ with positive coefficient $\log2/\sqrt2$, by the support restriction. This is nonzero. The argument retains both signs and every prime power.
+
+### Adaptive finite scalar queries
+
+The total-variation obstruction persists at the same sharp constant for arbitrary deterministic adaptive protocols of finitely many exact mean queries. To see this, allow any $N>k+1$ such even disjoint bumps and run the protocol at the uniform mixture of the $N$ bumps. This fixes the transcript and the chosen kernels. Form the same matrix using these kernels and the fixed calibration means. Its kernel has dimension at least $N-k-1$. The intersection of this kernel with the cube $[-1,1]^N$ is a compact polytope of that dimension. At any vertex at least that many linearly independent coordinate inequalities must be active, otherwise the point could be moved along a nonzero line preserving its active constraints. Hence there is a null vector $c$ in the cube with $\sum_i|c_i|\ge N-k-1$.
+
+Use the two mixtures of weights $(1+c_i)/N$ and $(1-c_i)/N$. They are nonnegative probabilities because the null vector has zero sum. They have the same calibration means and, inductively, the same adaptive transcript as the baseline uniform mixture. Their total variation distance is $\|c\|_1/N\ge1-(k+1)/N$. Since $N$ can be arbitrarily large for every finite protocol, its worst total variation estimation error is at least $1/2$. Also the gap between the bump supports gives Wasserstein-one distance at least $\Delta\|c\|_1/N$. Taking $N=2(k+1)$ gives worst Wasserstein-one error at least
+$$
+ \frac{h}{8(2k+3)}.
+$$
+For the transport lower bound, the function equal to $\Delta$ on positive-coefficient supports and zero on negative-coefficient supports is one-Lipschitz there and extends to the interval. Applying the dual characterization of Wasserstein distance proves the estimate even when the two mixtures share common mass. These bounds are valid at zero electronic noise and therefore continue to hold under any larger error allowance.
+
+### Exact expectations identifiable from finite means
+
+On the space of all probability laws on the support interval, a continuous expectation of $q(x)$ is determined by fixed finite probe and calibration functions $K_1,\ldots,K_k$ exactly when $q$ belongs to the real span of $1,K_1,\ldots,K_k$. For even laws use even parts of the functions. Sufficiency is linearity. For necessity, on their finite-dimensional span extended by an independent $q$, evaluations at points span the dual. Choose a functional annihilating the former span and giving value one on $q$. Represent it by a finite linear combination of evaluations and split its associated zero-mass signed atomic measure into its normalized positive and negative parts. Their data agree while the $q$ expectations differ. This identifies the full finite-mean quotient on probability laws. All these results concern the stated scalar mean model, and the complete-curve separation is proved directly on the prime side.
+
+### Matching finite-query transport recovery {#native-prime-finite-mean-matching-upper}
+
+The Wasserstein lower bound has matching order for even laws. Write $t_0=\log2$, $d=\log(3/2)$ and $a_0=\log2/\sqrt2$. For $0<h<d/2$ and $m\ge1$, take precisely the $m$ nonadaptive settings
+
+$$
+t_j=t_0,\qquad v_j=\frac{h^2}{2j},\qquad
+M_j(\mu)=\sqrt{2\pi v_j}\,F_{\mu,v_j}(t_0),\quad 1\le j\le m.
+$$
+
+There is a constant $C$ independent of $m$ and $h$ such that for two even probability laws $\mu,\widetilde\mu$ on $[-h,h]$,
+
+$$
+W_1(\mu,\widetilde\mu)\le
+\frac{Ch}{m(a-b)}+Ch\,7^m\max_{1\le j\le m}|M_j(\mu)-M_j(\widetilde\mu)|,
+\qquad
+a=e^{-1},\quad b=e^{-(d/h-1)^2}.
+$$
+
+In particular exact $m$-mean minimax error is $\Theta(h/m)$ uniformly for $0<h\le d/3$ with no extra calibration. For fixed $h<d/2$ the same order holds with an $h$-dependent constant. The bound applies to all even probability laws, including singular laws. Given exact data choose any even law in its nonempty feasible set. With errors at most $\epsilon$ in the normalized means, select any even law satisfying the same tolerance. The pairwise bound then uses $2\epsilon$. A feasible law can be chosen supported on at most $m+1$ absolute radii by Carathéodory's theorem applied to the continuous mean vector on $[0,h]$. This proves an estimator existence result with finite support. Fixed additional calibration means can only reduce the feasible set.
+
+For the proof push the positive measure $d(\sigma*\mu)(z)$ forward by $y=e^{-(t_0-z)^2/h^2}$ to a measure on $(0,1]$, denoted $\lambda_\mu$. It may have infinite mass. Its weighted measure $d\eta_\mu(y)=y\,d\lambda_\mu(y)$ is finite, and
+
+$$
+\int y^{j-1}d\eta_\mu=M_j(\mu)\quad (j\ge1).
+$$
+
+To bound its mass uniformly in $h<d/2$ and in the law, note that the prime-two branch contributes at most $a_0$. For any other signed prime-power position $z_n$, $|z_n-t_0|\ge d$, hence $y\le\exp[-(2|z_n-t_0|/d-1)^2]$ throughout its translate by $[-h,h]$. This bound, summed with its prime-power coefficients, converges since the Gaussian in $\log n$ dominates all inverse powers of $n$. Thus $\eta_\mu([0,1])\le C_0$. Crucially the target branch lies at $a\le y\le1$, while every other signed branch lies at $0<y\le b<a$. The full prime measure is retained.
+
+Let $f$ be an even one-Lipschitz test with $f(0)=0$. On $[a,1]$ set $H(y)=f(h\sqrt{-\log y})/y$, on $[0,b]$ set $H=0$, and interpolate linearly on $[b,a]$. Then $\|H\|_\infty\le eh$ and exactly
+
+$$
+a_0\int f\,d\mu=\int H\,d\eta_\mu.
+$$
+
+Although the square root can have an unbounded derivative in $y$ at one, the even periodic function $L(\theta)=H((1+\cos\theta)/2)$ is Lipschitz with constant at most $C h/(a-b)$. Indeed on the target segment the angular map is $h\sqrt{-2\log\cos(\theta/2)}$ for $0\le\theta\le2\arccos\sqrt a$. Its derivative extends continuously at zero with value $h/2$ and is bounded by $Ch$ on this compact segment. Multiplication by $1/y$ has bounded Lipschitz constant there. On the transition segment use the linear slope at most $eh/(a-b)$ and $|dy/d\theta|\le1/2$. Reflection and periodic extension preserve the resulting Lipschitz bound.
+
+For $m\ge3$ set $N=\lfloor(m+1)/2\rfloor$. Convolve $L$ with the positive normalized periodic Jackson kernel proportional to $(\sin(N\theta/2)/\sin(\theta/2))^4$. It is an even trigonometric polynomial of degree $2N-2\le m-1$ with unit integral. Its first absolute angular moment is $O(1/N)$: the integral of the unnormalized kernel is bounded below by $cN^3$ on $|\theta|\le1/N$, and the integral with factor $|\theta|$ is $O(N^2)$ using $\min(N,C/|\theta|)^4$ and splitting at $1/N$. Thus the convolution is $p((1+\cos\theta)/2)$ for a real polynomial $p$ of degree at most $m-1$ and
+
+$$
+\|H-p\|_\infty\le\frac{Ch}{m(a-b)},\qquad \|p\|_\infty\le eh.
+$$
+
+For $m<3$ the constant polynomial suffices with an enlarged universal constant. Write $p(y)=\sum_{i=0}^{m-1}p_i y^i$. The Chebyshev expansion has coefficients of magnitude at most $2eh$ by integrating the cosine expansion. The monomial coefficient sum of $T_i(2y-1)$ is at most $7^i$, by the recurrence $T_{i+1}=(4y-2)T_i-T_{i-1}$ and initial sums $1,3$. Therefore $\sum_i|p_i|\le C h7^m$. In the integral difference of $H$ against the two weighted measures, the uniform approximation remainder is at most $2C_0\|H-p\|_\infty$ and the polynomial part at most $\sum_i|p_i|\max_j|M_j(\mu)-M_j(\widetilde\mu)|$. Divide by $a_0$ and take the Kantorovich dual supremum. Symmetrization preserves the Lipschitz bound and all expectation differences for even laws, so even tests suffice. This proves the claim. The adaptive lower bound above with $r=0$ proves matching order at exact data. The exponentially increasing noise term gives a quantitative sufficient accuracy condition for the stated variance design.
+
+For a bounded-variation density class, a corresponding total-variation upper bound follows. If both feasible densities, extended by zero, have variation at most $V$, write their difference as $g$ and its cumulative integral as $G$. The one-dimensional transport identity gives $\|G\|_1=W_1$. For a fixed smooth compactly supported unit mollifier $\varphi$ with dilation $\varphi_\delta$, the translation inequality gives $\|g-g*\varphi_\delta\|_1\le C\delta V$. Also $\|g*\varphi_\delta\|_1=\|G*\varphi_\delta'\|_1\le CW_1/\delta$. Optimizing yields
+$$
+d_{\rm TV}(\mu,\widetilde\mu)\le C\sqrt{V W_1(\mu,\widetilde\mu)}.
+$$
+Choose a feasible law within the density class to obtain $O(\sqrt{Vh/m})$ exact-data error uniformly for $h\le d/3$. The noisy bound follows by inserting the displayed transport bound. This is a sufficient rate for the stated variation class.
