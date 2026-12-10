@@ -472,3 +472,47 @@ $$
 For a power modulus $\omega(h)=h^\gamma$ replace the exponent by $((2+\gamma)^K-1)/(1+\gamma)$.
 
 For an explicit initial bracket use $N_0=n_0+1$ equispaced angle readings over the dimensionless window of length $L$, spacing $H=L/n_0$ and $h_0=H/2$. Let $\delta$ be its interior margin, and $L_3$ the sided third-derivative bound. Require $H\le\min(\delta/12,J_0/(136L_3))$, $h_0\le J_0/(2L_3)$, $\vartheta\le1/2$, and $\varepsilon\le J_0 H^2/1088$. The third-difference remainder is at most $L_3H+8\varepsilon/H^2\le J_0/68$. The five-center centroid estimator hence has error at most $17H/68=H/4$ and supplies the initial radius. Substituting $K=\lfloor(N-N_0)/8\rfloor$ gives the finite-budget estimate at a total angle reading budget $N$. A supplied initial bracket requires its own measured acquisition cost. The local stencil assumes specified-time random access, or repeated reproducible experiments with the same calibration. Single forward-only traversal has a different time constraint. All dimensionless node times translate by $t=t_0+x/v_0$.
+
+## Exact clock density and a fixed finite angle design {#native-s-arc-exact-density-finite-angle}
+
+In the literal Hopf common-clock model of the preceding sections, write $x=v_0(t-t_0)$, $\zeta=v_0(\sigma-t_0)$, $q=v/v_0$, $\beta=b^2$, and let $f$ be the signed unwrapped inner angle with $R=f'$. The normalized clock density is
+$$
+ C(x)=(1-\tau'(t_0+x/v_0)^2)/v_0^2
+     =K_\theta(x)+\beta R(x)^2,\quad
+ K_\theta=\frac{a^2 m q^2}{(1+m\sin^2(q(x-\zeta)))^2}.
+$$
+The geometric parameter is $\theta=(a,q,m,\zeta,\beta)$. Take a declared compact family of admissible calibrated models on a fixed window $W=[A,B]$ with positive geometry, uniformly interior seams and the common chart hypotheses, and compact three-times differentiable seam-coordinate calibrations. Assume the entire normalized density is supplied with uniform error at most $\delta_C$ and angle values with deterministic error at most $\varepsilon$. There is a fixed finite angle design and a constant depending on the family for which the diameter of the compatible parameter set is $O(\varepsilon+\delta_C)$, in particular the compatible physical seam diameter is $O((\varepsilon+\delta_C)/v_0)$. Open intervals on which the angle rate vanishes are permitted.
+
+The five continuous functions $V=(K_a,K_q,K_m,K_\zeta,R^2)$ are linearly independent by the native seam identities. In fact a relation among the first four reduces, after differentiating $K^{-1/2}$ in parameters, to the independence of $1,\cos(2qy),\sin(2qy),y\sin(2qy)$ on an open interval, where $y=x-\zeta$. The two amplitude coefficients of $K^{-1/2}$ determine $a,m$ at fixed $q$. A relation with nonzero coefficient of $R^2$ makes the square analytic. Matching its derivatives at the seam and using the positive jump of $R'$ gives $R(\zeta)=0$, $R'_-=-2mq^2$, $R'_+=2mq^2$. Smooth relative calibration then gives $[R'']=4mq^3(3m+1)>0$. Differentiating the relation at the seam makes the translation coefficient vanish because $K''(\zeta)\ne0$. The remaining geometric functions are even about the seam and force $R^2$ to be even analytic. Its one-sided cubic coefficients $R'_-R''_-$ and $R'_+R''_+$ would both vanish, contradicting the positive second-rate jump. This argument is independent of whether $R$ has flat intervals.
+
+For distinct parameter vectors from the family define the normalized scalar function
+$$
+ S(x)=\frac{K_{\theta_1}(x)-K_{\theta_0}(x)+(\beta_1-\beta_0)R_0(x)^2}
+ {\|\theta_1-\theta_0\|}.
+$$
+These functions have a uniform positive lower bound $\lambda$ on their sup norms. Otherwise compactness gives a limiting model and a limiting pair. If the parameter difference tends to zero, normalize it to a unit direction and extract a subsequence. The derivative formula converges uniformly to the corresponding nonzero linear combination of the five independent functions, a contradiction. If the parameter difference stays positive, the limiting identity has the form $K_1-K_0+(\beta_1-\beta_0)R_0^2=0$. If the beta values are distinct, the square is analytic and has the symmetric zero-rate jets above. Its first derivative vanishes at the first seam, making $K_1'$ zero there. The common chart has only the candidate's own seam as a critical point, so both seams coincide. Evenness of the two geometric functions gives the same cubic contradiction. If the beta values coincide, equality of the nonconstant cosine forms for $K^{-1/2}$ identifies the remaining parameters. Both possibilities contradict distinct parameters.
+
+The functions $S$ are uniformly equicontinuous, by the integral of the geometric derivatives along the segment joining the parameter values and compactness of the rates. Thus some fixed uniform partition of $W$ into positive-length cells has the property that each such $S$ has fixed sign and absolute value at least $\lambda/2$ on an entire cell. Denote the cell length by $h_0$ and let $M=\sup\|R\|_\infty$, $\beta_{\max}=\sup\beta$ over the compact family. Every two compatible models satisfy $\|C_1-C_0\|_\infty\le2\delta_C$. Put $D=\|\theta_1-\theta_0\|$. If $\|C_1-C_0\|_\infty>\lambda D/4$, then $D<8\delta_C/\lambda$. Otherwise the clock identity
+$$
+ \beta_1(R_1^2-R_0^2)=C_1-C_0-D S
+$$
+has fixed sign and absolute value at least $\lambda D/4$ on the selected cell. The rate with larger absolute value is strictly nonzero there and has constant sign by continuity. Hence $R_1-R_0$ also has fixed sign, even if the smaller rate crosses zero, and its absolute value is at least $\lambda D/(8\beta_{\max}M)$. Integrating over the cell bounds the angle increment difference below by $h_0\lambda D/(8\beta_{\max}M)$. Sampling all partition endpoints, the increment difference of two compatible models is at most $4\varepsilon$. Therefore
+$$
+ D\le\max\left\{8\delta_C/\lambda,
+       32\beta_{\max}M\varepsilon/(h_0\lambda)\right\}.
+$$
+This global proof uses the same finite grid for all admissible models, without a pilot fit or a division by a possibly vanishing rate.
+
+### Exact equal-density models with distinct seams
+
+A concrete compact two-model family requires at least one angle query, even when the complete density is supplied exactly. Put $d=1/1000$, $W=[-2d,2d]$, $a=m=q=1$, $\beta=1/2$, and take the two seam positions $s=\pm d$. Define
+$$
+ C(x)=1+x(x^2-d^2)^3/d^4,\qquad
+ K_s(x)=(1+\sin^2(x-s))^{-2},\qquad
+ R_s(x)=\sqrt{2(C(x)-K_s(x))}.
+$$
+For $y=x-s$ with $|y|\le3d$, one has $1-K_s\ge y^2/4$ and $|C-1|/y^2\le162d$. Hence $C-K_s\ge(11/125)y^2$. The positive analytic quotient by $y^2$ extends across the seam. At either seam the density jets through order three are $(1,0,0,48)$, while $K_s''=-4$ and $K_s'''=0$. Consequently $R_s=|y|\sqrt{2(C-K_s)/y^2}$ has jets $R'_-=-2,R'_+=2,R''_-=-8,R''_+=8$.
+
+For literal phase admissibility take $k=1/\sqrt2$, $F_s(y)=R_s(y+s)$, $D(y)=(1+\sin^2y)^{-2}-1/4>0$, and reconstruct $g_s=kF_s+\sqrt{k^2 F_s^2+D}$. The positive control and the actual two branches of the chart define $\psi_s'=-g_s/k-P'$. Their jumps $[P'']=-4$, $[P''']=-16$ are canceled by $[g_s'/k]=4$, $[g_s''/k]=16$ since the squared one-sided rate slopes agree. Thus the relative calibration is three-times differentiable across the seam with Lipschitz third derivative. Smooth positive extensions beyond the observed endpoints give a common short chart if needed. The two models form a compact admissible family. With $v_0=1/10$, $\tau'^2=1-v_0^2 C>0.98$ throughout, so integrating from a common clock origin gives identical physical clocks. Their physical seams differ by $2d/v_0$, and their angles differ since one rate vanishes at one seam while the other is positive there.
+
+Any procedure using zero angle queries therefore has worst physical seam error at least $d/v_0$ on this family. In the sector where $R(\zeta)\ne0$, the exact density has its unique derivative jump at the seam, of size $2\beta R(\zeta)[R']$, locating it with zero angle queries. For compact families containing the two models above the finite-angle query order is consequently constant and nonzero for shrinking noise targets. The exact-density and uniform-error density assumptions concern the complete function. Finite noisy cumulative-clock observations have a distinct acquisition problem. The fixed angle grid may be traversed in one forward pass of physical duration $(B-A)/v_0$ with exact timestamps.
