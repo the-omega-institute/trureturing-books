@@ -1,6 +1,6 @@
 # Pick inertia and multiplicity recovery at heat collisions
 
-The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and explains how a known degree cap changes identifiability. Every argument is a manual derivation.
+The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap. Every argument is a manual derivation.
 
 ## Two moving probes and the local heat model {#sec-appm-heat-pick-collisions}
 
@@ -455,6 +455,112 @@ $$
 S'(iy_i)+h_iS(iy_i)=0,\qquad 1\le i\le D.
 $$
 
-The true observed slice is a nonzero solution. Even if a candidate vanishes at a probe, the linear relation still makes its Wronskian with the true slice zero there; the same argument forces every nonzero solution to be proportional to the true slice. The solution space is therefore one-dimensional, and all its nonzero members have nonzero observed values. Apply $\exp(-\tau D_x^2)$ and read the first nonzero target coefficient to obtain the initial multiplicity. This query bound is not claimed optimal either. It requires a valid degree cap, $D$ probes with nonzero true denominators and exact arithmetic; these inputs are not acquired for actual $\Xi$.
+The true observed slice is a nonzero solution. Even if a candidate vanishes at a probe, the linear relation still makes its Wronskian with the true slice zero there; the same argument forces every nonzero solution to be proportional to the true slice. The solution space is therefore one-dimensional, and all its nonzero members have nonzero observed values. Apply $\exp(-\tau D_x^2)$ and read the first nonzero target coefficient to obtain the initial multiplicity. This requires a valid degree cap, $D$ probes with nonzero true denominators and exact arithmetic; these inputs are not acquired for actual $\Xi$.
 
-Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). The fixed-time comparison class preserves no global real-zero condition, arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Different families can disagree at later times, consistently with the three-sample limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
+**The exact threshold for a guarantee over every bank: manual derivation.** Write $h_S=-S'/S$. For integers $D\ge1$ and $n\ge0$, let $U(D,n)$ mean: for every bank of $n$ distinct positive heights $y_i$ and every pair of nonzero real polynomials $S,T$ of degree at most $D$, if all $S(iy_i)T(iy_i)\ne0$ and $h_S(iy_i)=h_T(iy_i)$, then the polynomials are proportional. Precisely,
+
+$$
+U(D,n)\quad\Longleftrightarrow\quad n\ge D.
+$$
+
+The Wronskian argument above proves sufficiency. Necessity only requires constructing one bank of $D-1$ valid nodes; it does not say that every such bank fails, and is not an adaptive query lower bound. Constants, $D=0$, need no readings; for $D=1,n=0$ use $S=z,T=1$. We now construct a counterexample for every $D\ge2$, retaining real-rooted initial slices and a known zero when $D\ge3$.
+
+Fix $\tau>0$, write $N=D-1$, and define the finite heat polynomials
+
+$$
+Q_n(z)=\exp(\tau D_z^2)z^n,\qquad P_n(y)=i^{-n}Q_n(iy).
+$$
+
+Comparing coefficients in the finite sums gives $Q_n'=nQ_{n-1}$, while $P_n$ is real and monic with the parity of $n$, satisfying
+
+$$
+P_0=1,\qquad P_1=y,\qquad
+P_{n+1}=yP_n-2\tau nP_{n-1}.
+$$
+
+Induction shows that $P_n$ has $n$ simple real roots and consecutive root sets interlace. Indeed, if $r_1<\cdots<r_n$ are the roots of $P_n$, interlacing and monicity give $\operatorname{sgn}P_{n-1}(r_j)=(-1)^{n-j}$. The recurrence gives $P_{n+1}(r_j)$ sign $(-1)^{n-j+1}$, placing a root in every adjacent gap. Its rightmost value is negative and its sign at positive infinity is positive; its leftmost value has sign $(-1)^n$ and its sign at negative infinity is $(-1)^{n+1}$, giving one further root on each side. These $n+1$ distinct roots exhaust its degree, are all simple, and establish the next interlacing step; $P_0,P_1$ start the induction.
+
+Let $A$ be the roots of $P_N$ and choose a positive lower bound $\delta$ on their pairwise separation; when $N=1$, $A=\{0\}$ and any $\delta>0$ suffices. Set
+
+$$
+\begin{aligned}
+0<\epsilon&\le\frac{\delta^2}{64N},\qquad r=\frac\delta4,\\
+P(y)&=\prod_{a\in A}(y-a),\qquad
+R(y)=y+\epsilon\sum_{a\in A}\frac1{y-a},\\
+V(y)&=P(y)^2+\epsilon\bigl(P''(y)P(y)-P'(y)^2\bigr).
+\end{aligned}
+$$
+
+The root set is symmetric about zero, so $R$ is odd and $V$ is a real even monic polynomial of degree $2N$. Away from the poles $V=P^2R'$; at each pole $a$, $V(a)=-\epsilon P'(a)^2<0$. At $a\pm r$, all other poles are at least $3\delta/4$ away, so
+
+$$
+\epsilon\sum_{b\in A}\frac1{(a\pm r-b)^2}
+\le\frac{\epsilon}{\delta^2}\left(16+\frac{16(N-1)}9\right)
+\le\frac14.
+$$
+
+Thus $V(a\pm r)>0$. The intermediate value theorem supplies a root in each of $(a-r,a)$ and $(a,a+r)$. These $2N$ intervals are disjoint, so the roots exhaust the degree of $V$, are all simple and nonzero, and occur in opposite pairs. Exactly $N$ roots $y_1,\ldots,y_N$ are positive, and none is a pole.
+
+The critical values must also be nonzero for the readings to be valid. At any critical point $y$, Cauchy–Schwarz gives
+
+$$
+\left|\epsilon\sum_{a\in A}\frac1{y-a}\right|
+\le\epsilon\sqrt{N\sum_{a\in A}\frac1{(y-a)^2}}
+=\sqrt{N\epsilon}\le\frac\delta8.
+$$
+
+If its interval adjoins a nonzero pole $a$, symmetry and separation give $|a|\ge\delta/2$ and $|y|>\delta/4$, hence $|R(y)|>\delta/8$. If it adjoins the central pole, then $0<|y|<\delta/4$; write the other poles as $\pm a_j$, where $a_j\ge\delta$ and $k=(N-1)/2$. Then
+
+$$
+\frac{R(y)}y=1+\frac\epsilon{y^2}
++2\epsilon\sum_{j=1}^k\frac1{y^2-a_j^2},\qquad
+\left|2\epsilon\sum_{j=1}^k\frac1{y^2-a_j^2}\right|
+\le\frac{32\epsilon k}{15\delta^2}<\frac1{60}.
+$$
+
+Thus $R(y)/y>0$ in the central case as well. Now take the real monic observed slices
+
+$$
+T(z)=\prod_{a\in A}(z-ia)=Q_N(z),\qquad
+S(z)=zT(z)-\epsilon T'(z).
+$$
+
+Symmetry makes the coefficients real; their degrees are $N$ and $N+1=D$. The identity $S(z)/T(z)=iR(-iz)$ gives $(S/T)'(iy_j)=R'(y_j)=0$, and nonzero critical values give $S(iy_j)T(iy_j)\ne0$. Hence all $N=D-1$ ordinary complex readings agree although the polynomials are not proportional. Taking subsets also disproves every $n<D-1$, completing necessity for $U$.
+
+**Even with real-rooted initial slices and a known zero.** Place these observed slices at time $-\tau$: take $F_S(t,z)=\exp(-(t+\tau)D_z^2)S(z)$, and similarly for $F_T$. The finite heat operator is invertible and preserves degree; the families satisfy $F_t=-F_{zz}$. For $j\ge1$, termwise differentiation gives $D_z^{2j}(zT)=zD_z^{2j}T+2jD_z^{2j-1}T$; inserting the $j=0$ term directly then gives
+
+$$
+\begin{aligned}
+\exp(-\tau D_z^2)(zT)
+&=(z-2\tau D_z)\exp(-\tau D_z^2)T,\\
+F_T(0,z)&=z^N,\\
+F_S(0,z)&=z^{N-1}\bigl(z^2-N(2\tau+\epsilon)\bigr).
+\end{aligned}
+$$
+
+Both initial slices are real-rooted, with exact orders at zero $N$ and $N-1$. When $D\ge3$, both have a known zero, so even in this restricted class the threshold guaranteeing identification of initial multiplicity for every valid bank is exactly $D$. This does not require every root to be simple.
+
+Small degrees differ. When $D=1$ and a zero is known, no readings are needed to know its order is one. For $D=2$, write the initial slices as $az^2+bz$ and $cz^2+dz$; at time $-\tau$ the slices are $a(z^2+2\tau)+bz$ and $c(z^2+2\tau)+dz$. Their Wronskian is
+
+$$
+(ad-bc)(z^2-2\tau).
+$$
+
+At $z=iy$ with $y>0$ the second factor is nonzero, so one valid matching reading forces proportionality; zero readings cannot distinguish $z$ from $z^2$. Thus the thresholds in the class with a known initial zero and real-rooted initial slices are $0,1,D$ for $D=1,2,\ge3$, respectively.
+
+**An explicit cubic example with a simple and a double zero.** Set $\tau=1$. The observed slices $S=z^3+z$ and $T=z^2+2$ come from
+
+$$
+F_S(t,z)=z^3-(5+6t)z,\qquad F_T(t,z)=z^2-2t.
+$$
+
+Both families satisfy the heat equation. Their initial slices are $z(z^2-5)$ and $z^2$, with a simple and a double zero at zero, respectively; both remain real-rooted for every real $t\ge0$. Direct calculation gives
+
+$$
+S'T-ST'=z^4+5z^2+2,\qquad
+y_\pm=\sqrt{\frac{5\pm\sqrt{17}}2}.
+$$
+
+The two heights are distinct and positive, and neither squared height is $1$ or $2$, so $S(iy_\pm)T(iy_\pm)\ne0$, while both Wronskian values vanish. The ordinary $h$ readings agree exactly at these two valid probes at the same time $-1$. This example preserves only those logarithmic derivatives, not unobserved $F,F_z$ values or higher derivatives. These results concern a degree cap; a supplied exact degree is different information, and a worst bank does not supply an adaptive minimum query count.
+
+Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Different families can disagree at later times, consistently with the three-sample limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
