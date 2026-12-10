@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "691d4229c856ca7c713f5e9f8932cff8e14b5fdb",
-  "pinned_at": "2026-12-10T12:40:05Z",
+  "pinned_at": "2026-12-10T12:59:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2582,6 +2582,19 @@
       "statement_id": "sha256:54e21d7eca0d829bad1c6fe991498412ad778273be18be9c6a3700c6feeefe93",
       "line": 62,
       "signature": "theorem weighted_anchor_share_chord : ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t p₁ p₂ a : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → a ∈ Ioo (0 : ℝ) 1 → let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareCurvature.weighted_anchor_share_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceShareCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceShareCurvature.weighted_anchor_share_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:3783953968d2c5acafd4a8df405108fad7a5dc16a2d4194991b1b7ecc99f5b4d",
+      "line": 376,
+      "signature": "theorem weighted_anchor_share_curvature {γ η t : ℝ} (hγ : 0 < γ) (hη : η ∈ Ioc 0 1) (ht : t ∈ Ioc 0 1) : let q",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
