@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "0003063b30f027429204bf22e91b9a902d3128a2",
-  "pinned_at": "2026-12-10T03:53:51Z",
+  "pinned_at": "2026-12-10T04:28:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11289,6 +11289,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.margin_plateau": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.margin_plateau",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 931,
+      "signature": "theorem margin_plateau (n : ℕ) (hn : 6 ≤ n) (h₈ : n ≤ 8) : margin n = 1 / Real.sqrt (5 - 2*d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.margin_strict": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.margin_strict",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 951,
+      "signature": "theorem margin_strict (n : ℕ) (hn : 9 ≤ n) : 1 / Real.sqrt (5 - 2*d) < margin n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGateOrbit/Covering.mem_orbit_iff": {
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.mem_orbit_iff",
@@ -11296,6 +11322,19 @@
       "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
       "line": 107,
       "signature": "theorem mem_orbit_iff (n : ℕ) (v : Space) : v ∈ orbit n ↔ ∃ w : List Gate, w.length ≤ n ∧ endpoint w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.plateau_minimizers": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.plateau_minimizers",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 921,
+      "signature": "theorem plateau_minimizers (n : Fin 3) (u : Space) : (‖u‖ = 1 ∧ height (6 + n) u = 1 / Real.sqrt (5 - 2*d)) ↔ Real.sqrt (5 - 2*d) • u ∈ plateauDirections n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -20449,6 +20488,19 @@
       "statement_id": "sha256:19a2f73041329731fa4d98c3fad49afe153810609a4335e68ce7601add4f9bd8",
       "line": 60,
       "signature": "public theorem weak_inner_product_defect : let observe : (p : Problem.{u}) → p.K → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/WeightedHermitianFlux.weighted_probability_derivative": {
+      "module": "D5/S3/HilbertOperators/WeightedHermitianFlux",
+      "name": "D5.S3.HilbertOperators.WeightedHermitianFlux.weighted_probability_derivative",
+      "kind": "theorem",
+      "statement_id": "sha256:07657d8eb42488b85bcb121d0c85048b2d37bdf829a057c5f5a3f8252fb9093c",
+      "line": 59,
+      "signature": "public theorem weighted_probability_derivative : let observe : Problem.{u} → ℝ → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
