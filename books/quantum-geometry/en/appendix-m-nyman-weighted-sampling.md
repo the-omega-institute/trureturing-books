@@ -1,6 +1,6 @@
 # Optimal Depths and Costs in Weighted Three-Reading Sampling
 
-The sampling depths and the reading tolerances jointly determine the amplification of errors in three-reading inversion. We use the original readings and their inverse problem with matrix $L_{x,y}(t)$. [Recovery and sampling of multiplicity weights](appendix-m-nyman-multiplicity-sampling.md)
+The sampling depths and the reading tolerances jointly determine the amplification of errors in three-reading inversion. We use the original readings and their inverse problem with matrix $L_{x,y}(t)$. [Recovery and sampling of multiplicity weights](appendix-m-nyman-multiplicity-sampling.md) At fixed total tolerance, we compare the allocations and characterize the parameter sequences that approach the sharp gain.
 
 The same three readings can have different accuracies. Let $\alpha,\beta,\gamma$ bound the absolute errors of the original readings at depths $0,tx,ty$, respectively. Allow the error vector to range over the Cartesian product of these three intervals and measure the absolute error in each weight after linear inversion. The following expression gives the largest such error multiplied by the normalization factor $\pi t^3$.
 
@@ -207,6 +207,42 @@ The same strict lower bound holds if the cost at any legal design for $p_1$ is u
 :::
 
 The physical depths $tx$ and $ty$ are preserved when the scale becomes $ty$ and the ratios become $(x/y,1)$. The new cost is $y^3$ times the original one. On that endpoint slice, a square bounds the inner-ratio part of the share difference and a positive polynomial bounds the residual dependence on scale. For the sharpness family, the uniform optimizer expansion gives $\eta/2\le x\le3\eta$ for the optimum at share one. Evaluating both allocations at this design bounds the gain from above. The strict lower bound includes $q>\gamma$, where an optimal outer ratio may lie in the interior.
+
+### When the normalized gain approaches eight
+
+For vanishing $\eta_n$, the sharpness family above uses $t_n=\eta_n^2$. A scale $t_n=\eta_n$ tends to zero as well, with $t_n/\eta_n=1$. The following criterion distinguishes these two regimes.
+
+::: {.theorem #thm-app-m-nyman-near-sharp-share-gain title="Sequences approaching the sharp normalized gain" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceNearSharp.weighted_anchor_share_gain_tendsto_eight_iff"}
+For each index $n$, take $q_n,\gamma_n>0$, $0<t_n\le1$ and $0\le p_{1,n}<p_{2,n}\le1$. Let $m_{i,n}$ be the minimum of the original weighted inverse cost over $0<x<y\le1$ at scale $t_n$ with tolerances $(q_np_{i,n},q_n(1-p_{i,n}),\gamma_n)$. Set $\eta_n=(q_n/\gamma_n)^{1/3}$. Then
+$$
+\frac{m_{1,n}-m_{2,n}}{q_n(p_{2,n}-p_{1,n})}\longrightarrow 8
+\quad\Longleftrightarrow\quad
+\eta_n\longrightarrow 0\ \text{and}\ \frac{t_n}{\eta_n}\longrightarrow 0 .
+$$
+The criterion includes sequences with $p_{2,n}-p_{1,n}\to0$.
+:::
+
+::: proof
+At each minimizer put $s=ty$ and $r=x/y$. Evaluating both allocations at the lower-share minimizer gives a lower bound for the normalized gain. The higher-share minimizer gives an upper bound. If the gain approaches eight, the lower comparison forces $s$, $r$ and $s/r$ to tend to zero. Comparison with the legal trial $(1/2,1)$ gives $q/\gamma\le16r^2$ for $r\le1/8$, so $\eta\to0$. The small-tolerance expansion gives $y=1$ for large indices and gives $x/\eta\to2^{1/3}$ when $t\to0$. At the lower-share minimizer, $t/\eta=(s/r)(x/\eta)$ once $y=1$. Conversely, when both rate conditions hold, the higher-share minimizer has $x\to0$ and $t/x\to0$, so the upper comparison tends to eight. The full proof is checked by the Lean kernel.
+:::
+
+### The leading excess above eight
+
+The two small scales contribute different terms. The optimizer's inner ratio contributes a term of order $\eta_n$, while the inverse-cost term involving $t_n/x_n$ contributes one of order $t_n/\eta_n$.
+
+::: {.theorem #thm-app-m-nyman-first-order-share-gain title="First-order excess of the normalized gain" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceFirstOrder.weighted_anchor_share_gain_first_order"}
+Take the same legal parameter sequences and attained minima as above. Write $G_n=(m_{1,n}-m_{2,n})/[q_n(p_{2,n}-p_{1,n})]$ and $c=2^{1/3}$. If $\eta_n\to0$ and $t_n\to0$, then
+$$
+\frac{G_n-8}{8c\eta_n+2t_n/(c\eta_n)}\longrightarrow 1.
+$$
+The positive share gap may tend to zero. The ratio $t_n/\eta_n$ may be unbounded.
+:::
+
+::: proof
+Both optimal outer ratios are eventually one and both inner ratios satisfy $x/\eta_n\to c$. At either optimizer the exact normalized difference is the endpoint discount. Splitting its excess above eight gives $x$ times a coefficient tending to eight and $t_n/x$ times a coefficient tending to two. With the stated normalization, each term equals its weight times a factor tending to one, and the two weights sum to one. The attained gain lies between the two same-design differences. The full proof is checked by the Lean kernel.
+:::
+
+If $t_n/\eta_n\to\lambda$ for a finite $\lambda\ge0$, the gain tends to $8+2\lambda/c$. If $t_n/\eta_n^2\to a$ for finite $a\ge0$, then $(G_n-8)/\eta_n\to 8c+2a/c$. In particular the family $t_n=\eta_n^2$ has leading coefficient $8c+2/c$.
 
 ## The moving cap along the threshold tangent
 
