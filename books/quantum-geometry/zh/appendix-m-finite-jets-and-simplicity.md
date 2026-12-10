@@ -222,7 +222,223 @@ $$
 
 若还要求整函数阶数一及 RH 形计数主项，可改用[下文的简单实零点函数 $F_*$](#sec-appm-finite-jets-arithmetic-boundary) 在足够大 $R$ 以外的配对尾部。其逆平方尾和趋于零，故同样保留该负见证；删去有限个支撑再添 $F_k$ 的有限零点只改变最终计数 $O_{k,R}(1)$，并保留阶数一。任意未经控制的实谱添加则未必保留指定负见证。
 
-这里的量词是“每个 $k$ 各有一个 $F_k$”，并非同一个函数通过全部阶数。已知完整有限次数时可使用全部根数大小的矩阵；没有这种源界时，任何预先固定的阶数上限都不足。这些函数不具有所需的 Euler 乘积或算术显式公式，不是 $\Xi$ 的反例，也不补足独立 RH 路线中的算术输入。下面回到原来的全实零点类，讨论如何精确保留有限读数。
+这里的量词是“每个 $k$ 各有一个 $F_k$”，并非同一个函数通过全部阶数。已知完整有限次数时可使用全部根数大小的矩阵；没有这种源界时，任何预先固定的阶数上限都不足。这些函数不具有所需的 Euler 乘积或算术显式公式，不是 $\Xi$ 的反例，也不补足独立 RH 路线中的算术输入。
+
+**随热碰撞尺度移动的两个探针：完整手工推导。** 固定高半平面的障碍不意味着靠近碰撞点的两个探针也会失效。设 $F(t,z)$ 在 $(0,a)$ 附近联合全纯，$a\in\mathbb R$，满足 $F_t=-F_{zz}$ 与 $F(\bar t,\bar z)=\overline{F(t,z)}$，且
+
+$$
+F(0,a+w)=a_mw^m+a_{m+1}w^{m+1}+\cdots,\qquad
+a_m\ne0,\quad m\ge1,\quad b=a_{m+1}/a_m\in\mathbb R.
+$$
+
+对实时间及非零值点，仍定义 $h_t=-F_z/F$ 和原实轴核 $K_t(z,w)=(h_t(z)-\overline{h_t(w)})/(z-\overline w)$。若 $m\ge2$，取固定 $A>B$ 大于下述 Hermite 多项式的最大根，则在所有充分小的 $\tau>0$ 下，两个节点
+
+$$
+z_A(\tau)=a-2b\tau+iA\sqrt\tau,\qquad
+z_B(\tau)=a-2b\tau+iB\sqrt\tau
+$$
+
+满足 $F(-\tau,z_A(\tau))\ne0$、$F(-\tau,z_B(\tau))\ne0$，且二阶矩阵 $[K_{-\tau}(z_j(\tau),z_k(\tau))]_{j,k\in\{A,B\}}$ 的两个对角元均正，行列式却严格负。$A=4m$、$B=2m$ 对每个 $m\ge2$ 都适用。以下证明同时给出缩放极限与误差；它不假定全局零点有限，也不假定远处零点全实。
+
+先由整数系数多项式给出局部模型：
+
+$$
+\begin{aligned}
+Q_m(u)&=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{m!}{j!(m-2j)!}u^{m-2j},\\
+P_m(y)&=\sum_{j=0}^{\lfloor m/2\rfloor}
+ \frac{(-1)^jm!}{j!(m-2j)!}y^{m-2j},\qquad Q_m(iy)=i^mP_m(y).
+\end{aligned}
+$$
+
+系数比较给出 $Q_{m+1}=uQ_m+2Q_m'$、$Q_m'=mQ_{m-1}$ 和 $P_{m+1}=yP_m-2mP_{m-1}$。$P_m$ 是实对称三对角矩阵 $J_m$ 的特征多项式：对角元为零，第 $j$ 个相邻非对角元为 $\sqrt{2j}$，$1\le j<m$；按最后一行展开行列式得到同一递推与初值 $P_0=1,P_1=y$。故全部根实。特征向量的首坐标经各行递推决定全部坐标；首坐标若为零，向量必为零。因此每个特征空间至多一维，结合实对称矩阵可对角化，得全部根单重。交替改变坐标符号把 $J_m$ 共轭为 $-J_m$，故根成相反数对；$m\ge2$ 时矩阵非零，至少有一对非零根。最大绝对行和给出每根模长至多 $2\sqrt{2(m-1)}<2m$。
+
+把正根记为 $r_j>0$，并令 $w_0\in\{0,1\}$ 记录零根，则 $Q_m(u)=u^{w_0}\prod_j(u^2+r_j^2)$。在 $y>\max_jr_j$ 上置
+
+$$
+\begin{aligned}
+g(y)&=\frac{P_m'(y)}{P_m(y)}
+=\frac{w_0}{y}+\sum_j\frac{2y}{y^2-r_j^2}>0,\\
+g'(y)&=-\frac{w_0}{y^2}-\sum_j\frac{2(y^2+r_j^2)}{(y^2-r_j^2)^2}<0,\\
+(yg(y))'&=-\sum_j\frac{4yr_j^2}{(y^2-r_j^2)^2}<0.
+\end{aligned}
+$$
+
+非零根对保证末两式严格。由 $-Q_m'(iy)/Q_m(iy)=ig(y)$，模型矩阵为
+
+$$
+L_m=\begin{pmatrix}
+g(A)/A&(g(A)+g(B))/(A+B)\\
+(g(A)+g(B))/(A+B)&g(B)/B
+\end{pmatrix}.
+$$
+
+两个对角元为正，而直接因式分解给出
+
+$$
+\det L_m=
+\frac{(Ag(A)-Bg(B))(Ag(B)-Bg(A))}{AB(A+B)^2}<0.
+$$
+
+第一因子由 $yg(y)$ 严格递减而负；第二因子由 $g(B)>g(A)>0$ 与 $A>B$ 而正。这证明一个负方向已经能由两个探针检出，单个正对角读数则不能检出。若 $m=1$，$Q_1=u$、$g(y)=1/y$，极限矩阵为正半定秩一，行列式为零。
+
+还需把模型转回原解析函数。令 $s=\sqrt\tau$。热方程给出 $t^kw^\ell$ 的 Taylor 系数为 $(-1)^k(\ell+2k)!a_{\ell+2k}/(k!\ell!)$，因而所有抛物权重 $\ell+2k<m$ 的项消失。联合 Taylor 级数的收敛于是使
+
+$$
+\frac{F(-s^2,a+su)}{a_ms^m}
+=Q_m(u)+bsQ_{m+1}(u)+O(s^2)
+$$
+
+跨 $s=0$ 全纯延拓，并对有界 $u$ 局部一致成立。这从已经存在的联合全纯热族出发，不宣称任意解析初值都有收敛的热演化。作实水平漂移修正，利用 $Q_{m+1}=uQ_m+2Q_m'$ 得
+
+$$
+\begin{aligned}
+G(s,u)&=\frac{F(-s^2,a-2bs^2+su)}{a_ms^m}
+=Q_m(u)(1+bsu)+O(s^2),\\
+r_s(u)&=-\frac{G_u(s,u)}{G(s,u)}
+=-\frac{Q_m'(u)}{Q_m(u)}-bs+O(s^2).
+\end{aligned}
+$$
+
+在 $iA,iB$ 的充分小闭邻域，$Q_m$ 无零点；局部一致展开及其 $u$ 导数保证小 $s$ 时 $G$ 也非零，并允许上述商展开。实常数 $-bs$ 在核分子中抵消，而漂移中心仍实，所以
+
+$$
+\begin{aligned}
+s^2K_{-s^2}(a-2bs^2+su,a-2bs^2+sv)
+&=\frac{r_s(u)-\overline{r_s(v)}}{u-\overline v},\\
+\tau\bigl[K_{-\tau}(z_j(\tau),z_k(\tau))\bigr]_{j,k\in\{A,B\}}
+&=L_m+O(\tau).
+\end{aligned}
+$$
+
+各分母为 $i(A+B)$、$2iA$ 或 $2iB$，均非零。矩阵由实性为 Hermitian；连续性遂把正对角元与负行列式转给原族。若不修正漂移，同一极限仍成立，但上述逐项误差一般只有 $O(\sqrt\tau)$。
+
+**误差余量与适用边界。** 固定有理 $A=4m,B=2m$ 时，$g=P_m'/P_m$ 使 $L_m$ 的条目全为有理数。写 $L_m=\left(\begin{smallmatrix}\alpha&c\\c&\beta\end{smallmatrix}\right)$、$\Delta=c^2-\alpha\beta>0$，则 $v=(c,-\alpha)$ 满足 $v^TL_mv=-\alpha\Delta$。若已知缩放矩阵的最大绝对条目误差至多 $E\tau$，则
+
+$$
+v^*\bigl(\tau[K_{-\tau}]+\tau N\bigr)v
+\le-\alpha\Delta+(E\tau+\tau\|N\|_{\max})(c+\alpha)^2.
+$$
+
+因此右侧为负的严格余量足以容许原矩阵的 Hermitian 测量扰动 $N$；这里 $\|N\|_{\max}$ 是最大绝对条目。$E$ 与展开的有效时间范围依赖原解析芽和固定节点组，不是对未知函数的一致有效界。即使有限时刻的矩阵已有负行列式，固定模型向量也未必已给出负读数，须实际满足余量。$m=1$ 时零行列式极限不控制更小修正的符号；任意有限时刻的负读数本身不是重数的逆判据，因为解析背景和其他零点也会贡献。
+
+**从一个负方向到完整惯性。** 两探针计算只显示一个负方向。对同一碰撞，能否精确数出全部负方向？以下继续作手工推导，不增加 Lean 验证声称。惯性记为正、负、零特征值的个数 $(n_+,n_-,n_0)$。
+
+先取两两不同的实支撑 $r_1,\ldots,r_d$ 与正权 $\omega_\ell$，要求加权支撑在 $r\mapsto-r$ 下不变；允许一个零支撑。设 $R=\max_\ell|r_\ell|$，取两两不同的固定高度 $x_1,\ldots,x_n>R$，并置
+
+$$
+\begin{aligned}
+g(x)&=\sum_{\ell=1}^d\frac{\omega_\ell}{x-r_\ell},\\
+L_{ik}&=\sum_{\ell=1}^d
+\frac{\omega_\ell}{(x_i-r_\ell)(x_k+r_\ell)}
+=\frac{g(x_i)+g(x_k)}{x_i+x_k}.
+\end{aligned}
+$$
+
+最后的等式由通分及反射配对得到；反射对称也使 $L$ 为实对称矩阵。令 $V(x)=\prod_{i<k}(x_k-x_i)$，$V(r_S)$ 表示子集 $S$ 按原序排列的 Vandermonde 乘积。两个 Cauchy 矩阵 $A_{i\ell}=1/(x_i-r_\ell)$、$B_{i\ell}=1/(x_i+r_\ell)$ 给出 $L=A\operatorname{diag}(\omega)B^T$，从而
+
+$$
+\det L=(-1)^{n(n-1)/2}V(x)^2
+\sum_{\substack{S\subset\{1,\ldots,d\}\\|S|=n}}
+\frac{V(r_S)^2\prod_{\ell\in S}\omega_\ell}
+{\prod_{i=1}^n\prod_{\ell\in S}(x_i^2-r_\ell^2)}.
+$$
+
+为核对符号，两个方形子式分别为
+
+$$
+\det A_S=\frac{(-1)^{n(n-1)/2}V(x)V(r_S)}
+{\prod_{i,\ell\in S}(x_i-r_\ell)},\qquad
+\det B_S=\frac{V(x)V(r_S)}
+{\prod_{i,\ell\in S}(x_i+r_\ell)},
+$$
+
+其中简写的乘积均让 $i$ 遍历全部 $n$ 个高度。普通加号 Cauchy 公式可直接证明：乘去所有分母后，行列式在两组变量中分别交错，总次数为 $n(n-1)$，故是两个 Vandermonde 乘积的常数倍；在极点 $x_n=-r_n$ 取留数，交叉因子消去，把常数归纳到 $n=1$ 的一。把第二组变量换成 $-r$ 就得减号公式。再按行列式的多线性展开 $A\operatorname{diag}(\omega)B^T$：重复选列的项为零，其余项按所选子集归并，正好给出上面的 Cauchy–Binet 和式。
+
+当 $n\le d$ 时，每个和项都严格为正。因此每个 $k$ 阶首要主子式 $\Delta_k$ 满足
+
+$$
+\operatorname{sgn}\Delta_k=(-1)^{k(k-1)/2},
+\qquad 1\le k\le n\le d,\qquad \Delta_0=1.
+$$
+
+非零首要主子式允许对称消元，给出 $L=TDT^T$，其中 $T$ 为单位下三角可逆矩阵，$D_{kk}=\Delta_k/\Delta_{k-1}$。具体地，每步用首个非零枢轴同步消去行列，再对 Schur 补递归；枢轴乘积就是相应首要主子式。故枢轴符号依次为 $+,-,+,-,\ldots$，可逆合同保持惯性，得到
+
+$$
+\operatorname{inertia}(L)=
+\begin{cases}
+(\lceil n/2\rceil,\lfloor n/2\rfloor,0),&n\le d,\\
+(\lceil d/2\rceil,\lfloor d/2\rfloor,n-d),&n>d.
+\end{cases}
+$$
+
+第二行还用了上述矩阵分解给出的秩上界 $d$，以及任意 $d$ 节点主块的非奇异性；该主块的正、负子空间已经耗尽全矩阵的非零秩。高度的排列不影响结论。反射配对且反射两点等权是对称性与惯性结论的前提，不能删去。
+
+对热碰撞，取 $P_m$ 的全部 $m$ 个实根（包括负根及可能的零根），令 $d=m$、$\omega_\ell=1$。上面已经证明这些根两两不同且模小于 $2m$，所以可用有理高度 $x_i=2m+i$，$1\le i\le n$。此时
+
+$$
+L_{ik}=\frac{P_m'(x_i)/P_m(x_i)+P_m'(x_k)/P_m(x_k)}{x_i+x_k}
+$$
+
+的每个条目都是有理数，无须近似 Hermite 根。前面的解析展开在任意固定有限节点组上同样成立：只需在各个 $ix_i$ 周围选择避根邻域。因此，对 $z_i(\tau)=a-2b\tau+ix_i\sqrt\tau$，有
+
+$$
+\tau[K_{-\tau}(z_i(\tau),z_k(\tau))]_{i,k=1}^n
+=L+O(\tau).
+$$
+
+若 $n\le m$，模型没有零特征值，Hermitian 矩阵特征值的连续性把整个惯性传给所有充分小的 $\tau>0$，而不仅是一个负方向。令 $q=\lfloor m/2\rfloor\ge1$，则 $2q$ 个探针已恢复全部 $q$ 个模型负方向；任何更小的这类固定节点组都至多有 $q-1$ 个。因此偶数重数需要 $m$ 个，奇数重数只需 $m-1$ 个。这个最小性只针对根带上方、虚轴上互异固定模型高度的采样及其小时间极限，不涉及任意复探针、合流射流或根带内节点。并且，只要 $m\ge n$，同一 $n$ 阶惯性都相同；它既不给出未知重数的上界，也不区分 $m=2q$ 与 $m=2q+1$。完整负方向计数仍依赖独立取得的重数信息。
+
+有理消元也给出显式负子空间：若 $U$ 的列是偶数位置的标准基向量，则 $V=T^{-T}U$ 满足 $V^TLV=\operatorname{diag}(D_{22},D_{44},\ldots)\prec0$。为控制实际矩阵的整个惯性，任取正数 $M\ge\max_{i,k}|L_{ik}|$，置
+
+$$
+B=nM,\qquad \delta_0=\frac{|\det L|}{B^{n-1}}>0
+\qquad(n\le m).
+$$
+
+行和界使每个特征值的模至多为 $B$，而其绝对值乘积为 $|\det L|$，故每个特征值的模至少为 $\delta_0$。在有理高度可取有理 $M,\delta_0$。若已取得某个区间 $0<\tau<\tau_1$ 上的最大条目误差界 $E\tau$，以及原矩阵的 Hermitian 噪声 $N_\tau$，则充分条件为
+
+$$
+n\tau\bigl(E+\|N_\tau\|_{\max}\bigr)<\delta_0.
+$$
+
+左侧界住缩放后总扰动的算子范数，故从 $L$ 到扰动矩阵的直线路径不经过零特征值。$E$ 与 $\tau_1$ 必须另行提供；存在 $O(\tau)$ 展开及有理模型间隙，并不产生实际未知重零点的一致有效检测时间。
+
+**为什么不能把模型零模的符号也传过去。** 当 $n>m$ 时，连续性只保留至少 $\lceil m/2\rceil$ 个正方向与 $\lfloor m/2\rfloor$ 个负方向。其余方向可由解析背景决定。看实多项式热族
+
+$$
+F_c(t,z)=z^2-2t+c(z^4-12tz^2+12t^2),\qquad c\ne0.
+$$
+
+直接求导给出 $F_t=-F_{zz}$；无论 $c$ 取何符号，$(t,z)=(0,0)$ 都是恰好二重零点，且 $b=0$。缩放后为 $Q_2(u)+c\tau Q_4(u)$。令 $v=c\tau$、$R_v(y)=P_2(y)-vP_4(y)$，在 $x=(4,5,6)$ 处置
+
+$$
+A(v)_{ik}=\frac{R_v'(x_i)/R_v(x_i)+R_v'(x_k)/R_v(x_k)}{x_i+x_k}.
+$$
+
+这是实际缩放后的三阶矩阵，因为 $Q_2(iy)+vQ_4(iy)=-R_v(y)$。有 $P_2=y^2-2$、$P_4=y^4-12y^2+12$。代入这些有理函数可核对
+
+$$
+\begin{aligned}
+w&=(7,-23,17)^T,& A(0)w&=0,& \sum_iw_i&=1,\\
+w^TA'(0)w&=-2,&
+\left.\frac{d}{dv}\det A(v)\right|_{v=0}
+&=\frac4{49\cdot529\cdot289}>0.
+\end{aligned}
+$$
+
+例如计算导数只需 $\left.\partial_v(R_v'/R_v)\right|_0=-(P_4/P_2)'=-2y-16y/(y^2-2)^2$。在可逆基 $(e_1,e_2,w)$ 中，前二阶块在零附近保持一个正方向和一个负方向；与 $w$ 的交叉项为 $O(v)$，末个对角项为 $-2v+O(v^2)$。因此末个 Schur 补也是 $-2v+O(v^2)$。对所有充分小的 $\tau>0$，
+
+$$
+\operatorname{inertia}(A(c\tau))=
+\begin{cases}(1,2,0),&c>0,\\(2,1,0),&c<0.\end{cases}
+$$
+
+两者有同一局部二重碰撞，却给额外方向相反的符号。$c>0$ 的初始多项式已有远处非实根；这里反驳的只是仅凭局部热假设就给超额节点组指定完整惯性的说法，并未声称在额外的全局实除子条件下也有此反例。
+
+这些探针的高度正比于 $\sqrt\tau$，最终离开每个固定正高度区域，故与上面的固定高半平面反例相容。这是局部热变形与原轴 Pick 核的结构联系，不补足紧凑 RH 证明的算术上界、张成或行列式输入；它既不证明实际 $\Xi$ 存在重零点，也不排除这种可能。经典 RH 与狄利克雷 GRH 保持既有证明身份；实际零点单重性及一般 Hecke、Dedekind、Artin GRH 的开放范围不由本桥接解决。
+
+下面回到原来的全实零点类，讨论如何精确保留有限读数。
 
 **怎样保留同一矩阵。** 设 $F_\epsilon$ 与 $F$ 在非零值点 $s$ 的导数直到 $p+1$ 阶相同，记 $D=F_\epsilon-F$。在两者非零的邻域有
 
@@ -245,6 +461,205 @@ $$
 $$
 
 这对每个 $F_n$ 也成立，无论插入的 $M$ 多大。有限个移位函数读数也可作为额外采样点纳入 $W$。严格 Hermite–Biehler 不等式与有限正定核都不单独要求未移位函数的零点单重。
+
+## 固定高度的峰值射流怎样看见有号极点 {#sec-appm-fixed-height-pole-certificate}
+
+正权重的重复零点可以保持全部 Pick 矩阵为正；商函数中未消去的极点却给对数导数核贡献负权重。两种问题不能混淆。下面的完整手工推导说明：即使正背景有无穷支撑，所有普通采样点也可留在同一条预先指定的高水平线上，恢复每个负支撑所给的负方向。代价是导数阶数、采样间距与精度；以下不增加 Lean 验证声称。
+
+固定 $Y>0$、互异实数 $p_1,\ldots,p_\kappa$、$\kappa\ge1$ 与负原子的权重 $m_j>0$。正支撑 $\mathcal L\subset\mathbb R\setminus\{p_j\}$ 有限或可数，权重 $w_\lambda>0$，允许为空。在 $\operatorname{Im}z>0$ 考虑
+
+$$
+\begin{aligned}
+h(z)&=az+b+\sum_{\lambda\in\mathcal L}w_\lambda
+ \left(\frac1{\lambda-z}-\frac\lambda{1+\lambda^2}\right)
+ -\sum_{j=1}^\kappa m_j
+ \left(\frac1{p_j-z}-\frac{p_j}{1+p_j^2}\right),\\
+a&\ge0,\qquad b\in\mathbb R,\qquad
+\sum_{\lambda\in\mathcal L}\frac{w_\lambda}{1+\lambda^2}<\infty.
+\end{aligned}
+$$
+
+在上半平面的每个紧集上，归一化后的各项及其任一固定阶导数都由常数乘 $w_\lambda/(1+\lambda^2)$ 控制。因此级数正规收敛，可以逐项作以下差商与求导。始终使用原实轴分母：
+
+$$
+\begin{aligned}
+K(z,w)&=\frac{h(z)-\overline{h(w)}}{z-\bar w}\\
+&=a+\sum_{\lambda\in\mathcal L}
+ \frac{w_\lambda}{(z-\lambda)(\bar w-\lambda)}
+ -\sum_{j=1}^\kappa\frac{m_j}{(z-p_j)(\bar w-p_j)}.
+\end{aligned}
+$$
+
+须已取得每个负支撑的正分离量 $\delta_j$ 与完整正质量的上界 $B_j\ge0$，满足
+
+$$
+|\lambda-p_j|\ge\delta_j>0,\qquad
+\sum_{\lambda\in\mathcal L}
+ \frac{w_\lambda Y^2}{(\lambda-p_j)^2+Y^2}\le B_j.
+$$
+
+可和性只保证完整和存在；未知常数或有限部分和不能充当已知上界。置
+
+$$
+\begin{aligned}
+q_j&=\frac{Y^2}{Y^2+\delta_j^2},&m_*&=\min_jm_j,\\
+r&=\max_{j\ne l}\frac{Y}{\sqrt{Y^2+(p_j-p_l)^2}},&
+e_N&=(\kappa-1)r^N,\\
+T_N&=\sum_jB_jq_j^{N-1},&
+\gamma_N&=m_*(1-e_N)^2-T_N.
+\end{aligned}
+$$
+
+$\kappa=1$ 时约定 $r=e_N=0$。因 $q_j,r<1$，可取整数 $N\ge2$，使 $e_N<1$ 且 $\gamma_N>0$。这是由已取得输入计算的充分阶数条件，不声称最小。令 $\zeta_j=p_j+iY$，对实支撑定义峰值函数
+
+$$
+f_j(\lambda)=\left(\frac{iY}{\zeta_j-\lambda}\right)^N.
+$$
+
+记其有号 Gram 矩阵为 $A_N$。正部分 $P_N$ 半正定，且完整尾部满足
+
+$$
+\sum_{\lambda\in\mathcal L}w_\lambda|f_j(\lambda)|^2
+\le B_jq_j^{N-1},\qquad
+\|P_N\|_2\le\operatorname{Tr}P_N\le T_N.
+$$
+
+负部分为 $V_N\operatorname{diag}(m_j)V_N^*$，其中 $V_N(j,l)=f_j(p_l)$。其对角为一，非对角模至多 $r^N$。$V_N-I$ 的绝对行和与列和均至多 $e_N$，故其算子范数至多 $e_N$，$V_N$ 的最小奇异值至少 $1-e_N$。于是
+
+$$
+A_N=P_N-V_N\operatorname{diag}(m_j)V_N^*
+\preceq-\gamma_N I_\kappa.
+$$
+
+这个矩阵恰是合流观测
+
+$$
+A_N(j,l)=\frac{Y^{2N}}{((N-1)!)^2}
+\partial_z^{N-1}\partial_{\bar w}^{N-1}K(\zeta_j,\zeta_l).
+$$
+
+因 $N\ge2$，常数核 $a$ 被消去；合流矩阵本身还不是 $\kappa$ 个普通点值的矩阵。
+
+### 同一水平线上的互异普通点
+
+取非零实步长 $s$，置 $k=N-1$，每个中心用 $N$ 点：
+
+$$
+\begin{aligned}
+z_{j,l}&=p_j+ls+iY,\quad 0\le l\le k,&
+C_{j,l}&=\frac{(iY)^N(-1)^l\binom{k}{l}}{k!s^k},\\
+f_{j,s}(\lambda)&=\sum_{l=0}^k\frac{C_{j,l}}{z_{j,l}-\lambda}
+=\frac{(iY)^N}{\prod_{l=0}^k(\zeta_j+ls-\lambda)}.
+\end{aligned}
+$$
+
+最后的恒等式可在乘去全部分母后验证：在 $\lambda=\zeta_j+ls$，剩余分母乘积为 $(-1)^ll!(k-l)!s^k$，两侧分子相等。分子次数至多 $k$，而验证点有 $k+1$ 个，故恒等。又有 $\sum_lC_{j,l}=0$，所以常数核在有限差分中已精确消失。
+
+将系数放入互不重叠的行块，得到 $\kappa\times\kappa N$ 矩阵 $C$。普通采样矩阵 $K_s$ 的压缩 $A_{N,s}=CK_sC^*$ 恰为 $f_{j,s}$ 的有号 Gram 矩阵。为控制误差，置
+
+$$
+\begin{aligned}
+g_j(\lambda)&=\frac{Y}{|\zeta_j-\lambda|},&
+D_j&=B_j+\sum_l\frac{m_lY^2}{(p_l-p_j)^2+Y^2},\\
+D&=\sum_jD_j,&\eta&=\frac{N(N-1)|s|}{2Y}.
+\end{aligned}
+$$
+
+所有平移分母的模至少为 $Y$，故 $|f_{j,s}|,|f_j|\le g_j$。逐项相减其余 $N-1$ 个倒数因子，利用
+
+$$
+\left|\frac1{d+ls}-\frac1d\right|
+\le\frac{l|s|}{Y|d|},\quad d=\zeta_j-\lambda,
+\qquad |f_{j,s}-f_j|\le\eta g_j,
+$$
+
+得到每个 Gram 乘积的差至多 $2\eta g_jg_l$。对正负支撑的总变差测度使用 Cauchy–Schwarz，不遗漏任何正尾部，便有
+
+$$
+\begin{aligned}
+|v^*(A_{N,s}-A_N)v|
+&\le2\eta\left(\sum_j|v_j|\sqrt{D_j}\right)^2
+\le2\eta D\|v\|_2^2,\\
+\|A_{N,s}-A_N\|_2&\le\frac{N(N-1)|s|D}{Y}=:E_s.
+\end{aligned}
+$$
+
+同一可和控制也允许上述无穷 Gram 和的重排。取 $E_s<\gamma_N$；若 $\kappa>1$，还取 $|s|<\min_{j\ne l}|p_j-p_l|/(2N)$，使不同点块互不相交。块内由 $s\ne0$ 保证互异。所有 $\kappa N$ 点的虚部都**恰为 $Y$**，且
+
+$$
+CK_sC^*\preceq-\Gamma I_\kappa,\qquad
+\Gamma=\gamma_N-E_s>0.
+$$
+
+因此 $C^*$ 为单射，其像是 $K_s$ 的 $\kappa$ 维负子空间。另一方面，每个普通矩阵均为半正定形式减去秩至多 $\kappa$ 的形式，负方向至多 $\kappa$ 个。故此无噪声矩阵恰有 $\kappa$ 个负特征值，单条固定水平线上的最大负指数也等于 $\kappa$。这是充分的 $\kappa N$ 点方案，不是最少点数结论；在亚纯典范商中，$m_j$ 是正整数极点深度；它改变权重，不增加独立支撑列。
+
+### 精度代价、严格端点与规范边界
+
+若普通矩阵的 Hermitian 误差逐项至多 $\epsilon$，每行系数的绝对和为
+
+$$
+L_{N,s}=\sum_l|C_{j,l}|
+=\frac{Y^N2^{N-1}}{(N-1)!|s|^{N-1}}.
+$$
+
+压缩误差的每项至多 $\epsilon L_{N,s}^2$，算子范数至多 $\kappa\epsilon L_{N,s}^2$。因此
+
+$$
+\kappa\epsilon L_{N,s}^2<\Gamma
+$$
+
+保留至少 $\kappa$ 个负方向。任意噪声可在其余模式上产生额外负号，所以带噪矩阵不承诺负指数恰为 $\kappa$。缩小 $|s|$ 改善差分误差却放大采集噪声；固定高度下的定性恢复不等于统一稳定的有限测量算法。极点中心、分离量、完整质量界与负权重均是输入，不是此论证从未知响应中自动取得的数据。
+
+一个完整无穷尾部的例子是 $p=0,m=Y=1$，正原子在 $\lambda_n=10n$，权重均为一。由 $n^{-2}\le[n(n-1)]^{-1}$（$n\ge2$）及望远镜求和，$\sum_{n\ge1}n^{-2}\le2$，故可取 $B=1/50$、$\delta=10$、$q=1/101$；$N=2$ 已给出 $\gamma_N=1-1/5050>0$。
+
+阶数不能脱离正质量。只取一个负原子 $-m$ 位于 $p$、一个正原子 $M$ 位于 $p+d$（$d\ne0$），并令 $a=0$。此时
+
+$$
+q=\frac{Y^2}{d^2+Y^2},\qquad
+J_N=-m+Mq^N.
+$$
+
+在 $M=mq^{-N}$ 时能量恰为零，严格裕量不可改为非严格条件。任给截止阶 $N_0$，取 $M\ge mq^{-N_0}$ 就让截至该阶的所有对角峰值能量非负，尽管负原子仍在。这只否定此峰值检验的不依赖质量的阶数界，不声称完整混合射流矩阵或所有小规模普通矩阵均为正。
+
+零自由因子也受约束。$F(z)=e^{z^2}$ 无极点，但 $h=-F'/F=-2z$ 给出 $K=-2$，每条水平线上都有一个负方向；它不满足 $a\ge0$。实线性指数因子只改变可相消的实常数 $b$，二次指数则会改变 $a$。故不能把任意规范所生的负号都归给极点。
+
+**无限极点集可以呈指数级微弱响应。** 上述证书不能去掉有限 $\kappa$ 假设及已取得的间隔、质量界。一个完整的手工反例是
+
+$$
+F_\omega(z)=\frac{\cos(\omega z)-1/2}{\cos(\omega z)+1/2},\qquad
+h_\omega=-\frac{F_\omega'}{F_\omega},\qquad \omega>0.
+$$
+
+令 $\delta=\pi/(3\omega)$，其零点为 $\delta(6n\pm1)$，极点为 $\delta(6n\pm2)$，$n\in\mathbb Z$。它们均为实数、单重且互不重合：非实点处的余弦若为实数，其模必大于一；这些实根处的正弦则不为零。将标准增长阶为一的整函数的 Hadamard 因子按相反根配对，指数项抵消；偶性去掉剩余的一次指数。$F_\omega(0)=1/3$ 固定常数。因此这是没有非常数无零规范因子的典范商。其完整核在零点处带正单位质量，在极点处带负单位质量，并保留原实轴分母。倒数平方可和性保证配对对数导数与核差分合法。
+
+对 $q=e^{i\omega z}$，直接求导得到
+
+$$
+\begin{aligned}
+h_\omega(z)&=\frac{2i\omega q(1-q^2)}{1+q^2+q^4},\\
+\sup_{\operatorname{Im}z\ge Y}|h_\omega(z)|&\le\frac{40}{11}\omega e^{-\omega Y},\\
+\sup_{\operatorname{Im}z,\operatorname{Im}w\ge Y}|K_\omega(z,w)|&\le\frac{40}{11}\frac{\omega}{Y}e^{-\omega Y}.
+\end{aligned}
+$$
+
+这里 $Y>0$ 且 $\omega Y\ge\log2$。事实上，$|q|\le1/2$ 给出 $|1+q^2+q^4|\ge11/16$ 与 $|1-q^2|\le5/4$；核界再用 $|z-\bar w|\ge2Y$。这些界覆盖该直线上方的所有实中心与所有点对，包含整个无限除子。
+
+然而，对任意互异整数 $n_j$，令 $x_j=(2n_j+1)\pi/\omega$、$z_j=x_j+iY$。写 $r=e^{-\omega Y}$，则
+
+$$
+\begin{aligned}
+b&=\frac{2\omega r(1-r^2)}{1+r^2+r^4}>0,\\
+h_\omega(z_j)&=-ib,\qquad K_\omega(z_j,z_k)=-bP_{jk},\\
+P_{jk}&=\frac{2i}{x_j-x_k+2iY}.
+\end{aligned}
+$$
+
+矩阵 $P$ 严格正定：$P_{jk}=2\int_0^\infty e^{itz_j}\overline{e^{itz_k}}\,dt$，零 Gram 范数会迫使一个有限指数多项式恒为零。在 $t=0$ 处从零阶到点数减一阶的导数给出互异 $x_j$ 上可逆的 Vandermonde 系统。因此，同一条直线上存在任意大的严格负定点组。相反，格点 $x_j=2n_j\pi/\omega$ 给出 $h_\omega(z_j)=+ib$ 与 $K_\omega=+bP$：整个正相位格点集的每个有限点组均通过。平移半个周期即可反转惯性。这个格点集的 Blaschke 和收敛，并非唯一性结果使用的非 Blaschke 采样集。
+
+对每个固定 $Y>0$ 及 $h,K$ 各自任意给定的正绝对误差容限，取充分大的 $\omega$，同一个中点记录 $(h_\omega/2,K_\omega/2)$ 就能同时符合这个无限指标模型与零响应模型。该记录在整个允许半平面上仍满足精确差商恒等式。因此，在这个不受上述限制的类别中，确定性有界噪声未必允许一致检测指标。反例随容限选择；每个固定成员都能在充分精度下区分。当 $\omega$ 增大时，间隔 $\delta$ 缩小，加权除子质量也没有统一界。它既不反驳带有已取得输入的有限 $\kappa$ 证书，也不反驳允许采样点逼近实除子的恢复，更不涉及独立随机噪声与平均化。
+
+
+用于实际自对偶完备商之前，必须另证上述有号典范恒等式、实归一化、完整因子与实支撑条件，包括所需的伽马及平凡因子；正诱导通道或狄利克雷 GRH 不提供这些输入。本段没有证明实际 Artin 极点、Artin 全纯性、一般 Hecke／Dedekind／Artin GRH 或实际零点单重性，也不供应独立 RH 证明。回到正权重配对乘积，下面讨论的则是无穷精确读数何时确定全部重数。
 
 ## 无穷精确读数何时确定全部重数 {#sec-appm-infinite-pick-uniqueness}
 
