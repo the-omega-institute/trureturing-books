@@ -1,6 +1,6 @@
 # Pick inertia and multiplicity recovery at heat collisions
 
-The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing exact-cubic one-sample identification and its noise limits with exact-quartic spatial and temporal sampling thresholds and the precise resonance of a designed two-time bank. Every argument is a manual derivation.
+The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing exact-cubic one-sample identification and its noise limits with exact-quartic spatial and temporal sampling thresholds, the precise resonance of a designed two-time bank, and its elimination by three prescribed times. Every argument is a manual derivation.
 
 ## Two moving probes and the local heat model {#sec-appm-heat-pick-collisions}
 
@@ -829,4 +829,61 @@ $$
 
 for all sufficiently small $|u|$, since $c<0$. Thus it has three distinct real roots. Also $r(c)\ne0$, since $Q(-103/13)=-75060/169\ne0$, so zero is not one of these cubic roots. This supplies valid simple/double counterexamples at the very same two designed times. The nonresonance criterion and exact exceptional fibers complement the universal four-probe theorem; they provide neither a uniform two-probe guarantee nor a positive noise margin, actual $\Xi$ multiplicity result, or independent arithmetic RH proof.
 
-Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee; for exact quartics, varying heights at one fixed time or varying times at one fixed height both have universal threshold four. These use different information from the three-sample moving-time limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
+**Three prescribed equally spaced times eliminate resonance: a manual derivation.** The two-time resonance leaves a concrete question: does adding a third prescribed time restore uniqueness? Fix arbitrary $y>0$ and $\delta>0$, and read the full complex values at the same probe at $\tau=\delta,2\delta,3\delta$. For any two real polynomials of exact degree four with a known initial zero at the origin, valid matching readings at all three times force the polynomials to be proportional, hence to have the same initial multiplicity. Initial real-rootedness is unnecessary.
+
+Divide by their nonzero leading coefficients, retain the preceding $f,g,P_f,W,R,I$, and put $s=y^2>0$. The three imaginary parts vanish, while
+
+$$
+I(3\delta)-2I(2\delta)+I(\delta)=48\delta^2v,
+$$
+
+so $v=0$. Thus $R=\alpha u+\beta w$, with the coefficient polynomials expanded above. Set
+
+$$
+\begin{aligned}
+E_2&=w+(c+3s+36\delta)u,\\
+E_1&=(c+6s)w-(3s^2+396\delta^2)u.
+\end{aligned}
+$$
+
+Direct subtraction gives
+
+$$
+\begin{aligned}
+R(3\delta)-2R(2\delta)+R(\delta)&=-24\delta^2E_2,\\
+R(2\delta)-R(\delta)&=-36\delta^2E_2-2\delta E_1.
+\end{aligned}
+$$
+
+Both left sides vanish, giving $E_2=E_1=0$ successively. The decisive elimination identity is
+
+$$
+\begin{aligned}
+(c+6s)E_2-E_1&=M(c,s,\delta)u,\\
+M(c,s,\delta)&=c^2+(9s+36\delta)c+21s^2+216s\delta+396\delta^2\\
+&=\left(c+\frac{9s+36\delta}{2}\right)^2
++\frac{3s^2+216s\delta+288\delta^2}{4}>0.
+\end{aligned}
+$$
+
+Strict positivity uses $s,\delta>0$, so $u=0$, and then $E_2=0$ gives $w=0$. Together with $v=0$, this proves equality of the monic polynomials; no unknown coefficient was divided out. At $y=\delta=1$, the positive multiplier is $(c+45/2)^2+507/4$, so time three excludes both resonance fibers of times one and two.
+
+This also gives exact reconstruction. Given the true valid readings $h_j$, split $\partial_zP_g(j\delta,iy)+h_jP_g(j\delta,iy)=0$ into six real affine equations in the three monic coefficients. The true polynomial supplies a solution. Cross multiplication of any candidate solution with the true nonzero denominator gives the same three Wronskian zeros, without assuming candidate denominators are nonzero. Thus the same elimination forces the candidate to equal the true solution, and the affine system has exactly one solution, whose denominators are valid as well. This is algebraic uniqueness, with no numerical conditioning guarantee.
+
+Valid readings still have to be acquired. For example, at $y=\delta=1$, the initially real-rooted $f=z^4-z^2$ has $P_f(1,i)=0$, so the prescribed bank is not free of poles throughout the class. Exact reconstruction also supplies no uniform positive noise margin. At the same bank, put
+
+$$
+f_0=z^2(z^2-7),\qquad f_\epsilon=z(z+\epsilon)(z^2-7),\qquad 0<\epsilon<1.
+$$
+
+Both are initially real-rooted, with zero orders two and one at the origin. At the three times, the former has observed values $A_j=(-6,4,38)_j$; the latter has the same nonzero real parts and imaginary parts $\epsilon(6j-8)$. Their Wronskian values are respectively $(-12,-128,-844)\epsilon$, so
+
+$$
+|h_\epsilon(j,i)-h_0(j,i)|
+=\frac{|W(j,i)|}{|P_{f_\epsilon}(j,i)P_{f_0}(j,i)|}
+\le\frac{|W(j,i)|}{A_j^2}\le8\epsilon,\qquad j=1,2,3.
+$$
+
+For any noise radius $\eta>0$, choose $0<\epsilon<\min(1,\eta/4)$. The midpoint of each pair of readings lies inside both error disks of radius $\eta$. Thus three exact readings reconstruct the coefficients but cannot distinguish simple from double zeros under uniform positive noise. This successful prescribed three-time bank is consistent with the four-time threshold quantified over every valid bank; it neither proves success for all three-time banks nor determines the minimum for designed or adaptive sampling.
+
+Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee; for exact quartics, varying heights at one fixed time or varying times at one fixed height both have universal threshold four, while valid full readings at three prescribed equally spaced times already recover the normalized polynomial. These use different information from the three-sample moving-time limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
