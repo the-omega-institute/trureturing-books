@@ -332,3 +332,62 @@ An adaptive policy reads the first prefix. Outside the two regions, the compleme
 The scalar edges $(1,1),(3,2),(10,3)$ each have normalized gap below $1852$ throughout the band. With capacity factors $p_1+p_2$ on the left and $p_1$ on the right, their endpoints are disjoint and can carry $p_1^2,p_1p_2,(p_1+p_2)p_{10}$ respectively. Writing $S_j=\gamma_j^2+1/4$, the two nontrivial capacity comparisons are $S_1+S_2>S_3$ and $(S_1+S_2)S_3<S_2S_{10}$. The widened Platt ordinate intervals verify both inequalities and give $(p_1+p_2)p_{10}/2>0.0027$. Hence the adaptive policy improves on the entire family above by more than $0.0027$ in the short-arc limit. [First ten Platt ordinates](https://www.lmfdb.org/zeros/zeta/list?N=1&limit=10&format=plain)
 
 A lower bound on the unrestricted value keeps the full two-read continuation. For any budget $N\ge2$, couple a mass $J_L$ of the first draws along joint edges. On that mass, fix a common report at each address and use it on every read of the first draw. Conditional on any matched pair, the two routes still have equal weights and the fresh samples have their original independent law. Simulating all reads of the first draw leaves at most $N-1$ reads on fresh samples. The adversary can use a separate continuation for each pair, obtaining $V_L^{(N)}\ge J_LV_L^{(N-1)}$. This argument also applies by taking finite joint flows with masses approaching $J_L$. In particular the third-plateau unrestricted three-read risk is bounded below by $(p_1+p_3)[F_L(U,p_1)+p_3]/2+O(r_L)$.
+
+## Fixed endpoints, clock imbalance and relative transport {#ou-right-corner-holonomy-clock-fiber}
+
+`MODEL / ARGUED` Work on the unit round spinor sphere $S^3$. Fix signed endpoints $P,R$ with $c=P\cdot R\in(0,1)$, and a positive acute right join through $Q$. Write $u=P\cdot Q=\cos a$, $v=Q\cdot R=\cos b$. Orthogonality at $Q$ gives $uv=c$. In the logarithmic overlap calibration $A=-K\log u$, $B=-K\log v$ with $K>0$, the direct and broken clock totals coincide at $S=-K\log c=A+B$. Every positive split of this fixed total is possible with continuous geometric waypoints. To see it, put $e=(R-cP)/\sqrt{1-c^2}$ and choose any unit $w$ perpendicular to $P,R$. For the desired $u,v$ define
+
+$$
+Q=uP+\frac{v(1-u^2)}{\sqrt{1-c^2}}e
++\sqrt{\frac{(1-u^2)(1-v^2)}{1-c^2}}\,w .
+$$
+
+Its norm is one and its two endpoint inner products are $u,v$. The tangent dot product at $Q$ is proportional to $c-uv=0$. Thus all positive time splits are attained with the same fixed endpoints by this calibration. Conversely the endpoint inner products determine the two displayed in-plane coefficients, leaving precisely the choice of $w$ on the transverse unit circle.
+
+The relative round parallel transport has principal rotation angle $\mathcal E$ equal to the spherical excess of the right triangle in the totally geodesic two-sphere spanned by $P,Q,R$. Let $\delta=|A-B|$. Then
+
+$$
+\boxed{\displaystyle
+\cos\mathcal E=\frac{u+v}{1+c}
+=\frac{\cosh(\delta/(2K))}{\cosh(S/(2K))}.}
+$$
+
+Indeed the right spherical triangle gives $\tan(\mathcal E/2)=\tan(a/2)\tan(b/2)$, so its square is $(1-u)(1-v)/((1+u)(1+v))$. The cosine of twice the arctangent yields $(u+v)/(1+uv)$. Substituting the exponential overlaps gives the hyperbolic expression. This uses the round holonomy calibration of the preceding sections. In particular the relative angle is strictly positive for positive legs and is largest for equal legs.
+
+Given the endpoints and the relative transport angle, the unordered pair of overlaps is the root pair of $X^2-(1+c)\cos\mathcal E\,X+c=0$. Equivalently the inner signed-clock radius is
+$$
+\delta=2K\operatorname{arcosh}\!\bigl(\cos\mathcal E\cosh(S/(2K))\bigr).
+$$
+Viewing relative transport as a rotation at $P$, it fixes the normal to the plane $\operatorname{span}(e,w)\subset T_PS^3$. The rotation on that plane has angle $\mathcal E$ with sign fixed by the chosen orientation of the loop. Its action on $e$ is $\cos\mathcal E\,e\pm\sin\mathcal E\,w$. Thus the full oriented relative transport recovers $w$ through the nonzero sine. The sign is fixed for all positive splits with that orientation, by continuity without degeneracy. The two possible orders of the root pair then give the only possible intermediate points, coalescing for equal legs. Recording the first leg's length resolves the order.
+
+The inverse has sharp square-root sensitivity at the equal-leg configuration. For two possible imbalances $\delta_1,\delta_2$, at the same total,
+$$
+|\delta_1-\delta_2|
+\le 2K\sqrt{2\cosh(S/(2K))\,|\cos\mathcal E_1-\cos\mathcal E_2|}.
+$$
+This follows from $\cosh x-\cosh y\ge(x^2-y^2)/2\ge(x-y)^2/2$ for $x\ge y\ge0$. At $\delta=0$ the change of cosine is asymptotic to $\delta^2/(8K^2\cosh(S/(2K)))$, so the exponent $1/2$ is sharp. On $\delta\ge\delta_0>0$ the inverse is Lipschitz with constant $2K\cosh(S/(2K))/\sinh(\delta_0/(2K))$ in the cosine variable.
+
+If one also fixes the total angular length $L=a+b$ at constant arc-length speed, its compatibility with the endpoint enforces
+$$
+\cos(a-b)=2c-\cos L,\qquad
+\arccos c<L\le2\arccos\sqrt c .
+$$
+The lower inequality is the strict geodesic triangle inequality. The upper bound follows from $2c-\cos L\le1$, attained by equal lengths. Every intervening value occurs by continuity of the positive splits, with $L\to\arccos c$ at a vanishing leg. Thus imposing this additional measured total fixes the unordered angular and logarithmic lengths. If only the logarithmic total is held fixed, each imbalance $0\le\delta<S$ is possible. Combined with the [signed native spin preparation](appendix-a-observed-clock-composition.md#ou-signed-clock-stochastic-order), any broken-law even increment distribution supported in $[-S,S]$ can be obtained at the same endpoints when the corner is a continuous waypoint and the sign gate is mounted independently. At the radius $S$ one uses an aligned sign gate with positive legs.
+
+### Finite waypoint orbits give a finite prime-mean inverse {#ou-fixed-orbit-finite-prime-inverse}
+
+If the intermediate point must belong to the fixed start's orbit under products of native Hurwitz letters, the allowed waypoint set is finite because every product is a bilateral Hurwitz action. This restricts the possible imbalances to a finite catalogue. The aligned branch adds the outer total radius. Let $r_1,\ldots,r_N$ be the distinct known radii, all in $[0,h]$ with $h<\log(3/2)/2$. The unknown even law is $\sum_i p_i U_{r_i}$. First, $N$ sufficiently narrow prime-two means suffice to identify all weights. Use the normalized inverse-variance probes from the finite-mean theorem, with $j=J,J+1,\ldots,J+N-1$. Put $y_i=\exp(-r_i^2/h^2)$, $a_*=e^{-1}$, $b_*=\exp[-(\log(3/2)/h-1)^2]<a_*$ and $w_2=\log2/\sqrt2$. The response matrix has entries
+
+$$
+C_{k,i}=w_2y_i^{J+k}+E_{k,i},\qquad |E_{k,i}|\le C_0 b_*^{J+k-1},\qquad 0\le k<N .
+$$
+
+The remainder follows by the separated prime branches and the uniformly finite first weighted moment of their pushforward. Divide each column by $w_2y_i^J$. The resultant matrix converges to the Vandermonde $V_{k,i}=y_i^k$, since the error entries are bounded by $C_1(b_*/a_*)^{J-1}$. Distinct radii give distinct $y_i$, hence invertibility for sufficiently large $J$. More explicitly for $N\ge2$ put $\Delta_y=\min_{i\ne j}|y_i-y_j|$. Lagrange interpolation bounds $\|V^{-1}\|_\infty\le(2/\Delta_y)^{N-1}$, because each row is the coefficient vector of a Lagrange basis polynomial with monomial coefficient sum bounded by the product of $(1+y_j)/|y_i-y_j|$. Choose $J$ such that $NC_1(b_*/a_*)^{J-1}(2/\Delta_y)^{N-1}\le1/2$. A Neumann series then gives
+
+$$
+\|C^{-1}\|_\infty\le\frac{2}{w_2a_*^J}(2/\Delta_y)^{N-1}.
+$$
+
+For one radius its weight is already fixed by probability normalization. For larger catalogues this yields an explicit finite-data error bound on the weights. This argument keeps all prime-power contributions, including reflected centers. The conditioning depends on the known radii and the required variance scale. [Normalized prime-mean design](appendix-a-native-observer-prime-residues.md#native-prime-finite-mean-matching-upper)
+
+Probability normalization removes one query, giving the sharp exact count $N-1$ in the unrestricted probability simplex on these radii. Order the $y_i$ so $y_N$ is the smallest and eliminate $p_N=1-\sum_{i<N}p_i$. Take $J,J+1,\ldots,J+N-2$. In the resulting square matrix of differences $C_{k,i}-C_{k,N}$, divide column $i<N$ by $w_2y_i^J$. Its target part is $y_i^k-(y_N/y_i)^Jy_N^k$, and the non-target errors again tend uniformly to zero. Since each $y_N/y_i<1$, the matrix tends to the Vandermonde on the remaining $N-1$ points, which is invertible. Conversely for any deterministic adaptive protocol using fewer than $N-1$ exact scalar means, run it on the uniform weights. The resulting transcript fixes its probe rows. There is a nonzero vector annihilating those rows and the all-ones normalization row, by dimension. Small positive and negative perturbations of the uniform weights along this vector stay in the simplex and produce the same sequential transcript. Thus no such protocol identifies every law on the catalogue.
