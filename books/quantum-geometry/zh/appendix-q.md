@@ -92,4 +92,63 @@ $$
 
 在严格超临界紧区间上，径向角向交换子及实际出射迹的末端控制给出 $\int_s^t\|P_{\ge R}V(r,s)\psi\|^2dr\le C R^{-1}\|\psi\|^2$。利用复合律的有限秩时间平均，得到紧传播及快于任意固定逆幂的奇异值衰减。经严格超临界子区间作复合，可将这些性质推广到终点严格超临界的跨临界时间对。因此任意正交归一初态序列 $\psi_j$ 均有 $\|V(t,s)\psi_j\|\to0$，包括临界或亚临界源时刻的 Hermite 初态。下移变分传播子在这些时间对上按算符范数及任意正指数 Schatten 类收敛，包括源时刻恰为临界时刻的情况。实有限硬截断保持范数，对有正范数亏损的初态仅产生弱极限。结论适用于短漂移区间内的实际单站波四次模型，耦合多模的出射定义域和边界平衡仍需研究。 [占据平滑与紧性](https://github.com/the-omega-institute/trureturing-experiments/blob/8682e1a26ae6b900aa6c6e64fd30da865ec663be/experiments/quantum-geometry/radiation-compact-outgoing-evolution/README.md) · [Schatten 收敛](https://github.com/the-omega-institute/trureturing-experiments/blob/bcfadc5710a188a41f1e775d7b74492be9a61f84/experiments/quantum-geometry/radiation-shift-schatten-convergence/README.md)
 
-波数 $1$ 和 $2$ 的实际双站波由 Fourier 三角关系 $1+1=2$ 产生非零三次耦合。令 $X=t^2$，四次主符号在两组振幅中的表达式为 $F_4=f_X(A_1,W_1)+f_{4X}(A_2,W_2)+M$。精确有理数证书在亚临界区和临界点证明混合块满足 $M\le0$ 或 $4f_X f_{4X}-M^2>0$。因此第一次失去负椭圆性恰在 $X_c=\zeta/4$，其中 $\zeta$ 是单模判别式的第一个根。该临界点唯一的射影零点是仅第二模非零的重复特征方向。在 $0.02745\le X\le0.02746$ 内，归一化的主符号时间导数 $(\mathcal L-200)F_4$ 在每个非零振幅方向严格为正。取解析时间坐标 $d\tau/dt=(t/t_*)^{200}$ 并加上标量能量项，得到控制总占据数平方的正型导数。因此实际耦合双模在总占据硬截断下的整个实 Galerkin 序列具有唯一联合弱极限，在几乎每个中间时刻对所有有序端点满足复合律。双模出射图定义域、逐点范数平衡和紧性仍是开放问题。 [实际耦合站波与精确漂移](https://github.com/the-omega-institute/trureturing-experiments/blob/e7a7c0e4e949e9ef99af357225b099f3849e362d/experiments/quantum-geometry/radiation-two-standing-drift/README.md)
+波数 $1$ 和 $2$ 的实际双站波由 Fourier 三角关系 $1+1=2$ 产生非零三次耦合。令 $X=t^2$，四次主符号在两组振幅中的表达式为 $F_4=f_X(A_1,W_1)+f_{4X}(A_2,W_2)+M$。精确有理数证书在亚临界区和临界点证明混合块满足 $M\le0$ 或 $4f_X f_{4X}-M^2>0$。因此第一次失去负椭圆性恰在 $X_c=\zeta/4$，其中 $\zeta$ 是单模判别式的第一个根。该临界点唯一的射影零点是仅第二模非零的重复特征方向。在 $0.02745\le X\le0.02746$ 内，归一化的主符号时间导数 $(\mathcal L-200)F_4$ 在每个非零振幅方向严格为正。取解析时间坐标 $d\tau/dt=(t/t_*)^{200}$ 并加上标量能量项，得到控制总占据数平方的正型导数。因此实际耦合双模在总占据硬截断下的整个实 Galerkin 序列具有唯一联合弱极限，在几乎每个中间时刻对所有有序端点满足复合律。下文的耦合边界几何与传播结果进一步加强了这一弱极限结论。 [实际耦合站波与精确漂移](https://github.com/the-omega-institute/trureturing-experiments/blob/e7a7c0e4e949e9ef99af357225b099f3849e362d/experiments/quantum-geometry/radiation-two-standing-drift/README.md)
+
+双模临界点的三个射影横向 Hessian 方向均严格为负，临界值随 $X$ 严格增大。解析的含参 Morse 标准形为 $\alpha(X)-|z|^2$，其中 $\alpha'(X_c)>0$。紧接临界点上方，完整射影特征集为光滑二球面，围成正号三球。取坐标 $R=A_2\ne0$、$z=(A_1,W_1)/R$ 与 $r=W_2/R$，除去正的物理因子，四次主符号为 $R^4G$。在归一化 Hamilton 时间内，特征方程给出
+$$
+r'=2z^{\mathsf T}M(X,r)z+4f_X(z),\qquad (\log|R|)'=G_r .
+$$
+除第二模的两个纯极点以外，斜率严格下降。非驻定射线从入射极点流向出射极点，两端均在有限 Hamilton 时间逃逸。横向物理振幅在逃逸处保持有界的对数旋转，各极点处关于 $\log|R|$ 的角频率大小为 $2\sqrt{\det M}/|G_r|$。包含三次耦合的完整冻结多项式具有局部定能量逃逸支，以及辛的渐近横向映射。 [临界 Morse 几何](https://github.com/the-omega-institute/trureturing-experiments/blob/90a24fd8fa4e928cd1d0632a077403cd2db1cdaa/experiments/quantum-geometry/radiation-two-standing-morse/README.md) · [特征射线与定能量逃逸](https://github.com/the-omega-institute/trureturing-experiments/blob/90f4774c3b83cac0c01d4fac1bdc8d4ff42461e0/experiments/quantum-geometry/radiation-two-standing-ray-flow/README.md) · [Lean 验证的射影斜率与积分 Lyapunov 估计](lean:D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow.projective_flow_lyapunov)
+
+乘积 Hermite 核上的冻结量子表达式具有两种符号的可数无穷亏指标。对每个纯出射或入射纵向单根斜率 $y$，令 $g=p_y(y)$。适当的横向线性正则变换将负定混合二次型对角化，得到振子基 $\phi_n$ 与包含标量低阶项的横向算符 $L$ 的实本征值 $\lambda_n$。任一纵向端 $\sigma$ 上的修正参考尾为
+$$
+\chi_\sigma e^{iyx^2/2}|x|^{-3/2-i\lambda_n/g}
+ \left(\phi_n+|x|^{-1}\psi_{n,\sigma}\right),\qquad
+\psi_{n,\sigma}=-\sigma(L-\lambda_n+ig)^{-1}R_1\phi_n .
+$$
+这里 $R_1$ 为纵向升一次项，包含三次 Wick 修正。逆半径项抵消不可平方积的微分残差。这些极大定义域参考向量的 Green 型为对角型，单端每个归一化通道的值为 $-ig$。第一振子的两个奇偶扇区各自均具有无穷的正负亏指标。 [冻结量子边界通道](https://github.com/the-omega-institute/trureturing-experiments/blob/f683478216180bccd15243360fabc5c838374a8e/experiments/quantum-geometry/radiation-two-standing-quantum-channels/README.md)
+
+冻结最小图定义域满足 $D_{\min}=D_{\max}\cap D(W)$，其中 $W=1+N_1+N_2$，在紧严格超临界区间上具有统一图估计 $\|Wu\|\le C(\|Au\|+\|u\|)$，其到体 Hilbert 空间的嵌入为紧嵌入。正边界通量商空间容许包含出射参考通道、排除入射通量的极大耗散扩张。取与 $1+n$ 成正比的截断半径可构造范数为 $O(1+n)$ 的图提升，对应的可数叠加由带权平方可和系数控制。三次一阶径向比较具有完整横向 Hilbert 迹，但其图范数不能控制实际算符的无界四次余项。 [最小图与耗散扩张](https://github.com/the-omega-institute/trureturing-experiments/blob/930ed845a93902d9051621b9dc3eb3a169ad942d/experiments/quantum-geometry/radiation-two-standing-minimal-graph/README.md) · [带权图提升](https://github.com/the-omega-institute/trureturing-experiments/blob/3c50a49fa1b0bbbd8d038ca962a197376d4841fa/experiments/quantum-geometry/radiation-two-standing-weighted-traces/README.md)
+
+在亚临界一侧，旋转正则坐标下的负四次主符号可与 $\epsilon x^4+x^2|Y|^2+|Y|^4$ 作双边比较，其中 $Y$ 为其余三个相空间坐标，$\epsilon\asymp t_c-t$。反 Wick 能量 $K=-H_{\rm rot}+L_0x^2+C_0$ 控制总占据数。包含三次耦合、Wick 及旋转联络项的交换子增长因子 $1+\epsilon^{-1/2}$ 在临界时刻附近可积。正逆传播具有互逆的强幺正端点。源时刻强连续性和几乎处处的中间时刻复合律给出对所有跨临界时间对成立的精确分解
+$$
+V(t,s)=V(t,t_c)U(t_c,s),\qquad s<t_c<t .
+$$
+故跨临界的正向范数亏损算符与临界源亏损算符幺正等价。 [耦合入射幺正端点](https://github.com/the-omega-institute/trureturing-experiments/blob/cbd57ddbae6365ec23985ddc5b9f4fcdcdb38c24/experiments/quantum-geometry/radiation-two-standing-incoming-endpoint/README.md)
+
+在固定物理正则坐标下，正时间漂移给出出射斜率 $y_o'<0$。移动横向算符包含二次相位变化产生的标量 $y_o'/2$。修正的移动参考尾具有 Hilbert 值的联合 Schrödinger 残差，且可作 Gaussian 衰减的解析下移。常数变易给出系数为 $a_j$ 的每个有限出射通道叠加的精确初始平方范数损失率 $g_o(s)\sum_j|a_j|^2$。短漂移区内从任意严格超临界源出发的正时长传播具有无穷秩正向亏损。反向构造则给出任意较早源与严格超临界终点之间的无穷秩伴随亏损，包括跨临界时间对。 [移动参考尾与无穷秩亏损](https://github.com/the-omega-institute/trureturing-experiments/blob/ceea3ecf7c1d98fac5200525a919a11d7b034216/experiments/quantum-geometry/radiation-two-standing-moving-loss/README.md)
+
+对每个固定 Hilbert 初态，下移的紧化相空间耗散测度集中于纯出射方向的两条反足射线。其缩放径向变量 $\delta R^2$ 具有指数律，速率由正的主符号时间导数和出射径向 Hamilton 速度决定。入射弱边界迹为零。各端 $\sigma$ 与横向振子指标 $n$ 的可数出射参考的动态 Green 分布为平方可积函数，且满足
+$$
+\sum_{n,\sigma}\frac{|B_{n,\sigma}(t)|^2}{g_o(t)}\,dt\le d\mu(t).
+$$
+每个通道在 $r=\delta x^2$ 中具有速率为 $\kappa=d_o/g_o$ 的指数径向密度，其中 $d_o=p_t(t,0,1,y_o)$。正散射作用量控制横向占据数及出射动量误差，排除耗散概率进入无限高横向模态。平方作用量与纵向 Hardy 恒等式进一步控制下移耗散振幅在紧缩放环带上的径向导数。 [通道耗散律](https://github.com/the-omega-institute/trureturing-experiments/blob/de720f5005374eca38c11442bafc31f82b145d78/experiments/quantum-geometry/radiation-coupled-mode-dissipation/README.md) · [横向紧性](https://github.com/the-omega-institute/trureturing-experiments/blob/a34236f4f5685a7f57943eee4d3c1a8e36ac2730/experiments/quantum-geometry/radiation-coupled-transverse-tightness/README.md) · [二阶矩](https://github.com/the-omega-institute/trureturing-experiments/blob/2021f8dbcfd443ca1063c8114191047e1db1876e/experiments/quantum-geometry/radiation-coupled-second-moment/README.md) · [Hardy 伸缩估计](https://github.com/the-omega-institute/trureturing-experiments/blob/d21c24a6b775f1f194c61dfad5492cc75e896716/experiments/quantum-geometry/radiation-coupled-hardy-dilation/README.md)
+
+可比较的下移在径向上相互对齐，但全纯比较族仍可有缓慢发散的时间相位。对实际演化，去除二次相位及横向对数相位后，在速度为 $g_o$ 的时间钟内，紧化径向 $\ell=x^{-2}/2$ 的主输运项化为 $i\partial_\ell$。利用完整下移方程的多项式导数权重和主部标量阻尼，时间频率估计排除了高频逃逸。结合径向导数和横向紧性，归一化耗散振幅强收敛。除去相位并纳入径向半密度后，通道极限为 $w_o B_{n,\sigma}(t)e^{-\kappa r/2}/(i\sqrt2g_o)$，其中 $w_o=(1+y_o^2)/2$。故上述迹不等式取等号。 [交叉下移对齐](https://github.com/the-omega-institute/trureturing-experiments/blob/e62a43c25b6bd42579c9a4bf2b12d8ee9296189b/experiments/quantum-geometry/radiation-cross-shift-alignment/README.md) · [时间紧性与迹等式](https://github.com/the-omega-institute/trureturing-experiments/blob/92518bc88765213af1ba3e120e3643d31578236f/experiments/quantum-geometry/radiation-coupled-trace-saturation/README.md)
+
+正出射位置流把半径 $L$ 外的时间积分质量限制在 $C/L^2$ 内。其导数下界及范数损失密度的一致可积性，将此积分界提升为紧严格超临界时间内的一致位置尾紧性。由局部紧性得到每个固定 Hilbert 初态在每个终点的解析下移强收敛。在入射分支、临界端点和第一次严格超临界邻域内，当终点严格超临界时，有序传播满足
+$$
+V(t,r)V(r,s)=V(t,s),\qquad
+\|V(t,s)\psi\|^2+\int_{\max(s,t_c)}^t\sum_{n,\sigma}\frac{|B_{n,\sigma}(v)|^2}{g_o(v)}\,dv=\|\psi\|^2.
+$$
+入射支到临界点保持范数。不变的负椭圆第一模平面仍有周期主 Hamilton 轨道，阻碍每个占据环带上的全局正逃逸交换子。公共出射图定义域仍是开放问题。混合椭圆周期射线给出了实际耦合传播的局部非紧性障碍。 [全终点收敛与范数平衡](https://github.com/the-omega-institute/trureturing-experiments/blob/61ad7893830954b3711822307831d559ea0ae9bc/experiments/quantum-geometry/radiation-coupled-all-target-closure/README.md) [耦合相空间耗散](https://github.com/the-omega-institute/trureturing-experiments/blob/2d98b62954e5729595636b57ffe56a03cb833a3f/experiments/quantum-geometry/radiation-two-standing-dissipation-profile/README.md) · [可数弱边界迹](https://github.com/the-omega-institute/trureturing-experiments/blob/b2a451e9d45977636e942016a3148c17fd1e8ede/experiments/quantum-geometry/radiation-two-standing-channel-traces/README.md)
+
+在紧严格超临界区间内，反转补偿后的生成元得到伴随演化与入射迹等式。令 $\mathcal R_j(s,t)=L^2((s,t);\ell^2(\mathbb N_0\times\{-1,1\}))$，取记录振幅 $B_{j,n,\sigma}/\sqrt{|g_j|}$。用补偿参考尾输入有限光滑入射记录并按稠密性延拓，得到幺正受驱动映射 $\mathcal H\oplus\mathcal R_i(s,t)\to\mathcal H\oplus\mathcal R_o(s,t)$。出射记录与终态体态的平方范数之和等于初态体态与输入记录的平方范数之和。Green 互易性给出其伴随后向受驱动映射，时间记录按中间时刻分割时满足复合律。临界端点处的反向迹仍需独立估计。对强连续的过去投影族、区间支撑记录、精确范数平衡与重启恒等式，抽象保范数时间记录扩张构成联合强连续的有序复合族。 [Lean 验证的连续记录复合律](lean:D5/S3/HilbertOperators/TimeStampedRecordCocycle.continuous_record_cocycle) · [物理时间记录](https://github.com/the-omega-institute/trureturing-experiments/blob/754546441569f08469a7bac75fff01ad9ffc24a7/experiments/quantum-geometry/radiation-coupled-physical-records/README.md)
+
+对于临界读数 $c$ 的源与后续终点 $b$，拼接严格区间的入射记录得到 $I_{c,b}$。可能的反向范数损失原子由下列正算符的二次型给出
+$$
+Q_c(b)=1-I_{c,b}^*I_{c,b}-V(b,c)V(b,c)^*\ge0.
+$$
+临界正向记录等距映射的正交补空间具有此算符作为体态压缩。若该空间非零，则 $r\downarrow c$ 时 $\|Q_c(r)\|\to1$，尽管 $Q_c(r)\to0$ 强收敛。可能的临界原子集中在归一化径向尺度零处。弱零入口轨迹的反占据数估计及修正纵向比较模型的量子鞍点逃逸判据约束了这一可能性。实际临界层的相空间紧性与 $Q_c$ 的消失仍是开放问题。 [临界反向原子](https://github.com/the-omega-institute/trureturing-experiments/blob/8c704f727f5c92f6f9563812ebd4233de602cd87/experiments/quantum-geometry/radiation-coupled-critical-record-defect/README.md) · [入口与鞍点估计](https://github.com/the-omega-institute/trureturing-experiments/blob/a32b1d96cd5a7743d499ccae4c57a9f07ce7b371/experiments/quantum-geometry/radiation-critical-saddle-uncertainty/README.md)
+
+通常的移动出射尾在临界时刻附近归一化后弱收敛至零，因为纵向对数相位发散。仅凭源时刻连续性仍无法决定临界源的正向亏损。对半线上的明确比较表达式 $\kappa t x^4-a\operatorname{Op}^w(x^2\xi^2)$，自相似变量 $t x^{4/3}$ 给出连续的临界逃逸参考与严格正的初始损失率。 [临界自相似比较](https://github.com/the-omega-institute/trureturing-experiments/blob/2530c93a121b85ce85b6b9f73bd65b8f3b0afe55/experiments/quantum-geometry/radiation-critical-selfsimilar-model/README.md) · [移动通道的连续性障碍](https://github.com/the-omega-institute/trureturing-experiments/blob/2530c93a121b85ce85b6b9f73bd65b8f3b0afe55/experiments/quantum-geometry/radiation-critical-selfsimilar-model/critical-source-obstruction.md)
+
+实际耦合模型也具有临界源逃逸波包。令 $\epsilon=R^{-2/3}$、$h=\epsilon^2$、$x=RX$、$\xi=R^{1/3}\Xi$，并在正漂移时间钟内取 $t-t_c=h\tau$。将瞬时横向本征值纳入标量 Hamilton 量，得到直至径向逃逸仍无焦散的精确特征。逆半径修正的分母保留纵向输运项，抵消余下的增长三次贡献。修正波包除以 $h$ 的 Schrödinger 残差在横向 Hilbert 范数下满足 $C\epsilon X^{-3/2}$ 界。沿特征输运的 Gaussian 衰减使这一残差在固定 $R$ 下随下移收敛。对支撑于互不相交纵向环带的归一化初态波包，短漂移区内每个固定严格超临界终点均满足
+$$
+\|V(t,t_c)\psi_{R,n}\|\le C_n R^{-2/3}.
+$$
+两个横向奇偶扇区的正向范数亏损算符均为无穷秩且本质范数为一。入射幺正分解将这一结论推广到漂移区内每个亚临界源。 [实际耦合临界源逃逸](https://github.com/the-omega-institute/trureturing-experiments/blob/4f9e213020c59d34301d5b2dfe41389a808a84f5/experiments/quantum-geometry/radiation-coupled-critical-packets/README.md)
+
+对固定跨临界时间对，令 $O$ 为相干出射记录映射。精确范数平衡给出 $O^*O+V^*V=1$。选取剩余范数平方可和的逃逸波包，即可对任意 $0<\epsilon<1$ 构造满足 $\|VE\|\le\epsilon$ 的闭无穷维编码嵌入 $E$。令 $A=OE$，相干记录解码滤波器 $D=\sqrt{1-\epsilon^2}(A^*A)^{-1}A^*$ 为收缩算符，且满足 $DA=\sqrt{1-\epsilon^2}\,1$。其带成功标记的精确恢复，对每个编码态均以 $1-\epsilon^2$ 的概率成功，并保存任意独立参考系的纠缠。带固定替代态的确定性解码具有至多 $2\epsilon^2$ 的联合迹范数误差。这里需要相干读取时间分辨振幅，实际探测器的实现仍是开放问题。 [逃逸量子编码与恢复](https://github.com/the-omega-institute/trureturing-experiments/blob/43b5f7392384fb1dc781536496ec56a9172814c0/experiments/quantum-geometry/radiation-escaping-record-code/README.md)
+
+在 (X=0.02746) 附近足够小的固定严格超临界区间，实际四次主符号具有负能混合周期射线，其半周反向返回的线性化为椭圆型且满足六阶非共振条件。纳入缩放后的三次、二次及排序项，时变 Gaussian 波束在 (h=R^{-2}) 时的物理余项为 (O(sqrt h))。对应的弱零单位初态序列的传播范数趋于一，故区间内 (|V(t,s)|_{mathrm{ess}}=1)。对每个严格超临界源时刻，利用径向紧化坐标 (ell=x^{-2}/2) 中的紧支撑脉冲输运补偿出射参考，可构造正交归一逃逸初态，满足 (|V(t,s)psi_R|le C R^{-2}(1+log R))，故 (|1-V^*V|_{mathrm{ess}}=1)。混合射线区间内的同一有序时间对同时具有这两种极限行为。 [混合周期射线与量子保留](https://github.com/the-omega-institute/trureturing-experiments/blob/c38dbbe828e81813aae4d1367f0684f153d716e3/experiments/quantum-geometry/radiation-first-plane-trapping/README.md) · [严格超临界源逃逸波包](https://github.com/the-omega-institute/trureturing-experiments/blob/ed0a1402f63d93c801d23fecd1b963fd2564fdb6/experiments/quantum-geometry/radiation-strict-outgoing-packets/README.md)
