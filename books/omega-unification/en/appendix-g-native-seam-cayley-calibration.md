@@ -855,3 +855,47 @@ $$
 The strict sign follows because $-u$ is the $K_p$-weighted average of $Q$ on $[y_1,y_2]$. The coefficient is strictly increasing, hence has a unique zero inside $(y_2,y_3)$. The perturbed difference divided by $b$ converges uniformly to it. For small nonzero $b$ the unique zero is interior and between $y_2+b$ and $y_3+b$, so the fitted profiles give a genuine broken route with precisely the same three observations as the direct route.
 
 In the two certified asymmetric root brackets, let $w=1/100$ and take $|b|\le w/4$ and seam latitude $t\in[\lambda_1-w/4,\lambda_1+w/4]$ around the native seam $\lambda_1$. The four offsets from $\lambda_1$ can be $-3w,-2w,-w,w$. The alias construction can instead use offsets $-2w,-w/8,w/8$. Interval arithmetic verifies the strict trigger guards, negative latitude and calibration margin for both mountings. These statements keep the endpoints and mounted angular great circle fixed and allow the join latitude and direction to vary within the local monotone route family.
+
+## Five readings with affine latitude calibration {#native-seam-affine-calibration}
+
+**MODEL / ARGUED / CERT.** Allow the actual latitude to be $y=\lambda_1+b+a(x-\lambda_1)$, with unknown gain $a>0$ and shift $b$. The decoded parity observation is $\theta(y)-\eta$ with a common reference offset $\eta$. Keep the known endpoints, movable seam and compact regular domain of the translation model. On either asymmetric mounting take $w=1/200$, $|b|\le w/4$, $9/10\le a\le11/10$, and seam latitude within $w/4$ of $\lambda_1$. Use nominal offsets $-4w,-3w,-2w,-w,2w$. The first four actual triggers lie before the seam, and the fifth lies after it. All lie strictly in the negative-latitude band $Y=\lambda_1+[-24/1000,13/1000]$. Five exact window means recover a genuine seam throughout the guarded calibration box. Four means cannot give uniform exact recovery, even if a deterministic strategy chooses subsequent latitudes from earlier means in this band. The parity-selected prime windows retain the paired real-ordinate representation with RH as input. [Translation and reference offsets](#native-seam-joint-bias)
+
+### Inverting the four incoming observations
+
+Write $A(y,p)=A_{[\lambda_0,y]}(p)$, $K=\partial_y A$, $P=\partial_p K$, $I=\partial_p A$, $G=1/K$ and $H=IG$. Primes denote latitude derivatives. Divide each row of the incoming Jacobian in $(p,b,a,\eta)$ by its positive $K$. It becomes the evaluation of $(H,1,x-\lambda_1,-G)$ at the four actual latitudes. The linear functions of $x$ span the same space as the linear functions of $y$. The certificate proves that $G''$ has fixed nonzero sign and $W=H'''G''-H''G'''>0$ over the whole band and the padded momentum interval. This last expression can be checked without the primitive $I$, since
+
+$$
+ W=(P''G+3P'G'+3PG'')G''-(P'G+2PG')G'''.
+$$
+
+A combination of $H,G,1,y$ with four distinct zeros would have a second derivative with two zeros. The strict increase of $H''/G''$ forces both coefficients of $H,G$ to vanish. The affine remainder must also vanish. This proves the local inverse and its Jacobian bound. The same interval cells certify $P<80$, $|G''|<8$ and $P'G+2PG'>30$. Hence for all $y,y_i\in Y$,
+
+$$
+ H''(y,p)-I(y_i,p)G''(y,p)>30-\frac{37}{1000}\,80\,8>0.
+$$
+
+For global uniqueness, fix the four incoming data $r_i$ after subtracting the known initial azimuth. At given $p$ obtain $y_i(p,\eta)$ from $A(y_i,p)=r_i+\eta$. All four inverse latitudes lie in $Y=[L,U]$ exactly on the interval $[A(L,p)-r_1,A(U,p)-r_4]$ of $\eta$. Its length is strictly increasing in $p$ because $P>0$. If two admissible candidate momenta $p_-<p_+$ exist, this interval has positive length throughout the interval between them and the four true trigger values are interior at the two candidates.
+
+Let $F_1=y_3-2y_2+y_1$. At any zero the three points are equally spaced. The derivatives $y_{i,\eta}=G(y_i,p)$ and $y_{i,p}=-H(y_i,p)$ imply that $F_{1,\eta}$ has the strict sign of $G''$ at every zero. Thus for fixed $p$ there is at most one zero. At the two admissible endpoints of $\eta$ the latitudes $y_1=L$ and $y_4=U$ are fixed, respectively. Along such a boundary, at any zero of $F_1$ its $p$-derivative is the second difference of $I(y_i,p)G-H$, with $i=1$ or $i=4$ fixed. The previous curvature bound makes that derivative negative. Therefore each boundary function can cross zero only downwards as $p$ increases. When $G''>0$ the left boundary is negative at $p_-$ and the right boundary positive at $p_+$. These signs persist to the right and left respectively. For $G''<0$ the two roles are interchanged. Hence $F_1=0$ has a unique smooth interior branch $\eta(p)$ from $p_-$ to $p_+$.
+
+Along that branch let $F_2=y_4-2y_3+y_2$. At any zero of $F_2$ all four latitudes are equally spaced. Let $D_1,D_2$ be the second differences on the first and second triples. Implicit differentiation gives
+
+$$
+ F_2'=(D_2G)\left(\frac{D_1H}{D_1G}-\frac{D_2H}{D_2G}\right).
+$$
+
+The two ratios differ by the four-row independence already proved. Their difference has fixed sign throughout the allowed ordered equally spaced configurations and momentum range by continuity on that connected domain. The sign of $D_2G$ is fixed as well. Thus every zero of $F_2$ along the branch crosses in the same direction, which precludes two candidate momenta. Equal momenta already force equal $\eta$ by uniqueness for $F_1$. Two inverse latitudes then recover $a,b$. The fifth observation fixes the outgoing momentum from the calibrated end. Compactness, global injectivity and the local Jacobian bounds give a Lipschitz inverse for the calibration and momenta. The unique genuine seam has error $O(\epsilon/d)$ for mean errors of size $\epsilon\le c d$ and seam deviation magnitude $d$, using the same slope estimate as in the translation model.
+
+### Four readings can coincide at distinct seams
+
+Fix four distinct trigger latitudes in the certified negative band at nominal calibration. In any open seam interval avoiding these latitudes with all triggers on one side, hold the sampled momentum and calibration parameters fixed while moving the seam. The total angle fixes the other momentum. In a mixed interval use $p,t$ as route parameters and determine the outgoing momentum from the total span. At the direct state $p=p_d$ the derivative column in $p$ has entries $I_i=I(y_i,p_d)$ for incoming triggers and $I(t)U_i/U(t)$ for outgoing triggers, with $U(y)=I(\lambda_2,p_d)-I(y,p_d)$ and $U_i=U(y_i)$. The latter formula follows by differentiating the endpoint constraint.
+
+After division by $K_i$, the three nuisance columns span the samples of $1,y,G$. Their one-dimensional annihilator has alternating nonzero weights from the signed three-row minors, since $G''$ has strict sign. Its value on the normalized route column is affine in $I(t)/U(t)$. In a one-versus-three split one of the two coefficients is a single nonzero term. In a two-versus-two split the incoming coefficient is the sum of the first two weighted values of $H$. If $D_{ijk}$ is the determinant of $(1,y,G)$ on rows $i,j,k$, then
+
+$$
+ D_{134}-D_{234}=(y_2-y_1)(G_4-G_3)-(y_4-y_3)(G_2-G_1).
+$$
+
+This has the strict sign of $G''$ by the ordered secant slopes. The absolute first weight is therefore smaller than the second. Since $0<H_1<H_2$ on the negative band, the incoming coefficient is nonzero. Thus the combined derivative in $p,b,a,\eta$ is nonsingular except at most one seam in any given mixed interval, as $I(t)/U(t)$ strictly increases. At an interior nonexceptional seam choose a sufficiently small genuine fold. The same derivative stays nonsingular, so the implicit function theorem allows the seam to move while those four parameters keep all four data fixed.
+
+For an adaptive deterministic strategy, feed its first three readings from the nominal direct path to fix its fourth trigger. Choose a nonexceptional seam for these positions. The nuisance derivative for the first three distinct positions has full row rank because the normalized columns are $1,y,G$, with strictly signed curvature of $G$. Repeated positions have the same condition. Adjust the nuisance parameters so a small genuine fold at the chosen seam preserves these first readings exactly. The fourth trigger is unchanged. The fixed-design construction at this fold gives a second fold with a different seam and the same complete transcript. All variables stay inside their admissible neighborhoods.
