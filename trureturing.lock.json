@@ -42796,6 +42796,14 @@
       "line": 279,
       "signature": "theorem EF_lit_zetaZeroConfig : Zeta23.EF.EF_lit zetaZeroConfig"
     },
+    "D5/S3/Weil/ZetaGamma/FormCore/LineFourier.angular_extended_plancherel": {
+      "module": "D5/S3/Weil/ZetaGamma/FormCore/LineFourier",
+      "name": "D5.S3.Weil.ZetaGamma.FormCore.LineFourier.angular_extended_plancherel",
+      "kind": "theorem",
+      "statement_id": "sha256:bcc487897c3c80b0c670c3d82424e1ade45664578f8763065405f96ddfd25689",
+      "line": 157,
+      "signature": "theorem angular_extended_plancherel {f : ℝ → ℂ} (hf₁ : Integrable f) (hf₂ : MemLp f 2) : (∫⁻ x : ℝ, ‖f x‖ₑ ^ 2) = ENNReal.ofReal (1 / (2 * Real.pi)) * ∫⁻ t : ℝ, ‖angularFourier f t‖ₑ ^ 2"
+    },
     "D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series": {
       "module": "D5/S3/Weil/ZetaGamma/GammaSeries",
       "name": "Zeta23.DigammaSeries.hasSum_digamma_series",
