@@ -25607,6 +25607,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/Subdivision/EdgeSubdivision.all_pos_edgeVertex_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Subdivision/EdgeSubdivision",
+      "name": "D5.S3.Quantum.AURICOmega.Subdivision.EdgeSubdivision.all_pos_edgeVertex_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5c0dbca1aadcecb9c9708b5f0c5f415f7837bc15634ee0b6221c9bb3cf192c3a",
+      "line": 255,
+      "signature": "theorem all_pos_edgeVertex_iff (lam : ℚ) : (∀ t : ℚ, 0 < t → EdgeVertex lam t) ↔ lam = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Subdivision/EdgeSubdivision.edgeVertex_num_den": {
+      "module": "D5/S3/Quantum/AURICOmega/Subdivision/EdgeSubdivision",
+      "name": "D5.S3.Quantum.AURICOmega.Subdivision.EdgeSubdivision.edgeVertex_num_den",
+      "kind": "theorem",
+      "statement_id": "sha256:5c0dbca1aadcecb9c9708b5f0c5f415f7837bc15634ee0b6221c9bb3cf192c3a",
+      "line": 135,
+      "signature": "theorem edgeVertex_num_den {lam t : ℚ} (h : EdgeVertex lam t) : Nat.Coprime t.den lam.den ∧ (lam.den : ℤ) ∣ t.num - t.den",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Subdivision/EdgeSubdivision.lt_of_edgeVertex": {
+      "module": "D5/S3/Quantum/AURICOmega/Subdivision/EdgeSubdivision",
+      "name": "D5.S3.Quantum.AURICOmega.Subdivision.EdgeSubdivision.lt_of_edgeVertex",
+      "kind": "theorem",
+      "statement_id": "sha256:5c0dbca1aadcecb9c9708b5f0c5f415f7837bc15634ee0b6221c9bb3cf192c3a",
+      "line": 51,
+      "signature": "theorem lt_of_edgeVertex {lam t : F} (hlam : 0 < lam) (h : EdgeVertex lam t) : (lam - 1) / lam < t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/TangentInvariantForms.conj_invariant_bilinear_eq_smul_inner": {
       "module": "D5/S3/Quantum/AURICOmega/TangentInvariantForms",
       "name": "D5.S3.Quantum.AURICOmega.TangentInvariantForms.conj_invariant_bilinear_eq_smul_inner",
