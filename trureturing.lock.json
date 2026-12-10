@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1e93b896732f317a0aa0525071baa675dc0a7dc5",
-  "pinned_at": "2026-12-10T22:46:28Z",
+  "commit": "c5dd18ca51062173954a758e0685acf406e24ca1",
+  "pinned_at": "2026-12-10T23:17:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18986,6 +18986,19 @@
       "statement_id": "sha256:c2f6b4aac1cc6e65b6215bf1875bbdffa4ce85348f66c4b310cc86df853eb675",
       "line": 98,
       "signature": "theorem original_meridians_commutant : fixedAlgebra addressMeridian = fixedAlgebra normalMove",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts.orbit_basis_with_multiplication": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.ParallelOperatorProducts.orbit_basis_with_multiplication",
+      "kind": "theorem",
+      "statement_id": "sha256:18f52ad0b47043be501a560d515b8106cb2c69e1a45bd6e614eb7477b5f1e50a",
+      "line": 103,
+      "signature": "theorem orbit_basis_with_multiplication : ∃ b : Module.Basis Orbit ℚ Parallel, (∀ q, (b q).val = orbital q) ∧ (∀ A B : Parallel, ∀ i j : Fin 2, ∀ d : Bool, b.repr (A*B) (i,j,d) = ∑ k : Fin 2, if d then b.repr A (i,k,true) * b.repr B (k,j,true) + 3 * b.repr A (i,k,false) * b.repr B (k,j,false) else b.repr A (i,k,true) * b.repr B (k,j,false) + b.repr A (i,k,false) * b.repr B (k,j,true) + 2 * b.repr A (i,k,false) * b.repr B (k,j,false))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
