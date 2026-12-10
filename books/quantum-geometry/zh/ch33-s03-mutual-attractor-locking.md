@@ -78,4 +78,32 @@
 
 对两个彼此反序响应的观察者，链长相等时的最迟拍数为 $2(m-r)$，链长不等时为 $2(m-r)+1$。若有两个不同的平衡点，观察者可以每拍交换各自的平衡点标签。若只有一个平衡点，有限拍后两人的标签必然一致。
 
+### 奇数条反序边
+
+反序响应有奇数条时，反转若干全序集的次序，可以把反序移到任意指定的一条边。其余各边都保序。相应的坐标反射与每一拍同步更新共轭。 [Lean 次序变换定理](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.odd_sign_reorientation)
+
+::: {.theorem #thm-odd-finite-chain-periods title="奇数条反序边下的周期状态" lean="D5/S1/FixedPoints/OddCyclicFiniteChains.period_spectrum"}
+设同步环有 $k$ 个位置，各处整圈返回映射的周期秩数相同，记为 $r$。若 $r$ 为奇数，存在最小周期为一的状态。若 $r\ge2$，$2k$ 的所有不整除 $k$ 的正约数都能成为最小周期。这两种情形给出全部最小周期。
+:::
+
+::: {.proof #pf-odd-finite-chain-periods}
+整圈返回映射反序，因此它的平方保序。有限全序集上保序映射的周期点恰为其不动点。所以整圈返回映射的周期秩，正是绕行两圈后的不动秩。沿边传递在相邻位置的周期秩之间给出双射。沿其余的边走完一圈，再撤销整圈返回映射，就得到逆映射。因此每个位置的周期秩数相同。
+
+整圈返回在这 $r$ 个有序秩位上按 $J(a)=r-1-a$ 反转。沿环对齐各处的秩位标签后，每拍将标签字串平移一格，并对经过反序边的标签施以 $J$。按 $w_{i+k}=J(w_i)$ 把字串延长一倍。最小拍周期就是固定这个延长字串的最小正位移。若它整除 $k$，每个标签都必须被 $J$ 固定。$r$ 为奇数时，这给出唯一的平衡点。若 $p$ 整除 $2k$ 而不整除 $k$，则 $k$ 模 $p$ 等于 $p/2$。取满足 $a\ne J(a)$ 的标签，重复由 $p/2$ 个 $a$ 和 $p/2$ 个 $J(a)$ 拼成的字块，其最小周期恰为 $p$。
+:::
+
+$r$ 为奇数时恰有一个平衡点，为偶数时没有平衡点。两个位置之间若只有一条反序边，非平衡的周期只能是四拍。若 $r=1$，每条轨道都会到达唯一平衡点。 [周期状态等价](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.periodic_iff_two_rounds) · [标签平移](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.periodic_word_tick) · [平衡点计数](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.equilibrium_count)
+
+::: {.theorem #thm-odd-finite-chain-sharp-lag title="奇数条反序边下的精确最迟拍数" lean="D5/S1/FixedPoints/OddCyclicFiniteChainsSharpness.synchronous_sharpness"}
+对任意给定的正链长，令 $m$ 为最小链长，$L$ 为连续大于 $m$ 的最长区段所含的位置数。对每个整数 $1\le r\le m$，存在一个恰有一条反序边的同步环，各处有 $r$ 个周期秩，并且某一初始状态恰在第 $k(m-r)+L$ 拍进入周期轨道。
+:::
+
+::: {.proof #pf-odd-finite-chain-sharp-lag}
+沿环跟随一个初始读数，它至多在 $L$ 拍后到达最短链。此后每隔 $k$ 拍再次到访，就是应用一次该处的返回映射。进入周期之前的这些秩位互异，至多有 $m-r$ 个。读数的周期性随后沿边传递。对每个初始读数应用此论证，就得到全局上界。 [Lean 上界定理](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.synchronous_acceptance)
+
+为达到等号，令 $h=m-r$，把 $r$ 个周期秩放在中间。把暂态秩 $u_0,u_1,\ldots,u_h$ 摆在它们两侧，偶数下标在下侧递增排列，奇数下标在上侧递减排列。从一条最长区段的起点出发。前 $L$ 个位置容得下全部秩位，其余位置省去 $u_h$。每条保序边保留标签。如果下一处省去了 $u_h$，便把它送到相邻的周期秩。进入起点的反序边反转全部周期秩，并把 $u_j$ 送到 $u_{j+1}$。若目标省去了这个标签，就用相同的端点规则。各边都保持指定的次序性质。
+
+从 $u_0$ 出发，读数走完 $h$ 圈再走 $L$ 拍，才首次到达周期秩。其他坐标可以从周期秩出发。当 $h=L=0$ 时，令全体坐标从周期秩出发，即达到零拍。反转选定全序集的次序，就能把上界和构造用于任意给定的奇数条反序边。
+:::
+
 ---
