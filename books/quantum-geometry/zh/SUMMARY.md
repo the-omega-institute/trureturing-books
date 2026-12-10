@@ -441,3 +441,4 @@
   - [P.1 可逆路由与干净查询](ch38-s01-s01-routing-and-query.md)
   - [P.2 物理记录轮廓与保真度极小输入](ch38-s01-s02-physical-profiles.md)
   - [P.3 带符号 Fourier 记录与地址解引用](ch38-s01-s03-signed-fourier-records.md)
+- [附录 Q 标记 ADM 辐射约束与临界量子动力学](appendix-q.md)

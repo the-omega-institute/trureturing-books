@@ -441,3 +441,4 @@
   - [P.1 Reversible routing and clean queries](ch38-s01-s01-routing-and-query.md)
   - [P.2 Physical record profiles and fidelity minimizers](ch38-s01-s02-physical-profiles.md)
   - [P.3 Signed Fourier records and address dereferencing](ch38-s01-s03-signed-fourier-records.md)
+- [Appendix Q Marked ADM Radiation Constraints and Critical Quantum Dynamics](appendix-q.md)
