@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "33cdb83b865de7d79fcb509856986d0bbdfbb47f",
-  "pinned_at": "2026-12-10T19:28:15Z",
+  "commit": "8679a507ca74dbf2d28cd6e5a982679cb0060fe9",
+  "pinned_at": "2026-12-10T20:15:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2679,6 +2679,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceUniformRatioCurvature.weighted_anchor_share_uniform_ratio_saturation_curvature": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceUniformRatioCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceUniformRatioCurvature.weighted_anchor_share_uniform_ratio_saturation_curvature",
+      "kind": "theorem",
+      "statement_id": "sha256:b337d3e51761f3be6d55ee6e61bfec1c0682b43e9392debb006cc95039520cf9",
+      "line": 812,
+      "signature": "theorem weighted_anchor_share_uniform_ratio_saturation_curvature {γ : ℝ} (hγ : 0 < γ) : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceWidth.weighted_anchor_share_gain_width": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceWidth",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceWidth.weighted_anchor_share_gain_width",
@@ -3109,7 +3122,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
       "kind": "theorem",
-      "statement_id": "sha256:9ba6bd1fd9a891cf72996dc91cc6a17e733840874e4f3b171b9f1cc7600f803d",
+      "statement_id": "sha256:c59cf9fff5f72c44c132a8a0de1b2e41562e450ee65801b46f4300ebe2d58b20",
       "line": 604,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
       "axioms": [
@@ -38365,8 +38378,8 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le",
       "kind": "theorem",
-      "statement_id": "sha256:54fadc5046f8bcb04fea60cf4c246c6858944a00dd89cf7d396cb4a2e1ff3201",
-      "line": 479,
+      "statement_id": "sha256:0efd45de81fcb35492fa9e5b5242c213a43bcddcc718afbca7047db82a99be83",
+      "line": 529,
       "signature": "theorem raw_product_bounded_rectangular_prefix_odd_le {m n : ℕ} (hm : 2 ≤ m) (hodd : Odd n) (B : Matrix (Fin m × Fin n) (Fin m × Fin n) ℝ) (hB : B.PosSemidef) (hbound : ∀ (x : Fin m → ℝ) (y : Fin n → ℝ), productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : (∑ a : Fin n, hB.isHermitian.eigenvalues₀ (Fin.castLE (show n ≤ Fintype.card (Fin m × Fin n) by simpa only [Fintype.card_prod, Fintype.card_fin, one_mul] using (Nat.mul_le_mul_right n (show 1 ≤ m by omega))) a)) ≤ ((n : ℝ) - 1) * (m : ℝ) + 1",
       "axioms": [
         "Classical.choice",
