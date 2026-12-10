@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "2882afff00aba75d4fbf75339d3ca237942c4588",
-  "pinned_at": "2026-12-10T16:59:39Z",
+  "pinned_at": "2026-12-10T17:28:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -20981,6 +20981,19 @@
       "statement_id": "sha256:4b8b0aae026d6ef51319e4cca92206cbea1d81a1be674e3a470474492ff0a13f",
       "line": 38,
       "signature": "theorem rayleigh_gap (e : HilbertBasis ℕ 𝕜 H) (k : ℕ) (w : ℕ → ℝ≥0∞) (a b : ℝ≥0) (hab : a ≤ b) (hk : w k = (a : ℝ≥0∞)) (htail : ∀ i, k < i → (b : ℝ≥0∞) ≤ w i) (f : H) (horth : ∀ i, i < k → ⟪e i, f⟫_𝕜 = 0) : (a : ℝ≥0∞) * ‖f‖ₑ ^ 2 + ((b - a : ℝ≥0) : ℝ≥0∞) * ‖f - ⟪e k, f⟫_𝕜 • e k‖ₑ ^ 2 ≤ weightedMoment e w f ∧ (a < b → (weightedMoment e w f ≤ (a : ℝ≥0∞) * ‖f‖ₑ ^ 2 ↔ f = ⟪e k, f⟫_𝕜 • e k))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/MonotonePositiveOperator.exists_strong_lub": {
+      "module": "D5/S3/HilbertOperators/MonotonePositiveOperator",
+      "name": "D5.S3.HilbertOperators.MonotonePositiveOperator.exists_strong_lub",
+      "kind": "theorem",
+      "statement_id": "sha256:d98e10c7a046739684e193bd5eeb8921b17115feb4778aa7b695db07c2e74646",
+      "line": 137,
+      "signature": "theorem exists_strong_lub (p : Problem.{u,v}) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
