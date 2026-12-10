@@ -616,6 +616,28 @@ Take a weak limit of a subsequence of the real replacement controls. Each Laplac
 
 Each penalized objective depends only on the output and energy, and its output norm is positive. Unequal boundary moduli therefore give a strict decrease. At a fixed budget any energy saved by balancing can be filled by an exact delay of one endpoint. The delay identity then strictly reduces the output norm, which proves the necessary condition for these minimizers.
 
+## A scalar criterion for the output and its minimum energy {#ou-zeta-scalar-output-energy}
+
+Put $P(s)=s^3\mathcal L R_z(s)$. The minimum control energy $\mathcal E(P)=\min B$ depends only on $P$. The corresponding sum of the two boundary-profile energies is $c\mathcal E(P)$. An analytic function $P$ on the right half-plane represents an admissible real output if and only if $P^\#=P$, $P(a)\to1$ as $a\downarrow0$ on the real axis, $P/(1+s)^2\in H^1$, and the following nonnegative quantity has finite lower limit:
+$$
+ A_\epsilon(P)=\frac1\pi\int_{\mathbb R}
+ \frac{|P(\epsilon+i\xi)|/P(\epsilon)-1}{\xi^2}\,d\xi
+ -\frac{P'(\epsilon)}{P(\epsilon)},\qquad \epsilon\downarrow0 .
+$$
+Take $\epsilon>0$ small enough that $P(\epsilon)>0$. The full limit then exists and equals $\mathcal E(P)$. The output is feasible under budget $B_0$ exactly when the limit is at most $B_0$.
+
+**Boundary integral.** Suppose $V=V^\#$ extends analytically across zero with $V(0)=1$ and $U=(V-1)/s\in H^2$. Then
+$$
+ \frac1\pi\int_{\mathbb R}\frac{\operatorname{Re}V(i\xi)-1}{\xi^2}\,d\xi=V'(0).
+$$
+First replace the denominator by $a^2+\xi^2$, where $a>0$. Substitute $V(i\xi)-1=i\xi U(i\xi)$ and write $i\xi/(a^2+\xi^2)$ as half the difference of $(a-i\xi)^{-1}$ and $(a+i\xi)^{-1}$. The first kernel reproduces $U(a)$ under measure $d\xi/(2\pi)$. The other integral vanishes by the causal Fourier support of the two Hardy factors in the product. Hence the regularized integral is $\operatorname{Re}U(a)$. Near zero, real symmetry gives $\operatorname{Re}V(i\xi)-1=O(\xi^2)$. The absolute tail is bounded by $|U(i\xi)|/|\xi|$. Cauchy–Schwarz and dominated convergence give the identity.
+
+**Energy of the shifted product.** Assume the first three conditions and set $P_\epsilon(s)=P(s+\epsilon)/P(\epsilon)$. Translating and multiplying by the bounded factor $[(1+s+\epsilon)/(1+s)]^2/P(\epsilon)$ put $P_\epsilon/(1+s)^2$ in $H^1$. It is nonvanishing and analytic near zero. Factor it in $H^1$ and write $P_\epsilon=I_\epsilon O_\epsilon^2$, with $O_\epsilon/(1+s)$ the square root of the Hardy outer factor. The local continuation argument above gives factors normalized at zero and real-symmetric. The factors $F_\epsilon=I_\epsilon O_\epsilon$ and $G_\epsilon=O_\epsilon$ divided by $1+s$ are in $H^2$. Analyticity and normalization at zero give the same property for $(F_\epsilon-1)/s$ and $(G_\epsilon-1)/s$. They correspond to real controls. Each squared boundary modulus equals $|P_\epsilon|$, so these controls minimize the energy of the shifted product.
+
+Expand the two energies and use the boundary integral on each. The derivative terms sum to $F'_\epsilon(0)+G'_\epsilon(0)=P'_\epsilon(0)=P'(\epsilon)/P(\epsilon)$, giving exactly $A_\epsilon(P)$. The integral converges absolutely, since its numerator is $O(\xi^2)$ near zero by symmetry and the $H^1$ boundary norm of $P_\epsilon/(1+s)^2$ controls the tail.
+
+**Necessity and sufficiency.** An admitted pair gives two $H^2$ factors after division by $1+s$, so the product divided by $(1+s)^2$ lies in $H^1$. The bound $|a\mathcal L z(a)|\le\sqrt{a/2}\|z\|_2$ gives the real-axis normalization. The strong convergence of the shifted controls and divided boundary gaps in the preceding section gives $A_\epsilon(P)\to\mathcal E(P)$. Conversely, choose a subsequence attaining the finite lower limit. Its real controls have bounded energy and hence a weakly convergent subsequence. Laplace evaluation in the open half-plane is weakly continuous and $P_\epsilon(s)\to P(s)$, so the limiting real controls have product $P$. Necessity applied to this pair gives the full limit and its value. Attainment for a prescribed output then gives the budget criterion. For an exact delay $P(s)=e^{-\sigma s}$ the modulus integral is zero and the logarithmic derivative gives energy $\sigma$.
+
 ## The exact nonnegative Laplace extremum {#ou-zeta-nonnegative-laplace}
 
 For real nonnegative $P(y)=b\sqrt{y_+}+h(y)$ with $h\in\mathcal X$, put $L(P)=\int_0^\infty e^{-y/2}P(y)\,dy$, $L_0=b\sqrt{2\pi}=\sqrt{8c}$ and $L_*=L_0/2$. The exact energy minimum at a prescribed $L>0$ is

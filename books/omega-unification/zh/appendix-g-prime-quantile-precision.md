@@ -616,6 +616,28 @@ $$
 
 两个带惩罚的目标都只由同一输出与能量决定，输出范数严格为正。若边界模长不平衡，实控制严格降低目标。对固定预算的范数问题，若节省下正能量，把一个端点作等量的精确延迟，由前述延迟公式可严格减小输出范数。这证明定预算的取等必要条件。
 
+## 输出的标量判据与最低能量 {#ou-zeta-scalar-output-energy}
+
+令 $P(s)=s^3\mathcal L R_z(s)$。最低控制能量 $\mathcal E(P)=\min B$ 只由 $P$ 决定，所对应的两个边界剖面能量之和为 $c\mathcal E(P)$。给定右半平面上的解析函数 $P$，它来自一个可实现的实输出，当且仅当 $P^\#=P$、$P(a)\to1$（实轴上 $a\downarrow0$）、$P/(1+s)^2\in H^1$，且以下非负量的下极限有限：
+$$
+ A_\epsilon(P)=\frac1\pi\int_{\mathbb R}
+ \frac{|P(\epsilon+i\xi)|/P(\epsilon)-1}{\xi^2}\,d\xi
+ -\frac{P'(\epsilon)}{P(\epsilon)},\qquad \epsilon\downarrow0 .
+$$
+这里 $\epsilon>0$ 充分小，使 $P(\epsilon)>0$。此时整个极限存在且等于 $\mathcal E(P)$。因此输出在预算 $B_0$ 内可实现，当且仅当该极限不超过 $B_0$。
+
+**边界积分。** 设 $V=V^\#$ 在 $s=0$ 附近解析，$V(0)=1$，且 $U=(V-1)/s\in H^2$。则
+$$
+ \frac1\pi\int_{\mathbb R}\frac{\operatorname{Re}V(i\xi)-1}{\xi^2}\,d\xi=V'(0).
+$$
+先将分母改为 $a^2+\xi^2$，其中 $a>0$。代入 $V(i\xi)-1=i\xi U(i\xi)$，把 $i\xi/(a^2+\xi^2)$ 写成 $(a-i\xi)^{-1}$ 与 $(a+i\xi)^{-1}$ 之差的一半。第一个核在测度 $d\xi/(2\pi)$ 下取出 $U(a)$。另一项的积分由两个 Hardy 因子的因果 Fourier 支撑而为零。因此带正则分母的积分等于 $\operatorname{Re}U(a)$。实对称性给出 $\operatorname{Re}V(i\xi)-1=O(\xi^2)$，远处则用 $|U(i\xi)|/|\xi|$ 控制。由 Cauchy–Schwarz 与支配收敛得所述等式。
+
+**平移后的能量。** 设前三个条件成立，置 $P_\epsilon(s)=P(s+\epsilon)/P(\epsilon)$。平移并乘以有界因子 $[(1+s+\epsilon)/(1+s)]^2/P(\epsilon)$，给出 $P_\epsilon/(1+s)^2\in H^1$。它在 $s=0$ 附近非零且解析。作 $H^1$ 内外分解，写 $P_\epsilon=I_\epsilon O_\epsilon^2$，其中 $O_\epsilon/(1+s)$ 是 Hardy 外因子的平方根。如前一节所证，内因子与外平方根可在零处归一化并保持实对称。$F_\epsilon=I_\epsilon O_\epsilon$ 和 $G_\epsilon=O_\epsilon$ 除以 $1+s$ 后在 $H^2$ 中，再由零处的解析性与归一化，$(F_\epsilon-1)/s$ 和 $(G_\epsilon-1)/s$ 也在 $H^2$ 中。两者对应实控制，其边界模长的平方均为 $|P_\epsilon|$，故达到此平移乘积的最低能量。
+
+展开两个能量并分别应用边界积分公式。由 $F'_\epsilon(0)+G'_\epsilon(0)=P'_\epsilon(0)=P'(\epsilon)/P(\epsilon)$，所得之和为 $A_\epsilon(P)$。积分绝对收敛，因为实对称性使分子在零处为 $O(\xi^2)$，尾部则由 $P_\epsilon/(1+s)^2$ 的 $H^1$ 边界范数控制。
+
+**必要性与充分性。** 对已实现的输出，两个因子除以 $1+s$ 后均在 $H^2$ 中，故乘积除以 $(1+s)^2$ 后在 $H^1$ 中。估计 $|a\mathcal L z(a)|\le\sqrt{a/2}\|z\|_2$ 给出正实轴的归一化。前一节中平移控制和边界模差的强收敛给出 $A_\epsilon(P)\to\mathcal E(P)$。反过来，取达到有限下极限的 $\epsilon$ 子列。对应的实控制能量有共同上界，由此取弱极限。右半平面逐点的 Laplace 求值保持弱收敛，且 $P_\epsilon(s)\to P(s)$，故极限实控制产生乘积 $P$。对这对控制应用必要性，即得完整极限与其值。固定输出时最低能量可取到，由此得到预算条件。对精确延迟 $P(s)=e^{-\sigma s}$，模长积分为零，对数导数给出的能量恰为 $\sigma$。
+
 ## 精确的非负 Laplace 极值 {#ou-zeta-nonnegative-laplace}
 
 对实非负 $P(y)=b\sqrt{y_+}+h(y)$ 且 $h\in\mathcal X$，置 $L(P)=\int_0^\infty e^{-y/2}P(y)\,dy$、$L_0=b\sqrt{2\pi}=\sqrt{8c}$、$L_*=L_0/2$。给定 $L>0$ 的精确能量极小值为
