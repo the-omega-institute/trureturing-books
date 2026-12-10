@@ -668,6 +668,72 @@ $$
 
 故次数为 $m$ 的有限乘积的核半正定且秩至多 $m$；正规极限保持半正定。以非零对角矩阵 $Q_\alpha$ 作合同变换，$\mathcal K_{S_\alpha}$ 变为 $N=\mathcal K_{P_\alpha}-\mathcal K_{Q_\alpha}$，若 $Q_\alpha$ 次数为 $m$，负指数至多 $m$。为得下界，在任意有限组 $Q_\alpha$ 零点 $\beta_j$ 处，记重数为 $m_j$，取从零到 $m_j-1$ 阶的导数。$Q_\alpha$ 的这些导数全零，故 $N$ 的导数 Gram 矩阵是 $P_\alpha(z)\overline{P_\alpha(w)}\sigma(z,w)$ 相应矩阵的负值。乘以 $P_\alpha$ 的导数变换为可逆三角矩阵，因为 $P_\alpha(\beta_j)\ne0$。Szegő 导数 Gram 严格正定：它是 $L^2(0,\infty)$ 中线性无关函数 $(it)^r e^{it\beta_j}$ 的 Gram；独立性由依次应用 $\prod_{k\ne j}(D-i\beta_k)^{m_k}$ 分离各指数多项式得到。用互异普通样本的有限差分逼近这些导数，严格负定性保持，给出全部重数的负方向。若分母次数无穷，任取有限组便使负指数无界。这也说明：这里所有有限 Schur 矩阵半正定，恰等价于缺失的 Artin 除子支配，而非已证明了这种算术支配。
 
+**用最少的普通样本读出一枚极点的深度。** 上述导数论证还可在单枚极点附近给出显式有限样本及误差余量。以下为自足的手工推导（`ARGUED`）。设亚纯函数 $S$ 在 $\beta=t+ib$（$b>0$）有恰为 $m\ge1$ 阶的极点。取
+
+$$
+u(z)=\frac{z-\beta}{z-\overline\beta},\qquad
+z(u)=\frac{\beta-\overline\beta u}{1-u},\qquad
+G(u)=u^mS(z(u)).
+$$
+
+选 $0<R<1$，使 $G$ 在闭圆盘 $|u|\le R$ 的邻域全纯且在该圆盘内无零点；极点的精确阶数保证存在这样的半径。再取得边界下界 $|G|\ge c>0$。对 $1/G$ 用最大模原理，便有整圆盘上的 $|G|\ge c$。固定 $0<r<\min(R,c)$，取恰好 $m$ 个互异普通样本
+
+$$
+\omega_j=e^{2\pi i j/m},\qquad u_j=r\omega_j,\qquad z_j=z(u_j),
+\qquad 0\le j<m.
+$$
+
+它们都在上半平面，且 $S(z_j)$ 有限非零。令 $C_{jk}=(1-u_j\overline{u_k})^{-1}$。展开几何级数并对单位根求和，向量 $(\omega_j^k)_j$ 是正交特征基，给出未经 $m$ 归一化的计数矩阵的精确谱：
+
+$$
+\lambda_k=\frac{m r^{2k}}{1-r^{2m}},\quad 0\le k<m;\qquad
+\lambda_{\min}=\frac{m r^{2m-2}}{1-r^{2m}},\quad
+\lambda_{\max}=\frac{m}{1-r^{2m}}.
+$$
+
+令 $f_j=1/S(z_j)=u_j^m/G(u_j)$、$D=\operatorname{diag}(f_j)$。由 $q=\max_j|f_j|\le r^m/c$，对任意向量用 $DCD^*\le\lambda_{\max}q^2I$ 及 $C\ge\lambda_{\min}I$，得到
+
+$$
+L=DCD^*-C\le-\mu I,\qquad
+\mu=\frac{m r^{2m-2}}{1-r^{2m}}\left(1-\frac{r^2}{c^2}\right)>0.
+$$
+
+这使用普通算子范数界，不假设任意对角乘法在 $C$ 所定义的范数中为压缩。直接代入 Cayley 公式，原半平面 Schur 矩阵满足可逆合同关系
+
+$$
+K_{jk}=(1-S(z_j)\overline{S(z_k)})\frac{i}{z_j-\overline{z_k}},\qquad
+K=TLT^*,\quad
+T=\operatorname{diag}\left(\frac{\sqrt{2b}\,S(z_j)}{z_j-\overline\beta}\right).
+$$
+
+因此 $K$ 有恰好 $m$ 个负特征值。更小矩阵不可能有 $m$ 个负特征值，故见证这一极点全部 $m$ 个方向的样本数最少。这只是全局负指数的局部下界；其他极点仍可增加指数。利用 $|1-u_j|\ge1-r$，还得到原矩阵的显式余量
+
+$$
+K\le-\nu I,\qquad
+\nu=\frac{m(1-r)^2(c^2-r^2)}{2b r^2(1-r^{2m})}>0.
+$$
+
+任意 Hermitian 矩阵误差 $E$ 若满足 $\|E\|_2<\nu$，就保留全部负方向；逐项绝对误差至多 $\epsilon$ 时，$m\epsilon<\nu$ 足够，因为 $\|E\|_2\le\|E\|_F\le m\epsilon$。另一个误差模型是保持节点与 $C$ 精确，只将倒数读数改为 $|\widehat f_j-f_j|\le\eta$。此时 $\widehat L=\operatorname{diag}(\widehat f)C\operatorname{diag}(\widehat f)^*-C$ 满足
+
+$$
+\|\widehat L-L\|_2\le\lambda_{\max}(2q\eta+\eta^2),\qquad
+\eta<r^{m-1}(1-r/c)\ \Longrightarrow\ \widehat L<0.
+$$
+
+两种误差界都不包含节点或极点位置的不确定性。$C$ 的精确条件数为 $r^{-2m+2}$；原矩阵的绝对余量虽可随 $r$ 缩小而增大，其条目可按 $r^{-2m}$ 增长，故相对精度没有与深度无关的保证。一个直接的局部输入来源是 $|G(0)|\ge a>0$、$\sup_{|u|\le R}|G'(u)|\le B$ 且 $a-RB>0$：沿径向积分即给出 $c=a-RB$。这些解析界仍须针对实际函数取得。
+
+无零点条件不能只用边界下界替代。取 $R=3/4,r=1/8,G(u)=u-r$，边界最小模为 $c=5/8>r$，但 $S(z(u))=u^{-m}(u-r)$ 在首个样本为零，故 $K_{00}>0$。相反，常数模型 $G=a\ne0$ 的圆盘 Schur 矩阵恰为 $(1-|a|^2/r^{2m})C$；全部方向为负、零或正，分别等价于 $|a|>r^m$、等号或 $|a|<r^m$。充分条件 $r<c$ 在 $m=1$ 时尖锐，高阶时不声称最优；任意小的极点系数也不允许统一的采样半径。
+
+对前述完备平移商 $S_\alpha$，实极点 $t$ 在 $\beta=t+i\alpha$ 产生同深度极点。样本圆上的高度位于 $[\alpha(1-r)/(1+r),\alpha(1+r)/(1-r)]$。若还要求两个平移参数都留在旋转后的**完整**开临界条带，可取
+
+$$
+0<\alpha<1/4,\qquad 0<r<\min(R,c,1-4\alpha)
+\quad\Longrightarrow\quad
+-1/2<\operatorname{Im}(z_j\pm i\alpha)<1/2.
+$$
+
+上方高度至多为 $2\alpha/(1-r)<1/2$，下方高度至少为 $-2\alpha r/(1+r)>-1/2$；下方参数不一定在上半平面。此构造将已给定的局部极点变成有限矩阵证书，没有取得算术函数的 $G,R,c$，也没有证明实际极点存在或不存在。一般 Hecke 零点控制、Artin 全纯性与零点单重性仍是另外的开放输入。
+
 **固定高度的相位仍可掩盖任意深极点。** 取整数 $p>q\ge1$、$b>0$，构造偶实型有理模型
 
 $$

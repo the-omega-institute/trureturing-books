@@ -668,6 +668,72 @@ $$
 
 Thus a finite product of degree $m$ has a positive semidefinite kernel of rank at most $m$; normal limits preserve positivity. Congruence by the nonzero diagonal $Q_\alpha$ turns $\mathcal K_{S_\alpha}$ into $N=\mathcal K_{P_\alpha}-\mathcal K_{Q_\alpha}$, giving negative index at most $m$ when $Q_\alpha$ has degree $m$. For the lower bound, take any finite collection of zeros $\beta_j$ of $Q_\alpha$, write $m_j$ for their multiplicities, and take derivatives from order zero through $m_j-1$. All those derivatives of $Q_\alpha$ vanish, so the derivative Gram matrix of $N$ is the negative of the corresponding matrix of $P_\alpha(z)\overline{P_\alpha(w)}\sigma(z,w)$. Multiplication by $P_\alpha$ on jets is invertible and triangular because $P_\alpha(\beta_j)\ne0$. The Szegő jet Gram is strictly positive definite: it is the Gram of the linearly independent functions $(it)^r e^{it\beta_j}$ in $L^2(0,\infty)$; applying $\prod_{k\ne j}(D-i\beta_k)^{m_k}$ separates the exponential polynomials and proves independence. Finite differences on distinct ordinary samples approximate these jets and preserve strict negative definiteness, supplying every multiplicity as a negative direction. An infinite denominator degree permits arbitrarily large finite collections. Hence positivity of all finite Schur matrices here is exactly the missing Artin divisor domination, rather than a proof of that arithmetic domination.
 
+**Reading one pole's depth with the fewest ordinary samples.** The jet argument above also admits an explicit finite bank and error margin near a single pole. The following is a self-contained manual derivation (`ARGUED`). Let a meromorphic function $S$ have a pole of exact order $m\ge1$ at $\beta=t+ib$, with $b>0$. Put
+
+$$
+u(z)=\frac{z-\beta}{z-\overline\beta},\qquad
+z(u)=\frac{\beta-\overline\beta u}{1-u},\qquad
+G(u)=u^mS(z(u)).
+$$
+
+Choose $0<R<1$ so that $G$ is holomorphic near the closed disk $|u|\le R$ and has no zero in that disk; the exact pole order guarantees such a radius. Acquire a boundary lower bound $|G|\ge c>0$. Maximum modulus applied to $1/G$ extends $|G|\ge c$ throughout the disk. Fix $0<r<\min(R,c)$ and take exactly $m$ distinct ordinary samples
+
+$$
+\omega_j=e^{2\pi i j/m},\qquad u_j=r\omega_j,\qquad z_j=z(u_j),
+\qquad 0\le j<m.
+$$
+
+All lie in the upper half-plane and have finite nonzero $S(z_j)$. Set $C_{jk}=(1-u_j\overline{u_k})^{-1}$. Geometric expansion and root-of-unity summation make $(\omega_j^k)_j$ an orthogonal eigenbasis, giving the exact spectrum of the counting-measure matrix, without dividing by $m$:
+
+$$
+\lambda_k=\frac{m r^{2k}}{1-r^{2m}},\quad 0\le k<m;\qquad
+\lambda_{\min}=\frac{m r^{2m-2}}{1-r^{2m}},\quad
+\lambda_{\max}=\frac{m}{1-r^{2m}}.
+$$
+
+Let $f_j=1/S(z_j)=u_j^m/G(u_j)$ and $D=\operatorname{diag}(f_j)$. Since $q=\max_j|f_j|\le r^m/c$, the quadratic-form bounds $DCD^*\le\lambda_{\max}q^2I$ and $C\ge\lambda_{\min}I$ give
+
+$$
+L=DCD^*-C\le-\mu I,\qquad
+\mu=\frac{m r^{2m-2}}{1-r^{2m}}\left(1-\frac{r^2}{c^2}\right)>0.
+$$
+
+This uses the ordinary operator norm; it does not assume arbitrary diagonal multiplication is a contraction in the norm defined by $C$. Direct substitution of the Cayley formulas gives an invertible congruence for the original half-plane Schur matrix:
+
+$$
+K_{jk}=(1-S(z_j)\overline{S(z_k)})\frac{i}{z_j-\overline{z_k}},\qquad
+K=TLT^*,\quad
+T=\operatorname{diag}\left(\frac{\sqrt{2b}\,S(z_j)}{z_j-\overline\beta}\right).
+$$
+
+Thus $K$ has exactly $m$ negative eigenvalues. A smaller matrix cannot have $m$ negative eigenvalues, so this sample count is minimal for witnessing all $m$ directions of this pole. This is a local lower bound on the global index; other poles may increase it. Using $|1-u_j|\ge1-r$ also gives an explicit margin for the raw matrix:
+
+$$
+K\le-\nu I,\qquad
+\nu=\frac{m(1-r)^2(c^2-r^2)}{2b r^2(1-r^{2m})}>0.
+$$
+
+Any Hermitian matrix error $E$ with $\|E\|_2<\nu$ preserves every negative direction. Entrywise absolute error at most $\epsilon$ suffices when $m\epsilon<\nu$, since $\|E\|_2\le\|E\|_F\le m\epsilon$. A separate error model keeps the nodes and $C$ exact and changes reciprocal readings by $|\widehat f_j-f_j|\le\eta$. Then $\widehat L=\operatorname{diag}(\widehat f)C\operatorname{diag}(\widehat f)^*-C$ satisfies
+
+$$
+\|\widehat L-L\|_2\le\lambda_{\max}(2q\eta+\eta^2),\qquad
+\eta<r^{m-1}(1-r/c)\ \Longrightarrow\ \widehat L<0.
+$$
+
+Neither error bound covers uncertain nodes or pole positions. The exact condition number of $C$ is $r^{-2m+2}$. Although the raw absolute margin can grow as $r$ shrinks, entries can grow as $r^{-2m}$, so relative precision has no depth-independent guarantee. One direct local supplier is $|G(0)|\ge a>0$, $\sup_{|u|\le R}|G'(u)|\le B$ and $a-RB>0$: radial integration supplies $c=a-RB$. These analytic bounds still have to be acquired for the actual function.
+
+A boundary lower bound cannot replace the zero-free hypothesis. Take $R=3/4,r=1/8,G(u)=u-r$. Its boundary minimum is $c=5/8>r$, but $S(z(u))=u^{-m}(u-r)$ vanishes at the first sample, so $K_{00}>0$. Conversely, the constant model $G=a\ne0$ has disk Schur matrix exactly $(1-|a|^2/r^{2m})C$. Every direction is negative, zero or positive according as $|a|>r^m$, equality holds or $|a|<r^m$. The sufficient condition $r<c$ is sharp for $m=1$; no higher-order optimality is claimed. An arbitrarily small pole coefficient also precludes a uniform sampling radius.
+
+For the preceding completed shifted quotient $S_\alpha$, a real pole $t$ produces a pole of the same depth at $\beta=t+i\alpha$. Heights on the sample circle lie in $[\alpha(1-r)/(1+r),\alpha(1+r)/(1-r)]$. To keep both shifted arguments in the rotated **full** open critical strip, take
+
+$$
+0<\alpha<1/4,\qquad 0<r<\min(R,c,1-4\alpha)
+\quad\Longrightarrow\quad
+-1/2<\operatorname{Im}(z_j\pm i\alpha)<1/2.
+$$
+
+The upper height is at most $2\alpha/(1-r)<1/2$; the lower height is at least $-2\alpha r/(1+r)>-1/2$. The lower argument need not lie in the upper half-plane. This construction turns a supplied local pole into a finite matrix certificate. It acquires no arithmetic $G,R,c$ and proves neither existence nor absence of actual poles. General Hecke zero control, Artin holomorphy and zero simplicity remain separate open inputs.
+
 **A fixed-height phase can still hide arbitrarily deep poles.** For integers $p>q\ge1$ and $b>0$, construct the even real-type rational model
 
 $$
