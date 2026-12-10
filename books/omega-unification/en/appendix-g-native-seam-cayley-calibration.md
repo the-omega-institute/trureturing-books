@@ -571,3 +571,34 @@ For $(e_1+e_2)/\sqrt2$, reflect to take sines proportional to $(-x-y,z-y,-z-x)$.
 ### Count over the full regular family
 
 The two roots above are distinct. Stricter endpoint sign checks put the $10010$ root in $(1.3607,1.3608)$ and the $2002$ root in $(1.3764,1.3765)$. Over all 576 positive factorizations, the number of regular intrinsic subdivisions is $144$ at $u=2$, $72$ at the first root, $48$ at the second root, and $24$ at every other value $1<u<2$. The identity relative rotation always contributes 24. The axial vector $e_3/\sqrt2$ comes from two relative rotations, adding 48 at the first root. The vector $e_1$ comes from one relative rotation, adding 24 at the second root. A sign change of $h$ exchanges the endpoint-weight order and permutes the mounting templates by $GJ$, preserving all counts. Hence these numbers apply to both balance branches. With both paths run at constant speed over the same admissible elapsed time, the same counts classify equality of proper times.
+
+## Observer and clock precision at an intrinsic native equality {#native-off-symmetry-drift}
+
+**MODEL / ARGUED / CERT.** Consider either asymmetric equality in the [native subdivision classification](#native-off-symmetry-subdivision). At the join latitude, register the forward latitude and angular directions of the direct and two-leg minima in the same two-dimensional tangent frame. Denote their directed angles from the latitude direction by $\psi_d,\psi_1,\psi_2$. An orientation error rotates the local tangent in this frame. Let $\nu$ bound the absolute common angle offset and $r$ bound the absolute side-specific offsets. The offsets are fixed during a batch and may be different under the two route hypotheses. Assume the admissible angles all stay in an interior subinterval of $(-\pi/2,\pi/2)$.
+
+For a direct crossing, both reports start at $\psi_d$. For a folded crossing they start at $(\psi_1,\psi_2)$. Write $g=\psi_1-\psi_2$ and $m=(\psi_1+\psi_2)/2-\psi_d$. The two sets of possible angle reports have maximum-norm distance
+
+$$
+G=\left[\frac{|g|}{2}+(|m|-2\nu)_+-2r\right]_+.
+$$
+
+Indeed, subtract the two unknown common offsets. Their difference runs over $[-2\nu,2\nu]$. For each difference $v$, the maximum of the absolute side discrepancies before the side-specific adjustment is $|m+v|+|g|/2$. The two independent side corrections can reduce each discrepancy by at most $2r$, and achieve this independently on both sides. Minimizing over $v$ gives the formula, including an explicit common report when $G=0$. Thus the sharp side-error threshold is $r<|g|/4+(|m|-2\nu)_+/2$.
+
+For a reported angle $\psi$, the calibrated prime-two probability is $q=(3-\sin\psi)/6$. On the assumed compact angle range this is a change of coordinate with absolute derivative bounded above and below. Therefore the possible pairs of probabilities are disjoint exactly when $G>0$, and their distance has order $G$. With independent trials on each side at the fixed offsets, empirical frequencies and nearest-set decoding give sample order $G^{-2}\log(1/\eta)$ for both errors at most $\eta$. The lower bound takes any pair of closest allowable angle reports and uses the Bernoulli relative-entropy bound on a compact interior probability range. Even adaptive choice of the side at a trial has conditional relative entropy at most a constant times $G^2$. Binary data processing gives the matching confidence factor for $0<\eta\le1/8$. The frozen RH input supplies the real paired critical-line representation of the calibrated window expectations. [Local prime-two parity calibration](appendix-g-s-arc-junction-calibration.md#s-arc-dihedral-prime)
+
+Write $f_1=f(\lambda_1)$ and use the forward latitude direction of each increasing-latitude route. Near either root, $\psi_i=\arcsin(p_i/f_1)$ and $\psi_d=\arcsin(p_d/f_1)$. Put $B_*=(f_{1,*}^2-p_*^2)^{-1/2}$, and let $\delta$ be the signed seam azimuth error of the intrinsic classification. The same two azimuth equations give
+
+$$
+g=B_*\left(M_{1,*}^{-1}+M_{2,*}^{-1}\right)\delta+O(\delta^2),\qquad
+m=\frac{B_*}{2}\left(M_{1,*}^{-1}-M_{2,*}^{-1}\right)\delta+O(\delta^2).
+$$
+
+Here $\delta'(u_*)>0$. The interval replay gives $M_{2,*}>M_{1,*}$ at both roots. Consequently both the ordered gap and the center displacement vary linearly in $u-u_*$. Sufficiently uncertain common alignment removes the center term from the threshold, while exact direct alignment uses it. The center effect here is first order because the two latitude intervals at the intrinsic equality have different shooting derivatives.
+
+For the clock comparator, write $\ell_D,\ell_B$ for original-metric lengths and $T$ for the common intended elapsed time. If the two realized elapsed times lie within $r_T$ of $T$ and $T-r_T>\ell_B$, the direct proper time is uniformly larger exactly when
+
+$$
+4Tr_T<\ell_B^2-\ell_D^2.
+$$
+
+The smallest squared proper-time difference occurs at the realizations $T-r_T$ and $T+r_T$, where it equals the right-hand side minus $4Tr_T$. The exact intrinsic length expansion at each root makes this clock tolerance quadratic in $|u-u_*|$, whereas the angular readout tolerance is linear. These are the accuracy requirements for the same pair of physical paths under the stated observer and constant-speed clock interfaces.

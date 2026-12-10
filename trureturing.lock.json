@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "6aa43be79671d2c0030c0ab205e0313aabeb6d16",
-  "pinned_at": "2026-12-10T09:43:38Z",
+  "pinned_at": "2026-12-10T10:02:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18453,6 +18453,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow.projective_flow_lyapunov": {
+      "module": "D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow",
+      "name": "D5.S3.Geometry.Symplectic.ProjectiveQuarticFlow.projective_flow_lyapunov",
+      "kind": "theorem",
+      "statement_id": "sha256:86d7b5e818a15664e13280acb522b47707bf124bfc36906e6e57518caa9cd988",
+      "line": 315,
+      "signature": "public theorem projective_flow_lyapunov : ∀ p : Problem, let observe : ℝ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/TwoAxisFiniteRotation.moving_axis_invariance": {
       "module": "D5/S3/Geometry/TwoAxisFiniteRotation",
       "name": "D5.S3.Geometry.TwoAxisFiniteRotation.moving_axis_invariance",
@@ -20711,6 +20724,19 @@
       "statement_id": "sha256:8b1f001fa093ddd76bc2aeae51ba8b2dadd6cba9e82f4ebfd2a2395494096c23",
       "line": 725,
       "signature": "theorem stinespring_dilation {A H : Type u} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (φ : A →CP (H →L[ℂ] H)) : ∃ (K : Type u) (_ : NormedAddCommGroup K) (_ : InnerProductSpace ℂ K) (_ : CompleteSpace K) (π : A →⋆ₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K), ∀ (a : A) (x : H), (φ a) x = (V†) ((π a) (V x))"
+    },
+    "D5/S3/HilbertOperators/TimeStampedRecordCocycle.continuous_record_cocycle": {
+      "module": "D5/S3/HilbertOperators/TimeStampedRecordCocycle",
+      "name": "D5.S3.HilbertOperators.TimeStampedRecordCocycle.continuous_record_cocycle",
+      "kind": "theorem",
+      "statement_id": "sha256:181448447dad9223ab241f0a4a10924c7c33c1d8519bf9267f44ac8ea95fff6f",
+      "line": 239,
+      "signature": "public theorem continuous_record_cocycle : ∀ p : Problem.{u}, let observe : (ℝ × ℝ × WithLp 2 (p.H × p.K)) → WithLp 2 (p.H × p.K)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/HilbertOperators/UnitaryPowerDilation.exists_unitary_power_dilation": {
       "module": "D5/S3/HilbertOperators/UnitaryPowerDilation",
