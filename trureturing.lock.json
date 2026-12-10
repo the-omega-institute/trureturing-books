@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "10810175230df1905b4ab3aa28c5b3fb09cf9348",
-  "pinned_at": "2026-12-10T19:52:36Z",
+  "pinned_at": "2026-12-10T20:06:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -41524,6 +41524,19 @@
       "statement_id": "sha256:6ef01c8425d34312ad250663f615f7ce5f3af062d6df1b16c7889e7ef5e77fc1",
       "line": 36,
       "signature": "theorem fourth_moment_correction {d : ℕ} (μ : Measure (Fin d → ℝ)) [IsProbabilityMeasure μ] (hsphere : ∀ᵐ x ∂μ, (∑ k, (x k) ^ 2) = 1) (hperm : ∀ σ : Equiv.Perm (Fin d), μ.map (fun (x : Fin d → ℝ) k => x (σ k)) = μ) (hflip : ∀ k : Fin d, μ.map (fun (x : Fin d → ℝ) l => if l = k then -x l else x l) = μ) (i j : Fin d) (hij : i ≠ j) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthPairTail.sharp_closed_pair_tail": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthPairTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthPairTail.sharp_closed_pair_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:d800f50089f0a22999a50a51b4256d879bf7b6c5f947e8088d95b1450cd5ee0c",
+      "line": 422,
+      "signature": "theorem sharp_closed_pair_tail {d : ℕ} {i j : Fin d} (hij : i ≠ j) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) {c : ℝ} (hc : c ∈ Icc (1/(d : ℝ)) 1) : (∃ r, PairBoundary d t c r) ∧ ∀ r, PairBoundary d t c r → (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ) * (∫ x, (x i)^4 ∂μ) = c → μ.real (pairEvent i j t) ≤ r / pairCount d) ∧ (∃ (a b : Fin d → ℝ) (w : ℝ), (∑ l, (a l)^2) = 1 ∧ (∑ l, (b l)^2) = 1 ∧ w ∈ Icc (0 : ℝ) 1 ∧ let μ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
