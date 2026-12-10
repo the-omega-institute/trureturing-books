@@ -746,3 +746,66 @@ For $N$ trials let $P_D$ denote the direct-route transcript law and $P_{t,\sigma
 Both decision errors can be made at most $\eta\le1/8$ in order $d^{-2}\log(1/\eta)$ trials for a fixed compact seam interval. The lower bound follows from binary data processing, since the transcript divergence is then at least $(1-2\eta)\log[(1-\eta)/\eta]$. For the upper bound draw the coordinates independently from the optimal design. The conditional biases have the same sign and $\int H_s(t)\,d\mu_*\ge\int H_s(t)^2\,d\mu_*=v_2$. The absolute bias of the independent parity bits is at least $dv_2/12$ for small $d$. A two-sided sample-mean test at distance $dv_2/24$ from $1/2$ gives the bound by Hoeffding's inequality.
 
 An unknown additive baseline in the binary readout cancels exactly if it is shared by opposite reference preparations at the same latitude. Use an independent fair sign $\kappa$ and prepare $R=\kappa T$. If the probability of bit $1$ is $q_0(s)-\kappa\sin(\Delta)/6$, flip the bit for $\kappa=-1$ and retain the corrected bit with its latitude. Its probability of $1$ is then $1/2-\sin(\Delta)/6$, even if $q_0(s)$ differs between the route hypotheses. The same cancellation holds given earlier trials when the current baseline is fixed before drawing the sign. The optimal design and uniform testing bound therefore apply to this additive bias model as well. Rotating the actual reference direction changes the angle inside the sine, which is a different measurement model.
+
+## Recovering a seam under common angular reference drift {#native-seam-angular-drift}
+
+**MODEL / ARGUED / CERT.** Keep the movable-seam geometry, exact latitude triggers and native prime-two parity bit. A reference direction may have a common angular offset $\eta$ in the mounted angular great circle, with its value unknown and fixed during the experiment. It can differ between the direct and folded hypotheses. In the quadrature experiment the window-1 mean is $q_s=(3-\sin(\Delta_s-\eta))/6$, where $\Delta_s$ is the azimuth displacement from the known direct route. Use a neighborhood where $|\Delta_s-\eta|<\pi/2$. The inputs and the paired real-ordinate representation under RH are those of the calibrated parity experiment. [Native parity placement](#native-seam-parity-design)
+
+Write $s=0$ for the initial endpoint, and let the possible seam coordinates be $t\in[a,b]\subset(0,1)$. At $0$ the routes agree and $\Delta_0=0$. Thus $\arcsin(3-6q_s)-\arcsin(3-6q_0)=\Delta_s$ exactly. If the allowed drift includes $[-d,d]$, any one coordinate admits identical means for the direct route and a folded route of seam deviation magnitude $d$. Set the direct drift to zero and the folded drift to $\Delta_s$, whose magnitude is at most $d$. One endpoint and any one interior coordinate distinguish the routes. This follows because a nonzero signed deviation at the seam keeps its sign and stays strictly nonzero at every interior coordinate.
+
+Three means at $0,a,b$ recover the seam itself when $a<b$ and the deviation is nonzero. The departures up to $a$ all use the incoming momentum $p_1$, and the portions from $b$ to the endpoint all use the outgoing momentum $p_2$. Recover the displacements $\Delta_a,\Delta_b$ by the endpoint subtraction, then invert the two Clairaut advances
+
+$$
+ A_{[\lambda_0,\lambda(a)]}(p_1)=A_{[\lambda_0,\lambda(a)]}(p_d)+\Delta_a,
+ \qquad A_{[\lambda(b),\lambda_2]}(p_2)=A_{[\lambda(b),\lambda_2]}(p_d)-\Delta_b.
+$$
+
+Extend the incoming angular profile from the start and the outgoing angular profile backwards from the end across $[a,b]$. Their difference is zero at the actual seam and its latitude derivative is $K_\lambda(p_1)-K_\lambda(p_2)$, with $K_\lambda(p)=p/[f(\lambda)\sqrt{f(\lambda)^2-p^2}]$. The shooting derivatives are strictly positive on the common compact regular domain. The signed seam displacement is $\sigma d$ on the first leg and the remaining advance changes by $-\sigma d$ on the second, so $p_1-p_d$ and $p_2-p_d$ have opposite signs and magnitudes bounded below by a constant times $d$. Consequently the extended profiles intersect exactly once. For errors at most $\epsilon$ in the three means, keep $\Delta_s-\eta$ in a compact subinterval of the stated sine branch. Clip the inputs to the two inversions to their compact admissible ranges. The inverse sine and the two fixed-interval shooting inverses are then uniformly Lipschitz. The extended difference has uniform error $O(\epsilon)$ and its true slope in $s$ has magnitude at least a positive constant times $d$. For $\epsilon\le c d$ with sufficiently small fixed $c$, the perturbed slope has the same sign. Take its zero, or the closest boundary if the zero leaves $[a,b]$. The resulting seam error is $O(\epsilon/d)$. At $d=0$ the extended profiles coincide and the subdivision position is arbitrary.
+
+### Optimal local information with drift
+
+For a positive deviation scale $d$, let the two hypotheses choose constant drift in $[-d,d]$. Define $H_s(t)=s/t$ for $s\le t$ and $(1-s)/(1-t)$ for $s\ge t$. The geometric expansion is $\Delta_s=\sigma d H_s(t)(1+O(d))$ uniformly in the sample, seam and sign. Let
+
+$$
+ V([a,b])=\max_\mu\min_{t\in[a,b]}\operatorname{Var}_{s\sim\mu} H_s(t),
+$$
+
+where $\mu$ ranges over probability measures on $[0,1]$. The maximum exists since the integrands are jointly continuous on compact sets. The optimal worst-case coefficient of the direct-to-folded transcript relative entropy divided by $Nd^2$ is exactly $V([a,b])/18$ for the fixed-budget parity experiment, even allowing adaptive positions and reference directions.
+
+For the lower bound, use independent $\mu$-distributed positions with the quadrature reference. The one-trial divergence is $(\Delta_s-\eta_B+\eta_D)^2/18+O(d^3)$, uniformly over both allowed drift values. Minimizing the mean of the leading square removes the constant component in $s$, leaving $d^2\operatorname{Var}_\mu H_s(t)$. The minimum shift is feasible, since $|\sigma d\int H_s(t)\,d\mu|\le d$. For the upper bound choose direct offset zero. In any adaptive experiment, let $\mu_N$ be the expected empirical distribution of positions under that direct law. Choose a seam minimizing its variance and choose folded offset $\sigma d\int H_s(t)\,d\mu_N(s)$. The chain rule sums conditional Bernoulli divergences under the direct law. Every reference has angular Fisher information at most $1/9$ by the native parity bound. This gives the same variance upper bound after division by $Nd^2$, with uniform error $O(d)$. At a known seam, $V([a,a])=1/4$, attained with equal probability at the seam and an endpoint by the range bound for the variance of a variable in $[0,1]$.
+
+### A finite linear program with certified convergence
+
+One may confine samples to $\{0\}\cup[a,b]$. Replace $s<a$ by a random sample at $a$ with probability $s/a$ and at $0$ otherwise. Replace $s>b$ by a sample at $b$ with probability $(1-s)/(1-b)$ and at $0$ otherwise. For each seam these substitutions preserve the first moment and increase the second. If $w=b-a$ and $h_0=\min(a/b,(1-b)/(1-a))$, then
+
+$$
+ \frac{1}{4(1+2w)}\le V([a,b])\le\frac{(1-h_0w)^2}{4}.
+$$
+
+The lower bound puts half the readings at $0$ and half in the optimal $r=2$ design. Its second moment averaged on the latter half is $1/(1+2w)$ for every seam, and the squared first moment there is at most that value. For the upper bound, write $p$ for the mass in $[a,b]$ and find a seam where the conditional first moment $m$ in that interval is at most $1/(1+w)$ by the $r=1$ design result. The conditional second moment $n$ satisfies $n\le(1+h_0)m-h_0$, since $h_0\le H\le1$ on the interval. Completing the square yields $pn-p^2m^2\le n^2/(4m^2)\le(1-h_0w)^2/4$. Zero interval mass gives zero variance. On shrinking intervals bounded away from $0,1$, both sides give $V=1/4-w/2+O(w^2)$.
+
+Take a seam grid $T\subset[a,b]$ including both endpoints, with maximum gap $h$, and a center grid $C\subset[0,1]$ with covering radius $\rho$. Solve the linear program maximizing $z$ over sampling masses $p_s$ on $\{0\}\cup T$ with sum one, nonnegative, and constraints
+
+$$
+ z\le\sum_s p_s(H_s(t)-c)^2\qquad(t\in T,\ c\in C).
+$$
+
+Call its value $W$. For grid seams, random interpolation to adjacent sample knots preserves the first moment and increases the second because $H_s(t)$ is affine between those knots as a function of $s$. This proves $V\le W$. For an optimizer the variance at each grid seam is at least $W-\rho^2$ by choosing a center nearest to its first moment. Between consecutive seams write $X(t)=H_s(t)$ as a random variable with the optimizer's sampling weights. With $L=\max(1/a,1/(1-b))$, one has $|X'|\le L$ and $0\le X''\le2L^2$ in the open cell. Then
+
+$$
+ (\operatorname{Var} X)''=2\operatorname{Var}(X')+2\operatorname{Cov}(X,X'')\le3L^2,
+$$
+
+using the variance bound by squared range divided by four and Cauchy–Schwarz. Continuity and comparison with the chord give $W-\rho^2-3L^2h^2/8\le V$. Thus the program determines the continuum optimum to any prescribed accuracy and its optimal sampling weights give designs with the same guaranteed error bound.
+
+For $[a,b]=[1/4,3/4]$ an exact rational certificate gives $0.137800\le V\le0.137847$. The upper certificate uses a probability measure on grid pairs $(t,c)$. Its potential is convex in $s$ between seam knots, so exact comparison at the knots and endpoints bounds the entire sampling interval. For the lower certificate, on each cell write the first and second moments as $A_1/t+B_1/(1-t)$ and $A_2/t^2+B_2/(1-t)^2$. Multiplying the variance minus the lower bound by $t^2(1-t)^2$ gives a quartic. All of its Bernstein coefficients on each cell are nonnegative by exact rational computation.
+
+The narrow-interval expansion has a sharp second term. For $b=a+w$ with $a$ in a compact subinterval of $(0,1)$,
+
+$$
+ V([a,a+w])=\frac14-\frac w2+\frac54w^2+O(w^3).
+$$
+
+For the proof write $q=1-a$, let $p$ be the mass in the interior sampling interval, and let $Y=(s-a)/w$ under its conditional law. At seam $t$, write $m=\mathbb E(1-H_s(t))$ and $n=\mathbb E[(1-H_s(t))^2]$ under that law. The unconditional variance is $p(1-p)(1-2m)+pn-p^2m^2$. For an optimum, the first-order lower bound above and the existence of an endpoint with $m\ge w/(1+w)$ force $p=1/2+rw$ for bounded $r$. Indeed the endpoint variance is at most $1/4-m/2-(1-2m)(p-1/2)^2+O(w^2)$. The same bound at each endpoint forces both deficits to be at most $w+O(w^2)$. Since the endpoint deficits are $w\mathbb E Y/q$ and $w(1-\mathbb E Y)/(a+w)$, this implies $\mathbb E Y=q+kw$ with bounded $k$. The inequalities $Y^2\le Y$ and $(1-Y)^2\le1-Y$ bound the two endpoint variance coefficients at order $w^2$ by $-1/4-r^2+(1-k)/(2q)$ and $-1/4-r^2+(2+k)/(2a)$. Their average with weights $q,a$ is $5/4-r^2$.
+
+For the lower bound put $p=1/2$. In the conditional law of $Y$ use masses $a-k_0w-2w$ and $q+k_0w-2w$ at $0,1$, respectively, and density $4w$ on $[0,1]$, where $k_0=3a-2$. These weights are nonnegative for small $w$. At $t=a+xw$, first use masses $a-k_0w$ and $q+k_0w$ alone. The coefficient of $w^2$ in the variance is a quadratic in $x$ with leading coefficient $1/a+1/q$ and value $5/4$ at both ends. To see the leading coefficient directly, the coefficient of $w^2$ in $m$ is $-x^2/a+x(1-x)/q+k_0((1-x)/q-x/a)$, and that in $n$ is $x^2/a+(1-x)^2/q$. Now replace $2w$ of each endpoint mass by uniform density. The leading conditional deficit of a sample $y$ is $w(x-y)/a$ for $y\le x$ and $w(y-x)/q$ for $y\ge x$. Integration shows that the replacement changes $m$ by $-2w^2(1/a+1/q)x(1-x)+O(w^3)$ and changes $n$ only at order $w^3$. This cancels the quadratic loss in the variance. All remainders are uniform in $x\in[0,1]$.
