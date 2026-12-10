@@ -1,6 +1,6 @@
 # Pick inertia and multiplicity recovery at heat collisions
 
-The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing exact-cubic one-sample identification and its noise limits with exact-quartic spatial and temporal sampling thresholds. Every argument is a manual derivation.
+The [finite-jet comparison class](appendix-m-finite-jets-and-simplicity.md#sec-appm-finite-jets-positivity) explains why a fixed matrix order can miss nonreal zeros. Moving probes with a heat collision changes the information boundary. This page derives a two-probe negative direction, full inertia and the limit of oversampling from the local Hermite model, then uses a Riccati identity to recover unknown multiplicity. Finally it gives an explicit degree bound for finite-time ambiguity and the exact threshold guaranteeing reconstruction for every probe bank under a known degree cap, comparing exact-cubic one-sample identification and its noise limits with exact-quartic spatial and temporal sampling thresholds and the precise resonance of a designed two-time bank. Every argument is a manual derivation.
 
 ## Two moving probes and the local heat model {#sec-appm-heat-pick-collisions}
 
@@ -770,5 +770,63 @@ h_{f_a}(a^2\tau_j,ia)=\frac{h_f(\tau_j,i)}a,
 $$
 
 and likewise for $g$. Scaling preserves the heat equation, initial real-rootedness, exact degree, multiplicity and nonzero denominators. Thus every positive height has one failing three-time bank; subsets exclude $n=0,1,2$, completing the exact threshold together with four-time sufficiency. This remains a guarantee over every valid bank: it neither says that every three-time bank fails nor provides a lower bound for designed, adaptive or noisy sampling.
+
+**Two designed times and their exact resonance: a manual derivation.** The universal threshold quantifies over every valid bank. A fixed two-time bank can nevertheless recover many quartics. Fix $y=1$ and $\tau_1=1,\tau_2=2$, and compare arbitrary monic real quartics
+
+$$
+f=z^4+bz^3+cz^2+dz,\qquad g=f+uz^3+vz^2+wz,
+$$
+
+with valid full complex readings at both probes. Use the same $P_f$, $W$, $R$ and $I$ as above. Equality of the readings gives $I(1)=I(2)=0$, while
+
+$$
+I(2)-I(1)=64v.
+$$
+
+Thus $v=0$ and $du=bw$. The remaining real equations are
+
+$$
+\begin{pmatrix}-103-13c&-21-3c\\-709-49c&-69-5c\end{pmatrix}
+\begin{pmatrix}u\\w\end{pmatrix}=0,\qquad
+\Delta(c)=-2(41c^2+872c+3891).
+$$
+
+If $\Delta(c)\ne0$, both $u$ and $w$ vanish, so this two-time bank recovers the entire normalized quartic, without requiring initial real-rootedness. For example, the previously used real-rooted baseline $f=z^4-7z^2$ has $\Delta(-7)=408\ne0$ and
+
+$$
+P_f(1,i)=-6,\quad P_f(2,i)=4,\qquad
+h_f(1,i)=i,\quad h_f(2,i)=-15i/2.
+$$
+
+Both denominators are nonzero. Any valid monic quartic with a zero at the origin and these two full readings must equal $f$, including its double initial zero.
+
+The exceptional coefficients are real and negative:
+
+$$
+c_\pm=\frac{-436\pm\sqrt{30565}}{41},\qquad
+r(c)=-\frac{103+13c}{21+3c}.
+$$
+
+For either $c=c_\pm$, the matrix has rank one, with kernel $w=r(c)u$. Its denominator is nonzero because $41(-7)^2+872(-7)+3891=-204\ne0$. The additional equation $du=bw$ therefore gives an exact alternative: if $d\ne b r(c)$, the same two readings still force $g=f$; if $d=b r(c)$, their complete monic-quartic fiber is
+
+$$
+g_u=z^4+(b+u)z^3+cz^2+r(c)(b+u)z,\qquad u\in\mathbb R.
+$$
+
+All members of this fiber have valid readings: their observed real parts at $\tau=1,2$ are respectively $1+c$ and $25+3c$, both nonzero. Indeed, the quadratic $Q(c)=41c^2+872c+3891$ satisfies $Q(-1)=3060$ and $Q(-25/3)=-4756/9$. The kernel equations make both $W$ values zero, proving that all these valid full readings agree. Conversely, the equations just derived exclude every other candidate.
+
+The resonance can hide initial multiplicity even within the real-rooted class. Set $b=d=0$ and choose either exceptional $c$. Then $f=z^2(z^2+c)$ is real-rooted with initial order two, while for sufficiently small nonzero $u$,
+
+$$
+g_u=z\{z^3+uz^2+cz+r(c)u\}
+$$
+
+has initial order one and is also real-rooted. To check the latter claim, the cubic factor has discriminant
+
+$$
+-4c^3+\{c^2+18c r(c)-27r(c)^2\}u^2-4r(c)u^4>0
+$$
+
+for all sufficiently small $|u|$, since $c<0$. Thus it has three distinct real roots. Also $r(c)\ne0$, since $Q(-103/13)=-75060/169\ne0$, so zero is not one of these cubic roots. This supplies valid simple/double counterexamples at the very same two designed times. The nonresonance criterion and exact exceptional fibers complement the universal four-probe theorem; they provide neither a uniform two-probe guarantee nor a positive noise margin, actual $\Xi$ multiplicity result, or independent arithmetic RH proof.
 
 Inertia counts, the Riccati limit and known-degree reconstruction use different information. The Riccati reading uses a known base point, the heat equation, actual values and their variation, and a moving-time limit, respecting the [finite-jet and noisy fixed-height boundaries](appendix-m-finite-jets-and-simplicity.md). General fixed-time interpolation preserves no global real-zero condition; the Hermite counterexample above additionally retains real-rooted initial slices, while preserving no arithmetic identities, common growth or coefficient bound, or prescribed germ error constants. Exact-cubic identification also uses the exact degree and still supplies no uniform noisy guarantee; for exact quartics, varying heights at one fixed time or varying times at one fixed height both have universal threshold four. These use different information from the three-sample moving-time limit for each germ. These arguments neither acquire nor exclude actual multiple $\Xi$ zeros, supply the inputs of an independent arithmetic RH proof, nor resolve general Hecke, Dedekind or Artin GRH.
