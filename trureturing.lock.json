@@ -11276,6 +11276,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.margin_plateau": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.margin_plateau",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 931,
+      "signature": "theorem margin_plateau (n : ℕ) (hn : 6 ≤ n) (h₈ : n ≤ 8) : margin n = 1 / Real.sqrt (5 - 2*d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.margin_strict": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.margin_strict",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 951,
+      "signature": "theorem margin_strict (n : ℕ) (hn : 9 ≤ n) : 1 / Real.sqrt (5 - 2*d) < margin n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGateOrbit/Covering.mem_orbit_iff": {
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.mem_orbit_iff",
@@ -11283,6 +11309,19 @@
       "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
       "line": 107,
       "signature": "theorem mem_orbit_iff (n : ℕ) (v : Space) : v ∈ orbit n ↔ ∃ w : List Gate, w.length ≤ n ∧ endpoint w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGateOrbit/Covering.plateau_minimizers": {
+      "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
+      "name": "D5.S3.Geometry.FiniteGateOrbit.plateau_minimizers",
+      "kind": "theorem",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 921,
+      "signature": "theorem plateau_minimizers (n : Fin 3) (u : Space) : (‖u‖ = 1 ∧ height (6 + n) u = 1 / Real.sqrt (5 - 2*d)) ↔ Real.sqrt (5 - 2*d) • u ∈ plateauDirections n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
