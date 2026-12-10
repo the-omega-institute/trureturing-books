@@ -363,3 +363,129 @@ $$
  \sum_{\log p\ge a/2}\frac{|F(2\log p)|}{p}\le\int_a^\infty |F(v)|/v\,dv+Ce^{-\kappa\sqrt a}\le D_a/2+Ce^{-\kappa\sqrt a}.
 $$
 前述共享素数谐波估计给出 $D_a\le Ce^{-a/2}M_T^{\rm sh}(K)+Ce^{-\kappa'\sqrt a}$。沿 $I_T^{\rm sh}(r)$ 的下确界趋近序列得到 $I_T^{\rm ind}(r)\le(1+Ce^{-a/2})I_T^{\rm sh}(r)+C\log a$。取 $a=c/r-1$ 并使用一致尖锐上界 $I_T^{\rm sh}(r)\le CS(r)$，新增乘性项为 $O(r^3)$，故所述差值界及归一化下、上极限相等均得证。
+
+## 不限带宽的显式下界系数与对偶性 {#ou-zeta-prime-explicit-prefactor-lower}
+
+记 $c=c_*$、$S(r)=r^3e^{c/(2r)}$，两种扰动模型均满足
+$$
+ \liminf_{r\downarrow0}\inf_{T\ge1}\frac{I_T^m(r)}{S(r)}\ge\frac{32}{9\pi^2c^2}>\frac1{15}.
+$$
+故充分小的 $r$ 下有 $I_T^m(r)\ge S(r)/15$，对高度及实际带宽一致成立。下界系数由全部附近频率截断上的显式正概率律估计给出。
+
+### 标量正性模量
+
+对 $0<\Delta<c$，定义 $d(\Delta)=\inf_P D(P)$，下确界取遍一阶绝对矩至多为 $c-\Delta$ 的偶概率律，其中 $D(P)=\int_{|s|>1}|F_P(s)|\,ds$，允许无穷值。矩界所给弱紧性及 Fatou 引理保证下确界取到（矩充分小的 Gaussian 律有有限尾部）。记 $\kappa_*=\liminf_{\Delta\downarrow0}d(\Delta)/\Delta^3$。我们证明
+$$
+ \frac\pi{54c^2}\le\kappa_*\le\frac1{3c^2}.
+$$
+使用 $I$ 上的扭转函数 $\tau(s)=\sqrt{(1/4-s^2)_+}$，有 $|D|\tau=1$、$\int\tau=E(\tau)=\pi/8$。定义 $g_0=8\sqrt{2\pi}\tau/\pi$ 及辅助窗 $w_{\rm tor}=|\mathcal F^{-1}g_0|^2$。其逆变换因子为 $8\tau/\pi$ 的特征函数，故 $0\le w_{\rm tor}\le1$、$w_{\rm tor}(0)=1$。其 Fourier 变换除以 $2\pi$ 是支撑于 $[-1,1]$ 的非负概率密度 $\phi$（两个 $8\tau/\pi$ 的卷积），由半圆密度积分可知方差为 $1/8$。故 $1-w_{\rm tor}(x)\le\min(1,x^2/16)\le |x|/4$。由二次型及范数，有 $\int|x|w_{\rm tor}(x)\,dx=16$、$\int w_{\rm tor}=64/(3\pi)$。矩 16 在满足 $v(0)=1$、有限一阶矩的可积非负带宽一函数 $v$ 中最优。将 $v=|\mathcal F^{-1}g|^2$ 因式分解，因子支撑于 $I$，故 $|\int g|^2=2\pi$。由扭转方程有 $2\pi=|E(g,\tau)|^2\le E(g)E(\tau)=(\pi/8)m(v)$，且 $g_0$ 乘常相位取等。
+
+对矩 $m\le c$、$D=D(P)$ 有限的律 $P$，$f=F_P$ 可积，故具有连续密度 $p$。令 $e(x)=(2\pi)^{-1}\int_{|s|>1} f(s)e^{isx}\,ds$、$q=p-e$。则 $|e|\le D/(2\pi)$、$\widehat q$ 支撑于 $[-1,1]$，且对 $0<\epsilon<1$，$Q_\epsilon=(q+D/(2\pi))w_{\rm tor}(\epsilon\cdot)$ 非负且带宽至多为 $1+\epsilon$。其质量为 $N_\epsilon=Z_\epsilon+(D/(2\pi\epsilon))\int w_{\rm tor}$，其中 $Z_\epsilon=\int pw_{\rm tor}(\epsilon\cdot)\ge1-\epsilon m/4$。由于 Fourier 支撑不交，$ew_{\rm tor}(\epsilon\cdot)$ 的积分为零。对矩的有符号误差，由分布恒等式 $\widehat{|x|}=-2\operatorname{Fp}(1/s^2)$，在 $[-\epsilon,\epsilon]$ 外有
+$$
+ \widehat{|x|w_{\rm tor}(\epsilon\cdot)}(s)=-2\int_{-\epsilon}^{\epsilon}\frac{\phi_\epsilon(y)}{(s-y)^2}\,dy,\qquad \phi_\epsilon(y)=\epsilon^{-1}\phi(y/\epsilon).
+$$
+有限部分卷积在此分离集合上为普通积分（亦可用衰减指数正则化 $|x|$）。Fubini 给出 $|\int |x|e(x)w_{\rm tor}(\epsilon x)\,dx|\le D/[\pi(1-\epsilon)^2]$。故
+$$
+ m(Q_\epsilon)\le m+\frac{8D}{\pi\epsilon^2}+\frac{D}{\pi(1-\epsilon)^2},\qquad c\le\frac{1+\epsilon}{N_\epsilon}m(Q_\epsilon).
+$$
+这里 $m(Q_\epsilon)$ 指未归一化的一阶绝对矩。第二个不等式将密度归一化并将其随机变量放大 $1+\epsilon$ 倍至带宽一。
+
+沿任一满足 $\Delta\downarrow0$、$m(P)\le c-\Delta$ 及 $D(P)=O(\Delta^3)$ 的序列，任一弱极限由 Fatou 引理具有 $[-1,1]$ 内的特征支撑且矩至多为 $c$。由极值性其矩为 $c$，故矩收敛至 $c$ 且沿序列 $|x|$ 一致可积。对固定 $t>0$ 取 $\epsilon=t\Delta$。在紧集上 $(1-w_{\rm tor}(\epsilon x))/\epsilon$ 一致趋于零，且其上界为 $|x|/4$。因此 $1-Z_\epsilon=o(\Delta)$ 且 $N_\epsilon=1+o(\Delta)$，因为新增质量为 $O(D/\epsilon)=O(\Delta^2)$。代入上述矩不等式得 $\Delta\le ct\Delta+8D/(\pi t^2\Delta^2)+o(\Delta)$，故 $\liminf D/\Delta^3\ge(\pi/8)t^2(1-ct)$。取 $t=2/(3c)$ 得 $\pi/(54c^2)$。每个实现有限标量下极限的有界子序列均满足该论证，无穷下极限亦满足此界。
+
+反向界使用伸缩的标准律 $p_\delta(x)=(1+\delta)K_*((1+\delta)x)$，其矩亏量为 $\Delta=c\delta/(1+\delta)$。由精确二次边缘得 $D(p_\delta)=2(1+\delta)\int_{1/(1+\delta)}^1F_*(s)\,ds=\Delta^3/(3c^2)(1+o(1))$。特别地，对该族作带宽一的修复必须至少提高一阶矩 $\Delta$，且 $W_1$ 代价至少为 $\Delta$。这给出矩误差为 $o(D^{1/3})$ 的修复的尖锐障碍。
+
+### 对附近素数截断积分
+
+对矩至多为 $r$ 的可用核记 $A=c/r$、$h(u)=|F(u)|$ 及 $H(a)=\int_{[a,\infty)}h\,d\mu$，其中 $d\mu$ 为上述素数测度。定量素数定理的差异估计给出 $H(a)=\int_a^\infty h(u)\,du+O(e^{-\gamma_0\sqrt a})$，对带宽一致成立。在 $a=A-z$ 处，$aX$ 的律的矩至多为 $c-zr$，故 $\int_a^\infty h(u)\,du\ge(a/2)d(zr)$。固定 $R>0$ 及 $0<\kappa<\kappa_*$。对 $0\le z\le R$ 一致有 $H(A-z)\ge(\kappa/2)(A-z)z^3r^3-o(r^N)$，其中 $N$ 为任一固定数值，在 $z=0$ 处用非负性。置 $W(a)=e^{a/2}/a$，它在 $a>2$ 时递增。Tonelli 给出
+$$
+ \sum_{\log p\ge A-R}p^{-1/2}h(\log p)=W(A-R)H(A-R)+\int_{A-R}^\infty W'(a)H(a)\,da.
+$$
+保留至 $A$ 的积分并代入下界，除以 $S(r)$ 给出一致下极限 $(\kappa/2)R^3e^{-R/2}+(\kappa/4)\int_0^R z^3e^{-z/2}\,dz$。令 $R\to\infty$ 及 $\kappa\uparrow\kappa_*$ 得 $24\kappa_*$。每个频率 $u\ge A-R$ 的两个独立均匀端点相位的平均绝对正弦差，由完整周期比例一致趋于 Haar 均值 $8/\pi^2$，对 $T\ge1$ 成立。故独立算术范数除以 $S(r)$ 后的一致下极限至少为 $192\kappa_*/\pi^3$。此前证明两模型下确界差为 $O(\log(1/r))$，故共享模型有相同下极限。代入 $\kappa_*\ge\pi/(54c^2)$ 即证所述显式界。由 $\pi<22/7$ 及 $c<2.3156$ 知 $32/(9\pi^2c^2)>1/15$。
+
+### 精确凸对偶
+
+对 $m>0$ 令 $\mathcal P_m$ 为矩至多为 $m$ 的偶概率律的弱紧凸集合。若 $0<m<c$，标量尾部问题具有精确对偶
+$$
+ d(c-m)=\sup_{R>1,\,q,\,\lambda\ge0}\left\{\inf_x\left[\int q(s)\cos(sx)\,ds+\lambda|x|\right]-\lambda m\right\},
+$$
+其中 $q$ 为实偶可测函数，支撑于 $1<|s|<R$ 且 $|q|\le1$。对有限 $R$，截断尾部是这些线性 Fourier 测试的上确界，且由控制收敛在 $\mathcal P_m$ 上连续。由 Sion 极小极大定理交换对律的下确界及对 $q$ 的上确界。对任一有界连续偶函数 $V$，单矩对偶为 $\inf_{P\in\mathcal P_m}\int V\,dP=\sup_{\lambda\ge0}\{\inf_x(V(x)+\lambda|x|)-\lambda m\}$。确实，左式作为 $m>0$ 的函数有限、凸且单调不增。取 $m$ 处的支撑斜率 $-\lambda\le0$ 并应用等质量支撑于 $\pm x$ 的测试律，得到弱对偶的反向（在 $x=0$ 时用连续性及同类测试律的极限）。随 $R$ 增大，截断泛函的最小值收敛至其上确界的最小值，由弱紧性及在极小化序列的子序列极限上测试每个固定截断泛函得到。故对偶成立。
+
+对任一偶概率律 $P$，将独立算术范数 $\mathscr J_T(P)$ 延伸为同一端点上确界及全部素数幂上的绝对系数和，允许无穷代价。不限带宽的下确界恰为 $I_T^{\rm ind}(r)=\min_{P\in\mathcal P_r}\mathscr J_T(P)$。由弱紧性及连续有限测试上确界的下半连续性知最小值取到，可用核给出有限代价。为逼近任一有限代价律，先混入少量矩严格较小的可用律，产生严格余量且由凸性使代价增加至多为趋零量。与矩充分小的带限 Schwartz 概率逼近恒等算子卷积，保持矩约束，且 Fourier 乘子绝对值至多为一使每个独立系数不增。此时密度具有有限带宽及有界导数。乘以频率宽度缩小、趋于一的非负 Schwartz 窗，再归一化。控制收敛给出矩收敛，且有限系数向量在共同集合上收敛，对端点一致成立。所得可用核保持矩低于 $r$，且从上方逼近代价。故等式成立。
+
+令 $\mathcal B_T$ 为三角多项式的全部有限凸混合集合
+$$
+ b(x)=\frac1\pi\sum_{p^k\le N}\frac{p^{-k/2}\xi_{p,k}}k|\sin(tk\log p)-\sin(Uk\log p)|\cos(k\log p\,x),\qquad |\xi_{p,k}|\le1,
+$$
+其中 $N$ 有限且端点取自允许范围。则 $\mathscr J_T(P)=\sup_{b\in\mathcal B_T}\int b\,dP$。对 $\mathcal P_r$ 及 $\mathcal B_T$ 应用 Sion 定理，再应用单矩对偶，得到精确恒等式
+$$
+ I_T^{\rm ind}(r)=\sup_{b\in\mathcal B_T,\,\lambda\ge0}\{\inf_x[b(x)+\lambda|x|]-\lambda r\}.
+$$
+因此满足所有 $x$ 上 $b(x)+\lambda|x|\ge a$ 的有限多项式混合认证 $I_T^{\rm ind}(r)\ge a-\lambda r$。归一化下极限等价于所有可行的依赖 $r$ 的证书族的归一化下极限的上确界，只需使每个证书距其最优值在 $o(S(r))$ 内。
+
+由此得到两个取值限制。支撑于 $|s|\ge1$ 的有限有符号外部 Fourier 测度 $\nu$ 无法认证处处 $|x|-c+\int\cos(sx)\,d\nu(s)\ge0$。若成立则对 $K_*$ 积分将得到等号，因为其特征函数在外部消失且由整函数因子知 $K_*>0$ 几乎处处。连续性将迫使处处取等，与 Fourier 势有界矛盾。此外有限算术多项式无法取到正的对偶最优值。有限代价极小化律由端点平均采样及素数定理差异估计知特征函数可积（先于有界区间应用估计，再单调趋于无穷）。其连续密度在某开区间上严格为正。互补松弛将迫使 $b(x)+\lambda|x|$ 在该区间为常数。在一个半轴上的解析性和有界性给出 $b$ 为常数、$\lambda=0$，无零频则推出 $b=0$、对偶值为零。精确最优首项系数及其归一化极限是否存在仍是开放问题。
+
+## 有界截断偏移下的完整边界核形 {#ou-zeta-finite-cutoff-profiles}
+
+实际带宽 $A=c/r+O(1)$ 下的首项系数具有双核形变分刻画。令 $\mathcal X$ 为负半轴上几乎处处为零且具有上述有限齐次二次型 $E$ 的复可测函数。对外部积分给出
+$$
+ \frac1\pi\int_0^\infty |h(y)|^2\frac{dy}{y}\le E(h),\qquad h\in\mathcal X.
+$$
+对 $h_-,h_+\in\mathcal X$，置 $y\ge0$ 时 $P_\pm(y)=b\sqrt y+h_\pm(y)$，其中 $b=2\sqrt{c/\pi}$，并令
+$$
+ Q_h(v)=\int_0^v P_+(v-y)\overline{P_-(y)}\,dy\quad(v\ge0),\qquad Q_h(v)=0\quad(v<0).
+$$
+两因子局部平方可积，$Q_h$ 连续。Hardy 界及 Cauchy–Schwarz 给出 $v\ge0$ 时 $|Q_h(v)|\le C_b(v^2+v[E(h_-)+E(h_+)])$。
+
+考虑任意偶非负概率密度序列 $K_n$，其一阶矩 $m_n\le r_n\downarrow0$，实际带宽 $A_n=c/r_n+\delta_n$ 且 $\delta_n$ 有界。沿一子序列 $\delta_n\to\delta\ge0$、$\nu_n=A_n(A_nm_n-c)\to\nu\in[0,c\delta]$。存在 $h_\pm\in\mathcal X$ 及支撑型域内向量 $w\perp g_*$，使
+$$
+ E(h_-)+E(h_+)+E(w)-c\|w\|_2^2\le\nu,\qquad A_n^2F_n(A_n-v)\longrightarrow Q_h(v)
+$$
+对 $v$ 局部一致成立。其中 $Q_h$ 为实函数，且 $A_n^2(r_n-m_n)\to c\delta-\nu$。反之，每个满足 $E(h_-)+E(h_+)\le\nu\le c\delta$ 的此类实核形 $Q_h$ 均可由具有所述极限参数的 Schwartz 可用密度实现。特别地，当 $\nu=c\delta$ 时可规定矩恰为 $m_n=r_n$。对每个固定 $T$，沿该子序列的归一化算术范数具有极限
+$$
+ \frac{e^{\delta/2}}{\pi c^3}\mathcal V_T(e^{-v/2}|Q_h(v)|).
+$$
+上述结论适用于有界实际截断偏移。
+
+### 两端点处的紧性与能量
+
+$A_nX_n$ 的律具有单位截断及矩 $\mu_n=A_nm_n\ge c$（由极值性）。故 $\delta_n\ge0$ 且 $0\le\nu_n\le A_nr_n\delta_n=c\delta_n+o(1)$。将该律用支撑于 $I$ 的范数一复因子 $f_n$ 因式分解。调整常相位并写 $f_n=a_ng_*+A_n^{-1/2}z_n$，其中 $a_n\ge0$、$z_n\perp g_*$。弱特征函数方程及谱间隙 $\lambda>0$ 给出 $\nu_n=E(z_n)-c\|z_n\|_2^2$、$\lambda\|z_n\|_2^2\le\nu_n$ 以及 $E(z_n)\le(1+c/\lambda)\nu_n$。于是 $a_n\to1$。由支撑型域内的紧性，取子序列使 $z_n\rightharpoonup w$ 在该域内成立且 $z_n\to w$ 在 $L^2(I)$ 中成立。
+
+两个函数 $H_{-,n}(y)=z_n(-1/2+y/A_n)$ 及 $H_{+,n}(y)=z_n(1/2-y/A_n)$ 由临界伸缩知其能量为 $E(z_n)$，且在 $[0,A_n]$ 外为零。半轴 Hardy 界及局部半阶半范数界由 Rellich 定理给出局部 $L^2$ 紧性。沿对角子序列，$H_{\pm,n}\to h_\pm$ 在每个有界 $L^2$ 区间上成立，且 Fatou 给出有限能量。对固定内部极限 $w$，外部积分给出 $\int_I|w(s)|^2/\operatorname{dist}(s,\partial I)\,ds<\infty$。特别地 $\int_0^R|w(-1/2+y/A_n)|^2dy\le R\int_0^{R/A_n}|w(-1/2+d)|^2\,dd/d\to0$，另一端点亦然。故 $z_n-w$ 的重缩放具有相同局部极限。将 $z_n-w$ 的非负二次型积分限制在以端点为中心、半径 $R/A_n$ 的两个不交正方形上。变换变量并应用 Fatou 后，其下极限至少为 $h_\pm$ 限制在 $[-R,R]^2$ 上的能量之和。令 $R\to\infty$。弱型收敛及强 $L^2$ 收敛给出所需能量界 $\nu=E(w)-c\|w\|_2^2+\lim E(z_n-w)\ge E(w)-c\|w\|_2^2+E(h_-)+E(h_+)$。内部贡献非负。
+
+置 $P_{-,n}(y)=\sqrt{A_n}f_n(-1/2+y/A_n)$ 及 $P_{+,n}(y)=\sqrt{A_n}f_n(1/2-y/A_n)$。平方根边界展开及局部 $L^2$ 收敛推出 $P_{\pm,n}\to P_\pm$ 在半轴每个紧区间上强收敛。$0\le v\le A_n$ 时的精确重叠公式为
+$$
+ A_n^2F_n(A_n-v)=\int_0^v P_{+,n}(v-y)\overline{P_{-,n}(y)}\,dy.
+$$
+Cauchy–Schwarz 将 $[0,R]$ 上卷积差的上确界界为两个局部 $L^2$ 误差与有界 $L^2$ 范数的乘积之和，证明局部一致收敛。负的 $v$ 两边均为零，密度的偶性推出 $Q_h$ 实值。在标准坐标中有 $(c/r_n)^2F_n(c/r_n+v)\to Q_h(\delta-v)$。矩余量恒等式由 $A_n^2(r_n-m_n)=A_nr_n\delta_n-\nu_n$ 得到。$g_*$ 的全局平方根界及 $H_{\pm,n}$ 的 Hardy 估计给出 $\|P_{\pm,n}\|_{L^2(0,v)}^2\le C(v^2+v)$，故在 $0\le v\le A_n$ 时 $A_n^2|F_n(A_n-v)|\le C(v^2+v)$。
+
+算术极限使用仅素数的绝对系数范数。$u=\log p<A_n/2$ 部分为 $O(e^{A_n/4})$。在剩余区间对素数测度积分 $e^{u/2}|F_n(u)||\sin(tu)-\sin(Uu)|/u$。其大小及 Lipschitz 常数为 $O_T(e^{A_n/2})$，故素数定理差异为 $o(e^{A_n/2}A_n^{-3})$，对端点及 $T$ 的紧区间一致成立。提出此尺度后，$0\le v\le A_n/2$ 上的权重 $e^{-v/2}A_n^2|F_n(A_n-v)|A_n/(A_n-v)$ 由全局包络在 $L^1((1+v)dv)$ 中收敛到 $e^{-v/2}|Q_h(v)|$。如标准核计算，以大小 $2\pi/A_n$ 的端点移动放松两相位。高次素数幂贡献为 $O(\log A_n)$。由于 $e^{A_n/2}A_n^{-3}/S(r_n)\to e^{\delta/2}/c^3$，所述算术极限成立。
+
+### 恢复构造与最小能量代价
+
+紧支撑于 $(0,\infty)$ 的光滑函数在 $\mathcal X$ 中能量稠密。为验证此点，取光滑截断 $\chi$，在 $[-1,1]$ 上为一、在 $[-2,2]$ 外为零且 $0\le\chi\le1$。对乘子 $a$，乘积差不等式给出
+$$
+ E(ah)\le\frac1\pi\iint |a(x)|^2\frac{|h(x)-h(y)|^2}{|x-y|^2}\,dxdy+\frac1\pi\int |h(y)|^2 B_a(y)\,dy,\quad B_a(y)=\int\frac{|a(x)-a(y)|^2}{|x-y|^2}\,dx.
+$$
+对 $a=\chi(\cdot/L)$ 或 $1-\chi(\cdot/L)$，由伸缩及紧支撑上的 Lipschitz 界有 $B_a(y)\le CL/(L+|y|)^2\le C/y$，其中 $y>0$。对 $1-\chi(\cdot/L)$ 取 $L\to\infty$，对 $\chi(\cdot/L)$ 取 $L\downarrow0$，由控制收敛及 Hardy 界知两项均趋于零。先在无穷远截断再在零点附近截断，对所得支撑远离零点的普通 $H^{1/2}$ 函数作平滑。这给出能量逼近及局部 $L^2$ 收敛。
+
+先取正半轴上紧支撑光滑的 $h_\pm$，并取实光滑内部函数 $w\perp g_*$ 满足 $E(w)-c\|w\|_2^2=\nu-E(h_-)-E(h_+)$，利用谱间隙伸缩一个非零正交函数（右侧为零则取零）。置 $\epsilon=r/c$ 并令
+$$
+ k_\epsilon(s)=\sqrt\epsilon\left[w(s)+h_-((s+1/2)/\epsilon)+h_+((1/2-s)/\epsilon)\right],\qquad f_\epsilon=(g_*+k_\epsilon)/\|g_*+k_\epsilon\|_2.
+$$
+在充分小的 $\epsilon$ 下三者支撑不交。端点项的范数平方及基态配对为 $O(\epsilon^2)$，故 $\|g_*+k_\epsilon\|_2^2=1+\epsilon\|w\|_2^2+O(\epsilon^2)$。由伸缩其能量为 $\epsilon E(h_\pm)$。不交支撑的交叉二次型配对有界于其 $L^1$ 范数乘积除以 $\pi$ 与距离平方之积。两个端点间的代价为 $O(\epsilon^3)$，与内部向量间为 $O(\epsilon^2)$。故精确恒等式 $E(f_\epsilon)-c=(E(k_\epsilon)-c\|k_\epsilon\|_2^2)/\|g_*+k_\epsilon\|_2^2$ 给出 $\mu_\epsilon=c+\nu\epsilon+o(\epsilon)$。
+
+由此因子得到的密度可以不对称。对物理空间对称化保持矩并将其特征函数替换为实部。在极端频率边缘附近，因子仍为正基态除以其归一化量，因为端点修正在零点的小邻域为零。因此对称化的变换在紧靠一的左侧为正，实际截断为一。在自变量中伸缩 $q_\epsilon=\mu_\epsilon/r+\delta-\nu/c=c/r+\delta+o(1)$ 倍。其矩为 $\mu_\epsilon/q_\epsilon\le r$，若 $\nu=c\delta$ 则取等。由于 $q_\epsilon\epsilon\to1$，重叠公式给出实核形 $Q_h$、所述能量及余量极限。对一般 $h_\pm$，由上述稠密引理在能量中逼近。由局部 $L^2$ 收敛知卷积局部一致收敛。保留对应原规定 $\nu$ 的内部向量，并令逼近指标充分缓慢趋于无穷，使固定指标下归一化能量及局部核形的误差趋于零；极限偏移收敛至 $\delta$。由谱间隙及 Hardy 估计，此对角恢复保留全局包络。
+
+为在每个固定物理截断处实现 Schwartz 正则性，将密度乘以 $w(\tau\cdot)$，窗取自内部为正的偶光滑频率紧支撑函数，归一化并伸缩恢复矩。窗的变换在其开支撑内部为正，故卷积将实际边缘精确扩展窗宽度：紧靠新边缘的左侧只有原变换的近边缘正部分参与。一阶矩及归一化量收敛，且绝对一致 Fourier 误差趋零。在每个固定 $r$ 下取足够小的 $\tau$，使截断变化为 $o(1)$、一致 Fourier 误差为 $o(A_r^{-2})$ 且算术范数变化为 $o(S(r))$（在该固定 $r$ 下，有限系数在共同素数幂集合上收敛）。这保持了局部边缘极限及所述余量和能量极限，完成恢复证明。
+
+对连续实函数 $Q$ 定义 $\mathcal D(Q)=\inf\{E(h_-)+E(h_+):h_\pm\in\mathcal X,\ Q_h=Q\}$，空表示类时取 $+\infty$。有界能量的极小化序列具有局部 $L^2$ 紧性，Fatou 及局部一致卷积收敛给出有限时的取到。故可能的 $(\delta,Q,\nu)$ 恰为满足 $\mathcal D(Q)\le\nu\le c\delta$ 的三元组。有界实际偏移族所有可实现归一化算术子序列极限的下确界为
+$$
+ \mathcal C_T^{\rm finite}=\inf_{h_\pm\in\mathcal X,\,Q_h\ {\rm real}}\frac{\exp((E(h_-)+E(h_+))/(2c))}{\pi c^3}\mathcal V_T(e^{-v/2}|Q_h(v)|).
+$$
+下界由能量代价及极限公式得到，取 $\nu=c\delta=E(h_-)+E(h_+)$ 的恢复给出上界。
+
+### 实偶非负因子的子类
+
+设截断一的谱因子可选为实偶非负。其端点极限则为同一实函数 $h$，其中 $P=b\sqrt y+h\ge0$。将 $h$ 替换为 $h_0=\min(h,0)$ 收缩能量且给出 $0\le P_0=b\sqrt y+h_0\le P$，故非负卷积 $P_0*P_0$ 逐点不增。由于 $c\delta\ge2E(h)$，极限系数以下式为下界，$e^{E(h_0)/c}\mathcal V_T(e^{-v/2}(P_0*P_0)(v))/(\pi c^3)$，其中权重为 $e^{-v/2}$ 与卷积的逐点乘积。置 $\eta=-h_0/b$，故 $0\le\eta\le\sqrt y$ 且 $\eta\in\mathcal X$。由截断引理，$L_j\to\infty$ 时的紧截断 $(1-1/j)\chi(\cdot/L_j)\eta$ 在能量中收敛，满足前述边界变分类的严格障碍条件及普通 $H^{1/2}$ 正则性。其加权卷积由局部界及控制收敛而收敛。故前一节的限制变分上界亦为此因子子类的下界。反之此前边界扣除构造允许实偶非负因子，且在窗卷积及伸缩下保持该性质。所得子类最优值等于限制下确界。
+
+在一般类中，密度偶性推出 $Q_h$ 实值。实偶有符号因子已可产生负值。例如在 $y\ge0$ 上取光滑 $m$，满足 $|m|\le1$，在 $[0,9/10]$ 上等于 $-1$、在 $[11/10,\infty)$ 上等于 $1$。共同修正 $h=b\sqrt{y_+}(m(y)-1)$ 具有有限能量，其外部项可积且内部平方根差归结为有界区域上 $C/(\sqrt x+\sqrt y)^2$ 的积分，后者有限。在 $v=2$ 处，$m(y)m(2-y)=-1$ 于 $[9/10,11/10]$ 外成立，故 $Q_h(2)/b^2\le-\pi/2+2/5<0$。恢复构造以有界截断偏移实现此有符号核形。复双核形最优值与限制非负因子最优值是否相等，以及其中任一个与不限带宽归一化下确界的联系仍是开放问题。
