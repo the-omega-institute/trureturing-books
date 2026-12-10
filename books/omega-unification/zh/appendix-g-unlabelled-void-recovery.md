@@ -91,3 +91,80 @@ $$
 若 $N<d+1$，碰撞概率为零。沿所述欠采样子序列，选择 $A>1/(b\sqrt\kappa)$。上述界的对数至多为 $\log D-(d+1)b\sqrt{\log D}+O((d+1)\log L+\log L)\to-\infty$，同时 $NL/D\to0$。故实际两个数据混合律的总变差趋零。两个目标的测试均值保持正距离且集中。由于 $F$ 为 1-Lipschitz，以两均值的中点对任意目标估计作阈值检验，错误决定（除去概率趋零的集中例外事件）对应正的 $W_1$ 误差。等先验检验误差至少为 $(1-\mathrm{TV})/2$。这证明每个违反条件的子序列上的正极小极大风险及匹配的一致性阈值。
 
 单位分量补齐与矩比较方法与 [Kayal–Magniez–Sen–Szabó，第 3.3 和 5.3 节](https://arxiv.org/abs/2611.05117v1) 相关。额外的对偶步骤给出固定总数整数单纯形上的严格混合矩相等，带锚点的钟周期构造保持计数律并将分离转移至联合间距目标。[Wu–Yang，定理 4](https://arxiv.org/abs/1612.03375v2) 研究固定总体瓮中的支撑大小估计。此处结果涉及具有空间计数约束及重复出现项的相应间距律估计实验，其下界量化未知容许谱。
+
+## 定量过渡律 {#ou-zeta-unlabelled-quantitative-transition}
+
+记 $S=\log D$、$q=\log(D/N)$，假设 $q\to\infty$ 且 $q=o(\sqrt S)$。保持匹配下界中的固定正预算及 $M>1$。记 $R_{\rm joint}$ 为极小极大期望联合 $W_1$ 风险，$R_{\rm stop}(s)$ 为阈值 $s$ 处无权止损泛函的极小极大期望绝对误差。对于某个仅依赖于 $M$ 的固定 $s_*\in(1/2,1]$，存在正常数 $c,C$ 使
+$$
+ c\exp(-CS/q^2)\le R_{\rm stop}(s_*)\le R_{\rm joint}\le C\exp(-cS/q^2).
+$$
+特别地，在此过渡区间中风险对数为 $-S/q^2$ 阶。下界将平衡矩匹配扩展至增长次数，上界使用整数计数网格。
+
+### 一致的平衡矩分离
+
+记 $E_{L,d}$ 为上述 $\mathcal C_L$ 上以 $d$ 次多项式一致逼近 $v$ 的距离。证明存在绝对正常数 $c_0,C_0$，使充分大 $L$ 时
+$$
+ 2E_{L,d}\ge\exp[-C_0\max(1,d^2/L)]\qquad(1\le d\le c_0 L).
+$$
+回忆多项式界 $G(R)=2(4e)^{\max(2,\lceil2e^2R\rceil)}$ 及 $\|p^{(j)}\|/j!\le\|p\|[e^2d^2/(H_0j^2)]^j$。对整数参数 $r,B,j$ 置
+$$
+ R_s=(r-2)^2/(B-1),\quad K_s=2G(R_s),\quad K_h=G(4d^2/L),\quad
+ \beta=4e^2d^2B/(Lr^2),\quad e_j=\frac1{2^{j+1}(j+1)}.
+$$
+要求 $B\ge j+1$、$B\ge\max(2,\lceil2e^2 R_s\rceil)$、$\lfloor L/4\rfloor+1\ge\max(2,\lceil8e^2d^2/L\rceil)$、$B\le\lfloor L/4\rfloor$、$\beta<1$ 及 $K_s(e^2R_s/j)^j\le1/[2(j+1)]$。同一向前差分与标量对偶论证即给出支撑于 $0,\ldots,B$ 的单位均值概率律，其矩匹配至 $r-1$ 次且零点质量相差至少 $2e_j$。
+
+使用前述 $m$ 个独立隐变量的单位分量补齐。密集补齐取 $m=\lfloor L/2\rfloor$、$\xi=e^{-L/(32B)}$。由于每个隐变量均值为一、取值于 $[0,B]$，其方差至多为 $B$。Bernstein 不等式将所有隐变量之和超过 $L$ 以及任一中间律中固定隐变量之和超过 $3L/4$ 的概率均界为 $\xi$（相应指数分别至少为 $3L/(16B)$ 和 $3L/(56B)$）。稀疏补齐取 $m=\lfloor L/(2B)\rfloor$、$\xi=0$，此时每个和至多为 $L/2$。同样的幂和代入及 Taylor 估计使每次良好条件替换误差至多为 $2K_h\beta^r/(1-\beta)$，例外事件贡献至多为其概率 $\xi$。原始空置率差至少为 $2me_j/L-2B\xi$。与对称一致逼近多项式及其有界仿射缩放作比较，第二次对偶给出严格匹配先验，其分离量 $2E_{L,d}$ 满足
+$$
+ 2E_{L,d}\ge 2me_j/L-(2B+2m)\xi-4mK_h\beta^r/(1-\beta).
+$$
+
+为统一选参，置 $\alpha=\max(1,d^2/L)$、$r=\lceil2^{16}(\alpha+\log(L+1))\rceil$、$B=\lfloor r^2/(64e^2\alpha)\rfloor$、$j=\lceil2^{15}\alpha\rceil$。充分大 $L$ 时，$R_s\le128e^2\alpha$、$\log K_s\le34000\alpha$、$\log K_h\le150\alpha$、$\beta\le1/16$ 且 $e^2R_s/j<1/4$。故 $K_s(e^2R_s/j)^j\le e^{-11400\alpha}\le1/[2(j+1)]$、$e_j\ge e^{-23000\alpha}$，且 $K_h\beta^r\le e_j L^{-10}$。标量网格长度条件由充分大 $L$ 时 $B\ge r^2/(128e^2\alpha)$ 推出。因 $B\le C(\alpha+\log L)^2/\alpha$，缩小 $c_0$ 并取大 $L$ 可满足其余条件。对 $\alpha\le c_1\sqrt L$，取充分小 $c_1>0$ 使 $L/(32B)$ 以固定裕量大于 $23000\alpha+\log(16(B+L))$，并使用密集补齐；所示界给出 $2E_{L,d}\ge e_j/4$。事实上对充分小 $c_1$ 与大 $L$，此范围中对任何所需固定 $C'$ 有 $L\alpha\ge C'(\alpha+\log L)^3$。对 $\alpha>c_1\sqrt L$，有 $B\le C\alpha$，缩小 $c_0$ 后 $B\le L/4$，稀疏补齐中 $m\ge L/(4B)$。此时上述界给出 $2E_{L,d}\ge e_j/(4B)\ge e^{-C_0\alpha}$。所断言的一致分离得证，在次数倍数增长时也产生严格匹配先验。将下述离散网格逼近以网格上界 $L$ 逐坐标应用，得到反向界 $2E_{L,d}\le C e^{-c d^2/L}$，其中 $C\sqrt L\le d\le c_0L$。
+
+### 带权观测下界
+
+此区间需要涵盖任意慢发散的 $q$。为比较实际观测，将数量 Poisson 化至均值 $2N$，保留其两个准确坐标 $(x,h)$。记依赖于谱的归一化量为 $Z_n(x)$、$Z_0(x)=D C_\rho(x)$。由共同计数律一致地有 $Z_n/Z_0=1+O(S/D)$。在带标记过程强度中将归一化量替换为 $Z_0$，总变差代价至多为 $C\sqrt N S/D$：强度的 Hellinger 距离平方至多为 $C N S^2/D^2$，而 Poisson 过程的亲和度等于该平方距离负一半的指数。已知名义边际 $q_0(h)$ 满足 $\|q_0\|_\infty+\operatorname{Lip}(q_0)\le C/D$，因为尺度资格集至多由两个具有 Lipschitz 端点的区间（与固定尺度范围取交）构成，且被积函数及其纵坐标导数均为 $O(1/D)$。
+
+使用上述带锚点周期并取 $L=\lfloor\kappa S\rfloor$。在独立组成先验下，名义过程按周期分解。在一个周期中总强度为 $\Lambda_*+t(n)$，其中固定代表点处 $\Lambda_*=2N Q q_0(h_*)$，$t$ 是组成的仿射函数且 $|t|\le\zeta=CNL^2/D^2$。此由边际的 Lipschitz 性和准确总数 $Q$ 推出。总均值至多为 $\mu=CNL/D$。一个有序 $r_0$ 点带标记列表的似然为已知因子乘 $e^{-\Lambda_*}e^{-t(n)}$ 和 $n$ 中次数至多 $r_0$ 的单项式。
+
+对于至多 $d-1$ 个点的列表，将 $e^{-t}$ 替换为 $1-t$。所得积分在匹配先验下完全相等，因为次数至多为 $d$。余项以 $e^\zeta\zeta^2/2$ 为界，且对去掉 $e^{-t}$ 的单项式似然因子积分至多为 $e^\zeta$。由 Poisson 阶乘矩界，舍去的列表在任一先验下概率至多为 $(e\mu/d)^d$。取 $J=O(D/L)$ 个周期，乘积律总变差界和 Hellinger 比较于是给出固定 $N$ 混合律的总变差上界，其阶为
+$$
+ \sqrt N S/D+(D/L)e^{2\zeta}\zeta^2+J(e\mu/d)^d+e^{-cN}.
+$$
+事实上对原均值 $2N$ 的 Poisson 过程随机排序，在数量足够时返回前 $N$ 个点，得到的总变差等于固定数量实验总变差的 $(1-p_{\rm low})$ 倍，其中 $p_{\rm low}\le e^{-cN}$。当 $N\le D$，所示前两项为 $O(S/\sqrt D+L^3/D)$。
+
+取 $d=\lceil 2 S/q\rceil$。因 $\mu=O(Le^{-q})$ 且 $q\to\infty$，碰撞界的对数至多为 $S-d(q-\log q+O(1))\to-\infty$。又 $d/L\to0$，且 $d^2/L\asymp S/q^2=o(S)$ 而 $S/q^2\to\infty$。故平衡先验的分离量至少为 $e^{-CS/q^2}=D^{-o(1)}$。取 $s_*=c_*/2$，其中 $c_*=(a_1+1)/a_1<M$，带锚点周期的止损均值分离至少为 $\delta/(2a_1)$。确定性格逼近代价为 $O(\ell+L/(D\ell))=D^{-1/2+o(1)}$，加权周期统计量方差为 $O(L/D)=D^{-1+o(1)}$。两者相对于分离量及其平方分别可忽略。更明确地，若两加权均值之差为 $\Delta\ge\delta/(4a_1)$，则集中于均值 $\Delta/4$ 以内的 Chebyshev 例外概率为 $O(L/(D\Delta^2))=o(1)$。在集中例外事件之外，中点检验的错误决定导致至少 $\Delta/4$ 的绝对损失，而等先验检验误差至少为 $(1-\mathrm{TV})/2$。此给出 $R_{\rm stop}(s_*)\ge c e^{-CS/q^2}$，其 1-Lipschitz 测试给出 $R_{\rm stop}(s_*)\le R_{\rm joint}$。
+
+### 整数网格多项式估计器
+
+使用 [Wu–Yang，第 2.2 节引理 1](https://arxiv.org/abs/1612.03375v2) 的离散 Gram 多项式构造。为给出准确逼近，此处 $B$ 表示已知整数区间计数上界且 $B\asymp S$，$x^{\underline j}=x(x-1)\cdots(x-j+1)$、$x^{\underline 0}=1$，$\Delta$ 表示单位向前差分。对 $0\le j\le k\le B/2$ 置
+$$
+ Q_j(x)=\frac{(-1)^j\Delta^j[x^{\underline j}(x-B-1)^{\underline j}]}{j! B^{\underline j}},\qquad
+ h_j=\frac{(B+j+1)!(B-j)!}{(2j+1)(B!)^2}.
+$$
+有 $Q_j(0)=1$ 且 $\sum_{m=0}^B Q_i(m)Q_j(m)=h_j\mathbf1_{i=j}$。事实上 $F_j=x^{\underline j}(x-B-1)^{\underline j}$ 在 $0,\ldots,j-1,B+1,\ldots,B+j$ 处的零点使分部求和无边界项，给出对多项式 $u$ 的恒等式 $\sum_{x=0}^B\Delta^j F_j(x)u(x)=(-1)^j\sum_{y=j}^B F_j(y)\Delta^j u(y-j)$。次数低于 $j$ 时右侧为零。$Q_j$ 的首项系数为 $(-1)^j\binom{2j}{j}/B^{\underline j}$，由 Vandermonde 卷积有 $\sum_{y=j}^B F_j(y)=(-1)^j(j!)^2\binom{B+j+1}{2j+1}$，代入即得 $h_j$。置 $\tau=\prod_{j=0}^k(B-j)/(B+1+j)$、$K=\sum_{j=0}^k h_j^{-1}=1-\tau$（逆范数之和望远镜相消）。多项式
+$$
+ p(x)=K^{-1}\sum_{j=0}^k Q_j(x)/h_j
+$$
+满足 $p(0)=1$，且由正交基中的 Cauchy–Schwarz 不等式，它是在此归一化及次数界下 $\sum_{m=1}^B p(m)^2$ 的唯一极小元。极小值为 $K^{-1}-1=\tau/(1-\tau)$。因 $\tau\le\exp[-(k+1)^2/(B+k+1)]$，当 $2\sqrt B\le k\le B/2$ 时其正网格上的一致误差至多为 $\varepsilon_k=2e^{-k^2/(4B)}$，在全网格上的范数至多为一。
+
+对 $A_0=12e$，在 $x_i=\lfloor iB/k\rfloor$、$0\le i\le k$ 处插值得到 $|z|\le2B$ 时 $|p(z)|\le A_0^k$：间距至少为 $(B/(2k))|i-l|$，分子因子至多为 $3B$，故 Lagrange 基函数绝对值之和以 $(12k)^k/k!$ 为界。由 Cauchy 公式，$|[x^j]p(x)|\le A_0^k/(2B)^j$ 且 $\sup_{[0,3B/2]}|p'|\le2A_0^k/B$。
+
+最大归一化间距为 $G_0=O(S)$，由共同偏差界，从目标内起始且长度至多为 $G_0$ 的每个钟区间含至多 $B=\lceil C_B S\rceil$ 个出现项，其中 $C_B$ 为充分大的固定常数。这些区间均在稀疏化邻域内。上界定理中的较强边际关系给出其 Poisson 化稀疏均值 $u=\lambda(m+\Delta_m)$，其中 $m$ 为真实整数计数、$|\Delta_m|\le\eta m$、$\eta=O(S/D)$。对整数 $0\le y\le k$ 定义 $f_k(y)=y![x^y]p(x)\lambda^{-y}$，其余处为零。对于 $\operatorname{Pois}(u)$ 其期望为 $e^{-u}p(u/\lambda)$，在空区间上恰为一，由导数界在非空区间上绝对值至多为 $\varepsilon_k+2\eta A_0^k$（充分大 $D$ 时扰动均值除以 $\lambda$ 落在 $[0,3B/2]$ 内）。其二阶矩一致以
+$$
+ S_k^2=A_0^{2k}\sum_{j=0}^k j!\left(\frac{3}{8\lambda B}\right)^j
+ \le A_0^{2k}(k+1)\max\left(1,k!\left(\frac{3}{8\lambda B}\right)^k\right)
+$$
+为界，这里应用了系数估计及 Poisson 质量函数。在带权空置积分中，相距超过 $s$ 的钟起点的计数独立，其余协方差至多为 $S_k^2$，故方差至多为 $C\|\phi\|_\infty^2 s S_k^2/D$。由于每个跨界间距的钟长度为 $O(S)$，相对归一化误差为 $O(\ell+S/(D\ell))$ 且平均间距有界，上述几何输运对 $0\le s\le G_0$ 仍一致成立。置 $a_T=\ell+S/(D\ell)$、$e_0=\varepsilon_k+2\eta A_0^k+S_k\sqrt{G_0/D}$。除指数小概率的 Poisson 溢出回退外，每个带权止损估计的期望绝对误差至多为
+$$
+ C\|\phi\|_\infty e_0+C(\|\phi\|_\infty+\operatorname{Lip}(\phi))a_T.
+$$
+
+### 定量联合输运
+
+对充分小的 $e=e_0+a_T^{4/5}$，置 $t=e^{1/4}$，并将间距截于 $R=\min(G_0,1/t)$。在尺度区间上使用网格宽 $t$、非负且和为一的分段线性帽函数 $\phi_j$，在 $[0,R]$ 上使用网格宽至多 $t$ 的阈值网格。从每项止损统计量减去 $R$ 处数值，得截断目标的变换。对截断域上同尺度边际的任意两个律 $\mu,\nu$，记其 $\phi_j$ 加权止损为 $C_j^\mu(s),C_j^\nu(s)$。将每个 $(x,g)$ 以概率 $\phi_j(x)$ 输运到 $(x_j,g)$，其中 $x_j$ 为相应帽节点。此输运的 $W_1$ 代价为 $O(t)$，每个节点所得间距次概率律在二者中质量相同。在阈值区间内，尾函数的平均为止损负有限差分除以区间长。将单调尾函数以区间平均逼近的 $L^1$ 代价至多为网格宽乘其总质量。由一维输运公式得
+$$
+ W_1(\mu,\nu)\le C t+2\sum_{j,i}|C_j^\mu(s_i)-C_j^\nu(s_i)|.
+$$
+在具有已知均匀尺度边际、间距支撑于 $[0,R]$ 且二阶矩至多为 $M$ 的概率律的充分细确定性有限 $W_1$ 网中，以总绝对偏差拟合截断统计量。截断真值属于该紧类，有限测试的连续性允许任意小的网误差。测试数量为 $O(R/t^2)$，每个的期望误差至多为 $C(e_0+a_T/t)$。三角不等式及拟合使总偏差期望至多为误差和的两倍加网误差。当 $R=1/t$ 时截断代价至多为 $Mt$；当 $R=G_0$ 时为零。故期望联合损失至多为 $C[t+R e_0/t^2+R a_T/t^3]+Ce^{-cN}\le C e^{1/4}+Ce^{-cN}$，其中使用 $R\le1/t$。共同矩预算保证溢出损失有界。
+
+取 $k=\lfloor\theta S/(q+1)\rfloor$，其中 $\theta>0$ 为充分小的固定数。在所述区间中最终有 $2\sqrt B\le k\le B/2$、$k^2/B\asymp S/q^2$ 及 $\lambda\asymp e^{-q}$。取充分小 $\theta$，上述界给出 $A_0^k\le D^{1/64}$、$S_k\le D^{1/32}$，而 $\varepsilon_k\le C e^{-cS/q^2}$。因 $G_0=O(S)$ 且 $a_T=O(\sqrt{S/D})$，几何误差及其余统计项均以 $D$ 的负幂衰减。因此拟合风险至多为 $C e^{-cS/q^2}$，匹配的过渡律得证。例如 $N=D\exp(-S^\gamma)$、$0<\gamma<1/2$ 时，联合律及所指定止损的极小极大风险均为 $\exp[-\Theta(S^{1-2\gamma})]$ 的指数阶。
