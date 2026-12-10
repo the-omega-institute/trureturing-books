@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "8aaa02a01300abb8d651dd306e4da07526dd6d0e",
-  "pinned_at": "2026-12-10T19:46:17Z",
+  "pinned_at": "2026-12-10T20:31:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -23807,6 +23807,149 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.agreement_gap": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.agreement_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 291,
+      "signature": "theorem agreement_gap (c : ℝ) : agreement (rayReturnTwo c) - agreement rayReturnOne = (-492295796373 + 363792263614*c + 6503951*c^2) / 60000000000000000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.agreement_gap_increases": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.agreement_gap_increases",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 515,
+      "signature": "theorem agreement_gap_increases : StrictMonoOn (fun c => agreement (rayReturnTwo c) - agreement rayReturnOne) (Set.Icc (-1 : ℝ) 1) ∧ ∀ c ∈ Set.Icc (-1 : ℝ) 1, agreement (rayReturnTwo c) < agreement rayReturnOne",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.mean_at_cancellation": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.mean_at_cancellation",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 345,
+      "signature": "theorem mean_at_cancellation : mean rayReturnOne = 1/4 ∧ mean (rayReturnTwo (cancellation : ℝ)) = 1/4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.minimax_experiment": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.minimax_experiment",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 318,
+      "signature": "theorem minimax_experiment : success rayReturnOne (rayReturnTwo 1) disagreement = 1/2 + 5354042867/5000000000000000 ∧ (∀ c ∈ Set.Icc (-1 : ℝ) 1, 1/2 + 5354042867/5000000000000000 ≤ success rayReturnOne (rayReturnTwo c) disagreement) ∧ ∀ decoder : Bool × Bool → ℝ, (∀ b, decoder b ∈ Set.Icc 0 1) → success rayReturnOne (rayReturnTwo 1) decoder ≤ 1/2 + 5354042867/5000000000000000 ∧ (success rayReturnOne (rayReturnTwo 1) decoder = 1/2 + 5354042867/5000000000000000 → decoder = disagreement)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.physical_rates": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.physical_rates",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 573,
+      "signature": "theorem physical_rates (c : ℝ) (hc : c ∈ Set.Icc (-1 : ℝ) 1) (i : Fin 12) : rayReturnOne i ∈ Set.Icc 0 1 ∧ rayReturnTwo c i ∈ Set.Icc 0 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.redraw_equal_at_cancellation": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.redraw_equal_at_cancellation",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 376,
+      "signature": "theorem redraw_equal_at_cancellation {n : ℕ} (reports : Fin n → Bool) : redrawLaw rayReturnOne reports = redrawLaw (rayReturnTwo (cancellation : ℝ)) reports",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.repeated_error_le": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.repeated_error_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 609,
+      "signature": "theorem repeated_error_le {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] {n : ℕ} (hn : 0 < n) (X : Fin n → Ω → ℝ) (meas : ∀ k, AEMeasurable (X k) μ) (bounded : ∀ k, ∀ᵐ ω ∂μ, X k ω ∈ Set.Icc (0 : ℝ) 1) (independent : Pairwise fun i j => X i ⟂ᵢ[μ] X j) (i : Fin 12) : ((∀ k, μ[X k] = rayReturnOne i) → μ {ω | chooseTwo rayReturnOne (rayReturnTwo (cancellation : ℝ)) (frequency X ω) ≠ false} ≤ ENNReal.ofReal (1 / ((n : ℝ) * (separation : ℝ)^2))) ∧ ((∀ k, μ[X k] = rayReturnTwo (cancellation : ℝ) i) → μ {ω | chooseTwo rayReturnOne (rayReturnTwo (cancellation : ℝ)) (frequency X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.repeated_error_tends_to_zero": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.repeated_error_tends_to_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 626,
+      "signature": "theorem repeated_error_tends_to_zero {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (i : Fin 12) (depth : Bool) (X : (n : ℕ) → Fin n → Ω → ℝ) (meas : ∀ n k, AEMeasurable (X n k) μ) (bounded : ∀ n k, ∀ᵐ ω ∂μ, X n k ω ∈ Set.Icc (0 : ℝ) 1) (independent : ∀ n, Pairwise fun i j => X n i ⟂ᵢ[μ] X n j) (rates : ∀ n k, μ[X n k] = if depth then rayReturnTwo (cancellation : ℝ) i else rayReturnOne i) : Filter.Tendsto (fun n => μ {ω | chooseTwo rayReturnOne (rayReturnTwo (cancellation : ℝ)) (frequency (X n) ω) ≠ depth}) Filter.atTop (𝓝 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.separation_is_minimum": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.separation_is_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 556,
+      "signature": "theorem separation_is_minimum : IsLeast (Set.range (fun ij : Fin 12 × Fin 12 => |rayReturnOne ij.1 - rayReturnTwo (cancellation : ℝ) ij.2|)) (separation : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.shared_pair_second_moment": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.shared_pair_second_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 362,
+      "signature": "theorem shared_pair_second_moment : jointLaw (rayReturnTwo (cancellation : ℝ)) (true,true) - jointLaw rayReturnOne (true,true) = -41717226411968879 / 33087610000000000000000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.single_return_minimax": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.SharedPreparationReturns.single_return_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
+      "line": 541,
+      "signature": "theorem single_return_minimax : (∀ c : ℝ, singleSuccess rayReturnOne (rayReturnTwo c) (fun _ => 0) = 1/2) ∧ (∀ decoder : Bool → ℝ, singleSuccess rayReturnOne (rayReturnTwo (cancellation : ℝ)) decoder = 1/2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg": {
       "module": "D5/S3/Quantum/AURICOmega/NonobtuseFamilyFixedVector",
       "name": "D5.S3.Quantum.AURICOmega.NonobtuseFamilyFixedVector.exists_fixed_ne_zero_of_pairwise_inner_nonneg",
@@ -41615,6 +41758,19 @@
       "statement_id": "sha256:6ef01c8425d34312ad250663f615f7ce5f3af062d6df1b16c7889e7ef5e77fc1",
       "line": 36,
       "signature": "theorem fourth_moment_correction {d : ℕ} (μ : Measure (Fin d → ℝ)) [IsProbabilityMeasure μ] (hsphere : ∀ᵐ x ∂μ, (∑ k, (x k) ^ 2) = 1) (hperm : ∀ σ : Equiv.Perm (Fin d), μ.map (fun (x : Fin d → ℝ) k => x (σ k)) = μ) (hflip : ∀ k : Fin d, μ.map (fun (x : Fin d → ℝ) l => if l = k then -x l else x l) = μ) (i j : Fin d) (hij : i ≠ j) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthPairTail.sharp_closed_pair_tail": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthPairTail",
+      "name": "D5.S3.Topology.Measures.SphericalFourthPairTail.sharp_closed_pair_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:d800f50089f0a22999a50a51b4256d879bf7b6c5f947e8088d95b1450cd5ee0c",
+      "line": 422,
+      "signature": "theorem sharp_closed_pair_tail {d : ℕ} {i j : Fin d} (hij : i ≠ j) {t : ℝ} (ht : 0 < t) (ht₁ : t ≤ 1) {c : ℝ} (hc : c ∈ Icc (1/(d : ℝ)) 1) : (∃ r, PairBoundary d t c r) ∧ ∀ r, PairBoundary d t c r → (∀ μ : Measure (Fin d → ℝ), SphereLaw μ → (d : ℝ) * (∫ x, (x i)^4 ∂μ) = c → μ.real (pairEvent i j t) ≤ r / pairCount d) ∧ (∃ (a b : Fin d → ℝ) (w : ℝ), (∑ l, (a l)^2) = 1 ∧ (∑ l, (b l)^2) = 1 ∧ w ∈ Icc (0 : ℝ) 1 ∧ let μ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -444,3 +444,89 @@ $$
 M_3-M_2=\frac{abdL}{6}(1+O(L^2)).
 $$
 The bound depends on the three positive leg lengths and remains a relative asymptotic when one of those lengths is much smaller than the others. This gives an additional scalar invariant for the full product-rule preparations with matched physical length. [Full contiguous Gram rule and its equal-length preparations](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+## Exact clock defect required for a local-right trace coincidence {#ou-local-corner-trace-clock-defect}
+
+`MODEL / ARGUED` Let a three-leg route have positive acute angles $a,b,d$ and two local right joins, and put $L=a+b+d<\pi$. Write $s_1=\cos a,s_2=\cos b,s_3=\cos d$, $g_0=s_1s_2s_3$, and let the endpoint overlap be $g=g_0+r>0$. The local-right condition permits exactly $|r|\le\sin a\sin d$ by the endpoint residual circle. Compare the route to a two-leg right route of the same total length $L$, signed endpoints and direct return arc. Define
+$$
+x=\tan(a/2),\quad y=\tan(b/2),\quad z=\tan(d/2),\quad
+t=xz,\quad s=x+z,\quad Q=t+ys,
+$$
+$$
+U=(1+s_1)(1+s_3),\qquad \xi=-r/U .
+$$
+The feasibility range for $\xi$ is $[-t,t]$.
+
+The squared Spin scalar of the three-leg closed-loop transport is
+$$
+w_3^2=\frac{(1+s_1)(1+s_2)(1+s_3)}{4(1+g)}(1+r/U)^2 .
+$$
+For verification expand the product $(1+q_0q_3)(1+q_3q_2)(1+q_2q_1)(1+q_1q_0)$ of the four short-arc lift numerators. The scalar part of four vectors $a_1a_2a_3a_4$ is $(a_1\cdot a_2)(a_3\cdot a_4)-(a_1\cdot a_3)(a_2\cdot a_4)+(a_1\cdot a_4)(a_2\cdot a_3)$. The local-right products $q_0\cdot q_2=s_1s_2$ and $q_1\cdot q_3=s_2s_3$ reduce the sixteen scalar terms to $2(1+s_2)[(1+s_1)(1+s_3)+r]$. Dividing by the four short-arc divisors gives the formula. Its scalar is positive because $|r|<U$. The two-leg formula from the preceding section is $w_2^2=2/[(1+g)D_2]$, where $D_2=(1+p^2)(1+q^2)$ for the two half-angle tangents $p,q$. Put $P=pq$, $E=(xy)^2+(xz)^2+(yz)^2$, and $D_3=(1+x^2)(1+y^2)(1+z^2)$. Then $D_3(1+g_0)=2(1+E)$ and $U D_3=4(1+y^2)$.
+
+Common $L$ gives $(1-P)^2/D_2=(1-Q)^2/D_3$. Both $1-P,1-Q$ are positive since $L<\pi$. Equality of the transport traces is equality of the positive scalars, hence
+$$
+1-Q=(1-P)(1+r/U).
+$$
+The relation $D_2(1+g)=2(1+P^2)$ and the preceding identities then yield, with $v=r/U$,
+$$
+v^2+(Q-y^2)v+ty(s+y)=0 .
+$$
+Indeed $1+E+2(1+y^2)v=(1+P^2)(1+v)^2$ and $Q=P-(1-P)v$. Subtracting gives $Q^2-E=2v(y^2-Q-v)$, and $Q^2-E=2ty(s+y)$. For $0\le v\le t$ the quadratic equals $v^2+tv+ys(v+t)+y^2(t-v)>0$. Thus every coincident trace has $r<0$. Writing $v=-\xi$ gives exactly
+$$
+\boxed{(t-\xi)(\xi-ys)=y^2(t+\xi),\qquad ys<\xi<t.}
+$$
+In particular the four vertices span four dimensions at every feasible trace coincidence. The equality also implies $\xi>y(s+y)$ since $\xi(t+ys-y^2-\xi)=ty(s+y)$ and the positive factor multiplying $\xi$ is strictly less than $t$.
+
+The allowed algebraic trace coincidences have an explicit threshold on the middle half-angle. Put $\lambda=y/\sqrt t$, $\kappa=s/\sqrt t\ge2$, $\alpha=\kappa\lambda$ and $\beta=\lambda^2$. For $u=\xi/t$, the equation is $(1-u)(u-\alpha)=\beta(1+u)$ on $\alpha<u<1$. Such roots exist exactly when
+$$
+\boxed{\lambda+\sqrt{1+\kappa\lambda}\le\sqrt2.}
+$$
+To see this, for $\alpha<1$ the maximum of $(1-u)(u-\alpha)/(1+u)$ on the interval is $(\sqrt2-\sqrt{1+\alpha})^2$. Its derivative is $-1+2(1+\alpha)/(1+u)^2$, so the maximum is attained uniquely at $u=\sqrt{2(1+\alpha)}-1$. For $\alpha\ge1$ the feasible interval is empty. Consequently there are two distinct roots under strict inequality, and one double root at equality. In terms of $\kappa$ the threshold is
+$$
+\lambda_* =\frac{2}{\kappa+2\sqrt2+\sqrt{(\kappa+2\sqrt2)^2-4}} .
+$$
+For equal outer legs this reduces to $\lambda_*+\lambda_*^{-1}=2+2\sqrt2$.
+
+Conversely for each root $\xi$ define the endpoint overlap $g=g_0-U\xi$ and retain the candidate if $g>0$. The residual circle realizes the corresponding three-leg route. The desired product of the two half-angle tangents is $P=(Q-\xi)/(1-\xi)$. It lies in $(0,1)$ and is less than $P_0=t/(1-ys)$, because $Q<1$ and $\xi>ys$. Put $T=\tan(L/2)=(s+y(1-t))/(1-t-ys)$. At $P_0$,
+$$
+T^2(1-P_0)^2\ge4P_0
+$$
+by $(s+y(1-t))^2\ge4t(1-ys)$. The inequality remains true for $P<P_0$ since the left side grows and the right side decreases. Thus the equation $p+q=T(1-P),\ pq=P$ has positive real roots. Their half-angle sum is $L/2$. The identities above give the cosine product $g$ and the same transport trace. Since the angle sum is less than $\pi$ and $g>0$, the two angles are acute. If $L\le\pi/2$, positivity of the resulting endpoint overlap is automatic from the two positive angles with that sum. This proves necessity and sufficiency including feasibility of the matching two-leg route.
+
+The direct endpoint logarithmic clock must exceed the sum of the three leg clocks by
+$$
+D_T=-K\log(g/g_0)>\frac{K U y(s+y)}{g_0}.
+$$
+The bound uses $g=g_0-U\xi>0$, $-\log(1-u)\ge u$ and $\xi>y(s+y)$. As $L\downarrow0$, the lower bound is $K bL(1+O(L^2))$ uniformly even for a positive collapsing middle leg. The leading constant is attained asymptotically by taking equal outer angles tending to zero and a middle angle of smaller order, with the smaller root. In that regime $\lambda\to0$, $\xi/t\to0$ and $\xi/[y(s+y)]\to1$ by the quadratic, so the logarithmic defect has the stated asymptotic. Thus a trace coincidence with common angular length requires a positive, leading-order endpoint-clock defect. The vanishing-defect full product rule excludes these coincidences. [Local-right residual circle and equal-outer trace discriminant](appendix-a-native-gate-calibration-and-clocks.md)
+
+### Joint clock and trace resolution, uniform for collapsing legs {#ou-local-corner-joint-trace-clock}
+
+Keep the local-right notation and common angular length and endpoints. Put $v=r/U$, $F(v)=v^2+(Q-y^2)v+ty(s+y)$, and let $P$ be the product of the two-leg half-angle tangents. Define $P_0=(Q+v)/(1+v)$, which lies in $(0,1)$ since $|v|\le t$, $Q>t$ and $Q<1$. Set $A=1+E+2(1+y^2)v=D_3(1+g)/2$ and $A_0=(1+v)^2+(Q+v)^2$. Both are positive. The equality of total lengths implies
+
+$$
+f(P)=\frac{(1-Q)^2}{A},\qquad f(P_0)=\frac{(1-Q)^2}{A_0},
+\qquad A_0-A=2F(v),\qquad f(t)=\frac{(1-t)^2}{1+t^2}.
+$$
+
+Since $f$ is strictly decreasing on $[0,1)$, $P_0-P$ has the sign of $F(v)$. The ratio of the scalar parts is $w_3/w_2=(1-P)/(1-P_0)$, so the exact normalized trace difference is
+
+$$
+M_3-M_2=\frac43 w_2^2\frac{(P_0-P)(2-P-P_0)}{(1-P_0)^2}.
+$$
+
+In particular its sign is the sign of the quadratic $F(v)$ throughout the feasible family. As $L\downarrow0$, all $P,P_0,Q,v=O(L^2)$ uniformly. Using $f'(t)=-2(1-t^2)/(1+t^2)^2$ and the mean value theorem in the first identity gives
+
+$$
+M_3-M_2=\tfrac83 F(v)(1+O(L^2)),\qquad D_T/K=-4v(1+O(L^2)).
+$$
+
+Both estimates are relative with uniform error factors, including arbitrarily small positive legs and points approaching exact trace coincidence. At $v=0$ the first becomes the full-product trace law. Since $|F(v)-F(0)|\le C L^2|v|$ and $F(0)=ty(s+y)=abdL(1+O(L^2))/16$, every compatible pair has
+
+$$
+\boxed{\displaystyle
+\max\{|D_T|/K,|M_3-M_2|\}\ \ge\ \frac{abdL}{6}(1-O(L^2)).}
+$$
+
+Indeed when the dimensionless clock gap is less than $8F(0)/3$, the clock relation forces $|v|=O(F(0))$. Consequently the trace gap retains the indicated leading term. Otherwise the clock alone exceeds the claimed lower bound. In every family in which the zero-defect product route admits a matching two-leg route of common length, choosing that overlap attains the lower bound to relative order $O(L^2)$. This shows sharp joint resolution in those families. With a closed coordinate error bound on each route in both dimensionless clock and normalized trace, the common-report threshold for a fixed pair is exactly half the displayed maximum, by taking coordinatewise midpoints.
+
+At an actual positive zero ordinate $\gamma$, under the chapter's RH input the normalized phase factor for a real time $T$ is $e^{i\gamma T}$. On the small-angle calibration $a,b,d=O(1/\gamma)$ and fixed $K$, the two clock times are $O(K/\gamma^2)$ and $|\gamma D_T|=O(1/\gamma)$. The complex phase contrast is therefore $2|\sin(\gamma D_T/2)|=\gamma|D_T|(1+O(1/\gamma^2))$. In particular an exact transport-trace coincidence forces a phase contrast at least $K\gamma bL(1-O(1/\gamma^2))$. For positive limiting leg proportions at the Cayley scale, this contrast has a lower scale $1/\gamma$, whereas the joint trace resolution with full product clock has scale $1/\gamma^4$. This uses actual critical-line phases and the stated geometric clock calibration, with the phase origin shared by the two routes. [Cayley-calibrated zero-height corners](ch03-s04-s02-four-leg-orthogonal-routes.md)

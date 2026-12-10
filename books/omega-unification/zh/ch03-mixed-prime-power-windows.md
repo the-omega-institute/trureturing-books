@@ -412,7 +412,7 @@ $$
 
 两种“等价”可由制备和读出规程直接区分。固定门满足 $G_{65}\circ G_{14}=G_{910}$，对每一个带符号输入给出同一输出。又因 $14\cdot65=910$，固定同一零点纵坐标 $\gamma$ 时，两步的复相位乘积等于直接路径的相位。只读这个固定门的输出，重复制备仍给出相同的输出分布。十二射线实验则每次抽取随机门历史，在 $c_*$ 相等的是对射线取平均后的一次回返率。复用射线使二次报告得以测到条件回返率的二阶矩。这里的深度计数的是所施门数；比较固有时还需指定沿路径累计的时钟量。[固定门的正交拼接与相位](appendix-g-prototile-reference-clocks.md#mirror-arc-qomega-native-arcs-splice)
 
-::: {.proposition #prop-ou-shared-preparation-returns title="共享匿名射线时两次回返的极小极大判别" status="written-proof" proof="pf-ou-shared-preparation-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Can repeated preparations reveal the hidden depth without a ray label?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1643"}
+::: {.proposition #prop-ou-shared-preparation-returns title="共享匿名射线时两次回返的极小极大判别" lean="D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.minimax_experiment D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.mean_at_cancellation D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.single_return_minimax D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.redraw_equal_at_cancellation D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.repeated_error_le D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.repeated_error_tends_to_zero"}
 取两种深度的先验概率各半。两位相同猜一步、相异猜两步，在 $c\in[-1,1]$ 上的最坏成功概率为
 $$
 \frac12+\frac{5354042867}{5000000000000000}.
@@ -429,6 +429,8 @@ $$
 在整个区间内 $G'(c)>0$，且 $G(1)=-5354042867/2500000000000000$。所述规则的成功概率为 $(1-G(c))/2$，在 $c=1$ 取到最小值。此时单次回返均值的两步减一步之差为 $m=-114/300000000$。联合结果 $11,00$ 的概率差分别为 $G(1)/2+m$ 和 $G(1)/2-m$，均为负。结果 $01,10$ 的概率差均为 $-G(1)/2>0$。因此在 $c=1$，该规则对每个结果都选择似然较大的深度，给出了所有规则最坏成功概率的上界。
 
 在 $c_*$，每次重抽射线使各报告独立且均值同为 $1/4$。复用一条射线时，$11$ 的概率改由条件回返率的二阶矩给出，两步减一步为 $-41717226411968879/33087610000000000000000$。取两个深度的条件回返率集合，其最小跨集距离为 $\delta=1584953/11368750000>0$。将 $n$ 次回返的经验频率判给最近的集合，出错需频率偏离其条件均值至少 $\delta/2$。条件方差至多为 $1/(4n)$，切比雪夫不等式给出对每条射线都成立的误差上界 $1/(n\delta^2)$。[十二条射线的推导及精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3d448f49132fed0c62eae847b96f65c4cca660e2/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/shared-preparation.md)
+
+[物理回返率](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.physical_rates) · [一致概率差](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.agreement_gap) · [概率差的单调性](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.agreement_gap_increases) · [二阶矩之差](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.shared_pair_second_moment) · [最小回返率间距](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.separation_is_minimum)
 :::
 
 **胜出三维码中的最优量子态是否唯一？** 回到前文的一次调用兰道优势。固定 $L=\{0,1,4,5\}$ 的一个联合本征态，将信号限制到它的三维正交补。去掉哪个本征态可用 Pauli 平移互换。以下把缺失字符平移为平凡字符，其余三条字符按 $1,2,3$ 排列。
