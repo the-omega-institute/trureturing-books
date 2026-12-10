@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "443f3893300f91161feb4aadcd9c8a8aac6b5f43",
-  "pinned_at": "2026-12-10T07:31:35Z",
+  "commit": "1b15c852e3981f2654b5734dc46e1e2a9ceca96e",
+  "pinned_at": "2026-12-10T08:02:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2527,7 +2527,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceMidpoint",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceMidpoint.weighted_anchor_share_gain_midpoint",
       "kind": "theorem",
-      "statement_id": "sha256:464a5c3bbc2ebd980b6b68dd1cd271ae3099a35423bd9fefc7e1be70b3156569",
+      "statement_id": "sha256:49e394674a4bd2e93b0934a5f69c9e35f94504e96aef012c435a12cca56d1560",
       "line": 224,
       "signature": "theorem weighted_anchor_share_gain_midpoint {q γ t p₁ p₂ : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) (hp₁ : p₁ ∈ Icc (0 : ℝ) 1) (hp₂ : p₂ ∈ Icc (0 : ℝ) 1) (hp : p₁ < p₂) : let cost",
       "axioms": [
@@ -2582,6 +2582,19 @@
       "statement_id": "sha256:4807adc8ba898228e3e19859e77f5e9d8bdbd3acc3c8809b78d7663fdada0558",
       "line": 306,
       "signature": "theorem weighted_anchor_share_gain_sharp {q γ t : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceWidth.weighted_anchor_share_gain_width": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceWidth",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceWidth.weighted_anchor_share_gain_width",
+      "kind": "theorem",
+      "statement_id": "sha256:973606b6db56b94cde1413c267a5f4dbe501328d528ab68adf2a75c9cb5f0c00",
+      "line": 451,
+      "signature": "theorem weighted_anchor_share_gain_width {q γ t p₁ p₂ : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) (hp₁ : p₁ ∈ Icc (0 : ℝ) 1) (hp₂ : p₂ ∈ Icc (0 : ℝ) 1) (hp : p₁ < p₂) : let cost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
