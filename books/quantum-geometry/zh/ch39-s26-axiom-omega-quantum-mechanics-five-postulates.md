@@ -51,6 +51,12 @@
 **从单胞到复合态空间（模型条件）。** 对每个因子采用 $\mathbb C^2$ 的时钟读出，并取上面的六条条件和左迁移等变性，单扇区态空间为 $(\mathbb C^2)^{\otimes k}$，维数 $2^k$。附录 E 的局域层析条件 H7 可从可观测量看清：单胞的 $I,X,Y,Z$ 张成实空间 $\mathrm{Herm}(2,\mathbb C)$，其张量积张成 $\mathrm{Herm}(2^k,\mathbb C)$。只允许实对称单胞测试时，每胞只剩 $I,X,Z$，三胞乘积读数给 $27$ 个方向，三胞实对称矩阵空间却是 $36$ 维。[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) 在独立中心翻转的条件下极小化读数秩，得到比较群 $\mathrm{SU}(2)^k$。这里的复振幅和联合读出使用本节的复合条件。
 
 三胞基矢的词序、对称部分与两种素数计数见[§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#rem-ch30-11-order-and-lyndon-counts)。
+
+**重构定理所需的局域变换。** de la Torre、Masanes、Short 与 Müller（2012）在定理 1 中要求变换群含全部独立局域幺正变换，再在定理 2 中处理有可逆相互作用的局域量子理论。Masanes、Müller、Pérez-García 与 Augusiak（2014）的定理 1、2 同样要求两个球的局域变换群以直积嵌入。§30.11.3 的三胞模型只取共同转动与关系胞上的 $g(x)$。这两个 $\mathrm{SU}(2)$ 对易且交于单位元，合成六维群，三胞独立转动则需要九维。上述重构定理的局域变换条件在这里缺失。[de la Torre 等，定理 1、2](https://doi.org/10.1103/PhysRevLett.109.090403) · [Masanes 等，定理 1、2](https://doi.org/10.1063/1.4903510)
+
+**乘积检验允许的两种态空间（手工推导）。** 记 $\Gamma=(\lvert000\rangle+\lvert111\rangle)/\sqrt2$。它在对称扇区，$g(x)$ 在该扇区恒等，共同转动把乘积态送到乘积态。故 $\Gamma$ 与任一乘积射线在六维群下的像的平方重叠至多 $1/2$，由第一胞对其余两胞的施密特系数即得。取这些投影的凸包时，$\Gamma$ 的投影在凸包之外。若改为要求迹一厄米算符在同一组投影检验上取非负值，则 $[I-2\lvert\Gamma\rangle\langle\Gamma\rvert]/6$ 也通过，尽管它在 $\Gamma$ 方向的特征值为 $-1/6$。每个检验都属于某个变换后的乘积正交基，所以这些非负读数在迹一条件下也至多为一。两种选法都允许全部乘积态并在共同转动和 $g(x)$ 下封闭。
+
+每胞四个算符方向给出 $4^L$ 个张量积坐标，其中包括迹方向。细面数等于这个维数还需指定哪些读数是局域检验的乘积，才构成上面所用的局域层析。在泡利串坐标上给每格相同权重指定的是配对 $\operatorname{Tr}(AB)/2^L$。
 :::
 
 ::: {.remark #rem-ch39-axiom-omega-systems-of-other-dimensions title="其他维数的系统"}
