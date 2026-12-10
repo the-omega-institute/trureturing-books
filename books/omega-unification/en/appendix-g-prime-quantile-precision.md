@@ -784,3 +784,91 @@ For any minimizer the same estimate shows $B-\beta=O(d^5)$, $(p-2)^2=O(d^5)$ and
 The negative part on the rescaled interval $[0,\sqrt{48}]$ gives the matching lower limit at order $d^5$, using $L(z)\ge4-B$. Now $2\int_0^{\sqrt{48}}(-q(u))\,du=128\sqrt3/5$. Replacing $d$ by $\sqrt{h/2}$ gives the expansion.
 
 In particular $e^{(2+h)/2}m_\infty(2+h)=2e-eh^2/4+O(h^{5/2})$. The recovery in the all-height theorem therefore gives $C_{\rm all}<4e/(\pi c^2)$.
+
+### Exponential tails and finite grid approximation {#ou-zeta-all-height-exponential-tails}
+
+**Written derivation.** Let $J(R)=\int_0^\infty e^{-v/2}|R(v)|\,dv$. Fix $B>0$ and let $L=6B$. Every real minimizing pair for $m_\infty(B)$ has $z_i(x)=a_i e^{-x/2}$ on $x\ge L$ in its continuous representative. Let $m_{\infty,N}(B)$ use the same energy constraint and require the controls to be constant on the $N$ equal cells of $[0,L)$ and exponential on $[L,\infty)$. With $p_B=e^{-L/2}(L^2+4L+8)/6$ and $M_B^+=2(1+(4+\sqrt{2\pi B})/p_B)/p_B$,
+
+$$
+0\le m_{\infty,N}(B)-m_\infty(B)\le4(2+\sqrt B)M_B^+(L/N)^2.
+$$
+
+For an endpoint $i$ with positive energy, the one-endpoint argument in [strict budget descent](#ou-zeta-strict-budget-descent) gives a multiplier $\lambda_i\ge J(R_z)/2$. With $F_j(y)=\int_0^y(1+z_j(t))\,dt$ on $y>0$ and zero on $y\le0$, stationarity yields
+
+$$
+z_i(x)=-(2\lambda_i)^{-1}\int_0^\infty e^{-v/2}\sigma_i(v)F_j(v-x)\,dv.
+$$
+
+The linear functional represented by $\sigma_i$ is dominated by the right directional derivative of $J$ at $R_z$. Testing both signs of every direction gives $\|\sigma_i\|_\infty\le1$. Testing $R_z$ and $-R_z$ gives $\int e^{-v/2}\sigma_i R_z=J(R_z)$, hence $\sigma_i=1$ almost everywhere on $R_z>0$. The triangle bound gives $R_z(v)\ge v^2/12$ for $v\ge L$, and integration gives $J(R_z)\ge p_B$. For $x\ge L$ only $v>x$ contributes in the identity, where $\sigma_i=1$. Substitution of $u=v-x$ gives the exponential tail. A zero-energy endpoint is zero as a control.
+
+From the same identity and $|F_j(y)|\le y+\sqrt{By}$ for $y>0$ one obtains $\|1+z_i\|_\infty\le1+(4+\sqrt{2\pi B})/p_B$. Hence $F_j$ is Lipschitz on the line and the stationarity identity makes $z_i$ Lipschitz with constant at most $M_B^+$. Replace each control on every cell by its mean and keep its tail. This reduces energy. Each difference $h$ has primitive $H$ that vanishes at each cell boundary and beyond $L$, with $\|H\|_\infty\le M_B^+(L/N)^2$. With the other endpoint fixed, integration by parts writes the output difference as $\int_0^v H(x)(1+z_j(v-x))\,dx$. Its weighted norm is at most $2(2+\sqrt B)\|H\|_\infty$, by Fubini and Cauchy–Schwarz. The two replacements give the displayed estimate, using the same energy bound for the projected control. A minimum exists in this finite-dimensional space by compactness.
+
+For every feasible pair the absolute objective is the signed Laplace product $2\prod_i\int_0^\infty e^{-x/2}(1+z_i(x))\,dx$ plus $2\int_0^L e^{-v/2}(-R_z(v))_+\,dv$. On $[0,L]$ the step profiles are sums of translated step functions, so $R_z$ is a sum of $(v-kL/N)_+^2/2$ terms with real coefficients. This gives a continuous piecewise quadratic function there.
+
+### An effective enclosure of the all-height coefficient {#ou-zeta-all-height-effective}
+
+Write $G=\pi c^2 C_{\rm all}/2$, $c=c_*$, $g(B)=e^{B/2}m_\infty(B)$. Thus $G=\inf_{B\ge0}g(B)$, with $0<G\le 2e<6$, and $1\le c<3$. Write $S(r)=r^3 e^{c/(2r)}$.
+
+**Written derivation.** Put $C=480$. For every $R\ge1$, let $\omega=e^{-R/6}$. Whenever $B\ge R+C\omega$,
+
+$$
+ G\le g(B)\le \exp(C\omega)G.
+$$
+
+Take a sequence $r\downarrow0$ of admissible all-height near minimizers of the independent objective. The all-height coefficient theorem and the prime-power comparison imply $P(K)/S(r)\to G/c^2$, with $P(K)=\sum_p p^{-1/2}|F(\log p)|$. Hence eventually $P(K)\le6S(r)/c^2$. Put $A=c/r$, $a=A+R$ and $D=\int_{|u|>a}|F(u)|du$. Apply the Stieltjes PNT estimate from the Fourier-tail proof to $|F|$ on $[a,\infty)$, using the moment bound $|F'|\le r$ and $u e^{-u/2}\le a e^{-a/2}$ for $u\ge a\ge3$. This gives $D\le 2 a e^{-a/2}P(K)+O(e^{-\kappa\sqrt a})$ with $\kappa>0$. At fixed $R$, division by $r^2 e^{-R/2}$ gives limsup at most $12/c\le12$, so eventually $D\le16r^2\omega^3$. The PNT remainder only enters this limit with $R$ fixed.
+
+Write $s=36\omega$ for the smoothing bandwidth. Let $w(x)=\operatorname{sinc}^4(x/4)$, where $\operatorname{sinc}x=\sin x/x$ and $\operatorname{sinc}0=1$. Its Fourier probability density $\phi$ is the convolution of four uniform densities on $[-1/4,1/4]$. Thus $0\le w\le1$ and $1-w(x)\le |x|$. For every $0\le j\le4$, the derivative $\phi^{(j)}$ is a finite measure of total variation at most $4^j$, by differentiating $j$ of the four factors. Let $\chi$ be the convolution of the indicator of $[-a-3s/2,a+3s/2]$ with four uniform probability densities on $[-s/8,s/8]$. Then $0\le\chi\le1$, it is one on $[-a-s,a+s]$, its support is inside $[-a-2s,a+2s]$, and $\|\chi^{(j)}\|_\infty\le(8/s)^j$ for $j\le4$.
+
+For $G_0=F*\phi_s$ with $\phi_s(u)=s^{-1}\phi(u/s)$, set $E=\mathcal F^{-1}_{\rm ang}((1-\chi)G_0)$, with inverse factor $1/(2\pi)$. Since $(1-\chi)$ kills the convolution of the part of $F$ on $[-a,a]$, the residual transform has $L^1$ norm at most $D$ and fourth weak derivative $L^1$ norm at most $12^4 D/s^4$. This uses Young's inequality for finite measures and the product rule. Put $\eta=s/12=3\omega$. The two Fourier bounds give $|E(x)|\le D/[\pi(1+(\eta x)^4)]$, using $\min(1,s^{-4})\le2/(1+s^4)$. It follows that $\int|x||E(x)|dx\le D/(2\eta^2)$. The residual transform vanishes at zero, so $\int E=0$.
+
+Use $b(x)=\operatorname{sinc}^4x+\operatorname{sinc}^4(x-\pi/2)+\operatorname{sinc}^4(x+\pi/2)$. For $|x|\ge\pi/4$, the smaller shifted absolute argument is at most $|x|$. The sine and shifted cosine terms therefore give $b(x)\ge(\sin^4x+\cos^4x)/|x|^4\ge1/(2|x|^4)$, with the continuously extended value at zero shifted argument. For $|x|\le\pi/4$, concavity of sine gives $\operatorname{sinc}^4 x\ge64/\pi^4>1/2$. Hence $b(x)\ge1/[2(1+x^4)]$. Integrating $\operatorname{sinc}^4x\le\min(1,|x|^{-4})$ gives mass at most $8/3$ and first absolute moment at most $2$ per unshifted term. The triangle inequality gives $\int |x|b(x)dx\le6+8\pi/3<17$. Its Fourier transform has support in $[-4,4]$.
+
+The repaired density before normalization is
+
+$$
+ Q(x)=K(x)w(sx)-E(x)+D b(\eta x).
+$$
+
+It is nonnegative since $\pi>2$. Its mass $N_0$ is at least $1-rs$ and tends to one because the only positive mass correction is at most $8D/\eta$. Its unnormalized moment is at most $r+18 D/\eta^2$. Its transform is $\chi G_0+D\widehat{b(\eta\cdot)}$ and supported on $[-a-2s,a+2s]$ for small $r$. Normalize and then dilate by $q=\max(1,m(Q/N_0)/r)$ to restore the moment bound. For $rs\le1/2$,
+
+$$
+ q-1\le 2rs+36D/(r\eta^2)\le136r\omega.
+$$
+
+Consequently the bandwidth is at most $A+R+C\omega+o(1)$ at fixed $R$, because $2s=72\omega$ and $136c\le408$.
+
+The additive term has bounded low-frequency support. The primes with $\log p<A/2$ contribute $O(e^{A/4})=o(S(r))$ for the normalized repaired law. For primes above $A/2$, use the finite-strip Stieltjes PNT comparison with $W(u)=e^{u/2}/u$. Both original and repaired laws have characteristic functions bounded by one with Lipschitz constant at most $r$. On any strip $[A/2-O_R(1),A+O_R(1)]$, the test $W|F|$ and its Lipschitz bound are $O_R(e^{A/2})$. The PNT remainder is consequently $o_R(S(r))$ on all subintervals there, using length $O_R(A)$, including endpoints. In the repaired integral discard $\chi\le1$ and then average the convolution shifts $|t|\le s$. The substitution $u=q(v+t)$ puts the original factor $|F(v)|$ on a strip of the same form, with $|u-v|\le444\omega+o(1)$. The exact Jacobian factor is $qW(u)/W(v)=(v/(v+t))\exp((u-v)/2)\le e^{C\omega}(1+o(1))$, uniformly there. Interpolating the original integral with no oscillatory factor gives at most $P(K)+o_R(S(r))$, since the summands are nonnegative. This proves $P(K')\le e^{C\omega}P(K)+o_R(S(r))$. The repaired law can be made Schwartz by multiplying it at each fixed $r$ by the positive bandlimited Schwartz window tending to one used in the original localization lemma, renormalizing and dilating to restore the moment. Choose the window parameter so that the changes in bandwidth and $P$ are $o(1)$ and $o(S(r))$, respectively. This is possible by dominated convergence, continuity of the transform and finitely many primes within a fixed enlarged cutoff at that $r$.
+
+Apply the [bounded-shift characterization](#ou-zeta-finite-cutoff-profiles) to a subsequence of these repaired laws. It gives a limiting shift $\delta\le R+C\omega$ and output $R_z$ with energy at most $\delta$, such that the normalized prime amplitude tends to $e^{\delta/2}J(R_z)/c^2$. Thus $g(B)\le g(\delta)\le e^{\delta/2}J(R_z)\le e^{C\omega}G$ for $B\ge R+C\omega$. Here $g$ is nonincreasing by exact delay. Its limiting value is $G$.
+
+**Finite enclosure.** For such a $B>0$, put $L=6B$, $\Delta=L/N$ and
+
+$$
+ p_B=e^{-L/2}(L^2+4L+8)/6,\qquad M_B^+=2(1+(4+\sqrt{2\pi B})/p_B)/p_B.
+$$
+
+Use the $N$ step controls and exact exponential tail from the preceding exponential-tail argument. Parametrize each step with an $L^2$-normalized cell indicator and the tail by $e^{-(x-L)/2}\mathbf1_{x\ge L}$, also of norm one. The two control vectors have total squared norm at most $B$ in dimension $d=2N+2$. Let $V=V(B,N,h)$ be the minimum of $J$ over points of $h\mathbb Z^d$ in the energy ball, with $h>0$. Then, for
+
+$$
+ \mathcal E=4(2+\sqrt B)\big(M_B^+\Delta^2+h\sqrt{2N+2}\big),
+\qquad
+ e^{-C\omega}e^{B/2}(V-\mathcal E)\le G\le e^{B/2}V.
+$$
+
+Indeed $0\le m_{\infty,N}(B)-m_\infty(B)\le 4(2+\sqrt B)M_B^+\Delta^2$. For two real pairs in the energy ball, telescope the difference in their triangular outputs by changing one factor at a time. The weighted $L^1$ norm of each such difference is at most $2(2+\sqrt B)\|\Delta z_i\|_2$, by absolute Fubini on the triangle, $\|e^{-x/2}\|_2=1$ and $\int e^{-x/2}|1+z_j(x)|dx\le2+\sqrt B$. Their objective values therefore differ by at most $4(2+\sqrt B)$ times the Euclidean vector distance. Rounding each coordinate of a finite-dimensional minimizer toward zero to a multiple of $h$ stays in the ball and changes its vector by at most $h\sqrt d$. Hence $m_\infty(B)\in[V-\mathcal E,V]$, and the budget bound gives the asserted enclosure.
+
+Given rational accuracy $\varepsilon>0$, one may choose an integer $R$ with $C\omega<1$ and $6(e^{C\omega}-1)<\varepsilon/4$, take $B=R+1$, then choose $N$ and rational $h$ with $e^{B/2}\mathcal E<\varepsilon/4$. These choices use only explicit constants. The exact finite-dimensional formula in the tail proposition makes every $J$ value an elementary integral over finitely many polynomials of degree at most two and the exponential weight. Equivalently, integrate the continuous piecewise quadratic negative part on $[0,L]$ by certified quadrature with the computable Lipschitz bound from the polynomials. The signed integral is an explicit Laplace product. Thus $V$ can be evaluated to any certified accuracy by finite enumeration. If $V_-\le V\le V_+$ with $e^{B/2}(V_+-V_-)<\varepsilon/4$, replacing $V$ by these bounds gives enclosure width at most $6(e^{C\omega}-1)+e^{B/2}\mathcal E+e^{B/2}(V_+-V_-)$ before outward rounding. This proves computability of the dimensionless constant $G$.
+
+### The Cauchy normalization is computable {#ou-zeta-cauchy-computability}
+
+Let $I=[-1/2,1/2]$ and let $c_*$ be the infimum of $\int|\xi||\widehat u(\xi)|^2d\xi$ over unit $L^2$ functions supported on $I$, with the unitary angular Fourier transform. For $M\ge1$ replace $|\xi|$ by $\min(|\xi|,M)$, and denote the infimum by $c_M$. Then $c_M=M-\lambda_{\max}(T_M)$, where $T_M$ is the positive integral operator on $I$ with kernel
+
+$$
+ k_M(x-y)=\frac{1-\cos(M(x-y))}{\pi(x-y)^2},\qquad k_M(0)=\frac{M^2}{2\pi}.
+$$
+
+This follows by Fourier inversion of $(M-|\xi|)_+$. The kernel is Lipschitz with constant at most $M^3/(6\pi)$ by bounding the derivative of its Fourier integral. Approximate it by its values at the centers of the two cells in a uniform partition of $I$ of mesh $h$. The resulting operator differs in norm by at most $hM^3/(6\pi)$ since $|I|=1$. Its matrix in the normalized cell basis has entries $h k_M(x_i-x_j)$, and its largest eigenvalue is computable to arbitrary accuracy. For example, maximizing its quadratic form over a rational net of the unit ball with a norm error bound gives interval certificates. This computes $c_M$.
+
+The numbers $c_M$ increase to $c_*$. To see convergence, take unit competitors $u_M$ whose clipped energy is at most $c_M+1/M$. For $M\ge K\ge1$, their Fourier tails outside $[-K,K]$ have squared mass at most $(c_*+1)/K$. Spatial support in $I$ and the Fourier tail bound give uniform continuity under translation for the sequence $M\to\infty$, by Plancherel and splitting the frequency integral at $K$. The $L^2$ compactness criterion then gives a subsequence converging strongly to a unit function supported on $I$. Finitely many initial competitors do not affect compactness. Passing to the limit in each fixed clipped form and then increasing the clipping level shows its unclipped energy is at most $\lim c_M$. This proves the convergence and supplies certified lower approximations.
+
+For upper approximations, use nonzero finite linear combinations of the normalized sine basis with coefficients in $\mathbb Q+i\mathbb Q$ on $I$, extended by zero, and divide their energies by their squared norms. Such functions are form-dense in the supported $H^{1/2}$ space. Indeed, shrink the support by a dilation approaching the identity and then mollify. The resulting compactly supported smooth functions are approximated in $H^1_0(I)$ by finite sine sums, whose coefficients can then be approximated in $\mathbb Q+i\mathbb Q$. For each finite sine combination the Fourier integral over a bounded interval is computable, and the omitted energy outside $[-K,K]$ is at most $\|u'\|_2^2/K$ by Plancherel. Thus upper and lower approximations can be interleaved until their gap is below any prescribed rational accuracy. Together with the certified dimensionless enclosure, and $c_*\ge1$, this proves computability of $C_{\rm all}=2G/(\pi c_*^2)$ itself.
