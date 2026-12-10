@@ -187,6 +187,29 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+单步高度比较给出了升降方向。要确定整条轨道，记到南极的角距离为 $r=\arccos(-\langle p,x\rangle)$。在每条子午线上，一步朝南极转过 $A(r)=\arctan(\eta\sin r)$。若转角大于 $r$，这一步便越过南极，走到同一子午线的另一侧。Graldi、Orvieto 和 Koloskova 在命题 2.2 中给出归一化转角，在附录 D 中讨论小步长下球冠内的线性高度目标。 [Graldi、Orvieto 和 Koloskova，命题 2.2 与命题 D.1](https://arxiv.org/html/2611.29579v1)
+
+::: {.theorem #thm-spherical-height-forward-basins title="球面高度迭代的吸引域" lean="D5/S3/Geometry/Riemannian/SphericalHeightBasin.step_meridian D5/S3/Geometry/Riemannian/SphericalHeightBasin.radialStep_lt_self D5/S3/Geometry/Riemannian/SphericalHeightBasin.tendsto_south D5/S3/Geometry/Riemannian/SphericalHeightBasin.outerStep_bijective D5/S3/Geometry/Riemannian/SphericalHeightBasin.arrivalRadius_increases D5/S3/Geometry/Riemannian/SphericalHeightBasin.first_inner_entry D5/S3/Geometry/Riemannian/SphericalHeightBasin.first_south_iff D5/S3/Geometry/Riemannian/SphericalHeightBasin.supercritical_basin"}
+取单位高度轴 $p$、单位起点与步长 $\eta>0$。南北两极都固定。当 $0<\eta\le2$ 时，除北极 $p$ 以外，每个起点都收敛到南极 $-p$。
+
+对任意 $\eta>1$，令 $r_*=\arccos(1/\eta)$，并在 $[r_*,\pi]$ 上取 $H(r)=r-A(r)$。这个分支严格递增，并双射到 $[0,\pi]$。由 $b_0=0$ 和 $b_{j+1}=H^{-1}(b_j)$ 得到一列递增至 $\pi$ 的角距离，且 $b_1=r_*$。非极点能在有限步到达南极，当且仅当其初始角距离为某个 $b_j$（$j\ge1$），首次到达恰在第 $j$ 步。
+
+初始角距离在 $(b_j,b_{j+1})$ 时，轨道在第 $j$ 步进入 $(0,r_*)$，此后每一步都换到子午线的另一侧。若 $\eta>2$，取上面的临界高度 $c=\operatorname{criticalHeight}(\eta)$，设 $u$ 为起点的单位横向方向，则偶数步和奇数步分别收敛到
+\[
+cp+(-1)^j\sqrt{1-c^2}\,u,\qquad cp-(-1)^j\sqrt{1-c^2}\,u .
+\]
+:::
+
+::: {.proof #pf-spherical-height-forward-basins}
+在选定的子午线上，把一点写成 $-\cos r\,p+\sin r\,u$。切向增量长为 $\eta\sin r$，方向朝南极。沿径向归一化后，新角距离就是 $|r-A(r)|$。当 $\eta\le2$ 时，它在每个非极点都小于 $r$，所以角距离的极限只能是固定值零。若 $\eta>1$，恰在 $(0,r_*)$ 内有 $A(r)>r$，且 $A$ 在那里一直增到 $r_*$。映射 $A(r)-r$ 将这个区间送回自身。在区间之外，$H$ 严格递增，并使内点的角距离变小。沿这个分支逐次取零的原像，就得到有限步到达南极的纬线，以及具有相同进入时刻的开区间。
+
+步长大于 2 时，记 $q=\arccos(-c)$。进入换侧区间后，高度比较给出 $A(r)-r$ 朝 $q$ 移动的方向。$A$ 的严格递增性还能控制越过 $q$ 的幅度，因为
+\[
+|A(r)-r-q|^2-|r-q|^2=(A(r)-2r)(A(r)-2q).
+\]
+除 $q$ 和南极外，两因子异号。若某一步的角距离 $r_N$ 落到 $(0,q)$，记 $d=q-r_N$。因为 $2q=A(q)<A(r_*)=r_*$，随后各步都留在紧区间 $[q-d,q+d]\subset(0,r_*)$。到 $q$ 的距离递减至某个极限。取一条角距离收敛到 $v$ 的子列。由连续性，这条子列的下一步收敛到 $A(v)-v$。两条子列到 $q$ 的距离有同一个极限，而离开 $q$ 时距离严格缩小，因此 $v=q$，整个距离序列的极限为零。若角距离一直在 $q$ 或其上方，它就递减到这一范围内唯一的固定角距离 $q$。进入换侧区间前，$H(r)>0$，所以第 $j$ 步的横向方向仍为 $u$。此后第 $m$ 步的符号为 $(-1)^{m-j}$。结合子午线坐标中的正弦、余弦连续性，便得到所述两个极限。
+:::
+
 ## 12.4 赤道集中与贫瘠高原的条件 {#sec-equator-concentration-limits}
 
 既然在单颗三维球面 $S^2$ 上，无论是两角寻址、参数位移还是黎曼梯度下降都如此通畅，为什么当量子比特数 $n$ 增加到几十乃至上百时，随机初始化的深层变分量子电路却会突然撞上一片几乎处处平坦、梯度指数消失的沙漠——**贫瘠高原（barren plateau）**？
