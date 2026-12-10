@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "571a15afc29a74f587b99b2522bb64eb71c8e0f6",
-  "pinned_at": "2026-12-10T03:14:02Z",
+  "commit": "cd20aca3becc9bd56f58abec4b03865ce8a77f2f",
+  "pinned_at": "2026-12-10T03:00:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11241,7 +11241,7 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.closedBall_subset_hull",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
       "line": 223,
       "signature": "theorem closedBall_subset_hull (n : ℕ) (r : ℝ) (hr : 0 ≤ r) : closedBall (0 : Space) r ⊆ hull n ↔ r ≤ margin n",
       "axioms": [
@@ -11254,7 +11254,7 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.coveringRadius_eq",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
       "line": 202,
       "signature": "theorem coveringRadius_eq (n : ℕ) : coveringRadius n = Real.arccos (margin n)",
       "axioms": [
@@ -11267,8 +11267,8 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.exact_margins",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
-      "line": 346,
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 581,
       "signature": "theorem exact_margins (n : Fin 7) : margin n = ![-1, -1 / Real.sqrt 2, -1 / Real.sqrt (5-2*d), -1 / Real.sqrt (5+2*d), 0, 1 / Real.sqrt 7, 1 / Real.sqrt (5-2*d)] n",
       "axioms": [
         "Classical.choice",
@@ -11280,7 +11280,7 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.mem_orbit_iff",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
       "line": 107,
       "signature": "theorem mem_orbit_iff (n : ℕ) (v : Space) : v ∈ orbit n ↔ ∃ w : List Gate, w.length ≤ n ∧ endpoint w = v",
       "axioms": [
@@ -11293,8 +11293,8 @@
       "module": "D5/S3/Geometry/FiniteGateOrbit/Covering",
       "name": "D5.S3.Geometry.FiniteGateOrbit.wrapping_thresholds",
       "kind": "theorem",
-      "statement_id": "sha256:7cb4e296339ae4885875b6034dcefc4b5f24ab1b1a4384505f6c42bbfd42d8c9",
-      "line": 657,
+      "statement_id": "sha256:c739010e00c030c9f2732a912c1e717586ebf6e839ad3e074aa51b5ded5d568c",
+      "line": 763,
       "signature": "theorem wrapping_thresholds (n : ℕ) : ((0 : Space) ∈ hull n ↔ 4 ≤ n) ∧ ((0 : Space) ∈ interior (hull n) ↔ 5 ≤ n)",
       "axioms": [
         "Classical.choice",
@@ -31153,6 +31153,19 @@
       "statement_id": "sha256:68093d979a2b5e6cf767dcfc4b877ade7ad13096e4203d4f59b09e8dbe576925",
       "line": 28,
       "signature": "theorem positive_interior_grid_algebraic_obstruction (r ur ui vr vi s t : ℝ) (hr_pos : 0 < r) (hr_lt_one : r < 1) (hsum_re : ur + vr = 2) (hsum_im : ui + vi = 0) (he_re : ur * s + vr * t + s * t + 3 - 3 * (s + t) = 0) (he_im : ui * s + vi * t = 0) (hs : s = ur ^ 2 + ui ^ 2) (ht : t = vr ^ 2 + vi ^ 2) (hnorm : (ur * vr - ui * vi) ^ 2 + (ur * vi + ui * vr) ^ 2 = r ^ 2) : False"
+    },
+    "D5/S3/Quantum/Analysis/TraceClass/TruncationCount.card_mul_sq_retention_le_tsum": {
+      "module": "D5/S3/Quantum/Analysis/TraceClass/TruncationCount",
+      "name": "HilbertSchmidt.card_mul_sq_retention_le_tsum",
+      "kind": "theorem",
+      "statement_id": "sha256:7838ac6133f68a8707de727322c4d5f8d2c6084a1f345440157eb20be0955556",
+      "line": 24,
+      "signature": "theorem card_mul_sq_retention_le_tsum {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [Fintype ι] {w : Set H} (h : HilbertBasis w ℂ H) (v : ι → H) (hv : Orthonormal ℂ v) (U P Q : H →L[ℂ] H) (hU : ‖U‖ ≤ 1) (hP : ‖P‖ ≤ 1) (a b : ℝ) (_ha : 0 ≤ a) (_hb : 0 ≤ b) (hab : a + b ≤ 1) (hunit : ∀ i, ‖U (v i)‖ = 1) (hpre : ∀ i, ‖v i - Q (v i)‖ ≤ a) (hpost : ∀ i, ‖U (v i) - P (U (v i))‖ ≤ b) (hs : Summable (fun j => ‖(P.comp (U.comp Q)) (h j)‖ ^ 2)) : (Fintype.card ι : ℝ) * (1 - a - b) ^ 2 ≤ ∑' j, ‖(P.comp (U.comp Q)) (h j)‖ ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Analysis/TrotterProduct.trotter_product": {
       "module": "D5/S3/Quantum/Analysis/TrotterProduct",
