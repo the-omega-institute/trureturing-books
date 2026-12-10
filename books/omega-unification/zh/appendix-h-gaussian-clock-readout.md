@@ -335,6 +335,77 @@ $$
 
 取 \(u=1\) 并代入 \(s=e^{-t}\)。因为 \(\Gamma(1)=1\)，阶数 \(1\) 的系数积分变为 \(\int_0^\infty t/(e^t-1)\,dt=\zeta(2)=\pi^2/6\)，所以 \(C_1=\pi/6\)。阶数 \(2\) 的被积式恒为 \(1\)，给出 \(C_2=2/\pi\)。这也可直接从前面的平方核公式求得，因为此时 \(\mathcal H_2(A)=-\log\operatorname{Tr}(P_A^2)\)。一致余项的范围限于固定的正阶数紧区间，随 \(A\) 增大的阶数可进入由最大特征值控制的区间。
 
+### 增长阶 Rényi 熵与 Airy 热迹 {#sec-ou-gaussian-tail-renyi-airy-heat}
+
+上一节的展开适用于固定的正阶数紧区间。在下面的增长阶尺度上，相对最大特征值的谱隙决定归一化幂迹。
+
+固定物理半宽 $A$ 和中心 $\theta$，先取高斯截尾极限 $H\to\infty$、$z=vH^2\to\infty$、$vH\log(2+H)\to0$。对正零点 $\gamma>H$，取正比于 $m_\gamma e^{-v\gamma^2}$ 的概率权重，其中 $m_\gamma$ 为解析重数。去掉载波后，得到全权重的复概率窗算子 $P_A$，它在 $L^2([-A,A],dx/(2A))$ 上的核为 $(1-i(x-y)/2)^{-1}$。这个正算子是单位向量 $x\mapsto e^{irx/2}$ 的秩一投影对 $e^{-r}\,dr$（$r\ge0$）的平均，故 $\operatorname{Tr}P_A=1$。以下取此极限算子的幂，再令 $A\to\infty$。
+
+记 $L=\log A$，将特征值按复重数排为 $\mu_1(A)\ge\mu_2(A)\ge\cdots>0$。令 $\lambda_j=-a_j$，其中 $a_1>a_2>\cdots$ 为 $\operatorname{Ai}$ 的负零点。$\lambda_j$ 是半轴算子 $-d^2/d\rho^2+\rho$ 在原点取 Dirichlet 边界条件时的特征值。记以最低能级为零点的热迹为
+
+$$
+Z(\tau)=\sum_{j\ge1}\exp\!\bigl[-2\pi^{-1/3}\tau(\lambda_j-\lambda_1)\bigr].
+$$
+
+沿用谱熵记号 $\mathcal H_\alpha(A)$，并令 $\mathcal H_\infty(A)=-\log\mu_1(A)$。若 $\alpha_A>0$ 且 $\alpha_A L^{1/3}/A\to\tau>0$，则
+
+$$
+\begin{aligned}
+\frac{\operatorname{Tr}(P_A^{\alpha_A})}{\mu_1(A)^{\alpha_A}}
+&\longrightarrow Z(\tau),\\
+\frac{A}{L^{1/3}}\left(
+\mathcal H_{\alpha_A}(A)-\frac{\alpha_A}{\alpha_A-1}\mathcal H_\infty(A)
+\right)&\longrightarrow-\frac{\log Z(\tau)}{\tau}.
+\end{aligned}
+$$
+
+取精确阶数 $\alpha_A=\tau A/L^{1/3}$ 时，两个极限在 $(0,\infty)$ 的每个紧子集上一致。将 $\mu_1(A)^\alpha$ 从幂迹中提出，即得熵的中心项。对 $\alpha>1$，减去 $\alpha\mathcal H_\infty(A)/(\alpha-1)$ 后，余项恰为归一化幂迹的对数除以 $1-\alpha$。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9510#issuecomment-7572409562)
+
+要把固定谱序号的展开用于整个幂迹，先给靠近谱顶的模态计数。对充分大的 $A$，记
+
+$$
+k=\frac{L-3\log L}{\pi},\qquad w=k^{1/3},\qquad
+m_j=\frac{A(2\pi-A\mu_j(A))}{4\pi},\qquad E_j=\frac{m_j-k}{w}.
+$$
+
+对每个固定 $j$，前面的 Airy 展开给出 $E_j\to\lambda_j$。书面证明用两次频率截断控制 $E_j\le E$ 的模态数。下面的估计把截断的范数误差转为计数上界。
+
+::: {.theorem #thm-ou-gaussian-tail-heat-trace-count title="由两次截断误差得到正交归一模态计数" lean="D5/S3/Quantum/Analysis/TraceClass/TruncationCount.card_mul_sq_retention_le_tsum"}
+设 $H$ 是完备的复赋范内积空间，$I$ 是有限指标集，$(v_i)_{i\in I}$ 是 $H$ 中的标准正交族，$(h_j)_{j\in W}$ 是以子集 $W\subseteq H$ 为指标集的 Hilbert 基。设 $U,P,Q:H\to H$ 是有界复线性算子，且 $\|U\|\le1$、$\|P\|\le1$。取实数 $a,b$，满足 $a\ge0$、$b\ge0$、$a+b\le1$。假设对每个 $i\in I$，
+
+$$
+\|Uv_i\|=1,\qquad \|v_i-Qv_i\|\le a,\qquad \|Uv_i-PUv_i\|\le b.
+$$
+
+若实数族 $(\|PUQh_j\|^2)_{j\in W}$ 可求和，则
+
+$$
+|I|(1-a-b)^2\le \sum_{j\in W}\|PUQh_j\|^2.
+$$
+
+其中 $|I|$ 为有限集 $I$ 的基数，在不等式中取实数值。
+:::
+
+将谱模态置于变换后的频率坐标中，令 $U$ 为到物理频率的等距传输。输入投影 $Q$ 保留 $\xi\ge k$，输出投影 $P$ 保留 $0\le s\le k+wR$，其中 $R$ 取 $1+E$ 的充分大的固定倍数。
+
+对 $0\le E\le L^2$ 和充分大的 $A$，书面证明把输入舍弃的质量（范数平方）界为 $1/16$。对未截断的传输，输出端在 $s<0$ 和 $s>k+wR$ 各舍弃至多 $1/8$ 的质量。两处的输出质量相加，再和输入质量分别开平方，得到 $a=1/4$ 和 $b=1/2$。所以每个模态保留的范数至少为 $1/4$。
+
+围道估计给出截断传输 $PUQ$ 的 Hilbert–Schmidt 范数平方为 $O((1+E)^3)$。将上面的不等式应用于该谱子空间的任一有限标准正交特征向量族，便得到
+
+$$
+N_A(E)=\#\{j:E_j\le E\}\le C_2(1+E)^3,\qquad 0\le E\le L^2.
+$$
+
+由 $\mu_j(A)=(2\pi/A)(1-2m_j/A)$ 得到全谱适用的不等式
+
+$$
+\log\frac{\mu_j(A)}{\mu_1(A)}\le -\frac{2w}{A}(E_j-E_1).
+$$
+
+对固定 $j$，由 $E_j\to\lambda_j$ 和 $w/L^{1/3}\to\pi^{-1/3}$ 还得到 $(A/L^{1/3})\log(\mu_j/\mu_1)\to-2\pi^{-1/3}(\lambda_j-\lambda_1)$。在 $E_j\le L^2$ 时，计数界与全谱对数不等式为归一化幂迹各项提供与 $A$ 无关的可和上界 $C e^{-c j^{1/3}}$，常数可在 $(0,\infty)$ 的任一 $\tau$ 紧区间上统一选取。
+
+对 $E_j>L^2$，把 $(\mu_j/\mu_1)^\alpha$ 分解为 $(\mu_j/\mu_1)^{\alpha-1}$ 与 $\mu_j/\mu_1$ 的乘积，用全谱对数不等式界住第一项。迹为一给出这些剩余因子之和至多为 $1/\mu_1(A)=O(A)$。当 $\alpha=\tau A/L^{1/3}$ 时，$\tau$ 在 $(0,\infty)$ 的任一紧区间内，$E_1$ 有界且 $(\alpha-1)w/A$ 有一致的正下界，因此整个高能尾部为 $O(Ae^{-cL^2})$。这样，范围止于 $(\log A)^2$ 的计数和迹为一的归一化共同把固定序号的极限推广到完整幂迹。
+
 ### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
 
 令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。

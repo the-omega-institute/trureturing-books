@@ -39,3 +39,57 @@ $$
  \mathbb E W_1(\widehat\mu_T,\mu_T^*)\le C\left(\eta+\sigma_{\rm an}+\varepsilon_p\frac{e^{A/2}}{A^4}\right),\qquad A=\frac{\log T}{\eta}.
 $$
 The sharp lower estimate is for the cumulative arithmetic functional at the specified cutoff and kernel. The nonlinear reconstruction estimate is an upper error bound.
+
+## Optimal precision exponent over positive bandlimited kernels {#ou-zeta-optimal-prime-readout-precision}
+
+Fix disjoint positive compact intervals $J_0,J_1$ of positive length with $\max J_0<\min J_1$. Let $T\ge1$ and call an even nonnegative Schwartz kernel $K$ admissible if $\int K=1$ and its angular Fourier transform $F(u)=\int K(v)e^{-iuv}\,dv$ is compactly supported. Its bandwidth may vary and its resolution cost is $m(K)=\int |v|K(v)\,dv$. Under classical RH, the arithmetic contribution to the smoothed count mass on $[U,t]$ is
+$$
+ -\frac1\pi\sum_{n\ge2}\frac{\Lambda(n)F(\log n)}{\sqrt n\log n}\big(\sin(t\log n)-\sin(U\log n)\big).
+$$
+This is a finite sum. For $U\in TJ_0,t\in TJ_1$ define $M_T(K)$ as the supremum over these endpoints and over componentwise signed relative perturbations of magnitude at most one in the nonzero Mangoldt inputs of the absolute error of this expression. We also allow the alternative perturbation model in which every power of a prime has the same relative perturbation.
+
+Let $c_*$ be the minimum first absolute moment of an even probability law on $\mathbb R$ whose characteristic function is supported in $[-1,1]$. The minimum exists, $1\le c_*\le12\log 2/\pi$, and in either perturbation model,
+$$
+ \lim_{r\downarrow0}r\log\left(1+\inf_{K\text{ admissible},\,m(K)\le r}M_T(K)\right)=\frac{c_*}{2},
+$$
+uniformly for $T\ge1$. Moreover, with $\mathcal F$ the unitary angular Fourier transform,
+$$
+ c_*=\inf_{\substack{\|g\|_2=1\\\operatorname{supp}g\subset[-1/2,1/2]}}\int_{\mathbb R}|x|\,|\mathcal F^{-1}g(x)|^2\,dx.
+$$
+This is the lowest quadratic-form eigenvalue of $|D|$ on an interval of length one, with the function extended by zero outside the interval. Thus the precision exponent of the linear cumulative prime readout is an intrinsic positive-bandwidth resolution constant. At $r=\eta/\log T$ the optimal logarithmic amplification is $(c_*/2+o(1))\log T/\eta$.
+
+### The moment constant
+
+A law with characteristic function supported in $[-1,1]$ has a continuous density $K(x)=(2\pi)^{-1}\int_{-1}^1F(u)e^{iux}\,du$ by Fourier inversion for finite measures. All derivatives of this density are bounded. Continuity gives $F(1)=0$, so $1=|1-F(1)|\le m(K)$. The bandwidth-one sinc-fourth-power kernel above has moment $(12/\pi)\int_0^\infty \sin^4(v)/v^3\,dv=12\log 2/\pi$. Two integrations by parts reduce the integral to $\int_0^\infty(\cos(2v)-\cos(4v))/v\,dv=\log2$. A minimizing sequence of laws is tight by its bounded first moments. A weakly convergent subsequence retains evenness and characteristic support, and its limit has moment at most the limit inferior by lower semicontinuity. The limit attains the minimum.
+
+The same infimum holds over Schwartz densities of bandwidth one. Choose an even smooth nonnegative frequency bump $\phi$ supported in $[-1,1]$ with integral one, and put $\psi(x)=\int\phi(u)e^{iux}\,du$. Then $\psi$ is real, even and Schwartz, $\psi(0)=1$ and $|\psi|\le1$. Multiply any density in the class by $\psi(\delta x)^2$, normalize to unit mass and dilate its random variable by $1+2\delta$. The product is Schwartz since the original density has bounded derivatives of all orders. Its Fourier support before dilation lies in $[-1-2\delta,1+2\delta]$, and after dilation in $[-1,1]$. Dominated convergence gives convergence of normalization and first absolute moment as $\delta\downarrow0$.
+
+### The upper and lower exponents
+
+For any admissible bandwidth $A\ge1$, $|F|\le1$ and the Chebyshev bound on $\sum_{n\le x}\Lambda(n)$ give by partial summation
+$$
+ M_T(K)\le\frac2\pi\sum_{n\le e^A}\frac{\Lambda(n)}{\sqrt n\log n}\le C e^{A/2}.
+$$
+Take a fixed smooth bandwidth-one kernel $K_0$ with moment $m_0\le c_*+\delta$. The kernel $(m_0/r)K_0(m_0x/r)$ has moment $r$ and bandwidth $m_0/r$. This proves the upper limit $\le(c_*+\delta)/2$ uniformly in $T$. Let $\delta\downarrow0$.
+
+For the reverse bound, suppose $m(K)\le r$, $u_0\to\infty$, $r\to0$, and $|F(u_0)|\ge a>0$. The characteristic function is Lipschitz with constant at most $r$. Hence $|F(\log p)|\ge a/2$ throughout the prime band $u_0-1\le\log p\le u_0$ for small enough $r$. Write $d_u(U,t)=\sin(tu)-\sin(Uu)$. For independent uniform endpoints in $TJ_0,TJ_1$, $\mathbb E|d_u|\ge c>0$ for all sufficiently large $u$, uniformly in $T\ge1$. Each phase traverses many periods and the event of one sine being at least $1/2$ and the other at most $-1/2$ has probability bounded below. By the prime number theorem the band has at least $ce^{u_0}/u_0$ primes. Independent signed perturbations of the band prime weights can align with their coefficients $p^{-1/2}F(\log p)d_{\log p}$ at the selected endpoints. Averaging the sum of their absolute values gives
+$$
+ M_T(K)\ge c'a e^{u_0/2}/u_0.
+$$
+In the shared-prime model the full coefficient of a prime, apart from $\pi^{-1}$, is $\sum_{k\ge1}p^{-k/2}F(k\log p)d_{k\log p}/k$. The terms with $k\ge2$ have absolute sum at most $C/p$, uniformly in bandwidth. The expected absolute value of the first term is at least $ca p^{-1/2}$. The reverse triangle inequality gives the same lower bound for the expectation of the absolute coefficient sum after choosing signs for the full coefficients.
+
+To finish, take any sequences $r_j\downarrow0$, $T_j\ge1$ and admissible $K_j$ with $m(K_j)\le r_j$. Let $L=\liminf_j r_j\log(1+M_{T_j}(K_j))$. The assertion is immediate if $L=\infty$, so take a subsequence realizing a finite limit. If $X_j$ has density $K_j$, the laws of $X_j/r_j$ have first moment at most one. They have a weakly convergent subsequence with even limit $P$ of moment at most one. Its characteristic function is the pointwise limit of $F_j(s/r_j)$. If it were nonzero at some $s>2L$, the band lower bound with $u_0=s/r_j$ would give $L\ge s/2$, a contradiction. By evenness and continuity the characteristic support is therefore contained in $[-2L,2L]$. Continuity at zero forces $L>0$. Dilation of $P$ by $2L$ gives a law of bandwidth one and moment at most $2L$, so $c_*\le2L$. For each $r_j,T_j$ choose a kernel whose $M_{T_j}$ is within one of the infimum. Its logarithmic objective differs from that infimum's by at most $r_j\log2$. The sequence argument now proves the uniform lower limit for the infima, completing the exponent theorem.
+
+### Identification by spectral factorization
+
+For any probability density $K$ supported in angular Fourier frequency on $[-1,1]$, we show $K=|f|^2$ for an $L^2$ function $f$ of norm one with frequency support $[-1/2,1/2]$. For a positive integer $N$, periodize $K$ on period $2\pi N$. Its Fourier coefficients are $F(k/N)/(2\pi N)$, which vanish for $|k|>N$. Uniqueness of Fourier coefficients in $L^1$ identifies the periodization almost everywhere with a nonnegative trigonometric polynomial $P_N$ of degree at most $N$. The finite Fejér–Riesz theorem gives
+$$
+ P_N(x)=\left|\sum_{k=0}^N a_{N,k}e^{ikx/N}\right|^2,\qquad \sum_{k=0}^N|a_{N,k}|^2=\frac1{2\pi N}.
+$$
+Put $f_N(z)=e^{-iz/2}\sum_{k=0}^N a_{N,k}e^{ikz/N}$. Cauchy–Schwarz gives $|f_N(z)|\le\sqrt{(N+1)/(2\pi N)}e^{|\operatorname{Im}z|/2}$, so by Montel a subsequence converges locally uniformly to an entire $f$. For each fixed $R$ and sufficiently large $N$, the shifted intervals in the periodization are disjoint and
+$$
+ \int_{-R}^R |P_N(x)-K(x)|\,dx\le\int_{|y|\ge2\pi N-R}K(y)\,dy\longrightarrow0.
+$$
+Thus $|f|^2=K$ almost everywhere and $\|f\|_2=1$. Each $f_N$ has distributional Fourier support in $[-1/2,1/2]$. Its common real-axis bound and local convergence imply convergence against Schwartz tests by dominated convergence. The support property passes to the limit and to its $L^2$ Fourier transform. Conversely for $g$ of norm one supported in this frequency interval, $|\mathcal F^{-1}g|^2$ has characteristic function given by the $L^2$ autocorrelation of $g$ and thus vanishes outside $[-1,1]$. Symmetrizing the density preserves the moment. This proves the variational identity. The displayed quadratic form is that of $|D|$ by Plancherel, and the attained minimum yields the weak ground-state eigenfunction equation by variation in its supported form domain.
+
+For the actual gap-law reconstruction, take any fixed smooth bandwidth-one $K_0$ with $m_0$ arbitrarily close to $c_*$, and dilate it to moment $r=\eta/\log T$. The same random-window and quantile proof uses mean displacement $r$ and expected crossing mass $O(\eta)$: the remote-zero estimate follows from Schwartz decay of the fixed shape at scale $r$. Hence for $T^{-1/2}\le\eta\le1$ the cutoff $e^{m_0/r}$ permits expected joint $W_1$ error $O(\eta)$, with a constant depending on that fixed shape. Under componentwise relative errors of magnitude $\varepsilon_p$, the worst-case error on the stated endpoint intervals equals $\varepsilon_p M_T(K)$. The coefficient-sum upper bound $C\varepsilon_p e^{m_0/(2r)}$ holds on every interval needed by the cumulative reconstruction, and analytic evaluation errors enter its accuracy additively. The optimal exponent concerns this linear functional with a first-moment resolution constraint. The gap-law reconstruction retains its upper error guarantee.
