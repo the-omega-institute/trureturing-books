@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2cdbfaa0198324078d1c56b8babdc1e37471855c",
-  "pinned_at": "2026-12-10T09:25:51Z",
+  "commit": "e2e2fc0cc24a92cdff79f2d49ef23670a81cb595",
+  "pinned_at": "2026-12-10T10:02:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2553,7 +2553,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSaturation",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSaturation.weighted_anchor_share_saturation",
       "kind": "theorem",
-      "statement_id": "sha256:e4e9b3bd36f4c5a3a46cb5e7bd5634b51a615807b244cfbb9fb6f0cd91bc9f2a",
+      "statement_id": "sha256:ab58719948c44139e36ce74f6ad51f8f16a9b0c247d5e32f12a2ba0e1e56fc91",
       "line": 648,
       "signature": "theorem weighted_anchor_share_saturation : anchorShareSaturationTolerance ∈ Ioo (0 : ℝ) 1 ∧ ∀ η ∈ Ioc (0 : ℝ) 1, ∃ T ∈ Ioc (0 : ℝ) 1, (T < 1 ↔ η < anchorShareSaturationTolerance) ∧ ∀ {γ t : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → let cost",
       "axioms": [
@@ -20570,6 +20570,32 @@
       "statement_id": "sha256:91c653c50acfe493f4680efe7eba0c98f1fb6f5f808a3ace954597d327139f50",
       "line": 241,
       "signature": "theorem waist_spin_strict (a b c p q : ℝ) (same : Bool) (ha : 0<a) (hb : 0<b) (hc : 0<c) (lengths : p+q=a+b+c) (angles : p<π/2 ∧ q<π/2) (sameEndpoint : cos (2*p)*cos (2*q) = cos (2*a)*cos (2*b)*cos (2*c) + (if same then 1 else -1)*sin (2*a)*sin (2*c)) : spinAngle (twoSpin a b c same) < spinAngle (oneSpin p q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/ComplementaryRecordCodes.complementary_codes": {
+      "module": "D5/S3/HilbertOperators/ComplementaryRecordCodes",
+      "name": "D5.S3.HilbertOperators.ComplementaryRecordCodes.complementary_codes",
+      "kind": "theorem",
+      "statement_id": "sha256:965dc2cf3e19363e043a5c515eec717293d8dd7192165523778f07ab738cc9a1",
+      "line": 415,
+      "signature": "public theorem complementary_codes : ∀ p : Problem.{u}, let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/ComplementaryRecordCodes.heralded_inverse_iff": {
+      "module": "D5/S3/HilbertOperators/ComplementaryRecordCodes",
+      "name": "D5.S3.HilbertOperators.ComplementaryRecordCodes.heralded_inverse_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:965dc2cf3e19363e043a5c515eec717293d8dd7192165523778f07ab738cc9a1",
+      "line": 350,
+      "signature": "public theorem heralded_inverse_iff : ∀ p : InverseProblem.{u}, let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
