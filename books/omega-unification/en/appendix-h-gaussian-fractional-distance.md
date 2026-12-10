@@ -1,0 +1,97 @@
+# Fractional Trace Distance and Endpoint Depth {#sec-ou-gaussian-tail-fractional-distance}
+
+Compare two states on the same unit window $I=[-1,1]$. The first is the trace-normalized power of the original probability window $P_A$. The second has physical half-width $A/\alpha$. Keep the unitary $U_A$ and normalization $X_A=(A/(2\pi))U_AP_AU_A^*$ from the [order-two state](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary). Remove the Gaussian cutoff at fixed $A$ before taking $A\to\infty$, with real $1<\alpha<2$ fixed. Put
+$$
+T=\operatorname{Tr}(X_A^\alpha),\qquad
+W=\frac{A}{2\pi\alpha},\qquad
+\rho_A=\frac{X_A^\alpha}{T},\qquad
+\sigma_A=\frac{X_{A/\alpha}}{W}.
+$$
+The written proof gives
+$$
+\|\sigma_A-\rho_A\|_1\sim\frac{2\alpha c_\alpha}{\pi}\frac{\log A}{A},
+\qquad
+c_\alpha=\int_0^1\frac{1-s^{\alpha-1}}{1-s}\,ds.
+$$
+Choose any shrinking width $q_A$ with $\log(1/q_A)=o(\log A)$, for example $q_A=1/\log A$. The probability difference measured by the union of both endpoint strips is asymptotic to half the trace distance, which is also the leading total variation of the two spatial distributions. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7579397118)
+
+## The positive resolvent defect
+
+::: {.theorem #thm-ou-complete-resolvent-remainder title="Compressed resolvent remainder on complete Hilbert spaces" lean="D5/S3/Quantum/Dynamics/ResolventCompression/CompleteResolventRemainder.compressed_resolvent_gram_remainder"}
+Let \(F:\mathcal H\to\mathcal E\) be a bounded linear map between complete Hilbert spaces over the same real or complex scalar field, with \(FF^*=1\). Let \(S\) be bounded and self-adjoint on \(\mathcal H\), with \(S\ge a1\) for \(a>0\), and take \(u\ge0\). Define
+\[
+\begin{aligned}
+Q&=1-F^*F,&R&=(S+u1)^{-1},&R_{\mathcal E}&=(FSF^*+u1)^{-1},\\
+J&=QSF^*R_{\mathcal E},&D&=FRF^*-R_{\mathcal E}.
+\end{aligned}
+\]
+Then \(D=J^*RJ\), \(0\le D\), and \(\|D\|\le\|QSF^*\|^2/(a+u)^3\).
+:::
+
+For the probability window take \(F\) to be restriction to the unit window. Its adjoint extends by zero, so \(F^*F=P\). Set \(S=K_A+t1\), \(a=t>0\), and \(u=0\). Since \(QF^*=0\), only \(K_A\) appears in the crossing factor. The exterior block \(R_{QQ}(t)\) belongs to the full-line inverse.
+
+Let $K_A$ be the whole-line angular Fourier multiplier with symbol $a_A(s)=\mathbf1_{\{s\ge0\}}e^{-2s/A}$. Write $P$ for the spatial window projection and $Q=I-P$. On the retained space, $B=PK_AP=X_A$ and $PK_A^\alpha P=X_{A/\alpha}$. Put $C=QK_AP$ and $R_B(t)=(B+tI)^{-1}$. Let $R_{QQ}(t)$ denote the exterior block of the whole-line resolvent $(K_A+tI)^{-1}$. The resolvent remainder has the factorization
+$$
+P(K_A+tI)^{-1}P-R_B(t)=R_B(t)C^*R_{QQ}(t)C R_B(t).
+$$
+Both operators on the left act on the retained space. Integrate this positive remainder against $t^\alpha\sin(\pi(\alpha-1))\,dt/\pi$ to obtain $E_\alpha=X_{A/\alpha}-X_A^\alpha$. The scalar power integral gives the identity because the constant and linear terms cancel under compression.
+
+## Measuring the two strips
+
+Choose a cutoff $\chi$ that retains the region at distance at least $q_A$ from the endpoints. The square of the Hilbert–Schmidt norm of $C\chi$ grows at most as $\log(1/q_A)$. The commutator $[B,\chi]$ has a kernel containing $\chi(u)-\chi(v)$. It can be nonzero only when one variable lies in the strips. The Lipschitz bound cancels the kernel singularity on the diagonal, so the commutator's Hilbert–Schmidt norm stays bounded. Moving $\chi$ past $R_B(t)$ lets these two estimates bound the integral for $t\ge\varepsilon$. For $0<t<\varepsilon$, compare with the trace of the positive defect at any fixed order $1<\beta<\alpha$ and gain a factor $\varepsilon^{\alpha-\beta}$. The [fixed-order trace expansion](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-renyi) gives $\operatorname{Tr}(E_\alpha)\sim c_\alpha\log A/(2\pi^2)$. The spatial mass of $\eta_A=E_\alpha/\operatorname{Tr}(E_\alpha)$ therefore concentrates equally at the two ends.
+
+With $\delta_A=\operatorname{Tr}(E_\alpha)/W$, the identity $\sigma_A=(1-\delta_A)\rho_A+\delta_A\eta_A$ bounds the trace distance by $2\delta_A$. The spatial law of the comparison state is uniform. The two strips thus have probability tending to zero in $\sigma_A$ and to one in $\eta_A$. The probability difference between $\rho_A$ and $\sigma_A$ in the same projection is asymptotic to $\delta_A$, giving the matching lower bound.
+
+## Logarithmic depth at the endpoints {#sec-ou-gaussian-tail-fractional-depth}
+
+For the spatial readout \(u\) in the defect state \(\eta_A\), put \(d=1-|u|\) and \(U_A=\log(1/d)/\log A\). As \(A\to\infty\), the distribution function of \(U_A\) converges uniformly on the real line to that of the uniform law on \([0,1]\). Conjugate reflection \(f(u)\mapsto\overline{f(-u)}\) preserves the defect operator and divides the mass of each depth set equally between the two sides at every finite \(A\).
+
+Let \(S_q=\{u:d\le q\}\) and let \(M_{S_q}\) be its multiplication projection. The uniform spatial law of the comparison state and the mixture identity give
+\[
+\frac{\operatorname{Tr}\bigl(M_{S_q}(\sigma_A-\rho_A)\bigr)}{\delta_A}
+ =
+1-\min\!\left(1,\frac{\log(1/q)}{\log A}\right)-q+o(1),
+\qquad 0<q\le1 .
+\]
+The error is uniform in \(q\). With \(q=A^{-\theta}\) for \(0<\theta<1\), the two strips together capture a fraction \(1-\theta\) of the leading probability difference. A sequence of widths \(q_A\) captures the full leading difference exactly when \(q_A\to0\) and \(\log(1/q_A)=o(\log A)\).
+
+Rescale the band at distance \(q\) to \(2q\) from one endpoint by \(q\). When \(q\to0\) and \(Aq\to\infty\), the multiplier tends to the projection onto positive frequencies and the spatial window tends to the half-line. A smooth cutoff controls the crossing kernel and its commutator, giving a limit for the localized squared Hilbert–Schmidt norm in the resolvent remainder at each fixed \(t>0\). Integrating over \(t\ge\varepsilon>0\) gives the same limiting mass for each band whose outer depth is twice its inner depth. Count the bands at fixed \(\varepsilon\), bound the omitted trace as \(\varepsilon\downarrow0\), and normalize with the total trace coefficient to obtain the uniform law. [Full written proof of the depth law](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7581606832)
+
+## Derivative of the state difference at order one {#sec-ou-gaussian-tail-order-one-derivative}
+
+On any fixed compact interval \(\mathcal I\subset(0,2)\), use a single continuous family of positive defects. Write \(K=K_A\), \(B=X_A\), and put
+\[
+G_r=\frac{PK^rP-B^r}{r-1}\quad(r\ne1),
+\qquad
+G_1=P(K\log K)P-B\log B.
+\]
+The power integrals on both sides and the logarithmic integral at \(r=1\) give \(G_r=k(r)\int_0^\infty t^r\Delta_A(t)\,dt\). Here \(\Delta_A(t)=P(K+tI)^{-1}P-(B+tI)^{-1}\) acts on the retained space, \(k(r)=\sin(\pi(r-1))/(\pi(r-1))\), and \(k(1)=1\). The normalized \(G_r\) still has a uniform logarithmic-depth limit, with error in the distribution function uniform in both order and depth.
+
+Replace \(\alpha\) by \(r\) in the definitions of \(\rho_A,\sigma_A\) and write the states as \(\rho_r,\sigma_r\). At each fixed \(A\), the quotient \((\sigma_r-\rho_r)/(r-1)\) has the trace-norm limit
+\[
+D_1=\left.\frac{d}{dr}(\sigma_r-\rho_r)\right|_{r=1}
+   =\frac{G_1-e_1\sigma_1}{A/(2\pi)},
+\qquad e_1=\operatorname{Tr}(G_1).
+\]
+The states agree at \(r=1\). The derivative of their signed difference satisfies
+\[
+\frac12\|D_1\|_1\sim\frac{\pi}{6}\frac{\log A}{A}.
+\]
+The two endpoint strips of width \(1/\log A\) attain the leading value. The exact entropy identity is \(e_1/(A/(2\pi))=S_1(A)-\log(A/(2\pi))-1\). The same leading coefficient therefore appears in the correction to the von Neumann entropy. [Full written proof through order one](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7583089487)
+
+## Approaching order \(2\) from either side {#sec-ou-gaussian-tail-order-two-bridge}
+
+Set \(h=r-2\), write \(G_2=C^*C\) for the square defect, and put \(e_i=\operatorname{Tr}(G_i)\) for \(i=1,2\). The square defect is the trace-norm limit of \(t^3\Delta_A(t)\) as \(t\) grows. Extracting it from the integral gives a bound on both sides,
+\[
+  \|G_{2+h}-G_2\|_1\le |h|(2e_1+16e_2),
+  \qquad |h|\le \tfrac12 .
+\]
+The positive integral at order one controls the small-\(t\) part. The bound \(\|t^3\Delta_A(t)-G_2\|_1\le 3e_2/t\) controls the large-\(t\) part. Both \(e_1\) and \(e_2\) are of order \(\log A\), so the normalized defects differ by \(O(|h|)\) in trace norm near order two. With the [square-defect depth law](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary), the logarithmic-depth distribution functions converge uniformly to the uniform law on every fixed range \([a,2]\) with \(0<a\le2\).
+
+Along any \(r(A)\to2\), including approaches from above, the signed depth readout of \(G_r/e_r\) has the same limit. Let \(S_A\) be the union of the two endpoint strips of width \(1/\log A\). Then
+\[
+  \operatorname{Tr}\bigl(M_{S_A}(\sigma_r-\rho_r)\bigr)
+  \sim \tfrac12\|\sigma_r-\rho_r\|_1
+  \sim \frac{2}{\pi}\frac{\log A}{A}.
+\]
+The operators \(\rho_r,\sigma_r\) are states. For orders above two, the trace-norm comparison controls both the positive and negative parts of the defect. [Full written proof through order two](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7585828892)
