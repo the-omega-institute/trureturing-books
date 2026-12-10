@@ -96,6 +96,37 @@ Let $z_i=(X(b_i),b_i)$ for $b_1<b_2$. The strictly convex function along the seg
 The full proof is checked by the Lean kernel.
 :::
 
+### Error bound from the outer derivative
+
+::: {.theorem #thm-app-m-nyman-outer-residual title="The derivative residual bounds the threshold error" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterResidual.weighted_outer_residual"}
+Under the same assumptions $\alpha>\gamma\ge0$ and $\beta>0$, let $G(b)=\partial_b F(X(b),b)$ and let $b_*$ be its interior zero. For $0<b_1<b_2<1$,
+$$
+G(b_2)-G(b_1)\ge\frac{27\beta}{8}(b_2-b_1).
+$$
+Consequently, at every $0<b<1$,
+$$
+|b-b_*|\le\frac{8|G(b)|}{27\beta},
+\qquad
+|b(2-b)-b_*(2-b_*)|\le\frac{16|G(b)|}{27\beta}.
+$$
+:::
+
+::: proof
+Write $W$ for the inner-weight summand. The bound $a^2(b-a)\le4b^3/27$ follows by expanding $(3a-2b)^2(3a+b)\ge0$. The remaining positive denominator factors have product at most four, and the numerator is at least $3\beta$. Thus $W\ge81\beta/16$ on the legal triangle.
+
+For $0<x\le1$, the function $-\log x-x^2/2$ is convex. Apply it twice to $a$ and once to $b-a$. The identity
+$$
+a^2+\tfrac12(b-a)^2=\tfrac32(a-b/3)^2+\tfrac13 b^2
+$$
+then shows that $\log W-b^2/3$ is convex. The other logarithmic terms are convex on the legal triangle. On a segment with endpoint weights $\theta$ and $1-\theta$, this gives a logarithmic Jensen gap of at least $\theta(1-\theta)(b_2-b_1)^2/3$. Using $e^x\ge1+x$ and $W\ge81\beta/16$ gives convexity of $W-(27\beta/16)b^2$. Adding the convex contribution of the other weights preserves this inequality for $F$.
+
+Along the segment joining $(X(b_i),b_i)$, the endpoint inner derivatives vanish. Ordering the derivatives of $F-(27\beta/16)b^2$ along the segment gives the stated slope bound. Evaluate it against the zero $b_*$ and use $|b(2-b)-b_*(2-b_*)|=|b-b_*|(2-b-b_*)$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The estimate uses the exact partial derivative at the attained inner minimizer. To apply it to an approximate evaluation $\widehat G$, an independent bound $|\widehat G-G(b)|\le\varepsilon$ gives the physical error bound $16(|\widehat G|+\varepsilon)/(27\beta)$. Obtaining that evaluation bound and finding the optimal uniform slope coefficient remain separate questions.
+
 ## Exact inner readings
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="The depth transition for exact inner readings" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}

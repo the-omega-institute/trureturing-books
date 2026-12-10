@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "cc80e6119a51dfd9013875317a8c600a6531773b",
-  "pinned_at": "2026-12-10T22:30:11Z",
+  "pinned_at": "2026-12-10T22:37:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2460,6 +2460,19 @@
       "statement_id": "sha256:a10ced9bc8050c490329cf0426ef51f9dc711983d208511b41d59de2fb4b9659",
       "line": 95,
       "signature": "theorem weighted_outer_only_infimum {γ t : ℝ} (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) : let L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterResidual.weighted_outer_residual": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedOuterResidual",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedOuterResidual.weighted_outer_residual",
+      "kind": "theorem",
+      "statement_id": "sha256:746f0a64188e0f0718d5d267fbb5931485f09be0a422d3c97a832dd736f76643",
+      "line": 256,
+      "signature": "theorem weighted_outer_residual {α : ℝ} : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
