@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cd20aca3becc9bd56f58abec4b03865ce8a77f2f",
-  "pinned_at": "2026-12-10T03:33:59Z",
+  "commit": "960d103da1608323ef66425a009c514e3b5a7572",
+  "pinned_at": "2026-12-10T04:31:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -629,7 +629,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.even_sign_reorientation",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 896,
       "signature": "theorem even_sign_reorientation (n : Fin k → ℕ) (hn : ∀ i, 0 < n i) (rev : Fin k → Bool) (he : Even (∑ d ∈ Finset.range k, if rev (d : Fin k) then (1 : ℕ) else 0)) : ∃ flip : Fin k → Prop, (∀ x, Valid n x → Valid n (reflect n flip x) ∧ reflect n flip (reflect n flip x) = x) ∧ (∀ g : Fin k → ℕ → ℕ, (∀ i a b, a ≤ b → b < n i → if rev i then g i b ≤ g i a else g i a ≤ g i b) → (∀ i a, a < n i → g i a < n (i+1)) → ∃ f : Fin k → ℕ → ℕ, (∀ i, Monotone (f i)) ∧ (∀ i a, a < n i → f i a < n (i+1)) ∧ ∀ x, Valid n x → tick f (reflect n flip x) = reflect n flip (tick g x)) ∧ (∀ f : Fin k → ℕ → ℕ, (∀ i, Mo",
       "axioms": [
@@ -642,7 +642,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.period_spectrum",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 382,
       "signature": "theorem period_spectrum (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (e₀ e₁ : Equilibria n f) (hne : e₀ ≠ e₁) (d : ℕ) (hd : 0 < d) : (∃ x : Fin k → ℕ, Valid n x ∧ minimalPeriod (tick f) x = d) ↔ d ∣ k",
       "axioms": [
@@ -655,7 +655,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.periodicWord_tick",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 217,
       "signature": "theorem periodicWord_tick (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (w : Fin k → Equilibria n f) : tick f ((periodicWord n f hf hb).symm w).val = ((periodicWord n f hf hb).symm (fun i => w (i - 1))).val",
       "axioms": [
@@ -668,7 +668,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.periodic_iff_round_fixed",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 95,
       "signature": "theorem periodic_iff_round_fixed (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (x : Fin k → ℕ) : x ∈ periodicPts (tick f) ↔ (tick f)^[k] x = x",
       "axioms": [
@@ -681,7 +681,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.synchronous_acceptance",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 348,
       "signature": "theorem synchronous_acceptance (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (m L : ℕ) (hnear : ∀ i, ∃ j, n j = m ∧ distance i j ≤ L) (x : Fin k → ℕ) (hx : Valid n x) : (tick f)^[k*(m - Nat.card (Equilibria n f)) + L] x ∈ periodicPts (tick f)",
       "axioms": [
@@ -694,7 +694,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.synchronous_sharpness",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 703,
       "signature": "theorem synchronous_sharpness (n : Fin k → ℕ) : ∃ (m L : ℕ) (start : Fin k), (∀ i, m ≤ n i) ∧ (∀ i, ∃ j, n j = m ∧ distance i j ≤ L) ∧ L < k ∧ (∀ d < L, m < n (start+(d : Fin k))) ∧ n (start+(L : Fin k)) = m ∧ ∀ r : ℕ, 0 < r → r ≤ m → ∃ (f : Fin k → ℕ → ℕ) (x : Fin k → ℕ), (∀ i, Monotone (f i)) ∧ (∀ i a, a < n i → f i a < n (i+1)) ∧ Valid n x ∧ Nat.card (Equilibria n f) = r ∧ (tick f)^[k*(m-r)+L] x ∈ periodicPts (tick f) ∧ ∀ t < k*(m-r)+L, (tick f)^[t] x ∉ periodicPts (tick f)",
       "axioms": [
@@ -707,7 +707,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.unique_equilibrium_settles",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 434,
       "signature": "theorem unique_equilibrium_settles (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (e : Equilibria n f) (hu : ∀ e' : Equilibria n f, e' = e) (m L : ℕ) (hnear : ∀ i, ∃ j, n j = m ∧ distance i j ≤ L) (x : Fin k → ℕ) (hx : Valid n x) : (tick f)^[k*(m - Nat.card (Equilibria n f)) + L] x = e.val",
       "axioms": [
@@ -2345,7 +2345,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceCrossover.weighted_anchor_share_crossover",
       "kind": "theorem",
-      "statement_id": "sha256:cf866966e95dba26a2c19887629a0517e18f74ff88b3dbe19c46152c60d634ba",
+      "statement_id": "sha256:29e7751dadb7686a9ac77aa35b1a39d1eaf033f51c2a3cb92b5e4296b24ebdf4",
       "line": 974,
       "signature": "theorem weighted_anchor_share_crossover : ∃ scale : ℝ → ℝ, Tendsto (fun η => scale η / η ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (4 * (2 : ℝ) ^ ((2 : ℝ) / 3))) ∧ ∀ η ∈ Ioc (0 : ℝ) (1 / 32), scale η ∈ Ioc (0 : ℝ) 1 ∧ ∀ {γ t p₁ p₂ : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → let cost",
       "axioms": [
@@ -2397,7 +2397,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:2213e32b187ef4cd7a814cf49e375c8d4276abd32acba39b6559d25ff8859b8c",
+      "statement_id": "sha256:4807adc8ba898228e3e19859e77f5e9d8bdbd3acc3c8809b78d7663fdada0558",
       "line": 306,
       "signature": "theorem weighted_anchor_share_gain_sharp {q γ t : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
       "axioms": [
@@ -24940,8 +24940,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.attainable_iff_rank_bounded_gram",
       "kind": "theorem",
-      "statement_id": "sha256:a1e62eb61c733fd4f1efcf2040cd13266dbb95518347c5a8ae255c38ce54d42d",
-      "line": 145,
+      "statement_id": "sha256:d77e3e6765f34f4cab125b26f2fa55995d58afdc64c3a2c0e50bdf056ed54b90",
+      "line": 146,
       "signature": "theorem attainable_iff_rank_bounded_gram {p : I → I → ℝ} (total : ∑ i, ∑ j, p i j = 1) : DensityAttainable (H",
       "axioms": [
         "Classical.choice",
@@ -24953,8 +24953,8 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/DensityReading",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.mix_density_tables",
       "kind": "theorem",
-      "statement_id": "sha256:a1e62eb61c733fd4f1efcf2040cd13266dbb95518347c5a8ae255c38ce54d42d",
-      "line": 194,
+      "statement_id": "sha256:d77e3e6765f34f4cab125b26f2fa55995d58afdc64c3a2c0e50bdf056ed54b90",
+      "line": 195,
       "signature": "theorem mix_density_tables {p₁ p₂ : I → I → ℝ} (attain₁ : DensityAttainable (H",
       "axioms": [
         "Classical.choice",
@@ -25018,7 +25018,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/GaussianTetrahedralLower",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.gaussian_density_error_lower",
       "kind": "theorem",
-      "statement_id": "sha256:61717a8994efef83af02799361257c341c02d51e2f62c724e0a36a57dbf13230",
+      "statement_id": "sha256:2a0f3a49f3dc0f9cf23b396aedf15800c532deed34f838b5dd2134fd34666b11",
       "line": 175,
       "signature": "theorem gaussian_density_error_lower (Y : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) ℂ) (positive : Y.PosSemidef) (traceOne : Y.trace = 1) (G : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) GaussianInt) (d D : ℕ) (hd : 0 < d) (budget : d ≤ D) (rational : Y = (1 / (d : ℝ) : ℝ) • G.map GaussianInt.toComplex) : 2/(5 * (D : ℝ)^2) ≤ totalVariation (parameterTable 0) (densityReading Y)",
       "axioms": [
@@ -25070,9 +25070,48 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralLimit",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.tetrahedral_limit",
       "kind": "theorem",
-      "statement_id": "sha256:858c15654bf9cb0a5de53542c6add0800273a4aa709dd8bb11e08b7d6d726a80",
-      "line": 151,
+      "statement_id": "sha256:f637471acb7eaa434c7be07e5ded810f6c709e0fa3f6d1ba57d0a850a72ba0f9",
+      "line": 152,
       "signature": "theorem tetrahedral_limit : DensityAttainable (H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.gaussian_rational_tetrahedral_exact_cost": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.gaussian_rational_tetrahedral_exact_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "line": 556,
+      "signature": "theorem gaussian_rational_tetrahedral_exact_cost : IsLeast {h : ℕ | gaussianRationalTetrahedral h} 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_rational_tetrahedral_exact_cost": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.real_rational_tetrahedral_exact_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "line": 576,
+      "signature": "theorem real_rational_tetrahedral_exact_cost : IsLeast {h : ℕ | realRationalTetrahedral h} 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational.real_two_level_obstruction": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.real_two_level_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "line": 351,
+      "signature": "theorem real_two_level_obstruction (Y : TetraJoint (Fin 2) ℚ) (symm : Yᵀ = Y) (positive : (RationalTetraRead Y).PosSemidef) (normal : trace Y = 1) : densityReading (RationalTetraRead Y) ≠ parameterTable 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
