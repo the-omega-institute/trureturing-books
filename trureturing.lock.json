@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a28dc9095008a71cbe64499d6d9217b00dc214ae",
-  "pinned_at": "2026-12-10T06:33:33Z",
+  "pinned_at": "2026-12-10T07:35:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18395,6 +18395,19 @@
       "statement_id": "sha256:4c467f7b2bbfcb0407e13bfe7772b95c04d75ba32c582ef9fca1f76014597df7",
       "line": 351,
       "signature": "theorem prescribed_axis_word (axes : List Space) (x : Space) (hx : ‖x‖ = 1) (ha : ∀ a ∈ axes, ‖a‖ = 1) : latitudeBand (links x axes) = foldedBand (links x axes) ∧ (let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow.projective_flow_lyapunov": {
+      "module": "D5/S3/Geometry/Symplectic/ProjectiveQuarticFlow",
+      "name": "D5.S3.Geometry.Symplectic.ProjectiveQuarticFlow.projective_flow_lyapunov",
+      "kind": "theorem",
+      "statement_id": "sha256:86d7b5e818a15664e13280acb522b47707bf124bfc36906e6e57518caa9cd988",
+      "line": 315,
+      "signature": "public theorem projective_flow_lyapunov : ∀ p : Problem, let observe : ℝ → ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
