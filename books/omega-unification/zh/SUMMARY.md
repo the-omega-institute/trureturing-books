@@ -128,6 +128,7 @@
     - [G.5.9 两条路线的抵达时刻与固有时](appendix-g-two-route-arrival-and-proper-time.md)
     - [重逢中的标架输运与光滑转向](ch03-lorentz-reunion-and-smooth-steering.md)
   - [G.6 原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
+    - [G.6.1 原生门的整数守卫、轨道与尺度](appendix-a-native-integer-guard-orbits.md)
   - [双侧门的 Haar 矩与等权制备的分母](appendix-a-native-haar-moment-denominators.md)
   - [G.7 原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 原生门的标架回返检验](appendix-a-native-frame-return-tests.md)
