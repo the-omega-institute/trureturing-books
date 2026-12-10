@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1e93b896732f317a0aa0525071baa675dc0a7dc5",
-  "pinned_at": "2026-12-10T22:46:28Z",
+  "commit": "7cd45e61833e69f1ff8925f8fc2d9ecdababe600",
+  "pinned_at": "2026-12-10T23:14:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -41290,6 +41290,84 @@
         "propext"
       ]
     },
+    "D5/S3/QuantumBounds/CHSHSectorMultiplicity.areaSpectrumBounds": {
+      "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.areaSpectrumBounds",
+      "kind": "theorem",
+      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "line": 303,
+      "signature": "theorem areaSpectrumBounds {c : ℝ} (hc : c ∈ spectrum ℝ C) : -4 ≤ c ∧ c ≤ 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHSectorMultiplicity.lowerEndpoint": {
+      "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.lowerEndpoint",
+      "kind": "theorem",
+      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "line": 194,
+      "signature": "theorem lowerEndpoint : sector C (-4) = LinearMap.ker (S).toLin'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHSectorMultiplicity.rootsOfArea": {
+      "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.rootsOfArea",
+      "kind": "theorem",
+      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "line": 312,
+      "signature": "theorem rootsOfArea {c : ℝ} (hc : c ∈ spectrum ℝ C) (hlo : -4 < c) (hne : c ≠ 0) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHSectorMultiplicity.sectorDimension": {
+      "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.sectorDimension",
+      "kind": "theorem",
+      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "line": 242,
+      "signature": "theorem sectorDimension (r : ℂ) (hr : r ≠ 0) : Module.finrank ℂ (sector C (r ^ 2 - 4)) = Module.finrank ℂ (sector S r) + Module.finrank ℂ (sector S (-r))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHSectorMultiplicity.twoPointMultiplicity": {
+      "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.twoPointMultiplicity",
+      "kind": "theorem",
+      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "line": 490,
+      "signature": "theorem twoPointMultiplicity (N : ℝ) (hN : 0 < N) (hC : spectrum ℝ C ⊆ {N, -N}) (s : ℝ) (hs : s ^ 2 = 4 + N ∨ s ^ 2 = 4 - N) : (if s = 0 then 2 else 4) * Module.finrank ℂ (sector S (s : ℂ)) = Fintype.card (m × n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHSectorMultiplicity.zeroSectorTrace": {
+      "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.zeroSectorTrace",
+      "kind": "theorem",
+      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "line": 363,
+      "signature": "theorem zeroSectorTrace : (S).trace.re = 2 * ((Module.finrank ℂ (sector S 2) : ℝ) - (Module.finrank ℂ (sector S (-2)) : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/QuantumBounds/CHSHSpectrum.chsh_spectrum": {
       "module": "D5/S3/QuantumBounds/CHSHSpectrum",
       "name": "D5.S3.QuantumBounds.CHSHSpectrum.chsh_spectrum",
@@ -41883,6 +41961,32 @@
       "statement_id": "sha256:6ef01c8425d34312ad250663f615f7ce5f3af062d6df1b16c7889e7ef5e77fc1",
       "line": 36,
       "signature": "theorem fourth_moment_correction {d : ℕ} (μ : Measure (Fin d → ℝ)) [IsProbabilityMeasure μ] (hsphere : ∀ᵐ x ∂μ, (∑ k, (x k) ^ 2) = 1) (hperm : ∀ σ : Equiv.Perm (Fin d), μ.map (fun (x : Fin d → ℝ) k => x (σ k)) = μ) (hflip : ∀ k : Fin d, μ.map (fun (x : Fin d → ℝ) l => if l = k then -x l else x l) = μ) (i j : Fin d) (hij : i ≠ j) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema.boundary_exists": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTailExtrema.boundary_exists",
+      "kind": "theorem",
+      "statement_id": "sha256:194ad1a02fd4b721e7c997ec6ab0c493a6cab947ad1a43379d87d211faa1b1f1",
+      "line": 169,
+      "signature": "theorem boundary_exists {d : ℕ} (i : Fin d) {t c : ℝ} (ht₁ : t ≤ 1) (hc : c ∈ Icc (1 / (d : ℝ)) 1) : ∃ (p q : ℝ) (attained : Prop), Boundary d t c p q attained",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema.sharp_lower_tails": {
+      "module": "D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema",
+      "name": "D5.S3.Topology.Measures.SphericalFourthLowerTailExtrema.sharp_lower_tails",
+      "kind": "theorem",
+      "statement_id": "sha256:194ad1a02fd4b721e7c997ec6ab0c493a6cab947ad1a43379d87d211faa1b1f1",
+      "line": 481,
+      "signature": "theorem sharp_lower_tails {d : ℕ} (i : Fin d) {t c p q : ℝ} {attained : Prop} (ht : 0 < t) (ht₁ : t ≤ 1) (hc : c ∈ Icc (1 / (d : ℝ)) 1) (h : Boundary d t c p q attained) : IsLeast (Values i (fun μ => strictTail μ i t) c) p ∧ IsGLB (Values i (fun μ => tail μ i t) c) q ∧ (IsLeast (Values i (fun μ => tail μ i t) c) q ↔ attained)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
