@@ -91,3 +91,80 @@ $$
 If $N<d+1$ the collision probability is zero. Along the asserted undersampling subsequence choose $A>1/(b\sqrt\kappa)$. The logarithm of this bound is at most $\log D-(d+1)b\sqrt{\log D}+O((d+1)\log L+\log L)\to-\infty$, while $NL/D\to0$. So the actual two data mixtures have TV tending to zero. Their target test means are separated by a positive constant and concentrate. Thresholding any target estimate at the midpoint of the two means converts a wrong decision into a positive $W_1$ error (outside the vanishing concentration exceptions), since $F$ is 1-Lipschitz. The equal-prior testing error is at least $(1-\mathrm{TV})/2$. This proves the positive minimax risk along every violating subsequence and the matching consistency threshold.
 
 The singleton completion and moment-comparison method is related to [Kayal–Magniez–Sen–Szabó, Sections 3.3 and 5.3](https://arxiv.org/abs/2611.05117v1). The additional duality step supplies exact mixed moments on the fixed-total integer simplex, and the anchored clock-period construction preserves the count law while transferring the separation to the joint gap target. [Wu–Yang, Theorem 4](https://arxiv.org/abs/1612.03375v2) studies support-size estimation in a fixed-population urn. The present result concerns the corresponding gap-law estimation experiment with spatial count constraints and repeated occurrences. Its lower bound holds over unknown admissible spectra.
+
+## The quantitative transition law {#ou-zeta-unlabelled-quantitative-transition}
+
+Write $S=\log D$ and $q=\log(D/N)$, and assume $q\to\infty$ with $q=o(\sqrt S)$. Keep the fixed positive budgets and $M>1$ of the matching obstruction. Let $R_{\rm joint}$ be the minimax expected joint $W_1$ risk and $R_{\rm stop}(s)$ the minimax expected absolute error of the unweighted stop-loss at $s$. For a fixed $s_*\in(1/2,1]$ depending only on $M$, there are positive constants $c,C$ such that
+$$
+ c\exp(-CS/q^2)\le R_{\rm stop}(s_*)\le R_{\rm joint}\le C\exp(-cS/q^2).
+$$
+In particular, the logarithm of the risk has order $-S/q^2$ in this transition regime. The lower bound uses an extension of balanced moment matching to growing degrees, and the upper bound uses the integer count grid.
+
+### Uniform balanced moment separation
+
+Let $E_{L,d}$ be the degree-$d$ uniform approximation distance of $v$ on $\mathcal C_L$ as above. We show that for absolute positive constants $c_0,C_0$ and all sufficiently large $L$,
+$$
+ 2E_{L,d}\ge\exp[-C_0\max(1,d^2/L)]\qquad(1\le d\le c_0 L).
+$$
+Recall the polynomial bounds $G(R)=2(4e)^{\max(2,\lceil2e^2R\rceil)}$ and $\|p^{(j)}\|/j!\le\|p\|[e^2d^2/(H_0j^2)]^j$. For integer parameters $r,B,j$ set
+$$
+ R_s=(r-2)^2/(B-1),\quad K_s=2G(R_s),\quad K_h=G(4d^2/L),\quad
+ \beta=4e^2d^2B/(Lr^2),\quad e_j=\frac1{2^{j+1}(j+1)}.
+$$
+Require $B\ge j+1$, $B\ge\max(2,\lceil2e^2 R_s\rceil)$, $\lfloor L/4\rfloor+1\ge\max(2,\lceil8e^2d^2/L\rceil)$, $B\le\lfloor L/4\rfloor$, $\beta<1$, and $K_s(e^2R_s/j)^j\le1/[2(j+1)]$. The same forward difference and scalar duality argument then gives mean-one laws supported on $0,\ldots,B$ with moments matching through $r-1$ and zero-mass difference at least $2e_j$.
+
+Use the earlier singleton completion with $m$ independent latents. For dense completion let $m=\lfloor L/2\rfloor$ and $\xi=e^{-L/(32B)}$. Each latent has variance at most $B$, since its mean is one and its range is $[0,B]$. Bernstein's inequality bounds the probability that all latents sum above $L$ and the probability that the fixed latents in any hybrid sum above $3L/4$ by $\xi$ (the respective exponents are at least $3L/(16B)$ and $3L/(56B)$). For sparse completion let $m=\lfloor L/(2B)\rfloor$ and $\xi=0$: every sum is at most $L/2$. The same power-sum substitution and Taylor estimate bound each good conditional hybrid error by $2K_h\beta^r/(1-\beta)$, and a bad hybrid contributes at most its probability $\xi$. The raw void difference is at least $2me_j/L-2B\xi$. After comparison to the symmetric uniform approximant and its bounded affine rescaling, the second duality gives exact matched priors with separation $2E_{L,d}$ satisfying
+$$
+ 2E_{L,d}\ge 2me_j/L-(2B+2m)\xi-4mK_h\beta^r/(1-\beta).
+$$
+
+For uniform choices put $\alpha=\max(1,d^2/L)$, $r=\lceil2^{16}(\alpha+\log(L+1))\rceil$, $B=\lfloor r^2/(64e^2\alpha)\rfloor$, $j=\lceil2^{15}\alpha\rceil$. For large $L$, $R_s\le128e^2\alpha$, $\log K_s\le34000\alpha$, $\log K_h\le150\alpha$, $\beta\le1/16$ and $e^2R_s/j<1/4$. Thus $K_s(e^2R_s/j)^j\le e^{-11400\alpha}\le1/[2(j+1)]$, $e_j\ge e^{-23000\alpha}$, and $K_h\beta^r\le e_j L^{-10}$. The scalar grid-length constraints follow from $B\ge r^2/(128e^2\alpha)$ for large $L$. Since $B\le C(\alpha+\log L)^2/\alpha$, the remaining constraints hold on reducing $c_0$ and taking large $L$. For $\alpha\le c_1\sqrt L$, choose $c_1>0$ so small that $L/(32B)$ dominates $23000\alpha+\log(16(B+L))$ with a fixed margin, and use dense completion; the displayed bound gives $2E_{L,d}\ge e_j/4$. Indeed $L\alpha\ge C'(\alpha+\log L)^3$ holds for any needed fixed $C'$ on this range for sufficiently small $c_1$ and large $L$. For $\alpha>c_1\sqrt L$, one has $B\le C\alpha$, $B\le L/4$ after reducing $c_0$, and $m\ge L/(4B)$ in sparse completion. Here the bound gives $2E_{L,d}\ge e_j/(4B)\ge e^{-C_0\alpha}$. This proves the asserted uniform separation and supplies exactly matched priors even when the degree multiplier grows. The discrete grid approximation below, applied coordinate by coordinate with grid cap $L$, gives the converse $2E_{L,d}\le C e^{-c d^2/L}$ for $C\sqrt L\le d\le c_0L$.
+
+### The weighted observation lower bound
+
+In this regime even a slowly diverging $q$ must be covered. To compare the actual observations, use Poissonization with mean $2N$ and keep their two exact coordinates $(x,h)$. Write $Z_n(x)$ for the spectrum-dependent normalizer and $Z_0(x)=D C_\rho(x)$. The common count law gives $Z_n/Z_0=1+O(S/D)$ uniformly. Replacing the normalizer by $Z_0$ in the marked process intensity costs TV at most $C\sqrt N S/D$: its squared Hellinger intensity distance is at most $C N S^2/D^2$, and the Poisson process affinity equals the exponential of minus half that distance. The known nominal marginal $q_0(h)$ satisfies $\|q_0\|_\infty+\operatorname{Lip}(q_0)\le C/D$, since the scale eligibility set is the union of at most two intervals with Lipschitz endpoints (intersected with the fixed scale range), and the integrand and its ordinate derivative have size $O(1/D)$.
+
+Use the anchored periods above with $L=\lfloor\kappa S\rfloor$. The nominal process factors across periods under either independent composition prior. In one period the total intensity is $\Lambda_*+t(n)$, where $\Lambda_*=2N Q q_0(h_*)$ at a fixed representative, $t$ is affine in the composition and $|t|\le\zeta=CNL^2/D^2$. This follows from the Lipschitz marginal and the exact total $Q$. The total mean is at most $\mu=CNL/D$. The likelihood for an ordered $r_0$-point marked list is a known factor times $e^{-\Lambda_*}e^{-t(n)}$ times a monomial in $n$ of degree at most $r_0$.
+
+On lists of at most $d-1$ points, substitute $1-t$ for $e^{-t}$. The resulting integrals are exactly equal under the matched priors, because their degree is at most $d$. The remainder is bounded by $e^\zeta\zeta^2/2$ and integrating the monomial likelihood factors without $e^{-t}$ costs at most $e^\zeta$. The omitted lists have probability at most $(e\mu/d)^d$ under either prior by the Poisson factorial-moment bound. With $J=O(D/L)$ periods, tensorization and the Hellinger comparison therefore give a TV bound of order
+$$
+ \sqrt N S/D+(D/L)e^{2\zeta}\zeta^2+J(e\mu/d)^d+e^{-cN}
+$$
+for the fixed-$N$ mixtures as well. Indeed randomly ordering the original mean-$2N$ Poisson process and returning its first $N$ points whenever available gives TV equal to $(1-p_{\rm low})$ times the fixed-size TV, with $p_{\rm low}\le e^{-cN}$. The first two displayed terms are $O(S/\sqrt D+L^3/D)$ for $N\le D$.
+
+Take $d=\lceil 2 S/q\rceil$. Since $\mu=O(Le^{-q})$ and $q\to\infty$, the log collision bound is at most $S-d(q-\log q+O(1))\to-\infty$. Also $d/L\to0$, and $d^2/L\asymp S/q^2=o(S)$ while $S/q^2\to\infty$. The balanced priors therefore have separation at least $e^{-CS/q^2}=D^{-o(1)}$. The anchored stop-loss at $s_*=c_*/2$, with $c_*=(a_1+1)/a_1<M$, has separation at least $\delta/(2a_1)$ in period mean. The deterministic cell approximations cost $O(\ell+L/(D\ell))=D^{-1/2+o(1)}$, and the weighted period statistic has variance $O(L/D)=D^{-1+o(1)}$. Both are negligible relative to the separation and its square, respectively. More explicitly if the two weighted means differ by $\Delta\ge\delta/(4a_1)$, Chebyshev localization within $\Delta/4$ loses probability $O(L/(D\Delta^2))=o(1)$. Midpoint testing incurs absolute loss at least $\Delta/4$ on an erroneous decision outside the localization exceptions, and equal-prior testing error is at least $(1-\mathrm{TV})/2$. This gives $R_{\rm stop}(s_*)\ge c e^{-CS/q^2}$, and its 1-Lipschitz test gives $R_{\rm stop}(s_*)\le R_{\rm joint}$.
+
+### Integer-grid polynomial estimator
+
+We use the discrete Gram polynomial construction of [Wu–Yang, Section 2.2, Lemma 1](https://arxiv.org/abs/1612.03375v2). To give the exact approximation, let $B$ now denote a known integer interval-count cap with $B\asymp S$, $x^{\underline j}=x(x-1)\cdots(x-j+1)$, $x^{\underline 0}=1$, and $\Delta$ the unit forward difference. For $0\le j\le k\le B/2$ put
+$$
+ Q_j(x)=\frac{(-1)^j\Delta^j[x^{\underline j}(x-B-1)^{\underline j}]}{j! B^{\underline j}},\qquad
+ h_j=\frac{(B+j+1)!(B-j)!}{(2j+1)(B!)^2}.
+$$
+Then $Q_j(0)=1$ and $\sum_{m=0}^B Q_i(m)Q_j(m)=h_j\mathbf1_{i=j}$. Indeed the zeros of $F_j=x^{\underline j}(x-B-1)^{\underline j}$ at $0,\ldots,j-1,B+1,\ldots,B+j$ make summation by parts boundary-free, giving $\sum_{x=0}^B\Delta^j F_j(x)u(x)=(-1)^j\sum_{y=j}^B F_j(y)\Delta^j u(y-j)$ for polynomials $u$. This vanishes for degrees below $j$. The leading coefficient of $Q_j$ is $(-1)^j\binom{2j}{j}/B^{\underline j}$, and $\sum_{y=j}^B F_j(y)=(-1)^j(j!)^2\binom{B+j+1}{2j+1}$ by Vandermonde convolution. Substitution yields $h_j$ as stated. Put $\tau=\prod_{j=0}^k(B-j)/(B+1+j)$ and $K=\sum_{j=0}^k h_j^{-1}=1-\tau$ (the inverse norms telescope). The polynomial
+$$
+ p(x)=K^{-1}\sum_{j=0}^k Q_j(x)/h_j
+$$
+has $p(0)=1$ and uniquely minimizes $\sum_{m=1}^B p(m)^2$ under this normalization and degree bound, by Cauchy–Schwarz in the orthogonal basis. Its minimum is $K^{-1}-1=\tau/(1-\tau)$. Since $\tau\le\exp[-(k+1)^2/(B+k+1)]$, for $2\sqrt B\le k\le B/2$ its positive-grid uniform error is at most $\varepsilon_k=2e^{-k^2/(4B)}$ and its norm on the entire grid is at most one.
+
+For $A_0=12e$, interpolation at $x_i=\lfloor iB/k\rfloor$, $0\le i\le k$, bounds $|p(z)|\le A_0^k$ on $|z|\le2B$: the spacing is at least $(B/(2k))|i-l|$ and the numerator factors are at most $3B$, so the absolute Lagrange sum is bounded by $(12k)^k/k!$. Cauchy's formula gives $|[x^j]p(x)|\le A_0^k/(2B)^j$ and $\sup_{[0,3B/2]}|p'|\le2A_0^k/B$.
+
+The maximum normalized gap is $G_0=O(S)$, and every clock interval of length at most $G_0$ starting in the target contains at most $B=\lceil C_B S\rceil$ occurrences for a fixed sufficiently large $C_B$, by the common discrepancy. Such intervals remain in the thinning neighborhood. The stronger marginal relation from the upper theorem gives their Poissonized thinned means $u=\lambda(m+\Delta_m)$ with $m$ the true integer count, $|\Delta_m|\le\eta m$ and $\eta=O(S/D)$. Define $f_k(y)=y![x^y]p(x)\lambda^{-y}$ for integers $0\le y\le k$, zero otherwise. Its expectation under $\operatorname{Pois}(u)$ is $e^{-u}p(u/\lambda)$, exactly one on a void, and at most $\varepsilon_k+2\eta A_0^k$ in absolute value off a void by the derivative bound (the perturbed mean lies in $[0,3B/2]$ for large $D$). Its second moment is bounded uniformly by
+$$
+ S_k^2=A_0^{2k}\sum_{j=0}^k j!\left(\frac{3}{8\lambda B}\right)^j
+ \le A_0^{2k}(k+1)\max\left(1,k!\left(\frac{3}{8\lambda B}\right)^k\right).
+$$
+Here we used the coefficient estimate and the Poisson mass function. In the weighted void integral, clock starts separated by more than $s$ have independent counts and the other covariances are at most $S_k^2$. Its variance is at most $C\|\phi\|_\infty^2 s S_k^2/D$. The geometric transfer above remains uniform for $0\le s\le G_0$ because each crossing gap is $O(S)$ in clock length, the relative normalization error is $O(\ell+S/(D\ell))$ and average gap sizes are bounded. Set $a_T=\ell+S/(D\ell)$ and $e_0=\varepsilon_k+2\eta A_0^k+S_k\sqrt{G_0/D}$. Except for the exponentially small Poisson overflow fallback, each weighted stop-loss estimate has expected absolute error at most
+$$
+ C\|\phi\|_\infty e_0+C(\|\phi\|_\infty+\operatorname{Lip}(\phi))a_T.
+$$
+
+### Quantitative joint transport
+
+For $e=e_0+a_T^{4/5}$ small set $t=e^{1/4}$ and truncate gaps at $R=\min(G_0,1/t)$. Use nonnegative piecewise-linear hat functions $\phi_j$ of mesh $t$ on the scale interval, summing to one, and a threshold grid of mesh at most $t$ on $[0,R]$. Subtract the value at $R$ from every stop-loss statistic to obtain the transforms of the truncated target. For any two laws $\mu,\nu$ on this truncated domain with the same scale marginal, write $C_j^\mu(s),C_j^\nu(s)$ for their $\phi_j$-weighted stop-losses. Send each $(x,g)$ to $(x_j,g)$ with probability $\phi_j(x)$, where $x_j$ is the corresponding hat node. This costs $O(t)$ in $W_1$, and the resulting subprobability gap laws at each node have the same mass. On a threshold interval the averaged tail is the negative finite difference of the stop-loss divided by the interval length. Approximating a monotone tail by its interval average costs at most the mesh times its total mass in $L^1$. The one-dimensional transport formula then gives
+$$
+ W_1(\mu,\nu)\le C t+2\sum_{j,i}|C_j^\mu(s_i)-C_j^\nu(s_i)|.
+$$
+Fit the truncated statistics in total absolute discrepancy over a sufficiently fine deterministic finite $W_1$ net of laws with the known uniform scale marginal, gap support in $[0,R]$, and second moment at most $M$. The truncated truth belongs to the compact class and continuity of the finitely many tests allows arbitrarily small net error. The number of tests is $O(R/t^2)$, each with expected error at most $C(e_0+a_T/t)$. The triangle inequality and fitting give an expected total discrepancy at most twice the sum of errors plus the net error. The truncation costs at most $Mt$ if $R=1/t$, and zero if $R=G_0$. Thus the expected joint loss is at most $C[t+R e_0/t^2+R a_T/t^3]+Ce^{-cN}\le C e^{1/4}+Ce^{-cN}$, using $R\le1/t$. The overflow loss is bounded by the common moment budget.
+
+Take $k=\lfloor\theta S/(q+1)\rfloor$ for sufficiently small fixed $\theta>0$. In the stated regime $2\sqrt B\le k\le B/2$ eventually, $k^2/B\asymp S/q^2$, and $\lambda\asymp e^{-q}$. The bounds above give $A_0^k\le D^{1/64}$ and $S_k\le D^{1/32}$ for small enough $\theta$, whereas $\varepsilon_k\le C e^{-cS/q^2}$. The geometric error and remaining statistical terms decay as negative powers of $D$ because $G_0=O(S)$ and $a_T=O(\sqrt{S/D})$. Consequently the fitting risk is at most $C e^{-cS/q^2}$, proving the matching transition law. For example $N=D\exp(-S^\gamma)$ with $0<\gamma<1/2$ gives minimax risk of exponential order $\exp[-\Theta(S^{1-2\gamma})]$ for both the joint law and the specified stop-loss.
