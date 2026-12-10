@@ -416,6 +416,7 @@
     - [三点加权取样的最优深度与成本](appendix-m-nyman-weighted-sampling.md)
   - [有限射流与全局单重性的边界](appendix-m-finite-jets-and-simplicity.md)
   - [热碰撞的 Pick 惯性与重数恢复](appendix-m-heat-pick-collisions.md)
+  - [典范乘积的热读出与规范校准](appendix-m-canonical-heat-calibration.md)
   - [指定热时间的四次多项式重构](appendix-m-quartic-heat-times.md)
 - [附录 N 算术消元的资源账本：精确回路不等于稀疏算法](appendix-n.md)
 - [附录 O 禁 $1^K$ 编码器、帕里平稳律与三元拟阵组合证明](appendix-o.md)
