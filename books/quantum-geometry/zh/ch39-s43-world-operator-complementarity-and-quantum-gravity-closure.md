@@ -187,6 +187,16 @@ $$
 取 $G$ 为 $25B$ 的半正定平方根。相应的双线性映射保持输入范数的乘积，未归一化的输出格拉姆算子 $GG^{\mathsf T}$ 的迹为 $25$。将特征值按降序排列并计入重数。前两项至多为 $5$ 和 $4$。当 $\lambda_1\ge4$ 时，第五项满足 $\lambda_5\le4-2\sqrt{\lambda_1-4}$。两个双线性零点定理分别将前六项和前七项的和限制在 $22$ 和 $23$ 以内。对这些谱约束作主序比较，原始谱的平方和至多为 $89$。除以 $25^2$ 得到归一化上界。 [谱松弛的精确复算](https://github.com/the-omega-institute/trureturing-experiments/pull/2375)
 :::
 
+::: {.theorem #thm-ch39-five-by-five-flat-maximizer-orbit title="五乘五纯度极值态的局部旋转轨道" lean="D5/S3/Quantum/Information/GramGeometry/FiveByFiveMaximizerOrbit.maximal_flat_purity_same_special_orthogonal_orbit"}
+设 $B,C$ 都是上一定理中的实平坦乘积态，且 $\operatorname{Tr}(B^2)=\operatorname{Tr}(C^2)=89/625$。存在 $P,Q\in SO(5)$，使
+$$
+B=(P\otimes Q)^{\mathsf T}C(P\otimes Q).
+$$
+因此每个极值态都能由五坐标八元数见证通过两个独立的局部旋转得到。
+:::
+
+近极值态也受到这条分类的约束。令 $G=25B$，取 $\epsilon=89-\operatorname{Tr}(G^2)$，并令 $T$ 为 $G$ 最小十七个特征值的和。当一列可行态的 $\epsilon$ 趋于零时，紧致性保证它们到极值轨道的距离趋于零。否则其中一个收敛子列会在轨道外达到最大纯度。于是沿所有这样的序列，已有的邻域估计都适用。对于 $\epsilon>0$，$(T-\tfrac7{40}\epsilon)/\epsilon^2$ 的上极限至多为 $157/64000$。实验中的秩十三线段达到这个常数。 [邻域估计及精确有理证书](https://github.com/the-omega-institute/trureturing-experiments/pull/2459)
+
 若把旁观部分视为一个 $n$ 维实系统，测试条件可以加强为对该系统的任意实秩一投影都给出均匀态的读数。设 $n\ge1$，用二能级因子的两个计算基标签排列矩阵。实对称矩阵 $B$ 是满足这些实乘积统计的半正定态，当且仅当存在唯一的实反对称矩阵 $K$，使
 
 $$

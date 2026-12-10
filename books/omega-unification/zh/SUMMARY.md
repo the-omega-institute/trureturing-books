@@ -143,6 +143,7 @@
       - [八分球路径的分段时钟与素数读数](appendix-g-octant-path-clock-readouts.md)
         - [有限零点表与卦门频矩](appendix-g-finite-trigram-channel-moments.md)
       - [零 π S 弧接点的精确校准](appendix-g-s-arc-junction-calibration.md)
+      - [原生中途读数与 Cayley 路线标定](appendix-g-native-seam-cayley-calibration.md)
       - [从时钟与相位恢复原生路径混合](appendix-g-native-path-mixture-recovery.md)
       - [S 弧的守卫相位回返](appendix-g-s-arc-guarded-phase-return.md)
     - [G.8.2 原生总体校准的稳定性](appendix-a-native-population-stability.md)
