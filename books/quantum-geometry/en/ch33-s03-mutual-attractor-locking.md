@@ -78,4 +78,32 @@ For equality, number each chain in increasing order and reserve its largest $r-1
 
 For two observers with two reversing responses, the sharp time is $2(m-r)$ when the chains have equal sizes and $2(m-r)+1$ when their sizes differ. Two distinct equilibria let the observers exchange their equilibrium labels on alternate ticks. A unique equilibrium forces both labels to agree after finitely many ticks.
 
+### An odd number of reversals
+
+With an odd number of order-reversing responses, changing the orders of selected chains can put the reversal on any one edge. The other edges preserve order. The coordinate reflection conjugates each synchronous tick. [Lean reorientation theorem](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.odd_sign_reorientation)
+
+::: {.theorem #thm-odd-finite-chain-periods title="Periodic states with odd reversal parity" lean="D5/S1/FixedPoints/OddCyclicFiniteChains.period_spectrum"}
+Let $r$ be the common number of periodic ranks of a full return at each site of a cycle of length $k$. A positive least period occurs exactly in the following cases. Period one occurs when $r$ is odd. When $r\ge 2$, every positive divisor of $2k$ that does not divide $k$ occurs as a least period.
+:::
+
+::: {.proof #pf-odd-finite-chain-periods}
+A full return reverses order, so its square preserves order. The only periodic points of an order-preserving self-map of a finite chain are its fixed points. Each site therefore has the periodic ranks fixed by its double return. An edge transports these ranks bijectively, since going around the rest of the cycle and undoing the full return supplies an inverse. The numbers of periodic ranks agree at all sites.
+
+A full return on these $r$ ordered ranks is the reversal $J(a)=r-1-a$. Identifying the ranks along the cycle gives one label at each site. One tick rotates the labels and applies $J$ to the one crossing the reversing edge. Extend the word of labels by the rule $w_{i+k}=J(w_i)$. The least tick period is the least shift that fixes this doubled word. If that period divides $k$, all labels are fixed by $J$. This gives one equilibrium when $r$ is odd. If $p$ divides $2k$ and does not divide $k$, then $k$ is congruent to $p/2$ modulo $p$. Take a label with $a\ne J(a)$ and repeat a block consisting of $p/2$ copies of $a$ followed by $p/2$ copies of $J(a)$. This word has least period $p$.
+:::
+
+One equilibrium is present for odd $r$ and none for even $r$. For two sites with one reversing response, the only possible nonconstant least period is four. When $r=1$, every trajectory reaches the sole equilibrium. [Periodic-state equivalence](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.periodic_iff_two_rounds) · [Label rotation](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.periodic_word_tick) · [Equilibrium count](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.equilibrium_count)
+
+::: {.theorem #thm-odd-finite-chain-sharp-lag title="Exact transient with odd reversal parity" lean="D5/S1/FixedPoints/OddCyclicFiniteChainsSharpness.synchronous_sharpness"}
+For the given positive chain sizes, let $m$ be the smallest and $L$ the longest cyclic run of sites with size above $m$. For each integer $1\le r\le m$, there is a single-reversal cycle with $r$ periodic ranks per site and an initial state that first enters a periodic orbit at tick $k(m-r)+L$.
+:::
+
+::: {.proof #pf-odd-finite-chain-sharp-lag}
+A travelling coordinate first reaches a smallest site within $L$ ticks. Revisiting it every $k$ ticks samples its full return. The nonperiodic ranks along these visits are distinct. There are at most $m-r$ of them. Periodic membership then propagates along the edges. Applying this to every initial coordinate gives the upper bound. [Lean upper bound](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.synchronous_acceptance)
+
+To attain equality, set $h=m-r$. Put $r$ recurrent ranks in the center. Put transient ranks $u_0,u_1,\ldots,u_h$ around them, with the even indices below the center in increasing order and the odd indices above it in decreasing order. Start at the beginning of a longest run of larger sites. The first $L$ sites have room for all these ranks. At the other sites omit $u_h$. Each ordinary edge preserves these symbols whenever the target has room. When the target omits $u_h$, send it to the neighboring recurrent rank. The reversing edge entering the start reverses the recurrent ranks and sends $u_j$ to $u_{j+1}$, using the same endpoint rule when needed. Every chosen edge has the stated order behavior.
+
+Starting with $u_0$, the travelling value first reaches a recurrent rank after $h$ circuits and the additional $L$ ticks. The other initial coordinates can start among recurrent ranks. If $h=L=0$, take a recurrent start and attain zero. Reflecting the orders transfers the bound and the witness to any prescribed odd sign pattern.
+:::
+
 ---

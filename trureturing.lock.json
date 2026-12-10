@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "cd20aca3becc9bd56f58abec4b03865ce8a77f2f",
-  "pinned_at": "2026-12-10T03:33:59Z",
+  "commit": "9ca363c6949d7db310b6e6aaf1fbee8d03821912",
+  "pinned_at": "2026-12-10T04:28:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -629,7 +629,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.even_sign_reorientation",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 896,
       "signature": "theorem even_sign_reorientation (n : Fin k → ℕ) (hn : ∀ i, 0 < n i) (rev : Fin k → Bool) (he : Even (∑ d ∈ Finset.range k, if rev (d : Fin k) then (1 : ℕ) else 0)) : ∃ flip : Fin k → Prop, (∀ x, Valid n x → Valid n (reflect n flip x) ∧ reflect n flip (reflect n flip x) = x) ∧ (∀ g : Fin k → ℕ → ℕ, (∀ i a b, a ≤ b → b < n i → if rev i then g i b ≤ g i a else g i a ≤ g i b) → (∀ i a, a < n i → g i a < n (i+1)) → ∃ f : Fin k → ℕ → ℕ, (∀ i, Monotone (f i)) ∧ (∀ i a, a < n i → f i a < n (i+1)) ∧ ∀ x, Valid n x → tick f (reflect n flip x) = reflect n flip (tick g x)) ∧ (∀ f : Fin k → ℕ → ℕ, (∀ i, Mo",
       "axioms": [
@@ -642,7 +642,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.period_spectrum",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 382,
       "signature": "theorem period_spectrum (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (e₀ e₁ : Equilibria n f) (hne : e₀ ≠ e₁) (d : ℕ) (hd : 0 < d) : (∃ x : Fin k → ℕ, Valid n x ∧ minimalPeriod (tick f) x = d) ↔ d ∣ k",
       "axioms": [
@@ -655,7 +655,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.periodicWord_tick",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 217,
       "signature": "theorem periodicWord_tick (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (w : Fin k → Equilibria n f) : tick f ((periodicWord n f hf hb).symm w).val = ((periodicWord n f hf hb).symm (fun i => w (i - 1))).val",
       "axioms": [
@@ -668,7 +668,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.periodic_iff_round_fixed",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 95,
       "signature": "theorem periodic_iff_round_fixed (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (x : Fin k → ℕ) : x ∈ periodicPts (tick f) ↔ (tick f)^[k] x = x",
       "axioms": [
@@ -681,7 +681,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.synchronous_acceptance",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 348,
       "signature": "theorem synchronous_acceptance (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (m L : ℕ) (hnear : ∀ i, ∃ j, n j = m ∧ distance i j ≤ L) (x : Fin k → ℕ) (hx : Valid n x) : (tick f)^[k*(m - Nat.card (Equilibria n f)) + L] x ∈ periodicPts (tick f)",
       "axioms": [
@@ -694,7 +694,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.synchronous_sharpness",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 703,
       "signature": "theorem synchronous_sharpness (n : Fin k → ℕ) : ∃ (m L : ℕ) (start : Fin k), (∀ i, m ≤ n i) ∧ (∀ i, ∃ j, n j = m ∧ distance i j ≤ L) ∧ L < k ∧ (∀ d < L, m < n (start+(d : Fin k))) ∧ n (start+(L : Fin k)) = m ∧ ∀ r : ℕ, 0 < r → r ≤ m → ∃ (f : Fin k → ℕ → ℕ) (x : Fin k → ℕ), (∀ i, Monotone (f i)) ∧ (∀ i a, a < n i → f i a < n (i+1)) ∧ Valid n x ∧ Nat.card (Equilibria n f) = r ∧ (tick f)^[k*(m-r)+L] x ∈ periodicPts (tick f) ∧ ∀ t < k*(m-r)+L, (tick f)^[t] x ∉ periodicPts (tick f)",
       "axioms": [
@@ -707,7 +707,7 @@
       "module": "D5/S1/FixedPoints/CyclicFiniteChains",
       "name": "D5.S1.FixedPoints.CyclicFiniteChains.unique_equilibrium_settles",
       "kind": "theorem",
-      "statement_id": "sha256:f17c43761eb2b3c7b58d04ff06b0f5aa40d5510bfad2e32b45dfe79ba696cfde",
+      "statement_id": "sha256:e3f3d12bfdb4a56948b54b692496b997dc58f256f0f49ada820cfb009617565f",
       "line": 434,
       "signature": "theorem unique_equilibrium_settles (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (hf : ∀ i, Monotone (f i)) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (e : Equilibria n f) (hu : ∀ e' : Equilibria n f, e' = e) (m L : ℕ) (hnear : ∀ i, ∃ j, n j = m ∧ distance i j ≤ L) (x : Fin k → ℕ) (hx : Valid n x) : (tick f)^[k*(m - Nat.card (Equilibria n f)) + L] x = e.val",
       "axioms": [
@@ -749,6 +749,97 @@
       "statement_id": "sha256:d7f526a9871c87847c7e6614c4680969a4c25bd5dedda51e1691e2bd129834b6",
       "line": 27,
       "signature": "theorem finite_contracting_updates_stabilize {X : Type*} [Finite X] (U : Set X → Set X) (hU : ∀ A : Set X, U A ⊆ A) (S : ℕ → Set X) (hS : ∀ n : ℕ, S (n + 1) = U (S n)) : (∃ N ≤ (S 0).ncard, ∀ n : ℕ, N ≤ n → S n = S N) ∧ {n : ℕ | S (n + 1) ≠ S n}.ncard ≤ (S 0).ncard"
+    },
+    "D5/S1/FixedPoints/OddCyclicFiniteChains.equilibrium_count": {
+      "module": "D5/S1/FixedPoints/OddCyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.OddCyclicFiniteChains.equilibrium_count",
+      "kind": "theorem",
+      "statement_id": "sha256:9363a2e8a7f7c32d5bf1bc5fb353ed6e0fc8156a3b8ee1cce8f34d462d3d59d9",
+      "line": 605,
+      "signature": "theorem equilibrium_count (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (seam : Fin k) (hf : SingleSeam f seam) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (hn : ∀ i, 0 < n i) : Nat.card (Equilibria n f) = if Odd (periodicRanks n f (seam + 1)).card then 1 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/OddCyclicFiniteChains.odd_sign_reorientation": {
+      "module": "D5/S1/FixedPoints/OddCyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.OddCyclicFiniteChains.odd_sign_reorientation",
+      "kind": "theorem",
+      "statement_id": "sha256:9363a2e8a7f7c32d5bf1bc5fb353ed6e0fc8156a3b8ee1cce8f34d462d3d59d9",
+      "line": 725,
+      "signature": "theorem odd_sign_reorientation (n : Fin k → ℕ) (hn : ∀ i, 0 < n i) (rev : Fin k → Bool) (seam : Fin k) (ho : Odd (∑ d ∈ Finset.range k, if rev (d : Fin k) then (1 : ℕ) else 0)) : ∃ flip : Fin k → Prop, (∀ x, Valid n x → Valid n (reflect n flip x) ∧ reflect n flip (reflect n flip x) = x) ∧ (∀ g : Fin k → ℕ → ℕ, SignedEdges n rev g → (∀ i a, a < n i → g i a < n (i + 1)) → ∃ f : Fin k → ℕ → ℕ, SingleSeam f seam ∧ (∀ i a, a < n i → f i a < n (i + 1)) ∧ ∀ x, Valid n x → tick f (reflect n flip x) = reflect n flip (tick g x)) ∧ (∀ f : Fin k → ℕ → ℕ, SingleSeam f seam → (∀ i a, a < n i → f i a < n (i ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/OddCyclicFiniteChains.period_spectrum": {
+      "module": "D5/S1/FixedPoints/OddCyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.OddCyclicFiniteChains.period_spectrum",
+      "kind": "theorem",
+      "statement_id": "sha256:9363a2e8a7f7c32d5bf1bc5fb353ed6e0fc8156a3b8ee1cce8f34d462d3d59d9",
+      "line": 556,
+      "signature": "theorem period_spectrum (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (seam : Fin k) (hf : SingleSeam f seam) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (hn : ∀ i, 0 < n i) (d : ℕ) (hd : 0 < d) : (∃ x : Fin k → ℕ, Valid n x ∧ minimalPeriod (tick f) x = d) ↔ (d = 1 ∧ Odd (periodicRanks n f (seam + 1)).card) ∨ (2 ≤ (periodicRanks n f (seam + 1)).card ∧ d ∣ 2 * k ∧ ¬ d ∣ k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/OddCyclicFiniteChains.periodic_iff_two_rounds": {
+      "module": "D5/S1/FixedPoints/OddCyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.OddCyclicFiniteChains.periodic_iff_two_rounds",
+      "kind": "theorem",
+      "statement_id": "sha256:9363a2e8a7f7c32d5bf1bc5fb353ed6e0fc8156a3b8ee1cce8f34d462d3d59d9",
+      "line": 89,
+      "signature": "theorem periodic_iff_two_rounds (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (seam : Fin k) (hf : SingleSeam f seam) (x : Fin k → ℕ) (hx : Valid n x) : (x ∈ periodicPts (tick f) ↔ (tick f)^[2 * k] x = x) ∧ ((tick f)^[2 * k] x = x ↔ ∀ i, x i ∈ periodicRanks n f i)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/OddCyclicFiniteChains.periodic_word_tick": {
+      "module": "D5/S1/FixedPoints/OddCyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.OddCyclicFiniteChains.periodic_word_tick",
+      "kind": "theorem",
+      "statement_id": "sha256:9363a2e8a7f7c32d5bf1bc5fb353ed6e0fc8156a3b8ee1cce8f34d462d3d59d9",
+      "line": 329,
+      "signature": "theorem periodic_word_tick (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (seam : Fin k) (hf : SingleSeam f seam) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (hn : ∀ i, 0 < n i) : (∀ w, tick f (periodicWord n f seam hf hb w).val = (periodicWord n f seam hf hb (wordTick seam w)).val) ∧ ∀ i, (periodicRanks n f i).card = (periodicRanks n f (seam + 1)).card ∧ 1 ≤ (periodicRanks n f i).card ∧ (periodicRanks n f i).card ≤ n i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/OddCyclicFiniteChains.synchronous_acceptance": {
+      "module": "D5/S1/FixedPoints/OddCyclicFiniteChains",
+      "name": "D5.S1.FixedPoints.OddCyclicFiniteChains.synchronous_acceptance",
+      "kind": "theorem",
+      "statement_id": "sha256:9363a2e8a7f7c32d5bf1bc5fb353ed6e0fc8156a3b8ee1cce8f34d462d3d59d9",
+      "line": 210,
+      "signature": "theorem synchronous_acceptance (n : Fin k → ℕ) (f : Fin k → ℕ → ℕ) (seam : Fin k) (hf : SingleSeam f seam) (hb : ∀ i a, a < n i → f i a < n (i + 1)) (m L : ℕ) (hnear : ∀ i, ∃ j, n j = m ∧ distance i j ≤ L) (x : Fin k → ℕ) (hx : Valid n x) : (tick f)^[k * (m - (periodicRanks n f seam).card) + L] x ∈ periodicPts (tick f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S1/FixedPoints/OddCyclicFiniteChainsSharpness.synchronous_sharpness": {
+      "module": "D5/S1/FixedPoints/OddCyclicFiniteChainsSharpness",
+      "name": "D5.S1.FixedPoints.OddCyclicFiniteChainsSharpness.synchronous_sharpness",
+      "kind": "theorem",
+      "statement_id": "sha256:8e0ede38672701cb2864c8d5f6653f7cad69f25d1b21d57142c5597d59b5b399",
+      "line": 415,
+      "signature": "theorem synchronous_sharpness (n : Fin k → ℕ) : ∃ (m L : ℕ) (start : Fin k), (∀ i, m ≤ n i) ∧ (∀ i, ∃ j, n j = m ∧ distance i j ≤ L) ∧ L < k ∧ (∀ d < L, m < n (start + (d : Fin k))) ∧ n (start + (L : Fin k)) = m ∧ ∀ r : ℕ, 0 < r → r ≤ m → ∃ (f : Fin k → ℕ → ℕ) (x : Fin k → ℕ), SingleSeam f (start - 1) ∧ (∀ i a, a < n i → f i a < n (i + 1)) ∧ Valid n x ∧ (periodicRanks n f (start - 1)).card = r ∧ (tick f)^[k * (m - r) + L] x ∈ periodicPts (tick f) ∧ ∀ t < k * (m - r) + L, (tick f)^[t] x ∉ periodicPts (tick f)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Ledger/GenerationArrowOfTime.length_strictly_increases_under_generation": {
       "module": "D5/S1/Ledger/GenerationArrowOfTime",
@@ -2345,7 +2436,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceCrossover",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceCrossover.weighted_anchor_share_crossover",
       "kind": "theorem",
-      "statement_id": "sha256:cf866966e95dba26a2c19887629a0517e18f74ff88b3dbe19c46152c60d634ba",
+      "statement_id": "sha256:29e7751dadb7686a9ac77aa35b1a39d1eaf033f51c2a3cb92b5e4296b24ebdf4",
       "line": 974,
       "signature": "theorem weighted_anchor_share_crossover : ∃ scale : ℝ → ℝ, Tendsto (fun η => scale η / η ^ 2) (𝓝[>] (0 : ℝ)) (𝓝 (4 * (2 : ℝ) ^ ((2 : ℝ) / 3))) ∧ ∀ η ∈ Ioc (0 : ℝ) (1 / 32), scale η ∈ Ioc (0 : ℝ) 1 ∧ ∀ {γ t p₁ p₂ : ℝ}, 0 < γ → t ∈ Ioc (0 : ℝ) 1 → p₁ ∈ Icc (0 : ℝ) 1 → p₂ ∈ Icc (0 : ℝ) 1 → p₁ < p₂ → let cost",
       "axioms": [
@@ -2397,7 +2488,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedToleranceSharpGain",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedToleranceSharpGain.weighted_anchor_share_gain_sharp",
       "kind": "theorem",
-      "statement_id": "sha256:2213e32b187ef4cd7a814cf49e375c8d4276abd32acba39b6559d25ff8859b8c",
+      "statement_id": "sha256:4807adc8ba898228e3e19859e77f5e9d8bdbd3acc3c8809b78d7663fdada0558",
       "line": 306,
       "signature": "theorem weighted_anchor_share_gain_sharp {q γ t : ℝ} (hq : 0 < q) (hγ : 0 < γ) (ht : t ∈ Ioc (0 : ℝ) 1) : let cost",
       "axioms": [
