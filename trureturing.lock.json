@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a28dc9095008a71cbe64499d6d9217b00dc214ae",
-  "pinned_at": "2026-12-10T06:33:33Z",
+  "commit": "443f3893300f91161feb4aadcd9c8a8aac6b5f43",
+  "pinned_at": "2026-12-10T07:31:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -25226,7 +25226,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/GaussianTetrahedralLower",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.gaussian_density_error_lower",
       "kind": "theorem",
-      "statement_id": "sha256:2a0f3a49f3dc0f9cf23b396aedf15800c532deed34f838b5dd2134fd34666b11",
+      "statement_id": "sha256:496ff83178fa6c12be7431fb55e1729ceac09d4e123808262be1c28dd4689301",
       "line": 175,
       "signature": "theorem gaussian_density_error_lower (Y : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) ℂ) (positive : Y.PosSemidef) (traceOne : Y.trace = 1) (G : Matrix (CellLabel × Fin 1) (CellLabel × Fin 1) GaussianInt) (d D : ℕ) (hd : 0 < d) (budget : d ≤ D) (rational : Y = (1 / (d : ℝ) : ℝ) • G.map GaussianInt.toComplex) : 2/(5 * (D : ℝ)^2) ≤ totalVariation (parameterTable 0) (densityReading Y)",
       "axioms": [
@@ -25242,6 +25242,19 @@
       "statement_id": "sha256:19362810a6d5961139b3b2de55d54e029ff9caa63ebfed427aaef97eb55b27fe",
       "line": 129,
       "signature": "theorem indexed_variation (k : ℕ) : totalVariation (fun a b => (rationalTable k a b : ℝ)) (parameterTable 0) = displacement k + displacement k ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/RealTetrahedralLower.real_two_level_density_error_lower": {
+      "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/RealTetrahedralLower",
+      "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.RealTetrahedralLower.real_two_level_density_error_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:94b2eb91d77011517657ca493da69344c46be589c2d8afe64bbef483dfdb4715",
+      "line": 91,
+      "signature": "theorem real_two_level_density_error_lower (Y : TetraJoint (Fin 2) ℚ) (positive : (RationalTetraRead Y).PosSemidef) (traceOne : Y.trace = 1) (N : Matrix (CellLabel × Fin 2) (CellLabel × Fin 2) ℤ) (d D : ℕ) (hd : 0 < d) (budget : d ≤ D) (quantized : Y = (1 / (d : ℚ)) • N.map (Int.cast : ℤ → ℚ)) : 1/(96*(D : ℝ)^2) ≤ totalVariation (parameterTable 0) (realDensityReading (realMatrix Y))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -25291,7 +25304,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.gaussian_rational_tetrahedral_exact_cost",
       "kind": "theorem",
-      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "statement_id": "sha256:ad79b99143bbb4d9f3eeb6506bf9f46b98a81ba6b8eb915dc89cb076ff2f7f45",
       "line": 556,
       "signature": "theorem gaussian_rational_tetrahedral_exact_cost : IsLeast {h : ℕ | gaussianRationalTetrahedral h} 2",
       "axioms": [
@@ -25304,7 +25317,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.real_rational_tetrahedral_exact_cost",
       "kind": "theorem",
-      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "statement_id": "sha256:ad79b99143bbb4d9f3eeb6506bf9f46b98a81ba6b8eb915dc89cb076ff2f7f45",
       "line": 576,
       "signature": "theorem real_rational_tetrahedral_exact_cost : IsLeast {h : ℕ | realRationalTetrahedral h} 3",
       "axioms": [
@@ -25317,7 +25330,7 @@
       "module": "D5/S3/Quantum/AURICOmega/RetainedChildReadout/UnboundedChild/TetrahedralRational",
       "name": "D5.S3.Quantum.AURICOmega.RetainedChildReadout.UnboundedChild.TetrahedralRational.real_two_level_obstruction",
       "kind": "theorem",
-      "statement_id": "sha256:c97fe8b4163bd963ba121ac6cd9f2002d6ca7011c8a303617806e105e9465af1",
+      "statement_id": "sha256:ad79b99143bbb4d9f3eeb6506bf9f46b98a81ba6b8eb915dc89cb076ff2f7f45",
       "line": 351,
       "signature": "theorem real_two_level_obstruction (Y : TetraJoint (Fin 2) ℚ) (symm : Yᵀ = Y) (positive : (RationalTetraRead Y).PosSemidef) (normal : trace Y = 1) : densityReading (RationalTetraRead Y) ≠ parameterTable 0",
       "axioms": [
