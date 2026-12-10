@@ -95,3 +95,39 @@ D_1=\left.\frac{d}{dr}(\sigma_r-\rho_r)\right|_{r=1}
   \sim \frac{2}{\pi}\frac{\log A}{A}.
 \]
 这里 \(\rho_r,\sigma_r\) 均为量子态。上方阶数的论证用迹范数同时控制亏损算子的正负部分。 [跨越阶数二的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9599#issuecomment-7585828892)
+
+## 固定阶数大于二 {#sec-ou-gaussian-tail-fixed-above-two}
+
+固定 \(r>2\)，沿用相同的单位窗算子、态和先取截断极限的约定。记 \(E_r=PK_A^rP-B^r=(r-1)G_r\)，\(E_2=C^*C\)。定义
+\[
+h_r(x)=\frac{1-x^{r-1}}{1-x},\qquad h_r(1)=r-1,\qquad
+c_r=\int_0^1 h_r(s)\,ds .
+\]
+书面证明给出正算子逼近
+\[
+\left\|E_r-h_r(B)^{1/2}E_2h_r(B)^{1/2}\right\|_1=o(\log A).
+\]
+因此负部分的迹为 \(o(\log A)\)。把 \(E_r\) 除以其迹，所得有符号空间测度的对数深度累积分布仍一致趋于 \([0,1]\) 上的均匀分布。共轭反射仍使每个深度集合的质量在两侧精确平分。
+
+两端宽为 \(1/\log A\) 的条带并集 \(S_A\) 满足
+\[
+\operatorname{Tr}\bigl(M_{S_A}(\sigma_r-\rho_r)\bigr)
+\sim \tfrac12\|\sigma_r-\rho_r\|_1
+\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
+\]
+例如 \(r=3\) 时 \(c_3=3/2\)，领先系数为 \(9/(2\pi)\)。
+
+两个已冻结的 Hilbert–Schmidt 乘积结论是迹范数估计的基础。把越窗映射零延拓，便可视为同一完备复 Hilbert 空间上的自映射。
+
+::: {.theorem #thm-ou-gaussian-hs-product-class title="Hilbert–Schmidt 乘积是迹类算子" lean="D5/S3/Quantum/Analysis/TraceClass/GeneralProduct.isTraceClass_mul_of_isHilbertSchmidt"}
+若 \(R,S\) 是完备复 Hilbert 空间上的 Hilbert–Schmidt 算子，则 \(RS\) 是迹类算子。
+:::
+
+::: {.theorem #thm-ou-gaussian-hs-product-bound title="Hilbert–Schmidt 乘积的迹范数界" lean="D5/S3/Quantum/Analysis/TraceClass/IdealNorm.traceNorm_mul_le_of_isHilbertSchmidt"}
+设 \(R,S\) 是完备复 Hilbert 空间上的 Hilbert–Schmidt 算子，且 \(RS\) 是迹类算子。对任意 Hilbert 基 \((b_i)\)，
+\[
+\|RS\|_1\le \left(\sum_i\|Rb_i\|^2\right)^{1/2}\left(\sum_i\|Sb_i\|^2\right)^{1/2}.
+\]
+:::
+
+证明首先利用幂的越窗核 \(C_n=QK_A^nP\) 与 \(C\) 的 Hilbert–Schmidt 差一致有界。逐幂压缩的递推式得到多项式亏损的迹范数逼近，二项级数则推广到每个固定实数 \(r>2\)。采用正平方亏损的多项式加权逼近，再用局部越窗核与交换子的 Hilbert–Schmidt 极限，对二倍深度条带计数即可得到深度分布。平方亏损的总迹计算沿用[平方态](appendix-h-gaussian-clock-readout.md#sec-ou-gaussian-tail-square-boundary)中的冻结平方核积分。 [固定高阶的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9681#issuecomment-7589226377)
