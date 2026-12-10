@@ -4240,6 +4240,14 @@
       "line": 28,
       "signature": "def divisorRatio (n : ℕ) : ℝ"
     },
+    "D5/S3/Arith/Robin/PrimePrefixMacroProfile.Bose.actual_prefix_q_integral_binding": {
+      "module": "D5/S3/Arith/Robin/PrimePrefixMacroProfile",
+      "name": "D5.S3.Arith.Robin.PrimePrefixMacroProfile.Bose.actual_prefix_q_integral_binding",
+      "kind": "theorem",
+      "statement_id": "sha256:8cf0db89832910f49dac870528b720c5d4e0a5918ac3275439a91e079db4343f",
+      "line": 302,
+      "signature": "theorem actual_prefix_q_integral_binding {u : ℝ} (hu : 0 < u) : IntegrableOn (fun t : ℝ => (t / (1 - Real.exp (-t))) * (Real.exp (-t) * t ^ (u - 1) / Real.Gamma u)) (Ioi (0 : ℝ)) ∧ u * (riemannZeta ((1 + u : ℝ) : ℂ)).re = ∫ t : ℝ in Ioi 0, (t / (1 - Real.exp (-t))) * (Real.exp (-t) * t ^ (u - 1) / Real.Gamma u)"
+    },
     "D5/S3/Axis/PrimeAxisEscape.prime_axis_escape": {
       "module": "D5/S3/Axis/PrimeAxisEscape",
       "name": "D5.S3.Axis.PrimeAxisEscape.prime_axis_escape",

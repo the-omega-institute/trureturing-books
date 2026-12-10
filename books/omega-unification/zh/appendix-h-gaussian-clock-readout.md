@@ -307,6 +307,34 @@ K_\varepsilon(A)=\frac{A}{2\pi}\log\frac1\varepsilon
 $$
 例如保留一半的迹时，除了首项 \(A\log 2/(2\pi)\)，还需要 \((\log 2/\pi^2)\log A+o(\log A)\) 个模态。
 
+### 概率窗的 Rényi 谱熵 {#sec-ou-gaussian-tail-renyi}
+
+迹为一的算子 \(P_A\) 把各模态的特征值 \(\mu_j(A)\) 排成一组概率权重。固定 \(A\) 先取高斯截断极限。对 \(\alpha>0\) 且 \(\alpha\ne1\)，定义
+\(\mathcal H_\alpha(A)=\log(\sum_j\mu_j(A)^\alpha)/(1-\alpha)\)。
+当 \(\alpha=1\) 时定义 \(\mathcal H_1(A)=-\sum_j\mu_j(A)\log\mu_j(A)\)，其中 \(0\log 0=0\)。这些和在每个有限宽度 \(A>0\) 都收敛。
+
+当 \(A\to\infty\) 时，
+$$
+\mathcal H_\alpha(A)=\log\frac{A}{2\pi}+\frac{\log\alpha}{\alpha-1}
++C_\alpha\frac{\log A}{A}+o\!\left(\frac{\log A}{A}\right),
+\qquad
+C_\alpha=\frac{\alpha}{\pi}\int_0^1
+\frac{1-s^{\alpha-1}}{(\alpha-1)(1-s)}\,ds.
+$$
+余项在正阶数的任一紧区间上一致。阶数 \(1\) 处，首项后的常数取 \(1\)，积分中的商取连续延拓 \(-\log s/(1-s)\)。
+
+证明使用 \(F_\alpha(s)=(s^\alpha-s)/(1-\alpha)\) 的迹，并令 \(F_1(s)=-s\log s\)。把 \(\alpha\) 限制在正阶数的紧区间后，只需在 \(s=0\) 附近平滑。跨空间窗边界的 Schatten 估计同时控制这一步的迹误差和小阶数的可积性。在对数展开之前保留整体因子 \(1-\alpha\)，便得到穿过阶数 \(1\) 的一致余项。 [书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9461#issuecomment-7570697905)
+
+::: {.theorem #thm-ou-gaussian-tail-bose-coefficient title="带 Gamma 权重的 Bose 积分" lean="D5/S3/Arith/Robin/PrimePrefixMacroProfile.Bose.actual_prefix_q_integral_binding"}
+对任意实数 \(u>0\)，函数
+$$
+t\longmapsto \frac{t}{1-e^{-t}}\frac{e^{-t}t^{u-1}}{\Gamma(u)}
+$$
+在 \((0,\infty)\) 上勒贝格可积，积分等于 \(u\,\operatorname{Re}\zeta(1+u)\)。
+:::
+
+取 \(u=1\) 并代入 \(s=e^{-t}\)。因为 \(\Gamma(1)=1\)，阶数 \(1\) 的系数积分变为 \(\int_0^\infty t/(e^t-1)\,dt=\zeta(2)=\pi^2/6\)，所以 \(C_1=\pi/6\)。阶数 \(2\) 的被积式恒为 \(1\)，给出 \(C_2=2/\pi\)。这也可直接从前面的平方核公式求得，因为此时 \(\mathcal H_2(A)=-\log\operatorname{Tr}(P_A^2)\)。一致余项的范围限于固定的正阶数紧区间，随 \(A\) 增大的阶数可进入由最大特征值控制的区间。
+
 ### 观测窗随截尾点缩小时 {#sec-ou-gaussian-tail-signed-crossover}
 
 令 $A,Z\in\mathbb R$。实偏移量 $R$ 的概率律为 $\mu$，且二阶矩有限。记均值和方差为 $m$ 与 $\sigma^2$。在带测度 $du/2$ 的单位概率窗 $[-1,1]$ 上，设 $C$ 是具有下列核的复积分算子。
