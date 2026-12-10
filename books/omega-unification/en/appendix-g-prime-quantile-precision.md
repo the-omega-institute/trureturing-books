@@ -273,3 +273,93 @@ Indeed the part with $u=\log p<A/2$ is $O(e^{A/4})$. On $[A/2,A]$ write the sum 
 For a kernel with $M_T(K)\le C_0 r^3e^{c_*/(2r)}$ and $m(K)\le r$, the tail bound at $a=c_*/r-1$ gives $D_a=O(r^3)$. Repair $p_a$ with $\epsilon=r$. Then $N=1+O(r)$ and $\int|x||Q-p_aw(r\cdot)|\,dx=O(r)$. The moment minimum for the normalized dilated repair gives $m(Q)\ge N c_* /(1+2r)=c_*-O(r)$, whereas $m(p_a)\le c_*-r$. Subtracting the moment contribution of the repair terms shows $\int|x|p_a(x)(1-w(rx))\,dx=O(r)$. Normalization therefore yields $W_1(p_a\,dx,Q\,dx/N)=O(r)$ by the weighted density difference bound from the rigidity proof. Dilation to bandwidth one costs $O(r)$ in $W_1$ and leaves a moment in $[c_*,c_*+O(r)]$. The rigidity estimate gives distance $O(\sqrt r)$ from $K_*\,dx$, and replacing $aX$ by $c_*X/r$ costs at most $r$. This proves the stated quantitative stability.
 
 For the inverse, set $x=c_*/(2r)$ so $r^3e^{c_*/(2r)}=(c_*/2)^3e^x/x^3$. For all large $x$ this expression strictly increases in $x$. At $x=L+3\log L\pm C_1$ the ratio $e^{x-L}/x^3$ tends to $e^{\pm C_1}$. A sufficiently large fixed $C_1$ gives feasibility at the minus sign by the explicit upper construction and impossibility at the plus sign, including every smaller $r$, by the lower bound. This gives the claimed uniform inverse formula. All three conclusions use the original unrestricted admissible class. The order also admits arbitrarily large actual bandwidth. Mix the upper kernel with mass $e^{-B}$ of a fixed smooth positive kernel dilated to actual bandwidth $B$ much larger than $1/r$. Its moment is $O(1/B)$ and its upper coefficient bound is $O(e^{B/2})$, so the mixture retains the same precision order while its Fourier support reaches $B$.
+
+## Sharp profile stability and direct optimal-resolution reconstruction {#ou-zeta-sharp-prime-profile-stability}
+
+The $O(\sqrt r)$ stability rate at the sharp arithmetic order is attained. For each fixed $\kappa>0$ there are strictly positive admissible kernels $K_r$ with $m(K_r)=r$, $\sup_{T\ge1}M_T(K_r)\le C_\kappa r^3e^{c_*/(2r)}$ in either model, and a constant $d>0$ for which
+$$
+ W_1(\mathcal L(c_*X_r/r),K_*\,dx)=d\sqrt r+O(r),\qquad X_r\sim K_r\,dx.
+$$
+The original smooth upper witnesses have rescaled distance $O(r)$. Both families provide the uniform endpoint-crossing estimates needed for actual gap-law reconstruction.
+
+### A first-order profile perturbation
+
+Choose a real even $h\in C_c^\infty((-1/2,1/2))$ of norm one orthogonal to $g_*$. Put $g_t=(g_*+th)/\sqrt{1+t^2}$, $f_h=\mathcal F^{-1}h$, and $k_t=|\mathcal F^{-1}g_t|^2$. The eigenfunction equation gives $m(k_t)=c_*+(E(h)-c_*)t^2/(1+t^2)$, with $E(h)>c_*$ by the gap. The signed first variation $H=2f_*f_h$ is real, even and Schwartz, with integral zero and $\int |x|H(x)\,dx=0$. It is nonzero because $f_*,f_h$ are nonzero real entire functions. Thus its Kantorovich–Rubinstein norm $D_h=\sup_{\operatorname{Lip}(\varphi)\le1,\,\varphi(0)=0}|\int\varphi H|$ is finite and positive (a compact Lipschitz test detects a nonzero sign interval). Expanding the density and using finite first moments gives $\int|x||k_t-K_*-tH|\,dx=O(t^2)$, and hence $W_1(k_t\,dx,K_*\,dx)=|t|D_h+O(t^2)$.
+
+Use $t=\kappa\sqrt r$ and the window $w$ above. Write $S_r=k_tw(r\cdot)/Z_r$ with $Z_r\ge1-Cr$, and $\mu_r^0=m(S_r)$. Its bandwidth is at most $1+r$, so $\mu_r^0\ge c_* /(1+r)$ and $\mu_r^0\le m(k_t)/Z_r=c_*+O(r)$. In particular
+$$
+ \int|x|k_t(x)(1-w(rx))\,dx=m(k_t)-Z_r\mu_r^0=O(r).
+$$
+Weighted density comparison gives $W_1(S_r\,dx,k_t\,dx)=O(r)$. Apply the previous symmetric shift mixture of mass weights $1,r,r$ with $b_r\in[1,2]$ to obtain a strictly positive even Schwartz density $P_r$. The shift coupling costs at most $4r$, and its moment $\mu_r=c_*+O(r)$ satisfies $(1+r)\mu_r\ge c_*$. Dilate by $q_r=\mu_r/r$ in the argument to get $K_r(x)=q_rP_r(q_rx)$. The rescaling by $c_*/\mu_r$ of the law of $P_r$ costs $|c_* -\mu_r|=O(r)$ in $W_1$. This gives the stated distance with $d=\kappa D_h$; at $\kappa=0$ it gives $O(r)$.
+
+The factor $g_t$ has uniform bound $C\sqrt{\operatorname{dist}(s,\partial I)}$ on $I$, since $h$ has compact interior support. The autocorrelation is therefore bounded in absolute value by $C(1-|s|)_+^2$. The positive-window convolution and shift multiplier preserve the edge estimate as above. Thus the physical cutoff $A_r=(1+r)\mu_r/r=c_*/r+O(1)$ has $|\widehat K_r(u)|\le Cr^2(A_r-|u|)_+^2$. The same Chebyshev bin sum bounds the absolute coefficient norm $\mathfrak M(K_r)=\frac2\pi\sum_{n\ge2}\Lambda(n)n^{-1/2}|\widehat K_r(\log n)|/\log n$ by $Cr^3e^{c_*/(2r)}$, uniformly over all real pairs of cumulative endpoints. The sharpness assertion applies with a sufficiently large fixed amplification constant depending on $h,\kappa$.
+
+### Uniform tails and the rank estimator
+
+For the unperturbed $K_*$, the preceding window moment estimate at $t=0$ holds with any small window parameter $\epsilon$ in place of $r$. Since $w(z)\le1/2$ for $|z|\ge a_0$ with fixed large $a_0$, choose $\epsilon=a_0/R$ to obtain $\int_{|x|>R}|x|K_*(x)\,dx\le C/R$ and $\mathbb P_{K_*}(|x|>R)\le C/R^2$ for $R\ge1$. The raw perturbed densities $k_t\le2K_*+2t_0^2|f_h|^2$ obey the same tail uniformly for $|t|\le t_0$. In each shifted component of the final law, the physical displacement is $(Y+b)/q_r$ for $Y$ of density $S_r$ and $|b|\le2$. For $q_r R\ge4$, the event $|Y+b|>q_r R$ requires $|Y|>q_r R/2$. On that event $w(rY)\le C_N(1+R)^{-N}$, since $rq_r=\mu_r$ is bounded above and below. The raw tail bound and normalization imply, for all $R>0$ and fixed $N\ge1$ (enlarging the constant for $q_r R<4$),
+$$
+ \mathbb P(|X_r|>R)\le C_N\min\{1,(r/R)^2\}(1+R)^{-N}.
+$$
+This holds for both families. The exact trace of $g_*$ implies $\int x^2K_*(x)\,dx=\infty$. Otherwise Plancherel gives $g_*\in H^1(\mathbb R)$ and its zero extension would satisfy $|g_*(1/2-d)|\le\sqrt d(\int_{1/2-d}^{1/2}|g_*'|^2)^{1/2}=o(\sqrt d)$. Consequently a common cubic tail bound $C\min(1,(r/R)^3)$ at all scaled displacements would contradict bounded second moments of the weak rescaled limit.
+
+Under classical RH, use the same random windows and cell-normalized target as in the half-occurrence theorem. For the $O(T\log T)$ signed occurrences with $|\gamma|\le C_1T$, averaging a fixed displacement over an endpoint window gives crossing probability at most $Cr/T$. For remote occurrences a crossing requires $|X_r|\ge |\gamma|/2$ for large fixed $C_1$. The global zero count and dyadic shells give $\sum_{|\gamma|>C_1T}|\gamma|^{-q}\le C_q T^{1-q}\log T$ for $q>1$. The tails above bound the entire remote mass by $C_N r^2T^{-N-1}\log T$. Thus $\mathbb E Q\le Cr\log T$. The jitter coupling costs at most $r$, and the half-occurrence rank proof then gives, for each uniformly accurate measurable cumulative observation with $0\le\sigma<1/2$,
+$$
+ \mathbb E W_1(\widehat\mu_T,\mu_T^*)\le C\min\left(1,\frac{T^{-1/2}+r\log T}{1-2\sigma}\right).
+$$
+On $Q\le(1/2-\sigma)/2$ the total scaled rank displacement is at most $Cr\log T/(1/2-\sigma)$, while the weighted gap comparison adds $O(T^{-1/2})$. The complement has probability at most $Cr\log T/(1/2-\sigma)$, with bounded fallback loss.
+
+Choose fixed arithmetic and analytic budgets $\sigma_{\rm ar}>0$, $\sigma_{\rm an}\ge0$ whose sum $\sigma<1/2$, and put $L=\log(1/\varepsilon_p)$. For a sufficiently large fixed $d_0$ take $r_L=c_*/[2(L+3\log L-d_0)]$. The global coefficient bound gives $\varepsilon_p\mathfrak M(K_{r_L})\le C(c_*/2)^3 e^{-d_0}[L/(L+3\log L-d_0)]^3\le\sigma_{\rm ar}$. Hence this resolution is attained directly for the cumulative ranks at logarithmic input cutoff $A_{r_L}=2L+6\log L+O(1)$. The preceding expected risk tends to zero when $T\to\infty$ and $L/\log T\to\infty$ with fixed $\sigma$.
+
+## Strict improvement of the canonical precision prefactor {#ou-zeta-prime-prefactor-gap}
+
+Write $c=c_*$, $S(r)=r^3e^{c/(2r)}$, and $I_T^{\rm ind},I_T^{\rm sh}$ for the two perturbation models. The canonical dilation is $K_A(x)=AK_*(Ax)$, $A=c/r$, and its norm is defined by the finite arithmetic coefficient sum. For a nonnegative integrable weight $w_0$ on the positive half-line define
+$$
+ \mathcal V_T(w_0)=\sup_{U\in TJ_0,\,t\in TJ_1,\,\alpha,\beta\in\mathbb R/(2\pi\mathbb Z)}\int_0^\infty w_0(v)|\sin(\alpha-tv)-\sin(\beta-Uv)|\,dv.
+$$
+Put $\rho(v)=v^2e^{-v/2}/16$ for $v\ge0$ and $H_T=\mathcal V_T(\rho)$. For either model $m$, the canonical dilation satisfies for each fixed $T\ge1$
+$$
+ \lim_{r\downarrow0}\frac{M_T^m(K_{c/r})}{S(r)}=C_T^{\rm can}=\frac{8H_T}{\pi c^2}.
+$$
+The supremum over $T\ge1$ of the canonical norm divided by $S(r)$ tends to $16/(\pi c^2)$. There are admissible kernels of the same moment that improve its leading coefficient. In fact
+$$
+ \limsup_{r\downarrow0}\frac{I_T^m(r)}{S(r)}\le \frac{499}{500}C_T^{\rm can},\qquad \limsup_{r\downarrow0}\frac{\sup_{T\ge1}I_T^m(r)}{S(r)}\le\frac{499}{500}\frac{16}{\pi c^2}.
+$$
+The first upper bound has a remainder uniform on each fixed compact $T$ interval. In addition $0\le I_T^{\rm ind}(r)-I_T^{\rm sh}(r)\le C\log(1/r)$ uniformly in $T\ge1$ for small $r$. Thus the normalized infima have the same lower and upper limits in the two models.
+
+### Boundary variation and its limiting norm
+
+Choose real $\eta\in H^{1/2}(\mathbb R)$ supported in $[0,L_0]$ for finite $L_0$, with $0\le\eta(y)\le k\sqrt y$ for $y\ge0$ and $k<1$. Write $\psi_\eta(y)=\sqrt y-\eta(y)$ on $y\ge0$, $J_\eta(v)=\int_0^v\psi_\eta(y)\psi_\eta(v-y)\,dy$, and recall $b=2\sqrt{c/\pi}$. With $\epsilon=r/c$, subtract from $g_*$ the two boundary terms
+$$
+ h_\epsilon(s)=b\sqrt\epsilon\left[\eta((s+1/2)/\epsilon)+\eta((1/2-s)/\epsilon)\right],\qquad G_\epsilon=(g_*-h_\epsilon)/\|g_*-h_\epsilon\|_2.
+$$
+For small $\epsilon$ the supports are disjoint, and the boundary quotient ensures $0\le g_*-h_\epsilon\le g_*$. We have $N_\epsilon=\|g_*-h_\epsilon\|_2^2=1+O(\epsilon^2)$ since the squared norm of each bump and its inner product with $g_*$ are $O(\epsilon^2)$. Scaling the form $E$ gives energy $b^2\epsilon E(\eta)$ for each bump. The cross term between the bumps is $O(\epsilon^3)$ by the form integral, as their separation tends to one and their $L^1$ norms are $O(\epsilon^{3/2})$. The weak eigenfunction equation gives
+$$
+ \mu_\epsilon=E(G_\epsilon)=c+\frac{E(h_\epsilon)-c\|h_\epsilon\|_2^2}{N_\epsilon}=c+2b^2\epsilon E(\eta)+o(\epsilon).
+$$
+The density $P_\epsilon=|\mathcal F^{-1}G_\epsilon|^2$ has moment $\mu_\epsilon$. Its moment-$r$ dilation has frequency cutoff $q_\epsilon=\mu_\epsilon/r=A+8 E(\eta)/\pi+o(1)$. Call it $K_r^\eta$. In the overlap integral for the transform of $P_\epsilon$, use the boundary expansion of $g_*$ and $v$ in compact positive intervals. The uniform boundary quotient estimate gives $\epsilon^{-2}\widehat P_\epsilon(1-\epsilon v)\to b^2J_\eta(v)$ locally uniformly, by dominated convergence with the factors bounded by $C\sqrt y$ and $C\sqrt{v-y}$. Also $0\le\widehat P_\epsilon(s)\le C(1-|s|)_+^2$ on the real line. The overlap function $J_\eta$ is continuous because on any compact $v$ interval it is the convolution of square-integrable compactly truncated factors. Since $q_\epsilon\epsilon\to1$, we obtain $A^2\widehat K_r^\eta(q_\epsilon-v)\to b^2J_\eta(v)$ with the same local uniformity.
+
+The primes-only norm is the supremum of the sum of absolute sine differences against $p^{-1/2}\widehat K_r^\eta(\log p)/\pi$. For $u=\log p<q_\epsilon/2$ its contribution is $O(e^{q_\epsilon/4})$. On the remaining interval integrate the test $e^{u/2}\widehat K_r^\eta(u)|\sin(tu)-\sin(Uu)|/u$ against $d\mu$ from the Fourier-tail proof. For fixed $T$, the test and its Lipschitz constant are $O_T(e^{q_\epsilon/2})$, using the moment bound and $U,t=O(T)$. Integration against $d\mu-du=dq+q\,du$ gives error $o(e^{A/2}A^{-3})$, uniformly over endpoints and over compact $T$ intervals. Changing variables $v=q_\epsilon-u$, the quadratic bound supplies the integrable envelope $C v^2e^{-v/2}$ after extracting $e^{q_\epsilon/2}A^{-3}$. Dominated convergence then gives the integral with weight $e^{-v/2}J_\eta(v)$ and phases $tq_\epsilon,Uq_\epsilon$ modulo $2\pi$. Each endpoint can move within its window by at most $2\pi/q_\epsilon$ to realize any prescribed phase. The slope change in the integral costs $O(1/q_\epsilon)$ by the finite first moment of the weight. The higher prime-power amplitude is $O(\log(2+q_\epsilon))$, uniformly in $T$, since the square terms are bounded by the reciprocal-prime sum and all higher powers have a bounded total. Hence in both models
+$$
+ \lim_{r\downarrow0}\frac{M_T^m(K_r^\eta)}{S(r)}=\frac4{\pi^2c^2}\exp(4 E(\eta)/\pi)\mathcal V_T(e^{-v/2}J_\eta(v)).
+$$
+At each fixed $r$, window multiplication with shrinking Fourier width, normalization and dilation to restore moment $r$ approximate this density by admissible Schwartz kernels. Bounded derivatives of the original density and dominated convergence justify this step. The approximating bandwidths tend to $q_\epsilon$, so the finite coefficient vectors converge on a common set of prime powers and the norm difference tends to zero uniformly in $T$. The infimum of the displayed limiting coefficients over such $\eta$ is therefore an upper bound for the unrestricted normalized limsup.
+
+For $\eta=0$, the overlap equals $\pi v^2/8$. Its weighted integral is $2\pi$, giving the stated canonical coefficient. The canonical supremum over $T$ uses the upper bound twice the prime amplitude divided by $\pi$. It is asymptotically attainable as a supremum over $T$ by rational independence of the finitely many $\log p$. The continuous torus flow is dense by the character criterion, and returns to any open phase box are relatively dense by compactness. Both endpoint intervals become arbitrarily long as $T$ grows, so they admit phases arbitrarily close to the simultaneous sine values $+1,-1$ on all supported primes. The higher powers contribute at most $O(\log A)$. The exact canonical prime amplitude above gives the asserted limit for the supremum.
+
+### An explicit improvement
+
+Take $Q(y)=\sqrt{y_+}(1-y/24)_+$ and $\eta=\theta Q$ with $\theta=1/100$. To bound its energy, use $Q_1(x)=\sqrt{x}(1-x)$ on $[0,1]$ and zero elsewhere. The exterior contribution to $E(Q_1)$ is $\pi^{-1}\int_0^1 Q_1(x)^2(1/x+1/(1-x))\,dx=1/(2\pi)$. In the interior double integral put $x=s^2,y=t^2$. Its integrand with Jacobian is $4st(1-s^2-st-t^2)^2/(s+t)^2\le4$ on $[0,1]^2$. Thus $E(Q_1)\le5/(2\pi)$ and $E(Q)=24E(Q_1)\le60/\pi$ by scaling.
+
+Set $w_0(v)=(\pi/8)v^2e^{-v/2}$ and $w_\theta(v)=e^{-v/2}J_\eta(v)$. Globally $w_\theta\le w_0$, and on $v\le12$ we have $w_\theta\le(1-\theta/2)^2 w_0$. The tail fraction of $w_0$ past 12 is $\tau=25e^{-6}<1/8$. The mean absolute difference of two independent uniform sines is $8/\pi^2$, by the product identity $\sin x-\sin y=2\cos((x+y)/2)\sin((x-y)/2)$ and Haar averaging. Hence $\mathcal V_T(w_0)\ge (8/\pi^2)\int w_0$. Writing $s_\theta=1-(1-\theta/2)^2$, the pointwise comparison gives
+$$
+ \frac{\mathcal V_T(w_\theta)}{\mathcal V_T(w_0)}\le1-s_\theta(1-\pi^2\tau/4)\le1-\theta/2.
+$$
+The last step uses $s_\theta\ge3\theta/4$, $\pi^2<10$ and $\tau<1/8$. The exponential penalty is at most $\exp(240\theta^2/\pi^2)<\exp(1/375)$. Therefore the limiting norm ratio is at most $(199/200)(375/374)=1-7/2992<499/500$. This establishes the strict improvement. For the supremum over all heights use the same candidate and twice the prime amplitude instead of the sine-difference norm. The nonoscillatory integral limit follows from the same PNT estimate and $\int w_\theta/\int w_0\le1-s_\theta(1-\tau)\le1-\theta/2$. This gives the stated worst-height bound uniformly. The existence of an unrestricted fixed-height normalized limit and its exact value remain open.
+
+### Equality of normalized limits in the two error models
+
+For any competitor $K$, let $R(K)=\sum_{p,k\ge2}p^{-k/2}|F(k\log p)|/k$, where the sum is over primes and integers $k\ge2$. The pointwise triangle inequality and comparison with the primes-only norm give $0\le M_T^{\rm ind}(K)-M_T^{\rm sh}(K)\le4R(K)/\pi$. The powers $k\ge3$ have bounded amplitude, and squares with $\log p<a/2$ contribute $O(\log a)$. For the remaining squares integrate $H(u)=|F(2u)|/u$ against $d\mu$ on $[a/2,\infty)$. The bounds $H\le1/u$ and $|H'|\le2r/u+1/u^2$ and the PNT discrepancy estimate give
+$$
+ \sum_{\log p\ge a/2}\frac{|F(2\log p)|}{p}\le\int_a^\infty |F(v)|/v\,dv+Ce^{-\kappa\sqrt a}\le D_a/2+Ce^{-\kappa\sqrt a}.
+$$
+The earlier shared-prime harmonic estimate gives $D_a\le Ce^{-a/2}M_T^{\rm sh}(K)+Ce^{-\kappa'\sqrt a}$. Taking an infimizing sequence for $I_T^{\rm sh}(r)$ yields $I_T^{\rm ind}(r)\le(1+Ce^{-a/2})I_T^{\rm sh}(r)+C\log a$. Set $a=c/r-1$ and use the uniform sharp upper bound $I_T^{\rm sh}(r)\le CS(r)$. The added multiplicative term is $O(r^3)$, which proves the claimed difference bound and equality of normalized lower and upper limits.
