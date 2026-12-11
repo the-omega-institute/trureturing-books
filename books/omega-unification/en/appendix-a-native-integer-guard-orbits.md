@@ -6,6 +6,8 @@ More generally, when do two presented finite words have exactly the same behavio
 
 If endpoints report only unoriented rational rays, with separate zero and undefined reports, behavior on all integer inputs has exactly $192$ classes: the domain mark is retained and the total operator is determined modulo the central sign $\pm I$. Two fixed inputs still attain the sharp worst-case reply bound. In contrast, **complete ordered prefix records** at the same seed recover the actual six-sign letter word, whether coordinates or rays are retained. For fixed shared length $n$ and no free per-word side data, either record set has exactly $64^n$ members and a sharp common-length binary minimum of $6n$ bits. In a different model supplying $n$ and the endpoint, with one interior report from the same history per call, the sharp deterministic adaptive worst-case extra cost is $\max(n-1,0)$ calls. Consecutive prefixes recover actual letters; an isolated endpoint recovers only an operator quotient.
 
+Can the central sign be recovered consistently under composition? Neither group projection, nor the $384\to192$ monoid projection, has a homomorphic section. A chosen calibrated set section instead gives an exact binary multiplication defect, and one additional sign register updates the signed total through every finite actual word. That bit is necessary in the worst case at each fixed $n\ge2$, with lengths $0,1$ as exceptions. Two full-domain actual words first have opposite totals at common length $2$, and occur at every $n\ge2$; a single full-domain word first equals $-I$ at length $3$, and occurs at every $n\ge3$. We establish these composition and length results after constructing the central quotient, then recover complete histories and their exact information costs.
+
 `ARGUED` This is an algebraic derivation in the book's [Appendix B.2, Tier 3](appendix-b.md#sec-ou-appb-epistemic-ledger), with the complete argument on this page. It connects the [integer parity argument in G.6](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap) and [§15.5.3 and its fixed 64-gate definition](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) to guards at every step, all integer inputs, and changes of scale. Guards are always checked at the original integer scale; common coordinate factors are never removed during execution.
 
 ## G.6.1.1 The fixed alphabet and the exact result {#ou-integer-guard-main}
@@ -362,6 +364,291 @@ The lower bound holds for every first integer input and for deterministic adapti
 
 This is an abstract central quotient inherited from original integer partial bijections. It differs from the coset set of a nonnormal stabilizer $K$: here normality of the central subgroup makes group multiplication independent of representatives. Nor is $\mathcal Q$ ordinary composition of partial bijections on **all input rays**. The actual word $G^3$ represents $(\langle I\rangle,1)$, which is undefined at $1$ but replies $[2]=[1]$ at the integer representative $2$ of the same ray. Even definedness cannot descend independently of representatives to all input rays. A ray report discards original scale and cannot be fed directly to another native gate as its integer input. The abstract congruence does not supply that feedback execution.
 
+## G.6.1.8a Sharp lengths for opposite totals and a single minus identity {#ou-integer-word-lengths}
+
+Two full-$X$ actual words have opposite totals at exactly the common lengths $n\ge2$; one full-$X$ actual word equals $-I$ at exactly the lengths $n\ge3$. We first collect their shared letters and the three-step witness.
+
+First put $C=L(u,u)$. In general, for $a=(1+pi+qj+rk)/2\in A_8$, put $w=pi+qj+rk$. The three square terms sum to $-3$ and anticommuting cross terms cancel in pairs. Hence $w^2=-3$, $a^2=(-1+w)/2$, $a^3=-1$, and $a^2\ne1$, so the factor has order six. Each actual letter $J=L(a,b)$ has cube $I$ and is not $I$, by the pair-kernel calculation and its nonscalar factors, so it has order exactly three. In particular, $C^{-1}=L(\bar u,\bar u)$ has six-sign address $(---;---)$, both factors have grade $-1$, and it is a full-$X$ actual letter. Also $u^2=-\bar u$. Throughout, the last executed letter multiplies on the left.
+
+Reuse $v=(1+i-j-k)/2$, and define
+
+$$
+\begin{aligned}
+a_*&=vu=(1+i-j+k)/2,\\
+b_*&=a_*^{-1}=(1-i+j-k)/2,\\
+D_2&=L(u,v),\qquad D_3=L(u,b_*).
+\end{aligned}
+$$
+
+Write a quaternion as its scalar and imaginary vector $(a,\mathbf x)$. Expanding the Hamilton relations gives
+
+$$
+(a,\mathbf x)(b,\mathbf y)
+=(ab-\mathbf x\cdot\mathbf y,\ a\mathbf y+b\mathbf x+\mathbf x\times\mathbf y).
+$$
+
+For $vu$, the imaginary numerators $(1,-1,-1),(1,1,1)$ have dot product $-1$ and cross product $(0,-2,2)$. Hence its scalar numerator is $2$ and its imaginary numerator $(2,-2,2)$, over denominator $4$, proving the displayed product. The imaginary sign triples of $u,v,b_*$ are $(+++),(+--),(-+-)$, each with positive product. All belong to $A_8$ and have grade $1$, while $a_*$ has grade $-1$. Thus $C,D_2,D_3$ are actual letters with $\delta=0$ and six-sign addresses $(+++;+++),(+++;+--),(+++;-+-)$, respectively. The chronological words
+
+$$
+W_+=(C,C,C),\qquad W_-=(C,D_2,D_3)
+$$
+
+both have length $3$, mark $0$, and every prefix legal on all $X$ under the original guards. Their total factor pairs, in the original chronological order, give
+
+$$
+\begin{aligned}
+g_{W_+}&=L(u^3,u^3)=L(-1,-1)=I,\\
+g_{W_-}&=D_3D_2C=L(u^3,b_*vu)=L(-1,1)=-I,
+\end{aligned}
+$$
+
+because $b_*vu=b_*a_*=1$, giving $b_*v=\bar u$ without commuting right factors. One can also check directly on arbitrary coordinates $(a,b,c,d)$ that
+
+$$
+\begin{aligned}
+C(a,b,c,d)&=(a,d,b,c),\\
+D_2(a,b,c,d)&=(-c,b,-d,a),\\
+D_3(a,b,c,d)&=(-d,a,c,-b).
+\end{aligned}
+$$
+
+The legal seed paths are therefore
+
+$$
+\begin{aligned}
+W_+:\quad &(2,4,8,16)\to(2,16,4,8)\\
+&\to(2,8,16,4)\to(2,4,8,16),\\
+W_-:\quad &(2,4,8,16)\to(2,16,4,8)\\
+&\to(-4,16,-8,2)\to(-2,-4,-8,-16).
+\end{aligned}
+$$
+
+Every point has norm $340$. The second-prefix first-coordinate magnitudes are $2,4$, so these vectors are neither equal nor opposite, and their rays differ. Nevertheless every original nonzero integer input $x$ gives endpoint replies $[x],[-x]=[x]$; zero gives $\mathsf z$ for both, and no input is undefined. Thus their all-input ray/zero/undefined replies and lengths agree while their signed totals differ. Complete ray-record recovery of the sign is consistent with this: consecutive quotients carry the actual-letter promise, and the second prefix explicitly supplies information absent from the quotient endpoint, domain mark, and length.
+
+For opposite totals, use the two length-two words
+
+$$
+U_2=(C,C),\qquad V_2=(D_2,D_3).
+$$
+
+Chronological multiplication gives
+
+$$
+\begin{aligned}
+g_{U_2}&=C^2=L(u^2,u^2),\\
+g_{V_2}&=D_3D_2=L(u^2,b_*v)\\
+&=L(u^2,\bar u)=-C^2.
+\end{aligned}
+$$
+
+Both words therefore have mark zero and domain $X$, and their totals are opposite. No length-zero pair is possible because the empty word is the sole word and has total $I$. At length one every actual letter has cube $I$, whereas the opposite of an actual letter has cube $-I$, so no two length-one actual letters can be opposites. The minimum common length is exactly two. Here $C^2$ has order three, while $-C^2$ has cube $-I$ and square $C$, so has order six.
+
+For every $n\ge2$, take $n$ copies of $C$ for the first word, and $(D_2,D_3)$ followed by $n-2$ copies of $C$ for the second. Their totals are $C^n$ and $C^{n-2}(-C^2)=-C^n$, with domain $X$. Hence the exact full-$X$ opposite-pair spectrum is
+
+$$
+\{n:\text{two opposite actual words of length }n\}=\{2,3,4,\ldots\}.
+$$
+
+At every nonzero original integer input the endpoint rays agree, at zero both replies are zero, and neither word is undefined. This is an all-input statement, not just a seed collision.
+
+The word $(C,D_2,D_3)$ above supplies the three-step upper bound for a single total $-I$. Length zero gives $I$, and length one cannot give $-I$. At length two, the pair-kernel calculation says that a total $-I$ would require the total factor pair $(-1,1)$ or $(1,-1)$: indeed $L(U,V)=-I$ exactly when $L(-U,V)=I$, whose pair kernel is $(1,1),(-1,-1)$. But $a_2a_1=-1$ would force $a_2=-a_1^{-1}$, whose scalar part is $-1/2$, impossible for an element of $A_8$. Thus no two-letter word totals $-I$, even without imposing the full-$X$ condition.
+
+Every $n\ge3$ is attained. For odd $n=3+2k$, use $(D_2,D_3,C)$ followed by $k$ chronological pairs $(C,C^{-1})$. For even $n=4+2k$, use $(D_2,D_3,C^{-1},C^{-1})$ followed by the same $k$ pairs. Each inverse pair has total $I$, and the constructions use only actual letters of grade difference zero. The initial three-letter total is $C(-C^2)=-I$, and the four-letter total is $C^{-2}(-C^2)=-I$; each appended pair has total $C^{-1}C=I$. Here $k\ge0$. Therefore
+
+$$
+\{n:\text{one full-}X\text{ actual word has total }-I\}=\{3,4,5,\ldots\}.
+$$
+
+The small boundaries are consequently: at $n=0$ neither phenomenon occurs; at $n=1$ neither occurs; at $n=2$ the opposite pair exists but a single $-I$ word does not; at $n=3$ both occur; and every $n\ge4$ admits both. These are existential length spectra for opposite totals and for minus identity. They do not classify the minimum length of other group elements or resolve unrestricted $K$, support, or termination problems.
+
+## G.6.1.8b Central lifts and the failed multiplicative section {#ou-integer-central-lifts}
+
+The quotient just constructed has a concrete obstruction to multiplicative lifting. Put $\varepsilon=-I=L(-1,1)$ and $Z=\{I,\varepsilon\}$. The two group projections are
+
+$$
+\begin{aligned}
+q_T&:B_T\longrightarrow \mathcal P=B_T/Z,\\
+q_\Delta&:B_{\mathrm{diag}}\longrightarrow \mathcal H=B_{\mathrm{diag}}/Z.
+\end{aligned}
+$$
+
+Take
+
+$$
+R=L(i,1)\in B_{\mathrm{diag}}\subset B_T.
+$$
+
+Here $c(i)=c(1)=0$, proving the group inclusion. A section of a projection means a right inverse; a multiplicative section must also preserve products. In coordinates $R$ is
+
+$$
+\begin{aligned}
+R(a,b,c,d)&=(-b,a,-d,c),\\
+R^2&=\varepsilon,\qquad R^4=I.
+\end{aligned}
+$$
+
+Since $R(1)=i$, it is neither $I$ nor $\varepsilon$. Thus $r=q_T(R)$ (and also $q_\Delta(R)$) is a nonidentity element of order two. Its complete lift fiber is $\{R,-R\}$, and both lifts square to $\varepsilon$ and have order four. If a multiplicative group section $h$ existed, then $h(1)^2=h(1)$ would force $h(1)=I$ in a group, and hence
+
+$$
+h(r)^2=h(r^2)=h(1)=I,
+$$
+
+contradicting the displayed square for either possible lift. Therefore neither $B_T\to\mathcal P$ nor $B_{\mathrm{diag}}\to\mathcal H$ has a group-homomorphic section. This is a finite order obstruction, not a classification or a topological assertion.
+
+The obstruction is attained by the original full-$X$ alphabet. Let
+
+$$
+a_*=(1+i-j+k)/2,
+\qquad J_R=L(a_*,\bar u),
+\qquad C=L(u,u).
+$$
+
+The six-sign addresses of $J_R$ and $C$ are $(+-+;---)$ and $(+++;+++)$; the two factors of $J_R$ have grade $-1$ and those of $C$ have grade $1$. Their factors have order six and their operators order three. The product $ua_*$ has scalar numerator $0$ and imaginary numerator $(4,0,0)$ over denominator $4$, so $ua_*=i$, while $u\bar u=1$, so the chronological word $(J_R,C)$ has total $CJ_R=L(i,1)=R$. Every prefix has mark zero and is legal on all of $X$. This connects the abstract lift obstruction to an attained actual word.
+
+There is also no monoid-homomorphic right inverse for the partial-map quotient. Let
+
+$$
+p:\mathcal S\longrightarrow\mathcal Q,
+\qquad p(g,e)=(\langle g\rangle,e).
+$$
+
+The mark is retained by $p$. The only idempotent lift of $\bar E_e=(\langle I\rangle,e)$ is $E_e=(I,e)$: the other lift $(\varepsilon,e)$ squares to $(I,e)$. Hence any homomorphic right inverse $t$ sends both quotient idempotents to $E_0,E_1$; identity preservation follows from homomorphism and the right-inverse property and need not be assumed. On the two layers it must have the form
+
+$$
+t(a,0)=(h_0(a),0),\qquad t(a,1)=(h_1(a),1),
+$$
+
+where $h_0$ and $h_1$ are group sections of $B_{\mathrm{diag}}\to\mathcal H$ and $B_T\to\mathcal P$. For $a\in\mathcal H$ the equality $(a,1)=\bar E_1(a,0)$ forces $h_1(a)=h_0(a)$. Conversely, two such group sections that agree on $\mathcal H$ define a monoid section by these formulas: same-layer products use the relevant group law, and a mixed product uses their common value on the zero layer. The two group obstructions therefore rule out every monoid section, including any attempted change of idempotent sign or mark.
+
+An arbitrary set section is a different object. It simply chooses one element in each two-element fiber and exists without a multiplication law. The cube-$I$ lift used for an actual letter is another alphabet-level choice. It is valid because every actual letter has cube $I$ while its opposite has cube $-I$; it does not orient arbitrary prefix classes, since neither lift of $r$ has cube $I$. The quotient is likewise not a coset multiplication for a nonnormal subgroup $K$: representative-independent coset multiplication would force $gKg^{-1}=K$ for every $g$. Indeed, using $k\in K$ as a representative of the identity coset would give $kgK=gK$, hence $g^{-1}kg\in K$ for every $g$; applying this to all $g$ gives normality. No new $K$ investigation is used here.
+
+## G.6.1.8c A normalized set section and its central multiplication defect {#ou-integer-sign-defect}
+
+For each $a=\{g,-g\}\in\mathcal P$, read the calibrated rational matrix in row-major order and choose the lift whose first nonzero entry is positive. Call it $\eta(a)$. An invertible matrix has a nonzero entry, and negation reverses its sign, so the choice is unique; $\eta(1)=I$, and the rule restricts to $\mathcal H$. The corresponding set section of $\mathcal Q$ is $\Sigma(a,e)=(\eta(a),e)$. This is a finite exact construction: list the $24$ factors in the three $Q_8$ cosets, form the $24^2$ pair matrices from their four basis images, identify exact rational duplicates, and pair each matrix with its negative. The kernel proof gives the counts $288$ and $144$; no unexplained enumeration is used as a proof.
+
+Put $\mathbb F_2=\{0,1\}$, with binary addition modulo two. Define the binary defect $\kappa:\mathcal P^2\to\mathbb F_2$ by
+
+$$
+\eta(a)\eta(b)=\varepsilon^{\kappa(a,b)}\eta(ab).
+$$
+
+Both sides project to $ab$, whose fiber has two elements, so $\kappa$ is unique and computable by exact matrix comparison. Since $\eta(1)=I$, it is normalized: $\kappa(1,a)=\kappa(a,1)=0$. For every $a,b,c\in\mathcal P$, the two associations give
+
+$$
+\begin{aligned}
+(\eta(a)\eta(b))\eta(c)
+&=\varepsilon^{\kappa(a,b)+\kappa(ab,c)}\eta(abc),\\
+\eta(a)(\eta(b)\eta(c))
+&=\varepsilon^{\kappa(b,c)+\kappa(a,bc)}\eta(abc).
+\end{aligned}
+$$
+
+Centrality moves $\varepsilon$ past each factor. Canceling the invertible matrix $\eta(abc)$ and using $\varepsilon\ne I$ proves
+
+$$
+\kappa(a,b)+\kappa(ab,c)=\kappa(b,c)+\kappa(a,bc)\pmod2.
+$$
+
+On $\mathcal Q$, put $\kappa_Q((a,e),(b,f))=\kappa(a,b)$. Then
+
+$$
+\Sigma(q)\Sigma(r)=\varepsilon_0^{\kappa_Q(q,r)}\Sigma(qr),
+\qquad \varepsilon_0=(\varepsilon,0),
+$$
+
+and the same identity holds with all three domain marks combined by OR. Here $q=(a,e),r=(b,f)$, so $qr=(ab,e\vee f)$, with the right factor acting first. For all $q,r,t\in\mathcal Q$,
+
+$$
+\begin{aligned}
+\kappa_Q(q,r)+\kappa_Q(qr,t)
+&=\kappa_Q(r,t)+\kappa_Q(q,rt),\\
+\kappa_Q(\bar E_0,q)&=\kappa_Q(q,\bar E_0)=0.
+\end{aligned}
+$$
+
+This compatible section also lifts both quotient idempotents to $E_e$ and has zero defect with $\bar E_1$, whose coefficient is the identity. An arbitrary set section need not preserve the second idempotent.
+
+Every other normalized group set section has the unique form $\eta'(a)=\varepsilon^{\beta(a)}\eta(a)$ with $\beta(1)=0$, and
+
+$$
+\kappa'(a,b)=\kappa(a,b)+\beta(a)+\beta(b)+\beta(ab).
+$$
+
+To derive this formula, centrality gives
+
+$$
+\begin{aligned}
+\eta'(a)\eta'(b)
+&=\varepsilon^{\beta(a)+\beta(b)+\kappa(a,b)}\eta(ab)\\
+&=\varepsilon^{\beta(a)+\beta(b)+\kappa(a,b)+\beta(ab)}\eta'(ab).
+\end{aligned}
+$$
+
+Uniqueness proves the stated change rule. Substitution in the associativity identity cancels every $\beta$ term in pairs, so normalization and associativity are preserved. All these formulas restrict to $\mathcal H$.
+
+For a general identity-preserving set section of $\mathcal Q$, the same formula holds for a function $\beta:\mathcal Q\to\mathbb F_2$ with $\beta(\bar E_0)=0$; forcing the second idempotent to be represented by $E_1$ additionally imposes $\beta(\bar E_1)=0$. Explicitly, it has the form $\Sigma'(q)=\varepsilon_0^{\beta(q)}\Sigma(q)$ and its $\kappa'_Q$ obeys the same change formula. A choice induced by one group section uses the same $\beta(a)$ in both layers; a general $\beta(a,e)$ may depend on the mark. An arbitrary set section therefore need not be compatible across the two layers.
+
+For $r=\langle R\rangle$, every normalized group section chooses $\pm R$, so $\eta(r)^2=\varepsilon$ while $r^2=1$. Therefore $\kappa(r,r)=1$ for every normalized section, and the added change term is $2\beta(r)+\beta(1)=0$, so it cannot remove the defect. Every identity-preserving set section of $\mathcal Q$ likewise has defect $1$ at the mark-zero element $(r,0)$. The corresponding mark-one statement additionally requires preservation of $\bar E_1$, as holds for the compatible section. Put $\gamma=\langle C\rangle$ and $\mu_j=\langle D_j\rangle$ for $j=2,3$. With the first-entry section, $\eta(\langle C\rangle)=C$, $\eta(\langle C^2\rangle)=C^2$, $\eta(\langle D_2\rangle)=-D_2$, and $\eta(\langle D_3\rangle)=-D_3$. Hence
+
+$$
+\kappa(\gamma,\gamma)=0,\qquad \kappa(\mu_3,\mu_2)=1,
+$$
+
+because $(-D_3)(-D_2)=-C^2$ although $\mu_3\mu_2=\gamma^2$. The actual-letter classes are distinct and exclude the identity class, so a normalized set section can be chosen to equal all $64$ actual letters individually. Their individual orientation bits then vanish, but $\kappa(\gamma,\gamma)$ and $\kappa(\mu_3,\mu_2)$ differ by one because their products are opposite lifts of the same class. The defect therefore cannot vanish on all actual-letter and accumulated-prefix pairs; otherwise induction from the empty word would contradict the length-two opposite pair. The cube-$I$ rule orients individual actual letters, not arbitrary prefixes and not a multiplicative splitting.
+
+## G.6.1.8d One binary sign register and its exact boundary {#ou-integer-sign-register}
+
+Assume that the current quotient state, the next actual letter or its class with the actual-alphabet promise, exact calibration, the finite group multiplication, and the chosen section are available. Let the current quotient state be $q_t=(a_t,e_t)\in\mathcal Q$ and retain one bit $z_t\in\mathbb F_2$ with invariant
+
+$$
+g_t=\varepsilon^{z_t}\eta(a_t),\qquad F_t=(g_t,e_t).
+$$
+
+The empty state is $(a_0,e_0,z_0)=(1,0,0)$. For the next actual letter $J$, let $m=\langle J\rangle$ and determine $\alpha(J)$ from $J=\varepsilon^{\alpha(J)}\eta(m)$. If the input is only the class $m$ with the actual-alphabet promise, the two lifts are distinguished exactly by their cubes: the actual one has cube $I$, the opposite has cube $-I$. The six-sign address is then recovered by the finite alphabet comparison. This promise is essential and does not apply to the arbitrary class $r$.
+
+When a six-sign address or signed matrix is supplied, comparison with $\eta(m)$ directly computes $\alpha(J)$. Also $\delta(-J)=\delta(J)$, so the class determines the domain indicator. The chronological update is
+
+$$
+\begin{aligned}
+a_{t+1}&=ma_t,\\
+e_{t+1}&=e_t\vee[\delta(J)\ne0],\\
+z_{t+1}&=z_t+\alpha(J)+\kappa(m,a_t)\pmod2.
+\end{aligned}
+$$
+
+Indeed, the new letter acts on the left:
+
+$$
+\begin{aligned}
+Jg_t&=\varepsilon^{\alpha(J)+z_t}\eta(m)\eta(a_t)\\
+&=\varepsilon^{\alpha(J)+z_t+\kappa(m,a_t)}\eta(ma_t).
+\end{aligned}
+$$
+
+This proves the invariant by induction for every finite chronological word. Each quotient fiber has exactly two lifts, so the bit is unique for a specified signed total. The OR mark is independent: $C^3$ ends at $(1,0,0)$, while $G^3$, with $G=L(u,\bar u)$, ends at $(1,1,0)$; both signed totals are $I$, but the latter is defined only on $D$. When the state is supplied in $\mathcal Q$, it already includes $e_t$; if only the group class $a_t$ is supplied, the domain mark must be retained separately.
+
+Changing the section by $\eta'(a)=\varepsilon^{\beta(a)}\eta(a)$ encodes the same signed total by $z'_t=z_t+\beta(a_t)$ and the same letter by $\alpha'(J)=\alpha(J)+\beta(m)$. Substituting every term in the update gives
+
+$$
+\begin{aligned}
+z'_{t+1}
+&=z_t+\alpha(J)+\kappa(m,a_t)\\
+&\quad+2\beta(a_t)+2\beta(m)+\beta(ma_t)\\
+&=z_{t+1}+\beta(ma_t).
+\end{aligned}
+$$
+
+Thus the update respects a change of convention. For any identity-preserving monoid set section $\Sigma'$, the same proof works directly on $\mathcal Q$. Put $j=(m,[\delta(J)\ne0])$, define the letter bit by
+$(J,[\delta(J)\ne0])=\varepsilon_0^{A(J)}\Sigma'(j)$, and encode the current lift by
+$(g_t,e_t)=\varepsilon_0^{v_t}\Sigma'(q_t)$. Then
+$v_{t+1}=v_t+A(J)+\kappa'_Q(j,q_t)$, initially $v_0=0$. A section change gives $v'_t=v_t+\beta(q_t)$ by the same substitution. An arbitrary section table, including its lift convention, is model input unless computed by the exact finite matrix-comparison construction already given.
+
+The bit is also necessary in the stated worst-case sense. For each fixed $n\ge2$, use the two opposite words from the length result. They have the same length, domain $X$, quotient endpoint $\langle C^n\rangle$, all original-input ray/zero/undefined replies, calibration, tables, alphabet, and next actual letter $C$, but signed totals $C^n$ and $-C^n$. Any decoder with only those common inputs must return two different matrices from identical data. Further adaptive ray queries cannot help, because identical replies force identical queries and stopping decisions. After the common next letter, the signed totals remain opposite, while the quotient states and marks agree. These invertible matrices are distinct, so additional zero-error information needs at least two distinguishable values, hence at least one fixed-length binary bit. One bit suffices by the invariant. This is a worst-case bound at every fixed $n\ge2$, not a claim about every fixed fiber or every word. At $n=0$ the empty word is known; at $n=1$ the actual-letter promise already orients the letter, so these restricted cases need no extra bit.
+
+For the first-entry section, $\alpha(C)=0$, $\alpha(D_2)=\alpha(D_3)=1$, and $\kappa(\gamma,\gamma^2)=0$. Thus $(C,C)$ has successive states $(\gamma,0,0),(\gamma^2,0,0)$, while $(D_2,D_3)$ has $(\mu_2,0,1),(\gamma^2,0,1)$; the second update is $1+1+1=1$. Appending the same $C$ to both gives $(1,0,0)$ and $(1,0,1)$, representing $I$ and $-I$. This checks both identity orientations and the left multiplication order.
+
+This lower bound concerns current quotient state and the declared exact model; it assigns no average, randomized, entropy, noise, physical-storage, or access-time optimum. Without an actual-alphabet promise or a specified signed lift for the next class, that factor's own sign is missing too: $\pm R$ show why the cube decoder need not apply. A complete word or ordered prefix record can recompute the sign, and the register does not recover literal history, the finite end boundary, elapsed time, physical storage, or a readout device. Zero remains a separate report, negative and nonprimitive inputs remain under the original guard, and no ray representative is fed back as an integer state. On $D$ every prefix is a genuine original-scale integer execution. At an odd-norm input a prefix with $e_t=1$ is already undefined; later total-grade cancellation cannot retroactively repair its guards. Zero-only replies do not recover even the current quotient coefficient: the model supplies that state.
+
 ## G.6.1.9 Complete prefix records recover the same actual word {#ou-integer-guard-records}
 
 An endpoint retains total action; a complete record also retains the position of every update. Let $\mathcal A=\{L(a,b):a,b\in A_8\}$ be the actual alphabet. A letter's address is the ordered six signs $(p,q,r,p',q',r')$ of its two factors. For $W=(M_1,\ldots,M_n)\in\mathcal A^n$ in execution order, put $P_0=I,P_t=M_t\cdots M_1$, so $P_n=g_W$. Suppose either of the following **complete ordered finite records** is supplied:
@@ -369,7 +656,7 @@ An endpoint retains total action; a complete record also retains the position of
 $$
 \begin{aligned}
 \tau(W)&=(s,P_1s,\ldots,P_ns),\\
-R(W)&=([s],[P_1s],\ldots,[P_ns]).
+\tau_{\mathrm{ray}}(W)&=([s],[P_1s],\ldots,[P_ns]).
 \end{aligned}
 $$
 
@@ -383,16 +670,9 @@ $$
 
 This is exactly letter $t$, because $P_t=M_tP_{t-1}$. The address inverse is constructive as well: list the eight specified $A_8$ factors, calculate all $8\cdot8$ matrices $L(a,b)$ exactly, and compare them with the recovered matrix. The actual-word promise gives existence of a match. The [common-sign kernel proof](#ou-integer-guard-groups) and positive scalar parts give uniqueness. Exactly one six-sign address is found, with no additional closed-form address formula needed.
 
-For rays we must first show that the actual alphabet still embeds projectively. For $a=(1+w)/2\in A_8$, where $w=pi+qj+rk$, anticommutation gives $w^2=-3$, so
+The [length argument](#ou-integer-word-lengths) proves $a^2=(-1+w)/2$, $a^3=-1$, and $L(a,b)^3=I$ for every factor-sign choice. Thus the opposite lift of an actual letter has cube $-I$. Two actual letters in the same central class cannot be opposites, so the $64$ actual letters have $64$ distinct central classes. In a class promised to come from an actual letter, exactly one lift has cube $I$, and it is the unique actual letter.
 
-$$
-a^2=(-1+w)/2,\qquad a^3=-1,\qquad
-L(a,b)^3=L(-1,-1)=I.
-$$
-
-Thus the opposite lift of each actual letter $J$ satisfies $(-J)^3=-I$. Two actual letters with the same central sign class are equal or opposite; the latter case contradicts their cubes being $I$ rather than $-I$. The $64$ actual letters therefore give $64$ distinct projective classes. In a class promised to come from an actual letter, exactly one lift has cube $I$, and it is that actual letter.
-
-Apply the seed-ray decoder to each entry of $R(W)$ to recover $\langle P_t\rangle$. Choose any representative matrix $H_t$ and take $H_0=I$. Compute $J_t=H_tH_{t-1}^{-1}$; then $J_t=\pm M_t$. If $J_t^3=I$, take $M_t=J_t$; if $J_t^3=-I$, take $M_t=-J_t$. This recovers the same unique actual letter independently of all representative signs. Use the finite address inverse above to find its six signs, then multiply in the original order to recover every **signed** $P_t$, the total operator, and the seed coordinate path. The cube rule applies only to consecutive quotients promised to represent actual letters. It cannot orient arbitrary prefix classes: $L(i,1)^2=-I$, and neither of its two lifts has cube $I$. An actual word with total $-I$ will also appear below.
+Apply the seed-ray decoder to each entry of $\tau_{\mathrm{ray}}(W)$ to recover $\langle P_t\rangle$. Choose any representative matrix $H_t$ and take $H_0=I$. Compute $J_t=H_tH_{t-1}^{-1}$; then $J_t=\pm M_t$. If $J_t^3=I$, take $M_t=J_t$; if $J_t^3=-I$, take $M_t=-J_t$. This recovers the same unique actual letter independently of all representative signs. Use the finite address inverse above to find its six signs, then multiply in the original order to recover every **signed** $P_t$, the total operator, and the seed coordinate path. The cube rule applies only to consecutive quotients promised to represent actual letters. It cannot orient arbitrary prefix classes: $L(i,1)^2=-I$, and neither of its two lifts has cube $I$. The preceding length result supplies an actual word with total $-I$.
 
 Consequently projection from complete signed records to complete ray records is a bijection on these actual histories, and both recover the same literal word. The finite end boundary supplies $n$, positions supply order, and repetitions cannot be removed. Two words are literally equal if and only if their complete records have the same length and entries. If $U,V$ have lengths $n,m$, then $U$ is a literal prefix of $V$ if and only if $n\le m$ and its record equals the first $n+1$ entries of $V$'s record. The forward implication follows from common execution prefixes; the reverse follows by consecutive quotients and the unique address inverse at each position. Both signed and ray records satisfy these equivalences. Set $e_0=0$ and $e_t=\bigvee_{j=1}^t[\delta(M_j)\ne0]$ from the recovered letters. This gives every prefix domain mark and partial map $P_t|_{A_{e_t}}$, including $e_n=e_W$. Thus total-operator equality, partial-map equality, and ray-response equivalence can be computed too; each differs from literal word equality.
 
@@ -436,54 +716,6 @@ Set $\pi(W)=(g_W,e_W)$ and $\rho(W)=(\langle g_W\rangle,e_W)$. The former exactl
 If length $n$ is additionally supplied, the invariants become $(\pi,n)$ or $(\rho,n)$; varying $n$ is not information supplied by endpoints themselves. Every fixed $n\ge2$ still admits history ambiguity: append the same $n-2$ actual letters to $(C,C^{-1})$ and $(C^{-1},C)$. Their total operators and marks agree, but their first-prefix rays differ. The sole empty word at $n=0$ and actual-letter injection at $n=1$ are precisely the exceptions.
 
 Domain and length require separate witnesses. The empty word and $G^3$ have the same signed total $I$, but give $\mathrm{id}_X,\mathrm{id}_D$, distinguished at $1$. The empty word and $C^3$ instead give $\mathrm{id}_X$ at every original integer input, with lengths $0,3$. The latter has the legal path $i\to j\to k\to i$ and the seed path $s\to Cs\to C^2s\to s$ listed above. Prepending any number of $C^3$ loops to any word preserves total operator and mark, adding three steps each time. Endpoint replies therefore do not supply a finite history's end boundary.
-
-There is also a pair of actual three-step words with opposite signed totals. Reuse $v=(1+i-j-k)/2$, and put
-
-$$
-\begin{aligned}
-a_*&=vu=(1+i-j+k)/2,\\
-b_*&=a_*^{-1}=(1-i+j-k)/2,\\
-D_2&=L(u,v),\qquad D_3=L(u,b_*).
-\end{aligned}
-$$
-
-Direct multiplication has scalar numerator $2$ and imaginary numerator $(2,-2,2)$, giving the displayed $vu$. The imaginary sign triples of $u,v,b_*$ are $(+++),(+--),(-+-)$, each with positive product. All belong to $A_8$ and have grade $1$, while $a_*$ has grade $-1$. Thus $C,D_2,D_3$ are actual letters with $\delta=0$ and six-sign addresses $(+++;+++),(+++;+--),(+++;-+-)$, respectively. The chronological words
-
-$$
-W_+=(C,C,C),\qquad W_-=(C,D_2,D_3)
-$$
-
-both have length $3$, mark $0$, and every prefix legal on all $X$ under the original guards. Their total factor pairs, in the original chronological order, give
-
-$$
-\begin{aligned}
-g_{W_+}&=L(u^3,u^3)=L(-1,-1)=I,\\
-g_{W_-}&=D_3D_2C=L(u^3,b_*vu)=L(-1,1)=-I,
-\end{aligned}
-$$
-
-because $b_*vu=b_*a_*=1$, without commuting right factors. One can also check directly on arbitrary coordinates $(a,b,c,d)$ that
-
-$$
-\begin{aligned}
-C(a,b,c,d)&=(a,d,b,c),\\
-D_2(a,b,c,d)&=(-c,b,-d,a),\\
-D_3(a,b,c,d)&=(-d,a,c,-b).
-\end{aligned}
-$$
-
-The legal seed paths are therefore
-
-$$
-\begin{aligned}
-W_+:\quad &(2,4,8,16)\to(2,16,4,8)\\
-&\to(2,8,16,4)\to(2,4,8,16),\\
-W_-:\quad &(2,4,8,16)\to(2,16,4,8)\\
-&\to(-4,16,-8,2)\to(-2,-4,-8,-16).
-\end{aligned}
-$$
-
-Every point has norm $340$. The second-prefix first-coordinate magnitudes are $2,4$, so these vectors are neither equal nor opposite, and their rays differ. Nevertheless every original nonzero integer input $x$ gives endpoint replies $[x],[-x]=[x]$; zero gives $\mathsf z$ for both, and no input is undefined. Thus their all-input ray/zero/undefined replies and lengths agree while their signed totals differ. Complete ray-record recovery of the sign is consistent with this: consecutive quotients carry the actual-letter promise, and the second prefix explicitly supplies information absent from $\rho$ and the length.
 
 A complete record supplies every update position, all prefix values, and the end boundary. The indexed model supplies $n$, the endpoint, and interior reports from the same retained history. No producer for these data is invented, and they are not recovered from endpoints. Any separately specified clock target that varies within an endpoint fiber, such as update count, cannot be recovered from that endpoint channel. Physical timing still needs dynamics and a readout specification; this is no impossibility theorem for arbitrary observers.
 
