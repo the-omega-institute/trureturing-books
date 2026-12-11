@@ -176,6 +176,43 @@ $$
 
 当试算点位于上限时，即使乘子严格为正，松弛项也为零。取权重 $(1,1,0)$、尺度 $t=399/400$ 与上限处的试算点 $(25210203/50000000,19/20)$。精确有理数求值验证，取乘子 $3302293/500000$ 时，调整后的两个偏导的绝对值都不超过 $10^{-5}$。两个物理深度误差各不超过 $3/250000$。若使用近似算术，$R$ 的上界须计入同一合法试算点上两个调整后偏导的求值误差。
 
+上述固定模数适用于各个上限。内权项分母中的 $a$ 和 $b-a$ 都不超过 $c$，这给出更强的模数，并可代回同一试算证书。
+
+::: {.theorem #thm-app-m-nyman-capped-curvature title="联合曲率的增长阶为上限的负五次幂" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_capped_curvature_bounds"}
+设 $0<c\le1$、$\alpha,\gamma\ge0$ 且 $\beta>0$。若 $F(a,b)-m(a^2+b^2)/2$ 在三角形 $0<a<b\le c$ 上凸，称 $m$ 为联合曲率模数。$81\beta/(32c^5)$ 是一个联合曲率模数，且任一联合曲率模数满足
+
+$$
+m\le\frac{128(88\alpha+256\beta+16\gamma)}{c^5}.
+$$
+
+:::
+
+::: proof
+内权项的分母为 $a^2(2-a)(b-a)(2-a-b)$。将 $a$ 和 $b-a$ 各除以 $c$ 后，$-2\log a$ 和 $-\log(b-a)$ 给出与 $c^{-2}$ 成比例的二次曲率。内侧权重项的正下界为 $81\beta/(16c^3)$，再用指数的切线不等式，把对数的曲率估计转成原项的联合曲率，得到 $c^{-5}$ 的增长阶。求上界时，对 $(c/4,c)$ 和 $(c/2,c)$ 应用中点凸性。两端点代价均受 $(88\alpha+256\beta+16\gamma)/c^3$ 控制，而坐标间距的平方为 $c^2/16$。
+
+完整证明由 Lean 内核检查。
+:::
+
+固定权重后，上下界确定了 $c$ 的幂次。以下将该下界用作试算证书的曲率模数。前面的唯一性定理表明，对每个 $0<t\le1$，包括单位尺度，都有唯一的最优设计。
+
+::: {.theorem #thm-app-m-nyman-scaled-capped-trial title="尺度依赖曲率收紧两个物理深度误差界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_scaled_capped_trial_certificate"}
+设 $0<t\le1$、$\alpha,\gamma\ge0$ 且 $\beta>0$。令 $c=1-\sqrt{1-t}$、$m=81\beta/(32c^5)$。尺度 $t$ 下存在使代价最小的设计。对任意合法试算点 $(a,b)$、非负乘子 $\lambda$ 和上述调整后梯度范数的上界 $R$，试算点到该设计的变换坐标欧氏距离至多为
+
+$$
+\frac{R+\sqrt{R^2+4m\lambda(c-b)}}{2m}.
+$$
+
+两个物理深度误差各至多为此值的两倍。
+:::
+
+::: proof
+以尺度依赖曲率代入可行线段上的估计。约束在得到的二次不等式中贡献 $\lambda(c-b)$，物理深度映射的利普希茨常数为二。
+
+完整证明由 Lean 内核检查。
+:::
+
+在单位尺度上，$m=81\beta/32$。取 $t=3/4$ 时，上限为 $1/2$。当试算点达到上限，松弛项为零，物理深度误差界 $2R/m$ 为固定试算点、乘子和 $R$ 时使用单位尺度曲率模数所得误差界的三十二分之一。对权重 $(1,1,0)$，取试算点 $(3383422951/10000000000,1/2)$ 及乘子 $5968430041207/10000000000$。精确代入有理数可得两个调整后偏导的绝对值均不超过 $10^{-6}$。取 $R=3/2000000$，两个物理深度误差各不超过 $1/27000000$。
+
 ## 精确内读数
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
