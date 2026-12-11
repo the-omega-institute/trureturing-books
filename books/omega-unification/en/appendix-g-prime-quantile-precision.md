@@ -897,3 +897,28 @@ The energy is $B=22158001689/5000000000$. Since $6B<27$, the triangle bound give
 On each cell $[a,b]$ of length $h=1/512$, bound $|W''|$ by $M$ using interval Horner evaluation of its polynomial factors. Linear interpolation has error at most $M(v-a)(b-v)/2$. Convexity of the negative part thus bounds its cell integral by the endpoint trapezoid plus $Mh^3/12$. The replay uses rational Taylor bounds for the exponentials and outward rounding on the scale $10^{24}$. It gives the trial cost at most $269654262960917162403479/50000000000000000000000<53931/10000$. [Rational replay](https://github.com/the-omega-institute/trureturing-experiments/blob/5f2bfb31edffc44d50899b6349186879cfa5b9f5/experiments/prime-all-height-bound/verify.py)
 
 Using $2.3154<c<2.3156$ and $3.14159<\pi$ gives $0.16577<C_{\rm all}<0.64043$.
+
+### Positive prime amplitude in finite frequency intervals {#ou-zeta-all-height-positive-tail}
+
+Let $A=c/r$ and take admissible kernels $K_r$ of moment at most $r$ with $\sup_{T\ge1}M_T^m(K_r)/S(r)\to C_{\rm all}$ for either error model $m$. For every fixed $R\ge0$, there is a finite $L>R$ such that
+$$
+\liminf_{r\downarrow0}\frac{1}{S(r)}\sum_{A+R\le\log p<A+L}p^{-1/2}|F_r(\log p)|>0.
+$$
+Here $F_r=\widehat K_r$. In particular $R=1/8$ and $L=52$ give a lower bound $4e^{1/16}/(c\,3840^3)$.
+
+Write $D_r(a)=\int_{|u|>a}|F_r(u)|\,du$ and $H_r(a)=\sum_{\log p\ge a}(\log p)p^{-1}|F_r(\log p)|$. For fixed $R,\omega$ with $\omega>0$, suppose $D_r(A+R)\le16r^2\omega^3$ along a subsequence. The [explicit positivity repair](#ou-zeta-all-height-effective) uses this tail bound with smoothing widths $36\omega$ and $3\omega$. Its estimates apply for independent $R,\omega$ once the tail bound holds. The repaired kernels have moment at most $r$, cutoff at most $A+R+480\omega+o(1)$, and prime amplitude at most $e^{480\omega}P(K_r)+o(S(r))$. The all-height prime-power comparison gives $c^2P(K_r)/S(r)\to G$. Along a further subsequence the repaired cutoff shift tends to $\delta\in[0,R+480\omega]$. Its normalized prime cost multiplied by $c^2$ tends to $e^{\delta/2}J(R_z)$ for controls of energy at most $\delta$. This cost is at least $g(\delta)\ge g(R+480\omega)$.
+
+Consequently, if $e^{-480\omega}g(R+480\omega)>G$, then
+$$
+\liminf_{r\downarrow0}D_r(A+R)/r^2\ge16\omega^3.
+$$
+Such an $\omega$ exists since $g(R)>G$ by strict descent and $g$ is right-continuous. For continuity, scale a real minimizer at budget $B+h$ by $\sqrt{B/(B+h)}$. The pair changes in $L^2\oplus L^2$ by at most $\sqrt{B+h}-\sqrt B$, and its output norm changes by at most $4(2+\sqrt{B+h})$ times this distance. This yields right continuity of the minimum and of $g$, including at $B=0$. For rational $R$, the certified finite-budget and unrestricted enclosures allow a search over rational $\omega$ and increasing accuracy until the strict comparison is verified.
+
+At each fixed offset $L$, the prime-measure comparison gives $H_r(A+L)=D_r(A+L)/2+o(r^2)$. Since $W(a)=e^{a/2}/a$ increases for $a>2$, $H_r(A+L)\le P(K_r)/W(A+L)$, so $\limsup D_r(A+L)/r^2\le (2G/c)e^{-L/2}$. Choose an integer $L>R$ with $12e^{-L/2}\le8\omega^3$, using $G<6$ and $c\ge1$. The Fourier mass between the two cutoffs has lower limit at least $8\omega^3$ after division by $r^2$. Subtract the two prime-measure comparisons and bound the weight ratio below by $W(A+R)$. The normalized prime sum in the displayed interval has lower limit at least $4\omega^3 e^{R/2}/c$. In particular, every vague subsequential limit of these normalized prime-amplitude measures in the coordinate $\log p-A$ has unbounded support to the right. For each threshold, test against a nonnegative compactly supported continuous function above the threshold that is one on the corresponding interval.
+
+For $R=1/8$ and $\omega=1/3840$, the [exact budget curve](#ou-zeta-all-height-budget-transition) gives $e^{-480\omega}g(R+480\omega)=33/4-2\sqrt2>33/4-2(99/70)>5.3931>G$. For $L=52$, $e>27/10$ and $3\cdot3840^3<2(27/10)^{26}$ prove the required exponential comparison.
+
+This also strengthens the arithmetic lower bound. The [nearby-cutoff estimate](#ou-zeta-prime-explicit-prefactor-lower) uses the boundary term at $A-U$ and the integral of $W'H_r$ from $A-U$ to $A$, giving $24\kappa_*$ after normalization and $U\to\infty$. The next interval $[A,A+R]$ contributes at least $(W(A+R)-W(A))H_r(A+R)$. The normalized lower limit of this term is $8\omega^3(e^{R/2}-1)/c$ or greater. Using the explicit $R,\omega$, $c\ge1$, and $\kappa_*\ge\pi/(54c^2)$ yields
+$$
+G\ge24c^2\kappa_*+8c\omega^3(e^{R/2}-1)\ge\frac{4\pi}{9}+\frac{1}{2\cdot3840^3}.
+$$
