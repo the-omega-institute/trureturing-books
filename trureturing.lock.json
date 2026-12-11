@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4b3f050356effa0deca103bc1775121976da1ef2",
-  "pinned_at": "2026-12-10T23:45:19Z",
+  "commit": "2d8dc96be27f2d23d1b9ce4390902e37ceee891c",
+  "pinned_at": "2026-12-11T00:33:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2458,6 +2458,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedTrial.weighted_capped_trial_certificate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedTrial",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedCappedTrial.weighted_capped_trial_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:f03ef1811c4e72763ee22d579a63f1063ef99702b1ea3890dbe36286f72358d2",
+      "line": 143,
+      "signature": "theorem weighted_capped_trial_certificate {α : ℝ} : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty.weighted_moving_scale_penalty": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedMovingScalePenalty",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedMovingScalePenalty.weighted_moving_scale_penalty",
@@ -2847,14 +2860,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedTrialGradient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedTrialGradient.weighted_trial_gradient_certificate",
       "kind": "theorem",
-      "statement_id": "sha256:313614d8d01b0556b959791524681ff8f74d4c55f7aa3a4e710761902fc2ec37",
+      "statement_id": "sha256:15c941933168267afa2a09d91ef6f730dfe007cc118fb9f6b6a6889bb55ad635",
       "line": 224,
-      "signature": "theorem weighted_trial_gradient_certificate {α : ℝ} : let readCost",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem weighted_trial_gradient_certificate {α : ℝ} : let readCost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedVanishingAnchor.weighted_vanishing_anchor_estimates": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedVanishingAnchor",
