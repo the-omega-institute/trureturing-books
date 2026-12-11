@@ -86,6 +86,45 @@ $$
 
 To reproduce the sieve modulus $M$ from §39.11, take the largest power of each odd prime that does not exceed $3\,157\,846$, and multiply these powers. Then $K=M^3/9$ has $13\,667\,536$ binary digits, so $K>2^{13\,667\,535}$. Since $1+2/\delta=131/3<2^6$, the bound for a 10-qubit reader allowing mixed states is less than $2^{6(2^{20}-1)}$. For a 20-qubit reader with pure prefix states, it is less than $2^{6\cdot2^{21}}$. Both are smaller than $K$, so the two kinds of reader need at least **11** and **21** qubits, respectively.
 
+### Why does a finite multiplier table give a uniform click probability? {#robin-one-shot-multiplier-table}
+
+Fix the sieve modulus $M$ from §39.11 and put $\delta=3/64$. For each residue triple $z$ with no zero coordinate, let $X=\prod_{i=0}^2\sin^2(\pi a z_i/M)$ for a uniform multiplier $a$ modulo $M$. We seek a single table of $N=2^{27}$ multipliers whose average exceeds $\delta$ for every such $z$. This direct derivation follows Loning's division by rank. Sample $N$ independent uniform multipliers and bound the probability that the table average fails for any $z$.
+
+An integer vector $v\in[-4,4]^3$ is a short relation if $v\cdot z\equiv0\pmod M$. The rank is the dimension of the span of these vectors over $\mathbb Q$. Put $c_k(h)=(-1)^{|h|}\binom{2k}{k+h}/4^k$, with value zero when $|h|>k$. Expand each $\sin^{2k}(\pi a z_i/M)$ in Fourier coefficients and average over $a$. Only the terms with zero exponent modulo $M$ survive. Thus, for $1\le k\le4$,
+
+$$
+\mathbb E X^k=\sum_{\substack{v\in[-k,k]^3\cap\mathbb Z^3\\v\cdot z\equiv0\pmod M}}\ \prod_{i=0}^2 c_k(v_i).
+$$
+
+**Rank zero.** Only the zero vector contributes, so $\mathbb EX^k=c_k(0)^3$. The fourth-degree Taylor polynomial bounds $e^{-2X}$ from above for $X\ge0$. Substituting the four moments gives $\mathbb E e^{-2X}\le868649/1048576$. Write $\overline X$ for the mean of the $N$ independent samples. The exponential Markov inequality and $\ln u\le u-1$ give $\Pr(\overline X\le\delta)\le\exp[-N(1-868649/1048576-2\delta)]<e^{-0.077N}$. There are at most $M^3$ inputs of this rank.
+
+**Rank one.** Write $\mu=\mathbb EX$ and $\nu=\mathbb EX^2$. If $[-2,2]^3$ contains no nonzero relation, both moments are as in rank zero. Otherwise choose a relation there and divide it by 2 if its coordinates have common divisor 2. The modulus is odd, so the resulting primitive vector is also a relation, and its integer multiples give every relation in this smaller cube. Sign changes and coordinate permutations preserve the moments. A primitive direction supported on just one coordinate would force that residue to vanish. For the other directions the moment formula gives the following values.
+
+| Absolute coordinates of the primitive direction | $\mu$ | $\nu$ |
+| --- | ---: | ---: |
+| No nonzero relation in the smaller cube | $1/8$ | $27/512$ |
+| $(0,1,1)$ | $3/16$ | $105/1024$ |
+| $(0,1,2)$ | $1/8$ | $21/512$ |
+| $(1,1,1)$ | $3/32$ | $45/2048$ |
+| $(1,1,2)$ | $1/8$ | $31/512$ |
+| $(1,2,2)$ | $1/8$ | $13/256$ |
+
+Apply $e^{-sX}\le1-sX+s^2X^2/2$ with $s=(\mu-\delta)/\nu>0$. The exponential Markov inequality gives $\Pr(\overline X\le\delta)\le e^{-N(\mu-\delta)^2/(2\nu)}$. All six exponents have coefficient at least $1/20$. For each of the $9^3-1=728$ nonzero short vectors, choose any coordinate where the coefficient is nonzero and fix the other two coordinates of $z$. The remaining linear congruence has at most four solutions since that coefficient has absolute value at most four. This gives at most $2912M^2$ inputs of rank one.
+
+**Rank at least two.** Choose two independent short relations. Some two-by-two minor $D$ of their coefficient matrix is nonzero with $|D|\le32$. For each choice of the residue outside those two columns, multiply by the adjugate of the selected submatrix to obtain a congruence of the form $Dx=b\pmod M$ for each remaining residue. Each has at most 32 solutions. This gives at most $728^2\cdot32^2 M$ inputs of rank at least two.
+
+For each input, group the first-moment character terms by the number of nonzero frequencies. The result is $\mathbb E X=(1+P/2-Q/4)/8$, where $P$ counts the unordered pairs with $z_i=\pm z_j$ and $Q$ counts the relations $z_0\pm z_1\pm z_2\equiv0\pmod M$. If two different sign choices were valid, their sum or difference would force some $2z_i$ to vanish, so $Q\le1$. If $Q=0$, then $\mathbb E X\ge1/8$. If $Q=1$, then $\mathbb E X\ge3/32$ and $X\le27/64$ for every multiplier. For the latter bound, choose angles in $[0,\pi]$ and use the signs in the relation to write the three absolute sines as $\sin A,\sin B,|\sin(A+B)|$. If $A+B>\pi$, replace $A,B$ by $\pi-A,\pi-B$. The three factors are then sines of the angles of a triangle. Concavity of $\log\sin$ bounds their product by $(\sqrt3/2)^3$. Squaring gives $27/64$, and continuity covers the boundary.
+
+For independent samples in $[0,1]$ with mean at least $p$, the inequality $e^{-su}\le1-u+ue^{-s}$ optimized over $s\ge0$ gives a probability at most $e^{-ND(x\Vert p)}$ that the average is at most $x<p$. Here $D(x\Vert p)=x\ln(x/p)+(1-x)\ln((1-x)/(1-p))$. When $p\le1/2$, the value and first derivative at $p$ vanish, and the second derivative $1/(u(1-u))$ is at least $1/(p(1-p))$ on $[x,p]$. Integration gives $D(x\Vert p)\ge(p-x)^2/(2p(1-p))$. For $Q=0$, use $(x,p)=(3/64,1/8)$ to obtain $25/896$. For $Q=1$, divide $X$ by $27/64$ and use $(x,p)=(1/9,2/9)$ to obtain $1/28$. In either case the failure probability is less than $e^{-0.025N}$.
+
+Finally, $\ln M<0.7\cdot4\,555\,847<0.024N$. The sieve above gives the bit length used here. The sum of failure probabilities over all three classes is at most
+
+$$
+e^{-0.005N}+2912e^{-0.002N}+728^2\cdot32^2\,e^{-0.001N}<1.
+$$
+
+Each exponent has magnitude greater than $40$ and the coefficients sum to less than $2^{30}$. Since $e>2$, this proves the final inequality. So at least one fixed multiplier table works. Prepare its 27-qubit index register in an equal superposition, use the index to control the three phase qubits, and measure the phase qubits to obtain the table average. If any residue vanishes, every multiplier gives zero click probability. The 30-qubit bound concerns persistent memory in an ideal single pass with exact gates. The time to build the table and the gate count for controlled updates are separate resources.
+
 ## Preserving the diagonal readings
 
 For the following manual derivation, each attempt receives at most $n$ independent copies of the **original state** $R$. Joint measurements are allowed. Every attempt must succeed with probability at least $a>0$ at every step and on every input. A rejection can be retried with fresh copies. Different steps have independent preparations and randomness. The instrument knows the step number and retention, and carries no measurement record from one step to the next. The path consists of the accepted outcomes. We compare path distributions by total variation, the supremum of $|\Pr(A)-\widetilde{\Pr}(A)|$ over events $A$.
