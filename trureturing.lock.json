@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ee912dd74c0221eae7c9380238e95c33b335be29",
-  "pinned_at": "2026-12-11T03:37:31Z",
+  "commit": "80ed566698350811cc0b61d86ea60b29a84b9d35",
+  "pinned_at": "2026-12-11T03:50:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2371,6 +2371,19 @@
       "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit.weighted_capped_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedCappedLimit.weighted_capped_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:20ee2536b5c6fc7fe4ff215f10445c889231e2e68db18fffaf28640eb24147cd",
+      "line": 975,
+      "signature": "theorem weighted_capped_curvature_limit {α : ℝ} : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -38850,14 +38863,9 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/FiveByFiveMaximizerOrbit",
       "name": "D5.S3.Quantum.Information.GramGeometry.FiveByFiveMaximizerOrbit.maximal_flat_purity_same_special_orthogonal_orbit",
       "kind": "theorem",
-      "statement_id": "sha256:1e3b7f968abb2d8e923a39151de313822e0650a614bcc9d6d163d809599cc574",
-      "line": 313,
-      "signature": "theorem maximal_flat_purity_same_special_orthogonal_orbit (B C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hC : C.PosSemidef) (hflatB : ∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (hflatC : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (hmaxB : (B ^ 2).trace = (89 : ℝ) / 625) (hmaxC : (C ^ 2).trace = (89 : ℝ) / 625) : ∃ P Q : Matrix (Fin 5) (Fin 5) ℝ, Pᵀ * P = 1 ∧ P.det = 1 ∧ Qᵀ * Q = 1 ∧ Q.det = 1 ∧ B = (P ⊗ₖ Q)ᵀ * C * (P ⊗ₖ Q)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:7afa84752b71785f301af257c8df7b987920ba25bc2ef3d9e06d20422b83e6a3",
+      "line": 317,
+      "signature": "theorem maximal_flat_purity_same_special_orthogonal_orbit (B C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hC : C.PosSemidef) (hflatB : ∀ x y, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (hflatC : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y))) (hmaxB : (B ^ 2).trace = (89 : ℝ) / 625) (hmaxC : (C ^ 2).trace = (89 : ℝ) / 625) : ∃ P Q : Matrix (Fin 5) (Fin 5) ℝ, Pᵀ * P = 1 ∧ P.det = 1 ∧ Qᵀ * Q = 1 ∧ Q.det = 1 ∧ B = (P ⊗ₖ Q)ᵀ * C * (P ⊗ₖ Q)"
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.cycle_realization_iff": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
