@@ -62,3 +62,79 @@ $$
 其余质量均为零，特别是零频原子为零。还可只选对顶点 $q_0$ 与 $-q_0$，在各半周期交替取值，每次翻转时执行三门字 $(1,910,462)$ 或其逆。对二值方波的两个常值区间积分得到共轭频率对的质量 $8/(\pi^2n^2)$，其中 $n\ge1$ 为奇数，其余质量为零。
 
 对基频与周期律作概率混合，所得谱恰为对应谱测度的混合。额外零频质量可以由恒定轨道给出。因此任何允许上述正谐波分解的对称概率测度在此原生模型中均可全局实现。每个具有正混合质量的谐波列必须完整落在目标支撑内。对完整 RH 谱，上述加性必要条件和谐波充分条件仍分别有待判定。
+
+## 沿原生圆弧连续运行的全时域 RH Gram 实现
+
+`ARGUED` 令 $K$ 为完整修正 RH 谱核，$M=K(0)>0$，$U=M-K$。对按解析重数计入的正虚部 $\gamma$，记 $a_\gamma=2/(\gamma^2+1/4)$。完整余弦展开给出 $K(x)=\sum_{\gamma>0}a_\gamma\cos(\gamma x)$ 与 $\sum_{\gamma>0}a_\gamma=M$。
+
+六个零标量高度的原生单位法向量分子依次为
+$$
+i+j,\qquad i+k,\qquad -j+k,\qquad -i-j,\qquad -i-k,\qquad j-k
+$$
+分母均为 $\sqrt2$。循环记为 $q_0,\ldots,q_5$，对应的原始门地址为 $(1,910,462,1,910,462)$。有 $\langle q_0,q_1\rangle=1/2$ 及 $q_{j+2}=q_{j+1}-q_j$。令 $u=q_0$、$v=(2q_1-q_0)/\sqrt3$，得到一对正交归一的纯虚四元数，且
+$$
+q_j=u\cos(j\pi/3)+v\sin(j\pi/3).
+$$
+六条规定短弧由此拼成大圆 $q(\theta)=u\cos\theta+v\sin\theta$ 的六个连续扇区。每段法向角为 $\pi/3$，全程标量高度为零，实际长度为 $\rho_0\pi/3$，其中 $\rho_0=1/\sqrt2-1/2$。符号重放核验了六个原生门端点变换及圆的参数化。
+
+每个样本按质量 $a_\gamma/M$ 抽取一次正虚部 $\Gamma$，并独立抽取模 $2\pi$ 均匀相位 $\Phi$。对每个实站点时刻取连续法向量
+$$
+Q(t)=q(\Phi+\Gamma t).
+$$
+样本沿规定的短弧顺序运行，实际速度恒为 $\rho_0\Gamma$。每个有界时间区间只经过有限个扇区。时间平移后，给定 $\Gamma$ 的相位仍均匀，故轨道律平稳。由正交归一性，$\langle Q(s),Q(t)\rangle=\cos(\Gamma(t-s))$，从而
+$$
+\mathbb E\langle Q(s),Q(t)\rangle=K(t-s)/M
+\qquad(s,t\in\mathbb R).
+$$
+完整谱平移向量的闭线性张成空间与相应 $Q(t)$ 在 $L^2$ 中的闭线性张成空间由该恒等式得到实 Hilbert 等距映射。轨道允许在门弧内部连续观测。六个门顶点确定扇区，观测空间包含整个圆。
+
+任何精确实现这一全时域 Gram 核的常速圆轨道律均具有同样的绝对角速度分布。其余弦变换确定一个有限对称测度，该测度将正角速度质量平分到两个符号，并保留零速质量。由傅里叶变换的唯一性，可再恢复 $[0,\infty)$ 上的原分布。下面的一阶矩公式表明，精确律在任意正跨度 $H$ 上均具有无限期望实际弧长。
+
+## 常速圆轨道的最小期望弧长
+
+设 $[0,\infty)$ 上的角速度律为 $\nu$，记 $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$ 及 $m_1(\nu)=\int\gamma\,d\nu(\gamma)$。取均匀初相位后，以抽得的恒定角速度遍历相同的六个扇区。零速对应恒定轨道。固定跨度 $H>0$ 的期望实际长度为 $H\rho_0m_1(\nu)$，在满足 $\sup_{0\le x\le H}|C_\nu(x)-K(x)/M|\le\delta$ 的律中记其下确界为 $\mathcal L_H(\delta)$。当 $\delta\downarrow0$ 时，记 $D=\log(1/\delta)$，有
+$$
+\mathcal L_H(\delta)
+=\frac{H\rho_0}{2\pi M}\bigl(D+\log D\bigr)^2+O_H(D).
+$$
+因此 $\log^2(1/\delta)$ 的主项系数为 $H\rho_0/(2\pi M)$。
+
+下界使用非负积分恒等式
+$$
+\int_0^\infty\frac{1-\cos y}{y^2}\,dy
+=\int_0^\infty t\left(\int_0^\infty e^{-ty}(1-\cos y)\,dy\right)dt
+=\int_0^\infty\frac{dt}{1+t^2}=\frac{\pi}{2}.
+$$
+由 Tonelli 定理和变量缩放可得如下等式，允许两边同为无穷
+$$
+m_1(\nu)=\frac{2}{\pi}\int_0^\infty\frac{1-C_\nu(x)}{x^2}\,dx.
+$$
+固定 $h_0\in(0,\min(H,1/2)]$。当正容差充分小时取 $b=\delta/D<h_0$。在 $[b,h_0]$ 上有 $1-C_\nu(x)\ge U(x)/M-\delta$。由尖点展开 $U(x)=\frac x2\log(1/x)-c_0x+O(x^2)$，得到
+$$
+m_1(\nu)\ge \frac{\log^2(1/b)}{2\pi M}
+-O_H(\log(1/b))-\frac{2\delta}{\pi b}.
+$$
+此处 $\log(1/b)=D+\log D$、$\delta/b=D$，下界对可行角速度律一致成立。当 $\delta=0$ 时，在 $[b,h_0]$ 上积分再令 $b\downarrow0$，即可得一阶矩无穷。
+
+为证上界，令 $N_+(T)$ 为正虚部不超过 $T$ 的零点数，计入重数。固定版本数学库中的累积 Riemann–von Mangoldt 估计给出
+$$
+N_+(T)=B(T)+O(\log^2T),\qquad
+B(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right).
+$$
+由 $N_+(T)=O(T\log T)$，对 $w(t)=2/(t^2+1/4)$ 作 Stieltjes 分部积分，有
+$$
+R_T=\sum_{\gamma>T}a_\gamma=O(\log T/T).
+$$
+这是因为 $w(t)N_+(t)\to0$，且 $\int_T^\infty |w'(t)|N_+(t)\,dt=O(\log T/T)$。对 $f(t)=2t/(t^2+1/4)$ 作同一分部积分，得到
+$$
+\sum_{\gamma\le T}\gamma a_\gamma
+=\frac{\log^2T}{2\pi}+O(\log T).
+$$
+从固定正下端点积分 $f(t)B'(t)$，其中 $f(t)=2/t+O(t^{-3})$、$B'(t)=\log(t/(2\pi))/(2\pi)$，即可得其主项。累积余项的贡献有界，因为 $f(T)O(\log^2T)=O(\log^2T/T)$ 且 $\int^\infty |f'(t)|\log^2t\,dt<\infty$。$N_+$ 已计入全部解析出现项。
+
+保留 $\gamma\le T$ 的各项目标质量，将被截去的概率 $R_T/M$ 移到零速。所得余弦变换与目标之差非负，而且对任意实数参数至多为 $2R_T/M$。取 $T=A D/\delta$，其中固定常数 $A$ 充分大，即满足所需容差。其一阶矩为
+$$
+\frac{1}{M}\sum_{\gamma\le T}\gamma a_\gamma
+=\frac{(D+\log D)^2}{2\pi M}+O(D),
+$$
+因为 $\log T=D+\log D+\log A$。将匹配的一阶矩上下界乘以 $H\rho_0$，得到所述下确界渐近式。下界只用 $[0,H]$ 内的时差，同一上界构造可在全实线上一致逼近。
