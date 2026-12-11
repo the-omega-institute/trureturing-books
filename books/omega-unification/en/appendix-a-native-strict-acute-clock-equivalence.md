@@ -197,3 +197,147 @@ L(A,C)-L(B,C)\le \rho_0(\psi_2-\psi_1),\qquad
 \cos\psi_1=q/\sqrt{1-c^2},\quad\cos\psi_2=p\cos\psi_1.
 $$
 Here $\psi_i$ are the normalized imaginary-direction distances, whose integrals equal the respective angular speeds. If $\psi_1>0$, the projected strict spherical right-triangle inequality gives $\psi_2-\psi_1<\alpha$; if $\psi_1=0$, the radial weight $\rho(h)<\rho_0$ for $h>0$ makes the length comparison strict. Hence $L(A,C)<L(A,B)+L(B,C)$ in every such prescribed regular waist join. Their additive normal-log readings remain exactly equal.
+
+## Strict subadditivity in the logarithmic clock at a common scalar height
+
+`ARGUED` Suppose all three normal vertices of a prescribed regular minor-arc triangle have scalar height $h$ and the strictly positive overlaps are $p,q,pq$ with $p,q<1$. Then the sum of the two folded actual arc lengths strictly exceeds the direct actual arc length for every such preparation. The claim holds for unequal as well as equal adjacent overlaps.
+
+For two endpoints at height $h$, write the normal angle as $\phi$ and take
+$$
+a=\sin^2(\phi/2),\quad c=h^2,\quad K(a)=-\log(1-2a).
+$$
+For $0<\phi<\pi/2$, regularity means $c/(1-a)<1/2$. On the symmetric normal-angle interval $|t|\le\phi/2$ the height is $H=h\cos t/\sqrt{1-a}$. In the positive half put $\sin t=\sqrt a\,z$, $y=z^2$, $P=c/(1-a)$ and $r=1-P(1-ay)$, with $0\le z\le1$. Using the actual speed formula above, the radial and angular speed magnitudes in the new coordinate are
+$$
+R=\frac{|h|az}{\sqrt{2(1-ay)[1-c-a(1-cy)]}},\qquad
+Q=f(r)\sqrt{1-P}\,\frac{\sqrt a}{\sqrt{1-ay}},\qquad
+f(r)=\frac{\sqrt{r}/\sqrt 2-1/2}{r}.
+$$
+The actual length is $2\int_0^1\sqrt{R^2+Q^2}\,dz$. Wherever $R>0$,
+$$
+\frac{\partial}{\partial a}\log(R/a)
+=\frac12\left(\frac y{1-ay}+\frac{1-cy}{1-c-a(1-cy)}\right)\le\frac1{1-a}.
+$$
+The bracketed expression as a function of $y\in[0,1]$ is convex. At $y=1$ its half equals $1/(1-a)$, and at $y=0$ its half is $1/[2(1-c-a)]\le1/(1-a)$ by regularity. Also $f(r)>0$ and $f_r=(1-\sqrt{r}/\sqrt2)/(2r^2)>0$. As $a$ increases at fixed $y$, the factors $f(r)$ and $\sqrt{1-P}$ are nonincreasing. Consequently
+$$
+\partial_a\log Q\le\frac1{2a}+\frac1{2(1-a)}.
+$$
+On the full regular acute interval $0<a<\min(1/2,1-2h^2)$,
+$$
+a(1-a)K'(a)=\sinh K(a)>K(a).
+$$
+Thus $R/K$ decreases strictly wherever $R>0$, with zero radial speed identically zero when $h=0$ or $z=0$, and $Q/K$ decreases strictly for every $z$. The pointwise normalized Euclidean norm and its integral strictly decrease. In terms of $F_h(K)=L(h,h;e^{-K})$, the ratio $F_h(K)/K$ is strictly decreasing on its entire regular acute domain. With $K_1=-\log p$, $K_2=-\log q$ and $K_d=K_1+K_2$, direct regularity includes the smaller angles. Therefore
+$$
+F_h(K_1)+F_h(K_2)>\frac{K_1+K_2}{K_d}F_h(K_d)=F_h(K_d).
+$$
+At common constant actual spatial speed the coordinate arrival times and proper durations differ strictly even though the additive reset-log readings agree. In particular the canonical scalar mount of the globally compositional native family satisfies this strict actual gap by preservation of the quaternion scalar coordinate under conjugation.
+
+## Complete native obstruction for equal adjacent overlaps
+
+`CERT` For the original 64 signed gates, suppose the two successive gates and the direct gate have the same signed endpoint, adjacent overlaps $0<p=q<1$, direct overlap $d=p^2$, and all three prescribed inverse-Gauss arcs are regular. Then $L(A,B)+L(B,C)>L(A,C)$. The finite non-global obstruction above covers every non-global composition. For the remaining 576 distinct globally compositional triples, use the canonical vertices
+$$
+A=(w,x,y,z),\quad B=(w,z,x,y),\quad C=(w,y,-z,-x).
+$$
+The 64 coincident-pair global compositions are impossible under strict $p=q=d=p^2$. The normalized physical scalar projections after undoing the independent cube mounts exhaust the 24 projective binary octahedral representatives: four coordinate axes, eight $(1,\pm1,\pm1,\pm1)/2$ and twelve $(e_i\pm e_j)/\sqrt2$, $i<j$. We may take $w\ge0$ by simultaneous reversal of the three normals, which preserves actual lengths. The exact difference between adjacent overlaps is $2x(y+z)$. Thus two compactified algebraic branches exhaust equal adjacent overlaps.
+
+On the branch $y+z=0$, strict overlap excludes $y=0$. The ratio $t=x/y$ obeys $p=-2(t+1)/(t^2+3)$, so $t<-1$. Put $r_0=-1/t\in(0,1)$, $D=1+3r_0^2$ and $N=1-2r_0+5r_0^2$. The exhaustive coordinates are
+$$
+p=\frac{2r_0(1-r_0)}D,\quad
+x=-\frac{\sigma\sqrt N}D,\quad
+y=\frac{\sigma r_0\sqrt N}D,\quad
+z=-y,\quad
+w=\frac{\sqrt{r_0}\sqrt{2-r_0+4r_0^2-r_0^3}}D,
+$$
+where $\sigma=\pm1$. Substituting $r_0=u^2$ removes the endpoint square-root singularity on $0\le u\le1$. The exact range $0\le p\le1/3$ and the regular-arc bounds $1/2\le r\le1$, $0\le P\le1$ permit outward intervals to be intersected with these bounds. Starting with sixteen dyadic parameter intervals for each of the 48 sign/mount cases, the interval proof tests whole-cell regularity exclusion and encloses each speed on every normalized normal-angle bin. The maximum number of bins per edge is 512. Squared interval bounds use squared absolute lower and upper bounds even when a ball includes zero. Summing the resulting speed bounds with exact bin widths bounds the integrals, and recursive bisection resolves undecided cells. A positive cell has a strictly positive certified lower bound for the two folded lengths minus the direct length. With 96-bit Arb arithmetic the completed cover has 3028 positive cells, 596 excluded cells and zero unresolved cells. The smallest reported positive per-cell lower bound exceeds $5.35\cdot10^{-6}$.
+
+On the branch $x=0$, unit norm and the overlap equations give
+$$
+w^2=\frac{p(1+p)}2,\quad
+(y+z)^2=(1-p)(1+3p/2),\quad
+(y-z)^2=(1-p)(1-p/2).
+$$
+Put $s=\sqrt{1-p}\in(0,1)$ and $(y,z)=s(Y,Z)$, where
+$$
+Y=\frac{\sigma\sqrt{1+3p/2}+\tau\sqrt{1-p/2}}2,\qquad
+Z=\frac{\sigma\sqrt{1+3p/2}-\tau\sqrt{1-p/2}}2,\qquad \sigma,\tau=\pm1.
+$$
+The signs are independent, $Y^2+Z^2=1+p/2$ and $YZ=p/2$. For a unit-normalized mount $m$, the scalar heights are $a_i=m_0w+sU_i$ with $U_i$ linear combinations of $Y,Z$ determined by the three vertices. For any edge with heights $a,b=a+s\Delta$ and overlap $\chi=1-s^2k$, take $k=1$ on the two folded edges and $k=1+p$ on the direct edge. The normalized chord coordinate $v\in[0,1]$ has denominator $D_c$ given by $D_c^2=1-2s^2kv(1-v)$. Exact differentiation gives
+$$
+H=\frac{a+s\Delta v}{D_c},\qquad
+\frac{H_v}s=\frac{\Delta}{D_c}+\frac{(a+s\Delta v)sk(1-2v)}{D_c^3},\qquad
+\frac{\omega}s=\frac{\sqrt{k(2-s^2k)}}{D_c^2},
+$$
+where $\omega$ is the normal speed. The full height amplitude is $P=a^2+(\Delta+ask)^2/[k(2-s^2k)]$. Hence the actual speed $V_v$ in this chord coordinate obeys
+$$
+\frac{V_v}s=\sqrt{\frac{(H_v/s)^2}{2r}+f(r)^2(1-P)(\omega/s)^2},\qquad r=1-H^2.
+$$
+This expression resolves the common length scale $s$ as all normal arcs shrink.
+
+For the near-cusp mounts $(e_0\pm e_i)/\sqrt2$ write the endpoints in the form $a=(w+su)/\sqrt2$ and $b=(w+su')/\sqrt2$. Since $w^2=(1-s^2)(2-s^2)/2$, the endpoint regularity test uses the exact identity
+$$
+\frac{1-2a^2}{s}=s(3/2-s^2/2-u^2)-2wu .
+$$
+A strictly negative upper bound for this bracket excludes the entire parameter cell for $s>0$. Put $U=u+(u'-u)v$. Rationalization gives the pointwise identities
+$$
+\frac{1-2H^2}s=\frac{s(3/2-s^2/2-2kv(1-v)-U^2)-2wU}{D_c^2},\qquad
+\frac{f(r)}s=\frac{(1-2H^2)/s}{2r(\sqrt{2r}+1)} .
+$$
+When all three height profiles are certified strictly monotone with a common sign, their radial lengths $|\arcsin b-\arcsin a|/\sqrt2$ telescope exactly. Subtracting radial speed pointwise from actual speed then normalizing by $s^3$ gives the angular correction
+$$
+\frac{V_v-|H_v|/\sqrt{2r}}{s^3}
+=\frac{(f(r)/s)^2(1-P)(\omega/s)^2}
+{V_v/s+|H_v/s|/\sqrt{2r}} .
+$$
+The common-sign test is performed on every chord bin before using this formula, and the radial lower bound ensures a positive denominator. When the monotonicity certificate fails the normalized total speed bound is used, with further subdivision as necessary. This avoids cancellation of the exact common radial contribution in cells reaching $s=0$.
+
+The full $[0,1]$ parameter interval is covered for each of all four sign pairs and all 24 mounts. Each bound concerns every regular point in the cell, with outward interval arithmetic, intersections with the exact regular radial and amplitude ranges, and adaptive subdivision. In 112-bit Arb arithmetic the completed cover has 3762 cells positive after normalization by $s$, 60 positive after normalization by $s^3$ and radial telescoping, and 872 regularity-excluded cells, with zero unresolved cells. The minimum reported per-cell lower bounds in the two positive modes exceed $2.09\cdot10^{-6}$ and $0.00617$, respectively. Positivity of the original length gap at every strictly acute required point follows since $s>0$. These normalized bounds also control cells adjacent to the degenerate endpoint, where the unnormalized gap can tend to zero.
+
+The interval proofs were independently replayed in their entirety using `native-global-equal-leg-small-overlap.py` and `native-global-equal-leg-xzero.py`, both with successful exit status and the same counts. The independent analytic and symbolic audit also checked the common-height argument, both parameterizations, the interval rules for squared quantities and regularity exclusion, and the exact cancellation in the cubic mode. The proof is an analytic and outward-interval certificate independent of the frozen RH import. Its strict-gap restriction reduces the unresolved original-gate simultaneous actual/log equality question to global compositions with both unequal adjacent overlaps and unequal scalar heights.
+
+## A certified neighborhood of the single-leg degeneration
+
+`CERT` In the globally compositional family, use homogeneous imaginary coordinates $X=1$, $Y=1+\xi$, $Z=1+\zeta$. Put
+$$
+D=X^2+Y^2+Z^2,\quad A=D-XY-XZ-YZ,\quad B=D+XY+XZ-YZ,\quad C=D-XY+XZ+YZ,
+$$
+$$
+N=A+B-C,\qquad \eta=N/A.
+$$
+The degeneration $A=0$ corresponds to the axis $X=Y=Z$. In this chart
+$$
+A=\xi^2-\xi\zeta+\zeta^2,\qquad B=A+2\xi+2\zeta+4,\qquad N=\xi^2-3\xi\zeta+\zeta^2-2\zeta.
+$$
+For $0<|\xi|\le1/1000$, $\eta\in[1/4,3/4]$, the smaller solution of $N=\eta A$ is
+$$
+\zeta=\xi^2 H_0,\qquad H_0=\frac{2(1-\eta)}{u+\sqrt{u^2-4(1-\eta)^2\xi^2}},\qquad u=2+(3-\eta)\xi.
+$$
+Indeed substitution yields $(1-\eta)\xi^2 H_0^2-uH_0+1-\eta=0$. The rationalized root extends smoothly through $\xi=0$. Let $s=|\xi|$, $\sigma=\operatorname{sgn}(\xi)$, $A_0=1-\xi H_0+(\xi H_0)^2$, $v=\sqrt{\eta/B}$, $w=\sqrt{1-\eta D/B}$, and $k=\eta A_0/B$. Throughout both signed rectangles the denominator and radicand in $H_0$ are strictly positive. Direct rational bounds give $0<H_0<2/5$, $3.998\le B<4.003$, $D<3.003$, $w^2>109/250$, and $3/50<k<1/5$.
+
+The three unit normal vertices are $U=(w,vX,vY,vZ)$, $V=(w,vZ,vX,vY)$, $W=(w,vY,-vZ,-vX)$. Their overlaps are
+$$
+p=U\cdot V=1-s^2k,\qquad q=V\cdot W=1-\eta,\qquad d=U\cdot W=pq.
+$$
+The last identity follows from $d-pq=v^2(N-v^2AB)=0$. Thus the folded and direct arcs have exactly equal additive reset-log clocks. For any of the 24 normalized projective octahedral scalar mounts $m$, write $a=m\cdot U$, $b=m\cdot V$, $c=m\cdot W$. Whenever the first prescribed shortest normal arc is regular and the squared-height maxima on both other arcs are at most $9/20$, the length gap $G=L(a,b;p)+L(b,c;q)-L(a,c;pq)$ is strictly positive in this entire strip.
+
+The short arc uses a normalized chord parameter $z\in[0,1]$. Its endpoint height difference admits the exact factorization
+$$
+\Delta=(b-a)/s=\sigma v\big((m_1-m_3)\xi H_0+m_3-m_2\big).
+$$
+Set $E=1-2s^2kz(1-z)$ and $n(z)=((1-z)U+zV)/\sqrt E$. For its scalar height $h=m\cdot n(z)$,
+$$
+h=\frac{a+s\Delta z}{\sqrt E},\quad \frac{h_z}{s}=\frac{\Delta}{\sqrt E}+\frac{(a+s\Delta z)sk(1-2z)}{E^{3/2}},\quad \frac{\|n_z\|}{s}=\frac{\sqrt{k(2-s^2k)}}{E}.
+$$
+The full squared-height amplitude is $P=a^2+(\Delta+ask)^2/[k(2-s^2k)]$. With $r=1-h^2$ and $f(r)=(\sqrt r/\sqrt2-1/2)/r$, the normalized actual speed is
+$$
+\frac{1}{s}\frac{dL}{dz}=\sqrt{\frac{(h_z/s)^2}{2r}+f(r)^2(1-P)\frac{k(2-s^2k)}{E^2}}.
+$$
+All these formulas extend continuously to the artificial boundary $s=0$. The physical regular short arc has $P\in[0,1]$ and $r\in(1/2,1]$, allowing the interval enclosures to be intersected with $[0,1]$ and $[1/2,1]$. The nonnegative function $f$ increases on $[1/2,1]$. Separate interval bounds on each nonnegative squared component therefore give a lower bound for $L(a,b;p)/s$ by outward integration.
+
+The two long lengths are nearly equal near $s=0$. Their difference can be bounded directly by exact divided differences. Add and subtract $L(a,c;q)$ and apply the fundamental theorem of calculus to the first height along $[a,b]$ and the overlap along $[pq,q]$, using their oriented interpolations. For the partial derivatives with respect to the first height and overlap, this gives
+$$
+G/s\ge L(a,b;p)/s-|\Delta|\sup|L_a|-sqk\sup|L_{\gamma}|.
+$$
+Here $L_a$ is evaluated on the segment between $(a,c;q)$ and $(b,c;q)$, and $L_{\gamma}$ on the segment between $(a,c;pq)$ and $(a,c;q)$. For a general triple $(a,b;\gamma)$ set $\phi=\arccos\gamma$, $K=(b-a\gamma)/\sqrt{1-\gamma^2}$, $P=a^2+K^2$, and $t=\phi z$. The speed formula is $V^2=J^2/(2r)+f(r)^2(1-P)$ where $h=a\cos t+K\sin t$, $J=-a\sin t+K\cos t$. For the first-height derivative use $a'=1$, $K'=-\gamma/\sqrt{1-\gamma^2}$, $\phi'=0$. For the overlap derivative use $a'=0$, $K'=-a/\sqrt{1-\gamma^2}+K\gamma/(1-\gamma^2)$ and $\phi'=-1/\sqrt{1-\gamma^2}$. The remaining derivatives are the normalized-angle derivatives of the length functional used earlier in this appendix, including $t'=\phi'z$. Integrating $(\phi V)'$ gives the length derivative. On each virtual interpolation box every angle bin is checked for both $r>1/2$ and $V^2>0$, with no clipping of $P$. This certifies the real smooth length expression and justifies these derivative integrals and divided differences over the entire required interpolation.
+
+The interval replay `native-global-one-leg-strip.py 1/1000` uses `native-global-equal-leg-xzero.py` for the physical short-arc enclosure. It starts with 768 exact rational boxes covering both $\sigma$ signs, all 24 mounts, and sixteen $\eta$ intervals of width $1/32$. A box is excluded only by a guaranteed first-arc regularity violation or a guaranteed violation of the stated long-arc height band. The latter uses a squared endpoint height or the interior-maximum test $(b-a\gamma)(a-b\gamma)>0$ together with $P>9/20$. Remaining boxes use the normalized speed and derivative bounds above. The Arb precision is 112 bits, with 128 to 512 equal integration bins in $z$. Any unresolved regularity of the virtual arcs or failure to certify the positive lower bound triggers exact rational subdivision. The cover terminates with 698 strictly positive leaves, 280 excluded leaves and zero unresolved leaves. The smallest reported lower-bound ball for $G/s$ is $0.0000136683500302142824430255515917\pm6.31\times10^{-35}$. An independent replay of the same source confirms these counts. Since $s>0$ in the strict domain, the gap is positive for every allowed point.
+
+The same result holds on the reversed image of the strip at the other degenerating axis $X=-Y=-Z$. On the imaginary coordinates let $P_1(X,Y,Z)=(Z,X,Y)$, $Q_1(X,Y,Z)=(Y,-Z,-X)$ and $S(X,Y,Z)=(Z,-Y,X)$. Direct multiplication gives $P_1SQ_1=SP_1$ and $Q_1SQ_1=S$. The map $SQ_1:(X,Y,Z)\mapsto(-X,Z,Y)$ therefore sends the vertices to $SW,SV,SU$, with $S$ acting trivially on the scalar coordinate. Transforming the mount by the same proper cube rotation permutes the 24 projective choices, swaps $p,q$, reverses the respective heights and preserves the folded-minus-direct gap. This closes explicit finite neighborhoods of the single-leg degenerations with the stated overlap and height guards. The remaining global unequal-overlap domain requires further proof.
