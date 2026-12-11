@@ -69,7 +69,7 @@ $$
 At $p=4/5$, choose $C=3Q/2$, which leaves failure Gram $3P/5$. For $C=zz^*$, test $R$ in a nonzero direction perpendicular to both $v$ and $z$ to get $3/4-9p/8\ge0$. At $p=2/3$ the failure Gram is $3P/4+zz^*/12$. Below either endpoint, take the convex combination of the endpoint residual and $A$. The full proof is checked by the Lean kernel.
 :::
 
-A one-dimensional auxiliary space in the success sector gives probability at most $2/3$, even when the labels can carry arbitrary complex phases. A two-dimensional auxiliary space attains $4/5$. For example, the auxiliary states $(1,\omega^{2j})/\sqrt2$ have Gram matrix $3Q/2$. Substituting these inputs and targets into the linear program of Dunjko and Andersson (2012, [§3.1](https://arxiv.org/pdf/1206.5093v1#page=7)) also gives the unrestricted value $4/5$.[^trine-symmetric-program]
+A one-dimensional auxiliary space in the success sector gives probability at most $2/3$, even when the labels can carry arbitrary complex phases. A two-dimensional auxiliary space attains $4/5$. For example, the auxiliary states $(1,\omega^{2j})/\sqrt2$ have Gram matrix $3Q/2$. Inserting the input and target Gram spectra into the linear program of Dunjko and Andersson (2012, [§3.1, Eqs. (9)–(12)](https://arxiv.org/pdf/1206.5093v1#page=8)) also gives the unrestricted value $4/5$ when the convolution uses the normalization in Eq. (9).[^trine-symmetric-program]
 
 Universal approximate cloning gives an output for every pure input. Fidelity measures the accuracy of the copies.
 
