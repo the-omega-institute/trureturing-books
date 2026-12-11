@@ -278,6 +278,24 @@ $$
 完整证明已经 Lean 内核核验。
 :::
 
+#### 仅外权为正时的精确系数
+
+::: {.theorem #thm-app-m-nyman-pure-outer-curvature-limit title="纯外权系数在延拓边界上取得" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit.pure_outer_curvature_limit"}
+令 $\alpha=\beta=0$，固定 $\gamma>0$。对 $0<c\le1$，令 $m(c)$ 为使 $F(a,b)-m(a^2+b^2)/2$ 在 $0<a<b\le c$ 上凸的实数 $m$ 的上确界。则
+$$
+\lim_{c\downarrow0} c^5m(c)=\gamma(7-\sqrt{41})
+$$
+极限代价 $G(u,v)=\gamma/[v^2(v-u)]$ 在延拓域 $0\le u<v\le1$ 与欧氏单位方向上的最小方向曲率为 $\gamma(7-\sqrt{41})$，且在 $(0,1)$ 的某个单位方向取得。延拓域中的其余深度对在每个单位方向上都给出严格更大的值。沿 $v=1$ 和 $u\downarrow0$ 的合法深度对可逼近原域 $0<u<v\le1$ 上的下确界。
+:::
+
+::: proof
+在 $0<v\le1$ 时，归一化代价 $c^3 F(cu,cv)$ 在 $u=0$ 处有光滑延拓。对 $0\le c\le1$，其单位方向 Hessian 有一致下界 $3\gamma/[8v^2(v-u)]$。固定一个边界试点即可给出最小值的上界。下界将最小点限制在同一个远离 $u=v$ 的紧集上，由连续性可交换极限与最小值。Hessian 判据与由合法深度逼近的连续性表明，当 $c>0$ 时延拓域的最小值等于 $c^5 m(c)$。
+
+在 $c=0$ 时，Hessian 随 $v$ 按 $v^{-5}$ 缩放。相对间隔 $(v-u)/v=1$ 时，提出 $\gamma$ 后的归一化矩阵为 $\left(\begin{smallmatrix}2&-4\\-4&12\end{smallmatrix}\right)$。用平方和比较二次型可知，缩小相对间隔会在每个单位方向上严格增加曲率。相对间隔为一时的较小特征值是 $7-\sqrt{41}>0$，所以 $v<1$ 也会严格增加曲率。
+
+完整证明经 Lean 内核核验。
+:::
+
 ### 仅锚点读数有公差
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="精确下确界与节点合并深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
