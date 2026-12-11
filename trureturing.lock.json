@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9e3cfacc132fe761e27f2fb7ab56280a151de1f1",
-  "pinned_at": "2026-12-11T04:27:17Z",
+  "commit": "5f271116a0ea701b73841f45f9915e7999bea836",
+  "pinned_at": "2026-12-11T05:02:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2371,6 +2371,19 @@
       "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureInnerCurvatureLimit.pure_inner_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:69ac36e2fe1e9a15e39b8286ee5081cd82ce76f6344d72390278822a1ef2f579",
+      "line": 458,
+      "signature": "theorem pure_inner_curvature_limit : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
