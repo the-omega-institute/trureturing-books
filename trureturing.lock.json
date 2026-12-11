@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ea34047515347b2bc7ccdbeba931d9dfad0306e0",
-  "pinned_at": "2026-12-11T02:18:27Z",
+  "commit": "bfc0cb954a3451ada55a1d08a9ff39810aa84eee",
+  "pinned_at": "2026-12-11T03:05:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19241,6 +19241,58 @@
       "statement_id": "sha256:36cf192773754ef5a611c038a479bb0a47c6a44c22df7afff008478ef0c78d03",
       "line": 880,
       "signature": "theorem largest_eigenvalue_from_six_readings_swapped (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (t : ℝ) (ht : 0 < t) (ht1 : t < 1) (hx : 0 < coarseMass ρ 0) (hy : 0 < coarseMass ρ 1) (hz : 0 < coarseMass ρ 2) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.base_link_order_two": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.base_link_order_two",
+      "kind": "theorem",
+      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "line": 271,
+      "signature": "theorem base_link_order_two (v : Vertex) (s : Signs) : let start",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.card_evenFrame": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.card_evenFrame",
+      "kind": "theorem",
+      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "line": 220,
+      "signature": "theorem card_evenFrame : Fintype.card EvenFrame = 24",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.closed_frames_iff_even": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.closed_frames_iff_even",
+      "kind": "theorem",
+      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "line": 161,
+      "signature": "theorem closed_frames_iff_even (p : Equiv.Perm Corner) (t : Signs) : (∃ path : List Edge, ∀ s, baseFollow 0 s path = some (0,signedPerm p t s)) ↔ parity t = false",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.tetrahedralEquiv_compose": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.tetrahedralEquiv_compose",
+      "kind": "theorem",
+      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "line": 235,
+      "signature": "theorem tetrahedralEquiv_compose (first next : EvenFrame) : tetrahedralEquiv (compose first next) = (tetrahedralEquiv first).trans (tetrahedralEquiv next)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
