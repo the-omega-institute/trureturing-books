@@ -145,6 +145,83 @@ P-P_*=(1+o(1))\frac{\Delta(\alpha+\beta)}{8\Sigma},
 $$
 求此极限时，结合 $\gamma\sim\sqrt{\alpha^2+\beta^2}$、$\sqrt{\alpha^2+\beta^2}\ge(\alpha+\beta)/\sqrt2$ 以及熵上界即可。等长区间 $t=s=H$ 达到极限常数。
 
+### 指定正则高度时到直角拼接的弧长距离
+
+`ARGUED` 使用完整 RH 谱重叠 $p,q,d$，设 $(\alpha,\beta,\gamma)=(\arccos p,\arccos q,\arccos d)$。指定三个站点的标量高度 $(a,b,c)$，均在正则带的固定紧子集内。记
+$$
+\Delta=d-pq,\qquad \kappa=\frac{\Delta}{\sin\alpha\sin\beta},\qquad
+r=1-b^2,\qquad u=\frac{a-pb}{\sin\alpha},\qquad v=\frac{c-qb}{\sin\beta}.
+$$
+谱三角形在这些高度上可实现，当且仅当 $u^2-2\kappa uv+v^2\le r(1-\kappa^2)$。事实上，两端法向量去掉中间法向量的分量后，其单位残差内积为 $\kappa$，高度分别为 $u,v$。由两残差的 Gram 矩阵可算出高度轴在其张成空间上的投影模平方为 $(u^2-2\kappa uv+v^2)/(1-\kappa^2)$。加上中间法向量贡献的 $b^2$ 后，该量必须至多为一。满足此条件时，可用第四个正交方向补足高度轴。直角拼接的两残差正交，故修正后的条件为 $u'^2+v'^2\le r$。
+
+设 $Q=u^2+v^2$、$S=u^2/\alpha+v^2/\beta$，并记
+$$
+B=\frac{\Delta}{\alpha+\beta+\gamma},\qquad
+R=\frac{(Q-r)_+}{S},\qquad U=\max(B,R).
+$$
+当 $S=0$ 时取 $R=0$。令 $E$ 表示保持端点高度的正则锐角直角拼接中，三条实际弧长改变量最大值的最小值。对紧正则带中的所有可实现高度，以及任意比例的充分短正谱区间，有一致估计 $E\asymp U$。
+
+首项由线性规划给出。对三对有序端点高度 $(h_i,k_i)=(a,b),(b,c),(a,c)$ 与相应角度 $\theta_i=\alpha,\beta,\gamma$，令
+$$
+\rho_b=\frac1{\sqrt2}-\frac1{2\sqrt r},\qquad
+g_i=\frac{\rho_b^2}{\sqrt{\rho_b^2+(1/2-\rho_b^2)(k_i-h_i)^2/(r\theta_i^2)}} .
+$$
+有一致的 $E=E_{\rm lin}+o(U)$，其中 $E_{\rm lin}$ 是对折弧角修正量 $x,y$ 求以下最小值
+$$
+\min_{\,2u^2x/\alpha+2v^2y/\beta\ge Q-r}
+\max\left\{g_1|x|,\ g_2|y|,\
+g_3\frac{|\Delta+q\sin\alpha\,x+p\sin\beta\,y|}{\sin\gamma}\right\}.
+$$
+
+尖点估计给出 $\kappa=o(1)$、$\gamma\sim\sqrt{\alpha^2+\beta^2}$ 和 $B=o(\min(\alpha,\beta))$，均一致成立。由 $\Delta<\min(1-p,1-q)$ 还有 $\kappa=O(\min(\alpha,\beta)/\max(\alpha,\beta))$。谱实现条件给出 $(Q-r)_+\le 2\kappa|uv|$，而 $2|uv|\le S\sqrt{\alpha\beta}$，故 $R\le\kappa\sqrt{\alpha\beta}=o(\min(\alpha,\beta))$。
+
+角度作 $O(U)$ 的改动时，第一残差满足精确公式
+$$
+u(\alpha+x)=u\frac{\sin\alpha}{\sin(\alpha+x)}
++b\frac{\cos\alpha-\cos(\alpha+x)}{\sin(\alpha+x)}.
+$$
+第二残差有相同公式。第一项中的正弦比为 $1-x/\alpha+o(|x|/\alpha)$，第二项为 $O(|x|)$。于是 $Q'-Q=-2u^2x/\alpha-2v^2y/\beta+o(US)+O(U)$。将直角关系 $\cos(\gamma+z)=\cos(\alpha+x)\cos(\beta+y)$ 展开，得到直弧角修正量 $z=(\Delta+q\sin\alpha\,x+p\sin\beta\,y)/\sin\gamma+o(U)$。因为 $U=o(\min(\alpha,\beta))$ 且 $\gamma\asymp\alpha+\beta$，余项 $O(U^2/\sin\gamma)$ 为 $o(U)$。
+
+对高度为 $h,k$、开角为 $\theta$ 的短弧，以 $z\in[0,1]$ 作归一化法向角参数。大圆插值高度为 $[h\sin((1-z)\theta)+k\sin(z\theta)]/\sin\theta$。其高度与线性插值相差 $O(\theta^2)$，在法向角时间中的导数为 $(k-h)/\theta+O(\theta)$。固定端点后，高度对 $\theta$ 的偏导是 $O(\theta)$，而 $\theta\partial_\theta\dot h=-(k-h)/\theta+O(\theta)$。将这些式子代入之前的逆 Gauss 速度公式并对 $\theta\int_0^1 V\,dz$ 求导，速度和 $\theta\partial_\theta V$ 中的主项坡度平方相消，得到 $dL_i/d\theta_i=g_i+o(1)$。由于速度在紧正则带内有正下界，且所有端点高度差为 $O(\alpha+\beta+\gamma)$，该式在原始角度的 $O(U)$ 邻域内一致。
+
+若 $Q\le r$，保留两段折弧，仅修正直弧即可用 $O(B)$ 的代价实现直角关系。若 $Q>r$，则 $S\ge r/\max(\alpha,\beta)$。同时增大两折弧角 $R$ 使 $Q$ 减少 $(2+o(1))RS$，得到代价 $O(U)$ 的可行拼接。反过来，代价为 $e=O(U)$ 的候选，其弧长趋于零。任一弧从端点出发，至少一段固定长度的法向角区间内仍在较大的紧正则带中，或在此之前终止。由于该区间速度有正下界，候选开角也必趋于零。由长度的正导数下界，候选角度与原角度之差为 $O(e)$。直角关系给出 $\Delta\lesssim e(\alpha+\beta+\gamma)$。当 $Q>r$ 时，按实际扰动大小 $O(e)$ 展开残差公式，得到 $Q-r\lesssim eS$。故 $E\asymp U$。
+
+线性规划也有 $O(U)$ 的可行候选，可在 $Q>r$ 时取 $(R,R)$，其余取 $(0,0)$。对任一代价 $O(U)$ 的候选，精确约束与线性约束相差 $o(US)+O(U)$。若 $Q\ge r/2$，则 $S$ 一致趋于无穷大，可将两个角同时增加 $o(U)$，在精确和线性可行集之间转换。若 $Q<r/2$，两约束均有余量。目标函数的改变量为 $o(U)$，故得到首项公式。若 $r-Q$ 有固定正下界，线性约束不活跃，最优三项长度修正的符号为 $(-,-,+)$，且
+$$
+E\sim\frac{\Delta}{\sin\gamma/g_3+q\sin\alpha/g_1+p\sin\beta/g_2}.
+$$
+
+第二尺度可超过第一尺度任意倍。沿 $\alpha/\beta=\xi\to0$ 的区间对，令 $U_1=\sqrt\xi$、$U_2=\sqrt{1-\xi}$、$F=1+\kappa U_1U_2$，并指定 $b=0$、$a=\sqrt F\,U_1\sin\alpha$、$c=\sqrt F\,U_2\sin\beta$。这些高度都趋于零。由 $\kappa=O(\xi)$ 和 $U_1U_2\sim\sqrt\xi$，得 $F(1-2\kappa U_1U_2)<1-\kappa^2$，故谱构型虚部满秩。此时 $Q=F$、$S=F(2-\xi)/\beta$，从而 $R\sim\kappa\sqrt{\alpha\beta}/2$，而 $B\sim\kappa\alpha/2$。
+
+### 等长谱区间的精确切换
+
+取 $t=s$、$\alpha=\beta=\theta$，并指定 $b=0$、$a=c=\sin\theta\sqrt{(1+\lambda\kappa)/2}$，其中 $\lambda\le1$ 有界。谱三角形可实现，且当 $\lambda<1$ 时虚部满秩。令 $G(x)=\arccos(\cos^2 x)$，记高度 $(0,a)$ 与开角 $x$ 的实际弧长为 $A(x)$，高度 $(a,a)$ 与开角 $y$ 的实际弧长为 $J(y)$。在 $(G^{-1}(\gamma),\theta)$ 内存在唯一 $x_*$ 使
+$$
+A(\theta)-A(x_*)=J(G(x_*))-J(\gamma).
+$$
+在区间下端右侧为零，在上端左侧为零，两弧长函数均严格递增。该区间内折弧可实现，因为 $G^{-1}(\gamma)\sim\theta>\arcsin a\sim\theta/\sqrt2$。若某候选的弧长误差小于这个平衡值，则两折弧角均须大于 $x_*$，直弧角须小于 $G(x_*)$，与余弦乘积关系矛盾。可行时，此平衡角即给出唯一最优角度三元组。
+
+记 $x_{\min}=\arcsin\sqrt{2a^2}$。任一可行锐角直角拼接的折弧角 $x,y$ 须满足 $a^2/\sin^2x+a^2/\sin^2y\le1$。写 $X=\sin^2x$、$Y=\sin^2y$，于是 $X+Y\ge4a^2$ 且 $(1-X)(1-Y)\le(1-2a^2)^2$。故最小可行直弧角为 $G(x_{\min})$，仅由 $x=y=x_{\min}$ 达到。当 $x_*<x_{\min}\le\theta$ 时，由单调性和 $x_*$ 的平衡式，直弧在 $x_{\min}$ 处的增量大于折弧减量。当 $x_{\min}>\theta$ 时，直弧增量在 $\theta$ 处已为正。它对等长折弧角的导数趋于 $\sqrt2\,\rho_0$，而折弧增量的导数趋于 $g_0=\rho_0^2/\sqrt{(\rho_0^2+1/2)/2}<\rho_0$，其中 $\rho_0=1/\sqrt2-1/2$。因此在此情形直弧增量也占主导。两折弧的精确最优角度均为 $x_{\rm opt}=\max(x_*,x_{\min})$，误差为 $E=J(G(x_{\rm opt}))-J(\gamma)$。
+
+对余弦差 $\Delta=\kappa\sin^2\theta$ 使用中值定理，得 $G(\theta)-\gamma\sim\kappa\theta/\sqrt2$。由局部弧长导数得 $(g_0+\sqrt2\rho_0)(\theta-x_*)\sim\rho_0\kappa\theta/\sqrt2$。此外 $x_{\min}-\theta=(\lambda/2+o(1))\kappa\theta$。有限尺度的切换点为 $(\sin^2 x_*/\sin^2\theta-1)/\kappa$，极限阈值为 $\lambda_*=-2/(2+\sqrt2g_0/\rho_0)$。最优误差满足
+$$
+\frac{E}{\kappa\theta}
+=\frac{\rho_0}{\sqrt2}\max\left\{\frac{g_0}{g_0+\sqrt2\rho_0},1+\lambda\right\}+o(1).
+$$
+当最小可行直弧角约束起作用时，拟合三点的虚部 Gram 矩阵秩为二。
+
+取正虚部定向时，谱三点和拟合三点的体积分别为
+$$
+D=\sin^2\theta\sqrt{(1-\lambda)\kappa(1-\kappa)},\qquad
+D_*=\sin x_{\rm opt}\sqrt{\sin^2x_{\rm opt}-2a^2}.
+$$
+用虚部单位方向作 Bloch 向量，比较校准至 $\pi/2$ 的端口读数。两次实验的虚部模长乘积和 Bargmann 模均趋于一。因此对固定的 $\lambda<1$，端口概率差为
+$$
+\frac{\theta^2\sqrt\kappa}{8}
+\left(\sqrt{1-\lambda}-\sqrt{(\lambda_*-\lambda)_+}+o(1)\right).
+$$
+括号中首项系数为正。当 $t=s=H$ 时，在该切换附近的端口概率差为 $H\sqrt{\log(1/H)}$ 量级。
+
 ## 短区间完整 RH 谱 Gram 三元组的精确原生实现
 
 `ARGUED` 使用完整 RH 谱平移定理中的 $K$、$M$ 及三个重叠 $p=K(t)/M$、$q=K(s)/M$、$d=K(t+s)/M$。对一切充分短的严格正区间对 $t,s$，可由同一套全局复合的两字原生门及对应直达门精确实现完整谱三顶点 Gram 矩阵。初始准备随 $(t,s)$ 变化。在规范族内，按独立标量符号及整体虚部符号取商后恰有两个准备，两者均允许使用同一个正则物理配准。结论对任意悬殊的正区间长度一致成立。
