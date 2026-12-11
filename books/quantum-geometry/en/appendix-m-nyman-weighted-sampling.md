@@ -223,6 +223,28 @@ Set $\beta=0$, with $\alpha>0$ and $\gamma>0$. For every $0<t\le1$, the original
 In the transformed coordinates above, the normalized cost is bounded below by $3\alpha/(4a)$ and by $3\gamma/[4(b-a)]$. The anchor term keeps each sublevel set away from zero inner depth, and the outer term keeps it away from collision. A sublevel through any feasible point lies in a compact subset of the legal triangle, so the minimum is attained. The denominator of the outer term contains $b$ and $b-a$. Together they determine $(a,b)$, so their negative logarithms supply strict convexity along every nonconstant segment. The same nested triangles then give the exact depth cap. The radial comparison at scale $1/2$ puts the optimum at the outer cap there, so $v_*\ge1/2$. The scale-one endpoint comparison uses strict decrease of the anchor contribution when $\gamma\ge\alpha$, and an improvement into the interior when $\gamma<\alpha$.
 :::
 
+### The limiting coefficient of the optimal curvature
+
+::: {.theorem #thm-app-m-nyman-capped-curvature-limit title="The optimal curvature has an attained limiting coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit.weighted_capped_curvature_limit"}
+Fix $\alpha,\gamma\ge0$ and $\beta>0$. For $0<c\le1$, let $m(c)$ be the supremum of the real $m$ for which $F(a,b)-m(a^2+b^2)/2$ is convex on $0<a<b\le c$. Then $c^5m(c)$ converges as $c\downarrow0$ to a positive limit. The limit is the attained minimum
+$$
+\min_{0<u<1,\,\|h\|_2=1}D^2G(u,1)[h,h],
+\qquad
+G(u,v)=\alpha\left(\frac1{u^2v}+\frac1{uv^2}\right)
+       +\frac{\beta}{u^2(v-u)}+\frac{\gamma}{v^2(v-u)}.
+$$
+
+For every $0<u<v<1$ and $\|h\|_2=1$, the value $D^2G(u,v)[h,h]$ is strictly greater than the minimum.
+:::
+
+::: proof
+For $0<c\le1$, write $G_c(u,v)=c^3 F(cu,cv)$ on $0<u<v\le1$. This rational family extends smoothly to $c=0$ with value $G$. Its directional second derivatives converge locally uniformly to those of $G$. For a unit direction the positive inner-weight term gives the lower bound $3\beta/[8u^2(v-u)]$, uniformly for $0\le c\le1$. A fixed interior point supplies a bounded comparison value. All minima therefore lie in one compact set separated from $u=0$ and $u=v$, where uniform convergence permits taking the limit of the minima. The Hessian criterion, extended to the cap edge by continuity, identifies the minimum for $c>0$ with $c^5m(c)$. Since $G$ has degree $-3$, its directional second derivative at $(u,v)$ is $v^{-5}$ times the value at $(u/v,1)$ in the same direction. Positivity makes this value strictly greater if $v<1$, so every minimizing depth pair lies on $v=1$.
+
+The Hessian criterion on open convex domains is given in Boyd and Vandenberghe, *Convex Optimization*, §3.1.4. The full proof is checked by the Lean kernel. [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=85)
+:::
+
+For fixed weights, the formula reduces the coefficient to a one-variable minimization of the smaller Hessian eigenvalue along the cap edge.
+
 ### Only the anchor reading has uncertainty
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Exact infimum and limiting collision depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
