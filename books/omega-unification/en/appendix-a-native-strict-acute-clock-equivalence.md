@@ -626,3 +626,87 @@ The denominator guard can be enlarged to $1/500$ by using the smaller-root equat
 $$A=X^2\xi^2(1-\xi H+\xi^2H^2)\ge(117/125)^2(479/500)\xi^2.$$
 
 If $|\xi|>1/20$, the right side exceeds $6557031/3125000000>1/500$, a contradiction. Hence the smaller-root strip covers every strict regular preparation with $0<A\le1/500$, and reversal covers $0<B\le1/500$. The remaining denominator guard can be strengthened to $A,B\ge1/500$.
+
+## Complete native global right-join certificate for moderate overlaps
+
+`CERT` Every strictly regular configuration in the globally compositional native family with
+$$
+p,q\in[1/4,3/4],\qquad d=pq
+$$
+has positive folded-minus-direct actual length gap $G=L(a,b;p)+L(b,c;q)-L(a,c;pq)>0$ for all 24 projective scalar mounts. The certificate includes every real preparation satisfying these conditions and both endpoints of the overlap guards. In particular the actual-length equality cannot coincide with the additive logarithmic clock equality in this region.
+
+### Exact projective coverage
+
+The canonical imaginary coordinate maps are $P(X,Y,Z)=(Z,X,Y)$ and $Q(X,Y,Z)=(Y,-Z,-X)$. Write
+$$
+D=X^2+Y^2+Z^2,\quad A=D-XY-XZ-YZ,\quad B=D+XY+XZ-YZ,
+$$
+$$
+C=D-XY+XZ+YZ,\qquad N=A+B-C.
+$$
+For the three unit vertices $(w,v)$, $(w,Pv)$ and $(w,Qv)$, put $v=\lambda(X,Y,Z)$. Their adjacent overlaps are $1-\lambda^2A,1-\lambda^2B$ and the direct overlap is $1-\lambda^2C$. The strict equation $d=pq$ gives
+$$
+\lambda^2=N/(AB),\qquad w^2=1-DN/(AB),\qquad p=1-N/B,\qquad q=1-N/A.
+$$
+A common antipodal change of all vertices permits $w\ge0$. Negating all three imaginary reference coordinates maps the mount $(m_0,\mathbf m)$ to $(m_0,-\mathbf m)$ modulo its overall sign. The mount set is invariant under this transformation, and overall scalar-height negation preserves the actual-speed formula. Consequently one of the three dominant-coordinate charts has its dominant coordinate $+1$ and the other two coordinates in $[-1,1]$.
+
+The reversal uses $S(X,Y,Z)=(Z,-Y,X)$, a proper signed orthogonal permutation, and $T=SQ$, so that $T(X,Y,Z)=(-X,Z,Y)$, $PT=SP$, $QT=S$. Applying $T$ to the reference direction sends the three canonical vertices to the images under $S$ of their reversed list. The identities $A(T)=B$, $B(T)=A$ and $N(T)=N$ preserve the scale and the scalar coordinate, exchange $p,q$ and fix $d$. The mount transformation $(m_0,\mathbf m)\mapsto(m_0,S\mathbf m)$ permutes the 24 projective mounts. The scalar heights follow the same reversal up to overall sign, which preserves regularity and $G$. In particular the chart $Z=1$ is covered by the chart $Y=1$. On $X=1$, composing $T$ with imaginary negation gives $(1,Y,Z)\mapsto(1,-Z,-Y)$, so it suffices to cover $Y+Z\ge0$. All map identities and finite mount closures have been independently verified with exact arithmetic.
+
+Divide the squares of the two required charts into closed rational cells of width $1/16$ in each variable. The chart $X=1$ keeps every cell whose maximum $Y+Z$ is nonnegative, giving 559 cells. The chart $Y=1$ uses all 1024 cells. Every cell includes all four coordinate-axis mounts, eight half-coordinate sign mounts and twelve equal-coordinate pair mounts, for a total of 24. Any undecided cell is exactly bisected along a longest coordinate interval. Both children are closed and their union is the parent, so chart seams, shared cell boundaries and overlap endpoints remain covered.
+
+### Guarded enclosures
+
+Each valid point has $N/A,N/B\in[1/4,3/4]$. Since $A+B=2(D-YZ)\ge D\ge1$ and $1/3\le A/B\le3$, we have $\min(A,B)\ge D/4\ge1/4$. The identities
+$$
+A=\tfrac12(3D-(X+Y+Z)^2),\qquad B=\tfrac12(3D-(-X+Y+Z)^2)
+$$
+give $A,B\le9/2$, and hence $1/16\le N\le27/8$. The implementation clips the intervals for $A,B,N$ to these exact closed bounds. It independently encloses both expressions for each overlap using
+$$
+B-N=2Z(X+Y),\qquad A-N=2Y(Z-X),
+$$
+and intersects their ranges with the closed guard. An empty intersection excludes the whole cell. The unit-normal condition is $AB\ge DN$. The code excludes a cell when the interval test certifies $AB<DN$ throughout, and otherwise encloses $w$ by an outward nonnegative square root of $1-DN/(AB)$ clipped to $[0,1]$. These necessary constraints retain every physical tuple in the moderate guard.
+
+### Actual speed and interval integration
+
+For a minor normal arc with endpoint heights $a_0,b_0$, overlap $o$ and angle $\phi=\arccos o$, put
+$$
+k=\frac{b_0-a_0o}{\sqrt{1-o^2}},\quad H=a_0\cos t+k\sin t,\quad J=-a_0\sin t+k\cos t,
+$$
+$$
+P_0=H^2+J^2,\qquad r=1-H^2,\qquad t\in[0,\phi].
+$$
+Here $H^2<1/2$ on a strict regular arc and $P_0\le1$ for the scalar projection of a unit normal plane. Write
+$$
+f(r)=\frac{\sqrt r/\sqrt2-1/2}{r},\quad \rho(r)=\frac1{\sqrt2}-\frac1{2\sqrt r},\quad g(r)=\frac{\sqrt{\sqrt r/\sqrt2-1/4}}r.
+$$
+The actual metric speed obeys the exact identities
+$$
+V^2=\frac{J^2}{2r}+(1-P_0)f(r)^2=\rho(r)^2+J^2g(r)^2=\tfrac12-(1-P_0)g(r)^2.
+$$
+These use $\rho^2+rg^2=1/2$ and $J^2=P_0+r-1$. On $r\in[1/2,1]$, $\rho\ge0$ is increasing and $g^2$ is decreasing, with derivative $(1/2-3\sqrt r/(2\sqrt2))/r^3$. The whole-bin interval speed bound uses both expressions, intersecting their squared-speed enclosures before taking outward roots. This bound clips only to the necessary radial and amplitude intervals. If an endpoint has a certified squared height of at least $1/2$, strict regularity is impossible. If $(b_0-a_0o)(a_0-b_0o)>0$, the opposite signs of the endpoint derivatives force an interior extremum with $H^2=P_0$, so $P_0\ge1/2$ certifies irregularity. In each such rejection the interval comparison proves the condition on the entire cell.
+
+For higher accuracy let $u=t/\phi$ and integrate on bins of width $h$. If $F(u)=V(\phi u)$ has a derivative enclosure $[l,u_1]$ almost everywhere on a bin, then its bin average differs from its midpoint value by at most $(u_1-l)h/8$. This follows by separately integrating the derivative inequalities on the two halves of the bin. The norm of the component pair $(\rho(r),Jg(r))$ is locally Lipschitz even at a zero of that norm. Its derivative magnitude is bounded by the norm of the component derivatives, and where the norm is separated from zero the inner-product derivative formula yields a sharper enclosure. The chain rule uses
+$$
+r_u=-2\phi HJ,\quad J_u=-\phi H,\quad \rho_r=\frac1{4r\sqrt r},\quad g_r=\frac1{4\sqrt2\sqrt r\,Rr}-\frac R{r^2},\quad R=\sqrt{\sqrt r/\sqrt2-1/4}.
+$$
+The midpoint enclosure intersects the direct bin range and its sum gives an outward actual-length enclosure after multiplication by $\phi$.
+
+### Centered rectangle integral
+
+On a rectangle satisfying the unguarded strict denominator and radicand tests, the geometry and its two parameter derivatives have ordinary interval enclosures throughout that rectangle. In particular the tests require $A,B,N>0$, positive $w^2$ and $0<p,q<1$. For a scalar geometry component $F$, the interval centered at the exact rational midpoint $c_0$ has the range bound
+$$
+F(c_0)\pm(e_1\sup|F_1|+e_2\sup|F_2|),
+$$
+where $e_i$ are the two rectangle half-widths. This follows by integrating along the two coordinate segments inside the rectangle. Intersect the range with its direct interval enclosure, retaining the derivative bounds. The norm representation of $V$ extends to virtual profiles when $r>1/4$. The algorithm requires this inequality on every integration bin throughout the rectangle. Its components are then smooth and the norm remains locally Lipschitz. For either parameter derivative, with $t_i=u\phi_i$, the identities are
+$$
+H_i=a_{0,i}\cos t+k_i\sin t+Jt_i,\quad J_i=-a_{0,i}\sin t+k_i\cos t-Ht_i,\quad r_i=-2HH_i.
+$$
+The integrated derivative of $\phi V$ is bounded by the product rule and the preceding norm derivative. Taking the sum of the first and second folded bounds minus the direct bound encloses the corresponding parameter derivative of the extended gap. Centered evaluation thus gives a rigorous lower bound
+$$
+G(c_0)-e_1\sup|G_1|-e_2\sup|G_2|.
+$$
+The center integrals use Arb/Acb enclosures, forwarding the analytic-branch flag to every variable-dependent square root. Loose finite enclosures are intersected with a real midpoint-rule enclosure. Uncertain whole-rectangle extension or denominator tests trigger the independently guarded direct intervals and further rational subdivision. A cell is accepted as positive only on a strictly positive outward lower bound for $G$.
+
+### Completed fresh replay
+
+An independent replay at 96-bit Arb precision starts with the entire 1583-root partition and all 24 mounts. During subdivision and at each atomic checkpoint it conserves exact dyadic area units for all 48 chart/mount combinations. It processes 10097 parameter cells, certifying 13108 positive mount cells, 3571 regularity-excluded mount cells and 41086 domain-excluded mount cells. Among the positive cells 10722 use centered integral bounds. The remaining positive cells use direct or midpoint quadrature. The smallest accepted lower enclosure is $(8.552241002459913679123879920\times10^{-7})\pm4.08\times10^{-35}$. The process exits successfully with zero unresolved and zero pending cells, and the final exact settled area matches the entire root area for every chart and mount. Replay with `python3 -B native-global-right-join-moderate-replay.py` from the durable research workspace. The replay, complete mathematical audit, source hashes and final checkpoint are recorded in `moderate-fresh-audit/`. This certifies the complete moderate-overlap domain of the native globally compositional regular right-join problem.
