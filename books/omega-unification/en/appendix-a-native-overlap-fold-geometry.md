@@ -198,3 +198,39 @@ $$
 \operatorname{diam}_{\rm overlap+line}(\delta(h))\sim\frac{c\mu_1}{M b_n}\,h\log(1/h).
 $$
 For the balanced example with the $j$ probe these leading coefficients are $\sqrt{77}\sqrt{\mu_1/(2M)}/7$ and $\sqrt{99/[2(62+12\sqrt7)]}\,\mu_1/(2M)$. They quantify the change of local uncertainty exponent from the fold projection to a transverse geometric observation under the same calibrated spectral smoothing. The imported RH spectral formula and the independent coefficient-testing detector calibration are the premises of the arithmetic application. The geometric diameter assertions use the physical fold and projector model independently of RH. Exact coefficient identities are checked by `native-global-rh-fold-noise-calibration.py`, which was independently replayed successfully.
+
+## Comparing physical arc lengths through scalar normal height
+
+`ARGUED` Let $A,B,C$ be the three unit normals of a right join. Their overlaps are $p=A\cdot B$, $q=B\cdot C$ and $d=A\cdot C=pq$, with $0<p,q<1$. Let $a,b,c$ be their scalar heights in the chosen native mount. Each path follows the minor normal great-circle arcs and maps to the physical boundary by the inverse Gauss map. Assume the arcs lie in the strict regular belt $h^2<1/2$. [Inverse-Gauss length geometry](appendix-a-arc-body-transport.md)
+
+For a normal arc of overlap $v$ and endpoint heights $x,y$, the squared height amplitude is
+$$
+P_v=\frac{x^2+y^2-2xyv}{1-v^2}.
+$$
+On each strictly monotone height segment the physical length per $|dh|$ is
+$$
+S_P(h)=\sqrt{\frac1{2r}+\frac{(1-P)\rho(r)^2}{r(P-h^2)}},
+\qquad r=1-h^2,\quad \rho(r)=\frac1{\sqrt2}-\frac1{2\sqrt r}.
+$$
+The formula follows from $h^2+(dh/dt)^2=P$ in unit normal-angle time. Let $P_1,P_2,P_d$ denote the amplitudes of the two folded arcs and the direct arc. When the direct height is strictly monotone and both $P_1,P_2<P_d$, the physical length of the fold is strictly larger. Split the folded arcs at their height extrema. Every ordinary level between $a$ and $c$ is visited at least once by the continuous folded path. At each visit its density is larger than $S_{P_d}(h)$, since $S_P$ decreases strictly in $P$. Extra visits increase length. Any constant-height arc has a separate nonnegative contribution.
+
+### Extra radial length at a short turn
+
+Reflect the heights if needed and assume $a>b>c$ with $a>0$. Suppose the long arc $B\to C$ and the direct arc have strictly decreasing height. If $b-pa>0$ and $pb-a<0$, the short arc first rises to $\sqrt{P_1}$ and then falls to $b$. If $P_1\ge1/2$, this turn violates the strict regular belt. Otherwise its double visit to $[a,\sqrt{P_1}]$ adds at least $\sqrt2(\sqrt{P_1}-a)/\sqrt{1-a^2}$ in physical length. When $P_1<P_d$, its passage through $[b,a]$ also dominates the direct density.
+
+If $P_2,P_d\ge1/2$, the possible long-arc deficit on $[c,b]$ is bounded by $(b-c)(1/P_d-1/P_2)_+/16$. To see this, for $P_2>P_d$ rationalize the difference $S_{P_d}-S_{P_2}$. Its numerator is $(P_2-P_d)\rho(r)^2$. The denominator is $(P_d-h^2)(P_2-h^2)(S_{P_d}+S_{P_2})$. Use $S_{P_d}+S_{P_2}\ge\sqrt{2/r}$, $\rho(r)^2\sqrt{r/2}\le(1/2-h^2)^2/4$, and $(1/2-h^2)/(P-h^2)\le1/(2P)$. This yields the stated bound pointwise. When $P_2\le P_d$, the long arc dominates. The excess height admits the stable formula
+$$
+\sqrt{P_1}-a=\frac{(b-pa)^2}{(1-p^2)(\sqrt{P_1}+a)}.
+$$
+A strictly positive radial gain minus the deficit proves the full physical comparison.
+
+### Matching long arcs at equal heights
+
+When both long arcs have the same monotone direction, compare their densities on their common height interval. Put $X=a-dc$ and $Y=b-qc$. The exact difference of their amplitudes can be evaluated with the small factors preserved:
+$$
+P_d-P_2=\frac{[(q-d)c-(b-a)](X+Y)}{1-d^2}
+-\frac{Y^2(q-d)(q+d)}{(1-q^2)(1-d^2)}.
+$$
+The matched density integrand is $(P_d-P_2)\rho(r)^2/[(P_d-h^2)(P_2-h^2)(S_{P_d}+S_{P_2})]$. Bound its positive weight from below for positive amplitude difference and from above for negative amplitude difference. The signs of the short arc's endpoint height derivatives identify its monotone or turning case. The total radial variation of the short arc equals its endpoint radial difference plus twice the excess to a turning height. If $R,A$ are its total meridional and angular length components, Minkowski's inequality gives its length at least $\sqrt{R^2+A^2}$. Thus the radial variation can be supplemented by $A^2/(\sqrt{R^2+A^2}+R)$, using a lower bound for $A$ and an upper bound for $R$. This controls the piece of the fold outside the matched interval.
+
+`CERT` The outward interval replay covers seven archived deep cell and mount pairs near $q=0.1$, with exact area conservation for each pair. On 95 accepted subrectangles the radial-turn certificate gives a lower bound exceeding $0.00286888855$. The other subrectangles use the height comparison or strict-belt exclusions. On two other archived cells near $q=0.43$, the matched-density bounds certify mounts $2,4,7,18,19,23$ in each cell. They conserve exact area $1/262144$ for each of the twelve pairs and give a smallest physical gap lower bound greater than $2.3386\cdot10^{-5}$.
