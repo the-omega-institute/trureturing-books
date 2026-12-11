@@ -900,7 +900,7 @@ Here $n+1=O(\log A/\ell)$, so $\ell\delta_{\rm full}(\sigma_2)=O((\log A)^2/A)\t
 
 The trace formula above identifies the negative spectrum of $H$ as the source of the correction to $\pi^2/2$ in $K$. We can write that correction as a sum over the negative eigenvalues and ask which signs persist when we keep only the right tail $(R,\infty)$. The earlier compression $H_R$ keeps the interval $(0,R)$.
 
-::: {.corollary #cor-ou-hankel-right-tail-inertia title="Positive, negative, and zero spectrum of the Hankel right-tail compression" status="written-proof" proof="pf-ou-hankel-right-tail-inertia" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9909, comment 7618556410, Corollary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1979"}
+::: {.corollary #cor-ou-hankel-right-tail-inertia title="Positive, negative, and zero spectrum of the Hankel right-tail compression" lean="D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum"}
 Let $H$ be the Hankel operator with kernel $k(x+y)$ from [@thm-ou-order-two-large-spacing-hankel]. For each finite $R\ge 0$, let $H^{>R}$ be the compression of $H$ to $L^2(R,\infty)$, with Lebesgue measure in all $L^2$ spaces. Then $H^{>R}$ is self-adjoint, trace class, and injective. It has infinitely many strictly positive and infinitely many strictly negative eigenvalues, counted with multiplicity. Zero belongs to the spectrum and is an accumulation point of eigenvalues from both sides. Its eigenspace is $\{0\}$.
 
 At $R=0$, we have $H^{>0}=H$. The large-spacing coefficient satisfies
@@ -913,6 +913,8 @@ where the sum runs over the negative eigenvalues of $H$, counted with multiplici
 :::
 
 ::: {.proof #pf-ou-hankel-right-tail-inertia}
+Lean verifies the right-tail spectrum and the negative spectral sum for the trace-norm expression $8\pi^2\|H\|_1$. [Right-tail spectrum](lean:D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia) · [Negative spectral sum](lean:D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum)
+
 loning contributed this proof.
 
 **Weighted factorization.** Set $\mathcal H=L^2(0,\infty)$. Let $I_R:L^2(R,\infty)\to\mathcal H$ extend by zero and let $U_R:L^2(R,\infty)\to\mathcal H$ be the unitary translation $(U_Rv)(x)=v(x+R)$. Then $H^{>R}=I_R^*HI_R$, and $U_RH^{>R}U_R^{-1}$ has kernel $k(2R+x+y)$. Put $c=1/(4\pi^2)$, $\alpha_q=q+\tfrac12$ for $q\ge 0$, $f_q(x)=e^{-\alpha_q x}$, and $g_q(x)=xf_q(x)$. Take the inner product linear in its second argument and set $a_q=\langle f_q,u\rangle$ and $b_q=\langle g_q,u\rangle$. Define the weighted analysis map $A:\mathcal H\to\mathcal E=\ell^2(\mathbb N_0;\mathbb C^2)$ by

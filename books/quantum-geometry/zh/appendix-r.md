@@ -30,4 +30,10 @@ $$
 $$
 d(G_{r,s})^2=\frac{44}{125}r^2+\frac{24}{25}rE(T)+6E(T)^2 .
 $$
-这一等式来自该族的显式谱分块与最近轨道证明，并有精确有理数复算。第五谱切片的特征值则为 $2-r/10$，支撑在涉及第五坐标的反对称坐标对上，其保留块能量为零。要推广到一般的第五特征值，还须控制舍去的一行一列并构造相容的对齐系数。全类原始 Gram 的前五谱和最大值为 $19$。同一实验分析还构造了 $(h,\lambda_2,\operatorname{tr}(G^2))$ 相同而达到的距离不同的正定 Gram 矩阵。 [实验族与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e7376e7a0b5da95ab3b4c0304a9929b18f21aca4/experiments/quantum-geometry/flat-product-maximizer-distance.md) · [正文的锐谱和界](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#thm-ch39-flat-five-by-five-fifth-prefix)
+这一等式来自该族的显式谱分块与最近轨道证明，并有精确有理数复算。第五谱切片的特征值则为 $2-r/10$，支撑在涉及第五坐标的反对称坐标对上，其保留块能量为零。要推广到一般的第五特征值，还须控制舍去的一行一列并构造相容的对齐系数。同一实验分析还构造了 $(h,\lambda_2,\operatorname{tr}(G^2))$ 相同而达到的距离不同的正定 Gram 矩阵。 [实验族与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e7376e7a0b5da95ab3b4c0304a9929b18f21aca4/experiments/quantum-geometry/flat-product-maximizer-distance.md)
+
+实半正定 Gram 矩阵 $G$ 作用在 $\mathbb R^5\otimes\mathbb R^5$ 上。原始 Gram 类要求对任意实向量 $x,y$ 都有 $(x\otimes y)^{\mathsf T}G(x\otimes y)\le\|x\|^2\|y\|^2$。在这一类中，前五谱和的最大值为 $19$。取等时，按重数计的前五个特征值为 $(5,4,4,4,2)$，所以秩至少为 $5$。Lean 定理给出取等时可达到的最大秩 $8$。 [正文的锐谱和界](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#thm-ch39-flat-five-by-five-fifth-prefix) · [秩上界的 Lean 定理](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.raw_product_bounded_five_by_five_greatest_rank_at_prefix_equality)
+
+对八元数参考矩阵 $S$ 作谱截断，就能逐一达到这些秩。它的正特征值依次为 $(5,4,4,4,2,2,2,2)$。对每个 $k\in\{5,6,7,8\}$，保留最大的 $k$ 个特征值及其标准正交特征向量，将其余特征值置零，得到 $S_k$。由于 $S_k$ 与 $S-S_k$ 都半正定，$S_k$ 仍满足乘积读数上界。它的前五谱和仍为 $19$，秩为 $k$。因此，原始类取等时的可能秩恰为 $\{5,6,7,8\}$。 [八元数见证及其谱的 Lean 源码](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.octonion_five_by_five_rank_eight_attainment)
+
+若另要求精确乘积平坦，标准乘积基的 $25$ 个对角读数相加便给出迹 $25$。前五个之后的特征值之和为 $6$，且每个至多为 $2$，所以其中至少三个为正。结合秩上界，此时取等只能是秩 $8$，由 $S$ 达到。
