@@ -338,6 +338,27 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+内外两项共同分担趋于零的总权重时，四次根律仍成立。固定 $\alpha>0$，令 $\beta=\alpha\varepsilon t(\varepsilon)$、$\gamma=\alpha\varepsilon(1-t(\varepsilon))$，并设充分小的正 $\varepsilon$ 下 $0\le t(\varepsilon)\le1$。份额可以没有极限。记 $s=\varepsilon^{1/4}$。每个极小深度仍满足 $v=1$，且 $(1-u)/s\to r_*$。最小方向曲率 $L$ 满足 $(L/\alpha-4)/s\to(40/3)r_*$。
+
+在 $0<u<v\le1$ 上，极限内项恰好分解为
+
+$$
+\frac1{u^2(v-u)}
+=\frac1{u^2v}+\frac1{uv^2}+\frac1{v^2(v-u)}.
+$$
+
+恒等式只要求 $0<u<v$，所以即使在 $v=1$ 上，沿任意方向经过合法深度的短线段也满足该式。因此权重 $(\alpha,\beta,\gamma)$ 与 $(\alpha+\beta,0,\beta+\gamma)$ 的极限方向 Hessian 相同。提出正因子 $\alpha+\beta$ 后，[@thm-app-m-nyman-weak-outer-curvature-limit] 中的有效比率为 $\eta=\varepsilon/(1+\varepsilon t(\varepsilon))$。有 $\eta^{1/4}/s\to1$ 和 $\varepsilon t(\varepsilon)/s\to0$。若 $J(\eta)$ 表示有效锚权为一时的最小 Hessian，则
+
+$$
+\frac{L/\alpha-4}{s}=
+\frac{J(\eta)-4}{\eta^{1/4}}\frac{\eta^{1/4}}{s}
++\frac{\varepsilon t(\varepsilon)}{s}J(\eta).
+$$
+
+弱外权律的深度极限对全部极小点一致。若一致性不成立，就在每个违反误差界的比率选取一个违反该界的极小点，并在其余比率任取极小点，与定理对任意选择成立矛盾。因此即使多个 $\varepsilon$ 给出同一个 $\eta$，也可以代入该比率。
+
+对每组固定的原权重，$\beta>0$ 时用固定正内权结论，$\beta=0$ 时用弱外权定理的固定权重结论，得到物理模量的小上限极限为同一最小 Hessian。恒等式针对极限代价。若上限与总间隙权同时趋于零，还需要估计有限上限的 Hessian。
+
 ### 仅锚点读数有公差
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="精确下确界与节点合并深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
