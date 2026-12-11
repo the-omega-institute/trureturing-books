@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c044ce49ea8a8b2509e5419300c896794a74be1c",
-  "pinned_at": "2026-12-11T19:01:20Z",
+  "commit": "f18ae2a4e59d147e89ccc94751f7f9960a2743c4",
+  "pinned_at": "2026-12-11T19:33:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2436,7 +2436,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeakOuterCurvatureLimit.weak_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:fea07ed796dc5864b1ea9bb18494a23e67b0c72014980146f66a7f1da3d9e4e5",
+      "statement_id": "sha256:4f974f6adbe1b1a1186159772b8a1ac5b1368d02e7daeb81ca598c85fe3054b0",
       "line": 940,
       "signature": "theorem weak_outer_curvature_limit : let readCost",
       "axioms": [
@@ -2457,9 +2457,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedHessianCapExpansion",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedHessianCapExpansion.weighted_cap_first_order",
       "kind": "theorem",
-      "statement_id": "sha256:9493b7f21d1969f8befa6ad3a3bd19bd0a20c40e578d6de287c3875e8d3a730e",
+      "statement_id": "sha256:e4e1ff38f0be3e8f8481c7350dee15a3db4cd091602e3fec1ac6de542120bd53",
       "line": 297,
       "signature": "theorem weighted_cap_first_order : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedJointCurvatureLimit.joint_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedJointCurvatureLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedJointCurvatureLimit.joint_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:da987c5efbd20749bec5c24bf53879a77fb698449cf2e88a04909086bae5d92b",
+      "line": 803,
+      "signature": "theorem joint_curvature_limit : let readModulus",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
