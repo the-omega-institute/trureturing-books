@@ -202,6 +202,16 @@ This also holds with \(T=E_r/\operatorname{Tr}E_r\) as a signed input. The branc
 
 Partition \([0,1]\) into \(m_A\) disjoint intervals \(J_k\) and put \(F_k=\mathbf1_{J_k}(B)\). Measuring the spectral interval and discarding the outcome acts on an operator by \(\Pi_A(X)=\sum_k F_k X F_k\). This map preserves the trace, contracts the trace norm, and preserves the spectral marginal of \(B\) exactly.
 
+::: {.theorem #thm-ou-complete-finite-pinching title="Trace norms of finite orthogonal pinching" lean="D5/S3/Quantum/Analysis/TraceClass/FinitePinching.norm_sum_compress_eq_and_le"}
+Let \(X\) be any trace-class operator on a complete complex Hilbert space and \((F_k)\) a finite family of pairwise orthogonal self-adjoint projections. Each compressed block and the finite sum are trace class, and
+\[
+\left\|\sum_{k}F_k X F_k\right\|_1
+=\sum_k\|F_k X F_k\|_1\le\|X\|_1.
+\]
+:::
+
+The theorem allows incomplete and empty projection families. For the spectral partition here, the projections sum to the identity, so cyclicity of the trace also gives trace preservation.
+
 Write \(T_2=E_2/\operatorname{Tr}E_2\), \(\nu_A(J)=\operatorname{Tr}(T_2\mathbf1_J(B))\), and define
 \[
 d_A=\sup_{0\le s\le1}|\nu_A([0,s])-s|,\qquad
