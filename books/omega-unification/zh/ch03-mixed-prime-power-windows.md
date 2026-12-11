@@ -358,7 +358,7 @@ $$
 
 **把正负零点配对后，怎样看出走了一步还是两步？** 在同一条正虚部记录 $\gamma$ 上读取基数 $p=2,3$ 的素数钟，并以等概率同时把两钟的输入换成 $-\gamma$。硬分箱取 $j_p=\lfloor8\{\gamma\log p/(2\pi)\}\rfloor$，按负号在前的字典序将 $0,\ldots,7$ 编为三符号 $s,t$。硬分箱要求避开边界。使用前文的 Fejér 平滑分箱时，给定同一带符号记录独立抽取两侧标签，可包含边界。每一步重新独立抽样。记 $R_s$ 为单位四元数 $(1,s)/2$ 共轭诱导的三维旋转，置 $L=\mathbb E R_s$、$R=\mathbb E R_t$ 和 $K=\mathbb E(R_s\otimes R_t)$。
 
-::: {.proposition #prop-ou-paired-ordinate-returns title="正负零点配对后的两种回返测量" status="written-proof" proof="pf-ou-paired-ordinate-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Paired zeta ordinates and the spectrum of one and two independent gates" request="https://github.com/the-omega-institute/trureturing-requests/issues/1641"}
+::: {.proposition #prop-ou-paired-ordinate-returns title="正负零点配对后的两种回返测量" lean="D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/RotationBlocks.physical_paired_return_formulas D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/RotationBlocks.physical_real_detects_joint D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/Depolarization.physical_bell_detects_nondepolarization D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_terminal_returns D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_return_limits D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_bell_limit_interval D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.observed_table_certified D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.physical_histogram_matches_certificate D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.finite_return_values D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.left_histogram_negative_count D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.right_histogram_negative_count D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.joint_histogram_negative_count"}
 用四维信号与参考系的最大纠缠态作输入，在末端投影回同一态，记深度 $d$ 的回返概率为 $T_B(d)$。另从四条坐标射线与八条 $(1,s)$ 实四元数射线中均匀选取输入，末端投影回原射线，记平均回返概率为 $T_R(d)$。一步回返分别为 $1/16$ 与 $1/4$。记 $\Delta T=T(2)-T(1)$，则
 $$
 \Delta T_B=\frac{\|L\|_F^2+\|R\|_F^2+\|K\|_F^2}{16},\qquad
@@ -383,6 +383,8 @@ $$
 [零点虚部区间](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.observed_table_certified) · [反射后的分箱计数](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.physical_histogram_matches_certificate) · [精确回返差值](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.finite_return_values) · [左边缘负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.left_histogram_negative_count) · [右边缘负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.right_histogram_negative_count) · [关联块负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.joint_histogram_negative_count)
 
 固定 $M$ 时，固定底数兰道公式使 $K/\epsilon$ 中全部混合谐波趋零。两侧边缘上，移除平滑后的极限矩阵均为零对角，对应掩码 $3,5,6$ 的非对角元各为 $b_p(m)/2$，每个值出现两次。代入两个回返差值即得二次尺度及其区间。[源文、分箱与特征值证书](https://github.com/the-omega-institute/trureturing-experiments/blob/4cdc1987326fafd6c74a2d36c32432e095337b64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/paired-ordinate-return-spectrum.md)
+
+完整证明由 Lean 内核检查。
 :::
 
 **两步之间保留一个反射符号，哪些终端读数仍能辨别深度？** 沿用上一命题的一万条正记录与同一条记录上的双素数钟。每一步独立重抽正记录。符号 $\sigma,\tau\in\{-1,1\}$ 与正记录独立，各自等概率，并同时决定当步两只钟的方向。令 $c=\mathbb E(\sigma\tau)\in[-1,1]$，故两步同号的概率为 $(1+c)/2$。无论符号如何相关，一步的边缘分布相同。
