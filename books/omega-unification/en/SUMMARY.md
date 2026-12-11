@@ -206,6 +206,7 @@
     - [Registered Transport of Reflected Short Routes](appendix-g-reflected-route-transport.md)
     - [Sensitivity of the Optimal Roll Near Blind Axes](appendix-g-pole-roll-resolution.md)
     - [Strict-Acute Native Clock Equivalence and Intrinsic Frames](appendix-a-native-strict-acute-clock-equivalence.md)
+      - [Physical overlap folds and conditioning](appendix-a-native-overlap-fold-geometry.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
       - [Interior observations on six-segment routes](appendix-g-six-segment-interior-observers.md)

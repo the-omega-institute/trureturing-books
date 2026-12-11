@@ -206,6 +206,7 @@
     - [反射短路线的配准传输](appendix-g-reflected-route-transport.md)
     - [盲观测轴附近最优滚转的灵敏度](appendix-g-pole-roll-resolution.md)
     - [严格锐角原始门的时钟等价与内禀标架](appendix-a-native-strict-acute-clock-equivalence.md)
+      - [物理重叠纤维折叠与条件性](appendix-a-native-overlap-fold-geometry.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
       - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)
