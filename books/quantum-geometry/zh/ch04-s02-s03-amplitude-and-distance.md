@@ -246,3 +246,47 @@ $$
 :::
 
 在前面的例子中，$T=2/5$，所以有一端在北极的弦实现最小输出距离。当 $a=1/2$ 时，两种方向的输出距离平方分别为 $17/200$ 与 $1/8$。 Oleynik 等（2024 年，第 V-A 节，式 23）给出了输入态无约束时的赤道对跖最优情形。 [Oleynik 等，论文](https://orbilu.uni.lu/bitstream/10993/62343/1/Variational_Estimation_of_Optimal_Signal_States_for_Quantum_Channels.pdf#page=6)
+
+若分别约束两个态的激发概率，弦可能必须倾斜。设两个端点的高度下界分别为 $c_1$ 和 $c_2$，其中 $0\le c_1,c_2\le1$。这相当于分别把激发态布居限制在 $(1-c_1)/2$ 和 $(1-c_2)/2$ 以内。记 $h=\max(c_1,c_2)$、$b=\min(c_1,c_2)$，并令 $R(x)=\sqrt{1-x^2}$。
+
+记 $a\in[0,1]$ 为通道的存活系数，$d$ 为输入迹距离，$t=|v_z|$ 为轴向半弦坐标的绝对值，$D$ 为输出迹距离。对固定的 $(d,t)$，记 $q=d^2$、$C=\max(h-t,b+t)$ 以及 $F(t)=\sqrt{ad^2-a(1-a)t^2}$。
+
+::: {.theorem #thm-individual-excitation-joint-criterion title="独立激发预算下的联合可达判据" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_joint_iff"}
+一对满足各自激发预算的态可以同时实现 $(d,t,D)$，当且仅当 $0\le d\le1$、$0\le t\le d$、$D=F(t)$，且
+$$
+C\le1-t,\qquad t\le q\ \Longrightarrow\ qC^2\le(1-q)(q-t^2).
+$$
+判据无须除以 $d$ 或 $1-d^2$，在 $d=0$ 和 $d=1$ 时也成立。
+:::
+
+::: proof
+把较严的下界分配给较高的端点。若原先分给了较低端点，两个端点已经满足较严的下界，交换分配依然可行，再按原标签排列构造出的两态。两项约束等价于中点高度 $m_z\ge C$。前一条定理的证明给出了各弦方向所能达到的最大中点高度。要求该高度至少为 $C$，便得到上述不等式。低倾角分支可以平方，因为 $C\ge b+t\ge0$。当 $d=0$ 时两态重合，当 $d=1$ 时中点为零且两个下界都须为零，此时可取赤道对跖态。
+:::
+
+::: {.theorem #thm-individual-excitation-caps title="独立激发预算下的精确弦方向" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_chord_iff D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_distance_interval"}
+给定输入迹距离 $d\ge0$，两个预算可同时满足，当且仅当
+$$
+  2d^2\le 1-bh+R(b)R(h).
+$$
+在此范围内，轴向半弦坐标的绝对值 $t=|v_z|$ 恰好取遍闭区间 $[L,U]$，其中
+$$
+\begin{aligned}
+ L&=\max\{0,\ d^2h-dR(d)R(h)\},\\
+ U&=\begin{cases}
+   \min\{d,(1-b)/2\}, & b+2d^2\le 1,\\
+   dR(d)R(b)-d^2b, & 1<b+2d^2.
+ \end{cases}
+\end{aligned}
+$$
+可达的输出距离恰好形成区间 $[F(U),F(L)]$。若 $0<a<1$，输出距离等于 $F(U)$ 当且仅当 $t=U$，等于 $F(L)$ 当且仅当 $t=L$。若 $a=0$，所有可行态对的输出距离均为零。若 $a=1$，均为 $d$。
+:::
+
+::: {.proof #pf-individual-excitation-caps}
+高度为 $u$ 和 $v$ 的两个横截圆盘半径分别为 $R(u)$ 和 $R(v)$。相距最远的两点沿相反的横向取在边界上，距离平方为 $2(1-uv+R(u)R(v))$。在非负高度范围内，任一高度增加都不会使此式变大，因此最大距离在两个高度下界处取得。再把两点按同一比例沿线段移向北极，就能实现每个更短的距离。
+
+设 $M(t)$ 为该弦方向所能达到的最大中点高度。联合可达判据等价于 $h\le M(t)+t$ 和 $b\le M(t)-t$。当 $0<d<1$ 时，低倾角分支 $[0,d^2]$ 上的 $M(t)$ 导数从 $0$ 递减至 $-1$，所以第一个右端递增，第二个递减。超过 $d^2$ 后，两个右端分别为 $1$ 和 $1-2t$。解这两个不等式即得 $L$ 和 $U$，取高度为 $M(t)$ 的中点可实现区间内每个方向。$d=0,1$ 分别由重合端点和对径端点给出。部分阻尼下，输出距离随轴向坐标绝对值增大而减小。
+:::
+
+例如，取 $h=1$、$b=0$ 和 $d=1/2$。把北极分别与 $(-\sqrt{3}/2,0,1/2)$ 和原点配对，得到 $t=1/4$ 和 $t=1/2$。当 $a=1/2$ 时，输出距离从 $1/4$ 到 $\sqrt{7}/8$。若只约束平均激发概率，同样的下界仍允许该距离下的水平弦。独立预算把下界为 $1$ 的态固定在北极。
+
+对于每态采用同一能量上限的情形，Huber、König 和 Tomamichel（2020，第 IV-B 节，式 26）定义了能量约束下的 Dobrushin 曲线，对输入距离给定上界并取输出距离的上确界。 [Huber 等，论文](https://arxiv.org/pdf/1808.03182v1#page=14)
