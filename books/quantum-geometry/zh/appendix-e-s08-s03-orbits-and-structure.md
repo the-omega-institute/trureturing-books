@@ -379,6 +379,12 @@ $$
 
 E.8.2.3 之后台账仍把三项写成单纯的输入：`H7` 的中心复结构与交换扇区，以及 `H4` 的估值选择。本小节把第一项写成一条关于生成元与读数的条件，把第二项放到配置空间上，把第三项写成一条有界性判据；三项都仍是输入。
 
+H7 的算符写法取零背景比较公理的含幺实 $*$-代数 $\mathcal A$，并要求有限维及忠实正实迹 $\tau$（MODEL）。点是与共同门对易的幺正元中的一族，迁移为 $xy^{-1}z$。换背景按保持 $*$ 的自同构作用，读数为自伴元，配对为 $E(a^*b)$，其中 $E$ 是归一化的中心值迹。 [§32.1 的载体](ch32-s01-axiom-of-comparison.md#def-ch32-axiom-of-comparison)
+
+以 $\langle a,b\rangle=\tfrac12\tau(a^*b+b^*a)$ 为实内积。左乘 $L_a$ 的伴随是 $L_{a^*}$，因为 $\langle ax,y\rangle=\langle x,a^*y\rangle$。左乘表示是忠实的，故用算符范数可将 $\mathcal A$ 看成有限维实 $C^*$-代数。有限维分类给出 $\mathcal A\cong\bigoplus_j M_{n_j}(F_j)$，其中 $F_j=\mathbb R,\mathbb C$ 或 $\mathbb H$，对合为逐块共轭转置（文献结果，未在本书形式化）。$E$ 取逐块归一化矩阵迹，四元数块取迹的实部。中心是域恰好对应一个块，此时三种标量来自分类。 [Kuzma 与 Singla 第 2 节转述的 Goodearl 定理 8.4](https://arxiv.org/html/2407.21582v1#S2)
+
+逐层读数本身还允许向量模型。取 $V=(\mathbb R\oplus\mathbb R^3)^{\otimes3}$，共同转动在三层同时按 $1\oplus3$ 作用。单位球体为态空间，纯态构成 $S^{63}$。五维固定子空间可等距写成 $\mathbb R\oplus\mathbb R^4$。把母模型的 $x\in S^3$ 送到 $(1,x)/\sqrt2$，其内积给出原读数 $\tfrac12(1+\langle x,y\rangle)$。在固定子空间中用 $a_0=\|\mathbf a\|$ 及 $a_0^2+\|\mathbf a\|^2=1$ 检验合法点，恰好得到旧点。这里有 64 个坐标读数，但读数是向量，变换作用在向量上。由张量积分解，自旋 $0,1,2,3$ 的重数分别为 $5,9,5,1$，与共同转动对易的实矩阵因而有 $5^2+9^2+5^2+1^2=132$ 个方向。向量版本的闭合只约束那五维固定子空间。要求点张成无背景算符，或要求各胞在同一算符代数内复合，已经用了算符写法。
+
 下面的代数取有限直和 $\mathcal{A}=M_{n_1}(F_1)\oplus\cdots\oplus M_{n_m}(F_m)$，$F_k\in\{\mathbb{R},\mathbb{C},\mathbb{H}\}$，$n_k\ge1$，对合取逐块的共轭转置。记 $\operatorname{Sa}(\mathcal{A})=\{a:a^*=a\}$（求同部分），$\operatorname{Skew}(\mathcal{A})=\{a:a^*=-a\}$（求异部分），$U(\mathcal{A})=\{u:u^*u=uu^*=\mathbf{1}\}$（公平元）。$a=\frac12(a+a^*)+\frac12(a-a^*)$ 就是 E.8.1.1 的 $S$ 与 $A$。
 
 ::: {.remark #rem-appe-agreement-difference-count title="求同部分与求异部分的维数：单个矩阵代数中只在复情形相等（手工推导）"}
