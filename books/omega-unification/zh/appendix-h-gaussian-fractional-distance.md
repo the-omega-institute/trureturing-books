@@ -628,7 +628,155 @@ $$
 回到物理窗，恒等式 $D_2=(g_2/T_2)(\eta_2-\sigma_2)$ 中的迹比在固定 $\ell$ 时满足 $g_2/T_2\sim(2/\pi)(\log A)/A$，而参考态 $\sigma_2$ 的扰动趋于零。故固定间距定理对两个取整约定都给出全迹范数系数 $d_\ell$ 和 $(2/\pi)d_\ell$，各除以二便得半迹范数系数。展开应用于这些宽度极限所得的系数。
 :::
 
-相邻格的迹范数估计用到如下自伴扩张的结论。
+要把这些系数用于间距随窗宽缩小的情形，需要对 $\ell$ 一致的宽度估计。越窗核的误差集中在两处深度附近，即窗中心和最后一个完整格的末端。按窗外深度分片，可以在归一化前将 Gram 算子的迹范数误差控制在常数量级。
+
+::: {.lemma #lem-ou-localized-cross-gram-series title="局部混合 Gram 级数的迹范数收敛" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedCrossGram.hasSum_localized_cross_gram"}
+设 $\mathcal H$ 为完备复 Hilbert 空间，固定 Hilbert 基 $(b_i)$，令 $R,S$ 为 $\mathcal H$ 上的有界线性算子。设 $(Q_j)_{j\in I}$ 是由可数集 $I$ 编号的有界线性算子族，每个 $Q_j$ 都自伴且幂等。对每个 $x\in\mathcal H$，假设 $\sum_{j\in I}Q_jx$ 在范数下无条件收敛到 $x$。
+
+假设每个 $Q_jR$ 和 $Q_jS$ 都是 Hilbert–Schmidt 算子，且 $c_j=\|Q_jR\|_2\|Q_jS\|_2$ 可求和，其中 $\|U\|_2^2=\sum_i\|Ub_i\|^2$。则存在迹类算子族 $(L_j)_{j\in I}$，其中每个 $L_j$ 所对应的有界算子是 $(Q_jR)^*(Q_jS)$。算子 $R^*S$ 属于迹类，级数 $\sum_{j\in I}L_j$ 在迹范数下无条件收敛到 $R^*S$，且对任意有限子集 $F\subseteq I$，
+
+$$
+\left\|R^*S-\sum_{j\in F}L_j\right\|_1\le\sum_{j\in I\setminus F}c_j.
+$$
+:::
+
+::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="阶数二小间距的一致有限宽度比较" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9957, comment 7627558536, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
+在每个固定物理半宽 $A$ 和中心先取高斯截断极限，沿用去载波后的单支、全权重正 Cauchy 协方差及 [@thm-ou-order-two-critical-depth-disturbance] 的格点和符号。设 $A\ge 2e^2$、$H=\log A$、$0<\ell\le1$，并取 $n=\lfloor\log(A/2)/\ell\rfloor$ 或 $n=\lfloor H/\ell\rfloor$。以 $\Delta_Y=\|(1-\Pi_{A,\ell})Y\|_1$ 记全迹范数扰动，则有同时适用于两种取整的绝对常数 $c$，使
+
+$$
+\begin{aligned}
+|\Delta_{\eta_2}-d_\ell|&\le cH^{-1},\\
+\left|\frac{A}{H}\Delta_{D_2}-\frac{2}{\pi}d_\ell\right|
+&\le c\left[H^{-1}+\min\left(1,\frac{H^2}{A\ell}\right)\right].
+\end{aligned}
+$$
+
+采用半迹范数时，扰动、比较系数和误差界均减半。
+:::
+
+::: {.proof #pf-ou-order-two-uniform-width-small-spacing}
+本证明由 loning 提供。沿用上文的物理窗算子，记 $T=n\ell$、$b=e^{-T}$。两种取整都给出 $T\ge1$、$|T-H|\le\log 2+1$、$1/2\le b/a\le e$，下文中的常数均为绝对常数。
+
+**越窗 Gram 算子的分片估计。** 从任一端点量起，窗内距离 $x=e^{-s}\in(0,2)$，窗外距离 $z=e^{-u}>0$。计入酉变换的平方根 Jacobian 后，两个越窗核为
+
+$$
+c_\pm(u,s)=\frac{e^{-(u+s)/2}}{2\pi(a\pm i(e^{-s}+e^{-u}))},
+\qquad \widetilde c_\pm(u,s)=\mp i h(u-s)\mathbf1_{(0,T)}(s),
+\qquad h(w)=\frac1{4\pi\cosh(w/2)} .
+$$
+
+左端点取正号。对任一端点令 $R=C_\pm-\widetilde C_\pm$。记 $w=e^{-s}+e^{-u}$，实际核与齐次核的模之比为 $w/\sqrt{a^2+w^2}$，而在 $0<s<T$ 两核之差的模与齐次核的模之比为 $a/\sqrt{a^2+w^2}$。由 $w\asymp e^{-\min(s,u)}$、$a\asymp e^{-T}$，得到
+
+$$
+|R(u,s)|\le c\,e^{-|s-u|/2}
+\begin{cases}
+1 & -\log 2<s<0,\\
+e^{s-T} & 0<s<T,\\
+\min(1,e^{T-\min(s,u)}) & T<s.
+\end{cases}
+$$
+
+将右侧平方后对 $s$ 积分。第一段至多为 $c e^{-|u|}$，第二段由 $|s-u|+2(T-s)\ge |u-T|+T-s$ 至多为 $c e^{-|u-T|}$。尾段在 $u\le T$ 时积分 $e^{u-s}$，得 $e^{u-T}$。若 $v=u-T>0$，令 $r=s-T$ 并在 $r=v$ 处分段。尾段两部分的积分（略去常数）为 $\int_0^v e^{-v-r}dr$ 和 $\int_v^\infty e^{-r-v}dr$，合计至多 $2e^{-v}$。因此平方行积分至多为 $c(e^{-|u|}+e^{-|u-T|})$。
+
+令 $Q_j$ 为窗外深度区间 $J_j=[j,j+1)$ 的乘法投影，$\|\cdot\|_2$ 为 Hilbert–Schmidt 范数。平方行积分给出
+
+$$
+\sum_{j\in\mathbb Z}\|Q_jR\|_2
+\le c\sum_{j\in\mathbb Z}
+\left(e^{-\operatorname{dist}(J_j,0)/2}+e^{-\operatorname{dist}(J_j,T)/2}\right)\le c,
+\qquad \sup_j\|Q_j\widetilde C_\pm\|_2\le\|h\|_{L^2(\mathbb R)} .
+$$
+
+对任一中心，按其整数部分平移后，两侧均为几何级数。另由行积分界有 $\|R\|_2^2\le c$。模型算子也有 $\|\widetilde C_\pm\|_2^2=T\|h\|_{L^2(\mathbb R)}^2$，故两者都是从输入空间 $\mathcal H=L^2((-\log 2,\infty))$ 到输出空间 $\mathcal K=L^2(\mathbb R)$ 的有界算子。
+
+在 $\mathcal H\oplus\mathcal K$ 上将两算子延拓为非对角块 $(x,y)\mapsto(0,Rx)$ 和 $(x,y)\mapsto(0,\widetilde C_\pm x)$。每个输出分片投影延拓为 $0\oplus Q_j$，再添上输入投影 $1_{\mathcal H}\oplus0$。区间 $J_j$ 划分整个输出轴，故这些自伴幂等投影的有限和按包含关系强收敛到直和空间的恒等算子。新添的投影把两个延拓算子都送到零，故对应的混合项为零。输出分片上的 Hilbert–Schmidt 范数在延拓后相同，上面的行积分估计给出这些局部因子的 Hilbert–Schmidt 性及其范数乘积的可求和性。
+
+由 [@lem-ou-localized-cross-gram-series]，混合乘积在直和空间的输入对角块上等于分片之和。限制到 $\mathcal H$ 保持迹范数，结合 Hilbert–Schmidt 乘积不等式得
+
+$$
+R^*\widetilde C_\pm=\sum_j(Q_jR)^*(Q_j\widetilde C_\pm),
+\qquad
+\sum_j\|(Q_jR)^*(Q_j\widetilde C_\pm)\|_1
+\le\sum_j\|Q_jR\|_2\|Q_j\widetilde C_\pm\|_2\le c .
+$$
+
+级数在迹范数下绝对收敛。由同一引理，任意有限部分和的迹范数误差至多为右侧范数乘积级数中被略去的项之和。
+
+伴随混合项也有同一界，且 $\|R^*R\|_1=\|R\|_2^2$。将这三项相加得到每端的 Gram 误差界，再拉回同一物理输入窗并将两个正交窗外输出的 Gram 相加，得 $\|G_2-\widetilde C^*\widetilde C\|_1\le c$，其中 $\widetilde C$ 为两个模型越窗算子组成的映射。这一估计已计入跨中心和涉及尾格的块。有限捏合是各格符号酉共轭的平均，在迹范数下为缩并，故 $\Delta_{G_2}=\Delta_{\widetilde C^*\widetilde C}+O(1)$。
+
+**周期比较。** 每个模型的 Gram 核是 $\int_{\mathbb R}h(u-s)h(u-t)\,du=k(s-t)$。换回距离 $x=e^{-s}$、$y=e^{-t}$ 后，积分为 $\sqrt{xy}(\log y-\log x)/(4\pi^2(y-x))$，对角值为 $k(0)$。两侧输入支撑正交，故模型 Gram 算子是两份 $(0,T)$ 上卷积压缩 $K_T$ 的直和，在尾格上为零。单格压缩 $C_0$ 的迹是 $\ell\|h\|_{L^2(\mathbb R)}^2=\ell k(0)$。
+
+周期化的 $K_T^{\rm per}$ 有核 $\sum_{j\in\mathbb Z}k(x-y+jT)$。对 $j\ge1$，把输入反射为 $T-y$，该回绕项便是半线 Hankel 核 $k(x+y+S)$ 的压缩与反射的复合，其中 $S=(j-1)T$。负向项为伴随。由 $k(z)=(4\pi^2)^{-1}\sum_{q\ge0}z e^{-\alpha_q z}$（$z>0$，$\alpha_q=q+1/2$），令 $v_q(x)=e^{-\alpha_q x}$、$u_q(x)=xv_q(x)$，得半线上的秩一展开
+
+$$
+\frac1{4\pi^2}\sum_{q\ge0}e^{-\alpha_q S}
+\bigl(u_q\otimes v_q+v_q\otimes u_q+S v_q\otimes v_q\bigr).
+$$
+
+这里 $f\otimes p$ 表示 $w\mapsto f\langle p,w\rangle$。第 $q$ 项的迹范数至多为 $(4\pi^2)^{-1}e^{-\alpha_q S}[(\sqrt2\,\alpha_q^2)^{-1}+S/(2\alpha_q)]$，由 $\|v_q\|^2=(2\alpha_q)^{-1}$ 和 $\|u_q\|^2=2/(2\alpha_q)^3$ 得出。$S=0$ 时平方倒数可求和，$S>0$ 时有指数衰减，而 $S\ge1$ 时总和至多为 $c(1+S)e^{-S/2}$。在内部紧支撑上检验即可由局部一致收敛辨认级数的核。压缩与反射不增大范数，且 $T\ge1$，故对 $S=(j-1)T$ 求和给出 $\|K_T^{\rm per}-K_T\|_1\le c$。同一估计用于 $S=(|m|-1)\ell$，得到每个固定 $\ell$ 的 $\sum_m\|C_m\|_1<\infty$。
+
+将两个压缩都减去原来的格对角 $I_n\otimes C_0$。周期算子减去这一对角后，$(i,j)$ 块为 $\sum_{r\in\mathbb Z}C_{j-i+rn}-\mathbf1_{i=j}C_0$，所以对角上的回绕项也保留在误差界内。向量 $(n^{-1/2}e^{ij\theta_p})_{j=0}^{n-1}$（$\theta_p=2\pi p/n$）是循环位移 $(V_m f)_i=f_{i+m\bmod n}$ 的特征向量，特征值为 $e^{im\theta_p}$。由此所得纤维恰为 $L_\ell(\theta_p)=F_{\theta_p}-C_0$，其中 $F_\theta=\sum_m e^{im\theta}C_m$。周期差的迹范数就是 $\sum_{p=0}^{n-1}\|L_\ell(\theta_p)\|_1$。
+
+**相位取样。** 置 $\beta_j=(\theta+2\pi j)/\ell$。对正交基 $\ell^{-1/2}e^{i\beta_j x}$，用 $e^{im\theta}e^{i\beta_j y}=e^{i\beta_j(y+m\ell)}$ 将各格积分铺到全线。由上文的卷积乘子 $g(\xi)=1/(4\cosh^2(\pi\xi))$，$F_\theta$ 的特征值为 $g(\beta_j)$。特别地，$F_\theta\ge0$，且
+
+$$
+\int_0^{2\pi}\operatorname{Tr}F_\theta\,\frac{d\theta}{2\pi}
+=\frac{\ell}{2\pi}\int_{\mathbb R}g(\xi)\,d\xi=\ell k(0),
+\qquad d_\ell\le2 .
+$$
+
+将格酉缩放到 $(0,1)$，记 $X$ 为坐标乘法算子，$P_\gamma$ 为投到单位向量 $e^{i\gamma x}$ 的秩一投影。此时 $F_\theta=\sum_j g(\beta_j)P_{\theta+2\pi j}$。因 $P_{\theta+2\pi j}=e^{i\theta X}P_{2\pi j}e^{-i\theta X}$，投影的相位导数为 $i[X,P_{\theta+2\pi j}]$，其迹范数至多为 $2\|X\|$。对有限和积分导数界，用 $\beta_j$ 的区间铺满频率轴，再由 $g$ 的指数衰减在每个变差分割上取迹范数极限，得到
+
+$$
+\operatorname{Var}_1(F)\le 2\|X\|\ell\int_{\mathbb R}g+\int_{\mathbb R}|g'|
+=\ell/\pi+1/2 .
+$$
+
+最后一项用到 $g$ 的偶性及其在正半轴的单调性。$f(\theta)=\|F_\theta-C_0\|_1$ 为周期函数，反三角不等式给出 $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$。每段 $[\theta_p,\theta_{p+1}]$（$\theta_n=2\pi$）的左端样值与段内平均之差至多为该段变差。因此
+
+$$
+\left|\sum_{p=0}^{n-1} f(\theta_p)-n\int_0^{2\pi}f(\theta)\,\frac{d\theta}{2\pi}\right|
+\le \operatorname{Var}(f)\le c .
+$$
+
+周期比较和取样界给出一份模型的跨格迹范数 $Tk(0)d_\ell+O(1)$。计入两份及物理 Gram 误差，得到 $\Delta_{G_2}=2Tk(0)d_\ell+O(1)$。
+
+**归一化与参考态。** 由 $K_AP$ 的 Fourier 核平方积分，以及单位窗中距离差 $w$ 的三角重叠权重，有
+
+$$
+\begin{aligned}
+W_2&=\frac{2}{2\pi}\int_0^\infty e^{-2a\xi}\,d\xi=\frac{A}{4\pi},\\
+T_2&=\frac1{2\pi^2}\int_0^2\frac{2-w}{a^2+w^2}\,dw
+=\frac{A\arctan A-\tfrac12\log(1+A^2)}{2\pi^2},\\
+g_2&=\frac{A\arctan(1/A)+\tfrac12\log(1+A^2)}{2\pi^2}
+=\frac{H+1+O(A^{-2})}{2\pi^2}.
+\end{aligned}
+$$
+
+这些平方积分也给出相应 Gram 算子的迹类性。$g_2\ge H/(2\pi^2)$，且仅在 $0<w<a$ 上积分就给出 $T_2\gtrsim A$，上界为 $W_2$。由 $T=H+O(1)$ 和 $d_\ell\le2$，将 $\Delta_{G_2}$ 除以 $g_2$ 即得第一式。又由 $T_2=W_2-g_2$ 和 $H/A=O(H^{-1})$，得 $r_A=(A/H)(g_2/T_2)=2/\pi+O(H^{-1})$。
+
+在任一二分切口，两侧到切口的距离 $x,y$ 各在长度至多为 $2$ 的区间内。取 $\alpha=4/A$、$\epsilon=\pm1$、$\zeta=e^{i\epsilon\pi/4}$，则 $X_2$ 的越切口核 $[2\pi(\alpha-i\epsilon(x+y))]^{-1}$ 有秩一积分表示
+
+$$
+\frac{\zeta}{2\pi}\int_0^\infty e^{-\zeta\alpha t}e^{-\bar\zeta xt}e^{-\bar\zeta yt}\,dt .
+$$
+
+积分核的迹范数至多为 $(2\pi)^{-1}e^{-\alpha t/\sqrt2}\min(2,1/(\sqrt2 t))$。在 $1$ 和 $1/\alpha$ 处分段积分，得 $O(1+H)$，故该积分在迹范数下收敛，并由标量 Laplace 积分给出所述核。伴随角块有同一界。$2n+1$ 个二分捏合的复合恰保留各格对角，逐项展开复合之差并使用缩并性，得 $\Delta_{\sigma_2}\le c(2n+1)(1+H)/A$。因 $\sigma_2$ 为正且迹为一，另有 $\Delta_{\sigma_2}\le2$。用 $n\le H/\ell$ 合并两界，得 $\Delta_{\sigma_2}\le c\min(1,H^2/(A\ell))$。恒等式 $D_2=(g_2/T_2)(\eta_2-\sigma_2)$ 与反三角不等式给出 $|(A/H)\Delta_{D_2}-r_A\Delta_{\eta_2}|\le r_A\Delta_{\sigma_2}$，代入缺陷估计与迹比即得第二式。
+:::
+
+**联合极限中的系数。** 设 $A\to\infty$、$\ell=\ell(A)\downarrow0$，并记 $L=\log(1/\ell)$。令 $p_\ell$ 为上文小间距定理证明所得的显式项之和，包含 $\ell L$、$\ell$、$\ell^2$、$\ell^3L^3$ 和 $\ell^3L^2\log L$ 项，即 $2-d_\ell=p_\ell+O(\ell^3L^2)$。见 [@thm-ou-order-two-small-spacing-expansion]。一致宽度界给出
+
+$$
+\begin{aligned}
+2-\Delta_{\eta_2}&=p_\ell+O(\ell^3L^2+H^{-1}),\\
+\frac4\pi-\frac AH\Delta_{D_2}
+&=\frac2\pi p_\ell+O\!\left(\ell^3L^2+H^{-1}+\min(1,H^2/(A\ell))\right).
+\end{aligned}
+$$
+
+对上述任一项的尺度 $\varepsilon$，条件 $H\varepsilon\to\infty$ 足以在两个差额中保留该项及此前各项的系数。若最终有 $H\ell^3L^2\ge c_0>0$，则两式都保有绝对量级 $O(\ell^3L^2)$ 的余项，对固定下界 $c_0$ 可取常数 $c(1+c_0^{-1})$。事实上，各项尺度以及余项尺度最终都至多为常数乘 $\sqrt\ell$。上述条件保证相应尺度乘 $H$ 有正下界，因而沿该路径 $\ell\gtrsim H^{-2}$，参考态误差项为 $O(H^4/A)=o(H^{-1})$。在余项条件下，$H^{-1}$ 可以与 $\ell^3L^2$ 同阶。半迹范数的差额及其各项均减半。
+
+对大间距，问题转为求越过相邻格界的迹范数。以下自伴扩张恒等式将一对伴随的跨格块化为单个块的迹范数。
 
 ::: {.theorem #thm-ou-trace-class-dilation title="自伴扩张的迹范数" lean="D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation"}
 设 $H$ 为完备复 Hilbert 空间，$Y:H\to H$ 为迹类有界线性算子。其自伴扩张 $D(Y)$（Lean 中的 `dilation Y`）作用在 Hilbert 直和 $H\oplus H$（`WithLp 2 (H × H)`）上，对应于块算子
