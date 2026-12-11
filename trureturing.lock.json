@@ -28460,6 +28460,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/HomogeneousArealFlow.homogeneous_areal_flow": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/HomogeneousArealFlow",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.HomogeneousArealFlow.homogeneous_areal_flow",
+      "kind": "theorem",
+      "statement_id": "sha256:5b1124c3e80351ae8bfaa5266ee99e534feb123653fc208badba419296609ce2",
+      "line": 90,
+      "signature": "theorem homogeneous_areal_flow (d : InitialData) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/HyperfiniteTypeII1Factor.algTrace_spec": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/HyperfiniteTypeII1Factor",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.HyperfiniteTypeII1Factor.algTrace_spec",
@@ -32573,6 +32586,19 @@
       "statement_id": "sha256:2b6121b457e60e3e38b7e48cdf53237bceca8a3327b87f0df3e84f32b8e8cd47",
       "line": 114,
       "signature": "theorem variance_threshold : let law : ℝ → (ℕ → ℝ) → (ℕ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WeightedDifferenceDeterminant.weighted_difference_determinant": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WeightedDifferenceDeterminant",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WeightedDifferenceDeterminant.weighted_difference_determinant",
+      "kind": "theorem",
+      "statement_id": "sha256:e4402b35a15530bbece7c7f878fab0f39441d15eb5a460ff5e53cd54ba19a569",
+      "line": 128,
+      "signature": "theorem weighted_difference_determinant : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
