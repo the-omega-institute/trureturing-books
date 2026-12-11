@@ -178,3 +178,51 @@ $$
 这先给出 $\delta T$ 的正常数下界，再给出 $\log T\ge\log(1/\delta)+O(1)$。对趋近下确界的可行上限应用这些不等式，即得左端系数。
 
 为证右端系数，分部积分给出 $R_T=\sum_{\gamma>T}2/(\gamma^2+1/4)\sim\log T/(\pi T)$。其主项来自在 $(T,\infty)$ 上对 $B'(u)\,du$ 积分，累积余项贡献为 $O(\log^2T/T^2)$。把被截去的尾部概率 $R_T/M$ 移到零速，全实线上的 Gram 误差至多 $2R_T/M$。故对任意固定 $A>2/(\pi M)$，取 $T=A\log(1/\delta)/\delta$，充分小的 $\delta$ 下即满足容差，得到右端系数。
+
+## 固有时 RH 相关及其有界坐标时谱
+
+`ARGUED` 使用既有超静态度量 $-c^2dt^2+g_B$，其中 $c>0$。六扇区原生圆的实际弧长元为 $\rho_0|d\theta|$。按完整 RH 正虚部概率律抽取 $\Gamma$，独立抽取均匀初相位 $\Phi$。把相位 $\theta(\tau)=\Phi+\Gamma\tau$ 赋予各样本自身的固有时 $\tau$，并在每个样本上同步 $\tau=0$ 与 $t=0$。
+
+由度量关系 $c^2d\tau^2=c^2dt^2-\rho_0^2d\theta^2$，向未来运行的时间关系唯一为
+$$
+t=\tau\sqrt{1+(\rho_0\Gamma/c)^2}.
+$$
+记 $B=c/\rho_0$，坐标时角速度为
+$$
+\Omega=\frac{\Gamma}{\sqrt{1+(\Gamma/B)^2}}\in(0,B).
+$$
+轨道沿相同的原生弧运行，每个有限 $\Gamma$ 的样本均为类时轨道。任一时钟的时移均保持给定 $\Gamma$ 时匀相位的分布，故轨道律分别在两种时钟下平稳。固有时下期望 Gram 核恰为 $K(x)/M$。坐标时下为 $\mathbb E\cos(x\Omega)$，即将同一正虚部概率律按速度映射推前后所得分布的余弦变换。
+
+坐标时角速度律具有有界支撑，其余弦变换可延拓为整函数。短时差处的损失为
+$$
+1-\mathbb E\cos(x\Omega)=\tfrac12\mathbb E(\Omega^2)x^2+O(B^4x^4).
+$$
+固有时下，$x\downarrow0$ 时损失满足 $1-K(x)/M\sim x\log(1/x)/(2M)$。故对所有充分小的正时差，固有时损失严格大于坐标时损失。长为 $H$ 的坐标时间区间上的期望实际弧长为 $H\rho_0\mathbb E\Omega<cH$。由 $\Gamma$ 的一阶矩发散，在任意正固有时跨度内，期望实际弧长无穷。
+
+端点 $B$ 处没有原子。对 $0<\epsilon<B$，求逆速度映射给出开端点邻域内的精确质量
+$$
+\mathbb P(\Omega>B-\epsilon)=\frac1M\sum_{\gamma>T_\epsilon}a_\gamma,\qquad
+T_\epsilon=\frac{B-\epsilon}{\sqrt{1-(1-\epsilon/B)^2}}.
+$$
+由于 $T_\epsilon\sim B^{3/2}/\sqrt{2\epsilon}$，正虚部谱尾估计 $R_T\sim\log T/(\pi T)$ 给出
+$$
+\mathbb P(\Omega>B-\epsilon)
+\sim\frac{\sqrt{\epsilon}\log(1/\epsilon)}{\sqrt2\,\pi M B^{3/2}}
+\qquad(\epsilon\downarrow0).
+$$
+所得谱仍为纯点谱，其正频率在 $B$ 处聚积，且具有上述质量渐近。
+
+### 统一亚光速裕度与平均坐标时间
+
+统一坐标速度上限 $\beta c$（$0<\beta<1$）等价于固有时角速度上限 $T=B\beta/\sqrt{1-\beta^2}$。固定跨度 $H$，在固有时 Gram 容差 $\delta$ 下，可行裕度 $1-\beta$ 的上确界为
+$$
+1-\frac{T_H(\delta)}{\sqrt{B^2+T_H(\delta)^2}}
+=\Theta_H\!\left(\left[\frac{\delta}{\log(1/\delta)}\right]^2\right).
+$$
+这是由角速度上限的双边估计得到的，因为 $T_H(\delta)\to\infty$ 时左侧渐近于 $B^2/(2T_H(\delta)^2)$。
+
+固定固有时长 $H$，样本经历的坐标时间为 $H\sqrt{1+(\Gamma/B)^2}$，它与 $H\Gamma/B$ 的差属于 $[0,H]$。因此，在满足该跨度固有时 Gram 容差的分布中，平均坐标时间的下确界与平均实际弧长下确界除以 $c$ 的差至多为 $H$。记 $D=\log(1/\delta)$，得到
+$$
+\frac{H}{2\pi MB}(D+\log D)^2+O_H(D).
+$$
+若要求精确的固有时 RH 核，则任意正固有时长所需的平均坐标时间均为无穷。
