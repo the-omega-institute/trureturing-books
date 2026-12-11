@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ba03d244055794a649d9f3fb50ff775a7cee802b",
-  "pinned_at": "2026-12-11T22:36:41Z",
+  "commit": "fa4515245eef9157db6737c7da5d4b4d910363a4",
+  "pinned_at": "2026-12-11T23:42:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1423,6 +1423,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchySlabGram.cauchy_slab_gram": {
+      "module": "D5/S3/Analytic/Fourier/CauchySlabGram",
+      "name": "D5.S3.Analytic.Fourier.CauchySlabGram.cauchy_slab_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:72c5f3231bb40e20486782847b68c6ed3d68d830dec66c2b225f465c994ceed1",
+      "line": 179,
+      "signature": "theorem cauchy_slab_gram {a ε : ℝ} (ha : 0 < a) (hε' : ε < 1) (lo hi : ℝ) (φ j : ℝ → ℝ) (hj : Measurable j) (hweight : ∀ x, |j x - 1| ≤ ε) (hshift : ∀ x y, |φ x - φ y - (x - y)| ≤ ε * |x - y|) : ∃ (hK : MemLp (slabKernel a lo hi) 2 ((volume : Measure ℝ).prod volume)) (hL : MemLp (deformedKernel a lo hi φ j) 2 ((volume : Measure ℝ).prod volume)), let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyWindowDeficit.physical_window_operator_deficit": {
       "module": "D5/S3/Analytic/Fourier/CauchyWindowDeficit",
       "name": "D5.S3.Analytic.Fourier.CauchyWindowDeficit.physical_window_operator_deficit",
@@ -2449,7 +2462,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeakOuterCurvatureLimit.weak_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:6830787b2b2b8f5c0d9fc5eb2526082e9223df547b2c5df184a78379d1ef18ea",
+      "statement_id": "sha256:43408e699f8d1de55449236034c1de81aecbf4281453656283121b2e46356ec2",
       "line": 940,
       "signature": "theorem weak_outer_curvature_limit : let readCost",
       "axioms": [
@@ -2470,7 +2483,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedHessianCapExpansion",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedHessianCapExpansion.weighted_cap_first_order",
       "kind": "theorem",
-      "statement_id": "sha256:e4e1ff38f0be3e8f8481c7350dee15a3db4cd091602e3fec1ac6de542120bd53",
+      "statement_id": "sha256:0a9e7f921dfc11045e97c18ef8ae3afc0a8fdde1587781699a52ecd498c88834",
       "line": 297,
       "signature": "theorem weighted_cap_first_order : let readCost",
       "axioms": [
