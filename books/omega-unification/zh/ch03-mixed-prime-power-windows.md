@@ -288,7 +288,7 @@ $$
 
 **零点的哪些频数偏移能穿过一次查询？** 把[附录 G 的八格符号函数](appendix-g-finite-trigram-channel-moments.md#prop-ou-trigram-query-moments)的 Walsh 特征记为 $h_A(x)$，按字典序排列三个符号，掩码的第 $1,2,4$ 位依次指定它们。以 $h_{A,M}$ 表示 Fejér 和，频率 $|j|\le M$ 的权重为 $1-|j|/(M+1)$。令 $x_p=\gamma\log(p)/(2\pi)$。频数除以高度 $H$ 可看见除以零点总数时消失的次阶偏移。
 
-::: {.proposition #prop-ou-landau-trigram-modes title="两只素数钟中保留的六个兰道偏移" status="written-proof" proof="pf-ou-landau-trigram-modes" repository="https://github.com/the-omega-institute/trureturing-experiments" source="First-order Landau bias of the bilateral trigram measurements" request="https://github.com/the-omega-institute/trureturing-requests/issues/1636"}
+::: {.proposition #prop-ou-landau-trigram-modes title="两只素数钟中保留的六个兰道偏移" lean="D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.twoClock_classification D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.base_three_mask_three"}
 对 $(A,B)\ne(0,0)$，先固定分辨率 $M$，取高度极限，再移去平滑，定义
 $$
 D_{AB}=\lim_{M\to\infty}\lim_{H\to\infty}\frac1H\sum_{0<\gamma\le H} h_{A,M}(x_2)h_{B,M}(x_3).
@@ -302,6 +302,8 @@ $$
 -\frac{\log p}{2\pi}\int_0^1 h_A(x)\frac{1-r^2}{1-2r\cos(2\pi x)+r^2}\,dx .
 $$
 几何衰减使上述顺序下的级数绝对收敛。反射 $x\mapsto1-x$ 同时翻转三符号，积分核为偶，故奇数个位被选中的掩码全消失。掩码 $3,6$ 在格端点外分别为 $\cos(2\pi x)$、$\cos(4\pi x)$ 的符号，求和奇次谐波得到积分 $4\arctan(r)/\pi$、$4\arctan(r^2)/\pi$。掩码 $5$ 在前半圈的四格上为 $+,-,+,-$，由于核在那里严格递减，两个相邻格差的积分均为正。对称补上后半圈即得全部符号。最后 $\arctan(1/\sqrt3)=\pi/6$ 给出所述常数。前一万个零点的原始掩码 $3$ 计数差为 $-1146$，除以末高度约为 $-0.116018$。上述平滑极限约为 $-0.116566$。未平滑计数的同阶极限还需控制随高度变化的傅里叶尾项。[推导与分格复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4174af4fc38cb200b4ac02b9e2bacf8f67a0695a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/landau-query-modes.md)
+
+[不同素数的有序偏移](lean:D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.joint_ordered_correction) · [平滑八分箱掩码的反射](lean:D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.octantShutter_reflect)
 :::
 
 **六个算术偏移能使实际判别改善多少？** 对每个零点，两只钟的八个格指示函数分别取 $M$ 阶 Fejér 平均。核非负且保持常数，八个权重构成概率分布。给定同一虚部后，左右标签按各自权重独立抽取。每一步从高度 $H$ 内按重数所计的 $N(H)$ 个正虚部均匀、有放回地重抽。令 $P(H,M,d)$ 为一个观察者携带任意参考、调用一次信道时，判别等先验深度一与固定深度 $d\ge2$ 的最佳猜中率。

@@ -19325,6 +19325,58 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.base_link_order_two": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.base_link_order_two",
+      "kind": "theorem",
+      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "line": 271,
+      "signature": "theorem base_link_order_two (v : Vertex) (s : Signs) : let start",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.card_evenFrame": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.card_evenFrame",
+      "kind": "theorem",
+      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "line": 220,
+      "signature": "theorem card_evenFrame : Fintype.card EvenFrame = 24",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.closed_frames_iff_even": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.closed_frames_iff_even",
+      "kind": "theorem",
+      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "line": 161,
+      "signature": "theorem closed_frames_iff_even (p : Equiv.Perm Corner) (t : Signs) : (∃ path : List Edge, ∀ s, baseFollow 0 s path = some (0,signedPerm p t s)) ↔ parity t = false",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.tetrahedralEquiv_compose": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.tetrahedralEquiv_compose",
+      "kind": "theorem",
+      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "line": 235,
+      "signature": "theorem tetrahedralEquiv_compose (first next : EvenFrame) : tetrahedralEquiv (compose first next) = (tetrahedralEquiv first).trans (tetrahedralEquiv next)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram.commutant_adjoint_iff": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressCharacterGram",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressCharacterGram.commutant_adjoint_iff",
@@ -23973,6 +24025,58 @@
       "statement_id": "sha256:9dbde669e4c8d1acb06da0630d3cc739789ef13d47b04eb7e049f7b19cf3caf0",
       "line": 361,
       "signature": "theorem right_histogram_negative_count (ordinates : Row → ℝ) (inside : ∀ rows ∈ batches, ∀ row ∈ rows, encloses row (ordinates row)) : ∃ h : (complexify (weightedBlock (physicalCounts ordinates) rightRotation)).IsHermitian, negIndex h = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.base_three_mask_three": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PrimeClockLandauBias.base_three_mask_three",
+      "kind": "theorem",
+      "statement_id": "sha256:e3fa0c38b50391db0295ce85d39a44a4f5c9d4184af62cfb836a96836a9e8593",
+      "line": 425,
+      "signature": "theorem base_three_mask_three : OrderedCorrection (fun M => jointAverage 2 3 M 0 3) (((-Real.log 3 / (3*Real.pi) : ℝ)) : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.joint_ordered_correction": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PrimeClockLandauBias.joint_ordered_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:e3fa0c38b50391db0295ce85d39a44a4f5c9d4184af62cfb836a96836a9e8593",
+      "line": 348,
+      "signature": "theorem joint_ordered_correction {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (first second : Fin 8) (nonconstant : first ≠ 0 ∨ second ≠ 0) : OrderedCorrection (fun M => jointAverage p q M first second) (↑(if first = 0 then marginalBias q second else if second = 0 then marginalBias p first else 0) : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.octantShutter_reflect": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PrimeClockLandauBias.octantShutter_reflect",
+      "kind": "theorem",
+      "statement_id": "sha256:e3fa0c38b50391db0295ce85d39a44a4f5c9d4184af62cfb836a96836a9e8593",
+      "line": 275,
+      "signature": "theorem octantShutter_reflect (p M : ℕ) (mask : Fin 8) (γ : ℝ) : octantShutter p M mask (-γ) = (if oddMask mask then -1 else 1) * octantShutter p M mask γ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.twoClock_classification": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PrimeClockLandauBias.twoClock_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:e3fa0c38b50391db0295ce85d39a44a4f5c9d4184af62cfb836a96836a9e8593",
+      "line": 395,
+      "signature": "theorem twoClock_classification (first second : Fin 8) (nonconstant : first ≠ 0 ∨ second ≠ 0) : OrderedCorrection (fun M => jointAverage 2 3 M first second) (↑(twoClockBias first second) : ℂ) ∧ (twoClockBias first second ≠ 0 ↔ survivingMaskPair first second) ∧ (survivingMaskPair first second → twoClockBias first second < 0 ∧ oneQueryVisible first second)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
