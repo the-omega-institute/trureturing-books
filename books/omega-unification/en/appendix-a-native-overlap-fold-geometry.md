@@ -132,3 +132,69 @@ The corresponding Bernstein basis functions are nonnegative and sum to one on th
 | $P_3$ | $(6,6)$ | 49 | $133/81$ |
 
 The independent replay `native-global-negative-fibre-fold-regularity.py` confirms all coefficients and rational amplitude identities. A separate exact check reconstructs each numerator by expanding its Bernstein basis representation. Thus all three amplitudes are strictly below $1/2$ at every strict fold under the same original fixed mount. Continuity at each fold keeps both nearby radial solution branches strictly regular. This proves the physical square-root inverse-conditioning law on the complete negative-product multiplicity boundary, including the balanced and endpoint neighborhoods above.
+
+## Sharp local uncertainty diameter at the overlap fold
+
+`ARGUED` Fix any odds ratio $k>0$ on the complete physical negative-product fold. Use the notation $H_k$ and $Q(\lambda,R)$ above, with minimizer $R_*$ and threshold $\lambda_*=2/H_k(R_*)$. Parametrize the two joined branches by the single analytic coordinate $R$ in a fixed sufficiently small neighborhood of $R_*$,
+$$
+\lambda(R)=2/H_k(R),\qquad Q(R)=Q(\lambda(R),R),\qquad Y(R)=(p(R),q(R))=\left(\frac{k\lambda(R)}{1+k\lambda(R)},\frac{\lambda(R)}{1+\lambda(R)}\right).
+$$
+The full-fold regularity theorem supplies a common fixed physical scalar mount on this neighborhood. Put $\Delta=R-R_*$, $c=\|Q'(R_*)\|>0$, $H''=H_k''(R_*)>0$, and
+$$
+L=\max\left(\frac{k}{(1+k\lambda_*)^2},\frac1{(1+\lambda_*)^2}\right),\qquad a=\frac{L\lambda_*^2 H''}{4}>0.
+$$
+Since $H_k'(R_*)=0$, one has $Q'(R_*)=Q_R(\lambda_*,R_*)$ and
+$$
+\lambda_*-\lambda(R)=\frac{\lambda_*^2H''}{4}\Delta^2+O(\Delta^3),\qquad \|Y(R)-Y(R_*)\|_\infty=a\Delta^2+O(|\Delta|^3).
+$$
+Both first derivatives of the overlap components with respect to $\lambda$ are positive, giving the maximum coefficient $L$. For any two parameters $R_1,R_2$ in a shrinking neighborhood of $R_*$, the projective chord distance satisfies the uniform expansion
+$$
+d_{\rm proj}(Q(R_1),Q(R_2))=(c+o(1))|R_1-R_2|.
+$$
+Indeed the fundamental theorem of calculus expresses the divided difference of $Q$ as the mean of $Q'$, uniformly tending to $Q'(R_*)$. The projective chord equals the Euclidean chord times $\sqrt{(1+Q(R_1)\cdot Q(R_2))/2}$, whose value tends uniformly to one.
+
+Consider a report exactly centred at $Y(R_*)$, with the independent scalar error budgets $|p-p_*|,|q-q_*|\le\delta$. Define the compatible-state diameter within the given fixed-ratio local negative-product family as the supremum of $d_{\rm proj}$ over compatible pairs. The two overlap functions are strictly monotone on each branch, since $H_k$ is strictly decreasing towards its minimizer and increasing after it, with $\lambda=2/H_k$. For small $\delta$, the compatible parameter interval has endpoints $R_*\pm\sqrt{\delta/a}+O(\delta)$, by the analytic fold inversion. Any compatible state lies between these endpoints. The two endpoints are themselves compatible, so the uniform distance expansion gives the sharp asymptotic
+$$
+\operatorname{diam}_{\rm overlap}(\delta)\sim\frac{2c}{\sqrt a}\sqrt\delta.
+$$
+With the branch known, the same argument for its one-sided interval gives leading constant $c/\sqrt a$. At the balanced fold, with errors measured in the common overlap $P=p=q$, the two-sided coefficient is $\sqrt{77}/7$.
+
+Add a calibrated labelled imaginary unit line probe $n$ with the retained laboratory frame. Put $T=\operatorname{Im}(\overline{Q(R_*)}Q'(R_*))$. The unit preparation curve has tangent orthogonal to $Q(R_*)$, so $|T|=c$. For the corresponding line-projector report $P_n(Q)$ its relative quaternion has imaginary part $T\Delta+O(\Delta^2)$. The exact Frobenius line-projector formula $8d_n(1-d_n)$ for the squared difference, where $d_n$ is the squared relative imaginary component orthogonal to $n$, gives
+$$
+\|P_n(Q(R))-P_n(Q(R_*))\|_F=b_n|\Delta|+O(\Delta^2),\qquad b_n=\sqrt{8(c^2-(T\cdot n)^2)}.
+$$
+At least two of the three coordinate probes have $b_n>0$. Since $b_i^2+b_j^2+b_k^2=16c^2$, the largest of their three values of $b_n^2$ is at least $16c^2/3$. Choose a resolving probe with $b_n>0$ and add the exact fold-centred projector report with Frobenius error budget $\delta$. Every compatible state then satisfies $|\Delta|\le(\delta/b_n)(1+o(1))$. Conversely the parameters $\Delta=\pm(\delta/b_n)(1-\sqrt\delta)$ are compatible for all sufficiently small $\delta$, since their projector errors are $\delta-\delta^{3/2}+O(\delta^2)$ and their overlap errors are $O(\delta^2)$. Consequently the new diameter obeys
+$$
+\operatorname{diam}_{\rm overlap+line}(\delta)\sim\frac{2c}{b_n}\delta.
+$$
+For the balanced fold the established $r=-yz$ tangent has squared norm $99/7$ and relative imaginary direction $(-5\sqrt7/7,2-3\sqrt7/7,2+3\sqrt7/7)$. A regular change of the local preparation parameter rescales $c$ and $b_n$ equally. The calibrated $j$ probe therefore gives the exact diameter constant $2c/b_j=\sqrt{99/[2(62+12\sqrt7)]}$. Both diameter results concern the specified local fixed-ratio family with a fold-centred report.
+
+`MODEL / ARGUED` Under the imported RH input, the complete even corrected arithmetic kernel $K$ has positive paired weights $a_\gamma=2/(\gamma^2+1/4)$ and total mass $M=K(0)>0$. For symmetric jitter law $\nu$ write $\phi(\omega)=\int\cos(\omega x)\,d\nu(x)$ and the spectral smoothing bias
+$$
+D_\nu(h)=\sum_{\gamma>0}a_\gamma(1-\phi(h\gamma))=M-\int K(hx)\,d\nu(x).
+$$
+Positive ordinates are counted with multiplicity. Suppose the scalar and optional matrix report errors at the prescribed arithmetic time $\tau$ are calibrated in the independent coefficient-testing model
+$$
+ e_j(\tau)=\frac1M\sum_{\gamma>0}a_\gamma(1-\phi(h\gamma))\operatorname{Re}(C_{\gamma,j}e^{i\gamma\tau}),\qquad |C_{\gamma,j}|\le1,
+$$
+$$
+ E(\tau)=\frac1M\sum_{\gamma>0}a_\gamma(1-\phi(h\gamma))\operatorname{Re}(C_{\gamma,n}e^{i\gamma\tau}),\qquad \|C_{\gamma,n}\|_F\le1.
+$$
+The matrix direction is symmetric and the real part is entrywise. The coefficient choices in the two scalar channels and the matrix channel are independent. Let $\delta(h)=D_\nu(h)/M$. The triangle inequalities and positivity of weights and multipliers put the error vector in the product of two real intervals and the symmetric matrix Frobenius ball of radius $\delta(h)$. Conversely for any prescribed real $e$ or symmetric matrix $E$ in its ball, if $\delta(h)>0$ choose all coefficients in that channel to be $(e/\delta(h))e^{-i\gamma\tau}$ or $(E/\delta(h))e^{-i\gamma\tau}$. These have norm at most one and realize the chosen error exactly. At $\delta(h)=0$ every error is zero. Independence therefore makes the error set exactly the product of the two scalar intervals and optional matrix ball, so the sharp deterministic diameter asymptotics apply to this whole calibrated error class.
+
+For any nondegenerate symmetric probability law with finite second moment, put $\mu_1=\mathbb E|X|>0$, $\mu_{1,\log}=\mathbb E(|X|\log|X|)$ with $0\log0=0$, and $\mu_2=\mathbb EX^2$. The library's corrected full-kernel cusp expansion is $K(t)=M+(t/2)\log t+c_0t+R(t)$, $|R(t)|\le2t^2$ for $0<t\le1/2$, $c_0=(\gamma_E-1+\log(2\pi))/2$. Absolute convergence and positive mass also give $|K|\le M$. For $t\ge1/2$ the elementary inequalities $|\log t|\le2t$, $2M\le8Mt^2$ imply
+$$
+|M-K(t)+(t/2)\log t+c_0t|\le(8M+1+2|c_0|)t^2.
+$$
+Thus the cusp remainder bound extends globally with $C=\max(2,8M+1+2|c_0|)$. Since $|X|\log|X|$ is integrable under the moment assumption, substitution $t=h|X|$ yields the rigorous general expansion
+$$
+\left|D_\nu(h)-\left[\frac{h\mu_1}{2}\log\frac1h-\frac h2\mu_{1,\log}-c_0h\mu_1\right]\right|\le C\mu_2h^2.
+$$
+In particular $\delta(h)\sim[\mu_1/(2M)]h\log(1/h)$. [Corrected full-kernel cusp remainder](https://github.com/the-omega-institute/trureturing/blob/b0a096f62db56e6c6723ee6f539660f1aaa70b2c/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L337)
+
+In this model the fixed-ratio physical fold therefore has sharp local uncertainty asymptotics
+$$
+\operatorname{diam}_{\rm overlap}(\delta(h))\sim \frac{2c}{\sqrt a}\sqrt{\frac{\mu_1}{2M}}\sqrt{h\log(1/h)},\qquad
+\operatorname{diam}_{\rm overlap+line}(\delta(h))\sim\frac{c\mu_1}{M b_n}\,h\log(1/h).
+$$
+For the balanced example with the $j$ probe these leading coefficients are $\sqrt{77}\sqrt{\mu_1/(2M)}/7$ and $\sqrt{99/[2(62+12\sqrt7)]}\,\mu_1/(2M)$. They quantify the change of local uncertainty exponent from the fold projection to a transverse geometric observation under the same calibrated spectral smoothing. The imported RH spectral formula and the independent coefficient-testing detector calibration are the premises of the arithmetic application. The geometric diameter assertions use the physical fold and projector model independently of RH. Exact coefficient identities are checked by `native-global-rh-fold-noise-calibration.py`, which was independently replayed successfully.

@@ -132,3 +132,69 @@ $$
 | $P_3$ | $(6,6)$ | 49 | $133/81$ |
 
 独立复演 `native-global-negative-fibre-fold-regularity.py` 确认所有系数及有理振幅恒等式。另一次精确检查通过展开 Bernstein 基表示重构了每个分子。因此，在每个严格折叠上使用同一原始固定配准，三个振幅均严格小于 $1/2$。每个折叠点处的连续性使附近两个径向解分支仍严格正则。这将物理平方根逆条件性定律建立于完整负乘积多重性边界，包括上文的平衡点与端点邻域。
+
+## 重叠折叠点处的锐利局部不确定性直径
+
+`ARGUED` 在完整物理负乘积折叠上固定任意赔率比 $k>0$。采用前面的 $H_k$、$Q(\lambda,R)$ 及极小点 $R_*$、阈值 $\lambda_*=2/H_k(R_*)$。在 $R_*$ 的固定充分小邻域内，以单个解析坐标 $R$ 参数化两个相接的分支：
+$$
+\lambda(R)=2/H_k(R),\qquad Q(R)=Q(\lambda(R),R),\qquad Y(R)=(p(R),q(R))=\left(\frac{k\lambda(R)}{1+k\lambda(R)},\frac{\lambda(R)}{1+\lambda(R)}\right).
+$$
+完整折叠的正则性定理在此邻域上给出共同固定的物理标量配准。令 $\Delta=R-R_*$、$c=\|Q'(R_*)\|>0$、$H''=H_k''(R_*)>0$，并取
+$$
+L=\max\left(\frac{k}{(1+k\lambda_*)^2},\frac1{(1+\lambda_*)^2}\right),\qquad a=\frac{L\lambda_*^2 H''}{4}>0.
+$$
+因为 $H_k'(R_*)=0$，有 $Q'(R_*)=Q_R(\lambda_*,R_*)$ 以及
+$$
+\lambda_*-\lambda(R)=\frac{\lambda_*^2H''}{4}\Delta^2+O(\Delta^3),\qquad \|Y(R)-Y(R_*)\|_\infty=a\Delta^2+O(|\Delta|^3).
+$$
+两个重叠分量关于 $\lambda$ 的一阶导数均为正，故得到最大系数 $L$。对 $R_*$ 收缩邻域中的任意两个参数 $R_1,R_2$，射影弦距满足一致展开
+$$
+d_{\rm proj}(Q(R_1),Q(R_2))=(c+o(1))|R_1-R_2|.
+$$
+事实上，微积分基本定理将 $Q$ 的差商表示为 $Q'$ 的均值，一致趋于 $Q'(R_*)$。射影弦距等于欧氏弦距乘 $\sqrt{(1+Q(R_1)\cdot Q(R_2))/2}$，后者一致趋于一。
+
+考虑精确以 $Y(R_*)$ 为中心的报告，并对两个标量分别给出误差预算 $|p-p_*|,|q-q_*|\le\delta$。在指定的固定赔率比局部负乘积族内，定义相容状态直径为可行状态对的 $d_{\rm proj}$ 上确界。因为 $H_k$ 在极小点左侧严格递减、右侧严格递增，且 $\lambda=2/H_k$，故两种重叠函数分别在每个分支上严格单调。由解析折叠反演，当 $\delta$ 充分小时，可行的参数区间端点为 $R_*\pm\sqrt{\delta/a}+O(\delta)$。所有相容状态都位于这些端点之间，而两个端点自身相容。由一致距离展开得到锐利渐近式
+$$
+\operatorname{diam}_{\rm overlap}(\delta)\sim\frac{2c}{\sqrt a}\sqrt\delta.
+$$
+在已知分支的情况下，对单侧区间使用相同论证，领先系数为 $c/\sqrt a$。在平衡折叠处以共同重叠 $P=p=q$ 度量误差，双侧系数为 $\sqrt{77}/7$。
+
+加入一个保留实验坐标系的经校准带标签虚单位线探针 $n$。令 $T=\operatorname{Im}(\overline{Q(R_*)}Q'(R_*))$。单位制备曲线的切向量与 $Q(R_*)$ 正交，所以 $|T|=c$。对相应线投影矩阵报告 $P_n(Q)$，相对四元数的虚部为 $T\Delta+O(\Delta^2)$。由精确 Frobenius 线投影差平方公式 $8d_n(1-d_n)$，其中 $d_n$ 是垂直于 $n$ 的相对虚部的平方范数，得到
+$$
+\|P_n(Q(R))-P_n(Q(R_*))\|_F=b_n|\Delta|+O(\Delta^2),\qquad b_n=\sqrt{8(c^2-(T\cdot n)^2)}.
+$$
+三个坐标探针中至少两个满足 $b_n>0$。因为 $b_i^2+b_j^2+b_k^2=16c^2$，三者中 $b_n^2$ 的最大值至少为 $16c^2/3$。选择一个 $b_n>0$、能够分辨该切向变化的探针，加入精确以折叠为中心的投影矩阵报告，Frobenius 误差预算同取 $\delta$。此时每个相容状态都满足 $|\Delta|\le(\delta/b_n)(1+o(1))$。反之对充分小的 $\delta$，参数 $\Delta=\pm(\delta/b_n)(1-\sqrt\delta)$ 均相容，因为其投影误差为 $\delta-\delta^{3/2}+O(\delta^2)$，重叠误差为 $O(\delta^2)$。因此新的直径满足
+$$
+\operatorname{diam}_{\rm overlap+line}(\delta)\sim\frac{2c}{b_n}\delta.
+$$
+在平衡折叠处，已建立的 $r=-yz$ 切向量的平方范数为 $99/7$，相对虚部方向为 $(-5\sqrt7/7,2-3\sqrt7/7,2+3\sqrt7/7)$。局部制备参数的正则变换对 $c,b_n$ 施加相同尺度因子，故经校准的 $j$ 探针给出精确直径系数 $2c/b_j=\sqrt{99/[2(62+12\sqrt7)]}$。两个直径结论均针对带折叠中心报告的指定局部固定赔率比族。
+
+`MODEL / ARGUED` 在导入 RH 的条件下，完整偶对称背景修正算术核 $K$ 的成对权重为正的 $a_\gamma=2/(\gamma^2+1/4)$，总质量为 $M=K(0)>0$。对对称抖动分布 $\nu$，令 $\phi(\omega)=\int\cos(\omega x)\,d\nu(x)$，谱平滑偏差为
+$$
+D_\nu(h)=\sum_{\gamma>0}a_\gamma(1-\phi(h\gamma))=M-\int K(hx)\,d\nu(x).
+$$
+正纵标按重数计。假设在指定算术时间 $\tau$ 上的标量报告误差及可选矩阵报告误差已校准为独立系数测试模型
+$$
+ e_j(\tau)=\frac1M\sum_{\gamma>0}a_\gamma(1-\phi(h\gamma))\operatorname{Re}(C_{\gamma,j}e^{i\gamma\tau}),\qquad |C_{\gamma,j}|\le1,
+$$
+$$
+ E(\tau)=\frac1M\sum_{\gamma>0}a_\gamma(1-\phi(h\gamma))\operatorname{Re}(C_{\gamma,n}e^{i\gamma\tau}),\qquad \|C_{\gamma,n}\|_F\le1.
+$$
+矩阵方向取对称矩阵，实部按元素取值。两个标量通道与矩阵通道中的系数选择相互独立。令 $\delta(h)=D_\nu(h)/M$。由三角不等式及权重、乘子非负，误差向量位于半径为 $\delta(h)$ 的两个实区间与对称矩阵 Frobenius 球的直积内。反过来，对相应球中任意已指定实数 $e$ 或对称矩阵 $E$，若 $\delta(h)>0$，在该通道取全部系数为 $(e/\delta(h))e^{-i\gamma\tau}$ 或 $(E/\delta(h))e^{-i\gamma\tau}$。这些系数范数至多为一，并精确实现所选误差。当 $\delta(h)=0$ 时全部误差为零。因此独立性使误差集合恰好等于两个标量区间与可选矩阵球的直积，上述锐利确定性直径渐近式适用于这个完整校准误差类。
+
+对任意具有有限二阶矩的非退化对称概率分布，令 $\mu_1=\mathbb E|X|>0$、$\mu_{1,\log}=\mathbb E(|X|\log|X|)$（约定 $0\log0=0$）和 $\mu_2=\mathbb EX^2$。已有库中完整背景修正核的尖点展开为 $K(t)=M+(t/2)\log t+c_0t+R(t)$，其中 $0<t\le1/2$ 时 $|R(t)|\le2t^2$、$c_0=(\gamma_E-1+\log(2\pi))/2$。绝对收敛及正质量还给出 $|K|\le M$。对 $t\ge1/2$，初等不等式 $|\log t|\le2t$、$2M\le8Mt^2$ 推出
+$$
+|M-K(t)+(t/2)\log t+c_0t|\le(8M+1+2|c_0|)t^2.
+$$
+故以 $C=\max(2,8M+1+2|c_0|)$ 将尖点余量界扩展至全域。由于矩假设下 $|X|\log|X|$ 可积，代入 $t=h|X|$ 得到严格通用展开
+$$
+\left|D_\nu(h)-\left[\frac{h\mu_1}{2}\log\frac1h-\frac h2\mu_{1,\log}-c_0h\mu_1\right]\right|\le C\mu_2h^2.
+$$
+特别地，$\delta(h)\sim[\mu_1/(2M)]h\log(1/h)$。 [完整背景修正核尖点余量](https://github.com/the-omega-institute/trureturing/blob/b0a096f62db56e6c6723ee6f539660f1aaa70b2c/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L337)
+
+因此在该模型中，固定赔率比的物理折叠具有锐利局部不确定性渐近式
+$$
+\operatorname{diam}_{\rm overlap}(\delta(h))\sim \frac{2c}{\sqrt a}\sqrt{\frac{\mu_1}{2M}}\sqrt{h\log(1/h)},\qquad
+\operatorname{diam}_{\rm overlap+line}(\delta(h))\sim\frac{c\mu_1}{M b_n}\,h\log(1/h).
+$$
+对于带 $j$ 探针的平衡例，两个领先系数分别是 $\sqrt{77}\sqrt{\mu_1/(2M)}/7$ 与 $\sqrt{99/[2(62+12\sqrt7)]}\,\mu_1/(2M)$。这些量确定了同一经校准谱平滑下从折叠投影到横截几何观测时的局部不确定性指数变化。导入的 RH 谱公式和独立系数测试探测器的校准是算术应用前提。几何直径结论仅依赖物理折叠与投影矩阵模型，其成立独立于 RH。精确系数恒等式由 `native-global-rh-fold-noise-calibration.py` 检查并经独立成功复演。
