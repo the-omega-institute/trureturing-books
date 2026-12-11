@@ -1,5 +1,11 @@
 # Global RH spectral realizations and observations
 
+Do the complete signed RH reading $F=K/M$ (with $M=K(0)>0$) and the squared reading $h=F^2$ differ under the global necessary tests for finite native orbits?
+Their spectral measures differ, and their generated discrete additive groups may differ, but the two tests over all real additive maps are separately equivalent: corresponding small-lag lower limits are exactly doubled, and the first absolute moments are finite or infinite together.
+The key is to match every map on the two actual frequency groups before comparing the convolution spectra.
+We first prove the general finite-orbit constraint, then give this full comparison and its zero-frequency consequences, and finally distinguish observations at finite gate vertices from continuous traversal of native arcs and its costs.
+RH, the complete spectral expansion, the zero count and the cusp expansion are existing mathematical inputs; the comparison here is an `ARGUED` written derivation.
+
 ## Global pure-point constraints for finite native orbits
 
 `ARGUED` Use the original signed gates $Q\mapsto lQ\bar r$. Their factors lie in the group of 24 Hurwitz units, so every sample started from one quaternion remains in a finite orbit under the bilateral group. The initial quaternion may vary with the sample. In a global law, let $Q(t)$ denote the random unit quaternion at each $t\in\mathbb R$, and suppose its signed Gram kernel is stationary and pure point:
@@ -35,6 +41,225 @@ Let $\Delta_a(u)=\sum_\gamma m_\gamma[1-\cos(u a(\gamma))]$. Orthogonality gives
 
 This proof uses the finite orbit condition and the exact global two-point identity. It only requires the prescribed processes $Q(t)$ at deterministic times. The underlying rephased families may use different time grids and no path regularity of those families is assumed.
 
+### Comparing the additive tests for the original and squared spectra
+
+We now instantiate the general spectrum above. Let $I$ index every signed nontrivial zero occurrence, retaining analytic multiplicity.
+The existing RH spectral input supplies real nonzero ordinates $\gamma_k$ and
+
+$$
+\begin{aligned}
+w_k&=(1/4+\gamma_k^2)^{-1},\qquad p_k=w_k/M,\\
+M&=\sum_{k\in I}w_k\in(0,\infty),\\
+\mu&=\sum_{k\in I}p_k\delta_{\gamma_k}
+=\sum_{\gamma\in\Sigma}m_\gamma\delta_\gamma,\\
+m_\gamma&=\sum_{\gamma_k=\gamma}p_k,\\
+F(t)&=K(t)/M=\int e^{it\gamma}\,d\mu(\gamma).
+\end{aligned}
+$$
+
+Here $\Sigma$ always means the set of positive-mass atoms, without taking a topological closure; $\mu$ is symmetric, has total mass one, and has $\mu(\{0\})=0$.
+If a signed ordinate has multiplicity $r_\gamma$, then $m_\gamma=r_\gamma/[M(1/4+\gamma^2)]$.
+The conjugate-pair mass per positive ordinate occurrence remains $a_\gamma/M=2/[M(1/4+\gamma^2)]$, as used below.
+These definitions leave $K$, the weights, $M$ and the entire real time domain unchanged.
+
+The squared reading has precisely the spectral probability $\mu_2=\mu*\mu$. Explicitly,
+
+$$
+\begin{aligned}
+\Sigma_2&=\Sigma+\Sigma,\qquad
+\mu_2=\sum_{\lambda\in\Sigma_2}n_\lambda\delta_\lambda,\\
+n_\lambda&=\sum_{\substack{\gamma,\eta\in\Sigma\\\gamma+\eta=\lambda}}m_\gamma m_\eta\\
+&=\frac{1}{M^2}\sum_{\substack{k,l\in I\\\gamma_k+\gamma_l=\lambda}}w_kw_l,\\
+\int e^{it\lambda}\,d\mu_2(\lambda)&=F(t)^2=h(t).
+\end{aligned}
+$$
+
+The original series converges uniformly and absolutely by $\sum_kp_k=1$, and the product series is controlled by $\sum_{k,l}p_kp_l=1$, so multiplication and regrouping by equal frequency sums are valid.
+Tonelli gives $\sum_\lambda n_\lambda=1$; every pair of supported atoms contributes positive mass, making the atomic set exactly $\Sigma_2$.
+Negating both frequencies also gives $n_{-\lambda}=n_\lambda$, so the squared spectrum is symmetric.
+The formula includes all ordered occurrence pairs: multiplicities $r_\gamma,r_\eta$ give $r_\gamma r_\eta$ cross terms, and pairing one ordinate with itself gives $r_\gamma^2$ terms.
+Different ordinate pairs with the same sum also contribute in full. There is no deletion, cancellation or renormalization.
+
+In particular, the squared spectrum has zero-frequency mass
+
+$$
+\begin{aligned}
+\kappa&=\mu_2(\{0\})=\sum_{\gamma\in\Sigma}m_\gamma^2
+=\frac12\sum_{\gamma>0}\beta_\gamma^2,\\
+\beta_\gamma&=2m_\gamma,\qquad \sum_{\gamma>0}\beta_\gamma=1.
+\end{aligned}
+$$
+
+Thus $0<\kappa\le1/2$, with $\kappa=1/2$ exactly when the original spectrum consists of one conjugate frequency pair.
+Indeed $1-\sum\beta_\gamma^2=\sum_{\gamma\ne\eta>0}\beta_\gamma\beta_\eta$, whose terms are nonnegative.
+The given cumulative zero count is unbounded, whereas bounded heights contain finitely many occurrences and each analytic multiplicity is finite. The actual complete spectrum therefore has infinitely many distinct positive ordinates, yielding $0<\kappa<1/2$.
+This is a statement about spectral mass. The zero atom remains in the probability $\mu_2$ of total mass one.
+
+Next consider the actual discrete groups
+
+$$
+\Lambda=\operatorname{span}_{\mathbb Z}\Sigma,\qquad
+\Lambda_2=\operatorname{span}_{\mathbb Z}\Sigma_2.
+$$
+
+Both are treated as discrete algebraic groups. Even if they are dense in the usual real topology, the maps below need not be continuous in that topology.
+Fix $\gamma_*\in\Sigma$. Symmetry and
+$\gamma+\eta=(\gamma-\gamma_*)+(\eta-\gamma_*)+2\gamma_*$ give
+
+$$
+\Lambda_2=\operatorname{span}_{\mathbb Z}
+\bigl(\{\gamma-\gamma_*:\gamma\in\Sigma\}\cup\{2\gamma_*\}\bigr),
+\qquad 2\Lambda\subseteq\Lambda_2\subseteq\Lambda.
+$$
+
+Hence $\Lambda/\Lambda_2$ is generated by the common coset of every supported frequency, and that coset has order at most two.
+More explicitly, $\Lambda_2$ consists exactly of elements admitting an expression $\sum_j z_j\gamma_j$ with even coefficient sum: pair sums have even total, and the converse follows by expressing such a combination in the displayed differences and $2\gamma_*$.
+It follows that $\Lambda_2=\Lambda$ exactly when there is a finite integer relation $\sum_jz_j\gamma_j=0$ with odd $\sum_jz_j$.
+An odd relation kills the only possible order-two coset; conversely, expressing $\gamma_*$ as an integer combination of pair sums and moving terms gives an odd relation.
+When no such relation exists, coefficient sum modulo two defines a well-defined surjection $\varepsilon:\Lambda\to\mathbb Z/2\mathbb Z$ whose kernel is exactly $\Lambda_2$, so the index is two.
+We do not select either case for the actual zeta ordinates.
+
+Although the groups may differ, all real additive maps have a canonical correspondence:
+
+$$
+\begin{aligned}
+\operatorname{Hom}(\Lambda,\mathbb R)&\longrightarrow
+\operatorname{Hom}(\Lambda_2,\mathbb R),\\
+a&\longmapsto b=a|_{\Lambda_2},\\
+a(\lambda)&=\tfrac12 b(2\lambda)\qquad (\lambda\in\Lambda).
+\end{aligned}
+$$
+
+The last line gives the inverse. It is defined by $2\Lambda\subseteq\Lambda_2$, is additive, and recovers $b$ on $\Lambda_2$ because $b(2\lambda)=2b(\lambda)$ there.
+Every extension must satisfy $2a(\lambda)=b(2\lambda)$, proving uniqueness.
+If $a(\gamma)\ne0$, then $2\gamma\in\Sigma_2$ and $b(2\gamma)=2a(\gamma)\ne0$; if $a$ vanishes on $\Sigma$, it vanishes on all of $\Lambda$.
+This bijection therefore matches exactly the maps that are nonzero on the support, as required by each test.
+The groups also have the same rational span $V$. Clearing finitely many denominators writes every $v\in V$ as $v=\lambda/n$ for $\lambda\in\Lambda$ and a positive integer $n$.
+Every map extends uniquely to a rational-linear map on $V$ by assigning $a(\lambda)/n$, with independence of representation verified by cross-multiplication.
+Prescribed ordinate values $\gamma\mapsto x_\gamma$ define an allowed map exactly when they preserve every actual integer relation.
+For the converse, set $a(\sum_jz_j\gamma_j)=\sum_jz_jx_{\gamma_j}$. The difference of two representations is a relation, so this value is well-defined and additive.
+Multiplicity increases mass, not the freedom to assign values independently.
+The correspondence uses unique division by two in the real additive group; it does not identify the groups themselves.
+
+Fix corresponding $a,b$ and write $\xi_a=a_*\mu$ for the image measure. It is a symmetric probability, retaining all image collisions, including atoms mapped to zero.
+Since $b(\gamma+\eta)=a(\gamma)+a(\eta)$, the same nonnegative double sum proves $b_*\mu_2=\xi_a*\xi_a$.
+Its atoms and zero-frequency mass are explicitly
+
+$$
+\xi_a(\{x\})=\sum_{a(\gamma)=x}m_\gamma,\qquad
+(b_*\mu_2)(\{0\})=\sum_{x\in a(\Sigma)}\xi_a(\{x\})^2.
+$$
+
+The second identity groups all ordered pairs with $a(\gamma)+a(\eta)=0$ and uses $\xi_a(\{-x\})=\xi_a(\{x\})$. It includes frequencies that were not opposite before the map but have opposite images.
+Define
+
+$$
+\begin{aligned}
+\varphi_a(u)&=\sum_\gamma m_\gamma\cos(u a(\gamma)),\\
+\Delta_a(u)&=1-\varphi_a(u),\\
+\Delta^{(2)}_b(u)&=\sum_\lambda n_\lambda[1-\cos(u b(\lambda))]\\
+&=1-\varphi_a(u)^2\\
+&=(1+\varphi_a(u))\Delta_a(u)
+=2\Delta_a(u)-\Delta_a(u)^2.
+\end{aligned}
+$$
+
+Symmetry makes $\varphi_a$ real with $|\varphi_a|\le1$.
+Each $a(\gamma)$ is a finite real number, so dominated convergence and total mass one give $\varphi_a(u)\to1$, without requiring a finite first moment or topological continuity of $a$.
+For any $0<\epsilon<2$, all sufficiently small positive $u$ satisfy
+
+$$
+(2-\epsilon)\frac{\Delta_a(u)}u
+\le\frac{\Delta^{(2)}_b(u)}u
+\le(2+\epsilon)\frac{\Delta_a(u)}u.
+$$
+
+All quotients are nonnegative. Taking lower limits and then $\epsilon\downarrow0$ gives
+
+$$
+\liminf_{u\downarrow0}\frac{\Delta^{(2)}_b(u)}u
+=2\liminf_{u\downarrow0}\frac{\Delta_a(u)}u
+\quad\text{in }[0,+\infty].
+$$
+
+If the original lower limit is zero, the upper bound forces zero; for a finite positive value, the two bounds give twice that value; for infinity, the lower bound forces infinity.
+The conclusion holds for each matched map, without interchanging the universal map quantifier and the limit.
+
+The first absolute moments require a separate comparison. Write
+
+$$
+J_a=\sum_\gamma m_\gamma|a(\gamma)|,\qquad
+J^{(2)}_b=\sum_\lambda n_\lambda|b(\lambda)|.
+$$
+
+Let $X,Y$ be the coordinates under the product measure $\xi_a\times\xi_a$. Tonelli gives $J^{(2)}_b=\mathbb E|X+Y|$, and symmetry gives $\mathbb E|X+Y|=\mathbb E|X-Y|$.
+The pointwise identity $(|x+y|+|x-y|)/2=\max(|x|,|y|)$ follows in two cases: if $|x|\ge|y|$, the numerator sums to $2|x|$; otherwise interchange $x,y$.
+It follows that
+
+$$
+J^{(2)}_b=\mathbb E\max(|X|,|Y|),\qquad
+J_a\le J^{(2)}_b\le2J_a.
+$$
+
+These nonnegative integral identities and inequalities allow infinite values. The product measure is an integral representation of convolution, not an independence assumption on zero phases or a native process construction.
+They immediately imply $J_a<\infty\iff J^{(2)}_b<\infty$ and $J_a=\infty\iff J^{(2)}_b=\infty$.
+
+If $J_a=0$, positivity of the masses forces $a$ to vanish on the support, and both moments are zero.
+If $0<J_a<\infty$, then $J^{(2)}_b=J_a$ exactly when $|a(\gamma)|$ is the same constant $c>0$ at every supported atom.
+Indeed the difference is $\mathbb E(|Y|-|X|)_+$. If it vanishes, each positive-mass ordered pair has its magnitudes ordered in that direction; reversing the pair forces equality. The converse follows directly from the maximum formula for constant magnitude.
+
+Still in the finite-moment case, $2J_a-J^{(2)}_b=\mathbb E\min(|X|,|Y|)$. A positive-mass diagonal pair with $a(\gamma)\ne0$ makes this strictly positive.
+Thus a nonzero map satisfies $J_a\le J^{(2)}_b<2J_a$, and the finite upper equality occurs only for the zero map.
+In the nonzero constant-magnitude case, $\xi_a=(\delta_c+\delta_{-c})/2$, so $\varphi_a(u)=\cos(cu)$ and both deficits divided by $u$ tend to zero.
+
+If $J_a=\infty$, both moments are infinite; no subtraction or strict comparison of them is made.
+
+Let $\mathcal P(\theta)$ mean that the spectral probability $\theta$ passes the positive-lower-limit test for every real additive map nonzero on its support, and let $\mathcal A(\theta)$ mean that all such maps have divergent first absolute moment.
+Each test uses the discrete group generated by its own spectrum. The map bijection gives the separate equivalences
+
+$$
+\mathcal P(\mu)\iff\mathcal P(\mu_2),\qquad
+\mathcal A(\mu)\iff\mathcal A(\mu_2).
+$$
+
+Use restriction from the original spectrum to the square, and unique extension in the other direction. The factor-two formula transfers positive lower limits, and the two-sided moment bounds transfer divergence.
+Failure witnesses also match in both directions: failure of the lower-limit test is precisely an eligible map with lower limit zero, and failure of the moment test is precisely an eligible map with finite moment.
+For either spectrum, a finite moment gives convergence of the deficit divided by $u$ to zero, by $0\le(1-\cos(ux))/u\le|x|$, pointwise convergence to zero, and dominated convergence.
+Hence $\mathcal P$ implies $\mathcal A$; no converse from divergent moment to positive lower limit is asserted here.
+The zero map is excluded on both sides and has identically zero deficits and moments. If a general spectrum degenerates to $\delta_0$, both groups are zero and both universal tests are vacuous; the actual RH spectrum is not this case.
+
+For the actual data, the complete spectral input supplies each hypothesis: nonempty countable symmetric support, positive masses and normalization. The comparison therefore needs neither simple zeros nor an independence assumption.
+Put $U=M-K$. Ordinary scalings $a(\lambda)=c\lambda$, $c\ne0$, do pass the positive-lower-limit test. The given cusp and evenness yield
+
+$$
+\frac{\Delta_a(u)}u
+=\frac{U(|c|u)}{Mu}
+=\frac{|c|}{2M}\log(1/u)+O_c(1)\longrightarrow\infty.
+$$
+
+The corresponding squared-spectrum lower limit is also infinite, and both moments diverge.
+The test over all abstract maps still requires a decision: does there exist a nonzero assignment $\gamma\mapsto x_\gamma$ preserving every relation $\sum_jz_j\gamma_j=0\Rightarrow\sum_jz_jx_{\gamma_j}=0$, but with weighted-deficit lower limit zero or with $\sum_\gamma m_\gamma|x_\gamma|$ finite?
+No such actual witness, or proof of its absence, is given here. Ordinary scalings do not replace this universal question. Existence of an actual odd relation is likewise undecided, but does not affect the proved correspondence.
+
+Reusing the finite-orbit constraint above, an exact global signed Gram realization of either reading in that model would force its spectrum to pass both tests, and hence force the other spectrum to pass them too.
+Any valid failure witness excludes both readings within that finite-orbit class. Passing the tests provides neither native realization, a positive ladder decomposition, nor a classification of all global obstructions.
+The hypothesis places each sample in one finite orbit of the original bilateral Hurwitz gate group.
+Local finiteness of acute steps on an arbitrary $S^3$ path does not supply this global finite-orbit condition. The continuous arc-interior observations below use a different observation class.
+
+Write $\widehat\theta(t)=\int e^{it\lambda}\,d\theta(\lambda)$. Both spectra give real positive semidefinite Gram kernels. For finitely many real coefficients $c_j$ and real times $t_j$,
+
+$$
+\sum_{i,j}c_ic_j\widehat\theta(t_i-t_j)
+=\int\left|\sum_jc_je^{it_j\lambda}\right|^2d\theta(\lambda)\ge0,
+\qquad \theta\in\{\mu,\mu_2\}.
+$$
+
+The exchanges are bounded by $(\sum_j|c_j|)^2$. This Gram positivity differs from pointwise scalar nonnegativity; $h\ge0$ follows separately from squaring.
+The cusp gives $0<F(t)<1$ for sufficiently small positive lags, so $F,h$ are continuous nonconstant real functions. The intermediate value theorem puts a nondegenerate interval in each range, so neither is a rational-valued reading on the whole real time domain.
+Allowing rational coefficients in Gram tests changes none of this and establishes no rank statement over the rationals.
+The time heap remains $[s,t,u]=s-t+u=u-t+s$, so squaring the reading leaves its outer-slot commutativity unchanged.
+These spectral comparisons supply no native controls, physical zero modes, full Law III or physical unification claim.
+
 ### Obstructions and the stationary observable factor
 
 A finite-support spectrum with any nonzero frequency is impossible, by taking $a(\lambda)=\lambda$. More generally, if a supported positive $\gamma_0$ lies outside the rational span of the remaining positive frequencies, there is a rational-linear map on their span together with $\gamma_0$ sending $\gamma_0$ to $1$ and vanishing on the others. Its restriction to $\Lambda$ gives a finite first moment and contradicts the condition. In particular, rational independence of the positive support would exclude a nonconstant full realization. The stronger first-moment test also rules out frequency maps that remain active on infinitely many ordinates whenever their weighted first moment is finite. Its application to the full zeta spectrum depends on the actual additive relations among ordinates.
@@ -42,6 +267,24 @@ A finite-support spectrum with any nonzero frequency is impossible, by taking $a
 For a stationary process, the factor generated by all observations is a pure-point factor of the time-shift action. To verify this, regard the coordinate eigencomponents $F_\gamma$ as eigenfunctions of the complexified shift on the observable $L^2$ space. The coordinate observables lie in the closed span of eigenfunctions of frequencies in $\Lambda$. That span contains every bounded product of its bounded elements. Indeed truncate eigenfunctions by invariant functions of their absolute values to obtain bounded eigenfunctions. Approximate one factor at a time in $L^2$ by finite sums of bounded eigenfunctions, and use that products add the frequencies. Bounded coordinate polynomials of finitely many observations are dense in the path-generated $L^2$ space, since finite coordinate distributions have compact support. Thus any scalar cylinder observable has pure-point spectrum supported on $\Lambda$. Its autocorrelation is Bohr almost periodic. Eigenfrequencies of products of components belong to sums of the original frequencies, furnishing the constraints for higher-order observations.
 
 There is also an orbitwise consequence when the target has no zero atom. The averages $T^{-1}\int_0^T Q(t)\,dt$ tend to zero in $L^2$ by the frequency expansion and dominated convergence. Each such average belongs almost surely to the convex hull of the finite sample orbit, by taking $L^2$ limits of convex combinations at deterministic times. Passing to an almost surely convergent subsequence shows that this orbit has zero in its convex hull.
+
+The squared spectrum requires a different zero-frequency conclusion. For a hypothetical finite-orbit realization with target $\theta\in\{\mu,\mu_2\}$, let $Z_\lambda$ denote its orthogonal frequency components, with $\|Z_\lambda\|_{L^2}^2=\theta(\{\lambda\})$; put $Z_0=0$ if there is no zero atom.
+For the original spectrum these are the $F_\gamma$ above. The Gram identity supplies $L^2$ continuity, so the time average exists as an $L^2$ Bochner integral and
+
+$$
+\frac1T\int_0^TQ(t)\,dt
+=Z_0+\sum_{\lambda\ne0}
+\frac{e^{iT\lambda}-1}{iT\lambda}Z_\lambda
+\longrightarrow Z_0\quad\text{in }L^2.
+$$
+
+The nonzero-frequency multipliers have modulus at most one and tend to zero term by term, so orthogonality and total mass one prove the limit.
+For each fixed $T$, Riemann convex combinations at deterministic times approximate the integral in $L^2$. An almost surely convergent subsequence and closedness of the finite sample orbit's convex hull put that average in the hull almost surely.
+Now take positive integer $T$ and a further almost surely convergent subsequence to obtain $Z_0\in\operatorname{conv}O$ almost surely, where $O$ is the sample orbit of that realization.
+The argument uses only countably many deterministic times and needs no sample-path integrability or continuity.
+For the original spectrum, $\mathbb E\|Z_0\|^2=0$ recovers $0\in\operatorname{conv}O$.
+For the square it gives $\mathbb E\|Z_0\|^2=\kappa$, rather than the pointwise identity $\|Z_0\|^2=\kappa$; it also does not exclude zero from the hull.
+These are conclusions about the respective hypothetical realizations, not one common constructed orbit. The zero mass contributes nothing to an additive deficit or moment because maps send zero to zero, but it still determines this expected squared norm and cannot be removed and renormalized away.
 
 ### Independent shifted grids cannot give the full kernel on the line
 

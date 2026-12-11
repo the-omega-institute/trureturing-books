@@ -1,5 +1,11 @@
 # 全局 RH 谱实现与观测
 
+完整有符号 RH 读数 $F=K/M$（$M=K(0)>0$）与平方读数 $h=F^2$，在有限原生轨道的全时域必要检验中是否不同？
+它们的谱测度不同，生成的离散加法群也可能不同，但对所有实值加性映射的两个检验分别等价：对应映射的小时间差亏量下极限恰好加倍，一阶绝对矩则同时有限或同时无穷。
+关键是先匹配两个实际频率群上的全部映射，再比较卷积谱。
+以下先证明一般有限轨道约束，再给出这一完整比较及其零频后果，最后区分有限门顶点观测与沿原生圆弧连续观测的实现及代价。
+RH、完整谱展开、零点计数和尖点展开沿用已有数学输入；这里的比较为 `ARGUED` 书面推导。
+
 ## 有限原生轨道在全时域的纯点谱约束
 
 `ARGUED` 原始有符号门的作用为 $Q\mapsto lQ\bar r$，左右因子属于由 24 个 Hurwitz 单位构成的群。每个样本可独立选取初始四元数，此后各站均位于其有限双侧群轨道中。令 $Q(t)$ 为 $t\in\mathbb R$ 处的随机单位四元数。假设其有符号平稳 Gram 核具有纯点谱
@@ -35,6 +41,225 @@ $$
 
 证明使用有限轨道条件及全时域的精确二点恒等式。对重新赋予频率的观测族，只用到了选定时刻的同轨道性及 $L^2$ 连续性。
 
+### 原谱与平方谱的加性检验比较
+
+先把上述一般谱具体化。令 $I$ 索引每一个有符号非平凡零点出现项，保留解析重数。
+已有 RH 谱输入给出实且非零的虚部 $\gamma_k$，以及
+
+$$
+\begin{aligned}
+w_k&=(1/4+\gamma_k^2)^{-1},\qquad p_k=w_k/M,\\
+M&=\sum_{k\in I}w_k\in(0,\infty),\\
+\mu&=\sum_{k\in I}p_k\delta_{\gamma_k}
+=\sum_{\gamma\in\Sigma}m_\gamma\delta_\gamma,\\
+m_\gamma&=\sum_{\gamma_k=\gamma}p_k,\\
+F(t)&=K(t)/M=\int e^{it\gamma}\,d\mu(\gamma).
+\end{aligned}
+$$
+
+这里 $\Sigma$ 始终指正质量原子的集合，不取拓扑闭包；$\mu$ 对称、总质量为一且 $\mu(\{0\})=0$。
+若某个有符号虚部的重数为 $r_\gamma$，则 $m_\gamma=r_\gamma/[M(1/4+\gamma^2)]$。
+每个正虚部出现项的共轭频率对质量仍是后文的 $a_\gamma/M=2/[M(1/4+\gamma^2)]$。
+这些定义不改变 $K$、权重、$M$ 或全实数时间域。
+
+平方读数的谱概率恰为卷积 $\mu_2=\mu*\mu$。具体地，
+
+$$
+\begin{aligned}
+\Sigma_2&=\Sigma+\Sigma,\qquad
+\mu_2=\sum_{\lambda\in\Sigma_2}n_\lambda\delta_\lambda,\\
+n_\lambda&=\sum_{\substack{\gamma,\eta\in\Sigma\\\gamma+\eta=\lambda}}m_\gamma m_\eta\\
+&=\frac{1}{M^2}\sum_{\substack{k,l\in I\\\gamma_k+\gamma_l=\lambda}}w_kw_l,\\
+\int e^{it\lambda}\,d\mu_2(\lambda)&=F(t)^2=h(t).
+\end{aligned}
+$$
+
+原级数由 $\sum_kp_k=1$ 绝对一致收敛，乘积级数由 $\sum_{k,l}p_kp_l=1$ 控制，故相乘和按相等频率和重排均合法。
+Tonelli 定理给出 $\sum_\lambda n_\lambda=1$；每一对支持原子都贡献正质量，因此原子集合确实是 $\Sigma_2$。
+将两个频率同时取反还给出 $n_{-\lambda}=n_\lambda$，所以平方谱也对称。
+这里是所有有序出现项对：重数 $r_\gamma,r_\eta$ 给出 $r_\gamma r_\eta$ 个交叉项，自配对给出 $r_\gamma^2$ 个。
+不同虚部对具有同一个和时也全部相加；没有删除、相消或重新归一化。
+
+特别地，平方谱的零频质量为
+
+$$
+\begin{aligned}
+\kappa&=\mu_2(\{0\})=\sum_{\gamma\in\Sigma}m_\gamma^2
+=\frac12\sum_{\gamma>0}\beta_\gamma^2,\\
+\beta_\gamma&=2m_\gamma,\qquad \sum_{\gamma>0}\beta_\gamma=1.
+\end{aligned}
+$$
+
+故 $0<\kappa\le1/2$，等号 $\kappa=1/2$ 当且仅当原谱只有一个共轭频率对。
+这是因为 $1-\sum\beta_\gamma^2=\sum_{\gamma\ne\eta>0}\beta_\gamma\beta_\eta$，每项非负。
+已有累积零点计数趋于无穷，而有界高度内的计数及每个解析重数有限，所以实际完整谱有无穷多个不同正虚部，给出 $0<\kappa<1/2$。
+这是谱质量的陈述，零频原子保留在总质量一的 $\mu_2$ 中。
+
+现在比较实际的离散群
+
+$$
+\Lambda=\operatorname{span}_{\mathbb Z}\Sigma,\qquad
+\Lambda_2=\operatorname{span}_{\mathbb Z}\Sigma_2.
+$$
+
+两者均按离散代数群处理，即使它们在通常实数拓扑中稠密，也不要求下面的映射在该拓扑下连续。
+固定 $\gamma_*\in\Sigma$。对称性及
+$\gamma+\eta=(\gamma-\gamma_*)+(\eta-\gamma_*)+2\gamma_*$ 给出
+
+$$
+\Lambda_2=\operatorname{span}_{\mathbb Z}
+\bigl(\{\gamma-\gamma_*:\gamma\in\Sigma\}\cup\{2\gamma_*\}\bigr),
+\qquad 2\Lambda\subseteq\Lambda_2\subseteq\Lambda.
+$$
+
+因此 $\Lambda/\Lambda_2$ 由所有支持频率的同一个陪集生成，该陪集的阶至多为二。
+更具体地，$\Lambda_2$ 恰由至少有一个偶数系数总和表达式 $\sum_j z_j\gamma_j$ 的元素组成：频率对之和有偶数总和，反向则用上式的差及 $2\gamma_*$ 表示。
+于是 $\Lambda_2=\Lambda$ 当且仅当存在有限整数关系 $\sum_jz_j\gamma_j=0$，其中 $\sum_jz_j$ 为奇数。
+奇数关系消去上述唯一可能的二阶陪集；反之，将 $\gamma_*$ 写成频率对之和的整数线性组合，再移项，就得到奇数关系。
+若不存在这种关系，系数总和模二定义良好的满同态 $\varepsilon:\Lambda\to\mathbb Z/2\mathbb Z$，其核恰为 $\Lambda_2$，所以指数为二。
+这里不选择实际黎曼虚部属于哪一种情形。
+
+群可能不同，但全部实值加性映射有典范对应：
+
+$$
+\begin{aligned}
+\operatorname{Hom}(\Lambda,\mathbb R)&\longrightarrow
+\operatorname{Hom}(\Lambda_2,\mathbb R),\\
+a&\longmapsto b=a|_{\Lambda_2},\\
+a(\lambda)&=\tfrac12 b(2\lambda)\qquad (\lambda\in\Lambda).
+\end{aligned}
+$$
+
+最后一行给出反向映射。它由 $2\Lambda\subseteq\Lambda_2$ 定义，显然可加；在 $\Lambda_2$ 上由 $b(2\lambda)=2b(\lambda)$ 恢复 $b$。
+任何延拓都必须满足 $2a(\lambda)=b(2\lambda)$，故唯一。
+若 $a(\gamma)\ne0$，则 $2\gamma\in\Sigma_2$ 且 $b(2\gamma)=2a(\gamma)\ne0$；若 $a$ 在 $\Sigma$ 上为零，它在整个 $\Lambda$ 上为零。
+所以这个双射恰好匹配两个检验各自要求的「在支持上非零」映射。
+两群还有同一个有理张成空间 $V$。清除有限个分母后，每个 $v\in V$ 都可写为 $v=\lambda/n$，其中 $\lambda\in\Lambda$，$n$ 为正整数。
+每个映射唯一延拓为 $V$ 上的有理线性映射：取值 $a(\lambda)/n$，交叉相乘验证与表示无关。
+给虚部指定值 $\gamma\mapsto x_\gamma$ 定义允许的映射，当且仅当保持每一个实际整数关系。
+反向的构造是 $a(\sum_jz_j\gamma_j)=\sum_jz_jx_{\gamma_j}$；两个表达式之差是一条关系，故取值与表示无关，并且可加。
+重数增加质量，不增加独立赋值的自由度。
+这里使用实数加法群中唯一的除以二，不把两群本身等同。
+
+固定对应的 $a,b$，令 $\xi_a=a_*\mu$ 为像测度。它是对称概率；所有被映射合并的原子，包括映到零的原子，都仍保留。
+因为 $b(\gamma+\eta)=a(\gamma)+a(\eta)$，上述非负双重求和给出 $b_*\mu_2=\xi_a*\xi_a$。
+其原子及零频质量明确为
+
+$$
+\xi_a(\{x\})=\sum_{a(\gamma)=x}m_\gamma,\qquad
+(b_*\mu_2)(\{0\})=\sum_{x\in a(\Sigma)}\xi_a(\{x\})^2.
+$$
+
+第二式将所有满足 $a(\gamma)+a(\eta)=0$ 的有序对归组，再用 $\xi_a(\{-x\})=\xi_a(\{x\})$；它也包括原频率不相反却映成相反值的对。
+定义
+
+$$
+\begin{aligned}
+\varphi_a(u)&=\sum_\gamma m_\gamma\cos(u a(\gamma)),\\
+\Delta_a(u)&=1-\varphi_a(u),\\
+\Delta^{(2)}_b(u)&=\sum_\lambda n_\lambda[1-\cos(u b(\lambda))]\\
+&=1-\varphi_a(u)^2\\
+&=(1+\varphi_a(u))\Delta_a(u)
+=2\Delta_a(u)-\Delta_a(u)^2.
+\end{aligned}
+$$
+
+对称性使 $\varphi_a$ 为实值且 $|\varphi_a|\le1$。
+每个 $a(\gamma)$ 都是有限实数，故由总质量一及支配收敛，$\varphi_a(u)\to1$；这不需要有限一阶矩或 $a$ 的拓扑连续性。
+对于任意 $0<\epsilon<2$，充分小的正 $u$ 满足
+
+$$
+(2-\epsilon)\frac{\Delta_a(u)}u
+\le\frac{\Delta^{(2)}_b(u)}u
+\le(2+\epsilon)\frac{\Delta_a(u)}u.
+$$
+
+各商非负。取下极限再令 $\epsilon\downarrow0$，得到
+
+$$
+\liminf_{u\downarrow0}\frac{\Delta^{(2)}_b(u)}u
+=2\liminf_{u\downarrow0}\frac{\Delta_a(u)}u
+\quad\text{在 }[0,+\infty]\text{ 中成立}.
+$$
+
+下极限为零时上界给出零；有限正值时两界夹出两倍；为无穷时下界给出无穷。
+这是对每一个匹配映射的结论，没有把映射的全称量词与极限交换。
+
+一阶绝对矩要另行比较。记
+
+$$
+J_a=\sum_\gamma m_\gamma|a(\gamma)|,\qquad
+J^{(2)}_b=\sum_\lambda n_\lambda|b(\lambda)|.
+$$
+
+在积测度 $\xi_a\times\xi_a$ 上记坐标为 $X,Y$。Tonelli 定理给出 $J^{(2)}_b=\mathbb E|X+Y|$，对称性又给出 $\mathbb E|X+Y|=\mathbb E|X-Y|$。
+逐点恒等式 $(|x+y|+|x-y|)/2=\max(|x|,|y|)$ 可分两种情形验证：若 $|x|\ge|y|$，分子的和为 $2|x|$，另一情形交换 $x,y$。
+因此有
+
+$$
+J^{(2)}_b=\mathbb E\max(|X|,|Y|),\qquad
+J_a\le J^{(2)}_b\le2J_a.
+$$
+
+这些非负积分恒等式和不等式允许无穷值；积测度只是卷积的积分表示，不假定零点相位独立，也不构造原生过程。
+它们立即给出 $J_a<\infty\iff J^{(2)}_b<\infty$ 及 $J_a=\infty\iff J^{(2)}_b=\infty$。
+
+若 $J_a=0$，正质量性使 $a$ 在支持上为零，两个矩均为零。
+若 $0<J_a<\infty$，则 $J^{(2)}_b=J_a$ 当且仅当所有支持原子上的 $|a(\gamma)|$ 为同一个常数 $c>0$。
+事实上差为 $\mathbb E(|Y|-|X|)_+$；其为零迫使每一对正质量原子的模长按该方向有序，交换这对原子即迫使相等。反向在恒定模长时由最大值公式直接成立。
+
+同在有限矩情形，$2J_a-J^{(2)}_b=\mathbb E\min(|X|,|Y|)$；任何 $a(\gamma)\ne0$ 的正质量对角项使其严格为正。
+故非零映射满足 $J_a\le J^{(2)}_b<2J_a$，而有限情形的上端等号只属于零映射。
+恒定模长的非零情形有 $\xi_a=(\delta_c+\delta_{-c})/2$，故 $\varphi_a(u)=\cos(cu)$，两个亏量除以 $u$ 都趋零。
+
+当 $J_a=\infty$ 时两个矩都无穷，不对其作差或断言严格大小。
+
+以 $\mathcal P(\theta)$ 表示谱概率 $\theta$ 对每一个在其支持上非零的实加性映射均满足正下极限检验，以 $\mathcal A(\theta)$ 表示这些映射的一阶绝对矩全部发散。
+每次均使用该谱自身的离散生成群。由上面的映射双射，分别有
+
+$$
+\mathcal P(\mu)\iff\mathcal P(\mu_2),\qquad
+\mathcal A(\mu)\iff\mathcal A(\mu_2).
+$$
+
+从原谱向平方谱用限制，从平方谱向原谱用唯一延拓，正下极限由两倍公式传递，矩的发散由两侧界传递。
+失败见证也在两个方向匹配：正下极限检验的失败恰是某个合格映射的下极限为零；矩检验的失败恰是某个合格映射具有有限矩。
+对任一个谱，若矩有限，由 $0\le(1-\cos(ux))/u\le|x|$ 及逐点趋零，支配收敛给出亏量除以 $u$ 趋零。
+因此 $\mathcal P$ 蕴含 $\mathcal A$；这里不把矩发散反推为正下极限。
+零映射在两边均被排除，其亏量和矩恒零。若一般谱退化为 $\delta_0$，两群均为零群，两个全称检验均为空真；实际 RH 谱不属于此退化情形。
+
+对实际数据，非空可数对称支持、正质量和归一化已由完整谱输入逐项满足，故上述比较无需简单零点或任何独立性假设。
+记 $U=M-K$。普通缩放 $a(\lambda)=c\lambda$、$c\ne0$ 确实通过正下极限检验：由给定尖点展开及偶性，
+
+$$
+\frac{\Delta_a(u)}u
+=\frac{U(|c|u)}{Mu}
+=\frac{|c|}{2M}\log(1/u)+O_c(1)\longrightarrow\infty.
+$$
+
+平方谱对应映射的下极限也无穷，两个矩也都发散。
+然而全部抽象映射的检验仍需判定：是否存在非零赋值 $\gamma\mapsto x_\gamma$，保持所有关系 $\sum_jz_j\gamma_j=0\Rightarrow\sum_jz_jx_{\gamma_j}=0$，却使加权亏量的下极限为零，或使 $\sum_\gamma m_\gamma|x_\gamma|$ 有限？
+这里没有给出这样的实际见证，也没有证明它不存在；普通缩放不能替代这一全称问题。实际奇数关系是否存在同样未定，但不影响已证明的对应。
+
+复用前面的有限轨道约束，若任一读数在该模型内有精确全时域有符号 Gram 实现，则其谱通过两个必要检验，因而另一个谱也通过。
+任何一个合法的失败见证都会在该有限轨道类中同时排除两种读数；通过检验则没有给出任一种读数的原生实现、正谐波分解或全部全局障碍的分类。
+这里的假设是每个样本在原始 Hurwitz 双侧门群的同一个有限轨道中。
+任意 $S^3$ 路径具有局部有限锐角步，并不能保证这个全局有限轨道条件。后文的圆弧内部连续观测使用另一种观测类。
+
+记 $\widehat\theta(t)=\int e^{it\lambda}\,d\theta(\lambda)$。两种谱都给出实正半定 Gram 核：对有限个实系数 $c_j$ 和实时间 $t_j$，
+
+$$
+\sum_{i,j}c_ic_j\widehat\theta(t_i-t_j)
+=\int\left|\sum_jc_je^{it_j\lambda}\right|^2d\theta(\lambda)\ge0,
+\qquad \theta\in\{\mu,\mu_2\}.
+$$
+
+有限和的交换由 $(\sum_j|c_j|)^2$ 控制。这种 Gram 正性与标量逐点非负不同；$h\ge0$ 另由平方得到。
+尖点使充分小的正时差处 $0<F(t)<1$，故 $F,h$ 都是连续非恒定实函数。介值定理使其值域含一个非退化区间，因而在全实数时间域上都不是有理值读数。
+允许有理系数作 Gram 检验不改变这一点，也没有建立有理数域上的秩断言。
+时间堆仍是 $[s,t,u]=s-t+u=u-t+s$，其外槽交换性不因读数平方而改变。
+这些谱比较不提供原生控制、物理零模、完整 Law III 或物理统一的推论。
+
 ### 障碍与平稳观测因子
 
 取 $a(\lambda)=\lambda$，即可排除带有非零频率的有限谱。更一般地，若某个正频率 $\gamma_0$ 不属于其余正频率的有理线性张成空间，可构造有理线性映射，使其在 $\gamma_0$ 上取一，在其余正频率上取零。限制到 $\Lambda$ 后有有限的一阶矩，与必要条件矛盾。因此正频率有理独立足以排除非恒定全局实现。加权一阶矩条件也适用于在无穷多个频率上非零的映射。对完整黎曼谱应用该条件，取决于各频率间实际成立的加性关系。
@@ -42,6 +267,24 @@ $$
 若轨道律平稳，所有观测生成时间平移作用的一个纯点因子。事实上，$F_\gamma$ 的各坐标是复化时间平移的特征函数。坐标观测位于频率属于 $\Lambda$ 的特征函数闭线性张成空间。该空间内有界元素的乘积仍在其中。先用模长的平移不变函数截断特征函数，得到有界特征函数，再依次于 $L^2$ 中用有限有界特征函数和逼近各因子，利用乘积的特征频率相加。由于有限个观测坐标的联合分布具有紧支撑，坐标多项式在观测生成的 $L^2$ 空间中稠密。因此所有标量柱观测都有支撑于 $\Lambda$ 的纯点谱，自相关是 Bohr 殆周期函数。高阶相关中，特征分量的乘积允许频率相加。
 
 当目标谱在零处无原子时，还可得到逐轨道的必要条件。由频率展开和支配收敛，$T^{-1}\int_0^T Q(t)\,dt$ 在 $L^2$ 中趋零。每个平均值都是确定时刻观测的凸组合的 $L^2$ 极限，因而几乎必然属于该样本有限轨道的凸包。取几乎处处收敛的子序列可知该凸包包含零。
+
+平方谱需要保留不同的零频结论。对目标谱 $\theta\in\{\mu,\mu_2\}$ 的一个假定有限轨道实现，以 $Z_\lambda$ 记其正交频率分量，满足 $\|Z_\lambda\|_{L^2}^2=\theta(\{\lambda\})$；无零原子时置 $Z_0=0$。
+原谱情形的这些分量就是上面的 $F_\gamma$。由 Gram 恒等式得到的 $L^2$ 连续性，时间平均可定义为 $L^2$ Bochner 积分，且
+
+$$
+\frac1T\int_0^TQ(t)\,dt
+=Z_0+\sum_{\lambda\ne0}
+\frac{e^{iT\lambda}-1}{iT\lambda}Z_\lambda
+\longrightarrow Z_0\quad\text{于 }L^2.
+$$
+
+非零频率的系数模长至多一且逐项趋零，正交性与总质量一给出此极限。
+对每个固定 $T$，确定时刻的 Riemann 凸组合在 $L^2$ 中逼近积分；取几乎处处收敛子序列，利用样本有限轨道凸包的闭性，使该平均值几乎必然落在此凸包中。
+再令 $T$ 取正整数并取几乎处处收敛子序列，就得到 $Z_0\in\operatorname{conv}O$ 几乎必然成立，其中 $O$ 是该实现的样本轨道。
+整个论证只用可数多个确定时刻，不要求样本路径可积或连续。
+对原谱，$\mathbb E\|Z_0\|^2=0$ 恢复 $0\in\operatorname{conv}O$。
+对平方谱，得到的是 $\mathbb E\|Z_0\|^2=\kappa$，并非逐样本 $\|Z_0\|^2=\kappa$；这也不排除凸包另有零点。
+两者是各自假定实现的结论，不共用一个已构造轨道。零频质量不贡献加性亏量或矩，因为映射把零送到零，但它仍决定这个平方范数期望，不能删去再归一化。
 
 ### 独立标签平移网格的全时域障碍
 
