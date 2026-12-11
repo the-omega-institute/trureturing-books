@@ -19013,6 +19013,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts.orbit_basis_with_multiplication": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.ParallelOperatorProducts.orbit_basis_with_multiplication",
+      "kind": "theorem",
+      "statement_id": "sha256:18f52ad0b47043be501a560d515b8106cb2c69e1a45bd6e614eb7477b5f1e50a",
+      "line": 103,
+      "signature": "theorem orbit_basis_with_multiplication : ∃ b : Module.Basis Orbit ℚ Parallel, (∀ q, (b q).val = orbital q) ∧ (∀ A B : Parallel, ∀ i j : Fin 2, ∀ d : Bool, b.repr (A*B) (i,j,d) = ∑ k : Fin 2, if d then b.repr A (i,k,true) * b.repr B (k,j,true) + 3 * b.repr A (i,k,false) * b.repr B (k,j,false) else b.repr A (i,k,true) * b.repr B (k,j,false) + b.repr A (i,k,false) * b.repr B (k,j,true) + 2 * b.repr A (i,k,false) * b.repr B (k,j,false))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_frame_invariant": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_frame_invariant",
