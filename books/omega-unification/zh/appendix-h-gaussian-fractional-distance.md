@@ -449,6 +449,109 @@ $$
 
 这里的系数适用于先取截断极限后的单支协方差、阶数二和指定的等距深度格。冻结声明提供平方核积分、有限正交压缩及 Hilbert–Schmidt 乘积估计。齐次比较、格上的 Fourier 极限和间距界属于书面证明。
 
+格宽变小时，单格压缩接近常数方向上的秩一算子。其权重与扭相 Fourier 主模的权重相等处，决定了迹范数亏量中对数项的尺度。
+
+::: {.theorem #thm-ou-order-two-small-spacing-expansion title="阶数二对数深度格点系数的小间距展开" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9930, comment 7621354313, Statement" request="https://github.com/the-omega-institute/trureturing-requests/issues/1980"}
+沿用 [@thm-ou-order-two-critical-depth-disturbance] 中先取高斯截断极限的全权重单载波 Cauchy 模型。对每个固定的深度间距 $\ell>0$，先取物理半宽 $A\to\infty$，得到全迹范数系数 $d_\ell$。深度格数可取 $\lfloor\log(A/2)/\ell\rfloor$ 或 $\lfloor\log A/\ell\rfloor$，两侧各保留一个尾格。对任一约定，随后取 $\ell\downarrow0$，有
+
+$$
+2-d_\ell
+=\frac{\ell}{\pi^2}\bigl[\log(1/\ell)+\log(4\pi^2)+1\bigr]
+-\frac{\ell^2}{4\pi^4}
++O\bigl(\ell^3\log^3(1/\ell)\bigr).
+$$
+
+对数均为自然对数，余项常数为绝对常数。在物理窗中，$\eta_2$ 的扰动全、半迹范数系数分别为 $d_\ell$ 和 $d_\ell/2$。$D_2$ 的扰动在 $(\log A)/A$ 尺度上的全、半迹范数系数分别为 $(2/\pi)d_\ell$ 和 $d_\ell/\pi$。
+:::
+
+::: {.proof #pf-ou-order-two-small-spacing-expansion}
+本证明由 loning 提供。
+
+**单格压缩与扭相 Fourier 基。** 沿用 $C_m$、$F_\theta=C_0+L_\ell(\theta)$ 和 $t_\ell=\ell k(0)=\ell/(4\pi^2)$。固定间距证明给出 $k(s)=(2\pi)^{-1}\int_{\mathbb R}g(\xi)e^{i\xi s}\,d\xi$，其中 $g(\xi)=1/(4\cosh^2(\pi\xi))$。以酉映射 $f\mapsto\sqrt{\ell}\,f(\ell\,\cdot)$ 把算子搬到 $L^2(0,1)$，仍用原记号。记 $P_u$ 为单位向量 $u$ 张成直线上的正交投影。对实参数 $\beta$，以 $P_\beta$ 表示 $u_\beta(x)=e^{i\beta x}$ 的投影。原格中把 $C_m$ 的积分变量 $y$ 换为 $y+m\ell$，相位并入平面波，平移后的格铺满实线。故在正交基 $\{u_{\theta+2\pi j}:j\in\mathbb Z\}$ 上，$F_\theta$ 的对角展开为
+
+$$
+F_\theta=\sum_{j\in\mathbb Z}g\!\left(\frac{\theta+2\pi j}{\ell}\right)P_{\theta+2\pi j},
+\qquad
+C_0=\frac{\ell}{2\pi}\int_{\mathbb R}g(\xi)P_{\ell\xi}\,d\xi.
+$$
+
+函数 $g$ 为偶函数，且 $0<g(\xi)\le e^{-2\pi|\xi|}$，故对角级数在迹范数下收敛。第二式是在迹类空间中的 Bochner 积分。由秩一算子的迹范数公式，$\|P_\beta-P_\gamma\|_1\le2\|u_\beta-u_\gamma\|_2$，故被积算子在迹范数下连续，且其范数由可积的 $g$ 控制。对任意两个测试向量取矩阵元，由 Fourier 反演和 Fubini 定理得核 $\ell k(\ell(x-y))$。特别地，$C_0\ge0$ 且 $\operatorname{Tr}C_0=t_\ell$。
+
+令 $X$ 为乘以 $x$ 的有界算子。由 $P_\beta=e^{i\beta X}P_0e^{-i\beta X}$ 在迹范数下求导，零点的一阶导数为 $i[X,P_0]$，二阶导数为 $-e^{i\beta X}[X,[X,P_0]]e^{-i\beta X}$。迹类理想不等式给出二阶导数的迹范数上界 $4\|X\|^2\|P_0\|_1\le4$。Taylor 公式的余项至多为 $2\beta^2$，而 $g$ 的偶性消去一阶项。因此
+
+$$
+\varepsilon=\|C_0-t_\ell P_0\|_1
+\le\frac{\ell^3}{\pi}\int_{\mathbb R}\xi^2g(\xi)\,d\xi=O(\ell^3).
+$$
+
+**高模与单格替换。** 以 $\langle h\rangle=(2\pi)^{-1}\int_{-\pi}^{\pi}h(\theta)\,d\theta$ 记相位平均，令 $\lambda=g(\theta/\ell)$、$R_\theta=F_\theta-\lambda P_\theta\ge0$。半开区间 $[-\pi+2\pi j,\pi+2\pi j)$ 铺满实线，去掉 $j=0$ 后恰为中心区间之外。逐项取迹并令 $\xi=(\theta+2\pi j)/\ell$，得到
+
+$$
+\langle\operatorname{Tr}F_\theta\rangle=\frac{\ell}{2\pi}\int_{\mathbb R}g(\xi)\,d\xi=t_\ell,
+\qquad
+\langle\operatorname{Tr}R_\theta\rangle=\frac{\ell}{2\pi}\int_{|\xi|\ge\pi/\ell}g(\xi)\,d\xi.
+$$
+
+对正迹类算子 $B,D$，令 $G(B,D)=\operatorname{Tr}B+\operatorname{Tr}D-\|B-D\|_1$。三角和反三角不等式给出 $0\le G(B,D)\le2\min(\operatorname{Tr}B,\operatorname{Tr}D)$。固定间距公式由此写成 $2-d_\ell=t_\ell^{-1}\langle G(F_\theta,C_0)\rangle$。去掉 $R_\theta$ 使 $G$ 减少至多 $2\operatorname{Tr}R_\theta$，因为迹增量等于 $\|R_\theta\|_1$。故归一化误差至多为 $2[1-\tanh(\pi^2/\ell)]$，这里用到 $\int_{|\xi|\ge b}g(\xi)\,d\xi=(1-\tanh(\pi b))/(2\pi)$。
+
+$C_0$ 与 $t_\ell P_0$ 的迹相等，由反三角不等式，其替换在 $G(\lambda P_\theta,\cdot)$ 中造成的误差至多为 $\varepsilon$。两个亏量又同属 $[0,2\min(\lambda,t_\ell)]$，故误差至多为 $\min(\varepsilon,2\lambda)$。令 $L=\log(1/\ell)$，在 $\xi=\theta/\ell$ 的积分中以 $b_\ell=2L/\pi$ 分割，利用 $\int_{|\xi|\ge b_\ell}g(\xi)\,d\xi\le\ell^4/\pi$，得归一化误差上界
+
+$$
+\frac{\ell}{2\pi t_\ell}\left(2b_\ell\varepsilon+2\int_{|\xi|\ge b_\ell}g(\xi)\,d\xi\right)=O(\ell^3L).
+$$
+
+**加权投影与交叉点。** 对复 Hilbert 空间中的单位向量 $u,v$ 和非负权重 $a,b$，设 $q=1-|\langle v,u\rangle|^2$，则
+
+$$
+\|aP_u-bP_v\|_1=\sqrt{(a-b)^2+4abq}.
+$$
+
+当 $q>0$ 时，写 $u=\alpha v+\sqrt q\,w$，其中 $\alpha=\langle v,u\rangle$，内积对第二个变量线性，$v,w$ 正交归一。在此基下，对角元为 $a|\alpha|^2-b,\,aq$，非对角元是 $a\alpha\sqrt q$ 及其共轭。矩阵的迹为 $a-b$，行列式为 $-abq$，所以两根异号或至少一根为零，其绝对值之和为上式的判别式平方根。算子在此平面的正交补上为零。当 $q=0$ 时，算子等于 $(a-b)P_v$，公式仍成立。经典纯态二择的行列式计算见 C. W. Helstrom（1971），[*Quantum Detection Theory*，NASA-CR-121784，第 2 章第 2 节，第 28 页](https://ntrs.nasa.gov/api/citations/19710027625/downloads/19710027625.pdf#page=28)。
+
+取 $u=u_\theta$、$v=u_0$，则 $q=\|(1-P_0)u_\theta\|_2^2\le\|u_\theta-u_0\|_2^2\le\theta^2$。令 $\mu=\lambda/t_\ell$。把两个投影对齐所得的亏量是 $2\min(\lambda,t_\ell)$，它比 $G(\lambda P_\theta,t_\ell P_0)$ 多出的量除以 $t_\ell$ 等于
+
+$$
+E=\sqrt{(\mu-1)^2+4\mu q}-|\mu-1|,
+\qquad
+0\le E\le2\sqrt{\mu q},
+\qquad
+E\le\frac{2\mu q}{|\mu-1|}\quad(\mu\ne1).
+$$
+
+最后一界由有理化得到。令 $\xi_*>0$ 为 $g(\xi_*)=t_\ell$ 的唯一解（$0<t_\ell<1/4$），并记 $z=|\xi|=|\theta|/\ell$。$g$ 在正半轴严格递减，故 $\xi_*\to\infty$，且由指数上界知 $\xi_*=O(L)$。对数导数为 $(\log g)'(z)=-2\pi\tanh(\pi z)$，所以当 $\ell$ 充分小时，$g(z)\le t_\ell e^{-\pi(z-\xi_*)}$ 对 $z\ge\xi_*$ 成立。计算 $\langle E\rangle$ 时，换元带来 $d\theta=\ell\,d\xi$。
+
+- 若 $\mu\ge2$，则 $E\le4\theta^2$ 且 $z\le\xi_*$，积分贡献为 $O(\ell^3(1+\xi_*)^3)$。
+- 若 $\mu\le1/2$，则 $E\le4\mu\theta^2$ 且 $z\ge\xi_*$，贡献由 $\ell^3\int_0^\infty e^{-\pi y}(\xi_*+y)^2\,dy$ 的常数倍控制，即 $O(\ell^3(1+\xi_*^2))$。
+- 若 $1/2\le\mu\le2$，取 $\ell$ 充分小使 $2t_\ell<g(1)$，则 $z,\xi_*\ge1$。令 $\delta=|z-\xi_*|$，由对数导数得 $\pi\delta\le|\log\mu|\le\log2$，且 $|\mu-1|\ge|\log\mu|/2$。设 $r=\ell(1+\xi_*)$，则 $|\theta|\le C r$，上面两界给出 $E\le C\min(r,r^2/\delta)$，$\delta=0$ 时用第一项。在两个交叉点的各侧，以 $r$ 分割 $0\le\delta\le(\log2)/\pi$。第一段积分为 $O(r^2)$，第二段为 $O(r^2\log(1/r))$。乘上相位换元因子 $\ell$ 后，贡献为 $O(\ell r^2[1+\log(1/r)])$。
+
+由于 $\ell\le r=O(\ell L)$，三段合计为 $O(\ell^3L^3)$。
+
+**标量积分与物理系数。** 对齐后，将积分从 $|\xi|\le\pi/\ell$ 延伸到实线，引入的归一化误差至多为 $(\ell/(\pi t_\ell))\int_{|\xi|\ge\pi/\ell}g(\xi)\,d\xi=1-\tanh(\pi^2/\ell)$。合并各项误差，得到
+
+$$
+\begin{aligned}
+2-d_\ell
+&=\frac{\ell}{\pi t_\ell}\int_{\mathbb R}\min(g(\xi),t_\ell)\,d\xi+O(\ell^3L^3)\\
+&=\frac{2\ell}{\pi}\xi_*+
+\frac{\ell}{2\pi^2t_\ell}(1-\sqrt{1-4t_\ell})+O(\ell^3L^3).
+\end{aligned}
+$$
+
+第二式在 $\pm\xi_*$ 处分段积分，并使用 $\tanh(\pi\xi_*)=\sqrt{1-4t_\ell}$。由 $\cosh(\pi\xi_*)=1/(2\sqrt{t_\ell})$ 得
+
+$$
+\begin{aligned}
+2\pi\xi_*&=\log(1/t_\ell)+2\log\frac{1+\sqrt{1-4t_\ell}}{2}
+=\log(1/t_\ell)-2t_\ell+O(t_\ell^2),\\
+\frac{1-\sqrt{1-4t_\ell}}{2t_\ell}&=1+t_\ell+O(t_\ell^2).
+\end{aligned}
+$$
+
+标量项因而为 $(\ell/\pi^2)[\log(1/t_\ell)+1-t_\ell+O(t_\ell^2)]$。代入 $t_\ell=\ell/(4\pi^2)$ 即得三项展开。
+
+回到物理窗，恒等式 $D_2=(g_2/T_2)(\eta_2-\sigma_2)$ 中的迹比在固定 $\ell$ 时满足 $g_2/T_2\sim(2/\pi)(\log A)/A$，而参考态 $\sigma_2$ 的扰动趋于零。故固定间距定理对两个取整约定都给出全迹范数系数 $d_\ell$ 和 $(2/\pi)d_\ell$，各除以二便得半迹范数系数。展开应用于这些宽度极限所得的系数。
+:::
+
 相邻格的迹范数估计用到如下自伴扩张的结论。
 
 ::: {.theorem #thm-ou-trace-class-dilation title="自伴扩张的迹范数" lean="D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation"}
