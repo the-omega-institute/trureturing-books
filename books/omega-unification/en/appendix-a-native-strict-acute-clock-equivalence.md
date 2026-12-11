@@ -710,3 +710,38 @@ The center integrals use Arb/Acb enclosures, forwarding the analytic-branch flag
 ### Completed fresh replay
 
 An independent replay at 96-bit Arb precision starts with the entire 1583-root partition and all 24 mounts. During subdivision and at each atomic checkpoint it conserves exact dyadic area units for all 48 chart/mount combinations. It processes 10097 parameter cells, certifying 13108 positive mount cells, 3571 regularity-excluded mount cells and 41086 domain-excluded mount cells. Among the positive cells 10722 use centered integral bounds. The remaining positive cells use direct or midpoint quadrature. The smallest accepted lower enclosure is $(8.552241002459913679123879920\times10^{-7})\pm4.08\times10^{-35}$. The process exits successfully with zero unresolved and zero pending cells, and the final exact settled area matches the entire root area for every chart and mount. Replay with `python3 -B native-global-right-join-moderate-replay.py` from the durable research workspace. The replay, complete mathematical audit, source hashes and final checkpoint are recorded in `moderate-fresh-audit/`. This certifies the complete moderate-overlap domain of the native globally compositional regular right-join problem.
+
+## Widening the high-contrast corner to a half-unit projective strip
+
+`CERT` The smaller-root chart covers the full parameter rectangle $0<s=|\xi|\le1/2$, $0<q\le1/1000$, for each sign of $\xi$ and all 24 projective scalar mounts. On every strict regular preparation in this rectangle the actual length gap $G=L(a,b;p)+L(b,c;q)-L(a,c;d)$ is positive, with $d=pq$. Path reversal gives the corresponding exchanged-overlap corner. Throughout the proof write $\eta=1-q$, $X=1$, $Y=1+\xi$, $Z=1+\zeta$ and
+$$
+u_0=2+(2+q)\xi,\qquad H_0=\frac{2q}{u_0+\sqrt{u_0^2-4q^2\xi^2}},\qquad \zeta=\xi^2H_0.
+$$
+The chart equation is $q\zeta^2-u_0\zeta+q\xi^2=0$. Set $A_0=1-\xi H_0+(\xi H_0)^2$, $B=s^2A_0+2\xi+2\zeta+4$, $D=1+(1+\xi)^2+(1+\zeta)^2$. With $v=\sqrt{\eta/B}$, $w=\sqrt{1-\eta D/B}$ and $k=\eta A_0/B$ the overlaps are $p=1-s^2k$, $q=1-\eta$, $d=pq$. The independent geometry check uses 16 rational $s$ intervals and four rational $q$ intervals for each sign. On all 128 boxes it gives $u_0>0.999$, positive discriminant and rationalizing denominator, $A_0>0.999$, $B>3.219$, $w^2>0.175$, $k>0.190$ and $p>0.922$. Thus $0<p<1$ at strictly positive $s$, and the vertex preparations are real unit normals with the prescribed overlap identity. For any projective direction in this chart with $|\xi|,|\zeta|\le1/2$ and $0<q\le1/1000$, the larger quadratic root exceeds $499$, since it is at least $u_0/(2q)$. Such a direction satisfying the joining equation therefore belongs to the smaller-root chart used here.
+
+For the 22 ordinary mounts the signed divided-difference calculation is as in the preceding high-contrast certificate. If $m=(m_0,m_1,m_2,m_3)$ is an unnormalized representative and $\sigma=\operatorname{sgn}\xi$, the scalar difference is $b-a=s\Delta$ with
+$$
+\Delta=\frac{\sigma v}{\|m\|}\bigl[(m_1-m_3)\xi H_0+m_3-m_2\bigr].
+$$
+The exact normalized gap is
+$$
+\frac Gs=\frac{L(a,b;p)}s+\Delta\int_0^1\partial_xL(a+\lambda s\Delta,c;q)\,d\lambda+qsk\int_0^1\partial_\gamma L(a,c;d+\lambda(q-d))\,d\lambda.
+$$
+The normalized chord height at overlap $\gamma$ and parameter $z$ is $((1-z)a+zc)/\sqrt{1-2(1-\gamma)z(1-z)}$. Its absolute value decreases as $\gamma$ increases, and at fixed overlap it is affine in the endpoint heights before taking the absolute value. Consequently each height and overlap interpolation in the formula remains within the closed regular belt for a qualifying preparation. The derivative routines verify $P<1$ on ordinary virtual boxes and clip $r$ to its proved range $[1/2,1]$. They enclose the derivative of the two-component metric speed norm by its dot-product derivative when the norm is positive and by the norm of the component derivatives at possible speed zeros. The latter provides an almost-everywhere bounded derivative of an absolutely continuous norm, so the divided differences follow by integration even at such zeros.
+
+On a parameter cell where a single derivative interval over $[0,1]$ does not give a positive bound, the widened certificate partitions the height interpolation into four equal intervals and, if necessary, eight. For $I_j=[j/N,(j+1)/N]$ with $N=4$ or $8$, let $J_j$ enclose $\partial_xL(a+s\Delta I_j,c;q)$ for the entire parameter cell, using the normal-angle integration boxes. The interval $(1/N)\sum_{j=0}^{N-1}J_j$ contains the complete derivative mean. Its product with the signed interval $\Delta$ has a valid lower endpoint, irrespective of the sign of $\Delta$. The overlap term uses its full signed interval product. The subdivision encloses the actual affine height path between $a$ and $b$ because $b-a=s\Delta$ is exact. Failure to resolve any required positive denominator or derivative bound leads to parameter subdivision. The `Irregular` exclusions use either a certified violation of regularity on a prescribed arc or a contradiction to the proved closed-belt property on a virtual arc, so they exclude no qualifying regular preparation.
+
+The scalar-coordinate mount has common heights and is covered by the analytic common-height theorem. For the unique exceptional opposite-height cusp mount $(0,0,1,1)/\sqrt2$, write $b-a=s^2\delta$ with $\delta=-vH_0/\sqrt2$ and $D_m=\sqrt{1-s^2k/2}$. The preceding radial midpoint inequality and signed divided differences give
+$$
+\frac G{s^2}\ge\frac{(a+b)k}{2\sqrt2D_m(1+D_m)}+\delta\int_0^1\partial_xL(a+\lambda s^2\delta,c;q)\,d\lambda+qk\int_0^1\partial_\gamma L(a,c;d+\lambda(q-d))\,d\lambda.
+$$
+In this exceptional calculation the virtual length uses the analytically continued radicand $V^2=J^2/(2r)+f(r)^2(1-P)$ and the interval bounds verify both $r>0$ and $V^2>0$ on every integration box. The continued length agrees with the physical metric length on regular prescribed arcs. This retains the quadratic normalization uniformly up to the collapsed endpoint of the parameter box.
+
+Independent exact source replays at 112-bit outward Arb precision give the following complete covers. The first starts with one parameter rectangle for each of 46 sign-and-mount pairs and the second starts with the 16 equal $s$ intervals of width $1/64$ over $[1/4,1/2]$ for each such pair. Both use 128, 256 or 512 angle bins by subdivision depth. Every split partitions a rational rectangle into two rectangles whose union is the parent.
+
+| Guard for $s$ ($0<q\le1/1000$ throughout) | Positive linear leaves | Positive quadratic leaves | Irregular exclusions | Unresolved |
+|---|---:|---:|---:|---:|
+| $0<s\le1/4$ | 94 | 2 | 64 | 0 |
+| $1/4\le s\le1/2$ | 340 | 32 | 368 | 0 |
+
+In the first cover 57 linear leaves pass the single-interval derivative bound and 37 use the partitioned mean. In the outer cover the respective counts are 272 and 68. Independent comparisons of all accepted lower endpoints give $G/s>12/100000$ on the first cover's linear leaves and $G/s^2>49/1000$ on its quadratic leaves. In the outer cover all accepted normalized bounds exceed $3/10000$ and the quadratic bounds exceed $0.05228$. Thus the combined strict right-join guard has 434 linear and 34 quadratic positive leaves, 432 regularity exclusions and zero unresolved leaves in addition to the analytic common-height case. Replays `native-global-high-contrast-corner-extended.py 1/4 1/1000` and `native-global-high-contrast-corner-outer.py` verify the two domains and their shared boundary $s=1/4$. This proves strict actual length separation for the half-unit high-contrast rectangle and its reversed image, despite exact additive-log equality.
