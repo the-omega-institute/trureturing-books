@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8f0f5084ec42b46bca1ebb17b4b60b2c41d28024",
-  "pinned_at": "2026-12-11T10:38:12Z",
+  "commit": "3d9eb13b31e4277e3c0821e6d43b516a5846ca6a",
+  "pinned_at": "2026-12-11T11:12:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19141,6 +19141,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDevelopingSheetCount.necessary_single_valued_cover_degree": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDevelopingSheetCount",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.MinimumDevelopingSheetCount.necessary_single_valued_cover_degree",
+      "kind": "theorem",
+      "statement_id": "sha256:601793a52a69d5ff68ddd1cce40d38e1e9649bc88a405253e2be14c31d68cdaf",
+      "line": 34,
+      "signature": "theorem necessary_single_valued_cover_degree {n : ℕ} (liftEnd : ClosedReferenceWalk → Fin n) (singleValued : ∀ ⦃a b : ClosedReferenceWalk⦄, liftEnd a = liftEnd b → ∀ v : Vertex, referenceWalk a.val v = referenceWalk b.val v) : 24 ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry.full_lift_link_cycle": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OctantGeometry.full_lift_link_cycle",
@@ -19418,8 +19431,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.base_link_order_two",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 271,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 272,
       "signature": "theorem base_link_order_two (v : Vertex) (s : Signs) : let start",
       "axioms": [
         "Classical.choice",
@@ -19431,8 +19444,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.card_evenFrame",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 220,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 221,
       "signature": "theorem card_evenFrame : Fintype.card EvenFrame = 24",
       "axioms": [
         "Classical.choice",
@@ -19444,7 +19457,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.closed_frames_iff_even",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
       "line": 161,
       "signature": "theorem closed_frames_iff_even (p : Equiv.Perm Corner) (t : Signs) : (∃ path : List Edge, ∀ s, baseFollow 0 s path = some (0,signedPerm p t s)) ↔ parity t = false",
       "axioms": [
@@ -19457,8 +19470,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.tetrahedralEquiv_compose",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 235,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 236,
       "signature": "theorem tetrahedralEquiv_compose (first next : EvenFrame) : tetrahedralEquiv (compose first next) = (tetrahedralEquiv first).trans (tetrahedralEquiv next)",
       "axioms": [
         "Classical.choice",
