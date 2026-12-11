@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "4bbd8d4fa7f117602c78af78605cbe2c1b1a7e69",
-  "pinned_at": "2026-12-11T15:03:08Z",
+  "pinned_at": "2026-12-11T15:41:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -24166,6 +24166,84 @@
       "statement_id": "sha256:9dbde669e4c8d1acb06da0630d3cc739789ef13d47b04eb7e049f7b19cf3caf0",
       "line": 361,
       "signature": "theorem right_histogram_negative_count (ordinates : Row → ℝ) (inside : ∀ rows ∈ batches, ∀ row ∈ rows, encloses row (ordinates row)) : ∃ h : (complexify (weightedBlock (physicalCounts ordinates) rightRotation)).IsHermitian, negIndex h = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_bell_limit_interval": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PairedOrdinateSmoothedReturns.signed_clock_bell_limit_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:eceba3da6358e3bd96e07ce63051bd01841da61408af3e6551bd405227aedf92",
+      "line": 90,
+      "signature": "theorem signed_clock_bell_limit_interval : 0.0013035879373237332021875 ≤ bellLimitCoefficient ∧ bellLimitCoefficient ≤ 0.0013035879373237332034375",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_return_limits": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PairedOrdinateSmoothedReturns.signed_clock_return_limits",
+      "kind": "theorem",
+      "statement_id": "sha256:eceba3da6358e3bd96e07ce63051bd01841da61408af3e6551bd405227aedf92",
+      "line": 79,
+      "signature": "theorem signed_clock_return_limits : ((∀ M, Tendsto (fun H => ((count H : ℝ) / H)^2 * (signedPrimeClockReturns M H).1) atTop (𝓝 (fixedDegreeBell M))) ∧ Tendsto fixedDegreeBell atTop (𝓝 bellLimitCoefficient)) ∧ (∀ M, Tendsto (fun H => ((count H : ℝ) / H)^2 * (signedPrimeClockReturns M H).2) atTop (𝓝 0))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_terminal_returns": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PairedOrdinateSmoothedReturns.signed_clock_terminal_returns",
+      "kind": "theorem",
+      "statement_id": "sha256:eceba3da6358e3bd96e07ce63051bd01841da61408af3e6551bd405227aedf92",
+      "line": 38,
+      "signature": "theorem signed_clock_terminal_returns (M : ℕ) (H : ℝ) (nonempty : count H ≠ 0) : let w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/Depolarization.physical_bell_detects_nondepolarization": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/Depolarization",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PairedOrdinateSmoothedReturns.Depolarization.physical_bell_detects_nondepolarization",
+      "kind": "theorem",
+      "statement_id": "sha256:47b083b4d07d0006f37042e3978cfec3ea40ba3d3a47785d441680992bdd096e",
+      "line": 74,
+      "signature": "theorem physical_bell_detects_nondepolarization (weight : GateLabel → ℝ) (normalized : (∑ label, weight label) = 1) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/RotationBlocks.physical_paired_return_formulas": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/RotationBlocks",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PairedOrdinateSmoothedReturns.PhysicalReturnFormulas.physical_paired_return_formulas",
+      "kind": "theorem",
+      "statement_id": "sha256:78b4484157e017eb59589d9ece8f7fe5d5555cd7951699f4a56b03b624a439a6",
+      "line": 439,
+      "signature": "theorem physical_paired_return_formulas (weight : GateLabel → ℝ) (normalized : (∑ label, weight label) = 1) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/RotationBlocks.physical_real_detects_joint": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/RotationBlocks",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.PairedOrdinateSmoothedReturns.PhysicalReturnFormulas.physical_real_detects_joint",
+      "kind": "theorem",
+      "statement_id": "sha256:78b4484157e017eb59589d9ece8f7fe5d5555cd7951699f4a56b03b624a439a6",
+      "line": 466,
+      "signature": "theorem physical_real_detects_joint (weight : GateLabel → ℝ) (normalized : (∑ label, weight label) = 1) : let C",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
