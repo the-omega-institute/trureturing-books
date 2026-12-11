@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3d9eb13b31e4277e3c0821e6d43b516a5846ca6a",
-  "pinned_at": "2026-12-11T11:12:15Z",
+  "commit": "d256a7d13fd73fb65986557732cfac243a081d8c",
+  "pinned_at": "2026-12-11T12:15:18Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42424,8 +42424,8 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.amplitude_damping_chord_iff",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 387,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 388,
       "signature": "theorem amplitude_damping_chord_iff (a d c t D : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c) : (∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ pairAverageExcitation r s ≤ (1 - c) / 2 ∧ axialHalfChord r s = t ∧ traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = D) ↔ 0 ≤ d ∧ d ^ 2 + c ^ 2 ≤ 1 ∧ 0 ≤ t ∧ t ≤ axialLimit d c ∧ D = chordOutput a d t",
       "axioms": [
         "Classical.choice",
@@ -42437,8 +42437,8 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.amplitude_damping_distance_interval",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 518,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 520,
       "signature": "theorem amplitude_damping_distance_interval (a d c D : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c) : ((∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ pairAverageExcitation r s ≤ (1 - c) / 2 ∧ traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = D) ↔ 0 ≤ d ∧ d ^ 2 + c ^ 2 ≤ 1 ∧ chordOutput a d (axialLimit d c) ≤ D ∧ D ≤ Real.sqrt a * d) ∧ (0 < a → a < 1 → ∀ r s : DensityState (Fin 2), traceDistance r s = d → pairAverageExcitation r s ≤ (1 - c) / 2 → let out",
       "axioms": [
         "Classical.choice",
@@ -42450,9 +42450,48 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.traceDistance_dampedState",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 363,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 364,
       "signature": "theorem traceDistance_dampedState (a : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (r s : DensityState (Fin 2)) : traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = chordOutput a (traceDistance r s) (axialHalfChord r s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_chord_iff": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingIndividualCaps.amplitude_damping_individual_chord_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4f9e3b3a1dd0fb97265cc2b2ebc6f437ade392ffaef31d8d9d291f052b4ae6a0",
+      "line": 402,
+      "signature": "theorem amplitude_damping_individual_chord_iff (a d c₁ c₂ t D : ℝ) (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hc₁' : c₁ ≤ 1) (hc₂' : c₂ ≤ 1) : (∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ Prepared c₁ c₂ r s ∧ axialHalfChord r s = t ∧ traceDistance (dampedState a ha₀ ha₁ r) (dampedState a ha₀ ha₁ s) = D) ↔ Feasible c₁ c₂ d ∧ lowerTilt c₁ c₂ d ≤ t ∧ t ≤ upperTilt c₁ c₂ d ∧ D = chordOutput a d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_distance_interval": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingIndividualCaps.amplitude_damping_individual_distance_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:4f9e3b3a1dd0fb97265cc2b2ebc6f437ade392ffaef31d8d9d291f052b4ae6a0",
+      "line": 463,
+      "signature": "theorem amplitude_damping_individual_distance_interval (a d c₁ c₂ D : ℝ) (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hc₁' : c₁ ≤ 1) (hc₂' : c₂ ≤ 1) : ((∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ Prepared c₁ c₂ r s ∧ traceDistance (dampedState a ha₀ ha₁ r) (dampedState a ha₀ ha₁ s) = D) ↔ Feasible c₁ c₂ d ∧ chordOutput a d (upperTilt c₁ c₂ d) ≤ D ∧ D ≤ chordOutput a d (lowerTilt c₁ c₂ d)) ∧ (∀ r s : DensityState (Fin 2), traceDistance r s = d → Prepared c₁ c₂ r s → let out",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_joint_iff": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingIndividualCaps.amplitude_damping_individual_joint_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4f9e3b3a1dd0fb97265cc2b2ebc6f437ade392ffaef31d8d9d291f052b4ae6a0",
+      "line": 103,
+      "signature": "theorem amplitude_damping_individual_joint_iff (a d c₁ c₂ t D : ℝ) (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) : (∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ Prepared c₁ c₂ r s ∧ axialHalfChord r s = t ∧ traceDistance (dampedState a ha₀ ha₁ r) (dampedState a ha₀ ha₁ s) = D) ↔ 0 ≤ d ∧ d ≤ 1 ∧ 0 ≤ t ∧ t ≤ d ∧ max (max c₁ c₂ - t) (min c₁ c₂ + t) ≤ 1 - t ∧ (t ≤ d ^ 2 → d ^ 2 * max (max c₁ c₂ - t) (min c₁ c₂ + t) ^ 2 ≤ (1 - d ^ 2) * (d ^ 2 - t ^ 2)) ∧ D = chordOutput a d t",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
