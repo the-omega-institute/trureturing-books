@@ -491,6 +491,42 @@ $$
 
 芝诺效应说，看得够勤，状态就走不掉。首次返回的账目补上了另一半：看得再勤，平均两步回来一次这件事也不会变，因为它数的不是时间，而是这只比特一共有几个方向可去。
 
+### 起始重叠为零时的首次返回 {#sec-monitored-near-cycle}
+
+若起始的几个重叠为零，同一个监测模型在任意循环维数下都给出精确的返回律。设 $d\ge2$ 为 $v,Uv,U^2v,\ldots$ 所张成空间的维数，令 $m=d-1$。假设 $\langle v,U^j v\rangle=0$ 对 $1\le j<m$ 成立。记 $r=|\langle v,U^m v\rangle|^2$，即最早可能返回的那一次探测的返回概率。
+
+::: {.theorem #thm-monitored-near-cycle-survival title="首次可能返回之后的精确存活概率" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn.survival_of_vanishing_overlaps"}
+此时 $0\le r<1$。超过期限仍未返回的概率满足
+$$
+  \Pr(\tau>N)=1\quad(0\le N<m),\qquad
+  \Pr(\tau>m+k)=(1-r)r^k\quad(k\ge0).
+$$
+在第 $m$ 次探测之前，各次探测的首次返回概率均为零。约定 $r^0=1$，也包括 $r=0$ 的情形。由守恒式 [@prop-monitored-return-conservation]，首次返回的概率在第 $m$ 次探测为 $r$，在第 $m+1+k$ 次为 $(1-r)^2r^k$。在这族模型中，恰在 $r=0$ 时存在保证返回的有限期限，且首次返回必在第 $d$ 次探测发生。
+:::
+
+::: {.proof #pf-monitored-near-cycle-survival}
+向量 $e_j=U^jv$（$0\le j<m$）构成正交归一组，因为酉性可将任意两者的内积化为假设中为零的重叠。用一个单位向量 $e_m$ 将其补成循环空间的正交归一基。酉变换把 $e_0,\ldots,e_{m-2}$ 分别送到 $e_1,\ldots,e_{m-1}$，并把余下两个输入方向的张成平面送到 $e_0,e_m$ 所张成的平面。记这个二维映射的矩阵为
+$$
+ \begin{pmatrix}\alpha&\gamma\\ \beta&\delta\end{pmatrix}.
+$$
+其中 $|\alpha|^2=r$。由行与列的范数关系，$|\beta|^2=1-r$ 且 $|\delta|^2=r$。若 $\beta=0$，则 $e_0,\ldots,e_{m-1}$ 的张成空间在 $U$ 下不变且包含 $v$，与循环维数为 $m+1$ 矛盾。在第 $m$ 次探测之前，未返回态沿原轨道前进。第 $m$ 次探测的未返回投影留下 $\beta e_m$。此后每次未返回都把这个向量乘以 $\delta$，便得到尾部公式。
+:::
+
+::: {.example #ex-monitored-near-cycle-return title="具有正尾部的三维延迟返回" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn.realize_vanishing_overlaps D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn.survival_of_vanishing_overlaps"}
+取正交归一基 $e_0,e_1,e_2$，初态为 $v=e_0$。令 $Ue_0=e_1$、$Ue_1=\frac12e_0+\frac{\sqrt{3}}2e_2$、$Ue_2=\frac{\sqrt{3}}2e_0-\frac12e_2$。列向量正交归一，故 $U$ 为酉变换。轨道包含 $e_0,e_1$，也包含 $e_2$ 分量非零的向量，故 $d=3$。第一个重叠为零，且 $|\langle v,U^2v\rangle|^2=1/4$。第 1 至 4 次探测后的存活概率依次为 $1,3/4,3/16,3/64$，第 2、3 次探测首次返回的概率分别为 $1/4,9/16$。
+
+在每个循环维数 $d=m+1\ge2$ 中，$0\le r<1$ 的每个值均可实现。对 $0\le j<m-1$，将 $e_j$ 移到 $e_{j+1}$。末端块的输入坐标为 $(e_{m-1},e_m)$，输出坐标为 $(e_0,e_m)$，矩阵为
+$$
+\begin{pmatrix}
+\sqrt{r}&\sqrt{1-r}\\
+\sqrt{1-r}&-\sqrt{r}
+\end{pmatrix}
+$$
+它的列向量正交归一，且第 $m$ 步的轨道向量在最后一个基方向上的系数为 $\sqrt{1-r}>0$。这一步的重叠模平方为 $r$。
+:::
+
+$r=0$ 时得到 [Grünbaum、Velázquez、Werner 和 Werner 第 5 节式 (55) 之后](https://arxiv.org/pdf/1202.3903#page=18)描述的正交循环。
+
 ::: {.film src="speed-limit-and-zeno"}
 **多快撞墙，几步回家（2 分 30 秒）。** 琥珀色的态从白色的旧读数转开，青色的影子（重叠）缩到零时夹角到 $90^\circ$，撞上品红的正交墙；从锚点 $a$ 出发的两段青色路程各不超过 $\mathrm{energy}\cdot\tau/\hbar$，合起来必须盖住这 $90^\circ$，于是 $\tau \ge \frac{\pi\hbar}{4\cdot\mathrm{energy}}$（[@thm-fubini-study-record-time]）。二能级等权叠加的夹角匀速长到 $90^\circ$，半途的锚点离两端各 $45^\circ$，恰好取等；能隙对应 $5\,\mathrm{GHz}$ 时要 $100\,\mathrm{ps}$（[@ex-orthogonalization-times]）。频闪的四根青色条依次是 $0.854$、$0.729$、$0.622$、$0.531$，查 $64$ 次是 $0.962$（[@ex-zeno-strobe-freezing]）。首次返回的账目里，布洛赫角每步 $45^\circ$（态箭头转 $22.5^\circ$）时第一步就回来的概率是 $0.854$，没回来时平均要 $7.83$ 步，合起来恰好 $2$ 步；对这只比特，探测再勤也只改变分布的形状（[@ex-first-return-qubit]）。初态 $(1, 1, 1, 1)/2$ 拨响本征值为 $1, 1, i, -1$ 的全部四个方向，但只占据三个不同的本征值，琥珀色的点三个，均值为 $3$（[@prob-monitored-spectral-mean]）。小镇与车站、水壶、信箱与琴弦都是比方；Mandelstam–Tamm 与 Margolus–Levitin 界是文献结果，未在本书形式化；片中数字都是屏幕上的计算。
 :::
