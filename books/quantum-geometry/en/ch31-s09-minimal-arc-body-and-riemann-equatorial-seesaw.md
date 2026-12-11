@@ -46,6 +46,20 @@ $$
 $$
 
 The zeros of the first $L$-factor in $0<\operatorname{Re}s<1$ have real part $1/2$. The zeros of the second in $1<\operatorname{Re}s<2$ shift to real part $3/2$. This uses the Dirichlet statement in [@conj-riemann-hypothesis] for the quadratic character $\chi_p$. Quadratic reciprocity identifies its field as $\mathbb Q(\sqrt{(-1)^{(p-1)/2}p})$.
+
+**Counting fixed lines (manual derivation).** Fix an odd prime $p$. For $p\nmid n$, set
+$$
+F_p(n)=\frac1{24}\sum_{N(Q)=n}\#\{\ell:A^{-1}\ell=\ell\}.
+$$
+Each $Q$ acts on kernel lines through the same matrix $A$ modulo $p$, so sum over the lines first. Write $\mathcal O$ for the Hurwitz order. The preimage in $\mathcal O$ of the matrices that preserve $\ell$ is an Eichler order $R_\ell$ of level $p$ in the quaternion algebra of discriminant $2$. Fix one reference line and call its stabilizer order $R$. The Hurwitz order has one one-sided ideal class, so right $R$-ideal classes correspond to $\mathcal O^\times$-orbits in $\mathbb P^1(\mathbb F_p)$, with left orders $R_\ell$. To see this, first extend an ideal to $\mathcal O$ and normalize by a principal generator. The remaining local choice is at $p$ and is specified by a line in $\mathbb P^1(\mathbb F_p)$. Changing the generator acts on that line by $\mathcal O^\times$. Its orbit has size $24/|R_\ell^\times|$. Thus $F_p(n)$ sums $\#\{Q\in R_\ell:N(Q)=n\}/|R_\ell^\times|$ over the orbit representatives. This is the trace of the Brandt matrix. [Voight, Definition 41.2.4 and Lemma 41.2.7](https://doi.org/10.1007/978-3-030-56694-4_41)
+
+**From the Brandt trace to weight-two coefficients (literature result, not formalized in this book).** For $\gcd(n,2p)=1$, Pizer's Theorems 4 and 5 give the trace as $\sigma_{\mathrm{odd}}(n)$ on the constant subspace plus the Hecke trace on the $2$-new weight-two cusp space of level $2p$. The weight-two cusp spaces of levels $1$ and $2$ vanish, so only normalized newforms of exact level $2p$ contribute. For even norms write $n=2^r m$ with $m$ odd. The local ideal of norm $2^r$ is unique, so the eigenvalue on the constant subspace at $2$ is $1$. In the cuspidal part, invariance under the local maximal order's units gives an unramified character $\mu\circ\operatorname{nrd}$. The double coset of norm $2$ acts by $\mu(2)$. The local Jacquet–Langlands correspondence sends it to $\mathrm{St}\otimes\mu$, with $a_f(2)=\mu(2)$ in weight two. Multiplying by the eigenvalue for $m$ gives $a_f(n)$. Hence
+$$
+ F_p(n)=\sigma_{\mathrm{odd}}(n)+\sum_f a_f(n),\qquad p\nmid n .
+$$
+The sum runs over the normalized eigenforms in the new subspace, with each conjugate eigenform included. The frozen theorem cited above applies to quadratic Dirichlet factors. The critical-line problem for these weight-two cusp-form $L$-functions remains open. [Pizer, Theorems 4 and 5](https://doi.org/10.2969/jmsj/02840689) · [Martin, Theorem 1.1 and §2.2](https://kimballmartin.github.io/papers/basis-prob.pdf) · [Dieulefait and Soto, Lemma 4.3](https://doi.org/10.4171/rmi/990)
+
+For a finite check, take $p\in\{3,5,7,11,13\}$ and $n\le120$ with $p\nmid n$. Scalar matrices fix all $p+1$ lines. For nonscalar matrices, the quadratic character of the characteristic discriminant determines the fixed-line count. The cusp terms come from elliptic-curve point counts for one newform of level $14$ and two of level $26$. The new subspaces for the other three levels vanish. Both counts agree for all $500$ pairs $(p,n)$, including even norms. In the order of the primes above, $F_p(1)$ counts $1,1,2,1,3$ unit orbits.
 :::
 
 Now place side by side the dual-arc meridian locus of the primordial minimal circular-arc spacetime body $\mathcal{B}_\Omega$ over $u \in [0, 1]$ ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)) and the analytic reflection structure of completed $\xi(s) = \operatorname{xiReading}(s)$ across the critical strip $\operatorname{Re}(s) \in [0, 1]$ (`MODEL` + `manual derivation` + `LEAN ✓`):

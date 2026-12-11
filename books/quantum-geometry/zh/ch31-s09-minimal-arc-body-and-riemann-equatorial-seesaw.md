@@ -46,6 +46,20 @@ $$
 $$
 
 第一个 $L$ 因子在 $0<\operatorname{Re}s<1$ 的零点实部为 $1/2$。第二个因子在 $1<\operatorname{Re}s<2$ 的零点相应移到实部 $3/2$。这里用到 [@conj-riemann-hypothesis] 的狄利克雷结论，适用的特征为二次特征 $\chi_p$。它对应二次域 $\mathbb Q(\sqrt{(-1)^{(p-1)/2}p})$，由二次互反律得到。
+
+**不动点的计数（手工推导）。** 固定奇素数 $p$，对 $p\nmid n$ 令
+$$
+F_p(n)=\frac1{24}\sum_{N(Q)=n}\#\{\ell:A^{-1}\ell=\ell\}.
+$$
+每个 $Q$ 都用同一个模 $p$ 矩阵 $A$ 作用于核线，因而可以换序先对核线求和。记赫维茨环为 $\mathcal O$，将保住 $\ell$ 的矩阵提升回 $\mathcal O$ 得 Eichler 序 $R_\ell$，级为 $p$，四元数判别式为 $2$。固定一条基准线，记其稳定序为 $R$。赫维茨环的单侧理想类数为一，故 $R$ 的右理想类由 $\mathcal O^\times$ 在 $\mathbb P^1(\mathbb F_p)$ 上的轨道表示，各代表的左序是相应的 $R_\ell$。具体地，先把理想扩张到 $\mathcal O$ 并用主生成元归一，剩下的局部选择只在 $p$ 处，由一条直线给出。换主生成元就是用 $\mathcal O^\times$ 作用。轨道大小为 $24/|R_\ell^\times|$。于是 $F_p(n)$ 是这些代表的范数计数 $\#\{Q\in R_\ell:N(Q)=n\}/|R_\ell^\times|$ 之和，正是 Brandt 矩阵的迹。[Voight，定义 41.2.4、引理 41.2.7](https://doi.org/10.1007/978-3-030-56694-4_41)
+
+**从 Brandt 迹到权二系数（文献结果，未在本书形式化）。** 在 $\gcd(n,2p)=1$ 时，Pizer 的定理 4、5 将此迹写成常数子空间的特征值 $\sigma_{\mathrm{odd}}(n)$ 加上级 $2p$ 的 $2$-new 权二尖点空间中的 Hecke 迹。级 $1$、$2$ 的权二尖点空间为零，故这里用级恰为 $2p$ 的归一化新形式。为了包含偶数范数，写 $n=2^r m$，$m$ 为奇数。范数 $2^r$ 的局部理想只有一个，故常数子空间在该处的特征值为 $1$。在尖点部分，四元数局部极大序单位的不变向量给出未分歧特征 $\mu\circ\operatorname{nrd}$，范数为 $2$ 的双陪集作用为 $\mu(2)$。局部 Jacquet–Langlands 对应将它送到 $\mathrm{St}\otimes\mu$，权二归一化下 $a_f(2)=\mu(2)$。乘上 $m$ 的特征值即得 $a_f(n)$。因此
+$$
+ F_p(n)=\sigma_{\mathrm{odd}}(n)+\sum_{f}a_f(n),\qquad p\nmid n .
+$$
+求和取新子空间内的归一化本征形式，计入各嵌入的本征形式。所引冻结定理覆盖上文的二次狄利克雷因子。这里的权二尖点 $L$ 函数的临界线问题仍属开放问题。[Pizer，定理 4、5](https://doi.org/10.2969/jmsj/02840689) · [Martin，定理 1.1 与 §2.2](https://kimballmartin.github.io/papers/basis-prob.pdf) · [Dieulefait–Soto，引理 4.3](https://doi.org/10.4171/rmi/990)
+
+用 $p\in\{3,5,7,11,13\}$ 和 $n\le120$ 且 $p\nmid n$ 作有限核对。标量矩阵固定全部 $p+1$ 条线。对非标量矩阵，用特征多项式判别式的二次特征计数不动点。尖点项从级 $14$ 的一条新形式和级 $26$ 的两条新形式的椭圆曲线点数取得，另三个级的新子空间为零。两种计数在这 $500$ 个 $(p,n)$ 上一致，包括偶数范数。按上述素数次序，$F_p(1)$ 给出的单位轨道数为 $1,1,2,1,3$。
 :::
 
 现在将 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md) 原初极小圆弧时空体 $\mathcal{B}_\Omega$ 在因果轴向区间 $u \in [0, 1]$ 上的双圆弧方程，与完备化黎曼函数 $\xi(s) = \operatorname{xiReading}(s)$ 在临界带实部区间 $\operatorname{Re}(s) \in [0, 1]$ 上的解析对称性并列对照（`MODEL` + `手工推导` + `LEAN ✓`）：
