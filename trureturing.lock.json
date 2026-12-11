@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "5f271116a0ea701b73841f45f9915e7999bea836",
-  "pinned_at": "2026-12-11T05:02:47Z",
+  "pinned_at": "2026-12-11T05:50:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33013,6 +33013,19 @@
       "statement_id": "sha256:e1db87e27d203de39901cf6af7a322d453d4891ba1032c7e5fea2cefde3f4696",
       "line": 237,
       "signature": "theorem traceNorm_mul_le_of_isHilbertSchmidt {R S : H →L[ℂ] H} (hR : IsHilbertSchmidt R) (hS : IsHilbertSchmidt S) (hRS : IsTraceClass (R * S)) {w : Set H} (b : HilbertBasis w ℂ H) : traceNorm (R * S) hRS ≤ Real.sqrt (∑' i : w, ‖R (b i)‖ ^ 2) * Real.sqrt (∑' i : w, ‖S (b i)‖ ^ 2)"
+    },
+    "D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifference.traceNorm_localized_power_difference_le": {
+      "module": "D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifference",
+      "name": "TraceClass.traceNorm_localized_power_difference_le",
+      "kind": "theorem",
+      "statement_id": "sha256:26328015a83fa8593739fe67ed438edc9e081f6d5ef87d36b62b1858f84242b7",
+      "line": 57,
+      "signature": "theorem traceNorm_localized_power_difference_le (S T W : H →L[ℂ] H) (hS : ‖S‖ ≤ 1) (hT : ‖T‖ ≤ 1) (hA : IsTraceClass ((S - T) * W)) (hC : IsTraceClass (T * W - W * T)) (n : ℕ) : ∃ hD : IsTraceClass ((S ^ n - T ^ n) * W), traceNorm ((S ^ n - T ^ n) * W) hD ≤ (n : ℝ) * traceNorm ((S - T) * W) hA + (n.choose 2 : ℝ) * ‖S - T‖ * traceNorm (T * W - W * T) hC",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Analysis/TraceClass/Pairing.norm_tracePairingLinearMap_apply_le": {
       "module": "D5/S3/Quantum/Analysis/TraceClass/Pairing",
