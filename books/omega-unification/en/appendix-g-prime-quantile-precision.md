@@ -872,3 +872,28 @@ This follows by Fourier inversion of $(M-|\xi|)_+$. The kernel is Lipschitz with
 The numbers $c_M$ increase to $c_*$. To see convergence, take unit competitors $u_M$ whose clipped energy is at most $c_M+1/M$. For $M\ge K\ge1$, their Fourier tails outside $[-K,K]$ have squared mass at most $(c_*+1)/K$. Spatial support in $I$ and the Fourier tail bound give uniform continuity under translation for the sequence $M\to\infty$, by Plancherel and splitting the frequency integral at $K$. The $L^2$ compactness criterion then gives a subsequence converging strongly to a unit function supported on $I$. Finitely many initial competitors do not affect compactness. Passing to the limit in each fixed clipped form and then increasing the clipping level shows its unclipped energy is at most $\lim c_M$. This proves the convergence and supplies certified lower approximations.
 
 For upper approximations, use nonzero finite linear combinations of the normalized sine basis with coefficients in $\mathbb Q+i\mathbb Q$ on $I$, extended by zero, and divide their energies by their squared norms. Such functions are form-dense in the supported $H^{1/2}$ space. Indeed, shrink the support by a dilation approaching the identity and then mollify. The resulting compactly supported smooth functions are approximated in $H^1_0(I)$ by finite sine sums, whose coefficients can then be approximated in $\mathbb Q+i\mathbb Q$. For each finite sine combination the Fourier integral over a bounded interval is computable, and the omitted energy outside $[-K,K]$ is at most $\|u'\|_2^2/K$ by Plancherel. Thus upper and lower approximations can be interleaved until their gap is below any prescribed rational accuracy. Together with the certified dimensionless enclosure, and $c_*\ge1$, this proves computability of $C_{\rm all}=2G/(\pi c_*^2)$ itself.
+
+### Certified numerical bounds {#ou-zeta-all-height-numerical-bounds}
+
+Write $G=\pi c^2 C_{\rm all}/2$ as above. The prime amplitude lower bound and an explicit trial control give
+
+$$
+\frac{4\pi}{9}\le G<\frac{53931}{10000}.
+$$
+
+For the lower bound, [integration over nearby prime cutoffs](#ou-zeta-prime-explicit-prefactor-lower) gives $\liminf P(K_r)/S(r)\ge24\kappa_*$ uniformly over admissible laws of moment at most $r$. Apply this to an all-height minimizing sequence. The all-height prime-power comparison gives $P(K_r)/S(r)\to G/c^2$. Consequently $G\ge24c^2\kappa_*\ge4\pi/9$.
+
+For the upper bound, use the real controls $z_\pm(x)=-p_\pm(x)e^{-x/2}$. The polynomials $p_\pm$ have ascending coefficient rows
+
+$$
+10^{-5}\begin{pmatrix}
+100175&84931&-20685&1915&-57\\
+100149&71687&-25145&3212&-131
+\end{pmatrix}.
+$$
+
+The energy is $B=22158001689/5000000000$. Since $6B<27$, the triangle bound gives $R_z(v)>0$ for $v\ge27$. Each convolution of $x^i e^{-x/2}$ and $x^j e^{-x/2}$ equals $e^{-v/2}v^{i+j+1}i!j!/(i+j+1)!$. Integrating once more and including the two linear terms writes $R_z(v)=P(v)+e^{-v/2}Q(v)$ with rational polynomials. With $W(v)=e^{-v/2}R_z(v)$, the trial cost is $e^{B/2}$ times the signed Laplace product plus $2e^{B/2}\int_0^{27}(-W(v))_+\,dv$.
+
+On each cell $[a,b]$ of length $h=1/512$, bound $|W''|$ by $M$ using interval Horner evaluation of its polynomial factors. Linear interpolation has error at most $M(v-a)(b-v)/2$. Convexity of the negative part thus bounds its cell integral by the endpoint trapezoid plus $Mh^3/12$. The replay uses rational Taylor bounds for the exponentials and outward rounding on the scale $10^{24}$. It gives the trial cost at most $269654262960917162403479/50000000000000000000000<53931/10000$. [Rational replay](https://github.com/the-omega-institute/trureturing-experiments/blob/5f2bfb31edffc44d50899b6349186879cfa5b9f5/experiments/prime-all-height-bound/verify.py)
+
+Using $2.3154<c<2.3156$ and $3.14159<\pi$ gives $0.16577<C_{\rm all}<0.64043$.
