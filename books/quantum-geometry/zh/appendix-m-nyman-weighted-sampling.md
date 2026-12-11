@@ -314,6 +314,37 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+#### 弱锚权的五次根位移
+
+::: {.theorem #thm-app-m-nyman-weak-anchor-curvature-limit title="弱锚权下曲率与极小深度的渐近律" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit"}
+固定外权 $\gamma>0$，令内权 $\beta=0$。对每个固定的 $\alpha>0$，记 $L(\alpha)$ 为极限代价
+$$
+G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})+\frac{\gamma}{v^2(v-u)}
+$$
+在 $0<u<v\le1$ 上的最小欧氏单位方向 Hessian 值。该最小值为正且可以取得，每个极小深度对都满足 $v=1$。在权重固定时，物理代价的最优凸性模量 $m(c)$ 满足 $c\downarrow0$ 时 $c^5m(c)\to L(\alpha)$。
+
+令 $\alpha=\gamma\varepsilon$、$s=\varepsilon^{1/5}$、$k=(\sqrt{41}-5)/4$，并记
+$$
+A=\frac{6-20k+20k^2}{1+k^2},\qquad
+B=\frac{6}{1+k^2},\qquad r_*=(4B/A)^{1/5}.
+$$
+当 $\varepsilon\downarrow0$ 时，
+$$
+\frac{L(\gamma\varepsilon)/\gamma-(7-\sqrt{41})}{s}\longrightarrow\frac54Ar_*.
+$$
+任取一族极小深度，均有 $u/s\to r_*$，且存在对所有极小选择通用的常数 $C>0$，使其取得最小值的欧氏单位方向 $(x,y)$ 在充分小的正 $\varepsilon$ 下满足 $|y-kx|\le Cs$。
+:::
+
+::: proof
+两项权重均为正时，固定权重的曲率结论给出边 $v=1$ 上的最小值与小尺度极限。在这条边上去掉锚权项并提出 $\gamma$，外项 Hessian 的边界最小值在 $u=0$ 取得，最小特征空间由 $(1,k)$ 张成。取该方向并令 $u=r_*s$，得到阶为 $s$ 的曲率超额上界。对实际的极小单位方向 $(x,y)$，外项超额同时控制 $u$ 和 $(y-kx)^2$。因此 $x^2$ 有正下界，同一方向上的锚项 Hessian 据此将 $r=u/s$ 限制在远离零的范围内。
+
+在所得的正比例紧区间上，相对于纯外项边界二次型的归一化差值连续延拓到 $s=0$。极小方向的坐标平方和坐标乘积趋于沿 $(1,k)$ 的单位向量所对应的值，极限修正为 $Ar+B/r^4$。非负的边界超额与固定方向试点分别给出归一化最小值的下界和上界。轮廓超额控制到唯一极小点 $r_*$ 的距离平方。
+
+在实际极小深度 $u$ 处，再用同一深度上的单位特征向量试算。设 $z=y-kx$，两个方向的边界二次型之差为 $(5+\sqrt{41})z^2$。归一化修正对方向只通过 $x^2,xy,y^2$ 线性依赖。这三个量与特征向量对应值之差都含因子 $z$，商在单位圆上有界。修正的系数在所得的紧区间上也有界，所以同深度比较给出 $(5+\sqrt{41})z^2\le Ms|z|$，其中 $M$ 与极小选择无关。这就给出线性方向界。先固定权重令尺度上限趋于零，再令 $\alpha/\gamma$ 趋于零。
+
+完整证明由 Lean 内核检查。
+:::
+
 #### 弱外权引起的四次根偏移
 
 ::: {.theorem #thm-app-m-nyman-weak-outer-curvature-limit title="弱外权的曲率与最小间距渐近式" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit"}
