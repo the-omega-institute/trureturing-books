@@ -2,7 +2,7 @@
 
 [The preceding heat-reading comparison](appendix-m-quartic-gauge-widths.md#sec-appm-quartic-three-spatial-probes) separates two questions that are easy to conflate. Four fixed upper-half-plane probes can make the exact quintic reading map injective throughout the original physical time window. Exact injectivity still does not give a positive noise margin when the common centre is unbounded. This appendix gives a fixed counterpair: the sources do not move with the centre, every original budget is retained, and the two readings approach one another at the sharp fixed-pair rate $R^{-5}$.
 
-This is a written proof, not a Lean-verified declaration. It is a limitation theorem for the polynomial heat-sampling model. It does not concern the simplicity of the actual Riemann $\Xi$ function, and it does not turn the preceding exact injectivity result into an open problem. In contrast to the remote obstruction, a bounded calibrated centre restores a positive noise margin for the whole source class. Below, a compactification preserving the origin multiplicity proves this and supplies an explicit budget for centre and clock errors. Then, retaining the original simple-root tail promise, a direct Poisson-kernel estimate on a smaller position interval gives an explicit one-quadrature classifier with independently unknown centres and clocks, followed by a scalar ambiguity when the interval is enlarged.
+This is a written proof, not a Lean-verified declaration. It is a limitation theorem for the polynomial heat-sampling model. It does not concern the simplicity of the actual Riemann $\Xi$ function, and it does not turn the preceding exact injectivity result into an open problem. In contrast to the remote obstruction, a bounded calibrated centre restores a positive noise margin for the whole source class. Below, a compactification preserving the origin multiplicity proves this and supplies an explicit budget for centre and clock errors. Then, retaining the original simple-root tail promise, a direct Poisson-kernel estimate on a smaller position interval gives an explicit one-quadrature classifier with independently unknown centres and clocks, followed by a scalar ambiguity when the interval is enlarged. The sharp zero-time boundary under the tail promise alone explains a tradeoff between wider position range and smaller noise tolerance; fixed-budget quintics show that ambiguity on a larger region can persist throughout the heat window.
 
 ## The statement and its quantifiers {#sec-appm-remote-noise-statement}
 
@@ -452,6 +452,112 @@ The chordal triangle inequality shows that a single projective report with error
 
 This local result also permits nonzero-root coalescence and degree drops. The original stricter quintic sources, with simple remaining roots, multiplicity cap two, gauge and initial-reading budgets, retain all original conditions and the entire time window as a subclass satisfying the tail promise here. The preceding larger compactified simple-source class did not impose that promise and cannot be assigned this same explicit threshold. The [exact-origin quartic result](appendix-m-quartic-heat-times.md#sec-appm-gap-calibrated-height) and [approximate gauge calibration](appendix-m-canonical-heat-calibration.md) have their own source and acquisition conditions. Here fixed height, degree at most five and a coarse position radius $y/2$ give an explicit gap with independently unknown clocks.
 
+### The exact zero-time acquisition boundary under the tail promise alone {#sec-appm-local-quadrature-sharp-boundary}
+
+Position range can be traded for noise tolerance, but optimality requires a specified class. First retain only nonzero real-rooted polynomials, origin order one or two, and the simple-source tail cap $1/4$; at zero time this subsection imposes no degree, gauge or inverse-square cap. The argument remains a manual derivation. Put
+
+$$
+\eta=\sqrt{21},\qquad M=\frac{3+\eta}{6},
+\qquad R_*=\frac{\sqrt3-\sqrt{2\eta-7}}2,
+\qquad b_*=\sqrt{\eta-4}.
+$$
+
+For independently unknown $|R_s|,|R_m|\le by$, the two imaginary-reading classes have a uniform positive gap whenever $0\le b<b_*$. The critical radius is $b_*=0.7632664639271399\ldots$; at $b=b_*$ exact scalar equality already occurs, and the same witness lies in every larger position interval. This is therefore the exact zero-time identifiability radius for the class constrained only by the tail promise.
+
+The key is to maximize the whole tail budget together, rather than sum incompatible individual maxima. Set $y=1$ only while proving the dimensionless inequality, and reflect to take $R\ge0$. The tail cap forces every nonzero root to satisfy $|r|\ge a:=\sqrt3$. For $0\le R\le2/\sqrt3$ and $r\ge a$,
+
+$$
+\begin{aligned}
+&(1+a^2)(1+(r-R)^2)
+ -(1+r^2)(1+(a-R)^2)\\
+&\qquad=R(r-a)\bigl[(2a-R)r-(2+Ra)\bigr]\ge0.
+\end{aligned}
+$$
+
+The last bracket increases with $r$ and is at least $4-2Ra\ge0$ at $r=a$. Reflecting a negative root to the positive axis only increases its translated Poisson term and preserves its initial tail weight. Summing with the actual tail weights gives
+
+$$
+\begin{aligned}
+\sum_{r\ne0}\frac1{1+(r-R)^2}
+&\le\frac{1+a^2}{1+(a-R)^2}
+       \sum_{r\ne0}\frac1{1+r^2}\\
+&\le\frac1{1+(a-R)^2}.
+\end{aligned}
+$$
+
+Equality is realized by spending the entire tail budget on one nonzero root $a$. The simple-source imaginary reading is consequently at most
+
+$$
+f(R)=\frac1{1+R^2}+\frac1{1+(\sqrt3-R)^2}.
+$$
+
+Put $v=(R-\sqrt3/2)^2$ and $V=(2\eta-7)/4$. Direct expansion gives
+
+$$
+\begin{aligned}
+D&=v^2+\frac v2+\frac{49}{16}>0,
+&f(R)&=\frac{2(v+7/4)}D,\\
+MD-2(v+7/4)&=M(v-V)^2\ge0.
+\end{aligned}
+$$
+
+Thus $f\le M$, with equality at $R=R_*$. Squaring the positive radicals gives $0<R_*<1/4<3/4<b_*<4/5<1<2/\sqrt3$, so all required positions lie within the proved tail-comparison range. For a double source, keeping only the origin term gives the lower bound $D_b:=2/(1+b^2)$. When $R_*\le b<b_*$, both closest scalar endpoints $M,D_b$ are attained, so the exact optimal scalar noise half-gap is
+
+$$
+\varepsilon_0(b)=\frac12\left(\frac2{1+b^2}-M\right).
+$$
+
+For additive errors of magnitude at most $\varepsilon$, the midpoint threshold works when $\varepsilon<\varepsilon_0(b)$. If $\varepsilon\ge\varepsilon_0(b)$, the same midpoint report can come from either endpoint with an allowed error, excluding a correctness guarantee for every scalar decoder. For $0\le b<R_*$ the same half-gap remains sufficient, without an optimality claim.
+
+Restoring the height, take
+
+$$
+\begin{aligned}
+F_s(z)&=z(z-\sqrt3y),&R_s&=yR_*,\\
+F_m(z)&=z^2,&R_m&=yb_*.
+\end{aligned}
+$$
+
+The simple source attains imaginary part $M$ at $R_s$; since $M(\eta-3)=2$, the double source also attains $M$ at $R_m$. This proves exact ambiguity at the critical radius and beyond, rather than merely failure of a chosen threshold. All initial denominators are nonzero because the roots are real and the height is positive. The full complex readings differ: the double real part is $-Mb_*<0$, whereas the simple real part exceeds $\sqrt3/4-1/4>0$. Indeed $\sqrt3-R_*\in(1,\sqrt3)$, its nonzero-root contribution is at least $\sqrt3/4$, and its origin contribution exceeds $-1/4$.
+
+Both witnesses have degree two. The simple source has inverse-square sum $1/(3y^2)$ and canonical linear drift magnitude $1/(\sqrt3y)$; the double source has neither contribution. Smaller supplied $C_0$ or gauge caps can therefore exclude the witness, and endpoint membership depends on whether those caps are strict or closed. This does not prove optimality for arbitrary fixed original budgets, exact quintic degree or positive heat times.
+
+### A wider position interval throughout the original heat window {#sec-appm-local-quadrature-wider-window}
+
+Now restore degree at most five, the original inverse-square budget and the original $K,T$, without changing any physical parameter. The actual denominator bound, $|q_F|<6$ and heat error $1/200$ hold at every real centre. For independently unknown $|R_s|,|R_m|\le3y/4$ and $t_s,t_m\in[0,T]$, the initial simple reading is at most $M<253/200$ and the initial double reading is at least $32/25$. Applying the heat error separately gives
+
+$$
+\begin{aligned}
+\operatorname{Im}q_s(R_s+iy,t_s)
+&<M+\frac1{200}<\frac{127}{100},\\
+\operatorname{Im}q_m(R_m+iy,t_m)
+&>\frac{32}{25}-\frac1{200}=\frac{51}{40}.
+\end{aligned}
+$$
+
+The threshold $509/400$ therefore tolerates additive imaginary-reading error less than $1/400$; complex additive error of modulus less than the same constant also suffices. Full complex records have distance greater than $1/200$ and normalized chordal distance greater than $1/7400$, so chordal report error less than $1/14800$ cannot fit both classes. The metric still concerns $[-yH_F':H_F]$, rather than the raw record uniformly over changing $y$.
+
+The two operating points address different acquisition requirements:
+
+| Coarse position range | Imaginary threshold | Allowed additive imaginary error |
+| --- | --- | --- |
+| $\lvert R\rvert\le y/2$ | $181/120$ | $<13/150$ |
+| $\lvert R\rvert\le3y/4$ | $509/400$ | $<1/400$ |
+
+The wider position range consumes the guaranteed noise gap; it cannot be combined with the earlier larger noise tolerance. Both operating points allow independently unknown clocks, cover the whole original heat window, and retain stricter degree, nonzero-root simplicity, multiplicity, gauge, raw and stripped initial-reading budgets by restriction.
+
+More generally, put
+
+$$
+\begin{aligned}
+h_K&=\frac1{8192K^2},&
+\delta_K&=\frac{160h_K+360h_K^2}{1-20h_K-60h_K^2},\\
+\varepsilon_K(b)&=\frac12\left(\frac2{1+b^2}-M\right)-\delta_K.
+\end{aligned}
+$$
+
+For $0\le b\le2/\sqrt3$, whenever $\varepsilon_K(b)>0$, the midpoint of $M$ and $2/(1+b^2)$ tolerates error less than $\varepsilon_K(b)$. This is an explicit perturbative sufficient bound, not an exact positive-time minimax curve. Replacing $h_K$ by a normalized time cutoff tending to zero makes the sufficient bound approach the zero-time half-gap; $\delta_K$ itself stays fixed when $K$ is fixed.
+
 ### Enlarging the interval can make the imaginary readings identical {#sec-appm-local-quadrature-obstruction}
 
 The radius $y/2$ is sufficient, with no optimality claim. However, the position restriction cannot simply be deleted. Take $F_s(z)=z$ and $F_m(z)=z^2$. When $C_0=0$, $K=2$, for any
@@ -518,6 +624,64 @@ $$
 
 This is exact scalar ambiguity at the same positive physical time and different unknown centres. The continuity threshold $L_0$ is existential, not an evaluated time-uniform bound. The source pair may depend on the fixed $t$; no single pair is claimed to work at all times simultaneously. Monic rescaling leaves roots and readings unchanged. This counterexample likewise makes no claim of equality of the full complex readings.
 
+### A single quintic pair with nearer ambiguity throughout the heat window {#sec-appm-local-quadrature-fixed-quintics}
+
+The radius-$y$ witness under arbitrary positive budgets and a nearer time-uniform witness under particular fixed budgets have different quantifiers. For the latter, fix
+
+$$
+C_0=\frac1{y^2},\qquad \alpha=\frac1y,\qquad
+K=3,\qquad T=\frac{y^2}{73728},\qquad L=10000y,
+$$
+
+and choose these two physical sources once:
+
+$$
+\begin{aligned}
+F_s(z)&=z\left(1-\frac{4z}{7y}\right)
+          \prod_{k=1}^3\left(1-\frac z{kL}\right),\\
+F_m(z)&=z^2\prod_{k=1}^3\left(1-\frac z{kL}\right).
+\end{aligned}
+$$
+
+Both have exact degree five, origin orders one and two, positive simple remaining roots, and maximum multiplicity two. Their dimensionless inverse-square sums and canonical drifts are
+
+$$
+\begin{aligned}
+y^2\sum_s r^{-2}&=\frac{16}{49}+\frac{49}{36\cdot10^8}<1,
+&y^2\sum_m r^{-2}&=\frac{49}{36\cdot10^8}<1,\\
+y|a_s|&=\frac47+\frac{11}{60000}<1,
+&y|a_m|&=\frac{11}{60000}<1.
+\end{aligned}
+$$
+
+The normalized simple tail is at most $16/65+49/(36\cdot10^8)<1/4$. With $b_i=0$, the canonical exponentials cancel exactly, leaving these same physical polynomials. The raw initial readings are bounded by $m_i+y\sum_i r^{-1}<3$, and the stripped initial readings by $m_i+y^2\sum_i r^{-2}<3$. Thus every fixed original budget holds.
+
+At the fixed simple centre $R_s=y/8$, discard the positive remote-root tails to obtain
+
+$$
+\operatorname{Im}q_s(y/8+iy,0)
+\ge\frac{64}{65}+\frac{64}{233}
+=\frac{19072}{15145}>\frac{251}{200}.
+$$
+
+The heat error and wider-position upper bound give $5/4<\operatorname{Im}q_s(y/8+iy,t)<127/100$ for every $t\in[0,T]$. At centre zero the heated double reading exceeds $399/200$, whereas at centre $4y/5$ its initial reading satisfies
+
+$$
+\operatorname{Im}q_m(4y/5+iy,0)
+\le\frac{50}{41}+\frac3{(10000-4/5)^2}
+<\frac{249}{200}.
+$$
+
+The latter heated reading is therefore below $5/4$. The actual denominator is nonzero at every intermediate centre. By the intermediate value theorem, for every common $t\in[0,T]$ there exists
+
+$$
+R_m(t)\in(0,4y/5),\qquad
+\operatorname{Im}q_m(R_m(t)+iy,t)
+=\operatorname{Im}q_s(y/8+iy,t).
+$$
+
+The same exact-quintic pair works throughout its entire original time window, without choosing new sources as $t$ changes or shortening the window. This neither requires nor asserts a continuous choice of $R_m(t)$, full complex equality, or optimality of radius $4y/5$ or the critical $b_*y$ under arbitrary smaller fixed $C_0,\alpha$. It preserves the preceding radius-$y$ witness under every positive budget and shows that degree loss is not the sole reason scalar ambiguity appears on larger regions.
+
 ## Reading the result with the exact-injectivity theorem {#sec-appm-remote-noise-conclusion}
 
 The logical boundary is precise. Four distinct fixed upper-half-plane probes distinguish the two labels in the original time window whenever exact readings are available and denominators are nonzero. The present pair shows that the distance between those exact records has no positive lower bound over the unbounded centre parameter. Explicitly, put
@@ -538,4 +702,4 @@ $$
 
 Thus $\eta_B\to0$. When $C_0=0$, the parameter balls give only $z,z^2$; at zero time their maximum reading gap is $\max_j y/|B+\xi_j|=O(B^{-1})$, which also tends to zero, without claiming the same quintic $B^{-5}$ bound. The chordal margin tends to zero as well. No lower decay rate for $\eta_B$, sharp minimax exponent in $B$, or effective numerical value has been obtained. The sources in the variational minimum may vary with $B$; fixed-pair optimality cannot be promoted directly to whole-class optimality.
 
-These conclusions retain the physical source, the original clock and every original budget. The general bounded-centre result needs supplied calibration. The explicit local one-quadrature result permits independently unknown centres and clocks, with the additional simple-tail promise and coarse position range. Both concern real-rooted polynomials of degree at most five; neither extends to extra exponential or Gaussian physical sources, unbounded degree or infinite products. The separate mathematical questions about actual $\Xi$ zero simplicity and Hecke, Dedekind, and Artin generalizations remain open. They require their own evidence and are not inferred from this polynomial sampling comparison.
+The bounded-centre and local heat-classification results retain the physical source, the original clock and every original budget. The general bounded-centre result needs supplied calibration. The explicit local one-quadrature result permits independently unknown centres and clocks, with the additional simple-tail promise and coarse position range. Both concern real-rooted polynomials of degree at most five; neither extends to extra exponential or Gaussian physical sources, unbounded degree or infinite products. The zero-time sharp boundary under the tail promise alone has no polynomial degree cap, but supplies no optimality claim for arbitrary fixed original budgets or positive times. The separate mathematical questions about actual $\Xi$ zero simplicity and Hecke, Dedekind, and Artin generalizations remain open. They require their own evidence and are not inferred from this polynomial sampling comparison.
