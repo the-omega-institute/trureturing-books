@@ -223,6 +223,28 @@ $$
 沿用上面的变换坐标，归一化代价分别以 $3\alpha/(4a)$ 和 $3\gamma/[4(b-a)]$ 为下界。锚点项使次水平集远离零内深度，外读数项使它远离节点碰撞。经过任意合法点的次水平集都包含于合法三角形内的一个紧集，因而最小值能够取到。外读数项的分母含 $b$ 和 $b-a$，两者共同确定 $(a,b)$。它们的负对数之和沿任意非退化线段严格凸。由同样的嵌套三角形论证得到精确的外深度上限。尺度 $1/2$ 的径向比较使最优点取到该尺度的外端点，因而 $v_*\ge1/2$。尺度一的端点比较在 $\gamma\ge\alpha$ 时利用锚点项严格下降，在 $\gamma<\alpha$ 时利用向内移动带来的改进。
 :::
 
+### 最佳曲率的极限系数
+
+::: {.theorem #thm-app-m-nyman-capped-curvature-limit title="最佳曲率的极限系数可达" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit.weighted_capped_curvature_limit"}
+固定 $\alpha,\gamma\ge0$ 和 $\beta>0$。对 $0<c\le1$，令 $m(c)$ 为使 $F(a,b)-m(a^2+b^2)/2$ 在 $0<a<b\le c$ 上凸的实数 $m$ 的上确界。当 $c\downarrow0$ 时，$c^5m(c)$ 收敛到一个正数。该极限是下式可达的最小值
+$$
+\min_{0<u<1,\,\|h\|_2=1}D^2G(u,1)[h,h],
+\qquad
+G(u,v)=\alpha\left(\frac1{u^2v}+\frac1{uv^2}\right)
+       +\frac{\beta}{u^2(v-u)}+\frac{\gamma}{v^2(v-u)}.
+$$
+
+对每个 $0<u<v<1$ 及 $\|h\|_2=1$，$D^2G(u,v)[h,h]$ 严格大于该最小值。
+:::
+
+::: proof
+当 $0<c\le1$ 时，在 $0<u<v\le1$ 上令 $G_c(u,v)=c^3 F(cu,cv)$。这个有理函数族光滑延伸到 $c=0$，在那里等于 $G$。它的方向二阶导数局部一致收敛到 $G$ 的方向二阶导数。内权项为各单位方向给出对 $0\le c\le1$ 一致的下界 $3\beta/[8u^2(v-u)]$。固定一个内点给出有界的比较值，因此所有最小点都落在远离 $u=0$ 和 $u=v$ 的同一个紧集上，可以由一致收敛交换极限与最小值。Hessian 判据经连续性延伸到上边界，故 $c>0$ 时的最小值等于 $c^5m(c)$。由于 $G$ 是 $-3$ 次齐次函数，$(u,v)$ 处的方向二阶导数等于同一方向在 $(u/v,1)$ 处读数的 $v^{-5}$ 倍。由其正性，$v<1$ 时曲率沿相同方向严格下降至上边界，因此每个使曲率最小的深度对都满足 $v=1$。
+
+开凸域上的 Hessian 判据见 Boyd 与 Vandenberghe 的 *Convex Optimization* §3.1.4。完整证明已经 Lean 内核核验。 [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=85)
+:::
+
+固定权重后，极限系数可由一元最小化求出，即沿上边界取 Hessian 的较小特征值，再对内坐标取最小值。
+
 ### 仅锚点读数有公差
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="精确下确界与节点合并深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
