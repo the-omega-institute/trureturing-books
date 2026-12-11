@@ -2,6 +2,8 @@
 
 [Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? Adding a fixed midpoint probe gives a sharp degree boundary: three symmetric spatial readings confine every quartic collision to an explicit finite radius and exclude every centre in the original short-time window; real-rooted quintics restore exact ambiguity at every sufficiently large common centre while retaining every original budget. A further fixed probe excludes quintic ambiguity at every centre throughout the original physical time window. Orthonormalizing the polynomial plane gives remote exclusion in general degree; the inverse-heat zero condition and one Plücker relation give the explicit all-centre quintic bound. All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
 
+Exact separation need not be stable separation: [the fixed-pair remote noise boundary](appendix-m-remote-noise-boundary.md) gives a uniform $R^{-5}$ reading gap throughout the original time window for the same two quintic sources, proves fixed-pair optimality of that exponent, and retains every physical budget.
+
 Fix distinct real $x_1,x_2$ and positive $y,t,C_0$ before choosing sources. Retain the finite Gaussian heat operator $T_t$ and put
 
 $$
