@@ -314,6 +314,30 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+#### 弱外权引起的四次根偏移
+
+::: {.theorem #thm-app-m-nyman-weak-outer-curvature-limit title="弱外权的曲率与最小间距渐近式" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit"}
+固定锚权 $\alpha>0$，令内权 $\beta=0$。对每个固定的外权 $\gamma>0$，极限代价
+$$
+G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})+\frac{\gamma}{v^2(v-u)}
+$$
+在 $0<u<v\le1$ 上的欧氏单位方向 Hessian 取得正的最小值 $L(\gamma)$，所有取得最小值的深度对都在 $v=1$ 上。对应物理代价的最佳凸性模量 $m(c)$ 满足 $c^5m(c)\to L(\gamma)$，其中 $c\downarrow0$ 时权重固定。
+
+令 $\gamma=\alpha\varepsilon$、$s=\varepsilon^{1/4}$，并记 $r_*=(6/5)^{1/4}$。当 $\varepsilon\downarrow0$ 时，
+$$
+\frac{L(\alpha\varepsilon)/\alpha-4}{s}\longrightarrow\frac{40}{3}r_*.
+$$
+对任意选取的最小深度族，都有 $(1-u)/s\to r_*$。
+:::
+
+::: proof
+在固定正权重下，锚项和外项的方向曲率下界分别将最小点隔离在 $u=0$ 和 $u=v$ 之外。共同紧集上的连续性及 Hessian 判据给出物理模量极限。极限 Hessian 的 $v^{-5}$ 齐次因子将最小点推到 $v=1$。
+
+令 $r=(1-u)/s$。在同一实际深度和方向上使用两项曲率下界，可将 $r$ 限制在远离零的固定紧区间。在平行和垂直于 $(1,-1)$ 的坐标中，反对角试算方向给出轮廓 $10r+4/r^3$，归一化误差由常数乘 $s$ 控制。完成平方给出任意单位方向的匹配下界。轮廓在 $r_*$ 处唯一取到最小值，偏离 $r_*$ 的代价由平方距离控制。两个极限依次取，先固定权重令 $c\downarrow0$，再令外权相对锚权趋零。
+
+完整证明由 Lean 内核检查。
+:::
+
 ### 仅锚点读数有公差
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="精确下确界与节点合并深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}

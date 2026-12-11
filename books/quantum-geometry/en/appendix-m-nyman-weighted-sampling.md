@@ -314,6 +314,30 @@ At $c=0$, homogeneity reduces the Hessian to its values on $v=1$ multiplied by $
 The full proof is checked by the Lean kernel.
 :::
 
+#### Fourth-root shifts for a weak outer weight
+
+::: {.theorem #thm-app-m-nyman-weak-outer-curvature-limit title="Weak outer-weight asymptotics for curvature and the minimizing gap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit"}
+Fix the anchor weight $\alpha>0$ and set the inner weight $\beta=0$. For each fixed outer weight $\gamma>0$, the limiting cost
+$$
+G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})+\frac{\gamma}{v^2(v-u)}
+$$
+attains a positive least Euclidean unit-direction Hessian $L(\gamma)$ on $0<u<v\le1$, with every minimizing depth pair on $v=1$. The optimal convexity modulus $m(c)$ of the corresponding physical cost satisfies $c^5m(c)\to L(\gamma)$ as $c\downarrow0$ at fixed weights.
+
+Write $\gamma=\alpha\varepsilon$, $s=\varepsilon^{1/4}$ and $r_*=(6/5)^{1/4}$. As $\varepsilon\downarrow0$,
+$$
+\frac{L(\alpha\varepsilon)/\alpha-4}{s}\longrightarrow\frac{40}{3}r_*.
+$$
+Every selection of minimizing depths satisfies $(1-u)/s\to r_*$.
+:::
+
+::: proof
+At fixed positive weights, directional curvature floors from the anchor and outer terms keep minimizers away from $u=0$ and $u=v$, respectively. Continuity on a common compact set and the Hessian criterion give the physical modulus limit. The $v^{-5}$ homogeneity factor of the limiting Hessian places every minimum on $v=1$.
+
+Set $r=(1-u)/s$. Applying both floors at the same depth and in the same direction confines $r$ to a fixed compact interval bounded away from zero. In coordinates parallel and perpendicular to $(1,-1)$, the anti-diagonal trial gives the profile $10r+4/r^3$ with normalized error bounded by a constant times $s$. Completing a square yields a matching lower bound in every unit direction. The profile has its unique minimum at $r_*$, with an excess that controls squared distance from $r_*$. The cap tends to zero at fixed weights before the outer weight tends to zero relative to the anchor weight.
+
+The full proof is checked by the Lean kernel.
+:::
+
 ### Only the anchor reading has uncertainty
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Exact infimum and limiting collision depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}

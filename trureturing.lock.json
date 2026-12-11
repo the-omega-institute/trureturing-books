@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f2e2e72c3eba0be6c2a2168a18147d1ed495b240",
-  "pinned_at": "2026-12-11T10:03:25Z",
+  "commit": "8f0f5084ec42b46bca1ebb17b4b60b2c41d28024",
+  "pinned_at": "2026-12-11T10:38:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2381,14 +2381,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureAnchorCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureAnchorCurvatureLimit.pure_anchor_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:85c4ded79c9267d44c1dcc84137ff10b0136035a014f09c5cccb1e05286c3ea8",
+      "statement_id": "sha256:fd79ecd11f616ea70efdeddb7d9f219cb8d8480d5ee41027f5bd9e254a6d873b",
       "line": 624,
-      "signature": "theorem pure_anchor_curvature_limit : let readCost",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem pure_anchor_curvature_limit : let readCost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit",
@@ -2407,9 +2402,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureOuterCurvatureLimit.pure_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:af6ad4982c5c1848297306c04de4e01f4ded6bc39233ba76d57822a41ca866c8",
+      "statement_id": "sha256:3238e1cf0e9ba0b4b0b170cb01e55b25fc729b2f72ee1900b83263b199358baf",
       "line": 643,
-      "signature": "theorem pure_outer_curvature_limit : let readCost",
+      "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeakOuterCurvatureLimit.weak_outer_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:fea07ed796dc5864b1ea9bb18494a23e67b0c72014980146f66a7f1da3d9e4e5",
+      "line": 940,
+      "signature": "theorem weak_outer_curvature_limit : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2420,14 +2423,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedCappedLimit.weighted_capped_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:5032a8dceb1c062b21c49cca7264c09b2531fc1f29b02a8f6b384532d430466b",
+      "statement_id": "sha256:7dc621c498278bbc3a75dd2eeb54f89aaaeaa1d47e3d07e5618e22f32b3e916e",
       "line": 975,
-      "signature": "theorem weighted_capped_curvature_limit {α : ℝ} : let readCost",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem weighted_capped_curvature_limit {α : ℝ} : let readCost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapCurvature.attained_gap_deriv2_neg": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapCurvature",
