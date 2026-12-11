@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2d8dc96be27f2d23d1b9ce4390902e37ceee891c",
-  "pinned_at": "2026-12-11T00:33:30Z",
+  "commit": "dfbaa5f440afb1169b6498f2366cf73a9e3238ff",
+  "pinned_at": "2026-12-11T01:41:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28460,6 +28460,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/HomogeneousArealFlow.homogeneous_areal_flow": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/HomogeneousArealFlow",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.HomogeneousArealFlow.homogeneous_areal_flow",
+      "kind": "theorem",
+      "statement_id": "sha256:5b1124c3e80351ae8bfaa5266ee99e534feb123653fc208badba419296609ce2",
+      "line": 90,
+      "signature": "theorem homogeneous_areal_flow (d : InitialData) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/HyperfiniteTypeII1Factor.algTrace_spec": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/HyperfiniteTypeII1Factor",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.HyperfiniteTypeII1Factor.algTrace_spec",
@@ -32573,6 +32586,19 @@
       "statement_id": "sha256:2b6121b457e60e3e38b7e48cdf53237bceca8a3327b87f0df3e84f32b8e8cd47",
       "line": 114,
       "signature": "theorem variance_threshold : let law : ℝ → (ℕ → ℝ) → (ℕ → ℝ) → Prop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WeightedDifferenceDeterminant.weighted_difference_determinant": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WeightedDifferenceDeterminant",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WeightedDifferenceDeterminant.weighted_difference_determinant",
+      "kind": "theorem",
+      "statement_id": "sha256:e4402b35a15530bbece7c7f878fab0f39441d15eb5a460ff5e53cd54ba19a569",
+      "line": 128,
+      "signature": "theorem weighted_difference_determinant : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -38810,14 +38836,9 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16",
       "kind": "theorem",
-      "statement_id": "sha256:4ac70fb10c49218e59551d528954951159128045acaec21fcc9f0484a70f74e9",
-      "line": 604,
-      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:5a5aca53a3d9b282eafb2a5f3f9b659918223fd082a752c6d498e439b0de367a",
+      "line": 626,
+      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)"
     },
     "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
