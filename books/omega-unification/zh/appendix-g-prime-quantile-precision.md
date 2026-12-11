@@ -915,3 +915,36 @@ $$
 $$
 G\ge24c^2\kappa_*+8c\omega^3(e^{R/2}-1)\ge\frac{4\pi}{9}+\frac{1}{2\cdot3840^3}.
 $$
+
+### 素数振幅测度的弱极限 {#ou-zeta-all-height-measure-limits}
+
+沿用上述近最优假设，记
+$$
+\mu_r=\frac{c^2}{S(r)}\sum_p p^{-1/2}|F_r(\log p)|\,\delta_{\log p-A},
+\qquad
+d\nu_z(t)=e^{t/2}|R_z(B(z)-t)|\,dt.
+$$
+测度 $\mu_r$ 渐近紧。遍历所有近最优序列所得的弱极限，恰为控制对满足实输出且 $e^{B(z)/2}J(R_z)\to G$ 时，$\nu_z$ 的弱极限。任一这样的极限都有总质量 $G$，且支撑向右无界。弱收敛以 $\mathbb R$ 上有界连续函数作检验。
+
+固定 $R\ge1$，置 $\omega=e^{-R/6}$，在 $a=A+R$ 处做[正性修复](#ou-zeta-all-height-effective)。记 $\mu'_r$ 为修复后仍以 $A$ 为中心的测度。对非负紧支撑 Lipschitz 函数 $f$，令 $f_d(t)=\sup_{|s-t|\le d}f(s)$。修复给出
+$$
+\int f\,d\mu'_r\le e^{480\omega}\int f_{445\omega}\,d\mu_r+o(1).
+$$
+在修复后的素数积分中插入 $f(u-A)$。其有界 Lipschitz 范数使有限频带上的 Stieltjes 误差仍为 $o(S(r))$。当 $r$ 足够小时，低频加性修正与该检验支撑不相交。对卷积使用三角不等式后作代换 $u=q(v+t)$，频率移动至多 $444\omega+o(1)$，故检验函数由 $f_{445\omega}(v-A)$ 控制。权重比和归一化因子至多为 $e^{480\omega}(1+o(1))$。扩张后的检验函数保有原 Lipschitz 常数上界，因此可反用 Stieltjes 估计。在每个固定 $r$，最后一步 Schwartz 近似在同一有限素数集上逐系数收敛。选择近似参数，使归一化权重之差的绝对值之和为 $o(1)$。
+
+取一条使 $\mu_r$ 模糊收敛到 $\mu$ 的子列。对每个固定 $R$，再从修复后的核中取子列。有界偏移刻画给出截断偏移极限 $\delta_R\in[0,R+480\omega]$ 和控制能量 $B(z_R)\le\delta_R$。修复后的测度弱收敛到密度为 $e^{t/2}|R_{z_R}(\delta_R-t)|$ 的测度 $\eta_R$。Fourier 廓形的局部一致收敛和 Stieltjes 近似给出对紧支撑检验的收敛。多项式包络与指数权重相乘，而实际截断一半以下的素数贡献可忽略，故总质量也收敛。记 $\varepsilon_R=480\omega$ 及 $m_R=\eta_R(\mathbb R)=e^{\delta_R/2}J(R_{z_R})\ge G$。
+
+在子列极限上仍成立上述检验比较。令紧支撑截断递增到一，得 $G\le m_R\le e^{\varepsilon_R}\mu(\mathbb R)$。由于 $\mu_r(\mathbb R)\to G$，亦有 $\mu(\mathbb R)\le G$。令 $R\to\infty$ 即得等号。若渐近紧性失效，可取一子列在递增的紧区间之外始终保有正质量。用紧支撑截断检验，这条子列的任一模糊极限都会有严格小于 $G$ 的质量，矛盾。这便得到渐近紧性。
+
+对紧支撑 Lipschitz 检验 $0\le f\le1$，将 $1-f$ 乘以递增的紧支撑 Lipschitz 截断，再取单调极限，即可应用检验比较。于是
+$$
+G-e^{\varepsilon_R}\mu((1-f)_{445\omega})
+\le\eta_R(f)\le e^{\varepsilon_R}\mu(f_{445\omega}).
+$$
+包络一致趋向原检验函数，且 $m_R\to G$，故 $\eta_R$ 弱收敛到 $\mu$。记 $s_R=\delta_R-B(z_R)$。以能量为中心的测度满足
+$$
+G\le\nu_{z_R}(\mathbb R)=e^{-s_R/2}m_R\le e^{\varepsilon_R-s_R/2}G.
+$$
+由 $G>0$ 得 $0\le s_R\le2\varepsilon_R\to0$。设平移 $\tau_s(t)=t+s$，则 $\eta_R=e^{s_R/2}(\tau_{s_R})_*\nu_{z_R}$。对绝对值和 Lipschitz 常数均至多为一的检验，两者的积分差至多为 $m_R(1-e^{-s_R/2}+s_R)$，趋于零。因此 $\nu_{z_R}$ 也弱收敛到 $\mu$，且总质量趋于 $G$。
+
+反过来，每组固定控制 $z$ 都可在 $\delta=B(z)$ 作有界偏移恢复，矩恰为 $r$。由同一局部收敛与多项式包络，恢复所得测度弱收敛到 $\nu_z$，其归一化全高度代价趋于 $2\nu_z(\mathbb R)/(\pi c^2)$。对任一弱收敛且总质量趋于 $G$ 的廓形序列，可取递减的 $r_n\to0$，使每项恢复的代价误差及到相应廓形的有界 Lipschitz 距离均至多为 $1/n$。所得近最优序列以指定测度为弱极限。对于支撑向右无界的结论，在每个阈值上方取紧支撑连续检验，并令其在相应[有限区间](#ou-zeta-all-height-positive-tail)上等于一。

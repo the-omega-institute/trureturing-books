@@ -202,6 +202,16 @@ D_n=PS^nP-(PSP)^nP,\qquad
 
 将 \([0,1]\) 划分为 \(m_A\) 个不交区间 \(J_k\)，令 \(F_k=\mathbf1_{J_k}(B)\)。读出所属区间后丢弃测量结果，对算子的作用是 \(\Pi_A(X)=\sum_k F_k X F_k\)。此映射保持迹并压缩迹范数，且精确保留 \(B\) 的谱边缘分布。
 
+::: {.theorem #thm-ou-complete-finite-pinching title="有限正交压缩的迹范数界" lean="D5/S3/Quantum/Analysis/TraceClass/FinitePinching.norm_sum_compress_eq_and_le"}
+设 \(X\) 是完备复 Hilbert 空间上的任意迹类算子，\((F_k)\) 是有限族两两正交的自伴投影。各压缩块及其有限和均为迹类，且
+\[
+\left\|\sum_{k}F_k X F_k\right\|_1
+=\sum_k\|F_k X F_k\|_1\le\|X\|_1.
+\]
+:::
+
+该定理允许投影族不覆盖整个空间，也允许空族。对这里的谱区间划分，各投影之和为恒等算子，因此也由迹的循环性得到保迹性。
+
 记 \(T_2=E_2/\operatorname{Tr}E_2\)、\(\nu_A(J)=\operatorname{Tr}(T_2\mathbf1_J(B))\)，并定义
 \[
 d_A=\sup_{0\le s\le1}|\nu_A([0,s])-s|,\qquad
