@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5f271116a0ea701b73841f45f9915e7999bea836",
-  "pinned_at": "2026-12-11T05:50:47Z",
+  "commit": "841e2318368bf4beb7b33c2722783574c65200e8",
+  "pinned_at": "2026-12-11T06:26:49Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -39132,6 +39132,71 @@
       "line": 104,
       "signature": "theorem marginal_entropy_change_eq_mutual_information_change (U : Matrix (A × B) (A × B) ℂ) (hU : U ∈ Matrix.unitaryGroup (A × B) ℂ) (rho : DensityState (A × B)) : let final"
     },
+    "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.all_rotations_gap": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect",
+      "name": "D5.S3.Quantum.Information.GramGeometry.AnchoredFiveByFiveDefect.all_rotations_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:1e8705ae326792f465e7da8de7e021ded713f2874b8ee140a4d03df58f861c09",
+      "line": 723,
+      "signature": "theorem all_rotations_gap (P Q : Rotation) (hP : Pᵀ * P = 1) (hp : P.det = 1) (hQ : Qᵀ * Q = 1) (hq : Q.det = 1) {t : ℝ} (ht : 0 ≤ t) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_nearest_orbit_point": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect",
+      "name": "D5.S3.Quantum.Information.GramGeometry.AnchoredFiveByFiveDefect.concrete_nearest_orbit_point",
+      "kind": "theorem",
+      "statement_id": "sha256:1e8705ae326792f465e7da8de7e021ded713f2874b8ee140a4d03df58f861c09",
+      "line": 731,
+      "signature": "theorem concrete_nearest_orbit_point (P Q : Rotation) (hP : Pᵀ * P = 1) (hp : P.det = 1) (hQ : Qᵀ * Q = 1) (hq : Q.det = 1) {t : ℝ} (ht : 0 ≤ t) (ht' : t < 1/2) (hne : rawOrbitPoint P Q ≠ S) : ‖S - t • W - S‖^2 < ‖S - t • W - rawOrbitPoint P Q‖^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_orbit_ratio": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect",
+      "name": "D5.S3.Quantum.Information.GramGeometry.AnchoredFiveByFiveDefect.concrete_orbit_ratio",
+      "kind": "theorem",
+      "statement_id": "sha256:1e8705ae326792f465e7da8de7e021ded713f2874b8ee140a4d03df58f861c09",
+      "line": 741,
+      "signature": "theorem concrete_orbit_ratio {t : ℝ} (ht : 0 < t) (ht' : t < 1/4) : let h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_maximizer_distance": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius",
+      "name": "D5.S3.Quantum.Information.GramGeometry.AnchoredFiveByFiveFrobenius.anchored_maximizer_distance",
+      "kind": "theorem",
+      "statement_id": "sha256:11cb65372d70a5724f5fdc67245d4e3f9ae28082f16612f9e12d9742b3b1a3c4",
+      "line": 598,
+      "signature": "theorem anchored_maximizer_distance {ρ : Type*} [Fintype ρ] (G : Matrix ρ Joint ℝ) (v : Joint → ℝ) (hv : v ⬝ᵥ v = 1) (heigen : (Gᵀ * G) *ᵥ v = (5 : ℝ) • v) (hflat : ∀ x y : Coord, let z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_normalized_maximizer_distance": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius",
+      "name": "D5.S3.Quantum.Information.GramGeometry.AnchoredFiveByFiveFrobenius.anchored_normalized_maximizer_distance",
+      "kind": "theorem",
+      "statement_id": "sha256:11cb65372d70a5724f5fdc67245d4e3f9ae28082f16612f9e12d9742b3b1a3c4",
+      "line": 615,
+      "signature": "theorem anchored_normalized_maximizer_distance {ρ : Type*} [Fintype ρ] (G : Matrix ρ Joint ℝ) (v : Joint → ℝ) (hv : v ⬝ᵥ v = 1) (heigen : (Gᵀ * G) *ᵥ v = (5 : ℝ) • v) (hflat : ∀ x y : Coord, let z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity",
       "name": "D5.S3.Quantum.Information.GramGeometry.FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity",
@@ -39263,6 +39328,19 @@
       "statement_id": "sha256:5a5aca53a3d9b282eafb2a5f3f9b659918223fd082a752c6d498e439b0de367a",
       "line": 626,
       "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)"
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRetainedMoment.retained_energy_estimate_with_trace_deficit_of_aligned_pencil": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRetainedMoment",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveRetainedMoment.retained_energy_estimate_with_trace_deficit_of_aligned_pencil",
+      "kind": "theorem",
+      "statement_id": "sha256:874b294ffdc89ec137d12212c9b75ff9d8aee1d386722e70d15987755a97ceed",
+      "line": 548,
+      "signature": "theorem retained_energy_estimate_with_trace_deficit_of_aligned_pencil (c : Coeff) (A : Pencil) (hcap : ∀ z y, (A z *ᵥ y) ⬝ᵥ (A z *ᵥ y) ≤ (z ⬝ᵥ z) * (y ⬝ᵥ y)) (a b : Coeff) (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1) (hc : c ⬝ᵥ c = 1) (hac : a ⬝ᵥ c = 0) (hbc : b ⬝ᵥ c = 0) (J : M4) (ε q t : ℝ) (ht : 0 < t) (hJ : Jᵀ = -J) (hiso : Jᵀ * J = 1) (hproj : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
