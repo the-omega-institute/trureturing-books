@@ -202,3 +202,83 @@ $$
 where $a_0,b_0$ are the edge's endpoint heights. The squared height is therefore at most $2m^2<1/2$ for sufficiently short positive intervals. All three prescribed inverse-Gauss arcs are strictly regular under this same fixed mount and are valid acute physical edges. The Gram matrices of $A,B,C$ and the three original Hilbert spectral vertices agree exactly, hence the linear correspondence of their spans is a real isometry for each such triple.
 
 The endpoint gate identity here is global independently of the preparation. Multiplicative reset-log clock equality would additionally require $d=pq$, while the actual complete RH spectral Gram data satisfy $d>pq$. Their exact realization therefore locates the discrepancy in the clock composition rule. All conclusions concern the real unit-normal preparations of the specified three-vertex tests, and the full-orbit realization remains a separate question.
+
+## Exact common-randomness native realization of the short RH Gram orbit
+
+`ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
+
+Take $n=(i+j+k)/\sqrt3$, $r=(1+i+j+k)/2$ and $v_0=(i-j)/\sqrt2$, $v_j=\operatorname{Ad}(r)^jv_0$ for $j=0,1,2$. The three unit quaternions
+
+$$q_j=n\bigl(\sqrt{1-\lambda}+\sqrt\lambda\,v_j\bigr)$$
+
+have scalar coordinate zero because $n\cdot v_j=0$. Cyclic coordinate permutation gives $v_i\cdot v_j=-1/2$ for $i\ne j$, hence their signed overlaps are $1$ for equal labels and $1-3\lambda/2\in(0,1)$ for distinct labels. The diagonal letters with factors $(r,r)$ and $(\bar r,\bar r)$ have original six-prime addresses $30030$ and $1$. They fix $n$ and move the three labels in opposite cyclic directions. Every label change thus requires exactly one original letter. Its prescribed minor arc has scalar height zero throughout, is acute and strictly regular, and has actual length $(1/\sqrt2-1/2)\arccos(1-3\lambda/2)$. The replay `rh-native-random-grid-realization.py` verifies the exact quaternion identities, all transfers and all pairwise overlaps. [Original address](lean:D5/S3/Quantum/AURICOmega/HurwitzPrimeRegisterSplice.address)
+
+For a grid width $a\in(0,H]$, choose a uniform shift $S\in[0,1)$ and independently a sequence $(Z_k)_{k\in\mathbb Z}$ of independent uniform labels in $\{0,1,2\}$. Use the right-continuous trajectory
+
+$$q(t)=q_{Z_{\lfloor t/a+S\rfloor}},\qquad 0\le t\le H.$$
+
+Two deterministic stations a distance $x$ apart lie in the same cell with probability $(1-x/a)_+$. In distinct cells their labels disagree with conditional probability $2/3$. Thus
+
+$$\mathbb E[1-\langle q(t),q(s)\rangle\mid a]=\lambda\min(|t-s|/a,1).$$
+
+Integration of $U'(t)=U'(H)+\int_t^H K''(a)\,da$ and Tonelli's theorem give
+
+$$U(x)=xU'(H)+\int_0^H\min(x,a)K''(a)\,da,\qquad 0\le x\le H.$$
+
+The integral is finite since $aK''(a)=1/2+O(a)$. Draw the grid width with density $aK''(a)/(M\lambda)$ on $(0,H)$ and atom of mass $HU'(H)/(M\lambda)$ at $H$. The total mass is $U(H)/(M\lambda)\le1$. Assign the remaining probability to a trajectory constant at one carrier state. This is a common probability space for every station, with the same random grid width, shift and full label sequence on each grid sample. The countably indexed floor-label map is measurable. Taking the expectation on this space gives the exact identity
+
+$$\mathbb E\langle q(t),q(s)\rangle=K(t-s)/M,\qquad t,s\in[0,H].$$
+
+Each sample has finitely many native gates because its width is positive, or because it is constant. Each random vector $q(t)$ is a unit element of $L^2$ of the common probability space with values in $\mathbb R^4$. Mapping finite linear combinations of the preceding full RH spectral translation vectors to the corresponding combinations of these $q(t)$ preserves their Gram matrix, so it extends to a real Hilbert isometry of the two closed spans. The grid construction uses instantaneous native operations at station log-time labels and retains the physical minor-arc length of each operation as separate data.
+
+For $0<\eta<H$, remove widths $a<\eta$ and assign their mass to the constant trajectory. The resulting Gram error is nonnegative and equals $M^{-1}\int_0^\eta\min(x,a)K''(a)\,da$ at distance $x$. Its maximum is reached for $x\ge\eta$, namely
+
+$$\delta(\eta)=M^{-1}\int_0^\eta aK''(a)\,da=\frac{U(\eta)-\eta U'(\eta)}M,\qquad \left|\delta(\eta)-\frac{\eta}{2M}\right|\le\frac{2\eta^2}M.$$
+
+The second equality uses integration by parts and $xU'(x)\to0$. Since $K''>0$, this is a strictly increasing continuous function of $\eta$. For width $a$, the expected number of cell boundaries in $(0,H]$ is $H/a$. A boundary changes labels with probability $2/3$, so integration over the truncated width law gives the exact expected gate count
+
+$$N_\eta=\frac{2H}{3M\lambda}\left[U'(H)+\int_\eta^H K''(a)\,da\right]=\frac{2H}{3M\lambda}U'(\eta).$$
+
+The exact untruncated model has infinite expected count by $U'(\eta)\to\infty$, despite its almost-sure finite sample count. Since every switch has the same positive attached actual length for fixed $\lambda$, its expected total actual arc length is also infinite.
+
+## Optimal expected count for arbitrary acute native station trajectories
+
+`ARGUED` Let $\mathcal N_H(\delta)$ be the infimum of expected original acute gate counts among measurable common-randomness piecewise-constant native trajectories with finitely many operations per sample, allowing several operations at a jump, whose expected signed Gram entries approximate $K(t-s)/M$ uniformly within $\delta$ on $[0,H]^2$. Write $N$ for a competing sample's total count. In any interval $(s,t]$ containing $j$ operations, the endpoint deficit is at most $j$. For $j=0$ it is zero, for $j=1$ acuteness makes it less than one, and for $j\ge2$ every signed unit-vector deficit is at most two. Summing on the equally spaced $n$-interval partition and taking expectations gives the universal bound
+
+$$\mathbb EN\ge n[U(H/n)/M-\delta],\qquad n\in\mathbb N_{>0}.$$
+
+For sufficiently small $\delta$, choose the unique $\eta$ with $\delta(\eta)=\delta$. The continuous function $g(n)=n[U(H/n)/M-\delta]$ for real $n\ge1$ satisfies
+
+$$g'(n)=\delta(H/n)-\delta,\qquad g''(n)=-\frac{(H/n)^2K''(H/n)}{Mn}.$$
+
+It has unique maximum at $n_*=H/\eta$, with $g(n_*)=(H/M)U'(\eta)$. In the unit neighborhood of this point, $g''=O_H(\eta^2)$ by the explicit cusp. Taking the nearest positive integer yields $\mathcal N_H(\delta)\ge(H/M)U'(\eta)-O_H(\eta^2)$. The truncated construction, with $\lambda$ tending up to $2/3$ within the acute range, gives the upper bound $(H/M)U'(\eta)$ for the infimum. Thus the bounds differ by at most $O_H(\delta^2)$, and agree exactly when $H/\eta$ is an integer.
+
+Because $\eta=2M\delta+O(\delta^2)$ and $U'(\eta)=\tfrac12\log(1/\eta)-\tfrac12-c_0+O(\eta)$, the optimal expected count has the precise asymptotic
+
+$$\mathcal N_H(\delta)=\frac{H}{2M}\left[\log\frac1{2M\delta}-1-2c_0\right]+O_H(\delta).$$
+
+In particular its sharp logarithmic coefficient is $H/(2M)$. The lower bound permits arbitrary dependencies among gates and retained random variables. With exact Gram data, letting $n\to\infty$ in the universal bound proves infinite expected count for every acute native trajectory law. The stochastic realization and its resource law use the retained common random variable and station log-time indices, complementing the deterministic four- and five-station obstructions.
+
+### Exact stationary optimum
+
+If the competing count process is stationary on the real line, its expected measure on an interval is proportional to its length whenever the expectation on $[0,H]$ is finite. Thus for any $x\in(0,H]$ the single-interval acute bound gives $\mathbb EN\ge H[U(x)/M-\delta]/x$. For $0<\delta<\delta(H)$ the ratio has derivative $(\delta-\delta(x))/x^2$, so its unique maximum is at $x=\eta$ and its maximum value is $U'(\eta)/M$. The uniform-shift grid process with a full independent label sequence on $\mathbb Z$ is stationary on $\mathbb R$. Time translation changes the shift modulo one and reindexes the labels by an integer depending on that shift, preserving their conditional law. Mixing the widths and constant path preserves stationarity. Hence the same truncated construction reaches the upper infimum under stationarity, and the exact stationary infimum is $HU'(\eta)/M$ for every $\delta\in(0,\delta(H))$.
+
+The larger-error regime is also exact. If $\delta(H)\le\delta<U(H)/M$, the same ratio is maximized at $H$. To attain the infimum retain only the width $H$ atom with mass $(U(H)/M-\delta)/\lambda$, filling the remaining probability by the constant path. Its deficit on the whole span is $x[U(H)/M-\delta]/H$. The residual is nonnegative, increases to $\delta$ at $x=H$ because $U'$ decreases and $U'(H)/M\ge [U(H)/M-\delta]/H$, and its expected count tends to $U(H)/M-\delta$ as $\lambda\uparrow2/3$. For $\delta\ge U(H)/M$, the constant path alone gives zero. Together these cover all nonnegative stationary error tolerances, with infinite expectation at $\delta=0$.
+
+### Sharp truncated resources and a heavy-tailed exact law
+
+For every exact acute trajectory law, the sum of endpoint deficits on an equal $n$-interval partition lies below both its total operation count $N$ and $2n$. Therefore
+
+$$\mathbb E\min(N,2n)\ge nU(H/n)/M\sim\frac{H}{2M}\log n.$$
+
+This gives a sharp lower logarithmic scale for truncated expected counts. To realize the coefficient within strictly acute trajectories, allow the squared amplitude to depend on the sampled width. Choose a continuous $\lambda(a)$ on $(0,H]$ with $U(H)/M<\lambda(a)<2/3$ and $\lambda(a)\to2/3$ as $a\downarrow0$. Use the same carrier and uniform-label construction at that amplitude, and the width density $aK''(a)/(M\lambda(a))$ with the corresponding atom $HU'(H)/(M\lambda(H))$. The total probability still fits within one by the amplitude bound, and conditional deficits cancel the same $\lambda(a)$ factor. This gives exact Gram data and each sample uses one fixed triple of states. Its continuous width density tends to $3/(4M)$ at zero.
+
+For a given width $a$ and shift, the number of boundaries is $H/a+O(1)$, with an error of at most one. The number of label changes is the sum of indicators of disagreement between successive independent uniform labels, of mean $2/3$ each. The indicators are independent at separation at least two, so the variance of this sum is $O(H/a+1)$. Setting $a=b/n$ for fixed $b>0$ and letting $n\to\infty$, the conditional count divided by $n$ therefore tends in probability to $2H/(3b)$. A count of at least $n>1$ requires $a\le H/(n-1)$, excluding the atom at $H$ for large $n$. Changing variables to $a=b/n$, the width density is bounded and the integral is supported in $b\le Hn/(n-1)$. Dominated convergence, apart from the single threshold $b=2H/3$, gives
+
+$$n\mathbb P(N\ge n)\longrightarrow\frac{3}{4M}\cdot\frac{2H}{3}=\frac H{2M}.$$
+
+Consequently $\mathbb E\min(N,n)\sim(H/(2M))\log n$, attaining the universal truncated lower coefficient. The count has finite positive moments of every order strictly below one and infinite moments of orders at least one, by summing its tail against the successive increments of $n^p$.
+
+### Two-state carrier at sufficiently short spans
+
+If $U(H)/M<1/2$, two of the three existing scalar-zero states already suffice. Denote the single-transfer deficit by $D=3\lambda/2\in(0,1)$ and choose $2U(H)/M<D<1$. Independent fair binary labels disagree with probability one half. The grid then contributes conditional deficit $(D/2)\min(x/a,1)$. With width density $2aK''(a)/(MD)$ and atom $2HU'(H)/(MD)$ at $H$, its expected Gram is exact. The reverse transfer is still the single original letter of address $1$ and the forward transfer is $30030$. The cutoff construction has expected count $HU'(\eta)/(MD)$, tending to the same optimal infimum as $D\uparrow1$. A one-label carrier has constant Gram equal to one, so two labels are minimal for the nonconstant short kernel under this construction. The same physical acute arc length formula applies to each transition with $D$ as its deficit.

@@ -23462,6 +23462,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/HurwitzPrimeRegisterSplice.address": {
+      "module": "D5/S3/Quantum/AURICOmega/HurwitzPrimeRegisterSplice",
+      "name": "D5.S3.Quantum.AURICOmega.HurwitzPrimeRegisterSplice.address",
+      "kind": "def",
+      "statement_id": "sha256:2050f8ed905bcce86f2719c20720ecdb4013148d25aac0d761ed7ff2bfe2d6e7",
+      "line": 21,
+      "signature": "def address (g : Gate) : ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff": {
       "module": "D5/S3/Quantum/AURICOmega/IntegerGramUnequalCap",
       "name": "D5.S3.Quantum.AURICOmega.IntegerGramUnequalCap.integer_gram_unequal_cap_nonneg_iff",
