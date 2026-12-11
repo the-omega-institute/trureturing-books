@@ -98,6 +98,53 @@ $$
 $$
 上确界的极限仍由尖锐熵不等式与等长对 $t=s=h$ 共同确定。绝对重叠修正量具有短尺度的线性阶，而夹角归一化还除以两侧逐渐缩小的残余范数。上述结果比较完整 RH 谱 Gram 平移轨道与规范复合重叠数据。建立到某个具体有限维物理配准路径的映射还需要相应的实现或标定定理。
 
+### 反射腰面上的直角拼接弧长距离
+
+取 RH 为输入，使用上文的完整修正核 $K$，记 $M=K(0)$。对充分短的正区间 $t,s$，设 $p=K(t)/M,\ q=K(s)/M,\ d=K(t+s)/M$，并记 $(\alpha,\beta,\gamma)=(\arccos p,\arccos q,\arccos d)$。核 $K$ 严格递减，故 $0<\alpha,\beta<\gamma$，而尖点估计给出 $d>pq$。由于残差相关 $C(t,s)=(d-pq)/\sqrt{(1-p^2)(1-q^2)}$ 一致趋于零，三个谱点的实 Gram 矩阵正定，可用标量高度为零的三个虚部单位法向量实现。三条短法向弧都在反射腰面上，实际弧长等于法向角乘以腰面速度 $\rho_0=1/\sqrt2-1/2$。
+
+保持三端点高度为零，以两段折弧和一段直弧的实际弧长改变量的最大值衡量误差。在所有锐角直角拼接中，最小误差为 $\rho_0e(t,s)$，其中 $e$ 是下式唯一的小正根
+$$
+\cos(\gamma+e)=\cos(\alpha-e)\cos(\beta-e).
+$$
+令 $f(x)=\cos(\gamma+x)-\cos(\alpha-x)\cos(\beta-x)$。有 $f(0)=\Delta=d-pq>0$。在充分短的区间方形上，对 $0\le x\le\min(\alpha,\beta)$ 有 $f'(x)=-\sin(\gamma+x)-\sin(\alpha+\beta-2x)<0$。在 $x=\min(\alpha,\beta)$ 时，$|\alpha-\beta|<\gamma+x$，故 $f(x)<0$。若某锐角候选的最大开角改变量为 $x<e$，则直弧余弦至少为 $\cos(\gamma+x)$，折弧余弦乘积至多为 $\cos(\alpha-x)\cos(\beta-x)$。因此它不可能满足直角关系。令 $x=e$ 并同时取这三个边界角，得到可行的直角 Gram 数据。用两个相互正交的残差方向可在腰面上实现这组数据，所以最小误差可达。最优解必须同时达到三个余弦界，故最优开角三元组唯一。
+
+记 $\Sigma=\alpha+\beta+\gamma$。由一致短区间估计 $C(t,s)=o(1)$，得 $\Delta=o(\alpha\beta)$，从而 $2\Delta/\Sigma=o(\min(\alpha,\beta))$。在 $0\le x\le2\Delta/\Sigma$ 上，$f'(x)$ 中两个正弦的和一致等于 $(1+o(1))\Sigma$。因此该区间包含根，积分给出 $e=(1+o(1))\Delta/\Sigma$。核的尖点渐近式给出 $\alpha^2\sim t\log(1/t)/M$、$\beta^2\sim s\log(1/s)/M$。由 $1-d=(1-p)+(1-q)-(1-p)(1-q)-\Delta$，还有一致渐近式 $\gamma^2\sim\alpha^2+\beta^2$。
+
+当区间上界 $H\downarrow0$ 时，结合 $\Delta\sim E(t,s)/M$ 与 $E(t,s)\le(\log2)\sqrt{ts}$，得到 $e$ 的统一上界
+$$
+(1+o(1))\frac{\log2}{\sqrt{M\log(1/H)}}
+\frac{\sqrt{ts}}{\sqrt t+\sqrt s+\sqrt{t+s}},
+\qquad 0<t,s\le H .
+$$
+末项的倒数为 $1/\sqrt t+1/\sqrt s+\sqrt{1/t+1/s}$，故末项随 $t,s$ 分别增大。在 $t=s=H$ 时，熵上界及开角渐近式给出相同的下极限。因此反射腰面上的最优距离满足
+$$
+\lim_{H\downarrow0}\sqrt{\frac{\log(1/H)}{H}}\,
+\sup_{0<t,s\le H}\rho_0e(t,s)
+=\frac{\rho_0\log 2}{(2+\sqrt2)\sqrt M}.
+$$
+结论适用于端点高度固定在腰面的连续逆 Gauss 实现，误差以三项实际弧长读数的最大值计量。
+
+### 最近腰面直角拼接的 Hopf 读数
+
+令谱三点和其最近直角拼接都取正虚部定向，则有符号体积分别为 $D=\sin\alpha\sin\beta\sqrt{1-C(t,s)^2}$ 和 $D_*=\sin(\alpha-e)\sin(\beta-e)$。去掉 $D$ 中的根式所造成的体积改变量一致为 $O(\Delta C)=o(\Delta)$。由积化和差恒等式，
+$$
+\sin\alpha\sin\beta-\sin(\alpha-e)\sin(\beta-e)
+=\frac{\cos(\alpha+\beta-2e)-\cos(\alpha+\beta)}{2}
+=(1+o(1))e(\alpha+\beta).
+$$
+由于 $(\alpha+\beta)/\Sigma$ 有正下界，得到一致渐近式 $D-D_*=(1+o(1))\Delta(\alpha+\beta)/\Sigma$。
+
+以腰面法向量作为 Bloch 向量，使用相位校准至 $\pi/2$ 且可见度为一的三射线端口。按折弧臂的相位约定，中心化端口概率为 $D/(8|\mathcal B|)$，其中 $\mathcal B$ 为循环积。其模为 $\sqrt{(1+p)(1+q)(1+d)/8}$，且趋于一。到最近直角拼接时，三个重叠的改变量均为 $O(\Sigma e)=O(\Delta)$，故分母改变量为 $O(\Delta)$。由于体积趋于零，分母变化对概率差的贡献为 $o(\Delta)$。 [校准三射线端口](appendix-a-two-shape-tangent-clocks.md#ou-native-bargmann-ported-octant)
+
+分别记两次读数为 $P,P_*$，得到
+$$
+P-P_*=(1+o(1))\frac{\Delta(\alpha+\beta)}{8\Sigma},
+\qquad
+\lim_{H\downarrow0}\frac1H\sup_{0<t,s\le H}(P-P_*)
+=\frac{\log2}{4(2+\sqrt2)M}.
+$$
+求此极限时，结合 $\gamma\sim\sqrt{\alpha^2+\beta^2}$、$\sqrt{\alpha^2+\beta^2}\ge(\alpha+\beta)/\sqrt2$ 以及熵上界即可。等长区间 $t=s=H$ 达到极限常数。
+
 ## 短区间完整 RH 谱 Gram 三元组的精确原生实现
 
 `ARGUED` 使用完整 RH 谱平移定理中的 $K$、$M$ 及三个重叠 $p=K(t)/M$、$q=K(s)/M$、$d=K(t+s)/M$。对一切充分短的严格正区间对 $t,s$，可由同一套全局复合的两字原生门及对应直达门精确实现完整谱三顶点 Gram 矩阵。初始准备随 $(t,s)$ 变化。在规范族内，按独立标量符号及整体虚部符号取商后恰有两个准备，两者均允许使用同一个正则物理配准。结论对任意悬殊的正区间长度一致成立。

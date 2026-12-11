@@ -98,6 +98,53 @@ $$
 $$
 The supremum limit again uses the sharp entropy inequality and the equal pair $t=s=h$. The absolute overlap correction has linear short-scale order, whereas the angle normalization divides by the shrinking adjacent residual norms. These results compare the full RH spectral Gram translation orbit with canonical compositional overlap data. A map to a specific mounted finite-dimensional physical path would require an additional realization or calibration theorem.
 
+### Sharp physical-length distance to a right join on the reflection waist
+
+Use RH and the complete corrected kernel $K$ above, with $M=K(0)$. For short positive $t,s$ let $p=K(t)/M,\ q=K(s)/M,\ d=K(t+s)/M$, and put $(\alpha,\beta,\gamma)=(\arccos p,\arccos q,\arccos d)$. Strict decrease of $K$ gives $0<\alpha,\beta<\gamma$, and the cusp calculation gives $d>pq$. The real Gram matrix of the three spectral stations is positive definite because the residual correlation $C(t,s)=(d-pq)/\sqrt{(1-p^2)(1-q^2)}$ tends uniformly to zero. Realize this Gram matrix by three imaginary unit normals at height zero. The minor normal arcs stay on the reflection waist, where actual length equals normal angle times the waist speed $\rho_0=1/\sqrt2-1/2$.
+
+Measure the discrepancy by the largest change among the three actual lengths of the two folded legs and the direct leg, with all endpoint heights fixed at zero. Its exact minimum over acute right joins is $\rho_0 e(t,s)$, where $e$ is the unique small positive solution of
+$$
+\cos(\gamma+e)=\cos(\alpha-e)\cos(\beta-e).
+$$
+To verify this, let $f(x)=\cos(\gamma+x)-\cos(\alpha-x)\cos(\beta-x)$. It starts at $\Delta=d-pq>0$, and $f'(x)=-\sin(\gamma+x)-\sin(\alpha+\beta-2x)<0$ for $0\le x\le\min(\alpha,\beta)$ on a sufficiently short interval square. At $x=\min(\alpha,\beta)$ the other folded angle is $|\alpha-\beta|$, which is less than $\gamma+x$, so $f(x)<0$. Every acute candidate at maximum angle change $x<e$ has direct cosine at least $\cos(\gamma+x)$ and folded cosine product at most $\cos(\alpha-x)\cos(\beta-x)$. These bounds rule out a right join. At $x=e$ all three extreme angles are admissible. Their cosine product rule gives a Gram realization by three waist normals with orthogonal residual directions, so the bound is attained. All three monotone cosine bounds must be saturated, which makes the minimizing angle triple unique.
+
+Write $\Sigma=\alpha+\beta+\gamma$. The uniform short-interval estimate $C(t,s)=o(1)$ gives $\Delta=o(\alpha\beta)$, hence $2\Delta/\Sigma=o(\min(\alpha,\beta))$. On $0\le x\le2\Delta/\Sigma$, the two sine terms in $f'(x)$ have sum $(1+o(1))\Sigma$ uniformly. This interval brackets the root, and integration yields $e=(1+o(1))\Delta/\Sigma$. The cusp equivalents give $\alpha^2\sim t\log(1/t)/M$ and $\beta^2\sim s\log(1/s)/M$. Also $\gamma^2\sim\alpha^2+\beta^2$ uniformly, by $1-d=(1-p)+(1-q)-(1-p)(1-q)-\Delta$.
+
+For a positive interval bound $H\downarrow0$, use $\Delta\sim E(t,s)/M$ and $E(t,s)\le(\log2)\sqrt{ts}$. The resulting upper bound on $e$ is
+$$
+(1+o(1))\frac{\log2}{\sqrt{M\log(1/H)}}
+\frac{\sqrt{ts}}{\sqrt t+\sqrt s+\sqrt{t+s}},
+\qquad 0<t,s\le H .
+$$
+The last factor increases in each argument since its reciprocal is $1/\sqrt t+1/\sqrt s+\sqrt{1/t+1/s}$. Both the entropy bound and the angle equivalents give matching limits at $t=s=H$. Therefore the optimal waist discrepancy satisfies
+$$
+\lim_{H\downarrow0}\sqrt{\frac{\log(1/H)}{H}}\,
+\sup_{0<t,s\le H}\rho_0e(t,s)
+=\frac{\rho_0\log 2}{(2+\sqrt2)\sqrt M}.
+$$
+This concerns the continuous inverse-Gauss realization at fixed waist heights and the maximum norm on all three physical length measurements.
+
+### Hopf readout at the closest waist right join
+
+Choose positive imaginary orientation for both the spectral triple and its closest right join. The signed volumes are $D=\sin\alpha\sin\beta\sqrt{1-C(t,s)^2}$ and $D_*=\sin(\alpha-e)\sin(\beta-e)$. Removing the square root in $D$ changes the volume by $O(\Delta C)=o(\Delta)$ uniformly. The product-to-sum identity gives
+$$
+\sin\alpha\sin\beta-\sin(\alpha-e)\sin(\beta-e)
+=\frac{\cos(\alpha+\beta-2e)-\cos(\alpha+\beta)}{2}
+=(1+o(1))e(\alpha+\beta).
+$$
+Since $(\alpha+\beta)/\Sigma$ is bounded below, $D-D_*=(1+o(1))\Delta(\alpha+\beta)/\Sigma$ uniformly.
+
+Use the calibrated three-ray port at phase $\pi/2$ with unit visibility, taking the waist normals as Bloch vectors. In the folded-arm convention the centered port probability is $D/(8|\mathcal B|)$, where $\mathcal B$ is the cyclic product. Its modulus is $\sqrt{(1+p)(1+q)(1+d)/8}$ and tends to one. The change in each overlap at the closest right join is $O(\Sigma e)=O(\Delta)$. Thus the denominator changes by $O(\Delta)$, which contributes $o(\Delta)$ to the probability because the volumes tend to zero. [Calibrated three-ray port](appendix-a-two-shape-tangent-clocks.md#ou-native-bargmann-ported-octant)
+
+If $P$ and $P_*$ denote the two probabilities, this proves
+$$
+P-P_*=(1+o(1))\frac{\Delta(\alpha+\beta)}{8\Sigma},
+\qquad
+\lim_{H\downarrow0}\frac1H\sup_{0<t,s\le H}(P-P_*)
+=\frac{\log2}{4(2+\sqrt2)M}.
+$$
+For the limit, use $\gamma\sim\sqrt{\alpha^2+\beta^2}$ and $\sqrt{\alpha^2+\beta^2}\ge(\alpha+\beta)/\sqrt2$ with the entropy bound. The equal pair $t=s=H$ attains the limiting constant.
+
 ## Exact native realization of short complete RH spectral Gram triples
 
 `ARGUED` Let $K$, $M$, and the three overlaps $p=K(t)/M$, $q=K(s)/M$, $d=K(t+s)/M$ be as in the complete RH spectral translation theorem. For every sufficiently short pair of strictly positive intervals $t,s$, the complete spectral three-vertex Gram matrix is realized exactly by a single fixed globally compositional two-letter native gate schedule and its direct gate. The preparation varies with $(t,s)$. There are exactly two preparations in the canonical family modulo separate scalar sign and simultaneous imaginary sign, and both admit the same fixed regular physical mount. The assertion holds uniformly for arbitrarily unequal positive intervals.
