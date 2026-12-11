@@ -397,3 +397,66 @@ $$
 One raw evaluation at $L$ achieves this asymptotic radius, uniformly over the joint sign law. It is twice the optimum $wd/8$ for a single Gaussian extraction of the differential explicit-formula signal. The difference arises from the derivative noise gain in that extraction. The original zero record retains the cusp directly.
 
 Using the uniform actual prefix lag $M\sim\kappa\delta_0\epsilon^4/2$ and the same unbiased translation estimate for all prefixes, the sharp aperture-based raw-record radius optimized over the registered prefix is $w\kappa\delta_0\epsilon^4/8+o(\epsilon^4)$, attained asymptotically at $\lambda=1/\sqrt2$. This assumes the common absolute spectral coordinate $L$ is calibrated. The original-weight finite catalog and instrument noise together give a sufficient condition $\delta_H+E_T<(w/4-o(1))d$ at that center, with the omitted-zero bound $E_T$ above. Neither the explicit-formula derivative nor a Gaussian bandwidth is needed in this raw test, although the RH input remains necessary for the stipulated real signed actual-zero interpretation. Normalization by $\eta/Z$ multiplies the radius by $\eta/Z$.
+
+## Finite-height quartic phase resolution and compensated prime resonance {#ou-induced-scalar-prime-resonance}
+
+`ARGUED` Let the full absolute signed reset-lag range of the exact scalar registration be $[0,M]$, where $M=(\kappa\delta_0/2)\epsilon^4+o(\epsilon^4)$. For a nonempty finite height cutoff count the positive ordinates with multiplicity and define $K_T(u)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma u)$, $\mu_j=N(T)^{-1}\sum\gamma^j$, $D_T(M)=\max_{0\le u\le M}(1-K_T(u))$ and $Z=TM$. For $Z\le\pi$ the maximum occurs at $u=M$ since every cosine term decreases on that interval. The exact finite-height bounds are
+$$
+ \frac{\mu_2M^2}{2}-\frac{\mu_4M^4}{24}\le D_T(M)\le\frac{\mu_2M^2}{2},\qquad
+ \left|D_T(M)-\frac{\mu_2M^2}{2}+\frac{\mu_4M^4}{24}\right|\le\frac{\mu_6M^6}{720}.
+$$
+Also $D_T(M)\ge(\mu_2M^2/2)\operatorname{sinc}^2(Z/2)$ for $Z\le\pi$, by the exact cosine half-angle identity. For all $M$, let $b_T=\sup_{0\le x\le1}|N(Tx)/N(T)-x|$ and $H(Z)=1-\min_{0\le z\le Z}\operatorname{sinc}z$. Stieltjes integration by parts gives
+$$
+ K_T(z/T)-\operatorname{sinc}z=z\int_0^1\sin(zx)[N(Tx)/N(T)-x]dx.
+$$
+Hence $|D_T(M)-H(Z)|\le b_T\int_0^Z|\sin z|dz\le b_T\min(Z^2/2,Z)$. In particular for $Z\le\pi$, $|D_T(M)-Z^2/6|\le b_T Z^2/2+Z^4/120$. More precisely the Riemann–von Mangoldt estimate gives $N(Tx)/N(T)-x=(T/(2\pi N(T)))x\log x+O(T^{-1})$ uniformly on $[0,1]$. Consequently $b_T=T/(2\pi eN(T))+O(T^{-1})$. Substitution in the Stieltjes integral gives the first relative counting correction at small $Z$: $D_T(M)=(1-\operatorname{sinc}Z)+(T/(2\pi N(T)))Z^2/9+O(Z^4/\log T+Z^2/T)$. Here the coefficient follows from $\int_0^1x^2\log x\,dx=-1/9$. At fixed height the leading coefficient $\mu_2/2$ is exact. A certified finite range of $M$ can be inserted in these inequalities directly. The branch asymptotics specify its limiting quartic scale.
+
+### Prime-two carrier and a finite arithmetic comparison {#ou-induced-scalar-prime-carrier}
+
+Write $\ell=\log2$, $u_0=\log(9/8)$, $j(z)=\int_0^1e^{izt}dt$, and $x=2e^u$ for $|u|\le u_0$, $T\ge2$. The nearest prime power to $x$ is uniquely two. Use the frozen critical-line theorem [@thm-ou-ch03-imported-rh] and the uniform moving-base Landau inequality of [Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). Define the compensated zero carrier
+$$
+ R_T(u)=-\frac{2\pi\sqrt{x}}{\ell T}\sum_{0<\gamma\le T}e^{i\gamma\log x}.
+$$
+Multiplying the stated Landau inequality by $-2\pi/(\ell T)$ gives, uniformly on this interval,
+$$
+ |R_T(u)-j(Tu)|\le E_T,\qquad E_T=\frac{2\pi10^6}{\ell T}\left[\frac94\log^2(27T/4)+2\log(2T)\right].
+$$
+Here $16/9\le x\le9/4$ and $1/\log x<2$. The signed gain is essential. For either fixed sign $V$, the real carrier deficit $\Re R_T(0)-\min_{0\le s\le M}\Re R_T(Vs)$ differs from $H(TM)$ by at most $2E_T$ when $M\le u_0$. Thus it detects the quartic lag on the same limiting $T\epsilon^4$ scale.
+
+An arithmetic prime-side report uses the absolutely convergent Dirichlet series
+$$
+ P_T(u)=\frac4\ell\sum_{n\ge2}\frac{\Lambda(n)}{n^2}j(T\log(x/n))
+ =\frac4{\ell T}\int_0^T e^{it\log x}\left[-\frac{\zeta'}{\zeta}(2+it)\right]dt.
+$$
+The equality follows by absolute convergence. Its term $n=2$ is $j(Tu)$, and for $n\ge3$ one has $|\log(x/n)|\ge\log(4/3)>1/4$. Since $|j(Tv)|\le2/(T|v|)$ and $|\Re j(Tv)|\le1/(T|v|)$, while $\sum_{n\ge3}\Lambda(n)/n^2\le(\log2+1)/2$, it follows that $|P_T(u)-j(Tu)|<40/T$ and $|\Re P_T(u)-\operatorname{sinc}(Tu)|<20/T$. In complex norm the tail above an integer $Y\ge3$ is at most $32(\log Y+1)/(\ell T Y)$, by integration of $\log t/t^2$. These arithmetic bounds are unconditional. The preceding critical-line comparison gives $|R_T-P_T|\le E_T+40/T$.
+
+A symmetric real prime report retains a relative quadratic signal. For $|z|\le T/8$ set
+$$
+ L_P(z)=\Re P_T(0)-\tfrac12[\Re P_T(z/T)+\Re P_T(-z/T)].
+$$
+For $n\ge3$, $|T\log(2/n)+w|\ge T/8$ when $|w|\le T/8$. Integration by parts in $\operatorname{sinc}''(s)=-\int_0^1t^2\cos(st)dt$ gives $|\operatorname{sinc}''(s)|\le2/|s|$. The off-resonance weights sum to less than five, so the symmetric second difference gives $|L_P(z)-(1-\operatorname{sinc}z)|<40z^2/T$. Truncation above $Y$ in this difference costs at most $32z^2(\log Y+1)/(\ell TY)$. The odd imaginary report $I_P(z)=[\Im P_T(z/T)-\Im P_T(-z/T)]/2$ satisfies the analogous linear error bound $|I_P(z)-(1-\cos z)/z|<80|z|/T$ and a tail bound $64|z|(\log Y+1)/(\ell TY)$, because $|(\Im j)'(s)|=|\int_0^1t\cos(st)dt|\le2/|s|$. The limiting functions extend continuously at zero, and the odd one retains the signed lag.
+
+### Relative small-signal bounds for the actual zero carrier {#ou-induced-scalar-prime-carrier-relative}
+
+The same relative bounds can be recovered on the zero side using only the stated uniform Landau estimate and finite frequency support. Fix a positive $Z_0$ and put $F(z)=R_T(z/T)-j(z)$. For $|z|\le Z_0+1$, direct differentiation gives
+$$
+ |F^{(k)}(z)|\le C_{k,T}=\frac{2\pi\sqrt2N(T)}{\ell T}e^{(Z_0+1)/(2T)}(1+1/(2T))^k+\frac1{k+1},
+$$
+using $R_T(z/T)=-(2\pi\sqrt2/(\ell T))e^{z/(2T)}\sum e^{i\gamma\ell}e^{i\gamma z/T}$ and the integral for $j$. Thus each fixed $C_{k,T}=O(\log T)$. For sufficiently large $T$, $Z_0+1\le T u_0$ and $|F|\le E_T$ throughout this interval. Centered differences with $0<h\le1$ and Taylor's integral remainder give
+$$
+ |F''(z)|\le4E_T/h^2+C_{4,T}h^2/12,
+ \qquad |F'(z)|\le E_T/h+C_{3,T}h^2/6
+$$
+for $|z|\le Z_0$. Take $h=(48E_T/C_{4,T})^{1/4}$ and $h=(3E_T/C_{3,T})^{1/3}$ respectively, both at most one for sufficiently large $T$. For the symmetric real and odd imaginary compensated zero reports
+$$
+ L_R(z)=\Re R_T(0)-\tfrac12[\Re R_T(z/T)+\Re R_T(-z/T)],\qquad
+ I_R(z)=\tfrac12[\Im R_T(z/T)-\Im R_T(-z/T)],
+$$
+we obtain the relative error bounds
+$$
+ \left|L_R(z)-(1-\operatorname{sinc}z)\right|\le z^2\sqrt{E_TC_{4,T}/3},\qquad
+ \left|I_R(z)-\frac{1-\cos z}{z}\right|\le\frac{3^{2/3}}2|z|E_T^{2/3}C_{3,T}^{1/3}.
+$$
+The coefficients of $z^2$ and $|z|$ on the right tend to zero at orders $O(T^{-1/2}\log^{3/2}T)$ and $O(T^{-2/3}\log^{5/3}T)$. Thus even when $TM\to0$, the even carrier deficit has the sharp relative quadratic law $L_R(TM)\sim (TM)^2/6$ and the odd carrier has $I_R(\pm TM)\sim\pm TM/2$. The peak sign information is supplied by the coherent imaginary quadrature.
+
+For operational errors, the unamplified zero carrier $m_T(u)=N(T)^{-1}\sum e^{i\gamma\log x}$ obeys $R_T(u)=-m_T(u)/G_T(u)$, with $G_T(u)=\ell T/(2\pi\sqrt{x}N(T))\sim\ell/(\sqrt2\log T)$ as $u\to0$. A raw complex report error $\eta$ therefore contributes at most $\eta/G_T(u)$ to its compensated value. The symmetric real relative signal requires raw accuracy $o((TM)^2/\log T)$ and the odd relative signal $o(TM/\log T)$ for vanishing $TM$. For fixed positive $TM$ their raw accuracy scale is $1/\log T$. These stated models use a calibrated map from the signed reset to the carrier displacement and, for the odd report, a phase-sensitive receiver. The full zero list is counted with multiplicity, and the moving-base estimate uses the frozen RH input explicitly.
