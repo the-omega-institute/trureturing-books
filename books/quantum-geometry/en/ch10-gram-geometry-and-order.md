@@ -120,6 +120,62 @@ $$
 
 holds something no single side can see: the oriented volume spanned by the three Bloch vectors. Walking the loop backwards swaps $\vv{b}$ and $\vv{c}$, which flips the sign of the volume and turns $\Delta$ into its conjugate; this is why, in the card "Walked the other way, the handedness flips" below, the three squared moduli stay the same while the pointer turns the other way. Reading this argument as the solid angle of the geodesic triangle, $\arg\Delta = \frac{\Omega}{2}$, takes in addition the solid-angle formula of Van Oosterom and Strackee, $\tan\frac{\Omega}{2} = \frac{\vv{a}\cdot(\vv{b}\times\vv{c})}{1 + p + q + s}$ (literature result, not formalized in this book; see [@rem-berry-pancharatnam-holonomy-literature]).
 
+**Recovering the three sides from the oriented trace.** Fix the complex trace $z=\Delta=x+iy$ of one loop and the squared overlap $u$ on its first edge. What can the other two edges be? Converting the dot products above to half-angle weights gives a sum fixed by the real part and a product fixed by the squared modulus. For $u>0$, a quadratic then determines the two remaining weights. The geometric question is whether its roots can form a triangle with the prescribed handedness.
+
+::: {.theorem #thm-bargmann-labeled-overlap-inverse title="Labeled squared overlaps at a fixed Bargmann trace" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.labeled_edges_iff D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.first_overlap_iff"}
+For an ordered triple of unit Bloch vectors, let $u,v,t$ be the squared overlaps along its three successive edges. Given $z=x+iy$, put $S=1+2x$ and $w=x^2+y^2$. A triple with trace $z$ and labeled weights $(u,v,t)$ exists exactly when
+
+$$
+u,v,t\in[0,1],qquad u+v+t=S,qquad uvt=w.
+$$
+
+A triple with trace $z$ and prescribed first weight $u$ exists exactly when
+
+$$
+0\le u\le 1,\qquad u\le S,\qquad x\le 1,\qquad 4w\le u(S-u)^2.
+$$
+
+:::
+
+::: {.proof #pf-bargmann-labeled-overlap-inverse}
+The trace formula [@thm-qubit-bargmann-bloch] and the Gram identity above give the sum and product. For the converse, let $a=2u-1$, $b=2v-1$, $c=2t-1$, and $d=4y$. The sum and product equations give
+
+$$
+(b-ac)^2+d^2=(1-a^2)(1-c^2).
+$$
+
+Set $k=\sqrt{1-a^2}$. When $k>0$, place the first vector at the north pole and the second on a fixed meridian. The three vectors can be taken as
+
+$$
+(0,0,1),qquad(k,0,a),qquad\left(\frac{b-ac}{k},\frac{d}{k},c\right).
+$$
+
+The sum-of-squares identity makes the last vector a unit vector. The oriented volume is $d$, so the construction preserves the sign of $y$. For $k=0$, the identity forces $b=ac$ and $d=0$, and one can take the third vector to be $(\sqrt{1-c^2},0,c)$.
+
+Necessity of the single-edge criterion follows from $v,t\in[0,1]$ and $(v+t)^2\ge 4vt$. Conversely, for $u>0$, $v$ and $t$ are the roots of $X^2-(S-u)X+w/u=0$, and the cubic inequality makes its discriminant nonnegative. The cubic inequality also gives $(1-u)((2x-u)^2-u)\le 0$. It follows that $S-u\le2$ for $u<1$, and $x\le1$ gives the same bound at $u=1$. The nonnegative sum and product give $v,t\ge0$. Their complements $1-v,1-t$ also have nonnegative sum and product, since $(1-v)(1-t)=((x-u)^2+y^2)/u$. Thus both roots lie in $[0,1]$, and either labeling is attainable. At $u=0$ the trace must be zero, and the remaining weights can be $(v,1-v)$. At $u=1$ the first two rays coincide and the trace is real in $[0,1]$, where the real-part cap is needed. The full proof is checked by the Lean kernel.
+:::
+
+Zhang gives the conditional ellipse at fixed $u$ in Eq. (6.7) and derives the equivalent cubic below it. For a nonzero trace in the interior of the support, the proof of Theorem 6.3 uses the two roots that bound the attainable interval. The coordinates above realize each allowed labeling and both degenerate edge cases. [Zhang, Section 6.2](https://arxiv.org/html/2610.25196v1#S6.SS2)
+
+::: {.theorem #thm-bargmann-overlap-interval title="The overlap interval and its equal-edge boundary" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.overlap_interval D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.equal_edges_at_threshold"}
+With the same notation, let $g(u)=u(S-u)^2$.
+
+1. If $z$ is realized, then $g(u)=4w$ has a unique root $\ell$ in $[0,S/3]$ and a unique root $h$ in $[S/3,\min(1,S)]$. The attainable first weights form exactly $[\ell,h]$.
+2. If $x\le1$ and $27w=S^3$, the labeled weights $(u,v,t)$ are realized exactly when $u=v=t=S/3$.
+:::
+
+::: {.proof #pf-bargmann-overlap-interval}
+The sum of three feasible weights gives $S\le3$. If $S=0$, all three weights vanish, so $w=0$ would give $x=0$ and $S=1$. Thus $0<S\le3$. The derivative $g'(u)=(S-u)(S-3u)$ gives one strictly increasing branch and one strictly decreasing branch, with peak $4S^3/27$. A branch can reduce to its endpoint. Any feasible edge has $g(u)\ge4w$, so $4w$ is at most the peak. Also $g(0)=0$ and $g(\min(1,S))\le4w$. At the upper end, the value is zero if $S\le1$ and $4x^2$ if $S\ge1$. Continuity and the single-edge criterion now give the two endpoints and the full interval between them. At the peak $27w=S^3$, feasibility forces $g(u)$ to reach its maximum. The factorization
+
+$$
+4S^3-27g(u)=(S-3u)^2(4S-3u)
+$$
+
+forces each edge weight to equal $S/3$. Conversely, $S^3=27w\ge0$ and $x\le1$ give $0\le S\le3$. The three equal weights belong to $[0,1]$ and satisfy the sum and product equations, so the construction also gives actual Bloch vectors. The full proof is checked by the Lean kernel.
+:::
+
+When $z=0$, the two roots are $0$ and $1$, so any first weight in $[0,1]$ is possible. For the octant loop, $z=(1+i)/4$ gives $S=3/2$ and $w=1/8$, right on the equal-edge boundary. Every triangle with that same complex trace has squared overlap $1/2$ on each side. Opening the triangle along two perpendicular meridians lets us see how the modulus and argument move away from this special value.
+
 ::: {.example #ex-bargmann-growing-triangles title="Ever Larger Geodesic Triangles: the Modulus of Δ Shrinks While Its Argument Follows the Area"}
 Take $\vv{a} = \vv{e}_3$, $\vv{b} = (\sin\theta, 0, \cos\theta)$ and $\vv{c} = (0, \sin\theta, \cos\theta)$: one corner of the triangle sits at the north pole, the other two on two perpendicular meridians, both at distance $\theta$ from the pole. Then $p = s = \cos\theta$, $q = \cos^2\theta$ and $\vv{a}\cdot(\vv{b}\times\vv{c}) = \sin^2\theta$, and by [@thm-qubit-bargmann-bloch]
 

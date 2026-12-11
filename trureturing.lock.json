@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "338f2bbc502a672036225eb6ee3ff513f7b68b87",
-  "pinned_at": "2026-12-11T16:30:34Z",
+  "commit": "c044ce49ea8a8b2509e5419300c896794a74be1c",
+  "pinned_at": "2026-12-11T18:09:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -39728,6 +39728,58 @@
       "statement_id": "sha256:f7302fb88bd05e2a6bd017c012d03c37bb58f8e9f7d9b138e7d36db5551ed65c",
       "line": 469,
       "signature": "theorem unequal_five_state (z : ℂ) (hz : ‖z‖ = 1) (n : ℕ) : let a"
+    },
+    "D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.equal_edges_at_threshold": {
+      "module": "D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap",
+      "name": "D5.S3.Quantum.Information.GroupInvariantPsi.BargmannFixedOverlap.equal_edges_at_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:90010db3042d81b133e515e3dd152e6e5965860d413e12069fdbe0079de0100f",
+      "line": 294,
+      "signature": "theorem equal_edges_at_threshold (z : ℂ) (hx : z.re ≤ 1) (hmax : 27 * (z.re ^ 2 + z.im ^ 2) = (1 + 2 * z.re) ^ 3) (u v t : ℝ) : Realizes z u v t ↔ u = (1 + 2 * z.re)/3 ∧ v = (1 + 2 * z.re)/3 ∧ t = (1 + 2 * z.re)/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.first_overlap_iff": {
+      "module": "D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap",
+      "name": "D5.S3.Quantum.Information.GroupInvariantPsi.BargmannFixedOverlap.first_overlap_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:90010db3042d81b133e515e3dd152e6e5965860d413e12069fdbe0079de0100f",
+      "line": 139,
+      "signature": "theorem first_overlap_iff (z : ℂ) (u : ℝ) : (∃ v t, Realizes z u v t) ↔ u ∈ Set.Icc 0 1 ∧ u ≤ 1 + 2 * z.re ∧ z.re ≤ 1 ∧ 4 * (z.re ^ 2 + z.im ^ 2) ≤ u * (1 + 2 * z.re - u) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.labeled_edges_iff": {
+      "module": "D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap",
+      "name": "D5.S3.Quantum.Information.GroupInvariantPsi.BargmannFixedOverlap.labeled_edges_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:90010db3042d81b133e515e3dd152e6e5965860d413e12069fdbe0079de0100f",
+      "line": 91,
+      "signature": "theorem labeled_edges_iff (z : ℂ) (u v t : ℝ) : Realizes z u v t ↔ u ∈ Set.Icc 0 1 ∧ v ∈ Set.Icc 0 1 ∧ t ∈ Set.Icc 0 1 ∧ u + v + t = 1 + 2 * z.re ∧ u * v * t = z.re ^ 2 + z.im ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.overlap_interval": {
+      "module": "D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap",
+      "name": "D5.S3.Quantum.Information.GroupInvariantPsi.BargmannFixedOverlap.overlap_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:90010db3042d81b133e515e3dd152e6e5965860d413e12069fdbe0079de0100f",
+      "line": 214,
+      "signature": "theorem overlap_interval (z : ℂ) (hsupport : ∃ u v t, Realizes z u v t) : let S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.explicit_qubit_orientation": {
       "module": "D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann",

@@ -120,6 +120,62 @@ $$
 
 却多出三条边单独看不见的东西：三根布洛赫向量撑开的有向体积。反着走一圈相当于交换 $\vv{b}$ 与 $\vv{c}$，体积变号，$\Delta$ 变成它的共轭；后面“反着走，手性翻转”那张卡里三个模平方都不变、指针却反向，原因就在这里。把这个辐角读成测地三角形的立体角，$\arg\Delta = \frac{\Omega}{2}$，还要用 Van Oosterom 与 Strackee 的立体角公式 $\tan\frac{\Omega}{2} = \frac{\vv{a}\cdot(\vv{b}\times\vv{c})}{1 + p + q + s}$（文献结果，未在本书形式化，见 [@rem-berry-pancharatnam-holonomy-literature]）。
 
+**从有向迹反求三条边。** 固定一圈的复数迹 $z=\Delta=x+iy$，再固定第一条边的重叠模平方 $u$。另外两条边还能怎样摆？把上一段的点积换成半角权重，三边的和由实部给定，积由模平方给定。于是给定 $u>0$ 后，余下两边只有一个二次方程要解。几何上的问题是，这些根能否拼成有指定手性的三角形。
+
+::: {.theorem #thm-bargmann-labeled-overlap-inverse title="固定巴格曼迹的三边重叠与单边判据" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.labeled_edges_iff D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.first_overlap_iff"}
+对有序单位布洛赫向量三元组，记 $u,v,t$ 为依次沿三条边取得的重叠模平方。给定 $z=x+iy$，令 $S=1+2x$、$w=x^2+y^2$。存在迹为 $z$、三边权重为 $(u,v,t)$ 的三元组，当且仅当
+
+$$
+u,v,t\in[0,1],qquad u+v+t=S,qquad uvt=w.
+$$
+
+只指定第一条边时，存在迹为 $z$ 且第一边权重为 $u$ 的三元组，当且仅当
+
+$$
+0\le u\le 1,\qquad u\le S,\qquad x\le 1,\qquad 4w\le u(S-u)^2.
+$$
+
+:::
+
+::: {.proof #pf-bargmann-labeled-overlap-inverse}
+[@thm-qubit-bargmann-bloch] 与上面的格拉姆恒等式给出和与积。反过来，令 $a=2u-1$、$b=2v-1$、$c=2t-1$、$d=4y$。和与积给出
+
+$$
+(b-ac)^2+d^2=(1-a^2)(1-c^2).
+$$
+
+取 $k=\sqrt{1-a^2}$。当 $k>0$ 时，把第一根向量放在北极，第二根放在同一条经线，三根向量的坐标可取为
+
+$$
+(0,0,1),qquad(k,0,a),qquad\left(\frac{b-ac}{k},\frac{d}{k},c\right).
+$$
+
+最后一根的长度由平方和等式保证。有向体积为 $d$，因此 $y$ 的符号也随坐标构造保留。若 $k=0$，等式迫使 $b=ac$、$d=0$，可取第三根为 $(\sqrt{1-c^2},0,c)$。
+
+单边判据的必要性来自 $v,t\in[0,1]$ 和 $(v+t)^2\ge 4vt$。反过来，当 $u>0$ 时，$v,t$ 是 $X^2-(S-u)X+w/u=0$ 的两根，三次不等式正是判别式非负的条件。三次不等式还给出 $(1-u)((2x-u)^2-u)\le0$，于是 $u<1$ 时有 $S-u\le2$。在 $u=1$ 处，同一上界由 $x\le1$ 给出。两根的和与积均非负，所以 $v,t\ge0$。又因 $(1-v)(1-t)=((x-u)^2+y^2)/u$，且 $2-v-t\ge0$，两根也都不超过 $1$。任一标号次序都可实现。若 $u=0$，须有 $z=0$，余下两边可取 $(v,1-v)$。若 $u=1$，首对射线重合，迹实且介于 $0$ 与 $1$，这正是实部上界在该端点的作用。完整证明由 Lean 内核检查。
+:::
+
+Zhang 在式 (6.7) 给出固定 $u$ 的条件椭圆，随后改写为同一个三次式。对非零的内部迹值，定理 6.3 的密度证明用到三次方程中界定可行区间的两个根。这里的坐标构造给出了每一组可行标号及两个退化端点的布洛赫向量。 [Zhang，第 6.2 节](https://arxiv.org/html/2610.25196v1#S6.SS2)
+
+::: {.theorem #thm-bargmann-overlap-interval title="固定巴格曼迹的重叠区间及等边边界" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.overlap_interval D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.equal_edges_at_threshold"}
+沿用上面的记号，设 $g(u)=u(S-u)^2$。
+
+1. 若 $z$ 可实现，则 $g(u)=4w$ 在 $[0,S/3]$ 上有唯一根 $\ell$，在 $[S/3,\min(1,S)]$ 上有唯一根 $h$。第一边权重的可行集恰为 $[\ell,h]$。
+2. 若 $x\le1$ 且 $27w=S^3$，则三边权重 $(u,v,t)$ 可实现，当且仅当 $u=v=t=S/3$。
+:::
+
+::: {.proof #pf-bargmann-overlap-interval}
+可行的三边权重之和至多为 $3$。若和为 $0$，三边权重全为零，于是 $w=0$，从而 $x=0$、$S=1$，矛盾。因此 $0<S\le3$。导数 $g'(u)=(S-u)(S-3u)$ 表明 $g$ 先严格上升，再严格下降，峰值为 $4S^3/27$，下降支可以退化为一个端点。任一可行边满足 $g(u)\ge4w$，因此 $4w$ 不超过峰值。又有 $g(0)=0$，而 $g(\min(1,S))$ 在 $S\le1$ 时为 $0$，在 $S\ge1$ 时为 $4x^2$，两种情形都不超过 $4w$。由连续性与单边判据得到两个端点及其间的整个区间。达到峰值 $27w=S^3$ 时，可行的 $g(u)$ 只能取最大值。分解
+
+$$
+4S^3-27g(u)=(S-3u)^2(4S-3u)
+$$
+
+迫使每条边的权重都等于 $S/3$。反过来，由 $S^3=27w\ge0$ 及 $x\le1$ 得到 $0\le S\le3$。这三个相同权重在 $[0,1]$ 内，且满足三边的和与积条件，所以三边构造也给出实际布洛赫向量。完整证明由 Lean 内核检查。
+:::
+
+$z=0$ 时两根为 $0$ 与 $1$，所以整个 $[0,1]$ 内的第一边权重都可以实现。对八分球回路，$z=(1+i)/4$ 给出 $S=3/2$、$w=1/8$，正落在等边边界。于是任何给出同一复数迹的三条边都须有重叠模平方 $1/2$。下面沿两条垂直经线张开三角形，看看离开这个特殊点时，迹的模和辐角怎样变化。
+
 ::: {.example #ex-bargmann-growing-triangles title="越张越大的测地三角形：Δ 的模在缩小，辐角跟着面积长"}
 取 $\vv{a} = \vv{e}_3$、$\vv{b} = (\sin\theta, 0, \cos\theta)$、$\vv{c} = (0, \sin\theta, \cos\theta)$：三角形的一个顶点在北极，另两个顶点在两条相互垂直的经线上、离北极都是 $\theta$。这时 $p = s = \cos\theta$、$q = \cos^2\theta$、$\vv{a}\cdot(\vv{b}\times\vv{c}) = \sin^2\theta$，由 [@thm-qubit-bargmann-bloch]
 
