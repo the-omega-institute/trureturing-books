@@ -451,7 +451,7 @@ $$
 极值由 $0\le e_2\le1/3$、$0\le e_3\le1/27$ 得到。均匀球面上的矩为 $\mathbb E[X^2Y^2]=1/15$、$\mathbb E[X^2Y^2Z^2]=1/105$。最后写 $d_i=n_i^2-1/3$，其中 $n=(X,Y,Z)$。利用 $\sum_i d_i=0$ 展开得 $L=(13/16)\sum_i d_i^2-(9/4)d_1d_2d_3$。设 $n=v\cos\theta+t\sin\theta$，其中 $v$ 为顶点，$t$ 为单位切向量。由 $v_i^2=1/3$ 得 $\sum_i d_i^2=(4/3)\theta^2+O(\theta^3)$。[唯一性证书与制备误差证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428705188)
 :::
 
-::: {.theorem #thm-klein64-reversible-cube-code title="立方体的可逆编码与有理地址代数" status="written-proof" proof="pf-klein64-reversible-cube-code" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7429100536" request="https://github.com/the-omega-institute/trureturing-requests/issues/1530"}
+::: {.theorem #thm-klein64-reversible-cube-code title="立方体的可逆编码与有理地址代数" status="written-proof" proof="pf-klein64-reversible-cube-code" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Reversible cube code and its rational address algebra (6721f890d969)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1530"}
 把每个立方体顶点 $v\in\{\pm1\}^3$ 编成 Bloch 向量为 $v/\sqrt3$ 的纯量子比特的 $k\ge1$ 份副本。存在确定性量子通道，把每个码字精确送到其对跖态的同样多份副本，当且仅当 $6\mid k$。三个副本数对应三种任务。
 
 | 输入份数 → 输出份数 | 能保留哪些信息？ |
@@ -468,7 +468,7 @@ $$
 
 在 Dicke 基中，八个旋量的张量幂给出八个不同坐标处的 Vandermonde 矩阵，各行和各列只多乘非零因子。因此秩为 $\min(8,k+1)$。六份时，保向旋转给出通常的自旋三表示。固定每条码字射线的酉算子由非正交图的连通性必为标量，故翻面算子 $U$ 可定相为 $U^2=I$，对每个旋转 $R$ 又有 $UR=\pm RU$。在七维取行列式排除负号，由此得到完整立方体群的线性表示。在更大的六的倍数处，对六份一组的表示取张量积即可。
 
-十二份时所有环乘积的相位都为零。再沿生成树定相，因单份内积模方为 $(1+a\cdot b)/2$，Hamming 距离 $0,1,2,3$ 对应的 Gram 元素依次为 $1,64/729,1/729,0$，每行非对角元之和为 $195/729<1$。八个码字定义了 Gram 矩阵为 $G$ 的有理内积空间。在顶点基中，全体有理线性算子构成 $M_8(\mathbb Q)$，伴随为 $A^\sharp=G^{-1}A^TG$。矩阵单位 $E_{uv}$ 把基向量 $v$ 送到 $u$，把其余基向量送到零，因而 $E_{uv}E_{wx}=\delta_{vw}E_{ux}$，且 $\sum_uE_{uu}=I$。Hamming 等距群 $C_2^3\rtimes S_3$ 保持 $G$，共轭作用把 $E_{uv}$ 送到 $E_{gu,gv}$。[构造及证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7429100536)
+十二份时所有环乘积的相位都为零。再沿生成树定相，因单份内积模方为 $(1+a\cdot b)/2$，Hamming 距离 $0,1,2,3$ 对应的 Gram 元素依次为 $1,64/729,1/729,0$，每行非对角元之和为 $195/729<1$。八个码字定义了 Gram 矩阵为 $G$ 的有理内积空间。在顶点基中，全体有理线性算子构成 $M_8(\mathbb Q)$，伴随为 $A^\sharp=G^{-1}A^TG$。矩阵单位 $E_{uv}$ 把基向量 $v$ 送到 $u$，把其余基向量送到零，因而 $E_{uv}E_{wx}=\delta_{vw}E_{ux}$，且 $\sum_uE_{uu}=I$。Hamming 等距群 $C_2^3\rtimes S_3$ 保持 $G$，共轭作用把 $E_{uv}$ 送到 $E_{gu,gv}$。[已发布的构造与证明](https://github.com/the-omega-institute/trureturing-books/blob/6721f890d969700b8011db39667dffa3784bd714/books/quantum-geometry/zh/ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#L424-L442)
 :::
 
 把一个地址算子沿曲面平行输运，绕过一个锥顶时，它可能与出发时不同。若要在锥顶也定义同一个平坦算子，就要查明哪些算子在这次绕行下保持不变。
