@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c6d0365c0efad755d62cdfdbcc34362ae05eecb9",
-  "pinned_at": "2026-12-11T06:26:27Z",
+  "commit": "1935917e9c6e00ccd984ea2035a9ee2f31f2c3df",
+  "pinned_at": "2026-12-11T06:59:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42761,8 +42761,8 @@
       "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
       "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.block_fixed_scalar_spectrum",
       "kind": "theorem",
-      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
-      "line": 664,
+      "statement_id": "sha256:cc5c0b7e8e4164e3b4750b33f2d4207c4d04fda91476f3a776532f29e86d1148",
+      "line": 666,
       "signature": "theorem block_fixed_scalar_spectrum (lambda : Kˣ) {ι : Type} [Fintype ι] (size : ι → ℕ) : FixedScalarSpectrum lambda (blockTransport lambda size)",
       "axioms": [
         "Classical.choice",
@@ -42774,8 +42774,8 @@
       "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
       "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.closed_count_eq_iff",
       "kind": "theorem",
-      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
-      "line": 459,
+      "statement_id": "sha256:cc5c0b7e8e4164e3b4750b33f2d4207c4d04fda91476f3a776532f29e86d1148",
+      "line": 461,
       "signature": "theorem closed_count_eq_iff (t : V ≃ₗ[K] V) (s : W ≃ₗ[K] W) (D : PrimaryDecomposition t) (E : PrimaryDecomposition s) : (∀ k > 0, closedCount t k = closedCount s k) ↔ Module.finrank K V = Module.finrank K W ∧ (∀ a : ℕ, primarySize t D 1 (p ^ a - 1) = primarySize s E 1 (p ^ a - 1)) ∧ (∀ a m : ℕ, 1 < m → ¬ p ∣ m → primarySize t D m (p ^ a) = primarySize s E m (p ^ a))",
       "axioms": [
         "Classical.choice",
@@ -42787,8 +42787,8 @@
       "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
       "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.coloring_count_sampled",
       "kind": "theorem",
-      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
-      "line": 422,
+      "statement_id": "sha256:cc5c0b7e8e4164e3b4750b33f2d4207c4d04fda91476f3a776532f29e86d1148",
+      "line": 424,
       "signature": "theorem coloring_count_sampled (t : V ≃ₗ[K] V) (D : PrimaryDecomposition t) (a u : ℕ) (hu : ¬ p ∣ u) : closedCount t (p ^ a * u) = Nat.card K ^ (Module.finrank K V + primarySize t D 1 (p ^ a - 1) + ∑ m ∈ u.divisors.erase 1, primarySize t D m (p ^ a))",
       "axioms": [
         "Classical.choice",
@@ -42800,8 +42800,8 @@
       "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
       "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.coloring_count_zpow",
       "kind": "theorem",
-      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
-      "line": 183,
+      "statement_id": "sha256:cc5c0b7e8e4164e3b4750b33f2d4207c4d04fda91476f3a776532f29e86d1148",
+      "line": 185,
       "signature": "theorem coloring_count_zpow (t : V ≃ₗ[K] V) (k : ℤ) : letI",
       "axioms": [
         "Classical.choice",
@@ -42813,8 +42813,8 @@
       "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
       "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.exists_primary_decomposition",
       "kind": "theorem",
-      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
-      "line": 234,
+      "statement_id": "sha256:cc5c0b7e8e4164e3b4750b33f2d4207c4d04fda91476f3a776532f29e86d1148",
+      "line": 236,
       "signature": "theorem exists_primary_decomposition (t : V ≃ₗ[K] V) : Nonempty (PrimaryDecomposition t)",
       "axioms": [
         "Classical.choice",
@@ -42826,8 +42826,8 @@
       "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
       "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.fixed_scalar_reconstruction",
       "kind": "theorem",
-      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
-      "line": 977,
+      "statement_id": "sha256:cc5c0b7e8e4164e3b4750b33f2d4207c4d04fda91476f3a776532f29e86d1148",
+      "line": 979,
       "signature": "theorem fixed_scalar_reconstruction (lambda : Kˣ) (t : V ≃ₗ[K] V) (s : W ≃ₗ[K] W) (ht : FixedScalarSpectrum lambda t) (hs : FixedScalarSpectrum lambda s) (b : ℕ) (hsamples : ∀ r, 0 < r → r ≤ b → ∃ a : ℕ, ((lambda : K) = 1 → p ^ a - 1 = r) ∧ ((lambda : K) ≠ 1 → p ^ a = r)) (hb : Module.finrank K V < 2 * (b + 1)) (h : ∀ k > 0, closedCount t k = closedCount s k) : LinearlySimilar t s",
       "axioms": [
         "Classical.choice",
@@ -42839,9 +42839,74 @@
       "module": "D5/S3/Topology/Quandles/AffineClosedColoringSpectrum",
       "name": "D5.S3.Topology.Quandles.AffineClosedColoringSpectrum.missed_depth_collision",
       "kind": "theorem",
-      "statement_id": "sha256:473c93df913c8877847a2d323465841ee77855c0ab4f0a264c630e57dbeb2937",
-      "line": 774,
+      "statement_id": "sha256:cc5c0b7e8e4164e3b4750b33f2d4207c4d04fda91476f3a776532f29e86d1148",
+      "line": 776,
       "signature": "theorem missed_depth_collision (lambda : Kˣ) (b : ℕ) (hgap : ∀ a : ℕ, ((lambda : K) = 1 → p ^ a - 1 ≠ b + 1) ∧ ((lambda : K) ≠ 1 → p ^ a ≠ b + 1)) : let sizes₁ : Fin 2 → ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_eq": {
+      "module": "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings",
+      "name": "D5.S3.Topology.Quandles.AlternatingThreeBraidColorings.coloring_count_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:4d0a45d67712c4db50b33c569809a1171bcc3f81c653841966b3ad0e5838bc07",
+      "line": 237,
+      "signature": "theorem coloring_count_eq [Finite K] (t : Kˣ) (n : ℕ) : letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_period_iff": {
+      "module": "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings",
+      "name": "D5.S3.Topology.Quandles.AlternatingThreeBraidColorings.coloring_count_period_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4d0a45d67712c4db50b33c569809a1171bcc3f81c653841966b3ad0e5838bc07",
+      "line": 271,
+      "signature": "theorem coloring_count_period_iff [Finite K] (t : Kˣ) (k : ℕ) : letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_separable": {
+      "module": "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings",
+      "name": "D5.S3.Topology.Quandles.AlternatingThreeBraidColorings.coloring_count_separable",
+      "kind": "theorem",
+      "statement_id": "sha256:4d0a45d67712c4db50b33c569809a1171bcc3f81c653841966b3ad0e5838bc07",
+      "line": 495,
+      "signature": "theorem coloring_count_separable [Finite K] (t : Kˣ) (n : ℕ) (a : L) (hsep : (differencePolynomial t).Separable) (ha : ((differencePolynomial t).map (algebraMap K L)).IsRoot a) : letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_neg_two": {
+      "module": "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings",
+      "name": "D5.S3.Topology.Quandles.AlternatingThreeBraidColorings.coloring_count_trace_neg_two",
+      "kind": "theorem",
+      "statement_id": "sha256:4d0a45d67712c4db50b33c569809a1171bcc3f81c653841966b3ad0e5838bc07",
+      "line": 457,
+      "signature": "theorem coloring_count_trace_neg_two [Finite K] {p : ℕ} [Fact p.Prime] [CharP K p] (hp : p ≠ 2) (t : Kˣ) (ht : 1 - (t : K) - (↑t⁻¹ : K) = -2) (n : ℕ) : letI",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_two": {
+      "module": "D5/S3/Topology/Quandles/AlternatingThreeBraidColorings",
+      "name": "D5.S3.Topology.Quandles.AlternatingThreeBraidColorings.coloring_count_trace_two",
+      "kind": "theorem",
+      "statement_id": "sha256:4d0a45d67712c4db50b33c569809a1171bcc3f81c653841966b3ad0e5838bc07",
+      "line": 383,
+      "signature": "theorem coloring_count_trace_two [Finite K] {p : ℕ} [Fact p.Prime] [CharP K p] (t : Kˣ) (ht : 1 - (t : K) - (↑t⁻¹ : K) = 2) (n : ℕ) : letI",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
