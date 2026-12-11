@@ -97,3 +97,108 @@ $$
 \lim_{h\downarrow0}\frac{\sup_{0<t,s\le h}\delta(t,s)}{h}=\frac{\log2}{3M}.
 $$
 The supremum limit again uses the sharp entropy inequality and the equal pair $t=s=h$. The absolute overlap correction has linear short-scale order, whereas the angle normalization divides by the shrinking adjacent residual norms. These results compare the full RH spectral Gram translation orbit with canonical compositional overlap data. A map to a specific mounted finite-dimensional physical path would require an additional realization or calibration theorem.
+
+## Exact native realization of short complete RH spectral Gram triples
+
+`ARGUED` Let $K$, $M$, and the three overlaps $p=K(t)/M$, $q=K(s)/M$, $d=K(t+s)/M$ be as in the complete RH spectral translation theorem. For every sufficiently short pair of strictly positive intervals $t,s$, the complete spectral three-vertex Gram matrix is realized exactly by a single fixed globally compositional two-letter native gate schedule and its direct gate. The preparation varies with $(t,s)$. There are exactly two preparations in the canonical family modulo separate scalar sign and simultaneous imaginary sign, and both admit the same fixed regular physical mount. The assertion holds uniformly for arbitrarily unequal positive intervals.
+
+### Generalized canonical inverse preparation
+
+A sufficient domain for this exact realization is
+$$
+0<p,q,d<1,\qquad p+q-1<d<\min(p,q).
+$$
+Use the canonical vertices $U=(w,x,y,z)$, $V=(w,z,x,y)$ and $W=(w,y,-z,-x)$ with their ordinary signed dot products $p,q,d$. The existing exact algebraic fibres calculation extends beyond the product constraint by putting
+$$
+\alpha=(p-d)/2,\qquad \beta=(q-d)/2,\qquad c=(p+q)/2,\qquad \tau=yz.
+$$
+The three dot-product identities give
+$$
+xy=\tau-\beta,\qquad xz=\alpha-\tau,\qquad yz=\tau,\qquad w^2=c-\tau.
+$$
+Here $\alpha,\beta>0$, so $y,z$ are nonzero. If $p\ne q$ then $\alpha\ne\beta$ and $x$ is also nonzero. The inverse squares and unit-norm equation are
+$$
+x^2=\frac{(\tau-\beta)(\alpha-\tau)}{\tau},\quad
+y^2=\frac{\tau(\tau-\beta)}{\alpha-\tau},\quad
+z^2=\frac{\tau(\alpha-\tau)}{\tau-\beta},
+$$
+$$
+S(\tau)=c-\tau+\frac{(\tau-\beta)(\alpha-\tau)}{\tau}
++\frac{\tau(\tau-\beta)}{\alpha-\tau}
++\frac{\tau(\alpha-\tau)}{\tau-\beta}=1.
+$$
+With $a=\max(\alpha,\beta)$ and $b=\min(\alpha,\beta)$, the positive-product interval is $b<\tau<a$. Also $c>a$ because $c-\alpha=(q+d)/2$ and $c-\beta=(p+d)/2$. On this interval the norm is
+$$
+S_+(\tau)=c+a+b-4\tau-\frac{ab}{\tau}
++\frac{a(a-b)}{a-\tau}+\frac{b(a-b)}{\tau-b}.
+$$
+Both endpoints diverge to $+\infty$. Its second derivative is
+$$
+S_+''(\tau)=-\frac{2ab}{\tau^3}
++\frac{2a(a-b)}{(a-\tau)^3}
++\frac{2b(a-b)}{(\tau-b)^3}>0.
+$$
+Indeed $(\tau-b)/\tau<(a-b)/a<1$, so cubing proves that the last positive term exceeds the magnitude of the first. At the midpoint,
+$$
+S_+((a+b)/2)=c+\frac{a^2+b^2}{a+b}<c+a<1.
+$$
+For example when $p>q$, $a=\alpha$ and $c+a=p+(q-d)/2<(1+p)/2<1$ by the assumed lower bound on $d$. Interchanging $p,q$ deals with the other ordering. Thus there are exactly two simple positive-product roots, one on either side of the unique minimum. Each yields a unit normal by choosing $y>0$ from the inverse square, $x=(\tau-\beta)/y$, $z=\tau/y$, and $w=\sqrt{c-\tau}$. Their products recover exactly $p,q,d$.
+
+For $p=q=P$, let $a=(P-d)/2>0$. Positive product implies $y+z\ne0$, so $x(y+z)=0$ requires $x=0$ and $\tau=a$. The remaining equations are
+$$
+w^2=P-a,\qquad y^2+z^2=1-P+a,\qquad yz=a.
+$$
+Since $P>a$ and $1-P+a>2a$ by $P+a<1$, the squared coordinates $y^2,z^2$ are distinct positive roots of the quadratic with sum $1-P+a$ and product $a^2$. Their two assignments give exactly two positive-product preparations under the same sign convention.
+
+### Exclusion of the negative-product branch for short RH intervals
+
+The short RH cusp theorem gives $pq<d<\min(p,q)$ uniformly, so it lies in the sufficient domain. Set $\kappa=1+d-p-q>0$. The exact cusp cancellation gives
+$$
+M\kappa=E(t,s)+R(t+s)-R(t)-R(s).
+$$
+The entropy bound $E(t,s)\le(\log2)\sqrt{ts}$ and the mixed remainder bound $|R(t+s)-R(t)-R(s)|\le4ts$ give $\kappa=O(\sqrt{ts})$ uniformly. Moreover for $h=t+s$ sufficiently small, the known derivative relation implies
+$$
+-K'(u)\ge \tfrac12\log(1/h)-B_0\qquad(0<u\le h)
+$$
+with a fixed constant $B_0$ (one may take $B_0=1+|c_0|$ when $h\le1/8$). Integrating the derivative over $[t,t+s]$ and $[s,s+t]$ respectively yields
+$$
+\alpha\ge\frac{s}{2M}\bigl[\tfrac12\log(1/h)-B_0\bigr],\qquad
+\beta\ge\frac{t}{2M}\bigl[\tfrac12\log(1/h)-B_0\bigr].
+$$
+Consequently $\kappa/\sqrt{\alpha\beta}\to0$ uniformly over positive $(t,s)$ as $t+s\downarrow0$.
+
+On the negative-product branch $\tau=-r<0$, the same unit-norm identity from the canonical inverse becomes
+$$
+S_-(r)=c+\alpha+\beta+4r+\frac{\alpha\beta}{r}
++\frac{(\alpha-\beta)^2 r}{(r+\alpha)(r+\beta)}.
+$$
+Since $c+\alpha+\beta=p+q-d=1-\kappa$, the arithmetic-geometric mean inequality gives
+$$
+S_-(r)\ge1-\kappa+4\sqrt{\alpha\beta}>1
+$$
+for every $r>0$ when $h$ is sufficiently small. This formula also applies when $\alpha=\beta$, since $\tau<0$ keeps all inverse denominators nonzero. It excludes the entire negative-product branch. Together with $yz\ne0$ and the positive-product count this establishes the claimed exact two preparations.
+
+### A fixed mounted gate schedule with regular physical arcs
+
+For either positive-product preparation use the fixed unit left mount $L_{\bar i}:Q\mapsto\bar i Q$. The resulting vertices are
+$$
+A=(x,-w,z,-y),\qquad B=(z,-w,y,-x),\qquad C=(y,-w,-x,z).
+$$
+With the original six-prime address convention (positive signs encoded by presence of the corresponding prime), their exact gate relations are
+$$
+2002(A)=B,\qquad 55(B)=C,\qquad 770(A)=C.
+$$
+The left and right factors of the first gate are respectively $(1+i-j-k)/2$ and $(1+i+j+k)/2$. Those of the second are $(1-i-j+k)/2$ and $(1-i+j-k)/2$. Their ordered products are the direct gate's factors $(1+i-j+k)/2$ and $(1+i+j-k)/2$. Hence the equalities hold as a signed operator composition on every quaternion as well as on the prepared normal. Left multiplication by $\bar i$ preserves all dot products.
+
+For the small RH interval square the imaginary squared norm satisfies
+$$
+m^2=x^2+y^2+z^2=1-c+\tau\le1-c+\max(\alpha,\beta)\longrightarrow0
+$$
+uniformly. At the mounted vertices the physical scalar heights are $x,z,y$, each of absolute value at most $m$. An edge with positive overlap $o$ traces its normal minor arc by the normalized affine chord. Its height at parameter $0\le\lambda\le1$ has absolute value bounded by
+$$
+\left|\frac{(1-\lambda)a_0+\lambda b_0}{\sqrt{1-2(1-o)\lambda(1-\lambda)}}\right|
+\le\sqrt{2}\,m
+$$
+where $a_0,b_0$ are the edge's endpoint heights. The squared height is therefore at most $2m^2<1/2$ for sufficiently short positive intervals. All three prescribed inverse-Gauss arcs are strictly regular under this same fixed mount and are valid acute physical edges. The Gram matrices of $A,B,C$ and the three original Hilbert spectral vertices agree exactly, hence the linear correspondence of their spans is a real isometry for each such triple.
+
+The endpoint gate identity here is global independently of the preparation. Multiplicative reset-log clock equality would additionally require $d=pq$, while the actual complete RH spectral Gram data satisfy $d>pq$. Their exact realization therefore locates the discrepancy in the clock composition rule. All conclusions concern the real unit-normal preparations of the specified three-vertex tests, and the full-orbit realization remains a separate question.
