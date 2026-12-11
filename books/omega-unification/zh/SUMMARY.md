@@ -212,6 +212,7 @@
       - [隐藏或披露纵坐标时检验两种谱制备](appendix-g-norm-five-zero-testing.md)
       - [原生门址与随机制备混合时的编码顺序](appendix-g-native-random-mixture.md)
     - [由正交路径复合读数标定时间](appendix-a-observed-clock-composition.md)
+      - [变化观测者、精确时钟配准与素数分辨](appendix-a-varying-observer-clock-matching.md)
     - [三维钟的子午截面与正交路径读数](appendix-a-meridian-clock-tomography.md)
       - [由子午路线恢复洛伦兹钟率](appendix-a-lorentz-clock-recovery.md)
 
