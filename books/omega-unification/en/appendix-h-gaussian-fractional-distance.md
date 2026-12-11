@@ -310,25 +310,29 @@ Let \(\Lambda=1+\log A\) for \(A>1\). Over interval partitions with at most \(k\
 One partition gives both lower bounds. A common partition with at most \(m\ge2\) depth intervals on each side has the same rates with \(m\) in place of \(k\). The wide-window threshold remains \(o(\log A)\).
 
 ::: {.theorem #thm-ou-right-localized-resolvent-trace-norm title="Trace-norm bound for the right-localized resolvent defect" lean="D5/S3/Quantum/Dynamics/ResolventCompression/LocalizedResolventTraceNorm.localized_resolvent_trace_norm"}
-On a complex Hilbert space \(\mathcal H\), let \(K\ge0\) be bounded, \(P=P^*=P^2\), \(W=PWP\) be bounded, and \(t>0\). All operators below act on \(\mathcal H\), and \(1\) is the identity on that space. Assume \(J=(KW-WK)P\) is trace class and set
-\[
+On a complex Hilbert space $\mathcal H$, let $K\ge0$ be bounded, $P=P^*=P^2$, $W=PWP$ be bounded, and $t>0$. All operators below act on $\mathcal H$, and $1$ is the identity on that space. Assume $J=(KW-WK)P$ is trace class and set
+
+$$
 R=(K+t1)^{-1},\qquad S=(PKP+t1)^{-1},\qquad D=P(R-S)P .
-\]
-Then \(DW\) is trace class and
-\[
+$$
+
+Then $DW$ is trace class and
+
+$$
 DW=(SP-PR)JS,\qquad
 \|DW\|_1\le \|PK(1-P)\|\,t^{-3}\,\|J\|_1 .
-\]
+$$
+
 :::
 
 ::: {.proof #pf-ou-right-localized-resolvent-trace-norm}
-Write \(T=K+t1\) and \(T_P=PKP+t1\). From \(W=PWP\) we obtain \(J=TW-WT_P\) and \(PTW=T_PW\). Since \(S\) commutes with \(P\), subtracting \(PRJS=WS-PRW\) from \(SPJS=WS-SW\) gives the mixed identity. Also \(PT-T_PP=PK(1-P)\), so \(SP-PR=S\,PK(1-P)R\). The trace ideal inequality and \(\|S\|,\|R\|\le t^{-1}\) give the factor \(t^{-3}\).
+Write $T=K+t1$ and $T_P=PKP+t1$. From $W=PWP$ we obtain $J=TW-WT_P$ and $PTW=T_PW$. Since $S$ commutes with $P$, subtracting $PRJS=WS-PRW$ from $SPJS=WS-SW$ gives the mixed identity. Also $PT-T_PP=PK(1-P)$, so $SP-PR=S\,PK(1-P)R$. The trace ideal inequality and $\|S\|,\|R\|\le t^{-1}$ give the factor $t^{-3}$.
 The full proof is checked by the Lean kernel.
 :::
 
-Take \(K=K_A\), \(P=M_I\), and \(W=M_\phi\) for smooth \(\phi\) supported in the window. The written commutator estimate splits \([K_A,M_\phi]\) into a weighted trace-class term and a Schatten \(p\) remainder. Both terms have trace norm bounded independently of \(A\), using \(\|E\|_1\le\|E\|_p\) for the remainder when \(0<p<1\). Right multiplication by \(P\) preserves the bound, and \(\|PK_A(1-P)\|\le1\). Thus [@thm-ou-right-localized-resolvent-trace-norm] gives the large-shift bound \(O(t^{-3})\) for the right-localized product \(DM_\phi\).
+Take $K=K_A$, $P=M_I$, and $W=M_\phi$ for smooth $\phi$ supported in the window. The written commutator estimate splits $[K_A,M_\phi]$ into a weighted trace-class term and a Schatten $p$ remainder. Both terms have trace norm bounded independently of $A$, using $\|E\|_1\le\|E\|_p$ for the remainder when $0<p<1$. Right multiplication by $P$ preserves the bound, and $\|PK_A(1-P)\|\le1$. Thus [@thm-ou-right-localized-resolvent-trace-norm] gives the large-shift bound $O(t^{-3})$ for the right-localized product $DM_\phi$.
 
-The written proof separately estimates \([D,M_\phi]\) and the small-shift behavior of \(DM_\phi\). With \(0<p<\min(1,\inf J)\), the small-shift trace-norm bounds are \(O(t^{-1-p})\), so the divided resolvent integral handles order one and lower positive orders. Cross-cut tests from the half-line limit give the wide-window lower bounds. Continuity and a common cut give the bounds at bounded widths.
+The written proof separately estimates $[D,M_\phi]$ and the small-shift behavior of $DM_\phi$. With $0<p<\min(1,\inf J)$, the small-shift trace-norm bounds are $O(t^{-1-p})$, so the divided resolvent integral handles order one and lower positive orders. Cross-cut tests from the half-line limit give the wide-window lower bounds. Continuity and a common cut give the bounds at bounded widths.
 
 Every finite or countable measurable spatial partition preserves multiplication pairings exactly and preserves the leading half trace norm of \(D_r\). Its coefficient of \(\log A/A\) is \(r\mathcal J(F_r)/\pi\), where \(F_r(s)=(s^r-s)/(1-r)\), \(F_1(s)=-s\log s\), and \(\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds\). At order one the coefficient is \(\pi/6\). [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)
 
@@ -535,7 +539,7 @@ $$
 
 Each model crossing has squared Hilbert–Schmidt norm $\int_a^1 dx/(4\pi^2x)=Lk(0)$. Expanding the Gram difference and applying the Hilbert–Schmidt product bound gives $\|G_2-\widetilde C^*\widetilde C\|_1=O(\sqrt{\log A})$. The pinching $\Pi_{A,\ell}$ averages unitary conjugations by independent signs on the cells, so $1-\Pi_{A,\ell}$ at most doubles the error. After the unitary substitutions $x=e^{-s}$ and $z=e^{-t}$, each model crossing has kernel $h(t-s)$ times a constant phase on $0<s<L$, $t\in\mathbb R$. The input supports and exterior output spaces on the two sides are orthogonal. The phases cancel in their separate Grams, leaving two copies of the kernel $k(s-s')$.
 
-On the model support both floors give $N$ full cells and at most one partial cell $(N\ell,L)$. The piece lies in the physical tail when $n=N$ and in cell $N$ when $n>N$. Later cells miss the support. Pinching removes its diagonal block. The couplings to the full cells are input restrictions of $C_{N-j}$ for $0\le j<N$ and their adjoints, costing at most $2\sum_{m\ge1}\|C_m\|_1$ per side. For the full cells use the cyclic shift comparison of the fixed-spacing proof. Replacing shift $m$ costs at most $\min(N,|m|)\|C_m\|_1$ for its wrapped rows, giving total cost at most $M_\ell=\sum_{m\ne0}|m|\|C_m\|_1$. The Fourier phases are $e^{2\pi ipm/N}$ for $0\le p<N$, so the cyclic norm is $\sum_p\|L_\ell(2\pi p/N)\|_1$. The norm function is $M_\ell$-Lipschitz. Integrating over the sampling intervals bounds the difference from $N\mu_\ell$ by $\pi M_\ell$. Summing both sides and including the partial-cell and Gram errors gives
+On the model support both floors give $N$ full cells and at most one partial cell $(N\ell,L)$. The piece lies in the physical tail when $n=N$ and in cell $N$ when $n>N$. Later cells miss the support. The pinching $\Pi_{A,\ell}$ retains the diagonal block of the partial cell, so applying $1-\Pi_{A,\ell}$ removes that block. The couplings to the full cells are input restrictions of $C_{N-j}$ for $0\le j<N$ and their adjoints, costing at most $2\sum_{m\ge1}\|C_m\|_1$ per side. For the full cells use the cyclic shift comparison of the fixed-spacing proof. Replacing shift $m$ costs at most $\min(N,|m|)\|C_m\|_1$ for its wrapped rows, giving total cost at most $M_\ell=\sum_{m\ne0}|m|\|C_m\|_1$. The Fourier phases are $e^{2\pi ipm/N}$ for $0\le p<N$, so the cyclic norm is $\sum_p\|L_\ell(2\pi p/N)\|_1$. The norm function is $M_\ell$-Lipschitz. Integrating over the sampling intervals bounds the difference from $N\mu_\ell$ by $\pi M_\ell$. Summing both sides and including the partial-cell and Gram errors gives
 
 $$
 \delta_{\rm full}(G_2)=2N\mu_\ell+O(\sqrt{\log A})\qquad(1\le\ell\le L),
