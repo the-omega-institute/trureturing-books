@@ -513,9 +513,9 @@ Take $y=1$, $K=2$, $t=1$, $b\ge8192$, $\theta=1/(8b^2)$. Actual effective time i
 
 ## Finite spatial readings still need a position certificate {#sec-appm-two-spatial-position-obstruction}
 
-Can one more spatial reading replace the preceding displacement guarantee? With unrestricted common real position error, even two full complex readings can agree exactly for opposite simplicity labels. This already occurs at degree six, multiplicity cap two and exact zero canonical gauge; extending to any finite bank requires a different degree and multiplicity tradeoff. Here is the complete manual proof, without additional Lean verification. The spatial bank is prescribed; adaptive reacquisition is a different protocol.
+Can one more spatial reading replace the preceding displacement guarantee? With unrestricted common real position error, even two full complex readings can agree exactly for opposite simplicity labels. This already occurs at degree five, multiplicity cap two and exact zero canonical gauge; extending to any finite bank requires a different degree and multiplicity tradeoff. Here is the complete manual proof, without additional Lean verification. The spatial bank is prescribed; adaptive reacquisition is a different protocol.
 
-**Fix the acquisition data first.** Take any $y,C_0,t>0$ and distinct real $x_1,x_2$. There exist monic degree-six real sources $F_s,F_m$ and one common real displacement $X>0$, which can be arbitrarily large: all six roots of $F_s$ are simple and real, including the origin; $F_m$ has exactly a double origin and four other simple real roots. Their nonzero roots, counted with multiplicity, satisfy
+**Fix the acquisition data first.** Take any $y,C_0,t>0$ and distinct real $x_1,x_2$. There exist monic degree-five real sources $F_s,F_m$ and one common real displacement $X>0$, which can be arbitrarily large: all five roots of $F_s$ are simple and real, including the origin; $F_m$ has exactly a double origin and three other simple real roots. Their nonzero roots, counted with multiplicity, satisfy
 
 $$
 \begin{aligned}
@@ -563,9 +563,9 @@ p_0'q_0-p_0q_0'&=u^4+(\rho-3\sigma)u^2+\rho\sigma\\
 \end{aligned}
 $$
 
-At $u=\pm d+iy$ both denominators are nonzero: $u\ne0$ and $\operatorname{Im}(u^2-\rho)=\operatorname{Im}(u^2-\sigma)=\pm2dy\ne0$. Thus the local full logarithmic derivatives already agree. We next embed them in sources of the same degree six with opposite origin labels and exact zero gauge, correcting the readout equations exactly.
+At $u=\pm d+iy$ both denominators are nonzero: $u\ne0$ and $\operatorname{Im}(u^2-\rho)=\operatorname{Im}(u^2-\sigma)=\pm2dy\ne0$. Thus the local full logarithmic derivatives already agree. We next embed them in sources of the same degree five with opposite origin labels and exact zero gauge, correcting the readout equations exactly.
 
-**Cancel each inverse-root sum using two auxiliary roots.** Vary four real coefficients near the base point:
+**Cancel each inverse-root sum using one balancing root.** Vary four real coefficients near the base point:
 
 $$
 \begin{aligned}
@@ -589,27 +589,27 @@ Both rational expressions are real analytic near $\varepsilon=0$, with values th
 
 $$
 \begin{aligned}
-F_s(z)&=zP(z-R)(z+3/S_P)(z+3/(2S_P)),\\
-F_m(z)&=z^2Q(z-R)(z+3/S_Q)(z+3/(2S_Q)).
+F_s(z)&=zP(z-R)(z+1/S_P),\\
+F_m(z)&=z^2Q(z-R)(z+1/S_Q).
 \end{aligned}
 $$
 
-Both have degree six. The two added roots of each source are $-3/S_i$ and $-3/(2S_i)$; their inverse sum is $-S_i/3-2S_i/3=-S_i$, cancelling the local inverse-root sum exactly. This cancellation does not use the readout equations.
+Both have degree five. Each source adds only one negative root $-1/S_i$, whose inverse $-S_i$ cancels the local inverse-root sum exactly. This cancellation does not use the readout equations.
 
 **Construct a nonsingular four-equation correction.** To retain finite coefficients at $\varepsilon=0$, use the local coordinate $u=z-R$ and $V=1+\varepsilon u$ to define
 
 $$
 \begin{aligned}
-G_s(u)&=\frac{VP(u)(1+\gamma_PV/3)(1+2\gamma_PV/3)}6,\\
-G_m(u)&=\frac{V^2Q(u)(1+\gamma_QV/3)(1+2\gamma_QV/3)}{35/9}.
+G_s(u)&=\frac{VP(u)(1+\gamma_PV)}4,\\
+G_m(u)&=\frac{V^2Q(u)(1+\gamma_QV)}3.
 \end{aligned}
 $$
 
-These are polynomials of degree at most six with real analytic coefficients. At $\varepsilon=0$ they satisfy $G_s=P$, $G_m=Q$; for $\varepsilon>0$ direct multiplication gives the exact identities
+These are polynomials of degree at most five with real analytic coefficients. At $\varepsilon=0$ they satisfy $G_s=P$, $G_m=Q$ for every nearby coefficient tuple; for $\varepsilon>0$ direct multiplication gives the exact identities
 
 $$
-G_s(u)=\frac{\varepsilon S_P^2}{27}F_s(R+u),\qquad
-G_m(u)=\frac{2\varepsilon^2S_Q^2}{35}F_m(R+u).
+G_s(u)=\frac{\varepsilon S_P}{4}F_s(R+u),\qquad
+G_m(u)=\frac{\varepsilon^2S_Q}{3}F_m(R+u).
 $$
 
 Both multipliers are nonzero; these are constant normalizations and a translation, with no change of physical time or sampling height. Let $\Phi(\varepsilon,B,C,D,E)\in\mathbb R^4$ be the coefficients in ascending powers from zero to three of the remainder
@@ -641,17 +641,17 @@ $$
 B_*\mid (T_tG_s)'(T_tG_m)-(T_tG_s)(T_tG_m)'.
 $$
 
-This proves the four constraints from a concrete map and a nonsingular derivative, without assuming equal readings. The result is existential: truncated Taylor expansions are not exact solutions, and no explicit certified $R_0$ for general acquisition inputs is given here.
+This proves the four constraints from a concrete map and a nonsingular derivative, without assuming equal readings. The coefficient space has fixed degree bound five, so the degree drop at $\varepsilon=0$ does not obstruct the implicit-function theorem. The result is existential: truncated Taylor expansions are not exact solutions, and no explicit certified $R_0$ for general acquisition inputs is given here.
 
 **Check initial real roots, multiplicities and fixed tail budgets.** The limiting roots of $P_0$ are $0,\pm\sqrt{\rho+6t}$, and those of $Q_0$ are $\pm\sqrt{\sigma+2t}$, all distinct and real. Choose disjoint small real intervals about each root with strictly opposite endpoint signs. Coefficient continuity preserves these finitely many signs. The intermediate value theorem gives three and two roots respectively; degree counting makes every root simple. This argument does not assume that forward heat preserves real-rootedness.
 
-Contain all local root intervals in a fixed $[-A,A]$, then take $R>2A$. The translated local roots are positive and exceed $R/2$; the two auxiliary roots are negative and distinct, avoiding the origin and all local roots. Thus every root of $F_s$ is simple and real, while only the origin of $F_m$ is double. Require also $0<\gamma_P,\gamma_Q<4$. Each auxiliary pair has inverse-square sum $5S_i^2/9<80/(9R^2)$, giving
+Contain all local root intervals in a fixed $[-A,A]$, then take $R>2A$. The translated local roots are positive and exceed $R/2$; the single balancing root of each source is negative and nonzero, avoiding the origin and all local roots. Thus every root of $F_s$ is simple and real, while only the origin of $F_m$ is double. By continuity require also $0<\gamma_P<7/2$, $0<\gamma_Q<5/2$. The balancing root has inverse square $S_i^2$, giving
 
 $$
 \begin{aligned}
-\sum_{F_s,\ r\ne0}r^{-2}&<\frac{12+80/9}{R^2}<\frac{21}{R^2},\\
-\sum_{F_m,\ r\ne0}r^{-2}&<\frac{8+80/9}{R^2}<\frac{17}{R^2},\\
-\frac{21}{R^2}&\le\min\left(C_0,\frac1{4y^2}\right).
+\sum_{F_s,\ r\ne0}r^{-2}&<\frac{12+49/4}{R^2}<\frac{25}{R^2},\\
+\sum_{F_m,\ r\ne0}r^{-2}&<\frac{8+25/4}{R^2}<\frac{15}{R^2},\\
+\frac{25}{R^2}&\le\min\left(C_0,\frac1{4y^2}\right).
 \end{aligned}
 $$
 
@@ -675,11 +675,13 @@ Take $X=R-\mu>0$. The actual sample points are exactly $R\pm d+iy$, up to order.
 
 **The precise information boundary.** Both candidates and both readings use the same $X$. This proves label nonidentifiability, not nonidentifiability of the displacement parameter itself. Equality of full records makes the original affine and chordal distances zero; multiplication by $-y$ or a common nominal calibration cannot separate them. No large readings or diverging condition number is needed.
 
-With exact $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include unrestricted $X+x_j$, violating the small-displacement premise, so they do not refute the sufficient budget $y/(16K)$. This construction does not settle degree-six exact-zero-gauge banks of three or more probes, the smallest possible degree, multiple-time or adaptive acquisition. The next proof treats every finite prescribed bank with its different degree and multiplicity conditions. Gaussian bias and original-metric errors still require separate budgets; this $b=0$, exact-clock subclass exhibits an additional position obstruction.
+The minimum degree in this same-degree polynomial subclass remains either four or five. Degrees one through three are excluded directly: degree one cannot contain a double origin; a degree-two simple source must be $z(z-r)$, and a degree-three double-origin source must be $z^2(z-r)$. For finite nonzero $r$, neither inverse-root sum can vanish. The degree-five construction does not exclude degree four under all fixed tail budgets and arbitrarily large offsets, so no optimality is claimed. It also gives no such lower bound when unequal source degrees or an additional exponential gauge are allowed.
+
+With exact $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include unrestricted $X+x_j$, violating the small-displacement premise, so they do not refute the sufficient budget $y/(16K)$. This construction does not settle degree-five exact-zero-gauge banks of three or more probes, multiple-time or adaptive acquisition. The next proof treats every finite prescribed bank with its different degree and multiplicity conditions. Gaussian bias and original-metric errors still require separate budgets; this $b=0$, exact-clock subclass exhibits an additional position obstruction.
 
 ### Exact zero gauge and any finite prescribed bank {#sec-appm-zero-gauge-finite-bank}
 
-The two-probe degree-six construction already fixes the gauge exactly at zero. Allowing degree to grow with the bank size extends the same position obstruction to every finite prescribed spatial bank. The following complete manual proof retains exact zero gauge but compares simple and triple origins, giving a different degree and multiplicity tradeoff without additional Lean verification.
+The two-probe degree-five construction already fixes the gauge exactly at zero. Allowing degree to grow with the bank size extends the same position obstruction to every finite prescribed spatial bank. The following complete manual proof retains exact zero gauge but compares simple and triple origins, giving a different degree and multiplicity tradeoff without additional Lean verification.
 
 **Fix the entire bank first.** Take any integer $n\ge1$, pairwise distinct real $x_1,\ldots,x_n$ and $y,C_0,t>0$. There exist monic real polynomials $F_s,F_m$ of the same degree and one common real displacement $X>0$ such that
 
@@ -833,7 +835,7 @@ $$
 
 There are only finitely many probes, so one sufficiently large $L$ makes every denominator nonzero. Divide the Wronskian equation by these denominators and use the common $1/L$ scaling of physical logarithmic derivatives to obtain equality of full complex readings at every actual $z_j$. Invertibility, root signs, tails and denominators impose only finitely many sufficiently-large-$L$ conditions and can all be realized together.
 
-**Quantifiers and the degree tradeoff.** The bank may be chosen deterministically from $y,C_0,t$; the result still applies provided it is fixed before the two sources. No finite bank can replace a position guarantee by an exact zero gauge and clock in this class without a fixed degree cap. For two probes this construction gives degree eleven with simple versus triple origins; the preceding local-cluster construction achieves degree six with simple versus double origins at the same exact zero gauge. The general-bank degree $4n+3$ is not asserted optimal.
+**Quantifiers and the degree tradeoff.** The bank may be chosen deterministically from $y,C_0,t$; the result still applies provided it is fixed before the two sources. No finite bank can replace a position guarantee by an exact zero gauge and clock in this class without a fixed degree cap. For two probes this construction gives degree eleven with simple versus triple origins; the preceding local-cluster construction achieves degree five with simple versus double origins at the same exact zero gauge. The general-bank degree $4n+3$ is not asserted optimal.
 
 The same $X$ is used for both candidates and every probe, so the conclusion is label ambiguity. Equality of full readings makes original affine and chordal distances exactly zero; a common nominal calibration cannot separate them. With $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include the unrestricted $cL$, so they do not refute its position certificate. Fixed degree caps, a fixed infinite bank, multiple-time or adaptive acquisition, and $C_0=0$ are outside this result. When gauge or clock errors are present, the earlier Gaussian-bias and original-metric conditions still need separate verification. Simplicity of actual $\Xi$ zeros is not resolved.
 
