@@ -726,6 +726,60 @@ z_{\rm RH}-z_{\rm repair}\sim \frac{3H(r)\sqrt{S_3}}{8M}T .
 $$
 The magnitude discrepancy persists under independent rotations about the common departure direction. For the native repair below with limiting ratios $1:2:1$, the coefficient is $9\log 2/(64\sqrt2\,M)$.
 
+### RH clock schedules on the two exact native branches
+
+The local classification of strict short native product-Gram paths gives two normal two-right-join families. One has limiting adjacent deficits in ratio $1:2:1$. The other has two equal outer deficits and a middle leg that shrinks cubically in the outer angular scale. Both middle adjoint actions are half-turns. We use these established families to select RH station schedules whose repaired Gram matrices are realized by exact signed native actions. [Local native classification](appendix-g-matched-clock-prime-readouts.md)
+
+For the comparable family take a tangent seed $\sqrt{s}(1,k,z)$, with cumulative tetrahedral rotations given by the signed output selections $I,(-3,1,-2),(3,-1,-2),(-1,-2,3)$. The known branch in these coordinates has $k=1+s/2+O(s^2)$ and $z=3s/2+O(s^2)$. Its scaled half-squared chords $(a_1,a_2,a_3)$ tend to $(1,2,1)$ and $a_1=a_3$ exactly. Left multiplication by $\bar i$ mounts the station normals near the waist. The signed gate matrices in this mount give the successive interstation words $(39),(15,210),(15)$ in application order. Arc lengths and transport use the minor normal arc between each pair of stations. The middle word specifies the action between those stations. The replay independently checks the equations and the mounted matrices.
+
+### Selecting RH intervals for the native repair
+
+The direct native deficit on this branch is $2s(1+k^2)$, which has derivative four at $s=0$. For every sufficiently short RH span $T$, choose the unique small $s$ on the branch with $2s(1+k(s)^2)=1-K(T)/M$. Its outer clocks agree exactly. If their common value is $L_1=-\log(1-sa_1)$ and the middle clock is $L_2=-\log(1-sa_2)$, then $L_2/L_1=2+O(s)$.
+
+Write the source clock on an interval of size $u$ as $\tau(u)=-\log(K(u)/M)$. For two equal outer RH intervals of size $a$ and a middle interval of size $b=T-2a$, the function $\tau(b)/\tau(a)$ increases continuously from zero to infinity as $b$ increases from zero to $T$. Choose its unique solution at $L_2/L_1$. Normalizing all three source clocks by their sum and rescaling to $-\log(K(T)/M)$ now gives exactly the three native clocks. Their all-subpath product therefore gives exactly the repaired RH Gram matrix. The RH cusp gives $b/a\to2$ and
+$$
+\frac ba=2+\frac{2\log2}{\log(1/a)}+o\!\left(\frac1{\log(1/a)}\right).
+$$
+Indeed for bounded positive $u=b/a$ the clock quotient is $u-u\log u/\log(1/a)+o(1/\log(1/a))$, while $s=O(T\log(1/T))$. This supplies a discrete exact normal two-right-join family for the repaired four-station RH clock, with fractions tending to $(1/4,1/2,1/4)$.
+
+The cubic-middle family also has equal outer clocks. Use its first interior tangent vertex $(x,y,z)$ and the successive tangent directions $(z,x,y)$, $(x,y,z)$, $(x,-y,-z)$, $(z,-x,-y)$. In this choice $z\sim-x^3/2$ and $y\sim x^5/4$ by the known branch equations. The same waist mount gives the exact signed words $(15),(39,15),(210)$. The direct deficit is $2(x^2+y^2)$ and hence is locally invertible as a function of $x^2$. Match it to $e=1-K(T)/M$ as before. The two outer deficits are asymptotic to $x^2$ and the middle deficit is asymptotic to $x^6/2$. Therefore the ratio of the middle clock to an outer clock is asymptotic to $e^2/8$.
+
+Again the monotone clock quotient gives a unique symmetric RH time partition. Let $g=b/a$, $\ell=\log(1/a)$ and $m=\log(1/g)$. Here $g\to0$, $a\sim T/2$ and $\tau(b)/\tau(a)\sim g(1+m/\ell)$. The required quotient $e^2/8$ is asymptotic to $a^2\ell^2/(8M^2)$. Taking logarithms gives $m/\ell\to2$ and hence
+$$
+b\sim\frac{T^3\log^2(1/T)}{192M^2}.
+$$
+Thus both geometric branches give discrete repairs of the complete RH clock law for every sufficiently small span. Their station schedules have different asymptotic scales.
+
+On this thin repaired branch the least relative rotation against any continuous one-right-join route with the same endpoints and direct clock is asymptotic to $e^2/8$. Its axial Spin magnitude is asymptotic to $e^2/16$ by the product Gram determinant. To check sharpness, put $\delta=1-c_2=O(e^3)$ and $c=1-e$. The product rule and equal outer cosines give the squared scalar part
+$$
+w^2=\frac{(1+\sqrt{c/(1-\delta)})^2(2-\delta)}{4(1+c)}.
+$$
+At $\delta=0$ this is the squared scalar part of the balanced two-leg comparator at its maximal transverse radius. As a function of $\delta$ its derivative there is $O(e)$, so its change is $O(e^4)$. Removing the squared axial component also changes the squared transverse radius by only $O(e^4)$. The two transverse radii differ by $O(e^3)$ because each radius is asymptotic to $e/4$. Comparing with the balanced one-join route on the aligned transverse direction attains a relative angle asymptotic to twice the axial magnitude. The general axial lower bound proves sharpness.
+
+The original spectral route on this thin schedule separates from its repair at a larger order. Write $p=K(a)/M$, $q=K(a+b)/M$, $c=K(T)/M$, and $D=2(1-p)-e$. The cusp and the thin schedule give $q-p=O(e^3)$ and $D\sim T\log 2/(2M)$. For the spectral triangle which skips the second interior station, the Gram determinant is
+$$
+(1-c)(1+c-2pq)-(p-q)^2=e(e+2D+O(e^2)).
+$$
+The angle formula $\tan(\Phi/2)=\sqrt{\det G}/(1+p+q+c)$ gives $\Phi=e/2+D/2+o(T)$. Restoring the omitted station adds one triangle with adjacent lengths $O(e^{3/2})$ and $O(\sqrt e)$, so its rotation changes the total magnitude by $O(e^2)=o(T)$. The repaired loop has angle $e/2+O(e^2)$ from its scalar part. Hence the spectral rotation exceeds the repaired rotation by
+$$
+\Phi_{\rm RH}-\Phi_{\rm repair}\sim\frac{\log 2}{4M}T.
+$$
+The same leading term is the best relative angle from the spectral loop to a same-clock one-right-join loop. The balanced one-join cap is $e/2+O(e^2)$ in rotation angle, and the spectral axial component is $O(e^2)$ by the uniform four-station estimate. Aligning the transverse directions attains the magnitude difference up to $O(e^2)$.
+
+### Traversing the two middle letters as separate arcs
+
+On the displayed mount the middle interstation arc has actual length $2\rho_0\sqrt s+o(\sqrt s)$, where $\rho_0=1/\sqrt2-1/2$. To traverse the middle action as two short original letters, each letter must fix the limiting waist anchor. The leading middle starting vector $(0,1,-1)$ has trivial tetrahedral stabilizer, so endpoint equality forces the product of the two adjoint rotations to equal the middle adjoint action. There are eight such ordered pairs. Their intermediate points have nonzero first imaginary coordinate $\pm1$ before the mount, which becomes a scalar height coefficient after mounting. The waist metric gives squared length coefficient $\rho_0^2\|D\|^2+(1/2-\rho_0^2)D_0^2$ for a mounted chord $D$.
+
+The two shortest pairs at leading order are $(55,15)$ and $(39,143)$. They each have two chords of squared normal length coefficient two, while every other pair includes a chord of squared coefficient six. The minimum actual length of the two traversed arcs is therefore $2\sqrt{1/2+\rho_0^2}\sqrt s+o(\sqrt s)$, strictly greater at leading order than the single middle arc. Their normal triangles with the direct middle arc have spherical area $s+o(s)$, giving a change of that order in closed-loop tangent rotation.
+
+The exact replay also gives $k=1+s/2+7s^2/4+O(s^3)$ and $z=3s/2+3s^2+O(s^3)$. For either shortest pair its direct middle overlap minus the product of its two overlaps is $3s^3+O(s^4)$. The split middle arc thus changes the additive logarithmic clock at cubic order even though its two leading normal chords are perpendicular.
+
+### Native one-join comparators in the same signed orbit
+
+In either displayed mount, the two internal stations of the original route are the only admissible waypoints of a two-leg native right join with the same endpoints. Any short candidate must approach the common fixed quaternion, so the action taking its initial normal to the waypoint belongs to the 12-element tetrahedral stabilizer. The replay excludes the eight other nontrivial waypoints by their first nonzero right-defect coefficients, with the two endpoints excluded by positive leg length. Each admissible waypoint simply retains one interior station. Both legs of these comparators are original letters. The pairs are $(39,143)$ and $(55,15)$ on the comparable branch, and $(15,55)$ and $(770,210)$ on the thin branch.
+
+Their relative transport to the corresponding three-leg repair is the rotation of the omitted right triangle, up to conjugation by the shared arc. Either choice of waypoint gives the same rotation magnitude since the outer overlaps agree. If the omitted triangle has adjacent cosines $u,v$, this magnitude is $2\arctan\sqrt{(1-u)(1-v)/((1+u)(1+v))}$. On the comparable branch it is asymptotic to $e/(2\sqrt2)$, strictly above the continuous optimum $e\sqrt{9/16-3\sqrt2/8}$. On the thin branch it is asymptotic to $e^2/(4\sqrt2)$, compared with the continuous optimum $e^2/8$. The discrete constraint therefore increases the leading relative angle in both branches.
+
 ## Exact common-randomness native realization of the short RH Gram orbit
 
 `ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
