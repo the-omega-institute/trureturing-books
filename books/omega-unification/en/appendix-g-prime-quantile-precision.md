@@ -922,3 +922,36 @@ This also strengthens the arithmetic lower bound. The [nearby-cutoff estimate](#
 $$
 G\ge24c^2\kappa_*+8c\omega^3(e^{R/2}-1)\ge\frac{4\pi}{9}+\frac{1}{2\cdot3840^3}.
 $$
+
+### Weak limits of the prime-amplitude measures {#ou-zeta-all-height-measure-limits}
+
+Under the near-optimality hypothesis above, put
+$$
+\mu_r=\frac{c^2}{S(r)}\sum_p p^{-1/2}|F_r(\log p)|\,\delta_{\log p-A},
+\qquad
+d\nu_z(t)=e^{t/2}|R_z(B(z)-t)|\,dt.
+$$
+The measures $\mu_r$ are asymptotically tight. Their possible weak limits over all near-optimal sequences are exactly the weak limits of $\nu_z$ along sequences of real-output controls with $e^{B(z)/2}J(R_z)\to G$. Every such limit has mass $G$ and unbounded support to the right. Weak convergence is tested against bounded continuous functions on $\mathbb R$.
+
+Fix $R\ge1$, put $\omega=e^{-R/6}$, and apply the [positivity repair](#ou-zeta-all-height-effective) at $a=A+R$. Let $\mu'_r$ use the repaired law and the same center $A$. For nonnegative compactly supported Lipschitz $f$, write $f_d(t)=\sup_{|s-t|\le d}f(s)$. The repair gives
+$$
+\int f\,d\mu'_r\le e^{480\omega}\int f_{445\omega}\,d\mu_r+o(1).
+$$
+Indeed, insert $f(u-A)$ in the repaired prime integral. Its bounded Lipschitz norm preserves the $o(S(r))$ Stieltjes error on the finite strip. The low-frequency additive correction misses its support for small $r$. The substitution $u=q(v+t)$ after the convolution triangle bound moves frequencies by at most $444\omega+o(1)$, so the test is bounded by $f_{445\omega}(v-A)$. The weight ratio and normalization give at most $e^{480\omega}(1+o(1))$. The expanded test has the same Lipschitz constant bound, and the reverse Stieltjes estimate applies. At each fixed $r$, the final Schwartz approximation converges coefficientwise on a finite common prime set. Choose its parameter so that the sum of the absolute differences of the normalized weights is $o(1)$.
+
+Take a subsequence with $\mu_r$ converging vaguely to $\mu$. At each fixed $R$, extract a further subsequence of the repaired laws. The bounded-shift profile theorem gives a limiting cutoff shift $\delta_R\in[0,R+480\omega]$ and control energy $B(z_R)\le\delta_R$. The repaired measures converge weakly to $\eta_R$ with density $e^{t/2}|R_{z_R}(\delta_R-t)|$. The local uniform Fourier-profile limit and the Stieltjes approximation give convergence on compact tests. The polynomial envelope against the exponential weight and the negligible primes below half the actual cutoff give total mass convergence. Write $\varepsilon_R=480\omega$, $m_R=\eta_R(\mathbb R)=e^{\delta_R/2}J(R_{z_R})\ge G$.
+
+The test comparison passes to the subsequence limits. Increasing compact cutoffs to one gives $G\le m_R\le e^{\varepsilon_R}\mu(\mathbb R)$. Since $\mu_r(\mathbb R)\to G$, one also has $\mu(\mathbb R)\le G$. Sending $R\to\infty$ gives equality. If tightness failed, a subsequence would retain a fixed positive mass outside increasing compact intervals. Any vague limit of that subsequence would have mass strictly below $G$, by testing against compact cutoffs. This proves tightness.
+
+For a compact Lipschitz test $0\le f\le1$, apply the comparison to $1-f$ by multiplying it by increasing compact Lipschitz cutoffs and using monotone convergence. Thus
+$$
+G-e^{\varepsilon_R}\mu((1-f)_{445\omega})
+\le\eta_R(f)\le e^{\varepsilon_R}\mu(f_{445\omega}).
+$$
+The envelopes converge uniformly to the original tests. Along with $m_R\to G$, this gives $\eta_R\to\mu$ weakly. Let $s_R=\delta_R-B(z_R)$. The energy-centered law satisfies
+$$
+G\le\nu_{z_R}(\mathbb R)=e^{-s_R/2}m_R\le e^{\varepsilon_R-s_R/2}G.
+$$
+Since $G>0$, $0\le s_R\le2\varepsilon_R\to0$. For the translation $\tau_s(t)=t+s$, one has $\eta_R=e^{s_R/2}(\tau_{s_R})_*\nu_{z_R}$. On tests of absolute bound one and Lipschitz constant at most one the difference of their integrals is at most $m_R(1-e^{-s_R/2}+s_R)$, which tends to zero. Hence $\nu_{z_R}$ converges weakly to $\mu$, with its mass tending to $G$.
+
+Conversely, each fixed pair $z$ has a bounded-shift recovery at $\delta=B(z)$ with exact moment $r$. Its measures converge weakly to $\nu_z$ by the same local convergence and polynomial envelope. Its normalized all-height cost converges to $2\nu_z(\mathbb R)/(\pi c^2)$. For any weakly convergent sequence of profiles with masses tending to $G$, choose decreasing $r_n\to0$ so that both the cost error and the bounded-Lipschitz distance from the corresponding profile are at most $1/n$. This realizes the prescribed weak limit by a near-optimal sequence. The right-support assertion follows by testing against a compact continuous function above each threshold that equals one on the [finite interval](#ou-zeta-all-height-positive-tail).
