@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2d8dc96be27f2d23d1b9ce4390902e37ceee891c",
-  "pinned_at": "2026-12-11T00:33:30Z",
+  "commit": "ea34047515347b2bc7ccdbeba931d9dfad0306e0",
+  "pinned_at": "2026-12-11T02:07:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -18939,7 +18939,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CoarseMassRegion.coarse_region_iff",
       "kind": "theorem",
-      "statement_id": "sha256:a5f65b0fd0b0deaaecec4a08863d4d693b5e397ee3851f6cec10664168589ec6",
+      "statement_id": "sha256:0ee5f967505a2757722b38491f3685b4b7062616eae12be13e0130dbd3976aa3",
       "line": 263,
       "signature": "theorem coarse_region_iff (x y z : ℝ) : (∃ ρ : StateMatrix, ρ.PosSemidef ∧ ρ.trace = 1 ∧ coarseMass ρ = ![x,y,z]) ↔ 0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z ∧ x+y+z=1 ∧ z^2 ≤ 4*x*y",
       "axioms": [
@@ -19189,6 +19189,19 @@
       "statement_id": "sha256:6bbff17b6f3a47e0b6091583a0b82be17e6ec1bbab8c5b9831263aab43735658",
       "line": 205,
       "signature": "theorem local_trace_distance_bound (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (δ : ℝ) (small : δ ≤ 1/1000000) (nearby : ∀ k : Slot, |addressMass ρ k - ![(7/48 : ℝ),5/48,1/12,1/6,5/24,7/24] k| ≤ δ) : ∃ P : StateMatrix, P.PosSemidef ∧ P.trace = 1 ∧ P*P=P ∧ traceNorm (ρ-P)/2 ≤ 600*Real.sqrt δ ∧ ∀ Q : StateMatrix, Q.PosSemidef → Q.trace = 1 → Q*Q=Q → traceNorm (ρ-P)/2 ≤ traceNorm (ρ-Q)/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassPureCorners.pure_concentrated_readings_iff": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassPureCorners",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassPureCorners.pure_concentrated_readings_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:42bd5d223a5eec063c33f79e4f46a7dbf6a1e122e537ade20c359276dbf5b98a",
+      "line": 229,
+      "signature": "theorem pure_concentrated_readings_iff (x y z β γ : ℝ) (x0 : 0 < x) (y0 : 0 < y) (total : x+y+z=1) : (∃ u : Address → ℂ, (∑ i, Complex.normSq (u i)) = 1 ∧ coarseMass (rankOneDensity u) 0 = x ∧ coarseMass (rankOneDensity u) 1 = y ∧ coarseMass (rankOneDensity u) 2 = z ∧ addressMass (rankOneDensity u) 0 = x ∧ addressMass (rankOneDensity u) 2 = y*β ∧ addressMass (rankOneDensity u) 4 = z*γ) ↔ z = 2 * Real.sqrt (x*y) ∧ γ ∈ Set.Icc 0 1 ∧ γ^2+(1-γ)^2/3 ≤ β ∧ β ≤ γ^2+(1-γ)^2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -38810,14 +38823,9 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16",
       "kind": "theorem",
-      "statement_id": "sha256:4ac70fb10c49218e59551d528954951159128045acaec21fcc9f0484a70f74e9",
-      "line": 604,
-      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:5a5aca53a3d9b282eafb2a5f3f9b659918223fd082a752c6d498e439b0de367a",
+      "line": 626,
+      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)"
     },
     "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
