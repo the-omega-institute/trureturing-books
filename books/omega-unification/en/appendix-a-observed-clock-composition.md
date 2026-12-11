@@ -386,3 +386,266 @@ $$
 \boxed{\displaystyle\lim\mathcal E_T(\mu_2-\mu_3)=\frac{1-\operatorname{sinc}(\beta\tau)}4.}
 $$
 If $T\epsilon^4\to\infty$, the actual inner radius has scaled distance tending to infinity from every triple radius and from zero. The residual at the fixed common outer radius together with the three other triple radial masses has energy tending to $1/8$: its two intra-cluster terms cancel for every $Tb_c$, including unbounded $Tb_c$, and all inter-cluster terms vanish. The independent self energy of the actual pair's inner radius is $1/8$. Hence the fixed-split limit is $1/4$. The actual matched geometric split is thus resolved already at the fourth-order scale $T\asymp\epsilon^{-4}$, while the best unrestricted split can keep the middle-duration distortion small until the sixth-order scale $T\asymp\epsilon^{-6}$. These conclusions use the explicit continuous geometric equivalence and the independent signed-clock preparation with the RH actual-zero input.
+
+## Uniform fourth-order drift and arbitrarily thin rolled matches {#ou-induced-shape-drift-and-thinner-matches}
+
+`MODEL / ARGUED / CERT` The preceding fourth-order matched-split drift has a fixed strictly positive coefficient $\Delta$ on the entire horizontal-first waist branch $0<a<1-1/\sqrt2$. At two interior shape parameters the leading axial-skew coefficient vanishes. These zeros allow the middle normal arc to become arbitrarily thin while retaining positive arc length and exact geometrical equivalence with the two-leg route.
+
+### Uniform sign of the clock displacement
+
+Use the constants of the preceding drift calculation, and write $t=v/u=\tan\alpha$, $q=2c_2/c_1=4+2\sqrt2$. Direct substitution of $Z=u(a+t)$, $H=u(1-at)$ and $u^2=1/(1+t^2)$ into the formula for $\Delta$ gives
+$$
+\frac{24\Delta}{a c_1u^4}=Q(a,t),
+$$
+where
+$$
+\begin{aligned}
+Q(a,t)={}&-(q+t^2+2)a^4-2t(q+t^2+2)a^3\\
+&+((q+3)t^2-q+1)a^2+((q-1)t^2-q-3)ta\\
+&+(q+2)t^2+1.
+\end{aligned}
+$$
+For every allowed $a$, the simple length root has $1/5<t<1/2$. Indeed it satisfies $B-a=t(A+1)$ with $A=\sqrt{1+C/(1+t^2)}$, $B=\sqrt{1+Ct^2/(1+t^2)}$, $C=5+4\sqrt2$. At $t=1/5$, $B>1.18$ and $A<3.36$, so $B-a>.88>.872>t(A+1)$ because $a<.3$. The length-root function $u/(A+1)-v/(B-a)$ is strictly decreasing in $\alpha$ and strictly decreasing in $a$. At $a=0$ its root has $v<1/3$ by the earlier endpoint-skew calculation, giving $t<1/\sqrt8<1/2$ for all positive $a$.
+
+Every coefficient of positive powers of $a$ in $Q$ is negative for $6<q<7$, $1/5\le t\le1/2$. Thus $Q(a,t)>Q(3/10,t)$. Also
+$$
+\partial_tQ(3/10,t)=\frac{(4500q-5310)t^2+(10900q+22619)t-1770q-5040}{5000}.
+$$
+Dropping the positive quadratic term and using $t\ge1/5$ gives $\partial_tQ(3/10,t)\ge.082q-.10324>0$. Therefore
+$$
+Q(a,t)>Q(3/10,1/5)=\frac{239961-30725q}{250000}>\frac{12443}{125000}.
+$$
+In particular
+$$
+\boxed{\displaystyle \Delta>\frac{a c_1u^4}{24}\frac{12443}{125000}>0.}
+$$
+The horizontal-first matching branch cannot eliminate the fourth-order split coefficient by varying a fixed shape within the allowed interval. Its coefficient $p_2=-2\Delta/(1-a^2)$ is strictly negative everywhere. This conclusion concerns the leading coefficient at each interior shape and also applies along a shape curve converging to any such shape.
+
+### Two axial-coefficient zeros
+
+Let $D_t=1+t^2$. The length-root relation explicitly parametrizes shape by
+$$
+a(t)=B-t(1+A),\qquad A=\sqrt{1+C/D_t},\quad B=\sqrt{1+Ct^2/D_t}.
+$$
+The signed leading axial-skew coefficient of the pair is, up to the orientation sign and nonzero geometric prefactors, $F_1-F_2$ from the endpoint-roll construction. That difference has the exact form
+$$
+F_1-F_2=\frac{c_1u}{2D_t}W(t),\qquad
+W(t)=2a(t)^3D_t-(t-a(t))\bigl[q(a(t)+t)^2-1+2a(t)t+a(t)^2\bigr].
+$$
+The provided Arb replay verifies by outward-rounded 160-bit interval arithmetic on the 150 closed cells $[j/1000,(j+1)/1000]$, $200\le j<350$, that $a'(t)<-1.9$ and $W''(t)>19$. The endpoints $a(1/5)>1-1/\sqrt2$ and $a(7/20)<0$ enclose the whole allowed shape interval. For reproducibility, put $a_1=a'$, $a_2=a''$, $p=t-a$, $M=q(a+t)^2-1+2at+a^2$. The derivative formulas used in the replay are
+$$
+\begin{aligned}
+A'&=-Ct/(D_t^2A),& B'&=Ct/(D_t^2B),\\
+A''&=-C/(D_t^2A)+4Ct^2/(D_t^3A)+CtA'/(D_t^2A^2),\\
+B''&=C/(D_t^2B)-4Ct^2/(D_t^3B)-CtB'/(D_t^2B^2),\\
+a_1&=B'-1-A-tA',&a_2&=B''-2A'-tA'',\\
+M'&=2q(a+t)(a_1+1)+2a_1t+2a+2aa_1,\\
+M''&=2q((a_1+1)^2+(a+t)a_2)+2a_2t+4a_1+2a_1^2+2aa_2,\\
+W''&=12aa_1^2D_t+6a^2a_2D_t+24a^2a_1t+4a^3+a_2M-2(1-a_1)M'-pM''.
+\end{aligned}
+$$
+The same replay certifies opposite endpoint signs, first positive to negative and then negative to positive, on the following two rational intervals for $t$:
+$$
+\begin{aligned}
+&(0.2441113377985499137548,\ 0.2441113377985499137549),\\
+&(0.3109840817851992589415,\ 0.3109840817851992589416).
+\end{aligned}
+$$
+Both brackets have their shape images strictly in the allowed interval. Strict convexity gives at most two zeros on the entire certified interval, and the two sign changes give exactly two. Each zero is simple, since the derivative of a strictly convex function with a negative value between two roots is strictly negative at the left root and strictly positive at the right root. The corresponding shape parameters are approximately $0.2087954914069716286$ and $0.0636974422724251969$. The leading signed axial-skew coefficient has a simple zero at each shape, because $a'(t)$ and the remaining geometric prefactors are nonzero.
+
+### Prescribing an arbitrarily thin positive middle leg
+
+The analytic implicit matching construction for rightness, principal angle and physical length extends in $a$ near either of these interior shapes. In the two routes whose forward joins are right in both metrics, the signed axial skews have the forms from the endpoint-roll theorem
+$$
+\chi_3=\epsilon^2 b\,\mathcal A(\epsilon,b,a),\qquad
+\chi_2=\epsilon^4\mathcal B(\epsilon,b,a),
+$$
+where $\mathcal A(0,0,a)=a/(2\sqrt{1+a^2})>0$, and $\mathcal B(0,0,a)$ has the two simple shape zeros just proved. Choose one bearing orientation locally near either zero. The equation
+$$
+\mathcal B(\epsilon,\epsilon^2s,a)-s\mathcal A(\epsilon,\epsilon^2s,a)=0
+$$
+has nonzero shape derivative at $(\epsilon,s,a)=(0,0,a_*)$. The analytic implicit function theorem gives a shape $a=a(\epsilon,s)$ near $a_*$. For every sufficiently small positive $\epsilon,s$, the triple middle coefficient is exactly $b=\epsilon^2s>0$ and the signed axial skews coincide. The three earlier exact matching equations remain valid. Thus endpoints, physical length, reset clock and full endpoint-rolled transport all coincide between the two-leg and three-leg routes. The middle normal arc has length $\epsilon^3s$ and its physical waist arc has length $r\epsilon^3s$.
+
+In particular setting $s=\epsilon^m$ for any integer $m\ge1$ gives an analytic shape curve with strictly positive middle arc of order $\epsilon^{m+3}$. The two-parameter construction also allows any sufficiently small positive choice $s(\epsilon)\to0$, including one that decays faster than all powers of $\epsilon$. The leading fourth-order clock drift persists with coefficient evaluated at $a_*$ since $b=o(\epsilon^2)$ and $a\to a_*$. This yields exact equivalence under the declared endpoint-rolled geometry at arbitrarily thin scales, together with a strictly nonvanishing leading drift for the independent signed-clock projection.
+
+### The horizontal short leg at the end of the pair
+
+The other order of the same leading leg lengths gives an additional local matching branch. Place the long displacement $ZK+HJ-U$ first and the short horizontal displacement $U=jJ+kE_2$ second. The two round angles remain constrained by the common normal product, using the short angle $\epsilon p$ near $\epsilon a$ as the free parameter. The leading rightness equation has the same transverse bearing derivative, the limiting trace has the same nonzero short-angle derivative, and the leading physical length function is unchanged by reversing these two displacements. The analytic three-variable implicit function theorem therefore gives exact physical length, normal reset and principal angle matching with both right joins as before.
+
+The actual-minus-round skew norm correction at order four changes because the short horizontal segment now has midpoint latitude $v$. Its force coefficient is $F_l=-c_1a^2v$. The unit pair area axis is the negative of the preceding pair axis. Its projection against the long forward correction still vanishes, and the short and closing projections are $-c_1a^3vZ/12$ and $-aZF_c/12$. Consequently
+$$
+\Delta_l=\frac{-c_1a^3vZ+avF_m-uF_p+(H-aZ)F_c}{12},\qquad
+\frac{24\Delta_l}{a c_1u^4}=Q_l(a,t),
+$$
+where
+$$
+\begin{aligned}
+Q_l(a,t)={}&(q-t^2)a^4+2t(q-t^2)a^3+((q+1)t^2-q-1)a^2\\
+&-t((3q+5)t^2+q+3)a-2qt^4+(q+4)t^2+1.
+\end{aligned}
+$$
+The length root has the stronger bound $t<7/20$: at this endpoint and $a=0$, $B<1.48$ and $A>3.23$ give $B<t(A+1)$, and increasing $a$ lowers the root. On the rectangle $0\le a\le3/10$, $1/5\le t\le7/20$, $6\le q\le7$, the derivative of $Q_l$ in $a$ is strictly negative. The potentially positive terms $a(q-t^2)(4a^2+6ta)$ are dominated by $2a(q+1)(1-t^2)$ because $7(.36+.63)<14(1-.1225)$, and the remaining linear-in-$a$ coefficient in $Q_l$ is negative. Write $R(t)=Q_l(3/10,t)$. Then $R'''(t)=-3(16qt+9q/5+777/250)<0$, so $R'$ is concave. Its two endpoint values are $(450q+13657)/25000$ and $(277247-31350q)/200000$, both positive. Thus $R$ is increasing and
+$$
+Q_l(a,t)>R(1/5)=\frac{220211-24475q}{250000}>\frac{24443}{125000}.
+$$
+The short normal angle scale again drifts by $p-a=-2\Delta_l\epsilon^2/(1-a^2)+O(\epsilon^3)$, with strictly negative coefficient. The fourth-order signed-clock displacement follows exactly as for the horizontal-first branch.
+
+The leading pair axial skew in the horizontal-last branch is proportional to $F_2-F_l$. Its numerator in the same parametrization, up to the positive factor $c_1u/(2D_t)$, is
+$$
+W_l(t)=2a(t)^2tD_t+(t-a(t))M(t).
+$$
+In terms of the derivative formulas above,
+$$
+W_l''=4(a_1^2+aa_2)tD_t+8aa_1(1+3t^2)+12a^2t-a_2M+2(1-a_1)M'+(t-a)M''.
+$$
+The same Arb replay verifies $-113<W_l''<-14$ on all 150 closed cells. It certifies endpoint signs negative to positive and positive to negative, respectively, on the brackets
+$$
+\begin{aligned}
+&(0.22161391637928522863645,\ 0.22161391637928522863646),\\
+&(0.31279942393580800274649,\ 0.31279942393580800274650).
+\end{aligned}
+$$
+The strict concavity and sign changes prove exactly two simple roots, at shape parameters approximately $0.2624068395819612818574$ and $0.0600117312423470709000$. The two-parameter implicit construction prescribing $b=\epsilon^2s$ applies at both roots. Away from the roots a reflected bearing can instead choose the positive nonzero axial coefficient and give the original cubic-middle construction. Thus both placements of the shorter horizontal leg support exact rolled equivalence with arbitrarily thin positive middle arc under shape adjustment, and both retain strictly signed fourth-order clock drift throughout the declared shape interval.
+
+## Exact geometric and nontrivial signed-clock equivalence on a singular shape branch {#ou-induced-singular-exact-clock-split}
+
+`MODEL / ARGUED` The continuous induced-geodesic matching problem admits a branch with exact equality of the short normal angle of the pair and the first outer normal angle of the triple, as well as equality of their signed axial transport components. This yields identical endpoints, physical lengths, normal reset clocks, full endpoint-rolled transport and a nontrivial complete signed-clock law with suitably correlated native gates. All forward legs are strictly positive and their one or two successive joins are right for both metrics. The construction uses the same reflection waist and horizontal-first pair branch as the preceding matching theorems, with a shape tending to zero.
+
+Let $\epsilon>0$, and write the triple angle scales $a=\epsilon A_*$, $b=\epsilon^2 B_*$ provisionally, with $A_*,B_*$ to be adjusted as functions of $\epsilon$. The three successive normal angles are thus $\epsilon a,\epsilon b,\epsilon$. Impose the pair short-angle scale $p=a$ exactly, so its short normal angle is $\epsilon a$ and its other angle $q$ satisfies $\cos q=\cos(\epsilon b)\cos\epsilon$. Use the earlier angular bearing coordinate for the intermediate pair vertex, and the same meridian axis $K=\cos\alpha V+\sin\alpha E_3$.
+
+### Analytic extension through the vanishing shape
+
+The bearing construction remains analytic when $p=a\to0$. Indeed the endpoint direction is the normalized chord after dividing its numerator and norm by $\epsilon$, with the divided norm tending to one at $a=b=0$. The short-leg unit direction $e$ has chord component $\sin(\epsilon a)\cos q/\sqrt{1-H_0^2}$, where $H_0$ is the common endpoint inner product. The divided expression extends analytically and tends to zero at $a=b=0$. The transverse bearing circle therefore admits an analytic chart through $e=\pm E_2$, as the limiting endpoint direction is $E_3$.
+
+The short physical velocity is divisible analytically by $\epsilon a$, and the long velocity by $\epsilon$, by the inverse exponential construction at coincident endpoints. Divide the exact pair rightness equation by $r^2\epsilon^2 a$, with $r=D-1/2$, $D=1/\sqrt2$. Its limit at $a=b=\epsilon=0$ is $C(K\cdot e)(K\cdot E_3)$ where $C=5+4\sqrt2$. The normal rightness holds exactly, and the two metric inner products differ at the waist by this meridional term. At $e=\pm E_2$ the transverse bearing derivative is nonzero because both $\cos\alpha$ and $\sin\alpha$ are positive at the length root below. Hence solve the divided rightness equation analytically for the bearing as a function of $(\epsilon,a,b,\alpha)$ or, after substitution, $(\epsilon,A_*,B_*,\alpha)$.
+
+For the length equation the difference of signed analytic forward lengths divided by $r\epsilon$ is analytic in $(\epsilon,a,b,\alpha)$ near the limiting bearing. The short legs use their signed analytic factors $\epsilon a$, $\epsilon b$, and the long legs use $\epsilon$; the leading length coefficients are positive in the constructed positive branch. At $a=b=0$ the two routes consist of the same long geodesic, so this divided difference vanishes identically there for every small $\epsilon,\alpha$. Thus it belongs to the analytic ideal generated by $a,b$. Upon substituting $a=\epsilon A_*$, $b=\epsilon^2B_*$ we may divide once further by $\epsilon$. The leading value of the resulting length equation is
+$$
+A_*\,\mathcal L(\alpha),\qquad \mathcal L(\alpha)=1-A_1+\frac{Cuv}{B_1},
+\quad u=\cos\alpha,\ v=\sin\alpha,\ A_1=\sqrt{1+Cu^2},\ B_1=\sqrt{1+Cv^2}.
+$$
+This follows by differentiating the previous leading normalized length expression $1$-scale long leg and horizontal short leg at $a=b=0$ with $p=a$. Equivalently $\mathcal L=-Cu\,[u/(A_1+1)-v/B_1]$. The bracket has the simple root $\alpha_0\in(0,\pi/4)$ already established at $a=0$, with $v_0:=\sin\alpha_0<1/3$. The limiting length derivative in $\alpha$ is therefore nonzero for $A_*>0$.
+
+### Exact trace and axial matching after rescaling
+
+Use the analytic skew vector of the orthogonal closed transport in a common analytic frame. Write the round and physical skew vectors of route $j=2,3$ as
+$$
+\mathbf s_{j,R}=\epsilon^2\mathbf U_j,\qquad
+\mathbf s_{j,P}=\epsilon^2\mathbf U_j+\epsilon^4\mathbf V_j.
+$$
+These functions are analytic also for $a=b=0$, by the previous geodesic comparison and connection estimate. Both $\mathbf U_j,\mathbf V_j$ vanish identically at $a=b=0$: each closed route there is a geodesic followed by its reverse. Consequently these functions belong to the ideal generated by $a,b$, and after substitution each has a factor $\epsilon$ with leading coefficient proportional to $A_*$. The pair functions are in fact divisible by $a$, since the pair collapses to one forward geodesic and its return at $a=0$ for every $b$.
+
+Consider the squared norm gap of the skew vectors, physical pair minus triple. The round gap vanishes identically at $b=0,p=a$, since their round right-triangle legs are then identical. It is even in $b$ (reflection for the triple and the round leg formula for the pair), and is divisible by $\epsilon^4$. From the leading round area formula the quotient by $\epsilon^4b^2$ has limiting value $-1/4$ at $a=b=\epsilon=0$: the pair squared leading area is $a^2(1+b^2)/4$, whereas the triple's is $(a^2+a^2b^2+b^2)/4$. Thus the scaled round gap divided by $\epsilon^8$ tends to $-B_*^2/4$.
+
+For the physical correction the cross term is $2\epsilon^6(\mathbf U_2\cdot\mathbf V_2-\mathbf U_3\cdot\mathbf V_3)$, and the remaining squared term is $\epsilon^8(|\mathbf V_2|^2-|\mathbf V_3|^2)$. On the fixed-shape horizontal branch at $b=0$, the former dot-product difference has leading coefficient $(a/2)\Delta(a)$, by the preceding area-variation norm computation. In taking the linear vanishing factors of $\mathbf U_j,\mathbf V_j$ at $a=b=0$ this uses only the limiting horizontal bearing $\pm E_2$ and $\alpha_0$. The analytic corrections from bearing variations do not change those linear factors, because the vectors vanish at $a=b=0$ for every bearing. By the uniform-sign polynomial in the preceding theorem,
+$$
+\delta_0:=\lim_{a\downarrow0}\frac{\Delta(a)}a
+=\frac{c_1u_0^4}{24}\bigl((q_0+2)t_0^2+1\bigr)>0,
+\qquad t_0=v_0/u_0,\quad q_0=2c_2/c_1.
+$$
+It follows that the full physical squared norm gap divided by $\epsilon^8$ extends analytically after substitution, with limiting value at the horizontal bearing and length root equal to
+$$
+A_*^2\delta_0-B_*^2/4.
+$$
+In particular no term from the fixed-shape norm remainder is lost at the vanishing shape, since the squared skew vectors and their differences have the analytic factors just proved.
+
+For the signed axial skew, let $\chi_j$ be its projection onto the common endpoint chord direction. The round pair projection vanishes, and its physical correction is divisible by $\epsilon^4a$. The preceding horizontal-first coefficient, evaluated as $a\to0$ and choosing the appropriate reflected bearing, gives
+$$
+g_0=\lim_{a\downarrow0}\frac{\mathcal B(0,0,a)}a
+=\frac{u_0v_0(c_1u_0^2-2c_2v_0^2)}{24}>0.
+$$
+The sign follows from $v_0<1/3$ and $2c_2/c_1<8$. Thus $\chi_2/\epsilon^5\to A_*g_0$. The round triple axial formula gives $\chi_{3,R}/\epsilon^5\to A_*B_*/2$. Its physical-versus-round correction is divisible by $\epsilon^4b$ by reflection at $b=0$, so is $O(\epsilon^6)$ after substitution. Hence the analytic divided axial equation, triple minus pair, has limiting value $A_*(B_*/2-g_0)$.
+
+The limiting rightness and length equations have the simple bearing and $\alpha_0$ roots above. The remaining two limiting equations have the strictly positive solution
+$$
+\boxed{\displaystyle B_0=2g_0,\qquad A_0=\frac{g_0}{\sqrt{\delta_0}}.}
+$$
+At the solution their derivative in $(B_*,A_*)$ is nonsingular: the axial equation has $B_*$ derivative $A_0/2$ and zero $A_*$ derivative, and the squared norm equation has $A_*$ derivative $2A_0\delta_0$. The rightness and length equations at their leading roots have zero derivatives in the two scale amplitudes. After eliminating bearing and length, the resulting full Jacobian is nonsingular. The analytic implicit function theorem therefore gives $A_*(\epsilon),B_*(\epsilon)$ tending to $A_0,B_0$ and exact rightness, length, trace and axial equations for sufficiently small positive $\epsilon$.
+
+Numerically $\alpha_0\approx0.33058092692749$, $\delta_0\approx0.04809927478899$, $g_0\approx0.00158473449335$, so $A_0\approx0.00722582179502$, $B_0\approx0.00316946898671$. These values are diagnostics of the analytic positive solution. The short outer normal angle is $\epsilon^2 A_*(\epsilon)$, the middle normal angle is $\epsilon^3 B_*(\epsilon)$, and the long normal angle is $\epsilon$. Equality of small positive skew norms gives equality of the principal angles, and equality of signed axial skew gives equality of the full registered Spin returns after suitable rotations of their mounting frames about the common endpoint chord. The common endpoint and normal product give identical reset clock, while physical length equality gives identical time and proper time at any common constant subluminal speed.
+
+The provided shooting replay solves the four divided equations using the actual induced metric and Gauss transport. At $\epsilon=0.08$ it finds $A_*=0.00494483365$, $B_*=0.00219058721$, relative roll $87.9767469$ degrees. At $\epsilon=0.03$ it finds $A_*=0.00636574521$, $B_*=0.00280240291$, relative roll $89.2470294$ degrees. Both scale amplitudes stay positive and approach the analytic limits. The maximum absolute residual in the four divided equations is about $1.1\cdot10^{-13}$ across these two computations. The solver divides out additional short-leg factors when forming its numerical residual so that the zero-length degeneracy cannot satisfy the test.
+
+### Relative observation roll and fixed-frame gap
+
+Let $\beta_{\rm roll}(\epsilon)$ denote the least relative roll about the endpoint chord that aligns the two returns. In the bearing selected for positive axial matching,
+$$
+\boxed{\displaystyle
+\beta_{\rm roll}(\epsilon)=\frac\pi2-\left(\frac{B_0}{A_0}-A_0t_0\right)\epsilon+O(\epsilon^2),\qquad
+\|F_3-F_2\|_{\rm op}=\frac{A_0}{\sqrt2}\epsilon^3+O(\epsilon^4).}
+$$
+To see the first expansion, identify the round start tangent space with that at $N_1$ by transport along the first triple leg. In coordinates $(V,E_2,E_3)$ the common unit chord has expansion $n=E_3+aV+O(\epsilon^2)$. In fact its exact unnormalized components are $(\sin(\epsilon a)\cos(\epsilon b)\cos\epsilon,\cos\epsilon\sin(\epsilon b),\sin\epsilon)$. The short unit bearing $e$ satisfies $e\cdot n=\sin(\epsilon a)\cos q/\sqrt{1-H_0^2}=a+O(\epsilon^3)$. The positive matching orientation has $e\to E_2$.
+
+The physical rightness implies $K\cdot e=O(\epsilon^2)$. In a waist chart the Christoffel arrays are $O(\epsilon)$, and on an individual chord of length $\ell$ the physical and round affine end velocities differ by $O(\epsilon\ell^2)$, by the bounded boundary-value acceleration estimate. Thus the corresponding unit tangents differ by $O(\epsilon\ell)\le O(\epsilon^2)$ even when the short leg has length of order $\epsilon^2$. At the pair join the scaled metric and meridian direction differ from their waist values by $O(\epsilon^2)$ in the transported frame. Exact round orthogonality therefore leaves $C(K\cdot e)(K\cdot E_3)=O(\epsilon^2)$, since the long tangent tends to $E_3$. With $K\cdot E_3\to v_0>0$ and the chord condition, one obtains
+$$
+e=E_2+aE_3-at_0V+O(\epsilon^2).
+$$
+The oriented round pair axis is parallel to $e\times n$, giving $\widehat n_2=V-aE_3+at_0E_2+O(\epsilon^2)$. For the triple, split the round return along the diagonal $N_1N_3$. The triangle with the first outer and long directions has axis $-E_2+O(\epsilon^2)$ and angle $\epsilon^2a/2(1+O(\epsilon^2))$. The triangle with middle and long directions has axis $V$ and angle $\epsilon^2b/2(1+O(\epsilon^2))$. Transporting to the common start frame and composing these small rotations gives $\widehat n_3=-E_2+(b/a)V+O(\epsilon^2)$. The physical-minus-round skew corrections are $O(\epsilon^4(a+b))=O(\epsilon^5)$ by the analytic factors above. Division by the positive common leading magnitude $\Theta(\epsilon^3)$ changes the axes only by $O(\epsilon^2)$. The common axial component of the actual unit axes is $O(\epsilon^2)$, so their transverse unit direction dot product is $b/a-at_0+O(\epsilon^2)$. This proves the roll formula. The linear coefficient is approximately $0.43615$ radians per unit $\epsilon$.
+
+The common axis angle is $A_0\epsilon^3/2+O(\epsilon^4)$, giving positive Spin scalar $w$ and imaginary radius $\sigma=A_0\epsilon^3/4+O(\epsilon^4)$. For two rolls of that angle the operator gap is $2\sqrt{1-M^2}$ with $M=w^2+\sigma^2\widehat n_2\cdot\widehat n_3$. Their dot product tends to zero, giving the stated fixed-frame gap. More generally allowing each mounting a roll of magnitude at most $\delta$ leaves residual azimuth $\beta_\delta=\max(\beta_{\rm roll}(\epsilon)-2\delta,0)$. If the common axial unit component is $h$, the exact best operator gap is $2\sqrt{1-M_\delta^2}$ for $M_\delta=1-\sigma^2(1-h^2)(1-\cos\beta_\delta)$. Exact registered equivalence is possible when $\delta\ge\beta_{\rm roll}(\epsilon)/2$, tending to $\pi/4$ for each independently rolled observer.
+
+### A common nontrivial native signed-clock law
+
+For the logarithmic reset durations let the triple have $a_c,b_c,d_c$ and the pair $A_c,B_c$. Because the pair short normal angle is exactly the triple first outer angle and the normal overlap products agree, one has the exact relations
+$$
+A_c=a_c>0,\qquad B_c=b_c+d_c>0.
+$$
+In the native independently prepared sign gates, allow the first join of the triple and the join of the pair to have any common opposite-sign probability $\beta\in(0,1]$. Choose the second join of the triple aligned with probability one. These choices are realized by mixing the prescribed aligned and opposite native trigrams. With the common fair overall sign, both routes then have exactly the same nontrivial signed increment law
+$$
+(1-\beta)U_S+\beta U_{S-2a_c},\qquad S=a_c+b_c+d_c.
+$$
+Thus their complete signed-clock characteristic functions, all actual-zero readings under the RH input and all prime mean readouts determined by this law are identical. The equivalence holds for the continuous induced-geodesic family in the declared endpoint-roll observation quotient and the independently mounted correlated native sign preparation. It provides exact two-route agreement even with a strictly positive opposite-sign probability and a strictly positive middle leg.
+
+## Physical-time prefix separation on the exact terminal-clock branch {#ou-induced-singular-prefix-clock}
+
+`MODEL / ARGUED` The singular induced-geodesic branch has identical terminal endpoint, physical duration, proper time, reset clock and registered rolled transport, and admits a common nontrivial correlated signed-clock law. An observer resolving the clock during the traversal at a common physical elapsed fraction has a different exact scale of discrimination. Use the common constant speed and define the partial reset at each point of a leg by $-\kappa\log$ of the normal overlap with that leg's starting point. Accumulate all completed leg resets. In the singular construction let $A_0,B_0$ denote its limiting short and middle angle amplitudes, $\alpha_0$ its limiting waist angle, $r=1/\sqrt2-1/2$ and $C=5+4\sqrt2$. Put $A_1=\sqrt{1+C\cos^2\alpha_0}$ and $B_1=\sqrt{1+C\sin^2\alpha_0}$.
+
+The two short normal angles are exactly equal, of order $\epsilon^2A_0$. The physical length of the pair's short leg is $rA_0\epsilon^2+O(\epsilon^3)$, because its leading direction is horizontal. The triple's first leg is instead $rA_0A_1\epsilon^2+O(\epsilon^3)$, and its middle has length $O(\epsilon^3)$. The common total length $L$ satisfies $L=rB_1\epsilon+O(\epsilon^2)$. Define $P_2$ to be the elapsed arclength at the pair's long-leg start and $P_3$ the elapsed arclength at the triple's long-leg start. Then
+$$
+P_2=rA_0\epsilon^2+O(\epsilon^3),\qquad P_3=rA_0A_1\epsilon^2+O(\epsilon^3).
+$$
+
+Let $C_i(f)$ be the positive prefix reset accumulation on route $i$ at its physical arclength $fL$, $0\le f\le1$. The uniform profile is
+$$
+\boxed{\displaystyle C_2(f)-C_3(f)=P_*\epsilon^3 f(1-f)+O(\epsilon^4),\qquad P_*=\frac{\kappa A_0(A_1-1)}{B_1}>0.}
+$$
+For proof, when both routes are on their long legs the fractions along those legs are $\lambda_i=(fL-P_i)/(L-P_i)$. Their difference is $(1-f)A_0(A_1-1)\epsilon/B_1+O(\epsilon^2)$, uniformly. The triple long normal angle is $\epsilon$ and the pair long normal angle is $\epsilon+O(\epsilon^5)$ by the exact common overlap product. In the waist chart the induced and round geodesic affine positions and velocities differ by $O(\epsilon^3)$ over each long interval, by the boundary-value estimate with Christoffel arrays $O(\epsilon)$ and velocity $O(\epsilon)$. Thus the partial angle from the long-leg start at fraction $\lambda_i$ is $\lambda_i\epsilon+O(\epsilon^3)$, uniformly including the endpoints. Its partial reset is $\kappa\epsilon^2\lambda_i^2/2+O(\epsilon^4)$. Both completed short resets are identical and the triple middle reset is $O(\epsilon^6)$. Subtracting gives the displayed profile. At elapsed fractions before both long legs are active, $f=O(\epsilon)$ and all prefix resets are $O(\epsilon^4)$, so the same expansion remains uniform. Equality at $f=1$ holds exactly by the terminal construction. Consequently
+$$
+\max_{0\le f\le1}|C_2(f)-C_3(f)|=P_*\epsilon^3/4+O(\epsilon^4).
+$$
+Numerically $P_*/\kappa\approx0.0111369905574$.
+
+There is also a finer profile at the two short-leg transition times. At physical arclength $s=rA_0\epsilon^2\tau$, uniformly on bounded $\tau\ge0$, the accumulations divided by $\kappa A_0^2\epsilon^4/2$ tend respectively to
+$$
+\min(\tau,1)^2+\frac{(\tau-1)_+^2}{B_1^2},\qquad
+\min(\tau/A_1,1)^2+\frac{(\tau-A_1)_+^2}{B_1^2}.
+$$
+The first terms follow from the constant leading short-leg metric factors, and the second from the leading long-leg factor $B_1$. The middle physical leg occupies width $O(\epsilon)$ in this scaled time and contributes $O(\epsilon^2)$ in the normalized reset, so does not affect the uniform profile. In the common nontrivial sign preparation let $U$ be the short-leg sign and $V$ the common sign of the remaining legs. The corresponding signed micro profiles multiply the first term by $U$ and the second by $V$. On the common long-leg domain the signed prefix difference is exactly $V(C_2-C_3)$, since the completed short reset amounts are identical. Hence the signed prefix difference has the same macro absolute maximum to leading order, independently of the allowed short-leg mismatch probability.
+
+### Actual-zero phase resolution at a common elapsed fraction
+
+Give both routes the same signed zero ordinate and the same coupled leg signs. Let the observation be the mean real difference-phase deficit $D_T(f)=1-\mathbb E \cos(\gamma[C^{\rm signed}_2(f)-C^{\rm signed}_3(f)])$ over positive actual zero ordinates $\gamma\le T$ with multiplicity and over the common sign preparation. On the long-leg domain the sign drops out of the cosine, and the lag is the positive-clock difference above. Under the actual-zero kernel approximation, for $T\to\infty$ and $T\epsilon^3\to\tau_0\in[0,\infty)$,
+$$
+\boxed{\displaystyle \lim\max_f D_T(f)=1-\min_{0\le x\le P_*\tau_0/4}\operatorname{sinc}x.}
+$$
+Indeed the macro profile is uniform in $f$, the micro lags are $O(\epsilon^4)$, and the scaled macro lag traverses the interval from zero to $P_*\tau_0/4$. The uniform counting-kernel estimate $K_T(t)=\operatorname{sinc}(Tt)+O(1/\log T+|t|+1/T)$ follows by integration by parts from Riemann–von Mangoldt for bounded small $|t|$. If $T\epsilon^3\to0$, the relative sharp law is
+$$
+\max_f D_T(f)\sim \frac{(TP_*\epsilon^3/4)^2}{6},
+$$
+by the uniform cosine Taylor expansion and the count-normalized second ordinate moment $\sim T^2/3$. The macro lag reaches its leading maximum at $f=1/2$, whereas early micro lags are negligible on this scale. For fixed finite nonempty zero lists the same formula holds with $T^2/3$ replaced by their actual mean $\gamma^2$.
+
+If $T\epsilon^3\to\infty$, the optimal deficit tends to $1+m$ where $m=-\min_{x\ge0}\operatorname{sinc}x$. The uniform kernel approximation bounds every comparison, including the early signed micro cases, by $1+m+o(1)$. On the interval from the midpoint to the terminal fraction the long-leg positive-clock difference is continuous, reaches a positive value of order $\epsilon^3$, and ends at zero. Some fraction therefore gives the lag $x_*/T$, with $x_*$ a global negative minimizer of sinc. This attains the matching lower bound. At the terminal fraction the exact coupled phase deficit is zero for every $T$. The cubic prefix resolution thus provides an additional physical-time observable even for the exact terminal signed-clock equivalence class.
+
+### Exact reset-time reparametrization and its physical distortion
+
+Each $C_i$ is strictly increasing on the traversal. For a positive short induced leg of round angular length $\ell$, use round normal coordinates $x(t)$ at its start, with affine parameter $0\le t\le1$ and endpoint log vector $E$ of length $\ell$. The induced Christoffel arrays in this chart are $O(\epsilon)$ since their difference from the round arrays vanishes at the waist chart center and the entire route lies at distance $O(\epsilon)$ from it. With velocity $O(\ell)$ this gives affine acceleration $O(\epsilon\ell^2)$. The common boundary values imply $x'(t)=E+O(\epsilon\ell^2)$ and $x(t)=tE+O(t\epsilon\ell^2)$. In particular $(|x(t)|^2)'=2t\ell^2(1+O(\epsilon\ell))>0$ when $t>0$. Hence normal angle and positive partial resets are strictly increasing on every leg, including legs of the two shrinking short scales.
+
+There is a unique increasing homeomorphism $h_f=C_3^{-1}\circ C_2$ of $[0,1]$ aligning the full positive accumulations. With common signs $U$ on the short legs and $V$ on the remaining legs the signed process is the function $U\min(C_i(f),a_c)+V(C_i(f)-a_c)_+$ of the positive clock value, where $a_c$ is the common short reset. Thus the two signed processes coincide pointwise under this same homeomorphism, and so do their phase processes for any common signed ordinate. The physical time distortion satisfies
+$$
+\boxed{\displaystyle \sup_f|h_f(f)-f|=\frac{A_0(A_1-1)}{B_1}\epsilon+O(\epsilon^2).}
+$$
+For a fixed elapsed fraction $f>0$ the more precise expansion is $h_f(f)-f=A_0(A_1-1)(1-f)\epsilon/B_1+O(\epsilon^2)$. To see the uniform assertion on the long-leg domain, the coordinate estimates just used give relative prefix resets $\kappa\ell^2\lambda^2/2\,(1+O(\epsilon^2))$ even for $\lambda$ close to zero. If the inverse map identifies two long-leg points, the exact completed resets give $|\lambda_3-\lambda_2|=O(\epsilon^2)$ by the squared fraction identity and $b_c=O(\epsilon^6)$, taking square roots for fractions near zero. Their arclength difference is
+$$
+s_3-s_2=(P_3-P_2)(1-\lambda_2)+O(\epsilon^3).
+$$
+Before the pair short reset is complete, the exact common short angle implies equal short-leg fractions up to relative $O(\epsilon^2)$, so the maximum difference there is at most $rA_0(A_1-1)\epsilon^2+O(\epsilon^3)$. In the interval of clock values corresponding to the triple middle leg, both routes progress by at most $O(\epsilon^3)$ physical arclength beyond their short-leg endpoints, by the small reset budget and the relative angle estimates. Hence the same upper bound holds throughout. At the common short reset value the arclength difference equals the two short physical length difference, attaining the leading constant. Dividing by the common length proves the boxed formula. In the short-time scale $s_2=rA_0\epsilon^2\tau$, the inverse profile is $s_3/(rA_0\epsilon^2)\to A_1\tau$ for $0\le\tau\le1$, and tends to $\tau+A_1-1$ for $\tau\ge1$ on bounded $\tau$ ranges, by the uniform micro clock profiles and their strictly increasing limiting inverses. Thus the entire signed clock process admits an exact common reset-time parameter, whose distortion of the shared physical-time parameter has a quantified strictly positive leading coefficient.

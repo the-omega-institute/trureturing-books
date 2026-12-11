@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7cd45e61833e69f1ff8925f8fc2d9ecdababe600",
-  "pinned_at": "2026-12-10T23:14:48Z",
+  "commit": "4b3f050356effa0deca103bc1775121976da1ef2",
+  "pinned_at": "2026-12-10T23:45:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1280,6 +1280,19 @@
       "statement_id": "sha256:ec41d34b01d53672c692c95c6441de93c23168203719e1268396fee34fdb8a47",
       "line": 265,
       "signature": "theorem sharp_remainder_bounds (N : ℕ) (L U : ℝ) : (∀ ρ ∈ Icc (0 : ℝ) 1, L * ρ ^ N ≤ normalizedProfile ρ - truncation N ρ ∧ normalizedProfile ρ - truncation N ρ ≤ U * ρ ^ N) ↔ L ≤ coefficient N ∧ 1 - truncation N 1 ≤ U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analysis/PeriodicRiccatiBarrier.positive_range": {
+      "module": "D5/S3/Analysis/PeriodicRiccatiBarrier",
+      "name": "D5.S3.Analysis.PeriodicRiccatiBarrier.positive_range",
+      "kind": "theorem",
+      "statement_id": "sha256:76afad02e16d994e2ce99b8146f0e071692024ae14454b372f6ae38d509a640e",
+      "line": 131,
+      "signature": "theorem positive_range (p : Problem) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -18992,6 +19005,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts.orbit_basis_with_multiplication": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.ParallelOperatorProducts.orbit_basis_with_multiplication",
+      "kind": "theorem",
+      "statement_id": "sha256:18f52ad0b47043be501a560d515b8106cb2c69e1a45bd6e614eb7477b5f1e50a",
+      "line": 103,
+      "signature": "theorem orbit_basis_with_multiplication : ∃ b : Module.Basis Orbit ℚ Parallel, (∀ q, (b q).val = orbital q) ∧ (∀ A B : Parallel, ∀ i j : Fin 2, ∀ d : Bool, b.repr (A*B) (i,j,d) = ∑ k : Fin 2, if d then b.repr A (i,k,true) * b.repr B (k,j,true) + 3 * b.repr A (i,k,false) * b.repr B (k,j,false) else b.repr A (i,k,true) * b.repr B (k,j,false) + b.repr A (i,k,false) * b.repr B (k,j,true) + 2 * b.repr A (i,k,false) * b.repr B (k,j,false))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_frame_invariant": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixCellReadout.address_masses_frame_invariant",
@@ -27197,6 +27223,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/AffineTraceRoot.affine_trace_root": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/AffineTraceRoot",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.AffineTraceRoot.affine_trace_root",
+      "kind": "theorem",
+      "statement_id": "sha256:de9ffb73f4d74a9e4d488fbbee98bb665d5dc17ef9be8ca434346e37d5fda2f4",
+      "line": 66,
+      "signature": "theorem affine_trace_root (model : TraceModel) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRAbsoluteValueHS.opAbs_sub": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRAbsoluteValueHS",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRAbsoluteValueHS.opAbs_sub",
@@ -32363,6 +32402,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RadiationAcousticEntropy.acoustic_entropy_differential": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationAcousticEntropy",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationAcousticEntropy.acoustic_entropy_differential",
+      "kind": "theorem",
+      "statement_id": "sha256:69889420a7420194565d684639805cba32ae8678a2d76675bd63c87612d4d732",
+      "line": 74,
+      "signature": "theorem acoustic_entropy_differential (p : PrimitivePath) : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/RadiationPressureBranch.radiation_pressure_branch": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/RadiationPressureBranch",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.RadiationPressureBranch.radiation_pressure_branch",
@@ -32526,6 +32578,19 @@
       "statement_id": "sha256:e7a39efcafc98563d2e7c0bde4ccd259337c4d43157fb72a92b90ddda09addb9",
       "line": 121,
       "signature": "theorem weighted_frozen_jacobi : let readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/WeightedTransportVariation.weighted_transport_first_variation": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/WeightedTransportVariation",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.WeightedTransportVariation.weighted_transport_first_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:287a023567668a9f2a3c7f95b749c5962ef138644f0488db3e8acbebd935b8fa",
+      "line": 91,
+      "signature": "theorem weighted_transport_first_variation (φ : ℝ → ℝ) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -38714,6 +38779,19 @@
       "statement_id": "sha256:b129cf4a2566ef3b39b9120c2bd6de215eaf6cc0ba27f2509c21cec5d815f8ad",
       "line": 335,
       "signature": "theorem raw_flat_five_by_five_prefix_five_of_leading_tie (C : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hC : C.PosSemidef) (hflat : ∀ x y, productVector x y ⬝ᵥ (C *ᵥ productVector x y) = (x ⬝ᵥ x) * (y ⬝ᵥ y)) (htie : hC.isHermitian.eigenvalues₀ ⟨0, by decide⟩ = hC.isHermitian.eigenvalues₀ ⟨1, by decide⟩) : (∑ i : Fin 5, hC.isHermitian.eigenvalues₀ (Fin.castLE (by decide) i)) ≤ 95681 / 5019",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFourthEigenvalueRigidity.raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFourthEigenvalueRigidity",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveFourthEigenvalueRigidity.raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four",
+      "kind": "theorem",
+      "statement_id": "sha256:7dfd5c6f5686313650a1585d4381c063c6744eee78ad52cd5afb3ffa11199ee9",
+      "line": 420,
+      "signature": "theorem raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
