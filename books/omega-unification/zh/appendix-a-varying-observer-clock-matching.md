@@ -182,3 +182,113 @@ $$
  \frac L{c_{\rm light}}\sqrt{\zeta^{-2}-1}-S(\zeta)=\frac{r A_0 A_1}{c_{\rm light}}J_\zeta(A_1^{-1})\epsilon^2+O(\epsilon^3)>0.
 $$
 同一空间配准及坐标时差恒等式给出该时程的尖锐最大坐标时差 $\zeta r A_0(A_1-1)\epsilon^2/c_{\rm light}+O(\epsilon^3)$。因此实际双段和三段可同时具有精确带符号末端几何、连续动态观测下标量前缀共轭、公共总法向复位以及适当正变速时程后的公共固有时历史。总坐标时亦相等，中间坐标时历史具有上式明确定量差。这里的固有时亏损公式针对构造的一参数时程。
+
+### 固定共同到达时刻的全局最优固有时长 {#ou-induced-free-observer-optimal-clock}
+
+`ARGUED` 考察前述等长调度问题，给定弧长映射 $f$ 及导数 $q=f'>0$，对每个固定路径其导数有正下界及有限上界。固定公共总坐标历时 $T>L/c_{\rm light}$。记 $z=c_{\rm light}d\tau/du$、$B=\sqrt{z^2+1}$、$A=\sqrt{z^2+q^2}$。在约束 $\int A\,du=\int B\,du=c_{\rm light}T$ 下，最优公共固有时长为 $c_{\rm light}^{-1}\int_0^Lz\,du$ 的最大值。若 $q=1$ 几乎处处成立，常数 $z$ 达到通常恒速界。否则存在唯一正乘子 $\lambda,\mu$，满足 $\lambda+\mu>1$，且唯一最优正 $z(u)$ 逐点由
+$$
+ 1=\frac{\lambda z}{\sqrt{z^2+1}}+\frac{\mu z}{\sqrt{z^2+q(u)^2}}
+$$
+确定，乘子由两个坐标历时积分设定。
+
+证明定义对偶标量
+$$
+ H(\lambda,\mu;q)=\sup_{z\ge0}[z-\lambda\sqrt{z^2+1}-\mu\sqrt{z^2+q^2}],
+ \qquad D=(\lambda+\mu)c_{\rm light}T+\int_0^L H(\lambda,\mu;q(u))du.
+$$
+对和大于一的非负乘子，由严格凹性可得唯一正最大化点，因为零点导数为一，而无穷远极限为 $1-\lambda-\mu<0$。其导数方程为上式，最大化点随 $q>0$ 以及乘子在和大于一的范围内光滑变化。对所有可行时程，$D$ 为 $\int z$ 的上界。在乘子和为一时，连续延拓为 $H=0$，因为令 $z\to\infty$ 可趋近上确界。对有界 $q$，取 $z=(\lambda+\mu-1)^{-1/2}$ 便得负的 $\sqrt{\lambda+\mu-1}$ 阶下界，而上界为零，因此此处一致连续。取 $z=0$ 得 $D\ge(\lambda+\mu)(c_{\rm light}T-L)$，趋于无穷。单路线恒速对偶选取 $\mu=0$ 时可令 $D=\sqrt{(c_{\rm light}T)^2-L^2}<c_{\rm light}T$，故最小值在乘子和严格大于一时达到。
+
+该最小点的包络导数为 $\partial_\lambda D=c_{\rm light}T-\int B$、$\partial_\mu D=c_{\rm light}T-\int A$。若在 $\mu=0$ 处取得最小值，则 $z$ 为常数且 $\int B=c_{\rm light}T$。对均值为一的非恒定 $q$，严格 Jensen 不等式给出 $\int A>c_{\rm light}T$，使 $\mu$ 的右导数为负，与最小性矛盾。若 $\lambda=0$，最大化点正比于 $q$，对称论证给出 $\int B>c_{\rm light}T$。故两乘子均为正，两个约束严格达成等式。逐点达到 $H$ 证明对偶上界与可行目标相等，其对 $z$ 的严格凹性证明最优时程几乎处处唯一。若两组乘子给出同一最优解，则除非两组相同，导数方程相减会给出恒定比 $A/B$。相等积分使该比为一，进而 $q=1$ 几乎处处成立。故非恒定情形的乘子唯一。分段光滑正 $q$ 对应的最优固有时时程亦为正且分段光滑。
+
+若配准仅在初始零角区间之后强制，则该区间上的线性弧长配准本身最优。固定乘子时，$H$ 由 $(z,q)$ 联合凹函数的部分最大化得到，故关于 $q$ 为凹函数。在线性配准的端点保持下，对区间导数 $q$ 平均，由 Jensen 增大 $D$ 中对应贡献。直接用线性零区间配准的最优乘子为任一替代配准求对偶上界，替代配准的对偶目标不超过线性者，且线性者达到等式。由于两个乘子为正，当两个最大化 $z$ 不同时可用对 $z$ 的严格凹性，当它们相同时可用 $-\mu\sqrt{z^2+q^2}$ 在正 $z$ 下关于 $q$ 的严格凹性，从而证明 $H$ 在 $q>0$ 上严格凹。故若达到相同最优值，零区间导数必须几乎处处恒定。若全程线性且 $q=1$，取其最优乘子和的任意正拆分，同样得到此严格性。
+
+先前的显式时程在一个情形下精确最优。若 $q$ 仅有两个正值 $q_-<1<q_+$，则最优 $z$ 在各值的集合上为常数。两个总坐标时相等且 $\int(q-1)=0$，强制 $(A-B)/(q-1)$ 在这两个集合上取得同一值 $\zeta$。由于 $z>0$，其在 $(0,1)$ 内。由 $A^2-B^2=q^2-1$ 得 $A+B=(q+1)/\zeta$，积分给出 $\zeta=L/(c_{\rm light}T)$。这些恰为前述显式时程公式。
+
+对于奇异内禀分支，即使强制非零配准导数连续变化，显式时程仍达到二阶最优。固定 $0<\zeta<1$、$T=L/(c_{\rm light}\zeta)$，并采用最优线性零区间配准。令 $q_*=1/A_1$、$\nu_0=\sqrt{1-\zeta^2}$。选取和为 $1/\nu_0$ 的固定测试乘子，使其逐点导数方程在 $q_*$ 和 $q=1$ 时均由显式时程达到。$q=1$ 时显式 $z$ 满足 $z/B=z/A=\nu_0$。在 $q_*<1$ 时，$B$ 小于 $1/\zeta$，而 $A/q_*$ 大于 $1/\zeta$，所以 $z/B<\nu_0<z/A$，存在唯一具有指定和的正乘子。记为 $\lambda_0,\mu_0$，比较逐点对偶最优值与显式时程
+$$
+ G(q)=H(\lambda_0,\mu_0;q)-[Z(q)-\lambda_0B(q)-\mu_0A(q)]\ge0,
+$$
+其中括号内 $A,B,Z$ 是 $q$ 的显式时程函数。该光滑非负差在 $q=q_*$ 及 $q=1$ 为零，故各根附近由到根的距离平方控制。由定义的上确界对有界非负 $q$ 保持有界且连续延拓至零，故整个有界区间上 $G(q)=O((q-1)^2)$。零区间 $q=q_*+O(\epsilon)$ 且长度为 $O(\epsilon^2)$，差积分为 $O(\epsilon^4)$。中段长度为 $O(\epsilon^3)$，末弧则应用已证 $\int(q-1)^2du=O(\epsilon^3)$。所以 $\int G\,du=O(\epsilon^3)$。显式时程两个精确历时积分已为 $c_{\rm light}T$，故其目标值与该固定对偶上界的差恰为 $\int G\,du$。全局最优值与显式固有时长之差至多为 $O(\epsilon^3)$。
+
+从而即使允许自由初始零区间配准，在全部正时程中固定共同到达时刻的全局最大公共固有时长 $S_{\max}$ 具有尖锐亏损
+$$
+ \boxed{\displaystyle \frac L{c_{\rm light}}\sqrt{\zeta^{-2}-1}-S_{\max}
+ =\frac{r A_0 A_1}{c_{\rm light}}J_\zeta(A_1^{-1})\epsilon^2+O(\epsilon^3).}
+$$
+领先系数严格为正。因此显式构造得到的二阶时钟亏损就是内禀标量角配准自身强制的最优领先亏损。
+
+### 自由固有时长下的全局最优观测角速度尺度 {#ou-induced-free-observer-minimax-rate}
+
+`MODEL / ARGUED` 对实际奇异双段、三段固定公共坐标到达时刻 $T=L/(c_{\rm light}\zeta)$，其中 $0<\zeta<1$。允许正类时变速时程并保持配准固有时历史相同，其公共总固有时长可变化。要求精确全部标量角共轭，并指定固定端点的末端观测旋转。此时按公共固有时计的尖锐最优峰值角速度为
+$$
+ \boxed{\displaystyle \inf\operatorname*{ess\,sup}_\tau|\omega|
+ \sim\frac{\pi}{2(T-L/c_{\rm light})}
+ \sim\frac{\pi c_{\rm light}}{2r B_1(\zeta^{-1}-1)}\epsilon^{-1}.}
+$$
+下确界遍及自由初始零区间配准、观测旋转及所有满足条件的正时程。
+
+下界使用三段中段完成后边界层 $0\le x\le Kb$，其中 $K>0$ 固定。该区间首尾前缀轴夹角趋于 $\arctan K$，而配准双段轴的弧长导数有界，在该区间只变化 $o(1)$。微分 $Rk_2=k_3$ 并积分角速度不等式，得所需观测角变化至少 $\arctan K-o(1)$。三段该区间物理长为 $O(Kb)$。区间外的坐标遍历至少需要 $(L-O(Kb))/c_{\rm light}$，区间内固有时至多为坐标时。故峰值至少为 $(\arctan K-o(1))/(T-L/c_{\rm light}+O(Kb)/c_{\rm light})$。先固定 $K$ 令 $\epsilon\to0$，再令 $K\to\infty$。
+
+为求上界，初始零区间用线性弧长配准，此后用强制标量角映射，记 $u=\ell_3$。从指定末端姿态出发向后解两个轴标架的水平方程，构造连续观测配准，并在初始零区间常值延拓。其每单位弧长角速度记为 $m(u)$，至多为 $|dk_3/du|+|dk_2/du|$。解析边界层估计给出
+$$
+ h_3(x)=\tfrac a4[bE_3-xE_2+O(\epsilon)(b+x)],\qquad
+ h_3'(x)=\tfrac a4[-E_2+O(\epsilon)].
+$$
+由 $|k_3'|=|h_3\times h_3'|/|h_3|^2$ 得其法向角导数一致上界 $(1+O(\epsilon))b/(b^2+x^2)+O(\epsilon)/(b+x)$。余项积分为 $O(\epsilon\log(1/\epsilon))$。其他区间的轴导数及配准双段导数在弧长中有界。上述角变化下界与此可积上界证明 $\int_0^L m\,du\to\pi/2$，变化量集中于缩小的末弧边界层。
+
+固定 $\eta>0$，设 $W=(1+\eta)\pi/[2(T-L/c_{\rm light})]$。在固有时变量 $z=c_{\rm light}d\tau/du$ 中先取暂定时程
+$$
+ z_s(u)=\frac{s c_{\rm light}m(u)}{W}+\epsilon,\qquad 1\le s\le1+2\eta.
+$$
+此后对 $z_s$ 的任一非负增加均保持 $|\omega|\le W$。沿用 $q=f'(u)$、$A=\sqrt{z^2+q^2}$、$B=\sqrt{z^2+1}$。该暂定族的总坐标时差量 $D(s)=\int(A-B)du$ 一致为 $O(\epsilon^3)$。验证时写成 $A-B=(q-1)\rho$，其中 $\rho=(q+1)/(A+B)$ 及 $\int(q-1)=0$。首个零区间中 $q=A_1^{-1}+O(\epsilon)$、$m=0$，减去 $q-1$ 后对 $D$ 的贡献为 $O(\epsilon^4)$。中段长 $O(\epsilon^3)$ 且 $q$ 有界。末段前述导数估计给出 $|q-1|\le C[b^2/(b^2+x^2)+\epsilon]$，角速度估计则给出
+$$
+ z_s\le C\left[\frac{\epsilon b}{b^2+x^2}+\frac{\epsilon^2}{b+x}+\epsilon\right].
+$$
+在 $x\le\epsilon^2$，用 $0<\rho\le1$ 积分上述 $|q-1|$ 界，得到 $O(b+\epsilon^3)$。在 $x\ge\epsilon^2$，$q$ 一致远离零、$|q-1|=O(\epsilon)$，且 $1-\rho\le C z_s^2$。对尾部积分该 $z_s$ 平方上界为 $O(\epsilon^2)$，同样得到 $O(\epsilon^3)$。末弧物理弧长与法向角积分之间的换算因子一致具有正上下界。
+
+精确修正小量 $D(s)$，且只对 $z_s$ 积分增加 $o(\epsilon)$。若 $D(s)<0$，在初始零区间增添非负常幅。该处 $q<1$，故严格连续地增大 $D$。该区间 $q-1$ 的负质量为 $\epsilon^2$ 阶。其基准 $z_s=\epsilon$，由 $\rho$ 的显式分母可知，充分大固定 $M$ 的振幅 $M\sqrt\epsilon$ 使 $D$ 增量至少为任意指定固定倍数的 $\epsilon^3$。若 $D(s)>0$，则在末段 $x\ge\epsilon^{3/2}$ 且 $q>1$ 的子集增加 $z_s$。其正 $q-1$ 质量至少为常数倍 $\epsilon^2$，因为总正负质量相等，初始零区间已提供该阶负质量，而舍去的早期正质量至多为 $O(b+\epsilon^{5/2})=o(\epsilon^2)$。该后段集合中基准 $z_s=O(\sqrt\epsilon)$，增加 $M\sqrt\epsilon$ 使每个正的 $A-B$ 至少减少 $cM^2\epsilon(q-1)$，其中 $c>0$ 固定且尺度充分小。可令减量超出原 $D(s)$。两种符号的修正对振幅均严格单调。由介值定理选择使差为零的唯一振幅，所得幅度随 $s$ 连续，在符号变化处趋于零。新增 $z$ 积分为 $O(\sqrt\epsilon L)=o(\epsilon)$。由强制配准在标记转折之外的解析性，固定尺度的后段修正集合为有限区间之并，所得时程为正且分段光滑。
+
+最后令公共到达时刻具有精确所需数值。对这些平衡时程，其三段坐标历时一致满足
+$$
+ T_3(s)=\frac L{c_{\rm light}}+\frac{s}{W}\int_0^L m(u)du+o(\epsilon).
+$$
+事实上 $\sqrt{1+z^2}-1$ 与 $z$ 的差绝对值至多为 $\min(1,z)$。在末法向角 $\epsilon^{3/2}$ 处分开，此前相关物理长度为 $o(\epsilon)$，此后上述界连同修正给出 $z=O(\sqrt\epsilon)$。其他区间对此差也仅贡献 $o(\epsilon)$。修正后时程的历时积分随 $s$ 连续。因 $\int m\to\pi/2$，充分小正尺度时 $s=1$ 历时小于 $T$，$s=1+2\eta$ 时大于 $T$。由连续性，在保持 $D(s)=0$ 时可达到精确共同到达时刻 $T$。公共固有时参数 $d\tau=z du/c_{\rm light}$ 给出两条路径正亚光速时程，并实现观测角速度界 $W$。任取足够小 $\eta$ 即证尖锐上界。这些时程的公共固有时长相对趋于 $T-L/c_{\rm light}$，其大部分固有时预算分配给观测轴快速变化的边界层。
+
+### 固定坐标及时固有时长的联合尖锐界 {#ou-induced-free-observer-joint-clock-rate}
+
+`MODEL / ARGUED` 在同一实际内禀测地线奇异分支上，现同时指定公共坐标到达时刻 $T=tL/c_{\rm light}$ 与公共固有时长 $S=\sigma L/c_{\rm light}$。固定常数
+$$
+ t>1,\qquad t-1<\sigma<\sqrt{t^2-1},\qquad
+ \alpha_* = \frac{t^2-\sigma^2-1}{2(t-\sigma)}\in(0,t-1).
+$$
+在初始零区间之后使用强制标量角配准，允许正变动亚光速，并指定固定端点的末端观测旋转。充分小正 $\epsilon$ 时可实现精确公共固有时历史及两个指定的总历时。此外按公共固有时计的最优峰值观测角速度为
+$$
+ \boxed{\displaystyle \inf\operatorname*{ess\,sup}_\tau|\omega|
+ \sim\frac{\pi c_{\rm light}}{2\alpha_*L}
+ \sim\frac{\pi c_{\rm light}}{2\alpha_*rB_1}\epsilon^{-1}.}
+$$
+此式给出固定内区间历时范围上的领先权衡。当 $\sigma\downarrow t-1$，$\alpha_*\uparrow t-1$，系数回到前述自由固有时长界。当 $\sigma\uparrow\sqrt{t^2-1}$，$\alpha_*$ 趋于零。
+
+下界使用相同的末段轴变化层 $0\le x\le Kb$，固定 $K$。记其三段物理长度为 $\ell_I=O(Kb)$、分配的固有时为 $a_I$。观测者在该区间内须有至少 $\arctan K-o(1)$ 的累计角变化。区间外坐标时至多为 $T-a_I$。固定历时和长度的类时固有时被积函数的凹性给出
+$$
+ S\le a_I+\sqrt{(T-a_I)^2-((L-\ell_I)/c_{\rm light})^2}.
+$$
+根号内非负，因为区间外坐标时至少为 $(L-\ell_I)/c_{\rm light}$。归一化后，$a_I c_{\rm light}/L$ 的任意子列极限 $\alpha$ 属于 $[0,t-1]$，且满足 $\sigma\le\alpha+\sqrt{(t-\alpha)^2-1}$。后者右侧在此区间严格递减，令之等于 $\sigma$ 可得恰为 $\alpha_*$ 的解。故 $a_I\le(\alpha_*+o(1))L/c_{\rm light}$。以所需轴变化除以分配时间，再令 $K\to\infty$ 即得下界。
+
+构造使用从指定末端姿态向后积分的水平观测配准及线性零区间配准，其三段弧长角变化密度为 $m(u)$ 且 $M=\int m\,du\to\pi/2$。记弧长导数 $p=f'(u)$，故 $\int p\,du=L$。引入 $(t-\alpha_*,\alpha_*)$ 的紧邻域内两个正参数 $\bar t>1,\alpha>0$。基准取前述显式等时时程 $Z(p;1/\bar t)$，具有公共坐标历时 $\bar t L/c_{\rm light}$、一致的固有时长 $\sqrt{\bar t^2-1}L/c_{\rm light}+O(\epsilon^2)$。增加集中密度
+$$
+ w(u)=\alpha L\,m(u)/M,\qquad z=Z(p;1/\bar t)+w.
+$$
+则 $\int w\,du=\alpha L$，此后对 $z$ 的任一非负增加均保持角速度界 $c_{\rm light}M/(\alpha L)$。当 $p\ne1$ 时基准比率 $(A-B)/(p-1)$ 恒为 $1/\bar t$，在 $p=1$ 具有连续解释，这里 $A=\sqrt{z^2+p^2},B=\sqrt{z^2+1}$。增加 $w$ 使总坐标差量 $D=\int(A-B)du$ 一致改变 $O(\epsilon^3\log(1/\epsilon))$。因为在有界非负 $p$ 和参数邻域中 $Z$ 有正上下界，比率 $\rho=(p+1)/(A+B)$ 的变化至多为 $C\min(1,w)$。在末弧早期 $x\le\epsilon^2$，由前述边界导数估计 $\int|p-1|du=O(\epsilon^3)$。在 $x\ge\epsilon^2$，$|p-1|=O(\epsilon)$，且已证 $m$ 界给出此尾部 $\int w du=O(\epsilon^2\log(1/\epsilon))$。中段长度为 $O(\epsilon^3)$，初始零区间 $w=0$。
+
+若 $D<0$ 在原零区间增加一个正振幅，若 $D>0$ 在后段 $x\ge\epsilon^{3/2}$ 且 $p>1$ 的子集增加，以修正 $D$ 为零。如已证明，相应负或正 $p-1$ 质量为 $\epsilon^2$ 阶。在这些支撑上已有 $z$ 一致有正上下界，所以 $-\partial_z\rho$ 有正下界，振幅 $O(\sqrt\epsilon)$ 足以超过 $O(\epsilon^3\log(1/\epsilon))$ 的差量。由严格单调性，令差为零的唯一振幅随两参数连续，在差量为零处亦如此。新增积分为 $o(L)$。所有速度保持正亚光速。
+
+对这些平衡时程，其归一化历时向量 $F_\epsilon=(c_{\rm light}T_3/L,c_{\rm light}S/L)$ 在参数邻域一致收敛至
+$$
+ F_0(\bar t,\alpha)=(\bar t+\alpha,\sqrt{\bar t^2-1}+\alpha).
+$$
+固有时由积分 $z$ 得到。对坐标时，增加 $w$ 造成 $\sqrt{z^2+1}$ 的增量与 $w$ 之差至多 $C\min(1,w)$，由 $m$ 的集中性积分为 $o(L)$，小平衡幅度亦仅贡献 $o(L)$。映射 $F_0$ 将 $(t-\alpha_*,\alpha_*)$ 映至 $(t,\sigma)$，且 $\bar t>1$ 时 Jacobian 非零所以局部可逆。为精确达到两历时，取以 $(t,\sigma)$ 为中心且 $F_0^{-1}$ 在其上定义的充分小闭圆盘。由一致收敛，连续映射
+$$
+ y\longmapsto (t,\sigma)+y-F_\epsilon(F_0^{-1}(y))
+$$
+在小尺度将圆盘映入自身。Brouwer 不动点定理给出恰好达到指定输出的参数对。缩小圆盘可使 $\alpha$ 任意接近 $\alpha_*$，而所构造观测已满足角速度界 $c_{\rm light}M/(\alpha L)$。这证明上界及尖锐内部权衡。
