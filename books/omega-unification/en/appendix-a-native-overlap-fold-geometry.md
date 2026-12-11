@@ -234,3 +234,44 @@ $$
 The matched density integrand is $(P_d-P_2)\rho(r)^2/[(P_d-h^2)(P_2-h^2)(S_{P_d}+S_{P_2})]$. Bound its positive weight from below for positive amplitude difference and from above for negative amplitude difference. The signs of the short arc's endpoint height derivatives identify its monotone or turning case. The total radial variation of the short arc equals its endpoint radial difference plus twice the excess to a turning height. If $R,A$ are its total meridional and angular length components, Minkowski's inequality gives its length at least $\sqrt{R^2+A^2}$. Thus the radial variation can be supplemented by $A^2/(\sqrt{R^2+A^2}+R)$, using a lower bound for $A$ and an upper bound for $R$. This controls the piece of the fold outside the matched interval.
 
 `CERT` The outward interval replay covers seven archived deep cell and mount pairs near $q=0.1$, with exact area conservation for each pair. On 95 accepted subrectangles the radial-turn certificate gives a lower bound exceeding $0.00286888855$. The other subrectangles use the height comparison or strict-belt exclusions. On two other archived cells near $q=0.43$, the matched-density bounds certify mounts $2,4,7,18,19,23$ in each cell. They conserve exact area $1/262144$ for each of the twelve pairs and give a smallest physical gap lower bound greater than $2.3386\cdot10^{-5}$.
+
+## Comparing two arcs that both turn in height
+
+`ARGUED` Suppose a strictly regular minor normal arc turns at positive height $\sqrt P$ and has a positive endpoint height $x<\sqrt P$. Write $\theta$ for normal angle measured from its turn, $r=1-P\cos^2\theta$ and $T_x=\arccos(x/\sqrt P)$. The length of this half of the turned arc is
+$$
+L_x(P)=\int_0^{T_x} V(P,\theta)\,d\theta,\qquad
+V(P,\theta)^2=\frac{P\sin^2\theta/2+(1-P)\rho(r)^2}{r}.
+$$
+Here $P<1/2$ and $\rho(r)=1/\sqrt2-1/(2\sqrt r)$. Set $\rho_0=\rho(1)$. At fixed $\theta$ differentiation gives
+$$
+\partial_P V^2=
+\frac{(1/2-\rho(r)^2)\sin^2\theta}{r^2}
+-\frac{(1-P)\cos^2\theta\,\rho(r)}{2r^{5/2}} .
+$$
+The actual speed satisfies $V\le 1/\sqrt2$ and $V\ge\rho(r)\sqrt{(1-P)/r}$. Use the former for the positive summand and the latter for the negative one after division by $2V$. Since $r\ge1-P$, this gives
+$$
+\partial_P V\ge
+\frac{1/2-\rho_0^2}{\sqrt2}\sin^2\theta
+-\frac{\cos^2\theta}{4(1-P)^{3/2}} .
+$$
+The boundary contribution to $L_x'(P)$ is $V(P,T_x)x/[2P\sqrt{P-x^2}]$. The radial velocity term bounds it below by $x/[2P\sqrt{2(1-x^2)}]$. Integrating the two squared trigonometric functions gives the explicit lower bound
+$$
+D_x(P)=
+ \frac{x}{2P\sqrt{2(1-x^2)}}+
+ \frac{1/2-\rho_0^2}{2\sqrt2}(T_x-\sin T_x\cos T_x)
+ -\frac{T_x+\sin T_x\cos T_x}{8(1-P)^{3/2}}.
+$$
+
+For the right join, suppose $0<a<b<c$ and both the long folded arc and the direct arc turn above $c$. Let $P_1,P_2,P_d$ be the short, long and direct height amplitudes squared. If $P_1<P_d<P_2$, split the direct arc at its first visit to $b$. By the height-density comparison, the short folded arc dominates its first portion from $a$ to $b$. The remainder of the direct arc has length $L_b(P_d)+L_c(P_d)$. The long folded arc has length $L_b(P_2)+L_c(P_2)$. Thus a positive lower bound for $D_b+D_c$ on $[P_d,P_2]$, multiplied by a positive lower bound for $P_2-P_d$, bounds the total gap. For interval evaluation, the sign proof inside the strictly regular belt permits clipping $[P_d,P_2]$ above by $1/2$ since every actual turning amplitude used in the comparison lies below that value. The derivative formula for $D_x$ used as a bound extends to that endpoint when $x<1/\sqrt2$.
+
+`CERT` The outward replay verifies this comparison for mount 1 on three archived Odds cells. It conserves rational areas $1/1048576$, $1/2097152$ and $1/4194304$. Its smallest positive gap lower bound exceeds $1.1787\cdot10^{-5}$.
+
+### A uniform turning range
+
+For $1/2\le x<\sqrt P<1/\sqrt2$, the turned half-arc length satisfies $L_x'(P)>1/1750$. Indeed $T_x\le\pi/4$ and $P\ge1/4$, so throughout the integral $r\le7/8$. Retain the factor $1/r^2\ge64/49$ in the positive term of the speed derivative. Put $C_+=(64/49)(1/2-\rho_0^2)/\sqrt2$. This gives
+$$
+L_x'(P)\ge
+\frac1{\sqrt6}+\int_0^{T_x}
+\left(C_+\sin^2\theta-\frac{\cos^2\theta}{\sqrt2}\right)d\theta .
+$$
+The integrand is nonpositive on $[0,\pi/4]$, since $C_+<1/\sqrt2$. Extend the lower-bound integral to $\pi/4$. Using $C_+>2/5$, $1/\sqrt6>2/5$, $1/\sqrt2<71/100$ and $157/50<\pi<22/7$, the resulting expression is greater than $2/5+(2/5)(57/400)-(71/100)(9/14)=1/1750$. Thus when both positive endpoint heights are at least $1/2$, the turned arc length strictly increases with $P$ throughout its regular range.
