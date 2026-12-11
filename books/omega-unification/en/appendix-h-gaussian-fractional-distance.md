@@ -309,7 +309,30 @@ Let \(\Lambda=1+\log A\) for \(A>1\). Over interval partitions with at most \(k\
 \]
 One partition gives both lower bounds. A common partition with at most \(m\ge2\) depth intervals on each side has the same rates with \(m\) in place of \(k\). The wide-window threshold remains \(o(\log A)\).
 
-The proof decomposes the smooth multiplier commutator into a weighted trace-class term and a Schatten \(p\) remainder. With \(0<p<\min(1,\inf J)\), the localized compressed resolvent has trace norm \(O(t^{-1-p})\) at small shifts and \(O(t^{-3})\) at large shifts. The divided resolvent integral handles order one and lower positive orders. Cross-cut tests from the half-line limit give the wide-window lower bounds. Continuity and a common cut give the bounds at bounded widths.
+::: {.theorem #thm-ou-right-localized-resolvent-trace-norm title="Trace-norm bound for the right-localized resolvent defect" lean="D5/S3/Quantum/Dynamics/ResolventCompression/LocalizedResolventTraceNorm.localized_resolvent_trace_norm"}
+On a complex Hilbert space $\mathcal H$, let $K\ge0$ be bounded, $P=P^*=P^2$, $W=PWP$ be bounded, and $t>0$. All operators below act on $\mathcal H$, and $1$ is the identity on that space. Assume $J=(KW-WK)P$ is trace class and set
+
+$$
+R=(K+t1)^{-1},\qquad S=(PKP+t1)^{-1},\qquad D=P(R-S)P .
+$$
+
+Then $DW$ is trace class and
+
+$$
+DW=(SP-PR)JS,\qquad
+\|DW\|_1\le \|PK(1-P)\|\,t^{-3}\,\|J\|_1 .
+$$
+
+:::
+
+::: {.proof #pf-ou-right-localized-resolvent-trace-norm}
+Write $T=K+t1$ and $T_P=PKP+t1$. From $W=PWP$ we obtain $J=TW-WT_P$ and $PTW=T_PW$. Since $S$ commutes with $P$, subtracting $PRJS=WS-PRW$ from $SPJS=WS-SW$ gives the mixed identity. Also $PT-T_PP=PK(1-P)$, so $SP-PR=S\,PK(1-P)R$. The trace ideal inequality and $\|S\|,\|R\|\le t^{-1}$ give the factor $t^{-3}$.
+The full proof is checked by the Lean kernel.
+:::
+
+Take $K=K_A$, $P=M_I$, and $W=M_\phi$ for smooth $\phi$ supported in the window. The written commutator estimate splits $[K_A,M_\phi]$ into a weighted trace-class term and a Schatten $p$ remainder. Both terms have trace norm bounded independently of $A$, using $\|E\|_1\le\|E\|_p$ for the remainder when $0<p<1$. Right multiplication by $P$ preserves the bound, and $\|PK_A(1-P)\|\le1$. Thus [@thm-ou-right-localized-resolvent-trace-norm] gives the large-shift bound $O(t^{-3})$ for the right-localized product $DM_\phi$.
+
+The written proof separately estimates $[D,M_\phi]$ and the small-shift behavior of $DM_\phi$. With $0<p<\min(1,\inf J)$, the small-shift trace-norm bounds are $O(t^{-1-p})$, so the divided resolvent integral handles order one and lower positive orders. Cross-cut tests from the half-line limit give the wide-window lower bounds. Continuity and a common cut give the bounds at bounded widths.
 
 Every finite or countable measurable spatial partition preserves multiplication pairings exactly and preserves the leading half trace norm of \(D_r\). Its coefficient of \(\log A/A\) is \(r\mathcal J(F_r)/\pi\), where \(F_r(s)=(s^r-s)/(1-r)\), \(F_1(s)=-s\log s\), and \(\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds\). At order one the coefficient is \(\pi/6\). [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)
 
@@ -425,3 +448,111 @@ For $\ell\ge1$, the exponential block estimate gives an absolute upper bound on 
 :::
 
 The coefficient applies to the cutoff-first single-carrier covariance at order two and the specified equally spaced depth cells. The frozen declarations supply the squared-kernel integral, finite orthogonal pinching, and Hilbert–Schmidt product bounds. The homogeneous comparison, the Fourier limit on the cells, and the spacing bounds belong to the written proof.
+
+::: {.theorem #thm-ou-order-two-large-spacing-hankel title="The large-spacing Hankel coefficient at order two" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9889, comment 7615546344, Theorem (1)–(2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
+Use the kernel $k$, the symbol $L_\ell(\theta)$ with phases $e^{im\theta}$, and the normalized phase mean $d_\ell$ from [@thm-ou-order-two-critical-depth-disturbance]. Let $H$ be the Hankel operator on $L^2(0,\infty)$ with kernel $k(x+y)$ relative to Lebesgue measure. Then $H$ is self-adjoint and trace class, with nonzero positive and negative parts. Its trace and trace norm satisfy
+
+$$
+\operatorname{Tr}H=\frac1{16}<\|H\|_1\le\frac1{8\sqrt2}.
+$$
+
+As $\ell\to\infty$, with absolute error constants,
+
+$$
+\begin{aligned}
+\sup_\theta\big|\|L_\ell(\theta)\|_1-2\|H\|_1\big|
+   &=O\big((1+\ell)e^{-\ell/4}\big),\\
+\ell d_\ell&=K+O\big((1+\ell)e^{-\ell/4}\big),\qquad
+K=8\pi^2\|H\|_1\in\left(\frac{\pi^2}{2},\frac{\pi^2}{\sqrt2}\right].
+\end{aligned}
+$$
+
+In the cutoff-first, full-weight covariance model after carrier removal, use $\eta_2=G_2/g_2$ and $D_2=\sigma_2-\rho_2$. The order-two divided contrast has divisor $2-1=1$. Both floors $n=\lfloor\log(A/2)/\ell\rfloor$ and $n=\lfloor\log A/\ell\rfloor$ apply. Set $\delta_{\rm full}(Y)=\|(1-\Pi_{A,\ell})Y\|_1$ and $\delta_{\rm half}(Y)=\delta_{\rm full}(Y)/2$. The table gives each disturbance divided by its indicated scale. The limits agree when $A\to\infty$ first at each fixed $\ell>0$ and then $\ell\to\infty$, and when $A\to\infty$ with $\ell=\ell(A)\to\infty$ and $\ell=o(\sqrt{\log A})$.
+
+| Operator | Scale | Full trace-norm coefficient | Half trace-norm coefficient |
+| --- | --- | --- | --- |
+| $\eta_2$ | $1/\ell$ | $K$ | $K/2$ |
+| $D_2$ | $(\log A)/(A\ell)$ | $2K/\pi$ | $K/\pi$ |
+:::
+
+::: {.proof #pf-ou-order-two-large-spacing-hankel}
+loning contributed this proof.
+
+**Trace and sign of the Hankel operator.** For $s>0$ the geometric expansion gives $k(s)=(4\pi^2)^{-1}\sum_{q\ge0}s e^{-\alpha_q s}$ with $\alpha_q=q+\tfrac12$. Put $f_\alpha(x)=e^{-\alpha x}$ and $g_\alpha(x)=xf_\alpha(x)$. Write $u\otimes v$ for the rank-one map $b\mapsto u\langle v,b\rangle$, with the inner product linear in the second argument. The operator series is
+
+$$
+H=\frac1{4\pi^2}\sum_{q\ge0}
+(g_{\alpha_q}\otimes f_{\alpha_q}+f_{\alpha_q}\otimes g_{\alpha_q}).
+$$
+
+Integration gives $\|f_\alpha\|^2=1/(2\alpha)$, $\|g_\alpha\|^2=2/(2\alpha)^3$, and $\langle f_\alpha,g_\alpha\rangle=1/(2\alpha)^2$. Parseval for $x\mapsto x$ on $(-\pi,\pi)$, followed by keeping the odd terms, gives $\sum_{q\ge0}\alpha_q^{-2}=\pi^2/2$. The self-adjoint series thus converges absolutely in trace norm and gives
+
+$$
+\operatorname{Tr}H=\frac1{4\pi^2}\sum_q\frac1{2\alpha_q^2}=\frac1{16},\qquad
+\|H\|_1\le\frac1{4\pi^2}\sum_q\frac1{\sqrt2\,\alpha_q^2}=\frac1{8\sqrt2}.
+$$
+
+The kernel series converges uniformly on compact rectangles in $(0,\infty)^2$, so pairing with compactly supported test vectors identifies the limit's kernel. Since $(\log k)''(s)=-s^{-2}+[4\sinh^2(s/2)]^{-1}<0$, distinct $u,v>0$ give $k(u+v)^2>k(2u)k(2v)$. Test with the indicators of two short intervals centered at $u,v$, each divided by its interval length. The matrix of pairings tends to $\big(k(u_i+u_j)\big)_{i,j=1}^2$ with $(u_1,u_2)=(u,v)$. Its determinant is negative, so sufficiently short intervals give a negative direction. The positive trace gives a positive direction as well. Thus for the negative part $H_-$ we have $\|H\|_1=\operatorname{Tr}H+2\operatorname{Tr}H_->\operatorname{Tr}H$.
+
+Write $P_R=M_{(0,R)}$ and let $H_R$ be the compression to $(0,R)$. The difference between a rank-one term $u\otimes v$ and its compression is $(1-P_R)u\otimes v+P_Ru\otimes(1-P_R)v$. Translating the tails gives $\|(1-P_R)f_\alpha\|=e^{-\alpha R}\|f_\alpha\|$ and $\|(1-P_R)g_\alpha\|\le e^{-\alpha R}(\|g_\alpha\|+R\|f_\alpha\|)$. Consequently,
+
+$$
+\|H-P_RHP_R\|_1
+\le \frac{e^{-R/2}}{4\pi^2}
+\sum_{q\ge0}e^{-qR}\left(\frac{\sqrt2}{\alpha_q^2}+\frac R{\alpha_q}\right)
+=O\big((1+R)e^{-R/2}\big)\qquad(R\ge\tfrac12).
+$$
+
+**Adjacent cells and their phases.** Let $h(w)=1/[4\pi\cosh(w/2)]$. For $x=e^{-s}$ and $y=e^{-s'}$ the substitution $z=e^{-t}$ gives
+
+$$
+\int_{\mathbb R}h(t-s)h(t-s')\,dt
+=\frac{\sqrt{xy}}{4\pi^2}\int_0^\infty\frac{dz}{(x+z)(y+z)}
+=k(s-s').
+$$
+
+Partial fractions give the last equality, with the integral equal to $1/x$ when $x=y$. Put $I_j=(j\ell,(j+1)\ell)$ and $v_j(t)(x)=h(t-x-j\ell)$ for $0<x<\ell$. Since $|h(w)|\le(2\pi)^{-1}e^{-|w|/2}$, we have $\|v_j(t)\|\le c e^{-\operatorname{dist}(t,I_j)/2}$ with $c=\sqrt2/(2\pi)$. The identity above yields the trace-norm integral $C_m=\int v_0(t)\otimes v_m(t)\,dt$. For $m\ne0$ put $d=(|m|-1)\ell$. The distances to the two cells sum to $d$ on the gap. After factoring out $e^{-d/2}$, the two cells contribute at most $2+2$ and the exterior rays at most $1+1$. Hence
+
+$$
+\|C_m\|_1\le c^2(d+6)e^{-d/2},\qquad
+\sum_{|m|\ge2}\|C_m\|_1=O\big((1+\ell)e^{-\ell/2}\big)\quad(\ell\ge1).
+$$
+
+The second estimate follows by summing the geometric series. The first also gives $\sum_{m\ne0}(1+|m|)\|C_m\|_1<\infty$, bounded by an absolute constant for $\ell\ge1$. This gives uniform trace-norm convergence in phase.
+
+Evenness gives $C_{-1}=C_1^*$. The kernel of $C_1$ is $k((\ell-x)+y)$, so $C_1=J_\ell H_\ell$ with $(J_\ell f)(x)=f(\ell-x)$. Set $R=\ell/2$ and replace $H_\ell$ by $H_R$ extended by zero. The total trace-norm error in the adjacent terms is at most $2\|H-P_RHP_R\|_1$. In the original coordinate on the first half and the reflected coordinate on the second half, the new sum is
+
+$$
+\begin{pmatrix}0&e^{-i\theta}H_R\\ e^{i\theta}H_R&0\end{pmatrix}.
+$$
+
+Its square is $\operatorname{diag}(H_R^2,H_R^2)$, so its trace norm is exactly $2\|H_R\|_1$. The compression error also bounds $\big|\|H_R\|_1-\|H\|_1\big|$. Together with the distant-cell estimate this proves the uniform phase estimate. Averaging in phase gives $\mu_\ell$, and division by $k(0)=1/(4\pi^2)$ gives the expansion of $\ell d_\ell=\mu_\ell/k(0)$.
+
+**Physical normalization.** The sequential limits follow from [@thm-ou-order-two-critical-depth-disturbance] and $\ell d_\ell\to K$. For the joint limit we need an error bound independent of spacing. Take $L=\log(A/2)$ and $N=\lfloor L/\ell\rfloor$. In the inward and outward distances $x\in(0,2)$ and $z>0$ at each endpoint, replace the kernel $[2\pi(a\pm i(x+z))]^{-1}$ of $C$ by its $a=0$ version with input restricted to $a<x<1$. Call the resulting pair of crossings $\widetilde C$. The squared Hilbert–Schmidt error per side, omitting the factor $(2\pi)^{-2}$, is at most
+
+$$
+\int_0^a\!\!\int_0^\infty \frac{dz\,dx}{a^2+(x+z)^2}
++\int_1^2\!\!\int_0^\infty \frac{dz\,dx}{(x+z)^2}
++\int_a^1\!\!\int_0^\infty \frac{a^2\,dz\,dx}{(x+z)^4}
+\le\frac\pi2+\log 2+\frac16.
+$$
+
+Each model crossing has squared Hilbert–Schmidt norm $\int_a^1 dx/(4\pi^2x)=Lk(0)$. Expanding the Gram difference and applying the Hilbert–Schmidt product bound gives $\|G_2-\widetilde C^*\widetilde C\|_1=O(\sqrt{\log A})$. The pinching $\Pi_{A,\ell}$ averages unitary conjugations by independent signs on the cells, so $1-\Pi_{A,\ell}$ at most doubles the error. After the unitary substitutions $x=e^{-s}$ and $z=e^{-t}$, each model crossing has kernel $h(t-s)$ times a constant phase on $0<s<L$, $t\in\mathbb R$. The input supports and exterior output spaces on the two sides are orthogonal. The phases cancel in their separate Grams, leaving two copies of the kernel $k(s-s')$.
+
+On the model support both floors give $N$ full cells and at most one partial cell $(N\ell,L)$. The piece lies in the physical tail when $n=N$ and in cell $N$ when $n>N$. Later cells miss the support. The pinching $\Pi_{A,\ell}$ retains the diagonal block of the partial cell, so applying $1-\Pi_{A,\ell}$ removes that block. The couplings to the full cells are input restrictions of $C_{N-j}$ for $0\le j<N$ and their adjoints, costing at most $2\sum_{m\ge1}\|C_m\|_1$ per side. For the full cells use the cyclic shift comparison of the fixed-spacing proof. Replacing shift $m$ costs at most $\min(N,|m|)\|C_m\|_1$ for its wrapped rows, giving total cost at most $M_\ell=\sum_{m\ne0}|m|\|C_m\|_1$. The Fourier phases are $e^{2\pi ipm/N}$ for $0\le p<N$, so the cyclic norm is $\sum_p\|L_\ell(2\pi p/N)\|_1$. The norm function is $M_\ell$-Lipschitz. Integrating over the sampling intervals bounds the difference from $N\mu_\ell$ by $\pi M_\ell$. Summing both sides and including the partial-cell and Gram errors gives
+
+$$
+\delta_{\rm full}(G_2)=2N\mu_\ell+O(\sqrt{\log A})\qquad(1\le\ell\le L),
+$$
+
+with an absolute error constant. The fixed-spacing proof bounds the disturbance of $X_2$ by $O(1+\log A)$ per cut. Dividing by $W_2=A/(4\pi)$ gives $\delta_{\rm full}(\sigma_2)=O((n+1)(1+\log A)/A)$ with a constant independent of spacing.
+
+In the joint regime $N\sim\log A/\ell$ and $\sqrt{\log A}=o(N)$, so $\delta_{\rm full}(G_2)=4N\|H\|_1+o(N)$. Dividing by $g_2=(\log A+1+O(A^{-2}))/(2\pi^2)$ gives $\ell\delta_{\rm full}(\eta_2)\to K$. Since $D_2=(g_2/T_2)(\eta_2-\sigma_2)$, the reverse triangle inequality gives
+
+$$
+\left|\delta_{\rm full}(D_2)-\frac{g_2}{T_2}\delta_{\rm full}(\eta_2)\right|
+\le \frac{g_2}{T_2}\delta_{\rm full}(\sigma_2).
+$$
+
+Here $n+1=O(\log A/\ell)$, so $\ell\delta_{\rm full}(\sigma_2)=O((\log A)^2/A)\to0$. Using $g_2/T_2\sim(2/\pi)\log A/A$ proves $(A\ell/\log A)\delta_{\rm full}(D_2)\to 2K/\pi$. In both regimes the half trace-norm coefficients are half the full ones.
+:::
