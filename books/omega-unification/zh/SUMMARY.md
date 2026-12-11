@@ -254,6 +254,7 @@
       - [实际 θ 素数幂钟的精确误差](appendix-h-actual-theta-clock-errors.md)
       - [用高斯零点尾读取重叠钟](appendix-h-gaussian-clock-readout.md)
       - [分数阶迹距离与端点深度](appendix-h-gaussian-fractional-distance.md)
+      - [极细间距的二阶 Cauchy 对照](appendix-h-cauchy-ultrafine-contrast.md)
       - [概率窗的缓慢增长阶 Rényi 熵](appendix-h-gaussian-growing-renyi.md)
       - [概率窗的 Airy 算子极限](appendix-h-gaussian-airy-operator.md)
       - [高斯重叠钟的联合登记](appendix-h-gaussian-clock-joint-registration.md)

@@ -776,6 +776,8 @@ $$
 
 对上述任一项的尺度 $\varepsilon$，条件 $H\varepsilon\to\infty$ 足以在两个差额中保留该项及此前各项的系数。若最终有 $H\ell^3L^2\ge c_0>0$，则两式都保有绝对量级 $O(\ell^3L^2)$ 的余项，对固定下界 $c_0$ 可取常数 $c(1+c_0^{-1})$。事实上，各项尺度以及余项尺度最终都至多为常数乘 $\sqrt\ell$。上述条件保证相应尺度乘 $H$ 有正下界，因而沿该路径 $\ell\gtrsim H^{-2}$，参考态误差项为 $O(H^4/A)=o(H^{-1})$。在余项条件下，$H^{-1}$ 可以与 $\ell^3L^2$ 同阶。半迹范数的差额及其各项均减半。
 
+[极细间距的分析](appendix-h-cauchy-ultrafine-contrast.md#sec-ou-order-two-ultrafine-contrast)处理 $A\ell\to0$ 的情形。此时两个归一化态都对迹范数扰动有贡献。
+
 对大间距，问题转为求越过相邻格界的迹范数。以下自伴扩张恒等式将一对伴随的跨格块化为单个块的迹范数。
 
 ::: {.theorem #thm-ou-trace-class-dilation title="自伴扩张的迹范数" lean="D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation"}

@@ -1410,6 +1410,19 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyInputProjection.cauchy_input_projection": {
+      "module": "D5/S3/Analytic/Fourier/CauchyInputProjection",
+      "name": "D5.S3.Analytic.Fourier.CauchyInputProjection.cauchy_input_projection",
+      "kind": "theorem",
+      "statement_id": "sha256:fd0ec629418a156884e39a7bb0275c5cf1bb8e03105c2603d494f6d3416af29a",
+      "line": 249,
+      "signature": "theorem cauchy_input_projection {n : ℕ} (m : ℕ) {a : ℝ} (ha : 0 < a) (lo hi : ℝ) (cell : Fin n → Set ℝ) (center : Fin n → ℝ) (hmeas : ∀ j, MeasurableSet (cell j)) (hwidth : ∀ j v, v ∈ cell j → |v - center j| ≤ a / 2) (hcover : ∀ᵐ v ∂(volume : Measure ℝ), v ∈ Icc lo hi ↔ ∃ j, v ∈ cell j) (hdisjoint : ∀ᵐ v ∂(volume : Measure ℝ), ∀ j k, v ∈ cell j → v ∈ cell k → j = k) : let U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyWindowDeficit.physical_window_operator_deficit": {
       "module": "D5/S3/Analytic/Fourier/CauchyWindowDeficit",
       "name": "D5.S3.Analytic.Fourier.CauchyWindowDeficit.physical_window_operator_deficit",
