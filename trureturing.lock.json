@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f18ae2a4e59d147e89ccc94751f7f9960a2743c4",
-  "pinned_at": "2026-12-11T19:33:11Z",
+  "commit": "6b5db782415f69fd217103081ebc8346793abaaf",
+  "pinned_at": "2026-12-11T20:16:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19492,6 +19492,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalBottleBranchValues.spherical_development_bottle_branch_fibers": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalBottleBranchValues",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopment.spherical_development_bottle_branch_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:65dcb9d7582a1be9ab93a9a81db03761d08f374062a598a85ba110a8245385f9",
+      "line": 163,
+      "signature": "theorem spherical_development_bottle_branch_fibers : Nonempty (baseCornerImages ≃ Fin 4) ∧ ∀ v : Vertex, Nonempty ({x : CompletedFrameSpace // baseOctantProjection x = bottleVertex v} ≃ Fin 12) ∧ ∀ (p : CompletedFrameSpace), baseOctantProjection p = bottleVertex v → ∃ (axis : Corner) (sign : Bool), completedDevelopment p = signedUnit axis sign ∧ IsOpen (capComponent axis sign p) ∧ IsOpen (baseCap v) ∧ ∃ (source : capComponent axis sign p ≃ₜ SignedHalfDiamond) (target : baseCap v ≃ₜ SignedHalfDiamond), ∀ x, ∃ inside : baseOctantProjection x.val ∈ baseCap v, target ⟨baseOctantProjection x.val,in",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalBottleRegularCover.spherical_development_bottle_regular_cover": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalBottleRegularCover",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopment.spherical_development_bottle_regular_cover",
+      "kind": "theorem",
+      "statement_id": "sha256:483e427868c7dcec7d65cc79036d45bbf684c9253be139815cfdc0bd74a6e919",
+      "line": 369,
+      "signature": "theorem spherical_development_bottle_regular_cover : IsCoveringMapOn baseOctantProjection regularBase ∧ ∀ p ∈ regularBase, Nonempty ({x : CompletedFrameSpace // baseOctantProjection x = p} ≃ Fin 24)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalCompletionGenus.spherical_development_oriented_euler_genus": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalCompletionGenus",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopment.spherical_development_oriented_euler_genus",
+      "kind": "theorem",
+      "statement_id": "sha256:7f7416cb9d548bd71b74dcd1861a20c1e6cef19e73031a684b79c16141315a31",
+      "line": 147,
+      "signature": "theorem spherical_development_oriented_euler_genus : CompactSpace CompletedFrameSpace ∧ T2Space CompletedFrameSpace ∧ PathConnectedSpace CompletedFrameSpace ∧ SecondCountableTopology CompletedFrameSpace ∧ Nonempty (ChartedSpace EuclideanPlane CompletedFrameSpace) ∧ CoherentlyOrientedOctantGluing ∧ ∃ cw : CWComplex (univ : Set CompletedFrameSpace), let _instCW",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingCover.spherical_development_axis_branch_fibers": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingCover",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopment.spherical_development_axis_branch_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:ad220f3a70f52b0939f7e2ac4e771078ece056fe6f0249632b1b18be01426d72",
+      "line": 135,
+      "signature": "theorem spherical_development_axis_branch_fibers : Nonempty (AxisValues ≃ Fin 6) ∧ ∀ (axis : Corner) (sign : Bool), Nonempty ({p : CompletedFrameSpace // completedDevelopment p = signedUnit axis sign} ≃ Fin 8) ∧ ∀ (p : CompletedFrameSpace), completedDevelopment p = signedUnit axis sign → IsOpen (capComponent axis sign p) ∧ IsOpen (sphereAxisCap axis sign) ∧ ∃ (source : capComponent axis sign p ≃ₜ SignedHalfDiamond) (target : sphereAxisCap axis sign ≃ₜ SignedHalfDiamond), ∀ x, ∃ inTarget : completedDevelopment x.val ∈ sphereAxisCap axis sign, target ⟨completedDevelopment x.val,inTarget⟩ = radia",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingCover.spherical_development_cover_on_regular_values": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingCover",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopment.spherical_development_cover_on_regular_values",
+      "kind": "theorem",
+      "statement_id": "sha256:ad220f3a70f52b0939f7e2ac4e771078ece056fe6f0249632b1b18be01426d72",
+      "line": 94,
+      "signature": "theorem spherical_development_cover_on_regular_values : IsCoveringMapOn completedDevelopment regularSphere ∧ ∀ p ∈ regularSphere, Nonempty ({x : CompletedFrameSpace // completedDevelopment x = p} ≃ Fin 24)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.base_link_order_two": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.base_link_order_two",
@@ -22413,6 +22478,58 @@
       "statement_id": "sha256:b2ebc1082dae17056b63a9b436ff845fb4d750a4ffacb26cdf4406283af37daf",
       "line": 113,
       "signature": "theorem trace_identifies (x y z w c s c' s' : K) (h : Trace x y z w c s) (h' : Trace x y z w c' s') : c=c' ∧ s=s'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Tomography/CosineVisibility.recover_visibility_as_negative_median": {
+      "module": "D5/S3/Observer/Tomography/CosineVisibility",
+      "name": "D5.S3.Observer.Tomography.CosineVisibility.recover_visibility_as_negative_median",
+      "kind": "theorem",
+      "statement_id": "sha256:c4c4f8e100a5ce7a67ea9d9b5e94edc55b4666c6845fc6001fbb0b287227025a",
+      "line": 95,
+      "signature": "theorem recover_visibility_as_negative_median {m : ℕ} (θ w : Fin m → ℝ) (normalized : ∑ l, w l = 1) (u : ℝ) : -(readingMatrix_hermitian (N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Tomography/CosineVisibility.visibilityEstimate_error": {
+      "module": "D5/S3/Observer/Tomography/CosineVisibility",
+      "name": "D5.S3.Observer.Tomography.CosineVisibility.visibilityEstimate_error",
+      "kind": "theorem",
+      "statement_id": "sha256:c4c4f8e100a5ce7a67ea9d9b5e94edc55b4666c6845fc6001fbb0b287227025a",
+      "line": 300,
+      "signature": "theorem visibilityEstimate_error {m : ℕ} (θ w : Fin m → ℝ) (normalized : ∑ l, w l = 1) (u ε : ℝ) (hu : u ∈ Set.Icc (-1) 1) (obs : Fin (4*m) → ℝ) (hobs : ∀ i, |obs i - cosineReading θ w u (i.val+1)| ≤ ε) : |visibilityEstimate ε obs - u| ≤ min (4 * (m : ℝ) * ε) 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Tomography/CosineVisibility.visibility_first_gains_collision": {
+      "module": "D5/S3/Observer/Tomography/CosineVisibility",
+      "name": "D5.S3.Observer.Tomography.CosineVisibility.visibility_first_gains_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:c4c4f8e100a5ce7a67ea9d9b5e94edc55b4666c6845fc6001fbb0b287227025a",
+      "line": 394,
+      "signature": "theorem visibility_first_gains_collision (m : ℕ) (hm : 0 < m) : ∃ (θ ψ w : Fin m → ℝ), (∀ i, w i = (m : ℝ)⁻¹) ∧ (∀ i, 0 ≤ w i) ∧ (∑ i, w i = 1) ∧ ∀ k, 0 < k → k < 4*m → cosineReading θ w 1 k = cosineReading ψ w (-1) k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Tomography/CosineVisibility.visibility_minimax_lower": {
+      "module": "D5/S3/Observer/Tomography/CosineVisibility",
+      "name": "D5.S3.Observer.Tomography.CosineVisibility.visibility_minimax_lower",
+      "kind": "theorem",
+      "statement_id": "sha256:c4c4f8e100a5ce7a67ea9d9b5e94edc55b4666c6845fc6001fbb0b287227025a",
+      "line": 377,
+      "signature": "theorem visibility_minimax_lower (m : ℕ) (hm : 0 < m) (ε : ℝ) (hε : 0 ≤ ε) (estimate : (Fin (4*m) → ℝ) → ℝ) : ∃ (θ w : Fin m → ℝ) (u : ℝ) (obs : Fin (4*m) → ℝ), (∀ i, w i = (m : ℝ)⁻¹) ∧ (∀ i, 0 ≤ w i) ∧ (∑ i, w i = 1) ∧ u ∈ Set.Icc (-1) 1 ∧ (∀ i, |obs i - cosineReading θ w u (i.val+1)| ≤ ε) ∧ min (4 * (m : ℝ) * ε) 1 ≤ |estimate obs - u|",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
