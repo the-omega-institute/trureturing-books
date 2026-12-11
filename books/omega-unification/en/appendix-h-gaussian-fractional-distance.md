@@ -247,6 +247,16 @@ With a common partition into at most \(m\ge2\) depth intervals on both sides, th
 
 Expressing the separated rectangles of the crossing kernel as integrable rank-one Laplace integrals gives a uniform trace-norm bound for the off-diagonal blocks at a single spatial cut. Smooth multiplier commutators and localized binomial recursions extend this bound to the positive proxy and signed defect. Successive binary measurements accumulate the individual cut bounds by the trace-norm contraction in the [finite orthogonal pinching theorem](#thm-ou-complete-finite-pinching).
 
+
+::: {.theorem #thm-ou-localized-trace-power-difference title="Trace-norm bound for localized power differences" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifference.traceNorm_localized_power_difference_le"}
+Let \(S,T\) be bounded contractions on a complete complex Hilbert space and \(W\) any bounded operator. Suppose \(D=(S-T)W\) and \(H=TW-WT\) are trace class. For each natural number \(n\), the operator \((S^n-T^n)W\) is trace class and satisfies
+\[
+\|(S^n-T^n)W\|_1\le n\|D\|_1+\binom n2\|S-T\|\,\|H\|_1.
+\]
+:::
+
+Take \(S=1-K_A\), \(T=PSP+QSQ\), and \(W=\psi\), a smooth multiplier supported inside the window. The separated-rectangle and smooth-commutator estimates supply the two localized trace-class premises. Left multiplication by \(P\) and \(\|S-T\|\le2\) give the finite-power estimate in the spatial-cut proof.
+
 The lower bound uses the actual half-line limit. Select dyadic depth bands within \([A^{-3/4},A^{-1/4}]\). The half-line defect compressed to a fixed band is a nonzero positive trace-class operator, so some cut in the band has a nonzero cross block. Rescale the corresponding pair of unit test vectors into each disjoint band. The uniform local limit allows their off-diagonal pairings to be added. Each selected cut contributes an unnormalized lower bound of constant order.
 
 For the original two-width contrast \(\Xi_r=\sigma_r-\rho_r\), the sharp worst-case disturbance scale is
@@ -258,3 +268,22 @@ Every finite measurable spatial partition preserves the expectation of every mul
 \tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
 \]
 [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9828#issuecomment-7607729896)
+
+## Sharp spatial measurement threshold at fractional orders {#sec-ou-gaussian-tail-fractional-spatial-pinching}
+
+For \(1<r\le2\) the defect \(E_r=PK_A^rP-B^r\) is positive and trace class. Write \(e_r=\operatorname{Tr}E_r\) and \(Z_r=E_r/e_r\). On each fixed compact order interval \(J=[1+\delta,2]\) with \(0<\delta\le1\), the written proof gives worst-case bounds uniform for \(r\in J\),
+\[
+\begin{aligned}
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(Z_r)&\asymp_J\min\{1,k/\log A\},\\
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(\Xi_r)&\asymp_J\frac{\log A}{A}\min\{1,k/\log A\}.
+\end{aligned}
+\]
+The suprema range over interval partitions with at most \(k\ge1\) interior cuts. One partition attains both lower-bound scales for each \(A,r,k\). A common partition of both sides into at most \(m\ge2\) depth intervals has the same rates with \(m\) in place of \(k\). Uniform vanishing occurs exactly for budgets \(o(\log A)\).
+
+The proof uses a further written derivation. Subtracting the ordered telescoping expansions of \(S^nW-WT^n\) and \(T^nW-WT^n\) gives the linear bound \(n\|D\|_1+2(n-1)\|H\|_1\) for the localized power difference when \(n\ge1\). The binomial coefficients \(a_n(r)=(-1)^n\binom rn\) satisfy \(\sum_{n\ge1}n|a_n(r)|=2r\). Each spatial cut therefore has a constant trace-norm disturbance bound for the unnormalized defect, uniform in \(A\) and \(1<r\le2\). The nonzero positive trace-class band compression of the actual half-line limit supplies a cross-cut pairing. A finite family of test vectors covers the compact order interval, and the pairings across disjoint dyadic bands give the matching lower bounds.
+
+Every finite measurable spatial partition still preserves the spatial marginal exactly. The normalized depth law through order one and the trace-norm bridge at order two give
+\[
+\tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
+\]
+These relative equivalents hold uniformly for all \(1<r\le2\) and finite measurable spatial partitions, including orders approaching one with \(A\). The order derivative at one requires further trace-class control. The written proof gives an abstract diagonal counterexample. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9851#issuecomment-7610095595)
