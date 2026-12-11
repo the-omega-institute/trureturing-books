@@ -278,6 +278,24 @@ The left side decreases strictly and the right side increases strictly for $x>0$
 The full proof is checked by the Lean kernel.
 :::
 
+#### Exact coefficient for the outer weight alone
+
+::: {.theorem #thm-app-m-nyman-pure-outer-curvature-limit title="The extended boundary attains the pure outer coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit.pure_outer_curvature_limit"}
+Set $\alpha=\beta=0$ and fix $\gamma>0$. For $0<c\le1$, let $m(c)$ be the supremum of the real $m$ for which $F(a,b)-m(a^2+b^2)/2$ is convex on $0<a<b\le c$. Then
+$$
+\lim_{c\downarrow0} c^5m(c)=\gamma(7-\sqrt{41}).
+$$
+For the limiting cost $G(u,v)=\gamma/[v^2(v-u)]$ on $0\le u<v\le1$, the least directional Hessian over Euclidean unit directions is $\gamma(7-\sqrt{41})$. Some unit direction at $(0,1)$ attains it. At every other depth pair in the extended domain, every unit direction gives a strictly larger value. The infimum on $0<u<v\le1$ is approached by legal pairs with $u\downarrow0$ and $v=1$.
+:::
+
+::: proof
+The normalized costs $c^3 F(cu,cv)$ extend smoothly to $u=0$ for $0<v\le1$. Their Hessians in unit directions have a uniform lower bound $3\gamma/[8v^2(v-u)]$ for $0\le c\le1$. A fixed boundary trial bounds the minimum from above. The floor confines minimizers to a common compact subset separated from $u=v$, where the minima converge by continuity. The Hessian criterion and continuity along legal depths identify the extended minimum with $c^5 m(c)$ for $c>0$.
+
+At $c=0$ the Hessian scales as $v^{-5}$. At relative gap $(v-u)/v=1$ the normalized matrix after dividing out $\gamma$ is $\left(\begin{smallmatrix}2&-4\\-4&12\end{smallmatrix}\right)$. Comparing quadratic forms by a sum of squares shows strict increase for a smaller relative gap in each unit direction. The smaller eigenvalue at relative gap one is $7-\sqrt{41}>0$, so $v<1$ also increases the curvature strictly.
+
+The full proof is checked by the Lean kernel.
+:::
+
 ### Only the anchor reading has uncertainty
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Exact infimum and limiting collision depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
