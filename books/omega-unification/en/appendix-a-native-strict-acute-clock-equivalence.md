@@ -132,3 +132,68 @@ Hence the nontrivial Fourier coefficients obey the uniform bound $\beta_N=(1-\ka
 The uniform mean-zero gap makes the signed-identity intrinsic laws converge to Haar at every large $N$ for six letters and along even $N$ for five. In particular exponential Wasserstein convergence follows by smoothing a Lipschitz observable at heat time $\tau$, with error $O(\sqrt\tau+\beta_N\tau^{-3/4})$, optimized at $\tau=\beta_N^{4/5}$. For two balls of radius $\epsilon/2$ around identity and any target rotation, their Haar mass is comparable to $\epsilon^3$. Their correlation after $N$ steps is positive once $\beta_N$ is below that mass, yielding an $\epsilon$-approximation with $O(\log(1/\epsilon))$ blocks. Conversely $2^N$ words have covering volume at most $O(2^N\epsilon^3)$, so universal approximation needs $N\ge3\log_2(1/\epsilon)-O(1)$.
 
 Prepending the fixed signed-identity six-letter acute prefix $(13,455,330,15015,429,10)$ includes the original exact direct-reference arrival at $C$. Its fixed intrinsic rotation only translates the subsequent Haar law. The full-word RH estimate has depth $5N$ or $6N$, with conditional error $B(C32^N/\log T)$ or $B(C64^N/\log T)$ respectively. A fixed prefix changes the relative constant by a factor $2^6$. The shared clock and signed records remain exact at each finite word, and the intrinsic contraction holds uniformly over its preparation bracket.
+
+## Shortest signed-identity half-overlap loops in all 64 gates
+
+`CERT` At the exact acute matching root $A=(x,x,w,x)$, retain all 64 original gates. The two four-letter words
+$$
+(105,2,154,15015),\qquad(105,2730,429,13)
+$$
+have signed factor pair $(1,1)$, and the same scalar-height sequence $(x,-(w+x)/2,-w,(x-w)/2,x)$. All consecutive overlaps equal $1/2$ and all three-dimensional inverse-Gauss arcs are regular. Their actual edge lengths, coordinate and proper times at common constant speed, and additive reset-log station records agree exactly.
+
+The exact finite classification uses the 24 twice-scaled binary tetrahedral integer units, either one coordinate $\pm2$ or four coordinates $\pm1$. A signed product pair is one of 576 states. Its normal is $(w a+x b)/4$ with integer coefficient vectors $a,b$, obtained from the two prepared reference directions. With $t=w/x$ and the certified root enclosure, each half-overlap test reduces to an exact quadratic polynomial in $t$. Every nonzero test polynomial has strict sign on the root enclosure, by bounding its variation by the enclosure width times a derivative bound. Thus all 576 states have exactly 12 half-overlap outgoing transitions. Exact endpoint and interior scalar peak tests leave 5760 regular transitions. Distinct finite scalar-height forms at this root are also distinguished by the rational sign tests.
+
+Enumerating closed signed-identity paths by backward reachability gives counts $0,10,0,280,624$ at lengths 1 through 5. Every two-edge path retraces its first short normal arc and has identity intrinsic transport. The asserted two four-letter paths therefore attain the shortest length for nontrivial frame differences at signed identity in the positive-half-overlap model.
+
+Writing the normal numerator of state $i$ as $n_i(t)$ and $E=16(t^2+3)$, an edge has transport $I+K/E+2K^2/(3E^2)$ with $K=n_jn_i^t-n_in_j^t$. Symbolic matrix multiplication for the displayed four-letter words gives intrinsic cosines $47/81$ and
+$$
+\frac{47t^8+64t^7+764t^6+112t^5+3746t^4-1568t^3+7436t^2-2960t+4391}{81(t^2+3)^4}.
+$$
+The latter is enclosed by $0.5914998548067277141223993\pm3.20\times10^{-26}$. The commutator entry at ambient indices $(1,3)$, numbered from zero, is $0.5688312838131483824270496\pm6.20\times10^{-26}$. Consequently the rotations have distinct axes and the first has infinite order by its rational cosine. The angle of the second lies strictly between zero and $\pi$. The subgroup closure is $SO(3)$ by the circle normalizer criterion. Every nontrivial Fourier matrix of their independent fair-choice walk has spectral radius less than one by the unitary triangle-equality argument. Their first-moment spectral radius satisfies $0.862552<\rho<0.862553$, as certified by isolating the cubic intrinsic characteristic roots. Every block already has signed identity. The conditional RH error at depth $4N$ is $B(C16^N/\log T)$.
+
+The six-letter construction above is minimal for a different explicit requirement, simultaneous orthogonal conjugacy on an open parameter interval to a fixed noncommuting pair with the same height schedule and exact signed identity. Necessarily the individual traces and relative trace are constant. Exact integer transport matrices over common scalar denominators at the two rational parameters $161/500$ and $163/500$ test this requirement for every regular-at-root path of lengths four and five. At length four 445 pairs pass all three trace equality tests and each commutes at the first parameter. At length five no pair passes. The six-letter constant pair attains this criterion. This finite obstruction concerns the simultaneous-conjugacy requirement.
+
+## A normal right triangle with equal physical and logarithmic clocks
+
+`CERT` For an unrestricted ambient mounting let $B,E,F$ be orthonormal, with scalar heights $b=-33/50$, $e=-9/40$, and $f\in[9/20,1/2]$. Such a mount exists since $b^2+e^2+f^2<1$. Set
+$$
+p=941/1000,\quad q=489/500,\quad A=pB+\sqrt{1-p^2}E,\quad C=qB+\sqrt{1-q^2}F.
+$$
+Then $A\cdot B=p$, $B\cdot C=q$, $A\cdot C=pq$, so the folded and direct additive reset-log readings agree exactly. The scalar heights are $a=bp+e\sqrt{1-p^2}$ and $c=bq+f\sqrt{1-q^2}$ at $A,C$. The $AB$ full squared height amplitude $b^2+e^2$ equals $0.486225<1/2$. The $BC$ height increases from $b$ and stays negative for $0\le f\le351/500$. For the direct arc the scalar height is positive sine interpolation of its two negative endpoint heights and increases pointwise with $f$. At $f=0$ its full amplitude is below $1/2$ by exact radical interval evaluation. Thus all three arcs are regular on the interval.
+
+Define $D(f)=L(a,b;p)+L(b,c;q)-L(a,c;pq)$ using the actual metric speed above. Outward Arb quadrature gives $D(9/20)>9\cdot10^{-5}$ and $D(1/2)<-3\cdot10^{-5}$. Differentiating the fixed-angle speed with respect to the moving second endpoint gives $k'=\sqrt{1-q^2}/\sqrt{1-c_{\mathrm{edge}}^2}$, $P'=2kk'$, $H'=k'\sin t$ and $J'=k'\cos t$. Outward interval integration proves $-0.004<D'<-0.001$ throughout. Consequently there is a unique root on this interval enclosed by
+$$
+f_*=0.4847658679330427216753332\pm2.26\times10^{-26}.
+$$
+At this real mount the actual folded and direct lengths agree exactly, so both coordinate and proper time and the additive log reading at the common endpoint agree under the ultrastatic common-speed rule. This construction admits arbitrary orthonormal mounts.
+
+For normal orthogonal unit outgoing tangents $E,F$ at height $b$, the actual inner product is $(\ell^2-\beta^2)ef/(1-b^2)$, where $\ell=1/\sqrt2$ and $\beta=1/\sqrt2-1/(2\sqrt{1-b^2})$ are the meridian and angular inverse-Gauss scales. Thus actual right join requires $ef=0$. At this particular equal-clock mount the outward actual angle is $167.7299841576429003482052^\circ\pm2.64\times10^{-23}$.
+
+The intrinsic triangle rotation has cosine $(p+q)/(1+pq)=959500/960149$ by the exact adapted Gram transport product. It has infinite order and normalized tangent trace $2879149/2880447$. The scalar clocks agree at the common arrival while this relative intrinsic transport is nonidentity.
+
+## The finite native obstruction away from global composition
+
+`CERT` For arbitrary strict positive overlaps $p,q,d$ with $d=pq$, all non-global signed original native splices have actual folded-minus-direct gap greater than $1/50$ when the prescribed arcs are regular. The scalar-matching noncentral relative factors have two-dimensional rational coincidence plane $E$. As before use integer matrices $M_i=2G_i,M_k=2G_k$, $N=E^tE$, $B=M_iE,C=M_kE$. Write $n,a,b,c$ for the binary quadratics of $N,E^tB,B^tC,E^tC$. Then $p=a/(2n)$, $q=b/(4n)$, $d=c/(2n)$, and the homogeneous quartic condition is $4nc-ab=0$.
+
+Exactly 12736 triples have identically zero quartic and in every one some overlap is constant 0, 1 or $-1/2$. The other 74816 triples use 224 nonzero primitive quartics. Factor them over the rationals, isolate every real projective root including infinity, and test strict overlap inequalities and the exact endpoint/interior height-peak criterion. For raw scalar height polynomials $h_a,h_b$ divided by $2\sqrt n$ and raw overlap polynomial $u$ divided by $4n$, the interior extremum is tested by $(4nh_b-uh_a)(4nh_a-uh_b)>0$. Its required full amplitude condition is
+$$
+2[4n(h_a^2+h_b^2)-2uh_ah_b]<16n^2-u^2.
+$$
+The exact algebraic sign tests give 18432 strict indexed projective candidates, of which 10560 are regular. Outward balls for their six metric data are enclosed in 66 covering boxes, using common sign and reversal symmetries. An approximate key only chooses a covering box, and every rigorous ball is unioned into that box. Complex-ball quadrature for every full box certifies folded-minus-direct gap $>0.02$. The smallest certified enclosure is $0.02324130021990045642903524211418868\pm1.87\times10^{-36}$.
+
+The global case has 64 coincident-pair triples excluded by strict $p=p^2$, and 576 distinct two-sign-change triples. Independent cube conjugations reduce the latter to canonical diagonal conjugation with vertices $(w,x,y,z),(w,z,x,y),(w,y,-z,-x)$ and 24 fixed physical scalar projections. For an imaginary unit direction $v$ let $\alpha=1-v_xv_y-v_xv_z-v_yv_z$, $\beta=1+v_xv_y+v_xv_z-v_yv_z$ and $\gamma=1-v_xv_y+v_xv_z+v_yv_z$. The squared imaginary norm must be $s=(\alpha+\beta-\gamma)/(\alpha\beta)$, and the overlaps are $1-s\alpha,1-s\beta,1-s\gamma$. This is the remaining continuous domain for general native equality. Its length gap can approach zero at degenerating overlaps.
+
+## Strict actual gap for simultaneous right joins on the waist
+
+`ARGUED` Suppose a normal right join at $B$ lies on the reflection waist and is also actually right. Reversal permits the first normal tangent's scalar component to be zero. Then $A,B$ both lie on the waist. Write $\alpha=\arccos p$, $\beta=\arccos q$, $\gamma=\arccos(pq)$. If $C$ is on the waist too, the strict inequality follows from the angular triangle inequality and the waist radius $\rho_0=1/\sqrt2-1/2$.
+
+Otherwise reflect the scalar sign to take the height of $C$ equal to $c>0$. An arc of normal angle $\phi$ from waist to height $c$ has squared amplitude $P=c^2/\sin^2\phi$ and monotonically increasing height. Its angular speed with respect to height is
+$$
+Q_P(h)=\frac{\sqrt{1-P}}{(1-h^2)\sqrt{P-h^2}}.
+$$
+With $\rho(h)=\sqrt{1-h^2}/\sqrt2-1/2$ its actual length is the integral of $\sqrt{1/[2(1-h^2)]+\rho(h)^2 Q_P(h)^2}$ on $[0,c]$. The direct angle $\gamma>\beta$ has smaller $P$ and larger angular speed. The pointwise length difference is bounded above by $\rho(h)$ times the angular-speed difference, so
+$$
+L(A,C)-L(B,C)\le \rho_0(\psi_2-\psi_1),\qquad
+\cos\psi_1=q/\sqrt{1-c^2},\quad\cos\psi_2=p\cos\psi_1.
+$$
+Here $\psi_i$ are the normalized imaginary-direction distances, whose integrals equal the respective angular speeds. If $\psi_1>0$, the projected strict spherical right-triangle inequality gives $\psi_2-\psi_1<\alpha$; if $\psi_1=0$, the radial weight $\rho(h)<\rho_0$ for $h>0$ makes the length comparison strict. Hence $L(A,C)<L(A,B)+L(B,C)$ in every such prescribed regular waist join. Their additive normal-log readings remain exactly equal.
