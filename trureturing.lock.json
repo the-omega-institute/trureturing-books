@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2d8dc96be27f2d23d1b9ce4390902e37ceee891c",
-  "pinned_at": "2026-12-11T00:33:30Z",
+  "commit": "d9d7e7b4ba04055251d92a190d52af7c0e176072",
+  "pinned_at": "2026-12-11T01:40:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -32660,6 +32660,19 @@
       "line": 311,
       "signature": "theorem traceNorm_eq_of_hilbertBasis {T : H →L[ℂ] H} (h : IsTraceClass T) {w : Set H} (b : HilbertBasis w ℂ H) : traceNorm T h = ∑' i, (⟪b i, CFC.abs T (b i)⟫_ℂ).re"
     },
+    "D5/S3/Quantum/Analysis/TraceClass/FinitePinching.norm_sum_compress_eq_and_le": {
+      "module": "D5/S3/Quantum/Analysis/TraceClass/FinitePinching",
+      "name": "TraceClassCompression.norm_sum_compress_eq_and_le",
+      "kind": "theorem",
+      "statement_id": "sha256:e864ada2311464c167c59cf6029dc26332dff781250f0c038dd19aa3f22c9420",
+      "line": 53,
+      "signature": "theorem norm_sum_compress_eq_and_le {ι : Type*} [Fintype ι] (P : ι → H →L[ℂ] H) (hP : ∀ i, IsStarProjection (P i)) (horth : ∀ i j, i ≠ j → P i * P j = 0) (T : TraceClass H) : ‖∑ i, compress (P i) T‖ = ∑ i, ‖compress (P i) T‖ ∧ (∑ i, ‖compress (P i) T‖) ≤ ‖T‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/TraceClass/GeneralProduct.isTraceClass_mul_of_isHilbertSchmidt": {
       "module": "D5/S3/Quantum/Analysis/TraceClass/GeneralProduct",
       "name": "isTraceClass_mul_of_isHilbertSchmidt",
@@ -38810,14 +38823,9 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16",
       "kind": "theorem",
-      "statement_id": "sha256:4ac70fb10c49218e59551d528954951159128045acaec21fcc9f0484a70f74e9",
-      "line": 604,
-      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:5a5aca53a3d9b282eafb2a5f3f9b659918223fd082a752c6d498e439b0de367a",
+      "line": 626,
+      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)"
     },
     "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
