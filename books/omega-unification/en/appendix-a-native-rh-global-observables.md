@@ -62,3 +62,79 @@ $$
 and all other masses vanish. In particular the zero atom vanishes. Taking just the opposite endpoints $q_0$ and $-q_0$ gives another example. Alternate them on half-periods and execute the three-letter macro $(1,910,462)$ or its inverse at each flip. The usual two constant arc integrations of the binary square wave give the combined mass $8/(\pi^2 n^2)$ at odd $n\ge1$, zero elsewhere.
 
 A probability mixture of these periodic laws over fundamental frequencies gives exactly the corresponding mixture of their spectral measures. A constant process can supply any added zero-frequency mass. Hence a target symmetric probability measure admitting such a positive ladder decomposition is globally realizable in this native model. Every ladder used with positive mixture mass must contribute only to its support. The construction gives a sufficient criterion and concrete arithmetic spectra. For the complete RH spectrum the necessary additive condition and this sufficient ladder condition remain separate tests.
+
+## Exact global RH Gram data from a continuously traversed native circle
+
+`ARGUED` Let $K$ be the complete corrected RH kernel, $M=K(0)>0$, and $U=M-K$. For positive ordinates counted with analytic multiplicity, write $a_\gamma=2/(\gamma^2+1/4)$. The complete cosine expansion gives $K(x)=\sum_{\gamma>0}a_\gamma\cos(\gamma x)$ and $\sum_{\gamma>0}a_\gamma=M$.
+
+The six scalar-zero native normals have numerators
+$$
+i+j,\qquad i+k,\qquad -j+k,\qquad -i-j,\qquad -i-k,\qquad j-k
+$$
+and denominator $\sqrt2$. Index them cyclically as $q_0,\ldots,q_5$. Their original gate addresses are $(1,910,462,1,910,462)$. We have $\langle q_0,q_1\rangle=1/2$ and $q_{j+2}=q_{j+1}-q_j$. Set $u=q_0$ and $v=(2q_1-q_0)/\sqrt3$. These are orthonormal pure imaginary quaternions, and
+$$
+q_j=u\cos(j\pi/3)+v\sin(j\pi/3).
+$$
+Consequently the six prescribed minor arcs are the six successive sectors of the great circle $q(\theta)=u\cos\theta+v\sin\theta$. Each sector has normal angle $\pi/3$, scalar height zero throughout, and actual length $\rho_0\pi/3$, where $\rho_0=1/\sqrt2-1/2$. The symbolic gate and arc replay checks all six endpoint transitions and the circle parametrization.
+
+Draw an ordinate $\Gamma$ once per sample with masses $a_\gamma/M$. Independently draw $\Phi$ uniformly modulo $2\pi$. At every real station time use the continuous normal
+$$
+Q(t)=q(\Phi+\Gamma t).
+$$
+For each sample the normal follows the prescribed arcs in order and has constant actual speed $\rho_0\Gamma$. A bounded station interval meets finitely many sectors. The uniform phase remains uniform conditional on $\Gamma$ when time is shifted, proving stationarity of the path law. Orthonormality gives $\langle Q(s),Q(t)\rangle=\cos(\Gamma(t-s))$, so
+$$
+\mathbb E\langle Q(s),Q(t)\rangle=K(t-s)/M
+\qquad(s,t\in\mathbb R).
+$$
+This identity gives a real Hilbert isometry between the closed span of the complete spectral translation vectors and the closed span of the corresponding $Q(t)$ in $L^2$. The trajectory includes observations inside the gate arcs. The six gate vertices specify the sectors and the observation space contains the full circle.
+
+Every constant-speed circle law that realizes this exact global Gram kernel has the same absolute angular speed law. Indeed its cosine transform determines the finite symmetric measure obtained by equally splitting each positive angular speed between the two signs, with any speed-zero mass retained at zero. Fourier uniqueness then determines the original law on $[0,\infty)$. The first moment argument below gives infinite expected actual length on every span $H>0$ for an exact law.
+
+## Least expected length in the constant-speed circle class
+
+For a probability law $\nu$ on angular speeds in $[0,\infty)$, let $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$ and $m_1(\nu)=\int\gamma\,d\nu(\gamma)$. With uniform initial phase this law uses the same six sectors at the sampled constant speed. Zero speed gives a constant path. The expected actual length on the fixed span $H>0$ is $H\rho_0m_1(\nu)$. Define $\mathcal L_H(\delta)$ to be its infimum over laws satisfying $\sup_{0\le x\le H}|C_\nu(x)-K(x)/M|\le\delta$. As $\delta\downarrow0$, writing $D=\log(1/\delta)$, one has
+$$
+\mathcal L_H(\delta)
+=\frac{H\rho_0}{2\pi M}\bigl(D+\log D\bigr)^2+O_H(D).
+$$
+In particular the leading coefficient of $\log^2(1/\delta)$ is $H\rho_0/(2\pi M)$.
+
+For the lower bound, nonnegative integration gives
+$$
+\int_0^\infty\frac{1-\cos y}{y^2}\,dy
+=\int_0^\infty t\left(\int_0^\infty e^{-ty}(1-\cos y)\,dy\right)dt
+=\int_0^\infty\frac{dt}{1+t^2}=\frac{\pi}{2}.
+$$
+Tonelli's theorem and scaling therefore give the identity, including infinite values,
+$$
+m_1(\nu)=\frac{2}{\pi}\int_0^\infty\frac{1-C_\nu(x)}{x^2}\,dx.
+$$
+Fix $h_0\in(0,\min(H,1/2)]$. For small positive $\delta$ set $b=\delta/D<h_0$. On $[b,h_0]$ the error bound gives $1-C_\nu(x)\ge U(x)/M-\delta$. Use $U(x)=\frac x2\log(1/x)-c_0x+O(x^2)$ to get
+$$
+m_1(\nu)\ge \frac{\log^2(1/b)}{2\pi M}
+-O_H(\log(1/b))-\frac{2\delta}{\pi b}.
+$$
+Here $\log(1/b)=D+\log D$ and $\delta/b=D$. The bound is uniform in the admissible law. At $\delta=0$, integration over $[b,h_0]$ and then $b\downarrow0$ proves that the first moment is infinite.
+
+For the upper bound, let $N_+(T)$ count the positive ordinates up to $T$ with multiplicity. The pinned cumulative Riemann–von Mangoldt estimate gives
+$$
+N_+(T)=B(T)+O(\log^2T),\qquad
+B(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right).
+$$
+Since $N_+(T)=O(T\log T)$, Stieltjes partial summation with $w(t)=2/(t^2+1/4)$ gives
+$$
+R_T=\sum_{\gamma>T}a_\gamma=O(\log T/T).
+$$
+Indeed $w(t)N_+(t)\to0$ and $\int_T^\infty |w'(t)|N_+(t)\,dt=O(\log T/T)$. With $f(t)=2t/(t^2+1/4)$ the same summation gives
+$$
+\sum_{\gamma\le T}\gamma a_\gamma
+=\frac{\log^2T}{2\pi}+O(\log T).
+$$
+For this formula, integrate $f(t)B'(t)$ from a fixed positive lower endpoint. We have $f(t)=2/t+O(t^{-3})$ and $B'(t)=\log(t/(2\pi))/(2\pi)$. The cumulative remainder contributes a bounded quantity because $f(T)O(\log^2T)=O(\log^2T/T)$ and $\int^\infty |f'(t)|\log^2t\,dt<\infty$. This calculation accounts for all analytic occurrences through $N_+$.
+
+Retain each target mass with $\gamma\le T$ and put the omitted probability $R_T/M$ at zero speed. The new cosine transform exceeds the target by a nonnegative quantity bounded by $2R_T/M$ for every real argument. Choose $T=A D/\delta$ with a sufficiently large fixed $A$. This meets the required tolerance. Its first moment is
+$$
+\frac{1}{M}\sum_{\gamma\le T}\gamma a_\gamma
+=\frac{(D+\log D)^2}{2\pi M}+O(D),
+$$
+because $\log T=D+\log D+\log A$. Multiplying the matching first moment bounds by $H\rho_0$ proves the stated infimum asymptotic. The lower estimate uses only lags in $[0,H]$, and the same upper law approximates uniformly on the whole real line.
