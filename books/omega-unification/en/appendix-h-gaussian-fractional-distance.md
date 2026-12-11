@@ -630,6 +630,16 @@ In the physical window, the identity $D_2=(g_2/T_2)(\eta_2-\sigma_2)$ has trace 
 
 Using these coefficients when the spacing shrinks with the window width requires an estimate uniform in $\ell$. The error in the crossing kernel is concentrated near two depths, the center of the window and the end of the last complete cell. Slicing the exterior by depth bounds the trace-norm error of the Gram operator before normalization by an absolute constant.
 
+::: {.lemma #lem-ou-localized-cross-gram-series title="Trace-norm convergence of a localized mixed Gram series" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedCrossGram.hasSum_localized_cross_gram"}
+Fix a Hilbert basis $(b_i)$ of a complete complex Hilbert space $\mathcal H$, and let $R,S$ be bounded linear operators on $\mathcal H$. Let $(Q_j)_{j\in I}$ be a family of bounded linear operators indexed by a countable set $I$, with each $Q_j$ self-adjoint and idempotent. For each $x\in\mathcal H$, assume that $\sum_{j\in I}Q_jx$ converges unconditionally in norm to $x$.
+
+Assume each $Q_jR$ and $Q_jS$ is Hilbert–Schmidt and the numbers $c_j=\|Q_jR\|_2\|Q_jS\|_2$ are summable, where $\|U\|_2^2=\sum_i\|Ub_i\|^2$. Then there is a family $(L_j)_{j\in I}$ of trace-class operators with underlying bounded operators $(Q_jR)^*(Q_jS)$. The operator $R^*S$ is trace class, and $\sum_{j\in I}L_j$ converges unconditionally in trace norm to $R^*S$. For every finite subset $F\subseteq I$,
+
+$$
+\left\|R^*S-\sum_{j\in F}L_j\right\|_1\le\sum_{j\in I\setminus F}c_j.
+$$
+:::
+
 ::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="Uniform finite-width comparison at order two for small spacing" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9957, comment 7627558536, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
 First take the Gaussian cutoff limit at each fixed physical half-width $A$ and center. Use the single, full-weight positive Cauchy covariance after carrier removal and the lattice and symbol of [@thm-ou-order-two-critical-depth-disturbance]. Suppose $A\ge 2e^2$, $H=\log A$, and $0<\ell\le1$. Take $n=\lfloor\log(A/2)/\ell\rfloor$ or $n=\lfloor H/\ell\rfloor$. For the full trace-norm disturbance $\Delta_Y=\|(1-\Pi_{A,\ell})Y\|_1$, an absolute constant $c$ works for both floors in
 
@@ -677,7 +687,11 @@ $$
 \qquad \sup_j\|Q_j\widetilde C_\pm\|_2\le\|h\|_{L^2(\mathbb R)} .
 $$
 
-Translating by the integer part of either center leaves a geometric series on each side. Integrating the row bound also gives $\|R\|_2^2\le c$. For the mixed product, the Hilbert–Schmidt product inequality gives the absolutely trace-norm-convergent series
+Translating by the integer part of either center leaves a geometric series on each side. Integrating the row bound also gives $\|R\|_2^2\le c$. The model operator has $\|\widetilde C_\pm\|_2^2=T\|h\|_{L^2(\mathbb R)}^2$, so both operators are bounded from the input space $\mathcal H=L^2((-\log 2,\infty))$ to the output space $\mathcal K=L^2(\mathbb R)$.
+
+Extend the two operators to off-diagonal blocks on $\mathcal H\oplus\mathcal K$ by $(x,y)\mapsto(0,Rx)$ and $(x,y)\mapsto(0,\widetilde C_\pm x)$. Extend each output slice projection to $0\oplus Q_j$ and add the input projection $1_{\mathcal H}\oplus0$. Since the intervals $J_j$ partition the output axis, the finite sums of these self-adjoint idempotents, directed by inclusion, converge strongly to the identity on the direct sum. The added projection annihilates both extended operators, so its mixed term is zero. The extension preserves the Hilbert–Schmidt norms on the output slices, and the row estimates above show that these factors are Hilbert–Schmidt and their norm products are summable.
+
+By [@lem-ou-localized-cross-gram-series], the mixed product equals the sum of the slice products in the input diagonal block. Restriction to $\mathcal H$ preserves the trace norms of those blocks. The Hilbert–Schmidt product inequality then gives the bound
 
 $$
 R^*\widetilde C_\pm=\sum_j(Q_jR)^*(Q_j\widetilde C_\pm),
@@ -686,7 +700,7 @@ R^*\widetilde C_\pm=\sum_j(Q_jR)^*(Q_j\widetilde C_\pm),
 \le\sum_j\|Q_jR\|_2\|Q_j\widetilde C_\pm\|_2\le c .
 $$
 
-The finite sums of the slice projections converge strongly to the identity, so the partial sums converge strongly to the left-hand side. Trace-norm convergence implies operator-norm convergence, so the two limits agree. The trace-norm error of any finite partial sum is bounded by the omitted terms in the majorant.
+The series converges absolutely in trace norm. The same lemma bounds the trace-norm error of each finite partial sum by the omitted terms in the scalar series of norm products.
 
 The adjoint mixed term has the same bound, and $\|R^*R\|_1=\|R\|_2^2$. Adding these three terms bounds the Gram error at each endpoint. Pulling the Grams back to the common physical input and adding over the orthogonal exterior outputs gives $\|G_2-\widetilde C^*\widetilde C\|_1\le c$, where $\widetilde C$ is the pair of model crossings. The bound includes blocks across the center and blocks involving the tails. Finite pinching averages conjugations by the cell sign unitaries and contracts the trace norm. Hence $\Delta_{G_2}=\Delta_{\widetilde C^*\widetilde C}+O(1)$.
 

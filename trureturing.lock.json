@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "338f2bbc502a672036225eb6ee3ff513f7b68b87",
-  "pinned_at": "2026-12-11T16:30:34Z",
+  "commit": "eab1e48712f0720a0497761172135de1d1ec5a8e",
+  "pinned_at": "2026-12-11T18:09:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33297,6 +33297,19 @@
       "statement_id": "sha256:e1db87e27d203de39901cf6af7a322d453d4891ba1032c7e5fea2cefde3f4696",
       "line": 237,
       "signature": "theorem traceNorm_mul_le_of_isHilbertSchmidt {R S : H →L[ℂ] H} (hR : IsHilbertSchmidt R) (hS : IsHilbertSchmidt S) (hRS : IsTraceClass (R * S)) {w : Set H} (b : HilbertBasis w ℂ H) : traceNorm (R * S) hRS ≤ Real.sqrt (∑' i : w, ‖R (b i)‖ ^ 2) * Real.sqrt (∑' i : w, ‖S (b i)‖ ^ 2)"
+    },
+    "D5/S3/Quantum/Analysis/TraceClass/LocalizedCrossGram.hasSum_localized_cross_gram": {
+      "module": "D5/S3/Quantum/Analysis/TraceClass/LocalizedCrossGram",
+      "name": "TraceClass.hasSum_localized_cross_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:f5bbefe1779b7d2fd04bb7740d6ca3b903c784cd566af22d87416b5c1e8c3eb6",
+      "line": 32,
+      "signature": "theorem hasSum_localized_cross_gram {ι : Type*} [Countable ι] {w : Set H} (b : HilbertBasis w ℂ H) (R S : H →L[ℂ] H) (Q : ι → H →L[ℂ] H) (hQ : ∀ j, IsStarProjection (Q j)) (hresolution : ∀ x : H, HasSum (fun j => Q j x) x) (hR : ∀ j, IsHilbertSchmidt (Q j * R)) (hS : ∀ j, IsHilbertSchmidt (Q j * S)) (hlocal : Summable (fun j => localizedCrossGramBound b R S (Q j))) : ∃ L : ι → TraceClass H, (∀ j, (L j).1 = star (Q j * R) * (Q j * S)) ∧ ∃ hT : IsTraceClass (star R * S), HasSum L (ofOperator (star R * S) hT) ∧ ∀ F : Finset ι, ‖ofOperator (star R * S) hT - ∑ j ∈ F, L j‖ ≤ ∑' j : {j // j ∉ F}, loc",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifference.traceNorm_localized_power_difference_le": {
       "module": "D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifference",

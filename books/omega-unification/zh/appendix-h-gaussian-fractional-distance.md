@@ -630,6 +630,16 @@ $$
 
 要把这些系数用于间距随窗宽缩小的情形，需要对 $\ell$ 一致的宽度估计。越窗核的误差集中在两处深度附近，即窗中心和最后一个完整格的末端。按窗外深度分片，可以在归一化前将 Gram 算子的迹范数误差控制在常数量级。
 
+::: {.lemma #lem-ou-localized-cross-gram-series title="局部混合 Gram 级数的迹范数收敛" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedCrossGram.hasSum_localized_cross_gram"}
+设 $\mathcal H$ 为完备复 Hilbert 空间，固定 Hilbert 基 $(b_i)$，令 $R,S$ 为 $\mathcal H$ 上的有界线性算子。设 $(Q_j)_{j\in I}$ 是由可数集 $I$ 编号的有界线性算子族，每个 $Q_j$ 都自伴且幂等。对每个 $x\in\mathcal H$，假设 $\sum_{j\in I}Q_jx$ 在范数下无条件收敛到 $x$。
+
+假设每个 $Q_jR$ 和 $Q_jS$ 都是 Hilbert–Schmidt 算子，且 $c_j=\|Q_jR\|_2\|Q_jS\|_2$ 可求和，其中 $\|U\|_2^2=\sum_i\|Ub_i\|^2$。则存在迹类算子族 $(L_j)_{j\in I}$，其中每个 $L_j$ 所对应的有界算子是 $(Q_jR)^*(Q_jS)$。算子 $R^*S$ 属于迹类，级数 $\sum_{j\in I}L_j$ 在迹范数下无条件收敛到 $R^*S$，且对任意有限子集 $F\subseteq I$，
+
+$$
+\left\|R^*S-\sum_{j\in F}L_j\right\|_1\le\sum_{j\in I\setminus F}c_j.
+$$
+:::
+
 ::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="阶数二小间距的一致有限宽度比较" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9957, comment 7627558536, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
 在每个固定物理半宽 $A$ 和中心先取高斯截断极限，沿用去载波后的单支、全权重正 Cauchy 协方差及 [@thm-ou-order-two-critical-depth-disturbance] 的格点和符号。设 $A\ge 2e^2$、$H=\log A$、$0<\ell\le1$，并取 $n=\lfloor\log(A/2)/\ell\rfloor$ 或 $n=\lfloor H/\ell\rfloor$。以 $\Delta_Y=\|(1-\Pi_{A,\ell})Y\|_1$ 记全迹范数扰动，则有同时适用于两种取整的绝对常数 $c$，使
 
@@ -677,7 +687,11 @@ $$
 \qquad \sup_j\|Q_j\widetilde C_\pm\|_2\le\|h\|_{L^2(\mathbb R)} .
 $$
 
-对任一中心，按其整数部分平移后，两侧均为几何级数。另由行积分界有 $\|R\|_2^2\le c$。对混合乘积，Hilbert–Schmidt 乘积不等式使下列级数在迹范数下绝对收敛
+对任一中心，按其整数部分平移后，两侧均为几何级数。另由行积分界有 $\|R\|_2^2\le c$。模型算子也有 $\|\widetilde C_\pm\|_2^2=T\|h\|_{L^2(\mathbb R)}^2$，故两者都是从输入空间 $\mathcal H=L^2((-\log 2,\infty))$ 到输出空间 $\mathcal K=L^2(\mathbb R)$ 的有界算子。
+
+在 $\mathcal H\oplus\mathcal K$ 上将两算子延拓为非对角块 $(x,y)\mapsto(0,Rx)$ 和 $(x,y)\mapsto(0,\widetilde C_\pm x)$。每个输出分片投影延拓为 $0\oplus Q_j$，再添上输入投影 $1_{\mathcal H}\oplus0$。区间 $J_j$ 划分整个输出轴，故这些自伴幂等投影的有限和按包含关系强收敛到直和空间的恒等算子。新添的投影把两个延拓算子都送到零，故对应的混合项为零。输出分片上的 Hilbert–Schmidt 范数在延拓后相同，上面的行积分估计给出这些局部因子的 Hilbert–Schmidt 性及其范数乘积的可求和性。
+
+由 [@lem-ou-localized-cross-gram-series]，混合乘积在直和空间的输入对角块上等于分片之和。限制到 $\mathcal H$ 保持迹范数，结合 Hilbert–Schmidt 乘积不等式得
 
 $$
 R^*\widetilde C_\pm=\sum_j(Q_jR)^*(Q_j\widetilde C_\pm),
@@ -686,7 +700,7 @@ R^*\widetilde C_\pm=\sum_j(Q_jR)^*(Q_j\widetilde C_\pm),
 \le\sum_j\|Q_jR\|_2\|Q_j\widetilde C_\pm\|_2\le c .
 $$
 
-有限分片投影之和强收敛到恒等算子，故部分和强收敛到左侧。迹范数收敛蕴含算子范数收敛，因而两极限相同。任意有限部分和的迹范数误差至多为上界级数中被略去的项之和。
+级数在迹范数下绝对收敛。由同一引理，任意有限部分和的迹范数误差至多为右侧范数乘积级数中被略去的项之和。
 
 伴随混合项也有同一界，且 $\|R^*R\|_1=\|R\|_2^2$。将这三项相加得到每端的 Gram 误差界，再拉回同一物理输入窗并将两个正交窗外输出的 Gram 相加，得 $\|G_2-\widetilde C^*\widetilde C\|_1\le c$，其中 $\widetilde C$ 为两个模型越窗算子组成的映射。这一估计已计入跨中心和涉及尾格的块。有限捏合是各格符号酉共轭的平均，在迹范数下为缩并，故 $\Delta_{G_2}=\Delta_{\widetilde C^*\widetilde C}+O(1)$。
 
