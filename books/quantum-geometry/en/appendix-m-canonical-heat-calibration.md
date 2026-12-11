@@ -675,7 +675,76 @@ Take $X=R-\mu>0$. The actual sample points are exactly $R\pm d+iy$, up to order.
 
 **The precise information boundary.** Both candidates and both readings use the same $X$. This proves label nonidentifiability, not nonidentifiability of the displacement parameter itself. Equality of full records makes the original affine and chordal distances zero; multiplication by $-y$ or a common nominal calibration cannot separate them. No large readings or diverging condition number is needed.
 
-The minimum degree in this same-degree polynomial subclass remains either four or five. Degrees one through three are excluded directly: degree one cannot contain a double origin; a degree-two simple source must be $z(z-r)$, and a degree-three double-origin source must be $z^2(z-r)$. For finite nonzero $r$, neither inverse-root sum can vanish. The degree-five construction does not exclude degree four under all fixed tail budgets and arbitrarily large offsets, so no optimality is claimed. It also gives no such lower bound when unequal source degrees or an additional exponential gauge are allowed.
+**Why the arbitrarily-large-offset guarantee needs degree at least five.** Fix the preceding two nominal positions and $y,t>0$, and write the centre as $\ell=X+\mu$. We will prove that two complete heat readings of any real quartic simple/double-origin sources with exact zero gauge can agree at at most $22$ real centres. This exclusion needs neither real-rootedness, a multiplicity cap nor tail budgets, so it retains every original promise. Source coefficients may vary arbitrarily with $X$; this is not merely a bound for one fixed source pair.
+
+Nonzero constant scaling preserves heat logarithmic derivatives, so make both sources monic. Write the simple source as $z(z^3+Az^2+Bz+C)$, where $C\ne0$; its nonzero inverse-root sum is $-B/C$. Write the double source as $z^2(z^2+Ez+D)$, where $D\ne0$; its inverse-root sum is $-E/D$. Zero gauge makes both sums vanish. Thus every quartic candidate and its actual heat image have the forms
+
+$$
+\begin{aligned}
+F_s&=z^4+Az^3+Cz,&F_m&=z^4+Dz^2,&CD&\ne0,\\
+p=T_tF_s&=z^4+Az^3+12tz^2+(C+6At)z+12t^2,\\
+q=T_tF_m&=z^4+(D+12t)z^2+2Dt+12t^2.
+\end{aligned}
+$$
+
+Here the finite canonical factors introduce exactly $\exp(z\sum_{r\ne0}1/r)$, which is compatible with a nonzero constant normalization of a polynomial precisely when the inverse sum vanishes. All heat integrals and derivatives follow from the finite Gaussian moment formula above. To eliminate the source coefficients, locally define five polynomials:
+
+$$
+\begin{aligned}
+U&=-z^6-6tz^4-36t^2z^2+72t^3,&V&=2z^5+8tz^3+24t^2z,\\
+W&=-3z^4-12tz^2+12t^2,&J&=z^4+12t^2,&K&=-z^2+2t.
+\end{aligned}
+$$
+
+Direct differentiation and multiplication, with $a=A/D$ and $b=C/D$, give
+
+$$
+p'q-pq'=AU+DV+CW+ADJ+CDK,\qquad
+\frac{p'q-pq'}D=aU+bW+AJ+CK+V.
+$$
+
+Put $h=2(y^2-d^2)$ and retain $k=(d^2+y^2)^2$, so $B_*(u)=u^4+hu^2+k$. Equal complete readings and nonzero denominators make the Wronskian vanish at $z=\ell\pm d+iy$; its real coefficients give the two conjugate zeros. The four points are distinct, so $B_*$ divides the translated Wronskian.
+
+For a polynomial $v(z)$, let $r(v)$ be the four-coefficient column, in ascending powers, of the remainder of $v(\ell+u)$ modulo $B_*(u)$. Define
+
+$$
+M=[r(U),r(W),r(J),r(K)],\qquad \Delta=\det M,
+\qquad n_j=\det(M\text{ with column }j\text{ replaced by }-r(V)).
+$$
+
+Monic division makes these determinants real polynomials in $\ell,h,k,t$, independent of the source coefficients. Divisibility gives $M(a,b,A,C)^T=-r(V)$. The adjugate identity gives $n=\Delta(a,b,A,C)^T$ even when $\Delta=0$. Since $Ab=Ca$, every actual collision must satisfy
+
+$$
+\mathcal E(\ell):=n_3n_2-n_4n_1=\Delta^2(Ab-Ca)=0.
+$$
+
+**Nonvanishing without expansion.** Write $R_n=r(z^n)$. The leading term in row $j$ is $\binom nj\ell^{n-j}$ for $j=0,1,2,3$; reducing $u^m$ with $m\ge4$ into that row contributes only lower powers of $\ell$. For the distinct nonnegative integers $n_1,\ldots,n_4$ used below, it follows that
+
+$$
+\det[R_{n_1},R_{n_2},R_{n_3},R_{n_4}]
+=\frac{\prod_{i<j}(n_j-n_i)}{0!1!2!3!}
+\ell^{n_1+n_2+n_3+n_4-6}+\text{lower powers}.
+$$
+
+The coefficient is the Vandermonde determinant for the four polynomials $\binom nj$, of degrees $j$ and leading coefficients $1/j!$. Column operations using the exact identity $W+3J=12tK+24t^2$ give the following table; brackets show the columns determining the leading term, with any external factor.
+
+| Determinant | Leading columns after cancellation | Degree in $\ell$ | Leading coefficient |
+| --- | --- | --- | --- |
+| $\Delta$ | $24t^2[-R_6,R_0,R_4,-R_2]$ | $6$ | $1536t^2$ |
+| $n_1$ | $24t^2[-2R_5,R_0,R_4,-R_2]$ | $5$ | $960t^2$ |
+| $n_2$ | $[-R_6,-2R_5,R_4,-R_2]$ | $11$ | $-8$ |
+| $n_3$ | $[-R_6,-3R_4,-2R_5,-R_2]$ | $11$ | $-24$ |
+| $n_4$ | $[-R_6,-12tR_2,R_4,-2R_5]$ | $11$ | $96t$ |
+
+Specifically, the second column of $\Delta,n_1$ reduces to $24t^2R_0$ using columns three and four. For $n_4$, column four has been replaced, so use only column three to reduce column two to $-12tR_2+48t^2R_0$. The formula above gives coefficients $64,20,4,-4,-4$ for exponent orders $(6,0,4,2)$, $(5,0,4,2)$, $(6,5,4,2)$, $(6,4,5,2)$, $(6,2,4,5)$ respectively; multiplying by the displayed factors gives every listed leading term. Lower terms cannot increase the degrees. Therefore $n_3n_2$ has degree $22$ and leading coefficient $192$, whereas $n_4n_1$ has degree at most $16$. Hence
+
+$$
+\mathcal E(\ell)=192\ell^{22}+\text{lower powers}\ne0.
+$$
+
+Once acquisition data are fixed, this is one nonzero polynomial with at most $22$ distinct real roots. All quartic collision centres therefore form a finite set and cannot become unbounded as sources vary. No division by $\Delta$ was made, so singular centres are included. Neither sufficiency of the necessary condition $\mathcal E=0$ nor an enumeration of the centres is needed.
+
+Degrees one through three are excluded directly: degree one cannot contain a double origin; a degree-two simple source must be $z(z-r)$, and a degree-three double-origin source must be $z^2(z-r)$. For finite nonzero $r$, neither inverse-root sum can vanish. Together with the construction above, **five is the minimum same degree for the original universal guarantee**: every prescribed two-probe bank and fixed positive $y,t,C_0$ admits exact-zero-gauge simple/double collisions at arbitrarily large common offsets, retaining cap two, both inverse-square tail bounds and the normalized simple-tail bound. This does not exclude finite-offset quartic examples, require degree five at a single fixed position, or cover unequal source degrees or an additional exponential gauge.
 
 With exact $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include unrestricted $X+x_j$, violating the small-displacement premise, so they do not refute the sufficient budget $y/(16K)$. This construction does not settle degree-five exact-zero-gauge banks of three or more probes, multiple-time or adaptive acquisition. The next proof treats every finite prescribed bank with its different degree and multiplicity conditions. Gaussian bias and original-metric errors still require separate budgets; this $b=0$, exact-clock subclass exhibits an additional position obstruction.
 
