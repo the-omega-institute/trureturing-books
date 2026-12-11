@@ -675,6 +675,43 @@ Take $X=R-\mu>0$. The actual sample points are exactly $R\pm d+iy$, up to order.
 
 **The precise information boundary.** Both candidates and both readings use the same $X$. This proves label nonidentifiability, not nonidentifiability of the displacement parameter itself. Equality of full records makes the original affine and chordal distances zero; multiplication by $-y$ or a common nominal calibration cannot separate them. No large readings or diverging condition number is needed.
 
+**Every positive-width gauge interval permits quartic ambiguity (complete manual derivation).** If the two gauges are separately unknown within a prescribed interval $(-\alpha,\alpha)$, where $\alpha>0$, degree four suffices. Fix any distinct $x_1,x_2$ and positive $y,t,C_0,\alpha$ first. There is $R_0$ such that every $R>R_0$ admits monic real-rooted quartic sources with simple versus double origins, every other root simple, all preceding tail budgets, the common initial bound $K$ and equality of both full readings. Reuse the local heat collision, but solve the equations anew after omitting the balancing roots.
+
+$$
+\begin{aligned}
+F_s(z)&=zP(z-R),&F_m(z)&=z^2Q(z-R),\\
+G_s(u)&=VP(u)=\varepsilon F_s(R+u),&
+G_m(u)&=V^2Q(u)=\varepsilon^2F_m(R+u).
+\end{aligned}
+$$
+
+For these new $G_s,G_m$, define the four-dimensional remainder map $\Phi$ as above. Its coefficients are now polynomial, and at $\varepsilon=0$ we still have $G_s=P,G_m=Q$ for every nearby coefficient tuple. Hence its limiting Wronskian and complete coefficient derivative are exactly the displayed $W_0,J$. Since $\det J\ne0$, the implicit-function theorem supplies an exact real analytic solution of this new map; the positive-parameter coefficients from the quintic construction are not reused. The degree drop within the fixed quartic coefficient space causes no obstruction.
+
+The same strict sign-interval argument preserves the three and two local roots within a fixed $[-A,A]$. For $R>2A$, all nonzero roots are positive and exceed $R/2$, avoiding the origin, so the multiplicities are exactly as stated. Put $S_i=\sum_{F_i,\ r\ne0}1/r$. Then
+
+$$
+\begin{aligned}
+\sum_{F_s,\ r\ne0}r^{-2}&<12/R^2,&\sum_{F_m,\ r\ne0}r^{-2}&<8/R^2,\\
+0<S_s&<6/R,&0<S_m&<4/R,\\
+F_i(z)&=C_i z^{m_i}e^{-S_i z}\prod_{r\ne0}(1-z/r)e^{z/r},&a_i&=-S_i,\quad b_i=0.
+\end{aligned}
+$$
+
+Require $12/R^2\le\min(C_0,1/(4y^2))$ and $R\ge6/\alpha$. Both original inverse-square budgets, the normalized simple-tail bound and $-\alpha<a_i<0$ follow jointly. This is the actual canonical presentation of the same polynomial, with no change of the heated source. The exact formulas for $S_P,S_Q$ above and coefficient convergence give $Ra_s\to-3$ and $Ra_m\to-2$; the gauges are generally different and neither is exactly zero.
+
+The actual initial logarithmic derivative is $F_i'/F_i=m_i/z+\sum1/(z-r)$, so
+
+$$
+\left|-y\frac{F_s'(iy)}{F_s(iy)}\right|<1+6y/R,\qquad
+\left|-y\frac{F_m'(iy)}{F_m(iy)}\right|<2+4y/R.
+$$
+
+Taking also $R\ge6/(C_0y)$ makes both raw readings smaller than $K=2+C_0y^2$. For the stripped products the corrected-factor estimate separately gives $|-yf_i'(iy)/f_i(iy)|\le m_i+C_0y^2\le K$. Thus the physical time in the preceding short-time window may be fixed before choosing the sources, without changing time, height or budgets.
+
+At zero parameter all four local heat denominators remain nonzero; continuity preserves this. Divisibility for the new map and the exact constant normalizations transfer through the preceding heat translation formula to equal actual full readings at the common $X=R-\mu>0$. Original affine and chordal distances are therefore zero. The implicit solution, sign intervals, denominators and all budgets impose only finitely many sufficiently-large-$R$ conditions and can be satisfied together. This proves existence at every sufficiently large centre, without an explicit certified numerical $R_0$ for general inputs.
+
+This comparison proves quartic sufficiency for the interval class, without establishing its minimum degree. It does not cover $\alpha=0$, $C_0=0$, shared exact nonzero gauge, correctly positioned moving probes, more probes, multiple times or adaptive acquisition. The following exact-zero-gauge degree-five optimality keeps its original scope: an arbitrarily small fixed gauge interval cannot replace an exact-zero promise.
+
 **Why the arbitrarily-large-offset guarantee needs degree at least five.** Fix the preceding two nominal positions and $y,t>0$, and write the centre as $\ell=X+\mu$. We will prove that two complete heat readings of any real quartic simple/double-origin sources with exact zero gauge can agree at at most $22$ real centres. This exclusion needs neither real-rootedness, a multiplicity cap nor tail budgets, so it retains every original promise. Source coefficients may vary arbitrarily with $X$; this is not merely a bound for one fixed source pair.
 
 Nonzero constant scaling preserves heat logarithmic derivatives, so make both sources monic. Write the simple source as $z(z^3+Az^2+Bz+C)$, where $C\ne0$; its nonzero inverse-root sum is $-B/C$. Write the double source as $z^2(z^2+Ez+D)$, where $D\ne0$; its inverse-root sum is $-E/D$. Zero gauge makes both sums vanish. Thus every quartic candidate and its actual heat image have the forms
