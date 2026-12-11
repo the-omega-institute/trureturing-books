@@ -27517,6 +27517,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/AreaCurrentDeterminant.area_current_determinant": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/AreaCurrentDeterminant",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.AreaCurrentDeterminant.area_current_determinant",
+      "kind": "theorem",
+      "statement_id": "sha256:13d2b0e62c7ea124d58769580bbce6613e57709ef1fa8b21543f08f3677ccd48",
+      "line": 96,
+      "signature": "theorem area_current_determinant : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/CCRAbsoluteValueHS.opAbs_sub": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/CCRAbsoluteValueHS",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.CCRAbsoluteValueHS.opAbs_sub",
