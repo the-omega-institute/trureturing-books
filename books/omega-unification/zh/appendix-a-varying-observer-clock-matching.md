@@ -292,3 +292,108 @@ $$
  y\longmapsto (t,\sigma)+y-F_\epsilon(F_0^{-1}(y))
 $$
 在小尺度将圆盘映入自身。Brouwer 不动点定理给出恰好达到指定输出的参数对。缩小圆盘可使 $\alpha$ 任意接近 $\alpha_*$，而所构造观测已满足角速度界 $c_{\rm light}M/(\alpha L)$。这证明上界及尖锐内部权衡。
+
+## 四次标量配准时钟差的实际素数高斯分辨 {#ou-induced-scalar-prime-gaussian}
+
+`MODEL / ARGUED` 使用完整双侧素数幂测度 $\sigma_p=\sum_{n\ge2}\Lambda(n)n^{-1/2}(\delta_{\log n}+\delta_{-\log n})$，高斯 $g_v(t)=(2\pi v)^{-1/2}e^{-t^2/(2v)}$，以及 $P_v=\sigma_p*g_v$。带符号时钟律的关联均值为 $F_{\mu,v}(t)=\int P_v(t-s)d\mu(s)$。方差为 $v=h^2$，$h$ 是标准差。下文范数均限于固定紧中心区间或有限标量探针向量。
+
+在内禀奇异分支采用精确标量角配准，三段法向角为 $a=\epsilon^2 A_*$、$b=\epsilon^3 B_*$、末段 $x=\lambda\epsilon$。令 $R(x)=-\log\cos x$ 并固定时钟增益 $\kappa>0$。配准事件的短时钟和剩余带符号时钟系数为
+$$
+ p=\kappa R(a),\quad q=\kappa[R(b)+R(x)],\quad d=\kappa(C_{\rm match}-C),\qquad S_3=Up+Vq,\quad S_2=Up+V(q+d).
+$$
+两路线采用相同联合符号律 $U,V\in\{\pm1\}$，先假设 $\mathbb EV=0$，与 $U$ 的相关性任意。由一致复位差轮廓有
+$$
+ p=P_0\epsilon^4+o(\epsilon^4),\quad q=Q_\lambda\epsilon^2+O(\epsilon^4),\quad d=D_\lambda\epsilon^4+o(\epsilon^4),
+$$
+其中 $P_0=\kappa A_0^2/2$、$Q_\lambda=\kappa\lambda^2/2$、$D_\lambda=2\kappa\delta_0\lambda^2(1-\lambda^2)$，$A_0^2\delta_0=B_0^2/4$。两路线的均值以 $\Delta_{v,t}=\mathbb E[P_v(t-S_2)-P_v(t-S_3)]$ 比较。
+
+对任意固定有限正方差及中心面板，置 $b_j=P_{v_j}''(t_j)$。则在末段一致有
+$$
+ \Delta_j=\kappa^2\delta_0\lambda^4(1-\lambda^2)b_j\epsilon^6+o(\epsilon^6),\qquad \max_{\rm prefix}\|\Delta\|=\frac{4\kappa^2\delta_0}{27}\|b\|\epsilon^6+o(\epsilon^6).
+$$
+若 $b\ne0$，系数为正，领先最优前缀满足 $\lambda=\sqrt{2/3}$。证明中，完整素数幂级数的每个固定阶高斯导数在局部一致收敛，由 $\log n$ 多项式乘 $e^{-(\log n)^2/(2v)+O(\log n)}$ 作比较。依次对 $d$ 及 $S=Up+Vq$ 作 Taylor 展开得
+$$
+ \Delta=d(q+p\mathbb E[UV])P_v''(t)+O(|d|(p+q)^2+d^2).
+$$
+$p$ 项及余项为 $O(\epsilon^8)$，$qd$ 给出所示系数。中段贡献 $o(\epsilon^6)$，初始零区间可用精确复位配准。多项式 $\lambda^4(1-\lambda^2)$ 最大值为 $4/27$。一个固定非零曲率探针为 $t=0,v=1/4$，因为 $P_v''(0)=2\sum_n \Lambda(n)n^{-1/2}g_v(\log n)((\log n)^2-v)/v^2$ 的每个非零项均为正。对于两个候选均值各自每坐标独立半径 $e$ 的加性误差，当且仅当 $e\ge\|\Delta\|_\infty/2$ 时误差盒相交，中点达到首次相交。因此最佳前缀的尖锐半径为 $(2\kappa^2\delta_0/27)\|b\|_\infty\epsilon^6+o(\epsilon^6)$。若 $\mathbb EV\ne0$，一阶差为 $-\mathbb EV\,D_\lambda P_v'(t)\epsilon^4+o(\epsilon^4)$。保留 $V$ 标签亦可在一阶导数非零处给出四阶差。
+
+### 峰值归一化四阶及原始二阶带宽 {#ou-induced-scalar-prime-gaussian-bands}
+
+令 $L_2=\log2$、$w_2=\log2/\sqrt2$、$g=\log(3/2)$、$I=[L_2-g/4,L_2+g/4]$。峰值归一化比较定义 $N_h(t)=\sqrt{2\pi}h\Delta_{h^2,t}/w_2$。在此固定扫描上，对小 $h,\epsilon$，除 $+L_2$ 之外所有带符号素数幂原子均与相关移位中心保持正距离。对每个固定导数阶，其他原子的总归一化贡献由 $O(h^{-K}e^{-c/h^2})$ 控制，其中 $K,c>0$。将高斯指数对半分，一半给出正间隙因子，另一半由 $\Lambda(n)\le\log n$ 和 $\log n$ 中的高斯衰减一致可加。此涵盖完整真实素数幂尾部。
+
+固定 $0<\lambda<1$ 与 $r>0$。若 $h=r\epsilon^4$，记固定联合权重 $w_{uv}=\Pr(U=u,V=v)$，则中心 $L_2+vq+hy$ 给出局部一致的极限
+$$
+ N_h(L_2+vq+hy)\longrightarrow H_v(y)=\sum_{u=\pm1}w_{uv}\left[e^{-(y-uP_0/r-vD_\lambda/r)^2/2}-e^{-(y-uP_0/r)^2/2}\right].
+$$
+由于 $q/h\to\infty$，两个 $V$ 簇分离。高斯尾给出 $\sup_{t\in I}|N_h(t)|\to\max(\|H_+\|_\infty,\|H_-\|_\infty)>0$。每个极限是质量 $1/2$ 的可积正高斯混合与其非零平移之差。若二者相等，则混合周期性与可积性矛盾。固定或收敛联合权重足以得到上述轮廓极限。若 $h/\epsilon^4\to\infty$ 且 $h$ 有上界，则由小 $h$ 的一阶导数界 $\|N_h\|_\infty\le C|d|/h$ 及其他固定宽度的紧域导数估计，归一化差在局部扫描及完整配准前缀上一致趋零。
+
+更窄的归一化窗口也有一致下界。固定内部 $\lambda$，若 $h=o(\epsilon^4)$，则 $d/h\to\infty$、$q\gg p,d$。在正 $V$ 簇中若 $w_{++}\ge1/4$，在其平移后最右中心 $L_2+q+p+d$ 读数，原簇贡献可忽略。否则 $w_{-+}>1/4$，在原最左中心 $L_2+q-p$ 读数，平移簇贡献可忽略。另一符号簇和其余素数幂在这些中心消失。故即使无偏联合权重变化，归一化上确界也至少为 $1/4-o(1)$。由联合权重单纯形及 $h/\epsilon^4$ 在任意紧正区间的紧性，再结合极限混合的非周期性，可知任意固定 $R>0$、$h\le R\epsilon^4$ 的族具有正下界。由此得到标准差 $\epsilon^4$ 阶的尖锐归一化分辨阈值。
+
+对原始绝对均值误差，转折标准差为 $\epsilon^2$ 阶。若 $h=r\epsilon^2$、$r>0$，固定内部 $\lambda$ 并置 $s=Q_\lambda/r$，在 $t=L_2+hy$ 的原始极限为
+$$
+ \Delta_{h^2,L_2+hy}\longrightarrow \frac{w_2}{\sqrt{2\pi}}\frac{D_\lambda}{r^2}J_s(y),\qquad J_s(y)=\tfrac12[(y-s)e^{-(y-s)^2/2}-(y+s)e^{-(y+s)^2/2}].
+$$
+因两个 $V$ 符号具有相等质量，归一化双峰均值对位移参数 $q/h$ 的导数为 $J_s$。$p/h,d/h$ 项趋零，以原始峰因子 $w_2/(\sqrt{2\pi}h)$ 乘此一阶变化即得极限。在 $y=0$ 为严格负值，模为 $w_2D_\lambda Q_\lambda e^{-Q_\lambda^2/(2r^2)}/(\sqrt{2\pi}r^3)$。高斯尾衰减给出 $I$ 上相应上确界极限。
+
+若 $\epsilon^2=o(h)$ 且 $h\to0$，固定宽度中的相同 Taylor 消去适用于归一化素数峰及全部尾部。原始素数二高斯的领先二阶导数最大绝对值为中心处的 $w_2/(\sqrt{2\pi}h^3)$。包括零差端点在内的全部前缀上，缩放余项为一致 $o(\epsilon^6/h^3)$，其他素数幂仅贡献乘以时钟差的指数小导数因子。因此
+$$
+ \max_{\rm prefix}\sup_{t\in I}|\Delta_{h^2,t}|\sim\frac{w_2}{\sqrt{2\pi}}\frac{4\kappa^2\delta_0}{27}\frac{\epsilon^6}{h^3}.
+$$
+当 $h/\epsilon^2\to\infty$ 时趋零。反过来若 $\epsilon^4\ll h\ll\epsilon^2$，两个 $V$ 簇分离且 $p/h,d/h\to0$。在 $t=L_2+q+h$，由中值公式及远负簇可忽略的导数贡献，正簇的归一化差为 $(d/(2h))e^{-1/2}(1+o(1))$。所以原始响应渐近于 $w_2d/(2\sqrt{2\pi e}h^2)$，趋于无穷。若 $h=O(\epsilon^4)$，一致归一化下界也给出原始发散。这些是针对所约定完整高斯均值与各自精确误差定义的双候选分辨结论。在公共终端，带符号时钟系数对每个符号均相等，故所有带宽下的素数高斯均值全部相同。
+
+### 原始零点记录一致噪声下的最优带宽
+
+对完整带符号 RH Poisson 记录 $H(s)=\sum_\gamma m_\gamma e^{i\gamma s}/(\eta^2+\gamma^2)$，在正半轴使用显式公式 $(\eta^2-D^2)H=B-\sigma_+$，其中 $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$、$\sigma_+=\sum_{n\ge2}\Lambda(n)n^{-1/2}\delta_{\log n}$。在 $L=\log 2$ 周围固定光滑窗 $0\le\chi\le1$，在扫描区间的闭邻域等于一，并在时钟足够小时排除相邻移位素数原子。记 $w=\log 2/\sqrt2$、$g_h(v)=\phi(v/h)/h$、$\phi(v)=e^{-v^2/2}/\sqrt{2\pi}$。精确配准的两个时钟为 $S_3=Up+Vq$、$S_2=Up+V(q+d)$，符号 $U,V$ 的联合律任意但满足 $\mathbb EV=0$，且 $p,d=o(q)$，$q,d>0$ 趋于零。允许窗口上一致范数不超过 $\delta_H$ 的对抗性原始记录误差。
+
+单次标量提取对两个假设使用同一背景 $B$：
+$$
+ Y_i(h,t)=\int\chi(s)g_h(t-s)B(s)\,ds
+ -\langle(\eta^2-D^2)\mathbb EH(s-S_i),\chi(s)g_h(t-s)\rangle.
+$$
+其准确标量噪声增益为
+$$
+ n(h,t)=\int\left|\eta^2\chi(s)g_h(t-s)-D_s^2[\chi(s)g_h(t-s)]\right|\,ds.
+$$
+把误差与该核积分，得到整个区间 $[-\delta_H n,\delta_H n]$，核的符号取得端点。因此在有界带宽和扫描区间上对 $|Y_2-Y_3|/(2n)$ 取上确界，就是此类提取的尖锐可区分噪声半径。
+
+当 $h\to0$ 时，在扫描区间一致有 $h^2 n=J(\eta h)+O(e^{-c/h^2})$，其中 $c>0$，
+$$
+ J(a)=\int|1+a^2-z^2|\phi(z)\,dz
+ =a^2(4\Phi(\sqrt{1+a^2})-3)+4\sqrt{1+a^2}\,\phi(\sqrt{1+a^2}).
+$$
+在 $\pm\sqrt{1+a^2}$ 分割 Gaussian 积分并估计窗口导数的 Gaussian 尾项即得。特别是 $h^2n\to4\phi(1)$。带宽远离零时，增益连续且严格为正，因为非零紧支撑测试函数无法满足 $f''=\eta^2 f$。
+
+两记录的差等于 $w\mathbb E[g_h(t-L-S_2)-g_h(t-L-S_3)]$ 加上 $O(d(p+q+d))$ 的光滑背景差。后一界来自对 $d$ 的 Taylor 展开以及 $\mathbb EV=0$ 的抵消。由 $\sup|\phi'|=\phi(1)$，素数对比的绝对值至多 $wdh^{-2}\phi(1)$。带宽远离零时，它为 $O(d(p+q+d))$。在 $h=q,t=L$，Taylor 展开得到对比 $-wdq^{-2}\phi(1)(1+o(1))$，故尖锐原始抗噪半径为
+$$
+ \delta_H^*=\frac{w}{8}d(1+o(1)).
+$$
+若 $h/q$ 有正的有限极限，记 $y=(t-L)/h$、$s=q/h$，则乘以 $h^2$ 并除以 $wd$ 的对比渐近为 $[(y-s)\phi(y-s)-(y+s)\phi(y+s)]/2$。其绝对最大值 $\phi(1)$ 要求两个导数项取得相反极值，即 $(y,s)=(0,1)$。若 $h/q\to0$，分离的两个符号簇各有质量 $1/2$，每个中心至少有一簇以 $h$ 为单位一致远离，半径的上极限至多 $wd/16$。若 $h/q\to\infty$，无偏抵消给出 $o(d)$ 半径。Gaussian 密度界 $|\mathbb Eg_h(t-L-S_2)-\mathbb Eg_h(t-L-S_3)|\le\phi(0)/h$ 还表明 $h=o(d)$ 时半径为 $o(d)$。所以每个渐近最优单次提取均有 $h/q\to1$、$(t-L)/h\to0$。
+
+完整双侧素数 Gaussian 尾项为 $O(h^{-1}e^{-c'/h^2})$，两时钟的尾项对比为 $O(dh^{-3}e^{-c'/h^2})$。证明将 Gaussian 指数分为其他原子的固定间隙与可求和权重 $(1+\log n)^2 n^{-1/2}e^{-(\log n-O(1))^2/4}$。实际配准前缀有 $q\sim\kappa\lambda^2\epsilon^2/2$、$d\sim2\kappa\delta_0\lambda^2(1-\lambda^2)\epsilon^4$，故一致滞后界 $M\sim\kappa\delta_0\epsilon^4/2$ 给出最大原始抗噪半径 $w\kappa\delta_0\epsilon^4/16+o(\epsilon^4)$，在 $\lambda=1/\sqrt2$、$h\asymp\epsilon^2$ 取得。输出的峰值归一化同时按同一因子缩放噪声增益。归一化记录 $F_\eta=(\eta/Z)H$ 则使原始半径乘以 $\eta/Z$。
+
+对保留原权重的有限高度目录，一致零点遗漏误差等于 $E_T=\sum_{|\gamma|>T}m_\gamma/(\eta^2+\gamma^2)$，时钟平均前在零处取等。使用经典零点计数估计进行 Stieltjes 积分得
+$$
+ E_T=\frac{\log(T/(2\pi))+1}{\pi T}+O_\eta(\log T/T^2).
+$$
+在最优带宽下严格充分条件为 $\delta_H+E_T<(w/8-o(1))d$，例如沿该分支留固定原始误差余量时 $T\epsilon^4/\log T\to\infty$。此尾项代价使用一致误差界，确定性有限目录可能具有更精细的抵消。冻结 RH 输入提供显式公式的实际实带符号零点解释。极小极大结论的域是对抗性一致原始误差下的单次标量 Gaussian 提取，联合扫描等其他估计器需要各自的噪声分析。
+
+### 素数尖点的尖锐原始记录判别
+
+在排除其他所有素数幂原子的 $L=\log2$ 固定正邻域，同一显式公式给出
+$$
+ H(s)=\tfrac w2|s-L|+R(s),\qquad R''(s)=\eta^2H(s)-B(s),\qquad w=\frac{\log2}{\sqrt2}.
+$$
+事实上，定义 $H$ 的带符号零点级数由经典零点计数一致收敛并连续，其分布二阶导数为 $\eta^2H-B+w\delta_L$。减去 $w|s-L|/2$ 抵消原子。具有给定连续二阶导数的分布与其二次原函数仅相差仿射函数，故余项有连续二阶导数。在更小的闭窗口及其所有足够小的平移上，$R'$ 均为 Lipschitz 函数。
+
+仍取 $S_3=Up+Vq$、$S_2=Up+V(q+d)$，$\mathbb EV=0$、$q,d>0$、$p,d=o(q)$，记 $H_i(s)=\mathbb EH(s-S_i)$。光滑余项对比在窗口上一致为 $O(d(p+q+d))$。证明对从 $q$ 到 $q+d$ 的位移参数求导，减去为零的 $-\mathbb EV\,R'(s)$，再用 $R'$ 的 Lipschitz 界积分。尖点对比由反三角不等式知绝对值至多 $wd/2$。当 $p<q$，在 $s=L$ 每个符号对均满足 $|Up+V(q+d)|-|Up+Vq|=d$。实际上整个 $|s-L|\le q-p$ 区域都取得同样差值。因此
+$$
+ \|H_2-H_3\|_{L^\infty(\text{窗口})}
+   =\tfrac w2 d+O(d(p+q+d)).
+$$
+两个完整记录的一致误差球（半径 $\delta_H$）相交当且仅当 $2\delta_H\ge\|H_2-H_3\|_\infty$。必要性由三角不等式给出，充分性取两者逐点中值。故尖锐原始记录可区分半径为
+$$
+ \delta_{H,\mathrm{raw}}^*=\tfrac w4 d(1+o(1)).
+$$
+在 $L$ 作一次原始取值即可渐近达到该半径，对联合符号律一致成立。它是显式公式微分信号单次 Gaussian 提取最优值 $wd/8$ 的两倍。微分提取的导数噪声增益造成此常数差异，而原始零点记录直接保留了尖点。
+
+使用实际配准前缀的一致滞后 $M\sim\kappa\delta_0\epsilon^4/2$ 以及所有前缀相同的无偏平移余项估计，对前缀优化的尖锐窗口原始记录抗噪半径为 $w\kappa\delta_0\epsilon^4/8+o(\epsilon^4)$，在 $\lambda=1/\sqrt2$ 渐近取得。这里假设共同绝对谱坐标 $L$ 已标定。原权重有限目录与测量误差在此中心给出充分条件 $\delta_H+E_T<(w/4-o(1))d$，其中 $E_T$ 是前述零点遗漏界。该原始判别可直接在中心取值，无需显式公式微分和 Gaussian 带宽选择。冻结 RH 输入仍提供指定的实际实带符号零点解释。乘以 $\eta/Z$ 归一化时半径也乘以 $\eta/Z$。

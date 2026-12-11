@@ -292,3 +292,108 @@ $$
  y\longmapsto (t,\sigma)+y-F_\epsilon(F_0^{-1}(y))
 $$
 maps this disk into itself for small scales. Brouwer's fixed-point theorem gives a pair of parameters attaining the prescribed output exactly. Shrinking the disk makes $\alpha$ arbitrarily close to $\alpha_*$, while the constructed observer already obeys the rate bound $c_{\rm light}M/(\alpha L)$. This proves the upper bound and hence the sharp interior tradeoff.
+
+## Actual-prime Gaussian resolution of the quartic scalar-registration clock lag {#ou-induced-scalar-prime-gaussian}
+
+`MODEL / ARGUED` Use the full bilateral prime-power measure $\sigma_p=\sum_{n\ge2}\Lambda(n)n^{-1/2}(\delta_{\log n}+\delta_{-\log n})$ with Gaussian $g_v(t)=(2\pi v)^{-1/2}e^{-t^2/(2v)}$ and $P_v=\sigma_p*g_v$. The mean associated with a signed clock law is $F_{\mu,v}(t)=\int P_v(t-s)d\mu(s)$. The variance is $v=h^2$, with $h$ the standard deviation. All norms below refer to fixed compact center intervals or finite scalar probe vectors.
+
+On the induced singular branch use the exact scalar-angle registration, with normal angles $a=\epsilon^2 A_*$, $b=\epsilon^3 B_*$, $x=\lambda\epsilon$ on the triple long leg. Put $R(x)=-\log\cos x$ and fix the clock gain $\kappa>0$. The two short and remaining signed-clock coefficients at registered events are
+$$
+ p=\kappa R(a),\quad q=\kappa[R(b)+R(x)],\quad d=\kappa(C_{\rm match}-C),\qquad S_3=Up+Vq,\quad S_2=Up+V(q+d).
+$$
+Take the same joint sign law for $U,V\in\{\pm1\}$ on both routes and first assume $\mathbb EV=0$. Correlation with $U$ is unrestricted. By the uniform reset-lag profile,
+$$
+ p=P_0\epsilon^4+o(\epsilon^4),\quad q=Q_\lambda\epsilon^2+O(\epsilon^4),\quad d=D_\lambda\epsilon^4+o(\epsilon^4),
+$$
+where $P_0=\kappa A_0^2/2$, $Q_\lambda=\kappa\lambda^2/2$, $D_\lambda=2\kappa\delta_0\lambda^2(1-\lambda^2)$ and $A_0^2\delta_0=B_0^2/4$. The means of the two routes are compared by $\Delta_{v,t}=\mathbb E[P_v(t-S_2)-P_v(t-S_3)]$.
+
+For any fixed finite panel of positive variances and centers, set $b_j=P_{v_j}''(t_j)$. Then uniformly along the long leg,
+$$
+ \Delta_j=\kappa^2\delta_0\lambda^4(1-\lambda^2)b_j\epsilon^6+o(\epsilon^6),\qquad \max_{\rm prefix}\|\Delta\|=\frac{4\kappa^2\delta_0}{27}\|b\|\epsilon^6+o(\epsilon^6).
+$$
+The coefficient is positive whenever $b\ne0$, and the leading optimal prefix satisfies $\lambda=\sqrt{2/3}$. To prove this, every fixed Gaussian derivative of the exact prime-power series converges locally uniformly by comparison with a polynomial in $\log n$ times $e^{-(\log n)^2/(2v)+O(\log n)}$. Taylor expansion in $d$ and then in $S=Up+Vq$ gives
+$$
+ \Delta=d(q+p\mathbb E[UV])P_v''(t)+O(|d|(p+q)^2+d^2).
+$$
+The $p$ term and remainder are $O(\epsilon^8)$, while $qd$ supplies the displayed coefficient. The middle interval contributes $o(\epsilon^6)$ and the initial plateau can use exact reset equality. The polynomial $\lambda^4(1-\lambda^2)$ has maximum $4/27$. One fixed nonzero-curvature probe is $t=0,v=1/4$, because every nonzero term of $P_v''(0)=2\sum_n \Lambda(n)n^{-1/2}g_v(\log n)((\log n)^2-v)/v^2$ is positive. For independent coordinatewise additive errors of radius $e$ on each of the two candidate means, the error boxes first intersect at $e=\|\Delta\|_\infty/2$. Their midpoint attains this bound. Hence the sharp radius at the best prefix is $(2\kappa^2\delta_0/27)\|b\|_\infty\epsilon^6+o(\epsilon^6)$. If $\mathbb EV\ne0$, the first-order contrast is $-\mathbb EV\,D_\lambda P_v'(t)\epsilon^4+o(\epsilon^4)$. A retained $V$ label likewise yields fourth-order contrast at a probe with nonzero first derivative.
+
+### Quartic normalized and quadratic raw bandwidths {#ou-induced-scalar-prime-gaussian-bands}
+
+Let $L_2=\log2$, $w_2=\log2/\sqrt2$, $g=\log(3/2)$, and $I=[L_2-g/4,L_2+g/4]$. For a peak-normalized comparison define $N_h(t)=\sqrt{2\pi}h\Delta_{h^2,t}/w_2$. On this fixed scan, for small $h,\epsilon$, all signed prime-power atoms except $+L_2$ are a positive distance from every relevant shifted center. At each fixed derivative order their total normalized contribution is bounded by $O(h^{-K}e^{-c/h^2})$ for constants $K,c>0$. Split the Gaussian exponent into two halves, one giving the positive gap factor and the other summable uniformly by $\Lambda(n)\le\log n$ and Gaussian decay in $\log n$. This handles the entire actual prime-power tail.
+
+Fix $0<\lambda<1$ and $r>0$. If $h=r\epsilon^4$ and $w_{uv}=\Pr(U=u,V=v)$ denote fixed joint weights, the centers $L_2+vq+hy$ give the locally uniform limits
+$$
+ N_h(L_2+vq+hy)\longrightarrow H_v(y)=\sum_{u=\pm1}w_{uv}\left[e^{-(y-uP_0/r-vD_\lambda/r)^2/2}-e^{-(y-uP_0/r)^2/2}\right].
+$$
+The two $V$ clusters separate because $q/h\to\infty$. Gaussian tails give $\sup_{t\in I}|N_h(t)|\to\max(\|H_+\|_\infty,\|H_-\|_\infty)>0$. Each limit is a nonzero translation difference of a positive integrable Gaussian mixture of mass $1/2$. Equality to a nontrivial translate would make that mixture periodic and contradict integrability. Fixed or convergent joint weights suffice for these profile limits. If $h/\epsilon^4\to\infty$, with $h$ bounded above, the normalized contrast vanishes uniformly over the local scan and the complete registered prefix by the first-derivative bound $\|N_h\|_\infty\le C|d|/h$ for small $h$ and compact derivative estimates otherwise.
+
+There is also a uniform lower bound for narrower normalized windows. For fixed interior $\lambda$, if $h=o(\epsilon^4)$ then $d/h\to\infty$ and $q\gg p,d$. In the positive-$V$ cluster, when $w_{++}\ge1/4$, evaluate at its shifted rightmost center $L_2+q+p+d$, where the old cluster has negligible mass. Otherwise $w_{-+}>1/4$, and evaluation at its old leftmost center $L_2+q-p$ makes the shifted cluster negligible. The other sign cluster and all other prime powers vanish at these centers. Thus the normalized supremum is at least $1/4-o(1)$, even for varying unbiased joint weights. Compactness of the joint weight simplex and of $h/\epsilon^4$ in any compact positive interval, together with nonperiodicity of the limiting mixtures, gives a positive lower bound for every family $h\le R\epsilon^4$ with fixed $R>0$. This proves the sharp normalized resolution threshold at standard deviation of order $\epsilon^4$.
+
+For raw absolute mean errors the crossover is at standard deviation of order $\epsilon^2$. If $h=r\epsilon^2$ with $r>0$, fix an interior $\lambda$ and set $s=Q_\lambda/r$. At $t=L_2+hy$ the raw limit is
+$$
+ \Delta_{h^2,L_2+hy}\longrightarrow \frac{w_2}{\sqrt{2\pi}}\frac{D_\lambda}{r^2}J_s(y),\qquad J_s(y)=\tfrac12[(y-s)e^{-(y-s)^2/2}-(y+s)e^{-(y+s)^2/2}].
+$$
+Since the two $V$ signs have equal masses, the normalized two-peak mean has derivative $J_s$ in the shift parameter $q/h$. The $p/h$ and $d/h$ terms tend to zero, and multiplying this first variation by the raw peak factor $w_2/(\sqrt{2\pi}h)$ gives the limit. At $y=0$ it is strictly negative, of magnitude $w_2D_\lambda Q_\lambda e^{-Q_\lambda^2/(2r^2)}/(\sqrt{2\pi}r^3)$. Decay of the Gaussian tails gives the corresponding supremum limit on $I$.
+
+If $\epsilon^2=o(h)$ and $h\to0$, the same Taylor cancellations used at fixed width apply to the normalized prime peak and all its tails. The leading second derivative of the raw prime-two Gaussian has maximum absolute value $w_2/(\sqrt{2\pi}h^3)$ at its center. All scaled remainders are $o(\epsilon^6/h^3)$ uniformly in the prefix, including zero-lag endpoints, and the other prime powers contribute exponentially smaller derivative factors multiplied by the clock differences. Thus
+$$
+ \max_{\rm prefix}\sup_{t\in I}|\Delta_{h^2,t}|\sim\frac{w_2}{\sqrt{2\pi}}\frac{4\kappa^2\delta_0}{27}\frac{\epsilon^6}{h^3}.
+$$
+This tends to zero for $h/\epsilon^2\to\infty$. Conversely when $\epsilon^4\ll h\ll\epsilon^2$, the two $V$ clusters separate while $p/h,d/h\to0$. At $t=L_2+q+h$ the positive cluster's normalized difference is $(d/(2h))e^{-1/2}(1+o(1))$, using the mean value formula and negligible derivative contribution from the distant negative cluster. The raw response is therefore asymptotic to $w_2d/(2\sqrt{2\pi e}h^2)$ and diverges. For $h=O(\epsilon^4)$ the uniform normalized lower bound gives raw divergence as well. These are two-candidate resolution statements for the stipulated full Gaussian means and the respective exact error conventions. At the shared terminal event the signed clock coefficients coincide for every sign choice, so all prime Gaussian means agree for every bandwidth.
+
+### Optimal bandwidth under bounded raw zero-record error
+
+For the full signed RH Poisson record $H(s)=\sum_\gamma m_\gamma e^{i\gamma s}/(\eta^2+\gamma^2)$ use the positive-half-line explicit formula $(\eta^2-D^2)H=B-\sigma_+$, where $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$ and $\sigma_+=\sum_{n\ge2}\Lambda(n)n^{-1/2}\delta_{\log n}$. Fix a smooth aperture $0\le\chi\le1$ around $L=\log 2$ which equals one on a closed neighborhood of the scan interval and excludes adjacent shifted prime atoms for all sufficiently small clocks. Write $w=\log 2/\sqrt2$, $g_h(v)=\phi(v/h)/h$, and $\phi(v)=e^{-v^2/2}/\sqrt{2\pi}$. Let the exactly registered clock shifts be $S_3=Up+Vq$, $S_2=Up+V(q+d)$ for signs $U,V$ of arbitrary joint law satisfying $\mathbb EV=0$, with $p,d=o(q)$ and $q,d>0$ tending to zero. An adversarial raw error of size $\delta_H$ is allowed in the uniform norm over the aperture.
+
+For a single scalar extraction use the same background $B$ in each hypothesis:
+$$
+ Y_i(h,t)=\int\chi(s)g_h(t-s)B(s)\,ds
+ -\langle(\eta^2-D^2)\mathbb EH(s-S_i),\chi(s)g_h(t-s)\rangle.
+$$
+The precise scalar noise gain is
+$$
+ n(h,t)=\int\left|\eta^2\chi(s)g_h(t-s)-D_s^2[\chi(s)g_h(t-s)]\right|\,ds.
+$$
+The raw error ball maps onto the interval $[-\delta_H n,\delta_H n]$ by integration against the displayed kernel, with endpoints attained by its sign. Thus the supremum over bounded widths and centers in the scan interval of $|Y_2-Y_3|/(2n)$ is the sharp discrimination radius for this class.
+
+As $h\to0$, uniformly in the scan interval, $h^2 n=J(\eta h)+O(e^{-c/h^2})$ for some $c>0$, where
+$$
+ J(a)=\int|1+a^2-z^2|\phi(z)\,dz
+ =a^2(4\Phi(\sqrt{1+a^2})-3)+4\sqrt{1+a^2}\,\phi(\sqrt{1+a^2}).
+$$
+This follows by splitting the Gaussian integral at $\pm\sqrt{1+a^2}$ and bounding the cutoff derivative terms by Gaussian tails. In particular $h^2 n\to4\phi(1)$. Away from zero width the gain is continuous and strictly positive because a nonzero compactly supported test function cannot solve $f''=\eta^2 f$.
+
+The difference equals $w\mathbb E[g_h(t-L-S_2)-g_h(t-L-S_3)]$ plus a smooth background difference $O(d(p+q+d))$. The latter follows by Taylor expansion in $d$ and cancellation of $\mathbb EV$. Since $\sup|\phi'|=\phi(1)$, the absolute prime contrast is at most $wdh^{-2}\phi(1)$. At widths bounded away from zero it is $O(d(p+q+d))$. At $h=q,t=L$, Taylor expansion gives contrast $-wdq^{-2}\phi(1)(1+o(1))$. It follows that the sharp asymptotic raw radius is
+$$
+ \delta_H^*=\frac{w}{8}d(1+o(1)).
+$$
+If $h/q$ has a positive finite limit, the contrast multiplied by $h^2/(wd)$ is asymptotic to $[(y-s)\phi(y-s)-(y+s)\phi(y+s)]/2$, with $y=(t-L)/h$ and $s=q/h$. Its absolute maximum $\phi(1)$ requires $(y,s)=(0,1)$, since both derivative terms must attain opposite extrema. If $h/q\to0$, the two separated sign clusters each carry mass $1/2$, and one is uniformly remote in units of $h$ at every center. The resulting radius has limsup at most $wd/16$. If $h/q\to\infty$, unbiased cancellation gives $o(d)$ radius. The bound $|\mathbb Eg_h(t-L-S_2)-\mathbb Eg_h(t-L-S_3)|\le\phi(0)/h$ also gives $o(d)$ radius when $h=o(d)$. These estimates prove that every asymptotically optimal single extraction has $h/q\to1$ and $(t-L)/h\to0$.
+
+The complete bilateral prime Gaussian tails obey $O(h^{-1}e^{-c'/h^2})$, and their two-clock contrast obeys $O(dh^{-3}e^{-c'/h^2})$, by splitting the Gaussian exponent between the fixed gap from the other atoms and a summable weight $(1+\log n)^2 n^{-1/2}e^{-(\log n-O(1))^2/4}$. At the actual registered prefix $q\sim\kappa\lambda^2\epsilon^2/2$, $d\sim2\kappa\delta_0\lambda^2(1-\lambda^2)\epsilon^4$. The uniform lag bound $M\sim\kappa\delta_0\epsilon^4/2$ therefore gives maximal raw tolerance $w\kappa\delta_0\epsilon^4/16+o(\epsilon^4)$ at $\lambda=1/\sqrt2$, with $h\asymp\epsilon^2$. Multiplying the output by its peak-normalization factor multiplies the noise gain by the same factor. The normalized record $F_\eta=(\eta/Z)H$ instead scales the raw radius by $\eta/Z$.
+
+For the finite-height catalog with original weights, the uniform omitted-zero error equals $E_T=\sum_{|\gamma|>T}m_\gamma/(\eta^2+\gamma^2)$, with equality at zero before clock averaging. Stieltjes integration using the classical zero-counting estimate gives
+$$
+ E_T=\frac{\log(T/(2\pi))+1}{\pi T}+O_\eta(\log T/T^2).
+$$
+A rigorous sufficient condition at the optimal bandwidth is $\delta_H+E_T<(w/8-o(1))d$, for example $T\epsilon^4/\log T\to\infty$ with a fixed raw-error margin on the branch. This tail payment uses a uniform error bound, and the deterministic finite catalog may admit finer cancellation. The frozen RH input supplies the real signed actual-zero interpretation of the explicit formula. The minimax statement concerns a single scalar Gaussian extraction of a raw record with adversarial uniform error. Joint scans and other estimators require their own noise analysis.
+
+### Sharp raw-record discrimination at the prime cusp
+
+On a fixed positive neighborhood of $L=\log2$ excluding every other prime-power atom, the same explicit formula implies
+$$
+ H(s)=\tfrac w2|s-L|+R(s),\qquad R''(s)=\eta^2H(s)-B(s),\qquad w=\frac{\log2}{\sqrt2}.
+$$
+Indeed the signed-zero sum defining $H$ converges uniformly by classical zero counting and is continuous. Its distributional second derivative is $\eta^2H-B+w\delta_L$. Subtracting $w|s-L|/2$ cancels the atom. The residual has continuous second derivative on the neighborhood, because a distribution with prescribed continuous second derivative differs from its double primitive only by an affine function. In particular $R'$ is Lipschitz on each smaller closed aperture together with every sufficiently small translation of it.
+
+Keep $S_3=Up+Vq$ and $S_2=Up+V(q+d)$ with $\mathbb EV=0$, $q,d>0$, and $p,d=o(q)$; write $H_i(s)=\mathbb EH(s-S_i)$. The smooth residual contrast is uniformly $O(d(p+q+d))$ on the aperture. To see this, differentiate in the displacement from $q$ to $q+d$ and subtract the vanishing term $-\mathbb EV\,R'(s)$. The Lipschitz bound on $R'$ then gives the estimate after integration. The cusp contrast has absolute value at most $wd/2$ by the reverse triangle inequality. At $s=L$, as soon as $p<q$, each individual sign pair gives $|Up+V(q+d)|-|Up+Vq|=d$. In fact the same equality holds throughout $|s-L|\le q-p$. Hence
+$$
+ \|H_2-H_3\|_{L^\infty(\text{aperture})}
+   =\tfrac w2 d+O(d(p+q+d)).
+$$
+The two full-record uniform error balls of radius $\delta_H$ intersect exactly when $2\delta_H\ge\|H_2-H_3\|_\infty$: necessity follows from the triangle inequality, and sufficiency uses their pointwise midpoint. Consequently the sharp raw-record discrimination radius is
+$$
+ \delta_{H,\mathrm{raw}}^*=\tfrac w4 d(1+o(1)).
+$$
+One raw evaluation at $L$ achieves this asymptotic radius, uniformly over the joint sign law. It is twice the optimum $wd/8$ for a single Gaussian extraction of the differential explicit-formula signal. The difference arises from the derivative noise gain in that extraction. The original zero record retains the cusp directly.
+
+Using the uniform actual prefix lag $M\sim\kappa\delta_0\epsilon^4/2$ and the same unbiased translation estimate for all prefixes, the sharp aperture-based raw-record radius optimized over the registered prefix is $w\kappa\delta_0\epsilon^4/8+o(\epsilon^4)$, attained asymptotically at $\lambda=1/\sqrt2$. This assumes the common absolute spectral coordinate $L$ is calibrated. The original-weight finite catalog and instrument noise together give a sufficient condition $\delta_H+E_T<(w/4-o(1))d$ at that center, with the omitted-zero bound $E_T$ above. Neither the explicit-formula derivative nor a Gaussian bandwidth is needed in this raw test, although the RH input remains necessary for the stipulated real signed actual-zero interpretation. Normalization by $\eta/Z$ multiplies the radius by $\eta/Z$.
