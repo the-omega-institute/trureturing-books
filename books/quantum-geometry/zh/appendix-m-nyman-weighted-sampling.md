@@ -245,6 +245,39 @@ $$
 
 固定权重后，极限系数可由一元最小化求出，即沿上边界取 Hessian 的较小特征值，再对内坐标取最小值。
 
+#### 仅内权非零时的精确系数
+
+::: {.theorem #thm-app-m-nyman-pure-inner-curvature-limit title="纯内权情形的极限系数公式" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit"}
+令 $\alpha=\gamma=0$，固定 $\beta>0$。存在唯一实数 $r>2$ 满足
+$$
+-12r^6+88r^5-172r^4+192r^3-255r^2+234r-72=0.
+$$
+归一化曲率 $c^5m(c)$ 收敛到
+$$
+\beta\,\frac{8(1+r)^5(2r-3)}{r^2(3r-4)(2r^2+3)}.
+$$
+在极限问题中，Hessian 在截断三角形和单位方向上的最小值等于这个系数。每个达到最小值的深度对都是 $(r/(1+r),1)$。
+:::
+
+::: proof
+由最佳曲率极限定理，每个最小点都在 $v=1$。在该边界上令 $r=u/(1-u)>0$。在归一化深度坐标 $(u,v)$ 中，$G/\beta$ 的 Hessian 等于下列矩阵乘以 $2(1+r)^5/r^4$
+$$
+\begin{pmatrix}
+r^2-2r+3 & r-r^2\\
+r-r^2 & r^2
+\end{pmatrix}.
+$$
+矩阵的行列式是 $2r^2$，迹为 $2r^2-2r+3$。当 $0<r\le2$ 时，缩放后的行列式除以迹给出至少为 $30$ 的下界。在 $r=5$ 处，与 $(1,21/25)$ 同向的单位方向给出的值严格小于 $30$。因此，使曲率最小的比例必在 $r>2$，此时两个特征值不同。
+
+记上面矩阵的较小特征值为 $\mu$。在最小点对 $2(1+r)^5\mu/r^4$ 求导，并利用 $\mu^2-(2r^2-2r+3)\mu+2r^2=0$，得 $(3r-4)(2r^2+3)\mu=4r^2(2r-3)$。消去 $\mu$ 即得定理中的多项式。令 $r=2+x$ 并将多项式方程除以 $x^3$，得到
+$$
+208/x^3+750/x^2+929/x+416=12x+56x^2+12x^3.
+$$
+在 $x>0$ 上，左侧严格递减，右侧严格递增。因此达到最小值的比例是该多项式在 $r>2$ 上的唯一根。代入 $\mu$ 的表达式即得系数。
+
+完整证明已经 Lean 内核核验。
+:::
+
 ### 仅锚点读数有公差
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="精确下确界与节点合并深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
