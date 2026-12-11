@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "1dfcacd008602c26040f1c4eea932550c5b7fc3e",
-  "pinned_at": "2026-12-11T16:54:34Z",
+  "pinned_at": "2026-12-11T17:43:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19460,6 +19460,19 @@
       "statement_id": "sha256:effed7a7bb4aa1cbd4ed0cc9c289a778003276260e0b51c7db709e0044956b1e",
       "line": 939,
       "signature": "theorem largest_eigenvalue_from_six_readings_swapped (ρ : StateMatrix) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (t : ℝ) (ht : 0 < t) (ht1 : t < 1) (hx : 0 < coarseMass ρ 0) (hy : 0 < coarseMass ρ 1) (hz : 0 < coarseMass ρ 2) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability/CentredOverlapEndpointRanks.centred_overlap_endpoint_density_ranks": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability/CentredOverlapEndpointRanks",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SixMassSpectralStability.centred_overlap_endpoint_density_ranks",
+      "kind": "theorem",
+      "statement_id": "sha256:256c1cbd287a337ff76f9ebaa504b1db0cf7fc5a7f209d1e0dcbc92072513c54",
+      "line": 175,
+      "signature": "theorem centred_overlap_endpoint_density_ranks (x y z α β γ : ℝ) (hx : 0 < x) (hy : 0 < y) (boundary : z = 2 * Real.sqrt (x * y)) (endpoint : (γ - 1/4)^2 = (α - 1/4) * (β - 1/4)) (attainable : ∃ d, RealizesReadoutRank x y z α β γ d) : ((min α β = 1/4 ∨ α ≠ β) → ∀ d, RealizesReadoutRank x y z α β γ d ↔ d = 1) ∧ ((α = β ∧ 1/4 < α ∧ γ = α) → ∀ d, RealizesReadoutRank x y z α β γ d ↔ 1 ≤ d ∧ d ≤ 4) ∧ ((α = β ∧ 1/4 < α ∧ γ = 1/2 - α) → ∀ d, RealizesReadoutRank x y z α β γ d ↔ d = 1 ∨ d = 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

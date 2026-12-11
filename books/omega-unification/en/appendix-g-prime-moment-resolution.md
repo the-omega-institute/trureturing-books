@@ -185,3 +185,19 @@ Use a common base $K_r$ and mix each recovery into it with weight $\lambda=3\eps
 Evenness makes the register diagonal in the fixed orthonormal pair $1,j$, with probabilities $(1+\widehat K(u))/2$ and $(1-\widehat K(u))/2$. The base transform for the uniform lower bound tends uniformly to zero on the query window by the edge limit. For a near-optimal base, the rigidity theorem at one fixed height gives convergence of the scaled law in $W_1$ to $K_*$ with $\widehat K_*(1)=0$, which implies the same local uniform convergence. Both inputs have diagonal probabilities in $[1/4,3/4]$ for small $r$. A classical basis label suffices to simulate the register and its subsequent measurements by preparing the corresponding pure state. The simulation retains the original rule for adaptive queries. The Bernoulli relative entropy bound $(p-q)^2/[q(1-q)]$ and the conditional chain rule bound the transcript entropy by $O_{f,L}(N\epsilon^2r^4)$. An estimator that distinguishes targets separated by $3\epsilon$ gives a binary test with both errors at most $\alpha$. Data processing bounds its entropy below by $(1-2\alpha)\log((1-\alpha)/\alpha)$. [Rigidity of the optimal kernel](appendix-g-prime-quantile-precision.md#ou-zeta-optimal-prime-kernel-rigidity)
 
 Measuring in the pair $1,j$ gives one sign with mean $\widehat K(u)$. Select a prime with probability $p^{-1/2}/W$ on the window and weight the sign by $c^2 W f(\log p-A)/S(r)$. The estimator is unbiased and has single-shot second moment $O_{f,L}(r^{-4})$. The same block-median argument gives the matching upper bound.
+
+### The whole window and a prescribed bandwidth {#ou-zeta-signed-whole-window}
+
+The same optimal sample order, access conditions, and near-optimal-family conclusions hold for every nonzero real Lipschitz test $f$ compactly supported in $(-L,L)$. Both hard inputs in the near-optimal-family assertion can also have exactly the actual bandwidth of the base kernel.
+
+Fix the shift $\delta=L+1$ and take $\nu=c\delta$ in the bounded-shift recovery. Compare the zero endpoint corrections with $(h,0)$, where $h$ is real, smooth and compactly supported in $(0,\infty)$ and $E(h)\le c\delta$. The two limiting boundary profiles differ by $b\int_0^v h(y)\sqrt{v-y}\,dy$, where $b=2\sqrt{c/\pi}$. The prime comparison above gives the limiting target difference with $g(v)=e^{(\delta-v)/2}f(\delta-v)$ as
+$$
+ \frac bc\int_0^\infty h(y)H(y)\,dy,\qquad H(y)=\int_y^\infty (v-y)^{1/2}g(v)\,dv.
+$$
+Here $g$ is continuous, nonzero and compactly supported in $(0,\infty)$. Absolute Fubini and the beta integral give
+$$
+ \int_y^\infty (z-y)^{-1/2}H(z)\,dz=\frac\pi2\int_y^\infty (v-y)g(v)\,dv.
+$$
+The interchange is absolute since the inner beta integral against $|g(v)|$ gives $(\pi/2)\int_y^\infty(v-y)|g(v)|\,dv<\infty$. If $H$ vanished on the positive half-line, differentiating the right side twice would give $g=0$. By continuity, choose a nonnegative, nonzero smooth bump $h$ where $H$ has a strict constant sign and scale it by a positive factor to meet the energy bound. The target difference remains nonzero. The two recovered kernels have exact moment $r$, actual cutoffs $A+\delta+o(1)$, and a Fourier difference $O_{f,L}(r^2)$ on the query window. The preceding mixture and relative-entropy arguments apply with these two recoveries and the same choices of base. The sampling upper bound uses the same estimator.
+
+For the near-optimal-family assertion, the [strict-budget consequence](appendix-g-prime-quantile-precision.md#ou-zeta-strict-budget-descent) gives actual bandwidth strictly above $A+\delta+1$ for the base kernel at sufficiently small $r$. Above both recovery cutoffs the mixture transform equals the base transform times $1-\lambda>0$. It therefore has exactly the actual bandwidth of the base, for each of the two mixtures.
