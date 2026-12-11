@@ -27985,6 +27985,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/ChargedShearTrace.charged_shear_trace": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/ChargedShearTrace",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.ChargedShearTrace.charged_shear_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:30c437f05aeda68d0365ad3f5f8da33671921e1ada450aecaddbf3f834dec046",
+      "line": 59,
+      "signature": "theorem charged_shear_trace : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/ClosedTraceFinitenessBoundary.cycle_rearrangement_sign_flip": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ClosedTraceFinitenessBoundary",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ClosedTraceFinitenessBoundary.cycle_rearrangement_sign_flip",
@@ -32625,6 +32638,19 @@
       "statement_id": "sha256:90e8c12fe5a5474599a4dc28fbc51856b4344ec29c9f91ad73db0704eb679cf9",
       "line": 66,
       "signature": "theorem phase_distance_max (p q : ℤ) (hq : 0 < q) (hcop : IsCoprime p q) : let sample : ℤ → ℤ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RealJacobiReduction.real_jacobi_reduction": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RealJacobiReduction",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RealJacobiReduction.real_jacobi_reduction",
+      "kind": "theorem",
+      "statement_id": "sha256:20d5de92f0a2cbedb4550fe953de79f36893199bf093b1569a858afed210055e",
+      "line": 55,
+      "signature": "theorem real_jacobi_reduction (d : JacobiData) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
