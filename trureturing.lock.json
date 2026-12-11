@@ -28616,6 +28616,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/DiagonalCurvaturePolynomial.diagonal_curvature_polynomial": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/DiagonalCurvaturePolynomial",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.DiagonalCurvaturePolynomial.diagonal_curvature_polynomial",
+      "kind": "theorem",
+      "statement_id": "sha256:0011755fdc3a0fe994de722ee9b45818344e79a808856343e3a4b3898c6923be",
+      "line": 43,
+      "signature": "theorem diagonal_curvature_polynomial : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/DiscreteWeylShear.no_stationary_regular_weyl_shear": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/DiscreteWeylShear",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.DiscreteWeylShear.no_stationary_regular_weyl_shear",
