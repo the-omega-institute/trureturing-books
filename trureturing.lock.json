@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "338f2bbc502a672036225eb6ee3ff513f7b68b87",
-  "pinned_at": "2026-12-11T16:30:34Z",
+  "commit": "1dfcacd008602c26040f1c4eea932550c5b7fc3e",
+  "pinned_at": "2026-12-11T17:43:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2452,6 +2452,19 @@
       "statement_id": "sha256:7dc621c498278bbc3a75dd2eeb54f89aaaeaa1d47e3d07e5618e22f32b3e916e",
       "line": 975,
       "signature": "theorem weighted_capped_curvature_limit {α : ℝ} : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedHessianCapExpansion.weighted_cap_first_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedHessianCapExpansion",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedHessianCapExpansion.weighted_cap_first_order",
+      "kind": "theorem",
+      "statement_id": "sha256:9493b7f21d1969f8befa6ad3a3bd19bd0a20c40e578d6de287c3875e8d3a730e",
+      "line": 297,
+      "signature": "theorem weighted_cap_first_order : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapCurvature.attained_gap_deriv2_neg": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapCurvature",
