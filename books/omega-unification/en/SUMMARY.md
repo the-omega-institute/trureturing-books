@@ -212,6 +212,7 @@
       - [Testing two spectral preparations with hidden or disclosed ordinates](appendix-g-norm-five-zero-testing.md)
       - [Encoding Order for a Mixture of Native Addresses and Randomized Preparation](appendix-g-native-random-mixture.md)
     - [Calibrating Time from Orthogonal Path Composition](appendix-a-observed-clock-composition.md)
+      - [Varying Observers, Exact Clock Matching, and Prime Resolution](appendix-a-varying-observer-clock-matching.md)
     - [Meridian Sections and Orthogonal Path Readings of a Three-Dimensional Clock](appendix-a-meridian-clock-tomography.md)
       - [Lorentzian Clock Recovery from Meridian Paths](appendix-a-lorentz-clock-recovery.md)
 
