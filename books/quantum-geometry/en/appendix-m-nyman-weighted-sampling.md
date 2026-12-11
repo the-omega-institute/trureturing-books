@@ -412,7 +412,34 @@ $$
 Factor the outer term into its singular zero-cap cost and a smooth multiplier. In the differentiated product, the zero-cap Hessian controls the value and first derivative of the singular factor. Scaling the outer depth to one gives the effective cap $cv$ and the same Hessian scaling factor on both sides. The full proof is checked by the Lean kernel.
 :::
 
-At $c=v=1$ and $d=(1,0)$, put $g=1-u$. Then $H_1=18/g^4$ and $H_0=2/g^3$, so the relative error $9/g-1$ diverges as $g\downarrow0$. The joint curvature limit for the cap and total gap weight still requires control of the anchor term, the inner residual, and the minimizing depths and directions.
+At $c=v=1$ and $d=(1,0)$, put $g=1-u$. Then $H_1=18/g^4$ and $H_0=2/g^3$, so the relative error $9/g-1$ diverges as $g\downarrow0$.
+
+The inner term admits a pole cancellation at positive cap. Write $A_c,I_c,O_c$ for the normalized unit anchor, inner and outer costs. With $K(u,v)=1/(2uv)$, their exact difference on the ordered triangle is
+
+$$
+I_c-O_c-A_c=cK+c^3\frac{u^2+v^2-uv}{2uv(2-cu)(2-cv)}.
+$$
+
+The anchor has its own linear correction $A_c-A_0=cK+O(c^2)$. The two smooth terms contribute with weights $\alpha+\beta$ and $\beta$.
+
+::: {.theorem #thm-app-m-nyman-weighted-hessian-cap title="Smooth cap correction for the weighted Hessian" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedHessianCapExpansion.weighted_cap_first_order"}
+Write $H_c$ for the Hessian of the normalized cost with real weights $\alpha,\beta,\gamma$, and $H_0$ for its limiting Hessian with the same weights. Evaluate all directional Hessians at the same $(u,v)$ and $d\in\mathbb R^2$. For each $b<1$ and $\delta>0$, there is a single $C\ge0$ such that for $0\le c\le b$ and $\delta\le u<v\le1$,
+
+$$
+\left|H_c-H_0-c(\alpha+2\beta)H(K)\right|
+\le C\left[
+  \left(|\alpha+\beta|c^2+|\beta|c^3\right)(d_1^2+d_2^2)
+  +|\beta+\gamma|cvH(O_0)
+\right].
+$$
+
+:::
+
+::: proof
+After the pole cancellation, the anchor and inner remainders extend smoothly across $u=v$ on the closed depth box $[\delta,1]^2$. Their second derivatives are bounded there uniformly for $c\in[0,b]$. The relative estimate [@thm-app-m-nyman-outer-hessian-cap-relative] controls the outer contribution at the same depths and in the same direction. The full proof is checked by the Lean kernel.
+:::
+
+The weights may be signed in this pointwise estimate. For fixed positive cap, the pure anchor Hessian remainder can diverge along a radial direction as both depths tend to zero. The effective outer contribution can still have an error linear in $c$, with the factor $H(O_0)$ retaining its dependence on the closing gap. The joint curvature limit also requires localization of the near-minimizing depths and directions.
 
 ### Only the anchor reading has uncertainty
 
