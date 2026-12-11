@@ -948,3 +948,34 @@ $$
 由 $G>0$ 得 $0\le s_R\le2\varepsilon_R\to0$。设平移 $\tau_s(t)=t+s$，则 $\eta_R=e^{s_R/2}(\tau_{s_R})_*\nu_{z_R}$。对绝对值和 Lipschitz 常数均至多为一的检验，两者的积分差至多为 $m_R(1-e^{-s_R/2}+s_R)$，趋于零。因此 $\nu_{z_R}$ 也弱收敛到 $\mu$，且总质量趋于 $G$。
 
 反过来，每组固定控制 $z$ 都可在 $\delta=B(z)$ 作有界偏移恢复，矩恰为 $r$。由同一局部收敛与多项式包络，恢复所得测度弱收敛到 $\nu_z$，其归一化全高度代价趋于 $2\nu_z(\mathbb R)/(\pi c^2)$。对任一弱收敛且总质量趋于 $G$ 的廓形序列，可取递减的 $r_n\to0$，使每项恢复的代价误差及到相应廓形的有界 Lipschitz 距离均至多为 $1/n$。所得近最优序列以指定测度为弱极限。对于支撑向右无界的结论，在每个阈值上方取紧支撑连续检验，并令其在相应[有限区间](#ou-zeta-all-height-positive-tail)上等于一。
+
+### 极限测度的连续密度 {#ou-zeta-all-height-limit-density}
+
+上一结果中的每个弱极限都有连续密度 $u$。在每个紧区间 $[-T,T]$ 上，密度一致有界，且对 $0<h=|x-y|\le1/2$ 有 $|u(x)-u(y)|\le C_T h(1+\log(1/h))$。
+
+沿用上一节的 $\eta_R,\omega,\varepsilon_R,m_R$，置 $d=445\omega$。对闭区间或闭半直线 $I$，记其闭 $d$ 邻域为 $I^d$。取 $f(t)=\max(0,1-\operatorname{dist}(t,I^d)/\alpha)$，其中 $\alpha>0$。包络 $(1-f)_d$ 在 $I$ 上为零。用递增的紧支撑截断对 $1-f$ 应用检验比较，再利用 $m_R\ge G$ 并令 $\alpha\downarrow0$，得到
+$$
+\mu(I)\le (1-e^{-\varepsilon_R})G+e^{-\varepsilon_R}\eta_R(I^d).
+$$
+
+置 $f_\pm=1+z_\pm$ 于正半直线，其余处取零。导数 $R_z'=f_+*\overline{f_-}$ 在 $v\ge0$ 的绝对值至多为 $(\sqrt v+\sqrt{B(z)})^2\le2(v+B(z))$，这是在 $[0,v]$ 上使用 Cauchy–Schwarz 的结果。因此 $U_R(t)=R_{z_R}(\delta_R-t)$ 在 $[-T-3,T+3]$ 上的 Lipschitz 常数为 $O_T(1+R)$，包括跨越零延拓边界时。其绝对值的积分至多为 $e^{(T+3)/2}m_R$。在较小区间 $[-T-2,T+2]$ 上对半径 $(1+R)^{-1/2}$ 的区间取平均，得到 $|U_R|=O_T(\sqrt{1+R})$。乘以 $e^{t/2}$ 后，$\eta_R$ 的密度 $u_R$ 有同阶上确界界和 $O_T(1+R)$ 的 Lipschitz 界。
+
+记 $F_R(t)=\eta_R((-\infty,t])$ 及 $F(t)=\mu((-\infty,t])$。对在 $t$ 处的两条闭半直线应用比较，利用 $F(t)\ge G-\mu([t,\infty))$ 和 $F_R$ 的连续性，得到
+$$
+e^{-\varepsilon_R}\bigl(G-m_R+F_R(t-d)\bigr)
+\le F(t)\le (1-e^{-\varepsilon_R})G+e^{-\varepsilon_R}F_R(t+d).
+$$
+结合 $G\le m_R\le e^{\varepsilon_R}G$，可得 $\|F-F_R\|_{\infty,[-T-1,T+1]}=O_T(\sqrt{1+R}e^{-R/6})$。
+
+对相邻整数 $n,n+1$，以 $t\in[-T,T]$ 为中心，在半径 $b\le1$ 的区间上对 $u_n-u_{n+1}$ 取平均。用分布函数之差估计，平均值绝对值为 $O_T(\sqrt{1+n}e^{-n/6}/b)$，平均与中心值之差由 Lipschitz 界控制为 $O_T((1+n)b)$。取 $b=e^{-n/12}(1+n)^{-1/4}$，便有
+$$
+\|u_n-u_{n+1}\|_{\infty,[-T,T]}\le C_T(1+n)^{3/4}e^{-n/12}.
+$$
+求和得到局部一致收敛及连续极限 $u$，而 $\eta_n$ 弱收敛到 $\mu$ 将 $u$ 确认为其密度。从第 $n$ 项起的和为 $O_T((1+n)^{3/4}e^{-n/12})$。对距离 $h\le1/2$ 取 $n=\lceil24\log(1/h)\rceil$，将 $u_n$ 的 Lipschitz 界与两处一致近似误差相加，即得所述连续模。
+
+对所有 $M\ge0$，有一致尾界
+$$
+\mu([M,\infty))\le C e^{-M/6},\qquad
+\mu((-\infty,-M])\le C(1+M)^2 e^{-M/2}.
+$$
+对右尾，当 $M$ 足够大时取 $R=M-1$，使 $[M,\infty)^d$ 在 $\delta_R$ 上方。对左尾取 $R=3M$，此时 $\omega=e^{-M/2}$。三角域估计给出 $|R_{z_R}(\delta_R-t)|\le C(1+M+|t|)^2$，再乘 $e^{t/2}$ 积分至 $-M+d$ 即得左尾界。放大常数可覆盖有界的 $M$。因此 Laplace 变换在 $-1/2<\operatorname{Re}s<1/6$ 上解析。任何同矩正测度对 $\cosh(a t)$ 的非负 Taylor 截断项有相同积分，其中 $0<a<1/6$，因而也有相同的有限积分。两者的 Laplace 变换在零点处 Taylor 展开相同，从而在虚轴上相等。由 Fourier 唯一性，测度由其矩确定。

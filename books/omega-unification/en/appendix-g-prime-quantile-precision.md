@@ -955,3 +955,34 @@ $$
 Since $G>0$, $0\le s_R\le2\varepsilon_R\to0$. For the translation $\tau_s(t)=t+s$, one has $\eta_R=e^{s_R/2}(\tau_{s_R})_*\nu_{z_R}$. On tests of absolute bound one and Lipschitz constant at most one the difference of their integrals is at most $m_R(1-e^{-s_R/2}+s_R)$, which tends to zero. Hence $\nu_{z_R}$ converges weakly to $\mu$, with its mass tending to $G$.
 
 Conversely, each fixed pair $z$ has a bounded-shift recovery at $\delta=B(z)$ with exact moment $r$. Its measures converge weakly to $\nu_z$ by the same local convergence and polynomial envelope. Its normalized all-height cost converges to $2\nu_z(\mathbb R)/(\pi c^2)$. For any weakly convergent sequence of profiles with masses tending to $G$, choose decreasing $r_n\to0$ so that both the cost error and the bounded-Lipschitz distance from the corresponding profile are at most $1/n$. This realizes the prescribed weak limit by a near-optimal sequence. The right-support assertion follows by testing against a compact continuous function above each threshold that equals one on the [finite interval](#ou-zeta-all-height-positive-tail).
+
+### Continuous densities of the limiting measures {#ou-zeta-all-height-limit-density}
+
+Every weak limit in the preceding result has a continuous density $u$. On each compact $[-T,T]$ the densities are uniformly bounded and satisfy $|u(x)-u(y)|\le C_T h(1+\log(1/h))$ for $0<h=|x-y|\le1/2$.
+
+Keep the preceding $\eta_R,\omega,\varepsilon_R,m_R$ and put $d=445\omega$. For a closed interval or half-line $I$, let $I^d$ be its closed $d$-neighborhood. Use $f(t)=\max(0,1-\operatorname{dist}(t,I^d)/\alpha)$ with $\alpha>0$. The envelope $(1-f)_d$ vanishes on $I$, and the test comparison applies to $1-f$ by increasing compact cutoffs. Using $m_R\ge G$ and letting $\alpha\downarrow0$ gives
+$$
+\mu(I)\le (1-e^{-\varepsilon_R})G+e^{-\varepsilon_R}\eta_R(I^d).
+$$
+
+Put $f_\pm=1+z_\pm$ on the positive half-line and zero elsewhere. The derivative $R_z'=f_+*\overline{f_-}$ is bounded in absolute value by $(\sqrt v+\sqrt{B(z)})^2\le2(v+B(z))$ at $v\ge0$. This follows from Cauchy–Schwarz on $[0,v]$. The function $U_R(t)=R_{z_R}(\delta_R-t)$ is therefore $O_T(1+R)$-Lipschitz on $[-T-3,T+3]$, including across the zero extension, and there its absolute integral is at most $e^{(T+3)/2}m_R$. On the smaller interval $[-T-2,T+2]$, averaging over radius $(1+R)^{-1/2}$ bounds $|U_R|$ by $O_T(\sqrt{1+R})$. Multiplication by $e^{t/2}$ gives the same supremum bound and an $O_T(1+R)$ Lipschitz bound for the density $u_R$ of $\eta_R$.
+
+Write $F_R(t)=\eta_R((-\infty,t])$ and $F(t)=\mu((-\infty,t])$. Apply the comparison to both closed half-lines at $t$, using $F(t)\ge G-\mu([t,\infty))$ and the continuity of $F_R$. This gives
+$$
+e^{-\varepsilon_R}\bigl(G-m_R+F_R(t-d)\bigr)
+\le F(t)\le (1-e^{-\varepsilon_R})G+e^{-\varepsilon_R}F_R(t+d).
+$$
+With $G\le m_R\le e^{\varepsilon_R}G$, it follows that $\|F-F_R\|_{\infty,[-T-1,T+1]}=O_T(\sqrt{1+R}e^{-R/6})$.
+
+For consecutive integers $n,n+1$, average $u_n-u_{n+1}$ on the interval of radius $b\le1$ about a point $t\in[-T,T]$. The difference of distribution functions bounds the absolute average by $O_T(\sqrt{1+n}e^{-n/6}/b)$, and the Lipschitz bounds give a point-to-average error $O_T((1+n)b)$. Taking $b=e^{-n/12}(1+n)^{-1/4}$ yields
+$$
+\|u_n-u_{n+1}\|_{\infty,[-T,T]}\le C_T(1+n)^{3/4}e^{-n/12}.
+$$
+Summation gives local uniform convergence to a continuous $u$, and $\eta_n\to\mu$ weakly identifies $u$ as its density. The sum from $n$ onward is $O_T((1+n)^{3/4}e^{-n/12})$. For the modulus at distance $h\le1/2$, take $n=\lceil24\log(1/h)\rceil$ and use the Lipschitz bound for $u_n$ and the two uniform errors.
+
+The tails satisfy, uniformly for $M\ge0$,
+$$
+\mu([M,\infty))\le C e^{-M/6},\qquad
+\mu((-\infty,-M])\le C(1+M)^2 e^{-M/2}.
+$$
+For the right tail take $R=M-1$ for large $M$, so $[M,\infty)^d$ lies above $\delta_R$. For the left tail take $R=3M$, giving $\omega=e^{-M/2}$. The triangle bound gives $|R_{z_R}(\delta_R-t)|\le C(1+M+|t|)^2$, and integrating against $e^{t/2}$ up to $-M+d$ proves the estimate. The constants can be enlarged for bounded $M$. These tails give an analytic Laplace transform on $-1/2<\operatorname{Re}s<1/6$. A positive measure with the same moments shares the integrals of the nonnegative Taylor truncations of $\cosh(a t)$ for $0<a<1/6$, and hence its finite integral. The two Laplace transforms have the same Taylor series at zero, so they agree on the imaginary axis. Fourier uniqueness determines the measure.
