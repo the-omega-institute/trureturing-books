@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f39623bb72f870a263fc49d7eef44076cdcc4211",
-  "pinned_at": "2026-12-11T22:09:15Z",
+  "commit": "ba03d244055794a649d9f3fb50ff775a7cee802b",
+  "pinned_at": "2026-12-11T22:36:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19557,6 +19557,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalCoverHolonomyKernel.regular_frame_cover_realizes_holonomy_kernel": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalCoverHolonomyKernel",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopment.regular_frame_cover_realizes_holonomy_kernel",
+      "kind": "theorem",
+      "statement_id": "sha256:c02aeac03f3cba4a11fa4c3780c18d82b2b526d68ba8f41ba3dc7c7219272849",
+      "line": 174,
+      "signature": "theorem regular_frame_cover_realizes_holonomy_kernel (a : PuncturedBottle) (x : PositiveOctant) (inChart : a.val = Quot.mk BaseGlue (0,x)) : let e : regularProjection ⁻¹' {a}",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingCover.spherical_development_axis_branch_fibers": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingCover",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopment.spherical_development_axis_branch_fibers",
@@ -19629,6 +19642,19 @@
       "statement_id": "sha256:0742323dace9c7398fc572af7c6e996e1d6b9d7ebc99bcac44c4f563f900fc82",
       "line": 236,
       "signature": "theorem tetrahedralEquiv_compose (first next : EvenFrame) : tetrahedralEquiv (compose first next) = (tetrahedralEquiv first).trans (tetrahedralEquiv next)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalMinimumConnectedCover.single_valued_spherical_cover_minimal": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalMinimumConnectedCover",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopment.single_valued_spherical_cover_minimal",
+      "kind": "theorem",
+      "statement_id": "sha256:1b15a4b39df017e974a75bac73191b562782a8206e2c20adb8877a2cd083b8f1",
+      "line": 168,
+      "signature": "theorem single_valued_spherical_cover_minimal {A : Type*} [TopologicalSpace A] [ConnectedSpace A] (p : C(A,PuncturedBottle)) (pCover : IsCoveringMap p) (d : C(A,UnitSphere)) (a₀ : A) (e₀ : PuncturedFrameSpace) (base : regularProjection e₀ = p a₀) (f : Face) (x : PositiveOctant) (positive : ∀ i, 0 < x.val i) (distinct : Function.Injective x.val) (inChart : (p a₀).val = Quot.mk BaseGlue (f,x)) (continues : ∀ a : A, ∀ γ : Path a₀ a, completedDevelopment (regularProjection_cover.liftPath (γ.map p.continuous) e₀ ((γ.map p.continuous).source.trans base.symm) 1).val = d a) : (∃! factor : C(A,Puncture",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -27891,6 +27917,32 @@
       "statement_id": "sha256:0e2dbbae6d60c85f60929ffef2785684643d030c4d01badc7ab5bad07f046c4a",
       "line": 270,
       "signature": "theorem exists_unitaryRep_ker_subset {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {U : Set G} (hU : U ∈ 𝓝 (1 : G)) : ∃ (n : ℕ) (ρ : G →ₜ* Matrix.unitaryGroup (Fin n) ℂ), ∀ g, ρ g = 1 → g ∈ U"
+    },
+    "D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/RightTailInertia",
+      "name": "D5.S3.Quantum.Analysis.Hankel.large_spacing_trace_expression_of_negative_spectrum",
+      "kind": "theorem",
+      "statement_id": "sha256:5ce8a52f50df3759b1ba035cd149b8b5733a1b41617995cd65ee28cb1a56bc7f",
+      "line": 74,
+      "signature": "theorem large_spacing_trace_expression_of_negative_spectrum : ∃ (w : Set H) (b : HilbertBasis w ℂ H) (eigval : w → ℝ), (∀ i, shiftedOperator 0 (b i) = (eigval i : ℂ) • b i) ∧ Set.Infinite {i | eigval i < 0} ∧ Summable (fun i : {i // eigval i < 0} => |eigval i.val|) ∧ 8 * π ^ 2 * traceNorm (shiftedOperator 0) (shiftedOperator_isTraceClass 0 le_rfl) = π ^ 2 / 2 + 16 * π ^ 2 * ∑' i : {i // eigval i < 0}, |eigval i.val|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/RightTailInertia",
+      "name": "D5.S3.Quantum.Analysis.Hankel.right_tail_inertia",
+      "kind": "theorem",
+      "statement_id": "sha256:5ce8a52f50df3759b1ba035cd149b8b5733a1b41617995cd65ee28cb1a56bc7f",
+      "line": 46,
+      "signature": "theorem right_tail_inertia (r : ℝ) (hr : 0 ≤ r) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Analysis/NullConeGravity/AcousticLatticeDetuning.acoustic_lattice_detuning": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/AcousticLatticeDetuning",

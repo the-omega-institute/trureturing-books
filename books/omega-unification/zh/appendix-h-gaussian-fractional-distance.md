@@ -900,7 +900,7 @@ $$
 
 由上面的迹公式，$K$ 中超出 $\pi^2/2$ 的部分来自 $H$ 的负谱。下面把这项修正写成按重数求和的级数，并考察只保留右尾 $(R,\infty)$ 时的谱。这里的右尾压缩与上文保留 $(0,R)$ 的 $H_R$ 方向相反。
 
-::: {.corollary #cor-ou-hankel-right-tail-inertia title="Hankel 算子右尾压缩的正负谱与零谱" status="written-proof" proof="pf-ou-hankel-right-tail-inertia" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9909, comment 7618556410, Corollary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1979"}
+::: {.corollary #cor-ou-hankel-right-tail-inertia title="Hankel 算子右尾压缩的正负谱与零谱" lean="D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum"}
 令 $H$ 为 [@thm-ou-order-two-large-spacing-hankel] 中核为 $k(x+y)$ 的 Hankel 算子。对每个有限的 $R\ge 0$，记 $H^{>R}$ 为 $H$ 在 $L^2(R,\infty)$ 上的压缩，各 $L^2$ 空间均取 Lebesgue 测度。则 $H^{>R}$ 自伴、属迹类且为单射。按重数计，严格正特征值和严格负特征值各有无穷多个。零是谱点，也是两侧特征值的聚点。零特征空间为 $\{0\}$。
 
 在 $R=0$ 时，$H^{>0}=H$。大间距系数满足
@@ -913,6 +913,8 @@ $$
 :::
 
 ::: {.proof #pf-ou-hankel-right-tail-inertia}
+Lean 验证了右尾压缩的谱，以及迹范数表达式 $8\pi^2\|H\|_1$ 中的负谱和。[右尾谱](lean:D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia) · [负谱和](lean:D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum)
+
 本证明由 loning 提供。
 
 **加权分解。** 设 $\mathcal H=L^2(0,\infty)$。令 $I_R:L^2(R,\infty)\to\mathcal H$ 为零延拓，$U_R:L^2(R,\infty)\to\mathcal H$ 为酉平移 $(U_R v)(x)=v(x+R)$。于是 $H^{>R}=I_R^*HI_R$，而 $U_RH^{>R}U_R^{-1}$ 的核为 $k(2R+x+y)$。记 $c=1/(4\pi^2)$、$\alpha_q=q+\tfrac12$（$q\ge 0$）、$f_q(x)=e^{-\alpha_q x}$ 和 $g_q(x)=xf_q(x)$。内积对第二个变量线性。令 $a_q=\langle f_q,u\rangle$、$b_q=\langle g_q,u\rangle$，加权分析映射 $A:\mathcal H\to\mathcal E=\ell^2(\mathbb N_0;\mathbb C^2)$ 定义如下。
