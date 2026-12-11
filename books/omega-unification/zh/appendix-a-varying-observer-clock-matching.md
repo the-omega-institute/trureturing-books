@@ -397,3 +397,66 @@ $$
 在 $L$ 作一次原始取值即可渐近达到该半径，对联合符号律一致成立。它是显式公式微分信号单次 Gaussian 提取最优值 $wd/8$ 的两倍。微分提取的导数噪声增益造成此常数差异，而原始零点记录直接保留了尖点。
 
 使用实际配准前缀的一致滞后 $M\sim\kappa\delta_0\epsilon^4/2$ 以及所有前缀相同的无偏平移余项估计，对前缀优化的尖锐窗口原始记录抗噪半径为 $w\kappa\delta_0\epsilon^4/8+o(\epsilon^4)$，在 $\lambda=1/\sqrt2$ 渐近取得。这里假设共同绝对谱坐标 $L$ 已标定。原权重有限目录与测量误差在此中心给出充分条件 $\delta_H+E_T<(w/4-o(1))d$，其中 $E_T$ 是前述零点遗漏界。该原始判别可直接在中心取值，无需显式公式微分和 Gaussian 带宽选择。冻结 RH 输入仍提供指定的实际实带符号零点解释。乘以 $\eta/Z$ 归一化时半径也乘以 $\eta/Z$。
+
+## 有限高度四次相位分辨与补偿素数共振 {#ou-induced-scalar-prime-resonance}
+
+`ARGUED` 设精确标量配准的完整带符号复位差绝对值域为 $[0,M]$，其中 $M=(\kappa\delta_0/2)\epsilon^4+o(\epsilon^4)$。对非空有限高度截止，按重数计数正零点高度，定义 $K_T(u)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma u)$、$\mu_j=N(T)^{-1}\sum\gamma^j$、$D_T(M)=\max_{0\le u\le M}(1-K_T(u))$ 及 $Z=TM$。当 $Z\le\pi$ 时最大值在 $u=M$，因为每一余弦项在该区间递减。精确有限高度界为
+$$
+ \frac{\mu_2M^2}{2}-\frac{\mu_4M^4}{24}\le D_T(M)\le\frac{\mu_2M^2}{2},\qquad
+ \left|D_T(M)-\frac{\mu_2M^2}{2}+\frac{\mu_4M^4}{24}\right|\le\frac{\mu_6M^6}{720}.
+$$
+由精确余弦半角恒等式，当 $Z\le\pi$ 还有 $D_T(M)\ge(\mu_2M^2/2)\operatorname{sinc}^2(Z/2)$。对任意 $M$，令 $b_T=\sup_{0\le x\le1}|N(Tx)/N(T)-x|$ 与 $H(Z)=1-\min_{0\le z\le Z}\operatorname{sinc}z$。Stieltjes 分部积分给出
+$$
+ K_T(z/T)-\operatorname{sinc}z=z\int_0^1\sin(zx)[N(Tx)/N(T)-x]dx.
+$$
+因此 $|D_T(M)-H(Z)|\le b_T\int_0^Z|\sin z|dz\le b_T\min(Z^2/2,Z)$。特别是 $Z\le\pi$ 时，$|D_T(M)-Z^2/6|\le b_T Z^2/2+Z^4/120$。更精确地，由 Riemann–von Mangoldt 估计，在 $[0,1]$ 上一致有 $N(Tx)/N(T)-x=(T/(2\pi N(T)))x\log x+O(T^{-1})$，故 $b_T=T/(2\pi eN(T))+O(T^{-1})$。代入 Stieltjes 积分给出小 $Z$ 的第一相对计数修正 $D_T(M)=(1-\operatorname{sinc}Z)+(T/(2\pi N(T)))Z^2/9+O(Z^4/\log T+Z^2/T)$，系数由 $\int_0^1x^2\log x\,dx=-1/9$ 得到。固定高度的领先系数 $\mu_2/2$ 精确。一经认证的有限 $M$ 范围可直接代入这些不等式。分支渐近确定相应四次尺度。
+
+### 素数二载波与有限算术比较 {#ou-induced-scalar-prime-carrier}
+
+记 $\ell=\log2$、$u_0=\log(9/8)$、$j(z)=\int_0^1e^{izt}dt$，并对 $|u|\le u_0$、$T\ge2$ 置 $x=2e^u$。最接近 $x$ 的素数幂唯一为二。使用冻结临界线定理 [@thm-ou-ch03-imported-rh] 及 [附录 C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) 的一致移动底数 Landau 不等式。定义补偿零点载波
+$$
+ R_T(u)=-\frac{2\pi\sqrt{x}}{\ell T}\sum_{0<\gamma\le T}e^{i\gamma\log x}.
+$$
+将所述 Landau 不等式乘以 $-2\pi/(\ell T)$，在该区间一致得到
+$$
+ |R_T(u)-j(Tu)|\le E_T,\qquad E_T=\frac{2\pi10^6}{\ell T}\left[\frac94\log^2(27T/4)+2\log(2T)\right].
+$$
+这里 $16/9\le x\le9/4$ 且 $1/\log x<2$。带符号的增益不可缺少。对任一固定符号 $V$，当 $M\le u_0$，实载波亏损 $\Re R_T(0)-\min_{0\le s\le M}\Re R_T(Vs)$ 与 $H(TM)$ 的差至多为 $2E_T$。因此它在同一 $T\epsilon^4$ 极限尺度分辨四次时钟差。
+
+算术素数侧读数使用绝对收敛的 Dirichlet 级数
+$$
+ P_T(u)=\frac4\ell\sum_{n\ge2}\frac{\Lambda(n)}{n^2}j(T\log(x/n))
+ =\frac4{\ell T}\int_0^T e^{it\log x}\left[-\frac{\zeta'}{\zeta}(2+it)\right]dt.
+$$
+等式来自绝对收敛。$n=2$ 项即 $j(Tu)$，对 $n\ge3$ 有 $|\log(x/n)|\ge\log(4/3)>1/4$。由 $|j(Tv)|\le2/(T|v|)$、$|\Re j(Tv)|\le1/(T|v|)$ 及 $\sum_{n\ge3}\Lambda(n)/n^2\le(\log2+1)/2$，得 $|P_T(u)-j(Tu)|<40/T$、$|\Re P_T(u)-\operatorname{sinc}(Tu)|<20/T$。对整数 $Y\ge3$，以 $\log t/t^2$ 积分可得 $Y$ 以上的复范数尾部至多为 $32(\log Y+1)/(\ell T Y)$。这些算术界无条件成立。前述临界线比较给出 $|R_T-P_T|\le E_T+40/T$。
+
+对称实素数读数保持相对二次信号。对 $|z|\le T/8$ 置
+$$
+ L_P(z)=\Re P_T(0)-\tfrac12[\Re P_T(z/T)+\Re P_T(-z/T)].
+$$
+对 $n\ge3$、$|w|\le T/8$，$|T\log(2/n)+w|\ge T/8$。在 $\operatorname{sinc}''(s)=-\int_0^1t^2\cos(st)dt$ 中分部积分得 $|\operatorname{sinc}''(s)|\le2/|s|$。非共振权重之和小于五，所以对称二阶差给出 $|L_P(z)-(1-\operatorname{sinc}z)|<40z^2/T$。该差在 $Y$ 以上截断至多产生 $32z^2(\log Y+1)/(\ell TY)$ 的误差。奇虚部读数 $I_P(z)=[\Im P_T(z/T)-\Im P_T(-z/T)]/2$ 有类似线性误差界 $|I_P(z)-(1-\cos z)/z|<80|z|/T$，尾部界为 $64|z|(\log Y+1)/(\ell TY)$，因为 $|(\Im j)'(s)|=|\int_0^1t\cos(st)dt|\le2/|s|$。两极限函数均连续延拓至零，奇函数保留带符号时钟差。
+
+### 实际零点载波的相对小信号界 {#ou-induced-scalar-prime-carrier-relative}
+
+仅利用所述一致 Landau 估计及有限频率支撑，也能得到零点侧的相对界。固定正 $Z_0$ 并令 $F(z)=R_T(z/T)-j(z)$。当 $|z|\le Z_0+1$ 时直接微分得
+$$
+ |F^{(k)}(z)|\le C_{k,T}=\frac{2\pi\sqrt2N(T)}{\ell T}e^{(Z_0+1)/(2T)}(1+1/(2T))^k+\frac1{k+1},
+$$
+其中使用 $R_T(z/T)=-(2\pi\sqrt2/(\ell T))e^{z/(2T)}\sum e^{i\gamma\ell}e^{i\gamma z/T}$ 及 $j$ 的积分式。因此固定阶 $C_{k,T}=O(\log T)$。充分大 $T$ 时 $Z_0+1\le T u_0$，在此区间 $|F|\le E_T$。采用 $0<h\le1$ 的中心差分及 Taylor 积分余项，得在 $|z|\le Z_0$
+$$
+ |F''(z)|\le4E_T/h^2+C_{4,T}h^2/12,
+ \qquad |F'(z)|\le E_T/h+C_{3,T}h^2/6.
+$$
+分别取 $h=(48E_T/C_{4,T})^{1/4}$、$h=(3E_T/C_{3,T})^{1/3}$，充分大 $T$ 时均不超过一。对对称实部及反对称虚部补偿零点读数
+$$
+ L_R(z)=\Re R_T(0)-\tfrac12[\Re R_T(z/T)+\Re R_T(-z/T)],\qquad
+ I_R(z)=\tfrac12[\Im R_T(z/T)-\Im R_T(-z/T)],
+$$
+得到相对误差界
+$$
+ \left|L_R(z)-(1-\operatorname{sinc}z)\right|\le z^2\sqrt{E_TC_{4,T}/3},\qquad
+ \left|I_R(z)-\frac{1-\cos z}{z}\right|\le\frac{3^{2/3}}2|z|E_T^{2/3}C_{3,T}^{1/3}.
+$$
+右侧 $z^2$ 及 $|z|$ 的系数分别以 $O(T^{-1/2}\log^{3/2}T)$ 和 $O(T^{-2/3}\log^{5/3}T)$ 趋零。故即使 $TM\to0$，偶载波亏损也有尖锐相对律 $L_R(TM)\sim (TM)^2/6$，且奇载波 $I_R(\pm TM)\sim\pm TM/2$。符号信息由相干虚部正交分量提供。
+
+对操作误差，未放大的零点载波 $m_T(u)=N(T)^{-1}\sum e^{i\gamma\log x}$ 满足 $R_T(u)=-m_T(u)/G_T(u)$，其中 $G_T(u)=\ell T/(2\pi\sqrt{x}N(T))\sim\ell/(\sqrt2\log T)$ 当 $u\to0$。原始复读数误差 $\eta$ 对补偿值的贡献至多为 $\eta/G_T(u)$。当 $TM$ 趋零，对称实部相对信号需要原始精度 $o((TM)^2/\log T)$，奇信号需要 $o(TM/\log T)$。固定正 $TM$ 时，其原始精度尺度为 $1/\log T$。这些模型使用从带符号复位至载波位移的校准映射，奇读数还使用相位敏感接收器。全零点表按重数计数，移动底数估计明确使用冻结 RH 输入。
