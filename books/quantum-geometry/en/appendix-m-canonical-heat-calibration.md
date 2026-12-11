@@ -655,7 +655,7 @@ For these new $G_s,G_m$, define the four-dimensional remainder map $\Phi$ as abo
 
 The same strict sign-interval argument preserves the three and two local roots within a fixed $[-A,A]$. For $R>2A$, all nonzero roots are positive and exceed $R/2$, avoiding the origin, so the multiplicities are exactly as stated. The canonical factors, budgets and actual heat records of both quartic constructions are checked together below; this branch has all nonzero roots positive.
 
-**The strict sides of reciprocal-centre constant two (complete manual derivation).** Allowing one negative root tightens the common gauge half-width: fix distinct $x_1,x_2$, positive $y,t,C_0$ and any $\beta>2$ first. Every sufficiently large centre $R$ then admits same-degree quartic simple/double-origin sources with $|a_s|,|a_m|<\beta/R$ and every original physical budget. We construct exact solutions at the same fixed $B_*$ and physical time.
+**Reciprocal-centre constant two and its geometry endpoint (complete manual derivation).** Allowing one negative root tightens the common gauge half-width: fix distinct $x_1,x_2$, positive $y,t,C_0$ and any $\beta>2$ first. Every sufficiently large centre $R$ then admits same-degree quartic simple/double-origin sources with $|a_s|,|a_m|<\beta/R$ and every original physical budget. At $\beta=2$, strict-bound collisions also exist at every sufficiently large centre exactly when $d^2\le y^2+2t$; if $d^2>y^2+2t$, even the closed bounds $|a_i|\le2/R$ exclude sufficiently remote collisions. The exact branch and common eliminant below prove this classification, including critical equality.
 
 Put $\varepsilon=1/R$ and introduce four real variables $(b,a_{\rm loc},D,E)$, where $a_{\rm loc}$ is not a canonical gauge. Define
 
@@ -671,21 +671,7 @@ $$
 
 The last line gives exact constant normalizations and a common translation, without changing heat time. Use $\operatorname{Wr}(p,q)=p'q-pq'$ and let $W=\operatorname{Wr}(T_tG_s,T_tG_m)$. At $\varepsilon=0$, we have $G_s=G_m=Q$ for every coefficient tuple, so every coefficient of $W$ is polynomially divisible by $\varepsilon$. Thus $\widetilde W=W/\varepsilon$ extends polynomially. Define the new map $\Phi$ as the four ascending remainder coefficients of $\widetilde W$ modulo $B_*$. Division by $\varepsilon$ must precede the implicit-function argument: the undivided map has zero coefficient derivative at zero parameter.
 
-Write $v=E+2t$, $q=T_tQ=u^2+Du+v$, $\kappa=-1/2$. The finite heat formula gives $T_t(uQ)=uq+2tq'$, and the first-order term of $G_s-G_m$ is $H+\kappa uQ$. Hence
-
-$$
-\widetilde W(0)=\kappa q^2+2\kappa t\operatorname{Wr}(q',q)+\operatorname{Wr}(H,q).
-$$
-
-Its complete coefficients, from constant through quartic, are
-
-$$
-\begin{aligned}
-&\kappa v^2+4\kappa tv-2\kappa tD^2+bv-a_{\rm loc}D,\\
-&2\kappa Dv-4\kappa tD-2a_{\rm loc},\\
-&\kappa(D^2+2v)-4\kappa t-b,\qquad 2\kappa D,\qquad\kappa.
-\end{aligned}
-$$
+Write $v=E+2t$, $q=T_tQ=u^2+Du+v$, $\kappa=-1/2$. The finite heat formula gives $T_t(uQ)=uq+2tq'$, and the first-order term of $G_s-G_m$ is $H+\kappa uQ$, giving $\widetilde W(0)=\kappa q^2+2\kappa t\operatorname{Wr}(q',q)+\operatorname{Wr}(H,q)$.
 
 At the base point $(b,a_{\rm loc},D,E)=((\rho-\sigma+4t)/2,0,0,-\sigma-2t)$, we have $q=u^2-\sigma$, $\widetilde W(0)=\kappa B_*$ and hence $\Phi=0$. In the stated variable order, the full remainder derivative is
 
@@ -718,9 +704,9 @@ The positive-root branch has $-\alpha<a_i<0$ upon taking also $R\ge6/\alpha$; th
 
 The local heat denominators of both branches at zero parameter were proved nonzero; in the new branch they are $u^2-\sigma$, with imaginary parts $\pm2dy\ne0$ at $\pm d+iy$. Continuity preserves all denominators. Each branch's exact divisibility and constant normalization transfer through the proved heat translation law to identical actual full readings at both probes with the common $X=R-\mu>0$, hence zero original affine and chordal distances. Analytic branches, real-root intervals, budgets and denominators impose only finitely many sufficiently-large-$R$ conditions. All hold together at every larger centre with bank, height, time and budgets fixed. No explicit certified starting centre is asserted for general inputs.
 
-The exclusion below gives the converse for $\beta<2$, so two is the common symmetric half-width constant across strict inequalities. The endpoint $\beta=2$ remains unresolved; equality of limits does not settle it. The new simple source has the negative root $-R$, so the preceding all-positive-nonzero-root comparison remains distinct. The gauges are separately unknown and generally different. Shared exact nonzero gauges, $C_0=0$, extra probes, multiple-time or adaptive acquisition are outside this result; the correctly positioned moving-probe certificate remains valid.
+The limits alone do not settle $\beta=2$; the uniform eliminant below determines the side from which the double-origin gauge approaches $-2/R$. The new simple source has the negative root $-R$, so the preceding all-positive-nonzero-root comparison remains distinct. The gauges are separately unknown and generally different. Shared exact nonzero gauges, $C_0=0$, extra probes, multiple-time or adaptive acquisition are outside this result; the correctly positioned moving-probe certificate remains valid.
 
-**How much gauge freedom does a quartic collision need?** Fix the preceding two positions and $y,t>0$, with centre $\ell=X+\mu$. For every finite $B_0\ge0$ there are $L,\ell_0$, depending only on $d,y,t,B_0$: if $\ell>\ell_0$, real quartic simple/double-origin sources have nonzero heat denominators and equal full readings at both probes, and their actual canonical gauges $g=a_s,f=a_m$ satisfy $|\ell g|,|\ell f|\le B_0$, then $|\ell f+2|\le L/\ell$. The following complete manual proof also recovers at most $22$ exact-zero-gauge centres, without additional Lean verification. The exclusion needs no real-rootedness, multiplicity cap or tail budgets, so it retains every original promise.
+**How much gauge freedom does a quartic collision need?** Fix the preceding two positions and $y,t>0$, with centre $\ell=X+\mu$. For every finite $B_0\ge0$, real quartic simple/double-origin sources with nonzero heat denominators, equal full readings at both probes and actual canonical gauges $g=a_s,f=a_m$ satisfying $|\ell g|,|\ell f|\le B_0$ uniformly obey $\ell f=-2+2(y^2-d^2+2t)/\ell^2+O(\ell^{-4})$. The remainder constant and starting centre depend only on $d,y,t,B_0$, independently of the sources. The following complete manual proof also retains at most $22$ exact-zero-gauge centres, without additional Lean verification. The exclusion needs no real-rootedness, multiplicity cap or tail budgets, so it retains every original promise.
 
 Nonzero constants preserve heat logarithmic derivatives, so make the sources monic. A simple source $z(z^3+Az^2+B_2z+C)$ and double source $z^2(z^2+E_3z+D)$ have $CD\ne0$ and inverse sums over nonzero roots $-B_2/C,-E_3/D$. The corrected factors introduce $\exp(z\sum1/r)$, so the same polynomials have actual gauges $g=B_2/C,f=E_3/D$ and zero Gaussian coefficient. Thus every candidate has the form
 
@@ -728,13 +714,10 @@ $$
 F_s=z^4+Az^3+gCz^2+Cz,\qquad F_m=z^4+fDz^3+Dz^2,\qquad CD\ne0.
 $$
 
-For $\ell>0$ put $e=\ell^{-2}$, $G=\ell g$, $F=\ell f$, $\alpha=A/\ell$, $\gamma=C/\ell^3$, $\delta=D/\ell^2$, $\vartheta=te$. The finite Gaussian moment formula gives the scaled sources and exact actual heat identities
+For $\ell>0$ put $e=\ell^{-2}$, $G=\ell g$, $F=\ell f$, $\alpha=A/\ell$, $\gamma=C/\ell^3$, $\delta=D/\ell^2$, $\vartheta=te$. Define the scaled sources $P(v)=F_s(\ell v)/\ell^4$, $Q(v)=F_m(\ell v)/\ell^4$. Finite Gaussian moments give the same exact actual heat identity for $i=s,m$:
 
 $$
-\begin{aligned}
-P(v)&=v^4+\alpha v^3+G\gamma v^2+\gamma v,&Q(v)&=v^4+F\delta v^3+\delta v^2,\\
-(T_tF_s)(\ell v)/\ell^4&=T_\vartheta P(v),&(T_tF_m)(\ell v)/\ell^4&=T_\vartheta Q(v).
-\end{aligned}
+(T_tF_i)(\ell v)/\ell^4=T_\vartheta\big(F_i(\ell\,\cdot)/\ell^4\big)(v).
 $$
 
 Only proof coordinates change; physical time and height remain fixed. Logarithmic derivatives multiply by $\ell$, and nonzero denominators persist. Put $w=v-1$, $h=2(y^2-d^2)$, $k=(d^2+y^2)^2$. Equal upper-half-plane readings and real conjugation make the scaled Wronskian vanish at the four distinct points $w=(\pm d\pm iy)/\ell$, so $B_e(w)=w^4+hew^2+ke^2$ divides it. Let $r_e(H)$ be the ascending four-coefficient remainder column of $H(1+w)$ modulo this monic polynomial, and locally define
@@ -746,8 +729,6 @@ W&=-3v^4-12\vartheta v^2+12\vartheta^2,&J&=v^4+12\vartheta^2,\\
 K&=-v^2+2\vartheta,&N&=-2v^3.
 \end{aligned}
 $$
-
-With $\operatorname{Wr}(p,q)=p'q-pq'$, these are respectively the Wronskians of $(T_\vartheta v^3,T_\vartheta v^4)$, $(T_\vartheta v^4,T_\vartheta v^2)$, $(v,T_\vartheta v^4)$, $(T_\vartheta v^3,T_\vartheta v^2)$, $(v,T_\vartheta v^2)$ and $(v,T_\vartheta v^3)$. Direct expansion gives
 
 $$
 \begin{aligned}
@@ -761,24 +742,43 @@ $$
 
 Monic division makes $M,n_j,\Delta$ polynomials in $e,F,G$, independent of the source coefficients $\alpha,\gamma,\delta$. Divisibility gives $Mx=-r_e(V)$; the adjugate identity gives $n=\Delta x$ even when $\Delta=0$. Since $x_3x_2-x_4x_1-Fx_4=0$, every actual collision requires $\overline{\mathcal E}:=n_3n_2-n_4n_1-Fn_4\Delta=0$. No division by $\Delta$ or bound on the varying source coefficients is used.
 
-**The confluent value gives a uniform exclusion.** At $e=0$ we evaluate only a polynomial coefficient limit, without assuming distinct actual probes. Put $R_n=(1,n,\binom n2,\binom n3)^T$. Then
-
-$$
-M_0=[-R_6,-3R_4-2GR_5,R_4,-R_2-2FR_3-GFR_4],\qquad -r_0(V)=-2R_5.
-$$
-
-Column two is $-3$ times column three plus $G$ times the replacement column, so $n_1=n_4=0$ and $\Delta=Gn_2$. The binomial-polynomial Vandermonde formula is $\det[R_{n_1},\ldots,R_{n_4}]=\prod_{i<j}(n_j-n_i)/(0!1!2!3!)$. For exponent orders $(6,5,4,2)$, $(6,5,4,3)$, $(6,4,5,2)$, $(6,4,5,3)$ it gives $4,1,-4,-1$. Removing duplicate columns therefore yields
+**Two uniform cancellations determine the endpoint.** Put $H_0=h+4t=2(y^2-d^2+2t)$. Polynomial expansion of the explicitly defined finite determinants gives the exact coefficients
 
 $$
 \begin{aligned}
-n_2(0,F,G)&=-4(F+2),&n_3(0,F,G)&=-12(F+2),&\Delta(0,F,G)&=-4G(F+2),\\
-\overline{\mathcal E}(e,F,G)&=48(F+2)^2+eQ_0(e,F,G).
+[e^0]\overline{\mathcal E}&=48(F+2)^2,\\
+[e^1]\overline{\mathcal E}&=-96(F+2)(-3Fh+12Ft-5h+28t).
 \end{aligned}
 $$
 
-The final identity follows exactly from the value at $e=0$, with $Q_0$ still a polynomial. If $Q_0=\sum q_{ijk}e^iF^jG^k$, take $H=\sum|q_{ijk}|\max(1,B_0)^{j+k}$. On $0\le e\le1$, $|F|,|G|\le B_0$ we have $|Q_0|\le H$. A collision therefore requires $48|F+2|^2\le eH$, proving $|\ell f+2|\le\sqrt{H/48}/\ell$.
+With $x=F+2$, this says $\overline{\mathcal E}/48=x^2+exA(F)+e^2R(e,F,G)$ for polynomials $A,R$. For fixed $B_0$, both have a common bound $C\ge0$ on $0\le e\le1$, $|F|,|G|\le B_0$. A collision gives $|x|^2\le Ce|x|+Ce^2$; solving $q^2\le Cq+C$ for $q=|x|/e$ gives $q\le(C+\sqrt{C^2+4C})/2$. Thus $Z=(F+2)/e$ is uniformly bounded. Using only the constant coefficient would lose the factor $F+2$ in the linear coefficient.
 
-Consequently, if $\ell\alpha(\ell)\to0$, both actual gauges obeying $|a_i|\le\alpha(\ell)$ exclude quartic collisions at sufficiently large centres. More generally, bounded $|\ell a_s|$ and $|\ell a_m|\le\beta<2$ exclude them. Together with the negative-root construction for every $\beta>2$, this establishes common symmetric half-width constant two across strict inequalities, leaving the endpoint open. Necessary resonance is not sufficient; uncertainty $o(1/\ell)$ around a nonzero or varying nominal gauge does not imply this absolute bound around zero. These are polynomial sources, not a solution of actual $\Xi$ simplicity.
+Substitute $F=-2+eZ$ into the same exact polynomial. Its constant and linear coefficients vanish identically, and the next two are
+
+$$
+\begin{aligned}
+[e^2]\overline{\mathcal E}(e,-2+eZ,G)&=48(Z-H_0)^2,\\
+[e^3]\overline{\mathcal E}(e,-2+eZ,G)&=96(Z-H_0)C_1(Z),\\
+C_1(Z)&=3Zh-12Zt-2h^2+12ht-2k+24t^2.
+\end{aligned}
+$$
+
+After division by $48e^2$, the exact form is $(Z-H_0)^2+e(Z-H_0)A_2(Z)+e^2R_2(e,Z,G)$. Both polynomials are uniformly bounded on the bounded $Z$ range just obtained. Applying the same quadratic inequality again gives $Z-H_0=O(e)$. Every bounded-scaled-gauge collision therefore uniformly satisfies $F=-2+H_0e+O(e^2)$, proving the stated resonance. If $H_0<0$, every sufficiently small positive $e$ forces $F<-2$, contradicting even the closed endpoint bound $|F|\le2$ and excluding all wide-bank candidates.
+
+**Critical equality also has strict room.** If $H_0=0$, then $h=-4t$ and $\nu=(F+2)/e^2$ is uniformly bounded. Further exact expansion of the same polynomial gives
+
+$$
+\begin{aligned}
+\overline{\mathcal E}(e,-2+e^2\nu,G)\big|_{h=-4t}&=48e^4p(\nu)+e^5R_3(e,\nu,G),\\
+p(\nu)&=\nu^2-(4k+112t^2)\nu+4k^2+32kt^2+2880t^4.
+\end{aligned}
+$$
+
+The polynomial $R_3$ is bounded on the compact range above. For $\nu\le0$, we have $p(\nu)\ge p(0)>0$ since $k,t>0$. After division by $e^4$, the bounded remainder $eR_3$ cannot cancel $48p(0)$ for sufficiently small positive $e$. Every critical collision therefore eventually has $\nu>0$ and $F>-2$; also $F\to-2$, so $F<0$ and the double-origin bound is strict.
+
+Apply this necessity to the actual negative-root analytic branch already constructed: its $(Ra_s,Ra_m)\to(-1,-2)$ gives a common scaled bound $B_0=4$, and its centre is $\ell=R$. For $H_0>0$, resonance gives $-2<Ra_m<0$; for $H_0=0$, the preceding paragraph gives the same strict bounds. Separately $Ra_s\to-1$ gives $|Ra_s|<2$. Thus for $d^2\le y^2+2t$, the exact branch at every sufficiently large centre retains all proved root, denominator, tail, raw and stripped initial $K$ budgets while satisfying both strict endpoint bounds. No finite approximation replaces the exact collision, and physical time is unchanged.
+
+Resonance still excludes sufficiently remote candidates with bounded $|\ell a_s|$ and $|\ell a_m|\le\beta<2$, in particular when both absolute gauges are $o(1/\ell)$. Necessary resonance is not sufficient; uncertainty $o(1/\ell)$ around a nonzero or varying nominal gauge does not imply an absolute bound around zero. This classification concerns same-degree quartic polynomials, excludes additional exponential multipliers, and does not settle actual $\Xi$ simplicity.
 
 **All real centres at exact zero gauge.** Separately define $r(H)$ as the four-coefficient column of $\operatorname{rem}(H(\ell+u),u^4+hu^2+k)$ in the original coordinates. Use the six basis polynomials with $\vartheta=t,v=z$, the original matrix $[r(U),r(W-gV),r(J),r(K+fN-gfJ)]$ and the same replacement rule; its eliminant is $\mathcal E(\ell,g,f)=n_3n_2-n_4n_1-fn_4\Delta$. The original Wronskian and adjugate argument hold for every real $\ell$, including zero and singular centres, so collisions require $\mathcal E=0$. For $\ell\ne0$, column scaling exponents are $(6,4,4,2)$, the replacement exponent is $5$, and row $j$ contributes the coordinate factor $\ell^{-j}$ for $j=0,1,2,3$. Thus $\Delta$ scales by $\ell^{10}$ and the four $n_j$ by $\ell^{9},\ell^{11},\ell^{11},\ell^{13}$, giving exactly
 
