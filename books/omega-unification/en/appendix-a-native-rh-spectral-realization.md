@@ -532,6 +532,44 @@ V_{\rm RH}+V_{\rm fit}=(k-1)(12k^2+4k-3n+4).
 $$
 On the fit, $k-1=n/12+O(n^2+\sigma^2)$ by the right equation. The probability difference after this reflection is $(5/24+o(1))\sigma^2n$. Since $\sigma^2n=1+d-p-q\sim sE(1/3)/(2M)$, it is asymptotic to $5sE(1/3)/(48M)$.
 
+### All short adaptive right joins in the composite native group
+
+Under the same fixed-height conditions and with $t/s$ tending to a finite positive limit, allowing the 288 signed native actions gives 19 distinct local interval-ratio curves with 17 distinct limiting ratios. Seven curves admit three single-letter edges. The other 12 come from 11 full-rank conic roots and one rank-two compatibility curve. No branch retains the leading terms of both source leg lengths.
+
+Use the scale-one chart and the equation $P=\sigma^2a'b'$ of the single-letter analysis. The remaining 156 ordered pairs across the two height rows consist of six rank-one coordinate-row systems, 72 rank-two coordinate-row systems, 30 rank-two face-diagonal systems and 48 full-rank face-diagonal systems. A pair with three single-letter edges was already included exactly when its two cumulative actions had opposite nonzero classes in $A_4/V_4$. The remaining pairs use at least one composite action at the common anchor.
+
+In the full-rank systems the exact replay groups the nonzero real conic roots into the following factors. Each real root is simple and determines one local ratio curve. Pairs in the same row give the same tuple $P,a',b'$. The column $m$ has the meaning from the single-letter calculation, so the first logarithmic shift is $\lambda_0\log\lambda_0+mE(\lambda_0)$.
+
+| Conic factor | Number of real roots | $m$ |
+| --- | ---: | --- |
+| $2k^3-k^2-k-1$ | 1 | $(836k^2-798k-308)/139$ |
+| $k^2+k-1$ | 2 | $0$ |
+| $4k^3+7k^2+3k+1$ | 1 | $(-4408k^2-5642k-52)/283$ |
+| $2k^3+5k^2+k-1$ | 3 | $(2516k^2+4960k-1033)/458$ |
+| $k^2-k-1$ | 2 | $(3k-4)/5$ |
+| $k^3+k^2-k-2$ | 1 | $(-213k^2-107k+433)/118$ |
+| $k^3-k^2+3k-4$ | 1 | $(-1375k^2+5759k-129)/9268$ |
+
+Both roots of $k^2+k-1$ have $\lambda_0=1$. Here the exact chord expression is $P=(4k^2-n)x$ and $a/b-1=-2x(y+z)/b$. At a right fit substitute $x=\sigma^2 a'b'/(4k^2-n)$ and let $b_{\rm RH}=\sigma^2 b$ be the second source deficit. The replay gives the limiting coefficient
+$$
+\frac{(a/b)-1}{b_{\rm RH}}\longrightarrow -4k_0-7 .
+$$
+As $a/b$ equals one when $t/s=1$, and its derivative in $t/s$ tends uniformly to one, the same limit holds for $(t/s-1)/b_{\rm RH}$. This separates the two curves at the common limiting ratio. The positive root of $k^2-k-1$ shares its limiting ratio and first logarithmic drift with the single-letter rank-two curve. Its exact condition is $(4k^2-n)(x-z+y)=\sigma^2 a'b'$, while the single-letter rank-two compatibility equation is $x-z+y=0$. Because the legs are positive, these two curves are distinct. The remaining ratio factors are distinct irreducible factors in the replay.
+
+No rank-one system has a compatible limiting point with $k\ne0$. Rank-two compatibility can hold only near $k=1$ or $k=-1$. At $k=1$ the compatibility equation fixes $k$ exactly and $P=n-4<0$. At $k=-1$ all the surviving systems have the same equation $n=4k(k+1)$. It gives limiting ratio three and $m=-3$. The finite free-parameter roots come from the following table, after changing the sign of $u$ where needed.
+
+| Height row | Limiting polynomial $P(u)$ | Ordered pairs |
+| --- | --- | ---: |
+| Coordinate | $2(3u+7)$ | 8 |
+| Coordinate | $2(u-1)(u+2)$ | 8 |
+| Face diagonal | $8$ | 2 |
+| Face diagonal | $4(4u+13)$ | 4 |
+| Face diagonal | $4(4u^2+18u+19)$ | 4 |
+
+Each nonconstant polynomial has simple real roots. They continue on the same compatible ratio curve, and the adjacent height gaps give positive legs. In the affine cases, one deficit is independent of $u$ and the other is quadratic in $u$. A root with unbounded $u$ would force $\sigma^2|u|$ to stay away from zero, impossible since the original tangent must shrink. In the quadratic cases the quotient of the leading coefficients in $\sigma^2a'b'/P$ is nonzero, giving a positive limit for $\sigma^2u^2$ at an unbounded root. In the face-diagonal constant case the product has degree two in $u$ and gives the same obstruction. The exact replay verifies the three corresponding limiting squared tangent norms $1,3/2,1/5$. They also exceed the finite-radius bound $5/192$ at total normal angle at most $1/8$.
+
+The exact polynomial gcd tests exclude $a'=a$ and $b'=b$ simultaneously at every full-rank root. At every compatible rank-two root, adding these two equations to $P=0$ gives the unit ideal. Hence at least one of the adjacent normal angles and at least one of the actual leg lengths have a nonzero difference at order $\sigma\asymp\sqrt{s\log(1/s)}$, using the fixed-height waist metric comparison. The conclusion combines the 12 new curves with the seven single-letter curves and applies to sequences with a finite positive limiting ratio.
+
 ## Exact common-randomness native realization of the short RH Gram orbit
 
 `ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
