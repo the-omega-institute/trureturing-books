@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "80ed566698350811cc0b61d86ea60b29a84b9d35",
-  "pinned_at": "2026-12-11T03:50:43Z",
+  "commit": "9e3cfacc132fe761e27f2fb7ab56280a151de1f1",
+  "pinned_at": "2026-12-11T04:27:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11574,6 +11574,32 @@
       "statement_id": "sha256:15a5030cb4d959fd2422ddcb0135efd827a9d3695e8e59381ac0465064592482",
       "line": 95,
       "signature": "theorem sharp_inverse_bound [DecidableEq ι] (A B : Matrix ι ι ℤ) (hBA : B * A = 1) : IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x y, dist x y ≤ C * dist (readout A x) (readout A y)} (maxRowSum B) ∧ (Nonempty ι → ∀ (y : ι → UnitAddCircle) (t : ℝ), 0 < t → t ≤ 1 / (2 * max 1 (maxRowSum B)) → ∃ x, dist (readout A x) (readout A y) = t ∧ dist x y = maxRowSum B * t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.coprime_pair_sharp_inverse_factor": {
+      "module": "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.RedundantIntegerPhaseReadout.coprime_pair_sharp_inverse_factor",
+      "kind": "theorem",
+      "statement_id": "sha256:1e6f478c2358890f9149a0cb5302d7d31545f7a6914757ca97bdf31072529e2c",
+      "line": 102,
+      "signature": "theorem coprime_pair_sharp_inverse_factor {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (hc : p.Coprime q) : ∃ u v : ℤ, (p : ℤ) * u + (q : ℤ) * v = 1 ∧ 2 * |u - v| ≤ (p : ℤ) + (q : ℤ) ∧ |u| + |v| = |u - v| ∧ IsLeast {C : ℤ | ∃ a b : ℤ, (p : ℤ) * a + (q : ℤ) * b = 1 ∧ |a| + |b| = C} |u - v| ∧ IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x : UnitAddCircle, ‖x‖ ≤ C * max ‖p • x‖ ‖q • x‖} (↑(|u - v|) : ℝ) ∧ let x : UnitAddCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor": {
+      "module": "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor",
+      "kind": "theorem",
+      "statement_id": "sha256:1e6f478c2358890f9149a0cb5302d7d31545f7a6914757ca97bdf31072529e2c",
+      "line": 257,
+      "signature": "theorem three_five_seven_sharp_inverse_factor : IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x : UnitAddCircle, ‖x‖ ≤ C * max ‖3 • x‖ (max ‖5 • x‖ ‖7 • x‖)} 2 ∧ IsLeast {C : ℤ | ∃ a b c : ℤ, 3 * a + 5 * b + 7 * c = 1 ∧ |a| + |b| + |c| = C} 3 ∧ let x : UnitAddCircle",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -33574,6 +33600,110 @@
       "statement_id": "sha256:db64ac80d31c38529ebef4720cc395ba99d517f4e8d1d38fc144cebcc8508ebb",
       "line": 217,
       "signature": "theorem projection_probability_flow (H P : Matrix n n ℂ) (rho : DensityState n) (hH : H.IsHermitian) (hP : IsStarProjection P) : (∀ t : ℝ, (projectionProbability H rho P t : ℂ) = bornProbability (evolvedDensity H rho t) P) ∧ (∀ t : ℝ, HasDerivAt (projectionProbability H rho P) (Complex.re (Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H)))) t ∧ ((Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))).re : ℂ) = Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))) ∧ (H * P - P * H = 0 → ∀ t : ℝ, projectionProbability H rho P t = projectionProbabili"
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_agreement_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.irrational_agreement_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:15fb5258171838418d28b65d9e8fed90a154b36b9d4787a7f103c8c6559e3dd4",
+      "line": 545,
+      "signature": "theorem irrational_agreement_iff {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) (n : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_maximal_chord_attainment": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.irrational_maximal_chord_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:15fb5258171838418d28b65d9e8fed90a154b36b9d4787a7f103c8c6559e3dd4",
+      "line": 766,
+      "signature": "theorem irrational_maximal_chord_attainment {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_maximal_chord_closure": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.irrational_maximal_chord_closure",
+      "kind": "theorem",
+      "statement_id": "sha256:15fb5258171838418d28b65d9e8fed90a154b36b9d4787a7f103c8c6559e3dd4",
+      "line": 658,
+      "signature": "theorem irrational_maximal_chord_closure {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.phase_amplitude_eq_one_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.phase_amplitude_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:15fb5258171838418d28b65d9e8fed90a154b36b9d4787a7f103c8c6559e3dd4",
+      "line": 267,
+      "signature": "theorem phase_amplitude_eq_one_iff {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) : let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.rational_agreement_horizons": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.rational_agreement_horizons",
+      "kind": "theorem",
+      "statement_id": "sha256:15fb5258171838418d28b65d9e8fed90a154b36b9d4787a7f103c8c6559e3dd4",
+      "line": 421,
+      "signature": "theorem rational_agreement_horizons {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) (r : ℚ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.rational_maximal_chord_range": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.rational_maximal_chord_range",
+      "kind": "theorem",
+      "statement_id": "sha256:15fb5258171838418d28b65d9e8fed90a154b36b9d4787a7f103c8c6559e3dd4",
+      "line": 491,
+      "signature": "theorem rational_maximal_chord_range {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) (r : ℚ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.repeated_order_geometry": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.repeated_order_geometry",
+      "kind": "theorem",
+      "statement_id": "sha256:15fb5258171838418d28b65d9e8fed90a154b36b9d4787a7f103c8c6559e3dd4",
+      "line": 57,
+      "signature": "theorem repeated_order_geometry {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) (n : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.repeated_order_phase": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.repeated_order_phase",
+      "kind": "theorem",
+      "statement_id": "sha256:15fb5258171838418d28b65d9e8fed90a154b36b9d4787a7f103c8c6559e3dd4",
+      "line": 183,
+      "signature": "theorem repeated_order_phase {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) (n : ℕ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/PulseControl/VirtualZCorrection.virtualZ_correction": {
       "module": "D5/S3/Quantum/Dynamics/PulseControl/VirtualZCorrection",
