@@ -341,3 +341,288 @@ Here $L_a$ is evaluated on the segment between $(a,c;q)$ and $(b,c;q)$, and $L_{
 The interval replay `native-global-one-leg-strip.py 1/1000` uses `native-global-equal-leg-xzero.py` for the physical short-arc enclosure. It starts with 768 exact rational boxes covering both $\sigma$ signs, all 24 mounts, and sixteen $\eta$ intervals of width $1/32$. A box is excluded only by a guaranteed first-arc regularity violation or a guaranteed violation of the stated long-arc height band. The latter uses a squared endpoint height or the interior-maximum test $(b-a\gamma)(a-b\gamma)>0$ together with $P>9/20$. Remaining boxes use the normalized speed and derivative bounds above. The Arb precision is 112 bits, with 128 to 512 equal integration bins in $z$. Any unresolved regularity of the virtual arcs or failure to certify the positive lower bound triggers exact rational subdivision. The cover terminates with 698 strictly positive leaves, 280 excluded leaves and zero unresolved leaves. The smallest reported lower-bound ball for $G/s$ is $0.0000136683500302142824430255515917\pm6.31\times10^{-35}$. An independent replay of the same source confirms these counts. Since $s>0$ in the strict domain, the gap is positive for every allowed point.
 
 The same result holds on the reversed image of the strip at the other degenerating axis $X=-Y=-Z$. On the imaginary coordinates let $P_1(X,Y,Z)=(Z,X,Y)$, $Q_1(X,Y,Z)=(Y,-Z,-X)$ and $S(X,Y,Z)=(Z,-Y,X)$. Direct multiplication gives $P_1SQ_1=SP_1$ and $Q_1SQ_1=S$. The map $SQ_1:(X,Y,Z)\mapsto(-X,Z,Y)$ therefore sends the vertices to $SW,SV,SU$, with $S$ acting trivially on the scalar coordinate. Transforming the mount by the same proper cube rotation permutes the 24 projective choices, swaps $p,q$, reverses the respective heights and preserves the folded-minus-direct gap. This closes explicit finite neighborhoods of the single-leg degenerations with the stated overlap and height guards. The remaining global unequal-overlap domain requires further proof.
+
+## Extending the single-leg strip to the full regular belt
+
+`CERT` In the same smaller-root $A=0$ chart as above, let
+$$
+s=|\xi|,\qquad \zeta=\xi^2H_0,\qquad H_0=\frac{2q}{u+\sqrt{u^2-4q^2\xi^2}},\qquad u=2+(2+q)\xi.
+$$
+The guard is now $0<s\le1/20$ and $1/20\le q\le99/100$. Write $\eta=1-q$, $A_0=1-\xi H_0+(\xi H_0)^2$, $v=\sqrt{\eta/B}$, $w=\sqrt{1-\eta D/B}$, $k=\eta A_0/B$. As before the overlaps are $p=1-s^2k$, $q$, and $d=pq$. An additional independent outward interval check partitions the full guard into twenty equal rational $s$ bins and ninety-four rational $q$ bins of width $1/100$, for both signs of $\xi$. All 3760 boxes have strictly positive $u$, discriminant, $A_0$, $B$, $w^2$, $k$ and $p$. Thus the parameterization is real with strictly positive denominators, and $p<1$ for every $s>0$.
+
+For every one of the 24 projective scalar mounts, whenever all three prescribed shortest normal arcs are regular, their actual length gap satisfies
+$$
+G=L(a,b;p)+L(b,c;q)-L(a,c;pq)>0.
+$$
+The proof permits the entire regular height range $h^2<1/2$ for each arc. The preliminary $9/20$ height bound in the preceding strip is no longer needed.
+
+Let $\theta$ be normal angle, $h=h(\theta)$ the scalar height, $J=dh/d\theta$, $r=1-h^2$, $P=h^2+J^2$, and $f(r)=(\sqrt{r}/\sqrt2-1/2)/r$. The actual speed identity can be rewritten
+$$
+\begin{aligned}
+V^2&=\frac{J^2}{2r}+f(r)^2(1-P)=\rho(r)^2+J^2g(r)^2,\\
+\rho(r)&=\frac1{\sqrt2}-\frac1{2\sqrt r},\qquad
+g(r)=\frac{\sqrt{\sqrt r/\sqrt2-1/4}}r.
+\end{aligned}
+$$
+Indeed $1-P=r-J^2$, $r f(r)^2=\rho(r)^2$, and $1/(2r)-f(r)^2=g(r)^2$. Both components of the norm $\| (\rho(r),Jg(r))\|_2$ are smooth on the closed height belt $r\in[1/2,1]$, with
+$$
+\rho_r=\frac1{4r\sqrt r},\qquad
+g_r=\frac1{4\sqrt2\sqrt r\sqrt{\sqrt r/\sqrt2-1/4}\,r}-\frac{\sqrt{\sqrt r/\sqrt2-1/4}}{r^2}.
+$$
+This expression also defines the length of virtual scalar-height profiles used in divided differences, and agrees with the actual length of the physical arcs. It remains valid for virtual profiles without a physical realization of $P$.
+
+For overlap $\gamma$ and endpoint scalar heights $x,y$, the normalized chord scalar profile is
+$$
+h_\gamma(z)=\frac{(1-z)x+zy}{\sqrt{1-2(1-\gamma)z(1-z)}},\qquad 0\le z\le1.
+$$
+The absolute value decreases when the overlap increases with fixed endpoints. Therefore every virtual arc with heights $a,c$ and overlap $\gamma\in[d,q]$ stays in the regular belt if the direct arc does. At fixed overlap $q$, the scalar profile is affine in the first height, so interpolating that height from $a$ to $b$ also preserves the belt. These normalized chords trace the minor arcs. The same regularity holds when using the normal-angle parameter for integration.
+
+The exact signed divided difference, with $\Delta=(b-a)/s$ as above, is
+$$
+\frac{G}{s}=\frac{L(a,b;p)}s+\Delta\int_0^1 \partial_xL(a+\lambda(b-a),c;q)\,d\lambda
++qsk\int_0^1\partial_\gamma L(a,c;d+\lambda(q-d))\,d\lambda.
+$$
+For the long-arc derivatives put $\phi=\arccos\gamma$, $K=(y-x\gamma)/\sqrt{1-\gamma^2}$, $\theta=\phi z$, $h=x\cos\theta+K\sin\theta$, $J=-x\sin\theta+K\cos\theta$. Primes denote differentiation with respect to the first height or overlap at fixed integration coordinate $z$. For the height derivative $(x',K',\phi')=(1,-\gamma/\sqrt{1-\gamma^2},0)$. For the overlap derivative,
+$$
+(x',K',\phi')=\left(0,-\frac{x}{\sqrt{1-\gamma^2}}+\frac{K\gamma}{1-\gamma^2},-\frac1{\sqrt{1-\gamma^2}}\right).
+$$
+Thus $h'=x'\cos\theta+K'\sin\theta+J\phi'z$, $J'=-x'\sin\theta+K'\cos\theta-h\phi'z$, and $r'=-2hh'$. For $F=(\rho(r),Jg(r))$, the derivative of the integrand is $\phi'\|F\|_2+\phi (F\cdot F')/\|F\|_2$ wherever the norm is positive. At a possible zero the norm is absolutely continuous in the interpolation parameter and its derivative is bounded in absolute value almost everywhere by $\|F'\|_2$. The interval proof uses this same bound when an enclosing interval reaches zero. Since the virtual curves stay in the belt, intersecting their radial enclosures with $[1/2,1]$ preserves every qualifying parameter tuple.
+
+For the short arc, the exact normalized chord speed of the preceding section gives a lower bound for $L(a,b;p)/s$ by outward integration. An additional quadratic estimate handles cells on which $\Delta$ is identically zero. Then $a=b$ and the short-arc midpoint scalar height is $a/D_m$, with $D_m=\sqrt{1-s^2k/2}$. Its radial excursion is at least $2|a|(1/D_m-1)$ in scalar height, and the actual radial speed is at least $|dh/dz|/\sqrt{2}$. Hence
+$$
+\frac{L(a,a;p)}{s^2}\ge\frac{|a|k}{\sqrt2D_m(1+D_m)},\qquad
+\frac G{s^2}\ge\frac{|a|k}{\sqrt2D_m(1+D_m)}+qk\int_0^1\partial_\gamma L(a,c;d+\lambda(q-d))\,d\lambda.
+$$
+The quadratic bound retains strictness at the limiting short-arc cusp. Its normalization by $s^2$ and the primary normalization by $s$ are both valid for the strict interval $s>0$.
+
+The certificate uses the earlier normalized short-arc enclosure and the new signed long-arc derivative bounds. It traverses both signs and all 23 noncanonical projective mounts. The omitted scalar coordinate mount $e_0$ is covered by the analytic common-height theorem. For each sign and mount the initial 32 exact rational $q$ subintervals cover the full guard in that replay. Rational bisections subdivide unresolved cells in $s$ or $q$, and every terminal leaf either certifies a strictly positive lower bound or excludes the entire cell by regularity. The exclusion predicates use an endpoint outside the belt, an interior scalar-height extremum above the allowed height, or an interval radial enclosure incompatible with the belt. The integration enclosures use 64 to 512 normalized bins and outward Arb arithmetic at 112 bits.
+
+Independent replays of `native-global-one-leg-full-belt.py 1/20 1/20 19/20` and `native-global-one-leg-full-belt.py 1/20 19/20 99/100` both exited successfully. The first gave 3924 positive and 532 excluded cells, and the second gave 2475 positive and 320 excluded cells. Both had zero unresolved cells. Their common boundary at $q=19/20$ gives complete coverage of $q\in[1/20,99/100]$. The independent review also verified the parameterization, the speed identity and its derivative algebra, the virtual regularity argument, the quadratic radial estimate, and the short-arc regularity exclusions. This proves the strict gap on the stated guard.
+
+The exact path reversal $(X,Y,Z)\mapsto(-X,Z,Y)$ transports the opposite $B=0$ axis chart to the same proof. The proper signed permutation $(X,Y,Z)\mapsto(Z,-Y,X)$ reverses the order of the canonical vertices and permutes the 24 projective scalar mounts. Their scalar-height profiles and actual lengths are preserved, with $p,q$ interchanged. The same full-belt result therefore holds for the reversed single-leg strip.
+
+## Simultaneous short-leg degeneration for every leg ratio
+
+`CERT` In the smaller-root chart at $A=0$, take $X=1$, $Y=1+\xi$, $Z=1+\zeta$ and put $s=|\xi|$, $\sigma=\operatorname{sgn}(\xi)$, $t=\sqrt{1-q}$. Define
+$$
+q=1-t^2,\qquad u_0=2+(3-t^2)\xi,\qquad H_0=\frac{2q}{u_0+\sqrt{u_0^2-4q^2\xi^2}},\qquad \zeta=s^2H_0,
+$$
+$$
+A_0=1-\xi H_0+(\xi H_0)^2,\quad B=s^2A_0+2\xi+2\zeta+4,\quad D=1+(1+\xi)^2+(1+\zeta)^2,
+$$
+$$
+Z_0=\sqrt B,\qquad \kappa=A_0/B,\qquad w=\sqrt{1-t^2D/B}.
+$$
+The quadratic identity $q\xi^2H_0^2-u_0H_0+q=0$ gives $N=t^2 A$ with $A=s^2A_0$. The unit vertices $U,V,W$ have scalar coordinate $w$ and imaginary coordinates $(t/Z_0)(X,Y,Z)$, $(t/Z_0)(Z,X,Y)$ and $(t/Z_0)(Y,-Z,-X)$ respectively. Their overlaps are $p=1-t^2s^2\kappa$, $q=1-t^2$ and $d=pq$. For a normalized projective octahedral scalar mount $m$, put $a=m\cdot U$, $b=m\cdot V$, $c=m\cdot W$ and $G=L(a,b;p)+L(b,c;q)-L(a,c;d)$. Every strictly acute regular configuration in this chart with
+$$
+0<s\le1/20,\qquad 0<t\le1/10
+$$
+has $G>0$ for all 24 mounts. Both signs of $\xi$ are included, and $s/t$ may be arbitrarily small or large.
+
+There are 17 normalized projective mounts with scalar coordinate $m_0=0$ or $1/2$, six mounts $(e_0\pm e_i)/\sqrt2$ for $i=1,2,3$, and the scalar coordinate mount $e_0$. The last mount violates regularity since $w>1/\sqrt2$ over the rectangle. For any cusp mount, write an endpoint height as $(w+t v)/\sqrt2$ with $v$ its signed imaginary projection divided by $Z_0$. Then
+$$
+1-2h^2=t\big[tD/B-2wv-tv^2\big].
+$$
+For each positive coordinate orientation use the endpoint $U$. For negative orientations in coordinates 2 and 3 use $W$, whose corresponding signed projections are $(1+\zeta)/Z_0$ and $1/Z_0$. The interval replay certifies that the bracket is strictly negative on the whole rectangle for these five cusp mounts. Together with $e_0$ this excludes twelve mount/sign pairs for $t>0$. The remaining cusp mount is $(e_0-e_1)/\sqrt2$.
+
+For every normal chord with overlap $1-t^2k$, first endpoint height $a_0$, last endpoint height $c_0$, and normalized chord parameter $z\in[0,1]$, write
+$$
+E=1-2t^2kz(1-z),\quad n=a_0+(c_0-a_0)z,\quad h=n/\sqrt E,
+$$
+$$
+h_z=\frac{c_0-a_0}{\sqrt E}+\frac{nt^2k(1-2z)}{E^{3/2}},\qquad \omega=\frac{t\sqrt{k(2-t^2k)}}E.
+$$
+Here $\omega$ is normal speed and $r=1-h^2$. The full height amplitude is $P=h^2+(h_z/\omega)^2$. With $f(r)=(\sqrt r/\sqrt2-1/2)/r$, the actual speed $V_z$ has the exact expression
+$$
+V_z^2=\frac{h_z^2}{2r}+f(r)^2(1-P)\omega^2=\rho(r)^2\omega^2+g(r)^2 h_z^2,
+$$
+$$
+\rho(r)=1/\sqrt2-1/(2\sqrt r),\qquad g(r)=\frac{\sqrt{\sqrt r/\sqrt2-1/4}}r.
+$$
+The latter expression provides the real length functional for virtual height and overlap interpolations whenever $r>1/2$, including virtual data where the amplitude bound has yet to be used. Its derivatives use $\rho_r=1/(4r\sqrt r)$ and, writing $J_0=\sqrt{\sqrt r/\sqrt2-1/4}$, $g_r=1/(4\sqrt2\sqrt r J_0 r)-J_0/r^2$.
+
+In the 17 mounts with $m_0=0$ or $1/2$, write $b-a=ts\Delta$ and $c-a=t\delta$, where
+$$
+\Delta=\frac{\sigma(m_3-m_2)+(m_1-m_3)sH_0}{Z_0},\qquad
+\delta=\frac{m_1\xi-m_2(2+\xi+\zeta)-m_3(2+\zeta)}{Z_0}.
+$$
+The short arc has $k=s^2\kappa$, so its normalized speed $V_z/(ts)$ is the norm of
+$$
+\left(\rho(r)\frac{\sqrt{\kappa(2-t^2s^2\kappa)}}E,
+ g(r)\left[\frac\Delta{\sqrt E}+\frac{(a+ts\Delta z)ts\kappa(1-2z)}{E^{3/2}}\right]\right).
+$$
+For the long and direct lengths interpolate with $\lambda\in[0,1]$ from the direct arc to the second folded arc. The first height is $a_\lambda=a+\lambda ts\Delta$, the terminal height is $c$, and
+$$
+k_\lambda=1+(1-\lambda)qs^2\kappa,\qquad \delta_\lambda=(c-a_\lambda)/t=\delta-\lambda s\Delta.
+$$
+Use the normalized long speed $V_z/t$ and the differential operator $\dot{F}=s^{-1}\partial_\lambda F$. The required factors are $\dot a_\lambda=t\Delta$, $\dot\delta_\lambda=-\Delta$, $\dot k_\lambda=-qs\kappa$. Thus for $n=a_\lambda+t\delta_\lambda z$ and $E=1-2t^2k_\lambda z(1-z)$ one has
+$$
+\dot n=t\Delta(1-z),\qquad \dot E=-2t^2\dot k_\lambda z(1-z),\qquad
+\dot h=\dot n/\sqrt E-h\dot E/(2E),\qquad \dot r=-2h\dot h.
+$$
+Writing $M=k_\lambda(2-t^2k_\lambda)$, the normalized normal speed and scalar derivative are $\omega/t=\sqrt M/E$ and $h_z/t=\delta_\lambda/\sqrt E+ntk_\lambda(1-2z)/E^{3/2}$. The derivative of the former is $(1-t^2k_\lambda)\dot k_\lambda/(\sqrt M E)-(\omega/t)\dot E/E$. The derivative of the latter is
+$$
+\frac{\dot\delta_\lambda}{\sqrt E}-\frac{\delta_\lambda\dot E}{2E^{3/2}}
++\frac{t(\dot n k_\lambda+n\dot k_\lambda)(1-2z)}{E^{3/2}}
+-\frac{3ntk_\lambda(1-2z)\dot E}{2E^{5/2}}.
+$$
+For any differentiable component pair $(x_1,x_2)$ with positive norm, its norm derivative is $(x_1\dot x_1+x_2\dot x_2)/\sqrt{x_1^2+x_2^2}$. Applying this to the two normalized long-speed components gives an outward bound on
+$$
+\frac{G}{ts}=\int_0^1\frac{V_{z,\mathrm{short}}}{ts}\,dz+\int_0^1\int_0^1\dot{(V_{z,\lambda}/t)}\,dz\,d\lambda.
+$$
+The interval tests certify $r>1/2$ and positive normalized long speed on the entire virtual interpolation, so the displayed differentiated integrals are justified. Every expression extends continuously to the auxiliary parameter boundary $s=t=0$.
+
+For the remaining cusp mount the three heights are $(w-tU_i)/\sqrt2$ with $U_1=1/Z_0$, $U_2=(1+\zeta)/Z_0$, $U_3=(1+\xi)/Z_0$. For a chord let $U_\lambda(z)$ be the linear interpolation of its raw endpoint projections. On the short arc this is $(1+s^2H_0 z)/Z_0$ and on the virtual long arc this is $(1+(1-z)\lambda s^2H_0+z\sigma s)/Z_0$. Using $h=(w-tU_\lambda)/\sqrt{2E}$ gives the exact formulas
+$$
+1-2h^2=tQ,\qquad Q=\frac{2wU_\lambda+t(D/B-U_\lambda^2-2kz(1-z))}{E},\qquad r=(1+tQ)/2,
+$$
+$$
+T=\sqrt{1+tQ},\qquad \frac{\rho(r)}t=\frac Q{\sqrt2 T(1+T)},\qquad \frac{f(r)}t=\frac Q{2r(1+T)}.
+$$
+All virtual height profiles in both cusp charts below remain inside the regular belt. To see this directly, over $s\le1/10$, $t\le1/10$ one has $u_0\ge1.7$ and $u_0^2-4q^2\xi^2\ge2.85$. These imply $0<H_0<1$, $3.8\le B<4.3$, $D<3.3$ and $w>.995$. The linear projections satisfy $.43<U_\lambda<.57$. Also $.9\le A_0\le1.11$, $0\le k\le1.003$ and $E>.994$. Consequently the numerator of $Q$ exceeds $2(.995)(.43)-.1(.57^2+.5015)>0$. This covers the strict domains of both cusp charts and their continuous boundary limits. It proves $Q>0$, $r\ge1/2$, the needed positivity of $E$, and excludes any singularity in $T$, $g$ or their derivatives.
+
+For $0<R=s/t\le4$ use $s=tR$ and $0<t\le1/10$ with $s\le1/20$. The short normal speed divided by $ts$ remains $\sqrt{\kappa(2-t^2s^2\kappa)}/E$. The scalar derivative divided by $t^2s$ is
+$$
+-\frac{RH_0}{\sqrt2 Z_0\sqrt E}+\frac{(w-tU_\lambda)s\kappa(1-2z)}{\sqrt2 E^{3/2}}.
+$$
+Together with $\rho/t$ these give the two short-speed components normalized by $t^2s$. On the virtual long arc take $k=k_\lambda$ as above and
+$$
+\alpha=\frac{-\sigma R+\lambda sRH_0}{\sqrt2 Z_0},\qquad
+h_z/t^2=\alpha/\sqrt E+\frac{(w-tU_\lambda)k_\lambda(1-2z)}{\sqrt2 E^{3/2}}.
+$$
+Use $\omega/t=\sqrt{k_\lambda(2-t^2k_\lambda)}/E$ and components $(\rho/t)(\omega/t)$, $g(r)(h_z/t^2)$ for $V_z/t^2$. The differentiated factors are
+$$
+\dot U_\lambda=(1-z)sH_0/Z_0,\qquad \dot\alpha=RH_0/(\sqrt2 Z_0),\qquad \dot k_\lambda=-qs\kappa,
+$$
+$$
+\dot Q=\frac{(2w-2tU_\lambda)\dot U_\lambda-2t\dot k_\lambda z(1-z)}E-Q\dot E/E,
+\quad \dot r=t\dot Q/2,\quad \dot{(\rho/t)}=\dot Q/(2\sqrt2 T^3).
+$$
+Ordinary product and norm differentiation therefore gives the mean long difference divided by $t^2s$, with no small denominator in $s$ or $t$. The positive long norm is checked on each bin. The interval comparison is the preceding double-integral identity with normalization $t^2s$ in place of $ts$. It proves positivity of $G/(t^2s)$ throughout this chart.
+
+For the complementary chart put $u=t/s\le1/4$, $t=su$. On the short chord $h_z/(ts^2)$ is
+$$
+-\frac{H_0}{\sqrt2 Z_0\sqrt E}+\frac{(w-tU_\lambda)t\kappa(1-2z)}{\sqrt2 E^{3/2}}.
+$$
+On the long interpolation use $\alpha=(-\sigma+\lambda sH_0)/(\sqrt2 Z_0)$ and
+$$
+h_z/(ts)=\alpha/\sqrt E+\frac{(w-tU_\lambda)u k_\lambda(1-2z)}{\sqrt2 E^{3/2}}.
+$$
+The interval certificate verifies that the first expression is strictly negative and the second has strict sign $-\sigma$ on every chord bin. The radial meridional length is $|\arcsin h_{\mathrm{end}}-\arcsin h_{\mathrm{start}}|/\sqrt2$. For $\sigma=+1$ these contributions telescope in $G$. For $\sigma=-1$ the first leg decreases and the next increases, with $b<a<c$. The excess radial length is $\sqrt2(\arcsin a-\arcsin b)\ge\sqrt2(a-b)=ts^2H_0/Z_0$.
+
+Compare the remaining angular corrections after exact rationalization. On each arc write $R_{\mathrm{rad}}=|h_z|/\sqrt{2r}$ and
+$$
+V_z-R_{\mathrm{rad}}=\frac{f(r)^2(1-P)\omega^2}{V_z+R_{\mathrm{rad}}}.
+$$
+On the short arc define $R_0=R_{\mathrm{rad}}/(ts^2)$ and $B_0=(f/t)^2(1-P)(\omega/(ts))^2$. Its angular correction divided by $t^3$ then equals
+$$
+\mathcal C=\frac{B_0}{\sqrt{R_0^2+u^2B_0}+R_0}.
+$$
+Here the amplitude is $P=a^2+\beta^2/[\kappa(2-t^2s^2\kappa)]$ where $\beta=-sH_0/(\sqrt2 Z_0)+ats\kappa$. For the long interpolation define $R_0=R_{\mathrm{rad}}/(ts)$, $B_0=(f/t)^2(1-P)(\omega/t)^2$. Its correction divided by $t^3$ is $\mathcal C/s$. The amplitude uses $M=k_\lambda(2-t^2k_\lambda)$, $\beta=s\alpha+a_\lambda t k_\lambda$ and $P=a_\lambda^2+\beta^2/M$, where $a_\lambda=(w-t(1+\lambda s^2H_0)/Z_0)/\sqrt2$. The two long corrections differ by the integral of $\dot{\mathcal C}$. In fact $\dot\alpha=H_0/(\sqrt2 Z_0)$, $\dot a_\lambda=-tsH_0/(\sqrt2 Z_0)$, $\dot M=2(1-t^2k_\lambda)\dot k_\lambda$, $\dot\beta=s\dot\alpha+t(\dot a_\lambda k_\lambda+a_\lambda\dot k_\lambda)$, and
+$$
+\dot P=2a_\lambda\dot a_\lambda+2\beta\dot\beta/M-\beta^2\dot M/M^2.
+$$
+With $V_0=\sqrt{R_0^2+u^2B_0}$ the derivative is
+$$
+\dot V_0=(R_0\dot R_0+u^2\dot B_0/2)/V_0,\qquad
+\dot{\mathcal C}=\frac{\dot B_0-\mathcal C(\dot V_0+\dot R_0)}{V_0+R_0}.
+$$
+Writing $F_0=f/t$, $\Omega=\omega/t$, $D_0=h_z/(ts)$ for the long arc, one has
+$$
+\dot T=t\dot Q/(2T),\qquad \dot F_0=\frac{\dot Q}{2r(1+T)}-F_0\left(\frac{\dot r}r+\frac{\dot T}{1+T}\right),
+$$
+$$
+\dot R_0=-\sigma(\dot D_0/T-D_0\dot T/T^2),\quad
+\dot B_0=2F_0\dot F_0(1-P)\Omega^2-F_0^2\dot P\Omega^2+2F_0^2(1-P)\Omega\dot\Omega.
+$$
+Here $\dot D_0$ is obtained from the displayed interpolation derivative of $h_z/t$ by replacing its leading $\delta_\lambda$ with $\alpha$, and its curvature term $nt$ with $(w-tU_\lambda)u/\sqrt2$. The derivative of $\Omega$ is the same normalized normal-speed derivative as above. Strict signs of the chord derivatives, positive angular terms and $P<1$ on the virtual arcs are certified bin by bin. If $C_*$ denotes the sum of the short correction integral and the mean differentiated long correction integral, the normalized total gap equals $C_*$ for $\sigma=+1$ when divided by $t^3$. For $\sigma=-1$ it satisfies
+$$
+G/(ts^2)\ge H_0/Z_0+u^2 C_*.
+$$
+Both expressions are bounded strictly positively. This incorporates the radial excess even at the auxiliary limit $u=0$.
+
+The three independently replayed certificates use 112-bit Arb arithmetic on exact rational parameter cells. They enclose the normalized speed and differentiated long-speed or angular-correction integrand on every chord bin, sum lower bounds with the exact bin weights, and bisect the parameter cells if positivity remains undecided. For the finite-ratio chart the respective $t$ slabs $[0,1/80]$, $[1/80,1/40]$, $[1/40,1/20]$ and $[1/20,1/10]$ use ratio caps $4,4,2,1$. These cover every required point because $R\le\min(4,1/(20t))$. The enclosing rectangles all satisfy $s=tR\le1/10$. They use 32 equal ratio intervals per slab and sign. Only a cell whose exact lower product $t_{\min}R_{\min}$ exceeds $1/20$ is excluded by the $s$ guard. The complementary chart starts with 32 equal intervals in $u$ per sign. When a single whole-interval bound in $\lambda$ is insufficient the certificate subdivides its mean into four equal intervals. The commands and complete positive-cell counts are
+
+- `native-global-singular-noncusp.py 1/20 1/10` gives 34 positive leaves and excludes the 12 irregular mount/sign pairs described above.
+- `native-global-singular-cusp-finite-ratio-wide.py` gives 273 positive leaves and 12 cells excluded by the $s$ guard.
+- `native-global-singular-cusp-large-ratio.py 1/20 1/4` gives 64 positive leaves.
+
+Every replay exits successfully with zero unresolved leaves. Since $s,t>0$, each of the normalizations has the same strict positivity implication for $G$. The conditions $s/t\le4$ and $t/s\le1/4$ cover all positive ratios. Thus every mount in the asserted rectangle is certified or irregular.
+
+For the other singular axis, let $P_1(X,Y,Z)=(Z,X,Y)$, $Q_1(X,Y,Z)=(Y,-Z,-X)$ and $S(X,Y,Z)=(Z,-Y,X)$. Then $P_1SQ_1=SP_1$ and $Q_1SQ_1=S$, and $S$ is a proper cube rotation. Applying $SQ_1$ to the imaginary preparation reverses the order of the three vertices up to $S$, preserves the scalar coordinate, and exchanges $A$ with $B$ and $p$ with $q$. The 24 projective scalar mounts are invariant under $(m_0,\mathbf m)\mapsto(m_0,S\mathbf m)$, since they comprise all axes, half-coordinate sign vectors and equal-coordinate pairs modulo total sign. The actual speeds and regularity conditions depend on scalar heights and normal overlap, and reversal preserves the lengths. The same strict inequality therefore holds on the reversed image at $B=0$. The simultaneous-short-leg neighborhoods of both singular axes are covered without a restriction on the ratio of the two leg lengths.
+
+## Joint single-leg degeneration with an orthogonal limiting long arc
+
+`CERT` The smaller-root $A=0$ chart also covers the high-contrast corner $0<s\le1/20$, $0<q\le1/20$, where the short overlap $p=1-s^2k$ tends to one and the other overlap $q$ can tend to zero. Use $X=1$, $Y=1+\xi$, $Z=1+\zeta$, $\zeta=s^2H_0$, with $H_0$ as in the full-belt extension. The independent geometry check partitions this corner into twenty equal rational $s$ intervals and ten equal rational $q$ intervals for each sign of $\xi$. In all 400 boxes the discriminant and denominator in $H_0$, as well as $A_0$, $B$, $w^2$, $k$ and $p$, are strictly positive. For $s,q>0$, all three overlaps are strictly between zero and one and $d=pq$ holds exactly.
+
+At the artificial boundary point $s=q=0$ the unit vertices become $U=V=(1,1,1,1)/2$ and $W=(1,1,-1,-1)/2$. For an unnormalized projective mount $m$, let $S_m=m_0+m_1+m_2+m_3$, $T_m=m_0+m_1-m_2-m_3$. The two long-arc endpoint heights at this point are $S_m/(2\|m\|)$ and $T_m/(2\|m\|)$. Their squared normal-height amplitude is
+$$
+P=\frac{S_m^2+T_m^2}{4\|m\|^2}.
+$$
+Among the 24 representatives, $P=1$ occurs for $(1,1,-1,-1)$, $(1,1,1,1)$, $(1,1,0,0)$ and $(0,0,1,1)$. The last is the unique opposite-height cusp among these four. The scalar coordinate mount $e_0$ is covered by the analytic common-height theorem. The other 22 mounts use a direct interval comparison, and the opposite-height cusp admits a quadratic radial estimate.
+
+For the 22 mounts, the long virtual arcs remain in the regular belt by the same normalized-chord argument used in the full-belt extension. Their normal-angle physical speed can be expressed as the norm of the two components
+$$
+R=\frac J{\sqrt{2r}},\qquad A=f(r)\sqrt{1-P},\qquad f(r)=\frac{\sqrt r/\sqrt2-1/2}{r}.
+$$
+The derivative boxes are required to satisfy $P<1$. With primes denoting the relevant height or overlap derivative, the component derivatives are
+$$
+R'=\frac{J'-Jr'/(2r)}{\sqrt{2r}},\qquad A'=f_r r'\sqrt{1-P}-\frac{fP'}{2\sqrt{1-P}},\qquad f_r=\frac{1-\sqrt r/\sqrt2}{2r^2}.
+$$
+The normal-angle integration uses the Jacobian $\phi=\arccos\gamma$ and the same $h,J,r,P$ derivatives as before. At positive squared speed, the derivative of the norm is given by the dot-product quotient, and its absolute value is bounded almost everywhere by $\sqrt{R'^2+A'^2}$ even at zero speed. Interval enclosures intersect the quotient with this norm-derivative bound wherever the quotient is defined and use the bound alone otherwise. Since each virtual arc from a qualifying real tuple stays in the closed belt $r\in[1/2,1]$, radial clipping to that interval is valid. The signed comparison is exactly
+$$
+\frac Gs=\frac{L(a,b;p)}s+\Delta\int_0^1\partial_xL(a+\lambda(b-a),c;q)\,d\lambda+qsk\int_0^1\partial_\gamma L(a,c;d+\lambda(q-d))\,d\lambda.
+$$
+The short arc uses the normalized chord enclosure, and subdivisions settle every interval on which the long derivative bounds remain too wide.
+
+For the normalized opposite-height cusp mount $m=(0,0,1,1)/\sqrt2$ the three scalar heights are
+$$
+a=\frac{v(2+\xi+\zeta)}{\sqrt2},\qquad b=\frac{v(2+\xi)}{\sqrt2},\qquad c=-\frac{v(2+\zeta)}{\sqrt2}.
+$$
+Their short difference is quadratic, $b-a=s^2\delta$ with $\delta=-vH_0/\sqrt2$. In the normalized short chord the midpoint height is $h_m=(a+b)/(2D_m)$, $D_m=\sqrt{1-s^2k/2}$. Its total scalar-height variation is at least
+$$
+|h_m-a|+|h_m-b|\ge (a+b)(1/D_m-1).
+$$
+Indeed the sum of absolute deviations dominates $2h_m-a-b$. With the radial coefficient at least $1/\sqrt2$, rationalization of $1/D_m-1$ gives
+$$
+\frac{L(a,b;p)}{s^2}\ge\frac{(a+b)k}{2\sqrt2D_m(1+D_m)}.
+$$
+This argument holds even if one endpoint exceeds the midpoint height.
+
+On this exceptional mount the long virtual arcs are evaluated using the analytic extension of the physical square-root radicand
+$$
+V^2=\frac{J^2}{2r}+f(r)^2(1-P).
+$$
+The interval proof verifies $r>0$ and $V^2>0$ throughout every virtual integration box. Consequently their continued lengths are differentiable even when the virtual amplitude passes through $P=1$. The exact radicand derivative is
+$$
+(V^2)'=\frac{JJ'}r-\frac{J^2r'}{2r^2}+2f f_r r'(1-P)-f^2P'.
+$$
+The continued length agrees with physical length on the actual prescribed arcs. The oriented long-arc divided differences and the radial estimate thus give
+$$
+\frac G{s^2}\ge\frac{(a+b)k}{2\sqrt2D_m(1+D_m)}+\delta\int_0^1\partial_xL(a+\lambda(b-a),c;q)\,d\lambda+qk\int_0^1\partial_\gamma L(a,c;d+\lambda(q-d))\,d\lambda.
+$$
+All terms have continuous interval formulas at the boundary while the conclusion $G>0$ uses $s>0$.
+
+An independent replay of `native-global-high-contrast-corner.py 1/20 1/20` gave 309 positive and 127 excluded leaves, with zero unresolved. Its smallest reported certified normalized lower bound is $7.124792235660103\cdot10^{-5}$. The independent replay of `native-global-opposite-cusp-corner.py 1/20 1/20` gave two positive leaves, one per sign and no unresolved leaves. Its smallest reported normalized lower bound is $0.03696747851203301548$. These complete all 24 mounts with the analytic coordinate case. The first certificate permits 128 through 512 integration bins and the second uses 64 through 256, with all enclosures computed by outward Arb arithmetic at 112 bits. Every subdivided cell is covered by exact rational child intervals. The independent review verified the parameter regularity, mount enumeration, virtual interpolation and derivative algebra, cusp midpoint estimate and both complete covers.
+
+For every strict regular original preparation in this corner, $G>0$ rules out actual length equality under the identical additive log clocks. Path reversal transports the result to the opposite axis corner with $p,q$ exchanged. The high-contrast guard and the full-belt guard of the preceding section meet at $q=1/20$.
+
+## Complete singular-axis neighborhoods
+
+Combining the high-contrast, full-belt and simultaneous-short covers gives the strict inequality $G>0$ throughout the smaller-root chart $0<|\xi|\le1/20$ with every strict remaining overlap $0<q<1$ and all 24 mounts. The three closed overlap guards $[0,1/20]$, $[1/20,99/100]$ and $[99/100,1]$ meet at their stated endpoints, with strict preparations taken in the interior of $(0,1)$. Reversal gives the corresponding result at the other axis.
+
+In each dominant-coordinate projective chart, $\max(|X|,|Y|,|Z|)=1$. If $0<A\le1/1250$, then
+
+$$A=\tfrac12((X-Y)^2+(X-Z)^2+(Y-Z)^2)$$
+
+implies that all pairwise differences have absolute value at most $1/25$. Thus $|X|\ge24/25$. A simultaneous imaginary sign reversal permits $X>0$ and normalization to $(1,1+\xi,1+\zeta)$, with $|\xi|,|\zeta|\le1/24$. The exact quadratic imposed by $N=(1-q)A$ is
+
+$$q\zeta^2-[2+(2+q)\xi]\zeta+q\xi^2=0.$$
+
+Its larger root exceeds $37/40$ for these guards, so the preparation belongs to the smaller-root chart. If $\xi=0$, that root is $\zeta=0$, yielding $A=0$ and excluding a strict preparation. Every regular strict preparation with this denominator guard is therefore covered. The exact path reversal exchanges $A,B$ and gives the same conclusion for $0<B\le1/1250$. The remaining global case can be restricted to dominant-coordinate points with both $A,B\ge1/1250$.
+
+The denominator guard can be enlarged to $1/500$ by using the smaller-root equation. If $A\le1/500$, each pairwise difference is less than $8/125$, so $|X|\ge117/125$ and $|\xi|,|\zeta|\le8/117<7/100$. The larger quadratic root is at least $179/200$, whereas the smaller root has $\zeta=\xi^2H$ with $H<3/5$: the denominator of $H$ is greater than $179/100+178/100$. Therefore
+
+$$A=X^2\xi^2(1-\xi H+\xi^2H^2)\ge(117/125)^2(479/500)\xi^2.$$
+
+If $|\xi|>1/20$, the right side exceeds $6557031/3125000000>1/500$, a contradiction. Hence the smaller-root strip covers every strict regular preparation with $0<A\le1/500$, and reversal covers $0<B\le1/500$. The remaining denominator guard can be strengthened to $A,B\ge1/500$.
