@@ -449,6 +449,18 @@ For $\ell\ge1$, the exponential block estimate gives an absolute upper bound on 
 
 The coefficient applies to the cutoff-first single-carrier covariance at order two and the specified equally spaced depth cells. The frozen declarations supply the squared-kernel integral, finite orthogonal pinching, and Hilbert–Schmidt product bounds. The homogeneous comparison, the Fourier limit on the cells, and the spacing bounds belong to the written proof.
 
+The adjacent-cell trace-norm estimate uses the following identity for self-adjoint dilations.
+
+::: {.theorem #thm-ou-trace-class-dilation title="Trace norm of a self-adjoint dilation" lean="D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation"}
+Let $H$ be a complete complex Hilbert space and $Y:H\to H$ a trace-class bounded linear operator. Its self-adjoint dilation $D(Y)$ (`dilation Y` in Lean) acts on the Hilbert direct sum $H\oplus H$ (`WithLp 2 (H × H)`) as the block operator
+
+$$
+D(Y)=\begin{pmatrix}0&Y^*\\Y&0\end{pmatrix}.
+$$
+
+Then $D(Y)$ is trace class and $\|D(Y)\|_1=2\|Y\|_1$.
+:::
+
 ::: {.theorem #thm-ou-order-two-large-spacing-hankel title="The large-spacing Hankel coefficient at order two" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9889, comment 7615546344, Theorem (1)–(2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
 Use the kernel $k$, the symbol $L_\ell(\theta)$ with phases $e^{im\theta}$, and the normalized phase mean $d_\ell$ from [@thm-ou-order-two-critical-depth-disturbance]. Let $H$ be the Hankel operator on $L^2(0,\infty)$ with kernel $k(x+y)$ relative to Lebesgue measure. Then $H$ is self-adjoint and trace class, with nonzero positive and negative parts. Its trace and trace norm satisfy
 
@@ -526,7 +538,7 @@ $$
 \begin{pmatrix}0&e^{-i\theta}H_R\\ e^{i\theta}H_R&0\end{pmatrix}.
 $$
 
-Its square is $\operatorname{diag}(H_R^2,H_R^2)$, so its trace norm is exactly $2\|H_R\|_1$. The compression error also bounds $\big|\|H_R\|_1-\|H\|_1\big|$. Together with the distant-cell estimate this proves the uniform phase estimate. Averaging in phase gives $\mu_\ell$, and division by $k(0)=1/(4\pi^2)$ gives the expansion of $\ell d_\ell=\mu_\ell/k(0)$.
+For the trace-class compression $H_R$ on $L^2(0,R)$, set $Y=e^{i\theta}H_R$. Self-adjointness of $H_R$ gives $Y^*=e^{-i\theta}H_R$, the upper-right block. Since $|e^{i\theta}|=1$, we have $\|Y\|_1=\|H_R\|_1$. By [@thm-ou-trace-class-dilation], the block operator is trace class and has trace norm exactly $2\|H_R\|_1$. The compression error also bounds $\big|\|H_R\|_1-\|H\|_1\big|$. Together with the distant-cell estimate this proves the uniform phase estimate. Averaging in phase gives $\mu_\ell$, and division by $k(0)=1/(4\pi^2)$ gives the expansion of $\ell d_\ell=\mu_\ell/k(0)$.
 
 **Physical normalization.** The sequential limits follow from [@thm-ou-order-two-critical-depth-disturbance] and $\ell d_\ell\to K$. For the joint limit we need an error bound independent of spacing. Take $L=\log(A/2)$ and $N=\lfloor L/\ell\rfloor$. In the inward and outward distances $x\in(0,2)$ and $z>0$ at each endpoint, replace the kernel $[2\pi(a\pm i(x+z))]^{-1}$ of $C$ by its $a=0$ version with input restricted to $a<x<1$. Call the resulting pair of crossings $\widetilde C$. The squared Hilbert–Schmidt error per side, omitting the factor $(2\pi)^{-2}$, is at most
 
@@ -555,4 +567,92 @@ $$
 $$
 
 Here $n+1=O(\log A/\ell)$, so $\ell\delta_{\rm full}(\sigma_2)=O((\log A)^2/A)\to0$. Using $g_2/T_2\sim(2/\pi)\log A/A$ proves $(A\ell/\log A)\delta_{\rm full}(D_2)\to 2K/\pi$. In both regimes the half trace-norm coefficients are half the full ones.
+:::
+
+The trace formula above identifies the negative spectrum of $H$ as the source of the correction to $\pi^2/2$ in $K$. We can write that correction as a sum over the negative eigenvalues and ask which signs persist when we keep only the right tail $(R,\infty)$. The earlier compression $H_R$ keeps the interval $(0,R)$.
+
+::: {.corollary #cor-ou-hankel-right-tail-inertia title="Positive, negative, and zero spectrum of the Hankel right-tail compression" status="written-proof" proof="pf-ou-hankel-right-tail-inertia" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9909, comment 7618556410, Corollary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1979"}
+Let $H$ be the Hankel operator with kernel $k(x+y)$ from [@thm-ou-order-two-large-spacing-hankel]. For each finite $R\ge 0$, let $H^{>R}$ be the compression of $H$ to $L^2(R,\infty)$, with Lebesgue measure in all $L^2$ spaces. Then $H^{>R}$ is self-adjoint, trace class, and injective. It has infinitely many strictly positive and infinitely many strictly negative eigenvalues, counted with multiplicity. Zero belongs to the spectrum and is an accumulation point of eigenvalues from both sides. Its eigenspace is $\{0\}$.
+
+At $R=0$, we have $H^{>0}=H$. The large-spacing coefficient satisfies
+
+$$
+K=\frac{\pi^2}{2}+16\pi^2\sum_{\lambda<0}|\lambda|,
+$$
+
+where the sum runs over the negative eigenvalues of $H$, counted with multiplicity. It has infinitely many terms and converges absolutely.
+:::
+
+::: {.proof #pf-ou-hankel-right-tail-inertia}
+loning contributed this proof.
+
+**Weighted factorization.** Set $\mathcal H=L^2(0,\infty)$. Let $I_R:L^2(R,\infty)\to\mathcal H$ extend by zero and let $U_R:L^2(R,\infty)\to\mathcal H$ be the unitary translation $(U_Rv)(x)=v(x+R)$. Then $H^{>R}=I_R^*HI_R$, and $U_RH^{>R}U_R^{-1}$ has kernel $k(2R+x+y)$. Put $c=1/(4\pi^2)$, $\alpha_q=q+\tfrac12$ for $q\ge 0$, $f_q(x)=e^{-\alpha_q x}$, and $g_q(x)=xf_q(x)$. Take the inner product linear in its second argument and set $a_q=\langle f_q,u\rangle$ and $b_q=\langle g_q,u\rangle$. Define the weighted analysis map $A:\mathcal H\to\mathcal E=\ell^2(\mathbb N_0;\mathbb C^2)$ by
+
+$$
+Au=\bigl(a_q/\sqrt{\alpha_q},\,\sqrt{\alpha_q}b_q\bigr)_{q\ge 0}.
+$$
+
+Since $\|f_q\|^2=1/(2\alpha_q)$ and $\|g_q\|^2=1/(4\alpha_q^3)$, the squared norms of the two coordinate functionals in a block sum to $3/(4\alpha_q^2)$. This is summable over $q$, so $A$ is bounded. On $\mathcal E$, let $J_R$ be block diagonal with blocks
+
+$$
+J_{R,q}=e^{-2R\alpha_q}
+\begin{pmatrix}2R\alpha_q&1\\1&0\end{pmatrix}.
+$$
+
+For $t_q=2R\alpha_q$, the diagonal and off-diagonal parts give $\|J_{R,q}\|\le e^{-t_q}(t_q+1)\le 1$. Each block is self-adjoint with determinant $-e^{-2t_q}<0$, so it has one positive and one negative eigenvalue. Invertibility of each block makes $J_R$ injective. The uniform bound gives a bounded self-adjoint direct sum.
+
+Compress and translate the rank-one series from the preceding proof. Using $f_q(x+R)=e^{-R\alpha_q}f_q(x)$ and $g_q(x+R)=e^{-R\alpha_q}(g_q(x)+Rf_q(x))$ gives
+
+$$
+\begin{aligned}
+U_RH^{>R}U_R^{-1}
+ &=c\sum_{q\ge 0}e^{-2R\alpha_q}
+ \bigl(2R f_q\otimes f_q+g_q\otimes f_q+f_q\otimes g_q\bigr)\\
+ &=c A^*J_R A.
+\end{aligned}
+$$
+
+Here $p\otimes v$ denotes $u\mapsto p\langle v,u\rangle$. The trace norm of the $q$th term is at most $c e^{-2R\alpha_q}(R/\alpha_q+1/(\sqrt2\,\alpha_q^2))$. The first part vanishes at $R=0$, and the exponential factor gives summability for $R>0$. Finite block multiplication gives the partial sums of the series. Since coordinate truncations of $Au$ converge in $\mathcal E$ for every $u$, the partial sums also converge on each vector to $cA^*J_RAu$. This identifies the trace-norm limit and proves self-adjointness and trace-class membership.
+
+**Injectivity and dense range.** Suppose $Au=0$. With $t=e^{-x}$, put $v(t)=t^{-1/2}u(-\log t)$. The change of measure $dx=-dt/t$ gives a unitary map from $\mathcal H$ to $L^2(0,1)$ and yields
+
+$$
+a_q=\int_0^1 t^q v(t)\,dt=0\qquad(q\ge 0).
+$$
+
+Thus $v$ is orthogonal to every complex polynomial. Continuous functions are dense in $L^2(0,1)$, and each real and imaginary part can be approximated uniformly by polynomials. The polynomials are therefore dense, so $v=0$ and $u=0$.
+
+For $z=(p_q,d_q)_{q\ge 0}\in\mathcal E$, the adjoint is given by the series
+
+$$
+(A^*z)(x)=\sum_{q\ge 0}\left(\frac{p_q}{\sqrt{\alpha_q}}+\sqrt{\alpha_q}\,d_q x\right)e^{-\alpha_q x}.
+$$
+
+By Cauchy–Schwarz, the sum of the $L^2$ norms of the individual coordinate terms is bounded by $\|z\|_{\mathcal E}(\sum_q 3/(4\alpha_q^2))^{1/2}$. The finite sums are the adjoint applied to finite coordinate truncations, so their $L^2$ limit is $A^*z$. On $[\varepsilon,M]$, where $0<\varepsilon<M<\infty$, the same inequality gives absolute uniform convergence using $\sum_q(\alpha_q^{-1}+M^2\alpha_q)e^{-2\varepsilon\alpha_q}<\infty$. The uniform limit agrees almost everywhere with the $L^2$ limit on each such interval and gives a continuous representative for $x>0$. If $A^*z=0$, this representative vanishes everywhere.
+
+If $z\ne 0$, take the first index $j$ with $(p_j,d_j)\ne(0,0)$. Multiply the zero identity by $e^{\alpha_j x}$. The first term becomes $p_j/\sqrt{\alpha_j}+\sqrt{\alpha_j}d_j x$, and the remaining sum $r_j(x)$ satisfies, for $x\ge 1$,
+
+$$
+|r_j(x)|\le (1+x)e^{-x}\|z\|_{\mathcal E}
+ \left(\sum_{m\ge 1}(\alpha_{j+m}^{-1}+\alpha_{j+m})e^{-2(m-1)}\right)^{1/2}.
+$$
+
+This follows by Cauchy–Schwarz on the remaining coordinates, since $\alpha_{j+m}-\alpha_j=m$ and $e^{-mx}\le e^{-x}e^{-(m-1)}$. The series under the square root converges. Dividing the identity by $x$ and taking $x\to\infty$ gives $d_j=0$. Taking the limit in the resulting identity gives $p_j=0$, a contradiction. Thus $A^*$ is injective, and $(\operatorname{ran}A)^\perp=\ker A^*=\{0\}$ gives dense range for $A$. The composition $A^*J_R A$ is injective because each factor is injective.
+
+**Multiplicities of both signs.** Fix any $N\ge 1$ and $\sigma\in\{1,-1\}$. In each of the first $N$ blocks of $J_R$, take a unit eigenvector $w_i$ whose eigenvalue has sign $\sigma$, and extend by zero in the other blocks. The matrix $D_{ij}=\langle w_i,\sigma J_R w_j\rangle$ is positive diagonal with smallest diagonal entry $\delta>0$. Density lets us choose $u_i$ with $Au_i$ arbitrarily close to $w_i$. Boundedness of $J_R$ lets us arrange that $G_{ij}=\langle Au_i,\sigma J_R Au_j\rangle$ satisfies $\max_{i,j}|G_{ij}-D_{ij}|<\delta/(2N)$. For every $\eta\in\mathbb C^N$,
+
+$$
+\begin{aligned}
+|\eta^*(G-D)\eta|
+ &\le \max_{i,j}|G_{ij}-D_{ij}|\left(\sum_i|\eta_i|\right)^2
+ \le \tfrac{\delta}{2}\|\eta\|^2,\\
+\eta^*G\eta &\ge \tfrac{\delta}{2}\|\eta\|^2.
+\end{aligned}
+$$
+
+The factorization gives $c\,\eta^*G\eta$ as the quadratic form of $\sigma U_RH^{>R}U_R^{-1}$ on $u=\sum_i\eta_i u_i$. For nonzero coefficients this is strictly positive, so the $u_i$ are independent and span an $N$-dimensional positive definite subspace. By the classical compact self-adjoint spectral theorem, take an orthonormal eigenbasis for $\sigma U_RH^{>R}U_R^{-1}$. Project orthogonally onto the closed span of the eigenvectors with strictly positive eigenvalues. The operator has nonpositive quadratic form on the kernel of this projection, so the projection is injective on the positive definite subspace, giving at least $N$ strictly positive eigenvalues counted with multiplicity. Both signs $\sigma$ and all $N$ are available, so $H^{>R}$ has infinitely many eigenvalues of each strict sign. Compactness gives finite multiplicity for every nonzero eigenvalue and allows those eigenvalues to accumulate only at zero. Hence zero is a spectral accumulation point from both sides, and injectivity gives the zero eigenspace $\{0\}$.
+
+**The negative spectrum in the coefficient.** At $R=0$, the trace and trace norm of the self-adjoint trace-class operator are the sum of its eigenvalues and the sum of their absolute values, respectively. Subtraction gives $\|H\|_1-\operatorname{Tr}H=2\sum_{\lambda<0}|\lambda|$. Substituting $\operatorname{Tr}H=1/16$ and $K=8\pi^2\|H\|_1$ from the preceding theorem gives the formula. Trace-class membership gives absolute convergence, and the negative multiplicity supplies infinitely many terms.
+
+Yafaev's Theorem 4.4 also gives the two sign counts. The shifted kernel $h_R(s)=k(2R+s)$ is bounded near zero and decays exponentially at infinity, so $h_R\in L^1(0,\infty)$. Thus $e^x h_R(e^x)$ is integrable and $h_R\in\mathcal Z'_+$. Its inverse Laplace distribution is $c\sum_q e^{-2R\alpha_q}(\delta'_{\alpha_q}+2R\delta_{\alpha_q})$. In the logarithmic coordinate the weights $e^{-2R\alpha_q}(\alpha_q^{-2}+2R\alpha_q^{-1})$ are summable, so the sign distribution is tempered by the bound in terms of the sup norms of a test function and its first derivative. In disjoint neighborhoods of isolated nodes, a real test function with value $1$ at the node can have its derivative chosen to make the pairing with its square have either strict sign. Theorem 4.4 transfers these sign indices to the Hankel form on its dense test domain. The injectivity argument above determines the zero eigenspace. [D. R. Yafaev, *Criteria for Hankel operators to be sign-definite*, Analysis & PDE 8(1), 183–221 (2015), Theorem 4.4](https://doi.org/10.2140/apde.2015.8.183)
 :::

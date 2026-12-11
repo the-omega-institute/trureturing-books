@@ -449,6 +449,18 @@ $$
 
 这里的系数适用于先取截断极限后的单支协方差、阶数二和指定的等距深度格。冻结声明提供平方核积分、有限正交压缩及 Hilbert–Schmidt 乘积估计。齐次比较、格上的 Fourier 极限和间距界属于书面证明。
 
+相邻格的迹范数估计用到如下自伴扩张的结论。
+
+::: {.theorem #thm-ou-trace-class-dilation title="自伴扩张的迹范数" lean="D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation"}
+设 $H$ 为完备复 Hilbert 空间，$Y:H\to H$ 为迹类有界线性算子。其自伴扩张 $D(Y)$（Lean 中的 `dilation Y`）作用在 Hilbert 直和 $H\oplus H$（`WithLp 2 (H × H)`）上，对应于块算子
+
+$$
+D(Y)=\begin{pmatrix}0&Y^*\\Y&0\end{pmatrix}.
+$$
+
+则 $D(Y)$ 属迹类，且 $\|D(Y)\|_1=2\|Y\|_1$。
+:::
+
 ::: {.theorem #thm-ou-order-two-large-spacing-hankel title="阶数二的大间距 Hankel 系数" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9889, comment 7615546344, Theorem (1)–(2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
 沿用 [@thm-ou-order-two-critical-depth-disturbance] 的核 $k$、含相位 $e^{im\theta}$ 的符号 $L_\ell(\theta)$ 及归一化均值 $d_\ell$。令 $H$ 为 $L^2(0,\infty)$ 上相对于 Lebesgue 测度、核为 $k(x+y)$ 的 Hankel 算子。则 $H$ 自伴、属迹类，且正、负谱部分均非零。其迹及迹范数满足
 
@@ -526,7 +538,7 @@ $$
 \begin{pmatrix}0&e^{-i\theta}H_R\\ e^{i\theta}H_R&0\end{pmatrix}.
 $$
 
-其平方为 $\operatorname{diag}(H_R^2,H_R^2)$，所以迹范数恰为 $2\|H_R\|_1$。压缩误差也控制 $\big|\|H_R\|_1-\|H\|_1\big|$。合并远格项的界即得一致的相位估计。取相位均值 $\mu_\ell$ 后，以 $k(0)=1/(4\pi^2)$ 除之即得 $\ell d_\ell=\mu_\ell/k(0)$ 的展开。
+对 $L^2(0,R)$ 上的迹类压缩 $H_R$，取 $Y=e^{i\theta}H_R$。由 $H_R$ 的自伴性，右上块为 $Y^*=e^{-i\theta}H_R$。因 $|e^{i\theta}|=1$，有 $\|Y\|_1=\|H_R\|_1$。由 [@thm-ou-trace-class-dilation]，该块算子属迹类，迹范数恰为 $2\|H_R\|_1$。压缩误差也控制 $\big|\|H_R\|_1-\|H\|_1\big|$。合并远格项的界即得一致的相位估计。取相位均值 $\mu_\ell$ 后，以 $k(0)=1/(4\pi^2)$ 除之即得 $\ell d_\ell=\mu_\ell/k(0)$ 的展开。
 
 **回到物理窗。** 固定间距的两个顺序极限由 [@thm-ou-order-two-critical-depth-disturbance] 及 $\ell d_\ell\to K$ 给出。联合极限需要与间距无关的误差。取 $L=\log(A/2)$、$N=\lfloor L/\ell\rfloor$。在每个端点的内、外距离 $x\in(0,2)$、$z>0$ 中，将 $C$ 的核 $[2\pi(a\pm i(x+z))]^{-1}$ 换成 $a=0$ 的核，并仅保留 $a<x<1$ 的输入，记这对模型映射为 $\widetilde C$。每侧 Hilbert–Schmidt 误差平方略去因子 $(2\pi)^{-2}$ 后至多为
 
@@ -555,4 +567,92 @@ $$
 $$
 
 此时 $n+1=O(\log A/\ell)$，所以 $\ell\delta_{\rm full}(\sigma_2)=O((\log A)^2/A)\to0$。由 $g_2/T_2\sim(2/\pi)\log A/A$ 得 $(A\ell/\log A)\delta_{\rm full}(D_2)\to 2K/\pi$。两个极限过程中的半迹范数系数均为相应全迹范数系数的一半。
+:::
+
+由上面的迹公式，$K$ 中超出 $\pi^2/2$ 的部分来自 $H$ 的负谱。下面把这项修正写成按重数求和的级数，并考察只保留右尾 $(R,\infty)$ 时的谱。这里的右尾压缩与上文保留 $(0,R)$ 的 $H_R$ 方向相反。
+
+::: {.corollary #cor-ou-hankel-right-tail-inertia title="Hankel 算子右尾压缩的正负谱与零谱" status="written-proof" proof="pf-ou-hankel-right-tail-inertia" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9909, comment 7618556410, Corollary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1979"}
+令 $H$ 为 [@thm-ou-order-two-large-spacing-hankel] 中核为 $k(x+y)$ 的 Hankel 算子。对每个有限的 $R\ge 0$，记 $H^{>R}$ 为 $H$ 在 $L^2(R,\infty)$ 上的压缩，各 $L^2$ 空间均取 Lebesgue 测度。则 $H^{>R}$ 自伴、属迹类且为单射。按重数计，严格正特征值和严格负特征值各有无穷多个。零是谱点，也是两侧特征值的聚点。零特征空间为 $\{0\}$。
+
+在 $R=0$ 时，$H^{>0}=H$。大间距系数满足
+
+$$
+K=\frac{\pi^2}{2}+16\pi^2\sum_{\lambda<0}|\lambda|,
+$$
+
+其中对 $H$ 的负特征值按重数求和。该级数有无穷多个项，且绝对收敛。
+:::
+
+::: {.proof #pf-ou-hankel-right-tail-inertia}
+本证明由 loning 提供。
+
+**加权分解。** 设 $\mathcal H=L^2(0,\infty)$。令 $I_R:L^2(R,\infty)\to\mathcal H$ 为零延拓，$U_R:L^2(R,\infty)\to\mathcal H$ 为酉平移 $(U_R v)(x)=v(x+R)$。于是 $H^{>R}=I_R^*HI_R$，而 $U_RH^{>R}U_R^{-1}$ 的核为 $k(2R+x+y)$。记 $c=1/(4\pi^2)$、$\alpha_q=q+\tfrac12$（$q\ge 0$）、$f_q(x)=e^{-\alpha_q x}$ 和 $g_q(x)=xf_q(x)$。内积对第二个变量线性。令 $a_q=\langle f_q,u\rangle$、$b_q=\langle g_q,u\rangle$，加权分析映射 $A:\mathcal H\to\mathcal E=\ell^2(\mathbb N_0;\mathbb C^2)$ 定义如下。
+
+$$
+Au=\bigl(a_q/\sqrt{\alpha_q},\,\sqrt{\alpha_q}b_q\bigr)_{q\ge 0}.
+$$
+
+由 $\|f_q\|^2=1/(2\alpha_q)$ 和 $\|g_q\|^2=1/(4\alpha_q^3)$，两坐标泛函的范数平方之和为 $3/(4\alpha_q^2)$。对 $q$ 求和有限，故 $A$ 有界。令 $J_R$ 为 $\mathcal E$ 上的块对角算子，其第 $q$ 块为
+
+$$
+J_{R,q}=e^{-2R\alpha_q}
+\begin{pmatrix}2R\alpha_q&1\\1&0\end{pmatrix}.
+$$
+
+取 $t_q=2R\alpha_q$，分开估计对角项与非对角项即得 $\|J_{R,q}\|\le e^{-t_q}(t_q+1)\le 1$。每块自伴，行列式为 $-e^{-2t_q}<0$，故各有一个正特征值和一个负特征值。每块均可逆，所以 $J_R$ 也为单射。各块的范数有统一上界，因此 $J_R$ 有界、自伴。
+
+把前一证明的秩一级数压缩并平移，利用 $f_q(x+R)=e^{-R\alpha_q}f_q(x)$ 和 $g_q(x+R)=e^{-R\alpha_q}(g_q(x)+Rf_q(x))$，得到
+
+$$
+\begin{aligned}
+U_RH^{>R}U_R^{-1}
+ &=c\sum_{q\ge 0}e^{-2R\alpha_q}
+ \bigl(2R f_q\otimes f_q+g_q\otimes f_q+f_q\otimes g_q\bigr)\\
+ &=c A^*J_R A.
+\end{aligned}
+$$
+
+这里 $p\otimes v$ 表示 $u\mapsto p\langle v,u\rangle$。第 $q$ 项的迹范数至多为 $c e^{-2R\alpha_q}(R/\alpha_q+1/(\sqrt2\,\alpha_q^2))$。$R=0$ 时第一项消失，$R>0$ 时指数因子保证可和。有限块的矩阵乘法给出级数的部分和。对每个 $u$，$Au$ 的坐标截断在 $\mathcal E$ 中收敛，故部分和也逐向量收敛到 $cA^*J_RAu$。这就识别了迹范数极限，也给出自伴性与迹类性。
+
+**单射性与稠密值域。** 先设 $Au=0$。换元 $t=e^{-x}$，令 $v(t)=t^{-1/2}u(-\log t)$。由 $dx=-dt/t$，这是从 $\mathcal H$ 到 $L^2(0,1)$ 的酉映射，且
+
+$$
+a_q=\int_0^1 t^q v(t)\,dt=0\qquad(q\ge 0).
+$$
+
+因此 $v$ 与所有复系数多项式正交。连续函数在 $L^2(0,1)$ 中稠密，实部和虚部各可由多项式一致逼近，故多项式也稠密。这给出 $v=0$，从而 $u=0$。
+
+再取 $z=(p_q,d_q)_{q\ge 0}\in\mathcal E$。伴随由下列级数给出。
+
+$$
+(A^*z)(x)=\sum_{q\ge 0}\left(\frac{p_q}{\sqrt{\alpha_q}}+\sqrt{\alpha_q}\,d_q x\right)e^{-\alpha_q x}.
+$$
+
+由 Cauchy–Schwarz 不等式，各坐标项的 $L^2$ 范数之和至多为 $\|z\|_{\mathcal E}(\sum_q 3/(4\alpha_q^2))^{1/2}$。有限坐标和给出伴随的截断，故该 $L^2$ 极限为 $A^*z$。在 $[\varepsilon,M]$（$0<\varepsilon<M<\infty$）上，同一不等式利用 $\sum_q(\alpha_q^{-1}+M^2\alpha_q)e^{-2\varepsilon\alpha_q}<\infty$ 给出绝对一致收敛。一致极限在每个这样的区间上与 $L^2$ 极限几乎处处相等，故给出 $A^*z$ 在 $x>0$ 的连续代表元。若 $A^*z=0$，这个代表元处处为零。
+
+若 $z\ne 0$，取首个 $(p_j,d_j)\ne(0,0)$ 的指标 $j$。将零等式乘以 $e^{\alpha_j x}$，首项变为 $p_j/\sqrt{\alpha_j}+\sqrt{\alpha_j}d_j x$。其余项之和 $r_j(x)$ 在 $x\ge 1$ 时满足
+
+$$
+|r_j(x)|\le (1+x)e^{-x}\|z\|_{\mathcal E}
+ \left(\sum_{m\ge 1}(\alpha_{j+m}^{-1}+\alpha_{j+m})e^{-2(m-1)}\right)^{1/2}.
+$$
+
+这是对剩余坐标用 Cauchy–Schwarz 不等式，再用 $\alpha_{j+m}-\alpha_j=m$ 和 $e^{-mx}\le e^{-x}e^{-(m-1)}$ 所得的界。根号内的级数收敛。先除以 $x$ 令 $x\to\infty$，得 $d_j=0$，再直接取极限得 $p_j=0$，矛盾。因此 $A^*$ 单射，且 $(\operatorname{ran}A)^\perp=\ker A^*=\{0\}$，所以 $A$ 的值域稠密。由 $A^*$、$J_R$、$A$ 依次单射，$A^*J_R A$ 也单射。
+
+**两侧的重数。** 任取 $N\ge 1$ 和 $\sigma\in\{1,-1\}$，在 $J_R$ 的前 $N$ 块中各取一个单位特征向量 $w_i$，使对应特征值的符号为 $\sigma$，并在其他块的坐标上补零。矩阵 $D_{ij}=\langle w_i,\sigma J_R w_j\rangle$ 为正对角矩阵，最小对角元记为 $\delta>0$。由值域稠密，可取 $u_i$ 使 $Au_i$ 充分接近 $w_i$。因 $J_R$ 有界，矩阵 $G_{ij}=\langle Au_i,\sigma J_R Au_j\rangle$ 可满足 $\max_{i,j}|G_{ij}-D_{ij}|<\delta/(2N)$。对任意 $\eta\in\mathbb C^N$，
+
+$$
+\begin{aligned}
+|\eta^*(G-D)\eta|
+ &\le \max_{i,j}|G_{ij}-D_{ij}|\left(\sum_i|\eta_i|\right)^2
+ \le \tfrac{\delta}{2}\|\eta\|^2,\\
+\eta^*G\eta &\ge \tfrac{\delta}{2}\|\eta\|^2.
+\end{aligned}
+$$
+
+由加权分解，$u=\sum_i\eta_i u_i$ 的 $\sigma U_RH^{>R}U_R^{-1}$ 二次型为 $c\,\eta^*G\eta$。对非零系数向量，该值严格为正，故 $u_i$ 线性无关，并张成一个 $N$ 维正定子空间。用经典紧自伴谱定理取正交特征基。投影到 $\sigma U_RH^{>R}U_R^{-1}$ 的严格正特征值对应的特征向量所张成的闭子空间，其核上的二次型非正。因此投影在上述正定子空间上单射，严格正谱的总重数至少为 $N$。两种符号和任意 $N$ 均可取，故 $H^{>R}$ 的两侧各有无穷多个特征值。紧性保证每个非零特征值的重数有限，且非零特征值只能在零处聚集。于是零是两侧谱的聚点，而单射性给出零特征空间 $\{0\}$。
+
+**系数中的负谱。** 对 $R=0$，自伴迹类算子的迹与迹范数分别为特征值之和与其绝对值之和。两者相减得 $\|H\|_1-\operatorname{Tr}H=2\sum_{\lambda<0}|\lambda|$。代入前一定理的 $\operatorname{Tr}H=1/16$ 与 $K=8\pi^2\|H\|_1$ 即得所述公式。迹类性保证级数绝对收敛，负谱重数保证它有无穷多个项。
+
+两侧重数也可用 Yafaev 的定理 4.4 得到。令 $h_R(s)=k(2R+s)$。它在零附近有界，在无穷远处指数衰减，故 $h_R\in L^1(0,\infty)$。因此对数变量下的 $e^x h_R(e^x)$ 可积，从而 $h_R\in\mathcal Z'_+$。逆 Laplace 分布为 $c\sum_q e^{-2R\alpha_q}(\delta'_{\alpha_q}+2R\delta_{\alpha_q})$。作对数变换后，符号分布的配对由测试函数及其一阶导数的上确界范数控制，因为权重 $e^{-2R\alpha_q}(\alpha_q^{-2}+2R\alpha_q^{-1})$ 可和，故符号分布是缓增分布。在互不相交的孤立节点邻域内，固定实测试函数在节点的值为 $1$ 并调节其导数，便可使其平方的配对取任一严格符号。定理 4.4 将这些符号指标传给稠密测试域上的 Hankel 二次型。零特征空间由上面的单射性论证确定。[D. R. Yafaev, *Criteria for Hankel operators to be sign-definite*, Analysis & PDE 8(1), 183–221 (2015), 定理 4.4](https://doi.org/10.2140/apde.2015.8.183)
 :::
