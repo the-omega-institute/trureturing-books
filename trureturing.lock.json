@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d256a7d13fd73fb65986557732cfac243a081d8c",
-  "pinned_at": "2026-12-11T12:15:18Z",
+  "pinned_at": "2026-12-11T12:47:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33138,6 +33138,19 @@
       "statement_id": "sha256:27dd0ba58e7aa3e183bf9ce630652dc2158f8034bb486ae5f357a6c10c47d078",
       "line": 311,
       "signature": "theorem traceNorm_eq_of_hilbertBasis {T : H →L[ℂ] H} (h : IsTraceClass T) {w : Set H} (b : HilbertBasis w ℂ H) : traceNorm T h = ∑' i, (⟪b i, CFC.abs T (b i)⟫_ℂ).re"
+    },
+    "D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation": {
+      "module": "D5/S3/Quantum/Analysis/TraceClass/Dilation",
+      "name": "D5.S3.Quantum.Analysis.TraceClass.Dilation.traceClass_dilation",
+      "kind": "theorem",
+      "statement_id": "sha256:db6f283f72cf8fac8cff3c53fad62081e81050a7f067e0279664b3049ebc2377",
+      "line": 57,
+      "signature": "theorem traceClass_dilation {Y : H →L[ℂ] H} (hY : IsTraceClass Y) : ∃ hD : IsTraceClass (dilation Y), traceNorm (dilation Y) hD = 2 * traceNorm Y hY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Analysis/TraceClass/FinitePinching.norm_sum_compress_eq_and_le": {
       "module": "D5/S3/Quantum/Analysis/TraceClass/FinitePinching",
