@@ -449,6 +449,109 @@ For $\ell\ge1$, the exponential block estimate gives an absolute upper bound on 
 
 The coefficient applies to the cutoff-first single-carrier covariance at order two and the specified equally spaced depth cells. The frozen declarations supply the squared-kernel integral, finite orthogonal pinching, and Hilbert–Schmidt product bounds. The homogeneous comparison, the Fourier limit on the cells, and the spacing bounds belong to the written proof.
 
+As the cells narrow, the single-cell compression approaches a rank-one operator in the constant direction. The crossing of its weight with that of the central twisted Fourier mode sets the scale of the logarithmic term in the trace-norm deficit.
+
+::: {.theorem #thm-ou-order-two-small-spacing-expansion title="Small-spacing expansion of the order-two logarithmic-depth lattice coefficient" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9930, comment 7621354313, Statement" request="https://github.com/the-omega-institute/trureturing-requests/issues/1980"}
+Use the cutoff-first, full-weight single-carrier Cauchy model of [@thm-ou-order-two-critical-depth-disturbance]. For each fixed depth spacing $\ell>0$, first send the physical half-width $A$ to infinity to obtain the full trace-norm coefficient $d_\ell$. Use either depth-cell count $\lfloor\log(A/2)/\ell\rfloor$ or $\lfloor\log A/\ell\rfloor$, with one tail cell on each side. For either convention, as $\ell\downarrow0$,
+
+$$
+2-d_\ell
+=\frac{\ell}{\pi^2}\bigl[\log(1/\ell)+\log(4\pi^2)+1\bigr]
+-\frac{\ell^2}{4\pi^4}
++O\bigl(\ell^3\log^3(1/\ell)\bigr).
+$$
+
+All logarithms are natural, and the remainder has an absolute constant. In the physical window, the full and half trace-norm coefficients of the disturbance of $\eta_2$ are $d_\ell$ and $d_\ell/2$, respectively. For the disturbance of $D_2$ on the scale $(\log A)/A$, the corresponding coefficients are $(2/\pi)d_\ell$ and $d_\ell/\pi$.
+:::
+
+::: {.proof #pf-ou-order-two-small-spacing-expansion}
+loning contributed this proof.
+
+**Cell compression and the twisted Fourier basis.** Keep $C_m$, $F_\theta=C_0+L_\ell(\theta)$, and $t_\ell=\ell k(0)=\ell/(4\pi^2)$. The fixed-spacing proof gives $k(s)=(2\pi)^{-1}\int_{\mathbb R}g(\xi)e^{i\xi s}\,d\xi$ with $g(\xi)=1/(4\cosh^2(\pi\xi))$. Transport the operators to $L^2(0,1)$ by the unitary map $f\mapsto\sqrt{\ell}\,f(\ell\,\cdot)$ and retain their names. For a unit vector $u$, write $P_u$ for the orthogonal projection onto its span. For real $\beta$, write $P_\beta$ for the projection onto $u_\beta(x)=e^{i\beta x}$. In the original cell, substituting $y+m\ell$ for the integration coordinate in $C_m$ absorbs the phase into the plane wave, and the translated cells tile the line. The orthonormal basis $\{u_{\theta+2\pi j}:j\in\mathbb Z\}$ thus diagonalizes $F_\theta$.
+
+$$
+F_\theta=\sum_{j\in\mathbb Z}g\!\left(\frac{\theta+2\pi j}{\ell}\right)P_{\theta+2\pi j},
+\qquad
+C_0=\frac{\ell}{2\pi}\int_{\mathbb R}g(\xi)P_{\ell\xi}\,d\xi.
+$$
+
+The function $g$ is even and $0<g(\xi)\le e^{-2\pi|\xi|}$, so the diagonal series converges in trace norm. The second expression is a Bochner integral in the trace class. The rank-one norm formula gives $\|P_\beta-P_\gamma\|_1\le2\|u_\beta-u_\gamma\|_2$, so the integrand is continuous in trace norm and its norm is bounded by the integrable function $g$. Testing against two vectors and using Fourier inversion and Fubini's theorem gives the kernel $\ell k(\ell(x-y))$. In particular, $C_0\ge0$ and $\operatorname{Tr}C_0=t_\ell$.
+
+Let $X$ be the bounded operator of multiplication by $x$. Differentiating $P_\beta=e^{i\beta X}P_0e^{-i\beta X}$ in trace norm gives first derivative $i[X,P_0]$ at zero and second derivative $-e^{i\beta X}[X,[X,P_0]]e^{-i\beta X}$. The trace-class ideal inequality bounds the trace norm of the second derivative by $4\|X\|^2\|P_0\|_1\le4$. Taylor's formula bounds the remainder by $2\beta^2$, and evenness of $g$ cancels the linear term. Hence
+
+$$
+\varepsilon=\|C_0-t_\ell P_0\|_1
+\le\frac{\ell^3}{\pi}\int_{\mathbb R}\xi^2g(\xi)\,d\xi=O(\ell^3).
+$$
+
+**Higher modes and cell replacement.** Write $\langle h\rangle=(2\pi)^{-1}\int_{-\pi}^{\pi}h(\theta)\,d\theta$ for the phase mean, and set $\lambda=g(\theta/\ell)$ and $R_\theta=F_\theta-\lambda P_\theta\ge0$. The half-open intervals $[-\pi+2\pi j,\pi+2\pi j)$ tile the line. Removing $j=0$ leaves the complement of the central interval. Taking traces term by term and setting $\xi=(\theta+2\pi j)/\ell$ gives
+
+$$
+\langle\operatorname{Tr}F_\theta\rangle=\frac{\ell}{2\pi}\int_{\mathbb R}g(\xi)\,d\xi=t_\ell,
+\qquad
+\langle\operatorname{Tr}R_\theta\rangle=\frac{\ell}{2\pi}\int_{|\xi|\ge\pi/\ell}g(\xi)\,d\xi.
+$$
+
+For positive trace-class operators $B,D$, set $G(B,D)=\operatorname{Tr}B+\operatorname{Tr}D-\|B-D\|_1$. The triangle and reverse triangle inequalities give $0\le G(B,D)\le2\min(\operatorname{Tr}B,\operatorname{Tr}D)$. The fixed-spacing formula is then $2-d_\ell=t_\ell^{-1}\langle G(F_\theta,C_0)\rangle$. Removing $R_\theta$ decreases $G$ by at most $2\operatorname{Tr}R_\theta$, since the change in the trace equals $\|R_\theta\|_1$. The normalized error is at most $2[1-\tanh(\pi^2/\ell)]$, using $\int_{|\xi|\ge b}g(\xi)\,d\xi=(1-\tanh(\pi b))/(2\pi)$.
+
+The equal traces of $C_0$ and $t_\ell P_0$ and the reverse triangle inequality bound the error of replacement in $G(\lambda P_\theta,\cdot)$ by $\varepsilon$. Both gaps lie in $[0,2\min(\lambda,t_\ell)]$, giving the pointwise error bound $\min(\varepsilon,2\lambda)$. Put $L=\log(1/\ell)$ and split the integral in $\xi=\theta/\ell$ at $|\xi|=b_\ell=2L/\pi$. Using $\int_{|\xi|\ge b_\ell}g(\xi)\,d\xi\le\ell^4/\pi$, the normalized error is at most
+
+$$
+\frac{\ell}{2\pi t_\ell}\left(2b_\ell\varepsilon+2\int_{|\xi|\ge b_\ell}g(\xi)\,d\xi\right)=O(\ell^3L).
+$$
+
+**Weighted projections and the crossing.** For unit vectors $u,v$ in a complex Hilbert space and nonnegative weights $a,b$, put $q=1-|\langle v,u\rangle|^2$. Then
+
+$$
+\|aP_u-bP_v\|_1=\sqrt{(a-b)^2+4abq}.
+$$
+
+If $q>0$, write $u=\alpha v+\sqrt q\,w$ with $\alpha=\langle v,u\rangle$, the inner product linear in its second argument, and $v,w$ orthonormal. The matrix in this basis has diagonal entries $a|\alpha|^2-b,\,aq$ and off-diagonal entries $a\alpha\sqrt q$ and its conjugate. Its trace is $a-b$ and its determinant is $-abq$. Its two eigenvalues have opposite signs or at least one is zero, so their absolute values sum to the square root of the discriminant. The operator vanishes on the orthogonal complement. If $q=0$, the operator is $(a-b)P_v$, which gives the same formula. For the classical determinant calculation for two pure states, see C. W. Helstrom (1971), [*Quantum Detection Theory*, NASA-CR-121784, chap. 2, sec. 2, p. 28](https://ntrs.nasa.gov/api/citations/19710027625/downloads/19710027625.pdf#page=28).
+
+For $u=u_\theta$ and $v=u_0$, we have $q=\|(1-P_0)u_\theta\|_2^2\le\|u_\theta-u_0\|_2^2\le\theta^2$. Put $\mu=\lambda/t_\ell$. Aligning the projections gives a gap of $2\min(\lambda,t_\ell)$. Its excess over $G(\lambda P_\theta,t_\ell P_0)$, divided by $t_\ell$, is
+
+$$
+E=\sqrt{(\mu-1)^2+4\mu q}-|\mu-1|,
+\qquad
+0\le E\le2\sqrt{\mu q},
+\qquad
+E\le\frac{2\mu q}{|\mu-1|}\quad(\mu\ne1).
+$$
+
+The last bound follows by rationalizing. Let $\xi_*>0$ be the unique solution of $g(\xi_*)=t_\ell$ for $0<t_\ell<1/4$, and write $z=|\xi|=|\theta|/\ell$. The function $g$ strictly decreases on the positive axis, so $\xi_*\to\infty$, and the exponential bound gives $\xi_*=O(L)$. Since $(\log g)'(z)=-2\pi\tanh(\pi z)$, for sufficiently small $\ell$ we have $g(z)\le t_\ell e^{-\pi(z-\xi_*)}$ on $z\ge\xi_*$. The phase mean $\langle E\rangle$ uses the Jacobian $d\theta=\ell\,d\xi$.
+
+- If $\mu\ge2$, then $E\le4\theta^2$ and $z\le\xi_*$. The contribution is $O(\ell^3(1+\xi_*)^3)$.
+- If $\mu\le1/2$, then $E\le4\mu\theta^2$ and $z\ge\xi_*$. The contribution is bounded by a constant times $\ell^3\int_0^\infty e^{-\pi y}(\xi_*+y)^2\,dy$, which is $O(\ell^3(1+\xi_*^2))$.
+- If $1/2\le\mu\le2$, take $\ell$ small enough that $2t_\ell<g(1)$, so $z,\xi_*\ge1$. Put $\delta=|z-\xi_*|$. The logarithmic derivative gives $\pi\delta\le|\log\mu|\le\log2$, and $|\mu-1|\ge|\log\mu|/2$. With $r=\ell(1+\xi_*)$ we have $|\theta|\le C r$, so the two bounds give $E\le C\min(r,r^2/\delta)$, using the first bound at $\delta=0$. On each side of each crossing, split $0\le\delta\le(\log2)/\pi$ at $r$. The two integrals are $O(r^2)$ and $O(r^2\log(1/r))$. The phase factor $\ell$ gives a contribution of $O(\ell r^2[1+\log(1/r)])$.
+
+Since $\ell\le r=O(\ell L)$, the three regions together contribute $O(\ell^3L^3)$.
+
+**Scalar integral and physical coefficients.** After alignment, extending the integral from $|\xi|\le\pi/\ell$ to the line introduces a normalized error of at most $(\ell/(\pi t_\ell))\int_{|\xi|\ge\pi/\ell}g(\xi)\,d\xi=1-\tanh(\pi^2/\ell)$. Combining the errors gives
+
+$$
+\begin{aligned}
+2-d_\ell
+&=\frac{\ell}{\pi t_\ell}\int_{\mathbb R}\min(g(\xi),t_\ell)\,d\xi+O(\ell^3L^3)\\
+&=\frac{2\ell}{\pi}\xi_*+
+\frac{\ell}{2\pi^2t_\ell}(1-\sqrt{1-4t_\ell})+O(\ell^3L^3).
+\end{aligned}
+$$
+
+The second equality splits the integral at $\pm\xi_*$ and uses $\tanh(\pi\xi_*)=\sqrt{1-4t_\ell}$. From $\cosh(\pi\xi_*)=1/(2\sqrt{t_\ell})$ we obtain
+
+$$
+\begin{aligned}
+2\pi\xi_*&=\log(1/t_\ell)+2\log\frac{1+\sqrt{1-4t_\ell}}{2}
+=\log(1/t_\ell)-2t_\ell+O(t_\ell^2),\\
+\frac{1-\sqrt{1-4t_\ell}}{2t_\ell}&=1+t_\ell+O(t_\ell^2).
+\end{aligned}
+$$
+
+The scalar term is therefore $(\ell/\pi^2)[\log(1/t_\ell)+1-t_\ell+O(t_\ell^2)]$. Substituting $t_\ell=\ell/(4\pi^2)$ gives the three terms.
+
+In the physical window, the identity $D_2=(g_2/T_2)(\eta_2-\sigma_2)$ has trace ratio $g_2/T_2\sim(2/\pi)(\log A)/A$ at fixed $\ell$, and the disturbance of the reference state $\sigma_2$ tends to zero. For both floor conventions the fixed-spacing theorem thus gives the full trace-norm coefficients $d_\ell$ and $(2/\pi)d_\ell$. Dividing each by two gives the half trace-norm coefficients. The expansion applies to the coefficients obtained in these width limits.
+:::
+
 The adjacent-cell trace-norm estimate uses the following identity for self-adjoint dilations.
 
 ::: {.theorem #thm-ou-trace-class-dilation title="Trace norm of a self-adjoint dilation" lean="D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation"}
