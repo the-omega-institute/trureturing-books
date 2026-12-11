@@ -244,3 +244,21 @@ $$
 为得即使保留谱序坐标也成立的下界，固定 $\beta=0$，使用全窗口的两个难分辨输入。其坐标满足 $|y_i|\le1/2$ 和 $|y_1-y_0|=O_{f,L}(\epsilon r^2)$。由于 $C\pm B$ 都是余弦，$|C|+|B|\le1$。因此 $1-(C+By_i)^2\ge(1-|C|)/2$，而在 $|C|<1$ 时有 $B^2/(1-C^2)\le\sin^2(\Gamma b)$。在 $|C|=1$ 时两种符号律相同。Bernoulli 条件相对熵至多为 $|y_1-y_0|^2\sin^2(\Gamma b)$ 的常数倍。谱序坐标的律相同，且 $\mathbb E\sin^2(\Gamma b)=O(b\log(1/b))$。在低于 $1/b$ 的区间使用 $\sin^2(\Gamma b)\le b^2\Gamma^2$ 与累积零点计数，高于该高度时用 Poisson 质量尾界。对自适应调用累计条件相对熵，再检验相差 $3\epsilon$ 的目标，即得第二种阶数的下界。该比特由谱序坐标与控制选择计算，故同一下界适用。
 
 丢弃谱序坐标时，八个随机设置给出与 $h$ 成正比的对比度下限，可用于上界。主奇响应的斜率为 $J>0$，光滑余项的导数在小 $h$ 下为 $O(h^3)$。为得下界，在记录中保留所选设置，并固定 $\beta=0$。每个设置的均值为 $[F_{1/2}(s+b)+F_{1/2}(s-b)]/2+q[F_{1/2}(s+b)-F_{1/2}(s-b)]y/2$。分布公式给出的 $F_{1/2}$ 在 $c_2$ 附近连续且局部 Lipschitz，故 $y$ 的乘子为 $O(h)$。首个正谱序坐标满足 $3\pi<c_2\gamma_1<7\pi/2$，其正质量蕴含 $|F_{1/2}(c_2)|<1$。当 $h$ 充分小时，两个难分辨输入的均值一致远离 $\pm1$。即使已知设置，每次调用的相对熵仍为 $O_{f,L}(h^2\epsilon^2r^4)$，同一二元检验给出第一种阶数的下界。[局部分布公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [谱序坐标界](appendix-a-transfer-spectrum.md#ou-finite-spectral-ordinate-boxes)
+
+#### 有限零点截断下的单比特读数 {#ou-zeta-signed-window-ordinate-cutoff}
+
+每次调用直接从归一化 Poisson 谱律在 $0<|\Gamma|\le H$ 上的条件分布抽样。沿用上面的目标、误差和共享时间偏移。置 $U=\min(H,1/(64h))$。当 $H$ 充分大且 $h$ 充分小时，保留完整谱序坐标所需的最优确定调用预算为
+$$
+\Theta_{f,L}\!\left(\frac{r^{-4}\epsilon^{-2}\log(1/\alpha)}{h^2 U\log U}\right).
+$$
+常数与 $H$ 和 $h$ 无关。探针返回测量符号 $Z$ 与接受比特 $\mathbf 1\{U/2<|\Gamma|\le U,\ \sin(c_2|\Gamma|)\ge1/8\}$，即可达到同阶预算。所有舍弃的调用都计入预算。取 $H=\infty$ 恢复完整谱律下的预算，接受规则仍只涉及高度不超过 $1/(64h)$ 的抽样。
+
+由已冻结的经典 RH 输入，$x^\rho=\sqrt x\,e^{i\gamma\log x}$。[附录 C.1 的定底 Landau 公式](appendix-c.md#尖截断的陆道和)在 $x=2,4$ 给出 $\sum_{0<\gamma\le X} e^{ikc_2\gamma}=O(X)$，其中 $k=1,2$。在 $X=U$ 与 $U/2$ 处相减。谱带 $(U/2,U]$ 内按重数计算共有 $U\log U$ 阶的正零点。从中等概率取一个谱序坐标 $\gamma$，令 $V=\sin(c_2\gamma)$。则 $\mathbb E V=O(1/\log U)$，且 $\mathbb E V^2=1/2+O(1/\log U)$。当 $U$ 充分大，$\mathbb E V\ge-1/16$、$\mathbb E V^2\ge3/8$，所以 $\mathbb E\max(V,0)\ge(\mathbb E V^2+\mathbb E V)/2\ge5/32$。由 $\max(V,0)\le1$，可知至少 $1/28$ 的谱带零点满足 $V\ge1/8$。带内每个带符号零点按次计的质量与 $U^{-2}$ 同阶，因为截断前对应的质量有这一阶，截断区间的总质量介于某个固定正数与 $1$ 之间。故接受概率 $p\asymp(\log U)/U$。
+
+固定标称位置 $s=c_2-2h$，每次独立等概率取移位符号 $q$。在接受区间内，
+$$
+|\Gamma|\,|s+\beta-c_2|\le 5/128,\qquad \sin(|\Gamma|(s+\beta))\ge11/128.
+$$
+又有 $hU/4<b|\Gamma|\le hU/2\le1/128$。接受时返回 $-qZ$。对 $q$ 取条件期望消去截距，留下 $y\sin(|\Gamma|(s+\beta))\sin(b|\Gamma|)$。因此接受后的信号与参考共享同一个对比度，其下限是 $hU$ 的固定正倍数。接受比特与 $q$、输入及偏移无关。每次请求一个接受读数时，给定此前已接受的记录，平均需要 $1/p$ 次原始调用。把这一期望成本计入前面的停止参考游走与分组上限，得到额外因子 $(hU)^{-2}/p\asymp(h^2 U\log U)^{-1}$。
+
+下界沿用上面的全窗口难分辨输入，固定 $\beta=0$。在完整谱序坐标下，每次原始调用的相对熵为 $O_{f,L}(\epsilon^2r^4\,\mathbb E_H\sin^2(b\Gamma))$，其中 $\mathbb E_H$ 是对截断且归一化后的谱律取期望。当 $H\le1/(64h)$，用 $\sin^2(b\gamma)\le b^2\gamma^2$ 乘以 Poisson 权重，再按重数求和，得 $O(h^2H\log H)$。当 $H>1/(64h)$，完整谱律给出的 $O(h\log(1/h))$ 界除以截断区间的质量，仍为 $O(h^2 U\log U)$。对自适应记录用相对熵链式法则，再检验相差 $3\epsilon$ 的目标，得到匹配的下界。接受比特是完整谱序坐标的函数，同一下界由数据处理不等式给出。
