@@ -453,6 +453,26 @@ For $(p,p+q)$ the inverse sends $(u,v)$ to $(u,v-u)$. Its second row has absolut
 
 > Phase along an unanchored tree branch can be ironed flat by local gauge choices; the fundamental closed-loop phases and the root-to-anchor tree phases between fixed reference vertices are the exact invariants that no anchored gauge transformation can erase.
 
+### Redundant readings of one loop phase
+
+Suppose a loop phase $x\in\mathbb T$ is observed as two winding phases $px$ and $qx$, where $p,q$ are positive and coprime. The difference between any two input phases reduces to the difference from zero by translation. Write $\|x\|_{\mathbb T}=d_{\mathbb T}(x,0)$ and use the larger of the observed phase distances.
+
+::: {.theorem #thm-two-integer-phase-readouts title="Sharp Recovery from Two Coprime Phase Readings" lean="D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.coprime_pair_sharp_inverse_factor"}
+The least recovery factor is the smallest $C=|u|+|v|$ over integer coefficients with $pu+qv=1$. The input $x=[C/(p+q)]$ has distance $C/(p+q)$ from zero, and both observed distances are $1/(p+q)$.
+:::
+
+::: proof
+Any Bézout row gives $x=u(px)+v(qx)$, so the circle triangle inequality gives the upper bound. Shift a Bézout pair by multiples of $(q,-p)$ until its difference $s=u-v$ lies in $[-(p+q)/2,(p+q)/2]$. The two coefficients have opposite signs or one is zero because the multipliers are positive and their weighted sum is one. Thus $|s|=|u|+|v|$. The identities $ps=1-(p+q)v$ and $qs=(p+q)u-1$ send $[s/(p+q)]$ to opposite phases at distance $1/(p+q)$ from zero. The centered lift has distance $|s|/(p+q)$, which forces its row cost to be minimal. Taking the negative of the phase preserves the distances.
+:::
+
+::: {.theorem #thm-three-integer-phase-readouts title="Sharp Recovery from the 3, 5, and 7 Readings" lean="D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor"}
+The readings $(3x,5x,7x)$ have least recovery factor $2$ in the maximum metric. It is attained at $x=[2/5]$, where the three distances are $(1/5,0,1/5)$. Among fixed integer rows that recover every phase from its three readings, the smallest sum of absolute coefficients is $3$.
+:::
+
+::: proof
+To prove the bound, let $r=\|x\|_{\mathbb T}>0$. Negating the phase if needed gives the lift $r\in(0,1/2]$. If all three observed distances were less than $r/2$, the nearest integers $a,b,c$ to $3r,5r,7r$ would satisfy $5r<2a<7r$, $9r<2b<11r$, and $13r<2c<15r$. The first inequality gives $a=1$ and $2/7<r<2/5$. The second then gives $b=2$ and $r>4/11$. The third would require an integer $c$ strictly between $2$ and $3$. For the integer row, recovering $x$ requires $3u+5v+7w=1$. Thus $|u|+|v|+|w|$ is odd, and cost one is impossible. The row $(2,-1,0)$ has cost three.
+:::
+
 ::: {.viz src="lattice-gauge-loop" preset="tree" height="500"}
 **Iron the spanning tree flat: tree edges become 1 and only loop phases are left on the chords.** On four squares, the rail turns every corner by the inverse of its tree transport phase: all 8 cyan tree edges turn to $1$, and the 4 chords keep the phases of their fundamental loops — a chord in the middle column equals the square to its left, a chord in the right column the product of the two squares in its row. This is exactly the shape of the section $\sigma$ ([@cor-anchored-phase-classification]).
 :::
