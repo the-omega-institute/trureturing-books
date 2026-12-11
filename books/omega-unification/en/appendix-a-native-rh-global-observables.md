@@ -138,3 +138,43 @@ $$
 =\frac{(D+\log D)^2}{2\pi M}+O(D),
 $$
 because $\log T=D+\log D+\log A$. Multiplying the matching first moment bounds by $H\rho_0$ proves the stated infimum asymptotic. The lower estimate uses only lags in $[0,H]$, and the same upper law approximates uniformly on the whole real line.
+
+## A sharp speed order for constant-speed native circles
+
+`ARGUED` On the six-sector native circle let $\nu$ be a probability law for the constant angular speed chosen per sample, with uniform initial phase. Its expected Gram kernel is $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$. Fix $H>0$ and let $T_H(\delta)$ be the infimum of caps $T$ for which some $\nu$ supported on $[0,T]$ gives $\sup_{|x|\le H}|C_\nu(x)-K(x)/M|\le\delta$. The corresponding actual speed cap is $\rho_0 T_H(\delta)$, where $\rho_0=1/\sqrt2-1/2$. Then
+$$
+\frac{\log(4/3)}{2\pi M}\le
+\liminf_{\delta\downarrow0}\frac{\delta T_H(\delta)}{\log(1/\delta)}
+\le
+\limsup_{\delta\downarrow0}\frac{\delta T_H(\delta)}{\log(1/\delta)}
+\le\frac{2}{\pi M}.
+$$
+
+Set $f(y)=(1-|y-2|)_++(1-|y+2|)_+$. This test vanishes on $[-1,1]$ and is supported on $[-3,-1]\cup[1,3]$. Its inverse under the convention $\widehat\psi(y)=\int_{\mathbb R}e^{-ixy}\psi(x)\,dx$ is
+$$
+\psi(x)=\frac{2\cos(2x)(1-\cos x)}{\pi x^2},
+$$
+with the continuous value at zero. This follows by convolving two indicators of $[-1/2,1/2]$ and translating the resulting tent to $\pm2$. Both transforms are integrable. The cosine loss integral gives $\|\psi\|_1\le2$. For $\psi_T(x)=T\psi(Tx)$ the same norm bound holds, and the pointwise estimate $|\psi(x)|\le4/(\pi x^2)$ gives
+$$
+\int_{|x|>H}|\psi_T(x)|\,dx\le\frac8{\pi TH}.
+$$
+The symmetric extension of an admissible law $\nu$ gives zero mass when tested against $f(\gamma/T)$. Let $\mu$ be the symmetric probability measure of the normalized RH kernel, with pair mass $2/[M(\gamma^2+1/4)]$ per positive ordinate occurrence. Fourier inversion, Fubini, the approximation on $[-H,H]$, and the bound of two on the absolute difference of the kernels everywhere give
+$$
+\int f(\gamma/T)\,d\mu(\gamma)
+\le 2\delta+\frac{16}{\pi TH}.
+$$
+
+The pinned cumulative count of positive ordinates, with multiplicity, has main term $B(u)=u(\log(u/(2\pi))-1)/(2\pi)$ and residual $O(\log^2u)$. On $[T,3T]$ the test weight $2f(u/T)/(u^2+1/4)$ is continuous, is zero at both endpoints, and has piecewise derivative $O(T^{-3})$. Stieltjes integration by parts of the residual gives $O(\log^2T/T^2)$. Integration against $B'(u)\,du$ gives
+$$
+\int f(\gamma/T)\,d\mu(\gamma)
+=\frac{\log T}{\pi M T}
+\int_1^3\frac{f(y)}{y^2}\,dy+O(T^{-1})
+=\frac{\log(4/3)}{\pi M}\frac{\log T}{T}+O(T^{-1}).
+$$
+If admissible $T$ stayed bounded along $\delta\downarrow0$, then $1-C_\nu(x)\le T^2x^2/2$ would contradict $1-K(x)/M\sim x\log(1/x)/(2M)$ at a sufficiently small fixed $x\in(0,H]$. Thus $T$ tends to infinity and
+$$
+2\delta T\ge\frac{\log(4/3)}{\pi M}\log T-O_H(1).
+$$
+This first bounds $\delta T$ away from zero, then gives $\log T\ge\log(1/\delta)+O(1)$. Applying these inequalities to caps approaching the infimum yields the lower coefficient.
+
+For the upper coefficient, partial summation gives $R_T=\sum_{\gamma>T}2/(\gamma^2+1/4)\sim\log T/(\pi T)$. One can integrate the weight against $B'(u)\,du$ on $(T,\infty)$ and bound the residual by $O(\log^2T/T^2)$. Move the omitted probability $R_T/M$ to angular speed zero. The new Gram kernel has discrepancy at most $2R_T/M$ for all real lags. For any fixed $A>2/(\pi M)$, the cap $T=A\log(1/\delta)/\delta$ therefore meets tolerance $\delta$ at sufficiently small $\delta$. This supplies the upper coefficient.
