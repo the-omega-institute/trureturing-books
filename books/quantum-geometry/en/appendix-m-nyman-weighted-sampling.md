@@ -389,7 +389,30 @@ $$
 
 The depth limit from the weak outer-weight law is uniform over attaining pairs. If uniformity failed, one could choose an offending minimizing pair at each offending ratio and any minimizing pair elsewhere, contradicting the law for that selection. This permits substitution of $\eta$ even when several values of $\varepsilon$ give the same ratio.
 
-For each fixed original weight triple, the physical small-cap limit is the common least Hessian, by the fixed positive inner-weight result when $\beta>0$ and the weak outer-weight theorem's fixed-weight conclusion when $\beta=0$. The identity concerns the limiting cost. A simultaneous cap-and-weight limit needs an additional estimate for the finite-cap Hessian.
+For each fixed original weight triple, the physical small-cap limit is the common least Hessian, by the fixed positive inner-weight result when $\beta>0$ and the weak outer-weight theorem's fixed-weight conclusion when $\beta=0$.
+
+A finite cap changes the rational coefficient of the outer term. To compare curvatures as the gap closes, measure the error against the zero-cap Hessian at the same depths and in the same direction.
+
+::: {.theorem #thm-app-m-nyman-outer-hessian-cap-relative title="Uniform relative cap estimate for the outer Hessian" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative"}
+Let $H_c$ be the Hessian of the normalized unit outer cost $O_c$ at $(u,v)$ in direction $d$, where
+
+$$
+O_c(u,v)=\frac{(1-cu)^2+3}{v^2(2-cv)(v-u)(2-cu-cv)},\qquad
+O_0(u,v)=\frac{1}{v^2(v-u)}.
+$$
+
+For each $b<1$ there exists $C\ge0$ such that for $0\le c\le b$, $0\le u<v\le1$ and every $d\in\mathbb R^2$,
+
+$$
+\lvert H_c-H_0\rvert\le CcvH_0.
+$$
+:::
+
+::: proof
+Factor the outer term into its singular zero-cap cost and a smooth multiplier. In the differentiated product, the zero-cap Hessian controls the value and first derivative of the singular factor. Scaling the outer depth to one gives the effective cap $cv$ and the same Hessian scaling factor on both sides. The full proof is checked by the Lean kernel.
+:::
+
+At $c=v=1$ and $d=(1,0)$, put $g=1-u$. Then $H_1=18/g^4$ and $H_0=2/g^3$, so the relative error $9/g-1$ diverges as $g\downarrow0$. The joint curvature limit for the cap and total gap weight still requires control of the anchor term, the inner residual, and the minimizing depths and directions.
 
 ### Only the anchor reading has uncertainty
 

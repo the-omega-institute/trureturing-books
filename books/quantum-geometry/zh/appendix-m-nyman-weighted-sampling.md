@@ -388,7 +388,30 @@ $$
 
 弱外权律的深度极限对全部极小点一致。若一致性不成立，就在每个违反误差界的比率选取一个违反该界的极小点，并在其余比率任取极小点，与定理对任意选择成立矛盾。因此即使多个 $\varepsilon$ 给出同一个 $\eta$，也可以代入该比率。
 
-对每组固定的原权重，$\beta>0$ 时用固定正内权结论，$\beta=0$ 时用弱外权定理的固定权重结论，得到物理模量的小上限极限为同一最小 Hessian。恒等式针对极限代价。若上限与总间隙权同时趋于零，还需要估计有限上限的 Hessian。
+对每组固定的原权重，$\beta>0$ 时用固定正内权结论，$\beta=0$ 时用弱外权定理的固定权重结论，得到物理模量的小上限极限为同一最小 Hessian。
+
+有限上限改变了外项的有理系数。要在间距趋零时比较曲率，需要用同一深度对和方向上的零上限 Hessian 衡量误差。
+
+::: {.theorem #thm-app-m-nyman-outer-hessian-cap-relative title="外项 Hessian 的一致相对上限估计" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative"}
+设 $H_c$ 是归一化单位外项 $O_c$ 在 $(u,v)$ 沿方向 $d$ 的 Hessian，其中
+
+$$
+O_c(u,v)=\frac{(1-cu)^2+3}{v^2(2-cv)(v-u)(2-cu-cv)},\qquad
+O_0(u,v)=\frac{1}{v^2(v-u)}.
+$$
+
+对每个 $b<1$，存在 $C\ge0$，使得当 $0\le c\le b$、$0\le u<v\le1$ 时，对任意 $d\in\mathbb R^2$ 都有
+
+$$
+\lvert H_c-H_0\rvert\le CcvH_0.
+$$
+:::
+
+::: proof
+先把外项分成零上限的奇异项与光滑乘子。乘积求导时，用零上限 Hessian 控制奇异项的值和一阶导数。把外深度归一为一，得到有效上限 $cv$，两侧 Hessian 带有相同的缩放因子。完整证明由 Lean 内核检查。
+:::
+
+取 $c=v=1$ 和 $d=(1,0)$，记 $g=1-u$。此时 $H_1=18/g^4$、$H_0=2/g^3$，相对误差 $9/g-1$ 在 $g\downarrow0$ 时发散。上限与总间隙权的联合曲率极限还需要控制锚项、内项残差及极小深度与方向。
 
 ### 仅锚点读数有公差
 
