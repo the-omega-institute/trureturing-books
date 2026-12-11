@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1935917e9c6e00ccd984ea2035a9ee2f31f2c3df",
-  "pinned_at": "2026-12-11T07:37:07Z",
+  "commit": "462d7976b9d09e8cc5aa99e8b497ad3408ffb4c8",
+  "pinned_at": "2026-12-11T08:53:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2394,7 +2394,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureOuterCurvatureLimit.pure_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:ed7de3012609d084535957a92a5160227155a61f1ab0527c6127efc17fea3f92",
+      "statement_id": "sha256:af6ad4982c5c1848297306c04de4e01f4ded6bc39233ba76d57822a41ca866c8",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost",
       "axioms": [
@@ -2407,7 +2407,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedCappedLimit.weighted_capped_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:d1d88bcd6afa352773ee90d347f6372051f49cc46a0b8d46e69882cb91dc277e",
+      "statement_id": "sha256:5032a8dceb1c062b21c49cca7264c09b2531fc1f29b02a8f6b384532d430466b",
       "line": 975,
       "signature": "theorem weighted_capped_curvature_limit {α : ℝ} : let readCost",
       "axioms": [
@@ -3268,7 +3268,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
       "kind": "theorem",
-      "statement_id": "sha256:d83d4f00b17d3ba608ee90abb86d5717ad5b6962557ce584d845317ca8289ac4",
+      "statement_id": "sha256:faba75e1f168ac1e0cd1b9cadef0b7b32d1064c4b15742e8b5c5204c1f2bccbc",
       "line": 604,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
       "axioms": [
@@ -17350,12 +17350,77 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.attainable_sums": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostRapidityBudget.attainable_sums",
+      "kind": "theorem",
+      "statement_id": "sha256:43073b0ce2107a664c20f8e5372b461db6afb8c71bba72c0dacc8a834859a171",
+      "line": 214,
+      "signature": "theorem attainable_sums (s : ℝ) (z : ℂ) : (∃ a b θ : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b = s ∧ phasePoint a b θ = z) ↔ (z = 1 ∧ 0 ≤ s) ∨ (1 < z.re ∧ 2 * arcosh (z.re + z.im ^ 2 / (z.re - 1)) ≤ s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.inverse_split": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostRapidityBudget.inverse_split",
+      "kind": "theorem",
+      "statement_id": "sha256:43073b0ce2107a664c20f8e5372b461db6afb8c71bba72c0dacc8a834859a171",
+      "line": 133,
+      "signature": "theorem inverse_split {s a b : ℝ} {z : ℂ} (hsum : a + b = s) (hx : 1 ≤ z.re) (hlt : z.re < cosh (s / 2)) (hy : z.im ^ 2 ≤ (z.re - 1) * (cosh (s / 2) - z.re)) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.minimizing_splits": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostRapidityBudget.minimizing_splits",
+      "kind": "theorem",
+      "statement_id": "sha256:43073b0ce2107a664c20f8e5372b461db6afb8c71bba72c0dacc8a834859a171",
+      "line": 262,
+      "signature": "theorem minimizing_splits {a b θ : ℝ} {z : ℂ} (hx : 1 < z.re) (hsum : a + b = 2 * arcosh (z.re + z.im ^ 2 / (z.re - 1))) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.phase_disk": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostRapidityBudget.phase_disk",
+      "kind": "theorem",
+      "statement_id": "sha256:43073b0ce2107a664c20f8e5372b461db6afb8c71bba72c0dacc8a834859a171",
+      "line": 74,
+      "signature": "theorem phase_disk {s : ℝ} (hs : 0 ≤ s) (z : ℂ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.right_tip": {
+      "module": "D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget",
+      "name": "D5.S3.Geometry.Lorentz.TwoBoostRapidityBudget.right_tip",
+      "kind": "theorem",
+      "statement_id": "sha256:43073b0ce2107a664c20f8e5372b461db6afb8c71bba72c0dacc8a834859a171",
+      "line": 187,
+      "signature": "theorem right_tip {a b θ : ℝ} : phasePoint a b θ = (cosh ((a + b) / 2) : ℂ) ↔ a = 0 ∨ b = 0 ∨ cos θ = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/TwoBoostWigner.joint_image": {
       "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
       "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.joint_image",
       "kind": "theorem",
-      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
-      "line": 495,
+      "statement_id": "sha256:7bf7bda266e4a4bc34e6df99b440b5bf2faca39428ab28166b183b7837caa25e",
+      "line": 497,
       "signature": "theorem joint_image (a b ρ φ : ℝ) : let onCircle",
       "axioms": [
         "Classical.choice",
@@ -17367,8 +17432,8 @@
       "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
       "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.polar",
       "kind": "theorem",
-      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
-      "line": 260,
+      "statement_id": "sha256:7bf7bda266e4a4bc34e6df99b440b5bf2faca39428ab28166b183b7837caa25e",
+      "line": 262,
       "signature": "theorem polar (a b θ : ℝ) : let M",
       "axioms": [
         "Classical.choice",
@@ -17380,8 +17445,8 @@
       "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
       "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.radial_fibers",
       "kind": "theorem",
-      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
-      "line": 720,
+      "statement_id": "sha256:7bf7bda266e4a4bc34e6df99b440b5bf2faca39428ab28166b183b7837caa25e",
+      "line": 722,
       "signature": "theorem radial_fibers (a b : ℝ) (hB : 0 < amplitude a b) : let A",
       "axioms": [
         "Classical.choice",
@@ -17393,8 +17458,8 @@
       "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
       "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.reversal_and_rapidity",
       "kind": "theorem",
-      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
-      "line": 376,
+      "statement_id": "sha256:7bf7bda266e4a4bc34e6df99b440b5bf2faca39428ab28166b183b7837caa25e",
+      "line": 378,
       "signature": "theorem reversal_and_rapidity (a b θ : ℝ) : let M",
       "axioms": [
         "Classical.choice",
@@ -17406,8 +17471,8 @@
       "module": "D5/S3/Geometry/Lorentz/TwoBoostWigner",
       "name": "D5.S3.Geometry.Lorentz.TwoBoostWigner.signed_fibers",
       "kind": "theorem",
-      "statement_id": "sha256:a915333458d96e3e68c5f313db37f4682e3ae46f230d74d6367efd46afc475fa",
-      "line": 594,
+      "statement_id": "sha256:7bf7bda266e4a4bc34e6df99b440b5bf2faca39428ab28166b183b7837caa25e",
+      "line": 596,
       "signature": "theorem signed_fibers (a b φ : ℝ) (hB : 0 < amplitude a b) : let A",
       "axioms": [
         "Classical.choice",

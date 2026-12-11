@@ -277,6 +277,42 @@ Substituting the polar coordinates into the circle equation gives a quadratic in
 
 The forward Lorentz-factor relation is in O'Donnell and Visser (2011, eqs. 19–23). The angular extremum also follows from Alekseeva's hyperbolic triangle area maximum for two fixed sides (Theorem 2). The inverse formulas exhibit the two boost magnitudes on the same signed-rotation ray. [O'Donnell and Visser](https://arxiv.org/pdf/1102.2001v2) · [Alekseeva](https://arxiv.org/abs/0911.5319)
 
+For a different inverse problem, encode each boost direction in its axis so that its rapidity magnitude is nonnegative. Let $a,b\ge0$ be those magnitudes and write $s=a+b$. In the coordinates of [@thm-two-boost-wigner-image], write the phase point as $z=x+iy=\rho(\cos\phi+i\sin\phi)$.
+
+::: {.theorem #thm-two-boost-rapidity-disk title="The phase disk for a fixed total rapidity" lean="D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.phase_disk D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.inverse_split D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.right_tip"}
+For $s\ge0$, put $C=\cosh(s/2)$. The phase points reachable with total rapidity $s$, and those reachable with total rapidity at most $s$, both fill the closed disk of diameter $[1,C]$ on the real axis. Its inequalities are
+$$
+  1\le x\le C,\qquad y^2\le (x-1)(C-x).
+$$
+For a point in the disk with $x<C$, the sum $s$ fixes the two magnitudes up to exchange. They are $(s+d)/2$ and $(s-d)/2$, where
+$$
+  d=2\operatorname{arcosh}\!\left(x-\frac{y^2}{C-x}\right).
+$$
+At the right endpoint $z=C$, every split of $s$ works. The directions must agree when both boosts are nonzero. When one boost is zero, the angle $\theta$ is arbitrary.
+:::
+
+::: {.proof #pf-two-boost-rapidity-disk}
+With $A,B$ as above, the hyperbolic addition formulas give $A+B=C$ and $A-B=D=\cosh((a-b)/2)$. Each split traces the circle of diameter $[D,C]$, on which $y^2=(x-D)(C-x)$. The value of $D$ ranges from $1$ to $C$ as $|a-b|$ ranges from $0$ to $s$. For $x<C$, the circle equation gives $D=x-y^2/(C-x)$. The disk inequality gives $1\le D\le x<C$, so this split exists. Strict increase of $\cosh$ on $[0,\infty)$ makes the magnitudes unique up to exchange. At $x=C$ the disk forces $y=0$, and the circle reaches this point when $\cos\theta=1$ or $B=0$. As $s$ increases, the disks are nested, so the upper bound on the sum gives the same set.
+:::
+
+::: {.theorem #thm-two-boost-minimum-rapidity title="The least total rapidity for a prescribed phase point" lean="D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.attainable_sums D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.minimizing_splits"}
+The point $z=1$ is reachable with every nonnegative total rapidity. All other reachable points have $x>1$. For any $x>1$, the reachable sums are exactly $s\ge s_{\min}$, where
+$$
+  s_{\min}=2\operatorname{arcosh}\!\left(x+\frac{y^2}{x-1}\right).
+$$
+If $y\ne0$, a realization at this minimum has $a=b=s_{\min}/2$ and its direction is fixed modulo $2\pi$. With $C=\cosh(s_{\min}/2)$, the exact direction is given by
+$$
+  \cos\theta=\frac{2x-C-1}{C-1},\qquad \sin\theta=\frac{2y}{C-1}.
+$$
+If $y=0$, every split at the minimum is attainable with the directions specified at the right endpoint of [@thm-two-boost-rapidity-disk].
+:::
+
+::: {.proof #pf-two-boost-minimum-rapidity}
+For $x>1$, solve the disk inequality for $C$ to obtain $C\ge x+y^2/(x-1)$. At equality with $y\ne0$, the inverse formula gives $D=1$, which forces $a=b$. Then $A=(C+1)/2$ and $B=(C-1)/2>0$. Substitution into $x=A+B\cos\theta$ and $y=B\sin\theta$ gives the two direction equations, and they in turn realize $z$. For $y=0$, equality gives the right endpoint $C=x$. When $x=1$, the disk forces $y=0$, and equal magnitudes in opposite directions give $z=1$ at any sum.
+:::
+
+For $z=2+i$, the least total rapidity is $2\operatorname{arcosh}3$. At $a=b=\operatorname{arcosh}3$, the circle has $A=2$ and $B=1$, so the prescribed point occurs at $\theta=\pi/2$.
+
 ## 17.4 Worldline segments and proper time {#sec-proper-time-segments}
 
 In axiomatic treatments of spacetime geometry, [@prop-null-cone-rigidity] is frequently packaged in existential form: any real quadratic form vanishing on the Minkowski null cone is a scalar multiple of $\operatorname{minkowski}_d$.
