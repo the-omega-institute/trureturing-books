@@ -38785,6 +38785,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFourthEigenvalueRigidity.raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveFourthEigenvalueRigidity",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveFourthEigenvalueRigidity.raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four",
+      "kind": "theorem",
+      "statement_id": "sha256:7dfd5c6f5686313650a1585d4381c063c6744eee78ad52cd5afb3ffa11199ee9",
+      "line": 420,
+      "signature": "theorem raw_product_bounded_five_by_five_fifth_eigenvalue_le_two_of_fourth_ge_four (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16",
