@@ -418,6 +418,7 @@
   - [热碰撞的 Pick 惯性与重数恢复](appendix-m-heat-pick-collisions.md)
   - [典范乘积的热读出与规范校准](appendix-m-canonical-heat-calibration.md)
   - [四次源的规范宽度与位置歧义](appendix-m-quartic-gauge-widths.md)
+  - [固定源的远距噪声与热采样边界](appendix-m-remote-noise-boundary.md)
   - [指定热时间的四次多项式重构](appendix-m-quartic-heat-times.md)
 - [附录 N 算术消元的资源账本：精确回路不等于稀疏算法](appendix-n.md)
 - [附录 O 禁 $1^K$ 编码器、帕里平稳律与三元拟阵组合证明](appendix-o.md)
