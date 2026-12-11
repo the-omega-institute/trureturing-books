@@ -35,13 +35,43 @@ Four precise boundaries govern [@thm-no-cloning-overlap]:
 3. **General inner-product spaces**: The theorem holds on any complex inner-product space $H$, without assuming finite dimension or completeness.
 4. **Necessary criterion, not a cloner construction**: The condition $z \in \{0, 1\}$ is a **necessary** compatibility requirement for a pair of states to be cloned by $U$; it must not be misread as constructing a universal cloner.
 
-Put these four boundaries back on the route of the chapter: since exact copying is closed, the chapter instead hides the logical state in mutually perpendicular syndrome rooms ([Section 14.3](ch14-s03-logical-recovery.md)). The short film below plays the two steps in a row.
+The overlap condition rules out universal deterministic exact cloning. Error correction can protect a logical state by encoding it in orthogonal syndrome subspaces ([Section 14.3](ch14-s03-logical-recovery.md)). The short film connects the two ideas.
 
 ::: {.film src="no-cloning-syndromes"}
-**Can't copy it? Hide it in a room (2 min 29 s).** The copier and the turntable in the violet frames are analogies: the turntable turns the whole space rigidly, and the cyan overlap $z$ between the white $\psi$ and the grey $\varphi$ never changes. With the same unit blank, the inputs overlap by $z \cdot 1 = z$ while the two copies would overlap by $z \cdot z$; for $z = 0.6$ the overlap would have to drop to $0.36$ and the angle open from $53.13^\circ$ to $68.90^\circ$ (the magenta wedge), and the magenta gap $z - z^2$ closes only at $0$ and $1$, with its largest value $\frac{1}{4}$ at $z = \frac{1}{2}$. This lands on [@thm-no-cloning-overlap]: two exactly cloned unit states are identical or orthogonal. The three-bit code then splits $\mathbb{C}^8$ into four mutually perpendicular two-dimensional rooms (a sketch); the two lights of each room are its syndrome readings, lit (magenta) for $-1$. The error $X_2$ carries the amber arrow whole into room $(-,-)$, and each key $S_i^*$ opens only its own room (the keys are an analogy). A nudge of the middle bit ($\cos\theta\, I - i\sin\theta\, X_2$ with $\cos^2\theta = 0.7$) gives a noise matrix $\sigma$ with cyan diagonal $0.70$ and $0.30$ and magenta cross terms $\pm i\sqrt{0.21} \approx \pm 0.46i$; decoding crosses the cross terms out and returns $(0.70 + 0.30)\rho = \rho$ ([@prop-orthogonal-syndrome-recovery]). The film ends with its limits: the criterion is only necessary, and the fidelity $\frac{5}{6}$ of approximate copies is a literature result not formalized in this book; this code guards only against errors built from single bit flips and cannot catch a phase flip; here the four rooms fill $\mathbb{C}^8$ ($\sum_i S_iS_i^* = I_8$), so the keys already form a full channel. Every number in the film is labelled as computed on screen (NUM), not as a proof.
+**Can't copy it? Hide it in a room (2 min 29 s).** The copier and the turntable in the violet frames are analogies: the turntable turns the whole space rigidly, and the cyan overlap $z$ between the white $\psi$ and the grey $\varphi$ never changes. With the same unit blank, the inputs overlap by $z \cdot 1 = z$ while the two copies would overlap by $z \cdot z$; for $z = 0.6$ the overlap would have to drop to $0.36$ and the angle open from $53.13^\circ$ to $68.90^\circ$ (the magenta wedge), and the magenta gap $z - z^2$ closes only at $0$ and $1$, with its largest value $\frac{1}{4}$ at $z = \frac{1}{2}$. This lands on [@thm-no-cloning-overlap]: two unit states cloned deterministically with the same blank must be identical or orthogonal. The three-bit code then splits $\mathbb{C}^8$ into four mutually perpendicular two-dimensional rooms (a sketch); the two lights of each room are its syndrome readings, lit (magenta) for $-1$. The error $X_2$ carries the amber arrow whole into room $(-,-)$, and each key $S_i^*$ opens only its own room (the keys are an analogy). A nudge of the middle bit ($\cos\theta\, I - i\sin\theta\, X_2$ with $\cos^2\theta = 0.7$) gives a noise matrix $\sigma$ with cyan diagonal $0.70$ and $0.30$ and magenta cross terms $\pm i\sqrt{0.21} \approx \pm 0.46i$; decoding crosses the cross terms out and returns $(0.70 + 0.30)\rho = \rho$ ([@prop-orthogonal-syndrome-recovery]). The film ends with its limits: the criterion is only necessary, and the fidelity $\frac{5}{6}$ of approximate copies is a literature result not formalized in this book; this code guards only against errors built from single bit flips and cannot catch a phase flip; here the four rooms fill $\mathbb{C}^8$ ($\sum_i S_iS_i^* = I_8$), so the keys already form a full channel. Every number in the film is labelled as computed on screen (NUM), not as a proof.
 :::
 
-Boundary 4 says that [@thm-no-cloning-overlap] is only a necessary condition. So ask the converse question: since exact cloning is impossible, how is universal approximate cloning constructed in the literature, and where does the cost land ([@rem-buzek-hillery-isometry-literature])?
+If a device can report failure and its input comes from a known set, it can sometimes deliver exact copies. Take the three equatorial states $\psi_j=(|0\rangle+\omega^j|1\rangle)/\sqrt2$, spaced $120^\circ$ apart, where $j=0,1,2$ and $\omega$ is a primitive cube root of unity. The device receives two identical copies. On success, it returns three exact copies and a unit auxiliary state that may depend on $j$. The success probability $p\in[0,1]$ is the same for all three inputs.
+
+Let $A$ and $B$ be the Gram matrices of the two-copy inputs and the three-copy targets. The Gram matrix $C$ of the successful auxiliary states is positive semidefinite with diagonal $1$. The success sector contributes $p(B\circ C)$, where $\circ$ is the entrywise product. An orthogonal failure sector can complete the isometry exactly when $R=A-p(B\circ C)$ is positive semidefinite. In that case, factor $R$ to obtain the failure vectors. The input vectors and their proposed images have the same Gram matrix, so the map extends linearly to an isometry on the input span. [Chefles, Jozsa and Winter, Theorem 3](https://arxiv.org/pdf/quant-ph/0307227#page=6) and [Eq. (9)](https://arxiv.org/pdf/quant-ph/0307227#page=7)
+
+::: {.theorem #thm-trine-heralded-cloning-threshold title="Gram thresholds for exact heralded cloning of equatorial trine states" lean="D5/S3/Quantum/PureState/TrineHeraldedCloning.trine_copy_grams D5/S3/Quantum/PureState/TrineHeraldedCloning.unrestricted_threshold D5/S3/Quantum/PureState/TrineHeraldedCloning.unrestricted_attainment D5/S3/Quantum/PureState/TrineHeraldedCloning.one_dimensional_threshold D5/S3/Quantum/PureState/TrineHeraldedCloning.one_dimensional_attainment"}
+Let $v_j=\overline{\omega^j}/\sqrt3$, $P=vv^*$, and let $J$ be the all-ones matrix. Then $A=3(I+P)/4$ and $B=9I/8-J/8$. Fix $p\ge0$. There exists a positive semidefinite $C$ with diagonal $1$ such that $A-p(B\circ C)$ is positive semidefinite exactly when $p\le4/5$. For every complex vector $z$ with $|z_j|=1$, the same residual with $C=zz^*$ is positive semidefinite exactly when $p\le2/3$. At $p=4/5$, the feasible choice $C=3(I-P)/2$ leaves residual $3P/5$. At $p=2/3$, the choice $C=zz^*$ leaves residual $3P/4+zz^*/12$.
+:::
+
+::: {.proof #pf-trine-heralded-cloning-threshold}
+The single-copy inner product for distinct labels is $(1+t)/2$, where $t$ is a nontrivial cube root of unity. The identities $(1+t)^2=t$ and $(1+t)^3=-1$ give the Gram matrices for two and three copies. Put $Q=I-P$, the orthogonal projection onto the plane perpendicular to $v$. The unit diagonal of $C$ gives
+
+$$
+R = \left(\frac34-\frac{9p}{8}\right) I+\frac34 P+\frac p8 C.
+$$
+
+If $R$ is positive semidefinite, the trace of $QRQ$ is nonnegative. Since $Q$ has rank $2$ and $\operatorname{tr}(QCQ)=\operatorname{tr}(C)-v^*Cv\le3$,
+
+$$
+\begin{aligned}
+0\le\operatorname{tr}(QRQ)
+&\le 2\left(\frac34-\frac{9p}{8}\right)+\frac{3p}{8} \\
+&=\frac32-\frac{15p}{8}.
+\end{aligned}
+$$
+
+At $p=4/5$, choose $C=3Q/2$, which leaves failure Gram $3P/5$. For $C=zz^*$, test $R$ in a nonzero direction perpendicular to both $v$ and $z$ to get $3/4-9p/8\ge0$. At $p=2/3$ the failure Gram is $3P/4+zz^*/12$. Below either endpoint, take the convex combination of the endpoint residual and $A$. The full proof is checked by the Lean kernel.
+:::
+
+A one-dimensional auxiliary space in the success sector gives probability at most $2/3$, even when the labels can carry arbitrary complex phases. A two-dimensional auxiliary space attains $4/5$. For example, the auxiliary states $(1,\omega^{2j})/\sqrt2$ have Gram matrix $3Q/2$. The unrestricted $4/5$ also follows from the linear program for symmetric transformations. [Dunjko and Andersson, §3.1](https://arxiv.org/pdf/1206.5093#page=7)
+
+Universal approximate cloning gives an output for every pure input. Fidelity measures the accuracy of the copies.
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="The Bužek–Hillery Universal 1→2 Cloning Isometry and the 5/6 Optimality Bound"}
 **Literature result, not formalized in this book.** Bužek and Hillery (1996) constructed a universal $1 \to 2$ cloning machine treating every input alike (with single-copy optimality proved by Gisin and Massar, 1997; see [@ex-buzek-hillery-three-marginals] for citations). Using three qubits — input, blank copy, and auxiliary machine qubit $M$ — the cloning isometry sends a unit state $\psi$ (with orthogonal unit state $\psi^\perp$) to
@@ -102,7 +132,7 @@ Let the Bloch vector of the input be the unit vector $\vv{r}$ (so that $\lvert\p
 
 The eigenvalues and the entropy in the machine row are claims 2 and 3 of [@thm-cloning-machine-spectrum]. Numerical check (three random input states): clone fidelity $0.833333$; Bloch shrinking factors $0.666667$ for the clones and $-0.333333$ for the machine; machine spectrum $\{0.333333,\ 0.666667\}$; determinant $0.222222$. The linear extension of the formula from the computational basis agrees with the expression for general $\psi$ up to a global phase, and it preserves inner products.
 
-Thus, whereas exact cloning is obstructed by the $z = z^2$ criterion of [@thm-no-cloning-overlap], this approximate cloner shrinks the Bloch vector of each clone uniformly to $\frac{2}{3}$ while the machine qubit carries a reversed Bloch vector of length $\frac{1}{3}$ and an input-independent entropy of $\log_2 3 - \frac{2}{3} \approx 0.918$ bits, with the mixedness of all three marginals arising from tripartite entanglement.
+Thus, whereas deterministic exact cloning is obstructed by the $z = z^2$ criterion of [@thm-no-cloning-overlap], this approximate cloner shrinks the Bloch vector of each clone uniformly to $\frac{2}{3}$ while the machine qubit carries a reversed Bloch vector of length $\frac{1}{3}$ and an input-independent entropy of $\log_2 3 - \frac{2}{3} \approx 0.918$ bits, with the mixedness of all three marginals arising from tripartite entanglement.
 :::
 
 ::: {.figure src="ch14-approx-clone"}
