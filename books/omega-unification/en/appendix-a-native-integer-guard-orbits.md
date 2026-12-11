@@ -4,6 +4,8 @@ Fix an integer input, allow any native gate that passes its divisibility guard, 
 
 More generally, when do two presented finite words have exactly the same behavior as partial maps on integer inputs? Here one observation reply means the **complete four-coordinate signed exact integer endpoint** in a fixed calibrated basis, or a separate symbol $\bot$ reporting that the word is illegal. In this model the words have exactly $384$ classes: the total operator and one domain mark give the complete classification. The reply at the fixed input $2+4i+8j+16k$ constructively recovers the entire signed matrix of the total operator. Adding the reply at $1$ faithfully distinguishes all partial maps, and the worst case requires exactly two replies, even with deterministic adaptive input selection. This classification still omits the presented word's length and prefix path.
 
+If endpoints report only unoriented rational rays, with separate zero and undefined reports, behavior on all integer inputs has exactly $192$ classes: the domain mark is retained and the total operator is determined modulo the central sign $\pm I$. Two fixed inputs still attain the sharp worst-case reply bound. In contrast, **complete ordered prefix records** at the same seed recover the actual six-sign letter word, whether coordinates or rays are retained. For fixed shared length $n$ and no free per-word side data, either record set has exactly $64^n$ members and a sharp common-length binary minimum of $6n$ bits. In a different model supplying $n$ and the endpoint, with one interior report from the same history per call, the sharp deterministic adaptive worst-case extra cost is $\max(n-1,0)$ calls. Consecutive prefixes recover actual letters; an isolated endpoint recovers only an operator quotient.
+
 `ARGUED` This is an algebraic derivation in the book's [Appendix B.2, Tier 3](appendix-b.md#sec-ou-appb-epistemic-ledger), with the complete argument on this page. It connects the [integer parity argument in G.6](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap) and [§15.5.3 and its fixed 64-gate definition](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) to guards at every step, all integer inputs, and changes of scale. Guards are always checked at the original integer scale; common coordinate factors are never removed during execution.
 
 ## G.6.1.1 The fixed alphabet and the exact result {#ou-integer-guard-main}
@@ -281,21 +283,210 @@ The worst-case bound of two is sharp, with a lower bound for every original inte
 
 The entire seed execution remains at the original integer scale with norm $340$. Substituting the endpoint into an offline decoder neither repairs a prefix guard nor takes a primitive representative during execution. Replacing the input by $s/2=1+2i+4j+8k$ gives odd norm $85$, at which the same $G^3$ is rejected, so taking a primitive representative cannot replace the seed execution. For a separately chosen input $ks$, with known $k\in\mathbb Z\setminus\{0\}$, every word is still legal and replies $kg(s)$. Dividing by the known $k$ after observation permits the same decoding; at $k=0$ all replies are zero and the information is lost. Negative $k$ is included. Changing both factor signs leaves the operator unchanged, while changing one sign turns $g$ into $-g$. Their seed replies differ because $g(s)$ has norm $340$ and is nonzero. These arguments use exact calibration and the finite $B_T$ promise. They give no guarantee for noise, unknown frames, arbitrary rational orthogonal matrices, nonunit lifts, or minimum seed height.
 
-## G.6.1.8 The history left after equality of partial maps {#ou-integer-guard-history}
+## G.6.1.8 The central quotient of unoriented endpoints and two replies {#ou-integer-guard-ray-endpoints}
 
-Two presented words have the same replies at all integer inputs if and only if their $(g_W,e_W)$ agree, equivalently if their two fixed replies agree. Set $\pi(W)=(g_W,e_W)$. A deterministic query procedure that uses only its preceding inputs and replies to select its next input, stopping decision, and output has the same first input on two words with equal $\pi$, and receives the same reply. Induction gives identical subsequent inputs, replies, stopping decisions, and outputs. Repeated queries do not change the argument. The whole observation transcript therefore factors through $\pi$; even all integer-input replies cannot distinguish words in one fiber. A target on words is recoverable as a function of these replies if and only if it is constant on each $\pi$-fiber. Necessity follows from equal replies. For sufficiency, recover $\pi$ with two replies and take the fiber's common target value. This is an information criterion, without a computational cost bound for an arbitrary target.
-
-Domain information and history information have different witnesses. The empty word and $G^3$ have the same signed total operator $I$, but give $\mathrm{id}_X,\mathrm{id}_D$, respectively, distinguished by their replies at $1$. Instead take the actual equal-grade letter $C=L(u,u)$. It fixes $1$ and cycles $i,j,k$, with $C^3=L(-1,-1)=I$ and mark zero. Thus the empty word and the three-letter word $C^3$ give the very same $\mathrm{id}_X$ at every original integer input, despite having lengths $0,3$. From $i$, the latter has legal path $i\to j\to k\to i$. Its path from the seed also stays entirely at the original integer scale:
+Change only the output report, still executing all guards at an original integer input $x\in X$. For $(g,e)\in\mathcal S$, define
 
 $$
-s\xrightarrow{C}2+16i+4j+8k
-\xrightarrow{C}2+8i+16j+4k\xrightarrow{C}s.
+r_x(g,e)=
+\begin{cases}
+\bot,&x\notin A_e,\\
+\mathsf z,&x=0,\\
+[gx],&0\ne x\in A_e.
+\end{cases}
 $$
 
-Prepending any number of $C^3$ loops to any word preserves its total operator and mark while adding three steps each time. These replies therefore cannot recover the presented word's full length or prefix path. An independently specified clock quantity that differs between these histories, such as the update count, also cannot be recovered from them. Physical timing requires its own dynamics and readout specification; this supplies no impossibility result for arbitrary observers.
+The zero report $\mathsf z$ and undefined report $\bot$ differ from each other and from every ray. Since $0\in D$ and $g$ is invertible, the three cases are disjoint and exhaustive. A nonzero ray still includes both positive and negative rational multiples. Its report is exact in the calibrated coordinates, for example through any nonzero rational representative. No varying history data is supplied free with a word.
 
-Rays forget signs as well. Under this page's $\mathbb Q^\times$ convention, which includes positive and negative multiples, two total operators act equally on all rational rays if and only if $g=\pm h$. Indeed, if $h^{-1}g$ fixes each ray, the basis rays give $h^{-1}ge_r=\lambda_re_r$, and the rays of $e_r+e_t$ force all $\lambda_r$ equal. Norm preservation forces their common value to be $\pm1$. Conversely, both scalars clearly fix all rays. This is coarser than equality of signed operators and cannot replace original integer guards or equality of partial maps.
+First recover the total operator's central sign class from the seed. Write $\langle g\rangle=\{g,-g\}$, distinct from a vector ray $[x]$. For all $g,h\in B_T$,
 
-Zero always belongs to $D$, and every finite word is legal there with reply zero. This does not identify different global partial maps. Zero has no ray; the empty word has vacuous guards and domain $X$. Negative coordinates, zero coordinates, tied magnitudes, and nonprimitive integer inputs are all covered by the uniform parity criterion, while changes of scale still obey the orbit and ray classification above. Every statement holds directly at every finite length, without a limit.
+$$
+[g(s)]=[h(s)]\quad\Longleftrightarrow\quad g=\pm h.
+$$
 
-The unit-norm $L$ operators preserve $N(gx-gy)=N(x-y)$ exactly and are Euclidean isometries. The losses here concern domain, sign, or history information in observations and do not imply that linear operations universally amplify error. This elementary finite argument does not use the Riemann hypothesis. It gives the exact semantics and observation bounds for these native words; the full unification problem and a physical clock construction still require their respective arguments.
+If $g(s)=\lambda h(s)$, both squared norms are $340$, so $\lambda^2=1$. The preceding signed injective decoder gives $g=h$ or $g=-h$, respectively, using $-h\in B_T$. The converse follows from the ray definition. Negation has no fixed point on invertible matrices, so exactly $144$ seed rays occur.
+
+The inverse is constructive. Given any nonzero rational representative $r=qg(s)$ of the report, compute
+
+$$
+\alpha=\sqrt{340/N(r)},\qquad y=\alpha r.
+$$
+
+The report promise gives $340/N(r)=1/q^2$. Its reduced positive numerator and denominator are integer squares, so exact integer square roots construct the rational number $\alpha=1/|q|$. Thus $y=\pm g(s)$ is an integer vector of norm $340$. Apply the preceding row decoder to $y$, obtain $M$, and return $\{M,-M\}$. Changing the rational representative, including its sign, changes at most one global sign and leaves this matrix class unchanged; signs cannot be chosen independently by row. One may fix a representative offline by making its first nonzero coordinate positive. This uses the known seed, calibrated basis, exact rational report, known Euclidean metric, and finite $B_T$ promise. It neither normalizes execution nor recovers the actual total operator's sign from an isolated ray.
+
+Consequently equality of replies at all original integer inputs is characterized exactly by
+
+$$
+\bigl(r_x(g,e)=r_x(h,f)\quad\forall x\in X\bigr)
+\quad\Longleftrightarrow\quad e=f\ \text{and}\ g=\pm h.
+$$
+
+Different marks give a nonzero ray and $\bot$ at input $1$. For equal marks, equality of all replies includes equality at the common legal seed, giving $g=\pm h$ as just proved. Conversely this condition preserves the domain, zero, and every nonzero ray. A direct linear check also makes the dependence explicit: the common domain contains $2e_r$ and $2e_r+2e_t$. If $h^{-1}g$ preserves their rays, it multiplies each basis vector by some $\lambda_r$. Isometry gives $\lambda_r=\pm1$, and each two-basis-vector sum forces $\lambda_r=\lambda_t$. Their common value is therefore $\pm1$. This also proves that two total operators act equally on all rational rays exactly when they differ by $\pm I$.
+
+Put $Z=\{I,-I\}$, a central subgroup, and define
+
+$$
+\begin{aligned}
+\mathcal P&=B_T/Z,\qquad \mathcal H=B_{\mathrm{diag}}/Z,\\
+\mathcal Q&=(\mathcal H\times\{0\})\cup(\mathcal P\times\{1\}).
+\end{aligned}
+$$
+
+Since $Z\subset B_{\mathrm{diag}}$, these groups have orders $144,48$, and $\mathcal H$ is normal of index $3$ in $\mathcal P$. Each response-equivalence class contains exactly two original signed partial maps, $(g,e),(-g,e)$, giving exactly $48+144=192$ classes. The earlier actual-word construction for every signed pair also attains every quotient class. This does not assert $192$ classes at each fixed length. Zero and undefined are reply symbols, not additional monoid elements.
+
+The central unit $(-I,0)$ sends $(g,e)$ to $(-g,e)$. Replacing two product representatives by $\sigma g,\tau h$, with $\sigma,\tau\in\{\pm1\}$, changes their product only to $\sigma\tau gh$ and leaves the mark unchanged. Thus response equality is a two-sided congruence. The original multiplication and inverse descend to
+
+$$
+\begin{aligned}
+(\langle g\rangle,e)(\langle h\rangle,f)
+  &=(\langle gh\rangle,e\vee f),\\
+1_{\mathcal Q}&=(\langle I\rangle,0),\\
+(\langle g\rangle,e)^{-1}&=(\langle g^{-1}\rangle,e).
+\end{aligned}
+$$
+
+The right factor acts first. Mark-zero coefficients belong to the subgroup $\mathcal H$, proving closure; group multiplication and OR prove associativity. The map $(g,e)\mapsto(\langle g\rangle,e)$ is an onto monoid homomorphism, so attaching arbitrary words on either side preserves response equivalence.
+
+The two inverse equations follow directly from the formulas. If $p=(a,e),q=(b,f)$ satisfy $pqp=p,qpq=q$, the marks give $e\vee f=e=f$, and the group coefficients give $aba=a$, hence $b=a^{-1}$. The inverse is unique. An idempotent coefficient satisfies $a^2=a$ in a group and must be its identity. There are exactly two central idempotents,
+
+$$
+\bar E_0=(\langle I\rangle,0),\qquad
+\bar E_1=(\langle I\rangle,1).
+$$
+
+Input $1$ distinguishes them. Their multiplication is OR, with restriction order $\bar E_1\le\bar E_0$. The whole zero layer is a group of order $48$, and the whole one layer a group of order $144$, with identities $\bar E_0,\bar E_1$, respectively. Any subgroup identity must be one of these idempotents. Its group inverse is the unique semigroup inverse just proved, so multiplying an element by its inverse gives $\bar E_e$ of the same mark. Every element must therefore lie in the identity's layer. These are exactly the two maximal subgroups. The global unit group is the zero layer. The local monoid $\bar E_1\mathcal Q\bar E_1$ is the one layer, while $\bar E_0\mathcal Q\bar E_0=\mathcal Q$ is not a group. The restriction homomorphism $(a,0)\mapsto(a,1)$ is the injective inclusion $\mathcal H\hookrightarrow\mathcal P$.
+
+One ray reply at $s$ recovers $\langle g\rangle$. If it is outside $\mathcal H$, the mark must be $1$. Otherwise query the original input $1$: a nonzero ray means mark $0$, and $\bot$ means mark $1$. Thus fixed inputs $(s,1)$ faithfully distinguish all $192$ classes. Of the $144$ first-reply fibers, $48$ admit both marks and the other $96$ only one; the second query splits exactly the former pairs. An adaptive procedure may stop when the first coefficient class is outside $\mathcal H$.
+
+The lower bound holds for every first integer input and for deterministic adaptivity. If $x\in D$, the distinct $\bar E_0,\bar E_1$ both reply $[x]$, or both $\mathsf z$ at zero. If $x\notin D$, take $C=L(u,u)$. The distinct elements $(\langle I\rangle,1),(\langle C\rangle,1)$ both reply $\bot$, but at the legal input $2i$ they give different rays $[2i],[2j]$. Both are attained by the earlier construction. A deterministic method using at most one query in the worst case must choose it before any reply. This collision forces the same reply, stopping decision, and answer on two distinct objects, so both cannot be identified correctly. Zero queries cannot distinguish $192$ objects either. Hence both fixed and deterministic adaptive worst-case minima are exactly two. The signed lower-bound pair $\mathrm{id}_D,(-I)|_D$ is one quotient element here and cannot witness this lower bound.
+
+This is an abstract central quotient inherited from original integer partial bijections. It differs from the coset set of a nonnormal stabilizer $K$: here normality of the central subgroup makes group multiplication independent of representatives. Nor is $\mathcal Q$ ordinary composition of partial bijections on **all input rays**. The actual word $G^3$ represents $(\langle I\rangle,1)$, which is undefined at $1$ but replies $[2]=[1]$ at the integer representative $2$ of the same ray. Even definedness cannot descend independently of representatives to all input rays. A ray report discards original scale and cannot be fed directly to another native gate as its integer input. The abstract congruence does not supply that feedback execution.
+
+## G.6.1.9 Complete prefix records recover the same actual word {#ou-integer-guard-records}
+
+An endpoint retains total action; a complete record also retains the position of every update. Let $\mathcal A=\{L(a,b):a,b\in A_8\}$ be the actual alphabet. A letter's address is the ordered six signs $(p,q,r,p',q',r')$ of its two factors. For $W=(M_1,\ldots,M_n)\in\mathcal A^n$ in execution order, put $P_0=I,P_t=M_t\cdots M_1$, so $P_n=g_W$. Suppose either of the following **complete ordered finite records** is supplied:
+
+$$
+\begin{aligned}
+\tau(W)&=(s,P_1s,\ldots,P_ns),\\
+R(W)&=([s],[P_1s],\ldots,[P_ns]).
+\end{aligned}
+$$
+
+Every position, repeated entry, and finite end boundary is retained; position $t$ reports original prefix index $t$. All entries come from the same actual-letter word and seed execution, rather than a set of distinct states or selected prefixes. Since the seed belongs to $D$, every one of the $64^n$ words is legal at every prefix, and these records contain neither zero nor rejection. Each ray entry may be supplied through any exact nonzero rational representative.
+
+For the signed record, apply the row decoder to each entry to recover $P_t$, then compute in chronological order
+
+$$
+M_t=P_tP_{t-1}^{-1}.
+$$
+
+This is exactly letter $t$, because $P_t=M_tP_{t-1}$. The address inverse is constructive as well: list the eight specified $A_8$ factors, calculate all $8\cdot8$ matrices $L(a,b)$ exactly, and compare them with the recovered matrix. The actual-word promise gives existence of a match. The [common-sign kernel proof](#ou-integer-guard-groups) and positive scalar parts give uniqueness. Exactly one six-sign address is found, with no additional closed-form address formula needed.
+
+For rays we must first show that the actual alphabet still embeds projectively. For $a=(1+w)/2\in A_8$, where $w=pi+qj+rk$, anticommutation gives $w^2=-3$, so
+
+$$
+a^2=(-1+w)/2,\qquad a^3=-1,\qquad
+L(a,b)^3=L(-1,-1)=I.
+$$
+
+Thus the opposite lift of each actual letter $J$ satisfies $(-J)^3=-I$. Two actual letters with the same central sign class are equal or opposite; the latter case contradicts their cubes being $I$ rather than $-I$. The $64$ actual letters therefore give $64$ distinct projective classes. In a class promised to come from an actual letter, exactly one lift has cube $I$, and it is that actual letter.
+
+Apply the seed-ray decoder to each entry of $R(W)$ to recover $\langle P_t\rangle$. Choose any representative matrix $H_t$ and take $H_0=I$. Compute $J_t=H_tH_{t-1}^{-1}$; then $J_t=\pm M_t$. If $J_t^3=I$, take $M_t=J_t$; if $J_t^3=-I$, take $M_t=-J_t$. This recovers the same unique actual letter independently of all representative signs. Use the finite address inverse above to find its six signs, then multiply in the original order to recover every **signed** $P_t$, the total operator, and the seed coordinate path. The cube rule applies only to consecutive quotients promised to represent actual letters. It cannot orient arbitrary prefix classes: $L(i,1)^2=-I$, and neither of its two lifts has cube $I$. An actual word with total $-I$ will also appear below.
+
+Consequently projection from complete signed records to complete ray records is a bijection on these actual histories, and both recover the same literal word. The finite end boundary supplies $n$, positions supply order, and repetitions cannot be removed. Two words are literally equal if and only if their complete records have the same length and entries. If $U,V$ have lengths $n,m$, then $U$ is a literal prefix of $V$ if and only if $n\le m$ and its record equals the first $n+1$ entries of $V$'s record. The forward implication follows from common execution prefixes; the reverse follows by consecutive quotients and the unique address inverse at each position. Both signed and ray records satisfy these equivalences. Set $e_0=0$ and $e_t=\bigvee_{j=1}^t[\delta(M_j)\ne0]$ from the recovered letters. This gives every prefix domain mark and partial map $P_t|_{A_{e_t}}$, including $e_n=e_W$. Thus total-operator equality, partial-map equality, and ray-response equivalence can be computed too; each differs from literal word equality.
+
+At $n=0$ the records are $(s),([s])$, the sole word is empty, its total is $I$, its mark is $0$, and it is a prefix of every word. At $n=1$ the initial and terminal entries already recover the unique actual letter, including for ray reports. For a separately chosen original integer input $ks$, with known signed $k\in\mathbb Z\setminus\{0\}$, every prefix is still legal and equals $kP_ts$. The ray record is unchanged, so the same word decoder applies; after recovery the known $k$ gives this execution's signed path. Rays alone do not determine unknown $k$ or its sign. At $k=0$ every record entry is the zero report, and no letters can be recovered for fixed $n\ge1$, although the finite boundary still gives the length. Zero is not a ray. The nonprimitive seed and the guard failure at $s/2$ retain their earlier roles; offline report normalization is not primitive reduction during execution. Arbitrary nonzero inputs have no such guarantee: both actual letters $C$ and $C^{-1}$ fix input $2$.
+
+## G.6.1.10 Encoding complete records and querying interior positions {#ou-integer-guard-record-costs}
+
+First fix a nonnegative integer $n$, with $n$, the seed, alphabet, frame, and decoder shared. No varying per-word endpoint or other side data is free. Each position admits $64$ independent actual letters, all words are legal at the seed, and the preceding section gives an injective inverse for either complete record. Both record sets therefore have **exactly** $64^n=2^{6n}$ members. The finite number of possible isolated endpoints does not restrict this count of ordered histories.
+
+A lossless binary code assigning every complete record a string of one common length $b$, and decoding it back to that record, must be injective. Hence $2^b\ge64^n$, or $b\ge6n$. Encode the six signs of each recovered letter address by minus $=0$, plus $=1$, and concatenate in order. This uses exactly $6n$ bits. Decoding each six-bit block gives an actual letter; evaluating all prefixes from the seed recovers the signed or ray record and attains the bound. At $n=0$ there is one record and the empty string attains zero bits. The comparison concerns common-length codes at the same fixed $n$.
+
+Now change the information model: $n$ **and** the signed endpoint $P_ns$ or terminal ray $[P_ns]$ are supplied. Each extra call selects exactly one $k\in\{1,\ldots,n-1\}$ and returns that signed or ray prefix from the same retained history. A deterministic procedure may use earlier replies to choose its next index, stopping decision, and answer. It must terminate and output the literal word correctly for all $64^n$ words. Repeated calls count, while computation is uncharged. The sharp worst-case extra number of calls is
+
+$$
+\min_{\mathcal D}\ \max_{W\in\mathcal A^n}
+\operatorname{calls}_{\mathcal D}(W)=\max(n-1,0).
+$$
+
+For the upper bound at $n\ge2$, query all $n-1$ interior positions, combine them with the initial and supplied terminal reports, and decode the complete record. At $n=0$ output the empty word. At $n=1$ the supplied terminal identifies the unique actual letter. Neither small case needs an extra call.
+
+For the lower bound, use fixed alternatives affecting one index each, with a distinction that survives projection to rays. Both $C=L(u,u)$ and $C^{-1}=L(\bar u,\bar u)$ are actual equal-grade letters. We have $C^3=I$ and $C\ne C^{-1}$ because $C$ cycles the three imaginary basis vectors. They are not opposites either, since both take value $1$ at $1$, so their projective classes differ. For fixed $n\ge2$, choose the baseline word with $C$ at odd positions and $C^{-1}$ at even positions. For each interior $k$, fix an alternative $W^{(k)}$ that swaps only letters $k,k+1$. The two letters are inverses, so either chronological pair product is $I$. Prefix matrices before $k$ and from $k+1$ onward therefore agree, including the signed terminal; only prefix $k$ changes. The baseline prefixes are $C$ at odd indices and $I$ at even indices, while the changed prefix at $k$ is $C^2$. The three seed values
+
+$$
+\begin{aligned}
+s&=(2,4,8,16),\\
+Cs&=(2,16,4,8),\\
+C^2s&=(2,8,16,4).
+\end{aligned}
+$$
+
+have pairwise distinct rays: equal norm forces proportionality by $\pm1$, their positive first coordinates exclude minus, and the remaining coordinates exclude equality. Thus the full indexed reply functions of the baseline and $W^{(k)}$ differ at exactly $k$. All words are legal on all of $X$, and the alternatives are fixed independently of the query algorithm.
+
+Take any deterministic terminating procedure correct on every word and run it on the baseline. If it stops with some $k$ unqueried, compare its run on the fixed $W^{(k)}$. Initial $n$ and terminal reports agree. Identical earlier queries and replies force the same next query or stopping decision and answer. Every index visited in the baseline run avoids $k$, so replies stay identical throughout both runs. Their final answers coincide but cannot equal two different literal words, a contradiction. The procedure must therefore visit every interior index on the baseline; repetitions cannot reduce the call count. Combining the bounds proves the optimum. At $n=2$, the explicit pair $(C,C^{-1})$ and $(C^{-1},C)$ has common terminal $s$ but different first-prefix rays, requiring exactly one call. At $n=0,1$ exactly zero calls suffice.
+
+The coding model supplies no free varying terminal, whereas the query model explicitly supplies it; the models cannot be interchanged. Their optima concern common-length binary strings and deterministic worst-case calls, respectively. They assert no per-word, per-terminal-fiber, randomized, average, variable-length, self-delimiting, entropy, noise, physical-memory, arithmetic-operation, or physical-access-time optimum, and assign no optimum to batching, failure-index, or timing side channels. Availability of indexed reports is a model condition; no production, storage, or readout apparatus is constructed.
+
+## G.6.1.11 Endpoint fibers and the history that remains {#ou-integer-guard-history}
+
+Set $\pi(W)=(g_W,e_W)$ and $\rho(W)=(\langle g_W\rangle,e_W)$. The former exactly classifies all signed endpoint/undefined replies; the latter exactly classifies all ray/zero/undefined replies. With common side inputs fixed, the complete transcript of any deterministic procedure choosing its next integer input, stop, and answer from earlier endpoint replies factors through $\pi$ or $\rho$, respectively. Equal invariants give the same first input and reply; induction gives every later decision, including repeated queries. Even all integer-input replies cannot split a fiber. A target is recoverable as a function of these replies if and only if it is constant on every corresponding fiber. Necessity follows from identical replies; sufficiency recovers the invariant using $(s,1)$ and takes the fiber's common target value. This is an information criterion, without a computation-cost bound for an arbitrary target.
+
+If length $n$ is additionally supplied, the invariants become $(\pi,n)$ or $(\rho,n)$; varying $n$ is not information supplied by endpoints themselves. Every fixed $n\ge2$ still admits history ambiguity: append the same $n-2$ actual letters to $(C,C^{-1})$ and $(C^{-1},C)$. Their total operators and marks agree, but their first-prefix rays differ. The sole empty word at $n=0$ and actual-letter injection at $n=1$ are precisely the exceptions.
+
+Domain and length require separate witnesses. The empty word and $G^3$ have the same signed total $I$, but give $\mathrm{id}_X,\mathrm{id}_D$, distinguished at $1$. The empty word and $C^3$ instead give $\mathrm{id}_X$ at every original integer input, with lengths $0,3$. The latter has the legal path $i\to j\to k\to i$ and the seed path $s\to Cs\to C^2s\to s$ listed above. Prepending any number of $C^3$ loops to any word preserves total operator and mark, adding three steps each time. Endpoint replies therefore do not supply a finite history's end boundary.
+
+There is also a pair of actual three-step words with opposite signed totals. Reuse $v=(1+i-j-k)/2$, and put
+
+$$
+\begin{aligned}
+a_*&=vu=(1+i-j+k)/2,\\
+b_*&=a_*^{-1}=(1-i+j-k)/2,\\
+D_2&=L(u,v),\qquad D_3=L(u,b_*).
+\end{aligned}
+$$
+
+Direct multiplication has scalar numerator $2$ and imaginary numerator $(2,-2,2)$, giving the displayed $vu$. The imaginary sign triples of $u,v,b_*$ are $(+++),(+--),(-+-)$, each with positive product. All belong to $A_8$ and have grade $1$, while $a_*$ has grade $-1$. Thus $C,D_2,D_3$ are actual letters with $\delta=0$ and six-sign addresses $(+++;+++),(+++;+--),(+++;-+-)$, respectively. The chronological words
+
+$$
+W_+=(C,C,C),\qquad W_-=(C,D_2,D_3)
+$$
+
+both have length $3$, mark $0$, and every prefix legal on all $X$ under the original guards. Their total factor pairs, in the original chronological order, give
+
+$$
+\begin{aligned}
+g_{W_+}&=L(u^3,u^3)=L(-1,-1)=I,\\
+g_{W_-}&=D_3D_2C=L(u^3,b_*vu)=L(-1,1)=-I,
+\end{aligned}
+$$
+
+because $b_*vu=b_*a_*=1$, without commuting right factors. One can also check directly on arbitrary coordinates $(a,b,c,d)$ that
+
+$$
+\begin{aligned}
+C(a,b,c,d)&=(a,d,b,c),\\
+D_2(a,b,c,d)&=(-c,b,-d,a),\\
+D_3(a,b,c,d)&=(-d,a,c,-b).
+\end{aligned}
+$$
+
+The legal seed paths are therefore
+
+$$
+\begin{aligned}
+W_+:\quad &(2,4,8,16)\to(2,16,4,8)\\
+&\to(2,8,16,4)\to(2,4,8,16),\\
+W_-:\quad &(2,4,8,16)\to(2,16,4,8)\\
+&\to(-4,16,-8,2)\to(-2,-4,-8,-16).
+\end{aligned}
+$$
+
+Every point has norm $340$. The second-prefix first-coordinate magnitudes are $2,4$, so these vectors are neither equal nor opposite, and their rays differ. Nevertheless every original nonzero integer input $x$ gives endpoint replies $[x],[-x]=[x]$; zero gives $\mathsf z$ for both, and no input is undefined. Thus their all-input ray/zero/undefined replies and lengths agree while their signed totals differ. Complete ray-record recovery of the sign is consistent with this: consecutive quotients carry the actual-letter promise, and the second prefix explicitly supplies information absent from $\rho$ and the length.
+
+A complete record supplies every update position, all prefix values, and the end boundary. The indexed model supplies $n$, the endpoint, and interior reports from the same retained history. No producer for these data is invented, and they are not recovered from endpoints. Any separately specified clock target that varies within an endpoint fiber, such as update count, cannot be recovered from that endpoint channel. Physical timing still needs dynamics and a readout specification; this is no impossibility theorem for arbitrary observers.
+
+Zero always belongs to $D$, and every finite word is legal there with only zero replies. Zero has no ray and does not identify different global partial maps. The empty word has vacuous guards and domain $X$. Negative coordinates, zero coordinates, repeated magnitudes, nonprimitive inputs, and negative nonzero integer multiples obey the uniform guard and scale classification above. All arguments hold directly at every finite length, without a limit. Exact reports, the finite alphabet/group, a common frame and metric, and the same-word history promise are hypotheses of the recovery results; they give no arbitrary-seed, arbitrary rational $\mathrm{SO}(4)$, noise, or unknown-frame guarantee.
+
+The unit-norm $L$ operators preserve $N(gx-gy)=N(x-y)$ exactly and are Euclidean isometries. The losses concern domain, sign, or history information in observations and do not imply universal error amplification by linear operations. This finite argument does not use the Riemann hypothesis or certify its proof. It gives exact native-word semantics and conditional observation bounds, without resolving unrestricted $K$, support, word-length, or termination problems. Full unification and a physical clock construction still require their respective arguments.
