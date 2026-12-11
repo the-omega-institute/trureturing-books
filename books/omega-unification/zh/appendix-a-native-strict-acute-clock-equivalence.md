@@ -847,3 +847,66 @@ $$
 此坐标图在 $k=1$ 仍连续有效，此时 $x=0$、$H_+(1,\theta)=1/[\theta(1-\theta)]-5$，并得到上面证明的等腿单位方程。$H_+>0$ 保证 $u,v>0$，每个满足有序重叠条件的正乘积制备均出现在此图中，包括等腿的两个赋值。由 $y^2,z^2\le1$ 及 $t\ge\beta$ 得 $\theta\in[\beta/(1+\beta),1/(1+\beta)]$。若守卫要求 $p,q\in[\delta,1-\delta]$，则 $\beta\ge\delta^2/2$，这些分母因而一致远离零。在负乘积图中，$4X_0+uv/X_0\le2$ 给出 $uv/2\le X_0\le1/2$，故 $u/2\le R\le1/(2v)$。这些直接坐标图在严格紧重叠守卫内给出有界参数域，且正乘积图同时覆盖等重叠退化。
 
 原符号复演 `native-global-overlap-fibre.py` 与独立扩展复演 `native-global-overlap-fibre-independent-audit/check.py` 均使用 SymPy 精确恒等式并成功退出。它们验证了乘积反解、两支表达式及导数、四次式次数、正乘积分支的通用中点、等腿阈值、比值变换、尺度齐次性、不平衡导数及直接坐标图。上述严格凸性和显式不等式证明相应根数与定义域覆盖。
+
+## 折线路径钟完全相同的正则负乘积纤维折叠
+
+`ARGUED / CERT` 等相邻重叠的负乘积纤维在 $p=q=P=1/3$ 产生一个局部物理歧义。对 $0<P<1/3$，令 $a=P(1-P)/2$，在负乘积分支取 $r=-yz>0$。单位范数条件 $4r+a^2/r=(1-P)^2$ 有两个不同正根
+$$
+r_\pm(P)=\frac{(1-P)\bigl((1-P)\pm\sqrt{(1+P)(1-3P)}\bigr)}8,\qquad r_+r_-=a^2/4.
+$$
+选择制备和后续两个规范顶点
+$$
+Q(P,r)=(w,x,y,z)=\left(\sqrt{P+r},\frac{r+a}{\sqrt r},-\sqrt r,\sqrt r\right),\quad B=(w,z,x,y),\quad C=(w,y,-z,-x).
+$$
+对任一根，平方范数为 $P+2a+4r+a^2/r=1$。三项有符号重叠精确为 $Q\cdot B=B\cdot C=P$ 和 $Q\cdot C=P-2a=P^2$。因此三个重叠均为正，而乘积 $yz$ 为负。两根在 $P_*=1/3$、$r_*=1/18$ 相合，其制备为
+$$
+Q_*=\left(\frac{\sqrt{14}}6,\frac{\sqrt2}2,-\frac{\sqrt2}6,\frac{\sqrt2}6\right).
+$$
+令 $\epsilon=1/3-P>0$，直接展开精确根得到
+$$
+r_\pm=\frac1{18}\pm\frac{\sqrt\epsilon}{6}+\frac\epsilon6\pm\frac{3\epsilon^{3/2}}{16}+O(\epsilon^2),\qquad r_+-r_-=\frac{\sqrt\epsilon}3+O(\epsilon^{3/2}).
+$$
+固定 $P=P_*$ 的光滑制备导数为
+$$
+Q_r(P_*,r_*)=\left(\frac{3\sqrt{14}}{14},-\frac{3\sqrt2}2,-\frac{3\sqrt2}2,\frac{3\sqrt2}2\right),\qquad Q_*\cdot Q_r=0,\qquad \|Q_r\|^2=99/7.
+$$
+记 $Q_\pm=Q(P,r_\pm(P))$。由于 $Q_+-Q_-=Q_r(r_+-r_-)+O(\epsilon)$ 且 $Q_+\cdot Q_-$ 趋于一，射影距离 $d_{\rm proj}(Q_+,Q_-)=\sqrt{1-(Q_+\cdot Q_-)^2}$ 满足
+$$
+\lim_{\epsilon\downarrow0}\frac{d_{\rm proj}(Q_+,Q_-)}{\sqrt\epsilon}=\frac{\sqrt{77}}7,
+\qquad \lim_{\epsilon\downarrow0}\frac{d_{\rm proj}(Q_\pm,Q_*)}{\sqrt\epsilon}=\frac{\sqrt{77}}{14}.
+$$
+这些单位状态满足 $d_{\rm proj}^2=\|Q_+-Q_-\|^2(1+Q_+\cdot Q_-)/2$，由此得到上述度量极限。这给出折叠点处重叠逆映射的平方根敏感性，并为具有相同有符号重叠的两个不同制备给出精确非零几何分离系数。
+
+物理标量配准 $m=(0,1,0,-1)/\sqrt2$ 是 24 种容许射影配准之一。其高度为
+$$
+h_A=h_C=\frac{a}{\sqrt{2r}},\qquad h_B=\sqrt{2r}.
+$$
+在折叠点三个高度均等于 $1/3$。该等高法向弧在重叠 $c$ 下的平方高度振幅为 $2(1/3)^2/(1+c)$。此处最小重叠为直达的 $1/9$，所以三条规定弧上的最大平方高度为 $1/5<1/2$，严格处于实际正则带内部。由连续性，对所有充分小的正 $\epsilon$，两分支的三条弧均保持正则。
+
+两个根上的高度对相互交换。由根积得到 $h_A(r_+)=h_B(r_-)$、$h_B(r_+)=h_A(r_-)$。规定物理弧长 $L(h_1,h_2;c)$ 是两个标量高度和法向重叠的函数，交换端点保持不变。结合 $h_A=h_C$、$p=q=P$，每个分支内部两条腿长度相等，且与另一分支对应的腿长也完全相等。沿用已建立的实际弧体超静态钟协议，取共同固定实际速度 $v_0\in(0,1)$ 并令光速为一。长度 $L$ 的腿对应坐标时间 $L/v_0$ 及固有时间 $L\sqrt{1-v_0^2}/v_0$。故两个折线制备在对应站点 $B,C$ 的坐标时间和固有时间表均完全相同。两条腿的重置对数钟读数都精确为 $-\log P$，直达法向钟读数为 $-\log(P^2)$。这些等式描述两个不同几何制备的对应站点处经校准钟读数相等。[实际弧体钟协议](appendix-a-arc-body-transport.md)
+
+经校准的实际直达长度测量可以区分这对局部制备。对重叠 $d=P^2$ 的等高直达弧，记平方标量高度振幅 $J=2h_A^2/(1+d)$，其分支值为
+$$
+J_+=\frac{4r_-}{1+P^2},\qquad J_-=\frac{4r_+}{1+P^2},\qquad J_- -J_+=\frac65\sqrt\epsilon+O(\epsilon^{3/2}).
+$$
+折叠点处 $J=1/5$。令 $\phi=\arccos d$，采用对称法向角参数 $t\in[-\phi/2,\phi/2]$。径向变量为 $r_n=1-J\cos^2t$，由正则带证明中的速度恒等式得 $V^2=1/2-(1-J)g^2(r_n)$，其中 $g^2(r)=(\sqrt r/\sqrt2-1/4)/r^2$。固定 $d$ 求导得到
+$$
+\partial_J L_{\mathrm{dir}}(J,d)=\int_{-\phi/2}^{\phi/2}\frac{g^2(r_n)+(1-J)(g^2)'(r_n)\cos^2t}{2\sqrt{1/2-(1-J)g^2(r_n)}}\,dt,\qquad (g^2)'(r)=\frac{1/2-3\sqrt r/(2\sqrt2)}{r^3}.
+$$
+向外舍入区间复演利用对称性，对 $0\le z\le1$ 取 $t=\phi z/2$，被积函数乘 $\phi$。4096 个有理 $z$ 积分盒各自包络其全部贡献。在折叠点和整个矩形 $|J-1/5|,|d-1/9|\le1/100000$ 上，每个盒均验证 $r_n>1/2$ 及正速度。由此证明可微性与统一严格负的导数区间。特别地，复演和独立端点检查将折叠点导数包络于 $(-0.00472,-0.00405)$，矩形导数包络于 $(-0.005,-0.00376)$。因此对充分小的正 $\epsilon$ 有 $L_{\mathrm{dir},+}(P)>L_{\mathrm{dir},-}(P)$。由中值定理和连续性，
+$$
+\lim_{\epsilon\downarrow0}\frac{L_{\mathrm{dir},+}-L_{\mathrm{dir},-}}{\sqrt\epsilon}=-\frac65\partial_J L_{\mathrm{dir}}(1/5,1/9)\in(0.00486,0.00566).
+$$
+在固定共同速度下，该严格大小关系也适用于直达坐标时间和固有时间。几何分离以及直达长度分离均为平方根阶。严格等腿阻碍已有每个分支的折线长度超过其自身直达长度的结论。此处新增两个折线制备的站点钟精确相等，以及利用实际直达弧钟区分它们的结论。
+
+两个源程序 `native-global-overlap-fold-conditioning.py` 和 `native-global-overlap-fold-clock-derivative.py` 均已成功独立复演。补充精确符号检查验证了全部代数根上的三项重叠、单位范数恒等式、配准高度、根积、两个级数以及速度求导恒等式。度量及钟的结论使用有符号法向顶点、物理标量配准和共同速度超静态观测模型。
+
+原生线相机也以精确领先系数区分这对折线制备。在已校准的规范四元数坐标中令
+$$
+R=\operatorname{Im}(\bar Q_*Q_r)=\left(-\frac{5\sqrt7}7,\ 2-\frac{3\sqrt7}7,\ 2+\frac{3\sqrt7}7\right),\qquad |R|^2=99/7.
+$$
+因为 $Q_*\cdot Q_r=0$，相对四元数 $\bar Q_-Q_+$ 的虚部为 $R\sqrt\epsilon/3+O(\epsilon)$。对经校准的原生 $j$ 探针，在保留的实验坐标系中定义线投影矩阵 $P_j(Q)=(Qj\bar Q)(Qj\bar Q)^{\mathsf T}$。若 $v$ 为相对单位四元数的虚部，令 $\delta=|v|^2-(v\cdot j)^2$。Rodrigues 公式给出线重叠 $1-2\delta$ 及精确 Frobenius 投影差平方 $8\delta(1-\delta)$。因此
+$$
+\lim_{\epsilon\downarrow0}\frac{\|P_j(Q_+)-P_j(Q_-)\|_F}{\sqrt\epsilon}=\sqrt{\frac{8(62+12\sqrt7)}{63}}>0.
+$$
+共同已知的四元数坐标系左侧配准通过正交共轭保持该矩阵距离。所以尽管两个制备的重叠读数和折线站点钟精确相等，经校准的原生坐标系观测仍以平方根阶将它们区分。扩展符号复演精确验证了相对切向量及相机分离系数的平方。
