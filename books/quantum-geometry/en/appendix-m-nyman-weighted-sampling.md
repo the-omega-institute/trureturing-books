@@ -314,6 +314,38 @@ At $c=0$, homogeneity reduces the Hessian to its values on $v=1$ multiplied by $
 The full proof is checked by the Lean kernel.
 :::
 
+#### Fifth-root shifts for a weak anchor weight
+
+::: {.theorem #thm-app-m-nyman-weak-anchor-curvature-limit title="Weak anchor-weight asymptotics for curvature and the minimizing depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit"}
+Fix the outer weight $\gamma>0$ and set the inner weight $\beta=0$. For each fixed $\alpha>0$, let $L(\alpha)$ be the least Euclidean unit-direction Hessian of
+$$
+G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})+\frac{\gamma}{v^2(v-u)}
+\quad\text{on }0<u<v\le1.
+$$
+The minimum is positive and attained, and every minimizing depth pair has $v=1$. The optimal convexity modulus $m(c)$ of the physical cost satisfies $c^5m(c)\to L(\alpha)$ as $c\downarrow0$ at fixed weights.
+
+Write $\alpha=\gamma\varepsilon$, $s=\varepsilon^{1/5}$ and $k=(\sqrt{41}-5)/4$. Put
+$$
+A=\frac{6-20k+20k^2}{1+k^2},\qquad
+B=\frac{6}{1+k^2},\qquad r_*=(4B/A)^{1/5}.
+$$
+As $\varepsilon\downarrow0$,
+$$
+\frac{L(\gamma\varepsilon)/\gamma-(7-\sqrt{41})}{s}\longrightarrow\frac54Ar_*.
+$$
+Every selection of minimizing depths satisfies $u/s\to r_*$. There is a constant $C>0$ common to all attaining selections such that eventually $|y-kx|\le Cs$ for the attaining Euclidean unit direction $(x,y)$.
+:::
+
+::: proof
+With both weights positive, the fixed-weight curvature result gives attainment on $v=1$ and the small-cap limit. On that edge, with the anchor term absent, the outer Hessian divided by $\gamma$ has its boundary minimum at $u=0$ with least eigenspace spanned by $(1,k)$. A trial in that direction at $u=r_*s$ gives excess curvature of order $s$. For an actual minimizing unit direction $(x,y)$, the outer excess bounds $u$ and $(y-kx)^2$. The direction then has $x^2$ bounded below by a positive constant. The anchor Hessian in the same direction bounds the rescaled depth $r=u/s$ away from zero.
+
+On the resulting compact interval of positive $r$, the normalized difference from the pure outer boundary form has a continuous extension to $s=0$. The squares and product of the minimizing direction coordinates converge to those of the normalized vector parallel to $(1,k)$. The limiting correction there is $Ar+B/r^4$. The nonnegative boundary excess and the fixed-direction trial bound the rescaled minimum from below and above. The excess of the profile controls squared distance to its unique minimizer $r_*$.
+
+At the actual minimizing depth $u$, use the unit boundary eigenvector as a trial at the same depth. Write $z=y-kx$. The difference of the boundary quadratic forms is $(5+\sqrt{41})z^2$. The normalized correction depends linearly on the directional moments $x^2,xy,y^2$. Each moment differs from its eigenvector value by a factor of $z$ times a bounded function on the unit circle. The correction coefficients are bounded on the compact interval for $r$, so the same-depth comparison gives $(5+\sqrt{41})z^2\le Ms|z|$ with $M$ common to all minimizers. This yields the linear directional bound. The cap tends to zero at fixed weights before $\alpha/\gamma$ tends to zero.
+
+The full proof is checked by the Lean kernel.
+:::
+
 #### Fourth-root shifts for a weak outer weight
 
 ::: {.theorem #thm-app-m-nyman-weak-outer-curvature-limit title="Weak outer-weight asymptotics for curvature and the minimizing gap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit"}
@@ -337,6 +369,27 @@ Set $r=(1-u)/s$. Applying both floors at the same depth and in the same directio
 
 The full proof is checked by the Lean kernel.
 :::
+
+The fourth-root law also applies when the inner and outer terms share a small total weight. Fix $\alpha>0$, write $\beta=\alpha\varepsilon t(\varepsilon)$ and $\gamma=\alpha\varepsilon(1-t(\varepsilon))$, and assume $0\le t(\varepsilon)\le1$ for all sufficiently small $\varepsilon>0$. The share may vary without a limit. With $s=\varepsilon^{1/4}$, every minimizing depth satisfies $v=1$ and $(1-u)/s\to r_*$. The least directional curvature $L$ still satisfies $(L/\alpha-4)/s\to(40/3)r_*$.
+
+Indeed, on $0<u<v\le1$ the limiting inner term splits exactly:
+
+$$
+\frac1{u^2(v-u)}
+=\frac1{u^2v}+\frac1{uv^2}+\frac1{v^2(v-u)}.
+$$
+
+The equality holds along a short line through each legal depth in every direction, including at $v=1$, because the identity only requires $0<u<v$. The limiting directional Hessians therefore agree for weights $(\alpha,\beta,\gamma)$ and $(\alpha+\beta,0,\beta+\gamma)$. After removing the positive factor $\alpha+\beta$, the effective ratio in [@thm-app-m-nyman-weak-outer-curvature-limit] is $\eta=\varepsilon/(1+\varepsilon t(\varepsilon))$. We have $\eta^{1/4}/s\to1$ and $\varepsilon t(\varepsilon)/s\to0$. If $J(\eta)$ is the least Hessian at effective anchor weight one, then
+
+$$
+\frac{L/\alpha-4}{s}=
+\frac{J(\eta)-4}{\eta^{1/4}}\frac{\eta^{1/4}}{s}
++\frac{\varepsilon t(\varepsilon)}{s}J(\eta).
+$$
+
+The depth limit from the weak outer-weight law is uniform over attaining pairs. If uniformity failed, one could choose an offending minimizing pair at each offending ratio and any minimizing pair elsewhere, contradicting the law for that selection. This permits substitution of $\eta$ even when several values of $\varepsilon$ give the same ratio.
+
+For each fixed original weight triple, the physical small-cap limit is the common least Hessian, by the fixed positive inner-weight result when $\beta>0$ and the weak outer-weight theorem's fixed-weight conclusion when $\beta=0$. The identity concerns the limiting cost. A simultaneous cap-and-weight limit needs an additional estimate for the finite-cap Hessian.
 
 ### Only the anchor reading has uncertainty
 

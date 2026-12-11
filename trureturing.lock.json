@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8f0f5084ec42b46bca1ebb17b4b60b2c41d28024",
-  "pinned_at": "2026-12-11T10:38:12Z",
+  "commit": "47cd840f4ee9b35d4f025fcffc2dfb721bb27d11",
+  "pinned_at": "2026-12-11T14:07:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2402,9 +2402,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureOuterCurvatureLimit.pure_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:3238e1cf0e9ba0b4b0b170cb01e55b25fc729b2f72ee1900b83263b199358baf",
+      "statement_id": "sha256:2fe4cee302c60f02e4092d6f504fe6fd18593ad3a26cb0964549d12d2b102aa0",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeakAnchorCurvatureLimit.weak_anchor_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:e8ad9338527f8a6810db67d57cf2119d280489003c68002ae9d9585f3e5cd85b",
+      "line": 754,
+      "signature": "theorem weak_anchor_curvature_limit : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit",
@@ -19141,6 +19154,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDevelopingSheetCount.necessary_single_valued_cover_degree": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDevelopingSheetCount",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.MinimumDevelopingSheetCount.necessary_single_valued_cover_degree",
+      "kind": "theorem",
+      "statement_id": "sha256:601793a52a69d5ff68ddd1cce40d38e1e9649bc88a405253e2be14c31d68cdaf",
+      "line": 34,
+      "signature": "theorem necessary_single_valued_cover_degree {n : ℕ} (liftEnd : ClosedReferenceWalk → Fin n) (singleValued : ∀ ⦃a b : ClosedReferenceWalk⦄, liftEnd a = liftEnd b → ∀ v : Vertex, referenceWalk a.val v = referenceWalk b.val v) : 24 ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry.full_lift_link_cycle": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OctantGeometry.full_lift_link_cycle",
@@ -19418,8 +19444,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.base_link_order_two",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 271,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 272,
       "signature": "theorem base_link_order_two (v : Vertex) (s : Signs) : let start",
       "axioms": [
         "Classical.choice",
@@ -19431,8 +19457,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.card_evenFrame",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 220,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 221,
       "signature": "theorem card_evenFrame : Fintype.card EvenFrame = 24",
       "axioms": [
         "Classical.choice",
@@ -19444,7 +19470,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.closed_frames_iff_even",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
       "line": 161,
       "signature": "theorem closed_frames_iff_even (p : Equiv.Perm Corner) (t : Signs) : (∃ path : List Edge, ∀ s, baseFollow 0 s path = some (0,signedPerm p t s)) ↔ parity t = false",
       "axioms": [
@@ -19457,8 +19483,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.tetrahedralEquiv_compose",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 235,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 236,
       "signature": "theorem tetrahedralEquiv_compose (first next : EvenFrame) : tetrahedralEquiv (compose first next) = (tetrahedralEquiv first).trans (tetrahedralEquiv next)",
       "axioms": [
         "Classical.choice",
@@ -33126,6 +33152,19 @@
       "line": 311,
       "signature": "theorem traceNorm_eq_of_hilbertBasis {T : H →L[ℂ] H} (h : IsTraceClass T) {w : Set H} (b : HilbertBasis w ℂ H) : traceNorm T h = ∑' i, (⟪b i, CFC.abs T (b i)⟫_ℂ).re"
     },
+    "D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation": {
+      "module": "D5/S3/Quantum/Analysis/TraceClass/Dilation",
+      "name": "D5.S3.Quantum.Analysis.TraceClass.Dilation.traceClass_dilation",
+      "kind": "theorem",
+      "statement_id": "sha256:db6f283f72cf8fac8cff3c53fad62081e81050a7f067e0279664b3049ebc2377",
+      "line": 57,
+      "signature": "theorem traceClass_dilation {Y : H →L[ℂ] H} (hY : IsTraceClass Y) : ∃ hD : IsTraceClass (dilation Y), traceNorm (dilation Y) hD = 2 * traceNorm Y hY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/TraceClass/FinitePinching.norm_sum_compress_eq_and_le": {
       "module": "D5/S3/Quantum/Analysis/TraceClass/FinitePinching",
       "name": "TraceClassCompression.norm_sum_compress_eq_and_le",
@@ -42411,8 +42450,8 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.amplitude_damping_chord_iff",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 387,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 388,
       "signature": "theorem amplitude_damping_chord_iff (a d c t D : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c) : (∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ pairAverageExcitation r s ≤ (1 - c) / 2 ∧ axialHalfChord r s = t ∧ traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = D) ↔ 0 ≤ d ∧ d ^ 2 + c ^ 2 ≤ 1 ∧ 0 ≤ t ∧ t ≤ axialLimit d c ∧ D = chordOutput a d t",
       "axioms": [
         "Classical.choice",
@@ -42424,8 +42463,8 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.amplitude_damping_distance_interval",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 518,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 520,
       "signature": "theorem amplitude_damping_distance_interval (a d c D : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c) : ((∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ pairAverageExcitation r s ≤ (1 - c) / 2 ∧ traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = D) ↔ 0 ≤ d ∧ d ^ 2 + c ^ 2 ≤ 1 ∧ chordOutput a d (axialLimit d c) ≤ D ∧ D ≤ Real.sqrt a * d) ∧ (0 < a → a < 1 → ∀ r s : DensityState (Fin 2), traceDistance r s = d → pairAverageExcitation r s ≤ (1 - c) / 2 → let out",
       "axioms": [
         "Classical.choice",
@@ -42437,9 +42476,48 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.traceDistance_dampedState",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 363,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 364,
       "signature": "theorem traceDistance_dampedState (a : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (r s : DensityState (Fin 2)) : traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = chordOutput a (traceDistance r s) (axialHalfChord r s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_chord_iff": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingIndividualCaps.amplitude_damping_individual_chord_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4f9e3b3a1dd0fb97265cc2b2ebc6f437ade392ffaef31d8d9d291f052b4ae6a0",
+      "line": 402,
+      "signature": "theorem amplitude_damping_individual_chord_iff (a d c₁ c₂ t D : ℝ) (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hc₁' : c₁ ≤ 1) (hc₂' : c₂ ≤ 1) : (∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ Prepared c₁ c₂ r s ∧ axialHalfChord r s = t ∧ traceDistance (dampedState a ha₀ ha₁ r) (dampedState a ha₀ ha₁ s) = D) ↔ Feasible c₁ c₂ d ∧ lowerTilt c₁ c₂ d ≤ t ∧ t ≤ upperTilt c₁ c₂ d ∧ D = chordOutput a d t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_distance_interval": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingIndividualCaps.amplitude_damping_individual_distance_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:4f9e3b3a1dd0fb97265cc2b2ebc6f437ade392ffaef31d8d9d291f052b4ae6a0",
+      "line": 463,
+      "signature": "theorem amplitude_damping_individual_distance_interval (a d c₁ c₂ D : ℝ) (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) (hc₁' : c₁ ≤ 1) (hc₂' : c₂ ≤ 1) : ((∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ Prepared c₁ c₂ r s ∧ traceDistance (dampedState a ha₀ ha₁ r) (dampedState a ha₀ ha₁ s) = D) ↔ Feasible c₁ c₂ d ∧ chordOutput a d (upperTilt c₁ c₂ d) ≤ D ∧ D ≤ chordOutput a d (lowerTilt c₁ c₂ d)) ∧ (∀ r s : DensityState (Fin 2), traceDistance r s = d → Prepared c₁ c₂ r s → let out",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_joint_iff": {
+      "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps",
+      "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingIndividualCaps.amplitude_damping_individual_joint_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4f9e3b3a1dd0fb97265cc2b2ebc6f437ade392ffaef31d8d9d291f052b4ae6a0",
+      "line": 103,
+      "signature": "theorem amplitude_damping_individual_joint_iff (a d c₁ c₂ t D : ℝ) (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) : (∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ Prepared c₁ c₂ r s ∧ axialHalfChord r s = t ∧ traceDistance (dampedState a ha₀ ha₁ r) (dampedState a ha₀ ha₁ s) = D) ↔ 0 ≤ d ∧ d ≤ 1 ∧ 0 ≤ t ∧ t ≤ d ∧ max (max c₁ c₂ - t) (min c₁ c₂ + t) ≤ 1 - t ∧ (t ≤ d ^ 2 → d ^ 2 * max (max c₁ c₂ - t) (min c₁ c₂ + t) ^ 2 ≤ (1 - d ^ 2) * (d ^ 2 - t ^ 2)) ∧ D = chordOutput a d t",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42533,6 +42611,19 @@
       "statement_id": "sha256:544bab1da74377d730da774b8a4e819c2ae05ed8bd08302690f80efa5203f0e1",
       "line": 61,
       "signature": "theorem cyclic_power_contraction (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) : ∃ N : ℕ, 1 ≤ N ∧ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ‖cyclicStep U v ^ N‖ ≤ q"
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredFiniteDeadline.survival_zero_iff_phased_cycle": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredFiniteDeadline",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredFiniteDeadline.survival_zero_iff_phased_cycle",
+      "kind": "theorem",
+      "statement_id": "sha256:0578db1f6e49a8eeed9e0f2195a6bb6c85cbcd0386dec5858a30a85ff2af7032",
+      "line": 31,
+      "signature": "theorem survival_zero_iff_phased_cycle [FiniteDimensional ℂ E] (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) (N : ℕ) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn.realize_vanishing_overlaps": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn",

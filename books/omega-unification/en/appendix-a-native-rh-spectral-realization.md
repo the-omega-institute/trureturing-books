@@ -98,6 +98,146 @@ $$
 $$
 The supremum limit again uses the sharp entropy inequality and the equal pair $t=s=h$. The absolute overlap correction has linear short-scale order, whereas the angle normalization divides by the shrinking adjacent residual norms. These results compare the full RH spectral Gram translation orbit with canonical compositional overlap data. A map to a specific mounted finite-dimensional physical path would require an additional realization or calibration theorem.
 
+### Sharp physical-length distance to a right join on the reflection waist
+
+Use RH and the complete corrected kernel $K$ above, with $M=K(0)$. For short positive $t,s$ let $p=K(t)/M,\ q=K(s)/M,\ d=K(t+s)/M$, and put $(\alpha,\beta,\gamma)=(\arccos p,\arccos q,\arccos d)$. Strict decrease of $K$ gives $0<\alpha,\beta<\gamma$, and the cusp calculation gives $d>pq$. The real Gram matrix of the three spectral stations is positive definite because the residual correlation $C(t,s)=(d-pq)/\sqrt{(1-p^2)(1-q^2)}$ tends uniformly to zero. Realize this Gram matrix by three imaginary unit normals at height zero. The minor normal arcs stay on the reflection waist, where actual length equals normal angle times the waist speed $\rho_0=1/\sqrt2-1/2$.
+
+Measure the discrepancy by the largest change among the three actual lengths of the two folded legs and the direct leg, with all endpoint heights fixed at zero. Its exact minimum over acute right joins is $\rho_0 e(t,s)$, where $e$ is the unique small positive solution of
+$$
+\cos(\gamma+e)=\cos(\alpha-e)\cos(\beta-e).
+$$
+To verify this, let $f(x)=\cos(\gamma+x)-\cos(\alpha-x)\cos(\beta-x)$. It starts at $\Delta=d-pq>0$, and $f'(x)=-\sin(\gamma+x)-\sin(\alpha+\beta-2x)<0$ for $0\le x\le\min(\alpha,\beta)$ on a sufficiently short interval square. At $x=\min(\alpha,\beta)$ the other folded angle is $|\alpha-\beta|$, which is less than $\gamma+x$, so $f(x)<0$. Every acute candidate at maximum angle change $x<e$ has direct cosine at least $\cos(\gamma+x)$ and folded cosine product at most $\cos(\alpha-x)\cos(\beta-x)$. These bounds rule out a right join. At $x=e$ all three extreme angles are admissible. Their cosine product rule gives a Gram realization by three waist normals with orthogonal residual directions, so the bound is attained. All three monotone cosine bounds must be saturated, which makes the minimizing angle triple unique.
+
+Write $\Sigma=\alpha+\beta+\gamma$. The uniform short-interval estimate $C(t,s)=o(1)$ gives $\Delta=o(\alpha\beta)$, hence $2\Delta/\Sigma=o(\min(\alpha,\beta))$. On $0\le x\le2\Delta/\Sigma$, the two sine terms in $f'(x)$ have sum $(1+o(1))\Sigma$ uniformly. This interval brackets the root, and integration yields $e=(1+o(1))\Delta/\Sigma$. The cusp equivalents give $\alpha^2\sim t\log(1/t)/M$ and $\beta^2\sim s\log(1/s)/M$. Also $\gamma^2\sim\alpha^2+\beta^2$ uniformly, by $1-d=(1-p)+(1-q)-(1-p)(1-q)-\Delta$.
+
+For a positive interval bound $H\downarrow0$, use $\Delta\sim E(t,s)/M$ and $E(t,s)\le(\log2)\sqrt{ts}$. The resulting upper bound on $e$ is
+$$
+(1+o(1))\frac{\log2}{\sqrt{M\log(1/H)}}
+\frac{\sqrt{ts}}{\sqrt t+\sqrt s+\sqrt{t+s}},
+\qquad 0<t,s\le H .
+$$
+The last factor increases in each argument since its reciprocal is $1/\sqrt t+1/\sqrt s+\sqrt{1/t+1/s}$. Both the entropy bound and the angle equivalents give matching limits at $t=s=H$. Therefore the optimal waist discrepancy satisfies
+$$
+\lim_{H\downarrow0}\sqrt{\frac{\log(1/H)}{H}}\,
+\sup_{0<t,s\le H}\rho_0e(t,s)
+=\frac{\rho_0\log 2}{(2+\sqrt2)\sqrt M}.
+$$
+This concerns the continuous inverse-Gauss realization at fixed waist heights and the maximum norm on all three physical length measurements.
+
+### Hopf readout at the closest waist right join
+
+Choose positive imaginary orientation for both the spectral triple and its closest right join. The signed volumes are $D=\sin\alpha\sin\beta\sqrt{1-C(t,s)^2}$ and $D_*=\sin(\alpha-e)\sin(\beta-e)$. Removing the square root in $D$ changes the volume by $O(\Delta C)=o(\Delta)$ uniformly. The product-to-sum identity gives
+$$
+\sin\alpha\sin\beta-\sin(\alpha-e)\sin(\beta-e)
+=\frac{\cos(\alpha+\beta-2e)-\cos(\alpha+\beta)}{2}
+=(1+o(1))e(\alpha+\beta).
+$$
+Since $(\alpha+\beta)/\Sigma$ is bounded below, $D-D_*=(1+o(1))\Delta(\alpha+\beta)/\Sigma$ uniformly.
+
+Use the calibrated three-ray port at phase $\pi/2$ with unit visibility, taking the waist normals as Bloch vectors. In the folded-arm convention the centered port probability is $D/(8|\mathcal B|)$, where $\mathcal B$ is the cyclic product. Its modulus is $\sqrt{(1+p)(1+q)(1+d)/8}$ and tends to one. The change in each overlap at the closest right join is $O(\Sigma e)=O(\Delta)$. Thus the denominator changes by $O(\Delta)$, which contributes $o(\Delta)$ to the probability because the volumes tend to zero. [Calibrated three-ray port](appendix-a-two-shape-tangent-clocks.md#ou-native-bargmann-ported-octant)
+
+If $P$ and $P_*$ denote the two probabilities, this proves
+$$
+P-P_*=(1+o(1))\frac{\Delta(\alpha+\beta)}{8\Sigma},
+\qquad
+\lim_{H\downarrow0}\frac1H\sup_{0<t,s\le H}(P-P_*)
+=\frac{\log2}{4(2+\sqrt2)M}.
+$$
+For the limit, use $\gamma\sim\sqrt{\alpha^2+\beta^2}$ and $\sqrt{\alpha^2+\beta^2}\ge(\alpha+\beta)/\sqrt2$ with the entropy bound. The equal pair $t=s=H$ attains the limiting constant.
+
+### The physical-length distance at prescribed regular heights
+
+`ARGUED` Use the complete RH spectral overlaps $p,q,d$ and set $(\alpha,\beta,\gamma)=(\arccos p,\arccos q,\arccos d)$. Let $(a,b,c)$ be the prescribed scalar heights at the three stations in a fixed compact part of the regular belt. Write
+$$
+\Delta=d-pq,\qquad \kappa=\frac{\Delta}{\sin\alpha\sin\beta},\qquad
+r=1-b^2,\qquad u=\frac{a-pb}{\sin\alpha},\qquad v=\frac{c-qb}{\sin\beta}.
+$$
+The spectral triangle is realizable at these heights exactly when
+$$
+u^2-2\kappa uv+v^2\le r(1-\kappa^2).
+$$
+Indeed the unit residuals of the two endpoints relative to the middle normal have inner product $\kappa$. Their Gram matrix is $\bigl(\begin{smallmatrix}1&\kappa\\\kappa&1\end{smallmatrix}\bigr)$ and their scalar heights are $u,v$. The required squared projection of the height axis onto their span is $(u^2-2\kappa uv+v^2)/(1-\kappa^2)$. The middle normal adds $b^2$ to this squared projection. Any projection norm at most one can be completed by the fourth normal coordinate. For a right join the residuals are orthogonal and the condition at the new overlaps is $u'^2+v'^2\le r$.
+
+Put $Q=u^2+v^2$, $S=u^2/\alpha+v^2/\beta$, and define
+$$
+B=\frac{\Delta}{\alpha+\beta+\gamma},\qquad
+R=\frac{(Q-r)_+}{S},\qquad U=\max(B,R),
+$$
+with $R=0$ if $S=0$. Let $E$ be the smallest maximum change in the three physical arc lengths over regular acute right joins with the same heights. Uniformly over realizable heights in the compact belt and arbitrarily unequal short positive spectral intervals, $E\asymp U$. The first term can also be calculated from a linear program. For the three ordered height pairs $(h_i,k_i)=(a,b),(b,c),(a,c)$ and angles $\theta_i=\alpha,\beta,\gamma$, set
+$$
+\rho_b=\frac1{\sqrt2}-\frac1{2\sqrt r},\qquad
+g_i=\frac{\rho_b^2}
+{\sqrt{\rho_b^2+(1/2-\rho_b^2)(k_i-h_i)^2/(r\theta_i^2)}} .
+$$
+Then $E=E_{\rm lin}+o(U)$ uniformly, where $E_{\rm lin}$ is the minimum over angle corrections $x,y$ of
+$$
+\max\left\{g_1|x|,\ g_2|y|,\
+g_3\frac{|\Delta+q\sin\alpha\,x+p\sin\beta\,y|}{\sin\gamma}\right\},
+\qquad \frac{2u^2x}{\alpha}+\frac{2v^2y}{\beta}\ge Q-r .
+$$
+
+The cusp estimates give $\kappa=o(1)$, $\gamma\sim\sqrt{\alpha^2+\beta^2}$, and $B=o(\min(\alpha,\beta))$ uniformly. The additional bound $\Delta<\min(1-p,1-q)$ implies $\kappa=O(\min(\alpha,\beta)/\max(\alpha,\beta))$. Spectral feasibility gives $(Q-r)_+\le 2\kappa|uv|$. By $2|uv|\le S\sqrt{\alpha\beta}$, we obtain $R\le\kappa\sqrt{\alpha\beta}=o(\min(\alpha,\beta))$. Thus any perturbation of size $O(U)$ is small even relative to the shorter angle.
+
+For such perturbations the residual of the first leg transforms exactly by
+$$
+u(\alpha+x)=u\frac{\sin\alpha}{\sin(\alpha+x)}
++b\frac{\cos\alpha-\cos(\alpha+x)}{\sin(\alpha+x)}.
+$$
+The corresponding formula for $v$ uses $\beta+y$. The first ratio is $1-x/\alpha+o(|x|/\alpha)$ uniformly and the second term is $O(|x|)$. It follows that the change in $Q$ is
+$$
+Q'-Q=-2u^2x/\alpha-2v^2y/\beta+o(US)+O(U).
+$$
+All implicit constants depend only on the compact belt and the bound on the perturbation relative to $U$. The direct right-join angle has correction $(\Delta+q\sin\alpha\,x+p\sin\beta\,y)/\sin\gamma+o(U)$. This follows by expanding $\cos(\alpha+x)\cos(\beta+y)$ about $pq$, and then the inverse cosine about $d$. The remainders are $O(U^2/\sin\gamma)=o(U)$ because the direct angular change is $O(U)$, $\gamma\asymp \alpha+\beta$, and $U=o(\min(\alpha,\beta))$.
+
+For a leg with fixed endpoint heights $h,k$ and opening angle $\theta$, use normalized parameter $z\in[0,1]$ on its minor arc. Its height profile from great-circle interpolation is $(h\sin((1-z)\theta)+k\sin(z\theta))/\sin\theta$. Uniformly on a short arc this is $(1-z)h+zk+O(\theta^2)$, and its derivative in normal-angle time is $(k-h)/\theta+O(\theta)$. At fixed endpoints, $\partial_\theta h(z)=O(\theta)$ and $\theta\partial_\theta\dot h=-(k-h)/\theta+O(\theta)$. In the physical speed formula
+$$
+V^2=\rho(1-h^2)^2+\bigl(1/2-\rho(1-h^2)^2\bigr)\frac{\dot h^2}{1-h^2}
+$$
+the speed is bounded away from zero on the compact belt. Differentiating $\theta\int_0^1 V\,dz$ at fixed endpoints, the quadratic term in the leading slope cancels between $V$ and $\theta\partial_\theta V$. This gives $dL_i/d\theta_i=g_i+o(1)$ uniformly across $O(U)$ neighborhoods of the original angles. The height differences are $O(\alpha+\beta+\gamma)$ by the normal chord bound. All short candidate arcs stay in a slightly larger compact belt by $|\dot h|\le1$.
+
+If $Q\le r$, retaining both folded overlaps and changing only the direct angle costs $O(B)$. If $Q>r$, increasing both folded angles by $R$ lowers $Q$ by $(2+o(1))RS$ because $S\ge r/\max(\alpha,\beta)$. It gives a feasible right join at cost $O(U)$. Conversely, a candidate of physical cost $e=O(U)$ has small angles. Its initial normal-angle segment remains in a compact belt, with speed bounded below, for a fixed angular distance or until the segment ends. Thus its length tending to zero forces its angle to tend to zero. The positive compact-belt slope of length in angle then makes all its angular perturbations $O(e)$. The cosine product condition requires $\Delta\lesssim e(\alpha+\beta+\gamma)$. The exact residual identity gives $|Q'-Q|=O(eS+e)$ by applying its expansion with the actual perturbation bound $O(e)$. When $Q>r$ we have $S\gtrsim1/\max(\alpha,\beta)$, so feasibility requires $Q-r\lesssim eS$. Taking the minimum proves $E\asymp U$.
+
+The linear program has an $O(U)$ candidate by the same positive correction $(R,R)$ when $Q>r$, or $(0,0)$ otherwise. For an $O(U)$ candidate in either problem, the discrepancy between the exact and linearized rank conditions is $o(US)+O(U)$. If $Q\ge r/2$, then $S\gtrsim1/\max(\alpha,\beta)$ and increasing both angles by $o(U)$ absorbs this discrepancy in either direction. If $Q<r/2$, both conditions have slack because $US=o(1)$. In both cases the resulting change of the physical objective is $o(U)$. This proves the uniform formula for $E_{\rm lin}$. With a fixed positive gap $r-Q$, the half-plane is inactive and the three extremal length changes have signs $(-,-,+)$. In that case the formula reduces to
+$$
+E\sim\frac{\Delta}
+{\sin\gamma/g_3+q\sin\alpha/g_1+p\sin\beta/g_2}.
+$$
+
+The second scale can dominate by an unbounded factor. Along short interval pairs with $\alpha/\beta=\xi\to0$, put $U_1=\sqrt\xi$, $U_2=\sqrt{1-\xi}$ and $F=1+\kappa U_1U_2$. Prescribe $b=0$, $a=\sqrt F\,U_1\sin\alpha$, and $c=\sqrt F\,U_2\sin\beta$. These heights tend to zero. For small $\xi$, $F(1-2\kappa U_1U_2)<1-\kappa^2$ because $\kappa=O(\xi)$ and $U_1U_2\sim\sqrt\xi$. Thus the spectral configuration has full imaginary rank. We have $Q=F$ and $S=F(2-\xi)/\beta$, so $R\sim\kappa\sqrt{\alpha\beta}/2$ while $B\sim\kappa\alpha/2$.
+
+### The exact transition for equal intervals
+
+Take $t=s$, $\alpha=\beta=\theta$, and prescribe $b=0$, $a=c=\sin\theta\sqrt{(1+\lambda\kappa)/2}$ for bounded $\lambda\le1$. This spectral triple is feasible, with full imaginary rank when $\lambda<1$. Set $G(x)=\arccos(\cos^2 x)$. Write $A(x)$ for the physical length at heights $(0,a)$ and opening angle $x$, and $J(y)$ for the length at heights $(a,a)$ and opening angle $y$. Let $x_*\in(G^{-1}(\gamma),\theta)$ be the unique solution of
+$$
+A(\theta)-A(x_*)=J(G(x_*))-J(\gamma).
+$$
+At the lower interval endpoint the right side is zero, and at the upper endpoint the left side is zero. Both length functions increase strictly. Near this interval the pair angles are feasible since $G^{-1}(\gamma)\sim\theta$ exceeds $\arcsin a\sim\theta/\sqrt2$. An error below the balanced value at $x_*$ would force both folded angles above $x_*$ and the direct angle below $G(x_*)$. This contradicts the direct cosine product. Thus $x_*$ gives the unique minimizing angle triple whenever the balanced configuration is feasible.
+
+Let $x_{\min}=\arcsin\sqrt{2a^2}$. For any acute right join at these heights, the folded angles $x,y$ satisfy $a^2/\sin^2x+a^2/\sin^2y\le1$. With $X=\sin^2x$ and $Y=\sin^2y$, this implies $X+Y\ge4a^2$ and $(1-X)(1-Y)\le(1-2a^2)^2$. Hence the minimum feasible direct angle is $G(x_{\min})$, attained only at $x=y=x_{\min}$. If $x_*<x_{\min}\le\theta$, the direct increase at $x_{\min}$ exceeds the folded decrease by monotonicity and the defining balance at $x_*$. If $x_{\min}>\theta$, the direct increase starts positive at $\theta$ and its derivative in the balanced angle tends to $\sqrt2\,\rho_0$, where $\rho_0=1/\sqrt2-1/2$. The derivative of the folded increase tends to
+$$
+g_0=\frac{\rho_0^2}{\sqrt{(\rho_0^2+1/2)/2}}<\rho_0 .
+$$
+The direct increase therefore also dominates in this case. In every case the exact optimizing folded angle is $x_{\rm opt}=\max(x_*,x_{\min})$ on both legs, and $E=J(G(x_{\rm opt}))-J(\gamma)$.
+
+The expansion $G(\theta)-\gamma\sim\kappa\theta/\sqrt2$ follows by the mean value theorem in the cosine difference $\Delta=\kappa\sin^2\theta$. The local length slopes give $(g_0+\sqrt2\rho_0)(\theta-x_*)\sim\rho_0\kappa\theta/\sqrt2$. In addition $x_{\min}-\theta=(\lambda/2+o(1))\kappa\theta$. The limiting transition is at $\lambda_*=-2/(2+\sqrt2 g_0/\rho_0)$, and
+$$
+\frac{E}{\kappa\theta}=\frac{\rho_0}{\sqrt2}
+\max\left\{\frac{g_0}{g_0+\sqrt2\,\rho_0},\ 1+\lambda\right\}+o(1).
+$$
+The finite transition is given exactly by $(\sin^2 x_*/\sin^2\theta-1)/\kappa$. When the minimum direct angle is active the fitted imaginary Gram matrix has rank two.
+
+At positive orientation the original and fitted volumes are
+$$
+D=\sin^2\theta\sqrt{(1-\lambda)\kappa(1-\kappa)},\qquad
+D_*=\sin x_{\rm opt}\sqrt{\sin^2 x_{\rm opt}-2a^2}.
+$$
+For the $\pi/2$ port applied to the unit imaginary directions, both radius products and both Bargmann moduli tend to one. At fixed $\lambda<1$ the resulting probability difference is
+$$
+\frac{\theta^2\sqrt\kappa}{8}
+\left(\sqrt{1-\lambda}-\sqrt{(\lambda_*-\lambda)_+}+o(1)\right).
+$$
+The coefficient is positive. In particular, at $t=s=H$ this port difference has order $H\sqrt{\log(1/H)}$ near the mounted rank transition.
+
 ## Exact native realization of short complete RH spectral Gram triples
 
 `ARGUED` Let $K$, $M$, and the three overlaps $p=K(t)/M$, $q=K(s)/M$, $d=K(t+s)/M$ be as in the complete RH spectral translation theorem. For every sufficiently short pair of strictly positive intervals $t,s$, the complete spectral three-vertex Gram matrix is realized exactly by a single fixed globally compositional two-letter native gate schedule and its direct gate. The preparation varies with $(t,s)$. There are exactly two preparations in the canonical family modulo separate scalar sign and simultaneous imaginary sign, and both admit the same fixed regular physical mount. The assertion holds uniformly for arbitrarily unequal positive intervals.
@@ -202,6 +342,233 @@ $$
 where $a_0,b_0$ are the edge's endpoint heights. The squared height is therefore at most $2m^2<1/2$ for sufficiently short positive intervals. All three prescribed inverse-Gauss arcs are strictly regular under this same fixed mount and are valid acute physical edges. The Gram matrices of $A,B,C$ and the three original Hilbert spectral vertices agree exactly, hence the linear correspondence of their spans is a real isometry for each such triple.
 
 The endpoint gate identity here is global independently of the preparation. Multiplicative reset-log clock equality would additionally require $d=pq$, while the actual complete RH spectral Gram data satisfy $d>pq$. Their exact realization therefore locates the discrepancy in the clock composition rule. All conclusions concern the real unit-normal preparations of the specified three-vertex tests, and the full-orbit realization remains a separate question.
+
+### A native right-join obstruction at the same three heights
+
+Use equal short RH spectral intervals $t=s=H$ and the published fixed mount $L_{\bar i}$ for gates $2002$, $55$ and $770$. Both canonical preparations have $x=0$ and $y,z>0$, so their ordered heights are $(0,z,y)$. Put $e=1-p$ and $\nu=(1+d-2p)/e$. The canonical inverse gives
+$$
+y^2+z^2=\frac{e(3-\nu)}2,\qquad
+yz=\frac{e(1-\nu)}2,\qquad
+y^2-3yz+z^2=e\nu.
+$$
+Here $y/z\to(3\pm\sqrt5)/2$, $\nu\sim 2\log2/\log(1/H)$ and $e\sim H\log(1/H)/(2M)$, by the cusp and mixed remainder estimates. In particular, $e=o(\nu)$.
+
+Allow any variable seed and any two signed actions in the 288-element bilateral Hurwitz group generated by the native gates. Consider their three orbit vertices with exactly the prescribed heights, and suppose the folded normal length is at most $1/8$ and both legs are positive. Denote their adjacent overlaps by $p',q'$ and their direct overlap by $d'$. For sufficiently small $H$, the exact smallest value of $|d'-p'q'|$ in this class is
+$$
+4z^2(y-z)^2\asymp e^2 .
+$$
+Thus there is no native right join within this normal length bound. Continuous fixed-height right joins from the preceding comparison attain vanishing physical-length error. In the composite-native model, any regular exact right join at these heights must have at least one folded normal angle greater than $1/16$. Starting at height tending to zero, an initial segment of fixed small angular length has a positive lower bound on physical speed in a compact regular belt. Such a join therefore has a physical length error bounded below independently of $H$.
+
+The finite-radius stabilizer bound gives a common fixed point $n$ of the two cumulative actions, with the seed at squared transverse radius at most $(5/3)(1/8)^2$. Choose $n$ with positive dot product with the seed. In the tangent coordinates $q=n(\sqrt{1-|v|^2}+v)$, the cumulative actions act by tetrahedral rotations $A,B$ of $v$. Neither is the identity and they are distinct, because the heights are distinct. If the two generate a cyclic subgroup, it has order three and the three vertices have equal overlaps $o$. Positive heights force $1-o\gtrsim e$ by the chord bound, and $d'-p'q'=o(1-o)\gtrsim e$ because the total angle is at most $1/8$. [Uniform finite-radius stabilizer bound](appendix-a-two-coarsenings-clock-and-frame.md#ou-native-stabilizer-plane-bound)
+
+Otherwise their common stabilizer contains the Klein four subgroup of tetrahedral rotations. Its lift is $Q_8$, placing $n$ in the binary octahedral normalizer. From the radius bound the seed is within $\sqrt{(10/3)(1/8)^2}<1/2$ of $n$. The seed has height zero, and each nonzero real coordinate of a binary octahedral unit has magnitude at least $1/2$. Thus $n$ is purely imaginary. The height row for the tangent coordinates is $-(\operatorname{Im}n)^{\mathsf T}$. Under tetrahedral conjugation its possible values have representatives $m=(1,0,0)$ and $m=(1,1,0)/\sqrt2$. Each orbit has respectively six and twelve rows, including their negatives.
+
+For either representative stack the three rows $m,mA,mB$. If they are dependent, a nonzero rational relation after removing their common scale must have a nonzero coefficient on at least one of the last two rows. The prescribed heights would then force $y$ or $z$ to vanish or their ratio to equal a fixed rational. For sufficiently small $H$ none of the finitely many rational relations can hold, since the limiting ratio is irrational. If the rows are independent, the height equations determine $v$ linearly in $(z,y)$. The chord deficits
+$$
+a'=\frac12|(I-A)v|^2,\qquad
+b'=\frac12|(B-A)v|^2,\qquad
+c'=\frac12|(B-I)v|^2
+$$
+are rational homogeneous quadratics in $y,z$. The common factor $1/\sqrt2$ of the second representative's rows contributes a factor $2$ to the squared chords. The signed defect is $P-a'b'$, where $P=a'+b'-c'$ equals the dot product of the two chords from the join.
+
+If $P$ is nonzero at the limiting slope, then $|P-a'b'|\asymp e$. If a nonzero $P$ vanishes at that slope, it is a rational multiple of $y^2-3yz+z^2$ by irreducibility of the slope polynomial. Its defect has order $e\nu\gg e^2$. The remaining case $P\equiv0$ has defect $-a'b'$. The exact census checks the 110 ordered pairs of distinct nonidentity tetrahedral actions for each representative.
+
+| Tangent height row | Dependent rows | Nonzero at limiting slope | Nonzero multiple of slope polynomial | Zero polynomial |
+| --- | ---: | ---: | ---: | ---: |
+| $(1,0,0)$ | 78 | 24 | 8 | 0 |
+| $(1,1,0)/\sqrt2$ | 46 | 60 | 0 | 4 |
+
+In each of the four zero-polynomial cases the two deficits are $2z^2$ and $2(y-z)^2$. The tangent vector from the height equations is $O(\sqrt e)$, so for small $H$ it determines the unit seed with positive scalar component in the frame based at $n$. Every tetrahedral rotation of the frame is induced by a signed bilateral native action because $n$ normalizes the Hurwitz units. These pairs are realizable, their arcs are regular near the waist and their normal lengths tend to zero. Their nonzero defects are of order $e^2$, strictly smaller than those in every other admissible branch, and they attain the stated minimum.
+
+### Least height adjustment for an exact native right join
+
+Allow changes in all three heights and measure the maximum absolute change. With the same short normal length bound, the smallest change needed to attain an exact native right join is asymptotic to
+$$
+\frac{2z^2(y-z)^2}{y}\sim\frac{e^{3/2}}{\sqrt2\,T^{3/2}},
+\qquad T=\lim_{H\downarrow0}y/z\in\{(3-\sqrt5)/2,(3+\sqrt5)/2\}.
+$$
+An adjustment of size $O(e^{3/2})$ does not affect the stabilizer classification. The first height remains $o(1)$, and the finite-radius bound still forces a noncyclic anchor to have height zero. Dependent rows remain infeasible because their rational relations already have a nonzero discrepancy of order $\sqrt e$. For independent rows, the changes in the quadratic chord forms are $O(e^2)$. Hence the cases with defects of order $e$ or $e\nu$ cannot yield an exact right join after such an adjustment. Cyclic triples still have equal overlaps and positive defect.
+
+In the four remaining cases write the adjusted heights as $(h,Z,Y)$. The exact replay gives
+$$
+a'=2(h^2+hZ+Z^2),\qquad
+b'=2(h^2-hY+hZ+(Y-Z)^2),\qquad
+P=2h(h+Y).
+$$
+At fixed $Z=z$, $Y=y$, the equation $P=a'b'$ has a positive root $h=(1+o(1))\,2z^2(y-z)^2/y$. In a neighborhood of this size its left side minus its right side has derivative $2y(1+o(1))$ in $h$, and its value at zero is $-4z^2(y-z)^2$. The full-rank height equations realize the root with two positive short legs. Conversely, at any exact right join with maximum height change $O(e^{3/2})$, these same formulas give $2hy=(1+o(1))4z^2(y-z)^2$, since $Z=z+O(e^{3/2})$ and $Y=y+O(e^{3/2})$. Thus the first height alone certifies the lower asymptotic bound. The simplification of the constant follows from $z^2\sim e/(2T)$ and $(y-z)^2\sim e/2$.
+
+At this optimal height scale the first folded deficit is $2z^2(1+o(1))\sim e/T$. The corresponding first normal angle differs from the original spectral angle by $(|\!T^{-1/2}-1|+o(1))\sqrt{2e}$. Thus the native height correction does not preserve the original leg angles to the finer scale of the continuous fixed-height fit.
+
+### When all three edges use single native letters
+
+Consider the same short normal length bound and require each of the folded edges and the direct edge to be one of the 64 original letters. A letter fixing the anchor acts on the tangent coordinates by a third-turn, since its Hurwitz factors have scalar part $1/2$. In the quotient $A_4/V_4$ of the tetrahedral group by its Klein four subgroup, both cumulative rotations $A,B$ must have nonzero class and their classes must differ because the second edge acts by $BA^{-1}$. Conversely, at a binary octahedral anchor any third-turn in the tetrahedral group has a single-letter lift. Choose the right factor with real part $1/2$ and conjugate it by the anchor to obtain the left factor, which has the same real part and is also Hurwitz. This realizes the three edges and their composition as signed actions.
+
+The exact census has 32 pairs for each of the two height rows under this restriction. For the coordinate height row it gives 24 polynomials nonzero at the limiting slope and eight equal to $y^2-3yz+z^2$. For the face-diagonal row it gives 16 dependent systems and 16 polynomials nonzero at the limiting slope. Thus at the exact heights the minimum absolute defect among literal triangles is $e\nu-e^2$, equal to the original spectral defect. The eight minimizing pairs have adjacent deficits $e,e$ there.
+
+For the eight coordinate cases, write the adjusted heights as $(h,Z,Y)$. Their common polynomial and folded deficits are
+$$
+P=h^2+h(Y-Z)+Y^2-3YZ+Z^2,\qquad
+a'=h^2-h(Y+Z)+Y^2-YZ+Z^2,\qquad
+b'=h^2+h(Y+Z)+Y^2-YZ+Z^2.
+$$
+At the target the gradient of $P$ in $(h,Z,Y)$ is $(y-z,2z-3y,2y-3z)$. Its $\ell^1$ norm is $(3\sqrt2+o(1))\sqrt e$, using $y/z\to(3\pm\sqrt5)/2$ and $(y-z)^2\sim e/2$. For a maximum height change $O(\sqrt e\,\nu)$ the change of $P$ equals its gradient pairing up to $O(e\nu^2)$. The product $a'b'$ is $O(e^2)=o(e\nu)$. Cases with dependent rows remain inconsistent, while cases with a nonzero limiting polynomial retain their defect of order $e$. Consequently the least height change in the single-letter model is
+$$
+(1+o(1))\frac{\sqrt e\,\nu}{3\sqrt2}.
+$$
+The lower bound follows from the gradient norm. To attain it, move the three heights in the negative coordinatewise sign of the gradient. The initial defect is $e\nu-e^2>0$, and at any fixed factor greater than one times the proposed change it is negative for sufficiently small $H$. A root between these values is realized by the full-rank height equations, with $a',b'\sim e$. The corresponding three original letters give regular acute arcs.
+
+### The native obstruction at every fixed spectral interval ratio
+
+Fix a positive ratio $\lambda=t/s$ and let $s\downarrow0$. Use the canonical positive-product preparation in the published mount, so the three heights are $(x,z,y)$. Put $a=1-p$, $b=1-q$. Exact chord algebra gives
+$$
+a=x^2-xy-xz+y^2-yz+z^2,\quad
+b=x^2+xy+xz+y^2-yz+z^2,\quad
+N=x^2+xy-xz+y^2-3yz+z^2=1+d-p-q .
+$$
+The documented norm estimate makes $x,y,z=O(\sqrt{s\log(1/s)})$. Their scale is also bounded below by the chord identities. The cusp estimates give $a/b\to\lambda$, $a,b\asymp s\log(1/s)$, and $N\asymp s$ for each fixed $\lambda>0$. Every limiting direction therefore lies on $N=0$ with $a,b>0$.
+
+The real conic $N=0$ is irreducible because its symmetric matrix has determinant $-1$. Writing $X=x-z$ and $Y=y-z$ gives $N=X^2+XY+Y^2+2Xz$. When $X=0$ the conic gives $Y=0$, and then $a=0$. All remaining directions are
+$$
+[x:y:z]=[k^2+k-1:k^2-k+1:k^2+k+1],
+\qquad
+\lambda=\frac{k^2-k+1}{k^2(k^2+k+1)},\quad k\ne0.
+$$
+This is the same $k=Y/X$ on the projective chart. There are finitely many real limiting directions for each fixed positive $\lambda$.
+
+The common fixed point reduction from the equal-interval proof applies for total angles at most $1/8$ since all three heights tend to zero. A cyclic subgroup cannot produce an acute right join. For the two noncyclic height row representatives, a singular height matrix imposes a nonzero homogeneous rational linear relation on $(x,z,y)$, so it can survive only at finitely many points of the conic. For an invertible height matrix, the neighboring chord dot product $P$ for the candidate is a rational homogeneous quadratic in $x,z,y$. If $P$ is proportional to $N$ with nonzero factor, its value on the exact spectral data has order $s$, which exceeds the product of the two candidate deficits of order $s^2\log^2(1/s)$. If $P=0$ identically, the product of the two positive deficits again excludes rightness. All other $P$ can vanish only at finitely many limiting conic directions.
+
+Thus the height-preserving obstruction holds at every fixed positive interval ratio outside a finite algebraic set. The proof at $\lambda=1$ separately resolves that ratio. A preliminary exact resultant calculation puts the positive exceptional candidates among the roots of the following polynomial factors, where the variable is $\lambda$.
+
+- $\lambda-3$, $3\lambda-1$, $\lambda-1$
+- $\lambda^3-6\lambda^2+5\lambda-4$, $\lambda^3-8\lambda^2+55\lambda-12$, $4\lambda^3-44\lambda^2+129\lambda-52$
+- $3\lambda^3-16\lambda^2+265\lambda-400$, $\lambda^3-9\lambda^2+77\lambda-52$, $3\lambda^2-19\lambda+3$
+- $4\lambda^3-9\lambda^2+5\lambda-1$, $\lambda^2-7\lambda+1$, $4\lambda^3-5\lambda^2+18\lambda-4$, $112\lambda^3+\lambda^2+7\lambda-3$
+
+The elimination uses $a-\lambda b$ on the conic, after removing factors at $a b=0$. For a singular height matrix it uses the gcd of the substituted left nullspace relations. The list is an upper bound and may include roots with nonreal preimages. The exact replay checks all thirteen factors.
+
+The next cusp term excludes every surviving fixed ratio. Write $\ell=\log(1/s)$ and use $(a/b,N/b)$ as local shape coordinates near each real conic point. They are analytic coordinates. Along the conic the derivative of $a/b$ is
+$$
+-\frac{2(k^4-k^3+k^2+k+1)}{k^3(k^2+k+1)^2}.
+$$
+Its numerator apart from the factor $-2$ is $(k^2-k/2)^2+3k^2/4+k+1>0$. Transverse to the conic, $N/b$ has nonzero differential because the conic is nonsingular and $b>0$. Fixing the chart $x-z=-2$ makes the map rational with algebraic Taylor coefficients at each limiting conic point for an exceptional algebraic ratio. Since its derivative is invertible, its local inverse also has algebraic Taylor coefficients.
+
+For fixed $\lambda\ne1$, the cusp expansion gives
+$$
+\left(\frac{a}{b},\frac{N}{b}\right)
+=(\lambda,0)+\frac1\ell
+\left(-\lambda\log\lambda,\ (1+\lambda)\log(1+\lambda)-\lambda\log\lambda\right)
++O(\ell^{-2}).
+$$
+The slope of the vector in parentheses is transcendental for every positive algebraic ratio in the list other than one. Indeed $\lambda$ and $1+\lambda$ are multiplicatively independent for these ratios. The replay checks independence of their absolute field norms where the prime valuations of those norms have rank two. For each listed nonintegral $\lambda$ where the norm test is inconclusive, some finite valuation of $\lambda$ is negative. The same valuation of $1+\lambda$ is equal to that of $\lambda$. Any multiplicative relation would then have opposite exponents, but $\lambda/(1+\lambda)\in(0,1)$. For the monic factor $\lambda^2-7\lambda+1$, the norms are $1$ and $9$, which force the exponent of $1+\lambda$ to be zero. The last inconclusive factor is $\lambda^3-6\lambda^2+5\lambda-4$ with norms $4,16$. Any relation would force $1+\lambda=\lambda^2$, inconsistent with irreducible degree three. The Gelfond–Schneider theorem now gives transcendence of $\log(1+\lambda)/\log\lambda$, and the displayed slope is a nonconstant algebraic affine function of that quotient.
+
+Take any nonzero rational linear height relation or quadratic chord expression after solving the height matrix. Restrict it to the chart $x-z=-2$ and express it with the analytic inverse above. Because the chart is open in the projective plane and the original polynomial is homogeneous, the expressed analytic function is nonzero. Its first nonzero Taylor term at the conic point is a homogeneous polynomial with algebraic coefficients, possibly constant. Its value on the cusp direction is nonzero, since the first coordinate is nonzero and the slope is transcendental. The result has absolute value asymptotic to a positive constant times $\ell^{-j}$ for some fixed integer $j\ge0$. Restoring the physical scale gives an exact nonzero linear discrepancy for a singular height matrix. For a nonsingular height matrix, the chord expression has magnitude comparable to $s\ell^{1-j}$, which exceeds $s^2\ell^2$ for small $s$. The latter bounds the product of the two deficits. An identically zero chord expression has signed defect equal to the negative product of the positive adjacent deficits.
+
+Thus for every fixed $\lambda>0$, including one by the equal-interval proof, the prescribed canonical heights exclude exact short native right joins for sufficiently small $s$. The threshold in $s$ can depend on the ratio.
+
+### Exact single-letter fits with a varying interval ratio
+
+Allow the interval ratio to depend on $s$. Near the limiting shape $[x:y:z]=[1:1:3]$ at $\lambda_0=1/3$, take the purely imaginary anchor $n=-i$ and tangent seed $(x,y,-z)$. Apply the cumulative rotations $(v_1,v_2,v_3)\mapsto(-v_3,-v_1,v_2)$ and $(v_1,v_2,v_3)\mapsto(v_2,v_3,v_1)$. The resulting ordered heights are exactly $(x,z,y)$. Both rotations and the transition from the first rotated vertex to the second are third-turns. In the six-prime address convention the folded sequence is $210$ followed by $55$, and the direct letter is $15$.
+
+For this candidate the adjacent chord dot product is $P=x^2+xy-3xz+y^2-yz+z^2$. In shape coordinates near $(a/b,N/b)=(1/3,0)$ its normalized first term is
+$$
+\frac{P}{b}=\frac32\left(\frac{a}{b}-\frac13\right)-\frac12\frac{N}{b}
++O\left(\left|\frac{a}{b}-\frac13\right|^2+\left|\frac{N}{b}\right|^2\right).
+$$
+For the calculation use $(x,y,z)=(k^2+k-1,k^2-k+1,k^2+k+1)-n_0(1,1,1)/4$ with $k=1,n_0=0$ at the limiting point. Then $N=n_0$, and the two candidate deficits divided by $b$ tend to $1$ and $1/3$.
+
+Set $\lambda(s)=1/3+c/\ell$ with $\ell=\log(1/s)$. The $\ell^{-1}$ coefficient of $P/b$ vanishes at $c_*=(8\log2-6\log3)/9$. The normalized product of the two candidate deficits is $O(b)=o(\ell^{-1})$. The two values $c_*-\delta,c_*+\delta$ for any fixed $\delta>0$ therefore give opposite signs of the exact right-join defect for sufficiently small $s$. The local analytic shape inverse selects the positive-product canonical branch near $[1:1:3]$, continuously in $\lambda$. The intermediate value theorem yields an exact fixed-height single-letter right join with
+$$
+\frac{t}{s}=\frac13+\frac{8\log2-6\log3}{9\log(1/s)}
++o\!\left(\frac1{\log(1/s)}\right).
+$$
+Both folded angles are positive and tend to zero. The initial and final heights also tend to zero, and each arc is regular for small $s$.
+
+### The seven varying-ratio branches with three single-letter edges
+
+Fix the three heights of a positive-product canonical RH preparation in the published mount. Allow the spectral ratio $t/s$ to vary while it tends to a finite positive limit and the two folded normal angles tend to zero. Exactly seven ratio curves admit exact right joins with each of the two folded edges and the direct edge realized by one of the 64 original letters. The limiting ratios and their first corrections are given below. At all seven curves the first folded physical length changes at leading short-arc order.
+
+Use the conic coordinates $(x,y,z)=(k^2+k-1,k^2-k+1,k^2+k+1)-n(1,1,1)/4$, with $x-z=-2$ and $N=n$. The ordered scalar heights are proportional to $(x,z,y)$. Let $\sigma>0$ be the physical scale of these coordinates, and write $a,b$ for the polynomial expressions for the source deficits in this chart. The actual source deficits are $\sigma^2a,\sigma^2b$ and $\sigma^2\asymp s\log(1/s)$. The limiting $k_0$ is real and nonzero, with ratio $\lambda_0=(k_0^2-k_0+1)/[k_0^2(k_0^2+k_0+1)]$. The chart is available at every limit with both deficits positive, by the conic reduction above.
+
+The finite-radius stabilizer reduction applies along any such sequence. Cyclic triples have three equal overlaps and a positive right-join defect. The other anchors are purely imaginary binary octahedral units, since the angles shrink and the heights tend to zero. A single letter fixes the anchor through a third-turn. The cumulative rotations $A,B$ must therefore belong to opposite nontrivial classes in $A_4/V_4$. This gives 32 pairs for each of the coordinate and face-diagonal height rows.
+
+Write $P$ for the dot product of the adjacent chords, and $a',b'$ for the adjacent deficits in the chart at scale one. For a full-rank height matrix, these are polynomials in $k,n$. The exact right equation is $P=\sigma^2 a'b'$. Of the 48 full-rank pairs, eight give $P=N$, for which $P$ stays of order $1/\log(1/s)$ at every finite positive limiting ratio. For the other pairs the conic roots away from $k=0$ are precisely the first four rows below, each a simple real root. The multiplicities count ordered action pairs at one representative of each height row. Within each of these four rows the pairs have identical polynomials $P,a',b'$.
+
+| Conic factor | Height rank | Pairs | $\lambda_0$ approximately | $m$ |
+| --- | ---: | ---: | ---: | --- |
+| $k-1$ | 3 | 8 | $0.333333$ | $1/3$ |
+| $2k^3+k^2+k+1$ | 3 | 8 | $5.184387$ | $(-336k^2+38k-133)/83$ |
+| $2k^3+5k^2+3k+1$ | 3 | 4 | $0.733012$ | $(-630k^2-1297k-300)/59$ |
+| $k^3+k^2+k+2$ | 3 | 4 | $1.546097$ | $(-29k^2+32k+1)/83$ |
+| $k^2+3k-1$ | 2 | 4 | $0.162041,\ 6.171293$ | $(5k+14)/13$ |
+| $k^2-k-1$ with $k=(1+\sqrt5)/2$ | 2 | 4 | $0.145898$ | $(3k-4)/5$ |
+
+At rank two the height equation uses a compatibility relation and leaves one free tangent coordinate $u$ before scaling by $\sigma$. Eight of the 16 rank-two pairs have no real compatible conic point. The relation $x+z-y=0$ gives the two real roots in the fifth row. Modulo the relation at $n=0$, its chord polynomial equals $48k-16+(16k-8)u$ after a possible change of sign of $u$. It has exactly one finite simple root at each compatible point. One deficit is independent of $u$ and the other has degree two. The relation $x-z+y=0$ gives the two roots of the last quadratic. The discriminant of $P$ as a polynomial in $u$ is $448k+128$ at these roots. At the positive root the discriminant is positive and yields two simple tangent branches on the same ratio curve. At the negative root it is negative. Here the leading quadratic coefficients of $P,a',b'$ in $u$ are $16,8,8$. In both rank-two cases, the shrinking of the chords implies $\sigma u\to0$ since at least one chord has a nonzero coefficient of $u$. An unbounded $u$ then cannot satisfy $P=\sigma^2a'b'$. In the affine case the quotient $\sigma^2a'b'/P$ is $O(\sigma^2|u|)$ and in the quadratic case it is $O(\sigma^2u^2)$.
+
+For each row let $m$ be the derivative of $a/b$ along the conic-root continuation with respect to $N/b$ at the listed point. At rank three the continuation uses $P=0$ to first order. At rank two it uses the exact height compatibility equation. Differentiating the chart gives the values in the table. The cusp expansion and its derivative give $(a/b,N/b)=(\lambda,0)+O(1/\log(1/s))$ in $C^1$ with respect to $\lambda=t/s$ on compact positive intervals. In the chart the inverse is analytic and $\sigma^2$ is the actual second deficit divided by $b$, so $\sigma^2$ and its $\lambda$ derivative are $O(s\log(1/s))$. The simple constraint roots then give exactly one local ratio for every sufficiently small $s$. At rank two the simple $u$ roots lift on that curve. The nonzero adjacent height gaps in the chart are $-2$ and $2k_0$, so all resulting legs are positive. Their vertices and arcs converge toward regular waist anchors.
+
+Writing $\ell=\log(1/s)$ and $E(\lambda_0)=(1+\lambda_0)\log(1+\lambda_0)-\lambda_0\log\lambda_0$, every ratio curve satisfies
+$$
+\lambda(s)=\lambda_0+
+\frac{\lambda_0\log\lambda_0+mE(\lambda_0)}{\ell}
++o(\ell^{-1}).
+$$
+In particular $k_0=1$ gives the curve near one third constructed above.
+
+The symbolic replay verifies that $a'\ne a$ at each full-rank root by polynomial gcd. At each rank-two root it verifies that the equations for height compatibility, $P=0$, and $a'=a$ have no common solution. These tests preserve the real branches and also exclude equality over the algebraic closure. For any actual branch the first-leg height difference at scale one is $2$ in absolute value. Near a waist anchor the inverse-Gauss metric has squared scales $1/2$ in the height direction and $\rho_0^2$ in the angular directions. Thus the two first-leg lengths divided by $\sigma$ tend respectively to
+$$
+\sqrt{2\rho_0^2 a+(1/2-\rho_0^2)4}
+\quad\text{and}\quad
+\sqrt{2\rho_0^2 a'+(1/2-\rho_0^2)4}.
+$$
+They differ by a nonzero constant. The first reset-log reading also changes by $\sigma^2(a'-a)+o(\sigma^2)$. The repaired folded sum equals the direct reading exactly by the right overlap law. The preceding continuous fixed-height minimization has error of order $\sqrt{s/\log(1/s)}$ on these curves. Indeed its spectral scale has this order, and its additional rank scale is bounded by $\kappa\sqrt{\alpha\beta}=O(\sqrt{s/\log(1/s)})$ for the comparable intervals here. The single-letter fit has physical error of order $\sqrt{s\log(1/s)}$ already in the first leg.
+
+### Directed Hopf reading on the curve near one third
+
+For the mounted spectral data and the $210,55,15$ fit, the imaginary volumes are $\sigma^2 w V_{\rm RH}$ and $\sigma^2 W V_{\rm fit}$, where $w,W=1+O(\sigma^2)$ are the respective magnitudes along the imaginary anchor. The two quadratic factors $V_{\rm RH},V_{\rm fit}$ have values $8,-8$ at $(k,n)=(1,0)$. At the $\pi/2$ calibrated Hopf port the centered probability is the volume divided by eight, up to $O(\sigma^4)$, since the product of the three imaginary norms and the Bargmann modulus are both $1+O(\sigma^2)$. Therefore the directed spectral probability minus the fitted probability is $(2+o(1))\sigma^2$.
+
+Quaternion conjugation fixes all heights, reverses the imaginary volume and exchanges the two Hurwitz factors of each native letter. Apply it to the fit to compare the same orientation. The exact replay gives
+$$
+V_{\rm RH}+V_{\rm fit}=(k-1)(12k^2+4k-3n+4).
+$$
+On the fit, $k-1=n/12+O(n^2+\sigma^2)$ by the right equation. The probability difference after this reflection is $(5/24+o(1))\sigma^2n$. Since $\sigma^2n=1+d-p-q\sim sE(1/3)/(2M)$, it is asymptotic to $5sE(1/3)/(48M)$.
+
+### All short adaptive right joins in the composite native group
+
+Under the same fixed-height conditions and with $t/s$ tending to a finite positive limit, allowing the 288 signed native actions gives 19 distinct local interval-ratio curves with 17 distinct limiting ratios. Seven curves admit three single-letter edges. The other 12 come from 11 full-rank conic roots and one rank-two compatibility curve. No branch retains the leading terms of both source leg lengths.
+
+Use the scale-one chart and the equation $P=\sigma^2a'b'$ of the single-letter analysis. The remaining 156 ordered pairs across the two height rows consist of six rank-one coordinate-row systems, 72 rank-two coordinate-row systems, 30 rank-two face-diagonal systems and 48 full-rank face-diagonal systems. A pair with three single-letter edges was already included exactly when its two cumulative actions had opposite nonzero classes in $A_4/V_4$. The remaining pairs use at least one composite action at the common anchor.
+
+In the full-rank systems the exact replay groups the nonzero real conic roots into the following factors. Each real root is simple and determines one local ratio curve. Pairs in the same row give the same tuple $P,a',b'$. The column $m$ has the meaning from the single-letter calculation, so the first logarithmic shift is $\lambda_0\log\lambda_0+mE(\lambda_0)$.
+
+| Conic factor | Number of real roots | $m$ |
+| --- | ---: | --- |
+| $2k^3-k^2-k-1$ | 1 | $(836k^2-798k-308)/139$ |
+| $k^2+k-1$ | 2 | $0$ |
+| $4k^3+7k^2+3k+1$ | 1 | $(-4408k^2-5642k-52)/283$ |
+| $2k^3+5k^2+k-1$ | 3 | $(2516k^2+4960k-1033)/458$ |
+| $k^2-k-1$ | 2 | $(3k-4)/5$ |
+| $k^3+k^2-k-2$ | 1 | $(-213k^2-107k+433)/118$ |
+| $k^3-k^2+3k-4$ | 1 | $(-1375k^2+5759k-129)/9268$ |
+
+Both roots of $k^2+k-1$ have $\lambda_0=1$. Here the exact chord expression is $P=(4k^2-n)x$ and $a/b-1=-2x(y+z)/b$. At a right fit substitute $x=\sigma^2 a'b'/(4k^2-n)$ and let $b_{\rm RH}=\sigma^2 b$ be the second source deficit. The replay gives the limiting coefficient
+$$
+\frac{(a/b)-1}{b_{\rm RH}}\longrightarrow -4k_0-7 .
+$$
+As $a/b$ equals one when $t/s=1$, and its derivative in $t/s$ tends uniformly to one, the same limit holds for $(t/s-1)/b_{\rm RH}$. This separates the two curves at the common limiting ratio. The positive root of $k^2-k-1$ shares its limiting ratio and first logarithmic drift with the single-letter rank-two curve. Its exact condition is $(4k^2-n)(x-z+y)=\sigma^2 a'b'$, while the single-letter rank-two compatibility equation is $x-z+y=0$. Because the legs are positive, these two curves are distinct. The remaining ratio factors are distinct irreducible factors in the replay.
+
+No rank-one system has a compatible limiting point with $k\ne0$. Rank-two compatibility can hold only near $k=1$ or $k=-1$. At $k=1$ the compatibility equation fixes $k$ exactly and $P=n-4<0$. At $k=-1$ all the surviving systems have the same equation $n=4k(k+1)$. It gives limiting ratio three and $m=-3$. The finite free-parameter roots come from the following table, after changing the sign of $u$ where needed.
+
+| Height row | Limiting polynomial $P(u)$ | Ordered pairs |
+| --- | --- | ---: |
+| Coordinate | $2(3u+7)$ | 8 |
+| Coordinate | $2(u-1)(u+2)$ | 8 |
+| Face diagonal | $8$ | 2 |
+| Face diagonal | $4(4u+13)$ | 4 |
+| Face diagonal | $4(4u^2+18u+19)$ | 4 |
+
+Each nonconstant polynomial has simple real roots. They continue on the same compatible ratio curve, and the adjacent height gaps give positive legs. In the affine cases, one deficit is independent of $u$ and the other is quadratic in $u$. A root with unbounded $u$ would force $\sigma^2|u|$ to stay away from zero, impossible since the original tangent must shrink. In the quadratic cases the quotient of the leading coefficients in $\sigma^2a'b'/P$ is nonzero, giving a positive limit for $\sigma^2u^2$ at an unbounded root. In the face-diagonal constant case the product has degree two in $u$ and gives the same obstruction. The exact replay verifies the three corresponding limiting squared tangent norms $1,3/2,1/5$. They also exceed the finite-radius bound $5/192$ at total normal angle at most $1/8$.
+
+The exact polynomial gcd tests exclude $a'=a$ and $b'=b$ simultaneously at every full-rank root. At every compatible rank-two root, adding these two equations to $P=0$ gives the unit ideal. Hence at least one of the adjacent normal angles and at least one of the actual leg lengths have a nonzero difference at order $\sigma\asymp\sqrt{s\log(1/s)}$, using the fixed-height waist metric comparison. The conclusion combines the 12 new curves with the seven single-letter curves and applies to sequences with a finite positive limiting ratio.
 
 ## Exact common-randomness native realization of the short RH Gram orbit
 
