@@ -483,6 +483,55 @@ $$
 $$
 Both folded angles are positive and tend to zero. The initial and final heights also tend to zero, and each arc is regular for small $s$.
 
+### The seven varying-ratio branches with three single-letter edges
+
+Fix the three heights of a positive-product canonical RH preparation in the published mount. Allow the spectral ratio $t/s$ to vary while it tends to a finite positive limit and the two folded normal angles tend to zero. Exactly seven ratio curves admit exact right joins with each of the two folded edges and the direct edge realized by one of the 64 original letters. The limiting ratios and their first corrections are given below. At all seven curves the first folded physical length changes at leading short-arc order.
+
+Use the conic coordinates $(x,y,z)=(k^2+k-1,k^2-k+1,k^2+k+1)-n(1,1,1)/4$, with $x-z=-2$ and $N=n$. The ordered scalar heights are proportional to $(x,z,y)$. Let $\sigma>0$ be the physical scale of these coordinates, and write $a,b$ for the polynomial expressions for the source deficits in this chart. The actual source deficits are $\sigma^2a,\sigma^2b$ and $\sigma^2\asymp s\log(1/s)$. The limiting $k_0$ is real and nonzero, with ratio $\lambda_0=(k_0^2-k_0+1)/[k_0^2(k_0^2+k_0+1)]$. The chart is available at every limit with both deficits positive, by the conic reduction above.
+
+The finite-radius stabilizer reduction applies along any such sequence. Cyclic triples have three equal overlaps and a positive right-join defect. The other anchors are purely imaginary binary octahedral units, since the angles shrink and the heights tend to zero. A single letter fixes the anchor through a third-turn. The cumulative rotations $A,B$ must therefore belong to opposite nontrivial classes in $A_4/V_4$. This gives 32 pairs for each of the coordinate and face-diagonal height rows.
+
+Write $P$ for the dot product of the adjacent chords, and $a',b'$ for the adjacent deficits in the chart at scale one. For a full-rank height matrix, these are polynomials in $k,n$. The exact right equation is $P=\sigma^2 a'b'$. Of the 48 full-rank pairs, eight give $P=N$, for which $P$ stays of order $1/\log(1/s)$ at every finite positive limiting ratio. For the other pairs the conic roots away from $k=0$ are precisely the first four rows below, each a simple real root. The multiplicities count ordered action pairs at one representative of each height row. Within each of these four rows the pairs have identical polynomials $P,a',b'$.
+
+| Conic factor | Height rank | Pairs | $\lambda_0$ approximately | $m$ |
+| --- | ---: | ---: | ---: | --- |
+| $k-1$ | 3 | 8 | $0.333333$ | $1/3$ |
+| $2k^3+k^2+k+1$ | 3 | 8 | $5.184387$ | $(-336k^2+38k-133)/83$ |
+| $2k^3+5k^2+3k+1$ | 3 | 4 | $0.733012$ | $(-630k^2-1297k-300)/59$ |
+| $k^3+k^2+k+2$ | 3 | 4 | $1.546097$ | $(-29k^2+32k+1)/83$ |
+| $k^2+3k-1$ | 2 | 4 | $0.162041,\ 6.171293$ | $(5k+14)/13$ |
+| $k^2-k-1$ with $k=(1+\sqrt5)/2$ | 2 | 4 | $0.145898$ | $(3k-4)/5$ |
+
+At rank two the height equation uses a compatibility relation and leaves one free tangent coordinate $u$ before scaling by $\sigma$. Eight of the 16 rank-two pairs have no real compatible conic point. The relation $x+z-y=0$ gives the two real roots in the fifth row. Modulo the relation at $n=0$, its chord polynomial equals $48k-16+(16k-8)u$ after a possible change of sign of $u$. It has exactly one finite simple root at each compatible point. One deficit is independent of $u$ and the other has degree two. The relation $x-z+y=0$ gives the two roots of the last quadratic. The discriminant of $P$ as a polynomial in $u$ is $448k+128$ at these roots. At the positive root the discriminant is positive and yields two simple tangent branches on the same ratio curve. At the negative root it is negative. Here the leading quadratic coefficients of $P,a',b'$ in $u$ are $16,8,8$. In both rank-two cases, the shrinking of the chords implies $\sigma u\to0$ since at least one chord has a nonzero coefficient of $u$. An unbounded $u$ then cannot satisfy $P=\sigma^2a'b'$. In the affine case the quotient $\sigma^2a'b'/P$ is $O(\sigma^2|u|)$ and in the quadratic case it is $O(\sigma^2u^2)$.
+
+For each row let $m$ be the derivative of $a/b$ along the conic-root continuation with respect to $N/b$ at the listed point. At rank three the continuation uses $P=0$ to first order. At rank two it uses the exact height compatibility equation. Differentiating the chart gives the values in the table. The cusp expansion and its derivative give $(a/b,N/b)=(\lambda,0)+O(1/\log(1/s))$ in $C^1$ with respect to $\lambda=t/s$ on compact positive intervals. In the chart the inverse is analytic and $\sigma^2$ is the actual second deficit divided by $b$, so $\sigma^2$ and its $\lambda$ derivative are $O(s\log(1/s))$. The simple constraint roots then give exactly one local ratio for every sufficiently small $s$. At rank two the simple $u$ roots lift on that curve. The nonzero adjacent height gaps in the chart are $-2$ and $2k_0$, so all resulting legs are positive. Their vertices and arcs converge toward regular waist anchors.
+
+Writing $\ell=\log(1/s)$ and $E(\lambda_0)=(1+\lambda_0)\log(1+\lambda_0)-\lambda_0\log\lambda_0$, every ratio curve satisfies
+$$
+\lambda(s)=\lambda_0+
+\frac{\lambda_0\log\lambda_0+mE(\lambda_0)}{\ell}
++o(\ell^{-1}).
+$$
+In particular $k_0=1$ gives the curve near one third constructed above.
+
+The symbolic replay verifies that $a'\ne a$ at each full-rank root by polynomial gcd. At each rank-two root it verifies that the equations for height compatibility, $P=0$, and $a'=a$ have no common solution. These tests preserve the real branches and also exclude equality over the algebraic closure. For any actual branch the first-leg height difference at scale one is $2$ in absolute value. Near a waist anchor the inverse-Gauss metric has squared scales $1/2$ in the height direction and $\rho_0^2$ in the angular directions. Thus the two first-leg lengths divided by $\sigma$ tend respectively to
+$$
+\sqrt{2\rho_0^2 a+(1/2-\rho_0^2)4}
+\quad\text{and}\quad
+\sqrt{2\rho_0^2 a'+(1/2-\rho_0^2)4}.
+$$
+They differ by a nonzero constant. The first reset-log reading also changes by $\sigma^2(a'-a)+o(\sigma^2)$. The repaired folded sum equals the direct reading exactly by the right overlap law. The preceding continuous fixed-height minimization has error of order $\sqrt{s/\log(1/s)}$ on these curves. Indeed its spectral scale has this order, and its additional rank scale is bounded by $\kappa\sqrt{\alpha\beta}=O(\sqrt{s/\log(1/s)})$ for the comparable intervals here. The single-letter fit has physical error of order $\sqrt{s\log(1/s)}$ already in the first leg.
+
+### Directed Hopf reading on the curve near one third
+
+For the mounted spectral data and the $210,55,15$ fit, the imaginary volumes are $\sigma^2 w V_{\rm RH}$ and $\sigma^2 W V_{\rm fit}$, where $w,W=1+O(\sigma^2)$ are the respective magnitudes along the imaginary anchor. The two quadratic factors $V_{\rm RH},V_{\rm fit}$ have values $8,-8$ at $(k,n)=(1,0)$. At the $\pi/2$ calibrated Hopf port the centered probability is the volume divided by eight, up to $O(\sigma^4)$, since the product of the three imaginary norms and the Bargmann modulus are both $1+O(\sigma^2)$. Therefore the directed spectral probability minus the fitted probability is $(2+o(1))\sigma^2$.
+
+Quaternion conjugation fixes all heights, reverses the imaginary volume and exchanges the two Hurwitz factors of each native letter. Apply it to the fit to compare the same orientation. The exact replay gives
+$$
+V_{\rm RH}+V_{\rm fit}=(k-1)(12k^2+4k-3n+4).
+$$
+On the fit, $k-1=n/12+O(n^2+\sigma^2)$ by the right equation. The probability difference after this reflection is $(5/24+o(1))\sigma^2n$. Since $\sigma^2n=1+d-p-q\sim sE(1/3)/(2M)$, it is asymptotic to $5sE(1/3)/(48M)$.
+
 ## Exact common-randomness native realization of the short RH Gram orbit
 
 `ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
