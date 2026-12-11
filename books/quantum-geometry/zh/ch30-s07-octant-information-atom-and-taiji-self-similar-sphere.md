@@ -467,6 +467,24 @@ $$
 
    取 $x,y$ 的共轭 $u,v$。因为 $\varphi$ 的共轭是 $-\lambda$，共轭坐标变为 $(u-v,-\lambda v)$ 或 $(-\lambda u,v-u)$。两步都保持 $\max(|u|,|v|,|u-v|)$ 不增。例如左步的新坐标差是 $u-\lambda^2v$，它是 $u$ 与 $u-v$ 的凸组合。一个 $\mathbb Z[\varphi]$ 元素及其共轭同时有界时，表示它的两个整数系数都只有有限种取值。因此逆读只能走过有限个状态，严格递减的坐标和迫使它在 $x=y$ 停下。这就把每个正有理斜率写成从 $1$ 出发的有限地址，给出棱上覆盖的无理参数反例。
 
+   **平方根二参数的棱地址（手工推导）。** 取 $\theta=1+\sqrt2$、$\lambda=1/\theta$。同样逆读地址，在 $x>y$ 时取左步 $A$，在 $y>x$ 时取右步 $B$，遇 $x=y$ 得到顶点。两步的矩阵与换标架矩阵为
+
+   $$
+   A=\begin{pmatrix}1&-1\\0&\theta\end{pmatrix},
+   \quad B=\begin{pmatrix}\theta&0\\-1&1\end{pmatrix},
+   \quad S=\begin{pmatrix}1&\sqrt2\\\sqrt2&1\end{pmatrix}.
+   $$
+
+   对实向量 $P=(x,y)$ 与共轭向量 $Q=S^{-1}(x',y')$，用正定型 $q=\begin{pmatrix}\sqrt2&1\\1&\sqrt2\end{pmatrix}$ 量长度，撇号表示 $\sqrt2\mapsto-\sqrt2$。在正交标架 $F=\begin{pmatrix}2^{1/4}&2^{-1/4}\\0&2^{-1/4}\end{pmatrix}$ 中，$F^{\mathsf T}F=q$，$P$ 的坐标 $(X,Y)$ 满足 $0\le Y\le X$。$A$ 在 $Y\le\lambda X$ 时把 $(X,Y)$ 送到 $(X,\theta Y)$，同时把 $Q$ 的坐标 $(u,v)$ 送到 $(-\lambda u,v)$。原坐标中的互换 $x\leftrightarrow y$ 在此标架中是关于 $22.5^\circ$ 线的反射，将 $A$ 与 $B$ 对换。
+
+   取符号变换和坐标互换组成的二面体群。$M$ 是 $P$ 与 $Q$ 的各群像所张面积绝对值的最大者，即 $\max(Xb+Ya,Xa+Yb)$，其中 $a=|u|$、$b=|v|$。左步保留第一项，把第二项变成 $\lambda Xa+\theta Yb$。若 $b\ge a$，由 $X\ge\theta Y$ 得变后的第二项不超过第一项。若 $b<a$，第二项在左步中严格减小，因为 $(1-\lambda)Xa>(\theta-1)Yb$，而原第一项小于原第二项。故 $M$ 不增，且左步保持 $M$ 当且仅当 $|u|\le |v|$。关于 $22.5^\circ$ 线的反射保持这些面积的集合，右步有同一结论，只需换到右步的标架。在 $Q$ 的四个四分之一周旋转像中，总有一条方向与 $P$ 的垂线相差至多 $45^\circ$，故 $M$ 夹在两侧长度乘积与它的 $1/\sqrt2$ 倍之间。
+
+   算术点可取 $x,y\in\mathbb Z[\sqrt2]$。乘 $\theta$ 的整数次幂可使 $\max(x,y)$ 落在 $[1,\theta)$，并保持两侧长度的乘积。每一步所得方向这样归一后，两种嵌入下的坐标均有界，只有有限种整数系数。所以不停下的算术轨道必进入循环。在循环上，整矩阵的行列式是单位，周期方向的特征值 $\mu$ 及 $\mu^{-1}$ 均为代数整数。$|\mu\mu'|=1$，所以 $M$ 一周回到原值，每一步均取等号。一个循环必须含两种字母，因为两步各自把标架内的非零横向比值不断放大到离开本分支。设左标架的比值为 $s=u/v$，右标架的比值为 $t=(1+s)/(1-s)$。保持 $M$ 的左步要求 $|s|\le1$，右步要求 $|t|\le1$。左步把 $s$ 乘 $-\lambda$，右步把 $t$ 乘 $-\lambda$。紧随右步的左步段入口满足 $0\le t\le\lambda$，故 $-1\le s\le-\lambda$。下一右步要求 $s\le0$，所以左步段长度为偶数。交换左右同理，循环可切成 $AA$、$BB$ 两种块。
+
+   **整数迹与有限周期（手工推导与数值证书）。** 对含 $m$ 个块的循环，原矩阵积的两个特征值是 $\theta^k$、$\theta^{2m-k}$，因为周期特征值是正单位，行列式为 $\theta^{2m}$。正单位由 $\theta$ 生成。若有单位 $\epsilon\in(1,\theta)$，其共轭为 $\pm1/\epsilon$，它的 $\sqrt2$ 系数就严格介于零与一之间。每一步使实坐标和放大到原来的 $1$ 至 $\sqrt2$ 倍之间，内点的两端均严格，故 $0<k<m$。置 $j=m-k$。令 $U=\begin{pmatrix}1&2+\sqrt2\\1&-\sqrt2\end{pmatrix}$、$C=\begin{pmatrix}1&2\\1&0\end{pmatrix}$、$K=CU^{-1}$。直接相乘，$\sqrt2\theta K A^{-2}K^{-1}$ 和 $\sqrt2\theta K B^{-2}K^{-1}$ 分别等于 $a=\begin{pmatrix}3&1\\1&1\end{pmatrix}$ 与 $b=\begin{pmatrix}1&1\\1&3\end{pmatrix}$。取逆使字反转，迹方程因此化成反转后的整数矩阵积的迹等于 $(\sqrt2)^m(\theta^j+\theta^{-j})$。每两个矩阵的乘积都可整除 $2$，除后的四种矩阵按 $aa,ab,ba,bb$ 顺序为 $R^2L^2,RLR,LRL,L^2R^2$，其中 $R=\begin{pmatrix}1&1\\0&1\end{pmatrix}$、$L=\begin{pmatrix}1&0\\1&1\end{pmatrix}$。若 $\theta^j=u_j+v_j\sqrt2$，该积的迹除以 $2^{\lfloor m/2\rfloor}$ 后，目标在偶数 $m$ 时为 $2u_j$，奇数 $m$ 时为 $4v_j$，且整性要求 $j\equiv m\pmod 2$。
+
+   固定版本的程序逐个比较 $2\le m\le36$ 的本原混合块字，每个循环置换类取一个代表。共查 $3{,}933{,}898{,}962$ 个代表，零命中。因此 $\mathbb Q(\sqrt2)$ 上的混合循环若存在，最短周期至少为 $74$。更长块字能否满足迹方程仍开放。 [周期 72 的整数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f8ce15f62132675476500c96514fb65b3d0a36c4/experiments/quantum-geometry/octant-edge-block-periods)
+
    若同时要求所有有限地址的方向都可写成根标架下非负整数坐标的方向，则对任意正实数 $\lambda$ 都恢复唯一性。第二层顶点 $(1+\lambda,\lambda,0)$ 具有有理方向，必有 $\lambda\in\mathbb Q$。再由棱上覆盖判据得到 $\lambda=1$。反过来，本原边和使每个有限地址具有有理方向，上文的整数势给出每个有理方向的有限地址。故有限地址方向集恰等于非负整数坐标方向集，当且仅当 $\lambda=1$。
 
    **模素理想的有限地址障碍（手工推导）。** 设 $\lambda$ 为正代数数，在剩余特征为奇素数 $p$ 的素理想处整。角矩阵的三个坐标变换之一为 $(x,y,z)\mapsto(x+\lambda(y+z),\lambda y,\lambda z)$，另外两个以坐标轮换得到。中央矩阵在射影上可取 $(x,y,z)\mapsto(x+z,x+y,y+z)$。有限地址方向由这四个矩阵的乘积作用在三个根轴或 $(1,1,1)$ 上得到。
