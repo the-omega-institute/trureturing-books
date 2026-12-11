@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6962eb8d1f0e3aa6affdd34df1a04bf224abb129",
-  "pinned_at": "2026-12-11T20:25:42Z",
+  "commit": "f39623bb72f870a263fc49d7eef44076cdcc4211",
+  "pinned_at": "2026-12-11T21:58:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -39817,8 +39817,8 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16",
       "kind": "theorem",
-      "statement_id": "sha256:5a5aca53a3d9b282eafb2a5f3f9b659918223fd082a752c6d498e439b0de367a",
-      "line": 626,
+      "statement_id": "sha256:272d0234a0cf1c87f07470de4d01677769914b4e6a1a4ff2b01011302dabe7b2",
+      "line": 661,
       "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)"
     },
     "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRetainedMoment.retained_energy_estimate_with_trace_deficit_of_aligned_pencil": {
@@ -40714,6 +40714,58 @@
       "statement_id": "sha256:4c75756d5a0d7a9a8cedfa976c4bd2cf0294014a82782dbf959e4185ddf89661",
       "line": 36,
       "signature": "theorem finite_kraus_instrument_born_marginal {n Setting Outcome Kraus : Type*} [Fintype n] [Nonempty n] [DecidableEq n] [Fintype Outcome] [Fintype Kraus] (instrumentKraus : {K : Setting -> Outcome -> Kraus -> Matrix n n ℂ // ∀ x, ∑ a, ∑ k, star (K x a k) * K x a k = 1}) (rho : DensityState n) : ∀ x a, let state : Matrix n n ℂ"
+    },
+    "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.admissible_table_strengths": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
+      "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.admissible_table_strengths",
+      "kind": "theorem",
+      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
+      "line": 438,
+      "signature": "theorem admissible_table_strengths (P : QubitMatrix) (hP : RankOneReadout P) (m : Bool → Bool → ℝ) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
+      "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.equatorial_joint_law",
+      "kind": "theorem",
+      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
+      "line": 137,
+      "signature": "theorem equatorial_joint_law (P : QubitMatrix) (hP : RankOneReadout P) (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (U : QubitUnitary) : ∃ n : Axis, ‖n‖ = 1 ∧ star (U : QubitMatrix) * P * (U : QubitMatrix) = blochMatrix 1 n ∧ ∀ (x y : ℝ), x ^ 2 + y ^ 2 ≤ 1 → ∀ b c, joint P η U x y 0 b c = (1 + sign c * (Real.sqrt (1 - η ^ 2) * n 0 * x + Real.sqrt (1 - η ^ 2) * n 1 * y + sign b * (η * n 2))) / 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
+      "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.no_extra_equatorial_discrimination",
+      "kind": "theorem",
+      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
+      "line": 417,
+      "signature": "theorem no_extra_equatorial_discrimination (P : QubitMatrix) (hP : RankOneReadout P) (η ξ : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (hξ : ξ ∈ Set.Icc (0 : ℝ) 1) (U V : QubitUnitary) (h : table P η U = table P ξ V) : ∀ x y : ℝ, x ^ 2 + y ^ 2 ≤ 1 → ∀ b c, joint P η U x y 0 b c = joint P ξ V x y 0 b c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
+      "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.positive_z_marginal",
+      "kind": "theorem",
+      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
+      "line": 495,
+      "signature": "theorem positive_z_marginal (P : QubitMatrix) (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (U : QubitUnitary) : joint P η U 0 0 1 true false + joint P η U 0 0 1 true true = (1 + η) / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Measurement/StaticEffectSequentialSeparation.same_effects_different_two_step_joint_law": {
       "module": "D5/S3/Quantum/Measurement/StaticEffectSequentialSeparation",
