@@ -207,7 +207,7 @@ $$
 分析矩阵 $C$ 将 $N+1$ 维输入映入 $M$ 维输出，其核的维数至少为 $N+1-M$。在核上，平移后的矩阵恰为数乘 $\omega$。任一方向上的二次型都至少为 $\omega$ 乘以该向量的模方，因为余项为 $\|Cx\|^2$。完整证明由 Lean 内核检查。
 :::
 
-::: {.proposition #prop-ou-klein64-spectral-visibility title="由连续谐波恢复带符号可见度" status="written-proof" proof="pf-ou-klein64-spectral-visibility" source="Issue #6142, comment 7433931778" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1573"}
+::: {.proposition #prop-ou-klein64-spectral-visibility title="由连续谐波恢复带符号可见度" lean="D5/S3/Observer/Tomography/CosineVisibility.recover_visibility_as_negative_median D5/S3/Observer/Tomography/CosineVisibility.visibilityEstimate_error D5/S3/Observer/Tomography/CosineVisibility.visibility_minimax_lower D5/S3/Observer/Tomography/CosineVisibility.visibility_first_gains_collision"}
 将对称矩阵 $A$ 的行列从 $0$ 编到 $4m$，令对角元为零，非对角元为 $y_{|i-j|}$。则 $u=-\operatorname{median}\lambda(A)$。若各均值的绝对误差至多为 $\epsilon\ge0$，所有估计方法中最小的最坏绝对误差为 $\min(4m\epsilon,1)$。只给前 $4m-1$ 个正增益时，正负两种单位可见度能产生完全相同的无噪声读数。
 :::
 
@@ -215,6 +215,8 @@ $$
 写 $G_{ij}=\sum_\ell w_\ell\cos((i-j)\theta_\ell)$。由余弦差角公式，每个相位贡献两个外积，分别由分量为 $\cos(j\theta_\ell)$ 与 $\sin(j\theta_\ell)$ 的向量给出。因此 $G$ 的秩至多为 $2m$，对角元全为一。由 $A=u(G-I)$，它的 $4m+1$ 个特征值中至少有 $2m+1$ 个等于 $-u$，对 $u=0$ 亦然。加入噪声后，扰动矩阵每行元素的绝对值之和至多为 $4m\epsilon$，其谱范数和中间特征值的位移均受此数控制。若 $4m\epsilon<1$，将恢复值截到 $[-1,1]$ 内。否则直接估计为零。
 
 为证明误差界可达，将除一以外的 $(4m+1)$ 次单位根分为两组，每组 $m$ 对共轭根，在本组内每对权重为 $1/m$。对所有 $1\le k\le4m$，两组根的 $k$ 次幂总和为 $-1$。每对根只取一次余弦，所以第一组取可见度 $+h$、第二组取 $-h$ 时，前者减后者的每个读数都等于 $-h/(2m)$。取 $h=\min(4m\epsilon,1)$，两组读数的中点与两者均相容，任何估计在其中一组上的绝对误差至少为 $h$。考察无噪声情形时，改用 $z^{4m}=-1$ 的全部 $4m$ 个根，依旧分组。对 $1\le k<4m$，它们的幂和为零，故两种相反符号给出相同的读数。
+
+完整证明由 Lean 内核检查。
 :::
 
 `ARGUED` 若已知 $|u|\ge v_0>0$ 且 $v_0\le1$，保证辨清符号的精确条件为 $\epsilon<v_0/(4m)$。取等号时，令 $h=v_0$ 即得上述中点歧义。在本书引入的经典 RH 下，固定 $t\ne0$，由兰道公式，到高度 $H$ 为止，正零点纵坐标的每个固定非零谐波之和为 $O_{k,t}(H)$。零点数的量级为 $\Theta(H\log H)$，因此韦尔判据给出相位 $\gamma t$ 模 $2\pi$ 的稠密性。若实验允许从这些相位中选取原子并指定权重，即可任意逼近上述极端配置。对权重已定的无穷[零点谱格拉姆矩阵](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)，还须控制秩或谱尾。此处测得输运相对于参考位的符号。要比较两条路径的固有时，还需独立的时钟读数。 [@thm-ou-ch03-imported-rh]
