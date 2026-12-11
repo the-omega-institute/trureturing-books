@@ -176,6 +176,43 @@ The full proof is checked by the Lean kernel.
 
 At the cap the slack term vanishes, including for a strictly positive multiplier. With weights $(1,1,0)$ and $t=399/400$, the trial $(25210203/50000000,19/20)$ lies at the cap. The multiplier $3302293/500000$ makes both adjusted partials at most $10^{-5}$ in magnitude, as checked by exact rational evaluation. Both physical depth errors are at most $3/250000$. With inexact arithmetic, the enclosure for $R$ must account for the errors in both adjusted partials at the same feasible point.
 
+The fixed modulus above applies at every cap. A sharper modulus comes from the denominator factors $a$ and $b-a$, each of which is bounded by $c$. The two estimates below give the curvature for the capped triangle and carry it into the same trial certificate.
+
+::: {.theorem #thm-app-m-nyman-capped-curvature title="The joint curvature has fifth-power dependence on the cap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_capped_curvature_bounds"}
+Assume $0<c\le1$, $\alpha,\gamma\ge0$, and $\beta>0$. On the triangle $0<a<b\le c$, call $m$ a joint curvature modulus if $F(a,b)-m(a^2+b^2)/2$ is convex. The value $81\beta/(32c^5)$ is a joint curvature modulus, and every joint curvature modulus satisfies
+
+$$
+m\le\frac{128(88\alpha+256\beta+16\gamma)}{c^5}.
+$$
+
+:::
+
+::: proof
+The inner term has denominator $a^2(2-a)(b-a)(2-a-b)$. Normalizing $a$ and $b-a$ by $c$ shows that $-2\log a$ and $-\log(b-a)$ contribute quadratic curvature proportional to $c^{-2}$. The positive inner-weight summand has a floor of $81\beta/(16c^3)$, so the exponential tangent inequality transfers the logarithmic estimate to a joint curvature of order $c^{-5}$. For the upper bound, apply the midpoint inequality to $(c/4,c)$ and $(c/2,c)$. The cost at those endpoints is bounded by $(88\alpha+256\beta+16\gamma)/c^3$, and the squared coordinate separation is $c^2/16$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For fixed weights the two bounds determine the power of $c$. The lower bound supplies a modulus for the trial certificate. The uniqueness theorem above gives a unique minimizing design at each scale $0<t\le1$, including unit scale.
+
+::: {.theorem #thm-app-m-nyman-scaled-capped-trial title="Cap-dependent curvature sharpens both physical depth bounds" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_scaled_capped_trial_certificate"}
+For $0<t\le1$, $\alpha,\gamma\ge0$, and $\beta>0$, let $c=1-\sqrt{1-t}$ and $m=81\beta/(32c^5)$. A minimizing design exists at scale $t$. For every feasible trial $(a,b)$, nonnegative multiplier $\lambda$, and enclosure $R$ of the adjusted gradient norm defined above, the transformed Euclidean distance to that design is at most
+
+$$
+\frac{R+\sqrt{R^2+4m\lambda(c-b)}}{2m}.
+$$
+
+Each physical depth error is at most twice this bound.
+:::
+
+::: proof
+Apply the same feasible-segment estimate with the cap-dependent curvature. The constraint contributes $\lambda(c-b)$ to the resulting quadratic inequality, and the physical depth map has Lipschitz constant two.
+
+The full proof is checked by the Lean kernel.
+:::
+
+At unit scale $m=81\beta/32$. At $t=3/4$, the cap is $1/2$. A trial at that cap has zero slack and the physical error bound $2R/m$ is one thirty-second of the bound obtained using the unit-scale modulus at the same trial, multiplier, and $R$. For weights $(1,1,0)$, take the trial $(3383422951/10000000000,1/2)$ and multiplier $5968430041207/10000000000$. Exact rational substitution bounds both adjusted partials in magnitude by $10^{-6}$. With $R=3/2000000$, each physical depth error is at most $1/27000000$.
+
 ## Exact inner readings
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="The depth transition for exact inner readings" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
