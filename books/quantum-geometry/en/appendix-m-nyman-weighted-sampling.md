@@ -458,9 +458,34 @@ $$
 
 At zero cap the inner cost splits into the anchor and outer costs, so their effective weights are $\alpha+\beta$ and $\beta+\gamma$. At positive cap, [@thm-app-m-nyman-weighted-hessian-cap] transfers the Hessian increment both at a zero-cap minimizer and at a finite-cap trial point within $c^2$ of the normalized infimum. At both designs the depths tend to $(1,1)$, the unit direction satisfies $d_1+d_2\to0$, and the weighted outer Hessian tends to zero. The Hessian of $1/(2uv)$ tends to $1/2$ along those directions. Comparing the two infima preserves that coefficient.
 
-The separate limits give $c^5m/\alpha=4+\frac{40}{3}(6/5)^{1/4}s+c/2+o(s+c)$, including when $c/s$ oscillates or tends to infinity. If $c/s\to\lambda<\infty$, the coefficient at scale $s$ is $\frac{40}{3}(6/5)^{1/4}+\lambda/2$. The comparison uses the extended normalized Hessian at zero cap. It concerns curvature and leaves the scaled gap of finite-cap near-minimizers open.
+The separate limits give $c^5m/\alpha=4+\frac{40}{3}(6/5)^{1/4}s+c/2+o(s+c)$, including when $c/s$ oscillates or tends to infinity. If $c/s\to\lambda<\infty$, the coefficient at scale $s$ is $\frac{40}{3}(6/5)^{1/4}+\lambda/2$. The comparison uses the extended normalized Hessian at zero cap.
 
 For a fixed cap the coefficient can differ. At $\alpha=1$, $t=0$ and $c=1$, the modulus is at least $81/16$ for every $\varepsilon>0$, while $L$ tends to $4$. The difference quotient is then eventually bounded away from $1/2$.
+
+#### Depths and directions of near-minimizing samples
+
+The optimal modulus gives a lower bound on curvature. Approaching it with error smaller than the fourth-root scale imposes simultaneous conditions on the outer depth, the gap, and the perturbation direction.
+
+::: {.theorem #thm-app-m-nyman-near-minimizer-localization title="Fourth-root gap and direction of near-minimizing curvature samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedNearMinimizerLocalization.weighted_near_minimizer_localization"}
+Fix $\alpha>0$. As $\varepsilon\downarrow0$, put $s=\varepsilon^{1/4}$, take a share $t=t(\varepsilon)$ eventually in $[0,1]$, and use weights $(\alpha,\alpha\varepsilon t,\alpha\varepsilon(1-t))$. Let $H_c(u,v;d)$ be the directional Hessian of the cap-normalized cost and $m$ the optimal physical curvature modulus at positive cap $c$. Admissible samples satisfy $0<u<v\le1$ and $d_1^2+d_2^2=1$.
+
+If $c=c(\varepsilon)$ is eventually in $(0,1]$, there is an eventually admissible sample family with $0\le H_c-c^5m<s^2$ eventually and $(H_c-c^5m)/s\to0$.
+
+If $c$ is eventually positive and $c/s$ is eventually bounded above, an eventually admissible sample family satisfies $(H_c-c^5m)/s\to0$ exactly when all three limits hold:
+
+$$
+\frac{1-v}{s}\longrightarrow0,\qquad
+\frac{v-u}{s}\longrightarrow(6/5)^{1/4},\qquad
+\frac{(d_1+d_2)^2}{s}\longrightarrow0.
+$$
+
+:::
+
+::: proof
+Each implication localizes its samples before the cap comparison. On those families, the cap increment of the Hessian and the cap increment of the optimum both tend to $\alpha/2$ after division by $c$. The bound on $c/s$ transfers the first-order error to zero cap. The radial projection $(u,v)\mapsto(u/v,1)$ gives a fifth-power scaling that controls $1-v$. On the outer edge the gap profile $10r+4/r^3$ grows quadratically away from its minimum, and the rotated Hessian retains a transverse quadratic term. Conversely, the three limits recover the minimum profile value and make the radial and directional errors $o(s)$. The full proof is checked by the Lean kernel.
+:::
+
+Either sign of the anti-diagonal direction is allowed. A fixed positive cap still admits the near-minimizing samples above. The characterization covers bounded oscillation of $c/s$.
 
 ### Only the anchor reading has uncertainty
 
