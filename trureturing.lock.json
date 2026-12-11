@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "ee912dd74c0221eae7c9380238e95c33b335be29",
-  "pinned_at": "2026-12-11T03:04:03Z",
+  "pinned_at": "2026-12-11T03:37:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2452,6 +2452,32 @@
       "statement_id": "sha256:8e67e70f245a2b970a6d2ca805ffbef91335c905194aad081d96a9f67c4a4f60",
       "line": 315,
       "signature": "theorem weighted_anchor_only_infimum {α t : ℝ} (hα : 0 < α) (ht : t ∈ Ioc (0 : ℝ) 1) : let u",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_capped_curvature_bounds": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedCappedCurvature.weighted_capped_curvature_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:faefe1227d176849bd40696e7dae694f8fc089595c3824f2ee50f2a3153bb2ec",
+      "line": 378,
+      "signature": "theorem weighted_capped_curvature_bounds {α : ℝ} : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_scaled_capped_trial_certificate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedCappedCurvature.weighted_scaled_capped_trial_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:faefe1227d176849bd40696e7dae694f8fc089595c3824f2ee50f2a3153bb2ec",
+      "line": 392,
+      "signature": "theorem weighted_scaled_capped_trial_certificate {α : ℝ} : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
