@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ee912dd74c0221eae7c9380238e95c33b335be29",
-  "pinned_at": "2026-12-11T03:04:03Z",
+  "commit": "bcf31e879a7e2bd1c0a651ddf2eb5682e7cb83da",
+  "pinned_at": "2026-12-11T03:42:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -11535,6 +11535,32 @@
       "statement_id": "sha256:15a5030cb4d959fd2422ddcb0135efd827a9d3695e8e59381ac0465064592482",
       "line": 95,
       "signature": "theorem sharp_inverse_bound [DecidableEq ι] (A B : Matrix ι ι ℤ) (hBA : B * A = 1) : IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x y, dist x y ≤ C * dist (readout A x) (readout A y)} (maxRowSum B) ∧ (Nonempty ι → ∀ (y : ι → UnitAddCircle) (t : ℝ), 0 < t → t ≤ 1 / (2 * max 1 (maxRowSum B)) → ∃ x, dist (readout A x) (readout A y) = t ∧ dist x y = maxRowSum B * t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.coprime_pair_sharp_inverse_factor": {
+      "module": "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.RedundantIntegerPhaseReadout.coprime_pair_sharp_inverse_factor",
+      "kind": "theorem",
+      "statement_id": "sha256:1e6f478c2358890f9149a0cb5302d7d31545f7a6914757ca97bdf31072529e2c",
+      "line": 102,
+      "signature": "theorem coprime_pair_sharp_inverse_factor {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (hc : p.Coprime q) : ∃ u v : ℤ, (p : ℤ) * u + (q : ℤ) * v = 1 ∧ 2 * |u - v| ≤ (p : ℤ) + (q : ℤ) ∧ |u| + |v| = |u - v| ∧ IsLeast {C : ℤ | ∃ a b : ℤ, (p : ℤ) * a + (q : ℤ) * b = 1 ∧ |a| + |b| = C} |u - v| ∧ IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x : UnitAddCircle, ‖x‖ ≤ C * max ‖p • x‖ ‖q • x‖} (↑(|u - v|) : ℝ) ∧ let x : UnitAddCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor": {
+      "module": "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor",
+      "kind": "theorem",
+      "statement_id": "sha256:1e6f478c2358890f9149a0cb5302d7d31545f7a6914757ca97bdf31072529e2c",
+      "line": 257,
+      "signature": "theorem three_five_seven_sharp_inverse_factor : IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x : UnitAddCircle, ‖x‖ ≤ C * max ‖3 • x‖ (max ‖5 • x‖ ‖7 • x‖)} 2 ∧ IsLeast {C : ℤ | ∃ a b c : ℤ, 3 * a + 5 * b + 7 * c = 1 ∧ |a| + |b| + |c| = C} 3 ∧ let x : UnitAddCircle",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
