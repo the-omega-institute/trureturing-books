@@ -1,6 +1,6 @@
 # Quartic gauge widths and position ambiguity
 
-[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? Adding a fixed midpoint probe changes the conclusion: three symmetric spatial readings confine every quartic collision to an explicit finite radius and exclude every centre in the original short-time window, even when both sources and gauges vary. All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
+[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? Adding a fixed midpoint probe gives a sharp degree boundary: three symmetric spatial readings confine every quartic collision to an explicit finite radius and exclude every centre in the original short-time window; real-rooted quintics restore exact ambiguity at every sufficiently large common centre while retaining every original budget. All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
 
 Fix distinct real $x_1,x_2$ and positive $y,t,C_0$ before choosing sources. Retain the finite Gaussian heat operator $T_t$ and put
 
@@ -264,7 +264,111 @@ Both sources are real-rooted with simple nonzero roots and simple/double origins
 
 **Original budgets and reading boundaries.** The original polynomial's gauge is still exactly $a_i=-\sum_{r\ne0}1/r$, $b_i=0$ in its finite factorization, with no freely multiplied exponential before heat. The radius exclusion permits arbitrary gauges on both sides, including shared, prescribed, exactly zero and $R$-dependent gauges, and every positive physical time. Restricting to the original $0<t\le y^2/(8192K^2)$, $K=2+C_0y^2$, simple/double origins, multiplicity cap two, simple real nonzero roots, both inverse-square tail bounds $C_0$, normalized simple-tail bound $1/4$ and raw/stripped initial $K$ bounds only reduces the candidate class. Since $K\ge2$, the original time bound gives $t\le y^2/32768<y^2/24$. No budget is relaxed to exclude equality of all three full complex readings at every real centre $X+\mu$; all three offsets are fixed before the sources. The two endpoints can still collide at the same centre, while adding their fixed midpoint excludes every such exact collision under the original promises.
 
-At each fixed actual centre, three valid readings in the short-time window determine a degree-at-most-four polynomial with a known origin zero up to a nonzero constant; at arbitrary positive times the conclusion outside the radius remains. This compares sources at the same $R$; it neither recovers an unknown $X$ nor compares sources using different position errors. Multiplication of all readings by the same $-y$ preserves the result. It is not a Pick-diagonal test and does not guarantee nonzero denominators. Uniform positive noisy separation, sharpness of the radius, a sufficient classification of surviving centres at longer times, and extensions to degree at least five, infinite canonical products, additional exponentials or nonzero Gaussian coefficients remain unproved here. The next section returns to the two endpoints and the complete gauge fibre still permitted by a fixed double source.
+At each fixed actual centre, three valid readings in the short-time window determine a degree-at-most-four polynomial with a known origin zero up to a nonzero constant; at arbitrary positive times the conclusion outside the radius remains. This compares sources at the same $R$; it neither recovers an unknown $X$ nor compares sources using different position errors. Multiplication of all readings by the same $-y$ preserves the result. It is not a Pick-diagonal test and does not guarantee nonzero denominators. The exact quintic contrast follows.
+
+**Quintics restore exact ambiguity at three readings (complete manual derivation).** Fix real $\mu$ and positive $d,y,t,C_0$ before selecting sources. There is an $R_0$ such that every real $R>R_0$ admits monic real-rooted quintics $F_s,F_m$, with respective simple and double origin zeros and all other roots positive and simple, having nonzero actual heat denominators and equal full complex logarithmic derivatives at all three $R+jd+iy$, $j=-1,0,1$. Both inverse-square tails are at most $C_0$, the normalized simple-source tail is at most $1/4$, and raw and stripped initial readings obey the same bound $K=2+C_0y^2$. The actual canonical gauges satisfy $b_i=0$ and $(Ra_s,Ra_m)\to(-4,-3)$, allowing any additional fixed positive absolute gauge bound. The common position error remains $X=R-\mu>0$, with all three probes unchanged. The construction works for each fixed positive $t$, including the entire original short-time window above.
+
+Reuse this section's $D,Y,A,B,C,H$. Put
+
+$$
+\begin{aligned}
+\phi(s)&=3s^3+As^2-Bs-3C,\\
+\phi(D)&=-3Y^2(3D+Y)<0,&\phi(D+Y)&=4DY(D+Y)>0.
+\end{aligned}
+$$
+
+The intermediate value theorem gives $D<s<D+Y$ with $\phi(s)=0$. Set $r=3s+A>D+3Y>0$ and $g=C/s>0$, so $sr-3g=B$. Choose local heat images
+
+$$
+\begin{aligned}
+P(u)&=u^4-ru^2+g,&Q(u)&=u^3-su,\\
+\operatorname{Wr}(P,Q)&=u^6+(r-3s)u^4+(sr-3g)u^2+sg=H(u).
+\end{aligned}
+$$
+
+Write $L(v)=v^2-rv+g$. Since $g=(sr-B)/3$,
+
+$$
+L(s)=-\{(s-D)(3s-D)+6Ys+3Y^2\}/3<0.
+$$
+
+As $L(0)=g>0$ and $L(v)\to+\infty$, it has two distinct positive roots, one in $(0,s)$ and one in $(s,\infty)$. Thus the four simple real roots of $P$ strictly interlace the three simple real roots of $Q$, and both heat images are nonzero at every nonreal probe. Inverse heat gives the local initial sources
+
+$$
+\begin{aligned}
+p_0&=T_{-t}P=u^4-(r+12t)u^2+g+2tr+12t^2,\\
+q_0&=T_{-t}Q=u^3-(s+6t)u.
+\end{aligned}
+$$
+
+The squared-variable quadratic of $p_0$ has positive constant and takes the value $L(s)-4rt-24t^2<0$ at $v=s+6t$. It too has two distinct positive roots straddling $s+6t$. Hence $p_0,q_0$ have respectively four and three simple real roots, for every positive $t$.
+
+**Six remainder equations give an exact branch.** Use real parameters $\boldsymbol\theta=(a,b,c,e,f,g)$ and define
+
+$$
+\begin{aligned}
+P_{\boldsymbol\theta}&=u^4+eu^2+fu+g,&Q_{\boldsymbol\theta}&=u^3+au^2+bu+c,\\
+p_{\boldsymbol\theta}&=T_{-t}P_{\boldsymbol\theta},&q_{\boldsymbol\theta}&=T_{-t}Q_{\boldsymbol\theta},\\
+\boldsymbol\theta_0&=(0,-s,0,-r,0,g),&\varepsilon&=1/R,\\
+F_s(z)&=z p_{\boldsymbol\theta}(z-R),&F_m(z)&=z^2q_{\boldsymbol\theta}(z-R),\\
+G_s(u)&=(1+\varepsilon u)p_{\boldsymbol\theta}(u)=\varepsilon F_s(R+u),\\
+G_m(u)&=(1+\varepsilon u)^2q_{\boldsymbol\theta}(u)=\varepsilon^2F_m(R+u).
+\end{aligned}
+$$
+
+Fixing the quartic's cubic coefficient at zero is an existence ansatz, not a classification of quintics. Let $\mathcal R(\varepsilon,\boldsymbol\theta)$ be the six ascending coefficients of the remainder of $\operatorname{Wr}(T_tG_s,T_tG_m)$ modulo the fixed monic $H$. This is a real polynomial map with $\mathcal R(0,\boldsymbol\theta_0)=0$. At $\varepsilon=0$, the undivided expression is
+
+$$
+u^6+2au^5+(3b-e)u^4+(4c-2f)u^3+(be-af-3g)u^2+(2ce-2ag)u+cf-bg.
+$$
+
+Its leading coefficient is always one, so taking the remainder subtracts only the fixed $H$ when differentiating in the parameters. At $a=c=f=0$, the Jacobian in the stated parameter order and its determinant at the base point are
+
+$$
+\begin{aligned}
+J&=\begin{pmatrix}
+0&-g&0&0&0&-b\\
+-2g&0&2e&0&0&0\\
+0&e&0&b&0&-3\\
+0&0&4&0&-2&0\\
+0&3&0&-1&0&0\\
+2&0&0&0&0&0
+\end{pmatrix},\\
+\det J&=8e(3b^2+be+3g)=-8r(3s^2+sr+3g)<0.
+\end{aligned}
+$$
+
+The analytic implicit-function theorem therefore gives real analytic $\boldsymbol\theta(\varepsilon)$ tending to $\boldsymbol\theta_0$ and satisfying $\mathcal R=0$ exactly for every sufficiently small $|\varepsilon|$. Thus $H$ divides the actual heat Wronskian; no finite Taylor approximation is substituted for an exact solution.
+
+**Real roots and actual denominators persist separately.** Choose disjoint small intervals with opposite endpoint signs around each simple real root of $p_0,q_0$. Coefficient continuity preserves the signs; the intermediate value theorem and degree count give exactly four and three simple real roots for nearby $p_{\boldsymbol\theta},q_{\boldsymbol\theta}$, all in some fixed $[-M,M]$. For $R>2M$, every translated nonzero physical root is positive and exceeds $R/2$, avoiding the origin. The two sources therefore have degree exactly five and precisely the required simple/double origin zeros, with multiplicity cap two; they are nonproportional.
+
+At $\varepsilon=0$, both $P,Q$ are nonzero at all six $jd\pm iy$. Coefficient continuity keeps every normalized heat value of $T_tG_s,T_tG_m$ on this finite bank nonzero. Heat commutes with translation and nonzero constant scaling, so the displayed normalization transfers both valid denominators and divisibility by $H$ to the original $T_tF_s,T_tF_m$, with the same physical time $t$. Division is now justified and all three full complex readings agree pairwise. Also require $R>\mu$ for the same $X>0$. These are finitely many sufficiently-large-$R$ conditions; their intersection covers every larger real centre, rather than only a sequence.
+
+**All budgets and gauges hold simultaneously.** The simple source has four nonzero roots and the double source three, all exceeding $R/2$. Hence
+
+$$
+\begin{aligned}
+\sum_s r_j^{-2}&<16/R^2,&\sum_m r_j^{-2}&<12/R^2,\\
+\sum_s|r_j^{-1}|&<8/R,&\sum_m|r_j^{-1}|&<6/R,\\
+\left|-y\frac{F_s'(iy)}{F_s(iy)}\right|&<1+8y/R,&
+\left|-y\frac{F_m'(iy)}{F_m(iy)}\right|&<2+6y/R.
+\end{aligned}
+$$
+
+The last bounds use $|iy-r_j|\ge r_j$. Increase $R$ until both square sums are at most $C_0$ and $16Y/R^2\le1/4$, retaining the normalized simple-tail bound. Requiring also $R>8/(C_0y)$ makes both raw readings strictly smaller than $K$. No explicit certified overall threshold $R_0$ is supplied.
+
+For each original polynomial, use its actual $a_i=-\sum_j1/r_j$ and $b_i=0$. Finite factorization gives exactly
+
+$$
+F_i(z)=C_i z^{m_i}e^{a_i z}\prod_j(1-z/r_j)e^{z/r_j},\qquad
+\frac1{iy-r_j}+\frac1{r_j}=\frac{iy}{r_j(iy-r_j)}.
+$$
+
+The exponentials cancel exactly, leaving the heat input unchanged. The stripped source $f_i=e^{-a_i z}F_i$ consequently satisfies $|-yf_i'(iy)/f_i(iy)|\le m_i+Y\sum_jr_j^{-2}\le K$. Uniformly bounded local roots also give $R/(R+v_j)\to1$ for each root, hence $(Ra_s,Ra_m)\to(-4,-3)$. Any fixed positive absolute gauge bound follows by further increasing $R$; exact zero, exact shared or arbitrary prescribed gauges are not imposed, and shrinking gauge windows are not classified.
+
+Choose $t$ in the original $0<t\le y^2/(8192K^2)$ from the outset. Every step and every budget still hold together, with original affine and chordal distances exactly zero. Thus in this common short-time window the degree-four exclusion boundary for three fixed symmetric readings is sharp: degree at most four excludes collisions at every common centre, while quintics collide at every sufficiently large common centre. The quintic construction itself holds for every positive time; it does not remove the quartic exclusion's time restriction.
+
+This supplies neither unknown-position recovery, uniform noisy separation, radius sharpness nor a sufficient classification of long-time surviving centres. Arbitrary nonsymmetric banks, multiple times, $C_0=0$, infinite canonical products, additional exponentials and nonzero Gaussian coefficients remain outside the claim; actual $\Xi$ simplicity and general Hecke/Dedekind/Artin GRH remain open, with no new arithmetic RH proof. The next section returns to the two endpoints and the complete gauge fibre still permitted by a fixed double source.
 
 ## Prescribed simple gauges and shared gauges {#sec-appm-quartic-shared-gauges}
 
