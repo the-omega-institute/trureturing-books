@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f18ae2a4e59d147e89ccc94751f7f9960a2743c4",
-  "pinned_at": "2026-12-11T19:33:11Z",
+  "commit": "6962eb8d1f0e3aa6affdd34df1a04bf224abb129",
+  "pinned_at": "2026-12-11T20:25:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2436,7 +2436,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeakOuterCurvatureLimit.weak_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:4f974f6adbe1b1a1186159772b8a1ac5b1368d02e7daeb81ca598c85fe3054b0",
+      "statement_id": "sha256:6830787b2b2b8f5c0d9fc5eb2526082e9223df547b2c5df184a78379d1ef18ea",
       "line": 940,
       "signature": "theorem weak_outer_curvature_limit : let readCost",
       "axioms": [
@@ -2470,9 +2470,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedJointCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedJointCurvatureLimit.joint_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:da987c5efbd20749bec5c24bf53879a77fb698449cf2e88a04909086bae5d92b",
+      "statement_id": "sha256:2a91081673904c4b8c6290bd24b695928ac19deaf941be0b1810bf560d7aec93",
       "line": 803,
       "signature": "theorem joint_curvature_limit : let readModulus",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedNearMinimizerLocalization.weighted_near_minimizer_localization": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedNearMinimizerLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedNearMinimizerLocalization.weighted_near_minimizer_localization",
+      "kind": "theorem",
+      "statement_id": "sha256:7d617218c00f06377606cf3cbdbd2b23507a00affa29bd98257a869e900b4e0e",
+      "line": 837,
+      "signature": "theorem weighted_near_minimizer_localization : let readGap",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

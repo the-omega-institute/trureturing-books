@@ -457,9 +457,34 @@ $$
 
 在零上限处，内项可拆成锚项与外项，两项的有效权重分别为 $\alpha+\beta$ 与 $\beta+\gamma$。在正上限处，利用 [@thm-app-m-nyman-weighted-hessian-cap] 比较零上限极小点和距正上限归一化下确界至多 $c^2$ 的试探点处的 Hessian 增量。两组设计的深度都趋于 $(1,1)$，单位方向都满足 $d_1+d_2\to0$，带权外项 Hessian 都趋于零。沿这些方向，$1/(2uv)$ 的 Hessian 趋于 $1/2$。比较两个下确界保留了这一系数。
 
-两个极限给出 $c^5m/\alpha=4+\frac{40}{3}(6/5)^{1/4}s+c/2+o(s+c)$，涵盖 $c/s$ 振荡或趋于无穷的情形。若 $c/s\to\lambda<\infty$，则 $s$ 尺度的系数为 $\frac{40}{3}(6/5)^{1/4}+\lambda/2$。零上限处使用延拓后的归一化 Hessian。正上限近极小点的间隙经缩放后如何收敛，仍待证明。
+两个极限给出 $c^5m/\alpha=4+\frac{40}{3}(6/5)^{1/4}s+c/2+o(s+c)$，涵盖 $c/s$ 振荡或趋于无穷的情形。若 $c/s\to\lambda<\infty$，则 $s$ 尺度的系数为 $\frac{40}{3}(6/5)^{1/4}+\lambda/2$。零上限处使用延拓后的归一化 Hessian。
 
 固定上限可以改变该系数。取 $\alpha=1$、$t=0$、$c=1$，对每个 $\varepsilon>0$，模数至少为 $81/16$，而 $L$ 趋于 $4$。此时差商最终与 $1/2$ 有正距离。
+
+#### 近极小曲率样本的深度与方向
+
+最优模数给出曲率的下界。要在误差小于四次根尺度时接近这个下界，采样的外深度、间隙和扰动方向必须同时满足相应的尺度关系。
+
+::: {.theorem #thm-app-m-nyman-near-minimizer-localization title="近极小曲率样本的四次根间隙与方向" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedNearMinimizerLocalization.weighted_near_minimizer_localization"}
+固定 $\alpha>0$，令 $\varepsilon\downarrow0$、$s=\varepsilon^{1/4}$，取最终属于 $[0,1]$ 的占比 $t=t(\varepsilon)$，并用权重 $(\alpha,\alpha\varepsilon t,\alpha\varepsilon(1-t))$。设 $H_c(u,v;d)$ 为上限归一化代价的方向 Hessian，$m$ 为正上限 $c$ 下的最优物理曲率模数。合法样本满足 $0<u<v\le1$ 与 $d_1^2+d_2^2=1$。
+
+若 $c=c(\varepsilon)$ 最终属于 $(0,1]$，则存在最终合法的样本族，满足 $0\le H_c-c^5m<s^2$ 最终成立，且 $(H_c-c^5m)/s\to0$。
+
+若 $c$ 最终为正且 $c/s$ 最终有上界，则对任意最终合法的样本族，$(H_c-c^5m)/s\to0$ 当且仅当以下三个极限同时成立：
+
+$$
+\frac{1-v}{s}\longrightarrow0,\qquad
+\frac{v-u}{s}\longrightarrow(6/5)^{1/4},\qquad
+\frac{(d_1+d_2)^2}{s}\longrightarrow0.
+$$
+
+:::
+
+::: proof
+对两方向证明中各自局部化的样本，Hessian 的上限增量与最优值的上限增量除以 $c$ 后同趋于 $\alpha/2$。由 $c/s$ 的上界可在零上限处研究一阶误差。径向投影 $(u,v)\mapsto(u/v,1)$ 给出五次齐次缩放，从而控制 $1-v$。外边界上，间隙剖面 $10r+4/r^3$ 在极小点附近有二次增长，旋转后的 Hessian 同时保留横向二次项。反过来，三个极限把剖面值压到最小值，并使径向和方向误差为 $o(s)$。完整证明由 Lean 内核检查。
+:::
+
+方向结论允许反对角线的两个符号。固定正上限仍有上述近极小样本。缩放定位的等价条件覆盖有界振荡的 $c/s$。
 
 ### 仅锚点读数有公差
 
