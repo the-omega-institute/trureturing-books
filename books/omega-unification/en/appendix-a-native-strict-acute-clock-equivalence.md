@@ -847,3 +847,66 @@ $$
 The same chart continues at $k=1$ with $x=0$, $H_+(1,\theta)=1/[\theta(1-\theta)]-5$ and the equal-leg norm formula just proved. Since $H_+>0$, both $u,v$ are positive. Every positive-product preparation with the ordered overlap assumption occurs in this chart, including both equal-leg assignments. Unit norm gives $\theta\in[\beta/(1+\beta),1/(1+\beta)]$, using $y^2,z^2\le1$ and $t\ge\beta$. On a guard $p,q\in[\delta,1-\delta]$ one has $\beta\ge\delta^2/2$, bounding these denominators uniformly away from zero. In the negative chart $4X_0+uv/X_0\le2$ gives $uv/2\le X_0\le1/2$, so $u/2\le R\le1/(2v)$. These direct charts provide uniformly bounded parameter domains on strict compact overlap guards, with the positive chart also covering the equal-overlap degeneration.
 
 The original symbolic replay `native-global-overlap-fibre.py` and the independent extension `native-global-overlap-fibre-independent-audit/check.py` both exit successfully using exact SymPy identities. They verify the inverse product formulas, branch expressions and derivatives, quartic degree, universal positive-branch midpoint, equal-leg threshold, odds transformations, homogeneity, imbalance derivative and direct charts. The inequalities, root counts and domain coverage follow from the strict convexity and explicit bounds proved above.
+
+## A regular negative-product fibre fold with identical folded clocks
+
+`ARGUED / CERT` The equal-overlap negative-product fibre gives a local physical ambiguity at $p=q=P=1/3$. For $0<P<1/3$ set $a=P(1-P)/2$ and take $r=-yz>0$ on the negative-product branch. The unit-norm condition $4r+a^2/r=(1-P)^2$ has two distinct positive roots
+$$
+r_\pm(P)=\frac{(1-P)\bigl((1-P)\pm\sqrt{(1+P)(1-3P)}\bigr)}8,\qquad r_+r_-=a^2/4.
+$$
+Choose the preparation and its two canonical vertices as
+$$
+Q(P,r)=(w,x,y,z)=\left(\sqrt{P+r},\frac{r+a}{\sqrt r},-\sqrt r,\sqrt r\right),\quad B=(w,z,x,y),\quad C=(w,y,-z,-x).
+$$
+For either root, the squared norm is $P+2a+4r+a^2/r=1$. The three signed overlaps are exactly $Q\cdot B=B\cdot C=P$ and $Q\cdot C=P-2a=P^2$. Thus all three overlaps are positive; the product $yz$ is negative. Their common fold arrives at $P_*=1/3$, $r_*=1/18$ with preparation
+$$
+Q_*=\left(\frac{\sqrt{14}}6,\frac{\sqrt2}2,-\frac{\sqrt2}6,\frac{\sqrt2}6\right).
+$$
+For $\epsilon=1/3-P>0$ the exact root expression gives
+$$
+r_\pm=\frac1{18}\pm\frac{\sqrt\epsilon}{6}+\frac\epsilon6\pm\frac{3\epsilon^{3/2}}{16}+O(\epsilon^2),\qquad r_+-r_-=\frac{\sqrt\epsilon}3+O(\epsilon^{3/2}).
+$$
+The smooth preparation derivative at fixed $P=P_*$ is
+$$
+Q_r(P_*,r_*)=\left(\frac{3\sqrt{14}}{14},-\frac{3\sqrt2}2,-\frac{3\sqrt2}2,\frac{3\sqrt2}2\right),\qquad Q_*\cdot Q_r=0,\qquad \|Q_r\|^2=99/7.
+$$
+Write $Q_\pm=Q(P,r_\pm(P))$. Since $Q_+-Q_-=Q_r(r_+-r_-)+O(\epsilon)$ and the dot product $Q_+\cdot Q_-$ tends to one, the projective distance $d_{\rm proj}(Q_+,Q_-)=\sqrt{1-(Q_+\cdot Q_-)^2}$ satisfies
+$$
+\lim_{\epsilon\downarrow0}\frac{d_{\rm proj}(Q_+,Q_-)}{\sqrt\epsilon}=\frac{\sqrt{77}}7,
+\qquad \lim_{\epsilon\downarrow0}\frac{d_{\rm proj}(Q_\pm,Q_*)}{\sqrt\epsilon}=\frac{\sqrt{77}}{14}.
+$$
+The relation $d_{\rm proj}^2=\|Q_+-Q_-\|^2(1+Q_+\cdot Q_-)/2$ for these unit states justifies this metric limit. It gives the square-root sensitivity of the overlap inverse at the fold, including a precise nonzero geometric separation between the two distinct preparations with identical signed overlaps.
+
+The physical scalar mount $m=(0,1,0,-1)/\sqrt2$ is one of the 24 permitted projective mounts. Its heights are
+$$
+h_A=h_C=\frac{a}{\sqrt{2r}},\qquad h_B=\sqrt{2r}.
+$$
+At the fold all three heights equal $1/3$. The equal-height normal arc of overlap $c$ has squared height amplitude $2(1/3)^2/(1+c)$. The smallest overlap here is the direct one $1/9$, so the maximum squared height over the three prescribed arcs is $1/5<1/2$. This is strictly inside the actual regular belt. Continuity keeps the three arcs of both branches regular for all sufficiently small positive $\epsilon$.
+
+At the two roots the height pair is swapped. The root product gives $h_A(r_+)=h_B(r_-)$ and $h_B(r_+)=h_A(r_-)$. The physical prescribed-arc length $L(h_1,h_2;c)$ is a function of its two scalar heights and normal overlap, invariant under endpoint reversal. Consequently, using $h_A=h_C$ and $p=q=P$, both legs have the same length within each branch, and each of these leg lengths equals the corresponding length of the other branch. Use common fixed actual speed $v_0\in(0,1)$ in the ultrastatic metric with light speed one, as in the established arc-body clock protocol. A leg of length $L$ takes coordinate time $L/v_0$ and proper time $L\sqrt{1-v_0^2}/v_0$. The two folded preparations therefore have identical coordinate and proper time schedules at the stations $B,C$. Their reset-log readings on both legs are exactly $-\log P$, and the direct normal reading is $-\log(P^2)$. These are equality statements for calibrated clock readings at the corresponding stations of two distinct geometric preparations. [Actual arc-body clock protocol](appendix-a-arc-body-transport.md)
+
+A calibrated actual direct-length measurement separates this local pair. For the equal-height direct arc of overlap $d=P^2$, write its squared scalar-height amplitude as $J=2h_A^2/(1+d)$. Its branch values are
+$$
+J_+=\frac{4r_-}{1+P^2},\qquad J_-=\frac{4r_+}{1+P^2},\qquad J_- -J_+=\frac65\sqrt\epsilon+O(\epsilon^{3/2}).
+$$
+At the fold $J=1/5$. With $\phi=\arccos d$ use the symmetric normal-angle parameter $t\in[-\phi/2,\phi/2]$. The radial variable is $r_n=1-J\cos^2t$ and the speed identity from the regular-belt proof gives $V^2=1/2-(1-J)g^2(r_n)$, where $g^2(r)=(\sqrt r/\sqrt2-1/4)/r^2$. Differentiate at fixed $d$ to obtain
+$$
+\partial_J L_{\mathrm{dir}}(J,d)=\int_{-\phi/2}^{\phi/2}\frac{g^2(r_n)+(1-J)(g^2)'(r_n)\cos^2 t}{2\sqrt{1/2-(1-J)g^2(r_n)}}\,dt,\qquad (g^2)'(r)=\frac{1/2-3\sqrt r/(2\sqrt2)}{r^3}.
+$$
+The outward interval replay uses symmetry, $t=\phi z/2$ for $0\le z\le1$, and multiplies the integrand by $\phi$. Each of 4096 rational $z$ bins encloses its entire contribution. At the fold and on the full rectangle $|J-1/5|,|d-1/9|\le1/100000$, every bin verifies $r_n>1/2$ and positive speed. This gives differentiability and a uniform strictly negative interval derivative. In particular the replay and independent endpoint checks enclose the fold derivative in $(-0.00472,-0.00405)$ and the rectangle derivative in $(-0.005,-0.00376)$. Hence the two direct lengths satisfy $L_{\mathrm{dir},+}(P)>L_{\mathrm{dir},-}(P)$ for sufficiently small $\epsilon>0$. By the mean-value theorem and continuity,
+$$
+\lim_{\epsilon\downarrow0}\frac{L_{\mathrm{dir},+}-L_{\mathrm{dir},-}}{\sqrt\epsilon}=-\frac65\partial_J L_{\mathrm{dir}}(1/5,1/9)\in(0.00486,0.00566).
+$$
+The same strict ordering holds for the direct coordinate and proper times at fixed common speed. The geometric separation and this direct-length separation both have square-root order. Each folded length already exceeds its own direct length by the strict equal-leg obstruction. The additional result is exact coincidence between the station clocks of the two folded preparations and their separation by the actual direct-arc clock.
+
+Both source replays `native-global-overlap-fold-conditioning.py` and `native-global-overlap-fold-clock-derivative.py` were independently executed successfully. Supplementary exact symbolic checks verify the three overlap and unit-norm identities throughout the algebraic roots, the mount heights, the root product, both series and the speed derivative identity. The metric and clock conclusions use the signed normal-vertex, physical scalar-mount and common-speed ultrastatic observation model.
+
+The native line camera also distinguishes the folded pair with a precise leading coefficient. In the calibrated canonical quaternion coordinates, put
+$$
+R=\operatorname{Im}(\bar Q_*Q_r)=\left(-\frac{5\sqrt7}7,\ 2-\frac{3\sqrt7}7,\ 2+\frac{3\sqrt7}7\right),\qquad |R|^2=99/7.
+$$
+The relative quaternion $\bar Q_-Q_+$ has imaginary part $R\sqrt\epsilon/3+O(\epsilon)$, since $Q_*\cdot Q_r=0$. For the calibrated native $j$ probe define the line projector $P_j(Q)=(Qj\bar Q)(Qj\bar Q)^{\mathsf T}$ in the retained laboratory frame. If $v$ is the imaginary part of the relative unit quaternion, write $\delta=|v|^2-(v\cdot j)^2$. Rodrigues' formula gives line overlap $1-2\delta$ and exact squared Frobenius projector difference $8\delta(1-\delta)$. Consequently
+$$
+\lim_{\epsilon\downarrow0}\frac{\|P_j(Q_+)-P_j(Q_-)\|_F}{\sqrt\epsilon}=\sqrt{\frac{8(62+12\sqrt7)}{63}}>0.
+$$
+A common known left registration of the quaternion frame preserves this matrix distance by orthogonal conjugation. Thus the calibrated native frame observation separates the same two preparations at square-root order, despite exact coincidence of their overlap readings and folded station clocks. The extended symbolic replay verifies the relative tangent and the squared camera coefficient exactly.
