@@ -628,7 +628,141 @@ Thus $M=(\ell/\pi^2)[\log(1/t_\ell)+1-t_\ell+O(t_\ell^2)]$. Substituting $t_\ell
 In the physical window, the identity $D_2=(g_2/T_2)(\eta_2-\sigma_2)$ has trace ratio $g_2/T_2\sim(2/\pi)(\log A)/A$ at fixed $\ell$, and the disturbance of the reference state $\sigma_2$ tends to zero. For both floor conventions the fixed-spacing theorem thus gives the full trace-norm coefficients $d_\ell$ and $(2/\pi)d_\ell$. Dividing each by two gives the half trace-norm coefficients. The expansion applies to the coefficients obtained in these width limits.
 :::
 
-The adjacent-cell trace-norm estimate uses the following identity for self-adjoint dilations.
+Using these coefficients when the spacing shrinks with the window width requires an estimate uniform in $\ell$. The error in the crossing kernel is concentrated near two depths, the center of the window and the end of the last complete cell. Slicing the exterior by depth bounds the trace-norm error of the Gram operator before normalization by an absolute constant.
+
+::: {.theorem #thm-ou-order-two-uniform-width-small-spacing title="Uniform finite-width comparison at order two for small spacing" status="written-proof" proof="pf-ou-order-two-uniform-width-small-spacing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9957, comment 7627558536, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1987"}
+First take the Gaussian cutoff limit at each fixed physical half-width $A$ and center. Use the single, full-weight positive Cauchy covariance after carrier removal and the lattice and symbol of [@thm-ou-order-two-critical-depth-disturbance]. Suppose $A\ge 2e^2$, $H=\log A$, and $0<\ell\le1$. Take $n=\lfloor\log(A/2)/\ell\rfloor$ or $n=\lfloor H/\ell\rfloor$. For the full trace-norm disturbance $\Delta_Y=\|(1-\Pi_{A,\ell})Y\|_1$, an absolute constant $c$ works for both floors in
+
+$$
+\begin{aligned}
+|\Delta_{\eta_2}-d_\ell|&\le cH^{-1},\\
+\left|\frac{A}{H}\Delta_{D_2}-\frac{2}{\pi}d_\ell\right|
+&\le c\left[H^{-1}+\min\left(1,\frac{H^2}{A\ell}\right)\right].
+\end{aligned}
+$$
+
+In the half trace-norm convention, the disturbances, comparison coefficients, and error bounds are halved.
+:::
+
+::: {.proof #pf-ou-order-two-uniform-width-small-spacing}
+loning contributed this proof. Use the physical window operators above and write $T=n\ell$ and $b=e^{-T}$. Both floors give $T\ge1$, $|T-H|\le\log 2+1$, and $1/2\le b/a\le e$. All constants below are absolute.
+
+**Slicing the crossing Gram operator.** Measured from either endpoint, the inward distance is $x=e^{-s}\in(0,2)$ and the outward distance is $z=e^{-u}>0$. Including the square-root Jacobians in the unitary coordinate changes gives the crossing kernel and its model
+
+$$
+c_\pm(u,s)=\frac{e^{-(u+s)/2}}{2\pi(a\pm i(e^{-s}+e^{-u}))},
+\qquad \widetilde c_\pm(u,s)=\mp i h(u-s)\mathbf1_{(0,T)}(s),
+\qquad h(w)=\frac1{4\pi\cosh(w/2)} .
+$$
+
+The plus sign is for the left endpoint. At either endpoint let $R=C_\pm-\widetilde C_\pm$. Write $w=e^{-s}+e^{-u}$. The modulus of the actual kernel relative to the homogeneous kernel is $w/\sqrt{a^2+w^2}$. On $0<s<T$, the modulus of their difference relative to the homogeneous kernel is $a/\sqrt{a^2+w^2}$. Since $w\asymp e^{-\min(s,u)}$ and $a\asymp e^{-T}$,
+
+$$
+|R(u,s)|\le c\,e^{-|s-u|/2}
+\begin{cases}
+1 & -\log 2<s<0,\\
+e^{s-T} & 0<s<T,\\
+\min(1,e^{T-\min(s,u)}) & T<s.
+\end{cases}
+$$
+
+Square the bound and integrate over $s$. The first interval contributes at most $c e^{-|u|}$. On the second, $|s-u|+2(T-s)\ge |u-T|+T-s$ gives a bound of $c e^{-|u-T|}$. On the tail with $u\le T$, integrating $e^{u-s}$ gives $e^{u-T}$. For $v=u-T>0$, set $r=s-T$ and split at $r=v$. The two integrals, up to a constant, are $\int_0^v e^{-v-r}dr$ and $\int_v^\infty e^{-r-v}dr$, whose sum is at most $2e^{-v}$. The squared row integral is thus at most $c(e^{-|u|}+e^{-|u-T|})$.
+
+Let $Q_j$ multiply by the indicator of the exterior depth interval $J_j=[j,j+1)$, and let $\|\cdot\|_2$ denote the Hilbert–Schmidt norm. The squared row integral gives
+
+$$
+\sum_{j\in\mathbb Z}\|Q_jR\|_2
+\le c\sum_{j\in\mathbb Z}
+\left(e^{-\operatorname{dist}(J_j,0)/2}+e^{-\operatorname{dist}(J_j,T)/2}\right)\le c,
+\qquad \sup_j\|Q_j\widetilde C_\pm\|_2\le\|h\|_{L^2(\mathbb R)} .
+$$
+
+Translating by the integer part of either center leaves a geometric series on each side. Integrating the row bound also gives $\|R\|_2^2\le c$. For the mixed product, the Hilbert–Schmidt product inequality gives the absolutely trace-norm-convergent series
+
+$$
+R^*\widetilde C_\pm=\sum_j(Q_jR)^*(Q_j\widetilde C_\pm),
+\qquad
+\sum_j\|(Q_jR)^*(Q_j\widetilde C_\pm)\|_1
+\le\sum_j\|Q_jR\|_2\|Q_j\widetilde C_\pm\|_2\le c .
+$$
+
+The finite sums of the slice projections converge strongly to the identity, so the partial sums converge strongly to the left-hand side. Trace-norm convergence implies operator-norm convergence, so the two limits agree. The trace-norm error of any finite partial sum is bounded by the omitted terms in the majorant.
+
+The adjoint mixed term has the same bound, and $\|R^*R\|_1=\|R\|_2^2$. Adding these three terms bounds the Gram error at each endpoint. Pulling the Grams back to the common physical input and adding over the orthogonal exterior outputs gives $\|G_2-\widetilde C^*\widetilde C\|_1\le c$, where $\widetilde C$ is the pair of model crossings. The bound includes blocks across the center and blocks involving the tails. Finite pinching averages conjugations by the cell sign unitaries and contracts the trace norm. Hence $\Delta_{G_2}=\Delta_{\widetilde C^*\widetilde C}+O(1)$.
+
+**Periodic comparison.** The Gram kernel of each model is $\int_{\mathbb R}h(u-s)h(u-t)\,du=k(s-t)$. In distance coordinates $x=e^{-s}$ and $y=e^{-t}$, integration gives $\sqrt{xy}(\log y-\log x)/(4\pi^2(y-x))$, with diagonal value $k(0)$. The model input supports on the two sides are orthogonal, so the model Gram is the direct sum of two copies of the convolution compression $K_T$ to $(0,T)$, extended by zero on the tails. The one-cell compression $C_0$ has trace $\ell\|h\|_{L^2(\mathbb R)}^2=\ell k(0)$.
+
+The periodized operator $K_T^{\rm per}$ has kernel $\sum_{j\in\mathbb Z}k(x-y+jT)$. For $j\ge1$, the wrap is the compression of the half-line Hankel kernel $k(x+y+S)$, $S=(j-1)T$, composed with the input reflection $y\mapsto T-y$. The negative wrap is its adjoint. From $k(z)=(4\pi^2)^{-1}\sum_{q\ge0}z e^{-\alpha_q z}$ for $z>0$, with $\alpha_q=q+1/2$, take $v_q(x)=e^{-\alpha_q x}$ and $u_q(x)=xv_q(x)$. On the half-line the rank-one expansion is
+
+$$
+\frac1{4\pi^2}\sum_{q\ge0}e^{-\alpha_q S}
+\bigl(u_q\otimes v_q+v_q\otimes u_q+S v_q\otimes v_q\bigr).
+$$
+
+Here $f\otimes p$ acts by $w\mapsto f\langle p,w\rangle$. From $\|v_q\|^2=(2\alpha_q)^{-1}$ and $\|u_q\|^2=2/(2\alpha_q)^3$, the $q$th term has trace norm at most $(4\pi^2)^{-1}e^{-\alpha_q S}[(\sqrt2\,\alpha_q^2)^{-1}+S/(2\alpha_q)]$. At $S=0$ the inverse-square sum converges. For $S>0$ there is exponential decay in $q$, and for $S\ge1$ the sum is bounded by $c(1+S)e^{-S/2}$. Testing on compact supports in the interior identifies the kernel by local uniform convergence. Compression and reflection do not increase the norm. Since $T\ge1$, summing over $S=(j-1)T$ gives $\|K_T^{\rm per}-K_T\|_1\le c$. The same estimate with $S=(|m|-1)\ell$ gives $\sum_m\|C_m\|_1<\infty$ for each fixed $\ell$.
+
+Subtract the original cell diagonal $I_n\otimes C_0$ from both compressions. The periodized difference has $(i,j)$ block $\sum_{r\in\mathbb Z}C_{j-i+rn}-\mathbf1_{i=j}C_0$, so the diagonal wraps remain covered by the error bound. The vector $(n^{-1/2}e^{ij\theta_p})_{j=0}^{n-1}$, with $\theta_p=2\pi p/n$, gives the eigenvalue $e^{im\theta_p}$ for the cyclic shift $(V_m f)_i=f_{i+m\bmod n}$. The exact fibers are therefore $L_\ell(\theta_p)=F_{\theta_p}-C_0$, where $F_\theta=\sum_m e^{im\theta}C_m$. The trace norm of the periodized difference is $\sum_{p=0}^{n-1}\|L_\ell(\theta_p)\|_1$.
+
+**Phase sampling.** Put $\beta_j=(\theta+2\pi j)/\ell$. For the orthonormal basis $\ell^{-1/2}e^{i\beta_j x}$, the identity $e^{im\theta}e^{i\beta_j y}=e^{i\beta_j(y+m\ell)}$ unfolds the cell integrals to the line. The convolution multiplier $g(\xi)=1/(4\cosh^2(\pi\xi))$ computed above gives the eigenvalues $g(\beta_j)$ of $F_\theta$. Thus $F_\theta\ge0$, and
+
+$$
+\int_0^{2\pi}\operatorname{Tr}F_\theta\,\frac{d\theta}{2\pi}
+=\frac{\ell}{2\pi}\int_{\mathbb R}g(\xi)\,d\xi=\ell k(0),
+\qquad d_\ell\le2 .
+$$
+
+Rescale the cell unitarily to $(0,1)$. Let $X$ be coordinate multiplication and $P_\gamma$ the rank-one projection onto the unit vector $e^{i\gamma x}$. Then $F_\theta=\sum_j g(\beta_j)P_{\theta+2\pi j}$. Since $P_{\theta+2\pi j}=e^{i\theta X}P_{2\pi j}e^{-i\theta X}$, the projection derivative is $i[X,P_{\theta+2\pi j}]$, of trace norm at most $2\|X\|$. Integrate the derivative bounds for finite sums and use the $\beta_j$ intervals to tile the frequency line. Exponential decay of $g$ gives trace-norm convergence at each point of a variation partition, so
+
+$$
+\operatorname{Var}_1(F)\le 2\|X\|\ell\int_{\mathbb R}g+\int_{\mathbb R}|g'|
+=\ell/\pi+1/2 .
+$$
+
+The last integral uses evenness and monotonicity on the positive half-line. The function $f(\theta)=\|F_\theta-C_0\|_1$ is periodic, and the reverse triangle inequality gives $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$. On each interval $[\theta_p,\theta_{p+1}]$, with $\theta_n=2\pi$, the difference between the left sample and the interval mean is bounded by the variation on that interval. Hence
+
+$$
+\left|\sum_{p=0}^{n-1} f(\theta_p)-n\int_0^{2\pi}f(\theta)\,\frac{d\theta}{2\pi}\right|
+\le \operatorname{Var}(f)\le c .
+$$
+
+Periodic comparison and sampling give $Tk(0)d_\ell+O(1)$ for the off-diagonal trace norm of one model copy. Including both copies and the physical Gram error gives $\Delta_{G_2}=2Tk(0)d_\ell+O(1)$.
+
+**Normalization and the reference state.** Use the squared Fourier kernel of $K_AP$ and the triangular overlap weight for the distance difference $w$ in the unit window to obtain
+
+$$
+\begin{aligned}
+W_2&=\frac{2}{2\pi}\int_0^\infty e^{-2a\xi}\,d\xi=\frac{A}{4\pi},\\
+T_2&=\frac1{2\pi^2}\int_0^2\frac{2-w}{a^2+w^2}\,dw
+=\frac{A\arctan A-\tfrac12\log(1+A^2)}{2\pi^2},\\
+g_2&=\frac{A\arctan(1/A)+\tfrac12\log(1+A^2)}{2\pi^2}
+=\frac{H+1+O(A^{-2})}{2\pi^2}.
+\end{aligned}
+$$
+
+The squared integrals also give trace-class membership of the Grams. We have $g_2\ge H/(2\pi^2)$ and $T_2\gtrsim A$ by integrating on $0<w<a$, while $W_2$ bounds $T_2$ above. Since $T=H+O(1)$ and $d_\ell\le2$, dividing $\Delta_{G_2}$ by $g_2$ proves the first estimate. Also $T_2=W_2-g_2$ and $H/A=O(H^{-1})$ give $r_A=(A/H)(g_2/T_2)=2/\pi+O(H^{-1})$.
+
+At a binary cut the distances $x,y$ to the cut run over intervals of length at most $2$. Take $\alpha=4/A$, $\epsilon=\pm1$, and $\zeta=e^{i\epsilon\pi/4}$. The crossing kernel $[2\pi(\alpha-i\epsilon(x+y))]^{-1}$ of $X_2$ has the rank-one integral representation
+
+$$
+\frac{\zeta}{2\pi}\int_0^\infty e^{-\zeta\alpha t}e^{-\bar\zeta xt}e^{-\bar\zeta yt}\,dt .
+$$
+
+The kernel in the integrand has trace norm at most $(2\pi)^{-1}e^{-\alpha t/\sqrt2}\min(2,1/(\sqrt2 t))$. Splitting the integral at $1$ and $1/\alpha$ gives $O(1+H)$, so the integral converges in trace norm and the scalar Laplace integral identifies the kernel. The adjoint corner has the same bound. The product of the $2n+1$ binary pinchings retains exactly the cell diagonal. Telescoping the product and using contractivity gives $\Delta_{\sigma_2}\le c(2n+1)(1+H)/A$. Positivity and unit trace also give $\Delta_{\sigma_2}\le2$. Using $n\le H/\ell$ yields $\Delta_{\sigma_2}\le c\min(1,H^2/(A\ell))$. The identity $D_2=(g_2/T_2)(\eta_2-\sigma_2)$ and the reverse triangle inequality give $|(A/H)\Delta_{D_2}-r_A\Delta_{\eta_2}|\le r_A\Delta_{\sigma_2}$. The defect estimate and the trace ratio now give the second bound.
+:::
+
+**Coefficients in the joint limit.** Let $A\to\infty$ and $\ell=\ell(A)\downarrow0$, with $L=\log(1/\ell)$. Write $p_\ell$ for the sum of the explicit $\ell L$, $\ell$, $\ell^2$, $\ell^3L^3$, and $\ell^3L^2\log L$ terms in the preceding proof, so $2-d_\ell=p_\ell+O(\ell^3L^2)$. See [@thm-ou-order-two-small-spacing-expansion]. The uniform width bounds give
+
+$$
+\begin{aligned}
+2-\Delta_{\eta_2}&=p_\ell+O(\ell^3L^2+H^{-1}),\\
+\frac4\pi-\frac AH\Delta_{D_2}
+&=\frac2\pi p_\ell+O\!\left(\ell^3L^2+H^{-1}+\min(1,H^2/(A\ell))\right).
+\end{aligned}
+$$
+
+For any listed term of scale $\varepsilon$, the condition $H\varepsilon\to\infty$ suffices to retain its coefficient and all preceding coefficients in both deficits. An eventual bound $H\ell^3L^2\ge c_0>0$ retains an absolute-order $O(\ell^3L^2)$ remainder in both, with constant $c(1+c_0^{-1})$ for the fixed lower bound $c_0$. Indeed, each term scale and the remainder scale are eventually bounded by a constant times $\sqrt\ell$. In each regime the corresponding scale times $H$ is bounded below, so $\ell\gtrsim H^{-2}$ along that path and the reference term is $O(H^4/A)=o(H^{-1})$. Under the remainder condition, $H^{-1}$ can be of the same order as $\ell^3L^2$. The half trace-norm deficits and their terms are halved.
+
+At large spacing the calculation turns to the trace norm across the boundary between neighboring cells. The following self-adjoint dilation identity reduces a pair of adjoint crossing blocks to the trace norm of one block.
 
 ::: {.theorem #thm-ou-trace-class-dilation title="Trace norm of a self-adjoint dilation" lean="D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation"}
 Let $H$ be a complete complex Hilbert space and $Y:H\to H$ a trace-class bounded linear operator. Its self-adjoint dilation $D(Y)$ (`dilation Y` in Lean) acts on the Hilbert direct sum $H\oplus H$ (`WithLp 2 (H × H)`) as the block operator
