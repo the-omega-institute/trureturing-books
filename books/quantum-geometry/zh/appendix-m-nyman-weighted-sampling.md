@@ -296,6 +296,24 @@ $$
 完整证明经 Lean 内核核验。
 :::
 
+#### 仅有锚权时的精确系数
+
+::: {.theorem #thm-app-m-nyman-pure-anchor-curvature-limit title="等深角点达到纯锚权的曲率系数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureAnchorCurvatureLimit.pure_anchor_curvature_limit"}
+令 $\beta=\gamma=0$ 并固定 $\alpha>0$。设 $m(c)$ 是使 $F(a,b)-m(a^2+b^2)/2$ 在 $0<a<b\le c$ 上为凸函数的实数 $m$ 的上确界。则
+$$
+\lim_{c\downarrow0} c^5 m(c) = 4\alpha .
+$$
+在延拓域 $0<u\le v\le1$ 上，极限代价 $G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})$ 在任何欧氏单位方向的 Hessian 值都至少为 $4\alpha$。在 $(1,1)$，存在取等的单位方向。延拓域内其余深度对的每个单位方向都给出严格更大的曲率。
+:::
+
+::: proof
+当 $0\le c\le1/2$ 时，归一化锚代价在正深度处光滑延拓到等深边界。第一项的对数曲率与第二项的凸性给出单位方向 Hessian 下界 $3\alpha/(4u^2v)$。此界将最小点限制在远离 $u=0$ 的共同紧集上。联合连续性给出最小值的收敛。Hessian 判据与从严格有序深度逼近时的连续性保证延拓域上的最小值等于小正尺度的 $c^5m(c)$。
+
+在 $c=0$，齐次性将 Hessian 化为边 $v=1$ 上的值乘以 $v^{-5}$。平方和分解表明，在这条边上，方向 Hessian 随 $x=1/u$ 严格增加。当 $x=1$ 时，将其矩阵除以 $\alpha$ 得到对角元为 $8$、非对角元为 $4$ 的矩阵，较小特征值为 $4$，对应的单位特征向量与 $(1,-1)$ 平行。合法深度对沿 $v=1$、$u\uparrow1$ 逼近该角点。
+
+完整证明由 Lean 内核检查。
+:::
+
 ### 仅锚点读数有公差
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="精确下确界与节点合并深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
