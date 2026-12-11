@@ -682,6 +682,113 @@ $$
 
 Combining these inequalities proves the asserted strict enclosure. In particular $\beta(c,d)=1-c+3c^2/4+O(c^3)$ uniformly over all positive drift caps. The second-order coefficient uses all four reciprocal roots with balanced signs; it is not supplied by concentrating on one root. These are manual zero-time proofs. The earlier finite heat-error bound can perturb a sufficient noise margin, but cannot transfer the sharp radius, its exact endpoint semantics or its collision witnesses to positive clocks.
 
+The cubic term is the first to distinguish the drift budget. Put $\kappa=d/\sqrt c=\alpha/\sqrt{C_0}>0$, and define
+
+$$
+A_\kappa=\begin{cases}
+1/16,&0<\kappa<1,\\
+1/8,&1\le\kappa<2,\\
+5/16,&\kappa\ge2,
+\end{cases}
+\qquad B_\kappa=\frac34+A_\kappa.
+$$
+
+Fix any $0<\eta\le1$. For $0<\kappa\le1-\eta$ or $1\le\kappa\le2-\eta$, require $0<c\le\min\{1/100,\eta^2/128\}$; for $\kappa\ge2$, only $0<c\le1/100$ is needed. Then
+
+$$
+\left|\beta(c,\kappa\sqrt c)
+-\left(1-c+\frac34c^2-B_\kappa c^3\right)\right|<480c^4.
+$$
+
+Thus every fixed $\kappa>0$ has this cubic expansion. At $\kappa=1,2$ the right-hand coefficients apply, respectively $B_\kappa=7/8,17/16$, while $0<\kappa<1$ gives $13/16$. The uniform estimate requires the stated distance from the next excluded threshold; approaching a threshold from below as $c$ varies does not automatically satisfy this remainder bound. This is consistent with the preceding second-order estimate uniform over all $d>0$. Keeping the original $C_0,\alpha$ fixed and sending the probe height $y\to0$ fixes $\kappa$ and gives the dimensional law
+
+$$
+y\beta(C_0y^2,\alpha y)
+=y-C_0y^3+\frac34C_0^2y^5
+-B_{\alpha/\sqrt{C_0}}C_0^3y^7+O(C_0^4y^9),
+$$
+
+with absolute error less than $480C_0^4y^9$ under the stated conditions. The two drift thresholds are $\alpha=\sqrt{C_0},2\sqrt{C_0}$.
+
+The proof uses the same compactification without changing the physical sources. Since the tail is at most $c<1/4$, substituting $u=\sqrt c\,v$ gives exactly the feasible domain $V_\kappa=\{v\in\mathbb R^4:\sum v_i^2\le1,\ |\sum v_i|\le\kappa\}$. Write $s=\sum v_i^2$ and $p_j=\sum v_i^j$. The preceding centre localization restricts the required expansion to $|x|\le6c^{3/2}$, where uniformly
+
+$$
+\begin{aligned}
+I_{\sqrt c v}(x)
+&=1+cs-c^2p_4+c^3p_6+2xc^{3/2}p_3-x^2+E,\\
+|E|&\le32c^4.
+\end{aligned}
+$$
+
+To check the remainder, put $D_0=1+u^2$, $\delta=-2xu+x^2u^2$, and use the exact identity
+
+$$
+\frac1{D_0+\delta}
+=\frac1{D_0}-\frac\delta{D_0^2}
++\frac{\delta^2}{D_0^2(D_0+\delta)}.
+$$
+
+The bounds $|\delta|\le3|x||u|$ and $D_0+\delta\ge4/5$ give $|g_x(u)-g_0(u)-2xu^3/D_0^2|\le13x^2u^4$. Also use $|D_0^{-2}-1|\le2u^2$, $g_0(u)=u^2-u^4+u^6-u^8/(1+u^2)$ and an origin-term remainder at most $x^4$. The total error obeys
+
+$$
+|E|\le c^4+4|x|c^{5/2}+13x^2c^2+x^4
+\le(25+468c+1296c^2)c^4<32c^4.
+$$
+
+Complete the square in $x$. Setting $G(v)=p_6+p_3^2$ and $J_c(v)=cs-c^2p_4+c^3G(v)$ gives
+
+$$
+\left|S_{c,d}(1)-\left(1+\max_{v\in V_\kappa}J_c(v)\right)\right|
+\le32c^4.
+$$
+
+For the upper bound, discard the negative square at the actual maximum. For the lower bound, choose $x=c^{3/2}p_3$ at any proxy maximizer; $|p_3|\le1$ puts it in the expansion interval. Neither step requires an unproved exchange of extrema.
+
+Put $q=1-s\ge0$ and $r=\sum_i(v_i^2-s/4)^2\ge0$, so $p_4=s^2/4+r$. The balanced vector $(1/2,1/2,-1/2,-1/2)$ belongs to every $V_\kappa$ and gives $J_c=c-c^2/4+c^3/16$. Since $G\le2$ on the unit ball, a proxy maximizer must satisfy
+
+$$
+(1-c/2)cq+c^2r\le2c^3,\qquad
+q\le3c^2,\qquad r\le2c.
+$$
+
+Choose $\sigma_i=\operatorname{sign}(v_i)$, with either sign at zero, and set $w_i=\sigma_i/2$. Factoring the difference of squares gives $||v_i|-1/2|\le2|v_i^2-1/4|$, and $\sum(v_i^2-1/4)^2=r+q^2/4$, hence
+
+$$
+\begin{aligned}
+h:=\|v-w\|_2&\le2\sqrt r+q,&
+\left|\sum v_i-\sum w_i\right|&\le2h,\\
+|G(v)-G(w)|&\le21h\le42\sqrt r+21q,&
+G(w)&=\frac1{16}+\frac{(\sum w_i)^2}{16}.
+\end{aligned}
+$$
+
+Here the mean-value estimate for sixth powers gives $|p_6(v)-p_6(w)|\le12h$, and that for cubes gives $|p_3(v)-p_3(w)|\le6h$. Since $|p_3(v)|\le1$ and $|p_3(w)|\le1/2$, the squared-cube difference is at most $9h$. Thus the constant $21$ holds on the whole unit ball.
+
+Now $|\sum w_i|$ is one of $0,1,2$, corresponding to sign counts $2{:}2,3{:}1,4{:}0$. If $\kappa\le1-\eta$ and an unbalanced pattern occurred, feasibility would force $\eta\le4\sqrt r+2q\le4\sqrt{2c}+6c^2<\eta$, a contradiction: under $c\le\eta^2/128$ the last expression is at most $\eta/2+6\eta^4/16384<\eta$. For $1\le\kappa\le2-\eta$, the same argument excludes the all-equal-sign pattern. For $\kappa\ge2$, Cauchy--Schwarz makes the entire unit ball drift-feasible. The largest allowed $G(w)$ is therefore exactly $A_\kappa$, attained by a feasible equal-magnitude vector.
+
+At a proxy maximizer, substitute the defect identity and complete another square:
+
+$$
+\begin{aligned}
+J_c(v)&\le c-\frac{c^2}4+A_\kappa c^3
+-cq(1-c/2-21c^2)-\frac{c^2q^2}4
+-c^2r+42c^3\sqrt r\\
+&\le c-\frac{c^2}4+A_\kappa c^3+441c^4.
+\end{aligned}
+$$
+
+Here $1-c/2-21c^2>0$, and $-c^2r+42c^3\sqrt r\le441c^4$. The matching equal-magnitude vector gives the lower bound without the $441c^4$ term. Writing $S_{\rm ref}=1+c-c^2/4+A_\kappa c^3$ yields $S_{\rm ref}-32c^4\le S_{c,d}(1)\le S_{\rm ref}+473c^4$. The compactification allows repeated roots, while the preceding contraction and generic perturbation approximate these vectors by actual quintics satisfying every original budget, including the strict drift endpoints at $\kappa=1,2$.
+
+Finally put $\phi(S)=\sqrt{2/S-1}$. Both $S_{c,d}(1),S_{\rm ref}\in[1,1.02]$, where $|\phi'(S)|^2=1/[S^3(2-S)]\le1$, so $|\beta-\phi(S_{\rm ref})|\le473c^4$. For $R_c=1-c+3c^2/4-(3/4+A_\kappa)c^3$, direct multiplication cancels the coefficients through degree three in $S_{\rm ref}(1+R_c^2)-2$. The absolute coefficients of degrees four through nine are bounded respectively by $35/16,89/32,581/256,303/128,799/1024,1445/4096$; their weighted sum at $c\le1/100$ is less than $3$. Also $R_c,\phi(S_{\rm ref})>49/50$, so
+
+$$
+|\phi(S_{\rm ref})-R_c|
+=\frac{|S_{\rm ref}(1+R_c^2)-2|}
+{S_{\rm ref}(\phi(S_{\rm ref})+R_c)}<2c^4.
+$$
+
+Combining the bounds gives $|\beta-R_c|<475c^4<480c^4$ and completes the cubic comparison. It preserves the exact-quintic endpoint meanings at the critical radius and still evaluates only zero-time scalar acquisition.
+
 ### A wider position interval throughout the original heat window {#sec-appm-local-quadrature-wider-window}
 
 Now restore degree at most five, the original inverse-square budget and the original $K,T$, without changing any physical parameter. The actual denominator bound, $|q_F|<6$ and heat error $1/200$ hold at every real centre. For independently unknown $|R_s|,|R_m|\le3y/4$ and $t_s,t_m\in[0,T]$, the initial simple reading is at most $M<253/200$ and the initial double reading is at least $32/25$. Applying the heat error separately gives
