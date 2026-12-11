@@ -92,3 +92,62 @@ Let $\mu,\nu$ be two unnormalized limits of mass $G$. The weak-limit characteriz
 Fix $P_0\in\mathcal L$ and let $V$ be the real linear span of $P-P_0$ over $P\in\mathcal L$. Each $\sigma\in V$ has mass zero and a finite exponential moment against its total variation, since it is a finite linear combination of these laws. The moment functionals $m_k(\sigma)=\int t^k\,d\sigma(t)$ separate $V$ by analyticity and Fourier uniqueness. If $V$ is finite-dimensional, the descending subspaces of common kernels of $m_1,\ldots,m_n$ have zero intersection and stabilize. Thus some finite moment map is injective. Equivalence of norms on $V$ bounds its Kantorovich–Rubinstein norm by a fixed constant times the maximum discrepancy in those moments. This is the claimed $W_1$ bound on $P-Q$; when $V=\{0\}$ the result is immediate.
 
 If $V$ has infinite dimension, choose $n+2$ affinely independent members $P_1,\ldots,P_{n+2}$ of $\mathcal L$. A nonzero vector $(a_j)$ solves $\sum_j a_j m_k(P_j)=0$ for $0\le k\le n$. Since $\sum_j a_j=0$, the positive and negative coefficients have a common absolute sum $s>0$. The two corresponding convex combinations divided by $s$ are distinct by affine independence and match through order $n$. The actual dimension of $V$ remains open.
+
+## Quantitative approximation by finite-energy profiles {#ou-zeta-all-height-finite-energy-approximation}
+
+For every normalized limit $P=\mu/G$ and sufficiently large $R$, there is a real-output control with energy at most $R+480e^{-R/6}$. Its energy-centered law $Q_R$, normalized by its own mass, satisfies
+$$
+ W_1(P,Q_R)\le C(1+R)e^{-R/6},\qquad
+ \left|\int x^k\,d(P-Q_R)(x)\right|\le C_k(1+R)^k e^{-R/6}
+ \quad(k\in\mathbb Z_{\ge1}).
+$$
+The constants are uniform over $P$. Use the repaired profile $\eta_R$ of the [weak-limit proof](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-measure-limits). Put $P_R=\eta_R/m_R$, $d=445e^{-R/6}$, $\varepsilon_R=480e^{-R/6}$. Since $m_R\ge G$, the repair inequality implies $P_R(g)\le e^{\varepsilon_R}P(g_d)$ for every bounded nonnegative Lipschitz $g$, where $g_d(x)=\sup_{|y-x|\le d}g(y)$. Extension from compact tests follows by increasing compact cutoffs and dominated convergence. Applying it to $M\pm f$ for $|f|\le M$ and $\mathrm{Lip}(f)\le K$ gives
+$$
+ |(P_R-P)(f)|\le2M(e^{\varepsilon_R}-1)+e^{\varepsilon_R}Kd.
+$$
+Decreasing Lipschitz approximations to the closed half-lines give $P_R([x,\infty))\le e^{\varepsilon_R}P([x-d,\infty))$ and $P_R((-\infty,x])\le e^{\varepsilon_R}P((-\infty,x+d])$. Thus the two laws have a uniform bound $Ce^{-t/6}$ on the mass of $|x|\ge t$ by the [limit tails](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-limit-density).
+
+Clip the argument of a $1$-Lipschitz test vanishing at zero to $[-R,R]$. Its supremum is at most $R$ and integrated tails give clipping cost $O(e^{-R/6})$ in both expectations. The bounded-test inequality gives the claimed Wasserstein rate for $P_R$. For the clipped $k$th power the supremum and Lipschitz bounds are $R^k$ and $kR^{k-1}$. Each discarded expectation is at most $Ck\int_R^\infty t^{k-1}e^{-t/6}dt$, which gives the moment rate for $P_R$. The profile has energy $B(z_R)\le\delta_R\le R+\varepsilon_R$. The energy-centered probability $Q_R$ is $P_R$ translated by $-s_R$ for $0\le s_R=\delta_R-B(z_R)\le2\varepsilon_R$. Translation costs at most $s_R$ in $W_1$. The integrand difference in a moment is bounded by $ks_R(|x|+s_R)^{k-1}$, with expectation $O_k(\varepsilon_R)$ by the uniform tails. The estimate gives approximation for each given limit law. An effective choice of target law and a convergence rate for a prescribed kernel sequence remain open.
+
+## Improved resolution within the limit class {#ou-zeta-all-height-improved-moment-resolution}
+
+With $0<a<1/6$ and the same transformed error $E_n$, put $T=(a/\pi)\log(n+1)$. For normalized all-height limit laws $P,Q$,
+$$
+ W_1(P,Q)\le C_a T^{-5/4}(1+\log T)^{1/4}+(2/\pi)T^3E_n,\qquad T\ge1.
+$$
+Matching through order $n\ge1$ gives $O((\log(n+1))^{-5/4}(1+\log\log(n+2))^{1/4})$.
+
+Take $h=1/T$, let $Y$ have the even bandlimited Schwartz density used above, and put $L=\log(1/h)$ and $R=12L$ for small $h$. In the comparison of $P$ and its smoothing by $hY$, replacing $P$ by $Q_R$ costs at most $2W_1(P,Q_R)=O((1+R)h^2)$ by contraction under convolution. The density $u(t)=e^{t/2}|R_z(B-t)|/m$ of $Q_R$ has $B\le R+480e^{-R/6}$ and $m\ge G$. The bound $|R'_z(v)|\le2(v+B)$ for $v\ge0$ and the continuous zero extension at the cutoff show that $u$ is locally absolutely continuous and
+$$
+ \int_{-M-1}^{M+1}|u'(t)|\,dt\le\tfrac12+C(1+R+M)e^{M/2},\qquad M\ge1.
+$$
+The exponential's derivative contributes at most $\frac12\int u$, and the remaining derivative is bounded by $Ce^{t/2}(1+R+|t|)$ on its support. The uniform tail estimate for $P_R$ carries over to $Q_R$ under the bounded translation.
+
+Clip $hY$ to $[-1,1]$ to obtain a symmetric variable $Z$. This costs $O(h^3)$ in $W_1$ by the third absolute moment of $Y$. Let $U$ be the distribution function of $Q_R$. For $|z|\le1$,
+$$
+ \int_{-M}^M|U(x-z)-U(x)+zu(x)|\,dx
+ \le \frac{z^2}{2}\int_{-M-1}^{M+1}|u'(t)|\,dt .
+$$
+Write the remainder as the integral of $u(x)-u(x-v)$ from $0$ to $z$ and integrate the derivative bound in $x$. Symmetry cancels the linear term in expectation. Outside $[-M,M]$, Fubini bounds $\int_{|x|>M}|U(x-z)-U(x)|\,dx$ by $|z|Q_R(|t|\ge M-1)$. Each point counted between $x$ and $x-z$ contributes on an interval of $x$ of length at most $|z|$. The distribution-function formula for $W_1$ and the bounds on $\mathbb E|Z|$ and $\mathbb E Z^2$ give a smoothing cost at most $C[h^2(1+R+M)e^{M/2}+he^{-M/6}+h^3]$. With $M=\tfrac32(L-\log L)$ this is $O(h^{5/4}L^{1/4})$.
+
+Use this bound for smoothing both $P$ and $Q$ with the original bandlimited kernel. Fourier inversion and integration over $[-T,T]$ give the same bound $T^3\sup_{|t|\le T}|F(t)|/\pi$ as above. Uniform third absolute moments of the smoothed laws give exterior error $O(T^{-2})$. The strip bound then gives the displayed coefficient on $T^3E_n$ and an exponentially small term absorbed into the first term. The common first moment bound covers the bounded range of $T$.
+
+## Signed weak limits of prime amplitudes {#ou-zeta-all-height-signed-prime-limits}
+
+For any all-height near-optimal sequence with $\mu_r\Rightarrow\mu$, replace $|F_r(\log p)|$ in $\mu_r$ with $F_r(\log p)$ to get a signed measure $\sigma_r$. Then $\sigma_r\Rightarrow w_\mu(t)\,dt$ for a unique continuous $w_\mu$ such that $|w_\mu|$ is the density of $\mu$. The signs of any two such densities agree wherever both are nonzero.
+
+For two fixed real-output profiles $b_i(t)=e^{t/2}R_{z_i}(\delta_i-t)$ with $\delta_i\ge B(z_i)$, take their [bounded-shift recoveries](appendix-g-prime-quantile-precision.md#ou-zeta-finite-cutoff-profiles) at the same $r$ and average the kernels. The local signed Fourier limits and the Stieltjes prime comparison give limiting prime-amplitude mass $\frac12\int|b_1+b_2|$. Above $u=A/2$, the sum of the two polynomial Fourier envelopes is integrable after multiplication by $e^{(u-A)/2}A/u$. Below that threshold its contribution before normalization is $O(e^{A/4})$. The mixture has cutoff at most $A+O(1)$, so the higher-power sum is $O(A)=o(S(r))$ by harmonic summation for squares and absolute convergence for larger exponents. The [all-height lower bound](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-precision) therefore gives
+$$
+ \int|b_1+b_2|\ge2G,\qquad
+ \int(|b_1|+|b_2|-|b_1+b_2|)
+ \le(\|b_1\|_1-G)+(\|b_2\|_1-G).
+$$
+For the repair profiles $b_R=e^{t/2}R_{z_R}(\delta_R-t)$, $|b_R|$ tends locally uniformly to the density of $\mu$ along integer $R$. Total mass convergence upgrades this to $L^1$. The real identity $|a-b|=||a|-|b||+|a|+|b|-|a+b|$ and the displayed estimate give a unique signed $L^1$ limit $w_\mu$, independent of the repair subsequences. On every compact interval where $|w_\mu|>0$, the late $b_R$ have constant sign by continuity and local convergence of their absolute values. Their $L^1$ limit fixes the sign there, and setting it to zero where the absolute density vanishes gives a continuous representative. Applying the estimate between two repair families gives pairwise sign agreement by continuity.
+
+For the original signed measures fix a compact Lipschitz test $f$ on $[-T,T]$. Use the [explicit repair](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-effective) with fixed $R>T+2$ large enough that $445e^{-R/6}<1$. On $u-A\in[-T,T]$ the cutoff equals one and the additive low-frequency correction vanishes for small $r$. The repaired transform there is $N_0^{-1}(F_r*\phi_s)(u/q)$ before the final Schwartz approximation, with $N_0\to1$, $1\le q\le1+136r e^{-R/6}$ and $\phi_s$ a probability density supported on $|t|\le36e^{-R/6}$. The final approximation may have $o(1)$ total error in the normalized signed coefficients by coefficientwise convergence on a finite common enlarged support.
+
+Stieltjes prime replacement applies to the two signed tests by the bound and Lipschitz estimate on each transform. In the convolution change variables to $u=q(v+t)$, with $t$ averaged against $\phi_s$. On the union of the shifted and unshifted test windows, $|u-v|\le444e^{-R/6}+o(1)$ and $|v-A|\le T+1$. With $W(u)=e^{u/2}/u$, the Jacobian factor $qW(u)/W(v)=(v/(v+t))e^{(u-v)/2}$ is $1+O(e^{-R/6})+o(1)$ there. The shifted weighted test differs from $f(v-A)$ by at most $C_f e^{-R/6}+o(1)$. Its error is integrated against $W(v)|F_r(v)|$, whose normalized mass on this window is bounded by the full normalized prime amplitude plus $o(1)$ by absolute Stieltjes replacement. Therefore
+$$
+ \limsup_{r\to0}|\sigma'_r(f)-\sigma_r(f)|\le C_f e^{-R/6}
+$$
+for the repaired signed measure $\sigma'_r$ at fixed $R$. The total variations of $\sigma_r$ equal $\mu_r$ and are tight and bounded. For any signed subsequential weak limit, extract a further subsequence at each fixed integer $R$ so that the signed repaired measures converge on compact tests to $b_R(t)\,dt$ by the bounded-shift theorem. Let $R$ tend to infinity in the fixed-test comparison and use $b_R\to w_\mu$ in $L^1$. The signed weak limit is $w_\mu(t)\,dt$, since compact Lipschitz tests separate signed measures and tightness extends the convergence to bounded continuous tests.

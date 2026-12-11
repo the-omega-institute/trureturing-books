@@ -92,3 +92,62 @@ $$
 固定 $P_0\in\mathcal L$，令 $V$ 为所有 $P-P_0$（$P\in\mathcal L$）的实线性张成。每个 $\sigma\in V$ 为这些概率律的有限线性组合，其质量为零，且相对于其总变差有有限指数矩。由解析性和 Fourier 唯一性，矩泛函 $m_k(\sigma)=\int t^k\,d\sigma(t)$ 分离 $V$ 中的元素。若 $V$ 有限维，前 $n$ 个矩泛函的共同核构成递减子空间链，且交集为零，故在有限步后稳定为零。这样某个有限矩映射为单射。有限维范数等价性给出 $V$ 的 Kantorovich–Rubinstein 范数至多为这些矩差绝对值的最大值乘以固定常数；对 $P-Q$ 即为所求的 $W_1$ 界。若 $V=\{0\}$，结论立即成立。
 
 若 $V$ 无限维，对每个 $n\ge1$ 取 $\mathcal L$ 中 $n+2$ 个仿射无关元素 $P_1,\ldots,P_{n+2}$。存在非零实向量 $(a_j)$ 满足 $\sum_j a_j m_k(P_j)=0$，其中 $0\le k\le n$。由 $\sum_j a_j=0$，正、负系数的绝对值之和相同，记为 $s>0$。两组组合分别除以 $s$，由凸性均属 $\mathcal L$，且由仿射无关性不相同，两者前 $n$ 阶矩却一致。$V$ 的实际维数仍是开放问题。
+
+## 有限能量廓形的定量逼近 {#ou-zeta-all-height-finite-energy-approximation}
+
+对每个归一化极限 $P=\mu/G$ 及充分大的 $R$，存在能量至多为 $R+480e^{-R/6}$ 的实输出控制。将其能量居中律除以自身总质量得 $Q_R$，它满足
+$$
+ W_1(P,Q_R)\le C(1+R)e^{-R/6},\qquad
+ \left|\int x^k\,d(P-Q_R)(x)\right|\le C_k(1+R)^k e^{-R/6}
+ \quad(k\in\mathbb Z_{\ge1}).
+$$
+常数对 $P$ 一致。用[弱极限证明](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-measure-limits)中的修复廓形 $\eta_R$，置 $P_R=\eta_R/m_R$，$d=445e^{-R/6}$，$\varepsilon_R=480e^{-R/6}$。由 $m_R\ge G$ 及修复比较，对有界非负 Lipschitz 函数 $g$ 有 $P_R(g)\le e^{\varepsilon_R}P(g_d)$，其中 $g_d(x)=\sup_{|y-x|\le d}g(y)$。从紧支检验函数过渡时，取递增的紧支截断并用控制收敛。对 $|f|\le M$、$\mathrm{Lip}(f)\le K$ 的 $f$，将比较用于 $M\pm f$，得到
+$$
+ |(P_R-P)(f)|\le2M(e^{\varepsilon_R}-1)+e^{\varepsilon_R}Kd.
+$$
+取递减的 Lipschitz 函数逼近闭半直线的指示函数，可得 $P_R([x,\infty))\le e^{\varepsilon_R}P([x-d,\infty))$ 和 $P_R((-\infty,x])\le e^{\varepsilon_R}P((-\infty,x+d])$。结合[极限尾界](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-limit-density)，两个概率律在 $|x|\ge t$ 上的质量均受 $Ce^{-t/6}$ 一致控制。
+
+将零点取零的 $1$-Lipschitz 检验函数的自变量截到 $[-R,R]$，得到上确界至多为 $R$ 的函数。尾积分给出两个期望中各 $O(e^{-R/6})$ 的截断误差。有界检验不等式遂给出 $P_R$ 的 Wasserstein 逼近速率。截断的 $k$ 次幂的绝对上界与 Lipschitz 常数分别为 $R^k$、$kR^{k-1}$，每个舍弃的期望至多为 $Ck\int_R^\infty t^{k-1}e^{-t/6}dt$，从而得到 $P_R$ 的矩误差界。该廓形能量为 $B(z_R)\le\delta_R\le R+\varepsilon_R$。能量居中概率律 $Q_R$ 由 $P_R$ 平移 $-s_R$ 得到，其中 $0\le s_R=\delta_R-B(z_R)\le2\varepsilon_R$。平移的 $W_1$ 代价至多为 $s_R$，矩被积函数之差至多为 $ks_R(|x|+s_R)^{k-1}$，由一致尾界其期望为 $O_k(\varepsilon_R)$。这一估计适用于每个给定极限律。如何有效选定目标律，以及如何给出预先指定核序列的收敛速率，仍待解决。
+
+## 实际极限类的改进分辨率 {#ou-zeta-all-height-improved-moment-resolution}
+
+取 $0<a<1/6$，沿用变换后误差 $E_n$ 并置 $T=(a/\pi)\log(n+1)$。对归一化的全高度极限律 $P,Q$，
+$$
+ W_1(P,Q)\le C_a T^{-5/4}(1+\log T)^{1/4}+(2/\pi)T^3E_n,\qquad T\ge1.
+$$
+若前 $n\ge1$ 阶矩一致，得到 $O((\log(n+1))^{-5/4}(1+\log\log(n+2))^{1/4})$。
+
+令 $h=1/T$，令 $Y$ 服从上文所用的偶对称带限 Schwartz 密度。对充分小的 $h$，置 $L=\log(1/h)$、$R=12L$。比较 $P$ 与其经 $hY$ 平滑的结果时，由卷积压缩性，用 $Q_R$ 代替 $P$ 的代价至多为 $2W_1(P,Q_R)=O((1+R)h^2)$。$Q_R$ 的密度为 $u(t)=e^{t/2}|R_z(B-t)|/m$，其中 $B\le R+480e^{-R/6}$、$m\ge G$。当 $v\ge0$ 时有 $|R'_z(v)|\le2(v+B)$，且截止点处零延拓连续。因此 $u$ 局部绝对连续，且
+$$
+ \int_{-M-1}^{M+1}|u'(t)|\,dt\le\tfrac12+C(1+R+M)e^{M/2},\qquad M\ge1.
+$$
+指数因子的导数贡献至多为 $\frac12\int u$，其余导数部分在支撑上受 $Ce^{t/2}(1+R+|t|)$ 控制。$Q_R$ 由 $P_R$ 作有界平移得到，因此保有一致尾界。
+
+将 $hY$ 截到 $[-1,1]$，得到对称随机变量 $Z$。由 $Y$ 的三阶绝对矩，截断的 $W_1$ 代价为 $O(h^3)$。记 $U$ 为 $Q_R$ 的分布函数。对 $|z|\le1$，
+$$
+ \int_{-M}^M|U(x-z)-U(x)+zu(x)|\,dx
+ \le \frac{z^2}{2}\int_{-M-1}^{M+1}|u'(t)|\,dt .
+$$
+将余项写为 $u(x)-u(x-v)$ 从 $0$ 到 $z$ 的积分，再对 $x$ 积分使用导数界。由对称性，期望中的线性项消去。对 $[-M,M]$ 外的部分，由 Fubini 定理，$\int_{|x|>M}|U(x-z)-U(x)|\,dx$ 至多为 $|z|Q_R(|t|\ge M-1)$，因为介于 $x$ 与 $x-z$ 的每个点只在长度至多为 $|z|$ 的 $x$ 区间上有贡献。由 $W_1$ 的分布函数公式及 $\mathbb E|Z|$ 与 $\mathbb E Z^2$ 的界，平滑代价至多为 $C[h^2(1+R+M)e^{M/2}+he^{-M/6}+h^3]$。取 $M=\tfrac32(L-\log L)$，得到 $O(h^{5/4}L^{1/4})$。
+
+用原带限核平滑 $P,Q$，两者均适用此界。Fourier 反演后在 $[-T,T]$ 上积分，得到与上文相同的 $T^3\sup_{|t|\le T}|F(t)|/\pi$ 界。平滑律的三阶绝对矩一致有界，区间外误差为 $O(T^{-2})$。由带域估计得到所列 $T^3E_n$ 的系数，其余指数小量吸收进首项。对有界的 $T$，用共同一阶矩界即可。
+
+## 素数振幅的带符号弱极限 {#ou-zeta-all-height-signed-prime-limits}
+
+沿任意满足 $\mu_r\Rightarrow\mu$ 的全高度近最优序列，在 $\mu_r$ 中用 $F_r(\log p)$ 代替 $|F_r(\log p)|$，得到带符号测度 $\sigma_r$。则 $\sigma_r\Rightarrow w_\mu(t)\,dt$，其中 $w_\mu$ 唯一且连续，$|w_\mu|$ 为 $\mu$ 的密度。对任两个这样的带符号密度，凡两者均非零处，符号一致。
+
+对两个固定实输出廓形 $b_i(t)=e^{t/2}R_{z_i}(\delta_i-t)$，其中 $\delta_i\ge B(z_i)$，在同一尺度 $r$ 取它们的[有界截止偏移恢复核](appendix-g-prime-quantile-precision.md#ou-zeta-finite-cutoff-profiles)并平均。局部带符号 Fourier 极限与 Stieltjes 素数比较给出混合核的极限素数振幅质量 $\frac12\int|b_1+b_2|$。对 $u\ge A/2$，两项 Fourier 多项式包络之和乘以 $e^{(u-A)/2}A/u$ 后可积。低频部分在归一化前贡献 $O(e^{A/4})$。混合核的截止至多为 $A+O(1)$。平方项用调和和控制，更高次项绝对收敛，故高次幂和为 $O(A)=o(S(r))$。由[全高度下界](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-precision)得
+$$
+ \int|b_1+b_2|\ge2G,\qquad
+ \int(|b_1|+|b_2|-|b_1+b_2|)
+ \le(\|b_1\|_1-G)+(\|b_2\|_1-G).
+$$
+对修复廓形 $b_R=e^{t/2}R_{z_R}(\delta_R-t)$，沿整数 $R$，$|b_R|$ 局部一致收敛到 $\mu$ 的密度，总质量收敛继而给出 $L^1$ 收敛。由实数恒等式 $|a-b|=||a|-|b||+|a|+|b|-|a+b|$ 及上式，$b_R$ 有唯一带符号 $L^1$ 极限 $w_\mu$，与修复子序列的选择无关。在 $|w_\mu|>0$ 内的任一紧区间上，绝对值的局部一致收敛使充分靠后的连续 $b_R$ 具有常符号，$L^1$ 极限固定该符号。在绝对密度为零处取零，得到连续代表。将上述估计用于两个修复族，由连续性可知符号相容。
+
+对原带符号测度，取支撑于 $[-T,T]$ 的 Lipschitz 检验函数 $f$。在[显式修复](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-effective)中固定 $R>T+2$，且充分大以使 $445e^{-R/6}<1$。在 $u-A\in[-T,T]$ 上，对充分小的 $r$，截断为一且附加低频项为零。作最后的 Schwartz 逼近前，修复变换在此等于 $N_0^{-1}(F_r*\phi_s)(u/q)$，其中 $N_0\to1$、$1\le q\le1+136r e^{-R/6}$，概率密度 $\phi_s$ 支撑在 $|t|\le36e^{-R/6}$。最后逼近可在共同有限的扩大频率支撑上逐系数收敛，从而归一化带符号系数的总误差可取为 $o(1)$。
+
+两种变换均有界并满足 Lipschitz 界，故 Stieltjes 素数替代适用于两种带符号检验。在卷积中作 $u=q(v+t)$ 变换，对 $t$ 按 $\phi_s$ 取平均。在原窗口与变换后窗口的并集上，$|u-v|\le444e^{-R/6}+o(1)$ 且 $|v-A|\le T+1$。对 $W(u)=e^{u/2}/u$，权重的 Jacobian 因子 $qW(u)/W(v)=(v/(v+t))e^{(u-v)/2}$ 在该处为 $1+O(e^{-R/6})+o(1)$。移位后的加权检验与 $f(v-A)$ 相差至多 $C_f e^{-R/6}+o(1)$。该误差对 $W(v)|F_r(v)|$ 积分，由绝对值版本的 Stieltjes 替代，此窗归一化质量受全部归一化素数振幅加上 $o(1)$ 控制。因此对固定 $R$ 和修复后的带符号测度 $\sigma'_r$，
+$$
+ \limsup_{r\to0}|\sigma'_r(f)-\sigma_r(f)|\le C_f e^{-R/6}
+$$
+成立。$\sigma_r$ 的总变差测度等于 $\mu_r$，故有界且紧。对任意带符号子序列弱极限，在每个固定整数 $R$ 上用有界偏移定理取进一步子序列，修复测度在紧支检验下收敛到 $b_R(t)\,dt$。在固定检验比较中令 $R$ 趋于无穷并用 $b_R\to w_\mu$ 的 $L^1$ 收敛。紧支 Lipschitz 检验分离带符号测度，紧性将收敛延伸到有界连续检验，所以所求极限为 $w_\mu(t)\,dt$。
