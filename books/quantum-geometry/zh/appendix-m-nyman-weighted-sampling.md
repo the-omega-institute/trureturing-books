@@ -151,6 +151,31 @@ $$
 
 两个偏导界须在同一个合法试算点成立。取 $(\alpha,\beta,\gamma)=(1,1,0)$ 和 $(a,b)=(0.50446777,0.96664807)$。用精确有理数求值可知，两个偏导的绝对值都不超过 $10^{-5}$。每个物理深度误差都不超过 $3/250000$。
 
+### 有限尺度的试算证书
+
+::: {.theorem #thm-app-m-nyman-capped-trial title="调整后的梯度与上限松弛量控制两个物理深度误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedTrial.weighted_capped_trial_certificate"}
+设 $0<t<1$、$\alpha,\gamma\ge0$ 且 $\beta>0$。令 $c=1-\sqrt{1-t}$ 和 $\mu=81\beta/32$。对于合法试算点 $(a,b)$，其中 $0<a<b\le c$，取 $\lambda\ge0$ 及上界
+$$
+R\ge\sqrt{\bigl(\partial_a F(a,b)\bigr)^2+\bigl(\partial_b F(a,b)+\lambda\bigr)^2}.
+$$
+相对于同一尺度下实际取到的最优设计，变换坐标中的欧氏距离不超过下式的一半。两个物理深度误差分别不超过
+$$
+\frac{R+\sqrt{R^2+4\mu\lambda(c-b)}}{\mu}.
+$$
+:::
+
+::: proof
+记 $\Delta$ 为变换坐标中从最优设计指向试算点的向量。线段两端同在受上限约束的三角形内，最优点沿该线段的方向导数非负。由 $F$ 减去 $\mu(a^2+b^2)/2$ 后的凸性，有 $\mu\|\Delta\|_2^2\le\nabla F(a,b)\cdot\Delta$。将外侧偏导加上再减去 $\lambda$。最优点在变换坐标中的外侧坐标不超过 $c$，因而由柯西–施瓦茨不等式得到
+$$
+\mu\|\Delta\|_2^2\le R\|\Delta\|_2+\lambda(c-b).
+$$
+解该二次不等式，再使用物理深度映射的 Lipschitz 常数二。
+
+完整证明由 Lean 内核检查。
+:::
+
+当试算点位于上限时，即使乘子严格为正，松弛项也为零。取权重 $(1,1,0)$、尺度 $t=399/400$ 与上限处的试算点 $(25210203/50000000,19/20)$。精确有理数求值验证，取乘子 $3302293/500000$ 时，调整后的两个偏导的绝对值都不超过 $10^{-5}$。两个物理深度误差各不超过 $3/250000$。若使用近似算术，$R$ 的上界须计入同一合法试算点上两个调整后偏导的求值误差。
+
 ## 精确内读数
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
