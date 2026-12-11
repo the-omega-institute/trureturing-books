@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "1935917e9c6e00ccd984ea2035a9ee2f31f2c3df",
-  "pinned_at": "2026-12-11T06:59:11Z",
+  "pinned_at": "2026-12-11T07:37:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33060,6 +33060,19 @@
       "statement_id": "sha256:26328015a83fa8593739fe67ed438edc9e081f6d5ef87d36b62b1858f84242b7",
       "line": 57,
       "signature": "theorem traceNorm_localized_power_difference_le (S T W : H →L[ℂ] H) (hS : ‖S‖ ≤ 1) (hT : ‖T‖ ≤ 1) (hA : IsTraceClass ((S - T) * W)) (hC : IsTraceClass (T * W - W * T)) (n : ℕ) : ∃ hD : IsTraceClass ((S ^ n - T ^ n) * W), traceNorm ((S ^ n - T ^ n) * W) hD ≤ (n : ℝ) * traceNorm ((S - T) * W) hA + (n.choose 2 : ℝ) * ‖S - T‖ * traceNorm (T * W - W * T) hC",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifferenceTruncated.traceNorm_localized_power_difference_truncated_le": {
+      "module": "D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifferenceTruncated",
+      "name": "TraceClass.traceNorm_localized_power_difference_truncated_le",
+      "kind": "theorem",
+      "statement_id": "sha256:5570ec95794c8848480a4b6a264f15e61b00fe9f8ae7c304d46ccde2ec791263",
+      "line": 25,
+      "signature": "theorem traceNorm_localized_power_difference_truncated_le (S T W : H →L[ℂ] H) (hS : ‖S‖ ≤ 1) (hT : ‖T‖ ≤ 1) (hD : IsTraceClass ((S - T) * W)) (hC : IsTraceClass (T * W - W * T)) (n : ℕ) : ∃ hE : IsTraceClass ((S ^ n - T ^ n) * W), traceNorm ((S ^ n - T ^ n) * W) hE ≤ (n : ℝ) * traceNorm ((S - T) * W) hD + (∑ i ∈ Finset.range n, min 2 ((i : ℝ) * ‖S - T‖)) * traceNorm (T * W - W * T) hC",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

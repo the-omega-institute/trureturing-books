@@ -280,10 +280,35 @@ Z_2=\frac{E_2}{\operatorname{Tr}E_2},\qquad Z_{H,r}=\frac{H_r}{\operatorname{Tr}
 \]
 上确界遍及至多 \(k\ge1\) 个内部切分点的区间划分。对每个 \(A,r,k\)，同一个划分达到两项下界的量级。两侧采用相同的至多 \(m\ge2\) 个深度区间时，\(m\) 替代 \(k\)；一致消失的阈值仍为 \(o(\log A)\)。
 
-证明使用另一项书面推导。将 \(S^nW-WT^n\) 与 \(T^nW-WT^n\) 的有序望远镜展开相减，得到局部幂差的线性上界 \(n\|D\|_1+2(n-1)\|H\|_1\)（\(n\ge1\)）。二项系数 \(a_n(r)=(-1)^n\binom rn\) 满足 \(\sum_{n\ge1}n|a_n(r)|=2r\)。因此每个空间切分对未归一化亏损的迹范数扰动存在与 \(A\) 和 \(1<r\le2\) 无关的常数上界。真实半线极限的非零正迹类条带压缩提供跨切分配对，在紧阶数区间取有限组测试向量，再在分离的二倍深度条带中累加配对，给出匹配的下界。
+::: {.theorem #thm-ou-truncated-localized-trace-power-difference title="局部幂差的截断求和界" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifferenceTruncated.traceNorm_localized_power_difference_truncated_le"}
+在完备复 Hilbert 空间上，设 \(S,T\) 为范数至多为一的有界算子，\(W\) 为任意有界算子。若 \(D=(S-T)W\) 与 \(H=TW-WT\) 属于迹类，则对每个自然数 \(n\)，\((S^n-T^n)W\) 属于迹类，且
+\[
+\|(S^n-T^n)W\|_1
+\le n\|D\|_1+\left(\sum_{i=0}^{n-1}\min\{2,i\|S-T\|\}\right)\|H\|_1.
+\]
+:::
+
+当 \(n\ge1\) 时，零次项为零，其余各项至多为二，因而交换子系数至多为 \(2(n-1)\)。二项系数 \(a_n(r)=(-1)^n\binom rn\) 满足 \(\sum_{n\ge1}n|a_n(r)|=2r\)。因此每个空间切分对未归一化亏损的迹范数扰动存在与 \(A\) 和 \(1<r\le2\) 无关的常数上界。真实半线极限的非零正迹类条带压缩提供跨切分配对，在紧阶数区间取有限组测试向量，再在分离的二倍深度条带中累加配对，给出匹配的下界。
 
 任意有限可测空间划分仍精确保留空间边缘分布。利用跨过阶数一的归一化深度律与阶数二的迹范数过渡估计，可得
 \[
 \tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
 \]
 这里的相对渐近等价对所有 \(1<r\le2\) 与有限可测空间划分一致成立，包括随 \(A\) 趋近阶数一的情形。阶数一处的算子导数需要进一步的迹类控制，书面证明给出了抽象对角反例。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9851#issuecomment-7610095595)
+
+## 跨阶数一的空间测量阈值 {#sec-ou-gaussian-tail-entropy-spatial-pinching}
+
+取固定紧区间 \(J\subset(0,2]\)。记除差亏损为 \(G_r=(PK_A^rP-B^r)/(r-1)\)，并在 \(r=1\) 处取 \(G_1=P(K_A\log K_A)P-B\log B\)。令 \(g_r=\operatorname{Tr}G_r\)、\(\eta_r=G_r/g_r\)，并令 \(D_r=(G_r-g_r\sigma_r)/T_r\) 为两宽度态差的除差，在阶数一处为迹范数意义下的导数。
+
+令 \(\Lambda=1+\log A\)，\(A>1\)。在至多 \(k\ge1\) 个切分点的空间区间划分中，书面证明得到一致于 \(r\in J\) 的两项最坏情形估计
+\[
+\begin{aligned}
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(\eta_r)&\asymp_J\min\{1,k/\Lambda\},\\
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(D_r)&\asymp_J\frac{\Lambda}{A}\min\{1,k/\Lambda\}.
+\end{aligned}
+\]
+同一个划分给出两项下界。两侧共用至多 \(m\ge2\) 个深度区间时，以 \(m\) 替代 \(k\)。在宽窗极限，阈值仍为 \(o(\log A)\)。
+
+证明分解光滑乘子的交换子，用加权迹类项与 Schatten \(p\) 余项控制压缩预解式。取 \(0<p<\min(1,\inf J)\)，局部预解式的迹范数在小移位 \(t\) 为 \(O(t^{-1-p})\)，在大移位为 \(O(t^{-3})\)，因此除差积分能控制阶数一和更低的正阶数。半线极限的跨切分测试给出宽窗下界，有限宽度用连续性和共同切分补足。
+
+任意有限或可数的可测空间划分精确保留乘法观测量的期望，并保留 \(D_r\) 的领先半迹范数。其系数为 \(r\mathcal J(F_r)/\pi\)，乘以 \(\log A/A\)，其中 \(F_r(s)=(s^r-s)/(1-r)\)，\(F_1(s)=-s\log s\)，\(\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds\)。阶数一的系数是 \(\pi/6\)。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)

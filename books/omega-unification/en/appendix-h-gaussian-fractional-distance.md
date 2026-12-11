@@ -280,10 +280,35 @@ For \(1<r\le2\) the defect \(E_r=PK_A^rP-B^r\) is positive and trace class. Writ
 \]
 The suprema range over interval partitions with at most \(k\ge1\) interior cuts. One partition attains both lower-bound scales for each \(A,r,k\). A common partition of both sides into at most \(m\ge2\) depth intervals has the same rates with \(m\) in place of \(k\). Uniform vanishing occurs exactly for budgets \(o(\log A)\).
 
-The proof uses a further written derivation. Subtracting the ordered telescoping expansions of \(S^nW-WT^n\) and \(T^nW-WT^n\) gives the linear bound \(n\|D\|_1+2(n-1)\|H\|_1\) for the localized power difference when \(n\ge1\). The binomial coefficients \(a_n(r)=(-1)^n\binom rn\) satisfy \(\sum_{n\ge1}n|a_n(r)|=2r\). Each spatial cut therefore has a constant trace-norm disturbance bound for the unnormalized defect, uniform in \(A\) and \(1<r\le2\). The nonzero positive trace-class band compression of the actual half-line limit supplies a cross-cut pairing. A finite family of test vectors covers the compact order interval, and the pairings across disjoint dyadic bands give the matching lower bounds.
+::: {.theorem #thm-ou-truncated-localized-trace-power-difference title="Truncated-sum bound for localized power differences" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifferenceTruncated.traceNorm_localized_power_difference_truncated_le"}
+Let \(S,T\) be contractions on a complete complex Hilbert space and \(W\) a bounded operator. If \(D=(S-T)W\) and \(H=TW-WT\) are trace class, then \((S^n-T^n)W\) is trace class for every natural number \(n\), and
+\[
+\|(S^n-T^n)W\|_1
+\le n\|D\|_1+\left(\sum_{i=0}^{n-1}\min\{2,i\|S-T\|\}\right)\|H\|_1.
+\]
+:::
+
+For \(n\ge1\), the zeroth summand vanishes and each remaining summand is at most two, so the commutator coefficient is at most \(2(n-1)\). The binomial coefficients \(a_n(r)=(-1)^n\binom rn\) satisfy \(\sum_{n\ge1}n|a_n(r)|=2r\). Each spatial cut therefore has a constant trace-norm disturbance bound for the unnormalized defect, uniform in \(A\) and \(1<r\le2\). The nonzero positive trace-class band compression of the actual half-line limit supplies a cross-cut pairing. A finite family of test vectors covers the compact order interval, and the pairings across disjoint dyadic bands give the matching lower bounds.
 
 Every finite measurable spatial partition still preserves the spatial marginal exactly. The normalized depth law through order one and the trace-norm bridge at order two give
 \[
 \tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
 \]
 These relative equivalents hold uniformly for all \(1<r\le2\) and finite measurable spatial partitions, including orders approaching one with \(A\). The order derivative at one requires further trace-class control. The written proof gives an abstract diagonal counterexample. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9851#issuecomment-7610095595)
+
+## Spatial measurement threshold through order one {#sec-ou-gaussian-tail-entropy-spatial-pinching}
+
+Fix a compact order interval \(J\subset(0,2]\). Use the divided defect \(G_r=(PK_A^rP-B^r)/(r-1)\) with \(G_1=P(K_A\log K_A)P-B\log B\). Write \(g_r=\operatorname{Tr}G_r\), \(\eta_r=G_r/g_r\), and \(D_r=(G_r-g_r\sigma_r)/T_r\) for the divided two-width contrast, with its trace-norm derivative value at order one.
+
+Let \(\Lambda=1+\log A\) for \(A>1\). Over interval partitions with at most \(k\ge1\) cuts, the written proof gives the worst-case rates, uniformly for \(r\in J\),
+\[
+\begin{aligned}
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(\eta_r)&\asymp_J\min\{1,k/\Lambda\},\\
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(D_r)&\asymp_J\frac{\Lambda}{A}\min\{1,k/\Lambda\}.
+\end{aligned}
+\]
+One partition gives both lower bounds. A common partition with at most \(m\ge2\) depth intervals on each side has the same rates with \(m\) in place of \(k\). The wide-window threshold remains \(o(\log A)\).
+
+The proof decomposes the smooth multiplier commutator into a weighted trace-class term and a Schatten \(p\) remainder. With \(0<p<\min(1,\inf J)\), the localized compressed resolvent has trace norm \(O(t^{-1-p})\) at small shifts and \(O(t^{-3})\) at large shifts. The divided resolvent integral handles order one and lower positive orders. Cross-cut tests from the half-line limit give the wide-window lower bounds. Continuity and a common cut give the bounds at bounded widths.
+
+Every finite or countable measurable spatial partition preserves multiplication pairings exactly and preserves the leading half trace norm of \(D_r\). Its coefficient of \(\log A/A\) is \(r\mathcal J(F_r)/\pi\), where \(F_r(s)=(s^r-s)/(1-r)\), \(F_1(s)=-s\log s\), and \(\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds\). At order one the coefficient is \(\pi/6\). [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)
