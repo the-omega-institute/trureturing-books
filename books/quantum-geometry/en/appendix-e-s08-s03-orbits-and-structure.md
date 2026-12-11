@@ -415,6 +415,26 @@ Derivation. (a) The real span of $U(M_n(F))$ is $M_n(F)$: the span is closed und
 
 So the "central complex structure" of `H7` can be restated (`MODEL`): **every difference part comes with a similarity reading, and this correspondence is linear, invertible and unchanged by a change of frame through a fair element.**
 
+<a id="appe-operator-closure"></a>
+
+In a single complex matrix block let $B$ be the commutant of the common gates and use the positive definite pairing $\langle a,b\rangle=\operatorname{Tr}(a^*b)/\dim H$. If all point pairings are real, the complex span of the points is the complexification of their real span. For $v,w$ in that real span, $\|v+iw\|^2=\|v\|^2+\|w\|^2$. Consequently real pairings of $v+iw$ with every point force $w=0$. This proves the converse in §39.4.4 and shows that the real feature rank equals the complex dimension of the point span. With a five-dimensional commutant, Laws (I) and (II), noncommutativity, chain connectedness, reading completeness, and spanning by the points give the hypotheses of the kernel-checked rank-five isomorphism. A reading-preserving extension in the same commutant that is a ternary comparison structure still has feature rank at most five, so the kernel-checked maximality theorem applies. [Rank-five isomorphism, Item 2](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#thm-ch39-axiom-omega-complete-rank-five-isomorphism) · [Maximality, Item 1](ch39-s27-self-contained-ternion-particle-and-no-exterior.md#thm-ch39-axiom-omega-quaternion-model-maximality)
+
+| Space with common gates acting on each cell | Closure within the real point span | Points span the complex commutant | Complex commutant dimension | Feature rank |
+| --- | --- | --- | ---: | ---: |
+| Three two-level cells | Yes | Yes | 5 | 5 |
+| Four two-level cells with the points below | Yes | No | 14 | 5 |
+| Five two-level cells with the points below | No | Yes | 42 | 42 |
+
+The four-cell total spins $2,1,0$ have multiplicities $1,3,2$. On their multiplicity spaces let the points act as $1,1\oplus x,x$, respectively, with $x$ a unit quaternion represented by a complex two-by-two matrix. The whole operator has eight identity dimensions and four copies of $x$, so the reading is $(1+t)/2$, with $t=\langle x,y\rangle$. A candidate in the point span with real readings has coordinates $(a,b)$. Nonnegativity and touching zero give $a=\|b\|$, and unit self-pairing gives $a^2+\|b\|^2=2$, so it is already a point. Let $P$ project onto the five-dimensional spin-$2$ space, and $Q$ onto the three dimensions of the spin-$1$ sector on which every point acts as the identity. The operator $3P-5Q$ is trace-orthogonal to every point and normalizes to a lawful zero-reading candidate. The four cells satisfy point closure and have extra commuting directions (manual derivation).
+
+The five-cell total spins $5/2,3/2,1/2$ have multiplicities $1,4,5$. On these three multiplicity spaces let the points act by spins $0,3/2,2$, respectively. The matrix coefficients of the three inequivalent irreducibles are orthogonal, so the points span all $1+4^2+5^2=42$ dimensions of the commutant. The characters $U_3(t)=8t^3-4t$ and $U_4(t)=16t^4-12t^2+1$ give the normalized trace
+$$
+\kappa(x,y)=\frac{6+4U_3(t)+2U_4(t)}{32}=\frac{(1+t)^2(2t-1)^2}{4}.
+$$
+The point representation is faithful, so ternary transport inherits associativity, cancellation and noncommutativity from the unit quaternions. This real Gram kernel is bi-invariant, attains zero, and attains one only at $t=1$. Continuity gives chain connectedness, and compactness with separation gives reading completeness. Take $x=(1+\sqrt3\,i)/2$ and $y=\bar x$. Both read zero against the identity point and their mutual reading is $1/4$. Writing their operators as $g(x),g(y)$, the candidate $(g(x)+g(y))/\sqrt{5/2}$ has unit self-pairing, nonnegative readings and a zero reading. Its scalar on the trivial multiplicity block is $2/\sqrt{5/2}$, which excludes it from the unitary point set. Both examples are cell composites and each fails a different closure condition (manual derivation).
+
+For a direct sum of two copies of the three-cell world, keep the diagonal points $(g_3(x),g_3(x))$ with $g_3(x)=I_4\oplus(I_2\otimes x)$ and take the normalized trace in each block. Closure can still hold. The two components of a candidate must read zero against the same old point. A normalized three-cell candidate with nonnegative readings and a zero against that point is its unique antipode, so the two components agree. The complex span of the points is the diagonal copy, while the full commutant is the direct sum of the two copies. With center-valued readings, an extra hypothesis is therefore needed to infer spanning of the full commutant from closure.
+
 ::: {.remark #rem-appe-dictionary-independence title="The Dictionary Does Not Follow from Clauses I–IV and Positivity, and It Gives the Complex Carrier of H4 (Manual Derivation and Literature)"}
 **Manual derivation.**
 
