@@ -451,14 +451,15 @@ The coefficient applies to the cutoff-first single-carrier covariance at order t
 
 As the cells narrow, the single-cell compression approaches a rank-one operator in the constant direction. The crossing of its weight with that of the central twisted Fourier mode sets the scale of the logarithmic term in the trace-norm deficit.
 
-::: {.theorem #thm-ou-order-two-small-spacing-expansion title="Small-spacing expansion of the order-two logarithmic-depth lattice coefficient" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9930, comment 7621354313, Statement" request="https://github.com/the-omega-institute/trureturing-requests/issues/1980"}
-Use the cutoff-first, full-weight single-carrier Cauchy model of [@thm-ou-order-two-critical-depth-disturbance]. For each fixed depth spacing $\ell>0$, first send the physical half-width $A$ to infinity to obtain the full trace-norm coefficient $d_\ell$. Use either depth-cell count $\lfloor\log(A/2)/\ell\rfloor$ or $\lfloor\log A/\ell\rfloor$, with one tail cell on each side. For either convention, as $\ell\downarrow0$,
+::: {.theorem #thm-ou-order-two-small-spacing-expansion title="Small-spacing expansion of the order-two logarithmic-depth lattice coefficient" status="written-proof" proof="pf-ou-order-two-small-spacing-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9949, comment 7624567041, Theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1983"}
+Use the full-weight single-carrier Cauchy model of [@thm-ou-order-two-critical-depth-disturbance]. First take the Gaussian cutoff limit at fixed physical half-width $A$ and fixed window center. Then, for each fixed depth spacing $\ell>0$, send $A$ to infinity to obtain the full trace-norm coefficient $d_\ell$. Use either depth-cell count $\lfloor\log(A/2)/\ell\rfloor$ or $\lfloor\log A/\ell\rfloor$, with one tail cell on each side. For either convention, with $L=\log(1/\ell)$, the subsequent limit $\ell\downarrow0$ gives
 
 $$
+\begin{aligned}
 2-d_\ell
-=\frac{\ell}{\pi^2}\bigl[\log(1/\ell)+\log(4\pi^2)+1\bigr]
--\frac{\ell^2}{4\pi^4}
-+O\bigl(\ell^3\log^3(1/\ell)\bigr).
+={}&\frac{\ell}{\pi^2}\bigl[L+\log(4\pi^2)+1\bigr]-\frac{\ell^2}{4\pi^4}\\
+&-\frac{7\ell^3L^3}{144\pi^4}+\frac{\ell^3L^2\log L}{24\pi^4}+O(\ell^3L^2).
+\end{aligned}
 $$
 
 All logarithms are natural, and the remainder has an absolute constant. In the physical window, the full and half trace-norm coefficients of the disturbance of $\eta_2$ are $d_\ell$ and $d_\ell/2$, respectively. For the disturbance of $D_2$ on the scale $(\log A)/A$, the corresponding coefficients are $(2/\pi)d_\ell$ and $d_\ell/\pi$.
@@ -481,8 +482,10 @@ Let $X$ be the bounded operator of multiplication by $x$. Differentiating $P_\be
 
 $$
 \varepsilon=\|C_0-t_\ell P_0\|_1
-\le\frac{\ell^3}{\pi}\int_{\mathbb R}\xi^2g(\xi)\,d\xi=O(\ell^3).
+\le\frac{\ell^3}{\pi}\int_{\mathbb R}\xi^2g(\xi)\,d\xi=\frac{\ell^3}{24\pi^2}.
 $$
+
+Expanding $k(s)=s/(8\pi^2\sinh(s/2))$ at zero gives $k''(0)=-1/(48\pi^2)$. The exponential decay of $g$ permits two differentiations under the Fourier integral, so $\int_{\mathbb R}\xi^2g(\xi)\,d\xi=-2\pi k''(0)$.
 
 **Higher modes and cell replacement.** Write $\langle h\rangle=(2\pi)^{-1}\int_{-\pi}^{\pi}h(\theta)\,d\theta$ for the phase mean, and set $\lambda=g(\theta/\ell)$ and $R_\theta=F_\theta-\lambda P_\theta\ge0$. The half-open intervals $[-\pi+2\pi j,\pi+2\pi j)$ tile the line. Removing $j=0$ leaves the complement of the central interval. Taking traces term by term and setting $\xi=(\theta+2\pi j)/\ell$ gives
 
@@ -494,10 +497,11 @@ $$
 
 For positive trace-class operators $B,D$, set $G(B,D)=\operatorname{Tr}B+\operatorname{Tr}D-\|B-D\|_1$. The triangle and reverse triangle inequalities give $0\le G(B,D)\le2\min(\operatorname{Tr}B,\operatorname{Tr}D)$. The fixed-spacing formula is then $2-d_\ell=t_\ell^{-1}\langle G(F_\theta,C_0)\rangle$. Removing $R_\theta$ decreases $G$ by at most $2\operatorname{Tr}R_\theta$, since the change in the trace equals $\|R_\theta\|_1$. The normalized error is at most $2[1-\tanh(\pi^2/\ell)]$, using $\int_{|\xi|\ge b}g(\xi)\,d\xi=(1-\tanh(\pi b))/(2\pi)$.
 
-The equal traces of $C_0$ and $t_\ell P_0$ and the reverse triangle inequality bound the error of replacement in $G(\lambda P_\theta,\cdot)$ by $\varepsilon$. Both gaps lie in $[0,2\min(\lambda,t_\ell)]$, giving the pointwise error bound $\min(\varepsilon,2\lambda)$. Put $L=\log(1/\ell)$ and split the integral in $\xi=\theta/\ell$ at $|\xi|=b_\ell=2L/\pi$. Using $\int_{|\xi|\ge b_\ell}g(\xi)\,d\xi\le\ell^4/\pi$, the normalized error is at most
+The equal traces of $C_0$ and $t_\ell P_0$ and the reverse triangle inequality bound the error of replacement in $G(\lambda P_\theta,\cdot)$ by $\varepsilon$. Both gaps lie in $[0,2\min(\lambda,t_\ell)]$, giving the pointwise error bound $\min(\varepsilon,2\lambda)$. For sufficiently small $\ell$, split the integral in $\xi=\theta/\ell$ at $|\xi|=2L/\pi$. Use $\varepsilon$ on the inner interval and $2g(\xi)$ on the outer intervals, extending the latter to infinity. The normalized error is at most
 
 $$
-\frac{\ell}{2\pi t_\ell}\left(2b_\ell\varepsilon+2\int_{|\xi|\ge b_\ell}g(\xi)\,d\xi\right)=O(\ell^3L).
+\frac{\ell}{2\pi t_\ell}\left(\frac{4L}{\pi}\varepsilon+2\int_{|\xi|\ge 2L/\pi}g(\xi)\,d\xi\right)
+\le\frac{\ell^3L}{3\pi^2}+\frac{4\ell^4}{1+\ell^4}.
 $$
 
 **Weighted projections and the crossing.** For unit vectors $u,v$ in a complex Hilbert space and nonnegative weights $a,b$, put $q=1-|\langle v,u\rangle|^2$. Then
@@ -508,46 +512,118 @@ $$
 
 If $q>0$, write $u=\alpha v+\sqrt q\,w$ with $\alpha=\langle v,u\rangle$, the inner product linear in its second argument, and $v,w$ orthonormal. The matrix in this basis has diagonal entries $a|\alpha|^2-b,\,aq$ and off-diagonal entries $a\alpha\sqrt q$ and its conjugate. Its trace is $a-b$ and its determinant is $-abq$. Its two eigenvalues have opposite signs or at least one is zero, so their absolute values sum to the square root of the discriminant. The operator vanishes on the orthogonal complement. If $q=0$, the operator is $(a-b)P_v$, which gives the same formula. For the classical determinant calculation for two pure states, see C. W. Helstrom (1971), [*Quantum Detection Theory*, NASA-CR-121784, chap. 2, sec. 2, p. 28](https://ntrs.nasa.gov/api/citations/19710027625/downloads/19710027625.pdf#page=28).
 
-For $u=u_\theta$ and $v=u_0$, we have $q=\|(1-P_0)u_\theta\|_2^2\le\|u_\theta-u_0\|_2^2\le\theta^2$. Put $\mu=\lambda/t_\ell$. Aligning the projections gives a gap of $2\min(\lambda,t_\ell)$. Its excess over $G(\lambda P_\theta,t_\ell P_0)$, divided by $t_\ell$, is
+Set $x=|\theta|/\ell$ and $\mu(x)=g(x)/t_\ell$. The overlap of the cell plane waves gives $q(x)=1-\operatorname{sinc}^2(\ell x/2)$, where $\operatorname{sinc} z=\sin(z)/z$ and $\operatorname{sinc}0=1$. Aligning the projections gives a gap of $2\min(g(x),t_\ell)$. Its excess over $G(\lambda P_\theta,t_\ell P_0)$ is $t_\ell E(x)$, where
 
 $$
-E=\sqrt{(\mu-1)^2+4\mu q}-|\mu-1|,
-\qquad
-0\le E\le2\sqrt{\mu q},
-\qquad
-E\le\frac{2\mu q}{|\mu-1|}\quad(\mu\ne1).
+E=\sqrt{(\mu-1)^2+4\mu q}-|\mu-1|,\qquad
+E^2+2aE=4\mu q,\qquad a=|\mu-1|.
 $$
 
-The last bound follows by rationalizing. Let $\xi_*>0$ be the unique solution of $g(\xi_*)=t_\ell$ for $0<t_\ell<1/4$, and write $z=|\xi|=|\theta|/\ell$. The function $g$ strictly decreases on the positive axis, so $\xi_*\to\infty$, and the exponential bound gives $\xi_*=O(L)$. Since $(\log g)'(z)=-2\pi\tanh(\pi z)$, for sufficiently small $\ell$ we have $g(z)\le t_\ell e^{-\pi(z-\xi_*)}$ on $z\ge\xi_*$. The phase mean $\langle E\rangle$ uses the Jacobian $d\theta=\ell\,d\xi$.
+Thus $0\le E\le2\sqrt{\mu q}$ and $E\le2\mu q/a$ when $a>0$. Let $\rho$ be the positive root of $g(\rho)=t_\ell$. For small $\ell$, strict decrease on the positive half-line gives a unique root, and
 
-- If $\mu\ge2$, then $E\le4\theta^2$ and $z\le\xi_*$. The contribution is $O(\ell^3(1+\xi_*)^3)$.
-- If $\mu\le1/2$, then $E\le4\mu\theta^2$ and $z\ge\xi_*$. The contribution is bounded by a constant times $\ell^3\int_0^\infty e^{-\pi y}(\xi_*+y)^2\,dy$, which is $O(\ell^3(1+\xi_*^2))$.
-- If $1/2\le\mu\le2$, take $\ell$ small enough that $2t_\ell<g(1)$, so $z,\xi_*\ge1$. Put $\delta=|z-\xi_*|$. The logarithmic derivative gives $\pi\delta\le|\log\mu|\le\log2$, and $|\mu-1|\ge|\log\mu|/2$. With $r=\ell(1+\xi_*)$ we have $|\theta|\le C r$, so the two bounds give $E\le C\min(r,r^2/\delta)$, using the first bound at $\delta=0$. On each side of each crossing, split $0\le\delta\le(\log2)/\pi$ at $r$. The two integrals are $O(r^2)$ and $O(r^2\log(1/r))$. The phase factor $\ell$ gives a contribution of $O(\ell r^2[1+\log(1/r)])$.
+$$
+\rho=\frac{1}{\pi}\operatorname{arcosh}\frac{1}{2\sqrt{t_\ell}}
+=\frac{L}{2\pi}+O(1),\qquad
+\tanh(\pi\rho)=\sqrt{1-4t_\ell}.
+$$
 
-Since $\ell\le r=O(\ell L)$, the three regions together contribute $O(\ell^3L^3)$.
-
-**Scalar integral and physical coefficients.** After alignment, extending the integral from $|\xi|\le\pi/\ell$ to the line introduces a normalized error of at most $(\ell/(\pi t_\ell))\int_{|\xi|\ge\pi/\ell}g(\xi)\,d\xi=1-\tanh(\pi^2/\ell)$. Combining the errors gives
+Put $b=\pi/\ell$. Since $\rho<b$, extending the aligned scalar integral from $[-b,b]$ to the line adds exactly $\tau_\ell=(\ell/(\pi t_\ell))\int_{|\xi|\ge b}g(\xi)\,d\xi=2[1-\tanh(\pi^2/\ell)]$. Removing the higher modes also decreases the gap by a normalized amount in $[0,\tau_\ell]$. Combining the two signed changes with the cell replacement bound and evenness gives
 
 $$
 \begin{aligned}
-2-d_\ell
-&=\frac{\ell}{\pi t_\ell}\int_{\mathbb R}\min(g(\xi),t_\ell)\,d\xi+O(\ell^3L^3)\\
-&=\frac{2\ell}{\pi}\xi_*+
-\frac{\ell}{2\pi^2t_\ell}(1-\sqrt{1-4t_\ell})+O(\ell^3L^3).
+2-d_\ell&=M-\frac{\ell}{\pi}\int_0^b E(x)\,dx+\mathcal R_\ell,\\
+|\mathcal R_\ell|&\le\tau_\ell+\frac{\ell^3L}{3\pi^2}+\frac{4\ell^4}{1+\ell^4},\\
+M&=\frac{\ell}{\pi t_\ell}\int_{\mathbb R}\min(g(\xi),t_\ell)\,d\xi
+=\frac{2\ell}{\pi}\rho+\frac{\ell}{2\pi^2t_\ell}\bigl(1-\sqrt{1-4t_\ell}\bigr).
 \end{aligned}
 $$
 
-The second equality splits the integral at $\pm\xi_*$ and uses $\tanh(\pi\xi_*)=\sqrt{1-4t_\ell}$. From $\cosh(\pi\xi_*)=1/(2\sqrt{t_\ell})$ we obtain
+The last equality follows by splitting the integral at $\pm\rho$. The factor $\ell/\pi$ in the phase mean accounts for both crossings.
+
+Put $r=\ell\rho$, $h=(\log2)/(2\pi)$, and $c=1-e^{-\pi h}$. Take $\ell$ small enough that $\rho-h\ge1$, $\rho+h<b$, and $r<h$. Write $I_-,I_0,I_+$ for the integrals of $E$ over $[0,\rho-h]$, $[\rho-h,\rho+h]$, and $[\rho+h,b]$, respectively. The integral of $1-\cos(\ell x(u-v))$ over the unit square is $q(x)$. The second and fourth moments of $u-v$ are $1/6$ and $1/15$, so the cosine remainder bound and $|\sin z|\le |z|$ give
+
+$$
+0\le q(x)\le\min(1,\ell^2x^2/12),\qquad
+|q(x)-\ell^2x^2/12|\le\ell^4x^4/360,\qquad
+|q'(x)|\le\ell^2|x|/6.
+$$
+
+For $x\ge1$, $(\log g)'(x)=-2\pi\tanh(\pi x)\le-\pi$. Below the crossing strip, $\mu\ge e^{\pi h}$, so $\mu-1\ge c\mu$ and $E\le2q/c$. The identity $E^2+2aE=4\mu q$ gives
+
+$$
+|E-2q|\le\frac{2q+E^2/2}{\mu-1}\le\frac{2+2/c^2}{c}\frac{q}{\mu}.
+$$
+
+For $1\le x\le\rho-h$, $1/\mu(x)\le e^{-\pi(\rho-x)}$. On $[0,1]$, monotonicity gives $1/\mu(x)\le e^{-\pi(\rho-1)}$. Thus the integral of $1/\mu$ below the strip is at most $1+1/\pi$. Replacing $2q$ by $\ell^2x^2/6$ and extending the quadratic integral to $\rho$ gives
+
+$$
+\left|I_- -\frac{\ell^2\rho^3}{18}\right|
+\le \left(\frac{(2+2/c^2)(1+1/\pi)}{12c}+\frac h6\right)r^2
++\frac{\ell^4\rho^5}{900}.
+$$
+
+The last term is $o(r^2)$ since $\ell^2\rho^3\to0$. In the upper tail, write $y=x-\rho\ge h$. Then $\mu\le e^{-\pi y}$, $1-\mu\ge c$, and $q(\rho+y)\le r^2(1+y)^2/12$. Hence
+
+$$
+0\le I_+\le\frac{r^2}{6c}\int_0^\infty e^{-\pi y}(1+y)^2\,dy
+=\frac{r^2}{6c}\left(\frac1\pi+\frac2{\pi^2}+\frac2{\pi^3}\right).
+$$
+
+In the crossing strip, set $\delta=x-\rho$, $q_*=q(\rho)$, and $\kappa=2\pi\tanh(\pi\rho)$. The logarithmic derivative bounds give $1/2\le\mu\le2$ and $\pi/2\le|\mu'|\le4\pi$. Differentiating $\mu'=\mu(\log g)'$ gives $|\mu''|\le12\pi^2$. Consequently
+
+$$
+\frac{\pi}{2}|\delta|\le a\le4\pi|\delta|,\qquad
+\bigl|a-\kappa|\delta|\bigr|\le6\pi^2\delta^2,\qquad \kappa\ge\pi.
+$$
+
+Here $x\le2\rho$, so $q\le r^2/3$. On $|\delta|<r$, $E\le2\sqrt{2/3}\,r$, and its integral is at most $4\sqrt{2/3}\,r^2$. On $r\le|\delta|\le h$, the quadratic identity and $E\le2\mu q/a$ give
+
+$$
+0\le\frac{2\mu q}{a}-E=\frac{E^2}{2a}
+\le\frac{64}{9\pi^3}\frac{r^4}{|\delta|^3}.
+$$
+
+The integral of this error over both sides is at most $64r^2/(9\pi^3)$. We also have $|1/a-1/(\kappa|\delta|)|\le12$, $|q-q_*|\le(r^2/3)|\delta|$, and $q_*\le r^2/12$. Using $\mu q-q_*=\mu(q-q_*)+(\mu-1)q_*$ and then replacing the reciprocal yields
+
+$$
+\left|\frac{2\mu q}{a}-\frac{2q_*}{\kappa|\delta|}\right|
+\le\left(\frac{10}{3}+\frac{8}{3\pi}\right)r^2.
+$$
+
+Integrating $1/|\delta|$ on both sides and combining the core and the two error bounds gives
+
+$$
+\left|I_0-\frac{4q_*}{\kappa}\log(h/r)\right|
+\le\left(4\sqrt{\frac23}+\frac{64}{9\pi^3}
++2h\left(\frac{10}{3}+\frac{8}{3\pi}\right)\right)r^2.
+$$
+
+Since $q_*=r^2/12+O(r^4)$ and $\kappa=2\pi\sqrt{1-4t_\ell}$, this yields $I_0=(r^2/(6\pi))\log(1/r)+O(r^2)$. The fixed $\log h$ contributes $O(r^2)$, and replacing the coefficient costs $O((r^4+t_\ell r^2)\log(1/r))=O(r^2)$ because $r=O(\ell L)$ and $\log(1/r)\le L$.
+
+Substituting $\rho=L/(2\pi)+O(1)$ and $\log(1/r)=L-\log L+O(1)$ into the sum of the three integrals gives
 
 $$
 \begin{aligned}
-2\pi\xi_*&=\log(1/t_\ell)+2\log\frac{1+\sqrt{1-4t_\ell}}{2}
+\frac{\ell}{\pi}\int_0^b E(x)\,dx
+&=\frac{\ell^3\rho^3}{18\pi}
++\frac{\ell^3\rho^2}{6\pi^2}\log(1/r)+O(\ell^3\rho^2)\\
+&=\frac{\ell^3L^3}{144\pi^4}
++\frac{\ell^3}{24\pi^4}(L^3-L^2\log L)
++O(\ell^3L^2).
+\end{aligned}
+$$
+
+The identity $\cosh(\pi\rho)=1/(2\sqrt{t_\ell})$ gives
+
+$$
+\begin{aligned}
+2\pi\rho&=\log(1/t_\ell)+2\log\frac{1+\sqrt{1-4t_\ell}}{2}
 =\log(1/t_\ell)-2t_\ell+O(t_\ell^2),\\
 \frac{1-\sqrt{1-4t_\ell}}{2t_\ell}&=1+t_\ell+O(t_\ell^2).
 \end{aligned}
 $$
 
-The scalar term is therefore $(\ell/\pi^2)[\log(1/t_\ell)+1-t_\ell+O(t_\ell^2)]$. Substituting $t_\ell=\ell/(4\pi^2)$ gives the three terms.
+Thus $M=(\ell/\pi^2)[\log(1/t_\ell)+1-t_\ell+O(t_\ell^2)]$. Substituting $t_\ell=\ell/(4\pi^2)$ and subtracting the phase-averaged correction from $M$ gives the stated coefficients and the $O(\ell^3L^2)$ remainder. The bound $\tau_\ell\le4e^{-2\pi^2/\ell}$ gives $\mathcal R_\ell=O(\ell^3L)$. All estimate constants are absolute.
 
 In the physical window, the identity $D_2=(g_2/T_2)(\eta_2-\sigma_2)$ has trace ratio $g_2/T_2\sim(2/\pi)(\log A)/A$ at fixed $\ell$, and the disturbance of the reference state $\sigma_2$ tends to zero. For both floor conventions the fixed-spacing theorem thus gives the full trace-norm coefficients $d_\ell$ and $(2/\pi)d_\ell$. Dividing each by two gives the half trace-norm coefficients. The expansion applies to the coefficients obtained in these width limits.
 :::
