@@ -43,7 +43,7 @@ $$
 
 如果允许设备报告失败，并且输入只可能来自已知的三态集合，仍可在报告成功时交付精确副本。取赤道上相隔 $120^\circ$ 的三态 $\psi_j=(|0\rangle+\omega^j|1\rangle)/\sqrt2$，其中 $j=0,1,2$，$\omega$ 是本原三次单位根。装置接收两份相同输入。成功分支交出三份精确副本，并留下一个可能随 $j$ 变化的单位辅助态。三种输入要求同一个成功概率 $p\in[0,1]$。
 
-把两份输入与三份目标的 Gram 矩阵分别记为 $A,B$。成功辅助态的 Gram 矩阵 $C$ 半正定且对角全为 $1$。成功分支占去的 Gram 矩阵是 $p(B\circ C)$，其中 $\circ$ 表示逐项乘积。把失败分支留在正交空间，整个装置保内积，当且仅当差额 $R=A-p(B\circ C)$ 半正定。因为此时可以用 $R$ 构造失败向量，再把输入态线性地映到成功向量与失败向量之和。这一步使用有限纯态族的 Gram 判据。[Chefles、Jozsa 与 Winter，定理 3](https://arxiv.org/pdf/quant-ph/0307227#page=6)与[式 (9)](https://arxiv.org/pdf/quant-ph/0307227#page=7)
+把两份输入与三份目标的 Gram 矩阵分别记为 $A,B$。成功辅助态的 Gram 矩阵 $C$ 半正定且对角全为 $1$。成功分支占去的 Gram 矩阵是 $p(B\circ C)$，其中 $\circ$ 表示逐项乘积。把失败分支留在正交空间，整个装置保内积，当且仅当差额 $R=A-p(B\circ C)$ 半正定。因为此时可以用 $R$ 构造失败向量，再把输入态线性地映到成功向量与失败向量之和。这一步使用有限纯态族的 Gram 判据。Chefles、Jozsa 与 Winter（2004，[定理 3](https://arxiv.org/pdf/quant-ph/0307227v1#page=6)及[式 (9)](https://arxiv.org/pdf/quant-ph/0307227v1#page=7)）。[^trine-gram-criterion]
 
 ::: {.theorem #thm-trine-heralded-cloning-threshold title="赤道三态两份到三份克隆的 Gram 阈值" lean="D5/S3/Quantum/PureState/TrineHeraldedCloning.trine_copy_grams D5/S3/Quantum/PureState/TrineHeraldedCloning.unrestricted_threshold D5/S3/Quantum/PureState/TrineHeraldedCloning.unrestricted_attainment D5/S3/Quantum/PureState/TrineHeraldedCloning.one_dimensional_threshold D5/S3/Quantum/PureState/TrineHeraldedCloning.one_dimensional_attainment"}
 令 $v_j=\overline{\omega^j}/\sqrt3$，$P=vv^*$，$J$ 为全一矩阵。则 $A=3(I+P)/4$，$B=9I/8-J/8$。固定 $p\ge0$。存在半正定、对角全为 $1$ 的 $C$ 使 $A-p(B\circ C)$ 半正定，当且仅当 $p\le4/5$。对任意满足 $|z_j|=1$ 的复向量 $z$，取 $C=zz^*$ 时，该差额半正定当且仅当 $p\le2/3$。在 $p=4/5$ 处，$C=3(I-P)/2$ 满足条件，差额是 $3P/5$。在 $p=2/3$ 处，$C=zz^*$ 的差额是 $3P/4+zz^*/12$。
@@ -69,7 +69,7 @@ $$
 在 $p=4/5$ 处取 $C=3Q/2$，失败 Gram 为 $3P/5$。若 $C=zz^*$，沿同时垂直于 $v,z$ 的非零方向读取 $R$，得到 $3/4-9p/8\ge0$。在 $p=2/3$ 处，失败 Gram 为 $3P/4+zz^*/12$。两个端点以下的差额是端点差额和 $A$ 的凸组合。完整证明由 Lean 内核检查。
 :::
 
-于是，一维成功辅助空间即使允许每个标签取任意复相位，成功率也至多为 $2/3$。二维成功辅助空间足以达到 $4/5$。例如取辅助态 $(1,\omega^{2j})/\sqrt2$，它们的 Gram 矩阵正是 $3Q/2$。Dunjko 与 Andersson 的对称变换线性规划也给出任意辅助维数下的 $4/5$。[Dunjko 与 Andersson，§3.1](https://arxiv.org/pdf/1206.5093#page=7)
+于是，一维成功辅助空间即使允许每个标签取任意复相位，成功率也至多为 $2/3$。二维成功辅助空间足以达到 $4/5$。例如取辅助态 $(1,\omega^{2j})/\sqrt2$，它们的 Gram 矩阵正是 $3Q/2$。把这组输入与输出代入 Dunjko 与 Andersson（2012，[§3.1](https://arxiv.org/pdf/1206.5093v1#page=7)）的对称变换线性规划，也得到不限制辅助空间维数时的 $4/5$。[^trine-symmetric-program]
 
 下面的通用近似克隆对任意纯输入都交出输出，保真度衡量副本的准确程度。
 
@@ -138,3 +138,7 @@ Lean 模块 `D5/S3/Quantum/CloningMachine` 直接把这一候选机器约化态�
 ::: {.figure src="ch14-approx-clone"}
 **近似克隆的代价：克隆体缩到 2/3，机器反向带走 1/3。** 琥珀色的点是球皮上的输入 $\vv{r}$；青色的箭头是每个克隆体的布洛赫矢量 $\frac{2}{3}\vv{r}$，落在青色虚线圆上；品红的箭头是机器比特的 $-\frac{1}{3}\vv{r}$，落在半径 $\frac{1}{3}$ 的品红虚线圆上。三个矢量由克隆等距求偏迹算出。文献结果，未在本书形式化；机器比特的谱见 [@thm-cloning-machine-spectrum]。
 :::
+
+[^trine-gram-criterion]: Chefles, Anthony, Richard Jozsa, and Andreas Winter. 2004. “On the Existence of Physical Transformations between Sets of Quantum States.” *International Journal of Quantum Information* 2 (1), 11–21. [10.1142/S0219749904000031](https://doi.org/10.1142/S0219749904000031).
+
+[^trine-symmetric-program]: Dunjko, Vedran, and Erika Andersson. 2012. “Transformations between Symmetric Sets of Quantum States.” *Journal of Physics A: Mathematical and Theoretical* 45 (36), 365304. [10.1088/1751-8113/45/36/365304](https://doi.org/10.1088/1751-8113/45/36/365304).
