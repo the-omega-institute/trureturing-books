@@ -780,6 +780,74 @@ In either displayed mount, the two internal stations of the original route are t
 
 Their relative transport to the corresponding three-leg repair is the rotation of the omitted right triangle, up to conjugation by the shared arc. Either choice of waypoint gives the same rotation magnitude since the outer overlaps agree. If the omitted triangle has adjacent cosines $u,v$, this magnitude is $2\arctan\sqrt{(1-u)(1-v)/((1+u)(1+v))}$. On the comparable branch it is asymptotic to $e/(2\sqrt2)$, strictly above the continuous optimum $e\sqrt{9/16-3\sqrt2/8}$. On the thin branch it is asymptotic to $e^2/(4\sqrt2)$, compared with the continuous optimum $e^2/8$. The discrete constraint therefore increases the leading relative angle in both branches.
 
+### Scalar-height obstruction on both native RH clock repairs
+
+Consider either symmetric RH time schedule from the preceding section. Let $G_{\rm RH}$ be its four-station spectral Gram matrix and $G_{\rm N}$ its exact native product Gram repair. In the regular inverse-Gauss belt, the repair and the spectral data cannot have the same four scalar heights when the repair is mounted by signed native actions. This holds for all sufficiently small spans and allows any four-dimensional realization of the spectral data.
+
+For a positive definite four-vertex Gram matrix $G$ in four dimensions, a column $h$ of prescribed scalar heights is realizable precisely when $h^{\mathsf T}G^{-1}h=1$. Indeed, the matrix of vertex rows $V$ is invertible, and $V^{-1}h$ must be the unit observation axis. The criterion is invariant under simultaneous invertible row operations on $V$ and $h$.
+
+In coordinates at the native common fixed quaternion, write the physical scalar axis as $m=(m_0,\mathbf m)$. The local native classification places the anchor in the binary octahedral normalizer. Thus $m$ is one of the 24 projective unit rows given by the four coordinate axes, the eight rows $(1,\pm1,\pm1,\pm1)/2$, and the twelve rows $(e_i\pm e_j)/\sqrt2$ for $i<j$. The coordinate symmetries of the two branch representatives preserve this set.
+
+### The first-order Gram test
+
+Write $a,b,a$ for the intervals and $\ell=\log(1/a)$. Replace the vertex rows on each side by the initial vertex and the three consecutive differences, dividing each difference by its native chord norm. The transformed native Gram tends to the identity. The transformed spectral minus native Gram is $O(1/\ell)$. The initial-vertex couplings are $o(1/\ell)$, since for either Gram the pairing of the initial vertex with a short increment is bounded by its own deficit. The difference of inverse Gram matrices is minus the difference of Gram matrices up to $o(1/\ell)$. In the native tangent coordinates the height energy on the spectral side consequently satisfies
+$$
+h^{\mathsf T}G_{\rm RH}^{-1}h-1
+=-\frac{\mathbf m^{\mathsf T}B\mathbf m}{\ell}+o(1/\ell).
+$$
+
+On the comparable branch, the repair scales the logarithmic clocks by $1-\frac{3\log2}{2\ell}+o(1/\ell)$. Write $H=3\log2/2$. The unnormalized increment Gram difference divided by $a/(2M)$ tends to a matrix with diagonal $(2H,4H,2H)$. The adjacent off-diagonal entries are $2\log2-3\log3$, and the outer pair entry is $6\log3-10\log2$. These entries follow from the mixed cusp integral for disjoint increments, with the middle gap tending to $2a$ for the outer pair. The unscaled native chords at the limit are $(-1,0,-1),(0,-2,0),(-1,0,1)$. Converting from these chords to the Cartesian tangent frame gives
+$$
+B_{\rm comp}=
+\begin{pmatrix}
+3\log3-\tfrac72\log2&\log2-\tfrac32\log3&0\\
+\log2-\tfrac32\log3&\tfrac32\log2&0\\
+0&0&\tfrac{13}2\log2-3\log3
+\end{pmatrix}.
+$$
+
+On the cubic-middle branch, the clock scale is $1-\log2/\ell+o(1/\ell)$. In normalized increment coordinates, the outer covariance contributes $-\log2/\ell$ and the two covariances with the smaller middle increment are $o(1/\ell)$. The latter assertion follows from the bound $O(\sqrt{b/a}\log(a/b)/\ell)$ for those normalized covariances. The outer unit chord directions in the native tangent frame tend to $(e_1-e_2)/\sqrt2$ and $(-e_1-e_2)/\sqrt2$. Thus $B_{\rm thin}=(\log2)\operatorname{diag}(2,0,1)$.
+
+The exact replay evaluates the first form on all 24 rows and gives positive values except for the scalar axis and the axis along $(e_1+e_2)/\sqrt2$. The second form vanishes only on the four projective rows in the plane spanned by $e_0,e_2$. The scalar axis is outside the regular belt at short scales. The mixed thin axes $(e_0\pm e_2)/\sqrt2$ have an endpoint outside the belt since their maximal absolute endpoint height is $(w+x)/\sqrt2>1/\sqrt2$, with $w=1-O(x^2)$.
+
+### The exceptional chord-axis heights
+
+Let $c$ be the common endpoint overlap, $e=1-c$, $p=K(a)/M$, $q=K(a+b)/M$. For the remaining axes the native and prescribed heights are antisymmetric under station reversal. Put $r=h_1-h_2-(h_0-h_3)(p-q)/e$. In the spectral realization the endpoint projection uses squared norm $(h_0-h_3)^2/(2e)$. Its orthogonal complement requires additional squared norm
+$$
+\frac{r^2}{2(1-K(b)/M)-2(p-q)^2/e}.
+$$
+The numerator is the height difference after removing the endpoint projection. The denominator is the squared norm of the middle chord perpendicular to the endpoint plane. Reversal makes the sum of the two interior residual vectors perpendicular to their difference, so this additional squared norm is exact.
+
+In the comparable branch the exceptional axis is $(e_1+e_2)/\sqrt2$. The endpoint projection leaves squared norm $(k-1)^2/[2(1+k^2)]=O(s^2)$ in the native coordinates. Write $u$ and $v$ for the repaired outer and middle cosines. The native prediction for the antisymmetric interior height difference uses $u(1-v)$ in place of $p-q$. Their difference is asymptotic to $a(5\log2-3\log3)/(2M)$ by the cusp and the clock scaling. The native residual contributes $O(s^{3/2})$ to the height difference. With $s\sim a\ell/(2M)$, the spectral residual therefore has magnitude asymptotic to $\sqrt{s}\log(32/27)/(\sqrt2\,\ell)$. The denominator in the residual norm formula is asymptotic to $2s$. The required height energy exceeds one by an amount asymptotic to $\log^2(32/27)/(4\ell^2)$.
+
+In the thin branch the remaining regular axis is $e_2$. The native heights are $(x,y,-y,-x)$ with $y\sim x^5/4$. The endpoint projection leaves squared norm $y^2/(x^2+y^2)=O(x^8)$. The thin schedule gives $1-K(b)/M\sim x^6/2$ and $p-q\sim x^6/6$, since $\log(1/b)/\ell\to3$. With $e\sim2x^2$ we get $r\sim x^5/3$ and the denominator is asymptotic to $x^6$. The required energy exceeds one by an amount asymptotic to $x^4/9$. Both exceptional axes thus give strict obstructions as well.
+
+Keeping the endpoint heights fixed, the smallest maximum adjustment of the two interior heights is exactly $\tfrac12(|r|-\sqrt{Q\beta})$, where $Q$ is the denominator above and $\beta=1-(h_0-h_3)^2/(2e)$ is the remaining squared norm. Any admissible change must bring the antisymmetric residual into $[-\sqrt{Q\beta},\sqrt{Q\beta}]$. Opposite changes of equal magnitude bring it to the nearer endpoint of that interval and leave the symmetric residual zero. The resulting adjustments are asymptotic to $\sqrt{s}\log(32/27)/(2\sqrt2\,\ell)$ and $x^5/6$, respectively.
+
+### Freely chosen observation axes
+
+There are exact common height profiles if both geometric realizations may move continuously. Fix the first height to zero and form the two Schur complements for the other three heights over the initial unit vertex. They have the same terminal diagonal entry $1-c^2$. Their $(1,3)$ entries differ by $q-cp-(uv-cu)$. This is nonzero on both schedules. In the comparable case
+$$
+q-cp-(uv-cu)=-[(p-q)-u(1-v)]+e(p-u)
+$$
+has a strictly negative leading term from the mixed cusp. In the thin case the first term is $O(e^3)$ and the second is negative of order $e^2/\ell$. Therefore the difference of the two Schur complements is indefinite. Their inverse quadratic forms also have an indefinite difference, by congruence and inversion of positive definite matrices. A nonzero common level direction follows by continuity between positive and negative values, and scaling makes the common level one. That vector of heights has a unit observation axis for each realization. The endpoint projection of the two axes is the same once the signed endpoints are registered, so a rotation about the endpoint plane aligns the axes. All these heights are $O(\sqrt e)$ because the initial height is zero and the stations are close. The common profiles can therefore lie entirely in the regular belt.
+
+An explicit continuous profile uses the two Schur complements $S,R$. Set $u=S e_3$, $v=R e_3$, $\delta=v-u$, $\alpha=\delta^{\mathsf T}S^{-1}\delta$ and $\beta=\delta^{\mathsf T}R^{-1}\delta$. For $J=S^{-1}-R^{-1}$, the common terminal diagonal gives $u^{\mathsf T}Ju=-\beta$, $u^{\mathsf T}Jv=0$ and $v^{\mathsf T}Jv=\alpha$. The vector $z=\sqrt\alpha\,u+\sqrt\beta\,v$ has positive terminal coordinate and $z^{\mathsf T}Jz=0$. Normalize $z$ by $\sqrt{z^{\mathsf T}S^{-1}z}$ to obtain the three remaining heights continuously in the total span.
+
+For this explicit profile, the corresponding observation axis approaches the terminal departure direction. To see this, express the Schur complements in normalized increment coordinates. Their difference has operator norm $O(1/\ell)$ and each is uniformly positive definite there. The two terminal columns therefore differ by a relative $O(1/\ell)$ in the corresponding norm. The positive linear combination defining $z$ gives the same limiting direction as the terminal column. The normalized increment directions approach an orthonormal frame, so $\Delta h_i/\theta_i$ tends to the square root of the limiting deficit fraction of leg $i$. These ratios are $(1/2,1/\sqrt2,1/2)$ and $(1/\sqrt2,0,1/\sqrt2)$ on the two schedules.
+
+The actual lengths still differ for every such common profile with first height zero. Write $\theta_i$ for the spectral opening angle on leg $i$, $\Delta h_i$ for the height increment, $\rho_0=1/\sqrt2-1/2$, and $\kappa=1/2-\rho_0^2$. Put $H=3\log2/2$ on the comparable schedule and $H=\log2$ on the thin schedule. The spectral actual length minus its repaired value has the uniform equivalent
+$$
+\frac{\rho_0^2 H\theta_i}{2\ell\sqrt{\rho_0^2+\kappa(\Delta h_i/\theta_i)^2}}.
+$$
+For a minor normal arc of angle $\theta$ and the same endpoint heights, the sine interpolation of height has angle derivative $\Delta h_i/\theta+O(\sqrt e\,\theta)$. The waist metric formula gives actual length $\sqrt{\rho_0^2\theta^2+\kappa(\Delta h_i)^2}+O(e\theta)$. The clock scaling gives $\theta_i^2-\widetilde\theta_i^2\sim H\theta_i^2/\ell$ for the repaired angle $\widetilde\theta_i$, including the smaller middle leg. Subtract the two square roots by dividing their squared difference by their sum. Since $e\ell\to0$ and $|\Delta h_i|\le\theta_i$, the error $O(e\theta_i)$ is negligible uniformly. Thus every folded leg has strictly greater actual length on the spectral side. The direct arc has the same endpoints and the same actual length.
+
+With first height zero, any common profile must have a nonzero terminal height. More precisely, the smallest possible terminal height magnitude divided by $\sqrt{2e}$ tends to
+$$
+\frac{3\log3-2\log2}{\sqrt{(3\log3-2\log2)^2+(5\log2-3\log3)^2}}
+$$
+on the comparable branch and to one on the thin branch. For the comparable branch use tangent coordinates $(z,p,q)$ along $(e_1+e_2)/\sqrt2,(e_1-e_2)/\sqrt2,e_3$. Their first axis is the limiting endpoint chord up to sign. The first-order height equation becomes $A p^2+C q^2=Bzp$, with $A=3\log3-2\log2$, $B=5\log2-3\log3$ and $C=13\log2/2-3\log3$. Since $2C>A$, one has $A p^2+C q^2\ge A|p|\sqrt{p^2+q^2}$. If $p=0$ the equation forces $q=0$. Otherwise $|z|/\sqrt{p^2+q^2}\ge A/B$. Equality occurs at the simple null direction $q=0$, $p/z=B/A$. The exact height energy on the first-height-zero sphere, multiplied by $\ell$, converges uniformly to the negative of this quadratic form. The simple sign change along the circle $q=0$ gives exact nearby common axes. This proves the sharp limit. On the thin branch every limiting common axis is along its endpoint chord by $B_{\rm thin}$, and existence of common profiles was proved above. In both cases the terminal height is the endpoint chord length times the absolute projection onto its direction, so the two endpoints cannot both remain on the waist.
+
 ## Exact common-randomness native realization of the short RH Gram orbit
 
 `ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
