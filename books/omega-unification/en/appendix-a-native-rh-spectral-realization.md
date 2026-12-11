@@ -625,6 +625,52 @@ Here $w,W\to1$ are the source and fit radial coordinates, and the replay verifie
 
 In the common ambient registration the intrinsic tangent transport around each normal triangle has rotation magnitude equal to its spherical area. At the joining vertex, for adjacent angular lengths $a,b$ and angle $\gamma$, the area $\Phi$ satisfies $\tan(\Phi/2)=\tan(a/2)\tan(b/2)\sin\gamma/[1+\tan(a/2)\tan(b/2)\cos\gamma]$. The spectral join has $\cos\gamma=o(1)$ by the uniform residual Gram bound. Its two deficits are asymptotic to $4X^2$ and $9X^6$, so $\Phi_{\rm RH}\sim6X^4$. The fitted join has $\gamma=\pi/2$ and deficits asymptotic to $2X^2$ and $6X^2$, so $\Phi_{\rm fit}\sim2\sqrt3 X^2$. These different rotation magnitudes distinguish the intrinsic holonomies under any orthogonal frame identification.
 
+### Intrinsic and spin transport on all short RH right fits
+
+For the prescribed-height canonical RH preparations, every short native right fit from the preceding classifications changes the intrinsic closed-loop rotation angle. This holds on all nineteen finite-positive-ratio curves and all six extreme-ratio curves, including each gate realization on a curve. A change in this angle also changes the conjugacy class of its continuous spin lift.
+
+The folded route followed by the reversed direct arc is a triangle of normals. The ambient parallel transport along the inverse-Gauss arcs agrees with round parallel transport along those normal arcs. The intrinsic rotation magnitude $\Phi$ is the area of the normal triangle. For adjacent normal angles $\alpha,\beta$ and interior angle $\gamma$ at the join, the exact spherical identity gives
+$$
+\tan(\Phi/2)=\frac{\tan(\alpha/2)\tan(\beta/2)\sin\gamma}
+ {1+\tan(\alpha/2)\tan(\beta/2)\cos\gamma}.
+$$
+The spin lift starts at the identity along the path. On the shrinking loops its scalar part is $\cos(\Phi/2)$. [Intrinsic transport of inverse-Gauss arcs](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+For a finite positive limiting ratio, use the scale-one conic chart from the classification. The source deficits are $\sigma^2a,\sigma^2b$ and the fitted deficits are $\sigma^2a',\sigma^2b'$. Here $\sigma^2n=1+d-p-q$ for the source overlaps and $\sigma^2=o(n)$ by the RH cusp. The source interior cosine is
+$$
+\frac{d-pq}{\sqrt{1-p^2}\sqrt{1-q^2}}=O(n).
+$$
+The fitted cosine is zero. Since all four scale-one deficits have positive limits, the angle formula gives
+$$
+\Phi_{\rm fit}-\Phi_{\rm RH}
+=\sigma^2\bigl(\sqrt{a'b'}-\sqrt{ab}\bigr)+O(\sigma^2 n^2+\sigma^4).
+$$
+In particular the source angle has no term linear in the interior cosine at order $\sigma^2n$.
+
+The exact finite replay substitutes $n=0$ into the chord equation $P=0$ for every full-rank height system. For each real nonzero limiting root it checks the irreducible factor against $a'b'-ab$. In the rank-two systems it also imposes the height compatibility polynomial and the limiting free-coordinate equation. The only equal leading products are the full-rank root $k=1$ and eight equivalent coordinate-row solutions at $k=-1$ with the corresponding finite free-coordinate root. In both cases the limiting product is $48$. The exact checks are recorded in `native-rh-transport-angles.py`.
+
+At $k=1$, differentiating the full-rank equation $P=\sigma^2a'b'$ gives the first-order displacement $k-1=n/12+o(n)$. Along this displacement the product difference is $-4n+o(n)$. In the rank-two case, differentiate the compatibility equation $n=4k(k+1)$ and then the free-coordinate equation $P=0$ at the indicated root. The derivatives give $k+1=-n/4+o(n)$ and $a'b'-ab=-12n+o(n)$. The term $\sigma^2a'b'$ contributes $o(n)$ in both computations. Dividing the product differences by the sum of their square roots gives
+$$
+\Phi_{\rm fit}-\Phi_{\rm RH}\sim
+\begin{cases}
+-\sigma^2n/(2\sqrt3), & k=1,\\
+-\sqrt3\,\sigma^2n/2, & k=-1\text{ with equal leading products}.
+\end{cases}
+$$
+Thus the repeated leading products still give strictly different rotation angles on the short curves. The other finite limits have a nonzero difference already at order $\sigma^2$.
+
+For the extreme ratios use the positive scale $X$ and the variables $\xi,\zeta$ of the axis charts. In both charts the dominant source deficit is asymptotic to $4X^2$ and the smaller one to $X^2\xi^2$. The uniform RH residual Gram estimate gives $\cos\gamma\to0$, so $\Phi_{\rm RH}\sim 2X^2|\xi|$. The fitted join is exactly right and has positive limiting scaled deficits, so $\Phi_{\rm fit}\sim X^2\sqrt{a'(0,0)b'(0,0)}$. The following coefficients use the order of the five systems in the extreme-ratio classification.
+
+| System | Source angle equivalent | Fitted angle equivalent |
+| --- | --- | --- |
+| 1 | $4X^4$ | $2\sqrt2\,X^2$ |
+| 2 | $8X^4$ | $2\sqrt2\,X^2$ |
+| 3 | $8X^4$ | $2\sqrt2\,X^2$ |
+| 4 | $6X^4$ | $2\sqrt3\,X^2$ |
+| 5, either sign | $4\sqrt{42}\,X^3$ | $2\sqrt{21}\,X^2$ |
+
+For the first four systems $\xi/X^2$ tends to $2,4,-4,3$, respectively. In the fifth system $g\sim21X^2$ and $\log(1/g)/\log(1/h)\to1$, so $\xi^2\sim168X^2$. These scales give the stated source coefficients. In every extreme case the distinct rotation magnitudes also distinguish the spin lifts under any orthogonal identification of the tangent frames.
+
 ## Exact common-randomness native realization of the short RH Gram orbit
 
 `ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
