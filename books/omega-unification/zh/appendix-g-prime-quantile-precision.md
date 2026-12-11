@@ -890,3 +890,28 @@ $$
 把区间分成长度为 $h=1/512$ 的小格 $[a,b]$，在每格对 $W''$ 的多项式因子作区间 Horner 求值，得到 $|W''|\le M$。线性插值的误差至多为 $M(v-a)(b-v)/2$。由负部的凸性，每格负部积分至多为端点梯形值加 $Mh^3/12$。复算程序用有理 Taylor 界包围各指数，并以 $10^{24}$ 为尺度向外舍入。所得试探代价至多为 $269654262960917162403479/50000000000000000000000<53931/10000$。[有理数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/5f2bfb31edffc44d50899b6349186879cfa5b9f5/experiments/prime-all-height-bound/verify.py)
 
 代入 $2.3154<c<2.3156$ 和 $3.14159<\pi$，得 $0.16577<C_{\rm all}<0.64043$。
+
+### 有限频率区间内的正素数振幅 {#ou-zeta-all-height-positive-tail}
+
+令 $A=c/r$。取矩至多为 $r$ 的可容许核 $K_r$，并假设对任一误差模型 $m$，有 $\sup_{T\ge1}M_T^m(K_r)/S(r)\to C_{\rm all}$。对每个固定 $R\ge0$，存在有限的 $L>R$ 使
+$$
+\liminf_{r\downarrow0}\frac{1}{S(r)}\sum_{A+R\le\log p<A+L}p^{-1/2}|F_r(\log p)|>0.
+$$
+其中 $F_r=\widehat K_r$。具体取 $R=1/8$、$L=52$ 时，下界为 $4e^{1/16}/(c\,3840^3)$。
+
+记 $D_r(a)=\int_{|u|>a}|F_r(u)|\,du$ 及 $H_r(a)=\sum_{\log p\ge a}(\log p)p^{-1}|F_r(\log p)|$。固定 $R$ 与 $\omega>0$，假设某子列满足 $D_r(A+R)\le16r^2\omega^3$。[显式正性修复](#ou-zeta-all-height-effective)以此为尾部上界，采用 $36\omega$ 和 $3\omega$ 的磨光宽度。一旦尾界成立，修复估计允许独立选择 $R,\omega$。修复后的核仍有矩至多 $r$，截断至多 $A+R+480\omega+o(1)$，素数振幅至多 $e^{480\omega}P(K_r)+o(S(r))$。全高度的素数幂比较给出 $c^2P(K_r)/S(r)\to G$。再取子列，使修复后的截断偏移收敛到 $\delta\in[0,R+480\omega]$。由有界偏移刻画，其归一化素数代价乘以 $c^2$ 收敛到 $e^{\delta/2}J(R_z)$，其中控制能量至多为 $\delta$。这一代价至少为 $g(\delta)\ge g(R+480\omega)$。
+
+因此，若 $e^{-480\omega}g(R+480\omega)>G$，便有
+$$
+\liminf_{r\downarrow0}D_r(A+R)/r^2\ge16\omega^3.
+$$
+严格下降给出 $g(R)>G$，而 $g$ 右连续，故这样的 $\omega$ 存在。为验证右连续性，将预算 $B+h$ 的一组实极小化控制乘以 $\sqrt{B/(B+h)}$。控制对在 $L^2\oplus L^2$ 中的变化至多为 $\sqrt{B+h}-\sqrt B$，其输出范数的变化至多为该距离乘以 $4(2+\sqrt{B+h})$。由此得到最小值与 $g$ 的右连续性，包括 $B=0$。若 $R$ 有理，可用有限预算和不限预算的认证包围，遍历有理 $\omega$ 并提高精度，直到证实严格不等式。
+
+对每个固定偏移 $L$，素数测度比较给出 $H_r(A+L)=D_r(A+L)/2+o(r^2)$。由于 $W(a)=e^{a/2}/a$ 在 $a>2$ 时递增，$H_r(A+L)\le P(K_r)/W(A+L)$，从而 $\limsup D_r(A+L)/r^2\le (2G/c)e^{-L/2}$。利用 $G<6$、$c\ge1$，选整数 $L>R$ 使 $12e^{-L/2}\le8\omega^3$。两截断之间的 Fourier 质量除以 $r^2$ 后，下极限至少为 $8\omega^3$。将两处素数测度比较相减，再用 $W(A+R)$ 作权重比的下界，可知上式区间内的归一化素数和的下极限至少为 $4\omega^3 e^{R/2}/c$。特别地，以 $\log p-A$ 为坐标的归一化素数振幅测度的任一模糊子列极限，其支撑向右无界。对任一阈值，取紧支撑在阈值上方、且在相应区间上等于一的非负连续函数作检验即可。
+
+取 $R=1/8$、$\omega=1/3840$，则[精确预算曲线](#ou-zeta-all-height-budget-transition)给出 $e^{-480\omega}g(R+480\omega)=33/4-2\sqrt2>33/4-2(99/70)>5.3931>G$。取 $L=52$ 时，所需指数比较由 $e>27/10$ 与 $3\cdot3840^3<2(27/10)^{26}$ 得到。
+
+这也加强了算术下界。[附近截断估计](#ou-zeta-prime-explicit-prefactor-lower)使用 $A-U$ 处的边界项和 $W'H_r$ 在 $[A-U,A]$ 上的积分，归一化并令 $U\to\infty$ 后得到 $24\kappa_*$。相邻区间 $[A,A+R]$ 的贡献至少为 $(W(A+R)-W(A))H_r(A+R)$，其归一化下极限至少为 $8\omega^3(e^{R/2}-1)/c$。代入上述 $R,\omega$、$c\ge1$ 和 $\kappa_*\ge\pi/(54c^2)$ 得
+$$
+G\ge24c^2\kappa_*+8c\omega^3(e^{R/2}-1)\ge\frac{4\pi}{9}+\frac{1}{2\cdot3840^3}.
+$$
