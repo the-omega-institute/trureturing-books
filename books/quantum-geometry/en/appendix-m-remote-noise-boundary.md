@@ -4,6 +4,8 @@
 
 This is a written proof, not a Lean-verified declaration. It is a limitation theorem for the polynomial heat-sampling model. It does not concern the simplicity of the actual Riemann $\Xi$ function, and it does not turn the preceding exact injectivity result into an open problem. In contrast to the remote obstruction, a bounded calibrated centre restores a positive noise margin for the whole source class. Below, a compactification preserving the origin multiplicity proves this and supplies an explicit budget for centre and clock errors. Then, retaining the original simple-root tail promise, a direct Poisson-kernel estimate on a smaller position interval gives an explicit one-quadrature classifier with independently unknown centres and clocks, followed by a scalar ambiguity when the interval is enlarged. The sharp zero-time boundary under the tail promise alone explains a tradeoff between wider position range and smaller noise tolerance; fixed-budget quintics show that ambiguity on a larger region can persist throughout the heat window.
 
+With fixed original budgets and exact quintic degree, the zero-time comparison has its own critical radius. A compact reciprocal-root optimization characterizes it exactly, separates zero noise margin from noiseless ambiguity, and gives a sharp small-budget expansion uniform in the drift cap. This comparison belongs between the tail-only boundary and the sufficient positive-time operating points.
+
 ## The statement and its quantifiers {#sec-appm-remote-noise-statement}
 
 Fix $y>0$, $C_0>0$, $\alpha>0$, and a finite nonempty bank of probe offsets $\xi_j$ with $\operatorname{Im}\xi_j\ge y$. The bank is fixed before the sources are chosen. Put
@@ -522,6 +524,271 @@ The simple source attains imaginary part $M$ at $R_s$; since $M(\eta-3)=2$, the 
 
 Both witnesses have degree two. The simple source has inverse-square sum $1/(3y^2)$ and canonical linear drift magnitude $1/(\sqrt3y)$; the double source has neither contribution. Smaller supplied $C_0$ or gauge caps can therefore exclude the witness, and endpoint membership depends on whether those caps are strict or closed. This does not prove optimality for arbitrary fixed original budgets, exact quintic degree or positive heat times.
 
+### The exact quintic boundary under fixed original budgets {#sec-appm-local-quadrature-fixed-budget}
+
+The quadratic comparison leaves a concrete acquisition question: what is the sharp radius when the supplied budgets are fixed and both sources must have exact degree five? Keep the original $y,C_0,\alpha>0$, $K=2+C_0y^2$ and $T=y^2/(8192K^2)$. Require origin order one or two, simple remaining roots, maximum multiplicity two, both inverse-square and strict canonical drift bounds, Gaussian coefficient zero, both initial $K$ bounds and the simple-source tail cap $1/4$. No exponential is applied before heat. This subsection treats only time zero, retaining every source promise without asserting positive-time sharpness. Normalize coordinates, not physical budgets, by
+
+$$
+c=C_0y^2>0,\qquad d=\alpha y>0,\qquad x=R/y,\qquad u_i=y/r_i.
+$$
+
+Up to a nonzero constant, simple sources have the form $F_u(z)=z\prod_{i=1}^4(1-u_i z/y)$. Direct logarithmic differentiation gives
+
+$$
+I_u(x):=\operatorname{Im}q_{F_u}(yx+iy,0)
+=\frac1{1+x^2}+\sum_{i=1}^4g_x(u_i),\qquad
+ g_x(u)=\frac{u^2}{(1-xu)^2+u^2}.
+$$
+
+Every denominator is positive: for $u\ne0$ its second summand is positive, and for $u=0$ the denominator is one. The relevant closed feasible set is
+
+$$
+\mathcal U_{c,d}=\left\{u\in\mathbb R^4:
+\sum_i u_i^2\le c,\quad
+\left|\sum_i u_i\right|\le d,\quad
+\sum_i\frac{u_i^2}{1+u_i^2}\le\frac14\right\}.
+$$
+
+This set is nonempty and compact. Zero and repeated coordinates are allowed only in this compactification; actual quintics require four distinct nonzero coordinates. The coefficient of $z$ stays one even at the boundary, preserving origin multiplicity. The canonical drift is $a=-\sum_i u_i/y$, with Gaussian coefficient zero; cancellation of the canonical exponentials recovers the same polynomial.
+
+The raw and stripped initial bounds add no missing constraint to the simple-source feasible set. At $iy$, each nonzero-root contribution to the raw reading has modulus $|u|/\sqrt{1+u^2}\le|u|$. After removing the linear gauge, its contribution is $(-u^3+iu^2)/(1+u^2)$, of modulus $u^2/\sqrt{1+u^2}\le u^2$. Hence
+
+$$
+|q_{\rm raw}|\le1+2\sqrt c\le2+c=K,\qquad
+|q_{\rm stripped}|\le1+c<K.
+$$
+
+The first inequality uses Cauchy--Schwarz on four coordinates; the next comparison follows from $(\sqrt c-1)^2\ge0$. Actual simple sources even have strict raw bound: at $c=1$, any nonzero coordinate makes its contribution estimate strict.
+
+Actual simple quintics satisfying strict drift are dense in $\mathcal U_{c,d}$. First contract a nonzero vector by $0<\lambda<1$, making inverse-square and tail bounds strict and giving strict drift since $d>0$. A sufficiently small generic real perturbation makes all coordinates distinct and nonzero while retaining that slack. The zero vector also admits arbitrarily small generic approximants. Taking $\lambda\to1$ and perturbations tending to zero proves density, with the initial bounds established above. A degree-drop or coalescence maximizer thus represents an actual-class supremum, not a substituted physical source.
+
+For double sources write $G_v(z)=z^2\prod_{j=1}^3(1-v_jz/y)$. At independently unknown $|x|\le b$, every actual quintic satisfies
+
+$$
+I_{G_v}(x)=\frac2{1+x^2}+\sum_{j=1}^3g_x(v_j)
+>D(b):=\frac2{1+b^2}.
+$$
+
+The strictness follows from three nonzero coordinates. Taking $v=\epsilon(1,2,3)$ with $\epsilon\downarrow0$ and $x=b$ approaches $D(b)$. These are actual real-rooted quintics with simple remaining roots. Their inverse-square sums and drift tend to zero; their raw and stripped bounds follow from $2+\sum_j|v_j|<2+c$ and $2+\sum_jv_j^2<2+c$ for sufficiently small $\epsilon$. Thus $D(b)$ is exactly the double-class infimum under every original positive budget, and is never attained.
+
+For $0\le b\le1$ define
+
+$$
+S_{c,d}(b)=\max_{u\in\mathcal U_{c,d},\,|x|\le b}I_u(x),
+\qquad \Delta(b)=D(b)-S_{c,d}(b).
+$$
+
+The maximum exists. Write $x=bs$, $|s|\le1$, and use uniform continuity on the fixed compact product $\mathcal U_{c,d}\times[-1,1]\times[0,1]$ to prove continuity in $b$. The simple envelope is nondecreasing, whereas $D$ strictly decreases, so $\Delta$ is continuous and strictly decreasing. The preceding tail bound gives $S_{c,d}(b_*)\le M=D(b_*)$. At $b=1$, every sufficiently small vector $(h,-h,k,-k)$ with distinct positive $h,k$ is feasible, has zero drift and gives $I_u(0)>1=D(1)$. Therefore there is exactly one
+
+$$
+\beta(c,d)\in[b_*,1),\qquad \Delta(\beta(c,d))=0.
+$$
+
+This is an exact compact characterization; it does not evaluate the intermediate-budget optimization in closed form. Its endpoint meanings differ from those of the unrestricted quadratic comparison:
+
+| Position radius | Exact-quintic scalar acquisition at zero time |
+| --- | --- |
+| $0\le b<\beta$ | A positive source-uniform noise tolerance exists. |
+| $b=\beta$ | Noiseless threshold separation still holds; every positive uniform noise tolerance fails. |
+| $b>\beta$ | Two actual original-budget quintics at allowed independent centres have exactly equal scalar readings. |
+
+For $b\le\beta$, put
+
+$$
+\theta(b)=\frac{S_{c,d}(b)+D(b)}2,\qquad
+\varepsilon_*(b)=\frac{\Delta(b)}2.
+$$
+
+Under the closed error bound $|e|\le\varepsilon_*(b)$, every simple report is at most $\theta$, and every double report is strictly greater than $\theta$. Declare a report at or below the threshold simple. This proves classification even at the optimal error endpoint, including $b=\beta$ with zero error. For any larger error allowance, approximate the simple supremum and double infimum by the actual sources just constructed until their gap is less than twice that allowance. Their midpoint is then a possible report from either label. This proves sharpness and the absence of a positive uniform margin at $\beta$; a vanishing compactified gap alone would not prove noiseless ambiguity.
+
+For $\beta<b\le1$, density gives an actual simple reading $s>D(b)$ at an allowed centre, and $s\le M<2$. Choose an actual double source with sufficiently remote nonzero roots that its reading at $x=b$ is below $s$. At $x=0$ its reading exceeds $2>s$. Its denominator is nonzero throughout $[0,b]$, so the intermediate value theorem supplies an allowed double centre with reading exactly $s$. For $b>1$, use any witness with radius in $(\beta,1)$. This establishes exact scalar collision while retaining every budget and degree condition. It asserts no equality of full complex readings.
+
+The generous-budget regime can be evaluated exactly:
+
+$$
+\beta(c,d)=b_*\quad\Longleftrightarrow\quad
+c\ge\frac13\ \hbox{and}\ d\ge\frac1{\sqrt3}.
+$$
+
+Indeed equality in the preceding tail-concentration bound on $0<x\le1$ forces all tail weight onto the single root $r/y=\sqrt3$. The ratio inequality is strict away from that root: its factor $r/y-\sqrt3$ multiplies a strictly positive second factor because $x\le1<2/\sqrt3$. Negative roots give a strictly smaller ratio. At $x=0$ the scalar is at most $5/4<M$. The square identity then forces $x=R_*$; its other symmetric maximizer exceeds one. Thus equality $I_u(x)=M$ requires, up to reflection and permutation, $u=(1/\sqrt3,0,0,0)$. Also $R_*<b_*$. This vector belongs to $\mathcal U_{c,d}$ exactly under the two displayed caps. If either fails, compactness makes $S_{c,d}(b_*)<M$, hence $\beta>b_*$. A strict physical drift cap at equality is respected through density; the compact quadratic extremizer is not an actual quintic collision at $b_*$.
+
+### A sharp small-budget radius uniform in the drift cap {#sec-appm-local-quadrature-small-budget}
+
+The four reciprocal coordinates also reveal how the critical radius changes when the inverse-square budget is small. Suppose $0<c\le1/100$ and allow every $d>0$, however small. Put
+
+$$
+S_0=1+\frac{4c}{4+c},\qquad
+B_0=\sqrt{\frac{4-3c}{4+5c}},\qquad
+B_1=\sqrt{\frac2{S_0+4c^3}-1}.
+$$
+
+The original dimensional radius is $y\beta(c,d)$, with the uniform explicit enclosure
+
+$$
+B_1\le\beta(c,d)\le B_0,\qquad
+1-c+\frac34c^2-6c^3<\beta(c,d)<1-c+\frac34c^2.
+$$
+
+Here is the complete estimate. For $P_x(u)=\sum_i g_x(u_i)$, concavity and monotonicity of $h(v)=v/(1+v)$ on $v\ge0$ give
+
+$$
+P_0(u)\le4h(c/4)=\frac{4c}{4+c},\qquad
+h''(v)=-\frac2{(1+v)^3}<0.
+$$
+
+The compact vector $(\sqrt c/2,\sqrt c/2,-\sqrt c/2,-\sqrt c/2)$ attains this bound, has zero drift and tail $4c/(4+c)\le1/4$. Thus $S_{c,d}(b)\ge S_0$ for every $b\ge0$ and every $d>0$. Actual approximants can also have exactly zero drift: take reciprocal vectors $(p,-p,q,-q)$ with distinct positive $p,q$ close to $\sqrt c/2$ and $2p^2+2q^2<c$. No positive lower bound on the supplied drift cap has entered.
+
+For $|x|\le1$ and $|u|\le\sqrt c\le1/10$, the denominator of $g_x$ is at least $1-2|x||u|\ge4/5$. Exact subtraction gives
+
+$$
+g_x(u)-g_0(u)
+=\frac{u^2(2xu-x^2u^2)}{(1+u^2)((1-xu)^2+u^2)}.
+$$
+
+Since $\sum_i|u_i|^3\le c^{3/2}$ and $\sum_i u_i^4\le c^2$, and since the origin pole loses at least $x^2/2$, this implies
+
+$$
+\begin{aligned}
+P_x(u)-P_0(u)&\le\frac52|x|c^{3/2}+\frac54x^2c^2,\\
+I_u(x)&\le S_0+\frac52|x|c^{3/2}-Ax^2
+\le S_0+\frac{25}{16A}c^3<S_0+4c^3,\\
+A&=\frac12-\frac54c^2\ge\frac{3999}{8000}>\frac{25}{64}.
+\end{aligned}
+$$
+
+The quadratic increment is strictly negative whenever $|x|\ge6c^{3/2}$, because $6A>5/2$. Since $S_0$ is attained at zero, every global maximum on $[-1,1]$ therefore lies at $|x|<6c^{3/2}\le3/500<b_*$. Consequently $S_{c,d}(b)=S_{c,d}(1)$ for $b\in[b_*,1]$, and
+
+$$
+\beta(c,d)=\sqrt{\frac2{S_{c,d}(1)}-1},\qquad
+S_0\le S_{c,d}(1)<S_0+4c^3.
+$$
+
+This proves the radical enclosure. To obtain the explicit polynomial remainder, set $Q=1-c+3c^2/4$. Multiplication gives
+
+$$
+(4+5c)Q^2-(4-3c)
+=c^3\left(\frac{13}2-\frac{21}4c+\frac{45}{16}c^2\right)>0.
+$$
+
+On the stated range the parenthesis is less than $13/2$, and $B_1,B_0,Q>49/50$. For the smallest radical, use $S_0+4c^3<1011/1000$ and compare $2/(1011/1000)-1$ with $(49/50)^2$; the other two quantities are larger. Rationalization therefore yields
+
+$$
+\begin{aligned}
+0<Q-B_0&<\frac{13/2}{4\cdot49/25}c^3<c^3,\\
+B_0^2-B_1^2&=\frac{8c^3}{S_0(S_0+4c^3)},\\
+0<B_0-B_1&<\frac8{49/25}c^3<5c^3.
+\end{aligned}
+$$
+
+Combining these inequalities proves the asserted strict enclosure. In particular $\beta(c,d)=1-c+3c^2/4+O(c^3)$ uniformly over all positive drift caps. The second-order coefficient uses all four reciprocal roots with balanced signs; it is not supplied by concentrating on one root. These are manual zero-time proofs. The earlier finite heat-error bound can perturb a sufficient noise margin, but cannot transfer the sharp radius, its exact endpoint semantics or its collision witnesses to positive clocks.
+
+The cubic term is the first to distinguish the drift budget. Put $\kappa=d/\sqrt c=\alpha/\sqrt{C_0}>0$, and define
+
+$$
+A_\kappa=\begin{cases}
+1/16,&0<\kappa<1,\\
+1/8,&1\le\kappa<2,\\
+5/16,&\kappa\ge2,
+\end{cases}
+\qquad B_\kappa=\frac34+A_\kappa.
+$$
+
+Fix any $0<\eta\le1$. For $0<\kappa\le1-\eta$ or $1\le\kappa\le2-\eta$, require $0<c\le\min\{1/100,\eta^2/128\}$; for $\kappa\ge2$, only $0<c\le1/100$ is needed. Then
+
+$$
+\left|\beta(c,\kappa\sqrt c)
+-\left(1-c+\frac34c^2-B_\kappa c^3\right)\right|<480c^4.
+$$
+
+Thus every fixed $\kappa>0$ has this cubic expansion. At $\kappa=1,2$ the right-hand coefficients apply, respectively $B_\kappa=7/8,17/16$, while $0<\kappa<1$ gives $13/16$. The uniform estimate requires the stated distance from the next excluded threshold; approaching a threshold from below as $c$ varies does not automatically satisfy this remainder bound. This is consistent with the preceding second-order estimate uniform over all $d>0$. Keeping the original $C_0,\alpha$ fixed and sending the probe height $y\to0$ fixes $\kappa$ and gives the dimensional law
+
+$$
+y\beta(C_0y^2,\alpha y)
+=y-C_0y^3+\frac34C_0^2y^5
+-B_{\alpha/\sqrt{C_0}}C_0^3y^7+O(C_0^4y^9),
+$$
+
+with absolute error less than $480C_0^4y^9$ under the stated conditions. The two drift thresholds are $\alpha=\sqrt{C_0},2\sqrt{C_0}$.
+
+The proof uses the same compactification without changing the physical sources. Since the tail is at most $c<1/4$, substituting $u=\sqrt c\,v$ gives exactly the feasible domain $V_\kappa=\{v\in\mathbb R^4:\sum v_i^2\le1,\ |\sum v_i|\le\kappa\}$. Write $s=\sum v_i^2$ and $p_j=\sum v_i^j$. The preceding centre localization restricts the required expansion to $|x|\le6c^{3/2}$, where uniformly
+
+$$
+\begin{aligned}
+I_{\sqrt c v}(x)
+&=1+cs-c^2p_4+c^3p_6+2xc^{3/2}p_3-x^2+E,\\
+|E|&\le32c^4.
+\end{aligned}
+$$
+
+To check the remainder, put $D_0=1+u^2$, $\delta=-2xu+x^2u^2$, and use the exact identity
+
+$$
+\frac1{D_0+\delta}
+=\frac1{D_0}-\frac\delta{D_0^2}
++\frac{\delta^2}{D_0^2(D_0+\delta)}.
+$$
+
+The bounds $|\delta|\le3|x||u|$ and $D_0+\delta\ge4/5$ give $|g_x(u)-g_0(u)-2xu^3/D_0^2|\le13x^2u^4$. Also use $|D_0^{-2}-1|\le2u^2$, $g_0(u)=u^2-u^4+u^6-u^8/(1+u^2)$ and an origin-term remainder at most $x^4$. The total error obeys
+
+$$
+|E|\le c^4+4|x|c^{5/2}+13x^2c^2+x^4
+\le(25+468c+1296c^2)c^4<32c^4.
+$$
+
+Complete the square in $x$. Setting $G(v)=p_6+p_3^2$ and $J_c(v)=cs-c^2p_4+c^3G(v)$ gives
+
+$$
+\left|S_{c,d}(1)-\left(1+\max_{v\in V_\kappa}J_c(v)\right)\right|
+\le32c^4.
+$$
+
+For the upper bound, discard the negative square at the actual maximum. For the lower bound, choose $x=c^{3/2}p_3$ at any proxy maximizer; $|p_3|\le1$ puts it in the expansion interval. Neither step requires an unproved exchange of extrema.
+
+Put $q=1-s\ge0$ and $r=\sum_i(v_i^2-s/4)^2\ge0$, so $p_4=s^2/4+r$. The balanced vector $(1/2,1/2,-1/2,-1/2)$ belongs to every $V_\kappa$ and gives $J_c=c-c^2/4+c^3/16$. Since $G\le2$ on the unit ball, a proxy maximizer must satisfy
+
+$$
+(1-c/2)cq+c^2r\le2c^3,\qquad
+q\le3c^2,\qquad r\le2c.
+$$
+
+Choose $\sigma_i=\operatorname{sign}(v_i)$, with either sign at zero, and set $w_i=\sigma_i/2$. Factoring the difference of squares gives $||v_i|-1/2|\le2|v_i^2-1/4|$, and $\sum(v_i^2-1/4)^2=r+q^2/4$, hence
+
+$$
+\begin{aligned}
+h:=\|v-w\|_2&\le2\sqrt r+q,&
+\left|\sum v_i-\sum w_i\right|&\le2h,\\
+|G(v)-G(w)|&\le21h\le42\sqrt r+21q,&
+G(w)&=\frac1{16}+\frac{(\sum w_i)^2}{16}.
+\end{aligned}
+$$
+
+Here the mean-value estimate for sixth powers gives $|p_6(v)-p_6(w)|\le12h$, and that for cubes gives $|p_3(v)-p_3(w)|\le6h$. Since $|p_3(v)|\le1$ and $|p_3(w)|\le1/2$, the squared-cube difference is at most $9h$. Thus the constant $21$ holds on the whole unit ball.
+
+Now $|\sum w_i|$ is one of $0,1,2$, corresponding to sign counts $2{:}2,3{:}1,4{:}0$. If $\kappa\le1-\eta$ and an unbalanced pattern occurred, feasibility would force $\eta\le4\sqrt r+2q\le4\sqrt{2c}+6c^2<\eta$, a contradiction: under $c\le\eta^2/128$ the last expression is at most $\eta/2+6\eta^4/16384<\eta$. For $1\le\kappa\le2-\eta$, the same argument excludes the all-equal-sign pattern. For $\kappa\ge2$, Cauchy--Schwarz makes the entire unit ball drift-feasible. The largest allowed $G(w)$ is therefore exactly $A_\kappa$, attained by a feasible equal-magnitude vector.
+
+At a proxy maximizer, substitute the defect identity and complete another square:
+
+$$
+\begin{aligned}
+J_c(v)&\le c-\frac{c^2}4+A_\kappa c^3
+-cq(1-c/2-21c^2)-\frac{c^2q^2}4
+-c^2r+42c^3\sqrt r\\
+&\le c-\frac{c^2}4+A_\kappa c^3+441c^4.
+\end{aligned}
+$$
+
+Here $1-c/2-21c^2>0$, and $-c^2r+42c^3\sqrt r\le441c^4$. The matching equal-magnitude vector gives the lower bound without the $441c^4$ term. Writing $S_{\rm ref}=1+c-c^2/4+A_\kappa c^3$ yields $S_{\rm ref}-32c^4\le S_{c,d}(1)\le S_{\rm ref}+473c^4$. The compactification allows repeated roots, while the preceding contraction and generic perturbation approximate these vectors by actual quintics satisfying every original budget, including the strict drift endpoints at $\kappa=1,2$.
+
+Finally put $\phi(S)=\sqrt{2/S-1}$. Both $S_{c,d}(1),S_{\rm ref}\in[1,1.02]$, where $|\phi'(S)|^2=1/[S^3(2-S)]\le1$, so $|\beta-\phi(S_{\rm ref})|\le473c^4$. For $R_c=1-c+3c^2/4-(3/4+A_\kappa)c^3$, direct multiplication cancels the coefficients through degree three in $S_{\rm ref}(1+R_c^2)-2$. The absolute coefficients of degrees four through nine are bounded respectively by $35/16,89/32,581/256,303/128,799/1024,1445/4096$; their weighted sum at $c\le1/100$ is less than $3$. Also $R_c,\phi(S_{\rm ref})>49/50$, so
+
+$$
+|\phi(S_{\rm ref})-R_c|
+=\frac{|S_{\rm ref}(1+R_c^2)-2|}
+{S_{\rm ref}(\phi(S_{\rm ref})+R_c)}<2c^4.
+$$
+
+Combining the bounds gives $|\beta-R_c|<475c^4<480c^4$ and completes the cubic comparison. It preserves the exact-quintic endpoint meanings at the critical radius and still evaluates only zero-time scalar acquisition.
+
 ### A wider position interval throughout the original heat window {#sec-appm-local-quadrature-wider-window}
 
 Now restore degree at most five, the original inverse-square budget and the original $K,T$, without changing any physical parameter. The actual denominator bound, $|q_F|<6$ and heat error $1/200$ hold at every real centre. For independently unknown $|R_s|,|R_m|\le3y/4$ and $t_s,t_m\in[0,T]$, the initial simple reading is at most $M<253/200$ and the initial double reading is at least $32/25$. Applying the heat error separately gives
@@ -701,5 +968,7 @@ $$
 $$
 
 Thus $\eta_B\to0$. When $C_0=0$, the parameter balls give only $z,z^2$; at zero time their maximum reading gap is $\max_j y/|B+\xi_j|=O(B^{-1})$, which also tends to zero, without claiming the same quintic $B^{-5}$ bound. The chordal margin tends to zero as well. No lower decay rate for $\eta_B$, sharp minimax exponent in $B$, or effective numerical value has been obtained. The sources in the variational minimum may vary with $B$; fixed-pair optimality cannot be promoted directly to whole-class optimality.
+
+For fixed positive original budgets and exact quintics, the separate radius $\beta(c,d)y$ is characterized at zero time: robust scalar separation holds below it, noiseless separation survives at it, and exact scalar ambiguity occurs above it. The generous-cap criterion and the uniform small-budget enclosure evaluate specified regimes of this optimization. They do not evaluate every intermediate cap or establish positive-time sharpness.
 
 The bounded-centre and local heat-classification results retain the physical source, the original clock and every original budget. The general bounded-centre result needs supplied calibration. The explicit local one-quadrature result permits independently unknown centres and clocks, with the additional simple-tail promise and coarse position range. Both concern real-rooted polynomials of degree at most five; neither extends to extra exponential or Gaussian physical sources, unbounded degree or infinite products. The zero-time sharp boundary under the tail promise alone has no polynomial degree cap, but supplies no optimality claim for arbitrary fixed original budgets or positive times. The separate mathematical questions about actual $\Xi$ zero simplicity and Hecke, Dedekind, and Artin generalizations remain open. They require their own evidence and are not inferred from this polynomial sampling comparison.
