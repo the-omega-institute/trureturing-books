@@ -30,4 +30,4 @@ $$
 $$
 d(G_{r,s})^2=\frac{44}{125}r^2+\frac{24}{25}rE(T)+6E(T)^2 .
 $$
-这一等式来自该族的显式谱分块与最近轨道证明，并有精确有理数复算。第五谱切片的特征值则为 $2-r/10$，支撑在涉及第五坐标的反对称坐标对上，其保留块能量为零。要推广到一般的第五特征值，还须控制舍去的一行一列并构造相容的对齐系数。这个特定族的联系仍留下全类原始 $p_5$ 最大值问题。同一实验分析还构造了 $(h,\lambda_2,\operatorname{tr}(G^2))$ 相同而达到的距离不同的正定 Gram 矩阵。 [实验族与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e7376e7a0b5da95ab3b4c0304a9929b18f21aca4/experiments/quantum-geometry/flat-product-maximizer-distance.md)
+这一等式来自该族的显式谱分块与最近轨道证明，并有精确有理数复算。第五谱切片的特征值则为 $2-r/10$，支撑在涉及第五坐标的反对称坐标对上，其保留块能量为零。要推广到一般的第五特征值，还须控制舍去的一行一列并构造相容的对齐系数。全类原始 Gram 的前五谱和最大值为 $19$。同一实验分析还构造了 $(h,\lambda_2,\operatorname{tr}(G^2))$ 相同而达到的距离不同的正定 Gram 矩阵。 [实验族与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e7376e7a0b5da95ab3b4c0304a9929b18f21aca4/experiments/quantum-geometry/flat-product-maximizer-distance.md) · [正文的锐谱和界](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#thm-ch39-flat-five-by-five-fifth-prefix)
