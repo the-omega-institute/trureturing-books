@@ -580,48 +580,24 @@ $$
 
 Both have degree five. Each source adds only one negative root $-1/S_i$, whose inverse $-S_i$ cancels the local inverse-root sum exactly. This cancellation does not use the readout equations.
 
-**Construct a nonsingular four-equation correction.** To retain finite coefficients at $\varepsilon=0$, use the local coordinate $u=z-R$ and $V=1+\varepsilon u$ to define
+**Construct a nonsingular four-equation correction.** In the local coordinate $u=z-R$, put $V=1+\varepsilon u$. The exact local normalizations are
 
 $$
 \begin{aligned}
-G_s(u)&=\frac{VP(u)(1+\gamma_PV)}4,\\
-G_m(u)&=\frac{V^2Q(u)(1+\gamma_QV)}3.
+G_s(u)&=\frac{VP(u)(1+\gamma_PV)}4
+       =\frac{\varepsilon S_P}{4}F_s(R+u),\\
+G_m(u)&=\frac{V^2Q(u)(1+\gamma_QV)}3
+       =\frac{\varepsilon^2S_Q}{3}F_m(R+u).
 \end{aligned}
 $$
 
-These are polynomials of degree at most five with real analytic coefficients. At $\varepsilon=0$ they satisfy $G_s=P$, $G_m=Q$ for every nearby coefficient tuple; for $\varepsilon>0$ direct multiplication gives the exact identities
-
-$$
-G_s(u)=\frac{\varepsilon S_P}{4}F_s(R+u),\qquad
-G_m(u)=\frac{\varepsilon^2S_Q}{3}F_m(R+u).
-$$
-
-Both multipliers are nonzero; these are constant normalizations and a translation, with no change of physical time or sampling height. Let $\Phi(\varepsilon,B,C,D,E)\in\mathbb R^4$ be the coefficients in ascending powers from zero to three of the remainder
-
-$$
-\operatorname{rem}\big((T_tG_s)'(T_tG_m)-(T_tG_s)(T_tG_m)',B_*\big).
-$$
-
-Division by the fixed monic polynomial, the finite heat operator and differentiation use only finite algebraic operations on coefficients. Thus $\Phi$ is real analytic and vanishes at the base point. Write $\widehat B=B+6t$, $\widehat E=E+2t$. At $\varepsilon=0$ the Wronskian is
+They have real analytic coefficients and tend to $P,Q$ for every nearby coefficient tuple. Their nonzero multipliers change neither physical time nor height. Define $\Phi$ as the four ascending coefficients of $\operatorname{rem}(\operatorname{Wr}(T_tG_s,T_tG_m),B_*)$, where $\operatorname{Wr}(p,q)=p'q-pq'$. Finite heat, differentiation and monic division make this map real analytic in the fixed degree-five coefficient space, including its lower-degree limit. All implicit solutions below are exact; finite Taylor truncations are used only to identify coefficients. Write $\widehat B=B+6t$, $\widehat E=E+2t$. At $\varepsilon=0$ the Wronskian is
 
 $$
 W_0=u^4+2Du^3+(3\widehat E-\widehat B)u^2-2Cu+(\widehat B\widehat E-CD).
 $$
 
-Its leading coefficient is always one, so reduction subtracts only the fixed $B_*$. The full Jacobian at the base point, in column order $B,C,D,E$, is therefore
-
-$$
-J=\begin{pmatrix}
--\sigma&0&0&-\rho\\
-0&-2&0&0\\
--1&0&0&3\\
-0&0&2&0
-\end{pmatrix},\qquad \det J=-4(\rho+3\sigma)\ne0.
-$$
-
-The real analytic implicit-function theorem gives exact analytic coefficients $B(\varepsilon),C(\varepsilon),D(\varepsilon),E(\varepsilon)$ tending to the base point with the defined remainder map identically zero. Thus $B_*$ divides the corresponding heat Wronskian.
-
-This proves the four constraints from a concrete map and a nonsingular derivative, without assuming equal readings. The coefficient space has fixed degree bound five, so the degree drop at $\varepsilon=0$ does not obstruct the implicit-function theorem. The result is existential: truncated Taylor expansions are not exact solutions, and no explicit certified $R_0$ for general acquisition inputs is given here.
+The leading coefficient of $W_0$ is always one, so the remainder subtracts only $B_*$. Differentiating its four displayed coefficients gives the full derivative $J=D_{(B,C,D,E)}\Phi$ with $\det J=-4(\rho+3\sigma)\ne0$. The real analytic implicit-function theorem therefore gives exact analytic coefficients converging to the base point, with $\Phi$ identically zero and $B_*$ dividing the actual heat Wronskian. This is an existence result; no explicit certified starting centre is asserted for general inputs.
 
 **Check initial real roots, multiplicities and fixed tail budgets.** The limiting roots of $P_0$ are $0,\pm\sqrt{\rho+6t}$, and those of $Q_0$ are $\pm\sqrt{\sigma+2t}$, all distinct and real. Choose disjoint small real intervals about each root with strictly opposite endpoint signs. Coefficient continuity preserves these finitely many signs. The intermediate value theorem gives three and two roots respectively; degree counting makes every root simple. This argument does not assume that forward heat preserves real-rootedness.
 
@@ -641,19 +617,16 @@ The final line follows by increasing $R$ further. Since $y^2/(r^2+y^2)\le y^2/r^
 
 Gaussian convolution commutes with translation and nonzero constant scaling. The exact normalization identities above therefore transfer equal full local logarithmic derivatives to the actual points $R\pm d+iy$, giving both readings at the common $X=R-\mu>0$. Polynomial integrability supplies all spatial derivatives, and nonzero normalizations preserve denominators. Root intervals, tail bounds, the implicit solution and denominators impose only finitely many sufficiently-large-$R$ conditions and can be met together, with physical time unchanged.
 
-**Every positive-width gauge interval permits quartic ambiguity (complete manual derivation).** If the two gauges are separately unknown within a prescribed interval $(-\alpha,\alpha)$, where $\alpha>0$, degree four suffices. Fix any distinct $x_1,x_2$ and positive $y,t,C_0,\alpha$ first. There is $R_0$ such that every $R>R_0$ admits monic real-rooted quartic sources with simple versus double origins, every other root simple, all preceding tail budgets, the common initial bound $K$ and equality of both full readings. Reuse the local heat collision, but solve the equations anew after omitting the balancing roots.
+**Every positive-width gauge interval permits quartic ambiguity.** Fix distinct $x_1,x_2$ and positive $y,t,C_0,\alpha$. Removing the balancing roots instead gives
 
 $$
 \begin{aligned}
 F_s(z)&=zP(z-R),&F_m(z)&=z^2Q(z-R),\\
-G_s(u)&=VP(u)=\varepsilon F_s(R+u),&
-G_m(u)&=V^2Q(u)=\varepsilon^2F_m(R+u).
+G_s(u)&=VP(u)=\varepsilon F_s(R+u),&G_m(u)&=V^2Q(u)=\varepsilon^2F_m(R+u).
 \end{aligned}
 $$
 
-For these new $G_s,G_m$, define the four-dimensional remainder map $\Phi$ as above. Its coefficients are now polynomial, and at $\varepsilon=0$ we still have $G_s=P,G_m=Q$ for every nearby coefficient tuple. Hence its limiting Wronskian and complete coefficient derivative are exactly the displayed $W_0,J$. Since $\det J\ne0$, the implicit-function theorem supplies an exact real analytic solution of this new map; the positive-parameter coefficients from the quintic construction are not reused. The degree drop within the fixed quartic coefficient space causes no obstruction.
-
-The same strict sign-interval argument preserves the three and two local roots within a fixed $[-A,A]$. For $R>2A$, all nonzero roots are positive and exceed $R/2$, avoiding the origin, so the multiplicities are exactly as stated. The canonical factors, budgets and actual heat records of both quartic constructions are checked together below; this branch has all nonzero roots positive.
+At $\varepsilon=0$ these factors still equal $P,Q$ for every nearby coefficient tuple, so their remainder map has exactly the already computed $W_0,J$. The implicit-function theorem solves this new quartic map; it does not reuse the quintic branch at positive parameter. The same strict sign intervals and degree count give three and two simple local real roots in a fixed $[-A,A]$. For $R>2A$ all nonzero physical roots are positive and exceed $R/2$. The common budget and heat-transfer proof below then gives opposite origin labels, both gauges in $(-\alpha,\alpha)$ and identical full readings at every sufficiently large centre. This all-positive-root comparison remains distinct from the next branch.
 
 **Reciprocal-centre constant two and its geometry endpoint (complete manual derivation).** Allowing one negative root tightens the common gauge half-width: fix distinct $x_1,x_2$, positive $y,t,C_0$ and any $\beta>2$ first. Every sufficiently large centre $R$ then admits same-degree quartic simple/double-origin sources with $|a_s|,|a_m|<\beta/R$ and every original physical budget. At $\beta=2$, strict-bound collisions also exist at every sufficiently large centre exactly when $d^2\le y^2+2t$; if $d^2>y^2+2t$, even the closed bounds $|a_i|\le2/R$ exclude sufficiently remote collisions. The exact branch and common eliminant below prove this classification, including critical equality.
 
@@ -669,22 +642,11 @@ G_s(u)&=(\varepsilon^2/2)F_s(R+u),&G_m(u)&=\varepsilon^2F_m(R+u).
 \end{aligned}
 $$
 
-The last line gives exact constant normalizations and a common translation, without changing heat time. Use $\operatorname{Wr}(p,q)=p'q-pq'$ and let $W=\operatorname{Wr}(T_tG_s,T_tG_m)$. At $\varepsilon=0$, we have $G_s=G_m=Q$ for every coefficient tuple, so every coefficient of $W$ is polynomially divisible by $\varepsilon$. Thus $\widetilde W=W/\varepsilon$ extends polynomially. Define the new map $\Phi$ as the four ascending remainder coefficients of $\widetilde W$ modulo $B_*$. Division by $\varepsilon$ must precede the implicit-function argument: the undivided map has zero coefficient derivative at zero parameter.
+The last line gives exact constant normalizations and a common translation, without changing heat time. Let $W=\operatorname{Wr}(T_tG_s,T_tG_m)$. At $\varepsilon=0$, we have $G_s=G_m=Q$ for every coefficient tuple, so every coefficient of $W$ is polynomially divisible by $\varepsilon$. Thus $\widetilde W=W/\varepsilon$ extends polynomially. Define the new map $\Phi$ as the four ascending remainder coefficients of $\widetilde W$ modulo $B_*$. Division by $\varepsilon$ must precede the implicit-function argument: the undivided map has zero coefficient derivative at zero parameter.
 
 Write $v=E+2t$, $q=T_tQ=u^2+Du+v$, $\kappa=-1/2$. The finite heat formula gives $T_t(uQ)=uq+2tq'$, and the first-order term of $G_s-G_m$ is $H+\kappa uQ$, giving $\widetilde W(0)=\kappa q^2+2\kappa t\operatorname{Wr}(q',q)+\operatorname{Wr}(H,q)$.
 
-At the base point $(b,a_{\rm loc},D,E)=((\rho-\sigma+4t)/2,0,0,-\sigma-2t)$, we have $q=u^2-\sigma$, $\widetilde W(0)=\kappa B_*$ and hence $\Phi=0$. In the stated variable order, the full remainder derivative is
-
-$$
-J=\begin{pmatrix}
--\sigma&0&0&(\rho+\sigma)/2\\
-0&-2&\sigma+2t&0\\
--1&0&0&-1\\
-0&0&-1&0
-\end{pmatrix},\qquad\det J=-(\rho+3\sigma)\ne0.
-$$
-
-The real analytic implicit-function theorem gives exact analytic coefficients converging to the base point with $\Phi$ identically zero. Thus $B_*\mid W$ for every sufficiently small $\varepsilon>0$. This uses the actual analytic branch; finite Taylor truncations are not collisions.
+At the base point $(b,a_{\rm loc},D,E)=((\rho-\sigma+4t)/2,0,0,-\sigma-2t)$, we have $q=u^2-\sigma$, $\widetilde W(0)=\kappa B_*$ and $\Phi=0$. Differentiating the displayed polynomial expression for $\widetilde W(0)$ in that variable order gives the full remainder derivative with $\det J=-(\rho+3\sigma)\ne0$. The real analytic implicit-function theorem gives exact analytic coefficients converging to the base point with $\Phi$ identically zero. Thus $B_*\mid W$ for every sufficiently small $\varepsilon>0$. This uses the actual analytic branch; finite Taylor truncations are not collisions.
 
 Both initial local quadratics tend to $u^2-(\sigma+2t)$, with two distinct real roots. The strict sign-interval and degree-counting argument gives distinct simple real roots within a fixed $[-A,A]$. For $R>2A$, the roots of $F_s$ are $0,-R,R+p_1,R+p_2$; those of $F_m$ are the double origin and $R+q_1,R+q_2$. All translated local roots are positive, and the multiplicity cap is exactly two. Both branches admit one common budget check.
 
@@ -703,8 +665,6 @@ The last line is finite factorization of the same polynomial, with no extra expo
 The positive-root branch has $-\alpha<a_i<0$ upon taking also $R\ge6/\alpha$; the exact $S_P,S_Q$ formulas above give $(Ra_s,Ra_m)\to(-3,-2)$. In the new branch each bounded local root $r$ has $R/(R+r)\to1$, while the negative root $-R$ contributes $-1$, giving $(Ra_s,Ra_m)\to(-1,-2)$. Every prescribed $\beta>2$ therefore yields both strict bounds $|a_i|<\beta/R$ at every sufficiently large $R$. These gauges are generally different and neither is exactly zero.
 
 The local heat denominators of both branches at zero parameter were proved nonzero; in the new branch they are $u^2-\sigma$, with imaginary parts $\pm2dy\ne0$ at $\pm d+iy$. Continuity preserves all denominators. Each branch's exact divisibility and constant normalization transfer through the proved heat translation law to identical actual full readings at both probes with the common $X=R-\mu>0$, hence zero original affine and chordal distances. Analytic branches, real-root intervals, budgets and denominators impose only finitely many sufficiently-large-$R$ conditions. All hold together at every larger centre with bank, height, time and budgets fixed. No explicit certified starting centre is asserted for general inputs.
-
-The limits alone do not settle $\beta=2$; the uniform eliminant below determines the side from which the double-origin gauge approaches $-2/R$. The new simple source has the negative root $-R$, so the preceding all-positive-nonzero-root comparison remains distinct. The gauges are separately unknown and generally different. Shared exact nonzero gauges, $C_0=0$, extra probes, multiple-time or adaptive acquisition are outside this result; the correctly positioned moving-probe certificate remains valid.
 
 **How much gauge freedom does a quartic collision need?** Fix the preceding two positions and $y,t>0$, with centre $\ell=X+\mu$. For every finite $B_0\ge0$, real quartic simple/double-origin sources with nonzero heat denominators, equal full readings at both probes and actual canonical gauges $g=a_s,f=a_m$ satisfying $|\ell g|,|\ell f|\le B_0$ uniformly obey $\ell f=-2+2(y^2-d^2+2t)/\ell^2+O(\ell^{-4})$. The remainder constant and starting centre depend only on $d,y,t,B_0$, independently of the sources. The following complete manual proof also retains at most $22$ exact-zero-gauge centres, without additional Lean verification. The exclusion needs no real-rootedness, multiplicity cap or tail budgets, so it retains every original promise.
 
@@ -765,20 +725,60 @@ $$
 
 After division by $48e^2$, the exact form is $(Z-H_0)^2+e(Z-H_0)A_2(Z)+e^2R_2(e,Z,G)$. Both polynomials are uniformly bounded on the bounded $Z$ range just obtained. Applying the same quadratic inequality again gives $Z-H_0=O(e)$. Every bounded-scaled-gauge collision therefore uniformly satisfies $F=-2+H_0e+O(e^2)$, proving the stated resonance. If $H_0<0$, every sufficiently small positive $e$ forces $F<-2$, contradicting even the closed endpoint bound $|F|\le2$ and excluding all wide-bank candidates.
 
-**Critical equality also has strict room.** If $H_0=0$, then $h=-4t$ and $\nu=(F+2)/e^2$ is uniformly bounded. Further exact expansion of the same polynomial gives
+**One general polynomial resolves both critical widths.** The two bounds just proved make $V=(F+2-H_0e)/e^2$ uniformly bounded. Expanding the same determinants now gives
 
 $$
 \begin{aligned}
-\overline{\mathcal E}(e,-2+e^2\nu,G)\big|_{h=-4t}&=48e^4p(\nu)+e^5R_3(e,\nu,G),\\
-p(\nu)&=\nu^2-(4k+112t^2)\nu+4k^2+32kt^2+2880t^4.
+\overline{\mathcal E}(e,-2+H_0e+Ve^2,G)/48
+ &=e^4\{p(V)+e q(V)+e^2R_3(e,V,G)\},\\
+p(V)&=(V-V_+)(V-V_-),\\
+V_\pm&=2k-h^2-12ht+24t^2\pm4tS,\qquad S=\sqrt{h^2+12k}.
 \end{aligned}
 $$
 
-The polynomial $R_3$ is bounded on the compact range above. For $\nu\le0$, we have $p(\nu)\ge p(0)>0$ since $k,t>0$. After division by $e^4$, the bounded remainder $eR_3$ cannot cancel $48p(0)$ for sufficiently small positive $e$. Every critical collision therefore eventually has $\nu>0$ and $F>-2$; also $F\to-2$, so $F<0$ and the double-origin bound is strict.
+Here $q(V)=[e^5]\overline{\mathcal E}(e,-2+H_0e+Ve^2,G)/48$ is independent of $G$; $R_3$ is polynomial and uniformly bounded on the compact ranges already obtained. The roots are distinct: $V_+-V_-=8tS>0$. At $H_0=0$, this specializes to $p(V)=V^2-(4k+112t^2)V+4k^2+32kt^2+2880t^4$. Thus $p(V)\ge p(0)>0$ for $V\le0$, excluding such candidates for sufficiently small $e$. Applying this to the exact negative-root branch, whose scaled gauges tend to $(-1,-2)$ and admit $B_0=4$, gives $-2<Ra_m<0$ at $H_0=0$. For $H_0>0$ resonance gives the same inequality; $Ra_s\to-1$ supplies its separate strict bound. Together with the $H_0<0$ exclusion, this proves the full $2/R$ classification and preserves every budget checked above.
 
-Apply this necessity to the actual negative-root analytic branch already constructed: its $(Ra_s,Ra_m)\to(-1,-2)$ gives a common scaled bound $B_0=4$, and its centre is $\ell=R$. For $H_0>0$, resonance gives $-2<Ra_m<0$; for $H_0=0$, the preceding paragraph gives the same strict bounds. Separately $Ra_s\to-1$ gives $|Ra_s|<2$. Thus for $d^2\le y^2+2t$, the exact branch at every sufficiently large centre retains all proved root, denominator, tail, raw and stripped initial $K$ budgets while satisfying both strict endpoint bounds. No finite approximation replaces the exact collision, and physical time is unchanged.
+The finer width must select a realizable root of $p$. On that same exact implicit branch, matching coefficients in the four remainder equations gives the Taylor coefficients (not derivatives)
 
-Resonance still excludes sufficiently remote candidates with bounded $|\ell a_s|$ and $|\ell a_m|\le\beta<2$, in particular when both absolute gauges are $o(1/\ell)$. Necessary resonance is not sufficient; uncertainty $o(1/\ell)$ around a nonzero or varying nominal gauge does not imply an absolute bound around zero. This classification concerns same-degree quartic polynomials, excludes additional exponential multipliers, and does not settle actual $\Xi$ simplicity.
+$$
+\begin{aligned}
+D_1&=\sigma-\rho-8t,&E_1&=D_2=0,\\
+E_2&=-\sigma^2+\rho\sigma+4\sigma t+4\rho t+24t^2,\\
+D_3&=\sigma^2-\rho\sigma-14\sigma t+6\rho t,\\
+F&=-\frac{2-\varepsilon D}{1-\varepsilon D+\varepsilon^2E}
+ =-2+H_0\varepsilon^2+V_+\varepsilon^4+O(\varepsilon^5).
+\end{aligned}
+$$
+
+The last identity is the canonical gauge of the same physical double-origin polynomial. It proves $V\to V_+$ on the actual branch; a necessary eliminant alone would not select it. The finite coefficients identify the root, while the entire implicit solution supplies exact collisions.
+
+**The critical second-order width has asymmetric geometry endpoints.** Keep the original $0<t\le y^2/(8192K^2)$, $K=2+C_0y^2$, and put
+
+$$
+\begin{aligned}
+W_R&=2/R-H_0/R^3,&\chi&=\rho/\sigma,&\theta&=t/\sigma,\\
+\chi_\pm&=4-4\theta\pm\sqrt{7+16\theta+40\theta^2},\\
+V_+/\sigma^2&=-\chi^2+(8-8\theta)\chi-9+48\theta+24\theta^2.
+\end{aligned}
+$$
+
+Every sufficiently large $R$ admits both strict bounds $|a_s|,|a_m|<W_R$ exactly when $V_+>0$, or $V_+=0$ and $d>y$. Equivalently, the range is $\chi_-\le\chi<\chi_+$. Outside it, even the closed bounds $|a_s|,|a_m|\le W_R$ exclude sufficiently remote collisions. The bank, height, physical time, $C_0$, cap two, both inverse-square tails, normalized simple tail, raw/stripped $K$ bounds, nonzero heat denominators and common $X=R-\mu>0$ all remain as proved. In particular, the lower geometry endpoint permits strict collisions, while the upper one excludes closed bounds.
+
+To prove the assertion for all candidates, closed $W_R$ bounds imply $|F|,|G|\le3$ eventually and $V\ge0$. If $V_+<0$, both roots of $p$ are negative, so $p(V)\ge p(0)>0$ on this range; the bounded remainder cannot cancel it. If $V_+=0$, then $V_-=-8tS$ and $p(V)=V(V+8tS)\ge8tSV$, so the same equation first gives $V=O(e)$. Set $U_+=-q(V_+)/(8tS)$. Near the simple root $V_+$, $|p(V)|$ bounds a positive multiple of $|V-V_+|$, first giving $V-V_+=O(e)$ and then $V=V_++eU_++O(e^2)$ by substitution. These bounds are uniform over bounded scaled gauges, including singular candidate matrices. They apply both to the selected exact branch and to every closed-bound candidate when $V_+=0$.
+
+At equality, finite determinant expansion and reduction by $V_+=0$ give
+
+$$
+\left.\frac{U_+}{\sigma^3}\right|_{V_+=0}
+ =9-5\chi-12\theta-32\chi\theta
+   +492\theta^2-236\chi\theta^2-48\theta^3.
+$$
+
+Indeed, $\rho-3\sigma=h$, $\rho\sigma=k$ and $(\rho-\sigma)(9\sigma-\rho)=4k-h^2=16d^2y^2>0$ imply $1<\chi<9$. Also $\sigma=(d^2-y^2+2\sqrt{d^4+d^2y^2+y^4})/3>y^2/3$, so the original time window and $K>2$ give $0<\theta<3/32768<1/10000$. The quadratic for $V_+$ is positive strictly between $\chi_-,\chi_+$, with $\chi_-<3/2$ and $\chi_+>6$. At the lower endpoint the last display exceeds $3/2-60/10000-354/10^8-48/10^{12}>0$; at the upper endpoint it is less than $-21+492/10^8<0$. Since $h=\sigma(\chi-3)$, these endpoints have $d>y$ and $d<y$ respectively. No case $V_+=0,d=y$ is missing: there $V_+=8y^4+24t^2+16\sqrt3\,ty^2>0$.
+
+On the actual branch $F\to-2$ and $Ra_s\to-1$, while $RW_R\to2$. For $V_+>0$ the double-gauge slack is $V_+/R^5+O(R^{-7})>0$; at the included equality it is $U_+/R^7+O(R^{-9})>0$. The simple gauge is strictly inside eventually. At the excluded equality every closed-bound candidate instead has $V/e=U_++O(e)<0$, contradicting $V\ge0$. The finitely many large-centre conditions combine with the preceding exact branch and budget checks into one starting centre. This establishes every larger centre, with no approximate collision, new exponential source or change of clock or displacement.
+
+Resonance also excludes bounded $|\ell a_s|$ with $|\ell a_m|\le\beta<2$, including two absolute gauges $o(1/\ell)$. Uncertainty around a nonzero or varying nominal gauge is different. Shared exact nonzero gauges, $C_0=0$, unequal degrees, additional exponential multipliers, extra/adaptive probes and multiple times remain outside this result. The correctly positioned moving-probe certificate holds; actual $\Xi$ simplicity remains open.
 
 **All real centres at exact zero gauge.** Separately define $r(H)$ as the four-coefficient column of $\operatorname{rem}(H(\ell+u),u^4+hu^2+k)$ in the original coordinates. Use the six basis polynomials with $\vartheta=t,v=z$, the original matrix $[r(U),r(W-gV),r(J),r(K+fN-gfJ)]$ and the same replacement rule; its eliminant is $\mathcal E(\ell,g,f)=n_3n_2-n_4n_1-fn_4\Delta$. The original Wronskian and adjugate argument hold for every real $\ell$, including zero and singular centres, so collisions require $\mathcal E=0$. For $\ell\ne0$, column scaling exponents are $(6,4,4,2)$, the replacement exponent is $5$, and row $j$ contributes the coordinate factor $\ell^{-j}$ for $j=0,1,2,3$. Thus $\Delta$ scales by $\ell^{10}$ and the four $n_j$ by $\ell^{9},\ell^{11},\ell^{11},\ell^{13}$, giving exactly
 
