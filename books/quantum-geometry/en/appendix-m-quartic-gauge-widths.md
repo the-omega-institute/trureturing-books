@@ -1,6 +1,6 @@
 # Quartic gauge widths and position ambiguity
 
-[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
+[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? Adding a fixed midpoint probe changes the conclusion: three symmetric spatial readings confine every quartic collision to an explicit finite radius, even when both sources and gauges vary. All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
 
 Fix distinct real $x_1,x_2$ and positive $y,t,C_0$ before choosing sources. Retain the finite Gaussian heat operator $T_t$ and put
 
@@ -64,6 +64,104 @@ The last line is finite factorization of the same polynomial, with no extra expo
 The positive-root branch has $-\alpha<a_i<0$ upon taking also $R\ge6/\alpha$; the calibration page's exact inverse-sum formulas $S_P,S_Q$ give $(Ra_s,Ra_m)\to(-3,-2)$. In the new branch each bounded local root $r$ has $R/(R+r)\to1$, while the negative root $-R$ contributes $-1$, giving $(Ra_s,Ra_m)\to(-1,-2)$. Every prescribed $\beta>2$ therefore yields both strict bounds $|a_i|<\beta/R$ at every sufficiently large $R$. These gauges are generally different and neither is exactly zero.
 
 The local heat denominators of both branches at zero parameter were proved nonzero; in the new branch they are $u^2-\sigma$, with imaginary parts $\pm2dy\ne0$ at $\pm d+iy$. Continuity preserves all denominators. Each branch's exact divisibility and constant normalization transfer through the proved heat translation law to identical actual full readings at both probes with the common $X=R-\mu>0$, hence zero original affine and chordal distances. Analytic branches, real-root intervals, budgets and denominators impose only finitely many sufficiently-large-$R$ conditions. All hold together at every larger centre with bank, height, time and budgets fixed. No explicit certified starting centre is asserted for general inputs.
+
+## Three symmetric probes exclude remote collisions {#sec-appm-quartic-three-spatial-probes}
+
+The preceding two endpoints allow arbitrarily remote collisions. Now add their midpoint at the same height: fix real $\mu$ and positive $d,y,t$ first, with offsets $\mu-d,\mu,\mu+d$, the same common position error $X$ and actual centre $R=X+\mu$. For any nonproportional nonzero real polynomials $F_1,F_2$ of degree at most four, both vanishing at the origin, suppose all three actual heat denominators for each source are nonzero and
+
+$$
+\frac{(T_tF_1)'(R+jd+iy)}{T_tF_1(R+jd+iy)}
+=\frac{(T_tF_2)'(R+jd+iy)}{T_tF_2(R+jd+iy)},\qquad j=-1,0,1.
+$$
+
+Then necessarily $|R|<\sqrt{d^2+y^2+6t}$. In particular, three-reading collisions between simple- and double-origin sources are excluded outside this radius. The following complete manual proof requires no real-rootedness, tail bound or gauge bound.
+
+**Six zeros determine the candidate polynomial planes.** In local coordinate $u=z-R$, put $P(u)=(T_tF_1)(R+u)$ and $Q(u)=(T_tF_2)(R+u)$. Within this section write
+
+$$
+\begin{aligned}
+D&=d^2,&Y&=y^2,&L&=D+Y,\\
+A&=3Y-2D,&B&=D^2+3Y^2,&C&=Y(D+Y)^2,\\
+H(u)&=(u^2+Y)[(u-d)^2+Y][(u+d)^2+Y]\\
+&=u^6+Au^4+Bu^2+C.
+\end{aligned}
+$$
+
+The nonzero denominators make $W=P'Q-PQ'$ vanish at the three upper probes, and real coefficients supply the three conjugate zeros. Since $d,y>0$, the six points are distinct, so $H\mid W$. Two polynomials of degree at most four have $\deg W\le6$: when both have degree four, the degree-seven terms cancel. Also $W\ne0$. Otherwise, after cancelling the greatest common divisor of $P,Q$, the coprime remaining polynomials $p,q$ satisfy $p'q-pq'=0$, whence $p\mid p'$ and $q\mid q'$. In characteristic zero both must be constant. Invertibility of finite heat would make $F_1,F_2$ proportional. Thus $W$ is exactly a nonzero constant multiple of $H$.
+
+The plane $\operatorname{span}(P,Q)$ contains a quartic. Cancelling the quartic term of another independent member must produce a cubic; a polynomial of degree at most two would have Wronskian degree at most five with the quartic. Make this unique cubic direction monic, then subtract its multiple from a monic quartic to remove the cubic coefficient. This gives the unique basis
+
+$$
+U=u^3+au^2+bu+c,\qquad V=u^4+eu^2+fu+g,\qquad
+\operatorname{Wr}(U,V)=-H.
+$$
+
+The new Wronskian has leading coefficient $-1$ and degree-five coefficient $-2a$, so $a=0$. Direct expansion of the remaining coefficients gives
+
+$$
+\begin{aligned}
+\operatorname{Wr}(U,V)&=-u^6+(e-3b)u^4+(2f-4c)u^3\\
+&\quad +(3g-be)u^2-2ce\,u+bg-cf,\\
+e&=3b-A,&f&=2c,&g&=(be-B)/3,\\
+ce&=0,&bg-2c^2&=-C.
+\end{aligned}
+$$
+
+Splitting into $c=0$ and $c\ne0$, without dividing by a potentially zero parameter, exhausts two real families:
+
+$$
+\begin{aligned}
+\mathrm{I}:\quad &c=0,\quad e=3b-A,\quad f=0,\quad g=(be-B)/3,\\
+&\Phi(b):=3b^3-Ab^2-Bb+3C=0;\\
+\mathrm{II}:\quad &e=0,\quad b=A/3,\quad f=2c,\quad g=-B/3,\\
+&c^2=(9C-AB)/18=D(D^2+3DY+12Y^2)/9>0.
+\end{aligned}
+$$
+
+Family I has at most three real values of $b$; family II has exactly two real values of $c$. Thus there are at most five candidate planes. Substitution into the coefficient equations also verifies that each real parameter solution has Wronskian $-H$. This verifies the plane only, without supplying a common initial zero or valid denominators.
+
+**The common initial zero gives a degree-thirteen necessary condition.** On polynomials of degree at most four, finite heat is $T_tF=F+tF''+t^2F^{(4)}/2$. Multiplication of the terminating series gives $T_{-t}T_t=1$, and heat commutes with translation. Hence $T_{-t}U,T_{-t}V$ form a basis of the initial source plane and both vanish at $u=-R$. Their exact formulas are
+
+$$
+\begin{aligned}
+U_0(u)&=u^3+(b-6t)u+c,\\
+V_0(u)&=u^4+(e-12t)u^2+2cu+g-2te+12t^2,\\
+U_0(-R)=0&\quad\Longrightarrow\quad R(R^2+b-6t)=c.
+\end{aligned}
+$$
+
+Family I requires $R=0$ or $b=6t-R^2$; in family II square the last equation. Every actual collision centre therefore satisfies the same necessary condition, independent of sources and gauges:
+
+$$
+\begin{aligned}
+\Psi(R)&=R^2(3R^2+A-18t)^2-D(D^2+3DY+12Y^2),\\
+\mathcal E(R)&=R\,\Phi(6t-R^2)\Psi(R)=0.
+\end{aligned}
+$$
+
+$\mathcal E$ is an odd degree-thirteen polynomial with leading coefficient $-27$, so it has at most thirteen distinct real roots, at most six of them positive. These bound a necessary set: squaring, the unused equation $V_0(-R)=0$, origin multiplicities and denominator conditions can all leave spurious candidates. Its roots are not asserted to be collisions.
+
+**An explicit radius contains every necessary centre.** Every real root of family I has $b>-L$, because for every $v\ge0$,
+
+$$
+\Phi(-L-v)=-4DYL-(4D^2+20DY+12Y^2)v-(7D+12Y)v^2-3v^3<0.
+$$
+
+The case $R=0$ lies inside the radius automatically; otherwise $R^2=6t-b<L+6t$. In family II put $r_0=\sqrt{L+6t}>0$ and $p=A/3-6t$. Its exact value of $c^2$ gives
+
+$$
+\begin{aligned}
+r_0^2+p&=D/3+2Y>0,\\
+[r_0(r_0^2+p)]^2-c^2
+&=\{10D^2Y+36DY^2+36Y^3+6t(D+6Y)^2\}/9>0.
+\end{aligned}
+$$
+
+If $|R|\ge r_0$, then $R^2+p\ge r_0^2+p>0$, so $|R(R^2+p)|\ge r_0(r_0^2+p)>|c|$, contradicting the common-zero equation. The same comparison excludes every real root of $\Psi$ outside the radius. Together the two families prove the strict radius bound, including exclusion at equality, without an asymptotic approximation.
+
+**Original budgets and reading boundaries.** The original polynomial's gauge is still exactly $a_i=-\sum_{r\ne0}1/r$, $b_i=0$ in its finite factorization, with no freely multiplied exponential before heat. The exclusion permits arbitrary gauges on both sides, including shared, prescribed, exactly zero and $R$-dependent gauges, and every positive physical time. Restricting to the original $0<t\le y^2/(8192K^2)$, $K=2+C_0y^2$, simple/double origins, multiplicity cap two, simple real nonzero roots, both inverse-square tail bounds $C_0$, normalized simple-tail bound $1/4$ and raw/stripped initial $K$ bounds only reduces the candidate class. No budget is relaxed to exclude equality of all three full complex readings at every $|X+\mu|\ge\sqrt{d^2+y^2+6t}$; all three offsets are fixed before the sources.
+
+At each fixed actual centre outside the radius, three valid readings even determine a degree-at-most-four polynomial with a known origin zero up to a nonzero constant. This compares sources at the same $R$; it neither recovers an unknown $X$ nor compares sources using different position errors. Multiplication of all readings by the same $-y$ preserves the result. It is not a Pick-diagonal test and does not guarantee nonzero denominators. Uniform positive noisy separation, sharpness of the radius, a sufficient classification at the finitely many remaining centres, and extensions to degree at least five, infinite canonical products, additional exponentials or nonzero Gaussian coefficients remain unproved here. The next section returns to the two endpoints and the complete gauge fibre still permitted by a fixed double source.
 
 ## Prescribed simple gauges and shared gauges {#sec-appm-quartic-shared-gauges}
 
@@ -427,4 +525,4 @@ On the first, second and third root intervals, $R(x,0)$ is respectively greater 
 
 Finally, the closed bound forces $F\ge-2+H_0e+V_+e^2$, or $V\ge V_+$, so every candidate must lie on the unique root already proved. If $U_+<0$, or $U_+=0,N_+<0$, this contradicts that inequality. Conversely, the actual exact branch has $W_{3,R}-|a_m|=U_+/R^7+N_+/R^9+O(R^{-11})>0$. Its simple gauge satisfies $Ra_s\to-1$ whereas $RW_{3,R}\to2$, giving its separate strict bound. Taking a common starting centre with the preceding finitely many root, tail, initial-reading and heat-denominator conditions proves every larger centre, without substituting finite expansions for exact collisions.
 
-Resonance also excludes $|\ell a_m|\le\beta<2$ without a bound on $a_s$, including two absolute gauges $o(1/\ell)$. Uncertainty around a nonzero or varying nominal gauge is different. Arbitrarily prescribed common nominal gauges, $C_0=0$, unequal degrees, additional exponential multipliers, extra/adaptive probes and multiple times remain outside this result. The correctly positioned moving-probe certificate holds; actual $\Xi$ simplicity remains open.
+Resonance also excludes $|\ell a_m|\le\beta<2$ without a bound on $a_s$, including two absolute gauges $o(1/\ell)$. Uncertainty around a nonzero or varying nominal gauge is different. Arbitrarily prescribed common nominal gauges, $C_0=0$, unequal degrees, additional exponential multipliers, arbitrary nonsymmetric spatial banks, adaptive probes and multiple times remain outside this two-probe classification. The fixed three-symmetric-probe exclusion above has its separate degree and same-centre hypotheses. The correctly positioned moving-probe certificate holds; actual $\Xi$ simplicity remains open.
