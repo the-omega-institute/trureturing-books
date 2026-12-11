@@ -570,6 +570,61 @@ Each nonconstant polynomial has simple real roots. They continue on the same com
 
 The exact polynomial gcd tests exclude $a'=a$ and $b'=b$ simultaneously at every full-rank root. At every compatible rank-two root, adding these two equations to $P=0$ gives the unit ideal. Hence at least one of the adjacent normal angles and at least one of the actual leg lengths have a nonzero difference at order $\sigma\asymp\sqrt{s\log(1/s)}$, using the fixed-height waist metric comparison. The conclusion combines the 12 new curves with the seven single-letter curves and applies to sequences with a finite positive limiting ratio.
 
+### Exact native fits at the two extreme RH ratios
+
+Use the prescribed heights of the positive-product canonical RH preparations, in the same mount as above. Allow all 288 signed native actions and give the fitted pair of folded arcs total normal angle at most $1/8$. There are exactly two short right-fit ratio curves at $t/s\to0$ and four at $s/t\to0$. The folded word $105,110$ and direct address $5$ give the only curve at either extreme with one original letter on each edge.
+
+Let $h=\max(t,s)$, $g=\min(t,s)/h$, $\ell=\log(1/h)$, $m=\log(1/g)$, and let $b_d,a_s$ be the dominant and small source deficits. Write $N=1+d-p-q$. The uniform cusp and its derivative give
+$$
+b_d\sim\frac{h\ell}{2M},\qquad \frac{a_s}{b_d}\sim g(1+m/\ell),\qquad
+\frac{N}{a_s}\sim\frac m{\ell+m},\qquad \frac{a_s-N}{b_d}\sim g.
+$$
+Indeed $2E=t\log(1+s/t)+s\log(1+t/s)=gh(m+1+O(g))$ and $MN-E=O(gh^2)$. Also $M(a_s-N)=U(h+gh)-U(h)\sim gh\ell/2$ with $U=M-K$.
+
+For $t$ short, the exact source forms have $a_s$ equal to half the sum of squared coordinate differences and $a_s+b_d=2(x^2+y^2+z^2-yz)$. Hence $a_s/b_d\to0$ forces the imaginary direction to the positive axis $x=y=z$. Use $X=x$, $\xi=y/X-1$ and $\zeta=z/X-1$. For $s$ short, apply $(x,y,z)\mapsto(-x,z,y)$ to the source forms, exchanging the adjacent deficits and preserving $N$. Use $X=-x$, $\xi=z/X-1$, $\zeta=y/X-1$. The **actual height triples** in the two charts are $X(1,1+\zeta,1+\xi)$ and $X(-1,1+\xi,1+\zeta)$. Both charts satisfy
+$$
+B=4+2\xi+2\zeta+\xi^2-\xi\zeta+\zeta^2,\quad
+X^2=b_d/B,\quad \xi^2+\zeta^2-\xi\zeta=a_s/X^2,\quad
+2(1+\xi)\zeta=(a_s-N)/X^2.
+$$
+Thus $X^2\sim h\ell/(8M)$, $\xi\sim\pm 2\sqrt{g(1+m/\ell)}$ and $\zeta\sim2g>0$, uniformly as $g,h\downarrow0$. The two norm roots from the inverse products straddle the product midpoint. The ratio of the two positive coordinates in the short-first chart increases strictly through one at this midpoint. Since $\zeta=o(|\xi|)$, the two roots give opposite signs of $\xi$.
+
+### Candidate count and ratio scales
+
+The finite-radius stabilizer argument again applies. The three distinct heights exclude coincident vertices. Cyclic triples have equal overlaps, which cannot obey the strict product rule. The two noncyclic height rows are $(1,0,0)$ and $(1,1,0)/\sqrt2$. Any singular height system imposes a nonzero affine relation in $\xi,\zeta$, whose leading nonzero term dominates since $\zeta>0$ and $\zeta=o(|\xi|)$. For each nonsingular system solve for its tangent linearly in the scale-one heights. Let $P$ be the chord dot product from the join and $a',b'$ the two adjacent half-squared chords at scale one. The exact right condition is $P=X^2a'b'$.
+
+The symbolic replay checks every ordered pair among the eleven nonidentity tetrahedral rotations for both rows. It rejects a nonzero constant in $P$ or a negative $P$. Every other rejected case has $a'b'=O(\xi^2)$ and has either a nonzero $\xi$-linear term in $P$, $P\gtrsim\xi^2$, or $P=N/X^2$. The quadratic lower bounds use $\zeta/\xi^2\le1/2+o(1)$. In the last case $P/\xi^2\sim N/a_s\asymp m/(\ell+m)\gg X^2$. These cases cannot satisfy the right equation. The table gives the distinct remaining exact systems at the face-diagonal anchor $-(i+j)/\sqrt2$. A signed permutation specifies its signed output selection.
+
+| Short interval | First cumulative rotation | Second cumulative rotation | $P_\xi(0,0)$ | $a'(0,0)b'(0,0)$ |
+| --- | --- | --- | --- | --- |
+| $t$ | $(-1,2,-3)$ | $(-3,-1,2)$ | $4$ | $8$ |
+| $t$ | $(-3,1,-2)$ | $(-3,-1,2)$ | $2$ | $8$ |
+| $s$ | $(-3,-1,2)$ | $(-3,1,-2)$ | $-2$ | $8$ |
+| $s$ | $(-3,-1,2)$ | $(2,3,1)$ | $4$ | $12$ |
+| $s$ | $(-3,1,-2)$ | $(-1,2,-3)$ | $0$ | $84$ |
+
+In rows one through four write $c=a'(0,0)b'(0,0)/P_\xi(0,0)$. A root forces $\xi\sim cX^2$, hence $m/\ell\to2$ by taking logarithms and $g\sim c^2 h^2\ell^2/(768M^2)$. Conversely, set $g=C h^2\ell^2$ and choose $\operatorname{sgn}\xi=\operatorname{sgn} c$. The signed defect divided by $h\ell$ tends uniformly to $2|P_\xi(0,0)|\sqrt{3C}-a'(0,0)b'(0,0)/(8M)$. Its opposite signs across the proposed positive constant give a root by continuity.
+
+In row five $P=2\zeta(1+\zeta)$, so $g\sim 21h\ell/(8M)$. Relative brackets about this constant give a root for each sign of $\xi$. The exact equation rewrites as
+$$
+\frac{a_s-N}{b_d^2}=\frac{a'b'(1+\xi)}{(1+\zeta)B^2}
+=21/4+9\xi+O(\xi^2).
+$$
+Its left side strictly increases with $g$, giving distinct ratios for the two signs.
+
+For uniqueness differentiate the two source form equations in $\xi,\zeta$ at fixed $h$. Their right-hand ratios $a_s/b_d$ and $(a_s-N)/b_d$ have logarithmic derivatives tending to one by the cusp derivative. The Jacobian has diagonal $2\xi+O(\xi^2),2+O(\xi)$ and off-diagonal $O(\xi),O(\zeta)$, respectively. Therefore $g\xi_g\sim \xi/2$, $g\zeta_g\sim\zeta$ and $g(X^2)_g=O(X^2|\xi|)$. The signed defect has a strict derivative of fixed sign in each root bracket, by the $\xi$ derivative in the first four rows and the $\zeta$ derivative in the fifth. Necessity of the ratio scales places all extreme solutions in these brackets.
+
+The exact signed matrices in row four give $105,110$ and direct $5$. Every fitted smaller leg has order $\sqrt{h\ell}$, while the corresponding source leg has order $(h\ell)^{3/2}$ in rows one through four and $h\ell$ in the fifth. These are also the actual length orders since the arcs remain near the waist, where the inverse-Gauss speed is uniformly bounded above and below. The exact finite replay is `native-rh-extreme-ratio-linear-fits.py`.
+
+The calibrated directed Hopf reading also separates the spectral triangle from row four. The unnormalized signed imaginary determinants, divided by $wX^2$ and $WX^2$ respectively, are
+$$
+\xi^2-\xi\zeta-\zeta^2-2\zeta,\qquad
+-2\sqrt2\,\xi^2-2\sqrt2\,\xi\zeta-4\sqrt2\,\xi .
+$$
+Here $w,W\to1$ are the source and fit radial coordinates, and the replay verifies both determinant identities. On this curve $\xi\sim3X^2$ and $\zeta/\xi^2\to1/6$. The source determinant is asymptotic to $6X^6$ and the fitted determinant to $-12\sqrt2\,X^4$. The three imaginary norms and the modulus of the oriented cyclic product tend to one. At phase $\pi/2$ and unit visibility the source port probability minus the fitted probability is therefore asymptotic to $(3\sqrt2/2)X^4$. Quaternion conjugation changes the sign of the fit determinant and preserves its magnitude, so the absolute gap has the same first term after reflection.
+
+In the common ambient registration the intrinsic tangent transport around each normal triangle has rotation magnitude equal to its spherical area. At the joining vertex, for adjacent angular lengths $a,b$ and angle $\gamma$, the area $\Phi$ satisfies $\tan(\Phi/2)=\tan(a/2)\tan(b/2)\sin\gamma/[1+\tan(a/2)\tan(b/2)\cos\gamma]$. The spectral join has $\cos\gamma=o(1)$ by the uniform residual Gram bound. Its two deficits are asymptotic to $4X^2$ and $9X^6$, so $\Phi_{\rm RH}\sim6X^4$. The fitted join has $\gamma=\pi/2$ and deficits asymptotic to $2X^2$ and $6X^2$, so $\Phi_{\rm fit}\sim2\sqrt3 X^2$. These different rotation magnitudes distinguish the intrinsic holonomies under any orthogonal frame identification.
+
 ## Exact common-randomness native realization of the short RH Gram orbit
 
 `ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
