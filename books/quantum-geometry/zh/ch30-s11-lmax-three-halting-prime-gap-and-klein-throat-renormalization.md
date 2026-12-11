@@ -174,7 +174,7 @@ $$
  B,\quad AB,\quad C,\quad 2D,\quad 2G,\quad F,
 $$
 
-其中 $A=p^2+q^2$、$B=s^2+p^2$、$C=(p+2q)^2+s^2$、$D=p^2+2s^2$、$G=q^2+3pq+3p^2$、$F=(q+3p)^2+5p^2$。因为 $B$ 已单独出现，只需再检验 $A$。用互素坐标对在小素数处检验各二次型，$A,B,C,D,G,F$ 的无平方因子部分分别须整除 $130,130,130,66,273,210$。对这些组合做局部平方类筛选，留下七组。六组各由一条秩零曲线排除，其唯一斜率为零、无穷或负数。最后一组满足 $A=2w^2$、$B=5u^2$、$C=13v^2$。高斯整数中的模 $8$ 计算只留一组因子平方类。它把有理斜率落到一条秩一椭圆曲线的同一陪集上，再由素数 $61$ 处的椭圆 Chabauty 得到 $\lambda=1$。[有理平方类复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f29ab7e02711734752fd1fc5cfc400f3636da853/experiments/quantum-geometry/octant-squareclass-replay) · [高斯下降复算](https://github.com/the-omega-institute/trureturing-experiments/tree/e8bdde9134094af62aeb45f5e3e3705c608b04ae/experiments/quantum-geometry/octant-gaussian-descent) · [Chabauty 论证](https://github.com/the-omega-institute/trureturing-books/issues/9447)
+其中 $A=p^2+q^2$、$B=s^2+p^2$、$C=(p+2q)^2+s^2$、$D=p^2+2s^2$、$G=q^2+3pq+3p^2$、$F=(q+3p)^2+5p^2$。因为 $B$ 已单独出现，只需再检验 $A$。用互素坐标对在小素数处检验各二次型，$A,B,C,D,G,F$ 的无平方因子部分分别须整除 $130,130,130,66,273,210$。对这些组合做局部平方类筛选，留下七组。六组各由一条秩零曲线排除，其唯一斜率为零、无穷或负数。最后一组满足 $A=2w^2$、$B=5u^2$、$C=13v^2$。高斯整数中的模 $8$ 计算只留一组因子平方类。它把有理斜率落到一条秩一椭圆曲线的同一陪集上，再由素数 $61$ 处的椭圆 Chabauty 得到 $\lambda=1$。[有理平方类复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f29ab7e02711734752fd1fc5cfc400f3636da853/experiments/quantum-geometry/octant-squareclass-replay) · [高斯下降与 Chabauty 复算](https://github.com/the-omega-institute/trureturing-experiments/tree/7024b92d9727e03deae87de3c2eb8a07c079af30/experiments/quantum-geometry/octant-gaussian-descent)
 
 这给模型所选的 $\lambda=1$ 提供了一个等价的寄存器判据。允许逐边重定端点权重时，按范数归一的规则也给出相同的前三层，从第四层开始给出另一棵树。等范数端点的等弧中点由对称性确定。一般端点的等权相加仍是模型选择，范数归一规则能否覆盖所有有理轴仍待判定。[有理轴与范数归一](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)
 
