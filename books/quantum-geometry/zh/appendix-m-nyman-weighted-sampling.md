@@ -489,34 +489,41 @@ $$
 #### 任意收缩上限下的近极小样本
 
 在重合深度处扣除上限修正，可将定位律推广到任意趋零的上限，包括 $c$ 远大于 $s$ 的情形。把精确上限展开中的三个光滑代价余项 $\mathtt{anchorFirst}$、$\mathtt{anchorSecond}$ 和 $\mathtt{innerThird}$ 分别记为 $A_1,A_{2,c},I_{3,c}$，并以 $D_-$ 表示在 $(1,1)$ 沿 $(1,-1)/\sqrt2$ 的二阶方向导数。修正量为
+
 $$
 J_c=c(\alpha+2\beta)D_-A_1+c^2(\alpha+\beta)D_-A_{2,c}+c^3\beta D_-I_{3,c}.
 $$
 
 ::: {.theorem #thm-app-m-nyman-shrinking-cap-localization title="收缩上限下的中心化曲率与近极小样本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedShrinkingCapLocalization.weighted_shrinking_cap_localization"}
 权重、$s$ 和合法样本沿用 [@thm-app-m-nyman-near-minimizer-localization]。设 $c=c(\varepsilon)$ 最终为正且 $c\to0$，记 $M=c^5m$，并令 $L$ 为 [@thm-app-m-nyman-joint-curvature-limit] 中的零上限下确界。存在 $K\ge0$，使下式最终成立
+
 $$
 |M-L-J_c|\le Kcs.
 $$
 
 记 $B=4(\alpha+\beta)$、$q=Cc$。存在与权重、占比及上限路径无关的统一常数 $C\ge0$，使得 $|M-L-J_c|\le q(L-B)$ 最终成立，且此时每个满足 $u\ge1/3$ 的合法样本都满足
+
 $$
 (1-q)(H_0-L)-2q(L-B)\le H_c-M\le (1+q)(H_0-L)+2q(L-B).
 $$
 
 对任意最终合法的样本族，$(H_c-M)/s\to0$ 当且仅当
+
 $$
 \frac{1-v}{s}\to0,\qquad
 \frac{v-u}{s}\to(6/5)^{1/4},\qquad
 \frac{(d_1+d_2)^2}{s}\to0 .
 $$
+
 :::
 
 ::: proof
 在 $1/3\le u<v\le1$ 上，单位权重的零上限锚项 Hessian 减去 $4$ 后控制到 $(1,1)$ 的深度位移与 $(d_1+d_2)^2$。权重为 $\alpha+\beta$ 时，锚项超额控制的是这两个量分别乘以 $\alpha+\beta$。交换两个深度保持每个光滑余项不变，使它们在角点的两个 Hessian 对角元相等。因此相对于反对角方向的单位方向值变化正比于 $(d_1+d_2)^2$。有界三阶导数控制深度变化，奇异外项的增量由 [@thm-app-m-nyman-outer-hessian-cap-relative] 的相对估计控制。对任意非负权重、$0\le c\le1/2$ 和该范围内的合法样本，得到定理中的统一估计
+
 $$
 |H_c-H_0-J_c|\le Cc\, [H_0-4(\alpha+\beta)] .
 $$
+
 当 $\varepsilon$ 充分小时，零上限的极小点和任意小误差的正上限试探点都落在该深度范围内。比较两侧下确界给出 $|M-L-J_c|\le Cc[L-4(\alpha+\beta)]$，而联合曲率极限将方括号内的量控制在 $s$ 的常数倍以内。同一比较也在零上限和正上限之间传递 $o(s)$ 超额。再对辅助上限 $c'=s$ 应用比较，即可用有界比率下的刻画得到三个几何极限。完整证明由 Lean 内核检查。
 :::
 
