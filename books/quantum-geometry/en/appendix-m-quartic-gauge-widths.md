@@ -456,7 +456,91 @@ To compare the preceding three readings directly, keep the positions $\mu-d,\mu,
 
 The exclusion was proved on a larger candidate class, so the original $C_0>0$, $K=2+C_0y^2$, $0<t\le y^2/(8192K^2)$, real-rootedness, simple/double origin, multiplicity cap two, simple remaining roots, both inverse-square tails, normalized simple tail and raw/stripped reading bounds all remain intact. Taking $T=y^2/(8192K^2)$ also gives a radius uniform over the entire original time window. The actual finite canonical gauges $a_i=-\sum_{r\ne0}1/r$, $b_i=0$ may vary arbitrarily with the sources; exact-zero, exact-shared, prescribed and small gauges are subclasses covered by exclusion, without a separate existence construction for each. The cancelling canonical factors still describe the same polynomial heat input.
 
-The conclusion compares candidates at the same actual centre and time, with nonzero actual denominators. It does not recover unknown $X$, compare different centres, give all-centre injectivity, classify bounded surviving centres, supply uniform positive noise separation, establish a general-degree sampling minimum or control infinite products. Multiplying equal-height readings by the same nonzero $-y$ preserves their equality. This is a finite-heat sampling comparison in the simplicity route; actual $\Xi$ simplicity and general Hecke/Dedekind/Artin GRH remain open, while Alpöge's Stepanov/theta-lift arithmetic route retains its separate evidence. The next section returns to the two endpoints and the complete gauge fibre still permitted by a fixed double source.
+The remote-radius conclusion compares candidates at the same actual centre and time with nonzero actual denominators; it alone leaves bounded centres, unknown-position recovery and noise separation unresolved. The same polynomial plane now supplies an all-centre conclusion on a positive short-time interval.
+
+**The same bank excludes every centre on a positive short-time interval.** The bounded centres left by the remote radius can also be controlled using the same $m_H$. Fix $n\ge2$ and $n-1$ distinct upper-half-plane probes $\xi_j=\alpha_j+i\beta_j$, $\beta_j>0$, before choosing the sources. There is $t_*>0$, depending only on $n$ and this bank, such that for every $|t|\le t_*$ and every real common centre $R$, equal readings above force the nonzero real degree-at-most-$n$ sources with $F_s(0)=F_m(0)=0$ to be nonzero constant multiples, provided all actual heat denominators are nonzero. Sources may vary with $R,t$; no real-rootedness, symmetry, common height or gauge bound is required. Here is the complete manual proof, not separately checked in Lean.
+
+If $\mathcal K_H$ is empty, the preceding argument already excludes nonproportional collisions at every time and centre. Otherwise use the positive $m_H$ already proved. For real $x$, each probe factor satisfies the exact identity
+
+$$
+\begin{aligned}
+&(1+\alpha_j^2+\beta_j^2)((x-\alpha_j)^2+\beta_j^2)-\beta_j^2(1+x^2)\\
+&\qquad=(x-\alpha_j)^2+(-\alpha_jx+\alpha_j^2+\beta_j^2)^2.
+\end{aligned}
+$$
+
+Both terms are nonnegative. Using $(1+|x|)^2\le2(1+x^2)$ then gives the explicit lower bound on the whole real axis
+
+$$
+h_H:=\prod_{j=1}^{n-1}\frac{\beta_j^2}{2(1+\alpha_j^2+\beta_j^2)}>0,
+\qquad H(x)\ge h_H(1+|x|)^{2n-2}.
+$$
+
+For any $T>0$, define the finite positive constants
+
+$$
+D_n=\frac{n(n+1)}2,\qquad
+C_n(T)=\sum_{k=1}^{\lfloor n/2\rfloor}\frac{T^{k-1}}{k!}
+\sum_{j=2k}^n\frac{j!}{(j-2k)!}.
+$$
+
+Put $s=1+|x|$. Every coefficient of a coefficient-unit polynomial $A$ has absolute value at most one, so $|A'(x)|\le D_ns^{n-1}$. If $(T_{-t}A)(x)=0$ and $|t|\le T$, then
+
+$$
+\begin{aligned}
+A(x)&=-\sum_{k=1}^{\lfloor n/2\rfloor}\frac{(-t)^k}{k!}A^{(2k)}(x),\\
+|A(x)|&\le |t|C_n(T)s^{n-2}.
+\end{aligned}
+$$
+
+This follows term by term: every derivative monomial has power $j-2k\le n-2$, and $|t|^k\le|t|T^{k-1}$; it includes $t=0$. Both orthonormal basis polynomials $A,B$ of the collision plane satisfy the inverse-heat zero condition at $x=-R$, hence
+
+$$
+\begin{aligned}
+m_Hh_Hs^{2n-2}&\le |cH(x)|=|A'(x)B(x)-A(x)B'(x)|\\
+&\le2D_nC_n(T)|t|s^{2n-3},\\
+|t|&\ge\tau_T(1+|R|),&
+\tau_T&:=\frac{m_Hh_H}{2D_nC_n(T)}>0.
+\end{aligned}
+$$
+
+Taking $t_*:=\min\{T,\tau_T/2\}$ contradicts $|t|\le t_*$, including its closed endpoint. No division by $t$ is used. More generally, every nonproportional collision within $|t|\le T$ must satisfy $|R|\le|t|/\tau_T-1$; a negative right side means no collision. For degree five, $D_5=15$ and $C_5(T)=40+72T$, so every constant except the unevaluated $m_H$ is explicit. No fixed unit convention is needed: choose any positive physical bound $T$ and use the same coefficient coordinates.
+
+In the preceding physical subclass, keep the original $t_{\rm phys}=y^2/(8192K^2)$ and state the new interval as
+
+$$
+0<t\le\min\{t_{\rm phys},t_*\}.
+$$
+
+The degree, simple/double origin, simple remaining roots, multiplicity cap two, both inverse-square tails, normalized simple tail, raw/stripped initial $K$ bounds, gauges and actual denominators remain unchanged: exclusion was proved on a larger candidate class. There is no guarantee here that $t_*\ge t_{\rm phys}$. This neither replaces the earlier explicit quartic all-centre bound $0<t\le y^2/24$ nor conflicts with quintic three-probe collisions: $n-1$ is four probes in degree five.
+
+**The short-time restriction cannot be removed.** An exact positive-time collision with real-rooted sources follows for a general four-probe bank; it does not meet the original small-tail/short-time promises above. Take $h=1/100$, $t=1$, $R=0$, and put
+
+$$
+\begin{aligned}
+F_s(x)&=x(x^2-h)(x^2-4h),&F_m(x)&=x^2(x^2-h),\\
+P=T_1F_s&=x^5+(20-5h)x^3+(60-30h+4h^2)x,\\
+Q=T_1F_m&=x^4+(12-h)x^2+12-2h.
+\end{aligned}
+$$
+
+The origin orders are one and two; the remaining roots are real and simple, and both actual linear gauges and Gaussian coefficients are zero. Direct differentiation gives
+
+$$
+\operatorname{Wr}(P,Q)=W(x)
+=x^8+\frac{801}{50}x^6+\frac{1199993}{10000}x^4
++\frac{298801}{250000}x^2+\frac{89401349}{125000}.
+$$
+
+Every displayed coefficient is positive, so $W$ is strictly positive on the real axis. Squarefreeness and denominators require separate checks. Set $\widehat W=500000W$, $\widehat P=2500P$, $\widehat Q=100Q$, all integer polynomials. Over $\mathbb F_{101}$, the Euclidean algorithm gives coprimality of $\widehat W$ with its derivative and with $\widehat P\widehat Q$ (the final remainder is $49$ in both cases); the successive remainder degrees, after placing the higher-degree input first, are $8,7,6,5,4,3,2,1,0$ and $9,8,7,6,5,4,3,2,1,0$. All leading coefficients remain nonzero modulo $101$. Consequently
+
+$$
+\gcd(W,W')=\gcd(W,PQ)=1.
+$$
+
+The fundamental theorem of algebra and conjugation now give four distinct upper-half-plane roots of $W$, with their conjugates as the other four roots, none a zero of $P,Q$. Fix those four upper roots as probes. All valid readings then satisfy $P'/P=Q'/Q$, despite the different origin multiplicities. This only refutes injectivity for all positive times for every bank; it does not turn the bank selected from this example into an arbitrary prescribed bank. The source inverse-square tails are $250,200$; the probes need not share a height, and no original normalized-tail budget is certified. Thus all-centre exclusion on the entire original quintic physical time window remains unresolved.
+
+The all-centre short-time conclusion still compares candidates at the same actual centre and time, modulo nonzero constants. It supplies no unknown-position recovery, denominator acquisition, comparison across centres/times, uniform positive noise separation, general-degree sampling minimum or infinite-product theorem. Multiplying equal-height readings by the same nonzero $-y$ preserves equality. Actual $\Xi$ simplicity and general Hecke/Dedekind/Artin GRH remain open, while Alpöge's Stepanov/theta-lift arithmetic route retains its separate evidence. The next section returns to the two endpoints and the complete gauge fibre still permitted by a fixed double source.
 
 ## Prescribed simple gauges and shared gauges {#sec-appm-quartic-shared-gauges}
 
