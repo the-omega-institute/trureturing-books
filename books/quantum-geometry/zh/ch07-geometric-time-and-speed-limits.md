@@ -525,7 +525,30 @@ $$
 它的列向量正交归一，且第 $m$ 步的轨道向量在最后一个基方向上的系数为 $\sqrt{1-r}>0$。这一步的重叠模平方为 $r$。
 :::
 
-$r=0$ 时得到 [Grünbaum、Velázquez、Werner 和 Werner 第 5 节式 (55) 之后](https://arxiv.org/pdf/1202.3903#page=18)描述的正交循环。
+### 何时能在有限步内保证返回 {#sec-monitored-finite-deadline}
+
+沿用 [@def-monitored-return] 的秩一监测，记初始单位向量 $v$ 生成的前向循环空间的复维数为 $d$。由 [@prob-monitored-spectral-mean]，平均返回步数为 $d$。若要求在指定步数内以概率 $1$ 返回，轨道须在第 $d$ 步闭合。
+
+::: {.theorem #thm-monitored-finite-deadline title="有限步内确定返回的充要条件" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredFiniteDeadline.survival_zero_iff_phased_cycle"}
+设 $U$ 是有限维复内积空间上的酉算子，$v$ 是单位向量。则 $d>0$。对每个整数 $N\ge0$，第 $N$ 次探测后的存活概率为零，当且仅当 $N\ge d$、前 $d$ 个迭代向量 $v,Uv,\ldots,U^{d-1}v$ 构成正交归一组，且 $U^d v=\lambda v$，其中 $|\lambda|=1$。此时，第 $d$ 次探测前的存活概率为 $1$，从该次探测起为 $0$。
+:::
+
+::: {.proof #pf-monitored-finite-deadline}
+令 $w_i=((I-P_v)U)^iv$，并记 $a_i=\langle v,Uw_i\rangle$ 为第 $i+1$ 次探测的首次返回振幅。于是 $Uw_i=w_{i+1}+a_i v$，且 $j>0$ 时 $w_j\perp v$。由酉性得到
+$$
+\langle w_i,w_j\rangle-\langle w_{i+1},w_{j+1}\rangle
+      =\overline{a_i}a_j.
+$$
+若 $w_N=0$，则 $j\ge N$ 时 $w_j=a_j=0$。固定正整数 $m$，取 $j=i+m$，对 $0\le i<N$ 求和。左侧望远镜相消，剩下 $\langle v,w_m\rangle-\langle w_N,w_{N+m}\rangle=0$。由概率守恒，振幅的模平方之和为 $1$，所以至少有一个非零项。
+
+若最早和最晚的非零振幅分别是 $a_\ell$ 和 $a_r$，且 $\ell<r$，取 $m=r-\ell$。和式中只有 $\overline{a_\ell}a_r$ 可以非零，与和为零矛盾。因此，全部返回概率集中在第 $\ell+1$ 次探测。在此之前，$w_i=U^iv$，而在该次探测有 $U^{\ell+1}v=a_\ell v$。由酉性，先前各不同时刻的内积都可化为 $\langle v,U^kv\rangle=\langle v,w_k\rangle=0$，其中 $0<k\le\ell$。闭合相位使这些正交归一向量的张成空间在 $U$ 下不变，因此它就是复维数为 $\ell+1$ 的循环空间。
+
+反过来，正交性使前 $d-1$ 次探测后的迭代向量都在未返回子空间。第 $d$ 次探测时，闭合相位把态带回被探测的直线，此后的存活向量都为零。完整证明由 Lean 内核检查。
+:::
+
+由 [@prop-monitored-return-conservation]，相邻两次的存活概率之差就是该步的首次返回概率。因此第 $d$ 步是唯一可能的首次返回时刻。
+
+无监测演化的周期性不足以保证有限步内返回。取 $U=\operatorname{diag}(1,-1)$、$v=(\sqrt3/2,1/2)$，则 $U^2v=v$ 且 $d=2$，而 $|\langle v,Uv\rangle|^2=1/4$。由 [@thm-monitored-near-cycle-survival]，每个 $N\ge1$ 都有 $s_N=(3/4)(1/4)^{N-1}>0$。Grünbaum、Velázquez、Werner 和 Werner 从零方差出发，通过 Schur 函数得到同样的正交循环。 [Grünbaum 等，第 5 节，式（55）后](https://arxiv.org/pdf/1202.3903#page=18)
 
 ::: {.film src="speed-limit-and-zeno"}
 **多快撞墙，几步回家（2 分 30 秒）。** 琥珀色的态从白色的旧读数转开，青色的影子（重叠）缩到零时夹角到 $90^\circ$，撞上品红的正交墙；从锚点 $a$ 出发的两段青色路程各不超过 $\mathrm{energy}\cdot\tau/\hbar$，合起来必须盖住这 $90^\circ$，于是 $\tau \ge \frac{\pi\hbar}{4\cdot\mathrm{energy}}$（[@thm-fubini-study-record-time]）。二能级等权叠加的夹角匀速长到 $90^\circ$，半途的锚点离两端各 $45^\circ$，恰好取等；能隙对应 $5\,\mathrm{GHz}$ 时要 $100\,\mathrm{ps}$（[@ex-orthogonalization-times]）。频闪的四根青色条依次是 $0.854$、$0.729$、$0.622$、$0.531$，查 $64$ 次是 $0.962$（[@ex-zeno-strobe-freezing]）。首次返回的账目里，布洛赫角每步 $45^\circ$（态箭头转 $22.5^\circ$）时第一步就回来的概率是 $0.854$，没回来时平均要 $7.83$ 步，合起来恰好 $2$ 步；对这只比特，探测再勤也只改变分布的形状（[@ex-first-return-qubit]）。初态 $(1, 1, 1, 1)/2$ 拨响本征值为 $1, 1, i, -1$ 的全部四个方向，但只占据三个不同的本征值，琥珀色的点三个，均值为 $3$（[@prob-monitored-spectral-mean]）。小镇与车站、水壶、信箱与琴弦都是比方；Mandelstam–Tamm 与 Margolus–Levitin 界是文献结果，未在本书形式化；片中数字都是屏幕上的计算。
