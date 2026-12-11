@@ -1,0 +1,33 @@
+# 附录 R 乘积平坦 Gram 矩阵的轨道距离与保留矩 {#sec-appendix-r}
+
+一个显式的乘积平坦扰动族把首特征值亏损、保留块能量与定向旋转轨道距离联系起来。除非明确归一化，以下 Frobenius 距离均用原 Gram 单位。 [第 39.13 节](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-1)
+
+对固定的八元数参考矩阵，记 $S=I+A_0+C_0+H$，其中 $A_0=\Omega_4\Omega_4^{\mathsf T}-F_4$，$C_0=\Omega\Omega^{\mathsf T}-F-A_0$，$F$ 交换两个因子，$\Omega=\sum_{i=1}^5e_i\otimes e_i$，下标 4 表示限制在前四个坐标。交替四形式的矩阵元为 $H_{ij,kl}=\varepsilon_{ijkl}$，其中 $\varepsilon_{1234}=1$，涉及第五坐标时取零。令 $W=2A_0/25+C_0/10+H/25$。参考态 $S/25$ 达到最大纯度。
+
+::: {.theorem #thm-ch39-fixed-five-by-five-orbit-gap title="固定扰动的轨道距离极小值" lean="D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.all_rotations_gap D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_orbit_ratio D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveDefect.concrete_nearest_orbit_point"}
+令 $R_r=S-rW$、$T_0=(P\otimes Q)^{\mathsf T}S(P\otimes Q)$，其中 $P,Q\in SO(5)$。对每个 $r\ge0$，
+$$
+\|R_r-T_0\|_F^2-\|R_r-S\|_F^2\ge(1-2r)\|S-T_0\|_F^2.
+$$
+因此 $0\le r<1/2$ 时，$S$ 是唯一最近的轨道矩阵。当 $0<r<1/4$ 时，原始平方距离的极小值 $d^2=\|R_r-S\|_F^2=(44/125)r^2$ 与 $h=5-\lambda_1(R_r)>0$ 满足 $125/44<d^2/h^2\le125/44+r/100$。当 $0\le r\le1$ 时，Gram 矩阵 $R_r$ 半正定且实乘积平坦。
+:::
+
+有限维实保范 Gram 因子若具有特征值 $5$ 的单位特征向量，其精确锚定距离在原始平方单位下为 $2(19-p_5)^2/3$，在迹一态的平方单位下为 $2(19-p_5)^2/1875$。上述正 $r$ 的比值使用最大特征值缺陷。 [原始锚定距离极小值](lean:D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_maximizer_distance) · [迹一态极小值](lean:D5/S3/Quantum/Information/GramGeometry/AnchoredFiveByFiveFrobenius.anchored_normalized_maximizer_distance)
+
+::: {.theorem #thm-ch39-retained-two-moment-compression title="保留块的二阶与四阶矩估计" lean="D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRetainedMoment.retained_energy_estimate_with_trace_deficit_of_aligned_pencil"}
+设 $A:\mathbb R^5\to\mathbb R^{5\times5}$ 为线性映射，对任意实向量 $z,y$ 有 $\|A(z)y\|^2\le\|z\|^2\|y\|^2$。取单位向量 $a,b,c$，满足 $a\cdot c=b\cdot c=0$，在同一坐标系中令 $D,U,T$ 分别为 $A(a),A(b),A(c)$ 的左上 $4\times4$ 块。记 $E(M)=\operatorname{tr}(M^{\mathsf T}M)$、$\Delta=8-E(D)-E(U)$、$K=(T-T^{\mathsf T})/2$。取实 $4\times4$ 矩阵 $J$ 与实数 $\epsilon,q$，假设 $J^{\mathsf T}=-J$、$J^{\mathsf T}J=I$、$(K+JKJ)/2=0$、$\Delta\le\epsilon$，且对十二个方向 $v=(e_i\pm e_j)/\sqrt2$（$i<j\le4$）逐一有 $\|v-Dv\|^2+\|Jv-Uv\|^2\le q$。则对每个 $u>0$，
+$$
+\left(1-3(1+1/u)q+(1+u)\Delta/2\right)E(T)+Z\le3(1+u)\epsilon,
+\quad Z=\tfrac12\left[(\operatorname{tr}T)^2+(\operatorname{tr}(J^{\mathsf T}T))^2\right].
+$$
+:::
+
+记 $\delta_v=2-\|Dv\|^2-\|Uv\|^2$，矩阵束的 Gram 主子式将 $((Dv)\cdot(Tv))^2+((Uv)\cdot(Tv))^2$ 控制在 $\delta_v(1-\|Tv\|^2)$ 以内。保留混合矩时，上式左端的系数为 $1-3(1+1/u)q$，另加 $(1+u)\sum_v\delta_v\|Tv\|^2$ 一项。该求和不小于 $\Delta E(T)/2$。
+
+实验族 $G_{r,s}=S-rW-sH$（$0<r<1/2$，$0\le s<1/2-r$）在共同坐标系中满足这些假设。取其五个标准正交特征向量，重排成矩阵并分别乘以对应特征值的平方根。由半正定乘积平坦 Gram 及柯西–施瓦茨不等式，这些矩阵构成收缩线性矩阵束。选入首特征平面的向量 $\alpha\Omega_4/2+\beta e_5\otimes e_5$（$\alpha^2+\beta^2=1$、$\alpha\ge0$），以及在第五坐标补零的两个单位反对称切片 $J/2,N/2$，其中 $J=\operatorname{diag}(J_2,J_2)$、$N=\operatorname{diag}(J_2,-J_2)$、$J_2=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$。令 $a,b,c$ 选取这些切片。对应的特征值依次为 $L=\lambda_1$、$4-4r/25-2s$、$2s$。因此 $D=\rho I_4$、$U=\sigma J$、$T=\sqrt{2s}\,N/2$，其中 $\rho=\sqrt L\,\alpha/2$、$\sigma=\sqrt{4-4r/25-2s}/2$。可取 $\epsilon=\Delta$、$q=(1-\rho)^2+(1-\sigma)^2$，此时 $Z=0$，混合求和恰为 $3\Delta E(T)/4$。
+
+在该族中，最大特征值仅依赖 $r$，而 $E(T)=2s$。实验中的轨道计算给出达到的极小值
+$$
+d(G_{r,s})^2=\frac{44}{125}r^2+\frac{24}{25}rE(T)+6E(T)^2 .
+$$
+这一等式来自该族的显式谱分块与最近轨道证明，并有精确有理数复算。第五谱切片的特征值则为 $2-r/10$，支撑在涉及第五坐标的反对称坐标对上，其保留块能量为零。要推广到一般的第五特征值，还须控制舍去的一行一列并构造相容的对齐系数。这个特定族的联系仍留下全类原始 $p_5$ 最大值问题。同一实验分析还构造了 $(h,\lambda_2,\operatorname{tr}(G^2))$ 相同而达到的距离不同的正定 Gram 矩阵。 [实验族与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e7376e7a0b5da95ab3b4c0304a9929b18f21aca4/experiments/quantum-geometry/flat-product-maximizer-distance.md)
