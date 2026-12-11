@@ -1,6 +1,6 @@
 # Quartic gauge widths and position ambiguity
 
-[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? Adding a fixed midpoint probe changes the conclusion: three symmetric spatial readings confine every quartic collision to an explicit finite radius, even when both sources and gauges vary. All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
+[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? Adding a fixed midpoint probe changes the conclusion: three symmetric spatial readings confine every quartic collision to an explicit finite radius and exclude every centre in the original short-time window, even when both sources and gauges vary. All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
 
 Fix distinct real $x_1,x_2$ and positive $y,t,C_0$ before choosing sources. Retain the finite Gaussian heat operator $T_t$ and put
 
@@ -74,7 +74,7 @@ $$
 =\frac{(T_tF_2)'(R+jd+iy)}{T_tF_2(R+jd+iy)},\qquad j=-1,0,1.
 $$
 
-Then necessarily $|R|<\sqrt{d^2+y^2+6t}$. In particular, three-reading collisions between simple- and double-origin sources are excluded outside this radius. The following complete manual proof requires no real-rootedness, tail bound or gauge bound.
+Then necessarily $|R|<\sqrt{d^2+y^2+6t}$. If additionally $0<t\le y^2/24$, no such collision exists at any real centre: at each fixed actual centre, three valid readings determine the source up to a nonzero constant. Both the all-positive-time radius conclusion and the short-time global conclusion apply to simple/double-origin sources. The following complete manual proof requires no real-rootedness, tail bound or gauge bound.
 
 **Six zeros determine the candidate polynomial planes.** In local coordinate $u=z-R$, put $P(u)=(T_tF_1)(R+u)$ and $Q(u)=(T_tF_2)(R+u)$. Within this section write
 
@@ -159,9 +159,112 @@ $$
 
 If $|R|\ge r_0$, then $R^2+p\ge r_0^2+p>0$, so $|R(R^2+p)|\ge r_0(r_0^2+p)>|c|$, contradicting the common-zero equation. The same comparison excludes every real root of $\Psi$ outside the radius. Together the two families prove the strict radius bound, including exclusion at equality, without an asymptotic approximation.
 
-**Original budgets and reading boundaries.** The original polynomial's gauge is still exactly $a_i=-\sum_{r\ne0}1/r$, $b_i=0$ in its finite factorization, with no freely multiplied exponential before heat. The exclusion permits arbitrary gauges on both sides, including shared, prescribed, exactly zero and $R$-dependent gauges, and every positive physical time. Restricting to the original $0<t\le y^2/(8192K^2)$, $K=2+C_0y^2$, simple/double origins, multiplicity cap two, simple real nonzero roots, both inverse-square tail bounds $C_0$, normalized simple-tail bound $1/4$ and raw/stripped initial $K$ bounds only reduces the candidate class. No budget is relaxed to exclude equality of all three full complex readings at every $|X+\mu|\ge\sqrt{d^2+y^2+6t}$; all three offsets are fixed before the sources.
+**Short time excludes every centre.** If additionally $0<t\le Y/24$, no such nonproportional sources collide at any real centre. The decisive step is to use both inverse-heat common-zero equations. Substitute $c=R(R^2+b-6t)$, $e=3b-A$ and $g=(be-B)/3$ into the second equation to obtain
 
-At each fixed actual centre outside the radius, three valid readings even determine a degree-at-most-four polynomial with a known origin zero up to a nonzero constant. This compares sources at the same $R$; it neither recovers an unknown $X$ nor compares sources using different position errors. Multiplication of all readings by the same $-y$ preserves the result. It is not a Pick-diagonal test and does not guarantee nonzero denominators. Uniform positive noisy separation, sharpness of the radius, a sufficient classification at the finitely many remaining centres, and extensions to degree at least five, infinite canonical products, additional exponentials or nonzero Gaussian coefficients remain unproved here. The next section returns to the two endpoints and the complete gauge fibre still permitted by a fixed double source.
+$$
+\begin{aligned}
+0=V_0(-R)&=-x^2+(b-A)x+\{b(3b-A)-B\}/3\\
+&\quad-2t(3b-A)+12t^2,\qquad x=R^2.
+\end{aligned}
+$$
+
+First take $R=0$. In family II the first common-zero equation gives $c=0$, contradicting $c^2>0$. Family I requires $g=2te-12t^2$ and $bg=-C<0$. If $b<0$, then $g>0$ and hence $e>6t>0$; but $g=(be-B)/3<0$, a contradiction. Also $b=0$ is impossible. Thus $b>0$, $g<0$ and $e<6t$. Put $Z=A+6t\le3Y+6t$. Then
+
+$$
+\begin{aligned}
+0<b<Z/3,\quad Z>0,\quad C&=2tb(Z-3b),\\
+b(Z-3b)&=Z^2/12-3(b-Z/6)^2\le Z^2/12,\\
+Y^3\le C\le tZ^2/6&\le t(3Y+6t)^2/6\le(169/2304)Y^3<Y^3.
+\end{aligned}
+$$
+
+This excludes $R=0$. Now let $R\ne0$, so $x=R^2>0$. Family I gives $b=6t-x$, while family II gives $b=A/3$. Substitution of either into the second common-zero equation requires
+
+$$
+q(x)=3x^2+2Ax+B-36t^2=0.
+$$
+
+If $0<D\le Y$, then $2A=6Y-4D\ge2Y>0$ and $B-36t^2\ge D^2+(47/16)Y^2>0$, so $q(x)>0$, a contradiction. Only $D\ge Y$ remains. Family I also requires $\Phi(b)=0$; family II requires the square of the first common-zero equation. Write these respectively as
+
+$$
+\begin{aligned}
+p_1(x)&=\Phi(6t-x)=0,\\
+p_2(x)&=9x(x+A/3-6t)^2-D(D^2+3DY+12Y^2)=0.
+\end{aligned}
+$$
+
+The following elimination never divides by a possibly zero coefficient. Direct polynomial expansion gives
+
+$$
+\begin{aligned}
+L_1&=D^2-12DY-72Dt+108Yt+540t^2,\\
+M_1&=D^3+3D^2Y-36D^2t+12DY^2+72Dt^2\\
+&\quad-108Y^2t-108Yt^2+1944t^3,\\
+L_2&=D^2-12DY-72Dt+108Yt+432t^2,\\
+M_2&=D^3+3D^2Y-36D^2t+12DY^2-108Y^2t+1296t^3,\\
+p_1&=-[x+(2D-3Y-54t)/3]q+(2/3)(M_1-L_1x),\\
+p_2&=3(x-12t)q+(L_2x-M_2).
+\end{aligned}
+$$
+
+Thus the applicable family requires $L_ix=M_i$. For arbitrary $L,M,x$ the identity
+
+$$
+\begin{aligned}
+N(L,M)&:=3M^2+2AML+(B-36t^2)L^2\\
+&=L^2q(x)+(M-Lx)\{3(M+Lx)+2AL\}.
+\end{aligned}
+$$
+
+makes $N(L_i,M_i)=0$ necessary for a collision, including when $L_i=0$. Direct expansion also gives $N(L_1,M_1)=36P_1$ and $N(L_2,M_2)=36P_2$, where
+
+$$
+\begin{aligned}
+P_1={}&D^5(Y+2t)+D^4(8Y^2-18Yt-63t^2)\\
+&+D^2Y^2\{(16Y-48t)D-288Yt-828t^2\}\\
+&+D^3(144Yt^2+396t^3)+1836D^2t^4\\
+&+1296Dt^2(Y^3-5Yt^2-12t^3)\\
+&+5184DY^2t^3+3888Y^2t^4+23328Yt^5+23328t^6;\\
+P_2={}&D^5(Y+2t)+D^4(8Y^2-18Yt-61t^2)\\
+&+D^2Y^2\{(16Y-48t)D-288Yt-540t^2\}\\
+&+D^3(96Yt^2+216t^3)+648D^2Yt^3+1728D^2t^4\\
+&+1296DYt^2(Y^2-4t^2)+2592DY^2t^3\\
+&+3888t^4(Y^2-12t^2).
+\end{aligned}
+$$
+
+For $D\ge Y>0$ and $0<t\le Y/24$, the brackets satisfy
+
+$$
+\begin{aligned}
+8Y^2-18Yt-63t^2&\ge(457/64)Y^2,\\
+(16Y-48t)D-288Yt-828t^2&\ge(9/16)Y^2,\\
+Y^3-5Yt^2-12t^3&\ge(1141/1152)Y^3;\\
+8Y^2-18Yt-61t^2&\ge(4115/576)Y^2,\\
+(16Y-48t)D-288Yt-540t^2&\ge(17/16)Y^2,\\
+Y^2-4t^2&\ge(143/144)Y^2,\\
+Y^2-12t^2&\ge(47/48)Y^2.
+\end{aligned}
+$$
+
+For the two brackets involving $D$, first use $16Y-48t\ge14Y>0$ and $D\ge Y$, then $t\le Y/24$. The other bounds follow directly from the time bound. Every remaining term is nonnegative, and the first term $D^5(Y+2t)$ is strictly positive. Hence $P_1,P_2>0$, contradicting the necessary eliminations. This exhausts every real centre, both plane families and singular coefficients, including the time and geometry equality endpoints. The degree-thirteen necessary polynomial still has real roots such as $R=0$, but none realizes a collision in this time window; its real roots are not claimed absent.
+
+**Why retain a time restriction?** Global exclusion at every positive time is false. Take $D=100$, $Y=1$ and $R=c=0$. The following cubic has values $2448,-6065$ at $b=3,4$, so choose a real root $3<b<4$ and define
+
+$$
+\begin{aligned}
+\Phi(b)&=3b^3+197b^2-10003b+30603=0,\qquad 3<b<4,\\
+e&=3b+197>206,\quad g=-10201/b<0,\\
+t&=(e+\sqrt{e^2-12g})/12>e/6>34,\\
+F_1(z)&=z^3+(b-6t)z,\qquad F_2(z)=z^4+(e-12t)z^2.
+\end{aligned}
+$$
+
+Both sources are real-rooted with simple nonzero roots and simple/double origins respectively. Since $12t^2-2et+g=0$, their heat images are exactly $U=z^3+bz$, $V=z^4+ez^2+g$, with $\operatorname{Wr}(U,V)=-H$. At $i$ the denominators are $i(b-1)\ne0$ and $1-e+g<0$. At $z=\pm10+i$, we have $z\ne0$, $\operatorname{Im}(z^2+b)=\pm20\ne0$, and $\operatorname{Im}V(z)=\pm20[198+e]\ne0$. Thus all three pairs of full readings agree exactly. This is a long-time boundary example outside the original short-time budget; the constant $24$ is not claimed sharp.
+
+**Original budgets and reading boundaries.** The original polynomial's gauge is still exactly $a_i=-\sum_{r\ne0}1/r$, $b_i=0$ in its finite factorization, with no freely multiplied exponential before heat. The radius exclusion permits arbitrary gauges on both sides, including shared, prescribed, exactly zero and $R$-dependent gauges, and every positive physical time. Restricting to the original $0<t\le y^2/(8192K^2)$, $K=2+C_0y^2$, simple/double origins, multiplicity cap two, simple real nonzero roots, both inverse-square tail bounds $C_0$, normalized simple-tail bound $1/4$ and raw/stripped initial $K$ bounds only reduces the candidate class. Since $K\ge2$, the original time bound gives $t\le y^2/32768<y^2/24$. No budget is relaxed to exclude equality of all three full complex readings at every real centre $X+\mu$; all three offsets are fixed before the sources. The two endpoints can still collide at the same centre, while adding their fixed midpoint excludes every such exact collision under the original promises.
+
+At each fixed actual centre, three valid readings in the short-time window determine a degree-at-most-four polynomial with a known origin zero up to a nonzero constant; at arbitrary positive times the conclusion outside the radius remains. This compares sources at the same $R$; it neither recovers an unknown $X$ nor compares sources using different position errors. Multiplication of all readings by the same $-y$ preserves the result. It is not a Pick-diagonal test and does not guarantee nonzero denominators. Uniform positive noisy separation, sharpness of the radius, a sufficient classification of surviving centres at longer times, and extensions to degree at least five, infinite canonical products, additional exponentials or nonzero Gaussian coefficients remain unproved here. The next section returns to the two endpoints and the complete gauge fibre still permitted by a fixed double source.
 
 ## Prescribed simple gauges and shared gauges {#sec-appm-quartic-shared-gauges}
 
