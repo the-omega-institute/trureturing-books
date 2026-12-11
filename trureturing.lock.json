@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2d8dc96be27f2d23d1b9ce4390902e37ceee891c",
-  "pinned_at": "2026-12-11T00:33:30Z",
+  "commit": "da1b798e6d9dbba0f10c5cbcbf5544608c4bcfb8",
+  "pinned_at": "2026-12-11T02:24:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2458,11 +2458,37 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_capped_curvature_bounds": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedCappedCurvature.weighted_capped_curvature_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:faefe1227d176849bd40696e7dae694f8fc089595c3824f2ee50f2a3153bb2ec",
+      "line": 378,
+      "signature": "theorem weighted_capped_curvature_bounds {α : ℝ} : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_scaled_capped_trial_certificate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedCappedCurvature.weighted_scaled_capped_trial_certificate",
+      "kind": "theorem",
+      "statement_id": "sha256:faefe1227d176849bd40696e7dae694f8fc089595c3824f2ee50f2a3153bb2ec",
+      "line": 392,
+      "signature": "theorem weighted_scaled_capped_trial_certificate {α : ℝ} : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedTrial.weighted_capped_trial_certificate": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedTrial",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.WeightedCappedTrial.weighted_capped_trial_certificate",
       "kind": "theorem",
-      "statement_id": "sha256:f03ef1811c4e72763ee22d579a63f1063ef99702b1ea3890dbe36286f72358d2",
+      "statement_id": "sha256:c8485f3cd7217d11cd4f4f3ffaf0ad6d0d8e071e2c5c5db021811e4d0c3493ac",
       "line": 143,
       "signature": "theorem weighted_capped_trial_certificate {α : ℝ} : let readCost",
       "axioms": [
@@ -3203,7 +3229,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingWeightedTransition",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSamplingWeightedTransition.weighted_outer_unique_transition",
       "kind": "theorem",
-      "statement_id": "sha256:f54e384d11bedd7cb77aa27fb47e46370752e8134aacf49d969e959b60218a27",
+      "statement_id": "sha256:d83d4f00b17d3ba608ee90abb86d5717ad5b6962557ce584d845317ca8289ac4",
       "line": 604,
       "signature": "theorem weighted_outer_unique_transition {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) : let cost",
       "axioms": [
@@ -18939,7 +18965,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.CoarseMassRegion.coarse_region_iff",
       "kind": "theorem",
-      "statement_id": "sha256:a5f65b0fd0b0deaaecec4a08863d4d693b5e397ee3851f6cec10664168589ec6",
+      "statement_id": "sha256:0ee5f967505a2757722b38491f3685b4b7062616eae12be13e0130dbd3976aa3",
       "line": 263,
       "signature": "theorem coarse_region_iff (x y z : ℝ) : (∃ ρ : StateMatrix, ρ.PosSemidef ∧ ρ.trace = 1 ∧ coarseMass ρ = ![x,y,z]) ↔ 0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z ∧ x+y+z=1 ∧ z^2 ≤ 4*x*y",
       "axioms": [
@@ -38810,14 +38836,9 @@
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFivePrefixBound",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFivePrefixBound.raw_product_bounded_five_by_five_prefix_le_305_div_16",
       "kind": "theorem",
-      "statement_id": "sha256:4ac70fb10c49218e59551d528954951159128045acaec21fcc9f0484a70f74e9",
-      "line": 604,
-      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:5a5aca53a3d9b282eafb2a5f3f9b659918223fd082a752c6d498e439b0de367a",
+      "line": 626,
+      "signature": "theorem raw_product_bounded_five_by_five_prefix_le_305_div_16 (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)"
     },
     "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix.raw_product_bounded_rectangular_prefix_odd_le": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFlatRectangularOddPrefix",
