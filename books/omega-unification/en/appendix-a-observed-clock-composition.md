@@ -595,3 +595,57 @@ $$
 (1-\beta)U_S+\beta U_{S-2a_c},\qquad S=a_c+b_c+d_c.
 $$
 Thus their complete signed-clock characteristic functions, all actual-zero readings under the RH input and all prime mean readouts determined by this law are identical. The equivalence holds for the continuous induced-geodesic family in the declared endpoint-roll observation quotient and the independently mounted correlated native sign preparation. It provides exact two-route agreement even with a strictly positive opposite-sign probability and a strictly positive middle leg.
+
+## Physical-time prefix separation on the exact terminal-clock branch {#ou-induced-singular-prefix-clock}
+
+`MODEL / ARGUED` The singular induced-geodesic branch has identical terminal endpoint, physical duration, proper time, reset clock and registered rolled transport, and admits a common nontrivial correlated signed-clock law. An observer resolving the clock during the traversal at a common physical elapsed fraction has a different exact scale of discrimination. Use the common constant speed and define the partial reset at each point of a leg by $-\kappa\log$ of the normal overlap with that leg's starting point. Accumulate all completed leg resets. In the singular construction let $A_0,B_0$ denote its limiting short and middle angle amplitudes, $\alpha_0$ its limiting waist angle, $r=1/\sqrt2-1/2$ and $C=5+4\sqrt2$. Put $A_1=\sqrt{1+C\cos^2\alpha_0}$ and $B_1=\sqrt{1+C\sin^2\alpha_0}$.
+
+The two short normal angles are exactly equal, of order $\epsilon^2A_0$. The physical length of the pair's short leg is $rA_0\epsilon^2+O(\epsilon^3)$, because its leading direction is horizontal. The triple's first leg is instead $rA_0A_1\epsilon^2+O(\epsilon^3)$, and its middle has length $O(\epsilon^3)$. The common total length $L$ satisfies $L=rB_1\epsilon+O(\epsilon^2)$. Define $P_2$ to be the elapsed arclength at the pair's long-leg start and $P_3$ the elapsed arclength at the triple's long-leg start. Then
+$$
+P_2=rA_0\epsilon^2+O(\epsilon^3),\qquad P_3=rA_0A_1\epsilon^2+O(\epsilon^3).
+$$
+
+Let $C_i(f)$ be the positive prefix reset accumulation on route $i$ at its physical arclength $fL$, $0\le f\le1$. The uniform profile is
+$$
+\boxed{\displaystyle C_2(f)-C_3(f)=P_*\epsilon^3 f(1-f)+O(\epsilon^4),\qquad P_*=\frac{\kappa A_0(A_1-1)}{B_1}>0.}
+$$
+For proof, when both routes are on their long legs the fractions along those legs are $\lambda_i=(fL-P_i)/(L-P_i)$. Their difference is $(1-f)A_0(A_1-1)\epsilon/B_1+O(\epsilon^2)$, uniformly. The triple long normal angle is $\epsilon$ and the pair long normal angle is $\epsilon+O(\epsilon^5)$ by the exact common overlap product. In the waist chart the induced and round geodesic affine positions and velocities differ by $O(\epsilon^3)$ over each long interval, by the boundary-value estimate with Christoffel arrays $O(\epsilon)$ and velocity $O(\epsilon)$. Thus the partial angle from the long-leg start at fraction $\lambda_i$ is $\lambda_i\epsilon+O(\epsilon^3)$, uniformly including the endpoints. Its partial reset is $\kappa\epsilon^2\lambda_i^2/2+O(\epsilon^4)$. Both completed short resets are identical and the triple middle reset is $O(\epsilon^6)$. Subtracting gives the displayed profile. At elapsed fractions before both long legs are active, $f=O(\epsilon)$ and all prefix resets are $O(\epsilon^4)$, so the same expansion remains uniform. Equality at $f=1$ holds exactly by the terminal construction. Consequently
+$$
+\max_{0\le f\le1}|C_2(f)-C_3(f)|=P_*\epsilon^3/4+O(\epsilon^4).
+$$
+Numerically $P_*/\kappa\approx0.0111369905574$.
+
+There is also a finer profile at the two short-leg transition times. At physical arclength $s=rA_0\epsilon^2\tau$, uniformly on bounded $\tau\ge0$, the accumulations divided by $\kappa A_0^2\epsilon^4/2$ tend respectively to
+$$
+\min(\tau,1)^2+\frac{(\tau-1)_+^2}{B_1^2},\qquad
+\min(\tau/A_1,1)^2+\frac{(\tau-A_1)_+^2}{B_1^2}.
+$$
+The first terms follow from the constant leading short-leg metric factors, and the second from the leading long-leg factor $B_1$. The middle physical leg occupies width $O(\epsilon)$ in this scaled time and contributes $O(\epsilon^2)$ in the normalized reset, so does not affect the uniform profile. In the common nontrivial sign preparation let $U$ be the short-leg sign and $V$ the common sign of the remaining legs. The corresponding signed micro profiles multiply the first term by $U$ and the second by $V$. On the common long-leg domain the signed prefix difference is exactly $V(C_2-C_3)$, since the completed short reset amounts are identical. Hence the signed prefix difference has the same macro absolute maximum to leading order, independently of the allowed short-leg mismatch probability.
+
+### Actual-zero phase resolution at a common elapsed fraction
+
+Give both routes the same signed zero ordinate and the same coupled leg signs. Let the observation be the mean real difference-phase deficit $D_T(f)=1-\mathbb E \cos(\gamma[C^{\rm signed}_2(f)-C^{\rm signed}_3(f)])$ over positive actual zero ordinates $\gamma\le T$ with multiplicity and over the common sign preparation. On the long-leg domain the sign drops out of the cosine, and the lag is the positive-clock difference above. Under the actual-zero kernel approximation, for $T\to\infty$ and $T\epsilon^3\to\tau_0\in[0,\infty)$,
+$$
+\boxed{\displaystyle \lim\max_f D_T(f)=1-\min_{0\le x\le P_*\tau_0/4}\operatorname{sinc}x.}
+$$
+Indeed the macro profile is uniform in $f$, the micro lags are $O(\epsilon^4)$, and the scaled macro lag traverses the interval from zero to $P_*\tau_0/4$. The uniform counting-kernel estimate $K_T(t)=\operatorname{sinc}(Tt)+O(1/\log T+|t|+1/T)$ follows by integration by parts from Riemann–von Mangoldt for bounded small $|t|$. If $T\epsilon^3\to0$, the relative sharp law is
+$$
+\max_f D_T(f)\sim \frac{(TP_*\epsilon^3/4)^2}{6},
+$$
+by the uniform cosine Taylor expansion and the count-normalized second ordinate moment $\sim T^2/3$. The macro lag reaches its leading maximum at $f=1/2$, whereas early micro lags are negligible on this scale. For fixed finite nonempty zero lists the same formula holds with $T^2/3$ replaced by their actual mean $\gamma^2$.
+
+If $T\epsilon^3\to\infty$, the optimal deficit tends to $1+m$ where $m=-\min_{x\ge0}\operatorname{sinc}x$. The uniform kernel approximation bounds every comparison, including the early signed micro cases, by $1+m+o(1)$. On the interval from the midpoint to the terminal fraction the long-leg positive-clock difference is continuous, reaches a positive value of order $\epsilon^3$, and ends at zero. Some fraction therefore gives the lag $x_*/T$, with $x_*$ a global negative minimizer of sinc. This attains the matching lower bound. At the terminal fraction the exact coupled phase deficit is zero for every $T$. The cubic prefix resolution thus provides an additional physical-time observable even for the exact terminal signed-clock equivalence class.
+
+### Exact reset-time reparametrization and its physical distortion
+
+Each $C_i$ is strictly increasing on the traversal. For a positive short induced leg of round angular length $\ell$, use round normal coordinates $x(t)$ at its start, with affine parameter $0\le t\le1$ and endpoint log vector $E$ of length $\ell$. The induced Christoffel arrays in this chart are $O(\epsilon)$ since their difference from the round arrays vanishes at the waist chart center and the entire route lies at distance $O(\epsilon)$ from it. With velocity $O(\ell)$ this gives affine acceleration $O(\epsilon\ell^2)$. The common boundary values imply $x'(t)=E+O(\epsilon\ell^2)$ and $x(t)=tE+O(t\epsilon\ell^2)$. In particular $(|x(t)|^2)'=2t\ell^2(1+O(\epsilon\ell))>0$ when $t>0$. Hence normal angle and positive partial resets are strictly increasing on every leg, including legs of the two shrinking short scales.
+
+There is a unique increasing homeomorphism $h_f=C_3^{-1}\circ C_2$ of $[0,1]$ aligning the full positive accumulations. With common signs $U$ on the short legs and $V$ on the remaining legs the signed process is the function $U\min(C_i(f),a_c)+V(C_i(f)-a_c)_+$ of the positive clock value, where $a_c$ is the common short reset. Thus the two signed processes coincide pointwise under this same homeomorphism, and so do their phase processes for any common signed ordinate. The physical time distortion satisfies
+$$
+\boxed{\displaystyle \sup_f|h_f(f)-f|=\frac{A_0(A_1-1)}{B_1}\epsilon+O(\epsilon^2).}
+$$
+For a fixed elapsed fraction $f>0$ the more precise expansion is $h_f(f)-f=A_0(A_1-1)(1-f)\epsilon/B_1+O(\epsilon^2)$. To see the uniform assertion on the long-leg domain, the coordinate estimates just used give relative prefix resets $\kappa\ell^2\lambda^2/2\,(1+O(\epsilon^2))$ even for $\lambda$ close to zero. If the inverse map identifies two long-leg points, the exact completed resets give $|\lambda_3-\lambda_2|=O(\epsilon^2)$ by the squared fraction identity and $b_c=O(\epsilon^6)$, taking square roots for fractions near zero. Their arclength difference is
+$$
+s_3-s_2=(P_3-P_2)(1-\lambda_2)+O(\epsilon^3).
+$$
+Before the pair short reset is complete, the exact common short angle implies equal short-leg fractions up to relative $O(\epsilon^2)$, so the maximum difference there is at most $rA_0(A_1-1)\epsilon^2+O(\epsilon^3)$. In the interval of clock values corresponding to the triple middle leg, both routes progress by at most $O(\epsilon^3)$ physical arclength beyond their short-leg endpoints, by the small reset budget and the relative angle estimates. Hence the same upper bound holds throughout. At the common short reset value the arclength difference equals the two short physical length difference, attaining the leading constant. Dividing by the common length proves the boxed formula. In the short-time scale $s_2=rA_0\epsilon^2\tau$, the inverse profile is $s_3/(rA_0\epsilon^2)\to A_1\tau$ for $0\le\tau\le1$, and tends to $\tau+A_1-1$ for $\tau\ge1$ on bounded $\tau$ ranges, by the uniform micro clock profiles and their strictly increasing limiting inverses. Thus the entire signed clock process admits an exact common reset-time parameter, whose distortion of the shared physical-time parameter has a quantified strictly positive leading coefficient.
