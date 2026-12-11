@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "3d9eb13b31e4277e3c0821e6d43b516a5846ca6a",
-  "pinned_at": "2026-12-11T10:39:06Z",
+  "pinned_at": "2026-12-11T11:12:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2405,6 +2405,19 @@
       "statement_id": "sha256:3238e1cf0e9ba0b4b0b170cb01e55b25fc729b2f72ee1900b83263b199358baf",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeakOuterCurvatureLimit.weak_outer_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:fea07ed796dc5864b1ea9bb18494a23e67b0c72014980146f66a7f1da3d9e4e5",
+      "line": 940,
+      "signature": "theorem weak_outer_curvature_limit : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit.weighted_capped_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit",
