@@ -279,12 +279,14 @@ The boundary $r+s=1$ gives the unique strength $\sqrt s$. Every attainable table
 For an equatorial input $\rho=(I+xX+yY)/2$, each first outcome has probability $1/2$. Before applying $U$, the normalized branch has Bloch vector $(\sqrt{1-\eta^2}\,x,\sqrt{1-\eta^2}\,y,b\eta)$. Pulling back $F$ to $U^*FU=(I+\vv{n}\cdot\vv{\sigma})/2$ gives $A_j=\sqrt{1-\eta^2}\,n_j$ and $d_X=d_Y=\eta n_z$. Thus $t=\eta^2$ and $w=n_z^2$ satisfy $tw=s^2$ and $(1-t)(1-w)=r^2$. The inner product of the unit vectors $(\sqrt t,\sqrt{1-t})$ and $(\sqrt w,\sqrt{1-w})$ gives $r+s\le1$. Exchanging $t$ and $w$ preserves both products. Their sum is $1+s^2-r^2$, so they are roots of the same quadratic. Conversely, $r+s\le1$ makes the discriminant $D$ nonnegative and puts both roots in $[0,1]$. Either root can serve as $t$, with the other giving $n_z^2$, and $A$ and $d$ fix the signed coordinates whenever the scaling factors are nonzero. At $\eta=0$ take the transverse coordinates to be $A$ and $n_z=\pm\sqrt{w}$. At $\eta=1$ take $n_z=d$ and any transverse vector of length $\sqrt{1-d^2}$. Each resulting unit axis defines a rank-one projector. Choose a unitary that conjugates this projector to $F$ and use it for both branches. The full proof is checked by the Lean kernel.
 :::
 
-::: {.theorem #thm-luders-equatorial-indistinguishability title="Sequential probabilities for all equatorial preparations" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
-If the model realizes the calibrated table, the same instrument and readout give the joint probabilities
+For a realization of the calibrated table, let $\vv{n}$ be the Bloch axis of $U^*FU$. Evaluating the [joint law for the pulled-back readout axis](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law) on the $+X$ and $+Y$ preparations gives $A_j=\sqrt{1-\eta^2}\,n_j$ and $d=d_X=d_Y=\eta n_z$. Substituting these coefficients into the joint law gives
 $$
 p(b,c\mid x,y)=\frac{1+c(A_X x+A_Y y+b d)}4
 $$
-for every input $(I+xX+yY)/2$ with $x^2+y^2\le1$. Two realizations that agree on the $+X$ and $+Y$ tables therefore agree throughout the equatorial disk.
+for every input $(I+xX+yY)/2$ with $x^2+y^2\le1$.
+
+::: {.theorem #thm-luders-equatorial-indistinguishability title="Sequential probabilities for all equatorial preparations" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
+Let two realizations of the binary $Z$-axis Lüders measurement use the same fixed rank-one readout projector $F$. Their strengths $\eta,\xi\in[0,1]$ and post-measurement unitaries $U,V$ may differ, with each unitary used on both branches of its realization. If the two realizations give the same conditional mean on each branch for the calibrated $+X$ and $+Y$ preparations, then their joint probabilities agree for every input $(I+xX+yY)/2$ with $x^2+y^2\le1$ and every pair of outcome labels $b,c\in\{+1,-1\}$.
 :::
 
 When all four means vanish, both $\eta=0$ and $\eta=1$ give probability $1/4$ to each joint outcome for every equatorial input. With a $+Z$ preparation, the first positive outcome has [probability $(1+\eta)/2$](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal), which separates the two strengths.

@@ -286,12 +286,13 @@ $$
 对赤道输入 $\rho=(I+xX+yY)/2$，第一步的每个结果 $b$ 都有概率 $1/2$。施加 $U$ 以前，分支的归一化 Bloch 向量是 $(\sqrt{1-\eta^2}\,x,\sqrt{1-\eta^2}\,y,b\eta)$。将 $F$ 拉回成 $U^*FU=(I+\vv{n}\cdot\vv{\sigma})/2$，得到 $A_j=\sqrt{1-\eta^2}\,n_j$ 和 $d_X=d_Y=\eta n_z$。因此 $t=\eta^2$ 与 $w=n_z^2$ 满足 $tw=s^2$ 和 $(1-t)(1-w)=r^2$。两个单位向量 $(\sqrt t,\sqrt{1-t})$ 与 $(\sqrt w,\sqrt{1-w})$ 的内积给出 $r+s\le1$。反过来，交换 $t$ 与 $w$ 会保留这两个乘积。两数之和为 $1+s^2-r^2$，所以它们是同一个二次方程的两根。当 $r+s\le1$ 时，判别式 $D$ 非负，且两根都在 $[0,1]$ 内。任选一个根作 $t$，用另一个根确定 $n_z^2$，并按 $A$ 与 $d$ 恢复带符号的坐标。若 $\eta=0$，取轴的平面坐标为 $A$，并取 $n_z=\pm\sqrt{w}$。若 $\eta=1$，取 $n_z=d$，平面坐标取任意长度为 $\sqrt{1-d^2}$ 的向量。每个单位轴对应一个秩一投影。取一个将该投影共轭成 $F$ 的幺正算符，两个分支都使用它。完整证明由 Lean 内核检查。
 :::
 
-::: {.theorem #thm-luders-equatorial-indistinguishability title="全部赤道制备的序贯概率" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
-若模型实现上述均值表，对任意 $x^2+y^2\le1$ 的赤道输入 $(I+xX+yY)/2$，同一个仪器与读出给出联合概率
+对校准表的一个实现，记 $U^*FU$ 的 Bloch 轴为 $\vv{n}$。将 $+X$ 与 $+Y$ 制备代入[拉回读出轴的联合概率律](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law)，得到 $A_j=\sqrt{1-\eta^2}\,n_j$ 和 $d=d_X=d_Y=\eta n_z$。将这些系数代回联合概率律，对任意满足 $x^2+y^2\le1$ 的输入 $(I+xX+yY)/2$，得到
 $$
 p(b,c\mid x,y)=\frac{1+c(A_X x+A_Y y+b d)}4.
 $$
-因此，两个实现若在 $+X$ 和 $+Y$ 上给出相同的均值表，它们在整个赤道圆盘上给出相同的联合概率。
+
+::: {.theorem #thm-luders-equatorial-indistinguishability title="全部赤道制备的序贯概率" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
+考虑沿 $Z$ 轴的二元 Lüders 测量的两个实现，第二步使用同一个固定的秩一读出投影 $F$。两个实现的强度 $\eta,\xi\in[0,1]$ 和测量后的幺正算符 $U,V$ 可以不同，每个实现的两个分支共用该实现的幺正算符。若两个实现对校准制备 $+X$ 与 $+Y$ 的每个分支都给出相同的条件均值，则对每个满足 $x^2+y^2\le1$ 的输入 $(I+xX+yY)/2$ 和每对结果标签 $b,c\in\{+1,-1\}$，两个实现给出的联合概率相等。
 :::
 
 例如，四个均值全为零时，$\eta=0$ 与 $\eta=1$ 都使每个赤道输入的四项联合概率各为 $1/4$。换用 $+Z$ 制备，第一步的[正结果概率](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal)为 $(1+\eta)/2$，可以直接区分这两个强度。
