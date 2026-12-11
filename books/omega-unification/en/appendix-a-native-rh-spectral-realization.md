@@ -848,6 +848,54 @@ $$
 $$
 on the comparable branch and to one on the thin branch. For the comparable branch use tangent coordinates $(z,p,q)$ along $(e_1+e_2)/\sqrt2,(e_1-e_2)/\sqrt2,e_3$. Their first axis is the limiting endpoint chord up to sign. The first-order height equation becomes $A p^2+C q^2=Bzp$, with $A=3\log3-2\log2$, $B=5\log2-3\log3$ and $C=13\log2/2-3\log3$. Since $2C>A$, one has $A p^2+C q^2\ge A|p|\sqrt{p^2+q^2}$. If $p=0$ the equation forces $q=0$. Otherwise $|z|/\sqrt{p^2+q^2}\ge A/B$. Equality occurs at the simple null direction $q=0$, $p/z=B/A$. The exact height energy on the first-height-zero sphere, multiplied by $\ell$, converges uniformly to the negative of this quadratic form. The simple sign change along the circle $q=0$ gives exact nearby common axes. This proves the sharp limit. On the thin branch every limiting common axis is along its endpoint chord by $B_{\rm thin}$, and existence of common profiles was proved above. In both cases the terminal height is the endpoint chord length times the absolute projection onto its direction, so the two endpoints cannot both remain on the waist.
 
+### Sharp finite prime-phase readout of the repaired four-station routes
+
+Compare the spectral route and its exact native clock repair on either of the two symmetric RH schedules. Register their signed departure chord and choose the same sign of the oriented volume. Allow independent rotations of the frames about that chord. For a closed Spin lift $(w,\mathbf v)$ put $U=w\mathbf v$. At each selected positive critical-line ordinate, use the signs of the first twelve prime phase cosines to choose the two-beat gate row $b_j$. Its inversion-odd half-trace is $2b_j\cdot U$. The following collision radii give the smallest equal absolute error allowance permitting the two routes to produce a common report.
+
+Write $d=\bigl||U_3|-|U'_3|\bigr|$ for the axial magnitude gap and $g=\bigl|\|U_\perp\|-\|U'_\perp\|\bigr|$ for the transverse radius gap. The seven actual ordinate indices $5,12,18,19,13,22,142$ attain the entire finite row envelope. Up to row signs they supply all four diagonal rows $(1,\pm1,\pm1)$ and the three rows $2e_i$. Every possible other row has entries of magnitude at most one or is a doubled coordinate row. Thus the half-gap between the two ideal odd panels at a fixed roll pair is
+$$
+\max\{2|x|,2|y|,2d,\ |x|+|y|+d\},
+$$
+where $(x,y)$ is the transverse vector difference. Its length can equal $g$ by aligning the transverse vectors along any chosen direction. Longer differences cannot improve the maximum since radial contraction decreases every transverse term. For $g\le d$, choose $(g,0)$ to attain radius $2d$. For $0\le d\le g$, choose $x\ge y\ge0$ and $x^2+y^2=g^2$. As $x$ increases from $g/\sqrt2$ to $g$, the term $2x$ increases and $x+y+d$ decreases. They meet at $x-y=d$, giving the exact radius
+$$
+d+\sqrt{2g^2-d^2}.
+$$
+The raw forward and inverse panel has the same leading radius on both schedules. Its even part changes by $O(e)$ times the size of the optimally rolled vector difference, by expanding $4\operatorname{Re}(q u_j)\operatorname{Re}(q v_j)$ at the identity with $w=\sqrt{1-|\mathbf v|^2}$. The odd terms give the lower bound. The exact finite row replay checks the seven indices with Arb and enumerates the entire two-beat family.
+
+On the comparable branch let $s$ be the squared tangent scale, $a$ an outer time and $\ell=\log(1/a)$. The gaps are
+$$
+d\sim D\,s/\ell,\qquad g\sim G\,s/\ell,
+\quad D=\frac{9\sqrt2}{16}\log2,\qquad
+G=\sqrt2\left(\frac{49}{16}\log2-\frac32\log3\right).
+$$
+Indeed the four-station volume gives $D$ by the clock-scaling correction of the axial magnitude. For the transverse term, let $C$ be the Gram matrix of three imaginary increments in the departure tangent chart. With $b=(1,-1,1)^{\mathsf T}$, the squared norm of their quadratic Spin vector is $b^{\mathsf T}\operatorname{adj}(C)b/16$. In scale $s$, the native matrix tends to $\operatorname{diag}(2,4,2)$, with error $O(s)$, and the spectral perturbation at order $1/\ell$ is the increment difference in the fixed-height proof. The squared total radius difference is
+$$
+\left(\tfrac{39}{4}\log2-\tfrac92\log3\right)s^2/\ell+o(s^2/\ell).
+$$
+Subtract the squared axial difference $(9\log2/16)s^2/\ell+o(s^2/\ell)$ and divide by the sum of the transverse radii, asymptotic to $3s/\sqrt2$. This gives $G$. Higher-degree terms in the Spin expansion are $o(s/\ell)$ in the vector, and the factor $w$ contributes only higher-order terms. The replay checks the adjugate derivative symbolically. Since $G-D=\sqrt2\log(32/27)/2>0$, the full panel radius is asymptotic to $(D+\sqrt{2G^2-D^2})s/\ell$.
+
+For the cubic-middle schedule, write $e=1-K(T)/M$. The spectral and repaired axial magnitudes are both asymptotic to $e^2/16$. Their ratio is governed by the same volume calculation as on the comparable branch. The normalized increment Gram determinant differs from one by $O(\ell^{-2}+e)$, uniformly in the ratios, and the repaired clock scale is $1-\log2/\ell+o(1/\ell)$. Thus
+$$
+d\sim\frac{3\log2}{32}\frac{e^2}{\ell}.
+$$
+The total rotation angle gap is asymptotic to $T\log2/(4M)$. Both Spin vectors have length of order $e$ and axial magnitude $O(e^2)$, so the transverse radius gap satisfies $g\sim T\log2/(8M)$. Since $d=o(g)$, the full panel radius is asymptotic to $\sqrt2\,T\log2/(8M)$. The two transverse readings at indices $13,22$ attain this leading value. The axial reading at $142$ retains the smaller signed discrepancy. The statements use the prescribed inverse-Gauss images of minor normal arcs, for which the body transport is exactly the normal transport. [Finite prime-phase readout and gate conventions](appendix-g-matched-clock-prime-readouts.md)
+
+### Shortest attaining prefix and registration stability
+
+Both schedules have $g>d>0$ at sufficiently small spans. The doubled axial row is therefore inactive in the full odd radius. The six rows at indices $5,12,13,18,19,22$ already attain it. The replay checks that every earlier row has first coordinate of magnitude at most one. An aligned transverse difference $(g,0)$ then bounds the radius of any earlier prefix by $g+d$. All four diagonal rows have appeared by index $19$, so prefixes $19$ through $21$ attain $g+d$. This proves that $22$ is the first attaining prefix both exactly for the odd panel and at leading order for the paired raw traces on either schedule.
+
+Among subsets of the finite row family, the six types are necessary for exact odd attainment when $0<d<g$. With one doubled transverse row omitted, align the transverse difference along its coordinate to obtain radius at most $g+d$. If a diagonal row is omitted, choose the transverse signs so that this row gives the unique diagonal maximum at an optimum with $x-y=d$ and $x\ge y>0$. Move toward $x=y$ along the same circle. This strictly decreases the doubled-coordinate maximum, and all retained diagonal values were strictly below the original optimum. On the thin schedule, the two doubled transverse rows suffice at leading order. One row always permits a transverse orientation perpendicular to its transverse projection, leaving a radius at most $2d=o(g)$.
+
+If the instruments can tilt their measured departure axes by at most $\eta$, the full odd radius changes by at most a constant times $e\eta$, since the row norms are bounded and each weighted Spin vector is $O(e)$. Tilts of $o(1/\ell)$ therefore preserve the registered leading radii. Even with arbitrary independent rotations of the frames, the full odd radius is
+$$
+\sqrt2\,\bigl||U|-|U'|\bigr|.
+$$
+Indeed, at a difference vector $v$ the full envelope $L$ bounds both $2\|v\|_\infty$ and $\|v\|_1$, so $\|v\|_2^2\le L^2/2$. The two vectors can be aligned with each other along a coordinate-plane diagonal, attaining the bound. The norm gap is strictly positive on both schedules, by the total squared radius difference on the comparable branch and the rotation-angle difference on the thin branch.
+
+For comparable legs the transition occurs when $\eta\ell$ is of order one. If $\eta\ell\to t\ge0$, set $J=G+D/3$ and $\Delta=3t/\sqrt2$. In units of $s/\ell$, the signed axial gap ranges over $[D-\Delta,D+\Delta]$. Indeed each base transverse radius is asymptotic to $3s/(2\sqrt2)$, so its axial projection changes by at most that radius times $\eta$ to first order. All these changes are attained by tilting in a meridian. The signed transverse radius gap is $J-z/3$ at a signed axial gap $z$, since each base axial to transverse ratio tends to $1/3$. Apply the exact registered envelope to $(d,g)=(|z|,|J-z/3|)$ and minimize over the interval.
+
+For $t\ge 3\log2/8$ this minimum is the vanishing-tilt plateau $\sqrt2 J$. Below the threshold, evaluate the envelope at $z=D-\Delta$ and $z=\min(D+\Delta,3J/4)$ and take the smaller value. For $z<0$ the envelope is at least $\sqrt2(J-z/3)$. On $[0,3J/4]$ it is $z+\sqrt{2(J-z/3)^2-z^2}$, strictly concave in the interior, with endpoint values $\sqrt2 J$ and $3J/2$. For $z\ge3J/4$ it is $2z$. Thus every strictly smaller tilt budget leaves a leading radius above $\sqrt2 J$. With arbitrary independent rotations, the comparable leading constant is $3J/\sqrt5$, since the unit direction has axial and transverse magnitudes $1/\sqrt{10}$ and $3/\sqrt{10}$ to leading order. On the thin schedule the registered and freely rotated radii have the same leading value for all tilt budgets.
+
 ## Exact common-randomness native realization of the short RH Gram orbit
 
 `ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
