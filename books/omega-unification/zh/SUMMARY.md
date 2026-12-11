@@ -208,6 +208,7 @@
     - [严格锐角原始门的时钟等价与内禀标架](appendix-a-native-strict-acute-clock-equivalence.md)
       - [物理重叠纤维折叠与条件性](appendix-a-native-overlap-fold-geometry.md)
       - [完整 RH 谱 Gram 数据与原生实现](appendix-a-native-rh-spectral-realization.md)
+        - [RH 四站路径的轴向 Spin 交叉](appendix-a-native-rh-axial-crossover.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
       - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)
