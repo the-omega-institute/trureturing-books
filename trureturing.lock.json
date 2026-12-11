@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3d9eb13b31e4277e3c0821e6d43b516a5846ca6a",
-  "pinned_at": "2026-12-11T11:12:15Z",
+  "commit": "a2855c93928f513f6c1b5d9c39a27e11acf5963f",
+  "pinned_at": "2026-12-11T12:24:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2402,9 +2402,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureOuterCurvatureLimit.pure_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:3238e1cf0e9ba0b4b0b170cb01e55b25fc729b2f72ee1900b83263b199358baf",
+      "statement_id": "sha256:2fe4cee302c60f02e4092d6f504fe6fd18593ad3a26cb0964549d12d2b102aa0",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeakAnchorCurvatureLimit.weak_anchor_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:e8ad9338527f8a6810db67d57cf2119d280489003c68002ae9d9585f3e5cd85b",
+      "line": 754,
+      "signature": "theorem weak_anchor_curvature_limit : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit",
@@ -42424,8 +42437,8 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.amplitude_damping_chord_iff",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 387,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 388,
       "signature": "theorem amplitude_damping_chord_iff (a d c t D : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c) : (∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ pairAverageExcitation r s ≤ (1 - c) / 2 ∧ axialHalfChord r s = t ∧ traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = D) ↔ 0 ≤ d ∧ d ^ 2 + c ^ 2 ≤ 1 ∧ 0 ≤ t ∧ t ≤ axialLimit d c ∧ D = chordOutput a d t",
       "axioms": [
         "Classical.choice",
@@ -42437,8 +42450,8 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.amplitude_damping_distance_interval",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 518,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 520,
       "signature": "theorem amplitude_damping_distance_interval (a d c D : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hc : 0 ≤ c) : ((∃ r s : DensityState (Fin 2), traceDistance r s = d ∧ pairAverageExcitation r s ≤ (1 - c) / 2 ∧ traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = D) ↔ 0 ≤ d ∧ d ^ 2 + c ^ 2 ≤ 1 ∧ chordOutput a d (axialLimit d c) ≤ D ∧ D ≤ Real.sqrt a * d) ∧ (0 < a → a < 1 → ∀ r s : DensityState (Fin 2), traceDistance r s = d → pairAverageExcitation r s ≤ (1 - c) / 2 → let out",
       "axioms": [
         "Classical.choice",
@@ -42450,8 +42463,8 @@
       "module": "D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingDistanceInterval",
       "name": "D5.S3.QuantumChannels.ContractionGeometry.AmplitudeDampingDistanceInterval.traceDistance_dampedState",
       "kind": "theorem",
-      "statement_id": "sha256:6aedf6f3ef2e812173b75a03e7965c6d69de6ae5716f6053acb846e95e39f7cc",
-      "line": 363,
+      "statement_id": "sha256:0e2cc2173060ea98f06cd5a93a3740520d70dccd616e455affb25e2b61c37bd4",
+      "line": 364,
       "signature": "theorem traceDistance_dampedState (a : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (r s : DensityState (Fin 2)) : traceDistance (dampedState a ha0 ha1 r) (dampedState a ha0 ha1 s) = chordOutput a (traceDistance r s) (axialHalfChord r s)",
       "axioms": [
         "Classical.choice",
