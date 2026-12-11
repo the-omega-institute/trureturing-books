@@ -745,3 +745,105 @@ Independent exact source replays at 112-bit outward Arb precision give the follo
 | $1/4\le s\le1/2$ | 340 | 32 | 368 | 0 |
 
 In the first cover 57 linear leaves pass the single-interval derivative bound and 37 use the partitioned mean. In the outer cover the respective counts are 272 and 68. Independent comparisons of all accepted lower endpoints give $G/s>12/100000$ on the first cover's linear leaves and $G/s^2>49/1000$ on its quadratic leaves. In the outer cover all accepted normalized bounds exceed $3/10000$ and the quadratic bounds exceed $0.05228$. Thus the combined strict right-join guard has 434 linear and 34 quadratic positive leaves, 432 regularity exclusions and zero unresolved leaves in addition to the analytic common-height case. Replays `native-global-high-contrast-corner-extended.py 1/4 1/1000` and `native-global-high-contrast-corner-outer.py` verify the two domains and their shared boundary $s=1/4$. This proves strict actual length separation for the half-unit high-contrast rectangle and its reversed image, despite exact additive-log equality.
+
+## Exact algebraic fibres of the native overlap observations
+
+`ARGUED` Fix the ordered strict overlaps $0<p,q<1$ and impose the direct overlap $d=pq$ on the canonical global native family with vertices
+$$
+U=(w,x,y,z),\qquad V=(w,z,x,y),\qquad W=(w,y,-z,-x).
+$$
+Every ordered pair has exactly two canonical preparations with $yz>0$, counted modulo separate changes of the scalar sign and the overall imaginary sign. There are zero, one or two additional preparations with $yz<0$. The negative-product branch has an exact realizability boundary in the overlap plane. These multiplicities concern the unit-normal preparation. Strict actual-arc regularity and the comparison of actual lengths can then be tested for the 24 projective scalar mounts.
+
+### Inverse products and root counts
+
+Put
+$$
+\alpha=\frac{p(1-q)}2,\qquad \beta=\frac{q(1-p)}2,\qquad c=\frac{p+q}2,\qquad t=yz.
+$$
+The dot-product identities $p-d=2z(x+y)$, $q-d=2y(z-x)$ and $p+q=2(w^2+yz)$ give
+$$
+xy=t-\beta,\qquad xz=\alpha-t,\qquad yz=t,\qquad w^2=c-t.
+$$
+Both $y$ and $z$ are nonzero since $\alpha,\beta>0$. For $p\ne q$ one has $\alpha\ne\beta$, so $x$ is nonzero as well. The inverse squares are therefore
+$$
+x^2=\frac{(t-\beta)(\alpha-t)}t,\qquad y^2=\frac{t(t-\beta)}{\alpha-t},\qquad z^2=\frac{t(\alpha-t)}{t-\beta}.
+$$
+They are strictly positive exactly when $t<0$ or $\min(\alpha,\beta)<t<\max(\alpha,\beta)$. The remaining square $w^2=c-t$ is positive on both ranges since $c>\max(\alpha,\beta)$. Choose $w>0$ and $y>0$, then reconstruct $x=(t-\beta)/y$, $z=t/y$. This fixes all signs, including the product signs, and the squared-length condition becomes
+$$
+S(t)=c-t+\frac{(t-\beta)(\alpha-t)}t+\frac{t(t-\beta)}{\alpha-t}+\frac{t(\alpha-t)}{t-\beta}=1.
+$$
+Conversely every root on either strict range gives real unit vertices by these formulas, and substituting their products recovers $p,q,pq$. Changing the scalar sign or negating the entire imaginary vector gives the other signed preparations. Both transformations preserve dot products and permute the 24 scalar mounts up to overall sign of the mount, which preserves actual metric lengths and regularity. Clearing the three nonzero denominators gives a quartic in $t$.
+
+Write $a=\max(\alpha,\beta)$ and $b=\min(\alpha,\beta)$. Interchanging $\alpha,\beta$ exchanges the two fractions for $y^2,z^2$ and preserves $S$. On $b<t<a$,
+$$
+S_+(t)=c+a+b-4t-\frac{ab}t+\frac{a(a-b)}{a-t}+\frac{b(a-b)}{t-b},
+$$
+$$
+S_+''(t)=-\frac{2ab}{t^3}+\frac{2a(a-b)}{(a-t)^3}+\frac{2b(a-b)}{(t-b)^3}>0.
+$$
+For strict positivity, $(t-b)/t<(a-b)/a<1$, whose cube is also less than $(a-b)/a$. Thus the last positive term alone strictly exceeds the absolute value of the negative term. Both open endpoints of $S_+$ diverge to $+\infty$. Moreover
+$$
+S_+\bigl((a+b)/2\bigr)=c+\frac{a^2+b^2}{a+b}\le c+a<1.
+$$
+For example if $p\ge q$ then $a=\alpha$ and $c+a=p+q(1-p)/2<1$. The exchanged case follows identically. Consequently strict convexity gives exactly two positive-product roots, one on each side of the unique minimum. Each is simple. This establishes realizability of every strict unequal ordered overlap pair through the positive-product branch.
+
+For $t=-r<0$,
+$$
+S_-(r)=c+a+b+4r+\frac{ab}{r}+\frac{(a-b)^2r}{(r+a)(r+b)},
+$$
+$$
+S_-''(r)=\frac{2ab}{r^3}+2(a-b)\left(\frac{a}{(r+a)^3}-\frac{b}{(r+b)^3}\right)>0.
+$$
+Here $b(a-b)/(r+b)^3<ab/r^3$, and the other term is nonnegative. Both $r\downarrow0$ and $r\to\infty$ give divergence to $+\infty$. The unique minimum therefore yields zero, one tangential, or two simple negative-product roots when its value is respectively greater than, equal to, or less than one.
+
+### Equal-overlap degeneration
+
+For $p=q=P$ one has $\alpha=\beta=a=P(1-P)/2$, $c=P$. When $t<0$ the preceding inverse remains valid, giving $y^2=z^2=r=-t$, hence $y+z=0$ for the representative $y>0$. Now
+$$
+S_-(r)=P+2a+4r+a^2/r.
+$$
+Its unique minimum is $P+6a=4P-3P^2$ at $r=a/2$. Thus there are two negative-product roots if $P<1/3$, exactly one if $P=1/3$, and none if $P>1/3$. The equation is quadratic after multiplication by $r$. This is the earlier equal-leg $y+z=0$ family.
+
+For $t>0$, if $x\ne0$ the condition $xy+xz=x(y+z)=\alpha-\beta=0$ forces $y+z=0$, contrary to $yz>0$. Hence $x=0$ and $t=a$. The remaining equations are
+$$
+w^2=P(1+P)/2,\qquad y^2+z^2=(1-P)(2+P)/2,\qquad yz=P(1-P)/2.
+$$
+The discriminant for $y^2,z^2$ is $(1-P)^2[(2+P)^2/4-P^2]>0$. Both roots are positive and their two assignments give exactly two preparations under the stipulated sign quotient. This is precisely the previously certified equal-leg $x=0$ family. Together the two product descriptions recover the two earlier equal-overlap branches, including the threshold $P=1/3$.
+
+### Exact negative-product realizability boundary
+
+Use the positive overlap odds $u=p/(1-p)$, $v=q/(1-q)$ and $\Pi=(1-p)(1-q)=1/[(1+u)(1+v)]$. Then $\alpha=\Pi u/2$, $\beta=\Pi v/2$ and $c+\alpha+\beta=1-\Pi$. Setting $r=\Pi X_0/2$ changes $S_-(r)=1$ into
+$$
+F_{u,v}(X_0)=4X_0+\frac{uv}{X_0}+\frac{(u-v)^2X_0}{(X_0+u)(X_0+v)}=2,\qquad X_0>0.
+$$
+Strict convexity and divergence at both endpoints give a unique minimizer with minimum $m(u,v)>0$. The scale identity $F_{\lambda u,\lambda v}(\lambda X_0)=\lambda F_{u,v}(X_0)$ for $\lambda>0$ implies $m(\lambda u,\lambda v)=\lambda m(u,v)$. Along every ray in the positive odds plane the negative branch exists exactly up to the radial threshold $\lambda=2/m(u,v)$. It gives two simple roots for smaller scales, one tangential root at this threshold and no roots beyond it. The threshold is the exact coalescence of the two negative-product overlap preimages.
+
+For fixed $K=uv>0$ let $U_0=u+v\ge2\sqrt K$. The last term of $F$ is $(U_0^2-4K)X_0/(X_0^2+U_0X_0+K)$. Its derivative in $U_0$ is
+$$
+\frac{X_0[2U_0(X_0^2+K)+(U_0^2+4K)X_0]}{(X_0^2+U_0X_0+K)^2}>0.
+$$
+The minimum strictly increases with $U_0$ at fixed $K$: apply the pointwise strict inequality to the minimizer for the larger sum. The minimum varies continuously, since the lower bound $4X_0+K/X_0$ makes all minimizers in a locally bounded interval of sums lie in a common compact subinterval of $(0,\infty)$. At $U_0=2\sqrt K$ the last term vanishes and the minimum is $4\sqrt K$. For $K<1/4$ there is exactly one imbalance threshold $U_0^*(K)>2\sqrt K$ with $m=2$. To see that the threshold is finite, $F\le2$ would require $K/2\le X_0\le1/2$. On this compact interval the last term tends uniformly to infinity as $U_0\to\infty$. Thus the negative branch has two roots below $U_0^*(K)$, one at it and none above it. For $K=1/4$ the only feasible sum is the balanced $U_0=1$, corresponding to $p=q=1/3$. For $K>1/4$ there are no negative-product roots. In particular a strict unequal pair in the negative-product branch necessarily satisfies $uv<1/4$, equivalently
+$$
+p+q+3pq<1.
+$$
+The fibre multiplicity therefore changes exactly at the convex negative-branch minimum, while every ordered pair retains its two positive-product preparations.
+
+### Direct two-parameter charts for the fibres
+
+The odds formulas permit direct charts without a quartic inversion. In the negative-product branch choose $k=u/v>0$ and $R=X_0/v>0$, and define
+$$
+H_-(k,R)=4R+\frac{k}{R}+\frac{(k-1)^2R}{(R+k)(R+1)}.
+$$
+The exact preparation is obtained by setting $v=2/H_-$, $u=kv$, $X_0=Rv$, $p=u/(1+u)$, $q=v/(1+v)$ and $r=\Pi X_0/2$. Every $k,R>0$ is valid and every negative-product preparation occurs in this chart.
+
+For the positive branch assume $p\ge q$, so $\alpha\ge\beta$ and $k=u/v\ge1$. The reverse overlap order is supplied by the established path reversal. Let $0<\theta<1$, $T_0=1+(k-1)\theta$ and
+$$
+H_+(k,\theta)=-4T_0-\frac{k}{T_0}+\frac{k}{1-\theta}+\frac1\theta.
+$$
+For $H_+>0$ set $v=2/H_+$, $u=kv$, $t=\Pi vT_0/2$. For $k>1$, the unit equation becomes $vH_+=2$ by substituting $t=\beta+(\alpha-\beta)\theta$. The inverse squares take the stable form
+$$
+x^2=\frac{(\alpha-\beta)^2\theta(1-\theta)}t,\qquad y^2=\frac{t\theta}{1-\theta},\qquad z^2=\frac{t(1-\theta)}\theta,\qquad w^2=c-t.
+$$
+The same chart continues at $k=1$ with $x=0$, $H_+(1,\theta)=1/[\theta(1-\theta)]-5$ and the equal-leg norm formula just proved. Since $H_+>0$, both $u,v$ are positive. Every positive-product preparation with the ordered overlap assumption occurs in this chart, including both equal-leg assignments. Unit norm gives $\theta\in[\beta/(1+\beta),1/(1+\beta)]$, using $y^2,z^2\le1$ and $t\ge\beta$. On a guard $p,q\in[\delta,1-\delta]$ one has $\beta\ge\delta^2/2$, bounding these denominators uniformly away from zero. In the negative chart $4X_0+uv/X_0\le2$ gives $uv/2\le X_0\le1/2$, so $u/2\le R\le1/(2v)$. These direct charts provide uniformly bounded parameter domains on strict compact overlap guards, with the positive chart also covering the equal-overlap degeneration.
+
+The original symbolic replay `native-global-overlap-fibre.py` and the independent extension `native-global-overlap-fibre-independent-audit/check.py` both exit successfully using exact SymPy identities. They verify the inverse product formulas, branch expressions and derivatives, quartic degree, universal positive-branch midpoint, equal-leg threshold, odds transformations, homogeneity, imbalance derivative and direct charts. The inequalities, root counts and domain coverage follow from the strict convexity and explicit bounds proved above.
