@@ -776,6 +776,8 @@ $$
 
 For any listed term of scale $\varepsilon$, the condition $H\varepsilon\to\infty$ suffices to retain its coefficient and all preceding coefficients in both deficits. An eventual bound $H\ell^3L^2\ge c_0>0$ retains an absolute-order $O(\ell^3L^2)$ remainder in both, with constant $c(1+c_0^{-1})$ for the fixed lower bound $c_0$. Indeed, each term scale and the remainder scale are eventually bounded by a constant times $\sqrt\ell$. In each regime the corresponding scale times $H$ is bounded below, so $\ell\gtrsim H^{-2}$ along that path and the reference term is $O(H^4/A)=o(H^{-1})$. Under the remainder condition, $H^{-1}$ can be of the same order as $\ell^3L^2$. The half trace-norm deficits and their terms are halved.
 
+The [ultrafine-spacing analysis](appendix-h-cauchy-ultrafine-contrast.md#sec-ou-order-two-ultrafine-contrast) resolves the separate regime $A\ell\to0$, where both normalized states contribute to the trace-norm disturbance.
+
 At large spacing the calculation turns to the trace norm across the boundary between neighboring cells. The following self-adjoint dilation identity reduces a pair of adjoint crossing blocks to the trace norm of one block.
 
 ::: {.theorem #thm-ou-trace-class-dilation title="Trace norm of a self-adjoint dilation" lean="D5/S3/Quantum/Analysis/TraceClass/Dilation.traceClass_dilation"}
