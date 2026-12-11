@@ -182,3 +182,113 @@ $$
  \frac L{c_{\rm light}}\sqrt{\zeta^{-2}-1}-S(\zeta)=\frac{r A_0 A_1}{c_{\rm light}}J_\zeta(A_1^{-1})\epsilon^2+O(\epsilon^3)>0.
 $$
 The same spatial registration and the coordinate-time difference identity give the sharp maximum coordinate-clock mismatch in this schedule as $\zeta r A_0(A_1-1)\epsilon^2/c_{\rm light}+O(\epsilon^3)$. Thus the actual pair and triple admit exact signed terminal geometry, scalar-prefix conjugacy with continuous varying observer, common normal-reset total and common proper-time history after suitable positive speed scheduling. The coordinate-time totals also agree, while their intermediate coordinate histories remain separated by the explicit amount above. The proper-time deficit formula here concerns the constructed one-parameter schedules.
+
+### Global proper-duration optimum at fixed common arrival time {#ou-induced-free-observer-optimal-clock}
+
+`ARGUED` Consider the preceding equal-length scheduling problem with prescribed arclength map $f$ and derivative $q=f'>0$, bounded above and away from zero for each fixed route. Fix the common coordinate elapsed duration $T>L/c_{\rm light}$. Write $z=c_{\rm light}d\tau/du$, $B=\sqrt{z^2+1}$ and $A=\sqrt{z^2+q^2}$. The optimal common proper duration is the maximum of $c_{\rm light}^{-1}\int_0^Lz\,du$ subject to $\int A\,du=\int B\,du=c_{\rm light}T$. If $q=1$ almost everywhere, constant $z$ attains the ordinary constant-speed bound. Otherwise, there are unique positive multipliers $\lambda,\mu$ with $\lambda+\mu>1$, and the unique optimal positive $z(u)$ is determined pointwise by
+$$
+ 1=\frac{\lambda z}{\sqrt{z^2+1}}+\frac{\mu z}{\sqrt{z^2+q(u)^2}},
+$$
+where the multipliers are set by the two elapsed-time integrals.
+
+For proof define the dual scalar
+$$
+ H(\lambda,\mu;q)=\sup_{z\ge0}[z-\lambda\sqrt{z^2+1}-\mu\sqrt{z^2+q^2}],
+ \qquad D=(\lambda+\mu)c_{\rm light}T+\int_0^L H(\lambda,\mu;q(u))du.
+$$
+For nonnegative multipliers of sum greater than one, strict concavity gives a unique positive maximizer, as the derivative at zero is one and its limit at infinity is $1-\lambda-\mu<0$. The derivative equation is the displayed one, and the maximizer depends smoothly on $q>0$ and the multipliers while their sum stays above one. The dual $D$ is an upper bound for $\int z$ for every feasible schedule. At sum one its continuous extension has $H=0$, since the supremum is approached as $z\to\infty$. Uniform continuity there for bounded $q$ follows by evaluating the expression at $z=(\lambda+\mu-1)^{-1/2}$, giving a lower bound of order $-\sqrt{\lambda+\mu-1}$, while the upper bound is zero. Evaluating at $z=0$ gives $D\ge(\lambda+\mu)(c_{\rm light}T-L)$, which tends to infinity. A single-route constant-speed dual choice with $\mu=0$ gives $D=\sqrt{(c_{\rm light}T)^2-L^2}<c_{\rm light}T$, so the minimum is attained with sum strictly greater than one.
+
+The envelope derivatives at this minimum are $\partial_\lambda D=c_{\rm light}T-\int B$ and $\partial_\mu D=c_{\rm light}T-\int A$. A minimum with $\mu=0$ would force $z$ constant and $\int B=c_{\rm light}T$. Strict Jensen inequality in the nonconstant $q$, whose average is one, would give $\int A>c_{\rm light}T$. Then the right derivative in $\mu$ is negative, contradicting the minimum. With $\lambda=0$ the optimizer is proportional to $q$, and the symmetric argument gives $\int B>c_{\rm light}T$. Thus both multipliers are positive and both constraints hold exactly. Pointwise attainment of $H$ proves equality of the dual bound and feasible objective. Its strict concavity in $z$ proves uniqueness of the optimal schedule up to null sets. If two multiplier pairs gave the same optimum, subtracting their derivative equations would give a constant ratio $A/B$ unless the pairs were identical. The equal integrals would force that ratio to be one, and hence $q=1$ almost everywhere. This proves uniqueness of the multipliers in the nonconstant case. The optimal proper schedule is positive and piecewise smooth for piecewise smooth positive $q$.
+
+When the registration is only forced after an initial zero-angle plateau, the linear arclength correspondence on that plateau is optimal as well. For fixed multipliers the function $H$ is concave in $q$ by partial maximization of the jointly concave integrand in $(z,q)$. Averaging the plateau derivative $q$ at its fixed endpoints therefore increases its contribution to $D$ by Jensen. More directly, use the optimal multipliers of the linear plateau schedule to bound every alternative registration. Its dual objective is no larger for an alternative schedule, by the same inequality, and equality is attained by the linear one. Since both multipliers are positive, strict concavity of $H$ on $q>0$ follows from strict concavity in $z$ when the two maximizing $z$ values differ, and from strict concavity of $-\mu\sqrt{z^2+q^2}$ in $q$ at positive $z$ when they agree. Thus the plateau derivative must be constant almost everywhere to achieve the same optimum.
+
+There is one exact case of the earlier explicit schedule. If $q$ has just two positive values $q_-<1<q_+$, the optimal $z$ is constant on each of their sets. The equality of the two total coordinate times, together with $\int(q-1)=0$, forces $(A-B)/(q-1)$ to take one common value $\zeta$ on both sets. It lies in $(0,1)$ since $z>0$. Using $A^2-B^2=q^2-1$ gives $A+B=(q+1)/\zeta$ there. Integration gives $\zeta=L/(c_{\rm light}T)$. These are precisely the preceding explicit schedule formulas.
+
+For the singular induced branch, the explicit schedule is also optimal to second order even when the forced nonzero correspondence has continuously varying derivative. Fix $0<\zeta<1$ and $T=L/(c_{\rm light}\zeta)$, and use the optimal linear arclength registration on the zero plateau. Put $q_*=1/A_1$ and $\nu_0=\sqrt{1-\zeta^2}$. Choose fixed test multipliers of sum $1/\nu_0$ so that their pointwise derivative equation holds for the explicit schedule values at $q_*$ as well as at $q=1$. At $q=1$ the explicit $z$ satisfies $z/B=z/A=\nu_0$. At $q_*<1$ its $B$ is smaller than $1/\zeta$, whereas $A/q_*$ is larger than $1/\zeta$. Thus $z/B<\nu_0<z/A$, and positive multipliers with the specified sum exist uniquely. Denote them by $\lambda_0,\mu_0$ and compare the pointwise dual optimum to the explicit schedule by
+$$
+ G(q)=H(\lambda_0,\mu_0;q)-[Z(q)-\lambda_0B(q)-\mu_0A(q)]\ge0,
+$$
+where $A,B,Z$ in the brackets are the explicit schedule functions of $q$. This smooth nonnegative gap vanishes at $q=q_*$ and $q=1$, so it is bounded by a constant times the squared distance to either root locally. It remains bounded on bounded nonnegative $q$ ranges by the defining supremum, which extends continuously to $q=0$. Thus $G(q)=O((q-1)^2)$ on the whole bounded range. On the zero plateau $q=q_*+O(\epsilon)$ and its length is $O(\epsilon^2)$, so its gap integral is $O(\epsilon^4)$. On the middle interval the length is $O(\epsilon^3)$, while on the last leg the previously proved bound $\int(q-1)^2du=O(\epsilon^3)$ applies. Hence $\int G\,du=O(\epsilon^3)$. Both exact elapsed integrals of the explicit schedule already equal $c_{\rm light}T$, so its objective differs from this fixed dual upper bound by just $\int G\,du$. The optimum differs from the explicit proper duration by at most $O(\epsilon^3)$.
+
+It follows that the *globally maximal* common proper duration $S_{\max}$ among all positive schedules, even allowing the free initial plateau registration, obeys the sharp deficit at fixed common arrival time
+$$
+ \boxed{\displaystyle \frac L{c_{\rm light}}\sqrt{\zeta^{-2}-1}-S_{\max}
+ =\frac{r A_0 A_1}{c_{\rm light}}J_\zeta(A_1^{-1})\epsilon^2+O(\epsilon^3).}
+$$
+Its leading coefficient is strictly positive. Thus the second-order clock deficit found for the explicit construction is the optimal leading deficit imposed by the intrinsic scalar-angle correspondence itself.
+
+### Globally optimal observer-rate scale with free proper duration {#ou-induced-free-observer-minimax-rate}
+
+`MODEL / ARGUED` Fix the common coordinate arrival time $T=L/(c_{\rm light}\zeta)$ with $0<\zeta<1$ for the actual singular pair and triple. Permit variable positive timelike speed schedules with identical registered proper-time history and allow their common total proper duration to vary. Require exact complete scalar-angle conjugacy and prescribe the endpoint-fixed terminal observer. The sharp optimal peak angular speed per common proper time now satisfies
+$$
+ \boxed{\displaystyle \inf\operatorname*{ess\,sup}_\tau|\omega|
+ \sim\frac{\pi}{2(T-L/c_{\rm light})}
+ \sim\frac{\pi c_{\rm light}}{2r B_1(\zeta^{-1}-1)}\epsilon^{-1}.}
+$$
+The infimum is over the registrations of the free initial zero plateau, observers and all positive schedules satisfying the stated constraints.
+
+For the lower bound use the triple boundary layer $0\le x\le Kb$ after its middle completion, for any fixed $K>0$. The angle of its prefix axis between the two ends tends to $\arctan K$, while the registered pair axis has bounded arclength derivative and changes by $o(1)$ in this interval. Differentiating $Rk_2=k_3$ and integrating the angular-speed inequality therefore requires observer angular variation at least $\arctan K-o(1)$ there. The triple physical length of this interval is $O(Kb)$. Outside it, coordinate travel takes at least $(L-O(Kb))/c_{\rm light}$, and inside it proper time is at most coordinate time. It follows that the peak is at least $(\arctan K-o(1))/(T-L/c_{\rm light}+O(Kb)/c_{\rm light})$. First let $\epsilon$ tend to zero at fixed $K$ and then let $K\to\infty$.
+
+For the upper bound use the linear arclength registration on the initial plateau and the forced scalar map elsewhere, and let $u=\ell_3$. Construct the horizontal observer correspondence by solving the two axis frame equations backward from the prescribed terminal attitude. This gives a continuous observer extending constantly over the zero plateau. Its angular speed per arclength, denoted $m(u)$, is at most $|dk_3/du|+|dk_2/du|$. The analytic boundary-layer estimates give
+$$
+ h_3(x)=\tfrac a4[bE_3-xE_2+O(\epsilon)(b+x)],\qquad
+ h_3'(x)=\tfrac a4[-E_2+O(\epsilon)].
+$$
+Using $|k_3'|=|h_3\times h_3'|/|h_3|^2$ produces the uniform bound $(1+O(\epsilon))b/(b^2+x^2)+O(\epsilon)/(b+x)$ for its normal-angle derivative. The integrated error is $O(\epsilon\log(1/\epsilon))$. The other intervals' axis derivatives and the registered pair derivative are bounded in arclength. The lower angle variation in the preceding paragraph and this integrable bound show $\int_0^L m\,du\to\pi/2$. In particular this variation is concentrated on the shrinking last-leg boundary layer.
+
+Fix $\eta>0$ and set $W=(1+\eta)\pi/[2(T-L/c_{\rm light})]$. In the proper time variable $z=c_{\rm light}d\tau/du$, first use provisional schedules
+$$
+ z_s(u)=\frac{s c_{\rm light}m(u)}{W}+\epsilon,\qquad 1\le s\le1+2\eta.
+$$
+Every subsequent nonnegative addition to $z_s$ preserves the bound $|\omega|\le W$. Write $q=f'(u)$, $A=\sqrt{z^2+q^2}$ and $B=\sqrt{z^2+1}$ as before. The total difference $D(s)=\int(A-B)du$ is $O(\epsilon^3)$ uniformly in this provisional family. To verify this, use $A-B=(q-1)\rho$ with $\rho=(q+1)/(A+B)$ and $\int(q-1)=0$. On the first plateau $q=A_1^{-1}+O(\epsilon)$, $m=0$, and the contribution to $D$ after subtracting $q-1$ is $O(\epsilon^4)$. The middle leg has length $O(\epsilon^3)$ and bounded $q$. On the last leg the earlier derivative estimate gives $|q-1|\le C[b^2/(b^2+x^2)+\epsilon]$. The rate bound gives
+$$
+ z_s\le C\left[\frac{\epsilon b}{b^2+x^2}+\frac{\epsilon^2}{b+x}+\epsilon\right].
+$$
+On $x\le\epsilon^2$, use $0<\rho\le1$ and integrate the bound for $|q-1|$, giving $O(b+\epsilon^3)$. On $x\ge\epsilon^2$, $q$ is bounded away from zero, $|q-1|=O(\epsilon)$, and $1-\rho\le C z_s^2$. The integral of this squared upper bound for $z_s$ on the tail is $O(\epsilon^2)$, giving the same $O(\epsilon^3)$ estimate. Physical arclength and normal-angle integration on the last leg have uniformly bounded positive conversion factors.
+
+We correct the small difference $D(s)$ exactly while adding only $o(\epsilon)$ to the integral of $z_s$. If $D(s)<0$, increase $z_s$ by a constant nonnegative amplitude on the initial plateau. Since $q<1$ there, this increases $D$ strictly and continuously. The plateau has negative $q-1$ mass comparable to $\epsilon^2$. Because its base $z_s=\epsilon$, an amplitude $M\sqrt\epsilon$ with sufficiently large fixed $M$ increases $D$ by at least a chosen fixed multiple of $\epsilon^3$, as follows from the explicit denominators of $\rho$. If $D(s)>0$, increase $z_s$ on the subset of the last leg with $x\ge\epsilon^{3/2}$ and $q>1$. Its positive $q-1$ mass is bounded below by a constant times $\epsilon^2$. Indeed the total positive mass equals the total negative mass and the initial plateau already contributes this order of negative mass, while the discarded early positive mass is at most $O(b+\epsilon^{5/2})=o(\epsilon^2)$ by the bounds above. On that late set the base $z_s=O(\sqrt\epsilon)$, and increasing it by $M\sqrt\epsilon$ decreases each positive $A-B$ by at least $cM^2\epsilon(q-1)$ for some fixed $c>0$ and sufficiently small scale. Thus the decrease can be made to exceed the original $D(s)$. The corrections at each sign are strictly monotone in their amplitude. Choose the unique amplitude giving zero difference by the intermediate value theorem. The resulting amplitude is continuous in $s$, including at a change of sign where it tends to zero. The added integral of $z$ is $O(\sqrt\epsilon L)=o(\epsilon)$. The late correction set is a finite union of intervals for each fixed scale by analyticity of the forced map away from its marked turns. The resulting schedules are positive and piecewise smooth.
+
+It remains to impose the exact value of the common arrival time. For these balanced schedules, their triple coordinate duration satisfies uniformly in $s$
+$$
+ T_3(s)=\frac L{c_{\rm light}}+\frac{s}{W}\int_0^L m(u)du+o(\epsilon).
+$$
+Indeed the difference between $\sqrt{1+z^2}-1$ and $z$ is bounded in absolute value by $\min(1,z)$. Split at last normal angle $\epsilon^{3/2}$, before which the relevant physical length is $o(\epsilon)$, and after which the stated bound gives $z=O(\sqrt\epsilon)$ including the correction. All other intervals contribute only $o(\epsilon)$ to this difference. The corrected schedule varies continuously with $s$ in its elapsed integrals. Since $\int m\to\pi/2$, at $s=1$ the duration is smaller than $T$, and at $s=1+2\eta$ larger, for sufficiently small positive scale. A common arrival time exactly $T$ follows by continuity while $D(s)=0$ is maintained. The shared proper-time parameter $d\tau=z du/c_{\rm light}$ gives positive subluminal speeds on both routes and realizes the observer rate bound $W$. Taking $\eta$ arbitrarily small proves the sharp upper bound. In these schedules the common proper duration tends relatively to $T-L/c_{\rm light}$, with most of the proper-time budget allocated to the fast-changing observer axis layer.
+
+### Joint sharp bound for fixed coordinate and proper durations {#ou-induced-free-observer-joint-clock-rate}
+
+`MODEL / ARGUED` On the same actual induced-geodesic singular branch, now prescribe both the common coordinate arrival time $T=tL/c_{\rm light}$ and the common proper duration $S=\sigma L/c_{\rm light}$. Fix constants
+$$
+ t>1,\qquad t-1<\sigma<\sqrt{t^2-1},\qquad
+ \alpha_* = \frac{t^2-\sigma^2-1}{2(t-\sigma)}\in(0,t-1).
+$$
+Use the forced scalar-angle registration after the initial zero interval, allow positive variable subluminal speeds, and prescribe the endpoint-fixed terminal observer rotation. Exact common proper-time history and both prescribed elapsed totals are realizable for sufficiently small positive $\epsilon$. Moreover the optimal peak observer angular speed per common proper time is
+$$
+ \boxed{\displaystyle \inf\operatorname*{ess\,sup}_\tau|\omega|
+ \sim\frac{\pi c_{\rm light}}{2\alpha_*L}
+ \sim\frac{\pi c_{\rm light}}{2\alpha_*rB_1}\epsilon^{-1}.}
+$$
+This gives the leading tradeoff across the whole fixed interior duration range. As $\sigma\downarrow t-1$, $\alpha_*\uparrow t-1$ and the coefficient tends to the free-duration bound of the preceding theorem. As $\sigma\uparrow\sqrt{t^2-1}$, $\alpha_*$ tends to zero.
+
+For the lower bound use the same last-leg axis transition on $0\le x\le Kb$ with fixed $K$. Denote its triple physical length by $\ell_I=O(Kb)$ and its assigned proper time by $a_I$. The observer must rotate by accumulated angle at least $\arctan K-o(1)$ in this interval. The coordinate time outside it is at most $T-a_I$. Concavity of the timelike proper-time integrand at fixed elapsed time and length gives the bound
+$$
+ S\le a_I+\sqrt{(T-a_I)^2-((L-\ell_I)/c_{\rm light})^2}.
+$$
+The radicand is nonnegative since the outside coordinate time is at least $(L-\ell_I)/c_{\rm light}$. After normalization, every subsequential limit $\alpha$ of $a_I c_{\rm light}/L$ belongs to $[0,t-1]$ and satisfies $\sigma\le\alpha+\sqrt{(t-\alpha)^2-1}$. This last right side is strictly decreasing in $\alpha$ on its interval, and solving its equality with $\sigma$ gives exactly $\alpha_*$. Thus $a_I\le(\alpha_*+o(1))L/c_{\rm light}$. Dividing the required axis variation by this allotted time and letting $K\to\infty$ gives the lower bound.
+
+For the construction use the backward horizontal observer from the prescribed terminal attitude and linear zero-plateau registration. Its angular variation density in triple arclength is $m(u)$ with $M=\int m\,du\to\pi/2$. Put $p=f'(u)$ for the arclength derivative; thus $\int p\,du=L$. Introduce two positive parameters $\bar t>1,\alpha>0$ in a compact neighborhood of $(t-\alpha_*,\alpha_*)$. Use as base the previous explicit equal-time schedule $Z(p;1/\bar t)$, which has common coordinate duration $\bar t L/c_{\rm light}$ and proper duration $\sqrt{\bar t^2-1}L/c_{\rm light}+O(\epsilon^2)$ uniformly there. Add the concentrated density
+$$
+ w(u)=\alpha L\,m(u)/M,\qquad z=Z(p;1/\bar t)+w.
+$$
+Then $\int w\,du=\alpha L$, and every subsequent nonnegative addition to $z$ preserves the angular rate bound $c_{\rm light}M/(\alpha L)$. The base ratio $(A-B)/(p-1)$ is identically $1/\bar t$ at $p\ne1$, with continuous interpretation at $p=1$. Here $A=\sqrt{z^2+p^2},B=\sqrt{z^2+1}$. Adding $w$ changes the integrated coordinate difference $D=\int(A-B)du$ by $O(\epsilon^3\log(1/\epsilon))$, uniformly. Indeed $Z$ is bounded above and away from zero for bounded $p\ge0$ in the parameter neighborhood. The ratio $\rho=(p+1)/(A+B)$ changes by at most $C\min(1,w)$. On the long-leg early interval $x\le\epsilon^2$, $\int|p-1|du=O(\epsilon^3)$ by the same boundary derivative estimate as before. On $x\ge\epsilon^2$, $|p-1|=O(\epsilon)$ and the previously proved bound on $m$ gives $\int w du=O(\epsilon^2\log(1/\epsilon))$ over this tail. The middle interval has length $O(\epsilon^3)$, and $w=0$ on the initial plateau.
+
+Correct $D$ to zero by increasing $z$ by a single positive amplitude on the initial plateau if $D<0$, or on the late positive set $x\ge\epsilon^{3/2}$ and $p>1$ if $D>0$. As proved earlier, the respective negative or positive $p-1$ mass has order $\epsilon^2$. On these supports the existing $z$ is bounded above and away from zero uniformly. Consequently $-\partial_z\rho$ is bounded below by a positive constant, so amplitude $O(\sqrt\epsilon)$ suffices to dominate an $O(\epsilon^3\log(1/\epsilon))$ discrepancy. The unique correcting amplitude giving zero varies continuously with the two parameters, including at zero difference, by strict monotonicity. Its added integral is $o(L)$. All speeds remain positive and subluminal.
+
+For these balanced schedules the vector of normalized durations $F_\epsilon=(c_{\rm light}T_3/L,c_{\rm light}S/L)$ converges uniformly in the parameter neighborhood to
+$$
+ F_0(\bar t,\alpha)=(\bar t+\alpha,\sqrt{\bar t^2-1}+\alpha).
+$$
+The proper duration follows by integration of $z$. For the coordinate duration, the increase in $\sqrt{z^2+1}$ on adding $w$ differs from $w$ by at most $C\min(1,w)$, whose integral is $o(L)$ by the concentration of $m$. The small balancing amplitude also contributes $o(L)$. The map $F_0$ takes $(t-\alpha_*,\alpha_*)$ to $(t,\sigma)$ and is locally invertible since its Jacobian determinant is nonzero for $\bar t>1$. To attain the two durations exactly, take a sufficiently small closed disk about $(t,\sigma)$ on which $F_0^{-1}$ is defined. Uniform convergence implies that the continuous map
+$$
+ y\longmapsto (t,\sigma)+y-F_\epsilon(F_0^{-1}(y))
+$$
+maps this disk into itself for small scales. Brouwer's fixed-point theorem gives a pair of parameters attaining the prescribed output exactly. Shrinking the disk makes $\alpha$ arbitrarily close to $\alpha_*$, while the constructed observer already obeys the rate bound $c_{\rm light}M/(\alpha L)$. This proves the upper bound and hence the sharp interior tradeoff.
