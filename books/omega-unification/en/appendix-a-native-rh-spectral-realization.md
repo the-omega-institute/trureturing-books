@@ -145,6 +145,99 @@ P-P_*=(1+o(1))\frac{\Delta(\alpha+\beta)}{8\Sigma},
 $$
 For the limit, use $\gamma\sim\sqrt{\alpha^2+\beta^2}$ and $\sqrt{\alpha^2+\beta^2}\ge(\alpha+\beta)/\sqrt2$ with the entropy bound. The equal pair $t=s=H$ attains the limiting constant.
 
+### The physical-length distance at prescribed regular heights
+
+`ARGUED` Use the complete RH spectral overlaps $p,q,d$ and set $(\alpha,\beta,\gamma)=(\arccos p,\arccos q,\arccos d)$. Let $(a,b,c)$ be the prescribed scalar heights at the three stations in a fixed compact part of the regular belt. Write
+$$
+\Delta=d-pq,\qquad \kappa=\frac{\Delta}{\sin\alpha\sin\beta},\qquad
+r=1-b^2,\qquad u=\frac{a-pb}{\sin\alpha},\qquad v=\frac{c-qb}{\sin\beta}.
+$$
+The spectral triangle is realizable at these heights exactly when
+$$
+u^2-2\kappa uv+v^2\le r(1-\kappa^2).
+$$
+Indeed the unit residuals of the two endpoints relative to the middle normal have inner product $\kappa$. Their Gram matrix is $\bigl(\begin{smallmatrix}1&\kappa\\\kappa&1\end{smallmatrix}\bigr)$ and their scalar heights are $u,v$. The required squared projection of the height axis onto their span is $(u^2-2\kappa uv+v^2)/(1-\kappa^2)$. The middle normal adds $b^2$ to this squared projection. Any projection norm at most one can be completed by the fourth normal coordinate. For a right join the residuals are orthogonal and the condition at the new overlaps is $u'^2+v'^2\le r$.
+
+Put $Q=u^2+v^2$, $S=u^2/\alpha+v^2/\beta$, and define
+$$
+B=\frac{\Delta}{\alpha+\beta+\gamma},\qquad
+R=\frac{(Q-r)_+}{S},\qquad U=\max(B,R),
+$$
+with $R=0$ if $S=0$. Let $E$ be the smallest maximum change in the three physical arc lengths over regular acute right joins with the same heights. Uniformly over realizable heights in the compact belt and arbitrarily unequal short positive spectral intervals, $E\asymp U$. The first term can also be calculated from a linear program. For the three ordered height pairs $(h_i,k_i)=(a,b),(b,c),(a,c)$ and angles $\theta_i=\alpha,\beta,\gamma$, set
+$$
+\rho_b=\frac1{\sqrt2}-\frac1{2\sqrt r},\qquad
+g_i=\frac{\rho_b^2}
+{\sqrt{\rho_b^2+(1/2-\rho_b^2)(k_i-h_i)^2/(r\theta_i^2)}} .
+$$
+Then $E=E_{\rm lin}+o(U)$ uniformly, where $E_{\rm lin}$ is the minimum over angle corrections $x,y$ of
+$$
+\max\left\{g_1|x|,\ g_2|y|,\
+g_3\frac{|\Delta+q\sin\alpha\,x+p\sin\beta\,y|}{\sin\gamma}\right\},
+\qquad \frac{2u^2x}{\alpha}+\frac{2v^2y}{\beta}\ge Q-r .
+$$
+
+The cusp estimates give $\kappa=o(1)$, $\gamma\sim\sqrt{\alpha^2+\beta^2}$, and $B=o(\min(\alpha,\beta))$ uniformly. The additional bound $\Delta<\min(1-p,1-q)$ implies $\kappa=O(\min(\alpha,\beta)/\max(\alpha,\beta))$. Spectral feasibility gives $(Q-r)_+\le 2\kappa|uv|$. By $2|uv|\le S\sqrt{\alpha\beta}$, we obtain $R\le\kappa\sqrt{\alpha\beta}=o(\min(\alpha,\beta))$. Thus any perturbation of size $O(U)$ is small even relative to the shorter angle.
+
+For such perturbations the residual of the first leg transforms exactly by
+$$
+u(\alpha+x)=u\frac{\sin\alpha}{\sin(\alpha+x)}
++b\frac{\cos\alpha-\cos(\alpha+x)}{\sin(\alpha+x)}.
+$$
+The corresponding formula for $v$ uses $\beta+y$. The first ratio is $1-x/\alpha+o(|x|/\alpha)$ uniformly and the second term is $O(|x|)$. It follows that the change in $Q$ is
+$$
+Q'-Q=-2u^2x/\alpha-2v^2y/\beta+o(US)+O(U).
+$$
+All implicit constants depend only on the compact belt and the bound on the perturbation relative to $U$. The direct right-join angle has correction $(\Delta+q\sin\alpha\,x+p\sin\beta\,y)/\sin\gamma+o(U)$. This follows by expanding $\cos(\alpha+x)\cos(\beta+y)$ about $pq$, and then the inverse cosine about $d$. The remainders are $O(U^2/\sin\gamma)=o(U)$ because the direct angular change is $O(U)$, $\gamma\asymp \alpha+\beta$, and $U=o(\min(\alpha,\beta))$.
+
+For a leg with fixed endpoint heights $h,k$ and opening angle $\theta$, use normalized parameter $z\in[0,1]$ on its minor arc. Its height profile from great-circle interpolation is $(h\sin((1-z)\theta)+k\sin(z\theta))/\sin\theta$. Uniformly on a short arc this is $(1-z)h+zk+O(\theta^2)$, and its derivative in normal-angle time is $(k-h)/\theta+O(\theta)$. At fixed endpoints, $\partial_\theta h(z)=O(\theta)$ and $\theta\partial_\theta\dot h=-(k-h)/\theta+O(\theta)$. In the physical speed formula
+$$
+V^2=\rho(1-h^2)^2+\bigl(1/2-\rho(1-h^2)^2\bigr)\frac{\dot h^2}{1-h^2}
+$$
+the speed is bounded away from zero on the compact belt. Differentiating $\theta\int_0^1 V\,dz$ at fixed endpoints, the quadratic term in the leading slope cancels between $V$ and $\theta\partial_\theta V$. This gives $dL_i/d\theta_i=g_i+o(1)$ uniformly across $O(U)$ neighborhoods of the original angles. The height differences are $O(\alpha+\beta+\gamma)$ by the normal chord bound. All short candidate arcs stay in a slightly larger compact belt by $|\dot h|\le1$.
+
+If $Q\le r$, retaining both folded overlaps and changing only the direct angle costs $O(B)$. If $Q>r$, increasing both folded angles by $R$ lowers $Q$ by $(2+o(1))RS$ because $S\ge r/\max(\alpha,\beta)$. It gives a feasible right join at cost $O(U)$. Conversely, a candidate of physical cost $e=O(U)$ has small angles. Its initial normal-angle segment remains in a compact belt, with speed bounded below, for a fixed angular distance or until the segment ends. Thus its length tending to zero forces its angle to tend to zero. The positive compact-belt slope of length in angle then makes all its angular perturbations $O(e)$. The cosine product condition requires $\Delta\lesssim e(\alpha+\beta+\gamma)$. The exact residual identity gives $|Q'-Q|=O(eS+e)$ by applying its expansion with the actual perturbation bound $O(e)$. When $Q>r$ we have $S\gtrsim1/\max(\alpha,\beta)$, so feasibility requires $Q-r\lesssim eS$. Taking the minimum proves $E\asymp U$.
+
+The linear program has an $O(U)$ candidate by the same positive correction $(R,R)$ when $Q>r$, or $(0,0)$ otherwise. For an $O(U)$ candidate in either problem, the discrepancy between the exact and linearized rank conditions is $o(US)+O(U)$. If $Q\ge r/2$, then $S\gtrsim1/\max(\alpha,\beta)$ and increasing both angles by $o(U)$ absorbs this discrepancy in either direction. If $Q<r/2$, both conditions have slack because $US=o(1)$. In both cases the resulting change of the physical objective is $o(U)$. This proves the uniform formula for $E_{\rm lin}$. With a fixed positive gap $r-Q$, the half-plane is inactive and the three extremal length changes have signs $(-,-,+)$. In that case the formula reduces to
+$$
+E\sim\frac{\Delta}
+{\sin\gamma/g_3+q\sin\alpha/g_1+p\sin\beta/g_2}.
+$$
+
+The second scale can dominate by an unbounded factor. Along short interval pairs with $\alpha/\beta=\xi\to0$, put $U_1=\sqrt\xi$, $U_2=\sqrt{1-\xi}$ and $F=1+\kappa U_1U_2$. Prescribe $b=0$, $a=\sqrt F\,U_1\sin\alpha$, and $c=\sqrt F\,U_2\sin\beta$. These heights tend to zero. For small $\xi$, $F(1-2\kappa U_1U_2)<1-\kappa^2$ because $\kappa=O(\xi)$ and $U_1U_2\sim\sqrt\xi$. Thus the spectral configuration has full imaginary rank. We have $Q=F$ and $S=F(2-\xi)/\beta$, so $R\sim\kappa\sqrt{\alpha\beta}/2$ while $B\sim\kappa\alpha/2$.
+
+### The exact transition for equal intervals
+
+Take $t=s$, $\alpha=\beta=\theta$, and prescribe $b=0$, $a=c=\sin\theta\sqrt{(1+\lambda\kappa)/2}$ for bounded $\lambda\le1$. This spectral triple is feasible, with full imaginary rank when $\lambda<1$. Set $G(x)=\arccos(\cos^2 x)$. Write $A(x)$ for the physical length at heights $(0,a)$ and opening angle $x$, and $J(y)$ for the length at heights $(a,a)$ and opening angle $y$. Let $x_*\in(G^{-1}(\gamma),\theta)$ be the unique solution of
+$$
+A(\theta)-A(x_*)=J(G(x_*))-J(\gamma).
+$$
+At the lower interval endpoint the right side is zero, and at the upper endpoint the left side is zero. Both length functions increase strictly. Near this interval the pair angles are feasible since $G^{-1}(\gamma)\sim\theta$ exceeds $\arcsin a\sim\theta/\sqrt2$. An error below the balanced value at $x_*$ would force both folded angles above $x_*$ and the direct angle below $G(x_*)$. This contradicts the direct cosine product. Thus $x_*$ gives the unique minimizing angle triple whenever the balanced configuration is feasible.
+
+Let $x_{\min}=\arcsin\sqrt{2a^2}$. For any acute right join at these heights, the folded angles $x,y$ satisfy $a^2/\sin^2x+a^2/\sin^2y\le1$. With $X=\sin^2x$ and $Y=\sin^2y$, this implies $X+Y\ge4a^2$ and $(1-X)(1-Y)\le(1-2a^2)^2$. Hence the minimum feasible direct angle is $G(x_{\min})$, attained only at $x=y=x_{\min}$. If $x_*<x_{\min}\le\theta$, the direct increase at $x_{\min}$ exceeds the folded decrease by monotonicity and the defining balance at $x_*$. If $x_{\min}>\theta$, the direct increase starts positive at $\theta$ and its derivative in the balanced angle tends to $\sqrt2\,\rho_0$, where $\rho_0=1/\sqrt2-1/2$. The derivative of the folded increase tends to
+$$
+g_0=\frac{\rho_0^2}{\sqrt{(\rho_0^2+1/2)/2}}<\rho_0 .
+$$
+The direct increase therefore also dominates in this case. In every case the exact optimizing folded angle is $x_{\rm opt}=\max(x_*,x_{\min})$ on both legs, and $E=J(G(x_{\rm opt}))-J(\gamma)$.
+
+The expansion $G(\theta)-\gamma\sim\kappa\theta/\sqrt2$ follows by the mean value theorem in the cosine difference $\Delta=\kappa\sin^2\theta$. The local length slopes give $(g_0+\sqrt2\rho_0)(\theta-x_*)\sim\rho_0\kappa\theta/\sqrt2$. In addition $x_{\min}-\theta=(\lambda/2+o(1))\kappa\theta$. The limiting transition is at $\lambda_*=-2/(2+\sqrt2 g_0/\rho_0)$, and
+$$
+\frac{E}{\kappa\theta}=\frac{\rho_0}{\sqrt2}
+\max\left\{\frac{g_0}{g_0+\sqrt2\,\rho_0},\ 1+\lambda\right\}+o(1).
+$$
+The finite transition is given exactly by $(\sin^2 x_*/\sin^2\theta-1)/\kappa$. When the minimum direct angle is active the fitted imaginary Gram matrix has rank two.
+
+At positive orientation the original and fitted volumes are
+$$
+D=\sin^2\theta\sqrt{(1-\lambda)\kappa(1-\kappa)},\qquad
+D_*=\sin x_{\rm opt}\sqrt{\sin^2 x_{\rm opt}-2a^2}.
+$$
+For the $\pi/2$ port applied to the unit imaginary directions, both radius products and both Bargmann moduli tend to one. At fixed $\lambda<1$ the resulting probability difference is
+$$
+\frac{\theta^2\sqrt\kappa}{8}
+\left(\sqrt{1-\lambda}-\sqrt{(\lambda_*-\lambda)_+}+o(1)\right).
+$$
+The coefficient is positive. In particular, at $t=s=H$ this port difference has order $H\sqrt{\log(1/H)}$ near the mounted rank transition.
+
 ## Exact native realization of short complete RH spectral Gram triples
 
 `ARGUED` Let $K$, $M$, and the three overlaps $p=K(t)/M$, $q=K(s)/M$, $d=K(t+s)/M$ be as in the complete RH spectral translation theorem. For every sufficiently short pair of strictly positive intervals $t,s$, the complete spectral three-vertex Gram matrix is realized exactly by a single fixed globally compositional two-letter native gate schedule and its direct gate. The preparation varies with $(t,s)$. There are exactly two preparations in the canonical family modulo separate scalar sign and simultaneous imaginary sign, and both admit the same fixed regular physical mount. The assertion holds uniformly for arbitrarily unequal positive intervals.
