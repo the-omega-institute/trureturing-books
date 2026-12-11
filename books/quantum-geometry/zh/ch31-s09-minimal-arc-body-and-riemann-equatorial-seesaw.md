@@ -34,6 +34,18 @@
 **文献结果，未在本书形式化。** 取范数分别为不同素数 $p,q$ 的赫维茨素旋子 $P,Q$。交换范数的次序时，乘积 $PQ$ 可改写为 $Q'P'$，范数依次为 $q,p$。两因子之间可移入单位元及其逆。固定 $Q$，在左乘单位的等价类上，$P\mapsto P'$ 是一个置换。对奇素数 $p$，它置换 $p+1$ 个类，符号是勒让德符号 $\left(\frac{q}{p}\right)$。见 [H. Cohn、A. Kumar，*Metacommutation of Hurwitz Primes*（2015），定理 1.1](https://doi.org/10.1090/S0002-9939-2014-12358-6)。
 
 用 [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) 的六个素数检验这条结论。令 $p\in\{3,5,7,11,13\}$、$q\in\{2,3,5,7,11,13\}$ 且 $q\ne p$。对这 $25$ 个有序对，枚举范数为 $q$ 的赫维茨整数，以 $v\mapsto Q^{-1}vQ$ 计算在 $\mathbb F_p$ 上的射影零模方方向所受的置换。全部 $4{,}344$ 个置换的符号都与二次特征一致（有限计算，计算方法见同文定理 3.1）。这里先给定寄存器的素数与赫维茨整数环。细分规则、模型输入与第三层恰取最小六个素数的结论各有自己的依据。
+
+**符号读出范数（手工推导）。** 取赫维茨整数 $Q$，设 $p\nmid N(Q)$。在赫维茨环模 $p$ 的分裂矩阵表示中，$Q$ 的像 $A$ 可逆，行列式为 $N(Q)\bmod p$。用范数为 $p$ 的素旋子模 $p$ 的核标记它的左单位类。右乘矩阵 $A$ 把核线 $\ell$ 送到 $A^{-1}\ell$，由此将元交换的置换延至任意与 $p$ 互素的范数。[Cohn–Kumar §2–§3](https://arxiv.org/html/1307.0443#S3)
+
+行列式为一的矩阵由初等剪切生成。一个非平凡剪切在射影直线上固定一点，并把其余 $p$ 点排成一个轮换，故符号为正。余下只需看 $\operatorname{diag}(a,1)$，它固定 $0$ 和 $\infty$，在非零坐标上乘 $a$。若 $a$ 取原根，这是一个长度为 $p-1$ 的轮换，符号为负。由乘法性，置换的符号就是 $\chi_p(N(Q))$，其中 $\chi_p(n)=\left(\frac{n}{p}\right)$。取逆保留符号。这个读数只取决于范数的平方类，是寄存器的一个二次特征。
+
+**按范数求和（手工推导）。** 以各范数的置换符号求和，并除去 $24$ 个单位的倍数。模 $p$ 不可逆的项以 $\chi_p(n)=0$ 计入。由 [§23.5](ch23-s05-quaternion-diophantine-skeleton.md) 的范数球面计数，范数 $n$ 的系数为 $\chi_p(n)\sigma_{\mathrm{odd}}(n)$。将奇因子和按 $n=dm$ 展开，在 $\operatorname{Re}s>2$ 得到
+$$
+\sum_{n\ge1}\frac{\chi_p(n)\sigma_{\mathrm{odd}}(n)}{n^s}
+=\bigl(1-\chi_p(2)2^{1-s}\bigr)L(s,\chi_p)L(s-1,\chi_p).
+$$
+
+第一个 $L$ 因子在 $0<\operatorname{Re}s<1$ 的零点实部为 $1/2$。第二个因子在 $1<\operatorname{Re}s<2$ 的零点相应移到实部 $3/2$。这里用到 [@conj-riemann-hypothesis] 的狄利克雷结论，适用的特征为二次特征 $\chi_p$。它对应二次域 $\mathbb Q(\sqrt{(-1)^{(p-1)/2}p})$，由二次互反律得到。
 :::
 
 现在将 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md) 原初极小圆弧时空体 $\mathcal{B}_\Omega$ 在因果轴向区间 $u \in [0, 1]$ 上的双圆弧方程，与完备化黎曼函数 $\xi(s) = \operatorname{xiReading}(s)$ 在临界带实部区间 $\operatorname{Re}(s) \in [0, 1]$ 上的解析对称性并列对照（`MODEL` + `手工推导` + `LEAN ✓`）：
