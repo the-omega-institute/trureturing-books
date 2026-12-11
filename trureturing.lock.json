@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "462d7976b9d09e8cc5aa99e8b497ad3408ffb4c8",
-  "pinned_at": "2026-12-11T08:53:46Z",
+  "commit": "f2e2e72c3eba0be6c2a2168a18147d1ed495b240",
+  "pinned_at": "2026-12-11T09:29:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42483,6 +42483,32 @@
       "statement_id": "sha256:544bab1da74377d730da774b8a4e819c2ae05ed8bd08302690f80efa5203f0e1",
       "line": 61,
       "signature": "theorem cyclic_power_contraction (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) : ∃ N : ℕ, 1 ≤ N ∧ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ‖cyclicStep U v ^ N‖ ≤ q"
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn.realize_vanishing_overlaps": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredNearCycleReturn.realize_vanishing_overlaps",
+      "kind": "theorem",
+      "statement_id": "sha256:18ddc40e1068d4926fa9ceb2fd9a2ca4fbc9e1897df9e1cf10db8cc23d2a297f",
+      "line": 232,
+      "signature": "theorem realize_vanishing_overlaps (m : ℕ) (hm : 1 ≤ m) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) : ∃ (U : EuclideanSpace ℂ (Fin (m + 1)) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin (m + 1))) (v : EuclideanSpace ℂ (Fin (m + 1))), ‖v‖ = 1 ∧ m + 1 = Module.finrank ℂ (cyclicSpace U v) ∧ (∀ j : ℕ, 0 < j → j < m → inner ℂ v ((U.toLinearMap ^ j) v) = 0) ∧ ‖inner ℂ v ((U.toLinearMap ^ m) v)‖ ^ 2 = r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn.survival_of_vanishing_overlaps": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredNearCycleReturn.survival_of_vanishing_overlaps",
+      "kind": "theorem",
+      "statement_id": "sha256:18ddc40e1068d4926fa9ceb2fd9a2ca4fbc9e1897df9e1cf10db8cc23d2a297f",
+      "line": 28,
+      "signature": "theorem survival_of_vanishing_overlaps (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) (m : ℕ) (hm : 1 ≤ m) (hd : m + 1 = Module.finrank ℂ (cyclicSpace U v)) (hvan : ∀ j : ℕ, 0 < j → j < m → inner ℂ v ((U.toLinearMap ^ j) v) = 0) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredReturnConservation.monitoredHistory": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredReturnConservation",
