@@ -417,6 +417,7 @@
   - [Finite jets and the boundary of global simplicity](appendix-m-finite-jets-and-simplicity.md)
   - [Pick inertia and multiplicity recovery at heat collisions](appendix-m-heat-pick-collisions.md)
   - [Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md)
+  - [Quartic gauge widths and position ambiguity](appendix-m-quartic-gauge-widths.md)
   - [Quartic reconstruction from prescribed heat times](appendix-m-quartic-heat-times.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)
