@@ -1,6 +1,6 @@
 # Quartic gauge widths and position ambiguity
 
-[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? Adding a fixed midpoint probe gives a sharp degree boundary: three symmetric spatial readings confine every quartic collision to an explicit finite radius and exclude every centre in the original short-time window; real-rooted quintics restore exact ambiguity at every sufficiently large common centre while retaining every original budget. A further fixed probe excludes remote quintic ambiguity: orthonormalizing the entire polynomial plane preserves independence while the common initial zero constrains its leading coefficients. All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
+[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? Adding a fixed midpoint probe gives a sharp degree boundary: three symmetric spatial readings confine every quartic collision to an explicit finite radius and exclude every centre in the original short-time window; real-rooted quintics restore exact ambiguity at every sufficiently large common centre while retaining every original budget. A further fixed probe excludes quintic ambiguity at every centre throughout the original physical time window. Orthonormalizing the polynomial plane gives remote exclusion in general degree; the inverse-heat zero condition and one Plücker relation give the explicit all-centre quintic bound. All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
 
 Fix distinct real $x_1,x_2$ and positive $y,t,C_0$ before choosing sources. Retain the finite Gaussian heat operator $T_t$ and put
 
@@ -512,7 +512,86 @@ $$
 0<t\le\min\{t_{\rm phys},t_*\}.
 $$
 
-The degree, simple/double origin, simple remaining roots, multiplicity cap two, both inverse-square tails, normalized simple tail, raw/stripped initial $K$ bounds, gauges and actual denominators remain unchanged: exclusion was proved on a larger candidate class. There is no guarantee here that $t_*\ge t_{\rm phys}$. This neither replaces the earlier explicit quartic all-centre bound $0<t\le y^2/24$ nor conflicts with quintic three-probe collisions: $n-1$ is four probes in degree five.
+The degree, simple/double origin, simple remaining roots, multiplicity cap two, both inverse-square tails, normalized simple tail, raw/stripped initial $K$ bounds, gauges and actual denominators remain unchanged: exclusion was proved on a larger candidate class. This general-degree variational estimate alone gives no comparison between $t_*$ and $t_{\rm phys}$; the explicit quintic argument below covers the entire physical window. The earlier explicit quartic all-centre bound $0<t\le y^2/24$ retains its scope too; $n-1$ is four probes in degree five, consistently with three-probe collisions.
+
+**An explicit quintic bound covers the entire original physical window.** Fix $y>0$ and four distinct probes $\xi_j$ with $\operatorname{Im}\xi_j\ge y$ before choosing sources. For every real common centre $R$ and every $0<t\le y^2/1024$, nonzero real polynomials of degree at most five with $F_s(0)=F_m(0)=0$ must be nonzero real constant multiples if all four full complex logarithmic derivatives agree and all actual heat denominators are nonzero. Sources may vary arbitrarily with $R,t$; real-rootedness, symmetry, equal heights, multiplicity and gauge bounds are unnecessary. The constant $1024$ is sufficient, without an optimality claim. The following complete manual proof turns probe height into uniform coefficient bounds.
+
+Suppose the sources are nonproportional. Put $s=\sqrt t>0$, $P(v)=(T_tF_s)(sv)$ and $Q(v)=(T_tF_m)(sv)$. Finite-heat scaling gives $P=T_1[F_s(s\,\cdot)]$, and likewise for $Q$, hence $T_{-1}P(0)=T_{-1}Q(0)=0$. Only proof coordinates change, without changing the physical clock or budgets. Valid readings and real conjugation give eight distinct zeros $z_j=(R+\xi_j)/s,\overline{z_j}$ of $W=P'Q-PQ'$, all of modulus at least $y/s\ge32$. By the nonvanishing and degree bound proved above, $W$ is exactly a nonzero constant times the product of these eight root factors; in particular $W(0)\ne0$. Expanding in reciprocal roots gives
+
+$$
+W(v)/W(0)=\sum_{k=0}^8w_kv^k,\qquad
+w_0=1,\qquad |w_k|\le\binom8k/32^k.
+$$
+
+The last step uses only the elementary symmetric sums of eight reciprocals and the triangle inequality, uniformly over unbounded $R$ and arbitrary horizontal spacings. For $A(v)=\sum_{j=0}^5a_jv^j$, the inverse-heat zero condition is $a_0-2a_2+12a_4=0$, with ordered basis
+
+$$
+(b_1,b_2,b_3,b_4,b_5)=(v,v^2+2,v^3,v^4-12,v^5).
+$$
+
+Write $P=\sum A_ib_i$, $Q=\sum B_ib_i$, and define normalized minors $p_{ij}=(A_iB_j-A_jB_i)/W(0)$ for $i<j$. Dividing by the same nonzero number preserves the homogeneous Plücker relation $p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$. Expanding the Wronskian term by term gives all coefficient identities
+
+$$
+\begin{aligned}
+w_0&=2p_{12}-12p_{14},&w_1&=-24p_{24},\\
+w_2&=-p_{12}-6p_{23}-36p_{34},&w_3&=-2p_{13}-8p_{24},\\
+w_4&=-3p_{14}-p_{23}-10p_{25}+60p_{45},\\
+w_5&=-4p_{15}-2p_{24},&w_6&=-3p_{25}-p_{34},\\
+w_7&=-2p_{35},&w_8&=-p_{45}.
+\end{aligned}
+$$
+
+Put
+
+$$
+\begin{aligned}
+\lambda&=p_{34},&\delta&=1/12+w_2/6,\\
+\beta&=1/24+w_2/12-w_4/2+5w_6/3-30w_8,\\
+L&=1/2-28\beta/3-14\delta/3,\\
+E&=w_1^2/144-w_1w_3/48.
+\end{aligned}
+$$
+
+The preceding linear identities give
+
+$$
+\begin{aligned}
+p_{12}&=28\lambda+6\beta+1/2,&p_{14}&=14\lambda/3+\beta,\\
+p_{23}&=-32\lambda/3-\beta-\delta,\\
+p_{13}&=w_1/6-w_3/2,&p_{24}&=-w_1/24.
+\end{aligned}
+$$
+
+Substitution into that single Plücker relation yields the necessary real quadratic equation
+
+$$
+\begin{aligned}
+0=q(\lambda)&=-196\lambda^2/9+L\lambda-\beta(\beta+\delta)+E\\
+&=-\frac{196}{9}\left(\lambda-\frac{9L}{392}\right)^2
+  +\frac{9L^2}{784}-\beta(\beta+\delta)+E.
+\end{aligned}
+$$
+
+The reciprocal coefficient bounds give $|\beta-1/24|\le28/(12\cdot32^2)+70/(2\cdot32^4)+140/(3\cdot32^6)+30/32^8<1/240$ and $|\delta-1/12|\le7/1536<1/120$. Therefore
+
+$$
+\begin{aligned}
+3/80\le\beta\le1/20,&\qquad3/40\le\delta\le1/10,\\
+-13/30\le L\le-1/5,&\qquad\beta(\beta+\delta)\ge27/6400.
+\end{aligned}
+$$
+
+The bounds on $L$ follow from the endpoints of its decreasing affine formula; the positive product uses both lower endpoints. Also $|w_1|\le1/4$ and $|w_3|\le7/4096$, so dropping the nonpositive square gives, for every real $\lambda$,
+
+$$
+q(\lambda)\le\frac{169}{78400}-\frac{27}{6400}
++\frac1{2304}+\frac7{786432}
+=-\frac{4682627}{2890137600}<-\frac1{1000}<0.
+$$
+
+This contradicts the necessary equation. No source coefficient, potentially singular determinant or centre was used as a divisor; the proof includes degree loss and the closed time endpoint without classifying the full Wronskian fibre.
+
+The original $C_0>0$ gives $K>2$, hence $t_{\rm phys}=y^2/(8192K^2)<y^2/32768<y^2/1024$. Thus the entire original physical window is covered, retaining real-rootedness, simple/double origin, simple remaining roots, cap two, both inverse-square tails, normalized simple tail, actual gauges $a_i=-\sum_{r\ne0}1/r$, $b_i=0$, raw and stripped initial $K$ bounds, and actual heat denominators. For the preceding fixed positions $\mu-d,\mu,\mu+d,\mu+2d$, the same $X$ and first three readings are unchanged: three-reading remote quintic collisions still exist, whereas four-reading collisions are impossible at every real common centre. If two valid fourth readings can be acquired, they must differ; acquisition and minimality for arbitrary nonsymmetric three-probe protocols are not proved.
 
 **The short-time restriction cannot be removed.** An exact positive-time collision with real-rooted sources follows for a general four-probe bank; it does not meet the original small-tail/short-time promises above. Take $h=1/100$, $t=1$, $R=0$, and put
 
@@ -538,7 +617,7 @@ $$
 \gcd(W,W')=\gcd(W,PQ)=1.
 $$
 
-The fundamental theorem of algebra and conjugation now give four distinct upper-half-plane roots of $W$, with their conjugates as the other four roots, none a zero of $P,Q$. Fix those four upper roots as probes. All valid readings then satisfy $P'/P=Q'/Q$, despite the different origin multiplicities. This only refutes injectivity for all positive times for every bank; it does not turn the bank selected from this example into an arbitrary prescribed bank. The source inverse-square tails are $250,200$; the probes need not share a height, and no original normalized-tail budget is certified. Thus all-centre exclusion on the entire original quintic physical time window remains unresolved.
+The fundamental theorem of algebra and conjugation now give four distinct upper-half-plane roots of $W$, with their conjugates as the other four roots, none a zero of $P,Q$. Fix those four upper roots as probes. All valid readings then satisfy $P'/P=Q'/Q$, despite the different origin multiplicities. This only refutes injectivity for all positive times for every bank; it does not turn the bank selected from this example into an arbitrary prescribed bank. The source inverse-square tails are $250,200$; the probes need not share a height, and no original normalized-tail budget is certified. This collision satisfies neither the original physical promises nor the explicit short-time bound just proved.
 
 The all-centre short-time conclusion still compares candidates at the same actual centre and time, modulo nonzero constants. It supplies no unknown-position recovery, denominator acquisition, comparison across centres/times, uniform positive noise separation, general-degree sampling minimum or infinite-product theorem. Multiplying equal-height readings by the same nonzero $-y$ preserves equality. Actual $\Xi$ simplicity and general Hecke/Dedekind/Artin GRH remain open, while Alpöge's Stepanov/theta-lift arithmetic route retains its separate evidence. The next section returns to the two endpoints and the complete gauge fibre still permitted by a fixed double source.
 
