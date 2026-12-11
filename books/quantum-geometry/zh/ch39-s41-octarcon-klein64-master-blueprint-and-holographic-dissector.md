@@ -381,6 +381,7 @@ $$
 先给初始面片的三个顶点贴上 $+e_1,+e_2,+e_3$。跨过其中一条边时，两个公共顶点不动，对面的顶点换到原轴的另一端。每条边都把方格对角线下方的三角形接到上方的三角形，两条接缝也如此。因此闭合面路跨过偶数条边，标架的三个符号之积为 $+1$。
 
 再把方形坐标放大两倍，让格点坐标 $x,y$ 取整数，按 $c=x+y\bmod 3$ 给顶点着色。每面三色俱全。在切开的方形内，相邻两面的对顶点同色，因而颜色标记的是同一条无向轴。左右粘合使 $c\mapsto c+2$，从上边穿到下边使 $c\mapsto 1-c$。两条缝都可以单独跨一次，再沿方形内部避开顶点回到起点。这两个置换生成 $S_3$。绕一个锥点一周经过六个直角，展开后的标架绕该顶点所在轴转过 $3\pi\equiv\pi\pmod{2\pi}$，另两轴同时变号。用颜色三循环共轭便得到三个双变号。因此闭路给出所有偶数次变号的带符号置换，共 $4\cdot6=24$ 个。它们忠实置换四个正四面体顶点 $(\pm1,\pm1,\pm1)/\sqrt3$（取符号积为 $+1$），故群同构于 $S_4$。
+[闭路标架的分类](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.closed_frames_iff_even) · [四面体顶点置换的复合](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.tetrahedralEquiv_compose) · [回返标架数](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.card_evenFrame) · [绕角点一周所得变换的阶](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy.base_link_order_two)
 
 闭路作用的核给出 $24$ 层覆盖。任何允许单值展开的连通覆盖，其闭路都属于这个核，故必经由该覆盖分解。每个锥点附近的小圈的作用阶为 $2$，所以补点时原来每点上方有 $12$ 点，到克莱因瓶的局部次数为 $2$，新锥角为 $6\pi$。补齐的曲面有 $48$ 个顶点、$288$ 条边、$192$ 个面，球面展开诱导的定向延伸过补点。由 $2-2g=48-288+192=-48$ 得 $g=25$。到球面的映射在补点处局部绕三周，在其余处是局部等距。用总面积 $192(\pi/2)$ 除以 $4\pi$ 得到次数 $24$。六个有符号的轴端点构成群的同一轨道，各有八个局部次数为三的原像。
 :::
