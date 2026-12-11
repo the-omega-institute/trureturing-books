@@ -303,13 +303,13 @@ Set $\beta=\gamma=0$ and fix $\alpha>0$. Let $m(c)$ be the supremum of the real 
 $$
 \lim_{c\downarrow0} c^5 m(c) = 4\alpha .
 $$
-On the extended domain $0<u\le v\le1$, the limiting cost $G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})$ has directional Hessian at least $4\alpha$ in every Euclidean unit direction. A unit direction parallel to $(1,-1)$ attains equality at $(1,1)$. At every other depth pair in the extended domain, all unit directions give strictly greater curvature.
+On the extended domain $0<u\le v\le1$, the limiting cost $G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})$ has directional Hessian at least $4\alpha$ in every Euclidean unit direction. Some unit direction attains equality at $(1,1)$. At every other depth pair in the extended domain, all unit directions give strictly greater curvature.
 :::
 
 ::: proof
 For $0\le c\le1/2$ the normalized anchor cost extends smoothly across the equal-depth boundary at positive depths. The first summand's logarithmic curvature and the second summand's convexity give a directional Hessian floor of $3\alpha/(4u^2v)$ in unit directions. This bound keeps the minimizing depths away from $u=0$ on a common compact set. The minima converge by joint continuity. The Hessian criterion and continuity from strictly ordered depths identify the extended minimum with $c^5m(c)$ for small positive $c$.
 
-At $c=0$, homogeneity reduces the Hessian to its values on $v=1$ multiplied by $v^{-5}$. On that edge the directional Hessian increases strictly with $x=1/u$ by a sum of squares. At $x=1$ its matrix divided by $\alpha$ has diagonal entries $8$ and off-diagonal entries $4$, with smaller eigenvalue $4$. Legal depth pairs approach the corner along $v=1$ and $u\uparrow1$.
+At $c=0$, homogeneity reduces the Hessian to its values on $v=1$ multiplied by $v^{-5}$. On that edge the directional Hessian increases strictly with $x=1/u$ by a sum of squares. At $x=1$ its matrix divided by $\alpha$ has diagonal entries $8$ and off-diagonal entries $4$, with smaller eigenvalue $4$ and a corresponding unit eigenvector parallel to $(1,-1)$. Legal depth pairs approach the corner along $v=1$ and $u\uparrow1$.
 
 The full proof is checked by the Lean kernel.
 :::
