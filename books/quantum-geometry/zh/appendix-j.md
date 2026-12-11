@@ -49,7 +49,7 @@
 在 $C_4$ 上，取一个纯态支撑与一个秩至多二的支撑的并，已覆盖全部 $264$ 种记录。$C_3,S_3$ 各有四个对角轨道。对正则 $V_4$，要求两侧分别恰有两种非零角差，跨侧质量全为零。四元群的角标子集只能给出零种、一种或三种非零差，因此两侧各需至少二维，且互相正交。对单个双换位，把四个同步互换对记作 $A,B,C,D$。要求 $B,C,D$ 各有正内部边且三组互相正交，$A$ 与各组之间只有匹配边为正。这就迫使三个互相正交的平面；在三平面各取不正交的基，再把三组对偶基的对应向量相加作为 $A$ 的两列，即可实现。代入各群的曲率代价和覆盖塔定理得到上述最小值。 [证明与计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439862778) · [整数见证与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/5f9ab447786fe59cb6fc8ca27809ddeb4ee361ed/experiments/klein64-address-supports)
 :::
 
-::: {.theorem #thm-klein64-six-mass-purity title="六类读数的粗投影与纯态检验" status="written-proof" proof="pf-klein64-six-mass-purity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436993940" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.theorem #thm-klein64-six-mass-purity title="六类读数的粗投影与纯态检验" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassPureCorners.pure_concentrated_readings_iff"}
 将六类概率合并为两端同在正侧、同在负侧、分居两侧的质量 $x,y,z$，跨侧包含两个方向。它们的可达域恰为 $x,y,z\ge0$、$x+y+z=1$、$z^2\le4xy$。设 $x,y,z>0$，在这三类内分别记角标相等的份额为 $\alpha,\beta,\gamma$。若 $\alpha=1$，则六个质量能由纯态产生，当且仅当 $z=2\sqrt{xy}$ 且
 $$
 \gamma^2+(1-\gamma)^2/3\le\beta\le\gamma^2+(1-\gamma)^2.
@@ -64,6 +64,8 @@ $$
 纯态恰要求 $z=2\sqrt{xy}$ 并存在四维概率向量 $p,q$，使 $\alpha=\sum p_i^2$、$\beta=\sum q_i^2$、$\gamma=\sum p_iq_i$。这是两侧的条件布居；反向取实振幅 $x^{1/4}\sqrt{p_i},y^{1/4}\sqrt{q_i}$ 即可。减去均匀布居再用柯西不等式，得 $(\gamma-1/4)^2\le(\alpha-1/4)(\beta-1/4)$。两组布居沿均匀点到同一顶点的射线可达到 $\gamma$ 的上端。$\alpha=1$ 时 $p$ 集中在一角，$q$ 在对应角的分量就是 $\gamma$。另三个分量总和为 $1-\gamma$，其平方和在均分与集中之间连续取遍，给出所述充要区间。若只有一侧有质量，纯态在该侧的同角份额可取 $[1/4,1]$。
 
 取每侧两个成对角标，在这四维上令 $\rho=\tfrac14\begin{pmatrix}I&U\\ U^T&I\end{pmatrix}$，其余方向为零。取实旋转 $U$ 的余弦、正弦为 $3/5,4/5$。此态秩二，两个非零特征值均为 $1/2$。依次按正侧同角、异角，负侧同角、异角，跨侧同角、异角排列，六个概率为 $(1/4,0,1/4,0,9/50,8/25)$。所以 $\alpha=\beta=1$ 而 $\gamma=9/25$，上式排除纯态，实现这些读数的最小秩恰为二。[可达域与有理见证的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436993940)
+
+[三类合并质量的可达区域](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff) · [单角集中的纯态充要条件](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassPureCorners.pure_concentrated_readings_iff)
 :::
 
 ::: {.theorem #thm-klein64-interior-boundaries title="六类地址读数的混态可达边界" status="written-proof" proof="pf-klein64-interior-boundaries" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439387361" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
