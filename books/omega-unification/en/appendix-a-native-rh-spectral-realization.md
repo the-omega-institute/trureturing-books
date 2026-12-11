@@ -671,6 +671,61 @@ For the extreme ratios use the positive scale $X$ and the variables $\xi,\zeta$ 
 
 For the first four systems $\xi/X^2$ tends to $2,4,-4,3$, respectively. In the fifth system $g\sim21X^2$ and $\log(1/g)/\log(1/h)\to1$, so $\xi^2\sim168X^2$. These scales give the stated source coefficients. In every extreme case the distinct rotation magnitudes also distinguish the spin lifts under any orthogonal identification of the tangent frames.
 
+### A uniform four-station RH obstruction to one-join transport
+
+Take four successive stations at times $0,t_1,t_1+t_2,T=t_1+t_2+t_3$, with all $t_i>0$. Realize their normalized complete RH kernel as the signed Gram matrix of four unit quaternions $Q_0,Q_1,Q_2,Q_3$. Write $e_i=1-K(t_i)/M$ and $e=1-K(T)/M$. Mount the initial normal on the regular waist. For sufficiently short $T$ all prescribed minor normal arcs and their inverse-Gauss lifts stay in the regular belt.
+
+Close the three-leg route by the reversed direct arc. Use the positive short-edge Spin lift on each edge in the path order $Q_0,Q_1,Q_2,Q_3,Q_0$. In a positively oriented tangent frame at $Q_0$, write the product as $(w,\mathbf v)$ and denote the unit departure tangent of the direct arc by $\hat n$. Uniformly over all positive $t_i$ with $T\downarrow0$,
+$$
+|\mathbf v\cdot\hat n|\sim\frac12\sqrt{\frac{e_1 e_2 e_3}{e}},
+\qquad e\sim e_1+e_2+e_3 .
+$$
+Every two-leg route using minor normal arcs and the same signed endpoints has its return Spin vector orthogonal to $\hat n$. Thus the principal relative rotation angle is at least $2\arcsin|\mathbf v\cdot\hat n|$, which is strictly positive for every sufficiently short strict partition. This includes two-leg comparisons with one right join and the same direct logarithmic clock.
+
+To prove the uniform estimate, set $\Delta_i=Q_i-Q_{i-1}$. The edge Gram entries are $\|\Delta_i\|^2=2e_i$. For two disjoint positive intervals of lengths $a,b$ with separation $d\ge0$, their increment inner product is
+$$
+\langle\Delta_i,\Delta_j\rangle
+=-\frac1M\int_0^a\int_0^b K''(d+u+v)\,du\,dv .
+$$
+The cusp gives $K''(x)=1/(2x)+O(1)$. Integrating the singular term at $d=0$ gives $E(a,b)\le(\log2)\sqrt{ab}$, and increasing $d$ decreases that singular contribution. The normalization divides by $2\sqrt{e_ie_j}\gtrsim \sqrt{ab\log(1/a)\log(1/b)}$. Thus the normalized off-diagonal entries of the increment Gram matrix are $O(1/\log(1/T))$, uniformly in the ratios of the three intervals. Also $U=M-K$ is increasing and concave at short times, so $|\langle Q_0,\Delta_i\rangle|\le e_i$. The Gram matrix of $Q_0$ and the three normalized increments tends uniformly to the identity. This proves positive definiteness of the four-station Gram matrix for small $T$ and
+$$
+|\det(Q_0,Q_1,Q_2,Q_3)|\sim\sqrt{8e_1e_2e_3}.
+$$
+Summing the three increments proves the formula for $e$. With $c_i=1-e_i$ and $c=1-e$, the exact axial component formula is
+$$
+\mathbf v\cdot\hat n=\frac{(1+c)\det(Q_0,Q_1,Q_2,Q_3)}
+{2\sqrt{(1+c)\prod_i(1+c_i)}\sqrt{1-c^2}}.
+$$
+The four-vertex identity applies with the cross overlaps free. For an explicit uniform error, put $\ell_T=\log(1/T)$, $s_e=\sum_i e_i$, and $b_T=(\log2+2T)/(\ell_T-2|c_0|-2)$ with $c_0$ the cusp coefficient. The off-diagonal increment correlations are in $[-b_T,0]$, hence $(1-2b_T)s_e\le e\le s_e$. If $C$ is their $3\times3$ normalized Gram and $\alpha$ is their normalized coupling to $Q_0$, then $\|\alpha\|^2\le s_e/2$. The four-dimensional normalized determinant $\mathcal D=\det C-\alpha^{\mathsf T}\operatorname{adj}(C)\alpha$ is between $1-[3b_T^2+2b_T^3+(s_e/2)(1+2b_T)^2]$ and one. The lower bound follows by expanding $\det C$ and bounding the norm of its adjugate. The upper bound is Hadamard's inequality. The exact ratio of the axial magnitude to $\tfrac12\sqrt{e_1e_2e_3/e}$ is $\sqrt{\mathcal D/\prod_i(1-e_i/2)}$. Thus the relative error is $O(\ell_T^{-2}+e)$ even when a leg shrinks faster than any power of $T$. [Exact four-vertex Spin formula](appendix-g-reflected-route-transport.md)
+
+The two-leg loop lies in a great two-sphere through the direct arc. Its Spin vector is perpendicular to that two-sphere in the initial tangent space, and therefore to $\hat n$. For a unit quaternion of the form $(u,\mathbf a)$ with $\mathbf a\cdot\hat n=0$, the absolute scalar part of its relative product with $(w,\mathbf v)$ is bounded by $\sqrt{1-(\mathbf v\cdot\hat n)^2}$ by Cauchy–Schwarz. Taking twice the inverse cosine gives the relative rotation bound.
+
+### Sharp comparison at fixed positive station fractions
+
+Suppose $t_i/T\to r_i>0$, $\sum_i r_i=1$. Minimize the relative rotation angle over all continuously selectable two-leg right joins with the same endpoints and direct logarithmic clock. Write $S_2=\sum_{i<j}r_ir_j$, $S_3=r_1r_2r_3$, and $x_+=\max(0,x)$. The minimum $\Psi_{\min}$ satisfies
+$$
+\frac{\Psi_{\min}}e\longrightarrow
+\sqrt{S_3+\bigl(\sqrt{S_2-S_3}-1/2\bigr)_+^2}.
+$$
+
+In the oriented quaternion frame with $Q_0=1$, let $\delta_i$ be the imaginary increments along the three legs and let $\delta_4=-\sum_{i=1}^3\delta_i$ close the route. Each $\delta_i$ is $O(\sqrt e)$. To second order, the imaginary part of the $j$th short-edge lift is $\delta_j/2+\sum_{i<j}\delta_i\times\delta_j/2$. Later lifts multiply on the left, so the multiplication terms contribute $-\sum_{i<j}\delta_i\times\delta_j/4$. The linear terms sum to zero. The terms involving $\delta_4$ sum to $(\sum_{i=1}^3\delta_i)\times\delta_4=0$. Hence
+$$
+\mathbf v=\tfrac14\sum_{1\le i<j\le3}\delta_i\times\delta_j+O(e^{3/2}).
+$$
+The normalized increments converge to an orthonormal triple in Gram data. Hence $\|\mathbf v\|/e\to\sqrt{S_2}/2$ and the previous axial identity gives $|\mathbf v\cdot\hat n|/e\to\sqrt{S_3}/2$. The transverse radius divided by $e$ tends to $\sqrt{S_2-S_3}/2$.
+
+The two-leg right family has every transverse direction of its Spin vector. Its magnitude ranges from zero as a limit to $\sin\theta_{\max}$, with $\tan\theta_{\max}=(1-\sqrt c)/(1+\sqrt c)$ attained at equal legs. This follows from the right-triangle half-excess and the free circle of waypoints about the endpoints. In particular $\theta_{\max}\sim e/4$. For fixed positive station fractions the target transverse radius is positive at order $e$. A best two-leg comparison aligns that direction and uses the target transverse magnitude up to the cap at leading order. The near-identity relative rotation angle is twice the Euclidean difference of the Spin vector parts up to $O(e^2)$, uniformly in this disk. Minimizing the distance to the disk gives the displayed limit. The endpoint mounts can be taken within the same regular belt since both comparison legs have angles at most the direct angle.
+
+The cap is active at leading order when $S_2-S_3>1/4$. Expanding the product and using $\sum_i r_i=1$ gives $\prod_i(1-r_i)=S_2-S_3$. Thus the cap adds a transverse discrepancy precisely when this product exceeds $1/4$.
+
+The same asymptotic comparisons apply to an exact two-right-join repair of the three-leg route. Set $\tau_i=-\log(1-e_i)$ and multiply all three $\tau_i$ by $\lambda=-\log c/\sum_i\tau_i$. The new cosines $\widetilde c_i=\exp(-\lambda\tau_i)$ have product $c$, and $\lambda\to1$ uniformly. Each new deficit is therefore asymptotic to its own $e_i$, even if it is much smaller than $e$. These cosines have a positive definite product Gram realization. Start at a unit $Q_0$ and at step $i$ take the next vertex to be $\widetilde c_i$ times the preceding vertex plus $\sqrt{1-\widetilde c_i^2}$ times a unit vector perpendicular to all earlier vertices. The inner products on every contiguous block are the products of its cosines, so the two interior joins are right in the normal metric. A rotation fixing $Q_0$ aligns the last vertex to the original signed $Q_3$. The resulting loop has the same endpoint clock and the same asymptotic axial and transverse radii. Its sharp best one-join comparison consequently has the same leading relative angle.
+
+The axial magnitude of the repair differs from that of the spectral route at the next order. For fixed positive limiting fractions, let $H(r)=-\sum_i r_i\log r_i$ and $\ell=\log(1/T)$. The cusp gives $\sum_i e_i-e\sim TH(r)/(2M)$, so $\lambda=1-H(r)/\ell+o(1/\ell)$. The normalized spectral increment Gram matrix, including $Q_0$, has diagonal one. Its off-diagonal entries are $O(1/\ell+\sqrt e)$, so its determinant is $1+O(\ell^{-2}+e)$. The repair has exact squared volume $\prod_i(1-\widetilde c_i^2)$, and each repaired deficit divided by its spectral deficit equals $\lambda(1+O(e))$. The axial identity has the same direct overlap in both cases and its ratio of other denominator factors is $1+O(e)$. Writing $z_{\rm RH}$ and $z_{\rm repair}$ for the absolute axial components, this gives $z_{\rm repair}/z_{\rm RH}=\lambda^{3/2}(1+O(\ell^{-2}+e))$ and
+$$
+z_{\rm RH}-z_{\rm repair}\sim \frac{3H(r)\sqrt{S_3}}{8M}T .
+$$
+The magnitude discrepancy persists under independent rotations about the common departure direction. For the native repair below with limiting ratios $1:2:1$, the coefficient is $9\log 2/(64\sqrt2\,M)$.
+
 ## Exact common-randomness native realization of the short RH Gram orbit
 
 `ARGUED / CERT` Use the complete corrected RH kernel $K$, mass $M=K(0)>0$ and loss $U=M-K$. The pinned local cusp gives $U'>0$ and $K''=1/(2x)+R''(x)>0$ on a sufficiently short positive interval, with $|R''|\le4$. Fix a span $H$ in this interval with $U(H)/M<2/3$. Choose a squared amplitude $\lambda$ satisfying $U(H)/M\le\lambda<2/3$.
