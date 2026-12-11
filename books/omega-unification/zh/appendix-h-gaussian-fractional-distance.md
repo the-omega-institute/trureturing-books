@@ -247,6 +247,16 @@ Z_2=\frac{E_2}{\operatorname{Tr}E_2},\qquad Z_{H,r}=\frac{H_r}{\operatorname{Tr}
 
 将越窗核的分离矩形写成可积的秩一 Laplace 积分，可把单个空间切分的非对角块迹范数一致控制在常数内。再用光滑乘子交换子及二项级数的局部递推，将此估计推广到正逼近态和有符号亏损。连续执行各二分测量，利用[有限正交压缩定理](#thm-ou-complete-finite-pinching)的迹范数压缩性，累加各切分的代价。
 
+
+::: {.theorem #thm-ou-localized-trace-power-difference title="局部化算子幂差的迹范数界" lean="D5/S3/Quantum/Analysis/TraceClass/LocalizedPowerDifference.traceNorm_localized_power_difference_le"}
+设 \(S,T\) 是完备复 Hilbert 空间上的有界压缩算子（\(\|S\|,\|T\|\le1\)），\(W\) 为任意有界算子。若 \(D=(S-T)W\) 和 \(H=TW-WT\) 属于迹类，则对每个自然数 \(n\)，\((S^n-T^n)W\) 属于迹类，且
+\[
+\|(S^n-T^n)W\|_1\le n\|D\|_1+\binom n2\|S-T\|\,\|H\|_1.
+\]
+:::
+
+取 \(S=1-K_A\)，\(T=PSP+QSQ\)，\(W=\psi\) 为支撑在窗内的光滑乘子。分离矩形和光滑交换子估计提供两项局部迹类前提。左乘 \(P\) 后，利用 \(\|S-T\|\le2\)，得到空间切分证明的有限幂次估计。
+
 下界来自真实半线极限。选择位于 \([A^{-3/4},A^{-1/4}]\) 内的二倍深度条带。半线亏损在固定条带上的压缩是非零正迹类算子，必存在一个切分使其两侧非对角块非零。把条带内相应的两支单位测试向量缩放回每个互不相交的条带，利用一致的局部极限累加非对角配对。每增加一个这样选择的切分便得到常数量级的未归一化下界。
 
 记原两宽度态差 \(\Xi_r=\sigma_r-\rho_r\)。其迹范数扰动也有精确的最坏情形尺度
@@ -258,3 +268,22 @@ Z_2=\frac{E_2}{\operatorname{Tr}E_2},\qquad Z_{H,r}=\frac{H_r}{\operatorname{Tr}
 \tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
 \]
 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9828#issuecomment-7607729896)
+
+## 分数阶空间测量的精确阈值 {#sec-ou-gaussian-tail-fractional-spatial-pinching}
+
+阶数 \(1<r\le2\) 时，亏损 \(E_r=PK_A^rP-B^r\) 为正迹类算子，记 \(e_r=\operatorname{Tr}E_r\)，\(Z_r=E_r/e_r\)。对于固定的紧阶数区间 \(J=[1+\delta,2]\)（\(0<\delta\le1\)），书面证明给出对 \(r\in J\) 一致的最坏情形估计
+\[
+\begin{aligned}
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(Z_r)&\asymp_J\min\{1,k/\log A\},\\
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(\Xi_r)&\asymp_J\frac{\log A}{A}\min\{1,k/\log A\}.
+\end{aligned}
+\]
+上确界遍及至多 \(k\ge1\) 个内部切分点的区间划分。对每个 \(A,r,k\)，同一个划分达到两项下界的量级。两侧采用相同的至多 \(m\ge2\) 个深度区间时，\(m\) 替代 \(k\)；一致消失的阈值仍为 \(o(\log A)\)。
+
+证明使用另一项书面推导。将 \(S^nW-WT^n\) 与 \(T^nW-WT^n\) 的有序望远镜展开相减，得到局部幂差的线性上界 \(n\|D\|_1+2(n-1)\|H\|_1\)（\(n\ge1\)）。二项系数 \(a_n(r)=(-1)^n\binom rn\) 满足 \(\sum_{n\ge1}n|a_n(r)|=2r\)。因此每个空间切分对未归一化亏损的迹范数扰动存在与 \(A\) 和 \(1<r\le2\) 无关的常数上界。真实半线极限的非零正迹类条带压缩提供跨切分配对，在紧阶数区间取有限组测试向量，再在分离的二倍深度条带中累加配对，给出匹配的下界。
+
+任意有限可测空间划分仍精确保留空间边缘分布。利用跨过阶数一的归一化深度律与阶数二的迹范数过渡估计，可得
+\[
+\tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
+\]
+这里的相对渐近等价对所有 \(1<r\le2\) 与有限可测空间划分一致成立，包括随 \(A\) 趋近阶数一的情形。阶数一处的算子导数需要进一步的迹类控制，书面证明给出了抽象对角反例。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9851#issuecomment-7610095595)
