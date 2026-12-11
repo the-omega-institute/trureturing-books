@@ -986,3 +986,5 @@ $$
 \mu((-\infty,-M])\le C(1+M)^2 e^{-M/2}.
 $$
 For the right tail take $R=M-1$ for large $M$, so $[M,\infty)^d$ lies above $\delta_R$. For the left tail take $R=3M$, giving $\omega=e^{-M/2}$. The triangle bound gives $|R_{z_R}(\delta_R-t)|\le C(1+M+|t|)^2$, and integrating against $e^{t/2}$ up to $-M+d$ proves the estimate. The constants can be enlarged for bounded $M$. These tails give an analytic Laplace transform on $-1/2<\operatorname{Re}s<1/6$. A positive measure with the same moments shares the integrals of the nonnegative Taylor truncations of $\cosh(a t)$ for $0<a<1/6$, and hence its finite integral. The two Laplace transforms have the same Taylor series at zero, so they agree on the imaginary axis. Fourier uniqueness determines the measure.
+
+[Finite moments of limiting prime amplitudes](appendix-g-prime-moment-resolution.md)
