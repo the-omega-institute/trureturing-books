@@ -232,3 +232,29 @@ The original contrast of the two widths satisfies
 since \(\Pi_A\) fixes \(B^r\) exactly and \(\operatorname{Tr}(PK_A^rP)=A/(2\pi r)\). The leading coefficients of both the trace distance and the endpoint-strip measurement are consequently preserved.
 
 There is an abstract obstruction to arbitrarily fine spectral partitions under the near-commutation and continuous limiting spectral measure hypotheses. Take \(2n\) equally spaced midpoint spectral values, and mix the equal superpositions of consecutive disjoint pairs of basis vectors with weights \(1/n\). The commutator trace norm is \(1/(2n)\) and the spectral cumulative error is \(1/(4n)\). Splitting each pair into two intervals gives trace-norm disturbance exactly \(1\). Along a dyadic sequence of refinements, a fixed partition into two Borel sets can also split the pairs. This example identifies the scope of the abstract hypotheses. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9785#issuecomment-7601891289)
+
+## Sharp resolution threshold of spatial depth measurements {#sec-ou-gaussian-tail-sharp-spatial-pinching}
+
+Fix a real order \(r\ge2\) and retain the cutoff-first convention. For a finite spatial interval partition \(\mathscr P\) of the unit window, define unread pinching by \(\Pi_{\mathscr P}(X)=\sum_{D\in\mathscr P}M_D X M_D\) and the disturbance by \(\mathcal D_{\mathscr P}(X)=\|X-\Pi_{\mathscr P}(X)\|_1\). Let \(k\) be the allowed number of interior cuts. Write
+\[
+Z_2=\frac{E_2}{\operatorname{Tr}E_2},\qquad Z_{H,r}=\frac{H_r}{\operatorname{Tr}H_r},\qquad Z_{E,r}=\frac{E_r}{\operatorname{Tr}E_r}.
+\]
+The written proof gives matching worst-case bounds. For each \(Z\in\{Z_2,Z_{H,r},Z_{E,r}\}\),
+\[
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(Z)\asymp_r\min\{1,k/\log A\},\qquad k\ge1.
+\]
+With a common partition into at most \(m\ge2\) depth intervals on both sides, the same order holds with \(m\) in place of \(k\). The comparison constants are independent of the cut locations and their movement with \(A\). Thus the disturbance vanishes uniformly over these partitions exactly when the allowed number of depth intervals is \(o(\log A)\).
+
+Expressing the separated rectangles of the crossing kernel as integrable rank-one Laplace integrals gives a uniform trace-norm bound for the off-diagonal blocks at a single spatial cut. Smooth multiplier commutators and localized binomial recursions extend this bound to the positive proxy and signed defect. Successive binary measurements accumulate the individual cut bounds by the trace-norm contraction in the [finite orthogonal pinching theorem](#thm-ou-complete-finite-pinching).
+
+The lower bound uses the actual half-line limit. Select dyadic depth bands within \([A^{-3/4},A^{-1/4}]\). The half-line defect compressed to a fixed band is a nonzero positive trace-class operator, so some cut in the band has a nonzero cross block. Rescale the corresponding pair of unit test vectors into each disjoint band. The uniform local limit allows their off-diagonal pairings to be added. Each selected cut contributes an unnormalized lower bound of constant order.
+
+For the original two-width contrast \(\Xi_r=\sigma_r-\rho_r\), the sharp worst-case disturbance scale is
+\[
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(\Xi_r)\asymp_r\frac{\log A}{A}\min\{1,k/\log A\}.
+\]
+Every finite measurable spatial partition preserves the expectation of every multiplication observable exactly, including the mass contrast in the endpoint strips. The leading strip contrast and trace-norm contractivity therefore give, uniformly over all such spatial partitions,
+\[
+\tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
+\]
+[Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9828#issuecomment-7607729896)

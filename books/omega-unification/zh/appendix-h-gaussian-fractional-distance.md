@@ -232,3 +232,29 @@ d_A=\sup_{0\le s\le1}|\nu_A([0,s])-s|,\qquad
 因为 \(\Pi_A\) 精确固定 \(B^r\)，而 \(\operatorname{Tr}(PK_A^rP)=A/(2\pi r)\)。因此原有迹距离及端点条带测量的领先系数保持不变。
 
 对于抽象的近似交换态和连续极限谱测度，任意精细谱划分会有实质障碍。取 \(2n\) 个均匀中点谱值，将每对相邻基向量的等权叠加态以权重 \(1/n\) 混合。交换子的迹范数为 \(1/(2n)\)，谱累积分布误差为 \(1/(4n)\)。把每对拆成两个区间会造成恰为 \(1\) 的迹范数扰动。对二进制细分序列，固定的两个 Borel 集也能拆开这些对。此反例确定了抽象前提的适用边界。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9785#issuecomment-7601891289)
+
+## 空间深度测量的精确分辨率阈值 {#sec-ou-gaussian-tail-sharp-spatial-pinching}
+
+固定实阶数 \(r\ge2\)，沿用先取高斯截断极限的约定。对单位窗的有限空间区间划分 \(\mathscr P\)，定义不读取测量结果的压缩 \(\Pi_{\mathscr P}(X)=\sum_{D\in\mathscr P}M_D X M_D\)，并记 \(\mathcal D_{\mathscr P}(X)=\|X-\Pi_{\mathscr P}(X)\|_1\)。设 \(k\) 为允许的内部切分点数量。令
+\[
+Z_2=\frac{E_2}{\operatorname{Tr}E_2},\qquad Z_{H,r}=\frac{H_r}{\operatorname{Tr}H_r},\qquad Z_{E,r}=\frac{E_r}{\operatorname{Tr}E_r}.
+\]
+书面证明得到以下最坏情形的同阶估计。对每个 \(Z\in\{Z_2,Z_{H,r},Z_{E,r}\}\)，
+\[
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(Z)\asymp_r\min\{1,k/\log A\},\qquad k\ge1.
+\]
+两侧采用相同的至多 \(m\ge2\) 个深度区间时，估计中的 \(k\) 换成 \(m\)，同阶结论仍成立。上下界常数独立于切分点位置及其随 \(A\) 的变化。因而对所有这些划分一致消失的充要条件为允许的区间数量 \(o(\log A)\)。
+
+将越窗核的分离矩形写成可积的秩一 Laplace 积分，可把单个空间切分的非对角块迹范数一致控制在常数内。再用光滑乘子交换子及二项级数的局部递推，将此估计推广到正逼近态和有符号亏损。连续执行各二分测量，利用[有限正交压缩定理](#thm-ou-complete-finite-pinching)的迹范数压缩性，累加各切分的代价。
+
+下界来自真实半线极限。选择位于 \([A^{-3/4},A^{-1/4}]\) 内的二倍深度条带。半线亏损在固定条带上的压缩是非零正迹类算子，必存在一个切分使其两侧非对角块非零。把条带内相应的两支单位测试向量缩放回每个互不相交的条带，利用一致的局部极限累加非对角配对。每增加一个这样选择的切分便得到常数量级的未归一化下界。
+
+记原两宽度态差 \(\Xi_r=\sigma_r-\rho_r\)。其迹范数扰动也有精确的最坏情形尺度
+\[
+\sup_{\mathscr P}\mathcal D_{\mathscr P}(\Xi_r)\asymp_r\frac{\log A}{A}\min\{1,k/\log A\}.
+\]
+任意有限可测空间划分都精确保留乘法观测量的期望，包括端点条带的质量差。由该条带的领先系数与迹范数压缩性进一步得到，对所有这样的空间划分一致成立
+\[
+\tfrac12\|\Pi_{\mathscr P}(\Xi_r)\|_1\sim\tfrac12\|\Xi_r\|_1\sim\frac{r c_r}{\pi}\frac{\log A}{A}.
+\]
+[完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9828#issuecomment-7607729896)
