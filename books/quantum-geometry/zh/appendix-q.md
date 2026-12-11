@@ -381,6 +381,46 @@ $$
 
 两种量子化可以在共同的端点测量上比较。在平方根理论中，去除共同相位后的未来振幅对每个态均强收敛，故联合位置 $(u,\varphi)$ 的概率律按全变差收敛。固定 $p$ 并限制在正电荷扇区后，体积钟端点的标量边缘律用乘子 $S(E)=\exp[i(2E-2E\log(2E/\sqrt D))/\hbar]$，标量钟端点使用 $r_\theta(E)$ 的连续平方根 $M_\theta(E)$。从电荷振幅到能量振幅的酉变换为 $(Uf)(E)=\sqrt{J'(E)}f(J(E))$。两种读数都先乘相位，再按 $J$ 零延拓并进行全直线的标量位置测量。常数相位不影响测量。写 $M_\theta/S=c_\theta e^{i\Delta_\theta}$，其中 $c_\theta=\lim_{E\to\infty}M_\theta/S$ 的模为一，并取 $\Delta_\theta(E)\to0$。相对相位的主项为 $\hbar/(24E)$，对 $\theta$ 一致。对支撑于 $E\ge E_0>|p|$ 的态，若 $E_0/\hbar$ 充分大，保留一个量子比特，并允许按标量结果选择比特测量时，所得联合概率律的全变差上确界为 $\sin(\Delta_\theta(E_0)/2)\sim\hbar/(48E_0)$。只记录标量测量结果时，最优全变差介于该值的 $1/\sqrt2$ 倍与该值之间，故两种距离具有相同的高能阶。这一比较针对指定的端点测量。完整关系动力学的换钟映射仍是开放问题。 [体积钟和标量钟的端点读数](https://github.com/the-omega-institute/trureturing-experiments/blob/d0dac5033b8372fa9e5391c08d5b1804318ca60c/experiments/quantum-geometry/radiation-volume-scalar-endpoint-readout/README.md) · [高能端点区分界](https://github.com/the-omega-institute/trureturing-experiments/blob/de99ec78cc76ff9c332c50bb0a23944f3f009017/experiments/quantum-geometry/radiation-clock-endpoint-discrimination/README.md)
 
+在带电经典几何上，还可以追问最小耦合 Klein–Gordon 试探场的应力是否允许这样的端点幂律。在给定的均匀几何上，令 $\chi$ 为一个归一化实 Fourier 模的振幅，$\Pi=V\dot\chi$ 为其动量。每个固定模都有端点数据 $A,B$，当固有时 $t\downarrow0$ 时，$\chi=A+B\log t+o(1)$，且 $\Pi\to LB$。两解的守恒辛形式为 $L(A_1B_2-B_1A_2)$。将实模的空间均方归一化为一，并按共动坐标取空间平均。由于 $V\sim Lt$，非零对数系数给出的平均共动能量密度渐近于 $|B|^2/(2t^2)$，因而 $\int V\rho\,dt$ 发散。对每个模，有界分支 $B=0$ 的 $\int V\rho\,dt$ 有限，并构成端点数据的 Lagrange 子空间。这一结论针对给定几何上的固定模。 [带电端点的试探场数据](https://github.com/the-omega-institute/trureturing-experiments/blob/b6efda98788489512e167a171fd6c7c6141716db/experiments/quantum-geometry/radiation-charged-endpoint-test-field/README.md)
+
+在紧致带电背景的正则固有时切片上，对同一正则场，瞬时振子真空与均匀纯 Hadamard 参照态给出不等价的 Fock 表示。对于大坐标波数 $N$，瞬时数据的负频系数主导模长为 $|w_{T_{\mathrm{osc}}}|/(4w^2)$，其中 $w=(V/L)\Omega$、$dT_{\mathrm{osc}}/dt=L/V$。它对各方向一致为 $N^{-1}$ 阶。相应的位置与动量混合协方差之差也不具备光滑 Hadamard Cauchy 核之差所要求的快速衰减。在 Hadamard 参照态中，将坐标波数截断在 $N\le R$ 后，尖锐时刻的空间平均能量比的真空方差渐近于 $R^3$ 乘一个正常数。按真空均值与方差标准化后，真空概率律弱收敛于高斯律。对任意确定的标量减法，未缩放的概率律在每个固定有界区间上的概率趋于零。 [尖锐时刻应力与 Hadamard 比较](https://github.com/the-omega-institute/trureturing-experiments/blob/11d3c3ab9458020aa58697ee3ecaf11914e74aba/experiments/quantum-geometry/radiation-charged-sharp-time-hadamard/README.md)
+
+构造时空观测量时，以 $J^2/(2V^2)$ 归一化能量密度并作空间平均。取支撑在 $\sigma>0$ 内的非负光滑紧支撑窗 $g(\sigma)$，其积分为一，再在固有时 $t=\varepsilon\sigma$ 处作时间平均。Hadamard 参照态的方差由各模二量子振幅先作时间积分、再取模平方所得，保留了不同时刻之间的相关性。对每个固定窗，这些振幅平方可和。中心化 Wick 应力在有限模 Schwartz 核心上闭包后自伴，且中心化截断算子按强预解式意义收敛。当 $\varepsilon\downarrow0$ 时，参照真空方差渐近于 $\varepsilon^{-2}$ 乘一个严格正的常数。对参照 Fock 表示中的任意固定正规态，以真空均值和方差作标准化，所得概率律弱收敛于高斯律。保留尺度为 $\Lambda$ 的方向性紫外截断时，只要 $\varepsilon\Lambda\to\infty$，同一极限仍成立。 [时间涂抹的 Wick 应力与高斯极限](https://github.com/the-omega-institute/trureturing-experiments/blob/5c7dc7ecd369c95c02ba5e5f1f36c21869982215/experiments/quantum-geometry/radiation-charged-time-smeared-variance/README.md)
+
+计算该能量比的均值时，在局域协变 Hadamard 处方中固定质量尺度 $M_{\mathrm H}$。记 $c=4\delta-6\delta^2=\kappa J^2/L^2$。涂抹均值为 $A_g\varepsilon^{-2}\log(1/\varepsilon)+B_{g,M_{\mathrm H}}\varepsilon^{-2}+o(\varepsilon^{-2})$，其中
+
+$$
+A_g=\frac{\hbar\kappa}{4\pi^2}
+\left(\frac1{15}-\frac{3c}{80}\right)
+\int g(\sigma)\sigma^{-2}\,d\sigma>0.
+$$
+
+主导系数来自度规缩放时 Hadamard 尺度改变所引出的局域曲率项。固定的有限曲率项可以改变次阶系数。在此给定的紧致背景上，改用任意另一个固定 Hadamard 态，涂抹均值的改变量有界。该结论也适用于具有空间相关性的态。 [Hadamard 尺度下的能量与压强](https://github.com/the-omega-institute/trureturing-experiments/blob/c2f8eadb7ec7a25b75ac070a753f16ba0343d045/experiments/quantum-geometry/radiation-charged-hadamard-mean-scaling/README.md)
+
+取两个横向周期相同的对称参照态，并在保持经典辐射归一化和标量电荷固定时，形式上用 $\lambda$ 乘以半经典应力。记 $h=S/L=1-3\delta$、$K=\kappa\hbar/(16\pi^2)$、$\Delta=ch/10$ 和 $B_{\mathrm v}=c(1/10+3c/80)$。应力的对数项给出一阶变分
+
+$$
+\frac{\partial_\lambda S|_0}{L}
+=-K\Delta\,t^{-2}\log(1/t)+O(t^{-2}),\qquad
+\frac{\partial_\lambda V|_0}{L}
+=-KB_{\mathrm v}\,t^{-1}\log(1/t)+O(t^{-1}).
+$$
+
+这些受迫响应在给定的经典度规上计算。能量密度的非零 $t^{-4}\log(1/t)$ 项比固定有限曲率二次项的 $O(t^{-4})$ 阶更大，因而原带电幂律在固定耦合方程中不能保持。 [对数应力与一阶变分](https://github.com/the-omega-institute/trureturing-experiments/blob/c2f8eadb7ec7a25b75ac070a753f16ba0343d045/experiments/quantum-geometry/radiation-charged-hadamard-mean-scaling/README.md)
+
+同一试探场方程给出更广的端点几何限制。取紧致对角 Bianchi I 度规 $a_i(t)=a_{i,0}t^{p_i}A_i(t^\nu)$，其中 $0<p_i<1$、$\nu>0$，且 $A_i$ 光滑为正、$A_i(0)=1$。标量场最小耦合，处于固定 Hadamard 态，允许守恒共动辐射和刚性物质，并允许曲率二次阶以内固定有限的引力耦合。令 $p_\Sigma=\sum_i p_i$、$q_\Sigma=\sum_i p_i^2$。在 $p_\Sigma<2$ 的范围，局域对数能量系数正比于
+
+$$
+F(p_\Sigma,q_\Sigma)=p_\Sigma^2(p_\Sigma^2-12p_\Sigma+18)
++(6-4p_\Sigma)q_\Sigma-9q_\Sigma^2.
+$$
+
+对数迹系数正比于 $C=q_\Sigma+p_\Sigma^2-2p_\Sigma$。曲率多项式恒等式合并两个给定的曲率作用量系数。在各幂均为正时，共同零点当且仅当三个方向的 $p_i$ 都等于 $1/2$。该等幂情形的下一阶迹系数为 $\hbar/(3840\pi^2)$，对应 $t^{-4}$ 阶，也造成矛盾。当 $p_\Sigma=2$ 时，不等幂由压强差中的对数项排除，等幂由包含红外贡献的完整对数能量排除。$2<p_\Sigma<3$ 时，正的端点动量能量主导空间平均时间约束。由这些解析论证可排除上述可微对角幂律类的全部端点。 [对角幂律端点估计](https://github.com/the-omega-institute/trureturing-experiments/blob/58a3ba63cd08f3d717126cf875cff2cf8a8d4f35/experiments/quantum-geometry/radiation-diagonal-power-law-obstruction/README.md) · [冻结的曲率多项式](lean:D5/S3/Quantum/Analysis/NullConeGravity/DiagonalCurvaturePolynomial.diagonal_curvature_polynomial)
+
+等幂度规仍可作为检验对数修正的起点。对平直紧致 FLRW 形式 $a(t)=a_0t^{1/2}L_t^\gamma e^{f(1/L_t)}A(t^\nu)$，令 $L_t=\log(t_0/t)$，光滑因子满足 $f(0)=0$、$A(0)=1$。主阶迹方程固定 $\gamma=-1/720$。固定 $t_0$、Hadamard 处方和有限引力耦合后，若 $f$ 的首个不同系数对应 $dL_t^{-m}$，主导迹差为 $-3m\hbar d\,t^{-4}L_t^{-m}/(16\pi^2)$。这一非零系数依次确定每个 Taylor 系数。对均匀参照态，Borel 定理给出的光滑实现使全张量残差对任意固定正整数 $N$ 均为 $O(t^{-4}L_t^{-N})$。这构成形式渐近解。固定耦合下的精确可解性以及小于每个逆对数阶的余项仍是开放问题。 [主阶对数修正](https://github.com/the-omega-institute/trureturing-experiments/blob/e2129341bbffe4edcbd37058603f05be9d3be10b/experiments/quantum-geometry/radiation-log-corrected-endpoint/README.md) · [次阶迹](https://github.com/the-omega-institute/trureturing-experiments/blob/f733b69fedfe000a84559106e7ffa9d176011084/experiments/quantum-geometry/radiation-log-endpoint-trace-correction/README.md) · [逆对数递推](https://github.com/the-omega-institute/trureturing-experiments/blob/1caccab38a33138400243672bad1e60fc2749231/experiments/quantum-geometry/radiation-log-profile-response/README.md)
+
+在给定的对数度规上，态信息出现在另一尺度。对同一处方中的两个固定 Hadamard 态，令 $C_B(x,x')$ 表示端点动量 $B=\lim_{t\downarrow0}a^3\dot\phi$ 的对称二阶矩之差。能量差的首项为 $C_B(x,x)/(2a^6)$。改变守恒均匀刚性电荷能逐点抵消该项，当且仅当 $C_B(x,x)$ 为常数且改变后的电荷平方仍非负。取适当的正弦、余弦相干态混合，即使做到这一抵消，仍有空间梯度贡献，其平均相对于 $a^{-4}$ 增长，因而无法由常数辐射修正吸收。即使固定完整应力均值，仍有独立的涨落信息。对固定光滑解 $u$ 作相干位移 $Xu$ 并取有限混合，可以使一、二点函数相同而 $X$ 的四阶矩不同。任意两个应力窗的对称连通协方差之差，等于这一四阶矩差与 $u$ 的两个经典涂抹应力的乘积。这在同一度规上给出噪声核的秩一变化。 [态依赖的端点动量](https://github.com/the-omega-institute/trureturing-experiments/blob/6d547641b8907c72868862c49463426e784d6595/experiments/quantum-geometry/radiation-log-endpoint-state-momentum/README.md) · [均值相同而噪声不同](https://github.com/the-omega-institute/trureturing-experiments/blob/f793331887baae43e745e1bc8a3ac5db97d3d2f3/experiments/quantum-geometry/radiation-log-endpoint-noise-nonclosure/README.md)
+
 固定正的 $\hbar$ 并增加纵向模时，出现新的障碍。利用非负权重 $1\pm\cos(kx)$ 的 Jensen 不等式，由对数迹的均值与第 $k$ 个 Fourier 系数绝对值的指数从下方控制正构形能量。在声模或冻结面积规范相干极化中，该线性正交变量的相干噪声方差均正比于 $k$ 增长。一组高频模遂在指定均值时给出 $\|B_N\|\le C\exp(-c\sqrt N)$。量子化均值且采用一致的 Fock 嵌入时，$B_N$ 强收敛到零，$K_N$ 的每个有界能量谱投影均强收敛到零。获得非平凡的连续动力学需要进一步构造。 [未重整化纵向截断逃逸](https://github.com/the-omega-institute/trureturing-experiments/blob/1d92d233dfdf31fc516046c41cf82790641cdecb/experiments/quantum-geometry/radiation-reciprocal-continuum-obstruction/README.md)
 
 利用形状总变差及增长的动量噪声可以证明，在两种参考相干极化中仅改变对数迹均值仍然发生截断逃逸。更强的结果去除了相干度量假设。在次数为 $N$ 的完整实 Fourier 空间中，置 $d=2N$ 并任意指定 $q,P$ 的均值。经典次水平集 $\{H\le E\}$ 的相空间体积至多为 $2(CE^2/N^2)^d$。对空间平移取平均得出 $e^q$ 样本均值有界的网格。固定 $q$ 后，动量除以 $R$ 的相邻样本差分落在 $\ell^1$ 球内。从带权差分到前 $2N$ 个动量样本的映射行列式为 $(\prod_jR_j)/(\sum_jR_j)$，从而得到体积的阶乘因子。任意归一化协变相干态的测量概率由相空间体积除以 $(2\pi\hbar)^d$ 从上方控制。因此对充分大的 $N$，$K_N$ 的谱底至少为 $c_\hbar N-1$，并且这一界对两个均值和相干态选择一致成立。量子化均值且相干读数具有紧性时，倒数算子与有界能量谱投影强收敛到零。 [均值反项](https://github.com/the-omega-institute/trureturing-experiments/blob/5e79d408830e22bb888180c5c89de1e9b10a1026/experiments/quantum-geometry/radiation-mean-counterterm-obstruction/README.md) · [协变相空间体积界](https://github.com/the-omega-institute/trureturing-experiments/blob/d3883e64b066893191b45a440c79f03d8bbbaa96/experiments/quantum-geometry/radiation-coherent-cell-volume-obstruction/README.md) · [Lean 验证的带权差分行列式](lean:D5/S3/Quantum/Analysis/NullConeGravity/WeightedDifferenceDeterminant.weighted_difference_determinant)
