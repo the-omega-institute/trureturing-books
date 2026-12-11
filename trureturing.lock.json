@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a2855c93928f513f6c1b5d9c39a27e11acf5963f",
-  "pinned_at": "2026-12-11T13:27:21Z",
+  "commit": "47cd840f4ee9b35d4f025fcffc2dfb721bb27d11",
+  "pinned_at": "2026-12-11T14:07:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42611,6 +42611,19 @@
       "statement_id": "sha256:544bab1da74377d730da774b8a4e819c2ae05ed8bd08302690f80efa5203f0e1",
       "line": 61,
       "signature": "theorem cyclic_power_contraction (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) : ∃ N : ℕ, 1 ≤ N ∧ ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ‖cyclicStep U v ^ N‖ ≤ q"
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredFiniteDeadline.survival_zero_iff_phased_cycle": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredFiniteDeadline",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredFiniteDeadline.survival_zero_iff_phased_cycle",
+      "kind": "theorem",
+      "statement_id": "sha256:0578db1f6e49a8eeed9e0f2195a6bb6c85cbcd0386dec5858a30a85ff2af7032",
+      "line": 31,
+      "signature": "theorem survival_zero_iff_phased_cycle [FiniteDimensional ℂ E] (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) (N : ℕ) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn.realize_vanishing_overlaps": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredNearCycleReturn",
