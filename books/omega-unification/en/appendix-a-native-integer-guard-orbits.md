@@ -9,11 +9,11 @@ If endpoints report only unoriented rational rays, with separate zero and undefi
 Can the central sign be recovered consistently under composition? Neither group projection, nor the $384\to192$ monoid projection, has a homomorphic section. A chosen calibrated set section instead gives an exact binary multiplication defect, and one additional sign register updates the signed total through every finite actual word. That bit is necessary in the worst case at each fixed $n\ge2$, with lengths $0,1$ as exceptions. Two full-domain actual words first have opposite totals at common length $2$, and occur at every $n\ge2$; a single full-domain word first equals $-I$ at length $3$, and occurs at every $n\ge3$. We establish these composition and length results after constructing the central quotient, then recover complete histories and their exact information costs.
 
 If a known nonzero reference is additionally retained, with supplied signed block actions and a joint ray report at one common scale, its coordinates recover the central sign.
-We give an explicit free probe of squared norm $484$ and scalar reference $22$ that make opposite totals yield orthogonal joint rays.
+The linked comparison gives an explicit free probe of squared norm $484$ and scalar reference $22$ that make opposite totals yield orthogonal joint rays.
 We also retain the original squared-norm-$340$ probe and prove that exactly two rational reference coordinates are needed for orthogonality in this block family.
 These are added observation hypotheses; original guards, the independent domain mark, and endpoint history fibers remain in force.
 
-`ARGUED` This is an algebraic derivation in the book's [Appendix B.2, Tier 3](appendix-b.md#sec-ou-appb-epistemic-ledger), with the complete argument on this page. It connects the [integer parity argument in G.6](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap) and [§15.5.3 and its fixed 64-gate definition](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) to guards at every step, all integer inputs, and changes of scale. Guards are always checked at the original integer scale; common coordinate factors are never removed during execution.
+`ARGUED` This is an algebraic derivation in the book's [Appendix B.2, Tier 3](appendix-b.md#sec-ou-appb-epistemic-ledger), with the native foundations proved on this page and the joint-reference topic linked below. It connects the [integer parity argument in G.6](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap) and [§15.5.3 and its fixed 64-gate definition](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3) to guards at every step, all integer inputs, and changes of scale. Guards are always checked at the original integer scale; common coordinate factors are never removed during execution.
 
 ## G.6.1.1 The fixed alphabet and the exact result {#ou-integer-guard-main}
 
@@ -656,206 +656,9 @@ This lower bound concerns current quotient state and the declared exact model; i
 
 ## G.6.1.8e Signed endpoints with a jointly retained reference {#ou-integer-joint-reference}
 
-An isolated ray forgets sign because the whole vector may change sign together. Projecting it jointly with an unchanged reference fixes that common ratio.
-Explicitly add an integer $k\ge1$, a fixed known nonzero vector $\mathbf r\in\mathbb R^k$ in the same calibrated frame and Euclidean metric, and the action of the **signed** group $B_T$
+A nonzero reference retained and reported at the same common scale recovers the signed native endpoint. The complete [block model, exact inverses, free probe, and centre-pair comparison](appendix-a-native-quotient-sections.md#ou-signed-joint-reference-model) are on the comparison page: $\xi=(2,4,8,20)$ has squared norm $484$, and reference $22$ makes every centre pair orthogonal. The retained seed $s=(2,4,8,16)$ has squared norm $340$; reference $(18,4)$ attains centre orthogonality with the minimum of two rational coordinates in that fixed family.
 
-$$
-A(g)=\operatorname{diag}(g,I_k),\qquad (x,\mathbf r)\longmapsto(gx,\mathbf r).
-$$
-
-A joint unoriented ray identifies the entire nonzero vector under **one common** nonzero real multiplier; rational constructions use rational coordinates and exact rational representatives.
-At an original integer input $x$, execute every original four-coordinate prefix guard and reply $\bot$ on failure; only on legal inputs is the exact joint report $[(gx,\mathbf r)]$ supplied.
-Joint preparation, reference retention, the block action, and joint readout are the added conditions here.
-
-Block multiplication and transposition give directly
-
-$$
-\begin{aligned}
-A(g)A(h)&=A(gh),& A(I)&=I,\\
-A(g)^{-1}&=A(g^{-1}),& A(g)^{\mathsf T}A(g)&=I.
-\end{aligned}
-$$
-
-The extended chronological total is $A(M_n)\cdots A(M_1)=A(g_W)$, with the reference unchanged. Equality of linear blocks forces $g=h$, proving linear faithfulness.
-If two actions agree on the entire ambient projective space, then for every $x\in\mathbb R^4$ we have $[(gx,\mathbf r)]=[(hx,\mathbf r)]$.
-A nonzero reference component forces the ratio to be $1$, so all $gx=hx$ and $g=h$. The ambient projective action is faithful as well.
-
-Specifically, if a report representative is $(b,t)=\lambda(y,\mathbf r)$, choose any known nonzero $r_j$. Then
-
-$$
-t_j\ne0,\qquad y=\frac{r_j}{t_j}b,\qquad
-t=\frac{t_j}{r_j}\mathbf r.
-$$
-
-The last equality checks that all reference components share the same ratio; other reference coordinates may be zero.
-Every positive or negative nonzero $\lambda$ cancels, with no square root. Thus $y\mapsto[(y,\mathbf r)]$ is injective and recovers all four signed coordinates relative to the known reference.
-
-On the block action's fixed-reference slice, the algebraic probe map $g\mapsto[(gx,\mathbf r)]$ has equal values exactly when $gx=hx$, equivalently when $h^{-1}g$ fixes $x$.
-Hence this map recovers every $g\in B_T$ if and only if
-
-$$
-\operatorname{Stab}_{B_T}(x)=\{I\}.
-$$
-
-For necessity compare a nonidentity stabilizer element with $I$; sufficiency follows from the condition on $h^{-1}g$.
-Supplying these values in execution also requires the original word to be legal there; the probe $\xi$ below meets this for every word.
-Nonzero is insufficient: $C=L(u,u)\ne I$ fixes input $2$. Every nonzero $x$ does separate the algebraic joint values for $g,-g$: equality would force $gx=-gx=0$, contradicting invertibility of $g$.
-
-This representation does not factor through the old quotient $\mathcal P$: $g,-g$ have the same old class but different actions at a nonzero probe.
-Also $A(g)=\lambda A(-g)$ would force $\lambda=1$ from the identity reference block and then a contradiction.
-It is an added representation of the signed group, not a section selecting its actual lifts from the quotient; the [group and monoid nonsplitting obstructions](#ou-integer-central-lifts) remain.
-
-The distinction occurs for original actual words. The [opposite-length result](#ou-integer-word-lengths) gives $U_2=(C,C),V_2=(D_2,D_3)$, legal on all $X$, with totals $C^2,-C^2$.
-Appending the same copies of $C$ gives opposite words at every common length $n\ge2$.
-All original-input old ray, zero, and undefined replies and domain marks agree, whereas joint reports differ at every nonzero input.
-Even supplying their common length, tables, calibration, and reference number cannot make old endpoint data produce both correct new reports.
-
-Deterministic adaptive old queries obey the same obstruction: equal earlier replies force the same next input, stopping decision, and answer, inductively.
-Projectivizing $[gx]$ and $[\mathbf r]$ separately, or appending a reference number after sign loss, preserves this collision and supplies no joint vector at one common scale.
-Physically providing joint preparation, action, and readout is a separate implementation condition.
-
-For a free probe with a rational balanced reference, retain the original seed $s$ and its [complete decoder](#ou-integer-guard-observer), and additionally put
-
-$$
-\xi=(2,4,8,20)=2\xi_*,\qquad \xi_*=(1,2,4,10),
-\qquad N(\xi)=4+16+64+400=484=22^2.
-$$
-
-The [uniform guard](#ou-integer-guard-prefixes) enables every actual letter at $\xi$ because its norm is even. Norm preservation and induction make every prefix of every finite word, including the empty word, legal at the original scale.
-Reference $22$ does not enter the native guard. Write $y=g\xi$, $M=(M_{ij})_{0\le i,j\le3}$; the following row rules recover all sixteen coefficients.
-
-For $g\in B_{\mathrm{diag}}$, the matrix is a signed permutation. The distinct reply magnitudes $2,4,8,20$ occur once each.
-In row $i$, $|y_i|=\xi_j$ locates the unique nonzero column $j$; set $M_{ij}=\operatorname{sgn}(y_i)$ and the other three entries to zero. All four reply coordinates are even.
-
-For $g\notin B_{\mathrm{diag}}$, write $M_{ij}=\epsilon_{ij}/2$. Then
-
-$$
-y_i=\epsilon_{i0}+2\epsilon_{i1}+4\epsilon_{i2}+10\epsilon_{i3},
-\qquad \epsilon_{ij}\in\{\pm1\}.
-$$
-
-Each $y_i$ is odd. Since $10>1+2+4=7$, it is nonzero and $\epsilon_{i3}=\operatorname{sgn}(y_i)$. Removing that term, put
-
-$$
-\begin{aligned}
-d_i&=y_i-10\operatorname{sgn}(y_i),& n_i&=(d_i+7)/2\in\{0,\ldots,7\},\\
-b_{ij}&=\left\lfloor\frac{n_i}{2^j}\right\rfloor
--2\left\lfloor\frac{n_i}{2^{j+1}}\right\rfloor&& (j=0,1,2),\\
-M_{ij}&=(2b_{ij}-1)/2&& (j=0,1,2),\\
-M_{i3}&=\operatorname{sgn}(y_i)/2.
-\end{aligned}
-$$
-
-Correctness and uniqueness follow from $d_i=2(b_{i0}+2b_{i1}+4b_{i2})-7$: the unique three binary digits of $n_i$ recover the first three signs, while weight $10$ already fixes the fourth.
-Parity of $y_0$ separates the matrix shapes, excluding collisions between them. Every row coefficient is determined, so $g\mapsto g\xi$ is injective on all $288$ totals and $\xi$ has trivial stabilizer.
-This uses the actual $B_T$ promise, frame, metric, and exact reports; it is not a decoder for arbitrary orthogonal matrices.
-
-From any representative $(b,t)$ of $[(g\xi,22)]$, first take $y=22b/t$ and then decode the rows.
-[Actual attainment](#ou-integer-guard-partial-maps) and injectivity give exactly $288$ joint probe rays. The old probe rays satisfy
-
-$$
-[g\xi]=[h\xi]\quad\Longleftrightarrow\quad g=\pm h,
-$$
-
-since common positive squared norm $484$ forces ratio $\pm1$, followed by the signed inverse; the converse is immediate. Thus there are exactly $144$ old rays.
-An old-ray inverse can multiply a representative $b=qg\xi$ by $\sqrt{484/N(b)}=1/|q|$ and decode $\pm g\xi$; the exact rational report guarantees a rational square root.
-
-The two center-pair vectors satisfy
-
-$$
-(g\xi,22)\cdot(-g\xi,22)=-484+484=0,\qquad
-\|(\pm g\xi,22)\|^2=968>0.
-$$
-
-Every center pair is therefore orthogonal as vectors and unoriented rays. This gives neither an optimum angle among all distinct probe rays nor a minimum probe height.
-
-The general angle explains reference balancing. Let the two **squared lengths** be $N=\|x\|^2>0$ and $H=\|\mathbf r\|^2>0$.
-Isometry gives center-pair dot product $H-N$ and both squared lengths $H+N$. The smaller unoriented angle is
-
-$$
-\theta=\arccos\frac{|H-N|}{H+N}
-=2\arctan\sqrt{\frac{\min(N,H)}{\max(N,H)}}.
-$$
-
-For the second form put $t=\sqrt{\min(N,H)/\max(N,H)}\in(0,1]$ and use $\cos(2\arctan t)=(1-t^2)/(1+t^2)$.
-Positive $N,H$ give $|H-N|<H+N$, so $0<\theta\le\pi/2$, with equality if and only if $H=N$; conversely, balance attains zero dot product.
-If exactly one squared length is zero, the two existing rays coincide and the angle is zero; if both vanish, no ray exists.
-
-For fixed $N>0$, the cosine ratio tends to $1$ as $H\to0^+$. As $H\to\infty$, divide numerator and denominator by $H$ for the same limit $1$.
-Continuity of $\arccos$ at $1$ gives $\theta\to0$ at both ends. Thus no uniform positive angular lower bound exists without restricting the reference ratio.
-These limits give no additional equality cases at positive $N,H$.
-
-In this fixed-reference block family one real coordinate $\pm\sqrt N$ attains orthogonality.
-A rational scalar does so if and only if $N$ is a rational square, since the exact condition is $r_1^2=N$; for $\xi$, take $\pm22$.
-With no reference coordinate, $[gx]=[-gx]$, so central distinction within this family requires at least one nonzero reference coordinate.
-
-For the retained original seed $s$, $N(s)=340$ is not a rational square.
-If reduced $a/b$ satisfied $a^2=340b^2$, then $5\mid a$; writing $a=5c$ gives $5c^2=68b^2$, hence $5\mid b$, a contradiction. However,
-
-$$
-18^2+4^2=340,
-\qquad (gs,18,4)\cdot(-gs,18,4)=0.
-$$
-
-A representative $(b,t_1,t_2)$ gives $gs=18b/t_1=4b/t_2$, with both denominators nonzero under the report promise.
-Thus **at this fixed seed in this rational fixed-reference block family**, orthogonality needs exactly two reference coordinates, total dimension six.
-Central distinction alone already needs only one nonzero rational scalar, total dimension five.
-This gives no global representation-dimension or physical-resource result, or two-squares statement for arbitrary positive rationals.
-
-One rational reference at norm $340$ still has unattained angular supremum $\pi/2$. For positive integers $\ell$, put
-
-$$
-q_\ell=\frac{\lfloor\ell\sqrt{340}\rfloor}{\ell}.
-$$
-
-It is eventually positive. The proved irrationality gives $0<\sqrt{340}-q_\ell<1/\ell$.
-Multiplication by $\sqrt{340}+q_\ell<2\sqrt{340}$ gives $0<340-q_\ell^2<2\sqrt{340}/\ell$.
-Since $340+q_\ell^2\ge340$, the cosine ratio tends to zero. Continuity of $\arccos$ at zero makes the angle tend to $\pi/2$.
-No rational scalar attains equality; $(18,4)$ attains it exactly.
-
-Scale distinguishes a report representative from an actual preparation. For a separately chosen original integer input $m\xi$, with known signed nonzero integer $m$, squared norm $484m^2$ is even and every word remains legal.
-With reference $22$ fixed, normalization gives $mg\xi$; divide by known $m$ after observation, including negative $m$.
-Here $N=484m^2,H=484$, so the center pair is orthogonal exactly when $|m|=1$.
-Preparing both parts as $(m\xi,22m)$ instead makes every output a common nonzero multiple of $(g\xi,22)$, preserving its joint ray and orthogonality.
-
-More generally, for real $m$, $m\xi\in\mathbb Z^4$ if and only if $2m=a\in\mathbb Z$, since the first coordinate of $\xi_*$ is $1$.
-Input $a\xi_*$ has squared norm $121a^2$. It permits every finite actual word if and only if $a$ is even, equivalently $m$ is integer.
-For even $a$ use the uniform guard inductively; for odd $a$ the first $G=L(u,\bar u)$ already fails. Explicitly,
-
-$$
-N(\xi_*)=121,\qquad
-G\xi_*=\frac{(-17,-11,-7,5)}2.
-$$
-
-To check with $u=(1,1,1,1)/2$, first compute $u\xi_*=(-15,9,-3,13)/2$, then multiply by $u$ on the right.
-Thus the original word $G^3$, despite total $I$, fails at its first guard. At $a=0$ the zero input is legal but represents no nonzero ray.
-A known multiplier permits offline division only of an **actually legal** reply. The original odd-norm-$85$ failure at $s/2$ remains.
-Reference coordinates, gcd reduction, final integrality, and offline normalization cannot repair an original four-coordinate guard.
-
-The zero cases are distinct. At $x=0,\mathbf r\ne0$, every word is legal and gives the same nonzero joint ray $[(0,\mathbf r)]$, recognizing native zero but no total.
-At $x\ne0,\mathbf r=0$, the old $[gx]$ loses the central sign. This zero-reference-slice degeneracy does not affect ambient faithfulness for $k\ge1$ on other rays.
-If both parts vanish, use a separate zero report because no ray exists. The symbol $\bot$ always reports an original prefix failure and differs from these defined cases.
-
-Return to a fixed nonzero reference. Joint reports and [signed partial evaluations](#ou-integer-guard-observer) convert pointwise in both directions: recover $gx$ using the reference component, or form the joint ray of $gx$ with the known reference.
-Both preserve $\bot$, and recovered coordinates recognize native zero. The all-input invariant is exactly $(g,e)$, still $384$ partial maps; the old invariant remains $(\langle g\rangle,e)$ with $192$ classes.
-Different marks differ at $1$. With equal marks, common legal inputs $2e_j$ recover every column, so equality is exactly $g=h$.
-
-One reply at $\xi$ has $288$ total values: the $96$ fibers over $B_{\mathrm{diag}}$ each admit two marks, and the other $192$ admit one.
-The empty word and $G^3$ give the same $I$ endpoint with different domains, so the mark remains independent. A second query at $1$ splits exactly the double fibers.
-The [signed two-reply lower bound](#ou-integer-guard-observer) also transfers: an even-norm first input makes $\mathrm{id}_X,\mathrm{id}_D$ collide; an odd-norm first input gives $\bot$ for $\mathrm{id}_D,(-I)|_D$, whose joint replies differ at $2$.
-A deterministic first query is chosen before any reply, so the worst case is still exactly two.
-
-Fix the old class $a=\langle g\rangle$, free probe, reference, calibration, and section $\eta$.
-The joint endpoint and relative central bit determine one another: decode $g$ and compare $g=\varepsilon^z\eta(a)$ for the unique $z$; conversely $(a,z)$ reconstructs $g$ and the joint ray.
-Retain $e$ separately unless it is in the quotient state or forced by $g\notin B_{\mathrm{diag}}$.
-The [sign register's](#ou-integer-sign-register) streamed update additionally requires the next actual letter, address, or signed matrix, or a class with the actual-letter promise, and exact multiplication, section, and defect operations.
-The cube rule does not apply to an arbitrary $\langle R\rangle$, and choosing a set representative produces no historical sign.
-That section's relative-bit bound at every fixed $n\ge2$ and $n=0,1$ exceptions remain. Static information equivalence supplies neither streamed operations nor physical storage.
-
-For comparison, [sections of the 36-class quotient](appendix-a-native-quotient-sections.md#ou-native-gate-quotient-sections) concern a different projection to $A_4\times C_3$.
-The same page's "Tensor compensation for the 144-class central-sign quotient" represents that quotient while compensating its multiplier. Here $A$ represents the signed $288$-element group and deliberately retains its center.
-[Independent purification control](appendix-a-native-quotient-sections.md#ou-native-purifier-phase-control) explicitly supplies coherent controls and calibrated readout; its conditions and resource bounds do not transfer to this block family.
-We next apply only the proved report conversions to histories of the same word.
+[All-pairs separation and ambient report errors](appendix-a-native-quotient-sections.md#ou-all-pairs-joint-reference) instead have unique optimal strength $R=14$, with minimum angle $\arccos(235/249)$. Joint preparation, signed block actions, a common calibrated frame and metric, and joint readout are added conditions. They are not postprocessing after an old ray lost sign and do not change any original prefix guard. The [exact joint-history transfer](appendix-a-native-quotient-sections.md#ou-joint-reference-history-transfer) preserves the independent domain mark, two replies, complete records, and both cost models.
 
 ## G.6.1.9 Complete prefix records recover the same actual word {#ou-integer-guard-records}
 
@@ -885,13 +688,6 @@ Apply the seed-ray decoder to each entry of $\tau_{\mathrm{ray}}(W)$ to recover 
 Consequently projection from complete signed records to complete ray records is a bijection on these actual histories, and both recover the same literal word. The finite end boundary supplies $n$, positions supply order, and repetitions cannot be removed. Two words are literally equal if and only if their complete records have the same length and entries. If $U,V$ have lengths $n,m$, then $U$ is a literal prefix of $V$ if and only if $n\le m$ and its record equals the first $n+1$ entries of $V$'s record. The forward implication follows from common execution prefixes; the reverse follows by consecutive quotients and the unique address inverse at each position. Both signed and ray records satisfy these equivalences. Set $e_0=0$ and $e_t=\bigvee_{j=1}^t[\delta(M_j)\ne0]$ from the recovered letters. This gives every prefix domain mark and partial map $P_t|_{A_{e_t}}$, including $e_n=e_W$. Thus total-operator equality, partial-map equality, and ray-response equivalence can be computed too; each differs from literal word equality.
 
 At $n=0$ the records are $(s),([s])$, the sole word is empty, its total is $I$, its mark is $0$, and it is a prefix of every word. At $n=1$ the initial and terminal entries already recover the unique actual letter, including for ray reports. For a separately chosen original integer input $ks$, with known signed $k\in\mathbb Z\setminus\{0\}$, every prefix is still legal and equals $kP_ts$. The ray record is unchanged, so the same word decoder applies; after recovery the known $k$ gives this execution's signed path. Rays alone do not determine unknown $k$ or its sign. At $k=0$ every record entry is the zero report, and no letters can be recovered for fixed $n\ge1$, although the finite boundary still gives the length. Zero is not a ray. The nonprimitive seed and the guard failure at $s/2$ retain their earlier roles; offline report normalization is not primitive reduction during execution. Arbitrary nonzero inputs have no such guarantee: both actual letters $C$ and $C^{-1}$ fix input $2$.
-
-For an independently supplied complete joint record $([(\xi,\mathbf r)],[(P_1\xi,\mathbf r)],\ldots,[(P_n\xi,\mathbf r)])$,
-apply the [reference inverse and $\xi$ decoder](#ou-integer-joint-reference) entry by entry to recover signed $P_t$ and hence the old signed entries $P_ts$.
-Conversely, a complete $s$ record recovers the actual word and all $P_t$, then constructs each joint entry.
-This bijection preserves every position, repetition, same-word promise, and finite end boundary. The existing $M_t=P_tP_{t-1}^{-1}$ and unique six-sign inverse apply directly, including all prefix domain marks.
-A complete old ray record at $\xi$ also recovers each $\langle P_t\rangle$ and uses the same adjacent-actual-letter cube rule.
-The $n=0,1$, known nonzero integer scaling, and zero-input boundaries remain as above; arbitrary nonzero probes still give no such guarantee.
 
 ## G.6.1.10 Encoding complete records and querying interior positions {#ou-integer-guard-record-costs}
 
@@ -924,16 +720,6 @@ Take any deterministic terminating procedure correct on every word and run it on
 
 The coding model supplies no free varying terminal, whereas the query model explicitly supplies it; the models cannot be interchanged. Their optima concern common-length binary strings and deterministic worst-case calls, respectively. They assert no per-word, per-terminal-fiber, randomized, average, variable-length, self-delimiting, entropy, noise, physical-memory, arithmetic-operation, or physical-access-time optimum, and assign no optimum to batching, failure-index, or timing side channels. Availability of indexed reports is a model condition; no production, storage, or readout apparatus is constructed.
 
-The joint-record bijection makes the same $64^n/6n$ proof apply: fix shared $n$, probe, reference, frame, alphabet, and decoder, with no free per-word endpoint; every word is legal and the record inverse is injective.
-In the separate indexed model, supply $n$ and the joint endpoint and read one interior entry of the same history per call.
-One joint $\xi$ reply decodes $P_t$ and converts to signed $P_ts$; one signed $s$ reply decodes $P_t$ and constructs the joint reply.
-These conversions preserve the index and exactly one call, so both bounds for $\max(n-1,0)$ transfer without adding free history data.
-
-For old ray records at $\xi$, the same single-index witness still works: $\xi,C\xi,C^2\xi$ are $(2,4,8,20),(2,20,4,8),(2,8,20,4)$.
-Common norm allows only ratios $\pm1$, positive first coordinates exclude minus, and the other coordinates exclude equality. Their rays are pairwise distinct.
-Thus the fixed swaps at positions $k,k+1$ in the preceding proof apply unchanged, including zero extra calls at $n=0,1$.
-The conversions preserve the two cost models' different side inputs and supply no record producer or indexed-readout apparatus.
-
 ## G.6.1.11 Endpoint fibers and the history that remains {#ou-integer-guard-history}
 
 Set $\pi(W)=(g_W,e_W)$ and $\rho(W)=(\langle g_W\rangle,e_W)$. The former exactly classifies all signed endpoint/undefined replies; the latter exactly classifies all ray/zero/undefined replies. With common side inputs fixed, the complete transcript of any deterministic procedure choosing its next integer input, stop, and answer from earlier endpoint replies factors through $\pi$ or $\rho$, respectively. Equal invariants give the same first input and reply; induction gives every later decision, including repeated queries. Even all integer-input replies cannot split a fiber. A target is recoverable as a function of these replies if and only if it is constant on every corresponding fiber. Necessity follows from identical replies; sufficiency recovers the invariant using $(s,1)$ and takes the fiber's common target value. This is an information criterion, without a computation-cost bound for an arbitrary target.
@@ -944,11 +730,6 @@ Domain and length require separate witnesses. The empty word and $G^3$ have the 
 
 A complete record supplies every update position, all prefix values, and the end boundary. The indexed model supplies $n$, the endpoint, and interior reports from the same retained history. No producer for these data is invented, and they are not recovered from endpoints. Any separately specified clock target that varies within an endpoint fiber, such as update count, cannot be recovered from that endpoint channel. Physical timing still needs dynamics and a readout specification; this is no impossibility theorem for arbitrary observers.
 
-By pointwise report equivalence, joint endpoint queries also factor exactly through $\pi=(g,e)$. The target-recovery criterion above, and $(\pi,n)$ when length is supplied, apply directly.
-The empty word versus $C^3$, inserted loops, and swapped words at fixed $n\ge2$ still have equal joint endpoints with different lengths or prefixes.
-In particular, take one swapped word as the comparison word: it is a literal prefix of itself, whereas the other equal-length word is not, despite identical endpoints and supplied lengths.
-Known $n=0$ and the actual-letter promise at $n=1$ remain the exceptions. Nonrecoverability constrains only a separately specified time target varying within this fiber; no physical time law is supplied here.
+Zero always belongs to $D$, and every finite word is legal there with only zero native four-coordinate replies. It has no native ray and does not identify different global partial maps; the joint model separately recognizes native zero with a nonzero reference. The empty word has vacuous guards and domain $X$. Negative coordinates, zero coordinates, repeated magnitudes, nonprimitive inputs, and negative nonzero integer multiples obey the uniform guard and scale classification above. All word and guard arguments hold directly at every finite length; the reference-angle limits are proved in the linked comparison. Exact reports, the finite alphabet/group, a common frame and metric, and the same-word history promise are hypotheses of the recovery results; they give no arbitrary-seed, arbitrary rational $\mathrm{SO}(4)$, noise, or unknown-frame guarantee.
 
-Zero always belongs to $D$, and every finite word is legal there with only zero native four-coordinate replies. It has no native ray and does not identify different global partial maps; the joint model separately recognizes native zero with a nonzero reference. The empty word has vacuous guards and domain $X$. Negative coordinates, zero coordinates, repeated magnitudes, nonprimitive inputs, and negative nonzero integer multiples obey the uniform guard and scale classification above. All word and guard arguments hold directly at every finite length; the only limits used are the explicitly proved reference-angle limits above. Exact reports, the finite alphabet/group, a common frame and metric, and the same-word history promise are hypotheses of the recovery results; they give no arbitrary-seed, arbitrary rational $\mathrm{SO}(4)$, noise, or unknown-frame guarantee.
-
-The unit-norm $L$ operators preserve $N(gx-gy)=N(x-y)$ exactly, and the blocks $A(g)$ preserve squared distances in the extended space. Both are Euclidean isometries. The losses concern domain, sign, or history information in observations and do not imply universal error amplification by linear operations. This argument does not use the Riemann hypothesis or certify its proof. It gives exact native-word semantics and conditional observation bounds, without resolving unrestricted $K$, support, word-length, or termination problems. Full unification and a physical clock construction still require their respective arguments.
+The unit-norm $L$ operators preserve $N(gx-gy)=N(x-y)$ exactly, and the [reference blocks $A(g)$](appendix-a-native-quotient-sections.md#ou-signed-joint-reference-model) preserve squared distances in the extended space. Both are Euclidean isometries. The losses concern domain, sign, or history information in observations and do not imply universal error amplification by linear operations. This argument does not use the Riemann hypothesis or certify its proof. It gives exact native-word semantics and conditional observation bounds, without resolving unrestricted $K$, support, word-length, or termination problems. Full unification and a physical clock construction still require their respective arguments.
