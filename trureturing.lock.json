@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "462d7976b9d09e8cc5aa99e8b497ad3408ffb4c8",
-  "pinned_at": "2026-12-11T08:53:46Z",
+  "pinned_at": "2026-12-11T09:30:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33998,6 +33998,19 @@
       "statement_id": "sha256:c7e92d48fcede5f2c0685a5b2a7e2612917ae8b6666d81dd3373152c50a4c1a5",
       "line": 83,
       "signature": "theorem compressed_resolvent_gram_remainder {𝕜 : Type} {H E : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] (F : H →L[𝕜] E) (S : H →L[𝕜] H) (a u : ℝ) (hF : coisometry F) (hS : IsSelfAdjoint S) (ha : 0 < a) (hSa : (RCLike.ofReal a : 𝕜) • (1 : H →L[𝕜] H) ≤ S) (hu : 0 ≤ u) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/ResolventCompression/LocalizedResolventTraceNorm.localized_resolvent_trace_norm": {
+      "module": "D5/S3/Quantum/Dynamics/ResolventCompression/LocalizedResolventTraceNorm",
+      "name": "D5.S3.Quantum.Dynamics.ResolventCompression.LocalizedResolventTraceNorm.localized_resolvent_trace_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:e113f8222b9433e29d142ba34bcbff936d0ebc617129fcf2b16e32e87a54f2ee",
+      "line": 45,
+      "signature": "theorem localized_resolvent_trace_norm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (K P W : H →L[ℂ] H) (t : ℝ) (hK : K.IsPositive) (hP : IsSelfAdjoint P) (hPP : P * P = P) (hW : W = P * W * P) (ht : 0 < t) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

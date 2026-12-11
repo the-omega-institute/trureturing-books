@@ -309,7 +309,26 @@ Z_2=\frac{E_2}{\operatorname{Tr}E_2},\qquad Z_{H,r}=\frac{H_r}{\operatorname{Tr}
 \]
 同一个划分给出两项下界。两侧共用至多 \(m\ge2\) 个深度区间时，以 \(m\) 替代 \(k\)。在宽窗极限，阈值仍为 \(o(\log A)\)。
 
-证明分解光滑乘子的交换子，用加权迹类项与 Schatten \(p\) 余项控制压缩预解式。取 \(0<p<\min(1,\inf J)\)，局部预解式的迹范数在小移位 \(t\) 为 \(O(t^{-1-p})\)，在大移位为 \(O(t^{-3})\)，因此除差积分能控制阶数一和更低的正阶数。半线极限的跨切分测试给出宽窗下界，有限宽度用连续性和共同切分补足。
+::: {.theorem #thm-ou-right-localized-resolvent-trace-norm title="右局部化预解算子亏损的迹范数界" lean="D5/S3/Quantum/Dynamics/ResolventCompression/LocalizedResolventTraceNorm.localized_resolvent_trace_norm"}
+在复 Hilbert 空间 \(\mathcal H\) 上，设 \(K\ge0\) 为有界算子，\(P=P^*=P^2\)，\(W=PWP\) 为有界算子，\(t>0\)。以下各式均在 \(\mathcal H\) 上取算子，特别地，\(1\) 是全空间的恒等算子。假设 \(J=(KW-WK)P\) 属于迹类，并记
+\[
+R=(K+t1)^{-1},\qquad S=(PKP+t1)^{-1},\qquad D=P(R-S)P .
+\]
+则 \(DW\) 属于迹类，且
+\[
+DW=(SP-PR)JS,\qquad
+\|DW\|_1\le \|PK(1-P)\|\,t^{-3}\,\|J\|_1 .
+\]
+:::
+
+::: {.proof #pf-ou-right-localized-resolvent-trace-norm}
+记 \(T=K+t1\)、\(T_P=PKP+t1\)。由 \(W=PWP\) 有 \(J=TW-WT_P\) 及 \(PTW=T_PW\)。又因 \(S\) 与 \(P\) 交换，\(SPJS=WS-SW\) 与 \(PRJS=WS-PRW\) 相减即得所求恒等式。利用 \(PT-T_PP=PK(1-P)\)，得 \(SP-PR=S\,PK(1-P)R\)。迹类理想不等式与 \(\|S\|,\|R\|\le t^{-1}\) 给出系数 \(t^{-3}\)。
+完整证明由 Lean 内核检查。
+:::
+
+取 \(K=K_A\)、\(P=M_I\)、\(W=M_\phi\)，其中 \(\phi\) 是支集在窗内的光滑函数。书面交换子估计把 \([K_A,M_\phi]\) 分成加权迹类项和 Schatten \(p\) 余项，两项的迹范数均有与 \(A\) 无关的界，因为 \(0<p<1\) 时 \(\|E\|_1\le\|E\|_p\)。右乘 \(P\) 保持该界，且 \(\|PK_A(1-P)\|\le1\)，故 [@thm-ou-right-localized-resolvent-trace-norm] 给出右局部化乘积 \(DM_\phi\) 的大移位界 \(O(t^{-3})\)。
+
+书面证明另行估计 \([D,M_\phi]\) 以及 \(DM_\phi\) 的小移位行为。取 \(0<p<\min(1,\inf J)\)，小移位迹范数为 \(O(t^{-1-p})\)，因此除差积分也适用于阶数一和更低的正阶数。半线极限的跨切分测试给出宽窗下界，有限宽度用连续性和共同切分补足。
 
 任意有限或可数的可测空间划分精确保留乘法观测量的期望，并保留 \(D_r\) 的领先半迹范数。其系数为 \(r\mathcal J(F_r)/\pi\)，乘以 \(\log A/A\)，其中 \(F_r(s)=(s^r-s)/(1-r)\)，\(F_1(s)=-s\log s\)，\(\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds\)。阶数一的系数是 \(\pi/6\)。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)
 
@@ -425,3 +444,111 @@ $$
 :::
 
 这里的系数适用于先取截断极限后的单支协方差、阶数二和指定的等距深度格。冻结声明提供平方核积分、有限正交压缩及 Hilbert–Schmidt 乘积估计。齐次比较、格上的 Fourier 极限和间距界属于书面证明。
+
+::: {.theorem #thm-ou-order-two-large-spacing-hankel title="阶数二的大间距 Hankel 系数" status="written-proof" proof="pf-ou-order-two-large-spacing-hankel" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9889, comment 7615546344, Theorem (1)–(2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1976"}
+沿用 [@thm-ou-order-two-critical-depth-disturbance] 的核 $k$、含相位 $e^{im\theta}$ 的符号 $L_\ell(\theta)$ 及归一化均值 $d_\ell$。令 $H$ 为 $L^2(0,\infty)$ 上相对于 Lebesgue 测度、核为 $k(x+y)$ 的 Hankel 算子。则 $H$ 自伴、属迹类，且正、负谱部分均非零。其迹及迹范数满足
+
+$$
+\operatorname{Tr}H=\frac1{16}<\|H\|_1\le\frac1{8\sqrt2}.
+$$
+
+当 $\ell\to\infty$ 时，误差常数为绝对常数，
+
+$$
+\begin{aligned}
+\sup_\theta\big|\|L_\ell(\theta)\|_1-2\|H\|_1\big|
+   &=O\big((1+\ell)e^{-\ell/4}\big),\\
+\ell d_\ell&=K+O\big((1+\ell)e^{-\ell/4}\big),\qquad
+K=8\pi^2\|H\|_1\in\left(\frac{\pi^2}{2},\frac{\pi^2}{\sqrt2}\right].
+\end{aligned}
+$$
+
+在上述先取截断极限、移除载波的全权重协方差模型中，沿用 $\eta_2=G_2/g_2$ 及 $D_2=\sigma_2-\rho_2$，阶数二的除差分母为 $2-1=1$。两种取整方式 $n=\lfloor\log(A/2)/\ell\rfloor$ 与 $n=\lfloor\log A/\ell\rfloor$ 都适用。令 $\delta_{\rm full}(Y)=\|(1-\Pi_{A,\ell})Y\|_1$、$\delta_{\rm half}(Y)=\delta_{\rm full}(Y)/2$。下表给出扰动除以相应尺度后的极限。在每个固定 $\ell>0$ 下先令 $A\to\infty$、再令 $\ell\to\infty$，或联合取 $A\to\infty$ 且 $\ell=\ell(A)\to\infty$、$\ell=o(\sqrt{\log A})$，均得到同一组系数。
+
+| 算子 | 尺度 | 全迹范数系数 | 半迹范数系数 |
+| --- | --- | --- | --- |
+| $\eta_2$ | $1/\ell$ | $K$ | $K/2$ |
+| $D_2$ | $(\log A)/(A\ell)$ | $2K/\pi$ | $K/\pi$ |
+:::
+
+::: {.proof #pf-ou-order-two-large-spacing-hankel}
+本证明由 loning 提供。
+
+**Hankel 算子的迹与符号。** 对 $s>0$ 作几何级数展开，得 $k(s)=(4\pi^2)^{-1}\sum_{q\ge0}s e^{-\alpha_q s}$，其中 $\alpha_q=q+\tfrac12$。设 $f_\alpha(x)=e^{-\alpha x}$、$g_\alpha(x)=xf_\alpha(x)$，记 $u\otimes v$ 为秩一算子 $b\mapsto u\langle v,b\rangle$，内积对第二个变量线性。相应的算子级数为
+
+$$
+H=\frac1{4\pi^2}\sum_{q\ge0}
+(g_{\alpha_q}\otimes f_{\alpha_q}+f_{\alpha_q}\otimes g_{\alpha_q}).
+$$
+
+逐项积分给出 $\|f_\alpha\|^2=1/(2\alpha)$、$\|g_\alpha\|^2=2/(2\alpha)^3$、$\langle f_\alpha,g_\alpha\rangle=1/(2\alpha)^2$。由 $\sum_{q\ge0}\alpha_q^{-2}=\pi^2/2$（在 $(-\pi,\pi)$ 上对函数 $x\mapsto x$ 用 Parseval 公式，再取奇数项），该自伴级数在迹范数下绝对收敛，且
+
+$$
+\operatorname{Tr}H=\frac1{4\pi^2}\sum_q\frac1{2\alpha_q^2}=\frac1{16},\qquad
+\|H\|_1\le\frac1{4\pi^2}\sum_q\frac1{\sqrt2\,\alpha_q^2}=\frac1{8\sqrt2}.
+$$
+
+核级数在 $(0,\infty)^2$ 的紧矩形上一致收敛，与紧支集的测试函数配对即确定极限的核。又因 $(\log k)''(s)=-s^{-2}+[4\sinh^2(s/2)]^{-1}<0$，任意不同的 $u,v>0$ 都满足 $k(u+v)^2>k(2u)k(2v)$。取以 $u,v$ 为中心的两个短区间，各用其示性函数除以区间长度作测试向量。所得二次型矩阵趋于 $\big(k(u_i+u_j)\big)_{i,j=1}^2$，其中 $(u_1,u_2)=(u,v)$。极限的行列式为负，所以足够短的区间给出负方向。正迹保证也有正方向，故 $\|H\|_1=\operatorname{Tr}H+2\operatorname{Tr}H_->\operatorname{Tr}H$。
+
+记 $P_R=M_{(0,R)}$，$H_R$ 为 $H$ 在 $(0,R)$ 上的压缩。秩一项 $u\otimes v$ 与其压缩之差为 $(1-P_R)u\otimes v+P_Ru\otimes(1-P_R)v$。平移尾部给出 $\|(1-P_R)f_\alpha\|=e^{-\alpha R}\|f_\alpha\|$、$\|(1-P_R)g_\alpha\|\le e^{-\alpha R}(\|g_\alpha\|+R\|f_\alpha\|)$。由此
+
+$$
+\|H-P_RHP_R\|_1
+\le \frac{e^{-R/2}}{4\pi^2}
+\sum_{q\ge0}e^{-qR}\left(\frac{\sqrt2}{\alpha_q^2}+\frac R{\alpha_q}\right)
+=O\big((1+R)e^{-R/2}\big)\qquad(R\ge\tfrac12).
+$$
+
+**相邻格与相位。** 令 $h(w)=1/[4\pi\cosh(w/2)]$。取 $x=e^{-s}$、$y=e^{-s'}$，代换 $z=e^{-t}$ 得
+
+$$
+\int_{\mathbb R}h(t-s)h(t-s')\,dt
+=\frac{\sqrt{xy}}{4\pi^2}\int_0^\infty\frac{dz}{(x+z)(y+z)}
+=k(s-s').
+$$
+
+最后一步用部分分式积分，$x=y$ 时积分为 $1/x$。令 $I_j=(j\ell,(j+1)\ell)$，$v_j(t)(x)=h(t-x-j\ell)$（$0<x<\ell$）。因 $|h(w)|\le(2\pi)^{-1}e^{-|w|/2}$，有 $\|v_j(t)\|\le c e^{-\operatorname{dist}(t,I_j)/2}$，其中 $c=\sqrt2/(2\pi)$。上式给出迹范数积分 $C_m=\int v_0(t)\otimes v_m(t)\,dt$。对 $m\ne0$，令 $d=(|m|-1)\ell$。两段之间的距离和等于 $d$，向两侧各格内和外侧射线积分，在提出 $e^{-d/2}$ 后分别至多贡献 $2+2$ 和 $1+1$。所以
+
+$$
+\|C_m\|_1\le c^2(d+6)e^{-d/2},\qquad
+\sum_{|m|\ge2}\|C_m\|_1=O\big((1+\ell)e^{-\ell/2}\big)\quad(\ell\ge1).
+$$
+
+第二式由几何级数求和得到。第一式也给出 $\sum_{m\ne0}(1+|m|)\|C_m\|_1<\infty$，该和在 $\ell\ge1$ 时有绝对上界，因此符号对相位一致收敛。
+
+偶性给出 $C_{-1}=C_1^*$，而 $C_1$ 的核为 $k((\ell-x)+y)$，即 $C_1=J_\ell H_\ell$，其中 $(J_\ell f)(x)=f(\ell-x)$。取 $R=\ell/2$，以零延拓的 $H_R$ 代替 $H_\ell$，两相邻格项的总误差至多为 $2\|H-P_RHP_R\|_1$。前半格用原坐标、后半格用反射坐标，代换后的两项之和为
+
+$$
+\begin{pmatrix}0&e^{-i\theta}H_R\\ e^{i\theta}H_R&0\end{pmatrix}.
+$$
+
+其平方为 $\operatorname{diag}(H_R^2,H_R^2)$，所以迹范数恰为 $2\|H_R\|_1$。压缩误差也控制 $\big|\|H_R\|_1-\|H\|_1\big|$。合并远格项的界即得一致的相位估计。取相位均值 $\mu_\ell$ 后，以 $k(0)=1/(4\pi^2)$ 除之即得 $\ell d_\ell=\mu_\ell/k(0)$ 的展开。
+
+**回到物理窗。** 固定间距的两个顺序极限由 [@thm-ou-order-two-critical-depth-disturbance] 及 $\ell d_\ell\to K$ 给出。联合极限需要与间距无关的误差。取 $L=\log(A/2)$、$N=\lfloor L/\ell\rfloor$。在每个端点的内、外距离 $x\in(0,2)$、$z>0$ 中，将 $C$ 的核 $[2\pi(a\pm i(x+z))]^{-1}$ 换成 $a=0$ 的核，并仅保留 $a<x<1$ 的输入，记这对模型映射为 $\widetilde C$。每侧 Hilbert–Schmidt 误差平方略去因子 $(2\pi)^{-2}$ 后至多为
+
+$$
+\int_0^a\!\!\int_0^\infty \frac{dz\,dx}{a^2+(x+z)^2}
++\int_1^2\!\!\int_0^\infty \frac{dz\,dx}{(x+z)^2}
++\int_a^1\!\!\int_0^\infty \frac{a^2\,dz\,dx}{(x+z)^4}
+\le\frac\pi2+\log 2+\frac16.
+$$
+
+每侧模型的 Hilbert–Schmidt 范数平方为 $\int_a^1 dx/(4\pi^2x)=Lk(0)$。故用 Hilbert–Schmidt 乘积界展开两 Gram 算子之差，得 $\|G_2-\widetilde C^*\widetilde C\|_1=O(\sqrt{\log A})$。正交压缩 $\Pi_{A,\ell}$ 是各格独立变号所得酉共轭的平均，故 $1-\Pi_{A,\ell}$ 至多将误差放大两倍。对 $x=e^{-s}$、$z=e^{-t}$ 作酉变量代换后，每侧核化为 $h(t-s)$ 乘常数相位，其中 $0<s<L$、$t\in\mathbb R$。两侧的输入支集和外侧输出空间各自正交，因此相位在各自的 Gram 算子中抵消，得到两份独立的核为 $k(s-s')$ 的算子。
+
+在模型支集内，两种取整都给出 $N$ 个完整格及至多一个末段 $(N\ell,L)$。若 $n=N$，末段在尾格内。若 $n>N$，末段在第 $N$ 号格内，后续各格与支集不交。末段的对角块被压缩除去，与完整格的耦合是 $C_{N-j}$（$0\le j<N$）对输入的限制及其伴随，每侧总迹范数至多为 $2\sum_{m\ge1}\|C_m\|_1$。在完整格上，沿用固定间距证明的循环移位比较。格移位 $m$ 有 $\min(N,|m|)$ 个回绕行，替换的迹范数误差至多为 $M_\ell=\sum_{m\ne0}|m|\|C_m\|_1$。循环移位的 Fourier 相位为 $e^{2\pi ipm/N}$（$0\le p<N$），故迹范数为 $\sum_p\|L_\ell(2\pi p/N)\|_1$。范数函数的 Lipschitz 常数至多为 $M_\ell$，在各采样小区间积分得此和与 $N\mu_\ell$ 相差至多 $\pi M_\ell$。合并两侧、末段及 Gram 误差，有
+
+$$
+\delta_{\rm full}(G_2)=2N\mu_\ell+O(\sqrt{\log A})\qquad(1\le\ell\le L),
+$$
+
+其中误差常数与间距无关。固定间距证明中的逐切分界为每个切分 $O(1+\log A)$，因此除以 $W_2=A/(4\pi)$ 得 $\delta_{\rm full}(\sigma_2)=O((n+1)(1+\log A)/A)$，常数同样与间距无关。
+
+在联合极限下，$N\sim\log A/\ell$、$\sqrt{\log A}=o(N)$，故 $\delta_{\rm full}(G_2)=4N\|H\|_1+o(N)$。除以 $g_2=(\log A+1+O(A^{-2}))/(2\pi^2)$，得 $\ell\delta_{\rm full}(\eta_2)\to K$。又因 $D_2=(g_2/T_2)(\eta_2-\sigma_2)$，反三角不等式给出
+
+$$
+\left|\delta_{\rm full}(D_2)-\frac{g_2}{T_2}\delta_{\rm full}(\eta_2)\right|
+\le \frac{g_2}{T_2}\delta_{\rm full}(\sigma_2).
+$$
+
+此时 $n+1=O(\log A/\ell)$，所以 $\ell\delta_{\rm full}(\sigma_2)=O((\log A)^2/A)\to0$。由 $g_2/T_2\sim(2/\pi)\log A/A$ 得 $(A\ell/\log A)\delta_{\rm full}(D_2)\to 2K/\pi$。两个极限过程中的半迹范数系数均为相应全迹范数系数的一半。
+:::
