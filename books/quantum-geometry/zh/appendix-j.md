@@ -191,7 +191,7 @@ $$
 
 例如 $I_8/8$ 在两个对角类上各给出 $1/2$。上述读出选用正交地址基；十二副本相干编码的物理伴随由其 Gram 矩阵决定。若实验目标是报出具体有序胞，让两个端点各提供七个同受未知旋转的信号。在零误报且每个胞成功率均为正的条件下，$14,15,16$ 个参考量子比特分别至少需要 $36,8,1$ 种接收方可见、独立于输入的制备标签，且都可达到。[完整地址的读出与证明](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
 
-::: {.corollary #cor-klein64-overlap-endpoint-ranks title="六类概率在重合度端点确定哪些秩" status="written-proof" proof="pf-klein64-overlap-endpoint-ranks" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438353650" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.corollary #cor-klein64-overlap-endpoint-ranks title="六类概率在重合度端点确定哪些秩" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability/CentredOverlapEndpointRanks.centred_overlap_endpoint_density_ranks"}
 设 $x,y>0$ 且 $z=2\sqrt{xy}$。用 $\alpha,\beta,\gamma$ 表示三类质量中角标相等的份额，令 $r=\sqrt{\alpha-1/4}$、$s=\sqrt{\beta-1/4}$。若可实现的读数满足 $|\gamma-1/4|=rs$，则整体密度矩阵的秩如下。
 
 | 读数 | 可实现的全部秩 |
@@ -207,6 +207,8 @@ $$
 把密度矩阵写成 Gram 矩阵。粗界取等使两侧的四个列外积可以分别缩放为 $\sum_i S_i=\sum_i T_i=H$，取 $\operatorname{tr}(H^2)=1$。各项秩至多一，$H$ 的像空间由两侧的列共同张成，故其秩就是整体密度秩，至多为四。三份额分别是 $\sum_i\operatorname{tr}(S_i^2)$、$\sum_i\operatorname{tr}(T_i^2)$、$\sum_i\operatorname{tr}(S_iT_i)$。两组四元组各减去 $H/4$ 后用 Hilbert–Schmidt 柯西不等式，得到所述两端。若 $r=0$，则每个 $S_i=H/4$，故秩为一；$s=0$ 同理。余下取等要求 $T_i=(1-\lambda)H/4+\lambda S_i$，其中 $\lambda=\pm s/r$。正系数且 $\lambda\ne1$ 时，必要时互换两侧可得 $0<\lambda<1$，从而 $T_i$ 控制 $H$ 的正倍数，迫使 $H$ 秩一。负系数时 $H$ 的正倍数分解成两个秩至多一的正项，故秩至多二。在秩二支撑上，用 $H^{-1/2}$ 双侧乘得到 $E_i,F_i$。由 $F_i=(1-\lambda)I/4+\lambda E_i$ 的秩至多一，每个 $E_i$ 的非零特征值都等于 $(1-\lambda)/(-4\lambda)$。四项的迹之和等于二，给出 $\lambda=-1$。
 
 上端 $\gamma=a$ 取 $T_i=S_i$。布居平方和为 $a$ 的任意四元分布给出秩一。对 $d=2,3,4$，选秩 $d$、迹一的正对角 $H$，使 $P=\operatorname{tr}(H^2)>1/(4a)$。将 $\sqrt H$ 用零列补成四列。在右侧乘归一化四阶实 Hadamard 矩阵，各列的平方范数均成为 $1/4$。调整一列符号以取行列式一，再用旋转连续连接到单位阵。各列平方范数的平方和除以 $P$，从 $1/(4P)$ 连续达到 $1$，故可取 $a$。下端要求 $a\le1/2$。秩一时取两种布居，各有两个 $1/4+u$ 与两个 $1/4-u$，两侧互换这两对，$u=\sqrt{a-1/4}/2$。秩二时选迹一的 $H$ 使 $P=1/(4a)$，在其特征基中取沿 $(1,1)$、$(1,-1)$ 的正交投影各两次，记为 $P_i$。令 $S_i=\sqrt H P_i\sqrt H/2$、$T_i=\sqrt H(I-P_i)\sqrt H/2$。各项的迹均为 $1/4$，且 $S_i+T_i=H/2$。按 $P$ 归一化得到 $\alpha=\beta=a$、$\gamma=1/2-a$。这些外积分解给出实际 Gram 态，两侧分别缩放即可取得指定的粗质量比。[端点分类与构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438353650)
+
+完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-klein64-six-mass-stability title="由有误差的六个地址读数估计最大本征值" status="written-proof" proof="pf-klein64-six-mass-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438486537" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
