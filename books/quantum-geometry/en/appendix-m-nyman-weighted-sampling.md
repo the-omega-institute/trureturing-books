@@ -245,6 +245,39 @@ The Hessian criterion on open convex domains is given in Boyd and Vandenberghe, 
 
 For fixed weights, the formula reduces the coefficient to a one-variable minimization of the smaller Hessian eigenvalue along the cap edge.
 
+#### Exact coefficient for the inner weight alone
+
+::: {.theorem #thm-app-m-nyman-pure-inner-curvature-limit title="An exact formula for the pure inner coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit"}
+Set $\alpha=\gamma=0$ and fix $\beta>0$. There is a unique real $r>2$ satisfying
+$$
+-12r^6+88r^5-172r^4+192r^3-255r^2+234r-72=0.
+$$
+The normalized curvature $c^5m(c)$ converges to
+$$
+\beta\,\frac{8(1+r)^5(2r-3)}{r^2(3r-4)(2r^2+3)}.
+$$
+In the limiting problem the Hessian minimum over the capped triangle and the unit directions equals this coefficient. Every minimizing depth pair is $(r/(1+r),1)$.
+:::
+
+::: proof
+Every minimum occurs at $v=1$ by the capped curvature limit. On that edge use $r=u/(1-u)>0$. In the normalized depth coordinates $(u,v)$, the Hessian of $G/\beta$ is $2(1+r)^5/r^4$ times
+$$
+\begin{pmatrix}
+r^2-2r+3 & r-r^2\\
+r-r^2 & r^2
+\end{pmatrix}.
+$$
+The determinant of the displayed matrix is $2r^2$ and its trace is $2r^2-2r+3$. For $0<r\le2$, the scaled determinant-over-trace bound is at least $30$. At $r=5$, the unit direction proportional to $(1,21/25)$ gives a value strictly below $30$. Thus a minimizing ratio lies in $r>2$, where the two eigenvalues are distinct.
+
+Write $\mu$ for the smaller eigenvalue of the displayed matrix. At a minimizing ratio, differentiate $2(1+r)^5\mu/r^4$ and use $\mu^2-(2r^2-2r+3)\mu+2r^2=0$. This yields $(3r-4)(2r^2+3)\mu=4r^2(2r-3)$. Eliminating $\mu$ gives the stated polynomial. After writing $r=2+x$ and dividing the polynomial equation by $x^3$, it becomes
+$$
+208/x^3+750/x^2+929/x+416=12x+56x^2+12x^3.
+$$
+The left side decreases strictly and the right side increases strictly for $x>0$, so the attained minimizing ratio is the unique root in $r>2$. Substituting the expression for $\mu$ gives the coefficient.
+
+The full proof is checked by the Lean kernel.
+:::
+
 ### Only the anchor reading has uncertainty
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Exact infimum and limiting collision depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}

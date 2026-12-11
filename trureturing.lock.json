@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9e3cfacc132fe761e27f2fb7ab56280a151de1f1",
-  "pinned_at": "2026-12-11T05:25:13Z",
+  "commit": "5f271116a0ea701b73841f45f9915e7999bea836",
+  "pinned_at": "2026-12-11T05:36:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2371,6 +2371,19 @@
       "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureInnerCurvatureLimit.pure_inner_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:69ac36e2fe1e9a15e39b8286ee5081cd82ce76f6344d72390278822a1ef2f579",
+      "line": 458,
+      "signature": "theorem pure_inner_curvature_limit : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -28011,6 +28024,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/ChargedShearTrace.charged_shear_trace": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/ChargedShearTrace",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.ChargedShearTrace.charged_shear_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:30c437f05aeda68d0365ad3f5f8da33671921e1ada450aecaddbf3f834dec046",
+      "line": 59,
+      "signature": "theorem charged_shear_trace : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/ClosedTraceFinitenessBoundary.cycle_rearrangement_sign_flip": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/ClosedTraceFinitenessBoundary",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.ClosedTraceFinitenessBoundary.cycle_rearrangement_sign_flip",
@@ -32651,6 +32677,19 @@
       "statement_id": "sha256:90e8c12fe5a5474599a4dc28fbc51856b4344ec29c9f91ad73db0704eb679cf9",
       "line": 66,
       "signature": "theorem phase_distance_max (p q : ℤ) (hq : 0 < q) (hcop : IsCoprime p q) : let sample : ℤ → ℤ → ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/NullConeGravity/RealJacobiReduction.real_jacobi_reduction": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/RealJacobiReduction",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.RealJacobiReduction.real_jacobi_reduction",
+      "kind": "theorem",
+      "statement_id": "sha256:20d5de92f0a2cbedb4550fe953de79f36893199bf093b1569a858afed210055e",
+      "line": 55,
+      "signature": "theorem real_jacobi_reduction (d : JacobiData) : let observe",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

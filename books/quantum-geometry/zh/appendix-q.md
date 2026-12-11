@@ -318,17 +318,58 @@ g=-\nu^{-1}d\phi\,d\xi+\xi\,\frac{a_c}{a(\xi)}d\phi^2+a(\xi)^2(dy^2+dz^2),
 \qquad a(\xi)=a_c+F_0^{-1/3}\xi^{1/3}.
 $$
 
-在此坐标中它可连续非退化地延拓过 $\xi=0$。正侧横向半径有 $1/3$ 阶 Hölder 正则性。零方向 Ricci 收缩为 $-2a''/a$，按 $\xi^{-5/3}$ 增长。两个独立的横向 Jacobi 标量解为 $a$ 与 $a\int_0^\xi a^{-2}d\sigma$，均有有限极限。延拓指定的光滑零方向 Ricci 分量的非负分布必须是局部有限测度，而此正收缩在端点具有无穷质量。若正连续半径在端点两侧满足仿射弱聚焦不等式 $a''\le0$，其凹性会使局部右割线斜率有界，故此类弱聚焦延拓不成立。 [连续零延拓与聚焦障碍](https://github.com/the-omega-institute/trureturing-experiments/blob/f34c632c6c6c10294cb977d96df10918b6a0cba4/experiments/quantum-geometry/radiation-positive-area-null-extension/README.md)
+在此坐标中它可连续非退化地延拓过 $\xi=0$。正侧横向半径有 $1/3$ 阶 Hölder 正则性。零方向 Ricci 收缩为 $-2a''/a$，按 $\xi^{-5/3}$ 增长。延拓指定的光滑零方向 Ricci 分量的非负分布必须是局部有限测度，而此正收缩在端点具有无穷质量。若正连续半径在端点两侧满足仿射弱聚焦不等式 $a''\le0$，其凹性会使局部右割线斜率有界，故此类弱聚焦延拓不成立。 [连续零延拓与聚焦障碍](https://github.com/the-omega-institute/trureturing-experiments/blob/f34c632c6c6c10294cb977d96df10918b6a0cba4/experiments/quantum-geometry/radiation-positive-area-null-extension/README.md)
+
+两个独立的横向 Jacobi 标量解为 $a$ 与 $aI$，其中 $I(\xi)=\int_0^\xi a^{-2}d\sigma$。一般地，在开连通区间上给定正解 $a$（$a''=\mathcal K a$）及满足 $I'=a^{-2}$ 的原函数，第二解 $(aI)''=\mathcal K aI$，归一化 Wronskian 为 $a(aI)'-a'(aI)=1$。任一同方程解唯一写成 $j=\alpha a+\beta aI$。在区间内任意基点，$\beta=aj'-a'j$ 与 $\alpha=j/a-\beta I$。若沿某滤子 $a\to a_c$ 且 $I\to0$，则 $j\to\alpha a_c$。几何端点的正半径使上述积分原函数具有所需极限。 [Jacobi 解的降阶、唯一坐标及极限](lean:D5/S3/Quantum/Analysis/NullConeGravity/RealJacobiReduction.real_jacobi_reduction)
+
+连续度规的非线性曲率需要另一层控制。对于 $a=a_c+d\xi_+^{1/3}$（$d>0$）并以 $F=a_c\xi/a$ 延拓的度规，横向度规系数的弱一阶导数属于局部 $L^p$ 恰当于 $1\le p<3/2$，从而不满足局部平方可积联络的标准曲率正则性。对同一仿射零坐标形式的任意正光滑半径 $a_\epsilon$，有
+$$
+\begin{aligned}
+\sqrt{|\det g_\epsilon|}\,G_{\xi\xi}[g_\epsilon]
+&=-\frac{(a_\epsilon^2)''}{2\nu}+\frac{(a_\epsilon')^2}{\nu},\\
+G_{\xi\xi}[g_\epsilon]&=-2(\log a_\epsilon)''-2(a_\epsilon'/a_\epsilon)^2.
+\end{aligned}
+$$
+若 $a_\epsilon\to a$ 局部一致，则全导数项有分布极限，而每个包含视界的邻域上的一阶导数平方积分均趋于无穷。对视界处严格正的非负测试函数，密度配对趋于正无穷，非加权分量趋于负无穷。再者，平滑过渡区域内阶为 $\epsilon^{2/3}$ 的半径扰动可以在消去共同的 $\epsilon^{-1/3}$ 主发散后产生任意有限的视界 delta 项。该固定平面对称仿射坐标中的有限部因此依赖附加的平滑化或减除条件。 [零方向 Einstein 密度的发散及有限部歧义](https://github.com/the-omega-institute/trureturing-experiments/blob/9317ecbdb1878d4d35ff6ffbb31afad2a4c07222/experiments/quantum-geometry/radiation-null-curvature-density/README.md)
+
+在归一化关系 $F=a_c\xi/a$ 下，完整光滑标量曲率密度恰为 $2\nu a_c(3\xi a'-a)'$，故均匀收敛的半径平滑化使它在分布意义下趋于零。对此关系先代入 Einstein–Hilbert 作用量再变分，只得到边界项，不能导出零方向场方程。在上述受控平滑化中，其他 Einstein 张量密度分量具有局部 $L^1$ 极限，而 $D_{\xi\xi}$ 仍有有限部歧义。固定平滑度规上，减去纯零方向表面项 $c_\epsilon\delta_0d\xi\otimes d\xi$ 保持原有的迹，但在缩并 Bianchi 恒等式的 $\xi$ 分量产生 $2\nu^2F_\epsilon'(0)c_\epsilon\delta_0$ 的守恒缺陷。对于平移不变、横向各向同性且无迹的常系数表面 delta 密度，固定平滑度规的守恒条件迫使该密度为零。故非线性几何的一致延拓还需要满足守恒的物质或乘积规定。 [标量曲率抵消与 Bianchi 守恒限制](https://github.com/the-omega-institute/trureturing-experiments/blob/b62c028090dbd09d5bb42e63a3904881d7892910/experiments/quantum-geometry/radiation-null-trace-bianchi/README.md)
 
 均匀模型的正则形式还可写为 $-R\,dY-dR-Ce^Y\,da$。坐标长度为 $L_x$ 时，$Y$ 的总共轭动量为 $p=-L_xR<0$。负频 Hardy 表示实现这一限制。其 $V=L_xCe^Y$ 的直接正乘法二次型定义域为零。负频子空间上的有界压缩倒数 $B_-=P_-(1+V)^{-1}P_-$ 为正且单射，其谱逆 $K_-=B_-^{-1}-1$ 具有单重纯绝对连续谱 $[0,\infty)$。它相对于直线上的乘法算子 $V$ 的向前波算子完备。任意归一化态的晚期面积时钟位置概率以 $L^1$ 收敛到 $|f(Y)|^2$，而 $R/(a-a_0)$ 依分布收敛于该概率经 $Ce^Y$ 的推前。这给出均匀模型的另一种正则量子排序。 [Hardy 倒数量子化与晚期面积散射](https://github.com/the-omega-institute/trureturing-experiments/blob/5e2b10ab48d2235d5429ad1f5feab9a9b41d124f/experiments/quantum-geometry/radiation-homogeneous-hardy-scattering/README.md)
 
 同一零几何上的最小耦合测试标量场，对非零纵向频率 $k$ 有两支解。正则径向部分为 $v(\xi)=1-3ikF_0^{-1/3}\xi^{1/3}/[a_c(\nu+3ik)]+O(\xi^{2/3})$，另一支含有对数相位 $\xi^{-ik/\nu}$。振幅 $A,B$ 的守恒模流为 $ka_c^2(|A|^2-|B|^2)/(2\nu)$。连续支 $B=0$ 通过匹配法向散度流，在显式连续度规上给出弱延拓。非零纵向模的仿射导数平方积分发散。零纵向频率正则支的导数则有界，其共轭支为对数奇异解。实场正则视界迹上的辛配对为 $-a_c^2\int(U\partial_\phi V-V\partial_\phi U)$。 [标量弱延拓与零方向模流](https://github.com/the-omega-institute/trureturing-experiments/blob/c951441b17bc68a233757e6d8d7dca58645111da/experiments/quantum-geometry/radiation-null-horizon-scalar-flux/README.md)
+
+完整的分布性传输以守恒散度方程为准。令 $c=a^2F$、$U=(|\mathbf k_\perp|^2+\mu^2a^2)/(4\nu^2)$，其中 $\mu$ 为标量质量，并定义 $J_\xi=cv'+ik a^2v/\nu$。径向方程为 $J_\xi'=ik aa'v/\nu-Uv$。因 $c$ 局部 Lipschitz 且在视界为零，即使振荡支没有连续迹，其带权导数也可定义为分布 $(cv)'-c'v$。右侧局部可积，故分布性拼接恰当于两个单侧 $J_\xi$ 极限相等。对于 $k\ne0$，以单位首项归一化的两侧 Frobenius 振幅满足 $J_\xi(0\pm)=ik a_c^2 A_\pm/\nu$，从而只需 $A_-=A_+$。若同时要求完整复线性传输保持同一法向取向的模流，振荡振幅还须满足 $B_-=e^{i\theta}B_+$。零纵向频率时归一化对数支的 Wronskian 为一，分布性条件变为 $B_-=B_+$，单个实振子的辛传输为 $A_-=A_++\gamma B_+$，$\gamma\in\mathbb R$。对于完整非零纵向模对，正则迹仅保留一个两实维的辛平面，无法恢复振荡支的另一共轭对。因此仅保留正则迹的方案无法保持完整线性 CCR。负侧的纵向切向为类时，以上分类是指定连续度规上的守恒流匹配。量子态及因果初值演化仍须另行构造。 [完整标量分布性匹配与辛传输](https://github.com/the-omega-institute/trureturing-experiments/blob/d2596e049d97d60bfc062309906bf255b4363bb7/experiments/quantum-geometry/radiation-null-horizon-scalar-matching/README.md)
 
 单个量子化的正则实正余弦模对已具有正的裸仿射积分零应力下界。归一化对易子的幅值为 $\kappa_k=\hbar/(2a_c^2|k|)$，二次应力正比于 $\kappa_k(2N_k+1)$，其中 $N_k$ 为振子占据数算子。从 $\epsilon$ 积分至固定的正仿射读数所得下界为 $\epsilon^{-1/3}$ 阶。任意具有正期望占据数的正规态，相对于该模对振子真空的激发应力也发散。同时保留正则支与振荡支时，最优裸应力底渐近于 $\kappa_k(k/\nu)^2\epsilon^{-1}$。零纵向频率的正则解及其对数正则共轭支，在横向本征值或标量质量为正时给出 $\epsilon^{-1/2}$ 阶下界。无质量空间常模在每个截断上的下确界为零，但任意固定正规态的裸应力仍发散。耦合几何中的完整重整化应力张量有待进一步分析。 [有限模零应力界](https://github.com/the-omega-institute/trureturing-experiments/blob/dc0355c3282b862980a5c9c07330c66047d071a6/experiments/quantum-geometry/radiation-horizon-quantum-null-stress/README.md)
 
 还可检验横向高频极限。固定 $k\ne0$，横向波数趋于无穷时，入射共形正频标量模在任一固定正则早期切片上的极限产生占据数为 $(e^{2\pi |k|/\nu}-1)^{-1}$。平移共形时间后，方程趋于虚阶 Bessel 方程，绝热估计控制余下至切片的传播。当 $k<0$ 时，这些入射模属于选定视界上的连续手性正则支。无穷多个横向 Fourier 模具有非零产生极限，故入射表示与正则切片振子表示不等价。 [横向高频模转换](https://github.com/the-omega-institute/trureturing-experiments/blob/edeff6120614ea576f97b967ed5f6464a3dba5b8/experiments/quantum-geometry/radiation-null-horizon-transverse-mixing/README.md)
 
 非零横向转换极限还约束入射表示的任意正规态。逃向高频的模对上的约化密度矩阵以迹范数收敛于入射模对真空。相对于瞬时振子，模对非真空的概率趋于 $p_*=\exp(-2\pi |k|/\nu)$。逃向高频且规模增长的模块中，激发模对所占比例依概率趋于 $p_*$。因此在紧空间环面上，半径为 $K$ 的横向频率环带以趋于一的概率具有至少 $K^2$ 阶占据数及 $K^3$ 阶瞬时激发能量。光滑正侧 Cauchy 区间内的 Hadamard 两点函数则具有正则局部振子的主阶 Cauchy 协方差，在此固定 $k$ 的序列上占据数期望趋于零。因此入射 Fock 正规态的分布性实现无法在光滑区域具有 Hadamard 正则性。 [正规入射态的 Hadamard 障碍](https://github.com/the-omega-institute/trureturing-experiments/blob/fb893696439713934b08cd595740679acdffc2b3/experiments/quantum-geometry/radiation-horizon-normal-hadamard/README.md)
+
+若把标量应力纳入经典 Einstein 方程，即使任意小的非零均匀无质量标量电荷也会改变该正面积端点。令 $V=b_xa^2$、$J=V\dot\varphi$、$S=V(H_x-H_a)>0$，其中点表示固有时导数。辐射密度为 $m_*V^{-4/3}$，标量密度为 $J^2/(2V^2)$。以 $L=\sqrt{S^2+3\kappa J^2/2}$、$\delta=(1-S/L)/3$、$y(V)=\sqrt{L^2+3\kappa m_*V^{2/3}}$ 记膨胀支的解，则 $\dot V=y$ 且
+$$
+\frac{a(V)}{a_*}=\left(\frac{V}{V_*}\right)^\delta
+\left(\frac{y(V)+L}{y(V_*)+L}\right)^{S/L}.
+$$
+在 $M^2,\kappa,S,C_s>0$、$J\ne0$ 及非负辐射输入下，正根 $R=M^2(y-S)$ 唯一满足 $R^2+2M^2SR=M^4(y^2-S^2)$，且 $R\ge M^2(L-S)>0$。有 $\delta=\kappa J^2/[2L(L+S)]$。置 $j=\sqrt{C_s}|J|$，正半径 $r$ 的倒数能量满足 $r+C_sJ^2/r=2j+(r-j)^2/r\ge2j$，等号恰当于 $r=j$。 [正剪切带电迹支、指数及能量界](lean:D5/S3/Quantum/Analysis/NullConeGravity/ChargedShearTrace.charged_shear_trace)
+
+当 $J\ne0$ 时，$0<\delta<1/3$，横向尺度按 $V^\delta$、纵向尺度按 $V^{1-2\delta}$ 趋于零。若 $J\to0$、$V\to0$ 且 $\delta\log(V_*/V)\to z\ge0$，则 $a/a_c(0)\to e^{-z}$。面积的有限相对改变发生在对 $J^{-2}$ 呈指数小的体积上。固定非零电荷的径向零测地线仿射幂指数为 $\alpha=\delta/(2-2\delta)$，其 Ricci 收缩渐近于 $2\alpha(1-\alpha)\xi^{-2}$，距离加权积分对数发散。标量与辐射在该收缩中的贡献于 $V_\times=(3J^2/(4m_*))^{3/2}$ 相等，故曲率交叉发生在多项式小体积上。此均匀经典耦合精确解揭示了零电荷端点对标量应力的敏感性。 [均匀标量电荷与零端点](https://github.com/the-omega-institute/trureturing-experiments/blob/966df0b17007b96b8d3c040ae1fb86a083910e43/experiments/quantum-geometry/radiation-stiff-horizon-instability/README.md)
+
+在均匀材料面积约化的对数正则坐标 $(q,P)$ 中，同一均匀标量具有守恒正则动量 $J$。以单位坐标胞体积，能量符号变为 $H_{t,J}=\mathcal H(t)[R+(Ca(t)^2e^{P/R}+C_sJ^2)/R]$，其中 $C_s=3M^2/2>0$。固定背景时刻与电荷时，取此前的高斯相干态倒数排序 $B=\mathcal C_\hbar^*(1+H_{t,J})^{-1}\mathcal C_\hbar$、$K=B^{-1}-1$。向负无穷平移动量得到 $B$ 的强极限，等于 $(1+\mathcal H[R+C_sJ^2/R])^{-1}$ 对位置高斯卷积后的乘法算子。该乘法算子的值域生成 $B$ 的本质谱区间。对于 $J\ne0$，置 $d_J=2\mathcal H\sqrt{C_s}|J|$ 与 $Z\sim N(0,\hbar/2)$，得到
+$$
+\sigma(K)=\sigma_{\rm ess}(K)=[E_{\rm gap},\infty),\qquad
+E_{\rm gap}=\left[\mathbb E(1+d_J\cosh Z)^{-1}\right]^{-1}-1.
+$$
+有 $d_J<E_{\rm gap}<d_Je^{\hbar/4}$，且 $E_{\rm gap}/d_J\to e^{\hbar/4}$ 当 $J\to0$。谱底不是本征值。逆二次型的序关系还给出归一化态的正迹读数概率界
+$$
+\mathbb P_\psi(R\le\epsilon)
+\le\frac{\epsilon e^{\hbar/4}}{\mathcal H C_sJ^2}\langle 1+K\rangle_\psi.
+$$
+在紧的光滑正膨胀参考区间上存在保持电荷的酉传播，并有对 $J$ 一致的指数型能量预算控制。当电荷量子化为实标量的直积分变量时，分割 $|J|\le\eta$ 与其余部分给出小迹概率上界 $\mathbb P(|J|\le\eta)+C\epsilon\eta^{-2}\mathcal E_0$，其中 $C$ 由参考区间及参数确定，$\mathcal E_0$ 是初始总型能量预算。若电荷密度在零附近有界，取 $\eta=\epsilon^{1/3}$ 得到一致 $O(\epsilon^{1/3})$ 界。这些谱与概率结论针对固定对数坐标排序及正参考区间。 [固定标量电荷的倒数谱与迹概率界](https://github.com/the-omega-institute/trureturing-experiments/blob/714ee6467c75cbb43beae0460c9787dec2ede779/experiments/quantum-geometry/radiation-charged-reciprocal-spectrum/README.md)
+
+固定非零电荷时，还可排除整个谱区间内的本征值。对倒数符号 $b_J$ 写 $A=1+hR+hC_sJ^2/R$、$X=hCa^2e^{P/R}/R$，其中 $h=\mathcal H$，则 $-\partial_P b_J=X/[R(A+X)^2]$ 严格正且一致有界。动量平移产生的有界算子差商强收敛到该正单射相干算子。本征向量上的交换子期望为零，与严格正性矛盾。固定电荷纤维的绝对连续与奇异连续部分仍须区分。对于量子化的实标量电荷，按符号分解后取 $u=J^2>0$，符号为 $b_u=(c+u\alpha)^{-1}$，其中 $c>0$、$\alpha=hC_s/R>0$。精确差商因子分解为 $(b_u-b_v)/(u-v)=-\alpha b_u b_v$。在任一远离零的有界 $u$ 区间上，它使与压缩 Hilbert 变换的有界交换子成为正 Gram 算子。再压缩于任意电荷可测子集，正交换子定理与相干等距映射的单射性排除奇异谱子空间。因而实电荷与几何的冻结联合哈密顿量具有纯绝对连续谱 $[0,\infty)$。这一结论容许电荷依赖的几何态，适用于连续电荷表示和指定倒数排序。 [点谱排除与电荷谱平均](https://github.com/the-omega-institute/trureturing-experiments/blob/f1e72cefc71aac56eb78e72d0c36be8a86ebb020/experiments/quantum-geometry/radiation-charged-reciprocal-continuity/README.md)
+
+均匀耦合系统也具有精确的体积时钟量子化。令 $V=V_*e^{3Q/2}$、$a=V_*^{1/3}e^{(Q-u)/2}$，并以 $p$ 表示 $u$ 的正则动量。消去负迹根得到 $H_Q=\sqrt{p^2+C_sJ^2+De^Q}$，其中 $D=3M^2m_*V_*^{2/3}>0$。这组 Hamilton 算子在动量表示中两两交换，具有共同的乘法算子定义域。以 $E=\sqrt{p^2+C_sJ^2}$ 为过去的自由生成元，有 $0\le H_Q-E\le\sqrt D e^{Q/2}$，从而存在完备的入射比较映射，其酉传播比较在算子范数中的误差至多为 $2\sqrt D e^{Q/2}/\hbar$。当 $Q\to-\infty$ 时，$u/Q$ 的测量律弱收敛于守恒动量律经 $p/E$ 的推前，$\log(a/a_{\rm ref})/Q$ 的极限律则由 $(1-p/E)/2$ 给出。固定非零电荷纤维以及任意实电荷可归一化态的横向面积因此依概率趋于零。零电荷正剪切支 $p>0$ 则具有严格正的极限半径律，负剪切支的半径趋于零。与此同时面积坐标的正迹算子 $R_Q=H_Q-p$ 与 $E-p$ 的有界差趋于零，故其极限律在有电荷扇区无零原子。体积时钟下的关系固有时距离在任意有限 $Q_0$ 有一致上界 $3M^2V_*e^{Q_0}/(2\sqrt D)$。上述结论属于均匀平方根排序。它与材料面积倒数排序的量子交织映射仍是开放问题。 [均匀电荷体积时钟](https://github.com/the-omega-institute/trureturing-experiments/blob/ef8b10576db5824b10c855a90082093d27fb1dd7/experiments/quantum-geometry/radiation-charged-volume-clock/README.md)
 
 固定正的 $\hbar$ 并增加纵向模时，出现新的障碍。利用非负权重 $1\pm\cos(kx)$ 的 Jensen 不等式，由对数迹的均值与第 $k$ 个 Fourier 系数绝对值的指数从下方控制正构形能量。在声模或冻结面积规范相干极化中，该线性正交变量的相干噪声方差均正比于 $k$ 增长。一组高频模遂在指定均值时给出 $\|B_N\|\le C\exp(-c\sqrt N)$。量子化均值且采用一致的 Fock 嵌入时，$B_N$ 强收敛到零，$K_N$ 的每个有界能量谱投影均强收敛到零。获得非平凡的连续动力学需要进一步构造。 [未重整化纵向截断逃逸](https://github.com/the-omega-institute/trureturing-experiments/blob/1d92d233dfdf31fc516046c41cf82790641cdecb/experiments/quantum-geometry/radiation-reciprocal-continuum-obstruction/README.md)
 
