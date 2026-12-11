@@ -178,3 +178,51 @@ $$
 This first bounds $\delta T$ away from zero, then gives $\log T\ge\log(1/\delta)+O(1)$. Applying these inequalities to caps approaching the infimum yields the lower coefficient.
 
 For the upper coefficient, partial summation gives $R_T=\sum_{\gamma>T}2/(\gamma^2+1/4)\sim\log T/(\pi T)$. One can integrate the weight against $B'(u)\,du$ on $(T,\infty)$ and bound the residual by $O(\log^2T/T^2)$. Move the omitted probability $R_T/M$ to angular speed zero. The new Gram kernel has discrepancy at most $2R_T/M$ for all real lags. For any fixed $A>2/(\pi M)$, the cap $T=A\log(1/\delta)/\delta$ therefore meets tolerance $\delta$ at sufficiently small $\delta$. This supplies the upper coefficient.
+
+## Proper-time RH correlation and its bounded coordinate spectrum
+
+`ARGUED` Use the established ultrastatic metric $-c^2dt^2+g_B$ with $c>0$. On the six-sector native circle the actual arclength element is $\rho_0|d\theta|$. Draw $\Gamma$ with the complete RH positive ordinate law and draw an independent uniform phase $\Phi$. Assign the phase $\theta(\tau)=\Phi+\Gamma\tau$ to the sample's proper time $\tau$, and synchronize $\tau=0$ and $t=0$ on each sample.
+
+The metric identity $c^2d\tau^2=c^2dt^2-\rho_0^2d\theta^2$ gives the unique future-directed time relation
+$$
+t=\tau\sqrt{1+(\rho_0\Gamma/c)^2}.
+$$
+Let $B=c/\rho_0$. The coordinate angular speed is
+$$
+\Omega=\frac{\Gamma}{\sqrt{1+(\Gamma/B)^2}}\in(0,B).
+$$
+Thus the trajectory traverses the same native arcs and is timelike for every finite $\Gamma$. Its path law is stationary in either clock separately, since shifting that clock translates a conditionally uniform phase. In proper time the expected Gram kernel is exactly $K(x)/M$. In coordinate time it is $\mathbb E\cos(x\Omega)$, the cosine transform of the pushforward of the same ordinate law by the speed map.
+
+The coordinate law is supported on a bounded interval and its cosine transform has an entire extension. Its loss at small lag is
+$$
+1-\mathbb E\cos(x\Omega)=\tfrac12\mathbb E(\Omega^2)x^2+O(B^4x^4).
+$$
+The proper-time loss is $1-K(x)/M\sim x\log(1/x)/(2M)$ for $x\downarrow0$. It therefore exceeds the coordinate-time loss for all sufficiently small positive $x$. The expected coordinate-time arclength on a span $H$ is $H\rho_0\mathbb E\Omega<cH$, whereas the expected proper-time arclength on any positive span is infinite by the divergent first moment of $\Gamma$.
+
+There is no atom at $B$. For $0<\epsilon<B$, invert the speed map to obtain the exact mass in the open endpoint layer
+$$
+\mathbb P(\Omega>B-\epsilon)=\frac1M\sum_{\gamma>T_\epsilon}a_\gamma,\qquad
+T_\epsilon=\frac{B-\epsilon}{\sqrt{1-(1-\epsilon/B)^2}} .
+$$
+Here $T_\epsilon\sim B^{3/2}/\sqrt{2\epsilon}$. The positive ordinate tail $R_T\sim\log T/(\pi T)$ therefore gives
+$$
+\mathbb P(\Omega>B-\epsilon)
+\sim\frac{\sqrt{\epsilon}\log(1/\epsilon)}{\sqrt2\,\pi M B^{3/2}}
+\qquad(\epsilon\downarrow0).
+$$
+The law is still pure point. Its positive frequencies accumulate at $B$ with the stated mass asymptotic.
+
+### Uniform margin below the light speed and mean elapsed time
+
+A uniform coordinate speed cap $\beta c$ with $0<\beta<1$ is equivalent to the proper angular speed cap $T=B\beta/\sqrt{1-\beta^2}$. Thus the supremum of feasible margins $1-\beta$ at proper-time Gram tolerance $\delta$ on a fixed span $H$ is
+$$
+1-\frac{T_H(\delta)}{\sqrt{B^2+T_H(\delta)^2}}
+=\Theta_H\!\left(\left[\frac{\delta}{\log(1/\delta)}\right]^2\right).
+$$
+This follows from the two-sided angular cap estimate and the expansion of the left side as $B^2/(2T_H(\delta)^2)$ when $T_H(\delta)\to\infty$.
+
+For a fixed proper duration $H$, the sample's coordinate time elapsed is $H\sqrt{1+(\Gamma/B)^2}$. Its difference from $H\Gamma/B$ lies in $[0,H]$. The least mean coordinate time elapsed over proper-time Gram approximations on that span therefore has the same asymptotic as the mean arclength infimum divided by $c$, up to an additive term bounded by $H$. With $D=\log(1/\delta)$ it is
+$$
+\frac{H}{2\pi MB}(D+\log D)^2+O_H(D).
+$$
+The exact proper-time RH law requires infinite mean coordinate time elapsed on every positive proper duration.
