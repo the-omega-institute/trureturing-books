@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "add7db79ef647dc8b11369c4cab7acaace589a1e",
-  "pinned_at": "2026-12-11T14:44:57Z",
+  "commit": "4bbd8d4fa7f117602c78af78605cbe2c1b1a7e69",
+  "pinned_at": "2026-12-11T15:41:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2371,6 +2371,19 @@
       "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.OuterHessianCapRelative.normalized_outer_hessian_relative",
+      "kind": "theorem",
+      "statement_id": "sha256:f0404d08b93a307d2da28bd66f422a56b1d7293c9bae7557c578d93514bf2575",
+      "line": 403,
+      "signature": "theorem normalized_outer_hessian_relative : let readCost",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
