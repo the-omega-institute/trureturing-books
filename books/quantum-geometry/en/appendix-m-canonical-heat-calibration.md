@@ -150,8 +150,6 @@ q_F(t,y)-q_0
 \end{aligned}
 $$
 
-Combining with the initial imaginary-part intervals gives the stated endpoints, threshold and additive-error guarantee. This completes the proof, including the infinite-product and heat-integral steps.
-
 **Projective error and budget boundaries.** For finite coordinates, normalized chordal distance is
 
 $$
@@ -353,27 +351,13 @@ $$
 \end{aligned}
 $$
 
-Explicitly, put $u=s/v^2$, $B_w=v|L(w)|$, take $X\sim N(0,2u)$ and define $R(X)=f(w+vX)/f(w)$, $W(X)=e^{B_w|X|+A_wX^2/2}$. Integrating the derivative along a real segment gives
+Put $u=s/v^2$, $B_w=v|L(w)|$, $X\sim N(0,2u)$ and $R(X)=f(w+vX)/f(w)$. The two estimates above are precisely the hypotheses of the proved Gaussian argument, with $iy,y,A,B,K$ replaced by $w,v,A_w,B_w,K_w$. Thus for $u\le1/(4096K_w^2)$, the same moments give $\mathbb E|R-1|<1561/32768$ and centered derivative integral of modulus less than $99/2048$, yielding
 
 $$
-\begin{aligned}
-|R|&\le W,\\
-|R-1|&\le[B_w|X|+(A_w/2)X^2+(A_w/3)|X|^3]W,\\
-|vf'(w+vX)/f(w)-vL(w)R|&\le A_w|X|(1+|X|)W.
-\end{aligned}
+\left|-v\frac{\partial_zP_f(s,w)}{P_f(s,w)}+vL(w)\right|<33/640.
 $$
 
-When $u\le1/(4096K_w^2)$, completing the square bounds each weighted moment by $\sqrt2e^{4uB_w^2}<3/2$ times the corresponding moment of $V\sim N(0,4u)$. Using the already proved bounds $\mathbb E|V|\le2\sqrt u$, $\mathbb EV^2=4u$, $\mathbb E|V|^3\le16u^{3/2}$ yields
-
-$$
-\begin{aligned}
-\mathbb E|R-1|&<1561/32768<1/16,\\
-\mathbb E|vf'(w+vX)/f(w)-vL(w)R|&<99/2048,\\
-\left|-v\frac{\partial_zP_f(s,w)}{P_f(s,w)}+vL(w)\right|&<33/640.
-\end{aligned}
-$$
-
-The relative denominator $\mathbb ER$ has modulus greater than $15/16$. The product estimate gives an integrable majorant on complex compact sets because $2sS_w=2uA_w<1$; Cauchy's formula on a larger compact set controls derivatives. Thus the integral exists, is entire and admits spatial differentiation under the integral, establishing a genuinely nonzero denominator. The chosen time meets the required condition because
+The same domination applies because $2sS_w=2uA_w<1$: the convolution is entire, spatial differentiation passes under the integral, and the relative denominator has modulus greater than $15/16$. The chosen time meets the required condition because
 
 $$
 \frac{v^2/(4096K_w^2)}{\tau}
@@ -635,11 +619,7 @@ J=\begin{pmatrix}
 \end{pmatrix},\qquad \det J=-4(\rho+3\sigma)\ne0.
 $$
 
-The real analytic implicit-function theorem gives exact real analytic coefficients $B(\varepsilon),C(\varepsilon),D(\varepsilon),E(\varepsilon)$ tending to their base values, such that for every sufficiently small positive $\varepsilon$,
-
-$$
-B_*\mid (T_tG_s)'(T_tG_m)-(T_tG_s)(T_tG_m)'.
-$$
+The real analytic implicit-function theorem gives exact analytic coefficients $B(\varepsilon),C(\varepsilon),D(\varepsilon),E(\varepsilon)$ tending to the base point with the defined remainder map identically zero. Thus $B_*$ divides the corresponding heat Wronskian.
 
 This proves the four constraints from a concrete map and a nonsingular derivative, without assuming equal readings. The coefficient space has fixed degree bound five, so the degree drop at $\varepsilon=0$ does not obstruct the implicit-function theorem. The result is existential: truncated Taylor expansions are not exact solutions, and no explicit certified $R_0$ for general acquisition inputs is given here.
 
@@ -657,23 +637,9 @@ $$
 
 The final line follows by increasing $R$ further. Since $y^2/(r^2+y^2)\le y^2/r^2$, the simple-class tail promise also holds. The budget $C_0$, height $y$, nominal positions and physical time remain fixed before the sources throughout. The construction does not cover $C_0=0$.
 
-**Transfer exact gauges to actual heat records.** The inverse sum of the nonzero roots is exactly zero. Finite real factorization supplies nonzero real constants $C_i$ with
+**Transfer exact gauges to actual heat records.** The inverse-root sum is exactly zero, so inserting $\prod e^{z/r}=e^{z\sum1/r}=1$ in finite real factorization gives precisely the canonical presentation with $a_i=b_i=0$, not a small-gauge limit. Both local heat denominators were proved nonzero at $\pm d+iy$ at zero parameter. Continuity of the heat and implicit coefficients keeps all four nonzero, while divisibility makes their Wronskian vanish.
 
-$$
-F_i(z)=C_i z^{m_i}\prod_{r\ne0}(1-z/r)
-=C_i z^{m_i}\prod_{r\ne0}(1-z/r)e^{z/r},\qquad \sum_{r\ne0}1/r=0.
-$$
-
-This is precisely the corrected genus-one presentation with $a_i=b_i=0$, rather than a small-gauge limit. At $\varepsilon=0$ both local heat denominators are nonzero at $u=\pm d+iy$. Continuity of the heat coefficients and the implicit coefficients keeps all four denominators nonzero for sufficiently small positive $\varepsilon$. Divisibility makes the Wronskian vanish there, giving equal full logarithmic derivatives. The Gaussian integral commutes with translation and nonzero constant scaling, so the exact normalization identities give
-
-$$
-\frac{(T_tG_i)'(u)}{(T_tG_i)(u)}
-=\frac{\partial_zP_{F_i}(t,R+u)}{P_{F_i}(t,R+u)}.
-$$
-
-Take $X=R-\mu>0$. The actual sample points are exactly $R\pm d+iy$, up to order. All integrals and spatial derivatives exist because the sources are polynomials; nonzero constants transfer nonzero denominators as well. Root intervals, tail bounds, the implicit solution and denominators impose only finitely many sufficiently-large-$R$ conditions and can be met simultaneously. Physical time is never rescaled. This completes the joint construction of actual records, exact gauges and opposite labels.
-
-**The precise information boundary.** Both candidates and both readings use the same $X$. This proves label nonidentifiability, not nonidentifiability of the displacement parameter itself. Equality of full records makes the original affine and chordal distances zero; multiplication by $-y$ or a common nominal calibration cannot separate them. No large readings or diverging condition number is needed.
+Gaussian convolution commutes with translation and nonzero constant scaling. The exact normalization identities above therefore transfer equal full local logarithmic derivatives to the actual points $R\pm d+iy$, giving both readings at the common $X=R-\mu>0$. Polynomial integrability supplies all spatial derivatives, and nonzero normalizations preserve denominators. Root intervals, tail bounds, the implicit solution and denominators impose only finitely many sufficiently-large-$R$ conditions and can be met together, with physical time unchanged.
 
 **Every positive-width gauge interval permits quartic ambiguity (complete manual derivation).** If the two gauges are separately unknown within a prescribed interval $(-\alpha,\alpha)$, where $\alpha>0$, degree four suffices. Fix any distinct $x_1,x_2$ and positive $y,t,C_0,\alpha$ first. There is $R_0$ such that every $R>R_0$ admits monic real-rooted quartic sources with simple versus double origins, every other root simple, all preceding tail budgets, the common initial bound $K$ and equality of both full readings. Reuse the local heat collision, but solve the equations anew after omitting the balancing roots.
 
@@ -687,30 +653,72 @@ $$
 
 For these new $G_s,G_m$, define the four-dimensional remainder map $\Phi$ as above. Its coefficients are now polynomial, and at $\varepsilon=0$ we still have $G_s=P,G_m=Q$ for every nearby coefficient tuple. Hence its limiting Wronskian and complete coefficient derivative are exactly the displayed $W_0,J$. Since $\det J\ne0$, the implicit-function theorem supplies an exact real analytic solution of this new map; the positive-parameter coefficients from the quintic construction are not reused. The degree drop within the fixed quartic coefficient space causes no obstruction.
 
-The same strict sign-interval argument preserves the three and two local roots within a fixed $[-A,A]$. For $R>2A$, all nonzero roots are positive and exceed $R/2$, avoiding the origin, so the multiplicities are exactly as stated. Put $S_i=\sum_{F_i,\ r\ne0}1/r$. Then
+The same strict sign-interval argument preserves the three and two local roots within a fixed $[-A,A]$. For $R>2A$, all nonzero roots are positive and exceed $R/2$, avoiding the origin, so the multiplicities are exactly as stated. The canonical factors, budgets and actual heat records of both quartic constructions are checked together below; this branch has all nonzero roots positive.
+
+**The strict sides of reciprocal-centre constant two (complete manual derivation).** Allowing one negative root tightens the common gauge half-width: fix distinct $x_1,x_2$, positive $y,t,C_0$ and any $\beta>2$ first. Every sufficiently large centre $R$ then admits same-degree quartic simple/double-origin sources with $|a_s|,|a_m|<\beta/R$ and every original physical budget. We construct exact solutions at the same fixed $B_*$ and physical time.
+
+Put $\varepsilon=1/R$ and introduce four real variables $(b,a_{\rm loc},D,E)$, where $a_{\rm loc}$ is not a canonical gauge. Define
 
 $$
 \begin{aligned}
-\sum_{F_s,\ r\ne0}r^{-2}&<12/R^2,&\sum_{F_m,\ r\ne0}r^{-2}&<8/R^2,\\
-0<S_s&<6/R,&0<S_m&<4/R,\\
-F_i(z)&=C_i z^{m_i}e^{-S_i z}\prod_{r\ne0}(1-z/r)e^{z/r},&a_i&=-S_i,\quad b_i=0.
+Q(u)&=u^2+Du+E,&H(u)&=bu+a_{\rm loc},&P(u)&=Q(u)+\varepsilon H(u),\\
+G_s(u)&=(1+\varepsilon u)(1+\varepsilon u/2)P(u),&
+G_m(u)&=(1+\varepsilon u)^2Q(u),\\
+F_s(z)&=z(z+R)P(z-R),&F_m(z)&=z^2Q(z-R),\\
+G_s(u)&=(\varepsilon^2/2)F_s(R+u),&G_m(u)&=\varepsilon^2F_m(R+u).
 \end{aligned}
 $$
 
-Require $12/R^2\le\min(C_0,1/(4y^2))$ and $R\ge6/\alpha$. Both original inverse-square budgets, the normalized simple-tail bound and $-\alpha<a_i<0$ follow jointly. This is the actual canonical presentation of the same polynomial, with no change of the heated source. The exact formulas for $S_P,S_Q$ above and coefficient convergence give $Ra_s\to-3$ and $Ra_m\to-2$; the gauges are generally different and neither is exactly zero.
+The last line gives exact constant normalizations and a common translation, without changing heat time. Use $\operatorname{Wr}(p,q)=p'q-pq'$ and let $W=\operatorname{Wr}(T_tG_s,T_tG_m)$. At $\varepsilon=0$, we have $G_s=G_m=Q$ for every coefficient tuple, so every coefficient of $W$ is polynomially divisible by $\varepsilon$. Thus $\widetilde W=W/\varepsilon$ extends polynomially. Define the new map $\Phi$ as the four ascending remainder coefficients of $\widetilde W$ modulo $B_*$. Division by $\varepsilon$ must precede the implicit-function argument: the undivided map has zero coefficient derivative at zero parameter.
 
-The actual initial logarithmic derivative is $F_i'/F_i=m_i/z+\sum1/(z-r)$, so
+Write $v=E+2t$, $q=T_tQ=u^2+Du+v$, $\kappa=-1/2$. The finite heat formula gives $T_t(uQ)=uq+2tq'$, and the first-order term of $G_s-G_m$ is $H+\kappa uQ$. Hence
 
 $$
-\left|-y\frac{F_s'(iy)}{F_s(iy)}\right|<1+6y/R,\qquad
-\left|-y\frac{F_m'(iy)}{F_m(iy)}\right|<2+4y/R.
+\widetilde W(0)=\kappa q^2+2\kappa t\operatorname{Wr}(q',q)+\operatorname{Wr}(H,q).
 $$
 
-Taking also $R\ge6/(C_0y)$ makes both raw readings smaller than $K=2+C_0y^2$. For the stripped products the corrected-factor estimate separately gives $|-yf_i'(iy)/f_i(iy)|\le m_i+C_0y^2\le K$. Thus the physical time in the preceding short-time window may be fixed before choosing the sources, without changing time, height or budgets.
+Its complete coefficients, from constant through quartic, are
 
-At zero parameter all four local heat denominators remain nonzero; continuity preserves this. Divisibility for the new map and the exact constant normalizations transfer through the preceding heat translation formula to equal actual full readings at the common $X=R-\mu>0$. Original affine and chordal distances are therefore zero. The implicit solution, sign intervals, denominators and all budgets impose only finitely many sufficiently-large-$R$ conditions and can be satisfied together. This proves existence at every sufficiently large centre, without an explicit certified numerical $R_0$ for general inputs.
+$$
+\begin{aligned}
+&\kappa v^2+4\kappa tv-2\kappa tD^2+bv-a_{\rm loc}D,\\
+&2\kappa Dv-4\kappa tD-2a_{\rm loc},\\
+&\kappa(D^2+2v)-4\kappa t-b,\qquad 2\kappa D,\qquad\kappa.
+\end{aligned}
+$$
 
-This comparison proves quartic sufficiency for the interval class, without establishing its minimum degree. It does not cover $\alpha=0$, $C_0=0$, shared exact nonzero gauge, correctly positioned moving probes, more probes, multiple times or adaptive acquisition. The following exact-zero-gauge degree-five optimality keeps its original scope: an arbitrarily small fixed gauge interval cannot replace an exact-zero promise.
+At the base point $(b,a_{\rm loc},D,E)=((\rho-\sigma+4t)/2,0,0,-\sigma-2t)$, we have $q=u^2-\sigma$, $\widetilde W(0)=\kappa B_*$ and hence $\Phi=0$. In the stated variable order, the full remainder derivative is
+
+$$
+J=\begin{pmatrix}
+-\sigma&0&0&(\rho+\sigma)/2\\
+0&-2&\sigma+2t&0\\
+-1&0&0&-1\\
+0&0&-1&0
+\end{pmatrix},\qquad\det J=-(\rho+3\sigma)\ne0.
+$$
+
+The real analytic implicit-function theorem gives exact analytic coefficients converging to the base point with $\Phi$ identically zero. Thus $B_*\mid W$ for every sufficiently small $\varepsilon>0$. This uses the actual analytic branch; finite Taylor truncations are not collisions.
+
+Both initial local quadratics tend to $u^2-(\sigma+2t)$, with two distinct real roots. The strict sign-interval and degree-counting argument gives distinct simple real roots within a fixed $[-A,A]$. For $R>2A$, the roots of $F_s$ are $0,-R,R+p_1,R+p_2$; those of $F_m$ are the double origin and $R+q_1,R+q_2$. All translated local roots are positive, and the multiplicity cap is exactly two. Both branches admit one common budget check.
+
+**Common factors, budgets and heat transfer.** The translated local roots exceed $R/2$, with the additional root $-R$ in the new branch. Write $(D_s,L_s)=(12,6)$ for the positive-root branch and $(9,5)$ for the branch with a negative root. Then
+
+$$
+\begin{aligned}
+\sum_{F_s,\ r\ne0}r^{-2}&<D_s/R^2,&\sum_{F_m,\ r\ne0}r^{-2}&<8/R^2,\\
+\sum_{F_s,\ r\ne0}|1/r|&<L_s/R,&\sum_{F_m,\ r\ne0}|1/r|&<4/R,\\
+F_i(z)&=C_i z^{m_i}e^{a_i z}\prod_{r\ne0}(1-z/r)e^{z/r},&a_i&=-\sum_{r\ne0}1/r,\quad b_i=0.
+\end{aligned}
+$$
+
+The last line is finite factorization of the same polynomial, with no extra exponential introduced before heat. Taking $D_s/R^2\le\min(C_0,1/(4y^2))$ gives both inverse-square budgets and the normalized simple-tail bound. The actual initial logarithmic derivative $F_i'/F_i=m_i/z+\sum1/(z-r)$ and $|iy-r|\ge|r|$ give raw bounds $1+L_sy/R$ and $2+4y/R$. Taking also $R\ge L_s/(C_0y)$ makes both smaller than $K=2+C_0y^2$. The stripped products separately obey $|-yf_i'(iy)/f_i(iy)|\le m_i+C_0y^2\le K$ by $1/(iy-r)+1/r=iy/[r(iy-r)]$. Thus any positive $t$ in the original short-time window may be fixed before the sources.
+
+The positive-root branch has $-\alpha<a_i<0$ upon taking also $R\ge6/\alpha$; the exact $S_P,S_Q$ formulas above give $(Ra_s,Ra_m)\to(-3,-2)$. In the new branch each bounded local root $r$ has $R/(R+r)\to1$, while the negative root $-R$ contributes $-1$, giving $(Ra_s,Ra_m)\to(-1,-2)$. Every prescribed $\beta>2$ therefore yields both strict bounds $|a_i|<\beta/R$ at every sufficiently large $R$. These gauges are generally different and neither is exactly zero.
+
+The local heat denominators of both branches at zero parameter were proved nonzero; in the new branch they are $u^2-\sigma$, with imaginary parts $\pm2dy\ne0$ at $\pm d+iy$. Continuity preserves all denominators. Each branch's exact divisibility and constant normalization transfer through the proved heat translation law to identical actual full readings at both probes with the common $X=R-\mu>0$, hence zero original affine and chordal distances. Analytic branches, real-root intervals, budgets and denominators impose only finitely many sufficiently-large-$R$ conditions. All hold together at every larger centre with bank, height, time and budgets fixed. No explicit certified starting centre is asserted for general inputs.
+
+The exclusion below gives the converse for $\beta<2$, so two is the common symmetric half-width constant across strict inequalities. The endpoint $\beta=2$ remains unresolved; equality of limits does not settle it. The new simple source has the negative root $-R$, so the preceding all-positive-nonzero-root comparison remains distinct. The gauges are separately unknown and generally different. Shared exact nonzero gauges, $C_0=0$, extra probes, multiple-time or adaptive acquisition are outside this result; the correctly positioned moving-probe certificate remains valid.
 
 **How much gauge freedom does a quartic collision need?** Fix the preceding two positions and $y,t>0$, with centre $\ell=X+\mu$. For every finite $B_0\ge0$ there are $L,\ell_0$, depending only on $d,y,t,B_0$: if $\ell>\ell_0$, real quartic simple/double-origin sources have nonzero heat denominators and equal full readings at both probes, and their actual canonical gauges $g=a_s,f=a_m$ satisfy $|\ell g|,|\ell f|\le B_0$, then $|\ell f+2|\le L/\ell$. The following complete manual proof also recovers at most $22$ exact-zero-gauge centres, without additional Lean verification. The exclusion needs no real-rootedness, multiplicity cap or tail budgets, so it retains every original promise.
 
@@ -770,7 +778,7 @@ $$
 
 The final identity follows exactly from the value at $e=0$, with $Q_0$ still a polynomial. If $Q_0=\sum q_{ijk}e^iF^jG^k$, take $H=\sum|q_{ijk}|\max(1,B_0)^{j+k}$. On $0\le e\le1$, $|F|,|G|\le B_0$ we have $|Q_0|\le H$. A collision therefore requires $48|F+2|^2\le eH$, proving $|\ell f+2|\le\sqrt{H/48}/\ell$.
 
-Consequently, if $\ell\alpha(\ell)\to0$, both actual gauges obeying $|a_i|\le\alpha(\ell)$ exclude quartic collisions at sufficiently large centres. More generally, bounded $|\ell a_s|$ and $|\ell a_m|\le\beta<2$ exclude them. The interval construction above attains the reciprocal-centre order with $(\ell a_s,\ell a_m)\to(-3,-2)$, but does not determine the optimal common symmetric half-width constant. Necessary resonance is not sufficient; uncertainty $o(1/\ell)$ around a nonzero or varying nominal gauge does not imply this absolute bound around zero. These are polynomial sources, not a solution of actual $\Xi$ simplicity.
+Consequently, if $\ell\alpha(\ell)\to0$, both actual gauges obeying $|a_i|\le\alpha(\ell)$ exclude quartic collisions at sufficiently large centres. More generally, bounded $|\ell a_s|$ and $|\ell a_m|\le\beta<2$ exclude them. Together with the negative-root construction for every $\beta>2$, this establishes common symmetric half-width constant two across strict inequalities, leaving the endpoint open. Necessary resonance is not sufficient; uncertainty $o(1/\ell)$ around a nonzero or varying nominal gauge does not imply this absolute bound around zero. These are polynomial sources, not a solution of actual $\Xi$ simplicity.
 
 **All real centres at exact zero gauge.** Separately define $r(H)$ as the four-coefficient column of $\operatorname{rem}(H(\ell+u),u^4+hu^2+k)$ in the original coordinates. Use the six basis polynomials with $\vartheta=t,v=z$, the original matrix $[r(U),r(W-gV),r(J),r(K+fN-gfJ)]$ and the same replacement rule; its eliminant is $\mathcal E(\ell,g,f)=n_3n_2-n_4n_1-fn_4\Delta$. The original Wronskian and adjugate argument hold for every real $\ell$, including zero and singular centres, so collisions require $\mathcal E=0$. For $\ell\ne0$, column scaling exponents are $(6,4,4,2)$, the replacement exponent is $5$, and row $j$ contributes the coordinate factor $\ell^{-j}$ for $j=0,1,2,3$. Thus $\Delta$ scales by $\ell^{10}$ and the four $n_j$ by $\ell^{9},\ell^{11},\ell^{11},\ell^{13}$, giving exactly
 
@@ -907,16 +915,7 @@ q_{0,i}=-y\frac{F_i'(iy)}{F_i(iy)}
 \qquad |q_{0,i}|\le3+C_0y^2=K.
 $$
 
-The common drift bound and simple-class tail condition therefore hold when using the short-time choice above.
-
-**Check the actual heat integrals, denominators and every full reading.** Gaussian moments give, term by term,
-
-$$
-P_{u^j}(s,u)=\sum_{k=0}^{\lfloor j/2\rfloor}
-\frac{j!}{k!(j-2k)!}s^ku^{j-2k},\qquad s>0.
-$$
-
-Polynomials and their derivatives are Gaussian integrable, so $P_v=T_s v$, spatial differentiation is valid, and
+**Check the actual heat integrals, denominators and every full reading.** The proved identity $P_v=T_s v$ includes Gaussian integrability and spatial differentiation. Substitution for the actual sources gives the exact dilation law
 
 $$
 P_{L^dv(\cdot/L)}(t,z)=L^d(T_{t/L^2}v)(z/L).
@@ -943,7 +942,7 @@ There are only finitely many probes, so one sufficiently large $L$ makes every d
 
 **Quantifiers and the degree tradeoff.** The bank may be chosen deterministically from $y,C_0,t$; the result still applies provided it is fixed before the two sources. No finite bank can replace a position guarantee by an exact zero gauge and clock in this class without a fixed degree cap. For two probes this construction gives degree eleven with simple versus triple origins; the preceding local-cluster construction achieves degree five with simple versus double origins at the same exact zero gauge. The general-bank degree $4n+3$ is not asserted optimal.
 
-The same $X$ is used for both candidates and every probe, so the conclusion is label ambiguity. Equality of full readings makes original affine and chordal distances exactly zero; a common nominal calibration cannot separate them. With $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include the unrestricted $cL$, so they do not refute its position certificate. Fixed degree caps, a fixed infinite bank, multiple-time or adaptive acquisition, and $C_0=0$ are outside this result. When gauge or clock errors are present, the earlier Gaussian-bias and original-metric conditions still need separate verification. Simplicity of actual $\Xi$ zeros is not resolved.
+The same $X$ is used for both candidates and every probe, so the conclusion is label ambiguity, not nonidentifiability of the displacement itself. Equality of full readings makes original affine and chordal distances exactly zero; a common nominal calibration cannot separate them. With $a=b=0$, the correctly positioned moving probe is simply $iy$. The actual positions here include the unrestricted $cL$, so they do not refute its position certificate. Fixed degree caps, a fixed infinite bank, multiple-time or adaptive acquisition, and $C_0=0$ are outside this result. When gauge or clock errors are present, the earlier Gaussian-bias and original-metric conditions still need separate verification. Simplicity of actual $\Xi$ zeros is not resolved.
 
 ## A sharp noise obstruction for the whole positive-time path {#sec-appm-whole-path-gauge-noise}
 
