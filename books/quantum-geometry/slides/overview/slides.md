@@ -246,14 +246,14 @@ section: "第三部 · 定理"
 ---
 
 <div class="body">
-  <p class="kicker">定理9.2 · 定理10.7</p>
+  <p class="kicker">定理9.2 · 定理10.9</p>
   <h2 class="t">两根轴走遍所有旋转；格拉姆矩阵<em>决定一切相对几何</em></h2>
 <TheoremCard class="compact mt-s" label="定理9.2" title="两不共线轴生成特殊正交群的有限旋转字" gid="D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word" cite="thm-two-axis-finite-word">
 
 设 $a, b \in \mathbb{R}^3$ 满足 $\langle a, b\rangle^2 < \lVert a\rVert^2 \lVert b\rVert^2$。则每个行列式为 $1$ 的正交变换 $R$ 都是绕 $a$、$b$ 两轴旋转的某个有限字的乘积。
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="定理10.7" title="复格拉姆矩阵相等下的公共外围幺正重构" gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" cite="thm-gram-unitary-reconstruction">
+<TheoremCard class="compact mt-s" label="定理10.9" title="复格拉姆矩阵相等下的公共外围幺正重构" gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" cite="thm-gram-unitary-reconstruction">
 
 对复矩阵 $A, B \in M_{m\times n}(\mathbb{C})$，若 $B^*B = A^*A$，则存在幺正矩阵 $U$ 使 $B = UA$。
 
