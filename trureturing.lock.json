@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d256a7d13fd73fb65986557732cfac243a081d8c",
-  "pinned_at": "2026-12-11T12:47:41Z",
+  "commit": "a2855c93928f513f6c1b5d9c39a27e11acf5963f",
+  "pinned_at": "2026-12-11T13:27:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2402,9 +2402,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureOuterCurvatureLimit.pure_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:3238e1cf0e9ba0b4b0b170cb01e55b25fc729b2f72ee1900b83263b199358baf",
+      "statement_id": "sha256:2fe4cee302c60f02e4092d6f504fe6fd18593ad3a26cb0964549d12d2b102aa0",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeakAnchorCurvatureLimit.weak_anchor_curvature_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:e8ad9338527f8a6810db67d57cf2119d280489003c68002ae9d9585f3e5cd85b",
+      "line": 754,
+      "signature": "theorem weak_anchor_curvature_limit : let readCost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit",
