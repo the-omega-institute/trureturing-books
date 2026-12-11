@@ -262,6 +262,40 @@ $$
 **效应元相同，出口态不同。** 两行都从北极 $N$ 出发、都记下结果 $\mathrm{false}$，中间青色的框是同一个效应 $E = P_0$。上一行投影仪器 $K = P_0$ 让琥珀色的点留在北极，下一行翻转仪器 $L = XP_0$ 把它翻到南极；最右是第二道快门 $I - P_0$ 的读数，$0$ 与 $1$（[@prop-static-sequential-separation]）。
 :::
 
+如果第一步的测量轴已知，序贯记录能反推出多少静态效应的信息？固定第一步为沿 $Z$ 轴的二元 Lüders 测量，效应为 $E_b=(I+b\eta Z)/2$，其中 $b\in\{+1,-1\}$，$0\le\eta\le1$。两个分支随后经过同一个未知幺正算符 $U$，即 $K_b=U\sqrt{E_b}$。第二步固定使用秩一投影 $F$，把对应 $F$ 与 $I-F$ 的结果分别记为 $c=+1,-1$。
+
+对校准制备 $+X$ 与 $+Y$，记条件均值为 $m_{b,j}=\mathbb E[c\mid b,j]$。令
+$$
+A_j=\frac{m_{+,j}+m_{-,j}}{2},\qquad
+d_j=\frac{m_{+,j}-m_{-,j}}{2},\qquad r=\sqrt{A_X^2+A_Y^2}.
+$$
+每个制备的两条第一步分支各有概率 $1/2$，所以 $p(b,c\mid j)=(1+c\,m_{b,j})/4$。这四个均值编码了两张完整的联合概率表。几何上，平均项保留读出轴在赤道平面的投影，分支之差只保留该轴的竖直分量。测量会用两个不同的因子缩放这两部分。
+
+::: {.theorem #thm-luders-equatorial-strength title="赤道序贯数据确定的 Lüders 测量强度" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.admissible_table_strengths"}
+均值表可以由上述模型实现，当且仅当 $d_X=d_Y=d$ 且 $r+|d|\le1$。置 $s=|d|$ 和 $D=[1-(r+s)^2][1-(r-s)^2]$。可行表对应的全部测量强度为
+$$
+\left\{
+\sqrt{\frac{1+s^2-r^2-\sqrt D}{2}},
+\sqrt{\frac{1+s^2-r^2+\sqrt D}{2}}
+\right\}.
+$$
+当 $r+s=1$ 时，只有一个强度 $\sqrt s$。可行表若满足 $r+s<1$，则恰有两个不同强度。
+:::
+
+::: {.proof #pf-luders-equatorial-strength}
+对赤道输入 $\rho=(I+xX+yY)/2$，第一步的每个结果 $b$ 都有概率 $1/2$。施加 $U$ 以前，分支的归一化 Bloch 向量是 $(\sqrt{1-\eta^2}\,x,\sqrt{1-\eta^2}\,y,b\eta)$。将 $F$ 拉回成 $U^*FU=(I+\vv{n}\cdot\vv{\sigma})/2$，得到 $A_j=\sqrt{1-\eta^2}\,n_j$ 和 $d_X=d_Y=\eta n_z$。因此 $t=\eta^2$ 与 $w=n_z^2$ 满足 $tw=s^2$ 和 $(1-t)(1-w)=r^2$。两个单位向量 $(\sqrt t,\sqrt{1-t})$ 与 $(\sqrt w,\sqrt{1-w})$ 的内积给出 $r+s\le1$。反过来，交换 $t$ 与 $w$ 会保留这两个乘积。两数之和为 $1+s^2-r^2$，所以它们是同一个二次方程的两根。当 $r+s\le1$ 时，判别式 $D$ 非负，且两根都在 $[0,1]$ 内。任选一个根作 $t$，用另一个根确定 $n_z^2$，并按 $A$ 与 $d$ 恢复带符号的坐标。若 $\eta=0$，取轴的平面坐标为 $A$，并取 $n_z=\pm\sqrt{w}$。若 $\eta=1$，取 $n_z=d$，平面坐标取任意长度为 $\sqrt{1-d^2}$ 的向量。每个单位轴对应一个秩一投影。取一个将该投影共轭成 $F$ 的幺正算符，两个分支都使用它。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-luders-equatorial-indistinguishability title="全部赤道制备的序贯概率" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
+若模型实现上述均值表，对任意 $x^2+y^2\le1$ 的赤道输入 $(I+xX+yY)/2$，同一个仪器与读出给出联合概率
+$$
+p(b,c\mid x,y)=\frac{1+c(A_X x+A_Y y+b d)}4.
+$$
+因此，两个实现若在 $+X$ 和 $+Y$ 上给出相同的均值表，它们在整个赤道圆盘上给出相同的联合概率。
+:::
+
+例如，四个均值全为零时，$\eta=0$ 与 $\eta=1$ 都使每个赤道输入的四项联合概率各为 $1/4$。换用 $+Z$ 制备，第一步的[正结果概率](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal)为 $(1+\eta)/2$，可以直接区分这两个强度。
+
 ## 10.3 毛球、霍普纤维与旋转器球 {#sec-hairy-ball-hopf-rotors}
 
 既然球面上的局部坐标与连续移动处处受制于路径依赖与相位扭转，为什么我们不能干脆在布洛赫球面 $S^2$ 的每一个方向 $p \in S^2$ 上，都事先钉死一根平滑变化的“标准切向量尺子”和“标准零相位旋量代表元”，从而一劳永逸地消灭贝里相位与规范坐标卡切换？

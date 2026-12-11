@@ -255,6 +255,40 @@ Since $X^* = X$ and $X^2 = I$, we have $L_b^* L_b = K_b^* X^* X K_b = K_b^* K_b$
 **Same effect, different exits.** Both rows start at the north pole $N$ and record the outcome $\mathrm{false}$, and the cyan box in the middle is the same effect $E = P_0$. In the top row the projective instrument $K = P_0$ leaves the amber point at the north pole; in the bottom row the flipped instrument $L = XP_0$ turns it over to the south pole. Far right are the readings of the second shutter $I - P_0$: $0$ and $1$ ([@prop-static-sequential-separation]).
 :::
 
+How much can a sequential record recover about the first measurement when its axis is known? Take a binary Lüders measurement along $Z$, with effects $E_b=(I+b\eta Z)/2$, where $b\in\{+1,-1\}$ and $0\le\eta\le1$. The same unknown unitary $U$ follows either branch, so $K_b=U\sqrt{E_b}$. The second measurement uses a fixed rank-one projector $F$, with $c=+1,-1$ labeling $F$ and $I-F$.
+
+For the calibrated $+X$ and $+Y$ preparations, write $m_{b,j}=\mathbb E[c\mid b,j]$ and put
+$$
+A_j=\frac{m_{+,j}+m_{-,j}}{2},\qquad
+d_j=\frac{m_{+,j}-m_{-,j}}{2},\qquad r=\sqrt{A_X^2+A_Y^2}.
+$$
+Each first outcome has probability $1/2$ on either preparation, so $p(b,c\mid j)=(1+c\,m_{b,j})/4$. The four means encode both complete joint tables. The averages keep the equatorial projection of the readout axis. The branch difference keeps its vertical component. The measurement scales these components by different factors.
+
+::: {.theorem #thm-luders-equatorial-strength title="Lüders strengths consistent with equatorial sequential data" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.admissible_table_strengths"}
+The table is attainable exactly when $d_X=d_Y=d$ and $r+|d|\le1$. Put $s=|d|$ and $D=[1-(r+s)^2][1-(r-s)^2]$. The complete set of strengths for an attainable table is
+$$
+\left\{
+\sqrt{\frac{1+s^2-r^2-\sqrt D}{2}},
+\sqrt{\frac{1+s^2-r^2+\sqrt D}{2}}
+\right\}.
+$$
+The boundary $r+s=1$ gives the unique strength $\sqrt s$. Every attainable table with $r+s<1$ gives exactly two distinct strengths.
+:::
+
+::: {.proof #pf-luders-equatorial-strength}
+For an equatorial input $\rho=(I+xX+yY)/2$, each first outcome has probability $1/2$. Before applying $U$, the normalized branch has Bloch vector $(\sqrt{1-\eta^2}\,x,\sqrt{1-\eta^2}\,y,b\eta)$. Pulling back $F$ to $U^*FU=(I+\vv{n}\cdot\vv{\sigma})/2$ gives $A_j=\sqrt{1-\eta^2}\,n_j$ and $d_X=d_Y=\eta n_z$. Thus $t=\eta^2$ and $w=n_z^2$ satisfy $tw=s^2$ and $(1-t)(1-w)=r^2$. The inner product of the unit vectors $(\sqrt t,\sqrt{1-t})$ and $(\sqrt w,\sqrt{1-w})$ gives $r+s\le1$. Exchanging $t$ and $w$ preserves both products. Their sum is $1+s^2-r^2$, so they are roots of the same quadratic. Conversely, $r+s\le1$ makes the discriminant $D$ nonnegative and puts both roots in $[0,1]$. Either root can serve as $t$, with the other giving $n_z^2$, and $A$ and $d$ fix the signed coordinates whenever the scaling factors are nonzero. At $\eta=0$ take the transverse coordinates to be $A$ and $n_z=\pm\sqrt{w}$. At $\eta=1$ take $n_z=d$ and any transverse vector of length $\sqrt{1-d^2}$. Each resulting unit axis defines a rank-one projector. Choose a unitary that conjugates this projector to $F$ and use it for both branches. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-luders-equatorial-indistinguishability title="Sequential probabilities for all equatorial preparations" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
+If the model realizes the calibrated table, the same instrument and readout give the joint probabilities
+$$
+p(b,c\mid x,y)=\frac{1+c(A_X x+A_Y y+b d)}4
+$$
+for every input $(I+xX+yY)/2$ with $x^2+y^2\le1$. Two realizations that agree on the $+X$ and $+Y$ tables therefore agree throughout the equatorial disk.
+:::
+
+When all four means vanish, both $\eta=0$ and $\eta=1$ give probability $1/4$ to each joint outcome for every equatorial input. With a $+Z$ preparation, the first positive outcome has [probability $(1+\eta)/2$](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal), which separates the two strengths.
+
 ## 10.3 Hairy Ball, Hopf Fibers, and the Rotor Sphere {#sec-hairy-ball-hopf-rotors}
 
 Why does local coordinate descriptions on the Bloch sphere $S^2$ inevitably run into gauge patches, phase twists, and singular poles? Why can we not simply assign a smooth tangent ruler and a smooth unit spinor $\lvert\psi(p)\rangle$ to every direction $p \in S^2$ once and for all?
