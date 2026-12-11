@@ -138,3 +138,43 @@ $$
 =\frac{(D+\log D)^2}{2\pi M}+O(D),
 $$
 因为 $\log T=D+\log D+\log A$。将匹配的一阶矩上下界乘以 $H\rho_0$，得到所述下确界渐近式。下界只用 $[0,H]$ 内的时差，同一上界构造可在全实线上一致逼近。
+
+## 常速原生圆轨道的尖锐限速阶
+
+`ARGUED` 在六扇区原生圆上，以 $\nu$ 表示每个样本抽取一次的恒定角速度的概率律，初相位均匀。其期望 Gram 核为 $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$。固定 $H>0$，记 $T_H(\delta)$ 为使某个支撑于 $[0,T]$ 的 $\nu$ 满足 $\sup_{|x|\le H}|C_\nu(x)-K(x)/M|\le\delta$ 的角速度上限 $T$ 的下确界。实际速度上限为 $\rho_0 T_H(\delta)$，其中 $\rho_0=1/\sqrt2-1/2$。有
+$$
+\frac{\log(4/3)}{2\pi M}\le
+\liminf_{\delta\downarrow0}\frac{\delta T_H(\delta)}{\log(1/\delta)}
+\le
+\limsup_{\delta\downarrow0}\frac{\delta T_H(\delta)}{\log(1/\delta)}
+\le\frac{2}{\pi M}.
+$$
+
+令 $f(y)=(1-|y-2|)_++(1-|y+2|)_+$。它在 $[-1,1]$ 上恒零，支撑包含于 $[-3,-1]\cup[1,3]$。按 $\widehat\psi(y)=\int_{\mathbb R}e^{-ixy}\psi(x)\,dx$ 的约定，反变换为
+$$
+\psi(x)=\frac{2\cos(2x)(1-\cos x)}{\pi x^2},
+$$
+在零处取连续值。将两个 $[-1/2,1/2]$ 的示性函数卷积，所得帐篷平移到 $\pm2$，即得该式。$f,\psi$ 均可积。余弦损失积分给出 $\|\psi\|_1\le2$，而 $|\psi(x)|\le4/(\pi x^2)$。记 $\psi_T(x)=T\psi(Tx)$，则其 $L^1$ 范数同样至多为二，且
+$$
+\int_{|x|>H}|\psi_T(x)|\,dx\le\frac8{\pi TH}.
+$$
+用 $f(\gamma/T)$ 测试可行速度律 $\nu$ 的对称延拓，所得积分为零。记 $\mu$ 为归一化 RH 核的对称谱概率，每个正虚部出现项的共轭频率对质量为 $2/[M(\gamma^2+1/4)]$。用傅里叶反演及 Fubini 定理，并用 $[-H,H]$ 上的误差界和全线上的绝对误差界二，得到
+$$
+\int f(\gamma/T)\,d\mu(\gamma)
+\le2\delta+\frac{16}{\pi TH}.
+$$
+
+固定版本中的正虚部累积计数包含解析重数，主项为 $B(u)=u(\log(u/(2\pi))-1)/(2\pi)$，余项为 $O(\log^2u)$。权重 $2f(u/T)/(u^2+1/4)$ 在 $[T,3T]$ 上连续、两端为零，分段导数为 $O(T^{-3})$。对累积余项作 Stieltjes 分部积分，贡献为 $O(\log^2T/T^2)$。对 $B'(u)\,du$ 积分给出
+$$
+\int f(\gamma/T)\,d\mu(\gamma)
+=\frac{\log T}{\pi M T}
+\int_1^3\frac{f(y)}{y^2}\,dy+O(T^{-1})
+=\frac{\log(4/3)}{\pi M}\frac{\log T}{T}+O(T^{-1}).
+$$
+若 $\delta\downarrow0$ 时仍存在一列有界的可行 $T$，则 $1-C_\nu(x)\le T^2x^2/2$ 在充分小的固定 $x\in(0,H]$ 处与 $1-K(x)/M\sim x\log(1/x)/(2M)$ 矛盾。故 $T$ 趋于无穷，且
+$$
+2\delta T\ge\frac{\log(4/3)}{\pi M}\log T-O_H(1).
+$$
+这先给出 $\delta T$ 的正常数下界，再给出 $\log T\ge\log(1/\delta)+O(1)$。对趋近下确界的可行上限应用这些不等式，即得左端系数。
+
+为证右端系数，分部积分给出 $R_T=\sum_{\gamma>T}2/(\gamma^2+1/4)\sim\log T/(\pi T)$。其主项来自在 $(T,\infty)$ 上对 $B'(u)\,du$ 积分，累积余项贡献为 $O(\log^2T/T^2)$。把被截去的尾部概率 $R_T/M$ 移到零速，全实线上的 Gram 误差至多 $2R_T/M$。故对任意固定 $A>2/(\pi M)$，取 $T=A\log(1/\delta)/\delta$，充分小的 $\delta$ 下即满足容差，得到右端系数。
