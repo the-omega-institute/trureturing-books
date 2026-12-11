@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "86d2e2998df3edaa73d7cf44ecb22709c0f46c30",
-  "pinned_at": "2026-12-11T21:28:22Z",
+  "commit": "cb354af3c0bdba97a139f30182b615ce4fb3a153",
+  "pinned_at": "2026-12-11T22:19:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -39773,6 +39773,19 @@
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 265,
       "signature": "theorem rank_two_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram a b c d z).rank = 2 ↔ a = c ∧ b = d ∧ a ^ 2 + b ^ 2 = 1 ∧ z = -1"
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RankFiveProjection.sharp_normalized_flat_five_by_five_projection": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RankFiveProjection",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RankFiveProjection.sharp_normalized_flat_five_by_five_projection",
+      "kind": "theorem",
+      "statement_id": "sha256:ef567aab2fd81d6d21bc8adfc71012d16a781b97a80715843ce584cc32ab9909",
+      "line": 167,
+      "signature": "theorem sharp_normalized_flat_five_by_five_projection : IsGreatest {q : ℝ | ∃ B P : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ, (B.PosSemidef ∧ B.trace = 1 ∧ (∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y)))) ∧ P.IsHermitian ∧ P * P = P ∧ P.rank = 5 ∧ (P * B).trace = q} ((19 : ℝ) / 25)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveExactPrefix.raw_product_bounded_five_by_five_prefix_le_nineteen": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveExactPrefix",
