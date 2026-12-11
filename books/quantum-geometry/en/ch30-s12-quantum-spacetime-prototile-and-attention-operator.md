@@ -315,6 +315,33 @@ A fixed upper bound on the Robin margin also separates records before any divisi
 
 Suppose the transmitted address passes the divisibility test above. A remainder then locates an unknown two-gate burst. At depth $512$ the least divisor of the required odd modulus whose remainder distinguishes all $4\,120\,831$ possibilities, including an unchanged record, is $898380153$ ($30$ bits). Allowing a two-gate error to overhang the left edge gives the $4\,128\,769$ remainders checked in the replay. The remainder $354527011$ instructs the reader to subtract $3007\cdot64^{101}$. All rays at this depth have positive margins. Arithmetic separation also holds with the native gate product fixed. In any chosen three-gate window of a record with $m(q)\le B$, at least $383$ other fillings preserve its signed Hurwitz operator, and the minimum on each resulting ray is at least $e^\gamma\ln(t\ln64)-O_B(1)$.  [Replay the two-gate correction](https://github.com/the-omega-institute/trureturing-experiments/blob/20d18347caea5d215faeff9b701bd8007cef7b8d/experiments/quantum-geometry/replay/robin-single-gate-correction.py)
 
+<a id="robin-growing-companion-window"></a>
+
+**Companion returns in a window with a growing modulus (direct derivation).** Fix $A>0$. From frame $t$, append $\lfloor t^A\rfloor$ arithmetic zero gates for one labeling. The following sieve argument, due to Loning, leaves at most one hit per companion labeling in the window. Write $D(n)=\sigma(n)/n$, $y=\ln\ln n$, and $g(y)=y^{3/5}/(\ln y)^{1/5}$ for large $y$. The prime number theorem estimate of Johnston and Yang gives $\vartheta(u)=u+O(u e^{-b g(\ln u)})$ for some $b>0$. See *Some explicit estimates for the error term in the prime number theorem* (2023), Theorem 1.4, [10.1016/j.jmaa.2023.127460](https://doi.org/10.1016/j.jmaa.2023.127460).
+
+Partial summation with weight $1/(u\ln u)$ gives $\sum_{p\le u}1/p$ with an error tail bounded by $\int_u^\infty e^{-b g(\ln v)}\,dv/(v\ln v)$. After substituting $s=\ln v$, factor out half the exponent at the lower endpoint. The remaining integral is finite. Add $\sum_p\sum_{j\ge2}1/(jp^j)$, whose tail over primes is $O(1/u)$. Mertens' product theorem determines the constant and gives $\prod_{p\le u}(1-1/p)^{-1}=e^\gamma\ln u\bigl(1+O(e^{-b_1 g(\ln u)})\bigr)$ for some $b_1>0$. If $n$ has $\ell$ distinct prime factors, the product of the first $\ell$ primes is at most $n$, and their Mertens factors bound the factors of $D(n)$ term by term. Put $Y=\ln n$ and take $u=Y(1+B e^{-b g(\ln Y)})$ for a sufficiently large fixed $B$. Then $\vartheta(u)>Y$, so the first $\ell$ primes all lie below or at $u$. Decreasing $b_1$ if necessary gives
+
+$$
+D(n)\le e^\gamma y+O\bigl(y e^{-b_1 g(y)}\bigr).
+$$
+
+Suppose an admissible endpoint $n$ has nonpositive Robin margin, so $D(n)\ge e^\gamma y$. Set $z'=\lfloor e^{c g(y)}\rfloor$ with $0<c<b_1$. If the first missing power of a prime $p$ is $p^{a+1}\le z'$, with $a=v_p(n)$, then
+
+$$
+D(pn)-D(n)=D(n)\frac{1-1/p}{p^{a+1}-1}\ge\frac{e^\gamma y}{2z'}.
+$$
+
+Apply the upper bound to $pn$ and use $\ln\ln(pn)-y\le(\ln z')/\ln n$. The resulting increment is $O\bigl((\ln z')/\ln n+y e^{-b_1g(y)}\bigr)=o(y/z')$. Thus $\operatorname{lcm}(1,\ldots,z')$ divides $n$. Every admissible descendant in the window satisfies $n\ge64^t$, and $g$ is eventually increasing. Taking $y_t=\ln(t\ln64)$ and $z=\lfloor e^{c g(y_t)}\rfloor$ gives the common necessary factor $M$, the odd part of $\operatorname{lcm}(1,\ldots,z)$. Zero extension preserves odd prime valuations, so $M$ already divides any current address with a nonpositive descendant.
+
+At step $k$ a companion address satisfies $3w(k)+e=64^k(3w(0)+e)$ with $e=1$ or $2$. At a hit $M\mid w(k)$, the quantity $3w(k)+e$ is congruent to $e\pmod{3M}$. Since $e$ is coprime to the odd modulus $3M$, the difference between two hit times is a multiple of $h=\operatorname{ord}_{3M}(64)$. Take $x=(\ln z)/(3\ln64)$. For each prime $5\le p\le x$ put $a=\lfloor\log_p z\rfloor$, $d=\operatorname{ord}_p(64)$, and $b_p=v_p(64^d-1)$. Since $d\le p-1$, we have $p^{b_p}<64^p\le z^{1/3}$, while $p^a>z/p$. The odd-prime lifting formula $v_p((64^d)^m-1)=b_p+v_p(m)$ gives $v_p(h)\ge\max(0,a-b_p)$. Each such prime contributes at least $(2/3)\ln z-\ln p\ge(1/2)\ln z$ to $\ln h$ for large $z$. By the prime number theorem,
+
+$$
+\ln h\gg\frac{(\ln z)^2}{\ln\ln z}
+     \gg\frac{(\ln t)^{6/5}}{(\ln\ln t)^{7/5}}.
+$$
+
+Thus $h>t^A$ for all sufficiently large $t$. Each companion can pass the sieve at most once in the window, leaving at most two depths to check.
+
 Can an eight-level prototile tell when Robin’s criterion applies? Starting at the sentinel $1$, two frames give the address $4096+64a+b$. It exceeds $5040$ exactly when $a>14$ or when $a=14$ and $b>48$. Every one-frame address lies below the threshold, and every address of three or more frames lies above it. The unordered slots $\{1,6\},\{0,0\}$ admit both $4992$ and $7232$, so exactly one orientation is in range. Of the $36^2$ possible two-frame records, $108$ have no compatible address in range, $393$ have some, and $795$ have all (manual derivation and finite check). Reporting these three outcomes with certainty after every prefix requires exactly seven orthogonal states, which fit in one eight-level register. Four states distinguish how the two possible first digits compare with $14$. The other three represent the start, a mixed record, and a record entirely in range. Asking only whether *all* addresses are in range requires exactly five dimensions, even if a positive answer only has to click with nonzero probability. [Transitions, dimension bounds, and counts](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7396476988)
 
 The chance of entering the domain after two frames depends on how the addresses are generated. Two independent uniform digits put $3151$ of the $4096$ addresses above $5040$. For one measured direction conditioned on the positive octant, use the child order of this section’s experiment (corners $0,1,2$, center $3$). The maximally mixed qubit gives probability $0.801394$ to six decimal places. Over all input qubits the minimum and maximum are approximately $0.561376$ and $0.973995$. To reproduce the calculation, write the threshold offset as the six base-four digits $032300$. At each step along this word, collect the siblings with larger digits. The resulting ten cells have disjoint interiors. Sum their direction effects to obtain $F_S$ and divide its probability by the octant success probability. The two extremes are the least and greatest generalized eigenvalues of $(F_S,F(O))$.
