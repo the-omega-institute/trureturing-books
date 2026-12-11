@@ -32306,6 +32306,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/NullConeGravity/OscillatorFloorTail.oscillator_floor_tail": {
+      "module": "D5/S3/Quantum/Analysis/NullConeGravity/OscillatorFloorTail",
+      "name": "D5.S3.Quantum.Analysis.NullConeGravity.OscillatorFloorTail.oscillator_floor_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:9d13eddb0f17d64fea745dbba05e581c1f35a3cd294095ad4990cdc019c5c046",
+      "line": 96,
+      "signature": "theorem oscillator_floor_tail : let observe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/NullConeGravity/PhaseResummationLogGerm.phase_contDiffAt_two": {
       "module": "D5/S3/Quantum/Analysis/NullConeGravity/PhaseResummationLogGerm",
       "name": "D5.S3.Quantum.Analysis.NullConeGravity.PhaseResummationLogGerm.phase_contDiffAt_two",
