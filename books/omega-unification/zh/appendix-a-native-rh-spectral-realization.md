@@ -97,3 +97,108 @@ $$
 \lim_{h\downarrow0}\frac{\sup_{0<t,s\le h}\delta(t,s)}{h}=\frac{\log2}{3M}.
 $$
 上确界的极限仍由尖锐熵不等式与等长对 $t=s=h$ 共同确定。绝对重叠修正量具有短尺度的线性阶，而夹角归一化还除以两侧逐渐缩小的残余范数。上述结果比较完整 RH 谱 Gram 平移轨道与规范复合重叠数据。建立到某个具体有限维物理配准路径的映射还需要相应的实现或标定定理。
+
+## 短区间完整 RH 谱 Gram 三元组的精确原生实现
+
+`ARGUED` 使用完整 RH 谱平移定理中的 $K$、$M$ 及三个重叠 $p=K(t)/M$、$q=K(s)/M$、$d=K(t+s)/M$。对一切充分短的严格正区间对 $t,s$，可由同一套全局复合的两字原生门及对应直达门精确实现完整谱三顶点 Gram 矩阵。初始准备随 $(t,s)$ 变化。在规范族内，按独立标量符号及整体虚部符号取商后恰有两个准备，两者均允许使用同一个正则物理配准。结论对任意悬殊的正区间长度一致成立。
+
+### 广义规范逆准备
+
+该精确实现的充分条件为
+$$
+0<p,q,d<1,\qquad p+q-1<d<\min(p,q).
+$$
+使用规范顶点 $U=(w,x,y,z)$、$V=(w,z,x,y)$、$W=(w,y,-z,-x)$ 及其普通有符号点积 $p,q,d$。前述精确代数纤维计算可扩展至乘积约束之外。令
+$$
+\alpha=(p-d)/2,\qquad \beta=(q-d)/2,\qquad c=(p+q)/2,\qquad \tau=yz.
+$$
+三个点积恒等式给出
+$$
+xy=\tau-\beta,\qquad xz=\alpha-\tau,\qquad yz=\tau,\qquad w^2=c-\tau.
+$$
+这里 $\alpha,\beta>0$，故 $y,z$ 非零。若 $p\ne q$，则 $\alpha\ne\beta$ 且 $x$ 也非零。逆平方与单位范数方程为
+$$
+x^2=\frac{(\tau-\beta)(\alpha-\tau)}{\tau},\quad
+y^2=\frac{\tau(\tau-\beta)}{\alpha-\tau},\quad
+z^2=\frac{\tau(\alpha-\tau)}{\tau-\beta},
+$$
+$$
+S(\tau)=c-\tau+\frac{(\tau-\beta)(\alpha-\tau)}{\tau}
++\frac{\tau(\tau-\beta)}{\alpha-\tau}
++\frac{\tau(\alpha-\tau)}{\tau-\beta}=1.
+$$
+令 $a=\max(\alpha,\beta)$、$b=\min(\alpha,\beta)$，正乘积区间为 $b<\tau<a$。由 $c-\alpha=(q+d)/2$ 和 $c-\beta=(p+d)/2$ 得 $c>a$。在此区间，范数式为
+$$
+S_+(\tau)=c+a+b-4\tau-\frac{ab}{\tau}
++\frac{a(a-b)}{a-\tau}+\frac{b(a-b)}{\tau-b}.
+$$
+两端均发散至 $+\infty$，其二阶导数满足
+$$
+S_+''(\tau)=-\frac{2ab}{\tau^3}
++\frac{2a(a-b)}{(a-\tau)^3}
++\frac{2b(a-b)}{(\tau-b)^3}>0.
+$$
+实际上 $(\tau-b)/\tau<(a-b)/a<1$，取三次方即知末项大于首个负项的绝对值。在中点有
+$$
+S_+((a+b)/2)=c+\frac{a^2+b^2}{a+b}<c+a<1.
+$$
+例如 $p>q$ 时 $a=\alpha$，由 $d$ 的假设下界得 $c+a=p+(q-d)/2<(1+p)/2<1$。交换 $p,q$ 即覆盖另一种顺序。因此存在恰好两个正乘积单根，分布在唯一最小值两侧。每个根均给出一个单位法向量。由逆平方取 $y>0$，置 $x=(\tau-\beta)/y$、$z=\tau/y$、$w=\sqrt{c-\tau}$，其乘积精确恢复 $p,q,d$。
+
+当 $p=q=P$ 时，记 $a=(P-d)/2>0$。正乘积蕴含 $y+z\ne0$，故 $x(y+z)=0$ 要求 $x=0$ 且 $\tau=a$。剩余方程为
+$$
+w^2=P-a,\qquad y^2+z^2=1-P+a,\qquad yz=a.
+$$
+因为 $P>a$ 且由 $P+a<1$ 得 $1-P+a>2a$，故 $y^2,z^2$ 是和为 $1-P+a$、积为 $a^2$ 的二次方程两个不同的正根。两种赋值在相同符号约定下恰给出两个正乘积准备。
+
+### 短 RH 区间中负乘积分支的排除
+
+短区间 RH 尖点定理一致给出 $pq<d<\min(p,q)$，故满足上述充分条件。记 $\kappa=1+d-p-q>0$。尖点精确消去式为
+$$
+M\kappa=E(t,s)+R(t+s)-R(t)-R(s).
+$$
+由熵上界 $E(t,s)\le(\log2)\sqrt{ts}$ 及混合余项界 $|R(t+s)-R(t)-R(s)|\le4ts$ 得 $\kappa=O(\sqrt{ts})$，且该界一致成立。再记 $h=t+s$。当 $h$ 充分小时，已有导数关系给出固定常数 $B_0$ 下的界
+$$
+-K'(u)\ge \tfrac12\log(1/h)-B_0\qquad(0<u\le h)
+$$
+（当 $h\le1/8$ 时可取 $B_0=1+|c_0|$）。分别在 $[t,t+s]$ 与 $[s,s+t]$ 上积分，得
+$$
+\alpha\ge\frac{s}{2M}\bigl[\tfrac12\log(1/h)-B_0\bigr],\qquad
+\beta\ge\frac{t}{2M}\bigl[\tfrac12\log(1/h)-B_0\bigr].
+$$
+因此 $t+s\downarrow0$ 时 $\kappa/\sqrt{\alpha\beta}\to0$，对所有正的 $(t,s)$ 一致成立。
+
+在负乘积分支 $\tau=-r<0$ 上，同一规范逆式的单位范数方程变为
+$$
+S_-(r)=c+\alpha+\beta+4r+\frac{\alpha\beta}{r}
++\frac{(\alpha-\beta)^2 r}{(r+\alpha)(r+\beta)}.
+$$
+由于 $c+\alpha+\beta=p+q-d=1-\kappa$，算术几何平均不等式给出
+$$
+S_-(r)\ge1-\kappa+4\sqrt{\alpha\beta}>1
+$$
+当 $h$ 充分小时对一切 $r>0$ 成立。当 $\alpha=\beta$ 时公式仍适用，因为 $\tau<0$ 保证逆式所有分母非零。因此整个负乘积分支被排除。结合 $yz\ne0$ 及正乘积分支的根数，得到所述恰有两个准备的结论。
+
+### 具有正则物理弧的固定配准门序列
+
+对任一正乘积准备，使用固定单位左配准 $L_{\bar i}:Q\mapsto\bar i Q$，所得顶点为
+$$
+A=(x,-w,z,-y),\qquad B=(z,-w,y,-x),\qquad C=(y,-w,-x,z).
+$$
+采用原始六素数地址约定（对应素数存在表示正号），其精确门关系为
+$$
+2002(A)=B,\qquad 55(B)=C,\qquad 770(A)=C.
+$$
+第一门的左右因子分别为 $(1+i-j-k)/2$ 与 $(1+i+j+k)/2$。第二门的左右因子分别为 $(1-i-j+k)/2$ 与 $(1-i+j-k)/2$。其有序乘积正是直达门的因子 $(1+i-j+k)/2$ 与 $(1+i+j-k)/2$。故这些等式对每个四元数均成立为有符号算子复合，特别适用于所准备的法向量。左乘 $\bar i$ 保持全部点积。
+
+短 RH 区间正方形内虚部平方范数满足
+$$
+m^2=x^2+y^2+z^2=1-c+\tau\le1-c+\max(\alpha,\beta)\longrightarrow0
+$$
+且一致成立。配准顶点的物理标量高度分别为 $x,z,y$，其绝对值均不超过 $m$。对正重叠 $o$ 的边，以归一化仿射弦参数化其法向量短弧。在 $0\le\lambda\le1$ 处的高度绝对值有界
+$$
+\left|\frac{(1-\lambda)a_0+\lambda b_0}{\sqrt{1-2(1-o)\lambda(1-\lambda)}}\right|
+\le\sqrt{2}\,m
+$$
+其中 $a_0,b_0$ 为该边两端高度。因而在充分短的正区间内，高度平方至多 $2m^2<1/2$。三条规定的逆 Gauss 弧在同一个固定配准下均严格正则，构成有效锐角物理边。$A,B,C$ 与原来三个 Hilbert 谱顶点的 Gram 矩阵完全相等，因此对每一组此类三元组，其张成空间之间的线性对应给出实等距映射。
+
+这里的端点门恒等式与准备无关，全局成立。乘法重置对数钟的等时条件还要求 $d=pq$，而完整 RH 谱 Gram 数据满足 $d>pq$。这一精确实现把差异定位于时钟复合规则。上述结论适用于指定三顶点测试中的实单位法向量准备，整个谱轨道的实现仍是另一个问题。
