@@ -649,3 +649,86 @@ $$
 s_3-s_2=(P_3-P_2)(1-\lambda_2)+O(\epsilon^3).
 $$
 Before the pair short reset is complete, the exact common short angle implies equal short-leg fractions up to relative $O(\epsilon^2)$, so the maximum difference there is at most $rA_0(A_1-1)\epsilon^2+O(\epsilon^3)$. In the interval of clock values corresponding to the triple middle leg, both routes progress by at most $O(\epsilon^3)$ physical arclength beyond their short-leg endpoints, by the small reset budget and the relative angle estimates. Hence the same upper bound holds throughout. At the common short reset value the arclength difference equals the two short physical length difference, attaining the leading constant. Dividing by the common length proves the boxed formula. In the short-time scale $s_2=rA_0\epsilon^2\tau$, the inverse profile is $s_3/(rA_0\epsilon^2)\to A_1\tau$ for $0\le\tau\le1$, and tends to $\tau+A_1-1$ for $\tau\ge1$ on bounded $\tau$ ranges, by the uniform micro clock profiles and their strictly increasing limiting inverses. Thus the entire signed clock process admits an exact common reset-time parameter, whose distortion of the shared physical-time parameter has a quantified strictly positive leading coefficient.
+
+## Spatial separation and endpoint rotation of the exact reset-time paths {#ou-induced-singular-spatial-registration}
+
+`MODEL / ARGUED` The exact reset-time homeomorphism $h_f=C_3^{-1}\circ C_2$ of the singular induced-geodesic matching branch identifies the full coupled signed-clock processes. Write $N_i(f)$ for the normal at physical elapsed fraction $f$ of route $i$. At common reset value, the sharp fixed-coordinate separation of normals and induced-body points is
+$$
+\boxed{\displaystyle
+\sup_f|N_2(f)-N_3(h_f(f))|=\sqrt2 A_0\epsilon^2+O(\epsilon^3),\quad
+\sup_f d_g(N_2(f),N_3(h_f(f)))=r A_0\sqrt{1+A_1^2}\,\epsilon^2+O(\epsilon^3).}
+$$
+Here $d_g$ is the distance of the body metric pulled back to the Gauss-normal coordinates, $A_1=\sqrt{1+C\cos^2\alpha_0}$, and $C,r$ have the earlier waist definitions.
+
+In the waist tangent chart the respective short directions tend to $E_2$ and $V$. At common short-clock value $c\le a_c$ the equal partial angles give normal-coordinate difference $A_0\epsilon^2\sqrt{c/a_c}(E_2-V)+O(\epsilon^3)$, uniformly. At clock values between short completion and triple middle completion each route advances by at most $O(\epsilon^3)$ normal arclength from its short endpoint, so this envelope is one to the required leading order. After both long legs start, their matched affine fractions differ by $O(\epsilon^2)$ by the inverse-clock estimate. Their normal paths interpolate the two long-leg starting normals and the common finish up to $O(\epsilon^3)$ intrinsic corrections. Thus the difference is $A_0\epsilon^2(1-\lambda_2)(E_2-V)+O(\epsilon^3)$, where $\lambda_2$ is the pair's long-leg fraction. This proves the uniform first maximum, attained to leading order at short completion. The body distance at the same order is the norm in the waist metric $r^2(I+C K\otimes K)$. As $K\cdot(E_2-V)=-\cos\alpha_0$, its leading magnitude is $r A_0\sqrt{2+C\cos^2\alpha_0}=r A_0\sqrt{1+A_1^2}$ times $\epsilon^2$.
+
+These leading maxima persist after taking the infimum over endpoint-fixing local isometries of the induced body metric. To identify the isometries, in the warped metric $D^2d\lambda^2+f(\lambda)^2g_{S^2}$, $D=1/\sqrt2$, $f(\lambda)=D\cos\lambda-1/2$, the radial and horizontal sectional curvatures are $K_r=\cos\lambda/(Df)$ and $K_h=\cos^2\lambda/f^2$. Near the waist $K_h>K_r$, so the intrinsic Ricci tensor picks out the meridional eigenline. The ratio $K_h/K_r=D\cos\lambda/f$ determines $|\lambda|$ uniquely near the waist. A local isometry thus preserves this meridian field and takes $\lambda$ to either $\lambda$ or $-\lambda$ with constant sign on a connected waist chart, by smoothness. Fixing the two endpoints away from the waist forces the positive sign. Its angular map is independent of latitude because the meridian field is preserved, and is a restriction of an orthogonal map of the unit angular sphere. The two fixed endpoint angular projections span a plane tending to $\operatorname{span}(N_1,J)$, so this orthogonal map is the identity or reflection fixing that plane. The reflection sends the limiting $E_2$ direction to $-E_2$ and preserves $V$ to leading order. Applying it to the start-relative displacements (the start is fixed) yields the same leading norms. In particular a body isometry cannot remove the spatial distinction. Already the distances from the common start at the common short-clock completion differ by $rA_0(A_1-1)\epsilon^2+O(\epsilon^3)>0$.
+
+### A normal-sphere rotation fixing both endpoints
+
+Let $R_\epsilon$ be the proper orthogonal map fixing the two common normal endpoints $P_0,P_3$ and sending the pair join $Q$ to the first triple vertex $N_1$. This exists uniquely as a plane rotation in $\operatorname{span}(P_0,P_3)^\perp$ because $Q,N_1$ lie on the same nontrivial affine circle of the unit sphere with equal specified endpoint overlaps. In the limiting basis it fixes $N_1,E_3$ and maps $E_2$ to $V$, $V$ to $-E_2$. Under this normal-coordinate observation rotation there is the sharper exact asymptotic
+$$
+\boxed{\displaystyle\sup_f|R_\epsilon N_2(f)-N_3(h_f(f))|=\sqrt2 B_0\epsilon^3+o(\epsilon^3).}
+$$
+This is a normal-sphere rotation, and its action on the metric is constrained by the meridional rigidity just proved.
+
+During the first short reset segment the round paths coincide exactly after $R_\epsilon$ and angle registration. The intrinsic deviations of a leg of length $O(\epsilon^2)$ from its round arc are $O(\epsilon^5)$ by the Christoffel boundary estimate, so their registered difference is $o(\epsilon^3)$. During the triple middle reset, write $z$ for its partial round angle divided by $B_0\epsilon^3$, with $z$ asymptotically in $[0,1]$. The pair has entered its long leg from the mapped short endpoint $N_1$. Its equal reset progress has the same partial angle from $N_1$. These two directions tend to $E_3$ and $E_2$, so the difference divided by $\epsilon^3$ is $B_0z(E_3-E_2)+o(1)$. In particular it reaches $\sqrt2 B_0$ in norm at the middle completion.
+
+Consider the two long legs at matched clock, and denote their current partial normal angles by $\theta_2,\theta_3$ and the whole middle angle by $\ell_b=\epsilon^3B_0+O(\epsilon^4)$. Equality of resets gives $\cos\theta_2=\cos\ell_b\cos\theta_3$ exactly. Thus $0\le\theta_2-\theta_3\le\ell_b$, and when $\lambda=\theta_3/\epsilon$ stays positive the difference is $O(\epsilon^5/\lambda)$. The registered round interpolation points are
+$$
+\cos\theta_2 N_1+\sin\theta_2\frac{\cos\epsilon\sin\ell_b E_2+\sin\epsilon E_3}{\sin q},\qquad
+\cos\theta_3 P_2+\sin\theta_3 E_3,
+$$
+where $\cos q=\cos\ell_b\cos\epsilon$. Their $N_1$ components cancel exactly. Uniformly their $E_2$ difference is $-B_0(1-\lambda)\epsilon^3+o(\epsilon^3)$, while their $E_3$ difference is $\theta_2-\theta_3+o(\epsilon^3)$.
+
+The leading physical-minus-round position variation of each long leg in waist coordinates is $\epsilon^3 z(\lambda)$ before removal of the tangent component, where the common leading endpoints are $0,E_3$ and the equation from the earlier Christoffel difference gives
+$$
+z(\lambda)=\frac{\lambda^3-\lambda}{6}\,v_0(c_1u_0^2K+2c_2v_0u_0J).
+$$
+For comparison at current reset angle the component along $E_3$ is removed to leading order by the equal-angle reparametrization. This does not change the transverse part; in the difference of the two corrections the tangent component also cancels since the limiting rotation fixes $E_3$. The $V$ component of $z$ is $2B_0(\lambda^3-\lambda)$ by the exact $B_0=2g_0$ coefficient from the singular branch. Its rotation by the limiting map sends $V$ to $-E_2$. Therefore the actual registered macro difference divided by $\epsilon^3$, at any long-leg fraction tending to $\lambda>0$, is
+$$
+B_0(1-\lambda)\bigl[2\lambda(1+\lambda)(V+E_2)-E_2\bigr].
+$$
+This norm is strictly below $\sqrt2 B_0$: the $V$ coefficient divided by $B_0$ is $2\lambda(1-\lambda^2)\le4/(3\sqrt3)<1$, while the $E_2$ coefficient lies in $[-1,1]$. For sequences with $\lambda\to0$ the intrinsic variation just calculated tends to zero after scaling. The preceding exact-angle bound then gives limiting norm at most $\sqrt2 B_0$. More specifically if $\theta_3/(B_0\epsilon^3)\to x\ge0$, the scaled difference is $B_0[(\sqrt{1+x^2}-x)E_3-E_2]+o(1)$. This follows from the exact cosine relation and the small-angle expansion, and its norm is largest at $x=0$. The bounds on all subsequences, the early-segment estimates and the attained middle-end value prove the second boxed maximum. They quantify how endpoint registration removes the quadratic normal displacement and leaves a cubic trajectory discrepancy even at exact common reset time.
+
+### Optimal endpoint-fixed normal rotation over the entire trajectory
+
+Allow the proper endpoint-fixing normal rotation itself to vary, without requiring exact alignment of the two short-leg endpoints. The sharp whole-trajectory minimax is
+$$
+\boxed{\displaystyle\inf_R\sup_f|RN_2(f)-N_3(h_f(f))|\sim B_0\sqrt{1+y_*^2}\,\epsilon^3,}
+$$
+where $y_*\in(0,1)$ is uniquely characterized below and $\sqrt{1+y_*^2}\approx1.0248869727211846$.
+
+Write $R$ as $R_\epsilon$ followed by a rotation in the two-dimensional plane $W=\operatorname{span}(P_0,P_3)^\perp$. The projection of $N_1$ onto $W$ has norm $A_0\epsilon^2(1+o(1))$ and limiting direction $V$. Choose the positive plane generator sending this direction toward $E_2$. A further angle $\chi(B_0/A_0)\epsilon$ produces an offset $\chi B_0\epsilon^3E_2+o(\epsilon^3)$ at the short-clock completion. Along the short round leg this offset has leading factor the short angle fraction, and along the long round leg factor $1-\lambda$, by the exact spherical interpolation coefficients between an unchanged endpoint and the rotated join. The intrinsic corrections change under this additional rotation by $o(\epsilon^3)$. During the triple middle interval the leading scaled difference becomes $B_0[(\chi-z)E_2+zE_3]$, whose maximal norm on $0\le z\le1$ is at an endpoint. Immediately after the middle completion the boundary-layer profile of the preceding calculation becomes $B_0[(\chi-1)E_2+(\sqrt{1+x^2}-x)E_3]$, whose norm is largest at $x=0$. For the long macro profile write $k(\lambda)=2\lambda(1+\lambda)$. The limiting maximal norm divided by $B_0$ is therefore
+$$
+L(\chi)=\max\left\{|\chi|,\sqrt{1+(\chi-1)^2},\sup_{0\le\lambda\le1}(1-\lambda)\sqrt{k(\lambda)^2+(k(\lambda)+\chi-1)^2}\right\}.
+$$
+Every competitive endpoint rotation must have additional angle $O(\epsilon)$ modulo $2\pi$: evaluation at the short-clock completion gives chord displacement exactly $2|\Pi_WN_1||\sin(\theta/2)|$ under additional angle $\theta$. Since the baseline rotation already gives discrepancy $O(\epsilon^3)$ and $|\Pi_WN_1|\asymp\epsilon^2$, this forces the claimed angle scale. Taking subsequences of its scaled coefficient gives the lower bound by $L(\chi)$, while the profiles and uniform boundary-layer bounds above establish the matching upper bound for each fixed $\chi$.
+
+Set $y=1-\chi$. Define
+$$
+P(\lambda,y)=(1-\lambda)^2[k(\lambda)^2+(k(\lambda)-y)^2]-(1+y^2).
+$$
+For $\lambda\in(0,1)$ and $y\ge0$ its derivative in $y$ is strictly negative. At $y=0$ the maximum over $\lambda$ is $32/27-1>0$, and at $y=1$ it is strictly negative by the preceding macro bound. Both endpoint $\lambda$ values are negative for all $y\ge0$. Continuity and strict decrease whenever the maximum is nonnegative give a unique $y_*$ with $\max_\lambda P(\lambda,y_*)=0$. At $\chi=1-y_*$ the short-end value is below the middle-end value $\sqrt{1+y_*^2}$ and the macro supremum equals it. For $y>y_*$ the middle value is larger. For every $y<y_*$, choose a maximizing fraction $\lambda_*$ at equality. At that fraction $k(\lambda_*)>y_*$, since otherwise the macro square would be at most $y_*^2$ (the factor $(1-\lambda_*)^2$ and $k^2+(k-y_*)^2\le y_*^2$ for $0\le k\le y_*$). Decreasing $y$ strictly increases the macro value there. Thus the unique global minimum of $L$ is achieved at $\chi_*=1-y_*$. This proves the optimality in the boxed formula.
+
+The supplied rational-bisection and Arb replay certifies $0.22448453588965578<y_*<0.22448453588965579$. For each bracket endpoint, differentiation gives
+$$
+P_\lambda=2(\lambda-1)\bigl(24\lambda^4+24\lambda^3-8(1+y)\lambda^2-(2y+8)\lambda+y^2+2y\bigr).
+$$
+The quartic has two positive roots by its signs at $0,1/4,1$ and Descartes' rule of signs. Its larger root in $(1/4,1)$ gives the unique interior maximum. The replay brackets that root by 125 exact rational bisection steps and evaluates $P$ with outward-rounded 160-bit arithmetic. The two maximum signs are respectively positive and negative, proving the claimed bracket and the corresponding normalized minimax enclosure. Numerically $\chi_*\approx0.7755154641103442$ and the macro maximizing fraction is $\lambda_*\approx0.592331714226458$. This additional small normal rotation balances the middle-end discrepancy with the primary long-leg discrepancy.
+
+An independent numerical replay of the induced-geodesic paths integrates each solved affine velocity and inverts the local reset clocks before measuring the spatial differences. At $\epsilon=0.08,0.03$ the sampled maxima divided by $\epsilon^2$ for the fixed coordinates are approximately $0.00699352,0.00900282$. The maxima divided by $\epsilon^3$ for the short-end-aligning rotation are $0.00309788,0.00396229$, and for the asymptotically optimal additional rotation they are $0.00230688,0.00290107$. These approach the analytic coefficients $0.0102188552$, $0.0044823060$, and $0.0032483475$ respectively. The finite-scale computations check the improvement under the additional rotation and use the common reset values to sample all three transition regimes.
+
+### Observation rotations allowed to vary with reset time
+
+If the endpoint-fixing normal rotation may be chosen independently at every common reset time, the remaining maximal pointwise orbit distance is
+$$
+\boxed{\displaystyle\sup_f\inf_R|RN_2(f)-N_3(h_f(f))|=B_0\epsilon^3+o(\epsilon^3).}
+$$
+Let $\Pi$ and $\Pi_W$ be the orthogonal projections onto the endpoint plane $\operatorname{span}(P_0,P_3)$ and its complement. For any two normal points $X,Y$ the squared distance minimized over proper endpoint-fixed rotations is exactly
+$$
+|\Pi(X-Y)|^2+(|\Pi_W X|-|\Pi_W Y|)^2,
+$$
+because the proper two-dimensional rotations in $W$ can align the directions of their transverse projections, including zero projected vectors by continuity. It suffices to apply this formula after the baseline rotation $R_\epsilon$.
+
+During the first short segment the baseline discrepancy is already $o(\epsilon^3)$. During the middle-angle parameter interval $0\le z\le1$, both transverse projections have leading vector $A_0\epsilon^2V$, while the difference divided by $\epsilon^3$ tends to $B_0z(E_3-E_2)$. The difference of the transverse norms is thus $o(\epsilon^3)$ because its first-order component along $V$ vanishes, and the parallel projection tends after scaling to $B_0zE_3$. This gives the lower equality at $z=1$. At every macro long-leg fraction tending to $\lambda\in(0,1)$ the transverse projections have leading vector $A_0\epsilon^2(1-\lambda)V$ by the round interpolation and the intrinsic correction estimates. The parallel projection of the baseline difference is $o(\epsilon^3)$, and its transverse norm difference divided by $\epsilon^3$ has magnitude $2B_0\lambda(1-\lambda^2)\le4B_0/(3\sqrt3)<B_0$. At $\lambda\to1$ the total baseline difference is itself $o(\epsilon^3)$, so no division by a vanishing transverse projection is needed. At $\lambda\to0$ the transverse projections again have leading vector $A_0\epsilon^2V$, and the baseline difference has only $E_2,E_3$ components to order $\epsilon^3$. The former can be removed to leading order by rotation and the latter is at most $B_0\epsilon^3+o(\epsilon^3)$ by the exact-angle bound. These subsequence estimates give a uniform upper bound equal to the attained middle-end lower coefficient. The remaining cubic information is therefore invariant under even point-dependent endpoint-fixed normal rotations.
