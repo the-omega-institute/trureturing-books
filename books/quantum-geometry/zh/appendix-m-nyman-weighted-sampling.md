@@ -440,6 +440,27 @@ $$
 
 该逐点估计允许有符号权重。在固定正上限下，当两个深度同时趋于零，纯锚项 Hessian 的余项可以沿径向发散。有效外项仍能产生关于 $c$ 的一阶误差，其中 $H(O_0)$ 保留对闭合间隙的依赖。联合曲率极限还需要定位近极小的深度与方向。
 
+### 弱间隙与小上限下的联合曲率
+
+最优曲率的上限修正取决于方向 Hessian 接近最小值的位置。变换深度的上限 $c$ 与间隙容差的尺度分别进入极限。
+
+::: {.theorem #thm-app-m-nyman-joint-curvature-limit title="弱间隙与小上限下的联合曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedJointCurvatureLimit.joint_curvature_limit"}
+固定 $\alpha>0$。令 $\varepsilon\downarrow0$，占比 $t=t(\varepsilon)$ 最终属于 $[0,1]$，上限 $c=c(\varepsilon)$ 最终为正且趋于零。取权重 $(\alpha,\beta,\gamma)=(\alpha,\alpha\varepsilon t,\alpha\varepsilon(1-t))$，记 $s=\varepsilon^{1/4}$。设 $m$ 为 $0<x<y\le c$ 上的最优物理曲率模数，$L$ 为相同权重下零上限归一化方向 Hessian 在 $0<u<v\le1$ 和 $d_1^2+d_2^2=1$ 上的下确界。则
+
+$$
+\frac{L/\alpha-4}{s}\longrightarrow \frac{40}{3}(6/5)^{1/4},
+\qquad
+\frac{c^5m-L}{\alpha c}\longrightarrow\frac12.
+$$
+
+:::
+
+在零上限处，内项可拆成锚项与外项，两项的有效权重分别为 $\alpha+\beta$ 与 $\beta+\gamma$。在正上限处，利用 [@thm-app-m-nyman-weighted-hessian-cap] 比较零上限极小点和距正上限归一化下确界至多 $c^2$ 的试探点处的 Hessian 增量。两组设计的深度都趋于 $(1,1)$，单位方向都满足 $d_1+d_2\to0$，带权外项 Hessian 都趋于零。沿这些方向，$1/(2uv)$ 的 Hessian 趋于 $1/2$。比较两个下确界保留了这一系数。
+
+两个极限给出 $c^5m/\alpha=4+\frac{40}{3}(6/5)^{1/4}s+c/2+o(s+c)$，涵盖 $c/s$ 振荡或趋于无穷的情形。若 $c/s\to\lambda<\infty$，则 $s$ 尺度的系数为 $\frac{40}{3}(6/5)^{1/4}+\lambda/2$。零上限处使用延拓后的归一化 Hessian。正上限近极小点的间隙经缩放后如何收敛，仍待证明。
+
+固定上限可以改变该系数。取 $\alpha=1$、$t=0$、$c=1$，对每个 $\varepsilon>0$，模数至少为 $81/16$，而 $L$ 趋于 $4$。此时差商最终与 $1/2$ 有正距离。
+
 ### 仅锚点读数有公差
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="精确下确界与节点合并深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}

@@ -441,6 +441,27 @@ After the pole cancellation, the anchor and inner remainders extend smoothly acr
 
 The weights may be signed in this pointwise estimate. For fixed positive cap, the pure anchor Hessian remainder can diverge along a radial direction as both depths tend to zero. The effective outer contribution can still have an error linear in $c$, with the factor $H(O_0)$ retaining its dependence on the closing gap. The joint curvature limit also requires localization of the near-minimizing depths and directions.
 
+### Joint weak-gap and small-cap curvature
+
+The cap correction to the best curvature depends on where the directional Hessian is nearly minimal. Keep the cap $c$ of the transformed depths distinct from the scale of the gap tolerance.
+
+::: {.theorem #thm-app-m-nyman-joint-curvature-limit title="Joint weak-gap and small-cap curvature" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedJointCurvatureLimit.joint_curvature_limit"}
+Fix $\alpha>0$. As $\varepsilon\downarrow0$, take a share $t=t(\varepsilon)$ eventually in $[0,1]$ and a cap $c=c(\varepsilon)$ eventually positive with $c\to0$. Use weights $(\alpha,\beta,\gamma)=(\alpha,\alpha\varepsilon t,\alpha\varepsilon(1-t))$ and put $s=\varepsilon^{1/4}$. Let $m$ be the optimal physical curvature modulus on $0<x<y\le c$, and let $L$ be the infimum of the zero-cap normalized directional Hessian at the same weights over $0<u<v\le1$ and $d_1^2+d_2^2=1$. Then
+
+$$
+\frac{L/\alpha-4}{s}\longrightarrow \frac{40}{3}(6/5)^{1/4},
+\qquad
+\frac{c^5m-L}{\alpha c}\longrightarrow\frac12.
+$$
+
+:::
+
+At zero cap the inner cost splits into the anchor and outer costs, so their effective weights are $\alpha+\beta$ and $\beta+\gamma$. At positive cap, [@thm-app-m-nyman-weighted-hessian-cap] transfers the Hessian increment both at a zero-cap minimizer and at a finite-cap trial point within $c^2$ of the normalized infimum. At both designs the depths tend to $(1,1)$, the unit direction satisfies $d_1+d_2\to0$, and the weighted outer Hessian tends to zero. The Hessian of $1/(2uv)$ tends to $1/2$ along those directions. Comparing the two infima preserves that coefficient.
+
+The separate limits give $c^5m/\alpha=4+\frac{40}{3}(6/5)^{1/4}s+c/2+o(s+c)$, including when $c/s$ oscillates or tends to infinity. If $c/s\to\lambda<\infty$, the coefficient at scale $s$ is $\frac{40}{3}(6/5)^{1/4}+\lambda/2$. The comparison uses the extended normalized Hessian at zero cap. It concerns curvature and leaves the scaled gap of finite-cap near-minimizers open.
+
+For a fixed cap the coefficient can differ. At $\alpha=1$, $t=0$ and $c=1$, the modulus is at least $81/16$ for every $\varepsilon>0$, while $L$ tends to $4$. The difference quotient is then eventually bounded away from $1/2$.
+
 ### Only the anchor reading has uncertainty
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Exact infimum and limiting collision depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
