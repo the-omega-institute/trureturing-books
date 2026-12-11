@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f2e2e72c3eba0be6c2a2168a18147d1ed495b240",
-  "pinned_at": "2026-12-11T10:03:25Z",
+  "commit": "3d9eb13b31e4277e3c0821e6d43b516a5846ca6a",
+  "pinned_at": "2026-12-11T10:39:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2381,14 +2381,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureAnchorCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureAnchorCurvatureLimit.pure_anchor_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:85c4ded79c9267d44c1dcc84137ff10b0136035a014f09c5cccb1e05286c3ea8",
+      "statement_id": "sha256:fd79ecd11f616ea70efdeddb7d9f219cb8d8480d5ee41027f5bd9e254a6d873b",
       "line": 624,
-      "signature": "theorem pure_anchor_curvature_limit : let readCost",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem pure_anchor_curvature_limit : let readCost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit",
@@ -2407,27 +2402,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureOuterCurvatureLimit.pure_outer_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:af6ad4982c5c1848297306c04de4e01f4ded6bc39233ba76d57822a41ca866c8",
+      "statement_id": "sha256:3238e1cf0e9ba0b4b0b170cb01e55b25fc729b2f72ee1900b83263b199358baf",
       "line": 643,
-      "signature": "theorem pure_outer_curvature_limit : let readCost",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem pure_outer_curvature_limit : let readCost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit.weighted_capped_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.WeightedCappedLimit.weighted_capped_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:5032a8dceb1c062b21c49cca7264c09b2531fc1f29b02a8f6b384532d430466b",
+      "statement_id": "sha256:7dc621c498278bbc3a75dd2eeb54f89aaaeaa1d47e3d07e5618e22f32b3e916e",
       "line": 975,
-      "signature": "theorem weighted_capped_curvature_limit {α : ℝ} : let readCost",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem weighted_capped_curvature_limit {α : ℝ} : let readCost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapCurvature.attained_gap_deriv2_neg": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/NegativeGapCurvature",
@@ -19143,6 +19128,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDevelopingSheetCount.necessary_single_valued_cover_degree": {
+      "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/MinimumDevelopingSheetCount",
+      "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.MinimumDevelopingSheetCount.necessary_single_valued_cover_degree",
+      "kind": "theorem",
+      "statement_id": "sha256:601793a52a69d5ff68ddd1cce40d38e1e9649bc88a405253e2be14c31d68cdaf",
+      "line": 34,
+      "signature": "theorem necessary_single_valued_cover_degree {n : ℕ} (liftEnd : ClosedReferenceWalk → Fin n) (singleValued : ∀ ⦃a b : ClosedReferenceWalk⦄, liftEnd a = liftEnd b → ∀ v : Vertex, referenceWalk a.val v = referenceWalk b.val v) : 24 ≤ n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry.full_lift_link_cycle": {
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/OctantGeometry",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.OctantGeometry.full_lift_link_cycle",
@@ -19420,8 +19418,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.base_link_order_two",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 271,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 272,
       "signature": "theorem base_link_order_two (v : Vertex) (s : Signs) : let start",
       "axioms": [
         "Classical.choice",
@@ -19433,8 +19431,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.card_evenFrame",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 220,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 221,
       "signature": "theorem card_evenFrame : Fintype.card EvenFrame = 24",
       "axioms": [
         "Classical.choice",
@@ -19446,7 +19444,7 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.closed_frames_iff_even",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
       "line": 161,
       "signature": "theorem closed_frames_iff_even (p : Equiv.Perm Corner) (t : Signs) : (∃ path : List Edge, ∀ s, baseFollow 0 s path = some (0,signedPerm p t s)) ↔ parity t = false",
       "axioms": [
@@ -19459,8 +19457,8 @@
       "module": "D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SphericalDevelopingHolonomy",
       "name": "D5.S3.Geometry.UnitQuaternions.ConeAddressBranchedCover.SphericalDevelopingHolonomy.tetrahedralEquiv_compose",
       "kind": "theorem",
-      "statement_id": "sha256:8bb829c87f6772a0422f598e225172c01a1d1269eb45af269c2495584b190c7d",
-      "line": 235,
+      "statement_id": "sha256:d5b028db2d26b69c105be293d4ffbe1af7b1516adc6b94961e32e576e4e57adf",
+      "line": 236,
       "signature": "theorem tetrahedralEquiv_compose (first next : EvenFrame) : tetrahedralEquiv (compose first next) = (tetrahedralEquiv first).trans (tetrahedralEquiv next)",
       "axioms": [
         "Classical.choice",
