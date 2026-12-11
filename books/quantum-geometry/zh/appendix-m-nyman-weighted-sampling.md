@@ -414,13 +414,16 @@ $$
 取 $c=v=1$ 和 $d=(1,0)$，记 $g=1-u$。此时 $H_1=18/g^4$、$H_0=2/g^3$，相对误差 $9/g-1$ 在 $g\downarrow0$ 时发散。
 
 在正上限下，内项的极点可以精确消去。记归一化的单位锚项、内项、外项代价为 $A_c,I_c,O_c$。令 $K(u,v)=1/(2uv)$，在有序三角形上有
+
 $$
 I_c-O_c-A_c=cK+c^3\frac{u^2+v^2-uv}{2uv(2-cu)(2-cv)}.
 $$
+
 锚项自身也有一阶修正 $A_c-A_0=cK+O(c^2)$。两个光滑项分别带有权重 $\alpha+\beta$ 与 $\beta$。
 
 ::: {.theorem #thm-app-m-nyman-weighted-hessian-cap title="加权 Hessian 的光滑上限修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedHessianCapExpansion.weighted_cap_first_order"}
 令 $H_c$ 为实权重 $\alpha,\beta,\gamma$ 的归一化代价的 Hessian，$H_0$ 为同一组权重的极限 Hessian。各个方向 Hessian 均在同一深度 $(u,v)$ 和同一方向 $d\in\mathbb R^2$ 取值。对每个 $b<1$ 和 $\delta>0$，存在统一的 $C\ge0$，使得当 $0\le c\le b$ 且 $\delta\le u<v\le1$ 时，
+
 $$
 \left|H_c-H_0-c(\alpha+2\beta)H(K)\right|
 \le C\left[
@@ -428,6 +431,7 @@ $$
   +|\beta+\gamma|cvH(O_0)
 \right].
 $$
+
 :::
 
 ::: proof
