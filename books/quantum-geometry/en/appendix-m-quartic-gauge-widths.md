@@ -1,6 +1,6 @@
 # Quartic gauge widths and position ambiguity
 
-[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: when small gauges are separately unknown, how does the ambiguity of two full readings depend on their allowed half-width? All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
+[Canonical-product heat readings and gauge calibration](appendix-m-canonical-heat-calibration.md#sec-appm-two-spatial-position-obstruction) first constructs degree-five sources with exact zero gauge. This page develops the complete adjacent quartic comparison: how does the ambiguity of two full readings depend on the allowed small-gauge half-width, and can exact shared gauges remove it? All arguments are complete manual derivations, without additional Lean verification; actual $\Xi$ simplicity remains open.
 
 Fix distinct real $x_1,x_2$ and positive $y,t,C_0$ before choosing sources. Retain the finite Gaussian heat operator $T_t$ and put
 
@@ -64,6 +64,110 @@ The last line is finite factorization of the same polynomial, with no extra expo
 The positive-root branch has $-\alpha<a_i<0$ upon taking also $R\ge6/\alpha$; the calibration page's exact inverse-sum formulas $S_P,S_Q$ give $(Ra_s,Ra_m)\to(-3,-2)$. In the new branch each bounded local root $r$ has $R/(R+r)\to1$, while the negative root $-R$ contributes $-1$, giving $(Ra_s,Ra_m)\to(-1,-2)$. Every prescribed $\beta>2$ therefore yields both strict bounds $|a_i|<\beta/R$ at every sufficiently large $R$. These gauges are generally different and neither is exactly zero.
 
 The local heat denominators of both branches at zero parameter were proved nonzero; in the new branch they are $u^2-\sigma$, with imaginary parts $\pm2dy\ne0$ at $\pm d+iy$. Continuity preserves all denominators. Each branch's exact divisibility and constant normalization transfer through the proved heat translation law to identical actual full readings at both probes with the common $X=R-\mu>0$, hence zero original affine and chordal distances. Analytic branches, real-root intervals, budgets and denominators impose only finitely many sufficiently-large-$R$ conditions. All hold together at every larger centre with bank, height, time and budgets fixed. No explicit certified starting centre is asserted for general inputs.
+
+## Prescribed simple gauges and shared gauges {#sec-appm-quartic-shared-gauges}
+
+**Which simple gauges can accompany the same double source?** Fix the exact analytic branch with a negative root above, and write $S_0=F_s$, $Q_R=F_m$. At each sufficiently large $R$, every prescribed $G\in I=[-5/2,-3/2]$, except one value $G_{\rm exc}(R)$, has a unique simple-origin quartic up to a nonzero constant, with $a_s=G/R$ and the same two full heat readings as this fixed $Q_R$. All original physical budgets hold uniformly, with a starting centre independent of $G$; neither continuity of $G$ nor separation from the exception is required. The exceptional value gives only a cubic, and
+
+$$
+G_{\rm exc}(R)=-2-2\sigma/R^2+O(R^{-3}).
+$$
+
+Thus every fixed $G\in I$, including $G=-2$, is realizable at sufficiently large centres, with a starting centre that may depend on $G$. More importantly, the actual double gauge is realizable too: one can require exactly $a_s=a_m=f_+(R)$, where $f_+(R)$ is the gauge of this unchanged double source. Every width classification and equality endpoint below remains valid in this shared-gauge subclass. This does not prescribe an arbitrary common gauge.
+
+**A polynomial pencil preserving the heat readings.** Write the monic coefficients in the same physical coordinates as
+
+$$
+\begin{aligned}
+S_0&=z^4+Az^3+B_2z^2+Cz,&Q_R&=z^4+q_3z^3+D_0z^2,&CD_0&\ne0,\\
+S_\lambda&=S_0+\lambda Q_R,&
+\operatorname{Wr}(T_tS_\lambda,T_tQ_R)&=\operatorname{Wr}(T_tS_0,T_tQ_R).
+\end{aligned}
+$$
+
+The last identity follows from finite-heat linearity and the zero Wronskian of a polynomial with itself, exactly for every real $\lambda$. The linear coefficient of $S_\lambda$ remains $C\ne0$, so its origin is simple. Finite factorization makes its actual gauge the quadratic coefficient divided by the linear coefficient. Hence set
+
+$$
+\begin{aligned}
+g&=G/R,&a_s(\lambda)&=(B_2+\lambda D_0)/C,\\
+\lambda&=(gC-B_2)/D_0,&G_{\rm exc}&=R(B_2-D_0)/C.
+\end{aligned}
+$$
+
+This prescribes the gauge exactly. The quartic leading coefficient $L=1+\lambda$ vanishes exactly at $G=G_{\rm exc}$; no new exponential multiplies the physical source.
+
+To prove that this is the entire fibre for the fixed $Q_R$, take $v=z/R$, $\varepsilon=1/R$, $\tau=t/R^2$, $w=v-1$, and $\mathcal B_\varepsilon(w)=w^4+h\varepsilon^2w^2+k\varepsilon^4$. On the four-dimensional space $\operatorname{span}(v,v^2,v^3,v^4)$, let a linear map take the four remainder coefficients of $\operatorname{Wr}(T_\tau H,T_\tau[Q_R(Rv)/R^4])$ modulo $\mathcal B_\varepsilon$. At $\varepsilon=0$, heat is the identity and the double source tends to $v^2(v-1)^2$. The $w,w^2$ coefficients of the columns $H=v,v^2$ form
+
+$$
+\begin{pmatrix}-2&-2\\-7&-8\end{pmatrix},\qquad\det=2.
+$$
+
+Continuity gives rank at least two for small parameter. Both exact sources $S_0(Rv)/R^4$, $Q_R(Rv)/R^4$ are in the kernel, and they are independent: the first has a nonzero linear coefficient, the second none. Thus the rank is exactly two and their span is the entire kernel. Any other real source of degree at most four, with a simple origin, nonzero heat denominators and equal readings, has zero Wronskian at four distinct probes by conjugation, hence zero remainder. It must be a nonzero constant times some $S_\lambda$, and the gauge forces the unique $\lambda$ above. At the exception $S_\lambda=S_0-Q_R$ and $(A-q_3)/R\to1$, so the source is exactly cubic. There is no quartic for this fixed double source, even without real-root or tail assumptions. A different double source is not excluded here.
+
+**Sharing the gauge does not lower the degree.** With the same exact local coefficients $b,a_{\rm loc},D,E$, define
+
+$$
+\begin{aligned}
+\delta&=1-\varepsilon D+\varepsilon^2E,&
+\gamma&=\delta-\varepsilon^2b+\varepsilon^3a_{\rm loc},&
+\beta_0&=-1+\varepsilon^2E+\varepsilon^3a_{\rm loc},\\
+D_0&=R^2\delta,&C&=R^3\gamma,&B_2&=R^2\beta_0,\\
+q_3&=R(\varepsilon D-2),&F_R:=Ra_m&=-(2-\varepsilon D)/\delta,\\
+\lambda&=(G\gamma-\beta_0)/\delta,&
+G_{\rm exc}&=-(2-\varepsilon D-\varepsilon^3a_{\rm loc})/\gamma,&
+L&=\gamma(G-G_{\rm exc})/\delta.
+\end{aligned}
+$$
+
+Here $\delta,\gamma\to1$. Expanding the four preceding remainder equations to first order gives the Taylor coefficients (not derivatives)
+
+$$
+\begin{aligned}
+b_1&=0,&E_1&=0,&D_1&=\sigma-\rho-8t,\\
+(a_{\rm loc})_1&=-(3\sigma+10t)(\rho-\sigma+4t)/4.
+\end{aligned}
+$$
+
+Substitution into the exact coefficient formulas gives the stated $G_{\rm exc}$ expansion. For the shared gauge take $G=F_R$. Direct elimination of $\lambda$ gives the stronger exact leading-coefficient identity
+
+$$
+\begin{aligned}
+L&=\frac{\varepsilon^2\{(2-\varepsilon D)b-\varepsilon a_{\rm loc}[(2-\varepsilon D)+\delta]\}}{\delta^2},\\
+L/\varepsilon^2&\longrightarrow B_{\rm sh}:=\rho-\sigma+4t>0,\\
+F_R-G_{\rm exc}&=B_{\rm sh}\varepsilon^2+O(\varepsilon^3).
+\end{aligned}
+$$
+
+Positivity follows from $(\rho-\sigma)(9\sigma-\rho)=16d^2y^2>0$ and $\rho,\sigma>0$, giving $1<\rho/\sigma<9$. Thus the shared gauge is eventually in $I$ and differs from the exception; the source stays quartic. Merely taking the limit $F_R,G_{\rm exc}\to-2$ would miss this source. An exact formula avoiding denominators is
+
+$$
+S_{\rm shared}=D_0^2S_0+(q_3C-B_2D_0)Q_R.
+$$
+
+Its gauge is exactly $q_3/D_0=a_m$, and its leading coefficient is $D_0^2L>0$. A nonzero constant makes it monic, preserving the same heat-Wronskian zeros.
+
+**All budgets hold uniformly even near the exception.** The formulas give $\lambda=G+1+o(1)$ uniformly on the compact interval $I$. For bounded local $u$, the actual initial polynomial has coefficient-uniform convergence
+
+$$
+\begin{aligned}
+S_\lambda(R+u)/R^2
+&=(1+\varepsilon u)(2+\varepsilon u)P(u)
+  +\lambda(1+\varepsilon u)^2Q(u)\\
+&=(G+3)(u^2-\sigma-2t)+o(1).
+\end{aligned}
+$$
+
+Since $1/2\le G+3\le3/2$, choose fixed disjoint intervals around the two simple real roots of $u^2-(\sigma+2t)$ with opposite endpoint signs. These signs persist for every $G$ at sufficiently large $R$, giving two distinct positive roots $r_1,r_2=R+O(1)$ uniformly. Enlarge the common starting centre so that $R/2<r_i<4R/3$ for $i=1,2$. Away from the exception the factor after removing the origin is cubic. Its two sign-changing roots are simple: even multiplicity cannot change sign, and a triple root would leave no degree for the other root. The remaining root $r_3$ is real by conjugation. The exact gauge identity gives
+
+$$
+1/r_3=-G/R-1/r_1-1/r_2,\qquad R/r_3=-(G+2)+O(R^{-1}).
+$$
+
+Uniformly at large $R$, this gives $|R/r_3|<3/4$, so $|r_3|>4R/3$, separated from both local roots and zero, and simple. No positive lower bound on $|G-G_{\rm exc}|$ was used. At the exception the cubic source has only the two nonzero local roots. For the shared gauge the product of nonzero roots is $r_1r_2r_3=-C/L$. Since $C/R^3\to1$, $LR^2\to B_{\rm sh}$ and $r_1r_2/R^2\to1$, the extra negative root satisfies $r_3/R^3\to-1/B_{\rm sh}$.
+
+Consequently the simple sources uniformly satisfy $\sum r^{-2}<(8+9/16)/R^2<9/R^2$ and $\sum|1/r|<(4+3/4)/R<5/R$. The unchanged double source retains the bounds $8/R^2$, $4/R$. Taking $9/R^2\le\min(C_0,1/(4y^2))$ and $R\ge5/(C_0y)$, the same finite-factor and logarithmic-derivative estimates above give both inverse-square tails, the normalized simple tail, raw initial values strictly below $K$, stripped values at most $K$, zero Gaussian coefficients and cap two. Finite heat on fixed-degree polynomials preserves coefficient-uniform convergence, so the normalized actual simple heat denominator tends to $(G+3)(u^2-\sigma)$. At $u=\pm d+iy$ the absolute imaginary part of this limit is at least $dy>0$. The double denominator tends to $u^2-\sigma$ and is also nonzero. The pencil identity therefore gives exact equality of both full complex readings, hence zero original affine and chordal distances, at the same physical time and $X=R-\mu>0$. The finitely many starting-centre conditions are independent of $G$, so all budgets hold together at every larger centre.
+
+Finally, the shared construction retains the same double source and its larger eliminant root $f_+(R)$ selected below. For any half-width $W(R)$, simultaneous strict (or closed) bounds on the two gauges are now exactly $|f_+(R)|<W(R)$ (or $\le$). The original double-gauge exclusions below still apply to this subclass, while every positive slack is realized by the exact shared source above. Thus all classifications for $\beta/R$, the critical second-order width and the third-order width, including every equality endpoint, survive the extra constraint $a_s=a_m$. The common value is eventually negative and nonzero, leaving the exact-zero-gauge minimum degree five unchanged.
 
 ## A necessary law independent of the simple gauge {#sec-appm-quartic-gauge-eliminant}
 
@@ -251,4 +355,4 @@ On the first, second and third root intervals, $R(x,0)$ is respectively greater 
 
 Finally, the closed bound forces $F\ge-2+H_0e+V_+e^2$, or $V\ge V_+$, so every candidate must lie on the unique root already proved. If $U_+<0$, or $U_+=0,N_+<0$, this contradicts that inequality. Conversely, the actual exact branch has $W_{3,R}-|a_m|=U_+/R^7+N_+/R^9+O(R^{-11})>0$. Its simple gauge satisfies $Ra_s\to-1$ whereas $RW_{3,R}\to2$, giving its separate strict bound. Taking a common starting centre with the preceding finitely many root, tail, initial-reading and heat-denominator conditions proves every larger centre, without substituting finite expansions for exact collisions.
 
-Resonance also excludes $|\ell a_m|\le\beta<2$ without a bound on $a_s$, including two absolute gauges $o(1/\ell)$. Uncertainty around a nonzero or varying nominal gauge is different. Shared exact nonzero gauges, $C_0=0$, unequal degrees, additional exponential multipliers, extra/adaptive probes and multiple times remain outside this result. The correctly positioned moving-probe certificate holds; actual $\Xi$ simplicity remains open.
+Resonance also excludes $|\ell a_m|\le\beta<2$ without a bound on $a_s$, including two absolute gauges $o(1/\ell)$. Uncertainty around a nonzero or varying nominal gauge is different. Arbitrarily prescribed common nominal gauges, $C_0=0$, unequal degrees, additional exponential multipliers, extra/adaptive probes and multiple times remain outside this result. The correctly positioned moving-probe certificate holds; actual $\Xi$ simplicity remains open.
