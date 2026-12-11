@@ -312,3 +312,116 @@ One partition gives both lower bounds. A common partition with at most \(m\ge2\)
 The proof decomposes the smooth multiplier commutator into a weighted trace-class term and a Schatten \(p\) remainder. With \(0<p<\min(1,\inf J)\), the localized compressed resolvent has trace norm \(O(t^{-1-p})\) at small shifts and \(O(t^{-3})\) at large shifts. The divided resolvent integral handles order one and lower positive orders. Cross-cut tests from the half-line limit give the wide-window lower bounds. Continuity and a common cut give the bounds at bounded widths.
 
 Every finite or countable measurable spatial partition preserves multiplication pairings exactly and preserves the leading half trace norm of \(D_r\). Its coefficient of \(\log A/A\) is \(r\mathcal J(F_r)/\pi\), where \(F_r(s)=(s^r-s)/(1-r)\), \(F_1(s)=-s\log s\), and \(\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds\). At order one the coefficient is \(\pi/6\). [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)
+
+## The critical logarithmic-depth lattice at order two {#sec-ou-gaussian-tail-critical-depth-lattice}
+
+On either side of the window, halving the distance to the endpoint adds $\log 2$ to the logarithmic depth. With fixed depth spacing $\ell$, successive cuts approach the endpoint by the factor $e^{-\ell}$. The two sides together have about $2\log A/\ell$ cuts, the critical scale from the preceding section. Discarding the measurement outcome erases the operator blocks between distinct cells. We compute the trace norm of those blocks taken together.
+
+At fixed physical half-width $A$ and center, first take the Gaussian cutoff limit and use the single, full-weight positive Cauchy covariance after carrier removal. Its kernel on $L^2([-A,A],dx/(2A))$ is $(1-i(x-y)/2)^{-1}$. On the unit window $I=[-1,1]$, take $P=M_I$, $Q=1-P$, and $a=2/A$. Use the unitary Fourier transform with phase $e^{-iu\xi}$ and prefactor $(2\pi)^{-1/2}$. The whole-line operator $K_A$ has multiplier $\mathbf1_{\xi>0}e^{-a\xi}$ and convolution kernel $[2\pi(a-iw)]^{-1}$. Write $B=PK_AP$ and $C=QK_AP$ for the retained and crossing blocks. The unitary $U_A f(u)=f(Au)/\sqrt2$ transports the covariance to $(2\pi/A)B$. On the unit window set
+
+$$
+\begin{aligned}
+X_2&=PK_A^2P=PK_{A/2}P,& W_2&=\operatorname{Tr}X_2,& T_2&=\operatorname{Tr}B^2,\\
+G_2&=X_2-B^2=C^*C,& g_2&=\operatorname{Tr}G_2,& \eta_2&=G_2/g_2,\\
+\sigma_2&=X_2/W_2,& \rho_2&=B^2/T_2,& D_2&=\sigma_2-\rho_2 .
+\end{aligned}
+$$
+
+Here $D_2$ is also the divided two-width contrast used above, since $2-1=1$.
+
+::: {.theorem #thm-ou-order-two-critical-depth-disturbance title="Order-two disturbance at fixed logarithmic-depth spacing" status="written-proof" proof="pf-ou-order-two-critical-depth-disturbance" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9881, comment 7614230672, Theorem (2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1974"}
+In the model above, take $A>2$ and fix $\ell>0$ independently of $A$. Let $s=-\log(1-|u|)$, with natural logarithms. Use either floor convention
+
+$$
+n=\left\lfloor\frac{\log(A/2)}{\ell}\right\rfloor
+\qquad\text{or}\qquad
+n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
+$$
+
+On each side take the $n$ depth cells $j\ell\le s<(j+1)\ell$ ($0\le j<n$) and the tail cell $s\ge n\ell$. The center and endpoints are null sets. Define $\Pi_{A,\ell}(Y)=\sum_D M_DYM_D$, where $M_D$ is multiplication by the indicator of cell $D$.
+
+Let $C_m$ on $L^2(0,\ell)$ have kernel $k(x-y-m\ell)$ for $m\in\mathbb Z$, where
+
+$$
+k(w)=\frac{w}{8\pi^2\sinh(w/2)},\qquad k(0)=\frac{1}{4\pi^2}.
+$$
+
+Define the off-diagonal operator-valued symbol and its normalized phase mean by
+
+$$
+L_\ell(\theta)=\sum_{m\ne0}e^{im\theta}C_m,\qquad
+d_\ell=\frac{1}{\ell k(0)}\int_0^{2\pi}\|L_\ell(\theta)\|_1\,\frac{d\theta}{2\pi}.
+$$
+
+The series converges uniformly in trace norm, and $0<d_\ell<2$. For either floor convention, the full trace-norm disturbances as $A\to\infty$ satisfy
+
+$$
+\begin{aligned}
+\|(1-\Pi_{A,\ell})\eta_2\|_1
+&=d_\ell+O_\ell((\log A)^{-1/2}),\\
+\|(1-\Pi_{A,\ell})D_2\|_1
+&=\frac{\log A}{A}\left(\frac{2}{\pi}d_\ell+O_\ell((\log A)^{-1/2})\right).
+\end{aligned}
+$$
+
+The leading half trace-norm coefficients on the same scales are $d_\ell/2$ and $d_\ell/\pi$, respectively. Taking $A\to\infty$ first to obtain $d_\ell$ and then varying the spacing gives $\lim_{\ell\downarrow0}d_\ell=2$ and $d_\ell=\Theta(1/\ell)$ as $\ell\to\infty$.
+:::
+
+::: {.proof #pf-ou-order-two-critical-depth-disturbance}
+loning contributed the proof in this section.
+
+The kernel of $K_AP$ is square integrable, so $X_2=(K_AP)^*(K_AP)$ and $B^2$ are trace class and their difference is the nonzero operator $C^*C$. Integration of the squared kernel of $K_AP$ in the Fourier representation gives $W_2=A/(4\pi)$. Multiplying the physical-window squared-kernel integral by $(A/(2\pi))^2$ gives
+
+$$
+T_2=\frac{A\arctan A-\tfrac12\log(1+A^2)}{2\pi^2},\qquad
+g_2=W_2-T_2=\frac{\log A+1+O(A^{-2})}{2\pi^2}.
+$$
+
+Substituting $B^2=X_2-G_2$ gives $D_2=(g_2/T_2)(\eta_2-\sigma_2)$, with $g_2/T_2=(2/\pi)(\log A)/A\,(1+O((\log A)^{-1}))$. [Frozen squared-kernel integral](appendix-h-gaussian-clock-readout.md#thm-ou-gaussian-tail-kernel-square)
+
+The pinching $\Pi_{A,\ell}$ is the composition of the $2n+1$ binary pinchings. Each cut removes a pair of adjoint blocks. Write $x,y\ge0$ for distances to the cut on opposite sides, $\alpha=4/A$, $\epsilon=\pm1$, and $\zeta=e^{i\epsilon\pi/4}$. The corresponding block of $X_2$ has kernel $[2\pi(\alpha-i\epsilon(x+y))]^{-1}$. It is the integral over $t>0$ of the rank-one kernel $(\zeta/2\pi)e^{-\zeta\alpha t}e^{-\bar\zeta xt}e^{-\bar\zeta yt}$. Both distance intervals have length at most $2$, so the integrand has trace norm at most $(2\pi)^{-1}e^{-\alpha t/\sqrt2}\min(2,1/(\sqrt2 t))$, whose integral is $O(1+\log A)$. Trace-norm contractivity of orthogonal pinching lets us sum the cut bounds. Dividing by $W_2$ gives $\|(1-\Pi_{A,\ell})\sigma_2\|_1=O_\ell((\log A)^2/A)$. [Frozen finite orthogonal pinching bound](#thm-ou-complete-finite-pinching)
+
+Set $b=e^{-n\ell}$. Both floors give $n\ell=\log A+O_\ell(1)$ and $1/2\le b/a<e^\ell$. Measured from each endpoint, the inward and outward distances are $x\in(0,2)$ and $z>0$. The crossing kernels are $[2\pi(a\pm i(x+z))]^{-1}$. Replace them by their $a=0$ versions on $b<x<1$ and by zero elsewhere, giving the pair of model crossings $\widetilde C$. On $x<b$, $x>1$, and $b<x<1$, the squared Hilbert–Schmidt errors (omitting $(2\pi)^{-2}$) are bounded by $\pi b/(2a)$, $\log 2$, and $a^2/(6b^2)$, respectively. For the third bound, the difference of the reciprocals has modulus at most $a/(x+z)^2$. Each model crossing has squared Hilbert–Schmidt norm $(2\pi)^{-2}\int_b^1 dx/x=n\ell k(0)$. Apply the Hilbert–Schmidt product bound to $(C-\widetilde C)^*C+\widetilde C^*(C-\widetilde C)$ to get
+
+$$
+\|G_2-\widetilde C^*\widetilde C\|_1=O_\ell(\sqrt{\log A}).
+$$
+
+The rectangular maps can be placed in off-diagonal blocks of the appropriate Hilbert space direct sum to apply the product bound. Applying $1-\Pi_{A,\ell}$ at most doubles the error, which thus accounts for the tail cells and the blocks between sides. [Frozen trace-class product membership](#thm-ou-gaussian-hs-product-class) · [Frozen product norm bound](#thm-ou-gaussian-hs-product-bound)
+
+The changes of variables $x=e^{-s}$ and $z=e^{-t}$ give the unitary Jacobian factors $e^{-s/2}$ and $e^{-t/2}$. Up to a constant phase, the model crossing kernel becomes $h(t-s)=1/[4\pi\cosh((t-s)/2)]$ on $0<s<n\ell$, $t\in\mathbb R$. With $q=e^w$, the convolution multiplier of $h$ is $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$. The Gram convolution multiplier is therefore $g(\xi)=1/(4\cosh^2(\pi\xi))$. Returning to the positive distance coordinates gives the Gram kernel by direct integration,
+
+$$
+\frac{\sqrt{xy}}{4\pi^2}\int_0^\infty\frac{dz}{(x+z)(y+z)}
+=\frac{\sqrt{xy}}{4\pi^2}\frac{\log y-\log x}{y-x}
+=k(s-t),\qquad x=e^{-s},\quad y=e^{-t}.
+$$
+
+Continuous extension gives the diagonal value. The two input supports are orthogonal, as are the two exterior output spaces. The model Gram operator thus consists of two orthogonal copies of convolution by $k$ compressed to $(0,n\ell)$, with zero on the tail cells. Each copy has trace $n\ell k(0)$.
+
+Write $I_j=(j\ell,(j+1)\ell)$. The coefficient $C_m$ is the integral over $t$ of rank-one operators with vectors $h(t-x)$ and $h(t-y-m\ell)$. By exponential decay of $h$, each vector has $L^2(0,\ell)$ norm at most a constant times $e^{-\operatorname{dist}(t,I_j)/2}$ for the corresponding cell index $j$. On the gap between the cells, the two distances add to $\gamma=(|m|-1)\ell$. Moving out from either facing edge, their sum grows at least as fast as the distance traveled. Integrating the two exponential tails gives $\|C_m\|_1\le c(\gamma+6)e^{-\gamma/2}$ for $m\ne0$, with absolute $c$. The single-cell Gram operator $C_0$ is positive and has trace $\ell k(0)$. Thus $\sum_m(1+|m|)\|C_m\|_1<\infty$, which also gives uniform trace-norm convergence of $L_\ell$.
+
+The $(i,j)$ block of one copy after removing its diagonal cells is $C_{j-i}$ for $i\ne j$. The resulting operator is $T_n^{\rm off}=\sum_{m\ne0}S_m\otimes C_m$, where $(S_m f)_i=f_{i+m}$, with zero outside the index range. Replace $S_m$ by the cyclic shift $V_m$ modulo $n$. The difference has $\min(n,|m|)$ nonzero singular values, all equal to one. The trace-norm error from this replacement is therefore at most $\sum_{m\ne0}|m|\|C_m\|_1=O_\ell(1)$. The finite Fourier transform splits the cyclic operator into the blocks $L_\ell(2\pi p/n)$ for $0\le p<n$, each acting on the full cell space. The norm function has Lipschitz constant at most $\sum_m|m|\|C_m\|_1$, so the sum of the sampled norms differs from $n$ times the phase mean by $O_\ell(1)$. This gives $\|T_n^{\rm off}\|_1=n\ell k(0)d_\ell+O_\ell(1)$.
+
+The strictly positive kernel of $C_1$ makes the first Fourier coefficient of $L_\ell$ nonzero, so $d_\ell>0$. Put $F_\theta=C_0+L_\ell(\theta)$. It is diagonal in the complete twisted Fourier basis $\ell^{-1/2}e^{i\omega_j x}$, where $\omega_j=(\theta+2\pi j)/\ell$ and $j\in\mathbb Z$. Replacing the integration variable in cell $m$ by $y+m\ell$ absorbs the phase $e^{im\theta}$ into the plane wave. The translated cells tile the line, giving eigenvalues $g(\omega_j)>0$. Thus $F_\theta$ is positive and injective. Taking traces termwise and averaging gives $\int_0^{2\pi}\operatorname{Tr}F_\theta\,d\theta/(2\pi)=\operatorname{Tr}C_0=\ell k(0)$. For the positive spectral projection $J$ of $F_\theta-C_0$, the positive and negative parts give
+
+$$
+\|F_\theta-C_0\|_1
+=\operatorname{Tr}F_\theta+\operatorname{Tr}C_0
+ -2\operatorname{Tr}((1-J)F_\theta)-2\operatorname{Tr}(JC_0).
+$$
+
+If $1-J\ne0$, positivity and injectivity of $F_\theta$ make the first subtracted trace strictly positive. If $J=1$, the second is strictly positive. Averaging gives $d_\ell<2$. The two model copies contribute $2n\ell k(0)d_\ell$ together, with error $O_\ell(\sqrt{\log A})$ in the physical Gram disturbance. Since $2n\ell k(0)=(\log A)/(2\pi^2)+O_\ell(1)$, division by $g_2$ proves the first asymptotic. For $D_2$, the reverse triangle inequality bounds the reference state's effect on the full trace norm, after multiplication by $g_2/T_2$, by $O_\ell((\log A)^3/A^2)$. Inserting the trace ratio proves the second asymptotic.
+
+Put $t_\ell=\ell k(0)$. The triangle inequalities bound $\operatorname{Tr}F_\theta+t_\ell-\|F_\theta-C_0\|_1$ between zero and $2\min(\operatorname{Tr}F_\theta,t_\ell)$. Set $\delta=\sqrt{\ell}$ and use $2t_\ell$ on the phase arc within $\delta$ of $2\pi\mathbb Z$. Off the arc, unfold the integral using the frequencies $\omega_j$ and divide by $t_\ell$ to obtain
+
+$$
+0\le 2-d_\ell
+\le \frac{2\delta}{\pi}+\frac{1}{\pi k(0)}\int_{|\xi|\ge\delta/\ell}g(\xi)\,d\xi
+\longrightarrow0\qquad(\ell\downarrow0).
+$$
+
+For $\ell\ge1$, the exponential block estimate gives an absolute upper bound on $\sum_{m\ne0}\|C_m\|_1$. Test $C_1$ with the unit indicators of $[\ell-1,\ell]$ on output and $[0,1]$ on input. Then $\|C_1\|_1\ge\min_{[-2,0]}k>0$. The phase mean of the symbol norm bounds the norm of its first Fourier coefficient, so the mean has a positive lower bound independent of $\ell$. Division by $t_\ell$ gives $\Theta(1/\ell)$ at large spacing.
+:::
+
+The coefficient applies to the cutoff-first single-carrier covariance at order two and the specified equally spaced depth cells. The frozen declarations supply the squared-kernel integral, finite orthogonal pinching, and Hilbert–Schmidt product bounds. The homogeneous comparison, the Fourier limit on the cells, and the spacing bounds belong to the written proof.

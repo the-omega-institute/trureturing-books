@@ -312,3 +312,116 @@ Z_2=\frac{E_2}{\operatorname{Tr}E_2},\qquad Z_{H,r}=\frac{H_r}{\operatorname{Tr}
 证明分解光滑乘子的交换子，用加权迹类项与 Schatten \(p\) 余项控制压缩预解式。取 \(0<p<\min(1,\inf J)\)，局部预解式的迹范数在小移位 \(t\) 为 \(O(t^{-1-p})\)，在大移位为 \(O(t^{-3})\)，因此除差积分能控制阶数一和更低的正阶数。半线极限的跨切分测试给出宽窗下界，有限宽度用连续性和共同切分补足。
 
 任意有限或可数的可测空间划分精确保留乘法观测量的期望，并保留 \(D_r\) 的领先半迹范数。其系数为 \(r\mathcal J(F_r)/\pi\)，乘以 \(\log A/A\)，其中 \(F_r(s)=(s^r-s)/(1-r)\)，\(F_1(s)=-s\log s\)，\(\mathcal J(F)=\int_0^1 F(s)/(s(1-s))\,ds\)。阶数一的系数是 \(\pi/6\)。 [完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/9873#issuecomment-7612673925)
+
+## 阶数二的临界对数深度格点 {#sec-ou-gaussian-tail-critical-depth-lattice}
+
+在一侧，距端点的距离每缩小一倍，对数深度就增加 $\log 2$。按固定步长 $\ell$ 划分深度，相邻的空间切分点到端点的距离之比便是 $e^{-\ell}$。两侧合计约有 $2\log A/\ell$ 个切分点，处在上一节给出的临界尺度上。丢弃测量结果会抹去不同格之间的算子块。下面计算这些块合起来的迹范数。
+
+在固定物理半宽 $A$ 和中心先取高斯截断极限，采用去载波后的单支、全权重正 Cauchy 协方差。它在 $L^2([-A,A],dx/(2A))$ 上的核为 $(1-i(x-y)/2)^{-1}$。沿用单位窗 $I=[-1,1]$，取 $P=M_I$、$Q=1-P$、$a=2/A$。采用相位 $e^{-iu\xi}$、系数 $(2\pi)^{-1/2}$ 的酉 Fourier 变换。全线算子 $K_A$ 的乘子为 $\mathbf1_{\xi>0}e^{-a\xi}$，卷积核为 $[2\pi(a-iw)]^{-1}$。以 $B=PK_AP$、$C=QK_AP$ 记保留与越窗的两块。酉变换 $U_A f(u)=f(Au)/\sqrt2$ 将协方差化为 $(2\pi/A)B$。在单位窗上记
+
+$$
+\begin{aligned}
+X_2&=PK_A^2P=PK_{A/2}P,& W_2&=\operatorname{Tr}X_2,& T_2&=\operatorname{Tr}B^2,\\
+G_2&=X_2-B^2=C^*C,& g_2&=\operatorname{Tr}G_2,& \eta_2&=G_2/g_2,\\
+\sigma_2&=X_2/W_2,& \rho_2&=B^2/T_2,& D_2&=\sigma_2-\rho_2 .
+\end{aligned}
+$$
+
+这里 $D_2$ 也是前文的两宽度态差除差，因为 $2-1=1$。
+
+::: {.theorem #thm-ou-order-two-critical-depth-disturbance title="阶数二在固定对数深度间距下的扰动" status="written-proof" proof="pf-ou-order-two-critical-depth-disturbance" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9881, comment 7614230672, Theorem (2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1974"}
+在上述模型中取 $A>2$，并固定与 $A$ 无关的 $\ell>0$。令 $s=-\log(1-|u|)$，其中 $\log$ 为自然对数。用以下任一种取整约定
+
+$$
+n=\left\lfloor\frac{\log(A/2)}{\ell}\right\rfloor
+\qquad\text{或}\qquad
+n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
+$$
+
+每侧取 $n$ 个深度格 $j\ell\le s<(j+1)\ell$（$0\le j<n$）和一个尾格 $s\ge n\ell$。窗的中心与端点都是零测集。令 $\Pi_{A,\ell}(Y)=\sum_D M_DYM_D$，其中 $M_D$ 为格 $D$ 的指示函数乘法投影。
+
+令 $C_m$ 为 $L^2(0,\ell)$ 上核为 $k(x-y-m\ell)$ 的算子，其中 $m\in\mathbb Z$，且
+
+$$
+k(w)=\frac{w}{8\pi^2\sinh(w/2)},\qquad k(0)=\frac{1}{4\pi^2}.
+$$
+
+定义跨格的算子值符号及其归一化相位平均
+
+$$
+L_\ell(\theta)=\sum_{m\ne0}e^{im\theta}C_m,\qquad
+d_\ell=\frac{1}{\ell k(0)}\int_0^{2\pi}\|L_\ell(\theta)\|_1\,\frac{d\theta}{2\pi}.
+$$
+
+该级数在迹范数下一致收敛，且 $0<d_\ell<2$。对任一种取整约定，当 $A\to\infty$ 时，全迹范数扰动满足
+
+$$
+\begin{aligned}
+\|(1-\Pi_{A,\ell})\eta_2\|_1
+&=d_\ell+O_\ell((\log A)^{-1/2}),\\
+\|(1-\Pi_{A,\ell})D_2\|_1
+&=\frac{\log A}{A}\left(\frac{2}{\pi}d_\ell+O_\ell((\log A)^{-1/2})\right).
+\end{aligned}
+$$
+
+因此半迹范数在相同尺度上的领先系数分别为 $d_\ell/2$ 和 $d_\ell/\pi$。先取 $A\to\infty$ 得到 $d_\ell$，再变动间距，则 $\lim_{\ell\downarrow0}d_\ell=2$，且 $d_\ell=\Theta(1/\ell)$（$\ell\to\infty$）。
+:::
+
+::: {.proof #pf-ou-order-two-critical-depth-disturbance}
+本节证明由 loning 提供。
+
+$K_AP$ 的核平方可积，故 $X_2=(K_AP)^*(K_AP)$ 与 $B^2$ 均为迹类，两者之差为非零的 $C^*C$。积分 $K_AP$ 在 Fourier 表示中的核模方得 $W_2=A/(4\pi)$。把物理窗平方核积分乘以 $(A/(2\pi))^2$，得到
+
+$$
+T_2=\frac{A\arctan A-\tfrac12\log(1+A^2)}{2\pi^2},\qquad
+g_2=W_2-T_2=\frac{\log A+1+O(A^{-2})}{2\pi^2}.
+$$
+
+代入 $B^2=X_2-G_2$ 得 $D_2=(g_2/T_2)(\eta_2-\sigma_2)$，其中 $g_2/T_2=(2/\pi)(\log A)/A\,(1+O((\log A)^{-1}))$。[冻结的平方核积分](appendix-h-gaussian-clock-readout.md#thm-ou-gaussian-tail-kernel-square)
+
+$\Pi_{A,\ell}$ 是 $2n+1$ 个二分压缩的复合。每个切分只删去一对互为伴随的块。令 $x,y\ge0$ 为切分两侧到切分点的距离，$\alpha=4/A$，$\epsilon=\pm1$，$\zeta=e^{i\epsilon\pi/4}$。$X_2$ 的相应块核 $[2\pi(\alpha-i\epsilon(x+y))]^{-1}$ 可写为秩一核 $(\zeta/2\pi)e^{-\zeta\alpha t}e^{-\bar\zeta xt}e^{-\bar\zeta yt}$ 对 $t>0$ 的积分。两侧长度各不超过 $2$，所以被积算子的迹范数至多为 $(2\pi)^{-1}e^{-\alpha t/\sqrt2}\min(2,1/(\sqrt2 t))$，积分为 $O(1+\log A)$。用正交压缩的迹范数收缩性逐项累加，再除以 $W_2$，得 $\|(1-\Pi_{A,\ell})\sigma_2\|_1=O_\ell((\log A)^2/A)$。[冻结的有限正交压缩界](#thm-ou-complete-finite-pinching)
+
+令 $b=e^{-n\ell}$。两个取整方式均给出 $n\ell=\log A+O_\ell(1)$ 与 $1/2\le b/a<e^\ell$。从每个端点分别向窗内和窗外量距离 $x\in(0,2)$ 与 $z>0$。越窗核为 $[2\pi(a\pm i(x+z))]^{-1}$。将其在 $b<x<1$ 上换成 $a=0$ 的核，其余置零，合成 $\widetilde C$。在 $x<b$、$x>1$、$b<x<1$ 三段，Hilbert–Schmidt 误差平方（略去因子 $(2\pi)^{-2}$）分别以 $\pi b/(2a)$、$\log 2$、$a^2/(6b^2)$ 为界。第三项来自两倒数之差的模不超过 $a/(x+z)^2$。每侧模型核的模方积分为 $(2\pi)^{-2}\int_b^1 dx/x=n\ell k(0)$。将 Gram 算子之差拆成 $(C-\widetilde C)^*C+\widetilde C^*(C-\widetilde C)$，用 Hilbert–Schmidt 乘积界得
+
+$$
+\|G_2-\widetilde C^*\widetilde C\|_1=O_\ell(\sqrt{\log A}).
+$$
+
+这里可把矩形算子嵌入相应 Hilbert 空间直和的非对角块来应用乘积界。施加 $1-\Pi_{A,\ell}$ 至多使误差加倍，因此尾格和跨侧块也受这个误差控制。[冻结的乘积迹类性](#thm-ou-gaussian-hs-product-class) · [冻结的乘积范数界](#thm-ou-gaussian-hs-product-bound)
+
+取 $x=e^{-s}$、$z=e^{-t}$，酉变换分别带入 Jacobian 平方根 $e^{-s/2}$、$e^{-t/2}$。去掉常相位后，模型越窗核为 $h(t-s)=1/[4\pi\cosh((t-s)/2)]$，其中 $0<s<n\ell$、$t\in\mathbb R$。令 $q=e^w$，则 $h$ 的卷积乘子为 $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$。故 Gram 卷积乘子为 $g(\xi)=1/(4\cosh^2(\pi\xi))$。将 Gram 核变回正半轴上的距离坐标，可直接积分
+
+$$
+\frac{\sqrt{xy}}{4\pi^2}\int_0^\infty\frac{dz}{(x+z)(y+z)}
+=\frac{\sqrt{xy}}{4\pi^2}\frac{\log y-\log x}{y-x}
+=k(s-t),\qquad x=e^{-s},\quad y=e^{-t}.
+$$
+
+对角值由连续延拓得到。两侧输入和两侧窗外输出分别正交，所以模型 Gram 算子是卷积核 $k$ 在 $(0,n\ell)$ 上压缩的两个正交副本，在尾格上为零。每个副本的迹为 $n\ell k(0)$。
+
+记 $I_j=(j\ell,(j+1)\ell)$。$C_m$ 是以 $h(t-x)$ 和 $h(t-y-m\ell)$ 为两向量的秩一算子对 $t$ 的积分。由 $h$ 的指数衰减，每个向量的 $L^2(0,\ell)$ 范数都至多为常数乘以 $e^{-\operatorname{dist}(t,I_j)/2}$，其中 $j$ 为对应格的编号。在两格间隙上，两距离之和等于 $\gamma=(|m|-1)\ell$。从每个相对的格边缘向外走，两距离之和至少按行进距离增长。两端各积分一条指数尾，得到 $\|C_m\|_1\le c(\gamma+6)e^{-\gamma/2}$（$m\ne0$，$c$ 为绝对常数）。$C_0$ 是单格 Gram 算子，故 $C_0\ge0$ 且 $\operatorname{Tr}C_0=\ell k(0)$。于是 $\sum_m(1+|m|)\|C_m\|_1<\infty$，这也给出 $L_\ell$ 的一致迹范数收敛。
+
+一个副本删去对角格后，$(i,j)$ 块为 $C_{j-i}$（$i\ne j$），即 $T_n^{\rm off}=\sum_{m\ne0} S_m\otimes C_m$，其中 $(S_m f)_i=f_{i+m}$，越界则补零。把 $S_m$ 换成按模 $n$ 取下标的循环移位 $V_m$，差算子的非零奇异值有 $\min(n,|m|)$ 个，均为一。因此循环化的迹范数误差至多为 $\sum_{m\ne0}|m|\|C_m\|_1=O_\ell(1)$。有限 Fourier 变换把循环算子分成作用于整格空间的块 $L_\ell(2\pi p/n)$（$0\le p<n$）。范数函数的 Lipschitz 常数至多为 $\sum_m|m|\|C_m\|_1$，所以等距采样的范数和与 $n$ 倍相位平均相差 $O_\ell(1)$。由此 $\|T_n^{\rm off}\|_1=n\ell k(0)d_\ell+O_\ell(1)$。
+
+$C_1$ 的核严格为正，且它是 $L_\ell$ 的第一 Fourier 系数，所以 $d_\ell>0$。令 $F_\theta=C_0+L_\ell(\theta)$。它在完备的扭相 Fourier 基 $\ell^{-1/2}e^{i\omega_j x}$（$\omega_j=(\theta+2\pi j)/\ell$，$j\in\mathbb Z$）上对角化。将第 $m$ 格的积分变量改为 $y+m\ell$，相位 $e^{im\theta}$ 并入平面波，各格铺满实线，故特征值为 $g(\omega_j)>0$。于是 $F_\theta$ 为正且单射。逐项取迹再平均，得到 $\int_0^{2\pi}\operatorname{Tr}F_\theta\,d\theta/(2\pi)=\operatorname{Tr}C_0=\ell k(0)$。若 $J$ 是 $F_\theta-C_0$ 的正谱投影，则
+
+$$
+\|F_\theta-C_0\|_1
+=\operatorname{Tr}F_\theta+\operatorname{Tr}C_0
+ -2\operatorname{Tr}((1-J)F_\theta)-2\operatorname{Tr}(JC_0).
+$$
+
+当 $1-J\ne0$ 时，$F_\theta$ 的正性和单射性保证第一项扣除量严格为正。当 $J=1$ 时，第二项扣除量严格为正。取相位平均得 $d_\ell<2$。两个模型副本合计贡献 $2n\ell k(0)d_\ell$，物理 Gram 扰动与此相差 $O_\ell(\sqrt{\log A})$。由 $2n\ell k(0)=(\log A)/(2\pi^2)+O_\ell(1)$，除以 $g_2$ 得第一式。对 $D_2$，用反三角不等式可知，乘上 $g_2/T_2$ 后参考态的扰动对全迹范数的影响至多为 $O_\ell((\log A)^3/A^2)$，代入迹比即得第二式。
+
+令 $t_\ell=\ell k(0)$。由三角不等式，$\operatorname{Tr}F_\theta+t_\ell-\|F_\theta-C_0\|_1$ 介于零与 $2\min(\operatorname{Tr}F_\theta,t_\ell)$ 之间。取 $\delta=\sqrt{\ell}$，在距 $2\pi\mathbb Z$ 小于 $\delta$ 的相位弧上用 $2t_\ell$ 作界。弧外按 $\omega_j$ 铺开积分，并除以 $t_\ell$，得到
+
+$$
+0\le 2-d_\ell
+\le \frac{2\delta}{\pi}+\frac{1}{\pi k(0)}\int_{|\xi|\ge\delta/\ell}g(\xi)\,d\xi
+\longrightarrow0\qquad(\ell\downarrow0).
+$$
+
+对 $\ell\ge1$，跨格指数界给出 $\sum_{m\ne0}\|C_m\|_1$ 的绝对上界。取 $[\ell-1,\ell]$ 与 $[0,1]$ 的单位指示函数分别测试 $C_1$ 的输出与输入，得到 $\|C_1\|_1\ge\min_{[-2,0]}k>0$。第一 Fourier 系数的范数至多为符号范数的相位平均，故此平均有与 $\ell$ 无关的正下界。除以 $t_\ell$ 即得大间距下的 $\Theta(1/\ell)$。
+:::
+
+这里的系数适用于先取截断极限后的单支协方差、阶数二和指定的等距深度格。冻结声明提供平方核积分、有限正交压缩及 Hilbert–Schmidt 乘积估计。齐次比较、格上的 Fourier 极限和间距界属于书面证明。
