@@ -338,6 +338,27 @@ Set $r=(1-u)/s$. Applying both floors at the same depth and in the same directio
 The full proof is checked by the Lean kernel.
 :::
 
+The fourth-root law also applies when the inner and outer terms share a small total weight. Fix $\alpha>0$, write $\beta=\alpha\varepsilon t(\varepsilon)$ and $\gamma=\alpha\varepsilon(1-t(\varepsilon))$, and assume $0\le t(\varepsilon)\le1$ for all sufficiently small $\varepsilon>0$. The share may vary without a limit. With $s=\varepsilon^{1/4}$, every minimizing depth satisfies $v=1$ and $(1-u)/s\to r_*$. The least directional curvature $L$ still satisfies $(L/\alpha-4)/s\to(40/3)r_*$.
+
+Indeed, on $0<u<v\le1$ the limiting inner term splits exactly:
+
+$$
+\frac1{u^2(v-u)}
+=\frac1{u^2v}+\frac1{uv^2}+\frac1{v^2(v-u)}.
+$$
+
+The equality holds along a short line through each legal depth in every direction, including at $v=1$, because the identity only requires $0<u<v$. The limiting directional Hessians therefore agree for weights $(\alpha,\beta,\gamma)$ and $(\alpha+\beta,0,\beta+\gamma)$. After removing the positive factor $\alpha+\beta$, the effective ratio in [@thm-app-m-nyman-weak-outer-curvature-limit] is $\eta=\varepsilon/(1+\varepsilon t(\varepsilon))$. We have $\eta^{1/4}/s\to1$ and $\varepsilon t(\varepsilon)/s\to0$. If $J(\eta)$ is the least Hessian at effective anchor weight one, then
+
+$$
+\frac{L/\alpha-4}{s}=
+\frac{J(\eta)-4}{\eta^{1/4}}\frac{\eta^{1/4}}{s}
++\frac{\varepsilon t(\varepsilon)}{s}J(\eta).
+$$
+
+The depth limit from the weak outer-weight law is uniform over attaining pairs. If uniformity failed, one could choose an offending minimizing pair at each offending ratio and any minimizing pair elsewhere, contradicting the law for that selection. This permits substitution of $\eta$ even when several values of $\varepsilon$ give the same ratio.
+
+For each fixed original weight triple, the physical small-cap limit is the common least Hessian, by the fixed positive inner-weight result when $\beta>0$ and the weak outer-weight theorem's fixed-weight conclusion when $\beta=0$. The identity concerns the limiting cost. A simultaneous cap-and-weight limit needs an additional estimate for the finite-cap Hessian.
+
 ### Only the anchor reading has uncertainty
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Exact infimum and limiting collision depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
