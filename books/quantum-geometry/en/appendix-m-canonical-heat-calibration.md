@@ -712,74 +712,74 @@ At zero parameter all four local heat denominators remain nonzero; continuity pr
 
 This comparison proves quartic sufficiency for the interval class, without establishing its minimum degree. It does not cover $\alpha=0$, $C_0=0$, shared exact nonzero gauge, correctly positioned moving probes, more probes, multiple times or adaptive acquisition. The following exact-zero-gauge degree-five optimality keeps its original scope: an arbitrarily small fixed gauge interval cannot replace an exact-zero promise.
 
-**Why the arbitrarily-large-offset guarantee needs degree at least five.** Fix the preceding two nominal positions and $y,t>0$, and write the centre as $\ell=X+\mu$. We will prove that two complete heat readings of any real quartic simple/double-origin sources with exact zero gauge can agree at at most $22$ real centres. This exclusion needs neither real-rootedness, a multiplicity cap nor tail budgets, so it retains every original promise. Source coefficients may vary arbitrarily with $X$; this is not merely a bound for one fixed source pair.
+**How much gauge freedom does a quartic collision need?** Fix the preceding two positions and $y,t>0$, with centre $\ell=X+\mu$. For every finite $B_0\ge0$ there are $L,\ell_0$, depending only on $d,y,t,B_0$: if $\ell>\ell_0$, real quartic simple/double-origin sources have nonzero heat denominators and equal full readings at both probes, and their actual canonical gauges $g=a_s,f=a_m$ satisfy $|\ell g|,|\ell f|\le B_0$, then $|\ell f+2|\le L/\ell$. The following complete manual proof also recovers at most $22$ exact-zero-gauge centres, without additional Lean verification. The exclusion needs no real-rootedness, multiplicity cap or tail budgets, so it retains every original promise.
 
-Nonzero constant scaling preserves heat logarithmic derivatives, so make both sources monic. Write the simple source as $z(z^3+Az^2+Bz+C)$, where $C\ne0$; its nonzero inverse-root sum is $-B/C$. Write the double source as $z^2(z^2+Ez+D)$, where $D\ne0$; its inverse-root sum is $-E/D$. Zero gauge makes both sums vanish. Thus every quartic candidate and its actual heat image have the forms
+Nonzero constants preserve heat logarithmic derivatives, so make the sources monic. A simple source $z(z^3+Az^2+B_2z+C)$ and double source $z^2(z^2+E_3z+D)$ have $CD\ne0$ and inverse sums over nonzero roots $-B_2/C,-E_3/D$. The corrected factors introduce $\exp(z\sum1/r)$, so the same polynomials have actual gauges $g=B_2/C,f=E_3/D$ and zero Gaussian coefficient. Thus every candidate has the form
+
+$$
+F_s=z^4+Az^3+gCz^2+Cz,\qquad F_m=z^4+fDz^3+Dz^2,\qquad CD\ne0.
+$$
+
+For $\ell>0$ put $e=\ell^{-2}$, $G=\ell g$, $F=\ell f$, $\alpha=A/\ell$, $\gamma=C/\ell^3$, $\delta=D/\ell^2$, $\vartheta=te$. The finite Gaussian moment formula gives the scaled sources and exact actual heat identities
 
 $$
 \begin{aligned}
-F_s&=z^4+Az^3+Cz,&F_m&=z^4+Dz^2,&CD&\ne0,\\
-p=T_tF_s&=z^4+Az^3+12tz^2+(C+6At)z+12t^2,\\
-q=T_tF_m&=z^4+(D+12t)z^2+2Dt+12t^2.
+P(v)&=v^4+\alpha v^3+G\gamma v^2+\gamma v,&Q(v)&=v^4+F\delta v^3+\delta v^2,\\
+(T_tF_s)(\ell v)/\ell^4&=T_\vartheta P(v),&(T_tF_m)(\ell v)/\ell^4&=T_\vartheta Q(v).
 \end{aligned}
 $$
 
-Here the finite canonical factors introduce exactly $\exp(z\sum_{r\ne0}1/r)$, which is compatible with a nonzero constant normalization of a polynomial precisely when the inverse sum vanishes. All heat integrals and derivatives follow from the finite Gaussian moment formula above. To eliminate the source coefficients, locally define five polynomials:
+Only proof coordinates change; physical time and height remain fixed. Logarithmic derivatives multiply by $\ell$, and nonzero denominators persist. Put $w=v-1$, $h=2(y^2-d^2)$, $k=(d^2+y^2)^2$. Equal upper-half-plane readings and real conjugation make the scaled Wronskian vanish at the four distinct points $w=(\pm d\pm iy)/\ell$, so $B_e(w)=w^4+hew^2+ke^2$ divides it. Let $r_e(H)$ be the ascending four-coefficient remainder column of $H(1+w)$ modulo this monic polynomial, and locally define
 
 $$
 \begin{aligned}
-U&=-z^6-6tz^4-36t^2z^2+72t^3,&V&=2z^5+8tz^3+24t^2z,\\
-W&=-3z^4-12tz^2+12t^2,&J&=z^4+12t^2,&K&=-z^2+2t.
+U&=-v^6-6\vartheta v^4-36\vartheta^2v^2+72\vartheta^3,&V&=2v^5+8\vartheta v^3+24\vartheta^2v,\\
+W&=-3v^4-12\vartheta v^2+12\vartheta^2,&J&=v^4+12\vartheta^2,\\
+K&=-v^2+2\vartheta,&N&=-2v^3.
 \end{aligned}
 $$
 
-Direct differentiation and multiplication, with $a=A/D$ and $b=C/D$, give
+With $\operatorname{Wr}(p,q)=p'q-pq'$, these are respectively the Wronskians of $(T_\vartheta v^3,T_\vartheta v^4)$, $(T_\vartheta v^4,T_\vartheta v^2)$, $(v,T_\vartheta v^4)$, $(T_\vartheta v^3,T_\vartheta v^2)$, $(v,T_\vartheta v^2)$ and $(v,T_\vartheta v^3)$. Direct expansion gives
 
 $$
-p'q-pq'=AU+DV+CW+ADJ+CDK,\qquad
-\frac{p'q-pq'}D=aU+bW+AJ+CK+V.
+\begin{aligned}
+\frac{\operatorname{Wr}(T_\vartheta P,T_\vartheta Q)}\delta
+&=(\alpha/\delta-F)U+(\gamma/\delta)(W-GV)+\alpha J+\gamma(K+FN-GFJ)+V,\\
+M&=[r_e(U),r_e(W-GV),r_e(J),r_e(K+FN-GFJ)],&\Delta&=\det M,\\
+n_j&=\det(M\text{ with column }j\text{ replaced by }-r_e(V)),&
+x&=(\alpha/\delta-F,\gamma/\delta,\alpha,\gamma)^T.
+\end{aligned}
 $$
 
-Put $h=2(y^2-d^2)$ and retain $k=(d^2+y^2)^2$, so $B_*(u)=u^4+hu^2+k$. Equal complete readings and nonzero denominators make the Wronskian vanish at $z=\ell\pm d+iy$; its real coefficients give the two conjugate zeros. The four points are distinct, so $B_*$ divides the translated Wronskian.
+Monic division makes $M,n_j,\Delta$ polynomials in $e,F,G$, independent of the source coefficients $\alpha,\gamma,\delta$. Divisibility gives $Mx=-r_e(V)$; the adjugate identity gives $n=\Delta x$ even when $\Delta=0$. Since $x_3x_2-x_4x_1-Fx_4=0$, every actual collision requires $\overline{\mathcal E}:=n_3n_2-n_4n_1-Fn_4\Delta=0$. No division by $\Delta$ or bound on the varying source coefficients is used.
 
-For a polynomial $v(z)$, let $r(v)$ be the four-coefficient column, in ascending powers, of the remainder of $v(\ell+u)$ modulo $B_*(u)$. Define
-
-$$
-M=[r(U),r(W),r(J),r(K)],\qquad \Delta=\det M,
-\qquad n_j=\det(M\text{ with column }j\text{ replaced by }-r(V)).
-$$
-
-Monic division makes these determinants real polynomials in $\ell,h,k,t$, independent of the source coefficients. Divisibility gives $M(a,b,A,C)^T=-r(V)$. The adjugate identity gives $n=\Delta(a,b,A,C)^T$ even when $\Delta=0$. Since $Ab=Ca$, every actual collision must satisfy
+**The confluent value gives a uniform exclusion.** At $e=0$ we evaluate only a polynomial coefficient limit, without assuming distinct actual probes. Put $R_n=(1,n,\binom n2,\binom n3)^T$. Then
 
 $$
-\mathcal E(\ell):=n_3n_2-n_4n_1=\Delta^2(Ab-Ca)=0.
+M_0=[-R_6,-3R_4-2GR_5,R_4,-R_2-2FR_3-GFR_4],\qquad -r_0(V)=-2R_5.
 $$
 
-**Nonvanishing without expansion.** Write $R_n=r(z^n)$. The leading term in row $j$ is $\binom nj\ell^{n-j}$ for $j=0,1,2,3$; reducing $u^m$ with $m\ge4$ into that row contributes only lower powers of $\ell$. For the distinct nonnegative integers $n_1,\ldots,n_4$ used below, it follows that
+Column two is $-3$ times column three plus $G$ times the replacement column, so $n_1=n_4=0$ and $\Delta=Gn_2$. The binomial-polynomial Vandermonde formula is $\det[R_{n_1},\ldots,R_{n_4}]=\prod_{i<j}(n_j-n_i)/(0!1!2!3!)$. For exponent orders $(6,5,4,2)$, $(6,5,4,3)$, $(6,4,5,2)$, $(6,4,5,3)$ it gives $4,1,-4,-1$. Removing duplicate columns therefore yields
 
 $$
-\det[R_{n_1},R_{n_2},R_{n_3},R_{n_4}]
-=\frac{\prod_{i<j}(n_j-n_i)}{0!1!2!3!}
-\ell^{n_1+n_2+n_3+n_4-6}+\text{lower powers}.
+\begin{aligned}
+n_2(0,F,G)&=-4(F+2),&n_3(0,F,G)&=-12(F+2),&\Delta(0,F,G)&=-4G(F+2),\\
+\overline{\mathcal E}(e,F,G)&=48(F+2)^2+eQ_0(e,F,G).
+\end{aligned}
 $$
 
-The coefficient is the Vandermonde determinant for the four polynomials $\binom nj$, of degrees $j$ and leading coefficients $1/j!$. Column operations using the exact identity $W+3J=12tK+24t^2$ give the following table; brackets show the columns determining the leading term, with any external factor.
+The final identity follows exactly from the value at $e=0$, with $Q_0$ still a polynomial. If $Q_0=\sum q_{ijk}e^iF^jG^k$, take $H=\sum|q_{ijk}|\max(1,B_0)^{j+k}$. On $0\le e\le1$, $|F|,|G|\le B_0$ we have $|Q_0|\le H$. A collision therefore requires $48|F+2|^2\le eH$, proving $|\ell f+2|\le\sqrt{H/48}/\ell$.
 
-| Determinant | Leading columns after cancellation | Degree in $\ell$ | Leading coefficient |
-| --- | --- | --- | --- |
-| $\Delta$ | $24t^2[-R_6,R_0,R_4,-R_2]$ | $6$ | $1536t^2$ |
-| $n_1$ | $24t^2[-2R_5,R_0,R_4,-R_2]$ | $5$ | $960t^2$ |
-| $n_2$ | $[-R_6,-2R_5,R_4,-R_2]$ | $11$ | $-8$ |
-| $n_3$ | $[-R_6,-3R_4,-2R_5,-R_2]$ | $11$ | $-24$ |
-| $n_4$ | $[-R_6,-12tR_2,R_4,-2R_5]$ | $11$ | $96t$ |
+Consequently, if $\ell\alpha(\ell)\to0$, both actual gauges obeying $|a_i|\le\alpha(\ell)$ exclude quartic collisions at sufficiently large centres. More generally, bounded $|\ell a_s|$ and $|\ell a_m|\le\beta<2$ exclude them. The interval construction above attains the reciprocal-centre order with $(\ell a_s,\ell a_m)\to(-3,-2)$, but does not determine the optimal common symmetric half-width constant. Necessary resonance is not sufficient; uncertainty $o(1/\ell)$ around a nonzero or varying nominal gauge does not imply this absolute bound around zero. These are polynomial sources, not a solution of actual $\Xi$ simplicity.
 
-Specifically, the second column of $\Delta,n_1$ reduces to $24t^2R_0$ using columns three and four. For $n_4$, column four has been replaced, so use only column three to reduce column two to $-12tR_2+48t^2R_0$. The formula above gives coefficients $64,20,4,-4,-4$ for exponent orders $(6,0,4,2)$, $(5,0,4,2)$, $(6,5,4,2)$, $(6,4,5,2)$, $(6,2,4,5)$ respectively; multiplying by the displayed factors gives every listed leading term. Lower terms cannot increase the degrees. Therefore $n_3n_2$ has degree $22$ and leading coefficient $192$, whereas $n_4n_1$ has degree at most $16$. Hence
+**All real centres at exact zero gauge.** Separately define $r(H)$ as the four-coefficient column of $\operatorname{rem}(H(\ell+u),u^4+hu^2+k)$ in the original coordinates. Use the six basis polynomials with $\vartheta=t,v=z$, the original matrix $[r(U),r(W-gV),r(J),r(K+fN-gfJ)]$ and the same replacement rule; its eliminant is $\mathcal E(\ell,g,f)=n_3n_2-n_4n_1-fn_4\Delta$. The original Wronskian and adjugate argument hold for every real $\ell$, including zero and singular centres, so collisions require $\mathcal E=0$. For $\ell\ne0$, column scaling exponents are $(6,4,4,2)$, the replacement exponent is $5$, and row $j$ contributes the coordinate factor $\ell^{-j}$ for $j=0,1,2,3$. Thus $\Delta$ scales by $\ell^{10}$ and the four $n_j$ by $\ell^{9},\ell^{11},\ell^{11},\ell^{13}$, giving exactly
 
 $$
-\mathcal E(\ell)=192\ell^{22}+\text{lower powers}\ne0.
+\mathcal E(\ell,g,f)=\ell^{22}\overline{\mathcal E}(\ell^{-2},\ell f,\ell g),\qquad
+\mathcal E(\ell,0,0)=192\ell^{22}+\text{lower powers}\ne0.
 $$
 
-Once acquisition data are fixed, this is one nonzero polynomial with at most $22$ distinct real roots. All quartic collision centres therefore form a finite set and cannot become unbounded as sources vary. No division by $\Delta$ was made, so singular centres are included. Neither sufficiency of the necessary condition $\mathcal E=0$ nor an enumeration of the centres is needed.
+Original-coordinate monic division makes $\mathcal E(\ell,0,0)$ a polynomial. The scaling identity and $\overline{\mathcal E}(e,0,0)=192+O(e)$ give degree exactly $22$ and leading coefficient $192$. For fixed acquisition data it is source-independent and has at most $22$ distinct real roots. Exact-zero-gauge quartic collision centres therefore cannot be unbounded even as sources vary; neither sufficiency of the necessary condition nor an enumeration is needed.
 
 Degrees one through three are excluded directly: degree one cannot contain a double origin; a degree-two simple source must be $z(z-r)$, and a degree-three double-origin source must be $z^2(z-r)$. For finite nonzero $r$, neither inverse-root sum can vanish. Together with the construction above, **five is the minimum same degree for the original universal guarantee**: every prescribed two-probe bank and fixed positive $y,t,C_0$ admits exact-zero-gauge simple/double collisions at arbitrarily large common offsets, retaining cap two, both inverse-square tail bounds and the normalized simple-tail bound. This does not exclude finite-offset quartic examples, require degree five at a single fixed position, or cover unequal source degrees or an additional exponential gauge.
 

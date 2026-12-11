@@ -712,74 +712,74 @@ $$
 
 该比较只证明区间类的四次充分性，未证明其最小次数；不覆盖 $\alpha=0$、$C_0=0$、共同精确非零规范、正确定位的移动探针、更多探针或多时间及自适应采样。下述精确零规范的五次最优性仍保持原义：任意小的固定规范区间，不能替代精确为零的承诺。
 
-**为何任意大位移的保证至少需要五次。** 固定上述两个名义位置及 $y,t>0$，记中心为 $\ell=X+\mu$。我们将证明：精确零规范下，任意四次实多项式单重／二重原点源的两个完整热读数，只可能在至多 $22$ 个实中心相等。此排除甚至无需实根、重数上限或尾预算，故仍覆盖全部原始承诺。它允许源系数随 $X$ 任意变化，并非只控制一对固定源。
+**四次碰撞要求多大的规范？** 固定上述两个位置与 $y,t>0$，中心为 $\ell=X+\mu$。对每个有限 $B_0\ge0$，存在仅依赖 $d,y,t,B_0$ 的 $L,\ell_0$：若 $\ell>\ell_0$，四次实多项式的单重／二重原点源在两个探针具有非零热分母与相等完整读数，且其真实典范规范 $g=a_s,f=a_m$ 满足 $|\ell g|,|\ell f|\le B_0$，则 $|\ell f+2|\le L/\ell$。以下完整手工证明同时恢复精确零规范的至多 $22$ 个中心结论，无新增 Lean 验证；排除无需实根、重数上限或尾预算，故保留所有原始承诺。
 
-非零常数倍不改变热对数导数，故可将源首一化。单重源写为 $z(z^3+Az^2+Bz+C)$，其中 $C\ne0$；其非零逆根和为 $-B/C$。二重源写为 $z^2(z^2+Ez+D)$，其中 $D\ne0$；相应逆根和为 $-E/D$。零规范使两者为零，因此所有四次候选及其真实热像均为
+非零常数不影响热对数导数，可将源首一化。单重源 $z(z^3+Az^2+B_2z+C)$、二重源 $z^2(z^2+E_3z+D)$ 满足 $CD\ne0$，非零逆根和分别为 $-B_2/C,-E_3/D$。修正因子的指数为 $\exp(z\sum1/r)$，故同一多项式的真实规范恰为 $g=B_2/C,f=E_3/D$，高斯系数为零。因此所有候选均为
+
+$$
+F_s=z^4+Az^3+gCz^2+Cz,\qquad F_m=z^4+fDz^3+Dz^2,\qquad CD\ne0.
+$$
+
+对 $\ell>0$，令 $e=\ell^{-2}$、$G=\ell g$、$F=\ell f$、$\alpha=A/\ell$、$\gamma=C/\ell^3$、$\delta=D/\ell^2$、$\vartheta=te$。由有限高斯矩公式，缩放源及其真实热像精确满足
 
 $$
 \begin{aligned}
-F_s&=z^4+Az^3+Cz,&F_m&=z^4+Dz^2,&CD&\ne0,\\
-p=T_tF_s&=z^4+Az^3+12tz^2+(C+6At)z+12t^2,\\
-q=T_tF_m&=z^4+(D+12t)z^2+2Dt+12t^2.
+P(v)&=v^4+\alpha v^3+G\gamma v^2+\gamma v,&Q(v)&=v^4+F\delta v^3+\delta v^2,\\
+(T_tF_s)(\ell v)/\ell^4&=T_\vartheta P(v),&(T_tF_m)(\ell v)/\ell^4&=T_\vartheta Q(v).
 \end{aligned}
 $$
 
-这里精确使用了有限典范因子的指数为 $\exp(z\sum_{r\ne0}1/r)$：它能与多项式的非零常数归一化相容，当且仅当逆根和为零。所有热积分与导数由前述有限高斯矩公式给出。为消去源系数，局部定义以下五个多项式：
+这只改变证明坐标，物理时间与高度未变；对数导数同乘 $\ell$，分母非零性也保留。令 $w=v-1$、$h=2(y^2-d^2)$、$k=(d^2+y^2)^2$。两上半平面读数相等及实系数共轭性使缩放 Wronskian 在四个互异点 $w=(\pm d\pm iy)/\ell$ 消失，故被 $B_e(w)=w^4+hew^2+ke^2$ 整除。记 $r_e(H)$ 为 $H(1+w)$ 模此首一多项式的升幂四维余式列，局部定义
 
 $$
 \begin{aligned}
-U&=-z^6-6tz^4-36t^2z^2+72t^3,&V&=2z^5+8tz^3+24t^2z,\\
-W&=-3z^4-12tz^2+12t^2,&J&=z^4+12t^2,&K&=-z^2+2t.
+U&=-v^6-6\vartheta v^4-36\vartheta^2v^2+72\vartheta^3,&V&=2v^5+8\vartheta v^3+24\vartheta^2v,\\
+W&=-3v^4-12\vartheta v^2+12\vartheta^2,&J&=v^4+12\vartheta^2,\\
+K&=-v^2+2\vartheta,&N&=-2v^3.
 \end{aligned}
 $$
 
-直接微分相乘，并令 $a=A/D$、$b=C/D$，得到
+取 $\operatorname{Wr}(p,q)=p'q-pq'$，这些依次是 $\operatorname{Wr}(T_\vartheta v^3,T_\vartheta v^4)$、$\operatorname{Wr}(T_\vartheta v^4,T_\vartheta v^2)$、$\operatorname{Wr}(v,T_\vartheta v^4)$、$\operatorname{Wr}(T_\vartheta v^3,T_\vartheta v^2)$、$\operatorname{Wr}(v,T_\vartheta v^2)$、$\operatorname{Wr}(v,T_\vartheta v^3)$。直接展开给出
 
 $$
-p'q-pq'=AU+DV+CW+ADJ+CDK,\qquad
-\frac{p'q-pq'}D=aU+bW+AJ+CK+V.
+\begin{aligned}
+\frac{\operatorname{Wr}(T_\vartheta P,T_\vartheta Q)}\delta
+&=(\alpha/\delta-F)U+(\gamma/\delta)(W-GV)+\alpha J+\gamma(K+FN-GFJ)+V,\\
+M&=[r_e(U),r_e(W-GV),r_e(J),r_e(K+FN-GFJ)],&\Delta&=\det M,\\
+n_j&=\det(M\text{ with column }j\text{ replaced by }-r_e(V)),&
+x&=(\alpha/\delta-F,\gamma/\delta,\alpha,\gamma)^T.
+\end{aligned}
 $$
 
-令 $h=2(y^2-d^2)$，并仍取 $k=(d^2+y^2)^2$，于是 $B_*(u)=u^4+hu^2+k$。完整读数相等且分母非零，使 Wronskian 在 $z=\ell\pm d+iy$ 消失；实系数再给出两个共轭零点。四点互异，故 $B_*$ 整除平移后的 Wronskian。
+首一除法使 $M,n_j,\Delta$ 都是 $e,F,G$ 的多项式，与源系数 $\alpha,\gamma,\delta$ 无关。整除关系给出 $Mx=-r_e(V)$；伴随矩阵恒等式即使在 $\Delta=0$ 时也给出 $n=\Delta x$。由 $x_3x_2-x_4x_1-Fx_4=0$，每个实际碰撞必须满足 $\overline{\mathcal E}:=n_3n_2-n_4n_1-Fn_4\Delta=0$。从未除以 $\Delta$，也未约束随中心变化的源系数。
 
-对多项式 $v(z)$，以 $r(v)$ 表示 $v(\ell+u)$ 模 $B_*(u)$ 的余式按升幂排列的四维系数列。定义
-
-$$
-M=[r(U),r(W),r(J),r(K)],\qquad \Delta=\det M,
-\qquad n_j=\det(M\text{ with column }j\text{ replaced by }-r(V)).
-$$
-
-首一除法使这些行列式都是 $\ell,h,k,t$ 的实多项式，与源系数无关。整除关系给出 $M(a,b,A,C)^T=-r(V)$。伴随矩阵恒等式即使在 $\Delta=0$ 时也给出 $n=\Delta(a,b,A,C)^T$。又因 $Ab=Ca$，每个实际碰撞都必须满足
+**合流值给出统一排除。** 在 $e=0$ 仅求多项式系数的极限，不假设真实探针仍互异。令 $R_n=(1,n,\binom n2,\binom n3)^T$，则
 
 $$
-\mathcal E(\ell):=n_3n_2-n_4n_1=\Delta^2(Ab-Ca)=0.
+M_0=[-R_6,-3R_4-2GR_5,R_4,-R_2-2FR_3-GFR_4],\qquad -r_0(V)=-2R_5.
 $$
 
-**无需展开的非零性证明。** 记 $R_n=r(z^n)$。第 $j$ 行的最高次项为 $\binom nj\ell^{n-j}$，其中 $j=0,1,2,3$；将 $u^m$（$m\ge4$）约化到该行只产生更低的 $\ell$ 次数。对以下所用的互异非负整数 $n_1,\ldots,n_4$，因此
+第二列是第三列的 $-3$ 倍加替换列的 $G$ 倍，故 $n_1=n_4=0$、$\Delta=Gn_2$。二项式多项式的 Vandermonde 公式为 $\det[R_{n_1},\ldots,R_{n_4}]=\prod_{i<j}(n_j-n_i)/(0!1!2!3!)$。对指数次序 $(6,5,4,2)$、$(6,5,4,3)$、$(6,4,5,2)$、$(6,4,5,3)$，其值依次为 $4,1,-4,-1$；删去重复列后即得
 
 $$
-\det[R_{n_1},R_{n_2},R_{n_3},R_{n_4}]
-=\frac{\prod_{i<j}(n_j-n_i)}{0!1!2!3!}
-\ell^{n_1+n_2+n_3+n_4-6}+\text{lower powers}.
+\begin{aligned}
+n_2(0,F,G)&=-4(F+2),&n_3(0,F,G)&=-12(F+2),&\Delta(0,F,G)&=-4G(F+2),\\
+\overline{\mathcal E}(e,F,G)&=48(F+2)^2+eQ_0(e,F,G).
+\end{aligned}
 $$
 
-系数是四个多项式 $\binom nj$ 的 Vandermonde 行列式，其次数和首项系数分别为 $j$ 与 $1/j!$。利用精确恒等式 $W+3J=12tK+24t^2$ 作列运算，可得下表；方括号内列出决定首项的列及其外部因子。
+最后一式由多项式在 $e=0$ 的值精确得到，$Q_0$ 仍为多项式。若 $Q_0=\sum q_{ijk}e^iF^jG^k$，令 $H=\sum|q_{ijk}|\max(1,B_0)^{j+k}$。在 $0\le e\le1$、$|F|,|G|\le B_0$ 上 $|Q_0|\le H$，故碰撞必有 $48|F+2|^2\le eH$，即所述 $|\ell f+2|\le\sqrt{H/48}/\ell$。
 
-| 行列式 | 消去后的首项列 | $\ell$ 的次数 | 首项系数 |
-| --- | --- | --- | --- |
-| $\Delta$ | $24t^2[-R_6,R_0,R_4,-R_2]$ | $6$ | $1536t^2$ |
-| $n_1$ | $24t^2[-2R_5,R_0,R_4,-R_2]$ | $5$ | $960t^2$ |
-| $n_2$ | $[-R_6,-2R_5,R_4,-R_2]$ | $11$ | $-8$ |
-| $n_3$ | $[-R_6,-3R_4,-2R_5,-R_2]$ | $11$ | $-24$ |
-| $n_4$ | $[-R_6,-12tR_2,R_4,-2R_5]$ | $11$ | $96t$ |
+因此若 $\ell\alpha(\ell)\to0$，两个真实规范均满足 $|a_i|\le\alpha(\ell)$ 时，充分大中心不存在四次碰撞；更一般地，$|\ell a_s|$ 有界且 $|\ell a_m|\le\beta<2$ 也排除它们。上面的区间构造以 $(\ell a_s,\ell a_m)\to(-3,-2)$ 达到倒数中心的量级，但未确定共同对称半宽的最佳常数。必要共振不是充分条件；围绕非零或随中心变化的名义规范的 $o(1/\ell)$ 不确定度，也不自动给出此处围绕零的绝对界。结论限于多项式源，并未解决真实 $\Xi$ 的单重性。
 
-具体而言，$\Delta,n_1$ 的第二列可用第三、四列消成 $24t^2R_0$；$n_4$ 的第四列已被替换，故只用第三列，将第二列消成 $-12tR_2+48t^2R_0$。上式对指数次序 $(6,0,4,2)$、$(5,0,4,2)$、$(6,5,4,2)$、$(6,4,5,2)$、$(6,2,4,5)$ 给出的系数依次为 $64,20,4,-4,-4$，再乘表中因子即得全部首项。低次项不可能增加次数。因此 $n_3n_2$ 的次数为 $22$、首项系数为 $192$，而 $n_4n_1$ 的次数至多为 $16$，从而
+**精确零规范的所有实中心。** 另在原坐标定义 $r(H)=\operatorname{rem}(H(\ell+u),u^4+hu^2+k)$ 的四维系数列；取六个基多项式中的 $\vartheta=t,v=z$、原矩阵 $[r(U),r(W-gV),r(J),r(K+fN-gfJ)]$ 及同一替换规则，其消元式为 $\mathcal E(\ell,g,f)=n_3n_2-n_4n_1-fn_4\Delta$。原 Wronskian 恒等式与伴随论证对所有实 $\ell$ 都成立，包括零和奇异中心，故碰撞必有 $\mathcal E=0$。对 $\ell\ne0$，列缩放指数为 $(6,4,4,2)$，替换列为 $5$，第 $j$ 行的坐标因子为 $\ell^{-j}$（$j=0,1,2,3$）；于是 $\Delta$ 缩放为 $\ell^{10}$，四个 $n_j$ 分别为 $\ell^{9},\ell^{11},\ell^{11},\ell^{13}$，精确给出
 
 $$
-\mathcal E(\ell)=192\ell^{22}+\text{lower powers}\ne0.
+\mathcal E(\ell,g,f)=\ell^{22}\overline{\mathcal E}(\ell^{-2},\ell f,\ell g),\qquad
+\mathcal E(\ell,0,0)=192\ell^{22}+\text{lower powers}\ne0.
 $$
 
-每次固定采集数据后，这都是同一个非零多项式，至多有 $22$ 个不同实根。故所有四次碰撞中心构成有限集，不能随源变化而无界；证明从未除以 $\Delta$，奇异中心也未漏掉。无需把必要条件 $\mathcal E=0$ 说成充分条件，也无需求出这些中心。
+原坐标首一除法使 $\mathcal E(\ell,0,0)$ 是多项式；缩放恒等式及 $\overline{\mathcal E}(e,0,0)=192+O(e)$ 确定其次数恰为 $22$、首项系数为 $192$。每次固定采集数据后，它与源无关且至多有 $22$ 个不同实根。故即使源随中心任意变化，精确零规范的四次碰撞中心也不能无界；不需要必要条件的充分性或中心枚举。
 
 一至三次也可直接排除：一次容不下二重原点；二次单重源只能为 $z(z-r)$，三次二重源只能为 $z^2(z-r)$，其中有限非零 $r$ 的逆根和均不可能为零。结合上面的五次构造，**五正是原始普遍保证的最小同次数**：每个预定两探针组及固定正 $y,t,C_0$，均可在任意大共同位移获得精确零规范的单重／二重碰撞，同时保留重数至多二、两源的逆平方尾界和单重类的归一化尾界。这不排除有限位移处的四次实例，不声称单个固定位置也至少需要五次，也不覆盖异次源或额外指数规范。
 
