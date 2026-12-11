@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "86d2e2998df3edaa73d7cf44ecb22709c0f46c30",
-  "pinned_at": "2026-12-11T21:28:22Z",
+  "commit": "f4b6904c5c3200bb800b4712ecdd6fbdf17704f0",
+  "pinned_at": "2026-12-11T22:05:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1521,6 +1521,19 @@
       "statement_id": "sha256:ce3b7d6cc3a0d4db2d634108dcb90669f1fe3e1eaa2b18605142b46ade49115b",
       "line": 46,
       "signature": "theorem weightedMoment_add_le_liminf (μ : Measure ℝ) (a b : ℝ → ℝ≥0) (ha : AEMeasurable a μ) (hb : AEMeasurable b μ) (f g : Lp ℂ 2 μ) (gs : ℕ → Lp ℂ 2 μ) (hg : Tendsto gs atTop (𝓝 g)) (γ : ℕ → ℝ) (hγpos : ∀ n, 0 < γ n) (hγ : Tendsto γ atTop (𝓝 0)) : weightedMoment μ (fun x => (a x : ℝ≥0∞)) f + weightedMoment μ (fun x => (b x : ℝ≥0∞)) g ≤ liminf (fun n => weightedMoment μ (fun x => heatWeight (γ n) (a x)) f + weightedMoment μ (fun x => heatWeight (γ n) (b x)) (gs n)) atTop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/PhaseSampling.volume_phase_convergence_eq_zero": {
+      "module": "D5/S3/Analytic/Fourier/PhaseSampling",
+      "name": "D5.S3.Analytic.Fourier.PhaseSampling.volume_phase_convergence_eq_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:bbff5f8e41fe5826f1010885a8fc7a5f35e27eb0a2b0509d8f84ed04901e2900",
+      "line": 61,
+      "signature": "theorem volume_phase_convergence_eq_zero {time : ℕ → ℝ} (hunbounded : ¬ BddAbove (Set.range fun n => |time n|)) : volume {x : ℝ | ∃ c : ℂ, Tendsto (phaseSamples time x) atTop (𝓝 c)} = 0",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
