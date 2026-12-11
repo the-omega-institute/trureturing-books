@@ -172,6 +172,7 @@
           - [谱带读数下的尖锐宽度互反检验](appendix-g-paired-reciprocity-spectral-bands.md)
           - [通过区间空置的无标签间距重建](appendix-g-unlabelled-void-recovery.md)
           - [素数数据间距重建的精度](appendix-g-prime-quantile-precision.md)
+          - [极限素数振幅的有限矩](appendix-g-prime-moment-resolution.md)
         - [带端点处的双宽度恢复](appendix-g-native-width-band-endpoint.md)
         - [偶数个目标在端点处的最优预先声明宽度](appendix-g-native-even-target-endpoint-width.md)
         - [五次根饱和半径处的夹角依赖](appendix-g-native-endpoint-angle-transition.md)

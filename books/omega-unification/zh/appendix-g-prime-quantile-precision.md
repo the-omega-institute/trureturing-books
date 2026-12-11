@@ -979,3 +979,5 @@ $$
 \mu((-\infty,-M])\le C(1+M)^2 e^{-M/2}.
 $$
 对右尾，当 $M$ 足够大时取 $R=M-1$，使 $[M,\infty)^d$ 在 $\delta_R$ 上方。对左尾取 $R=3M$，此时 $\omega=e^{-M/2}$。三角域估计给出 $|R_{z_R}(\delta_R-t)|\le C(1+M+|t|)^2$，再乘 $e^{t/2}$ 积分至 $-M+d$ 即得左尾界。放大常数可覆盖有界的 $M$。因此 Laplace 变换在 $-1/2<\operatorname{Re}s<1/6$ 上解析。任何同矩正测度对 $\cosh(a t)$ 的非负 Taylor 截断项有相同积分，其中 $0<a<1/6$，因而也有相同的有限积分。两者的 Laplace 变换在零点处 Taylor 展开相同，从而在虚轴上相等。由 Fourier 唯一性，测度由其矩确定。
+
+[极限素数振幅的有限矩](appendix-g-prime-moment-resolution.md)
