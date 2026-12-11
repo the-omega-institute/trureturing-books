@@ -378,6 +378,8 @@ $$
 
 十二条实射线的单位代表满足 $\mathbb E x_i^4=1/8$、$\mathbb E x_i^2x_j^2=1/24$（$i\ne j$），含奇数重数的四次单项式均值为零。将四阶矩与输入、输出投影收缩得 $T_R(d)=1/4+\operatorname{tr}(K^d)/12$，因为九维无迹实对称算子恰承载 $K$。对有限样本，以 $3\cdot10^{-9}$ 为每个表值的误差半径，用 128 位区间算术确定全部箱号。由有理门矩阵得到 $\|L\|_F^2=208663/25000000$、$\|R\|_F^2=62521/5000000$、$\|K\|_F^2=341/5000000$。对各块特征多项式作 Sturm 计数即给出所述负根数。
 
+[零点虚部区间](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.observed_table_certified) · [反射后的分箱计数](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.physical_histogram_matches_certificate) · [精确回返差值](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.finite_return_values) · [左边缘负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.left_histogram_negative_count) · [右边缘负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.right_histogram_negative_count) · [关联块负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.joint_histogram_negative_count)
+
 固定 $M$ 时，固定底数兰道公式使 $K/\epsilon$ 中全部混合谐波趋零。两侧边缘上，移除平滑后的极限矩阵均为零对角，对应掩码 $3,5,6$ 的非对角元各为 $b_p(m)/2$，每个值出现两次。代入两个回返差值即得二次尺度及其区间。[源文、分箱与特征值证书](https://github.com/the-omega-institute/trureturing-experiments/blob/4cdc1987326fafd6c74a2d36c32432e095337b64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/paired-ordinate-return-spectrum.md)
 :::
 
