@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "13088309896a0ea7d5e968a7561661054a58fade",
-  "pinned_at": "2026-12-12T18:07:20Z",
+  "commit": "f367e553a84e14e0e2b9cf4476627614933f4e5c",
+  "pinned_at": "2026-12-12T18:35:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2527,6 +2527,19 @@
       "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathSampleLocalization.all_path_near_minimizers_localize": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathSampleLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.AllPathSampleLocalization.all_path_near_minimizers_localize",
+      "kind": "theorem",
+      "statement_id": "sha256:406098f44fa85d384c534fabc953e6d685138ccf36796833750974b89482224f",
+      "line": 346,
+      "signature": "theorem all_path_near_minimizers_localize : let readHessian (input : ℝ × ℝ × ℝ × Sample)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
