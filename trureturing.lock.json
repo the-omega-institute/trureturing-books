@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3838d0d1fd642781d3196a1afb98bc92fcf7b742",
-  "pinned_at": "2026-12-12T15:37:12Z",
+  "commit": "dd58d2b578bab779f53bdb7af5fd49db2a314ada",
+  "pinned_at": "2026-12-12T16:31:49Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28198,6 +28198,19 @@
       "statement_id": "sha256:2f679621d74794c574e26a6dbd58ef6ac0a6d928ea249e0f434c80330d276ab4",
       "line": 397,
       "signature": "theorem continuousKernel_fourier (ξ : ℝ) : 𝓕 (fun w : ℝ => (continuousKernel w : ℂ)) (ξ / (2 * π)) = (carlemanSpectrum ξ : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CarlemanPhaseVariation.carlemanSpectrum_phasePartitionVariation_le": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CarlemanPhaseVariation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.carlemanSpectrum_phasePartitionVariation_le",
+      "kind": "theorem",
+      "statement_id": "sha256:5a32cc82513b67a1e37a343934650cad106965d58fde8a3ecce06dd0fdf02c1f",
+      "line": 161,
+      "signature": "theorem carlemanSpectrum_phasePartitionVariation_le (ell : ℝ) (t : ℕ → ℝ) (n : ℕ) (ht : MonotoneOn t (Set.Iic n)) (hspan : t n ≤ t 0 + 2 * π) : phasePartitionScalarVariation ell t n ≤ ENNReal.ofReal (1 / 2) ∧ ((ell = 0 ∨ t n < t 0 + 2 * π) → phasePartitionScalarVariation ell t n < ENNReal.ofReal (1 / 2))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
