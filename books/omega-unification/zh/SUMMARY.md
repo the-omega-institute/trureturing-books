@@ -210,6 +210,7 @@
       - [完整 RH 谱 Gram 数据与原生实现](appendix-a-native-rh-spectral-realization.md)
         - [RH 四站路径的轴向 Spin 交叉](appendix-a-native-rh-axial-crossover.md)
       - [全局 RH 谱实现与观测](appendix-a-native-rh-global-observables.md)
+      - [平稳前向圆轨道的逼近与实际代价](appendix-a-native-rh-stationary-circle-cost.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [用有限分拆与角速度标定时钟](appendix-g-finite-clock-calibration.md)
       - [六段路径的内部观测](appendix-g-six-segment-interior-observers.md)
