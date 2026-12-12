@@ -1,6 +1,6 @@
 # Positive-clock quintic acquisition radii and centre optimization {#sec-appm-positive-clock-acquisition}
 
-[The zero-time quintic radius and drift transitions](appendix-m-quintic-acquisition.md) separate budget optimization from clock error. Here the original physical experiment is retained while deriving the positive-clock critical radius, its noiseless endpoint and the next correction after optimizing the centre. The [remote-noise and local-classification comparison](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-positive-clock) retains the entry to these results and the explicit operating points.
+[The zero-time quintic radius and drift transitions](appendix-m-quintic-acquisition.md) separate budget optimization from clock error. Here the original physical experiment is retained while deriving the positive-clock critical radius, its noiseless endpoint and the next correction after optimizing the centre. For $0<\kappa<1$, the exact balanced simple envelope is then evaluated, separating compact extrema from an unattained physical supremum. The [remote-noise and local-classification comparison](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-positive-clock) retains the entry to these results and the explicit operating points.
 
 The sharp zero-time boundary does not transfer directly to positive time: heat converts real gauge drift into a position displacement. The following manual derivation retains the original budgets; it is not Lean verification. Fix $y,\kappa>0$ and set
 
@@ -152,7 +152,7 @@ $$
 
 The third line follows from the first-derivative equation at $x_*=O(\epsilon)$, whose derivative remainder is $O(\epsilon^3)$. Moving to the true peak cancels the order-$c$ drift penalty by completing the square. The bound $p_2\le1$ gives the upper peak estimate. For the reverse bound, $v=(1/2,1/2,-1/2,-1/2)$ is feasible for every $\kappa>0$. Slight contraction and perturbation within the sum-zero plane give distinct nonzero coordinates and actual sources retaining every budget, with peak heights approaching this compact value.
 
-**Why optimized peaks select the final clock.** The next coefficient and its clock derivative determine the exact cost of an unknown clock. Everything in this paragraph is uniform on the entire four-dimensional unit ball, $h\in[0,H_*]$ and $9/10\le b\le11/10$. The nonzero denominator gives joint real analyticity on a slightly extended parameter neighbourhood; at $\epsilon=x=0$, we have $F_{xx}=-2$. The implicit function theorem and compactness therefore give one common analytic maximizing centre $x_*(\epsilon,v,h)$. Uniqueness and the parity relation above make $x_*$ odd in $\epsilon$ and the peak $M(c,v,h)=F(\epsilon,x_*;v,h)$ even. After shrinking the common neighbourhood, all needed derivatives of fixed finite order are uniformly bounded, including one $h$ derivative.
+**Why optimized peaks select the final clock.** The next coefficient and its clock derivative determine the exact cost of an unknown clock. Everything in this paragraph is uniform on the entire four-dimensional unit ball, $h\in[0,H_*]$ and $9/10\le b\le11/10$. The nonzero denominator gives joint real analyticity on a slightly extended parameter neighbourhood, including repeated or zero reciprocal coordinates; at $\epsilon=x=0$, we have $F_{xx}=-2$. The implicit function theorem and compactness therefore give one common analytic maximizing centre $x_*(\epsilon,v,h)$. Uniqueness and the parity relation above make $x_*$ odd in $\epsilon$ and the peak $M(c,v,h)=F(\epsilon,x_*;v,h)$ even. After shrinking the common neighbourhood, all needed derivatives of fixed finite order are uniformly bounded, including the mixed derivatives needed for two $v$ derivatives and one $h$ derivative.
 
 Put $p_j=\sum_{i=1}^4v_i^j$. Finite Laurent polynomials give every fourth-order coefficient explicitly:
 
@@ -195,7 +195,7 @@ M(c,v,h)&=1+cp_2+c^2E_h(v)+O(c^3),\\
 \end{aligned}
 $$
 
-One $x$ derivative of the analytic Taylor remainder has order five; one $h$ derivative still has order six. The critical-point equation at $x_*=O(\epsilon)$ first gives $\delta=O(\epsilon^3)$. Substitution then gives $0=-2\delta+2(1+4h^2)p_3\epsilon^3+O(\epsilon^5)$, proving the centre formula. Inserting it into $F$ makes both $\delta^2$ and $\epsilon^3\delta$ of order $O(\epsilon^6)$ and proves the peak expansion. Analytic evenness makes its remainder $O(c^3)$ with one $h$ derivative, justifying the last line; a value-only peak remainder would not suffice. Moving the centre cancels both the order-$c$ drift penalty and all fourth-order $s,p_3$ terms.
+One $x$ derivative of the analytic Taylor remainder has order five; one $h$ derivative still has order six. The critical-point equation at $x_*=O(\epsilon)$ first gives $\delta=O(\epsilon^3)$. Substitution then gives $0=-2\delta+2(1+4h^2)p_3\epsilon^3+O(\epsilon^5)$, proving the centre formula. Inserting it into $F$ makes both $\delta^2$ and $\epsilon^3\delta$ of order $O(\epsilon^6)$ and proves the peak expansion. Analytic evenness writes the peak remainder as $c^3R(c,v,h)$, where the $C^2_v$ norm of $R$ and one $h$ derivative are uniformly bounded. The $h$ derivative justifies the last line; the two $v$ derivatives will support exact optimization below. A value-only remainder would not supply these derivative controls. Moving the centre cancels both the order-$c$ drift penalty and all fourth-order $s,p_3$ terms.
 
 Four real coordinates satisfy the exact sum-of-squares identity
 
@@ -229,6 +229,90 @@ S_u(b)=\max_{0\le h\le H(c)}S(c,h)=S(c,H(c))=S_f(b).
 $$
 
 Four nonorigin roots are essential to the sign argument. For example, the six coordinates $v=(-11,-10,-9,9,10,11)/\sqrt{604}$ have $p_2=1$ but $10p_4-2p_2^2=-13199/45602<0$. The additional degree-seven terms start at $\epsilon^5$ and leave the fourth-order jet unchanged. This example only limits extension of the individual clock-derivative argument to arbitrary degree; it does not determine the degree-seven global envelope.
+
+**The exact balanced envelope below drift cap one.** The preceding asymptotic and clock selection hold for every fixed $\kappa>0$, without classifying the exact reciprocal-vector maximizers. Now impose $0<\kappa<1$. There is $0<\widehat c_\kappa\le1/4$ such that, whenever $0<c<\widehat c_\kappa$, simultaneously for all $9/10\le b\le11/10$ and $0\le h\le H_*$, the complete maximizer set of $M(c,v,h)$ over $U$ consists of the permutations of
+
+$$
+v_0=(1/2,1/2,-1/2,-1/2)
+$$
+
+and the maximizing centre is exactly zero. This budget cutoff depends on fixed $\kappa$; no uniformity as $\kappa\to0$ or $\kappa\to1$ is asserted. The following is still a manual proof.
+
+First exclude competitors far from the balanced vectors. Put $r=p_2$, $q=p_4-r^2/4\ge0$ and $a_h=h/2-1/4$, so $E_h=a_hr^2-(1-10h)q$. Choose $|R|\le B$ and compare any maximizer with the feasible $v_0$. Since $a_h\ge-1/4$ and $1-r^2\le2(1-r)$,
+
+$$
+(c-c^2/2)(1-r)+(1-10h)c^2q\le2Bc^3.
+$$
+
+Both terms are nonnegative, giving $1-r=O(c^2)$ and $q=O(c)$ uniformly. Every limit of maximizers as $c\to0$ therefore has $r=1,q=0$; the sum-of-squares identity forces all four coordinate magnitudes to be $1/2$. Their sums can only be $-2,-1,0,1,2$. The fixed closed drift cap $\kappa<1$ permits only sum zero, hence permutations of $v_0$. Compactness now puts every maximizer in any prescribed collection of neighbourhoods of this finite orbit for sufficiently small budgets, uniformly in clock and the listed radii. Remote global competitors have thus been excluded first.
+
+Choose sufficiently small disjoint neighbourhoods whose closures and radial projections satisfy $|s|<\kappa$, with the projections lying in the corresponding sphere-chart neighbourhoods. The preceding $C^1_v$ expansion and homogeneity give
+
+$$
+v\cdot\nabla_vM=2cp_2+4c^2E_h(v)+O(c^3)>0
+$$
+
+uniformly there, since $p_2$ stays away from zero. If a maximizer had $p_2<1$, a small outward radial displacement would preserve the inactive drift constraint and unit-ball constraint while increasing the peak, a contradiction. Thus every maximizer has exactly $p_2=1$. No arbitrary vector with an active drift constraint has been radially enlarged.
+
+On the unit sphere, $E_h=(10h-1)p_4-2h$. At $v_0$, $\nabla p_4=v_0$ and the ordinary Hessian is $3I$, so the sphere Hessian is $2I$. Consequently
+
+$$
+\begin{aligned}
+\operatorname{Hess}_{\rm sphere}E_h(v_0)&=2(10h-1)I,\\
+v(w)&=\frac{v_0+w}{\sqrt{1+\|w\|^2}},\qquad w\cdot v_0=0.
+\end{aligned}
+$$
+
+The first matrix is uniformly negative definite on the entire clock interval. Continuity gives a fixed convex ball in the second line's coordinates where the Hessian of $E_h\circ v$ is uniformly negative definite. On the sphere the peak's leading nonconstant term is $c^2E_h$, so the $C^2_v$ remainder keeps $M\circ v$ strictly concave for sufficiently small $c$. The same chart construction applies at every permutation.
+
+Exact stationarity must also be proved; an asymptotic critical point does not suffice. Swapping either the first pair or the second pair preserves the peak and fixes $v_0$, so $\nabla M(v_0)=(A,A,B,B)$. Replacing $v$ by $-v$ reflects the centre and preserves the peak. Composing it with exchange of the two pairs fixes $v_0$ and forces $B=-A$. The gradient is therefore exactly parallel to $v_0$, with zero sphere gradient. Strict concavity in the convex chart makes it the unique maximum there. Every global maximizer has already been placed in these neighbourhoods and on the unit sphere, so the complete maximizer set is the stated permutation orbit. No reciprocal-vector correction moving with $c$ has been omitted. The balanced polynomial is odd and its scalar is even in $x$; uniqueness of the maximizing centre makes that centre exactly zero.
+
+This gives a closed peak formula. Finite heat acts directly on the balanced polynomial:
+
+$$
+\begin{aligned}
+P_{\rm bal}(z)&=z(1-cz^2/4)^2,\\
+T_hP_{\rm bal}&=z-\frac c2(z^3+6hz)
++\frac{c^2}{16}(z^5+20hz^3+60h^2z),\\
+D_{\rm bal}&=1+(1/2-3h)c+(1-20h+60h^2)c^2/16,\\
+N_{\rm bal}&=1+(3/2-3h)c+(5-60h+60h^2)c^2/16,\\
+S(c,h)&=N_{\rm bal}/D_{\rm bal}.
+\end{aligned}
+$$
+
+Indeed $T_hP_{\rm bal}(i)=iD_{\rm bal}$ and $(T_hP_{\rm bal})'(i)=N_{\rm bal}$, with $D_{\rm bal}>0$ on the listed clock interval. Exact differentiation gives
+
+$$
+\begin{aligned}
+\partial_hS&=\frac{c^2}{D_{\rm bal}^2}
+\left[\frac12+\frac{3(1-10h)}4c
++\frac{5(1-12h+60h^2)}{32}c^2\right]>0,\\
+S(c,h)&=1+c+(h/2-1/4)c^2
++\frac{1+4h-36h^2}{16}c^3+O(c^4).
+\end{aligned}
+$$
+
+Positivity uses $1-10h>0$ and $1-12h+60h^2=60(h-1/10)^2+2/5>0$. Thus the exact unknown-clock simple supremum is this fraction at the original $h=H(c)$, consistently with the earlier final-clock theorem on its wider domain. The $c^3$ coefficient here belongs to the simple peak, not a new acquisition-radius coefficient. The complete double/simple radius curve has not been evaluated.
+
+Every compact maximizer has two repeated positive and two repeated negative reciprocal coordinates, violating the physical promise of simple nonorigin roots. No actual source therefore attains this supremum. Conversely, for $0<d<1/10$ take
+
+$$
+\begin{aligned}
+v_d&=\frac{(1/2+3d,\ 1/2+d,\ -1/2+d,\ -1/2-5d)}{1+10d},\\
+\sum_i(v_d)_i&=0,&p_2(v_d)&=\frac{1+8d+36d^2}{(1+10d)^2}<1.
+\end{aligned}
+$$
+
+Its coordinates are distinct and nonzero, and it tends to $v_0$. Its drift is zero, strictly less in modulus than positive $\alpha$. The raw reading modulus is at most $1+2\sqrt c\le2+c$, the stripped modulus at most $1+c\le2+c$, and the tail at most $c<1/4$. These are actual exact quintics satisfying every original budget. Continuity of the reading at $x=0$ proves that the physical supremum is precisely $S$ despite nonattainment. The normalized $y$ scaling does not change these checks.
+
+The restriction $\kappa<1$ is sharp for this assertion covering every clock. At $h=0$, put $w=(1/2,1/2,1/2,-1/2)$, with $p_2=1,s=1$. The actual rational reading $F_w(x)=I_{P_w}(x,0)$ of $P_w(z)=z(1-\epsilon z/2)^3(1+\epsilon z/2)$ satisfies
+
+$$
+F_w(0)=\frac{N_{\rm bal}(c,0)}{D_{\rm bal}(c,0)},\qquad
+F_w'(0)=\frac{\epsilon^3}{2(1+c/4)^2}>0.
+$$
+
+A sufficiently small positive centre therefore gives a value strictly above the balanced peak. The vector $w$ is compact-feasible for $\kappa\ge1$. Even at $\kappa=1$, slight contraction followed by perturbation to distinct nonzero coordinates makes the drift strict and the norm less than one, while continuity preserves the strict improvement. All other budgets follow from the same bounds above. The failure is therefore not an artifact of repeated roots or non-strict drift. This excludes extending the balanced-optimizer assertion uniformly to $\kappa\ge1$; it neither classifies maximizers there nor locates a transition at a fixed positive final clock.
 
 **Endpoint localization and the robust threshold.** Let $S_c(b)$ be the maximum scalar over $U$, $|x|\le b$, $0\le h\le H(c)$, and $D_c(b)$ the corresponding minimum over $V_c$. Compactness, continuity and physical density identify these with the physical supremum and infimum. Substituting $x=br$, $|r|\le1$, proves continuity in $b$; $S_c$ is nondecreasing and $D_c$ nonincreasing. The preceding peak calculation gives $S_c(b)=1+c+O(c^2)$ near one, with each maximizing simple centre at $O(\epsilon)$.
 
