@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "30bd31a29f11fa0d00ec7d42af633e6e301703b0",
-  "pinned_at": "2026-12-11T23:22:07Z",
+  "commit": "7ce0b56dbe4a1d320481dca9a85031aece04c65d",
+  "pinned_at": "2026-12-12T00:10:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1417,6 +1417,19 @@
       "statement_id": "sha256:fd0ec629418a156884e39a7bb0275c5cf1bb8e03105c2603d494f6d3416af29a",
       "line": 249,
       "signature": "theorem cauchy_input_projection {n : ℕ} (m : ℕ) {a : ℝ} (ha : 0 < a) (lo hi : ℝ) (cell : Fin n → Set ℝ) (center : Fin n → ℝ) (hmeas : ∀ j, MeasurableSet (cell j)) (hwidth : ∀ j v, v ∈ cell j → |v - center j| ≤ a / 2) (hcover : ∀ᵐ v ∂(volume : Measure ℝ), v ∈ Icc lo hi ↔ ∃ j, v ∈ cell j) (hdisjoint : ∀ᵐ v ∂(volume : Measure ℝ), ∀ j k, v ∈ cell j → v ∈ cell k → j = k) : let U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchySlabGram.cauchy_slab_gram": {
+      "module": "D5/S3/Analytic/Fourier/CauchySlabGram",
+      "name": "D5.S3.Analytic.Fourier.CauchySlabGram.cauchy_slab_gram",
+      "kind": "theorem",
+      "statement_id": "sha256:72c5f3231bb40e20486782847b68c6ed3d68d830dec66c2b225f465c994ceed1",
+      "line": 179,
+      "signature": "theorem cauchy_slab_gram {a ε : ℝ} (ha : 0 < a) (hε' : ε < 1) (lo hi : ℝ) (φ j : ℝ → ℝ) (hj : Measurable j) (hweight : ∀ x, |j x - 1| ≤ ε) (hshift : ∀ x y, |φ x - φ y - (x - y)| ≤ ε * |x - y|) : ∃ (hK : MemLp (slabKernel a lo hi) 2 ((volume : Measure ℝ).prod volume)) (hL : MemLp (deformedKernel a lo hi φ j) 2 ((volume : Measure ℝ).prod volume)), let A",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
