@@ -318,17 +318,17 @@ $$
 
 令锚权为一、两个间距权为零。记 $F_c$ 为归一化代价，$q_c(m)$ 为其在等深点 $(m,m)$ 沿单位反对角方向 $d_-=(1,-1)/\sqrt2$ 的曲率。令 $P(x)=40-76x+53x^2-24x^3$。
 
-::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="固定上限的径向极小值与分离样本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold"}
+::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="固定上限的径向极小值与分离样本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum"}
 对任意实数 $c,m$，若 $m>0$ 且 $cm<1$，则
 
 $$
 q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5},\qquad q_c'(m)=-\frac{P(cm)}{2(1-cm)^2m^6}.
 $$
 
-$P$ 的唯一实根 $\rho$ 位于 $(0.82224,0.82225)$。对每个 $0<c<1$，$q_c$ 在 $0<m\le1$ 上的唯一极小点是 $\min(1,\rho/c)$。若 $c>\rho$，存在 $0<u<v\le1$，使 $F_c$ 在 $(u,v)$ 沿 $d_-$ 的曲率严格小于 $q_c(1)$。取 $c=1/2$，$F_c$ 在 $(1/2,1)$ 沿单位方向 $(-7/25,24/25)$ 的曲率严格小于 $q_{1/2}(3/4)$。
+$P$ 的唯一实根 $\rho$ 位于 $(0.82224,0.82225)$。对每个 $0<c<1$，$q_c$ 在 $0<m\le1$ 上的唯一极小点是 $\min(1,\rho/c)$。若 $c>\rho$，存在 $0<u<v\le1$，使 $F_c$ 在 $(u,v)$ 沿 $d_-$ 的曲率严格小于 $q_c(1)$。取 $c=1/2$，$F_c$ 在 $(1/2,1)$ 沿单位方向 $(-7/25,24/25)$ 的曲率严格小于 $q_{1/2}(3/4)$。 在全部分离深度 $0<u<v\le1$ 和全部欧氏单位方向 $d$ 上，Hessian 的下确界是 $q_c(m_*)$，其中 $m_*=\min(1,\rho/c)$。每个分离样本的单位方向 Hessian 值都严格大于该下确界。
 :::
 
-在等深点沿反对角线求两次导数得到曲率公式，$P$ 的符号决定径向单调性，连续性把内部极小点相对于角点的严格改进传到分离样本。固定均值的例子给出 $1420488/78125<25472/1215$，表明同均值的对角曲率并非所有方向的下界。当 $0<c<1$ 时，[全局下确界定理](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum) 给出所有 $0<u<v\le1$ 与欧氏单位方向上的下确界 $q_c(\min(1,\rho/c))$。任何分离样本的曲率都达不到这个值。
+在等深点沿反对角线求两次导数得到曲率公式，$P$ 的符号决定径向单调性，连续性把内部极小点相对于角点的严格改进传到分离样本。固定均值的例子给出 $1420488/78125<25472/1215$，表明同均值的对角曲率并非所有方向的下界。 为了得到精确下界，在均值与间距的标准正交基底中从 Hessian 减去 $q_c(m_*)I$。由径向下界，正间距处的间距方向对角元严格为正。对行列式消去正分母后，代入非负比值变量，按 $c=\rho$ 分区，并在上限达到阈值的区域内按 $cm=\rho$ 再分区。利用 $P(\rho)=0$ 约化，并用 $\rho$ 的有理端点界核验正性。令 $h\downarrow0$，$(m_*-2h,m_*-h)$ 沿 $d_-$ 的 Hessian 趋于 $q_c(m_*)$，这条路径也适用于 $m_*=1$。定理使用零间距权。从正间距权取极限，还需控制等深点附近的奇异 Hessian。
 
 #### 弱锚权的五次根位移
 

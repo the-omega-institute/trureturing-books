@@ -318,17 +318,17 @@ The full proof is checked by the Lean kernel.
 
 Set the anchor weight to one and both gap weights to zero. Write $F_c$ for the normalized cost and $q_c(m)$ for its curvature at the repeated depth $(m,m)$ in the unit anti-diagonal direction $d_-=(1,-1)/\sqrt2$. Let $P(x)=40-76x+53x^2-24x^3$.
 
-::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="Fixed-cap radial minimum and separated samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold"}
+::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="Fixed-cap radial minimum and separated samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum"}
 For real $c,m$ with $m>0$ and $cm<1$,
 
 $$
 q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5},\qquad q_c'(m)=-\frac{P(cm)}{2(1-cm)^2m^6}.
 $$
 
-The polynomial $P$ has one real root $\rho\in(0.82224,0.82225)$. For each $0<c<1$, the unique minimizer of $q_c$ on $0<m\le1$ is $\min(1,\rho/c)$. If $c>\rho$, some $0<u<v\le1$ has curvature of $F_c$ in direction $d_-$ strictly below $q_c(1)$. At $c=1/2$, the curvature of $F_c$ at $(1/2,1)$ in the unit direction $(-7/25,24/25)$ is strictly below $q_{1/2}(3/4)$.
+The polynomial $P$ has one real root $\rho\in(0.82224,0.82225)$. For each $0<c<1$, the unique minimizer of $q_c$ on $0<m\le1$ is $\min(1,\rho/c)$. If $c>\rho$, some $0<u<v\le1$ has curvature of $F_c$ in direction $d_-$ strictly below $q_c(1)$. At $c=1/2$, the curvature of $F_c$ at $(1/2,1)$ in the unit direction $(-7/25,24/25)$ is strictly below $q_{1/2}(3/4)$. The infimum over all separated depths $0<u<v\le1$ and all Euclidean unit directions $d$ is $q_c(m_*)$, where $m_*=\min(1,\rho/c)$. Every separated sample has Hessian strictly above that value.
 :::
 
-Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature. For $0<c<1$, the [global infimum theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum) gives $q_c(\min(1,\rho/c))$ over all $0<u<v\le1$ and Euclidean unit directions. No separated sample attains that value.
+Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature. For the sharp bound, subtract $q_c(m_*)I$ from the Hessian in the orthonormal mean and gap basis. The radial lower bound gives a strict gap entry at positive separation. For the determinant, clear positive denominators and use nonnegative ratio variables, splitting at $c=\rho$ and, above the cap threshold, at $cm=\rho$. Reducing by $P(\rho)=0$ and bounding $\rho$ with rational endpoints certifies positivity. Along $(m_*-2h,m_*-h)$ in direction $d_-$, the Hessian tends to $q_c(m_*)$ as $h\downarrow0$, including when $m_*=1$. The theorem uses zero gap weights. A limit from positive gap weights also requires control of the singular Hessian near collision.
 
 #### Fifth-root shifts for a weak anchor weight
 
