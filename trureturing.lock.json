@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fbff456e9afd559c24c23f3d91415347b715fb6d",
-  "pinned_at": "2026-12-12T04:57:12Z",
+  "commit": "5f30b2d0afcbcb459aab6b726a611a30e7df5c4a",
+  "pinned_at": "2026-12-12T05:59:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2420,8 +2420,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:c0cc6d3227bfbb25767738bb705e74e396dd9a92fffd2cf3938ed0174e19f2c1",
-      "line": 308,
+      "statement_id": "sha256:16b787ddddceaa1068cd9901b9f3b5eff87f2058c05fb7d803967ee27cbfc2f8",
+      "line": 312,
       "signature": "theorem fixed_cap_anchor_radial_threshold : let direction : ℝ × ℝ",
       "axioms": [
         "Classical.choice",
@@ -27969,6 +27969,19 @@
       "statement_id": "sha256:0e2dbbae6d60c85f60929ffef2785684643d030c4d01badc7ab5bad07f046c4a",
       "line": 270,
       "signature": "theorem exists_unitaryRep_ker_subset {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {U : Set G} (hU : U ∈ 𝓝 (1 : G)) : ∃ (n : ℕ) (ρ : G →ₜ* Matrix.unitaryGroup (Fin n) ℂ), ∀ g, ρ g = 1 → g ∈ U"
+    },
+    "D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation.finiteOffDiagonal_phaseMean_error": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.finiteOffDiagonal_phaseMean_error",
+      "kind": "theorem",
+      "statement_id": "sha256:ac2709eed61a6c76130ca3717cb39aaadb09317281d08c7054bd5057a81e951b",
+      "line": 174,
+      "signature": "theorem finiteOffDiagonal_phaseMean_error : |‖finiteOffDiagonal N ell he‖ - (N : ℝ) * phaseMean ell he| ≤ (1 + Real.pi) * phaseFirstMoment ell he",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.finiteCellSymbol_uniform_Hankel_error": {
       "module": "D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol",
