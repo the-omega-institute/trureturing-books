@@ -231,7 +231,7 @@ $$
 \Pr(M>2)=\frac{2}{\pi}\bigl(H(U)+H(V)\bigr).
 $$
 
-两条弧的中心都按模 $\pi$ 取值。第一条的中心是 $\arg(cp+\varepsilon sJq)-\beta/2$，其中 $J(x,y)=(-y,x)$。当 $\sin\beta\,\det(p,q)\ge0$ 时取 $\varepsilon=-1$，其余情形取 $\varepsilon=1$。交换 $p,q$ 即得第二条弧的中心。空弧对违反集合没有贡献。
+每条非空弧的中心都按模 $\pi$ 取值。第一条的中心是 $\arg(cp+\varepsilon sJq)-\beta/2$，其中 $J(x,y)=(-y,x)$。当 $\sin\beta\,\det(p,q)\ge0$ 时取 $\varepsilon=-1$，其余情形取 $\varepsilon=1$。交换 $p,q$ 即得第二条弧的中心。空弧对违反集合没有贡献。
 
 在 $(Z,X)$ 基下取 $T=\operatorname{diag}(1,1/2)$，固定 $\alpha=\beta=\pi/3$ 时，公式适用于 Alice 的任意朝向。此时 $U=\tfrac34\|p\|^2+\tfrac14\|q\|^2+\tfrac38$，交换 $p,q$ 就得到 $V$。
 :::
@@ -240,13 +240,13 @@ $$
 用 Bob 两支箭头的中间角 $\theta+\beta/2$ 展开关联和。按减号落在哪一行把四个分数分成两组。每组的两个分数都是单一谐波，振幅除以 $2$ 再平方后，行列式项符号相反。两个平方的均值不超过 $1$，所以每组最多有一个分数能越过 $2$。较大的平方分别为 $U,V$，各自对应的余弦绝对值超过阈值的开弧半宽为 $H(U),H(V)$。两组候选分数的和与差都化成两个有界关联的带符号之和再乘 $2$，绝对值至多为 $4$。因此两个候选无法同时严格越过 $2$，弧长可以直接相加。将三组角度代入即得例中的平方值。
 :::
 
-两边张角均为直角时，两个变换后的方向来自 $T$ 的两行一起旋转。它们的平方长度和等于 $\|T\|_{\mathrm F}^2$，行列式绝对值保持为 $|\det T|$。因此 $U=V=\|T\|_{\mathrm F}^2/2+|\det T|=(s_1+s_2)^2/2$，其中 $s_1,s_2$ 为奇异值。这个结果与 Alice 的朝向无关。
+两边张角均为直角时，两个变换后的方向来自 $T$ 的两行一起旋转。它们的平方长度和等于 $\|T\|_{\mathrm F}^2$，行列式绝对值保持为 $|\det T|$。因此 $U=V=\|T\|_{\mathrm F}^2/2+|\det T|=(s_1+s_2)^2/2$，其中 $s_1,s_2$ 为奇异值。两条弧的半宽和总违反比例都与 Alice 的朝向无关。
 
-把 $-\pi/6,0,\pi/3$ 依次代入对角张量的公式，得到 $(U,V)=(19/16,19/16),(79/64,61/64),(13/16,13/16)$，因而分别有两条、一条和零条非空违反弧。这个例子的张量来自 $\cos(\pi/12)|00\rangle+\sin(\pi/12)|11\rangle$。两边张角始终是 $60^\circ$，光是把 Alice 的角平分线由 $Z$ 转向 $X$，就能从两条违反弧降到零条。CHSH 符号组合的互斥性见 Liang 等人的补充材料 §I.2 的式 (23)。[^liang-chsh-exclusive] 固定张角并优化两边朝向的峰值问题见 Hall 与 Cheng 的定理 1。[^hall-cheng-fixed-openings]
+把 $-\pi/6,0,\pi/3$ 依次代入对角张量的公式，得到 $(U,V)=(19/16,19/16),(79/64,61/64),(13/16,13/16)$，因而分别有两条、一条和零条非空违反弧。这个例子的张量来自 $\cos(\pi/12)|00\rangle+\sin(\pi/12)|11\rangle$。两边张角始终是 $60^\circ$，光是把 Alice 的角平分线由 $Z$ 转向 $X$，就能从两条违反弧降到零条。CHSH 符号组合的互斥性见 Liang 等人的补充材料 §I.2 的式 (23)。[^liang-chsh-exclusive] Hall 与 Cheng 的定理 1 在测量无偏、强度和张角固定的条件下，对两边朝向优化峰值。[^hall-cheng-fixed-openings]
 
 [^liang-chsh-exclusive]: Liang, Yeong-Cherng, Nicholas Harrigan, Stephen D. Bartlett, and Terry Rudolph. 2010. “Nonclassical Correlations from Randomly Chosen Local Measurements.” *Physical Review Letters* 104 (5), 050401. [10.1103/PhysRevLett.104.050401](https://doi.org/10.1103/PhysRevLett.104.050401). [作者稿补充材料 §I.2](https://arxiv.org/html/0909.0990v3#S1.SS2).
 
-[^hall-cheng-fixed-openings]: Hall, Michael J. W., and Shuming Cheng. 2022. “Generalising the Horodecki Criterion to Nonprojective Qubit Measurements.” *Journal of Physics A: Mathematical and Theoretical* 55 (4), 045301. [10.1088/1751-8121/ac44ee](https://doi.org/10.1088/1751-8121/ac44ee).
+[^hall-cheng-fixed-openings]: Hall, Michael J. W., and Shuming Cheng. 2022. “Generalising the Horodecki Criterion to Nonprojective Qubit Observables.” *Journal of Physics A: Mathematical and Theoretical* 55 (4), 045301. [10.1088/1751-8121/ac44ee](https://doi.org/10.1088/1751-8121/ac44ee).
 
 ::: {.remark #rem-bell-chsh-literature title="一般经典局域隐变量上界、一般 Tsirelson 定理与无超光速通信边界（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 在将本章的形式化定理与量子基础物理文献对照时，应当严格区分以下三个层面的经典与量子结论：
