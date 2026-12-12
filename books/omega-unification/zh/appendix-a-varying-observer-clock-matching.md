@@ -182,3 +182,281 @@ $$
  \frac L{c_{\rm light}}\sqrt{\zeta^{-2}-1}-S(\zeta)=\frac{r A_0 A_1}{c_{\rm light}}J_\zeta(A_1^{-1})\epsilon^2+O(\epsilon^3)>0.
 $$
 同一空间配准及坐标时差恒等式给出该时程的尖锐最大坐标时差 $\zeta r A_0(A_1-1)\epsilon^2/c_{\rm light}+O(\epsilon^3)$。因此实际双段和三段可同时具有精确带符号末端几何、连续动态观测下标量前缀共轭、公共总法向复位以及适当正变速时程后的公共固有时历史。总坐标时亦相等，中间坐标时历史具有上式明确定量差。这里的固有时亏损公式针对构造的一参数时程。
+
+### 固定共同到达时刻的全局最优固有时长 {#ou-induced-free-observer-optimal-clock}
+
+`ARGUED` 考察前述等长调度问题，给定弧长映射 $f$ 及导数 $q=f'>0$，对每个固定路径其导数有正下界及有限上界。固定公共总坐标历时 $T>L/c_{\rm light}$。记 $z=c_{\rm light}d\tau/du$、$B=\sqrt{z^2+1}$、$A=\sqrt{z^2+q^2}$。在约束 $\int A\,du=\int B\,du=c_{\rm light}T$ 下，最优公共固有时长为 $c_{\rm light}^{-1}\int_0^Lz\,du$ 的最大值。若 $q=1$ 几乎处处成立，常数 $z$ 达到通常恒速界。否则存在唯一正乘子 $\lambda,\mu$，满足 $\lambda+\mu>1$，且唯一最优正 $z(u)$ 逐点由
+$$
+ 1=\frac{\lambda z}{\sqrt{z^2+1}}+\frac{\mu z}{\sqrt{z^2+q(u)^2}}
+$$
+确定，乘子由两个坐标历时积分设定。
+
+证明定义对偶标量
+$$
+ H(\lambda,\mu;q)=\sup_{z\ge0}[z-\lambda\sqrt{z^2+1}-\mu\sqrt{z^2+q^2}],
+ \qquad D=(\lambda+\mu)c_{\rm light}T+\int_0^L H(\lambda,\mu;q(u))du.
+$$
+对和大于一的非负乘子，由严格凹性可得唯一正最大化点，因为零点导数为一，而无穷远极限为 $1-\lambda-\mu<0$。其导数方程为上式，最大化点随 $q>0$ 以及乘子在和大于一的范围内光滑变化。对所有可行时程，$D$ 为 $\int z$ 的上界。在乘子和为一时，连续延拓为 $H=0$，因为令 $z\to\infty$ 可趋近上确界。对有界 $q$，取 $z=(\lambda+\mu-1)^{-1/2}$ 便得负的 $\sqrt{\lambda+\mu-1}$ 阶下界，而上界为零，因此此处一致连续。取 $z=0$ 得 $D\ge(\lambda+\mu)(c_{\rm light}T-L)$，趋于无穷。单路线恒速对偶选取 $\mu=0$ 时可令 $D=\sqrt{(c_{\rm light}T)^2-L^2}<c_{\rm light}T$，故最小值在乘子和严格大于一时达到。
+
+该最小点的包络导数为 $\partial_\lambda D=c_{\rm light}T-\int B$、$\partial_\mu D=c_{\rm light}T-\int A$。若在 $\mu=0$ 处取得最小值，则 $z$ 为常数且 $\int B=c_{\rm light}T$。对均值为一的非恒定 $q$，严格 Jensen 不等式给出 $\int A>c_{\rm light}T$，使 $\mu$ 的右导数为负，与最小性矛盾。若 $\lambda=0$，最大化点正比于 $q$，对称论证给出 $\int B>c_{\rm light}T$。故两乘子均为正，两个约束严格达成等式。逐点达到 $H$ 证明对偶上界与可行目标相等，其对 $z$ 的严格凹性证明最优时程几乎处处唯一。若两组乘子给出同一最优解，则除非两组相同，导数方程相减会给出恒定比 $A/B$。相等积分使该比为一，进而 $q=1$ 几乎处处成立。故非恒定情形的乘子唯一。分段光滑正 $q$ 对应的最优固有时时程亦为正且分段光滑。
+
+若配准仅在初始零角区间之后强制，则该区间上的线性弧长配准本身最优。固定乘子时，$H$ 由 $(z,q)$ 联合凹函数的部分最大化得到，故关于 $q$ 为凹函数。在线性配准的端点保持下，对区间导数 $q$ 平均，由 Jensen 增大 $D$ 中对应贡献。直接用线性零区间配准的最优乘子为任一替代配准求对偶上界，替代配准的对偶目标不超过线性者，且线性者达到等式。由于两个乘子为正，当两个最大化 $z$ 不同时可用对 $z$ 的严格凹性，当它们相同时可用 $-\mu\sqrt{z^2+q^2}$ 在正 $z$ 下关于 $q$ 的严格凹性，从而证明 $H$ 在 $q>0$ 上严格凹。故若达到相同最优值，零区间导数必须几乎处处恒定。若全程线性且 $q=1$，取其最优乘子和的任意正拆分，同样得到此严格性。
+
+先前的显式时程在一个情形下精确最优。若 $q$ 仅有两个正值 $q_-<1<q_+$，则最优 $z$ 在各值的集合上为常数。两个总坐标时相等且 $\int(q-1)=0$，强制 $(A-B)/(q-1)$ 在这两个集合上取得同一值 $\zeta$。由于 $z>0$，其在 $(0,1)$ 内。由 $A^2-B^2=q^2-1$ 得 $A+B=(q+1)/\zeta$，积分给出 $\zeta=L/(c_{\rm light}T)$。这些恰为前述显式时程公式。
+
+对于奇异内禀分支，即使强制非零配准导数连续变化，显式时程仍达到二阶最优。固定 $0<\zeta<1$、$T=L/(c_{\rm light}\zeta)$，并采用最优线性零区间配准。令 $q_*=1/A_1$、$\nu_0=\sqrt{1-\zeta^2}$。选取和为 $1/\nu_0$ 的固定测试乘子，使其逐点导数方程在 $q_*$ 和 $q=1$ 时均由显式时程达到。$q=1$ 时显式 $z$ 满足 $z/B=z/A=\nu_0$。在 $q_*<1$ 时，$B$ 小于 $1/\zeta$，而 $A/q_*$ 大于 $1/\zeta$，所以 $z/B<\nu_0<z/A$，存在唯一具有指定和的正乘子。记为 $\lambda_0,\mu_0$，比较逐点对偶最优值与显式时程
+$$
+ G(q)=H(\lambda_0,\mu_0;q)-[Z(q)-\lambda_0B(q)-\mu_0A(q)]\ge0,
+$$
+其中括号内 $A,B,Z$ 是 $q$ 的显式时程函数。该光滑非负差在 $q=q_*$ 及 $q=1$ 为零，故各根附近由到根的距离平方控制。由定义的上确界对有界非负 $q$ 保持有界且连续延拓至零，故整个有界区间上 $G(q)=O((q-1)^2)$。零区间 $q=q_*+O(\epsilon)$ 且长度为 $O(\epsilon^2)$，差积分为 $O(\epsilon^4)$。中段长度为 $O(\epsilon^3)$，末弧则应用已证 $\int(q-1)^2du=O(\epsilon^3)$。所以 $\int G\,du=O(\epsilon^3)$。显式时程两个精确历时积分已为 $c_{\rm light}T$，故其目标值与该固定对偶上界的差恰为 $\int G\,du$。全局最优值与显式固有时长之差至多为 $O(\epsilon^3)$。
+
+从而即使允许自由初始零区间配准，在全部正时程中固定共同到达时刻的全局最大公共固有时长 $S_{\max}$ 具有尖锐亏损
+$$
+ \boxed{\displaystyle \frac L{c_{\rm light}}\sqrt{\zeta^{-2}-1}-S_{\max}
+ =\frac{r A_0 A_1}{c_{\rm light}}J_\zeta(A_1^{-1})\epsilon^2+O(\epsilon^3).}
+$$
+领先系数严格为正。因此显式构造得到的二阶时钟亏损就是内禀标量角配准自身强制的最优领先亏损。
+
+### 自由固有时长下的全局最优观测角速度尺度 {#ou-induced-free-observer-minimax-rate}
+
+`MODEL / ARGUED` 对实际奇异双段、三段固定公共坐标到达时刻 $T=L/(c_{\rm light}\zeta)$，其中 $0<\zeta<1$。允许正类时变速时程并保持配准固有时历史相同，其公共总固有时长可变化。要求精确全部标量角共轭，并指定固定端点的末端观测旋转。此时按公共固有时计的尖锐最优峰值角速度为
+$$
+ \boxed{\displaystyle \inf\operatorname*{ess\,sup}_\tau|\omega|
+ \sim\frac{\pi}{2(T-L/c_{\rm light})}
+ \sim\frac{\pi c_{\rm light}}{2r B_1(\zeta^{-1}-1)}\epsilon^{-1}.}
+$$
+下确界遍及自由初始零区间配准、观测旋转及所有满足条件的正时程。
+
+下界使用三段中段完成后边界层 $0\le x\le Kb$，其中 $K>0$ 固定。该区间首尾前缀轴夹角趋于 $\arctan K$，而配准双段轴的弧长导数有界，在该区间只变化 $o(1)$。微分 $Rk_2=k_3$ 并积分角速度不等式，得所需观测角变化至少 $\arctan K-o(1)$。三段该区间物理长为 $O(Kb)$。区间外的坐标遍历至少需要 $(L-O(Kb))/c_{\rm light}$，区间内固有时至多为坐标时。故峰值至少为 $(\arctan K-o(1))/(T-L/c_{\rm light}+O(Kb)/c_{\rm light})$。先固定 $K$ 令 $\epsilon\to0$，再令 $K\to\infty$。
+
+为求上界，初始零区间用线性弧长配准，此后用强制标量角映射，记 $u=\ell_3$。从指定末端姿态出发向后解两个轴标架的水平方程，构造连续观测配准，并在初始零区间常值延拓。其每单位弧长角速度记为 $m(u)$，至多为 $|dk_3/du|+|dk_2/du|$。解析边界层估计给出
+$$
+ h_3(x)=\tfrac a4[bE_3-xE_2+O(\epsilon)(b+x)],\qquad
+ h_3'(x)=\tfrac a4[-E_2+O(\epsilon)].
+$$
+由 $|k_3'|=|h_3\times h_3'|/|h_3|^2$ 得其法向角导数一致上界 $(1+O(\epsilon))b/(b^2+x^2)+O(\epsilon)/(b+x)$。余项积分为 $O(\epsilon\log(1/\epsilon))$。其他区间的轴导数及配准双段导数在弧长中有界。上述角变化下界与此可积上界证明 $\int_0^L m\,du\to\pi/2$，变化量集中于缩小的末弧边界层。
+
+固定 $\eta>0$，设 $W=(1+\eta)\pi/[2(T-L/c_{\rm light})]$。在固有时变量 $z=c_{\rm light}d\tau/du$ 中先取暂定时程
+$$
+ z_s(u)=\frac{s c_{\rm light}m(u)}{W}+\epsilon,\qquad 1\le s\le1+2\eta.
+$$
+此后对 $z_s$ 的任一非负增加均保持 $|\omega|\le W$。沿用 $q=f'(u)$、$A=\sqrt{z^2+q^2}$、$B=\sqrt{z^2+1}$。该暂定族的总坐标时差量 $D(s)=\int(A-B)du$ 一致为 $O(\epsilon^3)$。验证时写成 $A-B=(q-1)\rho$，其中 $\rho=(q+1)/(A+B)$ 及 $\int(q-1)=0$。首个零区间中 $q=A_1^{-1}+O(\epsilon)$、$m=0$，减去 $q-1$ 后对 $D$ 的贡献为 $O(\epsilon^4)$。中段长 $O(\epsilon^3)$ 且 $q$ 有界。末段前述导数估计给出 $|q-1|\le C[b^2/(b^2+x^2)+\epsilon]$，角速度估计则给出
+$$
+ z_s\le C\left[\frac{\epsilon b}{b^2+x^2}+\frac{\epsilon^2}{b+x}+\epsilon\right].
+$$
+在 $x\le\epsilon^2$，用 $0<\rho\le1$ 积分上述 $|q-1|$ 界，得到 $O(b+\epsilon^3)$。在 $x\ge\epsilon^2$，$q$ 一致远离零、$|q-1|=O(\epsilon)$，且 $1-\rho\le C z_s^2$。对尾部积分该 $z_s$ 平方上界为 $O(\epsilon^2)$，同样得到 $O(\epsilon^3)$。末弧物理弧长与法向角积分之间的换算因子一致具有正上下界。
+
+精确修正小量 $D(s)$，且只对 $z_s$ 积分增加 $o(\epsilon)$。若 $D(s)<0$，在初始零区间增添非负常幅。该处 $q<1$，故严格连续地增大 $D$。该区间 $q-1$ 的负质量为 $\epsilon^2$ 阶。其基准 $z_s=\epsilon$，由 $\rho$ 的显式分母可知，充分大固定 $M$ 的振幅 $M\sqrt\epsilon$ 使 $D$ 增量至少为任意指定固定倍数的 $\epsilon^3$。若 $D(s)>0$，则在末段 $x\ge\epsilon^{3/2}$ 且 $q>1$ 的子集增加 $z_s$。其正 $q-1$ 质量至少为常数倍 $\epsilon^2$，因为总正负质量相等，初始零区间已提供该阶负质量，而舍去的早期正质量至多为 $O(b+\epsilon^{5/2})=o(\epsilon^2)$。该后段集合中基准 $z_s=O(\sqrt\epsilon)$，增加 $M\sqrt\epsilon$ 使每个正的 $A-B$ 至少减少 $cM^2\epsilon(q-1)$，其中 $c>0$ 固定且尺度充分小。可令减量超出原 $D(s)$。两种符号的修正对振幅均严格单调。由介值定理选择使差为零的唯一振幅，所得幅度随 $s$ 连续，在符号变化处趋于零。新增 $z$ 积分为 $O(\sqrt\epsilon L)=o(\epsilon)$。由强制配准在标记转折之外的解析性，固定尺度的后段修正集合为有限区间之并，所得时程为正且分段光滑。
+
+最后令公共到达时刻具有精确所需数值。对这些平衡时程，其三段坐标历时一致满足
+$$
+ T_3(s)=\frac L{c_{\rm light}}+\frac{s}{W}\int_0^L m(u)du+o(\epsilon).
+$$
+事实上 $\sqrt{1+z^2}-1$ 与 $z$ 的差绝对值至多为 $\min(1,z)$。在末法向角 $\epsilon^{3/2}$ 处分开，此前相关物理长度为 $o(\epsilon)$，此后上述界连同修正给出 $z=O(\sqrt\epsilon)$。其他区间对此差也仅贡献 $o(\epsilon)$。修正后时程的历时积分随 $s$ 连续。因 $\int m\to\pi/2$，充分小正尺度时 $s=1$ 历时小于 $T$，$s=1+2\eta$ 时大于 $T$。由连续性，在保持 $D(s)=0$ 时可达到精确共同到达时刻 $T$。公共固有时参数 $d\tau=z du/c_{\rm light}$ 给出两条路径正亚光速时程，并实现观测角速度界 $W$。任取足够小 $\eta$ 即证尖锐上界。这些时程的公共固有时长相对趋于 $T-L/c_{\rm light}$，其大部分固有时预算分配给观测轴快速变化的边界层。
+
+### 固定坐标及时固有时长的联合尖锐界 {#ou-induced-free-observer-joint-clock-rate}
+
+`MODEL / ARGUED` 在同一实际内禀测地线奇异分支上，现同时指定公共坐标到达时刻 $T=tL/c_{\rm light}$ 与公共固有时长 $S=\sigma L/c_{\rm light}$。固定常数
+$$
+ t>1,\qquad t-1<\sigma<\sqrt{t^2-1},\qquad
+ \alpha_* = \frac{t^2-\sigma^2-1}{2(t-\sigma)}\in(0,t-1).
+$$
+在初始零区间之后使用强制标量角配准，允许正变动亚光速，并指定固定端点的末端观测旋转。充分小正 $\epsilon$ 时可实现精确公共固有时历史及两个指定的总历时。此外按公共固有时计的最优峰值观测角速度为
+$$
+ \boxed{\displaystyle \inf\operatorname*{ess\,sup}_\tau|\omega|
+ \sim\frac{\pi c_{\rm light}}{2\alpha_*L}
+ \sim\frac{\pi c_{\rm light}}{2\alpha_*rB_1}\epsilon^{-1}.}
+$$
+此式给出固定内区间历时范围上的领先权衡。当 $\sigma\downarrow t-1$，$\alpha_*\uparrow t-1$，系数回到前述自由固有时长界。当 $\sigma\uparrow\sqrt{t^2-1}$，$\alpha_*$ 趋于零。
+
+下界使用相同的末段轴变化层 $0\le x\le Kb$，固定 $K$。记其三段物理长度为 $\ell_I=O(Kb)$、分配的固有时为 $a_I$。观测者在该区间内须有至少 $\arctan K-o(1)$ 的累计角变化。区间外坐标时至多为 $T-a_I$。固定历时和长度的类时固有时被积函数的凹性给出
+$$
+ S\le a_I+\sqrt{(T-a_I)^2-((L-\ell_I)/c_{\rm light})^2}.
+$$
+根号内非负，因为区间外坐标时至少为 $(L-\ell_I)/c_{\rm light}$。归一化后，$a_I c_{\rm light}/L$ 的任意子列极限 $\alpha$ 属于 $[0,t-1]$，且满足 $\sigma\le\alpha+\sqrt{(t-\alpha)^2-1}$。后者右侧在此区间严格递减，令之等于 $\sigma$ 可得恰为 $\alpha_*$ 的解。故 $a_I\le(\alpha_*+o(1))L/c_{\rm light}$。以所需轴变化除以分配时间，再令 $K\to\infty$ 即得下界。
+
+构造使用从指定末端姿态向后积分的水平观测配准及线性零区间配准，其三段弧长角变化密度为 $m(u)$ 且 $M=\int m\,du\to\pi/2$。记弧长导数 $p=f'(u)$，故 $\int p\,du=L$。引入 $(t-\alpha_*,\alpha_*)$ 的紧邻域内两个正参数 $\bar t>1,\alpha>0$。基准取前述显式等时时程 $Z(p;1/\bar t)$，具有公共坐标历时 $\bar t L/c_{\rm light}$、一致的固有时长 $\sqrt{\bar t^2-1}L/c_{\rm light}+O(\epsilon^2)$。增加集中密度
+$$
+ w(u)=\alpha L\,m(u)/M,\qquad z=Z(p;1/\bar t)+w.
+$$
+则 $\int w\,du=\alpha L$，此后对 $z$ 的任一非负增加均保持角速度界 $c_{\rm light}M/(\alpha L)$。当 $p\ne1$ 时基准比率 $(A-B)/(p-1)$ 恒为 $1/\bar t$，在 $p=1$ 具有连续解释，这里 $A=\sqrt{z^2+p^2},B=\sqrt{z^2+1}$。增加 $w$ 使总坐标差量 $D=\int(A-B)du$ 一致改变 $O(\epsilon^3\log(1/\epsilon))$。因为在有界非负 $p$ 和参数邻域中 $Z$ 有正上下界，比率 $\rho=(p+1)/(A+B)$ 的变化至多为 $C\min(1,w)$。在末弧早期 $x\le\epsilon^2$，由前述边界导数估计 $\int|p-1|du=O(\epsilon^3)$。在 $x\ge\epsilon^2$，$|p-1|=O(\epsilon)$，且已证 $m$ 界给出此尾部 $\int w du=O(\epsilon^2\log(1/\epsilon))$。中段长度为 $O(\epsilon^3)$，初始零区间 $w=0$。
+
+若 $D<0$ 在原零区间增加一个正振幅，若 $D>0$ 在后段 $x\ge\epsilon^{3/2}$ 且 $p>1$ 的子集增加，以修正 $D$ 为零。如已证明，相应负或正 $p-1$ 质量为 $\epsilon^2$ 阶。在这些支撑上已有 $z$ 一致有正上下界，所以 $-\partial_z\rho$ 有正下界，振幅 $O(\sqrt\epsilon)$ 足以超过 $O(\epsilon^3\log(1/\epsilon))$ 的差量。由严格单调性，令差为零的唯一振幅随两参数连续，在差量为零处亦如此。新增积分为 $o(L)$。所有速度保持正亚光速。
+
+对这些平衡时程，其归一化历时向量 $F_\epsilon=(c_{\rm light}T_3/L,c_{\rm light}S/L)$ 在参数邻域一致收敛至
+$$
+ F_0(\bar t,\alpha)=(\bar t+\alpha,\sqrt{\bar t^2-1}+\alpha).
+$$
+固有时由积分 $z$ 得到。对坐标时，增加 $w$ 造成 $\sqrt{z^2+1}$ 的增量与 $w$ 之差至多 $C\min(1,w)$，由 $m$ 的集中性积分为 $o(L)$，小平衡幅度亦仅贡献 $o(L)$。映射 $F_0$ 将 $(t-\alpha_*,\alpha_*)$ 映至 $(t,\sigma)$，且 $\bar t>1$ 时 Jacobian 非零所以局部可逆。为精确达到两历时，取以 $(t,\sigma)$ 为中心且 $F_0^{-1}$ 在其上定义的充分小闭圆盘。由一致收敛，连续映射
+$$
+ y\longmapsto (t,\sigma)+y-F_\epsilon(F_0^{-1}(y))
+$$
+在小尺度将圆盘映入自身。Brouwer 不动点定理给出恰好达到指定输出的参数对。缩小圆盘可使 $\alpha$ 任意接近 $\alpha_*$，而所构造观测已满足角速度界 $c_{\rm light}M/(\alpha L)$。这证明上界及尖锐内部权衡。
+
+## 四次标量配准时钟差的实际素数高斯分辨 {#ou-induced-scalar-prime-gaussian}
+
+`MODEL / ARGUED` 使用完整双侧素数幂测度 $\sigma_p=\sum_{n\ge2}\Lambda(n)n^{-1/2}(\delta_{\log n}+\delta_{-\log n})$，高斯 $g_v(t)=(2\pi v)^{-1/2}e^{-t^2/(2v)}$，以及 $P_v=\sigma_p*g_v$。带符号时钟律的关联均值为 $F_{\mu,v}(t)=\int P_v(t-s)d\mu(s)$。方差为 $v=h^2$，$h$ 是标准差。下文范数均限于固定紧中心区间或有限标量探针向量。
+
+在内禀奇异分支采用精确标量角配准，三段法向角为 $a=\epsilon^2 A_*$、$b=\epsilon^3 B_*$、末段 $x=\lambda\epsilon$。令 $R(x)=-\log\cos x$ 并固定时钟增益 $\kappa>0$。配准事件的短时钟和剩余带符号时钟系数为
+$$
+ p=\kappa R(a),\quad q=\kappa[R(b)+R(x)],\quad d=\kappa(C_{\rm match}-C),\qquad S_3=Up+Vq,\quad S_2=Up+V(q+d).
+$$
+两路线采用相同联合符号律 $U,V\in\{\pm1\}$，先假设 $\mathbb EV=0$，与 $U$ 的相关性任意。由一致复位差轮廓有
+$$
+ p=P_0\epsilon^4+o(\epsilon^4),\quad q=Q_\lambda\epsilon^2+O(\epsilon^4),\quad d=D_\lambda\epsilon^4+o(\epsilon^4),
+$$
+其中 $P_0=\kappa A_0^2/2$、$Q_\lambda=\kappa\lambda^2/2$、$D_\lambda=2\kappa\delta_0\lambda^2(1-\lambda^2)$，$A_0^2\delta_0=B_0^2/4$。两路线的均值以 $\Delta_{v,t}=\mathbb E[P_v(t-S_2)-P_v(t-S_3)]$ 比较。
+
+对任意固定有限正方差及中心面板，置 $b_j=P_{v_j}''(t_j)$。则在末段一致有
+$$
+ \Delta_j=\kappa^2\delta_0\lambda^4(1-\lambda^2)b_j\epsilon^6+o(\epsilon^6),\qquad \max_{\rm prefix}\|\Delta\|=\frac{4\kappa^2\delta_0}{27}\|b\|\epsilon^6+o(\epsilon^6).
+$$
+若 $b\ne0$，系数为正，领先最优前缀满足 $\lambda=\sqrt{2/3}$。证明中，完整素数幂级数的每个固定阶高斯导数在局部一致收敛，由 $\log n$ 多项式乘 $e^{-(\log n)^2/(2v)+O(\log n)}$ 作比较。依次对 $d$ 及 $S=Up+Vq$ 作 Taylor 展开得
+$$
+ \Delta=d(q+p\mathbb E[UV])P_v''(t)+O(|d|(p+q)^2+d^2).
+$$
+$p$ 项及余项为 $O(\epsilon^8)$，$qd$ 给出所示系数。中段贡献 $o(\epsilon^6)$，初始零区间可用精确复位配准。多项式 $\lambda^4(1-\lambda^2)$ 最大值为 $4/27$。一个固定非零曲率探针为 $t=0,v=1/4$，因为 $P_v''(0)=2\sum_n \Lambda(n)n^{-1/2}g_v(\log n)((\log n)^2-v)/v^2$ 的每个非零项均为正。对于两个候选均值各自每坐标独立半径 $e$ 的加性误差，当且仅当 $e\ge\|\Delta\|_\infty/2$ 时误差盒相交，中点达到首次相交。因此最佳前缀的尖锐半径为 $(2\kappa^2\delta_0/27)\|b\|_\infty\epsilon^6+o(\epsilon^6)$。若 $\mathbb EV\ne0$，一阶差为 $-\mathbb EV\,D_\lambda P_v'(t)\epsilon^4+o(\epsilon^4)$。保留 $V$ 标签亦可在一阶导数非零处给出四阶差。
+
+### 峰值归一化四阶及原始二阶带宽 {#ou-induced-scalar-prime-gaussian-bands}
+
+令 $L_2=\log2$、$w_2=\log2/\sqrt2$、$g=\log(3/2)$、$I=[L_2-g/4,L_2+g/4]$。峰值归一化比较定义 $N_h(t)=\sqrt{2\pi}h\Delta_{h^2,t}/w_2$。在此固定扫描上，对小 $h,\epsilon$，除 $+L_2$ 之外所有带符号素数幂原子均与相关移位中心保持正距离。对每个固定导数阶，其他原子的总归一化贡献由 $O(h^{-K}e^{-c/h^2})$ 控制，其中 $K,c>0$。将高斯指数对半分，一半给出正间隙因子，另一半由 $\Lambda(n)\le\log n$ 和 $\log n$ 中的高斯衰减一致可加。此涵盖完整真实素数幂尾部。
+
+固定 $0<\lambda<1$ 与 $r>0$。若 $h=r\epsilon^4$，记固定联合权重 $w_{uv}=\Pr(U=u,V=v)$，则中心 $L_2+vq+hy$ 给出局部一致的极限
+$$
+ N_h(L_2+vq+hy)\longrightarrow H_v(y)=\sum_{u=\pm1}w_{uv}\left[e^{-(y-uP_0/r-vD_\lambda/r)^2/2}-e^{-(y-uP_0/r)^2/2}\right].
+$$
+由于 $q/h\to\infty$，两个 $V$ 簇分离。高斯尾给出 $\sup_{t\in I}|N_h(t)|\to\max(\|H_+\|_\infty,\|H_-\|_\infty)>0$。每个极限是质量 $1/2$ 的可积正高斯混合与其非零平移之差。若二者相等，则混合周期性与可积性矛盾。固定或收敛联合权重足以得到上述轮廓极限。若 $h/\epsilon^4\to\infty$ 且 $h$ 有上界，则由小 $h$ 的一阶导数界 $\|N_h\|_\infty\le C|d|/h$ 及其他固定宽度的紧域导数估计，归一化差在局部扫描及完整配准前缀上一致趋零。
+
+更窄的归一化窗口也有一致下界。固定内部 $\lambda$，若 $h=o(\epsilon^4)$，则 $d/h\to\infty$、$q\gg p,d$。在正 $V$ 簇中若 $w_{++}\ge1/4$，在其平移后最右中心 $L_2+q+p+d$ 读数，原簇贡献可忽略。否则 $w_{-+}>1/4$，在原最左中心 $L_2+q-p$ 读数，平移簇贡献可忽略。另一符号簇和其余素数幂在这些中心消失。故即使无偏联合权重变化，归一化上确界也至少为 $1/4-o(1)$。由联合权重单纯形及 $h/\epsilon^4$ 在任意紧正区间的紧性，再结合极限混合的非周期性，可知任意固定 $R>0$、$h\le R\epsilon^4$ 的族具有正下界。由此得到标准差 $\epsilon^4$ 阶的尖锐归一化分辨阈值。
+
+对原始绝对均值误差，转折标准差为 $\epsilon^2$ 阶。若 $h=r\epsilon^2$、$r>0$，固定内部 $\lambda$ 并置 $s=Q_\lambda/r$，在 $t=L_2+hy$ 的原始极限为
+$$
+ \Delta_{h^2,L_2+hy}\longrightarrow \frac{w_2}{\sqrt{2\pi}}\frac{D_\lambda}{r^2}J_s(y),\qquad J_s(y)=\tfrac12[(y-s)e^{-(y-s)^2/2}-(y+s)e^{-(y+s)^2/2}].
+$$
+因两个 $V$ 符号具有相等质量，归一化双峰均值对位移参数 $q/h$ 的导数为 $J_s$。$p/h,d/h$ 项趋零，以原始峰因子 $w_2/(\sqrt{2\pi}h)$ 乘此一阶变化即得极限。在 $y=0$ 为严格负值，模为 $w_2D_\lambda Q_\lambda e^{-Q_\lambda^2/(2r^2)}/(\sqrt{2\pi}r^3)$。高斯尾衰减给出 $I$ 上相应上确界极限。
+
+若 $\epsilon^2=o(h)$ 且 $h\to0$，固定宽度中的相同 Taylor 消去适用于归一化素数峰及全部尾部。原始素数二高斯的领先二阶导数最大绝对值为中心处的 $w_2/(\sqrt{2\pi}h^3)$。包括零差端点在内的全部前缀上，缩放余项为一致 $o(\epsilon^6/h^3)$，其他素数幂仅贡献乘以时钟差的指数小导数因子。因此
+$$
+ \max_{\rm prefix}\sup_{t\in I}|\Delta_{h^2,t}|\sim\frac{w_2}{\sqrt{2\pi}}\frac{4\kappa^2\delta_0}{27}\frac{\epsilon^6}{h^3}.
+$$
+当 $h/\epsilon^2\to\infty$ 时趋零。反过来若 $\epsilon^4\ll h\ll\epsilon^2$，两个 $V$ 簇分离且 $p/h,d/h\to0$。在 $t=L_2+q+h$，由中值公式及远负簇可忽略的导数贡献，正簇的归一化差为 $(d/(2h))e^{-1/2}(1+o(1))$。所以原始响应渐近于 $w_2d/(2\sqrt{2\pi e}h^2)$，趋于无穷。若 $h=O(\epsilon^4)$，一致归一化下界也给出原始发散。这些是针对所约定完整高斯均值与各自精确误差定义的双候选分辨结论。在公共终端，带符号时钟系数对每个符号均相等，故所有带宽下的素数高斯均值全部相同。
+
+### 原始零点记录一致噪声下的最优带宽
+
+对完整带符号 RH Poisson 记录 $H(s)=\sum_\gamma m_\gamma e^{i\gamma s}/(\eta^2+\gamma^2)$，在正半轴使用显式公式 $(\eta^2-D^2)H=B-\sigma_+$，其中 $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$、$\sigma_+=\sum_{n\ge2}\Lambda(n)n^{-1/2}\delta_{\log n}$。在 $L=\log 2$ 周围固定光滑窗 $0\le\chi\le1$，在扫描区间的闭邻域等于一，并在时钟足够小时排除相邻移位素数原子。记 $w=\log 2/\sqrt2$、$g_h(v)=\phi(v/h)/h$、$\phi(v)=e^{-v^2/2}/\sqrt{2\pi}$。精确配准的两个时钟为 $S_3=Up+Vq$、$S_2=Up+V(q+d)$，符号 $U,V$ 的联合律任意但满足 $\mathbb EV=0$，且 $p,d=o(q)$，$q,d>0$ 趋于零。允许窗口上一致范数不超过 $\delta_H$ 的对抗性原始记录误差。
+
+单次标量提取对两个假设使用同一背景 $B$：
+$$
+ Y_i(h,t)=\int\chi(s)g_h(t-s)B(s)\,ds
+ -\langle(\eta^2-D^2)\mathbb EH(s-S_i),\chi(s)g_h(t-s)\rangle.
+$$
+其准确标量噪声增益为
+$$
+ n(h,t)=\int\left|\eta^2\chi(s)g_h(t-s)-D_s^2[\chi(s)g_h(t-s)]\right|\,ds.
+$$
+把误差与该核积分，得到整个区间 $[-\delta_H n,\delta_H n]$，核的符号取得端点。因此在有界带宽和扫描区间上对 $|Y_2-Y_3|/(2n)$ 取上确界，就是此类提取的尖锐可区分噪声半径。
+
+当 $h\to0$ 时，在扫描区间一致有 $h^2 n=J(\eta h)+O(e^{-c/h^2})$，其中 $c>0$，
+$$
+ J(a)=\int|1+a^2-z^2|\phi(z)\,dz
+ =a^2(4\Phi(\sqrt{1+a^2})-3)+4\sqrt{1+a^2}\,\phi(\sqrt{1+a^2}).
+$$
+在 $\pm\sqrt{1+a^2}$ 分割 Gaussian 积分并估计窗口导数的 Gaussian 尾项即得。特别是 $h^2n\to4\phi(1)$。带宽远离零时，增益连续且严格为正，因为非零紧支撑测试函数无法满足 $f''=\eta^2 f$。
+
+两记录的差等于 $w\mathbb E[g_h(t-L-S_2)-g_h(t-L-S_3)]$ 加上 $O(d(p+q+d))$ 的光滑背景差。后一界来自对 $d$ 的 Taylor 展开以及 $\mathbb EV=0$ 的抵消。由 $\sup|\phi'|=\phi(1)$，素数对比的绝对值至多 $wdh^{-2}\phi(1)$。带宽远离零时，它为 $O(d(p+q+d))$。在 $h=q,t=L$，Taylor 展开得到对比 $-wdq^{-2}\phi(1)(1+o(1))$，故尖锐原始抗噪半径为
+$$
+ \delta_H^*=\frac{w}{8}d(1+o(1)).
+$$
+若 $h/q$ 有正的有限极限，记 $y=(t-L)/h$、$s=q/h$，则乘以 $h^2$ 并除以 $wd$ 的对比渐近为 $[(y-s)\phi(y-s)-(y+s)\phi(y+s)]/2$。其绝对最大值 $\phi(1)$ 要求两个导数项取得相反极值，即 $(y,s)=(0,1)$。若 $h/q\to0$，分离的两个符号簇各有质量 $1/2$，每个中心至少有一簇以 $h$ 为单位一致远离，半径的上极限至多 $wd/16$。若 $h/q\to\infty$，无偏抵消给出 $o(d)$ 半径。Gaussian 密度界 $|\mathbb Eg_h(t-L-S_2)-\mathbb Eg_h(t-L-S_3)|\le\phi(0)/h$ 还表明 $h=o(d)$ 时半径为 $o(d)$。所以每个渐近最优单次提取均有 $h/q\to1$、$(t-L)/h\to0$。
+
+完整双侧素数 Gaussian 尾项为 $O(h^{-1}e^{-c'/h^2})$，两时钟的尾项对比为 $O(dh^{-3}e^{-c'/h^2})$。证明将 Gaussian 指数分为其他原子的固定间隙与可求和权重 $(1+\log n)^2 n^{-1/2}e^{-(\log n-O(1))^2/4}$。实际配准前缀有 $q\sim\kappa\lambda^2\epsilon^2/2$、$d\sim2\kappa\delta_0\lambda^2(1-\lambda^2)\epsilon^4$，故一致滞后界 $M\sim\kappa\delta_0\epsilon^4/2$ 给出最大原始抗噪半径 $w\kappa\delta_0\epsilon^4/16+o(\epsilon^4)$，在 $\lambda=1/\sqrt2$、$h\asymp\epsilon^2$ 取得。输出的峰值归一化同时按同一因子缩放噪声增益。归一化记录 $F_\eta=(\eta/Z)H$ 则使原始半径乘以 $\eta/Z$。
+
+对保留原权重的有限高度目录，一致零点遗漏误差等于 $E_T=\sum_{|\gamma|>T}m_\gamma/(\eta^2+\gamma^2)$，时钟平均前在零处取等。使用经典零点计数估计进行 Stieltjes 积分得
+$$
+ E_T=\frac{\log(T/(2\pi))+1}{\pi T}+O_\eta(\log T/T^2).
+$$
+在最优带宽下严格充分条件为 $\delta_H+E_T<(w/8-o(1))d$，例如沿该分支留固定原始误差余量时 $T\epsilon^4/\log T\to\infty$。此尾项代价使用一致误差界，确定性有限目录可能具有更精细的抵消。冻结 RH 输入提供显式公式的实际实带符号零点解释。极小极大结论的域是对抗性一致原始误差下的单次标量 Gaussian 提取，联合扫描等其他估计器需要各自的噪声分析。
+
+### 素数尖点的尖锐原始记录判别
+
+在排除其他所有素数幂原子的 $L=\log2$ 固定正邻域，同一显式公式给出
+$$
+ H(s)=\tfrac w2|s-L|+R(s),\qquad R''(s)=\eta^2H(s)-B(s),\qquad w=\frac{\log2}{\sqrt2}.
+$$
+事实上，定义 $H$ 的带符号零点级数由经典零点计数一致收敛并连续，其分布二阶导数为 $\eta^2H-B+w\delta_L$。减去 $w|s-L|/2$ 抵消原子。具有给定连续二阶导数的分布与其二次原函数仅相差仿射函数，故余项有连续二阶导数。在更小的闭窗口及其所有足够小的平移上，$R'$ 均为 Lipschitz 函数。
+
+仍取 $S_3=Up+Vq$、$S_2=Up+V(q+d)$，$\mathbb EV=0$、$q,d>0$、$p,d=o(q)$，记 $H_i(s)=\mathbb EH(s-S_i)$。光滑余项对比在窗口上一致为 $O(d(p+q+d))$。证明对从 $q$ 到 $q+d$ 的位移参数求导，减去为零的 $-\mathbb EV\,R'(s)$，再用 $R'$ 的 Lipschitz 界积分。尖点对比由反三角不等式知绝对值至多 $wd/2$。当 $p<q$，在 $s=L$ 每个符号对均满足 $|Up+V(q+d)|-|Up+Vq|=d$。实际上整个 $|s-L|\le q-p$ 区域都取得同样差值。因此
+$$
+ \|H_2-H_3\|_{L^\infty(\text{窗口})}
+   =\tfrac w2 d+O(d(p+q+d)).
+$$
+两个完整记录的一致误差球（半径 $\delta_H$）相交当且仅当 $2\delta_H\ge\|H_2-H_3\|_\infty$。必要性由三角不等式给出，充分性取两者逐点中值。故尖锐原始记录可区分半径为
+$$
+ \delta_{H,\mathrm{raw}}^*=\tfrac w4 d(1+o(1)).
+$$
+在 $L$ 作一次原始取值即可渐近达到该半径，对联合符号律一致成立。它是显式公式微分信号单次 Gaussian 提取最优值 $wd/8$ 的两倍。微分提取的导数噪声增益造成此常数差异，而原始零点记录直接保留了尖点。
+
+使用实际配准前缀的一致滞后 $M\sim\kappa\delta_0\epsilon^4/2$ 以及所有前缀相同的无偏平移余项估计，对前缀优化的尖锐窗口原始记录抗噪半径为 $w\kappa\delta_0\epsilon^4/8+o(\epsilon^4)$，在 $\lambda=1/\sqrt2$ 渐近取得。这里假设共同绝对谱坐标 $L$ 已标定。原权重有限目录与测量误差在此中心给出充分条件 $\delta_H+E_T<(w/4-o(1))d$，其中 $E_T$ 是前述零点遗漏界。该原始判别可直接在中心取值，无需显式公式微分和 Gaussian 带宽选择。冻结 RH 输入仍提供指定的实际实带符号零点解释。乘以 $\eta/Z$ 归一化时半径也乘以 $\eta/Z$。
+
+## 有限高度四次相位分辨与补偿素数共振 {#ou-induced-scalar-prime-resonance}
+
+`ARGUED` 设精确标量配准的完整带符号复位差绝对值域为 $[0,M]$，其中 $M=(\kappa\delta_0/2)\epsilon^4+o(\epsilon^4)$。对非空有限高度截止，按重数计数正零点高度，定义 $K_T(u)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma u)$、$\mu_j=N(T)^{-1}\sum\gamma^j$、$D_T(M)=\max_{0\le u\le M}(1-K_T(u))$ 及 $Z=TM$。当 $Z\le\pi$ 时最大值在 $u=M$，因为每一余弦项在该区间递减。精确有限高度界为
+$$
+ \frac{\mu_2M^2}{2}-\frac{\mu_4M^4}{24}\le D_T(M)\le\frac{\mu_2M^2}{2},\qquad
+ \left|D_T(M)-\frac{\mu_2M^2}{2}+\frac{\mu_4M^4}{24}\right|\le\frac{\mu_6M^6}{720}.
+$$
+由精确余弦半角恒等式，当 $Z\le\pi$ 还有 $D_T(M)\ge(\mu_2M^2/2)\operatorname{sinc}^2(Z/2)$。对任意 $M$，令 $b_T=\sup_{0\le x\le1}|N(Tx)/N(T)-x|$ 与 $H(Z)=1-\min_{0\le z\le Z}\operatorname{sinc}z$。Stieltjes 分部积分给出
+$$
+ K_T(z/T)-\operatorname{sinc}z=z\int_0^1\sin(zx)[N(Tx)/N(T)-x]dx.
+$$
+因此 $|D_T(M)-H(Z)|\le b_T\int_0^Z|\sin z|dz\le b_T\min(Z^2/2,Z)$。特别是 $Z\le\pi$ 时，$|D_T(M)-Z^2/6|\le b_T Z^2/2+Z^4/120$。更精确地，由 Riemann–von Mangoldt 估计，在 $[0,1]$ 上一致有 $N(Tx)/N(T)-x=(T/(2\pi N(T)))x\log x+O(T^{-1})$，故 $b_T=T/(2\pi eN(T))+O(T^{-1})$。代入 Stieltjes 积分给出小 $Z$ 的第一相对计数修正 $D_T(M)=(1-\operatorname{sinc}Z)+(T/(2\pi N(T)))Z^2/9+O(Z^4/\log T+Z^2/T)$，系数由 $\int_0^1x^2\log x\,dx=-1/9$ 得到。固定高度的领先系数 $\mu_2/2$ 精确。一经认证的有限 $M$ 范围可直接代入这些不等式。分支渐近确定相应四次尺度。
+
+### 素数二载波与有限算术比较 {#ou-induced-scalar-prime-carrier}
+
+记 $\ell=\log2$、$u_0=\log(9/8)$、$j(z)=\int_0^1e^{izt}dt$，并对 $|u|\le u_0$、$T\ge2$ 置 $x=2e^u$。最接近 $x$ 的素数幂唯一为二。使用冻结临界线定理 [@thm-ou-ch03-imported-rh] 及 [附录 C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) 的一致移动底数 Landau 不等式。定义补偿零点载波
+$$
+ R_T(u)=-\frac{2\pi\sqrt{x}}{\ell T}\sum_{0<\gamma\le T}e^{i\gamma\log x}.
+$$
+将所述 Landau 不等式乘以 $-2\pi/(\ell T)$，在该区间一致得到
+$$
+ |R_T(u)-j(Tu)|\le E_T,\qquad E_T=\frac{2\pi10^6}{\ell T}\left[\frac94\log^2(27T/4)+2\log(2T)\right].
+$$
+这里 $16/9\le x\le9/4$ 且 $1/\log x<2$。带符号的增益不可缺少。对任一固定符号 $V$，当 $M\le u_0$，实载波亏损 $\Re R_T(0)-\min_{0\le s\le M}\Re R_T(Vs)$ 与 $H(TM)$ 的差至多为 $2E_T$。因此它在同一 $T\epsilon^4$ 极限尺度分辨四次时钟差。
+
+算术素数侧读数使用绝对收敛的 Dirichlet 级数
+$$
+ P_T(u)=\frac4\ell\sum_{n\ge2}\frac{\Lambda(n)}{n^2}j(T\log(x/n))
+ =\frac4{\ell T}\int_0^T e^{it\log x}\left[-\frac{\zeta'}{\zeta}(2+it)\right]dt.
+$$
+等式来自绝对收敛。$n=2$ 项即 $j(Tu)$，对 $n\ge3$ 有 $|\log(x/n)|\ge\log(4/3)>1/4$。由 $|j(Tv)|\le2/(T|v|)$、$|\Re j(Tv)|\le1/(T|v|)$ 及 $\sum_{n\ge3}\Lambda(n)/n^2\le(\log2+1)/2$，得 $|P_T(u)-j(Tu)|<40/T$、$|\Re P_T(u)-\operatorname{sinc}(Tu)|<20/T$。对整数 $Y\ge3$，以 $\log t/t^2$ 积分可得 $Y$ 以上的复范数尾部至多为 $32(\log Y+1)/(\ell T Y)$。这些算术界无条件成立。前述临界线比较给出 $|R_T-P_T|\le E_T+40/T$。
+
+对称实素数读数保持相对二次信号。对 $|z|\le T/8$ 置
+$$
+ L_P(z)=\Re P_T(0)-\tfrac12[\Re P_T(z/T)+\Re P_T(-z/T)].
+$$
+对 $n\ge3$、$|w|\le T/8$，$|T\log(2/n)+w|\ge T/8$。在 $\operatorname{sinc}''(s)=-\int_0^1t^2\cos(st)dt$ 中分部积分得 $|\operatorname{sinc}''(s)|\le2/|s|$。非共振权重之和小于五，所以对称二阶差给出 $|L_P(z)-(1-\operatorname{sinc}z)|<40z^2/T$。该差在 $Y$ 以上截断至多产生 $32z^2(\log Y+1)/(\ell TY)$ 的误差。奇虚部读数 $I_P(z)=[\Im P_T(z/T)-\Im P_T(-z/T)]/2$ 有类似线性误差界 $|I_P(z)-(1-\cos z)/z|<80|z|/T$，尾部界为 $64|z|(\log Y+1)/(\ell TY)$，因为 $|(\Im j)'(s)|=|\int_0^1t\cos(st)dt|\le2/|s|$。两极限函数均连续延拓至零，奇函数保留带符号时钟差。
+
+### 实际零点载波的相对小信号界 {#ou-induced-scalar-prime-carrier-relative}
+
+仅利用所述一致 Landau 估计及有限频率支撑，也能得到零点侧的相对界。固定正 $Z_0$ 并令 $F(z)=R_T(z/T)-j(z)$。当 $|z|\le Z_0+1$ 时直接微分得
+$$
+ |F^{(k)}(z)|\le C_{k,T}=\frac{2\pi\sqrt2N(T)}{\ell T}e^{(Z_0+1)/(2T)}(1+1/(2T))^k+\frac1{k+1},
+$$
+其中使用 $R_T(z/T)=-(2\pi\sqrt2/(\ell T))e^{z/(2T)}\sum e^{i\gamma\ell}e^{i\gamma z/T}$ 及 $j$ 的积分式。因此固定阶 $C_{k,T}=O(\log T)$。充分大 $T$ 时 $Z_0+1\le T u_0$，在此区间 $|F|\le E_T$。采用 $0<h\le1$ 的中心差分及 Taylor 积分余项，得在 $|z|\le Z_0$
+$$
+ |F''(z)|\le4E_T/h^2+C_{4,T}h^2/12,
+ \qquad |F'(z)|\le E_T/h+C_{3,T}h^2/6.
+$$
+分别取 $h=(48E_T/C_{4,T})^{1/4}$、$h=(3E_T/C_{3,T})^{1/3}$，充分大 $T$ 时均不超过一。对对称实部及反对称虚部补偿零点读数
+$$
+ L_R(z)=\Re R_T(0)-\tfrac12[\Re R_T(z/T)+\Re R_T(-z/T)],\qquad
+ I_R(z)=\tfrac12[\Im R_T(z/T)-\Im R_T(-z/T)],
+$$
+得到相对误差界
+$$
+ \left|L_R(z)-(1-\operatorname{sinc}z)\right|\le z^2\sqrt{E_TC_{4,T}/3},\qquad
+ \left|I_R(z)-\frac{1-\cos z}{z}\right|\le\frac{3^{2/3}}2|z|E_T^{2/3}C_{3,T}^{1/3}.
+$$
+右侧 $z^2$ 及 $|z|$ 的系数分别以 $O(T^{-1/2}\log^{3/2}T)$ 和 $O(T^{-2/3}\log^{5/3}T)$ 趋零。故即使 $TM\to0$，偶载波亏损也有尖锐相对律 $L_R(TM)\sim (TM)^2/6$，且奇载波 $I_R(\pm TM)\sim\pm TM/2$。符号信息由相干虚部正交分量提供。
+
+对操作误差，未放大的零点载波 $m_T(u)=N(T)^{-1}\sum e^{i\gamma\log x}$ 满足 $R_T(u)=-m_T(u)/G_T(u)$，其中 $G_T(u)=\ell T/(2\pi\sqrt{x}N(T))\sim\ell/(\sqrt2\log T)$ 当 $u\to0$。原始复读数误差 $\eta$ 对补偿值的贡献至多为 $\eta/G_T(u)$。当 $TM$ 趋零，对称实部相对信号需要原始精度 $o((TM)^2/\log T)$，奇信号需要 $o(TM/\log T)$。固定正 $TM$ 时，其原始精度尺度为 $1/\log T$。这些模型使用从带符号复位至载波位移的校准映射，奇读数还使用相位敏感接收器。全零点表按重数计数，移动底数估计明确使用冻结 RH 输入。

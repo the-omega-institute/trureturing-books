@@ -414,6 +414,7 @@
     - [正核 Nyman 误差的完整逆夹逼](appendix-m-nyman-positive-kernel-certificates.md)
   - [Nyman 重数权重的恢复与取样](appendix-m-nyman-multiplicity-sampling.md)
     - [三点加权取样的最优深度与成本](appendix-m-nyman-weighted-sampling.md)
+    - [固定深度上限下弱间距权重的尖锐曲率渐近](appendix-m-nyman-fixed-cap-weak-gap.md)
   - [有限射流与全局单重性的边界](appendix-m-finite-jets-and-simplicity.md)
 - [附录 N 算术消元的资源账本：精确回路不等于稀疏算法](appendix-n.md)
 - [附录 O 禁 $1^K$ 编码器、帕里平稳律与三元拟阵组合证明](appendix-o.md)
@@ -444,3 +445,4 @@
   - [P.2 物理记录轮廓与保真度极小输入](ch38-s01-s02-physical-profiles.md)
   - [P.3 带符号 Fourier 记录与地址解引用](ch38-s01-s03-signed-fourier-records.md)
 - [附录 Q 标记 ADM 辐射约束与临界量子动力学](appendix-q.md)
+- [附录 R 乘积平坦 Gram 矩阵的轨道距离与保留矩](appendix-r.md)

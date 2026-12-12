@@ -1,4 +1,693 @@
-# Coherent Lifts of the Native Gate Quotient
+# Coherent Lifts, Signed Joint-Reference Separation, and Ambient Report Errors {#coherent-lifts-of-the-native-gate-quotient}
+
+How far apart can the signed totals be when their endpoints are projected jointly with a known reference? For the native probe $v=(2,4,8,20)$, the unique optimal reference squared norm is $14$ and the minimum angle is $\arccos(235/249)$. Uniform decoding from closed ambient angular-error balls requires strictly less than half that angle. The proof passes from the native guards to three exact group families, their extremal correlations, and projective metric balls.
+
+`ARGUED` This is a self-contained written argument under [Appendix B.2, Tier 3](appendix-b.md#sec-ou-appb-epistemic-ledger). Start with the [native alphabet, generation, guards, and partial maps](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-main). We give the exact group families and original guards, then the joint model, all-pairs angle, coordinate resources, and ambient error theorem. The later 36-class quotient, 144-class tensor compensation, and coherent purification-control results retain their own carriers, objectives, and added controls; they are independent of the block-model proof.
+
+## The exact signed carrier and its three families {#ou-signed-joint-reference-carrier}
+
+Write
+
+$$
+A_8=\left\{a_{pqs}=\frac{1+pi+qj+sk}{2}:p,q,s\in\{\pm1\}\right\},
+\qquad L(a,b)x=axb^{-1},
+$$
+
+in the Hamilton algebra with basis $e_0=1,e_1=i,e_2=j,e_3=k$,
+relations $i^2=j^2=k^2=ijk=-1$, and $N(x)=\sum_{j=0}^3x_j^2$.
+For arbitrary unit factors use $L(U,V)x=UxV^{-1}$. Put
+
+$$
+Q_8=\{\pm1,\pm i,\pm j,\pm k\},\quad
+u=a_{+++},\quad T=Q_8\cup Q_8u\cup Q_8u^2,
+$$
+
+and let $c(qu^m)=m\pmod 3$ for $q\in Q_8$ and $m=0,1,2$. The relations
+$u^3=-1$, $ui=ju$, $uj=ku$, and $uk=iu$ show directly that $T$ is a
+24-element group with kernel $Q_8$ for $c$. The pair kernel of
+$L(U,V)$ is $\{(1,1),(-1,-1)\}$: evaluate at $1$ to get $U=V$, then
+commutation with $i,j$ forces a unit scalar. Thus
+
+$$
+B_T=\{L(U,V):U,V\in T\},\qquad |B_T|=288,
+$$
+
+and $\delta(L(U,V))=c(U)-c(V)$ is a well-defined surjection onto
+$\mathbb Z/3\mathbb Z$. Write $B_{\rm diag}=\ker\delta$.
+The [native generation proof](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-groups)
+uses $u a_{+--}^{-1}=k$ and its cyclic substitutions to generate $Q_8$
+by same-grade ratios; unrestricted ratios also give $u^2$ and hence $u$.
+Taking pair ratios on each side and the actual pair $(u,u)$ generates every
+equal-grade pair, and all pairs generate $T\times T$. Inverse factors remain
+in $A_8$. Thus these are actual signed totals and equal-grade totals have
+words legal on every integer input, as proved with the original guards there.
+
+The original guard is still the one checked at every chronological prefix:
+$L(a,b)x$ is allowed only when the four coordinates of
+$(2a)x\overline{(2b)}$ are divisible by $4$. The column $j$ of an element of
+$B_T$ is $Ue_jV^{-1}$. If $\delta=0$ it is a signed coordinate unit; if
+$\delta\ne0$ every matrix entry is $\pm1/2$. Therefore, for an original
+integer input,
+
+$$
+L(U,V)x\in\mathbb Z^4
+\quad\Longleftrightarrow\quad
+\delta(L(U,V))=0\ \text{or}\ N(x)\equiv0\pmod2.
+$$
+
+Norm preservation follows from $N(xy)=N(x)N(y)$. This is the complete guard criterion: in the half-entry case every row
+numerator has the same parity as $\sum x_j$, which equals $N(x)$ modulo $2$.
+It is independent of a reference coordinate and of a reported noisy vector.
+
+Let $E$ be the set of matrices
+
+$$
+(Bx)_i=s_i x_{p(i)},\qquad p\in A_4,\qquad s_i\in\{\pm1\},\quad\prod_i s_i=+1.
+$$
+
+The group $A_4$ here means the even permutations of four coordinate positions.
+The symbol $E$ in this section denotes a matrix group, distinct from the native
+page's reachable set $E(x)$. It has $12\cdot8=96$ elements. We prove both containments
+$B_{\mathrm{diag}}=E$. An equal-grade pair is
+$(qu^m,q'u^m)$, hence its operator is $L(q,q')C^m$ with
+$C=L(u,u)$ and $C(x_0,x_1,x_2,x_3)=(x_0,x_3,x_1,x_2)$. The four maps
+
+$$
+\begin{aligned}
+L(i,1)x&=(-x_1,x_0,-x_3,x_2),&
+L(j,1)x&=(-x_2,x_3,x_0,-x_1),\\
+L(1,i)x&=(x_1,-x_0,-x_3,x_2),&
+L(1,j)x&=(x_2,x_3,-x_0,-x_1)
+\end{aligned}
+$$
+
+and $C$ all have even underlying permutation and an even number of minus
+signs. They generate the equal-grade group, proving $B_{\mathrm{diag}}\subseteq
+E$. Conversely, $L(i,i)=\operatorname{diag}(1,1,-1,-1)$,
+$L(j,j)=\operatorname{diag}(1,-1,1,-1)$, and $-I$ span all eight even-sign
+diagonals: their sign vectors $(0,0,1,1),(0,1,0,1),(1,1,1,1)$ are independent
+over $\mathbb F_2$. The underlying permutations of $L(i,1)$ and $L(j,1)$ generate the
+four-element group $V_4$ consisting of the identity and three double transpositions;
+$C$ cycles its three nonidentity elements and is a three-cycle, so neither
+$C$ nor $C^2$ belongs to $V_4$. Thus
+the twelve distinct permutations $V_4C^m$ ($m=0,1,2$) are closed and even,
+hence exhaust $A_4$. The available diagonals
+correct their signs. Hence $E\subseteq B_{\mathrm{diag}}$ as well. Odd
+underlying permutations and the other determinant-one signed permutations are
+not silently included.
+
+Set $F=L(u,1)$, so $\delta(F)=1$. The exact family decomposition is
+
+$$
+B_T=E\;\dot\cup\;EF\;\dot\cup\;EF^{-1},
+$$
+
+For $s=\delta(M)\in\{0,1,-1\}$, set $B=MF^{-s}$; then
+$\delta(B)=0$ and $M=BF^s$. Conversely every such product has that grade,
+so the families are disjoint and each has $96$ elements. For the fixed original probe
+
+$$
+v=(2,4,8,20),\qquad N(v)=484,
+$$
+
+we have
+
+$$
+Fv=(-15,9,-3,13),\qquad F^{-1}v=(17,-5,11,7).
+$$
+
+For clarity, the exact matrix of $F$ is
+
+$$
+F=\frac12\begin{pmatrix}
+1&-1&-1&-1\\1&1&-1&1\\1&1&1&-1\\1&-1&1&1
+\end{pmatrix},\qquad F^{-1}=F^{\mathsf T}.
+$$
+
+The three families therefore have absolute-value sets
+$\{2,4,8,20\}$, $\{3,9,13,15\}$, and $\{5,7,11,17\}$. Each has four
+distinct nonzero coordinates, so an element of $E$ fixing one of these vectors
+is the identity, and families cannot collide. The orbit has all $288$ distinct
+points. The exact orbit is $Ev\;\dot\cup\;E(-15,9,-3,13)\;\dot\cup\;E(17,-5,11,7)$.
+Since $N(v)$ is even and the norm is preserved, the guard criterion
+also proves by induction that every original prefix of every finite actual word
+is legal at $v$.
+
+Retain $X=\mathbb Z^4$, its even-norm sublattice $D$, and $A_0=X,A_1=D$.
+Write $\langle g\rangle=\{g,-g\}$ and $\mathcal P=B_T/\{I,-I\}$.
+For a chronological word, $g_W=M_n\cdots M_1$ and
+$e_W=\bigvee_t[\delta(M_t)\ne0]$; the native [partial-map classification](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-partial-maps)
+proves its domain is exactly $A_{e_W}$. Below $v=\xi$, and
+$C=L(u,u)$, $D_2=L(u,a_{+--})$, $D_3=L(u,a_{-+-})$
+are the native full-domain witness letters.
+
+## The joint-reference model, exact inverses, and centre-pair comparison {#ou-signed-joint-reference-model}
+
+An isolated ray forgets sign because the whole vector may change sign together. Projecting it jointly with an unchanged reference fixes that common ratio.
+Explicitly add an integer $k\ge1$, a fixed known nonzero vector $\mathbf r\in\mathbb R^k$ in the same calibrated frame and Euclidean metric, and the action of the **signed** group $B_T$
+
+$$
+A(g)=\operatorname{diag}(g,I_k),\qquad (x,\mathbf r)\longmapsto(gx,\mathbf r).
+$$
+
+A joint unoriented ray identifies the entire nonzero vector under **one common** nonzero real multiplier; rational constructions use rational coordinates and exact rational representatives.
+At an original integer input $x$, execute every original four-coordinate prefix guard and reply $\bot$ on failure; only on legal inputs is the exact joint report $[(gx,\mathbf r)]$ supplied.
+Joint preparation, reference retention, the block action, and joint readout are the added conditions here.
+
+Block multiplication and transposition give directly
+
+$$
+\begin{aligned}
+A(g)A(h)&=A(gh),& A(I)&=I,\\
+A(g)^{-1}&=A(g^{-1}),& A(g)^{\mathsf T}A(g)&=I.
+\end{aligned}
+$$
+
+The extended chronological total is $A(M_n)\cdots A(M_1)=A(g_W)$, with the reference unchanged. Equality of linear blocks forces $g=h$, proving linear faithfulness.
+If two actions agree on the entire ambient projective space, then for every $x\in\mathbb R^4$ we have $[(gx,\mathbf r)]=[(hx,\mathbf r)]$.
+A nonzero reference component forces the ratio to be $1$, so all $gx=hx$ and $g=h$. The ambient projective action is faithful as well.
+
+Specifically, if a report representative is $(b,t)=\lambda(y,\mathbf r)$, choose any known nonzero $r_j$. Then
+
+$$
+t_j\ne0,\qquad y=\frac{r_j}{t_j}b,\qquad
+t=\frac{t_j}{r_j}\mathbf r.
+$$
+
+The last equality checks that all reference components share the same ratio; other reference coordinates may be zero.
+Every positive or negative nonzero $\lambda$ cancels, with no square root. Thus $y\mapsto[(y,\mathbf r)]$ is injective and recovers all four signed coordinates relative to the known reference.
+
+On the block action's fixed-reference slice, the algebraic probe map $g\mapsto[(gx,\mathbf r)]$ has equal values exactly when $gx=hx$, equivalently when $h^{-1}g$ fixes $x$.
+Hence this map recovers every $g\in B_T$ if and only if
+
+$$
+\operatorname{Stab}_{B_T}(x)=\{I\}.
+$$
+
+For necessity compare a nonidentity stabilizer element with $I$; sufficiency follows from the condition on $h^{-1}g$.
+Supplying these values in execution also requires the original word to be legal there; the probe $\xi$ below meets this for every word.
+Nonzero is insufficient: $C=L(u,u)\ne I$ fixes input $2$. Every nonzero $x$ does separate the algebraic joint values for $g,-g$: equality would force $gx=-gx=0$, contradicting invertibility of $g$.
+
+This representation does not factor through the old quotient $\mathcal P$: $g,-g$ have the same old class but different actions at a nonzero probe.
+Also $A(g)=\lambda A(-g)$ would force $\lambda=1$ from the identity reference block and then a contradiction.
+It is an added representation of the signed group, not a section selecting its actual lifts from the quotient; the [group and monoid nonsplitting obstructions](appendix-a-native-integer-guard-orbits.md#ou-integer-central-lifts) remain.
+
+The distinction occurs for original actual words. The [opposite-length result](appendix-a-native-integer-guard-orbits.md#ou-integer-word-lengths) gives $U_2=(C,C),V_2=(D_2,D_3)$, legal on all $X$, with totals $C^2,-C^2$.
+Appending the same copies of $C$ gives opposite words at every common length $n\ge2$.
+All original-input old ray, zero, and undefined replies and domain marks agree, whereas joint reports differ at every nonzero input.
+Even supplying their common length, tables, calibration, and reference number cannot make old endpoint data produce both correct new reports.
+
+Deterministic adaptive old queries obey the same obstruction: equal earlier replies force the same next input, stopping decision, and answer, inductively.
+Projectivizing $[gx]$ and $[\mathbf r]$ separately, or appending a reference number after sign loss, preserves this collision and supplies no joint vector at one common scale.
+Physically providing joint preparation, action, and readout is a separate implementation condition.
+
+For a free probe with a rational balanced reference, retain the original seed $s=(2,4,8,16)$ and its [complete decoder](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-observer), and additionally put
+
+$$
+\xi=(2,4,8,20)=2\xi_*,\qquad \xi_*=(1,2,4,10),
+\qquad N(\xi)=4+16+64+400=484=22^2.
+$$
+
+The [uniform guard](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-prefixes) enables every actual letter at $\xi$ because its norm is even. Norm preservation and induction make every prefix of every finite word, including the empty word, legal at the original scale.
+Reference $22$ does not enter the native guard. Write $y=g\xi$, $M=(M_{ij})_{0\le i,j\le3}$; the following row rules recover all sixteen coefficients.
+
+For $g\in B_{\mathrm{diag}}$, the matrix is a signed permutation. The distinct reply magnitudes $2,4,8,20$ occur once each.
+In row $i$, $|y_i|=\xi_j$ locates the unique nonzero column $j$; set $M_{ij}=\operatorname{sgn}(y_i)$ and the other three entries to zero. All four reply coordinates are even.
+
+For $g\notin B_{\mathrm{diag}}$, write $M_{ij}=\epsilon_{ij}/2$. Then
+
+$$
+y_i=\epsilon_{i0}+2\epsilon_{i1}+4\epsilon_{i2}+10\epsilon_{i3},
+\qquad \epsilon_{ij}\in\{\pm1\}.
+$$
+
+Each $y_i$ is odd. Since $10>1+2+4=7$, it is nonzero and $\epsilon_{i3}=\operatorname{sgn}(y_i)$. Removing that term, put
+
+$$
+\begin{aligned}
+d_i&=y_i-10\operatorname{sgn}(y_i),& n_i&=(d_i+7)/2\in\{0,\ldots,7\},\\
+b_{ij}&=\left\lfloor\frac{n_i}{2^j}\right\rfloor
+-2\left\lfloor\frac{n_i}{2^{j+1}}\right\rfloor&& (j=0,1,2),\\
+M_{ij}&=(2b_{ij}-1)/2&& (j=0,1,2),\\
+M_{i3}&=\operatorname{sgn}(y_i)/2.
+\end{aligned}
+$$
+
+Correctness and uniqueness follow from $d_i=2(b_{i0}+2b_{i1}+4b_{i2})-7$: the unique three binary digits of $n_i$ recover the first three signs, while weight $10$ already fixes the fourth.
+Parity of $y_0$ separates the matrix shapes, excluding collisions between them. Every row coefficient is determined, so $g\mapsto g\xi$ is injective on all $288$ totals and $\xi$ has trivial stabilizer.
+This uses the actual $B_T$ promise, frame, metric, and exact reports; it is not a decoder for arbitrary orthogonal matrices.
+
+From any representative $(b,t)$ of $[(g\xi,22)]$, first take $y=22b/t$ and then decode the rows.
+[Actual attainment](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-partial-maps) and injectivity give exactly $288$ joint probe rays. The old probe rays satisfy
+
+$$
+[g\xi]=[h\xi]\quad\Longleftrightarrow\quad g=\pm h,
+$$
+
+since common positive squared norm $484$ forces ratio $\pm1$, followed by the signed inverse; the converse is immediate. Thus there are exactly $144$ old rays.
+An old-ray inverse can multiply a representative $b=qg\xi$ by $\sqrt{484/N(b)}=1/|q|$ and decode $\pm g\xi$; the exact rational report guarantees a rational square root.
+
+The two center-pair vectors satisfy
+
+$$
+(g\xi,22)\cdot(-g\xi,22)=-484+484=0,\qquad
+\|(\pm g\xi,22)\|^2=968>0.
+$$
+
+Every center pair is therefore orthogonal as vectors and unoriented rays. This is the centre-pair conclusion; the all-pairs optimum is proved below. No minimum probe height is asserted.
+
+The general angle explains reference balancing. Let the two **squared lengths** be $N=\|x\|^2>0$ and $H=\|\mathbf r\|^2>0$.
+Isometry gives center-pair dot product $H-N$ and both squared lengths $H+N$. The smaller unoriented angle is
+
+$$
+\theta=\arccos\frac{|H-N|}{H+N}
+=2\arctan\sqrt{\frac{\min(N,H)}{\max(N,H)}}.
+$$
+
+For the second form put $t=\sqrt{\min(N,H)/\max(N,H)}\in(0,1]$ and use $\cos(2\arctan t)=(1-t^2)/(1+t^2)$.
+Positive $N,H$ give $|H-N|<H+N$, so $0<\theta\le\pi/2$, with equality if and only if $H=N$; conversely, balance attains zero dot product.
+If exactly one squared length is zero, the two existing rays coincide and the angle is zero; if both vanish, no ray exists.
+
+For fixed $N>0$, the cosine ratio tends to $1$ as $H\to0^+$. As $H\to\infty$, divide numerator and denominator by $H$ for the same limit $1$.
+Continuity of $\arccos$ at $1$ gives $\theta\to0$ at both ends. Thus no uniform positive angular lower bound exists without restricting the reference ratio.
+These limits give no additional equality cases at positive $N,H$.
+
+In this fixed-reference block family one real coordinate $\pm\sqrt N$ attains orthogonality.
+A rational scalar does so if and only if $N$ is a rational square, since the exact condition is $r_1^2=N$; for $\xi$, take $\pm22$.
+With no reference coordinate, $[gx]=[-gx]$, so central distinction within this family requires at least one nonzero reference coordinate.
+
+For the retained original seed $s$, $N(s)=340$ is not a rational square.
+If reduced $a/b$ satisfied $a^2=340b^2$, then $5\mid a$; writing $a=5c$ gives $5c^2=68b^2$, hence $5\mid b$, a contradiction. However,
+
+$$
+18^2+4^2=340,
+\qquad (gs,18,4)\cdot(-gs,18,4)=0.
+$$
+
+A representative $(b,t_1,t_2)$ gives $gs=18b/t_1=4b/t_2$, with both denominators nonzero under the report promise.
+Thus **at this fixed seed in this rational fixed-reference block family**, orthogonality needs exactly two reference coordinates, total dimension six.
+Central distinction alone already needs only one nonzero rational scalar, total dimension five.
+This gives no global representation-dimension or physical-resource result, or two-squares statement for arbitrary positive rationals.
+
+One rational reference at norm $340$ still has unattained angular supremum $\pi/2$. For positive integers $\ell$, put
+
+$$
+q_\ell=\frac{\lfloor\ell\sqrt{340}\rfloor}{\ell}.
+$$
+
+It is eventually positive. The proved irrationality gives $0<\sqrt{340}-q_\ell<1/\ell$.
+Multiplication by $\sqrt{340}+q_\ell<2\sqrt{340}$ gives $0<340-q_\ell^2<2\sqrt{340}/\ell$.
+Since $340+q_\ell^2\ge340$, the cosine ratio tends to zero. Continuity of $\arccos$ at zero makes the angle tend to $\pi/2$.
+No rational scalar attains equality; $(18,4)$ attains it exactly.
+
+Scale distinguishes a report representative from an actual preparation. For a separately chosen original integer input $m\xi$, with known signed nonzero integer $m$, squared norm $484m^2$ is even and every word remains legal.
+With reference $22$ fixed, normalization gives $mg\xi$; divide by known $m$ after observation, including negative $m$.
+Here $N=484m^2,H=484$, so the center pair is orthogonal exactly when $|m|=1$.
+Preparing both parts as $(m\xi,22m)$ instead makes every output a common nonzero multiple of $(g\xi,22)$, preserving its joint ray and orthogonality.
+
+More generally, for real $m$, $m\xi\in\mathbb Z^4$ if and only if $2m=a\in\mathbb Z$, since the first coordinate of $\xi_*$ is $1$.
+Input $a\xi_*$ has squared norm $121a^2$. It permits every finite actual word if and only if $a$ is even, equivalently $m$ is integer.
+For even $a$ use the uniform guard inductively; for odd $a$ the first $G=L(u,\bar u)$ already fails. Explicitly,
+
+$$
+N(\xi_*)=121,\qquad
+G\xi_*=\frac{(-17,-11,-7,5)}2.
+$$
+
+To check with $u=(1,1,1,1)/2$, first compute $u\xi_*=(-15,9,-3,13)/2$, then multiply by $u$ on the right.
+Thus the original word $G^3$, despite total $I$, fails at its first guard. At $a=0$ the zero input is legal but represents no nonzero ray.
+A known multiplier permits offline division only of an **actually legal** reply. The original odd-norm-$85$ failure at $s/2$ remains.
+Reference coordinates, gcd reduction, final integrality, and offline normalization cannot repair an original four-coordinate guard.
+
+The zero cases are distinct. At $x=0,\mathbf r\ne0$, every word is legal and gives the same nonzero joint ray $[(0,\mathbf r)]$, recognizing native zero but no total.
+At $x\ne0,\mathbf r=0$, the old $[gx]$ loses the central sign. This zero-reference-slice degeneracy does not affect ambient faithfulness for $k\ge1$ on other rays.
+If both parts vanish, use a separate zero report because no ray exists. The symbol $\bot$ always reports an original prefix failure and differs from these defined cases.
+
+Return to a fixed nonzero reference. Joint reports and [signed partial evaluations](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-observer) convert pointwise in both directions: recover $gx$ using the reference component, or form the joint ray of $gx$ with the known reference.
+Both preserve $\bot$, and recovered coordinates recognize native zero. The all-input invariant is exactly $(g,e)$, still $384$ partial maps; the old invariant remains $(\langle g\rangle,e)$ with $192$ classes.
+Different marks differ at $1$. With equal marks, common legal inputs $2e_j$ recover every column, so equality is exactly $g=h$.
+
+One reply at $\xi$ has $288$ total values: the $96$ fibers over $B_{\mathrm{diag}}$ each admit two marks, and the other $192$ admit one.
+The empty word and $G^3$ give the same $I$ endpoint with different domains, so the mark remains independent. A second query at $1$ splits exactly the double fibers.
+The [signed two-reply lower bound](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-observer) also transfers: an even-norm first input makes $\mathrm{id}_X,\mathrm{id}_D$ collide; an odd-norm first input gives $\bot$ for $\mathrm{id}_D,(-I)|_D$, whose joint replies differ at $2$.
+A deterministic first query is chosen before any reply, so the worst case is still exactly two.
+
+Fix the old class $a=\langle g\rangle$, free probe, reference, calibration, and section $\eta$.
+The joint endpoint and relative central bit determine one another: decode $g$ and compare $g=\varepsilon^z\eta(a)$ for the unique $z$; conversely $(a,z)$ reconstructs $g$ and the joint ray.
+Retain $e$ separately unless it is in the quotient state or forced by $g\notin B_{\mathrm{diag}}$.
+The [sign register's](appendix-a-native-integer-guard-orbits.md#ou-integer-sign-register) streamed update additionally requires the next actual letter, address, or signed matrix, or a class with the actual-letter promise, and exact multiplication, section, and defect operations.
+The cube rule does not apply to an arbitrary $\langle R\rangle$, and choosing a set representative produces no historical sign.
+That section's relative-bit bound at every fixed $n\ge2$ and $n=0,1$ exceptions remain. Static information equivalence supplies neither streamed operations nor physical storage.
+
+For comparison, [sections of the 36-class quotient](#ou-native-gate-quotient-sections) concern a different projection to $A_4\times C_3$.
+The same page's "Tensor compensation for the 144-class central-sign quotient" represents that quotient while compensating its multiplier. Here $A$ represents the signed $288$-element group and deliberately retains its center.
+[Independent purification control](#ou-native-purifier-phase-control) explicitly supplies coherent controls and calibrated readout; its conditions and resource bounds do not transfer to this block family.
+After the ambient error theorem, we apply the exact report conversions to histories of the same word.
+
+## Complete correlations and actual sharp witnesses {#ou-signed-joint-reference-correlations}
+
+Let $C(M)=\langle v,Mv\rangle$. For $M\in E$, write its permutation and
+signs as $(p,s_i)$. Positive $v_i$ means that, for a fixed $p$, every negative
+sign strictly lowers $C(M)$. If $p=I$ and $M\ne I$, at least two signs are
+negative, so $C(M)\le484-2(2^2+4^2)=444$. The nonidentity even permutations
+are exactly the two orientations of the four three-coordinate supports and three double
+transpositions. With all signs positive, their losses from $484$ are
+
+| cycle or pairing of the magnitudes | loss |
+| --- | ---: |
+| $(2,4,8)$ | $28$ |
+| $(2,4,20)$ | $292$ |
+| $(2,8,20)$ | $252$ |
+| $(4,8,20)$ | $208$ |
+| $(2,4)\mid(8,20)$ | $148$ |
+| $(2,8)\mid(4,20)$ | $292$ |
+| $(2,20)\mid(4,8)$ | $340$ |
+
+For a three-cycle the loss is
+$a^2+b^2+c^2-ab-bc-ca$; for a pairing it is the sum of the two squared
+differences. Thus the unique nonidentity maximum in $E$ is $456$, attained
+only by the two cycles of the first three coordinates with the fourth fixed.
+Call the corresponding permutation $P(x_0,x_1,x_2,x_3)=(x_1,x_2,x_0,x_3)$;
+the operators are $P$ and $P^{-1}$.
+
+For $EF$, the output magnitudes are $3,9,13,15$ and their sign product is
+positive. Dropping the even-permutation condition only enlarges the set. A
+negative sign decreases the positive-weight dot product, and the elementary
+rearrangement swap
+$(\beta-\alpha)(a-b)>0$ for $\alpha<\beta$ and $a>b$ gives
+
+$$
+C(M)\le2\cdot3+4\cdot9+8\cdot13+20\cdot15=446.
+$$
+
+Equality forces the ordered positive output and is attained by
+$H_+=L(e,f)$, where $e=a_{++-}$ and $f=a_{--+}$. For $EF^{-1}$ the
+magnitudes are $5,7,11,17$ and the sign product is negative. In the relaxed family, three negative signs cannot maximize: changing two
+to positive preserves the sign product and strictly raises the sum. With one
+negative magnitude $b_j$ among $b_1<b_2<b_3<b_4$, rearrangement sorts the
+signed values as $(-b_j,b_1,\ldots,\widehat{b_j},\ldots,b_4)$.
+For $j>1$ this vector is componentwise no greater than
+$(-b_1,b_2,b_3,b_4)$ and strictly smaller somewhere. Positive weights make its
+sum strictly smaller. Hence
+
+$$
+C(M)\le-2\cdot5+4\cdot7+8\cdot11+20\cdot17=446,
+$$
+
+with equality only at output $(-5,7,11,17)$, attained by
+$H_-=L(f,e)$. Negation lies in $E$ and preserves all three families, so each
+half family has minimum $-446$, with equality only at $-H_+$ or $-H_-$.
+The free probe makes each unique equality output identify a unique operator.
+Finally,
+
+$$
+\|Mv+v\|^2=968+2C(M)\ge0,
+$$
+
+so $C(M)\ge-484$, with equality meaning $Mv=-v$ and hence $M=-I$ by freeness; similarly
+$C(M)=484$ only for $I$. We have therefore proved the complete sharp extremal bounds
+
+$$
+\begin{aligned}
+C(I)&=484,\\
+\max_{M\ne I}C(M)&=456\quad\text{exactly at }P,P^{-1},\\
+\min_{M\ne I}C(M)&=-484\quad\text{exactly at }-I,\\
+-446&\le C(M)\le446\quad(M\in EF\cup EF^{-1}),
+\end{aligned}
+$$
+
+and, after excluding both $I$ and $-I$, $-456\le C(M)\le456$ with lower
+equality exactly at $-P,-P^{-1}$. For distinct $g,h$, isometry gives
+$\langle gv,hv\rangle=C(g^{-1}h)$ and
+$\|gv-hv\|^2=968-2C(g^{-1}h)$. The sharp squared distances are therefore
+$56$ exactly for relative totals $P,P^{-1}$, and $1936$ exactly for $-I$.
+Each nonidentity relative total occurs, for example with $g=I$.
+
+These equality cases are attained by original words with their guards. Put
+$t=a_{+--}$, $b=a_{-+-}$, $d=a_{-++}$. Direct Hamilton multiplication gives
+$P=L(b,t)$ and $P^{-1}=L(\bar b,\bar t)$; they are one-letter equal-grade
+witnesses with outputs $(4,8,2,20)$ and $(8,2,4,20)$. Put
+$C_0=L(u,u)$, $D_2=L(u,t)$, and $D_3=L(u,b)$. Their coordinate actions are
+
+$$
+C_0x=(x_0,x_3,x_1,x_2),\quad
+D_2x=(-x_2,x_1,-x_3,x_0),\quad
+D_3x=(-x_3,x_0,x_2,-x_1).
+$$
+
+The three letters have grade difference zero. The chronological word $(C_0,D_2,D_3)$ has total $-I$ because
+$D_3D_2=-C_0^2$, and its legal path at $v$ is
+
+$$
+(2,4,8,20)\to(2,20,4,8)\to(-4,20,-8,2)\to(-2,-4,-8,-20).
+$$
+
+For the half-family maxima, $H_+=L(e,f)$ has output $(3,9,13,15)$ and
+$H_-=L(f,e)$ has output $(-5,7,11,17)$. More explicitly, set
+$S_1x=(-x_2,x_1,x_3,-x_0)$ and $S_2x=(x_1,x_3,x_2,x_0)$.
+Their row-source permutations $(2,1,3,0)$ and $(1,3,2,0)$ each have four
+inversions; the first has two minus signs and the second none. Thus both lie
+in $E$. Hamilton multiplication gives $S_1=L(b,f)$, $S_2=L(d,e)$,
+$bu=e$, and $d\bar u=f$, proving $S_1F=H_+$ and $S_2F^{-1}=H_-$.
+The factor grades are $c(t)=c(b)=c(f)=1$ and $c(d)=c(e)=-1$;
+so $\delta(H_+)=1$ and $\delta(H_-)=-1$. These single-letter witnesses
+pass the original guard at $v$. Their negatives, and $-P,-P^{-1}$, are attained
+by appending the displayed full-domain $-I$ word. The empty word attains $I$.
+Finally $ed=u$, so the chronological actual word
+$(L(d,u),L(e,\bar u))$ totals $L(ed,\bar u u)=F$.
+Reverse and invert these two letters to attain $F^{-1}$. The columns of $2H_+$ are
+$(-1,1,1,-1),(-1,1,-1,1),(-1,-1,1,1),(1,1,1,1)$;
+those of $2H_-$ are
+$(-1,-1,-1,1),(1,1,-1,1),(1,-1,1,1),(-1,1,1,1)$.
+They verify the two outputs and norms directly. The basis images of $P$ are
+$(e_2,e_0,e_1,e_3)$, fixing its stated coordinate convention.
+Every other total is
+attained by the [actual-letter generation proof](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-groups), and the even-norm induction keeps
+all original prefixes legal. For arbitrary $g$, pair equality witnesses are
+obtained by taking $g$ and $gM$; no equal-length or physical preparation claim
+is being added.
+
+## The all-pairs separation and its unique strength {#ou-all-pairs-joint-reference}
+
+Use the declared signed block action and common-scale reports from
+[the reference model](#ou-signed-joint-reference-model), now at $v=\xi$ and
+with any known $\mathbf r\ne0$. Put $R=\|\mathbf r\|^2>0$ and
+$q_g(\mathbf r)=[(gv,\mathbf r)]$. All comparisons use its common calibrated
+frame and Euclidean metric. The exact inverse above already distinguishes all
+signed totals; the question now is the smallest distance between distinct
+joint templates.
+
+For $g\ne h$, let $M=g^{-1}h$. The two templates have squared norm
+$484+R$ and inner product $R+C(M)$. Their angle is
+$\arccos(|R+C(M)|/(484+R))$. Define $\Delta(R)$ as the minimum of these
+angles over $g\ne h$. The proved extremal correlations give
+
+$$
+\boxed{\displaystyle
+\Delta(R)=\arccos\!\left(\frac{\max\{484-R,R+456\}}{484+R}\right)}.
+$$
+
+Indeed $|R+c|$ on $[-484,456]$ is maximized at an endpoint, and for
+$R\ge484$ the term $|R-484|$ is smaller than $R+456$. Equivalently,
+
+$$
+\Delta(R)=
+\begin{cases}
+\arccos\dfrac{484-R}{484+R}=2\arctan\dfrac{\sqrt R}{22},&0<R\le14,\\[6pt]
+\arccos\dfrac{R+456}{R+484},&R\ge14.
+\end{cases}
+$$
+
+For $0<R<14$, the nearest pairs are exactly $h=-g$. At $R=14$ they are
+exactly the relative totals $-I,P,P^{-1}$. For $R>14$ they are exactly
+$P,P^{-1}$. To see necessity, the first branch has its strict maximum only at
+$C=-484$; at $14$ both endpoint correlations tie and every interior one is
+strict. After $14$, a negative tie would require
+$C=-2R-456<-484$, which is impossible, so only $C=456$ remains.
+The branch values agree at $14$ because $484-14=14+456=470$. The first branch has derivative
+$-968/(484+R)^2$ as a cosine, and the second has derivative
+$28/(484+R)^2$; since $\arccos$ decreases, $\Delta$ strictly increases to
+$R=14$ and strictly decreases afterwards. Therefore
+
+$$
+\Delta_* = \arccos\frac{235}{249}
+          =2\arctan\frac{\sqrt{14}}{22},
+$$
+
+and $R=14$ is the unique optimal strength. Its value is approximately
+$0.33692675189754447$ radians; the exact expressions govern all comparisons. The small-$R$ cosine tends to $1$; on the large-$R$ branch, dividing numerator
+and denominator by $R$ gives the same limit. Continuity of $\arccos$ at $1$
+therefore gives angle $0$ at both limits. For every positive $R$, the
+maximizing cosine is positive and strictly below $1$, so
+$0<\Delta(R)<\pi/2$. Every reference direction with squared norm $14$ attains the
+same value. The old centre-pair objective is different: it is maximized at
+$R=484$, but then the all-pairs angle is $\arccos(235/242)<\Delta_*$. No
+positive strength makes all distinct templates orthogonal.
+
+## Exact reference resources and lower-dimensional limits {#ou-joint-reference-resources}
+
+Within this fixed probe and block family, exact optimum is equivalent to
+$\sum_jr_j^2=14$. Thus one real coordinate $r=\pm\sqrt{14}$ is necessary and
+sufficient, giving total dimension five. With no reference coordinates,
+$R=0$ and the old rays identify $g,-g$, so zero coordinates cannot suffice.
+Three rational coordinates suffice:
+$r=(1,2,3)$, giving total dimension seven. If two rational coordinates had squared sum $14$, clearing a
+common positive denominator and dividing all three integers by their common gcd
+would give $D>0$, $\gcd(A,B,D)=1$, and
+
+$$
+A^2+B^2=14D^2.
+$$
+
+Modulo $7$, the square residues are $0,1,2,4$, and only $0+0$ is $0$; hence
+$7\mid A,B$. With $A=7A_1,B=7B_1$, division gives
+$7(A_1^2+B_1^2)=2D^2$, forcing $7\mid D$ and contradicting primitivity.
+This includes zero or negative numerators and the one-coordinate case, so
+three is the minimum rational dimension. It is a coordinate statement in this
+declared family, not a universal sum-of-squares or physical minimum.
+
+For one rational coordinate and positive integers $m$, let
+$q_m=\lfloor m\sqrt{14}\rfloor/m$. Irrationality gives
+$q_m>0$ and $0<\sqrt{14}-q_m<1/m$, hence
+$0<14-q_m^2<2\sqrt{14}/m$. Continuity of the displayed formula gives
+$\Delta(q_m^2)\to\Delta_*$, but uniqueness of $R=14$ means no rational scalar
+attains it. Two rational coordinates have the same unattained supremum by
+$(q_m,0)$; if both coordinates must be nonzero, use
+$(1,\lfloor m\sqrt{13}\rfloor/m)$. Writing $p_m=\lfloor m\sqrt{13}\rfloor/m>0$ gives
+$0\le13-p_m^2<2\sqrt{13}/m$, so $1+p_m^2\to14$.
+Both coordinates are nonzero, and the mod-$7$ descent forbids equality.
+Thus each positive rational dimension $k=1,2$ has supremum $\Delta_*$ and
+no maximum. Larger rational dimensions may pad
+$(1,2,3)$ with zeros.
+
+## Ambient report errors and exact boundary cases {#ou-ambient-joint-report-errors}
+
+On nonzero real projective vectors use
+
+$$
+d_{\rm ang}([x],[z])=\arccos\frac{|\langle x,z\rangle|}{\|x\|\,\|z\|}\in[0,\pi/2].
+$$
+
+This is the spherical metric modulo the common sign. For the needed triangle
+inequality, orient unit representatives $x,z$ to have nonnegative inner
+products with a unit $y$, and write their angles to $y$ as $\alpha,\beta$.
+Write $x=\cos\alpha\,y+x_\perp$ and
+$z=\cos\beta\,y+z_\perp$, with perpendicular lengths $\sin\alpha$ and
+$\sin\beta$. Cauchy gives
+$\langle x,z\rangle\ge\cos\alpha\cos\beta-\sin\alpha\sin\beta
+=\cos(\alpha+\beta)$. When $\alpha+\beta\le\pi/2$, taking the absolute
+dot can only decrease the angle; otherwise the diameter bound gives the
+triangle inequality. Symmetry and nonnegativity are immediate, and zero
+distance means linearly dependent nonzero vectors, hence the same real ray.
+Thus this is a metric for arbitrary ambient reports.
+
+Require uniform identification for every true $g$ and every ambient report $Y$
+with $\varepsilon\ge0$ satisfying the **closed** promise
+$d_{\rm ang}(Y,q_g(\mathbf r))\le\varepsilon$. If
+$2\varepsilon<\Delta(R)$, two template balls are disjoint. The finite rule
+“return the unique template within the closed radius, and use a fixed value if
+none exists” is deterministic and correct. Fix any ordering of the $288$
+totals to resolve ties outside the promise. If the true distance is
+$d_g\le\varepsilon$, each other distance is at least
+$\Delta-d_g>\varepsilon\ge d_g$ by the triangle inequality. Thus the
+true template is uniquely nearest. Equivalently, for any nonzero vector
+representative $Y$, maximize
+$\langle Y,Z_g\rangle^2$ over the finite templates
+$Z_g=(gv,\mathbf r)$; their squared normalized dots have common denominator
+$\|Y\|^2(484+R)$. This is an exact
+finite nearest-template rule. The group families above give all native parts by finite exact rational
+arithmetic; appending the supplied reference gives the templates. For rational $\mathbf r,Y$, or specified real-algebraic
+$\mathbf r,Y$, the squared-dot order comparisons are exact; no angular
+threshold evaluation is needed for nearest selection. For general real inputs
+this first defines an information-theoretic function; no arbitrary-real computability is
+claimed. A common nonzero change of report representative scales every score
+by the same positive square and leaves the rule unchanged.
+
+Conversely, orient unit representatives $a,b$ of a nearest pair so that
+$\langle a,b\rangle=\cos\Delta>0$. Then
+$\|a+b\|^2=2+2\cos\Delta$ and its dot with either unit vector is
+$1+\cos\Delta$. The ray $[a+b]$ therefore has cosine
+$\sqrt{(1+\cos\Delta)/2}=\cos(\Delta/2)$ to both. A single report is
+allowed for two distinct true totals, so no deterministic decoder can be
+correct for both. The closed balls intersect when
+$2\varepsilon\ge\Delta(R)$. The obstruction uses actual attainable totals.
+For $0<R<14$, use $h=-g$ and reverse the sign of the entire second
+representative: align $(gv,\mathbf r)$ with
+$-(-gv,\mathbf r)=(gv,-\mathbf r)$. Their midpoint is $[(gv,0)]$, with cosine
+$22/\sqrt{484+R}$ and distance $\arctan(\sqrt R/22)=\Delta(R)/2$ to either.
+The same centre midpoint remains a nearest-pair witness at $R=14$. It is outside every chart selected by a nonzero reference component and
+the shared-reference slice, but is allowed by the ambient promise. For
+$R\ge14$, use $g=I,h=P$; the midpoint is
+
+$$
+Y=[(3,6,5,20,\mathbf r)],
+$$
+
+whose native squared norm is $470$, total squared norm is $R+470$, and dot
+product with either template is $R+470$. It lies in the affine slice with
+reference $\mathbf r$ and in each chart selected by a nonzero $r_j$.
+Its distance cosine is $\sqrt{(R+470)/(R+484)}=\cos(\Delta(R)/2)$.
+For $k>1$ the slice $\{[(x,\mathbf r)]:x\in\mathbb R^4\}$ is only a
+four-dimensional affine subset of the ambient chart. The model
+does not impose native norm $484$ or chart membership on a noisy report.
+
+Therefore closed deterministic zero-error identification holds exactly when
+$2\varepsilon<\Delta(R)$, including exact reports at $\varepsilon=0$; the
+closed threshold itself is not tolerable. The supremum tolerable radius at
+optimum is $\varepsilon_*=\Delta_*/2=\arctan(\sqrt{14}/22)$, approximately
+$0.16846337594877223$ radians, and that supremum is excluded. At the optimum, with
+$\mathbf r=(1,2,3)$,
+
+$$
+Z_I=(2,4,8,20,1,2,3),\quad
+Z_P=(4,8,2,20,1,2,3),\quad
+Y=(3,6,5,20,1,2,3).
+$$
+
+Their squared norms are $498,498,484$; both template dots with $Y$ are $484$,
+and the template dot is $470$, giving the exact half-angle witness
+$\cos(\Delta_*/2)=\sqrt{242/249}$.
+
+For the **open** promise $d_{\rm ang}(Y,q_g)<\varepsilon$ with
+$\varepsilon>0$, the exact condition is $2\varepsilon\le\Delta(R)$; equality
+is safe: compatibility with two templates would give their distance
+$<2\varepsilon\le\Delta$, a contradiction. The true template is uniquely
+nearest by $d_g<\varepsilon$ and $d_h\ge\Delta-d_g>d_g$.
+If $2\varepsilon>\Delta$, the same midpoint is strictly inside both balls,
+proving necessity. Open $\varepsilon=0$ permits no
+report and is vacuous. Closed radii at least $\pi/2$ cover the whole projective
+space; open radii greater than $\pi/2$ do likewise, and open $\pi/2$ already
+fails because every nearest-pair midpoint is closer than $\pi/2$.
+
+## Joint records, costs, and endpoint fibres {#ou-joint-reference-history-transfer}
+
+Use the native page's [complete records and adjacent-quotient inverse](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-records), [common-length coding and single-index lower bound](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-record-costs), and [endpoint-fibre criterion](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-history). Write $P_0=I,P_t=M_t\cdots M_1$; $n$ is the finite boundary of a separately supplied record. The seeds $s=(2,4,8,16)$ and $\xi=v$ use their proved decoders.
+
+For an independently supplied complete joint record $([(\xi,\mathbf r)],[(P_1\xi,\mathbf r)],\ldots,[(P_n\xi,\mathbf r)])$,
+apply the [reference inverse and $\xi$ decoder](#ou-signed-joint-reference-model) entry by entry to recover signed $P_t$ and hence the old signed entries $P_ts$.
+Conversely, a complete $s$ record recovers the actual word and all $P_t$, then constructs each joint entry.
+This bijection preserves every position, repetition, same-word promise, and finite end boundary. The existing $M_t=P_tP_{t-1}^{-1}$ and unique six-sign inverse apply directly, including all prefix domain marks.
+A complete old ray record at $\xi$ also recovers each $\langle P_t\rangle$ and uses the same adjacent-actual-letter cube rule.
+The native record theorem's $n=0,1$, known nonzero integer scaling, and zero-input boundaries remain; arbitrary nonzero probes still give no such guarantee.
+
+The joint-record bijection makes the same $64^n/6n$ proof apply: fix shared $n$, probe, reference, frame, alphabet, and decoder, with no free per-word endpoint; every word is legal and the record inverse is injective.
+In the separate indexed model, supply $n$ and the joint endpoint and read one interior entry of the same history per call.
+One joint $\xi$ reply decodes $P_t$ and converts to signed $P_ts$; one signed $s$ reply decodes $P_t$ and constructs the joint reply.
+These conversions preserve the index and exactly one call, so both bounds for $\max(n-1,0)$ transfer without adding free history data.
+
+For old ray records at $\xi$, the same single-index witness still works: $\xi,C\xi,C^2\xi$ are $(2,4,8,20),(2,20,4,8),(2,8,20,4)$.
+Common norm allows only ratios $\pm1$, positive first coordinates exclude minus, and the other coordinates exclude equality. Their rays are pairwise distinct.
+Thus the fixed swaps at positions $k,k+1$ in the linked native proof apply unchanged, including zero extra calls at $n=0,1$.
+The conversions preserve the two cost models' different side inputs and supply no record producer or indexed-readout apparatus.
+
+By pointwise report equivalence, joint endpoint queries also factor exactly through $\pi=(g,e)$. The linked native target-recovery criterion, and $(\pi,n)$ when length is supplied, apply directly. A target is recoverable exactly when it is constant on each corresponding fibre: identical replies prove necessity, and two replies recover the invariant for sufficiency.
+The empty word versus $C^3$, inserted loops, and swapped words at fixed $n\ge2$ still have equal joint endpoints with different lengths or prefixes.
+In particular, take one swapped word as the comparison word: it is a literal prefix of itself, whereas the other equal-length word is not, despite identical endpoints and supplied lengths.
+Known $n=0$ and the actual-letter promise at $n=1$ remain the exceptions. Nonrecoverability constrains only a separately specified time target varying within this fiber; no physical time law is supplied here.
+
+All statements retain the original domain mark and the distinction between zero and undefined. Angular decoding recovers the total, not history data absent even from an exact template. Native and block maps preserve Euclidean distances exactly. This argument does not use RH or supply physical preparation, readout, a scheduler, or a clock. It proves no universal linear error amplification, spacetime equivalence, unrestricted $K$, support, word-length or termination result, or full unification. We now turn to the independent comparisons using different quotients and stronger controlled carriers.
+
+## Independent comparisons with coherent lifts and controlled carriers
 
 ### Coherent lifts of the 36-class quotient {#ou-native-gate-quotient-sections}
 

@@ -176,6 +176,35 @@ Successive differences recover the numbers of blocks of size at least $j$ for $1
 
 For a hand calculation, take $T$ on $\mathbb F_3^2$ with sole eigenvalue $1$. Compare $I_2$ with one Jordan block of size two. At $a=0$ the sample depth $3^a-1$ is zero. At $a\ge1$ the depth is at least two, so both operators give the full two-dimensional kernel. Each sequence has 9 colorings when $3\nmid k$ and 81 when $3\mid k$. The two operators have different dimensions of the kernel of $T-I$, so they belong to distinct similarity classes. The closure sequence reads the sampled depths in the formula.
 
+## Closed colorings of the alternating three-strand braid {#sec-alternating-three-braid-colorings}
+
+Now alternate the first crossing with the inverse of the second. Let $A=\sigma_1\sigma_2^{-1}$, with the rightmost crossing acting first. Over a finite field $K$ of size $q$, choose a nonzero scalar $t$ and use $x\star y=x+t(y-x)$. For $n\ge 0$, let $C_n$ count the triples fixed by $A^n$. Put $\tau=1-t-t^{-1}$, $f(X)=X^2-\tau X+1$, and $S_n(X)=\sum_{j=0}^{n-1}X^j$, with $S_0=0$.
+
+::: {.theorem #thm-alternating-three-braid-count title="The geometric-sum kernel counts closed colorings on three strands" lean="D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_eq"}
+The number of closed colorings is $C_n=q^{1+\deg\gcd(f,S_n)}$, where the gcd is taken in $K[X]$.
+:::
+
+::: {.proof #pf-alternating-three-braid-count}
+One traversal sends $(x,y,z)$ to $(x+t(z-x),x,z+t^{-1}(y-z))$. Write $d=x-y$, $e=t(z-x)$ and $w=(d,e)$. In coordinates $(y,w)$ the action is $(y+d,Rw)$, with $R(d,e)=(e,-d+\tau e)$. After $n$ traversals the first coordinate has advanced by the first component of $S_n(R)w$. If the triple closes, $(R-I)S_n(R)w=(R^n-I)w=0$, so the two components of $S_n(R)w$ agree. Both then vanish. Conversely, $S_n(R)w=0$ gives closure, with $y$ free. The vectors $(0,1)$ and $R(0,1)$ form a basis, and $f(R)=0$. Thus $R$ acts as multiplication by $X$ on $K[X]/(f)$. With $g=\gcd(f,S_n)$, multiplication by $f/g$ identifies $K[X]/(g)$ with the kernel of $S_n(R)$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-alternating-three-braid-period title="Exact counts and the least positive period" lean="D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_period_iff D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_two D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_neg_two D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_separable"}
+Write $p$ for the characteristic of $K$. The positive count sequence is periodic, with the following values and least period.
+
+| Case | Count $C_n$ for $n>0$ | Least period |
+|---|---|---|
+| $f$ separable, $m$ the multiplicative order of either root in a splitting field | $q^3$ if $m\mid n$, $q$ otherwise | $m$ |
+| $\tau=-2$, $p$ odd | $q^3$ if $2p\mid n$, $q^2$ if $n$ is even and $p\nmid n$, $q$ if $n$ is odd | $2p$ |
+| $\tau=2$, $p$ odd | $q^3$ if $p\mid n$, $q$ otherwise | $p$ |
+| $\tau=0$, $p=2$ | $q^3$ if $4\mid n$, $q^2$ if $n\equiv 2\pmod 4$, $q$ if $n$ is odd | $4$ |
+:::
+
+::: {.proof #pf-alternating-three-braid-period}
+Since $X^n-1=(X-1)S_n(X)$, the exponent is also the degree of $\gcd((X-1)f,X^n-1)$. Write $n=p^a u$, $p\nmid u$. Each root of $X^u-1$ is simple and its multiplicity in $X^n-1$ is $p^a$. The two distinct roots of $f$ are reciprocal and enter this gcd together. At the repeated roots, $(X-1)f$ is $(X-1)(X+1)^2$ for the odd-characteristic case $\tau=-2$, and $(X-1)^3$ for $\tau=2$. Counting multiplicities gives the table. In each row the full count occurs exactly at positive multiples of the displayed period. Any positive shift preserving the sequence must take its first full count to another full count, so it is a multiple of that period. The Lean results check the count formulas and the equivalence between a shift preserving the sequence and divisibility by the order of the action.
+:::
+
+For example, take $t$ to be a root of $X^2+X+1$ in $\mathbb F_4$. Then $\tau=0$ and the first four counts are $4,16,4,64$. On the two difference coordinates $R^2=I$. After two traversals the common coordinate still advances by $d+e$, so closure imposes $d+e=0$ and leaves exactly two free field coordinates.
+
 ::: {.remark #rem-alexander-markov-literature title="Artin, Alexander, and Markov: From Algebraic Markov Classes to Link Invariants (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** The statement of [@thm-quandle-coloring-markov-invariant] contains no geometric object. Reading it as an invariant of links takes three classical theorems (braids and links below are smooth or piecewise linear):
 

@@ -120,6 +120,62 @@ $$
 
 却多出三条边单独看不见的东西：三根布洛赫向量撑开的有向体积。反着走一圈相当于交换 $\vv{b}$ 与 $\vv{c}$，体积变号，$\Delta$ 变成它的共轭；后面“反着走，手性翻转”那张卡里三个模平方都不变、指针却反向，原因就在这里。把这个辐角读成测地三角形的立体角，$\arg\Delta = \frac{\Omega}{2}$，还要用 Van Oosterom 与 Strackee 的立体角公式 $\tan\frac{\Omega}{2} = \frac{\vv{a}\cdot(\vv{b}\times\vv{c})}{1 + p + q + s}$（文献结果，未在本书形式化，见 [@rem-berry-pancharatnam-holonomy-literature]）。
 
+**从有向迹反求三条边。** 固定一圈的复数迹 $z=\Delta=x+iy$，再固定第一条边的重叠模平方 $u$。另外两条边还能怎样摆？把上一段的点积换成半角权重，三边的和由实部给定，积由模平方给定。于是给定 $u>0$ 后，余下两边只有一个二次方程要解。几何上的问题是，这些根能否拼成有指定手性的三角形。
+
+::: {.theorem #thm-bargmann-labeled-overlap-inverse title="固定巴格曼迹的三边重叠与单边判据" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.labeled_edges_iff D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.first_overlap_iff"}
+对有序单位布洛赫向量三元组，记 $u,v,t$ 为依次沿三条边取得的重叠模平方。给定 $z=x+iy$，令 $S=1+2x$、$w=x^2+y^2$。存在迹为 $z$、三边权重为 $(u,v,t)$ 的三元组，当且仅当
+
+$$
+u,v,t\in[0,1],qquad u+v+t=S,qquad uvt=w.
+$$
+
+只指定第一条边时，存在迹为 $z$ 且第一边权重为 $u$ 的三元组，当且仅当
+
+$$
+0\le u\le 1,\qquad u\le S,\qquad x\le 1,\qquad 4w\le u(S-u)^2.
+$$
+
+:::
+
+::: {.proof #pf-bargmann-labeled-overlap-inverse}
+[@thm-qubit-bargmann-bloch] 与上面的格拉姆恒等式给出和与积。反过来，令 $a=2u-1$、$b=2v-1$、$c=2t-1$、$d=4y$。和与积给出
+
+$$
+(b-ac)^2+d^2=(1-a^2)(1-c^2).
+$$
+
+取 $k=\sqrt{1-a^2}$。当 $k>0$ 时，把第一根向量放在北极，第二根放在同一条经线，三根向量的坐标可取为
+
+$$
+(0,0,1),qquad(k,0,a),qquad\left(\frac{b-ac}{k},\frac{d}{k},c\right).
+$$
+
+最后一根的长度由平方和等式保证。有向体积为 $d$，因此 $y$ 的符号也随坐标构造保留。若 $k=0$，等式迫使 $b=ac$、$d=0$，可取第三根为 $(\sqrt{1-c^2},0,c)$。
+
+单边判据的必要性来自 $v,t\in[0,1]$ 和 $(v+t)^2\ge 4vt$。反过来，当 $u>0$ 时，$v,t$ 是 $X^2-(S-u)X+w/u=0$ 的两根，三次不等式正是判别式非负的条件。三次不等式还给出 $(1-u)((2x-u)^2-u)\le0$，于是 $u<1$ 时有 $S-u\le2$。在 $u=1$ 处，同一上界由 $x\le1$ 给出。两根的和与积均非负，所以 $v,t\ge0$。又因 $(1-v)(1-t)=((x-u)^2+y^2)/u$，且 $2-v-t\ge0$，两根也都不超过 $1$。任一标号次序都可实现。若 $u=0$，须有 $z=0$，余下两边可取 $(v,1-v)$。若 $u=1$，首对射线重合，迹实且介于 $0$ 与 $1$，这正是实部上界在该端点的作用。完整证明由 Lean 内核检查。
+:::
+
+Zhang 在式 (6.7) 给出固定 $u$ 的条件椭圆，随后改写为同一个三次式。对非零的内部迹值，定理 6.3 的密度证明用到三次方程中界定可行区间的两个根。这里的坐标构造给出了每一组可行标号及两个退化端点的布洛赫向量。 [Zhang，第 6.2 节](https://arxiv.org/html/2610.25196v1#S6.SS2)
+
+::: {.theorem #thm-bargmann-overlap-interval title="固定巴格曼迹的重叠区间及等边边界" lean="D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.overlap_interval D5/S3/Quantum/Information/GroupInvariantPsi/BargmannFixedOverlap.equal_edges_at_threshold"}
+沿用上面的记号，设 $g(u)=u(S-u)^2$。
+
+1. 若 $z$ 可实现，则 $g(u)=4w$ 在 $[0,S/3]$ 上有唯一根 $\ell$，在 $[S/3,\min(1,S)]$ 上有唯一根 $h$。第一边权重的可行集恰为 $[\ell,h]$。
+2. 若 $x\le1$ 且 $27w=S^3$，则三边权重 $(u,v,t)$ 可实现，当且仅当 $u=v=t=S/3$。
+:::
+
+::: {.proof #pf-bargmann-overlap-interval}
+可行的三边权重之和至多为 $3$。若和为 $0$，三边权重全为零，于是 $w=0$，从而 $x=0$、$S=1$，矛盾。因此 $0<S\le3$。导数 $g'(u)=(S-u)(S-3u)$ 表明 $g$ 先严格上升，再严格下降，峰值为 $4S^3/27$，下降支可以退化为一个端点。任一可行边满足 $g(u)\ge4w$，因此 $4w$ 不超过峰值。又有 $g(0)=0$，而 $g(\min(1,S))$ 在 $S\le1$ 时为 $0$，在 $S\ge1$ 时为 $4x^2$，两种情形都不超过 $4w$。由连续性与单边判据得到两个端点及其间的整个区间。达到峰值 $27w=S^3$ 时，可行的 $g(u)$ 只能取最大值。分解
+
+$$
+4S^3-27g(u)=(S-3u)^2(4S-3u)
+$$
+
+迫使每条边的权重都等于 $S/3$。反过来，由 $S^3=27w\ge0$ 及 $x\le1$ 得到 $0\le S\le3$。这三个相同权重在 $[0,1]$ 内，且满足三边的和与积条件，所以三边构造也给出实际布洛赫向量。完整证明由 Lean 内核检查。
+:::
+
+$z=0$ 时两根为 $0$ 与 $1$，所以整个 $[0,1]$ 内的第一边权重都可以实现。对八分球回路，$z=(1+i)/4$ 给出 $S=3/2$、$w=1/8$，正落在等边边界。于是任何给出同一复数迹的三条边都须有重叠模平方 $1/2$。下面沿两条垂直经线张开三角形，看看离开这个特殊点时，迹的模和辐角怎样变化。
+
 ::: {.example #ex-bargmann-growing-triangles title="越张越大的测地三角形：Δ 的模在缩小，辐角跟着面积长"}
 取 $\vv{a} = \vv{e}_3$、$\vv{b} = (\sin\theta, 0, \cos\theta)$、$\vv{c} = (0, \sin\theta, \cos\theta)$：三角形的一个顶点在北极，另两个顶点在两条相互垂直的经线上、离北极都是 $\theta$。这时 $p = s = \cos\theta$、$q = \cos^2\theta$、$\vv{a}\cdot(\vv{b}\times\vv{c}) = \sin^2\theta$，由 [@thm-qubit-bargmann-bloch]
 
@@ -205,6 +261,41 @@ $$
 ::: {.figure src="ch10-same-effect-two-exits"}
 **效应元相同，出口态不同。** 两行都从北极 $N$ 出发、都记下结果 $\mathrm{false}$，中间青色的框是同一个效应 $E = P_0$。上一行投影仪器 $K = P_0$ 让琥珀色的点留在北极，下一行翻转仪器 $L = XP_0$ 把它翻到南极；最右是第二道快门 $I - P_0$ 的读数，$0$ 与 $1$（[@prop-static-sequential-separation]）。
 :::
+
+如果第一步的测量轴已知，序贯记录能反推出多少静态效应的信息？固定第一步为沿 $Z$ 轴的二元 Lüders 测量，效应为 $E_b=(I+b\eta Z)/2$，其中 $b\in\{+1,-1\}$，$0\le\eta\le1$。两个分支随后经过同一个未知幺正算符 $U$，即 $K_b=U\sqrt{E_b}$。第二步固定使用秩一投影 $F$，把对应 $F$ 与 $I-F$ 的结果分别记为 $c=+1,-1$。
+
+对校准制备 $+X$ 与 $+Y$，记条件均值为 $m_{b,j}=\mathbb E[c\mid b,j]$。令
+$$
+A_j=\frac{m_{+,j}+m_{-,j}}{2},\qquad
+d_j=\frac{m_{+,j}-m_{-,j}}{2},\qquad r=\sqrt{A_X^2+A_Y^2}.
+$$
+每个制备的两条第一步分支各有概率 $1/2$，所以 $p(b,c\mid j)=(1+c\,m_{b,j})/4$。这四个均值编码了两张完整的联合概率表。几何上，平均项保留读出轴在赤道平面的投影，分支之差只保留该轴的竖直分量。测量会用两个不同的因子缩放这两部分。
+
+::: {.theorem #thm-luders-equatorial-strength title="赤道序贯数据确定的 Lüders 测量强度" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.admissible_table_strengths"}
+均值表可以由上述模型实现，当且仅当 $d_X=d_Y=d$ 且 $r+|d|\le1$。置 $s=|d|$ 和 $D=[1-(r+s)^2][1-(r-s)^2]$。可行表对应的全部测量强度为
+$$
+\left\{
+\sqrt{\frac{1+s^2-r^2-\sqrt D}{2}},
+\sqrt{\frac{1+s^2-r^2+\sqrt D}{2}}
+\right\}.
+$$
+当 $r+s=1$ 时，只有一个强度 $\sqrt s$。可行表若满足 $r+s<1$，则恰有两个不同强度。
+:::
+
+::: {.proof #pf-luders-equatorial-strength}
+对赤道输入 $\rho=(I+xX+yY)/2$，第一步的每个结果 $b$ 都有概率 $1/2$。施加 $U$ 以前，分支的归一化 Bloch 向量是 $(\sqrt{1-\eta^2}\,x,\sqrt{1-\eta^2}\,y,b\eta)$。将 $F$ 拉回成 $U^*FU=(I+\vv{n}\cdot\vv{\sigma})/2$，得到 $A_j=\sqrt{1-\eta^2}\,n_j$ 和 $d_X=d_Y=\eta n_z$。因此 $t=\eta^2$ 与 $w=n_z^2$ 满足 $tw=s^2$ 和 $(1-t)(1-w)=r^2$。两个单位向量 $(\sqrt t,\sqrt{1-t})$ 与 $(\sqrt w,\sqrt{1-w})$ 的内积给出 $r+s\le1$。反过来，交换 $t$ 与 $w$ 会保留这两个乘积。两数之和为 $1+s^2-r^2$，所以它们是同一个二次方程的两根。当 $r+s\le1$ 时，判别式 $D$ 非负，且两根都在 $[0,1]$ 内。任选一个根作 $t$，用另一个根确定 $n_z^2$，并按 $A$ 与 $d$ 恢复带符号的坐标。若 $\eta=0$，取轴的平面坐标为 $A$，并取 $n_z=\pm\sqrt{w}$。若 $\eta=1$，取 $n_z=d$，平面坐标取任意长度为 $\sqrt{1-d^2}$ 的向量。每个单位轴对应一个秩一投影。取一个将该投影共轭成 $F$ 的幺正算符，两个分支都使用它。完整证明由 Lean 内核检查。
+:::
+
+对校准表的一个实现，记 $U^*FU$ 的 Bloch 轴为 $\vv{n}$。将 $+X$ 与 $+Y$ 制备代入[拉回读出轴的联合概率律](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.equatorial_joint_law)，得到 $A_j=\sqrt{1-\eta^2}\,n_j$ 和 $d=d_X=d_Y=\eta n_z$。将这些系数代回联合概率律，对任意满足 $x^2+y^2\le1$ 的输入 $(I+xX+yY)/2$，得到
+$$
+p(b,c\mid x,y)=\frac{1+c(A_X x+A_Y y+b d)}4.
+$$
+
+::: {.theorem #thm-luders-equatorial-indistinguishability title="全部赤道制备的序贯概率" lean="D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.no_extra_equatorial_discrimination"}
+考虑沿 $Z$ 轴的二元 Lüders 测量的两个实现，第二步使用同一个固定的秩一读出投影 $F$。两个实现的强度 $\eta,\xi\in[0,1]$ 和测量后的幺正算符 $U,V$ 可以不同，每个实现的两个分支共用该实现的幺正算符。若两个实现对校准制备 $+X$ 与 $+Y$ 的每个分支都给出相同的条件均值，则对每个满足 $x^2+y^2\le1$ 的输入 $(I+xX+yY)/2$ 和每对结果标签 $b,c\in\{+1,-1\}$，两个实现给出的联合概率相等。
+:::
+
+例如，四个均值全为零时，$\eta=0$ 与 $\eta=1$ 都使每个赤道输入的四项联合概率各为 $1/4$。换用 $+Z$ 制备，第一步的[正结果概率](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal)为 $(1+\eta)/2$，可以直接区分这两个强度。
 
 ## 10.3 毛球、霍普纤维与旋转器球 {#sec-hairy-ball-hopf-rotors}
 

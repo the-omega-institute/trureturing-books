@@ -176,6 +176,35 @@ $$
 
 手算一个例子。取 $V=\mathbb F_3^2$，比较单位算子 $I_2$ 和特征值为 $1$ 的二阶约当块。$a=0$ 时，抽样深度 $3^a-1$ 为零。$a\ge1$ 时，深度至少为二，两者的核都达到全空间。于是两条序列在 $3\nmid k$ 时都给出 9 种着色，在 $3\mid k$ 时都给出 81 种着色。两个算子的 $T-I$ 核维数不同，因此落在不同的相似类。闭合着色数读到的是公式中指定的抽样深度。
 
+## 三股交替辫的闭合着色 {#sec-alternating-three-braid-colorings}
+
+现在交替施加第一处交叉和第二处交叉的逆。记 $A=\sigma_1\sigma_2^{-1}$，先施加最右边的交叉。在有 $q$ 个元素的有限域 $K$ 中，取非零标量 $t$，定义 $x\star y=x+t(y-x)$。对 $n\ge 0$，记 $C_n$ 为 $A^n$ 固定的着色三元组的个数。令 $\tau=1-t-t^{-1}$、$f(X)=X^2-\tau X+1$，并记 $S_n(X)=\sum_{j=0}^{n-1}X^j$，其中 $S_0=0$。
+
+::: {.theorem #thm-alternating-three-braid-count title="几何和的核给出三股辫的闭合着色数" lean="D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_eq"}
+闭合着色数为 $C_n=q^{1+\deg\gcd(f,S_n)}$。最大公因式在 $K[X]$ 中取。
+:::
+
+::: {.proof #pf-alternating-three-braid-count}
+一次作用把 $(x,y,z)$ 送到 $(x+t(z-x),x,z+t^{-1}(y-z))$。令 $d=x-y$、$e=t(z-x)$、$w=(d,e)$。在坐标 $(y,w)$ 中，作用是 $(y+d,Rw)$，其中 $R(d,e)=(e,-d+\tau e)$。重复 $n$ 次后，第一个坐标的增量是 $S_n(R)w$ 的第一分量。着色若闭合，则 $(R-I)S_n(R)w=(R^n-I)w=0$，所以 $S_n(R)w$ 的两个分量相等，从而都为零。反过来，$S_n(R)w=0$ 保证闭合，此时 $y$ 自由选取。$(0,1)$ 与 $R(0,1)$ 构成一组基，且 $f(R)=0$。所以 $R$ 等价于在 $K[X]/(f)$ 上乘以 $X$。记 $g=\gcd(f,S_n)$，乘以 $f/g$ 给出 $K[X]/(g)$ 到 $S_n(R)$ 的核的同构。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-alternating-three-braid-period title="精确着色数与最小正周期" lean="D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_period_iff D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_two D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_trace_neg_two D5/S3/Topology/Quandles/AlternatingThreeBraidColorings.coloring_count_separable"}
+记 $p$ 为 $K$ 的特征。正轮数的着色数序列具有下表的取值与最小周期。
+
+| 情形 | $n>0$ 时的着色数 $C_n$ | 最小周期 |
+|---|---|---|
+| $f$ 可分，$m$ 为分裂域中任一根的乘法阶 | $m\mid n$ 时为 $q^3$，其余为 $q$ | $m$ |
+| $\tau=-2$，$p$ 为奇数 | $2p\mid n$ 时为 $q^3$，$n$ 偶且 $p\nmid n$ 时为 $q^2$，$n$ 奇时为 $q$ | $2p$ |
+| $\tau=2$，$p$ 为奇数 | $p\mid n$ 时为 $q^3$，其余为 $q$ | $p$ |
+| $\tau=0$，$p=2$ | $4\mid n$ 时为 $q^3$，$n\equiv2\pmod4$ 时为 $q^2$，$n$ 奇时为 $q$ | $4$ |
+:::
+
+::: {.proof #pf-alternating-three-braid-period}
+由 $X^n-1=(X-1)S_n(X)$，指数也等于 $\gcd((X-1)f,X^n-1)$ 的次数。写 $n=p^a u$，其中 $p\nmid u$。$X^u-1$ 的根都是单根，在 $X^n-1$ 中，每个根的重数是 $p^a$。若 $f$ 有两个不同根，它们互为倒数，同时进入这个最大公因式。若 $p$ 为奇数且 $\tau=-2$，则 $(X-1)f=(X-1)(X+1)^2$。若 $\tau=2$，则 $(X-1)f=(X-1)^3$。计算截断后的重数就得到表中的取值。每一行都恰好在所列周期的正整数倍处出现全着色数。任何保持序列的正平移都必须把第一次全着色送到另一次全着色，故平移量是所列周期的倍数。Lean 核查了着色数公式，以及平移保持着色数序列当且仅当平移量是作用的阶的倍数。
+:::
+
+例如，在 $\mathbb F_4$ 中取 $X^2+X+1$ 的一个根作 $t$。此时 $\tau=0$，前四个着色数是 $4,16,4,64$。两个差坐标上有 $R^2=I$。两次作用后，共同颜色坐标仍增加 $d+e$。闭合要求 $d+e=0$，因而恰好剩下两个可自由取值的域坐标。
+
 ::: {.remark #rem-alexander-markov-literature title="Artin、Alexander 与 Markov：从代数 Markov 类到链环不变量（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** [@thm-quandle-coloring-markov-invariant] 的陈述中没有任何几何对象。把它读成链环的不变量，需要三条经典定理（以下的编织与链环都指光滑或分段线性的）：
 

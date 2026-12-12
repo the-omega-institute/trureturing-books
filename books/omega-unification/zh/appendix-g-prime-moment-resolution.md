@@ -1,0 +1,383 @@
+# 极限素数振幅的有限矩 {#ou-zeta-all-height-finite-moments}
+
+[全高度素数振幅的极限测度](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-measure-limits)具有共同总质量 $G>0$。将这些测度各除以 $G$ 得到概率测度。若其中两个概率测度 $P,Q$ 的 $0,\ldots,n$ 阶矩一致，且 $n\ge1$，则
+$$
+ W_1(P,Q)\le\frac{C}{\log(n+1)}.
+$$
+常数对整个极限类一致。矩不相等时的误差界量化这些标量读数对分布分辨率的影响。
+
+## 矩的解析比较
+
+由[一致指数尾界](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-limit-density)，对任意固定 $0<a<1/6$，这些概率测度的 $e^{a|x|}$ 积分有共同上界。令 $F(z)=\int e^{izx}\,d(P-Q)(x)$，则它在 $|\operatorname{Im}z|<a$ 上解析，且受共同常数 $M_a$ 控制。保角映射 $\phi(z)=\tanh(\pi z/(4a))$ 将带域映到单位圆盘，满足 $\phi(0)=0$。记
+$$
+ E_n=\sum_{j=0}^n\left|[w^j]\sum_{k=0}^n
+ \frac{i^k}{k!}\left(\int x^k\,d(P-Q)(x)\right)
+ \left(\frac{4a}{\pi}\operatorname{arctanh}w\right)^k\right|.
+$$
+这就是 $F\circ\phi^{-1}$ 在零点处 $n$ 次 Taylor 多项式的系数绝对值之和，可完全由给定的矩差计算。减去该多项式，将余项除以 $w^{n+1}$，在半径趋于一的圆周上应用最大模原理。因此对实数 $t$ 有
+$$
+ |F(t)|\le E_n+(M_a+E_n)|\phi(t)|^{n+1}
+$$
+置 $T=(a/\pi)\log(n+1)$。当 $|t|\le T$ 时，$1-|\phi(t)|\ge 2/(\sqrt{n+1}+1)\ge 1/\sqrt{n+1}$，故右式的幂至多为 $e^{-\sqrt{n+1}}$。
+
+## 从 Fourier 数据到 Wasserstein 距离
+
+取任一固定的偶对称非负 Schwartz 概率密度 $k$，其角频率 Fourier 支撑在 $[-1,1]$ 中，并置 $k_T(x)=Tk(Tx)$。将概率测度与独立的密度为 $k_T$ 的位移耦合，可知其与卷积后测度的 Wasserstein 距离至多为 $\int|x|k(x)\,dx/T$。由 Fourier 反演，两卷积密度之差的上确界范数至多为 $T\sup_{|t|\le T}|F(t)|/\pi$。
+
+对在零点取零的 $1$-Lipschitz 检验函数，其绝对值在 $[-T,T]$ 上的积分至多为 $T^2$。区间外对两卷积测度之和的绝对积分至多为两者二阶矩之和除以 $T$。当 $T\ge1$ 时，这些矩由指数矩界与 $k$ 的二阶矩一致控制。Kantorovich–Rubinstein 对偶性因此给出
+$$
+ W_1(P,Q)\le C_a/T+(2/\pi)T^3 E_n,\qquad T\ge1.
+$$
+其中 $T^3M_a e^{-\sqrt{n+1}}$ 已吸收到 $C_a/T$ 中。前 $n$ 阶矩一致时 $E_n=0$。固定 $a$ 后，用共同一阶矩界放大常数覆盖有限多个 $T<1$ 的 $n$，即得上述一致分辨率。
+
+## 原始矩的误差容差及尾界条件下的最优阶 {#ou-zeta-all-height-moment-tolerance}
+
+记 $\Delta m_k=\int x^k\,d(P-Q)(x)$。由于 $(\operatorname{arctanh}w)^k$ 的系数非负，其前 $n$ 次系数之和至多为 $\rho^{-n}(\operatorname{arctanh}\rho)^k$，其中 $0<\rho<1$。取 $\rho=n/(n+1)$ 并利用 $\Delta m_0=0$，得到变换后系数误差
+$$
+ E_n\le e\sum_{k=1}^n\frac{|\Delta m_k|}{k!}
+        \left(\frac{2a}{\pi}\log(2n+1)\right)^k.
+$$
+若每阶原始矩差均不超过 $\tau$，则 $E_n\le e\tau(2n+1)^{2a/\pi}$。当 $T\ge1$ 时，Wasserstein 估计中的附加误差至多为 $C_a\tau(2n+1)^{2a/\pi}\log^3(n+1)$。
+
+对于具有共同指数包络的更广泛光滑概率密度类，对数阶是最优的。置 $T_n=(2/\pi)\log(4n)$，并令
+$$
+ H_n(z)=\tanh^{2n}(\pi z/4)
+       [e^{-(z-T_n)^2}+e^{-(z+T_n)^2}],\qquad
+ h_n(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}H_n(t)\,dt.
+$$
+在 $|\operatorname{Im}z|\le1$ 上双曲正切的模至多为一，因为当 $|v|\le\pi/4$ 时有 $|\tanh(u+iv)|^2=(\sinh^2u+\sin^2v)/(\sinh^2u+\cos^2v)$。两个高斯函数沿这些水平线的积分一致有界。将 Fourier 反演积分移至虚部 $-\operatorname{sgn}x$，竖直线段由高斯衰减而消失，得 $|h_n(x)|\le(e/\sqrt\pi)e^{-|x|}$。函数 $h_n$ 为实、偶且光滑，其 Fourier 变换在零点有 $2n$ 阶零点，故直至 $n<2n$ 阶的矩均为零。
+
+取概率密度 $b(x)=Z^{-1}\exp[-(3/4)\sqrt{1+x^2}]$。由于 $b\ge Z^{-1}e^{-3/4}e^{-|x|}$，可取固定的充分小 $\epsilon>0$，使所有 $n$ 均有 $\epsilon|h_n|\le b/2$。于是 $b\pm\epsilon h_n$ 为正光滑概率密度，前 $n$ 阶矩相同且有共同包络 $3e^{-3|x|/4}/(2Z)$。用 $1$-Lipschitz 函数 $\cos(T_n x)/T_n$ 检验，两者的 $W_1$ 距离至少为 $2\epsilon H_n(T_n)/T_n$。此处 $\tanh(\pi T_n/4)=(4n-1)/(4n+1)$，由 $\log(1-y)\ge-y/(1-y)$ 知其 $2n$ 次幂至少为 $e^{-4/3}$。又因 $\log(4n)\le2\log(n+1)$，得到 $1/\log(n+1)$ 阶下界。在特定的素数振幅极限类中是否达到该阶仍是开放问题。
+
+## 受控 Hopf 制备给出的窗口矩 {#ou-zeta-all-height-windowed-native-moments}
+
+模型及手工推导。令 $K_r,F_r,A=c_*/r,S(r)=r^3e^{A/2}$ 和 $\mu_r$ 如弱极限定理所定义。假定可编程制备提供 $q_u(X)=\exp(j uX/2)$，其中 $X$ 的密度为 $K_r$，且与[素数 2 标定对比](appendix-g-finite-prime-readout-calibration.md#ou-prime-two-window-signed-readout)所用的 ζ 零点纵坐标独立。该态的 $i$ 轴 Hopf 坐标为 $\cos(uX)$。利用对密度矩阵的线性性，平均分子对比等于参考对比乘以 $\mathbb E\cos(uX)=F_r(u)$。整个混合制备及相应参考共用增益和偏移量。对于具有正参考对比的共同有限零点前缀，比值恒等式仍成立。若理想参考对比至少为 $d>e$，两对比的绝对误差至多为 $e$，比值误差至多为 $2e/(d-e)$。一致制备角误差 $\alpha$ 至多再增加 $\alpha$。
+
+固定 $L\ge1$ 与非负整数 $k$，并取充分小的 $r$ 使得 $A\ge2(L+1)$。取 Lipschitz 截断函数 $\chi_L$，在 $[-L,L]$ 上为一，在 $[-L-1,L+1]$ 外为零，其余处介于零与一之间，并置 $\psi_k(t)=t^k\chi_L(t)$。在 $I=[A-L-1,A+L+1]$ 上取最大间距 $\delta$ 的网格，每个小区间用一次解码读数形成分段常数估计 $\widehat F_r$，其单次读数绝对误差至多为 $\epsilon$。于是
+$$
+ \widehat M_{r,k,L}=\frac{c_*^2}{G S(r)}\int_I
+       \frac{e^{u/2}}{u}|\widehat F_r(u)|\psi_k(u-A)\,du,\qquad
+ \left|\widehat M_{r,k,L}-\frac1G\int\psi_k\,d\mu_r\right|
+ \le C_{k,L}r^{-2}(\epsilon+r\delta+e^{-\kappa\sqrt A}).
+$$
+事实上 $|F_r(u)-F_r(v)|\le r|u-v|$。$e^{u/2}/u$ 在 $I$ 上的积分为 $O_L(e^{A/2}/A)$，除以 $S(r)$ 后得到 $O_L(r^{-2})$ 因子。比较素数和时用 $d\nu=e^{-u}d\vartheta(e^u)$ 与在 $I$ 上的 $v=e^{-u}\vartheta(e^u)-1=O_L(e^{-\kappa\sqrt A})$。利用恒等式 $d\nu-du=dv+v\,du$，对 $e^{u/2}|F_r(u)|\psi_k(u-A)/u$ 分部积分，其上确界与 Lipschitz 界均为 $O_{k,L}(e^{A/2}/A)$，端点处为零，得到最后一项误差。对 $d\nu$ 积分恰为素数和。直接计算相应的有限素数和可去掉指数余项，并由 $\pi(x)\ll x/\log x$ 得到相同的读数误差界。
+
+沿近最优子序列 $\mu_r\Rightarrow\mu$，若固定每一组 $k,L$ 时 $\epsilon=o(r^2)$ 且 $\delta=o(r)$，则由弱收敛得到 $\mu/G$ 的窗口矩。再令 $L\to\infty$，由极限类一致指数矩界及 $|t|^k\le C_{a,k}e^{a|t|/2}$，截断误差至多为 $C_{a,k}e^{-aL/2}$，得到完整极限矩。要在有限阶段认证所选择极限律的误差，还需要首个弱收敛过程的量化速率。可编程制备提供对 $K_r$ 的依赖，冻结 RH 谱源提供标定参考。
+
+## 全部有限尺度矩的逃逸 {#ou-zeta-all-height-moment-escape}
+
+对每个全高度近最优核序列，都存在一个容许扰动，在两种误差模型中仍近最优并保留全部弱极限，却使平移坐标 $t=\log p-A$ 的每个固定正整数阶原始矩趋于 $+\infty$。
+
+由固定容许核的伸缩取偶对称容许密度 $H_r$，其一阶绝对矩至多为 $r/2$，带宽为 $B_r$。取充分大的 $M$，使频带 $[M-B_r,M+B_r]$ 与两个原始 Fourier 支撑均分离，置 $H_{r,M}(x)=H_r(x)(1+\cos Mx)$。因 $\widehat H_r(M)=0$，其质量为一，矩至多为 $r$。其在正远端频带中的 Fourier 变换为 $\widehat H_r(u-M)/2$。令
+$$
+ Q_r(M)=\frac12\sum_{|\log p-M|\le B_r}p^{-1/2}|\widehat H_r(\log p-M)|.
+$$
+对每个固定 $r$，在 $M$ 附近满足 $|\widehat H_r(u-M)|\ge1/2$ 的固定正长度区间应用素数定理，得到 $Q_r(M)\gg_r e^{M/2}/M$。置 $D=M-A$ 和 $\lambda=S(r)D^{-1/2}/(c_*^2Q_r(M))$。增大 $M$ 使 $D\ge\max(A^4,2B_r)$，$0<\lambda\le\min(r,1/2)$ 且 $\lambda(P(H_r)+1+M+B_r)\le S(r)D^{-1/2}$，其中 $P(H_r)=\sum_p p^{-1/2}|\widehat H_r(\log p)|$。由 $Q_r(M)$ 的指数下界，最终可同时满足这些条件。
+
+混合核 $K'_r=(1-\lambda)K_r+\lambda H_{r,M}$ 仍容许，矩至多为 $r$。其重标度素数振幅测度在远端区间 $[D-B_r,D+B_r]$ 上的质量恰为 $D^{-1/2}$。在该区间外，由反三角不等式，总变差至多为 $\lambda\mu_r(\mathbb R)+(c_*^2/S(r))\lambda P(H_r)$。总变差趋于零，两者质量均趋于 $G$。$H_{r,M}$ 的高次素数幂振幅和为 $O(1+M+B_r)$，因为平方项可用截断于 $\exp((M+B_r)/2)$ 的调和和控制，更高次项可用 $C\sum_{j\ge2}j^{-3/2}$ 控制。由 $\lambda$ 的选取及[全高度比较](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-precision)，$K'_r$ 的高次幂和为 $o(S(r))$。其仅素数振幅和除以 $S(r)$ 趋于 $G/c_*^2$，故两种归一化目标均趋于 $2G/(\pi c_*^2)$。
+
+所有负素数位置均满足 $t\ge-A$。对每个整数 $k\ge1$，
+$$
+ \int t^k\,d\mu'_r(t)\ge2^{-k}D^{k-1/2}-A^k\mu'_r(\mathbb R)
+ \longrightarrow+\infty.
+$$
+这里用到 $D\ge A^4$ 和 $4k-2>k$。故有限尺度恢复先用有界频率窗，再取弱极限。
+
+## 极限类的凸性与有限矩精确识别 {#ou-zeta-all-height-limit-affine-dimension}
+
+归一化的全高度素数振幅极限律类 $\mathcal L$ 为凸集。存在一个共同的有限初始矩列表精确识别其中每个元素，当且仅当其仿射包有限维。在有限维情形，从该矩列表到概率测度的逆映射在 $W_1$ 下为 Lipschitz 映射。
+
+取总质量为 $G$ 的两个未归一化极限 $\mu,\nu$。弱极限刻画给出收敛到两者的廓形序列，其质量趋于 $G$。每个固定廓形在所有充分小的 $r$ 上有恢复族。共同选取递减尺度 $r_j$，使第 $j$ 对恢复的有界 Lipschitz 误差和归一化代价误差均至多为 $1/j$。两个恢复核 $K_j,L_j$ 近最优。对 $0\le\lambda\le1$，混合核 $D_j=\lambda K_j+(1-\lambda)L_j$ 容许且矩至多为 $r_j$。全高度目标是线性算术泛函绝对值的上确界，故为凸函数。变分下极限表明 $D_j$ 近最优。逐素数应用三角不等式可得 $\mu_{D_j}\le\lambda\mu_{K_j}+(1-\lambda)\mu_{L_j}$。三个测度的质量均趋于 $G$，故该正测度之差的总变差趋于零。于是 $\lambda\mu+(1-\lambda)\nu$ 也是极限，归一化后得到凸性。
+
+固定 $P_0\in\mathcal L$，令 $V$ 为所有 $P-P_0$（$P\in\mathcal L$）的实线性张成。每个 $\sigma\in V$ 为这些概率律的有限线性组合，其质量为零，且相对于其总变差有有限指数矩。由解析性和 Fourier 唯一性，矩泛函 $m_k(\sigma)=\int t^k\,d\sigma(t)$ 分离 $V$ 中的元素。若 $V$ 有限维，前 $n$ 个矩泛函的共同核构成递减子空间链，且交集为零，故在有限步后稳定为零。这样某个有限矩映射为单射。有限维范数等价性给出 $V$ 的 Kantorovich–Rubinstein 范数至多为这些矩差绝对值的最大值乘以固定常数；对 $P-Q$ 即为所求的 $W_1$ 界。若 $V=\{0\}$，结论立即成立。
+
+若 $V$ 无限维，对每个 $n\ge1$ 取 $\mathcal L$ 中 $n+2$ 个仿射无关元素 $P_1,\ldots,P_{n+2}$。存在非零实向量 $(a_j)$ 满足 $\sum_j a_j m_k(P_j)=0$，其中 $0\le k\le n$。由 $\sum_j a_j=0$，正、负系数的绝对值之和相同，记为 $s>0$。两组组合分别除以 $s$，由凸性均属 $\mathcal L$，且由仿射无关性不相同，两者前 $n$ 阶矩却一致。$V$ 的实际维数仍是开放问题。
+
+## 有限能量廓形的定量逼近 {#ou-zeta-all-height-finite-energy-approximation}
+
+对每个归一化极限 $P=\mu/G$ 及充分大的 $R$，存在能量至多为 $R+480e^{-R/6}$ 的实输出控制。将其能量居中律除以自身总质量得 $Q_R$，它满足
+$$
+ W_1(P,Q_R)\le C(1+R)e^{-R/6},\qquad
+ \left|\int x^k\,d(P-Q_R)(x)\right|\le C_k(1+R)^k e^{-R/6}
+ \quad(k\in\mathbb Z_{\ge1}).
+$$
+常数对 $P$ 一致。用[弱极限证明](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-measure-limits)中的修复廓形 $\eta_R$，置 $P_R=\eta_R/m_R$，$d=445e^{-R/6}$，$\varepsilon_R=480e^{-R/6}$。由 $m_R\ge G$ 及修复比较，对有界非负 Lipschitz 函数 $g$ 有 $P_R(g)\le e^{\varepsilon_R}P(g_d)$，其中 $g_d(x)=\sup_{|y-x|\le d}g(y)$。从紧支检验函数过渡时，取递增的紧支截断并用控制收敛。对 $|f|\le M$、$\mathrm{Lip}(f)\le K$ 的 $f$，将比较用于 $M\pm f$，得到
+$$
+ |(P_R-P)(f)|\le2M(e^{\varepsilon_R}-1)+e^{\varepsilon_R}Kd.
+$$
+取递减的 Lipschitz 函数逼近闭半直线的指示函数，可得 $P_R([x,\infty))\le e^{\varepsilon_R}P([x-d,\infty))$ 和 $P_R((-\infty,x])\le e^{\varepsilon_R}P((-\infty,x+d])$。结合[极限尾界](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-limit-density)，两个概率律在 $|x|\ge t$ 上的质量均受 $Ce^{-t/6}$ 一致控制。
+
+将零点取零的 $1$-Lipschitz 检验函数的自变量截到 $[-R,R]$，得到上确界至多为 $R$ 的函数。尾积分给出两个期望中各 $O(e^{-R/6})$ 的截断误差。有界检验不等式遂给出 $P_R$ 的 Wasserstein 逼近速率。截断的 $k$ 次幂的绝对上界与 Lipschitz 常数分别为 $R^k$、$kR^{k-1}$，每个舍弃的期望至多为 $Ck\int_R^\infty t^{k-1}e^{-t/6}dt$，从而得到 $P_R$ 的矩误差界。该廓形能量为 $B(z_R)\le\delta_R\le R+\varepsilon_R$。能量居中概率律 $Q_R$ 由 $P_R$ 平移 $-s_R$ 得到，其中 $0\le s_R=\delta_R-B(z_R)\le2\varepsilon_R$。平移的 $W_1$ 代价至多为 $s_R$，矩被积函数之差至多为 $ks_R(|x|+s_R)^{k-1}$，由一致尾界其期望为 $O_k(\varepsilon_R)$。这一估计适用于每个给定极限律。如何有效选定目标律，以及如何给出预先指定核序列的收敛速率，仍待解决。
+
+## 实际极限类的改进分辨率 {#ou-zeta-all-height-improved-moment-resolution}
+
+取 $0<a<1/6$，沿用变换后误差 $E_n$ 并置 $T=(a/\pi)\log(n+1)$。对归一化的全高度极限律 $P,Q$，
+$$
+ W_1(P,Q)\le C_a T^{-5/4}(1+\log T)^{1/4}+(2/\pi)T^3E_n,\qquad T\ge1.
+$$
+若前 $n\ge1$ 阶矩一致，得到 $O((\log(n+1))^{-5/4}(1+\log\log(n+2))^{1/4})$。
+
+令 $h=1/T$，令 $Y$ 服从上文所用的偶对称带限 Schwartz 密度。对充分小的 $h$，置 $L=\log(1/h)$、$R=12L$。比较 $P$ 与其经 $hY$ 平滑的结果时，由卷积压缩性，用 $Q_R$ 代替 $P$ 的代价至多为 $2W_1(P,Q_R)=O((1+R)h^2)$。$Q_R$ 的密度为 $u(t)=e^{t/2}|R_z(B-t)|/m$，其中 $B\le R+480e^{-R/6}$、$m\ge G$。当 $v\ge0$ 时有 $|R'_z(v)|\le2(v+B)$，且截止点处零延拓连续。因此 $u$ 局部绝对连续，且
+$$
+ \int_{-M-1}^{M+1}|u'(t)|\,dt\le\tfrac12+C(1+R+M)e^{M/2},\qquad M\ge1.
+$$
+指数因子的导数贡献至多为 $\frac12\int u$，其余导数部分在支撑上受 $Ce^{t/2}(1+R+|t|)$ 控制。$Q_R$ 由 $P_R$ 作有界平移得到，因此保有一致尾界。
+
+将 $hY$ 截到 $[-1,1]$，得到对称随机变量 $Z$。由 $Y$ 的三阶绝对矩，截断的 $W_1$ 代价为 $O(h^3)$。记 $U$ 为 $Q_R$ 的分布函数。对 $|z|\le1$，
+$$
+ \int_{-M}^M|U(x-z)-U(x)+zu(x)|\,dx
+ \le \frac{z^2}{2}\int_{-M-1}^{M+1}|u'(t)|\,dt .
+$$
+将余项写为 $u(x)-u(x-v)$ 从 $0$ 到 $z$ 的积分，再对 $x$ 积分使用导数界。由对称性，期望中的线性项消去。对 $[-M,M]$ 外的部分，由 Fubini 定理，$\int_{|x|>M}|U(x-z)-U(x)|\,dx$ 至多为 $|z|Q_R(|t|\ge M-1)$，因为介于 $x$ 与 $x-z$ 的每个点只在长度至多为 $|z|$ 的 $x$ 区间上有贡献。由 $W_1$ 的分布函数公式及 $\mathbb E|Z|$ 与 $\mathbb E Z^2$ 的界，平滑代价至多为 $C[h^2(1+R+M)e^{M/2}+he^{-M/6}+h^3]$。取 $M=\tfrac32(L-\log L)$，得到 $O(h^{5/4}L^{1/4})$。
+
+用原带限核平滑 $P,Q$，两者均适用此界。Fourier 反演后在 $[-T,T]$ 上积分，得到与上文相同的 $T^3\sup_{|t|\le T}|F(t)|/\pi$ 界。平滑律的三阶绝对矩一致有界，区间外误差为 $O(T^{-2})$。由带域估计得到所列 $T^3E_n$ 的系数，其余指数小量吸收进首项。对有界的 $T$，用共同一阶矩界即可。
+
+## 素数振幅的带符号弱极限 {#ou-zeta-all-height-signed-prime-limits}
+
+沿任意满足 $\mu_r\Rightarrow\mu$ 的全高度近最优序列，在 $\mu_r$ 中用 $F_r(\log p)$ 代替 $|F_r(\log p)|$，得到带符号测度 $\sigma_r$。则 $\sigma_r\Rightarrow w_\mu(t)\,dt$，其中 $w_\mu$ 唯一且连续，$|w_\mu|$ 为 $\mu$ 的密度。对任两个这样的带符号密度，凡两者均非零处，符号一致。
+
+对两个固定实输出廓形 $b_i(t)=e^{t/2}R_{z_i}(\delta_i-t)$，其中 $\delta_i\ge B(z_i)$，在同一尺度 $r$ 取它们的[有界截止偏移恢复核](appendix-g-prime-quantile-precision.md#ou-zeta-finite-cutoff-profiles)并平均。局部带符号 Fourier 极限与 Stieltjes 素数比较给出混合核的极限素数振幅质量 $\frac12\int|b_1+b_2|$。对 $u\ge A/2$，两项 Fourier 多项式包络之和乘以 $e^{(u-A)/2}A/u$ 后可积。低频部分在归一化前贡献 $O(e^{A/4})$。混合核的截止至多为 $A+O(1)$。平方项用调和和控制，更高次项绝对收敛，故高次幂和为 $O(A)=o(S(r))$。由[全高度下界](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-precision)得
+$$
+ \int|b_1+b_2|\ge2G,\qquad
+ \int(|b_1|+|b_2|-|b_1+b_2|)
+ \le(\|b_1\|_1-G)+(\|b_2\|_1-G).
+$$
+对修复廓形 $b_R=e^{t/2}R_{z_R}(\delta_R-t)$，沿整数 $R$，$|b_R|$ 局部一致收敛到 $\mu$ 的密度，总质量收敛继而给出 $L^1$ 收敛。由实数恒等式 $|a-b|=||a|-|b||+|a|+|b|-|a+b|$ 及上式，$b_R$ 有唯一带符号 $L^1$ 极限 $w_\mu$，与修复子序列的选择无关。在 $|w_\mu|>0$ 内的任一紧区间上，绝对值的局部一致收敛使充分靠后的连续 $b_R$ 具有常符号，$L^1$ 极限固定该符号。在绝对密度为零处取零，得到连续代表。将上述估计用于两个修复族，由连续性可知符号相容。
+
+对原带符号测度，取支撑于 $[-T,T]$ 的 Lipschitz 检验函数 $f$。在[显式修复](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-effective)中固定 $R>T+2$，且充分大以使 $445e^{-R/6}<1$。在 $u-A\in[-T,T]$ 上，对充分小的 $r$，截断为一且附加低频项为零。作最后的 Schwartz 逼近前，修复变换在此等于 $N_0^{-1}(F_r*\phi_s)(u/q)$，其中 $N_0\to1$、$1\le q\le1+136r e^{-R/6}$，概率密度 $\phi_s$ 支撑在 $|t|\le36e^{-R/6}$。最后逼近可在共同有限的扩大频率支撑上逐系数收敛，从而归一化带符号系数的总误差可取为 $o(1)$。
+
+两种变换均有界并满足 Lipschitz 界，故 Stieltjes 素数替代适用于两种带符号检验。在卷积中作 $u=q(v+t)$ 变换，对 $t$ 按 $\phi_s$ 取平均。在原窗口与变换后窗口的并集上，$|u-v|\le444e^{-R/6}+o(1)$ 且 $|v-A|\le T+1$。对 $W(u)=e^{u/2}/u$，权重的 Jacobian 因子 $qW(u)/W(v)=(v/(v+t))e^{(u-v)/2}$ 在该处为 $1+O(e^{-R/6})+o(1)$。移位后的加权检验与 $f(v-A)$ 相差至多 $C_f e^{-R/6}+o(1)$。该误差对 $W(v)|F_r(v)|$ 积分，由绝对值版本的 Stieltjes 替代，此窗归一化质量受全部归一化素数振幅加上 $o(1)$ 控制。因此对固定 $R$ 和修复后的带符号测度 $\sigma'_r$，
+$$
+ \limsup_{r\to0}|\sigma'_r(f)-\sigma_r(f)|\le C_f e^{-R/6}
+$$
+成立。$\sigma_r$ 的总变差测度等于 $\mu_r$，故有界且紧。对任意带符号子序列弱极限，在每个固定整数 $R$ 上用有界偏移定理取进一步子序列，修复测度在紧支检验下收敛到 $b_R(t)\,dt$。在固定检验比较中令 $R$ 趋于无穷并用 $b_R\to w_\mu$ 的 $L^1$ 收敛。紧支 Lipschitz 检验分离带符号测度，紧性将收敛延伸到有界连续检验，所以所求极限为 $w_\mu(t)\,dt$。
+
+
+## 带符号窗口的抽样估计 {#ou-zeta-signed-window-sampling}
+
+置 $c=c_*$、$A=c/r$、$S(r)=r^3 e^{A/2}$。在固定窗口 $I=[A-L,A+L]$ 内，$f$ 是支撑于 $[-L,L]$ 的有界实函数。给定查询频率 $u$ 与一次实验内共同的校准条件，信号 $Y\in[-1,1]$ 的均值为 $DF_r(u)$，独立参考读数 $R\in[-1,1]$ 的均值为 $D\ge d>0$。参考读数条件独立同分布，且与信号条件独立。$D$ 可以随频率和校准条件变化。
+
+取 $W=\sum_{\log p\in I}p^{-1/2}$。若 $W=0$，估计值为零。否则以概率 $p^{-1/2}/W$ 选取素数，并在 $u=\log p$ 取一次信号。每次参考读数 $R$ 用独立随机数转换为 $\pm1$ 步长，取 $+1$ 的概率为 $(1+R)/2$。令 $\tau$ 为从零出发的随机游走首次到达 $+1$ 的步数。当 $\tau>n$ 时，第 $n$ 步位置不大于零，故该事件概率至多为 $e^{-nD^2/2}$。在 $\tau\wedge n$ 停止中心化游走及其平方减去累计方差所得的两个鞅，再令 $n\to\infty$。中心化停止位置绝对值至多为 $2\tau$，且 $\tau$ 有有限二阶矩。由此得到
+$$
+ \mathbb E[\tau\mid u,\text{校准}]=D^{-1},\qquad
+ \mathbb E[\tau^2\mid u,\text{校准}]=D^{-2}+(1-D^2)D^{-3}.
+$$
+因此 $Y\tau$ 的条件均值为 $F_r(u)$，而 $Z=c^2 W f(\log p-A)Y\tau/S(r)$ 无偏估计 $\int f\,d\sigma_r$。素数计数给出 $W\ll_L e^{A/2}/A$。$N$ 次独立实验的样本均值的均方误差至多为 $C_{L,d}\|f\|_\infty^2/(Nr^4)$。每次实验的信号和参考读数合计期望至多 $1+d^{-1}$ 次，素数抽样作为给定的经典操作。若要求置信度 $1-\alpha$，用每组 $O_{L,d,f}(r^{-4}\epsilon^{-2})$ 个样本取得失败概率至多 $1/4$ 的均值，再取 $O(\log(1/\alpha))$ 个独立组均值的中位数。
+
+素数 2 探针将两种四设置对比相减，得到八个系数 $a_\ell$，绝对值之和为 $K_0=4+8\cosh(\eta h)$。以概率 $|a_\ell|/K_0$ 选取一次设置，将辅助比特结果乘以 $\operatorname{sgn}a_\ell$。该有界读数的均值为原对比除以 $K_0$。对分析轴 $i$，制备 $\exp(juX/2)$ 的平均 Hopf 坐标为 $F_r(u)$，参考旋子的坐标为一。理想模型中的归一化参考对比满足 $D\ge 2J(1-1/1000)(h/2)/K_0$。设置、谱序坐标抽样和测量在给定共同时间偏移时独立，因而满足上述抽样模型。[素数 2 的校准探针](appendix-g-finite-prime-readout-calibration.md#ou-prime-two-window-signed-readout)
+
+## 固定窗口的最优样本量 {#ou-zeta-signed-window-sample-complexity}
+
+固定 $L>0$ 和一个非零、紧支于 $(0,L)$ 的实值 Lipschitz 函数 $f$。每次查询用经典方式选取 $u\in[A-L,A+L]$，取得旋子 $\exp(juX/2)$ 的量子寄存器，其中 $X$ 独立抽自未知的偶对称核 $K$。寄存器是获取 $K$ 信息的唯一途径。允许保留寄存器、联合测量，以及依据先前的经典结果自适应选择查询频率。在第一绝对矩恰为 $r$ 的容许核类上，若要以概率至少 $1-\alpha$ 将 $\int f\,d\sigma_r$ 估到误差 $\epsilon$，所需样本量的最优阶为
+$$
+ r^{-4}\epsilon^{-2}\log(1/\alpha),\qquad 0<\alpha\le 1/4,
+$$
+其中 $r$ 充分小且 $0<\epsilon\le\epsilon_0(f,L)$。两个难分辨的输入还可以同时保持任意给定精确矩近最优族的归一化全高度放大率至多增加 $O_{f,L}(\epsilon)$。当 $\epsilon\to0$ 且原族的绝对测度弱收敛时，两个输入保留其绝对和带符号弱极限。
+
+对每个固定的 $s\ge0$，在有界截止偏移恢复中取零端点修正，并将参数 $\nu$ 取为 $cs$，得到第一绝对矩恰为 $r$ 的核 $H_{r,s}$。它的实际截止为 $A+s+o(1)$，且
+$$
+ A^2 \widehat H_{r,s}(A+x)\longrightarrow \frac{c}{2}(s-x)_+^2
+$$
+在紧区间上一致成立。其二次项来自无修正廓形的卷积。素数加权测度 $Ae^{-A/2}\sum_p p^{-1/2}\delta_{\log p-A}$ 对紧支检验收敛于 $e^{x/2}\,dx$，窗内质量一致有界。偏移零的核在 $f$ 的支撑上最终为零。偏移 $s$ 的目标值趋于 $B_f(s)=\frac12\int f(x)e^{x/2}(s-x)_+^2\,dx$，其中归一化因子为 $c^2/(r^3 A^3)=1/c$。在 $(0,L)$ 上有 $B_f'''(s)=e^{s/2}f(s)$，故可取某个 $s\in(0,L)$ 使 $B_f(s)\ne0$。两个目标值的差的绝对值 $M_r$ 趋于 $|B_f(s)|>0$。[有界截止偏移恢复](appendix-g-prime-quantile-precision.md#ou-zeta-finite-cutoff-profiles)
+
+以 $K_r$ 为共同基底，分别用比例 $\lambda=3\epsilon/M_r$ 混入两个恢复核。一般下界取 $K_r=H_{r,0}$。近最优结论取给定的近最优族。对充分小的 $\epsilon_0$，有 $0<\lambda\le1/2$。混合保持第一绝对矩，两个目标值相差 $3\epsilon$，而整个查询窗内的 Fourier 变换差为 $O_{f,L}(\epsilon r^2)$。恢复核的全高度放大率为 $O_L(S(r))$，由凸性得到混合后的放大率界。恢复核与基底的归一化素数振幅总质量有界。对各素数使用 $||a|-|b||\le |a-b|$，两种混合各自相对基底的绝对和带符号测度在总变差中均改变至多 $O_{f,L}(\epsilon)$。[全高度放大率比较](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-precision)
+
+由于 $K$ 偶对称，旋子寄存器在固定正交基 $1,j$ 中为对角态，概率为 $(1+\widehat K(u))/2$ 和 $(1-\widehat K(u))/2$。一般下界中的基底变换在整个查询窗一致趋于零。对近最优基底，由固定高度的核刚性可知缩放律在 $W_1$ 中收敛到 $K_*$，且 $\widehat K_*(1)=0$，故其变换在查询窗也一致趋于零。于是两个输入的对角概率都在 $[1/4,3/4]$。抽取基态标签后制备对应的纯态，可以模拟寄存器及所有后续测量。查询频率的自适应选择可在这个模拟中保持原样。由 Bernoulli 相对熵上界 $(p-q)^2/[q(1-q)]$ 和条件链式法则，$N$ 次查询的记录相对熵为 $O_{f,L}(N\epsilon^2r^4)$。若估计能区分两个相差 $3\epsilon$ 的值，二元检验的两种错误概率均至多为 $\alpha$。数据处理给出相对熵下界 $(1-2\alpha)\log((1-\alpha)/\alpha)$，完成样本量下界。[最优核刚性](appendix-g-prime-quantile-precision.md#ou-zeta-optimal-prime-kernel-rigidity)
+
+在 $1,j$ 基中测量取得均值为 $\widehat K(u)$ 的单个符号，以概率 $p^{-1/2}/W$ 在窗口内选取素数并用系数 $c^2 W f(\log p-A)/S(r)$ 加权。该估计无偏且单次二阶矩为 $O_{f,L}(r^{-4})$。一致的均方误差界与组均值的中位数给出匹配的上界。
+
+### 全窗口与指定带宽 {#ou-zeta-signed-whole-window}
+
+对于任意非零、紧支于 $(-L,L)$ 的实值 Lipschitz 函数 $f$，上述最优样本量阶、查询条件及近最优族结论均成立。在近最优族结论中，两个难分辨的输入还可以具有与基底核完全相同的实际带宽。
+
+固定偏移 $\delta=L+1$，在有界截止偏移恢复中取 $\nu=c\delta$。比较零端点修正与 $(h,0)$，其中 $h$ 为紧支于 $(0,\infty)$ 的实光滑函数，且 $E(h)\le c\delta$。两个极限边界廓形之差为 $b\int_0^v h(y)\sqrt{v-y}\,dy$，其中 $b=2\sqrt{c/\pi}$。由上面的素数测度比较，置 $g(v)=e^{(\delta-v)/2}f(\delta-v)$ 后，两个极限目标值之差为
+$$
+ \frac bc\int_0^\infty h(y)H(y)\,dy,\qquad H(y)=\int_y^\infty (v-y)^{1/2}g(v)\,dv.
+$$
+这里 $g$ 连续、非零且紧支于 $(0,\infty)$。由绝对可积时的 Fubini 定理与 beta 积分得到
+$$
+ \int_y^\infty (z-y)^{-1/2}H(z)\,dz=\frac\pi2\int_y^\infty (v-y)g(v)\,dv.
+$$
+换序所需的绝对可积性来自对 $|g(v)|$ 作同一计算，内层 beta 积分给出 $(\pi/2)\int_y^\infty(v-y)|g(v)|\,dv<\infty$。若 $H$ 在正半轴恒为零，对等式右端求两次导数便得到 $g=0$。由连续性，可在 $H$ 严格同号的区间选取非负非零的光滑凸起函数 $h$，乘以适当的正系数使其满足能量界。目标值之差仍非零。两个恢复核的第一绝对矩均恰为 $r$，实际截止为 $A+\delta+o(1)$，其 Fourier 变换在查询窗内相差 $O_{f,L}(r^2)$。用这两个恢复核与前述基底重新作混合，再用相对熵论证得到下界。抽样上界沿用同一估计量。
+
+对近最优族，[预算严格下降的推论](appendix-g-prime-quantile-precision.md#ou-zeta-strict-budget-descent) 保证当 $r$ 充分小时，基底核的实际带宽严格大于 $A+\delta+1$。超过两个恢复核的截止处，混合后的变换等于基底变换乘以 $1-\lambda>0$。因此两种混合的实际带宽都与基底完全相同。
+
+### 参考对比度决定的最优读数成本 {#ou-zeta-signed-window-contrast-cost}
+
+设估计程序只能取得取值于 $[-1,1]$ 的信号读数和参考读数。每次实验选取一个频率 $u\in I$，并可在同一个未观测的对比度 $D\in[d,1]$ 下重复采集，已知 $0<d\le1$。给定此前历史、$u$ 与 $D$，本次实验的新读数彼此独立，信号与参考均值分别为 $D\widehat K(u)$ 和 $D$。对比度可以依赖于频率和本次实验开始前的历史。在上述全窗口条件下，最坏情形所需的信号与参考读数总量的最优阶为
+$$
+ \Theta_{f,L}\!\left(d^{-2}r^{-4}\epsilon^{-2}\log(1/\alpha)\right),
+$$
+其中常数对 $d$ 一致。此保证采用确定的读数总上限。下界沿用同一对难分辨的核，也保留给定近最优族时带宽完全相同的构造。
+
+按上述权重抽取素数，取 $m=\lceil d^{-2}\rceil$ 次信号读数的均值 $\bar Y$，并运行参考随机游走直至首次到达 $k=\lceil d^{-1}\rceil$，记耗时为 $\tau_k$。由强马尔可夫性质，给定校准后逐级上升的 $k$ 段首次到达时间彼此独立。由上面的矩公式，$\tau_k/k$ 的条件均值为 $D^{-1}$，二阶矩为 $D^{-2}+(1-D^2)/(kD^3)$。由条件独立性，$\bar Y\tau_k/k$ 的均值为 $\widehat K(u)$，且条件二阶矩至多为
+$$
+ \left(\widehat K(u)^2+\frac1{mD^2}\right)
+ \left(1+\frac{1-D^2}{kD}\right)\le4 .
+$$
+给定实验开始前的历史，其期望读数总量至多为 $m+k/d=O(d^{-2})$。乘以 $c^2 W f(\log p-A)/S(r)$ 后，给定此前历史的估计均值为 $\int f\,d\sigma_r$，条件方差为 $O_{f,L}(r^{-4})$。
+
+每组做 $n$ 次实验。由条件均值恒等式，中心化的加权估计是正交增量，组均值的条件方差为 $O_{f,L}(r^{-4}/n)$。取足够大的 $n=O_{f,L}(r^{-4}\epsilon^{-2})$，使误差超过 $\epsilon$ 的条件概率至多为 $1/8$。再取足够大的确定预算 $O(nd^{-2})$，由条件马尔可夫不等式，完整做完一组所需读数超过预算的概率至多为 $1/8$。达到预算时若本组尚未完成，则返回固定值。在给定此前各组历史的条件下，本组失败的概率至多为 $1/4$。记 $B$ 组各自的失败指示为 $J_b$。逐组取条件期望给出 $\mathbb E 2^{\sum_b J_b}\le(5/4)^B$，所以中位数失败的概率至多为 $(5/(4\sqrt2))^B$。取 $B=O(\log(1/\alpha))$ 即得上述确定上限。
+
+对下界，取处处 $D=d$ 的二值读数。在全窗口的两个难分辨输入上，参考读数的律相同。信号概率为 $(1+d\widehat K_i(u))/2$，当 $r$ 充分小时均在 $[1/4,3/4]$ 内，任一允许查询上两者之差为 $O_{f,L}(d\epsilon r^2)$。若读数上限为 $N$，条件相对熵链式法则给出的总相对熵至多为 $O_{f,L}(Nd^2\epsilon^2r^4)$，涵盖自适应查询与提前停止。两个检验值相差 $3\epsilon$，代入上面的二元检验界即得匹配下界。在随机化素数 2 探针中，同次实验的所有新读数共享时间偏移时可用此上界。
+
+### 一个谱序坐标比特改变最优读数成本 {#ou-zeta-signed-window-ordinate-bit}
+
+在理想素数 2 探针中，置 $c_2=\log 2$、$b=h/2$。每次调用从宽度为 $1/2$ 的完整归一化 Poisson 谱律重新抽取带符号零点谱序坐标 $\Gamma$，保留重数。在抽取前从 $\{c_2-2h,c_2-h,c_2+h,c_2+2h\}\times\{\pm1\}$ 选取 $(s,q)$。实际延迟为 $s+\beta$ 时，返回符号 $Z$ 的条件均值为
+$$
+ C+By,\qquad C=\cos(\Gamma(s+\beta))\cos(\Gamma b),\qquad B=-q\sin(\Gamma(s+\beta))\sin(\Gamma b).
+$$
+信号取 $y=\widehat K(u)$，参考取 $y=1$。每次实验在已定频率 $u$ 与先前历史给定之后、抽取新设置之前确定偏移 $|\beta|\le b$。同一实验中各次新调用共享该偏移，条件独立性沿用对比度界的设定。控制器知道所选设置，频率按经典方式选择。在上述全窗口条件下，当 $h$ 趋零时，确定的最优调用预算为
+$$
+ \Theta_{f,L}\!\left(r^{-4}\epsilon^{-2}\log(1/\alpha)\right)
+ \begin{cases}
+ h^{-2}, & \text{仅取得测量符号},\\
+ [h\log(1/h)]^{-1}, & \text{同时取得测量符号及抽取的谱序坐标}.
+ \end{cases}
+$$
+由谱序坐标计算的一个辅助比特即可达到第二种阶数。预算含所有舍弃的调用。[素数 2 的受控读数](appendix-g-finite-prime-readout-calibration.md#ou-prime-two-window-signed-readout)
+
+为得改进的上界，等概率选取 $s=c_2\pm2h$，并独立取公平符号 $q$。若 $1/10\le|\Gamma|b\le3/20$ 且 $|\sin(\Gamma s)|\ge1/3$，则接受该记录。按带重数的零点计数，高度与 $1/b$ 成固定比例的带内有 $b^{-1}\log(1/b)$ 阶的谱序坐标，每个质量与 $b^2$ 同阶，故该谱带概率为 $b\log(1/b)$ 阶。带内两个标称相位之差的绝对值为 $8|\Gamma|b\in[4/5,6/5]$，距 $\pi\mathbb Z$ 至少为 $4/5>2\arcsin(1/3)$，故至少一个设置可接受。记接受概率为 $p_h\asymp h\log(1/h)$。接受时返回 $-q\,\operatorname{sgn}(\Gamma)\operatorname{sgn}(\sin(\Gamma s))Z$。对 $q$ 取期望消去 $C$，而 $y$ 的乘子为 $\sin(|\Gamma|b)\operatorname{sgn}(\sin(\Gamma s))\sin(\Gamma(s+\beta))$，至少为 $\sin(1/10)(1/3-3/20)>0$。信号与参考在接受后有相同的 $(\Gamma,s)$ 分布。于是接受读数满足前一节的对比度条件，且下限为常数。给定实验的偏移，等待下一次接受的几何随机变量均值为 $1/p_h$，并与接受记录独立。参考游走直到停止的期望原始成本因此乘以 $1/p_h$。以原始调用数施加先前的分组截断，并取中位数。[零点计数与尾界](appendix-a-native-rh-global-observables.md)
+
+实现单比特读出时，另取独立的公平符号 $\xi$，由探针返回一个比特，表示上述两个接受条件成立且 $\operatorname{sgn}(\Gamma)\operatorname{sgn}(\sin(\Gamma s))=\xi$。公平符号使接受概率减半，并保持接受后的 $(\Gamma,s)$ 条件分布。接受时返回 $-q\xi Z$，与上述修正符号相同。原始预算只需将常数加倍。
+
+为得即使保留谱序坐标也成立的下界，固定 $\beta=0$，使用全窗口的两个难分辨输入。其坐标满足 $|y_i|\le1/2$ 和 $|y_1-y_0|=O_{f,L}(\epsilon r^2)$。由于 $C\pm B$ 都是余弦，$|C|+|B|\le1$。因此 $1-(C+By_i)^2\ge(1-|C|)/2$，而在 $|C|<1$ 时有 $B^2/(1-C^2)\le\sin^2(\Gamma b)$。在 $|C|=1$ 时两种符号律相同。Bernoulli 条件相对熵至多为 $|y_1-y_0|^2\sin^2(\Gamma b)$ 的常数倍。谱序坐标的律相同，且 $\mathbb E\sin^2(\Gamma b)=O(b\log(1/b))$。在低于 $1/b$ 的区间使用 $\sin^2(\Gamma b)\le b^2\Gamma^2$ 与累积零点计数，高于该高度时用 Poisson 质量尾界。对自适应调用累计条件相对熵，再检验相差 $3\epsilon$ 的目标，即得第二种阶数的下界。该比特由谱序坐标与控制选择计算，故同一下界适用。
+
+丢弃谱序坐标时，八个随机设置给出与 $h$ 成正比的对比度下限，可用于上界。主奇响应的斜率为 $J>0$，光滑余项的导数在小 $h$ 下为 $O(h^3)$。为得下界，在记录中保留所选设置，并固定 $\beta=0$。每个设置的均值为 $[F_{1/2}(s+b)+F_{1/2}(s-b)]/2+q[F_{1/2}(s+b)-F_{1/2}(s-b)]y/2$。分布公式给出的 $F_{1/2}$ 在 $c_2$ 附近连续且局部 Lipschitz，故 $y$ 的乘子为 $O(h)$。首个正谱序坐标满足 $3\pi<c_2\gamma_1<7\pi/2$，其正质量蕴含 $|F_{1/2}(c_2)|<1$。当 $h$ 充分小时，两个难分辨输入的均值一致远离 $\pm1$。即使已知设置，每次调用的相对熵仍为 $O_{f,L}(h^2\epsilon^2r^4)$，同一二元检验给出第一种阶数的下界。[局部分布公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [谱序坐标界](appendix-a-transfer-spectrum.md#ou-finite-spectral-ordinate-boxes)
+
+#### 有限零点截断下的单比特读数 {#ou-zeta-signed-window-ordinate-cutoff}
+
+每次调用直接从归一化 Poisson 谱律在 $0<|\Gamma|\le H$ 上的条件分布抽样。沿用上面的目标、误差和共享时间偏移。置 $U=\min(H,1/(64h))$。当 $H$ 充分大且 $h$ 充分小时，保留完整谱序坐标所需的最优确定调用预算为
+$$
+\Theta_{f,L}\!\left(\frac{r^{-4}\epsilon^{-2}\log(1/\alpha)}{h^2 U\log U}\right).
+$$
+常数与 $H$ 和 $h$ 无关。探针返回测量符号 $Z$ 与接受比特 $\mathbf 1\{U/2<|\Gamma|\le U,\ \sin(c_2|\Gamma|)\ge1/8\}$，即可达到同阶预算。所有舍弃的调用都计入预算。取 $H=\infty$ 恢复完整谱律下的预算，接受规则仍只涉及高度不超过 $1/(64h)$ 的抽样。
+
+由已冻结的经典 RH 输入，$x^\rho=\sqrt x\,e^{i\gamma\log x}$。[附录 C.1 的定底 Landau 公式](appendix-c.md#尖截断的陆道和)在 $x=2,4$ 给出 $\sum_{0<\gamma\le X} e^{ikc_2\gamma}=O(X)$，其中 $k=1,2$。在 $X=U$ 与 $U/2$ 处相减。谱带 $(U/2,U]$ 内按重数计算共有 $U\log U$ 阶的正零点。从中等概率取一个谱序坐标 $\gamma$，令 $V=\sin(c_2\gamma)$。则 $\mathbb E V=O(1/\log U)$，且 $\mathbb E V^2=1/2+O(1/\log U)$。当 $U$ 充分大，$\mathbb E V\ge-1/16$、$\mathbb E V^2\ge3/8$，所以 $\mathbb E\max(V,0)\ge(\mathbb E V^2+\mathbb E V)/2\ge5/32$。由 $\max(V,0)\le1$，可知至少 $1/28$ 的谱带零点满足 $V\ge1/8$。带内每个带符号零点按次计的质量与 $U^{-2}$ 同阶，因为截断前对应的质量有这一阶，截断区间的总质量介于某个固定正数与 $1$ 之间。故接受概率 $p\asymp(\log U)/U$。
+
+固定标称位置 $s=c_2-2h$，每次独立等概率取移位符号 $q$。在接受区间内，
+$$
+|\Gamma|\,|s+\beta-c_2|\le 5/128,\qquad \sin(|\Gamma|(s+\beta))\ge11/128.
+$$
+又有 $hU/4<b|\Gamma|\le hU/2\le1/128$。接受时返回 $-qZ$。对 $q$ 取条件期望消去截距，留下 $y\sin(|\Gamma|(s+\beta))\sin(b|\Gamma|)$。因此接受后的信号与参考共享同一个对比度，其下限是 $hU$ 的固定正倍数。接受比特与 $q$、输入及偏移无关。每次请求一个接受读数时，给定此前已接受的记录，平均需要 $1/p$ 次原始调用。把这一期望成本计入前面的停止参考游走与分组上限，得到额外因子 $(hU)^{-2}/p\asymp(h^2 U\log U)^{-1}$。
+
+下界沿用上面的全窗口难分辨输入，固定 $\beta=0$。在完整谱序坐标下，每次原始调用的相对熵为 $O_{f,L}(\epsilon^2r^4\,\mathbb E_H\sin^2(b\Gamma))$，其中 $\mathbb E_H$ 是对截断且归一化后的谱律取期望。当 $H\le1/(64h)$，用 $\sin^2(b\gamma)\le b^2\gamma^2$ 乘以 Poisson 权重，再按重数求和，得 $O(h^2H\log H)$。当 $H>1/(64h)$，完整谱律给出的 $O(h\log(1/h))$ 界除以截断区间的质量，仍为 $O(h^2 U\log U)$。对自适应记录用相对熵链式法则，再检验相差 $3\epsilon$ 的目标，得到匹配的下界。接受比特是完整谱序坐标的函数，同一下界由数据处理不等式给出。
+
+#### 用同一信号态校准 {#ou-zeta-signed-window-adjacent-calibration}
+
+即使每次调用都只能制备所选频率下的未知信号态，有限截断的调用预算仍为同一最优阶。沿用接受比特、时间偏移与谱律，取两个相邻设置 $s_1=c_2-2h$、$s_2=c_2-h$。每次调用独立等概率地选取设置下标 $j$ 与移位符号 $q$。给定 $\Gamma,\beta$，记 $Z$ 的条件均值为 $C_j-qD_jy$，其中
+$$
+C_j=\cos(\Gamma(s_j+\beta))\cos(\Gamma b),\qquad
+D_j=\sin(\Gamma(s_j+\beta))\sin(\Gamma b).
+$$
+由 $s_2-s_1=2b$，余弦相减与正弦相加给出同一表达式
+$$
+C_1-C_2=D_1+D_2
+=2\sin\bigl(\Gamma(s_1+b+\beta)\bigr)\sin(\Gamma b)\cos(\Gamma b).
+$$
+因此在 $s_1$ 取 $Z$、在 $s_2$ 取 $-Z$，对 $j,q$ 取平均后所得符号的均值为 $(D_1+D_2)/2$。符号 $-qZ$ 的均值为 $y(D_1+D_2)/2$。用不同的新调用生成这两种读数。在给定实验共享偏移的条件下，接受后得到独立的校准符号与信号符号。校准符号来自同一未知态，对 $q$ 取平均消除了它对 $y$ 的依赖。
+
+接受比特只依赖谱序坐标。接受后，两个设置的实际相位与 $c_2|\Gamma|$ 相差都不超过 $5/128$，因而相应的正弦都至少为 $11/128$。又有 $hU/4<b|\Gamma|\le hU/2$，所以两路符号共享 $hU$ 阶的正对比度。等待接受的几何随机变量与接受读数独立，均值仍为 $1/p$。使用相同的停止参考游走和原始调用上限，即达前述预算。前一节的下界已覆盖可以另行制备参考态的较大过程类。[共享对比度的两路读数预算](#ou-zeta-signed-window-contrast-cost)
+
+#### 哪些时间设置必须保密？ {#ou-zeta-signed-window-timing-visibility}
+
+沿用已冻结的经典 RH 输入与上文的符号测量模型。隐藏偏移 $\beta\in[-b,b]$ 与本次新抽取的零点坐标独立。偏移律可以依赖查询频率、过去记录，以及标称位置 $s$ 或移位符号 $q$ 中的一项。偏移律能看到 $q$ 时，即使保留完整零点谱，带符号素数目标也可能无法识别。偏移律能看到 $s$ 而 $q$ 保密时，任意固定的非空有限截断仍可能使目标无法识别。这里 $r,\epsilon$ 充分小，阈值可依赖固定截断。若保留完整谱并在偏移确定后等概率抽取新的 $q$，单个标称位置 $s=2b$ 达到最优调用阶
+$$
+\frac{r^{-4}\epsilon^{-2}\log(1/\alpha)}{b\log(1/b)}
+$$
+其中常数对充分小的 $b>0$ 一致，成本以测量符号的探针调用次数计。在两个不可识别结论中，若偏移律可以区分制备类型，也允许调用参考态。
+
+在保留谱序坐标 $\gamma$ 处，记 $a=\cos(b\gamma)$、$d=\sin(b\gamma)$。令 $\phi(\gamma)=\mathbb E e^{i\gamma\beta}$，$y=\widehat K(u)$，则测量符号的条件均值为
+$$
+\operatorname{Re}\bigl(e^{i\gamma s}\phi(\gamma)(a+iqyd)\bigr).
+$$
+取同一位移 $S=L+1$ 的两个恢复核。输入零取未修正核，输入一将其与修正核混合，修正核的权重是 $3\epsilon$ 除以两恢复核的目标差。两个输入的一阶绝对矩均为 $r$，目标相差 $3\epsilon$。未修正核的二次边缘给出 $A^2y_0\to(c/2)(S-x)^2$，在 $u=A+x$、$|x|\le L$ 上一致。故 $y_0,y_1\asymp r^2$，且 $y_0/y_1=1+O(\epsilon)$ 在整个查询窗口上一致。[全窗口下界](#ou-zeta-signed-whole-window)
+
+若偏移律能看到 $q$，在输入 $\ell$ 处分别以概率 $(1+qy_{1-\ell})/2$ 和 $(1-qy_{1-\ell})/2$ 取偏移 $b$ 与 $-b$。两个输入在实部表达式中都有相同乘积 $(a+iqy_0d)(a+iqy_1d)$，对任意实数 $s,\gamma$ 均成立。
+
+若偏移律能看到 $s$，且使用固定有限截断，在输入零采用均匀偏移律。记其在各个不同的正谱序坐标 $\gamma_i$ 处的矩为 $\phi_i^0$。对输入一规定
+$$
+\phi_i=e^{-i\gamma_i s}\bigl(\operatorname{Re}(e^{i\gamma_i s}\phi_i^0)
++i(y_0/y_1)\operatorname{Im}(e^{i\gamma_i s}\phi_i^0)\bigr).
+$$
+这些矩使两个 $q$ 取值及正负谱序坐标的条件均值均相同。矩相对 $\phi^0$ 的改变量为 $O(\epsilon)$，对 $s,u$ 一致。为实现这一改变量，令 $V$ 为各保留频率在偏移 $\beta$ 上的余弦和正弦组成的向量，$\bar V$ 和 $G$ 为其在均匀律下的均值和协方差。若这些函数的线性组合在区间上恒定，由指数频率互异及线性无关，所有系数均为零，故 $G$ 正定。令 $\Delta$ 为所需实矩增量向量，则相对均匀律的密度 $1+(G^{-1}\Delta)^{\mathsf T}(V-\bar V)$ 总质量为一，并恰好实现这些增量。对每个固定截断，只要 $\epsilon$ 充分小，密度就处处为正。
+
+两种构造都使两个输入在每个观测到的谱序坐标处有相同的条件二值分布。若允许参考调用，在两个输入处对参考调用使用同一偏移律。逐次取条件期望，自适应记录的分布也完全相同。两个成功区间不相交，故最坏情形的失败概率至少为 $1/2$。
+
+若每个标称位置满足 $|s|\le M$，有限截断的误差阈值可以显式给出。设截断内有 $m\ge1$ 个不同的正零点纵坐标，偏移律能看到 $s$，移位符号 $q$ 保密。则对充分小的 $r$，任意调用预算下的最坏失败概率至少为 $1/2$，只要
+$$
+0<\epsilon\le c_{f,L}[C(1+M/b)]^{-2m}.
+$$
+这里 $C$ 是绝对常数，$r$ 的小量条件只依赖固定的测试函数和窗口。由零点计数 $m\lesssim H\log(3+H)$ 可知，若要在误差 $\epsilon<c_{f,L}$ 下统一达到大于 $1/2$ 的成功概率，截断高度 $H$ 必须满足
+$$
+\log(c_{f,L}/\epsilon)\lesssim H\log(3+H)\log(2+M/b).
+$$
+
+令 $\nu$ 是 $[-b,b]$ 上的均匀概率测度，$\nu_s$ 是映射 $\beta\mapsto-2s-\beta$ 下的推前。令 $D=2m+1$、$\tau=b/D$，并取频率集 $\Omega=\{0,\pm\gamma_1,\ldots,\pm\gamma_m\}$。对 $t>b$，写成 $t=\beta_0+N\tau$，其中 $N=\lfloor(t+b)/\tau\rfloor$，$\beta_0\in[-b,-b+\tau)$。把 $z^N$ 除以以 $e^{i\omega\tau}$（$\omega\in\Omega$）为根的首一多项式，记余式为 $\sum_{j<D}q_{Nj}z^j$。若节点重合，仍按重数取根。共轭对称保证余式系数为实数，并给出
+$$
+e^{i\omega t}=\sum_{j<D}q_{Nj}e^{i\omega(\beta_0+j\tau)}
+\qquad(\omega\in\Omega).
+$$
+右边的插值点均在 $[-b,0)$。对 $t<-b$ 将此式应用于 $-t,-\omega$，插值点反射到 $(0,b]$。原来就在 $[-b,b]$ 内的点直接保留。
+
+在余式的 Newton 展开中，$z^N$ 的 $k$ 阶差商等于所有总次数为 $N-k$ 的 $k+1$ 元单项式之和。这由差商递推得到，并由连续性延拓到重合节点；单项式共有 $\binom Nk$ 项，且节点模长为一。每个次数为 $k$ 的 Newton 基多项式的系数绝对值之和至多为 $2^k$，所以
+$$
+\sum_{j<D}|q_{Nj}|\le\sum_{k<D}2^k\binom Nk
+\le D[6e(1+M/b)]^{D-1}.
+$$
+最后一界使用外推部分的 $D\le N\le2D(1+M/b)$，以及 $\binom Nk\le(eN/k)^k$。
+
+对 $t$ 按 $\nu_s$ 积分这些带符号的点替换。源区间长度为 $2b$，故每个外推分支至多经过 $2D+2$ 个源网格单元。在每个源单元内，固定插值下标的像是平移或反射，且不同下标落在不交的像单元内，端点除外。于是所得测度相对 $\nu$ 有实带符号密度 $w_s$，满足
+$$
+\|w_s\|_\infty\le1+(2D+2)D[6e(1+M/b)]^{D-1}.
+$$
+它在 $\Omega$ 上与 $\nu_s$ 的矩相同，特别地总质量为一。
+
+令 $k=y_0/y_1$，在输入一使用相对 $\nu$ 的密度 $(1+k)/2+(1-k)w_s/2$。由 $|1-k|\le C_{f,L}\epsilon$ 和上述阈值，此密度与一的偏差至多为 $1/2$，且积分为一。反射矩为 $e^{-2i\omega s}\overline{\phi^0(\omega)}$，故这次混合恰好保留 $e^{i\omega s}\phi^0(\omega)$ 的实部，并将虚部乘以 $k$。因此每个可查询位置、零点和移位符号的条件二值分布都与输入零相同，前面的自适应检验论证适用。
+
+##### 固定有限谱的尖锐半径 {#ou-zeta-signed-window-fixed-spectrum-radius}
+
+固定一次查询的频率，比较两个正坐标 $0<y_0\le y_1\le1$。固定 $m$ 个不同的正零点纵坐标 $\gamma_j$，保留纵坐标、移位符号 $q$ 和测量符号 $Z$，允许 $[-M,M]$ 内全部标称位置，其中 $M>0$。偏移律仍可见 $s$，且先于本次移位符号及纵坐标的抽样确定。令 $\Delta_b$ 为使两组单次调用分布族在每个位置均相交的 $1-y_0/y_1$ 的上确界。实现相交的两条偏移律可以随位置和输入变化。
+
+令 $N=2m$，$x_j=\gamma_j^2$，并令 $\ell_j$ 为节点 $x_j$ 上的拉格朗日基多项式。定义
+$$
+F(t)=1-\sum_j\ell_j(0)\cos(\gamma_j t),
+\qquad a=\frac{\prod_j\gamma_j^2}{N!},
+\qquad A=\max_{|s|\le M}|F(2s)|.
+$$
+则 $A>0$，且
+$$
+\lim_{b\downarrow0}\frac{\Delta_b}{b^{2m}}
+=\frac{2^{3-2m}a}{A}.
+$$
+
+对充分小的 $b$，各保留纵坐标处的 $\sin(b\gamma_j)$ 和 $\cos(b\gamma_j)$ 均非零。比较两个移位符号下的条件均值，得到 $e^{is\gamma_j}\phi_i(\gamma_j)$ 的实部相等，输入一的虚部等于输入零的虚部乘 $k=y_0/y_1$。等价地，输入一的矩等于输入零的偏移律与其在 $t\mapsto-2s-t$ 下的像按权重混合后的矩，其中反射分量权重为 $(1-k)/2$。
+
+$1,\cos(\gamma_jt),\sin(\gamma_jt)$ 的实线性组合由零点处的 $N$ 次泰勒多项式确定。偶次系数对应节点 $0,x_1,\ldots,x_m$ 的范德蒙德系统。奇次系数从各正弦项提出因子 $\gamma_j$ 后，对应节点 $x_1,\ldots,x_m$ 的范德蒙德系统。对 $1\le r\le N$，令 $f_r$ 的泰勒多项式为 $t^r$。插值给出 $\sum_j\ell_j(0)x_j^d$ 在 $d=0$ 时为一，在 $1\le d<m$ 时为零。在 $d=m$ 时，从 $x^m$ 减去 $\prod_j(x-x_j)$ 得到插值多项式，因此该和等于 $(-1)^{m+1}\prod_jx_j$。所以 $F(t)=a t^N+O(t^{N+2})$，$f_N=F/a$，且 $A>0$。
+
+同一个矩也给任意可行的 $\lambda=(1-k)/b^N$ 提供上界。固定 $0<s_*\le M$ 使 $F(-2s_*)>0$。两条偏移律的 $F$ 矩均为 $O(b^N)$。二者的 $F$ 矩之差等于 $(1-k)/2$ 乘以 $F(-2s_*-t)-F(t)$ 在输入零下的期望。对充分小的 $b$，这个期望有正的常数下界。因此所有可行的 $\lambda$ 一致有界。
+
+取缩放坐标 $\Phi_b(t)=(b^{-r}f_r(t))_{r=1}^N$。矩凸包 $K_b=\operatorname{conv}\Phi_b([-b,b])$ 收敛到 $x\in[-1,1]$ 对应的多项式曲线 $(x,x^2,\ldots,x^N)$ 的凸包 $K$。另外取混合向量
+$$
+(1-\lambda b^N/2)\Phi_b(bx)+(\lambda b^N/2)\Phi_b(-2s-bx),
+\qquad -1\le x\le1,
+$$
+的凸包 $L_{b,s,\lambda}$。两分布族相交当且仅当 $K_b$ 与该凸包相交。反射分量在 $r<N$ 的坐标趋于零，在末坐标趋于 $\lambda F(2s)/(2a)$。收敛对 $x$、$s$ 和有界的 $\lambda$ 一致，取凸包后得到豪斯多夫距离下的同样收敛。
+
+差体 $K-K$ 与末坐标轴的交为 $[-D,D]e_N$，其中 $D=2^{2-N}$。对两个低阶矩相同的概率律，其 $N$ 阶矩之差等于首一切比雪夫多项式 $2^{1-N}T_N$ 的积分之差。该多项式的一致范数为 $2^{1-N}$，给出上界。取 $T_N$ 按序排列的极值点 $z_0<\cdots<z_N$ 达到等号。由拉格朗日插值的最高次项系数，权重 $w_j=1/\prod_{i\ne j}(z_j-z_i)$ 对低于 $N$ 次的单项式求和为零，对 $z^N$ 求和为一。权重符号与 $T_N(z_j)$ 一致，绝对值之和为 $2^{N-1}$。分别归一化其正负两部分即得矩差为 $D$ 的两条概率律。
+
+任取 $N+1$ 个不同点，范德蒙德行列式表明其多项式矩向量仿射无关，因此 $K$ 满维。差体包含原点邻域内的一个球。由凸性，$(-D,D)e_N$ 内任意闭子线段上的各点均为差体内同一正半径的球心。若 $\lambda<2aD/A$，所有极限差体 $K-K-(\lambda F(2s)/(2a))e_N$ 因而包含原点邻域内的同一个球。支撑函数一致收敛，所以对充分小的 $b$ 和全部位置，$0\in K_b-L_{b,s,\lambda}$。反过来，选取达到 $A$ 的位置，沿任意有界的可行 $\lambda$ 序列取极限。极限差体包含零，故 $\lambda A/(2a)\le D$。这就给出所述公式。
+
+##### 完整谱读出的恢复 {#ou-zeta-signed-window-full-spectrum-recovery}
+
+为证明 $q$ 保密时完整谱下的上界，令 $x=(s+\beta)/b\in[1,3]$，取固定整数 $m>3$，使用半整数频率格 $\xi_n=(n+\tfrac12)\pi/m$，$n\ge0$。取 $\delta>0$，使谱带 $|\lambda-\xi_n|<\delta$ 互不相交，$e^{m\delta}-1<1$，且每个谱带上 $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$。在重标频率 $\lambda=b\gamma$ 下，每带至少有 $M\asymp b^{-1}\log(1/b)$ 个按重数计的实际正零点。零点计数增量的主项至少为 $b^{-1}\log((n+1)/b)$ 的常数倍，端点误差为 $O(\log((n+1)/b))$。从每带选出 $M$ 个零点记录，编号为 $k=1,\ldots,M$。
+
+固定 $k$ 时，$\lambda_{nk}$ 对应的归一化余弦函数是 $L^2(0,m)$ 上半整数余弦正交归一基的扰动。在合成算子的泰勒展开中，由相应半整数余弦或正弦系的正交归一性及 $\|x^j\|_\infty=m^j$，第 $j$ 阶项的算子范数至多为 $(m\delta)^j/j!$。总扰动范数至多为 $e^{m\delta}-1$，所以合成算子可逆，逆算子的范数有统一上界。将 $\min(x,1)$ 的导数在扰动余弦系中展开，记系数为 $a_{nk}$，则 $\sum_n|a_{nk}|^2\le C_m$ 对 $k$ 一致。从零积分是从 $L^2(0,m)$ 到 $C([0,m])$ 的连续映射，故 $\sum_n(a_{nk}/\lambda_{nk})\sin(\lambda_{nk}x)=1$ 在 $[1,3]$ 上一致收敛。
+
+给定谱序坐标的绝对值，在其重数内均匀选取一个记录编号。选中的记录 $(n,k)$ 的概率 $p_{nk}$ 与 $(\gamma_{nk}^2+1/4)^{-1}$ 成正比。在该记录上取读数
+$$
+-qZ\,\frac{a_{nk}}{M p_{nk}\lambda_{nk}\sin\lambda_{nk}}
+$$
+其余记录取零。给定该零点记录及当前偏移，对 $-qZ$ 取期望得到 $y\sin(\lambda_{nk}x)\sin\lambda_{nk}$。对 $M$ 个积分级数取平均，得到读数均值 $y$。不同零点记录对应互斥事件，而 $p_{nk}\lambda_{nk}^2\gtrsim b^2$，故读数的二阶矩至多为 $C_m/(Mb^2)$。给定 $q,Z,\Gamma$ 对辅助编号取条件期望，可以保持均值并使二阶矩不增。
+
+乘以前面的素数权重，条件二阶矩为 $O_{f,L}(r^{-4}/[b\log(1/b)])$。有限读数表有同一二阶矩界，并可由一致收敛使条件偏差不超过 $\epsilon/2$。即使偏移随过去记录改变，条件 Chebyshev 不等式和分组中位数仍给出上界。之前在偏移为零时得到的逐次相对熵界对任意标称位置成立，因为其中的三角不等式对每个 $s$ 都成立。该界中的因子 $\mathbb E\sin^2(b\Gamma)=O(b\log(1/b))$ 给出匹配的下界。[完整谱序坐标下的相对熵界及分组估计](#ou-zeta-signed-window-ordinate-bit)

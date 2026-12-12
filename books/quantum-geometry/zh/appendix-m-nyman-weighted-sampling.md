@@ -176,6 +176,43 @@ $$
 
 当试算点位于上限时，即使乘子严格为正，松弛项也为零。取权重 $(1,1,0)$、尺度 $t=399/400$ 与上限处的试算点 $(25210203/50000000,19/20)$。精确有理数求值验证，取乘子 $3302293/500000$ 时，调整后的两个偏导的绝对值都不超过 $10^{-5}$。两个物理深度误差各不超过 $3/250000$。若使用近似算术，$R$ 的上界须计入同一合法试算点上两个调整后偏导的求值误差。
 
+上述固定模数适用于各个上限。内权项分母中的 $a$ 和 $b-a$ 都不超过 $c$，这给出更强的模数，并可代回同一试算证书。
+
+::: {.theorem #thm-app-m-nyman-capped-curvature title="联合曲率的增长阶为上限的负五次幂" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_capped_curvature_bounds"}
+设 $0<c\le1$、$\alpha,\gamma\ge0$ 且 $\beta>0$。若 $F(a,b)-m(a^2+b^2)/2$ 在三角形 $0<a<b\le c$ 上凸，称 $m$ 为联合曲率模数。$81\beta/(32c^5)$ 是一个联合曲率模数，且任一联合曲率模数满足
+
+$$
+m\le\frac{128(88\alpha+256\beta+16\gamma)}{c^5}.
+$$
+
+:::
+
+::: proof
+内权项的分母为 $a^2(2-a)(b-a)(2-a-b)$。将 $a$ 和 $b-a$ 各除以 $c$ 后，$-2\log a$ 和 $-\log(b-a)$ 给出与 $c^{-2}$ 成比例的二次曲率。内侧权重项的正下界为 $81\beta/(16c^3)$，再用指数的切线不等式，把对数的曲率估计转成原项的联合曲率，得到 $c^{-5}$ 的增长阶。求上界时，对 $(c/4,c)$ 和 $(c/2,c)$ 应用中点凸性。两端点代价均受 $(88\alpha+256\beta+16\gamma)/c^3$ 控制，而坐标间距的平方为 $c^2/16$。
+
+完整证明由 Lean 内核检查。
+:::
+
+固定权重后，上下界确定了 $c$ 的幂次。以下将该下界用作试算证书的曲率模数。前面的唯一性定理表明，对每个 $0<t\le1$，包括单位尺度，都有唯一的最优设计。
+
+::: {.theorem #thm-app-m-nyman-scaled-capped-trial title="尺度依赖曲率收紧两个物理深度误差界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_scaled_capped_trial_certificate"}
+设 $0<t\le1$、$\alpha,\gamma\ge0$ 且 $\beta>0$。令 $c=1-\sqrt{1-t}$、$m=81\beta/(32c^5)$。尺度 $t$ 下存在使代价最小的设计。对任意合法试算点 $(a,b)$、非负乘子 $\lambda$ 和上述调整后梯度范数的上界 $R$，试算点到该设计的变换坐标欧氏距离至多为
+
+$$
+\frac{R+\sqrt{R^2+4m\lambda(c-b)}}{2m}.
+$$
+
+两个物理深度误差各至多为此值的两倍。
+:::
+
+::: proof
+以尺度依赖曲率代入可行线段上的估计。约束在得到的二次不等式中贡献 $\lambda(c-b)$，物理深度映射的利普希茨常数为二。
+
+完整证明由 Lean 内核检查。
+:::
+
+在单位尺度上，$m=81\beta/32$。取 $t=3/4$ 时，上限为 $1/2$。当试算点达到上限，松弛项为零，物理深度误差界 $2R/m$ 为固定试算点、乘子和 $R$ 时使用单位尺度曲率模数所得误差界的三十二分之一。对权重 $(1,1,0)$，取试算点 $(3383422951/10000000000,1/2)$ 及乘子 $5968430041207/10000000000$。精确代入有理数可得两个调整后偏导的绝对值均不超过 $10^{-6}$。取 $R=3/2000000$，两个物理深度误差各不超过 $1/27000000$。
+
 ## 精确内读数
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="精确内读数下的外深度转折" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
@@ -185,6 +222,328 @@ $$
 ::: proof
 沿用上面的变换坐标，归一化代价分别以 $3\alpha/(4a)$ 和 $3\gamma/[4(b-a)]$ 为下界。锚点项使次水平集远离零内深度，外读数项使它远离节点碰撞。经过任意合法点的次水平集都包含于合法三角形内的一个紧集，因而最小值能够取到。外读数项的分母含 $b$ 和 $b-a$，两者共同确定 $(a,b)$。它们的负对数之和沿任意非退化线段严格凸。由同样的嵌套三角形论证得到精确的外深度上限。尺度 $1/2$ 的径向比较使最优点取到该尺度的外端点，因而 $v_*\ge1/2$。尺度一的端点比较在 $\gamma\ge\alpha$ 时利用锚点项严格下降，在 $\gamma<\alpha$ 时利用向内移动带来的改进。
 :::
+
+### 最佳曲率的极限系数
+
+::: {.theorem #thm-app-m-nyman-capped-curvature-limit title="最佳曲率的极限系数可达" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit.weighted_capped_curvature_limit"}
+固定 $\alpha,\gamma\ge0$ 和 $\beta>0$。对 $0<c\le1$，令 $m(c)$ 为使 $F(a,b)-m(a^2+b^2)/2$ 在 $0<a<b\le c$ 上凸的实数 $m$ 的上确界。当 $c\downarrow0$ 时，$c^5m(c)$ 收敛到一个正数。该极限是下式可达的最小值
+$$
+\min_{0<u<1,\,\|h\|_2=1}D^2G(u,1)[h,h],
+\qquad
+G(u,v)=\alpha\left(\frac1{u^2v}+\frac1{uv^2}\right)
+       +\frac{\beta}{u^2(v-u)}+\frac{\gamma}{v^2(v-u)}.
+$$
+
+对每个 $0<u<v<1$ 及 $\|h\|_2=1$，$D^2G(u,v)[h,h]$ 严格大于该最小值。
+:::
+
+::: proof
+当 $0<c\le1$ 时，在 $0<u<v\le1$ 上令 $G_c(u,v)=c^3 F(cu,cv)$。这个有理函数族光滑延伸到 $c=0$，在那里等于 $G$。它的方向二阶导数局部一致收敛到 $G$ 的方向二阶导数。内权项为各单位方向给出对 $0\le c\le1$ 一致的下界 $3\beta/[8u^2(v-u)]$。固定一个内点给出有界的比较值，因此所有最小点都落在远离 $u=0$ 和 $u=v$ 的同一个紧集上，可以由一致收敛交换极限与最小值。Hessian 判据经连续性延伸到上边界，故 $c>0$ 时的最小值等于 $c^5m(c)$。由于 $G$ 是 $-3$ 次齐次函数，$(u,v)$ 处的方向二阶导数等于同一方向在 $(u/v,1)$ 处读数的 $v^{-5}$ 倍。由其正性，$v<1$ 时曲率沿相同方向严格下降至上边界，因此每个使曲率最小的深度对都满足 $v=1$。
+
+开凸域上的 Hessian 判据见 Boyd 与 Vandenberghe 的 *Convex Optimization* §3.1.4。完整证明已经 Lean 内核核验。 [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=85)
+:::
+
+固定权重后，极限系数可由一元最小化求出，即沿上边界取 Hessian 的较小特征值，再对内坐标取最小值。
+
+#### 仅内权非零时的精确系数
+
+::: {.theorem #thm-app-m-nyman-pure-inner-curvature-limit title="纯内权情形的极限系数公式" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit"}
+令 $\alpha=\gamma=0$，固定 $\beta>0$。存在唯一实数 $r>2$ 满足
+$$
+-12r^6+88r^5-172r^4+192r^3-255r^2+234r-72=0.
+$$
+归一化曲率 $c^5m(c)$ 收敛到
+$$
+\beta\,\frac{8(1+r)^5(2r-3)}{r^2(3r-4)(2r^2+3)}.
+$$
+在极限问题中，Hessian 在截断三角形和单位方向上的最小值等于这个系数。每个达到最小值的深度对都是 $(r/(1+r),1)$。
+:::
+
+::: proof
+由最佳曲率极限定理，每个最小点都在 $v=1$。在该边界上令 $r=u/(1-u)>0$。在归一化深度坐标 $(u,v)$ 中，$G/\beta$ 的 Hessian 等于下列矩阵乘以 $2(1+r)^5/r^4$
+$$
+\begin{pmatrix}
+r^2-2r+3 & r-r^2\\
+r-r^2 & r^2
+\end{pmatrix}.
+$$
+矩阵的行列式是 $2r^2$，迹为 $2r^2-2r+3$。当 $0<r\le2$ 时，缩放后的行列式除以迹给出至少为 $30$ 的下界。在 $r=5$ 处，与 $(1,21/25)$ 同向的单位方向给出的值严格小于 $30$。因此，使曲率最小的比例必在 $r>2$，此时两个特征值不同。
+
+记上面矩阵的较小特征值为 $\mu$。在最小点对 $2(1+r)^5\mu/r^4$ 求导，并利用 $\mu^2-(2r^2-2r+3)\mu+2r^2=0$，得 $(3r-4)(2r^2+3)\mu=4r^2(2r-3)$。消去 $\mu$ 即得定理中的多项式。令 $r=2+x$ 并将多项式方程除以 $x^3$，得到
+$$
+208/x^3+750/x^2+929/x+416=12x+56x^2+12x^3.
+$$
+在 $x>0$ 上，左侧严格递减，右侧严格递增。因此达到最小值的比例是该多项式在 $r>2$ 上的唯一根。代入 $\mu$ 的表达式即得系数。
+
+完整证明已经 Lean 内核核验。
+:::
+
+#### 仅外权为正时的精确系数
+
+::: {.theorem #thm-app-m-nyman-pure-outer-curvature-limit title="纯外权系数在延拓边界上取得" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit.pure_outer_curvature_limit"}
+令 $\alpha=\beta=0$，固定 $\gamma>0$。对 $0<c\le1$，令 $m(c)$ 为使 $F(a,b)-m(a^2+b^2)/2$ 在 $0<a<b\le c$ 上凸的实数 $m$ 的上确界。则
+$$
+\lim_{c\downarrow0} c^5m(c)=\gamma(7-\sqrt{41})
+$$
+极限代价 $G(u,v)=\gamma/[v^2(v-u)]$ 在延拓域 $0\le u<v\le1$ 与欧氏单位方向上的最小方向曲率为 $\gamma(7-\sqrt{41})$，且在 $(0,1)$ 的某个单位方向取得。延拓域中的其余深度对在每个单位方向上都给出严格更大的值。沿 $v=1$ 和 $u\downarrow0$ 的合法深度对可逼近原域 $0<u<v\le1$ 上的下确界。
+:::
+
+::: proof
+在 $0<v\le1$ 时，归一化代价 $c^3 F(cu,cv)$ 在 $u=0$ 处有光滑延拓。对 $0\le c\le1$，其单位方向 Hessian 有一致下界 $3\gamma/[8v^2(v-u)]$。固定一个边界试点即可给出最小值的上界。下界将最小点限制在同一个远离 $u=v$ 的紧集上，由连续性可交换极限与最小值。Hessian 判据与由合法深度逼近的连续性表明，当 $c>0$ 时延拓域的最小值等于 $c^5 m(c)$。
+
+在 $c=0$ 时，Hessian 随 $v$ 按 $v^{-5}$ 缩放。相对间隔 $(v-u)/v=1$ 时，提出 $\gamma$ 后的归一化矩阵为 $\left(\begin{smallmatrix}2&-4\\-4&12\end{smallmatrix}\right)$。用平方和比较二次型可知，缩小相对间隔会在每个单位方向上严格增加曲率。相对间隔为一时的较小特征值是 $7-\sqrt{41}>0$，所以 $v<1$ 也会严格增加曲率。
+
+完整证明经 Lean 内核核验。
+:::
+
+#### 仅有锚权时的精确系数
+
+::: {.theorem #thm-app-m-nyman-pure-anchor-curvature-limit title="等深角点达到纯锚权的曲率系数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureAnchorCurvatureLimit.pure_anchor_curvature_limit"}
+令 $\beta=\gamma=0$ 并固定 $\alpha>0$。设 $m(c)$ 是使 $F(a,b)-m(a^2+b^2)/2$ 在 $0<a<b\le c$ 上为凸函数的实数 $m$ 的上确界。则
+$$
+\lim_{c\downarrow0} c^5 m(c) = 4\alpha .
+$$
+在延拓域 $0<u\le v\le1$ 上，极限代价 $G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})$ 在任何欧氏单位方向的 Hessian 值都至少为 $4\alpha$。在 $(1,1)$，存在取等的单位方向。延拓域内其余深度对的每个单位方向都给出严格更大的曲率。
+:::
+
+::: proof
+当 $0\le c\le1/2$ 时，归一化锚代价在正深度处光滑延拓到等深边界。第一项的对数曲率与第二项的凸性给出单位方向 Hessian 下界 $3\alpha/(4u^2v)$。此界将最小点限制在远离 $u=0$ 的共同紧集上。联合连续性给出最小值的收敛。Hessian 判据与从严格有序深度逼近时的连续性保证延拓域上的最小值等于小正尺度的 $c^5m(c)$。
+
+在 $c=0$，齐次性将 Hessian 化为边 $v=1$ 上的值乘以 $v^{-5}$。平方和分解表明，在这条边上，方向 Hessian 随 $x=1/u$ 严格增加。当 $x=1$ 时，将其矩阵除以 $\alpha$ 得到对角元为 $8$、非对角元为 $4$ 的矩阵，较小特征值为 $4$，对应的单位特征向量与 $(1,-1)$ 平行。合法深度对沿 $v=1$、$u\uparrow1$ 逼近该角点。
+
+完整证明由 Lean 内核检查。
+:::
+
+#### 固定上限的径向阈值
+
+令锚权为一、两个间距权为零。记 $F_c$ 为归一化代价，$q_c(m)$ 为其在等深点 $(m,m)$ 沿单位反对角方向 $d_-=(1,-1)/\sqrt2$ 的曲率。令 $P(x)=40-76x+53x^2-24x^3$。
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="固定上限的径向极小值与分离样本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum"}
+对任意实数 $c,m$，若 $m>0$ 且 $cm<1$，则
+
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5},\qquad q_c'(m)=-\frac{P(cm)}{2(1-cm)^2m^6}.
+$$
+
+$P$ 的唯一实根 $\rho$ 位于 $(0.82224,0.82225)$。对每个 $0<c<1$，$q_c$ 在 $0<m\le1$ 上的唯一极小点是 $\min(1,\rho/c)$。若 $c>\rho$，存在 $0<u<v\le1$，使 $F_c$ 在 $(u,v)$ 沿 $d_-$ 的曲率严格小于 $q_c(1)$。取 $c=1/2$，$F_c$ 在 $(1/2,1)$ 沿单位方向 $(-7/25,24/25)$ 的曲率严格小于 $q_{1/2}(3/4)$。 在全部分离深度 $0<u<v\le1$ 和全部欧氏单位方向 $d$ 上，Hessian 的下确界是 $q_c(m_*)$，其中 $m_*=\min(1,\rho/c)$。每个分离样本的单位方向 Hessian 值都严格大于该下确界。
+:::
+
+在等深点沿反对角线求两次导数得到曲率公式，$P$ 的符号决定径向单调性，连续性把内部极小点相对于角点的严格改进传到分离样本。固定均值的例子给出 $1420488/78125<25472/1215$，表明同均值的对角曲率并非所有方向的下界。 为了得到精确下界，在均值与间距的标准正交基底中从 Hessian 减去 $q_c(m_*)I$。由径向下界，正间距处的间距方向对角元严格为正。对行列式消去正分母后，代入非负比值变量，按 $c=\rho$ 分区，并在上限达到阈值的区域内按 $cm=\rho$ 再分区。利用 $P(\rho)=0$ 约化，并用 $\rho$ 的有理端点界核验正性。令 $h\downarrow0$，$(m_*-2h,m_*-h)$ 沿 $d_-$ 的 Hessian 趋于 $q_c(m_*)$，这条路径也适用于 $m_*=1$。定理使用零间距权。从正间距权取极限，还需控制等深点附近的奇异 Hessian。
+
+#### 弱锚权的五次根位移
+
+::: {.theorem #thm-app-m-nyman-weak-anchor-curvature-limit title="弱锚权下曲率与极小深度的渐近律" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit"}
+固定外权 $\gamma>0$，令内权 $\beta=0$。对每个固定的 $\alpha>0$，记 $L(\alpha)$ 为极限代价
+$$
+G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})+\frac{\gamma}{v^2(v-u)}
+$$
+在 $0<u<v\le1$ 上的最小欧氏单位方向 Hessian 值。该最小值为正且可以取得，每个极小深度对都满足 $v=1$。在权重固定时，物理代价的最优凸性模量 $m(c)$ 满足 $c\downarrow0$ 时 $c^5m(c)\to L(\alpha)$。
+
+令 $\alpha=\gamma\varepsilon$、$s=\varepsilon^{1/5}$、$k=(\sqrt{41}-5)/4$，并记
+$$
+A=\frac{6-20k+20k^2}{1+k^2},\qquad
+B=\frac{6}{1+k^2},\qquad r_*=(4B/A)^{1/5}.
+$$
+当 $\varepsilon\downarrow0$ 时，
+$$
+\frac{L(\gamma\varepsilon)/\gamma-(7-\sqrt{41})}{s}\longrightarrow\frac54Ar_*.
+$$
+任取一族极小深度，均有 $u/s\to r_*$，且存在对所有极小选择通用的常数 $C>0$，使其取得最小值的欧氏单位方向 $(x,y)$ 在充分小的正 $\varepsilon$ 下满足 $|y-kx|\le Cs$。
+:::
+
+::: proof
+两项权重均为正时，固定权重的曲率结论给出边 $v=1$ 上的最小值与小尺度极限。在这条边上去掉锚权项并提出 $\gamma$，外项 Hessian 的边界最小值在 $u=0$ 取得，最小特征空间由 $(1,k)$ 张成。取该方向并令 $u=r_*s$，得到阶为 $s$ 的曲率超额上界。对实际的极小单位方向 $(x,y)$，外项超额同时控制 $u$ 和 $(y-kx)^2$。因此 $x^2$ 有正下界，同一方向上的锚项 Hessian 据此将 $r=u/s$ 限制在远离零的范围内。
+
+在所得的正比例紧区间上，相对于纯外项边界二次型的归一化差值连续延拓到 $s=0$。极小方向的坐标平方和坐标乘积趋于沿 $(1,k)$ 的单位向量所对应的值，极限修正为 $Ar+B/r^4$。非负的边界超额与固定方向试点分别给出归一化最小值的下界和上界。轮廓超额控制到唯一极小点 $r_*$ 的距离平方。
+
+在实际极小深度 $u$ 处，再用同一深度上的单位特征向量试算。设 $z=y-kx$，两个方向的边界二次型之差为 $(5+\sqrt{41})z^2$。归一化修正对方向只通过 $x^2,xy,y^2$ 线性依赖。这三个量与特征向量对应值之差都含因子 $z$，商在单位圆上有界。修正的系数在所得的紧区间上也有界，所以同深度比较给出 $(5+\sqrt{41})z^2\le Ms|z|$，其中 $M$ 与极小选择无关。这就给出线性方向界。先固定权重令尺度上限趋于零，再令 $\alpha/\gamma$ 趋于零。
+
+完整证明由 Lean 内核检查。
+:::
+
+#### 弱外权引起的四次根偏移
+
+::: {.theorem #thm-app-m-nyman-weak-outer-curvature-limit title="弱外权的曲率与最小间距渐近式" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit"}
+固定锚权 $\alpha>0$，令内权 $\beta=0$。对每个固定的外权 $\gamma>0$，极限代价
+$$
+G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})+\frac{\gamma}{v^2(v-u)}
+$$
+在 $0<u<v\le1$ 上的欧氏单位方向 Hessian 取得正的最小值 $L(\gamma)$，所有取得最小值的深度对都在 $v=1$ 上。对应物理代价的最佳凸性模量 $m(c)$ 满足 $c^5m(c)\to L(\gamma)$，其中 $c\downarrow0$ 时权重固定。
+
+令 $\gamma=\alpha\varepsilon$、$s=\varepsilon^{1/4}$，并记 $r_*=(6/5)^{1/4}$。当 $\varepsilon\downarrow0$ 时，
+$$
+\frac{L(\alpha\varepsilon)/\alpha-4}{s}\longrightarrow\frac{40}{3}r_*.
+$$
+对任意选取的最小深度族，都有 $(1-u)/s\to r_*$。
+:::
+
+::: proof
+在固定正权重下，锚项和外项的方向曲率下界分别将最小点隔离在 $u=0$ 和 $u=v$ 之外。共同紧集上的连续性及 Hessian 判据给出物理模量极限。极限 Hessian 的 $v^{-5}$ 齐次因子将最小点推到 $v=1$。
+
+令 $r=(1-u)/s$。在同一实际深度和方向上使用两项曲率下界，可将 $r$ 限制在远离零的固定紧区间。在平行和垂直于 $(1,-1)$ 的坐标中，反对角试算方向给出轮廓 $10r+4/r^3$，归一化误差由常数乘 $s$ 控制。完成平方给出任意单位方向的匹配下界。轮廓在 $r_*$ 处唯一取到最小值，偏离 $r_*$ 的代价由平方距离控制。两个极限依次取，先固定权重令 $c\downarrow0$，再令外权相对锚权趋零。
+
+完整证明由 Lean 内核检查。
+:::
+
+内外两项共同分担趋于零的总权重时，四次根律仍成立。固定 $\alpha>0$，令 $\beta=\alpha\varepsilon t(\varepsilon)$、$\gamma=\alpha\varepsilon(1-t(\varepsilon))$，并设充分小的正 $\varepsilon$ 下 $0\le t(\varepsilon)\le1$。份额可以没有极限。记 $s=\varepsilon^{1/4}$。每个极小深度仍满足 $v=1$，且 $(1-u)/s\to r_*$。最小方向曲率 $L$ 满足 $(L/\alpha-4)/s\to(40/3)r_*$。
+
+在 $0<u<v\le1$ 上，极限内项恰好分解为
+
+$$
+\frac1{u^2(v-u)}
+=\frac1{u^2v}+\frac1{uv^2}+\frac1{v^2(v-u)}.
+$$
+
+恒等式只要求 $0<u<v$，所以即使在 $v=1$ 上，沿任意方向经过合法深度的短线段也满足该式。因此权重 $(\alpha,\beta,\gamma)$ 与 $(\alpha+\beta,0,\beta+\gamma)$ 的极限方向 Hessian 相同。提出正因子 $\alpha+\beta$ 后，[@thm-app-m-nyman-weak-outer-curvature-limit] 中的有效比率为 $\eta=\varepsilon/(1+\varepsilon t(\varepsilon))$。有 $\eta^{1/4}/s\to1$ 和 $\varepsilon t(\varepsilon)/s\to0$。若 $J(\eta)$ 表示有效锚权为一时的最小 Hessian，则
+
+$$
+\frac{L/\alpha-4}{s}=
+\frac{J(\eta)-4}{\eta^{1/4}}\frac{\eta^{1/4}}{s}
++\frac{\varepsilon t(\varepsilon)}{s}J(\eta).
+$$
+
+弱外权律的深度极限对全部极小点一致。若一致性不成立，就在每个违反误差界的比率选取一个违反该界的极小点，并在其余比率任取极小点，与定理对任意选择成立矛盾。因此即使多个 $\varepsilon$ 给出同一个 $\eta$，也可以代入该比率。
+
+对每组固定的原权重，$\beta>0$ 时用固定正内权结论，$\beta=0$ 时用弱外权定理的固定权重结论，得到物理模量的小上限极限为同一最小 Hessian。
+
+有限上限改变了外项的有理系数。要在间距趋零时比较曲率，需要用同一深度对和方向上的零上限 Hessian 衡量误差。
+
+::: {.theorem #thm-app-m-nyman-outer-hessian-cap-relative title="外项 Hessian 的一致相对上限估计" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative"}
+设 $H_c$ 是归一化单位外项 $O_c$ 在 $(u,v)$ 沿方向 $d$ 的 Hessian，其中
+
+$$
+O_c(u,v)=\frac{(1-cu)^2+3}{v^2(2-cv)(v-u)(2-cu-cv)},\qquad
+O_0(u,v)=\frac{1}{v^2(v-u)}.
+$$
+
+对每个 $b<1$，存在 $C\ge0$，使得当 $0\le c\le b$、$0\le u<v\le1$ 时，对任意 $d\in\mathbb R^2$ 都有
+
+$$
+\lvert H_c-H_0\rvert\le CcvH_0.
+$$
+:::
+
+::: proof
+先把外项分成零上限的奇异项与光滑乘子。乘积求导时，用零上限 Hessian 控制奇异项的值和一阶导数。把外深度归一为一，得到有效上限 $cv$，两侧 Hessian 带有相同的缩放因子。完整证明由 Lean 内核检查。
+:::
+
+取 $c=v=1$ 和 $d=(1,0)$，记 $g=1-u$。此时 $H_1=18/g^4$、$H_0=2/g^3$，相对误差 $9/g-1$ 在 $g\downarrow0$ 时发散。
+
+在正上限下，内项的极点可以精确消去。记归一化的单位锚项、内项、外项代价为 $A_c,I_c,O_c$。令 $K(u,v)=1/(2uv)$，在有序三角形上有
+
+$$
+I_c-O_c-A_c=cK+c^3\frac{u^2+v^2-uv}{2uv(2-cu)(2-cv)}.
+$$
+
+锚项自身也有一阶修正 $A_c-A_0=cK+O(c^2)$。两个光滑项分别带有权重 $\alpha+\beta$ 与 $\beta$。
+
+::: {.theorem #thm-app-m-nyman-weighted-hessian-cap title="加权 Hessian 的光滑上限修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedHessianCapExpansion.weighted_cap_first_order"}
+令 $H_c$ 为实权重 $\alpha,\beta,\gamma$ 的归一化代价的 Hessian，$H_0$ 为同一组权重的极限 Hessian。各个方向 Hessian 均在同一深度 $(u,v)$ 和同一方向 $d\in\mathbb R^2$ 取值。对每个 $b<1$ 和 $\delta>0$，存在统一的 $C\ge0$，使得当 $0\le c\le b$ 且 $\delta\le u<v\le1$ 时，
+
+$$
+\left|H_c-H_0-c(\alpha+2\beta)H(K)\right|
+\le C\left[
+  \left(|\alpha+\beta|c^2+|\beta|c^3\right)(d_1^2+d_2^2)
+  +|\beta+\gamma|cvH(O_0)
+\right].
+$$
+
+:::
+
+::: proof
+极点消去后，锚项与内项的余项在闭深度盒 $[\delta,1]^2$ 上可以光滑延拓过 $u=v$，其二阶导数对 $c\in[0,b]$ 一致有界。相对估计 [@thm-app-m-nyman-outer-hessian-cap-relative] 在同一深度和方向控制外项的贡献。完整证明由 Lean 内核检查。
+:::
+
+该逐点估计允许有符号权重。在固定正上限下，当两个深度同时趋于零，纯锚项 Hessian 的余项可以沿径向发散。有效外项仍能产生关于 $c$ 的一阶误差，其中 $H(O_0)$ 保留对闭合间隙的依赖。联合曲率极限还需要定位近极小的深度与方向。
+
+### 弱间隙与小上限下的联合曲率
+
+最优曲率的上限修正取决于方向 Hessian 接近最小值的位置。变换深度的上限 $c$ 与间隙容差的尺度分别进入极限。
+
+::: {.theorem #thm-app-m-nyman-joint-curvature-limit title="弱间隙与小上限下的联合曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedJointCurvatureLimit.joint_curvature_limit"}
+固定 $\alpha>0$。令 $\varepsilon\downarrow0$，占比 $t=t(\varepsilon)$ 最终属于 $[0,1]$，上限 $c=c(\varepsilon)$ 最终为正且趋于零。取权重 $(\alpha,\beta,\gamma)=(\alpha,\alpha\varepsilon t,\alpha\varepsilon(1-t))$，记 $s=\varepsilon^{1/4}$。设 $m$ 为 $0<x<y\le c$ 上的最优物理曲率模数，$L$ 为相同权重下零上限归一化方向 Hessian 在 $0<u<v\le1$ 和 $d_1^2+d_2^2=1$ 上的下确界。则
+
+$$
+\frac{L/\alpha-4}{s}\longrightarrow \frac{40}{3}(6/5)^{1/4},
+\qquad
+\frac{c^5m-L}{\alpha c}\longrightarrow\frac12.
+$$
+
+:::
+
+在零上限处，内项可拆成锚项与外项，两项的有效权重分别为 $\alpha+\beta$ 与 $\beta+\gamma$。在正上限处，利用 [@thm-app-m-nyman-weighted-hessian-cap] 比较零上限极小点和距正上限归一化下确界至多 $c^2$ 的试探点处的 Hessian 增量。两组设计的深度都趋于 $(1,1)$，单位方向都满足 $d_1+d_2\to0$，带权外项 Hessian 都趋于零。沿这些方向，$1/(2uv)$ 的 Hessian 趋于 $1/2$。比较两个下确界保留了这一系数。
+
+两个极限给出 $c^5m/\alpha=4+\frac{40}{3}(6/5)^{1/4}s+c/2+o(s+c)$，涵盖 $c/s$ 振荡或趋于无穷的情形。若 $c/s\to\lambda<\infty$，则 $s$ 尺度的系数为 $\frac{40}{3}(6/5)^{1/4}+\lambda/2$。零上限处使用延拓后的归一化 Hessian。
+
+固定上限可以改变该系数。取 $\alpha=1$、$t=0$、$c=1$，对每个 $\varepsilon>0$，模数至少为 $81/16$，而 $L$ 趋于 $4$。此时差商最终与 $1/2$ 有正距离。
+
+#### 近极小曲率样本的深度与方向
+
+最优模数给出曲率的下界。要在误差小于四次根尺度时接近这个下界，采样的外深度、间隙和扰动方向必须同时满足相应的尺度关系。
+
+::: {.theorem #thm-app-m-nyman-near-minimizer-localization title="近极小曲率样本的四次根间隙与方向" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedNearMinimizerLocalization.weighted_near_minimizer_localization"}
+固定 $\alpha>0$，令 $\varepsilon\downarrow0$、$s=\varepsilon^{1/4}$，取最终属于 $[0,1]$ 的占比 $t=t(\varepsilon)$，并用权重 $(\alpha,\alpha\varepsilon t,\alpha\varepsilon(1-t))$。设 $H_c(u,v;d)$ 为上限归一化代价的方向 Hessian，$m$ 为正上限 $c$ 下的最优物理曲率模数。合法样本满足 $0<u<v\le1$ 与 $d_1^2+d_2^2=1$。
+
+若 $c=c(\varepsilon)$ 最终属于 $(0,1]$，则存在最终合法的样本族，满足 $0\le H_c-c^5m<s^2$ 最终成立，且 $(H_c-c^5m)/s\to0$。
+
+若 $c$ 最终为正且 $c/s$ 最终有上界，则对任意最终合法的样本族，$(H_c-c^5m)/s\to0$ 当且仅当以下三个极限同时成立：
+
+$$
+\frac{1-v}{s}\longrightarrow0,\qquad
+\frac{v-u}{s}\longrightarrow(6/5)^{1/4},\qquad
+\frac{(d_1+d_2)^2}{s}\longrightarrow0.
+$$
+
+:::
+
+::: proof
+对两方向证明中各自局部化的样本，Hessian 的上限增量与最优值的上限增量除以 $c$ 后同趋于 $\alpha/2$。由 $c/s$ 的上界可在零上限处研究一阶误差。径向投影 $(u,v)\mapsto(u/v,1)$ 给出五次齐次缩放，从而控制 $1-v$。外边界上，间隙剖面 $10r+4/r^3$ 在极小点附近有二次增长，旋转后的 Hessian 同时保留横向二次项。反过来，三个极限把剖面值压到最小值，并使径向和方向误差为 $o(s)$。完整证明由 Lean 内核检查。
+:::
+
+方向结论允许反对角线的两个符号。固定正上限仍有上述近极小样本。缩放定位的等价条件覆盖有界振荡的 $c/s$。
+
+#### 任意收缩上限下的近极小样本
+
+在重合深度处扣除上限修正，可将定位律推广到任意趋零的上限，包括 $c$ 远大于 $s$ 的情形。把精确上限展开中的三个光滑代价余项 $\mathtt{anchorFirst}$、$\mathtt{anchorSecond}$ 和 $\mathtt{innerThird}$ 分别记为 $A_1,A_{2,c},I_{3,c}$，并以 $D_-$ 表示在 $(1,1)$ 沿 $(1,-1)/\sqrt2$ 的二阶方向导数。修正量为
+
+$$
+J_c=c(\alpha+2\beta)D_-A_1+c^2(\alpha+\beta)D_-A_{2,c}+c^3\beta D_-I_{3,c}.
+$$
+
+::: {.theorem #thm-app-m-nyman-shrinking-cap-localization title="收缩上限下的中心化曲率与近极小样本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedShrinkingCapLocalization.weighted_shrinking_cap_localization"}
+权重、$s$ 和合法样本沿用 [@thm-app-m-nyman-near-minimizer-localization]。设 $c=c(\varepsilon)$ 最终为正且 $c\to0$，记 $M=c^5m$，并令 $L$ 为 [@thm-app-m-nyman-joint-curvature-limit] 中的零上限下确界。存在 $K\ge0$，使下式最终成立
+
+$$
+|M-L-J_c|\le Kcs.
+$$
+
+记 $B=4(\alpha+\beta)$、$q=Cc$。存在与权重、占比及上限路径无关的统一常数 $C\ge0$，使得 $|M-L-J_c|\le q(L-B)$ 最终成立，且此时每个满足 $u\ge1/3$ 的合法样本都满足
+
+$$
+(1-q)(H_0-L)-2q(L-B)\le H_c-M\le (1+q)(H_0-L)+2q(L-B).
+$$
+
+对任意最终合法的样本族，$(H_c-M)/s\to0$ 当且仅当
+
+$$
+\frac{1-v}{s}\to0,\qquad
+\frac{v-u}{s}\to(6/5)^{1/4},\qquad
+\frac{(d_1+d_2)^2}{s}\to0 .
+$$
+
+:::
+
+::: proof
+在 $1/3\le u<v\le1$ 上，单位权重的零上限锚项 Hessian 减去 $4$ 后控制到 $(1,1)$ 的深度位移与 $(d_1+d_2)^2$。权重为 $\alpha+\beta$ 时，锚项超额控制的是这两个量分别乘以 $\alpha+\beta$。交换两个深度保持每个光滑余项不变，使它们在角点的两个 Hessian 对角元相等。因此相对于反对角方向的单位方向值变化正比于 $(d_1+d_2)^2$。有界三阶导数控制深度变化，奇异外项的增量由 [@thm-app-m-nyman-outer-hessian-cap-relative] 的相对估计控制。对任意非负权重、$0\le c\le1/2$ 和该范围内的合法样本，得到定理中的统一估计
+
+$$
+|H_c-H_0-J_c|\le Cc\, [H_0-4(\alpha+\beta)] .
+$$
+
+当 $\varepsilon$ 充分小时，零上限的极小点和任意小误差的正上限试探点都落在该深度范围内。比较两侧下确界给出 $|M-L-J_c|\le Cc[L-4(\alpha+\beta)]$，而联合曲率极限将方括号内的量控制在 $s$ 的常数倍以内。同一比较也在零上限和正上限之间传递 $o(s)$ 超额。再对辅助上限 $c'=s$ 应用比较，即可用有界比率下的刻画得到三个几何极限。完整证明由 Lean 内核检查。
+:::
+
+结论涵盖 $c\to0$ 的任意速率，允许 $c/s$ 无界或振荡。固定正上限的情形仍需单独研究。
 
 ### 仅锚点读数有公差
 

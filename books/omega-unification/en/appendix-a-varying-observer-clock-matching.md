@@ -182,3 +182,281 @@ $$
  \frac L{c_{\rm light}}\sqrt{\zeta^{-2}-1}-S(\zeta)=\frac{r A_0 A_1}{c_{\rm light}}J_\zeta(A_1^{-1})\epsilon^2+O(\epsilon^3)>0.
 $$
 The same spatial registration and the coordinate-time difference identity give the sharp maximum coordinate-clock mismatch in this schedule as $\zeta r A_0(A_1-1)\epsilon^2/c_{\rm light}+O(\epsilon^3)$. Thus the actual pair and triple admit exact signed terminal geometry, scalar-prefix conjugacy with continuous varying observer, common normal-reset total and common proper-time history after suitable positive speed scheduling. The coordinate-time totals also agree, while their intermediate coordinate histories remain separated by the explicit amount above. The proper-time deficit formula here concerns the constructed one-parameter schedules.
+
+### Global proper-duration optimum at fixed common arrival time {#ou-induced-free-observer-optimal-clock}
+
+`ARGUED` Consider the preceding equal-length scheduling problem with prescribed arclength map $f$ and derivative $q=f'>0$, bounded above and away from zero for each fixed route. Fix the common coordinate elapsed duration $T>L/c_{\rm light}$. Write $z=c_{\rm light}d\tau/du$, $B=\sqrt{z^2+1}$ and $A=\sqrt{z^2+q^2}$. The optimal common proper duration is the maximum of $c_{\rm light}^{-1}\int_0^Lz\,du$ subject to $\int A\,du=\int B\,du=c_{\rm light}T$. If $q=1$ almost everywhere, constant $z$ attains the ordinary constant-speed bound. Otherwise, there are unique positive multipliers $\lambda,\mu$ with $\lambda+\mu>1$, and the unique optimal positive $z(u)$ is determined pointwise by
+$$
+ 1=\frac{\lambda z}{\sqrt{z^2+1}}+\frac{\mu z}{\sqrt{z^2+q(u)^2}},
+$$
+where the multipliers are set by the two elapsed-time integrals.
+
+For proof define the dual scalar
+$$
+ H(\lambda,\mu;q)=\sup_{z\ge0}[z-\lambda\sqrt{z^2+1}-\mu\sqrt{z^2+q^2}],
+ \qquad D=(\lambda+\mu)c_{\rm light}T+\int_0^L H(\lambda,\mu;q(u))du.
+$$
+For nonnegative multipliers of sum greater than one, strict concavity gives a unique positive maximizer, as the derivative at zero is one and its limit at infinity is $1-\lambda-\mu<0$. The derivative equation is the displayed one, and the maximizer depends smoothly on $q>0$ and the multipliers while their sum stays above one. The dual $D$ is an upper bound for $\int z$ for every feasible schedule. At sum one its continuous extension has $H=0$, since the supremum is approached as $z\to\infty$. Uniform continuity there for bounded $q$ follows by evaluating the expression at $z=(\lambda+\mu-1)^{-1/2}$, giving a lower bound of order $-\sqrt{\lambda+\mu-1}$, while the upper bound is zero. Evaluating at $z=0$ gives $D\ge(\lambda+\mu)(c_{\rm light}T-L)$, which tends to infinity. A single-route constant-speed dual choice with $\mu=0$ gives $D=\sqrt{(c_{\rm light}T)^2-L^2}<c_{\rm light}T$, so the minimum is attained with sum strictly greater than one.
+
+The envelope derivatives at this minimum are $\partial_\lambda D=c_{\rm light}T-\int B$ and $\partial_\mu D=c_{\rm light}T-\int A$. A minimum with $\mu=0$ would force $z$ constant and $\int B=c_{\rm light}T$. Strict Jensen inequality in the nonconstant $q$, whose average is one, would give $\int A>c_{\rm light}T$. Then the right derivative in $\mu$ is negative, contradicting the minimum. With $\lambda=0$ the optimizer is proportional to $q$, and the symmetric argument gives $\int B>c_{\rm light}T$. Thus both multipliers are positive and both constraints hold exactly. Pointwise attainment of $H$ proves equality of the dual bound and feasible objective. Its strict concavity in $z$ proves uniqueness of the optimal schedule up to null sets. If two multiplier pairs gave the same optimum, subtracting their derivative equations would give a constant ratio $A/B$ unless the pairs were identical. The equal integrals would force that ratio to be one, and hence $q=1$ almost everywhere. This proves uniqueness of the multipliers in the nonconstant case. The optimal proper schedule is positive and piecewise smooth for piecewise smooth positive $q$.
+
+When the registration is only forced after an initial zero-angle plateau, the linear arclength correspondence on that plateau is optimal as well. For fixed multipliers the function $H$ is concave in $q$ by partial maximization of the jointly concave integrand in $(z,q)$. Averaging the plateau derivative $q$ at its fixed endpoints therefore increases its contribution to $D$ by Jensen. More directly, use the optimal multipliers of the linear plateau schedule to bound every alternative registration. Its dual objective is no larger for an alternative schedule, by the same inequality, and equality is attained by the linear one. Since both multipliers are positive, strict concavity of $H$ on $q>0$ follows from strict concavity in $z$ when the two maximizing $z$ values differ, and from strict concavity of $-\mu\sqrt{z^2+q^2}$ in $q$ at positive $z$ when they agree. Thus the plateau derivative must be constant almost everywhere to achieve the same optimum.
+
+There is one exact case of the earlier explicit schedule. If $q$ has just two positive values $q_-<1<q_+$, the optimal $z$ is constant on each of their sets. The equality of the two total coordinate times, together with $\int(q-1)=0$, forces $(A-B)/(q-1)$ to take one common value $\zeta$ on both sets. It lies in $(0,1)$ since $z>0$. Using $A^2-B^2=q^2-1$ gives $A+B=(q+1)/\zeta$ there. Integration gives $\zeta=L/(c_{\rm light}T)$. These are precisely the preceding explicit schedule formulas.
+
+For the singular induced branch, the explicit schedule is also optimal to second order even when the forced nonzero correspondence has continuously varying derivative. Fix $0<\zeta<1$ and $T=L/(c_{\rm light}\zeta)$, and use the optimal linear arclength registration on the zero plateau. Put $q_*=1/A_1$ and $\nu_0=\sqrt{1-\zeta^2}$. Choose fixed test multipliers of sum $1/\nu_0$ so that their pointwise derivative equation holds for the explicit schedule values at $q_*$ as well as at $q=1$. At $q=1$ the explicit $z$ satisfies $z/B=z/A=\nu_0$. At $q_*<1$ its $B$ is smaller than $1/\zeta$, whereas $A/q_*$ is larger than $1/\zeta$. Thus $z/B<\nu_0<z/A$, and positive multipliers with the specified sum exist uniquely. Denote them by $\lambda_0,\mu_0$ and compare the pointwise dual optimum to the explicit schedule by
+$$
+ G(q)=H(\lambda_0,\mu_0;q)-[Z(q)-\lambda_0B(q)-\mu_0A(q)]\ge0,
+$$
+where $A,B,Z$ in the brackets are the explicit schedule functions of $q$. This smooth nonnegative gap vanishes at $q=q_*$ and $q=1$, so it is bounded by a constant times the squared distance to either root locally. It remains bounded on bounded nonnegative $q$ ranges by the defining supremum, which extends continuously to $q=0$. Thus $G(q)=O((q-1)^2)$ on the whole bounded range. On the zero plateau $q=q_*+O(\epsilon)$ and its length is $O(\epsilon^2)$, so its gap integral is $O(\epsilon^4)$. On the middle interval the length is $O(\epsilon^3)$, while on the last leg the previously proved bound $\int(q-1)^2du=O(\epsilon^3)$ applies. Hence $\int G\,du=O(\epsilon^3)$. Both exact elapsed integrals of the explicit schedule already equal $c_{\rm light}T$, so its objective differs from this fixed dual upper bound by just $\int G\,du$. The optimum differs from the explicit proper duration by at most $O(\epsilon^3)$.
+
+It follows that the *globally maximal* common proper duration $S_{\max}$ among all positive schedules, even allowing the free initial plateau registration, obeys the sharp deficit at fixed common arrival time
+$$
+ \boxed{\displaystyle \frac L{c_{\rm light}}\sqrt{\zeta^{-2}-1}-S_{\max}
+ =\frac{r A_0 A_1}{c_{\rm light}}J_\zeta(A_1^{-1})\epsilon^2+O(\epsilon^3).}
+$$
+Its leading coefficient is strictly positive. Thus the second-order clock deficit found for the explicit construction is the optimal leading deficit imposed by the intrinsic scalar-angle correspondence itself.
+
+### Globally optimal observer-rate scale with free proper duration {#ou-induced-free-observer-minimax-rate}
+
+`MODEL / ARGUED` Fix the common coordinate arrival time $T=L/(c_{\rm light}\zeta)$ with $0<\zeta<1$ for the actual singular pair and triple. Permit variable positive timelike speed schedules with identical registered proper-time history and allow their common total proper duration to vary. Require exact complete scalar-angle conjugacy and prescribe the endpoint-fixed terminal observer. The sharp optimal peak angular speed per common proper time now satisfies
+$$
+ \boxed{\displaystyle \inf\operatorname*{ess\,sup}_\tau|\omega|
+ \sim\frac{\pi}{2(T-L/c_{\rm light})}
+ \sim\frac{\pi c_{\rm light}}{2r B_1(\zeta^{-1}-1)}\epsilon^{-1}.}
+$$
+The infimum is over the registrations of the free initial zero plateau, observers and all positive schedules satisfying the stated constraints.
+
+For the lower bound use the triple boundary layer $0\le x\le Kb$ after its middle completion, for any fixed $K>0$. The angle of its prefix axis between the two ends tends to $\arctan K$, while the registered pair axis has bounded arclength derivative and changes by $o(1)$ in this interval. Differentiating $Rk_2=k_3$ and integrating the angular-speed inequality therefore requires observer angular variation at least $\arctan K-o(1)$ there. The triple physical length of this interval is $O(Kb)$. Outside it, coordinate travel takes at least $(L-O(Kb))/c_{\rm light}$, and inside it proper time is at most coordinate time. It follows that the peak is at least $(\arctan K-o(1))/(T-L/c_{\rm light}+O(Kb)/c_{\rm light})$. First let $\epsilon$ tend to zero at fixed $K$ and then let $K\to\infty$.
+
+For the upper bound use the linear arclength registration on the initial plateau and the forced scalar map elsewhere, and let $u=\ell_3$. Construct the horizontal observer correspondence by solving the two axis frame equations backward from the prescribed terminal attitude. This gives a continuous observer extending constantly over the zero plateau. Its angular speed per arclength, denoted $m(u)$, is at most $|dk_3/du|+|dk_2/du|$. The analytic boundary-layer estimates give
+$$
+ h_3(x)=\tfrac a4[bE_3-xE_2+O(\epsilon)(b+x)],\qquad
+ h_3'(x)=\tfrac a4[-E_2+O(\epsilon)].
+$$
+Using $|k_3'|=|h_3\times h_3'|/|h_3|^2$ produces the uniform bound $(1+O(\epsilon))b/(b^2+x^2)+O(\epsilon)/(b+x)$ for its normal-angle derivative. The integrated error is $O(\epsilon\log(1/\epsilon))$. The other intervals' axis derivatives and the registered pair derivative are bounded in arclength. The lower angle variation in the preceding paragraph and this integrable bound show $\int_0^L m\,du\to\pi/2$. In particular this variation is concentrated on the shrinking last-leg boundary layer.
+
+Fix $\eta>0$ and set $W=(1+\eta)\pi/[2(T-L/c_{\rm light})]$. In the proper time variable $z=c_{\rm light}d\tau/du$, first use provisional schedules
+$$
+ z_s(u)=\frac{s c_{\rm light}m(u)}{W}+\epsilon,\qquad 1\le s\le1+2\eta.
+$$
+Every subsequent nonnegative addition to $z_s$ preserves the bound $|\omega|\le W$. Write $q=f'(u)$, $A=\sqrt{z^2+q^2}$ and $B=\sqrt{z^2+1}$ as before. The total difference $D(s)=\int(A-B)du$ is $O(\epsilon^3)$ uniformly in this provisional family. To verify this, use $A-B=(q-1)\rho$ with $\rho=(q+1)/(A+B)$ and $\int(q-1)=0$. On the first plateau $q=A_1^{-1}+O(\epsilon)$, $m=0$, and the contribution to $D$ after subtracting $q-1$ is $O(\epsilon^4)$. The middle leg has length $O(\epsilon^3)$ and bounded $q$. On the last leg the earlier derivative estimate gives $|q-1|\le C[b^2/(b^2+x^2)+\epsilon]$. The rate bound gives
+$$
+ z_s\le C\left[\frac{\epsilon b}{b^2+x^2}+\frac{\epsilon^2}{b+x}+\epsilon\right].
+$$
+On $x\le\epsilon^2$, use $0<\rho\le1$ and integrate the bound for $|q-1|$, giving $O(b+\epsilon^3)$. On $x\ge\epsilon^2$, $q$ is bounded away from zero, $|q-1|=O(\epsilon)$, and $1-\rho\le C z_s^2$. The integral of this squared upper bound for $z_s$ on the tail is $O(\epsilon^2)$, giving the same $O(\epsilon^3)$ estimate. Physical arclength and normal-angle integration on the last leg have uniformly bounded positive conversion factors.
+
+We correct the small difference $D(s)$ exactly while adding only $o(\epsilon)$ to the integral of $z_s$. If $D(s)<0$, increase $z_s$ by a constant nonnegative amplitude on the initial plateau. Since $q<1$ there, this increases $D$ strictly and continuously. The plateau has negative $q-1$ mass comparable to $\epsilon^2$. Because its base $z_s=\epsilon$, an amplitude $M\sqrt\epsilon$ with sufficiently large fixed $M$ increases $D$ by at least a chosen fixed multiple of $\epsilon^3$, as follows from the explicit denominators of $\rho$. If $D(s)>0$, increase $z_s$ on the subset of the last leg with $x\ge\epsilon^{3/2}$ and $q>1$. Its positive $q-1$ mass is bounded below by a constant times $\epsilon^2$. Indeed the total positive mass equals the total negative mass and the initial plateau already contributes this order of negative mass, while the discarded early positive mass is at most $O(b+\epsilon^{5/2})=o(\epsilon^2)$ by the bounds above. On that late set the base $z_s=O(\sqrt\epsilon)$, and increasing it by $M\sqrt\epsilon$ decreases each positive $A-B$ by at least $cM^2\epsilon(q-1)$ for some fixed $c>0$ and sufficiently small scale. Thus the decrease can be made to exceed the original $D(s)$. The corrections at each sign are strictly monotone in their amplitude. Choose the unique amplitude giving zero difference by the intermediate value theorem. The resulting amplitude is continuous in $s$, including at a change of sign where it tends to zero. The added integral of $z$ is $O(\sqrt\epsilon L)=o(\epsilon)$. The late correction set is a finite union of intervals for each fixed scale by analyticity of the forced map away from its marked turns. The resulting schedules are positive and piecewise smooth.
+
+It remains to impose the exact value of the common arrival time. For these balanced schedules, their triple coordinate duration satisfies uniformly in $s$
+$$
+ T_3(s)=\frac L{c_{\rm light}}+\frac{s}{W}\int_0^L m(u)du+o(\epsilon).
+$$
+Indeed the difference between $\sqrt{1+z^2}-1$ and $z$ is bounded in absolute value by $\min(1,z)$. Split at last normal angle $\epsilon^{3/2}$, before which the relevant physical length is $o(\epsilon)$, and after which the stated bound gives $z=O(\sqrt\epsilon)$ including the correction. All other intervals contribute only $o(\epsilon)$ to this difference. The corrected schedule varies continuously with $s$ in its elapsed integrals. Since $\int m\to\pi/2$, at $s=1$ the duration is smaller than $T$, and at $s=1+2\eta$ larger, for sufficiently small positive scale. A common arrival time exactly $T$ follows by continuity while $D(s)=0$ is maintained. The shared proper-time parameter $d\tau=z du/c_{\rm light}$ gives positive subluminal speeds on both routes and realizes the observer rate bound $W$. Taking $\eta$ arbitrarily small proves the sharp upper bound. In these schedules the common proper duration tends relatively to $T-L/c_{\rm light}$, with most of the proper-time budget allocated to the fast-changing observer axis layer.
+
+### Joint sharp bound for fixed coordinate and proper durations {#ou-induced-free-observer-joint-clock-rate}
+
+`MODEL / ARGUED` On the same actual induced-geodesic singular branch, now prescribe both the common coordinate arrival time $T=tL/c_{\rm light}$ and the common proper duration $S=\sigma L/c_{\rm light}$. Fix constants
+$$
+ t>1,\qquad t-1<\sigma<\sqrt{t^2-1},\qquad
+ \alpha_* = \frac{t^2-\sigma^2-1}{2(t-\sigma)}\in(0,t-1).
+$$
+Use the forced scalar-angle registration after the initial zero interval, allow positive variable subluminal speeds, and prescribe the endpoint-fixed terminal observer rotation. Exact common proper-time history and both prescribed elapsed totals are realizable for sufficiently small positive $\epsilon$. Moreover the optimal peak observer angular speed per common proper time is
+$$
+ \boxed{\displaystyle \inf\operatorname*{ess\,sup}_\tau|\omega|
+ \sim\frac{\pi c_{\rm light}}{2\alpha_*L}
+ \sim\frac{\pi c_{\rm light}}{2\alpha_*rB_1}\epsilon^{-1}.}
+$$
+This gives the leading tradeoff across the whole fixed interior duration range. As $\sigma\downarrow t-1$, $\alpha_*\uparrow t-1$ and the coefficient tends to the free-duration bound of the preceding theorem. As $\sigma\uparrow\sqrt{t^2-1}$, $\alpha_*$ tends to zero.
+
+For the lower bound use the same last-leg axis transition on $0\le x\le Kb$ with fixed $K$. Denote its triple physical length by $\ell_I=O(Kb)$ and its assigned proper time by $a_I$. The observer must rotate by accumulated angle at least $\arctan K-o(1)$ in this interval. The coordinate time outside it is at most $T-a_I$. Concavity of the timelike proper-time integrand at fixed elapsed time and length gives the bound
+$$
+ S\le a_I+\sqrt{(T-a_I)^2-((L-\ell_I)/c_{\rm light})^2}.
+$$
+The radicand is nonnegative since the outside coordinate time is at least $(L-\ell_I)/c_{\rm light}$. After normalization, every subsequential limit $\alpha$ of $a_I c_{\rm light}/L$ belongs to $[0,t-1]$ and satisfies $\sigma\le\alpha+\sqrt{(t-\alpha)^2-1}$. This last right side is strictly decreasing in $\alpha$ on its interval, and solving its equality with $\sigma$ gives exactly $\alpha_*$. Thus $a_I\le(\alpha_*+o(1))L/c_{\rm light}$. Dividing the required axis variation by this allotted time and letting $K\to\infty$ gives the lower bound.
+
+For the construction use the backward horizontal observer from the prescribed terminal attitude and linear zero-plateau registration. Its angular variation density in triple arclength is $m(u)$ with $M=\int m\,du\to\pi/2$. Put $p=f'(u)$ for the arclength derivative; thus $\int p\,du=L$. Introduce two positive parameters $\bar t>1,\alpha>0$ in a compact neighborhood of $(t-\alpha_*,\alpha_*)$. Use as base the previous explicit equal-time schedule $Z(p;1/\bar t)$, which has common coordinate duration $\bar t L/c_{\rm light}$ and proper duration $\sqrt{\bar t^2-1}L/c_{\rm light}+O(\epsilon^2)$ uniformly there. Add the concentrated density
+$$
+ w(u)=\alpha L\,m(u)/M,\qquad z=Z(p;1/\bar t)+w.
+$$
+Then $\int w\,du=\alpha L$, and every subsequent nonnegative addition to $z$ preserves the angular rate bound $c_{\rm light}M/(\alpha L)$. The base ratio $(A-B)/(p-1)$ is identically $1/\bar t$ at $p\ne1$, with continuous interpretation at $p=1$. Here $A=\sqrt{z^2+p^2},B=\sqrt{z^2+1}$. Adding $w$ changes the integrated coordinate difference $D=\int(A-B)du$ by $O(\epsilon^3\log(1/\epsilon))$, uniformly. Indeed $Z$ is bounded above and away from zero for bounded $p\ge0$ in the parameter neighborhood. The ratio $\rho=(p+1)/(A+B)$ changes by at most $C\min(1,w)$. On the long-leg early interval $x\le\epsilon^2$, $\int|p-1|du=O(\epsilon^3)$ by the same boundary derivative estimate as before. On $x\ge\epsilon^2$, $|p-1|=O(\epsilon)$ and the previously proved bound on $m$ gives $\int w du=O(\epsilon^2\log(1/\epsilon))$ over this tail. The middle interval has length $O(\epsilon^3)$, and $w=0$ on the initial plateau.
+
+Correct $D$ to zero by increasing $z$ by a single positive amplitude on the initial plateau if $D<0$, or on the late positive set $x\ge\epsilon^{3/2}$ and $p>1$ if $D>0$. As proved earlier, the respective negative or positive $p-1$ mass has order $\epsilon^2$. On these supports the existing $z$ is bounded above and away from zero uniformly. Consequently $-\partial_z\rho$ is bounded below by a positive constant, so amplitude $O(\sqrt\epsilon)$ suffices to dominate an $O(\epsilon^3\log(1/\epsilon))$ discrepancy. The unique correcting amplitude giving zero varies continuously with the two parameters, including at zero difference, by strict monotonicity. Its added integral is $o(L)$. All speeds remain positive and subluminal.
+
+For these balanced schedules the vector of normalized durations $F_\epsilon=(c_{\rm light}T_3/L,c_{\rm light}S/L)$ converges uniformly in the parameter neighborhood to
+$$
+ F_0(\bar t,\alpha)=(\bar t+\alpha,\sqrt{\bar t^2-1}+\alpha).
+$$
+The proper duration follows by integration of $z$. For the coordinate duration, the increase in $\sqrt{z^2+1}$ on adding $w$ differs from $w$ by at most $C\min(1,w)$, whose integral is $o(L)$ by the concentration of $m$. The small balancing amplitude also contributes $o(L)$. The map $F_0$ takes $(t-\alpha_*,\alpha_*)$ to $(t,\sigma)$ and is locally invertible since its Jacobian determinant is nonzero for $\bar t>1$. To attain the two durations exactly, take a sufficiently small closed disk about $(t,\sigma)$ on which $F_0^{-1}$ is defined. Uniform convergence implies that the continuous map
+$$
+ y\longmapsto (t,\sigma)+y-F_\epsilon(F_0^{-1}(y))
+$$
+maps this disk into itself for small scales. Brouwer's fixed-point theorem gives a pair of parameters attaining the prescribed output exactly. Shrinking the disk makes $\alpha$ arbitrarily close to $\alpha_*$, while the constructed observer already obeys the rate bound $c_{\rm light}M/(\alpha L)$. This proves the upper bound and hence the sharp interior tradeoff.
+
+## Actual-prime Gaussian resolution of the quartic scalar-registration clock lag {#ou-induced-scalar-prime-gaussian}
+
+`MODEL / ARGUED` Use the full bilateral prime-power measure $\sigma_p=\sum_{n\ge2}\Lambda(n)n^{-1/2}(\delta_{\log n}+\delta_{-\log n})$ with Gaussian $g_v(t)=(2\pi v)^{-1/2}e^{-t^2/(2v)}$ and $P_v=\sigma_p*g_v$. The mean associated with a signed clock law is $F_{\mu,v}(t)=\int P_v(t-s)d\mu(s)$. The variance is $v=h^2$, with $h$ the standard deviation. All norms below refer to fixed compact center intervals or finite scalar probe vectors.
+
+On the induced singular branch use the exact scalar-angle registration, with normal angles $a=\epsilon^2 A_*$, $b=\epsilon^3 B_*$, $x=\lambda\epsilon$ on the triple long leg. Put $R(x)=-\log\cos x$ and fix the clock gain $\kappa>0$. The two short and remaining signed-clock coefficients at registered events are
+$$
+ p=\kappa R(a),\quad q=\kappa[R(b)+R(x)],\quad d=\kappa(C_{\rm match}-C),\qquad S_3=Up+Vq,\quad S_2=Up+V(q+d).
+$$
+Take the same joint sign law for $U,V\in\{\pm1\}$ on both routes and first assume $\mathbb EV=0$. Correlation with $U$ is unrestricted. By the uniform reset-lag profile,
+$$
+ p=P_0\epsilon^4+o(\epsilon^4),\quad q=Q_\lambda\epsilon^2+O(\epsilon^4),\quad d=D_\lambda\epsilon^4+o(\epsilon^4),
+$$
+where $P_0=\kappa A_0^2/2$, $Q_\lambda=\kappa\lambda^2/2$, $D_\lambda=2\kappa\delta_0\lambda^2(1-\lambda^2)$ and $A_0^2\delta_0=B_0^2/4$. The means of the two routes are compared by $\Delta_{v,t}=\mathbb E[P_v(t-S_2)-P_v(t-S_3)]$.
+
+For any fixed finite panel of positive variances and centers, set $b_j=P_{v_j}''(t_j)$. Then uniformly along the long leg,
+$$
+ \Delta_j=\kappa^2\delta_0\lambda^4(1-\lambda^2)b_j\epsilon^6+o(\epsilon^6),\qquad \max_{\rm prefix}\|\Delta\|=\frac{4\kappa^2\delta_0}{27}\|b\|\epsilon^6+o(\epsilon^6).
+$$
+The coefficient is positive whenever $b\ne0$, and the leading optimal prefix satisfies $\lambda=\sqrt{2/3}$. To prove this, every fixed Gaussian derivative of the exact prime-power series converges locally uniformly by comparison with a polynomial in $\log n$ times $e^{-(\log n)^2/(2v)+O(\log n)}$. Taylor expansion in $d$ and then in $S=Up+Vq$ gives
+$$
+ \Delta=d(q+p\mathbb E[UV])P_v''(t)+O(|d|(p+q)^2+d^2).
+$$
+The $p$ term and remainder are $O(\epsilon^8)$, while $qd$ supplies the displayed coefficient. The middle interval contributes $o(\epsilon^6)$ and the initial plateau can use exact reset equality. The polynomial $\lambda^4(1-\lambda^2)$ has maximum $4/27$. One fixed nonzero-curvature probe is $t=0,v=1/4$, because every nonzero term of $P_v''(0)=2\sum_n \Lambda(n)n^{-1/2}g_v(\log n)((\log n)^2-v)/v^2$ is positive. For independent coordinatewise additive errors of radius $e$ on each of the two candidate means, the error boxes first intersect at $e=\|\Delta\|_\infty/2$. Their midpoint attains this bound. Hence the sharp radius at the best prefix is $(2\kappa^2\delta_0/27)\|b\|_\infty\epsilon^6+o(\epsilon^6)$. If $\mathbb EV\ne0$, the first-order contrast is $-\mathbb EV\,D_\lambda P_v'(t)\epsilon^4+o(\epsilon^4)$. A retained $V$ label likewise yields fourth-order contrast at a probe with nonzero first derivative.
+
+### Quartic normalized and quadratic raw bandwidths {#ou-induced-scalar-prime-gaussian-bands}
+
+Let $L_2=\log2$, $w_2=\log2/\sqrt2$, $g=\log(3/2)$, and $I=[L_2-g/4,L_2+g/4]$. For a peak-normalized comparison define $N_h(t)=\sqrt{2\pi}h\Delta_{h^2,t}/w_2$. On this fixed scan, for small $h,\epsilon$, all signed prime-power atoms except $+L_2$ are a positive distance from every relevant shifted center. At each fixed derivative order their total normalized contribution is bounded by $O(h^{-K}e^{-c/h^2})$ for constants $K,c>0$. Split the Gaussian exponent into two halves, one giving the positive gap factor and the other summable uniformly by $\Lambda(n)\le\log n$ and Gaussian decay in $\log n$. This handles the entire actual prime-power tail.
+
+Fix $0<\lambda<1$ and $r>0$. If $h=r\epsilon^4$ and $w_{uv}=\Pr(U=u,V=v)$ denote fixed joint weights, the centers $L_2+vq+hy$ give the locally uniform limits
+$$
+ N_h(L_2+vq+hy)\longrightarrow H_v(y)=\sum_{u=\pm1}w_{uv}\left[e^{-(y-uP_0/r-vD_\lambda/r)^2/2}-e^{-(y-uP_0/r)^2/2}\right].
+$$
+The two $V$ clusters separate because $q/h\to\infty$. Gaussian tails give $\sup_{t\in I}|N_h(t)|\to\max(\|H_+\|_\infty,\|H_-\|_\infty)>0$. Each limit is a nonzero translation difference of a positive integrable Gaussian mixture of mass $1/2$. Equality to a nontrivial translate would make that mixture periodic and contradict integrability. Fixed or convergent joint weights suffice for these profile limits. If $h/\epsilon^4\to\infty$, with $h$ bounded above, the normalized contrast vanishes uniformly over the local scan and the complete registered prefix by the first-derivative bound $\|N_h\|_\infty\le C|d|/h$ for small $h$ and compact derivative estimates otherwise.
+
+There is also a uniform lower bound for narrower normalized windows. For fixed interior $\lambda$, if $h=o(\epsilon^4)$ then $d/h\to\infty$ and $q\gg p,d$. In the positive-$V$ cluster, when $w_{++}\ge1/4$, evaluate at its shifted rightmost center $L_2+q+p+d$, where the old cluster has negligible mass. Otherwise $w_{-+}>1/4$, and evaluation at its old leftmost center $L_2+q-p$ makes the shifted cluster negligible. The other sign cluster and all other prime powers vanish at these centers. Thus the normalized supremum is at least $1/4-o(1)$, even for varying unbiased joint weights. Compactness of the joint weight simplex and of $h/\epsilon^4$ in any compact positive interval, together with nonperiodicity of the limiting mixtures, gives a positive lower bound for every family $h\le R\epsilon^4$ with fixed $R>0$. This proves the sharp normalized resolution threshold at standard deviation of order $\epsilon^4$.
+
+For raw absolute mean errors the crossover is at standard deviation of order $\epsilon^2$. If $h=r\epsilon^2$ with $r>0$, fix an interior $\lambda$ and set $s=Q_\lambda/r$. At $t=L_2+hy$ the raw limit is
+$$
+ \Delta_{h^2,L_2+hy}\longrightarrow \frac{w_2}{\sqrt{2\pi}}\frac{D_\lambda}{r^2}J_s(y),\qquad J_s(y)=\tfrac12[(y-s)e^{-(y-s)^2/2}-(y+s)e^{-(y+s)^2/2}].
+$$
+Since the two $V$ signs have equal masses, the normalized two-peak mean has derivative $J_s$ in the shift parameter $q/h$. The $p/h$ and $d/h$ terms tend to zero, and multiplying this first variation by the raw peak factor $w_2/(\sqrt{2\pi}h)$ gives the limit. At $y=0$ it is strictly negative, of magnitude $w_2D_\lambda Q_\lambda e^{-Q_\lambda^2/(2r^2)}/(\sqrt{2\pi}r^3)$. Decay of the Gaussian tails gives the corresponding supremum limit on $I$.
+
+If $\epsilon^2=o(h)$ and $h\to0$, the same Taylor cancellations used at fixed width apply to the normalized prime peak and all its tails. The leading second derivative of the raw prime-two Gaussian has maximum absolute value $w_2/(\sqrt{2\pi}h^3)$ at its center. All scaled remainders are $o(\epsilon^6/h^3)$ uniformly in the prefix, including zero-lag endpoints, and the other prime powers contribute exponentially smaller derivative factors multiplied by the clock differences. Thus
+$$
+ \max_{\rm prefix}\sup_{t\in I}|\Delta_{h^2,t}|\sim\frac{w_2}{\sqrt{2\pi}}\frac{4\kappa^2\delta_0}{27}\frac{\epsilon^6}{h^3}.
+$$
+This tends to zero for $h/\epsilon^2\to\infty$. Conversely when $\epsilon^4\ll h\ll\epsilon^2$, the two $V$ clusters separate while $p/h,d/h\to0$. At $t=L_2+q+h$ the positive cluster's normalized difference is $(d/(2h))e^{-1/2}(1+o(1))$, using the mean value formula and negligible derivative contribution from the distant negative cluster. The raw response is therefore asymptotic to $w_2d/(2\sqrt{2\pi e}h^2)$ and diverges. For $h=O(\epsilon^4)$ the uniform normalized lower bound gives raw divergence as well. These are two-candidate resolution statements for the stipulated full Gaussian means and the respective exact error conventions. At the shared terminal event the signed clock coefficients coincide for every sign choice, so all prime Gaussian means agree for every bandwidth.
+
+### Optimal bandwidth under bounded raw zero-record error
+
+For the full signed RH Poisson record $H(s)=\sum_\gamma m_\gamma e^{i\gamma s}/(\eta^2+\gamma^2)$ use the positive-half-line explicit formula $(\eta^2-D^2)H=B-\sigma_+$, where $B(s)=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$ and $\sigma_+=\sum_{n\ge2}\Lambda(n)n^{-1/2}\delta_{\log n}$. Fix a smooth aperture $0\le\chi\le1$ around $L=\log 2$ which equals one on a closed neighborhood of the scan interval and excludes adjacent shifted prime atoms for all sufficiently small clocks. Write $w=\log 2/\sqrt2$, $g_h(v)=\phi(v/h)/h$, and $\phi(v)=e^{-v^2/2}/\sqrt{2\pi}$. Let the exactly registered clock shifts be $S_3=Up+Vq$, $S_2=Up+V(q+d)$ for signs $U,V$ of arbitrary joint law satisfying $\mathbb EV=0$, with $p,d=o(q)$ and $q,d>0$ tending to zero. An adversarial raw error of size $\delta_H$ is allowed in the uniform norm over the aperture.
+
+For a single scalar extraction use the same background $B$ in each hypothesis:
+$$
+ Y_i(h,t)=\int\chi(s)g_h(t-s)B(s)\,ds
+ -\langle(\eta^2-D^2)\mathbb EH(s-S_i),\chi(s)g_h(t-s)\rangle.
+$$
+The precise scalar noise gain is
+$$
+ n(h,t)=\int\left|\eta^2\chi(s)g_h(t-s)-D_s^2[\chi(s)g_h(t-s)]\right|\,ds.
+$$
+The raw error ball maps onto the interval $[-\delta_H n,\delta_H n]$ by integration against the displayed kernel, with endpoints attained by its sign. Thus the supremum over bounded widths and centers in the scan interval of $|Y_2-Y_3|/(2n)$ is the sharp discrimination radius for this class.
+
+As $h\to0$, uniformly in the scan interval, $h^2 n=J(\eta h)+O(e^{-c/h^2})$ for some $c>0$, where
+$$
+ J(a)=\int|1+a^2-z^2|\phi(z)\,dz
+ =a^2(4\Phi(\sqrt{1+a^2})-3)+4\sqrt{1+a^2}\,\phi(\sqrt{1+a^2}).
+$$
+This follows by splitting the Gaussian integral at $\pm\sqrt{1+a^2}$ and bounding the cutoff derivative terms by Gaussian tails. In particular $h^2 n\to4\phi(1)$. Away from zero width the gain is continuous and strictly positive because a nonzero compactly supported test function cannot solve $f''=\eta^2 f$.
+
+The difference equals $w\mathbb E[g_h(t-L-S_2)-g_h(t-L-S_3)]$ plus a smooth background difference $O(d(p+q+d))$. The latter follows by Taylor expansion in $d$ and cancellation of $\mathbb EV$. Since $\sup|\phi'|=\phi(1)$, the absolute prime contrast is at most $wdh^{-2}\phi(1)$. At widths bounded away from zero it is $O(d(p+q+d))$. At $h=q,t=L$, Taylor expansion gives contrast $-wdq^{-2}\phi(1)(1+o(1))$. It follows that the sharp asymptotic raw radius is
+$$
+ \delta_H^*=\frac{w}{8}d(1+o(1)).
+$$
+If $h/q$ has a positive finite limit, the contrast multiplied by $h^2/(wd)$ is asymptotic to $[(y-s)\phi(y-s)-(y+s)\phi(y+s)]/2$, with $y=(t-L)/h$ and $s=q/h$. Its absolute maximum $\phi(1)$ requires $(y,s)=(0,1)$, since both derivative terms must attain opposite extrema. If $h/q\to0$, the two separated sign clusters each carry mass $1/2$, and one is uniformly remote in units of $h$ at every center. The resulting radius has limsup at most $wd/16$. If $h/q\to\infty$, unbiased cancellation gives $o(d)$ radius. The bound $|\mathbb Eg_h(t-L-S_2)-\mathbb Eg_h(t-L-S_3)|\le\phi(0)/h$ also gives $o(d)$ radius when $h=o(d)$. These estimates prove that every asymptotically optimal single extraction has $h/q\to1$ and $(t-L)/h\to0$.
+
+The complete bilateral prime Gaussian tails obey $O(h^{-1}e^{-c'/h^2})$, and their two-clock contrast obeys $O(dh^{-3}e^{-c'/h^2})$, by splitting the Gaussian exponent between the fixed gap from the other atoms and a summable weight $(1+\log n)^2 n^{-1/2}e^{-(\log n-O(1))^2/4}$. At the actual registered prefix $q\sim\kappa\lambda^2\epsilon^2/2$, $d\sim2\kappa\delta_0\lambda^2(1-\lambda^2)\epsilon^4$. The uniform lag bound $M\sim\kappa\delta_0\epsilon^4/2$ therefore gives maximal raw tolerance $w\kappa\delta_0\epsilon^4/16+o(\epsilon^4)$ at $\lambda=1/\sqrt2$, with $h\asymp\epsilon^2$. Multiplying the output by its peak-normalization factor multiplies the noise gain by the same factor. The normalized record $F_\eta=(\eta/Z)H$ instead scales the raw radius by $\eta/Z$.
+
+For the finite-height catalog with original weights, the uniform omitted-zero error equals $E_T=\sum_{|\gamma|>T}m_\gamma/(\eta^2+\gamma^2)$, with equality at zero before clock averaging. Stieltjes integration using the classical zero-counting estimate gives
+$$
+ E_T=\frac{\log(T/(2\pi))+1}{\pi T}+O_\eta(\log T/T^2).
+$$
+A rigorous sufficient condition at the optimal bandwidth is $\delta_H+E_T<(w/8-o(1))d$, for example $T\epsilon^4/\log T\to\infty$ with a fixed raw-error margin on the branch. This tail payment uses a uniform error bound, and the deterministic finite catalog may admit finer cancellation. The frozen RH input supplies the real signed actual-zero interpretation of the explicit formula. The minimax statement concerns a single scalar Gaussian extraction of a raw record with adversarial uniform error. Joint scans and other estimators require their own noise analysis.
+
+### Sharp raw-record discrimination at the prime cusp
+
+On a fixed positive neighborhood of $L=\log2$ excluding every other prime-power atom, the same explicit formula implies
+$$
+ H(s)=\tfrac w2|s-L|+R(s),\qquad R''(s)=\eta^2H(s)-B(s),\qquad w=\frac{\log2}{\sqrt2}.
+$$
+Indeed the signed-zero sum defining $H$ converges uniformly by classical zero counting and is continuous. Its distributional second derivative is $\eta^2H-B+w\delta_L$. Subtracting $w|s-L|/2$ cancels the atom. The residual has continuous second derivative on the neighborhood, because a distribution with prescribed continuous second derivative differs from its double primitive only by an affine function. In particular $R'$ is Lipschitz on each smaller closed aperture together with every sufficiently small translation of it.
+
+Keep $S_3=Up+Vq$ and $S_2=Up+V(q+d)$ with $\mathbb EV=0$, $q,d>0$, and $p,d=o(q)$; write $H_i(s)=\mathbb EH(s-S_i)$. The smooth residual contrast is uniformly $O(d(p+q+d))$ on the aperture. To see this, differentiate in the displacement from $q$ to $q+d$ and subtract the vanishing term $-\mathbb EV\,R'(s)$. The Lipschitz bound on $R'$ then gives the estimate after integration. The cusp contrast has absolute value at most $wd/2$ by the reverse triangle inequality. At $s=L$, as soon as $p<q$, each individual sign pair gives $|Up+V(q+d)|-|Up+Vq|=d$. In fact the same equality holds throughout $|s-L|\le q-p$. Hence
+$$
+ \|H_2-H_3\|_{L^\infty(\text{aperture})}
+   =\tfrac w2 d+O(d(p+q+d)).
+$$
+The two full-record uniform error balls of radius $\delta_H$ intersect exactly when $2\delta_H\ge\|H_2-H_3\|_\infty$: necessity follows from the triangle inequality, and sufficiency uses their pointwise midpoint. Consequently the sharp raw-record discrimination radius is
+$$
+ \delta_{H,\mathrm{raw}}^*=\tfrac w4 d(1+o(1)).
+$$
+One raw evaluation at $L$ achieves this asymptotic radius, uniformly over the joint sign law. It is twice the optimum $wd/8$ for a single Gaussian extraction of the differential explicit-formula signal. The difference arises from the derivative noise gain in that extraction. The original zero record retains the cusp directly.
+
+Using the uniform actual prefix lag $M\sim\kappa\delta_0\epsilon^4/2$ and the same unbiased translation estimate for all prefixes, the sharp aperture-based raw-record radius optimized over the registered prefix is $w\kappa\delta_0\epsilon^4/8+o(\epsilon^4)$, attained asymptotically at $\lambda=1/\sqrt2$. This assumes the common absolute spectral coordinate $L$ is calibrated. The original-weight finite catalog and instrument noise together give a sufficient condition $\delta_H+E_T<(w/4-o(1))d$ at that center, with the omitted-zero bound $E_T$ above. Neither the explicit-formula derivative nor a Gaussian bandwidth is needed in this raw test, although the RH input remains necessary for the stipulated real signed actual-zero interpretation. Normalization by $\eta/Z$ multiplies the radius by $\eta/Z$.
+
+## Finite-height quartic phase resolution and compensated prime resonance {#ou-induced-scalar-prime-resonance}
+
+`ARGUED` Let the full absolute signed reset-lag range of the exact scalar registration be $[0,M]$, where $M=(\kappa\delta_0/2)\epsilon^4+o(\epsilon^4)$. For a nonempty finite height cutoff count the positive ordinates with multiplicity and define $K_T(u)=N(T)^{-1}\sum_{0<\gamma\le T}\cos(\gamma u)$, $\mu_j=N(T)^{-1}\sum\gamma^j$, $D_T(M)=\max_{0\le u\le M}(1-K_T(u))$ and $Z=TM$. For $Z\le\pi$ the maximum occurs at $u=M$ since every cosine term decreases on that interval. The exact finite-height bounds are
+$$
+ \frac{\mu_2M^2}{2}-\frac{\mu_4M^4}{24}\le D_T(M)\le\frac{\mu_2M^2}{2},\qquad
+ \left|D_T(M)-\frac{\mu_2M^2}{2}+\frac{\mu_4M^4}{24}\right|\le\frac{\mu_6M^6}{720}.
+$$
+Also $D_T(M)\ge(\mu_2M^2/2)\operatorname{sinc}^2(Z/2)$ for $Z\le\pi$, by the exact cosine half-angle identity. For all $M$, let $b_T=\sup_{0\le x\le1}|N(Tx)/N(T)-x|$ and $H(Z)=1-\min_{0\le z\le Z}\operatorname{sinc}z$. Stieltjes integration by parts gives
+$$
+ K_T(z/T)-\operatorname{sinc}z=z\int_0^1\sin(zx)[N(Tx)/N(T)-x]dx.
+$$
+Hence $|D_T(M)-H(Z)|\le b_T\int_0^Z|\sin z|dz\le b_T\min(Z^2/2,Z)$. In particular for $Z\le\pi$, $|D_T(M)-Z^2/6|\le b_T Z^2/2+Z^4/120$. More precisely the Riemann–von Mangoldt estimate gives $N(Tx)/N(T)-x=(T/(2\pi N(T)))x\log x+O(T^{-1})$ uniformly on $[0,1]$. Consequently $b_T=T/(2\pi eN(T))+O(T^{-1})$. Substitution in the Stieltjes integral gives the first relative counting correction at small $Z$: $D_T(M)=(1-\operatorname{sinc}Z)+(T/(2\pi N(T)))Z^2/9+O(Z^4/\log T+Z^2/T)$. Here the coefficient follows from $\int_0^1x^2\log x\,dx=-1/9$. At fixed height the leading coefficient $\mu_2/2$ is exact. A certified finite range of $M$ can be inserted in these inequalities directly. The branch asymptotics specify its limiting quartic scale.
+
+### Prime-two carrier and a finite arithmetic comparison {#ou-induced-scalar-prime-carrier}
+
+Write $\ell=\log2$, $u_0=\log(9/8)$, $j(z)=\int_0^1e^{izt}dt$, and $x=2e^u$ for $|u|\le u_0$, $T\ge2$. The nearest prime power to $x$ is uniquely two. Use the frozen critical-line theorem [@thm-ou-ch03-imported-rh] and the uniform moving-base Landau inequality of [Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). Define the compensated zero carrier
+$$
+ R_T(u)=-\frac{2\pi\sqrt{x}}{\ell T}\sum_{0<\gamma\le T}e^{i\gamma\log x}.
+$$
+Multiplying the stated Landau inequality by $-2\pi/(\ell T)$ gives, uniformly on this interval,
+$$
+ |R_T(u)-j(Tu)|\le E_T,\qquad E_T=\frac{2\pi10^6}{\ell T}\left[\frac94\log^2(27T/4)+2\log(2T)\right].
+$$
+Here $16/9\le x\le9/4$ and $1/\log x<2$. The signed gain is essential. For either fixed sign $V$, the real carrier deficit $\Re R_T(0)-\min_{0\le s\le M}\Re R_T(Vs)$ differs from $H(TM)$ by at most $2E_T$ when $M\le u_0$. Thus it detects the quartic lag on the same limiting $T\epsilon^4$ scale.
+
+An arithmetic prime-side report uses the absolutely convergent Dirichlet series
+$$
+ P_T(u)=\frac4\ell\sum_{n\ge2}\frac{\Lambda(n)}{n^2}j(T\log(x/n))
+ =\frac4{\ell T}\int_0^T e^{it\log x}\left[-\frac{\zeta'}{\zeta}(2+it)\right]dt.
+$$
+The equality follows by absolute convergence. Its term $n=2$ is $j(Tu)$, and for $n\ge3$ one has $|\log(x/n)|\ge\log(4/3)>1/4$. Since $|j(Tv)|\le2/(T|v|)$ and $|\Re j(Tv)|\le1/(T|v|)$, while $\sum_{n\ge3}\Lambda(n)/n^2\le(\log2+1)/2$, it follows that $|P_T(u)-j(Tu)|<40/T$ and $|\Re P_T(u)-\operatorname{sinc}(Tu)|<20/T$. In complex norm the tail above an integer $Y\ge3$ is at most $32(\log Y+1)/(\ell T Y)$, by integration of $\log t/t^2$. These arithmetic bounds are unconditional. The preceding critical-line comparison gives $|R_T-P_T|\le E_T+40/T$.
+
+A symmetric real prime report retains a relative quadratic signal. For $|z|\le T/8$ set
+$$
+ L_P(z)=\Re P_T(0)-\tfrac12[\Re P_T(z/T)+\Re P_T(-z/T)].
+$$
+For $n\ge3$, $|T\log(2/n)+w|\ge T/8$ when $|w|\le T/8$. Integration by parts in $\operatorname{sinc}''(s)=-\int_0^1t^2\cos(st)dt$ gives $|\operatorname{sinc}''(s)|\le2/|s|$. The off-resonance weights sum to less than five, so the symmetric second difference gives $|L_P(z)-(1-\operatorname{sinc}z)|<40z^2/T$. Truncation above $Y$ in this difference costs at most $32z^2(\log Y+1)/(\ell TY)$. The odd imaginary report $I_P(z)=[\Im P_T(z/T)-\Im P_T(-z/T)]/2$ satisfies the analogous linear error bound $|I_P(z)-(1-\cos z)/z|<80|z|/T$ and a tail bound $64|z|(\log Y+1)/(\ell TY)$, because $|(\Im j)'(s)|=|\int_0^1t\cos(st)dt|\le2/|s|$. The limiting functions extend continuously at zero, and the odd one retains the signed lag.
+
+### Relative small-signal bounds for the actual zero carrier {#ou-induced-scalar-prime-carrier-relative}
+
+The same relative bounds can be recovered on the zero side using only the stated uniform Landau estimate and finite frequency support. Fix a positive $Z_0$ and put $F(z)=R_T(z/T)-j(z)$. For $|z|\le Z_0+1$, direct differentiation gives
+$$
+ |F^{(k)}(z)|\le C_{k,T}=\frac{2\pi\sqrt2N(T)}{\ell T}e^{(Z_0+1)/(2T)}(1+1/(2T))^k+\frac1{k+1},
+$$
+using $R_T(z/T)=-(2\pi\sqrt2/(\ell T))e^{z/(2T)}\sum e^{i\gamma\ell}e^{i\gamma z/T}$ and the integral for $j$. Thus each fixed $C_{k,T}=O(\log T)$. For sufficiently large $T$, $Z_0+1\le T u_0$ and $|F|\le E_T$ throughout this interval. Centered differences with $0<h\le1$ and Taylor's integral remainder give
+$$
+ |F''(z)|\le4E_T/h^2+C_{4,T}h^2/12,
+ \qquad |F'(z)|\le E_T/h+C_{3,T}h^2/6
+$$
+for $|z|\le Z_0$. Take $h=(48E_T/C_{4,T})^{1/4}$ and $h=(3E_T/C_{3,T})^{1/3}$ respectively, both at most one for sufficiently large $T$. For the symmetric real and odd imaginary compensated zero reports
+$$
+ L_R(z)=\Re R_T(0)-\tfrac12[\Re R_T(z/T)+\Re R_T(-z/T)],\qquad
+ I_R(z)=\tfrac12[\Im R_T(z/T)-\Im R_T(-z/T)],
+$$
+we obtain the relative error bounds
+$$
+ \left|L_R(z)-(1-\operatorname{sinc}z)\right|\le z^2\sqrt{E_TC_{4,T}/3},\qquad
+ \left|I_R(z)-\frac{1-\cos z}{z}\right|\le\frac{3^{2/3}}2|z|E_T^{2/3}C_{3,T}^{1/3}.
+$$
+The coefficients of $z^2$ and $|z|$ on the right tend to zero at orders $O(T^{-1/2}\log^{3/2}T)$ and $O(T^{-2/3}\log^{5/3}T)$. Thus even when $TM\to0$, the even carrier deficit has the sharp relative quadratic law $L_R(TM)\sim (TM)^2/6$ and the odd carrier has $I_R(\pm TM)\sim\pm TM/2$. The peak sign information is supplied by the coherent imaginary quadrature.
+
+For operational errors, the unamplified zero carrier $m_T(u)=N(T)^{-1}\sum e^{i\gamma\log x}$ obeys $R_T(u)=-m_T(u)/G_T(u)$, with $G_T(u)=\ell T/(2\pi\sqrt{x}N(T))\sim\ell/(\sqrt2\log T)$ as $u\to0$. A raw complex report error $\eta$ therefore contributes at most $\eta/G_T(u)$ to its compensated value. The symmetric real relative signal requires raw accuracy $o((TM)^2/\log T)$ and the odd relative signal $o(TM/\log T)$ for vanishing $TM$. For fixed positive $TM$ their raw accuracy scale is $1/\log T$. These stated models use a calibrated map from the signed reset to the carrier displacement and, for the odd report, a phase-sensitive receiver. The full zero list is counted with multiplicity, and the moving-base estimate uses the frozen RH input explicitly.

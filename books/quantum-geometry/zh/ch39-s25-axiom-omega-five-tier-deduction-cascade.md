@@ -53,6 +53,19 @@ $$
 
 书中的 $\rho_r = \frac{1}{2}(I + r\cdot\sigma)$ 与这一滤波，就是 Lean 中迹参数取 $1$ 的 [`blochMatrix`](lean:D5/S3/Quantum/Information/ActualPureQubitGeometry.blochMatrix) 与写在布洛赫向量上的 [`blochFilter`](lean:D5/S3/Geometry/Hyperbolic/BlochBallKleinModel.blochFilter)，在归一化因子 $\operatorname{Tr}(g\rho_r g^\dagger)$ 非零处二者一致（$\det g \neq 0$ 时闭球上处处如此；归一化因子为零时书中的滤波无定义，Lean 按 $0^{-1} = 0$ 的约定取零向量）（`手工推导`）。在这一对应下，[`bloch_ball_hyperbolic`](lean:D5/S3/Geometry/Hyperbolic/BlochBallKleinModel.bloch_ball_hyperbolic) 陈述（`LEAN ✓`）：开球 $\lvert r\rvert < 1$ 到双曲三维空间的上半空间模型有一个双射 $\Phi$，使 $\cosh d(\Phi(r), \Phi(r'))$ 等于上式右端（第 1 款）；单位矩阵的滤波是恒等映射（第 2 款）；对任意 $g, h$，在 $g$ 的归一化因子 $\operatorname{Tr}(g\rho_r g^\dagger)$ 非零的点上，先按 $g$、再按 $h$ 滤波等于按 $hg$ 滤波（第 3 款）；当 $\det g \neq 0$ 时，归一化因子在闭球 $\lvert r\rvert \le 1$ 上为正，在归一化因子非零的点上，滤波后的点落在开球（闭球）内当且仅当原来的点落在开球（闭球）内，两点的归一化因子同号时滤波保持上式右端，闭球上任意两点都满足这一条件（第 5 款）；开球中每一点都是球心在某个行列式为 $1$ 的正定 $g$ 的滤波下的像（第 6 款）。由这些条款得出滤波是开球上保持距离的作用，这一步是 `手工推导`；“贝尔特拉米—克莱因模型”是开球上这一距离公式的名称，上述双射的像是上半空间模型（`手工推导`）。行列式为 $1$、把球心带到 $\rho_r$ 的正定滤波对应参数为 $r$ 的纯洛伦兹推进，两次这样的滤波复合为参数按爱因斯坦速度加法合成的推进再接一个转动（J.-L. Chen & A. A. Ungar, *Found. Phys.* **32**, 531–565, 2002，`文献结果`），且 $\cosh d(\rho_0, \rho_r) = \gamma(r) = (1 - \lvert r\rvert^2)^{-1/2}$（上式取 $r' = 0$，`手工推导`）。在 §39.3 的复合系统公设（`MODEL`）下，若 $\rho_r$ 是双比特纯态 $\psi$ 的边缘态，则 $\gamma(r)^{-1}$ 等于 $\psi$ 的共生度 $C(\psi) = 2\lvert\det\psi\rvert$，即 $\lvert r\rvert^2 + C^2 = 1$（两块拼件经内核检查：纯态 $\psi$ 的约化密度矩阵行列式等于 $\lvert\det\psi\rvert^2$，[`pure_det`](lean:D5/S3/Quantum/Entanglement/GraphDensity/FormationBounds.Direct.pure_det)；布洛赫矩阵 $\frac{1}{2}(I + r\cdot\sigma)$ 的行列式为 $\frac{1 - \lvert r\rvert^2}{4}$，[`det_bloch`](lean:D5/S3/Quantum/Information/ActualQubitChordObstruction.det_bloch)；`LEAN ✓`；二者联立一步为 `手工推导`）；对检验轴 $r_p$，记 $P := \lvert\langle r, r_p\rangle\rvert$、$V := \lvert r - \langle r, r_p\rangle r_p\rvert$，则 $P^2 + V^2 + C^2 = 1$（M. Jakob & J. A. Bergou, *Opt. Commun.* **283**, 827–830, 2010）。上文三项预算 $(d\tau/dt)^2 + \eta_{\mathrm{kin,eff}}^2 + \eta_{\mathrm{grav}}^2 = 1$ 在态空间里的精确对应物就是这条恒等式；把 $\lvert r\rvert$ 称作速度，是对一条态空间定理的读法。
 
+**布洛赫欧氏距离的最大放大倍数。** 在[附录 E.8.2.4](appendix-e-s08-s02-born-dynamics-ensembles.md#sec-appe-ensembles)的单比特制备模型（MODEL）中，按权重 $(1+r)/2$ 和 $(1-r)/2$ 混合一对对径纯态，即可沿任意选定的方向制备布洛赫半径为 $r\in[0,1]$ 的输入。固定单位轴 $e$，在上面的迹归一化滤波中取 $g=(I+a\,e\cdot\sigma)(I+b\,e\cdot\sigma)$，其中 $0\le a,b<1$，记对应的布洛赫向量映射为 $F$。固定外半径 $0<A\le1$，让内半径 $0\le B<A$ 变化。每对这样的半径都能取到欧氏距离放大倍数的最大值，并且
+
+$$
+M_A(B)=\max_{\lVert x\rVert=A,\;\lVert y\rVert=B}
+  \frac{\lVert F(x)-F(y)\rVert}{\lVert x-y\rVert},
+\qquad
+\lim_{B\to A^-} M_A(B)
+=\max_{\lVert x\rVert=A}\lVert DF(x)\rVert_{\mathrm{op}}
+=\max_{\lVert x\rVert\le A}\lVert DF(x)\rVert_{\mathrm{op}}.
+$$
+
+这里的 $DF$ 是滤波映射在闭布洛赫球某个开邻域上的光滑延拓的导数。在外球面上的一点取算子范数时，方向遍历 $\mathbb{R}^3$ 中的所有单位方向，包括径向向内的方向。[冻结的 Lean 源码](https://github.com/the-omega-institute/trureturing/blob/b7fc7e200f92e930cef674399a85a26341acce4c/D5/S3/Geometry/Lorentz/QuaternionBlochMixedRadiusAttainedLimit.lean#L495-L509)
+
 **构型二分构成 de Sitter 空间（`LEAN ✓` + `文献结果` + `MODEL`）。** $S^3(1)$ 上以 $n$ 为心、测地半径 $a \in (0, \pi)$ 的开球冠是构型的二分，即以参照点 $n$ 为阈值的比较 $\{x : \kappa(n, x) > \cos^2\frac{a}{2}\}$，与测量意义下的检验是两回事。开球冠与满足 $\lvert v\rvert^2 - t^2 = 1$ 的点 $\xi = (t, v) = (-\cot a,\; n/\sin a)$ 一一对应，记 $\xi$ 对应的球冠为 $C_\xi$（在单位四元数模型上，$(n, a) \mapsto (-\cot a,\; n/\sin a)$ 把全体 $a \in (0, \pi)$ 的参数对双射到这张双曲面，且两个球冠相等当且仅当中心与半径都相等，[`cap_causal_order`](lean:D5/S3/Quantum/AURICOmega/CapCausalOrder.cap_causal_order)，`LEAN ✓`；由二者合成球冠到点的一一对应是 `手工推导`）；这些点构成 de Sitter 空间 $dS_4$，度规为
 
 $$

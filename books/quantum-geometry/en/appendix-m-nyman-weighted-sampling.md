@@ -176,6 +176,43 @@ The full proof is checked by the Lean kernel.
 
 At the cap the slack term vanishes, including for a strictly positive multiplier. With weights $(1,1,0)$ and $t=399/400$, the trial $(25210203/50000000,19/20)$ lies at the cap. The multiplier $3302293/500000$ makes both adjusted partials at most $10^{-5}$ in magnitude, as checked by exact rational evaluation. Both physical depth errors are at most $3/250000$. With inexact arithmetic, the enclosure for $R$ must account for the errors in both adjusted partials at the same feasible point.
 
+The fixed modulus above applies at every cap. A sharper modulus comes from the denominator factors $a$ and $b-a$, each of which is bounded by $c$. The two estimates below give the curvature for the capped triangle and carry it into the same trial certificate.
+
+::: {.theorem #thm-app-m-nyman-capped-curvature title="The joint curvature has fifth-power dependence on the cap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_capped_curvature_bounds"}
+Assume $0<c\le1$, $\alpha,\gamma\ge0$, and $\beta>0$. On the triangle $0<a<b\le c$, call $m$ a joint curvature modulus if $F(a,b)-m(a^2+b^2)/2$ is convex. The value $81\beta/(32c^5)$ is a joint curvature modulus, and every joint curvature modulus satisfies
+
+$$
+m\le\frac{128(88\alpha+256\beta+16\gamma)}{c^5}.
+$$
+
+:::
+
+::: proof
+The inner term has denominator $a^2(2-a)(b-a)(2-a-b)$. Normalizing $a$ and $b-a$ by $c$ shows that $-2\log a$ and $-\log(b-a)$ contribute quadratic curvature proportional to $c^{-2}$. The positive inner-weight summand has a floor of $81\beta/(16c^3)$, so the exponential tangent inequality transfers the logarithmic estimate to a joint curvature of order $c^{-5}$. For the upper bound, apply the midpoint inequality to $(c/4,c)$ and $(c/2,c)$. The cost at those endpoints is bounded by $(88\alpha+256\beta+16\gamma)/c^3$, and the squared coordinate separation is $c^2/16$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For fixed weights the two bounds determine the power of $c$. The lower bound supplies a modulus for the trial certificate. The uniqueness theorem above gives a unique minimizing design at each scale $0<t\le1$, including unit scale.
+
+::: {.theorem #thm-app-m-nyman-scaled-capped-trial title="Cap-dependent curvature sharpens both physical depth bounds" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedCappedCurvature.weighted_scaled_capped_trial_certificate"}
+For $0<t\le1$, $\alpha,\gamma\ge0$, and $\beta>0$, let $c=1-\sqrt{1-t}$ and $m=81\beta/(32c^5)$. A minimizing design exists at scale $t$. For every feasible trial $(a,b)$, nonnegative multiplier $\lambda$, and enclosure $R$ of the adjusted gradient norm defined above, the transformed Euclidean distance to that design is at most
+
+$$
+\frac{R+\sqrt{R^2+4m\lambda(c-b)}}{2m}.
+$$
+
+Each physical depth error is at most twice this bound.
+:::
+
+::: proof
+Apply the same feasible-segment estimate with the cap-dependent curvature. The constraint contributes $\lambda(c-b)$ to the resulting quadratic inequality, and the physical depth map has Lipschitz constant two.
+
+The full proof is checked by the Lean kernel.
+:::
+
+At unit scale $m=81\beta/32$. At $t=3/4$, the cap is $1/2$. A trial at that cap has zero slack and the physical error bound $2R/m$ is one thirty-second of the bound obtained using the unit-scale modulus at the same trial, multiplier, and $R$. For weights $(1,1,0)$, take the trial $(3383422951/10000000000,1/2)$ and multiplier $5968430041207/10000000000$. Exact rational substitution bounds both adjusted partials in magnitude by $10^{-6}$. With $R=3/2000000$, each physical depth error is at most $1/27000000$.
+
 ## Exact inner readings
 
 ::: {.theorem #thm-app-m-nyman-weighted-zero-inner-transition title="The depth transition for exact inner readings" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedZeroInnerTolerance.weighted_zero_inner_transition"}
@@ -185,6 +222,329 @@ Set $\beta=0$, with $\alpha>0$ and $\gamma>0$. For every $0<t\le1$, the original
 ::: proof
 In the transformed coordinates above, the normalized cost is bounded below by $3\alpha/(4a)$ and by $3\gamma/[4(b-a)]$. The anchor term keeps each sublevel set away from zero inner depth, and the outer term keeps it away from collision. A sublevel through any feasible point lies in a compact subset of the legal triangle, so the minimum is attained. The denominator of the outer term contains $b$ and $b-a$. Together they determine $(a,b)$, so their negative logarithms supply strict convexity along every nonconstant segment. The same nested triangles then give the exact depth cap. The radial comparison at scale $1/2$ puts the optimum at the outer cap there, so $v_*\ge1/2$. The scale-one endpoint comparison uses strict decrease of the anchor contribution when $\gamma\ge\alpha$, and an improvement into the interior when $\gamma<\alpha$.
 :::
+
+### The limiting coefficient of the optimal curvature
+
+::: {.theorem #thm-app-m-nyman-capped-curvature-limit title="The optimal curvature has an attained limiting coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedCappedLimit.weighted_capped_curvature_limit"}
+Fix $\alpha,\gamma\ge0$ and $\beta>0$. For $0<c\le1$, let $m(c)$ be the supremum of the real $m$ for which $F(a,b)-m(a^2+b^2)/2$ is convex on $0<a<b\le c$. Then $c^5m(c)$ converges as $c\downarrow0$ to a positive limit. The limit is the attained minimum
+$$
+\min_{0<u<1,\,\|h\|_2=1}D^2G(u,1)[h,h],
+\qquad
+G(u,v)=\alpha\left(\frac1{u^2v}+\frac1{uv^2}\right)
+       +\frac{\beta}{u^2(v-u)}+\frac{\gamma}{v^2(v-u)}.
+$$
+
+For every $0<u<v<1$ and $\|h\|_2=1$, the value $D^2G(u,v)[h,h]$ is strictly greater than the minimum.
+:::
+
+::: proof
+For $0<c\le1$, write $G_c(u,v)=c^3 F(cu,cv)$ on $0<u<v\le1$. This rational family extends smoothly to $c=0$ with value $G$. Its directional second derivatives converge locally uniformly to those of $G$. For a unit direction the positive inner-weight term gives the lower bound $3\beta/[8u^2(v-u)]$, uniformly for $0\le c\le1$. A fixed interior point supplies a bounded comparison value. All minima therefore lie in one compact set separated from $u=0$ and $u=v$, where uniform convergence permits taking the limit of the minima. The Hessian criterion, extended to the cap edge by continuity, identifies the minimum for $c>0$ with $c^5m(c)$. Since $G$ has degree $-3$, its directional second derivative at $(u,v)$ is $v^{-5}$ times the value at $(u/v,1)$ in the same direction. Positivity makes this value strictly greater if $v<1$, so every minimizing depth pair lies on $v=1$.
+
+The Hessian criterion on open convex domains is given in Boyd and Vandenberghe, *Convex Optimization*, §3.1.4. The full proof is checked by the Lean kernel. [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=85)
+:::
+
+For fixed weights, the formula reduces the coefficient to a one-variable minimization of the smaller Hessian eigenvalue along the cap edge.
+
+#### Exact coefficient for the inner weight alone
+
+::: {.theorem #thm-app-m-nyman-pure-inner-curvature-limit title="An exact formula for the pure inner coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit"}
+Set $\alpha=\gamma=0$ and fix $\beta>0$. There is a unique real $r>2$ satisfying
+$$
+-12r^6+88r^5-172r^4+192r^3-255r^2+234r-72=0.
+$$
+The normalized curvature $c^5m(c)$ converges to
+$$
+\beta\,\frac{8(1+r)^5(2r-3)}{r^2(3r-4)(2r^2+3)}.
+$$
+In the limiting problem the Hessian minimum over the capped triangle and the unit directions equals this coefficient. Every minimizing depth pair is $(r/(1+r),1)$.
+:::
+
+::: proof
+Every minimum occurs at $v=1$ by the capped curvature limit. On that edge use $r=u/(1-u)>0$. In the normalized depth coordinates $(u,v)$, the Hessian of $G/\beta$ is $2(1+r)^5/r^4$ times
+$$
+\begin{pmatrix}
+r^2-2r+3 & r-r^2\\
+r-r^2 & r^2
+\end{pmatrix}.
+$$
+The determinant of the displayed matrix is $2r^2$ and its trace is $2r^2-2r+3$. For $0<r\le2$, the scaled determinant-over-trace bound is at least $30$. At $r=5$, the unit direction proportional to $(1,21/25)$ gives a value strictly below $30$. Thus a minimizing ratio lies in $r>2$, where the two eigenvalues are distinct.
+
+Write $\mu$ for the smaller eigenvalue of the displayed matrix. At a minimizing ratio, differentiate $2(1+r)^5\mu/r^4$ and use $\mu^2-(2r^2-2r+3)\mu+2r^2=0$. This yields $(3r-4)(2r^2+3)\mu=4r^2(2r-3)$. Eliminating $\mu$ gives the stated polynomial. After writing $r=2+x$ and dividing the polynomial equation by $x^3$, it becomes
+$$
+208/x^3+750/x^2+929/x+416=12x+56x^2+12x^3.
+$$
+The left side decreases strictly and the right side increases strictly for $x>0$, so the attained minimizing ratio is the unique root in $r>2$. Substituting the expression for $\mu$ gives the coefficient.
+
+The full proof is checked by the Lean kernel.
+:::
+
+#### Exact coefficient for the outer weight alone
+
+::: {.theorem #thm-app-m-nyman-pure-outer-curvature-limit title="The extended boundary attains the pure outer coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureOuterCurvatureLimit.pure_outer_curvature_limit"}
+Set $\alpha=\beta=0$ and fix $\gamma>0$. For $0<c\le1$, let $m(c)$ be the supremum of the real $m$ for which $F(a,b)-m(a^2+b^2)/2$ is convex on $0<a<b\le c$. Then
+$$
+\lim_{c\downarrow0} c^5m(c)=\gamma(7-\sqrt{41}).
+$$
+For the limiting cost $G(u,v)=\gamma/[v^2(v-u)]$ on $0\le u<v\le1$, the least directional Hessian over Euclidean unit directions is $\gamma(7-\sqrt{41})$. Some unit direction at $(0,1)$ attains it. At every other depth pair in the extended domain, every unit direction gives a strictly larger value. The infimum on $0<u<v\le1$ is approached by legal pairs with $u\downarrow0$ and $v=1$.
+:::
+
+::: proof
+The normalized costs $c^3 F(cu,cv)$ extend smoothly to $u=0$ for $0<v\le1$. Their Hessians in unit directions have a uniform lower bound $3\gamma/[8v^2(v-u)]$ for $0\le c\le1$. A fixed boundary trial bounds the minimum from above. The floor confines minimizers to a common compact subset separated from $u=v$, where the minima converge by continuity. The Hessian criterion and continuity along legal depths identify the extended minimum with $c^5 m(c)$ for $c>0$.
+
+At $c=0$ the Hessian scales as $v^{-5}$. At relative gap $(v-u)/v=1$ the normalized matrix after dividing out $\gamma$ is $\left(\begin{smallmatrix}2&-4\\-4&12\end{smallmatrix}\right)$. Comparing quadratic forms by a sum of squares shows strict increase for a smaller relative gap in each unit direction. The smaller eigenvalue at relative gap one is $7-\sqrt{41}>0$, so $v<1$ also increases the curvature strictly.
+
+The full proof is checked by the Lean kernel.
+:::
+
+#### Exact coefficient for the anchor weight alone
+
+::: {.theorem #thm-app-m-nyman-pure-anchor-curvature-limit title="The equal-depth corner attains the pure anchor coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureAnchorCurvatureLimit.pure_anchor_curvature_limit"}
+Set $\beta=\gamma=0$ and fix $\alpha>0$. Let $m(c)$ be the supremum of the real $m$ for which $F(a,b)-m(a^2+b^2)/2$ is convex on $0<a<b\le c$. Then
+$$
+\lim_{c\downarrow0} c^5 m(c) = 4\alpha .
+$$
+On the extended domain $0<u\le v\le1$, the limiting cost $G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})$ has directional Hessian at least $4\alpha$ in every Euclidean unit direction. Some unit direction attains equality at $(1,1)$. At every other depth pair in the extended domain, all unit directions give strictly greater curvature.
+:::
+
+::: proof
+For $0\le c\le1/2$ the normalized anchor cost extends smoothly across the equal-depth boundary at positive depths. The first summand's logarithmic curvature and the second summand's convexity give a directional Hessian floor of $3\alpha/(4u^2v)$ in unit directions. This bound keeps the minimizing depths away from $u=0$ on a common compact set. The minima converge by joint continuity. The Hessian criterion and continuity from strictly ordered depths identify the extended minimum with $c^5m(c)$ for small positive $c$.
+
+At $c=0$, homogeneity reduces the Hessian to its values on $v=1$ multiplied by $v^{-5}$. On that edge the directional Hessian increases strictly with $x=1/u$ by a sum of squares. At $x=1$ its matrix divided by $\alpha$ has diagonal entries $8$ and off-diagonal entries $4$, with smaller eigenvalue $4$ and a corresponding unit eigenvector parallel to $(1,-1)$. Legal depth pairs approach the corner along $v=1$ and $u\uparrow1$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+#### The radial threshold at a fixed cap
+
+Set the anchor weight to one and both gap weights to zero. Write $F_c$ for the normalized cost and $q_c(m)$ for its curvature at the repeated depth $(m,m)$ in the unit anti-diagonal direction $d_-=(1,-1)/\sqrt2$. Let $P(x)=40-76x+53x^2-24x^3$.
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="Fixed-cap radial minimum and separated samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum"}
+For real $c,m$ with $m>0$ and $cm<1$,
+
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5},\qquad q_c'(m)=-\frac{P(cm)}{2(1-cm)^2m^6}.
+$$
+
+The polynomial $P$ has one real root $\rho\in(0.82224,0.82225)$. For each $0<c<1$, the unique minimizer of $q_c$ on $0<m\le1$ is $\min(1,\rho/c)$. If $c>\rho$, some $0<u<v\le1$ has curvature of $F_c$ in direction $d_-$ strictly below $q_c(1)$. At $c=1/2$, the curvature of $F_c$ at $(1/2,1)$ in the unit direction $(-7/25,24/25)$ is strictly below $q_{1/2}(3/4)$. The infimum over all separated depths $0<u<v\le1$ and all Euclidean unit directions $d$ is $q_c(m_*)$, where $m_*=\min(1,\rho/c)$. Every separated sample has Hessian strictly above that value.
+:::
+
+Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature. For the sharp bound, subtract $q_c(m_*)I$ from the Hessian in the orthonormal mean and gap basis. The radial lower bound gives a strict gap entry at positive separation. For the determinant, clear positive denominators and use nonnegative ratio variables, splitting at $c=\rho$ and, above the cap threshold, at $cm=\rho$. Reducing by $P(\rho)=0$ and bounding $\rho$ with rational endpoints certifies positivity. Along $(m_*-2h,m_*-h)$ in direction $d_-$, the Hessian tends to $q_c(m_*)$ as $h\downarrow0$, including when $m_*=1$. The theorem uses zero gap weights. A limit from positive gap weights also requires control of the singular Hessian near collision.
+
+#### Fifth-root shifts for a weak anchor weight
+
+::: {.theorem #thm-app-m-nyman-weak-anchor-curvature-limit title="Weak anchor-weight asymptotics for curvature and the minimizing depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit"}
+Fix the outer weight $\gamma>0$ and set the inner weight $\beta=0$. For each fixed $\alpha>0$, let $L(\alpha)$ be the least Euclidean unit-direction Hessian of
+$$
+G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})+\frac{\gamma}{v^2(v-u)}
+\quad\text{on }0<u<v\le1.
+$$
+The minimum is positive and attained, and every minimizing depth pair has $v=1$. The optimal convexity modulus $m(c)$ of the physical cost satisfies $c^5m(c)\to L(\alpha)$ as $c\downarrow0$ at fixed weights.
+
+Write $\alpha=\gamma\varepsilon$, $s=\varepsilon^{1/5}$ and $k=(\sqrt{41}-5)/4$. Put
+$$
+A=\frac{6-20k+20k^2}{1+k^2},\qquad
+B=\frac{6}{1+k^2},\qquad r_*=(4B/A)^{1/5}.
+$$
+As $\varepsilon\downarrow0$,
+$$
+\frac{L(\gamma\varepsilon)/\gamma-(7-\sqrt{41})}{s}\longrightarrow\frac54Ar_*.
+$$
+Every selection of minimizing depths satisfies $u/s\to r_*$. There is a constant $C>0$ common to all attaining selections such that eventually $|y-kx|\le Cs$ for the attaining Euclidean unit direction $(x,y)$.
+:::
+
+::: proof
+With both weights positive, the fixed-weight curvature result gives attainment on $v=1$ and the small-cap limit. On that edge, with the anchor term absent, the outer Hessian divided by $\gamma$ has its boundary minimum at $u=0$ with least eigenspace spanned by $(1,k)$. A trial in that direction at $u=r_*s$ gives excess curvature of order $s$. For an actual minimizing unit direction $(x,y)$, the outer excess bounds $u$ and $(y-kx)^2$. The direction then has $x^2$ bounded below by a positive constant. The anchor Hessian in the same direction bounds the rescaled depth $r=u/s$ away from zero.
+
+On the resulting compact interval of positive $r$, the normalized difference from the pure outer boundary form has a continuous extension to $s=0$. The squares and product of the minimizing direction coordinates converge to those of the normalized vector parallel to $(1,k)$. The limiting correction there is $Ar+B/r^4$. The nonnegative boundary excess and the fixed-direction trial bound the rescaled minimum from below and above. The excess of the profile controls squared distance to its unique minimizer $r_*$.
+
+At the actual minimizing depth $u$, use the unit boundary eigenvector as a trial at the same depth. Write $z=y-kx$. The difference of the boundary quadratic forms is $(5+\sqrt{41})z^2$. The normalized correction depends linearly on the directional moments $x^2,xy,y^2$. Each moment differs from its eigenvector value by a factor of $z$ times a bounded function on the unit circle. The correction coefficients are bounded on the compact interval for $r$, so the same-depth comparison gives $(5+\sqrt{41})z^2\le Ms|z|$ with $M$ common to all minimizers. This yields the linear directional bound. The cap tends to zero at fixed weights before $\alpha/\gamma$ tends to zero.
+
+The full proof is checked by the Lean kernel.
+:::
+
+#### Fourth-root shifts for a weak outer weight
+
+::: {.theorem #thm-app-m-nyman-weak-outer-curvature-limit title="Weak outer-weight asymptotics for curvature and the minimizing gap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakOuterCurvatureLimit.weak_outer_curvature_limit"}
+Fix the anchor weight $\alpha>0$ and set the inner weight $\beta=0$. For each fixed outer weight $\gamma>0$, the limiting cost
+$$
+G(u,v)=\alpha(u^{-2}v^{-1}+u^{-1}v^{-2})+\frac{\gamma}{v^2(v-u)}
+$$
+attains a positive least Euclidean unit-direction Hessian $L(\gamma)$ on $0<u<v\le1$, with every minimizing depth pair on $v=1$. The optimal convexity modulus $m(c)$ of the corresponding physical cost satisfies $c^5m(c)\to L(\gamma)$ as $c\downarrow0$ at fixed weights.
+
+Write $\gamma=\alpha\varepsilon$, $s=\varepsilon^{1/4}$ and $r_*=(6/5)^{1/4}$. As $\varepsilon\downarrow0$,
+$$
+\frac{L(\alpha\varepsilon)/\alpha-4}{s}\longrightarrow\frac{40}{3}r_*.
+$$
+Every selection of minimizing depths satisfies $(1-u)/s\to r_*$.
+:::
+
+::: proof
+At fixed positive weights, directional curvature floors from the anchor and outer terms keep minimizers away from $u=0$ and $u=v$, respectively. Continuity on a common compact set and the Hessian criterion give the physical modulus limit. The $v^{-5}$ homogeneity factor of the limiting Hessian places every minimum on $v=1$.
+
+Set $r=(1-u)/s$. Applying both floors at the same depth and in the same direction confines $r$ to a fixed compact interval bounded away from zero. In coordinates parallel and perpendicular to $(1,-1)$, the anti-diagonal trial gives the profile $10r+4/r^3$ with normalized error bounded by a constant times $s$. Completing a square yields a matching lower bound in every unit direction. The profile has its unique minimum at $r_*$, with an excess that controls squared distance from $r_*$. The cap tends to zero at fixed weights before the outer weight tends to zero relative to the anchor weight.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The fourth-root law also applies when the inner and outer terms share a small total weight. Fix $\alpha>0$, write $\beta=\alpha\varepsilon t(\varepsilon)$ and $\gamma=\alpha\varepsilon(1-t(\varepsilon))$, and assume $0\le t(\varepsilon)\le1$ for all sufficiently small $\varepsilon>0$. The share may vary without a limit. With $s=\varepsilon^{1/4}$, every minimizing depth satisfies $v=1$ and $(1-u)/s\to r_*$. The least directional curvature $L$ still satisfies $(L/\alpha-4)/s\to(40/3)r_*$.
+
+Indeed, on $0<u<v\le1$ the limiting inner term splits exactly:
+
+$$
+\frac1{u^2(v-u)}
+=\frac1{u^2v}+\frac1{uv^2}+\frac1{v^2(v-u)}.
+$$
+
+The equality holds along a short line through each legal depth in every direction, including at $v=1$, because the identity only requires $0<u<v$. The limiting directional Hessians therefore agree for weights $(\alpha,\beta,\gamma)$ and $(\alpha+\beta,0,\beta+\gamma)$. After removing the positive factor $\alpha+\beta$, the effective ratio in [@thm-app-m-nyman-weak-outer-curvature-limit] is $\eta=\varepsilon/(1+\varepsilon t(\varepsilon))$. We have $\eta^{1/4}/s\to1$ and $\varepsilon t(\varepsilon)/s\to0$. If $J(\eta)$ is the least Hessian at effective anchor weight one, then
+
+$$
+\frac{L/\alpha-4}{s}=
+\frac{J(\eta)-4}{\eta^{1/4}}\frac{\eta^{1/4}}{s}
++\frac{\varepsilon t(\varepsilon)}{s}J(\eta).
+$$
+
+The depth limit from the weak outer-weight law is uniform over attaining pairs. If uniformity failed, one could choose an offending minimizing pair at each offending ratio and any minimizing pair elsewhere, contradicting the law for that selection. This permits substitution of $\eta$ even when several values of $\varepsilon$ give the same ratio.
+
+For each fixed original weight triple, the physical small-cap limit is the common least Hessian, by the fixed positive inner-weight result when $\beta>0$ and the weak outer-weight theorem's fixed-weight conclusion when $\beta=0$.
+
+A finite cap changes the rational coefficient of the outer term. To compare curvatures as the gap closes, measure the error against the zero-cap Hessian at the same depths and in the same direction.
+
+::: {.theorem #thm-app-m-nyman-outer-hessian-cap-relative title="Uniform relative cap estimate for the outer Hessian" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative"}
+Let $H_c$ be the Hessian of the normalized unit outer cost $O_c$ at $(u,v)$ in direction $d$, where
+
+$$
+O_c(u,v)=\frac{(1-cu)^2+3}{v^2(2-cv)(v-u)(2-cu-cv)},\qquad
+O_0(u,v)=\frac{1}{v^2(v-u)}.
+$$
+
+For each $b<1$ there exists $C\ge0$ such that for $0\le c\le b$, $0\le u<v\le1$ and every $d\in\mathbb R^2$,
+
+$$
+\lvert H_c-H_0\rvert\le CcvH_0.
+$$
+:::
+
+::: proof
+Factor the outer term into its singular zero-cap cost and a smooth multiplier. In the differentiated product, the zero-cap Hessian controls the value and first derivative of the singular factor. Scaling the outer depth to one gives the effective cap $cv$ and the same Hessian scaling factor on both sides. The full proof is checked by the Lean kernel.
+:::
+
+At $c=v=1$ and $d=(1,0)$, put $g=1-u$. Then $H_1=18/g^4$ and $H_0=2/g^3$, so the relative error $9/g-1$ diverges as $g\downarrow0$.
+
+The inner term admits a pole cancellation at positive cap. Write $A_c,I_c,O_c$ for the normalized unit anchor, inner and outer costs. With $K(u,v)=1/(2uv)$, their exact difference on the ordered triangle is
+
+$$
+I_c-O_c-A_c=cK+c^3\frac{u^2+v^2-uv}{2uv(2-cu)(2-cv)}.
+$$
+
+The anchor has its own linear correction $A_c-A_0=cK+O(c^2)$. The two smooth terms contribute with weights $\alpha+\beta$ and $\beta$.
+
+::: {.theorem #thm-app-m-nyman-weighted-hessian-cap title="Smooth cap correction for the weighted Hessian" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedHessianCapExpansion.weighted_cap_first_order"}
+Write $H_c$ for the Hessian of the normalized cost with real weights $\alpha,\beta,\gamma$, and $H_0$ for its limiting Hessian with the same weights. Evaluate all directional Hessians at the same $(u,v)$ and $d\in\mathbb R^2$. For each $b<1$ and $\delta>0$, there is a single $C\ge0$ such that for $0\le c\le b$ and $\delta\le u<v\le1$,
+
+$$
+\left|H_c-H_0-c(\alpha+2\beta)H(K)\right|
+\le C\left[
+  \left(|\alpha+\beta|c^2+|\beta|c^3\right)(d_1^2+d_2^2)
+  +|\beta+\gamma|cvH(O_0)
+\right].
+$$
+
+:::
+
+::: proof
+After the pole cancellation, the anchor and inner remainders extend smoothly across $u=v$ on the closed depth box $[\delta,1]^2$. Their second derivatives are bounded there uniformly for $c\in[0,b]$. The relative estimate [@thm-app-m-nyman-outer-hessian-cap-relative] controls the outer contribution at the same depths and in the same direction. The full proof is checked by the Lean kernel.
+:::
+
+The weights may be signed in this pointwise estimate. For fixed positive cap, the pure anchor Hessian remainder can diverge along a radial direction as both depths tend to zero. The effective outer contribution can still have an error linear in $c$, with the factor $H(O_0)$ retaining its dependence on the closing gap. The joint curvature limit also requires localization of the near-minimizing depths and directions.
+
+### Joint weak-gap and small-cap curvature
+
+The cap correction to the best curvature depends on where the directional Hessian is nearly minimal. Keep the cap $c$ of the transformed depths distinct from the scale of the gap tolerance.
+
+::: {.theorem #thm-app-m-nyman-joint-curvature-limit title="Joint weak-gap and small-cap curvature" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedJointCurvatureLimit.joint_curvature_limit"}
+Fix $\alpha>0$. As $\varepsilon\downarrow0$, take a share $t=t(\varepsilon)$ eventually in $[0,1]$ and a cap $c=c(\varepsilon)$ eventually positive with $c\to0$. Use weights $(\alpha,\beta,\gamma)=(\alpha,\alpha\varepsilon t,\alpha\varepsilon(1-t))$ and put $s=\varepsilon^{1/4}$. Let $m$ be the optimal physical curvature modulus on $0<x<y\le c$, and let $L$ be the infimum of the zero-cap normalized directional Hessian at the same weights over $0<u<v\le1$ and $d_1^2+d_2^2=1$. Then
+
+$$
+\frac{L/\alpha-4}{s}\longrightarrow \frac{40}{3}(6/5)^{1/4},
+\qquad
+\frac{c^5m-L}{\alpha c}\longrightarrow\frac12.
+$$
+
+:::
+
+At zero cap the inner cost splits into the anchor and outer costs, so their effective weights are $\alpha+\beta$ and $\beta+\gamma$. At positive cap, [@thm-app-m-nyman-weighted-hessian-cap] transfers the Hessian increment both at a zero-cap minimizer and at a finite-cap trial point within $c^2$ of the normalized infimum. At both designs the depths tend to $(1,1)$, the unit direction satisfies $d_1+d_2\to0$, and the weighted outer Hessian tends to zero. The Hessian of $1/(2uv)$ tends to $1/2$ along those directions. Comparing the two infima preserves that coefficient.
+
+The separate limits give $c^5m/\alpha=4+\frac{40}{3}(6/5)^{1/4}s+c/2+o(s+c)$, including when $c/s$ oscillates or tends to infinity. If $c/s\to\lambda<\infty$, the coefficient at scale $s$ is $\frac{40}{3}(6/5)^{1/4}+\lambda/2$. The comparison uses the extended normalized Hessian at zero cap.
+
+For a fixed cap the coefficient can differ. At $\alpha=1$, $t=0$ and $c=1$, the modulus is at least $81/16$ for every $\varepsilon>0$, while $L$ tends to $4$. The difference quotient is then eventually bounded away from $1/2$.
+
+#### Depths and directions of near-minimizing samples
+
+The optimal modulus gives a lower bound on curvature. Approaching it with error smaller than the fourth-root scale imposes simultaneous conditions on the outer depth, the gap, and the perturbation direction.
+
+::: {.theorem #thm-app-m-nyman-near-minimizer-localization title="Fourth-root gap and direction of near-minimizing curvature samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedNearMinimizerLocalization.weighted_near_minimizer_localization"}
+Fix $\alpha>0$. As $\varepsilon\downarrow0$, put $s=\varepsilon^{1/4}$, take a share $t=t(\varepsilon)$ eventually in $[0,1]$, and use weights $(\alpha,\alpha\varepsilon t,\alpha\varepsilon(1-t))$. Let $H_c(u,v;d)$ be the directional Hessian of the cap-normalized cost and $m$ the optimal physical curvature modulus at positive cap $c$. Admissible samples satisfy $0<u<v\le1$ and $d_1^2+d_2^2=1$.
+
+If $c=c(\varepsilon)$ is eventually in $(0,1]$, there is an eventually admissible sample family with $0\le H_c-c^5m<s^2$ eventually and $(H_c-c^5m)/s\to0$.
+
+If $c$ is eventually positive and $c/s$ is eventually bounded above, an eventually admissible sample family satisfies $(H_c-c^5m)/s\to0$ exactly when all three limits hold:
+
+$$
+\frac{1-v}{s}\longrightarrow0,\qquad
+\frac{v-u}{s}\longrightarrow(6/5)^{1/4},\qquad
+\frac{(d_1+d_2)^2}{s}\longrightarrow0.
+$$
+
+:::
+
+::: proof
+Each implication localizes its samples before the cap comparison. On those families, the cap increment of the Hessian and the cap increment of the optimum both tend to $\alpha/2$ after division by $c$. The bound on $c/s$ transfers the first-order error to zero cap. The radial projection $(u,v)\mapsto(u/v,1)$ gives a fifth-power scaling that controls $1-v$. On the outer edge the gap profile $10r+4/r^3$ grows quadratically away from its minimum, and the rotated Hessian retains a transverse quadratic term. Conversely, the three limits recover the minimum profile value and make the radial and directional errors $o(s)$. The full proof is checked by the Lean kernel.
+:::
+
+Either sign of the anti-diagonal direction is allowed. A fixed positive cap still admits the near-minimizing samples above. The characterization covers bounded oscillation of $c/s$.
+
+#### Near-minimizers for every shrinking cap
+
+Centering the cap increment at the colliding depths extends the localization law to all shrinking caps, including $c$ much larger than $s$. In the exact cap expansion, write $A_1,A_{2,c},I_{3,c}$ for the three smooth cost remainders $\mathtt{anchorFirst}$, $\mathtt{anchorSecond}$, and $\mathtt{innerThird}$. Let $D_-$ denote the second derivative at $(1,1)$ in direction $(1,-1)/\sqrt2$. The correction is
+
+$$
+J_c=c(\alpha+2\beta)D_-A_1+c^2(\alpha+\beta)D_-A_{2,c}+c^3\beta D_-I_{3,c}.
+$$
+
+::: {.theorem #thm-app-m-nyman-shrinking-cap-localization title="Centered curvature and near-minimizers for shrinking caps" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedShrinkingCapLocalization.weighted_shrinking_cap_localization"}
+Keep the weights, $s$, and the admissible samples of [@thm-app-m-nyman-near-minimizer-localization]. Let $c=c(\varepsilon)$ be eventually positive with $c\to0$, let $M=c^5m$, and let $L$ be the zero-cap infimum of [@thm-app-m-nyman-joint-curvature-limit]. There is $K\ge0$ such that eventually
+
+$$
+|M-L-J_c|\le Kcs.
+$$
+
+Write $B=4(\alpha+\beta)$ and $q=Cc$. There is one constant $C\ge0$ for all weights, shares, and shrinking cap paths. With this $C$, eventually $|M-L-J_c|\le q(L-B)$ and every admissible sample with $u\ge1/3$ satisfies
+
+$$
+(1-q)(H_0-L)-2q(L-B)\le H_c-M\le (1+q)(H_0-L)+2q(L-B).
+$$
+
+Every eventually admissible sample family satisfies $(H_c-M)/s\to0$ exactly when
+
+$$
+\frac{1-v}{s}\to0,\qquad
+\frac{v-u}{s}\to(6/5)^{1/4},\qquad
+\frac{(d_1+d_2)^2}{s}\to0 .
+$$
+
+:::
+
+::: proof
+On $1/3\le u<v\le1$, the unit-weight zero-cap anchor Hessian minus $4$ controls the depth displacement from $(1,1)$ and $(d_1+d_2)^2$. With weight $\alpha+\beta$, the excess controls these two quantities multiplied by $\alpha+\beta$. Swapping the two depths leaves each smooth remainder unchanged. At the corner this makes its two diagonal Hessian entries equal. The change in its unit directional value from the anti-diagonal value is then proportional to $(d_1+d_2)^2$. Bounded third derivatives control depth variation, and the relative bound of [@thm-app-m-nyman-outer-hessian-cap-relative] controls the singular outer increment. For all nonnegative weights, $0\le c\le1/2$, and legal samples in the box, these estimates give the theorem's uniform bound
+
+$$
+|H_c-H_0-J_c|\le Cc\, [H_0-4(\alpha+\beta)] .
+$$
+
+The zero-cap minimizer and finite-cap trial points of arbitrarily small error lie in this depth box for sufficiently small $\varepsilon$. Taking the two infima gives $|M-L-J_c|\le Cc[L-4(\alpha+\beta)]$, and the joint curvature limit bounds the bracket by a constant times $s$. The same comparison transfers $o(s)$ excess between the finite and zero caps. Applying it also at the auxiliary cap $c'=s$ gives the three geometric limits from the bounded-ratio characterization. The full proof is checked by the Lean kernel.
+:::
+
+These conclusions apply to every rate $c\to0$, with no restriction on the ratio $c/s$. The fixed positive-cap behavior is a separate problem.
 
 ### Only the anchor reading has uncertainty
 

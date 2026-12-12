@@ -1,0 +1,625 @@
+# 全局 RH 谱实现与观测
+
+完整有符号 RH 读数 $F=K/M$（$M=K(0)>0$）与平方读数 $h=F^2$，在有限原生轨道的全时域必要检验中是否不同？
+它们的谱测度不同，生成的离散加法群也可能不同，但对所有实值加性映射的两个检验分别等价：对应映射的小时间差亏量下极限恰好加倍，一阶绝对矩则同时有限或同时无穷。
+关键是先匹配两个实际频率群上的全部映射，再比较卷积谱。
+以下先证明一般有限轨道约束，再给出这一完整比较及其零频后果，最后区分有限门顶点观测与沿原生圆弧连续观测的实现及代价。
+RH、完整谱展开、零点计数和尖点展开沿用已有数学输入；这里的比较为 `ARGUED` 书面推导。
+
+## 有限原生轨道在全时域的纯点谱约束
+
+`ARGUED` 原始有符号门的作用为 $Q\mapsto lQ\bar r$，左右因子属于由 24 个 Hurwitz 单位构成的群。每个样本可独立选取初始四元数，此后各站均位于其有限双侧群轨道中。令 $Q(t)$ 为 $t\in\mathbb R$ 处的随机单位四元数。假设其有符号平稳 Gram 核具有纯点谱
+$$
+\mathbb E\langle Q(s),Q(t)\rangle
+=\int e^{i(t-s)\gamma}\,d\mu(\gamma),\qquad
+\mu=\sum_{\gamma\in\Sigma}m_\gamma\,\delta_\gamma,\quad
+m_\gamma>0,\quad \sum_\gamma m_\gamma=1.
+$$
+这里 $\Sigma$ 可数且关于零对称，谱质量也对称。对完整 RH 核，按 `ActualKernelGlobalStrictPositivity.actual_cosine_hasSum` 合并相等的有符号零点虚部并除以 $M=K(0)$，得到相应的频率与权重。记 $\Lambda=\operatorname{span}_{\mathbb Z}\Sigma$。
+
+### 对频率加性映射的必要条件
+
+对任一在 $\Sigma$ 上非零的加性映射 $a:\Lambda\to\mathbb R$，上述有限轨道实现必满足
+$$
+\liminf_{u\downarrow0}\frac{1}{u}
+\sum_{\gamma\in\Sigma}m_\gamma[1-\cos(u a(\gamma))]>0.
+$$
+特别地，
+$$
+\sum_{\gamma\in\Sigma}m_\gamma|a(\gamma)|=\infty .
+$$
+
+在随机四元数坐标的复化 $L^2$ 空间中，Gram 恒等式使 $e_t(\gamma)=e^{it\gamma}\mapsto Q(t)$ 延拓为从 $L^2(\mu)$ 到观测向量闭复张成空间的等距映射。指数函数在 $L^2(\mu)$ 中总稠密，因为与所有指数正交的向量给出傅里叶变换恒零的有限复测度。记单点指示函数在此映射下的像为 $F_\gamma$。这些向量两两正交，并满足 $\|F_\gamma\|_2^2=m_\gamma$、$F_{-\gamma}=\overline{F_\gamma}$ 及 $Q(t)=\sum_\gamma e^{it\gamma}F_\gamma$，级数在 $L^2$ 中收敛。
+
+时间特征标 $\gamma\mapsto e^{it\gamma}$ 在离散群 $\Lambda$ 的紧特征标群 $\widehat{\Lambda}$ 中稠密。紧交换群的任何真闭子群均有非平凡零化子，而若 $\lambda\in\Lambda$ 满足对每个实数 $t$ 都有 $e^{it\lambda}=1$，则 $\lambda=0$。由可数性知 $\widehat{\Lambda}$ 可度量。定义
+$$
+Q_a(t)=\sum_{\gamma\in\Sigma}e^{it a(\gamma)}F_\gamma .
+$$
+对固定的 $t$，其相位构成 $\Lambda$ 的一个特征标。用时间特征标逼近此相位，由正交性和支配收敛得到原始观测 $Q(t_j)$ 在 $L^2$ 中趋于 $Q_a(t)$。再取几乎处处收敛子序列。有限样本轨道为闭集，因此 $Q_a(t)$ 几乎必然属于 $Q(0)$ 的同一有限轨道。对任意预先选定的可数时刻集，可同时使用这一性质。
+
+令 $\Delta_a(u)=\sum_\gamma m_\gamma[1-\cos(u a(\gamma))]$。由正交性，$\mathbb E\|Q_a(t+u)-Q_a(t)\|^2=2\Delta_a(u)$，且 $Q_a$ 在 $L^2$ 中连续。以 $d$ 记样本有限轨道中不同状态的最小间距，单点轨道取 $d=+\infty$。通过比较有限组两两距离并忽略零距离可知这是可测的正随机变量。若 $u_j\downarrow0$ 且 $\Delta_a(u_j)/u_j\to0$，固定 $T>0$ 并令 $n_j=\lfloor T/u_j\rfloor$。在 $\{d\ge\epsilon\}$ 上，若 $Q_a(0)$ 与 $Q_a(n_j u_j)$ 不同，则该分割中至少一对相邻状态的差范数达到 $\epsilon$。并集界与二阶矩给出概率上界 $2n_j\Delta_a(u_j)/\epsilon^2$，趋于零。由 $L^2$ 连续性，$Q_a(T)=Q_a(0)$ 在 $\{d\ge\epsilon\}$ 上几乎必然成立。再令 $\epsilon\downarrow0$ 即得几乎必然相等。对在 $\Sigma$ 上非零的 $a$，可取 $T>0$ 使某个支持频率满足 $T a(\gamma)\notin2\pi\mathbb Z$。于是 $\mathbb E\|Q_a(T)-Q_a(0)\|^2=2\Delta_a(T)>0$，矛盾。由于 $(1-\cos(ub))/u\le |b|$ 且对固定 $b$ 该商趋于零，支配收敛给出一阶矩必须发散。
+
+证明使用有限轨道条件及全时域的精确二点恒等式。对重新赋予频率的观测族，只用到了选定时刻的同轨道性及 $L^2$ 连续性。
+
+### 原谱与平方谱的加性检验比较
+
+先把上述一般谱具体化。令 $I$ 索引每一个有符号非平凡零点出现项，保留解析重数。
+已有 RH 谱输入给出实且非零的虚部 $\gamma_k$，以及
+
+$$
+\begin{aligned}
+w_k&=(1/4+\gamma_k^2)^{-1},\qquad p_k=w_k/M,\\
+M&=\sum_{k\in I}w_k\in(0,\infty),\\
+\mu&=\sum_{k\in I}p_k\delta_{\gamma_k}
+=\sum_{\gamma\in\Sigma}m_\gamma\delta_\gamma,\\
+m_\gamma&=\sum_{\gamma_k=\gamma}p_k,\\
+F(t)&=K(t)/M=\int e^{it\gamma}\,d\mu(\gamma).
+\end{aligned}
+$$
+
+这里 $\Sigma$ 始终指正质量原子的集合，不取拓扑闭包；$\mu$ 对称、总质量为一且 $\mu(\{0\})=0$。
+若某个有符号虚部的重数为 $r_\gamma$，则 $m_\gamma=r_\gamma/[M(1/4+\gamma^2)]$。
+每个正虚部出现项的共轭频率对质量仍是后文的 $a_\gamma/M=2/[M(1/4+\gamma^2)]$。
+这些定义不改变 $K$、权重、$M$ 或全实数时间域。
+
+平方读数的谱概率恰为卷积 $\mu_2=\mu*\mu$。具体地，
+
+$$
+\begin{aligned}
+\Sigma_2&=\Sigma+\Sigma,\qquad
+\mu_2=\sum_{\lambda\in\Sigma_2}n_\lambda\delta_\lambda,\\
+n_\lambda&=\sum_{\substack{\gamma,\eta\in\Sigma\\\gamma+\eta=\lambda}}m_\gamma m_\eta\\
+&=\frac{1}{M^2}\sum_{\substack{k,l\in I\\\gamma_k+\gamma_l=\lambda}}w_kw_l,\\
+\int e^{it\lambda}\,d\mu_2(\lambda)&=F(t)^2=h(t).
+\end{aligned}
+$$
+
+原级数由 $\sum_kp_k=1$ 绝对一致收敛，乘积级数由 $\sum_{k,l}p_kp_l=1$ 控制，故相乘和按相等频率和重排均合法。
+Tonelli 定理给出 $\sum_\lambda n_\lambda=1$；每一对支持原子都贡献正质量，因此原子集合确实是 $\Sigma_2$。
+将两个频率同时取反还给出 $n_{-\lambda}=n_\lambda$，所以平方谱也对称。
+这里是所有有序出现项对：重数 $r_\gamma,r_\eta$ 给出 $r_\gamma r_\eta$ 个交叉项，自配对给出 $r_\gamma^2$ 个。
+不同虚部对具有同一个和时也全部相加；没有删除、相消或重新归一化。
+
+特别地，平方谱的零频质量为
+
+$$
+\begin{aligned}
+\kappa&=\mu_2(\{0\})=\sum_{\gamma\in\Sigma}m_\gamma^2
+=\frac12\sum_{\gamma>0}\beta_\gamma^2,\\
+\beta_\gamma&=2m_\gamma,\qquad \sum_{\gamma>0}\beta_\gamma=1.
+\end{aligned}
+$$
+
+故 $0<\kappa\le1/2$，等号 $\kappa=1/2$ 当且仅当原谱只有一个共轭频率对。
+这是因为 $1-\sum\beta_\gamma^2=\sum_{\gamma\ne\eta>0}\beta_\gamma\beta_\eta$，每项非负。
+已有累积零点计数趋于无穷，而有界高度内的计数及每个解析重数有限，所以实际完整谱有无穷多个不同正虚部，给出 $0<\kappa<1/2$。
+这是谱质量的陈述，零频原子保留在总质量一的 $\mu_2$ 中。
+
+现在比较实际的离散群
+
+$$
+\Lambda=\operatorname{span}_{\mathbb Z}\Sigma,\qquad
+\Lambda_2=\operatorname{span}_{\mathbb Z}\Sigma_2.
+$$
+
+两者均按离散代数群处理，即使它们在通常实数拓扑中稠密，也不要求下面的映射在该拓扑下连续。
+固定 $\gamma_*\in\Sigma$。对称性及
+$\gamma+\eta=(\gamma-\gamma_*)+(\eta-\gamma_*)+2\gamma_*$ 给出
+
+$$
+\Lambda_2=\operatorname{span}_{\mathbb Z}
+\bigl(\{\gamma-\gamma_*:\gamma\in\Sigma\}\cup\{2\gamma_*\}\bigr),
+\qquad 2\Lambda\subseteq\Lambda_2\subseteq\Lambda.
+$$
+
+因此 $\Lambda/\Lambda_2$ 由所有支持频率的同一个陪集生成，该陪集的阶至多为二。
+更具体地，$\Lambda_2$ 恰由至少有一个偶数系数总和表达式 $\sum_j z_j\gamma_j$ 的元素组成：频率对之和有偶数总和，反向则用上式的差及 $2\gamma_*$ 表示。
+于是 $\Lambda_2=\Lambda$ 当且仅当存在有限整数关系 $\sum_jz_j\gamma_j=0$，其中 $\sum_jz_j$ 为奇数。
+奇数关系消去上述唯一可能的二阶陪集；反之，将 $\gamma_*$ 写成频率对之和的整数线性组合，再移项，就得到奇数关系。
+若不存在这种关系，系数总和模二定义良好的满同态 $\varepsilon:\Lambda\to\mathbb Z/2\mathbb Z$，其核恰为 $\Lambda_2$，所以指数为二。
+这里不选择实际黎曼虚部属于哪一种情形。
+
+群可能不同，但全部实值加性映射有典范对应：
+
+$$
+\begin{aligned}
+\operatorname{Hom}(\Lambda,\mathbb R)&\longrightarrow
+\operatorname{Hom}(\Lambda_2,\mathbb R),\\
+a&\longmapsto b=a|_{\Lambda_2},\\
+a(\lambda)&=\tfrac12 b(2\lambda)\qquad (\lambda\in\Lambda).
+\end{aligned}
+$$
+
+最后一行给出反向映射。它由 $2\Lambda\subseteq\Lambda_2$ 定义，显然可加；在 $\Lambda_2$ 上由 $b(2\lambda)=2b(\lambda)$ 恢复 $b$。
+任何延拓都必须满足 $2a(\lambda)=b(2\lambda)$，故唯一。
+若 $a(\gamma)\ne0$，则 $2\gamma\in\Sigma_2$ 且 $b(2\gamma)=2a(\gamma)\ne0$；若 $a$ 在 $\Sigma$ 上为零，它在整个 $\Lambda$ 上为零。
+所以这个双射恰好匹配两个检验各自要求的「在支持上非零」映射。
+两群还有同一个有理张成空间 $V$。清除有限个分母后，每个 $v\in V$ 都可写为 $v=\lambda/n$，其中 $\lambda\in\Lambda$，$n$ 为正整数。
+每个映射唯一延拓为 $V$ 上的有理线性映射：取值 $a(\lambda)/n$，交叉相乘验证与表示无关。
+给虚部指定值 $\gamma\mapsto x_\gamma$ 定义允许的映射，当且仅当保持每一个实际整数关系。
+反向的构造是 $a(\sum_jz_j\gamma_j)=\sum_jz_jx_{\gamma_j}$；两个表达式之差是一条关系，故取值与表示无关，并且可加。
+重数增加质量，不增加独立赋值的自由度。
+这里使用实数加法群中唯一的除以二，不把两群本身等同。
+
+固定对应的 $a,b$，令 $\xi_a=a_*\mu$ 为像测度。它是对称概率；所有被映射合并的原子，包括映到零的原子，都仍保留。
+因为 $b(\gamma+\eta)=a(\gamma)+a(\eta)$，上述非负双重求和给出 $b_*\mu_2=\xi_a*\xi_a$。
+其原子及零频质量明确为
+
+$$
+\xi_a(\{x\})=\sum_{a(\gamma)=x}m_\gamma,\qquad
+(b_*\mu_2)(\{0\})=\sum_{x\in a(\Sigma)}\xi_a(\{x\})^2.
+$$
+
+第二式将所有满足 $a(\gamma)+a(\eta)=0$ 的有序对归组，再用 $\xi_a(\{-x\})=\xi_a(\{x\})$；它也包括原频率不相反却映成相反值的对。
+定义
+
+$$
+\begin{aligned}
+\varphi_a(u)&=\sum_\gamma m_\gamma\cos(u a(\gamma)),\\
+\Delta_a(u)&=1-\varphi_a(u),\\
+\Delta^{(2)}_b(u)&=\sum_\lambda n_\lambda[1-\cos(u b(\lambda))]\\
+&=1-\varphi_a(u)^2\\
+&=(1+\varphi_a(u))\Delta_a(u)
+=2\Delta_a(u)-\Delta_a(u)^2.
+\end{aligned}
+$$
+
+对称性使 $\varphi_a$ 为实值且 $|\varphi_a|\le1$。
+每个 $a(\gamma)$ 都是有限实数，故由总质量一及支配收敛，$\varphi_a(u)\to1$；这不需要有限一阶矩或 $a$ 的拓扑连续性。
+对于任意 $0<\epsilon<2$，充分小的正 $u$ 满足
+
+$$
+(2-\epsilon)\frac{\Delta_a(u)}u
+\le\frac{\Delta^{(2)}_b(u)}u
+\le(2+\epsilon)\frac{\Delta_a(u)}u.
+$$
+
+各商非负。取下极限再令 $\epsilon\downarrow0$，得到
+
+$$
+\liminf_{u\downarrow0}\frac{\Delta^{(2)}_b(u)}u
+=2\liminf_{u\downarrow0}\frac{\Delta_a(u)}u
+\quad\text{在 }[0,+\infty]\text{ 中成立}.
+$$
+
+下极限为零时上界给出零；有限正值时两界夹出两倍；为无穷时下界给出无穷。
+这是对每一个匹配映射的结论，没有把映射的全称量词与极限交换。
+
+一阶绝对矩要另行比较。记
+
+$$
+J_a=\sum_\gamma m_\gamma|a(\gamma)|,\qquad
+J^{(2)}_b=\sum_\lambda n_\lambda|b(\lambda)|.
+$$
+
+在积测度 $\xi_a\times\xi_a$ 上记坐标为 $X,Y$。Tonelli 定理给出 $J^{(2)}_b=\mathbb E|X+Y|$，对称性又给出 $\mathbb E|X+Y|=\mathbb E|X-Y|$。
+逐点恒等式 $(|x+y|+|x-y|)/2=\max(|x|,|y|)$ 可分两种情形验证：若 $|x|\ge|y|$，分子的和为 $2|x|$，另一情形交换 $x,y$。
+因此有
+
+$$
+J^{(2)}_b=\mathbb E\max(|X|,|Y|),\qquad
+J_a\le J^{(2)}_b\le2J_a.
+$$
+
+这些非负积分恒等式和不等式允许无穷值；积测度只是卷积的积分表示，不假定零点相位独立，也不构造原生过程。
+它们立即给出 $J_a<\infty\iff J^{(2)}_b<\infty$ 及 $J_a=\infty\iff J^{(2)}_b=\infty$。
+
+若 $J_a=0$，正质量性使 $a$ 在支持上为零，两个矩均为零。
+若 $0<J_a<\infty$，则 $J^{(2)}_b=J_a$ 当且仅当所有支持原子上的 $|a(\gamma)|$ 为同一个常数 $c>0$。
+事实上差为 $\mathbb E(|Y|-|X|)_+$；其为零迫使每一对正质量原子的模长按该方向有序，交换这对原子即迫使相等。反向在恒定模长时由最大值公式直接成立。
+
+同在有限矩情形，$2J_a-J^{(2)}_b=\mathbb E\min(|X|,|Y|)$；任何 $a(\gamma)\ne0$ 的正质量对角项使其严格为正。
+故非零映射满足 $J_a\le J^{(2)}_b<2J_a$，而有限情形的上端等号只属于零映射。
+恒定模长的非零情形有 $\xi_a=(\delta_c+\delta_{-c})/2$，故 $\varphi_a(u)=\cos(cu)$，两个亏量除以 $u$ 都趋零。
+
+当 $J_a=\infty$ 时两个矩都无穷，不对其作差或断言严格大小。
+
+以 $\mathcal P(\theta)$ 表示谱概率 $\theta$ 对每一个在其支持上非零的实加性映射均满足正下极限检验，以 $\mathcal A(\theta)$ 表示这些映射的一阶绝对矩全部发散。
+每次均使用该谱自身的离散生成群。由上面的映射双射，分别有
+
+$$
+\mathcal P(\mu)\iff\mathcal P(\mu_2),\qquad
+\mathcal A(\mu)\iff\mathcal A(\mu_2).
+$$
+
+从原谱向平方谱用限制，从平方谱向原谱用唯一延拓，正下极限由两倍公式传递，矩的发散由两侧界传递。
+失败见证也在两个方向匹配：正下极限检验的失败恰是某个合格映射的下极限为零；矩检验的失败恰是某个合格映射具有有限矩。
+对任一个谱，若矩有限，由 $0\le(1-\cos(ux))/u\le|x|$ 及逐点趋零，支配收敛给出亏量除以 $u$ 趋零。
+因此 $\mathcal P$ 蕴含 $\mathcal A$；这里不把矩发散反推为正下极限。
+零映射在两边均被排除，其亏量和矩恒零。若一般谱退化为 $\delta_0$，两群均为零群，两个全称检验均为空真；实际 RH 谱不属于此退化情形。
+
+对实际数据，非空可数对称支持、正质量和归一化已由完整谱输入逐项满足，故上述比较无需简单零点或任何独立性假设。
+记 $U=M-K$。普通缩放 $a(\lambda)=c\lambda$、$c\ne0$ 确实通过正下极限检验：由给定尖点展开及偶性，
+
+$$
+\frac{\Delta_a(u)}u
+=\frac{U(|c|u)}{Mu}
+=\frac{|c|}{2M}\log(1/u)+O_c(1)\longrightarrow\infty.
+$$
+
+平方谱对应映射的下极限也无穷，两个矩也都发散。
+然而全部抽象映射的检验仍需判定：是否存在非零赋值 $\gamma\mapsto x_\gamma$，保持所有关系 $\sum_jz_j\gamma_j=0\Rightarrow\sum_jz_jx_{\gamma_j}=0$，却使加权亏量的下极限为零，或使 $\sum_\gamma m_\gamma|x_\gamma|$ 有限？
+这里没有给出这样的实际见证，也没有证明它不存在；普通缩放不能替代这一全称问题。实际奇数关系是否存在同样未定，但不影响已证明的对应。
+
+复用前面的有限轨道约束，若任一读数在该模型内有精确全时域有符号 Gram 实现，则其谱通过两个必要检验，因而另一个谱也通过。
+任何一个合法的失败见证都会在该有限轨道类中同时排除两种读数；通过检验则没有给出任一种读数的原生实现、正谐波分解或全部全局障碍的分类。
+这里的假设是每个样本在原始 Hurwitz 双侧门群的同一个有限轨道中。
+任意 $S^3$ 路径具有局部有限锐角步，并不能保证这个全局有限轨道条件。后文的圆弧内部连续观测使用另一种观测类。
+
+记 $\widehat\theta(t)=\int e^{it\lambda}\,d\theta(\lambda)$。两种谱都给出实正半定 Gram 核：对有限个实系数 $c_j$ 和实时间 $t_j$，
+
+$$
+\sum_{i,j}c_ic_j\widehat\theta(t_i-t_j)
+=\int\left|\sum_jc_je^{it_j\lambda}\right|^2d\theta(\lambda)\ge0,
+\qquad \theta\in\{\mu,\mu_2\}.
+$$
+
+有限和的交换由 $(\sum_j|c_j|)^2$ 控制。这种 Gram 正性与标量逐点非负不同；$h\ge0$ 另由平方得到。
+尖点使充分小的正时差处 $0<F(t)<1$，故 $F,h$ 都是连续非恒定实函数。介值定理使其值域含一个非退化区间，因而在全实数时间域上都不是有理值读数。
+允许有理系数作 Gram 检验不改变这一点，也没有建立有理数域上的秩断言。
+时间堆仍是 $[s,t,u]=s-t+u=u-t+s$，其外槽交换性不因读数平方而改变。
+这些谱比较不提供原生控制、物理零模、完整 Law III 或物理统一的推论。
+
+### 障碍与平稳观测因子
+
+取 $a(\lambda)=\lambda$，即可排除带有非零频率的有限谱。更一般地，若某个正频率 $\gamma_0$ 不属于其余正频率的有理线性张成空间，可构造有理线性映射，使其在 $\gamma_0$ 上取一，在其余正频率上取零。限制到 $\Lambda$ 后有有限的一阶矩，与必要条件矛盾。因此正频率有理独立足以排除非恒定全局实现。加权一阶矩条件也适用于在无穷多个频率上非零的映射。对完整黎曼谱应用该条件，取决于各频率间实际成立的加性关系。
+
+若轨道律平稳，所有观测生成时间平移作用的一个纯点因子。事实上，$F_\gamma$ 的各坐标是复化时间平移的特征函数。坐标观测位于频率属于 $\Lambda$ 的特征函数闭线性张成空间。该空间内有界元素的乘积仍在其中。先用模长的平移不变函数截断特征函数，得到有界特征函数，再依次于 $L^2$ 中用有限有界特征函数和逼近各因子，利用乘积的特征频率相加。由于有限个观测坐标的联合分布具有紧支撑，坐标多项式在观测生成的 $L^2$ 空间中稠密。因此所有标量柱观测都有支撑于 $\Lambda$ 的纯点谱，自相关是 Bohr 殆周期函数。高阶相关中，特征分量的乘积允许频率相加。
+
+当目标谱在零处无原子时，还可得到逐轨道的必要条件。由频率展开和支配收敛，$T^{-1}\int_0^T Q(t)\,dt$ 在 $L^2$ 中趋零。每个平均值都是确定时刻观测的凸组合的 $L^2$ 极限，因而几乎必然属于该样本有限轨道的凸包。取几乎处处收敛的子序列可知该凸包包含零。
+
+平方谱需要保留不同的零频结论。对目标谱 $\theta\in\{\mu,\mu_2\}$ 的一个假定有限轨道实现，以 $Z_\lambda$ 记其正交频率分量，满足 $\|Z_\lambda\|_{L^2}^2=\theta(\{\lambda\})$；无零原子时置 $Z_0=0$。
+原谱情形的这些分量就是上面的 $F_\gamma$。由 Gram 恒等式得到的 $L^2$ 连续性，时间平均可定义为 $L^2$ Bochner 积分，且
+
+$$
+\frac1T\int_0^TQ(t)\,dt
+=Z_0+\sum_{\lambda\ne0}
+\frac{e^{iT\lambda}-1}{iT\lambda}Z_\lambda
+\longrightarrow Z_0\quad\text{于 }L^2.
+$$
+
+非零频率的系数模长至多一且逐项趋零，正交性与总质量一给出此极限。
+对每个固定 $T$，确定时刻的 Riemann 凸组合在 $L^2$ 中逼近积分；取几乎处处收敛子序列，利用样本有限轨道凸包的闭性，使该平均值几乎必然落在此凸包中。
+再令 $T$ 取正整数并取几乎处处收敛子序列，就得到 $Z_0\in\operatorname{conv}O$ 几乎必然成立，其中 $O$ 是该实现的样本轨道。
+整个论证只用可数多个确定时刻，不要求样本路径可积或连续。
+对原谱，$\mathbb E\|Z_0\|^2=0$ 恢复 $0\in\operatorname{conv}O$。
+对平方谱，得到的是 $\mathbb E\|Z_0\|^2=\kappa$，并非逐样本 $\|Z_0\|^2=\kappa$；这也不排除凸包另有零点。
+两者是各自假定实现的结论，不共用一个已构造轨道。零频质量不贡献加性亏量或矩，因为映射把零送到零，但它仍决定这个平方范数期望，不能删去再归一化。
+
+### 独立标签平移网格的全时域障碍
+
+平移独立标签网格可以在短跨度内实现谱核。在全直线上的平稳网格混合中，给定正且有限的格宽 $a$，若条件标签平均为 $\bar q$，则条件相关为 $\|\bar q\|^2+(1-\|\bar q\|^2)(1-|t|/a)_+$。当 $|t|\to\infty$ 时每个条件相关均有极限，由有界收敛，任意概率混合仍有极限，包括混入恒定路径的情况。完整归一化 RH 核由尖点知非恒定，且余弦级数绝对一致收敛使其 Bohr 殆周期。有正无穷极限的 Bohr 殆周期函数必为常数，因为对任意固定时刻可以选择趋于无穷且误差趋零的近似周期，再对平移时刻取极限。因此全时域独立标签网格混合无法实现完整谱核，且该结论无需假设零点之间的加性关系。
+
+### 精确谐波例子与谱的充分条件
+
+固定 $\omega>0$。在周期圆上依次取六个零标量高度的单位法向量，其分子为
+$$
+(i+j),\quad(i+k),\quad(-j+k),\quad(-i-j),\quad(-i-k),\quad(j-k),
+$$
+均除以 $\sqrt2$，构成正六边形。原始门地址依次为 $(1,910,462,1,910,462)$。每条边重叠为 $1/2$，其规定短弧全程标量高度为零。以每单位时间 $\omega/(2\pi)$ 圈推进相位，并把初相位取为均匀随机变量。所得平稳过程在每个有界区间内只执行有限次门。
+
+记六个标签的离散 Fourier 系数为 $C_r=\sum_{j=0}^5q_j e^{-2\pi i r j/6}/6$。递推式 $q_{j+2}-q_{j+1}+q_j=0$ 将其支撑限制于 $r\equiv\pm1\bmod6$。Parseval 恒等式与标签的实数性给出 $\|C_1\|^2=\|C_{-1}\|^2=1/2$。对周期阶跃函数逐格积分，当 $n\ne0$ 时将 $C_n$ 乘以 $6(1-e^{-2\pi in/6})/(2\pi in)$。因此共轭频率对 $\pm n\omega$ 的总质量恰为
+$$
+\frac{9}{\pi^2n^2}\qquad(n\ge1,\ n\equiv\pm1\bmod6),
+$$
+其余质量均为零，特别是零频原子为零。还可只选对顶点 $q_0$ 与 $-q_0$，在各半周期交替取值，每次翻转时执行三门字 $(1,910,462)$ 或其逆。对二值方波的两个常值区间积分得到共轭频率对的质量 $8/(\pi^2n^2)$，其中 $n\ge1$ 为奇数，其余质量为零。
+
+对基频与周期律作概率混合，所得谱恰为对应谱测度的混合。额外零频质量可以由恒定轨道给出。因此任何允许上述正谐波分解的对称概率测度在此原生模型中均可全局实现。每个具有正混合质量的谐波列必须完整落在目标支撑内。对完整 RH 谱，上述加性必要条件和谐波充分条件仍分别有待判定。
+
+## 沿原生圆弧连续运行的全时域 RH Gram 实现
+
+`ARGUED` 令 $K$ 为完整修正 RH 谱核，$M=K(0)>0$，$U=M-K$。对按解析重数计入的正虚部 $\gamma$，记 $a_\gamma=2/(\gamma^2+1/4)$。完整余弦展开给出 $K(x)=\sum_{\gamma>0}a_\gamma\cos(\gamma x)$ 与 $\sum_{\gamma>0}a_\gamma=M$。
+
+六个零标量高度的原生单位法向量分子依次为
+$$
+i+j,\qquad i+k,\qquad -j+k,\qquad -i-j,\qquad -i-k,\qquad j-k
+$$
+分母均为 $\sqrt2$。循环记为 $q_0,\ldots,q_5$，对应的原始门地址为 $(1,910,462,1,910,462)$。有 $\langle q_0,q_1\rangle=1/2$ 及 $q_{j+2}=q_{j+1}-q_j$。令 $u=q_0$、$v=(2q_1-q_0)/\sqrt3$，得到一对正交归一的纯虚四元数，且
+$$
+q_j=u\cos(j\pi/3)+v\sin(j\pi/3).
+$$
+六条规定短弧由此拼成大圆 $q(\theta)=u\cos\theta+v\sin\theta$ 的六个连续扇区。每段法向角为 $\pi/3$，全程标量高度为零，实际长度为 $\rho_0\pi/3$，其中 $\rho_0=1/\sqrt2-1/2$。符号重放核验了六个原生门端点变换及圆的参数化。
+
+每个样本按质量 $a_\gamma/M$ 抽取一次正虚部 $\Gamma$，并独立抽取模 $2\pi$ 均匀相位 $\Phi$。对每个实站点时刻取连续法向量
+$$
+Q(t)=q(\Phi+\Gamma t).
+$$
+样本沿规定的短弧顺序运行，实际速度恒为 $\rho_0\Gamma$。每个有界时间区间只经过有限个扇区。时间平移后，给定 $\Gamma$ 的相位仍均匀，故轨道律平稳。由正交归一性，$\langle Q(s),Q(t)\rangle=\cos(\Gamma(t-s))$，从而
+$$
+\mathbb E\langle Q(s),Q(t)\rangle=K(t-s)/M
+\qquad(s,t\in\mathbb R).
+$$
+完整谱平移向量的闭线性张成空间与相应 $Q(t)$ 在 $L^2$ 中的闭线性张成空间由该恒等式得到实 Hilbert 等距映射。轨道允许在门弧内部连续观测。六个门顶点确定扇区，观测空间包含整个圆。
+
+任何精确实现这一全时域 Gram 核的常速圆轨道律均具有同样的绝对角速度分布。其余弦变换确定一个有限对称测度，该测度将正角速度质量平分到两个符号，并保留零速质量。由傅里叶变换的唯一性，可再恢复 $[0,\infty)$ 上的原分布。下面的一阶矩公式表明，精确律在任意正跨度 $H$ 上均具有无限期望实际弧长。
+
+## 常速圆轨道的最小期望弧长
+
+设 $[0,\infty)$ 上的角速度律为 $\nu$，记 $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$ 及 $m_1(\nu)=\int\gamma\,d\nu(\gamma)$。取均匀初相位后，以抽得的恒定角速度遍历相同的六个扇区。零速对应恒定轨道。固定跨度 $H>0$ 的期望实际长度为 $H\rho_0m_1(\nu)$，在满足 $\sup_{0\le x\le H}|C_\nu(x)-K(x)/M|\le\delta$ 的律中记其下确界为 $\mathcal L_H(\delta)$。当 $\delta\downarrow0$ 时，记 $D=\log(1/\delta)$，有
+$$
+\mathcal L_H(\delta)
+=\frac{H\rho_0}{2\pi M}\bigl(D+\log D\bigr)^2+O_H(D).
+$$
+因此 $\log^2(1/\delta)$ 的主项系数为 $H\rho_0/(2\pi M)$。
+
+下界使用非负积分恒等式
+$$
+\int_0^\infty\frac{1-\cos y}{y^2}\,dy
+=\int_0^\infty t\left(\int_0^\infty e^{-ty}(1-\cos y)\,dy\right)dt
+=\int_0^\infty\frac{dt}{1+t^2}=\frac{\pi}{2}.
+$$
+由 Tonelli 定理和变量缩放可得如下等式，允许两边同为无穷
+$$
+m_1(\nu)=\frac{2}{\pi}\int_0^\infty\frac{1-C_\nu(x)}{x^2}\,dx.
+$$
+固定 $h_0\in(0,\min(H,1/2)]$。当正容差充分小时取 $b=\delta/D<h_0$。在 $[b,h_0]$ 上有 $1-C_\nu(x)\ge U(x)/M-\delta$。由尖点展开 $U(x)=\frac x2\log(1/x)-c_0x+O(x^2)$，得到
+$$
+m_1(\nu)\ge \frac{\log^2(1/b)}{2\pi M}
+-O_H(\log(1/b))-\frac{2\delta}{\pi b}.
+$$
+此处 $\log(1/b)=D+\log D$、$\delta/b=D$，下界对可行角速度律一致成立。当 $\delta=0$ 时，在 $[b,h_0]$ 上积分再令 $b\downarrow0$，即可得一阶矩无穷。
+
+为证上界，令 $N_+(T)$ 为正虚部不超过 $T$ 的零点数，计入重数。固定版本数学库中的累积 Riemann–von Mangoldt 估计给出
+$$
+N_+(T)=B(T)+O(\log^2T),\qquad
+B(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right).
+$$
+由 $N_+(T)=O(T\log T)$，对 $w(t)=2/(t^2+1/4)$ 作 Stieltjes 分部积分，有
+$$
+R_T=\sum_{\gamma>T}a_\gamma=O(\log T/T).
+$$
+这是因为 $w(t)N_+(t)\to0$，且 $\int_T^\infty |w'(t)|N_+(t)\,dt=O(\log T/T)$。对 $f(t)=2t/(t^2+1/4)$ 作同一分部积分，得到
+$$
+\sum_{\gamma\le T}\gamma a_\gamma
+=\frac{\log^2T}{2\pi}+O(\log T).
+$$
+从固定正下端点积分 $f(t)B'(t)$，其中 $f(t)=2/t+O(t^{-3})$、$B'(t)=\log(t/(2\pi))/(2\pi)$，即可得其主项。累积余项的贡献有界，因为 $f(T)O(\log^2T)=O(\log^2T/T)$ 且 $\int^\infty |f'(t)|\log^2t\,dt<\infty$。$N_+$ 已计入全部解析出现项。
+
+保留 $\gamma\le T$ 的各项目标质量，将被截去的概率 $R_T/M$ 移到零速。所得余弦变换与目标之差非负，而且对任意实数参数至多为 $2R_T/M$。取 $T=A D/\delta$，其中固定常数 $A$ 充分大，即满足所需容差。其一阶矩为
+$$
+\frac{1}{M}\sum_{\gamma\le T}\gamma a_\gamma
+=\frac{(D+\log D)^2}{2\pi M}+O(D),
+$$
+因为 $\log T=D+\log D+\log A$。将匹配的一阶矩上下界乘以 $H\rho_0$，得到所述下确界渐近式。下界只用 $[0,H]$ 内的时差，同一上界构造可在全实线上一致逼近。
+
+## 与全部平稳前向圆轨道的代价比较 {#sec-rh-stationary-class-comparison}
+
+`ARGUED` 常速律为每个样本抽取一次速度；若允许样本沿同一圆停留、变速和继续前向绕行，最小代价可以更低。
+仍固定完整 $F=K/M$、实际半径 $\rho_0$、原实站点时间、六个前向扇区及整个 $[0,H]$ 的一致误差。
+以 $V_H(\delta)$ 表示在所有实平移平稳 Borel 连续圆路径律中的期望实际长度下确界，
+路径具有局部绝对连续的非递减实提升，紧区间逐样本行程有限；允许任意潜变量依赖、无界非负变速和无限均值。
+实际长度计入所有整圈，不能以这一完整类的谱一阶矩替代。
+
+[平稳前向圆轨道的逼近与实际代价](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-periodic)证明：
+每个有限均值律都能在同一个 $[0,H]$ 上由有限平稳周期分段线性提升混合逼近，相关一致收敛且平均实际速率双边收敛。
+对每个固定 $H>0$、$\delta>0$，有限代价严格可行性与凸余量使完整类、有限周期类的闭与严格四个下确界相等。
+[有符号时差测度对偶](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-dual)在正容差取到最大值，
+但不蕴含原始最小律或有限支撑乘子。
+
+在[实际导数所保证的非空范围](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-horizon)
+$0<H\le H_{\rm grid}$ 内，令 $\alpha\in(\pi/2,\pi)$ 满足 $\tan(\alpha/2)=\alpha$，
+$\kappa_{\rm circ}=(1-\cos\alpha)/\alpha$，则
+
+$$
+V_H(\delta)=\frac{H\rho_0}{2M\kappa_{\rm circ}}D+o_H(D),\qquad
+\frac{D V_H(\delta)}{\mathcal L_H(\delta)}\longrightarrow\frac\pi{\kappa_{\rm circ}}.
+$$
+
+这里 $D=\log(1/\delta)$，$\kappa_{\rm circ}$ 是几何损失常数，区别于前面的平方谱质量 $\kappa$。
+[完整上界证明](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-sharp)使用有限旋转块、对数渐消和非负剩余密度，
+每个竞争律均具有正转向时长；[二值基准](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-binary)保留其自身的精确代价展开。
+值函数余项这里只是 $o_H(D)$。任意 $H$ 的对数上界与最优系数、小正容差最小律及唯一性、值的有界余项或第二项、对偶内原子极值仍未确定。
+零容差下完整类精确可行而每个律期望实际长度无穷；常路径的零代价阈值与严格边界见[容差分析](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-slack)。
+[高斯模型混合、固定阈值与前向网格](appendix-a-native-rh-gaussian-mixtures.md)进一步给出该构造子类的有限时窗误差下界、实际路径代价与必要的粗网格模型比例，并保留任意跨度的全类问题。
+以下限速与固有时结果继续针对其各自的常速类。
+
+## 常速原生圆轨道的尖锐限速阶
+
+`ARGUED` 在六扇区原生圆上，以 $\nu$ 表示每个样本抽取一次的恒定角速度的概率律，初相位均匀。其期望 Gram 核为 $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$。固定 $H>0$，记 $T_H(\delta)$ 为使某个支撑于 $[0,T]$ 的 $\nu$ 满足 $\sup_{|x|\le H}|C_\nu(x)-K(x)/M|\le\delta$ 的角速度上限 $T$ 的下确界。实际速度上限为 $\rho_0 T_H(\delta)$，其中 $\rho_0=1/\sqrt2-1/2$。有
+$$
+\frac{\log(4/3)}{2\pi M}\le
+\liminf_{\delta\downarrow0}\frac{\delta T_H(\delta)}{\log(1/\delta)}
+\le
+\limsup_{\delta\downarrow0}\frac{\delta T_H(\delta)}{\log(1/\delta)}
+\le\frac{2}{\pi M}.
+$$
+
+令 $f(y)=(1-|y-2|)_++(1-|y+2|)_+$。它在 $[-1,1]$ 上恒零，支撑包含于 $[-3,-1]\cup[1,3]$。按 $\widehat\psi(y)=\int_{\mathbb R}e^{-ixy}\psi(x)\,dx$ 的约定，反变换为
+$$
+\psi(x)=\frac{2\cos(2x)(1-\cos x)}{\pi x^2},
+$$
+在零处取连续值。将两个 $[-1/2,1/2]$ 的示性函数卷积，所得帐篷平移到 $\pm2$，即得该式。$f,\psi$ 均可积。余弦损失积分给出 $\|\psi\|_1\le2$，而 $|\psi(x)|\le4/(\pi x^2)$。记 $\psi_T(x)=T\psi(Tx)$，则其 $L^1$ 范数同样至多为二，且
+$$
+\int_{|x|>H}|\psi_T(x)|\,dx\le\frac8{\pi TH}.
+$$
+用 $f(\gamma/T)$ 测试可行速度律 $\nu$ 的对称延拓，所得积分为零。记 $\mu$ 为归一化 RH 核的对称谱概率，每个正虚部出现项的共轭频率对质量为 $2/[M(\gamma^2+1/4)]$。用傅里叶反演及 Fubini 定理，并用 $[-H,H]$ 上的误差界和全线上的绝对误差界二，得到
+$$
+\int f(\gamma/T)\,d\mu(\gamma)
+\le2\delta+\frac{16}{\pi TH}.
+$$
+
+固定版本中的正虚部累积计数包含解析重数，主项为 $B(u)=u(\log(u/(2\pi))-1)/(2\pi)$，余项为 $O(\log^2u)$。权重 $2f(u/T)/(u^2+1/4)$ 在 $[T,3T]$ 上连续、两端为零，分段导数为 $O(T^{-3})$。对累积余项作 Stieltjes 分部积分，贡献为 $O(\log^2T/T^2)$。对 $B'(u)\,du$ 积分给出
+$$
+\int f(\gamma/T)\,d\mu(\gamma)
+=\frac{\log T}{\pi M T}
+\int_1^3\frac{f(y)}{y^2}\,dy+O(T^{-1})
+=\frac{\log(4/3)}{\pi M}\frac{\log T}{T}+O(T^{-1}).
+$$
+若 $\delta\downarrow0$ 时仍存在一列有界的可行 $T$，则 $1-C_\nu(x)\le T^2x^2/2$ 在充分小的固定 $x\in(0,H]$ 处与 $1-K(x)/M\sim x\log(1/x)/(2M)$ 矛盾。故 $T$ 趋于无穷，且
+$$
+2\delta T\ge\frac{\log(4/3)}{\pi M}\log T-O_H(1).
+$$
+这先给出 $\delta T$ 的正常数下界，再给出 $\log T\ge\log(1/\delta)+O(1)$。对趋近下确界的可行上限应用这些不等式，即得左端系数。
+
+为证右端系数，分部积分给出 $R_T=\sum_{\gamma>T}2/(\gamma^2+1/4)\sim\log T/(\pi T)$。其主项来自在 $(T,\infty)$ 上对 $B'(u)\,du$ 积分，累积余项贡献为 $O(\log^2T/T^2)$。把被截去的尾部概率 $R_T/M$ 移到零速，全实线上的 Gram 误差至多 $2R_T/M$。故对任意固定 $A>2/(\pi M)$，取 $T=A\log(1/\delta)/\delta$，充分小的 $\delta$ 下即满足容差，得到右端系数。
+
+## 固有时 RH 相关及其有界坐标时谱
+
+`ARGUED` 使用既有超静态度量 $-c^2dt^2+g_B$，其中 $c>0$。六扇区原生圆的实际弧长元为 $\rho_0|d\theta|$。按完整 RH 正虚部概率律抽取 $\Gamma$，独立抽取均匀初相位 $\Phi$。把相位 $\theta(\tau)=\Phi+\Gamma\tau$ 赋予各样本自身的固有时 $\tau$，并在每个样本上同步 $\tau=0$ 与 $t=0$。
+
+由度量关系 $c^2d\tau^2=c^2dt^2-\rho_0^2d\theta^2$，向未来运行的时间关系唯一为
+$$
+t=\tau\sqrt{1+(\rho_0\Gamma/c)^2}.
+$$
+记 $B=c/\rho_0$，坐标时角速度为
+$$
+\Omega=\frac{\Gamma}{\sqrt{1+(\Gamma/B)^2}}\in(0,B).
+$$
+轨道沿相同的原生弧运行，每个有限 $\Gamma$ 的样本均为类时轨道。任一时钟的时移均保持给定 $\Gamma$ 时匀相位的分布，故轨道律分别在两种时钟下平稳。固有时下期望 Gram 核恰为 $K(x)/M$。坐标时下为 $\mathbb E\cos(x\Omega)$，即将同一正虚部概率律按速度映射推前后所得分布的余弦变换。
+
+坐标时角速度律具有有界支撑，其余弦变换可延拓为整函数。短时差处的损失为
+$$
+1-\mathbb E\cos(x\Omega)=\tfrac12\mathbb E(\Omega^2)x^2+O(B^4x^4).
+$$
+固有时下，$x\downarrow0$ 时损失满足 $1-K(x)/M\sim x\log(1/x)/(2M)$。故对所有充分小的正时差，固有时损失严格大于坐标时损失。长为 $H$ 的坐标时间区间上的期望实际弧长为 $H\rho_0\mathbb E\Omega<cH$。由 $\Gamma$ 的一阶矩发散，在任意正固有时跨度内，期望实际弧长无穷。
+
+端点 $B$ 处没有原子。对 $0<\epsilon<B$，求逆速度映射给出开端点邻域内的精确质量
+$$
+\mathbb P(\Omega>B-\epsilon)=\frac1M\sum_{\gamma>T_\epsilon}a_\gamma,\qquad
+T_\epsilon=\frac{B-\epsilon}{\sqrt{1-(1-\epsilon/B)^2}}.
+$$
+由于 $T_\epsilon\sim B^{3/2}/\sqrt{2\epsilon}$，正虚部谱尾估计 $R_T\sim\log T/(\pi T)$ 给出
+$$
+\mathbb P(\Omega>B-\epsilon)
+\sim\frac{\sqrt{\epsilon}\log(1/\epsilon)}{\sqrt2\,\pi M B^{3/2}}
+\qquad(\epsilon\downarrow0).
+$$
+所得谱仍为纯点谱，其正频率在 $B$ 处聚积，且具有上述质量渐近。
+
+### 统一亚光速裕度与平均坐标时间
+
+统一坐标速度上限 $\beta c$（$0<\beta<1$）等价于固有时角速度上限 $T=B\beta/\sqrt{1-\beta^2}$。固定跨度 $H$，在固有时 Gram 容差 $\delta$ 下，可行裕度 $1-\beta$ 的上确界为
+$$
+1-\frac{T_H(\delta)}{\sqrt{B^2+T_H(\delta)^2}}
+=\Theta_H\!\left(\left[\frac{\delta}{\log(1/\delta)}\right]^2\right).
+$$
+这是由角速度上限的双边估计得到的，因为 $T_H(\delta)\to\infty$ 时左侧渐近于 $B^2/(2T_H(\delta)^2)$。
+
+固定固有时长 $H$，样本经历的坐标时间为 $H\sqrt{1+(\Gamma/B)^2}$，它与 $H\Gamma/B$ 的差属于 $[0,H]$。因此，在满足该跨度固有时 Gram 容差的分布中，平均坐标时间的下确界与平均实际弧长下确界除以 $c$ 的差至多为 $H$。记 $D=\log(1/\delta)$，得到
+$$
+\frac{H}{2\pi MB}(D+\log D)^2+O_H(D).
+$$
+若要求精确的固有时 RH 核，则任意正固有时长所需的平均坐标时间均为无穷。
+
+## 固有时与坐标时的局部同步
+
+`ARGUED` 对有符号原生圆的两种时钟读数保留同一随机初相位和同一 RH 正虚部 $\Gamma$。其概率律对每个出现项赋予质量 $a_\gamma/M$，其中 $a_\gamma=2/(\gamma^2+1/4)$、$M=K(0)$。按超静态固有时模型，令 $B=c/\rho_0$、$\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$。交叉时钟的期望重叠为
+$$
+S(\tau,t)=\mathbb E\cos(\Gamma\tau-\Omega t).
+$$
+记 $m_2=\mathbb E\Omega^2>0$、$L=\log(1/\tau)$。对任意固定 $r>0$，当正 $\tau$ 充分小时，$S(\tau,\cdot)$ 在 $[-r,r]$ 上有唯一最大点 $t_*(\tau)$，且它为正内点，满足
+$$
+t_*(\tau)=\frac{B}{2\pi M m_2}\,\tau L^2+O(\tau L).
+$$
+相对于在 $t=0$ 读数的增益及同步后的损失分别为
+$$
+\begin{aligned}
+S(\tau,t_*)-S(\tau,0)
+&=\frac{B^2}{8\pi^2 M^2m_2}\,\tau^2 L^4+O(\tau^2 L^3),\\
+1-S(\tau,t_*)
+&=\frac{U(\tau)}{M}
+-\frac{B^2}{8\pi^2 M^2m_2}\,\tau^2 L^4+O(\tau^2 L^3)
+\sim\frac{\tau L}{2M},
+\end{aligned}
+$$
+其中 $U=M-K$。同一个 $t_*(\tau)$ 也是 $[0,r]$ 上的唯一最大点。
+
+### 初始坐标时导数
+
+由 $0<\Omega<B$，可在期望内对坐标时求各阶导数。特别地，
+$$
+A(\tau)=\partial_t S(\tau,0)=\mathbb E[\Omega\sin(\Gamma\tau)].
+$$
+令 $X=1/\tau$。计入重数的正虚部计数满足 $N_+(X)=O(X\log X)$。原生圆的加权分部求和估计给出
+$$
+\mathbb P(\Gamma>X)=O(\log X/X),\qquad
+\mathbb E[\Gamma\,\mathbf1_{\Gamma\le X}]
+=\frac{\log^2 X}{2\pi M}+O(\log X).
+$$
+由 $\gamma^3a_\gamma\le2\gamma$，截断三阶矩满足 $\mathbb E[\Gamma^3\mathbf1_{\Gamma\le X}]=O(X^2\log X)$。因此在 $A(\tau)$ 中省去 $\Gamma>X$ 的代价为 $O(\tau L)$。在 $\Gamma\le X$ 上，以 $\Gamma\tau$ 替换 $\sin(\Gamma\tau)$ 的代价为 $O(\tau^3 X^2\log X)=O(\tau L)$。又因在无穷远处 $B-\Omega=O_B(\Gamma^{-2})$，函数 $\Gamma(B-\Omega)$ 有界，故截断一阶矩中以 $B$ 替换 $\Omega$ 的代价为 $O(\tau)$。综合得到
+$$
+A(\tau)=\frac{B}{2\pi M}\tau L^2+O(\tau L)>0
+$$
+对充分小的正 $\tau$ 成立。
+
+### 一致的坐标时曲率与最优重叠
+
+令 $D(\tau,t)=-\partial_t^2 S(\tau,t)=\mathbb E[\Omega^2\cos(\Gamma\tau-\Omega t)]$。对实数 $a,b$，圆弦的三角不等式给出
+$$
+1-\cos(a-b)\le 2(1-\cos a)+2(1-\cos b).
+$$
+由 $\mathbb E[1-\cos(\Gamma\tau)]=U(\tau)/M$ 和 $\Omega^4\le B^2\Omega^2$，得到一致界
+$$
+0\le m_2-D(\tau,t)\le 2B^2U(\tau)/M+B^2m_2t^2.
+$$
+在满足 $0<r_0\le1/(2B)$ 的任意固定区间 $[-r_0,r_0]$ 上，当 $\tau$ 充分小时有 $m_2/2\le D(\tau,t)\le m_2$。一阶导数在该区间严格递减，在零点为正，且
+$$
+\partial_t S(\tau,r_0)=A(\tau)-\int_0^{r_0}D(\tau,u)\,du<0
+$$
+对充分小的 $\tau$ 成立。故此区间只有一个临界点，且它是最大点。恒等式 $A(\tau)=\int_0^{t_*}D(\tau,u)\,du$ 先给出 $A(\tau)/m_2\le t_*\le 2A(\tau)/m_2$。由于 $U(\tau)/M=O(\tau L)$、$t_*^2=O(\tau^2L^4)=o(\tau L)$，在 $0\le u\le t_*$ 上一致有 $D(\tau,u)=m_2+O(\tau L)$。因此
+$$
+t_*=\frac{A(\tau)}{m_2}\bigl(1+O(\tau L)\bigr),\qquad
+S(\tau,t_*)-S(\tau,0)
+=\int_0^{t_*}uD(\tau,u)\,du
+=\frac{A(\tau)^2}{2m_2}\bigl(1+O(\tau L)\bigr).
+$$
+代入一阶导数的渐近式即得上述公式。由 $S(\tau,0)=K(\tau)/M$ 可得同步后的损失。将固定版本库中含线性系数 $c_0$ 的尖点式代入，还得到
+$$
+1-S(\tau,t_*)=\frac{\tau L}{2M}-\frac{c_0\tau}{M}
+-\frac{B^2}{8\pi^2 M^2m_2}\tau^2L^4+O(\tau^2L^3).
+$$
+
+为将唯一性推广到任意固定 $[-r,r]$，取 $r_0=\min(r,1/(2B))$。对每个固定的 $t\ne0$，有 $S(0,t)<1$。若取到等号，所有不同的压缩后虚部均须落在 $(2\pi/t)\mathbb Z$ 内，与压缩后集合无穷且有界矛盾。故 $S(0,t)$ 在紧集 $r_0\le|t|\le r$ 上一致小于一。又有 $\sup_t|S(\tau,t)-S(0,t)|\le(\mathbb E|e^{i\Gamma\tau}-1|^2)^{1/2}=\sqrt{2U(\tau)/M}$。由于 $S(\tau,0)\to1$，充分小的 $\tau$ 下，$[-r,r]$ 上的最大点只能位于严格凹区间内。
+
+### 同步率的低阶系数
+
+`ARGUED` 沿用 $A(\tau)=\partial_t S(\tau,0)$、$m_2=\mathbb E\Omega^2$、$L=\log(1/\tau)$，并记 $d=\log(2\pi)$。计入解析重数的正虚部计数 $N_+$ 满足累积 Riemann–von Mangoldt 界
+$$
+N_+(u)=\frac{u}{2\pi}(\log u-d-1)+O(\log^2 u).
+$$
+令 $n(u)=(\log u-d)/(2\pi)$、$g_B(u)=2u\Omega(u)/(u^2+1/4)$，其中 $\Omega(u)=u/\sqrt{1+(u/B)^2}$。有限部分
+$$
+C_B=\lim_{T\to\infty}\left[
+\sum_{0<\gamma\le T}g_B(\gamma)-\frac{B}{2\pi}(\log T)^2
++\frac{Bd}{\pi}\log T\right]
+$$
+存在，截断误差为 $O_B(\log^2 T/T)$。事实上，$g_B(u)=2B/u+O_B(u^{-3})$ 且 $g'_B(u)=O_B(u^{-2})$。对 $u\ge1$，计数余项 $E(u)=N_+(u)-u(\log u-d-1)/(2\pi)$ 为 $O(\log^2(2u))$。在 $(T,R]$ 上分部积分，得到 $\int g_B\,dE$ 的尾部由 $|g_B(T)E(T)|+\int_T^\infty |g'_B(u)E(u)|\,du=O_B(\log^2 T/T)$ 控制。另一个余项 $(g_B(u)-2B/u)n(u)$ 在无穷远处绝对可积。参考原函数为 $(2B/u)n(u)$ 从 $1$ 到 $T$ 的积分，所有不超过 $1$ 的出现项直接计入 $C_B$。
+
+从原子权重为 $g_B(\gamma)$ 的测度中减去 $[1,\infty)$ 上的 $(2B/u)n(u)\,du$，以 $F_B(u)$ 表示累积余项。于是 $F_B(0)=0$，且 $u\ge1$ 时 $F_B(u)-C_B=O_B(\log^2(2u)/u)$。令 $k(v)=\sin v/v$ 且 $k(0)=1$，分部积分给出
+$$
+\int_0^\infty k(\tau u)\,dF_B(u)
+=C_B-\int_0^\infty (F_B(u)-C_B)\tau k'(\tau u)\,du
+=C_B+O_B(\tau L^2).
+$$
+由 $F_B$ 有界且 $k$ 衰减，无穷远端边界项为零。由 $v\le1$ 时 $|k'(v)|=O(v)$、$v\ge1$ 时 $|k'(v)|\le2/v$，绝对收敛的导数积分在 $[0,1]$、$[1,1/\tau]$、$[1/\tau,\infty)$ 三段上的贡献分别为 $O_B(\tau^2)$、$O_B(\tau L^2)$、$O_B(\tau L^2)$。
+
+$MA(\tau)/\tau$ 中的参考项为
+$$
+\frac B\pi\int_\tau^\infty \frac{\sin x}{x^2}(\log x+L-d)\,dx .
+$$
+对 $0<s<1$，分部积分及 Laplace 正则化的余弦积分给出
+$$
+\int_0^\infty x^{s-2}\sin x\,dx=\frac{\Gamma(s)\cos(\pi s/2)}{1-s}.
+$$
+减去 $1/s$ 等价于在 Mellin 加权前从 $\sin x/x^2$ 中减去 $\mathbf 1_{(0,1)}(x)/x$，所得函数在 $s=0$ 附近解析。其常数项与线性项系数为
+$$
+c_1=1-\gamma_E,\qquad c_2=1-\gamma_E+\frac{\gamma_E^2}{2}-\frac{\pi^2}{24}.
+$$
+所以 $\sin x/x^2$ 和 $(\sin x/x^2)\log x$ 在 $[\tau,\infty)$ 上的积分分别为 $L+c_1+O(\tau^2)$ 与 $-L^2/2+c_2+O(\tau^2L)$。令
+$$
+P_B(L)=\frac{L^2}{2}+(c_1-d)L+c_2-dc_1+\frac{\pi C_B}{B},
+$$
+即得
+$$
+A(\tau)=\frac{B\tau}{\pi M}P_B(L)+O_B(\tau^2L^2).
+$$
+
+在 $0\le t\le t_*(\tau)=O_B(\tau L^2)$ 上，一致曲率界给出 $-\partial_t^2 S(\tau,t)=m_2+O_B(\tau L)$。由唯一局部最大点的驻点和增益积分公式，得到
+$$
+\begin{aligned}
+t_*(\tau)&=\frac{B\tau}{\pi M m_2}P_B(L)+O_B(\tau^2 L^3),\\
+S(\tau,t_*)-S(\tau,0)
+&=\frac{B^2\tau^2}{2\pi^2 M^2m_2}P_B(L)^2+O_B(\tau^3 L^5).
+\end{aligned}
+$$
+因此多项式的平方给出 $\tau^2$ 阶重叠增益的五个对数系数。由精确基准损失 $U(\tau)/M$ 减去此增益，可得同步后的损失，其主项仍为 $\tau L/(2M)$。

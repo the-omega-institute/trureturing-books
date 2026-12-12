@@ -277,6 +277,42 @@ $$
 
 O'Donnell 和 Visser（2011 年，式 19 至 23）给出了洛伦兹因子与转角的正向关系。角度极值也可由 Alekseeva 的固定两边双曲三角形面积最大值定理（定理 2）得到。上面的反求公式给出了同一条有符号转角射线上的两个 boost 大小。 [O'Donnell 和 Visser](https://arxiv.org/pdf/1102.2001v2) · [Alekseeva](https://arxiv.org/abs/0911.5319)
 
+现在反过来指定合成快度与转角。把每次 boost 的方向记入其轴，令两个快度大小 $a,b\ge0$，总快度为 $s=a+b$。沿用 [@thm-two-boost-wigner-image] 的坐标，把相位点写成 $z=x+iy=\rho(\cos\phi+i\sin\phi)$。
+
+::: {.theorem #thm-two-boost-rapidity-disk title="固定总快度的相位圆盘" lean="D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.phase_disk D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.inverse_split D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.right_tip"}
+设 $s\ge0$，记 $C=\cosh(s/2)$。总快度恰为 $s$ 时的可达相位点，以及总快度至多为 $s$ 时的可达相位点，都恰好填满以实轴区间 $[1,C]$ 为直径的闭圆盘。圆盘由下列不等式刻画。
+$$
+  1\le x\le C,\qquad y^2\le (x-1)(C-x).
+$$
+当圆盘内的点满足 $x<C$ 时，给定总快度 $s$ 即可确定两个快度大小，顺序可交换。两者分别为 $(s+d)/2$ 和 $(s-d)/2$，其中
+$$
+  d=2\operatorname{arcosh}\!\left(x-\frac{y^2}{C-x}\right).
+$$
+在右端点 $z=C$，任意分配总快度都可实现该点。两个 boost 均非零时，两轴必须同向。有一个 boost 为零时，夹角 $\theta$ 任意。
+:::
+
+::: {.proof #pf-two-boost-rapidity-disk}
+双曲函数加法公式给出 $A+B=C$ 和 $A-B=D=\cosh((a-b)/2)$。每种分配描出以 $[D,C]$ 为直径的圆，其方程为 $y^2=(x-D)(C-x)$。当 $|a-b|$ 从 $0$ 变到 $s$，$D$ 遍历 $[1,C]$。若 $x<C$，由圆方程得 $D=x-y^2/(C-x)$，圆盘不等式保证 $1\le D\le x<C$，所以对应分配存在。由 $\cosh$ 在 $[0,\infty)$ 上严格递增，两个快度大小只差一个交换顺序。若 $x=C$，圆盘不等式强制 $y=0$，而每个圆在 $\cos\theta=1$ 或 $B=0$ 时到达这一点。随 $s$ 增大，圆盘依次包含于更大的圆盘，因此只限制总快度的上界也得到同一圆盘。
+:::
+
+::: {.theorem #thm-two-boost-minimum-rapidity title="给定相位点所需的最小总快度" lean="D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.attainable_sums D5/S3/Geometry/Lorentz/TwoBoostRapidityBudget.minimizing_splits"}
+任意非负总快度都可实现 $z=1$。其余可达点均满足 $x>1$。对任意 $x>1$，可达的总快度恰为 $s\ge s_{\min}$，其中
+$$
+  s_{\min}=2\operatorname{arcosh}\!\left(x+\frac{y^2}{x-1}\right).
+$$
+若 $y\ne0$，达到最小值时必有 $a=b=s_{\min}/2$，相对方向在模 $2\pi$ 意义下唯一。记 $C=\cosh(s_{\min}/2)$，则方向由下式给出。
+$$
+  \cos\theta=\frac{2x-C-1}{C-1},\qquad \sin\theta=\frac{2y}{C-1}.
+$$
+若 $y=0$，按 [@thm-two-boost-rapidity-disk] 对圆盘右端点的方向条件，最小总快度可以任意分配。
+:::
+
+::: {.proof #pf-two-boost-minimum-rapidity}
+当 $x>1$ 时，从圆盘不等式解出 $C\ge x+y^2/(x-1)$。若取等号且 $y\ne0$，反求公式给出 $D=1$，从而 $a=b$。此时 $A=(C+1)/2$、$B=(C-1)/2>0$。代入 $x=A+B\cos\theta$ 和 $y=B\sin\theta$ 即得方向公式，满足这两个公式也就能实现 $z$。若 $y=0$，等号给出右端点 $C=x$。当 $x=1$ 时，圆盘不等式强制 $y=0$，两次大小相等、方向相反的 boost 可在任意总快度下得到 $z=1$。
+:::
+
+例如，达到 $z=2+i$ 所需的最小总快度是 $2\operatorname{arcosh}3$。取 $a=b=\operatorname{arcosh}3$，得 $A=2$、$B=1$，所以 $\theta=\pi/2$ 时到达该点。
+
 ## 17.4 世界线分段与固有时 {#sec-proper-time-segments}
 
 在工程检验与公理化文献中，[@prop-null-cone-rigidity] 常被表述为存在性推论：只要二次型 $S$ 在闵可夫斯基零锥上恒为零，就必然存在某个实标量因子 $f \in \mathbb{R}$，使 $S$ 等于 $\operatorname{minkowski}_d$ 的 $f$ 倍。

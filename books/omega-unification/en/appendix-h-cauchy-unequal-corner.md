@@ -1,0 +1,282 @@
+# Trace Norm of a Cauchy Corner with Unequal Sides {#sec-ou-cauchy-unequal-corner}
+
+A true cell edge in the finite window divides a compression interval of the reference state into two adjacent intervals. In distance coordinates from the edge, the kernel of the block across the cut depends only on the sum of the two distances. We use the full trace-norm convention of the order-two Cauchy contrast. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+Let $a>0$ and $L,R\in[0,\infty]$ with $m=\min(L,R)<\infty$. Write $M=\max(L,R)$ and let $H_b$ be the complex Lebesgue space $L^2(0,b)$, with $H_0=\{0\}$ and the open half-line $(0,\infty)$ for $b=\infty$. The operator $C_{a,L,R}\colon H_R\to H_L$ has kernel
+
+$$
+K_a(u,v)=\frac{1}{a-i(u+v)},\qquad 0<u<L,\quad 0<v<R.
+$$
+
+On the full-line space we restrict the input and extend the output by zero. The extended kernel vanishes outside the open rectangle, and finite endpoints are Lebesgue null sets. This realization preserves all nonzero singular values. The inner product is linear in its second argument. We write $\|\cdot\|_1$ for the full trace norm, the sum of the singular values. All logarithms are natural.
+
+## Trace-Norm Bound for a Measurable Tail {#sec-ou-cauchy-tail}
+
+When the input extends to a half-line, one estimate controls the tail beyond any finite threshold.
+
+::: {.lemma #lem-ou-cauchy-corner-tail lean="D5/S3/Analytic/Fourier/CauchyCornerTail.cauchy_corner_tail_trace" title="Trace-norm bound for a measurable Cauchy tail"}
+
+Let $a>0$, let $m,N\ge0$, and take a measurable set $J\subset(N,\infty)$. On complex Lebesgue $L^2(\mathbb R)$, let $T$ be the integral operator with kernel
+
+$$
+\mathbf 1_{(0,m)}(u)\,\mathbf 1_J(v)\,\frac1{a-i(u+v)}.
+$$
+
+The kernel is square integrable on $\mathbb R^2$, the operator $T$ is trace class, and
+
+$$
+\|T\|_1\le \sqrt{\pi}\sqrt{\frac{m}{a+N}}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-corner-tail}
+
+Rotate the Laplace parameter by $\pi/4$ and split the positive time variable between the reciprocal weights $w^{-1/4}$ and $w^{1/4}$. Both factors have finite squared integrals. Integrating the longer-side factor over all of $(N,\infty)$ gives a Hilbert–Schmidt product bound determined by $a$, the threshold $N$, and the shorter length $m$. The full proof is checked by the Lean kernel.
+
+:::
+
+::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
+
+The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
+
+$$
+\left|\|C_{a,L,R}\|_1-\frac12\log(1+2r)\right|
+\le \sqrt2+\sqrt\pi .
+$$
+
+For $0<r\le1/2$ put $E_0=\sqrt{r\arctan s}$. The following bound holds uniformly for $s\ge r$, including $s=\infty$.
+
+$$
+\left|\frac{\|C_{a,L,R}\|_1}{E_0}-1\right|
+\le \frac{r}{\sqrt3(1-r)} .
+$$
+
+In the coordinates with $a=1$, let $q,p$ be the scalar kernels below. The notation $q$ here is local to the thin-side expansion. The cell function $q(b)$ retains its definition in the crossover model. [Crossover model](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+$$
+\begin{aligned}
+q(v)&=(1-iv)^{-1}, & p(v)&=i q(v)^2,\\
+B&=\int_0^s |q(v)|^2\,dv=\arctan s, &
+D&=\int_0^s |p(v)|^2\,dv, &
+Z&=\int_0^s \overline{q(v)}\,p(v)\,dv.
+\end{aligned}
+$$
+
+The first relative correction in the thin-side expansion is
+
+$$
+\frac{\|C_{a,L,R}\|_1}{E_0}
+=1+\frac r2\left[
+\frac{\operatorname{Re}Z}{B}
++\frac1{\sqrt3}\sqrt{\frac D B-\frac{|Z|^2}{B^2}}\right]+O(r^2).
+$$
+
+The constant in $O(r^2)$ is absolute. The coefficient of $r$ is strictly negative at $s=\infty$, which rules out an $o(r)$ relative error for the leading term uniform in the longer side. This also holds when the longer side is restricted to finite lengths.
+
+:::
+
+::: {.proof #pf-ou-cauchy-unequal-corner}
+
+loning gave the written proof of this theorem.
+
+## Dilation and Transpose
+
+When $m=0$ the rectangle is empty and the operator is zero. Take $m>0$ for the rest of the proof. At each value of the shorter variable, the integral of the squared modulus of the kernel in the longer variable is bounded by $\int_0^\infty(a^2+x^2)^{-1}\,dx=\pi/(2a)$. Thus the kernel is square integrable and the squared Hilbert–Schmidt norm is at most $m\pi/(2a)$.
+
+For each positive side length $b$, the unitary $U_b\colon H_b\to H_{b/a}$ is given by $(U_b f)(x)=\sqrt a\,f(ax)$. The Jacobian factor $a$ cancels the factor $a$ in the denominator, giving
+
+$$
+U_L C_{a,L,R} U_R^*=C_{1,L/a,R/a}.
+$$
+
+Let $J_b$ be pointwise complex conjugation on $H_b$. Taking the adjoint exchanges the kernel variables and conjugates the kernel, so the transpose is $J_R C_{a,L,R}^*J_L=C_{a,R,L}$. Taking the adjoint and conjugating the input and output vectors in a singular value decomposition both preserve singular values. We can therefore place the shorter side on the output.
+
+## Rotated Laplace Integral and the Tail of the Longer Side
+
+Put $\zeta=(1+i)/\sqrt2$ and $\rho=\operatorname{Re}\zeta=1/\sqrt2$. Using $\overline\zeta/\zeta=-i$, direct integration gives
+
+$$
+\frac{1}{a-ix}
+=\zeta\int_0^\infty e^{-a\zeta w}e^{-\overline\zeta xw}\,dw,\qquad x\ge0.
+$$
+
+For finite $N$ with $0\le N\le M$, apply this formula to $x=u+v$ on $(0,m)\times(N,M)$. The integrand is $\zeta e^{-a\zeta w}(f_w\otimes g_w)$, with $f_w(u)=e^{-\overline\zeta uw}$ and $g_w(v)=e^{-\zeta vw}$. The rank-one operator $f\otimes g$ sends $h$ to $f\langle g,h\rangle$, has kernel $f(u)\overline{g(v)}$, and has full trace norm $\|f\|_2\|g\|_2$. For $w>0$,
+
+$$
+\|f_w\|_2\le\sqrt m,\qquad
+\|g_w\|_2\le
+\left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
+=\frac{e^{-\rho Nw}}{\sqrt{2\rho w}} .
+$$
+
+On each compact subinterval of $w>0$, the real exponential decay at its left endpoint dominates both vectors. Dominated convergence and the rank-one norm formula give continuity of the integrand in trace norm. The integral of its norm is bounded by
+
+$$
+\frac{\sqrt m}{\sqrt{2\rho}}\int_0^\infty
+w^{-1/2}e^{-\rho(a+N)w}\,dw
+=\sqrt\pi\,\sqrt{\frac{m}{a+N}},
+$$
+
+by the Gaussian integral and $2\rho^2=1$. The Bochner integral therefore converges in the trace class, including when $M=\infty$. Pair it with two bounded test functions of bounded support. The absolute value of the resulting integrand is bounded by the product of their absolute values times $e^{-\rho aw}$. This majorant is integrable, so Fubini's theorem gives the scalar kernel above. Density and square integrability of the kernel identify the operators. Taking $N=0$ proves trace class for the whole corner. The same bound for arbitrary measurable input tails is [@lem-ou-cauchy-corner-tail].
+
+## Square Comparison and Compression
+
+Let $S=C_{a,m,m}$ and let $B_a$ be the shifted Carleman operator on $H_m$ with kernel $(a+u+v)^{-1}$. Write $h_w(u)=e^{-wu}$. The real Laplace representation is
+
+$$
+B_a=\int_0^\infty e^{-aw}(h_w\otimes h_w)\,dw .
+$$
+
+The vectors are continuous for $w>0$, and the integrand has trace norm at most $me^{-aw}$. The integral converges in the trace class, and pairing with test functions as above identifies its kernel. The integrand is positive and has trace $e^{-aw}\|h_w\|_2^2$. Continuity of the trace in trace norm and Tonelli's theorem give
+
+$$
+\|B_a\|_1=\operatorname{Tr}B_a
+=\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du
+=\frac12\log(1+2m/a).
+$$
+
+Since $\zeta/\overline\zeta=i$, integrating the rank-one kernel $e^{-\overline\zeta(u+v)w}$ with scalar $\zeta e^{-a\overline\zeta w}$ gives $iB_a$. The preceding representation for $S$ uses the same rank-one kernel. The norm majorant $me^{-\rho aw}$ gives convergence and identification of the kernel by the same argument. Integrating the derivative of the exponential along the segment from $\overline\zeta$ to $\zeta$ gives
+
+$$
+|e^{-a\zeta w}-e^{-a\overline\zeta w}|
+\le 2\rho aw\,e^{-\rho aw}.
+$$
+
+The rank-one kernel has trace norm $\int_0^m e^{-2\rho uw}\,du\le(2\rho w)^{-1}$, so
+
+$$
+\|S-iB_a\|_1\le\int_0^\infty a e^{-\rho aw}\,dw=\sqrt2.
+$$
+
+This comparison reuses the square argument for adjacent cells. [Trace Norm of the Adjacent-Cell Blocks](appendix-h-cauchy-crossover.md#sec-ou-cauchy-large-product-adjacent-blocks)
+
+On $L^2(\mathbb R)$, write $P_I$ for the orthogonal projection given by multiplication by the indicator of an interval $I$. Set $C=C_{a,m,M}$. The identity $S=CP_{(0,m)}$ gives $\|S\|_1\le\|C\|_1$. Orthogonal projections contract the trace norm, as follows by applying the rank-one norm formula term by term to a singular value decomposition. The tail bound with $N=m$ gives
+
+$$
+0\le\|C\|_1-\|S\|_1
+\le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
+$$
+
+The square comparison, the reverse triangle inequality, and $\|iB_a\|_1=\|B_a\|_1$ give the logarithmic estimate in the theorem.
+
+Restricting either interval amounts to multiplying on that side by an orthogonal projection, so the trace norm increases under interval enlargement. For fixed $m$ and $N\to\infty$, the same tail bound gives trace-norm convergence of the zero-extended $C_{a,m,N}$ to $C_{a,m,\infty}$. More generally, when the two intervals increase to an allowed limiting rectangle, dominated convergence gives strong convergence of the two projections. Approximate the limiting corner by a finite-rank operator and apply the two projections to each of its rank-one terms. This gives trace-norm convergence for the finite-rank approximation. The triangle inequality and projection contractivity bound the remaining error by twice the approximation error, so the corners converge in trace norm to the limiting corner.
+
+## Thin-Side Expansion and First Relative Correction
+
+In the coordinates with $a=1$, take the rectangle $(0,r)\times(0,s)$ with $0<r\le1/2$. Since $|q(v)|\le1$, the kernel has the pointwise expansion
+
+$$
+\frac{1}{1-i(u+v)}
+=\frac{q(v)}{1-iuq(v)}
+=\sum_{k=0}^\infty u^k i^k q(v)^{k+1}.
+$$
+
+Let $T_k$ be the operator for the $k$th term. On $(0,s)$ we have $\|q^{k+1}\|_2\le\|q\|_2=\sqrt B$, including when $s=\infty$. Integrating $u^{2k}$ and using the rank-one norm formula gives
+
+$$
+\|T_k\|_1\le E_0\frac{r^k}{\sqrt{2k+1}},\qquad
+\|T_0\|_1=E_0 .
+$$
+
+The operator series converges absolutely in trace norm. The sum of the absolute values of the scalar kernels is bounded by $|q(v)|/(1-r)$, which is square integrable on the rectangle. Dominated convergence gives the limit of the kernels in $L^2$, so the trace-norm sum is the Cauchy corner. The reverse triangle inequality yields
+
+$$
+\left|\|C_{1,r,s}\|_1-E_0\right|
+\le\sum_{k\ge1}\|T_k\|_1
+\le E_0\frac{r}{\sqrt3(1-r)} .
+$$
+
+Summing from $k=2$ bounds the remainder by $E_0r^2/(\sqrt5(1-r))$. Put $F=T_0+T_1$, with kernel $q+up$. In the orthonormal output vectors $1/\sqrt r$ and $\sqrt{12}(u-r/2)/r^{3/2}$, its two rows have scalar kernels
+
+$$
+\sqrt r\,(q+rp/2),\qquad \frac{r^{3/2}}{\sqrt{12}}\,p.
+$$
+
+The matrix $G$ of $FF^*$ on their span is the Gram matrix of the two rows. Each entry integrates one row times the complex conjugate of the other. The trace is the sum of their squared norms. Subtracting the appropriate multiple of the second row from the first removes its $p$ term and preserves the Gram determinant. Hence
+
+$$
+\operatorname{Tr}G=rB+r^2\operatorname{Re}Z+\frac{r^3}{3}D,\qquad
+\det G=\frac{r^4}{12}(BD-|Z|^2).
+$$
+
+The two eigenvalues of $G$ are the squared singular values of $F$, with a zero included if needed. Squaring the sum of their square roots gives
+
+$$
+\frac{\|F\|_1^2}{rB}
+=\frac{\operatorname{Tr}G+2\sqrt{\det G}}{rB}
+=1+r\left[\frac{\operatorname{Re}Z}{B}
++\frac1{\sqrt3}\sqrt{\frac D B-\frac{|Z|^2}{B^2}}\right]
++\frac{r^2D}{3B}.
+$$
+
+Cauchy–Schwarz gives $|Z|^2\le BD$, and $|p|\le|q|$ gives $0\le D\le B$. The bracket lies between $-1$ and $1+1/\sqrt3$. For $0<r\le1/2$ the squared ratio is at least $1-r\ge1/2$ and has an absolute upper bound. Taylor expansion of the square root on this fixed interval gives the uniform expansion of $\|F\|_1/E_0$. The trace-norm bound on the terms with $k\ge2$ transfers the expansion to $\|C_{1,r,s}\|_1/E_0$.
+
+At $s=\infty$, the substitution $v=\tan\theta$ gives $B=\pi/2$ and $D=\int_0^{\pi/2}\cos^2\theta\,d\theta=\pi/4$. Integrating $\overline q p=(-v+i)/(1+v^2)^2$ gives $Z=-1/2+i\pi/4$. The coefficient of $r$ is then
+
+$$
+\frac12\left[-\frac1\pi+\frac1{\sqrt3}\sqrt{\frac14-\frac1{\pi^2}}\right]<0 .
+$$
+
+Comparing the squares of the radical term and $1/\pi$ reduces the strict inequality to $\pi<4$, which follows from $\pi/4=\int_0^1(1+t^2)^{-1}\,dt<1$. The leading term's relative error on the half-line therefore has a nonzero linear term. As $s\to\infty$, the quantities $B,D,Z$ converge to their half-line values, so a sufficiently large fixed finite $s$ also gives a nonzero coefficient. This rules out a uniform $o(r)$ relative error over finite longer sides as well.
+
+When $0<r\le s\to0$, the bound $0\le s-\arctan s\le s^3/3$ gives $\|C_{a,L,R}\|_1=\sqrt{rs}\,(1+O(r+s^2))$. When $r\to0$ and $s\to\infty$, finite $s$ satisfies $\pi/2-\arctan s=\int_s^\infty(1+t^2)^{-1}\,dt\le1/s$. Thus $\|C_{a,L,R}\|_1=\sqrt{\pi r/2}\,(1+O(r+1/s))$, where $1/\infty=0$. For fixed $s>0$, the leading multiple of $\sqrt r$ is $\sqrt{\arctan s}$, which increases strictly with $s$.
+
+:::
+
+## Costs of True Cell-Edge Cuts in the Finite Window
+
+Use the exact cutoff-first order-two model with width parameter $A>0$. Let $I=(-1,1)$, let $P$ be multiplication by the indicator of $I$, and let $K_A$ be the full-line covariance multiplier with symbol $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$. The reference state is $\sigma=X/W$, where $X=(K_AP)^*(K_AP)=PK_A^2P$ and $W=\operatorname{Tr}X$. With Lebesgue measure in the $v$ coordinate, the unitary Fourier convention gives the kernel of $X$ on $I$. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+$$
+\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
+=\frac1{2\pi(4/A-i(v-v'))}.
+$$
+
+This is a positive rank-one integral. The vectors $v\mapsto e^{i\xi v}$ depend continuously on $\xi$ in $L^2(I,dv)$ and have squared norm $2$. The integrand therefore has full trace norm $(1/\pi)e^{-4\xi/A}$ and integrating its trace gives $W=A/(4\pi)$. The change of coordinate $t=Av/4$ induces the unitary $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$. Multiplying the kernel by the Jacobian factor $4/A$ and dividing by $W$ gives the kernel of $\sigma$ in the width-normalized coordinate
+
+$$
+\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
+$$
+
+Cut a subinterval of $J_A$ at $t=c$. Let $L$ be the length on the right and $R$ the length on the left. Use $u=t-c$ on the right output and $v=c-t'$ on the left input. Translation and reflection preserve Lebesgue measure, and $t-t'=u+v$. Thus the upper right block with the factor $2/A$ removed is $C=C_{1,L,R}$. The reference state is self-adjoint, so the other block is its adjoint. On the direct sum of the right and left subspaces, the cut removes the operator
+
+$$
+\frac2A
+\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
+$$
+
+The square of the unscaled matrix is $\operatorname{diag}(CC^*,C^*C)$. Taking its positive square root and trace gives the exact full trace-norm cost $(4/A)\|C\|_1$ for this cut of the reference state. A zero length on either side gives zero cost. [Cauchy Cuts and Equal Cells](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-cuts)
+
+The finite-window proof first cuts at the center, then selects the true cell edge on one half-window at which to discard the endpoint region. Put $d=1-|v|$, $z=\sqrt d$, and $h=\sqrt{\log(eA)/A}$. For $0<\ell\le1$, the ordinary cell edges are $z_j=e^{-j\ell/2}$ for $0\le j\le n$, with either floor convention below.
+
+$$
+n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
+\qquad\text{or}\qquad
+n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
+$$
+
+For sufficiently large $A$ we have $z_0=1>10h$, and either floor gives $z_n\le\sqrt{2e/A}<10h$. Let $z_*$ be the last edge with $z_j\ge10h$ in the decreasing sequence of edges. The next edge lies below $10h$, giving $10h\le z_*<10e^{\ell/2}h$. The endpoint side $z<z_*$ has $t$-length $m=Az_*^2/4$ and the rest of the half-window has length $M=A(1-z_*^2)/4$. For sufficiently large $A$ these are the shorter and longer lengths, respectively, and uniformly for $0<\ell\le1$,
+
+$$
+25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
+$$
+
+The full trace-norm cost of this single cut of the half-window is therefore
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\frac2A\log(1+2m)+O(A^{-1})
+=\frac2A\log\log A+O(A^{-1}).
+$$
+
+On the same half-window, one can take $\ell=A^{-2}$ and cut at the first ordinary edge $d=e^{-\ell}$. Both floor conventions include this edge for sufficiently large $A$. The cell adjacent to the center has length $m=(A/4)(1-e^{-A^{-2}})$ and the rest of the half-window has length $M=(A/4)e^{-A^{-2}}$. Taylor expansion of the exponential gives $m=(4A)^{-1}(1+O(A^{-2}))$, and $M\sim A/4$. With $r=m$ and $s=M$, the thin-side estimate for a longer side tending to infinity gives the full trace-norm cost
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
+$$
+
+Each of these costs measures one cell-edge cut of the reference state. The total finite-window error also involves the other cuts and the other approximation errors in the crossover proof. [Square-Root Distance Mesh and Reference Error](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-reference)
+
+For finite side lengths, the [finite rectangle also has a geometric-mean bound](appendix-h-cauchy-finite-window.md#lem-ou-cauchy-corner-trace).

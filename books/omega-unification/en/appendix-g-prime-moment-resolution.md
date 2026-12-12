@@ -1,0 +1,383 @@
+# Finite moments of limiting prime amplitudes {#ou-zeta-all-height-finite-moments}
+
+The [all-height prime-amplitude limits](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-measure-limits) have common total mass $G>0$. Divide each such measure by $G$ to obtain a probability. If two of these probabilities $P,Q$ have identical moments of orders $0,\ldots,n$, where $n\ge1$, then
+$$
+ W_1(P,Q)\le\frac{C}{\log(n+1)}.
+$$
+The constant is uniform over the limit class. A bound for unequal moments quantifies how errors in the scalar readings affect distributional resolution.
+
+## The analytic moment comparison
+
+By the [uniform exponential tails](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-limit-density), for any fixed $0<a<1/6$ the integrals of $e^{a|x|}$ are bounded uniformly over the probability class. Let $F(z)=\int e^{izx}\,d(P-Q)(x)$. It is analytic in $|\operatorname{Im}z|<a$ and bounded there by a common constant $M_a$. The conformal map $\phi(z)=\tanh(\pi z/(4a))$ sends this strip to the disk and $\phi(0)=0$. Write
+$$
+ E_n=\sum_{j=0}^n\left|[w^j]\sum_{k=0}^n
+ \frac{i^k}{k!}\left(\int x^k\,d(P-Q)(x)\right)
+ \left(\frac{4a}{\pi}\operatorname{arctanh}w\right)^k\right|.
+$$
+This is the sum of absolute coefficients of the degree-$n$ Taylor polynomial of $F\circ\phi^{-1}$ at zero, computed entirely from the given moment differences. Subtract that polynomial, divide the remaining function by $w^{n+1}$, and apply the maximum principle on circles of radius tending to one. Thus
+$$
+ |F(t)|\le E_n+(M_a+E_n)|\phi(t)|^{n+1}
+$$
+for real $t$. Put $T=(a/\pi)\log(n+1)$. For $|t|\le T$, $1-|\phi(t)|\ge 2/(\sqrt{n+1}+1)\ge 1/\sqrt{n+1}$. Hence the power on the right is at most $e^{-\sqrt{n+1}}$.
+
+## From Fourier data to Wasserstein distance
+
+Choose any fixed even nonnegative Schwartz probability density $k$ with angular Fourier support in $[-1,1]$, and let $k_T(x)=Tk(Tx)$. Coupling each probability with an independent displacement of density $k_T$ bounds its Wasserstein distance to its convolution by $\int|x|k(x)\,dx/T$. By Fourier inversion the supremum norm of the difference of the two convolved densities is at most $T\sup_{|t|\le T}|F(t)|/\pi$.
+
+For a $1$-Lipschitz test vanishing at zero, the integral of its absolute value on $[-T,T]$ is at most $T^2$. Outside this interval the integral against the sum of the convolved laws is at most the sum of their second moments divided by $T$. For $T\ge1$ these moments are uniformly bounded by the exponential-moment bound and the second moment of $k$. Kantorovich–Rubinstein duality therefore gives
+$$
+ W_1(P,Q)\le C_a/T+(2/\pi)T^3 E_n,\qquad T\ge1.
+$$
+Here the term $T^3M_a e^{-\sqrt{n+1}}$ is absorbed into $C_a/T$. When the first $n$ moments agree, $E_n=0$. Fix $a$ and enlarge the constant for the finitely many $n$ with $T<1$, using the common first-moment bound. This proves the uniform resolution stated above.
+
+## Moment tolerance and sharpness under the tail assumption {#ou-zeta-all-height-moment-tolerance}
+
+Write $\Delta m_k=\int x^k\,d(P-Q)(x)$. Since the coefficients of $(\operatorname{arctanh}w)^k$ are nonnegative, their sum through degree $n$ is at most $\rho^{-n}(\operatorname{arctanh}\rho)^k$ for $0<\rho<1$. Take $\rho=n/(n+1)$ and use $\Delta m_0=0$. The transformed error therefore satisfies
+$$
+ E_n\le e\sum_{k=1}^n\frac{|\Delta m_k|}{k!}
+        \left(\frac{2a}{\pi}\log(2n+1)\right)^k.
+$$
+A common raw moment discrepancy at most $\tau$ gives $E_n\le e\tau(2n+1)^{2a/\pi}$. The added term in the Wasserstein estimate is at most $C_a\tau(2n+1)^{2a/\pi}\log^3(n+1)$ when $T\ge1$.
+
+The logarithmic order is sharp for the wider class of smooth probability densities with a common exponential envelope. Put $T_n=(2/\pi)\log(4n)$ and
+$$
+ H_n(z)=\tanh^{2n}(\pi z/4)
+       [e^{-(z-T_n)^2}+e^{-(z+T_n)^2}],\qquad
+ h_n(x)=\frac1{2\pi}\int_{\mathbb R}e^{-itx}H_n(t)\,dt.
+$$
+For $|\operatorname{Im}z|\le1$, the hyperbolic tangent has modulus at most one, as follows from $|\tanh(u+iv)|^2=(\sinh^2u+\sin^2v)/(\sinh^2u+\cos^2v)$ for $|v|\le\pi/4$. The two Gaussians have a uniformly bounded integral along these horizontal lines. Shift the inverse Fourier integral to imaginary part $-\operatorname{sgn}x$. The vertical segments vanish by Gaussian decay and $|h_n(x)|\le(e/\sqrt\pi)e^{-|x|}$. The function $h_n$ is real, even and smooth. Its Fourier transform has a zero of order $2n$ at zero, so the moments of $h_n$ vanish through degree $n<2n$.
+
+Take the probability density $b(x)=Z^{-1}\exp[-(3/4)\sqrt{1+x^2}]$. For a fixed $\epsilon>0$ sufficiently small, $\epsilon|h_n|\le b/2$ for all $n$, since $b\ge Z^{-1}e^{-3/4}e^{-|x|}$. Thus $b\pm\epsilon h_n$ are positive smooth probability densities with identical moments through order $n$ and a common envelope $3e^{-3|x|/4}/(2Z)$. The $1$-Lipschitz test $\cos(T_n x)/T_n$ separates them in $W_1$ by at least $2\epsilon H_n(T_n)/T_n$. Here $\tanh(\pi T_n/4)=(4n-1)/(4n+1)$, whose $2n$th power is at least $e^{-4/3}$ by $\log(1-y)\ge-y/(1-y)$. As $\log(4n)\le2\log(n+1)$, this gives the asserted lower bound of order $1/\log(n+1)$. Sharpness within the specific class of prime-amplitude limits remains open.
+
+## Windowed moments from a controlled Hopf preparation {#ou-zeta-all-height-windowed-native-moments}
+
+MODEL / ARGUED. Let $K_r,F_r,A=c_*/r,S(r)=r^3e^{A/2}$ and $\mu_r$ be as in the weak-limit theorem. Suppose a programmable preparation supplies $q_u(X)=\exp(j uX/2)$, where $X$ has density $K_r$, independently of the zeta ordinate in the [calibrated prime-2 contrast](appendix-g-finite-prime-readout-calibration.md#ou-prime-two-window-signed-readout). Its $i$-axis Hopf coordinate is $\cos(uX)$. By linearity in the density matrix, the average numerator contrast is the reference contrast times $\mathbb E\cos(uX)=F_r(u)$. The gain and offset must be common throughout the mixture and corresponding reference. The ratio identity also holds for a common finite zero prefix having positive reference contrast. If the ideal reference is at least $d>e$ and both contrasts have absolute error at most $e$, the ratio error is at most $2e/(d-e)$. A uniform preparation angle error $\alpha$ adds at most $\alpha$.
+
+Fix $L\ge1$ and a nonnegative integer $k$, and take $r$ sufficiently small that $A\ge2(L+1)$. Choose a Lipschitz cutoff $\chi_L$ equal to one on $[-L,L]$, zero outside $[-L-1,L+1]$ and between zero and one elsewhere, and put $\psi_k(t)=t^k\chi_L(t)$. On $I=[A-L-1,A+L+1]$ use a mesh of maximum spacing $\delta$ and a piecewise constant estimate $\widehat F_r$ from one decoded reading per interval, with absolute reading error at most $\epsilon$. Then
+$$
+ \widehat M_{r,k,L}=\frac{c_*^2}{G S(r)}\int_I
+       \frac{e^{u/2}}{u}|\widehat F_r(u)|\psi_k(u-A)\,du,\qquad
+ \left|\widehat M_{r,k,L}-\frac1G\int\psi_k\,d\mu_r\right|
+ \le C_{k,L}r^{-2}(\epsilon+r\delta+e^{-\kappa\sqrt A}).
+$$
+Indeed $|F_r(u)-F_r(v)|\le r|u-v|$. The integral of $e^{u/2}/u$ over $I$ is $O_L(e^{A/2}/A)$, giving the factor $O_L(r^{-2})$ after division by $S(r)$. For the prime comparison use $d\nu=e^{-u}d\vartheta(e^u)$ and $v=e^{-u}\vartheta(e^u)-1=O_L(e^{-\kappa\sqrt A})$ on $I$. The identity $d\nu-du=dv+v\,du$ and integration by parts against $e^{u/2}|F_r(u)|\psi_k(u-A)/u$, whose supremum and Lipschitz bounds are $O_{k,L}(e^{A/2}/A)$ and whose endpoint values vanish, give the last error term. Integrating against $d\nu$ yields the prime sum exactly. Evaluating the corresponding finite prime sum directly removes the exponential remainder and has the same reading-error bound by $\pi(x)\ll x/\log x$.
+
+Along a near-optimal subsequence $\mu_r\Rightarrow\mu$, suppose $\epsilon=o(r^2)$ and $\delta=o(r)$ at each fixed $k,L$. Weak convergence gives convergence to the windowed moment of $\mu/G$. Then $L\to\infty$ gives the full limiting moment, with cutoff error at most $C_{a,k}e^{-aL/2}$ by the uniform limiting exponential moment and $|t|^k\le C_{a,k}e^{a|t|/2}$. A quantitative rate of the initial weak convergence would be needed for a finite-stage certificate for the selected limiting law. The programmable input supplies the dependence on $K_r$, while the frozen RH spectral source supplies the calibrated reference.
+
+## Escape of full finite-scale moments {#ou-zeta-all-height-moment-escape}
+
+Every all-height near-optimal kernel sequence admits an admissible perturbation with the same weak limits, still near-optimal in both error models, for which all fixed positive-order raw moments of the shifted coordinate $t=\log p-A$ tend to $+\infty$.
+
+Choose an even admissible density $H_r$ with first absolute moment at most $r/2$ and bandwidth $B_r$, by dilation of a fixed admissible kernel. For $M$ large enough to separate the band $[M-B_r,M+B_r]$ from both original Fourier supports, put $H_{r,M}(x)=H_r(x)(1+\cos Mx)$. Its mass is one since $\widehat H_r(M)=0$, and its moment is at most $r$. On the positive remote band its Fourier transform is $\widehat H_r(u-M)/2$. Define
+$$
+ Q_r(M)=\frac12\sum_{|\log p-M|\le B_r}p^{-1/2}|\widehat H_r(\log p-M)|.
+$$
+At each fixed $r$, the prime number theorem on a fixed positive-length interval about $M$ where $|\widehat H_r(u-M)|\ge1/2$ gives $Q_r(M)\gg_r e^{M/2}/M$. Put $D=M-A$ and $\lambda=S(r)D^{-1/2}/(c_*^2Q_r(M))$. Increase $M$ so that $D\ge\max(A^4,2B_r)$, $0<\lambda\le\min(r,1/2)$ and $\lambda(P(H_r)+1+M+B_r)\le S(r)D^{-1/2}$, where $P(H_r)=\sum_p p^{-1/2}|\widehat H_r(\log p)|$. All these conditions hold eventually by the exponential lower bound on $Q_r(M)$.
+
+The mixture $K'_r=(1-\lambda)K_r+\lambda H_{r,M}$ is admissible with moment at most $r$. Its rescaled prime-amplitude measure has mass exactly $D^{-1/2}$ on the remote band $[D-B_r,D+B_r]$. Off that band the change in total variation is at most $\lambda\mu_r(\mathbb R)+(c_*^2/S(r))\lambda P(H_r)$ by the reverse triangle inequality. The full variation tends to zero and the masses tend to $G$. The higher-prime-power sum of $H_{r,M}$ is $O(1+M+B_r)$, by bounding squares with the harmonic sum through $\exp((M+B_r)/2)$ and the higher exponents by $C\sum_{j\ge2}j^{-3/2}$. Hence the higher-power sum of $K'_r$ is $o(S(r))$ by the choice of $\lambda$ and the [all-height comparison](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-precision). Its prime-only sum divided by $S(r)$ tends to $G/c_*^2$, so both normalized objectives tend to $2G/(\pi c_*^2)$.
+
+Every negative prime location satisfies $t\ge-A$. For every integer $k\ge1$,
+$$
+ \int t^k\,d\mu'_r(t)\ge2^{-k}D^{k-1/2}-A^k\mu'_r(\mathbb R)
+ \longrightarrow+\infty.
+$$
+Here $D\ge A^4$ and $4k-2>k$. This shows why a finite-scale reconstruction uses a bounded frequency window before taking the weak limit.
+
+## Convexity and exact finite-moment identification {#ou-zeta-all-height-limit-affine-dimension}
+
+The class $\mathcal L$ of normalized all-height limiting prime-amplitude laws is convex. It can be identified exactly by a common finite list of initial moments if and only if its affine hull is finite-dimensional. In that case the inverse from the finite moment list is Lipschitz in $W_1$.
+
+Let $\mu,\nu$ be two unnormalized limits of mass $G$. The weak-limit characterization supplies profile sequences converging to them and of masses tending to $G$. Every fixed profile has a recovery family for all sufficiently small $r$. Choose a common decreasing sequence of scales $r_j$ so that both recoveries at index $j$ have bounded-Lipschitz errors and normalized cost errors at most $1/j$. The two recovered kernels $K_j,L_j$ are near-optimal. For $0\le\lambda\le1$ their mixture $D_j=\lambda K_j+(1-\lambda)L_j$ is admissible with moment at most $r_j$. The all-height objective is convex since it is a supremum of the absolute values of linear arithmetic functionals. Thus $D_j$ is near-optimal by the variational lower limit. On each prime its rescaled measure satisfies $\mu_{D_j}\le\lambda\mu_{K_j}+(1-\lambda)\mu_{L_j}$. All three masses tend to $G$, so the positive difference tends to zero in total variation. This proves that $\lambda\mu+(1-\lambda)\nu$ is a limit and hence proves convexity.
+
+Fix $P_0\in\mathcal L$ and let $V$ be the real linear span of $P-P_0$ over $P\in\mathcal L$. Each $\sigma\in V$ has mass zero and a finite exponential moment against its total variation, since it is a finite linear combination of these laws. The moment functionals $m_k(\sigma)=\int t^k\,d\sigma(t)$ separate $V$ by analyticity and Fourier uniqueness. If $V$ is finite-dimensional, the descending subspaces of common kernels of $m_1,\ldots,m_n$ have zero intersection and stabilize. Thus some finite moment map is injective. Equivalence of norms on $V$ bounds its Kantorovich–Rubinstein norm by a fixed constant times the maximum discrepancy in those moments. This is the claimed $W_1$ bound on $P-Q$; when $V=\{0\}$ the result is immediate.
+
+If $V$ has infinite dimension, choose $n+2$ affinely independent members $P_1,\ldots,P_{n+2}$ of $\mathcal L$. A nonzero vector $(a_j)$ solves $\sum_j a_j m_k(P_j)=0$ for $0\le k\le n$. Since $\sum_j a_j=0$, the positive and negative coefficients have a common absolute sum $s>0$. The two corresponding convex combinations divided by $s$ are distinct by affine independence and match through order $n$. The actual dimension of $V$ remains open.
+
+## Quantitative approximation by finite-energy profiles {#ou-zeta-all-height-finite-energy-approximation}
+
+For every normalized limit $P=\mu/G$ and sufficiently large $R$, there is a real-output control with energy at most $R+480e^{-R/6}$. Its energy-centered law $Q_R$, normalized by its own mass, satisfies
+$$
+ W_1(P,Q_R)\le C(1+R)e^{-R/6},\qquad
+ \left|\int x^k\,d(P-Q_R)(x)\right|\le C_k(1+R)^k e^{-R/6}
+ \quad(k\in\mathbb Z_{\ge1}).
+$$
+The constants are uniform over $P$. Use the repaired profile $\eta_R$ of the [weak-limit proof](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-measure-limits). Put $P_R=\eta_R/m_R$, $d=445e^{-R/6}$, $\varepsilon_R=480e^{-R/6}$. Since $m_R\ge G$, the repair inequality implies $P_R(g)\le e^{\varepsilon_R}P(g_d)$ for every bounded nonnegative Lipschitz $g$, where $g_d(x)=\sup_{|y-x|\le d}g(y)$. Extension from compact tests follows by increasing compact cutoffs and dominated convergence. Applying it to $M\pm f$ for $|f|\le M$ and $\mathrm{Lip}(f)\le K$ gives
+$$
+ |(P_R-P)(f)|\le2M(e^{\varepsilon_R}-1)+e^{\varepsilon_R}Kd.
+$$
+Decreasing Lipschitz approximations to the closed half-lines give $P_R([x,\infty))\le e^{\varepsilon_R}P([x-d,\infty))$ and $P_R((-\infty,x])\le e^{\varepsilon_R}P((-\infty,x+d])$. Thus the two laws have a uniform bound $Ce^{-t/6}$ on the mass of $|x|\ge t$ by the [limit tails](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-limit-density).
+
+Clip the argument of a $1$-Lipschitz test vanishing at zero to $[-R,R]$. Its supremum is at most $R$ and integrated tails give clipping cost $O(e^{-R/6})$ in both expectations. The bounded-test inequality gives the claimed Wasserstein rate for $P_R$. For the clipped $k$th power the supremum and Lipschitz bounds are $R^k$ and $kR^{k-1}$. Each discarded expectation is at most $Ck\int_R^\infty t^{k-1}e^{-t/6}dt$, which gives the moment rate for $P_R$. The profile has energy $B(z_R)\le\delta_R\le R+\varepsilon_R$. The energy-centered probability $Q_R$ is $P_R$ translated by $-s_R$ for $0\le s_R=\delta_R-B(z_R)\le2\varepsilon_R$. Translation costs at most $s_R$ in $W_1$. The integrand difference in a moment is bounded by $ks_R(|x|+s_R)^{k-1}$, with expectation $O_k(\varepsilon_R)$ by the uniform tails. The estimate gives approximation for each given limit law. An effective choice of target law and a convergence rate for a prescribed kernel sequence remain open.
+
+## Improved resolution within the limit class {#ou-zeta-all-height-improved-moment-resolution}
+
+With $0<a<1/6$ and the same transformed error $E_n$, put $T=(a/\pi)\log(n+1)$. For normalized all-height limit laws $P,Q$,
+$$
+ W_1(P,Q)\le C_a T^{-5/4}(1+\log T)^{1/4}+(2/\pi)T^3E_n,\qquad T\ge1.
+$$
+Matching through order $n\ge1$ gives $O((\log(n+1))^{-5/4}(1+\log\log(n+2))^{1/4})$.
+
+Take $h=1/T$, let $Y$ have the even bandlimited Schwartz density used above, and put $L=\log(1/h)$ and $R=12L$ for small $h$. In the comparison of $P$ and its smoothing by $hY$, replacing $P$ by $Q_R$ costs at most $2W_1(P,Q_R)=O((1+R)h^2)$ by contraction under convolution. The density $u(t)=e^{t/2}|R_z(B-t)|/m$ of $Q_R$ has $B\le R+480e^{-R/6}$ and $m\ge G$. The bound $|R'_z(v)|\le2(v+B)$ for $v\ge0$ and the continuous zero extension at the cutoff show that $u$ is locally absolutely continuous and
+$$
+ \int_{-M-1}^{M+1}|u'(t)|\,dt\le\tfrac12+C(1+R+M)e^{M/2},\qquad M\ge1.
+$$
+The exponential's derivative contributes at most $\frac12\int u$, and the remaining derivative is bounded by $Ce^{t/2}(1+R+|t|)$ on its support. The uniform tail estimate for $P_R$ carries over to $Q_R$ under the bounded translation.
+
+Clip $hY$ to $[-1,1]$ to obtain a symmetric variable $Z$. This costs $O(h^3)$ in $W_1$ by the third absolute moment of $Y$. Let $U$ be the distribution function of $Q_R$. For $|z|\le1$,
+$$
+ \int_{-M}^M|U(x-z)-U(x)+zu(x)|\,dx
+ \le \frac{z^2}{2}\int_{-M-1}^{M+1}|u'(t)|\,dt .
+$$
+Write the remainder as the integral of $u(x)-u(x-v)$ from $0$ to $z$ and integrate the derivative bound in $x$. Symmetry cancels the linear term in expectation. Outside $[-M,M]$, Fubini bounds $\int_{|x|>M}|U(x-z)-U(x)|\,dx$ by $|z|Q_R(|t|\ge M-1)$. Each point counted between $x$ and $x-z$ contributes on an interval of $x$ of length at most $|z|$. The distribution-function formula for $W_1$ and the bounds on $\mathbb E|Z|$ and $\mathbb E Z^2$ give a smoothing cost at most $C[h^2(1+R+M)e^{M/2}+he^{-M/6}+h^3]$. With $M=\tfrac32(L-\log L)$ this is $O(h^{5/4}L^{1/4})$.
+
+Use this bound for smoothing both $P$ and $Q$ with the original bandlimited kernel. Fourier inversion and integration over $[-T,T]$ give the same bound $T^3\sup_{|t|\le T}|F(t)|/\pi$ as above. Uniform third absolute moments of the smoothed laws give exterior error $O(T^{-2})$. The strip bound then gives the displayed coefficient on $T^3E_n$ and an exponentially small term absorbed into the first term. The common first moment bound covers the bounded range of $T$.
+
+## Signed weak limits of prime amplitudes {#ou-zeta-all-height-signed-prime-limits}
+
+For any all-height near-optimal sequence with $\mu_r\Rightarrow\mu$, replace $|F_r(\log p)|$ in $\mu_r$ with $F_r(\log p)$ to get a signed measure $\sigma_r$. Then $\sigma_r\Rightarrow w_\mu(t)\,dt$ for a unique continuous $w_\mu$ such that $|w_\mu|$ is the density of $\mu$. The signs of any two such densities agree wherever both are nonzero.
+
+For two fixed real-output profiles $b_i(t)=e^{t/2}R_{z_i}(\delta_i-t)$ with $\delta_i\ge B(z_i)$, take their [bounded-shift recoveries](appendix-g-prime-quantile-precision.md#ou-zeta-finite-cutoff-profiles) at the same $r$ and average the kernels. The local signed Fourier limits and the Stieltjes prime comparison give limiting prime-amplitude mass $\frac12\int|b_1+b_2|$. Above $u=A/2$, the sum of the two polynomial Fourier envelopes is integrable after multiplication by $e^{(u-A)/2}A/u$. Below that threshold its contribution before normalization is $O(e^{A/4})$. The mixture has cutoff at most $A+O(1)$, so the higher-power sum is $O(A)=o(S(r))$ by harmonic summation for squares and absolute convergence for larger exponents. The [all-height lower bound](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-precision) therefore gives
+$$
+ \int|b_1+b_2|\ge2G,\qquad
+ \int(|b_1|+|b_2|-|b_1+b_2|)
+ \le(\|b_1\|_1-G)+(\|b_2\|_1-G).
+$$
+For the repair profiles $b_R=e^{t/2}R_{z_R}(\delta_R-t)$, $|b_R|$ tends locally uniformly to the density of $\mu$ along integer $R$. Total mass convergence upgrades this to $L^1$. The real identity $|a-b|=||a|-|b||+|a|+|b|-|a+b|$ and the displayed estimate give a unique signed $L^1$ limit $w_\mu$, independent of the repair subsequences. On every compact interval where $|w_\mu|>0$, the late $b_R$ have constant sign by continuity and local convergence of their absolute values. Their $L^1$ limit fixes the sign there, and setting it to zero where the absolute density vanishes gives a continuous representative. Applying the estimate between two repair families gives pairwise sign agreement by continuity.
+
+For the original signed measures fix a compact Lipschitz test $f$ on $[-T,T]$. Use the [explicit repair](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-effective) with fixed $R>T+2$ large enough that $445e^{-R/6}<1$. On $u-A\in[-T,T]$ the cutoff equals one and the additive low-frequency correction vanishes for small $r$. The repaired transform there is $N_0^{-1}(F_r*\phi_s)(u/q)$ before the final Schwartz approximation, with $N_0\to1$, $1\le q\le1+136r e^{-R/6}$ and $\phi_s$ a probability density supported on $|t|\le36e^{-R/6}$. The final approximation may have $o(1)$ total error in the normalized signed coefficients by coefficientwise convergence on a finite common enlarged support.
+
+Stieltjes prime replacement applies to the two signed tests by the bound and Lipschitz estimate on each transform. In the convolution change variables to $u=q(v+t)$, with $t$ averaged against $\phi_s$. On the union of the shifted and unshifted test windows, $|u-v|\le444e^{-R/6}+o(1)$ and $|v-A|\le T+1$. With $W(u)=e^{u/2}/u$, the Jacobian factor $qW(u)/W(v)=(v/(v+t))e^{(u-v)/2}$ is $1+O(e^{-R/6})+o(1)$ there. The shifted weighted test differs from $f(v-A)$ by at most $C_f e^{-R/6}+o(1)$. Its error is integrated against $W(v)|F_r(v)|$, whose normalized mass on this window is bounded by the full normalized prime amplitude plus $o(1)$ by absolute Stieltjes replacement. Therefore
+$$
+ \limsup_{r\to0}|\sigma'_r(f)-\sigma_r(f)|\le C_f e^{-R/6}
+$$
+for the repaired signed measure $\sigma'_r$ at fixed $R$. The total variations of $\sigma_r$ equal $\mu_r$ and are tight and bounded. For any signed subsequential weak limit, extract a further subsequence at each fixed integer $R$ so that the signed repaired measures converge on compact tests to $b_R(t)\,dt$ by the bounded-shift theorem. Let $R$ tend to infinity in the fixed-test comparison and use $b_R\to w_\mu$ in $L^1$. The signed weak limit is $w_\mu(t)\,dt$, since compact Lipschitz tests separate signed measures and tightness extends the convergence to bounded continuous tests.
+
+
+## Sampling a signed window {#ou-zeta-signed-window-sampling}
+
+Put $c=c_*$, $A=c/r$ and $S(r)=r^3e^{A/2}$. Fix a window $I=[A-L,A+L]$ and a bounded real test $f$ supported in $[-L,L]$. Conditional on the chosen frequency $u$ and the calibration shared within one experiment, the signal $Y\in[-1,1]$ has mean $DF_r(u)$, and the reference draws $R\in[-1,1]$ have mean $D\ge d>0$. The reference draws are conditionally independent and identically distributed and are conditionally independent of the signal. The contrast $D$ can vary with frequency and calibration.
+
+Put $W=\sum_{\log p\in I}p^{-1/2}$. Return zero if $W=0$. Otherwise choose a prime with probability $p^{-1/2}/W$ and take one signal at $u=\log p$. Convert each reference draw $R$ independently to a step of $+1$ with probability $(1+R)/2$ and to $-1$ otherwise. Let $\tau$ be the first visit of the walk from zero to $+1$. On $\{\tau>n\}$ the position at step $n$ is at most zero, so the probability is at most $e^{-nD^2/2}$. Stop the centered walk and its square minus the accumulated variance at $\tau\wedge n$ and let $n$ tend to infinity. The centered stopped value is bounded by $2\tau$, and $\tau$ has finite second moment. The two identities give
+$$
+ \mathbb E[\tau\mid u,\text{calibration}]=D^{-1},\qquad
+ \mathbb E[\tau^2\mid u,\text{calibration}]=D^{-2}+(1-D^2)D^{-3}.
+$$
+Thus $Y\tau$ has conditional mean $F_r(u)$, and $Z=c^2 W f(\log p-A)Y\tau/S(r)$ is unbiased for $\int f\,d\sigma_r$. Prime counting gives $W\ll_L e^{A/2}/A$. The sample mean of $N$ independent experiments has mean-square error at most $C_{L,d}\|f\|_\infty^2/(Nr^4)$. Each experiment uses at most $1+d^{-1}$ signal and reference draws in expectation, with prime sampling supplied as a classical operation. For confidence $1-\alpha$, use blocks of $O_{L,d,f}(r^{-4}\epsilon^{-2})$ experiments to obtain a mean with failure probability at most $1/4$. Take the median of $O(\log(1/\alpha))$ independent block means.
+
+The prime-2 probe subtracts two four-setting contrasts. Let $a_\ell$ be the resulting eight coefficients, whose absolute sum is $K_0=4+8\cosh(\eta h)$. Choose one setting with probability $|a_\ell|/K_0$ and multiply the ancilla outcome by $\operatorname{sgn}a_\ell$. This bounded draw has mean equal to the contrast divided by $K_0$. With analyzer $i$, preparing $\exp(juX/2)$ has mean Hopf coordinate $F_r(u)$, and the reference rotor has coordinate one. The normalized reference in the ideal model satisfies $D\ge 2J(1-1/1000)(h/2)/K_0$. Conditional on the shared timing offset, fresh settings, ordinate draws, and measurements give the required independence. [Calibrated prime-2 probe](appendix-g-finite-prime-readout-calibration.md#ou-prime-two-window-signed-readout)
+
+## Optimal sample size in a fixed window {#ou-zeta-signed-window-sample-complexity}
+
+Fix $L>0$ and a nonzero real Lipschitz test $f$ compactly supported in $(0,L)$. At each query, a classically chosen frequency $u\in[A-L,A+L]$ supplies the rotation register of $\exp(juX/2)$, with $X$ drawn independently from an unknown even kernel $K$. The registers are the sole access to $K$. The procedure may store registers, measure them jointly, and choose later frequencies from earlier classical outcomes. Uniformly over admissible kernels of first absolute moment exactly $r$, the optimal sample size for estimating $\int f\,d\sigma_r$ to error $\epsilon$ with probability at least $1-\alpha$ has order
+$$
+ r^{-4}\epsilon^{-2}\log(1/\alpha),\qquad 0<\alpha\le 1/4,
+$$
+for sufficiently small $r$ and $0<\epsilon\le\epsilon_0(f,L)$. Both hard inputs can also preserve any specified exact-moment near-optimal family's normalized all-height amplification up to an increase $O_{f,L}(\epsilon)$. If $\epsilon\to0$ and the base absolute laws converge weakly, both inputs retain their absolute and signed weak limits.
+
+Zero endpoint corrections and the parameter $\nu=cs$ in the bounded-shift recovery give kernels $H_{r,s}$ of exact moment $r$ for each fixed $s\ge0$. Their actual cutoffs are $A+s+o(1)$ and
+$$
+ A^2\widehat H_{r,s}(A+x)\longrightarrow \frac{c}{2}(s-x)_+^2
+$$
+locally uniformly. The quadratic term is the convolution of the uncorrected profiles. The prime measure $Ae^{-A/2}\sum_p p^{-1/2}\delta_{\log p-A}$ tends on compact tests to $e^{x/2}\,dx$ and has bounded mass on the window. The shift-zero transform eventually vanishes on the support of $f$. The target at shift $s$ tends to $B_f(s)=\frac12\int f(x)e^{x/2}(s-x)_+^2\,dx$, using $c^2/(r^3 A^3)=1/c$. Since $B_f'''(s)=e^{s/2}f(s)$ on $(0,L)$, choose one $s\in(0,L)$ with $B_f(s)\ne0$. The absolute difference $M_r$ of the two targets tends to $|B_f(s)|>0$. [Bounded-shift recovery](appendix-g-prime-quantile-precision.md#ou-zeta-finite-cutoff-profiles)
+
+Use a common base $K_r$ and mix each recovery into it with weight $\lambda=3\epsilon/M_r$. Take $K_r=H_{r,0}$ for the uniform lower bound, and the specified base family for the near-optimal assertion. For a small enough $\epsilon_0$ the weight is in $(0,1/2]$. Both mixtures have moment $r$, their targets are separated by $3\epsilon$, and their transforms differ by $O_{f,L}(\epsilon r^2)$ across the query window. The recoveries have all-height amplification $O_L(S(r))$, so convexity gives the stated cost bound. The normalized prime amplitudes of the base and recoveries are bounded. Coefficientwise $||a|-|b||\le |a-b|$ bounds the changes from the base absolute and signed measures in total variation by $O_{f,L}(\epsilon)$. [All-height amplification comparison](appendix-g-prime-quantile-precision.md#ou-zeta-all-height-precision)
+
+Evenness makes the register diagonal in the fixed orthonormal pair $1,j$, with probabilities $(1+\widehat K(u))/2$ and $(1-\widehat K(u))/2$. The base transform for the uniform lower bound tends uniformly to zero on the query window by the edge limit. For a near-optimal base, the rigidity theorem at one fixed height gives convergence of the scaled law in $W_1$ to $K_*$ with $\widehat K_*(1)=0$, which implies the same local uniform convergence. Both inputs have diagonal probabilities in $[1/4,3/4]$ for small $r$. A classical basis label suffices to simulate the register and its subsequent measurements by preparing the corresponding pure state. The simulation retains the original rule for adaptive queries. The Bernoulli relative entropy bound $(p-q)^2/[q(1-q)]$ and the conditional chain rule bound the transcript entropy by $O_{f,L}(N\epsilon^2r^4)$. An estimator that distinguishes targets separated by $3\epsilon$ gives a binary test with both errors at most $\alpha$. Data processing bounds its entropy below by $(1-2\alpha)\log((1-\alpha)/\alpha)$. [Rigidity of the optimal kernel](appendix-g-prime-quantile-precision.md#ou-zeta-optimal-prime-kernel-rigidity)
+
+Measuring in the pair $1,j$ gives one sign with mean $\widehat K(u)$. Select a prime with probability $p^{-1/2}/W$ on the window and weight the sign by $c^2 W f(\log p-A)/S(r)$. The estimator is unbiased and has single-shot second moment $O_{f,L}(r^{-4})$. The same block-median argument gives the matching upper bound.
+
+### The whole window and a prescribed bandwidth {#ou-zeta-signed-whole-window}
+
+The same optimal sample order, access conditions, and near-optimal-family conclusions hold for every nonzero real Lipschitz test $f$ compactly supported in $(-L,L)$. Both hard inputs in the near-optimal-family assertion can also have exactly the actual bandwidth of the base kernel.
+
+Fix the shift $\delta=L+1$ and take $\nu=c\delta$ in the bounded-shift recovery. Compare the zero endpoint corrections with $(h,0)$, where $h$ is real, smooth and compactly supported in $(0,\infty)$ and $E(h)\le c\delta$. The two limiting boundary profiles differ by $b\int_0^v h(y)\sqrt{v-y}\,dy$, where $b=2\sqrt{c/\pi}$. The prime comparison above gives the limiting target difference with $g(v)=e^{(\delta-v)/2}f(\delta-v)$ as
+$$
+ \frac bc\int_0^\infty h(y)H(y)\,dy,\qquad H(y)=\int_y^\infty (v-y)^{1/2}g(v)\,dv.
+$$
+Here $g$ is continuous, nonzero and compactly supported in $(0,\infty)$. Absolute Fubini and the beta integral give
+$$
+ \int_y^\infty (z-y)^{-1/2}H(z)\,dz=\frac\pi2\int_y^\infty (v-y)g(v)\,dv.
+$$
+The interchange is absolute since the inner beta integral against $|g(v)|$ gives $(\pi/2)\int_y^\infty(v-y)|g(v)|\,dv<\infty$. If $H$ vanished on the positive half-line, differentiating the right side twice would give $g=0$. By continuity, choose a nonnegative, nonzero smooth bump $h$ where $H$ has a strict constant sign and scale it by a positive factor to meet the energy bound. The target difference remains nonzero. The two recovered kernels have exact moment $r$, actual cutoffs $A+\delta+o(1)$, and a Fourier difference $O_{f,L}(r^2)$ on the query window. The preceding mixture and relative-entropy arguments apply with these two recoveries and the same choices of base. The sampling upper bound uses the same estimator.
+
+For the near-optimal-family assertion, the [strict-budget consequence](appendix-g-prime-quantile-precision.md#ou-zeta-strict-budget-descent) gives actual bandwidth strictly above $A+\delta+1$ for the base kernel at sufficiently small $r$. Above both recovery cutoffs the mixture transform equals the base transform times $1-\lambda>0$. It therefore has exactly the actual bandwidth of the base, for each of the two mixtures.
+
+### Sharp cost of the reference contrast {#ou-zeta-signed-window-contrast-cost}
+
+Suppose the procedure receives only signal and reference readings in $[-1,1]$. It chooses a frequency $u\in I$ for each experiment and can take repeated readings at that frequency under one shared, unobserved contrast $D\in[d,1]$, where $0<d\le1$ is known. Conditional on the preceding history, $u$ and $D$, the fresh readings within the experiment are independent and have the means $D\widehat K(u)$ and $D$, respectively. The contrast may depend on $u$ and the history before that experiment. Under the whole-window hypotheses above, the least worst-case total number of signal and reference readings is
+$$
+ \Theta_{f,L}\!\left(d^{-2}r^{-4}\epsilon^{-2}\log(1/\alpha)\right),
+$$
+uniformly in $d$. The guarantee uses a deterministic cap on the total number of readings. The lower bound uses the same hard kernels, including the same-bandwidth choice for a given near-optimal family.
+
+Sample the prime as above, take the mean $\bar Y$ of $m=\lceil d^{-2}\rceil$ signal readings, and use the reference walk up to its first hit $\tau_k$ of $k=\lceil d^{-1}\rceil$. The $k$ successive one-level crossing times are independent given the calibration by the strong Markov property. Their moments above give conditional mean $D^{-1}$ and second moment $D^{-2}+(1-D^2)/(kD^3)$ for $\tau_k/k$. By conditional independence, $\bar Y\tau_k/k$ has mean $\widehat K(u)$ and conditional second moment bounded by
+$$
+ \left(\widehat K(u)^2+\frac1{mD^2}\right)
+ \left(1+\frac{1-D^2}{kD}\right)\le4 .
+$$
+The expected number of readings in this experiment is at most $m+k/d=O(d^{-2})$, uniformly conditional on its starting history. The weighted estimate using $c^2 W f(\log p-A)/S(r)$ has mean $\int f\,d\sigma_r$ given the preceding history, and its conditional variance is $O_{f,L}(r^{-4})$.
+
+In a block of $n$ experiments, the centered weighted estimates have orthogonal increments by their conditional mean identity. The conditional variance of their average is $O_{f,L}(r^{-4}/n)$. Choose $n=O_{f,L}(r^{-4}\epsilon^{-2})$ large enough for error probability at most $1/8$. Conditional Markov bounds the probability that the full block would exceed a deterministic budget of $O(nd^{-2})$ by $1/8$ with a sufficiently large constant. Stop at that budget and report a fixed value if the block is incomplete. The probability of a bad block conditional on the preceding blocks is at most $1/4$. For $B$ blocks with bad-block indicators $J_b$, iterated conditioning gives $\mathbb E 2^{\sum_b J_b}\le(5/4)^B$. The median thus fails with probability at most $(5/(4\sqrt2))^B$. Taking $B=O(\log(1/\alpha))$ gives the stated cap.
+
+For the lower bound take the permitted binary readings with $D=d$ everywhere. The reference law is identical on the whole-window hard pair. The signal probabilities are $(1+d\widehat K_i(u))/2$, lie in $[1/4,3/4]$ on that pair for small $r$, and differ by $O_{f,L}(d\epsilon r^2)$ at every allowed query. For a cap of $N$ readings, the conditional relative entropy chain rule gives a total at most $O_{f,L}(Nd^2\epsilon^2r^4)$, including adaptive queries and early stopping. The two test values differ by $3\epsilon$, so the binary testing bound above yields the matching lower bound. In the randomized prime-2 probe the upper bound applies when the timing offset is shared across all fresh readings of an experiment.
+
+### One bit of the sampled ordinate changes the optimal cost {#ou-zeta-signed-window-ordinate-bit}
+
+In the ideal prime-2 probe put $c_2=\log 2$ and $b=h/2$. Each call uses a fresh signed ordinate $\Gamma$ from the full normalized Poisson law at width $1/2$, with multiplicity. Choose $(s,q)$ from $\{c_2-2h,c_2-h,c_2+h,c_2+2h\}\times\{\pm1\}$ before the draw. With the actual lag $s+\beta$, the returned sign $Z$ has conditional mean
+$$
+ C+By,\qquad C=\cos(\Gamma(s+\beta))\cos(\Gamma b),\qquad B=-q\sin(\Gamma(s+\beta))\sin(\Gamma b).
+$$
+Here $y=\widehat K(u)$ for signal and $y=1$ for reference. At each experiment the offset $|\beta|\le b$ is set after the frequency $u$ and prior history, before the fresh setting choices. All fresh calls in that experiment share the offset, with conditional independence as in the contrast bound. The controller knows its settings and chooses frequencies classically. Under the whole-window hypotheses, as $h$ tends to zero the optimal deterministic call budget is
+$$
+ \Theta_{f,L}\!\left(r^{-4}\epsilon^{-2}\log(1/\alpha)\right)
+ \begin{cases}
+ h^{-2}, & \text{with the sign alone},\\
+ [h\log(1/h)]^{-1}, & \text{with the sign and the sampled ordinate}.
+ \end{cases}
+$$
+One auxiliary bit calculated from the ordinate suffices for the second order. The budget counts rejected calls. [Prime-2 controlled readout](appendix-g-finite-prime-readout-calibration.md#ou-prime-two-window-signed-readout)
+
+For the improved upper bound, choose $s=c_2\pm2h$ with equal probabilities and independently choose a fair $q$. Accept if $1/10\le|\Gamma|b\le3/20$ and $|\sin(\Gamma s)|\ge1/3$. The band has probability of order $b\log(1/b)$ by the zero count with multiplicity, since a fixed band of heights proportional to $1/b$ contains order $b^{-1}\log(1/b)$ ordinates of mass comparable to $b^2$. On that band the two nominal phases differ in absolute value by $8|\Gamma|b\in[4/5,6/5]$. Its distance from $\pi\mathbb Z$ is at least $4/5>2\arcsin(1/3)$, so at least one setting is accepted. Write $p_h\asymp h\log(1/h)$ for the acceptance probability. For an accepted call return $-q\,\operatorname{sgn}(\Gamma)\operatorname{sgn}(\sin(\Gamma s))Z$. Averaging over $q$ cancels $C$. The multiplier of $y$ is $\sin(|\Gamma|b)\operatorname{sgn}(\sin(\Gamma s))\sin(\Gamma(s+\beta))$, which is at least $\sin(1/10)(1/3-3/20)>0$. Signal and reference have the same accepted distribution of $(\Gamma,s)$. The accepted draws therefore satisfy the preceding contrast bound with a constant floor. The geometric waiting time for the next accepted draw has mean $1/p_h$ and is independent of its accepted record conditional on the experiment's offset. The expected raw cost of the stopped reference walk therefore scales by $1/p_h$. Apply the preceding block truncation in raw calls and take the median. [Zero counting and tail bound](appendix-a-native-rh-global-observables.md)
+
+For the bit implementation, choose a further independent fair sign $\xi$ and ask the probe for the bit indicating that the two acceptance conditions hold and $\operatorname{sgn}(\Gamma)\operatorname{sgn}(\sin(\Gamma s))=\xi$. The fair sign halves the acceptance probability and preserves the conditional distribution of $(\Gamma,s)$ on acceptance. Return $-q\xi Z$ on an accepted call. It equals the corrected sign above, and the same proof doubles the raw budget constant.
+
+For the lower bound even with the ordinate, fix $\beta=0$ and use the whole-window hard pair. Its coordinates satisfy $|y_i|\le1/2$ and $|y_1-y_0|=O_{f,L}(\epsilon r^2)$. Since $C\pm B$ are cosines, $|C|+|B|\le1$. Therefore $1-(C+By_i)^2\ge(1-|C|)/2$ and $B^2/(1-C^2)\le\sin^2(\Gamma b)$ when $|C|<1$. At $|C|=1$ the sign laws coincide. The conditional Bernoulli relative entropy is bounded by a constant times $|y_1-y_0|^2\sin^2(\Gamma b)$. The ordinate law is common and $\mathbb E\sin^2(\Gamma b)=O(b\log(1/b))$. Below $1/b$ use $\sin^2(\Gamma b)\le b^2\Gamma^2$ and the cumulative zero count. Above $1/b$ use the Poisson mass tail. Summing conditional information over adaptive calls and testing the target gap $3\epsilon$ gives the second lower order. The same bound holds for the bit, which is computed from the ordinate and controller choices.
+
+When the ordinate is erased, the eight randomized settings give the upper bound with contrast floor proportional to $h$. The leading odd response has slope $J>0$ and the derivative of the smooth remainder is $O(h^3)$ uniformly for small $h$. For the lower bound keep the chosen settings in the transcript and again fix $\beta=0$. In each such setting the mean is $[F_{1/2}(s+b)+F_{1/2}(s-b)]/2+q[F_{1/2}(s+b)-F_{1/2}(s-b)]y/2$. The distributional formula gives a continuous, locally Lipschitz $F_{1/2}$ near $c_2$, so the multiplier of $y$ is $O(h)$. The first positive ordinate obeys $3\pi<c_2\gamma_1<7\pi/2$, hence its positive weight gives $|F_{1/2}(c_2)|<1$. For small $h$ the means on the hard pair stay uniformly away from $\pm1$. The per-call relative entropy is then $O_{f,L}(h^2\epsilon^2r^4)$ even with known settings. The same binary test proves the first lower order. [Local distributional formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Ordinate bounds](appendix-a-transfer-spectrum.md#ou-finite-spectral-ordinate-boxes)
+
+#### One-bit readout with a finite zero cutoff {#ou-zeta-signed-window-ordinate-cutoff}
+
+Each primitive call draws directly from the Poisson law conditioned on $0<|\Gamma|\le H$. Keep the same target, accuracy and shared timing offset as above. Put $U=\min(H,1/(64h))$. For sufficiently large $H$ and small $h>0$, the optimal deterministic call budget with full ordinate access is
+$$
+\Theta_{f,L}\!\left(\frac{r^{-4}\epsilon^{-2}\log(1/\alpha)}{h^2 U\log U}\right).
+$$
+The constants are uniform in $H$ and $h$. The probe attains the same order by returning $Z$ and the acceptance bit $\mathbf 1\{U/2<|\Gamma|\le U,\ \sin(c_2|\Gamma|)\ge1/8\}$. The budget counts every rejected call. At $H=\infty$ this gives the full-law order using acceptance only at heights up to $1/(64h)$.
+
+The frozen classical RH input gives $x^\rho=\sqrt x\,e^{i\gamma\log x}$. The [fixed-base Landau formula in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) at $x=2,4$ gives $\sum_{0<\gamma\le X}e^{ikc_2\gamma}=O(X)$ for $k=1,2$. Subtract at $X=U$ and $U/2$. The band $(U/2,U]$ contains order $U\log U$ positive zero occurrences, counting multiplicity. For a uniform band occurrence $\gamma$ write $V=\sin(c_2\gamma)$. Then $\mathbb E V=O(1/\log U)$ and $\mathbb E V^2=1/2+O(1/\log U)$. For large $U$ we have $\mathbb E V\ge-1/16$ and $\mathbb E V^2\ge3/8$, which give $\mathbb E\max(V,0)\ge(\mathbb E V^2+\mathbb E V)/2\ge5/32$. Because $\max(V,0)\le1$, at least $1/28$ of the band occurrences satisfy $V\ge1/8$. Each signed occurrence in the band has mass comparable to $U^{-2}$, since its original mass has that order and the mass of the conditioning interval is bounded between a fixed positive constant and one. Thus the acceptance probability is $p\asymp(\log U)/U$.
+
+Fix the nominal position $s=c_2-2h$ and choose an independent fair shift sign $q$ on each call. On acceptance,
+$$
+|\Gamma|\,|s+\beta-c_2|\le5/128,\qquad \sin(|\Gamma|(s+\beta))\ge11/128.
+$$
+Also $hU/4<b|\Gamma|\le hU/2\le1/128$. Return $-qZ$ on acceptance. The conditional average over $q$ cancels the intercept and gives $y\sin(|\Gamma|(s+\beta))\sin(b|\Gamma|)$. Consequently the accepted signal and reference have a common contrast bounded below by a fixed positive multiple of $hU$. The acceptance bit is independent of $q$, the input and the offset. Given the preceding accepted records, the next request for an accepted reading has expected raw cost $1/p$. Applying this cost to the stopped reference walk and the preceding block cap gives the factor $(hU)^{-2}/p\asymp(h^2 U\log U)^{-1}$.
+
+For the lower bound, use the whole-window hard pair and fix $\beta=0$. With the full ordinate, the relative entropy per raw call is $O_{f,L}(\epsilon^2r^4\,\mathbb E_H\sin^2(b\Gamma))$, where $\mathbb E_H$ is expectation under the conditioned law. For $H\le1/(64h)$, bound $\sin^2(b\gamma)$ by $b^2\gamma^2$ and sum against the Poisson weights with multiplicity to obtain $O(h^2H\log H)$. For $H>1/(64h)$, divide the full-law bound $O(h\log(1/h))$ by the mass of the conditioning interval to get $O(h^2 U\log U)$. Apply the relative entropy chain rule to the adaptive transcript and test the $3\epsilon$ target gap for the matching lower bound. Data processing transfers the bound to the acceptance bit.
+
+#### Calibration from the same signal state {#ou-zeta-signed-window-adjacent-calibration}
+
+The finite-cutoff budget is also optimal when every call uses the unknown signal state at the selected frequency. Keep the same acceptance bit, timing offset and ordinate law. Use adjacent settings $s_1=c_2-2h$ and $s_2=c_2-h$. Choose the setting index $j$ and shift sign $q$ independently and fairly on each call. At fixed $\Gamma,\beta$, write the conditional mean of $Z$ as $C_j-qD_jy$, where
+$$
+C_j=\cos(\Gamma(s_j+\beta))\cos(\Gamma b),\qquad
+D_j=\sin(\Gamma(s_j+\beta))\sin(\Gamma b).
+$$
+Since $s_2-s_1=2b$, cosine subtraction and sine addition both give
+$$
+C_1-C_2=D_1+D_2
+=2\sin\bigl(\Gamma(s_1+b+\beta)\bigr)\sin(\Gamma b)\cos(\Gamma b).
+$$
+Therefore $Z$ at $s_1$ and $-Z$ at $s_2$ form a sign whose mean after averaging over $j,q$ is $(D_1+D_2)/2$. The sign $-qZ$ has mean $y(D_1+D_2)/2$. Use different fresh calls for these two readings. After accepting, they supply independent calibration and signal signs conditional on the experiment's shared offset. The calibration sign comes from the same unknown state and averaging over $q$ cancels its dependence on $y$.
+
+The acceptance bit depends only on the ordinate. The accepted offset phase for either setting differs from $c_2|\Gamma|$ by at most $5/128$, so both shifted sines at $|\Gamma|$ are at least $11/128$. With $hU/4<b|\Gamma|\le hU/2$, the two sign streams thus have a common positive contrast of order $hU$. The geometric waiting time is independent of the accepted reading and still has mean $1/p$. Apply the stopped reference walk and the same cap on raw calls to obtain the previous budget. The lower bound above covers the larger class of procedures that can also prepare a separate reference. [Budget from two streams with a common contrast](#ou-zeta-signed-window-contrast-cost)
+
+#### Which timing choices must stay private? {#ou-zeta-signed-window-timing-visibility}
+
+Use the frozen classical RH input and the measured sign model above. The hidden offset $\beta\in[-b,b]$ is sampled independently of the fresh zero ordinate. Its law can depend on the query frequency, the past, and either the nominal position $s$ or the shift sign $q$. If the law sees $q$, the signed prime target can be unidentifiable even with the full zero spectrum. If it sees $s$ and $q$ is private, any fixed nonempty finite cutoff can still make the target unidentifiable. Here $r,\epsilon$ are sufficiently small, with thresholds allowed to depend on the fixed cutoff. With the full spectrum and a fresh fair $q$ sampled after the offset, a single nominal position $s=2b$ attains the sharp call order
+$$
+\frac{r^{-4}\epsilon^{-2}\log(1/\alpha)}{b\log(1/b)}
+$$
+uniformly for sufficiently small $b>0$. This order counts calls to the measured-sign probe. In both impossibility statements, reference calls are allowed when the offset law can distinguish the preparation type.
+
+At a retained ordinate $\gamma$, put $a=\cos(b\gamma)$ and $d=\sin(b\gamma)$. Writing $\phi(\gamma)=\mathbb E e^{i\gamma\beta}$ and $y=\widehat K(u)$, the conditional sign mean is
+$$
+\operatorname{Re}\bigl(e^{i\gamma s}\phi(\gamma)(a+iqyd)\bigr).
+$$
+Use the two recovery kernels at the common shift $S=L+1$. Use the uncorrected kernel for input zero and mix it with the corrected kernel for input one, with weight $3\epsilon$ divided by their target separation. The two inputs have moment $r$ and target gap $3\epsilon$. The uncorrected quadratic edge gives $A^2y_0\to(c/2)(S-x)^2$ uniformly for $u=A+x$, $|x|\le L$. Thus $y_0,y_1\asymp r^2$ and $y_0/y_1=1+O(\epsilon)$ uniformly on the query window. [Whole-window lower bound](#ou-zeta-signed-whole-window)
+
+If $q$ is visible, at input $\ell$ take offsets $b$ and $-b$ with probabilities $(1+qy_{1-\ell})/2$ and $(1-qy_{1-\ell})/2$. Both inputs then give the same product $(a+iqy_0d)(a+iqy_1d)$ inside the real part for every real $s,\gamma$.
+
+For visible $s$ and a fixed finite cutoff, use the uniform offset law at input zero. Write $\phi_i^0$ for its moments at the distinct positive retained ordinates $\gamma_i$. At input one prescribe
+$$
+\phi_i=e^{-i\gamma_i s}\bigl(\operatorname{Re}(e^{i\gamma_i s}\phi_i^0)
++i(y_0/y_1)\operatorname{Im}(e^{i\gamma_i s}\phi_i^0)\bigr).
+$$
+These moments give the same conditional means for both $q$ and both signs of the ordinate. Their change from $\phi^0$ is $O(\epsilon)$ uniformly in $s,u$. To realize the change, let $V$ be the vector of the retained cosines and sines of $\beta$, and let $\bar V$ and $G$ be its mean and covariance under the uniform law. A linear combination of the entries of $V$ that is constant on the interval has all coefficients zero, by independence of the distinct exponential frequencies. Therefore $G$ is positive definite. If $\Delta$ lists the prescribed real moment increments, the density $1+(G^{-1}\Delta)^{\mathsf T}(V-\bar V)$ relative to the uniform law has mass one and realizes them. It is positive for sufficiently small $\epsilon$ at each fixed cutoff.
+
+Both constructions leave the two inputs with the same conditional binary law at every observed ordinate. Use a common offset law on reference calls if those calls are available. Iterated conditioning gives identical adaptive transcripts, and the disjoint success intervals give worst-case failure probability at least $1/2$.
+
+If every nominal setting satisfies $|s|\le M$, the error threshold at finite cutoff can be made explicit. Let $m\ge1$ be the number of distinct positive retained ordinates. When the offset law sees $s$ and the shift sign $q$ stays private, every call budget has worst-case failure probability at least $1/2$ for sufficiently small $r$ whenever
+$$
+0<\epsilon\le c_{f,L}[C(1+M/b)]^{-2m}.
+$$
+Here $C$ is absolute, and the smallness requirement on $r$ depends only on the fixed test and window. The zero count $m\lesssim H\log(3+H)$ implies that uniform success probability greater than $1/2$ at error tolerance $\epsilon<c_{f,L}$ requires cutoff height $H$ satisfying
+$$
+\log(c_{f,L}/\epsilon)\lesssim H\log(3+H)\log(2+M/b).
+$$
+
+Let $\nu$ be uniform probability on $[-b,b]$ and $\nu_s$ its image under $\beta\mapsto-2s-\beta$. Put $D=2m+1$, $\tau=b/D$, and $\Omega=\{0,\pm\gamma_1,\ldots,\pm\gamma_m\}$. For $t>b$ write $t=\beta_0+N\tau$, with $N=\lfloor(t+b)/\tau\rfloor$ and $\beta_0\in[-b,-b+\tau)$. Divide $z^N$ by the monic polynomial with roots $e^{i\omega\tau}$ for $\omega\in\Omega$, retaining repetitions if nodes coincide. Write the remainder as $\sum_{j<D}q_{Nj}z^j$. Conjugation symmetry gives real coefficients and the identity
+$$
+e^{i\omega t}=\sum_{j<D}q_{Nj}e^{i\omega(\beta_0+j\tau)}
+\qquad(\omega\in\Omega).
+$$
+The interpolation points lie in $[-b,0)$. For $t<-b$ apply the identity at $-t,-\omega$ and reflect the interpolation points into $(0,b]$. Keep points already in $[-b,b]$ unchanged.
+
+In the Newton expansion of the remainder, the order-$k$ divided difference of $z^N$ equals the sum of all monomials of total degree $N-k$ in the $k+1$ nodes. This follows from the divided-difference recursion and extends to repeated nodes by continuity. There are $\binom Nk$ monomials and every node has modulus one. The degree-$k$ Newton product has coefficient absolute sum at most $2^k$, so
+$$
+\sum_{j<D}|q_{Nj}|\le\sum_{k<D}2^k\binom Nk
+\le D[6e(1+M/b)]^{D-1}.
+$$
+The last bound uses $D\le N\le2D(1+M/b)$ on the extrapolation branches and $\binom Nk\le(eN/k)^k$.
+
+Integrate these signed point replacements against $\nu_s(dt)$. Each extrapolation branch uses at most $2D+2$ source grid cells because the source interval has length $2b$. In each source cell a fixed interpolation index gives a translation or reflection. The image cells corresponding to different indices are disjoint up to endpoints. The resulting measure therefore has a real signed density $w_s$ relative to $\nu$ with
+$$
+\|w_s\|_\infty\le1+(2D+2)D[6e(1+M/b)]^{D-1}.
+$$
+Its moments on $\Omega$ equal those of $\nu_s$, including mass one at zero frequency.
+
+Put $k=y_0/y_1$. At input one use density $(1+k)/2+(1-k)w_s/2$ relative to $\nu$. The ratio bound $|1-k|\le C_{f,L}\epsilon$ and the stated tolerance make this density differ from one by at most $1/2$, and its integral equals one. The reflected moment is $e^{-2i\omega s}\overline{\phi^0(\omega)}$, so the mixture preserves the real part of $e^{i\omega s}\phi^0(\omega)$ and scales the imaginary part by $k$. This matches the binary conditional law at every query, ordinate, and shift sign. The adaptive testing argument above then applies.
+
+##### The sharp radius at a fixed finite spectrum {#ou-zeta-signed-window-fixed-spectrum-radius}
+
+At one fixed query frequency, compare two positive coordinates $0<y_0\le y_1\le1$. Keep the $m$ distinct positive ordinates $\gamma_j$ fixed, retain the ordinate, shift sign $q$, and measurement sign $Z$, and allow all nominal settings in $[-M,M]$ with $M>0$. The offset law still sees $s$ and is chosen before the current shift sign and ordinate. Write $\Delta_b$ for the supremum of $1-y_0/y_1$ for which the two one-call families intersect at every setting. The laws realizing intersection may depend on $s$ and on the input.
+
+Set $N=2m$ and $x_j=\gamma_j^2$. Let $\ell_j$ be the Lagrange basis at the nodes $x_j$ and define
+$$
+F(t)=1-\sum_j\ell_j(0)\cos(\gamma_j t),
+\qquad a=\frac{\prod_j\gamma_j^2}{N!},
+\qquad A=\max_{|s|\le M}|F(2s)|.
+$$
+Then $A>0$ and
+$$
+\lim_{b\downarrow0}\frac{\Delta_b}{b^{2m}}
+=\frac{2^{3-2m}a}{A}.
+$$
+
+For small $b$, the sine and cosine of $b\gamma_j$ are nonzero at every retained ordinate. Comparing the two shift-conditioned means gives equality of the real parts of $e^{is\gamma_j}\phi_i(\gamma_j)$ and scales the input-zero imaginary part by $k=y_0/y_1$ to obtain the input-one imaginary part. Equivalently, the input-one moments must equal those of the mixture of the input-zero law and its image under $t\mapsto-2s-t$, with reflected weight $(1-k)/2$.
+
+The degree-$N$ Taylor polynomial at zero determines every element of the real span of $1,\cos(\gamma_jt),\sin(\gamma_jt)$. For the even coefficients the interpolation nodes are $0,x_1,\ldots,x_m$. For the odd coefficients they are $x_1,\ldots,x_m$ after extracting $\gamma_j$ from the sine coefficients. Both systems are Vandermonde systems. Let $f_r$ have Taylor polynomial $t^r$ for $1\le r\le N$. Interpolation gives $\sum_j\ell_j(0)x_j^d$ equal to one for $d=0$, zero for $1\le d<m$, and $(-1)^{m+1}\prod_j x_j$ for $d=m$, by subtracting $\prod_j(x-x_j)$ from $x^m$. Thus $F(t)=a t^N+O(t^{N+2})$, $f_N=F/a$, and $A>0$.
+
+This same moment bounds any feasible $\lambda=(1-k)/b^N$. Choose a fixed $s_*$ with $0<s_*\le M$ and $F(-2s_*)>0$. Both offset laws have $F$-moment $O(b^N)$. The difference of their $F$-moments is $(1-k)/2$ times the input-zero average of $F(-2s_*-t)-F(t)$, which is bounded below by a positive constant for small $b$. Hence every feasible $\lambda$ stays bounded.
+
+In the rescaled coordinates $\Phi_b(t)=(b^{-r}f_r(t))_{r=1}^N$, the moment hull $K_b=\operatorname{conv}\Phi_b([-b,b])$ converges to the hull $K$ of $(x,x^2,\ldots,x^N)$ for $x\in[-1,1]$. The hull $L_{b,s,\lambda}$ of the mixtures
+$$
+(1-\lambda b^N/2)\Phi_b(bx)+(\lambda b^N/2)\Phi_b(-2s-bx),
+\qquad -1\le x\le1,
+$$
+intersects $K_b$ exactly when the two observation families intersect. The reflected term tends to zero in each coordinate $r<N$ and to $\lambda F(2s)/(2a)$ in the last. The convergence is uniform over $x$, $s$ and bounded $\lambda$ and persists for the hulls in Hausdorff distance.
+
+The difference body $K-K$ meets the last coordinate axis in $[-D,D]e_N$, where $D=2^{2-N}$. For the upper bound, two laws with the same lower moments have their difference of $N$th moments equal to their difference of integrals of $2^{1-N}T_N$, the monic Chebyshev polynomial with uniform norm $2^{1-N}$. Equality follows at the sorted extrema $z_0<\cdots<z_N$ of $T_N$. The weights $w_j=1/\prod_{i\ne j}(z_j-z_i)$ vanish in sums against degrees below $N$ and give one against $z^N$, by leading coefficients in Lagrange interpolation. Their signs agree with $T_N(z_j)$ and their absolute sum is $2^{N-1}$. Normalizing their positive and negative parts gives two laws with the required difference $D$.
+
+The moment body $K$ is full dimensional by the Vandermonde determinant on any $N+1$ distinct points. Its difference body contains a ball about zero and hence, by convexity, balls of a common positive radius about any closed subsegment of $(-D,D)e_N$. When $\lambda<2aD/A$, the limiting bodies $K-K-(\lambda F(2s)/(2a))e_N$ therefore all contain a common ball about zero. Uniform convergence of their support functions implies $0\in K_b-L_{b,s,\lambda}$ for small $b$ and all settings. Conversely, take $s$ attaining $A$ and pass to a limit along any bounded feasible sequence of $\lambda$. Membership of zero in the difference body gives $\lambda A/(2a)\le D$ in the limit. This proves the formula.
+
+##### Recovery from the full spectrum {#ou-zeta-signed-window-full-spectrum-recovery}
+
+For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.
+
+For a fixed $k$, the normalized cosines at $\lambda_{nk}$ perturb the orthonormal half-integer cosine basis of $L^2(0,m)$. In the Taylor expansion of their synthesis operator, the term of degree $j$ has norm at most $(m\delta)^j/j!$ by orthonormality of the corresponding cosine or sine system and $\|x^j\|_\infty=m^j$. The perturbation norm is at most $e^{m\delta}-1$, so the synthesis operator is invertible with a uniform inverse bound. Expand the derivative of $\min(x,1)$ in the perturbed cosines with coefficients $a_{nk}$. Then $\sum_n|a_{nk}|^2\le C_m$ uniformly in $k$. Integration from zero is continuous from $L^2(0,m)$ into $C([0,m])$, so $\sum_n(a_{nk}/\lambda_{nk})\sin(\lambda_{nk}x)=1$ on $[1,3]$, with uniform convergence there.
+
+Given the absolute ordinate, assign an occurrence uniformly among its multiplicities. A selected occurrence $(n,k)$ has probability $p_{nk}$ proportional to $(\gamma_{nk}^2+1/4)^{-1}$. On it use the score
+$$
+-qZ\,\frac{a_{nk}}{M p_{nk}\lambda_{nk}\sin\lambda_{nk}},
+$$
+and use zero on unselected occurrences. Conditional on an occurrence and the current offset, averaging $-qZ$ gives $y\sin(\lambda_{nk}x)\sin\lambda_{nk}$. Thus the mean score is $y$ by averaging the $M$ integrated series. The disjoint occurrence labels and $p_{nk}\lambda_{nk}^2\gtrsim b^2$ give second moment at most $C_m/(Mb^2)$. Averaging over the auxiliary label given $q,Z,\Gamma$ preserves the mean and can only decrease the second moment.
+
+Apply the prime weights above to obtain conditional second moment $O_{f,L}(r^{-4}/[b\log(1/b)])$. Finite score tables have the same bound and can make the conditional bias at most $\epsilon/2$ by uniform convergence. Conditional Chebyshev and block medians give the upper call order even when the offset changes with the history. The earlier per-call divergence bound at offset zero is valid for arbitrary nominal positions, since its trigonometric inequalities are pointwise in $s$. Its factor $\mathbb E\sin^2(b\Gamma)=O(b\log(1/b))$ yields the matching lower order. [Full-ordinate divergence and block estimates](#ou-zeta-signed-window-ordinate-bit)

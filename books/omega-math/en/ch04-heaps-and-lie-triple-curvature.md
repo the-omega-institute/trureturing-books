@@ -2,6 +2,8 @@
 
 > *"What a curved sphere rejects is never algebraic rigor, but the flat obsession with a privileged origin and parallelogram addition; once binary addition yields to origin-free ternary transport, and unsigned overlap yields to the signed spinor cover, curvature and spin cease to be coordinate patches and emerge as the native skeleton of algebra itself."*
 
+How many independent reading directions and how many states does a noncommutative comparison structure satisfying Laws I and II require? Among **all finite nonempty rational models whose operations stay entirely within the carrier**, this chapter gives exact answers: the full Gram matrix has rational rank at least $5$, the carrier has at least $6$ points, and the matching-image readout on the permutation group $S_3$ attains both bounds. The eight symmetries of a square also attain rank $5$, so minimum rank does not select a unique carrier. This comparison turns “minimal” into a mathematical question with explicit quantifiers, attainment, and equality cases; the complete argument is in the [finite closed comparison](#sec-ch04-finite-closed-comparison). Here $S_3$ is the six-element group, distinct from the three-sphere $S^3$ used later.
+
 In Volume I ([Chapter 1](ch01-axiom-omega-and-cic.md) through [Chapter 3](ch03-canonical-ternion-manifold.md)), we built a zero-axiom, infinity-free, transcendental-free arithmetic from bare CIC using homogeneous projective pairs and canonical integer quaternions. Yet the moment one tries to do algebra directly on this curved three-dimensional carrier, two habits inherited from flat linear algebra break down. First, vector addition $\mathbf{a} + \mathbf{b}$ silently presupposes a privileged origin $\mathbf{0}$ and flat tangent superposition: adding two points on the unit sphere immediately pierces the shell. Second, the projective reading on integer quaternions identifies $p$ and $-p$. It therefore loses the $720^\circ$ period of a signed spinor.
 
 This chapter resolves both obstructions and lays the nonlinear rational foundation of Volume II. We abolish origin-dependent flat addition in favor of origin-free heaps and their anchored group decompositions; we pass from first-order commutators to the second-order "relation of relations"—the Lie triple system bracket—locking its three algebraic axioms (antisymmetry, Jacobi/Bianchi, and ternary derivation) and constant unit sectional curvature $K \equiv +1$ via zero-axiom kernel theorems in `OmegaInit` and `OmegaMath` without Christoffel symbols or charts; we establish the exact algebraic separation between projective ray feature rank $10$ and signed primitive Pythagorean spinor (`PythSpinor`) feature rank $5$, certifying the Pythagorean norm closure of the stereographic Cayley lift, the universal quadratic kernel bridge, and the six-beat $720^\circ$ double-cover orbit witness of `g120_spin` as zero-axiom kernel theorems; and we close by anchoring the spinor ray kernel, Hopf projection, and bilateral two-point homogeneity to frozen classical-shadow kernel theorems.
@@ -66,6 +68,218 @@ $$
 The full proof is checked by the Lean kernel.
 :::
 
+### 4.1.1 The Finite Closed Comparison: Class, Question, and Exact Answer {#sec-ch04-finite-closed-comparison}
+
+First fix the comparison class. Let $\mathcal C_{\mathrm{fin}}$ contain **every** finite nonempty set $M$ equipped with total maps $[-,-,-]:M^3\to M$ and $\kappa:M^2\to\mathbb Q$ such that the ternary operation satisfies both cancellation laws and outer associativity in [@def-ch04-origin-free-heap] for all variables. Require the reading to satisfy symmetry, $\kappa(x,y)=1\iff x=y$, nonnegativity, and bilateral transport invariance for all points:
+
+$$
+\kappa([x,u,v],[y,u,v])=\kappa([u,v,x],[u,v,y])=\kappa(x,y).
+$$
+
+Require a pair with reading zero and, for **every** finite sample $x_1,\ldots,x_m$ (including repetitions) and **all** $c_1,\ldots,c_m\in\mathbb Q$, require $\sum_{i,j}c_ic_j\kappa(x_i,x_j)\ge0$. Finally require an actual witness $[x,y,z]\ne[z,y,x]$. This is the finite rational class defined by Laws I and II together with noncommutativity; no minimum from Law III is assumed. Every operation stays in this same $M$, unlike a finite height horizon that expands when an operation leaves it.
+
+Put $n=|M|$, index every point exactly once in $A=(\kappa(x,y))_{x,y\in M}$, and define $r=\operatorname{rank}_{\mathbb Q}A$. Separation gives unit diagonal, and weights $(1,-1)$ give $2-2\kappa(x,y)\ge0$, so all readings lie in $[0,1]$. On a fixed finite carrier the finite reading set has a minimum: if that minimum were $m_0>0$, no reading could be below $m_0/2$. Thus approaching zero arbitrarily closely is equivalent here to attaining zero.
+
+**Finite comparison result (hand derivation, `ARGUED`).** Over the whole class $\mathcal C_{\mathrm{fin}}$, $\min r=5$ and $\min n=6$, with one object attaining $(r,n)=(5,6)$. The common attainer is unique up to an isomorphism preserving both the heap and the reading:
+
+$$
+M=S_3,\qquad [g,h,k]=gh^{-1}k,\qquad
+\kappa_6(g,h)=\frac{\#\operatorname{Fix}(g^{-1}h)}{3}.
+$$
+
+Rank $r=5$ alone is not unique: below we construct and check an eight-point attainer. All new conclusions in this section rest on written arguments. The proof proceeds from the heap–group correspondence to the full Gram quotient algebra, separates the constant direction from the noncommutative directions, and then establishes attainment and the complete six-point readout classification. The rank measures the reading matrix, not physical dimension, coordinate count, or memory bits.
+
+### 4.1.2 From an Arbitrary Heap to a Conjugacy-Invariant Group Reading
+
+The preceding anchored-group proof uses only the identities of Law I, so it also applies to this rational class. Choose any $o\in M$ and set $xy=[x,o,y]$, $e=o$, and $x^{-1}=[o,x,o]$. This gives a group $G$ on the **same** finite set, with $[x,y,z]=xy^{-1}z$. An abelian group allows every outer-slot exchange. Conversely, any noncommuting $x,z$ give $[x,e,z]=xz\ne zx=[z,e,x]$. Thus actual outer-slot noncommutativity is exactly nonabelianness of $G$. In the other direction, the formula $xy^{-1}z$ on any group satisfies both cancellations, and both outer-associativity expressions equal $xy^{-1}zu^{-1}v$.
+
+The two transports are simultaneous right multiplication by $u^{-1}v$ and simultaneous left multiplication by $uv^{-1}$, with multipliers ranging over the whole group. Set $f(g)=\kappa(e,g)$. Left invariance, symmetry, and right invariance give, respectively,
+
+$$
+\kappa(g,h)=f(g^{-1}h),\qquad
+f(g^{-1})=f(g),\qquad f(a^{-1}ga)=f(g).
+$$
+
+The last identity follows directly from $\kappa(e,a^{-1}ga)=\kappa(a,ga)=\kappa(e,g)$. Hence $f(e)=1$, $0\le f(g)<1$ for $g\ne e$, and $f(g)=0$ for at least one $g\ne e$.
+
+Rational positivity of the full matrix already includes every finite-sample test. For a sample with repetitions, combine weights at each point as $b_x=\sum_{i:x_i=x}c_i$; its quadratic form is exactly $b^{\mathsf T}Ab$. The converse takes the full-point sample. This proves a complete converse to the reduction: any finite nonabelian group and rational $f$ satisfying these value conditions, inversion symmetry, conjugacy invariance, zero-reaching, and rational positivity of $A_{g,h}=f(g^{-1}h)$ give an object of $\mathcal C_{\mathrm{fin}}$. Left invariance follows from $(ag)^{-1}(ah)=g^{-1}h$, right invariance from $(ga)^{-1}(ha)=a^{-1}g^{-1}ha$, and arbitrary-sample positivity from combining weights. No group family or representation dimension has been selected.
+
+### 4.1.3 Why Every Finite Noncommutative Object Has Rank at Least Five
+
+For a bound covering the whole class, the arbitrary reading must itself produce a space carrying multiplication. Take the rational group algebra $V=\mathbb Q[G]$, the $n$-dimensional space with group elements as basis and group multiplication extended bilinearly. Define
+
+$$
+\left(\sum_g a_g g\right)^*=\sum_g a_g g^{-1},\qquad
+\tau\left(\sum_g a_g g\right)=\sum_g a_g f(g),\qquad
+B(a,b)=\tau(a^*b).
+$$
+
+The group identity $(gh)^{-1}=h^{-1}g^{-1}$ extends bilinearly to $(ab)^*=b^*a^*$, and taking inverses twice gives $(a^*)^*=a$. Inversion symmetry gives $\tau(a^*)=\tau(a)$. Since $gh$ and $hg$ are conjugate, $f(gh)=f(hg)$, and bilinear expansion gives $\tau(ab)=\tau(ba)$. The identity $\tau(a^*b)=\tau((a^*b)^*)=\tau(b^*a)$ proves symmetry of $B$; its matrix in the group basis is exactly $A$, and it is nonnegative on every rational vector.
+
+Let $N=\{a:B(a,b)=0\text{ for every }b\in V\}$ be its radical. Here $B(a,a)=0$ is equivalent to $a\in N$: if $B(a,b)\ne0$, then
+
+$$
+B(b+ta,b+ta)=B(b,b)+2tB(a,b)
+$$
+
+equals $-1$ at the rational value $t=-(B(b,b)+1)/(2B(a,b))$, a contradiction. Left and right multiplication by any group element preserve $B$ and are invertible, so they preserve $N$. Linear extension makes $N$ a two-sided ideal. Also $B(a^*,a^*)=\tau(aa^*)=\tau(a^*a)=B(a,a)$, so $N^*=N$, and $\tau(a)=B(1,a)$ gives $\tau(N)=0$.
+
+The quotient algebra $E=V/N$ therefore inherits multiplication, the anti-involution, and the trace $\tau$, with
+
+$$
+\dim_{\mathbb Q}E=r,\qquad
+\langle a,b\rangle=\tau(a^*b),\qquad
+\langle a,a\rangle>0\quad(a\ne0).
+$$
+
+The dimension formula is rank–nullity, since $N=\ker A$. The identity survives because $B(1,1)=1$. Distinct group elements also remain distinct: for $g\ne h$, $B(g-h,g-h)=2(1-\kappa(g,h))>0$. Consequently the nonabelian group $G$ embeds faithfully in $E$, making $E$ noncommutative.
+
+Finiteness now supplies an unavoidable constant direction. Set
+
+$$
+p_0=\frac1n\sum_{g\in G}g.
+$$
+
+Left and right multiplication permute all group elements, so $gp_0=p_0g=p_0$, $p_0^*=p_0$, and $p_0^2=p_0$. Nonnegative readings and $f(e)=1$ give $\tau(p_0)=n^{-1}\sum_g f(g)\ge1/n>0$, so its image $p$ in the quotient is nonzero. It is a central self-adjoint idempotent, and $pE=\mathbb Qp$: for $a=\sum_g a_gg$, $pa=(\sum_g a_g)p$. Hence
+
+$$
+E=\mathbb Qp\oplus D,\qquad D=(1-p)E,\qquad
+r=1+\dim_{\mathbb Q}D.
+$$
+
+The intersection is zero, as multiplication by $p$ shows, and cross products vanish. The algebra $D$ has self-adjoint identity $t=1-p$ and retains the anti-involution and positive trace form. If $D$ were commutative, so would $E$ be. Thus $D$ is noncommutative.
+
+**The four-dimensional obstruction.** Any noncommutative unital rational algebra with this positive trace form and anti-involution has dimension at least four. To prove it, decompose the algebra orthogonally into $S=\{a:a^*=a\}$ and $K=\{a:a^*=-a\}$. The components are $(a+a^*)/2$ and $(a-a^*)/2$. For $s\in S,k\in K$, $\tau(sk)=\tau((sk)^*)=-\tau(ks)=-\tau(sk)$, which proves orthogonality. The identity $t$ lies in $S$. If all homogeneous pairs commuted, bilinear expansion would make the whole algebra commutative. Choose homogeneous $a,b$ with $c=ab-ba\ne0$.
+
+- If $a,b\in S$, then $t,a,b$ are independent: a dependence would express one nonscalar element as a combination of the other and the identity, forcing commutation. The nonzero $c\in K$ gives a fourth independent element.
+- If $a,b\in K$, then $a,b$ are independent, $c\in K$, and cyclicity gives $\langle c,a\rangle=-\tau((ab-ba)a)=0$ and $\langle c,b\rangle=-\tau((ab-ba)b)=0$. Positivity puts $c$ outside their span, and $t\in S$ supplies a fourth direction.
+- If $a=h\in S,b=k\in K$, then $c=hk-kh\in S$, $\langle c,t\rangle=\tau(c)=0$, and $\langle c,h\rangle=\tau(hkh-kh^2)=0$. The elements $t,h$ are independent, since a scalar $h$ would commute with $k$. Positivity puts the nonzero $c$ outside their span, and nonzero $k\in K$ supplies the fourth direction. Reversing a mixed pair only changes the commutator's sign.
+
+These exhaust the homogeneous pairs and prove the obstruction. Applied to $D$, it gives $r\ge1+4=5$ for **every** object of $\mathcal C_{\mathrm{fin}}$. Equality $r=5$ requires a one-dimensional constant ideal and a four-dimensional noncommutative algebra with positive trace form; this necessary structure is not a classification of all attaining groups and kernels. The entire lower bound takes place over $\mathbb Q$, with no real completion, spectral classification, or numerical rank. Zero-reaching was not needed for the lower bound, but remains a condition that every attainer must satisfy.
+
+### 4.1.4 A Six-Point Common Attainer and the Cardinality Bound
+
+Take all six permutations in $S_3$, composed from right to left. Let $P_g e_i=e_{g(i)}$ be their rational permutation matrices, so $P_gP_h=P_{gh}$ and $P_g^{\mathsf T}=P_{g^{-1}}$. Define
+
+$$
+\kappa_6(g,h)=\frac13\operatorname{Tr}(P_g^{\mathsf T}P_h)
+=\frac{\#\{i:g(i)=h(i)\}}3.
+$$
+
+This count is symmetric, rational, and nonnegative. It is one exactly when all three images agree, equivalently $g=h$. For distinct points the reading is $1/3$ when the difference is a transposition and zero when it is a 3-cycle; in particular $\kappa_6(e,(123))=0$. Simultaneous left multiplication relabels outputs, and simultaneous right multiplication permutes inputs, so both transports preserve the reading for all slots. Every finite rationally weighted sample satisfies
+
+$$
+\sum_{i,j}c_ic_j\kappa_6(g_i,g_j)
+=\frac13\sum_{a,b=1}^3\left(\sum_i c_i(P_{g_i})_{ab}\right)^2\ge0.
+$$
+
+The group–heap correspondence gives Law I. Actual outer-slot failure is witnessed by $[(12),e,(23)]=(123)\ne(132)=[(23),e,(12)]$. This checks every Law-I/II condition on the entire closed carrier.
+
+The six feature matrices span at most five rational dimensions. Indeed, the sum of the three even-permutation matrices and the sum of the three transposition matrices both equal the all-ones matrix $J$. In the first sum each letter visits every image once; in the second, exactly one transposition fixes each diagonal position and exactly one exchanges each off-diagonal pair. Thus
+
+$$
+P_e+P_{(123)}+P_{(132)}-P_{(12)}-P_{(13)}-P_{(23)}=0.
+$$
+
+The sum of squares also shows that the Gram nullspace is exactly the kernel of the rational map $(a_g)\mapsto\sum_g a_gP_g$. Hence the Gram rank is the feature-span dimension. The all-class lower bound supplies the reverse inequality, so this object has exactly $r=5,n=6$.
+
+The cardinality bound also starts from an arbitrary object. Left cosets of a finite subgroup are either disjoint or equal, and multiplication by a representative is a bijection from the subgroup to its coset. Thus subgroup orders divide group orders. A group of prime order is generated by any nonidentity element, so groups of orders one, two, three, and five are abelian. A group of order four is cyclic if it contains an element of order four. Otherwise every element squares to the identity, and $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$ proves commutativity. There is therefore no nonabelian group with fewer than six points. The heap correspondence gives $n\ge6$, and the six-point construction attains both componentwise bounds.
+
+We can also identify the underlying heap completely when $n=6$. Let $G$ be nonabelian of order six. Element orders divide six, and no element can have order six. If none had order three, every element would be self-inverse and the group would again be abelian. Choose $a$ of order three. The subgroup $H=\{e,a,a^2\}$ has index two. For $s\notin H$, its left and right cosets both equal $G\setminus H$, so $H$ is normal and $s^2\in H$. If conjugation by $s$ fixed $a$, the generators $a,s$ would commute and make the whole group abelian. Thus $sas^{-1}=a^{-1}$. Write $s^2=a^k$. Since $s$ fixes its own square, $a^k=a^{-k}$, forcing $k=0\pmod3$ and $s^2=e$. The six elements have unique forms $a^is^j$, with multiplication
+
+$$
+(a^is^j)(a^ks^\ell)=a^{i+(-1)^jk}s^{j+\ell},
+\qquad i,k\pmod3,\quad j,\ell\pmod2.
+$$
+
+The permutations $a_0=(123),s_0=(12)$ have the same relations and six distinct normal forms. Hence $a^is^j\mapsto a_0^is_0^j$ is a bijective group homomorphism and preserves $xy^{-1}z$. Every six-point object's underlying heap is therefore the heap of $S_3$. Conversely, given an isomorphism $F$ between group heaps, put $b=F(e)$. Setting the middle slot to $e$ shows that $g\mapsto b^{-1}F(g)$ preserves multiplication, so the assertion does not depend on the chosen anchor.
+
+### 4.1.5 All Six-Point Readouts, PSD Boundaries, and the Unique Common Minimum
+
+On $S_3$, the correspondence makes every reading depend on $f(e)=1$, a common value $u$ at the three transpositions, and a common value $v$ at the two 3-cycles. Conjugation relabels the two letters moved by a transposition, and the two 3-cycles are inverses. Necessarily $u,v\in\mathbb Q$ and $0\le u,v<1$; zero-reaching is exactly $u=0$ or $v=0$.
+
+Index the three even permutations first and then the three odd ones. With $J$ the three-by-three all-ones matrix, the full matrix is
+
+$$
+A=\begin{pmatrix}B&uJ\\uJ&B\end{pmatrix},\qquad
+B=(1-v)I_3+vJ.
+$$
+
+On the four-dimensional rational space of vectors summing to zero in each block, $A$ acts by $1-v$. The remaining rational directions $(\mathbf1,\mathbf1)$ and $(\mathbf1,-\mathbf1)$ have eigenvalues $1+2v+3u$ and $1+2v-3u$. These spaces are mutually orthogonal and sum to $\mathbb Q^6$. Every direction has a nonzero rational test vector, proving both necessity and sufficiency: under the stated value conditions, positive semidefiniteness is exactly
+
+$$
+3u\le1+2v.
+$$
+
+This also gives the full rank boundary. Since $1-v>0$ and $1+2v+3u>0$, equality $3u=1+2v$ gives rank five, while strict inequality gives rank six. Together with zero-reaching, the **entire admissible rational parameter set** is
+
+$$
+\{(0,v):0\le v<1,\ v\in\mathbb Q\}
+\ \cup
+\{(u,0):0\le u\le1/3,\ u\in\mathbb Q\}.
+$$
+
+The converse has also been checked: each parameter pair defines an inversion-symmetric, conjugacy-invariant $f$ satisfying the value and zero conditions. The matrix decomposition proves full-point positivity, combining weights gives every sample, and the group correspondence gives all transport laws and noncommutativity. There are no additional omitted conditions.
+
+If the rank is five, then $u=(1+2v)/3\ge1/3>0$, so zero-reaching forces $v=0$ and then $u=1/3$. Conversely, this endpoint is precisely the already constructed $\kappa_6$, of rank five. This proves uniqueness of the common minimum $(r,n)=(5,6)$ up to a heap-and-reading isomorphism. Every other admissible six-point reading has rank six.
+
+The excluded boundary cannot be restored by taking a limit. To see the degeneration explicitly, temporarily drop separation for rational parameters in the closed square $0\le u,v\le1$. The same decomposition gives PSD exactly when $3u\le1+2v$, and the rank is
+
+$$
+1+\mathbf1_{\{1+2v-3u>0\}}+4\mathbf1_{\{v<1\}}.
+$$
+
+At $v=1,0\le u<1$ the rank is two, and at $u=v=1$ it is one. But $v=1$ makes distinct even permutations read one against each other, violating separation immediately. Even $(u,v)=(0,1)$, which still reaches zero, is inadmissible. The edge $u=1,v<1$ violates positivity. Thus five is not a numerical optimum obtained by overlooking a lower-rank boundary.
+
+### 4.1.6 An Eight-Point Attainer and the Boundary Between Model Classes
+
+Take rational matrices
+
+$$
+R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+T=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+G_8=\{R^iT^j:0\le i<4,\ 0\le j<2\}.
+$$
+
+Direct multiplication gives $R^4=I$, $R^2=-I$, $T^2=I$, and $TR=R^{-1}T$. Hence
+
+$$
+(R^iT^j)(R^kT^\ell)=R^{i+(-1)^jk}T^{j+\ell},
+$$
+
+with exponents reduced modulo four and two. Products stay in the set, and the inverse is $R^{-(-1)^ji}T^j$. The matrices are exactly the eight distinct elements $\pm I,\pm R,\pm T,\pm RT$. Matrix associativity supplies the group law, and every element is orthogonal. Since $RT=-TR\ne TR$, the square-symmetry heap $[X,Y,Z]=XY^{-1}Z$ is actually noncommutative.
+
+Define $\kappa_8(X,Y)=1/2+\operatorname{Tr}(X^{\mathsf T}Y)/4$. The difference $X^{\mathsf T}Y\in G_8$ has trace $2$ at $I$, $-2$ at $-I$, and zero at the other six elements. Thus the reading takes exactly $1,0,1/2$, is rational, symmetric, and nonnegative, equals one exactly when $X=Y$, and reaches zero at $(I,-I)$. Orthogonality and cyclicity of trace give
+
+$$
+\operatorname{Tr}((UX)^{\mathsf T}(UY))=\operatorname{Tr}(X^{\mathsf T}Y),\qquad
+\operatorname{Tr}((XV)^{\mathsf T}(YV))=\operatorname{Tr}(X^{\mathsf T}Y),
+$$
+
+so both transports preserve the reading for every parameter choice. Every finite rationally weighted sample satisfies
+
+$$
+\sum_{i,j}c_ic_j\kappa_8(X_i,X_j)
+=\frac12\left(\sum_i c_i\right)^2
++\frac14\sum_{a,b=1}^2\left(\sum_i c_i(X_i)_{ab}\right)^2\ge0.
+$$
+
+The group formula gives all of Law I, and $[R,I,T]=RT\ne TR=[T,I,R]$ gives outer-slot failure, so every condition holds. We can also compute the rank independently and exactly. The features are $(1,X)\in\mathbb Q\oplus M_2(\mathbb Q)$. Adding and subtracting the features of $X,-X$ produces $(2,0)$ and $(0,2X)$. The four matrices $I,R,T,RT$ are independent because
+
+$$
+aI+bR+cT+dRT=
+\begin{pmatrix}a+c&-b+d\\b+d&a-c\end{pmatrix}=0
+\quad\Longrightarrow\quad a=b=c=d=0.
+$$
+
+The features therefore span the entire five-dimensional space. The strictly positive inner product in the sum-of-squares formula makes the Gram kernel exactly the kernel of the feature-sum map, giving $r=5$. There is no bijection between six and eight points, hence no heap isomorphism between these attainers. Minimum rank alone cannot select a unique carrier. No classification of all rank-five groups and readings is needed here.
+
+This finite result must be distinguished from the [model hypotheses in §39.1.2 of The Geometric Intuition of Quantum Computing](https://github.com/the-omega-institute/trureturing-books/blob/7bde7d73335f7835c7cd8569aec0afb5157bab29/books/quantum-geometry/en/ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-24-2). That specified real-valued comparison class additionally requires chain connectedness and reading completeness; the rank-five uniqueness of the full unit-quaternion $S^3$ model uses those hypotheses. A nontrivial finite separated carrier has a positive gap $\delta=\min_{x\ne y}(1-\kappa(x,y))>0$. At $\varepsilon=\delta/2$, consecutive readings greater than $1-\varepsilon$ force consecutive points to be equal. Thus a nontrivial finite carrier is not chain connected. Its reading-Cauchy sequences are eventually constant, so it is reading complete; completeness cannot replace the missing chain-connectedness hypothesis. These finite attainers neither instantiate nor refute that conditional uniqueness result.
+
+The finite average $p_0$ is essential to this lower-bound proof, which does not transfer directly to infinite or continuous carriers or growing horizons. Minimization in Law III over an unspecified model class, and the full unification question, still require their own comparison class and additional conditions. Classical RH is unused in this argument. Native left and right isometries preserve these readings exactly; that fact supplies no universal linear-error law or physical-spacetime interpretation. A finite algebraic carrier also does not itself provide execution of sixty-four native letters, guards, history, scheduling, a physical clock, control, or a readout mechanism.
+
+### 4.1.7 Reflection Powers and Digit Encodings
+
 Encoding a heap in digits gives two ways to compute its fourth point. Take a two-bit word $(u,b)$, with the low bit first, and read it as $W(u,b)=u+2b$. Set $x=z=(1,0)$ and $y=(0,0)$. Bitwise XOR gives $h=x\oplus y\oplus z=(0,0)$. The integer readings give $W(x)+W(z)=2$ and $W(y)+W(h)=0$, which differ modulo $4$. Changing the low-bit weight to $2$ makes the left side $4$, so the same triple now passes. Which changes of weight preserve the outcome for every triple?
 
 Let $u=(u_0,\ldots,u_{m-1})$ be a word of $m\ge 0$ low bits, and let $b$ be the high bit. Fix a switch $f:\{0,1\}^m\to\{0,1\}$ that flips the high bit when $f(u)=1$. For an integer offset $c$ and integers $a_i$, read the word modulo $2^{m+1}$ as
@@ -99,13 +313,15 @@ Fix $m,a,c,f$ as above. For every finite set $S$ of ordered triples of words, th
 By [@thm-ch04-weighted-digit-heap-agreement], both tests give the same answer on each triple in $S$. Filtering $S$ therefore gives the same subset in both cases, with the same cardinality. The full proof is checked by the Lean kernel.
 :::
 
-Look at the geometric force of part 2 of [@thm-ch04-anchored-heap-and-reflection]: the recurrence $x_{n+1} = [x_n, x_{n-1}, x_n]$ uses no coordinates, angles, derivatives, or external origin, yet propagates a single step into an entire equally spaced geodesic orbit $b^0, b^1, b^2, \dots$. On integer quaternions, $[\mathbf{a}, \mathbf{b}, \mathbf{c}] = \mathbf{a}\bar{\mathbf{b}}\mathbf{c}$ involves only integer arithmetic, and multiplicativity of the four-square norm guarantees $\lVert\mathbf{a}\bar{\mathbf{b}}\mathbf{c}\rVert^2 = \lVert\mathbf{a}\rVert^2\lVert\mathbf{b}\rVert^2\lVert\mathbf{c}\rVert^2 \ge 1$, so transport never collapses to zero. Origin-freedom does not mean commutativity: for $\mathbf{i} = (0, 1, 0, 0)$, $\mathbf{j} = (0, 0, 1, 0)$, and $\mathbf{1} = (1, 0, 0, 0)$, we have $[\mathbf{i}, \mathbf{1}, \mathbf{j}] = +\mathbf{k} \neq -\mathbf{k} = [\mathbf{j}, \mathbf{1}, \mathbf{i}]$, preserving non-abelian handedness completely.
+Part 2 of [@thm-ch04-anchored-heap-and-reflection] gives an exact power orbit $b^0,b^1,b^2,\dots$ from the recurrence $x_{n+1}=[x_n,x_{n-1},x_n]$, without coordinates, angles, derivatives, or an external origin. In the unit-quaternion sphere model it also gives equally spaced steps along one great circle. Three levels must be distinguished here. Signed rational unit quaternions satisfy the heap identities strictly under $[a,b,c]=a\bar bc$. The same formula computes projective classes in `ProjTernion`, where cancellation is understood as ray equivalence. Unnormalized nonzero integer representatives only guarantee that the product remains nonzero: integer arithmetic gives $\lVert\mathbf a\bar{\mathbf b}\mathbf c\rVert^2=\lVert\mathbf a\rVert^2\lVert\mathbf b\rVert^2\lVert\mathbf c\rVert^2\ge1$, which does not turn equivalence of representatives into equality.
+
+On the signed unit layer, $\mathbf i=(0,1,0,0)$, $\mathbf j=(0,0,1,0)$, and $\mathbf1=(1,0,0,0)$ give $[\mathbf i,\mathbf1,\mathbf j]=+\mathbf k\ne-\mathbf k=[\mathbf j,\mathbf1,\mathbf i]$. The projective layer identifies these two outputs, so this triple does not witness projective noncommutativity. There take $a=1+\mathbf i,c=1+\mathbf j$ instead: the two integer outputs are $(1,1,1,1)$ and $(1,1,1,-1)$, which are not nonzero scalar multiples and therefore define different projective classes. Origin-freedom and noncommutativity have exact meanings on both layers, with different equality relations.
 
 The power law also tells us when an attitude error grows with the number of reflections. Let $A,B\in\mathrm{SO}(3)$ be the two initial readings and compute every subsequent reflection exactly. For $n\ge1$ the output is $(BA^{-1})^{n-1}B$. If a common frame offset multiplies both initial readings on the left by $H$, the output is multiplied on the left by $H$ just once. Its angular error is independent of $n$. Now take $A=I$ and let $B$ be a rotation through $E$ about a fixed axis. Give the two initial readings angular offsets of $-\delta$ and $+\delta$ about that axis. The signed error at the output is $(2n-1)\delta$, which equals the shortest rotation angle as long as $(2n-1)\delta\le\pi$. Left and right multiplication and inversion preserve rotation distance. Counting the $n$ copies of $B$ and the $n-1$ copies of $A^{-1}$ therefore gives the same upper bound for arbitrary initial errors of at most $\delta$ each. The same recurrence thus preserves a common frame offset and accumulates opposing axial errors. [Axial, transverse, and common-frame errors for rotations](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7273335275)
 
 ## 4.2 From First-Order Commutators to Lie Triple Curvature
 
-Fixing any local base point on the heap exposes its tangent space as the three-dimensional pure imaginary rational space $\operatorname{Im}\mathbb{H}(\mathbb{Q}) \cong \mathbb{Q}^3$. Multiplying two pure imaginary elements $\mathbf{u}, \mathbf{v} \in \mathbb{Q}^3$ fuses their symmetric inner product with their antisymmetric cross product:
+We now specialize to the unit-quaternion model. Its rational tangent directions at the identity form the three-dimensional pure imaginary space $\operatorname{Im}\mathbb{H}(\mathbb{Q})\cong\mathbb Q^3$, transported to any base point by left multiplication. The differential-geometric interpretation uses the real unit-quaternion group's tangent space and its rational directions. An arbitrary heap, especially a finite heap, does not thereby acquire a three-dimensional tangent space. Multiplying two pure imaginary elements $\mathbf{u}, \mathbf{v} \in \mathbb{Q}^3$ fuses their symmetric inner product with their antisymmetric cross product:
 
 $$
 \mathbf{u}\mathbf{v} = -\langle\mathbf{u}, \mathbf{v}\rangle\,\mathbf{1} + \mathbf{u} \times \mathbf{v}.
@@ -229,9 +445,9 @@ $$
 \kappa_{\mathrm{proj}}(p, q) = \operatorname{Tr}\bigl(P(p)\,P(q)\bigr).
 $$
 
-Because the space $\operatorname{Sym}_4(\mathbb{Q})$ of $4 \times 4$ symmetric matrices has $4$ diagonal slots and $\binom{4}{2} = 6$ off-diagonal slots, its dimension is $4 + 6 = 10$, and the trace pairing $\operatorname{Tr}(AB)$ is strictly positive definite ($\operatorname{Tr}(A^2) = \sum_{i,j} A_{ij}^2 > 0$ for every $A \neq 0$). Consequently, every finite projective Gram matrix $G^{\mathrm{proj}}_{ij} = \kappa_{\mathrm{proj}}(p_i, p_j)$ satisfies $\operatorname{rank}(G^{\mathrm{proj}}) \le 10$.
+The rational symmetric-matrix space $\operatorname{Sym}_4(\mathbb{Q})$ has $4$ diagonal slots and $\binom{4}{2}=6$ off-diagonal slots, hence rational dimension $4+6=10$. The trace pairing $\operatorname{Tr}(AB)$ is strictly positive definite: $\operatorname{Tr}(A^2)=\sum_{i,j}A_{ij}^2>0$ for every nonzero symmetric $A$. The Gram quadratic form is the squared norm of the feature sum, so its nullspace equals the kernel of the feature-sum map. Consequently every finite ray family satisfies $\operatorname{rank}_{\mathbb Q}(G^{\mathrm{proj}})\le10$.
 
-This upper bound of $10$ is attained explicitly by ten integer rays: the four coordinate axes $e_1, e_2, e_3, e_4$ and the six pairwise diagonals $e_i + e_j$ ($1 \le i < j \le 4$). In the orthonormal basis $\{E_{ii}\}_{i=1}^4 \cup \bigl\{\frac{E_{ij}+E_{ji}}{\sqrt{2}}\bigr\}_{1 \le i < j \le 4}$ of $\operatorname{Sym}_4(\mathbb{Q})$, the first four projectors are $E_{11}, E_{22}, E_{33}, E_{44}$, while the remaining six take the form
+This bound is attained explicitly by ten integer rays: the four coordinate axes $e_1,e_2,e_3,e_4$ and the six pairwise diagonals $e_i+e_j$ ($1\le i<j\le4$). To simplify the determinant calculation, temporarily use the real space $\operatorname{Sym}_4(\mathbb R)$ with orthonormal basis $\{E_{ii}\}_{i=1}^4\cup\{(E_{ij}+E_{ji})/\sqrt2\}_{i<j}$. This basis, containing $\sqrt2$, is not a rational basis; the projectors $P(p)$ themselves remain rational. The first four projectors are $E_{11},E_{22},E_{33},E_{44}$, while the remaining six take the form
 
 $$
 P(e_i + e_j) = \frac{1}{2}E_{ii} + \frac{1}{2}E_{jj} + \frac{1}{\sqrt{2}}\cdot\frac{E_{ij} + E_{ji}}{\sqrt{2}}.
@@ -242,6 +458,8 @@ Collecting these ten coordinate columns forms the block upper-triangular matrix 
 $$
 \det G^{\mathrm{proj}}_{10} = (\det M)^2 = \left(\frac{1}{8}\right)^2 = \frac{1}{64} > 0.
 $$
+
+The matrix $G^{\mathrm{proj}}_{10}$ is still rational. Any rational matrix has the same rank over $\mathbb Q$ and $\mathbb R$, because rank is the size of a largest nonzero minor, and a rational determinant is zero over one field exactly when it is zero over the other. Thus the real orthonormal-basis calculation proves rational rank ten as well. Independence can also be checked directly in the rational basis $E_{ii},E_{ij}+E_{ji}$.
 
 Appending an eleventh ray $p_{11} = (1, 1, 1, 1)$ satisfies the exact rational linear relation $P(p_{11}) = \frac{1}{2}\sum_{1 \le i < j \le 4} P(e_i + e_j) - \frac{1}{2}\sum_{i=1}^4 P(e_i)$, forcing $\det G^{\mathrm{proj}}_{11} = 0$. The projective ray kernel therefore has exact feature rank $10$.
 

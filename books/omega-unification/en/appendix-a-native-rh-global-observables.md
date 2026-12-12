@@ -1,0 +1,636 @@
+# Global RH spectral realizations and observations
+
+Do the complete signed RH reading $F=K/M$ (with $M=K(0)>0$) and the squared reading $h=F^2$ differ under the global necessary tests for finite native orbits?
+Their spectral measures differ, and their generated discrete additive groups may differ, but the two tests over all real additive maps are separately equivalent: corresponding small-lag lower limits are exactly doubled, and the first absolute moments are finite or infinite together.
+The key is to match every map on the two actual frequency groups before comparing the convolution spectra.
+We first prove the general finite-orbit constraint, then give this full comparison and its zero-frequency consequences, and finally distinguish observations at finite gate vertices from continuous traversal of native arcs and its costs.
+RH, the complete spectral expansion, the zero count and the cusp expansion are existing mathematical inputs; the comparison here is an `ARGUED` written derivation.
+
+## Global pure-point constraints for finite native orbits
+
+`ARGUED` Use the original signed gates $Q\mapsto lQ\bar r$. Their factors lie in the group of 24 Hurwitz units, so every sample started from one quaternion remains in a finite orbit under the bilateral group. The initial quaternion may vary with the sample. In a global law, let $Q(t)$ denote the random unit quaternion at each $t\in\mathbb R$, and suppose its signed Gram kernel is stationary and pure point:
+$$
+\mathbb E\langle Q(s),Q(t)\rangle
+=\int e^{i(t-s)\gamma}\,d\mu(\gamma),\qquad
+\mu=\sum_{\gamma\in\Sigma}m_\gamma\,\delta_\gamma,\quad
+m_\gamma>0,\quad \sum_\gamma m_\gamma=1.
+$$
+Here $\Sigma$ is a countable symmetric set and the masses are symmetric. For the complete RH kernel, the signed frequencies and masses come from `ActualKernelGlobalStrictPositivity.actual_cosine_hasSum` after grouping equal ordinates and dividing by $M=K(0)$. Write $\Lambda=\operatorname{span}_{\mathbb Z}\Sigma$.
+
+### A necessary condition for every additive map on the frequencies
+
+For any homomorphism $a:\Lambda\to\mathbb R$ whose restriction to $\Sigma$ is nonzero, a finite-orbit realization as above requires
+$$
+\liminf_{u\downarrow0}\frac{1}{u}
+\sum_{\gamma\in\Sigma}m_\gamma[1-\cos(u a(\gamma))]>0.
+$$
+In particular
+$$
+\sum_{\gamma\in\Sigma}m_\gamma|a(\gamma)|=\infty .
+$$
+
+To prove the condition, complexify the $L^2$ space of random quaternion coordinates. The map $e_t(\gamma)=e^{it\gamma}\mapsto Q(t)$ extends to an isometry from $L^2(\mu)$ to the closed complex span of the observed random vectors, by the Gram identity. The exponentials are total in $L^2(\mu)$, since a vector orthogonal to all of them yields a finite complex measure with identically zero Fourier transform. Take $F_\gamma$ to be the image of the indicator of $\{\gamma\}$. These vectors are mutually orthogonal, $\|F_\gamma\|_2^2=m_\gamma$, $F_{-\gamma}=\overline{F_\gamma}$, and $Q(t)=\sum_\gamma e^{it\gamma}F_\gamma$ in $L^2$.
+
+The time characters $\gamma\mapsto e^{it\gamma}$ are dense in the compact character group $\widehat\Lambda$ of the discrete group $\Lambda$. Indeed a proper closed subgroup of a compact abelian group has a nontrivial annihilator, whereas a frequency $\lambda\in\Lambda$ with $e^{it\lambda}=1$ for every real $t$ must equal zero. Countability makes $\widehat\Lambda$ metrizable. Define
+$$
+Q_a(t)=\sum_{\gamma\in\Sigma}e^{it a(\gamma)}F_\gamma.
+$$
+For each fixed $t$ the phase is a character of $\Lambda$. Approximating it by time characters gives $L^2$ convergence of the corresponding original $Q(t_j)$ to $Q_a(t)$, by orthogonality and dominated convergence. An almost surely convergent subsequence places $Q_a(t)$ in the same finite sample orbit as $Q(0)$, because that orbit is closed. This holds simultaneously on any prescribed countable set of times.
+
+Let $\Delta_a(u)=\sum_\gamma m_\gamma[1-\cos(u a(\gamma))]$. Orthogonality gives $\mathbb E\|Q_a(t+u)-Q_a(t)\|^2=2\Delta_a(u)$, independently of $t$, and gives $L^2$ continuity of $Q_a$. Let $d$ be the minimum separation between distinct states in the finite sample orbit. It is a positive random variable, with the convention $d=+\infty$ for a singleton. It is measurable by taking finitely many pairwise distances and excluding the zero distances. If $u_j\downarrow0$ and $\Delta_a(u_j)/u_j\to0$, fix $T>0$ and set $n_j=\lfloor T/u_j\rfloor$. On $\{d\ge\epsilon\}$, a change between $Q_a(0)$ and $Q_a(n_j u_j)$ entails an adjacent change of size at least $\epsilon$ somewhere along that partition. A union bound and the second moment of the adjacent differences give probability at most $2n_j\Delta_a(u_j)/\epsilon^2$. It tends to zero. By $L^2$ continuity at $T$, $Q_a(T)=Q_a(0)$ almost surely on $\{d\ge\epsilon\}$. Letting $\epsilon\downarrow0$ gives equality almost surely. For a nonzero $a$ on $\Sigma$, take $T>0$ such that some supported $T a(\gamma)$ lies outside $2\pi\mathbb Z$. Then $\mathbb E\|Q_a(T)-Q_a(0)\|^2=2\Delta_a(T)>0$, a contradiction. The first-moment claim follows by dominated convergence since $(1-\cos(ub))/u\le |b|$ and the quotient tends to zero for each real $b$.
+
+This proof uses the finite orbit condition and the exact global two-point identity. It only requires the prescribed processes $Q(t)$ at deterministic times. The underlying rephased families may use different time grids and no path regularity of those families is assumed.
+
+### Comparing the additive tests for the original and squared spectra
+
+We now instantiate the general spectrum above. Let $I$ index every signed nontrivial zero occurrence, retaining analytic multiplicity.
+The existing RH spectral input supplies real nonzero ordinates $\gamma_k$ and
+
+$$
+\begin{aligned}
+w_k&=(1/4+\gamma_k^2)^{-1},\qquad p_k=w_k/M,\\
+M&=\sum_{k\in I}w_k\in(0,\infty),\\
+\mu&=\sum_{k\in I}p_k\delta_{\gamma_k}
+=\sum_{\gamma\in\Sigma}m_\gamma\delta_\gamma,\\
+m_\gamma&=\sum_{\gamma_k=\gamma}p_k,\\
+F(t)&=K(t)/M=\int e^{it\gamma}\,d\mu(\gamma).
+\end{aligned}
+$$
+
+Here $\Sigma$ always means the set of positive-mass atoms, without taking a topological closure; $\mu$ is symmetric, has total mass one, and has $\mu(\{0\})=0$.
+If a signed ordinate has multiplicity $r_\gamma$, then $m_\gamma=r_\gamma/[M(1/4+\gamma^2)]$.
+The conjugate-pair mass per positive ordinate occurrence remains $a_\gamma/M=2/[M(1/4+\gamma^2)]$, as used below.
+These definitions leave $K$, the weights, $M$ and the entire real time domain unchanged.
+
+The squared reading has precisely the spectral probability $\mu_2=\mu*\mu$. Explicitly,
+
+$$
+\begin{aligned}
+\Sigma_2&=\Sigma+\Sigma,\qquad
+\mu_2=\sum_{\lambda\in\Sigma_2}n_\lambda\delta_\lambda,\\
+n_\lambda&=\sum_{\substack{\gamma,\eta\in\Sigma\\\gamma+\eta=\lambda}}m_\gamma m_\eta\\
+&=\frac{1}{M^2}\sum_{\substack{k,l\in I\\\gamma_k+\gamma_l=\lambda}}w_kw_l,\\
+\int e^{it\lambda}\,d\mu_2(\lambda)&=F(t)^2=h(t).
+\end{aligned}
+$$
+
+The original series converges uniformly and absolutely by $\sum_kp_k=1$, and the product series is controlled by $\sum_{k,l}p_kp_l=1$, so multiplication and regrouping by equal frequency sums are valid.
+Tonelli gives $\sum_\lambda n_\lambda=1$; every pair of supported atoms contributes positive mass, making the atomic set exactly $\Sigma_2$.
+Negating both frequencies also gives $n_{-\lambda}=n_\lambda$, so the squared spectrum is symmetric.
+The formula includes all ordered occurrence pairs: multiplicities $r_\gamma,r_\eta$ give $r_\gamma r_\eta$ cross terms, and pairing one ordinate with itself gives $r_\gamma^2$ terms.
+Different ordinate pairs with the same sum also contribute in full. There is no deletion, cancellation or renormalization.
+
+In particular, the squared spectrum has zero-frequency mass
+
+$$
+\begin{aligned}
+\kappa&=\mu_2(\{0\})=\sum_{\gamma\in\Sigma}m_\gamma^2
+=\frac12\sum_{\gamma>0}\beta_\gamma^2,\\
+\beta_\gamma&=2m_\gamma,\qquad \sum_{\gamma>0}\beta_\gamma=1.
+\end{aligned}
+$$
+
+Thus $0<\kappa\le1/2$, with $\kappa=1/2$ exactly when the original spectrum consists of one conjugate frequency pair.
+Indeed $1-\sum\beta_\gamma^2=\sum_{\gamma\ne\eta>0}\beta_\gamma\beta_\eta$, whose terms are nonnegative.
+The given cumulative zero count is unbounded, whereas bounded heights contain finitely many occurrences and each analytic multiplicity is finite. The actual complete spectrum therefore has infinitely many distinct positive ordinates, yielding $0<\kappa<1/2$.
+This is a statement about spectral mass. The zero atom remains in the probability $\mu_2$ of total mass one.
+
+Next consider the actual discrete groups
+
+$$
+\Lambda=\operatorname{span}_{\mathbb Z}\Sigma,\qquad
+\Lambda_2=\operatorname{span}_{\mathbb Z}\Sigma_2.
+$$
+
+Both are treated as discrete algebraic groups. Even if they are dense in the usual real topology, the maps below need not be continuous in that topology.
+Fix $\gamma_*\in\Sigma$. Symmetry and
+$\gamma+\eta=(\gamma-\gamma_*)+(\eta-\gamma_*)+2\gamma_*$ give
+
+$$
+\Lambda_2=\operatorname{span}_{\mathbb Z}
+\bigl(\{\gamma-\gamma_*:\gamma\in\Sigma\}\cup\{2\gamma_*\}\bigr),
+\qquad 2\Lambda\subseteq\Lambda_2\subseteq\Lambda.
+$$
+
+Hence $\Lambda/\Lambda_2$ is generated by the common coset of every supported frequency, and that coset has order at most two.
+More explicitly, $\Lambda_2$ consists exactly of elements admitting an expression $\sum_j z_j\gamma_j$ with even coefficient sum: pair sums have even total, and the converse follows by expressing such a combination in the displayed differences and $2\gamma_*$.
+It follows that $\Lambda_2=\Lambda$ exactly when there is a finite integer relation $\sum_jz_j\gamma_j=0$ with odd $\sum_jz_j$.
+An odd relation kills the only possible order-two coset; conversely, expressing $\gamma_*$ as an integer combination of pair sums and moving terms gives an odd relation.
+When no such relation exists, coefficient sum modulo two defines a well-defined surjection $\varepsilon:\Lambda\to\mathbb Z/2\mathbb Z$ whose kernel is exactly $\Lambda_2$, so the index is two.
+We do not select either case for the actual zeta ordinates.
+
+Although the groups may differ, all real additive maps have a canonical correspondence:
+
+$$
+\begin{aligned}
+\operatorname{Hom}(\Lambda,\mathbb R)&\longrightarrow
+\operatorname{Hom}(\Lambda_2,\mathbb R),\\
+a&\longmapsto b=a|_{\Lambda_2},\\
+a(\lambda)&=\tfrac12 b(2\lambda)\qquad (\lambda\in\Lambda).
+\end{aligned}
+$$
+
+The last line gives the inverse. It is defined by $2\Lambda\subseteq\Lambda_2$, is additive, and recovers $b$ on $\Lambda_2$ because $b(2\lambda)=2b(\lambda)$ there.
+Every extension must satisfy $2a(\lambda)=b(2\lambda)$, proving uniqueness.
+If $a(\gamma)\ne0$, then $2\gamma\in\Sigma_2$ and $b(2\gamma)=2a(\gamma)\ne0$; if $a$ vanishes on $\Sigma$, it vanishes on all of $\Lambda$.
+This bijection therefore matches exactly the maps that are nonzero on the support, as required by each test.
+The groups also have the same rational span $V$. Clearing finitely many denominators writes every $v\in V$ as $v=\lambda/n$ for $\lambda\in\Lambda$ and a positive integer $n$.
+Every map extends uniquely to a rational-linear map on $V$ by assigning $a(\lambda)/n$, with independence of representation verified by cross-multiplication.
+Prescribed ordinate values $\gamma\mapsto x_\gamma$ define an allowed map exactly when they preserve every actual integer relation.
+For the converse, set $a(\sum_jz_j\gamma_j)=\sum_jz_jx_{\gamma_j}$. The difference of two representations is a relation, so this value is well-defined and additive.
+Multiplicity increases mass, not the freedom to assign values independently.
+The correspondence uses unique division by two in the real additive group; it does not identify the groups themselves.
+
+Fix corresponding $a,b$ and write $\xi_a=a_*\mu$ for the image measure. It is a symmetric probability, retaining all image collisions, including atoms mapped to zero.
+Since $b(\gamma+\eta)=a(\gamma)+a(\eta)$, the same nonnegative double sum proves $b_*\mu_2=\xi_a*\xi_a$.
+Its atoms and zero-frequency mass are explicitly
+
+$$
+\xi_a(\{x\})=\sum_{a(\gamma)=x}m_\gamma,\qquad
+(b_*\mu_2)(\{0\})=\sum_{x\in a(\Sigma)}\xi_a(\{x\})^2.
+$$
+
+The second identity groups all ordered pairs with $a(\gamma)+a(\eta)=0$ and uses $\xi_a(\{-x\})=\xi_a(\{x\})$. It includes frequencies that were not opposite before the map but have opposite images.
+Define
+
+$$
+\begin{aligned}
+\varphi_a(u)&=\sum_\gamma m_\gamma\cos(u a(\gamma)),\\
+\Delta_a(u)&=1-\varphi_a(u),\\
+\Delta^{(2)}_b(u)&=\sum_\lambda n_\lambda[1-\cos(u b(\lambda))]\\
+&=1-\varphi_a(u)^2\\
+&=(1+\varphi_a(u))\Delta_a(u)
+=2\Delta_a(u)-\Delta_a(u)^2.
+\end{aligned}
+$$
+
+Symmetry makes $\varphi_a$ real with $|\varphi_a|\le1$.
+Each $a(\gamma)$ is a finite real number, so dominated convergence and total mass one give $\varphi_a(u)\to1$, without requiring a finite first moment or topological continuity of $a$.
+For any $0<\epsilon<2$, all sufficiently small positive $u$ satisfy
+
+$$
+(2-\epsilon)\frac{\Delta_a(u)}u
+\le\frac{\Delta^{(2)}_b(u)}u
+\le(2+\epsilon)\frac{\Delta_a(u)}u.
+$$
+
+All quotients are nonnegative. Taking lower limits and then $\epsilon\downarrow0$ gives
+
+$$
+\liminf_{u\downarrow0}\frac{\Delta^{(2)}_b(u)}u
+=2\liminf_{u\downarrow0}\frac{\Delta_a(u)}u
+\quad\text{in }[0,+\infty].
+$$
+
+If the original lower limit is zero, the upper bound forces zero; for a finite positive value, the two bounds give twice that value; for infinity, the lower bound forces infinity.
+The conclusion holds for each matched map, without interchanging the universal map quantifier and the limit.
+
+The first absolute moments require a separate comparison. Write
+
+$$
+J_a=\sum_\gamma m_\gamma|a(\gamma)|,\qquad
+J^{(2)}_b=\sum_\lambda n_\lambda|b(\lambda)|.
+$$
+
+Let $X,Y$ be the coordinates under the product measure $\xi_a\times\xi_a$. Tonelli gives $J^{(2)}_b=\mathbb E|X+Y|$, and symmetry gives $\mathbb E|X+Y|=\mathbb E|X-Y|$.
+The pointwise identity $(|x+y|+|x-y|)/2=\max(|x|,|y|)$ follows in two cases: if $|x|\ge|y|$, the numerator sums to $2|x|$; otherwise interchange $x,y$.
+It follows that
+
+$$
+J^{(2)}_b=\mathbb E\max(|X|,|Y|),\qquad
+J_a\le J^{(2)}_b\le2J_a.
+$$
+
+These nonnegative integral identities and inequalities allow infinite values. The product measure is an integral representation of convolution, not an independence assumption on zero phases or a native process construction.
+They immediately imply $J_a<\infty\iff J^{(2)}_b<\infty$ and $J_a=\infty\iff J^{(2)}_b=\infty$.
+
+If $J_a=0$, positivity of the masses forces $a$ to vanish on the support, and both moments are zero.
+If $0<J_a<\infty$, then $J^{(2)}_b=J_a$ exactly when $|a(\gamma)|$ is the same constant $c>0$ at every supported atom.
+Indeed the difference is $\mathbb E(|Y|-|X|)_+$. If it vanishes, each positive-mass ordered pair has its magnitudes ordered in that direction; reversing the pair forces equality. The converse follows directly from the maximum formula for constant magnitude.
+
+Still in the finite-moment case, $2J_a-J^{(2)}_b=\mathbb E\min(|X|,|Y|)$. A positive-mass diagonal pair with $a(\gamma)\ne0$ makes this strictly positive.
+Thus a nonzero map satisfies $J_a\le J^{(2)}_b<2J_a$, and the finite upper equality occurs only for the zero map.
+In the nonzero constant-magnitude case, $\xi_a=(\delta_c+\delta_{-c})/2$, so $\varphi_a(u)=\cos(cu)$ and both deficits divided by $u$ tend to zero.
+
+If $J_a=\infty$, both moments are infinite; no subtraction or strict comparison of them is made.
+
+Let $\mathcal P(\theta)$ mean that the spectral probability $\theta$ passes the positive-lower-limit test for every real additive map nonzero on its support, and let $\mathcal A(\theta)$ mean that all such maps have divergent first absolute moment.
+Each test uses the discrete group generated by its own spectrum. The map bijection gives the separate equivalences
+
+$$
+\mathcal P(\mu)\iff\mathcal P(\mu_2),\qquad
+\mathcal A(\mu)\iff\mathcal A(\mu_2).
+$$
+
+Use restriction from the original spectrum to the square, and unique extension in the other direction. The factor-two formula transfers positive lower limits, and the two-sided moment bounds transfer divergence.
+Failure witnesses also match in both directions: failure of the lower-limit test is precisely an eligible map with lower limit zero, and failure of the moment test is precisely an eligible map with finite moment.
+For either spectrum, a finite moment gives convergence of the deficit divided by $u$ to zero, by $0\le(1-\cos(ux))/u\le|x|$, pointwise convergence to zero, and dominated convergence.
+Hence $\mathcal P$ implies $\mathcal A$; no converse from divergent moment to positive lower limit is asserted here.
+The zero map is excluded on both sides and has identically zero deficits and moments. If a general spectrum degenerates to $\delta_0$, both groups are zero and both universal tests are vacuous; the actual RH spectrum is not this case.
+
+For the actual data, the complete spectral input supplies each hypothesis: nonempty countable symmetric support, positive masses and normalization. The comparison therefore needs neither simple zeros nor an independence assumption.
+Put $U=M-K$. Ordinary scalings $a(\lambda)=c\lambda$, $c\ne0$, do pass the positive-lower-limit test. The given cusp and evenness yield
+
+$$
+\frac{\Delta_a(u)}u
+=\frac{U(|c|u)}{Mu}
+=\frac{|c|}{2M}\log(1/u)+O_c(1)\longrightarrow\infty.
+$$
+
+The corresponding squared-spectrum lower limit is also infinite, and both moments diverge.
+The test over all abstract maps still requires a decision: does there exist a nonzero assignment $\gamma\mapsto x_\gamma$ preserving every relation $\sum_jz_j\gamma_j=0\Rightarrow\sum_jz_jx_{\gamma_j}=0$, but with weighted-deficit lower limit zero or with $\sum_\gamma m_\gamma|x_\gamma|$ finite?
+No such actual witness, or proof of its absence, is given here. Ordinary scalings do not replace this universal question. Existence of an actual odd relation is likewise undecided, but does not affect the proved correspondence.
+
+Reusing the finite-orbit constraint above, an exact global signed Gram realization of either reading in that model would force its spectrum to pass both tests, and hence force the other spectrum to pass them too.
+Any valid failure witness excludes both readings within that finite-orbit class. Passing the tests provides neither native realization, a positive ladder decomposition, nor a classification of all global obstructions.
+The hypothesis places each sample in one finite orbit of the original bilateral Hurwitz gate group.
+Local finiteness of acute steps on an arbitrary $S^3$ path does not supply this global finite-orbit condition. The continuous arc-interior observations below use a different observation class.
+
+Write $\widehat\theta(t)=\int e^{it\lambda}\,d\theta(\lambda)$. Both spectra give real positive semidefinite Gram kernels. For finitely many real coefficients $c_j$ and real times $t_j$,
+
+$$
+\sum_{i,j}c_ic_j\widehat\theta(t_i-t_j)
+=\int\left|\sum_jc_je^{it_j\lambda}\right|^2d\theta(\lambda)\ge0,
+\qquad \theta\in\{\mu,\mu_2\}.
+$$
+
+The exchanges are bounded by $(\sum_j|c_j|)^2$. This Gram positivity differs from pointwise scalar nonnegativity; $h\ge0$ follows separately from squaring.
+The cusp gives $0<F(t)<1$ for sufficiently small positive lags, so $F,h$ are continuous nonconstant real functions. The intermediate value theorem puts a nondegenerate interval in each range, so neither is a rational-valued reading on the whole real time domain.
+Allowing rational coefficients in Gram tests changes none of this and establishes no rank statement over the rationals.
+The time heap remains $[s,t,u]=s-t+u=u-t+s$, so squaring the reading leaves its outer-slot commutativity unchanged.
+These spectral comparisons supply no native controls, physical zero modes, full Law III or physical unification claim.
+
+### Obstructions and the stationary observable factor
+
+A finite-support spectrum with any nonzero frequency is impossible, by taking $a(\lambda)=\lambda$. More generally, if a supported positive $\gamma_0$ lies outside the rational span of the remaining positive frequencies, there is a rational-linear map on their span together with $\gamma_0$ sending $\gamma_0$ to $1$ and vanishing on the others. Its restriction to $\Lambda$ gives a finite first moment and contradicts the condition. In particular, rational independence of the positive support would exclude a nonconstant full realization. The stronger first-moment test also rules out frequency maps that remain active on infinitely many ordinates whenever their weighted first moment is finite. Its application to the full zeta spectrum depends on the actual additive relations among ordinates.
+
+For a stationary process, the factor generated by all observations is a pure-point factor of the time-shift action. To verify this, regard the coordinate eigencomponents $F_\gamma$ as eigenfunctions of the complexified shift on the observable $L^2$ space. The coordinate observables lie in the closed span of eigenfunctions of frequencies in $\Lambda$. That span contains every bounded product of its bounded elements. Indeed truncate eigenfunctions by invariant functions of their absolute values to obtain bounded eigenfunctions. Approximate one factor at a time in $L^2$ by finite sums of bounded eigenfunctions, and use that products add the frequencies. Bounded coordinate polynomials of finitely many observations are dense in the path-generated $L^2$ space, since finite coordinate distributions have compact support. Thus any scalar cylinder observable has pure-point spectrum supported on $\Lambda$. Its autocorrelation is Bohr almost periodic. Eigenfrequencies of products of components belong to sums of the original frequencies, furnishing the constraints for higher-order observations.
+
+There is also an orbitwise consequence when the target has no zero atom. The averages $T^{-1}\int_0^T Q(t)\,dt$ tend to zero in $L^2$ by the frequency expansion and dominated convergence. Each such average belongs almost surely to the convex hull of the finite sample orbit, by taking $L^2$ limits of convex combinations at deterministic times. Passing to an almost surely convergent subsequence shows that this orbit has zero in its convex hull.
+
+The squared spectrum requires a different zero-frequency conclusion. For a hypothetical finite-orbit realization with target $\theta\in\{\mu,\mu_2\}$, let $Z_\lambda$ denote its orthogonal frequency components, with $\|Z_\lambda\|_{L^2}^2=\theta(\{\lambda\})$; put $Z_0=0$ if there is no zero atom.
+For the original spectrum these are the $F_\gamma$ above. The Gram identity supplies $L^2$ continuity, so the time average exists as an $L^2$ Bochner integral and
+
+$$
+\frac1T\int_0^TQ(t)\,dt
+=Z_0+\sum_{\lambda\ne0}
+\frac{e^{iT\lambda}-1}{iT\lambda}Z_\lambda
+\longrightarrow Z_0\quad\text{in }L^2.
+$$
+
+The nonzero-frequency multipliers have modulus at most one and tend to zero term by term, so orthogonality and total mass one prove the limit.
+For each fixed $T$, Riemann convex combinations at deterministic times approximate the integral in $L^2$. An almost surely convergent subsequence and closedness of the finite sample orbit's convex hull put that average in the hull almost surely.
+Now take positive integer $T$ and a further almost surely convergent subsequence to obtain $Z_0\in\operatorname{conv}O$ almost surely, where $O$ is the sample orbit of that realization.
+The argument uses only countably many deterministic times and needs no sample-path integrability or continuity.
+For the original spectrum, $\mathbb E\|Z_0\|^2=0$ recovers $0\in\operatorname{conv}O$.
+For the square it gives $\mathbb E\|Z_0\|^2=\kappa$, rather than the pointwise identity $\|Z_0\|^2=\kappa$; it also does not exclude zero from the hull.
+These are conclusions about the respective hypothetical realizations, not one common constructed orbit. The zero mass contributes nothing to an additive deficit or moment because maps send zero to zero, but it still determines this expected squared norm and cannot be removed and renormalized away.
+
+### Independent shifted grids cannot give the full kernel on the line
+
+The shifted independent-label grids realize the kernel on a short span. For a global stationary mixture of those grids with positive finite widths, the conditional correlation is $\|\bar q\|^2+(1-\|\bar q\|^2)(1-|t|/a)_+$, where $a$ is the width and $\bar q$ is the conditional label mean. Each conditional correlation has a limit as $|t|\to\infty$. Bounded convergence gives a limit for any probability mixture, including constant paths. The normalized complete RH kernel is nonconstant by its cusp and Bohr almost periodic by uniform absolute convergence of its cosine series. Any Bohr almost periodic function having a limit at positive infinity is constant. For each fixed time use arbitrarily large almost periods with error tending to zero and evaluate at the translated times. This excludes a global extension by the independent-label grid mixture independent of ordinate relations.
+
+### Exact global harmonic examples and a sufficient spectral condition
+
+Fix $\omega>0$. On a period circle take six successive constant scalar-zero unit normals with numerators
+$$
+(i+j),\quad(i+k),\quad(-j+k),\quad(-i-j),\quad(-i-k),\quad(j-k),
+$$
+each divided by $\sqrt2$. They form a regular hexagon. The six original gate addresses around it are $(1,910,462,1,910,462)$. Each edge has positive overlap $1/2$ and remains at zero scalar height throughout its minor arc. Advance the phase at rate $\omega/(2\pi)$ in turns per time unit and choose the initial phase uniformly. The resulting stationary process has a finite number of gates in every bounded interval.
+
+Let $C_r=\sum_{j=0}^5q_j e^{-2\pi i r j/6}/6$ be the finite Fourier coefficients of the six labels. The recurrence $q_{j+2}-q_{j+1}+q_j=0$ confines their support to $r\equiv\pm1\bmod6$. Parseval and the reality of the labels give $\|C_1\|^2=\|C_{-1}\|^2=1/2$. For the periodic step function, integrating cell by cell multiplies $C_n$ by $6(1-e^{-2\pi in/6})/(2\pi in)$ for $n\ne0$. Thus the combined mass at the conjugate pair $\pm n\omega$ is exactly
+$$
+\frac{9}{\pi^2 n^2}\qquad(n\ge1,\ n\equiv\pm1\bmod6),
+$$
+and all other masses vanish. In particular the zero atom vanishes. Taking just the opposite endpoints $q_0$ and $-q_0$ gives another example. Alternate them on half-periods and execute the three-letter macro $(1,910,462)$ or its inverse at each flip. The usual two constant arc integrations of the binary square wave give the combined mass $8/(\pi^2 n^2)$ at odd $n\ge1$, zero elsewhere.
+
+A probability mixture of these periodic laws over fundamental frequencies gives exactly the corresponding mixture of their spectral measures. A constant process can supply any added zero-frequency mass. Hence a target symmetric probability measure admitting such a positive ladder decomposition is globally realizable in this native model. Every ladder used with positive mixture mass must contribute only to its support. The construction gives a sufficient criterion and concrete arithmetic spectra. For the complete RH spectrum the necessary additive condition and this sufficient ladder condition remain separate tests.
+
+## Exact global RH Gram data from a continuously traversed native circle
+
+`ARGUED` Let $K$ be the complete corrected RH kernel, $M=K(0)>0$, and $U=M-K$. For positive ordinates counted with analytic multiplicity, write $a_\gamma=2/(\gamma^2+1/4)$. The complete cosine expansion gives $K(x)=\sum_{\gamma>0}a_\gamma\cos(\gamma x)$ and $\sum_{\gamma>0}a_\gamma=M$.
+
+The six scalar-zero native normals have numerators
+$$
+i+j,\qquad i+k,\qquad -j+k,\qquad -i-j,\qquad -i-k,\qquad j-k
+$$
+and denominator $\sqrt2$. Index them cyclically as $q_0,\ldots,q_5$. Their original gate addresses are $(1,910,462,1,910,462)$. We have $\langle q_0,q_1\rangle=1/2$ and $q_{j+2}=q_{j+1}-q_j$. Set $u=q_0$ and $v=(2q_1-q_0)/\sqrt3$. These are orthonormal pure imaginary quaternions, and
+$$
+q_j=u\cos(j\pi/3)+v\sin(j\pi/3).
+$$
+Consequently the six prescribed minor arcs are the six successive sectors of the great circle $q(\theta)=u\cos\theta+v\sin\theta$. Each sector has normal angle $\pi/3$, scalar height zero throughout, and actual length $\rho_0\pi/3$, where $\rho_0=1/\sqrt2-1/2$. The symbolic gate and arc replay checks all six endpoint transitions and the circle parametrization.
+
+Draw an ordinate $\Gamma$ once per sample with masses $a_\gamma/M$. Independently draw $\Phi$ uniformly modulo $2\pi$. At every real station time use the continuous normal
+$$
+Q(t)=q(\Phi+\Gamma t).
+$$
+For each sample the normal follows the prescribed arcs in order and has constant actual speed $\rho_0\Gamma$. A bounded station interval meets finitely many sectors. The uniform phase remains uniform conditional on $\Gamma$ when time is shifted, proving stationarity of the path law. Orthonormality gives $\langle Q(s),Q(t)\rangle=\cos(\Gamma(t-s))$, so
+$$
+\mathbb E\langle Q(s),Q(t)\rangle=K(t-s)/M
+\qquad(s,t\in\mathbb R).
+$$
+This identity gives a real Hilbert isometry between the closed span of the complete spectral translation vectors and the closed span of the corresponding $Q(t)$ in $L^2$. The trajectory includes observations inside the gate arcs. The six gate vertices specify the sectors and the observation space contains the full circle.
+
+Every constant-speed circle law that realizes this exact global Gram kernel has the same absolute angular speed law. Indeed its cosine transform determines the finite symmetric measure obtained by equally splitting each positive angular speed between the two signs, with any speed-zero mass retained at zero. Fourier uniqueness then determines the original law on $[0,\infty)$. The first moment argument below gives infinite expected actual length on every span $H>0$ for an exact law.
+
+## Least expected length in the constant-speed circle class
+
+For a probability law $\nu$ on angular speeds in $[0,\infty)$, let $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$ and $m_1(\nu)=\int\gamma\,d\nu(\gamma)$. With uniform initial phase this law uses the same six sectors at the sampled constant speed. Zero speed gives a constant path. The expected actual length on the fixed span $H>0$ is $H\rho_0m_1(\nu)$. Define $\mathcal L_H(\delta)$ to be its infimum over laws satisfying $\sup_{0\le x\le H}|C_\nu(x)-K(x)/M|\le\delta$. As $\delta\downarrow0$, writing $D=\log(1/\delta)$, one has
+$$
+\mathcal L_H(\delta)
+=\frac{H\rho_0}{2\pi M}\bigl(D+\log D\bigr)^2+O_H(D).
+$$
+In particular the leading coefficient of $\log^2(1/\delta)$ is $H\rho_0/(2\pi M)$.
+
+For the lower bound, nonnegative integration gives
+$$
+\int_0^\infty\frac{1-\cos y}{y^2}\,dy
+=\int_0^\infty t\left(\int_0^\infty e^{-ty}(1-\cos y)\,dy\right)dt
+=\int_0^\infty\frac{dt}{1+t^2}=\frac{\pi}{2}.
+$$
+Tonelli's theorem and scaling therefore give the identity, including infinite values,
+$$
+m_1(\nu)=\frac{2}{\pi}\int_0^\infty\frac{1-C_\nu(x)}{x^2}\,dx.
+$$
+Fix $h_0\in(0,\min(H,1/2)]$. For small positive $\delta$ set $b=\delta/D<h_0$. On $[b,h_0]$ the error bound gives $1-C_\nu(x)\ge U(x)/M-\delta$. Use $U(x)=\frac x2\log(1/x)-c_0x+O(x^2)$ to get
+$$
+m_1(\nu)\ge \frac{\log^2(1/b)}{2\pi M}
+-O_H(\log(1/b))-\frac{2\delta}{\pi b}.
+$$
+Here $\log(1/b)=D+\log D$ and $\delta/b=D$. The bound is uniform in the admissible law. At $\delta=0$, integration over $[b,h_0]$ and then $b\downarrow0$ proves that the first moment is infinite.
+
+For the upper bound, let $N_+(T)$ count the positive ordinates up to $T$ with multiplicity. The pinned cumulative Riemann–von Mangoldt estimate gives
+$$
+N_+(T)=B(T)+O(\log^2T),\qquad
+B(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right).
+$$
+Since $N_+(T)=O(T\log T)$, Stieltjes partial summation with $w(t)=2/(t^2+1/4)$ gives
+$$
+R_T=\sum_{\gamma>T}a_\gamma=O(\log T/T).
+$$
+Indeed $w(t)N_+(t)\to0$ and $\int_T^\infty |w'(t)|N_+(t)\,dt=O(\log T/T)$. With $f(t)=2t/(t^2+1/4)$ the same summation gives
+$$
+\sum_{\gamma\le T}\gamma a_\gamma
+=\frac{\log^2T}{2\pi}+O(\log T).
+$$
+For this formula, integrate $f(t)B'(t)$ from a fixed positive lower endpoint. We have $f(t)=2/t+O(t^{-3})$ and $B'(t)=\log(t/(2\pi))/(2\pi)$. The cumulative remainder contributes a bounded quantity because $f(T)O(\log^2T)=O(\log^2T/T)$ and $\int^\infty |f'(t)|\log^2t\,dt<\infty$. This calculation accounts for all analytic occurrences through $N_+$.
+
+Retain each target mass with $\gamma\le T$ and put the omitted probability $R_T/M$ at zero speed. The new cosine transform exceeds the target by a nonnegative quantity bounded by $2R_T/M$ for every real argument. Choose $T=A D/\delta$ with a sufficiently large fixed $A$. This meets the required tolerance. Its first moment is
+$$
+\frac{1}{M}\sum_{\gamma\le T}\gamma a_\gamma
+=\frac{(D+\log D)^2}{2\pi M}+O(D),
+$$
+because $\log T=D+\log D+\log A$. Multiplying the matching first moment bounds by $H\rho_0$ proves the stated infimum asymptotic. The lower estimate uses only lags in $[0,H]$, and the same upper law approximates uniformly on the whole real line.
+
+## Comparing costs with all stationary forward-circle laws {#sec-rh-stationary-class-comparison}
+
+`ARGUED` A constant-speed law draws one speed per sample.
+Allowing a sample to dwell, vary its speed and keep winding forward on the same circle can reduce the least cost.
+Keep the complete $F=K/M$, actual radius $\rho_0$, original real station time, six forward sectors and uniform error on the whole $[0,H]$.
+Let $V_H(\delta)$ be the infimum of expected actual length over all real-shift-stationary Borel laws on continuous circle paths
+with locally absolutely continuous nondecreasing real lifts and finite samplewise compact-span travel.
+Arbitrary latent dependence, unbounded nonnegative variable speeds and infinite means are allowed.
+Actual length counts every full turn and cannot be replaced by a spectral first moment for this full class.
+
+[Stationary forward-circle approximation and actual cost](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-periodic)
+proves that every finite-mean law admits finite stationary periodic piecewise linear lift mixtures
+whose correlations converge uniformly on the same $[0,H]$ and whose mean actual rates converge in both directions.
+For every fixed $H>0$ and $\delta>0$, finite-cost strict feasibility and convex slack equate
+the closed and strict infima over the full and finite periodic classes.
+The [signed lag-measure dual](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-dual)
+attains its maximum at positive tolerance, without implying a primal minimizer or a finitely supported multiplier.
+
+On the [nonempty range guaranteed by the actual derivatives](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-horizon),
+$0<H\le H_{\rm grid}$, let $\alpha\in(\pi/2,\pi)$ satisfy $\tan(\alpha/2)=\alpha$
+and put $\kappa_{\rm circ}=(1-\cos\alpha)/\alpha$. Then
+
+$$
+V_H(\delta)=\frac{H\rho_0}{2M\kappa_{\rm circ}}D+o_H(D),\qquad
+\frac{D V_H(\delta)}{\mathcal L_H(\delta)}\longrightarrow\frac\pi{\kappa_{\rm circ}}.
+$$
+
+Here $D=\log(1/\delta)$ and $\kappa_{\rm circ}$ is the geometric loss constant,
+distinct from the squared spectral mass $\kappa$ above.
+The [complete upper-bound proof](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-sharp)
+uses finite rotating blocks, a logarithmic taper and a nonnegative residual density,
+with positive transition duration in every competing law.
+The [binary benchmark](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-binary) retains its own exact cost expansion.
+The value remainder here is $o_H(D)$.
+A logarithmic upper bound and optimal coefficient at arbitrary $H$, small-positive-tolerance minimizers and uniqueness,
+a bounded value remainder or second term, and the inner dual atom extremum remain unresolved.
+At zero tolerance the full class is exactly feasible but every feasible law has infinite expected actual length;
+the constant-path zero-cost threshold and strict boundary are proved in the [tolerance analysis](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-slack).
+[Gaussian model mixtures, fixed thresholds and forward grids](appendix-a-native-rh-gaussian-mixtures.md)
+gives finite-window error floors, actual path costs and a necessary coarse-width population for that construction subclass, while retaining the full-class problem at arbitrary horizons.
+The following speed-cap and proper-time results retain their respective constant-speed scope.
+
+## A sharp speed order for constant-speed native circles
+
+`ARGUED` On the six-sector native circle let $\nu$ be a probability law for the constant angular speed chosen per sample, with uniform initial phase. Its expected Gram kernel is $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$. Fix $H>0$ and let $T_H(\delta)$ be the infimum of caps $T$ for which some $\nu$ supported on $[0,T]$ gives $\sup_{|x|\le H}|C_\nu(x)-K(x)/M|\le\delta$. The corresponding actual speed cap is $\rho_0 T_H(\delta)$, where $\rho_0=1/\sqrt2-1/2$. Then
+$$
+\frac{\log(4/3)}{2\pi M}\le
+\liminf_{\delta\downarrow0}\frac{\delta T_H(\delta)}{\log(1/\delta)}
+\le
+\limsup_{\delta\downarrow0}\frac{\delta T_H(\delta)}{\log(1/\delta)}
+\le\frac{2}{\pi M}.
+$$
+
+Set $f(y)=(1-|y-2|)_++(1-|y+2|)_+$. This test vanishes on $[-1,1]$ and is supported on $[-3,-1]\cup[1,3]$. Its inverse under the convention $\widehat\psi(y)=\int_{\mathbb R}e^{-ixy}\psi(x)\,dx$ is
+$$
+\psi(x)=\frac{2\cos(2x)(1-\cos x)}{\pi x^2},
+$$
+with the continuous value at zero. This follows by convolving two indicators of $[-1/2,1/2]$ and translating the resulting tent to $\pm2$. Both transforms are integrable. The cosine loss integral gives $\|\psi\|_1\le2$. For $\psi_T(x)=T\psi(Tx)$ the same norm bound holds, and the pointwise estimate $|\psi(x)|\le4/(\pi x^2)$ gives
+$$
+\int_{|x|>H}|\psi_T(x)|\,dx\le\frac8{\pi TH}.
+$$
+The symmetric extension of an admissible law $\nu$ gives zero mass when tested against $f(\gamma/T)$. Let $\mu$ be the symmetric probability measure of the normalized RH kernel, with pair mass $2/[M(\gamma^2+1/4)]$ per positive ordinate occurrence. Fourier inversion, Fubini, the approximation on $[-H,H]$, and the bound of two on the absolute difference of the kernels everywhere give
+$$
+\int f(\gamma/T)\,d\mu(\gamma)
+\le 2\delta+\frac{16}{\pi TH}.
+$$
+
+The pinned cumulative count of positive ordinates, with multiplicity, has main term $B(u)=u(\log(u/(2\pi))-1)/(2\pi)$ and residual $O(\log^2u)$. On $[T,3T]$ the test weight $2f(u/T)/(u^2+1/4)$ is continuous, is zero at both endpoints, and has piecewise derivative $O(T^{-3})$. Stieltjes integration by parts of the residual gives $O(\log^2T/T^2)$. Integration against $B'(u)\,du$ gives
+$$
+\int f(\gamma/T)\,d\mu(\gamma)
+=\frac{\log T}{\pi M T}
+\int_1^3\frac{f(y)}{y^2}\,dy+O(T^{-1})
+=\frac{\log(4/3)}{\pi M}\frac{\log T}{T}+O(T^{-1}).
+$$
+If admissible $T$ stayed bounded along $\delta\downarrow0$, then $1-C_\nu(x)\le T^2x^2/2$ would contradict $1-K(x)/M\sim x\log(1/x)/(2M)$ at a sufficiently small fixed $x\in(0,H]$. Thus $T$ tends to infinity and
+$$
+2\delta T\ge\frac{\log(4/3)}{\pi M}\log T-O_H(1).
+$$
+This first bounds $\delta T$ away from zero, then gives $\log T\ge\log(1/\delta)+O(1)$. Applying these inequalities to caps approaching the infimum yields the lower coefficient.
+
+For the upper coefficient, partial summation gives $R_T=\sum_{\gamma>T}2/(\gamma^2+1/4)\sim\log T/(\pi T)$. One can integrate the weight against $B'(u)\,du$ on $(T,\infty)$ and bound the residual by $O(\log^2T/T^2)$. Move the omitted probability $R_T/M$ to angular speed zero. The new Gram kernel has discrepancy at most $2R_T/M$ for all real lags. For any fixed $A>2/(\pi M)$, the cap $T=A\log(1/\delta)/\delta$ therefore meets tolerance $\delta$ at sufficiently small $\delta$. This supplies the upper coefficient.
+
+## Proper-time RH correlation and its bounded coordinate spectrum
+
+`ARGUED` Use the established ultrastatic metric $-c^2dt^2+g_B$ with $c>0$. On the six-sector native circle the actual arclength element is $\rho_0|d\theta|$. Draw $\Gamma$ with the complete RH positive ordinate law and draw an independent uniform phase $\Phi$. Assign the phase $\theta(\tau)=\Phi+\Gamma\tau$ to the sample's proper time $\tau$, and synchronize $\tau=0$ and $t=0$ on each sample.
+
+The metric identity $c^2d\tau^2=c^2dt^2-\rho_0^2d\theta^2$ gives the unique future-directed time relation
+$$
+t=\tau\sqrt{1+(\rho_0\Gamma/c)^2}.
+$$
+Let $B=c/\rho_0$. The coordinate angular speed is
+$$
+\Omega=\frac{\Gamma}{\sqrt{1+(\Gamma/B)^2}}\in(0,B).
+$$
+Thus the trajectory traverses the same native arcs and is timelike for every finite $\Gamma$. Its path law is stationary in either clock separately, since shifting that clock translates a conditionally uniform phase. In proper time the expected Gram kernel is exactly $K(x)/M$. In coordinate time it is $\mathbb E\cos(x\Omega)$, the cosine transform of the pushforward of the same ordinate law by the speed map.
+
+The coordinate law is supported on a bounded interval and its cosine transform has an entire extension. Its loss at small lag is
+$$
+1-\mathbb E\cos(x\Omega)=\tfrac12\mathbb E(\Omega^2)x^2+O(B^4x^4).
+$$
+The proper-time loss is $1-K(x)/M\sim x\log(1/x)/(2M)$ for $x\downarrow0$. It therefore exceeds the coordinate-time loss for all sufficiently small positive $x$. The expected coordinate-time arclength on a span $H$ is $H\rho_0\mathbb E\Omega<cH$, whereas the expected proper-time arclength on any positive span is infinite by the divergent first moment of $\Gamma$.
+
+There is no atom at $B$. For $0<\epsilon<B$, invert the speed map to obtain the exact mass in the open endpoint layer
+$$
+\mathbb P(\Omega>B-\epsilon)=\frac1M\sum_{\gamma>T_\epsilon}a_\gamma,\qquad
+T_\epsilon=\frac{B-\epsilon}{\sqrt{1-(1-\epsilon/B)^2}} .
+$$
+Here $T_\epsilon\sim B^{3/2}/\sqrt{2\epsilon}$. The positive ordinate tail $R_T\sim\log T/(\pi T)$ therefore gives
+$$
+\mathbb P(\Omega>B-\epsilon)
+\sim\frac{\sqrt{\epsilon}\log(1/\epsilon)}{\sqrt2\,\pi M B^{3/2}}
+\qquad(\epsilon\downarrow0).
+$$
+The law is still pure point. Its positive frequencies accumulate at $B$ with the stated mass asymptotic.
+
+### Uniform margin below the light speed and mean elapsed time
+
+A uniform coordinate speed cap $\beta c$ with $0<\beta<1$ is equivalent to the proper angular speed cap $T=B\beta/\sqrt{1-\beta^2}$. Thus the supremum of feasible margins $1-\beta$ at proper-time Gram tolerance $\delta$ on a fixed span $H$ is
+$$
+1-\frac{T_H(\delta)}{\sqrt{B^2+T_H(\delta)^2}}
+=\Theta_H\!\left(\left[\frac{\delta}{\log(1/\delta)}\right]^2\right).
+$$
+This follows from the two-sided angular cap estimate and the expansion of the left side as $B^2/(2T_H(\delta)^2)$ when $T_H(\delta)\to\infty$.
+
+For a fixed proper duration $H$, the sample's coordinate time elapsed is $H\sqrt{1+(\Gamma/B)^2}$. Its difference from $H\Gamma/B$ lies in $[0,H]$. The least mean coordinate time elapsed over proper-time Gram approximations on that span therefore has the same asymptotic as the mean arclength infimum divided by $c$, up to an additive term bounded by $H$. With $D=\log(1/\delta)$ it is
+$$
+\frac{H}{2\pi MB}(D+\log D)^2+O_H(D).
+$$
+The exact proper-time RH law requires infinite mean coordinate time elapsed on every positive proper duration.
+
+## Local synchronization of the proper and coordinate clocks
+
+`ARGUED` On the signed native circle, use the same random initial phase and the same positive RH ordinate $\Gamma$ for both clock readings. The law of $\Gamma$ has mass $a_\gamma/M$ per positive ordinate occurrence, where $a_\gamma=2/(\gamma^2+1/4)$ and $M=K(0)$. Let $B=c/\rho_0$ and $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$ as in the ultrastatic proper-time model. The expected cross-clock overlap is
+$$
+S(\tau,t)=\mathbb E\cos(\Gamma\tau-\Omega t).
+$$
+Write $m_2=\mathbb E\Omega^2>0$ and $L=\log(1/\tau)$. For any fixed $r>0$, and all sufficiently small $\tau>0$, there is a unique maximizer $t_*(\tau)$ of $S(\tau,\cdot)$ on $[-r,r]$. It is positive and interior, with
+$$
+t_*(\tau)=\frac{B}{2\pi M m_2}\,\tau L^2+O(\tau L).
+$$
+The improvement over reading at $t=0$ and the remaining loss are
+$$
+\begin{aligned}
+S(\tau,t_*)-S(\tau,0)
+&=\frac{B^2}{8\pi^2 M^2m_2}\,\tau^2 L^4+O(\tau^2 L^3),\\
+1-S(\tau,t_*)
+&=\frac{U(\tau)}{M}
+-\frac{B^2}{8\pi^2 M^2m_2}\,\tau^2 L^4+O(\tau^2 L^3)
+\sim\frac{\tau L}{2M},
+\end{aligned}
+$$
+where $U=M-K$. The positive optimizer is also the unique maximizer on $[0,r]$.
+
+### The initial coordinate derivative
+
+Since $0<\Omega<B$, all coordinate-time derivatives can be taken under the expectation. In particular
+$$
+A(\tau)=\partial_t S(\tau,0)=\mathbb E[\Omega\sin(\Gamma\tau)].
+$$
+Set $X=1/\tau$. The positive-ordinate count with multiplicity gives $N_+(X)=O(X\log X)$. The weighted partial summation estimates for the native circle are
+$$
+\mathbb P(\Gamma>X)=O(\log X/X),\qquad
+\mathbb E[\Gamma\,\mathbf1_{\Gamma\le X}]
+=\frac{\log^2 X}{2\pi M}+O(\log X).
+$$
+For the truncated third moment, $\gamma^3a_\gamma\le2\gamma$ gives $\mathbb E[\Gamma^3\mathbf1_{\Gamma\le X}]=O(X^2\log X)$. Thus omitting $\Gamma>X$ costs $O(\tau L)$ in $A(\tau)$, and replacing $\sin(\Gamma\tau)$ by $\Gamma\tau$ on $\Gamma\le X$ costs $O(\tau^3 X^2\log X)=O(\tau L)$. Since $B-\Omega=O_B(\Gamma^{-2})$ at infinity, the function $\Gamma(B-\Omega)$ is bounded and replacing $\Omega$ by $B$ in the truncated first moment costs $O(\tau)$. Combining these estimates gives
+$$
+A(\tau)=\frac{B}{2\pi M}\tau L^2+O(\tau L)>0
+$$
+for sufficiently small $\tau>0$.
+
+### Uniform coordinate curvature and optimal overlap
+
+Put $D(\tau,t)=-\partial_t^2 S(\tau,t)=\mathbb E[\Omega^2\cos(\Gamma\tau-\Omega t)]$. For real $a,b$ the circle chord triangle inequality gives
+$$
+1-\cos(a-b)\le 2(1-\cos a)+2(1-\cos b).
+$$
+Since $\mathbb E[1-\cos(\Gamma\tau)]=U(\tau)/M$ and $\Omega^4\le B^2\Omega^2$, we obtain the uniform bound
+$$
+0\le m_2-D(\tau,t)\le 2B^2U(\tau)/M+B^2m_2t^2.
+$$
+On any fixed $[-r_0,r_0]$ with $0<r_0\le1/(2B)$, the curvature satisfies $m_2/2\le D(\tau,t)\le m_2$ for sufficiently small $\tau$. The first derivative decreases strictly across this interval. It is positive at zero, and
+$$
+\partial_t S(\tau,r_0)=A(\tau)-\int_0^{r_0}D(\tau,u)\,du<0
+$$
+for sufficiently small $\tau$. There is therefore exactly one critical point in this interval and it is the maximizer. The identity $A(\tau)=\int_0^{t_*}D(\tau,u)\,du$ first gives $A(\tau)/m_2\le t_*\le 2A(\tau)/m_2$. On that range, $U(\tau)/M=O(\tau L)$ and $t_*^2=O(\tau^2L^4)=o(\tau L)$, so $D(\tau,u)=m_2+O(\tau L)$ uniformly for $0\le u\le t_*$. Consequently
+$$
+t_*=\frac{A(\tau)}{m_2}\bigl(1+O(\tau L)\bigr),\qquad
+S(\tau,t_*)-S(\tau,0)
+=\int_0^{t_*}uD(\tau,u)\,du
+=\frac{A(\tau)^2}{2m_2}\bigl(1+O(\tau L)\bigr).
+$$
+Substitution of the first derivative asymptotic proves the formulas. The identity $S(\tau,0)=K(\tau)/M$ gives the remaining loss. More explicitly, the pinned cusp with linear coefficient $c_0$ gives
+$$
+1-S(\tau,t_*)=\frac{\tau L}{2M}-\frac{c_0\tau}{M}
+-\frac{B^2}{8\pi^2 M^2m_2}\tau^2L^4+O(\tau^2L^3).
+$$
+
+To see uniqueness on any fixed $[-r,r]$, take $r_0=\min(r,1/(2B))$. For each fixed $t\ne0$, $S(0,t)<1$. Equality would require all distinct compressed ordinates to lie in $(2\pi/t)\mathbb Z$, even though they form an infinite bounded set. Thus $S(0,t)$ stays uniformly below one on the compact set $r_0\le |t|\le r$. Also $\sup_t|S(\tau,t)-S(0,t)|\le(\mathbb E|e^{i\Gamma\tau}-1|^2)^{1/2}=\sqrt{2U(\tau)/M}$. Since $S(\tau,0)\to1$, any maximizer on $[-r,r]$ lies in the interval of strict concavity for sufficiently small $\tau$.
+
+### Lower-order synchronization coefficients
+
+`ARGUED` Use $A(\tau)=\partial_t S(\tau,0)$, $m_2=\mathbb E\Omega^2$, $L=\log(1/\tau)$, and $d=\log(2\pi)$. The positive-ordinate count $N_+$ includes analytic multiplicities. The cumulative Riemann–von Mangoldt bound gives
+$$
+N_+(u)=\frac{u}{2\pi}(\log u-d-1)+O(\log^2 u).
+$$
+Put $n(u)=(\log u-d)/(2\pi)$ and $g_B(u)=2u\Omega(u)/(u^2+1/4)$, where $\Omega(u)=u/\sqrt{1+(u/B)^2}$. The finite part
+$$
+C_B=\lim_{T\to\infty}\left[
+\sum_{0<\gamma\le T}g_B(\gamma)-\frac{B}{2\pi}(\log T)^2
++\frac{Bd}{\pi}\log T\right]
+$$
+exists with error $O_B(\log^2 T/T)$. Indeed $g_B(u)=2B/u+O_B(u^{-3})$ and $g'_B(u)=O_B(u^{-2})$. For $u\ge1$, the count residual $E(u)=N_+(u)-u(\log u-d-1)/(2\pi)$ is $O(\log^2(2u))$. Integration by parts on $(T,R]$ shows that the tail of $\int g_B\,dE$ is bounded by $|g_B(T)E(T)|+\int_T^\infty |g'_B(u)E(u)|\,du=O_B(\log^2 T/T)$. The other residual $(g_B(u)-2B/u)n(u)$ is absolutely integrable at infinity. The reference primitive is the integral of $(2B/u)n(u)$ from $1$ to $T$, and all occurrences at or below $1$ contribute directly to $C_B$.
+
+Let $F_B(u)$ be the cumulative residual after subtracting $(2B/u)n(u)\,du$ on $[1,\infty)$ from the measure with atom weights $g_B(\gamma)$. Thus $F_B(0)=0$ and $F_B(u)-C_B=O_B(\log^2(2u)/u)$ for $u\ge1$. For $k(v)=\sin v/v$, with $k(0)=1$, integration by parts gives
+$$
+\int_0^\infty k(\tau u)\,dF_B(u)
+=C_B-\int_0^\infty (F_B(u)-C_B)\tau k'(\tau u)\,du
+=C_B+O_B(\tau L^2).
+$$
+The upper boundary vanishes since $F_B$ is bounded and $k$ decays. Using $|k'(v)|=O(v)$ for $v\le1$ and $|k'(v)|\le2/v$ for $v\ge1$, the three ranges $[0,1]$, $[1,1/\tau]$, and $[1/\tau,\infty)$ contribute respectively $O_B(\tau^2)$, $O_B(\tau L^2)$, and $O_B(\tau L^2)$ to the absolutely convergent derivative integral.
+
+The reference term in $MA(\tau)/\tau$ is
+$$
+\frac B\pi\int_\tau^\infty \frac{\sin x}{x^2}(\log x+L-d)\,dx .
+$$
+For $0<s<1$, integration by parts and the Laplace-regularized cosine integral give
+$$
+\int_0^\infty x^{s-2}\sin x\,dx=\frac{\Gamma(s)\cos(\pi s/2)}{1-s}.
+$$
+Subtracting $1/s$ corresponds to subtracting $\mathbf 1_{(0,1)}(x)/x$ from $\sin x/x^2$ before Mellin weighting. This yields a function analytic near $s=0$. Its constant and linear coefficients are
+$$
+c_1=1-\gamma_E,\qquad c_2=1-\gamma_E+\frac{\gamma_E^2}{2}-\frac{\pi^2}{24}.
+$$
+Hence the integrals of $\sin x/x^2$ and $(\sin x/x^2)\log x$ over $[\tau,\infty)$ are $L+c_1+O(\tau^2)$ and $-L^2/2+c_2+O(\tau^2L)$, respectively. Putting
+$$
+P_B(L)=\frac{L^2}{2}+(c_1-d)L+c_2-dc_1+\frac{\pi C_B}{B}
+$$
+gives
+$$
+A(\tau)=\frac{B\tau}{\pi M}P_B(L)+O_B(\tau^2L^2).
+$$
+
+Along the interval $0\le t\le t_*(\tau)=O_B(\tau L^2)$, the uniform curvature estimate gives $-\partial_t^2 S(\tau,t)=m_2+O_B(\tau L)$. The stationarity and gain integrals at the unique local maximizer therefore yield
+$$
+\begin{aligned}
+t_*(\tau)&=\frac{B\tau}{\pi M m_2}P_B(L)+O_B(\tau^2 L^3),\\
+S(\tau,t_*)-S(\tau,0)
+&=\frac{B^2\tau^2}{2\pi^2 M^2m_2}P_B(L)^2+O_B(\tau^3 L^5).
+\end{aligned}
+$$
+In particular the squared polynomial gives all five logarithmic coefficients of the gain at order $\tau^2$. Subtracting that gain from the exact loss $U(\tau)/M$ gives the optimized loss, which still has leading term $\tau L/(2M)$.

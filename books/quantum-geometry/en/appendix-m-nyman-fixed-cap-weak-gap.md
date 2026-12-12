@@ -1,0 +1,90 @@
+# Sharp Weak-Gap Curvature at a Fixed Cap
+
+The pure-anchor calculation gives the best curvature bound at zero gap weights. With positive total gap weight, collisions incur a singular cost. Its balance with the anchor curvature depends on whether the pure-anchor minimum occurs at the cap with a nonzero slope, at the threshold, or in the interior. [Pure-anchor infimum](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-fixed-cap-radial-threshold)
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-weak-gap title="Sharp curvature correction for vanishing gap weights" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapWeakGap.fixed_cap_weak_gap_asymptotic"}
+Fix $0<c<1$ and normalize the anchor weight to one. For each $\varepsilon>0$ close to zero, give the inner and outer gap terms weights $\varepsilon s(\varepsilon)$ and $\varepsilon(1-s(\varepsilon))$, where $s(\varepsilon)\in[0,1]$. Let $Q_c(\varepsilon)$ be the infimum of the normalized cost Hessian over $0<u<v\le1$ and Euclidean unit directions. Here $(u,v)$ are the transformed depths divided by $c$, and the normalized cost is $c^3F(cu,cv)$.
+
+Let $\rho$ be the root in $(0.82224,0.82225)$ of $P(x)=40-76x+53x^2-24x^3$, set $m_*=\min(1,\rho/c)$ and $x=cm_*$, and use
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5}.
+$$
+
+Define the gap coefficient $b$ and the quadratic anchor coefficient $A$ by
+$$
+b=\frac{x^2-2x+4}{4m_*^2(2-x)(1-x)},
+\qquad
+A=\frac{30x^2-33x+36}{(1-x)m_*^7}.
+$$
+The order $n$ and the effective anchor coefficient $a$ satisfy
+$$
+(n,a)=
+\begin{cases}
+(1,P(c)/(2(1-c)^2)),& c<\rho,\\
+(2,A+c(76-106c+72c^2)/(4(1-c)^2)),& c=\rho,\\
+(2,A),& c>\rho .
+\end{cases}
+$$
+Then $a,b>0$. With $k=(3b/(na))^{1/(n+3)}$,
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q_c(\varepsilon)-q_c(m_*)}{\varepsilon^{n/(n+3)}}
+=\left(1+\frac n3\right)ak^n.
+$$
+:::
+
+::: proof
+On near-minimizing curvature levels, the anchor Hessian keeps the smaller depth away from zero. Its equality case then forces both depths toward $m_*$ and the sum of the unit-direction coordinates toward zero. With $g=(v-u)/2$, multiplying each gap Hessian by $g^3$ gives the same limiting coefficient $b$. A smooth numerator divided by the line's gap yields this coefficient, so the mixture also converges when the share has no limit.
+
+For $c<\rho$, the mean $m=(u+v)/2$ must satisfy $1-m\ge g$, and the inward slope contributes $ag$. At $c=\rho$, the slope vanishes and the radial quadratic term contributes $q_c''(1)g^2/2$ in addition to the half-gap term. At $c>\rho$, the recovery samples fit at mean $m_*$ and require only the half-gap term. At and above the threshold the cleared linear mixed entry vanishes at $x=\rho$, so optimizing the direction preserves the quadratic coefficient.
+
+Putting $g=y\varepsilon^{1/(n+3)}$ reduces the comparison to minimizing $ay^n+b/y^3$ over $y>0$. Multiplying by a positive cube reduces the lower bounds to polynomial inequalities. The trial uses $y=k$ and the unit anti-diagonal direction. Its mean is $m_*$ for $c>\rho$ and $1-g$ for $c\le\rho$. The full proof is checked by the Lean kernel.
+:::
+
+The curvature excess has order $\varepsilon^{1/4}$ below the threshold and $\varepsilon^{2/5}$ at or above it. The statement allows either endpoint share and holds at each fixed $c\in(0,1)$. [Joint weak-gap and small-cap curvature](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-joint-curvature-limit)
+
+## A Cap That Moves with the Gap Weights
+
+The fixed-cap formula treats the two sides of the threshold separately. When the cap approaches the threshold on the scale of the optimal half-gap, the distance of the unconstrained repeated-depth minimizer from the boundary enters the limiting coefficient.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-weak-gap title="Curvature as the moving cap crosses the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic"}
+Let $\rho$ be the unique real root of $P(\rho)=0$, which lies in $(0,1)$. Let $t=\varepsilon^{1/5}\downarrow0$ and suppose $w(t)=(1-\rho/c(t))/t\to w\in\mathbb R$. This implies $c(t)\to\rho$. The anchor weight is one and the two gap weights are $t^5s(t)$ and $t^5(1-s(t))$, where $s(t)$ eventually lies in $[0,1]$. Set $Q(t)=Q_{c(t)}(t^5)$ and use
+$$
+A=\frac{30\rho^2-33\rho+36}{1-\rho},\qquad
+b=\frac{\rho^2-2\rho+4}{4(2-\rho)(1-\rho)},\qquad
+D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2}.
+$$
+Write $x_+=\max(0,x)$. Subtracting the pure-anchor infimum at the same moving cap gives
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}(\min(1,\rho/c(t)))}{t^2}
+=\inf_{y>0}\left[Ay^2+\frac b{y^3}
++D\big((y-w)_+^2-(-w)_+^2\big)\right].
+$$
+:::
+
+::: proof
+Write the half-gap as $ty$ and the mean depth as $1-tr$. Feasibility gives $r\ge y$. The unconstrained anchor minimizer corresponds to $r=w(t)$, so the radial comparison uses $r=\max(y,w(t))$ and the pure-anchor baseline uses $r=\max(0,w(t))$. Along near minimizers, completing the square in the anchor Hessian gives a quadratic lower bound in the half-gap. Multiplying the two gap Hessians by the cube of the half-gap gives the same limiting coefficient $b$, even when the share itself has no limit. A uniform comparison of squared positive parts controls all feasible $y$. Using the indicated mean depth and the anti-diagonal unit direction gives the matching limit. The full proof is checked by the Lean kernel.
+:::
+
+At $w=0$, the coefficient is the minimum of $(A+D)y^2+b/y^3$. For $w\ge (3b/(2A))^{1/5}$, the minimizer of $Ay^2+b/y^3$ satisfies $y\le w$, so the radial term vanishes there. The limit covers finite $w$ and includes both endpoint shares.
+
+## Approaching the Threshold More Slowly from Below
+
+When the cap approaches the threshold from below and the offset is much larger than $\varepsilon^{1/5}$, the radial slope at the boundary governs the anchor curvature excess.
+
+::: {.theorem #thm-app-m-nyman-subcritical-joint-weak-gap title="Joint curvature limit for a cap approaching the threshold from below" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic"}
+Let $\varepsilon\downarrow0$. Suppose $c(\varepsilon)\to\rho$ with $c(\varepsilon)<\rho$ eventually. Write $\delta=\rho/c(\varepsilon)-1$ for the positive radial offset and assume $\varepsilon/\delta^5\to0$. Use anchor weight one and gap weights $\varepsilon s(\varepsilon)$ and $\varepsilon(1-s(\varepsilon))$, where $s(\varepsilon)$ eventually lies in $[0,1]$. Let $Q(\varepsilon)$ be the normalized curvature infimum at this cap and these weights. With $b,D$ from the preceding section,
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q(\varepsilon)-q_{c(\varepsilon)}(1)}
+     {\delta^{3/4}\varepsilon^{1/4}}
+=\frac{8D}{3}\left(\frac{3b}{2D}\right)^{1/4}.
+$$
+:::
+
+::: proof
+The mean depth $m$ tends to one along near minimizers. The mean value theorem expresses $(q_c(m)-q_c(1))/(1-m)$ as $-q_c' (x)$ at some $x$ between $m$ and one. Factoring the radial polynomial yields the factor $\delta+1-x\ge\delta$. For $\ell=(\varepsilon/\delta)^{1/4}$, the trial takes half-gap $\ell y$, mean depth $1-\ell y$ and the anti-diagonal unit direction. Then $(1-x)/\delta\to0$, so the radial bound is sharp. The gap terms share the limiting coefficient $b$, and the quadratic anchor term vanishes on the rescaled trial. Minimizing $2Dy+b/y^3$ over $y>0$ gives the asserted coefficient. The full proof is checked by the Lean kernel.
+:::
+
+When $\delta$ is comparable to $\varepsilon^{1/5}$ and the normalized offset converges, the preceding finite-offset formula applies. For each fixed $c<\rho$, the first section gives the cap-dependent coefficient.

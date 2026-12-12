@@ -414,6 +414,7 @@
     - [Complete inverse sandwiches for positive Nyman kernels](appendix-m-nyman-positive-kernel-certificates.md)
   - [Recovery and Sampling of Nyman Multiplicity Weights](appendix-m-nyman-multiplicity-sampling.md)
     - [Optimal Depths and Costs in Weighted Three-Reading Sampling](appendix-m-nyman-weighted-sampling.md)
+    - [Sharp Weak-Gap Curvature at a Fixed Cap](appendix-m-nyman-fixed-cap-weak-gap.md)
   - [Finite jets and the boundary of global simplicity](appendix-m-finite-jets-and-simplicity.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)
@@ -444,3 +445,4 @@
   - [P.2 Physical record profiles and fidelity minimizers](ch38-s01-s02-physical-profiles.md)
   - [P.3 Signed Fourier records and address dereferencing](ch38-s01-s03-signed-fourier-records.md)
 - [Appendix Q Marked ADM Radiation Constraints and Critical Quantum Dynamics](appendix-q.md)
+- [Appendix R. Orbit distance and retained moments of product-flat Gram matrices](appendix-r.md)
