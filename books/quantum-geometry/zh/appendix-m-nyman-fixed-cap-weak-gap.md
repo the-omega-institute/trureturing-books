@@ -68,3 +68,23 @@ $$
 :::
 
 当 $w=0$ 时，系数由 $(A+D)y^2+b/y^3$ 的最小值给出。若 $w\ge (3b/(2A))^{1/5}$，$Ay^2+b/y^3$ 的最优点已满足 $y\le w$，因此径向项在最优点为零。定理适用于有限 $w$，也包含份额取零或一的情形。
+
+## 从临界值下方较慢逼近
+
+若上限从临界值下方逼近，且偏移远大于 $\varepsilon^{1/5}$，边界处的径向斜率主导锚定曲率超额。
+
+::: {.theorem #thm-app-m-nyman-subcritical-joint-weak-gap title="从临界值下方逼近时的联合曲率极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic"}
+令 $\varepsilon\downarrow0$。设 $c(\varepsilon)\to\rho$，且最终 $c(\varepsilon)<\rho$。以 $\delta=\rho/c(\varepsilon)-1$ 记正的径向偏移，并假定 $\varepsilon/\delta^5\to0$。锚定权重为一，内外间距权重为 $\varepsilon s(\varepsilon)$ 和 $\varepsilon(1-s(\varepsilon))$，其中 $s(\varepsilon)$ 最终落在 $[0,1]$。令 $Q(\varepsilon)$ 为该上限和权重下的归一化曲率下确界。取上一节的 $b,D$，则
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q(\varepsilon)-q_{c(\varepsilon)}(1)}
+     {\delta^{3/4}\varepsilon^{1/4}}
+=\frac{8D}{3}\left(\frac{3b}{2D}\right)^{1/4}.
+$$
+:::
+
+::: proof
+对逼近下确界的样本，平均深度 $m$ 趋于一。用中值定理把径向割线斜率写成介于 $m$ 与一之间的某个 $x$ 处导数的相反数，并因式分解径向多项式。径向损失含因子 $\delta+1-x\ge\delta$。以 $\ell=(\varepsilon/\delta)^{1/4}$ 为半间距尺度，试探点取半间距 $\ell y$、平均深度 $1-\ell y$ 和反对角单位方向。此时 $(1-x)/\delta\to0$，所以径向下界可达。两种间距项有同一极限系数 $b$，而试探点上锚定项中余下的二次半间距贡献趋零。最后在 $y>0$ 上最小化 $2Dy+b/y^3$。完整证明由 Lean 内核核验。
+:::
+
+当 $\delta$ 与 $\varepsilon^{1/5}$ 同阶且归一化偏移收敛时，应使用上节的有限偏移公式。对固定的 $c<\rho$，第一节给出依赖于 $c$ 的系数。
