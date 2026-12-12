@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0742a7868e97b3cde48e2815d1ad44dcc489f4c8",
-  "pinned_at": "2026-12-12T22:15:58Z",
+  "commit": "f113335e0d0196d9d37c9de178470ee886e10dba",
+  "pinned_at": "2026-12-12T23:05:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35156,6 +35156,84 @@
       "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 344,
       "signature": "theorem volumeCDF_through_contact {b : ℝ} (hb : 0 ≤ b) : volumeCDF b = 3*(2-Real.sqrt 2)*b^3 ↔ b ≤ Real.sqrt 2 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Moment.score_second_moment": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Moment",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.score_second_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:90d9427872ebb4a3d38ec34e827b3f06c41ea80499ea8877afe1f6a93e0ebf89",
+      "line": 129,
+      "signature": "theorem score_second_moment {c : ℝ} (hc : 0 ≤ c) (hc' : c < 1) : (∫ p in slice c, (score c p)^2 ∂volume) / volume.real (slice c) = (19*c^2 + 22*c + 13)/27",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.adjacentVolume_exact": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.adjacentVolume_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:c86bd9696126ca5b60b8ad7c1d6b7214b3ed4aa7569dfed37b8b8cd44e3d851a",
+      "line": 441,
+      "signature": "theorem adjacentVolume_exact (b : ℝ) : let B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.octahedronCDF_balance": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.octahedronCDF_balance",
+      "kind": "theorem",
+      "statement_id": "sha256:c86bd9696126ca5b60b8ad7c1d6b7214b3ed4aa7569dfed37b8b8cd44e3d851a",
+      "line": 582,
+      "signature": "theorem octahedronCDF_balance {b : ℝ} (hb : 0 ≤ b) (hb' : b ≤ 1) : octahedronCDF b = 6*(2-Real.sqrt 2)*b^3 - 4*clippingLoss b + 9*adjacentVolume b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.octahedronCDF_cubic_limit": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.octahedronCDF_cubic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:c86bd9696126ca5b60b8ad7c1d6b7214b3ed4aa7569dfed37b8b8cd44e3d851a",
+      "line": 760,
+      "signature": "theorem octahedronCDF_cubic_limit : Tendsto (fun b => (1-octahedronCDF b)/(1-b)^3) (𝓝[<] (1 : ℝ)) (𝓝 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.octahedronCDF_outside": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.octahedronCDF_outside",
+      "kind": "theorem",
+      "statement_id": "sha256:c86bd9696126ca5b60b8ad7c1d6b7214b3ed4aa7569dfed37b8b8cd44e3d851a",
+      "line": 226,
+      "signature": "theorem octahedronCDF_outside (b : ℝ) : let G",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.volume_octahedron": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volume_octahedron",
+      "kind": "theorem",
+      "statement_id": "sha256:c86bd9696126ca5b60b8ad7c1d6b7214b3ed4aa7569dfed37b8b8cd44e3d851a",
+      "line": 142,
+      "signature": "theorem volume_octahedron : volume octahedron = ENNReal.ofReal (4/3 : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
