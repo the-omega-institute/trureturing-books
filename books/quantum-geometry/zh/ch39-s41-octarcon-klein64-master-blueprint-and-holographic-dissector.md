@@ -77,7 +77,7 @@ $$
 
 令 $q_i$ 为第 $i$ 帧后的哨兵地址。若其零门射线上某个 $n=64^kq_i>5040$ 的 Robin 余量非正，则 $5$ 至 $300000$ 的每个素数都必须整除 $q_i$。这些素数的乘积 $M$ 有 $431431$ 个二进位，取 $r=\lfloor\log_{64} M\rfloor=71905$。固定前缀后，长度 $r$ 的后缀中至多一个能使地址成为 $M$ 的倍数。因此每个固定深度出现这类射线的概率都小于 $10^{-69765}$；深度不足 $r$ 时地址小于 $M$。将模数改为 $\operatorname{lcm}(1,\ldots,\lfloor(\ln i)^3\rfloor)$ 的奇部，则存在常数 $c>0$，使足够大的 $i$ 上，某个合法零门后继的余量未超过 $e^\gamma/(4\ln^2 i)$ 的概率至多为 $\exp[-c(\ln i)^3]$。最后一次这样的异常深度几乎必然有限，且所有正阶矩有限。把深度分成三段求和，整条无限记录中出现任一非正端点的概率小于 $10^{-69736}$，也覆盖根据既往记录选择停止时刻和补零数的情形。独立选取有限词典中的块时，两个不能交换的块在末段的出现次序也给出可求和的界；若块两两可交换，它们都是同一词的幂，最终周期判据给出确定的有限截止。[概率界、词典证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7412720852)
 
-若仅在根八分球测一次方向，此后一直细分包含该方向的胞，则对所有固定 Bloch 输入，第 $i$ 层有合法补零端点的余量未超过 $e^\gamma/(4\ln^2 i)$ 的概率一致为 $O((\ln i)^{-3})$。原因是每个父胞至多有一个满足整除条件的指定后缀，而这些后缀的面积总和可由父胞三个列高的比值控制。于是沿同一方向，发生这类例外的深度几乎必然占自然密度零。[同一方向的面积界与逐路径密度](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7412872390)
+若仅在根八分球测一次方向，此后一直细分包含该方向的胞，则对所有固定 Bloch 输入，第 $i$ 层有合法补零端点的余量未超过 $e^\gamma/(4\ln^2 i)$ 的概率一致为 $O((\ln i)^{-3})$。原因是每个父胞至多有一个满足整除条件的指定后缀，而这些后缀的面积总和可由父胞三个列高的比值控制。于是沿同一方向，发生这类例外的深度几乎必然占自然密度零。[附录 J.2 的面积界与逐路径密度](appendix-j-s02-klein64-path-sampling.md#klein64-single-direction-robin-density)
 
 **在预定深度读出射线极小值（手工推导）。** 沿同一方向细分到第 $t$ 帧，若只保存算术地址 $q_t$ 除以 $L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$ 的余数，便可恢复 $g=\gcd(q_t,L_z)$。写 $C=e^\gamma$，$D(n)=\sigma(n)/n$，$\operatorname{odd}(g)$ 表示 $g$ 的最大奇因子。用 $C\ln(t\ln64)-2D(\operatorname{odd}(g))$ 估计全部合法补零端点的最小 Robin 余量 $m_t$。这个估计从端点的约数和出发。补 $k=\lceil2\log_{64}(t+1)\rceil$ 个零门时，约数比已接近奇部的饱和值，而参考项只增加 $O(\ln(t+2)/t)$。[射线极小值与奇部读数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
 

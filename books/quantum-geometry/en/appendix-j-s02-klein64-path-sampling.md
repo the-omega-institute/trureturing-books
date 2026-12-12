@@ -4,6 +4,42 @@ Suppose every ideal reading lies on the diagonal, while an instrument reports an
 
 Let $R$ be an unknown density matrix of dimension $d=8$, with populations $p_i=R_{ii}$. Fix the cumulative coherence retention $r_k\in[0,1]$ at each step $k$. The cell-selection model in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) assigns weight $p_i^2$ to a diagonal address and $r_k^2|R_{ij}|^2$ to an off-diagonal address. Dividing by the total weight $Z_k$ gives a distribution $q_k$. Independent draws give the product of these distributions on paths.
 
+## Robin margins along a single measured direction {#klein64-single-direction-robin-density}
+
+Measure a direction once in the root octant, then subdivide the cell that contains it at each frame. To bound the probability of a small margin at a prescribed depth, first ask how much of each parent cell a specified tail can occupy.
+
+Intersect the cone of each cell with the plane $x+y+z=1$. Dividing the three integer columns that generate the cone by their coordinate sums gives the section's vertices. Call these sums the column heights, sort them as $a\le b\le c$, and write $\kappa=c/a$. If $V,W$ are the parent and child column matrices, the relative area of the child triangle is $|\det W/\det V|$ times the product of the parent heights, divided by the product of the child heights. The two tetrahedra with apex at the origin have the same altitude, so their volume ratio equals the ratio of the section areas.
+
+A corner cut adds the retained column to each of the other two columns and preserves the absolute determinant. A center cut replaces the columns by their three pairwise sums and doubles the absolute determinant. In either cut, the sorted middle and largest heights increase by at least the old minimum $a$, and the minimum cannot decrease. A center cut also at least doubles the minimum. Thus after $3r$ cuts in $r$ frames, with $\ell$ center cuts, the final heights are at least $2^\ell a,b+3ra,c+3ra$. The factors of $2^\ell$ cancel in the area formula, leaving the upper bound
+
+$$
+\frac{bc}{(b+3ra)(c+3ra)}\le \left(\frac{\kappa}{\kappa+3r}\right)^2
+$$
+
+for the area fraction of the specified tail. Retaining the same smallest corner at every cut attains the first expression. After nine cuts from the root, for instance, the largest area fraction is exactly $1/100$.
+
+The root heights satisfy the triangle inequalities, and both kinds of cut preserve them. A center cut gives $\kappa\le2$, and the next corner cut gives $\kappa\le3$. At a switch of corners, the newly retained height is at least the old middle height, and the old maximum is at most twice the middle height. Hence the switch also gives $\kappa\le3$. The first corner cut from the root satisfies the same bound. Each further cut retaining that corner increases the ratio by $1$. If a fixed depth ends with $l$ cuts at the same corner, then $\kappa\le l+2$. Conditional on the first cut of this run, the next $l-1$ cuts have area fraction at most $9/(l+2)^2$, by the area bound with $l-1$ in place of $3r$. Sum over the possible starts. At each start the eligible prefixes occupy at most the root area in total. For normalized planar area $\Pr_{\rm plane}$ and $x\ge2$, this gives
+
+$$
+\Pr_{\rm plane}(\kappa>x)\le \sum_{l+2>x}\frac{9}{(l+2)^2}\le\frac{18}{x},
+$$
+
+where $l\ge1$. The root and cells ending in a center cut have $\kappa\le2$. For $x<2$, use the probability bound of one. Now select at most one tail of $r$ frames per parent cell. With $f(x)=(x/(x+3r))^2$, the total planar probability of the selected cells is at most $\mathbb E f(\kappa)\le\int_0^\infty f'(x)(18/x)\,dx=6/r$.
+
+Radial projection onto the unit sphere has area Jacobian $1/(\sqrt3\|x\|^3)\le3$. The root planar triangle has area $\sqrt3/2$, while the root spherical octant $O$ has area $\pi/2$ and vector area $(\pi/4)(1,1,1)$. For any input Bloch vector $\mathbf s$, the weight $1+\mathbf s\cdot\omega$ is at most $2$, and its integral over $O$ is at least $\pi(2-\sqrt3)/4$. Thus root-conditioned Born probability is bounded by $12\sqrt3/[\pi(2-\sqrt3)]<25$ times normalized planar probability. The selected tails together have conditional probability at most $150/r$.
+
+Let $q_t$ be the sentinel address after $t$ frames. A zero-gate endpoint $n=64^kq_t>5040$ has margin $R(n)=C\ln\ln n-D(n)$, where $C=e^\gamma$ and $D(n)=\sigma(n)/n$. Put $P=\lfloor(\ln t)^3\rfloor$ and let $M$ be the odd part of $\operatorname{lcm}(1,\ldots,P)$. If $M\nmid q_t$, some odd prime power $p^b\le P$ fails to divide every zero-gate endpoint. With $e=v_p(n)<b$, we have $D(pn)=(1+\delta)D(n)$ for $\delta=p^{-e-1}/D(p^e)\in[2/(3P),1/3]$. Write $y=\ln\ln n$ and $y'=\ln\ln(pn)$. [Axler's Theorem 1.1](https://doi.org/10.1017/S0004972717000624) gives
+
+$$
+R(n)\ge\frac{C\delta y-C(y'-y)-0.1209/(y')^2}{1+\delta}.
+$$
+
+For sufficiently large $t$, we have $y\ge\ln(t\ln64)>\ln t$. Hence $P\le y^3$ and $y'-y\le(\ln p)e^{-y}\le3(\ln y)e^{-y}$. Since $0.1209/C<1/3$, the error $C(y'-y)+0.1209/(y')^2$ is smaller than $C/(3y^2)\le Cy/(3P)$. Substitution yields $R(n)>Cy/(4P)>C/(4\ln^2 t)$ for every admissible endpoint on the ray.
+
+Take $r=\lfloor\log_{64}M\rfloor$. The prime number theorem gives $\ln M\sim P$, so $r$ is of order $(\ln t)^3$ and eventually $r<t$. For a fixed parent prefix, the arithmetic suffixes of length $r$ give $64^r$ consecutive addresses. The blueprint recoding puts those suffixes in bijection with the tail cells. Since $64^r\le M$, at most one tail per parent has $M\mid q_t$. The probability of some endpoint with margin at most $C/(4\ln^2 t)$ at depth $t$ is therefore $O((\ln t)^{-3})$, uniformly over input states.
+
+Let $N(T)$ count the exceptional depths up to $T$. Bound the probabilities up to $\sqrt T$ by one and sum over the remaining depths to get $\mathbb E N(T)=O(T/(\ln T)^3)$. For $T=2^j$ and fixed $0<\varepsilon<2$, Markov's inequality gives $\Pr[N(T)>T/(\ln T)^{2-\varepsilon}]=O(j^{-1-\varepsilon})$. By the Borel–Cantelli lemma the event occurs only finitely often almost surely. Monotonicity of $N(T)$ extends the bound between successive powers of two, so the exceptional depths have natural density zero almost surely.
+
 ## Mirror limits with unequal populations {#sec-klein64-weighted-mirror}
 
 In the normalized mirror coordinate $t\in[0,1]$, the center and the third corner act by $f_0(t)=(1-t)/2$ and $f_1(t)=1/(2-t)$. If address $i$ has bits $b_1b_2b_3$, its frame map is $g_i=f_{b_1}\circ f_{b_2}\circ f_{b_3}$. [Mirror coding and the fair dimension in §39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#ex-ch39-klein64-mirror-law)
