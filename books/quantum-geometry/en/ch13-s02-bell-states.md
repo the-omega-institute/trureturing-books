@@ -90,6 +90,32 @@ $$
 
 Dividing the total violating volume $V_{\mathrm{CHSH}} = 4 + 4\sqrt{2} - 3\pi \approx 0.232076$ (each corner cap has volume $1 + \sqrt{2} - \frac{3\pi}{4} \approx 0.058019$) by $\frac{8}{3}$ splits $\mathcal{T}$ into three exact Euclidean fractions: $\frac{1}{2}$ ($0.500000$) separable, $\frac{9\pi}{8} - 1 - \frac{3\sqrt{2}}{2} \approx 0.412971$ entangled yet CHSH-local, and $\frac{3}{2} + \frac{3\sqrt{2}}{2} - \frac{9\pi}{8} \approx 0.087029$ CHSH-violating—so over four-fifths of the entangled Bell-diagonal volume satisfies every spin CHSH inequality.
 
+The volume fraction above is the upper tail at the classical threshold. Raising the threshold keeps the same four corners and moves the circular boundary inside each ordered sector.
+
+::: {.theorem #thm-bell-diagonal-chsh-tetrahedron-tail title="The Upper Tail of the Bell-Diagonal CHSH Score" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail.volumeTail_exact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail.volumeTail_cubic_limit"}
+Give $\mathcal T$ normalized three-dimensional Euclidean volume and put $X=S_{\max}/2$. For $1\le b\le\sqrt2$, write $F(b)=\Pr(X>b)$ and $q=\sqrt{b^2-1}$. Then
+$$
+\begin{aligned}
+F(b)
+&=9\int_{b/\sqrt2}^{1}(1-x)\bigl(x-\sqrt{b^2-x^2}\bigr)\,dx\\
+&=\frac32+\frac{3b^3}{\sqrt2}
+-\frac32(2b^2+1)q
+-\frac92 b^2\left(\arcsin\frac1b-\frac\pi4\right).
+\end{aligned}
+$$
+Thus $F(1)=\frac32+\frac{3\sqrt2}{2}-\frac{9\pi}{8}$ and $F(\sqrt2)=0$. The upper tail vanishes cubically at the Tsirelson endpoint.
+$$
+\lim_{b\uparrow\sqrt2}\frac{F(b)}{(2-b^2)^3}=\frac3{64}.
+$$
+Equivalently, a positive score tolerance $d$ gives $\Pr(2\sqrt2-S_{\max}<d)\sim\frac{3\sqrt2}{32}d^3$ as $d\downarrow0$.
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-tetrahedron-tail}
+On the ordered sector from above, the strict condition $x^2+y^2>b^2\ge1$ still forces $x+y>1$. The face $z=x+y-1$ and the ordering plane $z=y$ give a vertical length of $1-x$. At fixed $x$ the admissible $y$ interval runs from the circle at $\sqrt{b^2-x^2}$ to the line $y=x$. It has positive length for $b/\sqrt2<x\le1$. The $24$ sectors meet along sets of volume zero. Dividing by the total volume $8/3$ gives the factor $9$. The semicircle antiderivative and the substitution $u=b^2-x^2$ evaluate the two square-root terms.
+
+For the endpoint put $a=b/\sqrt2$ and $s=\sqrt{b^2-x^2}$. On $[a,1]$ one has $x-s=2(x-a)(x+a)/(x+s)$. The ratio $(x+a)/(x+s)$ lies between $1$ and $(1+a)/(a+\sqrt{b^2-1})$, whose limit is $1$. Since $\int_a^1(1-x)(x-a)\,dx=(1-a)^3/6$, this gives $F(b)\sim3(1-a)^3$. Now $2-b^2=2(1-a)(1+a)$. The equivalent score-tolerance formula uses $b=\sqrt2-d/2$.
+:::
+
 Along the main diagonal $\mathbf{t} = (-p, -p, -p)$, the Werner family $\rho_W(p) = (1 - p)\frac{I_4}{4} + p\lvert\Psi^-\rangle\langle\Psi^-\rvert$ (R. F. Werner, *Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model*, *Phys. Rev. A* **40**(8), 1989, pp. 4277–4281, [10.1103/PhysRevA.40.4277](https://doi.org/10.1103/PhysRevA.40.4277); and Peres 1996, Eqs. (7)–(8)) condenses this layering into a one-dimensional slice. This family is physical on $[-\frac{1}{3}, 1]$ and separable on $[-\frac{1}{3}, \frac{1}{3}]$; since $M(\rho_W(p)) = 2p^2$, CHSH violation occurs exactly when $p > \frac{1}{\sqrt{2}} \approx 0.707107$, leaving a gap of width $\frac{1}{\sqrt{2}} - \frac{1}{3} \approx 0.373773$ on the entangled CHSH-local interval $(\frac{1}{3}, \frac{1}{\sqrt{2}}]$.
 
 Pure integer comparisons $2 \cdot 7^2 = 98 < 100 = 10^2$ and $2 \cdot 5^2 = 50 > 49 = 7^2$ bracket this threshold between $p = \frac{7}{10}$ ($M = \frac{49}{50}$, $S_{\max} = \frac{7\sqrt{2}}{5} \approx 1.979899 < 2$, yet $C = \frac{11}{20}$) and $p = \frac{5}{7}$ ($M = \frac{50}{49}$, $S_{\max} = \frac{10\sqrt{2}}{7} \approx 2.020305 > 2$). The table below pairs the continuum fractions (rounded to six decimal places) with finite integer-grid censuses at denominators $N = 12, 24$ (boundaries assigned to the non-strict regions):
@@ -200,6 +226,6 @@ Writing $\rho_{\mathrm{cl}} := \mathrm{classicalCorrelatedDensity} = \frac{1}{4}
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**Evidence boundary.** The Bell-diagonal tetrahedron and octahedron volume ratios, exact CHSH-violating volume integral $4 + 4\sqrt{2} - 3\pi$, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples in this subsection are written derivations and numerical cross-checks drawing on the Peres, Horodecki, Wootters, Werner, and Gisin literature cited above; they are not additional Lean-formalized theorems in this book (the Lean-verified results in §13.2 are [@lemma-bell-mixed-marginal] and [@thm-partial-transpose-rank-saturation]). The fixed-concurrence distribution and violation fraction are verified in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation].
+**Evidence boundary.** The evidence for the whole-volume CHSH tail and its endpoint limit is recorded in [@thm-bell-diagonal-chsh-tetrahedron-tail]. The same tail at $b=1$ gives the violating volume fraction above. The fixed-concurrence distribution and violation fraction have their own Lean citations in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation]. The separable volume ratio, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples use the written arguments and sources cited above.
 
 This quantifies how central marginals, correlation tensors, and partial-transpose ranks layer separable, entangled CHSH-local, and CHSH-violating states. Carrying $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ and the contrast between $\rho_{\mathrm{cl}}$ and $\lvert\Phi^+\rangle$ directly into operator algebra, [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) next squares the CHSH operator to show how the excess beyond the classical bound $2$ arises from the commutator area of noncommuting measurements on both sides.
