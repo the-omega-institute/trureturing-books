@@ -2,14 +2,16 @@
 
 Can mixing different Gaussian models, or changing a fixed threshold within each model,
 evade the Gaussian-sign obstruction for the complete RH correlation?
-We prove a localized spectral-mass inequality that survives mixing and yields explicit finite-window error floors.
+We prove a localized spectral-mass inequality that survives mixing and, under the four right-inclusive count assumptions below,
+yields explicit finite-window error floors.
 At every sufficiently large fixed horizon, the floor excludes common-width approximation mechanisms
 for actual continuous forward-circle paths when their comparator error vanishes.
 When widths vary with the model, a positive population must retain grids at a fixed coarse scale.
 A second exact result characterizes finite-lag matching by the convex hull of an arcsine image of a Toeplitz set.
 It gives at most $N+1$ models, their actual paths, whole-window error and direct cost;
 the actual target eventually fails this condition on every sufficiently fine mesh.
-These results identify boundaries of a construction mechanism while preserving the original full-class problem at arbitrary fixed horizons.
+These restrictions concern Gaussian grids. The [logarithmic order for the full class on every fixed horizon](appendix-a-native-rh-all-horizon-circle-cost.md#sec-rh-all-horizon-cost)
+comes from combining narrow triangles with residual rotations.
 
 This page uses the `ARGUED` manual-derivation convention.
 RH, the complete spectrum and the native metric are the inputs used in
@@ -764,7 +766,7 @@ At every fixed $H\ge H_M$, its decisive convex-hull premise has been proved fals
 Thus it supplies neither a new all-horizon logarithmic upper family nor a sharp value coefficient.
 Membership at intermediate horizons remains to be determined separately.
 
-## Coverage and the retained full-class problem {#sec-rh-gm-boundaries}
+## Limits of Gaussian grids and logarithmic order in the full class {#sec-rh-gm-boundaries}
 
 Each error floor holds for every fixed $H$ above its stated threshold; $H$ does not vary with tolerance.
 No optimality, equality attainment or minimizing law is asserted for these floors.
@@ -790,8 +792,12 @@ then send reserve to zero and block length to infinity.
 A bounded remainder for each fixed constructed family still does not give a bounded value remainder.
 The constant-speed benchmark, exact zero-tolerance feasibility with infinite expectation,
 and constant-path zero-cost threshold remain in their respective proofs.
-A full-class logarithmic upper bound at arbitrary fixed large horizons, the general-horizon sharp coefficient,
-nontrivial positive-tolerance minimizers and uniqueness, a bounded value remainder,
+
+For every fixed $H>0$ the [full-class construction](appendix-a-native-rh-all-horizon-circle-cost.md#sec-rh-all-horizon-cost)
+and lower bound give $V_H(\delta)=\Theta_H(\log(1/\delta))$.
+The construction fixes $s>0$ first. At sufficiently small tolerances the widths in $[s/2,s]$ still carry mass $s/(4M)>0$,
+alongside residual rotations. This decides no Gaussian mixture membership question.
+The sharp general-horizon coefficient, nontrivial positive-tolerance minimizers and uniqueness, a bounded value remainder or second term,
 and the inner dual atom extremum remain unresolved.
 The mechanism obstruction here does not turn these open questions into impossibility statements.
 Circle-path correlation and cost results also give no deduction of native controls, full Law III or physical unification.
