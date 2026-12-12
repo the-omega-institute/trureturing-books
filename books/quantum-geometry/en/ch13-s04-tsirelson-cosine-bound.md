@@ -218,6 +218,36 @@ Wallman, Liang, and Bartlett give the orthogonal case in Eqs. (13) and (58).[^wa
 
 [^wallman-planar-chsh]: Wallman, Joel J., Yeong-Cherng Liang, and Stephen D. Bartlett. 2011. “Generating nonclassical correlations without fully aligning measurements.” *Physical Review A* 83 (2), 022110. [10.1103/PhysRevA.83.022110](https://doi.org/10.1103/PhysRevA.83.022110).
 
+When the correlation tensor has different strengths along the two axes, Alice's orientation can change the violation arcs. Restricting the [pure-state correlation tensor in §13.2](ch13-s02-bell-states.md#sec-ch13-2-1-2-pure-state-pythagorean-lock) to the $(Z,X)$ plane gives an example.
+
+::: {.theorem #thm-anisotropic-chsh-rotation title="Strict CHSH violation fraction for a planar correlation tensor" lean="D5/S3/QuantumBounds/AnisotropicCHSHRotation.rotation_law D5/S3/QuantumBounds/AnisotropicCHSHRotation.diagonal_pi_div_three"}
+Write $e(t)=(\cos t,\sin t)$ and take a real planar tensor $T$. Alice's directions are $\gamma,\gamma+\alpha$ and Bob's are $\theta,\theta+\beta$. Set $p=T^\top e(\gamma)$ and $q=T^\top e(\gamma+\alpha)$, with $\|p\|,\|q\|\le1$. The four correlations are the inner products of $p,q$ with Bob's two unit vectors. Write $M(\theta)$ for the largest magnitude of the four CHSH sums with one minus sign. With $c=\cos(\beta/2)$, $s=\sin(\beta/2)$, and $d=|\det(p,q)|$, put
+$$
+U=c^2\|p\|^2+s^2\|q\|^2+|\sin\beta|d,\qquad
+V=c^2\|q\|^2+s^2\|p\|^2+|\sin\beta|d.
+$$
+For $\theta$ uniform on the circle modulo $\pi$, the event $M(\theta)>2$ is the union of two disjoint open arcs of half-widths $H(U)$ and $H(V)$. Here $H(z)=0$ for $z\le1$ and $H(z)=\arccos(1/\sqrt z)$ for $z>1$. An arc of half-width zero is empty. The strict violation fraction is
+$$
+\Pr(M>2)=\frac{2}{\pi}\bigl(H(U)+H(V)\bigr).
+$$
+
+The center of each nonempty arc is read modulo $\pi$. For the first, take $\arg(cp+\varepsilon sJq)-\beta/2$, where $J(x,y)=(-y,x)$ and $\varepsilon=-1$ when $\sin\beta\,\det(p,q)\ge0$, with $\varepsilon=1$ otherwise. For the second center, interchange $p$ and $q$. An empty arc has no effect on the event.
+
+For the diagonal tensor $T=\operatorname{diag}(1,1/2)$ in $(Z,X)$ order and openings $\alpha=\beta=\pi/3$, the formulas hold at every Alice orientation. In this case $U=\tfrac34\|p\|^2+\tfrac14\|q\|^2+\tfrac38$, with $p,q$ interchanged for $V$.
+:::
+
+::: {.proof #pf-anisotropic-chsh-rotation}
+Expand the correlation sums about Bob's midpoint angle $\theta+\beta/2$. Group the four scores by the row that carries the minus sign. Within each group the two scores are single harmonics. Dividing their amplitudes by $2$ and squaring gives opposite determinant terms. Their mean is at most $1$, so at most one score in each group can exceed $2$ in magnitude. The larger squares are $U$ and $V$. For each, an absolute cosine exceeding threshold gives an open arc of half-width $H(U)$ or $H(V)$. The sum and difference of the two candidate scores each reduce to twice a signed sum of two bounded correlations and have magnitude at most $4$. Thus strict violations cannot occur together and their arc lengths add. The full proof is checked by the Lean kernel.
+:::
+
+For orthogonal openings, the two transformed directions are the rows of $T$ rotated together. Their squared norms sum to $\|T\|_{\mathrm F}^2$, and the absolute determinant stays $|\det T|$. Thus $U=V=\|T\|_{\mathrm F}^2/2+|\det T|=(s_1+s_2)^2/2$ for singular values $s_1,s_2$. The two half-widths and the total violation fraction are independent of Alice's orientation.
+
+At the three angles $-\pi/6,0,\pi/3$ in the diagonal example, substitution gives $(U,V)=(19/16,19/16),(79/64,61/64),(13/16,13/16)$, respectively. These give two, one, and zero nonempty arcs. The example tensor comes from $\cos(\pi/12)|00\rangle+\sin(\pi/12)|11\rangle$. Both openings stay at $60^\circ$. Turning Alice's bisector from $Z$ to $X$ takes the number of violation arcs from two to zero. Liang et al. give the mutual exclusivity of the CHSH sign choices in Supplementary Materials §I.2, Eq. (23).[^liang-chsh-exclusive] Hall and Cheng's Theorem 1 optimizes the peak over the two orientations for unbiased observables with fixed strengths and openings.[^hall-cheng-fixed-openings]
+
+[^liang-chsh-exclusive]: Liang, Yeong-Cherng, Nicholas Harrigan, Stephen D. Bartlett, and Terry Rudolph. 2010. “Nonclassical Correlations from Randomly Chosen Local Measurements.” *Physical Review Letters* 104 (5), 050401. [10.1103/PhysRevLett.104.050401](https://doi.org/10.1103/PhysRevLett.104.050401). [Author's manuscript, Supplementary Materials §I.2](https://arxiv.org/html/0909.0990v3#S1.SS2).
+
+[^hall-cheng-fixed-openings]: Hall, Michael J. W., and Shuming Cheng. 2022. “Generalising the Horodecki Criterion to Nonprojective Qubit Observables.” *Journal of Physics A: Mathematical and Theoretical* 55 (4), 045301. [10.1088/1751-8121/ac44ee](https://doi.org/10.1088/1751-8121/ac44ee).
+
 ::: {.remark #rem-bell-chsh-literature title="The General Classical Local-Hidden-Variable Bound, the General Tsirelson Theorem, and No-Signaling (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** To situate the frozen theorems of this chapter within the broader foundations literature, three classical results and physical boundaries should be kept distinct:
 

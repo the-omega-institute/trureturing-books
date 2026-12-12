@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e74d45af26c0a930b3c6c206c5c01042c9a6a587",
-  "pinned_at": "2026-12-12T09:18:55Z",
+  "pinned_at": "2026-12-12T09:55:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42936,6 +42936,32 @@
       "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
       "line": 575,
       "signature": "theorem three_step_rows (p : ℕ) (hp : 5 ≤ p) : let t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/AnisotropicCHSHRotation.diagonal_pi_div_three": {
+      "module": "D5/S3/QuantumBounds/AnisotropicCHSHRotation",
+      "name": "D5.S3.QuantumBounds.AnisotropicCHSHRotation.diagonal_pi_div_three",
+      "kind": "theorem",
+      "statement_id": "sha256:a992cc07b3e88c2846ace707c767a51a50f3d81cfce5d75a500d71f24e1fd298",
+      "line": 362,
+      "signature": "theorem diagonal_pi_div_three (γ : ℝ) : let amplitudes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/AnisotropicCHSHRotation.rotation_law": {
+      "module": "D5/S3/QuantumBounds/AnisotropicCHSHRotation",
+      "name": "D5.S3.QuantumBounds.AnisotropicCHSHRotation.rotation_law",
+      "kind": "theorem",
+      "statement_id": "sha256:a992cc07b3e88c2846ace707c767a51a50f3d81cfce5d75a500d71f24e1fd298",
+      "line": 285,
+      "signature": "theorem rotation_law {p q : Plane} (β : ℝ) (hp : lengthSq p ≤ 1) (hq : lengthSq q ≤ 1) : let event",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
