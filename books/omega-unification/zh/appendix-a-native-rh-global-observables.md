@@ -707,3 +707,56 @@ $$
 \delta\left(\frac{G^2}{\sqrt{G^2+B^2}}-\frac{\gamma_0^2}{\sqrt{\gamma_0^2+B^2}}\right),
 $$
 固定 $\delta$ 后，变化随 $G$ 趋于无穷而无限增大。这个例子改变的是正谱分布，仍保留基准尖点与总质量。固定 $B,L>0$，当 $\epsilon$ 趋于零时取 $\delta=\epsilon/2$ 与 $G=\sqrt{2L/\delta-\gamma_0^2}$。由 $|1-\cos x|\le x^2/2$ 得到二次界 $Lt^2$，此时 $C_B/B$ 的变化渐近于 $\sqrt{L\epsilon}$。因此在正谱类中围绕实际核扰动时，平方根估计的指数仍是最优的。
+
+## 从时钟同步系数恢复素数幂
+
+`ARGUED` 同步系数随速度参数 $B$ 的变化可分辨各个算术项。总质量固定为 $M=K(0)$。记 $K_{\rm bg}$ 为修正算术核去掉全部 Mangoldt 斜坡项后的显式背景。对 $t\ge0$，完整斜坡公式给出
+$$
+K(t)=K_{\rm bg}(t)+\sum_{n\ge2}K_n(t),\qquad
+K_n(t)=\Lambda(n)\left(\frac{e^{t/2}}n-e^{-t/2}\right)\mathbf1_{t\ge\log n}.
+$$
+[完整斜坡公式](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtLaplace.lean#L81)
+
+背景保留初等项和平凡零点项，其零点附近的展开与 $K$ 相同。对 $b>1/2$，非零斜坡项在 $H(b)=b\int_0^\infty e^{-bt}(M-K(t))dt$ 中的贡献为
+$$
+-F_n(b),\qquad F_n(b)=\frac{b\,\Lambda(n)n^{-b-1/2}}{b^2-1/4}.
+$$
+从 $\log n$ 到无穷分别积分两个指数，乘 $b\Lambda(n)$ 前的积分差为 $n^{-b-1/2}((b-1/2)^{-1}-(b+1/2)^{-1})$。单独积分斜坡项在 $b\le1/2$ 时发散。在 $b>1/2$ 时可对正项用 Tonelli 定理，由 $\Lambda(n)\le\log n$ 得到收敛。对应的 $m_2(B)$ 项为 $-B^2F_n(B)/M$。
+
+令 $J_B=C_B/B$，用同一个收敛公式将 $K$ 换成 $K_{\rm bg}$，定义 $J_{\rm bg}(B)$。当 $B>1/2$，正差 $P(B)=J_{\rm bg}(B)-J_B$ 满足
+$$
+P(B)=\sum_{n\ge2}P_n(B),\qquad
+P_n(B)=\frac{2\Lambda(n)}{\pi\sqrt n}
+\int_0^\infty\frac{B^2\cosh^2 v}{B^2\cosh^2 v-1/4}\,
+             e^{-B\log(n)\cosh v}\,dv .
+$$
+在 $P=(2/\pi)\int_0^\infty\sum_n F_n(\sqrt{B^2+u^2})du$ 中代入 $u=B\sinh v$。这些正积分的总和收敛。由 $\cosh v\ge1+v^2/2$，$e^{-a\cosh v}$ 的积分不超过 $e^{-a}\sqrt{\pi/(2a)}$。有理因子介于 $1$ 和 $(1-1/(4B^2))^{-1}$ 之间，因此级数可由 $\sum_{n\ge2}n^{-B-1/2}\sqrt{\log n}$ 乘一个只依赖 $B$ 的常数控制。完整修正核的 $J_B$ 仍对所有 $B>0$ 有定义。
+
+### 精确反演与首个未扣除的素数幂
+
+记 $F=\sum_n F_n$。换元 $y=B^2+u^2$ 得到
+$$
+P(\sqrt{x})=\frac1\pi\int_x^\infty\frac{F(\sqrt{y})}{\sqrt{y-x}}\,dy,\qquad x>1/4.
+$$
+再次作半阶积分。由 Tonelli 定理和 $\int_x^y((y-v)(v-x))^{-1/2}\,dv=\pi$，
+$$
+\int_x^\infty\frac{P(\sqrt v)}{\sqrt{v-x}}\,dv=\int_x^\infty F(\sqrt{y})\,dy.
+$$
+对 $x$ 取负导数即恢复 $F(\sqrt{x})$。这里 $F$ 在 $b>1/2$ 的任意紧子区间一致收敛，所以连续。因而可恢复每个实数 $s>1$ 处绝对收敛的 Dirichlet 级数 $\sum_n\Lambda(n)n^{-s}$。在无穷远处，指数衰减率确定首个非零项的下标，乘回指数因子得到系数；扣除该项后重复，即得全部权重。
+
+同步曲线在反演前已有相同的素数幂次序。对固定的 $n$ 且 $\Lambda(n)>0$，在 $P_n(B)$ 的积分中取 $v=w/\sqrt{B\log n}$。有理因子一致趋于一，$\mathcal K_0$ 的高斯积分估计给出
+$$
+P_n(B)\sim \sqrt{\frac{2}{\pi B}}\frac{\Lambda(n)}{\sqrt{n\log n}}\,n^{-B}.
+$$
+设已扣除小于 $q$ 的所有素数幂的精确响应，$q$ 是第一个剩余素数幂。若下一个为 $r>q$，则 $n\ge r$ 的相对贡献为 $O((q/r)^B)$。固定 $B_0>1/2$，在 $B\ge\max(B_0,1)$ 时，尾项由以下式子乘一个常数控制
+$$
+B^{-1/2}r^{-(B-B_0)}
+       \sum_{n\ge r}\frac{\Lambda(n)n^{-B_0-1/2}}{\sqrt{\log n}}.
+$$
+于是可从余量 $P_{\ge q}$ 读出首项衰减率和系数
+$$
+-\lim_{B\to\infty}\frac{\log P_{\ge q}(B)}B=\log q,\qquad
+\lim_{B\to\infty}\sqrt{\frac{\pi B}2}\,q^BP_{\ge q}(B)
+ =\frac{\Lambda(q)}{\sqrt{q\log q}}.
+$$
+由跨速度参数的精确数据即可恢复完整核中的素数幂。每次扣除都使用前一项的完整响应。
