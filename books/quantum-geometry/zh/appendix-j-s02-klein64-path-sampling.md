@@ -610,3 +610,32 @@ $$
 把 $L_s$ 截在 $B=\lceil N^{7/10}\rceil$。每个入口损失的条件期望为 $O(m/B)$，截断贡献的条件二阶矩为 $O(m^2\ln N)$。按入口条件中心化后是正交的鞅差，且入口是否发生在 $N$ 以内由该入口的历史决定。沿任一固定几何子列，切比雪夫不等式和 Borel–Cantelli 引理给出累计误差几乎必然为 $o(N)$。从 $N$ 以前开始的任何串长于 $B$ 的概率为 $O(N/B^2)$，沿子列也可求和。跨过视窗的末串误差至多 $mB=o(N)$，记录开头的零串几乎必然有限。采用单调的截点 $m\sim\log_4 T$，实际累计贡献随视窗增大而单调。取可数个趋于一的几何比，便把渐近式扩展到所有 $T$。
 
 恢复每帧自己的截点 $\log_4t$ 时，先略去前 $T/(\ln T)^2$ 帧，总量为 $O(T/\ln T)$。剩余截点夹在 $\lfloor\log_4(T/(\ln T)^2)\rfloor$ 与 $\lceil\log_4T\rceil$ 之间，两端都给同一首项 $AT\ln\ln T/M$。除以 $3T$，得到按帧计的平均修正系数 $A/(3M)=4/(3\pi^2M)$。这些几乎必然结论适用于每个固定输入态在根胞内的条件 Born 律。
+
+### 单个深度与整段窗口的精度 {#klein64-robin-residue-window}
+
+令 $C=e^\gamma$、$D(n)=\sigma(n)/n$、$L_z=\operatorname{lcm}(1,\dots,\lfloor z\rfloor)$、$g_z=\gcd(q_t,L_z)$。饱和奇部的截断误差记作 $F_t(z)=2D(\operatorname{odd}q_t)-2D(\operatorname{odd}g_z)$。射线估计 $\widehat m_t=C\ln(t\ln64)-2D(\operatorname{odd}g_z)$ 一致满足 $\widehat m_t-m_t=F_t(z)+O(\ln t/t)$。因为 $C\ln(t\ln64)-2D(\operatorname{odd}q_t)$ 是整条射线的下界，而补 $\lceil2\log_{64}(t+1)\rceil$ 帧零所得上界与它只差 $O(\ln t/t)$。后一步用到 $64^t\le q_t<2\cdot64^t$、$D(\operatorname{odd}q_t)=O(\ln t)$，以及二进亏量的几何衰减。
+
+前面的奇整除估计给出 $\Pr(G_R,\ d\mid q_t)\ll d^{-\alpha}$，其中 $d\ge64^R$ 为奇数，$\alpha>0$ 为绝对常数，$\bigcup_R G_R$ 为满测集。置 $V=\sum_{p\mid q_t,\ p>z}1/p$，其中 $p$ 为素数。漏读的 Euler 因子总对数至多 $2V+O(z^{-1/2})$。在小素数幂中，$p\le\sqrt z$ 时每项为 $O(1/z)$，$\sqrt z<p\le z$ 的各项可按 $O(p^{-2})$ 求和。取 $s=(\alpha/2)z\ln z$，按无平方因子的乘积展开，再用 $e^{s/p}-1\le(s/p)z^{\alpha/2}$，得到
+$$
+\mathbb E[\mathbf 1_{G_R}e^{sV}]
+\ll\exp(O(s z^{-\alpha/2})).
+$$
+固定 $z=c\ln t$ 和 $R$，由指数界和 Borel–Cantelli 引理，在 $G_R$ 上最终有 $V=O(z^{-\alpha/2}+\ln t/(z\ln z))$。由 Mertens 乘积，$2D(\operatorname{odd}g_z)=O(\ln z)$，故 $\limsup F_t(c\ln t)\le K/c$，其中 $K$ 为绝对常数。又有 $\mathbb E[\mathbf 1_{G_R}V]\ll z^{-\alpha}$。沿 $t_j=\lceil\exp(2^j)\rceil$，$\mathbf 1_{G_R}V\ln z$ 的期望可求和，所以在该子列 $F_{t_j}(c\ln t_j)\to0$。先取所有正有理 $c$，再用单调性，就在同一个满测集上得到任意实数 $c>0$ 的界。当 $z_t/\ln t\to\infty$ 时也可得 $F_t(z_t)\to0$。
+
+### 短观察窗中的素数环带 {#klein64-robin-short-window-band}
+
+沿用前面的标记，在中心切分、中心后的首个角切分及保留角切换处作记号。每次标记后的列高比至多为三。由重复角柱的面积公式，下一间隔 $L$ 超过整数 $v\ge1$ 的条件概率至多是 $(3/(v+3))^2$，其条件均值因而至多 $1+9\int_3^\infty u^{-2}\,du=4$。将标记对齐到下一整帧，列高比至多增至五，每帧至多并入三个标记。
+
+若 $h$ 非减且 $\sum_t h(t)^{-2}<\infty$，取 $N=2^j$、$H=\min(h(N),N)$、$u=H/100$。由凝聚判别，$\sum_j N/H^2<\infty$，故 $H/\sqrt N\to\infty$。头 $10N$ 个间隔中任一个超过 $u$ 的概率为 $O(N/H^2)$。截断间隔 $L\mathbf 1_{L\le u}$ 的条件均值至多四，二阶矩为 $O(\ln H)$。取 $s=(\ln H)/(2u)$，其条件指数矩至多 $1+4s+O(s^2\sqrt H\ln H)$。对 $m=\lfloor H/100\rfloor$ 个连续间隔逐次相乘，截断和超过 $H/4$ 的概率在充分大 $H$ 时至多 $H^{-10}$，指数至多为 $-10.5\ln H+o(1)$。对头 $10N$ 个起点求并后仍可按 $j$ 求和。所以对充分晚的 $N$ 和每个 $T\in[N,2N]$，跨过含子步 $3T$ 的间隔，再读 $m$ 个间隔，所用时间都落在宽 $H$ 帧窗口的前半部。这给出正比于 $H$ 的对齐入口。取 $h(T)=\lfloor T^\theta\rfloor$、$1/2<\theta\le1$ 时同理。
+
+记 $\lambda^3=\lambda^2+\lambda+1$、$\lambda>1$、$\kappa=\ln64/(9\ln\lambda)$。对齐入口处，任意指定的 $r$ 帧尾的条件面积为 $\gg\lambda^{-9r}$。排序列高 $a\le b\le c$ 的角更新逐项不超过 $(c,a+c,b+c)$，故 $a+\lambda b+\lambda^2c$ 至多乘 $\lambda$。中心使这个和至多乘二，并将行列式加倍。因 $2^{2/3}<\lambda$，该和除以行列式绝对值的立方根之后每步至多乘 $\lambda$。由面积公式 $|\det|/(abc)$ 及入口处有界的列高比，得到所述下界。
+
+固定 $X=\ln T$、$Y=X/(\ln X)^2$ 及环带参数 $\delta>0$。取模数 $M=L_Y\prod_{c\ln(2T)<p\le(c+\delta)X}p$，其中乘积取遍素数。素数定理给出 $\ln M=(\delta+o(1))\ln T$。令 $r=\lceil\log_{64} M\rceil$，由 $64^r$ 个连续地址组成的续写区间至少含一个 $M$ 的倍数。写入指定尾的条件概率至少是 $T^{-\delta/\kappa+o(1)}$。从入口顺次选取至少相隔 $r$ 帧的试验，可在窗中完成约为 $H/r$ 次试验。估计失败概率时向未来完成规定次数，入口足够时这些试验自然都落在窗内。若 $H\gg T^\theta$ 且 $\delta<\kappa\theta$，全败的概率至多 $\exp(-T^{\theta-\delta/\kappa+o(1)})$，对整数 $T$ 可求和。对一般收敛窗宽，最终有 $H\ge\sqrt N$，可取 $\delta<\kappa/2$。
+
+命中时读者已见 $L_Y$ 的奇部，环带内每个素数都超过 $c\ln t$，且整除 $q_t$。底数 $2D(\operatorname{odd}L_Y)$ 渐近于 $C\ln X$，环带至少再乘上 $\prod_p(1+1/p)$。分部求和给出此环带上 $\sum_p1/p=(\ln(1+\delta/c)+o(1))/\ln X$。因此漏读的约数比至少是 $C\ln(1+\delta/c)-o(1)$。令 $\delta$ 逼近 $\kappa\theta$ 得到短窗下界，取 $\theta=1$ 即得所述上极限下界。对一般收敛窗宽，令 $\delta$ 逼近 $\kappa/2$，得到窗口最大误差下极限的严格正下界。
+
+### 整窗误差可任意小时的条件 {#klein64-robin-residue-window-criterion}
+
+若 $\sum_t h(t)^{-2}=\infty$，置 $a_t=h(t)^{-2}$、$A_t=\sum_{u\le t}a_u$、$w_t=a_t/[(1+A_t)\ln(e+A_t)]$。对 $A_t$ 作积分比较可见这些权重非增、总和发散，且前 $t$ 项和为 $O(\ln\ln(t+3))$。固定 $c,\varepsilon>0$，由 $V$ 的一阶矩界得 $\Pr(G_R,\ F_t(c\ln t)>\varepsilon)\ll(\ln\ln t)(\ln t)^{-\alpha}$。对给定的权重前缀界作部分求和，可知在 $G_R$ 上这些高误差帧的 $w_t$ 总权几乎必然有限。对 $R$ 取并后仍为满测。
+
+由前面的入口论证，全中心帧有正的下密度。它们的序号 $s_i=O(i)$，故由单调性知其总权发散。删去误差大于 $\varepsilon$ 的入口后仍发散，这个筛只用已经读到的地址。从每个保留入口开始，随后 $h(s_i)$ 帧全为零的条件概率至少为 $h(s_i)^{-2}\ge w_{s_i}$ 的某个固定正倍数。到下一全中心帧时，本次试验已有结果。条件 Borel–Cantelli 引理给出无穷多个成功窗口。窗中奇部固定、截断增大，故处处有 $F_t(c\ln t)\le\varepsilon$。用一致的射线估计即可得到绝对误差至多 $\varepsilon+o(1)$。取可数列 $\varepsilon\downarrow0$，即证判据。先取有理 $c$，再用截断的单调性，即在同一个满测集上得到任意实数 $c>0$ 的判据。平面面积下的满测结论也适用于每个固定输入的根胞条件 Born 律。
