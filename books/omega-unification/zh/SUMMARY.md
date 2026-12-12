@@ -157,6 +157,7 @@
     - [G.8.3 从总体记录标定原生钟的增益与权重](appendix-g-native-population-clock-calibration.md)
       - [有理钟差的分母、出现频率与带符号读数](appendix-g-rational-clock-gap-readouts.md)
     - [G.8.4 原生门间相位与有限目录读数](appendix-g-native-phase-readouts.md)
+    - [公共旋转与逐次角误差下的九次固定 Hopf 读出](appendix-g-native-hopf-nine-reads.md)
     - [球冠在坐标盒中的分辨距离](appendix-g-spherical-cap-box-distance.md)
     - [原生横向探针的分辨率](appendix-a-native-transverse-probe-resolution.md)
     - [原生门的时钟标定与角度读出](appendix-g-native-clock-angles.md)
