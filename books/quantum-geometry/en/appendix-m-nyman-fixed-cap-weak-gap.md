@@ -229,3 +229,42 @@ Along a subsequence with convergent offset in the extended real line, extend the
 :::
 
 The limits apply to the oscillating cap in the relative value law and to paths that repeatedly revisit a finite offset. An explicit uniform bound on the sample errors in terms of the cap and Hessian excess remains open.
+
+## Relative Error of the Scalar Trial
+
+::: {.theorem #thm-app-m-nyman-relative-profile-stability title="Sharp relative stability of the scalar half-gap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RelativeProfileStability.sharp_relative_profile_stability"}
+Use the profile $F_w$ and its positive minimizer $z(w)$ from [@thm-app-m-nyman-optimal-profile-half-gap], with $A,b,D>0$. Put $P(w)=F_w(z(w))>0$, $r=y/z(w)$, and $e=(F_w(y)-P(w))/P(w)$. For every real $w$ and every $y>0$,
+$$
+e \ge \frac{r^{-3}+3r-4}{4},
+\qquad
+(r-1)^2\le\frac{16}{9}e(1+e).
+$$
+For each fixed $r>0$, the excess at $y=r z(w)$ tends to $(r^{-3}+3r-4)/4$ as $w\to-\infty$. Any fixed $r\ne1$ gives sharpness of the coefficient $1/4$.
+:::
+
+::: proof
+At the minimizer, subtracting the tangent to the inverse cube gives the remainder $(b/z^3)(r^{-3}+3r-4)$. The other tangent remainders are nonnegative. The centered radial value at $z$ is at most $2Dz(z-w)_+$, and the stationary equation then gives $P(w)\le4b/z^3$. The identity $r^{-3}+3r-4=(r-1)^2(3/r+2/r^2+1/r^3)$ gives $3(r-1)^2\le 4re$. Since $3r-4\le4e$, this yields the squared error bound. For $w<0$, the extra terms in the exact numerator and denominator divided by $b/z^3$ are proportional to $z^5$, which tends to zero. The full proof is checked by the Lean kernel.
+:::
+
+With $A=b=D=1$, the bounds for $r=1/2$ and $r=2$ are $e\ge11/8$ and $e\ge17/32$, respectively. Both become equalities in the limit $w\to-\infty$. The assumption $b>0$ gives a positive minimum in the relative normalization. With $b=0$ and $w=0$ the infimum is zero and unattained. The assumption $D>0$ gives the shrinking half-gap used for sharpness. With $D=0$ the profile is independent of $w$, and at $r=2$ its relative excess is $29/20$. A finite-scale bound for Hessian samples requires an estimate of the error between the actual Hessian and the scalar profile in the corresponding normalization.
+
+## Finite-Scale Error of the Radial Term
+
+::: {.theorem #thm-app-m-nyman-finite-scale-radial title="Relative comparison of the centered radial curvature" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleRadialComparison.finite_scale_radial_comparison"}
+Let $\rho\in(0,1)$ solve $40-76\rho+53\rho^2-24\rho^3=0$. For $0<c<1$ and $0<m\le1$, write $d=\rho/c$ and $z=\min(1,d)$. With
+$$
+f_c(m)=\frac{8-7cm+6c^2m^2}{2(1-cm)m^5},
+\qquad R=(m-d)^2-(z-d)^2,
+\qquad D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2},
+$$
+there are constants $C\ge0$ and $\eta>0$ such that whenever $|c-\rho|+1-m<\eta$,
+$$
+R\ge0,\qquad |f_c(m)-f_c(z)-DR|\le C(|c-\rho|+1-m)R.
+$$
+:::
+
+::: proof
+The derivatives of $f_c(x)$ and $(x-d)^2$ share a factor $x-d$, which is nonzero strictly between $m$ and $z$ when they differ. Cauchy's mean value theorem compares both differences at the same intermediate point. The resulting coefficient is smooth near $(c,x)=(\rho,1)$ and equals $D$ there. The intermediate depth is at distance at most $\max(1-m,1-z)$ from one, with $1-z\le |c-\rho|/c$. A local Lipschitz bound gives the stated error. When $m=z$, both differences vanish. The full proof is checked by the Lean kernel.
+:::
+
+With $m=1-tr$ and $d=1-tw$, the reference difference divided by $t^2$ is $(r-w)^2-(-w)_+^2$. The bound remains relative to this difference when the two squares nearly cancel. For $c=\rho/(1+s)$, $t=s^2$ and $m=1-s^2$, the offset is $w=-1/s$ and $R=s^3(2+s)$. The comparison covers the radial term. The gap and direction coefficients and a matching estimate for the actual Hessian infimum are still needed for finite-scale sample localization.
