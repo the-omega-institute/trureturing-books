@@ -626,6 +626,38 @@ $$
 
 [相邻专题页](appendix-m-quintic-acquisition.md)保留这些估计的完整证明，并计算固定 $\kappa=d/\sqrt c=\alpha/\sqrt{C_0}$ 时的三次半径系数：在 $0<\kappa<1$、$1\le\kappa<2$、$\kappa\ge2$ 三个区间分别为 $13/16,7/8,17/16$。与下一个被排除阈值保持距离时，误差小于 $480c^4$。在阈值附近，保留范数松弛量的统一公式将误差控制为 $170c^{7/2}$，并给出从下方趋近 $1$ 的 $\sqrt c$ 过渡层和趋近 $2$ 的 $c$ 过渡层。这些仍是手工零时刻证明，不把尖锐端点或碰撞见证转移到正时钟。
 
+### 正时钟如何移动固定预算边界 {#sec-appm-local-quadrature-positive-clock}
+
+零时刻的锐界不能直接搬到正时刻：热流把实规范漂移转成位置偏移。以下给出保留原始预算的手工推导，不是 Lean 验证。固定 $y,\kappa>0$，令
+
+$$
+\begin{aligned}
+\epsilon&=\sqrt c,& C_0&=c/y^2,&\alpha&=\kappa\epsilon/y,\\
+K&=2+c,&H(c)&=\frac1{8192(2+c)^2},&T&=y^2H(c),\\
+\sigma(\kappa)&=\min\{\kappa,\sqrt{12/7}\},&H_*&=1/32768.
+\end{aligned}
+$$
+
+每次实验中的这些预算固定。源仍是精确五次实根多项式，原点阶数为一或二，其余根单重；典范高斯系数为零，$|a|<\alpha$，非零根逆平方和不超过 $C_0$，原始及剥离的初始读数模均不超过 $K$，单根类仍有 $1/4$ 尾预算。不在热流前乘指数。记同一物理源的标量为
+
+$$
+I_F(x,h)=\operatorname{Im}\left[-y\frac{(T_{y^2h}F)'(y(x+i))}{(T_{y^2h}F)(y(x+i))}\right],\qquad
+|x|\le b,\quad 0\le h\le H(c).
+$$
+
+两个候选的中心与时钟可独立未知。对每个固定 $\kappa>0$，存在有限 $M_\kappa,c_\kappa>0$，使 $0<c<c_\kappa$ 时有唯一临界稳健半径 $\beta_{\rm heat}\in(0,1)$，满足
+
+$$
+\begin{aligned}
+\left|\beta_{\rm heat}-\left(\sqrt{1-2H(c)}-2H(c)\sigma(\kappa)\sqrt c\right)\right|&\le M_\kappa c,\\
+\beta_{\rm heat}&=\sqrt{1-2H_*}-\frac{\sigma(\kappa)}{16384}\sqrt c+O_\kappa(c).
+\end{aligned}
+$$
+
+半径更小时有源一致的正加性标量容差；在临界点，无噪声分类仍成立，但每个正一致容差都失败；更大时有两个满足全部原始预算的实际五次源，标量恰好相同。因此无噪声允许半径区间在临界点闭合，正一致噪声容限则要求严格更小的半径。若两个候选都使用已知固定时钟 $h=H(c)$，其自身的临界半径也有同一展开及端点分类，未断言两种精确半径相等。
+
+[正时钟获取半径专题附录](appendix-m-positive-clock-acquisition.md)给出全部原始预算下的完整证明，并求出 $c$ 阶半径修正及 $O_\kappa(c^{3/2})$ 余项。优化单根测量中心抵消了中心固定在零时的漂移罚项；再对单根源取上确界，峰高包络为 $1+c+O(c^2)$。记固定时钟与未知时钟半径分别为 $\beta_f,\beta_u$；两种半径的下一阶修正相同，且 $0\le\beta_f-\beta_u=O_\kappa(c^2)$；该结论不在时钟上限趋零时一致。这里继续比较保留显式常数的工作点。
+
 ### 整个原始热时间窗内的较宽位置范围 {#sec-appm-local-quadrature-wider-window}
 
 现在恢复次数至多五、原始平方倒数预算以及原来的 $K,T$，不改任何物理参数。前面的实际分母、$|q_F|<6$ 和热误差 $1/200$ 在全部实中心成立。对于各自独立未知的 $|R_s|,|R_m|\le3y/4$、$t_s,t_m\in[0,T]$，初始简单源虚部至多 $M<253/200$，初始二重源虚部至少 $32/25$。分别施加热误差便得

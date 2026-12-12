@@ -421,6 +421,7 @@
   - [Quartic gauge widths and position ambiguity](appendix-m-quartic-gauge-widths.md)
   - [Fixed-pair remote noise and the boundary of heat sampling](appendix-m-remote-noise-boundary.md)
   - [Fixed-budget quintic acquisition radii and drift transitions](appendix-m-quintic-acquisition.md)
+  - [Positive-clock quintic acquisition radii and centre optimization](appendix-m-positive-clock-acquisition.md)
   - [Quartic reconstruction from prescribed heat times](appendix-m-quartic-heat-times.md)
 - [Appendix N Resource Ledger of Arithmetic Elimination: Exact Circuits Are Not Sparse Algorithms](appendix-n.md)
 - [Appendix O Forbidden-$1^K$ Encoders, Parry Stationary Laws, and Ternary Matroid Proofs](appendix-o.md)

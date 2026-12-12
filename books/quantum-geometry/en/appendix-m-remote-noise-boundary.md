@@ -626,6 +626,38 @@ Then $B_1\le\beta(c,d)\le B_0$ and $1-c+3c^2/4-6c^3<\beta(c,d)<1-c+3c^2/4$. Bala
 
 [The adjacent technical page](appendix-m-quintic-acquisition.md) retains the complete proofs and evaluates the cubic radius coefficient at fixed $\kappa=d/\sqrt c=\alpha/\sqrt{C_0}$: it is $13/16,7/8,17/16$ on $0<\kappa<1$, $1\le\kappa<2$, $\kappa\ge2$, respectively. Away from the next excluded threshold, the error is less than $480c^4$. Near the thresholds, a uniform formula retaining norm slack bounds the error by $170c^{7/2}$ and gives a $\sqrt c$ layer below $1$ and a $c$ layer below $2$. These remain manual zero-time proofs; they do not transfer the sharp endpoints or collision witnesses to positive clocks.
 
+### How a positive clock moves the fixed-budget boundary {#sec-appm-local-quadrature-positive-clock}
+
+The sharp zero-time boundary does not transfer directly to positive time: heat converts real gauge drift into a position displacement. The following manual derivation retains the original budgets; it is not Lean verification. Fix $y,\kappa>0$ and set
+
+$$
+\begin{aligned}
+\epsilon&=\sqrt c,& C_0&=c/y^2,&\alpha&=\kappa\epsilon/y,\\
+K&=2+c,&H(c)&=\frac1{8192(2+c)^2},&T&=y^2H(c),\\
+\sigma(\kappa)&=\min\{\kappa,\sqrt{12/7}\},&H_*&=1/32768.
+\end{aligned}
+$$
+
+These budgets stay fixed within each experiment. Sources remain real-rooted exact quintics of origin order one or two, with simple remaining roots, zero canonical Gaussian coefficient, $|a|<\alpha$, nonorigin inverse-square sum at most $C_0$, both raw and stripped initial reading moduli at most $K$, and the simple-class tail cap $1/4$. No exponential is applied before heat. The scalar of the same physical source is
+
+$$
+I_F(x,h)=\operatorname{Im}\left[-y\frac{(T_{y^2h}F)'(y(x+i))}{(T_{y^2h}F)(y(x+i))}\right],\qquad
+|x|\le b,\quad 0\le h\le H(c).
+$$
+
+Centres and clocks may be independently unknown for the two candidates. For every fixed $\kappa>0$, finite constants $M_\kappa,c_\kappa>0$ exist such that, for $0<c<c_\kappa$, a unique critical robust radius $\beta_{\rm heat}\in(0,1)$ satisfies
+
+$$
+\begin{aligned}
+\left|\beta_{\rm heat}-\left(\sqrt{1-2H(c)}-2H(c)\sigma(\kappa)\sqrt c\right)\right|&\le M_\kappa c,\\
+\beta_{\rm heat}&=\sqrt{1-2H_*}-\frac{\sigma(\kappa)}{16384}\sqrt c+O_\kappa(c).
+\end{aligned}
+$$
+
+Below it there is a positive source-uniform additive scalar tolerance. At the critical radius noiseless classification still succeeds, while every positive uniform tolerance fails. Above it two actual quintics satisfying every original budget have identical scalars. Thus the admissible noiseless radius interval is closed at the critical point; positive uniform noise tolerance requires a strictly smaller radius. If both candidates use the known fixed clock $h=H(c)$, their own critical radius has the same expansion and endpoint classification; equality of the two exact radii is not asserted.
+
+The [positive-clock acquisition appendix](appendix-m-positive-clock-acquisition.md) gives the complete proof under every original budget, with the order-$c$ radius correction and an $O_\kappa(c^{3/2})$ remainder. Optimizing each simple centre cancels the drift penalty of fixing it at zero; taking the supremum over simple sources then gives the peak-height envelope $1+c+O(c^2)$. Write $\beta_f,\beta_u$ for the fixed-clock and unknown-clock radii. They have the same next correction and satisfy $0\le\beta_f-\beta_u=O_\kappa(c^2)$; this is nonuniform as the clock cutoff tends to zero. Here we continue with operating points retaining explicit constants.
+
 ### A wider position interval throughout the original heat window {#sec-appm-local-quadrature-wider-window}
 
 Now restore degree at most five, the original inverse-square budget and the original $K,T$, without changing any physical parameter. The actual denominator bound, $|q_F|<6$ and heat error $1/200$ hold at every real centre. For independently unknown $|R_s|,|R_m|\le3y/4$ and $t_s,t_m\in[0,T]$, the initial simple reading is at most $M<253/200$ and the initial double reading is at least $32/25$. Applying the heat error separately gives
