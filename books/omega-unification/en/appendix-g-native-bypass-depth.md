@@ -351,3 +351,21 @@ n_\alpha\sim
 {a^2\kappa_\infty^2 h_*^2\Delta^2D^4}.
 $$
 A fixed positive flip probability gives order $D^{-4}\ell^4$. On the calibrated balanced orthogonal routes this is order $L^{-12}\log^4(1/L)$ in the common total length $L$. [Calibrated shutter](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+## Reference calibration at the critical cutoff {#ou-native-bypass-echo-cost}
+
+How much of the observation cost comes from implementing the reference lag $\tau$? Use the registered zero $\pi$ S arc and outer semicircle at the common terminal clock. One echo traverses four segments with mirrored displacements $z=c\Gamma$ and $-z$. Its spin action $\exp(-2ic\Gamma Z_{\rm P})$ contributes relative phase $4c\Gamma$. The same signed mark drives every call. With common chart radius $R>0$ and largest retained magnitude $T_+$, require $|c|T_+\le R$ on every control branch. Between calls allow mark-independent operations, memory and feed-forward. The only access to the mark is through these echoes.
+
+Suppose two retained ordinates $\gamma_1,\gamma_2$ have separation $s>0$ with $s|\tau|\le\pi$. For exact synthesis of the conditional phase channel with factor $e^{i\Gamma\tau}$, the least worst-case call count is
+$$
+m_*=\left\lceil\frac{T_+|\tau|}{4R}\right\rceil .
+$$
+The identity handles zero lag. Otherwise take $c=\tau/(4m_*)$ on a fixed axis throughout.
+
+For the converse, input $|+\rangle$, store measurement records coherently and pad terminated branches with identities to $m$ slots. Each controlled call has derivative in the real drive variable of operator norm at most $2R/T_+$ on every record sector. The product rule bounds the speed of the dilated unit vector by $2mR/T_+$. Its path length bounds the angle given by the arccosine of absolute overlap. Discarding memory cannot increase the Bures angle, so the output angle at the two marks is at most $2mRs/T_+$. The required outputs have overlap magnitude $|\cos(s\tau/2)|$, hence angle $s|\tau|/2$. This proves the lower bound even when synthesis is required only on the discrete catalogue.
+
+At $TD\sim\lambda\ell$ with $\ell=\log(1/D)$, the zero count gives $T_+\sim T$ since every fixed terminal fraction of the band eventually contains ordinates. Two fixed distinct ordinates meet the angle condition as $\tau\to0$. For the balanced routes with $D\sim d_0L^3$ and $\tau\sim t_0L^2$ for positive constants,
+$$
+m_*\sim\frac{\lambda t_0}{4R d_0}\frac{\ell}{L}.
+$$
+Charge each fresh shot for at least one and at most six separately synthesized reference channels at this cost. At a regular obstructed cutoff with absolute inclusive count offset bounded above and away from zero, the resulting registered traversal budgets are $\Theta(L^{-10}\log^6(1/L))$ for comparable flips and $\Theta(L^{-13}\log^5(1/L))$ for fixed positive flip probability below $1/2$. Each shot incurs a factor of order $4m_*$. This accounting assumes continuous registered arcs and fresh calibration. A lower bound for unrestricted native gate implementations would require a separate reduction.
