@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "482a3f0f7c06959e5e8cdb951f7e82cf17c17b0c",
-  "pinned_at": "2026-12-12T12:01:28Z",
+  "commit": "d73c513f02c33ef5ddbfe8d50c1f977642d2dd44",
+  "pinned_at": "2026-12-12T12:36:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28133,6 +28133,19 @@
       "statement_id": "sha256:2f679621d74794c574e26a6dbd58ef6ac0a6d928ea249e0f434c80330d276ab4",
       "line": 397,
       "signature": "theorem continuousKernel_fourier (ξ : ℝ) : 𝓕 (fun w : ℝ => (continuousKernel w : ℂ)) (ξ / (2 * π)) = (carlemanSpectrum ξ : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CarlemanSpectrumVariation.carlemanSpectrum_variation": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CarlemanSpectrumVariation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.carlemanSpectrum_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:0f51e3df64516896ed7689199ce726008b06bf3e87f9a375c80d0f16954702a4",
+      "line": 196,
+      "signature": "theorem carlemanSpectrum_variation (s : Set ℝ) : eVariationOn carlemanSpectrum s ≤ ENNReal.ofReal (1 / 2) ∧ eVariationOn carlemanSpectrum univ = ENNReal.ofReal (∫ x : ℝ, |deriv carlemanSpectrum x|) ∧ (∫ x : ℝ, |deriv carlemanSpectrum x|) = 1 / 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
