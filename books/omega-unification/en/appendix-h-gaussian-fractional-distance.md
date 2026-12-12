@@ -732,7 +732,7 @@ $$
 =\ell/\pi+1/2 .
 $$
 
-The last integral uses evenness and monotonicity on the positive half-line. The function $f(\theta)=\|F_\theta-C_0\|_1$ is periodic, and the reverse triangle inequality gives $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$. On each interval $[\theta_p,\theta_{p+1}]$, with $\theta_n=2\pi$, the difference between the left sample and the interval mean is bounded by the variation on that interval. Hence
+The last integral uses evenness and monotonicity on the positive half-line. The [Lean proof of scalar variation](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanSpectrumVariation.carlemanSpectrum_variation) verifies that the total variation of $g$ on the full frequency axis equals the integral of $|g'|$, with both equal to $1/2$. The function $f(\theta)=\|F_\theta-C_0\|_1$ is periodic, and the reverse triangle inequality gives $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$. On each interval $[\theta_p,\theta_{p+1}]$, with $\theta_n=2\pi$, the difference between the left sample and the interval mean is bounded by the variation on that interval. Hence
 
 $$
 \left|\sum_{p=0}^{n-1} f(\theta_p)-n\int_0^{2\pi}f(\theta)\,\frac{d\theta}{2\pi}\right|
