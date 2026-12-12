@@ -483,7 +483,25 @@ $$
 
    **整数迹与有限周期（手工推导与数值证书）。** 对含 $m$ 个块的循环，原矩阵积的两个特征值是 $\theta^k$、$\theta^{2m-k}$，因为周期特征值是正单位，行列式为 $\theta^{2m}$。正单位由 $\theta$ 生成。若有单位 $\epsilon\in(1,\theta)$，其共轭为 $\pm1/\epsilon$，它的 $\sqrt2$ 系数就严格介于零与一之间。每一步使实坐标和放大到原来的 $1$ 至 $\sqrt2$ 倍之间，内点的两端均严格，故 $0<k<m$。置 $j=m-k$。令 $U=\begin{pmatrix}1&2+\sqrt2\\1&-\sqrt2\end{pmatrix}$、$C=\begin{pmatrix}1&2\\1&0\end{pmatrix}$、$K=CU^{-1}$。直接相乘，$\sqrt2\theta K A^{-2}K^{-1}$ 和 $\sqrt2\theta K B^{-2}K^{-1}$ 分别等于 $a=\begin{pmatrix}3&1\\1&1\end{pmatrix}$ 与 $b=\begin{pmatrix}1&1\\1&3\end{pmatrix}$。取逆使字反转，迹方程因此化成反转后的整数矩阵积的迹等于 $(\sqrt2)^m(\theta^j+\theta^{-j})$。每两个矩阵的乘积都可整除 $2$，除后的四种矩阵按 $aa,ab,ba,bb$ 顺序为 $R^2L^2,RLR,LRL,L^2R^2$，其中 $R=\begin{pmatrix}1&1\\0&1\end{pmatrix}$、$L=\begin{pmatrix}1&0\\1&1\end{pmatrix}$。若 $\theta^j=u_j+v_j\sqrt2$，该积的迹除以 $2^{\lfloor m/2\rfloor}$ 后，目标在偶数 $m$ 时为 $2u_j$，奇数 $m$ 时为 $4v_j$，且整性要求 $j\equiv m\pmod 2$。
 
-   固定版本的程序逐个比较 $2\le m\le36$ 的本原混合块字，每个循环置换类取一个代表。共查 $3{,}933{,}898{,}962$ 个代表，零命中。因此 $\mathbb Q(\sqrt2)$ 上的混合循环若存在，最短周期至少为 $74$。更长块字能否满足迹方程仍开放。 [周期 72 的整数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f8ce15f62132675476500c96514fb65b3d0a36c4/experiments/quantum-geometry/octant-edge-block-periods)
+   **异块交界与指数亏损（手工推导）。** 归一化矩阵 $a_0=a/\sqrt2$、$b_0=b/\sqrt2$ 的行列式均为一，算子范数均为 $\theta$。设 $W=M_1\cdots M_m$ 为这两种矩阵组成的积，$r=2h$ 为循环中异块交界的个数，首尾也计入。$W$ 与 $\prod_{i=1}^m M_i^{1/2}M_{i+1}^{1/2}$ 相似，其中 $M_{m+1}=M_1$。同块交界的因子范数为 $\theta$，异块交界的范数平方为 $\rho(a_0b_0)=2+\sqrt3$。因此 $\rho(W)\le\theta^{m-r}(2+\sqrt3)^{r/2}$。全交替字达到这个界。由 $(2+\sqrt3)^2<\theta^3$，若混合字命中目标 $\rho(W)=\theta^j$，则 $r<4(m-j)$。
+
+   取 $\eta=\theta^{-2}=3-2\sqrt2$。在 $a_0$ 的正交特征基中，$b_0$ 的两条特征轴与原轴成 $45^\circ$，因为矩阵 $a-2I$ 与 $b-2I$ 反对易。调整第二基矢的符号后，长度为 $\ell$ 的两个同块段除去 $\theta^\ell$ 分别得到 $D(\eta^\ell)$ 与 $C(\eta^\ell)/2$，其中
+   $$
+   D(u)=\begin{pmatrix}1&0\\0&u\end{pmatrix},\qquad C(u)=\begin{pmatrix}1+u&1-u\\1-u&1+u\end{pmatrix}.
+   $$
+   记 $L_b$ 为各 $b$ 段长度组成的多重集，$L$ 为全体段长度组成的多重集。对 $\widehat W=W/\theta^m$，积中始终选第一坐标的路径给出 $\rho(\widehat W)\ge 2^{-h}\prod_{\ell\in L_b}(1+\eta^\ell)>2^{-h}$，交换字母可用 $a$ 段的乘积作同样的下界。把 $C(u)$ 的四个元素都放大到 $1+u$，则 $\rho(\widehat W)\le2^{-h}\prod_{\ell\in L}(1+\eta^\ell)$。若 $m-j=2$，交界上界给出 $r<8$。若 $r\le4$，对角路径给出的下界超过 $1/4>\eta$。所以 $r=6$。上界及 $(1+\eta)(1+\eta^2)^5<8\eta$ 要求至少两个长度为一的段。又因 $(1+\eta)^2=8\eta$，任一字母若已有两个单块段，该字母第三段便使下界严格超过 $\eta$。因此两种字母各有一个单块段。
+
+   两个单块段若不相邻，设 $a$ 单块段两侧的 $b$ 段参数为 $y,z>0$。从另一个 $a$ 段的第一坐标切开。在 $a$ 单块段依次选第一、第二坐标的两条路径给出一个对角元的下界 $(1+\eta)[(1+y)(1+z)+\eta(1-y)(1-z)]/8$，它严格大于 $\eta$。若两个单块段相邻，循环移位与转置逆序可将积写成 $8\widehat W=D(\eta)C(\eta)D(x)C(y)D(z)C(w)$，其余四个参数各等于 $\eta^2$ 或属于 $(0,\eta^3]$。此时 $\det\widehat W=\eta^2xyzw$。记 $\alpha=6\eta$、$\beta=2-4\eta$、$\gamma=2-8\eta$，把 $\eta$ 代入特征方程可得必要条件 $F=0$，其中
+   $$
+   \begin{aligned}
+   F&=8(\operatorname{tr}\widehat W-\eta-\eta xyzw)\\
+    &=-2\eta^2+\alpha\big((x+w)(1+yz)+(w-x)(y-z)\big)\\
+    &\qquad+\beta(y+z-yz)+\gamma xw(1-y-z)-2xyzw.
+   \end{aligned}
+   $$
+   在 $[0,\eta^2]^4$ 上，$F$ 的线性系数大于 $1$，高次系数的绝对值至多为 $2$。由 $\eta^2<0.03$，各偏导均为正。至少两个参数等于 $\eta^2$ 时，只留下这两个参数即得 $F\ge(2\alpha-2)\eta^2-4\eta^4/3>0$，因为二次项系数的绝对值小于 $4/3$。至多一个参数等于 $\eta^2$ 时，由 $0.1715<\eta<0.1716$，线性部分小于 $1.32(0.03+0.0051)+2(1.03)(0.0051)=0.056838$，高次项绝对值之和小于 $0.0011$，而 $2\eta^2>0.058$。故 $F<0$。两种情形都排除 $\eta$ 为特征值。因此混合周期若存在，偶数亏损 $m-j$ 至少为 $4$。
+
+   固定版本的程序逐个比较 $2\le m\le36$ 的本原混合块字，每个循环置换类取一个代表。共查 $3{,}933{,}898{,}962$ 个代表，零命中。因此 $\mathbb Q(\sqrt2)$ 上的混合循环若存在，最短周期至少为 $74$。更长且指数亏损至少为四的块字能否满足迹方程仍开放。 [周期 72 的整数复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f8ce15f62132675476500c96514fb65b3d0a36c4/experiments/quantum-geometry/octant-edge-block-periods)
 
    若同时要求所有有限地址的方向都可写成根标架下非负整数坐标的方向，则对任意正实数 $\lambda$ 都恢复唯一性。第二层顶点 $(1+\lambda,\lambda,0)$ 具有有理方向，必有 $\lambda\in\mathbb Q$。再由棱上覆盖判据得到 $\lambda=1$。反过来，本原边和使每个有限地址具有有理方向，上文的整数势给出每个有理方向的有限地址。故有限地址方向集恰等于非负整数坐标方向集，当且仅当 $\lambda=1$。
 
