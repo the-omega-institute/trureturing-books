@@ -623,3 +623,264 @@ S(\tau,t_*)-S(\tau,0)
 \end{aligned}
 $$
 因此多项式的平方给出 $\tau^2$ 阶重叠增益的五个对数系数。由精确基准损失 $U(\tau)/M$ 减去此增益，可得同步后的损失，其主项仍为 $\tau L/(2M)$。
+
+## 从完整素数核恢复时钟同步系数
+
+`ARGUED` 设 $K$ 是修正后的算术核，$M=K(0)$。正零点纵坐标按解析重数计数，每次出现的权重为 $a_\gamma=2/(\gamma^2+1/4)$。用本库冻结的[黎曼猜想](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Zeros/GRH.lean#L18)将零点相位化为实数。将[积分显式公式](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280)中的共轭零点配对，得到 $K(t)=\sum_{\gamma>0}a_\gamma\cos(\gamma t)$ 与 $\sum a_\gamma=M$。$K$ 的算术表达保留全部 Mangoldt 斜坡项和平凡零点修正。
+
+对 $b>0$ 定义
+$$
+H(b)=b\int_0^\infty e^{-bt}(M-K(t))\,dt
+=\sum_{\gamma>0}\frac{a_\gamma\gamma^2}{\gamma^2+b^2},
+\qquad H(0)=M.
+$$
+因 $0\le 1-\cos(\gamma t)\le 2$ 且总质量有限，求和与积分可以交换。令 $B=c/\rho_0$ 与 $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$，局部同步定理的坐标时钟曲率为
+$$
+m_2(B)=\mathbb{E}\Omega^2=\frac{B^2H(B)}{M}.
+$$
+另令 $R(b)=b^{-1}(\xi'/\xi)(1/2+b)$。在 $w=-ib$ 处应用[正纵坐标平方预解式](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Zeros/Resolvent/XiSquareExteriorRemainder.lean#L353)，再与 $\xi(1/2+iw)$ 复合，得到 $R(b)=\sum_{\gamma>0}2/(\gamma^2+b^2)$。部分分式恒等式给出
+$$
+H(b)=\frac{b^2R(b)-M/4}{b^2-1/4}\quad (b\ne 1/2),\qquad
+H(1/2)=M+\tfrac14R'(1/2).
+$$
+在 $1/2$ 处使用 $R(1/2)=M$ 连续延拓。对 $b>1/2$，取 $s=1/2+b$，由绝对收敛的 $\zeta'/\zeta(s)=-\sum_{n\ge2}\Lambda(n)n^{-s}$ 加上完备化因子的对数导数计算 $\xi'/\xi$。完整算术核的积分在整个正半轴上给出同一个 $H$。
+
+### 同步有限部分的算术表达
+
+记 $d=\log(2\pi)$，保留原定义的纵坐标硬截断
+$$
+C_B=\lim_{T\to\infty}\left[\sum_{0<\gamma\le T}
+a_\gamma\gamma\Omega(\gamma)-\frac{B}{2\pi}\log^2 T+
+\frac{Bd}{\pi}\log T\right].
+$$
+它有如下绝对收敛的算术表达式
+$$
+\frac{C_B}{B}=\frac{2}{\pi}\left[
+\int_0^1 H(\sqrt{B^2+u^2})\,du+
+\int_1^\infty\left(H(\sqrt{B^2+u^2})-\frac{\log u-d}{2u}\right)du
+\right]-\frac{\pi}{8}.
+$$
+冻结的[尖点二次余项界](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L337)给出
+$$
+M-K(t)=\tfrac12t\log(1/t)-\tfrac12(\gamma_E-1+d)t+O(t^2).
+$$
+在拉普拉斯积分中代入 $x=bt$，再用 $\int_0^\infty xe^{-x}\log x\,dx=1-\gamma_E$，得到 $H(b)=(\log b-d)/(2b)+O(b^{-2})$。在 $0<t\le1/2$ 积分二次余项，在外侧用 $|K(t)|\le M$，即可控制该误差。第二个被积函数在无穷远处为 $O_B(u^{-2})$。
+
+为求截断修正，令 $s_\gamma=\sqrt{\gamma^2+B^2}$，$W_B(x)=\sum_{s_\gamma\le x}a_\gamma\gamma^2/s_\gamma$。使用保留重数的计数式 $N_+(T)=T(\log T-d-1)/(2\pi)+O(\log^2(2T))$ 作分部求和，得到
+$$
+W_B(x)=\frac{\log^2 x}{2\pi}-\frac{d\log x}{\pi}
++\frac{C_B}{B}+O_B(\log^2(2x)/x).
+$$
+因为 $a_\gamma\gamma^2/s_\gamma=2/\gamma+O_B(\gamma^{-3})$，作为纵坐标函数的导数为 $O_B(\gamma^{-2})$，计数余项的边界项和尾积分均为 $O_B(\log^2(2x)/x)$。把纵坐标的截断点从 $x$ 移到 $\sqrt{x^2-B^2}$，主项仅改变 $O_B(x^{-2}\log x)$。
+
+由 Tonelli 定理，
+$$
+\frac2\pi\int_0^T H(\sqrt{B^2+u^2})\,du
+=\sum_\gamma\frac{a_\gamma\gamma^2}{s_\gamma}\frac2\pi\arctan(T/s_\gamma)
+=\frac2\pi\int_0^\infty\frac{W_B(Tv)}{1+v^2}\,dv.
+$$
+在这个概率密度下，$\mathbb{E}v^z=\sec(\pi z/2)$（$|z|<1$），所以 $\log v$ 的均值为零，方差为 $\pi^2/4$。二次多项式的积分使常数增加 $\pi/8$。在 $Tv\ge1$ 的区域按 $v=1$ 分割，积分 $\log^2(2Tv)/(Tv)$ 得到 $O_B(\log^3 T/T)$ 的误差。在 $Tv<1$ 的区域，$W_B$ 有界，余项积分为 $O_B(T^{-1}\int_0^1(1+|\log x|^2)dx)$。扣除截断多项式和增加的 $\pi/8$，即得上式。
+
+当 $B$ 趋向无穷时，
+$$
+m_2(B)=\frac{B}{2M}(\log B-d)+\frac{7-M}{4M}+o(1),\qquad
+\frac{C_B}{B}=-\frac{\log^2(B/2)}{2\pi}+
+\frac{d}{\pi}\log(B/2)-\frac{\pi}{12}+\frac{7-M}{4B}+o(B^{-1}).
+$$
+冻结的[尖点二次极限](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L183)给出 $K(t)$ 的 $t^2$ 项系数 $(M-7)/8$。经拉普拉斯缩放，$H(b)=(\log b-d)/(2b)+(7-M)/(4b^2)+o(b^{-2})$。在 $b=\sqrt{B^2+u^2}$ 处积分第二项并乘 $2/\pi$，得到 $(7-M)/(4B)$。由于 $b\ge B$，余项的积分为 $o(B^{-1})$。主项积分中代入 $u=B\sinh v$，令 $r=\operatorname{arsinh}(T/B)$，剩余的积分为
+$$
+\frac{1}{\pi}\left[\frac{r^2}{2}+(\log(B/2)-d)r+
+\int_0^r\log(1+e^{-2v})\,dv\right].
+$$
+将最后的被积函数展开为绝对可积的指数级数，积分极限为 $\pi^2/24$。再用 $r=\log T-\log(B/2)+o(1/\log T)$，扣除截断项和 $\pi/8$。
+
+### 算术读出的稳定性
+
+两个修正余弦核有相同质量 $M$，若其一致误差至多为 $\epsilon$，相应的 $m_2(B)$ 之差至多为 $B^2\epsilon/M$。若两核还有相同的尖点主项，且在正半轴满足 $|K_1(t)-K_2(t)|\le L t^2$，则积分公式给出
+$$
+|C_{B,1}/B-C_{B,2}/B|
+\le\frac2\pi\int_0^\infty\min\!\left(\epsilon,\frac{2L}{B^2+u^2}\right)du
+\le\frac4\pi\sqrt{2L\epsilon}.
+$$
+各核使用同一硬截断减项并满足上述截断比较式时，该结论也适用。仅凭一致误差无法在这类谱上控制有限部分。把固定正纵坐标 $\gamma_0$ 的质量 $\delta$ 移到新频率 $G$，余弦核至多改变 $2\delta$。扰动解析且在零点二阶消失，因此保留两个尖点主项。$C_B/B$ 的变化为
+$$
+\delta\left(\frac{G^2}{\sqrt{G^2+B^2}}-\frac{\gamma_0^2}{\sqrt{\gamma_0^2+B^2}}\right),
+$$
+固定 $\delta$ 后，变化随 $G$ 趋于无穷而无限增大。这个例子改变的是正谱分布，仍保留基准尖点与总质量。固定 $B,L>0$，当 $\epsilon$ 趋于零时取 $\delta=\epsilon/2$ 与 $G=\sqrt{2L/\delta-\gamma_0^2}$。由 $|1-\cos x|\le x^2/2$ 得到二次界 $Lt^2$，此时 $C_B/B$ 的变化渐近于 $\sqrt{L\epsilon}$。因此在正谱类中围绕实际核扰动时，平方根估计的指数仍是最优的。
+
+## 从时钟同步系数恢复素数幂
+
+`ARGUED` 同步系数随速度参数 $B$ 的变化可分辨各个算术项。总质量固定为 $M=K(0)$。记 $K_{\rm bg}$ 为修正算术核去掉全部 Mangoldt 斜坡项后的显式背景。对 $t\ge0$，完整斜坡公式给出
+$$
+K(t)=K_{\rm bg}(t)+\sum_{n\ge2}K_n(t),\qquad
+K_n(t)=\Lambda(n)\left(\frac{e^{t/2}}n-e^{-t/2}\right)\mathbf1_{t\ge\log n}.
+$$
+[完整斜坡公式](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtLaplace.lean#L81)
+
+背景保留初等项和平凡零点项，其零点附近的展开与 $K$ 相同。对 $b>1/2$，非零斜坡项在 $H(b)=b\int_0^\infty e^{-bt}(M-K(t))dt$ 中的贡献为
+$$
+-F_n(b),\qquad F_n(b)=\frac{b\,\Lambda(n)n^{-b-1/2}}{b^2-1/4}.
+$$
+从 $\log n$ 到无穷分别积分两个指数，乘 $b\Lambda(n)$ 前的积分差为 $n^{-b-1/2}((b-1/2)^{-1}-(b+1/2)^{-1})$。单独积分斜坡项在 $b\le1/2$ 时发散。在 $b>1/2$ 时可对正项用 Tonelli 定理，由 $\Lambda(n)\le\log n$ 得到收敛。对应的 $m_2(B)$ 项为 $-B^2F_n(B)/M$。
+
+令 $J_B=C_B/B$，用同一个收敛公式将 $K$ 换成 $K_{\rm bg}$，定义 $J_{\rm bg}(B)$。当 $B>1/2$，正差 $P(B)=J_{\rm bg}(B)-J_B$ 满足
+$$
+P(B)=\sum_{n\ge2}P_n(B),\qquad
+P_n(B)=\frac{2\Lambda(n)}{\pi\sqrt n}
+\int_0^\infty\frac{B^2\cosh^2 v}{B^2\cosh^2 v-1/4}\,
+             e^{-B\log(n)\cosh v}\,dv .
+$$
+在 $P=(2/\pi)\int_0^\infty\sum_n F_n(\sqrt{B^2+u^2})du$ 中代入 $u=B\sinh v$。这些正积分的总和收敛。由 $\cosh v\ge1+v^2/2$，$e^{-a\cosh v}$ 的积分不超过 $e^{-a}\sqrt{\pi/(2a)}$。有理因子介于 $1$ 和 $(1-1/(4B^2))^{-1}$ 之间，因此级数可由 $\sum_{n\ge2}n^{-B-1/2}\sqrt{\log n}$ 乘一个只依赖 $B$ 的常数控制。完整修正核的 $J_B$ 仍对所有 $B>0$ 有定义。
+
+### 精确反演与首个未扣除的素数幂
+
+记 $F=\sum_n F_n$。换元 $y=B^2+u^2$ 得到
+$$
+P(\sqrt{x})=\frac1\pi\int_x^\infty\frac{F(\sqrt{y})}{\sqrt{y-x}}\,dy,\qquad x>1/4.
+$$
+再次作半阶积分。由 Tonelli 定理和 $\int_x^y((y-v)(v-x))^{-1/2}\,dv=\pi$，
+$$
+\int_x^\infty\frac{P(\sqrt v)}{\sqrt{v-x}}\,dv=\int_x^\infty F(\sqrt{y})\,dy.
+$$
+对 $x$ 取负导数即恢复 $F(\sqrt{x})$。这里 $F$ 在 $b>1/2$ 的任意紧子区间一致收敛，所以连续。因而可恢复每个实数 $s>1$ 处绝对收敛的 Dirichlet 级数 $\sum_n\Lambda(n)n^{-s}$。在无穷远处，指数衰减率确定首个非零项的下标，乘回指数因子得到系数；扣除该项后重复，即得全部权重。
+
+同步曲线在反演前已有相同的素数幂次序。对固定的 $n$ 且 $\Lambda(n)>0$，在 $P_n(B)$ 的积分中取 $v=w/\sqrt{B\log n}$。有理因子一致趋于一，$\mathcal K_0$ 的高斯积分估计给出
+$$
+P_n(B)\sim \sqrt{\frac{2}{\pi B}}\frac{\Lambda(n)}{\sqrt{n\log n}}\,n^{-B}.
+$$
+设已扣除小于 $q$ 的所有素数幂的精确响应，$q$ 是第一个剩余素数幂。若下一个为 $r>q$，则 $n\ge r$ 的相对贡献为 $O((q/r)^B)$。固定 $B_0>1/2$，在 $B\ge\max(B_0,1)$ 时，尾项由以下式子乘一个常数控制
+$$
+B^{-1/2}r^{-(B-B_0)}
+       \sum_{n\ge r}\frac{\Lambda(n)n^{-B_0-1/2}}{\sqrt{\log n}}.
+$$
+于是可从余量 $P_{\ge q}$ 读出首项衰减率和系数
+$$
+-\lim_{B\to\infty}\frac{\log P_{\ge q}(B)}B=\log q,\qquad
+\lim_{B\to\infty}\sqrt{\frac{\pi B}2}\,q^BP_{\ge q}(B)
+ =\frac{\Lambda(q)}{\sqrt{q\log q}}.
+$$
+由跨速度参数的精确数据即可恢复完整核中的素数幂。每次扣除都使用前一项的完整响应。
+
+## 从有界速度区间反演素数响应
+
+`ARGUED` 从钟响应中扣除已知背景和指标小于 $q\ge2$ 的所有精确已知项。记其余系数为 $0\le a_n\le\log n$，并设
+$$
+g(x)=\frac{\sqrt x}{x-1/4},\qquad f(x)=g(x)\sum_{n\ge q}a_n n^{-\sqrt x-1/2},\qquad
+p(x)=P_{\ge q}(\sqrt x)=\frac1\pi\int_x^\infty\frac{f(y)}{\sqrt{y-x}}\,dy.
+$$
+完整 Mangoldt 斜坡对应 $a_n=\Lambda(n)$。设扣除后的读数 $\widetilde p(B^2)$ 在 $[b_0,L]$ 上可测，其中 $1/2<b_0<L$，逐点误差至多为 $\epsilon$。该误差包含背景扣除的不确定性。
+
+设 $V=L^2$。对 $b_0^2\le x-h<x+h<V$，定义
+$$
+A_V(u)=\int_u^V\frac{\widetilde p(v)}{\sqrt{v-u}}\,dv,\qquad
+\widehat f(x)=\frac{A_V(x-h)-A_V(x+h)}{2h}.
+$$
+以 $a_n=\log n$ 替换 $f$ 的全部系数，所得上包络在 $x-h$ 的二阶导数记为 $M_2$。设 $U=\widetilde p(V)+\epsilon$、$d=V-x-h$、$\ell=\log q$，则
+$$
+\widehat f-E_{\mathrm{noise}}-E_{\mathrm{cut}}-M_2h^2/6
+\ \le\ f(x)\ \le\ \widehat f+E_{\mathrm{noise}},
+$$
+其中
+$$
+E_{\mathrm{noise}}
+=\frac{\epsilon}{h}\bigl(2\sqrt{2h}+\sqrt{V-x-h}-\sqrt{V-x+h}\bigr)
+\le 2\sqrt{2}\,\epsilon h^{-1/2},
+\qquad
+E_{\mathrm{cut}}
+=U\min\left\{d^{-1/2},\frac{L/\ell+1/\ell^2}{d^{3/2}}\right\}.
+$$
+
+完整的第二次 Abel 积分是 $\int_u^\infty f(y)\,dy$，其对称差分等于 $f$ 在 $[x-h,x+h]$ 上的平均。将 $g(y)$ 展开为 $\sum_{k\ge0}4^{-k}y^{-k-1/2}$。各求和项和每个 $n^{-\sqrt y}$ 的零、一、二阶导数分别取符号 $+,-,+$，绝对值均不增。乘积法则给出整个平均区间上的 $0\le f''(y)\le M_2$。在 $y>1/4$ 的紧子区间上，所有级数及其前两阶导数都一致收敛，比较级数为 $n^{-\sigma-1/2}$ 乘以 $\log n$ 的固定次幂，其中 $\sigma>1/2$。由凸性和 Taylor 公式，平均值介于 $f(x)$ 与 $f(x)+M_2h^2/6$ 之间。
+
+被截去的 Abel 积分 $T(u)=\int_V^\infty p(v)(v-u)^{-1/2}\,dv$ 随 $u$ 增大。截断使估计值增加 $(T(x+h)-T(x-h))/(2h)$，增量至多为 $\tfrac12\int_V^\infty p(v)(v-x-h)^{-3/2}\,dv$。在钟响应的正双曲余弦积分表示中，有理因子 $B^2\cosh^2 w/(B^2\cosh^2 w-1/4)$ 随 $B$ 递减。对 $n\ge q$ 和 $B\ge L$，指数因子相对于 $L$ 处的比值至多为 $\exp(-(B-L)\log q)$。因此 $v\ge V$ 时有 $p(v)\le U\exp(-\ell(\sqrt v-L))$。用一控制指数项即得第一式截断界。再用 $d^{-3/2}$ 控制分母因子并代换 $v=B^2$，得到第二式。噪声的差分核在 $[x-h,x+h)$ 上为正，在 $(x+h,V]$ 上为负。其精确 $L^1$ 范数给出 $E_{\mathrm{noise}}$，在两段取相反符号的噪声可达到该界。固定内部点 $x$，当 $\epsilon$ 趋于零时取 $h$ 正比于 $\epsilon^{2/5}$，噪声与平均误差之和为 $O(\epsilon^{4/5})$。截断误差由 $E_{\mathrm{cut}}$ 单独计入。
+
+对平方速度 $v_0=b_0^2<\cdots<v_m=V$ 的有限采样也可计算误差界。若读数 $y_i$ 的误差至多为 $\epsilon$，则单调性给出 $[v_i,v_{i+1}]$ 上的 $y_{i+1}-\epsilon\le p(v)\le y_i+\epsilon$。在各区间取常值 $(y_i+y_{i+1})/2$，将其误差界 $\epsilon+(y_i-y_{i+1})/2$ 代入噪声积分。区间权重是两个平方根倒数的差的积分，在 $x-h$、$x+h$ 处分段即可精确计算。端点上界仍为 $U=y_m+\epsilon$。
+
+若要求单个系数的界，令 $b=\sqrt x$、$W=q^{b+1/2}f(x)/g(x)$。将 $f$ 的两侧界乘以同一正因子，得到 $W^-\le W\le W^+$。若其余大于 $q$ 的指标均不小于 $r>q$，则
+$$
+\max\left(0,W^--\sum_{n\ge r}(\log n)(q/n)^{b+1/2}\right)
+\ \le\ a_q\ \le\ \min(\log q,W^+).
+$$
+因 $(\log t)t^{-b-1/2}$ 在 $t\ge3$ 上递减，求和上界可用首项加从 $r$ 到无穷的积分。也可用第二个内部速度控制尾项。若 $b_1<b_2$ 给出读数区间 $[W_i^-,W_i^+]$，并令 $\rho=(q/r)^{b_2-b_1}$，则
+$$
+a_q\ge\frac{W_2^- -\rho W_1^+}{1-\rho},\qquad a_q\le W_2^+.
+$$
+逐项比较即得 $0\le W_2-a_q\le\rho(W_1-a_q)$。
+
+在该系数类中，任一开放速度区间上的精确连续数据唯一确定系数序列。双曲余弦积分在 $\operatorname{Re}B>1/2$ 上全纯。在 $\operatorname{Re}B\ge\sigma>1/2$ 的紧子集上，有理因子的绝对值至多为 $(1-1/(4\sigma^2))^{-1}$，前述实速度 $\sigma$ 的 Gaussian 界控制整个积分级数。由恒等定理得到整个实半直线 $B>1/2$ 上的响应，再由完整 Abel 反演及 Dirichlet 系数唯一性得到序列。
+
+### 固定最高速度时的系数误差界
+
+设同一系数类中的两个序列在 $q$ 以下一致，在整个 $[b_0,L]$ 上与同一组读数的误差均至多为 $\epsilon$，且 $q$ 以上的差异只出现在不小于 $r>q$ 的指标。总可取 $r=q+1$。固定 $1/2<\sigma<b_0$ 并定义
+$$
+M=\sqrt{\frac{2}{\pi\sigma}}\frac{q^\sigma}{1-1/(4\sigma^2)}
+         \sum_{n\ge q}\sqrt{\log n}\,n^{-\sigma-1/2},
+\quad
+\tau=\log\frac{M}{2q^L\epsilon},
+\quad
+c=\frac{2(b_0-\sigma)}{1+\log\!\big(4(L-\sigma)/(L-b_0)\big)} .
+$$
+若 $0<2q^L\epsilon<M$，则任一满足 $B>L$ 且 $B\log q\ge1$ 的实数 $B$ 都给出
+$$
+|a_q-a'_q|
+\le \frac{\pi e\sqrt{q\log q}}{2}\,M\sqrt B
+      \left(\exp\!\left(-\frac{c\tau}{B+L-2\sigma}\right)
+                        +(q/r)^{B-\sigma}\right).
+$$
+令 $\eta=\log(r/q)$，当 $\tau$ 充分大时取 $B=\sqrt{c\tau/\eta}$。由 $B^2/(B+L-2\sigma)\ge B-(L-2\sigma)$，固定速度区间以及 $q,r,\sigma$ 时，可行系数集的直径至多为 $O(\tau^{1/4}\exp(-\sqrt{c\eta\tau}))$。
+
+令 $R(z)=e^{z\log q}(P_{\ge q}(z)-P'_{\ge q}(z))$。Gaussian 界给出闭半平面 $\operatorname{Re}z\ge\sigma$ 上的 $|R|\le M$，因为对 $n\ge q$ 有 $(q/n)^{\operatorname{Re}z}\le (q/n)^\sigma$。观测区间上 $|R|\le2q^L\epsilon$。在沿 $[b_0,L]$ 切开的开半平面上取调和函数
+$$
+w(z)=\frac1D\int_{b_0}^L\log\left|\frac{z+t-2\sigma}{z-t}\right|\,dt,
+\qquad
+D=(L-b_0)\left(1+\log\frac{4(L-\sigma)}{L-b_0}\right).
+$$
+它在竖直边界上为零，并在无穷远处一致趋于零。切口处的连续边界值至多为一，因为此处 $|z+t-2\sigma|\le2(L-\sigma)$，且 $-\log|z-t|$ 的积分在区间中点最大。对 $\log(|R|/M)+\tau w$ 用最大值原理，得到 $|R(z)|\le M e^{-\tau w(z)}$。当 $B>L$ 为实数，被积函数为 $\log(1+2(t-\sigma)/(B-t))\ge2(b_0-\sigma)/(B+L-2\sigma)$，故 $w(B)\ge c/(B+L-2\sigma)$。
+
+在实速度 $B$ 处，同一 Gaussian 界将 $R$ 的 $n\ge r$ 部分控制在 $M(q/r)^{B-\sigma}$ 以内。单位权重响应满足 $q^B\kappa_q(B)\ge 2e^{-1}/(\pi\sqrt{qB\log q})$。将双曲余弦积分限制到 $0\le v\le(B\log q)^{-1/2}\le1$，用 $\cosh v\le1+v^2$，并以一为有理因子下界即可。将 $R$ 本身及尾项的界除以上述响应下界，得到系数估计。
+
+### 初始有限段系数的同时误差界
+
+若两个候选序列都符合 $[b_0,L]$ 上的同一组数据，则无需假设共同前缀，也可比较任一固定 $N\ge2$ 之前的系数。上式中的 $M$ 与 $\tau$ 取 $q=2$。在 $B+j$ 处，其中 $0\le j\le N-2$，将响应差写成
+$$
+P(B+j)-P'(B+j)
+=\sum_{n=2}^{N}\frac{\kappa_n(B+j)}{\kappa_n(B)}\,\kappa_n(B)(a_n-a'_n)
+ +\sum_{n>N}\kappa_n(B+j)(a_n-a'_n).
+$$
+对有限段内的每个 $n$，前述钟反演的大 $B$ 渐近式给出 $\kappa_n(B+j)/\kappa_n(B)\to n^{-j}$。极限矩阵是以互异的 $1/2,\ldots,1/N$ 为节点的 Vandermonde 矩阵。它的逆和 $B$ 充分大时各矩阵的逆，在最大行和范数下有统一上界。
+
+取 $q=2$ 的延拓界将各行左侧同时控制在 $M2^{-B}\exp(-c\tau/(B+N-2+L-2\sigma))$ 以内。Gaussian 界将各行尾项控制在 $B^{-1/2}(N+1)^{-B}$ 的常数倍以内。应用有界矩阵逆，再使用 $\kappa_n(B)$ 的下界，对 $2\le n\le N$ 一致得到
+$$
+|a_n-a'_n|
+\le C_N\left[
+  \sqrt B\,(n/2)^B\exp\left(-\frac{c\tau}{B+N-2+L-2\sigma}\right)
+  +(n/(N+1))^B\right],
+$$
+其中 $C_N$ 还依赖固定的速度区间与 $\sigma$。当 $\tau$ 充分大时取 $B=\sqrt{c\tau/\log((N+1)/2)}$。初始有限段的可行系数集在最大范数下的直径至多为
+$$
+O\left(\tau^{1/4}\exp\left[
+-\log((N+1)/N)\sqrt{\frac{c\tau}{\log((N+1)/2)}}
+\right]\right).
+$$
+该界比较所有与测量区间相容的序列，$B+j$ 处的值仅通过解析延拓进入推导。
+
+### 有限个速度的精确读数仍有系数歧义
+
+在上述正系数类中，给定任意有限个两两不同的速度 $B_i>1/2$，存在在各速度处都与 Mangoldt 响应完全相同，而在任一指定指标 $q$ 处改变了 $a_q$ 的响应。改动可仅涉及 $q$ 和有限个更大的指标，并可任意小。
+
+以 $\kappa_n(B)$ 记指标 $n$ 取单位权重时的响应。对每个固定的 $B>1/2$，有
+$$
+\kappa_n(B)\sim \sqrt{\frac{2}{\pi B}}\,
+   \frac{(1-1/(4B^2))^{-1}}{\sqrt{\log n}}\,n^{-B-1/2}
+\qquad(n\to\infty).
+$$
+在双曲余弦积分中取 $v=w/\sqrt{B\log n}$。Gaussian 界依旧适用，有理因子趋于 $(1-1/(4B^2))^{-1}$。设 $v_n=(\kappa_n(B_i))_i$。对每个非零实向量 $d$，当 $n$ 足够大时，$d\cdot v_n$ 的符号由满足 $d_i\ne0$ 的最小 $B_i$ 所对应的 $d_i$ 决定。
+
+从 Mangoldt 权重出发，可在非素数幂处增加系数，也可在素数处减少系数。对任一非零 $d$，这两类指标都无界，因此其中一类给出 $n>q$，使允许的带符号响应向量与 $d$ 的点积严格为负。满足这一条件的 $d$ 构成单位方向球面上的开覆盖，可取有限子覆盖。由超平面分离定理，零点在对应有限个向量的凸包内部，因而这些向量生成整个响应空间的正锥。选取 $q$ 处允许的符号 $s=1$ 或 $-1$，将 $-s v_q$ 写成上述尾部向量的非负线性组合。将此组合及 $q$ 处的改动同乘一个充分小的正数，所有系数仍在 $[0,\log n]$ 中，且在列出的每个速度处响应改动为零。该歧义针对上述系数类，精确 Mangoldt 序列是其中一个候选。
+
+一致噪声给同一正系数类带来分辨率限制。考虑仅在 $q$ 处相差 $\alpha$ 的两个序列，其中 $0<\alpha\le\log q$。它们在 $[b_0,L]$ 上的最大距离是 $\alpha\kappa_q(b_0)$，其中 $\kappa_q$ 是 $q$ 处系数取一时的响应。Gaussian 界给出
+$$
+\alpha\kappa_q(b_0)
+\le \alpha\sqrt{\frac{2}{\pi b_0}}(1-1/(4b_0^2))^{-1}\frac{q^{-b_0-1/2}}{\sqrt{\log q}}.
+$$
+若右端至多为 $2\epsilon$，两条曲线的中点同时符合两组系数的误差约束。任何估计器在该类上的最坏系数误差至少为 $\alpha/2$。在算术应用中，上述反演区间用于 RH 钟恒等式中的精确 Mangoldt 系数。

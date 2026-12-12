@@ -412,7 +412,7 @@ $$
 
 这里可把矩形算子嵌入相应 Hilbert 空间直和的非对角块来应用乘积界。施加 $1-\Pi_{A,\ell}$ 至多使误差加倍，因此尾格和跨侧块也受这个误差控制。[冻结的乘积迹类性](#thm-ou-gaussian-hs-product-class) · [冻结的乘积范数界](#thm-ou-gaussian-hs-product-bound)
 
-取 $x=e^{-s}$、$z=e^{-t}$，酉变换分别带入 Jacobian 平方根 $e^{-s/2}$、$e^{-t/2}$。去掉常相位后，模型越窗核为 $h(t-s)=1/[4\pi\cosh((t-s)/2)]$，其中 $0<s<n\ell$、$t\in\mathbb R$。令 $q=e^w$，则 $h$ 的卷积乘子为 $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$。故 Gram 卷积乘子为 $g(\xi)=1/(4\cosh^2(\pi\xi))$。将 Gram 核变回正半轴上的距离坐标，可直接积分
+取 $x=e^{-s}$、$z=e^{-t}$，酉变换分别带入 Jacobian 平方根 $e^{-s/2}$、$e^{-t/2}$。去掉常相位后，模型越窗核为 $h(t-s)=1/[4\pi\cosh((t-s)/2)]$，其中 $0<s<n\ell$、$t\in\mathbb R$。令 $q=e^w$，则 $h$ 的卷积乘子为 $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$。故 Gram 卷积乘子为 $g(\xi)=1/(4\cosh^2(\pi\xi))$。Lean 验证了[连续 Hankel 核的傅里叶乘子](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanFourier.continuousKernel_fourier)。将 Gram 核变回正半轴上的距离坐标，可直接积分
 
 $$
 \frac{\sqrt{xy}}{4\pi^2}\int_0^\infty\frac{dz}{(x+z)(y+z)}

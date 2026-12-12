@@ -412,7 +412,7 @@ $$
 
 The rectangular maps can be placed in off-diagonal blocks of the appropriate Hilbert space direct sum to apply the product bound. Applying $1-\Pi_{A,\ell}$ at most doubles the error, which thus accounts for the tail cells and the blocks between sides. [Frozen trace-class product membership](#thm-ou-gaussian-hs-product-class) · [Frozen product norm bound](#thm-ou-gaussian-hs-product-bound)
 
-The changes of variables $x=e^{-s}$ and $z=e^{-t}$ give the unitary Jacobian factors $e^{-s/2}$ and $e^{-t/2}$. Up to a constant phase, the model crossing kernel becomes $h(t-s)=1/[4\pi\cosh((t-s)/2)]$ on $0<s<n\ell$, $t\in\mathbb R$. With $q=e^w$, the convolution multiplier of $h$ is $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$. The Gram convolution multiplier is therefore $g(\xi)=1/(4\cosh^2(\pi\xi))$. Returning to the positive distance coordinates gives the Gram kernel by direct integration,
+The changes of variables $x=e^{-s}$ and $z=e^{-t}$ give the unitary Jacobian factors $e^{-s/2}$ and $e^{-t/2}$. Up to a constant phase, the model crossing kernel becomes $h(t-s)=1/[4\pi\cosh((t-s)/2)]$ on $0<s<n\ell$, $t\in\mathbb R$. With $q=e^w$, the convolution multiplier of $h$ is $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$. The Gram convolution multiplier is therefore $g(\xi)=1/(4\cosh^2(\pi\xi))$. Lean verifies the [Fourier multiplier of the continuous Hankel kernel](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanFourier.continuousKernel_fourier). Returning to the positive distance coordinates gives the Gram kernel by direct integration,
 
 $$
 \frac{\sqrt{xy}}{4\pi^2}\int_0^\infty\frac{dz}{(x+z)(y+z)}
