@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e8d77b9560701b02a36cccef83cb328d7ceebb95",
-  "pinned_at": "2026-12-12T11:10:19Z",
+  "commit": "7334923560cd4ace69f88cc626652843c8235eee",
+  "pinned_at": "2026-12-12T12:06:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1751,7 +1751,7 @@
       "module": "D5/S3/Analytic/Interpolation/ConcaveKernelDividedDifference",
       "name": "D5.S3.Analytic.Interpolation.ConcaveKernelDividedDifference.three_node_slope_sub_slope_neg_of_lobe_bound",
       "kind": "theorem",
-      "statement_id": "sha256:bd616fea876ba5f5da9aac18386cadb4f7c83dfee909100dad84e6cf3a83f687",
+      "statement_id": "sha256:d7b6de847f48beac56c96fe0d490cdf9c3d373771fb9311608a1fdde11638f8d",
       "line": 226,
       "signature": "theorem three_node_slope_sub_slope_neg_of_lobe_bound {left mid right a b c : ℝ} {f fp fpp : ℝ → ℝ} (hlm : left < mid) (hmr : mid < right) (hab : a < b) (hbc : b < c) (hcr : c ≤ right) (hf : ∀ t ∈ Icc left right, HasDerivAt f (fp t) t) (hfp : ∀ t ∈ Icc left right, HasDerivAt fp (fpp t) t) (hfpp : ContinuousOn fpp (Icc (min a left) right)) (hneg : ∀ t ∈ Ioo left right \\ Icc a b, fpp t < 0) (hbound : (∫ t in a..b, max (fpp t) 0) < ∫ t in b..c, -fpp t * ((c - t) / (c - a))) : (f right - f mid) / (right - mid) < (f mid - f left) / (mid - left)",
       "axioms": [
@@ -2485,8 +2485,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.AllPathWeakGap.all_path_weak_gap_relative_asymptotic",
       "kind": "theorem",
-      "statement_id": "sha256:f31ec60da840e9873a1909330b04c8968b001e488855c449b5ed2446faebe48a",
-      "line": 529,
+      "statement_id": "sha256:2e62ae5c3d5468256ffcd6250507d6ab114eb4d689da1e57a51e15aee5155a36",
+      "line": 530,
       "signature": "theorem all_path_weak_gap_relative_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
@@ -2592,7 +2592,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedMovingCapWeakGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SaturatedMovingCapWeakGap.saturated_moving_cap_weak_gap_asymptotic",
       "kind": "theorem",
-      "statement_id": "sha256:8e27e503b01dca05f0a1e6a4d0438f3145a57bed764f93a2fb310d586e36a39c",
+      "statement_id": "sha256:319a679027ec3585a39749a80efde337cd3a78a708b999f79f7f93749083d6bd",
       "line": 313,
       "signature": "theorem saturated_moving_cap_weak_gap_asymptotic : let readCurvature",
       "axioms": [
@@ -42981,11 +42981,24 @@
         "propext"
       ]
     },
+    "D5/S3/QuantumBounds/AnisotropicCHSHArcCount.arc_count_law": {
+      "module": "D5/S3/QuantumBounds/AnisotropicCHSHArcCount",
+      "name": "D5.S3.QuantumBounds.AnisotropicCHSHArcCount.arc_count_law",
+      "kind": "theorem",
+      "statement_id": "sha256:2a096a82dd1554e9f73a364d7af28b76338ad6f531d5a32bed2b203a5f1a2cf0",
+      "line": 402,
+      "signature": "theorem arc_count_law {a b : ℝ} (hb : 0 ≤ b) (hba : b ≤ a) (ha : a ≤ 1) (α t β : ℝ) : let frequencies",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/QuantumBounds/AnisotropicCHSHRotation.diagonal_pi_div_three": {
       "module": "D5/S3/QuantumBounds/AnisotropicCHSHRotation",
       "name": "D5.S3.QuantumBounds.AnisotropicCHSHRotation.diagonal_pi_div_three",
       "kind": "theorem",
-      "statement_id": "sha256:a992cc07b3e88c2846ace707c767a51a50f3d81cfce5d75a500d71f24e1fd298",
+      "statement_id": "sha256:5d7f51d9f6c530a4980ddb002ae272a979a91998dec36b1c8f8b5d579cd4069d",
       "line": 362,
       "signature": "theorem diagonal_pi_div_three (γ : ℝ) : let amplitudes",
       "axioms": [
@@ -42998,7 +43011,7 @@
       "module": "D5/S3/QuantumBounds/AnisotropicCHSHRotation",
       "name": "D5.S3.QuantumBounds.AnisotropicCHSHRotation.rotation_law",
       "kind": "theorem",
-      "statement_id": "sha256:a992cc07b3e88c2846ace707c767a51a50f3d81cfce5d75a500d71f24e1fd298",
+      "statement_id": "sha256:5d7f51d9f6c530a4980ddb002ae272a979a91998dec36b1c8f8b5d579cd4069d",
       "line": 285,
       "signature": "theorem rotation_law {p q : Plane} (β : ℝ) (hp : lengthSq p ≤ 1) (hq : lengthSq q ≤ 1) : let event",
       "axioms": [

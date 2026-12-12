@@ -248,6 +248,31 @@ $$
 
 [^hall-cheng-fixed-openings]: Hall, Michael J. W., and Shuming Cheng. 2022. “Generalising the Horodecki Criterion to Nonprojective Qubit Observables.” *Journal of Physics A: Mathematical and Theoretical* 55 (4), 045301. [10.1088/1751-8121/ac44ee](https://doi.org/10.1088/1751-8121/ac44ee).
 
+在对角张量的例子里继续转动 Alice，可以问一个关于整个半圈的问题。Bob 恰好有零条、一条、两条非空违反弧的概率各是多少？
+
+::: {.theorem #thm-planar-chsh-arc-count title="均匀转动 Alice 时的 CHSH 违反弧数分布" lean="D5/S3/QuantumBounds/AnisotropicCHSHArcCount.arc_count_law"}
+取 $T=\operatorname{diag}(a,b)$，其中 $0\le b\le a\le1$。固定张角 $\alpha,\beta$，令 Alice 的第一支箭头 $\gamma$ 在模 $\pi$ 的圆上均匀取值。记 $N$ 为 Bob 非空严格违反弧的条数。沿用 [@thm-anisotropic-chsh-rotation] 的两个平方振幅，$N=\mathbf 1_{\{U>1\}}+\mathbf 1_{\{V>1\}}$。设
+$$
+m=\frac{a^2+b^2}{2}+ab|\sin\alpha\sin\beta|,\qquad
+A=\cos\alpha,\qquad B=\sin\alpha\cos\beta,\qquad
+r=\frac{a^2-b^2}{2}\sqrt{A^2+B^2}.
+$$
+如果 $r=0$，则 $m>1$ 时恒有 $N=2$，$m\le1$ 时恒有 $N=0$。如果 $r>0$，令 $h$ 为把 $(1-m)/r$ 截到 $[-1,1]$ 后的反余弦，并令 $\Delta=\arccos\bigl((A^2-B^2)/(A^2+B^2)\bigr)$。写 $u_+=\max(u,0)$，记
+$$
+p=\frac{h}{\pi},\qquad
+j=\frac{(2h-\Delta)_++(2h-(2\pi-\Delta))_+}{2\pi}.
+$$
+那么 $(\Pr(N=0),\Pr(N=1),\Pr(N=2))=(1-2p+j,\ 2p-2j,\ j)$。这个分布与所选半圈的起点无关。
+:::
+
+::: {.proof #pf-planar-chsh-arc-count}
+换成倍角 $x=2\gamma+\alpha$，就可以在整圈上取均匀长度。展开两个平方振幅，得到 $m+\frac{a^2-b^2}{2}(A\cos x\pm B\sin x)$。振幅 $r$ 为零时，两式恒等于 $m$。在 $r>0$ 的情形下，计算弧长时，两个超阈值集合都可用半宽为 $h$ 的弧来表示，两中心的圆周距离为 $\Delta$。把第一个集合放在 $(-h,h)$ 中，把第二个中心放在 $\Delta$。第二个集合只有中心在 $\Delta$ 与 $\Delta-2\pi$ 的两份平移能与第一个在正长度上重叠，故交集比例是 $j$。各集合占 $p$，于是只落入一个的比例是 $2p-2j$，两个都没落入的比例是 $1-2p+j$。等于阈值的点不激活弧。特别地，谐波的最小值等于阈值时，挖去的点不改变长度。完整证明由 Lean 内核检查。
+:::
+
+仍取 $T=\operatorname{diag}(1,1/2)$，两边张角为 $\pi/3$ 时有 $h=\pi/2$ 和 $\Delta=\arccos(1/7)$。一条弧的概率是 $\Delta/\pi$，零条和两条的概率各为 $(\pi-\Delta)/(2\pi)$。
+
+令 $t=\arcsin(3/4)$。把这个张量的两个张角改成 $(\pi/2,t)$，两个中心恰好相对，因此除了两个等号点，总有一条非空弧。交换两个张角后，两个中心重合，半圈朝向给零条弧，另一半给两条。两个模型的最优 CHSH 值都等于 $2\sqrt{m+r}$，而且每条弧各有一半的机会非空。两条弧会不会在同一 Alice 朝向下同时出现，由中心距离决定。
+
 ::: {.remark #rem-bell-chsh-literature title="一般经典局域隐变量上界、一般 Tsirelson 定理与无超光速通信边界（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 在将本章的形式化定理与量子基础物理文献对照时，应当严格区分以下三个层面的经典与量子结论：
 
