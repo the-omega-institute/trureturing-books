@@ -369,3 +369,29 @@ $$
 m_*\sim\frac{\lambda t_0}{4R d_0}\frac{\ell}{L}.
 $$
 Charge each fresh shot for at least one and at most six separately synthesized reference channels at this cost. At a regular obstructed cutoff with absolute inclusive count offset bounded above and away from zero, the resulting registered traversal budgets are $\Theta(L^{-10}\log^6(1/L))$ for comparable flips and $\Theta(L^{-13}\log^5(1/L))$ for fixed positive flip probability below $1/2$. Each shot incurs a factor of order $4m_*$. This accounting assumes continuous registered arcs and fresh calibration. A lower bound for unrestricted native gate implementations would require a separate reduction.
+
+## When a phase error removes the six-slot obstruction {#ou-native-bypass-phase-cap}
+
+Keep the same signed mark in all six slots and repeat the same odd phase error $\delta(\Gamma)$ in each. At count difference $j$ the dark probability becomes $\mathbb E[1-\cos(j(D\Gamma+\delta(\Gamma)))]/2$. Let $\epsilon_*$ be the least uniform bound on $|\delta|$ permitting some such error to make all twelve inverse Fourier weights nonnegative. This is the point at which an error can first restore exact native matching.
+
+Write $\ell=\log(1/D)$ and assume $TD\sim\lambda\ell$ on an obstructed branch with $g=-w_6^T\asymp D^2/\ell^2$. For $a=(-2,2,-2,2,-2,1)$ put $h(u)=1+\sum_{j=1}^6a_j\cos(ju)$. The largest attainable sixth weight under cap $\epsilon$ is
+$$
+F(\epsilon)=\frac1{12Z_T}\sum_{0<\gamma\le T}
+\frac{m_\gamma}{\gamma^2+1/4}\max_{|u-D\gamma|\le\epsilon}h(u).
+$$
+Each positive ordinate chooses its shift independently and oddness fixes its partner. This continuous nondecreasing function can be evaluated with a finite list. Indeed $h(u)=P(\cos u)$ with $P(q)=2q(q-1)(2q-1)(2q+1)(4q^2-3)$. Test endpoints, multiples of $\pi$ and all phases in the interval whose cosine is a root of $P'$. Its five roots interlace the six distinct roots of $P$.
+
+Since $h'(u)=-6u+O(u^3)$ near zero, the signed Poisson law gives
+$$
+A=\mathbb E|h'(D\Gamma)|=\frac{3D\ell^2}{2\pi Z}+O(D\ell).
+$$
+Indeed partial summation of the positive zero count through $X=1/D$ against $t/(t^2+1/4)$ gives $\ell^2/(4\pi)+O(\ell)$ from the density $\log(t/(2\pi))/(2\pi)$, with bounded contribution from the logarithmic counting remainder. The weighted cubic moment through $X$ is $O(X^2\ell)$ by bounding each summand per occurrence by $X$. The tail mass is $O(D\ell)$ by dyadic summation and $Z-Z_T=O(D)$.
+
+Taylor's inequality with bounded second derivative gives $F(\epsilon)=-g+\epsilon A/12+O(\epsilon^2)$, with the linear term attained by $\delta(\Gamma)=\epsilon\,\mathrm{sgn}(h'(D\Gamma))$. For $\epsilon\asymp g/(D\ell^2)$ the remainder is $o(g)$. The same split gives $\mathbb E|\sin(jD\Gamma)|=O(D\ell^2)$, so every other weight moves by at most $O(g)$ uniformly over these errors. Its initial margin is of order $D$, $D\ell$ or one. Thus the first zero of $F$ gives the exact threshold for small $D$, and
+$$
+\epsilon_*\sim\frac{8\pi Zg}{D\ell^2}.
+$$
+
+At a regular switch write $h_*$ for the kernel value at the predicted cutoff and $\Delta$ for the inclusive count offset with $|\Delta|\asymp1$. Substituting $g\sim |h_*\Delta|D^2/(12Z\lambda^2\ell^2)$ gives $\epsilon_*\sim 2\pi|h_*\Delta|D/(3\lambda^2\ell^4)$. Restricting the error to a lag drift $\delta(\Gamma)=s\Gamma$ instead gives least $|s|\sim24\pi Z\lambda g/|h_*|$ by the fixed-cutoff derivative and its constant sign near the tuned root. The corresponding maximum phase is $T_+|s|\sim2\pi|\Delta|D/\ell$.
+
+For $m$ same-axis echoes with mirrored displacements, let each signed displacement parameter have odd error bounded by $e_z$, repeated across slots. Reserve at least that much chart slack. The total phase error is bounded by $4me_z$. Hence for balanced routes with $m\asymp\log(1/L)/L$, taking $e_z=o(L^4/\log^5(1/L))$ preserves the leading deficit. Independent errors on the four segments would require a different model.
