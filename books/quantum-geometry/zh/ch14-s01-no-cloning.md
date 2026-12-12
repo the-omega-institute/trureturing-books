@@ -71,6 +71,24 @@ $$
 
 于是，一维成功辅助空间即使允许每个标签取任意复相位，成功率也至多为 $2/3$。二维成功辅助空间足以达到 $4/5$。例如取辅助态 $(1,\omega^{2j})/\sqrt2$，它们的 Gram 矩阵正是 $3Q/2$。把这组输入与输出的 Gram 谱代入 Dunjko 与 Andersson（2012，[§3.1，式 (9)–(12)](https://arxiv.org/pdf/1206.5093v1#page=8)）的对称变换线性规划，按式 (9) 的归一化约定计算卷积，也得到不限制辅助空间维数时的 $4/5$。[^trine-symmetric-program]
 
+如果三种输入等可能出现，但装置对每种输入可以有不同的成功率，是否能用一部分标签的较高成功率弥补另一些标签的损失？把成功辅助态乘上对应的成功振幅，记所得向量族的 Gram 矩阵为 $S$。对角元 $S_{jj}$ 就是标签 $j$ 的成功率，平均成功率是 $\operatorname{Re}\operatorname{tr}(S)/3$。与上面一样，只需把 $pC$ 换成 $S$，失败 Gram 便是 $R=A-B\circ S$。
+
+::: {.theorem #thm-trine-average-optimum title="赤道三态克隆的平均成功率与唯一最优 Gram 矩阵" lean="D5/S3/Quantum/PureState/TrineHeraldedCloning.mean_success_bound D5/S3/Quantum/PureState/TrineHeraldedCloning.mean_success_eq_iff"}
+对上述两份到三份的三态 Gram 矩阵 $A,B$，若 $S$ 与 $R=A-B\circ S$ 都半正定，则 $\operatorname{Re}\operatorname{tr}(S)/3\le4/5$。对于任意一对 $3\times3$ 复矩阵 $S,R$，两个半正定条件、差额等式与平均成功率等于 $4/5$ 同时成立，当且仅当 $S=6(I-P)/5$ 且 $R=3P/5$。
+:::
+
+::: {.proof #pf-trine-average-optimum}
+令 $Q=I-P$，$D$ 为只保留 $S$ 对角元的对角矩阵。由 $B\circ S=(9D-S)/8$ 及 $Q_{jj}=2/3$，取迹可得
+
+$$
+12-5\operatorname{tr}(S)=\operatorname{tr}(PS)+8\operatorname{tr}(QR).
+$$
+
+右边两项分别是半正定压缩 $PSP$ 和 $QRQ$ 的迹，因而都非负。若取等号，$QRQ$ 的迹为零。由于 $QRQ$ 半正定且迹为零，$QRQ=0$。半正定性又保证 $x^*Rx=0$ 时 $Rx=0$，所以 $R$ 在 $Q$ 的像上为零。于是 $R$ 的像包含在 $P$ 的一维像中，其迹为 $3-12/5=3/5$，从而 $R=3P/5$。$B$ 的每个条目都非零，所以用 $B\circ S=A-R$ 逐项恢复得 $S=6Q/5$。反过来，这正是把上面 $p=4/5$ 的成功 Gram $C$ 乘以 $4/5$ 所得的可行矩阵。完整证明由 Lean 内核检查。
+:::
+
+因此，所有达到最优平均值的装置都有相同的三个成功率 $S_{jj}=4/5$。Dunjko 与 Andersson 的均匀化引理保证总有一个均匀装置可达到最优平均值。等号分类则确定了所有最优装置的 Gram 矩阵。[Dunjko 与 Andersson，§3，引理 2](https://arxiv.org/pdf/1206.5093v1#page=5)
+
 下面的通用近似克隆对任意纯输入都交出输出，保真度衡量副本的准确程度。
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="Bužek–Hillery 通用 1→2 克隆等距与 5/6 最优性边界"}
