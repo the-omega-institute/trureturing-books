@@ -248,6 +248,31 @@ At the three angles $-\pi/6,0,\pi/3$ in the diagonal example, substitution gives
 
 [^hall-cheng-fixed-openings]: Hall, Michael J. W., and Shuming Cheng. 2022. “Generalising the Horodecki Criterion to Nonprojective Qubit Observables.” *Journal of Physics A: Mathematical and Theoretical* 55 (4), 045301. [10.1088/1751-8121/ac44ee](https://doi.org/10.1088/1751-8121/ac44ee).
 
+In the diagonal example, keep turning Alice and ask about the whole half-turn. How often does Bob have exactly zero, one, or two nonempty violation arcs?
+
+::: {.theorem #thm-planar-chsh-arc-count title="Distribution of CHSH violation arc counts under uniform Alice rotation" lean="D5/S3/QuantumBounds/AnisotropicCHSHArcCount.arc_count_law"}
+Take $T=\operatorname{diag}(a,b)$ with $0\le b\le a\le1$. Fix the openings $\alpha,\beta$, and let Alice's first direction $\gamma$ be uniform on the circle modulo $\pi$. Let $N$ count Bob's nonempty strict violation arcs. With the squared half-amplitudes in [@thm-anisotropic-chsh-rotation], $N=\mathbf 1_{\{U>1\}}+\mathbf 1_{\{V>1\}}$. Set
+$$
+m=\frac{a^2+b^2}{2}+ab|\sin\alpha\sin\beta|,\qquad
+A=\cos\alpha,\qquad B=\sin\alpha\cos\beta,\qquad
+r=\frac{a^2-b^2}{2}\sqrt{A^2+B^2}.
+$$
+If $r=0$, then $N=2$ everywhere for $m>1$ and $N=0$ everywhere for $m\le1$. If $r>0$, let $h$ be the arccosine of $(1-m)/r$ clipped to $[-1,1]$, and put $\Delta=\arccos\bigl((A^2-B^2)/(A^2+B^2)\bigr)$. Write $u_+=\max(u,0)$ and define
+$$
+p=\frac{h}{\pi},\qquad
+j=\frac{(2h-\Delta)_++(2h-(2\pi-\Delta))_+}{2\pi}.
+$$
+Then $(\Pr(N=0),\Pr(N=1),\Pr(N=2))=(1-2p+j,\ 2p-2j,\ j)$. The distribution is independent of the chosen half-turn's starting angle.
+:::
+
+::: {.proof #pf-planar-chsh-arc-count}
+The doubled angle $x=2\gamma+\alpha$ has uniform length on the full circle. Expanding the squared half-amplitudes gives $m+\frac{a^2-b^2}{2}(A\cos x\pm B\sin x)$. At $r=0$ both expressions equal $m$. For $r>0$ the two superlevel sets have half-width $h$ for the length calculation, and their centers are separated by circular distance $\Delta$. Place the first interval at $(-h,h)$ and the second center at $\Delta$. Only the copies of the second interval centered at $\Delta$ and $\Delta-2\pi$ can overlap the first in positive length. Their two contributions give intersection proportion $j$. Each set covers proportion $p$, so exactly one covers proportion $2p-2j$, and the complement of their union covers $1-2p+j$. Equality at the threshold leaves the corresponding arc empty. In particular, when a harmonic reaches equality at its minimum, the removed point has zero length. The full proof is checked by the Lean kernel.
+:::
+
+For $T=\operatorname{diag}(1,1/2)$ and $\alpha=\beta=\pi/3$, we have $h=\pi/2$ and $\Delta=\arccos(1/7)$. Exactly one arc occurs with probability $\Delta/\pi$. Zero and two arcs each occur with probability $(\pi-\Delta)/(2\pi)$.
+
+Let $t=\arcsin(3/4)$ and keep the same tensor. With openings $(\pi/2,t)$ the two centers are antipodal. There is one nonempty arc at every Alice orientation outside the two threshold points. Swap the openings and the centers coincide. Half the orientations give no arc and half give two. In both cases the optimized CHSH value is $2\sqrt{m+r}$ and each arc is nonempty with probability $1/2$. The separation of the centers determines how often both arcs occur at the same Alice orientation.
+
 ::: {.remark #rem-bell-chsh-literature title="The General Classical Local-Hidden-Variable Bound, the General Tsirelson Theorem, and No-Signaling (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** To situate the frozen theorems of this chapter within the broader foundations literature, three classical results and physical boundaries should be kept distinct:
 
