@@ -93,6 +93,54 @@ In the ideal equally weighted block menu, the intrinsic law is the convolution p
 
 Under the imported RH word estimate, at depth $6N$ every complete address word differs from its ideal uniform weight by relative error at most $\eta=C64^N/\log T$. Conditioning to this menu changes its ideal law by at most $B(\eta)=\eta/(1+\sqrt{1-\eta^2})$ in total variation. The same Haar limit holds for $\log T/64^N\to\infty$. In particular the full additive address histogram, the signed identity and the matched scalar clock histories can coexist with arbitrarily dispersed registered intrinsic frames.
 
+### The minimum ordered readout for the reflected blocks {#ou-fixed-address-count-ordered-readout}
+
+Orient the registered tangent space and write the lifts of the two elementary rotations as $(a,b\,u)$ and $(a,-bJu)$, with $a=\cos(\theta/2)$ and $b=\sin(\theta/2)$. The two products have lifts $(g,t+z)$ and $(g,t-z)$, where $t=ab(u-Ju)$ and $z=-b^2u\times Ju$. In particular $t\perp z$. Put $T_0=\|t\|$ and $Z=\|z\|$, both positive. The two products share the principal angle and every continuous conjugacy-invariant readout.
+
+#### Transport of calibrated rays
+
+The difference of the two rotation matrices is
+$$
+ D=4(tz^{\mathsf T}+zt^{\mathsf T})+4g[z]_\times .
+$$
+In the oriented frame $e_1=t/T_0$, $e_2=z/Z$, $e_3=e_1\times e_2$, its matrix divided by $4Z$ has rows $(0,T_0,g)$, $(T_0,0,0)$ and $(-g,0,0)$. Hence a calibrated single scalar autocorrelation $e\cdot Re$ has sharp gap $4T_0Z$, attained at $(e_1\pm e_2)/\sqrt2$. A calibrated scalar transfer $f\cdot Re$ with separately chosen input and analyzer has sharp gap $4Z\sqrt{1-Z^2}$, attained at input $e_1$ and analyzer $(T_0e_2-ge_3)/\sqrt{1-Z^2}$. The same input maximizes the distance of the two transported vectors. The line of $e_1$ is the reflection-odd tangent line, spanned by $(0,1,0,-1)$ in the original ambient coordinates. Since the two candidate sets of bounded-error readings are intervals, the exact common-report radius for either scalar experiment is half its gap.
+
+#### A common unknown registration
+
+Let both products be conjugated by the same unknown $Q\in SO(3)$. The half-turn $H$ about $t$ interchanges their lifts and hence exchanges the products. For any collection of $k$ continuous scalar observations of a rotation, the vector of differences $F(Q)$ therefore obeys $F(QH)=-F(Q)$. If two such differences were nowhere jointly zero, $F/\|F\|$ would be an odd map from $SO(3)$ to $S^1$ for this involution. It would admit a continuous real argument because $\pi_1(SO(3))$ is finite and $\pi_1(S^1)=\mathbb Z$. The argument change under $Q\mapsto QH$ would be a constant odd multiple of $\pi$ by connectedness. Applying the half-turn twice gives a contradiction. This excludes any one or two continuous scalar observations. Three fixed cross-ray entries $(R_{23},R_{31},R_{12})$ suffice. After division by $4Z$ the selected skew entries have Euclidean norm $g$, and the selected symmetric entries have norm at most $T_0$ because each off-diagonal entry occurs twice in the Frobenius sum. Here $g>65/66$ and $T_0<1/\sqrt{33}$ from the axis bound. The gap is thus at least $4Z(g-T_0)$ in the three-coordinate norm.
+
+If each scalar must use the same input and analyzer ray, four rays are necessary and sufficient. Only the symmetric part of $D$ contributes. Once normalized by $4T_0 Z$, its conjugates are exactly the real symmetric matrices with eigenvalues $1,-1,0$. Three rays give a kernel of dimension at least two on the five-dimensional space of traceless symmetric matrices. On a circle in that kernel the determinant changes sign at antipodal points, so it vanishes at some nonzero matrix. Every nonzero traceless symmetric matrix with determinant zero is proportional to one of the normalized differences. Four rays can instead be taken at angles $0,\pi/2,\pi,\pi/4$ on $e(\phi)=(\sqrt{2/3}\cos\phi,\sqrt{2/3}\sin\phi,1/\sqrt3)$. Their common traceless kernel consists of the multiples of $\operatorname{diag}(1,1,-2)$ by direct substitution. Every nonzero member of this kernel is invertible, so the four rays separate every common registration.
+
+#### Inversion-odd prime traces
+
+In the registered Spin measurement, the inversion-odd trace at positive zero $j$ is $2g\,b_j\cdot(t\pm z)$, with the native rows $b_j$ from the existing prime-phase certificate. Its difference between the products is $4g\,b_j\cdot z$. One calibrated positive zero already separates. Align $z$ with the second coordinate and take the first row, which is $\pm(0,1,0)$. The paired odd gap is then $4gZ$.
+
+With common unknown registration, let $P_N=\{x\in\mathbb R^3:|b_j\cdot x|\le1,\ 1\le j\le N\}$ and let $K_N$ be its maximum squared Euclidean norm, infinite for an unbounded set. The sharp guaranteed odd gap in the maximum norm is $4gZ/\sqrt{K_N}$ and the common-report radius is half this value. This follows by aligning $z/Z$ with a farthest radius of $P_N$. The first four rows span only a plane, while the fifth adds a nonzero third component. At index five the constraints are $|x|,|y|,|x+y|,|z-x-y|\le1$. The planar hexagon for $(x,y)$ has vertices $(1,0),(1,-1),(0,-1),(-1,0),(-1,1),(0,1)$. Putting $z=x+y\pm1$ at those vertices gives $K_5=5$. Subsequent values follow by intersecting triples of signed row planes and testing the resulting vertices. The exact prefix values are
+$$
+\begin{array}{c|rrrrrrr}
+N &1\text{--}4&5\text{--}6&7\text{--}12&13\text{--}17&18&19\text{--}141&142\text{ onward}\\
+K_N&\infty&5&3&9/4&3/2&1&1/2 .
+\end{array}
+$$
+The replay uses interval arithmetic for the actual zero rows and rational arithmetic for all vertices. It checks the last value against the full finite gate family. The first five zeros are therefore the shortest guaranteed prefix in this common-registration model. Three selected rows, at indices one, two and five, already give the required rank. These traces are applied to the carried intrinsic Spin frame. The signed word returns in both blocks are the identity.
+
+#### Active ambient references in the original frame
+
+The [ambient squared-trace protocol](appendix-a-native-frame-return-tests.md#ou-native-bilateral-squared-trace) separates the blocks even with the original registration. Extend the chronological intrinsic transports of $WW'$ and $W'W$ by the identity on the radial line and call the resulting matrices $T_1,T_2$. Apply an active native gate $G_i$ to that carried frame and read $\operatorname{tr}(G_i T_j)$ or its normalized square. Put $\tau=w/x$, $N=\tau^2+3$ and
+$$
+ D_0=81(\tau^2+1)^2 N^4,\qquad C_0=9\tau^6+59\tau^4+16\tau^3+111\tau^2+16\tau+77 .
+$$
+The source preparation interval gives $1<\tau<9/8$. Multiplying the three ambient edge matrices in each loop gives
+$$
+ \operatorname{tr}(G_1 T_1)-\operatorname{tr}(G_1 T_2)
+   =-32(\tau-1)^2(\tau+1)C_0/D_0 .
+$$
+Both traces are positive. The gate itself has trace one. In this bracket $w-x<w/9$ implies $E/F<1/13122$ in the preceding axis calculation, so $1-g<1/26244$ and $4\|T_j-I\|_{\rm op}=8\sqrt{1-g^2}<1$. Thus the squared trace also separates at the least native address, one.
+
+If the reference must fix the base point, write its two sign triples as $l,r$ and put $v=(1,\tau,1)$. The fixing condition gives $(l-r)\cdot v=0$ and $l-r+(l+r)\times v=0$. The first condition forces equal middle signs and equal sums of the two outside signs, since a nonzero middle-sign difference would require $\tau$ to be an integer. Equal triples cannot solve the second condition. The outside signs must be switched and opposite, and substitution in the cross product forces the first and middle left signs to be opposite. This leaves addresses $26$ and $1155$. At the least based address $26$ the two traces are $(C_0+L_0)^2/D_0$ and $(C_0-L_0)^2/D_0$ with $L_0=8\tau(\tau-1)^2(\tau+1)>0$. Both ordinary and normalized squared readouts differ, as the exact matrix replay checks.
+
+Reflection conjugation exchanges the addresses $1,30030$ and the addresses $26,1155$ while exchanging the carried frames. Keeping the address labels therefore doubles the separation in a complementary difference and makes it vanish in the complementary sum. These are active gate references on the intrinsic frame. The based gate contributes the reference action at the fixed point, while the associated constant spatial path has identity intrinsic transport.
+
 ## Independent return addresses and exact signed-tag selection
 
 `CERT` Both addresses 10 and 330 send $C$ to $A$ in the strictly acute family, and each uses the same prescribed short normal arc. The four original words $(13,455,330),(13,455,10),(15015,429,10),(15015,429,330)$ have respective signed factors $(P^e,Q^e)$ for $e=1,2,-1,-2$. The two positive exponents use the same geometry $R$ and the two negative exponents use the same geometry $R'$. Each choice retains the actual length and log-clock schedules of the reflected construction.

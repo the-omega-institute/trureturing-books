@@ -819,6 +819,8 @@ In the cutoff-first, full-weight covariance model after carrier removal, use $\e
 ::: {.proof #pf-ou-order-two-large-spacing-hankel}
 loning contributed this proof.
 
+Lean verifies the [Hankel trace-norm bounds](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.originalOperator_traceNorm_bounds), the [uniform phase error at spacing at least one](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.finiteCellSymbol_uniform_Hankel_error), and the [normalized phase-average limit](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.normalizedCellDisturbance_large_spacing) for the cell model.
+
 **Trace and sign of the Hankel operator.** For $s>0$ the geometric expansion gives $k(s)=(4\pi^2)^{-1}\sum_{q\ge0}s e^{-\alpha_q s}$ with $\alpha_q=q+\tfrac12$. Put $f_\alpha(x)=e^{-\alpha x}$ and $g_\alpha(x)=xf_\alpha(x)$. Write $u\otimes v$ for the rank-one map $b\mapsto u\langle v,b\rangle$, with the inner product linear in the second argument. The operator series is
 
 $$
