@@ -168,7 +168,7 @@ $$
 $$
 
 先令 $\tau\ne0$，于是 $w=z/2$ 的虚部为 $\pi\tau\ne0$，满足[双伽马函数级数](lean:D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series)的非整数条件。
-这一级数也可对 $1/\Gamma(w)=we^{\gamma_Ew}\prod_{j\ge1}(1+w/j)e^{-w/j}$ 作对数微分得到，远离极点时尾项局部为 $O(j^{-2})$。于是
+对 $1/\Gamma(w)=we^{\gamma_Ew}\prod_{j\ge1}(1+w/j)e^{-w/j}$ 作对数微分也可得到这一级数。于是
 
 $$
 \begin{aligned}
@@ -178,6 +178,7 @@ $$
 \end{aligned}
 $$
 
+在避开极点的任一紧集上，第一式右侧级数的第 $j$ 项 $1/j-1/(w+j)=w/[j(j+w)]$ 一致为 $O(j^{-2})$，故该级数正规收敛。
 第二式两边加 $(z-1)W$，右侧逐项合成 $d_j(2j+1+z-1)/(z+2j)=d_j$，总和为 $1-\log2$。
 令 $G(t)=U_{\rm ar}(e^t)-Y(t)-L+Z(t)$。代入
 

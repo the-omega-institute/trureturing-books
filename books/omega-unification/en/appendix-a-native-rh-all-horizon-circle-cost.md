@@ -186,8 +186,7 @@ $$
 $$
 
 First let $\tau\ne0$. Then $w=z/2$ has imaginary part $\pi\tau\ne0$, meeting the noninteger hypothesis of the [digamma series](lean:D5/S3/Weil/ZetaGamma/GammaSeries.hasSum_digamma_series).
-It also follows by logarithmic differentiation of $1/\Gamma(w)=we^{\gamma_Ew}\prod_{j\ge1}(1+w/j)e^{-w/j}$,
-with locally $O(j^{-2})$ tails in the derivative sum off the poles. Thus
+The series also follows by logarithmic differentiation of $1/\Gamma(w)=we^{\gamma_Ew}\prod_{j\ge1}(1+w/j)e^{-w/j}$. Thus
 
 $$
 \begin{aligned}
@@ -197,6 +196,8 @@ $$
 \end{aligned}
 $$
 
+On each compact set avoiding the poles, the $j$th summand in the first identity,
+$1/j-1/(w+j)=w/[j(j+w)]$, is uniformly $O(j^{-2})$, so the series converges normally.
 Add $(z-1)W$ to both sides of the second identity. The absolutely convergent sums combine termwise into $d_j(2j+1+z-1)/(z+2j)=d_j$, with sum $1-\log2$.
 Set $G(t)=U_{\rm ar}(e^t)-Y(t)-L+Z(t)$. Substitute
 
