@@ -128,3 +128,29 @@ The scalar infimum depends continuously on each finite offset and equals the int
 For example, take $W(t)=-1/\sqrt{t}$ at $t=1/(2n+1)$ for $n=0,1,\ldots$ and $W(t)=1/\sqrt{t}$ at all other positive times. The cap $c(t)=\rho/(1-tW(t))$ tends to $\rho$. Along $1/(2n+1)$ and $1/(2n+2)$ the offsets diverge in opposite directions, and the relative formula applies to the entire path.
 
 The cap must approach $\rho$. A fixed cap $c>\rho$ gives the limit $(c/\rho)^5$ in the same quotient, by the fixed-cap formula. The share restriction keeps both gap weights nonnegative. For instance, at $c=\rho$ the choice $s(t)=-2/t^5$ gives inner weight $-2$, and the directional Hessian along $(1,0)$ is unbounded below as $u\downarrow0$ at $v=1/2$.
+
+## The Optimal Scaled Half-Gap
+
+Let $A,b,D$ be the positive threshold coefficients in [@thm-app-m-nyman-moving-cap-weak-gap]. The optimizer theorem applies to any positive triple.
+
+::: {.theorem #thm-app-m-nyman-optimal-profile-half-gap title="Optimal half-gap and its sharp offset bound" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/ProfileHalfGap.centered_profile_optimizer"}
+Set $k=(3b/(2A))^{1/5}$. For each real $w$ the profile
+$$
+F_w(y)=Ay^2+b/y^3+D\big((y-w)_+^2-(-w)_+^2\big),\qquad y>0,
+$$
+attains its infimum at a unique point $z(w)\in(0,k]$ satisfying
+$$
+2z(w)^4\big(Az(w)+D(z(w)-w)_+\big)=3b.
+$$
+For every $y>0$, $F_w(y)-F_w(z(w))\ge A(y-z(w))^2$. For $y\le k$ the coefficient improves to $5A$. For $w\ge k$ we have $z(w)=k$. For $w<k$ we have $\max(0,w)<z(w)<k$. For every $w_1\le w_2$,
+$$
+0\le z(w_2)-z(w_1)\le \frac{D}{5A+D}(w_2-w_1).
+$$
+The constant $D/(5A+D)$ is the least Lipschitz constant over real offsets.
+:::
+
+::: proof
+The stationary expression is continuous and strictly increasing in the positive half-gap. Its values at zero and $k$ bracket $3b$. Subtracting the tangent expressions for the inverse cube and the squared positive part gives the global quadratic bound. Within $(0,k]$ the inverse cube contributes another $4A$ to the quadratic bound. The drop of the stationary pole $3b/z^4$ is at least $8A$ times the separation of two roots. Comparing the roots gives the offset bound. For sharpness, solve the active equation for $w$ as a function of $z$ and take secants to $z=k$ from the left. The full proof is checked by the Lean kernel.
+:::
+
+A scalar trial of excess at most $E$ has $|y-z(w)|\le\sqrt{E/A}$. Applying this estimate to a directional Hessian sample requires a lower bound by the scalar profile in the same normalization, up to a controlled error. The supporting-tangent inequality is given by Boyd and Vandenberghe. [Convex Optimization, §3.1.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=83)

@@ -128,3 +128,29 @@ $$
 例如，对 $n=0,1,\ldots$，在 $t=1/(2n+1)$ 处令 $W(t)=-1/\sqrt{t}$，在其他正时刻令 $W(t)=1/\sqrt{t}$。上限 $c(t)=\rho/(1-tW(t))$ 趋于 $\rho$。沿 $1/(2n+1)$ 与 $1/(2n+2)$ 的偏移分别趋于负无穷和正无穷，而相对公式适用于整条路径。
 
 上限必须逼近 $\rho$。由固定上限公式，若取常值 $c>\rho$，同一比值的极限为 $(c/\rho)^5$。份额条件保证两个间距权重都非负。例如，在 $c=\rho$ 时取 $s(t)=-2/t^5$，内侧权重为 $-2$。固定 $v=1/2$，令 $u\downarrow0$，则沿 $(1,0)$ 的方向 Hessian 无下界。
+
+## 最优缩放半间距
+
+令 $A,b,D$ 为 [@thm-app-m-nyman-moving-cap-weak-gap] 中的正临界系数。下面的定理适用于任意三个正系数。
+
+::: {.theorem #thm-app-m-nyman-optimal-profile-half-gap title="最优半间距及其锐利偏移界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/ProfileHalfGap.centered_profile_optimizer"}
+设 $k=(3b/(2A))^{1/5}$。对每个实偏移 $w$，轮廓
+$$
+F_w(y)=Ay^2+b/y^3+D\big((y-w)_+^2-(-w)_+^2\big),\qquad y>0,
+$$
+在唯一的点 $z(w)\in(0,k]$ 取得下确界，且
+$$
+2z(w)^4\big(Az(w)+D(z(w)-w)_+\big)=3b.
+$$
+对每个 $y>0$ 均有 $F_w(y)-F_w(z(w))\ge A(y-z(w))^2$。当 $y\le k$ 时，系数可提高至 $5A$。当 $w\ge k$ 时，$z(w)=k$。当 $w<k$ 时，$\max(0,w)<z(w)<k$。对每一对 $w_1\le w_2$，
+$$
+0\le z(w_2)-z(w_1)\le \frac{D}{5A+D}(w_2-w_1).
+$$
+$D/(5A+D)$ 是整个实偏移轴上的最小 Lipschitz 常数。
+:::
+
+::: proof
+驻点表达式随正半间距连续严格递增，在零与 $k$ 处的取值夹住 $3b$。逆立方项与平方正部项扣去切线后，得到全域二次下界。在 $(0,k]$ 内，逆立方项对二次系数再贡献 $4A$。驻点式中的极点项 $3b/z^4$ 的下降量至少是两根距离的 $8A$ 倍。比较两根得到偏移界。在活跃段将 $w$ 表成 $z$ 的函数，并使割线从左侧趋近 $z=k$，得到常数的锐利性。完整证明由 Lean 内核核验。
+:::
+
+标量试探点的轮廓值若超出最小值至多 $E$，则 $|y-z(w)|\le\sqrt{E/A}$。对方向 Hessian 样本使用此估计，需要在相同归一化下用标量轮廓给出带可控误差的下界。切线支撑不等式见 Boyd 与 Vandenberghe。 [Convex Optimization, §3.1.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=83)
