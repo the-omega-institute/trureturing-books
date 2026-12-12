@@ -760,3 +760,127 @@ $$
  =\frac{\Lambda(q)}{\sqrt{q\log q}}.
 $$
 由跨速度参数的精确数据即可恢复完整核中的素数幂。每次扣除都使用前一项的完整响应。
+
+## 从有界速度区间反演素数响应
+
+`ARGUED` 从钟响应中扣除已知背景和指标小于 $q\ge2$ 的所有精确已知项。记其余系数为 $0\le a_n\le\log n$，并设
+$$
+g(x)=\frac{\sqrt x}{x-1/4},\qquad f(x)=g(x)\sum_{n\ge q}a_n n^{-\sqrt x-1/2},\qquad
+p(x)=P_{\ge q}(\sqrt x)=\frac1\pi\int_x^\infty\frac{f(y)}{\sqrt{y-x}}\,dy.
+$$
+完整 Mangoldt 斜坡对应 $a_n=\Lambda(n)$。设扣除后的读数 $\widetilde p(B^2)$ 在 $[b_0,L]$ 上可测，其中 $1/2<b_0<L$，逐点误差至多为 $\epsilon$。该误差包含背景扣除的不确定性。
+
+设 $V=L^2$。对 $b_0^2\le x-h<x+h<V$，定义
+$$
+A_V(u)=\int_u^V\frac{\widetilde p(v)}{\sqrt{v-u}}\,dv,\qquad
+\widehat f(x)=\frac{A_V(x-h)-A_V(x+h)}{2h}.
+$$
+以 $a_n=\log n$ 替换 $f$ 的全部系数，所得上包络在 $x-h$ 的二阶导数记为 $M_2$。设 $U=\widetilde p(V)+\epsilon$、$d=V-x-h$、$\ell=\log q$，则
+$$
+\widehat f-E_{\mathrm{noise}}-E_{\mathrm{cut}}-M_2h^2/6
+\ \le\ f(x)\ \le\ \widehat f+E_{\mathrm{noise}},
+$$
+其中
+$$
+E_{\mathrm{noise}}
+=\frac{\epsilon}{h}\bigl(2\sqrt{2h}+\sqrt{V-x-h}-\sqrt{V-x+h}\bigr)
+\le 2\sqrt{2}\,\epsilon h^{-1/2},
+\qquad
+E_{\mathrm{cut}}
+=U\min\left\{d^{-1/2},\frac{L/\ell+1/\ell^2}{d^{3/2}}\right\}.
+$$
+
+完整的第二次 Abel 积分是 $\int_u^\infty f(y)\,dy$，其对称差分等于 $f$ 在 $[x-h,x+h]$ 上的平均。将 $g(y)$ 展开为 $\sum_{k\ge0}4^{-k}y^{-k-1/2}$。各求和项和每个 $n^{-\sqrt y}$ 的零、一、二阶导数分别取符号 $+,-,+$，绝对值均不增。乘积法则给出整个平均区间上的 $0\le f''(y)\le M_2$。在 $y>1/4$ 的紧子区间上，所有级数及其前两阶导数都一致收敛，比较级数为 $n^{-\sigma-1/2}$ 乘以 $\log n$ 的固定次幂，其中 $\sigma>1/2$。由凸性和 Taylor 公式，平均值介于 $f(x)$ 与 $f(x)+M_2h^2/6$ 之间。
+
+被截去的 Abel 积分 $T(u)=\int_V^\infty p(v)(v-u)^{-1/2}\,dv$ 随 $u$ 增大。截断使估计值增加 $(T(x+h)-T(x-h))/(2h)$，增量至多为 $\tfrac12\int_V^\infty p(v)(v-x-h)^{-3/2}\,dv$。在钟响应的正双曲余弦积分表示中，有理因子 $B^2\cosh^2 w/(B^2\cosh^2 w-1/4)$ 随 $B$ 递减。对 $n\ge q$ 和 $B\ge L$，指数因子相对于 $L$ 处的比值至多为 $\exp(-(B-L)\log q)$。因此 $v\ge V$ 时有 $p(v)\le U\exp(-\ell(\sqrt v-L))$。用一控制指数项即得第一式截断界。再用 $d^{-3/2}$ 控制分母因子并代换 $v=B^2$，得到第二式。噪声的差分核在 $[x-h,x+h)$ 上为正，在 $(x+h,V]$ 上为负。其精确 $L^1$ 范数给出 $E_{\mathrm{noise}}$，在两段取相反符号的噪声可达到该界。固定内部点 $x$，当 $\epsilon$ 趋于零时取 $h$ 正比于 $\epsilon^{2/5}$，噪声与平均误差之和为 $O(\epsilon^{4/5})$。截断误差由 $E_{\mathrm{cut}}$ 单独计入。
+
+对平方速度 $v_0=b_0^2<\cdots<v_m=V$ 的有限采样也可计算误差界。若读数 $y_i$ 的误差至多为 $\epsilon$，则单调性给出 $[v_i,v_{i+1}]$ 上的 $y_{i+1}-\epsilon\le p(v)\le y_i+\epsilon$。在各区间取常值 $(y_i+y_{i+1})/2$，将其误差界 $\epsilon+(y_i-y_{i+1})/2$ 代入噪声积分。区间权重是两个平方根倒数的差的积分，在 $x-h$、$x+h$ 处分段即可精确计算。端点上界仍为 $U=y_m+\epsilon$。
+
+若要求单个系数的界，令 $b=\sqrt x$、$W=q^{b+1/2}f(x)/g(x)$。将 $f$ 的两侧界乘以同一正因子，得到 $W^-\le W\le W^+$。若其余大于 $q$ 的指标均不小于 $r>q$，则
+$$
+\max\left(0,W^--\sum_{n\ge r}(\log n)(q/n)^{b+1/2}\right)
+\ \le\ a_q\ \le\ \min(\log q,W^+).
+$$
+因 $(\log t)t^{-b-1/2}$ 在 $t\ge3$ 上递减，求和上界可用首项加从 $r$ 到无穷的积分。也可用第二个内部速度控制尾项。若 $b_1<b_2$ 给出读数区间 $[W_i^-,W_i^+]$，并令 $\rho=(q/r)^{b_2-b_1}$，则
+$$
+a_q\ge\frac{W_2^- -\rho W_1^+}{1-\rho},\qquad a_q\le W_2^+.
+$$
+逐项比较即得 $0\le W_2-a_q\le\rho(W_1-a_q)$。
+
+在该系数类中，任一开放速度区间上的精确连续数据唯一确定系数序列。双曲余弦积分在 $\operatorname{Re}B>1/2$ 上全纯。在 $\operatorname{Re}B\ge\sigma>1/2$ 的紧子集上，有理因子的绝对值至多为 $(1-1/(4\sigma^2))^{-1}$，前述实速度 $\sigma$ 的 Gaussian 界控制整个积分级数。由恒等定理得到整个实半直线 $B>1/2$ 上的响应，再由完整 Abel 反演及 Dirichlet 系数唯一性得到序列。
+
+### 固定最高速度时的系数误差界
+
+设同一系数类中的两个序列在 $q$ 以下一致，在整个 $[b_0,L]$ 上与同一组读数的误差均至多为 $\epsilon$，且 $q$ 以上的差异只出现在不小于 $r>q$ 的指标。总可取 $r=q+1$。固定 $1/2<\sigma<b_0$ 并定义
+$$
+M=\sqrt{\frac{2}{\pi\sigma}}\frac{q^\sigma}{1-1/(4\sigma^2)}
+         \sum_{n\ge q}\sqrt{\log n}\,n^{-\sigma-1/2},
+\quad
+\tau=\log\frac{M}{2q^L\epsilon},
+\quad
+c=\frac{2(b_0-\sigma)}{1+\log\!\big(4(L-\sigma)/(L-b_0)\big)} .
+$$
+若 $0<2q^L\epsilon<M$，则任一满足 $B>L$ 且 $B\log q\ge1$ 的实数 $B$ 都给出
+$$
+|a_q-a'_q|
+\le \frac{\pi e\sqrt{q\log q}}{2}\,M\sqrt B
+      \left(\exp\!\left(-\frac{c\tau}{B+L-2\sigma}\right)
+                        +(q/r)^{B-\sigma}\right).
+$$
+令 $\eta=\log(r/q)$，当 $\tau$ 充分大时取 $B=\sqrt{c\tau/\eta}$。由 $B^2/(B+L-2\sigma)\ge B-(L-2\sigma)$，固定速度区间以及 $q,r,\sigma$ 时，可行系数集的直径至多为 $O(\tau^{1/4}\exp(-\sqrt{c\eta\tau}))$。
+
+令 $R(z)=e^{z\log q}(P_{\ge q}(z)-P'_{\ge q}(z))$。Gaussian 界给出闭半平面 $\operatorname{Re}z\ge\sigma$ 上的 $|R|\le M$，因为对 $n\ge q$ 有 $(q/n)^{\operatorname{Re}z}\le (q/n)^\sigma$。观测区间上 $|R|\le2q^L\epsilon$。在沿 $[b_0,L]$ 切开的开半平面上取调和函数
+$$
+w(z)=\frac1D\int_{b_0}^L\log\left|\frac{z+t-2\sigma}{z-t}\right|\,dt,
+\qquad
+D=(L-b_0)\left(1+\log\frac{4(L-\sigma)}{L-b_0}\right).
+$$
+它在竖直边界上为零，并在无穷远处一致趋于零。切口处的连续边界值至多为一，因为此处 $|z+t-2\sigma|\le2(L-\sigma)$，且 $-\log|z-t|$ 的积分在区间中点最大。对 $\log(|R|/M)+\tau w$ 用最大值原理，得到 $|R(z)|\le M e^{-\tau w(z)}$。当 $B>L$ 为实数，被积函数为 $\log(1+2(t-\sigma)/(B-t))\ge2(b_0-\sigma)/(B+L-2\sigma)$，故 $w(B)\ge c/(B+L-2\sigma)$。
+
+在实速度 $B$ 处，同一 Gaussian 界将 $R$ 的 $n\ge r$ 部分控制在 $M(q/r)^{B-\sigma}$ 以内。单位权重响应满足 $q^B\kappa_q(B)\ge 2e^{-1}/(\pi\sqrt{qB\log q})$。将双曲余弦积分限制到 $0\le v\le(B\log q)^{-1/2}\le1$，用 $\cosh v\le1+v^2$，并以一为有理因子下界即可。将 $R$ 本身及尾项的界除以上述响应下界，得到系数估计。
+
+### 初始有限段系数的同时误差界
+
+若两个候选序列都符合 $[b_0,L]$ 上的同一组数据，则无需假设共同前缀，也可比较任一固定 $N\ge2$ 之前的系数。上式中的 $M$ 与 $\tau$ 取 $q=2$。在 $B+j$ 处，其中 $0\le j\le N-2$，将响应差写成
+$$
+P(B+j)-P'(B+j)
+=\sum_{n=2}^{N}\frac{\kappa_n(B+j)}{\kappa_n(B)}\,\kappa_n(B)(a_n-a'_n)
+ +\sum_{n>N}\kappa_n(B+j)(a_n-a'_n).
+$$
+对有限段内的每个 $n$，前述钟反演的大 $B$ 渐近式给出 $\kappa_n(B+j)/\kappa_n(B)\to n^{-j}$。极限矩阵是以互异的 $1/2,\ldots,1/N$ 为节点的 Vandermonde 矩阵。它的逆和 $B$ 充分大时各矩阵的逆，在最大行和范数下有统一上界。
+
+取 $q=2$ 的延拓界将各行左侧同时控制在 $M2^{-B}\exp(-c\tau/(B+N-2+L-2\sigma))$ 以内。Gaussian 界将各行尾项控制在 $B^{-1/2}(N+1)^{-B}$ 的常数倍以内。应用有界矩阵逆，再使用 $\kappa_n(B)$ 的下界，对 $2\le n\le N$ 一致得到
+$$
+|a_n-a'_n|
+\le C_N\left[
+  \sqrt B\,(n/2)^B\exp\left(-\frac{c\tau}{B+N-2+L-2\sigma}\right)
+  +(n/(N+1))^B\right],
+$$
+其中 $C_N$ 还依赖固定的速度区间与 $\sigma$。当 $\tau$ 充分大时取 $B=\sqrt{c\tau/\log((N+1)/2)}$。初始有限段的可行系数集在最大范数下的直径至多为
+$$
+O\left(\tau^{1/4}\exp\left[
+-\log((N+1)/N)\sqrt{\frac{c\tau}{\log((N+1)/2)}}
+\right]\right).
+$$
+该界比较所有与测量区间相容的序列，$B+j$ 处的值仅通过解析延拓进入推导。
+
+### 有限个速度的精确读数仍有系数歧义
+
+在上述正系数类中，给定任意有限个两两不同的速度 $B_i>1/2$，存在在各速度处都与 Mangoldt 响应完全相同，而在任一指定指标 $q$ 处改变了 $a_q$ 的响应。改动可仅涉及 $q$ 和有限个更大的指标，并可任意小。
+
+以 $\kappa_n(B)$ 记指标 $n$ 取单位权重时的响应。对每个固定的 $B>1/2$，有
+$$
+\kappa_n(B)\sim \sqrt{\frac{2}{\pi B}}\,
+   \frac{(1-1/(4B^2))^{-1}}{\sqrt{\log n}}\,n^{-B-1/2}
+\qquad(n\to\infty).
+$$
+在双曲余弦积分中取 $v=w/\sqrt{B\log n}$。Gaussian 界依旧适用，有理因子趋于 $(1-1/(4B^2))^{-1}$。设 $v_n=(\kappa_n(B_i))_i$。对每个非零实向量 $d$，当 $n$ 足够大时，$d\cdot v_n$ 的符号由满足 $d_i\ne0$ 的最小 $B_i$ 所对应的 $d_i$ 决定。
+
+从 Mangoldt 权重出发，可在非素数幂处增加系数，也可在素数处减少系数。对任一非零 $d$，这两类指标都无界，因此其中一类给出 $n>q$，使允许的带符号响应向量与 $d$ 的点积严格为负。满足这一条件的 $d$ 构成单位方向球面上的开覆盖，可取有限子覆盖。由超平面分离定理，零点在对应有限个向量的凸包内部，因而这些向量生成整个响应空间的正锥。选取 $q$ 处允许的符号 $s=1$ 或 $-1$，将 $-s v_q$ 写成上述尾部向量的非负线性组合。将此组合及 $q$ 处的改动同乘一个充分小的正数，所有系数仍在 $[0,\log n]$ 中，且在列出的每个速度处响应改动为零。该歧义针对上述系数类，精确 Mangoldt 序列是其中一个候选。
+
+一致噪声给同一正系数类带来分辨率限制。考虑仅在 $q$ 处相差 $\alpha$ 的两个序列，其中 $0<\alpha\le\log q$。它们在 $[b_0,L]$ 上的最大距离是 $\alpha\kappa_q(b_0)$，其中 $\kappa_q$ 是 $q$ 处系数取一时的响应。Gaussian 界给出
+$$
+\alpha\kappa_q(b_0)
+\le \alpha\sqrt{\frac{2}{\pi b_0}}(1-1/(4b_0^2))^{-1}\frac{q^{-b_0-1/2}}{\sqrt{\log q}}.
+$$
+若右端至多为 $2\epsilon$，两条曲线的中点同时符合两组系数的误差约束。任何估计器在该类上的最坏系数误差至少为 $\alpha/2$。在算术应用中，上述反演区间用于 RH 钟恒等式中的精确 Mangoldt 系数。

@@ -107,3 +107,50 @@ $$
 :::
 
 当 $\delta$ 与 $\varepsilon^{1/5}$ 同阶且归一化偏移收敛时，应使用上节的有限偏移公式。对固定的 $c<\rho$，第一节给出依赖于 $c$ 的系数。
+
+## 逼近临界值时的统一相对公式
+
+上限逼近临界值时，归一化偏移可以在三种情形之间往返。将当前偏移代入扣除基线后的标量轮廓，就能得到适用于整条路径的相对渐近式。
+
+::: {.theorem #thm-app-m-nyman-all-path-weak-gap title="径向临界值处的弱间距相对曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap.all_path_weak_gap_relative_asymptotic"}
+令 $t=\varepsilon^{1/5}\downarrow0$，且 $c(t)\to\rho$。锚定权重为一，两个间距权重分别为 $t^5s(t)$ 和 $t^5(1-s(t))$，其中 $s(t)$ 最终位于 $[0,1]$。令 $Q(t)=Q_{c(t)}(t^5)$、$W(t)=(1-\rho/c(t))/t$。用 $P_{\mathrm{gap}}(w)$ 表示 [@thm-app-m-nyman-moving-cap-weak-gap] 右侧在 $w$ 处的正标量下确界。则
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}\bigl(\min(1,\rho/c(t))\bigr)}
+     {t^2P_{\mathrm{gap}}(W(t))}=1.
+$$
+:::
+
+::: proof
+标量下确界在每个有限偏移处连续。偏移达到最优缩放半间距后，它就等于内部情形的值。若 $w=-z^4$ 且 $z>0$，代换 $y=x/z$ 得到主项 $z^3\min_{x>0}(2Dx+b/x^3)$。把极小点 $x$ 代回可将超额控制在 $(A+D)x^2/z^2$ 以内。对任意趋于零的时间序列，取一条偏移在扩展实数中收敛的子列。保留这些时刻的上限，并把其余时刻的上限补成属于同一情形的路径。有限偏移、内部和临界值下方的公式在三种情形中给出同一个相对极限。完整证明由 Lean 内核核验。
+:::
+
+例如，对 $n=0,1,\ldots$，在 $t=1/(2n+1)$ 处令 $W(t)=-1/\sqrt{t}$，在其他正时刻令 $W(t)=1/\sqrt{t}$。上限 $c(t)=\rho/(1-tW(t))$ 趋于 $\rho$。沿 $1/(2n+1)$ 与 $1/(2n+2)$ 的偏移分别趋于负无穷和正无穷，而相对公式适用于整条路径。
+
+上限必须逼近 $\rho$。由固定上限公式，若取常值 $c>\rho$，同一比值的极限为 $(c/\rho)^5$。份额条件保证两个间距权重都非负。例如，在 $c=\rho$ 时取 $s(t)=-2/t^5$，内侧权重为 $-2$。固定 $v=1/2$，令 $u\downarrow0$，则沿 $(1,0)$ 的方向 Hessian 无下界。
+
+## 最优缩放半间距
+
+令 $A,b,D$ 为 [@thm-app-m-nyman-moving-cap-weak-gap] 中的正临界系数。下面的定理适用于任意三个正系数。
+
+::: {.theorem #thm-app-m-nyman-optimal-profile-half-gap title="最优半间距及其锐利偏移界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/ProfileHalfGap.centered_profile_optimizer"}
+设 $k=(3b/(2A))^{1/5}$。对每个实偏移 $w$，轮廓
+$$
+F_w(y)=Ay^2+b/y^3+D\big((y-w)_+^2-(-w)_+^2\big),\qquad y>0,
+$$
+在唯一的点 $z(w)\in(0,k]$ 取得下确界，且
+$$
+2z(w)^4\big(Az(w)+D(z(w)-w)_+\big)=3b.
+$$
+对每个 $y>0$ 均有 $F_w(y)-F_w(z(w))\ge A(y-z(w))^2$。当 $y\le k$ 时，系数可提高至 $5A$。当 $w\ge k$ 时，$z(w)=k$。当 $w<k$ 时，$\max(0,w)<z(w)<k$。对每一对 $w_1\le w_2$，
+$$
+0\le z(w_2)-z(w_1)\le \frac{D}{5A+D}(w_2-w_1).
+$$
+$D/(5A+D)$ 是整个实偏移轴上的最小 Lipschitz 常数。
+:::
+
+::: proof
+驻点表达式随正半间距连续严格递增，在零与 $k$ 处的取值夹住 $3b$。逆立方项与平方正部项扣去切线后，得到全域二次下界。在 $(0,k]$ 内，逆立方项对二次系数再贡献 $4A$。驻点式中的极点项 $3b/z^4$ 的下降量至少是两根距离的 $8A$ 倍。比较两根得到偏移界。在活跃段将 $w$ 表成 $z$ 的函数，并使割线从左侧趋近 $z=k$，得到常数的锐利性。完整证明由 Lean 内核核验。
+:::
+
+标量试探点的轮廓值若超出最小值至多 $E$，则 $|y-z(w)|\le\sqrt{E/A}$。对方向 Hessian 样本使用此估计，需要在相同归一化下用标量轮廓给出带可控误差的下界。切线支撑不等式见 Boyd 与 Vandenberghe。 [Convex Optimization, §3.1.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=83)
