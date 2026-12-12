@@ -1,0 +1,513 @@
+# Fixed-budget quintic acquisition radii and drift transitions {#sec-appm-quintic-acquisition}
+
+[The preceding exact minimax characterization](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-fixed-budget) reduces zero-time classification from one imaginary component to a compact optimization over four reciprocal roots. This page evaluates the small-budget acquisition radius: a second-order enclosure uniform in every positive drift cap, the cubic coefficient at fixed drift ratio, and the distinct threshold scales with next-order competition near their crossovers. The estimates complement one another; the original explicit remainders remain available for quantitative certificates.
+
+Retain the original $y,C_0,\alpha>0$, $K=2+C_0y^2$, and $T=y^2/(8192K^2)$. Physical sources are real-rooted polynomials of exact degree five, with origin order one or two, simple remaining real roots, zero canonical Gaussian coefficient, strict drift $|a|<\alpha$, nonzero-root inverse-square sum at most $C_0$, and both raw and stripped initial readings bounded by $K$; the simple class also retains its Poisson tail cap $1/4$. No exponential is applied before heat. Put $c=C_0y^2$, $d=\alpha y$, and retain $I_u,S_{c,d},\beta(c,d),b_*$ from the preceding page. Zero coordinates and repeated roots enter only the compact extrema: contraction followed by a generic real perturbation sufficiently small for the supplied drift cap approximates them by actual quintics satisfying every strict budget.
+
+The arguments below are complete written proofs, not Lean verification. Every sharp radius assertion concerns zero-time scalar readings only; it asserts neither positive-time sharpness, full complex equality nor actual $\Xi$ simplicity.
+
+## A small-budget enclosure uniform in every positive drift cap {#sec-appm-quintic-small-budget-proof}
+
+The four reciprocal coordinates also reveal how the critical radius changes when the inverse-square budget is small. Suppose $0<c\le1/100$ and allow every $d>0$, however small. Put
+
+$$
+S_0=1+\frac{4c}{4+c},\qquad
+B_0=\sqrt{\frac{4-3c}{4+5c}},\qquad
+B_1=\sqrt{\frac2{S_0+4c^3}-1}.
+$$
+
+The original dimensional radius is $y\beta(c,d)$, with the uniform explicit enclosure
+
+$$
+B_1\le\beta(c,d)\le B_0,\qquad
+1-c+\frac34c^2-6c^3<\beta(c,d)<1-c+\frac34c^2.
+$$
+
+Here is the complete estimate. For $P_x(u)=\sum_i g_x(u_i)$, concavity and monotonicity of $h(v)=v/(1+v)$ on $v\ge0$ give
+
+$$
+P_0(u)\le4h(c/4)=\frac{4c}{4+c},\qquad
+h''(v)=-\frac2{(1+v)^3}<0.
+$$
+
+The compact vector $(\sqrt c/2,\sqrt c/2,-\sqrt c/2,-\sqrt c/2)$ attains this bound, has zero drift and tail $4c/(4+c)\le1/4$. Thus $S_{c,d}(b)\ge S_0$ for every $b\ge0$ and every $d>0$. Actual approximants can also have exactly zero drift: take reciprocal vectors $(p,-p,q,-q)$ with distinct positive $p,q$ close to $\sqrt c/2$ and $2p^2+2q^2<c$. No positive lower bound on the supplied drift cap has entered.
+
+For $|x|\le1$ and $|u|\le\sqrt c\le1/10$, the denominator of $g_x$ is at least $1-2|x||u|\ge4/5$. Exact subtraction gives
+
+$$
+g_x(u)-g_0(u)
+=\frac{u^2(2xu-x^2u^2)}{(1+u^2)((1-xu)^2+u^2)}.
+$$
+
+Since $\sum_i|u_i|^3\le c^{3/2}$ and $\sum_i u_i^4\le c^2$, and since the origin pole loses at least $x^2/2$, this implies
+
+$$
+\begin{aligned}
+P_x(u)-P_0(u)&\le\frac52|x|c^{3/2}+\frac54x^2c^2,\\
+I_u(x)&\le S_0+\frac52|x|c^{3/2}-Ax^2
+\le S_0+\frac{25}{16A}c^3<S_0+4c^3,\\
+A&=\frac12-\frac54c^2\ge\frac{3999}{8000}>\frac{25}{64}.
+\end{aligned}
+$$
+
+The quadratic increment is strictly negative whenever $|x|\ge6c^{3/2}$, because $6A>5/2$. Since $S_0$ is attained at zero, every global maximum on $[-1,1]$ therefore lies at $|x|<6c^{3/2}\le3/500<b_*$. Consequently $S_{c,d}(b)=S_{c,d}(1)$ for $b\in[b_*,1]$, and
+
+$$
+\beta(c,d)=\sqrt{\frac2{S_{c,d}(1)}-1},\qquad
+S_0\le S_{c,d}(1)<S_0+4c^3.
+$$
+
+This proves the radical enclosure. To obtain the explicit polynomial remainder, set $Q=1-c+3c^2/4$. Multiplication gives
+
+$$
+(4+5c)Q^2-(4-3c)
+=c^3\left(\frac{13}2-\frac{21}4c+\frac{45}{16}c^2\right)>0.
+$$
+
+On the stated range the parenthesis is less than $13/2$, and $B_1,B_0,Q>49/50$. For the smallest radical, use $S_0+4c^3<1011/1000$ and compare $2/(1011/1000)-1$ with $(49/50)^2$; the other two quantities are larger. Rationalization therefore yields
+
+$$
+\begin{aligned}
+0<Q-B_0&<\frac{13/2}{4\cdot49/25}c^3<c^3,\\
+B_0^2-B_1^2&=\frac{8c^3}{S_0(S_0+4c^3)},\\
+0<B_0-B_1&<\frac8{49/25}c^3<5c^3.
+\end{aligned}
+$$
+
+Combining these inequalities proves the asserted strict enclosure. In particular $\beta(c,d)=1-c+3c^2/4+O(c^3)$ uniformly over all positive drift caps. The second-order coefficient uses all four reciprocal roots with balanced signs; it is not supplied by concentrating on one root. These are manual zero-time proofs. The earlier finite heat-error bound can perturb a sufficient noise margin, but cannot transfer the sharp radius, its exact endpoint semantics or its collision witnesses to positive clocks.
+
+The cubic term is the first to distinguish the drift budget. Put $\kappa=d/\sqrt c=\alpha/\sqrt{C_0}>0$, and define
+
+$$
+A_\kappa=\begin{cases}
+1/16,&0<\kappa<1,\\
+1/8,&1\le\kappa<2,\\
+5/16,&\kappa\ge2,
+\end{cases}
+\qquad B_\kappa=\frac34+A_\kappa.
+$$
+
+Fix any $0<\eta\le1$. For $0<\kappa\le1-\eta$ or $1\le\kappa\le2-\eta$, require $0<c\le\min\{1/100,\eta^2/128\}$; for $\kappa\ge2$, only $0<c\le1/100$ is needed. Then
+
+$$
+\left|\beta(c,\kappa\sqrt c)
+-\left(1-c+\frac34c^2-B_\kappa c^3\right)\right|<480c^4.
+$$
+
+Thus every fixed $\kappa>0$ has this cubic expansion. At $\kappa=1,2$ the right-hand coefficients apply, respectively $B_\kappa=7/8,17/16$, while $0<\kappa<1$ gives $13/16$. The uniform estimate requires the stated distance from the next excluded threshold; approaching a threshold from below as $c$ varies does not automatically satisfy this remainder bound. This is consistent with the preceding second-order estimate uniform over all $d>0$. Keeping the original $C_0,\alpha$ fixed and sending the probe height $y\to0$ fixes $\kappa$ and gives the dimensional law
+
+$$
+y\beta(C_0y^2,\alpha y)
+=y-C_0y^3+\frac34C_0^2y^5
+-B_{\alpha/\sqrt{C_0}}C_0^3y^7+O(C_0^4y^9),
+$$
+
+with absolute error less than $480C_0^4y^9$ under the stated conditions. The two drift thresholds are $\alpha=\sqrt{C_0},2\sqrt{C_0}$.
+
+The proof uses the same compactification without changing the physical sources. Since the tail is at most $c<1/4$, substituting $u=\sqrt c\,v$ gives exactly the feasible domain $V_\kappa=\{v\in\mathbb R^4:\sum v_i^2\le1,\ |\sum v_i|\le\kappa\}$. Write $s=\sum v_i^2$ and $p_j=\sum v_i^j$. The preceding centre localization restricts the required expansion to $|x|\le6c^{3/2}$, where uniformly
+
+$$
+\begin{aligned}
+I_{\sqrt c v}(x)
+&=1+cs-c^2p_4+c^3p_6+2xc^{3/2}p_3-x^2+E,\\
+|E|&\le32c^4.
+\end{aligned}
+$$
+
+To check the remainder, put $D_0=1+u^2$, $\delta=-2xu+x^2u^2$, and use the exact identity
+
+$$
+\frac1{D_0+\delta}
+=\frac1{D_0}-\frac\delta{D_0^2}
++\frac{\delta^2}{D_0^2(D_0+\delta)}.
+$$
+
+The bounds $|\delta|\le3|x||u|$ and $D_0+\delta\ge4/5$ give $|g_x(u)-g_0(u)-2xu^3/D_0^2|\le13x^2u^4$. Also use $|D_0^{-2}-1|\le2u^2$, $g_0(u)=u^2-u^4+u^6-u^8/(1+u^2)$ and an origin-term remainder at most $x^4$. The total error obeys
+
+$$
+|E|\le c^4+4|x|c^{5/2}+13x^2c^2+x^4
+\le(25+468c+1296c^2)c^4<32c^4.
+$$
+
+Complete the square in $x$. Setting $G(v)=p_6+p_3^2$ and $J_c(v)=cs-c^2p_4+c^3G(v)$ gives
+
+$$
+\left|S_{c,d}(1)-\left(1+\max_{v\in V_\kappa}J_c(v)\right)\right|
+\le32c^4.
+$$
+
+For the upper bound, discard the negative square at the actual maximum. For the lower bound, choose $x=c^{3/2}p_3$ at any proxy maximizer; $|p_3|\le1$ puts it in the expansion interval. Neither step requires an unproved exchange of extrema.
+
+Put $q=1-s\ge0$ and $r=\sum_i(v_i^2-s/4)^2\ge0$, so $p_4=s^2/4+r$. The balanced vector $(1/2,1/2,-1/2,-1/2)$ belongs to every $V_\kappa$ and gives $J_c=c-c^2/4+c^3/16$. Since $G\le2$ on the unit ball, a proxy maximizer must satisfy
+
+$$
+(1-c/2)cq+c^2r\le2c^3,\qquad
+q\le3c^2,\qquad r\le2c.
+$$
+
+Choose $\sigma_i=\operatorname{sign}(v_i)$, with either sign at zero, and set $w_i=\sigma_i/2$. Factoring the difference of squares gives $||v_i|-1/2|\le2|v_i^2-1/4|$, and $\sum(v_i^2-1/4)^2=r+q^2/4$, hence
+
+$$
+\begin{aligned}
+h:=\|v-w\|_2&\le2\sqrt r+q,&
+\left|\sum v_i-\sum w_i\right|&\le2h,\\
+|G(v)-G(w)|&\le21h\le42\sqrt r+21q,&
+G(w)&=\frac1{16}+\frac{(\sum w_i)^2}{16}.
+\end{aligned}
+$$
+
+Here the mean-value estimate for sixth powers gives $|p_6(v)-p_6(w)|\le12h$, and that for cubes gives $|p_3(v)-p_3(w)|\le6h$. Since $|p_3(v)|\le1$ and $|p_3(w)|\le1/2$, the squared-cube difference is at most $9h$. Thus the constant $21$ holds on the whole unit ball.
+
+Now $|\sum w_i|$ is one of $0,1,2$, corresponding to sign counts $2{:}2,3{:}1,4{:}0$. If $\kappa\le1-\eta$ and an unbalanced pattern occurred, feasibility would force $\eta\le4\sqrt r+2q\le4\sqrt{2c}+6c^2<\eta$, a contradiction: under $c\le\eta^2/128$ the last expression is at most $\eta/2+6\eta^4/16384<\eta$. For $1\le\kappa\le2-\eta$, the same argument excludes the all-equal-sign pattern. For $\kappa\ge2$, Cauchy--Schwarz makes the entire unit ball drift-feasible. The largest allowed $G(w)$ is therefore exactly $A_\kappa$, attained by a feasible equal-magnitude vector.
+
+At a proxy maximizer, substitute the defect identity and complete another square:
+
+$$
+\begin{aligned}
+J_c(v)&\le c-\frac{c^2}4+A_\kappa c^3
+-cq(1-c/2-21c^2)-\frac{c^2q^2}4
+-c^2r+42c^3\sqrt r\\
+&\le c-\frac{c^2}4+A_\kappa c^3+441c^4.
+\end{aligned}
+$$
+
+Here $1-c/2-21c^2>0$, and $-c^2r+42c^3\sqrt r\le441c^4$. The matching equal-magnitude vector gives the lower bound without the $441c^4$ term. Writing $S_{\rm ref}=1+c-c^2/4+A_\kappa c^3$ yields $S_{\rm ref}-32c^4\le S_{c,d}(1)\le S_{\rm ref}+473c^4$. The compactification allows repeated roots, while the preceding contraction and generic perturbation approximate these vectors by actual quintics satisfying every original budget, including the strict drift endpoints at $\kappa=1,2$.
+
+Finally put $\phi(S)=\sqrt{2/S-1}$. Both $S_{c,d}(1),S_{\rm ref}\in[1,1.02]$, where $|\phi'(S)|^2=1/[S^3(2-S)]\le1$, so $|\beta-\phi(S_{\rm ref})|\le473c^4$. For $R_c=1-c+3c^2/4-(3/4+A_\kappa)c^3$, direct multiplication cancels the coefficients through degree three in $S_{\rm ref}(1+R_c^2)-2$. The absolute coefficients of degrees four through nine are bounded respectively by $35/16,89/32,581/256,303/128,799/1024,1445/4096$; their weighted sum at $c\le1/100$ is less than $3$. Also $R_c,\phi(S_{\rm ref})>49/50$, so
+
+$$
+|\phi(S_{\rm ref})-R_c|
+=\frac{|S_{\rm ref}(1+R_c^2)-2|}
+{S_{\rm ref}(\phi(S_{\rm ref})+R_c)}<2c^4.
+$$
+
+Combining the bounds gives $|\beta-R_c|<475c^4<480c^4$ and completes the cubic comparison. It preserves the exact-quintic endpoint meanings at the critical radius and still evaluates only zero-time scalar acquisition.
+
+## Different transition scales at the two drift thresholds {#sec-appm-quintic-drift-transitions}
+
+The cubic coefficient at fixed drift ratio jumps at two thresholds, while the compact optimization remains continuous for each positive $c$. To distinguish these statements, write $r_+=\max\{r,0\}$ and define
+
+$$
+\mathcal A(c,\kappa)=\max\left\{
+\frac1{16},\quad \frac18-\frac{(1-\kappa)_+^2}{3c},\quad
+\frac5{16}-\frac{(2-\kappa)_+}{c}\right\}.
+$$
+
+For every $0<c\le1/100$ and every $\kappa>0$, simultaneously,
+
+$$
+\begin{aligned}
+\left|S_{c,d}(1)-\left(1+c-\frac{c^2}4+\mathcal A(c,\kappa)c^3\right)\right|
+&\le160c^{7/2},\\
+\left|\beta(c,d)-\left(1-c+\frac34c^2
+-\left(\frac34+\mathcal A(c,\kappa)\right)c^3\right)\right|
+&<170c^{7/2},\qquad d=\kappa\sqrt c.
+\end{aligned}
+$$
+
+This formula covers all positive drift ratios, including arbitrarily rapid approaches to zero; it does not replace the sharper $480c^4$ bound on its preceding domain.
+
+**A common neighbourhood of the three sign patterns.** Retain $J_c,G,q,r,w,h$ and put $H_0=c-c^2/4$, $\zeta=v-w$. At a proxy maximizer, the preceding proof gives $q\le3c^2$, $r\le2c$. Thus $h\le2\sqrt r+q\le3\sqrt c$, and exact expansion gives
+
+$$
+\begin{aligned}
+w\cdot\zeta&=-\frac{q+h^2}{2},\\
+r&=h^2+2\sum_i\sigma_i\zeta_i^3+\sum_i\zeta_i^4-\frac{q^2}4,\\
+J_c(v)&=H_0-cq(1-c/2)-\frac{c^2q^2}4-c^2r+c^3G(v).
+\end{aligned}
+$$
+
+Consequently $|r-h^2|\le2h^3+h^4+q^2/4<63c^{3/2}$, $q+h^2<10c$, and $|G(v)-G(w)|\le21h\le63\sqrt c$. The coefficient in the first error is at most $54+81\sqrt c+(9/4)c^{5/2}<63$. Reflect all coordinates if necessary to arrange $m=\sum w_i\in\{0,1,2\}$; reflection preserves feasibility and the objective, and $G(w)=1/16+m^2/16$. The norm slack $q$ remains explicit; no maximizer is assumed to lie on the unit sphere.
+
+**Threshold one: a nonzero tangent drift derivative.** First suppose $0<\kappa\le1$, and put $\delta=1-\kappa$, $\lambda=\delta/\sqrt c$. The pattern $m=2$ is impossible: $|\sum(v_i-w_i)|\le2h\le3/5$ would force $\sum v_i\ge7/5>\kappa$. For $m=1$, take $t=(1,1,1,1)-w$, so $t\perp w$, $\|t\|_2^2=3$, and
+
+$$
+\delta\le-\sum_i\zeta_i
+=\frac{q+h^2}2-t\cdot\zeta
+\le5c+\sqrt3h.
+$$
+
+Such a maximizer therefore satisfies $\lambda\le3\sqrt3+5\sqrt c<6$. Using $(a-b)_+^2\ge a^2-2ab$ also gives
+
+$$
+\frac rc\ge\frac{\lambda^2}3
+-\left(63+\frac{10\lambda}3\right)\sqrt c.
+$$
+
+Insert this into the defect identity and discard the nonpositive $q$ terms. The $m=1$ branch is at most $H_0+c^3(1/8-\lambda^2/3)+146c^{7/2}$; the $m=0$ branch is at most $H_0+c^3/16+63c^{7/2}$. The third entry of $\mathcal A$ is less than $1/16$ here.
+
+The balanced lower entry already has an exact witness. The other entry needs a construction only when $\lambda^2\le3/16$, hence $\lambda<1/2$, $\delta\le1/20$. Take
+
+$$
+w=\frac{(1,1,1,-1)}2,\qquad t=(1,1,1,1)-w,\qquad
+N=(1+\delta^2/3)^{-1/2},\qquad
+v=N(w-\delta t/3).
+$$
+
+Then $\|v\|_2=1$, $0<\sum v_i=N(1-\delta)\le\kappa$, so the vector is feasible. Also $h^2=2(1-N)\le\delta^2/3$, $r\le\delta^2/3+3\delta^3$, and $G(v)\ge1/8-13\delta$. Therefore
+
+$$
+\begin{aligned}
+J_c(v)&\ge H_0+c^3(1/8-\lambda^2/3)
+-(3\lambda^3+13\lambda)c^{7/2}\\
+&>H_0+c^3(1/8-\lambda^2/3)-7c^{7/2}.
+\end{aligned}
+$$
+
+Adding the preceding $32c^4$ error between the proxy and actual $S$ gives upper error at most $149.2c^{7/2}$ and lower error at most $10.2c^{7/2}$, both less than $160c^{7/2}$. The construction also covers $\lambda=0$ and the asymptotic tie.
+
+**Threshold two: the first tangent derivative vanishes.** Suppose $1\le\kappa\le2$, and put $\delta=2-\kappa$, $\lambda=\delta/c$. The $m=0,1$ branches share the upper bound $H_0+c^3/8+63c^{7/2}$. For $m=2$, $w=(1,1,1,1)/2$, and the exact norm identity gives
+
+$$
+\sum v_i=2-(q+h^2)\le2-\delta,\qquad
+h^2\ge\delta-q,\qquad
+r\ge\delta-q-63c^{3/2}.
+$$
+
+Insert this into the defect identity, use $q\le3c^2$ and $G(v)\le5/16+63\sqrt c$, and add $32c^4$. The actual $S$ has upper error at most $126c^{7/2}+35c^4\le129.5c^{7/2}$ above $1+H_0+c^3\max\{1/8,5/16-\lambda\}$.
+
+A feasible $m=1$ equal-magnitude vector gives the $1/8$ entry exactly. The other witness is needed only when $\lambda\le3/16$, so $\delta\le3/1600$. Put
+
+$$
+\begin{aligned}
+w&=\frac{(1,1,1,1)}2,& e&=\frac{(1,1,-1,-1)}2,\\
+a&=1-\delta/2,& b&=\sqrt{\delta-\delta^2/4},&v&=aw+be.
+\end{aligned}
+$$
+
+Since $a^2+b^2=1$, $a>b\ge0$, the vector lies on the unit sphere with positive coordinates and $\sum v_i=2a=\kappa$. Direct computation gives $r=a^2b^2\le\delta$. Jensen applied to $v_i^2$ gives $p_6\ge1/16$, $p_3\ge1/2$, hence $G\ge5/16$. Thus $J_c(v)\ge H_0+c^3(5/16-\lambda)$, and the actual $S$ has lower error only $32c^4$.
+
+For $\kappa\ge2$, the entire unit ball is feasible and the all-positive equal-magnitude vector gives $H_0+5c^3/16$ exactly. The common neighbourhood estimate bounds every maximizing sign pattern by this quantity plus $63c^{7/2}$; adding $32c^4$ still costs less than $160c^{7/2}$. The three intervals prove the first uniform bound for every $\kappa>0$.
+
+**Returning to the exact radius and the transition limits.** Set $A=\mathcal A(c,\kappa)\in[1/16,5/16]$, $S_{\rm ref}=1+c-c^2/4+Ac^3$, and $R_c=1-c+3c^2/4-(3/4+A)c^3$. Both $S,S_{\rm ref}\in[1,1.02]$, so the preceding Lipschitz bound for $\phi$ transfers the same $160c^{7/2}$ error to the radius. Check that the algebraic remainder also holds for continuous $A$: writing $B=3/4+A$, the coefficients of degrees four through nine in $S_{\rm ref}(1+R_c^2)-2$ are
+
+$$
+\begin{gathered}
+-(25/16+2A),\quad 27/16+7A/2,\quad -(69/64+7A/2+A^2),\\
+B^2+(3/8+2A)B+9A/16,\quad
+-(B^2/4+3AB/2),\quad AB^2.
+\end{gathered}
+$$
+
+Their absolute values increase with $A\ge0$, so the preceding six coefficient bounds hold throughout the interval. The same rationalization gives $|\phi(S_{\rm ref})-R_c|<2c^4$, and total error less than $160.2c^{7/2}<170c^{7/2}$.
+
+For fixed $\lambda\ge0$ and $c\downarrow0$,
+
+$$
+\begin{aligned}
+\kappa=1-\lambda\sqrt c:
+&\quad\mathcal A(c,\kappa)=\max\{1/16,1/8-\lambda^2/3\},\\
+\kappa=2-\lambda c:
+&\quad\mathcal A(c,\kappa)=\max\{1/8,5/16-\lambda\}
+\end{aligned}
+$$
+
+hold exactly for sufficiently small $c$, uniformly over bounded $\lambda$ intervals. Dividing the remainder by $c^3$ leaves at most $170\sqrt c\to0$. The two limiting cubic-coefficient competitions occur at $\lambda_1=\sqrt3/4$, $\lambda_2=3/16$. These are crossings of the leading asymptotic coefficient; they neither locate an exact finite-$c$ switch nor select an optimizing sign pattern at a tie.
+
+The geometric distinction is that the $m=1$ drift has a tangent gradient of squared norm $3$, so deficit $\delta$ has least quartic-defect cost $\delta^2/3$. At $m=2$ the first tangent derivative vanishes: the deficit is $q+h^2$, with leading cost $\delta$. Balancing $c^2$ times these costs against a $c^3$ sign-pattern gain gives $\delta\asymp\sqrt c$ and $\delta\asymp c$, respectively.
+
+In dimensional form the layers are $\alpha=\sqrt{C_0}-\lambda C_0y$ and $\alpha=2\sqrt{C_0}-\lambda C_0^{3/2}y^2$. These describe families of supplied budgets; each experiment retains its own fixed original budgets. The radius remainder is less than $170C_0^{7/2}y^8$. Keeping $C_0,\alpha$ fixed as $y\to0$ fixes $\kappa$, recovering the preceding fixed-ratio expansion without traversing a transition layer.
+
+### Next-order competition near the crossovers {#sec-appm-quintic-refined-crossovers}
+
+When the leading coefficients tie, asymmetry in the tangent direction begins to affect the guaranteed acquisition radius. Abbreviate $S(c,\kappa)=S_{c,\kappa\sqrt c}(1)$ and define
+
+$$
+\mathcal B_1(\lambda)=-\frac{\lambda^3}{9}-\frac{3\lambda}{8},\qquad
+\mathcal B_2(\lambda)=\frac{2\lambda^{3/2}}{\sqrt3}.
+$$
+
+For every compact interval $I=[\lambda_-,\lambda_+]\subset(0,\infty)$ there exist $c_I,C_I>0$ such that all $\lambda\in I$ and $0<c<c_I$ satisfy, simultaneously,
+
+$$
+\begin{aligned}
+S(c,1-\lambda\sqrt c)
+&=1+H_0+c^3\max\left\{\frac1{16},
+\frac18-\frac{\lambda^2}3+\sqrt c\,\mathcal B_1(\lambda)\right\}+R_1,\\
+S(c,2-\lambda c)
+&=1+H_0+c^3\max\left\{\frac18,
+\frac5{16}-\lambda+\sqrt c\,\mathcal B_2(\lambda)\right\}+R_2,\\
+|R_1|,|R_2|&\le C_Ic^4.
+\end{aligned}
+$$
+
+Decrease $c_I$ if necessary so both drift ratios are positive. These constants are uniform but unevaluated; this result replaces neither the explicit $170c^{7/2}$ radius bound nor the sharper $480c^4$ bound on its original domain.
+
+**First prove that the proxy maximum exhausts the norm budget.** On the unit ball put $a_2=(v_i^2)_{i=1}^4$. Direct differentiation gives
+
+$$
+\begin{aligned}
+\nabla^2J_c(v)
+&=2c\,\mathrm{Id}-12c^2\operatorname{diag}(v_i^2)\\
+&\quad+c^3\left[30\operatorname{diag}(v_i^4)
++18a_2a_2^{\mathsf T}+12p_3\operatorname{diag}(v_i)\right]\\
+&\ge(2c-12c^2-12c^3)\,\mathrm{Id}>0.
+\end{aligned}
+$$
+
+Here $|v_i|\le1$, $|p_3|\le1$, and the first two bracketed terms are positive semidefinite. If a maximizer had $s<1$, choose a nonzero zero-sum direction $e$. A sufficiently short chord $v\pm te$ remains inside the unit ball and preserves the drift sum exactly, so both endpoints are feasible. Strict convexity makes the midpoint value smaller than the average of the endpoint values, a contradiction. Thus every global proxy maximizer has $s=1$. This is a conclusion about $J_c$, not an assumption about the actual rational-reading maximizer; their only bridge remains the proved $32c^4$ error.
+
+Consequently $q=0$, $r=p_4-1/4\le2c$, and $\|v-w\|_2\le2\sqrt{2c}$. As $c\to0$, every global proxy maximizer therefore lies in an arbitrarily small fixed neighbourhood of an equal-magnitude sign vertex. Reflection and permutation reduce all cases to $m=\sum w_i=0,1,2$, covering every sign pattern.
+
+**Sphere charts and common remainder bounds.** Near each vertex use tangent coordinates
+
+$$
+\begin{aligned}
+v(z)&=\sqrt{1-\|z\|_2^2}\,w+z,&z\cdot w&=0,\\
+F_c(z)&=-p_4(v(z))+cG(v(z)),&J_c(v(z))&=c+c^2F_c(z),\\
+g_m(z)&=\sum_i v_i(z)=m\sqrt{1-\|z\|_2^2}+t_m\cdot z,
+&t_m&=(1,1,1,1)-mw.
+\end{aligned}
+$$
+
+On a fixed small tangent ball, Taylor expansion gives
+
+$$
+\begin{aligned}
+p_4(v(z))&=\frac14+\|z\|_2^2
++2\sum_i\operatorname{sign}(w_i)z_i^3+O(\|z\|_2^4),\\
+G(w)&=\frac1{16}+\frac{m^2}{16},&
+\nabla_zG(0)&=\frac{3m}{8}t_m,\\
+\nabla_z^2F_0(0)&=-2\,\mathrm{Id}.
+\end{aligned}
+$$
+
+These functions are analytic in the charts. The finite vertex set, continuity of derivatives, and compactness of smaller closed balls give a common chart radius and sufficiently small $c$ for which $\nabla^2F_c\le-\mathrm{Id}$ and all Taylor remainders below are uniformly bounded. Thus the required local nondegeneracy follows from direct calculation.
+
+For $m=0$, $\nabla F_c(0)=0$ exactly. In both drift families, the constraint is inactive throughout this chart for sufficiently small $c$, so strict concavity gives the exact local maximum $H_0+c^3/16$. In the family near threshold two, the $m=1$ chart is also unconstrained. Its maximum satisfies $\nabla F_c(z)=0$; since $\nabla F_c(0)=O(c)$ and the Hessian has the negative bound above, $\|z\|_2=O(c)$. This branch therefore has maximum $H_0+c^3/8+O(c^4)$, while the vertex itself gives the lower bound without error. The $m=0$ branch is lower by a fixed $c^3/16$ and cannot enter this maximum competition.
+
+**An exact constrained maximizer in the first layer.** Put $\delta=\lambda\sqrt c$ and $\kappa=1-\delta$. Global neighbourhood localization excludes $m=2$. For $w=(1,1,1,-1)/2$ take
+
+$$
+\begin{aligned}
+D&=\sqrt{\frac{4-\kappa^2}{3}},&
+A&=\frac{\kappa+D}{4},&B&=\frac{3D-\kappa}{4},\\
+v_\delta&=(A,A,A,-B),&3A^2+B^2&=1,&3A-B&=\kappa.
+\end{aligned}
+$$
+
+For sufficiently small $c$, $A,B>0$ and its chart coordinate satisfies $z_\delta=-(\delta/3)t_1+O(\delta^2)$. Symmetry alone does not prove maximality: the multiplier sign and a sufficient condition must also be checked. Permuting the first three coordinates fixes this point and both chart functions; the common fixed subspace in the tangent space is the line spanned by $t_1$. Thus the gradients are collinear, and $\nabla g_1\ne0$, giving a multiplier
+
+$$
+\nabla F_c(z_\delta)=\tau\nabla g_1(z_\delta),\qquad
+\tau=\frac{2\delta}{3}+O(\delta^2+c)>0.
+$$
+
+The last inequality holds uniformly because $\lambda$ lies in a positive compact interval. The expansion follows from $\nabla F_0(z)=-2z+O(\|z\|_2^2)$, $\nabla F_c-\nabla F_0=O(c)$, and $\nabla g_1=t_1+O(\|z\|_2)$. The Lagrangian $F_c-\tau g_1$ has zero gradient there. Since $\nabla^2g_1$ is bounded and $\tau\to0$, its Hessian remains uniformly negative definite on the common chart ball. Taylor's integral remainder along segments in that ball gives a fixed $\eta_0>0$ such that
+
+$$
+F_c(z)\le F_c(z_\delta)+\tau(g_1(z)-\kappa)
+-\eta_0\|z-z_\delta\|_2^2.
+$$
+
+Every feasible point has $g_1(z)\le\kappa$, so $v_\delta$ is the unique maximizer in this chart. The containing chart ball is convex; the constrained feasible set need not be.
+
+Expanding the exact vector gives
+
+$$
+\begin{aligned}
+A&=\frac12-\frac\delta6-\frac{\delta^2}{18}
++\frac{\delta^3}{54}+O(\delta^4),\\
+B&=\frac12+\frac\delta2-\frac{\delta^2}{6}
++\frac{\delta^3}{18}+O(\delta^4),\\
+p_4(v_\delta)&=\frac14+\frac{\delta^2}{3}
++\frac{\delta^3}{9}+O(\delta^4),\\
+G(v_\delta)&=\frac18-\frac{3\delta}{8}+O(\delta^2).
+\end{aligned}
+$$
+
+Substitution into $J_c$ gives $H_0+c^3(1/8-\lambda^2/3)+c^{7/2}\mathcal B_1(\lambda)+O_I(c^4)$. Take the maximum with the exact balanced branch, then add the proved $32c^4$ actual-reading error to obtain the first comparison. The analytic remainders are uniform for $\lambda\in I$.
+
+**A sharp cubic moment selects the second-layer direction.** Put $\delta=\lambda c$ and $\kappa=2-\delta$. Only the $m=1$ branch and the all-positive $m=2$ chart remain in competition. For $w=(1,1,1,1)/2$ we have $t_2=0$, so the drift condition is equivalent to
+
+$$
+g_2(z)=2\sqrt{1-\|z\|_2^2}\le2-\delta,
+\qquad \|z\|_2\ge\rho:=\sqrt{\delta-\delta^2/4}.
+$$
+
+Also $\nabla F_c(0)=0$. The negative Hessian bound gives, for every unit tangent vector $e$ and positive chart radius $r_0$,
+
+$$
+\frac{d}{dr_0}F_c(r_0e)
+=\int_0^{r_0}e^{\mathsf T}\nabla^2F_c(te)e\,dt<0.
+$$
+
+Thus a chart maximizer must have $\|z\|_2=\rho$: an active drift constraint is a conclusion. Set $a=1-\delta/2$ and write $v=aw+\rho e$, with $\sum e_i=0$ and $\|e\|_2=1$. Exact expansion and the vanishing first tangent derivative of $G$ give
+
+$$
+\begin{aligned}
+p_4(v)-\frac14
+&=\rho^2+2a\rho^3p_3(e)
++\rho^4\left(p_4(e)-\frac54\right),\\
+G(v)&=\frac5{16}+O(\delta),\\
+J_c(v)&=H_0+c^3(5/16-\lambda)
+-2c^{7/2}\lambda^{3/2}p_3(e)+O_I(c^4).
+\end{aligned}
+$$
+
+The remainder is uniform over the whole unit tangent sphere. The sharp cubic-moment bound has a direct proof: every such $e$ has a unique representation
+
+$$
+e=\frac{(x+y+z,\ x-y-z,\ -x+y-z,\ -x-y+z)}2,
+\qquad x^2+y^2+z^2=1,\qquad p_3(e)=3xyz.
+$$
+
+AM--GM applied to $x^2,y^2,z^2$ gives $|p_3(e)|\le1/\sqrt3$, and
+
+$$
+e_* =\frac{(-3,1,1,1)}{\sqrt{12}},\qquad
+p_3(e_*)=-\frac1{\sqrt3}
+$$
+
+attains the lower endpoint. This gives matching upper and lower bounds over every direction, with correction $\mathcal B_2(\lambda)$. The symmetric direction $(1,1,-1,-1)/2$ used for the earlier coarse bound has zero cubic moment and misses this positive correction. For sufficiently small $c$, the coordinates of $aw+\rho e_*$ remain positive. This is a compact witness; physical approximants still follow from strict-budget density. Taking the maximum with the $m=1$ value and adding the $32c^4$ actual-reading error proves the second comparison.
+
+**Finer crossover windows and the exact radius.** For every finite $M\ge0$, allow $|\mu|\le M$ and define
+
+$$
+\begin{aligned}
+\kappa_1(c,\mu)&=1-\frac{\sqrt3}{4}\sqrt c-\mu c,&
+\mathcal P_1(\mu)&=\max\left\{0,-\frac{\sqrt3}{6}
+\left(\mu+\frac{19}{32}\right)\right\},\\
+\kappa_2(c,\mu)&=2-\frac3{16}c-\mu c^{3/2},&
+\mathcal P_2(\mu)&=\max\left\{0,\frac3{32}-\mu\right\}.
+\end{aligned}
+$$
+
+As $c\downarrow0$, uniformly,
+
+$$
+\begin{aligned}
+S(c,\kappa_1)&=1+H_0+\frac{c^3}{16}
++c^{7/2}\mathcal P_1(\mu)+O_M(c^4),\\
+S(c,\kappa_2)&=1+H_0+\frac{c^3}{8}
++c^{7/2}\mathcal P_2(\mu)+O_M(c^4),\\
+\beta(c,\kappa_1\sqrt c)&=1-c+\frac34c^2-\frac{13}{16}c^3
+-c^{7/2}\mathcal P_1(\mu)+O_M(c^4),\\
+\beta(c,\kappa_2\sqrt c)&=1-c+\frac34c^2-\frac78c^3
+-c^{7/2}\mathcal P_2(\mu)+O_M(c^4).
+\end{aligned}
+$$
+
+Here $O_M(c^4)$ means that a finite constant and positive cutoff depending only on $M$ bound the absolute error by that constant times $c^4$ throughout the supplied interval, including bounded $c$-dependent $\mu$. For the first two formulas, substitute $\lambda=\sqrt3/4+\mu\sqrt c$ and $\lambda=3/16+\mu\sqrt c$ into the outer-layer formulas. Direct calculation gives
+
+$$
+-\frac{2(\sqrt3/4)}3\mu+\mathcal B_1(\sqrt3/4)
+=-\frac{\sqrt3}{6}\left(\mu+\frac{19}{32}\right),
+\qquad \mathcal B_2(3/16)=\frac3{32}.
+$$
+
+Taylor expansion leaves coefficient error $O_M(c)$. The maximum function is $1$-Lipschitz in the joint supremum norm of its two inputs, so taking the maximum preserves an $O_M(c^4)$ value error, including at a tie. Finally, $\phi(S)=\sqrt{2/S-1}$ is analytic near $1$ and $\phi'(1)=-1$. For $A_0$ equal to $1/16$ or $1/8$,
+
+$$
+\begin{aligned}
+S&=1+c-c^2/4+A_0c^3+Pc^{7/2}+O_M(c^4)\\
+\Longrightarrow\quad
+\phi(S)&=1-c+3c^2/4-(3/4+A_0)c^3-Pc^{7/2}+O_M(c^4).
+\end{aligned}
+$$
+
+This proves the two radius formulas, with no additional unknown factor in the new fractional-order term.
+
+The refined asymptotic branches therefore tie at $\mu=-19/32$ and $\mu=3/32$. The corresponding asymptotic ties in the outer parameter are $\lambda=\sqrt3/4-(19/32)\sqrt c$ and $\lambda=3/16+(3/32)\sqrt c$. They compare only the orders computed here: they assert neither a unique exact finite-$c$ switch nor a classification of optimizing sources for the actual rational reading at a tie. An $O(c^4)$ value remainder cannot resolve the next $O(c)$ displacement in the outer parameter. At a fixed positive $\mu$-distance from a tie, the sign of the refined branch difference is determined for sufficiently small $c$; at the tie, the maximum formulas remain valid.
+
+Every saturated compact witness still returns, by contraction and a generic perturbation depending on the supplied positive drift cap, to physical exact quintics with simple nonzero roots. The original endpoint trichotomy remains: positive uniform noise margin for $b<\beta$, noiseless threshold classification but no positive uniform margin at $b=\beta$, and actual scalar collisions for $b>\beta$. The uniform transition formula asserts neither full complex equality nor positive-clock sharp radii, actual $\Xi$ simplicity, or general Hecke, Dedekind, or Artin GRH.
