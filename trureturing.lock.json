@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a27988afea78d50c5d374af611a3f6056b62ccf6",
-  "pinned_at": "2026-12-12T00:56:25Z",
+  "pinned_at": "2026-12-12T01:12:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -41060,6 +41060,32 @@
       "statement_id": "sha256:1f87834d0a49200bd2da377f9d67ebbe35827a2c090b25e6dc908e41d9b4ed0e",
       "line": 125,
       "signature": "theorem top_projection_minimizes_trace_distance (ρ : Matrix n n ℂ) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (k : n) (largest : ∀ j, pos.isHermitian.eigenvalues j ≤ pos.isHermitian.eigenvalues k) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineHeraldedCloning.mean_success_bound": {
+      "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
+      "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.mean_success_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "line": 394,
+      "signature": "theorem mean_success_bound (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (S : Matrix (Fin 3) (Fin 3) ℂ) (hS : S.PosSemidef) (hR : (gramResidual (twoCopyGram ω) (threeCopyGram ω) S 1).PosSemidef) : S.trace.re / 3 ≤ 4 / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineHeraldedCloning.mean_success_eq_iff": {
+      "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
+      "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.mean_success_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "line": 454,
+      "signature": "theorem mean_success_eq_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (S R : Matrix (Fin 3) (Fin 3) ℂ) : let P",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
