@@ -435,7 +435,7 @@ $$
 
 **未完成指令的年龄删失。** `ARGUED` 将历元记录延至一个
 [源保持原始钟切口](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)，
-并采用其中没有提前预览未完成边的合同。
+并采用其中没有提前预览未完成边的合同。若门址已经披露，应使用[完整门址记录的密度与后验](appendix-h-native-record-posteriors.md)，其中首尾待完成选择、同窗短慢比较与付费回返采用同一个固定原生模型。
 从原历元乘积准备出发，已完成 $n$ 条指令、总时长 $S_n$，当前已观测年龄为 $a$，
 且此后没有新跳跃时，$H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ 给出精确后验
 

@@ -436,7 +436,7 @@ This is an explicit observation consequence of the [persistent posterior](#ou-na
 
 **Age censoring of an unfinished instruction.** `ARGUED` Extend the epoch record to a
 [source-holding raw-clock cut](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)
-under its contract of no advance preview of the pending edge.
+under its contract of no advance preview of the pending edge. When addresses are disclosed, use the [complete addressed density and posterior](appendix-h-native-record-posteriors.md), which retains both pending selections and develops a same-window short/slow comparison and paid return in the same fixed native model.
 Starting from the original epoch product preparation, suppose $n$ instructions have completed,
 with sum $S_n$, observed current age $a$ and no subsequent jump.
 Then $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ gives the exact posterior
