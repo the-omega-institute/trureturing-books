@@ -205,12 +205,16 @@ For $0<c<1$, sample uniformly by intrinsic area from the Bell-diagonal states of
 $$
 \mathbb E[X^2\mid C=c]=\frac{19c^2+22c+13}{27}.
 $$
-At $c=0$ the same formula gives the mean $13/27$ on a limiting triangular face. Conditioning uniform tetrahedron volume on $C=0$ uses the full separable octahedron. As $c\uparrow1$ the mean tends to $2$, the squared half-score at each Bell vertex, where the slice area vanishes.
+At $c=0$ the same formula gives the mean $13/27$ on a limiting triangular face.
 :::
 
 ::: {.proof #pf-bell-diagonal-chsh-slice-second-moment}
 The four corner triangles have equal area and the same score law. In a single triangle put $t=1-c$ and write the three unsigned coordinates as $c+u_i$, where $u_i\ge0$ and $\sum_i u_i=t$. The area factor $\sqrt3$ cancels when we normalize the two-coordinate chart. Let $m=\min_i u_i$. The squared score is the sum of the three squares minus $(c+m)^2$. Requiring $u_1>s$ leaves a translated triangle of scale $t-s$. Requiring $m>s$ leaves one of scale $t-3s$. Their area fractions are $(1-s/t)^2$ and $(1-3s/t)^2$ up to their respective support endpoints. Integrating these tails gives $\mathbb E[u_1^2]=t^2/6$, $\mathbb E[m]=t/9$ and $\mathbb E[m^2]=t^2/54$. By symmetry $\mathbb E[u_1]=t/3$. Substitution yields $2c^2+(16/9)ct+(13/27)t^2$, which is the stated polynomial. The Lean proof integrates the squared radius over one of the six ordered sectors.
+
+The full proof is checked by the Lean kernel.
 :::
+
+**Direct derivation.** Under uniform volume on the Bell tetrahedron, the event $C=0$ is the separable octahedron, so its conditional measure is the octahedron's normalized volume. Taking $c\uparrow1$ in the polynomial gives the limit $2$. The triangular side length is proportional to $1-c$, so the slice contracts to the four Bell vertices, each with squared half-score $2$.
 
 ### 13.2.1.2 Pure-State Pythagorean Lock and Rational Families {#sec-ch13-2-1-2-pure-state-pythagorean-lock}
 
