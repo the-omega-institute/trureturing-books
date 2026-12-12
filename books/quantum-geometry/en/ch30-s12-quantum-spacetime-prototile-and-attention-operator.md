@@ -202,6 +202,30 @@ The first term comes from ruling out every completion with a small common diviso
 
 **How can one direction measurement count addresses?** At a fixed depth, prescribe a set $E$ of addresses. Let $a_w$ be the fraction of the octant's area occupied by the observed cell $w$. Return $1/a_w$ for $w\in E$ and zero otherwise. For a maximally mixed input conditioned on the octant, cell $w$ has probability $a_w$. The conditional mean is therefore $\sum_{w\in E}a_w/a_w=|E|$. Selecting just the three-frame address $332640$ gives mean $1$.
 
+<a id="robin-six-valuation-peak-sieve"></a>
+
+**Finding score peaks from six trailing-zero classes (manual derivation).** For $n>5040$, set $y=\ln n$, $h=\ln64$ and $a=v_2(n)$. Write $D(n)=\sigma(n)/n$, $C=e^\gamma$, $L(n)=C\ln\ln n$, $R(n)=L(n)-D(n)$ and $T(n)=D(n)/L(n)$. Appending an arithmetic zero frame preserves the odd part and raises the factor at two from $2-2^{-a}$ to $2-2^{-a-6}$. Compare the relative increase of this factor with $\ln(y+h)/\ln y-1$. Then $T(64n)>T(n)$ exactly when $2^{a+1}<F(y)$, where
+
+$$
+F(y)=1+\frac{63\ln y}{64\ln(1+h/y)}.
+$$
+
+The function $F$ increases strictly, and $F(y+h)/F(y)\le(1+h/y)^2<64$. The first inequality follows from $\ln(y+h)/\ln y\le1+h/y$ and from concavity of the logarithm, which gives $\ln(1+h/(y+h))\ge[y/(y+h)]\ln(1+h/y)$. Each step multiplies $2^{a+1}$ by $64$, faster than the threshold $F$ grows. When $n/64$ is an admissible predecessor, $n$ therefore peaks on the whole chain exactly when $F(y)\le2^{a+1}\le64F(y-h)$, with ties included. A search among descendants of a fixed prefix or forward extensions of a given $q$ must also keep the first allowed address.
+
+Addresses at depth $t\ge16$ have $Y\le y<Y+\ln2$, where $Y=th$. Choose a rational $S$ strictly between $F(Y+\ln2-h)$ and $F(Y)$, with $2^{b-1}<S<2^b$ for some integer $b$. The peak inequalities imply $S<2^{a+1}<64S$, so $b-1\le a\le b+4$ for $b=\lceil\log_2 S\rceil$. Since $F(16h)>64$, appending a zero frame raises the score whenever $a\le5$. When $[F(Y-h),F(Y+\ln2)]$ contains no power of two, both thresholds fall between the same consecutive powers and all six classes are peaks. Each power of two can occur in at most two depth intervals, since their windows in $y$ have length $h+\ln2<2h$. The inequality $\ln(1+1/t)\ge1/(t+1)$ gives $F(th)=O(t\ln t)$, so at most $O(\ln T_0)$ depths through $T_0$ are exceptional.
+
+The four thresholds at depth 20, $F(114\ln2),F(115\ln2),F(120\ln2),F(121\ln2)$, belong respectively to $(84,85),(85,86),(90,91),(91,92)$. Thus $S=88$ gives exactly the classes $6\le a\le11$. The last frame is zero and the penultimate frame is nonzero in $63$ of the $64^2$ pairs, a fraction $63/4096$.
+
+For a peak $q$ on this layer, put $q=2^am$ with $m$ odd. The layer-wide certificate gives $R(q)>0$. All forward zero extensions have $T$ at most $T(q)$ and hence $R=L(1-T)$ at least $R(q)$. Since $6\le a\le11$, the chain has exactly one predecessor, $q/64$. With $y=\ln q$,
+
+$$
+R(q)-R(q/64)=C\ln\!\left(\frac{y}{y-h}\right)-63\cdot 2^{-a}D(m).
+$$
+
+For $a\le9$, the first term is at most $C\ln(20/19)<63/512$, and the magnitude of the second term is at least $63/512$. The minimum is at $q$ in these four classes, which account for $(32+16+8+4)/63=20/21$ of the peaks. Take $q_1=2^{11}3^{69}$ and $q_2=2^{11}3^{46}5^4\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot29$. Both addresses lie at depth 20 and have residue $32\cdot64$ modulo $4096$. Substituting $D(m)=\prod_{p^e\parallel m}(p^{e+1}-1)/[p^e(p-1)]$ puts their margin differences in $(0.0449322,0.0449324)$ and $(-0.0024672,-0.0024671)$, respectively. The minima are at $q_1/64$ and $q_2$. [Layer-wide interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/8e2d6b19d20e75f27d520b28017335cd6b963721/experiments/quantum-geometry/replay/robin-depth20-minimum.py)
+
+The threshold and margin enclosures can be checked with rational arithmetic. Extract a power of two to reduce the logarithm argument to $[1,2]$. For $z=(x-1)/(x+1)$, truncate the series at $2\sum_{j=0}^{31}z^{2j+1}/(2j+1)$. The omitted tail lies between zero and $2z^{65}/[65(1-z^2)]$. By Euler–Maclaurin, the difference between $\gamma$ and $H_N-\ln N-1/(2N)+1/(12N^2)-1/(120N^4)$ lies between zero and $1/(252N^6)$. With $N=64$, this gives $0.57721566490<\gamma<0.57721566491$. For the exponential, keep the first 32 terms and bound the remaining tail by twice the next term.
+
 **How does the expected score of a direction measurement reveal the lowest margin in a layer? (Manual derivation.)** Read the ordered address $q$ at depth $s\ge3$, append the same $k_s=\lceil2\log_{64}(s+1)\rceil$ zero gates to each address, and take the actual endpoint margin $U_s(q)=R(64^{k_s}q)$. Give the observation a score $e^{-\lambda U_s(q)}$ to emphasize small margins. Write $E_q$ for the effect of its direction cell and $B=\sum_qE_q$ for the octant effect. The matrix $H_s(\lambda)=\sum_q e^{-\lambda U_s(q)}E_q$ gives the expected score. For any input state $\rho$, its conditional expectation is $\operatorname{Tr}(\rho H_s)/\operatorname{Tr}(\rho B)$. Every cell has conditional probability at least $p_s=2^{-18s}/(256\pi^2)$ for every input. Thus the negative logarithm of the expectation divided by $\lambda$ lies between $\min_q U_s(q)$ and that minimum plus $\ln(1/p_s)/\lambda$.
 
 Take $\lambda_s=s\lceil\sqrt s\rceil$. By [@conj-riemann-hypothesis] and [@thm-robin-of-rh], all $U_s(q)$ are strictly positive, so $H_s(\lambda_s)-B$ is negative definite. Among the $262144$ ordered addresses at $s=3$, the lowest margin after one appended zero gate is about $0.255579$. The unique minimizing gate sequence is $1,62,62$, with endpoint integer $17297280$. [Matrix bounds, sampling cost and exhaustive address check](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7408921745)
