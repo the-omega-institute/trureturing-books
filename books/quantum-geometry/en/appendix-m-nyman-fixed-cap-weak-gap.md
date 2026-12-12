@@ -107,3 +107,24 @@ The mean depth $m$ tends to one along near minimizers. The mean value theorem ex
 :::
 
 When $\delta$ is comparable to $\varepsilon^{1/5}$ and the normalized offset converges, the preceding finite-offset formula applies. For each fixed $c<\rho$, the first section gives the cap-dependent coefficient.
+
+## One Relative Formula for Caps Approaching the Threshold
+
+The normalized offset can move between the three regimes as the cap approaches the threshold. Evaluating the centered scalar profile at the current offset gives a relative asymptotic along the whole path.
+
+::: {.theorem #thm-app-m-nyman-all-path-weak-gap title="Relative weak-gap curvature at the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap.all_path_weak_gap_relative_asymptotic"}
+Let $t=\varepsilon^{1/5}\downarrow0$ and $c(t)\to\rho$. Use anchor weight one and gap weights $t^5s(t)$ and $t^5(1-s(t))$ with $s(t)$ eventually in $[0,1]$. Define $Q(t)=Q_{c(t)}(t^5)$ and $W(t)=(1-\rho/c(t))/t$. Let $P_{\mathrm{gap}}(w)$ denote the positive scalar infimum on the right of [@thm-app-m-nyman-moving-cap-weak-gap], evaluated at $w$. Then
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}\bigl(\min(1,\rho/c(t))\bigr)}
+     {t^2P_{\mathrm{gap}}(W(t))}=1.
+$$
+:::
+
+::: proof
+The scalar infimum depends continuously on each finite offset and equals the interior value once $w$ reaches the optimal scaled half-gap. When $w=-z^4$ with $z>0$, the substitution $y=x/z$ gives the leading scalar minimum $z^3\min_{x>0}(2Dx+b/x^3)$. Evaluating at the minimizing $x$ bounds the excess by $(A+D)x^2/z^2$. Along any sequence of times tending to zero one can extract a subsequence whose offsets converge in the extended real line. Extend the cap from those times to a path in the same regime. The finite-offset, interior and below-threshold formulas then give the same relative limit in all three cases. The full proof is checked by the Lean kernel.
+:::
+
+For example, take $W(t)=-1/\sqrt{t}$ at $t=1/(2n+1)$ for $n=0,1,\ldots$ and $W(t)=1/\sqrt{t}$ at all other positive times. The cap $c(t)=\rho/(1-tW(t))$ tends to $\rho$. Along $1/(2n+1)$ and $1/(2n+2)$ the offsets diverge in opposite directions, and the relative formula applies to the entire path.
+
+The cap must approach $\rho$. A fixed cap $c>\rho$ gives the limit $(c/\rho)^5$ in the same quotient, by the fixed-cap formula. The share restriction keeps both gap weights nonnegative. For instance, at $c=\rho$ the choice $s(t)=-2/t^5$ gives inner weight $-2$, and the directional Hessian along $(1,0)$ is unbounded below as $u\downarrow0$ at $v=1/2$.

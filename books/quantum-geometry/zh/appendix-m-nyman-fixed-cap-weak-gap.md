@@ -107,3 +107,24 @@ $$
 :::
 
 当 $\delta$ 与 $\varepsilon^{1/5}$ 同阶且归一化偏移收敛时，应使用上节的有限偏移公式。对固定的 $c<\rho$，第一节给出依赖于 $c$ 的系数。
+
+## 逼近临界值时的统一相对公式
+
+上限逼近临界值时，归一化偏移可以在三种情形之间往返。将当前偏移代入扣除基线后的标量轮廓，就能得到适用于整条路径的相对渐近式。
+
+::: {.theorem #thm-app-m-nyman-all-path-weak-gap title="径向临界值处的弱间距相对曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap.all_path_weak_gap_relative_asymptotic"}
+令 $t=\varepsilon^{1/5}\downarrow0$，且 $c(t)\to\rho$。锚定权重为一，两个间距权重分别为 $t^5s(t)$ 和 $t^5(1-s(t))$，其中 $s(t)$ 最终位于 $[0,1]$。令 $Q(t)=Q_{c(t)}(t^5)$、$W(t)=(1-\rho/c(t))/t$。用 $P_{\mathrm{gap}}(w)$ 表示 [@thm-app-m-nyman-moving-cap-weak-gap] 右侧在 $w$ 处的正标量下确界。则
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}\bigl(\min(1,\rho/c(t))\bigr)}
+     {t^2P_{\mathrm{gap}}(W(t))}=1.
+$$
+:::
+
+::: proof
+标量下确界在每个有限偏移处连续。偏移达到最优缩放半间距后，它就等于内部情形的值。若 $w=-z^4$ 且 $z>0$，代换 $y=x/z$ 得到主项 $z^3\min_{x>0}(2Dx+b/x^3)$。把极小点 $x$ 代回可将超额控制在 $(A+D)x^2/z^2$ 以内。对任意趋于零的时间序列，取一条偏移在扩展实数中收敛的子列。保留这些时刻的上限，并把其余时刻的上限补成属于同一情形的路径。有限偏移、内部和临界值下方的公式在三种情形中给出同一个相对极限。完整证明由 Lean 内核核验。
+:::
+
+例如，对 $n=0,1,\ldots$，在 $t=1/(2n+1)$ 处令 $W(t)=-1/\sqrt{t}$，在其他正时刻令 $W(t)=1/\sqrt{t}$。上限 $c(t)=\rho/(1-tW(t))$ 趋于 $\rho$。沿 $1/(2n+1)$ 与 $1/(2n+2)$ 的偏移分别趋于负无穷和正无穷，而相对公式适用于整条路径。
+
+上限必须逼近 $\rho$。由固定上限公式，若取常值 $c>\rho$，同一比值的极限为 $(c/\rho)^5$。份额条件保证两个间距权重都非负。例如，在 $c=\rho$ 时取 $s(t)=-2/t^5$，内侧权重为 $-2$。固定 $v=1/2$，令 $u\downarrow0$，则沿 $(1,0)$ 的方向 Hessian 无下界。
