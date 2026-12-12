@@ -257,6 +257,7 @@
       - [Fractional Trace Distance and Endpoint Depth](appendix-h-gaussian-fractional-distance.md)
       - [Order-Two Cauchy Contrast at Ultrafine Spacing](appendix-h-cauchy-ultrafine-contrast.md)
       - [Order-Two Cauchy Contrast for a Finite Width–Spacing Product](appendix-h-cauchy-crossover.md)
+      - [Finite-Window Error in the Order-Two Cauchy Contrast](appendix-h-cauchy-finite-window.md)
       - [Slowly Growing Rényi Orders of the Probability Window](appendix-h-gaussian-growing-renyi.md)
       - [The Airy Operator Limit of the Probability Window](appendix-h-gaussian-airy-operator.md)
       - [Joint Registration of the Gaussian Overlap Clock](appendix-h-gaussian-clock-joint-registration.md)
