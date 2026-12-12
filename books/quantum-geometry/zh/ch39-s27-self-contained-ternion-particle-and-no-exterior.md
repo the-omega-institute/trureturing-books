@@ -87,6 +87,8 @@
 
 当外置第 3 点 $C$ 被彻底铲除，最后一个悬念迎刃而解：**在三元数宇宙本体 $\mathbb{T}_3$（以及耦合多概念三元数场丛构成的完备比较本体流形 $\mathcal{M}_{\mathrm{ont}}$）之外，还存不存在一个“外面”？** 答案在微分几何、黎曼度规、三维流形拓扑与关系商闭合四个层面上同时指向**无外部**，但四个层面的分量不同：前三重只说明 $\mathbb{T}_3$ 自身无边界、无需外部容器即可定义度规与拓扑，而无边界的内禀球面并不因此穷尽更大的物理空间或态集（嵌在 $\mathbb{R}^4$ 中的圆球面照样有 $\lVert q\rVert<1$ 与 $\lVert q\rVert>1$ 两块余区域）；在特征秩至多八的三元比较结构之内，极大闭合已是内核验证的定理：其中单位四元数模型的保迁移、保读数副本就是整个结构，且八不可改进（[@thm-ch39-axiom-omega-quaternion-model-maximality]）；对任意特征秩与物理读法，“无外部”仍最终依赖第四重里态集观测完备的极大／极小闭合模型公设：
 
+**第四重的点闭合。** 下文第一款所说的合法点特征截面，须来自旧点特征空间中的单位向量，对全部旧点读数非负，并对至少一个旧点读零。极大闭合要求每个这样的截面都有内部代表。在 §39.1 的有限秩母模型中，这一要求由法则 (III) 推出。用于更一般的多概念场时，须明确采用相应的模型条件。例如在母模型中，$(4/5+3\langle\widehat b,x\rangle/5)/\sqrt2$（$\|\widehat b\|=1$）是非负且非常值的单位向量截面，却处处严格为正。触零条件将它排除在极大闭合的候选范围之外。 [有限秩点闭合与法则 (III)](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#axiom-omega-finite-rank-maximal-closure)
+
 1. **第一重（拆穿嵌入错觉）：四维环境空间 $\mathbb{R}^4$ 只是平直坐标草稿纸，内禀本体无球内球外**。
    人类直觉常以为“既然 $\mathbb{T}_3 \cong S^3(1)$ 是三维球面，那球壳里面 $\lVert q\rVert < 1$ 与球壳外面 $\lVert q\rVert > 1$ 不就是它的外部吗？”这是把**外在笛卡尔嵌入辅助空间 $\mathbb{R}^4$** 误认作了物理实在。由高斯绝妙定理与黎曼内禀流形几何（Gauss 1827；Riemann 1854 讲演 / 1868 刊印），流形的度规、测地线与曲率完全内禀定义在三维 $\mathbb{T}_3$ 上，无需任何高维环境容器；而在母公理 $\mathrm{AXIOM}\text{-}\Omega$ 模型下，一切真实状态必满足自重合归一律 $\kappa(x, x) \equiv 1$（在三元比较结构中由 [`kappa_self`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.kappa_self) 直接给出，对应内积空间单位范数态全同判据 [`unit_gram_overlap_characterization`](lean:D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization)），所谓 $\lVert q\rVert \neq 1$ 的离壳坐标点在状态本体论中严格是**空集**。
 
