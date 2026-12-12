@@ -210,6 +210,7 @@
       - [Full RH spectral Gram data and native realizations](appendix-a-native-rh-spectral-realization.md)
         - [Axial Spin crossover at four RH stations](appendix-a-native-rh-axial-crossover.md)
       - [Global RH spectral realizations and observations](appendix-a-native-rh-global-observables.md)
+      - [Stationary forward-circle approximation and actual cost](appendix-a-native-rh-stationary-circle-cost.md)
   - [G.11 Tangent-Plane Clocks from Two Right Triangles](appendix-a-two-shape-tangent-clocks.md)
     - [Calibrating a Clock from Splits and Angular Speed](appendix-g-finite-clock-calibration.md)
       - [Interior observations on six-segment routes](appendix-g-six-segment-interior-observers.md)
