@@ -214,7 +214,9 @@ $$
 
 例如两侧都张成直角时，两个峰在 $x=\pm\pi/4$。把可见度降到 $\sqrt{2/3}$ 后，弧的半宽是 $\pi/6$，合起来仍占半圈的三分之二。
 
-正交张角时的结果见 Wallman、Liang 与 Bartlett 的式 (13) 和 (58)。 [文献](https://doi.org/10.1103/PhysRevA.83.022110)
+正交张角时的结果见 Wallman、Liang 与 Bartlett 的式 (13) 和 (58)。[^wallman-planar-chsh]
+
+[^wallman-planar-chsh]: Wallman, Joel J., Yeong-Cherng Liang, and Stephen D. Bartlett. 2011. “Generating nonclassical correlations without fully aligning measurements.” *Physical Review A* 83 (2), 022110. [10.1103/PhysRevA.83.022110](https://doi.org/10.1103/PhysRevA.83.022110).
 
 ::: {.remark #rem-bell-chsh-literature title="一般经典局域隐变量上界、一般 Tsirelson 定理与无超光速通信边界（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 在将本章的形式化定理与量子基础物理文献对照时，应当严格区分以下三个层面的经典与量子结论：

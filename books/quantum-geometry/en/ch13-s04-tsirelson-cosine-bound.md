@@ -214,7 +214,9 @@ Put $C=\cos((\alpha-\beta)/2)$ and $T=\sin((\alpha+\beta)/2)$. Expanding the cos
 
 For example, with both pairs at right angles, the peaks lie at $x=\pm\pi/4$. At visibility $\sqrt{2/3}$ the arc half-width is $\pi/6$, so the two arcs cover two-thirds of the half-turn.
 
-Wallman, Liang, and Bartlett give the orthogonal case in Eqs. (13) and (58). [Source](https://doi.org/10.1103/PhysRevA.83.022110)
+Wallman, Liang, and Bartlett give the orthogonal case in Eqs. (13) and (58).[^wallman-planar-chsh]
+
+[^wallman-planar-chsh]: Wallman, Joel J., Yeong-Cherng Liang, and Stephen D. Bartlett. 2011. “Generating nonclassical correlations without fully aligning measurements.” *Physical Review A* 83 (2), 022110. [10.1103/PhysRevA.83.022110](https://doi.org/10.1103/PhysRevA.83.022110).
 
 ::: {.remark #rem-bell-chsh-literature title="The General Classical Local-Hidden-Variable Bound, the General Tsirelson Theorem, and No-Signaling (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** To situate the frozen theorems of this chapter within the broader foundations literature, three classical results and physical boundaries should be kept distinct:
