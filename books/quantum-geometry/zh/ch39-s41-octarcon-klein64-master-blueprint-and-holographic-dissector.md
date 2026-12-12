@@ -148,9 +148,9 @@ $$
 
 固定上述标号和奇数 $M$，把 $M\mid q_t$ 且 $k_t=0$ 的相邻帧合为一段。沿几乎每个实测方向，截至第 $T$ 帧的段首数渐近为 $\frac{12(\ln4)^2}{\pi^2 M}\frac{T}{(\ln T)^2}$。一个非零门就会结束这样的段，因为新地址的二进赋值至多为 $5$。连续的零门使段内各地址沿同一射线前进，余量自段首起单调不减。令 $L_T=\log_{64}T$。从不晚于 $T$ 的段首中均匀取一个，段长至少为 $uL_T$ 帧的比例趋于 $(1+u)^{-2}$。从不晚于 $T$ 的命中帧中均匀取一个，从该帧起还连续命中至少 $uL_T$ 帧的比例趋于 $(1+u)^{-1}$，两式均对每个固定 $u\ge0$ 成立。例如取 $u=1$，两个比例分别趋于四分之一和二分之一。若每帧独立均匀选门，从任何充分晚的段首起，段长至少为整数 $h\ge1$ 帧的条件概率恰为 $64^{1-h}$。[附录 J.2 的命中段计数](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)。
 
-取 $z=c\ln t$，存储余数约需 $c\log_2 t$ 位。对每个固定 $c>0$ 和几乎每个根方向，估计值与 $m_t$ 的绝对误差有界，下极限为零，上极限至少为 $C\ln(1+\kappa/c)$，其中 $\kappa=\ln64/(9\ln\lambda)$，$\lambda>1$ 满足 $\lambda^3=\lambda^2+\lambda+1$。这个下界来自截断外的一圈素数。在每个充分大的深度区间 $[T,2T]$，都有一个地址兼含足够多的小素数幂和这圈中的素数。读者看得到前者，后者仍能把约数比提高一个固定正量。对预先选定的非降整数窗宽 $h(T)\ge1$，能否找到任意晚、整段估计都任意准确的窗口 $[T,T+h(T)]$，恰由 $\sum_T h(T)^{-2}$ 是否发散决定。发散时有些窗口连续写入算术零门，整段沿用同一奇部。收敛时，每个充分晚的窗口都含有一个误差超过固定正量的深度。[窗宽判据及临界等号](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413537047)
+取 $z=c\ln t$，存储余数约需 $c\log_2 t$ 位。对每个固定 $c>0$ 和几乎每个根方向，估计值与 $m_t$ 的绝对误差有界，下极限为零，上极限至少为 $C\ln(1+\kappa/c)$，其中 $\kappa=\ln64/(9\ln\lambda)$，$\lambda>1$ 满足 $\lambda^3=\lambda^2+\lambda+1$。这个下界来自截断外的一圈素数。在每个充分大的深度区间 $[T,2T]$，都有一个地址兼含足够多的小素数幂和这圈中的素数。读者看得到前者，后者仍能把约数比提高一个固定正量。对预先选定的非降整数窗宽 $h(T)\ge1$，能否找到任意晚、整段估计都任意准确的窗口 $[T,T+h(T)]$，恰由 $\sum_T h(T)^{-2}$ 是否发散决定。发散时有些窗口连续写入算术零门，整段沿用同一奇部。收敛时，每个充分晚的窗口都含有一个误差超过固定正量的深度。[窗宽判据及临界等号](appendix-j-s02-klein64-path-sampling.md#klein64-robin-residue-window-criterion)
 
-若 $z/\ln t\to\infty$，绝对误差逐层趋零。[临界绝对误差、素数环带与两侧证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413243734) · [最小胞面积给出的短窗口下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413407181)
+若 $z/\ln t\to\infty$，绝对误差逐层趋零。[临界绝对误差、素数环带与两侧证明](appendix-j-s02-klein64-path-sampling.md#klein64-robin-residue-window) · [最小胞面积给出的短窗口下界](appendix-j-s02-klein64-path-sampling.md#klein64-robin-short-window-band)
 
 要找出层内各条补零链上分数 $T(n)=\sigma(n)/(n e^\gamma\ln\ln n)$ 的峰值，可以先数地址 $n>5040$ 末尾有几个二进制零。令 $h=\ln64$、$y=\ln n$、$a=v_2(n)$，并设 $F(y)=1+63\ln y/[64\ln(1+h/y)]$。追加一个算术零帧使分数上升，当且仅当 $2^{a+1}<F(y)$。若 $n/64$ 是允许的前驱，分数在 $n$ 取峰值，当且仅当 $F(y)\le 2^{a+1}\le64F(y-h)$。只查固定前缀的后代时须保留该前缀的起始地址。只许从 $q$ 向前追加零帧时也须保留 $q$。
 
