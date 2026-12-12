@@ -498,6 +498,81 @@ $$
 
 Square summability ensures canonical-product convergence. The paired linear exponentials cancel exactly, with specified drift zero and no Gaussian factor; all zeros are real, distinct and simple. Its initial even moments are $1,1/5,2/35,3/175,2/385$. For $0<c<1/4$ we have $kb<\pi$, so zero is the unique spatial maximum in every stated observation interval, while its height is exactly clock independent: all clocks tie, rather than giving a unique interior optimal clock. Restoring height gives remote roots $\pm\pi j y/\sqrt{3c}$ satisfying the same inverse-square, strict drift, raw and stripped reading, tail and physical-time budgets below. The difference between finite-source rigidity and infinite-source stationarity uses no larger budget. Actual Xi simplicity still does not follow from these source comparisons.
 
+**Initial clock stationarity characterizes the sine source.** The sine example also has a converse, but its quantifier concerns the initial clock derivative. Fix a finite or countable multiset of positive weights $q$, with $2\sum_jq_j=1$, no Gaussian factor and specified drift zero. Repeated weights record root multiplicities. Write
+
+$$
+\begin{aligned}
+A(u)&=\prod_j(1+q_ju),&P_{c,q}(z)&=zA(-cz^2),\\
+v&=(\sqrt{q_j},-\sqrt{q_j})_j,&M_q(c,h)&=M(c,v,h),\\
+D_q(c)&=\partial_hM_q(c,0+),&g(z)&=P_{1,q}(z).
+\end{aligned}
+$$
+
+Hold the normalized $q$ fixed as $c$ varies. The following are equivalent: distinct positive budgets $c_n\to0$ satisfy $D_q(c_n)=0$; the entire source is $g(z)=\sin(\sqrt3z)/\sqrt3$; the multiset is exactly $q_j=3/(\pi^2j^2)$, each appearing once, up to reindexing. This is a manual proof, not Lean verification. An initial boundary maximum requires only $D_q(c)\le0$ and cannot replace stationarity.
+
+First ensure that the derivative belongs to the actual spatial peak. Absolute summability gives locally uniform products and $|A(u)|\le e^{|u|/2}$, hence $|P_{c,q}(z)|\le|z|e^{|c||z|^2/2}$. The original Gaussian heat is
+
+$$
+T_hP_{c,q}(z)=\pi^{-1/2}\int_{\mathbb R}e^{-t^2}
+P_{c,q}(z+2\sqrt h\,t)\,dt.
+$$
+
+For small complex $c,h$ and bounded $z$, an integrable bound is a linear factor in $|t|$ times $e^{-(1-4|c||h|)t^2}$ and a locally bounded factor. The integral is initially holomorphic in $\sqrt h$; substitution $t\mapsto-t$ makes it even, so it is holomorphic through $h=0$, with initial heat derivative $P_{c,q}''$. Cauchy estimates control the required derivatives uniformly. For $|x|\le6/5$ and $0\le h\le H_*$, the heated source and its required derivatives are $z+O(c)$, with nonzero denominators. The zero-budget reading $1/(1+x^2)$ has a fixed height gap outside a small central interval and strictly negative curvature inside. Both properties persist uniformly at small budgets, giving a unique interior spatial maximum. Real odd symmetry makes the reading even in $x$, forcing that maximum to be zero. The small-budget cutoff remains unevaluated.
+
+Since $A(0)=1,A'(0)=1/2$ and $A(c)>0$ for $c\ge0$, direct differentiation gives
+
+$$
+\begin{aligned}
+P_{c,q}(i)&=iA(c),&P_{c,q}'(i)&=A(c)+2cA'(c),\\
+P_{c,q}''(i)&=-i[6cA'(c)+4c^2A''(c)],\\
+P_{c,q}'''(i)&=-6cA'(c)-24c^2A''(c)-8c^3A'''(c),\\
+V(c)&=\frac{6A'(c)+4cA''(c)}{A(c)},&V(0)&=3,\\
+D_q(c)&=\frac{c^2[12A'^2-20AA''+8cA'A''-8cAA''']}{A^2}
+=-2c^2V'(c).
+\end{aligned}
+$$
+
+The last line follows from the initial heat equation and the quotient rule for the logarithmic reading; only at small positive budgets is the centered derivative identified with the spatial peak derivative. If stationary budgets accumulate at zero, the analytic function $V'$ has an accumulation point inside its domain. The identity theorem gives $V'=0$, hence $V=3$. Writing $A(c)=\sum_{n\ge0}a_nc^n$ yields
+
+$$
+\begin{aligned}
+4cA''+6A'&=3A,&a_0&=1,\\
+(n+1)(4n+6)a_{n+1}&=3a_n,&a_n&=\frac{3^n}{(2n+1)!}.
+\end{aligned}
+$$
+
+The recurrence never divides by zero, so its local power series uniquely determines the sine source; the entire-function identity theorem extends equality globally. At any point where no factor vanishes, the product tail has an absolutely convergent logarithm and is nonzero. Thus the factors specify all zeros with their actual multiplicities. Comparison with the simple sine zeros determines exactly the stated multiset. Conversely, Euler's sine product and the preceding actual Gaussian heat identity give this source and its nonzero scalar multiplier. For every $0<c<1/4$ and every $h\ge0$, the spatial peak is therefore the displayed $k\coth k$, with all clocks tied. A finite source cannot satisfy the stationarity accumulation condition. This does not classify persistent stationarity at a specified positive clock for infinite sources, nonsymmetric moving centres, Gaussian factors or sources prepared as the budget varies.
+
+**Finite-order cancellation cannot identify the infinite source.** Write $e_k=e_k(q)$ and $s_k=3^k/(2k+1)!$. For every integer $r\ge1$, the initial peak derivative satisfies the exact equivalence
+
+$$
+D_q(c)=O(c^{r+1})\quad\Longleftrightarrow\quad
+e_k=s_k\quad(1\le k\le r).
+$$
+
+Indeed, $D_q=-2c^2V'$ and $V(0)=3$ turn the left side equivalently into $V=3+O(c^r)$. Multiplication by the nonvanishing $A$ makes the first $r$ coefficients exactly the triangular recurrence above. Every step reverses. Newton's identities also make this equivalent to matching the first $r$ power sums of the weights $q$, hence the first $r$ even canonical moments of $v$. If the coefficients match through $r$, then
+
+$$
+D_q(c)=-4r(r+1)(2r+3)
+\left[e_{r+1}-\frac{3^{r+1}}{(2r+3)!}\right]c^{r+1}
++O(c^{r+2}).
+$$
+
+The coefficient of $c^r$ in $V-3$ is $(r+1)(4r+6)(e_{r+1}-s_{r+1})$, proving the formula. It remains valid when the bracket vanishes, without claiming a leading term. A source other than sine must have a first coefficient defect by analyticity. That defect determines the strict sign of the initial derivative at sufficiently small budgets; it does not alone determine the optimal clock on a positive interval.
+
+Every finite $r$ is attainable by actual finite, distinct positive weights. Put $a_j=3/(\pi^2j^2)$, vary only the first $r$ weights and retain $a_{r+1},\ldots,a_N$. The head power-sum map and its Jacobian at the original head are
+
+$$
+\begin{aligned}
+\Phi_k(w)&=\sum_{j=1}^rw_j^k,&1&\le k\le r,\\
+\det D\Phi(a_1,\ldots,a_r)&=r!\prod_{i<j}(a_j-a_i)\ne0,\\
+\Phi_k(w(N))&=\sum_{j=1}^ra_j^k+\sum_{j>N}a_j^k,\\
+q^{(N)}&=(w_1(N),\ldots,w_r(N),a_{r+1},\ldots,a_N).
+\end{aligned}
+$$
+
+The tail power sums tend to zero. The real inverse-function theorem therefore gives real solutions $w(N)\to(a_1,\ldots,a_r)$ for every sufficiently large $N>r$. Their head weights remain positive and distinct, with $\min_jw_j(N)>a_{r+1}$, so they also avoid the fixed tail. The resulting finite source matches the complete sine power sums through order $r$, including total sum $1/2$; Newton's identities give the required coefficient matching. Its degree is exactly $2N+1$, with real distinct remote roots and a simple origin, and $D_{q^{(N)}}=O(c^{r+1})$. Finite degree excludes sine, so some later defect must be nonzero. Degree may grow with $r$, consistently with fixed-degree rigidity; the inverse-function proof supplies no numerical $N(r)$ or common cutoff. Positivity and exact normalization also give these finite matching sources and the countable sources all the physical budgets immediately below.
+
 **The original physical budgets survive.** Both finite source pairs and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
 
 $$
