@@ -227,3 +227,22 @@ $$
 The inequality gives a dual certificate of weighted norm $B_\rho+L\sqrt\rho$ normalized to one on the sixth-mode profile $v$. For the reverse bound, the tangent cone contains both $y$ and the span of the stationary facet. Set $z_j=\operatorname{sgn}(\beta_j)\sqrt{\rho+j}/B_\rho$ and $\eta=\sqrt\rho/(B_\rho+L\sqrt\rho)$. Form a displacement in $v+K$ with positive-count coordinates $(1-\eta L)z_j+\eta(y_i-c_j)$ and equal-count coordinates $\eta y_i$. The stationary part has sixth coefficient one. The signed change from $(1-\eta L)z_j$ is downward by at most $\eta\sqrt3/3$, the largest row range. Every standardized coordinate has absolute value at most $1/(B_\rho+L\sqrt\rho)$. The same displacement is available in the full model, so this value bounds its separation from above.
 
 The complementary-triple comparison alone can miss the obstruction from ordered products. Take $A(x)=x(-i)$ and $B(x)=ix(-j)$ with slots $(A,B,B,B,B,A)$. They obey $A^2=-I$, $B^2=I$ and $AB=-BA$. Each complementary pair of triples applies the same operator, either $A$ or $B$, so $Q=0$. On the carrier $(1-k)/\sqrt2$, a selected history with zero, one or two occurrences of $A$ has dark probability respectively zero, $1/2$, or the indicator that its length is even. This gives $M_j=(1/6,1/3,3/10,2/3,1/6,1)_j$ and a signed moment value of $-13/45$. Equality against the two-multiset witness forces a full-group certificate at the commuting budget to place its synchronization weight on exclusive sizes two and three. Vanishing on the first multiset gives $T=2U$, where $U$ is its synchronization mass on size two and $T$ is its absolute moment mass on exclusive sizes $(5,1)$. In particular the uniform moments above, which have $T=0$, preclude any synchronization-only repair at budget $L$.
+
+## Observation cost near an inclusive zero-count switch {#ou-native-bypass-noise-at-switch-ordinate}
+
+Use a regular predictor root $T_*$ in the critical window with $DT_*/\ell\to\lambda$ and $h_*=H'(DT_*+\pi)$ bounded away from zero in absolute value. For a cutoff $T$ within its $O(1/\log\ell)$ bracket, put $\Delta=N_+(T)-N_0(T_*)$. Assume $h_*\Delta<0$ and $|\Delta|\gg D\ell^2/(\log\ell)^2$. The signed ordinal estimate and the relative stability of $g_D$ throughout this bracket give
+$$
+-w_6^T \sim \frac{|h_*\Delta|\,D^2}{12 Z\lambda^2\ell^2}.
+$$
+Indeed $12Z_Tw_6^T/g_D(T)=\Delta+O(D\ell^2/(\log\ell)^2)$ and $g_D(T)\sim h_*D^2/(\lambda^2\ell^2)$. The pointwise count error within the bracket gives $|\Delta|=O(\ell/\log\ell)$, so the deficit is $o(D)$. The other nonzero even weights have positive leading terms of order $D$, while the odd weights are of order $D\ell$ and the zero weight tends to one.
+
+Let the known flip rate obey $r/b\to\rho>0$ for $b=D\ell/(8Z)$ and set $a=1-2r$. Substituting this deficit into the fixed-budget minimax law yields
+$$
+n_{\alpha}\sim
+\frac{72Z\lambda^4[\Phi^{-1}(1-\alpha)]^2\ell^5}
+     {a^2\kappa(\rho)^2 h_*^2\Delta^2 D^3}
+\quad\text{for }0<\alpha<1/2.
+$$
+The formula uses the full native tangent constant $\kappa(\rho)$. The corresponding commuting-endpoint model uses $\kappa_{\mathrm{comm}}(\rho)$. Both laws allow adaptive comparison settings and use a common recipe sampled freshly in each shot.
+
+A fixed nonzero $|\Delta|$ gives order $\ell^5/D^3$. To attain it, take any regular branch over fixed-length log-lag intervals tending to infinity. The count $n_*(\ell)=N_0(T_*(\ell))$ increases with derivative of order $e^\ell\ell^2$. Its image on an interval $[\ell_0,\ell_0+c]$ has length of order $e^{\ell_0}\ell_0^2$. Every zero count jump there is $O(\ell_0/\log\ell_0)$, by the left and right RH argument bounds, so there are attained counts $k=N_+(\gamma)$ in the middle half of the image. Fix $c_0'>0$. Invert the predictor count to set $n_*(\ell)=k+\operatorname{sgn}(h_*)c_0'$ and take the actual cutoff $T=\gamma$. The two smoothed counts differ by $O(\ell/\log\ell)$, and both heights have order $e^\ell\ell$. The derivative $N_0'$ between them has order $\ell$, so the cutoff lies in the required bracket for a sufficiently large fixed constant. This gives $\Delta=-\operatorname{sgn}(h_*)c_0'$ with all multiplicities included. On the balanced orthogonal routes at the calibrated shutter, $D$ is of order the cube of the common total length, so the corresponding order in physical length $L$ is $L^{-9}\log^5(1/L)$. [Calibrated prefix-clock lag](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
