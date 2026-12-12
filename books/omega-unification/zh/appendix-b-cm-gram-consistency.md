@@ -1,6 +1,6 @@
 # CM 共同补全与 Gram 相容性 {#sec-ou-appb-cm-gram-consistency}
 
-[比较权重专题](appendix-b-cm-comparison-weights.md#sec-ou-appb-cm-symmetry-box)从两个完整作用给出盒约束。本页保留同一对称非负矩阵 $M$ 及 $b=M\mathbf1,c=Mv$，依次检验共同补全、两两与三坐标 Gram 条件，再保留第四坐标的复相位相容性。最后说明原生弦舍入需要怎样的缺陷修正。全部组合论证为手工推导（`ARGUED`），尚无 Lean 验证。
+[比较权重专题](appendix-b-cm-comparison-weights.md#sec-ou-appb-cm-symmetry-box)从两个完整作用给出盒约束。本页保留同一对称非负矩阵 $M$ 及 $b=M\mathbf1,c=Mv$，依次检验共同补全、两两与三坐标 Gram 条件，再保留第四坐标的复相位相容性。原生弦舍入先需要通用缺陷修正；对这里的特定作用，保留相位损失后，弦包络本身已足以给出 $F<8081$。全部组合论证为手工推导（`ARGUED`），尚无 Lean 验证。
 
 这里的有限比较以 [76,149 行 `grh-compact` 证明及 Brox、Rubinstein 简化](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)为既定背景；其中已冻结认证的算术范围仍是经典 RH 与 Dirichlet GRH。本页没有把该范围扩展到一般 CM 或其他高阶 $L$ 函数。
 
@@ -504,7 +504,7 @@ $$
 \eta_{03}\le E_{34/35}(186)=\frac{1068364}{637}<2000.
 $$
 
-在此来源和作用下，交叉边条件自动成立，仍须另外认证加权三坐标预算 $\tau\le16000000$。归一化把未缩放的 $\eta,\tau$ 分别除以 $A^4,A^6$，不会把持久的角度失真变成一单位取整误差。
+在此来源和作用下，交叉边条件自动成立；若使用这个通用充分判据，加权三坐标预算 $\tau\le16000000$ 仍须另外认证。下面将利用同一来源的弦包络与完整作用，直接证明 $F<8081$，不再要求这个额外预算。归一化把未缩放的 $\eta,\tau$ 分别除以 $A^4,A^6$，不会把持久的角度失真变成一单位取整误差。
 
 这个条件非空，却不能只用粗包络代替真实缺陷。取前面的精确 Hermitian 见证 $Q$，以 $R=Q^2$ 输入实际供应；它恰有这些完整作用、$F=7828$，并且所有缺陷均为零。若在 $\tau$ 中把三条边的实际缺陷分别换成 $E_{34/35}(U_{ij})$，反而得到
 
@@ -513,6 +513,211 @@ $$
 \qquad\tau_{\rm actual}=0.
 $$
 
-所以粗上界未通过不表示实际预算失败。每个原生消费对象仍须自己的完整作用与实际缺陷证书；上述四点例子没有给出新的原生块改进。全部新增论证仍是手工推导，尚无 Lean 验证。
+所以粗上界未通过不表示实际预算失败。通用缺陷判据仍适用于其他作用；这里的固定作用则允许下面更强的论证。上述四点例子没有给出新的原生块改进。
+
+## 完整作用如何使弦包络本身充分 {#sec-ou-appb-cm-action-chord-envelope}
+
+粗缺陷预算分别放大每一项损失，可能遮住完整矩阵的约束。这里保留三坐标行列式中的正三次项，再比较四坐标的相位能量。以下自足手工推导（`ARGUED`）证明：若 $H$ 是 $4\times4$ 复 Hermitian 半正定矩阵，$U$ 对称且逐项非负，并满足前面的完整作用 $U\mathbf1=b,Uv=c$，以及
+
+$$
+U_{ii}=H_{ii},\qquad C_{ij}:=|H_{ij}|\le U_{ij},\qquad
+C_{ij}\ge\alpha(U_{ij}-1),\quad\alpha=49/50\quad(i\ne j),
+$$
+
+则 $F=U_{11}+U_{12}<8081$。事实上只用到 $03,12,13,23$ 四条边的下界。无须整数性、非奇异性或额外的 $\tau$ 预算；也不声称这是最优上界。
+
+这确实覆盖前面的归一化原生弦来源 $H=2RR^*/A^2$、$U=\chi/A^2$、$A\ge1$，因为其包络给出
+
+$$
+C_{ij}\ge\sqrt{25/26}\max(0,U_{ij}-\varrho),\qquad
+\varrho=34/(35A^2)<1,\qquad (49/50)^2<25/26.
+$$
+
+当 $U_{ij}<1$ 时所需下界自动成立；否则由这两个常数比较得到。前面的 $R=Q^2$、$F=7828$ 见证仍说明此类非空。
+
+**先用一枚变形二阶子式定位。** 反设 $F\ge8081$，置 $x=F-8081=400-\Delta\ge0$。在前面的完整作用参数式中代入 $\Delta=400-x$，得到
+
+$$
+\begin{aligned}
+h_0&=170-2a/3-d/3,&h&=186-a/3-2d/3,\\
+h_1&=6021-x-3a,&h_2&=1600-4x-6a-3d,\\
+h_3&=2187-x-5a/3-4d/3,\\
+u&=2060+2x+3a,&w&=3201-x-a,\\
+z&=1718+2x+3a+2d.
+\end{aligned}
+$$
+
+非负性及 $\Delta=3a/2+3d/4+h_2/4$ 给出 $x\le400$；$h_0\ge0$ 给出 $a\le255,d\le510$。记 $\ell_u=\alpha(u-1),\ell_w=\alpha(w-1),\ell_z=\alpha(z-1),\ell_h=\alpha(h-1)$。实际 $23$ 子式非负且 $z\ge1718$，故
+
+$$
+0\le h_2h_3-C_{23}^2\le R:=h_2h_3-\alpha^2(z-1)^2
+\le R_0-16000x-24000a-14900d,\qquad R_0=\frac{1669638311}{2500}.
+$$
+
+最后一步的精确非负余项为
+
+$$
+\begin{aligned}
+&R_0-16000x-24000a-14900d-R\\
+={}&a\left(\frac{96310153}{3750}-24000-\frac{3391a}{2500}-\frac{922d}{625}-\frac{2141x}{1875}\right)\\
+&+d\left(\frac{28669426}{1875}-14900-\frac{99d}{625}-\frac{1219x}{1875}\right)\\
+&+x\left(\frac{10590017}{625}-16000-\frac{99x}{625}\right).
+\end{aligned}
+$$
+
+三个括号在上述原始盒中均严格为正。因此 $16000x+24000a+14900d\le R_0$，特别有 $x<42,a<28,d<45$。比较各线性式系数与三个预算权重，还得到
+
+$$
+\begin{gathered}
+h_1>5937,\quad h_2>1433,\quad w>3159,\quad u<2144,\quad z<1808,\\
+z\ge1718,\quad w\le3201,\quad h_3\le2187,\quad h_0>136,\quad h>146.
+\end{gathered}
+$$
+
+例如 $4x+6a+3d\le R_0/4000$ 给出 $h_2>1433$；最后两界也可直接用 $a<28,d<45$ 得到。于是
+
+$$
+\begin{aligned}
+h_2\ell_w-uz&\ge13963843/25>0,\\
+h_1\ell_z-uw&\ge156350421/50>0,\\
+\ell_w\ell_z-h_3u&\ge648294343/1250>0.
+\end{aligned}
+$$
+
+**保留三坐标的正三次项。** 固定对角，令
+
+$$
+T(c_u,c_w,c_z)=h_1h_2h_3-h_1c_z^2-h_2c_w^2-h_3c_u^2+2c_uc_wc_z.
+$$
+
+三坐标相位比较给出 $0\le\det H_{123}\le\det C_{123}$。刚才三个正余量说明，在整个弦盒 $[\ell_u,u]\times[\ell_w,w]\times[\ell_z,z]$ 中，$T$ 随 $c_u$ 增加，随 $c_w,c_z$ 减少。因此
+
+$$
+0\le\det C_{123}\le\widehat T:=T(u,\ell_w,\ell_z)
+\le T_0-27000000x-36000000a-30000000d,\qquad
+T_0=\frac{1864289398531}{2500}.
+$$
+
+后一多项式界可直接核算：$\widehat T$ 的所有三次系数均为负，六个正二次项分别按
+
+$$
+\begin{aligned}
+\frac{839619}{625}x^2&\le\frac{839619}{625}\,42x,&
+\frac{35115521}{625}ax&\le\frac{35115521}{625}\,42a,\\
+\frac{3553043}{125}dx&\le\frac{3553043}{125}\,42d,&
+\frac{40635231}{500}a^2&\le\frac{40635231}{500}\,28a,\\
+\frac{51099528}{625}ad&\le\frac{51099528}{625}\,45a,&
+\frac{596079}{625}d^2&\le\frac{596079}{625}\,45d
+\end{aligned}
+$$
+
+支付后，剩下的一次下降系数仍分别大于 $27000000,36000000,30000000$。故每个可能的反例都落在闭单纯形
+
+$$
+\mathcal S=\{x,a,d\ge0:\ 27000000x+36000000a+30000000d\le T_0\}.
+$$
+
+**相位损失的充分比较。** 对角酉变换可把 $H$ 的三条第 $0$ 行边变成非负实数；零边的相位任取，不影响矩阵。记它们的模为 $a_c,d_c,h_c$，其余三条边为 $u_ce^{i\theta},w_ce^{i\phi},z_ce^{i\psi}$，并置 $\delta=\theta+\psi-\phi$、$L(t)=1-\cos t\ge0$。定义非负权重
+
+$$
+\begin{aligned}
+\mathcal A&=h_3a_cd_cu_c,&\mathcal B&=h_2a_ch_cw_c,\\
+\mathcal C&=h_1d_ch_cz_c,&\mathcal D&=h_0u_cw_cz_c,\\
+P&=a_cd_cw_cz_c,&Q&=a_ch_cu_cz_c,&J&=d_ch_cu_cw_c.
+\end{aligned}
+$$
+
+逐排列展开行列式得到精确恒等式
+
+$$
+\begin{aligned}
+\det H-\det C={}&-2[\mathcal A L(\theta)+\mathcal B L(\phi)+\mathcal C L(\psi)+\mathcal D L(\delta)]\\
+&+2[P L(\phi-\psi)+Q L(\theta+\psi)+J L(\phi-\theta)].
+\end{aligned}
+$$
+
+单位圆上的普通与加权三角不等式给出
+
+$$
+\begin{aligned}
+L(\phi-\psi)&\le\tfrac34[L(\theta)+L(\delta)]+\tfrac54[L(\phi)+L(\psi)],\\
+L(\theta+\psi)&\le63L(\delta)+\tfrac{63}{62}L(\phi),\\
+L(\phi-\theta)&\le63L(\delta)+\tfrac{63}{62}L(\psi).
+\end{aligned}
+$$
+
+第一式把 $L(\phi-\psi)\le2[L(\theta)+L(\delta)]$ 与 $L(\phi-\psi)\le2[L(\phi)+L(\psi)]$ 按 $3/8,5/8$ 混合。后两式用 $\theta+\psi=\delta+\phi$、$\phi-\theta=\psi-\delta$，并对相应单位圆差使用
+
+$$
+63|p|^2+\frac{63}{62}|r|^2-|p+r|^2=\frac{|62p-r|^2}{62}\ge0.
+$$
+
+所以只要
+
+$$
+\mathcal A\ge\tfrac34P,\quad
+\mathcal B\ge\tfrac54P+\tfrac{63}{62}Q,\quad
+\mathcal C\ge\tfrac54P+\tfrac{63}{62}J,\quad
+\mathcal D\ge\tfrac34P+63(Q+J),
+$$
+
+就有 $\det H\le\det C$。这没有断言逐项取模保持半正定。
+
+**作用相关的有限有理证书。** 在 $\mathcal S$ 上定义
+
+$$
+\begin{aligned}
+P_A&=h_3\ell_u-\tfrac34wz,\\
+P_B&=\ell_h(h_2\ell_w-\tfrac{63}{62}uz)-\tfrac54dwz,\\
+P_C&=\ell_h(h_1\ell_z-\tfrac{63}{62}uw)-\tfrac54awz,\\
+P_D&=h_0\ell_u\ell_w\ell_z-63(ahuz+dhuw)-\tfrac34adwz,\\
+K_B&=wh_2-\ell_u\ell_z,\qquad K_C=h_1z-\ell_u\ell_w,\\
+W_*&=h_0\widehat T-\ell_h^2(h_1h_2-u^2)+2ahK_B+2dhK_C.
+\end{aligned}
+$$
+
+以下表格给出整个闭单纯形上的精确有理下界；不是对采样点的检验。
+
+| 多项式 | 次数 | 齐次系数数目 | 下界 |
+| --- | ---: | ---: | ---: |
+| $P_A$ | 2 | 10 | $100000$ |
+| $P_B$ | 3 | 20 | $3000000$ |
+| $P_C$ | 3 | 20 | $400000000$ |
+| $P_D$ | 4 | 35 | $20000000000$ |
+| $-W_*$ | 4 | 35 | $50000000000$ |
+| $K_B$ | 2 | 10 | $1000000$ |
+| $K_C$ | 2 | 10 | $4000000$ |
+
+表中每项可按同一个有限规则复算。置 $s_1=T_0/27000000,s_2=T_0/36000000,s_3=T_0/30000000$，取 $b_i\ge0$、$\sum_{i=0}^3b_i=1$，令 $(x,a,d)=(s_1b_1,s_2b_2,s_3b_3)$。对次数 $n$ 的多项式 $p$，把每一单项式 $c x^i a^j d^k$ 替换为
+
+$$
+c s_1^i s_2^j s_3^k b_1^i b_2^j b_3^k
+(b_0+b_1+b_2+b_3)^{n-i-j-k},
+$$
+
+再展开为 $\sum_{|\beta|=n}c_\beta b^\beta$。对表中所列下界 $m$，全部 $140$ 个有理系数都满足
+
+$$
+c_\beta\ge m\frac{n!}{\beta_0!\beta_1!\beta_2!\beta_3!}.
+$$
+
+这是由上面的显式低次多项式与替换规则给出的有限精确算术比较。由多项式定理，$p\ge m(\sum b_i)^n=m$。例如 $-W_*$ 的最小归一化系数恰为 $12598987499973/250>50000000000$。此证书是手工论证的有理算术支持，尚无 Lean 内核验证。
+
+下面说明这些正性如何被实际矩阵使用。$P_A\ge0$ 乘以 $a_cd_c$ 给出第一相位条件。把第二条件的差提出 $a_c$，括号为 $h_c(h_2w_c-\tfrac{63}{62}u_cz_c)-\tfrac54d_cw_cz_c$。$P_B>0$ 且 $\ell_h>0$ 先保证括号中待替换的乘数为正，故用弦上下界替换后不小于 $P_B$。第三条件同理由 $P_C$ 得到。第四条件直接由 $P_D$ 的乘积上下界得到。全程未除以 $a_c,d_c$，包含零边；因此在整个 $\mathcal S$ 上都有 $\det H\le\det C$。
+
+最后对实矩阵 $C$ 使用前面的加边行列式恒等式。两项 $-a_c^2\det C_{23}$、$-d_c^2\det C_{13}$ 非正；交叉项 $-2a_cd_c(w_cz_c-u_ch_3)$ 也因上述正余量而非正。又有 $h_1h_2-u^2\ge5937\cdot1433-2144^2>0$，所以
+
+$$
+\det C\le h_0\widehat T-\ell_h^2(h_1h_2-u^2)
+ +2ahK_B+2dhK_C=W_*.
+$$
+
+这里 $K_B,K_C>0$ 保证把剩余乘积改成 $ah,dh$ 是安全的上界。综合得到
+
+$$
+0\le\det H\le\det C\le W_*\le-50000000000<0,
+$$
+
+矛盾，故 $F<8081$。相位比较仅在这些完整作用与弦包络定位出的区域成立；前面逐项模行列式为 $-4$ 的反例仍然有效。通用缺陷修正也仍有效，只是在这组作用下无须额外认证 $\tau\le16000000$。
 
 最后，**逐项上界不继承 Gram 条件**。上面的 $N$ 是零 Hermitian 矩阵四次方的合法对称非负上界，却违反两两条件。原生整数供应矩阵保留的是上界；舍入误差尚需另行推导可用的 Gram 约束，不能把这里的精确模结论直接搬过去。共同对称补全证书仍可用于同一上界矩阵的真实完整作用，但范数结论继续要求原分解、Gamma 尾、符号与整数保护、加权形式定义域以及一次完整跨块扣款。这里没有推进连续 $17/2$ 目标，也没有证明一般 Dedekind、Hecke、Artin GRH、零点单重性或独立完整人类证明。

@@ -1,6 +1,6 @@
 # CM Common Completion and Gram Consistency {#sec-ou-appb-cm-gram-consistency}
 
-The [comparison-weight appendix](appendix-b-cm-comparison-weights.md#sec-ou-appb-cm-symmetry-box) obtains box bounds from two complete actions. Retain the same symmetric nonnegative matrix $M$ and $b=M\mathbf1,c=Mv$. This page tests common completion, pairwise and three-coordinate Gram conditions, then complex-phase consistency across all four coordinates. It ends with the defect corrections required by native chord rounding. All combined arguments are manual (`ARGUED`), without Lean verification.
+The [comparison-weight appendix](appendix-b-cm-comparison-weights.md#sec-ou-appb-cm-symmetry-box) obtains box bounds from two complete actions. Retain the same symmetric nonnegative matrix $M$ and $b=M\mathbf1,c=Mv$. This page tests common completion, pairwise and three-coordinate Gram conditions, then complex-phase consistency across all four coordinates. Native chord rounding first requires general defect corrections; for these particular actions, retaining the phase losses makes the chord envelope itself sufficient for $F<8081$. All combined arguments are manual (`ARGUED`), without Lean verification.
 
 The established background is the [76,149-line `grh-compact` proof and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge). Its frozen certified arithmetic scope remains classical RH and Dirichlet GRH. This finite comparison extends that scope to neither general CM nor other higher-degree $L$-functions.
 
@@ -504,7 +504,7 @@ $$
 \eta_{03}\le E_{34/35}(186)=\frac{1068364}{637}<2000.
 $$
 
-For this source and these actions the cross-edge condition is automatic; the weighted triple budget $\tau\le16000000$ still requires a separate certificate. Normalization divides unscaled $\eta,\tau$ by $A^4,A^6$, respectively. It does not turn persistent angular distortion into a one-unit ceiling error.
+For this source and these actions the cross-edge condition is automatic; using this general sufficient test still requires a separate certificate of the weighted triple budget $\tau\le16000000$. Below, the same source's chord envelope and complete actions will prove $F<8081$ directly, without that extra budget. Normalization divides unscaled $\eta,\tau$ by $A^4,A^6$, respectively. It does not turn persistent angular distortion into a one-unit ceiling error.
 
 The condition is nonempty, but coarse envelopes cannot replace actual defects. Take the preceding exact Hermitian witness $Q$ and supply $R=Q^2$ to the actual supplier. It has exactly these complete actions, $F=7828$ and zero defect on every edge. Replacing each of the three actual defects in $\tau$ by $E_{34/35}(U_{ij})$ instead gives
 
@@ -513,6 +513,211 @@ $$
 \qquad\tau_{\rm actual}=0.
 $$
 
-Failure of that coarse upper estimate therefore does not imply failure of the actual budget. Each native consumer still needs its own complete action and actual-defect certificate; this four-site example supplies no new native-block improvement. All added arguments remain manual, without Lean verification.
+Failure of that coarse upper estimate therefore does not imply failure of the actual budget. The general defect test remains applicable to other actions; these fixed actions allow the stronger argument below. This four-site example supplies no new native-block improvement.
+
+## How complete actions make the chord envelope sufficient {#sec-ou-appb-cm-action-chord-envelope}
+
+A coarse defect budget enlarges each loss separately and can hide constraints on the complete matrix. Here we retain the positive cubic term of the three-coordinate determinant, then compare four-coordinate phase energies. The following self-contained manual derivation (`ARGUED`) proves: if $H$ is a $4\times4$ complex Hermitian positive semidefinite matrix, $U$ is symmetric and entrywise nonnegative, and the preceding complete actions $U\mathbf1=b,Uv=c$ hold together with
+
+$$
+U_{ii}=H_{ii},\qquad C_{ij}:=|H_{ij}|\le U_{ij},\qquad
+C_{ij}\ge\alpha(U_{ij}-1),\quad\alpha=49/50\quad(i\ne j),
+$$
+
+then $F=U_{11}+U_{12}<8081$. Only the lower bounds on edges $03,12,13,23$ are needed. Integrality, nonsingularity and an extra $\tau$ budget are unnecessary; no optimality is claimed.
+
+This covers the preceding normalized native chord source $H=2RR^*/A^2$, $U=\chi/A^2$, $A\ge1$, because its envelope gives
+
+$$
+C_{ij}\ge\sqrt{25/26}\max(0,U_{ij}-\varrho),\qquad
+\varrho=34/(35A^2)<1,\qquad (49/50)^2<25/26.
+$$
+
+When $U_{ij}<1$ the required lower bound holds automatically; otherwise the two constant comparisons imply it. The preceding $R=Q^2$, $F=7828$ witness still proves nonemptiness.
+
+**Localize with one deformed pair minor.** Suppose $F\ge8081$ and put $x=F-8081=400-\Delta\ge0$. Substitute $\Delta=400-x$ in the preceding complete-action parametrization to obtain
+
+$$
+\begin{aligned}
+h_0&=170-2a/3-d/3,&h&=186-a/3-2d/3,\\
+h_1&=6021-x-3a,&h_2&=1600-4x-6a-3d,\\
+h_3&=2187-x-5a/3-4d/3,\\
+u&=2060+2x+3a,&w&=3201-x-a,\\
+z&=1718+2x+3a+2d.
+\end{aligned}
+$$
+
+Nonnegativity and $\Delta=3a/2+3d/4+h_2/4$ give $x\le400$; $h_0\ge0$ gives $a\le255,d\le510$. Write $\ell_u=\alpha(u-1),\ell_w=\alpha(w-1),\ell_z=\alpha(z-1),\ell_h=\alpha(h-1)$. The actual $23$ minor is nonnegative and $z\ge1718$, so
+
+$$
+0\le h_2h_3-C_{23}^2\le R:=h_2h_3-\alpha^2(z-1)^2
+\le R_0-16000x-24000a-14900d,\qquad R_0=\frac{1669638311}{2500}.
+$$
+
+The final step has the exact nonnegative remainder
+
+$$
+\begin{aligned}
+&R_0-16000x-24000a-14900d-R\\
+={}&a\left(\frac{96310153}{3750}-24000-\frac{3391a}{2500}-\frac{922d}{625}-\frac{2141x}{1875}\right)\\
+&+d\left(\frac{28669426}{1875}-14900-\frac{99d}{625}-\frac{1219x}{1875}\right)\\
+&+x\left(\frac{10590017}{625}-16000-\frac{99x}{625}\right).
+\end{aligned}
+$$
+
+All three brackets are strictly positive on the original box. Thus $16000x+24000a+14900d\le R_0$, in particular $x<42,a<28,d<45$. Comparing each linear expression's coefficients with the three budget weights also gives
+
+$$
+\begin{gathered}
+h_1>5937,\quad h_2>1433,\quad w>3159,\quad u<2144,\quad z<1808,\\
+z\ge1718,\quad w\le3201,\quad h_3\le2187,\quad h_0>136,\quad h>146.
+\end{gathered}
+$$
+
+For example, $4x+6a+3d\le R_0/4000$ gives $h_2>1433$; the last two bounds follow directly from $a<28,d<45$. Consequently
+
+$$
+\begin{aligned}
+h_2\ell_w-uz&\ge13963843/25>0,\\
+h_1\ell_z-uw&\ge156350421/50>0,\\
+\ell_w\ell_z-h_3u&\ge648294343/1250>0.
+\end{aligned}
+$$
+
+**Retain the triple's positive cubic term.** For fixed diagonal, set
+
+$$
+T(c_u,c_w,c_z)=h_1h_2h_3-h_1c_z^2-h_2c_w^2-h_3c_u^2+2c_uc_wc_z.
+$$
+
+The three-coordinate phase comparison gives $0\le\det H_{123}\le\det C_{123}$. The three positive margins show that throughout the chord box $[\ell_u,u]\times[\ell_w,w]\times[\ell_z,z]$, $T$ increases with $c_u$ and decreases with $c_w,c_z$. Therefore
+
+$$
+0\le\det C_{123}\le\widehat T:=T(u,\ell_w,\ell_z)
+\le T_0-27000000x-36000000a-30000000d,\qquad
+T_0=\frac{1864289398531}{2500}.
+$$
+
+The last polynomial bound is directly checkable: every cubic coefficient of $\widehat T$ is negative, and its six positive quadratic terms satisfy
+
+$$
+\begin{aligned}
+\frac{839619}{625}x^2&\le\frac{839619}{625}\,42x,&
+\frac{35115521}{625}ax&\le\frac{35115521}{625}\,42a,\\
+\frac{3553043}{125}dx&\le\frac{3553043}{125}\,42d,&
+\frac{40635231}{500}a^2&\le\frac{40635231}{500}\,28a,\\
+\frac{51099528}{625}ad&\le\frac{51099528}{625}\,45a,&
+\frac{596079}{625}d^2&\le\frac{596079}{625}\,45d
+\end{aligned}
+$$
+
+After paying these bounds, the remaining linear decrease coefficients still exceed $27000000,36000000,30000000$, respectively. Every possible counterexample therefore lies in the closed simplex
+
+$$
+\mathcal S=\{x,a,d\ge0:\ 27000000x+36000000a+30000000d\le T_0\}.
+$$
+
+**A sufficient phase-loss comparison.** A diagonal unitary change makes the three row-$0$ edges of $H$ nonnegative real numbers; phases on zero edges may be chosen arbitrarily without affecting the matrix. Write their magnitudes as $a_c,d_c,h_c$, the remaining three edges as $u_ce^{i\theta},w_ce^{i\phi},z_ce^{i\psi}$, and put $\delta=\theta+\psi-\phi$, $L(t)=1-\cos t\ge0$. Define nonnegative weights
+
+$$
+\begin{aligned}
+\mathcal A&=h_3a_cd_cu_c,&\mathcal B&=h_2a_ch_cw_c,\\
+\mathcal C&=h_1d_ch_cz_c,&\mathcal D&=h_0u_cw_cz_c,\\
+P&=a_cd_cw_cz_c,&Q&=a_ch_cu_cz_c,&J&=d_ch_cu_cw_c.
+\end{aligned}
+$$
+
+Expanding the determinant over permutations gives the exact identity
+
+$$
+\begin{aligned}
+\det H-\det C={}&-2[\mathcal A L(\theta)+\mathcal B L(\phi)+\mathcal C L(\psi)+\mathcal D L(\delta)]\\
+&+2[P L(\phi-\psi)+Q L(\theta+\psi)+J L(\phi-\theta)].
+\end{aligned}
+$$
+
+Ordinary and weighted triangle inequalities on the unit circle give
+
+$$
+\begin{aligned}
+L(\phi-\psi)&\le\tfrac34[L(\theta)+L(\delta)]+\tfrac54[L(\phi)+L(\psi)],\\
+L(\theta+\psi)&\le63L(\delta)+\tfrac{63}{62}L(\phi),\\
+L(\phi-\theta)&\le63L(\delta)+\tfrac{63}{62}L(\psi).
+\end{aligned}
+$$
+
+For the first, mix $L(\phi-\psi)\le2[L(\theta)+L(\delta)]$ and $L(\phi-\psi)\le2[L(\phi)+L(\psi)]$ with weights $3/8,5/8$. For the last two, use $\theta+\psi=\delta+\phi$, $\phi-\theta=\psi-\delta$ and apply to the corresponding unit-circle differences
+
+$$
+63|p|^2+\frac{63}{62}|r|^2-|p+r|^2=\frac{|62p-r|^2}{62}\ge0.
+$$
+
+It follows that the sufficient conditions
+
+$$
+\mathcal A\ge\tfrac34P,\quad
+\mathcal B\ge\tfrac54P+\tfrac{63}{62}Q,\quad
+\mathcal C\ge\tfrac54P+\tfrac{63}{62}J,\quad
+\mathcal D\ge\tfrac34P+63(Q+J),
+$$
+
+imply $\det H\le\det C$. This does not assert that entrywise modulus preserves positive semidefiniteness.
+
+**A finite rational certificate for these actions.** On $\mathcal S$, define
+
+$$
+\begin{aligned}
+P_A&=h_3\ell_u-\tfrac34wz,\\
+P_B&=\ell_h(h_2\ell_w-\tfrac{63}{62}uz)-\tfrac54dwz,\\
+P_C&=\ell_h(h_1\ell_z-\tfrac{63}{62}uw)-\tfrac54awz,\\
+P_D&=h_0\ell_u\ell_w\ell_z-63(ahuz+dhuw)-\tfrac34adwz,\\
+K_B&=wh_2-\ell_u\ell_z,\qquad K_C=h_1z-\ell_u\ell_w,\\
+W_*&=h_0\widehat T-\ell_h^2(h_1h_2-u^2)+2ahK_B+2dhK_C.
+\end{aligned}
+$$
+
+The following table gives exact rational lower bounds on the entire closed simplex, rather than tests at sample points.
+
+| Polynomial | Degree | Homogeneous coefficients | Lower bound |
+| --- | ---: | ---: | ---: |
+| $P_A$ | 2 | 10 | $100000$ |
+| $P_B$ | 3 | 20 | $3000000$ |
+| $P_C$ | 3 | 20 | $400000000$ |
+| $P_D$ | 4 | 35 | $20000000000$ |
+| $-W_*$ | 4 | 35 | $50000000000$ |
+| $K_B$ | 2 | 10 | $1000000$ |
+| $K_C$ | 2 | 10 | $4000000$ |
+
+Every row can be recomputed by the same finite rule. Put $s_1=T_0/27000000,s_2=T_0/36000000,s_3=T_0/30000000$, take $b_i\ge0$, $\sum_{i=0}^3b_i=1$, and set $(x,a,d)=(s_1b_1,s_2b_2,s_3b_3)$. For a polynomial $p$ of degree $n$, replace each monomial $c x^i a^j d^k$ by
+
+$$
+c s_1^i s_2^j s_3^k b_1^i b_2^j b_3^k
+(b_0+b_1+b_2+b_3)^{n-i-j-k},
+$$
+
+then expand as $\sum_{|\beta|=n}c_\beta b^\beta$. For the listed lower bound $m$, all $140$ rational coefficients satisfy
+
+$$
+c_\beta\ge m\frac{n!}{\beta_0!\beta_1!\beta_2!\beta_3!}.
+$$
+
+These are finite exact arithmetic comparisons specified by the explicit low-degree polynomials and substitution rule above. The multinomial theorem gives $p\ge m(\sum b_i)^n=m$. For example, the minimum normalized coefficient of $-W_*$ is exactly $12598987499973/250>50000000000$. This certificate supplies rational arithmetic support for the manual argument, without Lean-kernel verification.
+
+To see how the actual matrix consumes these positivities, multiply $P_A\ge0$ by $a_cd_c$ to obtain the first phase condition. Factoring $a_c$ out of the second condition's difference leaves $h_c(h_2w_c-\tfrac{63}{62}u_cz_c)-\tfrac54d_cw_cz_c$. Since $P_B>0$ and $\ell_h>0$, the factor to be substituted is positive first; applying the chord bounds then gives a lower bound of $P_B$. The third condition follows from $P_C$ in the same way. The fourth follows directly from the product bounds in $P_D$. No division by $a_c,d_c$ occurs, so zero edges are included. Thus $\det H\le\det C$ throughout $\mathcal S$.
+
+Finally apply the preceding bordered determinant identity to the real matrix $C$. The two terms $-a_c^2\det C_{23}$, $-d_c^2\det C_{13}$ are nonpositive; so is $-2a_cd_c(w_cz_c-u_ch_3)$ by the positive margin above. Also $h_1h_2-u^2\ge5937\cdot1433-2144^2>0$, giving
+
+$$
+\det C\le h_0\widehat T-\ell_h^2(h_1h_2-u^2)
+ +2ahK_B+2dhK_C=W_*.
+$$
+
+Here $K_B,K_C>0$ make it safe to replace the remaining products by $ah,dh$. Combining the bounds yields
+
+$$
+0\le\det H\le\det C\le W_*\le-50000000000<0,
+$$
+
+a contradiction, proving $F<8081$. The phase comparison holds only in the region located by these complete actions and this chord envelope; the earlier counterexample with entrywise-modulus determinant $-4$ remains valid. The general defect corrections remain valid too, but these actions require no extra certificate of $\tau\le16000000$.
 
 Finally, **entrywise majorants do not inherit Gram conditions**. The matrix $N$ above is a valid symmetric nonnegative majorant of the zero Hermitian matrix's fourth power, yet violates a pairwise condition. The native integer supplier retains a majorant; usable Gram constraints need a separate rounding-error argument before applying the exact-modulus result. Common symmetric completion certificates remain applicable to the same majorant's actual complete actions, but a norm conclusion still requires the original decomposition, Gamma tails, sign and integer guards, weighted form domain and one complete crossing debit. This advances neither the continuous $17/2$ target nor general Dedekind, Hecke or Artin GRH, zero simplicity, or an independent complete human proof.
