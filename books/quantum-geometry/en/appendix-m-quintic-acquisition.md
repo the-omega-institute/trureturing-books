@@ -1,6 +1,6 @@
 # Fixed-budget quintic acquisition radii and drift transitions {#sec-appm-quintic-acquisition}
 
-[The preceding exact minimax characterization](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-fixed-budget) reduces zero-time classification from one imaginary component to a compact optimization over four reciprocal roots. This page evaluates the small-budget acquisition radius: a second-order enclosure uniform in every positive drift cap, the cubic coefficient at fixed drift ratio, and two different transition scales near the thresholds. The estimates complement one another; away from the thresholds, the original fourth-order remainder is sharper.
+[The preceding exact minimax characterization](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-fixed-budget) reduces zero-time classification from one imaginary component to a compact optimization over four reciprocal roots. This page evaluates the small-budget acquisition radius: a second-order enclosure uniform in every positive drift cap, the cubic coefficient at fixed drift ratio, and the distinct threshold scales with next-order competition near their crossovers. The estimates complement one another; the original explicit remainders remain available for quantitative certificates.
 
 Retain the original $y,C_0,\alpha>0$, $K=2+C_0y^2$, and $T=y^2/(8192K^2)$. Physical sources are real-rooted polynomials of exact degree five, with origin order one or two, simple remaining real roots, zero canonical Gaussian coefficient, strict drift $|a|<\alpha$, nonzero-root inverse-square sum at most $C_0$, and both raw and stripped initial readings bounded by $K$; the simple class also retains its Poisson tail cap $1/4$. No exponential is applied before heat. Put $c=C_0y^2$, $d=\alpha y$, and retain $I_u,S_{c,d},\beta(c,d),b_*$ from the preceding page. Zero coordinates and repeated roots enter only the compact extrema: contraction followed by a generic real perturbation sufficiently small for the supplied drift cap approximates them by actual quintics satisfying every strict budget.
 
@@ -307,5 +307,207 @@ hold exactly for sufficiently small $c$, uniformly over bounded $\lambda$ interv
 The geometric distinction is that the $m=1$ drift has a tangent gradient of squared norm $3$, so deficit $\delta$ has least quartic-defect cost $\delta^2/3$. At $m=2$ the first tangent derivative vanishes: the deficit is $q+h^2$, with leading cost $\delta$. Balancing $c^2$ times these costs against a $c^3$ sign-pattern gain gives $\delta\asymp\sqrt c$ and $\delta\asymp c$, respectively.
 
 In dimensional form the layers are $\alpha=\sqrt{C_0}-\lambda C_0y$ and $\alpha=2\sqrt{C_0}-\lambda C_0^{3/2}y^2$. These describe families of supplied budgets; each experiment retains its own fixed original budgets. The radius remainder is less than $170C_0^{7/2}y^8$. Keeping $C_0,\alpha$ fixed as $y\to0$ fixes $\kappa$, recovering the preceding fixed-ratio expansion without traversing a transition layer.
+
+### Next-order competition near the crossovers {#sec-appm-quintic-refined-crossovers}
+
+When the leading coefficients tie, asymmetry in the tangent direction begins to affect the guaranteed acquisition radius. Abbreviate $S(c,\kappa)=S_{c,\kappa\sqrt c}(1)$ and define
+
+$$
+\mathcal B_1(\lambda)=-\frac{\lambda^3}{9}-\frac{3\lambda}{8},\qquad
+\mathcal B_2(\lambda)=\frac{2\lambda^{3/2}}{\sqrt3}.
+$$
+
+For every compact interval $I=[\lambda_-,\lambda_+]\subset(0,\infty)$ there exist $c_I,C_I>0$ such that all $\lambda\in I$ and $0<c<c_I$ satisfy, simultaneously,
+
+$$
+\begin{aligned}
+S(c,1-\lambda\sqrt c)
+&=1+H_0+c^3\max\left\{\frac1{16},
+\frac18-\frac{\lambda^2}3+\sqrt c\,\mathcal B_1(\lambda)\right\}+R_1,\\
+S(c,2-\lambda c)
+&=1+H_0+c^3\max\left\{\frac18,
+\frac5{16}-\lambda+\sqrt c\,\mathcal B_2(\lambda)\right\}+R_2,\\
+|R_1|,|R_2|&\le C_Ic^4.
+\end{aligned}
+$$
+
+Decrease $c_I$ if necessary so both drift ratios are positive. These constants are uniform but unevaluated; this result replaces neither the explicit $170c^{7/2}$ radius bound nor the sharper $480c^4$ bound on its original domain.
+
+**First prove that the proxy maximum exhausts the norm budget.** On the unit ball put $a_2=(v_i^2)_{i=1}^4$. Direct differentiation gives
+
+$$
+\begin{aligned}
+\nabla^2J_c(v)
+&=2c\,\mathrm{Id}-12c^2\operatorname{diag}(v_i^2)\\
+&\quad+c^3\left[30\operatorname{diag}(v_i^4)
++18a_2a_2^{\mathsf T}+12p_3\operatorname{diag}(v_i)\right]\\
+&\ge(2c-12c^2-12c^3)\,\mathrm{Id}>0.
+\end{aligned}
+$$
+
+Here $|v_i|\le1$, $|p_3|\le1$, and the first two bracketed terms are positive semidefinite. If a maximizer had $s<1$, choose a nonzero zero-sum direction $e$. A sufficiently short chord $v\pm te$ remains inside the unit ball and preserves the drift sum exactly, so both endpoints are feasible. Strict convexity makes the midpoint value smaller than the average of the endpoint values, a contradiction. Thus every global proxy maximizer has $s=1$. This is a conclusion about $J_c$, not an assumption about the actual rational-reading maximizer; their only bridge remains the proved $32c^4$ error.
+
+Consequently $q=0$, $r=p_4-1/4\le2c$, and $\|v-w\|_2\le2\sqrt{2c}$. As $c\to0$, every global proxy maximizer therefore lies in an arbitrarily small fixed neighbourhood of an equal-magnitude sign vertex. Reflection and permutation reduce all cases to $m=\sum w_i=0,1,2$, covering every sign pattern.
+
+**Sphere charts and common remainder bounds.** Near each vertex use tangent coordinates
+
+$$
+\begin{aligned}
+v(z)&=\sqrt{1-\|z\|_2^2}\,w+z,&z\cdot w&=0,\\
+F_c(z)&=-p_4(v(z))+cG(v(z)),&J_c(v(z))&=c+c^2F_c(z),\\
+g_m(z)&=\sum_i v_i(z)=m\sqrt{1-\|z\|_2^2}+t_m\cdot z,
+&t_m&=(1,1,1,1)-mw.
+\end{aligned}
+$$
+
+On a fixed small tangent ball, Taylor expansion gives
+
+$$
+\begin{aligned}
+p_4(v(z))&=\frac14+\|z\|_2^2
++2\sum_i\operatorname{sign}(w_i)z_i^3+O(\|z\|_2^4),\\
+G(w)&=\frac1{16}+\frac{m^2}{16},&
+\nabla_zG(0)&=\frac{3m}{8}t_m,\\
+\nabla_z^2F_0(0)&=-2\,\mathrm{Id}.
+\end{aligned}
+$$
+
+These functions are analytic in the charts. The finite vertex set, continuity of derivatives, and compactness of smaller closed balls give a common chart radius and sufficiently small $c$ for which $\nabla^2F_c\le-\mathrm{Id}$ and all Taylor remainders below are uniformly bounded. Thus the required local nondegeneracy follows from direct calculation.
+
+For $m=0$, $\nabla F_c(0)=0$ exactly. In both drift families, the constraint is inactive throughout this chart for sufficiently small $c$, so strict concavity gives the exact local maximum $H_0+c^3/16$. In the family near threshold two, the $m=1$ chart is also unconstrained. Its maximum satisfies $\nabla F_c(z)=0$; since $\nabla F_c(0)=O(c)$ and the Hessian has the negative bound above, $\|z\|_2=O(c)$. This branch therefore has maximum $H_0+c^3/8+O(c^4)$, while the vertex itself gives the lower bound without error. The $m=0$ branch is lower by a fixed $c^3/16$ and cannot enter this maximum competition.
+
+**An exact constrained maximizer in the first layer.** Put $\delta=\lambda\sqrt c$ and $\kappa=1-\delta$. Global neighbourhood localization excludes $m=2$. For $w=(1,1,1,-1)/2$ take
+
+$$
+\begin{aligned}
+D&=\sqrt{\frac{4-\kappa^2}{3}},&
+A&=\frac{\kappa+D}{4},&B&=\frac{3D-\kappa}{4},\\
+v_\delta&=(A,A,A,-B),&3A^2+B^2&=1,&3A-B&=\kappa.
+\end{aligned}
+$$
+
+For sufficiently small $c$, $A,B>0$ and its chart coordinate satisfies $z_\delta=-(\delta/3)t_1+O(\delta^2)$. Symmetry alone does not prove maximality: the multiplier sign and a sufficient condition must also be checked. Permuting the first three coordinates fixes this point and both chart functions; the common fixed subspace in the tangent space is the line spanned by $t_1$. Thus the gradients are collinear, and $\nabla g_1\ne0$, giving a multiplier
+
+$$
+\nabla F_c(z_\delta)=\tau\nabla g_1(z_\delta),\qquad
+\tau=\frac{2\delta}{3}+O(\delta^2+c)>0.
+$$
+
+The last inequality holds uniformly because $\lambda$ lies in a positive compact interval. The expansion follows from $\nabla F_0(z)=-2z+O(\|z\|_2^2)$, $\nabla F_c-\nabla F_0=O(c)$, and $\nabla g_1=t_1+O(\|z\|_2)$. The Lagrangian $F_c-\tau g_1$ has zero gradient there. Since $\nabla^2g_1$ is bounded and $\tau\to0$, its Hessian remains uniformly negative definite on the common chart ball. Taylor's integral remainder along segments in that ball gives a fixed $\eta_0>0$ such that
+
+$$
+F_c(z)\le F_c(z_\delta)+\tau(g_1(z)-\kappa)
+-\eta_0\|z-z_\delta\|_2^2.
+$$
+
+Every feasible point has $g_1(z)\le\kappa$, so $v_\delta$ is the unique maximizer in this chart. The containing chart ball is convex; the constrained feasible set need not be.
+
+Expanding the exact vector gives
+
+$$
+\begin{aligned}
+A&=\frac12-\frac\delta6-\frac{\delta^2}{18}
++\frac{\delta^3}{54}+O(\delta^4),\\
+B&=\frac12+\frac\delta2-\frac{\delta^2}{6}
++\frac{\delta^3}{18}+O(\delta^4),\\
+p_4(v_\delta)&=\frac14+\frac{\delta^2}{3}
++\frac{\delta^3}{9}+O(\delta^4),\\
+G(v_\delta)&=\frac18-\frac{3\delta}{8}+O(\delta^2).
+\end{aligned}
+$$
+
+Substitution into $J_c$ gives $H_0+c^3(1/8-\lambda^2/3)+c^{7/2}\mathcal B_1(\lambda)+O_I(c^4)$. Take the maximum with the exact balanced branch, then add the proved $32c^4$ actual-reading error to obtain the first comparison. The analytic remainders are uniform for $\lambda\in I$.
+
+**A sharp cubic moment selects the second-layer direction.** Put $\delta=\lambda c$ and $\kappa=2-\delta$. Only the $m=1$ branch and the all-positive $m=2$ chart remain in competition. For $w=(1,1,1,1)/2$ we have $t_2=0$, so the drift condition is equivalent to
+
+$$
+g_2(z)=2\sqrt{1-\|z\|_2^2}\le2-\delta,
+\qquad \|z\|_2\ge\rho:=\sqrt{\delta-\delta^2/4}.
+$$
+
+Also $\nabla F_c(0)=0$. The negative Hessian bound gives, for every unit tangent vector $e$ and positive chart radius $r_0$,
+
+$$
+\frac{d}{dr_0}F_c(r_0e)
+=\int_0^{r_0}e^{\mathsf T}\nabla^2F_c(te)e\,dt<0.
+$$
+
+Thus a chart maximizer must have $\|z\|_2=\rho$: an active drift constraint is a conclusion. Set $a=1-\delta/2$ and write $v=aw+\rho e$, with $\sum e_i=0$ and $\|e\|_2=1$. Exact expansion and the vanishing first tangent derivative of $G$ give
+
+$$
+\begin{aligned}
+p_4(v)-\frac14
+&=\rho^2+2a\rho^3p_3(e)
++\rho^4\left(p_4(e)-\frac54\right),\\
+G(v)&=\frac5{16}+O(\delta),\\
+J_c(v)&=H_0+c^3(5/16-\lambda)
+-2c^{7/2}\lambda^{3/2}p_3(e)+O_I(c^4).
+\end{aligned}
+$$
+
+The remainder is uniform over the whole unit tangent sphere. The sharp cubic-moment bound has a direct proof: every such $e$ has a unique representation
+
+$$
+e=\frac{(x+y+z,\ x-y-z,\ -x+y-z,\ -x-y+z)}2,
+\qquad x^2+y^2+z^2=1,\qquad p_3(e)=3xyz.
+$$
+
+AM--GM applied to $x^2,y^2,z^2$ gives $|p_3(e)|\le1/\sqrt3$, and
+
+$$
+e_* =\frac{(-3,1,1,1)}{\sqrt{12}},\qquad
+p_3(e_*)=-\frac1{\sqrt3}
+$$
+
+attains the lower endpoint. This gives matching upper and lower bounds over every direction, with correction $\mathcal B_2(\lambda)$. The symmetric direction $(1,1,-1,-1)/2$ used for the earlier coarse bound has zero cubic moment and misses this positive correction. For sufficiently small $c$, the coordinates of $aw+\rho e_*$ remain positive. This is a compact witness; physical approximants still follow from strict-budget density. Taking the maximum with the $m=1$ value and adding the $32c^4$ actual-reading error proves the second comparison.
+
+**Finer crossover windows and the exact radius.** For every finite $M\ge0$, allow $|\mu|\le M$ and define
+
+$$
+\begin{aligned}
+\kappa_1(c,\mu)&=1-\frac{\sqrt3}{4}\sqrt c-\mu c,&
+\mathcal P_1(\mu)&=\max\left\{0,-\frac{\sqrt3}{6}
+\left(\mu+\frac{19}{32}\right)\right\},\\
+\kappa_2(c,\mu)&=2-\frac3{16}c-\mu c^{3/2},&
+\mathcal P_2(\mu)&=\max\left\{0,\frac3{32}-\mu\right\}.
+\end{aligned}
+$$
+
+As $c\downarrow0$, uniformly,
+
+$$
+\begin{aligned}
+S(c,\kappa_1)&=1+H_0+\frac{c^3}{16}
++c^{7/2}\mathcal P_1(\mu)+O_M(c^4),\\
+S(c,\kappa_2)&=1+H_0+\frac{c^3}{8}
++c^{7/2}\mathcal P_2(\mu)+O_M(c^4),\\
+\beta(c,\kappa_1\sqrt c)&=1-c+\frac34c^2-\frac{13}{16}c^3
+-c^{7/2}\mathcal P_1(\mu)+O_M(c^4),\\
+\beta(c,\kappa_2\sqrt c)&=1-c+\frac34c^2-\frac78c^3
+-c^{7/2}\mathcal P_2(\mu)+O_M(c^4).
+\end{aligned}
+$$
+
+Here $O_M(c^4)$ means that a finite constant and positive cutoff depending only on $M$ bound the absolute error by that constant times $c^4$ throughout the supplied interval, including bounded $c$-dependent $\mu$. For the first two formulas, substitute $\lambda=\sqrt3/4+\mu\sqrt c$ and $\lambda=3/16+\mu\sqrt c$ into the outer-layer formulas. Direct calculation gives
+
+$$
+-\frac{2(\sqrt3/4)}3\mu+\mathcal B_1(\sqrt3/4)
+=-\frac{\sqrt3}{6}\left(\mu+\frac{19}{32}\right),
+\qquad \mathcal B_2(3/16)=\frac3{32}.
+$$
+
+Taylor expansion leaves coefficient error $O_M(c)$. The maximum function is $1$-Lipschitz in the joint supremum norm of its two inputs, so taking the maximum preserves an $O_M(c^4)$ value error, including at a tie. Finally, $\phi(S)=\sqrt{2/S-1}$ is analytic near $1$ and $\phi'(1)=-1$. For $A_0$ equal to $1/16$ or $1/8$,
+
+$$
+\begin{aligned}
+S&=1+c-c^2/4+A_0c^3+Pc^{7/2}+O_M(c^4)\\
+\Longrightarrow\quad
+\phi(S)&=1-c+3c^2/4-(3/4+A_0)c^3-Pc^{7/2}+O_M(c^4).
+\end{aligned}
+$$
+
+This proves the two radius formulas, with no additional unknown factor in the new fractional-order term.
+
+The refined asymptotic branches therefore tie at $\mu=-19/32$ and $\mu=3/32$. The corresponding asymptotic ties in the outer parameter are $\lambda=\sqrt3/4-(19/32)\sqrt c$ and $\lambda=3/16+(3/32)\sqrt c$. They compare only the orders computed here: they assert neither a unique exact finite-$c$ switch nor a classification of optimizing sources for the actual rational reading at a tie. An $O(c^4)$ value remainder cannot resolve the next $O(c)$ displacement in the outer parameter. At a fixed positive $\mu$-distance from a tie, the sign of the refined branch difference is determined for sufficiently small $c$; at the tie, the maximum formulas remain valid.
 
 Every saturated compact witness still returns, by contraction and a generic perturbation depending on the supplied positive drift cap, to physical exact quintics with simple nonzero roots. The original endpoint trichotomy remains: positive uniform noise margin for $b<\beta$, noiseless threshold classification but no positive uniform margin at $b=\beta$, and actual scalar collisions for $b>\beta$. The uniform transition formula asserts neither full complex equality nor positive-clock sharp radii, actual $\Xi$ simplicity, or general Hecke, Dedekind, or Artin GRH.

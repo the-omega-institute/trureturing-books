@@ -1,6 +1,6 @@
 # 固定预算下的五次获取半径与漂移过渡 {#sec-appm-quintic-acquisition}
 
-[前页的精确极小极大刻画](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-fixed-budget)已把零时刻的单虚部分类化为四个倒数根的紧优化。本页计算小预算下的获取半径：先给出对任意正漂移界一致的二阶包围式，再求出固定漂移比的三次系数，最后解释在两个阈值附近为何出现不同的过渡尺度。后两种估计互为补充；远离阈值时，原来的四阶余项更精确。
+[前页的精确极小极大刻画](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-fixed-budget)已把零时刻的单虚部分类化为四个倒数根的紧优化。本页计算小预算下的获取半径：先给出对任意正漂移界一致的二阶包围式，再求出固定漂移比的三次系数，最后解释两个阈值的不同过渡尺度及交叉附近的下一阶竞争。各估计互为补充；原有显式余项继续用于定量证书。
 
 仍固定原来的 $y,C_0,\alpha>0$、$K=2+C_0y^2$、$T=y^2/(8192K^2)$。物理源为精确五次实根多项式，原点阶数为一或二，其余实根简单，规范高斯系数为零，严格漂移满足 $|a|<\alpha$，非零根平方倒数和至多 $C_0$，原始与剥离初始读数均受 $K$ 约束；简单类还保留 $1/4$ 的泊松尾界。不在热流前施加指数因子。记 $c=C_0y^2$、$d=\alpha y$，沿用前页的 $I_u,S_{c,d},\beta(c,d),b_*$。紧化中的零坐标与重根只用于极值，通过先收缩、再按所给漂移界选取足够小的泛型实扰动，可由严格满足全部预算的实际五次源逼近。
 
@@ -307,5 +307,207 @@ $$
 几何原因在于 $m=1$ 型的漂移切向梯度平方范数为 $3$，缺额 $\delta$ 的最低四次缺陷代价为 $\delta^2/3$；$m=2$ 型的一阶切向导数为零，其缺额为 $q+h^2$，主导代价为 $\delta$。将乘以 $c^2$ 的代价与 $c^3$ 的符号型收益平衡，便分别产生 $\delta\asymp\sqrt c$、$\delta\asymp c$，而不是同一个尺度。
 
 量纲形式的两个层为 $\alpha=\sqrt{C_0}-\lambda C_0y$、$\alpha=2\sqrt{C_0}-\lambda C_0^{3/2}y^2$；这是所给预算的一族，每次实验仍使用其固定原始预算。半径余项小于 $170C_0^{7/2}y^8$。固定 $C_0,\alpha$ 而令 $y\to0$ 时，$\kappa$ 不动，恢复前面的固定比值展开，并不穿过过渡层。
+
+### 交叉附近的下一阶竞争 {#sec-appm-quintic-refined-crossovers}
+
+主导系数平局时，切向方向的非对称性开始影响可保证的获取半径。简记 $S(c,\kappa)=S_{c,\kappa\sqrt c}(1)$，并定义
+
+$$
+\mathcal B_1(\lambda)=-\frac{\lambda^3}{9}-\frac{3\lambda}{8},\qquad
+\mathcal B_2(\lambda)=\frac{2\lambda^{3/2}}{\sqrt3}.
+$$
+
+对每个紧区间 $I=[\lambda_-,\lambda_+]\subset(0,\infty)$，存在 $c_I,C_I>0$，使所有 $\lambda\in I$、$0<c<c_I$ 同时满足
+
+$$
+\begin{aligned}
+S(c,1-\lambda\sqrt c)
+&=1+H_0+c^3\max\left\{\frac1{16},
+\frac18-\frac{\lambda^2}3+\sqrt c\,\mathcal B_1(\lambda)\right\}+R_1,\\
+S(c,2-\lambda c)
+&=1+H_0+c^3\max\left\{\frac18,
+\frac5{16}-\lambda+\sqrt c\,\mathcal B_2(\lambda)\right\}+R_2,\\
+|R_1|,|R_2|&\le C_Ic^4.
+\end{aligned}
+$$
+
+可缩小 $c_I$ 使两个漂移比均为正。这里的常数一致但未求出数值；本结果不替代前面的显式 $170c^{7/2}$ 半径界，也不替代原适用域上更精确的 $480c^4$ 界。
+
+**先证明代理极值耗尽范数预算。** 在单位球上，令 $a_2=(v_i^2)_{i=1}^4$。直接微分给出
+
+$$
+\begin{aligned}
+\nabla^2J_c(v)
+&=2c\,\mathrm{Id}-12c^2\operatorname{diag}(v_i^2)\\
+&\quad+c^3\left[30\operatorname{diag}(v_i^4)
++18a_2a_2^{\mathsf T}+12p_3\operatorname{diag}(v_i)\right]\\
+&\ge(2c-12c^2-12c^3)\,\mathrm{Id}>0.
+\end{aligned}
+$$
+
+这里 $|v_i|\le1$、$|p_3|\le1$，方括号内前两项半正定。若极大点有 $s<1$，取非零零和方向 $e$；充分短的弦 $v\pm te$ 仍在单位球中，且漂移和完全不变，所以两端均可行。严格凸性使中点值小于两端值的平均，与极大性矛盾。因此每个全局代理极大点都满足 $s=1$。这是 $J_c$ 的结论，不是对实际有理读数极大点的假设；二者仍只由已证的 $32c^4$ 误差联系。
+
+于是 $q=0$、$r=p_4-1/4\le2c$，且 $\|v-w\|_2\le2\sqrt{2c}$。故当 $c\to0$ 时，每个全局代理极大点均落在某个等绝对值符号顶点的任意小固定邻域内。反射与置换将全部情形归为 $m=\sum w_i=0,1,2$，没有遗漏其他符号型。
+
+**球面图与共同余项。** 在每个顶点附近用切向坐标
+
+$$
+\begin{aligned}
+v(z)&=\sqrt{1-\|z\|_2^2}\,w+z,&z\cdot w&=0,\\
+F_c(z)&=-p_4(v(z))+cG(v(z)),&J_c(v(z))&=c+c^2F_c(z),\\
+g_m(z)&=\sum_i v_i(z)=m\sqrt{1-\|z\|_2^2}+t_m\cdot z,
+&t_m&=(1,1,1,1)-mw.
+\end{aligned}
+$$
+
+在一个固定小切向球中，泰勒展开为
+
+$$
+\begin{aligned}
+p_4(v(z))&=\frac14+\|z\|_2^2
++2\sum_i\operatorname{sign}(w_i)z_i^3+O(\|z\|_2^4),\\
+G(w)&=\frac1{16}+\frac{m^2}{16},&
+\nabla_zG(0)&=\frac{3m}{8}t_m,\\
+\nabla_z^2F_0(0)&=-2\,\mathrm{Id}.
+\end{aligned}
+$$
+
+这些函数在图中解析。有限多个顶点、导数连续性及较小闭球的紧性，保证可统一选择图半径与充分小的 $c$，使 $\nabla^2F_c\le-\mathrm{Id}$，并使下文的所有泰勒余项在这些图中一致有界。这也说明所用局部非退化性来自直接计算。
+
+对 $m=0$，$\nabla F_c(0)=0$ 精确成立。两个漂移族中，该图在 $c$ 充分小时均无活跃漂移约束，严格凹性给出精确局部极值 $H_0+c^3/16$。在靠近阈值二的漂移族中，$m=1$ 图同样无活跃约束。其极大点满足 $\nabla F_c(z)=0$，由 $\nabla F_c(0)=O(c)$ 与负 Hessian 界得 $\|z\|_2=O(c)$，故该分支极值为 $H_0+c^3/8+O(c^4)$；顶点本身给出无误差的下界。此时 $m=0$ 分支低一个固定的 $c^3/16$，不能参与最大值竞争。
+
+**第一层的精确约束极大点。** 令 $\delta=\lambda\sqrt c$、$\kappa=1-\delta$。全局邻域结论排除 $m=2$。对 $w=(1,1,1,-1)/2$，取
+
+$$
+\begin{aligned}
+D&=\sqrt{\frac{4-\kappa^2}{3}},&
+A&=\frac{\kappa+D}{4},&B&=\frac{3D-\kappa}{4},\\
+v_\delta&=(A,A,A,-B),&3A^2+B^2&=1,&3A-B&=\kappa.
+\end{aligned}
+$$
+
+当 $c$ 充分小时 $A,B>0$，其图坐标满足 $z_\delta=-(\delta/3)t_1+O(\delta^2)$。不能仅凭对称性就宣称极大；还需验证乘子符号与充分条件。前三个坐标的置换固定此点及两个图函数，在切空间中的共同不动子空间是 $t_1$ 张成的一维直线。因此两个梯度共线，且 $\nabla g_1\ne0$，存在乘子
+
+$$
+\nabla F_c(z_\delta)=\tau\nabla g_1(z_\delta),\qquad
+\tau=\frac{2\delta}{3}+O(\delta^2+c)>0.
+$$
+
+由 $\lambda$ 在正紧区间内，最后的不等式一致成立。它来自 $\nabla F_0(z)=-2z+O(\|z\|_2^2)$、$\nabla F_c-\nabla F_0=O(c)$、$\nabla g_1=t_1+O(\|z\|_2)$。拉格朗日函数 $F_c-\tau g_1$ 在该点梯度为零；因 $\nabla^2g_1$ 有界且 $\tau\to0$，它在共同图球上的 Hessian 仍一致负定。沿图球内线段作带积分余项的泰勒展开，可得某个固定 $\eta_0>0$ 使
+
+$$
+F_c(z)\le F_c(z_\delta)+\tau(g_1(z)-\kappa)
+-\eta_0\|z-z_\delta\|_2^2.
+$$
+
+每个可行点满足 $g_1(z)\le\kappa$，故 $v_\delta$ 是该图唯一极大点。这里用的是包含图球的凸性，不是假定约束可行集凸。
+
+对上述精确向量展开得
+
+$$
+\begin{aligned}
+A&=\frac12-\frac\delta6-\frac{\delta^2}{18}
++\frac{\delta^3}{54}+O(\delta^4),\\
+B&=\frac12+\frac\delta2-\frac{\delta^2}{6}
++\frac{\delta^3}{18}+O(\delta^4),\\
+p_4(v_\delta)&=\frac14+\frac{\delta^2}{3}
++\frac{\delta^3}{9}+O(\delta^4),\\
+G(v_\delta)&=\frac18-\frac{3\delta}{8}+O(\delta^2).
+\end{aligned}
+$$
+
+代入 $J_c$ 就得到 $H_0+c^3(1/8-\lambda^2/3)+c^{7/2}\mathcal B_1(\lambda)+O_I(c^4)$。与精确平衡分支取最大值，再加已证 $32c^4$ 的实际读数误差，证明第一个比较式。解析余项对 $\lambda\in I$ 一致。
+
+**第二层由尖锐三次矩选择方向。** 令 $\delta=\lambda c$、$\kappa=2-\delta$。只剩 $m=1$ 分支与全正 $m=2$ 图竞争。对 $w=(1,1,1,1)/2$ 有 $t_2=0$，故漂移条件等价于
+
+$$
+g_2(z)=2\sqrt{1-\|z\|_2^2}\le2-\delta,
+\qquad \|z\|_2\ge\rho:=\sqrt{\delta-\delta^2/4}.
+$$
+
+同时 $\nabla F_c(0)=0$。负 Hessian 界给出每个单位切向量 $e$、每个正图半径 $r_0$ 上
+
+$$
+\frac{d}{dr_0}F_c(r_0e)
+=\int_0^{r_0}e^{\mathsf T}\nabla^2F_c(te)e\,dt<0.
+$$
+
+故该图极大点必须有 $\|z\|_2=\rho$，活跃漂移约束是推论。记 $a=1-\delta/2$，写 $v=aw+\rho e$，其中 $\sum e_i=0$、$\|e\|_2=1$。精确展开及 $G$ 的一阶切向导数为零给出
+
+$$
+\begin{aligned}
+p_4(v)-\frac14
+&=\rho^2+2a\rho^3p_3(e)
++\rho^4\left(p_4(e)-\frac54\right),\\
+G(v)&=\frac5{16}+O(\delta),\\
+J_c(v)&=H_0+c^3(5/16-\lambda)
+-2c^{7/2}\lambda^{3/2}p_3(e)+O_I(c^4).
+\end{aligned}
+$$
+
+余项对整个单位切向球面一致。尖锐的三次矩界可直接证明：每个这样的 $e$ 唯一写为
+
+$$
+e=\frac{(x+y+z,\ x-y-z,\ -x+y-z,\ -x-y+z)}2,
+\qquad x^2+y^2+z^2=1,\qquad p_3(e)=3xyz.
+$$
+
+对 $x^2,y^2,z^2$ 用算术几何均值不等式得 $|p_3(e)|\le1/\sqrt3$，且
+
+$$
+e_* =\frac{(-3,1,1,1)}{\sqrt{12}},\qquad
+p_3(e_*)=-\frac1{\sqrt3}
+$$
+
+达到下端。因此整个方向族有匹配的上、下界，所求修正为 $\mathcal B_2(\lambda)$。前面用于粗界的对称方向 $(1,1,-1,-1)/2$ 的三次矩为零，会漏掉这一正修正。当 $c$ 充分小时 $aw+\rho e_*$ 的坐标仍全正；它是紧化见证，物理逼近仍沿用严格预算的稠密性。与 $m=1$ 极值取最大值，再用 $32c^4$ 实际读数误差，即证第二个比较式。
+
+**更细的交叉窗口与精确半径。** 对每个有限 $M\ge0$，允许 $|\mu|\le M$，定义
+
+$$
+\begin{aligned}
+\kappa_1(c,\mu)&=1-\frac{\sqrt3}{4}\sqrt c-\mu c,&
+\mathcal P_1(\mu)&=\max\left\{0,-\frac{\sqrt3}{6}
+\left(\mu+\frac{19}{32}\right)\right\},\\
+\kappa_2(c,\mu)&=2-\frac3{16}c-\mu c^{3/2},&
+\mathcal P_2(\mu)&=\max\left\{0,\frac3{32}-\mu\right\}.
+\end{aligned}
+$$
+
+当 $c\downarrow0$ 时一致有
+
+$$
+\begin{aligned}
+S(c,\kappa_1)&=1+H_0+\frac{c^3}{16}
++c^{7/2}\mathcal P_1(\mu)+O_M(c^4),\\
+S(c,\kappa_2)&=1+H_0+\frac{c^3}{8}
++c^{7/2}\mathcal P_2(\mu)+O_M(c^4),\\
+\beta(c,\kappa_1\sqrt c)&=1-c+\frac34c^2-\frac{13}{16}c^3
+-c^{7/2}\mathcal P_1(\mu)+O_M(c^4),\\
+\beta(c,\kappa_2\sqrt c)&=1-c+\frac34c^2-\frac78c^3
+-c^{7/2}\mathcal P_2(\mu)+O_M(c^4).
+\end{aligned}
+$$
+
+这里 $O_M(c^4)$ 表示存在只依赖 $M$ 的有限常数与正截断，使整个所给区间内绝对误差受该常数乘 $c^4$ 控制，包括随 $c$ 变化的有界 $\mu$。为证前两式，分别在外层式中代入 $\lambda=\sqrt3/4+\mu\sqrt c$ 与 $\lambda=3/16+\mu\sqrt c$。直接计算
+
+$$
+-\frac{2(\sqrt3/4)}3\mu+\mathcal B_1(\sqrt3/4)
+=-\frac{\sqrt3}{6}\left(\mu+\frac{19}{32}\right),
+\qquad \mathcal B_2(3/16)=\frac3{32}.
+$$
+
+泰勒展开的系数误差为 $O_M(c)$，最大值函数对两输入的最大范数为 $1$-利普希茨，所以取最大值仍保留 $O_M(c^4)$ 的值误差，平局处也成立。最后 $\phi(S)=\sqrt{2/S-1}$ 在 $1$ 附近解析且 $\phi'(1)=-1$。若 $A_0$ 为 $1/16$ 或 $1/8$，则
+
+$$
+\begin{aligned}
+S&=1+c-c^2/4+A_0c^3+Pc^{7/2}+O_M(c^4)\\
+\Longrightarrow\quad
+\phi(S)&=1-c+3c^2/4-(3/4+A_0)c^3-Pc^{7/2}+O_M(c^4).
+\end{aligned}
+$$
+
+这证明两个半径式，新的分数阶项前没有另一个未知因子。
+
+精细渐近分支的平局值因此为 $\mu=-19/32$ 与 $\mu=3/32$；外层参数中的相应渐近平局为 $\lambda=\sqrt3/4-(19/32)\sqrt c$、$\lambda=3/16+(3/32)\sqrt c$。它们只比较到已算出的阶数，不声称有限 $c$ 的唯一精确切换点，也不分类平局处实际有理读数的优化源。$O(c^4)$ 的值余项尚不能判定下一层 $O(c)$ 的外层参数位移。与平局保持固定正 $\mu$ 距离时，充分小 $c$ 下精细分支差的符号已确定；在平局处，上述最大值公式仍然有效。
 
 所有饱和紧化见证仍经收缩与依赖所给正漂移界的泛型扰动回到精确五次、简单非零根的物理源。原来的端点三分法不变：$b<\beta$ 有正的一致噪声裕量，$b=\beta$ 可无噪声阈值分类却无正一致裕量，$b>\beta$ 有实际标量碰撞。统一过渡式不声称完整复读数相等，也不解决正时钟的尖锐半径、实际 $\Xi$ 单重性或 Hecke、Dedekind、Artin 的一般 GRH 问题。
