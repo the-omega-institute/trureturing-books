@@ -32,7 +32,7 @@ $$
 
 ::: {.proof #pf-ou-cauchy-corner-tail}
 
-Rotate the Laplace parameter by $\pi/4$ and split the positive time variable between the reciprocal weights $w^{-1/4}$ and $w^{1/4}$. Both factors have finite squared integrals. Integrating the longer-side factor over all of $(N,\infty)$ gives a Hilbert–Schmidt product bound controlled by the threshold $N$ and the shorter length $m$. The full proof is checked by the Lean kernel.
+Rotate the Laplace parameter by $\pi/4$ and split the positive time variable between the reciprocal weights $w^{-1/4}$ and $w^{1/4}$. Both factors have finite squared integrals. Integrating the longer-side factor over all of $(N,\infty)$ gives a Hilbert–Schmidt product bound determined by $a$, the threshold $N$, and the shorter length $m$. The full proof is checked by the Lean kernel.
 
 :::
 
@@ -118,7 +118,7 @@ w^{-1/2}e^{-\rho(a+N)w}\,dw
 =\sqrt\pi\,\sqrt{\frac{m}{a+N}},
 $$
 
-by the Gaussian integral and $2\rho^2=1$. The Bochner integral therefore converges in the trace class, including when $M=\infty$. Pair it with two bounded test functions of bounded support. The absolute value of the resulting integrand is bounded by the product of their absolute values times $e^{-\rho aw}$. This majorant is integrable, so Fubini's theorem gives the scalar kernel above. Density and square integrability of the kernel identify the operators. Taking $N=0$ proves trace class for the whole corner, and general $N$ gives the same bound for the tail.
+by the Gaussian integral and $2\rho^2=1$. The Bochner integral therefore converges in the trace class, including when $M=\infty$. Pair it with two bounded test functions of bounded support. The absolute value of the resulting integrand is bounded by the product of their absolute values times $e^{-\rho aw}$. This majorant is integrable, so Fubini's theorem gives the scalar kernel above. Density and square integrability of the kernel identify the operators. Taking $N=0$ proves trace class for the whole corner. The same bound for arbitrary measurable input tails is [@lem-ou-cauchy-corner-tail].
 
 ## Square Comparison and Compression
 
