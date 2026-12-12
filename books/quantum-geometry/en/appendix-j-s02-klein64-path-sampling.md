@@ -386,6 +386,28 @@ counting the empty word as one. By Cayley–Hamilton the simulator's conditional
 
 Put $P=p^2$ and $Q=p^2+(1-p)^2$. Expansion in principal minors gives $\deg c_l\le n(L-l)$. Thus $Q^LH_p(P/Q)$ has degree at most $(n+2)L$ and reduces modulo $Q$ to $P^L$. Since $P$ and $Q$ are coprime, this polynomial is nonzero. Outside its finitely many roots, the distinct window limits make the path laws mutually singular. At a root this test is inconclusive. The bound assumes a time-homogeneous device and a hard cap per actual output. Finite automata that may keep tossing coins until they halt can simulate rational-function coins under a different input budget. [Mossel and Peres, *New coins from old*](https://arxiv.org/abs/math/0304143)
 
+### A Robin divisibility sieve for a recorded window {#klein64-robin-record-window}
+
+An ordered address record allows a search for strictly negative margins within a measured window. Read the same blueprint over $W\ge1$ consecutive complete-frame depths under the three initial cyclic labelings. Each reader starts at the sentinel $1$ and updates $q\gets64q+g$ with its own arithmetic gate $g\in\{0,\ldots,63\}$. Write $C=e^\gamma$, $D(n)=\sigma(n)/n$, and $R(n)=C\ln\ln n-D(n)$ for the Robin margin of a legal integer $n>5040$.
+
+First find a divisibility condition required for a nonpositive margin. Suppose $y=\ln\ln n\ge31$ and some prime $p$ satisfies $p^{e+1}\le106y^3$, where $e=v_p(n)$. Multiplying by $p^{12}$ changes just one local divisor factor, giving
+$$
+\frac{D(p^{12}n)}{D(n)}
+=1+\frac{1-p^{-12}}{p^{e+1}-1}>1+\frac{d}{y^3},
+\qquad d=\frac{4095}{4096\cdot106}.
+$$
+Set $y'=\ln\ln(p^{12}n)$. Since $\ln(1+u)\le u$, we have $y'-y\le12e^{-y}\ln(106y^3)$. Axler's Theorem 2 gives $D(p^{12}n)/C<y'+0.0094243/(y')^2$, so
+$$
+\frac{y^2 R(n)}C >
+\frac{d-0.0094243-12y^2e^{-y}\ln(106y^3)}{1+d/y^3}
+>\frac{1}{200000}.
+$$
+For the last inequality, $y^2e^{-y}\ln(106y^3)$ decreases on $y\ge31$, and twelve times its value at $31$ is less than $12\cdot31^2\cdot16/10^{13}$. For legal integers with $y<31$, Theorem 5 of Morrill and Platt directly gives $R(n)>0$. Thus if $R(n)\le0$, every prime power at most $Q=106\cdot31^3=3157846$ divides $n$. [Axler, Theorem 2](https://doi.org/10.1007/s11139-022-00683-0) · [Morrill and Platt, Theorem 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
+
+Let $M$ be the odd part of $\operatorname{lcm}(1,\ldots,Q)$. Use the sieve of Eratosthenes to list the odd primes up to $Q$. For each prime $p$, start at $p$ and multiply by $p$ until the next multiplication would exceed $Q$. The integer product of the $227380$ resulting maximal powers has bit length $4555847$, giving $64^{759307}<M<64^{759308}$. Zero extensions multiply by powers of $64$, so retain only frames with $M\mid q$. For two such frames $h$ steps apart, the base-$64$ value $z$ of the intervening gates satisfies $0\le z<64^h$ and $M\mid z$. If $z=0$, the two addresses lie in one run of zeros. If $z>0$, then $z\ge M$ forces $h\ge759308$. Each labeling therefore contributes at most $\lceil W/759308\rceil$ retained runs.
+
+Let $b$ be the first address of a run inside the window, with observed addresses $b,64b,\ldots,64^s b$. Since $M\mid b$, we have $b>5040$. Use the integer comparison in §22.4. Put $u_j=\lfloor\log_2 b\rfloor+6j$ and take the first index $k$ with $63\sigma(\operatorname{odd} b)/(b64^{j+1})\le18/u_j$, where $\operatorname{odd} b$ is the largest odd divisor of $b$. The margin decreases strictly up to $k$ and increases strictly from $k+1$ onward. For the whole ray use $k,k+1$. For the observed endpoints use $\min(k,s),\min(k+1,s)$ and remove duplicates. Each list contains at most $6\lceil W/759308\rceil$ integers. A negative rational upper bound certifies a witness. If the true minimum is zero, the candidate list still terminates while sign refinement may continue. [Adjacent minima in §22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4)
+
 ### Giving the instrument a public clock
 
 The measurement can even change with the step number. A public clock supplies that number. All choices based on earlier readings must use the device's $D$-dimensional memory. Take $D=1$ first. The probability at each step is a polynomial of degree at most $n$. Its coefficients converge along a subsequence of steps, giving a polynomial limit that agrees with the ideal frequency $P/Q$ at only finitely many $p$. For larger memories, observe whether several initial outputs in a window are all $A$.
