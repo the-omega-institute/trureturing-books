@@ -246,6 +246,89 @@ $$
 
 :::
 
+前一条亏量估计要求 $r\le\ell/960$。两边一起变短时，正方形 $r=s\le1$ 始终有 $r/\ell=1$。要控制这类角块的亏量，可以把核的两个变量同时分离，使余项保留一个短边因子 $r$，从而与 $r(r+s)$ 量级的亏量比较。 [@lem-ou-cauchy-thin-deficit]
+
+::: {.lemma #lem-ou-cauchy-thin-joint lean="D5/S3/Analytic/Fourier/CauchyCornerThinJoint.cauchy_corner_thin_joint" title="两边均短的 Cauchy 角块联合估计"}
+
+取正则化参数 $a=1$。设实数 $r,s$ 满足 $0<r\le s$ 和 $\delta=r+s\le1/2$。记 $E_0=\sqrt{r\arctan s}$。在全线的复 Lebesgue 空间 $L^2(\mathbb R)$ 上，取零延拓核
+
+$$
+K(u,v)=\mathbf 1_{(0,r)}(u)\,\mathbf 1_{(0,s)}(v)\,\frac{1}{1-i(u+v)}.
+$$
+
+该核在 $\mathbb R^2$ 上平方可积，记其见证为 $h_K$。由 $K$ 和 $h_K$ 给出的积分算子 $T$ 具有迹类见证 $h_T$。记 $n=\|T\|_1$ 为 $T$ 的全迹范数，则下列三个界同时成立。
+
+$$
+\begin{aligned}
+\left|\frac{n}{E_0}-\left(1-\frac{r\delta}{6}\right)\right|&\le 2\delta^4,\\
+\left|\frac{n}{E_0}-\left(1-\frac{r\delta}{6}\right)\right|&\le 7r\delta^3,\\
+\left|\frac{n}{\sqrt{rs}}-\left(1-\frac{r^2+rs+s^2}{6}\right)\right|&\le 3\delta^4.
+\end{aligned}
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-joint}
+
+首项估计给出核的平方可积性、$T$ 的迹类性质，以及在当前条件下的 $\|T\|_1\le 2E_0$。 [@lem-ou-cauchy-thin-leading]
+
+令 $q(x)=(1-ix)^{-1}$、$g(x)=xq(x)^2$，并记 $\kappa=uvq(u)q(v)$。将 $(1-iu)(1-iv)$ 与 $1-i(u+v)$ 比较，在矩形上得到 $(1+\kappa)K=q(u)q(v)$。写成 $K=q(u)q(v)-\kappa K$，再对右端的 $K$ 应用一次此式，得
+
+$$
+K(u,v)=q(u)q(v)-g(u)g(v)+\kappa^2 K(u,v).
+$$
+
+各项均在矩形外取零。记前两项给出的秩至多为二的算子为 $F$。余项为 $M_{(u q(u))^2}T M_{(v q(v))^2}$，其中 $M_f$ 表示乘以 $f$ 的算子，两个乘子在各自区间外取零。由 $|q|\le1$，这两个乘法算子的算子范数分别至多为 $r^2$ 和 $s^2$。迹范数的理想不等式给出 $\|T-F\|_1\le r^2s^2\|T\|_1$。因此由反三角不等式，两个迹范数除以 $E_0$ 后相差至多 $2r^2s^2$。
+
+沿用首个相对修正中的两行 Gram 恒等式，在输出侧将 $q,g$ 正交归一化。对长度为 $t$ 的一侧，令 $A_t=\arctan t$。代换 $x=\tan y$，得 $q,g$ 的平方范数分别为 $A_t$、$B_t=(A_t-\sin A_t\cos A_t)/2$，内积 $\langle q,g\rangle=M_t+iB_t$，其中 $M_t=\sin^2 A_t/2$。这一对函数的 Gram 行列式为 $\Delta_t=(A_t^2-\sin^2 A_t)/4$。记两行的 Gram 矩阵为 $G$。 [@lem-ou-cauchy-thin-correction]
+
+$$
+\|F\|_1^2=\operatorname{Tr}G+2\sqrt{\det G}
+=A_r A_s-2M_r M_s+3B_r B_s+2\sqrt{\Delta_r\Delta_s}.
+$$
+
+除以 $E_0^2$ 后，二次项分别为反正切因子给出的 $-r^2/3$、实部交叉矩给出的 $-rs/2$ 及行列式根式给出的 $rs/6$，合为 $-r\delta/3$。记 $H=1-r\delta/6$。矩的估计将 $(\|F\|_1/E_0)^2$ 与 $H^2$ 之差的绝对值分别控制在 $3\delta^4/2$ 和 $6r\delta^3$ 以内。除以 $\|F\|_1/E_0+H\ge23/24$，再计入 $2r^2s^2$，用 $rs\le\delta^2/4$ 和 $s\le\delta$ 得到前两个界。
+
+换用 $\sqrt{rs}$ 作分母时，原比值乘上 $\sqrt{\arctan s/s}$。这个因子介于 $0$ 与 $1$ 之间，与 $1-s^2/6$ 相差至多 $s^4/5$。用 $(1-s^2/6)H$ 作近似时，二次修正再添 $-s^2/6$，交叉项为 $r\delta s^2/36$。因此总误差至多为 $2\delta^4+s^4/5+r\delta s^2/36\le3\delta^4$。完整证明由 Lean 内核检查。
+
+:::
+
+::: {.lemma #lem-ou-cauchy-thin-uniform-deficit lean="D5/S3/Analytic/Fourier/CauchyCornerThinJoint.cauchy_corner_thin_uniform_deficit" title="Cauchy 角块短边情形的一致相对迹范数亏量"}
+
+取正则化参数 $a=1$，设实数 $r,\theta,\ell$ 满足 $0<r\le1/19200$。有限长边取 $J=(0,s)$，其中 $s$ 为满足 $r\le s$ 的实数，并令 $\theta=\arctan s$、$\ell=\min(s,1)$。半直线长边取 $J=(0,\infty)$，并令 $\theta=\pi/2$、$\ell=1$。在全线的复 Lebesgue 空间 $L^2(\mathbb R)$ 上，取零延拓核
+
+$$
+K(u,v)=\mathbf 1_{(0,r)}(u)\,\mathbf 1_J(v)\,\frac{1}{1-i(u+v)}.
+$$
+
+该核在 $\mathbb R^2$ 上平方可积，记其见证为 $h_K$。由 $K$ 和 $h_K$ 给出的积分算子 $T$ 具有迹类见证 $h_T$，且其全迹范数满足
+
+$$
+\frac{r\ell}{240}
+\le 1-\frac{\|T\|_1}{\sqrt{r\theta}}
+\le \frac{r\ell}{2}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-uniform-deficit}
+
+若有限长边满足 $s\le1/20$，则 $\delta=r+s\le1/10$。联合估计给出两个见证。此时 $E_0=\sqrt{r\theta}$，令 $d=1-\|T\|_1/E_0$。由第二个界及 $7r\delta^3\le r\delta/12$，得到
+
+$$
+\frac{r\delta}{12}\le d\le\frac{r\delta}{4}.
+$$
+
+再用 $s\le\delta\le2s$ 和 $\ell=s$，即得 $r\ell/240\le d\le r\ell/2$。 [@lem-ou-cauchy-thin-joint]
+
+若有限长边满足 $s>1/20$，则 $\ell=\min(s,1)\ge1/20$，故 $r\le1/19200\le\ell/960$。半直线情形取 $\ell=1$，也满足 $r\le\ell/960$。在这两种情形下，前一条要求 $r\le\ell/960$ 的亏量估计直接给出两个见证和所需的区间界。 [@lem-ou-cauchy-thin-deficit]
+
+完整证明由 Lean 内核检查。
+
+:::
+
+对每个允许的长边，后一条引理给出同一个短边上限 $1/19200$。给定 $\ell$ 时，分离条件可允许较大的 $r$，例如 $\ell=1$ 时可取到 $1/960$。两条新引理均在 $a=1$ 的坐标中陈述。一般尺度和两边互换由下文书面证明中的“伸缩与转置”处理。 [@thm-ou-cauchy-unequal-corner]
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
