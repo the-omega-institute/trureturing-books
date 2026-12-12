@@ -463,3 +463,94 @@ $$
 u_0\ge6g+\frac{15gv^2}{p^{3/2}\sqrt{1-p}}.
 $$
 At the proposed scale the right side tends to $15/C^{3/2}<1$. All random choices precede the selection of histories.
+
+## Sharp order for the full signed native group {#ou-native-sharp-slot-order}
+
+Use one draw for all six-slot pairs and independent pure records as in the [two-slot construction](#ou-native-slot-advantage). Require exact real overlaps $c_{|S|-|T|}(1-2p)^{|S\triangle T|}$, $c_j=\mathbb E\cos(j\theta)$, with $w_6=-g$ and $g\asymp D^2/\ell^2$ at a regular switch with fixed nonzero count offset on the obstructed side. The upper bound uses the nonnegative shifted weights $u_k$ with $u_0\to1$ established there.
+
+Under the preceding independent-record assumptions the least $p$ is $\Theta(g^{2/3})$, so the least single-slot trace distance is $\Theta(g^{1/3})$. The two noncommuting slots supply the upper bound. For the converse set $b=D\ell$, so $1-c_j=O(b)$ and $b=o(g^{1/3})$.
+
+### Three carrier subspaces
+
+Fix the six endpoints $A_i$ in a draw. Write $x_S(v)$ for the output on real carrier $v$, applying later positions on the left. Real overlaps permit splitting a mixed preparation into pure states and each complex vector into its real and imaginary parts with squared-norm weights. Write $d_i=x_i-x_\varnothing$ and $y_{ij}=x_{ij}-x_i-x_j+x_\varnothing$. Mixed differences of higher order use the alternating subset sum with positive top term.
+
+Define $K$ by equality of all outputs of equal count, $J$ by equality of mixed differences at empty of each fixed order at least two, and $H$ by vanishing of every rectangle $x_{Uij}-x_{Uil}-x_{Ukj}+x_{Ukl}$ on distinct positions outside $U$. Subset inversion gives $K\subseteq J\subseteq H$. For any exact mixture the respective expected squared carrier distances are
+$$
+O(p),\qquad O(pb+p^2),\qquad O(p^2).
+$$
+
+Indeed the sum of squares of each family of tests controls squared distance to its kernel by a uniform spectral gap over the finite alphabet. The target Gram matrix evaluates these tests using $e^{i\theta|S|}\prod_{i\in S}\sigma_i$ with $\mathbb E\cos(j\theta)=c_j$ and independent signs of mean $1-2p$ independent of the phase. Without flips the first two tests vanish. With one flip each mixed product of order at least two has an unflipped factor with expected squared modulus $2(1-c_1)$. Two or more flips cost $O(p^2)$. A rectangle factors into two sign differences up to a unit factor, giving expected square $4(1-(1-2p)^2)^2$.
+
+For $v\in J$ let $B=A_6$, $w=y_{12}$ and $W$ be the cyclic space of $w$ under $B$. Using slot six last, each order $r\ge2$ gives $(B-I)^{r-2}w$. Since $w=(B-I)d_i$ for $i\le5$, $W$ is orthogonal to the fixed space. Choose $u\in W$ with $(B-I)^2u=w$. Set $f=v-u$, $e_i=d_i-(B-I)u$. Subset inversion gives
+$$
+x_S=B^{|S|}u+f+\sum_{i\in S}e_i.
+$$
+
+The first five increments are fixed by $B$. Averaging squared norms for size $n$ among the first five positions makes $\langle B^nu,f\rangle$ quadratic or lower in $n=0,\dots,5$ by single and pair inclusion probabilities. If $B$ has fixed vectors, $\dim W\le2$ by even fixed multiplicity in $SO(4)$. Third differences show $f$ orthogonal to $B^k(B-I)^3u$ for $k=0,1,2$, spanning $W$. Otherwise the first five increments vanish and first differences of the constant sequence suffice. Thus $f\perp W$, as are all increments including $e_6=(B-I)f$. Subtracting singleton norm identities from pair identities makes the increments mutually orthogonal.
+
+### A measured quadratic form
+
+With background the first $r$ positions of $3,4,5,6$, let $Y_r,G_{ir},H_r$ denote second differences on pairs $(1,2),(i,3+r),(3+r,4+r)$ respectively, for $i=1,2$. Use real inner products and define
+$$
+72M=-36\langle d_1,d_2\rangle+18\langle d_2,d_3\rangle+
+\sum_{F,k}a_{Fk}\langle F_{\max(-k,0)},H_{\max(k,0)}\rangle .
+$$
+
+For each row the indices $k$ are consecutive and end at two.
+$$
+\begin{array}{c|rrrrrrr}
+F\backslash k&-4&-3&-2&-1&0&1&2\\
+Y&6&3&-3&-3&9&15&9\\
+G_1&&15&39&53&51&15&1\\
+G_2&&-6&-9&0&21&18&9\\
+H&&&&&-54&-62&-22
+\end{array}
+$$
+
+Write $M=\sum m_{ST}\langle x_S,x_T\rangle$ with symmetric coefficients. Put $P=\sum m_{ST}z^{|T|-|S|}$. For $E=\{1\},\{2\},\{1,2\}$ respectively define $U,X,Y$ by $2\sum_{S\cap\{1,2\}=E,T}m_{ST}z^{|T|-|S|+|E|}$. Direct expansion gives $\sum m_{ST}|S\triangle T|=0$ and
+$$
+12P=1+\sum_{k=1}^5(-1)^k(z^k+z^{-k})+(z^6+z^{-6})/2.
+$$
+
+Reducing the expanded polynomials after clearing negative powers gives $(U,X,Y)=(0,0,0)$ at one and primitive third roots, and $(7z/36,0,-z^2/12)$ at primitive twelfth roots. At primitive fourth and sixth roots $U+Y/z$ equals $z/9$ and $5z/9$ respectively. On $J$ the second differences remove the affine terms and the singleton products use distinct positions. Thus $M(v)=\langle u,P(B)u\rangle$ is the squared norm of the projection onto the negative-one eigenspace.
+
+In particular $M(v)=\|\operatorname{proj}_{\ker(B+I)}u\|^2$. For histories $R_S$ and test outputs $Z_T=x_T(\zeta)$ the cross term is $2\sum m_{ST}\langle R_S,Z_T\rangle$. Taking $R_S=B^{|S|}u$ only requires the late actions to agree on the cyclic space of $u$. The first two test actions need not preserve it.
+
+### Cancellation on the null spaces
+
+First let $v\in K$ with $M(v)=0$. Its outputs are $B^{|S|}v$ by using the last slot, and $v$ has no negative-one component. Each $A_j$ agrees with $B$ on $B^kv$ for $k<j$. Thus slots three through six act as $B$ on the cyclic space, since agreement on three independent vectors suffices in $SO(4)$. For any test vector $\zeta$, the derivative of the repeated action is zero. Moving the late powers across the inner product leaves only
+$$
+\langle U(B)v,(A_1-B)\zeta\rangle+
+\langle X(B)v,(A_2-B)\zeta\rangle+
+\langle Y(B)v,(A_2A_1-B^2)\zeta\rangle .
+$$
+
+The Hurwitz angles $0,\pi/3,\pi/2,2\pi/3,\pi$ give equal rotation cosines for a central factor and otherwise pairs $\{1,-1/2\},\{-1,1/2\},\{-1,1\},\{\sqrt3/2,-\sqrt3/2\}$ by sums and differences. On fixed and order-three components all coefficients vanish. For primitive twelfth roots the first and third vectors are proportional to $Bv,B^2v$ and the transposed deviations kill them by orthogonality. For order four or six $A_2$ agrees with $B$ on the cyclic plane, so the first and third coefficients combine as $U+Y/z$, again giving a multiple of $Bv$. Thus the polarized form pairs this null vector to zero against every carrier.
+
+Now let $v\in J\setminus K$ with $M(v)=0$ and $\zeta\in H$. If $W\ne0$, some increment is nonzero, so $W$ has dimension at most three. With neither fixed nor negative-one spectrum it is a rotation plane. Every late endpoint sends $w$ to $Bw$ by third differences, and sends $d+e_i$ to $Bd+e_i$ for $i=1,2$ by second differences, where $d=(B-I)u$. If either increment vanishes, $d,w$ span the plane. Otherwise $d+e_1,d+e_2,w$ are independent. Thus the late endpoints act as $B$ on $W$ and as rotations on its orthogonal plane. They send $f$ to $f+e_j$ and fix earlier increments by the history formula. At most one late increment is nonzero, since fixing a nonzero increment forces a plane rotation to be identity. Some late endpoint therefore fixes nonzero $f$, forcing order three on $W$ by the angle list. The preceding derivative formula for the rotating part now vanishes.
+
+Here $f\ne0$ follows from $\|f+e_i\|^2=\|f\|^2$ at a nonzero increment.
+
+Write $Z_S=x_S(\zeta)$. The scalar $\langle B^{|S|}u,Z_S\rangle$ is affine in the inclusion bits. Indeed with $\Pi$ the projection onto $W$ and $n=|S|$,
+$$
+\Pi Z_S=B^n\Pi\zeta+B^{n-1}\sum_{i\in S\cap\{1,2\}}\Pi(A_i-B)\zeta .
+$$
+
+For the two early slots together use $Z_{12}=Z_{13}+Z_{24}-Z_{34}$, then apply the late rotations. The scalar assertion is trivial for $W=0$. Thus $\langle f+\sum_{i\in S}e_i,Z_S\rangle$ is also affine by orthogonality of the history maps. The affine vector part contributes only through singleton products. Taking mixed differences of this scalar for $(i,j)=(1,2),(2,3)$ gives
+$$
+\langle e_i,d_j(\zeta)\rangle+\langle e_j,d_i(\zeta)\rangle
+=-\langle f+e_i+e_j,y_{ij}(\zeta)\rangle .
+$$
+
+For $W\ne0$ choose $k<l$ among positions four through six with zero increments. Both endpoints fix $f,e_i,e_j$. In $y_{ij}=y_{ik}+y_{jl}-y_{kl}$ every term on the right ends with a difference operator whose transpose kills their sum.
+
+For $W=0$ each endpoint fixes all earlier increments, so the same rectangle with positions four and five handles $e_i+e_j$. At most three increments are nonzero since fixing three independent vectors forces identity. The rectangle identities imply $\langle f,y_{ij}(\zeta)\rangle=s_i+s_j$ for some scalars, since the difference on changing one index is independent of the other. Choose three zero positions $a<b'<c$. For each such position the endpoint fixes $f$, so every pair ending there has sum zero. Hence all indices below $c$ have value $-s_c$, and the pair $a,b'$ forces that value to vanish. This covers both required pairs.
+
+### The lower bound
+
+Write $v=j+s+r$ in $J,H\cap J^\perp,H^\perp$ and $t=j-\operatorname{proj}_K j$. The null cancellation on $J$ against $H$ and the finite positive gap give $|M(j,s)|\le C\sqrt{M(j)}\|s\|$ in polarized notation. The positive part of the projection onto $K$ has norm at most $C(\sqrt{M(j)}+\|t\|)$ by the seminorm triangle inequality on $J$. Its null part pairs to zero against every carrier. Hence $|M(j,r)|\le C(\sqrt{M(j)}+\|t\|)\|r\|$. Completing squares gives
+$$
+M(v)\ge-C(\|s\|^2+\|r\|^2+\|t\|\|r\|).
+$$
+
+Taking expectations and applying Cauchy–Schwarz bounds the score below by $-O(pb+p^2+p^{3/2})$. The target score is $-g+O(pb+p^2)$ by the Laurent identity and vanishing attenuation coefficient. Thus $g=O(pb+p^{3/2})$. For $p\le g^{2/3}$ the first term is $o(g)$, giving the required lower bound. Larger values already suffice.
