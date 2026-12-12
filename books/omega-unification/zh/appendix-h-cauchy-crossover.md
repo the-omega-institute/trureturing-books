@@ -102,12 +102,14 @@ $$
 :::
 
 ::: {.proof #pf-ou-cauchy-slab-gram}
-权重界蕴含 $\epsilon\ge0$，并保证 $j$ 为正。位移误差界给出 $\varphi$ 的 Lipschitz 常数 $1+\epsilon$。分子的变化与两分母倒数之差分别由 $\epsilon|K(x,y)|/(1-\epsilon)$ 控制。对核的模平方界积分，即得 Hilbert–Schmidt 估计。利用恒等式 $V^*V-U^*U=V^*(V-U)+(V-U)^*U$ 和 Hilbert–Schmidt 算子的乘积不等式，即得迹类性质与迹范数界。完整证明已由 Lean 内核验证。
+权重界蕴含 $\epsilon\ge0$，并保证 $j$ 为正。位移误差界给出 $\varphi$ 的 Lipschitz 常数 $1+\epsilon$。分子的变化与两分母倒数之差分别由 $\epsilon|K(x,y)|/(1-\epsilon)$ 控制。对核的模平方界积分，即得 Hilbert–Schmidt 估计。利用恒等式 $V^*V-U^*U=V^*(V-U)+(V-U)^*U$ 和 Hilbert–Schmidt 算子的乘积不等式，即得迹类性质与迹范数界。完整证明由 Lean 内核检查。
 :::
 
 ## 交叉极限与端点判据 {#sec-ou-cauchy-crossover-theorem}
 
-::: {.theorem #thm-ou-order-two-cauchy-crossover title="二阶 Cauchy 对照的有限乘积交叉极限" status="written-proof" proof="pf-ou-order-two-cauchy-crossover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9998, comment 7633126011, Model and theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1989"}
+有限窗中如何使用这一极限，可见[二阶 Cauchy 对照的有限窗误差](appendix-h-cauchy-finite-window.md)。该节给出实际乘积 $x=A\ell$ 的一致误差界。局部系数还满足[严格递减定理](appendix-h-cauchy-finite-window.md#thm-ou-cauchy-cell-strict-decrease)，在每个正格宽紧区间上的下降量都有统一的正线性下界。
+
+::: {.theorem #thm-ou-order-two-cauchy-crossover title="二阶 Cauchy 对照的有限乘积交叉极限" status="written-proof" proof="pf-ou-order-two-cauchy-crossover" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Crossover Limit and Endpoint Criteria and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1989"}
 
 在上述先移除截断的模型中，令 $x=A\ell$。当 $H\ge6$、$0<\ell\le1$ 时，下列估计的常数对两种取整方式均为绝对常数。
 
@@ -437,6 +439,8 @@ $$
 
 ## 小乘积端点的展开 {#sec-ou-cauchy-small-product-expansion}
 
+[高阶展开](appendix-h-cauchy-finite-window.md#thm-ou-cauchy-small-product-cubic)给出小乘积亏差的后两项。
+
 沿用[精确模型与 Bloch 纤维](#sec-ou-cauchy-crossover-model)中的先移除截断、全权重单载波 Cauchy 模型。在固定 $A$ 和窗口中心时，先移除 Gaussian 截断，再移除载波。所得精确协方差在 $(-A,A)$ 上相对于测度 $dy'/(2A)$ 的核为 $(1-i(y-y')/2)^{-1}$。所有对数均为自然对数，复 Hilbert 空间的内积对第二个变量线性。全迹范数为 $\|Z\|_1=\operatorname{Tr}|Z|$，半迹范数为 $\tfrac12\|Z\|_1$。
 
 令 $v=y/A$、$I=(-1,1)$、$a=2/A$，并记 $P=P_I$ 为乘以 $I$ 的示性函数的投影。全线卷积算子 $K_A$ 的核为 $k_A(z)=[2\pi(a-iz)]^{-1}$，在正变换相位为 $e^{-i\xi v}$ 的酉 Fourier 约定下，其乘子为 $\mathbf1_{\xi>0}e^{-a\xi}$。变换到 $L^2(I,dv)$ 后，协方差是 $B=PK_AP$ 的正标量倍数。参考态与二阶对照采用同一归一化
@@ -482,7 +486,7 @@ $$
 
 其中 $Q(0)=2$、$Q(\infty)=0$。两种取整方式可沿序列任意交替。
 
-::: {.theorem #thm-ou-cauchy-small-product-expansion title="二阶 Cauchy 对照的小乘积端点展开" status="written-proof" proof="pf-ou-cauchy-small-product-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #10016, comment 7635787674, Model and theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1992"}
+::: {.theorem #thm-ou-cauchy-small-product-expansion title="二阶 Cauchy 对照的小乘积端点展开" status="written-proof" proof="pf-ou-cauchy-small-product-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Small-Product Endpoint Expansion and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1992"}
 
 在上述归一化下，单格亏量满足
 
@@ -679,7 +683,7 @@ $$
 \frac AH\Delta_D\longrightarrow\Phi(c).
 $$
 
-::: {.theorem #thm-ou-cauchy-large-product-asymptotic title="二阶 Cauchy 对照的大乘积端点展开" status="written-proof" proof="pf-ou-cauchy-large-product-asymptotic" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #10021, comment 7636506477, Model and theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1993"}
+::: {.theorem #thm-ou-cauchy-large-product-asymptotic title="二阶 Cauchy 对照的大乘积端点展开" status="written-proof" proof="pf-ou-cauchy-large-product-asymptotic" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Large-Product Endpoint Expansion and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1993"}
 
 对每个 $b\ge1$，下式成立，其中 $C=\pi+6+8\sqrt2$。
 
@@ -709,7 +713,7 @@ $$
 :::
 
 ::: {.proof #pf-ou-cauchy-large-product-asymptotic}
-证明由 loning 给出。见[原证明](https://github.com/the-omega-institute/trureturing-books/issues/10021#issuecomment-7636506477)。
+证明由 loning 给出。
 
 ### Bloch 符号的 Fourier 系数 {#sec-ou-cauchy-large-product-fourier}
 
