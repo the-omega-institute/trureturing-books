@@ -36,6 +36,99 @@ Rotate the Laplace parameter by $\pi/4$ and split the positive time variable bet
 
 :::
 
+The tail estimate controls the error from the part of the longer side beyond the square. On the square itself, use the shifted Carleman operator for comparison. For real $a>0$ and $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
+
+$$
+K_S(u,v)=\frac{1}{a-i(u+v)},\qquad K_{B_a}(u,v)=\frac{1}{a+u+v}.
+$$
+
+Both kernels are zero outside the open square.
+
+::: {.lemma #lem-ou-cauchy-carleman-square-trace lean="D5/S3/Analytic/Fourier/CauchyCornerSquare.carleman_square_trace" title="Trace norm of the shifted Carleman square"}
+
+Suppose $a>0$ and $m\ge0$. The kernel of $B_a$ is square integrable on $\mathbb R^2$, the operator $B_a$ is positive and trace class, and
+
+$$
+\|B_a\|_1=\frac12\log(1+2m/a).
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-carleman-square-trace}
+
+Take the Laplace feature $e^{-(a/2+u)w}$ for $w>0$ and $0<u<m$, and zero elsewhere. The associated Hilbert–Schmidt operator $A$ gives the Gram factorization $B_a=A^*A$. The integral of the squared modulus of the feature equals $\operatorname{Tr}B_a=\|B_a\|_1$. Integrating in $w$ first gives $\int_0^m(a+2u)^{-1}\,du$. The full proof is checked by the Lean kernel.
+
+:::
+
+::: {.lemma #lem-ou-cauchy-square-comparison lean="D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison" title="Trace-norm comparison for the Cauchy square"}
+
+Suppose $a>0$ and $m\ge0$. The kernels of $S$ and $B_a$ are both square integrable on $\mathbb R^2$. Both $S$ and $S-iB_a$ are trace class, and the following bounds hold simultaneously.
+
+$$
+\|S-iB_a\|_1\le\sqrt2,\qquad
+\left|\|S\|_1-\frac12\log(1+2m/a)\right|\le\sqrt2.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-square-comparison}
+
+The rotated Laplace representations of $S$ and $iB_a$ share the spatial exponential factors. Splitting the coefficient difference into two weights of equal modulus gives a product of two Hilbert–Schmidt operators. The coefficient estimate and the spatial integral bound the trace norm of the product by $\sqrt2$. The reverse triangle inequality and the Carleman trace-norm formula give the logarithmic estimate. The full proof is checked by the Lean kernel.
+
+:::
+
+Fix real $a>0$ and $m\ge0$. On the complex Lebesgue space $L^2(\mathbb R)$, write $T_J$ for the integral operator with the zero-extended kernel
+
+$$
+\mathbf 1_{(0,m)}(u)\,\mathbf 1_J(v)\,\frac1{a-i(u+v)}.
+$$
+
+::: {.lemma #lem-ou-cauchy-rectangle-comparison lean="D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_rectangle_comparison" title="Signed trace-norm comparison for a Cauchy rectangle"}
+
+Suppose $a>0$ and $m\ge0$, and let $J$ be a measurable set with $(0,m)\subseteq J\subseteq(0,\infty)$. The kernel of $T_J$ is square integrable on $\mathbb R^2$, the operator $T_J$ is trace class, and
+
+$$
+-\sqrt2
+\le \|T_J\|_1-\frac12\log(1+2m/a)
+\le \sqrt2+\sqrt\pi\sqrt{\frac{m}{a+m}}.
+$$
+
+Taking $J=(0,M)$ with $m\le M<\infty$ gives the comparison for the zero-extended $C_{a,m,M}$. Taking $J=(0,\infty)$ gives the half-line case.
+
+:::
+
+::: {.proof #pf-ou-cauchy-rectangle-comparison}
+
+The tail estimate at threshold $0$ gives square integrability of the kernel and trace class for $T_J$. Let $P$ be the orthogonal projection given by multiplication by the indicator of $(0,m)$. Since $(0,m)\subseteq J$, right compression gives $T_JP=S$. The ideal inequality for the trace norm and $\|P\|\le1$ give $\|S\|_1\le\|T_J\|_1$.
+
+The inclusions give $J\cap(-\infty,m)=(0,m)$. Splitting the kernel in the input variable away from the null slice $v=m$ gives the operator equality $T_J=S+T_{J\cap(m,\infty)}$. The triangle inequality bounds the trace norm from above, with the tail term controlled by the tail estimate at threshold $m$. Splitting the absolute-value bound of the square comparison into its two one-sided bounds and applying the compression and tail estimates gives the signed bounds. The full proof is checked by the Lean kernel.
+
+:::
+
+::: {.lemma #lem-ou-cauchy-half-line-convergence lean="D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_half_line_convergence" title="Trace-norm convergence of Cauchy half-line truncations"}
+
+Suppose $a>0$ and $m\ge0$. The kernels of $T_{(0,\infty)}$ and of $T_{(0,N)}$ for every real $N$ are square integrable on $\mathbb R^2$, and the corresponding operators are trace class. For every real $N\ge0$, the kernel of $T_{(N,\infty)}$ is also square integrable, and the following operator equality on $L^2(\mathbb R)$ and full trace-norm bound hold.
+
+$$
+T_{(0,\infty)}-T_{(0,N)}=T_{(N,\infty)},\qquad
+\|T_{(0,\infty)}-T_{(0,N)}\|_1
+\le \sqrt\pi\sqrt{\frac{m}{a+N}}.
+$$
+
+For fixed $a$ and $m$, the truncations converge in full trace norm.
+
+$$
+\lim_{N\to+\infty}\|T_{(0,\infty)}-T_{(0,N)}\|_1=0.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-half-line-convergence}
+
+The tail estimate at threshold $0$ gives square integrability of the half-line and truncation kernels and trace class for the corresponding operators. For any $N\ge0$, split the half-line kernel at the input coordinate $v=N$. Since this slice has measure zero, the half-line operator is the sum of the truncation and the tail operator. The tail estimate at threshold $N$ gives square integrability of the tail kernel and the full trace-norm bound for the difference. With $a$ and $m$ fixed, the bound tends to zero as $N\to+\infty$, giving convergence in full trace norm. The full proof is checked by the Lean kernel.
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
@@ -121,6 +214,8 @@ $$
 by the Gaussian integral and $2\rho^2=1$. The Bochner integral therefore converges in the trace class, including when $M=\infty$. Pair it with two bounded test functions of bounded support. The absolute value of the resulting integrand is bounded by the product of their absolute values times $e^{-\rho aw}$. This majorant is integrable, so Fubini's theorem gives the scalar kernel above. Density and square integrability of the kernel identify the operators. Taking $N=0$ proves trace class for the whole corner. The same bound for arbitrary measurable input tails is [@lem-ou-cauchy-corner-tail].
 
 ## Square Comparison and Compression
+
+The Carleman trace-norm formula gives the leading logarithmic term, and the square comparison controls the difference between that term and the trace norm of the square Cauchy corner. Compression and the tail estimate then account for the excess length on the longer side. [@lem-ou-cauchy-carleman-square-trace] [@lem-ou-cauchy-square-comparison]
 
 Let $S=C_{a,m,m}$ and let $B_a$ be the shifted Carleman operator on $H_m$ with kernel $(a+u+v)^{-1}$. Write $h_w(u)=e^{-wu}$. The real Laplace representation is
 

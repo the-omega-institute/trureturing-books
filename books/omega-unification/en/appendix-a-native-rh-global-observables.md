@@ -634,3 +634,264 @@ S(\tau,t_*)-S(\tau,0)
 \end{aligned}
 $$
 In particular the squared polynomial gives all five logarithmic coefficients of the gain at order $\tau^2$. Subtracting that gain from the exact loss $U(\tau)/M$ gives the optimized loss, which still has leading term $\tau L/(2M)$.
+
+## Recovering synchronization coefficients from the complete prime kernel
+
+`ARGUED` Let $K$ be the corrected arithmetic kernel, $M=K(0)$, and $a_\gamma=2/(\gamma^2+1/4)$ for each positive zero ordinate occurrence. Use the repository's frozen [Riemann hypothesis](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Zeros/GRH.lean#L18) to put the zero phases on the real axis. The [integrated explicit formula](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280) then gives $K(t)=\sum_{\gamma>0}a_\gamma\cos(\gamma t)$ after pairing conjugates. The series includes analytic multiplicities and $\sum a_\gamma=M$. The arithmetic expression for $K$ retains all Mangoldt ramps and the trivial-zero correction.
+
+For $b>0$ define
+$$
+H(b)=b\int_0^\infty e^{-bt}(M-K(t))\,dt
+=\sum_{\gamma>0}\frac{a_\gamma\gamma^2}{\gamma^2+b^2},
+\qquad H(0)=M.
+$$
+The interchange follows from $0\le 1-\cos(\gamma t)\le 2$ and the finite mass. With $B=c/\rho_0$ and $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$, the coordinate curvature in the local synchronization theorem is exactly
+$$
+m_2(B)=\mathbb{E}\Omega^2=\frac{B^2H(B)}{M}.
+$$
+For a second evaluation, put $R(b)=b^{-1}(\xi'/\xi)(1/2+b)$. The [positive square resolvent](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Zeros/Resolvent/XiSquareExteriorRemainder.lean#L353), evaluated at $w=-ib$ and composed with $\xi(1/2+iw)$, gives $R(b)=\sum_{\gamma>0}2/(\gamma^2+b^2)$. Partial fractions give
+$$
+H(b)=\frac{b^2R(b)-M/4}{b^2-1/4}\quad (b\ne 1/2),\qquad
+H(1/2)=M+\tfrac14R'(1/2).
+$$
+The value at $1/2$ follows by continuity and $R(1/2)=M$. For $b>1/2$, evaluation of $\xi'/\xi$ on $s=1/2+b$ uses the absolutely convergent series $\zeta'/\zeta(s)=-\sum_{n\ge2}\Lambda(n)n^{-s}$ together with the logarithmic derivative of the completion factors. The arithmetic-kernel integral defines the same $H$ on the entire positive half-line.
+
+### The finite synchronization constant
+
+Write $d=\log(2\pi)$ and keep the sharp ordinate cutoff in
+$$
+C_B=\lim_{T\to\infty}\left[\sum_{0<\gamma\le T}
+a_\gamma\gamma\Omega(\gamma)-\frac{B}{2\pi}\log^2 T+
+\frac{Bd}{\pi}\log T\right].
+$$
+It has the following absolutely convergent arithmetic expression:
+$$
+\frac{C_B}{B}=\frac{2}{\pi}\left[
+\int_0^1 H(\sqrt{B^2+u^2})\,du+
+\int_1^\infty\left(H(\sqrt{B^2+u^2})-\frac{\log u-d}{2u}\right)du
+\right]-\frac{\pi}{8}.
+$$
+The frozen [quadratic cusp bound](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L337) gives
+$$
+M-K(t)=\tfrac12t\log(1/t)-\tfrac12(\gamma_E-1+d)t+O(t^2).
+$$
+In the Laplace integral, the change $x=bt$ and $\int_0^\infty xe^{-x}\log x\,dx=1-\gamma_E$ give $H(b)=(\log b-d)/(2b)+O(b^{-2})$. The error follows by integrating the explicit $O(t^2)$ remainder on $0<t\le 1/2$ and using $|K(t)|\le M$ beyond that interval. Therefore the second integrand is $O_B(u^{-2})$ at infinity.
+
+To check the cutoff adjustment, set $s_\gamma=\sqrt{\gamma^2+B^2}$ and $W_B(x)=\sum_{s_\gamma\le x}a_\gamma\gamma^2/s_\gamma$. Partial summation with the multiplicity-preserving count $N_+(T)=T(\log T-d-1)/(2\pi)+O(\log^2(2T))$ gives
+$$
+W_B(x)=\frac{\log^2 x}{2\pi}-\frac{d\log x}{\pi}
++\frac{C_B}{B}+O_B(\log^2(2x)/x).
+$$
+Indeed, $a_\gamma\gamma^2/s_\gamma=2/\gamma+O_B(\gamma^{-3})$, with derivative $O_B(\gamma^{-2})$ as a function of the ordinate. The boundary term and the tail integral against the counting residual are both $O_B(\log^2(2x)/x)$. Changing the ordinate cutoff from $x$ to $\sqrt{x^2-B^2}$ changes the main terms by $O_B(x^{-2}\log x)$.
+
+Tonelli's theorem gives
+$$
+\frac2\pi\int_0^T H(\sqrt{B^2+u^2})\,du
+=\sum_\gamma\frac{a_\gamma\gamma^2}{s_\gamma}\frac2\pi\arctan(T/s_\gamma)
+=\frac2\pi\int_0^\infty\frac{W_B(Tv)}{1+v^2}\,dv.
+$$
+Under this probability density, $\log v$ has mean zero and variance $\pi^2/4$, from $\mathbb{E}v^z=\sec(\pi z/2)$ for $|z|<1$. Integrating the quadratic therefore adds $\pi/8$ to $C_B/B$. For $Tv\ge1$, the integrated residual is $O_B(\log^3 T/T)$ by splitting at $v=1$ and integrating $\log^2(2Tv)/(Tv)$. For $Tv<1$, $W_B$ is bounded and the residual contributes $O_B(T^{-1}\int_0^1(1+|\log x|^2)dx)$. Removing the cutoff polynomial and the extra $\pi/8$ gives the stated formula.
+
+For large $B$, these transforms give
+$$
+m_2(B)=\frac{B}{2M}(\log B-d)+\frac{7-M}{4M}+o(1),\qquad
+\frac{C_B}{B}=-\frac{\log^2(B/2)}{2\pi}+
+\frac{d}{\pi}\log(B/2)-\frac{\pi}{12}+\frac{7-M}{4B}+o(B^{-1}).
+$$
+The frozen [quadratic cusp limit](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L183) gives coefficient $(M-7)/8$ in $K(t)$ at order $t^2$. Laplace scaling refines the expansion to $H(b)=(\log b-d)/(2b)+(7-M)/(4b^2)+o(b^{-2})$. Integrating the second term at $b=\sqrt{B^2+u^2}$ with factor $2/\pi$ gives $(7-M)/(4B)$. The remainder integrates to $o(B^{-1})$ because $b\ge B$. For the leading term substitute $u=B\sinh v$. For $r=\operatorname{arsinh}(T/B)$, the remaining primitive divided by $\pi$ is
+$$
+\frac{1}{\pi}\left[\frac{r^2}{2}+(\log(B/2)-d)r+
+\int_0^r\log(1+e^{-2v})\,dv\right].
+$$
+The last integral tends to $\pi^2/24$ by an absolutely integrable exponential series. Insert $r=\log T-\log(B/2)+o(1/\log T)$, remove the cutoff terms and subtract $\pi/8$.
+
+### Stability of the arithmetic readout
+
+For two corrected cosine kernels of the same mass $M$, a uniform difference at most $\epsilon$ changes $m_2(B)$ by at most $B^2\epsilon/M$. If the kernels have the same cusp terms and their difference also satisfies $|K_1(t)-K_2(t)|\le L t^2$ on the positive half-line, the integral formula gives
+$$
+|C_{B,1}/B-C_{B,2}/B|
+\le\frac2\pi\int_0^\infty\min\!\left(\epsilon,\frac{2L}{B^2+u^2}\right)du
+\le\frac4\pi\sqrt{2L\epsilon}.
+$$
+The same conclusion applies when each finite part is defined by the same sharp-cutoff subtraction and the reference-cutoff comparison above holds. Uniform kernel error by itself gives no such control on this spectral class. Move a mass $\delta$ from one fixed positive ordinate $\gamma_0$ to a new frequency $G$. The cosine kernel changes by at most $2\delta$ and both leading cusp terms are preserved, since the perturbation is analytic and vanishes to order two at zero. The finite part $C_B/B$ changes by
+$$
+\delta\left(\frac{G^2}{\sqrt{G^2+B^2}}-\frac{\gamma_0^2}{\sqrt{\gamma_0^2+B^2}}\right),
+$$
+which grows without bound as $G\to\infty$ with $\delta$ fixed. This example varies the positive spectral law while preserving the reference cusp and mass. For fixed $B,L>0$, take $\delta=\epsilon/2$ and $G=\sqrt{2L/\delta-\gamma_0^2}$ as $\epsilon$ decreases to zero. The inequality $|1-\cos x|\le x^2/2$ then yields the quadratic bound $Lt^2$, and the change in $C_B/B$ is asymptotic to $\sqrt{L\epsilon}$. Thus the square-root rate is sharp in its exponent even for perturbations of the actual kernel within the positive spectral class.
+
+## Recovering prime powers from the synchronization coefficients
+
+`ARGUED` The dependence on the speed parameter $B$ distinguishes every signed arithmetic term in the clock calculation. Keep the total mass $M$ fixed at $K(0)$ and let $K_{\rm bg}$ be the explicitly known part of the corrected kernel obtained by subtracting all Mangoldt ramps. The complete ramp formula gives, for $t\ge0$,
+$$
+K(t)=K_{\rm bg}(t)+\sum_{n\ge2}K_n(t),\qquad
+K_n(t)=\Lambda(n)\left(\frac{e^{t/2}}n-e^{-t/2}\right)\mathbf1_{t\ge\log n}.
+$$
+[complete ramp formula](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtLaplace.lean#L81)
+
+The background retains the elementary and trivial-zero terms and has the same expansion at zero as $K$. For $b>1/2$ the contribution of a nonzero ramp to $H(b)=b\int_0^\infty e^{-bt}(M-K(t))dt$ is
+$$
+-F_n(b),\qquad F_n(b)=\frac{b\,\Lambda(n)n^{-b-1/2}}{b^2-1/4}.
+$$
+To integrate the ramp, evaluate the exponentials from $\log n$ to infinity. Their integrals differ by $n^{-b-1/2}((b-1/2)^{-1}-(b+1/2)^{-1})$ before multiplication by $b\Lambda(n)$. The separated ramp integral diverges when $b\le1/2$. For $b>1/2$, Tonelli applies to the positive terms and $\Lambda(n)\le\log n$ gives convergence. The contribution to $m_2(B)$ is $-B^2F_n(B)/M$.
+
+Let $J_B=C_B/B$ and define $J_{\rm bg}(B)$ by the same convergent formula with $K_{\rm bg}$. For $B>1/2$ the positive difference $P(B)=J_{\rm bg}(B)-J_B$ is
+$$
+P(B)=\sum_{n\ge2}P_n(B),\qquad
+P_n(B)=\frac{2\Lambda(n)}{\pi\sqrt n}
+ \int_0^\infty\frac{B^2\cosh^2 v}{B^2\cosh^2 v-1/4}\,
+              e^{-B\log(n)\cosh v}\,dv .
+$$
+Indeed $P=(2/\pi)\int_0^\infty \sum_n F_n(\sqrt{B^2+u^2})du$. Substitute $u=B\sinh v$. The positive integrals converge collectively. For $a>0$ use $\cosh v\ge1+v^2/2$ to bound the integral of $e^{-a\cosh v}$ by $e^{-a}\sqrt{\pi/(2a)}$. The rational factor stays between $1$ and $(1-1/(4B^2))^{-1}$. The resulting series is bounded by a constant depending on $B$ times $\sum_{n\ge2}n^{-B-1/2}\sqrt{\log n}$. The full corrected kernel still defines $J_B$ for all $B>0$.
+
+### Exact inversion and first omitted prime power
+
+Write $F=\sum_n F_n$. Changing variables to $y=B^2+u^2$ gives
+$$
+P(\sqrt{x})=\frac1\pi\int_x^\infty\frac{F(\sqrt{y})}{\sqrt{y-x}}\,dy,\qquad x>1/4.
+$$
+Apply the same half-order integral once more. Tonelli and $\int_x^y((y-v)(v-x))^{-1/2}\,dv=\pi$ give
+$$
+\int_x^\infty\frac{P(\sqrt v)}{\sqrt{v-x}}\,dv=\int_x^\infty F(\sqrt{y})\,dy.
+$$
+Taking the negative derivative in $x$ recovers $F(\sqrt{x})$, since $F$ is continuous by uniform convergence on compact subintervals of $b>1/2$. This recovers the absolutely convergent Dirichlet series $\sum_n\Lambda(n)n^{-s}$ for every real $s>1$. The first index of a nonzero coefficient is determined by the exponential decay rate at infinity, and multiplication by its exponential factor gives the coefficient. Subtract that exact term and repeat to recover the full sequence of weights.
+
+The synchronization curve also displays this ordering before inversion. For fixed $n$ with $\Lambda(n)>0$, substitute $v=w/\sqrt{B\log n}$ in $P_n(B)$. The rational factor tends uniformly to one and the Gaussian argument for $\mathcal K_0$ gives
+$$
+P_n(B)\sim \sqrt{\frac{2}{\pi B}}\frac{\Lambda(n)}{\sqrt{n\log n}}\,n^{-B}.
+$$
+Suppose the exact responses of all prime powers smaller than $q$ have been subtracted and $q$ is the first remaining power. If $r>q$ is the next power, the relative contribution from $n\ge r$ is $O((q/r)^B)$. To see this, fix $B_0>1/2$ and majorize the tail for $B\ge\max(B_0,1)$ by a constant times
+$$
+B^{-1/2}r^{-(B-B_0)}
+       \sum_{n\ge r}\frac{\Lambda(n)n^{-B_0-1/2}}{\sqrt{\log n}}.
+$$
+The leading coefficient and the decay rate can therefore be read off from the residual $P_{\ge q}$:
+$$
+-\lim_{B\to\infty}\frac{\log P_{\ge q}(B)}B=\log q,\qquad
+\lim_{B\to\infty}\sqrt{\frac{\pi B}2}\,q^BP_{\ge q}(B)
+ =\frac{\Lambda(q)}{\sqrt{q\log q}}.
+$$
+This recovers the prime-power signature of the complete kernel from exact data across speed parameters. Each subtraction uses the full response of the earlier term.
+
+## Prime response from a bounded range of speeds
+
+`ARGUED` Subtract the known clock background and any exactly known coefficients at indices less than $q\ge2$. Write $0\le a_n\le\log n$ for the remaining coefficients and put
+$$
+g(x)=\frac{\sqrt x}{x-1/4},\qquad f(x)=g(x)\sum_{n\ge q}a_n n^{-\sqrt x-1/2},\qquad
+p(x)=P_{\ge q}(\sqrt x)=\frac1\pi\int_x^\infty\frac{f(y)}{\sqrt{y-x}}\,dy.
+$$
+The complete Mangoldt ramp specializes this model to $a_n=\Lambda(n)$. Suppose the remaining measured curve $\widetilde p(B^2)$ is measurable on $[b_0,L]$, with $1/2<b_0<L$ and pointwise error at most $\epsilon$. This error includes any uncertainty in subtracting the background.
+
+Set $V=L^2$. For $b_0^2\le x-h<x+h<V$, define
+$$
+A_V(u)=\int_u^V\frac{\widetilde p(v)}{\sqrt{v-u}}\,dv,\qquad
+\widehat f(x)=\frac{A_V(x-h)-A_V(x+h)}{2h}.
+$$
+Let $M_2$ be the second derivative at $x-h$ of the envelope obtained from $f$ by setting $a_n=\log n$. Write $U=\widetilde p(V)+\epsilon$, $d=V-x-h$, and $\ell=\log q$. Then
+$$
+\widehat f-E_{\mathrm{noise}}-E_{\mathrm{cut}}-M_2h^2/6
+\ \le\ f(x)\ \le\ \widehat f+E_{\mathrm{noise}},
+$$
+where
+$$
+E_{\mathrm{noise}}
+=\frac{\epsilon}{h}\bigl(2\sqrt{2h}+\sqrt{V-x-h}-\sqrt{V-x+h}\bigr)
+\le 2\sqrt{2}\,\epsilon h^{-1/2},
+\qquad
+E_{\mathrm{cut}}
+=U\min\left\{d^{-1/2},\frac{L/\ell+1/\ell^2}{d^{3/2}}\right\}.
+$$
+
+The full second Abel integral is $\int_u^\infty f(y)\,dy$. Its symmetric difference is the average of $f$ on $[x-h,x+h]$. To bound the averaging error, expand $g(y)=\sum_{k\ge0}4^{-k}y^{-k-1/2}$. Each summand and each $n^{-\sqrt y}$ has nonincreasing magnitude for its zeroth, first, and second derivatives, with signs $+,-,+$. The product rule therefore gives $0\le f''(y)\le M_2$ on the averaging interval. All series and their first two derivatives converge uniformly on compact subsets of $y>1/4$, by comparison with $n^{-\sigma-1/2}$ times a fixed power of $\log n$ for some $\sigma>1/2$. Convexity and Taylor's formula place the average between $f(x)$ and $f(x)+M_2h^2/6$.
+
+The omitted Abel integral $T(u)=\int_V^\infty p(v)(v-u)^{-1/2}\,dv$ increases with $u$. Omitting it increases the estimate by $(T(x+h)-T(x-h))/(2h)$, which is at most $\tfrac12\int_V^\infty p(v)(v-x-h)^{-3/2}\,dv$. In the positive hyperbolic-cosine representation of the clock response, the rational factor $B^2\cosh^2 w/(B^2\cosh^2 w-1/4)$ decreases with $B$. The exponential at index $n\ge q$ decreases by a ratio at most $\exp(-(B-L)\log q)$ for $B\ge L$. Thus $p(v)\le U\exp(-\ell(\sqrt v-L))$ for $v\ge V$. Bounding the exponential by one yields the first cutoff bound. Bounding the denominator by $d^{-3/2}$ and substituting $v=B^2$ yields the second. The noise kernel is positive on $[x-h,x+h)$ and negative on $(x+h,V]$. Its exact $L^1$ norm gives $E_{\mathrm{noise}}$, and noise with opposite signs on those two intervals attains it. For a fixed interior $x$, choosing $h$ proportional to $\epsilon^{2/5}$ gives a combined noise and averaging error $O(\epsilon^{4/5})$ as $\epsilon$ decreases. The cutoff error is accounted for by $E_{\mathrm{cut}}$.
+
+Finite samples at squared speeds $v_0=b_0^2<\cdots<v_m=V$ also suffice to compute a bound. If the readings are $y_i$ with error at most $\epsilon$, monotonicity gives $y_{i+1}-\epsilon\le p(v)\le y_i+\epsilon$ on $[v_i,v_{i+1}]$. Use the constant $(y_i+y_{i+1})/2$ on each interval and its error bound $\epsilon+(y_i-y_{i+1})/2$ in the noise integral. The interval weights are integrals of the difference of two inverse square roots and can be evaluated exactly by splitting at $x-h$ and $x+h$. The endpoint bound remains $U=y_m+\epsilon$.
+
+To bound an individual coefficient, put $b=\sqrt x$ and $W=q^{b+1/2}f(x)/g(x)$. Scale the two bounds on $f$ by the same positive factor to obtain $W^-\le W\le W^+$. If all remaining indices above $q$ are at least $r>q$, then
+$$
+\max\left(0,W^--\sum_{n\ge r}(\log n)(q/n)^{b+1/2}\right)
+\ \le\ a_q\ \le\ \min(\log q,W^+).
+$$
+The sum is bounded by its first term plus its integral from $r$ to infinity, since $(\log t)t^{-b-1/2}$ decreases for $t\ge3$. A second interior speed also bounds the tail. If $b_1<b_2$ give intervals $[W_i^-,W_i^+]$ and $\rho=(q/r)^{b_2-b_1}$, then
+$$
+a_q\ge\frac{W_2^- -\rho W_1^+}{1-\rho},\qquad a_q\le W_2^+.
+$$
+Indeed, termwise comparison gives $0\le W_2-a_q\le\rho(W_1-a_q)$.
+
+Exact continuous data on any open speed interval identify the sequence in this coefficient class. The hyperbolic-cosine integral is holomorphic in $\operatorname{Re}B>1/2$. On compact subsets with $\operatorname{Re}B\ge\sigma>1/2$, the rational factor has magnitude at most $(1-1/(4\sigma^2))^{-1}$, and the Gaussian majorant from the clock inversion at real speed $\sigma$ bounds the series of integrals. The identity theorem gives the curve on the whole real half-line $B>1/2$. Full Abel inversion and Dirichlet coefficient uniqueness then give the sequence.
+
+### A coefficient bound at fixed maximum speed
+
+Suppose two sequences in the coefficient class agree below $q$, each fits the same data to within $\epsilon$ on $[b_0,L]$, and their difference above $q$ is supported at indices at least $r>q$. One may always take $r=q+1$. Fix $1/2<\sigma<b_0$ and define
+$$
+M=\sqrt{\frac{2}{\pi\sigma}}\frac{q^\sigma}{1-1/(4\sigma^2)}
+         \sum_{n\ge q}\sqrt{\log n}\,n^{-\sigma-1/2},
+\quad
+\tau=\log\frac{M}{2q^L\epsilon},
+\quad
+c=\frac{2(b_0-\sigma)}{1+\log\!\big(4(L-\sigma)/(L-b_0)\big)} .
+$$
+For $0<2q^L\epsilon<M$, every real $B>L$ with $B\log q\ge1$ gives
+$$
+|a_q-a'_q|
+\le \frac{\pi e\sqrt{q\log q}}{2}\,M\sqrt B
+      \left(\exp\!\left(-\frac{c\tau}{B+L-2\sigma}\right)
+                        +(q/r)^{B-\sigma}\right).
+$$
+Let $\eta=\log(r/q)$ and choose $B=\sqrt{c\tau/\eta}$ for sufficiently large $\tau$. Since $B^2/(B+L-2\sigma)\ge B-(L-2\sigma)$, the diameter of the feasible coefficient set is $O(\tau^{1/4}\exp(-\sqrt{c\eta\tau}))$ for fixed speed interval and $q,r,\sigma$.
+
+To prove the estimate, write $R(z)=e^{z\log q}(P_{\ge q}(z)-P'_{\ge q}(z))$. The Gaussian bound gives $|R|\le M$ on the closed half-plane $\operatorname{Re}z\ge\sigma$. Indeed, for $n\ge q$ the factor $(q/n)^{\operatorname{Re}z}$ is bounded above by $(q/n)^\sigma$. On the measured interval, $|R|\le 2q^L\epsilon$. In the open half-plane slit along $[b_0,L]$, use the harmonic function
+$$
+w(z)=\frac1D\int_{b_0}^L\log\left|\frac{z+t-2\sigma}{z-t}\right|\,dt,
+\qquad
+D=(L-b_0)\left(1+\log\frac{4(L-\sigma)}{L-b_0}\right).
+$$
+It vanishes on the vertical boundary and tends uniformly to zero at infinity. On the slit, its continuous boundary values are at most one. For this, use $|z+t-2\sigma|\le2(L-\sigma)$ there and maximize the integral of $-\log|z-t|$ at the midpoint. The maximum principle for $\log(|R|/M)+\tau w$ gives $|R(z)|\le M e^{-\tau w(z)}$. On the real axis at $B>L$, the integrand is $\log(1+2(t-\sigma)/(B-t))\ge 2(b_0-\sigma)/(B+L-2\sigma)$. Hence $w(B)\ge c/(B+L-2\sigma)$.
+
+At real $B$, the part of $R$ at indices $n\ge r$ has absolute value at most $M(q/r)^{B-\sigma}$ by the same Gaussian majorant. The unit-weight response at $q$ obeys $q^B\kappa_q(B)\ge 2e^{-1}/(\pi\sqrt{qB\log q})$. In its hyperbolic-cosine integral, restrict to $0\le v\le(B\log q)^{-1/2}\le1$, use $\cosh v\le1+v^2$, and bound the rational factor below by one. Dividing the bound for $R$ and its tail by this lower bound gives the result.
+
+### Simultaneous bounds for an initial block of coefficients
+
+Two responses in the class that fit the same data on $[b_0,L]$ can also be compared through any fixed index $N\ge2$ with no common prefix assumed. Take $q=2$ in $M$ and $\tau$ above. At $B+j$, for $0\le j\le N-2$, split their difference as
+$$
+P(B+j)-P'(B+j)
+=\sum_{n=2}^{N}\frac{\kappa_n(B+j)}{\kappa_n(B)}\,\kappa_n(B)(a_n-a'_n)
+ +\sum_{n>N}\kappa_n(B+j)(a_n-a'_n).
+$$
+For each $n$ in the finite block, the large-$B$ asymptotic from the clock inversion gives $\kappa_n(B+j)/\kappa_n(B)\to n^{-j}$. The limiting matrix is Vandermonde on the distinct numbers $1/2,\ldots,1/N$. Its inverse and the inverses for sufficiently large $B$ are bounded in the maximum row-sum norm.
+
+The continuation bound with $q=2$ controls the left-hand side for all these rows by $M2^{-B}\exp(-c\tau/(B+N-2+L-2\sigma))$. The Gaussian bound controls the tail in every row by a constant times $B^{-1/2}(N+1)^{-B}$. Apply the bounded matrix inverse and then use the lower bound on $\kappa_n(B)$. Uniformly for $2\le n\le N$, this gives
+$$
+|a_n-a'_n|
+\le C_N\left[
+  \sqrt B\,(n/2)^B\exp\left(-\frac{c\tau}{B+N-2+L-2\sigma}\right)
+  +(n/(N+1))^B\right],
+$$
+with $C_N$ depending on the fixed speeds and $\sigma$. For large $\tau$, take $B=\sqrt{c\tau/\log((N+1)/2)}$. The diameter in the maximum norm of the feasible initial block is
+$$
+O\left(\tau^{1/4}\exp\left[
+-\log((N+1)/N)\sqrt{\frac{c\tau}{\log((N+1)/2)}}
+\right]\right).
+$$
+This estimate compares sequences compatible with the measured interval. The values at $B+j$ enter only through analytic continuation.
+
+### Exact ambiguity at finitely many speeds
+
+In the positive coefficient class, any finite list of distinct speeds $B_i>1/2$ admits responses that exactly match the Mangoldt response at every listed speed while changing $a_q$ at any specified index $q$. The changes can be supported on $q$ and finitely many larger indices and can be arbitrarily small.
+
+Write $\kappa_n(B)$ for the response with unit weight at $n$. At each fixed $B>1/2$,
+$$
+\kappa_n(B)\sim \sqrt{\frac{2}{\pi B}}\,
+   \frac{(1-1/(4B^2))^{-1}}{\sqrt{\log n}}\,n^{-B-1/2}
+\qquad(n\to\infty).
+$$
+In the hyperbolic-cosine integral take $v=w/\sqrt{B\log n}$. The Gaussian majorant applies and the rational factor tends to $(1-1/(4B^2))^{-1}$. Let $v_n=(\kappa_n(B_i))_i$. For every nonzero real vector $d$, the sign of $d\cdot v_n$ is eventually the sign of the nonzero $d_i$ at the smallest corresponding $B_i$.
+
+At the Mangoldt weights, positive increments at non-prime-powers and negative increments at primes are permitted. Given any nonzero $d$, one of these two sets supplies an index $n>q$ whose permitted signed vector has strictly negative dot product with $d$. Both sets are unbounded. The resulting open subsets of the unit sphere of directions $d$ have a finite subcover. The finitely many signed vectors giving that subcover have zero in the interior of their convex hull, by hyperplane separation. Their positive cone is therefore all of the response space. Fix a permitted sign $s=1$ or $-1$ at $q$. Represent $-s v_q$ by a nonnegative combination of those tail vectors. Multiplying this combination and the change at $q$ by a sufficiently small positive scalar keeps every coefficient in $[0,\log n]$ and gives zero change at all listed speeds. The ambiguity applies to this coefficient class, with the exact Mangoldt sequence as one of the alternatives.
+
+Uniform noise gives a resolution limit over the same positive coefficient class. Consider two sequences differing only by a change $\alpha$ at $q$, where $0<\alpha\le\log q$. Their maximum separation on $[b_0,L]$ is $\alpha\kappa_q(b_0)$, where $\kappa_q$ is the response with unit weight at $q$. The Gaussian bound gives
+$$
+\alpha\kappa_q(b_0)
+\le \alpha\sqrt{\frac{2}{\pi b_0}}(1-1/(4b_0^2))^{-1}\frac{q^{-b_0-1/2}}{\sqrt{\log q}}.
+$$
+If the right-hand side is at most $2\epsilon$, the midpoint curve is compatible with both coefficient sequences. Every estimator then has worst-case coefficient error at least $\alpha/2$ on this class. In the arithmetic application, the reconstruction intervals apply to the exact Mangoldt coefficients in the RH clock identity.
