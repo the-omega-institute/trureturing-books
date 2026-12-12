@@ -461,6 +461,52 @@ Replacing $j$ by $J+j$ leaves the denominator factors no smaller and increases t
 
 The full Poisson law has a finite normalizing constant and conditioning on the cutoff can only raise the retained probabilities. Thus $p_j\ge c/(1+\gamma_j^2)$ and $p_j^{-1}\le C_M n^2$. Since $bh\le b\gamma_j\le1$, the sine and cosine denominators are at least $bh\sin(1)$ and $\cos(1)$, respectively. The score therefore satisfies $D_*\le C_M n^{2J+4}/(b y_1)$. Substituting this range and the mean separation into the conditional Hoeffding bound and rounding up gives the stated call budget. The budget counts measurement calls given the selected ordinates and their sampling probabilities.
 
+##### Testing with alternating phases {#ou-zeta-signed-window-alternating-phase}
+
+*Hand derivation.* Now take $h=\pi/(2M)$ and choose $J\ge2$ even, large enough that every interval of radius $h/8$ centered at $h(J+j)$ contains a positive ordinate. With $0<b<1/(eh)$ choose
+
+$$
+n=\max\!\left(J+1,\left\lceil\frac{\log(16/\delta)}{2\log(1/(ehb))}\right\rceil\right),
+\qquad H_n=h(J+n+1).
+$$
+
+Suppose $bH_n\le1/2$ and the law retains all ordinates through $H_n$. A test at $s=M$ has deterministic call budget $O_M((by_1\delta)^{-2}\log(1/\alpha))$ for maximal error $0<\alpha\le1/8$.
+
+Select one $\gamma_j$ from each of the first $n$ intervals. Use the preceding interpolation polynomial $F(t)=1-\sum_j\ell_j(0)\cos(\gamma_j t)$ and put $L=1+\sum_j|\ell_j(0)|$. The simplex and beta representation above gives $0\le F(\beta)\le (bH_n)^{2n}/(2n)!\le(ehb)^{2n}\le\delta/16$ for $|\beta|\le b$, using $H_n\le2hn$. The reflected phase $(2M+\beta)\gamma_j$ is within $\pi/8+1/2<\pi/3$ of $\pi(J+j)$. Since $\operatorname{sgn}\ell_j(0)=(-1)^{j-1}$, it follows that $-\ell_j(0)\cos((2M+\beta)\gamma_j)\ge|\ell_j(0)|/2$ and $F(2M+\beta)\ge L/2$.
+
+Use $W_*/L$, with score $1/L$ on unselected observations. At input one its mean conditional on the current offset is $F(\beta)/L$. At input zero that mean is $[(1-\delta/2)F(\beta)+(\delta/2)F(2M+\beta)]/L$. Thus the means conditioned on the past are at most $\delta/16$ and at least $\delta/4$, respectively. On a selected ordinate the factor in parentheses in $W_*$ has absolute value at most $C/(by_1\gamma_j)$. Since $p_j^{-1}\le C(1+\gamma_j^2)$ and $\gamma_j\ge h$, the second moment of the nonconstant part is at most $C_M(by_1)^{-2}\sum_j\ell_j(0)^2/L^2\le C_M(by_1)^{-2}$.
+
+If the conditional variance is at most $V$, the block mean tested against $\delta/8$ makes an error only if the sum of its centered increments has magnitude at least the block length times $\delta/16$. The increments are orthogonal conditional on the initial history. Chebyshev gives conditional error at most $1/4$ in blocks of $\lceil 1024V/\delta^2\rceil$ calls. For each block error indicator $E_i$, the conditional expectation of $3^{E_i}$ is at most $3/2$. Iteration and Markov's inequality give probability at most $(\sqrt3/2)^K$ of at least half of $K$ blocks erring. This gives the stated bound and allows the offset law to depend on the observed past.
+
+##### Sharp call cost from a band of retained ordinates {#ou-zeta-signed-window-high-band-cost}
+
+*Hand derivation.* Put $U=\min(H,(2b)^{-1})$, with $H=\infty$ for the full Poisson law. For each fixed $\kappa>0$, when $U$ is sufficiently large and $\delta\ge b^\kappa$, the optimal deterministic call budget for the same two specified scalar inputs and maximal error $0<\alpha\le1/8$ has order
+
+$$
+\frac{\log(1/\alpha)}{y_1^2\delta^2 b^2 U\log U}.
+$$
+
+One endpoint setting $s=M$ attains this order. The lower bound allows adaptive nominal settings.
+
+Choose a fixed even $n\ge2$ with $n-1>\kappa$. Form disjoint groups of $n$ consecutive phase cells in $[U/2,U]$, each starting at an odd multiple of $h$. The cells have radius $h/8$ as above. There are $G\asymp_{M,n}U$ groups. The same fixed-interval count gives $\asymp_M\log U$ occurrences per cell, uniformly in the band. Each cell has probability $P_{gj}\asymp_M\log U/U^2$ in either sampling law, because the normalizer is bounded between one fixed zero's contribution and the full Poisson mass.
+
+For each group select a node in each cell independently according to its conditional ordinate law. Every resulting polynomial satisfies $F(2M+\beta)\ge L/2$ and $0\le F(\beta)\le (bU)^{2n}/(2n)!$. Each squared node is at least $U^2/4$, and $|\gamma_k^2-\gamma_1^2|\le2Uh(n+1)$. Hence $L\ge|\ell_1(0)|\ge[U/(8h(n+1))]^{n-1}$. This gives $F(\beta)/L\le C_{M,n}b^{n-1}(bU)^{n+1}\le\delta/16$ for all sufficiently large $U$.
+
+The pooled score has constant term $G^{-1}\sum_g\mathbb E(1/L_g)$. On an observation in cell $(g,j)$, take its ordinate as the node of that cell and draw the other nodes independently from their cell laws. Subtract $\ell_j(0)/(G L_g P_{gj})$ times the same parenthesized factor in $W_*$. Outside the cells keep only the constant. The probability $P_{gj}$ cancels in expectation and the observed ordinate has the required conditional law. The conditional means are therefore the average normalized means over groups and node choices. They are at most $\delta/16$ at input one and at least $\delta/4$ at input zero. Averaging out the auxiliary draws gives a deterministic score.
+
+On this band the parenthesized factor is bounded by $C/(bUy_1)$. The score has at most one nonconstant term per call. Its conditional variance is bounded by
+
+$$
+\frac{C}{G^2(bUy_1)^2}\sum_{g,j}\frac{\mathbb E(\ell_j(0)^2/L_g^2)}{P_{gj}}
+\ \le\ \frac{C_{M,n}}{b^2 y_1^2 U\log U},
+$$
+
+using $\sum_j\ell_j(0)^2/L_g^2\le1$ in each group. The preceding block argument gives the upper bound.
+
+For the lower bound choose the same independent uniform offset on $[-b,b]$ in both worlds at every setting. Put $t=b|\Gamma|$, $v=s|\Gamma|$ and $c_t=\sin(t)/t$. The binary means are $u_i=c_t(\cos t\cos v-qy_i\sin t\sin v)$. For $0<t\le1/2$ let $R=\cos t\sin v+qy_0\sin t\cos v$. Orthogonal rotation gives $1-u_0^2\ge 1-c_t^2+c_t^2R^2$. Here $1-c_t^2\ge c t^2$, $c_t$ and $\cos t$ are bounded below, and $\cos t|\sin v|\le |R|+t$. Thus the denominator is at least a constant times $\sin^2 v$, while $|u_1-u_0|\le y_1\delta t|\sin v|$. The binary divergence is at most $(u_1-u_0)^2/(1-u_0^2)$ and is zero at $\sin v=0$. For $t\ge1/2$, $\sup|c_t|<1$ gives divergence at most $C(y_1\delta)^2$.
+
+Averaging the two bounds gives per-call divergence at most $C y_1^2\delta^2 b^2 U\log U$. Below height $U$ the Poisson-weighted expectation of $t^2$ is at most $C b^2 N(U)\ll b^2 U\log U$. If the law extends above $U=(2b)^{-1}$, partial summation gives tail mass $O(\log U/U)$, of the same order. The adaptive transcript chain rule bounds divergence after $N$ calls by $N$ times the per-call bound. Jensen's inequality gives affinity at least $e^{-D/2}$ for transcript divergence $D$. The variation bound by affinity gives maximal testing error at least $e^{-D}/4$, proving the lower call order.
+
 ##### Recovery from the full spectrum {#ou-zeta-signed-window-full-spectrum-recovery}
 
 For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.
