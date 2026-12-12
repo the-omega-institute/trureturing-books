@@ -654,7 +654,7 @@ $$
 \end{aligned}
 $$
 
-Below it there is a positive source-uniform additive scalar tolerance. At the critical radius every positive uniform tolerance fails; noiseless classification at that endpoint is left undetermined. Above it two actual quintics satisfying every original budget have identical scalars. If both candidates use the known fixed clock $h=H(c)$, their own critical radius has the same expansion; equality of the two exact radii is not asserted.
+Below it there is a positive source-uniform additive scalar tolerance. At the critical radius noiseless classification still succeeds, while every positive uniform tolerance fails. Above it two actual quintics satisfying every original budget have identical scalars. Thus the admissible noiseless radius interval is closed at the critical point; positive uniform noise tolerance requires a strictly smaller radius. If both candidates use the known fixed clock $h=H(c)$, their own critical radius has the same expansion and endpoint classification; equality of the two exact radii is not asserted.
 
 **Compactification retaining the original reading.** Write $\zeta=z/y$ and use reciprocal-root coordinates
 
@@ -691,7 +691,21 @@ $$
 \sigma(\kappa)-3c\le\max_{v\in V_c}|s|\le\sigma(\kappa)+2c.
 $$
 
-This produces $\sqrt{12/7}$; retaining only the norm budget would incorrectly give $\sqrt3$. Actual exact quintics are dense in both compact sets: contract the vector, then perturb to distinct nonzero coordinates, obtaining strict drift and norm slack. For $V_c$ the raw modulus must also improve. Put $\mathcal R(u)=A(u)^2+B_2(u)^2$; its even analyticity gives uniformly
+This produces $\sqrt{12/7}$; retaining only the norm budget would incorrectly give $\sqrt3$.
+
+For sufficiently small $c>0$, the support can also be evaluated exactly. Put $R_c(v)=A(\epsilon v)^2+B_2(\epsilon v)^2$ and $\bar v=(s/3,s/3,s/3)$. Even analyticity strengthens the expansion above to a uniform $C^2$ remainder $O(c^2)$; for $\sum_iw_i=0$, it gives $w^T\nabla^2R_c\,w=8c\|w\|^2+O(c^2)\|w\|^2\ge4c\|w\|^2$. Permutation symmetry makes the gradient at $\bar v$ parallel to $(1,1,1)$. Integrating along the fixed-sum segment inside the unit ball gives $R_c(v)\ge R_c(\bar v)+2c\|v-\bar v\|^2$. Averaging therefore preserves the raw budget and drift, and improves the norm. With $t=\epsilon s/3$, direct calculation gives
+
+$$
+\begin{aligned}
+R_c(\bar v)&=\frac{4+25t^2}{1+t^2}=4+\frac{21t^2}{1+t^2},\\
+\sigma_c&=3\sqrt{\frac{4+c}{21-4c-c^2}},&
+\max_{v\in V_c}|s|&=\min\{\kappa,\sigma_c\}.
+\end{aligned}
+$$
+
+Indeed the raw budget is equivalent to $(21-4c-c^2)t^2\le c(4+c)$. For $c<1/4$, the denominator is positive and $\sigma_c<\sqrt3$, so the diagonal norm constraint holds automatically. Averaging proves the support upper bound; the diagonal vector at every permitted sum proves the reverse inclusion. Moreover $\sigma_c=\sqrt{12/7}(1+37c/168+O(c^2))$; the earlier explicit coarse bounds remain valid.
+
+Actual exact quintics are dense in both compact sets: contract the vector, then perturb to distinct nonzero coordinates, obtaining strict drift and norm slack. For $V_c$ the raw modulus must also improve. Put $\mathcal R(u)=A(u)^2+B_2(u)^2$; its even analyticity gives uniformly
 
 $$
 \frac d{d\lambda}\mathcal R(\lambda u)
@@ -752,6 +766,38 @@ Each function in the first minimum has a negative $b$ derivative uniformly bound
 
 Half the positive gap is the midpoint threshold tolerance. At the critical point physical density supplies opposite-label records arbitrarily close together, whose midpoint defeats every positive uniform tolerance. Above it, density supplies an actual simple reading $s_0<2$ and a smaller actual double endpoint reading. At centre zero the same double source and clock give $2+O(\epsilon)>s_0$; nonzero denominators and the intermediate value theorem yield an exact scalar collision. Larger radii reuse a witness just above the threshold. The same proof works with both clocks fixed at $H(c)$: the simple-envelope bound $1+O(c)$ and centre-zero comparison still hold.
 
+**An exact double envelope unattained by physical sources.** Choose a fixed small closed neighbourhood $J\subset(9/10,11/10)$ of the limiting radius $b_0(H_*)$; it contains the critical radius for sufficiently small $c$. The following statements are uniform for $b\in J$. Put $H=H(c)$, $z=b+i$, $Q_j=T_Hz^j$, $A_0=Q_3/Q_2$ and $B_0=Q_4/Q_2$; primes denote $z$ derivatives. With $e_2=(s^2-p_2)/2$, $e_3=v_1v_2v_3$, the exact identity $T_HP_2=Q_2-\epsilon sQ_3+ce_2Q_4-\epsilon^3e_3Q_5$ gives this logarithmic-derivative expansion:
+
+$$
+\begin{aligned}
+F_{c,b}(v)&:=I_{P_2}(b,H)=j_2(b,H)+\epsilon s\ell+c(ap_2+ds^2)+O_{C^2}(\epsilon^3),\\
+\ell&=\operatorname{Im}A_0'=-2H\partial_xj_2,&
+d&=\tfrac12\operatorname{Im}[(A_0^2)'-B_0'],\\
+B_0&=z^2+10H-\frac{8H^2}{z^2+2H},&
+a&=\tfrac12\operatorname{Im}B_0'=1+8H^2\operatorname{Im}\frac z{(z^2+2H)^2}>\frac{99}{100}.
+\end{aligned}
+$$
+
+The remainder includes two derivatives in $v$: finite heat polynomials and the nonzero denominator are analytic on a fixed compact neighbourhood, so parameter Taylor estimates and these derivatives are uniform. The last bound uses $|z|<3/2$ and $|z^2+2H|\ge1-2H$, giving $a\ge1-12H_*^2/(1-2H_*)^2>99/100$. In fixed-sum directions the second derivatives of the $s,s^2$ terms vanish, so $w^T\nabla^2F_{c,b}\,w=2ca\|w\|^2+O(c^{3/2})\|w\|^2\ge c\|w\|^2$. Symmetry and integration along the same fixed-sum segment therefore give the strict variance bound
+
+$$
+F_{c,b}(v)\ge F_{c,b}(\bar v)+\frac c2\|v-\bar v\|^2.
+$$
+
+The averaged vector remains feasible, so every compact minimizer is diagonal. Put $g(s)=F_{c,b}(s/3,s/3,s/3)$; then $g'(s)=\epsilon\ell(b,H)+O(c)$ uniformly for $|s|\le\sqrt3$. Since $H(c)\ge H_*/2>0$, the strict spatial derivative sign gives a uniform positive lower bound for $\ell$. Sufficiently small $c$ makes $g'>0$; its retained $O(c)$ term cannot be ignored. The unique right-endpoint compact vector and the entire local double envelope are consequently
+
+$$
+\begin{aligned}
+s_*&=-\min\{\kappa,\sigma_c\},&t_*&=\epsilon s_*/3,&v_*&=(s_*/3,s_*/3,s_*/3),\\
+W_t&=Q_2-3tQ_3+3t^2Q_4-t^3Q_5,&
+D_c(b)&=\operatorname{Im}\left[-\frac{W_{t_*}'(b+i,H)}{W_{t_*}(b+i,H)}\right].
+\end{aligned}
+$$
+
+Here $Q_j(z,H)=T_Hz^j$; the unique left-endpoint vector is $-v_*$. Since $\kappa>0$, we have $t_*\ne0$, and $z^2(1-t_*z)^3$ has a triple nonorigin root, excluded by the physical simple-root promise. Every actual double vector is non-diagonal, making the variance bound strict. Endpoint and clock localization thus put every one of its allowed readings strictly above $D_c(b)$. First contract $v_*$ to $\lambda v_*$, $\lambda<1$; the exact raw formula supplies strict slack. Add a sufficiently small $(\delta,0,-\delta)$ to make the coordinates distinct and nonzero. As $\lambda\uparrow1,\delta\to0$, all budgets hold and actual endpoint readings tend to $D_c(b)$. It is the true physical infimum, but is unattained.
+
+At $b=\beta_{\rm heat}$ put $\Theta=S_c(b)=D_c(b)$. Every actual simple scalar is at most $\Theta$; every actual double scalar is strictly greater than $\Theta$. Declaring reports at or below $\Theta$ simple therefore classifies exactly, without deciding whether the simple supremum is attained. Physical approximation in both classes still defeats every positive uniform error allowance. No positive margin or closed-form algorithm for the threshold is asserted. The known fixed-clock variant must use its own simple envelope and critical radius; the double proof is unchanged. Optimizer selection requires sufficiently small budgets, rather than every $c<1/4$. It is not uniform as the clock cutoff tends to zero, since $\ell=0$ at zero time.
+
 **Leading displacement.** Write $H=H(c)$ and $b_0=b_0(H)$. Nearby, $\ell(b,H)=-2H\partial_xj_2(b,H)>0$; the drift-support bound and heat expansion give
 
 $$
@@ -763,7 +809,7 @@ $$
 
 For the first line use the support upper bound for a lower estimate, and the feasible reflected equal-coordinate vector above for an upper estimate. The threshold equation first gives $\beta_{\rm heat}=b_0+O_\kappa(\epsilon)$; Taylor expansion at $b_0$ then gives the second line. Multiplication by $b_0$ proves the radius estimate, and $H(c)=H_*+O(c)$ gives its alternative expansion. The fixed-clock problem has the same calculation.
 
-The constants $M_\kappa,c_\kappa$ are existential and unevaluated. This asymptotic result does not evaluate the complete positive-time minimax curve or exact optimizers, and it does not replace the earlier explicit zero-time estimates. Collisions concern the scalar only, not equality of full complex readings, actual $\Xi$ simplicity or other arithmetic generalizations. The following two positive-time operating points retain their explicit noise constants.
+The constants $M_\kappa,c_\kappa$ are existential and unevaluated. The local exact double envelope does not evaluate the simple envelope or the complete positive-time minimax curve, and it does not replace the earlier explicit zero-time estimates. Collisions concern the scalar only, not equality of full complex readings, actual $\Xi$ simplicity or other arithmetic generalizations. The following two positive-time operating points retain their explicit noise constants.
 
 ### A wider position interval throughout the original heat window {#sec-appm-local-quadrature-wider-window}
 
