@@ -36,6 +36,47 @@ $$
 
 :::
 
+尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
+
+$$
+K_S(u,v)=\frac{1}{a-i(u+v)},\qquad K_{B_a}(u,v)=\frac{1}{a+u+v}.
+$$
+
+两个核在开正方形之外均为零。
+
+::: {.lemma #lem-ou-cauchy-carleman-square-trace lean="D5/S3/Analytic/Fourier/CauchyCornerSquare.carleman_square_trace" title="平移 Carleman 正方形的迹范数"}
+
+设 $a>0$、$m\ge0$。$B_a$ 的核在 $\mathbb R^2$ 上平方可积，$B_a$ 为正的迹类算子，且
+
+$$
+\|B_a\|_1=\frac12\log(1+2m/a).
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-carleman-square-trace}
+
+取 $w>0$、$0<u<m$ 上的 Laplace 特征 $e^{-(a/2+u)w}$，在其余位置取零。相应的 Hilbert–Schmidt 算子 $A$ 给出 Gram 分解 $B_a=A^*A$。特征模平方的积分等于 $\operatorname{Tr}B_a=\|B_a\|_1$，先对 $w$ 积分便得到 $\int_0^m(a+2u)^{-1}\,du$。完整证明由 Lean 内核检查。
+
+:::
+
+::: {.lemma #lem-ou-cauchy-square-comparison lean="D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison" title="Cauchy 正方形的迹范数比较"}
+
+设 $a>0$、$m\ge0$。$S$ 与 $B_a$ 的核均在 $\mathbb R^2$ 上平方可积，$S$ 与 $S-iB_a$ 均为迹类，且同时有
+
+$$
+\|S-iB_a\|_1\le\sqrt2,\qquad
+\left|\|S\|_1-\frac12\log(1+2m/a)\right|\le\sqrt2.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-square-comparison}
+
+$S$ 与 $iB_a$ 的旋转 Laplace 表示共用空间指数因子。将系数之差分成等模的两个权重，得到两个 Hilbert–Schmidt 算子的乘积。系数估计与空间积分给出乘积的迹范数上界 $\sqrt2$，再由反三角不等式和 Carleman 迹范数公式得到对数估计。完整证明由 Lean 内核检查。
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
@@ -121,6 +162,8 @@ $$
 其中用了高斯积分及 $2\rho^2=1$。因此该 Bochner 积分在迹类中收敛，包括 $M=\infty$ 的情形。用有界且支撑有界的两个测试函数配对，配对积分的绝对值可由两函数的绝对值之积乘以 $e^{-\rho aw}$ 控制。这个控制函数可积，故 Fubini 定理给出上述标量核。再用稠密性及核的平方可积性，得到算子等式。取 $N=0$ 即得整个角块为迹类。任意可测输入尾部的同一上界见 [@lem-ou-cauchy-corner-tail]。
 
 ## 正方形比较与压缩
+
+Carleman 迹范数公式给出对数主项，正方形比较控制正方形角块的迹范数与该主项之差。压缩与尾部估计再处理长边多出的部分。 [@lem-ou-cauchy-carleman-square-trace] [@lem-ou-cauchy-square-comparison]
 
 令 $S=C_{a,m,m}$，并令 $B_a$ 为 $H_m$ 上以 $(a+u+v)^{-1}$ 为核的平移 Carleman 算子。记 $h_w(u)=e^{-wu}$。实 Laplace 表示为
 
