@@ -278,3 +278,40 @@ $$
 Therefore $Z$ at $s_1$ and $-Z$ at $s_2$ form a sign whose mean after averaging over $j,q$ is $(D_1+D_2)/2$. The sign $-qZ$ has mean $y(D_1+D_2)/2$. Use different fresh calls for these two readings. After accepting, they supply independent calibration and signal signs conditional on the experiment's shared offset. The calibration sign comes from the same unknown state and averaging over $q$ cancels its dependence on $y$.
 
 The acceptance bit depends only on the ordinate. The accepted offset phase for either setting differs from $c_2|\Gamma|$ by at most $5/128$, so both shifted sines at $|\Gamma|$ are at least $11/128$. With $hU/4<b|\Gamma|\le hU/2$, the two sign streams thus have a common positive contrast of order $hU$. The geometric waiting time is independent of the accepted reading and still has mean $1/p$. Apply the stopped reference walk and the same cap on raw calls to obtain the previous budget. The lower bound above covers the larger class of procedures that can also prepare a separate reference. [Budget from two streams with a common contrast](#ou-zeta-signed-window-contrast-cost)
+
+#### Which timing choices must stay private? {#ou-zeta-signed-window-timing-visibility}
+
+Use the frozen classical RH input and the measured sign model above. The hidden offset $\beta\in[-b,b]$ is sampled independently of the fresh zero ordinate. Its law can depend on the query frequency, the past, and either the nominal position $s$ or the shift sign $q$. If the law sees $q$, the signed prime target can be unidentifiable even with the full zero spectrum. If it sees $s$ and $q$ is private, any fixed nonempty finite cutoff can still make the target unidentifiable. Here $r,\epsilon$ are sufficiently small, with thresholds allowed to depend on the fixed cutoff. With the full spectrum and a fresh fair $q$ sampled after the offset, a single nominal position $s=2b$ attains the sharp call order
+$$
+\frac{r^{-4}\epsilon^{-2}\log(1/\alpha)}{b\log(1/b)}
+$$
+uniformly for sufficiently small $b>0$. This order counts calls to the measured-sign probe. In both impossibility statements, reference calls are allowed when the offset law can distinguish the preparation type.
+
+At a retained ordinate $\gamma$, put $a=\cos(b\gamma)$ and $d=\sin(b\gamma)$. Writing $\phi(\gamma)=\mathbb E e^{i\gamma\beta}$ and $y=\widehat K(u)$, the conditional sign mean is
+$$
+\operatorname{Re}\bigl(e^{i\gamma s}\phi(\gamma)(a+iqyd)\bigr).
+$$
+Use the two recovery kernels at the common shift $S=L+1$. Use the uncorrected kernel for input zero and mix it with the corrected kernel for input one, with weight $3\epsilon$ divided by their target separation. The two inputs have moment $r$ and target gap $3\epsilon$. The uncorrected quadratic edge gives $A^2y_0\to(c/2)(S-x)^2$ uniformly for $u=A+x$, $|x|\le L$. Thus $y_0,y_1\asymp r^2$ and $y_0/y_1=1+O(\epsilon)$ uniformly on the query window. [Whole-window lower bound](#ou-zeta-signed-whole-window)
+
+If $q$ is visible, at input $\ell$ take offsets $b$ and $-b$ with probabilities $(1+qy_{1-\ell})/2$ and $(1-qy_{1-\ell})/2$. Both inputs then give the same product $(a+iqy_0d)(a+iqy_1d)$ inside the real part for every real $s,\gamma$.
+
+For visible $s$ and a fixed finite cutoff, use the uniform offset law at input zero. Write $\phi_i^0$ for its moments at the distinct positive retained ordinates $\gamma_i$. At input one prescribe
+$$
+\phi_i=e^{-i\gamma_i s}\bigl(\operatorname{Re}(e^{i\gamma_i s}\phi_i^0)
++i(y_0/y_1)\operatorname{Im}(e^{i\gamma_i s}\phi_i^0)\bigr).
+$$
+These moments give the same conditional means for both $q$ and both signs of the ordinate. Their change from $\phi^0$ is $O(\epsilon)$ uniformly in $s,u$. To realize the change, let $V$ be the vector of the retained cosines and sines of $\beta$, and let $\bar V$ and $G$ be its mean and covariance under the uniform law. A linear combination of the entries of $V$ that is constant on the interval has all coefficients zero, by independence of the distinct exponential frequencies. Therefore $G$ is positive definite. If $\Delta$ lists the prescribed real moment increments, the density $1+(G^{-1}\Delta)^{\mathsf T}(V-\bar V)$ relative to the uniform law has mass one and realizes them. It is positive for sufficiently small $\epsilon$ at each fixed cutoff.
+
+Both constructions leave the two inputs with the same conditional binary law at every observed ordinate. Use a common offset law on reference calls if those calls are available. Iterated conditioning gives identical adaptive transcripts, and the disjoint success intervals give worst-case failure probability at least $1/2$.
+
+For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.
+
+For a fixed $k$, the normalized cosines at $\lambda_{nk}$ perturb the orthonormal half-integer cosine basis of $L^2(0,m)$. In the Taylor expansion of their synthesis operator, the term of degree $j$ has norm at most $(m\delta)^j/j!$ by orthonormality of the corresponding cosine or sine system and $\|x^j\|_\infty=m^j$. The perturbation norm is at most $e^{m\delta}-1$, so the synthesis operator is invertible with a uniform inverse bound. Expand the derivative of $\min(x,1)$ in the perturbed cosines with coefficients $a_{nk}$. Then $\sum_n|a_{nk}|^2\le C_m$ uniformly in $k$. Integration from zero is continuous from $L^2(0,m)$ into $C([0,m])$, so $\sum_n(a_{nk}/\lambda_{nk})\sin(\lambda_{nk}x)=1$ on $[1,3]$, with uniform convergence there.
+
+Given the absolute ordinate, assign an occurrence uniformly among its multiplicities. A selected occurrence $(n,k)$ has probability $p_{nk}$ proportional to $(\gamma_{nk}^2+1/4)^{-1}$. On it use the score
+$$
+-qZ\,\frac{a_{nk}}{M p_{nk}\lambda_{nk}\sin\lambda_{nk}},
+$$
+and use zero on unselected occurrences. Conditional on an occurrence and the current offset, averaging $-qZ$ gives $y\sin(\lambda_{nk}x)\sin\lambda_{nk}$. Thus the mean score is $y$ by averaging the $M$ integrated series. The disjoint occurrence labels and $p_{nk}\lambda_{nk}^2\gtrsim b^2$ give second moment at most $C_m/(Mb^2)$. Averaging over the auxiliary label given $q,Z,\Gamma$ preserves the mean and can only decrease the second moment.
+
+Apply the prime weights above to obtain conditional second moment $O_{f,L}(r^{-4}/[b\log(1/b)])$. Finite score tables have the same bound and can make the conditional bias at most $\epsilon/2$ by uniform convergence. Conditional Chebyshev and block medians give the upper call order even when the offset changes with the history. The earlier per-call divergence bound at offset zero is valid for arbitrary nominal positions, since its trigonometric inequalities are pointwise in $s$. Its factor $\mathbb E\sin^2(b\Gamma)=O(b\log(1/b))$ yields the matching lower order. [Full-ordinate divergence and block estimates](#ou-zeta-signed-window-ordinate-bit)
