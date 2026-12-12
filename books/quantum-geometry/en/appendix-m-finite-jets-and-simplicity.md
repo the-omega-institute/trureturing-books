@@ -547,6 +547,78 @@ Counts agree outside the band and differ by one inside it. No additional preserv
 
 This boundary requires every real center and arbitrarily small positive heights. It is an identifiability result, not a finite query algorithm, and uses different data from the weighted-noise example on the fixed imaginary axis. Transfer to actual $\Xi$ also requires the full response identity and coordinate normalization. The comparison argument determines no actual zero multiplicity and settles no broader arithmetic GRH.
 
+## A degree bound limits stationary heat times at one height {#sec-appm-finite-heat-stationary-times}
+
+The preceding identification questions vary the spatial samples. A different experiment fixes one positive height and varies only heat time: at how many times can the same reading be stationary? A known complete finite degree supplies an exact algebraic obstruction. The following is a complete manual derivation, not separately checked in Lean; it counts stationary times of a reading, not zero multiplicities or spatial maxima.
+
+Fix $N\ge1$, $y>0$ and a real odd polynomial
+
+$$
+P(z)=\sum_{k=0}^N a_kz^{2k+1},\qquad a_N\ne0.
+$$
+
+Its forward heat flow, extended polynomially to all real times, is
+
+$$
+G_t(z)=\sum_{k=0}^N\sum_{j=0}^k
+\frac{a_k(2k+1)!}{j!(2k+1-2j)!}\,t^jz^{2k+1-2j}.
+$$
+
+This is the finite sum $\exp(t\partial_z^2)P$; for $t\ge0$ the Gaussian moment formula gives the same forward heat flow. Define real-coefficient time polynomials $A(t)=G_t(iy)/i$ and $B(t)=G_t'(iy)$. Read only where $A(t)\ne0$:
+
+$$
+J(t,y)=\operatorname{Im}\left[-\frac{G_t'(iy)}{G_t(iy)}\right]
+=\frac{B(t)}{A(t)},\qquad
+\partial_tJ(t,y)=\frac{U(t)}{A(t)^2},\qquad
+U=B'A-BA'.
+$$
+
+Here $G_t'$ is a spatial derivative, while $A',B'$ are time derivatives. Set
+
+$$
+L=\frac{a_N(2N+1)!}{N!},\qquad
+C=\frac{a_{N-1}(2N-1)!}{(N-1)!}.
+$$
+
+The top two terms of the finite heat sum give directly
+
+$$
+\begin{aligned}
+[t^N]A&=Ly,& [t^N]B&=L,\\
+[t^{N-1}]A&=Cy-\frac{LN y^3}{6},&
+[t^{N-1}]B&=C-\frac{LN y^2}{2}.
+\end{aligned}
+$$
+
+Thus $A,B$ both have exact degree $N$, and the nominal degree-$2N-1$ term of $U$ cancels. The next coefficient is
+
+$$
+\begin{aligned}
+[t^{2N-2}]U
+&=([t^N]B)([t^{N-1}]A)-([t^{N-1}]B)([t^N]A)\\
+&=\frac{NL^2y^3}{3}>0.
+\end{aligned}
+$$
+
+Hence $U$ has **exact degree $2N-2$**. The total multiplicity of the real roots of a nonzero real polynomial cannot exceed its degree. At each fixed $y>0$, there are therefore at most $2N-2$ stationary real times in the reading's domain, counted with multiplicity; the same bound holds for forward times $t\ge0$. Excluding denominator zeros can only reduce the count. No preservation of real roots by heat is assumed; in particular, this applies to every finite source $P(z)=z\prod_{j=1}^N(1-q_jz^2)$, $q_j>0$, including repeated weights. Attainment of the bound is not claimed.
+
+The cubic boundary is directly calculable. Take $P(z)=z-z^3/2$, so $G_t(z)=(1-3t)z-z^3/2$ and
+
+$$
+U(t)=3y^3,\qquad
+\partial_tJ(t,y)=\frac{3y}{(1-3t+y^2/2)^2}>0
+\quad\left(t\ne\frac{1+y^2/2}{3}\right).
+$$
+
+This realizes zero stationary times when $N=1$. The degree restriction matters: the linear source $P(z)=az$ ($a\ne0$, the excluded case $N=0$) always gives $J=1/y$, while for $\kappa>0$ the convergent heat series of the infinite real-zero source $S(z)=\sin(\kappa z)/\kappa$ gives
+
+$$
+\exp(t\partial_z^2)S=e^{-\kappa^2t}S,\qquad
+J_S(t,y)=\kappa\coth(\kappa y).
+$$
+
+The latter reading is defined and stationary at every positive height and every nonnegative time. Its source has simple real zeros but is not a finite polynomial. Finite-degree control of temporal readings supplies neither a complete finite degree bound for actual $\Xi$ nor a decision about its zero simplicity; we now return to comparison classes with arithmetic-shaped growth.
+
 ## Explicit comparison classes and the arithmetic boundary {#sec-appm-finite-jets-arithmetic-boundary}
 
 Take $F(z)=\sin(\pi z)/(\pi z)$ with removable value one at zero. The [paired sine product](https://dlmf.nist.gov/4.22.E1) gives $u_j=1/j^2$ and $m_j=1$, so the base has order one and only simple zeros. Choose integer anchors beyond both the disk and every sample modulus, and half-integers $T_n\to\infty$; set $\epsilon_n=T_n^{-2}$ and use the tail satisfying the budget. The inserted points never coincide with old zeros. If $W$ has rational coefficients, the whole compensation formula admits exact rational checking.
