@@ -215,6 +215,7 @@
         - [RH 四站路径的轴向 Spin 交叉](appendix-a-native-rh-axial-crossover.md)
       - [全局 RH 谱实现与观测](appendix-a-native-rh-global-observables.md)
       - [平稳前向圆轨道的逼近与实际代价](appendix-a-native-rh-stationary-circle-cost.md)
+      - [任意固定跨度的前向圆轨道对数代价](appendix-a-native-rh-all-horizon-circle-cost.md)
       - [高斯模型混合、固定阈值与前向网格](appendix-a-native-rh-gaussian-mixtures.md)
       - [拼接下的内在传输](appendix-a-native-transport-concatenation.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)

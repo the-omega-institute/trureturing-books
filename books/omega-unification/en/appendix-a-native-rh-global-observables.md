@@ -400,6 +400,15 @@ the closed and strict infima over the full and finite periodic classes.
 The [signed lag-measure dual](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-dual)
 attains its maximum at positive tolerance, without implying a primal minimizer or a finitely supported multiplier.
 
+For every fixed $H>0$ the [logarithmic construction](appendix-a-native-rh-all-horizon-circle-cost.md#sec-rh-all-horizon-cost)
+gives strictly feasible continuous path laws. Combining it with the full-class lower bound and comparing with the constant-speed result above,
+we obtain, with $D=\log(1/\delta)$,
+
+$$
+V_H(\delta)=\Theta_H(D),\qquad
+\mathcal L_H(\delta)=\frac{H\rho_0}{2\pi M}(D+\log D)^2+O_H(D).
+$$
+
 On the [nonempty range guaranteed by the actual derivatives](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-horizon),
 $0<H\le H_{\rm grid}$, let $\alpha\in(\pi/2,\pi)$ satisfy $\tan(\alpha/2)=\alpha$
 and put $\kappa_{\rm circ}=(1-\cos\alpha)/\alpha$. Then
@@ -409,19 +418,20 @@ V_H(\delta)=\frac{H\rho_0}{2M\kappa_{\rm circ}}D+o_H(D),\qquad
 \frac{D V_H(\delta)}{\mathcal L_H(\delta)}\longrightarrow\frac\pi{\kappa_{\rm circ}}.
 $$
 
-Here $D=\log(1/\delta)$ and $\kappa_{\rm circ}$ is the geometric loss constant,
+Here $\kappa_{\rm circ}$ is the geometric loss constant,
 distinct from the squared spectral mass $\kappa$ above.
 The [complete upper-bound proof](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-sharp)
 uses finite rotating blocks, a logarithmic taper and a nonnegative residual density,
 with positive transition duration in every competing law.
 The [binary benchmark](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-binary) retains its own exact cost expansion.
-The value remainder here is $o_H(D)$.
-A logarithmic upper bound and optimal coefficient at arbitrary $H$, small-positive-tolerance minimizers and uniqueness,
+The local value remainder proved here is $o_H(D)$.
+The optimal general-horizon coefficient, small-positive-tolerance minimizers and uniqueness,
 a bounded value remainder or second term, and the inner dual atom extremum remain unresolved.
 At zero tolerance the full class is exactly feasible but every feasible law has infinite expected actual length;
 the constant-path zero-cost threshold and strict boundary are proved in the [tolerance analysis](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-slack).
 [Gaussian model mixtures, fixed thresholds and forward grids](appendix-a-native-rh-gaussian-mixtures.md)
-gives finite-window error floors, actual path costs and a necessary coarse-width population for that construction subclass, while retaining the full-class problem at arbitrary horizons.
+gives actual path costs for that subclass and, under the four stated count assumptions,
+finite-window error floors and a necessary population of coarse grids.
 The following speed-cap and proper-time results retain their respective constant-speed scope.
 
 ## A sharp speed order for constant-speed native circles

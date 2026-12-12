@@ -396,6 +396,14 @@ $$
 [有符号时差测度对偶](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-dual)在正容差取到最大值，
 但不蕴含原始最小律或有限支撑乘子。
 
+对每个固定 $H>0$，[任意固定跨度的前向圆轨道对数代价](appendix-a-native-rh-all-horizon-circle-cost.md#sec-rh-all-horizon-cost)
+给出严格可行的连续路径律。结合全类下界，与上面的常速结果比较，令 $D=\log(1/\delta)$，有
+
+$$
+V_H(\delta)=\Theta_H(D),\qquad
+\mathcal L_H(\delta)=\frac{H\rho_0}{2\pi M}(D+\log D)^2+O_H(D).
+$$
+
 在[实际导数所保证的非空范围](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-horizon)
 $0<H\le H_{\rm grid}$ 内，令 $\alpha\in(\pi/2,\pi)$ 满足 $\tan(\alpha/2)=\alpha$，
 $\kappa_{\rm circ}=(1-\cos\alpha)/\alpha$，则
@@ -405,12 +413,12 @@ V_H(\delta)=\frac{H\rho_0}{2M\kappa_{\rm circ}}D+o_H(D),\qquad
 \frac{D V_H(\delta)}{\mathcal L_H(\delta)}\longrightarrow\frac\pi{\kappa_{\rm circ}}.
 $$
 
-这里 $D=\log(1/\delta)$，$\kappa_{\rm circ}$ 是几何损失常数，区别于前面的平方谱质量 $\kappa$。
+这里 $\kappa_{\rm circ}$ 是几何损失常数，区别于前面的平方谱质量 $\kappa$。
 [完整上界证明](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-sharp)使用有限旋转块、对数渐消和非负剩余密度，
 每个竞争律均具有正转向时长；[二值基准](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-binary)保留其自身的精确代价展开。
-值函数余项这里只是 $o_H(D)$。任意 $H$ 的对数上界与最优系数、小正容差最小律及唯一性、值的有界余项或第二项、对偶内原子极值仍未确定。
+局部值函数余项这里只得到 $o_H(D)$。一般跨度的最优系数、小正容差最小律及唯一性、值的有界余项或第二项、对偶内原子极值仍未确定。
 零容差下完整类精确可行而每个律期望实际长度无穷；常路径的零代价阈值与严格边界见[容差分析](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-slack)。
-[高斯模型混合、固定阈值与前向网格](appendix-a-native-rh-gaussian-mixtures.md)进一步给出该构造子类的有限时窗误差下界、实际路径代价与必要的粗网格模型比例，并保留任意跨度的全类问题。
+[高斯模型混合、固定阈值与前向网格](appendix-a-native-rh-gaussian-mixtures.md)给出该子类的实际路径代价，并在所列四个计数条件下给出有限时窗误差下界与必要的粗网格模型比例。
 以下限速与固有时结果继续针对其各自的常速类。
 
 ## 常速原生圆轨道的尖锐限速阶
