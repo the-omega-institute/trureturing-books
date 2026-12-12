@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7334923560cd4ace69f88cc626652843c8235eee",
-  "pinned_at": "2026-12-12T12:35:06Z",
+  "commit": "72152639285555bc8a78c8eeb4d38e0121709e1b",
+  "pinned_at": "2026-12-12T13:25:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2499,8 +2499,21 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.AllPathWeakGap.all_path_weak_gap_relative_asymptotic",
       "kind": "theorem",
       "statement_id": "sha256:2e62ae5c3d5468256ffcd6250507d6ab114eb4d689da1e57a51e15aee5155a36",
-      "line": 530,
+      "line": 529,
       "signature": "theorem all_path_weak_gap_relative_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteOffsetLocalization.finite_offset_near_minimizers_localize": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteOffsetLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteOffsetLocalization.finite_offset_near_minimizers_localize",
+      "kind": "theorem",
+      "statement_id": "sha256:72b22bc49508c71000b45d34869a7419f410602bf2a3faa4dc96cc749ff8c95d",
+      "line": 221,
+      "signature": "theorem finite_offset_near_minimizers_localize : let readCost (input : ℝ × ℝ × ℝ × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2537,8 +2550,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapWeakGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapWeakGap.fixed_cap_weak_gap_asymptotic",
       "kind": "theorem",
-      "statement_id": "sha256:0c3cc0b1ead745cabfd4b94ec620557441a9f5f6786f0e7348e0128495d8b5f2",
-      "line": 538,
+      "statement_id": "sha256:3ec216d9c7e07166c4d13228e24871cdb68e5b40bac00335286f1f881606b9e0",
+      "line": 533,
       "signature": "theorem fixed_cap_weak_gap_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
@@ -2550,8 +2563,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.moving_cap_weak_gap_asymptotic",
       "kind": "theorem",
-      "statement_id": "sha256:ca8195b27f3250aa6d1fc4c2e4b79745d2d32a870635ab0fc8fb99a3724002f9",
-      "line": 353,
+      "statement_id": "sha256:3a65676ad38038d670c3a6a59484a00e06f4b1e656c09c5efee34d6fe81fccf8",
+      "line": 245,
       "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
@@ -2618,8 +2631,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedMovingCapWeakGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SaturatedMovingCapWeakGap.saturated_moving_cap_weak_gap_asymptotic",
       "kind": "theorem",
-      "statement_id": "sha256:319a679027ec3585a39749a80efde337cd3a78a708b999f79f7f93749083d6bd",
-      "line": 313,
+      "statement_id": "sha256:727bc72f3c33109dff4269e811580629111ee4989075976e9843a8179c9ebd01",
+      "line": 304,
       "signature": "theorem saturated_moving_cap_weak_gap_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
@@ -2632,7 +2645,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic",
       "kind": "theorem",
       "statement_id": "sha256:1b669d6f32193f3d3bcbbcf3ed24aec618872a71ba2e627d1484c564e7c39a56",
-      "line": 462,
+      "line": 453,
       "signature": "theorem subcritical_joint_weak_gap_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",

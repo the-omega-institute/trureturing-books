@@ -154,3 +154,27 @@ The stationary expression is continuous and strictly increasing in the positive 
 :::
 
 A scalar trial of excess at most $E$ has $|y-z(w)|\le\sqrt{E/A}$. Applying this estimate to a directional Hessian sample requires a lower bound by the scalar profile in the same normalization, up to a controlled error. The supporting-tangent inequality is given by Boyd and Vandenberghe. [Convex Optimization, §3.1.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=83)
+
+## Depths of Near-Minimizing Hessian Samples
+
+The scalar optimizer also determines the depths of almost optimal directional samples. Use the weights and the finite-offset hypothesis $W(t)\to w\in\mathbb R$ from [@thm-app-m-nyman-moving-cap-weak-gap].
+
+::: {.theorem #thm-app-m-nyman-finite-offset-localization title="Localization of finite-offset Hessian samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteOffsetLocalization.finite_offset_near_minimizers_localize"}
+Let $H(t,p)$ be the normalized directional Hessian, and $Q(t)$ its infimum over feasible samples. Take any eventually feasible path $p(t)$ with depths $0<u(t)<v(t)\le1$ and unit directions. If
+$$
+\frac{H(t,p(t))-Q(t)}{t^2}\longrightarrow 0,
+$$
+then
+$$
+\frac{v(t)-u(t)}{2t}\longrightarrow z(w),
+\qquad
+\frac{1-(u(t)+v(t))/2}{t}\longrightarrow \max(w,z(w)),
+$$
+where $z(w)>0$ is the unique minimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
+:::
+
+::: proof
+The finite-offset value law fixes the limiting scaled sample value. The pure-anchor bound first forces both depths to approach one. In the scaled variables $y=(v-u)/(2t)$ and $r=(1-(u+v)/2)/t$, feasibility gives $r\ge y>0$. The local lower bound contains a positive quadratic term, an inverse cube, and a positive radial square. The bounded sample value keeps $y$ and $r$ bounded and keeps $y$ away from zero, so the coefficients can be replaced by their limits. The scalar quadratic gap controls $y-z(w)$. For $r\ge y$, the radial excess $(r-w)^2-(y-w)_+^2$ bounds $(r-\max(w,y))^2$, giving the mean-depth limit. The full proof is checked by the Lean kernel.
+:::
+
+Below the switching offset $k$, the scaled half-gap and mean deficit have the same limit. At $w=k$ they both tend to $k$. At $w>k$, the half-gap tends to $k$ and the mean deficit tends to $w$. These are qualitative limits at finite offsets. Uniform rates and the corresponding sample geometry at infinite offsets remain open here. [Variational Analysis, Theorem 7.33](https://sites.math.washington.edu/~rtr/papers/rtr169-VarAnalysis-RockWets.pdf#page=274)
