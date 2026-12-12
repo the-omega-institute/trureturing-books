@@ -541,7 +541,69 @@ $$
 \end{aligned}
 $$
 
-The recurrence never divides by zero, so its local power series uniquely determines the sine source; the entire-function identity theorem extends equality globally. At any point where no factor vanishes, the product tail has an absolutely convergent logarithm and is nonzero. Thus the factors specify all zeros with their actual multiplicities. Comparison with the simple sine zeros determines exactly the stated multiset. Conversely, Euler's sine product and the preceding actual Gaussian heat identity give this source and its nonzero scalar multiplier. For every $0<c<1/4$ and every $h\ge0$, the spatial peak is therefore the displayed $k\coth k$, with all clocks tied. A finite source cannot satisfy the stationarity accumulation condition. This does not classify persistent stationarity at a specified positive clock for infinite sources, nonsymmetric moving centres, Gaussian factors or sources prepared as the budget varies.
+The recurrence never divides by zero, so its local power series uniquely determines the sine source; the entire-function identity theorem extends equality globally. At any point where no factor vanishes, the product tail has an absolutely convergent logarithm and is nonzero. Thus the factors specify all zeros with their actual multiplicities. Comparison with the simple sine zeros determines exactly the stated multiset. Conversely, Euler's sine product and the preceding actual Gaussian heat identity give this source and its nonzero scalar multiplier. For every $0<c<1/4$ and every $h\ge0$, the spatial peak is therefore the displayed $k\coth k$, with all clocks tied. A finite source cannot satisfy the stationarity accumulation condition. The converse at a prescribed positive clock also requires the heat factors below; nonsymmetric moving centres, Gaussian factors and sources prepared as the budget varies remain outside this classification.
+
+**The positive-clock converse and Laguerre resonances.** Keep the same normalized multiset fixed as the budget varies. Write $\mathscr D_q(c,h)=\partial_hM_q(c,h)$, taking the right derivative at zero, so $\mathscr D_q(c,0)=D_q(c)$. On any bounded complex $h$ region the preceding Gaussian bound applies after reducing $c$ so that $4|c||h|<1$. Thus the series for $S_q,B_q$ converge locally for countable sources too, with $S_q(0,h)=B_q(0,h)=1$; the quotient $M_q=B_q/S_q$ and its derivatives are uniformly analytic over $0\le h\le H_*$. Its identification with the spatial maximum still uses the established small-budget range with a unique centered peak. Write $e_k=e_k(q),s_k=3^k/(2k+1)!$. If $e_n-s_n=\delta_n\ne0$ is the first sine coefficient defect, then $n\ge2$. The following is a manual derivation, not Lean verification:
+
+$$
+\begin{aligned}
+R_n(h)&=\mathcal A_{2n-2}(h)+2h\mathcal A_{2n-3}(h),\\
+\mathscr D_q(c,h)&=-4(n-1)n(2n+1)\delta_nR_n(h)c^n+O_q(c^{n+1}),\\
+R_2&=1,&R_3&=1-10h,&R_4&=1-28h+140h^2.
+\end{aligned}
+$$
+
+The remainder is uniform on the original interval with any fixed finite number of $h$ derivatives. To prove the first-defect formula, finite monomial heat gives
+
+$$
+\begin{aligned}
+\mathcal A_d'&=-d(d-1)\mathcal A_{d-2}\quad(d\ge2),\\
+\mathcal A_{d+1}&=\mathcal A_d-2hd\mathcal A_{d-1}\quad(d\ge1),\\
+S_q&=\sum_{k\ge0}e_kc^k\mathcal A_{2k+1},&
+B_q&=\sum_{k\ge0}e_kc^k(2k+1)\mathcal A_{2k}.
+\end{aligned}
+$$
+
+Subtract the sine quotient, whose denominator is also nonzero. The first difference is $\delta_nc^n[(2n+1)\mathcal A_{2n}-\mathcal A_{2n+1}]$; all lower quotient coefficients are clock independent. Differentiate this first difference and apply the recurrence twice to obtain the exact identity
+
+$$
+(2n+1)\mathcal A'_{2n}-\mathcal A'_{2n+1}
+=-4(n-1)n(2n+1)R_n.
+$$
+
+Analyticity supplies the controlled remainder, and $R_n(0)=1$ recovers the initial-clock formula. Higher factors can vanish at positive clocks. Set $k=n-2$; coefficient comparison of the finite sums gives
+
+$$
+\begin{aligned}
+R_n(h)&=(-4h)^kk!L_k^{(3/2)}(1/(4h)),\qquad h\ne0,\\
+L_k^{(3/2)}(x)&=\sum_{j=0}^k\frac{(-1)^j}{j!}
+\binom{k+3/2}{k-j}x^j.
+\end{aligned}
+$$
+
+The right side extends through zero as a polynomial of exact degree $k$ and constant term one. To establish the required zero properties directly, use Rodrigues' formula
+
+$$
+L_k^{(3/2)}(x)=\frac{x^{-3/2}e^x}{k!}
+\frac{d^k}{dx^k}\left(e^{-x}x^{k+3/2}\right).
+$$
+
+Against any polynomial of degree below $k$, integration with weight $x^{3/2}e^{-x}$ and $k$ integrations by parts gives zero. Exponential decay removes the boundary terms at infinity. At zero, derivatives of the bracketed expression have order at most $k-1$ and are $O(x^{5/2})$, so those terms vanish too; all integrals converge absolutely. If there were fewer than $k$ sign-changing positive zeros, take the product of their linear factors as the lower-degree polynomial. Its product with $L_k^{(3/2)}$ has one strict sign away from finitely many points, contradicting orthogonality for a positive weight. Thus there are exactly $k$ distinct positive simple zeros. Reciprocal substitution gives exactly $n-2$ positive simple zeros of $R_n$.
+
+$$
+\begin{aligned}
+\mathcal E&=\bigcup_{n\ge3}\{h>0:R_n(h)=0\},\\
+\sum_{j=1}^k\xi_j&=k(k+3/2)\quad(k\ge1),\qquad L_k^{(3/2)}(\xi_j)=0,\\
+\min\{h>0:R_{k+2}(h)=0\}
+&=\frac1{4\max_j\xi_j}\le\frac1{4(k+3/2)}\longrightarrow0.
+\end{aligned}
+$$
+
+$\mathcal E$ is a countable set of positive real algebraic numbers. Zero is outside it but is an accumulation point; the root sum follows from the two highest coefficients. Thus even the original cap $H_*=1/32768$ cannot exclude resonances at all orders. This proves resonances arbitrarily close to zero, without asserting density or a minimum order.
+
+Now fix $h_0\in(0,H_*)\setminus\mathcal E$. If the source is not sine, entire analyticity gives a finite first defect with a nonzero coefficient in $\mathscr D_q(c,h_0)$, so the derivative has one strict sign at sufficiently small positive budgets. Consequently exact stationarity at distinct $c_j\to0$, exact stationarity at every sufficiently small positive budget, the sine entire function and the sine multiset are equivalent. The nonzero sine heat scalar proves the reverse implications. Small enough budgets also satisfy $h_0<H(c)$. In particular every transcendental clock in the original interval obeys this converse.
+
+At $R_n(h_0)=0$ the first defect gives only $O(c^{n+1})$; division by that zero factor cannot recover the source coefficient. This obstructs the finite-order inference. It does not construct a nonsine infinite source persistently stationary at that fixed exceptional clock. That infinite-source converse remains unresolved here. The preceding highest-coefficient proof already excludes persistent stationarity for every finite source, including exceptional clocks.
 
 **Finite-order cancellation cannot identify the infinite source.** Write $e_k=e_k(q)$ and $s_k=3^k/(2k+1)!$. For every integer $r\ge1$, the initial peak derivative satisfies the exact equivalence
 
@@ -560,6 +622,8 @@ $$
 
 The coefficient of $c^r$ in $V-3$ is $(r+1)(4r+6)(e_{r+1}-s_{r+1})$, proving the formula. It remains valid when the bracket vanishes, without claiming a leading term. A source other than sine must have a first coefficient defect by analyticity. That defect determines the strict sign of the initial derivative at sufficiently small budgets; it does not alone determine the optimal clock on a positive interval.
 
+There is also a finite-order equivalence at positive clock: if $R_n(h_0)\ne0$ for $2\le n\le r$, then $\mathscr D_q(c,h_0)=O(c^{r+1})$ if and only if $e_k=s_k$ for $1\le k\le r$. The first-defect formula excludes every earlier defect. Conversely, heated-source coefficient matching and the sine heat scalar give this order directly, without requiring nonresonance.
+
 Every finite $r$ is attainable by actual finite, distinct positive weights. Put $a_j=3/(\pi^2j^2)$, vary only the first $r$ weights and retain $a_{r+1},\ldots,a_N$. The head power-sum map and its Jacobian at the original head are
 
 $$
@@ -571,7 +635,16 @@ q^{(N)}&=(w_1(N),\ldots,w_r(N),a_{r+1},\ldots,a_N).
 \end{aligned}
 $$
 
-The tail power sums tend to zero. The real inverse-function theorem therefore gives real solutions $w(N)\to(a_1,\ldots,a_r)$ for every sufficiently large $N>r$. Their head weights remain positive and distinct, with $\min_jw_j(N)>a_{r+1}$, so they also avoid the fixed tail. The resulting finite source matches the complete sine power sums through order $r$, including total sum $1/2$; Newton's identities give the required coefficient matching. Its degree is exactly $2N+1$, with real distinct remote roots and a simple origin, and $D_{q^{(N)}}=O(c^{r+1})$. Finite degree excludes sine, so some later defect must be nonzero. Degree may grow with $r$, consistently with fixed-degree rigidity; the inverse-function proof supplies no numerical $N(r)$ or common cutoff. Positivity and exact normalization also give these finite matching sources and the countable sources all the physical budgets immediately below.
+The tail power sums tend to zero. The real inverse-function theorem therefore gives real solutions $w(N)\to(a_1,\ldots,a_r)$ for every sufficiently large $N>r$. Their head weights remain positive and distinct, with $\min_jw_j(N)>a_{r+1}$, so they also avoid the fixed tail. The resulting finite source matches the complete sine power sums through order $r$, including total sum $1/2$; Newton's identities give the required coefficient matching. Its degree is exactly $2N+1$, with real distinct remote roots and a simple origin, and $D_{q^{(N)}}=O(c^{r+1})$. Finite degree excludes sine, so some later defect must be nonzero. Degree may grow with $r$, consistently with fixed-degree rigidity; the inverse-function proof supplies no numerical $N(r)$ or common cutoff. The same inverse-function argument realizes either sign of any sufficiently small first defect. Fix $n\ge2$, vary the first $n$ weights and replace the head targets by
+
+$$
+\Phi_k(w)=\sum_{j=1}^na_j^k+\sum_{j>N}a_j^k
++\mathbf1_{k=n}(-1)^{n-1}n\delta,\qquad 1\le k\le n.
+$$
+
+Choose an open target ball whose inverse keeps the weights positive, distinct and above $a_{n+1}$. Make the last-coordinate perturbation smaller than half its radius, then make the tail power-sum vector smaller than the other half. Thus some $\eta_n>0$ allows every $|\delta|<\eta_n$ and every sufficiently large $N>n$ to give such finite real weights. Newton's identities give $e_k=s_k$ for $k<n$ and $e_n=s_n+\delta$, with exact total sum $1/2$. Once $n,\delta,N$ are chosen, this degree-$2N+1$ source is fixed for all small budgets, without budget-dependent preparation.
+
+If $h_0\in(0,H_*)$ is a root of $R_n$ and $\delta\ne0$, divide the actual derivative by $c^n$ and extend analytically through zero. Its $h$ derivative at $(0,h_0)$ is $-4(n-1)n(2n+1)\delta R_n'(h_0)\ne0$. The analytic implicit-function theorem gives an exact stationary branch $h_q(c)=h_0+O(c)$. Choose the sign of $\delta$ to make this derivative negative; the branch consists of strict local temporal maxima. The opposite sign gives local minima. Small budgets ensure $0<h_q(c)<H(c)$, with the actual spatial peak still centered. This asserts no global optimal clock and does not make the branch constant; the finite-source budget count already excludes accumulating stationary budgets at one fixed clock. Positivity and exact normalization give all these finite sources and the countable sources the physical budgets immediately below.
 
 **The original physical budgets survive.** Both finite source pairs and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
 
