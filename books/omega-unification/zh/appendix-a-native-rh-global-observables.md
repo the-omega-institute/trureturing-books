@@ -469,3 +469,126 @@ $$
 \frac{H}{2\pi MB}(D+\log D)^2+O_H(D).
 $$
 若要求精确的固有时 RH 核，则任意正固有时长所需的平均坐标时间均为无穷。
+
+## 固有时与坐标时的局部同步
+
+`ARGUED` 对有符号原生圆的两种时钟读数保留同一随机初相位和同一 RH 正虚部 $\Gamma$。其概率律对每个出现项赋予质量 $a_\gamma/M$，其中 $a_\gamma=2/(\gamma^2+1/4)$、$M=K(0)$。按超静态固有时模型，令 $B=c/\rho_0$、$\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$。交叉时钟的期望重叠为
+$$
+S(\tau,t)=\mathbb E\cos(\Gamma\tau-\Omega t).
+$$
+记 $m_2=\mathbb E\Omega^2>0$、$L=\log(1/\tau)$。对任意固定 $r>0$，当正 $\tau$ 充分小时，$S(\tau,\cdot)$ 在 $[-r,r]$ 上有唯一最大点 $t_*(\tau)$，且它为正内点，满足
+$$
+t_*(\tau)=\frac{B}{2\pi M m_2}\,\tau L^2+O(\tau L).
+$$
+相对于在 $t=0$ 读数的增益及同步后的损失分别为
+$$
+\begin{aligned}
+S(\tau,t_*)-S(\tau,0)
+&=\frac{B^2}{8\pi^2 M^2m_2}\,\tau^2 L^4+O(\tau^2 L^3),\\
+1-S(\tau,t_*)
+&=\frac{U(\tau)}{M}
+-\frac{B^2}{8\pi^2 M^2m_2}\,\tau^2 L^4+O(\tau^2 L^3)
+\sim\frac{\tau L}{2M},
+\end{aligned}
+$$
+其中 $U=M-K$。同一个 $t_*(\tau)$ 也是 $[0,r]$ 上的唯一最大点。
+
+### 初始坐标时导数
+
+由 $0<\Omega<B$，可在期望内对坐标时求各阶导数。特别地，
+$$
+A(\tau)=\partial_t S(\tau,0)=\mathbb E[\Omega\sin(\Gamma\tau)].
+$$
+令 $X=1/\tau$。计入重数的正虚部计数满足 $N_+(X)=O(X\log X)$。原生圆的加权分部求和估计给出
+$$
+\mathbb P(\Gamma>X)=O(\log X/X),\qquad
+\mathbb E[\Gamma\,\mathbf1_{\Gamma\le X}]
+=\frac{\log^2 X}{2\pi M}+O(\log X).
+$$
+由 $\gamma^3a_\gamma\le2\gamma$，截断三阶矩满足 $\mathbb E[\Gamma^3\mathbf1_{\Gamma\le X}]=O(X^2\log X)$。因此在 $A(\tau)$ 中省去 $\Gamma>X$ 的代价为 $O(\tau L)$。在 $\Gamma\le X$ 上，以 $\Gamma\tau$ 替换 $\sin(\Gamma\tau)$ 的代价为 $O(\tau^3 X^2\log X)=O(\tau L)$。又因在无穷远处 $B-\Omega=O_B(\Gamma^{-2})$，函数 $\Gamma(B-\Omega)$ 有界，故截断一阶矩中以 $B$ 替换 $\Omega$ 的代价为 $O(\tau)$。综合得到
+$$
+A(\tau)=\frac{B}{2\pi M}\tau L^2+O(\tau L)>0
+$$
+对充分小的正 $\tau$ 成立。
+
+### 一致的坐标时曲率与最优重叠
+
+令 $D(\tau,t)=-\partial_t^2 S(\tau,t)=\mathbb E[\Omega^2\cos(\Gamma\tau-\Omega t)]$。对实数 $a,b$，圆弦的三角不等式给出
+$$
+1-\cos(a-b)\le 2(1-\cos a)+2(1-\cos b).
+$$
+由 $\mathbb E[1-\cos(\Gamma\tau)]=U(\tau)/M$ 和 $\Omega^4\le B^2\Omega^2$，得到一致界
+$$
+0\le m_2-D(\tau,t)\le 2B^2U(\tau)/M+B^2m_2t^2.
+$$
+在满足 $0<r_0\le1/(2B)$ 的任意固定区间 $[-r_0,r_0]$ 上，当 $\tau$ 充分小时有 $m_2/2\le D(\tau,t)\le m_2$。一阶导数在该区间严格递减，在零点为正，且
+$$
+\partial_t S(\tau,r_0)=A(\tau)-\int_0^{r_0}D(\tau,u)\,du<0
+$$
+对充分小的 $\tau$ 成立。故此区间只有一个临界点，且它是最大点。恒等式 $A(\tau)=\int_0^{t_*}D(\tau,u)\,du$ 先给出 $A(\tau)/m_2\le t_*\le 2A(\tau)/m_2$。由于 $U(\tau)/M=O(\tau L)$、$t_*^2=O(\tau^2L^4)=o(\tau L)$，在 $0\le u\le t_*$ 上一致有 $D(\tau,u)=m_2+O(\tau L)$。因此
+$$
+t_*=\frac{A(\tau)}{m_2}\bigl(1+O(\tau L)\bigr),\qquad
+S(\tau,t_*)-S(\tau,0)
+=\int_0^{t_*}uD(\tau,u)\,du
+=\frac{A(\tau)^2}{2m_2}\bigl(1+O(\tau L)\bigr).
+$$
+代入一阶导数的渐近式即得上述公式。由 $S(\tau,0)=K(\tau)/M$ 可得同步后的损失。将固定版本库中含线性系数 $c_0$ 的尖点式代入，还得到
+$$
+1-S(\tau,t_*)=\frac{\tau L}{2M}-\frac{c_0\tau}{M}
+-\frac{B^2}{8\pi^2 M^2m_2}\tau^2L^4+O(\tau^2L^3).
+$$
+
+为将唯一性推广到任意固定 $[-r,r]$，取 $r_0=\min(r,1/(2B))$。对每个固定的 $t\ne0$，有 $S(0,t)<1$。若取到等号，所有不同的压缩后虚部均须落在 $(2\pi/t)\mathbb Z$ 内，与压缩后集合无穷且有界矛盾。故 $S(0,t)$ 在紧集 $r_0\le|t|\le r$ 上一致小于一。又有 $\sup_t|S(\tau,t)-S(0,t)|\le(\mathbb E|e^{i\Gamma\tau}-1|^2)^{1/2}=\sqrt{2U(\tau)/M}$。由于 $S(\tau,0)\to1$，充分小的 $\tau$ 下，$[-r,r]$ 上的最大点只能位于严格凹区间内。
+
+### 同步率的低阶系数
+
+`ARGUED` 沿用 $A(\tau)=\partial_t S(\tau,0)$、$m_2=\mathbb E\Omega^2$、$L=\log(1/\tau)$，并记 $d=\log(2\pi)$。计入解析重数的正虚部计数 $N_+$ 满足累积 Riemann–von Mangoldt 界
+$$
+N_+(u)=\frac{u}{2\pi}(\log u-d-1)+O(\log^2 u).
+$$
+令 $n(u)=(\log u-d)/(2\pi)$、$g_B(u)=2u\Omega(u)/(u^2+1/4)$，其中 $\Omega(u)=u/\sqrt{1+(u/B)^2}$。有限部分
+$$
+C_B=\lim_{T\to\infty}\left[
+\sum_{0<\gamma\le T}g_B(\gamma)-\frac{B}{2\pi}(\log T)^2
++\frac{Bd}{\pi}\log T\right]
+$$
+存在，截断误差为 $O_B(\log^2 T/T)$。事实上，$g_B(u)=2B/u+O_B(u^{-3})$ 且 $g'_B(u)=O_B(u^{-2})$。对 $u\ge1$，计数余项 $E(u)=N_+(u)-u(\log u-d-1)/(2\pi)$ 为 $O(\log^2(2u))$。在 $(T,R]$ 上分部积分，得到 $\int g_B\,dE$ 的尾部由 $|g_B(T)E(T)|+\int_T^\infty |g'_B(u)E(u)|\,du=O_B(\log^2 T/T)$ 控制。另一个余项 $(g_B(u)-2B/u)n(u)$ 在无穷远处绝对可积。参考原函数为 $(2B/u)n(u)$ 从 $1$ 到 $T$ 的积分，所有不超过 $1$ 的出现项直接计入 $C_B$。
+
+从原子权重为 $g_B(\gamma)$ 的测度中减去 $[1,\infty)$ 上的 $(2B/u)n(u)\,du$，以 $F_B(u)$ 表示累积余项。于是 $F_B(0)=0$，且 $u\ge1$ 时 $F_B(u)-C_B=O_B(\log^2(2u)/u)$。令 $k(v)=\sin v/v$ 且 $k(0)=1$，分部积分给出
+$$
+\int_0^\infty k(\tau u)\,dF_B(u)
+=C_B-\int_0^\infty (F_B(u)-C_B)\tau k'(\tau u)\,du
+=C_B+O_B(\tau L^2).
+$$
+由 $F_B$ 有界且 $k$ 衰减，无穷远端边界项为零。由 $v\le1$ 时 $|k'(v)|=O(v)$、$v\ge1$ 时 $|k'(v)|\le2/v$，绝对收敛的导数积分在 $[0,1]$、$[1,1/\tau]$、$[1/\tau,\infty)$ 三段上的贡献分别为 $O_B(\tau^2)$、$O_B(\tau L^2)$、$O_B(\tau L^2)$。
+
+$MA(\tau)/\tau$ 中的参考项为
+$$
+\frac B\pi\int_\tau^\infty \frac{\sin x}{x^2}(\log x+L-d)\,dx .
+$$
+对 $0<s<1$，分部积分及 Laplace 正则化的余弦积分给出
+$$
+\int_0^\infty x^{s-2}\sin x\,dx=\frac{\Gamma(s)\cos(\pi s/2)}{1-s}.
+$$
+减去 $1/s$ 等价于在 Mellin 加权前从 $\sin x/x^2$ 中减去 $\mathbf 1_{(0,1)}(x)/x$，所得函数在 $s=0$ 附近解析。其常数项与线性项系数为
+$$
+c_1=1-\gamma_E,\qquad c_2=1-\gamma_E+\frac{\gamma_E^2}{2}-\frac{\pi^2}{24}.
+$$
+所以 $\sin x/x^2$ 和 $(\sin x/x^2)\log x$ 在 $[\tau,\infty)$ 上的积分分别为 $L+c_1+O(\tau^2)$ 与 $-L^2/2+c_2+O(\tau^2L)$。令
+$$
+P_B(L)=\frac{L^2}{2}+(c_1-d)L+c_2-dc_1+\frac{\pi C_B}{B},
+$$
+即得
+$$
+A(\tau)=\frac{B\tau}{\pi M}P_B(L)+O_B(\tau^2L^2).
+$$
+
+在 $0\le t\le t_*(\tau)=O_B(\tau L^2)$ 上，一致曲率界给出 $-\partial_t^2 S(\tau,t)=m_2+O_B(\tau L)$。由唯一局部最大点的驻点和增益积分公式，得到
+$$
+\begin{aligned}
+t_*(\tau)&=\frac{B\tau}{\pi M m_2}P_B(L)+O_B(\tau^2 L^3),\\
+S(\tau,t_*)-S(\tau,0)
+&=\frac{B^2\tau^2}{2\pi^2 M^2m_2}P_B(L)^2+O_B(\tau^3 L^5).
+\end{aligned}
+$$
+因此多项式的平方给出 $\tau^2$ 阶重叠增益的五个对数系数。由精确基准损失 $U(\tau)/M$ 减去此增益，可得同步后的损失，其主项仍为 $\tau L/(2M)$。
