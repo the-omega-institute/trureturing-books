@@ -61,6 +61,70 @@ In the feedback loop take $x_i=\|P_i\|_{\rm op}$, $A_i=P_i/x_i$ for $i\ge1$, $\e
 
 For general real purifications, the worst-case expectation has bounds $\Omega(4^k)$ and $O((2+4\sqrt2)^k)$, and its optimal growth rate remains open. If the row marginal $BB^{\mathsf T}$ is invariant under all eight translations of $\mathbb F_2^3$, a calculation in the Walsh basis gives $O(4^k)$ for every choice of retention rates, with the worst-case order attained when $c_i=1$ throughout. [Diagonal sensitivity and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423588634) · [Upper bound for general real purifications](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425509870) · [Bound for translation-invariant row marginals](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425452955)
 
+## How much memory does one-shot confirmation of three Robin rays require? {#robin-one-shot-memory}
+
+The reader in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-1) makes one binary measurement at a public endpoint. The click probability must be at least $\delta=3/64$ when all three arithmetic addresses are nonzero modulo the odd integer $M\ge3$. It must be zero if any residue vanishes. The reader's operations may depend on the public frame number and endpoint. Its dimension $d$ counts all persistent memory, including any random seeds or classical records still in use. The following direct derivation uses Loning's prefix separation and packing argument.
+
+**A common endpoint distinguishes any two different residue triples.** Order the residues $x_j$ by current offset $j=0,1,2$. Let $C$ denote the center substep, $B_b$ the corner substep $b=1,2,3$, and $R$ the cyclic shift $(Rx)_j=x_{j-1\bmod 3}$. With column vectors $\mathbf 1=(1,1,1)^{\mathsf T}$ and $v=(0,1,2)^{\mathsf T}$, these updates are $C(x)=4x+3\mathbf 1$ and $B_b(x)=4R^{b-1}x+v$. Put $g=\gcd(M,9)$. The updates preserve $x_0+4x_1+7x_2\equiv3\pmod g$, since cyclic shifts multiply the weighted sum by $4$ or $7$ modulo nine and the weighted sum for $v$ is $18$. Every state reached from the sentinel $(1,1,1)$ thus lies in the set $S$ of $K=M^3/g$ triples satisfying this congruence.
+
+Three substeps make a frame. Take the full frames $A=C^3$, $P=B_1C^2$, and $Q=B_2C^2$, with the rightmost operation applied first. Then $PA^{-1}$ translates by $w=(-3,-2,-1)^{\mathsf T}$. Conjugation by $Q$ and $Q^2$ gives the translations by $64Rw$ and $64^2R^2w$. As $64$ is invertible modulo $M$, these translations generate the same subgroup as those by the columns $w,Rw,R^2w$. The column matrix has determinant of absolute value $18$ and a two-by-two minor of absolute value $1$, so its Smith normal form is $\operatorname{diag}(1,1,18)$. The subgroup has $M^3/\gcd(M,18)=K$ elements and is exactly the kernel of the weighted sum modulo $g$.
+
+Let $r$ be the order of the permutation $A$ on $S$. The word $PA^{r-1}$ realizes the translation $PA^{-1}$ in $r$ frames. Choose $m\ge 2$ divisible by both $r$ and the order of $Q$. The two conjugate translations have words $Q^k(PA^{r-1})Q^{m-k}$ for $k=1,2$, also of length divisible by $r$. Each generator's inverse is a positive power of that generator, so every translation has a blueprint word of length divisible by $r$. There are finitely many translations. Padding their words with the identity block $A^r$ makes all lengths equal to some $L$. Starting at the sentinel, $L$ frames therefore suffice to reach every state in $S$, and any two prefixes can be compared at frame $2L$. For a later endpoint, give all inputs the same padding frames before applying the two length-$L$ words.
+
+Take distinct $x,y\in S$ and write $h=y-x$. Choose $a$ with $h_a\ne0$. There are $M^2/g$ triples $z\in S$ with $z_a=0$. For each of the other two coordinates, forbidding $z_j=-h_j$ removes at most $M/g$ choices, since the coefficient of the remaining variable is coprime to $g$. Thus one can choose $z$ for which all three entries of $z+h$ are nonzero. The length-$L$ translation by $z-x$ sends the two prefixes to $z$ and $z+h$. Their click probabilities at the same endpoint differ by at least $\delta$.
+
+**Packing in trace distance.** The common continuation followed by the final click measurement defines an effect $0\le E\le I$ on the prefix memory. For a state difference $H=\rho-\sigma$, the positive and negative spectral parts each have trace $\|H\|_1/2$. Hence $|\operatorname{Tr}(EH)|\le\|H\|_1/2$, so the $K$ prefix memory states are pairwise at trace distance at least $\delta$.
+
+Translate $I/d$ to the origin. Every density matrix is at [trace distance at most one](lean:D5/S3/Quantum/Foundation/FiniteTraceDistance.traceDistance_le_one) from it. In the $(d^2-1)$-dimensional real space of traceless Hermitian matrices, surround each prefix state with an open ball of radius $\delta/2$ in the norm $\|H\|_1/2$. These balls are disjoint and lie in a ball of radius $1+\delta/2$. If all prefix states are pure, choose a unit-vector representative for each. The trace distance $\sqrt{1-|\langle u,v\rangle|^2}$ is at most $\|u-v\|_2$, since the latter squared minus the former squared is $|1-\langle u,v\rangle|^2\ge0$. The same volume comparison then applies to the unit ball in $\mathbb R^{2d}$. The bounds are
+
+$$
+\begin{aligned}
+K &\le (1+2/\delta)^{d^2-1} &&\text{(mixed states allowed)},\\
+K &\le (1+2/\delta)^{2d} &&\text{(pure prefix states)}.
+\end{aligned}
+$$
+
+To reproduce the sieve modulus $M$ from §39.11, take the largest power of each odd prime that does not exceed $3\,157\,846$, and multiply these powers. Then $K=M^3/9$ has $13\,667\,536$ binary digits, so $K>2^{13\,667\,535}$. Since $1+2/\delta=131/3<2^6$, the bound for a 10-qubit reader allowing mixed states is less than $2^{6(2^{20}-1)}$. For a 20-qubit reader with pure prefix states, it is less than $2^{6\cdot2^{21}}$. Both are smaller than $K$, so the two kinds of reader need at least **11** and **21** qubits, respectively.
+
+### Why does a finite multiplier table give a uniform click probability? {#robin-one-shot-multiplier-table}
+
+Fix the sieve modulus $M$ from §39.11 and put $\delta=3/64$. For each residue triple $z$ with no zero coordinate, let $X=\prod_{i=0}^2\sin^2(\pi a z_i/M)$ for a uniform multiplier $a$ modulo $M$. We seek a single table of $N=2^{27}$ multipliers whose average exceeds $\delta$ for every such $z$. This direct derivation follows Loning's division by rank. Sample $N$ independent uniform multipliers and bound the probability that the table average fails for any $z$.
+
+An integer vector $v\in[-4,4]^3$ is a short relation if $v\cdot z\equiv0\pmod M$. The rank is the dimension of the span of these vectors over $\mathbb Q$. Put $c_k(h)=(-1)^{|h|}\binom{2k}{k+h}/4^k$, with value zero when $|h|>k$. Expand each $\sin^{2k}(\pi a z_i/M)$ in Fourier coefficients and average over $a$. Only the terms with zero exponent modulo $M$ survive. Thus, for $1\le k\le4$,
+
+$$
+\mathbb E X^k=\sum_{\substack{v\in[-k,k]^3\cap\mathbb Z^3\\v\cdot z\equiv0\pmod M}}\ \prod_{i=0}^2 c_k(v_i).
+$$
+
+**Rank zero.** Only the zero vector contributes, so $\mathbb EX^k=c_k(0)^3$. The fourth-degree Taylor polynomial bounds $e^{-2X}$ from above for $X\ge0$. Substituting the four moments gives $\mathbb E e^{-2X}\le868649/1048576$. Write $\overline X$ for the mean of the $N$ independent samples. The exponential Markov inequality and $\ln u\le u-1$ give $\Pr(\overline X\le\delta)\le\exp[-N(1-868649/1048576-2\delta)]<e^{-0.077N}$. There are at most $M^3$ inputs of this rank.
+
+**Rank one.** Write $\mu=\mathbb EX$ and $\nu=\mathbb EX^2$. If $[-2,2]^3$ contains no nonzero relation, both moments are as in rank zero. Otherwise choose a relation there and divide it by 2 if its coordinates have common divisor 2. The modulus is odd, so the resulting primitive vector is also a relation, and its integer multiples give every relation in this smaller cube. Sign changes and coordinate permutations preserve the moments. A primitive direction supported on just one coordinate would force that residue to vanish. For the other directions the moment formula gives the following values.
+
+| Absolute coordinates of the primitive direction | $\mu$ | $\nu$ |
+| --- | ---: | ---: |
+| No nonzero relation in the smaller cube | $1/8$ | $27/512$ |
+| $(0,1,1)$ | $3/16$ | $105/1024$ |
+| $(0,1,2)$ | $1/8$ | $21/512$ |
+| $(1,1,1)$ | $3/32$ | $45/2048$ |
+| $(1,1,2)$ | $1/8$ | $31/512$ |
+| $(1,2,2)$ | $1/8$ | $13/256$ |
+
+Apply $e^{-sX}\le1-sX+s^2X^2/2$ with $s=(\mu-\delta)/\nu>0$. The exponential Markov inequality gives $\Pr(\overline X\le\delta)\le e^{-N(\mu-\delta)^2/(2\nu)}$. All six exponents have coefficient at least $1/20$. For each of the $9^3-1=728$ nonzero short vectors, choose any coordinate where the coefficient is nonzero and fix the other two coordinates of $z$. The remaining linear congruence has at most four solutions since that coefficient has absolute value at most four. This gives at most $2912M^2$ inputs of rank one.
+
+**Rank at least two.** Choose two independent short relations. Some two-by-two minor $D$ of their coefficient matrix is nonzero with $|D|\le32$. For each choice of the residue outside those two columns, multiply by the adjugate of the selected submatrix to obtain a congruence of the form $Dx=b\pmod M$ for each remaining residue. Each has at most 32 solutions. This gives at most $728^2\cdot32^2 M$ inputs of rank at least two.
+
+For each input, group the first-moment character terms by the number of nonzero frequencies. The result is $\mathbb E X=(1+P/2-Q/4)/8$, where $P$ counts the unordered pairs with $z_i=\pm z_j$ and $Q$ counts the relations $z_0\pm z_1\pm z_2\equiv0\pmod M$. If two different sign choices were valid, their sum or difference would force some $2z_i$ to vanish, so $Q\le1$. If $Q=0$, then $\mathbb E X\ge1/8$. If $Q=1$, then $\mathbb E X\ge3/32$ and $X\le27/64$ for every multiplier. For the latter bound, choose angles in $[0,\pi]$ and use the signs in the relation to write the three absolute sines as $\sin A,\sin B,|\sin(A+B)|$. If $A+B>\pi$, replace $A,B$ by $\pi-A,\pi-B$. The three factors are then sines of the angles of a triangle. Concavity of $\log\sin$ bounds their product by $(\sqrt3/2)^3$. Squaring gives $27/64$, and continuity covers the boundary.
+
+For independent samples in $[0,1]$ with mean at least $p$, the inequality $e^{-su}\le1-u+ue^{-s}$ optimized over $s\ge0$ gives a probability at most $e^{-ND(x\Vert p)}$ that the average is at most $x<p$. Here $D(x\Vert p)=x\ln(x/p)+(1-x)\ln((1-x)/(1-p))$. When $p\le1/2$, the value and first derivative at $p$ vanish, and the second derivative $1/(u(1-u))$ is at least $1/(p(1-p))$ on $[x,p]$. Integration gives $D(x\Vert p)\ge(p-x)^2/(2p(1-p))$. For $Q=0$, use $(x,p)=(3/64,1/8)$ to obtain $25/896$. For $Q=1$, divide $X$ by $27/64$ and use $(x,p)=(1/9,2/9)$ to obtain $1/28$. In either case the failure probability is less than $e^{-0.025N}$.
+
+Finally, $\ln M<0.7\cdot4\,555\,847<0.024N$. The sieve above gives the bit length used here. The sum of failure probabilities over all three classes is at most
+
+$$
+e^{-0.005N}+2912e^{-0.002N}+728^2\cdot32^2\,e^{-0.001N}<1.
+$$
+
+Each exponent has magnitude greater than $40$ and the coefficients sum to less than $2^{30}$. Since $e>2$, this proves the final inequality. So at least one fixed multiplier table works. Prepare its 27-qubit index register in an equal superposition, use the index to control the three phase qubits, and measure the phase qubits to obtain the table average. If any residue vanishes, every multiplier gives zero click probability. The 30-qubit bound concerns persistent memory in an ideal single pass with exact gates. The time to build the table and the gate count for controlled updates are separate resources.
+
 ## Preserving the diagonal readings
 
 For the following manual derivation, each attempt receives at most $n$ independent copies of the **original state** $R$. Joint measurements are allowed. Every attempt must succeed with probability at least $a>0$ at every step and on every input. A rejection can be retried with fresh copies. Different steps have independent preparations and randomness. The instrument knows the step number and retention, and carries no measurement record from one step to the next. The path consists of the accepted outcomes. We compare path distributions by total variation, the supremum of $|\Pr(A)-\widetilde{\Pr}(A)|$ over events $A$.
