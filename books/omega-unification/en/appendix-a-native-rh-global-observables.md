@@ -718,3 +718,56 @@ $$
 \delta\left(\frac{G^2}{\sqrt{G^2+B^2}}-\frac{\gamma_0^2}{\sqrt{\gamma_0^2+B^2}}\right),
 $$
 which grows without bound as $G\to\infty$ with $\delta$ fixed. This example varies the positive spectral law while preserving the reference cusp and mass. For fixed $B,L>0$, take $\delta=\epsilon/2$ and $G=\sqrt{2L/\delta-\gamma_0^2}$ as $\epsilon$ decreases to zero. The inequality $|1-\cos x|\le x^2/2$ then yields the quadratic bound $Lt^2$, and the change in $C_B/B$ is asymptotic to $\sqrt{L\epsilon}$. Thus the square-root rate is sharp in its exponent even for perturbations of the actual kernel within the positive spectral class.
+
+## Recovering prime powers from the synchronization coefficients
+
+`ARGUED` The dependence on the speed parameter $B$ distinguishes every signed arithmetic term in the clock calculation. Keep the total mass $M$ fixed at $K(0)$ and let $K_{\rm bg}$ be the explicitly known part of the corrected kernel obtained by subtracting all Mangoldt ramps. The complete ramp formula gives, for $t\ge0$,
+$$
+K(t)=K_{\rm bg}(t)+\sum_{n\ge2}K_n(t),\qquad
+K_n(t)=\Lambda(n)\left(\frac{e^{t/2}}n-e^{-t/2}\right)\mathbf1_{t\ge\log n}.
+$$
+[complete ramp formula](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtLaplace.lean#L81)
+
+The background retains the elementary and trivial-zero terms and has the same expansion at zero as $K$. For $b>1/2$ the contribution of a nonzero ramp to $H(b)=b\int_0^\infty e^{-bt}(M-K(t))dt$ is
+$$
+-F_n(b),\qquad F_n(b)=\frac{b\,\Lambda(n)n^{-b-1/2}}{b^2-1/4}.
+$$
+To integrate the ramp, evaluate the exponentials from $\log n$ to infinity. Their integrals differ by $n^{-b-1/2}((b-1/2)^{-1}-(b+1/2)^{-1})$ before multiplication by $b\Lambda(n)$. The separated ramp integral diverges when $b\le1/2$. For $b>1/2$, Tonelli applies to the positive terms and $\Lambda(n)\le\log n$ gives convergence. The contribution to $m_2(B)$ is $-B^2F_n(B)/M$.
+
+Let $J_B=C_B/B$ and define $J_{\rm bg}(B)$ by the same convergent formula with $K_{\rm bg}$. For $B>1/2$ the positive difference $P(B)=J_{\rm bg}(B)-J_B$ is
+$$
+P(B)=\sum_{n\ge2}P_n(B),\qquad
+P_n(B)=\frac{2\Lambda(n)}{\pi\sqrt n}
+ \int_0^\infty\frac{B^2\cosh^2 v}{B^2\cosh^2 v-1/4}\,
+              e^{-B\log(n)\cosh v}\,dv .
+$$
+Indeed $P=(2/\pi)\int_0^\infty \sum_n F_n(\sqrt{B^2+u^2})du$. Substitute $u=B\sinh v$. The positive integrals converge collectively. For $a>0$ use $\cosh v\ge1+v^2/2$ to bound the integral of $e^{-a\cosh v}$ by $e^{-a}\sqrt{\pi/(2a)}$. The rational factor stays between $1$ and $(1-1/(4B^2))^{-1}$. The resulting series is bounded by a constant depending on $B$ times $\sum_{n\ge2}n^{-B-1/2}\sqrt{\log n}$. The full corrected kernel still defines $J_B$ for all $B>0$.
+
+### Exact inversion and first omitted prime power
+
+Write $F=\sum_n F_n$. Changing variables to $y=B^2+u^2$ gives
+$$
+P(\sqrt{x})=\frac1\pi\int_x^\infty\frac{F(\sqrt{y})}{\sqrt{y-x}}\,dy,\qquad x>1/4.
+$$
+Apply the same half-order integral once more. Tonelli and $\int_x^y((y-v)(v-x))^{-1/2}\,dv=\pi$ give
+$$
+\int_x^\infty\frac{P(\sqrt v)}{\sqrt{v-x}}\,dv=\int_x^\infty F(\sqrt{y})\,dy.
+$$
+Taking the negative derivative in $x$ recovers $F(\sqrt{x})$, since $F$ is continuous by uniform convergence on compact subintervals of $b>1/2$. This recovers the absolutely convergent Dirichlet series $\sum_n\Lambda(n)n^{-s}$ for every real $s>1$. The first index of a nonzero coefficient is determined by the exponential decay rate at infinity, and multiplication by its exponential factor gives the coefficient. Subtract that exact term and repeat to recover the full sequence of weights.
+
+The synchronization curve also displays this ordering before inversion. For fixed $n$ with $\Lambda(n)>0$, substitute $v=w/\sqrt{B\log n}$ in $P_n(B)$. The rational factor tends uniformly to one and the Gaussian argument for $\mathcal K_0$ gives
+$$
+P_n(B)\sim \sqrt{\frac{2}{\pi B}}\frac{\Lambda(n)}{\sqrt{n\log n}}\,n^{-B}.
+$$
+Suppose the exact responses of all prime powers smaller than $q$ have been subtracted and $q$ is the first remaining power. If $r>q$ is the next power, the relative contribution from $n\ge r$ is $O((q/r)^B)$. To see this, fix $B_0>1/2$ and majorize the tail for $B\ge\max(B_0,1)$ by a constant times
+$$
+B^{-1/2}r^{-(B-B_0)}
+       \sum_{n\ge r}\frac{\Lambda(n)n^{-B_0-1/2}}{\sqrt{\log n}}.
+$$
+The leading coefficient and the decay rate can therefore be read off from the residual $P_{\ge q}$:
+$$
+-\lim_{B\to\infty}\frac{\log P_{\ge q}(B)}B=\log q,\qquad
+\lim_{B\to\infty}\sqrt{\frac{\pi B}2}\,q^BP_{\ge q}(B)
+ =\frac{\Lambda(q)}{\sqrt{q\log q}}.
+$$
+This recovers the prime-power signature of the complete kernel from exact data across speed parameters. Each subtraction uses the full response of the earlier term.
