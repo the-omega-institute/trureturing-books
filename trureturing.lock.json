@@ -28035,6 +28035,19 @@
       "line": 270,
       "signature": "theorem exists_unitaryRep_ker_subset {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {U : Set G} (hU : U ∈ 𝓝 (1 : G)) : ∃ (n : ℕ) (ρ : G →ₜ* Matrix.unitaryGroup (Fin n) ℂ), ∀ g, ρ g = 1 → g ∈ U"
     },
+    "D5/S3/Quantum/Analysis/Hankel/CarlemanFourier.continuousKernel_fourier": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CarlemanFourier",
+      "name": "D5.S3.Quantum.Analysis.Hankel.continuousKernel_fourier",
+      "kind": "theorem",
+      "statement_id": "sha256:2f679621d74794c574e26a6dbd58ef6ac0a6d928ea249e0f434c80330d276ab4",
+      "line": 397,
+      "signature": "theorem continuousKernel_fourier (ξ : ℝ) : 𝓕 (fun w : ℝ => (continuousKernel w : ℂ)) (ξ / (2 * π)) = (carlemanSpectrum ξ : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation.finiteOffDiagonal_phaseMean_error": {
       "module": "D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation",
       "name": "D5.S3.Quantum.Analysis.Hankel.finiteOffDiagonal_phaseMean_error",
