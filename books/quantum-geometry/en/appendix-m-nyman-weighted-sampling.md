@@ -487,6 +487,49 @@ Each implication localizes its samples before the cap comparison. On those famil
 
 Either sign of the anti-diagonal direction is allowed. A fixed positive cap still admits the near-minimizing samples above. The characterization covers bounded oscillation of $c/s$.
 
+#### Near-minimizers for every shrinking cap
+
+Centering the cap increment at the colliding depths extends the localization law to all shrinking caps, including $c$ much larger than $s$. In the exact cap expansion, write $A_1,A_{2,c},I_{3,c}$ for the three smooth cost remainders $\mathtt{anchorFirst}$, $\mathtt{anchorSecond}$, and $\mathtt{innerThird}$. Let $D_-$ denote the second derivative at $(1,1)$ in direction $(1,-1)/\sqrt2$. The correction is
+
+$$
+J_c=c(\alpha+2\beta)D_-A_1+c^2(\alpha+\beta)D_-A_{2,c}+c^3\beta D_-I_{3,c}.
+$$
+
+::: {.theorem #thm-app-m-nyman-shrinking-cap-localization title="Centered curvature and near-minimizers for shrinking caps" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedShrinkingCapLocalization.weighted_shrinking_cap_localization"}
+Keep the weights, $s$, and the admissible samples of [@thm-app-m-nyman-near-minimizer-localization]. Let $c=c(\varepsilon)$ be eventually positive with $c\to0$, let $M=c^5m$, and let $L$ be the zero-cap infimum of [@thm-app-m-nyman-joint-curvature-limit]. There is $K\ge0$ such that eventually
+
+$$
+|M-L-J_c|\le Kcs.
+$$
+
+Write $B=4(\alpha+\beta)$ and $q=Cc$. There is one constant $C\ge0$ for all weights, shares, and shrinking cap paths. With this $C$, eventually $|M-L-J_c|\le q(L-B)$ and every admissible sample with $u\ge1/3$ satisfies
+
+$$
+(1-q)(H_0-L)-2q(L-B)\le H_c-M\le (1+q)(H_0-L)+2q(L-B).
+$$
+
+Every eventually admissible sample family satisfies $(H_c-M)/s\to0$ exactly when
+
+$$
+\frac{1-v}{s}\to0,\qquad
+\frac{v-u}{s}\to(6/5)^{1/4},\qquad
+\frac{(d_1+d_2)^2}{s}\to0 .
+$$
+
+:::
+
+::: proof
+On $1/3\le u<v\le1$, the unit-weight zero-cap anchor Hessian minus $4$ controls the depth displacement from $(1,1)$ and $(d_1+d_2)^2$. With weight $\alpha+\beta$, the excess controls these two quantities multiplied by $\alpha+\beta$. Swapping the two depths leaves each smooth remainder unchanged. At the corner this makes its two diagonal Hessian entries equal. The change in its unit directional value from the anti-diagonal value is then proportional to $(d_1+d_2)^2$. Bounded third derivatives control depth variation, and the relative bound of [@thm-app-m-nyman-outer-hessian-cap-relative] controls the singular outer increment. For all nonnegative weights, $0\le c\le1/2$, and legal samples in the box, these estimates give the theorem's uniform bound
+
+$$
+|H_c-H_0-J_c|\le Cc\, [H_0-4(\alpha+\beta)] .
+$$
+
+The zero-cap minimizer and finite-cap trial points of arbitrarily small error lie in this depth box for sufficiently small $\varepsilon$. Taking the two infima gives $|M-L-J_c|\le Cc[L-4(\alpha+\beta)]$, and the joint curvature limit bounds the bracket by a constant times $s$. The same comparison transfers $o(s)$ excess between the finite and zero caps. Applying it also at the auxiliary cap $c'=s$ gives the three geometric limits from the bounded-ratio characterization. The full proof is checked by the Lean kernel.
+:::
+
+These conclusions apply to every rate $c\to0$, with no restriction on the ratio $c/s$. The fixed positive-cap behavior is a separate problem.
+
 ### Only the anchor reading has uncertainty
 
 ::: {.theorem #thm-app-m-nyman-weighted-anchor-only-no-minimum title="Exact infimum and limiting collision depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/WeightedAnchorOnlyInfimum.weighted_anchor_only_infimum"}
