@@ -732,7 +732,7 @@ $$
 =\ell/\pi+1/2 .
 $$
 
-最后一项用到 $g$ 的偶性及其在正半轴的单调性。$f(\theta)=\|F_\theta-C_0\|_1$ 为周期函数，反三角不等式给出 $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$。每段 $[\theta_p,\theta_{p+1}]$（$\theta_n=2\pi$）的左端样值与段内平均之差至多为该段变差。因此
+最后一项用到 $g$ 的偶性及其在正半轴的单调性。[标量总变差的 Lean 证明](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanSpectrumVariation.carlemanSpectrum_variation) 验证了 $g$ 在全频率轴上的总变差等于 $|g'|$ 的积分，且两者均为 $1/2$。$f(\theta)=\|F_\theta-C_0\|_1$ 为周期函数，反三角不等式给出 $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$。每段 $[\theta_p,\theta_{p+1}]$（$\theta_n=2\pi$）的左端样值与段内平均之差至多为该段变差。因此
 
 $$
 \left|\sum_{p=0}^{n-1} f(\theta_p)-n\int_0^{2\pi}f(\theta)\,\frac{d\theta}{2\pi}\right|
