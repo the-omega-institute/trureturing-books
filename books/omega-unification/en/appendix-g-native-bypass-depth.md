@@ -554,3 +554,36 @@ M(v)\ge-C(\|s\|^2+\|r\|^2+\|t\|\|r\|).
 $$
 
 Taking expectations and applying Cauchy–Schwarz bounds the score below by $-O(pb+p^2+p^{3/2})$. The target score is $-g+O(pb+p^2)$ by the Laurent identity and vanishing attenuation coefficient. Thus $g=O(pb+p^{3/2})$. For $p\le g^{2/3}$ the first term is $o(g)$, giving the required lower bound. Larger values already suffice.
+
+## A smaller sufficient record loss {#ou-native-slot-tilted}
+
+Keep the [independent records](#ou-native-slot-advantage) on the regular obstructed branch with fixed nonzero count offset. The two-slot repair works at $p=C_0g^{2/3}$ with $C_0=[15(2-\sqrt2)]^{2/3}$.
+
+Let $A$ conjugate by $\mathbf k$ and $B(z)=\mathbf i z h_0^{-1}$ with $h_0=(1+\mathbf i+\mathbf j+\mathbf k)/2$. Put $e=\exp(-\mathbf k\pi/8)$, $n=(\mathbf i+\mathbf j)/\sqrt2$ and $f=en$. Since $e^{-1}\mathbf i e=n$, the images under $B$ are $enh_0^{-1},-eh_0^{-1}$. In the orthonormal pair $e,f$, $A$ acts by reflection and the compression of $B$ is
+$$
+\begin{pmatrix}\alpha&-\beta\\\beta&\alpha\end{pmatrix},
+\qquad \alpha=1/\sqrt2,\quad\beta=1/2.
+$$
+
+Only this compression enters when one history applies $B$. When both apply it, orthogonality cancels it. For the input $xe+yf$ with $x=\sqrt{1-p}$ and $y=-\sqrt p$, the overlap at the two selected slots $a<b$ before outside masks is
+$$
+v^{|\delta_a|}\alpha^{|\delta_b|}+2\beta xy\delta_a\delta_b .
+$$
+
+As before mask the other four positions independently. In the baseline law $J$ the late bit now flips with probability $q=(1-\alpha)/2$. Using $2\sum_{a<b}\delta_a\delta_b=j^2-h$, the previous compensation works unchanged with $m=30gv^2/(\beta\sqrt{p(1-p)})$. It remains to check the modified zero-mode masses.
+
+Set $r=(1-p)/p$, $s=(1-q)/(1-p)$ and $t=q/p$. The late bit is $b$ with probability $(b-1)/15$. A neighbour shift divides the mass by $r$ on an absent bit and multiplies it by $r$ on a present bit. The final zero-mode mass at $M$ divided by $Q(M)$ is therefore
+$$
+R(M)=u_0-ms+6g(1/r-1)+
+\sum_{b\in M}\left[g(r-1/r)-m(t-s)(b-1)/15\right].
+$$
+
+For $p\sim C_0g^{2/3}$, $g(r-1/r)$ tends to zero from above and $m(t-s)\to1$. Thus only bits two through six have negative coefficients. The minimum ratio is $u_0-mq/p+g(5r+1/r-6)$.
+
+For a finer boundary write $X=g^{1/3}$, $z=1-u_0\asymp D\ell$, so $X^2=o(z)$ and $z=o(X)$. At $p=C_0 X^2+aX^3+c zX^2$ put $\eta=(aX+c z)/C_0$. Direct expansion gives
+$$
+\min_M R(M)=-z+\tfrac32\eta-\tfrac{15}8\eta^2+
+\tfrac72 C_0 X^2+5X(1-\eta)/C_0+o(X^2).
+$$
+
+For fixed $a,c$ the allocation succeeds eventually for $a>-10/3$ and fails for $a<-10/3$. At equality it succeeds precisely for $c\ge2C_0/3$, since at the finer equality the coefficient of $X^2$ is $7C_0/2-25/(6C_0^2)>0$. These boundaries apply to this particular allocation.
