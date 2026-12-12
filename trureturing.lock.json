@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "48417e790c83f5ee8a954c409ceadbb5478be2e6",
-  "pinned_at": "2026-12-12T04:03:36Z",
+  "commit": "fbff456e9afd559c24c23f3d91415347b715fb6d",
+  "pinned_at": "2026-12-12T04:57:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -33560,6 +33560,19 @@
       "line": 28,
       "signature": "theorem positive_interior_grid_algebraic_obstruction (r ur ui vr vi s t : ℝ) (hr_pos : 0 < r) (hr_lt_one : r < 1) (hsum_re : ur + vr = 2) (hsum_im : ui + vi = 0) (he_re : ur * s + vr * t + s * t + 3 - 3 * (s + t) = 0) (he_im : ui * s + vi * t = 0) (hs : s = ur ^ 2 + ui ^ 2) (ht : t = vr ^ 2 + vi ^ 2) (hnorm : (ur * vr - ui * vi) ^ 2 + (ur * vi + ui * vr) ^ 2 = r ^ 2) : False"
     },
+    "D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS.product_ray_gns_dichotomy": {
+      "module": "D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS",
+      "name": "D5.S3.Quantum.Analysis.ProductRaySectors.CountableProductRayGNS.product_ray_gns_dichotomy",
+      "kind": "theorem",
+      "statement_id": "sha256:94e8552d1b8f3f8e94c5c25daf979c035dd57f9adfb72c0be3c9012be4c6c959",
+      "line": 124,
+      "signature": "theorem product_ray_gns_dichotomy (a b : ProductRay) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/TraceClass/Basic.traceNorm_eq_of_hilbertBasis": {
       "module": "D5/S3/Quantum/Analysis/TraceClass/Basic",
       "name": "traceNorm_eq_of_hilbertBasis",
@@ -42948,6 +42961,45 @@
       "statement_id": "sha256:0855b96a0deb4cbea90fe404db64da68ed3125ba1fd3ba64110ab7a9d49c4bff",
       "line": 31,
       "signature": "theorem collision_entropy_uncertainty {d : Nat} (hd : 0 < d) (p : Fin (d + 1) -> Fin d -> Real) (purity : Real) (hprob : forall b, (forall i, 0 <= p b i) /\\ ∑ i, p b i = 1) (hcollision : ∑ b, ∑ i, (p b i) ^ 2 = 1 + purity) : (d + 1 : Real) * Real.log ((d + 1 : Real) / (1 + purity)) <= ∑ b, shannonEntropy (p b)"
+    },
+    "D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq": {
+      "module": "D5/S3/QuantumBounds/CountableRayTailProducts",
+      "name": "D5.S3.QuantumBounds.CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq",
+      "kind": "theorem",
+      "statement_id": "sha256:71c02bab5fb29a6d104d374f278a2210f669773250461c9254b0b1e68acee433",
+      "line": 121,
+      "signature": "theorem exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (a b : ℕ → E) (ha : ∀ k, ‖a k‖ = 1) (hb : ∀ k, ‖b k‖ = 1) : (∃ s, 0 < tailProduct (fun k => ‖inner ℂ (a k) (b k)‖ ^ 2) s) ↔ Summable (fun k => fsAngle (a k) (b k) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq": {
+      "module": "D5/S3/QuantumBounds/CountableRayTailProducts",
+      "name": "D5.S3.QuantumBounds.CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq",
+      "kind": "theorem",
+      "statement_id": "sha256:71c02bab5fb29a6d104d374f278a2210f669773250461c9254b0b1e68acee433",
+      "line": 104,
+      "signature": "theorem exists_ray_tailProduct_pos_iff_summable_fsAngle_sq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (a b : ℕ → E) (ha : ∀ k, ‖a k‖ = 1) (hb : ∀ k, ‖b k‖ = 1) : (∃ s, 0 < tailProduct (fun k => ‖inner ℂ (a k) (b k)‖) s) ↔ Summable (fun k => fsAngle (a k) (b k) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CountableRayTailProducts.tailProduct_pos_iff": {
+      "module": "D5/S3/QuantumBounds/CountableRayTailProducts",
+      "name": "D5.S3.QuantumBounds.CountableRayTailProducts.tailProduct_pos_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:71c02bab5fb29a6d104d374f278a2210f669773250461c9254b0b1e68acee433",
+      "line": 77,
+      "signature": "theorem tailProduct_pos_iff (r : ℕ → ℝ) (hr : ∀ k, r k ∈ Set.Icc (0 : ℝ) 1) (s : ℕ) : (0 < tailProduct r s) ↔ (∀ k, r (s + k) ≠ 0) ∧ Summable (fun k => Real.arccos (r k) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumBounds/Designs/MixedStateRobertson.mixed_state_robertson_uncertainty": {
       "module": "D5/S3/QuantumBounds/Designs/MixedStateRobertson",
