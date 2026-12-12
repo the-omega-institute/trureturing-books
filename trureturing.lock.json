@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f8b91bb9d6445d3e05d81e139989c2372e7cc779",
-  "pinned_at": "2026-12-12T21:38:41Z",
+  "commit": "7aa98002a328d43a513b33b34066e27c6c5afbe9",
+  "pinned_at": "2026-12-12T22:38:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2618,6 +2618,19 @@
       "statement_id": "sha256:0a53514e511f063377060f464b1fd6dfc391bb48f9caf378a25e96b152ead27a",
       "line": 142,
       "signature": "theorem finite_scale_anchor_comparison : let readAnchor (sample : ℝ × ℝ × ℝ × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleGapComparison.finite_scale_gap_comparison": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleGapComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleGapComparison.finite_scale_gap_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:a774b793856052301a25bdf99379c04ccda37cd3e31f479065d3c63cfa7f92df",
+      "line": 109,
+      "signature": "theorem finite_scale_gap_comparison : let readGap (sample : ℝ × ℝ × ℝ × ℝ × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35088,7 +35101,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.clippingLoss_cubic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 793,
       "signature": "theorem clippingLoss_cubic_limit : Tendsto (fun b => clippingLoss b / (3*cutoff b-1)^3) (𝓝[>] (Real.sqrt 2 / 3)) (𝓝 1)",
       "axioms": [
@@ -35101,7 +35114,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.clippingLoss_exact",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 662,
       "signature": "theorem clippingLoss_exact {b : ℝ} (hc : Real.sqrt 2 / 3 ≤ b) (hb : b ≤ 1) : clippingLoss b = 9 * (∫ x in (1/3:ℝ)..cutoff b, (x-(1-x)/2)^2) + 9 * (∫ x in cutoff b..(1+2*Real.sqrt (5*b^2-1))/5, (arc b x-(1-x)/2)^2)",
       "axioms": [
@@ -35114,7 +35127,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.cylinderSolid_subset_tetrahedron_iff",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 67,
       "signature": "theorem cylinderSolid_subset_tetrahedron_iff {b : ℝ} (hb : 0 ≤ b) : cylinderSolid b ⊆ tetrahedron ↔ b ≤ Real.sqrt 2 / 3",
       "axioms": [
@@ -35127,7 +35140,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeCDF_eq_uncut_sub_loss",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 322,
       "signature": "theorem volumeCDF_eq_uncut_sub_loss {b : ℝ} (hb : 0 ≤ b) : volumeCDF b = 3*(2-Real.sqrt 2)*b^3 - clippingLoss b",
       "axioms": [
@@ -35140,7 +35153,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeCDF_through_contact",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 344,
       "signature": "theorem volumeCDF_through_contact {b : ℝ} (hb : 0 ≤ b) : volumeCDF b = 3*(2-Real.sqrt 2)*b^3 ↔ b ≤ Real.sqrt 2 / 3",
       "axioms": [
