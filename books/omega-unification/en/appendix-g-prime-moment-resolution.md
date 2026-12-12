@@ -368,6 +368,70 @@ The difference body $K-K$ meets the last coordinate axis in $[-D,D]e_N$, where $
 
 The moment body $K$ is full dimensional by the Vandermonde determinant on any $N+1$ distinct points. Its difference body contains a ball about zero and hence, by convexity, balls of a common positive radius about any closed subsegment of $(-D,D)e_N$. When $\lambda<2aD/A$, the limiting bodies $K-K-(\lambda F(2s)/(2a))e_N$ therefore all contain a common ball about zero. Uniform convergence of their support functions implies $0\in K_b-L_{b,s,\lambda}$ for small $b$ and all settings. Conversely, take $s$ attaining $A$ and pass to a limit along any bounded feasible sequence of $\lambda$. Membership of zero in the difference body gives $\lambda A/(2a)\le D$ in the limit. This proves the formula.
 
+##### Endpoint settings and a growing cutoff {#ou-zeta-signed-window-joint-cutoff}
+
+*Hand derivation.* Let $H$ bound the distinct retained ordinates, put $d=2m+1$, and write $\lambda_*=2^{3-2m}a/A$ for the leading coefficient above. If $2MH\le d/2$, the only maximizers of $|F(2s)|$ on $[-M,M]$ are $s=\pm M$. With $\rho=2MH/d$ and $\sigma^2=\sum_j\gamma_j^2/((m+1)d)$, one has
+
+$$
+2M^2\sigma^2(1-\rho^2)
+\le\log\!\left(\frac{\lambda_*(2M)^{2m}}{2^{3-2m}}\right)
+\le2M^2\sigma^2(1+4\rho^2).
+$$
+
+The finite-spectrum limit defining $\lambda_*$ still takes $b\downarrow0$ for each retained set. For the actual zeta spectrum truncated at $H$, the endpoint conclusion holds under the frozen RH for every fixed $M>0$ and all sufficiently large $H$. The displayed logarithm is then $2M^2\sigma^2(1+O_M((\log\log H)^{-2}))$.
+
+To see the endpoint property, put $x_0=0$ and let $X=\sum_{j=0}^m P_jx_j$ for uniform simplex proportions $(P_0,\ldots,P_m)$. Let $U$ be independent with density proportional to $(1-u^2)^{m-1}$ on $[-1,1]$ and define $h(z)=\mathbb E\cos(zU)$. Then
+
+$$
+F(t)=a t^{2m}G(t),\qquad
+G(t)=\mathbb E h(t\sqrt X),\qquad
+\sigma^2=\frac{\bar x}{d},\qquad \bar x=\mathbb E X.
+$$
+
+The interpolation remainder for $g(x)=\cos(t\sqrt x)$ gives $F(t)=(-1)^m(\prod_{j=1}^m x_j)g[x_0,\ldots,x_m]$. The divided difference is $\mathbb E g^{(m)}(X)/m!$. For a monomial $x^{m+k}$ this follows from the simplex moments and the complete homogeneous polynomial in the nodes of degree $k$. The power series then gives the formula for $g$. The beta moments $\mathbb E U^{2k}=(1/2)_k/(m+1/2)_k$ give $g^{(m)}(x)=(-1)^m m!t^{2m}h(t\sqrt x)/(2m)!$ by termwise differentiation.
+
+Integration by parts gives $h''+(d-1)h'/z+h=0$. While $h>0$ put $q=-h'/h$. It obeys
+
+$$
+q'=q^2-(d-1)q/z+1,\qquad
+q(z)=z/d+z^3/(d^2(d+2))+O(z^5).
+$$
+
+Fix $0<Z_0\le d/2$ and set $K=2/(1+\sqrt{1-4Z_0^2/d^2})$. The functions $z/d$ and $Kz/d$ are lower and upper solutions on $(0,Z_0]$. The upper residual is $K-1-K^2z^2/d^2\ge0$ and the lower residual is $-z^2/d^2$. The expansion orders them near zero. Comparison bounds $q$ and integration gives
+$$
+e^{-Kz^2/(2d)}\le h(z)\le e^{-z^2/(2d)},\qquad
+-z h'(z)\le (Kz^2/d)h(z).
+$$
+The positive lower bound excludes a first zero on this interval.
+
+At $0<t\le2M$ use $Z_0=tH$ and $c=t^2/(2d)$. Jensen gives $G(t)\ge e^{-Kc\bar x}$, where $K-1\le4(tH/d)^2$. For the upper bound let $E_j$ be independent mean-one exponentials. Their sum $T$ has mean $n=m+1$ and is independent of the uniform proportions $(E_j/T)$. Conditioning on the proportions and using Jensen gives
+$$
+\mathbb E e^{-c(X-\bar x)}
+\le \mathbb E e^{-(c/n)\sum_j E_j(x_j-\bar x)}
+=\prod_{j=0}^m(1+c(x_j-\bar x)/n)^{-1}.
+$$
+The logarithm of the product is at most $c^2H^2\bar x/n$. Indeed the shifts sum to zero, have magnitude at most $1/4$, and satisfy $-\log(1+u)+u\le u^2$. Combining with $h(t\sqrt X)\le e^{-cX}$ bounds $\log G(t)$ between $-c\bar x(1+4(tH/d)^2)$ and $-c\bar x(1-(tH/d)^2)$. Also $-tG'(t)\le(d/2)G(t)$ since $K\le2$. Thus $F$ is positive and strictly increasing on $(0,2M]$. The normalized coefficient in the display is $1/G(2M)$, giving the bounds.
+
+Now assume $0<b\le M/2$, $bH<\pi/2$, and $(2M+b)H\le d/2$. The exact hidden radius satisfies
+
+$$
+\log\Delta_b=-2m\log(M/b)+O(m).
+$$
+
+uniformly in the ordinate set, with an absolute implicit constant. In fact, the signed density above gives $\Delta_b\ge1/(1+\sup_s\|w_s\|_\infty)$, using the nonnegative probability density $1+\delta(w_s-1)/2$ at relative gap $\delta=1-y_0/y_1$. For the upper bound take $s=M$ and $B=2M-b$. Under matching, the input-one direct $F$-moment is at most $F(b)$. Its expression as the input-zero direct and reflected mixture is at least $\delta F(B)/2$, since $F$ is nonnegative and increasing up to $2M+b$. Thus $\Delta_b\le2F(b)/F(B)$. The bounds on $G$ yield $F(b)/F(B)\le(b/B)^{2m}e^{d/4}$. Together with the density lower bound and $M/b\ge2$, this proves the logarithmic estimate.
+
+For two specified coordinates with $\delta>2F(b)/F(B)$ an explicit test at $s=M$ uses the sampled absolute-ordinate index $J$ of probability $p_J>0$ and the two signs. Put
+
+$$
+W_*=1-\frac{\ell_J(0)}{p_J}\left(
+\frac{\cos(M\gamma_J)}{\cos(b\gamma_J)}Z
+-\frac{\sin(M\gamma_J)}{y_1\sin(b\gamma_J)}qZ\right).
+$$
+
+Its conditional mean under input one is at most $F(b)$. Under input zero the conditional mean is at least $\delta F(B)/2$, because the contrast divided by $y_1$ scales the rotated imaginary moments by $y_0/y_1$ and leaves the real moments intact. Let $g=\delta F(B)/2-F(b)>0$ and $D_*=\sup|W_*-1|$ over the finite alphabet. Testing the sample mean against the midpoint gives error at most $\exp(-ng^2/(8D_*^2))$ after $n$ calls by conditional Hoeffding, including offset laws depending on the observed past.
+
+For zeta, the Riemann–von Mangoldt count with multiplicity is of order $H\log H$. The frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies RH for the bound $S(t)=O(\log t/\log\log t)$. This bounds each jump by $O(\log H/\log\log H)$ at heights at most $H$. Hence $m\gg H\log\log H$. This gives the endpoint result for fixed $M$ and the joint estimate uniformly for $0<b\le1/H$ at sufficiently large $H$. [Frozen RH declaration](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [Carneiro, Chandee and Milinovich, Theorem 2](https://doi.org/10.1007/s00208-012-0876-z)
+
 ##### Recovery from the full spectrum {#ou-zeta-signed-window-full-spectrum-recovery}
 
 For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.

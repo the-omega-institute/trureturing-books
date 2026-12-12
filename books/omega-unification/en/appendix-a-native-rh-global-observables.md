@@ -634,3 +634,87 @@ S(\tau,t_*)-S(\tau,0)
 \end{aligned}
 $$
 In particular the squared polynomial gives all five logarithmic coefficients of the gain at order $\tau^2$. Subtracting that gain from the exact loss $U(\tau)/M$ gives the optimized loss, which still has leading term $\tau L/(2M)$.
+
+## Recovering synchronization coefficients from the complete prime kernel
+
+`ARGUED` Let $K$ be the corrected arithmetic kernel, $M=K(0)$, and $a_\gamma=2/(\gamma^2+1/4)$ for each positive zero ordinate occurrence. Use the repository's frozen [Riemann hypothesis](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Zeros/GRH.lean#L18) to put the zero phases on the real axis. The [integrated explicit formula](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280) then gives $K(t)=\sum_{\gamma>0}a_\gamma\cos(\gamma t)$ after pairing conjugates. The series includes analytic multiplicities and $\sum a_\gamma=M$. The arithmetic expression for $K$ retains all Mangoldt ramps and the trivial-zero correction.
+
+For $b>0$ define
+$$
+H(b)=b\int_0^\infty e^{-bt}(M-K(t))\,dt
+=\sum_{\gamma>0}\frac{a_\gamma\gamma^2}{\gamma^2+b^2},
+\qquad H(0)=M.
+$$
+The interchange follows from $0\le 1-\cos(\gamma t)\le 2$ and the finite mass. With $B=c/\rho_0$ and $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$, the coordinate curvature in the local synchronization theorem is exactly
+$$
+m_2(B)=\mathbb{E}\Omega^2=\frac{B^2H(B)}{M}.
+$$
+For a second evaluation, put $R(b)=b^{-1}(\xi'/\xi)(1/2+b)$. The [positive square resolvent](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Zeros/Resolvent/XiSquareExteriorRemainder.lean#L353), evaluated at $w=-ib$ and composed with $\xi(1/2+iw)$, gives $R(b)=\sum_{\gamma>0}2/(\gamma^2+b^2)$. Partial fractions give
+$$
+H(b)=\frac{b^2R(b)-M/4}{b^2-1/4}\quad (b\ne 1/2),\qquad
+H(1/2)=M+\tfrac14R'(1/2).
+$$
+The value at $1/2$ follows by continuity and $R(1/2)=M$. For $b>1/2$, evaluation of $\xi'/\xi$ on $s=1/2+b$ uses the absolutely convergent series $\zeta'/\zeta(s)=-\sum_{n\ge2}\Lambda(n)n^{-s}$ together with the logarithmic derivative of the completion factors. The arithmetic-kernel integral defines the same $H$ on the entire positive half-line.
+
+### The finite synchronization constant
+
+Write $d=\log(2\pi)$ and keep the sharp ordinate cutoff in
+$$
+C_B=\lim_{T\to\infty}\left[\sum_{0<\gamma\le T}
+a_\gamma\gamma\Omega(\gamma)-\frac{B}{2\pi}\log^2 T+
+\frac{Bd}{\pi}\log T\right].
+$$
+It has the following absolutely convergent arithmetic expression:
+$$
+\frac{C_B}{B}=\frac{2}{\pi}\left[
+\int_0^1 H(\sqrt{B^2+u^2})\,du+
+\int_1^\infty\left(H(\sqrt{B^2+u^2})-\frac{\log u-d}{2u}\right)du
+\right]-\frac{\pi}{8}.
+$$
+The frozen [quadratic cusp bound](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L337) gives
+$$
+M-K(t)=\tfrac12t\log(1/t)-\tfrac12(\gamma_E-1+d)t+O(t^2).
+$$
+In the Laplace integral, the change $x=bt$ and $\int_0^\infty xe^{-x}\log x\,dx=1-\gamma_E$ give $H(b)=(\log b-d)/(2b)+O(b^{-2})$. The error follows by integrating the explicit $O(t^2)$ remainder on $0<t\le 1/2$ and using $|K(t)|\le M$ beyond that interval. Therefore the second integrand is $O_B(u^{-2})$ at infinity.
+
+To check the cutoff adjustment, set $s_\gamma=\sqrt{\gamma^2+B^2}$ and $W_B(x)=\sum_{s_\gamma\le x}a_\gamma\gamma^2/s_\gamma$. Partial summation with the multiplicity-preserving count $N_+(T)=T(\log T-d-1)/(2\pi)+O(\log^2(2T))$ gives
+$$
+W_B(x)=\frac{\log^2 x}{2\pi}-\frac{d\log x}{\pi}
++\frac{C_B}{B}+O_B(\log^2(2x)/x).
+$$
+Indeed, $a_\gamma\gamma^2/s_\gamma=2/\gamma+O_B(\gamma^{-3})$, with derivative $O_B(\gamma^{-2})$ as a function of the ordinate. The boundary term and the tail integral against the counting residual are both $O_B(\log^2(2x)/x)$. Changing the ordinate cutoff from $x$ to $\sqrt{x^2-B^2}$ changes the main terms by $O_B(x^{-2}\log x)$.
+
+Tonelli's theorem gives
+$$
+\frac2\pi\int_0^T H(\sqrt{B^2+u^2})\,du
+=\sum_\gamma\frac{a_\gamma\gamma^2}{s_\gamma}\frac2\pi\arctan(T/s_\gamma)
+=\frac2\pi\int_0^\infty\frac{W_B(Tv)}{1+v^2}\,dv.
+$$
+Under this probability density, $\log v$ has mean zero and variance $\pi^2/4$, from $\mathbb{E}v^z=\sec(\pi z/2)$ for $|z|<1$. Integrating the quadratic therefore adds $\pi/8$ to $C_B/B$. For $Tv\ge1$, the integrated residual is $O_B(\log^3 T/T)$ by splitting at $v=1$ and integrating $\log^2(2Tv)/(Tv)$. For $Tv<1$, $W_B$ is bounded and the residual contributes $O_B(T^{-1}\int_0^1(1+|\log x|^2)dx)$. Removing the cutoff polynomial and the extra $\pi/8$ gives the stated formula.
+
+For large $B$, these transforms give
+$$
+m_2(B)=\frac{B}{2M}(\log B-d)+\frac{7-M}{4M}+o(1),\qquad
+\frac{C_B}{B}=-\frac{\log^2(B/2)}{2\pi}+
+\frac{d}{\pi}\log(B/2)-\frac{\pi}{12}+\frac{7-M}{4B}+o(B^{-1}).
+$$
+The frozen [quadratic cusp limit](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L183) gives coefficient $(M-7)/8$ in $K(t)$ at order $t^2$. Laplace scaling refines the expansion to $H(b)=(\log b-d)/(2b)+(7-M)/(4b^2)+o(b^{-2})$. Integrating the second term at $b=\sqrt{B^2+u^2}$ with factor $2/\pi$ gives $(7-M)/(4B)$. The remainder integrates to $o(B^{-1})$ because $b\ge B$. For the leading term substitute $u=B\sinh v$. For $r=\operatorname{arsinh}(T/B)$, the remaining primitive divided by $\pi$ is
+$$
+\frac{1}{\pi}\left[\frac{r^2}{2}+(\log(B/2)-d)r+
+\int_0^r\log(1+e^{-2v})\,dv\right].
+$$
+The last integral tends to $\pi^2/24$ by an absolutely integrable exponential series. Insert $r=\log T-\log(B/2)+o(1/\log T)$, remove the cutoff terms and subtract $\pi/8$.
+
+### Stability of the arithmetic readout
+
+For two corrected cosine kernels of the same mass $M$, a uniform difference at most $\epsilon$ changes $m_2(B)$ by at most $B^2\epsilon/M$. If the kernels have the same cusp terms and their difference also satisfies $|K_1(t)-K_2(t)|\le L t^2$ on the positive half-line, the integral formula gives
+$$
+|C_{B,1}/B-C_{B,2}/B|
+\le\frac2\pi\int_0^\infty\min\!\left(\epsilon,\frac{2L}{B^2+u^2}\right)du
+\le\frac4\pi\sqrt{2L\epsilon}.
+$$
+The same conclusion applies when each finite part is defined by the same sharp-cutoff subtraction and the reference-cutoff comparison above holds. Uniform kernel error by itself gives no such control on this spectral class. Move a mass $\delta$ from one fixed positive ordinate $\gamma_0$ to a new frequency $G$. The cosine kernel changes by at most $2\delta$ and both leading cusp terms are preserved, since the perturbation is analytic and vanishes to order two at zero. The finite part $C_B/B$ changes by
+$$
+\delta\left(\frac{G^2}{\sqrt{G^2+B^2}}-\frac{\gamma_0^2}{\sqrt{\gamma_0^2+B^2}}\right),
+$$
+which grows without bound as $G\to\infty$ with $\delta$ fixed. This example varies the positive spectral law while preserving the reference cusp and mass. For fixed $B,L>0$, take $\delta=\epsilon/2$ and $G=\sqrt{2L/\delta-\gamma_0^2}$ as $\epsilon$ decreases to zero. The inequality $|1-\cos x|\le x^2/2$ then yields the quadratic bound $Lt^2$, and the change in $C_B/B$ is asymptotic to $\sqrt{L\epsilon}$. Thus the square-root rate is sharp in its exponent even for perturbations of the actual kernel within the positive spectral class.

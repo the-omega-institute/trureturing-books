@@ -77,6 +77,58 @@ $S$ 与 $iB_a$ 的旋转 Laplace 表示共用空间指数因子。将系数之�
 
 :::
 
+固定实数 $a>0$ 和 $m\ge0$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，用 $T_J$ 表示由下列零延拓核给出的积分算子。
+
+$$
+\mathbf 1_{(0,m)}(u)\,\mathbf 1_J(v)\,\frac1{a-i(u+v)}.
+$$
+
+::: {.lemma #lem-ou-cauchy-rectangle-comparison lean="D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_rectangle_comparison" title="Cauchy 矩形的有符号迹范数比较"}
+
+设 $a>0$、$m\ge0$，且 $J$ 为满足 $(0,m)\subseteq J\subseteq(0,\infty)$ 的可测集。$T_J$ 的核在 $\mathbb R^2$ 上平方可积，$T_J$ 为迹类，且
+
+$$
+-\sqrt2
+\le \|T_J\|_1-\frac12\log(1+2m/a)
+\le \sqrt2+\sqrt\pi\sqrt{\frac{m}{a+m}}.
+$$
+
+取 $J=(0,M)$ 且 $m\le M<\infty$，即得零延拓的 $C_{a,m,M}$ 的比较。取 $J=(0,\infty)$，即得半直线情形。
+
+:::
+
+::: {.proof #pf-ou-cauchy-rectangle-comparison}
+
+在阈值 $0$ 处使用尾部估计，得到 $T_J$ 的核平方可积且 $T_J$ 为迹类。令 $P$ 为乘以 $(0,m)$ 的示性函数的正交投影。由于 $(0,m)\subseteq J$，在输入侧作压缩得到 $T_JP=S$。由 $\|P\|\le1$ 和迹范数的理想不等式，$\|S\|_1\le\|T_J\|_1$。
+
+由集合包含关系可得 $J\cap(-\infty,m)=(0,m)$。除去零测截面 $v=m$ 后，按输入变量拆分积分核，得到算子等式 $T_J=S+T_{J\cap(m,\infty)}$。三角不等式给出迹范数的上界，其中尾项由阈值 $m$ 处的尾部估计控制。将正方形比较的绝对值界拆为两个单侧界，再分别应用压缩和尾部估计，即得所述有符号界。完整证明由 Lean 内核检查。
+
+:::
+
+::: {.lemma #lem-ou-cauchy-half-line-convergence lean="D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_half_line_convergence" title="Cauchy 半直线截断的迹范数收敛"}
+
+设 $a>0$、$m\ge0$。$T_{(0,\infty)}$ 及每个实数 $N$ 对应的 $T_{(0,N)}$ 的核均在 $\mathbb R^2$ 上平方可积，相应算子均为迹类。对每个实数 $N\ge0$，$T_{(N,\infty)}$ 的核也平方可积，且在 $L^2(\mathbb R)$ 上有算子等式和全迹范数界
+
+$$
+T_{(0,\infty)}-T_{(0,N)}=T_{(N,\infty)},\qquad
+\|T_{(0,\infty)}-T_{(0,N)}\|_1
+\le \sqrt\pi\sqrt{\frac{m}{a+N}}.
+$$
+
+固定 $a$ 和 $m$，截断在全迹范数下收敛，即
+
+$$
+\lim_{N\to+\infty}\|T_{(0,\infty)}-T_{(0,N)}\|_1=0.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-half-line-convergence}
+
+在阈值 $0$ 处应用尾部估计，得到半直线核及各截断核的平方可积性和相应算子的迹类性质。对任意 $N\ge0$，在输入坐标 $v=N$ 处拆分半直线核。该截面为零测集，因此半直线算子等于截断算子与尾部算子之和。在阈值 $N$ 处应用尾部估计，得到尾部核的平方可积性及差算子的全迹范数界。固定 $a$ 与 $m$ 时，该上界随 $N\to+\infty$ 趋于零，从而得到全迹范数下的收敛。完整证明由 Lean 内核检查。
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
