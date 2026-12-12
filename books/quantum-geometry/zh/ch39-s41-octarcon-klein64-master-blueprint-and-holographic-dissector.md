@@ -154,13 +154,13 @@ $$
 
 要找出层内各条补零链上分数 $T(n)=\sigma(n)/(n e^\gamma\ln\ln n)$ 的峰值，可以先数地址 $n>5040$ 末尾有几个二进制零。令 $h=\ln64$、$y=\ln n$、$a=v_2(n)$，并设 $F(y)=1+63\ln y/[64\ln(1+h/y)]$。追加一个算术零帧使分数上升，当且仅当 $2^{a+1}<F(y)$。若 $n/64$ 是允许的前驱，分数在 $n$ 取峰值，当且仅当 $F(y)\le 2^{a+1}\le64F(y-h)$。只查固定前缀的后代时须保留该前缀的起始地址。只许从 $q$ 向前追加零帧时也须保留 $q$。
 
-对每个深度 $t\ge16$，该层的地址满足 $64^t\le n<2\cdot64^t$。令 $Y=th$，在 $F(Y+\ln2-h)<S<F(Y)$ 中取一个非 $2$ 的幂的有理数 $S$，并置 $b=\lceil\log_2 S\rceil$。所有具有允许前驱的分数峰都落在 $a=b-1,\ldots,b+4$ 这六档。若 $a\le5$，则 $2^{a+1}\le64<F(Y)$，补一帧便会升分。深度 $t<16$ 的地址可全部保留。到深度 $T_0$ 为止，除至多 $O(\ln T_0)$ 层外，六档中的每个地址都是分数峰。第 $20$ 层可取 $S=88$，恰得 $6\le a\le11$。直接读最后两帧即可选中全部峰，条件是倒数第二个算术帧非零，最后一个为零。两帧的 $4096$ 种组合中有 $63$ 种通过，占该层地址的 $63/4096$。[六档筛选的书面推导与第 20 层的数值复核](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429873955)
+对每个深度 $t\ge16$，该层的地址满足 $64^t\le n<2\cdot64^t$。令 $Y=th$，在 $F(Y+\ln2-h)<S<F(Y)$ 中取一个非 $2$ 的幂的有理数 $S$，并置 $b=\lceil\log_2 S\rceil$。所有具有允许前驱的分数峰都落在 $a=b-1,\ldots,b+4$ 这六档。若 $a\le5$，则 $2^{a+1}\le64<F(Y)$，补一帧便会升分。深度 $t<16$ 的地址可全部保留。到深度 $T_0$ 为止，除至多 $O(\ln T_0)$ 层外，六档中的每个地址都是分数峰。第 $20$ 层可取 $S=88$，恰得 $6\le a\le11$。直接读最后两帧即可选中全部峰，条件是倒数第二个算术帧非零，最后一个为零。两帧的 $4096$ 种组合中有 $63$ 种通过，占该层地址的 $63/4096$。[§30.12.1 的六档筛选推导](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-six-valuation-peak-sieve)
 
 第 $20$ 层可以直接判定符号。对每个 $64^{20}\le q<2\cdot64^{20}$ 和每个整数 $k\ge0$，都有 $R(64^kq)>0.1291$。写 $q=2^am$，其中 $m$ 为奇数。取 $\epsilon=9/3125$，逐个素数比较相邻指数可知，奇数上的 $D(m)/m^\epsilon$ 在 $M=3^4\cdot5^3\cdot7^2\cdot11^2\prod_{13\le p\le73}p$ 处取最大值，乘积遍历素数。代入 $m<2^{121-a}$，分别对 $k=0$、$k=1$ 和所有 $k\ge2$ 作区间计算，得到余量的严格下界 $0.1354$、$0.1291$ 和 $0.1655$。把所有射线合起来，唯一的精确最低点由父地址 $q=2523759673263656795310646970031865500$ 再补一帧零取得。该端点的余量为 $0.15452890200859768\ldots$。[第二十层最低点的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8e2d6b19d20e75f27d520b28017335cd6b963721/experiments/quantum-geometry/replay/robin-depth20-minimum.py)
 
 若只记录三个标号中至少一个命中该父胞，则在根八分球测一次方向时，对每个输入态，命中标号的下一帧实际读到零的条件概率均约为 $15.341\%$。逐帧独立均匀取门时，该条件概率为 $1/64$。[三标号父胞的条件 Born 概率](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430376999)
 
-在这一层的分数峰中，$6\le a\le9$ 的地址占 $20/21$，它们的绝对余量在整条双向补零链上都以 $q$ 为最低点。其余两档还要看奇部。例如 $q_1=2^{11}3^{69}$ 与 $q_2=2^{11}3^{46}5^4\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot29$ 的末两帧同为 $(32,0)$。两者的 $R(q)-R(q/64)$ 分别约为 $+0.044932$ 和 $-0.002467$，整链最低点分别在 $q_1/64$ 和 $q_2$。[全层余量证书、峰附近的界与两个整数的复算](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430275990)
+在这一层的分数峰中，$6\le a\le9$ 的地址占 $20/21$，它们的绝对余量在整条双向补零链上都以 $q$ 为最低点。其余两档还要看奇部。例如 $q_1=2^{11}3^{69}$ 与 $q_2=2^{11}3^{46}5^4\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot29$ 的末两帧同为 $(32,0)$。两者的 $R(q)-R(q/64)$ 分别约为 $+0.044932$ 和 $-0.002467$，整链最低点分别在 $q_1/64$ 和 $q_2$。[§30.12.1 的整链余量比较](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-six-valuation-peak-sieve)
 
 沿几乎每个实测方向，固定一个标号，从首帧读到第 $T$ 帧时，分数峰的个数渐近于 $(48/\pi^2)T/(\log_2 T)^2$。在这些峰中，实际门串随后读出的连续零子位至少与到达峰时已有的末零数一样多的比例趋于 $1/4$。[同一方向上的计数与后继零串](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429966299)
 
