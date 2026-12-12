@@ -455,6 +455,8 @@ $$
 
    若 $\lambda=p/q$ 为既约正有理数且 $q>1$，可达斜率的既约分子与分母之差须被 $q$ 整除。因此 $1/2$ 漏掉。若 $\lambda=p\ge2$，可达斜率严格大于 $(p-1)/p$，漏掉的一个方向恰在该下界。这里有限地址指方向在有限层成为顶点或胞心。棱内方向不能成为三角胞的中心，所以漏掉的斜率也没有有限地址。反之，$\lambda=1$ 时上文的整数势给出每个射影有理方向的有限地址。于是在这个有理参数族内，$\lambda=1$、棱上覆盖全部有理斜率、整个八分球覆盖全部有理方向的有限地址，三者等价。[分子分母的同余](lean:D5/S3/Quantum/AURICOmega/Subdivision/EdgeSubdivision.edgeVertex_num_den) · [斜率下界](lean:D5/S3/Quantum/AURICOmega/Subdivision/EdgeSubdivision.lt_of_edgeVertex)
 
+   取 $\lambda=1$ 后，这条棱上的本原周期确定模曲面上的一条闭测地线，见 [@rem-ch30-root-edge-prime-geodesics]。
+
    **把闭合条件用到门轴上（手工推导）。** 母模型的闭合条件比较的是模型中的点。保持这些点和读数固定，仍可取细分参数 $\lambda=1/2$，此时棱上的方向 $(2,1,0)$ 缺少有限地址。要在细分树上要求闭合，另取树的顶点为已有门轴，保留比较中的非负和触零条件，并把轴按正有理倍数认同。这样可直接用非零的有理轴算符 $(0,v)$，省去归一到单位点的步骤。
 
    对这类算符，迹配对等于 $v\cdot w$。要求与所有已有轴的配对非负，代入三根根轴便得 $v_i\ge0$。已有轴都在闭八分体里。若 $v$ 的三个坐标都为正，它与任何非零已有轴的配对都为正。若 $v_i=0$，则它与第 $i$ 根根轴的配对为零。因此同时满足这两个条件的有理轴恰在根胞的三条棱上。要求这些轴都在树中出现，就是有理参数族的棱覆盖条件，并由上文确定 $\lambda=1$。
@@ -704,6 +706,29 @@ $$
    | $L = 2$ | $4$ | $16$ | $64$（对应 $8\times 8$ 重卦分支数） | 弧长比 $4\cdot 2^{-2}\equiv 1$，子球体积总和比 $64\cdot 8^{-2}\equiv 1$ |
    | $L = 3$ | $8$ | $64$ | $512$ | 弧长比 $8\cdot 2^{-3}\equiv 1$，全部顶点保持齐次整坐标 |
    | $L = L_{\max}$ | $2^{L_{\max}}$ | $4^{L_{\max}}$ | $8^{L_{\max}}$ | 模型截止层 |
+:::
+
+::: {.remark #rem-ch30-root-edge-prime-geodesics title="根棱的素周期、模曲面测地线与整数素数"}
+**从地址读出闭测地线（文献结果，未在本书形式化）。** 在 $\lambda=1$ 的一条根棱上，给斜率 $t=y/x$ 的两个子区间分别标上 $1$ 和 $2$，取映射 $t\mapsto t+1$ 和 $t\mapsto t/(1+t)$。它们由行列式为一的矩阵 $M_1=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ 和 $M_2=\bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)$ 作分式线性作用。读去首字母，就是对较大的坐标减去较小的坐标。若词 $w$ 含两个字母，则 $M_w=M_{w_1}\cdots M_{w_n}$ 有唯一的正不动斜率，反复读出 $w$。按循环移位识别周期，并取其最短周期，便可用含两个字母的林登词作为代表。Simon 的引言与 §2 将这些本原循环词与 $\mathrm{PSL}_2(\mathbb Z)$ 的本原双曲共轭类、模曲面的有向本原闭测地线逐一对应。设 $\varepsilon(w)>1$ 是 $M_w$ 的较大特征值，测地线长度为 $\ell(w)=2\ln\varepsilon(w)$，范数为 $N(w)=e^{\ell(w)}=\varepsilon(w)^2$。例如 $12$ 的迹为 $3$，不动斜率是黄金比。[Simon 原文](https://doi.org/10.2140/gt.2025.29.3241)
+
+1. **零点（文献结果，未在本书形式化）。** 上述轨道给出 Selberg 欧拉乘积 $Z(s)=\prod_w\prod_{m\ge0}(1-N(w)^{-(s+m)})$，先在 $\operatorname{Re}s>1$ 定义。Lewis–Zagier 第 IV 章 §3 的式 (4.19) 及其后对迹公式的说明给出两类相关零点。有一类零点出现在 §31.3 已定位的模散射极点 $s=\rho/2$，其中 $\rho$ 是黎曼 $\zeta$ 函数的非平凡零点。该位置的实部由 [@conj-riemann-hypothesis] 给出。$\operatorname{Re}s=1/2$ 上的谱零点则由 Selberg 迹公式和模曲面的拉普拉斯谱给出，独立于经典黎曼猜想。[§31.3](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md#rem-ch34-modular-scattering-and-physical-boundary) · [Lewis–Zagier 原文](https://arxiv.org/abs/math/0101270)
+
+2. **极点（手工推导，使用冻结定理）。** 在同一条棱上，把顶点写成互素的非负整数对 $(x,y)$，保留两个轴端点，以 $x^2+y^2$ 为权。高斯整数的理想范数级数是 $\zeta(s)L(s,\chi_{-4})$，其中 $\chi_{-4}$ 是模 $4$ 的二次特征。高斯整数环是主理想环，每个非零理想有四个相差单位的生成元。把全部格点的范数级数除以 $4$，再按坐标公因子剔除非本原点，就得到 $\zeta(s)L(s,\chi_{-4})/\zeta(2s)$。本原格点在开象限内的四份符号各计一次，四个轴向点除以 $4$ 只余一份。因此顶点级数须为两个轴端点再补一份。
+   $$
+   V(s)=\sum_{(x,y)}(x^2+y^2)^{-s}
+       =1+\frac{\zeta(s)L(s,\chi_{-4})}{\zeta(2s)},\qquad \operatorname{Re}s>1.
+   $$
+   右式的欧拉因子按整数素数分解。在 $0<\operatorname{Re}s<1/2$ 内，分母在 $s=\rho/2$ 消失。[@conj-riemann-hypothesis] 的经典和模 $4$ 情形保证分子在那里非零，故这些位置恰是 $V$ 在该带内的极点，对应第一条的 Selberg 零点。
+
+3. **特殊值（文献结果，未在本书形式化）。** 对正迹的本原矩阵 $M_w=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$，记 $\tau=a+d$、$g=\gcd(c,d-a,b)$，相应的本原二次型判别式为 $D(w)=(\tau^2-4)/g^2$。Hashimoto 的式 (3.1)–(3.2) 给出这一归一化。固定 $D$ 的本原有向测地线有 $h^+(D)$ 条，由判别式为 $D$ 的实二次序的窄类计数。其共同长度是 $2\ln\varepsilon_D$，$\varepsilon_D>1$ 是该序最小的全正范数一单位。Soundararajan–Young §2 在式 (1) 前用狄利克雷类数公式将总长写成
+   $$
+   \sum_{D(w)=D}\ell(w)
+      =2h^+(D)\ln\varepsilon_D=2\sqrt D\,L(1,\chi_D),
+      \qquad \chi_D(n)=\left(\frac{D}{n}\right).
+   $$
+   此处用克罗内克符号，非基本判别式也取其自身的特征。整数素数通过 $L(s,\chi_D)$ 的欧拉因子进入总长。以 $D=12$ 为例，$112$ 和 $122$ 各贡献 $2\ln(2+\sqrt3)$。[Hashimoto 原文](https://arxiv.org/abs/1003.3716v2) · [Soundararajan–Young 原文](https://arxiv.org/abs/1011.5486)
+
+上述三条关系落在零点、极点和按判别式合计的长度上。整数素数的范数是整数，轨道范数却满足 $N(w)+N(w)^{-1}=\tau^2-2$ 且 $0<N(w)^{-1}<1$，因而是无理数。素测地线定理与素数定理的计数有相同的主项形状 $X/\ln X$，各自使用自己的对象和范数。这里的地址对应使用 $\lambda=1$ 的两个整数分支。[§31.4 的计数比较](ch39-s31-real-error-axis-and-prime-adelic-closure.md#rem-ch39-ostrowski-artin-bohr-selberg-literature)
 :::
 
 球面四叉树在每个有限深度均有定义。模型的截止层用于选择展示或计数的范围。 第五张卡固定展示 $L=0,1,2,3$。在 $L=3$，卡上显示的子球相对半径为 $2^{-3}=1/8$，舞台在三种模式下都标出“$L_{\max}=3$ · 停机”。卡上另用 FRACTRAN 程序 $[2/3]$ 演示三步计数：每步在结果仍为整数时乘以 $2/3$，由 $27$ 依次得到 $18$、$12$、$8$。$8$ 不能被 $3$ 整除，程序便停机。按停机稳定律，继续请求步进仍得到 $8$（[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）。[§30.11](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md)比较模型的第三层截止读数、第四层素数断口与克莱因喉道重置。
