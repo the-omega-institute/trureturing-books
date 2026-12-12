@@ -406,6 +406,24 @@ $$
 
 判断相邻候选的升降，通常要把比较值算到多少位？取 $2^s\le q<2^{s+1}$、$s\ge6$ 和 $j=\lceil\log_{64}s\rceil-1$。令 $Q_j$ 为从 $64^jL_q$ 追加一帧时除数比增量与 Robin 标尺增量的比。$Q_j>1$ 时余量下降。记 $T$ 为使 $|\ln Q_j|>2^{-b}$ 的最小非负整数 $b$，以 $s+3$ 封顶，恰好并列也记为 $s+3$。这给出比较值与零分开的二进制位数。若每个不同的 $L_q$ 等权取一次，则在 $\eta\ge0$ 中，$\sup_{s\ge6}\mathbb E_s[2^{\eta T}]<\infty$ 恰好在 $\eta<1$ 时成立。若每个截断整数 $q$ 等权，同一上界在 $\eta<0.48$ 时也成立。在完整原胞帧对应的位长 $s=8\cdot64^k-2$ 上，随 $k\to\infty$，两种抽样的平均值均趋于 $3.53290545746\ldots$ 位。遍历全部完整帧深度时，两种抽样各自的平均位数上极限均为 $3.56689921147\ldots$。[分离精度的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428729137) · [最大极限均值](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428776289)
 
+### 单标号记录的长期分离精度 {#robin-single-record-lcm-precision}
+
+把沿同一方向读出的第 $t$ 帧地址记作 $q_t$，并令 $X=64^t$、$u_t=q_t/X$、$U=\lim_tu_t$。在 $M<6t\le64M$ 且 $M=64^j$ 的区间上比较 $64^jL_{q_t}$ 与 $64^{j+1}L_{q_t}$。二因子的除数比增量恰为 $(1-1/64)/(XM)$。奇部除数比渐近为 $(e^\gamma/2)\ln q_t$，参考量的增量渐近为 $e^\gamma\ln64/q_t$。故除数比与参考量的增量之比 $Q$ 满足
+$$
+\ln Q=\ln\!\left(\frac{21}{256}U\frac{6t}{M}\right)+o(1).
+$$
+对任一固定 $b\ge0$，超过 $b$ 位要求 $\ln(6t/M)$ 落在以 $\ln(256/(21U))$ 为中心、半径 $2^{-b}$ 的区间内，端点容许 $o(1)$ 的偏差。该区间在 $(0,\ln64)$ 内。按 $1/t$ 加权并归一化的黎曼和给出极限比例 $2^{1-b}/\ln64$。这一固定阈值结论使用素数定理和 Mertens 渐近。
+
+为对位数求均值，采用 [§22.4 在黎曼猜想下的平方根素数估计](ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature)。在每层 $X\le q<2X$，由 $\psi(q)=q+O(\sqrt q\,\ln^2q)$、素数计数误差的部分求和及奇部欧拉积的幂次截断，得
+$$
+\ln Q(q)=\ln\!\left(\frac{21}{256}\frac{q}{X}\frac{\ln q}{M\ln2}\right)+O(t^2 8^{-t}).
+$$
+括号内取对数后对 $q$ 的导数至少为 $1/(2X)$。因此 $|\ln Q|\le2^{-b}$ 的 $q/X$ 落在长度为 $O(2^{-b}+t^2 8^{-t})$ 的区间内。给区间两端各加 $X^{-1}$，就覆盖这些地址前缀对应的 $U$。
+
+单标号的每个四进位前缀对应平面三角形的一个子胞。设父胞三列高度为 $a,b,c$。保留高度 $a$ 的角时，面积倍率为 $bc/((a+b)(a+c))$；中央步的倍率为 $2abc/((a+b)(b+c)(c+a))\le1/4$。三列高度的三角不等式在四种更新下保持。中央步使最大最小比至多为二，角步使该比至多增加一，从等高根出发，第 $k$ 步后的比至多 $k+1$。故下一个子胞面积最多是父胞的 $((k+1)/(k+2))^2$，任意长 $k$ 的子胞面积至多 $(k+1)^{-2}$。根八分胞的条件 Born 密度相对平面面积有界。取 $b=\lceil t^{3/4}\rceil$，上述区间只遇到有界个深度与 $t^{3/4}$ 同阶的四进地址柱。其总 Born 质量为 $O(t^{-3/2})$。由 Borel–Cantelli，引起超出这一位数的深度几乎必然只有有限多个。
+
+最后，由 $|u_t-U|\le X^{-1}$ 和 $\ln q_t=6t\ln2+O(1)$，首式误差在同一深度区间上一致为 $O(M^{-1})$。故该区间中超过任一固定精度 $b$ 的深度数为 $O(M2^{-b}+1)$，只要 $b$ 低于整段的截顶。对应的归一权重为 $O(2^{-b}+M^{-1})$。在几乎每条方向上，只须求和到 $O(M^{3/4})$，离散误差的总贡献为 $O(M^{-1/4})$。于是可以把固定阈值的极限逐项求和，得到平均分离位数 $4/\ln64$。
+
 同一无序记录的最小 Robin 余量会出现在哪里？两帧槽 $\{0,1\},\{0,2\}$ 给出四个地址 $q=4162,4176,4610,4624$，对应的 $J(L_q)$ 都是 $1$。四个余量都为正，但只有内点 $4610$ 满足 $R(L_q)<0.03109$。其有理包围为 $(0.0310812,0.0310814)$，而最小地址的余量大于 $0.0323729$，最大地址的余量大于 $0.0310975$。在 $S=\ln(D(L_q)/(e^\gamma\ln\ln L_q))$ 上，同一内点也取得唯一最大值。因此，检查这个余量阈值时，还须考虑两个极端地址之间的相容取向。[四个余量与分数的有理包围](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7400703151) · [绝对分数的有理证书](https://github.com/the-omega-institute/trureturing-books/pull/7193)
 
 下面在第二张预设实验卡中检验去相干捏合如何将量子叠加态沉淀进 $\mathcal{E}_{1/8}$ 的 $L_{\max} = 3$（$64$ 胞）经典记录槽：
@@ -469,6 +487,18 @@ $$
 :::
 
 在原胞中怎样用这个引理？固定 $M\ge1$ 且 $\gcd(M,42)=1$，取 $X=64^t$。在 $X\le h<2X$ 中，满足 $M\mid A$ 的父地址构成步长 $M$ 的一列，每个地址的六十四进制首位都是哨兵 $1$。写 $B=2m$，则 $m=32h+21$ 为奇数，且 $2m\equiv21\pmod M$。因此这些 $m$ 构成与步长 $32M$ 互素的等差列。取 $Y=64X+21$，记项数为 $N$。当 $t$ 增大时，$N$ 与 $X/M$ 相差至多 $1$，而 $\sum_{d\le Y}1/d\le1+\ln Y$。又因 $d\ge3$ 时 $1/d^2<1/(d(d-1))$，平方倒数之和至多 $7/4$。因此对充分大的 $t$，引理给出同一个父地址，使 $D(B)=\tfrac32D(m)<3$，而由 $M\mid A$ 得 $D(A)\ge D(M)$。从这一步比较两条零门射线的极小深度，还需用 [§22.4](ch22-s04-critical-line-and-rh.md#ex-robin-5040-threshold) 的逐帧增量。[极小深度差的手工推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7392631939)
+
+### 只有一份无序记录时的三种替换 {#robin-single-unordered-substitution}
+
+固定一个有序前缀，再添门 $1$。令 $Y=t\ln64$、$C=e^\gamma$。总深度 $t$ 的后代是一个长度 $64^{t-d}$ 的整数区间，其中 $d$ 是已写的帧数。取最大的 $z$ 使 $L_z=\operatorname{lcm}(1,\ldots,z)\le64^{t-d}$，在区间内选 $L_z$ 的一个倍数 $q_t$。由 $\ln L_z=\psi(z)\sim z$ 得 $z\sim Y$。素数定理的经典误差与 Mertens 乘积公式给出 $\prod_{p\le z}(1-1/p)^{-1}=C\ln z+o(1)$。$D(L_z)=\sigma(L_z)/L_z$ 的幂次截断使这个乘积的相对误差至多 $O(z^{-1/2})$。对 $p\le\sqrt z$，首个遗漏的素数幂超过 $z$，而 $p>\sqrt z$ 时可用 $\sum_{m>\sqrt z}m^{-2}$。另一方面，若 $N$ 有 $k$ 个不同素因子，其 $N/\varphi(N)$ 至多为最小 $k$ 个素数的乘积式，且最小 $k$ 个素数的乘积不超过 $N$。由 $\theta(x)\sim x$ 和同一 Mertens 估计，$N/\varphi(N)\le C\ln\ln N+o(1)$。将两侧用于 $q_t$ 即得 $R(q_t)=C\ln\ln q_t-D(q_t)\to0$。
+
+把这枚门换成 $8,57,26$ 时，分别保留标号 $0,1,2$ 的槽 $(0,1),(2,6),(0,5)$。直接对门号的三个四进位各自循环角位 $0,1,2$、固定中央位 $3$，然后按 $8a+b$ 读槽，即可核对三组。换门后的地址 $q'_t$ 与 $q_t$ 相差 $\delta64^j$，差的奇部 $g=|\delta|_{\mathrm{odd}}$ 依次为 $7,7,25$。写 $H(q)=2D(\mathrm{odd}(q))$。由 $D(q_t)\le H(q_t)\le 2\mathrm{odd}(q_t)/\varphi(2\mathrm{odd}(q_t))$ 得 $H(q_t)\sim C\ln Y$。若某一固定奇素数 $p$ 的赋值在一条子列上至多为 $E$，则
+$$
+H(q_t)\le(1-p^{-E-1})\,N/\varphi(N),\qquad N=2p\,\mathrm{odd}(q_t).
+$$
+这与 $H(q_t)\sim C\ln Y$ 矛盾。故 $g$ 最终整除两边的奇部。令 $N=2\operatorname{lcm}(\mathrm{odd}(q_t),\mathrm{odd}(q'_t))$。两奇部的最大公因子整除 $g$。逐素数用 $D(p^a)D(p^b)\le D(p^{\min(a,b)})/(1-1/p)$，得到 $H(q_t)H(q'_t)\le2D(g)N/\varphi(N)$。由于 $\ln N\le2Y+O(1)$，结合 $H(q'_t)\ge2D(g)$，得到 $H(q'_t)\to2D(g)$。
+
+所有补零端点的标尺至少为 $C\ln Y$，除数比至多为 $H(q'_t)$。补 $k=\lceil\log_{64}t\rceil$ 帧时，两者分别距这两个界 $O(\ln t/t)$ 和 $O(1/t)$。因此三条替换射线的最小余量依次为 $C\ln Y-h_i+o(1)$，其中 $h_i=2D(g)$ 依次等于 $16/7,16/7,62/25$。
 
 同一个深度 $t-1$ 的父地址 $b$ 有 $64$ 个可能的子地址 $q_s=64b+s$。取 $S=\{1,8,57,26\}$，记 $m(q)$ 为从 $q$ 补零所得整条射线的最低 Robin 余量，$A_t=e^\gamma\ln(t\ln64)$。在任意给定的有限前缀内选择同一个 $b$，四条射线中最高的余量最低点可以降到哪里？当 $t\to\infty$，有 $A_t-\min_b\max_{s\in S}m(q_s)\sim(505856\,A_t/25725)^{1/4}$。四个门差共有的奇素因子决定常数，其余小素数可用中国剩余定理分配到四个子地址。[四胞首项的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430850779)
 
