@@ -129,6 +129,64 @@ The tail estimate at threshold $0$ gives square integrability of the half-line a
 
 :::
 
+The full trace norm of the far tail is the error from truncating the input at $N$. A rank-one approximation gives the leading term. The second singular value also contributes to the first relative correction. [@lem-ou-cauchy-half-line-convergence]
+
+::: {.lemma #lem-ou-cauchy-far-tail-correction lean="D5/S3/Analytic/Fourier/CauchyCornerTailCorrection.cauchy_corner_far_tail_correction" title="First relative trace-norm correction for a distant Cauchy tail"}
+
+Suppose $a,m,N>0$ and $\tau=\sqrt{a^2+m^2}/N\le1/2$. On complex Lebesgue $L^2(\mathbb R)$, let $T$ be the integral operator with kernel
+
+$$
+K(u,v)=\frac{\mathbf 1_{(0,m)}(u)\,\mathbf 1_{(N,\infty)}(v)}{a-i(u+v)}.
+$$
+
+The kernel is square integrable and $T$ is trace class. Its full trace norm $n_N=\|T\|_1$ satisfies
+
+$$
+\left|\frac{n_N}{\sqrt{m/N}}-\left(1-\frac{m}{6N}\right)\right|
+\le \frac{4(a^2+m^2)}{3N^2}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-far-tail-correction}
+
+On the support rectangle put $z=u+ia$, so that $K=i/(v+z)$. Approximate $K$ by the kernel $i/v-iz/v^2$, which defines an operator $F$ of rank at most two. The residual kernel $R$ satisfies
+
+$$
+R+\frac{z}{v}R=\frac{iz^2}{v^3}.
+$$
+
+Extend each kernel by zero off the rectangle. The second term on the left corresponds to multiplying the residual operator on either side by the supported functions $z$ and $1/v$. The product of the multiplier norms is at most $\tau$. The right side is a rank-one kernel. Its trace norm is at most $\sqrt{m/N}\,\tau^2/\sqrt5$, using $|z|^2\le a^2+m^2$ and $\int_N^\infty v^{-6}\,dv=1/(5N^5)$. The trace ideal inequality controls the multiplier term, and $1-\tau\ge1/2$ gives
+
+$$
+\frac{\|T-F\|_1}{\sqrt{m/N}}\le \frac{2}{\sqrt5}\tau^2\le\tau^2.
+$$
+
+Use the normalized constant and centered coordinate on $(0,m)$ as an orthonormal basis for the output rows. The three input moments are $\int_N^\infty v^{-j}\,dv=N^{1-j}/(j-1)$ for $j=2,3,4$. Put $r=m/N$ and $b=a/N$. The two-row Gram matrix $G$ satisfies
+
+$$
+\operatorname{Tr}G=r\left(1-\frac r2+\frac{r^2}{9}+\frac{b^2}{3}\right),
+\qquad \det G=\frac{r^4}{144}.
+$$
+
+Using $\|F\|_1^2=\operatorname{Tr}G+2\sqrt{\det G}$, the normalized norm $x=\|F\|_1/\sqrt{m/N}$ satisfies
+
+$$
+x^2-\left(1-\frac r6\right)^2=\frac{r^2}{12}+\frac{b^2}{3}.
+$$
+
+Since $r\le\tau\le1/2$, we have $x\ge1-r/6\ge11/12$. Dividing by $x+1-r/6\ge1$ gives $|x-(1-r/6)|\le\tau^2/3$. The reverse triangle inequality adds at most $\tau^2$ from the residual. The full proof is checked by the Lean kernel.
+
+:::
+
+**Hand derivation.** The half-line truncation identity gives $n_N=\|T_{(0,\infty)}-T_{(0,N)}\|_1$. For fixed $a,m>0$, the truncation error therefore has the expansion
+
+$$
+n_N=\sqrt m\,N^{-1/2}-\frac{m^{3/2}}6N^{-3/2}+O_{a,m}(N^{-5/2}).
+$$
+
+For $N\ge2\sqrt{a^2+m^2}$, the absolute remainder is at most $4\sqrt m(a^2+m^2)/(3N^{5/2})$. [@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-correction]
+
 ::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Leading trace-norm estimate for a thin Cauchy corner"}
 
 Set the regularizer to $a=1$ and suppose $0\le r<1$. For $J=(0,s)$ with real $s\ge r$, set $\theta=\arctan s$. For $J=(0,\infty)$, set $\theta=\pi/2$. On the full-line complex Lebesgue space $L^2(\mathbb R)$, let $T$ be the integral operator with the zero-extended kernel
