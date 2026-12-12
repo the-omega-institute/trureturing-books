@@ -286,4 +286,19 @@ $$
 In the orthonormal mean and half-gap directions, the diagonal coefficients have a strictly positive separation at the reference point. Completing the square retains half the local separation. The mixed entry has a factor $g$ whose coefficient vanishes at the reference point. Local Lipschitz bounds and $g\le1-m$ control the error in the half-gap coefficient. The upper bound uses the anti-diagonal direction directly. The full proof is checked by the Lean kernel.
 :::
 
-After subtracting $f_c(z)$, the radial comparison and the anchor estimates give the principal part $DR+Ag^2$ for the centered anchor Hessian, with coefficient error bounded by a constant times $E(R+g^2)$. The lower bound for an arbitrary unit direction retains $\kappa(d_1+d_2)^2$, and the upper bound uses the anti-diagonal direction. The full Hessian still requires an estimate of the inverse-cube term in the same direction and a feasible trial matching the lower bound.
+After subtracting $f_c(z)$, the radial comparison and the anchor estimates give the principal part $DR+Ag^2$ for the centered anchor Hessian, with coefficient error bounded by a constant times $E(R+g^2)$. The lower bound for an arbitrary unit direction retains $\kappa(d_1+d_2)^2$, and the upper bound uses the anti-diagonal direction.
+
+## The Inverse-Cube Term Near Collision
+
+::: {.theorem #thm-app-m-nyman-finite-scale-gap title="Uniform finite-scale bound for the inverse-cube Hessian" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleGapComparison.finite_scale_gap_comparison"}
+Fix $\rho\in(0,1)$ and put $b=(\rho^2-2\rho+4)/(4(2-\rho)(1-\rho))$. Take $0<c<1$, $0<u<v\le1$ and $s\in[0,1]$, and write $g=(v-u)/2$ and $E=|c-\rho|+1-u$. Let $H_s(c,u,v;d)$ be the mixture of the inner-only and outer-only normalized line Hessians in direction $d$ with weights $s$ and $1-s$. There exist $C\ge0$ and $\eta>0$, depending only on $\rho$, such that for $E<\eta$ and every Euclidean unit direction $d=(d_1,d_2)$,
+$$
+\left|g^3 H_s(c,u,v;d)-b\left(1-\frac{(d_1+d_2)^2}{2}\right)\right|\le CE.
+$$
+:::
+
+::: proof
+Write each pure cost as a smooth numerator divided by the depth difference. Taking two derivatives along the line and multiplying by $g^3$ leaves a factor $g^2$ on the second derivative of the numerator and a factor $g$ on its first derivative. The remaining term is the numerator times $((d_2-d_1)/2)^2$. Both numerators equal $2b$ at collision. A local Lipschitz bound and derivative operator norm bounds give the same error estimate for the two pure weights, and convex averaging preserves it. The full proof is checked by the Lean kernel.
+:::
+
+The leading term vanishes in the mean direction and equals $b$ in the anti-diagonal direction. A lower bound for the full Hessian still needs to absorb the directional loss in the inverse-cube term using the mean penalty in the anchor bound. Identifying the actual infimum also requires a feasible trial that matches the lower bound.
