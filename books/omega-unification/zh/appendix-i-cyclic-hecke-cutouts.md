@@ -810,8 +810,9 @@ $$
 
 $$
 \begin{aligned}
-C(z)&=z^2-a^2,&D_h(z)&=C(z)-h,&F_h(z)&=C(z)/D_h(z),\\
-f_h(z)&=-F_h'(z)/F_h(z),&&S_h(z)=F_h(z-i)/F_h(z+i).
+C(z)&=z^2-a^2,&D_h(z)&=C(z)-h,\\
+F_h(z)&=C(z)/D_h(z),&f_h(z)&=-F_h'(z)/F_h(z),\\
+S_h(z)&=F_h(z-i)/F_h(z+i).
 \end{aligned}
 $$
 
@@ -819,7 +820,7 @@ $$
 
 $$
 \begin{aligned}
-F_h(z)-1&=\frac{h}{C(z)-h},&
+F_h(z)-1&=\frac{h}{C(z)-h},\\
 f_h(z)&=\frac{2zh}{C(z)(C(z)-h)},\\
 S_h(z)-1&=\frac{4izh}{C(z+i)(C(z-i)-h)}.
 \end{aligned}
@@ -828,9 +829,11 @@ $$
 现固定有限个上半平面节点 $z_j$ 及有限导数阶数 $m_j$。选取 $a$ 使 $z_j\ne\pm a+i$；仅须避开有限个实数，故总能选到有理数。定义
 
 $$
-T_a=\{\pm a,\pm a+i,\pm a-i\},\qquad
-d_j=\min\bigl(1,\min_{t\in T_a}|z_j-t|\bigr),\qquad
-M_j=128(1+|z_j|)/d_j^4.
+\begin{aligned}
+T_a&=\{\pm a,\pm a+i,\pm a-i\},\\
+d_j&=\min\bigl(1,\min_{t\in T_a}|z_j-t|\bigr),\\
+M_j&=128(1+|z_j|)/d_j^4.
+\end{aligned}
 $$
 
 于是 $d_j>0$。若 $h\le d_j^2/8$，则在 $|w-z_j|\le d_j/2$ 上，每个二次因子的模至少为 $d_j^2/4$，减去 $h$ 后至少为 $d_j^2/8$。上面三个差函数在该闭圆盘的邻域全纯，模均至多 $M_jh$。Cauchy 导数估计因而给出，对 $0\le k\le m_j$，

@@ -810,8 +810,9 @@ The complete degree bound is an additional input, not inferred from sampled rank
 
 $$
 \begin{aligned}
-C(z)&=z^2-a^2,&D_h(z)&=C(z)-h,&F_h(z)&=C(z)/D_h(z),\\
-f_h(z)&=-F_h'(z)/F_h(z),&&S_h(z)=F_h(z-i)/F_h(z+i).
+C(z)&=z^2-a^2,&D_h(z)&=C(z)-h,\\
+F_h(z)&=C(z)/D_h(z),&f_h(z)&=-F_h'(z)/F_h(z),\\
+S_h(z)&=F_h(z-i)/F_h(z+i).
 \end{aligned}
 $$
 
@@ -819,7 +820,7 @@ Quotients mean meromorphic continuation after common-factor cancellation. For $h
 
 $$
 \begin{aligned}
-F_h(z)-1&=\frac{h}{C(z)-h},&
+F_h(z)-1&=\frac{h}{C(z)-h},\\
 f_h(z)&=\frac{2zh}{C(z)(C(z)-h)},\\
 S_h(z)-1&=\frac{4izh}{C(z+i)(C(z-i)-h)}.
 \end{aligned}
@@ -828,9 +829,11 @@ $$
 Now fix finitely many upper-half-plane nodes $z_j$ and finite derivative orders $m_j$. Choose $a$ so that $z_j\ne\pm a+i$; only finitely many real values are excluded, so a rational choice always exists. Define
 
 $$
-T_a=\{\pm a,\pm a+i,\pm a-i\},\qquad
-d_j=\min\bigl(1,\min_{t\in T_a}|z_j-t|\bigr),\qquad
-M_j=128(1+|z_j|)/d_j^4.
+\begin{aligned}
+T_a&=\{\pm a,\pm a+i,\pm a-i\},\\
+d_j&=\min\bigl(1,\min_{t\in T_a}|z_j-t|\bigr),\\
+M_j&=128(1+|z_j|)/d_j^4.
+\end{aligned}
 $$
 
 Then $d_j>0$. If $h\le d_j^2/8$, on $|w-z_j|\le d_j/2$ every quadratic factor has modulus at least $d_j^2/4$, and at least $d_j^2/8$ after subtracting $h$. The three difference functions above are holomorphic on a neighborhood of this closed disk, each with modulus at most $M_jh$. Cauchy's derivative estimate therefore gives, for $0\le k\le m_j$,
