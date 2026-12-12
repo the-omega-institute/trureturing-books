@@ -382,6 +382,37 @@ $$
 $$
 因为 $\log T=D+\log D+\log A$。将匹配的一阶矩上下界乘以 $H\rho_0$，得到所述下确界渐近式。下界只用 $[0,H]$ 内的时差，同一上界构造可在全实线上一致逼近。
 
+## 与全部平稳前向圆轨道的代价比较 {#sec-rh-stationary-class-comparison}
+
+`ARGUED` 常速律为每个样本抽取一次速度；若允许样本沿同一圆停留、变速和继续前向绕行，最小代价可以更低。
+仍固定完整 $F=K/M$、实际半径 $\rho_0$、原实站点时间、六个前向扇区及整个 $[0,H]$ 的一致误差。
+以 $V_H(\delta)$ 表示在所有实平移平稳 Borel 连续圆路径律中的期望实际长度下确界，
+路径具有局部绝对连续的非递减实提升，紧区间逐样本行程有限；允许任意潜变量依赖、无界非负变速和无限均值。
+实际长度计入所有整圈，不能以这一完整类的谱一阶矩替代。
+
+[平稳前向圆轨道的逼近与实际代价](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-periodic)证明：
+每个有限均值律都能在同一个 $[0,H]$ 上由有限平稳周期分段线性提升混合逼近，相关一致收敛且平均实际速率双边收敛。
+对每个固定 $H>0$、$\delta>0$，有限代价严格可行性与凸余量使完整类、有限周期类的闭与严格四个下确界相等。
+[有符号时差测度对偶](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-dual)在正容差取到最大值，
+但不蕴含原始最小律或有限支撑乘子。
+
+在[实际导数所保证的非空范围](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-horizon)
+$0<H\le H_{\rm grid}$ 内，令 $\alpha\in(\pi/2,\pi)$ 满足 $\tan(\alpha/2)=\alpha$，
+$\kappa_{\rm circ}=(1-\cos\alpha)/\alpha$，则
+
+$$
+V_H(\delta)=\frac{H\rho_0}{2M\kappa_{\rm circ}}D+o_H(D),\qquad
+\frac{D V_H(\delta)}{\mathcal L_H(\delta)}\longrightarrow\frac\pi{\kappa_{\rm circ}}.
+$$
+
+这里 $D=\log(1/\delta)$，$\kappa_{\rm circ}$ 是几何损失常数，区别于前面的平方谱质量 $\kappa$。
+[完整上界证明](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-sharp)使用有限旋转块、对数渐消和非负剩余密度，
+每个竞争律均具有正转向时长；[二值基准](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-binary)保留其自身的精确代价展开。
+值函数余项这里只是 $o_H(D)$。任意 $H$ 的对数上界与最优系数、小正容差最小律及唯一性、值的有界余项或第二项、对偶内原子极值仍未确定。
+零容差下完整类精确可行而每个律期望实际长度无穷；常路径的零代价阈值与严格边界见[容差分析](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-slack)。
+[高斯模型混合、固定阈值与前向网格](appendix-a-native-rh-gaussian-mixtures.md)进一步给出该构造子类的有限时窗误差下界、实际路径代价与必要的粗网格模型比例，并保留任意跨度的全类问题。
+以下限速与固有时结果继续针对其各自的常速类。
+
 ## 常速原生圆轨道的尖锐限速阶
 
 `ARGUED` 在六扇区原生圆上，以 $\nu$ 表示每个样本抽取一次的恒定角速度的概率律，初相位均匀。其期望 Gram 核为 $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$。固定 $H>0$，记 $T_H(\delta)$ 为使某个支撑于 $[0,T]$ 的 $\nu$ 满足 $\sup_{|x|\le H}|C_\nu(x)-K(x)/M|\le\delta$ 的角速度上限 $T$ 的下确界。实际速度上限为 $\rho_0 T_H(\delta)$，其中 $\rho_0=1/\sqrt2-1/2$。有

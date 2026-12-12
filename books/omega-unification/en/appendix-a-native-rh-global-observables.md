@@ -382,6 +382,48 @@ $$
 $$
 because $\log T=D+\log D+\log A$. Multiplying the matching first moment bounds by $H\rho_0$ proves the stated infimum asymptotic. The lower estimate uses only lags in $[0,H]$, and the same upper law approximates uniformly on the whole real line.
 
+## Comparing costs with all stationary forward-circle laws {#sec-rh-stationary-class-comparison}
+
+`ARGUED` A constant-speed law draws one speed per sample.
+Allowing a sample to dwell, vary its speed and keep winding forward on the same circle can reduce the least cost.
+Keep the complete $F=K/M$, actual radius $\rho_0$, original real station time, six forward sectors and uniform error on the whole $[0,H]$.
+Let $V_H(\delta)$ be the infimum of expected actual length over all real-shift-stationary Borel laws on continuous circle paths
+with locally absolutely continuous nondecreasing real lifts and finite samplewise compact-span travel.
+Arbitrary latent dependence, unbounded nonnegative variable speeds and infinite means are allowed.
+Actual length counts every full turn and cannot be replaced by a spectral first moment for this full class.
+
+[Stationary forward-circle approximation and actual cost](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-periodic)
+proves that every finite-mean law admits finite stationary periodic piecewise linear lift mixtures
+whose correlations converge uniformly on the same $[0,H]$ and whose mean actual rates converge in both directions.
+For every fixed $H>0$ and $\delta>0$, finite-cost strict feasibility and convex slack equate
+the closed and strict infima over the full and finite periodic classes.
+The [signed lag-measure dual](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-dual)
+attains its maximum at positive tolerance, without implying a primal minimizer or a finitely supported multiplier.
+
+On the [nonempty range guaranteed by the actual derivatives](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-horizon),
+$0<H\le H_{\rm grid}$, let $\alpha\in(\pi/2,\pi)$ satisfy $\tan(\alpha/2)=\alpha$
+and put $\kappa_{\rm circ}=(1-\cos\alpha)/\alpha$. Then
+
+$$
+V_H(\delta)=\frac{H\rho_0}{2M\kappa_{\rm circ}}D+o_H(D),\qquad
+\frac{D V_H(\delta)}{\mathcal L_H(\delta)}\longrightarrow\frac\pi{\kappa_{\rm circ}}.
+$$
+
+Here $D=\log(1/\delta)$ and $\kappa_{\rm circ}$ is the geometric loss constant,
+distinct from the squared spectral mass $\kappa$ above.
+The [complete upper-bound proof](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-sharp)
+uses finite rotating blocks, a logarithmic taper and a nonnegative residual density,
+with positive transition duration in every competing law.
+The [binary benchmark](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-binary) retains its own exact cost expansion.
+The value remainder here is $o_H(D)$.
+A logarithmic upper bound and optimal coefficient at arbitrary $H$, small-positive-tolerance minimizers and uniqueness,
+a bounded value remainder or second term, and the inner dual atom extremum remain unresolved.
+At zero tolerance the full class is exactly feasible but every feasible law has infinite expected actual length;
+the constant-path zero-cost threshold and strict boundary are proved in the [tolerance analysis](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-slack).
+[Gaussian model mixtures, fixed thresholds and forward grids](appendix-a-native-rh-gaussian-mixtures.md)
+gives finite-window error floors, actual path costs and a necessary coarse-width population for that construction subclass, while retaining the full-class problem at arbitrary horizons.
+The following speed-cap and proper-time results retain their respective constant-speed scope.
+
 ## A sharp speed order for constant-speed native circles
 
 `ARGUED` On the six-sector native circle let $\nu$ be a probability law for the constant angular speed chosen per sample, with uniform initial phase. Its expected Gram kernel is $C_\nu(x)=\int\cos(\gamma x)\,d\nu(\gamma)$. Fix $H>0$ and let $T_H(\delta)$ be the infimum of caps $T$ for which some $\nu$ supported on $[0,T]$ gives $\sup_{|x|\le H}|C_\nu(x)-K(x)/M|\le\delta$. The corresponding actual speed cap is $\rho_0 T_H(\delta)$, where $\rho_0=1/\sqrt2-1/2$. Then

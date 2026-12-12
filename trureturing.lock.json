@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "48417e790c83f5ee8a954c409ceadbb5478be2e6",
-  "pinned_at": "2026-12-12T04:03:36Z",
+  "commit": "9cefd19ed60c59d6bd0a4831acdfc702c167234b",
+  "pinned_at": "2026-12-12T08:44:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1410,11 +1410,24 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerTail.cauchy_corner_tail_trace": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTail",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTail.cauchy_corner_tail_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:129ad91d53fe3d90aac3b6e586a2cd363145d6afc5882349eec79270e8c1bca1",
+      "line": 323,
+      "signature": "theorem cauchy_corner_tail_trace (a m N : ℝ) (J : Set ℝ) (ha : 0 < a) (hm : 0 ≤ m) (hN : 0 ≤ N) (hJ : MeasurableSet J) (hsub : J ⊆ Ioi N) : ∃ (hK : MemLp (tailKernel a m J) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel a m J) hK)), traceNorm (integralKernelOp vol (tailKernel a m J) hK) hT ≤ Real.sqrt Real.pi * Real.sqrt (m / (a + N))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerTrace.cauchy_corner_trace": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerTrace",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerTrace.cauchy_corner_trace",
       "kind": "theorem",
-      "statement_id": "sha256:1b07e509536487995a929e20a510ec22e62f5789e6e3f78d6dd5a3ce27868713",
+      "statement_id": "sha256:00c29d5c20d15b6b09693ff56c4d2b9467aec0d4119106ba9950af7a769d3ce0",
       "line": 221,
       "signature": "theorem cauchy_corner_trace (a L R : ℝ) (ha : 0 < a) (hL : 0 ≤ L) (hR : 0 ≤ R) : ∃ (hK : MemLp (cornerKernel a L R) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (cornerKernel a L R) hK)), traceNorm (integralKernelOp vol (cornerKernel a L R) hK) hT ≤ 1 / Real.sqrt 2 * Real.sqrt (Real.log (1 + 2 * L / a) * Real.log (1 + 2 * R / a))",
       "axioms": [
@@ -2416,13 +2429,52 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapAnchorRadial.fixed_cap_anchor_global_infimum",
+      "kind": "theorem",
+      "statement_id": "sha256:16b787ddddceaa1068cd9901b9f3b5eff87f2058c05fb7d803967ee27cbfc2f8",
+      "line": 918,
+      "signature": "theorem fixed_cap_anchor_global_infimum : let read",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:c0cc6d3227bfbb25767738bb705e74e396dd9a92fffd2cf3938ed0174e19f2c1",
-      "line": 308,
+      "statement_id": "sha256:16b787ddddceaa1068cd9901b9f3b5eff87f2058c05fb7d803967ee27cbfc2f8",
+      "line": 312,
       "signature": "theorem fixed_cap_anchor_radial_threshold : let direction : ℝ × ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapWeakGap.fixed_cap_weak_gap_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapWeakGap.fixed_cap_weak_gap_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:0c3cc0b1ead745cabfd4b94ec620557441a9f5f6786f0e7348e0128495d8b5f2",
+      "line": 538,
+      "signature": "theorem fixed_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.moving_cap_weak_gap_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:ca8195b27f3250aa6d1fc4c2e4b79745d2d32a870635ab0fc8fb99a3724002f9",
+      "line": 353,
+      "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2470,6 +2522,19 @@
       "statement_id": "sha256:2fe4cee302c60f02e4092d6f504fe6fd18593ad3a26cb0964549d12d2b102aa0",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:1b669d6f32193f3d3bcbbcf3ed24aec618872a71ba2e627d1484c564e7c39a56",
+      "line": 462,
+      "signature": "theorem subcritical_joint_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit",
@@ -27970,6 +28035,19 @@
       "line": 270,
       "signature": "theorem exists_unitaryRep_ker_subset {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {U : Set G} (hU : U ∈ 𝓝 (1 : G)) : ∃ (n : ℕ) (ρ : G →ₜ* Matrix.unitaryGroup (Fin n) ℂ), ∀ g, ρ g = 1 → g ∈ U"
     },
+    "D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation.finiteOffDiagonal_phaseMean_error": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.finiteOffDiagonal_phaseMean_error",
+      "kind": "theorem",
+      "statement_id": "sha256:ac2709eed61a6c76130ca3717cb39aaadb09317281d08c7054bd5057a81e951b",
+      "line": 174,
+      "signature": "theorem finiteOffDiagonal_phaseMean_error : |‖finiteOffDiagonal N ell he‖ - (N : ℝ) * phaseMean ell he| ≤ (1 + Real.pi) * phaseFirstMoment ell he",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.finiteCellSymbol_uniform_Hankel_error": {
       "module": "D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol",
       "name": "D5.S3.Quantum.Analysis.Hankel.finiteCellSymbol_uniform_Hankel_error",
@@ -33559,6 +33637,19 @@
       "statement_id": "sha256:68093d979a2b5e6cf767dcfc4b877ade7ad13096e4203d4f59b09e8dbe576925",
       "line": 28,
       "signature": "theorem positive_interior_grid_algebraic_obstruction (r ur ui vr vi s t : ℝ) (hr_pos : 0 < r) (hr_lt_one : r < 1) (hsum_re : ur + vr = 2) (hsum_im : ui + vi = 0) (he_re : ur * s + vr * t + s * t + 3 - 3 * (s + t) = 0) (he_im : ui * s + vi * t = 0) (hs : s = ur ^ 2 + ui ^ 2) (ht : t = vr ^ 2 + vi ^ 2) (hnorm : (ur * vr - ui * vi) ^ 2 + (ur * vi + ui * vr) ^ 2 = r ^ 2) : False"
+    },
+    "D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS.product_ray_gns_dichotomy": {
+      "module": "D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS",
+      "name": "D5.S3.Quantum.Analysis.ProductRaySectors.CountableProductRayGNS.product_ray_gns_dichotomy",
+      "kind": "theorem",
+      "statement_id": "sha256:94e8552d1b8f3f8e94c5c25daf979c035dd57f9adfb72c0be3c9012be4c6c959",
+      "line": 124,
+      "signature": "theorem product_ray_gns_dichotomy (a b : ProductRay) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Analysis/TraceClass/Basic.traceNorm_eq_of_hilbertBasis": {
       "module": "D5/S3/Quantum/Analysis/TraceClass/Basic",
@@ -42949,6 +43040,45 @@
       "line": 31,
       "signature": "theorem collision_entropy_uncertainty {d : Nat} (hd : 0 < d) (p : Fin (d + 1) -> Fin d -> Real) (purity : Real) (hprob : forall b, (forall i, 0 <= p b i) /\\ ∑ i, p b i = 1) (hcollision : ∑ b, ∑ i, (p b i) ^ 2 = 1 + purity) : (d + 1 : Real) * Real.log ((d + 1 : Real) / (1 + purity)) <= ∑ b, shannonEntropy (p b)"
     },
+    "D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq": {
+      "module": "D5/S3/QuantumBounds/CountableRayTailProducts",
+      "name": "D5.S3.QuantumBounds.CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq",
+      "kind": "theorem",
+      "statement_id": "sha256:71c02bab5fb29a6d104d374f278a2210f669773250461c9254b0b1e68acee433",
+      "line": 121,
+      "signature": "theorem exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (a b : ℕ → E) (ha : ∀ k, ‖a k‖ = 1) (hb : ∀ k, ‖b k‖ = 1) : (∃ s, 0 < tailProduct (fun k => ‖inner ℂ (a k) (b k)‖ ^ 2) s) ↔ Summable (fun k => fsAngle (a k) (b k) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq": {
+      "module": "D5/S3/QuantumBounds/CountableRayTailProducts",
+      "name": "D5.S3.QuantumBounds.CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq",
+      "kind": "theorem",
+      "statement_id": "sha256:71c02bab5fb29a6d104d374f278a2210f669773250461c9254b0b1e68acee433",
+      "line": 104,
+      "signature": "theorem exists_ray_tailProduct_pos_iff_summable_fsAngle_sq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (a b : ℕ → E) (ha : ∀ k, ‖a k‖ = 1) (hb : ∀ k, ‖b k‖ = 1) : (∃ s, 0 < tailProduct (fun k => ‖inner ℂ (a k) (b k)‖) s) ↔ Summable (fun k => fsAngle (a k) (b k) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CountableRayTailProducts.tailProduct_pos_iff": {
+      "module": "D5/S3/QuantumBounds/CountableRayTailProducts",
+      "name": "D5.S3.QuantumBounds.CountableRayTailProducts.tailProduct_pos_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:71c02bab5fb29a6d104d374f278a2210f669773250461c9254b0b1e68acee433",
+      "line": 77,
+      "signature": "theorem tailProduct_pos_iff (r : ℕ → ℝ) (hr : ∀ k, r k ∈ Set.Icc (0 : ℝ) 1) (s : ℕ) : (0 < tailProduct r s) ↔ (∀ k, r (s + k) ≠ 0) ∧ Summable (fun k => Real.arccos (r k) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/QuantumBounds/Designs/MixedStateRobertson.mixed_state_robertson_uncertainty": {
       "module": "D5/S3/QuantumBounds/Designs/MixedStateRobertson",
       "name": "D5.S3.QuantumBounds.Designs.MixedStateRobertson.mixed_state_robertson_uncertainty",
@@ -43041,6 +43171,97 @@
       "statement_id": "sha256:9c2aa5574b319e98453d9c0136976488e5e6d030fcb67e39c1cf3cdb622a2afb",
       "line": 832,
       "signature": "theorem bell_value_le {n m : ℕ} (d : ℕ) (hd : 2 ≤ d) (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ) (B : Fin d → Matrix (Fin m) (Fin m) ℂ) (ρ : DensityState (Fin n × Fin m)) (hA : ∀ x, A x ∈ unitaryGroup (Fin n) ℂ) (hB : ∀ y, B y ∈ unitaryGroup (Fin m) ℂ) : bellValue d A B ρ.1 ≤ 2 / Real.sin (Real.pi / (2 * (d : ℝ)))"
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_eq_envelope": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.maxScore_eq_envelope",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 81,
+      "signature": "theorem maxScore_eq_envelope {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : 0 ≤ η) (θ : ℝ) : maxScore α β η θ = 2 * η * (cos (center α β) * |cos (θ - center α β)| + sin ((α + β) / 2) * |sin (θ - center α β)|)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_peak": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.maxScore_peak",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 218,
+      "signature": "theorem maxScore_peak {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : 0 ≤ η) : (∀ θ, maxScore α β η θ ≤ 2 * η * radius α β) ∧ maxScore α β η (peakPhase α β + center α β) = 2 * η * radius α β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_periodic": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.maxScore_periodic",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 175,
+      "signature": "theorem maxScore_periodic (α β η : ℝ) : Periodic (maxScore α β η) π",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationInterval_normalized_volume": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.violationInterval_normalized_volume",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 351,
+      "signature": "theorem violationInterval_normalized_volume (α β η start : ℝ) : (volume {θ ∈ Ico start (start + π) | 2 < maxScore α β η θ}).toReal / π = (volume (violationSet α β η)).toReal / π",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_arcs": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.violationSet_eq_arcs",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 254,
+      "signature": "theorem violationSet_eq_arcs {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : η ≤ 1) (hthreshold : 1 < η * radius α β) : let ψ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_empty": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.violationSet_eq_empty",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 246,
+      "signature": "theorem violationSet_eq_empty {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : 0 ≤ η) (hthreshold : η * radius α β ≤ 1) : violationSet α β η = ∅",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_normalized_volume": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.violationSet_normalized_volume",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 334,
+      "signature": "theorem violationSet_normalized_volume {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : η ∈ Icc 0 1) : (volume (violationSet α β η)).toReal / π = if 1 < η * radius α β then 4 * halfWidth α β η / π else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumBounds/RobertsonSchrodinger.gram_wedge_identity": {
       "module": "D5/S3/QuantumBounds/RobertsonSchrodinger",

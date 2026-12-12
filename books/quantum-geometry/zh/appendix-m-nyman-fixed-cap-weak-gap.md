@@ -1,0 +1,90 @@
+# 固定深度上限下弱间距权重的尖锐曲率渐近
+
+纯锚定计算给出了间距权重为零时的最优曲率下界。间距总权重为正时，深度重合会产生奇异代价。纯锚定极小点可以位于具有非零斜率的上限端点、临界端点或内部。这三种情形中，锚定曲率与奇异项的平衡各有不同。[纯锚定下确界](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-fixed-cap-radial-threshold)
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-weak-gap title="间距权重趋零时的尖锐曲率修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapWeakGap.fixed_cap_weak_gap_asymptotic"}
+固定 $0<c<1$，将锚权归一为一。对充分接近零的每个 $\varepsilon>0$，给内、外间距项分配权重 $\varepsilon s(\varepsilon)$ 和 $\varepsilon(1-s(\varepsilon))$，其中 $s(\varepsilon)\in[0,1]$。令 $Q_c(\varepsilon)$ 为归一化成本 Hessian 在 $0<u<v\le1$ 和欧氏单位方向上的下确界。这里 $(u,v)$ 是变换后深度除以 $c$ 得到的坐标，归一化成本为 $c^3F(cu,cv)$。
+
+令 $\rho$ 为 $P(x)=40-76x+53x^2-24x^3$ 在 $(0.82224,0.82225)$ 中的根，设 $m_*=\min(1,\rho/c)$ 和 $x=cm_*$，并记
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5}.
+$$
+
+间距系数 $b$ 与锚定二次项系数 $A$ 为
+$$
+b=\frac{x^2-2x+4}{4m_*^2(2-x)(1-x)},
+\qquad
+A=\frac{30x^2-33x+36}{(1-x)m_*^7}.
+$$
+阶数 $n$ 与有效锚定系数 $a$ 满足
+$$
+(n,a)=
+\begin{cases}
+(1,P(c)/(2(1-c)^2)),& c<\rho,\\
+(2,A+c(76-106c+72c^2)/(4(1-c)^2)),& c=\rho,\\
+(2,A),& c>\rho .
+\end{cases}
+$$
+此时 $a,b>0$。令 $k=(3b/(na))^{1/(n+3)}$，则
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q_c(\varepsilon)-q_c(m_*)}{\varepsilon^{n/(n+3)}}
+=\left(1+\frac n3\right)ak^n.
+$$
+:::
+
+::: proof
+在曲率接近下确界的水平集上，锚定 Hessian 使较小深度远离零。锚定下界的等号条件迫使两深度都趋于 $m_*$，且单位方向两坐标之和趋零。记 $g=(v-u)/2$，内外间距 Hessian 分别乘以 $g^3$ 后趋于同一个系数 $b$。沿方向限制的分子光滑，分母为沿该直线变化的间距。由此得到的共同系数允许份额没有极限。
+
+当 $c<\rho$ 时，均值 $m=(u+v)/2$ 满足 $1-m\ge g$，向内斜率贡献 $ag$。当 $c=\rho$ 时，斜率消失，径向二次项在半间距项上再贡献 $q_c''(1)g^2/2$。当 $c>\rho$ 时，恢复样本可保持均值 $m_*$，只需付出半间距项。在临界值及其上方，清分母后的混合项一次系数在 $x=\rho$ 处消失，因此优化方向后仍保留该二次系数。
+
+令 $g=y\varepsilon^{1/(n+3)}$，比较化为在 $y>0$ 上求 $ay^n+b/y^3$ 的最小值。乘以正的三次幂将下界化为多项式不等式。试探样本取 $y=k$ 与反对角单位方向。其均值在 $c>\rho$ 时取 $m_*$，在 $c\le\rho$ 时取 $1-g$。完整证明由 Lean 内核检查。
+:::
+
+曲率超额在临界值以下为 $\varepsilon^{1/4}$ 阶，在临界值及其上方为 $\varepsilon^{2/5}$ 阶。对于每个固定的 $c\in(0,1)$，份额可以取区间两端。 [弱间距与小上限的联动曲率](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-joint-curvature-limit)
+
+## 上限随间距权重移动
+
+固定上限的公式分别处理临界值两侧。若上限到临界值的距离与最优半间距同阶，重复深度的自由最优点到边界的距离也进入极限系数。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-weak-gap title="移动上限穿过径向临界值时的曲率极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic"}
+令 $\rho$ 为 $P(\rho)=0$ 的唯一实根，它位于 $(0,1)$。取 $t=\varepsilon^{1/5}\downarrow0$，设 $w(t)=(1-\rho/c(t))/t\to w\in\mathbb R$。这推出 $c(t)\to\rho$。锚定权重为一，内外间距权重分别为 $t^5s(t)$ 和 $t^5(1-s(t))$，其中 $s(t)$ 最终落在 $[0,1]$。令 $Q(t)=Q_{c(t)}(t^5)$，并设
+$$
+A=\frac{30\rho^2-33\rho+36}{1-\rho},\qquad
+b=\frac{\rho^2-2\rho+4}{4(2-\rho)(1-\rho)},\qquad
+D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2}.
+$$
+写 $x_+=\max(0,x)$。在同一个移动上限处扣除纯锚定下确界，得到
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}(\min(1,\rho/c(t)))}{t^2}
+=\inf_{y>0}\left[Ay^2+\frac b{y^3}
++D\big((y-w)_+^2-(-w)_+^2\big)\right].
+$$
+:::
+
+::: proof
+以 $ty$ 为半间距、$1-tr$ 为平均深度，可行性给出 $r\ge y$。自由纯锚定最优平均深度对应 $r=w(t)$，所以径向比较取到 $r=\max(y,w(t))$，而其纯锚定基线取到 $r=\max(0,w(t))$。对趋近下确界的样本，锚定海森矩阵在消去方向混合项后给出二次半间距下界。两种间距海森项乘以半间距的三次方后联合趋于 $b$，因此份额本身可以不收敛。正部平方的统一估计控制所有可行的 $y$。试探点取上述平均深度和反对角单位方向，给出相同的极限。完整证明由 Lean 内核核验。
+:::
+
+当 $w=0$ 时，系数由 $(A+D)y^2+b/y^3$ 的最小值给出。若 $w\ge (3b/(2A))^{1/5}$，$Ay^2+b/y^3$ 的最优点已满足 $y\le w$，因此径向项在最优点为零。定理适用于有限 $w$，也包含份额取零或一的情形。
+
+## 从临界值下方较慢逼近
+
+若上限从临界值下方逼近，且偏移远大于 $\varepsilon^{1/5}$，边界处的径向斜率主导锚定曲率超额。
+
+::: {.theorem #thm-app-m-nyman-subcritical-joint-weak-gap title="从临界值下方逼近时的联合曲率极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic"}
+令 $\varepsilon\downarrow0$。设 $c(\varepsilon)\to\rho$，且最终 $c(\varepsilon)<\rho$。以 $\delta=\rho/c(\varepsilon)-1$ 记正的径向偏移，并假定 $\varepsilon/\delta^5\to0$。锚定权重为一，内外间距权重为 $\varepsilon s(\varepsilon)$ 和 $\varepsilon(1-s(\varepsilon))$，其中 $s(\varepsilon)$ 最终落在 $[0,1]$。令 $Q(\varepsilon)$ 为该上限和权重下的归一化曲率下确界。取上一节的 $b,D$，则
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q(\varepsilon)-q_{c(\varepsilon)}(1)}
+     {\delta^{3/4}\varepsilon^{1/4}}
+=\frac{8D}{3}\left(\frac{3b}{2D}\right)^{1/4}.
+$$
+:::
+
+::: proof
+对逼近下确界的样本，平均深度 $m$ 趋于一。用中值定理把径向割线斜率写成介于 $m$ 与一之间的某个 $x$ 处导数的相反数，并因式分解径向多项式。径向损失含因子 $\delta+1-x\ge\delta$。以 $\ell=(\varepsilon/\delta)^{1/4}$ 为半间距尺度，试探点取半间距 $\ell y$、平均深度 $1-\ell y$ 和反对角单位方向。此时 $(1-x)/\delta\to0$，所以径向下界可达。两种间距项有同一极限系数 $b$，而试探点上锚定项中余下的二次半间距贡献趋零。最后在 $y>0$ 上最小化 $2Dy+b/y^3$。完整证明由 Lean 内核核验。
+:::
+
+当 $\delta$ 与 $\varepsilon^{1/5}$ 同阶且归一化偏移收敛时，应使用上节的有限偏移公式。对固定的 $c<\rho$，第一节给出依赖于 $c$ 的系数。

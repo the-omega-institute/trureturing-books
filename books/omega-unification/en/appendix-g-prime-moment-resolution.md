@@ -304,6 +304,72 @@ These moments give the same conditional means for both $q$ and both signs of the
 
 Both constructions leave the two inputs with the same conditional binary law at every observed ordinate. Use a common offset law on reference calls if those calls are available. Iterated conditioning gives identical adaptive transcripts, and the disjoint success intervals give worst-case failure probability at least $1/2$.
 
+If every nominal setting satisfies $|s|\le M$, the error threshold at finite cutoff can be made explicit. Let $m\ge1$ be the number of distinct positive retained ordinates. When the offset law sees $s$ and the shift sign $q$ stays private, every call budget has worst-case failure probability at least $1/2$ for sufficiently small $r$ whenever
+$$
+0<\epsilon\le c_{f,L}[C(1+M/b)]^{-2m}.
+$$
+Here $C$ is absolute, and the smallness requirement on $r$ depends only on the fixed test and window. The zero count $m\lesssim H\log(3+H)$ implies that uniform success probability greater than $1/2$ at error tolerance $\epsilon<c_{f,L}$ requires cutoff height $H$ satisfying
+$$
+\log(c_{f,L}/\epsilon)\lesssim H\log(3+H)\log(2+M/b).
+$$
+
+Let $\nu$ be uniform probability on $[-b,b]$ and $\nu_s$ its image under $\beta\mapsto-2s-\beta$. Put $D=2m+1$, $\tau=b/D$, and $\Omega=\{0,\pm\gamma_1,\ldots,\pm\gamma_m\}$. For $t>b$ write $t=\beta_0+N\tau$, with $N=\lfloor(t+b)/\tau\rfloor$ and $\beta_0\in[-b,-b+\tau)$. Divide $z^N$ by the monic polynomial with roots $e^{i\omega\tau}$ for $\omega\in\Omega$, retaining repetitions if nodes coincide. Write the remainder as $\sum_{j<D}q_{Nj}z^j$. Conjugation symmetry gives real coefficients and the identity
+$$
+e^{i\omega t}=\sum_{j<D}q_{Nj}e^{i\omega(\beta_0+j\tau)}
+\qquad(\omega\in\Omega).
+$$
+The interpolation points lie in $[-b,0)$. For $t<-b$ apply the identity at $-t,-\omega$ and reflect the interpolation points into $(0,b]$. Keep points already in $[-b,b]$ unchanged.
+
+In the Newton expansion of the remainder, the order-$k$ divided difference of $z^N$ equals the sum of all monomials of total degree $N-k$ in the $k+1$ nodes. This follows from the divided-difference recursion and extends to repeated nodes by continuity. There are $\binom Nk$ monomials and every node has modulus one. The degree-$k$ Newton product has coefficient absolute sum at most $2^k$, so
+$$
+\sum_{j<D}|q_{Nj}|\le\sum_{k<D}2^k\binom Nk
+\le D[6e(1+M/b)]^{D-1}.
+$$
+The last bound uses $D\le N\le2D(1+M/b)$ on the extrapolation branches and $\binom Nk\le(eN/k)^k$.
+
+Integrate these signed point replacements against $\nu_s(dt)$. Each extrapolation branch uses at most $2D+2$ source grid cells because the source interval has length $2b$. In each source cell a fixed interpolation index gives a translation or reflection. The image cells corresponding to different indices are disjoint up to endpoints. The resulting measure therefore has a real signed density $w_s$ relative to $\nu$ with
+$$
+\|w_s\|_\infty\le1+(2D+2)D[6e(1+M/b)]^{D-1}.
+$$
+Its moments on $\Omega$ equal those of $\nu_s$, including mass one at zero frequency.
+
+Put $k=y_0/y_1$. At input one use density $(1+k)/2+(1-k)w_s/2$ relative to $\nu$. The ratio bound $|1-k|\le C_{f,L}\epsilon$ and the stated tolerance make this density differ from one by at most $1/2$, and its integral equals one. The reflected moment is $e^{-2i\omega s}\overline{\phi^0(\omega)}$, so the mixture preserves the real part of $e^{i\omega s}\phi^0(\omega)$ and scales the imaginary part by $k$. This matches the binary conditional law at every query, ordinate, and shift sign. The adaptive testing argument above then applies.
+
+##### The sharp radius at a fixed finite spectrum {#ou-zeta-signed-window-fixed-spectrum-radius}
+
+At one fixed query frequency, compare two positive coordinates $0<y_0\le y_1\le1$. Keep the $m$ distinct positive ordinates $\gamma_j$ fixed, retain the ordinate, shift sign $q$, and measurement sign $Z$, and allow all nominal settings in $[-M,M]$ with $M>0$. The offset law still sees $s$ and is chosen before the current shift sign and ordinate. Write $\Delta_b$ for the supremum of $1-y_0/y_1$ for which the two one-call families intersect at every setting. The laws realizing intersection may depend on $s$ and on the input.
+
+Set $N=2m$ and $x_j=\gamma_j^2$. Let $\ell_j$ be the Lagrange basis at the nodes $x_j$ and define
+$$
+F(t)=1-\sum_j\ell_j(0)\cos(\gamma_j t),
+\qquad a=\frac{\prod_j\gamma_j^2}{N!},
+\qquad A=\max_{|s|\le M}|F(2s)|.
+$$
+Then $A>0$ and
+$$
+\lim_{b\downarrow0}\frac{\Delta_b}{b^{2m}}
+=\frac{2^{3-2m}a}{A}.
+$$
+
+For small $b$, the sine and cosine of $b\gamma_j$ are nonzero at every retained ordinate. Comparing the two shift-conditioned means gives equality of the real parts of $e^{is\gamma_j}\phi_i(\gamma_j)$ and scales the input-zero imaginary part by $k=y_0/y_1$ to obtain the input-one imaginary part. Equivalently, the input-one moments must equal those of the mixture of the input-zero law and its image under $t\mapsto-2s-t$, with reflected weight $(1-k)/2$.
+
+The degree-$N$ Taylor polynomial at zero determines every element of the real span of $1,\cos(\gamma_jt),\sin(\gamma_jt)$. For the even coefficients the interpolation nodes are $0,x_1,\ldots,x_m$. For the odd coefficients they are $x_1,\ldots,x_m$ after extracting $\gamma_j$ from the sine coefficients. Both systems are Vandermonde systems. Let $f_r$ have Taylor polynomial $t^r$ for $1\le r\le N$. Interpolation gives $\sum_j\ell_j(0)x_j^d$ equal to one for $d=0$, zero for $1\le d<m$, and $(-1)^{m+1}\prod_j x_j$ for $d=m$, by subtracting $\prod_j(x-x_j)$ from $x^m$. Thus $F(t)=a t^N+O(t^{N+2})$, $f_N=F/a$, and $A>0$.
+
+This same moment bounds any feasible $\lambda=(1-k)/b^N$. Choose a fixed $s_*$ with $0<s_*\le M$ and $F(-2s_*)>0$. Both offset laws have $F$-moment $O(b^N)$. The difference of their $F$-moments is $(1-k)/2$ times the input-zero average of $F(-2s_*-t)-F(t)$, which is bounded below by a positive constant for small $b$. Hence every feasible $\lambda$ stays bounded.
+
+In the rescaled coordinates $\Phi_b(t)=(b^{-r}f_r(t))_{r=1}^N$, the moment hull $K_b=\operatorname{conv}\Phi_b([-b,b])$ converges to the hull $K$ of $(x,x^2,\ldots,x^N)$ for $x\in[-1,1]$. The hull $L_{b,s,\lambda}$ of the mixtures
+$$
+(1-\lambda b^N/2)\Phi_b(bx)+(\lambda b^N/2)\Phi_b(-2s-bx),
+\qquad -1\le x\le1,
+$$
+intersects $K_b$ exactly when the two observation families intersect. The reflected term tends to zero in each coordinate $r<N$ and to $\lambda F(2s)/(2a)$ in the last. The convergence is uniform over $x$, $s$ and bounded $\lambda$ and persists for the hulls in Hausdorff distance.
+
+The difference body $K-K$ meets the last coordinate axis in $[-D,D]e_N$, where $D=2^{2-N}$. For the upper bound, two laws with the same lower moments have their difference of $N$th moments equal to their difference of integrals of $2^{1-N}T_N$, the monic Chebyshev polynomial with uniform norm $2^{1-N}$. Equality follows at the sorted extrema $z_0<\cdots<z_N$ of $T_N$. The weights $w_j=1/\prod_{i\ne j}(z_j-z_i)$ vanish in sums against degrees below $N$ and give one against $z^N$, by leading coefficients in Lagrange interpolation. Their signs agree with $T_N(z_j)$ and their absolute sum is $2^{N-1}$. Normalizing their positive and negative parts gives two laws with the required difference $D$.
+
+The moment body $K$ is full dimensional by the Vandermonde determinant on any $N+1$ distinct points. Its difference body contains a ball about zero and hence, by convexity, balls of a common positive radius about any closed subsegment of $(-D,D)e_N$. When $\lambda<2aD/A$, the limiting bodies $K-K-(\lambda F(2s)/(2a))e_N$ therefore all contain a common ball about zero. Uniform convergence of their support functions implies $0\in K_b-L_{b,s,\lambda}$ for small $b$ and all settings. Conversely, take $s$ attaining $A$ and pass to a limit along any bounded feasible sequence of $\lambda$. Membership of zero in the difference body gives $\lambda A/(2a)\le D$ in the limit. This proves the formula.
+
+##### Recovery from the full spectrum {#ou-zeta-signed-window-full-spectrum-recovery}
+
 For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.
 
 For a fixed $k$, the normalized cosines at $\lambda_{nk}$ perturb the orthonormal half-integer cosine basis of $L^2(0,m)$. In the Taylor expansion of their synthesis operator, the term of degree $j$ has norm at most $(m\delta)^j/j!$ by orthonormality of the corresponding cosine or sine system and $\|x^j\|_\infty=m^j$. The perturbation norm is at most $e^{m\delta}-1$, so the synthesis operator is invertible with a uniform inverse bound. Expand the derivative of $\min(x,1)$ in the perturbed cosines with coefficients $a_{nk}$. Then $\sum_n|a_{nk}|^2\le C_m$ uniformly in $k$. Integration from zero is continuous from $L^2(0,m)$ into $C([0,m])$, so $\sum_n(a_{nk}/\lambda_{nk})\sin(\lambda_{nk}x)=1$ on $[1,3]$, with uniform convergence there.
