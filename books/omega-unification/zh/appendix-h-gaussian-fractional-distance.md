@@ -819,6 +819,8 @@ $$
 ::: {.proof #pf-ou-order-two-large-spacing-hankel}
 本证明由 loning 提供。
 
+Lean 验证了[Hankel 迹范数界](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.originalOperator_traceNorm_bounds)、[间距至少为一时的相位一致误差界](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.finiteCellSymbol_uniform_Hankel_error)以及胞元模型的[归一化相位平均极限](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.normalizedCellDisturbance_large_spacing)。
+
 **Hankel 算子的迹与符号。** 对 $s>0$ 作几何级数展开，得 $k(s)=(4\pi^2)^{-1}\sum_{q\ge0}s e^{-\alpha_q s}$，其中 $\alpha_q=q+\tfrac12$。设 $f_\alpha(x)=e^{-\alpha x}$、$g_\alpha(x)=xf_\alpha(x)$，记 $u\otimes v$ 为秩一算子 $b\mapsto u\langle v,b\rangle$，内积对第二个变量线性。相应的算子级数为
 
 $$
