@@ -312,3 +312,21 @@ n_\alpha\sim
      {a^2\kappa(\rho)^2\widehat h^2 d_0\widehat L\,\Delta_L^2}.
 $$
 The actual tuned length differs from the length predicted by $n_*(\ell)=k$ by $O(\widehat L^7/(\log\log(1/\widehat L))^2)$. The shot model uses the calibrated coherent comparison with a fresh common signed mark on the two arms. [Calibrated post-join shutter](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+## An explicit gap at every positive noise ratio {#ou-native-bypass-uniform-noise-gap}
+
+For every $\rho>0$ the full native test satisfies
+$$
+\frac{1}{\kappa(\rho)}\ge B_\rho+(L+1/25000)\sqrt\rho .
+$$
+The fixed-confidence shot budget is therefore greater than the commuting budget by a factor of at least $[1+\sqrt\rho/(25000(B_\rho+L\sqrt\rho))]^2$ in the limit. Here $L=(17+10\sqrt3)/18$ is the synchronization mass from the commuting proof.
+
+Normalize a valid full dual $c$ to have value one at the sixth mode and weighted norm $C$. Its signed totals in the six positive-count rows are $\beta_j$. Replacing negative equal-count coefficients by absolute values preserves the norm and adds positive operators. Put $C_{\rm comm}=B_\rho+L\sqrt\rho$ and $\delta=(C-C_{\rm comm})/\sqrt\rho$. On the known commuting-optimal displacement $x$, the positive-count coordinates of $C_{\rm comm}x$ have row sign and signed magnitudes $\sqrt{\rho+j}-\sqrt\rho\,s_i$, with $s_i$ the row slack of the two-multiset witness $y$. The equal-count coordinates are $\sqrt\rho\,y_i$. The value of $c$ at $x$ is $1+\sqrt\rho\,c(y)/C_{\rm comm}$. Thus $0\le c(y)\le\delta$, and the loss in the weighted norm inequality is at most $\delta\sqrt\rho$.
+
+Every wrong-sign positive-count coefficient loses at least $\sqrt\rho$ times its absolute mass because $s_i\le\sqrt3/3<1$. Every correctly signed coefficient outside the equality support loses at least $\sqrt\rho/7$ times its absolute mass. Indeed the smallest positive witness slack is $\sqrt3/12>1/7$. Delete both kinds of coefficients, obtaining a functional $c'$ on the 921 supported coordinates and omitting mass $w\le7\delta$. If $M$ is the original equal-count mass, $c(y)\le M-L+w$ since the wrong-sign contributions are at most $w$. Thus the surviving equal-count mass is at least $L-2w$.
+
+For a two-element set $P$, let $A_P,A'_P$ be the phase profiles with exponent six above bases one and five on the slots of $P$, respectively. Let $B_i$ be the profile with exponent four at $i$ and five elsewhere. Nonnegativity on the two mixtures in $y$ gives $c(A_P)\le24\delta$ and $c(B_i)\le\delta$. The average values on the two base mixtures differ by at most $2w$. Their nested odd-row shifts cancel against the signed row totals, and only the omitted positions on row one can spoil that cancellation. Hence $c(A'_P)\le234\delta$. After deletion the three bounds in absolute value are $31\delta,241\delta,8\delta$ respectively.
+
+In the two pointwise parity equations, the constant term changes by at most $w$ from its value zero at exact row totals. Taking their difference bounds each two-slot sum of slot residuals by $164\delta$, hence each individual residual by $246\delta$. Taking their sum bounds each sum of pair residuals crossing $P$ by $290\delta$. If $e_{ij}$ is a pair residual and $d_i=\sum_{j\ne i}e_{ij}$, the crossing sum is $d_i+d_j-2e_{ij}$. Summing these equations at each slot and then over the six slots gives $|e_{ij}|<1420\delta$. The positive row mass errors have total absolute value at most $w$.
+
+Apply the exact coordinate table for the single native tuple to $c'$. Its bound at equality is $-152/9+8\sqrt3<-3$ in the coordinate normalization $8x_0^\top E_i x_0$, where $\|x_0\|^2=44$. The positive-row, slot, pair and phase multipliers give errors bounded respectively by $256w$, $148(246\delta)$, $15(1420\delta)$ and $184(8\delta)$. The equal-count multiplier lies between $-5$ and zero, so the loss of equal-count mass costs at most $10w$. Restoring the omitted coefficients costs at most $352w$. Positivity on the tuple then requires $0<-3+63506\delta$, so $\delta>1/25000$. Minimizing $C$ gives the reciprocal bound.
