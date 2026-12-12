@@ -106,7 +106,22 @@ $$
 The mean depth $m$ tends to one along near minimizers. The mean value theorem expresses $(q_c(m)-q_c(1))/(1-m)$ as $-q_c' (x)$ at some $x$ between $m$ and one. Factoring the radial polynomial yields the factor $\delta+1-x\ge\delta$. For $\ell=(\varepsilon/\delta)^{1/4}$, the trial takes half-gap $\ell y$, mean depth $1-\ell y$ and the anti-diagonal unit direction. Then $(1-x)/\delta\to0$, so the radial bound is sharp. The gap terms share the limiting coefficient $b$, and the quadratic anchor term vanishes on the rescaled trial. Minimizing $2Dy+b/y^3$ over $y>0$ gives the asserted coefficient. The full proof is checked by the Lean kernel.
 :::
 
-When $\delta$ is comparable to $\varepsilon^{1/5}$ and the normalized offset converges, the preceding finite-offset formula applies. For each fixed $c<\rho$, the first section gives the cap-dependent coefficient.
+On this scale, the radial slope also determines how far a near-minimizing sample lies from the boundary.
+
+::: {.theorem #thm-app-m-nyman-subcritical-localization title="Localization of Hessian samples below the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalSampleLocalization.subcritical_near_minimizers_localize"}
+Use the cap path, weights and condition $\varepsilon/\delta^5\to0$ from [@thm-app-m-nyman-subcritical-joint-weak-gap]. Let $\ell=(\varepsilon/\delta)^{1/4}$ and $k_-=(3b/(2D))^{1/4}$. Take any eventually feasible sample path with depths $0<u<v\le1$ and a Euclidean unit direction, and let $H$ be its normalized directional Hessian. If $(H-Q)/(\delta\ell)\to0$, then
+$$
+\frac{v-u}{2\ell}\longrightarrow k_-,
+\qquad
+\frac{1-(u+v)/2}{\ell}\longrightarrow k_-.
+$$
+:::
+
+::: proof
+The radial secant lower bound retains the entire mean deficit. With $y=(v-u)/(2\ell)$ and $r=(1-(u+v)/2)/\ell$, feasibility gives $r\ge y>0$. The limiting comparison for the scaled sample energy consists of the scalar profile $2Dy+b/y^3$ and the nonnegative excess $2D(r-y)$. The value limit and near-minimality force the scalar profile to its minimum and force $r-y\to0$. The full proof is checked by the Lean kernel.
+:::
+
+The upper depth therefore satisfies $1-v=o(\ell)$, and the lower depth satisfies $(1-u)/\ell\to2k_-$. When $\delta$ is comparable to $\varepsilon^{1/5}$ and the normalized offset converges, the preceding finite-offset formula applies. For each fixed $c<\rho$, the first section gives the cap-dependent coefficient.
 
 ## One Relative Formula for Caps Approaching the Threshold
 

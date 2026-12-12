@@ -106,7 +106,22 @@ $$
 对逼近下确界的样本，平均深度 $m$ 趋于一。用中值定理把径向割线斜率写成介于 $m$ 与一之间的某个 $x$ 处导数的相反数，并因式分解径向多项式。径向损失含因子 $\delta+1-x\ge\delta$。以 $\ell=(\varepsilon/\delta)^{1/4}$ 为半间距尺度，试探点取半间距 $\ell y$、平均深度 $1-\ell y$ 和反对角单位方向。此时 $(1-x)/\delta\to0$，所以径向下界可达。两种间距项有同一极限系数 $b$，而试探点上锚定项中余下的二次半间距贡献趋零。最后在 $y>0$ 上最小化 $2Dy+b/y^3$。完整证明由 Lean 内核核验。
 :::
 
-当 $\delta$ 与 $\varepsilon^{1/5}$ 同阶且归一化偏移收敛时，应使用上节的有限偏移公式。对固定的 $c<\rho$，第一节给出依赖于 $c$ 的系数。
+在这一尺度上，径向斜率还决定了近极小样本距离边界有多远。
+
+::: {.theorem #thm-app-m-nyman-subcritical-localization title="径向阈值下方的 Hessian 样本定位" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalSampleLocalization.subcritical_near_minimizers_localize"}
+沿用 [@thm-app-m-nyman-subcritical-joint-weak-gap] 的上限路径、权重及 $\varepsilon/\delta^5\to0$ 条件。令 $\ell=(\varepsilon/\delta)^{1/4}$，$k_-=(3b/(2D))^{1/4}$。对任意最终可行的样本路径，其深度为 $0<u<v\le1$，方向为欧氏单位向量，记该样本的归一化方向 Hessian 为 $H$。若 $(H-Q)/(\delta\ell)\to0$，则
+$$
+\frac{v-u}{2\ell}\longrightarrow k_-,
+\qquad
+\frac{1-(u+v)/2}{\ell}\longrightarrow k_-.
+$$
+:::
+
+::: proof
+径向割线下界保留了整个均值退量。令 $y=(v-u)/(2\ell)$、$r=(1-(u+v)/2)/\ell$，则 $r\ge y>0$。缩放样本能量的极限下界由标量剖面 $2Dy+b/y^3$ 和非负余量 $2D(r-y)$ 给出。值极限与近极小条件使标量剖面趋于其最小值，同时迫使 $r-y\to0$。完整证明由 Lean 内核检查。
+:::
+
+因而上端深度满足 $1-v=o(\ell)$，下端深度满足 $(1-u)/\ell\to2k_-$。当 $\delta$ 与 $\varepsilon^{1/5}$ 同阶且归一化偏移收敛时，应使用上节的有限偏移公式。对固定的 $c<\rho$，第一节给出依赖于 $c$ 的系数。
 
 ## 逼近临界值时的统一相对公式
 
