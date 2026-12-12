@@ -77,6 +77,58 @@ The rotated Laplace representations of $S$ and $iB_a$ share the spatial exponent
 
 :::
 
+Fix real $a>0$ and $m\ge0$. On the complex Lebesgue space $L^2(\mathbb R)$, write $T_J$ for the integral operator with the zero-extended kernel
+
+$$
+\mathbf 1_{(0,m)}(u)\,\mathbf 1_J(v)\,\frac1{a-i(u+v)}.
+$$
+
+::: {.lemma #lem-ou-cauchy-rectangle-comparison lean="D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_rectangle_comparison" title="Signed trace-norm comparison for a Cauchy rectangle"}
+
+Suppose $a>0$ and $m\ge0$, and let $J$ be a measurable set with $(0,m)\subseteq J\subseteq(0,\infty)$. The kernel of $T_J$ is square integrable on $\mathbb R^2$, the operator $T_J$ is trace class, and
+
+$$
+-\sqrt2
+\le \|T_J\|_1-\frac12\log(1+2m/a)
+\le \sqrt2+\sqrt\pi\sqrt{\frac{m}{a+m}}.
+$$
+
+Taking $J=(0,M)$ with $m\le M<\infty$ gives the comparison for the zero-extended $C_{a,m,M}$. Taking $J=(0,\infty)$ gives the half-line case.
+
+:::
+
+::: {.proof #pf-ou-cauchy-rectangle-comparison}
+
+The tail estimate at threshold $0$ gives square integrability of the kernel and trace class for $T_J$. Let $P$ be the orthogonal projection given by multiplication by the indicator of $(0,m)$. Since $(0,m)\subseteq J$, right compression gives $T_JP=S$. The ideal inequality for the trace norm and $\|P\|\le1$ give $\|S\|_1\le\|T_J\|_1$.
+
+The inclusions give $J\cap(-\infty,m)=(0,m)$. Splitting the kernel in the input variable away from the null slice $v=m$ gives the operator equality $T_J=S+T_{J\cap(m,\infty)}$. The triangle inequality bounds the trace norm from above, with the tail term controlled by the tail estimate at threshold $m$. Splitting the absolute-value bound of the square comparison into its two one-sided bounds and applying the compression and tail estimates gives the signed bounds. The full proof is checked by the Lean kernel.
+
+:::
+
+::: {.lemma #lem-ou-cauchy-half-line-convergence lean="D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_half_line_convergence" title="Trace-norm convergence of Cauchy half-line truncations"}
+
+Suppose $a>0$ and $m\ge0$. The kernels of $T_{(0,\infty)}$ and of $T_{(0,N)}$ for every real $N$ are square integrable on $\mathbb R^2$, and the corresponding operators are trace class. For every real $N\ge0$, the kernel of $T_{(N,\infty)}$ is also square integrable, and the following operator equality on $L^2(\mathbb R)$ and full trace-norm bound hold.
+
+$$
+T_{(0,\infty)}-T_{(0,N)}=T_{(N,\infty)},\qquad
+\|T_{(0,\infty)}-T_{(0,N)}\|_1
+\le \sqrt\pi\sqrt{\frac{m}{a+N}}.
+$$
+
+For fixed $a$ and $m$, the truncations converge in full trace norm.
+
+$$
+\lim_{N\to+\infty}\|T_{(0,\infty)}-T_{(0,N)}\|_1=0.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-half-line-convergence}
+
+The tail estimate at threshold $0$ gives square integrability of the half-line and truncation kernels and trace class for the corresponding operators. For any $N\ge0$, split the half-line kernel at the input coordinate $v=N$. Since this slice has measure zero, the half-line operator is the sum of the truncation and the tail operator. The tail estimate at threshold $N$ gives square integrability of the tail kernel and the full trace-norm bound for the difference. With $a$ and $m$ fixed, the bound tends to zero as $N\to+\infty$, giving convergence in full trace norm. The full proof is checked by the Lean kernel.
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
