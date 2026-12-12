@@ -267,4 +267,23 @@ $$
 The derivatives of $f_c(x)$ and $(x-d)^2$ share a factor $x-d$, which is nonzero strictly between $m$ and $z$ when they differ. Cauchy's mean value theorem compares both differences at the same intermediate point. The resulting coefficient is smooth near $(c,x)=(\rho,1)$ and equals $D$ there. The intermediate depth is at distance at most $\max(1-m,1-z)$ from one, with $1-z\le |c-\rho|/c$. A local Lipschitz bound gives the stated error. When $m=z$, both differences vanish. The full proof is checked by the Lean kernel.
 :::
 
-With $m=1-tr$ and $d=1-tw$, the reference difference divided by $t^2$ is $(r-w)^2-(-w)_+^2$. The bound remains relative to this difference when the two squares nearly cancel. For $c=\rho/(1+s)$, $t=s^2$ and $m=1-s^2$, the offset is $w=-1/s$ and $R=s^3(2+s)$. The comparison covers the radial term. The gap and direction coefficients and a matching estimate for the actual Hessian infimum are still needed for finite-scale sample localization.
+With $m=1-tr$ and $d=1-tw$, the reference difference divided by $t^2$ is $(r-w)^2-(-w)_+^2$. The bound remains relative to this difference when the two squares nearly cancel. For $c=\rho/(1+s)$, $t=s^2$ and $m=1-s^2$, the offset is $w=-1/s$ and $R=s^3(2+s)$.
+
+## Half-Gap and Directional Control of the Anchor Term
+
+::: {.theorem #thm-app-m-nyman-finite-scale-anchor title="Finite-scale bounds for the anchor Hessian" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleAnchorComparison.finite_scale_anchor_comparison"}
+Let $\rho$ be a real root of the cubic above. The root is unique and lies in $(0,1)$. Take $0<c<1$, a mean depth $m$ and a half-gap $g$ with $0\le g<m$ and $m+g\le1$. Set $E=|c-\rho|+1-m$ and $A=(30\rho^2-33\rho+36)/(1-\rho)$. Write $H_{\mathrm a}(c,m,g;d)$ for the anchor-only normalized line Hessian at depths $(m-g,m+g)$ in direction $d$. There exist $C\ge0$, $\kappa>0$ and $\eta>0$, uniform over these caps and depths, such that for $E<\eta$ and every Euclidean unit direction $d=(d_1,d_2)$,
+$$
+H_{\mathrm a}(c,m,g;d)\ge f_c(m)+(A-CE)g^2+\kappa(d_1+d_2)^2.
+$$
+In the unit anti-diagonal direction $d_-=(1,-1)/\sqrt{2}$,
+$$
+H_{\mathrm a}(c,m,g;d_-)\le f_c(m)+(A+CE)g^2.
+$$
+:::
+
+::: proof
+In the orthonormal mean and half-gap directions, the diagonal coefficients have a strictly positive separation at the reference point. Completing the square retains half the local separation. The mixed entry has a factor $g$ whose coefficient vanishes at the reference point. Local Lipschitz bounds and $g\le1-m$ control the error in the half-gap coefficient. The upper bound uses the anti-diagonal direction directly. The full proof is checked by the Lean kernel.
+:::
+
+After subtracting $f_c(z)$, the radial comparison and the anchor estimates give the principal part $DR+Ag^2$ for the centered anchor Hessian, with coefficient error bounded by a constant times $E(R+g^2)$. The lower bound for an arbitrary unit direction retains $\kappa(d_1+d_2)^2$, and the upper bound uses the anti-diagonal direction. The full Hessian still requires an estimate of the inverse-cube term in the same direction and a feasible trial matching the lower bound.

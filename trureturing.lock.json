@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a75d390a6b6febdcda3a97939a758bd5a8aa8197",
-  "pinned_at": "2026-12-12T21:42:30Z",
+  "pinned_at": "2026-12-12T22:14:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2605,6 +2605,19 @@
       "statement_id": "sha256:31aa2125de3930afe498746fd4704605ca735625ea35ca1b447a82be27dc565e",
       "line": 65,
       "signature": "theorem finite_offset_near_minimizers_localize : let readCost (input : ℝ × ℝ × ℝ × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleAnchorComparison.finite_scale_anchor_comparison": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleAnchorComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleAnchorComparison.finite_scale_anchor_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:0a53514e511f063377060f464b1fd6dfc391bb48f9caf378a25e96b152ead27a",
+      "line": 142,
+      "signature": "theorem finite_scale_anchor_comparison : let readAnchor (sample : ℝ × ℝ × ℝ × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

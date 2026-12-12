@@ -395,3 +395,19 @@ $$
 At a regular switch write $h_*$ for the kernel value at the predicted cutoff and $\Delta$ for the inclusive count offset with $|\Delta|\asymp1$. Substituting $g\sim |h_*\Delta|D^2/(12Z\lambda^2\ell^2)$ gives $\epsilon_*\sim 2\pi|h_*\Delta|D/(3\lambda^2\ell^4)$. Restricting the error to a lag drift $\delta(\Gamma)=s\Gamma$ instead gives least $|s|\sim24\pi Z\lambda g/|h_*|$ by the fixed-cutoff derivative and its constant sign near the tuned root. The corresponding maximum phase is $T_+|s|\sim2\pi|\Delta|D/\ell$.
 
 For $m$ same-axis echoes with mirrored displacements, let each signed displacement parameter have odd error bounded by $e_z$, repeated across slots. Reserve at least that much chart slack. The total phase error is bounded by $4me_z$. Hence for balanced routes with $m\asymp\log(1/L)/L$, taking $e_z=o(L^4/\log^5(1/L))$ preserves the leading deficit. Independent errors on the four segments would require a different model.
+
+## A common lag can hide the obstruction in both separate profiles {#ou-native-two-route-offset}
+
+At the balanced shutter let $d$ be the signed clock difference of route two minus route three including gain, and $D=|d|$. Add the same offset $s$ to the reference lag on both routes. Their signed lags are $d+s$ and $s$. Suppose $TD\sim\lambda\log(1/D)$ and $w_6^T(D)<0$. For $s=2d$ the separate profiles at $3D$ and $2D$ both admit exact native recipes for sufficiently small $D$, by the growing-band threshold. A coherent comparison of the two routes still fails the native test.
+
+Allow each history to choose either route at each of six positions with one shared signed mark, a common phase convention and no residual register distinguishing the choices. This requires coherent access to both routes. If $S$ is the subset using route two, the conditional phase is $\Gamma(6s+|S|d)$ up to a common term. Comparing with $S'$ gives dark probability
+$$
+\mathbb E\sin^2\!\left(\Gamma(|S|-|S'|)d/2\right).
+$$
+The common phase cancels for every $s$, even without a reference correction. The cancellation can fail with unequal active counts. For instance one route-three call against idle has positive dark probability when $0<|s|T_+<2\pi$.
+
+For each draw of a native recipe fix the initial carrier and signed word endpoints $A_j,B_j$ for the two choices before selecting the histories. Put $P_0=I$, $P_j=B_jP_{j-1}$. In the frame obtained by applying $P_j^{-1}$ after position $j$, the choices become
+$$
+U_j=P_j^{-1}A_jP_{j-1},\qquad I.
+$$
+Closure and inversion preserve the signed word group. The final frame is common to all histories and preserves every inner product. Conversely $B_j=I$ realizes every ordinary bypass recipe. Thus the two sets of attainable tables coincide, even for noncommuting endpoints. The original sixth-weight obstruction persists for every common lag in this coherent experiment. Separate matching does not imply coherent matching.
