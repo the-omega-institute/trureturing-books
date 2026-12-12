@@ -623,3 +623,87 @@ S(\tau,t_*)-S(\tau,0)
 \end{aligned}
 $$
 因此多项式的平方给出 $\tau^2$ 阶重叠增益的五个对数系数。由精确基准损失 $U(\tau)/M$ 减去此增益，可得同步后的损失，其主项仍为 $\tau L/(2M)$。
+
+## 从完整素数核恢复时钟同步系数
+
+`ARGUED` 设 $K$ 是修正后的算术核，$M=K(0)$。正零点纵坐标按解析重数计数，每次出现的权重为 $a_\gamma=2/(\gamma^2+1/4)$。用本库冻结的[黎曼猜想](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Zeros/GRH.lean#L18)将零点相位化为实数。将[积分显式公式](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280)中的共轭零点配对，得到 $K(t)=\sum_{\gamma>0}a_\gamma\cos(\gamma t)$ 与 $\sum a_\gamma=M$。$K$ 的算术表达保留全部 Mangoldt 斜坡项和平凡零点修正。
+
+对 $b>0$ 定义
+$$
+H(b)=b\int_0^\infty e^{-bt}(M-K(t))\,dt
+=\sum_{\gamma>0}\frac{a_\gamma\gamma^2}{\gamma^2+b^2},
+\qquad H(0)=M.
+$$
+因 $0\le 1-\cos(\gamma t)\le 2$ 且总质量有限，求和与积分可以交换。令 $B=c/\rho_0$ 与 $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$，局部同步定理的坐标时钟曲率为
+$$
+m_2(B)=\mathbb{E}\Omega^2=\frac{B^2H(B)}{M}.
+$$
+另令 $R(b)=b^{-1}(\xi'/\xi)(1/2+b)$。在 $w=-ib$ 处应用[正纵坐标平方预解式](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Zeros/Resolvent/XiSquareExteriorRemainder.lean#L353)，再与 $\xi(1/2+iw)$ 复合，得到 $R(b)=\sum_{\gamma>0}2/(\gamma^2+b^2)$。部分分式恒等式给出
+$$
+H(b)=\frac{b^2R(b)-M/4}{b^2-1/4}\quad (b\ne 1/2),\qquad
+H(1/2)=M+\tfrac14R'(1/2).
+$$
+在 $1/2$ 处使用 $R(1/2)=M$ 连续延拓。对 $b>1/2$，取 $s=1/2+b$，由绝对收敛的 $\zeta'/\zeta(s)=-\sum_{n\ge2}\Lambda(n)n^{-s}$ 加上完备化因子的对数导数计算 $\xi'/\xi$。完整算术核的积分在整个正半轴上给出同一个 $H$。
+
+### 同步有限部分的算术表达
+
+记 $d=\log(2\pi)$，保留原定义的纵坐标硬截断
+$$
+C_B=\lim_{T\to\infty}\left[\sum_{0<\gamma\le T}
+a_\gamma\gamma\Omega(\gamma)-\frac{B}{2\pi}\log^2 T+
+\frac{Bd}{\pi}\log T\right].
+$$
+它有如下绝对收敛的算术表达式
+$$
+\frac{C_B}{B}=\frac{2}{\pi}\left[
+\int_0^1 H(\sqrt{B^2+u^2})\,du+
+\int_1^\infty\left(H(\sqrt{B^2+u^2})-\frac{\log u-d}{2u}\right)du
+\right]-\frac{\pi}{8}.
+$$
+冻结的[尖点二次余项界](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L337)给出
+$$
+M-K(t)=\tfrac12t\log(1/t)-\tfrac12(\gamma_E-1+d)t+O(t^2).
+$$
+在拉普拉斯积分中代入 $x=bt$，再用 $\int_0^\infty xe^{-x}\log x\,dx=1-\gamma_E$，得到 $H(b)=(\log b-d)/(2b)+O(b^{-2})$。在 $0<t\le1/2$ 积分二次余项，在外侧用 $|K(t)|\le M$，即可控制该误差。第二个被积函数在无穷远处为 $O_B(u^{-2})$。
+
+为求截断修正，令 $s_\gamma=\sqrt{\gamma^2+B^2}$，$W_B(x)=\sum_{s_\gamma\le x}a_\gamma\gamma^2/s_\gamma$。使用保留重数的计数式 $N_+(T)=T(\log T-d-1)/(2\pi)+O(\log^2(2T))$ 作分部求和，得到
+$$
+W_B(x)=\frac{\log^2 x}{2\pi}-\frac{d\log x}{\pi}
++\frac{C_B}{B}+O_B(\log^2(2x)/x).
+$$
+因为 $a_\gamma\gamma^2/s_\gamma=2/\gamma+O_B(\gamma^{-3})$，作为纵坐标函数的导数为 $O_B(\gamma^{-2})$，计数余项的边界项和尾积分均为 $O_B(\log^2(2x)/x)$。把纵坐标的截断点从 $x$ 移到 $\sqrt{x^2-B^2}$，主项仅改变 $O_B(x^{-2}\log x)$。
+
+由 Tonelli 定理，
+$$
+\frac2\pi\int_0^T H(\sqrt{B^2+u^2})\,du
+=\sum_\gamma\frac{a_\gamma\gamma^2}{s_\gamma}\frac2\pi\arctan(T/s_\gamma)
+=\frac2\pi\int_0^\infty\frac{W_B(Tv)}{1+v^2}\,dv.
+$$
+在这个概率密度下，$\mathbb{E}v^z=\sec(\pi z/2)$（$|z|<1$），所以 $\log v$ 的均值为零，方差为 $\pi^2/4$。二次多项式的积分使常数增加 $\pi/8$。在 $Tv\ge1$ 的区域按 $v=1$ 分割，积分 $\log^2(2Tv)/(Tv)$ 得到 $O_B(\log^3 T/T)$ 的误差。在 $Tv<1$ 的区域，$W_B$ 有界，余项积分为 $O_B(T^{-1}\int_0^1(1+|\log x|^2)dx)$。扣除截断多项式和增加的 $\pi/8$，即得上式。
+
+当 $B$ 趋向无穷时，
+$$
+m_2(B)=\frac{B}{2M}(\log B-d)+\frac{7-M}{4M}+o(1),\qquad
+\frac{C_B}{B}=-\frac{\log^2(B/2)}{2\pi}+
+\frac{d}{\pi}\log(B/2)-\frac{\pi}{12}+\frac{7-M}{4B}+o(B^{-1}).
+$$
+冻结的[尖点二次极限](https://github.com/the-omega-institute/trureturing/blob/f502f1537f064bbb9b04ea7f9192ac11ed073b7e/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L183)给出 $K(t)$ 的 $t^2$ 项系数 $(M-7)/8$。经拉普拉斯缩放，$H(b)=(\log b-d)/(2b)+(7-M)/(4b^2)+o(b^{-2})$。在 $b=\sqrt{B^2+u^2}$ 处积分第二项并乘 $2/\pi$，得到 $(7-M)/(4B)$。由于 $b\ge B$，余项的积分为 $o(B^{-1})$。主项积分中代入 $u=B\sinh v$，令 $r=\operatorname{arsinh}(T/B)$，剩余的积分为
+$$
+\frac{1}{\pi}\left[\frac{r^2}{2}+(\log(B/2)-d)r+
+\int_0^r\log(1+e^{-2v})\,dv\right].
+$$
+将最后的被积函数展开为绝对可积的指数级数，积分极限为 $\pi^2/24$。再用 $r=\log T-\log(B/2)+o(1/\log T)$，扣除截断项和 $\pi/8$。
+
+### 算术读出的稳定性
+
+两个修正余弦核有相同质量 $M$，若其一致误差至多为 $\epsilon$，相应的 $m_2(B)$ 之差至多为 $B^2\epsilon/M$。若两核还有相同的尖点主项，且在正半轴满足 $|K_1(t)-K_2(t)|\le L t^2$，则积分公式给出
+$$
+|C_{B,1}/B-C_{B,2}/B|
+\le\frac2\pi\int_0^\infty\min\!\left(\epsilon,\frac{2L}{B^2+u^2}\right)du
+\le\frac4\pi\sqrt{2L\epsilon}.
+$$
+各核使用同一硬截断减项并满足上述截断比较式时，该结论也适用。仅凭一致误差无法在这类谱上控制有限部分。把固定正纵坐标 $\gamma_0$ 的质量 $\delta$ 移到新频率 $G$，余弦核至多改变 $2\delta$。扰动解析且在零点二阶消失，因此保留两个尖点主项。$C_B/B$ 的变化为
+$$
+\delta\left(\frac{G^2}{\sqrt{G^2+B^2}}-\frac{\gamma_0^2}{\sqrt{\gamma_0^2+B^2}}\right),
+$$
+固定 $\delta$ 后，变化随 $G$ 趋于无穷而无限增大。这个例子改变的是正谱分布，仍保留基准尖点与总质量。固定 $B,L>0$，当 $\epsilon$ 趋于零时取 $\delta=\epsilon/2$ 与 $G=\sqrt{2L/\delta-\gamma_0^2}$。由 $|1-\cos x|\le x^2/2$ 得到二次界 $Lt^2$，此时 $C_B/B$ 的变化渐近于 $\sqrt{L\epsilon}$。因此在正谱类中围绕实际核扰动时，平方根估计的指数仍是最优的。
