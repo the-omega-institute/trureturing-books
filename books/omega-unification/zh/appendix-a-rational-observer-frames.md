@@ -6,11 +6,13 @@
 
 若状态扩大为全部非零有理四元数射线，[最粗原生忠实堆商](appendix-a-rational-projective-heap-quotients.md#ou-rational-projective-heap-quotients)给出全部有限或无限忠实堆记录的共同因子 $W\cong S_4$。任意抽象正规源核给出忠实作用，当且仅当它包含于显式最大核 $L_*$；每个这样的堆记录都唯一满射到 $W$，与源映射交换。二十四类最小值及取等时的源关系唯一性由此得到，[完整最大核证明](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness)给出任意核所需的论证。精确保留本页联合关系 $M$ 的最粗延拓另有一百九十二类。本页的十二、四十八类结论始终以有符号范数一群 $G$ 为载体。
 
-若仅要求记录与原生更新等变相容，则[原生等变集合记录](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement)在全部射线上有精确的九状态最小值。
+在全部有理射线上，设记录映射是等变满射，且原生变换群 $A_4\times A_4$ 在整个目标集合上忠实作用。
+若不要求记录保持堆复合，则[原生等变集合记录](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement)的精确最小值为九个状态。
 其完整证明分类全部最小源映射，并说明没有最大忠实集合关系；[与实际堆记录的比较](appendix-a-rational-equivariant-set-records.md#ou-set-record-heap-comparison)证明九状态关系与 $W$ 的关系不可比较。
 
-若还要求在每个固定输入处保留任意两原生词的输出是否相等，则[逐输入相等记录](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result)的精确最小值为三百三十六，
-由六种实际稳定子轨道组成；其完整证明分类全部有限源映射、关系与因子，并给出[实际九、二十四状态比较](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-comparison)。
+若还要求在每个固定输入处保留任意两原生词的输出是否相等，则[逐输入相等记录](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result)的精确最小值为三百三十六。
+最小目标在原生变换群（该证明中记为 $E$）的作用下恰有六个轨道，与源点稳定子在 $E$ 中的六个共轭类一一对应。
+其完整证明分类全部有限源映射、关系与因子，并给出[实际九、二十四状态比较](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-comparison)。
 
 ## 状态、标架与已有分类 {#ou-rational-frame-setting}
 

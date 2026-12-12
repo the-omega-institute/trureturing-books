@@ -1,9 +1,11 @@
 # Native-Equivariant Set Records of Rational Quaternion Rays {#ou-rational-equivariant-set-records}
 
-`ARGUED` How many values must a record retain if it is compatible with every native quaternion update, without preserving heap composition?
+`ARGUED` Suppose the record map is surjective and equivariant under every native quaternion update, and the native transformation group acts faithfully on the whole target.
+How many values are needed if the record need not preserve heap composition?
 On all nonzero rational Hamilton rays, the exact answer is nine: one fixed point and two four-point orbits, detecting the left and right native factors separately.
 We classify every map attaining this bound and its equality relation on the original source, and prove that there is no greatest finite faithful set relation.
-Compatibility with updates and preservation of ternary composition therefore impose different information requirements.
+Without faithfulness, sending every ray to a single fixed point gives an equivariant surjection onto a singleton.
+With faithfulness required, the information a record must retain depends on whether it must also preserve ternary composition.
 
 The [record selector in the Frames page](appendix-a-rational-observer-frames.md#ou-rational-frame-readout-decision) distinguishes the tasks.
 This page gives the complete set-category proof; the [Heap page](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-minimum) retains the coarsest faithful twenty-four-state heap quotient,

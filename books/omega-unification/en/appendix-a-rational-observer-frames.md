@@ -6,11 +6,13 @@ This page continues the [coordinate-circle normal closure](appendix-a-rational-a
 
 For states on all nonzero rational quaternion rays, the [coarsest native-faithful heap quotient](appendix-a-rational-projective-heap-quotients.md#ou-rational-projective-heap-quotients) gives a common factor $W\cong S_4$ of every finite or infinite faithful heap record. An arbitrary abstract normal source kernel gives a faithful action if and only if it is contained in the explicit greatest kernel $L_*$; every such heap record maps uniquely onto $W$, commuting with the source maps. The twenty-four-state minimum and uniqueness of its attaining source relation follow. The [complete greatest-kernel proof](appendix-a-rational-minimum-kernel-uniqueness.md#ou-rational-minimum-kernel-uniqueness) supplies the argument for arbitrary kernels. Preserving this page's joint relation $M$ exactly gives a separate coarsest extension of one hundred ninety-two classes. The twelve-class and forty-eight-class results here retain signed norm-one $G$ as their carrier.
 
-If the record need only be equivariant under native updates, [native-equivariant set records](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement) have an exact nine-state minimum on all rays.
+On all rational rays, suppose the record map is surjective and equivariant, and the native transformation group $A_4\times A_4$ acts faithfully on the whole target.
+With no requirement to preserve heap composition, the exact minimum for [native-equivariant set records](appendix-a-rational-equivariant-set-records.md#ou-set-record-statement) is nine states.
 Their complete proof classifies every minimum source map and establishes that there is no greatest faithful set relation; the [comparison with the actual heap record](appendix-a-rational-equivariant-set-records.md#ou-set-record-heap-comparison) proves incomparability with the relation of $W$.
 
-If equality between two native-word outputs must also be retained at each fixed input, [records preserving equality at every input](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result) have exact minimum three hundred thirty-six,
-with six actual stabilizer orbits. Their complete proof classifies all finite source maps, relations, and factors, including the [actual nine- and twenty-four-state comparisons](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-comparison).
+If equality between two native-word outputs must also be retained at each fixed input, [records preserving equality at every input](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result) have an exact minimum of three hundred thirty-six states.
+A minimum target has six orbits under the native transformation group (denoted by $E$ in that proof), one for each $E$-conjugacy class of source point stabilizers.
+The complete proof classifies all finite source maps, relations, and factors, including the [actual nine- and twenty-four-state comparisons](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-comparison).
 
 ## States, frames, and existing classifications {#ou-rational-frame-setting}
 

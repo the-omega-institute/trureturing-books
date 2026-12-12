@@ -563,10 +563,11 @@ $$
 \tag{24}
 $$
 
-Both nonfixed factor orbits must be assigned somewhere.
-These are exactly the $K_t$-fixed values, because a subgroup of $A$ fixes $D_0\in\mathcal X$ exactly when it is contained in $N_A(D_0)=D_0$.
+The choices for $\zeta_t$ in (24) are exactly the $K_t$-fixed points, because a subgroup of $A$ fixes $D_0\in\mathcal X$ exactly when it is contained in $N_A(D_0)=D_0$.
 The orbit-map argument gives well-definedness for every presentation and equivariance; conversely, every equivariant map has fixed representative values, hence belongs to this family.
-The source orbit $A$ has both stabilizer projections $A$ and forces $*$; every nonfixed assignment covers its entire four-point orbit, so using both sides is exactly surjectivity.
+At each point of the source orbit $A$, both stabilizer projections are $A$, forcing the value $*$. Choosing a nonfixed value maps the corresponding source orbit onto the entire four-point orbit of that value.
+Thus an equivariant map in (24) is surjective if and only if the left and right four-point target orbits each contain at least one chosen $\zeta_t$.
+In the comparisons of records and their factors below, the nine-state records are the maps in (24) that satisfy this surjectivity condition.
 By the type classification proved here, a free type permits all nine values, either order-three type permits $*,(L,B_t),(R,C_t)$, and the order-two and full-$A$ types permit only $*$.
 
 Every map (24) fails (4) on the same original orbit: $[1],[i]\in A$ both map to $*$.
@@ -646,7 +647,7 @@ The old nine- and twenty-four-state relations themselves remain incomparable.
 Each $w\in W$ has stabilizer $\{(wbw^{-1},b):b\in A\}$, whose two projections are all of $A$ because $A\triangleleft W$.
 Its only fixed point in $Y_9$ is $*$, so every $E$-map $W\to Y_9$ is constant there; conversely that constant is equivariant.
 There is no $E$-map $Y_9\to W$, since $*$ would need an $E$-fixed image, while a nonidentity pure left translation fixes no $w$.
-A source-commuting factor must be onto, excluding both directions for every map (24). Comparing the cardinalities nine and twenty-four is not a substitute for this source-relation argument.
+A source-commuting factor must be onto, excluding both directions for every surjective map in (24). Comparing the cardinalities nine and twenty-four is not a substitute for this source-relation argument.
 
 ## Common refinements on the actual joint image {#ou-native-word-equality-refinements}
 
