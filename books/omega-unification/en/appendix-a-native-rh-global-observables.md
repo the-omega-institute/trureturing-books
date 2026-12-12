@@ -771,3 +771,127 @@ $$
  =\frac{\Lambda(q)}{\sqrt{q\log q}}.
 $$
 This recovers the prime-power signature of the complete kernel from exact data across speed parameters. Each subtraction uses the full response of the earlier term.
+
+## Prime response from a bounded range of speeds
+
+`ARGUED` Subtract the known clock background and any exactly known coefficients at indices less than $q\ge2$. Write $0\le a_n\le\log n$ for the remaining coefficients and put
+$$
+g(x)=\frac{\sqrt x}{x-1/4},\qquad f(x)=g(x)\sum_{n\ge q}a_n n^{-\sqrt x-1/2},\qquad
+p(x)=P_{\ge q}(\sqrt x)=\frac1\pi\int_x^\infty\frac{f(y)}{\sqrt{y-x}}\,dy.
+$$
+The complete Mangoldt ramp specializes this model to $a_n=\Lambda(n)$. Suppose the remaining measured curve $\widetilde p(B^2)$ is measurable on $[b_0,L]$, with $1/2<b_0<L$ and pointwise error at most $\epsilon$. This error includes any uncertainty in subtracting the background.
+
+Set $V=L^2$. For $b_0^2\le x-h<x+h<V$, define
+$$
+A_V(u)=\int_u^V\frac{\widetilde p(v)}{\sqrt{v-u}}\,dv,\qquad
+\widehat f(x)=\frac{A_V(x-h)-A_V(x+h)}{2h}.
+$$
+Let $M_2$ be the second derivative at $x-h$ of the envelope obtained from $f$ by setting $a_n=\log n$. Write $U=\widetilde p(V)+\epsilon$, $d=V-x-h$, and $\ell=\log q$. Then
+$$
+\widehat f-E_{\mathrm{noise}}-E_{\mathrm{cut}}-M_2h^2/6
+\ \le\ f(x)\ \le\ \widehat f+E_{\mathrm{noise}},
+$$
+where
+$$
+E_{\mathrm{noise}}
+=\frac{\epsilon}{h}\bigl(2\sqrt{2h}+\sqrt{V-x-h}-\sqrt{V-x+h}\bigr)
+\le 2\sqrt{2}\,\epsilon h^{-1/2},
+\qquad
+E_{\mathrm{cut}}
+=U\min\left\{d^{-1/2},\frac{L/\ell+1/\ell^2}{d^{3/2}}\right\}.
+$$
+
+The full second Abel integral is $\int_u^\infty f(y)\,dy$. Its symmetric difference is the average of $f$ on $[x-h,x+h]$. To bound the averaging error, expand $g(y)=\sum_{k\ge0}4^{-k}y^{-k-1/2}$. Each summand and each $n^{-\sqrt y}$ has nonincreasing magnitude for its zeroth, first, and second derivatives, with signs $+,-,+$. The product rule therefore gives $0\le f''(y)\le M_2$ on the averaging interval. All series and their first two derivatives converge uniformly on compact subsets of $y>1/4$, by comparison with $n^{-\sigma-1/2}$ times a fixed power of $\log n$ for some $\sigma>1/2$. Convexity and Taylor's formula place the average between $f(x)$ and $f(x)+M_2h^2/6$.
+
+The omitted Abel integral $T(u)=\int_V^\infty p(v)(v-u)^{-1/2}\,dv$ increases with $u$. Omitting it increases the estimate by $(T(x+h)-T(x-h))/(2h)$, which is at most $\tfrac12\int_V^\infty p(v)(v-x-h)^{-3/2}\,dv$. In the positive hyperbolic-cosine representation of the clock response, the rational factor $B^2\cosh^2 w/(B^2\cosh^2 w-1/4)$ decreases with $B$. The exponential at index $n\ge q$ decreases by a ratio at most $\exp(-(B-L)\log q)$ for $B\ge L$. Thus $p(v)\le U\exp(-\ell(\sqrt v-L))$ for $v\ge V$. Bounding the exponential by one yields the first cutoff bound. Bounding the denominator by $d^{-3/2}$ and substituting $v=B^2$ yields the second. The noise kernel is positive on $[x-h,x+h)$ and negative on $(x+h,V]$. Its exact $L^1$ norm gives $E_{\mathrm{noise}}$, and noise with opposite signs on those two intervals attains it. For a fixed interior $x$, choosing $h$ proportional to $\epsilon^{2/5}$ gives a combined noise and averaging error $O(\epsilon^{4/5})$ as $\epsilon$ decreases. The cutoff error is accounted for by $E_{\mathrm{cut}}$.
+
+Finite samples at squared speeds $v_0=b_0^2<\cdots<v_m=V$ also suffice to compute a bound. If the readings are $y_i$ with error at most $\epsilon$, monotonicity gives $y_{i+1}-\epsilon\le p(v)\le y_i+\epsilon$ on $[v_i,v_{i+1}]$. Use the constant $(y_i+y_{i+1})/2$ on each interval and its error bound $\epsilon+(y_i-y_{i+1})/2$ in the noise integral. The interval weights are integrals of the difference of two inverse square roots and can be evaluated exactly by splitting at $x-h$ and $x+h$. The endpoint bound remains $U=y_m+\epsilon$.
+
+To bound an individual coefficient, put $b=\sqrt x$ and $W=q^{b+1/2}f(x)/g(x)$. Scale the two bounds on $f$ by the same positive factor to obtain $W^-\le W\le W^+$. If all remaining indices above $q$ are at least $r>q$, then
+$$
+\max\left(0,W^--\sum_{n\ge r}(\log n)(q/n)^{b+1/2}\right)
+\ \le\ a_q\ \le\ \min(\log q,W^+).
+$$
+The sum is bounded by its first term plus its integral from $r$ to infinity, since $(\log t)t^{-b-1/2}$ decreases for $t\ge3$. A second interior speed also bounds the tail. If $b_1<b_2$ give intervals $[W_i^-,W_i^+]$ and $\rho=(q/r)^{b_2-b_1}$, then
+$$
+a_q\ge\frac{W_2^- -\rho W_1^+}{1-\rho},\qquad a_q\le W_2^+.
+$$
+Indeed, termwise comparison gives $0\le W_2-a_q\le\rho(W_1-a_q)$.
+
+Exact continuous data on any open speed interval identify the sequence in this coefficient class. The hyperbolic-cosine integral is holomorphic in $\operatorname{Re}B>1/2$. On compact subsets with $\operatorname{Re}B\ge\sigma>1/2$, the rational factor has magnitude at most $(1-1/(4\sigma^2))^{-1}$, and the Gaussian majorant from the clock inversion at real speed $\sigma$ bounds the series of integrals. The identity theorem gives the curve on the whole real half-line $B>1/2$. Full Abel inversion and Dirichlet coefficient uniqueness then give the sequence.
+
+### A coefficient bound at fixed maximum speed
+
+Suppose two sequences in the coefficient class agree below $q$, each fits the same data to within $\epsilon$ on $[b_0,L]$, and their difference above $q$ is supported at indices at least $r>q$. One may always take $r=q+1$. Fix $1/2<\sigma<b_0$ and define
+$$
+M=\sqrt{\frac{2}{\pi\sigma}}\frac{q^\sigma}{1-1/(4\sigma^2)}
+         \sum_{n\ge q}\sqrt{\log n}\,n^{-\sigma-1/2},
+\quad
+\tau=\log\frac{M}{2q^L\epsilon},
+\quad
+c=\frac{2(b_0-\sigma)}{1+\log\!\big(4(L-\sigma)/(L-b_0)\big)} .
+$$
+For $0<2q^L\epsilon<M$, every real $B>L$ with $B\log q\ge1$ gives
+$$
+|a_q-a'_q|
+\le \frac{\pi e\sqrt{q\log q}}{2}\,M\sqrt B
+      \left(\exp\!\left(-\frac{c\tau}{B+L-2\sigma}\right)
+                        +(q/r)^{B-\sigma}\right).
+$$
+Let $\eta=\log(r/q)$ and choose $B=\sqrt{c\tau/\eta}$ for sufficiently large $\tau$. Since $B^2/(B+L-2\sigma)\ge B-(L-2\sigma)$, the diameter of the feasible coefficient set is $O(\tau^{1/4}\exp(-\sqrt{c\eta\tau}))$ for fixed speed interval and $q,r,\sigma$.
+
+To prove the estimate, write $R(z)=e^{z\log q}(P_{\ge q}(z)-P'_{\ge q}(z))$. The Gaussian bound gives $|R|\le M$ on the closed half-plane $\operatorname{Re}z\ge\sigma$. Indeed, for $n\ge q$ the factor $(q/n)^{\operatorname{Re}z}$ is bounded above by $(q/n)^\sigma$. On the measured interval, $|R|\le 2q^L\epsilon$. In the open half-plane slit along $[b_0,L]$, use the harmonic function
+$$
+w(z)=\frac1D\int_{b_0}^L\log\left|\frac{z+t-2\sigma}{z-t}\right|\,dt,
+\qquad
+D=(L-b_0)\left(1+\log\frac{4(L-\sigma)}{L-b_0}\right).
+$$
+It vanishes on the vertical boundary and tends uniformly to zero at infinity. On the slit, its continuous boundary values are at most one. For this, use $|z+t-2\sigma|\le2(L-\sigma)$ there and maximize the integral of $-\log|z-t|$ at the midpoint. The maximum principle for $\log(|R|/M)+\tau w$ gives $|R(z)|\le M e^{-\tau w(z)}$. On the real axis at $B>L$, the integrand is $\log(1+2(t-\sigma)/(B-t))\ge 2(b_0-\sigma)/(B+L-2\sigma)$. Hence $w(B)\ge c/(B+L-2\sigma)$.
+
+At real $B$, the part of $R$ at indices $n\ge r$ has absolute value at most $M(q/r)^{B-\sigma}$ by the same Gaussian majorant. The unit-weight response at $q$ obeys $q^B\kappa_q(B)\ge 2e^{-1}/(\pi\sqrt{qB\log q})$. In its hyperbolic-cosine integral, restrict to $0\le v\le(B\log q)^{-1/2}\le1$, use $\cosh v\le1+v^2$, and bound the rational factor below by one. Dividing the bound for $R$ and its tail by this lower bound gives the result.
+
+### Simultaneous bounds for an initial block of coefficients
+
+Two responses in the class that fit the same data on $[b_0,L]$ can also be compared through any fixed index $N\ge2$ with no common prefix assumed. Take $q=2$ in $M$ and $\tau$ above. At $B+j$, for $0\le j\le N-2$, split their difference as
+$$
+P(B+j)-P'(B+j)
+=\sum_{n=2}^{N}\frac{\kappa_n(B+j)}{\kappa_n(B)}\,\kappa_n(B)(a_n-a'_n)
+ +\sum_{n>N}\kappa_n(B+j)(a_n-a'_n).
+$$
+For each $n$ in the finite block, the large-$B$ asymptotic from the clock inversion gives $\kappa_n(B+j)/\kappa_n(B)\to n^{-j}$. The limiting matrix is Vandermonde on the distinct numbers $1/2,\ldots,1/N$. Its inverse and the inverses for sufficiently large $B$ are bounded in the maximum row-sum norm.
+
+The continuation bound with $q=2$ controls the left-hand side for all these rows by $M2^{-B}\exp(-c\tau/(B+N-2+L-2\sigma))$. The Gaussian bound controls the tail in every row by a constant times $B^{-1/2}(N+1)^{-B}$. Apply the bounded matrix inverse and then use the lower bound on $\kappa_n(B)$. Uniformly for $2\le n\le N$, this gives
+$$
+|a_n-a'_n|
+\le C_N\left[
+  \sqrt B\,(n/2)^B\exp\left(-\frac{c\tau}{B+N-2+L-2\sigma}\right)
+  +(n/(N+1))^B\right],
+$$
+with $C_N$ depending on the fixed speeds and $\sigma$. For large $\tau$, take $B=\sqrt{c\tau/\log((N+1)/2)}$. The diameter in the maximum norm of the feasible initial block is
+$$
+O\left(\tau^{1/4}\exp\left[
+-\log((N+1)/N)\sqrt{\frac{c\tau}{\log((N+1)/2)}}
+\right]\right).
+$$
+This estimate compares sequences compatible with the measured interval. The values at $B+j$ enter only through analytic continuation.
+
+### Exact ambiguity at finitely many speeds
+
+In the positive coefficient class, any finite list of distinct speeds $B_i>1/2$ admits responses that exactly match the Mangoldt response at every listed speed while changing $a_q$ at any specified index $q$. The changes can be supported on $q$ and finitely many larger indices and can be arbitrarily small.
+
+Write $\kappa_n(B)$ for the response with unit weight at $n$. At each fixed $B>1/2$,
+$$
+\kappa_n(B)\sim \sqrt{\frac{2}{\pi B}}\,
+   \frac{(1-1/(4B^2))^{-1}}{\sqrt{\log n}}\,n^{-B-1/2}
+\qquad(n\to\infty).
+$$
+In the hyperbolic-cosine integral take $v=w/\sqrt{B\log n}$. The Gaussian majorant applies and the rational factor tends to $(1-1/(4B^2))^{-1}$. Let $v_n=(\kappa_n(B_i))_i$. For every nonzero real vector $d$, the sign of $d\cdot v_n$ is eventually the sign of the nonzero $d_i$ at the smallest corresponding $B_i$.
+
+At the Mangoldt weights, positive increments at non-prime-powers and negative increments at primes are permitted. Given any nonzero $d$, one of these two sets supplies an index $n>q$ whose permitted signed vector has strictly negative dot product with $d$. Both sets are unbounded. The resulting open subsets of the unit sphere of directions $d$ have a finite subcover. The finitely many signed vectors giving that subcover have zero in the interior of their convex hull, by hyperplane separation. Their positive cone is therefore all of the response space. Fix a permitted sign $s=1$ or $-1$ at $q$. Represent $-s v_q$ by a nonnegative combination of those tail vectors. Multiplying this combination and the change at $q$ by a sufficiently small positive scalar keeps every coefficient in $[0,\log n]$ and gives zero change at all listed speeds. The ambiguity applies to this coefficient class, with the exact Mangoldt sequence as one of the alternatives.
+
+Uniform noise gives a resolution limit over the same positive coefficient class. Consider two sequences differing only by a change $\alpha$ at $q$, where $0<\alpha\le\log q$. Their maximum separation on $[b_0,L]$ is $\alpha\kappa_q(b_0)$, where $\kappa_q$ is the response with unit weight at $q$. The Gaussian bound gives
+$$
+\alpha\kappa_q(b_0)
+\le \alpha\sqrt{\frac{2}{\pi b_0}}(1-1/(4b_0^2))^{-1}\frac{q^{-b_0-1/2}}{\sqrt{\log q}}.
+$$
+If the right-hand side is at most $2\epsilon$, the midpoint curve is compatible with both coefficient sequences. Every estimator then has worst-case coefficient error at least $\alpha/2$ on this class. In the arithmetic application, the reconstruction intervals apply to the exact Mangoldt coefficients in the RH clock identity.
