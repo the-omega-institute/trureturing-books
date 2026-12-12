@@ -163,6 +163,39 @@ $$
 
 :::
 
+::: {.lemma #lem-ou-cauchy-thin-correction lean="D5/S3/Analytic/Fourier/CauchyCornerThinCorrection.cauchy_corner_thin_correction" title="Cauchy 角块短边情形的首个相对修正"}
+
+取正则化参数 $a=1$，设 $0<r\le1/2$。有限长边取 $J=(0,s)$，其中 $s$ 为满足 $r\le s$ 的实数，并令 $\theta=\arctan s$。半直线长边取 $J=(0,\infty)$，并令 $\theta=\pi/2$。沿用首项估计中的零延拓，在全线的复 Lebesgue 空间 $L^2(\mathbb R)$ 上令 $T$ 为积分算子，其核在 $(0,r)\times J$ 上为 $(1-i(u+v))^{-1}$，在其余位置为零。 [@lem-ou-cauchy-thin-leading]
+
+该核在 $\mathbb R^2$ 上平方可积，$T$ 为迹类，其全迹范数满足
+
+$$
+\left|\frac{\|T\|_1}{\sqrt{r\theta}}-1
+-r\,\frac{-\sin^2\theta+\sqrt{(\theta^2-\sin^2\theta)/3}}{4\theta}\right|
+\le 4r^2.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-correction}
+
+令 $q(v)=(1-iv)^{-1}$，$p(v)=i q(v)^2$。核在短边变量 $u$ 上的前两项 $q(v)$ 和 $up(v)$ 分别给出秩一算子 $T_0$ 和 $T_1$，两项均在 $(0,r)\times J$ 外取零。令 $F=T_0+T_1$。在输出侧对 $1$ 和 $u$ 作正交归一化，得到 $F$ 的两行核 $\sqrt r\,(q+rp/2)$ 和 $r^{3/2}p/\sqrt{12}$。
+
+记 $B=\int_J|q|^2\,dv$、$D=\int_J|p|^2\,dv$、$Z=\int_J\overline q\,p\,dv$。两行的 Gram 矩阵 $G$ 的迹为两行范数的平方和。用第二行消去第一行中的 $p$ 项，Gram 行列式保持不变，因而
+
+$$
+\operatorname{Tr}G=rB+r^2\operatorname{Re}Z+\frac{r^3}{3}D,\qquad
+\det G=\frac{r^4}{12}(BD-|Z|^2).
+$$
+
+代换 $v=\tan t$ 后，两种长边的积分上限均为 $\theta$，得到 $B=\theta$、$D=(\theta+\sin\theta\cos\theta)/2$、$\operatorname{Re}Z=-\sin^2\theta/2$ 和 $\operatorname{Im}Z=D$。于是 $BD-|Z|^2=(\theta^2-\sin^2\theta)/4$。
+
+$G$ 的两个特征值给出 $F$ 的奇异值平方，因此 $\|F\|_1^2=\operatorname{Tr}G+2\sqrt{\det G}$。令 $E_0=\sqrt{r\theta}$，令 $k$ 为相对修正项中 $r$ 的系数的两倍。代入各矩得 $(\|F\|_1/E_0)^2=1+rk+r^2D/(3\theta)$，其中 $|k|\le1/2$、$0\le D/\theta\le1$。与 $(1+rk/2)^2$ 比较并除以 $\|F\|_1/E_0+1+rk/2$，得到至多 $2r^2$ 的线性化误差。
+
+再用一次首项证明中的预解式恒等式，余项满足 $\|T-F\|_1\le r\|T-T_0\|_1\le E_0 r^2/(\sqrt3(1-r))\le 2E_0r^2$。由反三角不等式，从 $\|F\|_1/E_0$ 换回 $\|T\|_1/E_0$ 至多再增加 $2r^2$ 的误差。完整证明由 Lean 内核检查。
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
