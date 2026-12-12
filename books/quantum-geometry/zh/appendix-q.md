@@ -511,6 +511,10 @@ $$
 
 另取一组带符号的有质量场，可在给定辐射度规上抵消出真空能量的若干阶。取基准阈值 $4m^2=1,2,3$、权重 $(1,-2,1)$ 与耦合 $\xi_*=23/100$。在阈值 $(x-\delta,x,x+\delta)$ 上取权重相反的同质量标量对，其中 $x>\delta>0$。这些正强度的平移差分组保持四个混合热矩。三个具有充分小的固定共同宽度的差分组，能抵消从 $H^6$ 到 $H^{16}$ 的前六阶，且两个平直割线密度仍非负。在此固定基准族中，即使允许宽度不同，也不能抵消七阶。六阶抵消后，带符号出真空能量的首项为 $H^{18}$ 阶，系数为负。这个结果适用于给定背景上的有质量场出真空扣除。 [出真空能量的六阶抵消](https://github.com/the-omega-institute/trureturing-experiments/blob/d26dde4e98d75aef73fa79b3ade855367103fb23/experiments/quantum-geometry/radiation-out-vacuum/README.md#translated-stencils-cancel-six-orders)
 
+对经过修补的有限带符号物种表，另一项构造把有质量场的平均应力纳入背景方程。取充分小的固定正耦合 $\epsilon$，使用物理质量的四阶绝热扣除及未来边界条件。所得晚时均匀 FLRW 膨胀分支光滑，尺度因子的渐近展开可以逐项求任意有限阶导数。每种有质量标量场的精确出态都是 Hadamard 态。有质量场应力期望值的带符号和提供物质源中的有质量部分，该度规同时满足均匀能量约束和空间方程。 [光滑均匀分支与各物种出态](https://github.com/the-omega-institute/trureturing-experiments/blob/284567313405ce35320c8ccaa62b38edc30d5eed/experiments/quantum-geometry/massive-friedmann-hadamard/README.md#exact-state-and-stress)
+
+这条分支还给出一个应力涨落检验。采用与平均应力相同的正系数 $\epsilon$ 加权有质量部门的带符号协方差，可以找到实的时空紧支撑迹测试函数，使合并协方差严格为负。无质量共形真空中的迹反常是局部恒等算符项，居中后对该协方差的贡献为零。因此这套带符号的涨落处方无法由正的量子态实现。具有相同平均应力的其他物质实现，以及这条分支对非均匀扰动的稳定性，仍待建立。 [紧支撑迹测试上的负协方差](https://github.com/the-omega-institute/trureturing-experiments/blob/a56d182d2070c25fe5545f950710289cffc7855c/experiments/quantum-geometry/curved-signed-trace-noise/README.md#negative-direction-and-compact-spatial-tests)
+
 ## Q.2 去除纵向模截断 {#sec-q-longitudinal-cutoff}
 
 固定正的 $\hbar$ 并增加纵向模时，出现新的障碍。利用非负权重 $1\pm\cos(kx)$ 的 Jensen 不等式，由对数迹的均值与第 $k$ 个 Fourier 系数绝对值的指数从下方控制正构形能量。在声模或冻结面积规范相干极化中，该线性正交变量的相干噪声方差均正比于 $k$ 增长。一组高频模遂在指定均值时给出 $\|B_N\|\le C\exp(-c\sqrt N)$。量子化均值且采用一致的 Fock 嵌入时，$B_N$ 强收敛到零，$K_N$ 的每个有界能量谱投影均强收敛到零。获得非平凡的连续动力学需要进一步构造。 [未重整化纵向截断逃逸](https://github.com/the-omega-institute/trureturing-experiments/blob/1d92d233dfdf31fc516046c41cf82790641cdecb/experiments/quantum-geometry/radiation-reciprocal-continuum-obstruction/README.md)
