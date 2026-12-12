@@ -129,6 +129,40 @@ $$
 
 :::
 
+::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Cauchy 角块短边情形的迹范数首项估计"}
+
+取正则化参数 $a=1$，设 $0\le r<1$。若 $J=(0,s)$ 且实数 $s\ge r$，取 $\theta=\arctan s$。若 $J=(0,\infty)$，取 $\theta=\pi/2$。在全线的复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为由下列零延拓核给出的积分算子。
+
+$$
+\mathbf 1_{(0,r)}(u)\,\mathbf 1_J(v)\,\frac{1}{1-i(u+v)}.
+$$
+
+该核在 $\mathbb R^2$ 上平方可积，$T$ 为迹类，且有全迹范数估计
+
+$$
+\left|\|T\|_1-\sqrt{r\theta}\right|
+\le \frac{\sqrt{r\theta}\,r}{\sqrt3(1-r)}.
+$$
+
+当 $r>0$ 时，还有相对误差界
+
+$$
+\left|\frac{\|T\|_1}{\sqrt{r\theta}}-1\right|
+\le \frac{r}{\sqrt3(1-r)}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-leading}
+
+在阈值 $0$ 处应用尾部估计，得到核的平方可积性及 $T$ 的迹类性质。 [@lem-ou-cauchy-corner-tail]
+
+令 $b(v)=(1-iv)^{-1}$。在分母中令 $u=0$，得到算子 $T_0$，其核为 $\mathbf 1_{(0,r)}(u)\mathbf 1_J(v)b(v)$。由 $\int_J |b(v)|^2\,dv=\int_J (1+v^2)^{-1}\,dv=\theta$ 和秩一范数公式，$\|T_0\|_1=\sqrt{r\theta}$。令 $g(u)=iu\,\mathbf 1_{(0,r)}(u)$，用 $M_f$ 表示乘以 $f$ 的算子。对 $D=T-T_0$，标量预解式恒等式给出 $D=M_g(T_0+D)M_b$。
+
+由 $\int_0^r u^2\,du=r^3/3$，有 $\|M_g T_0\|_1=\sqrt{\theta r^3/3}$。结合 $\|M_g\|\le r$、$\|M_b\|\le1$，迹范数的理想不等式给出 $\|D\|_1\le\sqrt{\theta r^3/3}+r\|D\|_1$。移项后应用反三角不等式，即得绝对误差界。$r=0$ 时输出区间为空，$T=0$。$r>0$ 时 $\theta>0$，除以 $\sqrt{r\theta}$ 即得相对误差界。完整证明由 Lean 内核检查。
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
