@@ -163,6 +163,39 @@ The moment $\int_0^r u^2\,du=r^3/3$ gives $\|M_g T_0\|_1=\sqrt{\theta r^3/3}$. W
 
 :::
 
+::: {.lemma #lem-ou-cauchy-thin-correction lean="D5/S3/Analytic/Fourier/CauchyCornerThinCorrection.cauchy_corner_thin_correction" title="First relative correction for a thin Cauchy corner"}
+
+Set the regularizer to $a=1$ and suppose $0<r\le1/2$. For a finite longer side, take $J=(0,s)$ for real $s$ with $r\le s$ and set $\theta=\arctan s$. For a half-line longer side, take $J=(0,\infty)$ and set $\theta=\pi/2$. As in the leading estimate, let $T$ be the integral operator on the full-line complex Lebesgue space $L^2(\mathbb R)$ with kernel $(1-i(u+v))^{-1}$ on $(0,r)\times J$ and zero elsewhere. [@lem-ou-cauchy-thin-leading]
+
+The kernel is square integrable on $\mathbb R^2$, the operator $T$ is trace class, and its full trace norm satisfies
+
+$$
+\left|\frac{\|T\|_1}{\sqrt{r\theta}}-1
+-r\,\frac{-\sin^2\theta+\sqrt{(\theta^2-\sin^2\theta)/3}}{4\theta}\right|
+\le 4r^2.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-correction}
+
+Put $q(v)=(1-iv)^{-1}$ and $p(v)=i q(v)^2$. The first two terms in the short-side variable $u$, namely $q(v)$ and $up(v)$, give rank-one operators $T_0$ and $T_1$ after zero extension from $(0,r)\times J$. Put $F=T_0+T_1$. Orthonormalizing $1$ and $u$ on the output side gives the two row kernels $\sqrt r\,(q+rp/2)$ and $r^{3/2}p/\sqrt{12}$.
+
+Write $B=\int_J|q|^2\,dv$, $D=\int_J|p|^2\,dv$, and $Z=\int_J\overline q\,p\,dv$. The trace of the rows' Gram matrix $G$ is the sum of their squared norms. Using the second row to remove the $p$ term from the first preserves the Gram determinant, giving
+
+$$
+\operatorname{Tr}G=rB+r^2\operatorname{Re}Z+\frac{r^3}{3}D,\qquad
+\det G=\frac{r^4}{12}(BD-|Z|^2).
+$$
+
+The substitution $v=\tan t$ gives the upper integration limit $\theta$ in both cases. It yields $B=\theta$, $D=(\theta+\sin\theta\cos\theta)/2$, $\operatorname{Re}Z=-\sin^2\theta/2$, and $\operatorname{Im}Z=D$. Hence $BD-|Z|^2=(\theta^2-\sin^2\theta)/4$.
+
+The two eigenvalues of $G$ give the squared singular values of $F$, so $\|F\|_1^2=\operatorname{Tr}G+2\sqrt{\det G}$. Put $E_0=\sqrt{r\theta}$ and let $k$ be twice the coefficient of the linear correction. Substituting the moments gives $(\|F\|_1/E_0)^2=1+rk+r^2D/(3\theta)$, with $|k|\le1/2$ and $0\le D/\theta\le1$. Comparing with $(1+rk/2)^2$ and dividing the difference by $\|F\|_1/E_0+1+rk/2$ bounds the linearization error by $2r^2$.
+
+Applying the resolvent identity from the leading proof once more bounds the remainder by $\|T-F\|_1\le r\|T-T_0\|_1\le E_0 r^2/(\sqrt3(1-r))\le 2E_0r^2$. By the reverse triangle inequality, passing from $\|F\|_1/E_0$ to $\|T\|_1/E_0$ adds at most $2r^2$ to the error. The full proof is checked by the Lean kernel.
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
