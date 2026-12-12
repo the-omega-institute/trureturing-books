@@ -71,6 +71,24 @@ At $p=4/5$, choose $C=3Q/2$, which leaves failure Gram $3P/5$. For $C=zz^*$, tes
 
 A one-dimensional auxiliary space in the success sector gives probability at most $2/3$, even when the labels can carry arbitrary complex phases. A two-dimensional auxiliary space attains $4/5$. For example, the auxiliary states $(1,\omega^{2j})/\sqrt2$ have Gram matrix $3Q/2$. Inserting the input and target Gram spectra into the linear program of Dunjko and Andersson (2012, [§3.1, Eqs. (9)–(12)](https://arxiv.org/pdf/1206.5093v1#page=8)) also gives the unrestricted value $4/5$ when the convolution uses the normalization in Eq. (9).[^trine-symmetric-program]
 
+Suppose the three inputs are equally likely, and the device may succeed at a different rate for each one. Can a higher rate on some labels make up for a lower rate on others? Scale each success auxiliary state by its success amplitude and call the resulting Gram matrix $S$. Its diagonal $S_{jj}$ gives the success probability for label $j$, so the mean probability is $\operatorname{Re}\operatorname{tr}(S)/3$. Replacing $pC$ by $S$ in the same Gram criterion gives the failure Gram $R=A-B\circ S$.
+
+::: {.theorem #thm-trine-average-optimum title="Mean success probability and unique optimal Gram matrices for trine cloning" lean="D5/S3/Quantum/PureState/TrineHeraldedCloning.mean_success_bound D5/S3/Quantum/PureState/TrineHeraldedCloning.mean_success_eq_iff"}
+For the two-copy and three-copy trine Gram matrices $A,B$ above, suppose $S$ and $R=A-B\circ S$ are positive semidefinite. Then $\operatorname{Re}\operatorname{tr}(S)/3\le4/5$. For any pair of complex $3\times3$ matrices $S,R$, the two positivity conditions, the residual equation, and mean success $4/5$ all hold exactly when $S=6(I-P)/5$ and $R=3P/5$.
+:::
+
+::: {.proof #pf-trine-average-optimum}
+Set $Q=I-P$ and let $D$ be the diagonal matrix that keeps the diagonal entries of $S$. Since $B\circ S=(9D-S)/8$ and $Q_{jj}=2/3$, taking traces gives
+
+$$
+12-5\operatorname{tr}(S)=\operatorname{tr}(PS)+8\operatorname{tr}(QR).
+$$
+
+The two terms on the right are the traces of the positive semidefinite compressions $PSP$ and $QRQ$, so both are nonnegative. At equality, $QRQ$ has zero trace. The positive semidefinite compression $QRQ$ must then be zero. Positive semidefiniteness of $R$ makes $x^*Rx=0$ imply $Rx=0$, so $R$ vanishes on the range of $Q$. Its range lies in the one-dimensional range of $P$, and its trace is $3-12/5=3/5$, so $R=3P/5$. Every entry of $B$ is nonzero, so $B\circ S=A-R$ recovers $S=6Q/5$ entry by entry. Conversely, scaling the attaining Gram $C$ above by $4/5$ gives this feasible $S$. The full proof is checked by the Lean kernel.
+:::
+
+Every device that attains the optimal mean has all three success probabilities equal to $S_{jj}=4/5$. Dunjko and Andersson’s uniformization lemma guarantees that a uniform device attains the optimal mean. The equality condition fixes the Gram pair for every optimal device. [Dunjko and Andersson, §3, Lemma 2](https://arxiv.org/pdf/1206.5093v1#page=5)
+
 Universal approximate cloning gives an output for every pure input. Fidelity measures the accuracy of the copies.
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="The Bužek–Hillery Universal 1→2 Cloning Isometry and the 5/6 Optimality Bound"}
