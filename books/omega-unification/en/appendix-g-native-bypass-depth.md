@@ -279,3 +279,36 @@ $$
 \le -\frac{152}{9}+8\sqrt3<0 .
 $$
 This violates positivity on the normalized state $xx^\top/44$. The weighted dual maximum is attained, so equality with the commuting bound is impossible at any positive noise ratio. The leading shot budget is strictly larger for the full model.
+
+## Exact lag tuning at an attained zero count {#ou-native-bypass-exact-lag-tuning}
+
+Fix the inclusive cutoff height $T$ and vary the log lag $\ell=\log(1/D)$. Write $U=Z_T w_6^T$ and $h(x)=H'(x+\pi)$. In the critical window $x=DT=\lambda(\ell+\log\ell+O(1))$, the actual finite sum satisfies
+$$
+\partial_\ell U(T,\ell)=-\frac{D h(x)}{24\pi\lambda}
++O\!\left(\frac{D\log\ell}{\ell}\right).
+$$
+For the proof differentiate the finite sum before comparing it to the smooth count. The derivative kernel for $12U$ is $k_D(t)=-Dt\,h'(Dt)/(t^2+1/4)$. Inclusive Stieltjes integration by parts, using $N_+-N_0=O(1+\log(2+t))$, bounds the error of replacing the count measure by $N_0'(t)dt$ by $O(D^2\ell^2)$. The kernel derivative is $O(D^2/t)$ on $1\le t\le 1/D$ and $O(D^2/t+D/t^2)$ up to $T$. On $t\le1$, use $h'(0)=0$. Stirling and $|h'(Dt)|\lesssim\min(Dt,1)$ allow replacing the density by $\log(t/(2\pi))/(2\pi)$ and the denominator by $t^2$, with integrated error $O(D^2)$. This gives $-D/(2\pi)$ times the integral of $h'(u)[\ell+\log(u/(2\pi))]/u$ from zero to $x$ for $12\partial_\ell U$.
+
+The complete integral to infinity is $1/\lambda$. To verify it, use the sine Mellin integral $\Gamma(s)\sin(\pi s/2)j^{-s}$ and differentiate at $s=0$. The nonlogarithmic terms cancel because $\sum_j j a_j=0$ for $h(u)=1+\sum_j a_j\cos(ju)$. The remaining identity is $\sum_j j a_j\log j=26\log 2-10\log 5$. Integration by parts against $h(u)-1$ bounds the tail by its boundary term $-(h(x)-1)[\ell+\log(x/(2\pi))]/x$ plus $O((\ell+\log x)/x^2)$. The ratio in the boundary term is $1/\lambda+O(\log\ell/\ell)$, proving the derivative.
+
+On a regular branch let $n_*(\ell)=N_0(T_*(\ell))$ and let $k=N_+(\gamma)$ be an attained count in the middle half of its image. Write $\ell_k$ for the solution of $n_*(\ell_k)=k$. Hold $T=\gamma$ fixed. The two lags with predictor counts $k-u$ and $k+u$, for any fixed $u>0$, have opposite exact sixth-weight signs for large $\ell_k$. They lie in the ordinal bracket by the RH pointwise count bound. The derivative above keeps a strict sign throughout this interval, so there is exactly one zero $\widehat\ell_k$ there. The ordinal remainder and $n_*'(\ell)\asymp e^\ell\ell^2$ imply
+$$
+|\widehat\ell_k-\ell_k|=O\!\left(\frac{e^{-2\ell_k}}{(\log\ell_k)^2}\right).
+$$
+Regular intervals exist around the lags solving $\lambda(\ell+\log\ell+c_0)=(2m+1)\pi$. At $x=(2m+1)\pi$ the sine correction vanishes and $h=12$. The critical-window expansion brackets a root in a fixed phase neighborhood for all log lags in a short fixed interval about each such value. The smooth predictor is monotone there. This construction uses cumulative counts, so zero multiplicities are included.
+
+Put $\Delta_\ell=\ell-\widehat\ell_k$ and $\widehat h=h(e^{-\widehat\ell_k}\gamma)$. On the obstructed side within the tuning interval, the derivative gives $-w_6^\gamma\sim D|\widehat h\Delta_\ell|/(24\pi Z\lambda)$, uniformly for arbitrarily small nonzero $\Delta_\ell$. With comparable flip noise and the same conventions for $a,\rho,\kappa(\rho)$, the shot budget is therefore
+$$
+n_\alpha\sim
+\frac{288\pi^2 Z\lambda^2[\Phi^{-1}(1-\alpha)]^2\ell}
+     {a^2\kappa(\rho)^2\widehat h^2D\,\Delta_\ell^2}.
+$$
+This formula also applies inside the exceptional band of the ordinal rounding rule.
+
+For the balanced orthogonal routes, let $L$ be the common total length and $D(L)=d_0L^3+O(L^4)$ at the calibrated post-join shutter, with $d_0>0$. The matching construction and the two post-join prefixes vary smoothly in $L$. The signed gap has a smooth cubic expansion and fixed nonzero sign for small positive $L$, so $d\log(1/D)/dL=-3/L+O(1)$. At tuned length $\widehat L$ the exact endpoint, transport and terminal-clock equalities all hold. If $\Delta_L=L-\widehat L$ stays in the preceding tuning interval, the budget becomes
+$$
+n_\alpha\sim
+\frac{96\pi^2 Z\lambda^2[\Phi^{-1}(1-\alpha)]^2\log(1/\widehat L)}
+     {a^2\kappa(\rho)^2\widehat h^2 d_0\widehat L\,\Delta_L^2}.
+$$
+The actual tuned length differs from the length predicted by $n_*(\ell)=k$ by $O(\widehat L^7/(\log\log(1/\widehat L))^2)$. The shot model uses the calibrated coherent comparison with a fresh common signed mark on the two arms. [Calibrated post-join shutter](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)

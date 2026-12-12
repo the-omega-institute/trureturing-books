@@ -278,3 +278,36 @@ $$
 \le -\frac{152}{9}+8\sqrt3<0 .
 $$
 这与归一化状态 $xx^\top/44$ 上的正性冲突。加权对偶最大值可达，因此每个正噪声比例下都无法达到可交换界，完整模型的观测预算首项严格更大。
+
+## 在可达到的零点计数上精确调谐时滞 {#ou-native-bypass-exact-lag-tuning}
+
+固定含端点的截断高度 $T$，改变对数时滞 $\ell=\log(1/D)$。置 $U=Z_T w_6^T$、$h(x)=H'(x+\pi)$。在临界窗 $x=DT=\lambda(\ell+\log\ell+O(1))$ 内，实际有限谱和满足
+$$
+\partial_\ell U(T,\ell)=-\frac{D h(x)}{24\pi\lambda}
++O\!\left(\frac{D\log\ell}{\ell}\right).
+$$
+先对有限和求导，再与平滑计数比较。$12U$ 的导数核为 $k_D(t)=-Dt\,h'(Dt)/(t^2+1/4)$。使用含端点的 Stieltjes 分部积分和 $N_+-N_0=O(1+\log(2+t))$，可将计数测度替换为 $N_0'(t)dt$，误差为 $O(D^2\ell^2)$。在 $1\le t\le 1/D$ 上核的导数为 $O(D^2/t)$，到 $T$ 为止的其余区间上为 $O(D^2/t+D/t^2)$。在 $t\le1$ 上用 $h'(0)=0$。由 Stirling 公式及 $|h'(Dt)|\lesssim\min(Dt,1)$，再将密度换为 $\log(t/(2\pi))/(2\pi)$、分母换为 $t^2$，积分误差为 $O(D^2)$。这样 $12\partial_\ell U$ 的主项就是 $h'(u)[\ell+\log(u/(2\pi))]/u$ 从零到 $x$ 的积分乘以 $-D/(2\pi)$。
+
+延伸至无穷的完整积分为 $1/\lambda$。使用正弦 Mellin 积分 $\Gamma(s)\sin(\pi s/2)j^{-s}$ 并在 $s=0$ 求导。对于 $h(u)=1+\sum_j a_j\cos(ju)$，非对数项由 $\sum_j j a_j=0$ 相消，余项使用 $\sum_j j a_j\log j=26\log 2-10\log 5$。对 $h(u)-1$ 分部积分，尾项等于边界项 $-(h(x)-1)[\ell+\log(x/(2\pi))]/x$ 加上 $O((\ell+\log x)/x^2)$。边界项中的比值为 $1/\lambda+O(\log\ell/\ell)$，代回即得导数公式。
+
+在正则分支上令 $n_*(\ell)=N_0(T_*(\ell))$。在其像的中间一半选一个可达计数 $k=N_+(\gamma)$，令 $\ell_k$ 满足 $n_*(\ell_k)=k$。保持 $T=\gamma$ 固定。对任意固定 $u>0$，当 $\ell_k$ 充分大时，预测计数为 $k-u$ 和 $k+u$ 的两个时滞给出异号的实际第六权重。由 RH 逐点计数界，它们都满足序号括区。上述导数在整个区间保持严格符号，故区间内恰有一个零点 $\widehat\ell_k$。由序号余项及 $n_*'(\ell)\asymp e^\ell\ell^2$，
+$$
+|\widehat\ell_k-\ell_k|=O\!\left(\frac{e^{-2\ell_k}}{(\log\ell_k)^2}\right).
+$$
+满足 $\lambda(\ell+\log\ell+c_0)=(2m+1)\pi$ 的时滞附近存在这样的正则区间。在 $x=(2m+1)\pi$ 处正弦修正消失，且 $h=12$。由临界窗展开，对于每个此类时滞附近长度固定的短区间，平滑预测在固定相位邻域内夹住一个根，并保持单调。构造使用累计计数，包含零点的全部重数。
+
+令 $\Delta_\ell=\ell-\widehat\ell_k$、$\widehat h=h(e^{-\widehat\ell_k}\gamma)$。在调谐区间内的受阻侧，由导数得到 $-w_6^\gamma\sim D|\widehat h\Delta_\ell|/(24\pi Z\lambda)$，对任意小的非零 $\Delta_\ell$ 一致成立。在翻转噪声同阶时，沿用 $a,\rho,\kappa(\rho)$ 的定义，观测预算为
+$$
+n_\alpha\sim
+\frac{288\pi^2 Z\lambda^2[\Phi^{-1}(1-\alpha)]^2\ell}
+     {a^2\kappa(\rho)^2\widehat h^2D\,\Delta_\ell^2}.
+$$
+该公式也覆盖序号舍入的例外带内。
+
+在平衡正交路线中，设共同总长为 $L$，校准后的转折后快门给出 $D(L)=d_0L^3+O(L^4)$，其中 $d_0>0$。匹配构造与转折后的两个前缀均随 $L$ 平滑变化。有符号时钟差具有平滑三次展开并在小正 $L$ 上保持非零符号，因此 $d\log(1/D)/dL=-3/L+O(1)$。在精确调谐长度 $\widehat L$ 处，端点、输运和终端时钟等式都成立。当 $\Delta_L=L-\widehat L$ 位于上述调谐区间内时，预算为
+$$
+n_\alpha\sim
+\frac{96\pi^2 Z\lambda^2[\Phi^{-1}(1-\alpha)]^2\log(1/\widehat L)}
+     {a^2\kappa(\rho)^2\widehat h^2 d_0\widehat L\,\Delta_L^2}.
+$$
+实际调谐长度与 $n_*(\ell)=k$ 所预测的长度相差 $O(\widehat L^7/(\log\log(1/\widehat L))^2)$。这里使用校准的相干比较，每次观测的两臂共享一个新抽取的有符号标记。[转折后的校准快门](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
