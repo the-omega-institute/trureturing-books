@@ -229,3 +229,21 @@ $$
 :::
 
 这些极限适用于相对值定理中的振荡上限，也适用于反复回到某个有限偏移的路径。用上限与 Hessian 超额显式控制样本误差的统一界仍待证明。
+
+## 标量试探点的相对误差
+
+::: {.theorem #thm-app-m-nyman-relative-profile-stability title="标量半间距的尖锐相对稳定性" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RelativeProfileStability.sharp_relative_profile_stability"}
+沿用 [@thm-app-m-nyman-optimal-profile-half-gap] 中的剖面 $F_w$ 和正最优点 $z(w)$，其中 $A,b,D>0$。令 $P(w)=F_w(z(w))>0$、$r=y/z(w)$、$e=(F_w(y)-P(w))/P(w)$。对任意实数 $w$ 和 $y>0$，
+$$
+e \ge \frac{r^{-3}+3r-4}{4},
+\qquad
+(r-1)^2\le\frac{16}{9}e(1+e).
+$$
+对任意固定的 $r>0$，取 $y=r z(w)$。当 $w\to-\infty$ 时，相对超额趋于 $(r^{-3}+3r-4)/4$。取任意固定的 $r\ne1$ 即得系数 $1/4$ 的尖锐性。
+:::
+
+::: proof
+在最优点减去逆立方项的切线，余项为 $(b/z^3)(r^{-3}+3r-4)$。其余切线余项非负。最优点的中心化径向项至多为 $2Dz(z-w)_+$，结合驻点方程得到 $P(w)\le4b/z^3$。恒等式 $r^{-3}+3r-4=(r-1)^2(3/r+2/r^2+1/r^3)$ 给出 $3(r-1)^2\le4re$。再用 $3r-4\le4e$ 得到平方误差界。当 $w<0$ 时，精确分子与分母除以 $b/z^3$ 后的修正项均与 $z^5$ 成正比，因此趋于零。完整证明由 Lean 内核核验。
+:::
+
+取 $A=b=D=1$，$r=1/2$ 与 $r=2$ 分别给出 $e\ge11/8$ 与 $e\ge17/32$。两条不等式在 $w\to-\infty$ 时都趋于等号。条件 $b>0$ 保证相对归一化所用的最小值为正。当 $b=0$ 且 $w=0$ 时，下确界为零且无法取得。条件 $D>0$ 使最优半间距在尖锐性极限中趋于零。当 $D=0$ 时，剖面与 $w$ 无关，$r=2$ 时的相对超额恒为 $29/20$。若要在有限尺度下控制 Hessian 样本误差，还需在相应归一化下估计实际 Hessian 与标量剖面之间的误差。
