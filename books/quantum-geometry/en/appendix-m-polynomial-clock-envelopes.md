@@ -1,6 +1,134 @@
 # Polynomial heat envelopes and critical-degree deformation {#sec-appm-polynomial-clock-envelopes}
 
-Remote-root count changes the optimal observation clock under preparation budgets. The [quintic acquisition comparison](appendix-m-positive-clock-acquisition.md#sec-appm-positive-clock-acquisition) supplies the four-root fourth-order jet, final-clock theorem and exact balanced peak. Here retain its $\epsilon,c,y,C_0,\alpha,K,T,H(c),H_*$ and original reading, first treating six remote roots with equal-size groups, then five with quadratic cancellation. These comparisons are manual proofs, not Lean verification; they change only the auxiliary source degree and leave the original quintic radii intact.
+Remote-root count changes the optimal observation clock under preparation budgets. The [quintic acquisition comparison](appendix-m-positive-clock-acquisition.md#sec-appm-positive-clock-acquisition) supplies the four-root fourth-order jet, final-clock theorem and exact balanced peak. Here retain its $\epsilon,c,y,C_0,\alpha,K,T,H(c),H_*$ and original reading, first explaining the critical limit of effective root number, then treating six remote roots with equal-size groups and five with quadratic cancellation. These comparisons are manual proofs, not Lean verification; they change only the auxiliary source degree and leave the original quintic radii intact.
+
+**The critical boundary of root counting: sixth moments can reverse the clock.** First separate an individual source's heat response from the envelope over all feasible sources. The inverse-square budget extends the preceding fourth-order jet to countable canonical products with an error independent of root count. It gives a direct comparison: two sources of the same degree fifteen, with the same drift and second and fourth moments, can select opposite clocks. The following is a self-contained manual derivation, not Lean verification.
+
+Take a finite or countable real sequence $v$, with $r=\sum_jv_j^2\le1$, $p_k=\sum_jv_j^k$, $k\ge2$, and an independent real drift parameter $|s|\le\kappa<\infty$. For this comparison define
+
+$$
+\begin{aligned}
+\epsilon&=\sqrt c,&E_1(w)&=(1-w)e^w,\\
+G_\epsilon(z)&=z\prod_jE_1(\epsilon v_jz),&F_{\epsilon,s}(z)&=e^{-\epsilon sz}G_\epsilon(z),\\
+M(c,v,h)&=\max_{|x|\le b}\operatorname{Im}
+\frac{-(T_hF_{\epsilon,s})'(x+i)}{(T_hF_{\epsilon,s})(x+i)}.
+\end{aligned}
+$$
+
+Zero coordinates contribute no remote root, and repeated coordinates encode multiplicity; the origin stays simple and no canonical Gaussian factor is added. A finite polynomial corresponds to $s=\sum_jv_j$; the countable case need not have a convergent first sum and uses the specified $s$ instead. Heat acts directly on the defined source; drift removal is not observation preprocessing. Retain the original $H_*=1/32768$, $H(c)=1/[8192(2+c)^2]$. There is an unevaluated $c_\kappa>0$, independent of sequence length, such that for $0<c<c_\kappa$, all $9/10\le b\le11/10$ and $0\le h\le H_*$ have nonzero denominators and a unique interior maximizing centre for each source; the peak is exactly independent of $s,b$. Uniformly over this entire family,
+
+$$
+\begin{aligned}
+x_*&=2hs\epsilon+(1+4h^2)p_3\epsilon^3+O_\kappa(\epsilon^5),\\
+M&=1+rc+E_hc^2+J_hc^3+O_\kappa(c^4),\\
+E_h&=(10h-1)p_4-2hr^2,\\
+J_h&=(1+4h-20h^2)p_3^2+(8h-60h^2)rp_4\\
+&\quad+(1-28h+140h^2)p_6+4h^2r^3.
+\end{aligned}
+$$
+
+The remainder includes one $h$ derivative. For $r>0$ define the effective remote-root number $N_{\rm eff}=r^2/p_4$; it is at least one and at most the number of nonzero coordinates for finite support. A fixed source with $N_{\rm eff}<5$ has a strictly increasing peak on the original clock interval, while one with $N_{\rm eff}>5$ has a strictly decreasing peak, both for sufficiently small $c$. A positive lower bound on $|10p_4-2r^2|$ gives a uniform sign cutoff for a family from the displayed remainder; excluding equality alone does not justify a common cutoff from that estimate. On the exact critical surface,
+
+$$
+\begin{aligned}
+5p_4&=r^2,&B(v)&=4[p_3^2+(2/5)r^3-7p_6],\\
+\partial_hM&=(1-10h)B(v)c^3+O_\kappa(c^4),\\
+M(c,v,H(c))-M(c,v,0)
+&=B(v)[H(c)-5H(c)^2]c^3+O_\kappa(H(c)c^4).
+\end{aligned}
+$$
+
+Thus a fixed critical source with $B>0$ uniquely selects the final clock, and one with $B<0$ uniquely selects zero. A fixed gap in the relevant coefficient likewise gives a common cutoff from these estimates. Neither $B=0$ nor coefficients shrinking with $c$ are decided here; when $r=0$ the peak is identically one and the effective number is undefined.
+
+**Why infinitely many roots preserve uniform errors.** From $|1-w|^2\le\exp(-2\operatorname{Re}w+|w|^2)$ we get $|E_1(w)|\le e^{|w|^2/2}$. Together with $E_1(w)=1+O(w^2)$, square summability gives local uniform product convergence; even for complex $\epsilon$,
+
+$$
+\begin{aligned}
+|G_\epsilon(z)|&\le |z|e^{|\epsilon|^2r|z|^2/2},\\
+T_hG_\epsilon(z)&=\pi^{-1/2}\int_{\mathbb R}e^{-u^2}
+G_\epsilon(z+2\sqrt h\,u)\,du.
+\end{aligned}
+$$
+
+For $|\epsilon|\le1/4$, $|h|\le1/16$ and any fixed bounded complex $z$ region, a linear factor times $e^{|\epsilon|^2|z|^2}e^{-(1-4|\epsilon|^2|h|)u^2}$ dominates the integral. The Gaussian coefficient is at least $63/64$, independently of root count. Regard the integral first as holomorphic in $\sqrt h$; substitution $u\mapsto-u$ makes it even, hence holomorphic through $h=0$. Dominated convergence and Cauchy estimates justify finite-product limits, coefficient extraction and the required parameter derivatives. Also $T_hG_\epsilon(z)=z+O(\epsilon^2)$, so a common reduction of the parameter disk keeps denominators nonzero near $x\pm i$, $|x|\le6/5$. Complexify the reading as $[R(x+i)-R(x-i)]/(2i)$, where $R=-(T_hG_\epsilon)'/(T_hG_\epsilon)$. Its zeroth term $1/(1+x^2)$ has a fixed height gap away from zero and strictly negative second derivative near zero. Both persist uniformly, giving a unique interior global maximum; the uniform implicit-function theorem at curvature $-2$ gives an analytic centre with bounded derivatives. No compactness of the infinite-dimensional unit ball is used.
+
+Completing the square in the actual real Gaussian integral gives
+
+$$
+T_h[e^{-\epsilon sz}G_\epsilon(z)]
+=e^{-\epsilon sz+h\epsilon^2s^2}(T_hG_\epsilon)(z-2h\epsilon s).
+$$
+
+The negative logarithmic derivative gains only the real constant $\epsilon s$, preserving the imaginary peak and shifting its centre by $2h\epsilon s$. Bounded drift and sufficiently small $c$ keep that centre inside every stated interval, proving exact independence of $s,b$. Moreover $G_{-\epsilon}(-z)=-G_\epsilon(z)$, reality and centre uniqueness make the drift-free centre odd and the peak even in $\epsilon$. The peak is therefore analytic in $c$; Cauchy estimates also supply the uniform remainder after one clock derivative.
+
+**The sixth-order coefficient must include centre motion.** The absolutely convergent moments satisfy $|p_k|\le r^{k/2}\le1$. From $\log(G_\epsilon/z)=-\sum_{k\ge2}p_k\epsilon^kz^k/k$, write $Q_n=T_hz^n$. The coefficients of the heated source divided by $z$ are
+
+$$
+\begin{aligned}
+Q_n&=\sum_{j=0}^{\lfloor n/2\rfloor}\frac{n!h^jz^{n-2j}}{j!(n-2j)!},\\
+A_2&=-rQ_3/(2z),&A_3&=-p_3Q_4/(3z),\\
+A_4&=(r^2/8-p_4/4)Q_5/z,\\
+A_5&=(rp_3/6-p_5/5)Q_6/z,\\
+A_6&=(-r^3/48+rp_4/8+p_3^2/18-p_6/6)Q_7/z,\\
+L_2&=A_2,&L_3&=A_3,&L_4&=A_4-A_2^2/2,\\
+L_6&=A_6-A_2A_4-A_3^2/2+A_2^3/3.
+\end{aligned}
+$$
+
+Here $L_k$ are the corresponding logarithm coefficients. Differentiate term by term and evaluate at $z=i$:
+
+$$
+\begin{aligned}
+\operatorname{Im}(-L_2')&=r,&\operatorname{Im}(-L_4')&=E_h,\\
+\left.\partial_x\operatorname{Im}[-L_3'(x+i)]\right|_{x=0}
+&=2(1+4h^2)p_3,\\
+\operatorname{Im}(-L_6')&=J_h-(1+4h^2)^2p_3^2.
+\end{aligned}
+$$
+
+The second-order reading is constant in the centre, and odd orders have zero height at centre zero; the fifth-order term contributes no sixth-order height. The first centre displacement is $(1+4h^2)p_3\epsilon^3$. Its contribution through the quadratic height expression $-x^2+2(1+4h^2)p_3\epsilon^3x$ restores exactly $(1+4h^2)^2p_3^2\epsilon^6$. Omitted even peak terms start at $\epsilon^8$. On the critical surface direct differentiation gives $\partial_hJ_h=(1-10h)B(v)$; since $1-10H_*>0$, the differentiated remainder gives the sign and integration over the original interval gives the gain. This computes individual peaks and differentiates no uncontrolled maximizing source.
+
+**Two strict counterexamples with the same degree and low moments.** For symmetric coordinates $v=(\sqrt{q_1},-\sqrt{q_1},\ldots,\sqrt{q_7},-\sqrt{q_7})$, the critical conditions are $\sum q_j=1/2$, $\sum q_j^2=1/10$, giving $r=1,p_4=1/5,p_3=0$. Put $\delta=10^{-6}$, choose two lists of five fixed weights, and solve for the remaining two:
+
+$$
+\begin{aligned}
+b_+&=(10-\sqrt{10})/60,&b_-&=(10-\sqrt{30})/140,\\
+t^+&=(b_++\delta,2\delta,3\delta,4\delta,5\delta),\\
+t^-&=(b_-+\delta,b_-+2\delta,b_-+3\delta,b_-+4\delta,b_-+5\delta),\\
+A&=1/2-\sum_{j=1}^5t_j,&C&=1/10-\sum_{j=1}^5t_j^2,\\
+q_1&=(A+\sqrt{2C-A^2})/2,&q_2&=(A-\sqrt{2C-A^2})/2,\\
+q&=(q_1,q_2,t_1,t_2,t_3,t_4,t_5),\\
+p_6&=-A^3+3AC+2\sum_{j=1}^5t_j^3,&B&=8/5-28p_6.
+\end{aligned}
+$$
+
+Both lists have $2C-A^2>0$, $A>0$, $A^2>C$. The following strict rational enclosures make distinctness and signs explicit; the first two rows show the weights scaled by $10^7$:
+
+| Quantity | Positive source | Negative source |
+| --- | --- | --- |
+| $10^7q_1$ | $(2720860,2720861)$ | $(3061668,3061669)$ |
+| $10^7q_2$ | $(1139369,1139370)$ | $(322905,322906)$ |
+| $B$ | $(30629/100000,30630/100000)$ | $(-18501/1000000,-18500/1000000)$ |
+
+These bounds require only rational arithmetic and squaring positive quantities: enclose $\sqrt{10}$ and $\sqrt{30}$ between consecutive numerators $(3162277660168,3162277660169)$ and $(5477225575051,5477225575052)$ divided by $10^{12}$, then substitute in $A,C$; compare the radicals for $q_1,q_2$ by squaring again. The last row uses the formula for $p_6$ without nested radicals. The columns satisfy $q_1>t_1>q_2>\max_{j\ge2}t_j$ or $q_1>\max_jt_j>\min_jt_j>q_2$: the former is the positive column and the latter the negative column. The fixed weights are internally distinct and positive, so all seven weights are strictly positive and distinct.
+
+Consequently for every $c>0$, the source $P_{c,q}(z)=z\prod_{j=1}^7(1-cq_jz^2)$ has exact degree fifteen, with simple origin and fourteen distinct nonzero real remote roots. Both sources have zero drift, zero canonical Gaussian coefficient, $r=1,p_4=1/5,p_3=0$ and effective number five, but opposite $B$ signs and hence opposite clocks at sufficiently small budgets. Oddness makes the reading even in the centre, so uniqueness locates the peak exactly at zero. The two complete initial complex readings are not asserted equal, and no global envelope of degree-fifteen sources is classified; the difference comes from sixth moments.
+
+One can also retain these moments with infinitely many distinct remote roots. Starting from either list, add $\eta2^{-k}$, $k\ge1$, whose first, second and third power sums are $\eta,\eta^2/3,\eta^3/7$. Adjust two unequal original weights to restore the first two moment constraints; their Jacobian is $2(q_2-q_1)\ne0$, so the real implicit-function theorem gives an exact solution for sufficiently small $\eta>0$. Keep the tail below a fixed fraction of the original smallest weight, preserving positivity, distinctness and separation from the tail; continuity preserves the strict $B$ sign. The uniform Gaussian proof applies directly, without assigning finite degree to an infinite product.
+
+**The original physical budgets survive.** Both finite sources and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
+
+$$
+\begin{aligned}
+\sum_{\rm remote}\rho^{-2}&=c/y^2=C_0,&a&=0<\alpha=\kappa\sqrt c/y,\\
+q_{\rm raw}(i,0)&=q_{\rm stripped}(i,0)
+=i\left[1+2c\sum_j\frac{q_j}{1+cq_j}\right],\\
+|q_{\rm raw}(i,0)|&\le1+c<2+c=K,&\text{simple tail}&\le c<1/4,\\
+T&=y^2H(c).
+\end{aligned}
+$$
+
+Strict drift here requires $\kappa>0$. For the general bounded-drift family the raw modulus is at most $1+\sqrt c|s|+c$ and the stripped modulus at most $1+c$; reducing the cutoff so that $\sqrt c\kappa\le1$ gives the same $K$. The gain formula retains the exact $H(c)$ throughout and never enlarges the observation window. Effective root number explains noncritical individual response but cannot determine the critical sign; the six- and five-remote-root arguments below must additionally optimize globally over sources to establish their envelope conclusions.
 
 **Six remote roots reverse the globally optimal clock.** The example can be strengthened to a global comparison. In this auxiliary comparison alone, replace four remote roots by six: sources are real-rooted exact septics with a simple origin and six distinct nonzero remaining roots. Retain the same $y,C_0,\alpha,K,T,H(c)$, zero canonical Gaussian coefficient, strict drift cap, raw and stripped initial reading budgets and simple tail cap, with no exponential before heat. Fix $0<\kappa<\sqrt{2/3}$ and use six coordinates to define
 
