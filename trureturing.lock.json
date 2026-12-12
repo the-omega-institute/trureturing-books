@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e74d45af26c0a930b3c6c206c5c01042c9a6a587",
-  "pinned_at": "2026-12-12T09:18:55Z",
+  "commit": "07130e2828267a59ab2721ccec575f71b1627bf2",
+  "pinned_at": "2026-12-12T10:11:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1409,6 +1409,32 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_half_line_convergence": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerRectangle",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerRectangle.cauchy_corner_half_line_convergence",
+      "kind": "theorem",
+      "statement_id": "sha256:f488e9558308e576b6907d50d3641fbc364a74b36aba416730fc07ceab86b01a",
+      "line": 157,
+      "signature": "theorem cauchy_corner_half_line_convergence (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hHalf : MemLp (tailKernel a m (Ioi 0)) 2 volPair) (hHalfT : IsTraceClass (integralKernelOp vol (tailKernel a m (Ioi 0)) hHalf)) (hK : ∀ N : ℝ, MemLp (cornerKernel a m N) 2 volPair) (hT : ∀ N, IsTraceClass (integralKernelOp vol (cornerKernel a m N) (hK N))), (∀ N : ℝ, 0 ≤ N → ∃ hD : MemLp (tailKernel a m (Ioi N)) 2 volPair, integralKernelOp vol (tailKernel a m (Ioi 0)) hHalf - integralKernelOp vol (cornerKernel a m N) (hK N) = integralKernelOp vol (tailKernel a m (Ioi N)) hD ∧ ‖TraceClass.ofOperator _ hHalfT - ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_rectangle_comparison": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerRectangle",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerRectangle.cauchy_corner_rectangle_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:f488e9558308e576b6907d50d3641fbc364a74b36aba416730fc07ceab86b01a",
+      "line": 121,
+      "signature": "theorem cauchy_corner_rectangle_comparison (a m : ℝ) (J : Set ℝ) (ha : 0 < a) (hm : 0 ≤ m) (hJ : MeasurableSet J) (hshort : Ioo 0 m ⊆ J) (hpositive : J ⊆ Ioi 0) : ∃ (hC : MemLp (tailKernel a m J) 2 volPair) (hCT : IsTraceClass (integralKernelOp vol (tailKernel a m J) hC)), -Real.sqrt 2 ≤ traceNorm (integralKernelOp vol (tailKernel a m J) hC) hCT - 1 / 2 * Real.log (1 + 2 * m / a) ∧ traceNorm (integralKernelOp vol (tailKernel a m J) hC) hCT - 1 / 2 * Real.log (1 + 2 * m / a) ≤ Real.sqrt 2 + Real.sqrt Real.pi * Real.sqrt (m / (a + m))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyCornerSquare.carleman_square_trace": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerSquare",
