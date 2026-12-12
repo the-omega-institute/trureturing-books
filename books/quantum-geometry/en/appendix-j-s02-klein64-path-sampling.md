@@ -243,6 +243,26 @@ Each phase probe has uniform cell probabilities. All shifts preserve that distri
 
 For Klein64, mixing two distinct cyclic shifts needs one retained qubit. Mixing all eight needs three. Even with ten copies, the basis input and 21 phase inputs suffice to impose this dimension bound on exact probabilities.
 
+<a id="klein64-octant-instrument"></a>
+
+**A finite instrument for octant directions (manual derivation).** Let $O$ be the positive octant, $\lambda$ its normalized spherical area and $P_v=(I+v\cdot\sigma)/2$. Expanding both copies of $P_v$ in the Pauli basis shows that the success branch $\Phi_O(\rho)=\tfrac14\int_O\operatorname{tr}(P_v\rho)P_v\,d\lambda(v)$ is determined by the mass, first moments and second moments. Conversely, its outputs on $I$ and the three Pauli matrices recover those moments. Matching them gives equality of linear maps, which persists on tensoring with the identity on a reference.
+
+Permutation symmetry and spherical integration give $\mathbb E[v_i]=1/2$, $\mathbb E[v_i^2]=1/3$ and $\mathbb E[v_iv_j]=2/(3\pi)$ for $i\ne j$. For the mixed moment, take the height $z=v_3$ and the azimuth $\varphi$, uniform on $[0,1]$ and $[0,\pi/2]$ respectively. Integrating $v_1v_2=(1-z^2)\cos\varphi\sin\varphi$ gives the stated value. The moment matrix $\mathbb E[uu^{\mathsf T}]$ for $u(v)=(1,v)^{\mathsf T}$ is positive definite, since a nonzero affine function cannot vanish on an open spherical patch. Each node contributes rank one, so at least four are required.
+
+**Four freely chosen directions.** The sum $s=v_1+v_2+v_3$ has mean $m=3/2$ and second moment $1+4/\pi$. Put $s_+=\sqrt3$ and set
+
+$$
+s_-=m-\frac{1+4/\pi-m^2}{s_+-m},
+\qquad a=\frac{s_-+\sqrt{2(3-s_-^2)}}3,
+\qquad b=\frac{s_--a}{2}.
+$$
+
+Since $3<\pi<16/5$ and $\sqrt3>5/3$, we have $1<s_-<m$. The triple $(a,b,b)$ is consequently a strictly positive unit vector with coordinate sum $s_-$. Use its three permutations and $v_+=(1,1,1)/\sqrt3$. Give $v_+$ weight $(m-s_-)/(s_+-s_-)$ and divide the remaining weight equally. The two moments of $s$ are then $m,1+4/\pi$. Permutation symmetry and unit length determine the individual first moments and the diagonal and off-diagonal second moments, all of which agree with those for area.
+
+**At most nine entries from a prescribed table.** The affine hull of the moment points $(v,vv^{\mathsf T})$ is the eight-dimensional hyperplane $\operatorname{tr}(vv^{\mathsf T})=1$. A linear-plus-quadratic function constant on the open octant is constant on the whole sphere. Comparing antipodal points eliminates the linear term, and the quadratic term must be scalar. The area moment point is in the relative interior of the convex hull. A supporting hyperplane there would give a function of one sign on all moment points with integral zero. A sufficiently fine table approximates the hull's support values uniformly over unit linear functionals, so the table's moment hull contains that interior point. Carathéodory's theorem then gives at most nine entries. In eight dimensions a larger convex combination admits an affine dependence, along which the weights can be varied until one vanishes. Repetition removes the excess entries.
+
+**Bell test for replacing the preparations by a finite table.** A Bell input has marginal $I/2$, so octant success has probability $1/8$ and the conditional direction is distributed as $\lambda$. Given $v$, the reference state is $P_v^{\mathsf T}$. Preparing $P_z$ gives a Bell pass probability of $\tfrac12\operatorname{tr}(P_vP_z)$. Relative to preparing along $v$, the mean loss is $\tfrac12\mathbb E[\sin^2(\angle(v,z)/2)]$. A finite table has spherical area zero, so the loss is strictly positive even if the choice of entry is randomized given $v$. [Octant instrument in the chapter](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#sec-ch39-11-1)
+
 ### Which tables admit a fixed child dimension? {#klein64-retained-gram-tables}
 
 Start with one proposed table and ask whether any joint state produces it. At $h=1$ each parent block contains a single complex number. A larger child lets the same block contain several orthogonal contributions.
