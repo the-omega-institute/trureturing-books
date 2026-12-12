@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "df4d296f2acb34a37a154a458bf4ccebee31a0c0",
-  "pinned_at": "2026-12-12T14:24:23Z",
+  "commit": "3838d0d1fd642781d3196a1afb98bc92fcf7b742",
+  "pinned_at": "2026-12-12T15:27:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2537,8 +2537,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteOffsetLocalization",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteOffsetLocalization.finite_offset_near_minimizers_localize",
       "kind": "theorem",
-      "statement_id": "sha256:72b22bc49508c71000b45d34869a7419f410602bf2a3faa4dc96cc749ff8c95d",
-      "line": 221,
+      "statement_id": "sha256:31aa2125de3930afe498746fd4704605ca735625ea35ca1b447a82be27dc565e",
+      "line": 65,
       "signature": "theorem finite_offset_near_minimizers_localize : let readCost (input : ℝ × ℝ × ℝ × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
@@ -2660,6 +2660,19 @@
       "statement_id": "sha256:727bc72f3c33109dff4269e811580629111ee4989075976e9843a8179c9ebd01",
       "line": 304,
       "signature": "theorem saturated_moving_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedSampleLocalization.saturated_near_minimizers_localize": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedSampleLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SaturatedSampleLocalization.saturated_near_minimizers_localize",
+      "kind": "theorem",
+      "statement_id": "sha256:bb2daaaaa6452af9b1cec22f76e1ce9c51de3f0fbe283b2cfc9fb4357909b22c",
+      "line": 25,
+      "signature": "theorem saturated_near_minimizers_localize : let readHessian (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
