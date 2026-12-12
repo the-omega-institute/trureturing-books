@@ -381,12 +381,18 @@ also $\kappa_{\rm circ}<1$ follows from $\sin\alpha<1$.
 Every finite-mean law in the original class therefore satisfies
 
 $$
-1-C_\Pi(x)\le\kappa_{\rm circ}mx,\qquad
+1-C_\Pi(x)\le\kappa_{\rm circ}mx\qquad(x\ge0).
+$$
+
+If this law also satisfies the original interval's feasibility condition $\|C_\Pi-F\|_H\le\delta$, where $\delta\ge0$,
+then $1-F(x)-\delta\le1-C_\Pi(x)$ and $m\ge0$ give
+
+$$
 m\ge\frac1{\kappa_{\rm circ}}
 \sup_{0<x\le H}\frac{(1-F(x)-\delta)_+}{x}.
 $$
 
-Infinite-cost laws automatically satisfy the intended cost lower bound.
+Infinite-cost feasible laws automatically satisfy the intended cost lower bound.
 Use the actual cusp input
 
 $$
