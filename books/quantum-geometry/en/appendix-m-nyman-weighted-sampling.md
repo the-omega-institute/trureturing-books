@@ -328,7 +328,21 @@ $$
 The polynomial $P$ has one real root $\rho\in(0.82224,0.82225)$. For each $0<c<1$, the unique minimizer of $q_c$ on $0<m\le1$ is $\min(1,\rho/c)$. If $c>\rho$, some $0<u<v\le1$ has curvature of $F_c$ in direction $d_-$ strictly below $q_c(1)$. At $c=1/2$, the curvature of $F_c$ at $(1/2,1)$ in the unit direction $(-7/25,24/25)$ is strictly below $q_{1/2}(3/4)$.
 :::
 
-Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature. The infimum over all separated depths and unit directions remains open.
+Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature.
+
+#### The sharp curvature infimum at a fixed cap
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-global-infimum title="Sharp fixed-cap curvature and nonattainment" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum"}
+For $0<c<1$, put $m_* = \min(1,\rho/c)$. Among all separated depths $0<u<v\le1$ and all Euclidean unit directions $d$, the infimum of $D_d^2F_c(u,v)$ is $q_c(m_*)$. Every such curvature is strictly greater than this value.
+:::
+
+::: {.proof #pf-app-m-nyman-fixed-cap-global-infimum}
+Write $m=(u+v)/2$ for the mean and $g=(v-u)/2$ for half the gap. Use the orthonormal mean and gap directions and subtract $q_c(m_*)I$ from the Hessian. The gap entry stays positive because $q_c(m_*)$ bounds the diagonal curvature at every $m$. At a positive gap, the added terms in that entry give a strict gain. For the determinant, clear the positive denominators. If $c<\rho$, write $c=\rho r/(1+r)$, $u/v=1/(1+2s)$ and $v=1/(1+w)$ with $r,w\ge0$ and $s>0$. If $c\ge\rho$, write $x=cm$ and split at $x=\rho$. Use $x=\rho/(1+r)$ below the split and $x=(\rho+r)/(1+r)$ above it, with $r\ge0$. Reduce the resulting coefficient polynomials using $P(\rho)=0$. Rational bounds on $\rho$ certify nonnegative coefficients and a positive contribution when $s>0$. These two positive minors give strict positivity in every unit direction.
+
+For $h>0$ sufficiently small, $(m_*-2h,m_*-h)$ is a legal separated pair. Its curvature in direction $d_-$ tends to $q_c(m_*)$ by continuity. This path also applies at $m_*=1$. The full proof is checked by the Lean kernel.
+:::
+
+The change at $c=\rho$ locates the repeated depth that gives the sharp limit. The bound concerns the pure-anchor cost with both gap weights zero. With positive gap weights, the Hessian can be singular near the same colliding depths, so convergence of optimal curvatures as those weights vanish requires a separate argument.
 
 #### Fifth-root shifts for a weak anchor weight
 
