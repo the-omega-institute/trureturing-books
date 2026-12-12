@@ -314,7 +314,119 @@ R(i)&=i+\sum_j\frac{\sqrt c\,v_j}{1-i\sqrt c\,v_j}
 \end{aligned}
 $$
 
-The second equality uses $p_1=0$; raw and stripped readings coincide, so preparation, tail, reading and time budgets all survive. This proves existence for every interior limiting clock without a numerical inverse-theorem neighbourhood or a classification of the global envelope at arbitrary degree, minimal degree or actual Xi zero simplicity. We next verify the earlier symmetric sources' physical budgets before turning to optimization over all sources.
+The second equality uses $p_1=0$; raw and stripped readings coincide, so preparation, tail, reading and time budgets all survive. This proves existence for every interior limiting clock without a numerical inverse-theorem neighbourhood or a classification of the global envelope at arbitrary degree, minimal degree or actual Xi zero simplicity. Allowing preparation to depend on the budget gives a stronger exact-clock statement.
+
+**Preparation depending on the budget pins an exact interior clock, even for symmetric sources.** The limiting result for fixed normalized coordinates does not supply an exact clock at positive budget. Now allow the prepared coordinates to vary analytically with the budget. Fix any $h_0\in(0,H_*)$ and $\kappa>0$; let $p_{8,0}(\tau)=3/175+(16/63)\tau^2+d_0/54$ be the preceding target eighth moment, and write
+
+$$
+q(h)=1-28h+140h^2=1-28\ell(h),\qquad q_0=q(h_0)>0.
+$$
+
+There are unevaluated $c_*>0,\tau_*>0$, a real analytic chart $v(\tau,\delta)$ from the preceding eight-coordinate moment inverse, and a jointly real analytic function $\Delta(c,\tau)$ such that, for $0<c<c_*\le1/4$ and $|\tau|<\tau_*$, taking $v=v(\tau,\Delta(c,\tau))$ gives actual real-rooted degree-twenty-nine sources. Their first seven moments retain the displayed values exactly, their eighth moment is $p_8=p_{8,0}(\tau)+\Delta(c,\tau)$, and $\Delta(0,\tau)=0$, $\Delta(c,\tau)<0$. The actual spatially maximized reading is strictly concave throughout the original clock interval, with unique global optimal clock exactly $h_0$, simultaneously for every $9/10\le b\le11/10$. The source is prepared for the budget before heat is applied. It is not adjusted after readout. The following is a manual proof, not Lean verification.
+
+First obtain tenth-order information from the same exact symmetric base $v^0$. Raise the endpoints of the three tabulated positive-root intervals to the fifth power and add fifth-power bounds for the eleven affine weights over $[L,R]$. This gives the strict rational bounds
+
+$$
+\begin{aligned}
+\frac{519397}{10^8}&<\mu_0=p_{10}(v^0)=2\sum_{j=1}^{14}q_j^5
+<\frac{519398}{10^8}<\frac{2}{385},\\
+\beta&=\frac{8(2-385\mu_0)}{35}>0,&
+\Pi(h)&=1-54h+756h^2-2520h^3.
+\end{aligned}
+$$
+
+Add $\delta$ to the eighth moment in the existing inverse map, still varying only eight coordinates. The nonzero Vandermonde determinant supplies the analytic chart; the other twenty coordinates stay fixed, while reality, nonzero coordinates and distinctness persist by continuity. At $\tau=0$, negating and exchanging the labels in each varied opposite pair preserves every prescribed moment and the remaining coordinates. Local inverse uniqueness therefore keeps this chart paired. Thus $v(0,\delta)$ is an actual symmetric source, with unique spatial maximizing centre exactly zero. For $\tau\ne0$, the third moment excludes symmetry.
+
+On this chart put $u=p_8,m=p_{10}$. Apply the preceding nonzero-denominator, unique analytic spatial maximum, reflection parity and Cauchy estimates to a parameter neighbourhood of this finite polynomial. They give the uniform expansion, including two clock derivatives and the required chart derivatives,
+
+$$
+M=1+c-\frac15c^2+(\tau^2+p_6)c^3+\mathcal K_hc^4+\mathcal N_hc^5+O(c^6).
+$$
+
+Subscripts denote coefficient values at clock $h$; primes denote clock derivatives. The complete tenth-order coefficient is
+
+$$
+\begin{aligned}
+\mathcal N_h={}&m(55440h^4-22176h^3+2376h^2-88h+1)\\
+&+u(-25200h^4+9072h^3-756h^2+16h)\\
+&+\tau^2\left(112h^4-\frac{224}{5}h^3+\frac{1608}{35}h^2
++\frac{296}{35}h+\frac35\right)\\
+&+144h^4-\frac{1008}{25}h^3+\frac{108}{175}h^2+\frac{32}{175}h.
+\end{aligned}
+$$
+
+To check the centre motion, retain $\beta_n,Q_n,A_n$ and obtain logarithm coefficients from the finite recurrence
+
+$$
+L_n=A_n-\frac1n\sum_{k=1}^{n-1}kL_kA_{n-k},\qquad 1\le n\le10
+$$
+
+Termwise differentiation gives
+
+$$
+\begin{aligned}
+a_3&=(1+4h^2)\tau,&t_5&=-4(4h^3+3h)\tau,\\
+t_7&=\operatorname{Im}[-L_7''(i)]=-(8/5)h\tau(3h-5),\\
+f_4''(0)&=\operatorname{Im}[-L_4'''(i)]=6/5,\\
+\mathcal N_h&=\operatorname{Im}[-L_{10}'(i)]+t_5^2/4+(3/5)a_3^2+t_7a_3.
+\end{aligned}
+$$
+
+More explicitly, write the centre as $a_3\epsilon^3+a_5\epsilon^5+a_7\epsilon^7+O(\epsilon^9)$. Spatial stationarity at fifth order gives $a_5=t_5/2$. At tenth order the zeroth-order curvature contributes $-a_5^2-2a_3a_7$, the cubic slope contributes $2a_3a_7$, the fifth-order slope contributes $t_5a_5$, the seventh-order slope contributes $t_7a_3$, and fourth-order curvature contributes $3a_3^2/5$. These give the last line, cancelling the unknown $a_7$. Substitution of the finite Laurent polynomials gives the displayed coefficient. This uses $p_5=p_7=0$; neither the ninth moment's direct height nor its centre correction enters tenth order. Zero clock gives $\mathcal N_0=m+3\tau^2/5$. At the exact symmetric base,
+
+$$
+\mathcal N_{\rm base}'(h)=\beta\Pi(h),\qquad
+\mathcal N_{\rm base}''(h)=\beta\Pi'(h).
+$$
+
+Now solve for the exact clock correction. On $u=p_{8,0}(\tau)+\delta$, the preceding eighth-order formula gives the exact identities
+
+$$
+\begin{aligned}
+\mathcal K'_{h_0}&=54q_0\delta,\\
+\mathcal U&=-400\tau^2/q_0-1575\delta,\\
+\mathcal K''_h&=-(384\tau^2/q_0+1512\delta)(1-10h).
+\end{aligned}
+$$
+
+Because the lower coefficients are clock independent on the whole chart, $F(c,\tau,\delta)=\partial_hM(c,v(\tau,\delta),h_0)/c^4$ extends analytically through $c=0$, with $F(0,\tau,\delta)=54q_0\delta$. Thus $\partial_\delta F(0,\tau,0)=54q_0>0$, including at $\tau=0$. The analytic implicit-function theorem gives a unique local scalar correction branch $\Delta$ making the actual reading exactly stationary at $h_0$, with
+
+$$
+\begin{aligned}
+\partial_c\Delta(0,\tau)&=-\frac{\mathcal N_{v(\tau,0)}'(h_0)}{54q_0},\\
+\partial_c\Delta(0,0)&=-\frac{\beta\Pi(h_0)}{54q_0}<0,\\
+\Delta(c,\tau)&=-\frac{c\beta\Pi(h_0)}{54q_0}+O(c|\tau|+c^2).
+\end{aligned}
+$$
+
+Here the tenth moment is the actual chart value $p_{10}(v(\tau,0))$; it is not prescribed independently. The polynomial $\Pi$ is positive on the short clock interval. Continuity and a smaller common parameter rectangle give $\Delta<0$ for every positive $c$. This local uniqueness concerns only the scalar chart, not the entire root fibre.
+
+Stationarity must still become maximality throughout the original interval. Substituting the correction into the second clock derivative, joint analyticity gives, uniformly for $0\le h\le H_*$,
+
+$$
+\frac{\partial_{hh}M}{c^4}
+=-\frac{384\tau^2}{q_0}(1-10h)
++c\beta\left[\Pi'(h)-\frac{q'(h)\Pi(h_0)}{q_0}\right]
++O(c|\tau|+c^2).
+$$
+
+The leading coefficient of $\tau^2$ is exact. The tenth-order derivatives vary by $O(|\tau|+|\Delta|)$ along the chart, and the remainder after division by $c^4$ is $O(c^2)$, so no independent $O(\tau^3)$ has been discarded. Throughout the clock square, $q_0\ge1-28H_*>999/1000$, $0<\Pi(h_0)\le1$ and $q'(h)<0$ give the strict rational estimate
+
+$$
+\Pi'(h)-\frac{q'(h)\Pi(h_0)}{q_0}
+\le-54+1512H_*+\frac{28}{1-28H_*}<-25.
+$$
+
+First shrink $\tau_*$, then $c_*$, so the absolute error is at most $(25/2)\beta c$. Consequently
+
+$$
+\partial_{hh}M\le
+-\frac{384(1-10H_*)}{q_0}\tau^2c^4-\frac{25}{2}\beta c^5<0.
+$$
+
+Strict concavity therefore includes $\tau=0$, without requiring $c=o(\tau^2)$. Further ensure $h_0<H(c)$; exact stationarity then gives the unique global optimal clock on the original interval. Every source still has exact $p_1=0,p_2=1$, so the preceding three-line initial-reading estimate, zero drift, inverse-square budget and original physical-time window apply unchanged. The physical optimal time is exactly $y^2h_0$, and all spatial maxima lie inside every stated $b$ interval.
+
+The target clock is fixed here; the normalized source is prepared as a function of $c$. In particular, at $\tau=0$ the prepared source is symmetric, $p_8=3/175+\Delta(c,0)<3/175$, and negative time curvature has order $c^5$. If that one normalized source is subsequently held fixed while a different test budget tends to zero, its fixed negative eighth-moment gap still selects zero clock by the preceding classification. Thus exact preparation and fixed-source limits are compatible. The common small-budget cutoff remains unevaluated, and neither actual Xi simplicity nor a global source envelope at arbitrary degree follows. We next check the remaining symmetric sources' physical budgets, then optimize over all sources.
 
 **The original physical budgets survive.** Both finite source pairs and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
 
