@@ -646,6 +646,51 @@ Choose an open target ball whose inverse keeps the weights positive, distinct an
 
 If $h_0\in(0,H_*)$ is a root of $R_n$ and $\delta\ne0$, divide the actual derivative by $c^n$ and extend analytically through zero. Its $h$ derivative at $(0,h_0)$ is $-4(n-1)n(2n+1)\delta R_n'(h_0)\ne0$. The analytic implicit-function theorem gives an exact stationary branch $h_q(c)=h_0+O(c)$. Choose the sign of $\delta$ to make this derivative negative; the branch consists of strict local temporal maxima. The opposite sign gives local minima. Small budgets ensure $0<h_q(c)<H(c)$, with the actual spatial peak still centered. This asserts no global optimal clock and does not make the branch constant; the finite-source budget count already excludes accumulating stationary budgets at one fixed clock. Positivity and exact normalization give all these finite sources and the countable sources the physical budgets immediately below.
 
+**Fixed physical heat time: height accumulation and noise.** The resonance question above fixes the normalized clock. A different identification experiment fixes one physical source $g(z)=z\prod_j(1-q_jz^2)$ and original heat time $t_0>0$, varying only observation height. Retain $2\sum_jq_j=1$, no Gaussian factor and specified drift zero; write $G_t=T_tg$, $J_q(t,x,y)=\operatorname{Im}[-G_t'(x+iy)/G_t(x+iy)]$ and $J_q(t,y)=J_q(t,0,y)$. If distinct positive heights $y_j$ have a finite accumulation point $y_*\ge0$, with $G_{t_0}(iy_j)\ne0$ and $\partial_tJ_q(t_0,y_j)=0$, the source must be the preceding sine and its simple weight multiset. Conversely sine is stationary at every height and nonnegative heat time. The statement also holds at $t_0=0$ with a right derivative. This is a manual derivation directly about the centered reading; its interpretation as the actual spatial peak requires that peak to remain centered at nearby heat times.
+
+First justify inverse heat. For every $\varepsilon>0$, split the positive weights into a finite head and a tail of sum below $\varepsilon/2$. The tail product is bounded by $e^{\varepsilon|z|^2/2}$, while the head times $z$ is a polynomial absorbed by the other half of the exponent. Thus $|g(z)|\le C_\varepsilon e^{\varepsilon|z|^2}$: minimal quadratic exponential type. For any entire $f$ in this class, the heat series $T_\tau f=\sum_{m\ge0}\tau^mf^{(2m)}/m!$ genuinely converges for complex $\tau$. At $|z|\le R$, take Cauchy radius $r=\sqrt{m/(2\varepsilon)}$ and use $(2m)!/m!\le(2m)^m$ to obtain
+
+$$
+\frac{|\tau|^m|f^{(2m)}(z)|}{m!}\le C_\varepsilon e^{2\varepsilon R^2}(4\varepsilon e|\tau|)^m\qquad(m\ge1).
+$$
+
+Reducing $\varepsilon$ on any parameter compact set gives local uniform convergence. Cauchy radius one shows that every fixed-order derivative remains in the same class. In the original Gaussian integral, with displacement $2wu$, the integrand is bounded by $C_\varepsilon e^{2\varepsilon|z|^2}e^{-(1-8\varepsilon|w|^2)u^2}$. The integral is holomorphic and even in $w$; Gaussian moments identify it with the series at $\tau=w^2$. Arbitrarily small $\varepsilon$ also shows that heat preserves minimal type. The absolute sum of composition terms of total order $m$ is bounded by $|f^{(2m)}(z)|(|\sigma|+|\tau|)^m/m!$. Reordering is therefore valid and gives $T_\sigma T_\tau=T_{\sigma+\tau}$, $T_{-\tau}T_\tau f=f$ and commutation with $D^2$. This proves inverse heat within this minimal-type entire class, without asserting backward solvability for arbitrary heat data.
+
+Put $G=G_{t_0}$ and $W=G'''G-G'G''$. Real odd symmetry gives $G(iy)=ia_0,G'(iy)=b_0,G''(iy)=ic_0,G'''(iy)=d_0$ with all four quantities real. The actual heat equation gives $W(iy)=i(a_0d_0-b_0c_0)$ and $\partial_tJ_q=(a_0d_0-b_0c_0)/a_0^2$: with nonzero denominator, stationarity is equivalent to $W(iy)=0$. The entire-function identity theorem gives $W\equiv0$, even if the denominator vanishes at the accumulation point. Heat injectivity ensures $G\not\equiv0$. On a zero-free disk, $(G''/G)'=0$; the entire identity theorem then gives $G''=\lambda_0G$ globally. Applying the proved $T_{-t_0}$ yields $g''=\lambda_0g$. Normalization gives $g'(0)=1,g'''(0)=-6\sum_jq_j=-3$, so $\lambda_0=-3$. The analytic ODE with these initial values uniquely gives sine; the preceding nonzero product tail and sine product identify all zeros and multiplicities. Conversely $T_tg=e^{-3t}g$. Parity is essential: vanishing of the imaginary part of a general complex reading would not force the entire $W$ to vanish.
+
+Finite sources also admit a height count. With $N$ positive weights, degree $d=2N+1$ and leading coefficient $a_d\ne0$, any fixed heat time preserves degree and leading term. The coefficient of $z^{2d-3}$ in $W$ is therefore $-2d(d-1)a_d^2\ne0$. Oddness and direct differentiation give $W(0)=W'(0)=0$, so $W/z^3$ is a polynomial in $z^2$ of degree $d-3$. At fixed time there are at most $d-3=2N-2$ positive stationary heights, counting multiplicity and excluding denominator zeros. No attainment claim is made. This also directly excludes height accumulation for finite sources.
+
+Exact identification supplies no uniform noise gap across all finite sources. Fix the sine reference $g(z)=\sin(\sqrt3z)/\sqrt3$ below. Put $H_N^{(2)}=\sum_{j=1}^Nj^{-2}$, $q_j^{(N)}=1/(2H_N^{(2)}j^2)$, $g_N(z)=z\prod_{j=1}^N(1-q_j^{(N)}z^2)$ and $\delta_N=1-6H_N^{(2)}/\pi^2$. Each finite list is fixed, positive and distinct, with exact sum $1/2$; the origin and remote roots are all real and simple. Pad only the sequence by zeros when comparing with sine weights $a_j=3/(\pi^2j^2)$, without adding roots. The head scaling adds precisely the omitted tail mass, so $\sum_j|q_j^{(N)}-a_j|=\delta_N\le6/(\pi^2N)$. Differentiate the product along the convex combination of the two lists. The sum of absolute terms is at most $|z|^2\delta_Ne^{|z|^2/2}$; summability passes this bound to the infinite-product limit. Thus
+
+$$
+|g_N(z)-g(z)|\le\delta_N|z|^3e^{|z|^2/2}.
+$$
+
+Fix an observation compact set with $0<a\le y\le b<\infty$, $|z|\le R$ and $0\le t\le T<1/4$. Set $\lambda=1-4T$, $A=R+1$, $B=2\sqrt T$ and $m=e^{-3T}\sinh(\sqrt3a)/\sqrt3>0$. In the original Gaussian integral use $|z+2\sqrt t\,u|^2/2\le|z|^2+4Tu^2$, expand the cubic and evaluate four Gaussian absolute moments. Cauchy radius one then gives, uniformly for $0\le k\le3$,
+
+$$
+\begin{aligned}
+C&=e^{A^2}\left[\frac{A^3}{\sqrt\lambda}+\frac{3A^2B}{\sqrt\pi\lambda}\right.\\
+&\qquad\left.+\frac{3AB^2}{2\lambda^{3/2}}+\frac{B^3}{\sqrt\pi\lambda^2}\right],\\
+|(T_tg_N-T_tg)^{(k)}(z)|&\le k!C\delta_N,\qquad |T_tg(z)|\ge m.
+\end{aligned}
+$$
+
+Write $E=T_tg_N-T_tg$ and $H=T_tg$. If $\delta_N\le m/(2C)$, the finite-source denominator is at least $m/2$. Expand $W_{H+E}$ using $W_H=0$. Its four linear error terms sum to at most $Ce^{\sqrt3R}(5+3\sqrt3)\delta_N$, and its two quadratic terms to at most $8C^2\delta_N^2$, using $|H^{(k)}|\le3^{(k-1)/2}e^{\sqrt3R}$. The same denominator bound controls the logarithmic-derivative difference. Thus for any tolerance $\eta>0$, these sufficient, nonoptimal explicit constants and integer choice make both the reading error and heat-time slope at most $\eta$ throughout the window:
+
+$$
+\begin{aligned}
+K&=\frac4{m^2}\left[Ce^{\sqrt3R}(5+3\sqrt3)+8C^2\right],\\
+L&=2C\left[\frac1m+\frac{e^{\sqrt3R}}{m^2}\right],\\
+|\partial_tJ_{q^{(N)}}|&\le K\delta_N,\qquad |J_{q^{(N)}}-J_{\rm sine}|\le L\delta_N,\\
+N&\ge\max\left\{\frac{12C}{\pi^2m},\frac{6\max(K,L)}{\pi^2\eta}\right\}.
+\end{aligned}
+$$
+
+This controls the complete compact window, not just finitely many samples. Every approximating source still obeys the exact stationary-height count. The source is chosen after the window and $\eta$; one choice works at every point of that window. This does not say that two specified fixed sources have zero distance or that exact finite readings must be ambiguous. For a physical interpretation take $0<a<b<1/2$, $|x|\le\beta y$, $9/10\le\beta\le11/10$ and $0<T<a^2/[8192(2+a^2)^2]$, for example $a=1/8,b=1/4,T=10^{-7}$. Put $c(y)=y^2$ and $h=t/y^2$. The physical remote roots are fixed at $\pm1/\sqrt{q_j}$, with $C_0=1$, and $T_hP_{c,q}(w)=(T_tg)(yw)/y$, $M_q(c,h)=yJ_q(t,y)$ and $\partial_hM_q=y^3\partial_tJ_q$, the last two within the centered-peak regime. Since $y^2/(2+y^2)^2$ is increasing here, every height respects the original heat-time budget and all initial budgets below. At fixed $t_0$ the normalized clock varies as $t_0/y^2$. This does not resolve the preceding fixed-clock resonance converse, or permit positive fixed $t_0$ as $y\to0$ within that budget.
+
+Finally the noise boundary also applies to actual optimized peaks. On this rectangle sine has just one maximum, at $x=0$, since $(11/10)b<\pi/\sqrt3$. Its central curvature is uniformly strictly negative, with a uniform positive height gap outside a narrow central strip. The derivative bounds through order three and denominator bound give spatial $C^2$ convergence of the finite readings. Thus all sufficiently large $N$ preserve that gap and negative curvature; real odd symmetry puts their unique peak exactly at zero, uniformly in $y,t,\beta$. No explicit numerical $N$ is claimed for this curvature cutoff; the displayed integer certificate directly controls the raw reading and its temporal slope. Rigidity for optimized peaks of a general source retains the centered-peak condition. These auxiliary-source results prove neither actual $\Xi$ zero simplicity nor a new arithmetic RH route.
+
 **The original physical budgets survive.** Both finite source pairs and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
 
 $$
