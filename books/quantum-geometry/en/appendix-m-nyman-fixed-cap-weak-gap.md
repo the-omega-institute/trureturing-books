@@ -208,4 +208,24 @@ $$
 The saturated value law gives $Ak^2+b/k^3$ as the limiting scaled sample energy. A positive quadratic term and the inverse-cube term keep the scaled half-gap in a bounded interval away from zero. The radial square controls the error about the free center. After replacing the coefficients by their limits, the scalar optimality gap and the radial square force convergence of the two coordinates. The full proof is checked by the Lean kernel.
 :::
 
-The result covers $W(t)\to+\infty$ and $W(t)$ approaching $k$ from below. When $W(t)\to-\infty$, the below-threshold theorem [@thm-app-m-nyman-subcritical-localization] gives localization on the scale $\ell=(t^5/\delta)^{1/4}$ with $\delta=-tW(t)$. These localization results give qualitative limits. Uniform rates across offsets remain open.
+The result covers $W(t)\to+\infty$ and $W(t)$ approaching $k$ from below. When $W(t)\to-\infty$, the below-threshold theorem [@thm-app-m-nyman-subcritical-localization] gives localization on the scale $\ell=(t^5/\delta)^{1/4}$ with $\delta=-tW(t)$. These limits describe the two regimes at their respective scales.
+
+## Depth Localization Along Arbitrary Cap Paths
+
+Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
+
+::: {.theorem #thm-app-m-nyman-all-path-localization title="Hessian sample depths along arbitrary cap paths" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathSampleLocalization.all_path_near_minimizers_localize"}
+Suppose $t\downarrow0$ and $c(t)\to\rho$. Take any eventually feasible path with depths $0<u<v\le1$ and a Euclidean unit direction. Write $H(t)$ for its normalized directional Hessian and $Q(t)$ for the capped infimum. If $(H(t)-Q(t))/(t^2P_{\mathrm{gap}}(W(t)))\to0$, then
+$$
+\frac{v-u}{2t z(W(t))}\longrightarrow1,
+\qquad
+\frac{1-(u+v)/2-t\max(W(t),z(W(t)))}{t z(W(t))}
+\longrightarrow0.
+$$
+:::
+
+::: proof
+Along a subsequence with convergent offset in the extended real line, extend the cap and sample away from the chosen times by a cap in the same regime and feasible approximate minimizers. At a finite offset, the scalar optimizer is positive and continuous. When the offset tends to positive infinity, the optimizer is eventually constant. For $w<0$ the stationary equation gives $(-w)z(w)^4=3b/(2D)-(A+D)z(w)^5/D$. It follows that $(-w)^{1/4}z(w)\to(3b/(2D))^{1/4}$ as $w\to-\infty$. Thus $t z(W(t))$ is asymptotic to the subcritical length multiplied by $(3b/(2D))^{1/4}$. The three regime-specific localization results give the same relative limits. The full proof is checked by the Lean kernel.
+:::
+
+The limits apply to the oscillating cap in the relative value law and to paths that repeatedly revisit a finite offset. An explicit uniform bound on the sample errors in terms of the cap and Hessian excess remains open.

@@ -246,3 +246,87 @@ $$
 The formula uses the full native tangent constant $\kappa(\rho)$. The corresponding commuting-endpoint model uses $\kappa_{\mathrm{comm}}(\rho)$. Both laws allow adaptive comparison settings and use a common recipe sampled freshly in each shot.
 
 A fixed nonzero $|\Delta|$ gives order $\ell^5/D^3$. To attain it, take any regular branch over fixed-length log-lag intervals tending to infinity. The count $n_*(\ell)=N_0(T_*(\ell))$ increases with derivative of order $e^\ell\ell^2$. Its image on an interval $[\ell_0,\ell_0+c]$ has length of order $e^{\ell_0}\ell_0^2$. Every zero count jump there is $O(\ell_0/\log\ell_0)$, by the left and right RH argument bounds, so there are attained counts $k=N_+(\gamma)$ in the middle half of the image. Fix $c_0'>0$. Invert the predictor count to set $n_*(\ell)=k+\operatorname{sgn}(h_*)c_0'$ and take the actual cutoff $T=\gamma$. The two smoothed counts differ by $O(\ell/\log\ell)$, and both heights have order $e^\ell\ell$. The derivative $N_0'$ between them has order $\ell$, so the cutoff lies in the required bracket for a sufficiently large fixed constant. This gives $\Delta=-\operatorname{sgn}(h_*)c_0'$ with all multiplicities included. On the balanced orthogonal routes at the calibrated shutter, $D$ is of order the cube of the common total length, so the corresponding order in physical length $L$ is $L^{-9}\log^5(1/L)$. [Calibrated prefix-clock lag](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+## A strict gap between the full and commuting models {#ou-native-bypass-full-noise-strict}
+
+In the full native model, $\kappa(\rho)<\kappa_{\rm comm}(\rho)$ for every $\rho>0$. To prove this, normalize a putative optimal dual coefficient system to take value one on the stationary sixth mode. Equality against the two-multiset displacement forces the coefficient sign on each positive row to be the sign of $\beta_j$, with row total $\beta_j$. Equal-count coefficients are nonnegative and sum to $L$. Let $m_{HJ}$ be the absolute coefficient of histories $H,J$, oriented by decreasing length. Put $a=|H\setminus J|$, $b=|J\setminus H|$ and $j=a-b$. The only supported $(a,b)$ are $(1,0),(2,0),(3,0),(4,0),(5,0),(6,0),(4,1),(5,1),(2,2),(3,3)$, as these are the coordinates attaining the weighted maximum of the displacement.
+
+The functional must vanish on every placement of $(1,1,1,1,7,7)$ and $(4,5,5,5,5,5)$ because both have positive weight in the witness. It also vanishes on every placement of $(5,5,5,5,11,11)$. In the latter two-exception mixture, the average score agrees with that of $(1,1,1,1,7,7)$. The even cosines agree, and the two odd rows where they differ have equal mass and the same parity law on a singleton and its complement. For each exceptional pair $P$, subtract the two zero equations for bases one and five. This shows that the sum over $P$ of the difference between row-one singleton mass and row-five missing-singleton mass is zero. Hence their difference $d_i$ vanishes at each slot $i$.
+
+Adding the same equations shows that $\sum_{|e\cap P|=1}x_e=0$, where $x_e$ is row-two mass with exclusive pair $e$, minus nested row-four mass with missing pair $e$, minus twice the equal-count $2+2$ mass with missing pair $e$. Indeed, the phase sign is $(-1)^{|P\cap(H\mathbin{\triangle}J)|}$, and a complementary pair has the same parity. The equations force $x_e=0$. If $s_i=\sum_{e\ni i}x_e$, the equation at $\{i,j\}$ reads $s_i+s_j-2x_{\{i,j\}}=0$. Summing at each vertex and then over all vertices gives $\sum_i s_i=0$, $s_i=0$ and $x_e=0$.
+
+Consider the ordered tuple $(A,B,B,B,B,B)$ of native endpoints. In coordinates $(1,i,j,k)$ their twice-matrices are
+$$
+2A=\begin{pmatrix}0&0&0&-2\\0&-2&0&0\\-2&0&0&0\\0&0&-2&0\end{pmatrix},
+\qquad
+2B=\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\-1&1&1&-1\\1&1&-1&-1\end{pmatrix}.
+$$
+The doubled left and right unit factors are $((-1,-1,-1,1),(1,1,-1,1))$ for $A$ and $((0,0,-2,0),(1,-1,-1,1))$ for $B$. On the carrier direction $x=(3,-5,3,-1)$ let $E_{HJ}$ be the dark operator, using full chronological products including shared slots. Write $t=\sqrt3$ and $\sigma_j=\operatorname{sgn}(\beta_j)$ for $j>0$, with $\sigma_0=1$.
+
+Form a linear combination of the coefficient equations. Use row multipliers $(192-8t,-56+8t,104-8t,-152+16t,0,-256+48t)$ and equal-count multiplier $-32+16t$. Multiply the first slot identity $d_1=0$ by $-16t$ and the other slot identities by $-24$. Multiply the five identities $x_{\{1,i\}}=0$ by $-16+8t$ and the zero score on the placement $(4,5,5,5,5,5)$ by $128+32t$. Let $Q_{HJ}$ be the coefficient of $m_{HJ}$ in this linear combination. The nonzero cases of $4(Q_{HJ}-8\sigma_jx^\top E_{HJ}x)$ are as follows. The columns describe whether slot one is absent, shared, or exclusive to $H$ or $J$.
+
+| $(a,b)$ | Absent or shared | Exclusive to $H$ | Exclusive to $J$ |
+| --- | --- | --- | --- |
+| $(1,0)$ | $-224+160t$ | $0$ | |
+| $(3,0)$ | $-32+32t$ | $0$ | |
+| $(4,0)$ | $128-64t$ | $256-128t$ | |
+| $(4,1)$ | $-32+32t$ | $0$ | $-64+64t$ |
+| $(5,1)$ | | $256-128t$ | $0$ |
+
+All other supported entries are zero. These identities follow by multiplying the two matrices in chronological order for the 921 supported pairs. Every residual is nonnegative. Summing the inequalities against $m_{HJ}$ gives
+$$
+8x^\top\Big(\sum_{H,J}\sigma_j m_{HJ}E_{HJ}\Big)x
+\le -\frac{152}{9}+8\sqrt3<0 .
+$$
+This violates positivity on the normalized state $xx^\top/44$. The weighted dual maximum is attained, so equality with the commuting bound is impossible at any positive noise ratio. The leading shot budget is strictly larger for the full model.
+
+## Exact lag tuning at an attained zero count {#ou-native-bypass-exact-lag-tuning}
+
+Fix the inclusive cutoff height $T$ and vary the log lag $\ell=\log(1/D)$. Write $U=Z_T w_6^T$ and $h(x)=H'(x+\pi)$. In the critical window $x=DT=\lambda(\ell+\log\ell+O(1))$, the actual finite sum satisfies
+$$
+\partial_\ell U(T,\ell)=-\frac{D h(x)}{24\pi\lambda}
++O\!\left(\frac{D\log\ell}{\ell}\right).
+$$
+For the proof differentiate the finite sum before comparing it to the smooth count. The derivative kernel for $12U$ is $k_D(t)=-Dt\,h'(Dt)/(t^2+1/4)$. Inclusive Stieltjes integration by parts, using $N_+-N_0=O(1+\log(2+t))$, bounds the error of replacing the count measure by $N_0'(t)dt$ by $O(D^2\ell^2)$. The kernel derivative is $O(D^2/t)$ on $1\le t\le 1/D$ and $O(D^2/t+D/t^2)$ up to $T$. On $t\le1$, use $h'(0)=0$. Stirling and $|h'(Dt)|\lesssim\min(Dt,1)$ allow replacing the density by $\log(t/(2\pi))/(2\pi)$ and the denominator by $t^2$, with integrated error $O(D^2)$. This gives $-D/(2\pi)$ times the integral of $h'(u)[\ell+\log(u/(2\pi))]/u$ from zero to $x$ for $12\partial_\ell U$.
+
+The complete integral to infinity is $1/\lambda$. To verify it, use the sine Mellin integral $\Gamma(s)\sin(\pi s/2)j^{-s}$ and differentiate at $s=0$. The nonlogarithmic terms cancel because $\sum_j j a_j=0$ for $h(u)=1+\sum_j a_j\cos(ju)$. The remaining identity is $\sum_j j a_j\log j=26\log 2-10\log 5$. Integration by parts against $h(u)-1$ bounds the tail by its boundary term $-(h(x)-1)[\ell+\log(x/(2\pi))]/x$ plus $O((\ell+\log x)/x^2)$. The ratio in the boundary term is $1/\lambda+O(\log\ell/\ell)$, proving the derivative.
+
+On a regular branch let $n_*(\ell)=N_0(T_*(\ell))$ and let $k=N_+(\gamma)$ be an attained count in the middle half of its image. Write $\ell_k$ for the solution of $n_*(\ell_k)=k$. Hold $T=\gamma$ fixed. The two lags with predictor counts $k-u$ and $k+u$, for any fixed $u>0$, have opposite exact sixth-weight signs for large $\ell_k$. They lie in the ordinal bracket by the RH pointwise count bound. The derivative above keeps a strict sign throughout this interval, so there is exactly one zero $\widehat\ell_k$ there. The ordinal remainder and $n_*'(\ell)\asymp e^\ell\ell^2$ imply
+$$
+|\widehat\ell_k-\ell_k|=O\!\left(\frac{e^{-2\ell_k}}{(\log\ell_k)^2}\right).
+$$
+Regular intervals exist around the lags solving $\lambda(\ell+\log\ell+c_0)=(2m+1)\pi$. At $x=(2m+1)\pi$ the sine correction vanishes and $h=12$. The critical-window expansion brackets a root in a fixed phase neighborhood for all log lags in a short fixed interval about each such value. The smooth predictor is monotone there. This construction uses cumulative counts, so zero multiplicities are included.
+
+Put $\Delta_\ell=\ell-\widehat\ell_k$ and $\widehat h=h(e^{-\widehat\ell_k}\gamma)$. On the obstructed side within the tuning interval, the derivative gives $-w_6^\gamma\sim D|\widehat h\Delta_\ell|/(24\pi Z\lambda)$, uniformly for arbitrarily small nonzero $\Delta_\ell$. With comparable flip noise and the same conventions for $a,\rho,\kappa(\rho)$, the shot budget is therefore
+$$
+n_\alpha\sim
+\frac{288\pi^2 Z\lambda^2[\Phi^{-1}(1-\alpha)]^2\ell}
+     {a^2\kappa(\rho)^2\widehat h^2D\,\Delta_\ell^2}.
+$$
+This formula also applies inside the exceptional band of the ordinal rounding rule.
+
+For the balanced orthogonal routes, let $L$ be the common total length and $D(L)=d_0L^3+O(L^4)$ at the calibrated post-join shutter, with $d_0>0$. The matching construction and the two post-join prefixes vary smoothly in $L$. The signed gap has a smooth cubic expansion and fixed nonzero sign for small positive $L$, so $d\log(1/D)/dL=-3/L+O(1)$. At tuned length $\widehat L$ the exact endpoint, transport and terminal-clock equalities all hold. If $\Delta_L=L-\widehat L$ stays in the preceding tuning interval, the budget becomes
+$$
+n_\alpha\sim
+\frac{96\pi^2 Z\lambda^2[\Phi^{-1}(1-\alpha)]^2\log(1/\widehat L)}
+     {a^2\kappa(\rho)^2\widehat h^2 d_0\widehat L\,\Delta_L^2}.
+$$
+The actual tuned length differs from the length predicted by $n_*(\ell)=k$ by $O(\widehat L^7/(\log\log(1/\widehat L))^2)$. The shot model uses the calibrated coherent comparison with a fresh common signed mark on the two arms. [Calibrated post-join shutter](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+## An explicit gap at every positive noise ratio {#ou-native-bypass-uniform-noise-gap}
+
+For every $\rho>0$ the full native test satisfies
+$$
+\frac{1}{\kappa(\rho)}\ge B_\rho+(L+1/25000)\sqrt\rho .
+$$
+The fixed-confidence shot budget is therefore greater than the commuting budget by a factor of at least $[1+\sqrt\rho/(25000(B_\rho+L\sqrt\rho))]^2$ in the limit. Here $L=(17+10\sqrt3)/18$ is the synchronization mass from the commuting proof.
+
+Normalize a valid full dual $c$ to have value one at the sixth mode and weighted norm $C$. Its signed totals in the six positive-count rows are $\beta_j$. Replacing negative equal-count coefficients by absolute values preserves the norm and adds positive operators. Put $C_{\rm comm}=B_\rho+L\sqrt\rho$ and $\delta=(C-C_{\rm comm})/\sqrt\rho$. On the known commuting-optimal displacement $x$, the positive-count coordinates of $C_{\rm comm}x$ have row sign and signed magnitudes $\sqrt{\rho+j}-\sqrt\rho\,s_i$, with $s_i$ the row slack of the two-multiset witness $y$. The equal-count coordinates are $\sqrt\rho\,y_i$. The value of $c$ at $x$ is $1+\sqrt\rho\,c(y)/C_{\rm comm}$. Thus $0\le c(y)\le\delta$, and the loss in the weighted norm inequality is at most $\delta\sqrt\rho$.
+
+Every wrong-sign positive-count coefficient loses at least $\sqrt\rho$ times its absolute mass because $s_i\le\sqrt3/3<1$. Every correctly signed coefficient outside the equality support loses at least $\sqrt\rho/7$ times its absolute mass. Indeed the smallest positive witness slack is $\sqrt3/12>1/7$. Delete both kinds of coefficients, obtaining a functional $c'$ on the 921 supported coordinates and omitting mass $w\le7\delta$. If $M$ is the original equal-count mass, $c(y)\le M-L+w$ since the wrong-sign contributions are at most $w$. Thus the surviving equal-count mass is at least $L-2w$.
+
+For a two-element set $P$, let $A_P,A'_P$ be the phase profiles with exponent six above bases one and five on the slots of $P$, respectively. Let $B_i$ be the profile with exponent four at $i$ and five elsewhere. Nonnegativity on the two mixtures in $y$ gives $c(A_P)\le24\delta$ and $c(B_i)\le\delta$. The average values on the two base mixtures differ by at most $2w$. Their nested odd-row shifts cancel against the signed row totals, and only the omitted positions on row one can spoil that cancellation. Hence $c(A'_P)\le234\delta$. After deletion the three bounds in absolute value are $31\delta,241\delta,8\delta$ respectively.
+
+In the two pointwise parity equations, the constant term changes by at most $w$ from its value zero at exact row totals. Taking their difference bounds each two-slot sum of slot residuals by $164\delta$, hence each individual residual by $246\delta$. Taking their sum bounds each sum of pair residuals crossing $P$ by $290\delta$. If $e_{ij}$ is a pair residual and $d_i=\sum_{j\ne i}e_{ij}$, the crossing sum is $d_i+d_j-2e_{ij}$. Summing these equations at each slot and then over the six slots gives $|e_{ij}|<1420\delta$. The positive row mass errors have total absolute value at most $w$.
+
+Apply the exact coordinate table for the single native tuple to $c'$. Its bound at equality is $-152/9+8\sqrt3<-3$ in the coordinate normalization $8x_0^\top E_i x_0$, where $\|x_0\|^2=44$. The positive-row, slot, pair and phase multipliers give errors bounded respectively by $256w$, $148(246\delta)$, $15(1420\delta)$ and $184(8\delta)$. The equal-count multiplier lies between $-5$ and zero, so the loss of equal-count mass costs at most $10w$. Restoring the omitted coefficients costs at most $352w$. Positivity on the tuple then requires $0<-3+63506\delta$, so $\delta>1/25000$. Minimizing $C$ gives the reciprocal bound.

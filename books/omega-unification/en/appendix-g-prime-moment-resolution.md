@@ -507,6 +507,49 @@ For the lower bound choose the same independent uniform offset on $[-b,b]$ in bo
 
 Averaging the two bounds gives per-call divergence at most $C y_1^2\delta^2 b^2 U\log U$. Below height $U$ the Poisson-weighted expectation of $t^2$ is at most $C b^2 N(U)\ll b^2 U\log U$. If the law extends above $U=(2b)^{-1}$, partial summation gives tail mass $O(\log U/U)$, of the same order. The adaptive transcript chain rule bounds divergence after $N$ calls by $N$ times the per-call bound. Jensen's inequality gives affinity at least $e^{-D/2}$ for transcript divergence $D$. The variation bound by affinity gives maximal testing error at least $e^{-D}/4$, proving the lower call order.
 
+##### Growing groups and one ordinate bit {#ou-zeta-signed-window-growing-groups}
+
+*Hand derivation.* Fix $A>0$. The sharp call order also holds for $\delta\ge b^{(\log U)^A/4}$ at sufficiently large $U$. In addition to the signs $q,Z$, the controller needs only one ordinate bit per call with fresh shared randomness.
+
+Let $n$ be the largest even integer at most $(\log U)^A$. Take cells of radius $r=C/\log\log U$ centered at $hk+\theta_\ell$, with shifts $\theta_\ell$ spaced by $3r$ in $[-h/16,h/16]$. Keep complete cells in $[U/2,U]$. The $K\asymp_M1/r$ shifts give pairwise disjoint cells. The zero count in each cell is $(r/\pi)\log U+O(r)+O(\log U/\log\log U)$ by the fixed RH bound on $S(t)$ at its endpoints. Taking fixed $C$ sufficiently large, the Poisson probability of each cell is comparable to $(\log U)/(K U^2)$. In each shift use every consecutive $n$-cell block with odd starting index. This gives $G\asymp_M KU$ blocks, since $n=o(U)$. The inequality $r+|\theta_\ell|\le h/8$ ensures $F(2M+\beta)/L\ge1/2$ as before.
+
+At the exact centers $\nu_j=a+h(j-1)$, with $a\asymp U$ and $P=\prod_k\nu_k^2$, the absolute interpolation coefficient is
+
+$$
+\frac{P}{\nu_j^2 h^{n-1}(j-1)!(n-j)!\prod_{k\ne j}(\nu_k+\nu_j)}.
+$$
+
+Replacing $\nu_j^2$ by $a^2$ and each sum by $2a$ changes its logarithm by $O_M(n^2/U)$, leaving a common factor times $\binom{n-1}{j-1}$. A displacement of at most $r$ in each node changes the logarithms of numerator and sum factors by $O(nr/U)$ in total. The difference factors contribute $O_M(r\log n)$ by summing $r/(h|k-j|)$ over $k\ne j$. All errors are bounded uniformly for $n\le(\log U)^A$. Dividing by $L$ gives $|\ell_j(0)|/L\le C_{M,A}2^{1-n}\binom{n-1}{j-1}$. The direct-term calculation above gives
+
+$$
+0\le F(\beta)/L\le b^{n-1}(bU)^{n+1}\frac{(8h(n+1))^{n-1}}{(2n)!}\le (C_Mb)^{n-1}\le\delta/16.
+$$
+
+For the last two inequalities use $(2n)!\ge(2n/e)^{2n}$, $bU\le1/2$, $n-1\ge(\log U)^A/2$ and $\log(1/(C_M b))\ge3\log(1/b)/4$ for large $U$.
+
+Average the normalized scores over all blocks and node choices. At an observed cell sum the contributions from its containing blocks, averaging their coefficients over the other nodes. Each possible position $j$ occurs at most once for that cell. The binomial bound therefore gives a constant bound on the sum of absolute normalized coefficients. Division by $G$ and the cell probability gives a one-call correction bounded by $C_{M,A}/(b y_1\log U)$ and supported on cells of total probability $O(\log U/U)$. The mean separation survives the average and the variance is again $O(1/(b^2y_1^2U\log U))$. The block argument and uniform-offset information bound give both call bounds.
+
+Write the deterministic pooled score as $c-Z[f_0(\gamma)+qf_1(\gamma)]$, with $\gamma=|\Gamma|$ and $D\ll1/(b y_1\log U)$ bounding both coefficient functions. After the offset is chosen draw independent shared fair coins $J\in\{0,1\}$ and $R\in\{-1,1\}$. On the cells report a bit $B_{\rm bit}$ equal to one with probability $1/2+R f_J(\gamma)/(2D)$, and report zero off the cells. The conditional expectation of $4DRB_{\rm bit}Zq^J$ given $\gamma,q,Z$ is $Z[f_0(\gamma)+qf_1(\gamma)]$. Averaging also over the ordinate, the second moment given the past is at most $16D^2$ times the band probability. Thus the encoded score attains the upper order and the full-ordinate lower bound still applies.
+
+##### Estimating an unknown scalar {#ou-zeta-signed-window-unknown-scalar}
+
+*Hand derivation.* In the same scalar model let $y\in[-1,1]$ be unknown. For sufficiently large $U$, $b^{(\log U)^A/4}\le\varepsilon\le1/8$ and $0<\alpha\le1/8$, the sharp deterministic budget to estimate $y$ to absolute error $\varepsilon$ with failure probability at most $\alpha$ has order
+
+$$
+\frac{\log(1/\alpha)}{\varepsilon^2b^2U\log U}.
+$$
+
+Use the growing groups with target gap $\varepsilon$ and setting $s=M$. Write the score designed for reference $v>0$ as $c-A_0-B_0/v$, with $A_0=Zg_0(\gamma)$, $B_0=qZg_1(\gamma)$, $g_0=f_0$ and $g_1=v f_1$. The coefficients depend only on the band and sampling parameters. Both are bounded by $D_0\ll1/(b\log U)$. Let $r_0,\rho$ be the direct and reflected normalized means given the past, so $0\le r_0\le\varepsilon/16$ and $1/2\le\rho\le1$, using $|F|\le L$. The cosine identities in the endpoint score give
+
+$$
+a=\mathbb E[c-A_0\mid\mathrm{past}]=(r_0+\rho)/2,\qquad
+\mathbb E[B_0\mid\mathrm{past}]=y(a-r_0).
+$$
+
+Use the same encoding with $g_J,D_0$. The estimators $4D_0 R B_{\rm bit}Z\mathbf 1_{\{J=0\}}$ and $4D_0 R B_{\rm bit}qZ\mathbf 1_{\{J=1\}}$ have the respective conditional means of $A_0,B_0$. Each has conditional variance $O(1/(b^2U\log U))$. Within a block average $c$ minus the first estimator and average the second estimator. Conditional Chebyshev and a union bound put both averages within $\varepsilon/16$ of their predictable averages with conditional probability at least $3/4$ in blocks of $\lceil C_{M,A}/(\varepsilon^2b^2U\log U)\rceil$ calls. On that event the first average is at least $1/4-\varepsilon/16>1/8$. Subtracting $y$ times it from the second observed average has absolute value at most $3\varepsilon/16$. The ratio is within $\varepsilon$ of $y$. Clip it to $[-1,1]$, use zero when the denominator is at most $1/8$, and take a median over $O(\log(1/\alpha))$ blocks using the previous bound on conditional block errors.
+
+For the lower bound use $y_0=1/2$ and $y_1=1/2+3\varepsilon$, which have disjoint $\varepsilon$-success intervals. The uniform-offset information bound uses only their absolute gap. It gives divergence $O(\varepsilon^2b^2U\log U)$ per call with full ordinate access and adaptive settings. The same two-point argument proves the lower order.
+
 ##### Recovery from the full spectrum {#ou-zeta-signed-window-full-spectrum-recovery}
 
 For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.

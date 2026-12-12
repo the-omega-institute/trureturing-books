@@ -208,4 +208,24 @@ $$
 饱和值公式给出缩放样本能量的极限 $Ak^2+b/k^3$。局部下界中的正二次项与逆立方项把缩放半间距限制在远离零的有界区间，径向平方项控制相对自由中心的误差。以极限替换系数后，标量最优值差和径向平方分别迫使两个坐标收敛。完整证明由 Lean 内核检查。
 :::
 
-该结论涵盖 $W(t)\to+\infty$，也涵盖 $W(t)$ 从下方趋于 $k$。当 $W(t)\to-\infty$ 时，阈值下方的定理 [@thm-app-m-nyman-subcritical-localization] 给出尺度 $\ell=(t^5/\delta)^{1/4}$ 上的定位，其中 $\delta=-tW(t)$。这些定位结果给出定性极限。跨偏移区间的统一速率仍待研究。
+该结论涵盖 $W(t)\to+\infty$，也涵盖 $W(t)$ 从下方趋于 $k$。当 $W(t)\to-\infty$ 时，阈值下方的定理 [@thm-app-m-nyman-subcritical-localization] 给出尺度 $\ell=(t^5/\delta)^{1/4}$ 上的定位，其中 $\delta=-tW(t)$。两条定理分别在各自区间的尺度上给出定位。
+
+## 任意上限路径下的深度定位
+
+沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
+
+::: {.theorem #thm-app-m-nyman-all-path-localization title="任意上限路径下的 Hessian 样本深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathSampleLocalization.all_path_near_minimizers_localize"}
+设 $t\downarrow0$ 且 $c(t)\to\rho$。取任意最终可行的样本路径，其深度满足 $0<u<v\le1$，方向为欧氏单位向量。令 $H(t)$ 为该样本的归一化方向 Hessian，$Q(t)$ 为同一上限下的下确界。若 $(H(t)-Q(t))/(t^2P_{\mathrm{gap}}(W(t)))\to0$，则
+$$
+\frac{v-u}{2t z(W(t))}\longrightarrow1,
+\qquad
+\frac{1-(u+v)/2-t\max(W(t),z(W(t)))}{t z(W(t))}
+\longrightarrow0.
+$$
+:::
+
+::: proof
+取一条偏移在扩充实数中收敛的子列。在所选时刻之外，用同一区间的上限和可行的近极小样本延拓路径。有限偏移处的标量最优点为正且连续。偏移趋正无穷时，最优点最终为常数。当 $w<0$ 时，驻点方程给出 $(-w)z(w)^4=3b/(2D)-(A+D)z(w)^5/D$。因而当 $w\to-\infty$ 时，$(-w)^{1/4}z(w)\to(3b/(2D))^{1/4}$。所以 $t z(W(t))$ 在阈值下方等价于该区间的尺度乘以最优点系数。三个区间的定位定理都给出相同的相对极限。完整证明由 Lean 内核核验。
+:::
+
+这些极限适用于相对值定理中的振荡上限，也适用于反复回到某个有限偏移的路径。用上限与 Hessian 超额显式控制样本误差的统一界仍待证明。

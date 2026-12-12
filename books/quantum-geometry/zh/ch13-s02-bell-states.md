@@ -118,6 +118,28 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+在分数分布的低端，次水平立体是三个正交圆柱的交。它在四个面心接触四面体，半径一超过这个阈值，四个面就会切去正体积。
+
+::: {.theorem #thm-bell-diagonal-chsh-first-clipping title="CHSH 次水平集与贝尔四面体的首次接触" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.cylinderSolid_subset_tetrahedron_iff D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.volumeCDF_eq_uncut_sub_loss D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.volumeCDF_through_contact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.clippingLoss_exact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.clippingLoss_cubic_limit"}
+在贝尔对角四面体 $\mathcal T$ 上取归一化欧氏体积。令 $X=S_{\max}/2$、$G(b)=\Pr(X\le b)$，以及 $b_0=\sqrt2/3$。在非负阈值中，未受物理条件裁剪的次水平集 $C_b=\{\boldsymbol t\in\mathbb R^3:t_i^2+t_j^2\le b^2\ (i<j)\}$ 完全包含在 $\mathcal T$ 内，当且仅当 $0\le b\le b_0$。对非负 $b$，以下未截切三次公式成立，当且仅当 $b\le b_0$。
+$$
+G(b)=3(2-\sqrt2)b^3.
+$$
+用 $D(b)$ 记 $C_b\setminus\mathcal T$ 的体积除以 $8/3$，则对所有 $b\ge0$，$D(b)=3(2-\sqrt2)b^3-G(b)$。设 $c=b/\sqrt2$、$\delta=3c-1$。当 $b_0\le b\le1$ 时，令 $u_b=(1+2\sqrt{5b^2-1})/5$，则
+$$
+D(b)=\frac{\delta^3}{4}+9\int_c^{u_b}\left(\sqrt{b^2-x^2}-\frac{1-x}{2}\right)^2dx.
+$$
+当 $b$ 从右侧趋于 $b_0$ 时，$D(b)/\delta^3\to1$。
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-first-clipping}
+将三个圆柱不等式相加，可以把欧氏半径限制在 $\sqrt{3/2}\,b$ 以内。每个面的线性函数在对应的带符号对角线上达到最大值 $3c$。把立体分成正方体 $[-c,c]^3$ 和恰有一个带符号坐标超过 $c$ 的六块区域。每块的横截面为正方形，未裁剪总体积是 $8(2-\sqrt2)b^3$。半径超过接触阈值后，可取 $1/3<r<c$。以 $(r,r,r)$ 为中心的足够小的开球仍在圆柱交集内，并位于四面体的一个面之外，因此损失体积严格为正。
+
+对 $b\le1$，四个面外的区域互不相交。每个面从正方体切下一个单纯形，并从相邻三块区域切下三角形截面。归一化后，单纯形项贡献 $\delta^3/4$。在 $x=c+h$ 处，积分中平方之前的高度等于 $(\delta-h)/2$ 减去一个非负修正量，后者在接触附近由常数倍的 $h^2$ 控制。在 $0\le h\le\delta$ 上，线性高度的平方给出实际正高度平方的上界。对足够小的正 $\delta$，把线性高度的零点移到 $\delta-16\delta^2$，就得到平方的下界。归一化积分后，三角形部分夹在 $3(\delta-16\delta^2)^3/4$ 与 $3\delta^3/4$ 之间。在 $b=1$ 处，对上尾概率取补便得到同一个累积分布值。
+
+完整证明由 Lean 内核检查。
+:::
+
 沿主对角线 $\mathbf{t} = (-p, -p, -p)$，Werner 族 $\rho_W(p) = (1 - p)\frac{I_4}{4} + p\lvert\Psi^-\rangle\langle\Psi^-\rvert$（R. F. Werner，*Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model*，*Phys. Rev. A* **40**(8)，1989，pp. 4277–4281，[10.1103/PhysRevA.40.4277](https://doi.org/10.1103/PhysRevA.40.4277)；及 Peres 1996，Eqs. (7)–(8)）把这一分层浓缩为一条一维切片。该族的物理区间为 $[-\frac{1}{3}, 1]$，可分区间为 $[-\frac{1}{3}, \frac{1}{3}]$；因 $M(\rho_W(p)) = 2p^2$，CHSH 违背当且仅当 $p > \frac{1}{\sqrt{2}} \approx 0.707107$ 时发生，留下宽为 $\frac{1}{\sqrt{2}} - \frac{1}{3} \approx 0.373773$ 的纠缠—CHSH 局域间隙 $(\frac{1}{3}, \frac{1}{\sqrt{2}}]$。
 
 纯整数不等式 $2 \cdot 7^2 = 98 < 100 = 10^2$ 与 $2 \cdot 5^2 = 50 > 49 = 7^2$ 直接将阈值夹在 $p = \frac{7}{10}$（$M = \frac{49}{50}$，$S_{\max} = \frac{7\sqrt{2}}{5} \approx 1.979899 < 2$，但 $C = \frac{11}{20}$）与 $p = \frac{5}{7}$（$M = \frac{50}{49}$，$S_{\max} = \frac{10\sqrt{2}}{7} \approx 2.020305 > 2$）之间。下表并列连续体积占比（保留六位小数）与分母 $N = 12, 24$ 的有限整数格点普查（边界归入非严格区域）：

@@ -246,6 +246,89 @@ Thus $d\ge r\ell/120-r\ell/240=r\ell/240$ and $d\le 2r\ell/5+r\ell/240\le r\ell/
 
 :::
 
+The preceding deficit bound requires $r\le\ell/960$. When both sides shrink together along the squares $r=s\le1$, the ratio $r/\ell$ stays at $1$. Separating both kernel variables gives a remainder that retains a factor of the shorter width $r$. This lets us compare it with a deficit of order $r(r+s)$. [@lem-ou-cauchy-thin-deficit]
+
+::: {.lemma #lem-ou-cauchy-thin-joint lean="D5/S3/Analytic/Fourier/CauchyCornerThinJoint.cauchy_corner_thin_joint" title="Joint estimates for a Cauchy corner with two short sides"}
+
+Set the regularizer to $a=1$. Let $r,s$ be real with $0<r\le s$ and $\delta=r+s\le1/2$. Write $E_0=\sqrt{r\arctan s}$. On the full-line complex Lebesgue space $L^2(\mathbb R)$, use the zero-extended kernel
+
+$$
+K(u,v)=\mathbf 1_{(0,r)}(u)\,\mathbf 1_{(0,s)}(v)\,\frac{1}{1-i(u+v)}.
+$$
+
+The kernel is square integrable on $\mathbb R^2$ with witness $h_K$. The integral operator $T$ determined by $K$ and $h_K$ is trace class with witness $h_T$. Its full trace norm $n=\|T\|_1$ satisfies all three bounds.
+
+$$
+\begin{aligned}
+\left|\frac{n}{E_0}-\left(1-\frac{r\delta}{6}\right)\right|&\le 2\delta^4,\\
+\left|\frac{n}{E_0}-\left(1-\frac{r\delta}{6}\right)\right|&\le 7r\delta^3,\\
+\left|\frac{n}{\sqrt{rs}}-\left(1-\frac{r^2+rs+s^2}{6}\right)\right|&\le 3\delta^4.
+\end{aligned}
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-joint}
+
+The leading estimate shows that the kernel is square integrable and $T$ is trace class. Under the present hypotheses it also gives $\|T\|_1\le 2E_0$. [@lem-ou-cauchy-thin-leading]
+
+Put $q(x)=(1-ix)^{-1}$, $g(x)=xq(x)^2$, and $\kappa=uvq(u)q(v)$. Comparing $(1-iu)(1-iv)$ with $1-i(u+v)$ gives $(1+\kappa)K=q(u)q(v)$ on the rectangle. Rewrite this as $K=q(u)q(v)-\kappa K$ and apply it once more to the $K$ on the right to get
+
+$$
+K(u,v)=q(u)q(v)-g(u)g(v)+\kappa^2 K(u,v).
+$$
+
+Extend each term by zero off the rectangle. Let $F$ be the operator of rank at most two given by the first two terms. The remainder is $M_{(u q(u))^2}T M_{(v q(v))^2}$, where $M_f$ denotes multiplication by $f$ and each multiplier is zero off its own interval. Since $|q|\le1$, their operator norms are at most $r^2$ and $s^2$, respectively. The trace-norm ideal inequality gives $\|T-F\|_1\le r^2s^2\|T\|_1$. By the reverse triangle inequality, the two trace norms divided by $E_0$ differ by at most $2r^2s^2$.
+
+Orthonormalize $q,g$ on the output side and use the two-row Gram identity from the first relative correction. On a side of length $t$, put $A_t=\arctan t$. The substitution $x=\tan y$ gives squared norms $A_t$ and $B_t=(A_t-\sin A_t\cos A_t)/2$ for $q$ and $g$, and inner product $\langle q,g\rangle=M_t+iB_t$ with $M_t=\sin^2 A_t/2$. The Gram determinant of this pair is $\Delta_t=(A_t^2-\sin^2 A_t)/4$. Write $G$ for the Gram matrix of the two rows. [@lem-ou-cauchy-thin-correction]
+
+$$
+\|F\|_1^2=\operatorname{Tr}G+2\sqrt{\det G}
+=A_r A_s-2M_r M_s+3B_r B_s+2\sqrt{\Delta_r\Delta_s}.
+$$
+
+After division by $E_0^2$, the quadratic terms are $-r^2/3$ from the arctangent factor, $-rs/2$ from the real parts of the cross moments, and $rs/6$ from the determinant term. They sum to $-r\delta/3$. Put $H=1-r\delta/6$. The moment bounds give $3\delta^4/2$ and $6r\delta^3$ as two bounds on the absolute difference between $(\|F\|_1/E_0)^2$ and $H^2$. Dividing by $\|F\|_1/E_0+H\ge23/24$ and adding $2r^2s^2$ gives the first two estimates using $rs\le\delta^2/4$ and $s\le\delta$.
+
+Changing the denominator to $\sqrt{rs}$ multiplies the ratio by $\sqrt{\arctan s/s}$. This factor lies between $0$ and $1$ and differs from $1-s^2/6$ by at most $s^4/5$. The approximation $(1-s^2/6)H$ adds $-s^2/6$ to the quadratic correction and has cross term $r\delta s^2/36$. The total error is thus at most $2\delta^4+s^4/5+r\delta s^2/36\le3\delta^4$. The full proof is checked by the Lean kernel.
+
+:::
+
+::: {.lemma #lem-ou-cauchy-thin-uniform-deficit lean="D5/S3/Analytic/Fourier/CauchyCornerThinJoint.cauchy_corner_thin_uniform_deficit" title="Uniform relative trace-norm deficit for a thin Cauchy corner"}
+
+Set the regularizer to $a=1$. Let $r,\theta,\ell$ be real with $0<r\le1/19200$. For a finite longer side, take $J=(0,s)$ for real $s$ with $r\le s$, and set $\theta=\arctan s$ and $\ell=\min(s,1)$. For a half-line longer side, take $J=(0,\infty)$ and set $\theta=\pi/2$ and $\ell=1$. On the full-line complex Lebesgue space $L^2(\mathbb R)$, use the zero-extended kernel
+
+$$
+K(u,v)=\mathbf 1_{(0,r)}(u)\,\mathbf 1_J(v)\,\frac{1}{1-i(u+v)}.
+$$
+
+The kernel is square integrable on $\mathbb R^2$ with witness $h_K$. The integral operator $T$ determined by $K$ and $h_K$ is trace class with witness $h_T$, and its full trace norm satisfies
+
+$$
+\frac{r\ell}{240}
+\le 1-\frac{\|T\|_1}{\sqrt{r\theta}}
+\le \frac{r\ell}{2}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-uniform-deficit}
+
+For a finite longer side with $s\le1/20$, we have $\delta=r+s\le1/10$. The joint estimate supplies both witnesses. Here $E_0=\sqrt{r\theta}$, and we write $d=1-\|T\|_1/E_0$. The second bound and $7r\delta^3\le r\delta/12$ give
+
+$$
+\frac{r\delta}{12}\le d\le\frac{r\delta}{4}.
+$$
+
+Now $s\le\delta\le2s$ and $\ell=s$, giving $r\ell/240\le d\le r\ell/2$. [@lem-ou-cauchy-thin-joint]
+
+For a finite longer side with $s>1/20$, we have $\ell=\min(s,1)\ge1/20$, so $r\le1/19200\le\ell/960$. For the half-line, $\ell=1$ also gives $r\le\ell/960$. In both cases the earlier deficit estimate under $r\le\ell/960$ supplies both witnesses and the desired interval bound. [@lem-ou-cauchy-thin-deficit]
+
+The full proof is checked by the Lean kernel.
+
+:::
+
+The uniform lemma gives the same upper limit $1/19200$ on the shorter width for every allowed longer side. For a given $\ell$, the separation condition can allow larger $r$, reaching $1/960$ when $\ell=1$. Both new lemmas are stated in the coordinates with $a=1$. The Dilation and Transpose section of the written proof below handles general scales and exchange of the two sides. [@thm-ou-cauchy-unequal-corner]
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
