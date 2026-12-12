@@ -587,3 +587,21 @@ $$
 $$
 
 For fixed $a,c$ the allocation succeeds eventually for $a>-10/3$ and fails for $a<-10/3$. At equality it succeeds precisely for $c\ge2C_0/3$, since at the finer equality the coefficient of $X^2$ is $7C_0/2-25/(6C_0^2)>0$. These boundaries apply to this particular allocation.
+
+## A common algebraic coefficient {#ou-native-slot-universal}
+
+For the full signed native model under the [sharp order hypotheses](#ou-native-sharp-slot-order), there is a real algebraic number $C_*$ independent of the regular branch such that
+$$
+\lim_{D\to0}\frac{p_{\min}}{g^{2/3}}=C_*,
+\qquad 0<C_*\le[15(2-\sqrt2)]^{2/3}.
+$$
+
+Divide the twelve Fourier weights by $w_0$ and put $x=g/w_0$ and $L=\log(1/x)$. The zero weight becomes one and the sixth becomes $-x$. Every other even weight has order $\sqrt x L$ and each odd weight has order $\sqrt x L^2$, since $L\sim2\ell$ and $\sqrt x\asymp D/\ell$.
+
+Allow nonnegative mixtures of arbitrary total mass. The common diagonal equals that mass, so normalization recovers the original problem. The resulting cone is closed by compactness of the convex hull of unit-carrier tables. Increasing any positive weight preserves feasibility by adding the corresponding repeated rotation with independent masks. Increasing $p$ to $p'\le1/2$ also preserves feasibility by adding masks of mean $(1-2p')/(1-2p)$ when $p<1/2$. At $1/2$ uniform masks realize the diagonal table.
+
+Consider a reference family in which the four remaining even weights equal $\sqrt x L$ and the six odd weights equal $\sqrt x L^2$. Test feasibility at $p=t x^{2/3}$ for fixed $t>0$. Before substituting the logarithm, feasibility is semialgebraic in $y=x^{1/6},L,t$ over the real algebraic numbers. Indeed for each of finitely many endpoint tuples use a real positive semidefinite four by four matrix for the weighted carrier covariance. Spectral decomposition realizes any such matrix. Real overlaps impose linear trace equalities with algebraic coefficients and polynomial right sides. Nonnegative principal minors express positivity. Real quantifier elimination removes the matrices.
+
+At fixed $t$ take the smallest power of $y$ with a nonzero coefficient and within that coefficient the highest surviving power of $L$. This determines the eventual sign of each polynomial because $y L^N\to0$ for every fixed $N$. If no term survives the polynomial vanishes. Thus eventual feasibility is a semialgebraic condition on $t$. The reference minimum divided by $x^{2/3}$ has an extended limit, since a trial strictly between distinct lower and upper limits could not have an eventual decision. A positive finite limit is the algebraic lower endpoint of the eventual feasibility set.
+
+Replacing $L$ everywhere by $aL$ for any fixed $a>0$ preserves every leading sign, including at exceptional trial values where coefficients vanish. This scales the four even weights by $a$ and the six odd weights by $a^2$. Choosing sufficiently small and sufficiently large fixed factors brackets the actual weights on each regular branch. By monotonicity both comparison thresholds have the same limit after scaling. The [sharp order](#ou-native-sharp-slot-order) ensures positivity and finiteness, and the [two-slot allocation](#ou-native-slot-tilted) gives the stated upper bound since $x/g\to1$. This argument characterizes the coefficient without computing its value.
