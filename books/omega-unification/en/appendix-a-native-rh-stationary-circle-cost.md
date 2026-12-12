@@ -1,7 +1,10 @@
 # Stationary forward-circle approximation and actual cost
 
 Can allowing a sample to dwell, change speed and wind around the circle reduce the actual length needed to approximate the complete RH correlation?
-On an explicit nonempty short-lag range, it does: the squared logarithmic cost of the constant-speed class becomes logarithmic, with an exact leading coefficient.
+For every fixed $H>0$ the squared logarithmic cost of the constant-speed class becomes logarithmic.
+The [proof for every fixed horizon](appendix-a-native-rh-all-horizon-circle-cost.md#sec-rh-all-horizon-cost)
+combines narrow triangles with residual rotations to achieve error strictly below tolerance on the original closed interval.
+Here we give the full-class lower bound and identify the exact leading coefficient on an explicit nonempty short-lag range.
 The proof first approximates both correlation and actual cost of every finite-mean stationary forward law by finite periodic mixtures.
 It then constructs continuous paths from finite rotating blocks to reach the sharp leading value.
 Periodization and duality hold for every fixed $H>0$; the sharp upper bound retains the local range specified below.
@@ -371,7 +374,7 @@ this duality does not establish a primal minimizer for $0<\delta<E_H$.
 The function $(1-\cos z)/z$ is at most $2/\pi$ for $z\ge\pi$.
 On $(0,\pi)$ its derivative has the sign of $z-\tan(z/2)$.
 The function $\tan(z/2)-z$ decreases to a negative minimum at $\pi/2$, then strictly increases to infinity,
-so its unique positive root is the $\alpha$ above.
+so its unique root in $(0,\pi)$ is the $\alpha$ above.
 The ratio increases before that root and decreases afterward; at the root it equals $\sin\alpha$.
 Consequently
 
@@ -435,7 +438,7 @@ F''(x)=\frac{1/(2x)+r_2(x)}M.
 $$
 
 No unjustified differentiation of an $O(x^2)$ remainder or the spectral series is used.
-The derivative $F'$ is absolutely continuous on compact intervals away from zero,
+The derivative $F'$ is absolutely continuous on compact subintervals of $(0,1/2]$,
 and $F''(x)\ge[1/(2x)-4]/M$.
 Thus $F$ is strictly convex on $(0,1/8)$, with nonnegative second derivative also at $1/8$.
 
@@ -449,14 +452,15 @@ K(x)\ge M-\sqrt x-|c_0|x-2x^2
 $$
 
 This makes the defining set for $H_{\rm grid}$ nonempty and gives $0<h_{\rm safe}\le H_{\rm grid}\le1/8$.
-Curvature makes $K'$ nondecreasing.
-If $h$ belongs to that set, then every $x\le h$ has $K'(x)\le0$ and $K(x)\ge K(h)\ge0$.
+Curvature makes $K'$ nondecreasing in this range.
+If $h$ belongs to that set, then every $0<x\le h$ has $K'(x)\le0$ and $K(x)\ge K(h)\ge0$.
 The set is therefore downward closed.
 Continuity of $K,K'$ at positive endpoints includes its positive supremum,
 so the set is exactly $(0,H_{\rm grid}]$.
 If $H_{\rm grid}<1/8$, at least one equality $K(H_{\rm grid})=0$ or $K'(H_{\rm grid})=0$ holds;
 otherwise continuity would extend it.
-We do not identify $H_{\rm grid}$ as the largest horizon allowing logarithmic cost in the entire path class.
+The endpoint $H_{\rm grid}$ specifies the range used for the local representation below.
+Logarithmic order in the full class holds for every fixed horizon.
 
 Now fix $0<H\le H_{\rm grid}$. Put $A_0=1/(2M)$ and define
 
@@ -819,8 +823,10 @@ $$
 \frac{D V_H(\delta)}{\mathcal L_H(\delta)}\longrightarrow\frac\pi{\kappa_{\rm circ}}.
 $$
 
-For a fixed $H>H_{\rm grid}$, the full-class logarithmic lower bound and existing constant-speed squared logarithmic upper bound remain valid.
-A logarithmic upper bound and optimal coefficient at arbitrary horizons remain unresolved.
+For every fixed $H>H_{\rm grid}$, the lower bound here and the
+[construction for all horizons](appendix-a-native-rh-all-horizon-circle-cost.md#sec-rh-all-horizon-cost)
+give $V_H(\delta)=\Theta_H(D)$. The optimal general-horizon coefficient remains open.
+The exact ratio above is proved only in the local range.
 Each constructed path is defined on the whole real line, while its error guarantee for the complete $F$
 continues to cover only the same specified $[0,H]$.
 Small-positive-tolerance minimizers, uniqueness, a bounded value remainder or second term,
