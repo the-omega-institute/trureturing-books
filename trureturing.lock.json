@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4e8f0eaf9e003f204fa5694a3c2b5fd8af471185",
-  "pinned_at": "2026-12-12T19:16:09Z",
+  "commit": "8e9aaf9c60afecff0af6c95a63afa99573210e8c",
+  "pinned_at": "2026-12-12T20:01:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1596,7 +1596,7 @@
       "module": "D5/S3/Analytic/Fourier/CauchyWindowDeficit",
       "name": "D5.S3.Analytic.Fourier.CauchyWindowDeficit.physical_window_operator_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:7f11301cc17a1c56939f478b2ad7e735dd2b978f0ec397048bbf89003ee8d72c",
+      "statement_id": "sha256:c4bb2a73689eae72bf64981d42545c973f4b50db24c515e9d204155bbe84f8ae",
       "line": 600,
       "signature": "theorem physical_window_operator_deficit {A : ℝ} (hA : 0 < A) (n : ℕ) (hn : 1 ≤ n) : 2 * Real.pi - A * (1 - Real.exp (-(2 * Real.pi / A))) ≤ 2 * Real.pi - A * ‖physicalOperator hA‖ ∧ 2 * Real.pi - A * ‖physicalOperator hA‖ ≤ 8 * Real.pi * n / A + 8 * (1 / 4 : ℝ) ^ n",
       "axioms": [
@@ -1649,7 +1649,7 @@
       "name": "D5.S3.Analytic.Fourier.CauchyWindowSincTrace.shifted_sinc_sq_energy_ge",
       "kind": "theorem",
       "statement_id": "sha256:22b86bb343bf145223413cb5f8421df83ceec3a17fde3e375e3f94adc69f2f37",
-      "line": 61,
+      "line": 62,
       "signature": "theorem shifted_sinc_sq_energy_ge {r R : ℝ} (hr : 0 < r) (hR : 0 < R) : r * Real.exp (-r * R) * (Real.pi - 2 / R) ≤ ∫ s in Ioi (0 : ℝ), r * Real.exp (-r * s) * Real.sinc (s - R) ^ 2",
       "axioms": [
         "Classical.choice",
@@ -28284,6 +28284,71 @@
       "statement_id": "sha256:0f51e3df64516896ed7689199ce726008b06bf3e87f9a375c80d0f16954702a4",
       "line": 196,
       "signature": "theorem carlemanSpectrum_variation (s : Set ℝ) : eVariationOn carlemanSpectrum s ≤ ENNReal.ofReal (1 / 2) ∧ eVariationOn carlemanSpectrum univ = ENNReal.ofReal (∫ x : ℝ, |deriv carlemanSpectrum x|) ∧ (∫ x : ℝ, |deriv carlemanSpectrum x|) = 1 / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.aliasMass_eq_geometric": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.aliasMass_eq_geometric",
+      "kind": "theorem",
+      "statement_id": "sha256:dc06e4b8b7e988309d7004b77d62b27d310e8921e1e99ab67084b09e8758da2b",
+      "line": 32,
+      "signature": "theorem aliasMass_eq_geometric {P b θ : ℝ} (hb : 0 < b) (hθ : θ ∈ Ioc 0 P) : aliasMass P b θ = (P / b) * exp (-θ / b) / (1 - exp (-P / b))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.aliasMass_eq_one_iff": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.aliasMass_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:dc06e4b8b7e988309d7004b77d62b27d310e8921e1e99ab67084b09e8758da2b",
+      "line": 74,
+      "signature": "theorem aliasMass_eq_one_iff {P b θ : ℝ} (hb : 0 < b) (hθ : θ ∈ Ioc 0 P) : aliasMass P b θ = 1 ↔ θ = b * log ((P / b) / (1 - exp (-P / b)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.equalMass_kernel_separation": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.equalMass_kernel_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:dc06e4b8b7e988309d7004b77d62b27d310e8921e1e99ab67084b09e8758da2b",
+      "line": 170,
+      "signature": "theorem equalMass_kernel_separation {b θ : ℝ} (hb : 0 < b) (hmass : 1 ≤ aliasMass (2 * π) b θ) : ‖∫ t : ℝ, (density b t : ℂ) * Complex.exp (Complex.I * t)‖ < ‖((2 * π : ℝ) : ℂ) * (∑' j : ℤ, (density b (θ + 2 * π * j) : ℂ) * Complex.exp (Complex.I * (θ + 2 * π * (j : ℝ) : ℝ)))‖",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.exists_unique_aliasMass_eq_one": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.exists_unique_aliasMass_eq_one",
+      "kind": "theorem",
+      "statement_id": "sha256:dc06e4b8b7e988309d7004b77d62b27d310e8921e1e99ab67084b09e8758da2b",
+      "line": 102,
+      "signature": "theorem exists_unique_aliasMass_eq_one {P b : ℝ} (hP : 0 < P) (hb : 0 < b) : ∃! θ : ℝ, θ ∈ Ioo 0 P ∧ aliasMass P b θ = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.integral_density_exp_I": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.integral_density_exp_I",
+      "kind": "theorem",
+      "statement_id": "sha256:dc06e4b8b7e988309d7004b77d62b27d310e8921e1e99ab67084b09e8758da2b",
+      "line": 140,
+      "signature": "theorem integral_density_exp_I {b : ℝ} (hb : 0 < b) (x : ℝ) : (∫ t : ℝ, (density b t : ℂ) * Complex.exp (Complex.I * x * t)) = (1 - Complex.I * b * x)⁻¹",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

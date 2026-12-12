@@ -384,11 +384,15 @@ $$
 
 此函数连续且严格递减，相位均值为一。开弧上的值严格介于两个端点极限之间，所以左端极限严格大于一，右端极限严格小于一。于是存在唯一的 $\phi_*\in(0,2\pi)$，使 $\operatorname{Tr}S_b(\phi_*)=0$。
 
+Lean 验证了[混叠质量的几何级数公式](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.aliasMass_eq_geometric)、[等迹相位的显式方程](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.aliasMass_eq_one_iff)和[开弧内等迹相位的唯一性](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.exists_unique_aliasMass_eq_one)。
+
 在该相位，$R_b(\phi_*)$ 和 $C_b$ 的核都连续延拓到 $[0,1]^2$。对前者，各混叠核 $e^{i(\phi_*+2\pi j)(u-v)}$ 的模为一，且权重可求和，故核级数一致收敛。对后者，积分给出核 $(1-ib(u-v))^{-1}$。在 $(u,v)=(1,0)$，所有混叠项的相位因子都是 $e^{i\phi_*}$，权重之和为一，故两个核在该点的值分别为
 
 $$
 e^{i\phi_*},\qquad (1-ib)^{-1}.
 $$
+
+Lean 验证了[连续核的变换公式](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.integral_density_exp_I)和[单位滞后处的严格模长不等式](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.equalMass_kernel_separation)。
 
 当 $b>0$ 时，两者模长不同。若两算子相等，则其 Hilbert–Schmidt 核几乎处处相等，由连续性在开方形上处处相等，再取极限也会在闭方形上相等。由此可知 $A_*=S_b(\phi_*)$ 是非零、迹为零的自伴迹类算子，其正部 $(A_*)_+$ 和负部 $(A_*)_-$ 的迹均为正。
 
