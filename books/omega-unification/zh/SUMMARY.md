@@ -201,6 +201,7 @@
       - [短腰面匹配与有理障碍](appendix-a-waist-short-matches.md)
       - [等时路线三次 Bell 读数的误差界](appendix-a-waist-bell-error.md)
       - [两种单直角粗化与标架输运](appendix-a-two-coarsenings-clock-and-frame.md)
+        - [固定基点的前缀几何](appendix-a-fixed-base-prefix-geometry.md)
     - [用素数相位读取同钟回路](appendix-g-matched-clock-prime-readouts.md)
       - [同钟回路五均值读数的有限零点标定](appendix-g-finite-prime-readout-calibration.md)
       - [静态角探测器与素数方向的损失](appendix-g-static-angle-detector-ranks.md)

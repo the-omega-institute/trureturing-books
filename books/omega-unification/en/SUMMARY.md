@@ -201,6 +201,7 @@
       - [Short waist matches and rational obstructions](appendix-a-waist-short-matches.md)
       - [Error bounds for three Bell readings of equal-time routes](appendix-a-waist-bell-error.md)
       - [The two one-corner coarsenings and their transported frames](appendix-a-two-coarsenings-clock-and-frame.md)
+        - [Geometry of the fixed-base prefixes](appendix-a-fixed-base-prefix-geometry.md)
     - [Reading Matched-Clock Returns with Prime Phases](appendix-g-matched-clock-prime-readouts.md)
       - [Finite-Zero Calibration of Five Matched-Clock Reads](appendix-g-finite-prime-readout-calibration.md)
       - [Static Angle Detectors and Prime-Direction Loss](appendix-g-static-angle-detector-ranks.md)
