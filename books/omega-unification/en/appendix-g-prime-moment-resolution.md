@@ -262,3 +262,19 @@ $$
 Also $hU/4<b|\Gamma|\le hU/2\le1/128$. Return $-qZ$ on acceptance. The conditional average over $q$ cancels the intercept and gives $y\sin(|\Gamma|(s+\beta))\sin(b|\Gamma|)$. Consequently the accepted signal and reference have a common contrast bounded below by a fixed positive multiple of $hU$. The acceptance bit is independent of $q$, the input and the offset. Given the preceding accepted records, the next request for an accepted reading has expected raw cost $1/p$. Applying this cost to the stopped reference walk and the preceding block cap gives the factor $(hU)^{-2}/p\asymp(h^2 U\log U)^{-1}$.
 
 For the lower bound, use the whole-window hard pair and fix $\beta=0$. With the full ordinate, the relative entropy per raw call is $O_{f,L}(\epsilon^2r^4\,\mathbb E_H\sin^2(b\Gamma))$, where $\mathbb E_H$ is expectation under the conditioned law. For $H\le1/(64h)$, bound $\sin^2(b\gamma)$ by $b^2\gamma^2$ and sum against the Poisson weights with multiplicity to obtain $O(h^2H\log H)$. For $H>1/(64h)$, divide the full-law bound $O(h\log(1/h))$ by the mass of the conditioning interval to get $O(h^2 U\log U)$. Apply the relative entropy chain rule to the adaptive transcript and test the $3\epsilon$ target gap for the matching lower bound. Data processing transfers the bound to the acceptance bit.
+
+#### Calibration from the same signal state {#ou-zeta-signed-window-adjacent-calibration}
+
+The finite-cutoff budget is also optimal when every call uses the unknown signal state at the selected frequency. Keep the same acceptance bit, timing offset and ordinate law. Use adjacent settings $s_1=c_2-2h$ and $s_2=c_2-h$. Choose the setting index $j$ and shift sign $q$ independently and fairly on each call. At fixed $\Gamma,\beta$, write the conditional mean of $Z$ as $C_j-qD_jy$, where
+$$
+C_j=\cos(\Gamma(s_j+\beta))\cos(\Gamma b),\qquad
+D_j=\sin(\Gamma(s_j+\beta))\sin(\Gamma b).
+$$
+Since $s_2-s_1=2b$, cosine subtraction and sine addition both give
+$$
+C_1-C_2=D_1+D_2
+=2\sin\bigl(\Gamma(s_1+b+\beta)\bigr)\sin(\Gamma b)\cos(\Gamma b).
+$$
+Therefore $Z$ at $s_1$ and $-Z$ at $s_2$ form a sign whose mean after averaging over $j,q$ is $(D_1+D_2)/2$. The sign $-qZ$ has mean $y(D_1+D_2)/2$. Use different fresh calls for these two readings. After accepting, they supply independent calibration and signal signs conditional on the experiment's shared offset. The calibration sign comes from the same unknown state and averaging over $q$ cancels its dependence on $y$.
+
+The acceptance bit depends only on the ordinate. The accepted offset phase for either setting differs from $c_2|\Gamma|$ by at most $5/128$, so both shifted sines at $|\Gamma|$ are at least $11/128$. With $hU/4<b|\Gamma|\le hU/2$, the two sign streams thus have a common positive contrast of order $hU$. The geometric waiting time is independent of the accepted reading and still has mean $1/p$. Apply the stopped reference walk and the same cap on raw calls to obtain the previous budget. The lower bound above covers the larger class of procedures that can also prepare a separate reference. [Budget from two streams with a common contrast](#ou-zeta-signed-window-contrast-cost)
