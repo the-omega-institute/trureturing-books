@@ -330,3 +330,24 @@ For a two-element set $P$, let $A_P,A'_P$ be the phase profiles with exponent si
 In the two pointwise parity equations, the constant term changes by at most $w$ from its value zero at exact row totals. Taking their difference bounds each two-slot sum of slot residuals by $164\delta$, hence each individual residual by $246\delta$. Taking their sum bounds each sum of pair residuals crossing $P$ by $290\delta$. If $e_{ij}$ is a pair residual and $d_i=\sum_{j\ne i}e_{ij}$, the crossing sum is $d_i+d_j-2e_{ij}$. Summing these equations at each slot and then over the six slots gives $|e_{ij}|<1420\delta$. The positive row mass errors have total absolute value at most $w$.
 
 Apply the exact coordinate table for the single native tuple to $c'$. Its bound at equality is $-152/9+8\sqrt3<-3$ in the coordinate normalization $8x_0^\top E_i x_0$, where $\|x_0\|^2=44$. The positive-row, slot, pair and phase multipliers give errors bounded respectively by $256w$, $148(246\delta)$, $15(1420\delta)$ and $184(8\delta)$. The equal-count multiplier lies between $-5$ and zero, so the loss of equal-count mass costs at most $10w$. Restoring the omitted coefficients costs at most $352w$. Positivity on the tuple then requires $0<-3+63506\delta$, so $\delta>1/25000$. Minimizing $C$ gives the reciprocal bound.
+
+## The fixed-budget constant when detector flips dominate {#ou-native-bypass-detector-dominated}
+
+Keep the same six-slot experiment with $p_j/b\to j$, deficit $g=-w_6^T>0$, $g=o(b)$, and the other spectral weights much larger than $g$. Let the known flip probability satisfy $r/b\to\infty$ and $r<1/2$. Write $a=1-2r$, $v_r=r(1-r)$ and $\kappa_\infty=\inf_{k\in K}\|v+k\|_\infty$ for the unweighted distance to the same native tangent cone. This regime includes fixed positive $r$ and sequences approaching $1/2$ from below. The standardized separation $d$ satisfies $d\sim ag\kappa_\infty/\sqrt{v_r}$ since all ideal reported variances are asymptotic to $v_r$. The radial displacement argument at the facet applies with this limiting norm. The existing synchronization inequality gives $\kappa_\infty>0$.
+
+For a prescribed $n$ with $d\sqrt n\to\tau\in(0,\infty)$, separation from the open standardized cube gives score weights of absolute sum one. Screen the reported means within bands of width $\varepsilon r$, with $\varepsilon\to0$ slowly and $ag/(\varepsilon r)\to0$. Bernoulli variances at the band edges are $O(r)$, so a slowly growing multiple of $1/(\varepsilon^2r)$ shots per setting suffices and costs $o(n)$. Among the remaining nearby alternatives all variance ratios tend to one. Allocate the remaining shots in proportion to the absolute score weights. The resulting score has means zero and at least $d$ under the two hypotheses, variance $(1+o(1))/n$, and largest normalized contribution $O(1/\sqrt{nr})=o(1)$. The threshold $d/2$ attains maximum error $\Phi(-\tau/2)+o(1)$.
+
+For the lower bound use a closest native profile. Its standardized shifts $\delta_i$ obey $|\delta_i|\le d$. The one-bit log likelihood ratio has conditional means $\mp\delta_i^2/2+o(d^2)$ under the ideal and alternative laws and variance $\delta_i^2+o(d^2)$ under both. The estimates are uniform because the raw shifts are $O(ag)=o(r)$, and the increments are bounded by $O(ag/r)$. Add conditional Gaussian observations of variance $d^2-\delta_i^2$ with means minus and plus half this variance, and fill any budget left after an early decision. The augmented likelihood has conditional variance sum tending to $\tau^2$. The bit increments tend uniformly to zero and the Gaussian fourth moments sum to $O(nd^4)=o(1)$. The martingale normal limit gives the same equal-prior error $\Phi(-\tau/2)$ as a lower bound on the original maximum error. The required fixed-confidence shot budget is
+$$
+n_\alpha\sim\frac{4[\Phi^{-1}(1-\alpha)]^2\,v_r}{a^2g^2\kappa_\infty^2}.
+$$
+
+The norms $\max_i\sqrt\rho\,|u_i|/\sqrt{\rho+j(i)}$ converge multiplicatively to $\|u\|_\infty$, so $\sqrt\rho\,\kappa(\rho)\to\kappa_\infty$. The commuting constant in this limit is $1/(11/6+L)$, with $L=(17+10\sqrt3)/18$ the commuting synchronization coefficient. The full-group reciprocal bound gives $\kappa_\infty\le 1/(11/6+L+1/25000)$.
+
+At a regular RH cutoff with fixed nonzero count offset $\Delta$ on the obstructed side, substitute $g\sim |h_*\Delta|D^2/(12 Z\lambda^2\ell^2)$. The budget is then
+$$
+n_\alpha\sim
+\frac{576Z^2\lambda^4[\Phi^{-1}(1-\alpha)]^2 v_r\ell^4}
+{a^2\kappa_\infty^2 h_*^2\Delta^2D^4}.
+$$
+A fixed positive flip probability gives order $D^{-4}\ell^4$. On the calibrated balanced orthogonal routes this is order $L^{-12}\log^4(1/L)$ in the common total length $L$. [Calibrated shutter](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
