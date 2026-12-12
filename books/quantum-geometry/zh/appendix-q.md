@@ -515,6 +515,10 @@ $$
 
 这条分支还给出一个应力涨落检验。采用与平均应力相同的正系数 $\epsilon$ 加权有质量部门的带符号协方差，可以找到实的时空紧支撑迹测试函数，使合并协方差严格为负。无质量共形真空中的迹反常是局部恒等算符项，居中后对该协方差的贡献为零。因此这套带符号的涨落处方无法由正的量子态实现。具有相同平均应力的其他物质实现，以及这条分支对非均匀扰动的稳定性，仍待建立。 [紧支撑迹测试上的负协方差](https://github.com/the-omega-institute/trureturing-experiments/blob/a56d182d2070c25fe5545f950710289cffc7855c/experiments/quantum-geometry/curved-signed-trace-noise/README.md#negative-direction-and-compact-spatial-tests)
 
+在前述修补的基础上再校正三次曲率矩，迹协方差可以在受限的观测范围内恢复正性。固定一份经过这项校正的有限带符号物种表及其光滑晚时分支。平直标量割线密度非负，且高能极限严格为正。令实测试函数的时间支撑落在从共形时刻 $T$ 开始、固有时长至多为 $\ell$ 的窗口内，空间 Fourier 支撑限制在 $|p|\le a(T)P_*$，故 $P_*$ 是起始切片的物理动量上界。取固定时间与动量单位。充分晚时，若 $\ell\ge 1$ 且 $\ell(1+P_*)\le\gamma\log(T/T_{\mathrm{ref}})$，每个非零实测试函数的连通迹协方差严格为正。其中 $T_{\mathrm{ref}}>0$ 固定，小常数 $\gamma>0$ 依赖于物种表和分支。固定固有时长上界时，定理允许物理动量上界按 $\log T$ 增长。 [晚时窗口与动量上界](https://github.com/the-omega-institute/trureturing-experiments/blob/83c5c0597c0756a42dd5e5b9d2eaca9e92172e5e/experiments/quantum-geometry/corrected-trace-growing-band/README.md#positivity-when-the-time-band-product-grows-logarithmically)
+
+去掉空间频率限制后，缩短窗口无法保证正性。有一份固定的三次校正名单，仍满足已修补的真空抵消和平直时空的标量、张量割线密度非负条件。对它的光滑晚时分支，任给正的固有时长上界，在充分晚的时刻都可把实的紧支撑测试放进这样短的窗口，并得到严格负的连通迹协方差。构造先取任意大的空间载波，再截断空间包络而保留负号。 [无限制空间动量下的负迹协方差](https://github.com/the-omega-institute/trureturing-experiments/blob/f941a76a16b79d5ccda3e5df1f7a5bb4635dc57a/experiments/quantum-geometry/corrected-trace-null-sign/README.md#a-list-with-negative-covariance)
+
 ## Q.2 去除纵向模截断 {#sec-q-longitudinal-cutoff}
 
 固定正的 $\hbar$ 并增加纵向模时，出现新的障碍。利用非负权重 $1\pm\cos(kx)$ 的 Jensen 不等式，由对数迹的均值与第 $k$ 个 Fourier 系数绝对值的指数从下方控制正构形能量。在声模或冻结面积规范相干极化中，该线性正交变量的相干噪声方差均正比于 $k$ 增长。一组高频模遂在指定均值时给出 $\|B_N\|\le C\exp(-c\sqrt N)$。量子化均值且采用一致的 Fock 嵌入时，$B_N$ 强收敛到零，$K_N$ 的每个有界能量谱投影均强收敛到零。获得非平凡的连续动力学需要进一步构造。 [未重整化纵向截断逃逸](https://github.com/the-omega-institute/trureturing-experiments/blob/1d92d233dfdf31fc516046c41cf82790641cdecb/experiments/quantum-geometry/radiation-reciprocal-continuum-obstruction/README.md)
