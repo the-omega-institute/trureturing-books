@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f367e553a84e14e0e2b9cf4476627614933f4e5c",
-  "pinned_at": "2026-12-12T18:35:29Z",
+  "commit": "4e8f0eaf9e003f204fa5694a3c2b5fd8af471185",
+  "pinned_at": "2026-12-12T19:16:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1508,6 +1508,32 @@
       "statement_id": "sha256:0d3320d12cc547df90917fb1cc554541c6c2df3983220017ce94f2e6acb8953d",
       "line": 701,
       "signature": "theorem cauchy_corner_thin_correction (r : ℝ) (J : Set ℝ) (θ : ℝ) (hr : 0 < r) (hr₁ : r ≤ 1 / 2) (hJ : (∃ s : ℝ, r ≤ s ∧ J = Ioo 0 s ∧ θ = Real.arctan s) ∨ (J = Ioi 0 ∧ θ = Real.pi / 2)) : ∃ (hK : MemLp (tailKernel 1 r J) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel 1 r J) hK)), |traceNorm (integralKernelOp vol (tailKernel 1 r J) hK) hT / Real.sqrt (r * θ) - 1 - r * ((-Real.sin θ ^ 2 + Real.sqrt ((θ ^ 2 - Real.sin θ ^ 2) / 3)) / (4 * θ))| ≤ 4 * r ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerThinJoint.cauchy_corner_thin_joint": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerThinJoint",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerThinJoint.cauchy_corner_thin_joint",
+      "kind": "theorem",
+      "statement_id": "sha256:ab62bfe53f7474118058369218cb226edb993b73522cd33d0a61e7ae13222ef0",
+      "line": 810,
+      "signature": "theorem cauchy_corner_thin_joint (r s : ℝ) (hr : 0 < r) (hrs : r ≤ s) (hδ : r + s ≤ 1 / 2) : ∃ (hK : MemLp (tailKernel 1 r (Ioo 0 s)) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel 1 r (Ioo 0 s)) hK)), let n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerThinJoint.cauchy_corner_thin_uniform_deficit": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerThinJoint",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerThinJoint.cauchy_corner_thin_uniform_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:ab62bfe53f7474118058369218cb226edb993b73522cd33d0a61e7ae13222ef0",
+      "line": 917,
+      "signature": "theorem cauchy_corner_thin_uniform_deficit (r : ℝ) (J : Set ℝ) (θ ℓ : ℝ) (hr : 0 < r) (hr₀ : r ≤ 1 / 19200) (hJ : (∃ s : ℝ, r ≤ s ∧ J = Ioo 0 s ∧ θ = Real.arctan s ∧ ℓ = min s 1) ∨ (J = Ioi 0 ∧ θ = Real.pi / 2 ∧ ℓ = 1)) : ∃ (hK : MemLp (tailKernel 1 r J) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel 1 r J) hK)), 1 - traceNorm (integralKernelOp vol (tailKernel 1 r J) hK) hT / Real.sqrt (r * θ) ∈ Icc (r * ℓ / 240) (r * ℓ / 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
