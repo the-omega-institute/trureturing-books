@@ -328,7 +328,7 @@ $$
 The polynomial $P$ has one real root $\rho\in(0.82224,0.82225)$. For each $0<c<1$, the unique minimizer of $q_c$ on $0<m\le1$ is $\min(1,\rho/c)$. If $c>\rho$, some $0<u<v\le1$ has curvature of $F_c$ in direction $d_-$ strictly below $q_c(1)$. At $c=1/2$, the curvature of $F_c$ at $(1/2,1)$ in the unit direction $(-7/25,24/25)$ is strictly below $q_{1/2}(3/4)$.
 :::
 
-Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature. The infimum over all separated depths and unit directions remains open.
+Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature. For $0<c<1$, the [global infimum theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum) gives $q_c(\min(1,\rho/c))$ over all $0<u<v\le1$ and Euclidean unit directions. No separated sample attains that value.
 
 #### Fifth-root shifts for a weak anchor weight
 

@@ -189,7 +189,7 @@ $$
 **四段鼓包累加成 2√2 − 2。** 横轴是两方向的夹角。三对方向落在 $45^\circ$，青色的余弦弧比暗色的折线高 $0.207$；第四对落在 $135^\circ$，弧比折线低 $0.207$，这一项带着减号，也算 $+0.207$。四段品红合计 $2\sqrt{2} - 2 \approx 0.828$：弧上的四个点叠成 $2.828$，折线上的叠成 $2$。在 $0^\circ$、$90^\circ$、$180^\circ$ 弧与折线重合；这条折线只属于这个玩具模型。
 :::
 
-角度盘还可以回答一个比「峰值有多高」更贴近转动的问题。把 Alice 的两支箭头固定在 $0,\alpha$，让 Bob 保持张角 $\beta$，把整对箭头转到 $\theta,\theta+\beta$。在余弦关联上乘同一个可见度 $\eta$ 后，转过半圈，有多大一段还能越过经典线 $2$？这里每到一个角度就比较四种减号位置的 CHSH 绝对值。Bob 再转半圈时四项关联同时变号，最大绝对值照旧，所以半圈恰好是一个周期。
+角度盘上的转动引出另一个问题。把 Alice 的两支箭头固定在 $0,\alpha$，让 Bob 保持张角 $\beta$，把整对箭头转到 $\theta,\theta+\beta$。在余弦关联上乘同一个可见度 $\eta$ 后，转过半圈，有多大一段还能越过经典线 $2$？这里每到一个角度就比较四种减号位置的 CHSH 绝对值。Bob 再转半圈时四项关联同时变号，最大绝对值照旧，所以半圈恰好是一个周期。
 
 ::: {.theorem #thm-planar-chsh-violation-arcs title="平面余弦模型的 CHSH 违反弧与转角比例" lean="D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_eq_envelope D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_periodic D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_peak D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_empty D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_arcs D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_normalized_volume D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationInterval_normalized_volume"}
 设 $\alpha,\beta\in[0,\pi]$，$\eta\in[0,1]$，四项关联为 $E_{ij}=\eta\cos(a_i-b_j)$，其中 $(a_0,a_1)=(0,\alpha)$，$(b_0,b_1)=(\theta,\theta+\beta)$。令 $M(\theta)$ 为四个「三加一减」组合的最大绝对值，并记
