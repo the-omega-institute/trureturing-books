@@ -208,4 +208,4 @@ $$
 The saturated value law gives $Ak^2+b/k^3$ as the limiting scaled sample energy. A positive quadratic term and the inverse-cube term keep the scaled half-gap in a bounded interval away from zero. The radial square controls the error about the free center. After replacing the coefficients by their limits, the scalar optimality gap and the radial square force convergence of the two coordinates. The full proof is checked by the Lean kernel.
 :::
 
-The result covers $W(t)\to+\infty$ and $W(t)$ approaching $k$ from below. The convergence is qualitative. Uniform rates and sample localization when $W(t)\to-\infty$ remain open here.
+The result covers $W(t)\to+\infty$ and $W(t)$ approaching $k$ from below. When $W(t)\to-\infty$, the below-threshold theorem [@thm-app-m-nyman-subcritical-localization] gives localization on the scale $\ell=(t^5/\delta)^{1/4}$ with $\delta=-tW(t)$. These localization results give qualitative limits. Uniform rates across offsets remain open.
