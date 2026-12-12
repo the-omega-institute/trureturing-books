@@ -230,7 +230,74 @@ $$
 
 Four nonorigin roots are essential to the sign argument. For example, the six coordinates $v=(-11,-10,-9,9,10,11)/\sqrt{604}$ have $p_2=1$ but $10p_4-2p_2^2=-13199/45602<0$. The additional degree-seven terms start at $\epsilon^5$ and leave the fourth-order jet unchanged. This example only limits extension of the individual clock-derivative argument to arbitrary degree; it does not determine the degree-seven global envelope.
 
-**The exact balanced envelope below drift cap one.** The preceding asymptotic and clock selection hold for every fixed $\kappa>0$, without classifying the exact reciprocal-vector maximizers. Now impose $0<\kappa<1$. There is $0<\widehat c_\kappa\le1/4$ such that, whenever $0<c<\widehat c_\kappa$, simultaneously for all $9/10\le b\le11/10$ and $0\le h\le H_*$, the complete maximizer set of $M(c,v,h)$ over $U$ consists of the permutations of
+**Six remote roots reverse the globally optimal clock.** The example can be strengthened to a global comparison. In this auxiliary comparison alone, replace four remote roots by six: sources are real-rooted exact septics with a simple origin and six distinct nonzero remaining roots. Retain the same $y,C_0,\alpha,K,T,H(c)$, zero canonical Gaussian coefficient, strict drift cap, raw and stripped initial reading budgets and simple tail cap, with no exponential before heat. Fix $0<\kappa<\sqrt{2/3}$ and use six coordinates to define
+
+$$
+\begin{aligned}
+U_7&=\{v\in\mathbb R^6:r=\sum_i v_i^2\le1,\ |s=\sum_i v_i|\le\kappa\},\\
+P_v(z)&=z\prod_{i=1}^6(1-\epsilon v_i z),\\
+M_7(c,v,h)&=\max_{|x|\le b}\operatorname{Im}\frac{-(T_hP_v)'(x+i)}{(T_hP_v)(x+i)},\\
+S_7(c,h)&=\max_{v\in U_7}M_7(c,v,h),\\
+v_7&=(1,1,1,-1,-1,-1)/\sqrt6.
+\end{aligned}
+$$
+
+There is an unevaluated $0<c_{7,\kappa}\le1/4$ such that, for $0<c<c_{7,\kappa}$, simultaneously for all $9/10\le b\le11/10$ and $0\le h\le H_*$, the complete compact maximizing set is the permutation orbit of $v_7$ and its maximizing centre is exactly zero. The envelope $S_7$ strictly decreases with the clock, so zero is the unique optimal clock on the original interval $[0,H(c)]$. Physical sources have the same supremum and never attain it. The following is a manual proof; its cutoff depends on the fixed drift cap, without uniformity near either endpoint.
+
+First supply the analytic control required by the change in degree. Initially real-rooted polynomials of degree at most seven satisfy $|P^{(k)}/P|\le7!/(7-k)!$ for $\operatorname{Im}z\ge1$, hence $|T_hP/P-1|\le42h+420h^2+840h^3<1/700$, including compact limits with repeated or zero reciprocal coordinates. This proves a nonzero denominator without assuming that positive heat preserves real-rootedness. At $\epsilon=0$ the reading is $1/(1+x^2)$; its fixed height gap away from zero and negative second derivative near zero give a unique interior maximizing centre. The analytic implicit-function theorem and compactness give a uniform analytic centre. The preceding Newton identities and fourth-order jet still hold with six coordinates: the additional fifth and sixth elementary symmetric coefficients start only at $\epsilon^5$, while reality and reflection symmetry remove odd total degrees. Thus, writing $p_j=\sum_i v_i^j$, we obtain
+
+$$
+\begin{aligned}
+M_7&=1+cr+c^2E_h(v)+c^3R(c,v,h),\\
+E_h&=(10h-1)p_4-2hr^2=a_hr^2-(1-10h)q,\\
+a_h&=-1/6-h/3,&q&=p_4-r^2/6\ge0,\\
+6p_4-r^2&=\sum_{i<j}(v_i^2-v_j^2)^2,\\
+(c-c^2/2)(1-r)&+(1-10h)c^2q\le2Bc^3.
+\end{aligned}
+$$
+
+Here the $C^2_v$ norm of $R$ and one $h$ derivative are uniformly bounded; the higher coefficients remain in the remainder. The last line compares any maximizer with the feasible vector $v_7$, which has $r=1,q=0$, using $|R|\le B$, $a_h\ge-1/4$ and $1-r^2\le2(1-r)$. Hence $1-r=O(c^2)$ and $q=O(c)$. Every limiting maximizer has all six coordinate magnitudes equal to $1/\sqrt6$, with possible sums $(-6,-4,-2,0,2,4,6)/\sqrt6$. The fixed cap $\kappa<2/\sqrt6$ permits only three positive and three negative signs. Compactness therefore first concentrates all global maximizers uniformly in arbitrarily small neighbourhoods of that finite orbit.
+
+Choose these neighbourhoods with inactive drift constraint and radial projections still in the corresponding sphere charts. Since $v\cdot\nabla_vM_7=2cr+4c^2E_h+O(c^3)>0$, a maximizer with unsaturated norm could move slightly outwards and improve, so exactly $r=1$. On the sphere, $\nabla p_4(v_7)=(2/3)v_7$ and the ordinary Hessian is $2I$, giving sphere Hessian $(4/3)(10h-1)I$, uniformly negative definite. On a fixed small convex ball in the chart $v(w)=(v_7+w)/\sqrt{1+\|w\|^2}$, $w\cdot v_7=0$, the uniform $C^2_v$ remainder makes the full peak strictly concave, because $cr$ is constant on the sphere.
+
+Exact stationarity follows from symmetry. Permutations within each triple force the gradient to have the form $(A,A,A,B,B,B)$. Common reflection preserves the peak; composing it with exchange of the triples fixes $v_7$ and forces $B=-A$. The gradient is therefore exactly radial, with zero tangent gradient. Strict concavity gives the unique maximum in each chart; global concentration and norm saturation complete the entire maximizing-set classification. The balanced polynomial is odd and its reading is even in the centre. Uniqueness of the maximizing centre forces it to be exactly zero.
+
+Finite heat gives a closed expression. Set $Q_7=T_hz^7$; then
+
+$$
+\begin{aligned}
+P_7(z)&=z(1-cz^2/6)^3=z-\frac c2z^3+\frac{c^2}{12}z^5-\frac{c^3}{216}z^7,\\
+Q_7&=z^7+42hz^5+420h^2z^3+840h^3z,\\
+D_7&=1+\frac{1-6h}{2}c+\frac{1-20h+60h^2}{12}c^2\\
+&\quad+\frac{1-42h+420h^2-840h^3}{216}c^3,\\
+N_7&=1+\frac{3-6h}{2}c+\frac{5-60h+60h^2}{12}c^2\\
+&\quad+\frac{7-210h+1260h^2-840h^3}{216}c^3,\\
+(T_hP_7)(i)&=iD_7,&(T_hP_7)'(i)&=N_7,&S_7&=N_7/D_7.
+\end{aligned}
+$$
+
+For $0<c\le1/4$ and $0\le h\le H_*$, every denominator coefficient is positive and at most its zero-clock value, so $0<D_7\le(1+c/6)^3$. Exact differentiation gives
+
+$$
+\begin{aligned}
+\partial_hS_7&=c^2J_7/D_7^2,\\
+J_7&=-\frac13+\frac{2(1-10h)}9c+\frac{(1-10h)^2}{6}c^2\\
+&\quad+\frac{5(1-30h+252h^2-840h^3)}{162}c^3\\
+&\quad+\frac{7(1-40h+600h^2-3360h^3+8400h^4)}{3888}c^4,\\
+J_7&\le-\frac13+\frac{2c}{9}+\frac{c^2}{6}+\frac{5c^3}{162}+\frac{7c^4}{3888}\\
+&\le-\frac{265625}{995328}<-\frac14.
+\end{aligned}
+$$
+
+The bound uses $0\le1-10h\le1$, $252h\le30$ and $600h+8400h^3\le40$. The remaining positive-degree coefficients are positive, so their upper bound occurs at $c=1/4$. Consequently $\partial_hS_7\le-c^2/(4D_7^2)<0$. Factoring numerator and denominator at zero clock gives $S_7(c,0)=1+c/(1+c/6)$. Expansion also gives $S_7=1+c+(-1/6-h/3)c^2+(1+20h-76h^2)c^3/36+O(c^4)$, hence $S_7(c,0)-S_7(c,H(c))=H(c)c^2/3+O(H(c)c^3)$. This retains the original $H(c)$ throughout and compares only simple-source peaks, changing no acquisition radius.
+
+Physical budgets must also be preserved. On the six-coordinate unit ball, the raw reading modulus is at most $1+\sqrt{6c}\le2+c$; the latter inequality follows from $1-4c+c^2\ge0$ for $c\le1/4$. The stripped modulus is at most $1+c\le2+c$ and the simple tail at most $c<1/4$. For $0<d<1/10$, take $w=(-1,0,1,-1,0,1)$ and $v_d=(v_7+dw)/(1+d)$. Then $\sum_i(v_d)_i=0$ and $\|v_d\|^2=(1+4d^2)/(1+d)^2<1$. Its six reciprocal roots are distinct and nonzero, and its zero drift is strictly below the positive cap. These actual real-rooted septics approach $v_7$. Continuity of the reading gives the same physical supremum at every clock and after optimizing the clock. Every compact maximizer, however, has triple remote roots in each group, excluding physical attainment.
+
+The drift-cap range is sharp for this exact classification covering every clock. At $h=0$, take $w_7=(1,1,1,1,-1,-1)/\sqrt6$, with unit norm and sum $2/\sqrt6$. Equal squared coordinates give $I_{P_{w_7}}(0,0)=S_7(c,0)$, but $\partial_xI_{P_{w_7}}(0,0)=2\epsilon^3/[3\sqrt6(1+c/6)^2]>0$. A slightly positive centre inside the interval strictly beats the balanced value. Thus the classification already fails at $\kappa=\sqrt{2/3}$. Slight contraction and sufficiently small splitting of coordinates preserve the strict improvement while making drift and norm strict and all roots distinct; the same original budgets hold. This does not classify maximizers or the optimal clock at larger caps.
+
+The decreasing quantity is the global envelope, not every source. For example, $(1,1,-1,-1,0,0)/2$ has $r=1,p_4=1/4$, so its leading individual clock derivative is $c^2/2>0$; zero-sum perturbations with norm slack give actual septics with that sign. An even balanced number $n$ of remote roots gives clock coefficient $10/n-2$ in the universal fourth-order formula: $1/2$ for four roots and $-1/3$ for six. Only the global argument above promotes the six-root coefficient to an exact envelope conclusion. This supplies no classification of other degrees, actual $\Xi$ simplicity or independent arithmetic RH proof. We now return to the original quintic experiment.
+
+**The exact balanced envelope below drift cap one.** For the original quintic experiment, the preceding asymptotic and clock selection hold for every fixed $\kappa>0$, without classifying the exact reciprocal-vector maximizers. Now impose $0<\kappa<1$. There is $0<\widehat c_\kappa\le1/4$ such that, whenever $0<c<\widehat c_\kappa$, simultaneously for all $9/10\le b\le11/10$ and $0\le h\le H_*$, the complete maximizer set of $M(c,v,h)$ over $U$ consists of the permutations of
 
 $$
 v_0=(1/2,1/2,-1/2,-1/2)
