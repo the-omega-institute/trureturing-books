@@ -194,6 +194,7 @@
       - [The Coarsest Native-Faithful Heap Quotient of Rational Quaternion Rays](appendix-a-rational-projective-heap-quotients.md)
         - [The Greatest Native-Faithful Kernel of Rational Quaternion Rays](appendix-a-rational-minimum-kernel-uniqueness.md)
       - [Native-Equivariant Set Records of Rational Quaternion Rays](appendix-a-rational-equivariant-set-records.md)
+      - [Finite Records Preserving Native Word Output Equality at Every Rational Quaternion Ray](appendix-a-rational-native-word-equality.md)
       - [Record Separation and Conditional Decoding at Finite Coordinate Height](appendix-a-rational-height-separation.md)
     - [Matched Clocks for Physical Geodesic Right Joins](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [Genus-one families of rational waist paths](appendix-a-waist-genus-one.md)

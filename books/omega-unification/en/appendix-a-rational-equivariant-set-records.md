@@ -10,6 +10,10 @@ This page gives the complete set-category proof; the [Heap page](appendix-a-rati
 and the [greatest-kernel page](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-statement) retains the complete proof for arbitrary normal kernels.
 The nine-state source relations are incomparable with that actual heap relation, with no source-commuting factor in either direction.
 
+Faithfulness here compares words as transformations on all inputs. If a record must also retain exactly whether two word outputs agree at each fixed ray,
+use [records preserving native word equality at each input](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result), whose exact minimum is three hundred thirty-six.
+The [actual nine- and twenty-four-state comparisons](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-comparison) give original-word witnesses and the complete source-commuting factor criteria.
+
 ## Source, record category, and the nine-state result {#ou-set-record-statement}
 
 Let
