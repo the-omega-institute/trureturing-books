@@ -1,6 +1,6 @@
 # Polynomial heat envelopes and critical-degree deformation {#sec-appm-polynomial-clock-envelopes}
 
-Remote-root count changes the optimal observation clock under preparation budgets. The [quintic acquisition comparison](appendix-m-positive-clock-acquisition.md#sec-appm-positive-clock-acquisition) supplies the four-root fourth-order jet, final-clock theorem and exact balanced peak. Here retain its $\epsilon,c,y,C_0,\alpha,K,T,H(c),H_*$ and original reading, first explaining the critical limits of effective root number and seven moments, then treating six remote roots with equal-size groups and five with quadratic cancellation. These comparisons are manual proofs, not Lean verification; they change only the auxiliary source degree and leave the original quintic radii intact.
+Remote-root count changes the optimal observation clock under preparation budgets. The [quintic acquisition comparison](appendix-m-positive-clock-acquisition.md#sec-appm-positive-clock-acquisition) supplies the four-root fourth-order jet, final-clock theorem and exact balanced peak. Here retain its $\epsilon,c,y,C_0,\alpha,K,T,H(c),H_*$ and original reading, first explaining the critical limits of effective root number, seven moments and endpoint clock selection, then treating six remote roots with equal-size groups and five with quadratic cancellation. These comparisons are manual proofs, not Lean verification; they change only the auxiliary source degree and leave the original quintic radii intact.
 
 **The critical boundary of root counting: sixth moments can reverse the clock.** First separate an individual source's heat response from the envelope over all feasible sources. The inverse-square budget extends the preceding fourth-order jet to countable canonical products with an error independent of root count. It gives a direct comparison: two sources of the same degree fifteen, with the same drift and second and fourth moments, can select opposite clocks. The following is a self-contained manual derivation, not Lean verification.
 
@@ -38,7 +38,7 @@ M(c,v,H(c))-M(c,v,0)
 \end{aligned}
 $$
 
-Thus a fixed critical source with $B>0$ uniquely selects the final clock, and one with $B<0$ uniquely selects zero. A fixed gap in the relevant coefficient likewise gives a common cutoff from these estimates. Neither $B=0$ nor coefficients shrinking with $c$ are decided by this sixth-order estimate; below we compute eighth order on the $p_3=0$ slice; when $r=0$ the peak is identically one and the effective number is undefined.
+Thus a fixed critical source with $B>0$ uniquely selects the final clock, and one with $B<0$ uniquely selects zero. A fixed gap in the relevant coefficient likewise gives a common cutoff from these estimates. Neither $B=0$ nor coefficients shrinking with $c$ are decided by this sixth-order estimate; below we compute eighth order, first on the $p_3=0$ slice and then without balance; when $r=0$ the peak is identically one and the effective number is undefined.
 
 **Why infinitely many roots preserve uniform errors.** From $|1-w|^2\le\exp(-2\operatorname{Re}w+|w|^2)$ we get $|E_1(w)|\le e^{|w|^2/2}$. Together with $E_1(w)=1+O(w^2)$, square summability gives local uniform product convergence; even for complex $\epsilon$,
 
@@ -144,7 +144,7 @@ M(c,v,H(c))-M(c,v,0)
 \end{aligned}
 $$
 
-Since $1-28H_*>999/1000$, every fixed source with $D>0$ uniquely selects the final clock for sufficiently small $c$, while one with $D<0$ uniquely selects zero. The cutoff may depend on nonzero $D$; a fixed positive gap in $|D|$ gives a common cutoff. This does not decide $D=0$, coefficients shrinking with $c$, or the $p_3\ne0$ part of $B=0$. It remains an individual-source comparison, without classifying the global envelope at arbitrary degree.
+Since $1-28H_*>999/1000$, every fixed source with $D>0$ uniquely selects the final clock for sufficiently small $c$, while one with $D<0$ uniquely selects zero. The cutoff may depend on nonzero $D$; a fixed positive gap in $|D|$ gives a common cutoff. This balanced result does not decide $D=0$ or coefficients shrinking with $c$; the $p_3\ne0$ part of $B=0$ follows below. It remains an individual-source comparison, without classifying the global envelope at arbitrary degree.
 
 **The eighth-order peak calculation and its uniform remainder.** The preceding Gaussian domination, nonzero denominators, unique peak and analytic-centre argument already control every fixed finite order of parameter derivatives. They therefore extend through $\epsilon^{10}$ without finite-dimensional compactness. Since $p_3=0$, we have $A_3=0$; the second-order reading is independent of the centre, the fourth-order term is even in it, and the first possible slope occurs at fifth order. Using the preceding $Q_n,A_2,A_4,A_6$ gives
 
@@ -202,7 +202,119 @@ $$
 
 For every $c>0$, both have exact degree twenty-nine, a simple origin and twenty-eight distinct nonzero real remote roots. All odd moments vanish, and $r=1,p_4=1/5,p_6=2/35$. Thus both sources have the same canonical moments of orders one through seven, degree, zero drift and zero canonical Gaussian coefficient, but opposite $D$ signs, selecting opposite endpoints of the same original clock interval at sufficiently small budgets. Oddness and peak uniqueness put the centre exactly at zero. The complete readings differ: even their zero-clock peaks already separate at order $c^4$. This supplies neither an observation-noise lower bound nor a minimal-degree theorem.
 
-The comparison also extends to infinitely many distinct roots. Append $\eta2^{-k}$, $k\ge1$, to either fourteen-weight list; its first four power sums are $\eta,\eta^2/3,\eta^3/7,\eta^4/15$. Adjust three unequal original weights to restore the first three constraints. The Jacobian determinant is six times their nonzero Vandermonde product, so the real implicit-function theorem gives an exact adjustment for sufficiently small $\eta>0$. The finite coordinates remain positive and distinct; keep the tail below a fixed fraction of the original minimum to separate it from them. Continuity preserves the strict $D$ sign. Pairing positive and negative square roots gives two infinite canonical products with the same moments through order seven and opposite clocks; the uniform Gaussian proof applies directly. The following physical budgets cover degree fifteen, degree twenty-nine and both infinite extensions.
+The comparison also extends to infinitely many distinct roots. Append $\eta2^{-k}$, $k\ge1$, to either fourteen-weight list; its first four power sums are $\eta,\eta^2/3,\eta^3/7,\eta^4/15$. Adjust three unequal original weights to restore the first three constraints. The Jacobian determinant is six times their nonzero Vandermonde product, so the real implicit-function theorem gives an exact adjustment for sufficiently small $\eta>0$. The finite coordinates remain positive and distinct; keep the tail below a fixed fraction of the original minimum to separate it from them. Continuity preserves the strict $D$ sign. Pairing positive and negative square roots gives two infinite canonical products with the same moments through order seven and opposite clocks; the uniform Gaussian proof applies directly. The symmetric-source budget verification below covers degree fifteen, degree twenty-nine and both infinite extensions.
+
+**Non-symmetric double-critical sources can select an interior clock.** The endpoint dichotomy depends on balance. Now drop $p_3=0$ and let $K_h^{(0)}$ denote the displayed five-term eighth-order polynomial, evaluated at the given $r,p_4,p_6,p_8$. For the same canonical source and Gaussian heat, the full coefficient is
+
+$$
+\begin{aligned}
+a_3&=(1+4h^2)p_3,\\
+t_5&=-4[(4h^3+3h)rp_3+(1-9h-12h^3)p_5],\\
+x_*&=2hs\epsilon+a_3\epsilon^3+(t_5/2)\epsilon^5+O_\kappa(\epsilon^7),\\
+M&=1+rc+E_hc^2+J_hc^3+\mathcal K_hc^4+O_\kappa(c^5),\\
+\mathcal K_h&=K_h^{(0)}+(160h^3-40h^2-12h)rp_3^2\\
+&\quad+(-800h^3+240h^2+24h-4)p_3p_5.
+\end{aligned}
+$$
+
+Here the remainder includes two $h$ derivatives, uniformly over the preceding square-summable unit ball; exact peak independence from $s,b$ persists. To track the centre contribution, let $\beta_n$ be the coefficients of $\exp[-\sum_{k\ge2}p_kw^k/k]$, so $\beta_0=1,\beta_1=0$ and $n\beta_n=-\sum_{k=2}^np_k\beta_{n-k}$. With $A_n=\beta_nQ_{n+1}/z$, finite calculation gives
+
+$$
+\begin{aligned}
+\beta_8&=r^4/384-r^2p_4/32+p_4^2/32+rp_6/12-p_8/8\\
+&\quad-rp_3^2/36+p_3p_5/15,\\
+L_5&=A_5-A_2A_3,&t_5&=\operatorname{Im}[-L_5''(i)],\\
+L_8&=A_8-A_2A_6-A_3A_5-A_4^2/2\\
+&\quad+A_2^2A_4+A_2A_3^2-A_2^4/4,\\
+\mathcal K_h&=\operatorname{Im}[-L_8'(i)]+a_3t_5.
+\end{aligned}
+$$
+
+Indeed, write the drift-free centre as $a_3\epsilon^3+a_5\epsilon^5+O(\epsilon^7)$. The second-order reading is independent of the centre; the eighth-order terms $-2a_3a_5$ and $2a_3a_5$ from the zeroth-order term $-x^2$ and cubic slope $2a_3\epsilon^3x$ cancel exactly, leaving $a_3t_5$ from the fifth-order slope. Fourth-order curvature times the squared centre starts at tenth order. Differentiating the finite Laurent polynomials term by term gives the full coefficient; zero clock gives $\mathcal K_0=-p_8-4p_3p_5$, while $p_3=0$ recovers all preceding balanced formulas. Uniform Gaussian domination already controls every finite derivative order; retaining two clock derivatives, peak parity and Cauchy estimates gives the stated remainder.
+
+On the full double-critical surface define
+
+$$
+\begin{aligned}
+5p_4&=r^2,&7p_6&=p_3^2+(2/5)r^3,\\
+d&=54p_8+24p_3p_5-(96/7)rp_3^2-(162/175)r^4,\\
+\mathcal U&=500p_3p_5-1575p_8+27r^4,\\
+\ell(h)&=h-5h^2,&j(h)&=h^2/2-(5/3)h^3.
+\end{aligned}
+$$
+
+Substitution and collection of powers give exactly
+
+$$
+\begin{aligned}
+\mathcal K_h&=-p_8-4p_3p_5+dh+(24/25)\mathcal Uj(h),\\
+\mathcal K'_h&=d+(24/25)\mathcal U\ell(h),\\
+\mathcal K''_h&=(24/25)\mathcal U(1-10h),\\
+\mathcal U&=400p_3(3p_5-rp_3)-(175/6)d.
+\end{aligned}
+$$
+
+Now $E_h=-r^2/5$ and $J_h=p_3^2+p_6$ are clock independent. Fix a source satisfying $\mathcal U<0$, $d>0$ and $d+(24/25)\mathcal U\ell(H_*)<0$. Since $1-10h>0$, the twice-differentiated remainder makes the actual peak strictly concave in time for sufficiently small $c>0$, with positive and negative derivatives at $0,H(c)$ respectively. It therefore has one interior global maximizer $h(c)$. The equation $d+(24/25)\mathcal U\ell(h_0)=0$ has a unique solution $0<h_0<H_*$; analytically extending $\partial_hM/c^4$ to zero and applying the implicit-function theorem gives $h(c)=h_0+O_{v,\kappa}(c)$, analytic in $c$. This does not assert $h(c)=h_0$ at positive budget; the cutoff and error constant may depend on the source, and no common numerical value is supplied.
+
+**Every interior limiting clock has an actual real-root realization.** First interpolate the preceding eleven-weight lists by $t_j(\lambda)=(1-\lambda)t_j^++\lambda t_j^-$, computing $A,C_2,E,U,V,f_\lambda$ by the same formulas. An exact algebraic parameter specifies the required balanced base:
+
+$$
+\begin{aligned}
+N(\lambda)&=1838422211962300160\lambda^4\\
+&\quad-4416328426750195200\lambda^3\\
+&\quad+64322387253827958640\lambda^2\\
+&\quad-121956015877452675540\lambda\\
+&\quad+46021381267524630113,\\
+L&=511577057/10^9,&R&=511577058/10^9.
+\end{aligned}
+$$
+
+Rational substitution gives $N(L)>0>N(R)$; rational Horner interval evaluation of the derivative on $[L,R]$ gives a strictly negative upper bound. Thus there is exactly one $\lambda_0\in(L,R)$ with $N(\lambda_0)=0$. For every $\lambda\in[L,R]$, the cubic has the following endpoint signs on three positive intervals; the endpoints have common denominator $10^8$:
+
+| Root | Lower numerator | Upper numerator | Endpoint signs |
+| --- | --- | --- | --- |
+| $q_1$ | $951183$ | $951185$ | $-,+$ |
+| $q_2$ | $7746393$ | $7746395$ | $+,-$ |
+| $q_3$ | $30394873$ | $30394876$ | $-,+$ |
+
+These are interval certificates: at each fixed rational endpoint, expand $f_\lambda$ as a polynomial in $\lambda$ and apply Horner interval evaluation on $[L,R]$; each resulting interval has the stated strict sign. The intermediate-value theorem supplies three distinct positive roots. The first four $t_j(\lambda_0)$ lie in $(183/10^4,184/10^4)$ and the last seven in $(51/10^4,52/10^4)$; adjacent entries within each group differ by $\delta$, and the two groups and three root intervals are disjoint. Hence all fourteen entries of $q=(q_1,q_2,q_3,t_1,\ldots,t_{11})$ are positive and distinct. Newton identities give
+
+$$
+\begin{aligned}
+\sum q_j&=1/2,&\sum q_j^2&=1/10,&\sum q_j^3&=1/35,\\
+175\cdot2\sum q_j^4-3
+&=\frac{N(\lambda_0)}{2500000000000000000000}=0.
+\end{aligned}
+$$
+
+Thus $v^0=(\sqrt{q_1},-\sqrt{q_1},\ldots,\sqrt{q_{14}},-\sqrt{q_{14}})$ has twenty-eight distinct nonzero real coordinates, zero odd moments, and $p_2=1,p_4=1/5,p_6=2/35,p_8=3/175$. This first places the base in the actual real-root locus rather than treating a formal moment vector as a root configuration.
+
+Now fix any $h_0\in(0,H_*)$. Vary only the eight coordinates $\pm\sqrt{q_1},\pm\sqrt{q_2},\pm\sqrt{q_3},\pm\sqrt{t_1}$, denoted by $w_j$, holding the other twenty fixed. The Jacobian of the complete power sums of orders one through eight is $J_{kj}=kw_j^{k-1}$, so $\det J=8!\prod_{i<j}(w_j-w_i)\ne0$. The real analytic inverse-function theorem allows the following moments to be prescribed exactly near the base:
+
+$$
+\begin{aligned}
+p_1&=0,&p_2&=1,&p_3&=\tau,&p_4&=1/5,\\
+p_5&=0,&p_6&=(\tau^2+2/5)/7,&p_7&=0,\\
+p_8&=3/175+(16/63)\tau^2+d_0/54,\\
+d_0&=\frac{384\tau^2\ell(h_0)}{1-28\ell(h_0)},&
+\mathcal U_0&=-\frac{400\tau^2}{1-28\ell(h_0)}.
+\end{aligned}
+$$
+
+For every sufficiently small $0<|\tau|<\tau_0(h_0)$, this target has a nearby real solution, with coordinates still nonzero and pairwise distinct and with the full double-critical equalities and norm constraint exact. Since $1-28\ell(h_0)>0$, substitution gives $d=d_0>0$, $\mathcal U=\mathcal U_0<0$ and $\mathcal K'_h=(24/25)\mathcal U_0[\ell(h)-\ell(h_0)]$. The function $\ell$ is strictly increasing on the original interval, so the preceding strict-concavity proof applies. Every prescribed interior clock is therefore the $c\downarrow0$ limit of the actual optimal clock of a fixed source.
+
+These sources are actual degree-twenty-nine polynomials $P_{c,v}(z)=z\prod_{j=1}^{28}(1-\sqrt c\,v_jz)$. The condition $p_1=0$ cancels the canonical exponentials and gives $s=0$; $p_3=\tau\ne0$ rules out reflection symmetry. At any physical height $y>0$, their roots are $\rho_j=y/(\sqrt c\,v_j)$, with simple origin and distinct real remote roots, and satisfy $\sum\rho_j^{-2}=c/y^2=C_0$, $a=0<\alpha$ (fixed $\kappa>0$) and the original physical time $T=y^2H(c)$. The initial complete reading satisfies
+
+$$
+\begin{aligned}
+R(i)&=i+\sum_j\frac{\sqrt c\,v_j}{1-i\sqrt c\,v_j}
+=i+ic\sum_j\frac{v_j^2}{1-i\sqrt c\,v_j},\\
+|R(i)|&\le1+c<2+c=K,\\
+\operatorname{Im}R(i)-1&=c\sum_j\frac{v_j^2}{1+cv_j^2}\le c<1/4.
+\end{aligned}
+$$
+
+The second equality uses $p_1=0$; raw and stripped readings coincide, so preparation, tail, reading and time budgets all survive. This proves existence for every interior limiting clock without a numerical inverse-theorem neighbourhood or a classification of the global envelope at arbitrary degree, minimal degree or actual Xi zero simplicity. We next verify the earlier symmetric sources' physical budgets before turning to optimization over all sources.
 
 **The original physical budgets survive.** Both finite source pairs and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
 
