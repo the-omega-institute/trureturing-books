@@ -196,6 +196,56 @@ $G$ 的两个特征值给出 $F$ 的奇异值平方，因此 $\|F\|_1^2=\operato
 
 :::
 
+::: {.lemma #lem-ou-cauchy-thin-deficit lean="D5/S3/Analytic/Fourier/CauchyCornerThinSign.cauchy_corner_thin_deficit" title="Cauchy 角块短边情形的相对迹范数亏量"}
+
+取正则化参数 $a=1$，设实数 $r,\theta,\ell$ 满足 $0<r\le\ell/960$。有限长边取 $J=(0,s)$，其中 $s$ 为满足 $r\le s$ 的实数，并令 $\theta=\arctan s$、$\ell=\min(s,1)$。半直线长边取 $J=(0,\infty)$，并令 $\theta=\pi/2$、$\ell=1$。
+
+在全线的复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为由下列零延拓核给出的积分算子。
+
+$$
+\mathbf 1_{(0,r)}(u)\,\mathbf 1_J(v)\,\frac{1}{1-i(u+v)}.
+$$
+
+该核在 $\mathbb R^2$ 上平方可积，$T$ 为迹类，其全迹范数满足
+
+$$
+\frac{r\ell}{240}
+\le 1-\frac{\|T\|_1}{\sqrt{r\theta}}
+\le \frac{r\ell}{2}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-deficit}
+
+有限长边情形下，在 $[0,\ell]$ 上对 $(1+t^2)^{-1}\ge 1/2$ 积分，得到 $\theta\ge\ell/2$。当 $s\le1$ 时，$\arctan s\le s$。当 $s>1$ 时，$\arctan s<\pi/2<8/5$。半直线情形下，$\ell=1$，且 $1/2\le\pi/2<8/5$。因此两种情形均有 $0<\ell\le1$、$\ell/2\le\theta\le(8/5)\ell$ 和 $0<\theta\le\pi/2$。
+
+首个相对修正项中 $r$ 的系数为 $-b(\theta)$，其中
+
+$$
+b(\theta)=\frac{\sin^2\theta-\sqrt{(\theta^2-\sin^2\theta)/3}}{4\theta}.
+$$
+
+由 $\theta-\theta^3/6\le\sin\theta\le\theta$，有 $\theta^2-\sin^2\theta=(\theta-\sin\theta)(\theta+\sin\theta)\le\theta^4/3$，所以根式至多为 $\theta^2/3$。正弦函数的凹性给出弦线下界 $\sin\theta\ge 2\theta/\pi$。由 $\pi^2<10$ 得 $\sin^2\theta\ge(2/5)\theta^2$，故分子至少为 $\theta^2/15$。又因根式非负且 $\sin^2\theta\le\theta^2$，分子至多为 $\theta^2$。除以 $4\theta$，再用上述角度界，得到
+
+$$
+\frac{\theta}{60}\le b(\theta)\le\frac{\theta}{4},
+\qquad
+\frac{\ell}{120}\le b(\theta)\le\frac{2\ell}{5}.
+$$
+
+由 $r\le\ell/960\le1/2$，首个相对修正的估计给出核的平方可积性及 $T$ 的迹类性质。记相对亏量为 $d=1-\|T\|_1/\sqrt{r\theta}$，同一估计给出 $|d-rb(\theta)|\le4r^2$。 [@lem-ou-cauchy-thin-correction]
+
+厚度条件保证二次误差至多为线性亏量的一半。
+
+$$
+4r^2\le\frac{r\ell}{240}\le\frac{rb(\theta)}{2}<rb(\theta).
+$$
+
+于是 $d\ge r\ell/120-r\ell/240=r\ell/240$，且 $d\le 2r\ell/5+r\ell/240\le r\ell/2$。完整证明由 Lean 内核检查。
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
