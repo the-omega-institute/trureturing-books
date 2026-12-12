@@ -10,6 +10,32 @@ $$
 
 在全线空间上，可对输入作限制并对输出作零延拓。延拓的核在开矩形外为零，有限端点是 Lebesgue 零测集。这一实现保持所有非零奇异值。内积对第二个变量线性，$\|\cdot\|_1$ 为奇异值之和，即全迹范数。对数均为自然对数。
 
+## 可测长边的尾部估计 {#sec-ou-cauchy-tail}
+
+当输入侧延伸到半直线时，可用同一个估计控制从任意有限位置开始的尾部。
+
+::: {.lemma #lem-ou-cauchy-corner-tail lean="D5/S3/Analytic/Fourier/CauchyCornerTail.cauchy_corner_tail_trace" title="可测 Cauchy 尾部的迹范数上界"}
+
+设 $a>0$、$m,N\ge0$，且 $J\subset(N,\infty)$ 为可测集。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为核
+
+$$
+\mathbf 1_{(0,m)}(u)\,\mathbf 1_J(v)\,\frac1{a-i(u+v)}
+$$
+
+给出的积分算子。该核在 $\mathbb R^2$ 上平方可积，算子 $T$ 为迹类，并且
+
+$$
+\|T\|_1\le \sqrt{\pi}\sqrt{\frac{m}{a+N}}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-corner-tail}
+
+把 Laplace 参数旋转 $\pi/4$，再用一对互为倒数的权重 $w^{-1/4}$、$w^{1/4}$ 分配正时间变量。两个因子的平方积分均有限。较长一侧的积分可以取到整个 $(N,\infty)$，所以 Hilbert–Schmidt 乘积界只依赖于阈值 $N$ 和短边长度 $m$。完整证明由 Lean 内核检查。
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，

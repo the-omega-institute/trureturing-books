@@ -10,6 +10,32 @@ $$
 
 On the full-line space we restrict the input and extend the output by zero. The extended kernel vanishes outside the open rectangle, and finite endpoints are Lebesgue null sets. This realization preserves all nonzero singular values. The inner product is linear in its second argument. We write $\|\cdot\|_1$ for the full trace norm, the sum of the singular values. All logarithms are natural.
 
+## Trace-Norm Bound for a Measurable Tail {#sec-ou-cauchy-tail}
+
+When the input extends to a half-line, one estimate controls the tail beyond any finite threshold.
+
+::: {.lemma #lem-ou-cauchy-corner-tail lean="D5/S3/Analytic/Fourier/CauchyCornerTail.cauchy_corner_tail_trace" title="Trace-norm bound for a measurable Cauchy tail"}
+
+Let $a>0$, let $m,N\ge0$, and take a measurable set $J\subset(N,\infty)$. On complex Lebesgue $L^2(\mathbb R)$, let $T$ be the integral operator with kernel
+
+$$
+\mathbf 1_{(0,m)}(u)\,\mathbf 1_J(v)\,\frac1{a-i(u+v)}.
+$$
+
+The kernel is square integrable on $\mathbb R^2$, the operator $T$ is trace class, and
+
+$$
+\|T\|_1\le \sqrt{\pi}\sqrt{\frac{m}{a+N}}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-corner-tail}
+
+Rotate the Laplace parameter by $\pi/4$ and split the positive time variable between the reciprocal weights $w^{-1/4}$ and $w^{1/4}$. Both factors have finite squared integrals. Integrating the longer-side factor over all of $(N,\infty)$ gives a Hilbert–Schmidt product bound controlled by the threshold $N$ and the shorter length $m$. The full proof is checked by the Lean kernel.
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
