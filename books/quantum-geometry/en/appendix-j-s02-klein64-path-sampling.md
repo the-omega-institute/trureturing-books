@@ -356,6 +356,41 @@ Consequently, for $0<a<1$, a sequence of memoryless instruments can approximate 
 
 **Requiring an output on every attempt ($a=1$) changes the answer.** Restrict the inputs to $R_p=\operatorname{diag}(p,1-p,0,\ldots,0)$. At each step the probability $f_k(p)$ of reporting $(0,0)$ is a polynomial of degree at most $n$. Grouping the diagonal entries of the measurement effect by the number of zeros in the input basis word gives its degree-$n$ Bernstein coefficients, all in $[0,1]$. The Cesàro averages over the first $T$ steps thus admit a coefficientwise convergent subsequence with a polynomial limit $f$. The ideal frequency $g(p)=p^2/[p^2+(1-p)^2]$ is nonpolynomial, so $f(p)\ne g(p)$ for some rational $0<p<1$. Choose subsequence lengths $T_j\ge2^j$. The empirical average of the independent indicators has variance at most $1/(4T_j)$. Chebyshev's inequality and summability imply that the observed frequency along this subsequence converges almost surely to $f(p)$ under the instrument and to $g(p)$ under the ideal law. These frequency events distinguish the two paths with worst-case total variation one under every retention schedule.
 
+## Robin minima conditioned on the signed terminal {#klein64-terminal-robin-mean}
+
+### Joint mixing of the group and odd residues
+
+Use the uniform gates and left-composition convention in §39.11. A bilateral operator is a pair $(l,r)$ of Hurwitz units, with simultaneous negation giving the same operator. Integer Hamilton multiplication with coordinates doubled gives the same signed terminal for words $(0,0)$, $(30,43)$, and $(51,29)$. The last two words have coprime two-digit values $1963$ and $3293$. Three frames reach all $288$ classes. Of the words that reach the identity, $189,262,189$ have addresses in residue classes $0,1,2$ modulo $3$.
+
+Fourier transform in the odd residue modulus $d$. At nonzero frequency $n$, the two-frame block operator averages $4096$ terms. The term for digits $a,b$ is group translation times $e^{2\pi i n(64a+b)/d}$. Pair the zero block with one of the two blocks having the same terminal. The norm is at most $1-(2/4096)(1-|\cos(\pi nA/d)|)$, where $A$ is chosen from $1963,3293$ with $nA$ nonzero modulo $d$. Concatenation of blocks multiplies the frequencies successively by $4096$. Within $1+\lceil\log_{4096} d\rceil$ consecutive blocks some $\|4096^j nA/d\|\ge1/(2\cdot4096)$, where the norm is distance to the nearest integer. Otherwise the nonzero distance starts at least $1/d$ and grows by a factor of $4096$ at each step. This gives a uniform strict contraction for each group of blocks. At frequency zero, three-frame convolution is bounded below on every group element and approaches uniformity exponentially. Fourier inversion gives the joint error $O(\exp[-ct/(1+\ln d)])$ for each residue and terminal. The inverse transform divides by $d$, absorbing the number of frequencies.
+
+### The saturated divisor ratio and integer minimum
+
+Let $h=\ln64$, $C=e^\gamma$, $a=v_2(q)$, and $H=2D(\operatorname{odd}q)$. Truncate the odd divisor sum at $\exp(\sqrt t)$ and apply the mixing bound termwise. The conditioning probability tends to $1/288$. The omitted weighted terms are bounded using the unconditional divisibility probability $1/d+64^{-t}$, multiplied by a bounded conditioning factor. Thus
+$$
+\mathbb E[H\mid G_t=g]=2\sum_{d\ {\rm odd}}d^{-2}+O(e^{-c'\sqrt t})
+=\pi^2/4+O(e^{-c'\sqrt t}).
+$$
+Write $x=\log_{64}q=t+\xi$ with $0\le\xi<1/6$, and set $b=H2^{-a-1}$. The exact margin is $C\ln[h(x+k)]-H+b64^{-k}$. The harmonic bound on the divisor sum gives $b=O(t)$. At sufficiently large $k=O(\ln t)$ the negative exponential increment is smaller than the positive logarithmic one, and the successive increment bounds preserve this order. Hence the minimum lies in this range. Taylor expansion there gives error $O((\ln t)^2/t^2)$. The dimensionless part of the linearized minimum is $\xi+\min_{k\ge0}(k+(tb/C)64^{-k})$, whose minimizer lies in the same range.
+
+Allow all integer $k$ temporarily and put $y=\log_{64}(63tb/(64C))$. Consecutive differences give a minimum at $k=\lceil y\rceil$ with value $y+f(\lceil y\rceil-y)$, where $f(w)=w+(64/63)64^{-w}$ for $0\le w\le1$. The endpoint values agree, giving a continuous periodic extension. Restoring $k\ge0$ changes the minimum by at most a constant times $(1+|y|)\mathbf1_{y<0}$. Since $H\ge2$ and the valuation in a uniform layer has a geometric tail, $\Pr(y<-u\mid g)=O(64^{-u}/t)$ uniformly for $u\ge0$. The expected clipping error in the original margin units is $O(t^{-2})$.
+
+### The common period and its first harmonic
+
+Fix a short leading word to approximate $\xi$ and a short final word to truncate $a$. Apply the joint mixing bound to the middle word, using that the fixed final word acts bijectively on odd residues and translates the group. Then remove the odd-divisor truncation using its expectation bound. Conditional on any terminal, $(\xi,a,H)$ converges jointly to $(\log_{64}(1+U),A,2Y)$. Here $U$ is uniform on $[0,1]$, $\Pr(A=j)=2^{-j-1}$, and $Y=\prod_{p\ {\rm odd}}D(p^{V_p})$ comes from independent valuations with $\Pr(V_p=v)=(1-1/p)p^{-v}$. The three variables are independent. The bounded first moments of $H$ give uniform integrability of $\ln H$, and $a$ has a uniform geometric tail. Setting $Z=\log_{64}[(63/(64C))Y2^{-A}]$ gives
+$$
+P(s)=(2\ln2-1)/h+\mathbb E Z+\mathbb E f(-s-Z).
+$$
+The periodic translates are uniformly continuous, so phase subsequences yield the margin expansion at all depths. Finiteness of the terminal group makes the remainder uniform.
+
+Put $\tau=2\pi$ and $\omega=\tau/h$. Integrating $w$ and $64^{-w}$ separately gives $|\widehat f_1|=h/(\tau\sqrt{h^2+\tau^2})$. The geometric law gives $|\mathbb E e^{i\omega A\ln2}|=1/\sqrt3$. Hence
+$$
+|\widehat P_1|
+=\frac{h}{\tau\sqrt{3(h^2+\tau^2)}}\prod_{p\ {\rm odd}}
+\left|(1-1/p)\sum_{v\ge0}p^{-v}\exp(i\omega\ln D(p^v))\right|.
+$$
+Use 192-bit intervals for $p\le10000$, bounding both components by the remaining geometric mass after it falls below $2^{-128}$. For the omitted primes, $\cos u\ge1-u^2/2$, $\ln D(p^{V_p})\le1/(p-1)$ and $\Pr(V_p>0)=1/p$ bound the tail modulus between $1-\omega^2/[4(10000-1)^2]$ and one. This gives $\pi|\widehat P_1|>0.1534874353$. Center the range of any continuous real periodic function at zero and integrate against a cosine with the phase of its first coefficient to obtain $\max P-\min P\ge\pi|\widehat P_1|$.
+
 ## Saving unused measurement records
 
 What changes if a device must report on every step but may carry unused labels forward? For the book's pure initial state and known retention schedule, measuring two independent copies in the computational basis supplies a candidate address. Another admissible case is an arbitrary initial state with $r_k=0$ for every $k$. In either case, accepting every match and accepting a mismatch with probability $r_k^2$ gives the desired conditional law.
