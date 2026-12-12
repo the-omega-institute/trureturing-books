@@ -1,0 +1,403 @@
+# Positive-clock quintic acquisition radii and centre optimization {#sec-appm-positive-clock-acquisition}
+
+[The zero-time quintic radius and drift transitions](appendix-m-quintic-acquisition.md) separate budget optimization from clock error. Here the original physical experiment is retained while deriving the positive-clock critical radius, its noiseless endpoint and the next correction after optimizing the centre. For $0<\kappa<1$, the exact balanced simple envelope is then evaluated, separating compact extrema from an unattained physical supremum. The [remote-noise and local-classification comparison](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-positive-clock) retains the entry to these results and the explicit operating points.
+
+The sharp zero-time boundary does not transfer directly to positive time: heat converts real gauge drift into a position displacement. The following manual derivation retains the original budgets; it is not Lean verification. Fix $y,\kappa>0$ and set
+
+$$
+\begin{aligned}
+\epsilon&=\sqrt c,& C_0&=c/y^2,&\alpha&=\kappa\epsilon/y,\\
+K&=2+c,&H(c)&=\frac1{8192(2+c)^2},&T&=y^2H(c),\\
+\sigma(\kappa)&=\min\{\kappa,\sqrt{12/7}\},&H_*&=1/32768.
+\end{aligned}
+$$
+
+These budgets stay fixed within each experiment. Sources remain real-rooted exact quintics of origin order one or two, with simple remaining roots, zero canonical Gaussian coefficient, $|a|<\alpha$, nonorigin inverse-square sum at most $C_0$, both raw and stripped initial reading moduli at most $K$, and the simple-class tail cap $1/4$. No exponential is applied before heat. The scalar of the same physical source is
+
+$$
+I_F(x,h)=\operatorname{Im}\left[-y\frac{(T_{y^2h}F)'(y(x+i))}{(T_{y^2h}F)(y(x+i))}\right],\qquad
+|x|\le b,\quad 0\le h\le H(c).
+$$
+
+Centres and clocks may be independently unknown for the two candidates; write $\beta_u=\beta_{\rm heat}$ for their unique critical robust radius. When both clocks are known and fixed at $H(c)$, write $\beta_f$ for the corresponding radius. Put $H=H(c)$, $b_0=\sqrt{1-2H}$, $\sigma=\sigma(\kappa)$ and $b_*=\sqrt{1-2H_*}$. For every fixed $\kappa>0$, finite constants $M_\kappa,c_\kappa>0$ exist such that, for $0<c<c_\kappa$, both radii lie in $(0,1)$ and satisfy
+
+$$
+\begin{aligned}
+\mathcal A(H)&=1-\frac{2H^2}{1-2H},\\
+b_{\rm app}&=b_0-2H\sigma\sqrt c-b_0\left(1-\frac{\sigma^2 \mathcal A(H)}3\right)c,\\
+|\beta_j-b_{\rm app}|&\le M_\kappa c^{3/2},\quad j\in\{u,f\},\\
+\beta_u&=\beta_f,\\
+\beta_j&=b_*-2H_*\sigma\sqrt c\\
+&\quad+\frac{-1+3H_*+(\sigma^2/3)(1-2H_*-2H_*^2)}{b_*}c
++O_\kappa(c^{3/2}).
+\end{aligned}
+$$
+
+Below the common radius there is a positive source-uniform additive scalar tolerance. At the critical point noiseless classification still succeeds, while every positive uniform tolerance fails. Above it actual quintics satisfying every original budget have identical scalars. Thus the admissible noiseless radius interval is closed at its critical point. Exact equality follows because both class extrema select the final clock, rather than from subtracting two asymptotic expansions. The argument below computes the optimized simple peak's order-$c^2$ coefficient with a uniform clock derivative.
+
+**Compactification retaining the original reading.** Write $\zeta=z/y$ and use reciprocal-root coordinates
+
+$$
+P_m(\zeta)=\zeta^m\prod_{i=1}^{5-m}(1-\epsilon v_i\zeta),\qquad
+p_2=\sum_i v_i^2\le1,\quad s=\sum_i v_i,\quad |s|\le\kappa.
+$$
+
+The lowest origin coefficient stays one; zero and repeated coordinates occur only in the compactification. Actual reciprocal roots are $\epsilon v_i/y$ and the drift is $-\epsilon s/y$. For $c<1/4$ the simple tail is at most $c$. At the initial point, put $u=\epsilon v$; then
+
+$$
+q_m(i,0)=A(u)+iB_m(u),\qquad
+A(u)=\sum_i\frac{u_i}{1+u_i^2},\quad B_m(u)=m+\sum_i\frac{u_i^2}{1+u_i^2}.
+$$
+
+Stripping subtracts the real number $\sum_i u_i$; each nonorigin term has modulus $u_i^2/\sqrt{1+u_i^2}$, so the total modulus is at most $m+c\le2+c$. The simple raw modulus is at most $1+2\sqrt c\le2+c$. Thus the exact compact parameter sets are
+
+$$
+\begin{aligned}
+U&=\{v\in\mathbb R^4:p_2\le1,\ |s|\le\kappa\},\\
+V_c&=\{v\in\mathbb R^3:p_2\le1,\ |s|\le\kappa,\ A(\epsilon v)^2+B_2(\epsilon v)^2\le(2+c)^2\}.
+\end{aligned}
+$$
+
+The double-class raw modulus constraint cannot be dropped. Uniformly on the unit ball,
+
+$$
+A(\epsilon v)^2+B_2(\epsilon v)^2=4+c(4p_2+s^2)+r,\qquad |r|\le9c^2.
+$$
+
+Indeed, $|A-\epsilon s|\le\epsilon^3$ and $|A|+\epsilon|s|\le2\sqrt3\epsilon$. With $q=B_2-2$, we have $0\le cp_2-q\le c^2$ and $q^2\le c^2$; the two squared-term errors are respectively less than $4c^2$ and at most $5c^2$. Since $p_2\ge s^2/3$, feasible vectors obey $7s^2/3\le4+10c$. Conversely set $s_c=(1-2c)\sigma(\kappa)$ and take all three coordinates equal to $s_c/3$. Its squared norm is at most $4/7$, and its raw squared modulus is at most $4+4c-7c^2+16c^3<(2+c)^2$ for $0<c<1/2$. Including reflection gives
+
+$$
+\sigma(\kappa)-3c\le\max_{v\in V_c}|s|\le\sigma(\kappa)+2c.
+$$
+
+This produces $\sqrt{12/7}$; retaining only the norm budget would incorrectly give $\sqrt3$.
+
+For sufficiently small $c>0$, the support can also be evaluated exactly. Put $R_c(v)=A(\epsilon v)^2+B_2(\epsilon v)^2$ and $\bar v=(s/3,s/3,s/3)$. Even analyticity strengthens the expansion above to a uniform $C^2$ remainder $O(c^2)$; for $\sum_iw_i=0$, it gives $w^T\nabla^2R_c\,w=8c\|w\|^2+O(c^2)\|w\|^2\ge4c\|w\|^2$. Permutation symmetry makes the gradient at $\bar v$ parallel to $(1,1,1)$. Integrating along the fixed-sum segment inside the unit ball gives $R_c(v)\ge R_c(\bar v)+2c\|v-\bar v\|^2$. Averaging therefore preserves the raw budget and drift, and improves the norm. With $t=\epsilon s/3$, direct calculation gives
+
+$$
+\begin{aligned}
+R_c(\bar v)&=\frac{4+25t^2}{1+t^2}=4+\frac{21t^2}{1+t^2},\\
+\sigma_c&=3\sqrt{\frac{4+c}{21-4c-c^2}},&
+\max_{v\in V_c}|s|&=\min\{\kappa,\sigma_c\}.
+\end{aligned}
+$$
+
+Indeed the raw budget is equivalent to $(21-4c-c^2)t^2\le c(4+c)$. For $c<1/4$, the denominator is positive and $\sigma_c<\sqrt3$, so the diagonal norm constraint holds automatically. Averaging proves the support upper bound; the diagonal vector at every permitted sum proves the reverse inclusion. Moreover $\sigma_c=\sqrt{12/7}(1+37c/168+O(c^2))$; the earlier explicit coarse bounds remain valid.
+
+Actual exact quintics are dense in both compact sets: contract the vector, then perturb to distinct nonzero coordinates, obtaining strict drift and norm slack. For $V_c$ the raw modulus must also improve. Put $\mathcal R(u)=A(u)^2+B_2(u)^2$; its even analyticity gives uniformly
+
+$$
+\frac d{d\lambda}\mathcal R(\lambda u)
+=2\lambda\left(4\|u\|^2+\left(\sum_i u_i\right)^2\right)+O(\lambda^3\|u\|^4)>0,
+\qquad 0<\lambda\le1,\quad 0<\|u\|\ll1.
+$$
+
+The leading term is at least $8\lambda\|u\|^2$ and uniformly dominates the remainder. Contraction therefore gives strict raw slack; the zero vector already has it. A sufficiently small generic perturbation preserves all constraints, including the stripped and simple-tail bounds proved above. This proves physical density without assuming a general raw constraint is star shaped.
+
+**Heat converts drift into centre displacement.** For a real-rooted source of degree at most five, product differentiation gives $|P^{(k)}/P|\le5!/(5-k)!$ on $\operatorname{Im}\zeta\ge1$. Hence, for $0\le h\le H_*$,
+
+$$
+\left|\frac{T_hP}{P}-1\right|\le20h+60h^2<\frac1{1000},\qquad
+T_h(\zeta f)=\zeta T_hf+2h(T_hf)'.
+$$
+
+All actual denominators are nonzero; positive heat is not assumed to preserve real-rootedness. Put $q_m^0=-(T_h\zeta^m)'/(T_h\zeta^m)$ and $j_m=\operatorname{Im}q_m^0(x+i,h)$. From $P_m=\zeta^m-\epsilon s\zeta^{m+1}+O(c)$ and the commutator above,
+
+$$
+\begin{aligned}
+q_{P_m}(\zeta,h)&=q_m^0(\zeta,h)+\epsilon s\left[1-2h(q_m^0)'(\zeta,h)\right]+O(c),\\
+I_{P_m}(x,h)&=j_m(x,h)-2h\epsilon s\,\partial_xj_m(x,h)+O(c)\\
+&=j_m(x-2h\epsilon s,h)+O(c).
+\end{aligned}
+$$
+
+On bounded centre intervals these remainders, including the needed centre and time derivatives, are uniform: finite polynomial heat, compactness and the denominator bound supply analytic Taylor estimates. The real first-order offset disappears on taking the imaginary part, while its heat-induced displacement remains. Direct calculation gives
+
+$$
+\begin{aligned}
+j_1(x,h)&=\frac1{1+x^2},&
+j_2(x,h)&=\frac{2(x^2+1-2h)}{(x^2-1+2h)^2+4x^2},\\
+b_0(h)&=\sqrt{1-2h},&j_2(b_0(h),h)&=1,\qquad
+\partial_xj_2(b_0(h),h)=-\frac1{b_0(h)}.
+\end{aligned}
+$$
+
+**Optimizing the simple centre.** For fixed $v\in U$ and $h\in[0,H_*]$, let $F(\epsilon,x;v,h)=I_{P_1}(x,h)$. At $\epsilon=0$ the entire family is $1/(1+x^2)$. On a closed radius interval near one, uniform convergence gives a fixed peak-height gap outside a small neighbourhood of zero. Inside it, uniform convergence of second derivatives gives $F_{xx}<-1$ for small $|\epsilon|$. Each source and clock therefore has exactly one interior maximizing centre $x_*$. Since $F_x(0)=O(\epsilon)$, the mean value theorem gives $x_*=O(\epsilon)$ uniformly in all parameters.
+
+Let $e_k$ be the degree-$k$ elementary symmetric function of the four coordinates, with $e_2=(s^2-p_2)/2$, and put $Q_j=T_hz^j$ in this paragraph. Finite heat gives an exact identity and its logarithmic-derivative expansion:
+
+$$
+\begin{aligned}
+T_hP_1&=Q_1-\epsilon sQ_2+ce_2Q_3-\epsilon^3e_3Q_4+c^2e_4Q_5,\\
+Q_1&=z,&Q_2&=z^2+2h,&Q_3&=z^3+6hz,\\
+A_s&=Q_2/Q_1=z+2h/z,&B_s&=Q_3/Q_1=z^2+6h,\\
+-\frac{(T_hP_1)'}{T_hP_1}
+&=-\frac1z+\epsilon sA_s'
++c\left[\frac{s^2}2(A_s^2)'-e_2B_s'\right]+O(\epsilon^3),\\
+\frac{s^2}2(A_s^2)'-e_2B_s'&=p_2z-\frac{4h^2s^2}{z^3}.
+\end{aligned}
+$$
+
+At $z=x+i$, the first-order imaginary term is $4h\epsilon sx/(1+x^2)^2$; the second-order coefficient has imaginary part $p_2-4h^2s^2$ at $x=0$. Reality and parity give $F(-\epsilon,-x;v,h)=F(\epsilon,x;v,h)$, because the heat polynomial at $(-\epsilon,-\bar z)$ is minus the conjugate of its original value. All odd total-degree terms in $(\epsilon,x)$ therefore vanish. The nonzero denominator gives analyticity on a fixed compact neighbourhood, with uniform Taylor remainders including one centre derivative. Hence
+
+$$
+\begin{aligned}
+F&=1-x^2+4h\epsilon sx+c(p_2-4h^2s^2)
++O((|x|+|\epsilon|)^4)\\
+&=1+cp_2-(x-2h\epsilon s)^2+O((|x|+|\epsilon|)^4),\\
+x_*&=2h\epsilon s+O(\epsilon^3),&
+\max_{|x|\le b}F&=1+cp_2+O(c^2).
+\end{aligned}
+$$
+
+The third line follows from the first-derivative equation at $x_*=O(\epsilon)$, whose derivative remainder is $O(\epsilon^3)$. Moving to the true peak cancels the order-$c$ drift penalty by completing the square. The bound $p_2\le1$ gives the upper peak estimate. For the reverse bound, $v=(1/2,1/2,-1/2,-1/2)$ is feasible for every $\kappa>0$. Slight contraction and perturbation within the sum-zero plane give distinct nonzero coordinates and actual sources retaining every budget, with peak heights approaching this compact value.
+
+**Why optimized peaks select the final clock.** The next coefficient and its clock derivative determine the exact cost of an unknown clock. Everything in this paragraph is uniform on the entire four-dimensional unit ball, $h\in[0,H_*]$ and $9/10\le b\le11/10$. The nonzero denominator gives joint real analyticity on a slightly extended parameter neighbourhood, including repeated or zero reciprocal coordinates; at $\epsilon=x=0$, we have $F_{xx}=-2$. The implicit function theorem and compactness therefore give one common analytic maximizing centre $x_*(\epsilon,v,h)$. Uniqueness and the parity relation above make $x_*$ odd in $\epsilon$ and the peak $M(c,v,h)=F(\epsilon,x_*;v,h)$ even. After shrinking the common neighbourhood, all needed derivatives of fixed finite order are uniformly bounded, including the mixed derivatives needed for two $v$ derivatives and one $h$ derivative.
+
+Put $p_j=\sum_{i=1}^4v_i^j$. Finite Laurent polynomials give every fourth-order coefficient explicitly:
+
+$$
+\begin{aligned}
+e_3&=(s^3-3sp_2+2p_3)/6,\\
+e_4&=(s^4-6s^2p_2+3p_2^2+8sp_3-6p_4)/24,\\
+Q_4&=z^4+12hz^2+12h^2,&Q_5&=z^5+20hz^3+60h^2z,\\
+C_s&=Q_4/z,&D_s&=Q_5/z,\\
+u_1&=-sA_s,&u_2&=e_2B_s,&u_3&=-e_3C_s,&u_4&=e_4D_s,\\
+L_1&=u_1,&L_2&=u_2-u_1^2/2,\\
+L_3&=u_3-u_1u_2+u_1^3/3,\\
+L_4&=u_4-u_1u_3-u_2^2/2+u_1^2u_2-u_1^4/4.
+\end{aligned}
+$$
+
+Here $L_j$ is the coefficient of $\epsilon^j$ in $\log[(T_hP_1)/z]$, using the analytic logarithm near one. Thus the negative logarithmic derivative is $-1/z-\sum_{j=1}^4\epsilon^jL_j'$ plus an analytic remainder. Differentiating at $z=x+i$ and retaining total degree at most four gives
+
+$$
+\begin{aligned}
+\operatorname{Im}(-1/z)&=1-x^2+x^4+O(x^6),\\
+\operatorname{Im}(-L_1')&=4hsx-8hsx^3+O(x^5),\\
+\operatorname{Im}(-L_2')&=p_2-4h^2s^2+24h^2s^2x^2+O(x^4),\\
+\operatorname{Im}(-L_3')&=[2(1+4h^2)p_3-32h^3s^3]x+O(x^3),\\
+\operatorname{Im}(-L_4')&=16h^4s^4-4h(1+4h^2)sp_3\\
+&\quad+(10h-1)p_4-2hp_2^2+O(x^2).
+\end{aligned}
+$$
+
+Set $\delta=x-2hs\epsilon$ and $E_h(v)=(10h-1)p_4-2hp_2^2$. Collecting these coefficients and using parity to remove every odd total degree gives the full jet
+
+$$
+\begin{aligned}
+F&=1+cp_2-\delta^2+\delta^4
++2(1+4h^2)p_3\epsilon^3\delta+c^2E_h(v)\\
+&\quad+O((|x|+|\epsilon|)^6),\\
+x_*&=2hs\epsilon+(1+4h^2)p_3\epsilon^3+O(\epsilon^5),\\
+M(c,v,h)&=1+cp_2+c^2E_h(v)+O(c^3),\\
+\partial_hM(c,v,h)&=c^2(10p_4-2p_2^2)+O(c^3).
+\end{aligned}
+$$
+
+One $x$ derivative of the analytic Taylor remainder has order five; one $h$ derivative still has order six. The critical-point equation at $x_*=O(\epsilon)$ first gives $\delta=O(\epsilon^3)$. Substitution then gives $0=-2\delta+2(1+4h^2)p_3\epsilon^3+O(\epsilon^5)$, proving the centre formula. Inserting it into $F$ makes both $\delta^2$ and $\epsilon^3\delta$ of order $O(\epsilon^6)$ and proves the peak expansion. Analytic evenness writes the peak remainder as $c^3R(c,v,h)$, where the $C^2_v$ norm of $R$ and one $h$ derivative are uniformly bounded. The $h$ derivative justifies the last line; the two $v$ derivatives will support exact optimization below. A value-only remainder would not supply these derivative controls. Moving the centre cancels both the order-$c$ drift penalty and all fourth-order $s,p_3$ terms.
+
+Four real coordinates satisfy the exact sum-of-squares identity
+
+$$
+4p_4-p_2^2=\sum_{i<j}(v_i^2-v_j^2)^2\ge0,\qquad
+10p_4-2p_2^2\ge\frac{p_2^2}{2}.
+$$
+
+Since $10h-1<0$, we have $E_h(v)\le(h/2-1/4)p_2^2$. For small $c$, the function $t\mapsto ct+(h/2-1/4)c^2t^2$ increases on $[0,1]$ and supplies the upper envelope bound. The balanced feasible vector above has $p_2=1,p_4=1/4,s=0$ and supplies the reverse bound. Therefore
+
+$$
+S(c,h):=\max_{v\in U}M(c,v,h)
+=1+c+(h/2-1/4)c^2+O(c^3).
+$$
+
+This assumes neither exact norm saturation nor that optimizing the coefficient selects an exact balanced maximizer. Uniformity of the peak remainder supplies a finite $A$ with $|M-(1+cp_2)|\le Ac^2$. If $p_2<1/2$, then $M\le1+c/2+Ac^2$, whereas the balanced feasible vector gives $M\ge1+c-Ac^2$. For sufficiently small $c$, the latter is strictly larger. Thus every compact maximizer at every clock has $p_2\ge1/2$.
+
+The uniform clock-derivative remainder supplies a finite $B$ with $\partial_hM\ge c^2p_2^2/2-Bc^3$. Choose $c$ so small that $Bc\le1/16$. Then $\partial_hM\ge c^2/16$ on the whole clock interval for each fixed source with $p_2\ge1/2$. For $h_1<h_2$, choose $v_1$ attaining the envelope at $h_1$. It remains feasible at $h_2$, because the original preparation budgets are independent of observation time. Integrating the derivative of this same source gives
+
+$$
+\begin{aligned}
+S(c,h_2)&\ge M(c,v_1,h_2)\\
+&\ge S(c,h_1)+\frac{c^2}{16}(h_2-h_1)>S(c,h_1).
+\end{aligned}
+$$
+
+No maximizing vector or envelope was differentiated, and not every source increases strictly: the zero vector has constant peak one. Every compact global maximizer with an unknown clock therefore selects $H(c)$. Physical density transfers its value to the actual supremum without asserting physical attainment. Let $S_f$ denote the fixed-final-clock envelope and $S_u=S_c$ the unknown-clock envelope. For all $b$ near one, the exact identity is
+
+$$
+S_u(b)=\max_{0\le h\le H(c)}S(c,h)=S(c,H(c))=S_f(b).
+$$
+
+Four nonorigin roots are essential to the sign argument. For example, the six coordinates $v=(-11,-10,-9,9,10,11)/\sqrt{604}$ have $p_2=1$ but $10p_4-2p_2^2=-13199/45602<0$. The additional degree-seven terms start at $\epsilon^5$ and leave the fourth-order jet unchanged. This example only limits extension of the individual clock-derivative argument to arbitrary degree; it does not determine the degree-seven global envelope.
+
+**The exact balanced envelope below drift cap one.** The preceding asymptotic and clock selection hold for every fixed $\kappa>0$, without classifying the exact reciprocal-vector maximizers. Now impose $0<\kappa<1$. There is $0<\widehat c_\kappa\le1/4$ such that, whenever $0<c<\widehat c_\kappa$, simultaneously for all $9/10\le b\le11/10$ and $0\le h\le H_*$, the complete maximizer set of $M(c,v,h)$ over $U$ consists of the permutations of
+
+$$
+v_0=(1/2,1/2,-1/2,-1/2)
+$$
+
+and the maximizing centre is exactly zero. This budget cutoff depends on fixed $\kappa$; no uniformity as $\kappa\to0$ or $\kappa\to1$ is asserted. The following is still a manual proof.
+
+First exclude competitors far from the balanced vectors. Put $r=p_2$, $q=p_4-r^2/4\ge0$ and $a_h=h/2-1/4$, so $E_h=a_hr^2-(1-10h)q$. Choose $|R|\le B$ and compare any maximizer with the feasible $v_0$. Since $a_h\ge-1/4$ and $1-r^2\le2(1-r)$,
+
+$$
+(c-c^2/2)(1-r)+(1-10h)c^2q\le2Bc^3.
+$$
+
+Both terms are nonnegative, giving $1-r=O(c^2)$ and $q=O(c)$ uniformly. Every limit of maximizers as $c\to0$ therefore has $r=1,q=0$; the sum-of-squares identity forces all four coordinate magnitudes to be $1/2$. Their sums can only be $-2,-1,0,1,2$. The fixed closed drift cap $\kappa<1$ permits only sum zero, hence permutations of $v_0$. Compactness now puts every maximizer in any prescribed collection of neighbourhoods of this finite orbit for sufficiently small budgets, uniformly in clock and the listed radii. Remote global competitors have thus been excluded first.
+
+Choose sufficiently small disjoint neighbourhoods whose closures and radial projections satisfy $|s|<\kappa$, with the projections lying in the corresponding sphere-chart neighbourhoods. The preceding $C^1_v$ expansion and homogeneity give
+
+$$
+v\cdot\nabla_vM=2cp_2+4c^2E_h(v)+O(c^3)>0
+$$
+
+uniformly there, since $p_2$ stays away from zero. If a maximizer had $p_2<1$, a small outward radial displacement would preserve the inactive drift constraint and unit-ball constraint while increasing the peak, a contradiction. Thus every maximizer has exactly $p_2=1$. No arbitrary vector with an active drift constraint has been radially enlarged.
+
+On the unit sphere, $E_h=(10h-1)p_4-2h$. At $v_0$, $\nabla p_4=v_0$ and the ordinary Hessian is $3I$, so the sphere Hessian is $2I$. Consequently
+
+$$
+\begin{aligned}
+\operatorname{Hess}_{\rm sphere}E_h(v_0)&=2(10h-1)I,\\
+v(w)&=\frac{v_0+w}{\sqrt{1+\|w\|^2}},\qquad w\cdot v_0=0.
+\end{aligned}
+$$
+
+The first matrix is uniformly negative definite on the entire clock interval. Continuity gives a fixed convex ball in the second line's coordinates where the Hessian of $E_h\circ v$ is uniformly negative definite. On the sphere the peak's leading nonconstant term is $c^2E_h$, so the $C^2_v$ remainder keeps $M\circ v$ strictly concave for sufficiently small $c$. The same chart construction applies at every permutation.
+
+Exact stationarity must also be proved; an asymptotic critical point does not suffice. Swapping either the first pair or the second pair preserves the peak and fixes $v_0$, so $\nabla M(v_0)=(A,A,B,B)$. Replacing $v$ by $-v$ reflects the centre and preserves the peak. Composing it with exchange of the two pairs fixes $v_0$ and forces $B=-A$. The gradient is therefore exactly parallel to $v_0$, with zero sphere gradient. Strict concavity in the convex chart makes it the unique maximum there. Every global maximizer has already been placed in these neighbourhoods and on the unit sphere, so the complete maximizer set is the stated permutation orbit. No reciprocal-vector correction moving with $c$ has been omitted. The balanced polynomial is odd and its scalar is even in $x$; uniqueness of the maximizing centre makes that centre exactly zero.
+
+This gives a closed peak formula. Finite heat acts directly on the balanced polynomial:
+
+$$
+\begin{aligned}
+P_{\rm bal}(z)&=z(1-cz^2/4)^2,\\
+T_hP_{\rm bal}&=z-\frac c2(z^3+6hz)
++\frac{c^2}{16}(z^5+20hz^3+60h^2z),\\
+D_{\rm bal}&=1+(1/2-3h)c+(1-20h+60h^2)c^2/16,\\
+N_{\rm bal}&=1+(3/2-3h)c+(5-60h+60h^2)c^2/16,\\
+S(c,h)&=N_{\rm bal}/D_{\rm bal}.
+\end{aligned}
+$$
+
+Indeed $T_hP_{\rm bal}(i)=iD_{\rm bal}$ and $(T_hP_{\rm bal})'(i)=N_{\rm bal}$, with $D_{\rm bal}>0$ on the listed clock interval. Exact differentiation gives
+
+$$
+\begin{aligned}
+\partial_hS&=\frac{c^2}{D_{\rm bal}^2}
+\left[\frac12+\frac{3(1-10h)}4c
++\frac{5(1-12h+60h^2)}{32}c^2\right]>0,\\
+S(c,h)&=1+c+(h/2-1/4)c^2
++\frac{1+4h-36h^2}{16}c^3+O(c^4).
+\end{aligned}
+$$
+
+Positivity uses $1-10h>0$ and $1-12h+60h^2=60(h-1/10)^2+2/5>0$. Thus the exact unknown-clock simple supremum is this fraction at the original $h=H(c)$, consistently with the earlier final-clock theorem on its wider domain. The $c^3$ coefficient here belongs to the simple peak, not a new acquisition-radius coefficient. The complete double/simple radius curve has not been evaluated.
+
+Every compact maximizer has two repeated positive and two repeated negative reciprocal coordinates, violating the physical promise of simple nonorigin roots. No actual source therefore attains this supremum. Conversely, for $0<d<1/10$ take
+
+$$
+\begin{aligned}
+v_d&=\frac{(1/2+3d,\ 1/2+d,\ -1/2+d,\ -1/2-5d)}{1+10d},\\
+\sum_i(v_d)_i&=0,&p_2(v_d)&=\frac{1+8d+36d^2}{(1+10d)^2}<1.
+\end{aligned}
+$$
+
+Its coordinates are distinct and nonzero, and it tends to $v_0$. Its drift is zero, strictly less in modulus than positive $\alpha$. The raw reading modulus is at most $1+2\sqrt c\le2+c$, the stripped modulus at most $1+c\le2+c$, and the tail at most $c<1/4$. These are actual exact quintics satisfying every original budget. Continuity of the reading at $x=0$ proves that the physical supremum is precisely $S$ despite nonattainment. The normalized $y$ scaling does not change these checks.
+
+The restriction $\kappa<1$ is sharp for this assertion covering every clock. At $h=0$, put $w=(1/2,1/2,1/2,-1/2)$, with $p_2=1,s=1$. The actual rational reading $F_w(x)=I_{P_w}(x,0)$ of $P_w(z)=z(1-\epsilon z/2)^3(1+\epsilon z/2)$ satisfies
+
+$$
+F_w(0)=\frac{N_{\rm bal}(c,0)}{D_{\rm bal}(c,0)},\qquad
+F_w'(0)=\frac{\epsilon^3}{2(1+c/4)^2}>0.
+$$
+
+A sufficiently small positive centre therefore gives a value strictly above the balanced peak. The vector $w$ is compact-feasible for $\kappa\ge1$. Even at $\kappa=1$, slight contraction followed by perturbation to distinct nonzero coordinates makes the drift strict and the norm less than one, while continuity preserves the strict improvement. All other budgets follow from the same bounds above. The failure is therefore not an artifact of repeated roots or non-strict drift. This excludes extending the balanced-optimizer assertion uniformly to $\kappa\ge1$; it neither classifies maximizers there nor locates a transition at a fixed positive final clock.
+
+**Endpoint localization and the robust threshold.** Let $S_c(b)$ be the maximum scalar over $U$, $|x|\le b$, $0\le h\le H(c)$, and $D_c(b)$ the corresponding minimum over $V_c$. Compactness, continuity and physical density identify these with the physical supremum and infimum. Substituting $x=br$, $|r|\le1$, proves continuity in $b$; $S_c$ is nondecreasing and $D_c$ nonincreasing. The preceding peak calculation gives $S_c(b)=1+c+O(c^2)$ near one, with each maximizing simple centre at $O(\epsilon)$.
+
+The double minimum occurs exactly at $x=\pm b,h=H(c)$. To justify this, the zero-time baseline $2/(1+x^2)$ has a fixed strict gap between $|x|\le9/10$ and outer endpoints near one; it persists throughout $[0,H_*]$ and under the uniform small-$c$ perturbation. Derivative signs on the outer strip follow directly from these polynomials:
+
+$$
+\begin{aligned}
+\mathcal D&=(x^2-1+2h)^2+4x^2,\\
+N_x&=(1+x^2)^2+4h(1-x^2)-12h^2,&\partial_xj_2&=-4xN_x/\mathcal D^2,\\
+N_h&=3x^4+2x^2-1+4h(x^2+1)-4h^2,&\partial_hj_2&=-4N_h/\mathcal D^2.
+\end{aligned}
+$$
+
+On $9/10\le|x|\le11/10$, $0\le h\le H_*$, both $N_x,N_h>0$: the perturbation in the first is less than $1/1000$ in absolute value, while $(1+x^2)^2\ge1$; the heat-free part of the second exceeds two. The denominator has positive lower and finite upper bounds there, so both negative derivatives have uniform strict margins, preserved by the actual sources in $C^1$. Moving outwards in position and forwards in time reduces the reading. Reflecting all reciprocal roots reflects the centre, so the two endpoint envelopes agree. Thus
+
+$$
+D_c(b)=\min_{v\in V_c}I_{P_2}(b,H(c)),\qquad
+D_c(\beta_{\rm heat})=S_c(\beta_{\rm heat}).
+$$
+
+Each function in the first minimum has a negative $b$ derivative uniformly bounded away from zero. Using a minimizing vector at the smaller endpoint and integrating proves that $D_c$, hence $D_c-S_c$, is locally strictly decreasing. The gap is positive at radius zero and negative at $b=1$, since $H(c)\to H_*>0$, $j_2(1,H(c))<1$ and $S_c(1)\ge1$. Uniform baseline estimates confine every zero to a small neighbourhood of $b_0(H(c))$. Continuity and strict decrease give exactly one zero; global monotonicity makes the gap positive below it and negative above it. The fixed-final-clock double envelope is also $D_c$, while $S_f=S_u$ throughout this neighbourhood. The two exact gaps coincide, so their unique zeros satisfy $\beta_f=\beta_u$.
+
+Half the positive gap is the midpoint threshold tolerance. At the critical point physical density supplies opposite-label records arbitrarily close together, whose midpoint defeats every positive uniform tolerance. Above it, density supplies an actual simple reading $s_0<2$ and a smaller actual double endpoint reading. At centre zero the same double source and clock give $2+O(\epsilon)>s_0$; nonzero denominators and the intermediate value theorem yield an exact scalar collision. Larger radii reuse a witness just above the threshold. The same proof works with both clocks fixed at $H(c)$: the simple-envelope bound $1+O(c)$ and centre-zero comparison still hold.
+
+**An exact double envelope unattained by physical sources.** Choose a fixed small closed neighbourhood $J\subset(9/10,11/10)$ of the limiting radius $b_0(H_*)$; it contains the critical radius for sufficiently small $c$. The following statements are uniform for $b\in J$. Put $H=H(c)$, $z=b+i$, $Q_j=T_Hz^j$, $A_0=Q_3/Q_2$ and $B_0=Q_4/Q_2$; primes denote $z$ derivatives. With $e_2=(s^2-p_2)/2$, $e_3=v_1v_2v_3$, the exact identity $T_HP_2=Q_2-\epsilon sQ_3+ce_2Q_4-\epsilon^3e_3Q_5$ gives this logarithmic-derivative expansion:
+
+$$
+\begin{aligned}
+F_{c,b}(v)&:=I_{P_2}(b,H)=j_2(b,H)+\epsilon s\ell+c(ap_2+ds^2)+O_{C^2}(\epsilon^3),\\
+\ell&=\operatorname{Im}A_0'=-2H\partial_xj_2,&
+d&=\tfrac12\operatorname{Im}[(A_0^2)'-B_0'],\\
+B_0&=z^2+10H-\frac{8H^2}{z^2+2H},&
+a&=\tfrac12\operatorname{Im}B_0'=1+8H^2\operatorname{Im}\frac z{(z^2+2H)^2}>\frac{99}{100}.
+\end{aligned}
+$$
+
+The remainder includes two derivatives in $v$: finite heat polynomials and the nonzero denominator are analytic on a fixed compact neighbourhood, so parameter Taylor estimates and these derivatives are uniform. The last bound uses $|z|<3/2$ and $|z^2+2H|\ge1-2H$, giving $a\ge1-12H_*^2/(1-2H_*)^2>99/100$. In fixed-sum directions the second derivatives of the $s,s^2$ terms vanish, so $w^T\nabla^2F_{c,b}\,w=2ca\|w\|^2+O(c^{3/2})\|w\|^2\ge c\|w\|^2$. Symmetry and integration along the same fixed-sum segment therefore give the strict variance bound
+
+$$
+F_{c,b}(v)\ge F_{c,b}(\bar v)+\frac c2\|v-\bar v\|^2.
+$$
+
+The averaged vector remains feasible, so every compact minimizer is diagonal. Put $g(s)=F_{c,b}(s/3,s/3,s/3)$; then $g'(s)=\epsilon\ell(b,H)+O(c)$ uniformly for $|s|\le\sqrt3$. Since $H(c)\ge H_*/2>0$, the strict spatial derivative sign gives a uniform positive lower bound for $\ell$. Sufficiently small $c$ makes $g'>0$; its retained $O(c)$ term cannot be ignored. The unique right-endpoint compact vector and the entire local double envelope are consequently
+
+$$
+\begin{aligned}
+s_*&=-\min\{\kappa,\sigma_c\},&t_*&=\epsilon s_*/3,&v_*&=(s_*/3,s_*/3,s_*/3),\\
+W_t&=Q_2-3tQ_3+3t^2Q_4-t^3Q_5,&
+D_c(b)&=\operatorname{Im}\left[-\frac{W_{t_*}'(b+i,H)}{W_{t_*}(b+i,H)}\right].
+\end{aligned}
+$$
+
+Here $Q_j(z,H)=T_Hz^j$; the unique left-endpoint vector is $-v_*$. Since $\kappa>0$, we have $t_*\ne0$, and $z^2(1-t_*z)^3$ has a triple nonorigin root, excluded by the physical simple-root promise. Every actual double vector is non-diagonal, making the variance bound strict. Endpoint and clock localization thus put every one of its allowed readings strictly above $D_c(b)$. First contract $v_*$ to $\lambda v_*$, $\lambda<1$; the exact raw formula supplies strict slack. Add a sufficiently small $(\delta,0,-\delta)$ to make the coordinates distinct and nonzero. As $\lambda\uparrow1,\delta\to0$, all budgets hold and actual endpoint readings tend to $D_c(b)$. It is the true physical infimum, but is unattained.
+
+At $b=\beta_{\rm heat}$ put $\Theta=S_c(b)=D_c(b)$. Every actual simple scalar is at most $\Theta$; every actual double scalar is strictly greater than $\Theta$. Declaring reports at or below $\Theta$ simple therefore classifies exactly, without deciding whether the simple supremum is attained. Physical approximation in both classes still defeats every positive uniform error allowance. No positive margin or closed-form algorithm for the threshold is asserted. The known fixed-final-clock variant shares this envelope and critical radius, so the same endpoint proof applies. Optimizer selection requires sufficiently small budgets, rather than every $c<1/4$. It is not uniform as the clock cutoff tends to zero, since $\ell=0$ at zero time.
+
+**The next radius coefficient and the cost of unknown clocks.** Now write $H=H(c)$, $b_0=b_0(H)$ and $\sigma=\sigma(\kappa)$. The exact support formula and the 1-Lipschitz property of $\min\{\kappa,\cdot\}$ give $s_*=-\sigma+O(c)$, including at $\kappa=\sqrt{12/7}$. Substitution into the exact double expansion, with $p_2=s_*^2/3$, gives uniformly for $b\in J$
+
+$$
+D_c(b)=j_2(b,H)-\epsilon\sigma\ell(b,H)
++c\sigma^2\left(\frac{a(b,H)}3+d(b,H)\right)+O_\kappa(\epsilon^3).
+$$
+
+The $O(c)$ support correction contributes only $O(\epsilon^3)$; the original raw-reading cap $\sqrt{12/7}$ cannot be replaced by $\sqrt3$. At $z=b_0+i$, we have $Q_2=2ib_0$. Direct differentiation of $B_0=z^2+10H-8H^2/Q_2$ and $A_0=z-2Hq_2^0$ gives
+
+$$
+\begin{aligned}
+j_2&=1,&j_{2,x}&=-1/b_0,&j_{2,xx}&=3/b_0^2-2,\\
+a&=1-2H^2/b_0^2=\mathcal A(H),&d&=2H^2j_{2,xx},&\ell_x&=-2Hj_{2,xx}.
+\end{aligned}
+$$
+
+Insert a trial radius $b_0+B_1\epsilon+B_2c$ into the double expansion. The first-order coefficient is $j_{2,x}B_1-\sigma\ell$, so $B_1=-2H\sigma$. Its second-order coefficient is
+
+$$
+\begin{aligned}
+j_{2,x}B_2+\tfrac12j_{2,xx}B_1^2-\sigma\ell_xB_1
++\sigma^2(a/3+d)
+&=j_{2,x}B_2+\sigma^2a/3,\\
+B_2&=-b_0(1-\sigma^2\mathcal A(H)/3).
+\end{aligned}
+$$
+
+The first line uses $d=2H^2j_{2,xx}$ to cancel the displacement curvature terms. Setting it equal to the simple peak's order-$c$ coefficient one gives the second line. Consequently $D_c(b_{\rm app})-(1+c)=O_\kappa(c^{3/2})$. All Taylor derivatives are bounded on $J$, and both actual gaps $G_j=D_c-S_j$ have this residual at the trial radius. The strict double derivative bound and monotonicity of the simple envelopes give a fixed $\gamma>0$ with $G_j(b_2)-G_j(b_1)\le-\gamma(b_2-b_1)$ for $b_1<b_2$. Comparing with the unique zero gives $|\beta_j-b_{\rm app}|\le|G_j(b_{\rm app})|/\gamma$. Thus coefficient matching yields a genuine remainder bound.
+
+The original clock itself satisfies $H(c)=H_*(1-c+O(c^2))$, so $b_0(H(c))=b_*+(H_*/b_*)c+O(c^2)$. Expanding $b_{\rm app}$ proves the stated constant-coefficient formula; freezing the clock at $H_*$ would lose $H_*/b_*$. Clock-set inclusion and $0\le S_u-S_f\le Cc^2$ alone give $0\le\beta_f-\beta_u\le Cc^2/\gamma$ by the same strict-decrease bound, stronger than subtracting two $O(c^{3/2})$ expansions. Here final-clock selection gives the sharper identity $S_u=S_f$, so the gaps and radii coincide exactly: the earlier nonnegative $O_\kappa(c^2)$ radius difference is identically zero.
+
+The constants $M_\kappa,c_\kappa$ and new remainder bounds are existential and unevaluated. The simple-envelope remainder is $O(c^3)$; no new order-$c^{3/2}$ radius coefficient or complete positive-time minimax curve is evaluated. The simple final-clock argument is uniform down to $h=0$, but double-optimizer selection still requires $H\sqrt c$ to dominate $O(c)$ and is therefore nonuniform as the clock cutoff tends to zero. The formal order-$c$ coefficient $-1+\sigma^2/3$ obtained by sending $H\to0$ after the small-budget expansion need not equal the actual zero-time coefficient; it is not a crossover formula when $\sqrt c$ and $H$ are comparable. Every earlier explicit zero-time estimate is retained. Scalar collisions imply neither full complex equality, actual $\Xi$ simplicity nor other arithmetic generalizations. The original page's [two positive-time operating points](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-wider-window) still supply explicit noise constants.
