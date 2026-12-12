@@ -318,31 +318,17 @@ $$
 
 令锚权为一、两个间距权为零。记 $F_c$ 为归一化代价，$q_c(m)$ 为其在等深点 $(m,m)$ 沿单位反对角方向 $d_-=(1,-1)/\sqrt2$ 的曲率。令 $P(x)=40-76x+53x^2-24x^3$。
 
-::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="固定上限的径向极小值与分离样本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold"}
+::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="固定上限的径向极小值与分离样本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum"}
 对任意实数 $c,m$，若 $m>0$ 且 $cm<1$，则
 
 $$
 q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5},\qquad q_c'(m)=-\frac{P(cm)}{2(1-cm)^2m^6}.
 $$
 
-$P$ 的唯一实根 $\rho$ 位于 $(0.82224,0.82225)$。对每个 $0<c<1$，$q_c$ 在 $0<m\le1$ 上的唯一极小点是 $\min(1,\rho/c)$。若 $c>\rho$，存在 $0<u<v\le1$，使 $F_c$ 在 $(u,v)$ 沿 $d_-$ 的曲率严格小于 $q_c(1)$。取 $c=1/2$，$F_c$ 在 $(1/2,1)$ 沿单位方向 $(-7/25,24/25)$ 的曲率严格小于 $q_{1/2}(3/4)$。
+$P$ 的唯一实根 $\rho$ 位于 $(0.82224,0.82225)$。对每个 $0<c<1$，$q_c$ 在 $0<m\le1$ 上的唯一极小点是 $\min(1,\rho/c)$。若 $c>\rho$，存在 $0<u<v\le1$，使 $F_c$ 在 $(u,v)$ 沿 $d_-$ 的曲率严格小于 $q_c(1)$。取 $c=1/2$，$F_c$ 在 $(1/2,1)$ 沿单位方向 $(-7/25,24/25)$ 的曲率严格小于 $q_{1/2}(3/4)$。 在全部分离深度 $0<u<v\le1$ 和全部欧氏单位方向 $d$ 上，Hessian 的下确界是 $q_c(m_*)$，其中 $m_*=\min(1,\rho/c)$。每个分离样本的单位方向 Hessian 值都严格大于该下确界。
 :::
 
-在等深点沿反对角线求两次导数得到曲率公式，$P$ 的符号决定径向单调性，连续性把内部极小点相对于角点的严格改进传到分离样本。固定均值的例子给出 $1420488/78125<25472/1215$，表明同均值的对角曲率并非所有方向的下界。
-
-#### 固定上限的精确曲率下确界
-
-::: {.theorem #thm-app-m-nyman-fixed-cap-global-infimum title="固定上限的最优曲率与不可达性" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum"}
-设 $0<c<1$，记 $m_* = \min(1,\rho/c)$。在全部分离深度 $0<u<v\le1$ 和全部欧氏单位方向 $d$ 上，$D_d^2F_c(u,v)$ 的下确界是 $q_c(m_*)$。每个这样的曲率值都严格大于该下确界。
-:::
-
-::: {.proof #pf-app-m-nyman-fixed-cap-global-infimum}
-记 $m=(u+v)/2$ 为均值，$g=(v-u)/2$ 为半间距。沿正交归一的均值与间距方向表示 Hessian，并减去 $q_c(m_*)I$。由径向极小值，$q_c(m_*)$ 是每个 $m$ 处的对角曲率下界。正间距带来的附加项使间距方向的对角元严格为正。行列式可先消去正分母。当 $c<\rho$ 时，令 $c=\rho r/(1+r)$、$u/v=1/(1+2s)$、$v=1/(1+w)$，其中 $r,w\ge0$ 且 $s>0$。当 $c\ge\rho$ 时，令 $x=cm$，在 $x=\rho$ 两侧分别令 $x=\rho/(1+r)$ 和 $x=(\rho+r)/(1+r)$，其中 $r\ge0$。用 $P(\rho)=0$ 约化所得的系数多项式，再用 $\rho$ 的有理界核验系数非负，并在 $s>0$ 时得到严格为正的贡献。两个正主子式给出所有单位方向的严格下界。
-
-对充分小的 $h>0$，$(m_*-2h,m_*-h)$ 是合法的分离深度对。由连续性，它沿 $d_-$ 的曲率趋于 $q_c(m_*)$。当 $m_*=1$ 时，这条路径仍然适用。完整证明由 Lean 内核验证。
-:::
-
-临界值 $c=\rho$ 决定给出精确极限的等深位置。这个下界适用于两个间距权均为零的纯锚代价。间距权为正时，相同等深点附近的 Hessian 可能出现奇性，因此间距权趋零时最优曲率是否收敛需要另行证明。
+在等深点沿反对角线求两次导数得到曲率公式，$P$ 的符号决定径向单调性，连续性把内部极小点相对于角点的严格改进传到分离样本。固定均值的例子给出 $1420488/78125<25472/1215$，表明同均值的对角曲率并非所有方向的下界。 为了得到精确下界，在均值与间距基底中从 Hessian 减去 $q_c(m_*)I$。由径向下界，正间距处的间距方向对角元严格为正。对行列式消去正分母后，代入非负比值变量，按 $c=\rho$ 分区，并在上限达到阈值的区域内按 $cm=\rho$ 再分区。利用 $P(\rho)=0$ 约化，并用 $\rho$ 的有理端点界核验正性。令 $h\downarrow0$，$(m_*-2h,m_*-h)$ 沿 $d_-$ 的 Hessian 趋于 $q_c(m_*)$，这条路径也适用于 $m_*=1$。定理使用零间距权。从正间距权取极限，还需控制等深点附近的奇异 Hessian。
 
 #### 弱锚权的五次根位移
 
