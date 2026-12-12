@@ -69,6 +69,25 @@ $$
 
 当 $w=0$ 时，系数由 $(A+D)y^2+b/y^3$ 的最小值给出。若 $w\ge (3b/(2A))^{1/5}$，$Ay^2+b/y^3$ 的最优点已满足 $y\le w$，因此径向项在最优点为零。定理适用于有限 $w$，也包含份额取零或一的情形。
 
+## 上限给最优半间距留下足够空间
+
+有限偏移公式中，一旦径向最优点为最优半间距留下足够空间，系数就取内部情形的值。有些振荡或发散的偏移也给出相同系数。
+
+::: {.theorem #thm-app-m-nyman-saturated-moving-cap-weak-gap title="逼近径向临界值时的内部曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedMovingCapWeakGap.saturated_moving_cap_weak_gap_asymptotic"}
+令 $t=\varepsilon^{1/5}\downarrow0$，且 $c(t)\to\rho$。锚定权重为一，两个间距权重为 $t^5s(t)$ 和 $t^5(1-s(t))$，其中 $s(t)$ 最终位于 $[0,1]$。令 $Q(t)=Q_{c(t)}(t^5)$、$k=(3b/(2A))^{1/5}$ 及 $W(t)=(1-\rho/c(t))/t$，其中 $A,b$ 取自有限偏移公式。若对每个 $r<k$，最终都有 $W(t)>r$，则最终 $c(t)>\rho$，并且
+$$
+\lim_{t\downarrow0}\frac{Q(t)-q_{c(t)}(\rho/c(t))}{t^2}
+=\min_{y>0}\left(Ay^2+\frac b{y^3}\right)=\frac53 Ak^2.
+$$
+:::
+
+::: proof
+对趋近下确界的样本，锚定项有半间距的二次下界，对角径向超额非负。两个间距项缩放后给出相同的极点系数 $b$。恢复样本取半间距 $tk$、平均深度 $1-t\max(k,W(t))$ 和反对角单位方向。径向位移除以 $t$ 后为 $(k-W(t))_+$，趋于零。其余两项给出内部最小值。完整证明由 Lean 内核核验。
+:::
+
+偏移条件允许 $W(t)$ 从下方逼近 $k$，也涵盖零点附近的 $c(t)=\rho/(1-\sqrt{t})$，此时 $W(t)=1/\sqrt{t}$ 发散。若偏移收敛到小于 $k$ 的值，有限偏移公式中仍保留径向项。
+
+
 ## 从临界值下方较慢逼近
 
 若上限从临界值下方逼近，且偏移远大于 $\varepsilon^{1/5}$，边界处的径向斜率主导锚定曲率超额。
