@@ -737,7 +737,91 @@ The second line follows by substituting $X-R=\epsilon^3p_3+O(\epsilon^5)$ into t
 
 Finally transfer these witnesses to physical sources. Multiply each compact branch by $1-\delta$, then add a generic zero-sum perturbation of norm less than $\delta/100$, making the four reciprocals distinct and nonzero while retaining strict drift and norm slack. The original raw reading, stripped reading and tail remain bounded respectively by $1+2\sqrt c\le2+c$, $1+c\le2+c$ and $c<1/4$. Analytic bounds give $\nabla_vM=O(c)$; taking $\delta=o(c^2)$ makes the peak loss $o(c^3)$. The nonzero denominator and continuous peak location transfer the contrast, centred-record and noise-overlap asymptotics to these exact quintics. The nonzero $\tau$ derivative at the exact contrast collision persists under sufficiently small source perturbations, so retuning $e$ retains an exact collision. Repeated coordinates still prevent physical attainment of the compact maximum.
 
-These estimates include $h=0$ and are uniform over the permitted clocks; independently optimized clocks still use exactly the original $h=H(c)$. The same leading term also applies to a single observation at any permitted clock, without treating different sources' clocks as equal. In physical coordinates the height is $y$, horizontal displacements are $\pm y/4,\pm y/2$, and centre error is $ye$; source distances retain the budget-normalized reciprocal metric. This geometric discriminator for finite simple sources gives neither a degree-free conclusion nor actual $\Xi$ simplicity, an independent arithmetic RH route or general Hecke, Dedekind or Artin GRH. We now return to the original simple/double endpoint and radius question.
+**One reading with the original zero registered.** The preceding noise lower bound depends on the centre location being unreported. If the prepared simple zero's original coordinate is known and the same permitted clock $0\le h\le H(c)$ is supplied, heat-induced displacement becomes an observable signal. Retain the first-switch window and the same compact simple-source class, with $S-M(c,v,h)\le\rho$. This assumes source near-optimality; the reading below does not certify it. All constants and small-budget cutoffs remain existential, unevaluated results of manual derivation.
+
+Read only at the original coordinate $x=1/2$ and subtract a balanced reference computed from the known parameters. To distinguish this reference from the balanced peak $B$, denote it by $J_0$:
+
+$$
+\begin{aligned}
+J_0(c,h)&=I_{v_0}(1/2,h),&Y_v&=I_v(1/2,h)-J_0(c,h),\\
+w(c,h)&=\sqrt c\left(\frac{32}{25}h+\frac c4\right)>0,\\
+A_0&=1-3ch+\frac{15}{4}c^2h^2,&A_2&=-\frac c2+\frac54c^2h,&A_4&=\frac{c^2}{16},\\
+J_0(c,h)&=\operatorname{Im}\left[-\frac{A_0+3A_2z^2+5A_4z^4}
+{z(A_0+A_2z^2+A_4z^4)}\right],\qquad z=1/2+i.
+\end{aligned}
+$$
+
+This formula follows from $T_hP_{v_0}(z)=z(A_0+A_2z^2+A_4z^4)$, with a nonzero denominator by the preceding bound. It requires neither another reference-source measurement nor the unknown source's peak location. Let $\eta$ bound the total deterministic additive error in $Y_v$, including any numerical reference-evaluation error; no probabilistic assumption is made.
+
+Reuse local-root deflation to prove a uniform single-reading expansion. Since $f'(1/2)=-16/25$, $\ell_1=cr+O(c^2)$, $\ell_2=\epsilon^3p_3+O(\epsilon^5)$ and $\ell_3=O(c^2)$, throughout the unit ball and permitted clocks,
+
+$$
+\begin{aligned}
+I_v(1/2,h)&=f(1/2)+cr
++\epsilon\left(\frac{32}{25}hs+cp_3\right)+O(c(h+c)),\\
+Y_v&=c(r-1)+\epsilon\left(\frac{32}{25}hs+cp_3\right)
++O(c(h+c)).
+\end{aligned}
+$$
+
+Explicitly, $f(1/2-R)=f(1/2)-Rf'(1/2)+O(R^2)$; the root-expansion correction is $O(h^2\epsilon^3+\epsilon^5)$, and $R^2=O(h^2c+\epsilon^{10})$. Using $h^2\le H_*h$ bounds these errors and the remote remainder by $O(c(h+c))$; expanding the balanced reference in the same way gives the second line. Thus relative precision is retained when $h/c$ tends to zero, a finite value or infinity.
+
+Put $d_\rho=C\sqrt\rho/c$. The preceding stability theorem gives both distance at most $d_\rho$ to $W_0\cup W_1$ and $1-r\le C\rho/c$. The latter is essential: orbit distance tending to zero alone would not control $c(r-1)$ at the smaller zero-clock signal scale. For $0\le\rho\le c^2$, use $w\ge c^{3/2}/4$ to obtain
+
+$$
+\frac{|c(r-1)|}{w}\le C\frac\rho w\le C\sqrt c,
+\qquad \frac{c(h+c)}w\le C\sqrt c.
+$$
+
+On the unit ball, $s$ and $p_3$ are respectively $2$- and $3$-Lipschitz. Both vanish on $W_0$; the positive-sum $v_\kappa$ has $s=\kappa=1+O(\epsilon)$ and $p_3=1/4+O(\epsilon)$, with both signs reversed under reflection. Therefore, uniformly for sufficiently small $c$,
+
+$$
+\begin{aligned}
+\frac{|Y_v|}w&\le C_1(d_\rho+\sqrt c),&&\text{near }W_0,\\
+\left|\frac{|Y_v|}w-1\right|&\le C_1(d_\rho+\sqrt c),&&\text{near }W_1.
+\end{aligned}
+$$
+
+Here each case means distance at most $d_\rho$ to that orbit. When $\rho=o(c^2)$, the uniformly separated orbits give a unique nearby type. These bounds and the triangle inequality show that, along every parameter family satisfying the following conditions, threshold $|Y_{\rm obs}|=w/2$ eventually distinguishes balanced from 3:1/reflected type correctly:
+
+$$
+\rho=o(c^2),\qquad \limsup\frac\eta w<\frac12.
+$$
+
+Declare readings below the threshold balanced and the rest 3:1 type; the strict upper limit leaves a fixed positive margin on both sides. This identifies the geometry producing the data. If the exact branch gap is below $\rho$, both types can be near-optimal, so it does not identify the globally winning branch.
+
+**The sharp noise boundary for this observation model.** At the exact switch, both compact branches are maximizers. The single-reading expansion gives $Y_{v_\kappa}=w+O(\epsilon w)$ and $Y_{v_0}=0$. Closed noise intervals around two real records intersect exactly when their radius reaches half the record distance: necessity is the triangle inequality, and sufficiency follows by taking the midpoint. Thus this experiment's first-order indistinguishability boundary is $w[1+O(\sqrt c)]/2$, matching the rule above. Equality is a boundary, excluded from the strict sufficient condition. The same supplied parameters permit both types at the switch, so zero unknown-source readings cannot distinguish them.
+
+Adding the other original coordinate $x=-1/2$ does not improve this leading constant. Retaining both individual records, remote terms of even parity differ by only $O(c^2)$ between the two unit-norm branches; the local pole's first-order displacement and $2\ell_2x$ reverse sign at opposite coordinates. Hence
+
+$$
+\begin{aligned}
+\mathcal R_v^{\rm orig}&=(I_v(-1/2,h),I_v(1/2,h)),\\
+\mathcal R_{v_\kappa}^{\rm orig}-\mathcal R_{v_0}^{\rm orig}
+&=(-w,+w)+O(\sqrt c\,w).
+\end{aligned}
+$$
+
+The remainder remains $O(c(h+c))$, so this also holds uniformly for clocks tending to zero. Two-dimensional infinity-norm noise boxes likewise intersect at half the distance, using the coordinatewise midpoint. The midpoint is a possible noisy data record, not a new physical source; no optimality for other probe positions, added coordinates or arbitrary source classes is asserted.
+
+Reuse the strict physical approximation: multiply each compact branch by $1-\tau$, then add a generic zero-sum perturbation of norm less than $\tau/100$. With $\tau=o(c^2)$, the four reciprocals are distinct and nonzero, the original zero stays registered, and drift and norm constraints have strict slack. The original raw, stripped and tail budgets remain respectively $1+2\sqrt c\le2+c$, $1+c\le2+c$ and $c<1/4$. Since $\nabla_vM=O(c)$, the switch peak deficit is $o(c^3)$; uniform analytic bounds on the readings and $w\ge c^{3/2}/4$ make record changes $o(w)$. Actual quintics with $\rho=o(c^2)$ therefore approach the noise boundary, without physical attainment of the maximum.
+
+The noise boundary has a clock crossover:
+
+$$
+\begin{aligned}
+h=0:&\quad w/2=c^{3/2}/8,\\
+h=ac:&\quad w/2=c^{3/2}(16a/25+1/8),\\
+h/c\to\infty:&\quad w/2\sim(16/25)h\sqrt c,\\
+h=H(c):&\quad w/2\sim\sqrt c/51200.
+\end{aligned}
+$$
+
+The second line uses fixed $a\ge0$ and the third uses permitted clock families; the last only expands with $H(c)\to H_*$, retaining the original physical clock. A fixed positive heat clock exposes the first reciprocal moment through displacement; at zero clock only third-moment asymmetry remains.
+
+Origin registration has its own cost. For a small uncorrected position offset $e$, uniform differentiability gives $|I_v(1/2+e,h)-I_v(1/2,h)|\le C_2|e|$. Thus this rule survives $e=o(w)$ with the same strict margin for total error; $f'(1/2)=-16/25$ confirms linear sensitivity. This is an error-propagation bound for the rule, not a lower bound for all estimators. The physical offset is $ye$. Errors in supplied $c,h$ also affect the reference and threshold and are not estimated here. An unreported clock does not supply $J_0$ or $w$; independently clock-optimized fixed near-optimal sources still select the original $H(c)$, but an arbitrary near-optimal joint observation need not occur exactly at the final clock. An unreported independent translation of each source removes the original-origin information used here, so the centred four-reading noise lower bound cannot be transferred directly to this single registered reading.
+
+The four-probe estimates include $h=0$ and are uniform over the permitted clocks; independently optimized clocks still use exactly the original $h=H(c)$. The same leading term also applies to a single observation at any permitted clock, without treating different sources' clocks as equal. In physical coordinates the height is $y$, horizontal displacements are $\pm y/4,\pm y/2$, and centre error is $ye$; source distances retain the budget-normalized reciprocal metric. This geometric discriminator for finite simple sources gives neither a degree-free conclusion nor actual $\Xi$ simplicity, an independent arithmetic RH route or general Hecke, Dedekind or Artin GRH. We now return to the original simple/double endpoint and radius question.
 
 **Endpoint localization and the robust threshold.** Let $S_c(b)$ be the maximum scalar over $U$, $|x|\le b$, $0\le h\le H(c)$, and $D_c(b)$ the corresponding minimum over $V_c$. Compactness, continuity and physical density identify these with the physical supremum and infimum. Substituting $x=br$, $|r|\le1$, proves continuity in $b$; $S_c$ is nondecreasing and $D_c$ nonincreasing. The preceding peak calculation gives $S_c(b)=1+c+O(c^2)$ near one, with each maximizing simple centre at $O(\epsilon)$.
 
