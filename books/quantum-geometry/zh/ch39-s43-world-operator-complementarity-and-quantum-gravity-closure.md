@@ -881,19 +881,7 @@ $$
 | **6. 物质与几何关系** | 费米／玻色量子场手工耦合于背景几何 | “大理石” $G_{\mu\nu}$ 与“木头” $T_{\mu\nu}$ 异质并置 | 克莱因（$\chi = 0$）穿喉奇偶绕数：奇圈 $-1$ 费米排斥物质，偶圈 $+1$ 玻色引力场 |
 | **7. 视界与奇点归宿** | 量子态及其与参考系的关联 | 史瓦西空间切片的喉道反演 | 均匀布居时线性熵 $7/8$，耦合截断的相干记录可恢复逃逸编码态，完整时空恢复开放 |
 
-**三个二能级因子与实种子（模型）。** 采用 [@rem-ch39-axiom-omega-one-clock-for-composites] 的复合读出，三个二能级因子给 $\mathcal H=(\mathbb C^2)^{\otimes3}$，所以可观测量写作 $8\times8$ 矩阵。使用 [§39.1.3 的换背景读法](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-24-3) 时，复合条件要求左迁移逐因子作用。确定因子数还要求母模型点 $x\in S^3$ 的门 $g(x)$ 复线性张成共同门的对易代数 $\mathbb C\oplus M_2(\mathbb C)$。由对易代数读出不可约扇区的重数为 $1$ 与 $2$。当张量积至少有两个因子、每个因子维数至少为二时，角动量加法给出最细分解为三个自旋 $1/2$。把其中两个合记为一胞时，它们的表示合为自旋 $0\oplus1$。本节具体算例取固定基中的实整数种子和有理捏合系数，因此矩阵为实对称、有理。复合读出也容许用 $\mathbb Q(i)$ 的振幅计算相位算例。 [三胞上的四元数门](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3)
-
-**可数比特射线的复合模型。** 在每个标记站点取一对单位射线代表，令 $r_k=|\langle a_k,b_k\rangle|$，$\theta_k=\arccos r_k$。比较有限前缀时，振幅模与玻恩保真度分别相乘。把这两种读数延展到尾积，可以得到一个精确的可数判据。
-
-::: {.theorem #thm-ch39-countable-projective-tails title="正尾积与平方 Fubini–Study 角" lean="D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.tailProduct_pos_iff"}
-对复内积空间中的两列单位向量，总能找到振幅模尾积为正的起点，当且仅当 $\sum_k\theta_k^2$ 收敛。将振幅模替换为玻恩保真度 $r_k^2$，结论仍成立。若先固定起点 $s$，振幅模尾积为正还要求从 $s$ 起的每个因子都非零。
-:::
-
-::: {.theorem #thm-ch39-countable-projective-gns title="典范乘积表示的射线判据" lean="D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS.product_ray_gns_dichotomy"}
-给定两列标记比特射线，在由其逐站重叠构造的代数上取典范乘积态对。两者的 GNS 表示酉等价当且仅当 $\sum_k\theta_k^2$ 收敛。该级数发散时，两表示不相交。
-:::
-
-例如，只在一处取正交射线，其余各处完全相同，则越过该处的任何尾积都等于一。若每一处都取同一个非零角，平方角之和发散。把可数模型接到折叠几何时，还需在所有有限切面上给出相容的站点嵌入、态制备和观测量。[复合规则的开放问题](https://github.com/the-omega-institute/trureturing-books/issues/8449)
+**三个二能级因子与实种子（模型）。** 采用 [@rem-ch39-axiom-omega-one-clock-for-composites] 的复合读出，三个二能级因子给 $\mathcal H=(\mathbb C^2)^{\otimes3}$，所以可观测量写作 $8\times8$ 矩阵。使用 [§39.1.3 的换背景读法](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-24-3) 时，复合条件要求左迁移逐因子作用。确定因子数还要求母模型点 $x\in S^3$ 的门 $g(x)$ 复线性张成共同门的对易代数 $\mathbb C\oplus M_2(\mathbb C)$。由对易代数读出不可约扇区的重数为 $1$ 与 $2$。当张量积至少有两个因子、每个因子维数至少为二时，角动量加法给出最细分解为三个自旋 $1/2$。把其中两个合记为一胞时，它们的表示合为自旋 $0\oplus1$。本节具体算例取固定基中的实整数种子和有理捏合系数，因此矩阵为实对称、有理。复合读出也容许用 $\mathbb Q(i)$ 的振幅计算相位算例。 [三胞上的四元数门](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3) 另见[可数比特射线的乘积模型](ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md#thm-ch39-countable-projective-tails)。
 
 **三种 64。** 细分地址有 $4^3$ 个，逐层把中央与三个角标成 $I,X,Y,Z$，便给这一坐标约定下的 $64$ 个泡利串。泡利串和矩阵单位都是复矩阵代数的基，可以线性换基。其中泡利串也是厄米算符的实基，含偶数个 $Y$ 的 $36$ 个串张成实对称子空间。在第三层，反射的奇偶障碍排除了细面到单个矩阵单位的全等变双射（[@thm-klein64-slot-symmetry]）。$8_L\times8_R$ 个双侧四元数门来自两次独立的单位选择，作用在 §39.11 的四元数载荷上。
 
