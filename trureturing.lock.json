@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "df4d296f2acb34a37a154a458bf4ccebee31a0c0",
-  "pinned_at": "2026-12-12T14:24:23Z",
+  "commit": "73b0d3f96f1c8961f0fb72258d149883db712fa6",
+  "pinned_at": "2026-12-12T15:00:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -34862,6 +34862,32 @@
       "statement_id": "sha256:176b4cd925b159a429def9a12be7a2d6384939dedd0945eee3e4ba70594d7cda",
       "line": 250,
       "signature": "theorem violation_saturation_limit : Tendsto (fun c => (1 - violation c) / (critical-c)^2) (𝓝[<] critical) (𝓝 (16/(1-critical)^2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail.volumeTail_cubic_limit": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeTail_cubic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:e99bcfa50488096ca8ad5055dbea560dbed9350511d68b3143427bd6486b4ecb",
+      "line": 671,
+      "signature": "theorem volumeTail_cubic_limit : Tendsto (fun b => volumeTail b / (2-b^2)^3) (𝓝[<] (Real.sqrt 2)) (𝓝 (3/64))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail.volumeTail_exact": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeTail_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:e99bcfa50488096ca8ad5055dbea560dbed9350511d68b3143427bd6486b4ecb",
+      "line": 584,
+      "signature": "theorem volumeTail_exact {b : ℝ} (hb : 1 ≤ b) (hbr : b ≤ Real.sqrt 2) : volumeTail b = 9 * (∫ x in b / Real.sqrt 2..1, (1-x)*(x-Real.sqrt (b^2-x^2))) ∧ 9 * (∫ x in b / Real.sqrt 2..1, (1-x)*(x-Real.sqrt (b^2-x^2))) = 3/2 + 3*b^3 / Real.sqrt 2 - 3/2*(2*b^2+1)*Real.sqrt (b^2-1) - 9/2*b^2*(Real.arcsin (1/b)-Real.pi/4)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
