@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f8b91bb9d6445d3e05d81e139989c2372e7cc779",
-  "pinned_at": "2026-12-12T21:38:41Z",
+  "commit": "0742a7868e97b3cde48e2815d1ad44dcc489f4c8",
+  "pinned_at": "2026-12-12T22:15:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1422,6 +1422,19 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePart",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePart.cauchy_corner_finite_part",
+      "kind": "theorem",
+      "statement_id": "sha256:26439459a10867479aa3d0edbcd4ab35709b739a9be5cc043d346cf0e0fe8efc",
+      "line": 432,
+      "signature": "theorem cauchy_corner_finite_part : finitePart 0 = 0 ∧ (∀ r R : ℝ, 0 ≤ r → r ≤ R → (∫ x in r..R, incrementDensity x) ≤ finitePart R - finitePart r ∧ (r < R → finitePart r < finitePart R)) ∧ ∃ d ∈ Icc (0 : ℝ) (Real.sqrt 2), Tendsto finitePart atTop (𝓝 d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_half_line_convergence": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerRectangle",
@@ -35088,7 +35101,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.clippingLoss_cubic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 793,
       "signature": "theorem clippingLoss_cubic_limit : Tendsto (fun b => clippingLoss b / (3*cutoff b-1)^3) (𝓝[>] (Real.sqrt 2 / 3)) (𝓝 1)",
       "axioms": [
@@ -35101,7 +35114,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.clippingLoss_exact",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 662,
       "signature": "theorem clippingLoss_exact {b : ℝ} (hc : Real.sqrt 2 / 3 ≤ b) (hb : b ≤ 1) : clippingLoss b = 9 * (∫ x in (1/3:ℝ)..cutoff b, (x-(1-x)/2)^2) + 9 * (∫ x in cutoff b..(1+2*Real.sqrt (5*b^2-1))/5, (arc b x-(1-x)/2)^2)",
       "axioms": [
@@ -35114,7 +35127,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.cylinderSolid_subset_tetrahedron_iff",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 67,
       "signature": "theorem cylinderSolid_subset_tetrahedron_iff {b : ℝ} (hb : 0 ≤ b) : cylinderSolid b ⊆ tetrahedron ↔ b ≤ Real.sqrt 2 / 3",
       "axioms": [
@@ -35127,7 +35140,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeCDF_eq_uncut_sub_loss",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 322,
       "signature": "theorem volumeCDF_eq_uncut_sub_loss {b : ℝ} (hb : 0 ≤ b) : volumeCDF b = 3*(2-Real.sqrt 2)*b^3 - clippingLoss b",
       "axioms": [
@@ -35140,7 +35153,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeCDF_through_contact",
       "kind": "theorem",
-      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "statement_id": "sha256:d033e16f1f6f482944d2c5b5c93373a33a8f89812d09ccc738f40eb84eb8faa0",
       "line": 344,
       "signature": "theorem volumeCDF_through_contact {b : ℝ} (hb : 0 ≤ b) : volumeCDF b = 3*(2-Real.sqrt 2)*b^3 ↔ b ≤ Real.sqrt 2 / 3",
       "axioms": [
