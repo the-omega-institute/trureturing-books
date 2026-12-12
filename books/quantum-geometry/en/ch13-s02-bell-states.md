@@ -140,6 +140,30 @@ For $b\le1$ the four exterior caps are disjoint. Each clips a simplex from the c
 The full proof is checked by the Lean kernel.
 :::
 
+Sampling within the separable octahedron resolves the distribution of CHSH scores below the classical threshold. With normalized Euclidean volume, let $G_{\mathcal O}(b)=\Pr(X\le b\mid\boldsymbol t\in\mathcal O)$, where $X=S_{\max}/2$.
+
+::: {.theorem #thm-separable-bell-octahedron-chsh-distribution title="The CHSH score distribution within the separable Bell octahedron" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.volume_octahedron D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.octahedronCDF_outside D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.adjacentVolume_exact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.octahedronCDF_balance D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Octahedron.octahedronCDF_cubic_limit"}
+The octahedron $\mathcal O=\{\boldsymbol t:\sum_i|t_i|\le1\}$ has volume $4/3$. For real thresholds, $G_{\mathcal O}(b)=0$ exactly when $b\le0$, and $G_{\mathcal O}(b)=1$ exactly when $b\ge1$. For $0\le b\le1$, let $\beta=1/\sqrt2$ and let $D_{\mathcal T}(b)$ be the normalized volume loss in the preceding tetrahedral law. Then
+$$
+G_{\mathcal O}(b)=6(2-\sqrt2)b^3-4D_{\mathcal T}(b)+9B(b).
+$$
+Here $B(b)$ is the volume common to one pair of adjacent exterior caps inside the cylinder intersection with parameter $b$. The cylinder bounds depend on $b^2$. For every real $b$, $B(b)>0$ exactly when $|b|>\beta$, and $B(b)=0$ exactly when $|b|\le\beta$. For $\beta\le b\le1$,
+$$
+B(b)=4\int_\beta^b(\sqrt2\,u-1)\sqrt{b^2-u^2}\,du.
+$$
+As $b$ tends to $1$ from below, $\bigl(1-G_{\mathcal O}(b)\bigr)/(1-b)^3\to3$.
+:::
+
+::: {.proof #pf-separable-bell-octahedron-chsh-distribution}
+The octahedron is the intersection of the physical tetrahedron and its central reflection. Each tetrahedron has four faces. For $0\le b\le1$, the strict exterior caps from a single tetrahedron are disjoint, so at most two caps contain any given point. The twelve adjacent pairs from the two tetrahedra have equal volume and start to overlap for $b>1/\sqrt2$. Across $z=0$, the overlap requires $x+y>1+|z|$. In the coordinate $u=(x+y)/\sqrt2$, its sections for $\beta<u<b$ are rectangles of side lengths $2\sqrt{b^2-u^2}$ and $2(\sqrt2\,u-1)$. Here $x,y\le1$ and the overlap inequality gives $|z|<\min(x,y)$, so the other two cylinder bounds follow from $x^2+y^2\le b^2$. Inclusion–exclusion subtracts both tetrahedral losses and adds back the twelve overlaps. The tetrahedron has twice the volume of the octahedron, so the two losses contribute $4D_{\mathcal T}(b)$ after normalization. The twelve overlaps contribute $12B(b)/(4/3)=9B(b)$. By [@thm-bell-diagonal-chsh-first-clipping], the tetrahedral loss first becomes positive above $\sqrt2/3$. The overlap correction enters above $\beta$. For $\beta<b\le1$, the integrand is positive in the interior of the integration interval. Larger radii include the unit-radius overlap. Evenness gives the criterion for all real $b$.
+
+The score is nonnegative and vanishes only at the origin, a set of zero volume. Each pair norm is at most $|x|+|y|+|z|$, which is at most $1$ on $\mathcal O$. For $b>0$, a small ball about the origin gives the sublevel positive volume. For $b<1$, an interior point on an axis has score above $b$ with a neighborhood of positive volume still above the threshold.
+
+For $7/8\le b<1$, having a largest coordinate magnitude above $b$ implies $X>b$, which in turn forces that magnitude above $b-4(1-b)^2$. Indeed, if the largest magnitude is $a$, the runner-up is at most $1-a$. The inequality $X^2\le a^2+(1-a)^2$ and $X\le\sqrt2\,a$ give $a>1/2$ and $2a(1-a)<1-b^2$, hence $1-a<2(1-b)$. Since $b>a$ implies $b+a>1$ in this range, $X>b$ then gives $b-a<(1-a)^2/(b+a)<4(1-b)^2$. The case $a\ge b$ already satisfies the lower bound. The six axial caps have diamond sections. Integrating their areas gives probability $3(1-s)^3$ that the largest magnitude exceeds $s$, for $1/2\le s\le1$. The two thresholds squeeze the score tail to the stated limit.
+
+The full proof is checked by the Lean kernel.
+:::
+
 Along the main diagonal $\mathbf{t} = (-p, -p, -p)$, the Werner family $\rho_W(p) = (1 - p)\frac{I_4}{4} + p\lvert\Psi^-\rangle\langle\Psi^-\rvert$ (R. F. Werner, *Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model*, *Phys. Rev. A* **40**(8), 1989, pp. 4277–4281, [10.1103/PhysRevA.40.4277](https://doi.org/10.1103/PhysRevA.40.4277); and Peres 1996, Eqs. (7)–(8)) condenses this layering into a one-dimensional slice. This family is physical on $[-\frac{1}{3}, 1]$ and separable on $[-\frac{1}{3}, \frac{1}{3}]$; since $M(\rho_W(p)) = 2p^2$, CHSH violation occurs exactly when $p > \frac{1}{\sqrt{2}} \approx 0.707107$, leaving a gap of width $\frac{1}{\sqrt{2}} - \frac{1}{3} \approx 0.373773$ on the entangled CHSH-local interval $(\frac{1}{3}, \frac{1}{\sqrt{2}}]$.
 
 Pure integer comparisons $2 \cdot 7^2 = 98 < 100 = 10^2$ and $2 \cdot 5^2 = 50 > 49 = 7^2$ bracket this threshold between $p = \frac{7}{10}$ ($M = \frac{49}{50}$, $S_{\max} = \frac{7\sqrt{2}}{5} \approx 1.979899 < 2$, yet $C = \frac{11}{20}$) and $p = \frac{5}{7}$ ($M = \frac{50}{49}$, $S_{\max} = \frac{10\sqrt{2}}{7} \approx 2.020305 > 2$). The table below pairs the continuum fractions (rounded to six decimal places) with finite integer-grid censuses at denominators $N = 12, 24$ (boundaries assigned to the non-strict regions):
@@ -175,6 +199,18 @@ Let $P(c)$ be the fraction with $\beta>1$. It increases strictly up to $c_*=(3/\
 :::
 
 The book's total violating volume follows by integrating $4(1-c)^2P(c)$ over the positive concurrence levels. The weight comes from the area of each slice times the spacing of its plane and the four congruent corners.
+
+::: {.theorem #thm-bell-diagonal-chsh-slice-second-moment title="Mean of the squared half-score at fixed concurrence" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/Moment.score_second_moment"}
+For $0<c<1$, sample uniformly by intrinsic area from the Bell-diagonal states of concurrence $c$. For $X=S_{\max}/2$,
+$$
+\mathbb E[X^2\mid C=c]=\frac{19c^2+22c+13}{27}.
+$$
+At $c=0$ the same formula gives the mean $13/27$ on a limiting triangular face. Conditioning uniform tetrahedron volume on $C=0$ uses the full separable octahedron. As $c\uparrow1$ the mean tends to $2$, the squared half-score at each Bell vertex, where the slice area vanishes.
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-slice-second-moment}
+The four corner triangles have equal area and the same score law. In a single triangle put $t=1-c$ and write the three unsigned coordinates as $c+u_i$, where $u_i\ge0$ and $\sum_i u_i=t$. The area factor $\sqrt3$ cancels when we normalize the two-coordinate chart. Let $m=\min_i u_i$. The squared score is the sum of the three squares minus $(c+m)^2$. Requiring $u_1>s$ leaves a translated triangle of scale $t-s$. Requiring $m>s$ leaves one of scale $t-3s$. Their area fractions are $(1-s/t)^2$ and $(1-3s/t)^2$ up to their respective support endpoints. Integrating these tails gives $\mathbb E[u_1^2]=t^2/6$, $\mathbb E[m]=t/9$ and $\mathbb E[m^2]=t^2/54$. By symmetry $\mathbb E[u_1]=t/3$. Substitution yields $2c^2+(16/9)ct+(13/27)t^2$, which is the stated polynomial. The Lean proof integrates the squared radius over one of the six ordered sectors.
+:::
 
 ### 13.2.1.2 Pure-State Pythagorean Lock and Rational Families {#sec-ch13-2-1-2-pure-state-pythagorean-lock}
 
@@ -250,6 +286,6 @@ Writing $\rho_{\mathrm{cl}} := \mathrm{classicalCorrelatedDensity} = \frac{1}{4}
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**Evidence boundary.** The evidence for the whole-volume CHSH tail and its endpoint limit is recorded in [@thm-bell-diagonal-chsh-tetrahedron-tail]. The same tail at $b=1$ gives the violating volume fraction above. The fixed-concurrence distribution and violation fraction have their own Lean citations in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation]. The separable volume ratio, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples use the written arguments and sources cited above.
+**Evidence boundary.** The evidence for the whole-volume CHSH tail and its endpoint limit is recorded in [@thm-bell-diagonal-chsh-tetrahedron-tail]. The same tail at $b=1$ gives the violating volume fraction above. The conditional distribution and cubic upper tail on the separable octahedron are checked in [@thm-separable-bell-octahedron-chsh-distribution]. The fixed-concurrence distribution and violation fraction have their own Lean citations in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation]. The mean of the squared half-score at fixed concurrence is checked in [@thm-bell-diagonal-chsh-slice-second-moment]. The separable volume ratio, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples use the written arguments and sources cited above.
 
 This quantifies how central marginals, correlation tensors, and partial-transpose ranks layer separable, entangled CHSH-local, and CHSH-violating states. Carrying $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ and the contrast between $\rho_{\mathrm{cl}}$ and $\lvert\Phi^+\rangle$ directly into operator algebra, [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) next squares the CHSH operator to show how the excess beyond the classical bound $2$ arises from the commutator area of noncommuting measurements on both sides.
