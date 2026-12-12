@@ -129,6 +129,64 @@ $$
 
 :::
 
+输入截在 $N$ 时，远尾算子的全迹范数就是截断误差。秩一近似给出首项，第二个奇异值也进入首个相对修正。[@lem-ou-cauchy-half-line-convergence]
+
+::: {.lemma #lem-ou-cauchy-far-tail-correction lean="D5/S3/Analytic/Fourier/CauchyCornerTailCorrection.cauchy_corner_far_tail_correction" title="Cauchy 远尾迹范数的首个相对修正"}
+
+设 $a,m,N>0$，且 $\tau=\sqrt{a^2+m^2}/N\le 1/2$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为以下核确定的积分算子。
+
+$$
+K(u,v)=\frac{\mathbf 1_{(0,m)}(u)\,\mathbf 1_{(N,\infty)}(v)}{a-i(u+v)}.
+$$
+
+该核平方可积，$T$ 属于迹类。其全迹范数 $n_N=\|T\|_1$ 满足
+
+$$
+\left|\frac{n_N}{\sqrt{m/N}}-\left(1-\frac{m}{6N}\right)\right|
+\le \frac{4(a^2+m^2)}{3N^2}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-far-tail-correction}
+
+在支撑矩形内写 $z=u+ia$，于是 $K=i/(v+z)$。用秩至多为二的核 $i/v-iz/v^2$ 近似 $K$，记近似算子为 $F$、余项核为 $R$。有
+
+$$
+R+\frac{z}{v}R=\frac{iz^2}{v^3}.
+$$
+
+各核在矩形外置零。等式左边第二项对应在余项算子的两侧乘以截断后的 $z$ 和 $1/v$，两个乘法算子的范数之积至多为 $\tau$。右端是秩一核。由 $|z|^2\le a^2+m^2$ 及 $\int_N^\infty v^{-6}\,dv=1/(5N^5)$，其迹范数至多为 $\sqrt{m/N}\,\tau^2/\sqrt5$。用迹范数的理想性质估计乘法项，再用 $1-\tau\ge1/2$，得到
+
+$$
+\frac{\|T-F\|_1}{\sqrt{m/N}}\le \frac{2}{\sqrt5}\tau^2\le\tau^2.
+$$
+
+输出侧取 $(0,m)$ 上归一化的常数与中心坐标。输入侧的三个矩为 $\int_N^\infty v^{-j}\,dv=N^{1-j}/(j-1)$，其中 $j=2,3,4$。令 $r=m/N$、$b=a/N$。两行的 Gram 矩阵 $G$ 满足
+
+$$
+\operatorname{Tr}G=r\left(1-\frac r2+\frac{r^2}{9}+\frac{b^2}{3}\right),
+\qquad \det G=\frac{r^4}{144}.
+$$
+
+由 $\|F\|_1^2=\operatorname{Tr}G+2\sqrt{\det G}$，归一化范数 $x=\|F\|_1/\sqrt{m/N}$ 满足
+
+$$
+x^2-\left(1-\frac r6\right)^2=\frac{r^2}{12}+\frac{b^2}{3}.
+$$
+
+由于 $r\le\tau\le1/2$，有 $x\ge1-r/6\ge11/12$。除以 $x+1-r/6\ge1$，得 $|x-(1-r/6)|\le\tau^2/3$。用反三角不等式加入余项界 $\tau^2$ 即得结论。完整证明由 Lean 内核检查。
+
+:::
+
+**手工推导。** 由半直线截断的算子恒等式，$n_N=\|T_{(0,\infty)}-T_{(0,N)}\|_1$。固定 $a,m>0$ 时，截断误差因此具有展开
+
+$$
+n_N=\sqrt m\,N^{-1/2}-\frac{m^{3/2}}6N^{-3/2}+O_{a,m}(N^{-5/2}).
+$$
+
+当 $N\ge2\sqrt{a^2+m^2}$ 时，绝对余项至多为 $4\sqrt m(a^2+m^2)/(3N^{5/2})$。[@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-correction]
+
 ::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Cauchy 角块短边情形的迹范数首项估计"}
 
 取正则化参数 $a=1$，设 $0\le r<1$。若 $J=(0,s)$ 且实数 $s\ge r$，取 $\theta=\arctan s$。若 $J=(0,\infty)$，取 $\theta=\pi/2$。在全线的复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为由下列零延拓核给出的积分算子。
