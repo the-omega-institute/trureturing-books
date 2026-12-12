@@ -426,7 +426,77 @@ $$
 
 Strict concavity therefore includes $\tau=0$, without requiring $c=o(\tau^2)$. Further ensure $h_0<H(c)$; exact stationarity then gives the unique global optimal clock on the original interval. Every source still has exact $p_1=0,p_2=1$, so the preceding three-line initial-reading estimate, zero drift, inverse-square budget and original physical-time window apply unchanged. The physical optimal time is exactly $y^2h_0$, and all spatial maxima lie inside every stated $b$ interval.
 
-The target clock is fixed here; the normalized source is prepared as a function of $c$. In particular, at $\tau=0$ the prepared source is symmetric, $p_8=3/175+\Delta(c,0)<3/175$, and negative time curvature has order $c^5$. If that one normalized source is subsequently held fixed while a different test budget tends to zero, its fixed negative eighth-moment gap still selects zero clock by the preceding classification. Thus exact preparation and fixed-source limits are compatible. The common small-budget cutoff remains unevaluated, and neither actual Xi simplicity nor a global source envelope at arbitrary degree follows. We next check the remaining symmetric sources' physical budgets, then optimize over all sources.
+The target clock is fixed here; the normalized source is prepared as a function of $c$. In particular, at $\tau=0$ the prepared source is symmetric, $p_8=3/175+\Delta(c,0)<3/175$, and negative time curvature has order $c^5$. If that one normalized source is subsequently held fixed while a different test budget tends to zero, its fixed negative eighth-moment gap still selects zero clock by the preceding classification. Thus exact preparation and fixed-source limits are compatible. The common small-budget cutoff remains unevaluated, and neither actual Xi simplicity nor a global source envelope at arbitrary degree follows. The finite-source obstruction below further explains why symmetric fixed sources must be distinguished from sources prepared as the budget varies.
+
+**A fixed symmetric finite source: one exact clock has only finitely many stationary budgets.** This conclusion does not rely on a truncated low-order expansion. Fix $m\ge1$ positive numbers $q_j$ with $2\sum_{j=1}^m q_j=1$, and set $P_{c,q}(z)=z\prod_{j=1}^m(1-cq_jz^2)$. Hold the normalized weights $q$ fixed as $c$ varies; physical remote roots still scale as $c^{-1/2}$. The preceding analytic peak argument gives a unique spatial maximum for sufficiently small positive budgets, throughout $0\le h\le H_*$ and every stated $b$. The reading of a real odd polynomial and its heat is even in $x$, so this maximum is exactly zero. Define real polynomials
+
+$$
+\begin{aligned}
+S_q(c,h)&=(T_hP_{c,q})(i)/i,&B_q(c,h)&=(T_hP_{c,q})'(i),\\
+W_q(c,h)&=(\partial_hB_q)S_q-B_q\partial_hS_q,\\
+M(c,v,h)&=B_q/S_q,&\partial_hM&=W_q/S_q^2.
+\end{aligned}
+$$
+
+Here $v=(\sqrt{q_1},-\sqrt{q_1},\ldots,\sqrt{q_m},-\sqrt{q_m})$. The last line describes the actual spatial peak at small budgets; at any budget with $S_q\ne0$ it still describes the centered reading and its clock derivative. Write $e_k=e_k(q)$ and $e_0=1$. The preceding monomial heat formula gives the exact identities
+
+$$
+\begin{aligned}
+\mathcal A_n(h)&=\sum_{j=0}^{\lfloor n/2\rfloor}
+\frac{(-1)^j n!h^j}{j!(n-2j)!},&Q_n(i,h)&=i^n\mathcal A_n(h),\\
+S_q&=\sum_{k=0}^m e_kc^k\mathcal A_{2k+1},&
+B_q&=\sum_{k=0}^m e_kc^k(2k+1)\mathcal A_{2k},\\
+[c^{2m}]W_q&=e_m^2\mathcal J_m(h),&d&=2m+1,\\
+\mathcal J_m(h)&=d[\mathcal A'_{d-1}\mathcal A_d-
+\mathcal A_{d-1}\mathcal A'_d].
+\end{aligned}
+$$
+
+The highest coefficient is strictly positive, as follows. Let $G_n(t)=i^{-n}Q_n(it,1)$; then $G_0=1$, $G_1=t$ and $G_{n+1}=tG_n-2nG_{n-1}$. Inductively suppose the monic polynomial $G_n$ has simple real roots $r_1<\cdots<r_n$ interlaced by those of $G_{n-1}$. Interlacing and monicity give $\operatorname{sign}G_{n-1}(r_j)=(-1)^{n-j}$, so the recurrence has opposite signs at consecutive $r_j$. Comparing the leading signs at both infinities gives one further root on each side. These $n+1$ disjoint intervals exhaust the degree, proving simple real roots and interlacing at the next step; the initial polynomials start the induction. Parity gives $G_d$ a simple zero and $m$ nonzero real root pairs, whose distinct positive squares are denoted by $\lambda_j$. Scaling the monomial coefficients gives polynomial identities
+
+$$
+Q_d(z,h)=z\prod_{j=1}^m(z^2+h\lambda_j),\qquad
+\mathcal A_d(h)=\prod_{j=1}^m(1-h\lambda_j).
+$$
+
+Where $\mathcal A_d\ne0$, logarithmically differentiate the first product and use $Q_d'=dQ_{d-1}$ to obtain $d\mathcal A_{d-1}/\mathcal A_d=1+2\sum_j(1-h\lambda_j)^{-1}$. Differentiate in $h$ and multiply by $\mathcal A_d^2$. The resulting polynomial identity extends to every real $h$:
+
+$$
+\mathcal J_m(h)=2\sum_{j=1}^m\lambda_j
+\prod_{k\ne j}(1-h\lambda_k)^2>0.
+$$
+
+If no factor vanishes, every term is positive. If a factor vanishes, distinctness allows only one, and its indexed term remains strictly positive. This includes the monomial's own pole clocks. Since $e_m>0$, for every fixed real $h_0$ the polynomial $W_q(c,h_0)$ is nonzero of exact degree $2m$. Also $S_q=1+e_1(1-6h)c+O(c^2)$ and $B_q=1+e_1(3-6h)c+O(c^2)$; the ratio's linear term $2e_1c$ is clock independent. Thus the polynomial $W_q$ is divisible by $c^2$ and has at most $2m-2$ nonzero budget roots, counted with multiplicity. Excluding $S_q=0$ cannot increase that count.
+
+In particular, fix $h_0\in(0,H_*)$ and reduce the source- and clock-dependent cutoff so that $h_0<H(c)$ and the spatial peak remains zero. An interior time maximum requires $W_q(c,h_0)=0$. Hence one fixed normalized symmetric finite source cannot select exactly $h_0$ at distinct positive budgets accumulating at zero; at sufficiently small positive budgets it is not even stationary at $h_0$. This cutoff remains unevaluated and is not claimed uniform in $q,h_0$. The count concerns budgets at one fixed clock, not all clocks or all extrema. It allows exact preparation at one positive budget, a budget-dependent optimal clock and nonsymmetric moving centres. The zero-mass case $P=z$ does not satisfy this normalization.
+
+**Sine moments lower the count and expose the finite-degree boundary.** Let $1\le\ell\le m$. If the first $\ell$ elementary symmetric coefficients of $q$ match the sine source, then
+
+$$
+\begin{aligned}
+Z_c(z)&=\frac{\sin(\sqrt{3c}\,z)}{\sqrt{3c}}
+=\sum_{k\ge0}\frac{(-1)^k3^kc^kz^{2k+1}}{(2k+1)!},\\
+e_k(q)&=\frac{3^k}{(2k+1)!}\quad(1\le k\le\ell),&
+D^2Z_c&=-3cZ_c,\\
+T_hZ_c&=e^{-3ch}Z_c,&c^{\ell+1}&\mid W_q(c,h).
+\end{aligned}
+$$
+
+Here $Z_0=z$. The heat identity is the original Gaussian heat: express sine as two exponentials and evaluate their Gaussian Fourier transforms to obtain the nonzero multiplier. Their linear exponential growth ensures absolute integrability. Matching the first $\ell$ coefficients makes the finite source and $Z_c$ agree through order $\ell$ in $c$ after heat and the required $z,h$ derivatives, justified by the finite monomial formulas above or dominated integration. The sine source's logarithmic derivative is independent of $h$, so every coefficient through $c^\ell$ in $W_q$ vanishes, proving divisibility. The highest coefficient persists, leaving at most $2m-\ell-1$ positive stationary budgets. Newton's identities make $e_1=1/2,e_2=3/40,e_3=3/560$ equivalent to $p_2=1,p_4=1/5,p_6=2/35$; imposing $p_8=3/175$ also gives $e_4=1/4480$. Thus the general bound for a symmetric degree-twenty-nine source is $26$; the preceding same-seven-moment fibre has bound $24$, reduced to $23$ by that eighth moment. These are upper bounds, with no attainment or sharpness claim.
+
+Finite degree matters. The classical sine product supplies the actual countable canonical source
+
+$$
+\begin{aligned}
+Z_c(z)&=z\prod_{j\ge1}\left(1-\frac{3cz^2}{\pi^2j^2}\right),&
+q_j&=\frac{3}{\pi^2j^2},&2\sum_{j\ge1}q_j&=1,\\
+p_{2k}&=2(3/\pi^2)^k\zeta(2k),&p_{2k+1}&=0\quad(k\ge1),\\
+I_{\rm sine}(c,h,x)&=\frac{k\sinh(2k)}{\cosh(2k)-\cos(2kx)},&
+k&=\sqrt{3c},&M_{\rm sine}&=k\coth k.
+\end{aligned}
+$$
+
+Square summability ensures canonical-product convergence. The paired linear exponentials cancel exactly, with specified drift zero and no Gaussian factor; all zeros are real, distinct and simple. Its initial even moments are $1,1/5,2/35,3/175,2/385$. For $0<c<1/4$ we have $kb<\pi$, so zero is the unique spatial maximum in every stated observation interval, while its height is exactly clock independent: all clocks tie, rather than giving a unique interior optimal clock. Restoring height gives remote roots $\pm\pi j y/\sqrt{3c}$ satisfying the same inverse-square, strict drift, raw and stripped reading, tail and physical-time budgets below. The difference between finite-source rigidity and infinite-source stationarity uses no larger budget. Actual Xi simplicity still does not follow from these source comparisons.
 
 **The original physical budgets survive.** Both finite source pairs and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
 
