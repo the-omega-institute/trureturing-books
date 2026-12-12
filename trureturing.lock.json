@@ -1410,6 +1410,32 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerSquare.carleman_square_trace": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerSquare",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerSquare.carleman_square_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:0e0029d1d6683718d2c0fb24da4011820808126d1e78ff4ff777f2a6daea6d1d",
+      "line": 142,
+      "signature": "theorem carleman_square_trace (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hK : MemLp (carlemanKernel a m) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (carlemanKernel a m) hK)), 0 ≤ integralKernelOp vol (carlemanKernel a m) hK ∧ traceNorm (integralKernelOp vol (carlemanKernel a m) hK) hT = 1 / 2 * Real.log (1 + 2 * m / a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerSquareComparison.cauchy_corner_square_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:9fa6fd8991cf2c8e1221ce9da5331d3f45fa987862482eb2e216fc4043ba99dd",
+      "line": 316,
+      "signature": "theorem cauchy_corner_square_comparison (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hS : MemLp (cornerKernel a m m) 2 volPair) (hB : MemLp (carlemanKernel a m) 2 volPair) (hST : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS)) (hDT : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB)), traceNorm (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB) hDT ≤ Real.sqrt 2 ∧ |traceNorm (integralKernelOp vol (cornerKernel a m m) hS) hST - 1 / 2 * Real.log (1 + 2 * m / a)| ≤ ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerTail.cauchy_corner_tail_trace": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerTail",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerTail.cauchy_corner_tail_trace",
