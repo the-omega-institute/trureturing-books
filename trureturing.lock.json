@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "c4b2c4b56d8098a13882b153b7f810d054deaf3a",
-  "pinned_at": "2026-12-12T15:54:24Z",
+  "pinned_at": "2026-12-12T16:22:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2673,6 +2673,19 @@
       "statement_id": "sha256:727bc72f3c33109dff4269e811580629111ee4989075976e9843a8179c9ebd01",
       "line": 304,
       "signature": "theorem saturated_moving_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedSampleLocalization.saturated_near_minimizers_localize": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedSampleLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SaturatedSampleLocalization.saturated_near_minimizers_localize",
+      "kind": "theorem",
+      "statement_id": "sha256:bb2daaaaa6452af9b1cec22f76e1ce9c51de3f0fbe283b2cfc9fb4357909b22c",
+      "line": 25,
+      "signature": "theorem saturated_near_minimizers_localize : let readHessian (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
