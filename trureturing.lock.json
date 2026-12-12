@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a27988afea78d50c5d374af611a3f6056b62ccf6",
-  "pinned_at": "2026-12-12T01:12:05Z",
+  "commit": "28b377d76971516041b78bcda9bd241c44e9b868",
+  "pinned_at": "2026-12-12T02:36:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -41148,7 +41148,7 @@
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.mean_success_bound",
       "kind": "theorem",
-      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 394,
       "signature": "theorem mean_success_bound (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (S : Matrix (Fin 3) (Fin 3) ℂ) (hS : S.PosSemidef) (hR : (gramResidual (twoCopyGram ω) (threeCopyGram ω) S 1).PosSemidef) : S.trace.re / 3 ≤ 4 / 5",
       "axioms": [
@@ -41161,7 +41161,7 @@
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.mean_success_eq_iff",
       "kind": "theorem",
-      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 454,
       "signature": "theorem mean_success_eq_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (S R : Matrix (Fin 3) (Fin 3) ℂ) : let P",
       "axioms": [
@@ -41174,7 +41174,7 @@
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.one_dimensional_attainment",
       "kind": "theorem",
-      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 321,
       "signature": "theorem one_dimensional_attainment (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (z : Fin 3 → ℂ) (hz : ∀ i, z i * star (z i) = 1) : gramResidual (twoCopyGram ω) (threeCopyGram ω) (outerGram z) (2 / 3) = (3 / 4 : ℂ) • outerGram (trineMode ω) + (1 / 12 : ℂ) • outerGram z",
       "axioms": [
@@ -41187,7 +41187,7 @@
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.one_dimensional_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 331,
       "signature": "theorem one_dimensional_threshold (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (z : Fin 3 → ℂ) (hz : ∀ i, z i * star (z i) = 1) (p : ℝ) (hp : 0 ≤ p) : (gramResidual (twoCopyGram ω) (threeCopyGram ω) (outerGram z) p).PosSemidef ↔ p ≤ 2 / 3",
       "axioms": [
@@ -41200,7 +41200,7 @@
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.trine_copy_grams",
       "kind": "theorem",
-      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 262,
       "signature": "theorem trine_copy_grams (ω : ℂ) (hw : IsPrimitiveRoot ω 3) : twoCopyGram ω = (3 / 4 : ℂ) • (1 + outerGram (trineMode ω)) ∧ threeCopyGram ω = (9 / 8 : ℂ) • 1 - (1 / 8 : ℂ) • outerGram (fun _ => 1)",
       "axioms": [
@@ -41213,7 +41213,7 @@
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.unrestricted_attainment",
       "kind": "theorem",
-      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 288,
       "signature": "theorem unrestricted_attainment (ω : ℂ) (hw : IsPrimitiveRoot ω 3) : let P",
       "axioms": [
@@ -41226,9 +41226,35 @@
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.unrestricted_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:d98787fc3a0311fb03b8bec8ba8db3f91bdbb7b8934e6c3380191f5e2b5ea54c",
+      "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 300,
       "signature": "theorem unrestricted_threshold (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (p : ℝ) (hp : 0 ≤ p) : (∃ C : Matrix (Fin 3) (Fin 3) ℂ, C.PosSemidef ∧ (∀ i, C i i = 1) ∧ (gramResidual (twoCopyGram ω) (threeCopyGram ω) C p).PosSemidef) ↔ p ≤ 4 / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineSingleFlagMean.one_dimensional_mean_success_bound": {
+      "module": "D5/S3/Quantum/PureState/TrineSingleFlagMean",
+      "name": "D5.S3.Quantum.PureState.TrineSingleFlagMean.one_dimensional_mean_success_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:cd6d23fd8374c782dfda74f284706b8a0ebc4c70213402aacd0df01697328330",
+      "line": 316,
+      "signature": "theorem one_dimensional_mean_success_bound (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (z : Fin 3 → ℂ) (hR : (gramResidual (twoCopyGram ω) (threeCopyGram ω) (outerGram z) 1).PosSemidef) : (outerGram z).trace.re / 3 ≤ 274 / 363",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineSingleFlagMean.one_dimensional_mean_success_eq_iff": {
+      "module": "D5/S3/Quantum/PureState/TrineSingleFlagMean",
+      "name": "D5.S3.Quantum.PureState.TrineSingleFlagMean.one_dimensional_mean_success_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:cd6d23fd8374c782dfda74f284706b8a0ebc4c70213402aacd0df01697328330",
+      "line": 326,
+      "signature": "theorem one_dimensional_mean_success_eq_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (z : Fin 3 → ℂ) : ((gramResidual (twoCopyGram ω) (threeCopyGram ω) (outerGram z) 1).PosSemidef ∧ (outerGram z).trace.re / 3 = 274 / 363) ↔ ∃ i : Fin 3, ∃ u : ℂ, Complex.normSq u = 1 ∧ ∀ j, (Real.sqrt (3 / 2) : ℂ) * (ω ^ j.val * z j) = (if j = i then (-13 / 11 : ℂ) else 1) * u",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
