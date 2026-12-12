@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "75e43a615dfcbbae1b36b92ad71768b4d81e6782",
-  "pinned_at": "2026-12-12T17:44:53Z",
+  "commit": "f367e553a84e14e0e2b9cf4476627614933f4e5c",
+  "pinned_at": "2026-12-12T18:08:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2527,6 +2527,19 @@
       "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathSampleLocalization.all_path_near_minimizers_localize": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathSampleLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.AllPathSampleLocalization.all_path_near_minimizers_localize",
+      "kind": "theorem",
+      "statement_id": "sha256:406098f44fa85d384c534fabc953e6d685138ccf36796833750974b89482224f",
+      "line": 346,
+      "signature": "theorem all_path_near_minimizers_localize : let readHessian (input : ℝ × ℝ × ℝ × Sample)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34932,7 +34945,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeTail_cubic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:e99bcfa50488096ca8ad5055dbea560dbed9350511d68b3143427bd6486b4ecb",
+      "statement_id": "sha256:35b99953cd5e86dec53dccceb10d0f286506c9fc3db90f635b22366fe1fbfa08",
       "line": 671,
       "signature": "theorem volumeTail_cubic_limit : Tendsto (fun b => volumeTail b / (2-b^2)^3) (𝓝[<] (Real.sqrt 2)) (𝓝 (3/64))",
       "axioms": [
@@ -34945,7 +34958,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeTail_exact",
       "kind": "theorem",
-      "statement_id": "sha256:e99bcfa50488096ca8ad5055dbea560dbed9350511d68b3143427bd6486b4ecb",
+      "statement_id": "sha256:35b99953cd5e86dec53dccceb10d0f286506c9fc3db90f635b22366fe1fbfa08",
       "line": 584,
       "signature": "theorem volumeTail_exact {b : ℝ} (hb : 1 ≤ b) (hbr : b ≤ Real.sqrt 2) : volumeTail b = 9 * (∫ x in b / Real.sqrt 2..1, (1-x)*(x-Real.sqrt (b^2-x^2))) ∧ 9 * (∫ x in b / Real.sqrt 2..1, (1-x)*(x-Real.sqrt (b^2-x^2))) = 3/2 + 3*b^3 / Real.sqrt 2 - 3/2*(2*b^2+1)*Real.sqrt (b^2-1) - 9/2*b^2*(Real.arcsin (1/b)-Real.pi/4)",
       "axioms": [
