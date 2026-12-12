@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7aa98002a328d43a513b33b34066e27c6c5afbe9",
-  "pinned_at": "2026-12-12T22:38:30Z",
+  "pinned_at": "2026-12-12T23:11:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1422,6 +1422,19 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePart",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePart.cauchy_corner_finite_part",
+      "kind": "theorem",
+      "statement_id": "sha256:26439459a10867479aa3d0edbcd4ab35709b739a9be5cc043d346cf0e0fe8efc",
+      "line": 432,
+      "signature": "theorem cauchy_corner_finite_part : finitePart 0 = 0 ∧ (∀ r R : ℝ, 0 ≤ r → r ≤ R → (∫ x in r..R, incrementDensity x) ≤ finitePart R - finitePart r ∧ (r < R → finitePart r < finitePart R)) ∧ ∃ d ∈ Icc (0 : ℝ) (Real.sqrt 2), Tendsto finitePart atTop (𝓝 d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_half_line_convergence": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerRectangle",

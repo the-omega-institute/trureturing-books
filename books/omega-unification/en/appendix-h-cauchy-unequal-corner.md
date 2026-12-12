@@ -77,6 +77,31 @@ The rotated Laplace representations of $S$ and $iB_a$ share the spatial exponent
 
 :::
 
+::: {.theorem #thm-ou-cauchy-square-logarithmic-finite-part lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part" title="The logarithmic finite part of the symmetric Cauchy corner"}
+
+On complex Lebesgue $L^2(\mathbb R)$, let $C_r$ have regularizer $1$ and kernel $(1-i(u+v))^{-1}$ on $(0,r)^2$, extended by zero. With $\|\cdot\|_1$ denoting the full trace norm, set
+
+$$
+F(r)=\|C_r\|_1-\frac12\log(1+2r),\qquad
+h(x)=\frac{1}{\sqrt{1+4x^2}}-\frac{1}{1+2x}.
+$$
+
+Then $F(0)=0$. For every $0\le r\le R$,
+
+$$
+F(R)-F(r)\ge \int_r^R h(x)\,dx.
+$$
+
+If $r<R$, then $F(r)<F(R)$. As $r\to\infty$, $F(r)$ converges to some $d\in[0,\sqrt2]$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-square-logarithmic-finite-part}
+
+Compress $C_R$ to $(0,r)$ and to $(r,R)$. The two diagonal blocks have trace norms that sum to at most $\|C_R\|_1$. Multiply the block for the added interval by the phase $(1-2ix)/|1-2ix|$. The rotated Laplace factorization expresses the weighted block as a product of two Hilbert–Schmidt operators. Real polarization of the squared column sums and integration of the resulting product of kernels give its real trace as $\int_r^R(1+4x^2)^{-1/2}\,dx$. The phase multiplier is a contraction, so the real trace is bounded by the trace norm of the added block. Subtracting the logarithmic increment of the comparison operator gives the claimed integral bound. Since $h(x)>0$ for every $x>0$, the growth is strict. The square comparison gives the upper bound $\sqrt2$, so the monotone function has a finite limit. The full proof is checked by the Lean kernel.
+
+:::
+
 Fix real $a>0$ and $m\ge0$. On the complex Lebesgue space $L^2(\mathbb R)$, write $T_J$ for the integral operator with the zero-extended kernel
 
 $$

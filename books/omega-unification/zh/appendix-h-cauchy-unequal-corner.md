@@ -77,6 +77,31 @@ $S$ 与 $iB_a$ 的旋转 Laplace 表示共用空间指数因子。将系数之�
 
 :::
 
+::: {.theorem #thm-ou-cauchy-square-logarithmic-finite-part lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part" title="对称 Cauchy 角的对数有限部分"}
+
+在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $C_r$ 为正则化参数等于 $1$、核在 $(0,r)^2$ 上等于 $(1-i(u+v))^{-1}$ 且在其余部分为零的算子。以 $\|\cdot\|_1$ 记全迹范数，定义
+
+$$
+F(r)=\|C_r\|_1-\frac12\log(1+2r),\qquad
+h(x)=\frac{1}{\sqrt{1+4x^2}}-\frac{1}{1+2x}.
+$$
+
+有 $F(0)=0$。对任意 $0\le r\le R$，
+
+$$
+F(R)-F(r)\ge \int_r^R h(x)\,dx.
+$$
+
+若 $r<R$，则 $F(r)<F(R)$。当 $r\to\infty$ 时，$F(r)$ 收敛到某个 $d\in[0,\sqrt2]$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-square-logarithmic-finite-part}
+
+将 $C_R$ 分别压缩到 $(0,r)$ 与 $(r,R)$。这两个对角块的迹范数之和至多为 $\|C_R\|_1$。对新增区间的压缩乘以相位 $(1-2ix)/|1-2ix|$，旋转 Laplace 分解把乘相位后的算子写成两个 Hilbert–Schmidt 算子的乘积。对平方列和作实极化，再积分两个核的乘积，得到实迹 $\int_r^R(1+4x^2)^{-1/2}\,dx$。该相位乘子的算子范数至多为一，所以实迹不超过新增对角块的迹范数。减去比较算子的对数增量得到所述积分下界。由于 $h(x)>0$ 对每个 $x>0$ 成立，增长严格。方形比较给出上界 $\sqrt2$，由单调性得到有限极限。完整证明由 Lean 内核验证。
+
+:::
+
 固定实数 $a>0$ 和 $m\ge0$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，用 $T_J$ 表示由下列零延拓核给出的积分算子。
 
 $$
