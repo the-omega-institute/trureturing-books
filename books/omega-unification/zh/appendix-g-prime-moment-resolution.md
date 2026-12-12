@@ -368,6 +368,70 @@ $$
 
 任取 $N+1$ 个不同点，范德蒙德行列式表明其多项式矩向量仿射无关，因此 $K$ 满维。差体包含原点邻域内的一个球。由凸性，$(-D,D)e_N$ 内任意闭子线段上的各点均为差体内同一正半径的球心。若 $\lambda<2aD/A$，所有极限差体 $K-K-(\lambda F(2s)/(2a))e_N$ 因而包含原点邻域内的同一个球。支撑函数一致收敛，所以对充分小的 $b$ 和全部位置，$0\in K_b-L_{b,s,\lambda}$。反过来，选取达到 $A$ 的位置，沿任意有界的可行 $\lambda$ 序列取极限。极限差体包含零，故 $\lambda A/(2a)\le D$。这就给出所述公式。
 
+##### 端点设置与增长截断 {#ou-zeta-signed-window-joint-cutoff}
+
+*手工推导。* 设 $H$ 是不同保留纵坐标的上界，令 $d=2m+1$，记上节的首项系数为 $\lambda_*=2^{3-2m}a/A$。若 $2MH\le d/2$，则 $|F(2s)|$ 在 $[-M,M]$ 上仅在端点 $s=\pm M$ 达到最大值。令 $\rho=2MH/d$ 和 $\sigma^2=\sum_j\gamma_j^2/((m+1)d)$，则
+
+$$
+2M^2\sigma^2(1-\rho^2)
+\le\log\!\left(\frac{\lambda_*(2M)^{2m}}{2^{3-2m}}\right)
+\le2M^2\sigma^2(1+4\rho^2).
+$$
+
+在 $\lambda_*$ 的定义中，仍是先固定保留谱再取 $b\downarrow0$。对高度 $H$ 以下的实际 zeta 截断谱，在冻结的 RH 下，每个固定 $M>0$ 在充分大的 $H$ 均满足端点结论。此时上式的对数为 $2M^2\sigma^2(1+O_M((\log\log H)^{-2}))$。
+
+令 $x_0=0$，取概率单纯形上的均匀比例向量 $(P_0,\ldots,P_m)$，置 $X=\sum_{j=0}^m P_jx_j$。取独立的 $U$，其密度在 $[-1,1]$ 上与 $(1-u^2)^{m-1}$ 成正比，并令 $h(z)=\mathbb E\cos(zU)$。则
+
+$$
+F(t)=a t^{2m}G(t),\qquad
+G(t)=\mathbb E h(t\sqrt X),\qquad
+\sigma^2=\frac{\bar x}{d},\qquad \bar x=\mathbb E X.
+$$
+
+对 $g(x)=\cos(t\sqrt x)$ 应用插值余项，得 $F(t)=(-1)^m(\prod_{j=1}^m x_j)g[x_0,\ldots,x_m]$。差商等于 $\mathbb E g^{(m)}(X)/m!$。对单项式 $x^{m+k}$，这一关系由单纯形矩与节点的 $k$ 次完全齐次对称多项式得到。将其逐项用于幂级数得到 $g$ 的公式。利用贝塔矩 $\mathbb E U^{2k}=(1/2)_k/(m+1/2)_k$ 逐项求导，得到 $g^{(m)}(x)=(-1)^m m!t^{2m}h(t\sqrt x)/(2m)!$。
+
+分部积分得到 $h''+(d-1)h'/z+h=0$。在 $h>0$ 的区间令 $q=-h'/h$，则
+
+$$
+q'=q^2-(d-1)q/z+1,\qquad
+q(z)=z/d+z^3/(d^2(d+2))+O(z^5).
+$$
+
+固定 $0<Z_0\le d/2$ 并令 $K=2/(1+\sqrt{1-4Z_0^2/d^2})$。$z/d$ 和 $Kz/d$ 分别是 $(0,Z_0]$ 上的下解和上解。上解残差为 $K-1-K^2z^2/d^2\ge0$，下解残差为 $-z^2/d^2$。零点处的展开给出初始顺序。比较原理夹住 $q$，积分得到
+$$
+e^{-Kz^2/(2d)}\le h(z)\le e^{-z^2/(2d)},\qquad
+-z h'(z)\le (Kz^2/d)h(z).
+$$
+正下界排除了该区间内的第一个零点。
+
+对 $0<t\le2M$，取 $Z_0=tH$ 和 $c=t^2/(2d)$。Jensen 不等式给出 $G(t)\ge e^{-Kc\bar x}$，其中 $K-1\le4(tH/d)^2$。为证上界，令 $E_j$ 为独立的均值一指数变量。它们的和 $T$ 的均值是 $n=m+1$，且独立于单纯形上的均匀比例 $(E_j/T)$。对比例条件化并用 Jensen 不等式，得到
+$$
+\mathbb E e^{-c(X-\bar x)}
+\le \mathbb E e^{-(c/n)\sum_j E_j(x_j-\bar x)}
+=\prod_{j=0}^m(1+c(x_j-\bar x)/n)^{-1}.
+$$
+乘积的对数至多为 $c^2H^2\bar x/n$。各移量之和为零，绝对值至多为 $1/4$，且满足 $-\log(1+u)+u\le u^2$。结合 $h(t\sqrt X)\le e^{-cX}$，得到 $\log G(t)$ 介于 $-c\bar x(1+4(tH/d)^2)$ 与 $-c\bar x(1-(tH/d)^2)$ 之间。由于 $K\le2$，还得到 $-tG'(t)\le(d/2)G(t)$。因此 $F$ 在 $(0,2M]$ 上为正且严格增加。首式中的归一化系数等于 $1/G(2M)$，由此得所述界。
+
+再设 $0<b\le M/2$、$bH<\pi/2$，且 $(2M+b)H\le d/2$。精确隐藏半径满足
+
+$$
+\log\Delta_b=-2m\log(M/b)+O(m).
+$$
+
+误差常数对纵坐标集合一致，且为绝对常数。前面构造的带符号密度给出 $\Delta_b\ge1/(1+\sup_s\|w_s\|_\infty)$，因为相对差 $\delta=1-y_0/y_1$ 可由非负概率密度 $1+\delta(w_s-1)/2$ 实现。为证上界，取 $s=M$ 和 $B=2M-b$。若两条观测律匹配，输入一的直接 $F$ 矩至多为 $F(b)$。由输入零的直接和反射部分给出的混合矩至少为 $\delta F(B)/2$，因为 $F$ 在 $[0,2M+b]$ 上非负且递增。故 $\Delta_b\le2F(b)/F(B)$。$G$ 的界给出 $F(b)/F(B)\le(b/B)^{2m}e^{d/4}$。将此式与密度下界及 $M/b\ge2$ 合用，得到对数估计。
+
+对于满足 $\delta>2F(b)/F(B)$ 的两个已知坐标，可以在 $s=M$ 按观测到的绝对纵坐标编号 $J$、它的概率 $p_J>0$ 和两个符号构造统计量
+
+$$
+W_*=1-\frac{\ell_J(0)}{p_J}\left(
+\frac{\cos(M\gamma_J)}{\cos(b\gamma_J)}Z
+-\frac{\sin(M\gamma_J)}{y_1\sin(b\gamma_J)}qZ\right).
+$$
+
+其条件均值在输入一下至多为 $F(b)$，在输入零下至少为 $\delta F(B)/2$。这是因为对移位符号的对比除以 $y_1$ 后，旋转矩的虚部乘以 $y_0/y_1$，实部保持不变。令 $g=\delta F(B)/2-F(b)>0$，并在有限观测字母表上取 $D_*=\sup|W_*-1|$。以两个均值界的中点为阈值检验样本平均，由条件 Hoeffding 不等式得 $n$ 次调用后的错误概率至多为 $\exp(-ng^2/(8D_*^2))$。偏移律可依赖既往的观测记录。
+
+对实际 zeta 谱，Riemann–von Mangoldt 公式给出按重数计的零点个数为 $H\log H$ 量级。冻结模块 `D5.S3.Zeros.GRH` 中的定理 `riemannHypothesis` 提供使用下述估计所需的 RH。该估计 $S(t)=O(\log t/\log\log t)$ 将高度 $H$ 以下的每次跳跃控制在 $O(\log H/\log\log H)$。故 $m\gg H\log\log H$。这给出固定 $M$ 时的端点结论，并使联合估计在充分大的 $H$ 上对 $0<b\le1/H$ 一致成立。 [经典 RH 冻结声明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [Carneiro、Chandee 与 Milinovich 的定理 2](https://doi.org/10.1007/s00208-012-0876-z)
+
 ##### 完整谱读出的恢复 {#ou-zeta-signed-window-full-spectrum-recovery}
 
 为证明 $q$ 保密时完整谱下的上界，令 $x=(s+\beta)/b\in[1,3]$，取固定整数 $m>3$，使用半整数频率格 $\xi_n=(n+\tfrac12)\pi/m$，$n\ge0$。取 $\delta>0$，使谱带 $|\lambda-\xi_n|<\delta$ 互不相交，$e^{m\delta}-1<1$，且每个谱带上 $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$。在重标频率 $\lambda=b\gamma$ 下，每带至少有 $M\asymp b^{-1}\log(1/b)$ 个按重数计的实际正零点。零点计数增量的主项至少为 $b^{-1}\log((n+1)/b)$ 的常数倍，端点误差为 $O(\log((n+1)/b))$。从每带选出 $M$ 个零点记录，编号为 $k=1,\ldots,M$。
