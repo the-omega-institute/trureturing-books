@@ -89,6 +89,18 @@ The two terms on the right are the traces of the positive semidefinite compressi
 
 Every device that attains the optimal mean has all three success probabilities equal to $S_{jj}=4/5$. Dunjko and Andersson’s uniformization lemma guarantees that a uniform device attains the optimal mean. The equality condition fixes the Gram pair for every optimal device. [Dunjko and Andersson, §3, Lemma 2](https://arxiv.org/pdf/1206.5093v1#page=5)
 
+With one success flag, the success Gram has the form $S=zz^*$. Here $z$ is the outer-product factor, so its entries are the conjugates of the scaled success-flag coordinates. The three input labels can have different success probabilities $|z_j|^2$. Write $D_\omega=\operatorname{diag}(1,\omega,\omega^2)$ and $\tilde z=D_\omega z$. Conjugating by $D_\omega$ sends $P$ to $J/3$, where $J$ is the all-ones matrix. This conjugation preserves the success probabilities and positive semidefiniteness of the failure Gram.
+
+::: {.theorem #thm-trine-one-dimensional-mean title="Sharp mean for one-dimensional heralded trine cloning" lean="D5/S3/Quantum/PureState/TrineSingleFlagMean.one_dimensional_mean_success_bound D5/S3/Quantum/PureState/TrineSingleFlagMean.one_dimensional_mean_success_eq_iff"}
+Among feasible one-dimensional success flags for the three equally likely trine inputs, the mean success probability is at most $274/363$. Equality holds exactly when $\tilde z$ is a permutation and common unit-phase multiple of $\sqrt{2/3}(1,1,-13/11)$.
+:::
+
+::: {.proof #pf-trine-one-dimensional-mean}
+After rescaling $x=\sqrt{3/2}\,\tilde z$, the positive semidefinite matrix $H=12D_\omega R D_\omega^*$ equals $9\operatorname{diag}(1-|x_j|^2)+3J+xx^*$. Compressing to $e_i$ and $e_j-e_k$ bounds the total squared amplitude when the largest squared amplitude is below $169/121$. If $i$ is a coordinate whose squared amplitude is maximal and at least $169/121$, the two directions $5e_j-11e_i$ with $j\ne i$ give bounds whose difference from equality is a sum of squared moduli. The squares vanish precisely at the stated phase and amplitude ratios. For $x=(1,1,-13/11)$, the matrix $H$ is the outer product of $(2,2,10/11)$ with itself, so the bound is attained. The full proof is checked by the Lean kernel.
+:::
+
+The optimal label probabilities are $2/3$, $2/3$, and $338/363$, in any order. Allowing the label probabilities to differ raises the one-dimensional optimum above $2/3$. Allowing the success space to have dimension two raises it further to $4/5$.
+
 Universal approximate cloning gives an output for every pure input. Fidelity measures the accuracy of the copies.
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="The Bužek–Hillery Universal 1→2 Cloning Isometry and the 5/6 Optimality Bound"}
