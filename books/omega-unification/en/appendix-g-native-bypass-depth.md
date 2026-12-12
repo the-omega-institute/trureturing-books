@@ -124,3 +124,38 @@ $$
 Expanding $x=\lambda_*(\ell+\log\ell+\xi)$ gives the claimed formula.
 
 Let $M=\max_x|S(x)|$. At fixed $\xi=c_0-M/\lambda_*$ the leading margin is nonpositive and the second term makes it negative for all sufficiently small $D$. At fixed $\xi=c_0+M/\lambda_*$ both signs occur on subsequences. The phase $x\bmod 2\pi$ can be held at any chosen point by taking a sequence of $\ell$ values. At a minimizer of $S$, the second term forces a negative sign, while any phase strictly above that minimum gives a positive sign.
+
+## How many times can the six-slot cutoff switch? {#ou-native-bypass-cutoff-switches}
+
+In the critical window keep $\ell=\log(1/D)$, $\lambda=\lambda_*$ and $c_0=\log\lambda+1-\log(2\pi)$. Set $y=TD+\pi$, $b_\ell=\lambda(\ell+\log\ell+c_0)+\pi$, $\eta_\ell=\lambda\log\ell/\ell$ and
+$$
+ H(y)=y+2\sum_{m=1}^5\frac{\sin(my)}m+\frac{\sin(6y)}6.
+$$
+Let $r_\ell$ be $b_\ell$ reduced modulo $2\pi$ to $[0,2\pi)$. Put $\delta_j=|H(j\pi/6)-\pi|$ for $1\le j\le5$. These values decrease from approximately $0.547711$ through $0.275742$, $0.162537$, $0.094570$ and $0.044030$. When $r_\ell$ stays a fixed distance from the ten levels $\pi\pm\delta_j$, the exact number of switches between six-slot matching and failure over all nonempty cutoffs is
+$$
+ 1+2\,\#\{j:|r_\ell-\pi|<\delta_j\}.
+$$
+All counts $1,3,5,7,9,11$ occur. A central phase gives five bounded matching intervals followed by a final matching ray.
+
+The inverse-transform weight satisfies the exact inclusive identity
+$$
+ Z_Tw_6^T=\frac1{12}\sum_{0<\gamma\le T}
+ \frac{m_\gamma}{\gamma^2+1/4}H'(D\gamma+\pi),\qquad
+ H'(y)=1+2\sum_{m=1}^5\cos(my)+\cos(6y)=\sin(6y)\cot(y/2).
+$$
+The constant terms in the inverse transform cancel. The cosine terms pair at distances $j$ and $12-j$, with single terms at zero and six. This gives the identity and shows that the actual unnormalized weight is monotone on each constant-sign interval of $H'$.
+
+The genuine extrema within one period are $y=j\pi/6$ for $j=1,\ldots,5,7,\ldots,11$. The central point $y=\pi$ lies on a strictly decreasing branch. The levels in the first half alternate above and below $\pi$, with displacements of the absolute sizes $\delta_j$. The reflected levels follow from $H(2\pi-y)=2\pi-H(y)$. These finite signs are obtained by substituting the exact trigonometric values. In particular $H$ stays between zero and $2\pi$ on the period. Each successive local minimum below $\pi$ adds two crossings of a horizontal level, starting with one crossing near zero. Reflection treats levels above $\pi$.
+
+The second-order weight formula in the preceding section gives
+$$
+ \frac{24\pi\lambda Z_TTD}{D}w_6^T
+   =H(y)-b_\ell-\eta_\ell+O(1/\ell)
+$$
+for bounded critical offset. At the turning endpoints separated from $r_\ell$, this gives the actual signs. Monotonicity of the inclusive partial sum gives one switch between adjacent endpoints of opposite signs and zero between endpoints of the same sign. Near a phase wrap the two outer pieces join to one increasing interval. The other Fourier weights are positive in the critical region. Outside it, the six-slot negative facet for bounded $TD$ and the leading large-cutoff sign exclude extra switches. At $TD\to0$ every included ordinate contributes a negative term directly through $H'(\pi+D\gamma)$.
+
+At a true extremum $y_j$ let $e_j=H(y_j)$. If $(r_\ell-e_j+\eta_\ell)/\eta_\ell\to\chi\ne0$, two switches occur near a maximum when $\chi<0$ or near a minimum when $\chi>0$. Their offsets have magnitude asymptotic to $\sqrt{2|\chi|\eta_\ell/|H''(y_j)|}$. The other signs give no nearby switch. The quadratic expansion about $y_j$ gives these offsets, and the exact increment controls their uniqueness. In the finer regime $\ell(r_\ell-e_j+\eta_\ell)\to\rho$, replace $\chi\eta_\ell$ by $(\rho-\rho_j)/\ell$ for $\rho\ne\rho_j$, where
+$$
+ \rho_j=-\lambda c_0+\frac{S(y_j-\pi)^2-2C(y_j-\pi)}{\lambda}.
+$$
+Here $S$ and $C$ are the sine and cosine functions from the preceding section. The formula follows by evaluating its $1/\ell$ term at the extremum. At $r_\ell=\pi$ the central switch has offset $-\eta_\ell^{1/3}(1+o(1))$ from $\pi$ in its period, since $H(\pi+s)=\pi-s^3+O(s^5)$. The other ten switches have simple limiting roots.
