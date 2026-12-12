@@ -61,6 +61,60 @@ In the feedback loop take $x_i=\|P_i\|_{\rm op}$, $A_i=P_i/x_i$ for $i\ge1$, $\e
 
 For general real purifications, the worst-case expectation has bounds $\Omega(4^k)$ and $O((2+4\sqrt2)^k)$, and its optimal growth rate remains open. If the row marginal $BB^{\mathsf T}$ is invariant under all eight translations of $\mathbb F_2^3$, a calculation in the Walsh basis gives $O(4^k)$ for every choice of retention rates, with the worst-case order attained when $c_i=1$ throughout. [Diagonal sensitivity and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7423588634) · [Upper bound for general real purifications](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425509870) · [Bound for translation-invariant row marginals](https://github.com/the-omega-institute/trureturing-books/issues/7381#issuecomment-7425452955)
 
+## Zero-run frequencies along one measured direction {#klein64-robin-zero-run-frequencies}
+
+Fix one cyclic labeling and measure a direction once in the root octant. Subdivide along that direction with corner digits $0,1,2$ and central digit $3$. Each frame consists of three subdivision digits. Write $n_s$ for the integer address after $s$ cuts. Start with $n_0=1$ and append digit $d$ by replacing the address with $4n_s+d$. Then $q_t=n_{3t}$. We first compute conditional areas in the planar simplex $x_0+x_1+x_2=1$. The root-conditioned Born law is absolutely continuous with respect to planar area.
+
+### Fixed-length corner cylinders
+
+In the reference simplex, the inverse branch for corner $i$ sends a tail point to $(1,x_j,x_k)/(2-x_i)$, with the $1$ in position $i$. The central inverse branch is $((1-x_2),(1-x_0),(1-x_1))/2$. Their planar Jacobians are $(2-x_i)^{-3}$ and $1/4$, respectively. Put $\rho=\prod_i(1-x_i)^{-1}$ and $b_i=(1+x_i)/(1-x_i)$. Evaluate $\rho$ times the Jacobian on each inverse branch and divide by the original $\rho$. The four terms sum to $(\sum_i b_i+2)/\prod_i b_i=1$. This gives an invariant probability $\mu$ with density $A\rho$ relative to $dx_1\,dx_2$, where $A=4/\pi^2$. Integrating along $x_1+x_2=s$ gives the kernel $K(s)=-\ln(1-s)(1/s+1/(2-s))$. The two terms integrate to $\pi^2/6$ and $\pi^2/12$ by the logarithm series. The cylinder of $k$ consecutive zeros is $x_0>k(x_1+x_2)$, so its $\mu$ mass is
+
+$$
+p_k=A\int_0^{1/(k+1)}K(s)\,ds,\qquad k^2(p_k-p_{k+1})\longrightarrow A .
+$$
+
+The limit follows from $K(0)=1$ by continuity and the interval length $1/[(k+1)(k+2)]$. [Arnoux and Labbé on the invariant density of the Reverse algorithm](https://arxiv.org/abs/1508.07814)
+
+Fix an odd $M$ and extend the map by the residue $n_s\bmod M$. The affine update on each branch is a permutation, so the product of $\mu$ and the uniform residue law is invariant. To see ergodicity, track column heights, the coordinate sums of the three integer rays. All cuts preserve the triangle inequalities. The height ratio after a central cut is at most two and after a switch of retained corners is at most three. If the tail always retains one corner of height $a$, the relative area of $j$ additional cuts at that corner is $bc/[(b+ja)(c+ja)]$ for the other heights $b,c$. Its limit is zero. Thus almost every direction has infinitely many prefixes with height ratio at most three. At the next cut after such a prefix, any two normalized child vertices share at least $1/4$ of their barycentric weight on an old vertex, so their distance is at most $3/4$ of the old diameter. The cylinders therefore generate the planar measurable sets.
+
+For any invariant set of positive product measure, choose a cylinder density point in a positive-measure residue fiber with infinitely many such balanced prefixes. The inverse branch has Jacobian proportional to $(\sum_i h_i x_i)^{-3}$, where $h_i$ are the column heights. Its distortion ratio is at most $27$ at those prefixes. Mapping each balanced cylinder onto the reference simplex sends its vanishing relative complement to a complement of vanishing area in the terminal residue fiber. Pass to a subsequence with constant terminal residue to obtain a full-measure fiber. For $M>1$, an all-central word of length $r=\operatorname{ord}_M(4)$ acts as the identity. Replacing its last digit with $2$ translates the residue by $-1$. Such cylinders map onto the reference simplex, so invariance propagates the full-measure fiber to every residue. For $M=1$ the cylinder argument already gives ergodicity.
+
+Birkhoff's theorem now applies from the actual sentinel. For almost every direction the frequency of a nonzero digit followed by at least $k$ zeros, with the entrance address divisible by $M$, is $(p_k-p_{k+1})/M$. The difference subtracts cases where the preceding digit is also zero. The entrance residue is uniform and independent of the geometric word under the invariant product law, since each branch acts by a permutation. The full-measure sets for all fixed $k,M$ can be intersected.
+
+### Counting from the entrances to zero runs
+
+Let $s$ be the position of a nonzero digit and $L_s$ the number of consecutive zeros following it. Given the observed prefix $\mathcal F_s$, write $a$ for the height of corner zero and set $u_s=b/a$, $v_s=c/a$, $H_s=u_sv_s$. The last cut was central or retained a different corner, so $0<u_s,v_s\le2$. The repeated-corner area formula gives
+
+$$
+\Pr_{\rm plane}(L_s\ge k\mid\mathcal F_s)=\frac{H_s}{(k+u_s)(k+v_s)} .
+$$
+
+Center each indicator by its conditional expectation and multiply by $\mathbf1_{M\mid n_s}$. The whole run is revealed by the next nonzero digit, so the resulting bounded martingale differences have average tending to zero almost surely. Multiplying the fixed-$k$ frequency by $k^2$ and $(k+2)^2$ bounds the average of the entrance weights from below and above. Sending $k$ to infinity gives
+
+$$
+\frac1N\sum_{\substack{s\le N\\ s\ {\rm a\ nonzero\ position}\\M\mid n_s}}H_s\longrightarrow\frac{A}{M}.
+$$
+
+Take $N=3T$ and $m=\log_4 T$. For an age threshold $j=(\alpha+o(1))m$ with $\alpha>0$, an eligible entrance contributes a sufficiently long run with conditional expectation $(1+o(1))H_s/(\alpha m)^2$. For the count of complete frames beyond this age, sum the conditional tail over one phase modulo $3$ to obtain $(1+o(1))H_s/(3\alpha m)$. Truncate the run lengths at $B=\lceil N^{7/10}\rceil$. Each entrance has conditional probability at most $4/B^2$ of exceeding the cap. The probability of any such long run starting by $N$ is $O(N/B^2)$, summable along a geometric subsequence. The conditional expected frame count lost to truncation is $O(N/B)$. The run crossing $N$ affects at most $O(B)$ frames or one run start when all lengths are below the cap. The truncated conditional second moments are $O(\ln N)$ by the $O(k^{-2})$ tail bound. The event that an entrance has occurred by $N$ is known at that entrance, so the stopped martingale differences are orthogonal and the aggregate variance is $O(N\ln N)$. Chebyshev and Borel–Cantelli along a fixed geometric subsequence give an almost-sure error of $o(N/(\ln N)^2)$. The initial zero run is almost surely finite. Bounds at successive geometric endpoints sandwich the time horizon and the deterministic age thresholds. Taking a countable sequence of ratios tending to one extends the counts to all horizons. When the thresholds differ by $O(\ln\ln T)$, the same argument bounds the counts at both thresholds.
+
+### Initial minima, consecutive hits and score peaks
+
+Write $q_t=2^a b$ with $b$ odd, $C=e^\gamma$, $h=\ln64$, $y=\ln q_t$ and $D(n)=\sigma(n)/n$. For the margin $R(n)=C\ln\ln n-D(n)$, the difference between consecutive zero extensions is
+
+$$
+R(64^{k+1}q_t)-R(64^kq_t)
+=C\ln\!\left(1+\frac{h}{y+kh}\right)
+-\frac{63}{64}\,2^{-a}64^{-k}D(b).
+$$
+
+If the initial address is minimal, the first increment is nonnegative. Since $D(b)\ge1$, this requires $a\ge\log_2t-O(1)$. For a sufficiently large fixed $C_0$, the stronger bound $a\ge\log_2t+\log_2\ln t+C_0$ makes the first increment strictly positive, using $D(b)=O(\ln t)$. The subtracted term then falls by a factor of $64$ at each step. The positive term falls more slowly, since log concavity bounds the ratio of successive terms below by $(y+kh)/(y+(k+1)h)$. Under the stronger bound the initial minimum is unique. [Axler's divisor-ratio bound](https://doi.org/10.1017/S0004972717000624)
+
+For $T/(\ln T)^3\le t\le T$, both thresholds correspond to an age of $m+O(\ln\ln T)$, since each zero digit appends two binary zeros. Earlier frames are negligible for both leading counts. The frame count gives $AT/(Mm)$ as the leading term for either initial minima or unique initial minima. Within one run, once a frame hits the initial minimum and residue tests, continuing with zero gates maintains the hit. At late depths a nonzero frame ends it, since its new valuation is at most five. Each eligible zero run therefore supplies at most one consecutive hit segment, and the leading number of starts is $3AT/(Mm^2)$. A segment lasting at least $u\log_{64}T$ frames from its start requires a run of age at least $(1+u)m+O(\ln\ln T)$. The fraction among segment starts tends to $(1+u)^{-2}$. Sampling all hits instead counts the complete frame ends that remain beyond the raised threshold, giving $(1+u)^{-1}$. With independent uniform gates, a sufficiently late start is determined by the history through that frame. Each further hit requires a zero gate, giving the exact conditional length tail $64^{1-\ell}$ for integers $\ell\ge1$.
+
+The score peaks maximize $D(n)/(C\ln\ln n)$. One zero extension raises this ratio exactly when $2^{v_2(n)+1}<F(\ln n)$, where $F(y)=1+63\ln y/[64\ln(1+h/y)]$. The threshold is increasing, with consecutive-step ratio at most $(1+h/y)^2<64$ by log concavity. An endpoint with a predecessor is a peak exactly when $F(y)\le2^{v_2(n)+1}\le64F(y-h)$. Away from depths whose window $[F(th-h),F(th+\ln2)]$ contains a power of two, write $b_t=\lceil\log_2 F(th)\rceil$. The peaks then have exactly the six valuations $b_t-1\le v_2(q_t)\le b_t+4$. There are only $O(\ln T)$ exceptional depths or changes of this bin through $T$, since $F(th)=O(t\ln t)$ and a power of two belongs to at most two consecutive windows. Removing the $O(\ln T)$ substeps around each such depth affects at most $O((\ln T)^2)$ entrances or frames.
+
+In each remaining run, at age $k$ the valuation is $2k+e_s$ for $e_s\in\{0,1\}$. The six classes give exactly three consecutive ages, only one of which, $m_s$, ends a complete frame. This age is determined by the bin at entrance, and $m_s/m\to1$ uniformly over the late window. Fix $\lambda\ge1$. Hitting a peak and then reading at least $\lceil(\lambda-1)m_s\rceil$ more zeros is equivalent to $L_s\ge\lceil\lambda m_s\rceil$. The run count gives $3AT/(M\lambda^2m^2)$. At $M=\lambda=1$ this is $48T/[\pi^2(\log_2 T)^2]$. At $\lambda=2$ the ratio to that same count tends to $1/4$, the fraction of peaks followed by at least their current age in additional zeros. The full-measure conclusions transfer from planar area to each fixed input's conditional Born law.
+
 ## Preserving the diagonal readings
 
 For the following manual derivation, each attempt receives at most $n$ independent copies of the **original state** $R$. Joint measurements are allowed. Every attempt must succeed with probability at least $a>0$ at every step and on every input. A rejection can be retried with fresh copies. Different steps have independent preparations and randomness. The instrument knows the step number and retention, and carries no measurement record from one step to the next. The path consists of the accepted outcomes. We compare path distributions by total variation, the supremum of $|\Pr(A)-\widetilde{\Pr}(A)|$ over events $A$.
