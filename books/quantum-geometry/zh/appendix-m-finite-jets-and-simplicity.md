@@ -543,9 +543,151 @@ $$
 N_{F_n}(T)-N_F(T)=\mathbf1_{[a_n,b_n)}(T).
 $$
 
-计数在带外相同，带内相差一；这里不声称另外保留有限导数样本或高阶矩。新增支撑的计数为 $O(1+\log\log T)$，所有负正次幂均可和，故由上一节的最大模估计，新增乘积为零阶。取[下节的 $F_*$](#sec-appm-finite-jets-arithmetic-boundary)为 $H$，便得到一阶、共享黎曼型计数首项及 $O(\log T)$ 误差的例子；严格有限 Pick 正性及移位 Hermite–Biehler 不等式也保持。
+计数在带外相同，带内相差一；这里不声称另外保留有限导数样本或高阶矩。新增支撑的计数为 $O(1+\log\log T)$，所有负正次幂均可和，故由上一节的最大模估计，新增乘积为零阶。取[算术比较函数 $F_*$](#sec-appm-finite-jets-arithmetic-boundary)为 $H$，便得到一阶、共享黎曼型计数首项及 $O(\log T)$ 误差的例子；严格有限 Pick 正性及移位 Hermite–Biehler 不等式也保持。
 
 这一分界需要全部实中心及任意小正高度，给出可辨识性而非有限查询算法。它与固定虚轴上的加权噪声反例使用不同数据。向实际 $\Xi$ 转用时还须核对完整响应的恒等式与坐标归一化；本比较论证没有确定任何实际零点的重数，也没有解决更广的算术 GRH。
+
+## 热碰撞与有限分辨率的精确距离 {#sec-appm-heat-pick-resolution}
+
+任意小高度能读出整数重数，固定正高度却会磨平相邻零点。这两种观测在一条真正的热流上如何接合？下面给出**完整手工推导，未另经 Lean 验证**，把上节的分辨率边界与 [@rem-ch34-heat-flow-strip] 的热流视角相连。这里使用显式周期比较族，不把它等同于实际 $\Xi$ 的热流。
+
+**热方程、完整零点与乘积。** 对实时间 $t$，取
+
+$$
+H_t(z)=e^t\cos z+1,\qquad
+\partial_tH_t=-\partial_z^2H_t,\qquad
+F_t(z)=\frac{H_t(z)}{e^t+1}.
+$$
+
+热方程属于 $H_t$；归一化后的 $F_t$ 保留零点和对数导数，但不满足同一个齐次热方程。对 $t\ge0$，令 $a=\arccos(e^{-t})$，则 $a(0)=0$，$t>0$ 时 $0<a<\pi/2$。恒等式
+
+$$
+\cos z+e^{-t}
+=2\cos\frac{z+a}{2}\cos\frac{z-a}{2}
+$$
+
+给出全部复零点 $z=(2n+1)\pi\pm a$，$n\in\mathbb Z$。$t>0$ 时两列互不相交，零点全为简单实根；$t=0$ 时每个奇数倍 $\pi$ 都恰为二重根。完整性也可由把方程写成 $e^{iz}$ 的二次方程直接看出。$t<0$ 时全部零点为 $(2n+1)\pi\pm i\operatorname{arcosh}(e^{-t})$，故这个模型的实零点时间集恰为 $[0,\infty)$。
+
+令 $b_n=(2n+1)\pi$，$n\ge0$。[经典余弦乘积](https://dlmf.nist.gov/4.22.E2)给出
+
+$$
+F_t(z)=\prod_{n\ge0}
+\left(1-\frac{z^2}{(b_n-a)^2}\right)
+\left(1-\frac{z^2}{(b_n+a)^2}\right)
+\qquad(t\ge0).
+$$
+
+具体地，将 $\cos((z+a)/2)$ 与 $\cos((z-a)/2)$ 的乘积相乘，除以 $\cos^2(a/2)$，并逐项使用
+
+$$
+\frac{[1-(z+a)^2/b^2][1-(z-a)^2/b^2]}{(1-a^2/b^2)^2}
+=\left(1-\frac{z^2}{(b-a)^2}\right)
+ \left(1-\frac{z^2}{(b+a)^2}\right).
+$$
+
+逆平方和有限，保证局部一致收敛及上述配对。因此 $F_t$ 确实属于本页的归一化纯配对乘积类；$t=0$ 时两个因子相同。每个固定 $t\ge0$ 的整函数阶恰为一：上界为 $O(e^{|z|})$，而虚轴增长为正常数乘 $e^y$ 的渐近式。按重数计的正零点数为 $T/\pi+O(1)$，并非黎曼计数首项。每个 $b_n$ 处的双根分别移到 $b_n\pm a$，故各高度的计数差绝对值至多一。
+
+**全条带上达到的距离。** 对 $t\ge0$、$x\in\mathbb R$、$y>0$，定义完整的、未乘高度权重的对角读数
+
+$$
+h_t(z)=-\frac{F_t'(z)}{F_t(z)}
+=\frac{\sin z}{\cos z+e^{-t}},\qquad
+k_t(x,y)=\frac{\operatorname{Im}h_t(x+iy)}y.
+$$
+
+上半平面无零点，故定义有效。上面的乘积及配对对数导数给出
+
+$$
+k_t(x,y)=\sum_{\lambda}\frac{m_t(\lambda)}{(x-\lambda)^2+y^2},
+$$
+
+其中求和遍历完整实零点支撑；逆平方尾界保证绝对收敛。无限互异支撑还由前面的有理函数论证保证互异上半平面节点处的每个有限普通 Pick 矩阵严格正定，二重根端点也不例外。
+
+固定 $\eta>0$，有精确公式
+
+$$
+\begin{aligned}
+\Delta_\eta(t)
+&:=\sup_{x\in\mathbb R,\ y\ge\eta}|k_0(x,y)-k_t(x,y)|\\
+&=\frac{\sinh\eta}{\eta}\,
+\frac{1-e^{-t}}{(\cosh\eta-1)(\cosh\eta-e^{-t})}.
+\end{aligned}
+$$
+
+最大值在 $x=\pi\pmod{2\pi}$、$y=\eta$ 达到；只观察单个高度 $\eta$ 的全部实中心，也得到相同距离。$t=0$ 时距离为零，$t>0$ 时严格为正。
+
+为证明最大值而非仅给上界，令 $\theta=x-\pi$，并取
+
+$$
+P_y(\theta)=\frac{\sinh y}{\cosh y-\cos\theta}
+=1+2\sum_{n\ge1}e^{-ny}\cos(n\theta).
+$$
+
+后一个等式由两条公比模长 $e^{-y}<1$ 的几何级数相加得到；级数关于 $\theta$ 绝对一致收敛。余弦分解的对数导数于是给出
+
+$$
+\begin{aligned}
+k_t(x,y)&=\frac{P_y(\theta+a)+P_y(\theta-a)}{2y},\\
+k_0(x,y)-k_t(x,y)
+&=\frac2y\sum_{n\ge1}e^{-ny}[1-\cos(na)]\cos(n\theta).
+\end{aligned}
+$$
+
+每个余弦之前的系数非负，所以三角不等式把绝对值控制在 $\theta=0$ 处的值以内，且那里取等。该值恰为
+
+$$
+M_t(y)=\frac{\sinh y}{y}
+\left[\frac1{\cosh y-1}-\frac1{\cosh y-e^{-t}}\right].
+$$
+
+级数中的每项 $e^{-ny}[1-\cos(na)]/y$ 都随 $y$ 不增，故 $M_t(y)\le M_t(\eta)$。分母均为正，这就证明全条带公式。差值在其他中心可以为负；所用的是傅里叶系数的非负性，而不是差值的逐点非负性。
+
+**恰好一半距离的报告噪声。** 只比较这两个指定函数，允许报告为任意实函数 $r(x,y)$。对 $\varepsilon\ge0$，存在同时满足
+
+$$
+|r-k_0|\le\varepsilon,\qquad |r-k_t|\le\varepsilon
+\qquad(x\in\mathbb R,\ y\ge\eta)
+$$
+
+的报告，当且仅当 $\varepsilon\ge\Delta_\eta(t)/2$。必要性是三角不等式；充分性取 $r=(k_0+k_t)/2$，包括等号端点。中点不必来自另一个整数重数乘积。若要求报告恰为两个候选之一，共同兼容所需半径改为 $\Delta_\eta(t)$。这是两个候选的精确分离界，不是整个解析类的单重性判定算法。对固定正 $\eta$，
+
+$$
+\lim_{t\downarrow0}\frac{\Delta_\eta(t)}t
+=\frac{\sinh\eta}{\eta(\cosh\eta-1)^2}.
+$$
+
+因此任意固定正绝对误差都容许足够接近碰撞的简单根函数与二重根端点共享一个报告，尽管全部实中心及所有更大高度都可观测。
+
+**热时间与高度的极限不交换。** 设 $J_\eta(t)=\eta^2\Delta_\eta(t)$。这里的 $\eta^2$ 是**固定观测底高的缩放**，不是全条带上的变量权重 $y^2$。它也等于单高度 $\eta$ 上缩放读数 $\eta^2k$ 的精确全中心距离。令 $B=\cosh\eta-1$、$s=1-e^{-t}$，则
+
+$$
+J_\eta(t)=\frac{\eta\sinh\eta}{B}\frac{s}{B+s}.
+$$
+
+当 $\eta,t>0$ 同时趋于零且 $t/\eta^2\to r\in[0,\infty]$ 时，$B/(\eta^2/2)\to1$、$s/t\to1$、$\sinh\eta/\eta\to1$，故
+
+$$
+J_\eta(t)\longrightarrow\frac{4r}{1+2r},
+\qquad r=\infty\text{ 时右端取 }2.
+$$
+
+$r=0$ 时 $s/B\to0$，$r=\infty$ 时 $B/s\to0$，直接处理正比值即可，毋须除以趋零的极限。实际裂分间隙为 $g(t)=2a$；由 $1-\cos a=1-e^{-t}$ 得 $a^2/(2t)\to1$ 及 $g(t)^2/t\to8$。即使 $t/\eta^2$ 没有极限，也有绝对渐近式
+
+$$
+J_\eta(t)-\frac{2a^2}{\eta^2+a^2}\longrightarrow0.
+$$
+
+证明是把 $B=(\eta^2/2)(1+o(1))$、$s=(a^2/2)(1+o(1))$ 代入有界正比值 $s/(B+s)$：分别乘上趋于一的因子，对任意相对大小都只改变 $o(1)$。这并非周期族在有限参数处的两原子精确等式。
+
+特别地，对固定 $t>0$ 先令 $\eta\downarrow0$，上述精确比值趋于二；反过来，对固定 $\eta>0$ 先令 $t\downarrow0$，它趋于零。因此
+
+$$
+\lim_{\eta\downarrow0}\lim_{t\downarrow0}J_\eta(t)=0,
+\qquad
+\lim_{t\downarrow0}\lim_{\eta\downarrow0}J_\eta(t)=2.
+$$
+
+碰撞中心的 $y^2k_0(\pi,y)$ 趋于二，而固定 $t>0$ 时 $y^2k_t(\pi,y)$ 趋于零。这与上一节的整数重数信号完全相容：热裂分尺度 $a\sim\sqrt{2t}$ 与观测底高共同决定可分辨性。周期模型给出的是热流与 Pick 观测之间的精确比较；它没有欧拉乘积或黎曼计数首项，不决定实际 $\Xi$ 零点的单重性，也不提供独立 RH 证明。
 
 ## 显式比较类与算术边界 {#sec-appm-finite-jets-arithmetic-boundary}
 
