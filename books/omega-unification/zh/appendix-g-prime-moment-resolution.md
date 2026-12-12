@@ -432,6 +432,35 @@ $$
 
 对实际 zeta 谱，Riemann–von Mangoldt 公式给出按重数计的零点个数为 $H\log H$ 量级。冻结模块 `D5.S3.Zeros.GRH` 中的定理 `riemannHypothesis` 提供使用下述估计所需的 RH。该估计 $S(t)=O(\log t/\log\log t)$ 将高度 $H$ 以下的每次跳跃控制在 $O(\log H/\log\log H)$。故 $m\gg H\log\log H$。这给出固定 $M$ 时的端点结论，并使联合估计在充分大的 $H$ 上对 $0<b\le1/H$ 一致成立。 [经典 RH 冻结声明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [Carneiro、Chandee 与 Milinovich 的定理 2](https://doi.org/10.1007/s00208-012-0876-z)
 
+##### 用间距受控的实际零点检验 {#ou-zeta-signed-window-spaced-ordinate-test}
+
+*手工推导。* 若保留谱中有十分接近的零点，可以只对间距受控的一组纵坐标构造端点统计量。沿用上节的私有移位符号模型，固定 $M>0$，在同一查询频率上比较两个指定坐标 $0<y_0<y_1\le1$。取 $0<b\le M/2$，记 $\delta=1-y_0/y_1$。存在只依赖 $M$ 的整数 $J\ge1$。令
+$$
+h=\frac1{16M},\qquad
+n=\max\!\left(J+1,\left\lceil\frac{\log(4/\delta)}{2\log(M/b)}\right\rceil\right),
+\qquad H_n=h(J+n+1).
+$$
+若 $bH_n\le1$，且使用全 Poisson 加权纵坐标律或将其条件化到 $0<|\Gamma|\le H$、其中 $H\ge H_n$，则在单个标称设置 $s=M$ 可用如下次数的调用达到最大错误率 $0<\alpha\le1/8$。
+$$
+C_M n^{4J+8}C_0^n(b y_1\delta)^{-2}\log(1/\alpha).
+$$
+这里 $C_0$ 为绝对常数。偏移律仍可以依赖既往观测。
+
+固定长度的零点计数给出所需选点。按重数计，长度 $h/4$ 的开区间 $(t-h/8,t+h/8)$ 内的零点个数等于 $(h/(8\pi))\log t+o(\log t)$。主项来自 Riemann–von Mangoldt 公式。冻结 RH 与上节引用的 $S(t)$ 界使两端误差为 $o(\log t)$，在端点处取区间内侧的极限。因此存在 $J$，使中心为 $h(J+j)$ 的每个此类区间都有实际正纵坐标。对 $1\le j\le n$ 各选一个 $\gamma_j$。它们互异，且 $hj\le\gamma_j\le H_n\le2hn$。由 $(2M+b)H_n\le5n/16<(2n+1)/2$，可以在所选子谱上采用上节的端点检验。
+
+在所选记录上使用上节的 $W_*$，其中 $\ell_j$ 在所选平方纵坐标上插值，$p_j$ 为实际采样律下的绝对纵坐标概率，包含两种符号和全部重数。其余记录的统计量取一。取条件期望时，$1/p_j$ 与所选记录的概率相消，因此校正项仍积分为所选模态的求和，常数项仍为一。由此保留上节对两个输入的条件均值界，每次调用都计入预算。
+
+令 $B=2M-b$，并在所选谱上定义 $F,a,G$。因为 $B\ge3M/2$ 且 $e^{3/8}<3/2$，上节的比值估计给出 $F(b)/F(B)\le(b/B)^{2n}e^{(2n+1)/4}\le(b/M)^{2n}\le\delta/4$。另一方面 $a\ge h^{2n}(n!)^2/(2n)!\ge(h/2)^{2n}$，且 $G(B)\ge e^{-(2n+1)/4}$。由 $Bh/2\ge3/64$，得 $F(B)\ge c_0^n$，其中 $c_0>0$ 是绝对常数。因此两条条件均值界相隔至少 $\delta c_0^n/4$。
+
+插值权重只用到入选零点的间距。在未平移的节点 $j^2$ 上，零处的绝对拉格朗日系数为
+$$
+\prod_{k\ne j}\frac{k^2}{|k-j|(k+j)}
+=\frac{2(n!)^2}{(n-j)!(n+j)!}\le2.
+$$
+将 $j$ 替换成 $J+j$，分母各因子不减，分子乘积至多增大 $\prod_{k=1}^n(1+J/k)^2\le C_J n^{2J}$ 倍。再写 $\gamma_j/h=J+j+e_j$，其中 $|e_j|\le\varepsilon=1/8$。每个分子因子至多增大 $(1+\varepsilon/(J+k))^2$ 倍，分母的两类因子分别至少保留比例 $1-2\varepsilon/|k-j|$ 和 $1-2\varepsilon/(2J+k+j)$。用 $\log(1+u)\le u$ 和 $-\log(1-u)\le2u$，这三项的对数损失分别不超过调和和的 $2\varepsilon$、$8\varepsilon$ 和 $4\varepsilon$ 倍。故 $|\ell_j(0)|\le C_J n^{2J+2}$。
+
+全 Poisson 律的归一化常数有限，截断条件化只会提高每个被保留纵坐标的概率。因此 $p_j\ge c/(1+\gamma_j^2)$，从而 $p_j^{-1}\le C_M n^2$。由于 $bh\le b\gamma_j\le1$，分母中的正弦至少为 $bh\sin(1)$，余弦至少为 $\cos(1)$。上节的统计量范围遂满足 $D_*\le C_M n^{2J+4}/(b y_1)$。将这一范围和均值间隔代入条件 Hoeffding 界，取整数调用数即得所述上界。给定入选纵坐标及其采样概率后，这一预算计算测量调用。
+
 ##### 完整谱读出的恢复 {#ou-zeta-signed-window-full-spectrum-recovery}
 
 为证明 $q$ 保密时完整谱下的上界，令 $x=(s+\beta)/b\in[1,3]$，取固定整数 $m>3$，使用半整数频率格 $\xi_n=(n+\tfrac12)\pi/m$，$n\ge0$。取 $\delta>0$，使谱带 $|\lambda-\xi_n|<\delta$ 互不相交，$e^{m\delta}-1<1$，且每个谱带上 $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$。在重标频率 $\lambda=b\gamma$ 下，每带至少有 $M\asymp b^{-1}\log(1/b)$ 个按重数计的实际正零点。零点计数增量的主项至少为 $b^{-1}\log((n+1)/b)$ 的常数倍，端点误差为 $O(\log((n+1)/b))$。从每带选出 $M$ 个零点记录，编号为 $k=1,\ldots,M$。
