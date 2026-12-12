@@ -6,6 +6,10 @@ The proof first approximates both correlation and actual cost of every finite-me
 It then constructs continuous paths from finite rotating blocks to reach the sharp leading value.
 Periodization and duality hold for every fixed $H>0$; the sharp upper bound retains the local range specified below.
 
+[Gaussian model mixtures, fixed thresholds and forward grids](appendix-a-native-rh-gaussian-mixtures.md)
+studies another construction with dependent labels: an exact finite matching condition,
+positive-duration actual laws and direct cost, together with the limits of fine-grid mechanisms.
+
 This page is an `ARGUED` manual derivation. RH, the complete spectrum, the zero count and the native metric are the mathematical inputs used in
 [global spectral realizations](appendix-a-native-rh-global-observables.md).
 The derivative input for the cusp comes from the fixed revision of

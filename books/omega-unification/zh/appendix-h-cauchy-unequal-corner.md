@@ -1,0 +1,282 @@
+# 不等长 Cauchy 角块的迹范数 {#sec-ou-cauchy-unequal-corner}
+
+有限窗中的一个实际格边将参考态的压缩区间分成两个相邻区间。用距格边的距离作坐标，跨边块的核只依赖于这两个距离之和。本节沿用二阶 Cauchy 对照的全迹范数约定。 [精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+设 $a>0$、$L,R\in[0,\infty]$，且 $m=\min(L,R)<\infty$。记 $M=\max(L,R)$，以 $H_b$ 表示复 Lebesgue 空间 $L^2(0,b)$，其中 $H_0=\{0\}$，$b=\infty$ 时取开半直线 $(0,\infty)$。算子 $C_{a,L,R}\colon H_R\to H_L$ 的核为
+
+$$
+K_a(u,v)=\frac{1}{a-i(u+v)},\qquad 0<u<L,\quad 0<v<R.
+$$
+
+在全线空间上，可对输入作限制并对输出作零延拓。延拓的核在开矩形外为零，有限端点是 Lebesgue 零测集。这一实现保持所有非零奇异值。内积对第二个变量线性，$\|\cdot\|_1$ 为奇异值之和，即全迹范数。对数均为自然对数。
+
+## 可测长边的尾部估计 {#sec-ou-cauchy-tail}
+
+当输入侧延伸到半直线时，可用同一个估计控制从任意有限位置开始的尾部。
+
+::: {.lemma #lem-ou-cauchy-corner-tail lean="D5/S3/Analytic/Fourier/CauchyCornerTail.cauchy_corner_tail_trace" title="可测 Cauchy 尾部的迹范数上界"}
+
+设 $a>0$、$m,N\ge0$，且 $J\subset(N,\infty)$ 为可测集。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为核
+
+$$
+\mathbf 1_{(0,m)}(u)\,\mathbf 1_J(v)\,\frac1{a-i(u+v)}
+$$
+
+给出的积分算子。该核在 $\mathbb R^2$ 上平方可积，算子 $T$ 为迹类，并且
+
+$$
+\|T\|_1\le \sqrt{\pi}\sqrt{\frac{m}{a+N}}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-corner-tail}
+
+把 Laplace 参数旋转 $\pi/4$，再用一对互为倒数的权重 $w^{-1/4}$、$w^{1/4}$ 分配正时间变量。两个因子的平方积分均有限。较长一侧的积分可以取到整个 $(N,\infty)$，所以 Hilbert–Schmidt 乘积界只依赖于 $a$、阈值 $N$ 和短边长度 $m$。完整证明由 Lean 内核检查。
+
+:::
+
+::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
+
+算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
+
+$$
+\left|\|C_{a,L,R}\|_1-\frac12\log(1+2r)\right|
+\le \sqrt2+\sqrt\pi .
+$$
+
+当 $0<r\le1/2$ 时，令 $E_0=\sqrt{r\arctan s}$。下式对所有 $s\ge r$ 一致成立，包括 $s=\infty$。
+
+$$
+\left|\frac{\|C_{a,L,R}\|_1}{E_0}-1\right|
+\le \frac{r}{\sqrt3(1-r)} .
+$$
+
+在 $a=1$ 的坐标中，令 $q,p$ 为下式的标量核。这里的 $q$ 仅用于短边展开，单格函数 $q(b)$ 沿用交叉模型中的定义。 [交叉模型](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+$$
+\begin{aligned}
+q(v)&=(1-iv)^{-1}, & p(v)&=i q(v)^2,\\
+B&=\int_0^s |q(v)|^2\,dv=\arctan s, &
+D&=\int_0^s |p(v)|^2\,dv, &
+Z&=\int_0^s \overline{q(v)}\,p(v)\,dv.
+\end{aligned}
+$$
+
+短边展开的首个相对修正为
+
+$$
+\frac{\|C_{a,L,R}\|_1}{E_0}
+=1+\frac r2\left[
+\frac{\operatorname{Re}Z}{B}
++\frac1{\sqrt3}\sqrt{\frac D B-\frac{|Z|^2}{B^2}}\right]+O(r^2).
+$$
+
+这里 $O(r^2)$ 的常数为绝对常数。$s=\infty$ 时 $r$ 的系数严格为负，故首项的相对误差无法对长边一致地改进为 $o(r)$。只考虑有限长边时也有这一结论。
+
+:::
+
+::: {.proof #pf-ou-cauchy-unequal-corner}
+
+本定理的书面证明由 loning 给出。
+
+## 伸缩与转置
+
+$m=0$ 时矩形为空，算子为零。以下设 $m>0$。固定短边变量，沿长边对核的模平方积分，所得积分至多为 $\int_0^\infty(a^2+x^2)^{-1}\,dx=\pi/(2a)$。因此核平方可积，算子的 Hilbert–Schmidt 范数平方至多为 $m\pi/(2a)$。
+
+对正边长 $b$，酉算子 $U_b\colon H_b\to H_{b/a}$ 由 $(U_b f)(x)=\sqrt a\,f(ax)$ 给出。积分的 Jacobian 因子 $a$ 与核分母中的因子 $a$ 抵消，得到
+
+$$
+U_L C_{a,L,R} U_R^*=C_{1,L/a,R/a}.
+$$
+
+记 $J_b$ 为 $H_b$ 上的逐点复共轭。取伴随会交换核的变量并对核取共轭，故转置为 $J_R C_{a,L,R}^*J_L=C_{a,R,L}$。取伴随以及对奇异值分解中的输入和输出向量取共轭均保持奇异值。因此可将短边放在输出侧。
+
+## 旋转 Laplace 积分与长边尾部
+
+令 $\zeta=(1+i)/\sqrt2$、$\rho=\operatorname{Re}\zeta=1/\sqrt2$。由 $\overline\zeta/\zeta=-i$，直接积分得
+
+$$
+\frac{1}{a-ix}
+=\zeta\int_0^\infty e^{-a\zeta w}e^{-\overline\zeta xw}\,dw,\qquad x\ge0.
+$$
+
+给定有限的 $N$，其中 $0\le N\le M$，将此公式用于 $(0,m)\times(N,M)$ 上的 $x=u+v$。被积算子为 $\zeta e^{-a\zeta w}(f_w\otimes g_w)$，其中 $f_w(u)=e^{-\overline\zeta uw}$、$g_w(v)=e^{-\zeta vw}$。秩一算子 $f\otimes g$ 将 $h$ 映为 $f\langle g,h\rangle$，其核为 $f(u)\overline{g(v)}$，全迹范数为 $\|f\|_2\|g\|_2$。当 $w>0$ 时，
+
+$$
+\|f_w\|_2\le\sqrt m,\qquad
+\|g_w\|_2\le
+\left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
+=\frac{e^{-\rho Nw}}{\sqrt{2\rho w}} .
+$$
+
+在 $w>0$ 的任一紧子区间上，可用区间左端点给出的实指数衰减控制两个向量。由控制收敛和秩一范数公式，被积算子关于 $w$ 在迹范数下连续。其范数的积分至多为
+
+$$
+\frac{\sqrt m}{\sqrt{2\rho}}\int_0^\infty
+w^{-1/2}e^{-\rho(a+N)w}\,dw
+=\sqrt\pi\,\sqrt{\frac{m}{a+N}},
+$$
+
+其中用了高斯积分及 $2\rho^2=1$。因此该 Bochner 积分在迹类中收敛，包括 $M=\infty$ 的情形。用有界且支撑有界的两个测试函数配对，配对积分的绝对值可由两函数的绝对值之积乘以 $e^{-\rho aw}$ 控制。这个控制函数可积，故 Fubini 定理给出上述标量核。再用稠密性及核的平方可积性，得到算子等式。取 $N=0$ 即得整个角块为迹类。任意可测输入尾部的同一上界见 [@lem-ou-cauchy-corner-tail]。
+
+## 正方形比较与压缩
+
+令 $S=C_{a,m,m}$，并令 $B_a$ 为 $H_m$ 上以 $(a+u+v)^{-1}$ 为核的平移 Carleman 算子。记 $h_w(u)=e^{-wu}$。实 Laplace 表示为
+
+$$
+B_a=\int_0^\infty e^{-aw}(h_w\otimes h_w)\,dw .
+$$
+
+向量在 $w>0$ 时连续，且被积算子的迹范数至多为 $me^{-aw}$。积分在迹类中收敛，核由同样的测试函数配对确定。被积算子为正，迹为 $e^{-aw}\|h_w\|_2^2$。由迹在迹范数下的连续性及 Tonelli 定理，
+
+$$
+\|B_a\|_1=\operatorname{Tr}B_a
+=\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du
+=\frac12\log(1+2m/a).
+$$
+
+由于 $\zeta/\overline\zeta=i$，系数 $\zeta e^{-a\overline\zeta w}$ 配上秩一核 $e^{-\overline\zeta(u+v)w}$，积分给出 $iB_a$。对 $S$ 使用前一节的表示，两者共用同一个秩一核。被积算子的范数至多为 $me^{-\rho aw}$，故前述收敛和核识别的论证仍适用。沿 $\overline\zeta$ 到 $\zeta$ 的线段对指数求导并积分，得到
+
+$$
+|e^{-a\zeta w}-e^{-a\overline\zeta w}|
+\le 2\rho aw\,e^{-\rho aw}.
+$$
+
+秩一核的迹范数为 $\int_0^m e^{-2\rho uw}\,du\le(2\rho w)^{-1}$，从而
+
+$$
+\|S-iB_a\|_1\le\int_0^\infty a e^{-\rho aw}\,dw=\sqrt2.
+$$
+
+这一比较沿用相邻格的正方形证明。 [相邻格角块的迹范数](appendix-h-cauchy-crossover.md#sec-ou-cauchy-large-product-adjacent-blocks)
+
+在 $L^2(\mathbb R)$ 上，记 $P_I$ 为乘以区间 $I$ 的示性函数的正交投影。令 $C=C_{a,m,M}$。由 $S=CP_{(0,m)}$ 得 $\|S\|_1\le\|C\|_1$。这里用到正交投影对迹范数的收缩性，可将秩一范数公式逐项用于奇异值分解得到。取 $N=m$ 的尾部估计给出
+
+$$
+0\le\|C\|_1-\|S\|_1
+\le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
+$$
+
+由正方形比较、反三角不等式及 $\|iB_a\|_1=\|B_a\|_1$，即得定理中的对数估计。
+
+限制任一边对应于在该侧乘以正交投影，故迹范数随区间增大而单调不减。当 $m$ 固定且 $N\to\infty$ 时，同一尾部估计给出零延拓的 $C_{a,m,N}$ 在迹范数下趋于 $C_{a,m,\infty}$。更一般地，若两个区间嵌套增大至允许的极限矩形，控制收敛保证两侧投影强收敛。先取极限角块的有限秩逼近，再将各侧投影作用于逼近算子的秩一项，即得有限秩部分在迹范数下收敛。三角不等式和投影的收缩性把余下的误差控制为有限秩逼近误差的两倍，故这些角块在迹范数下趋于极限角块。
+
+## 短边展开与首个相对修正
+
+在 $a=1$ 的坐标中取矩形 $(0,r)\times(0,s)$，其中 $0<r\le1/2$。由 $|q(v)|\le1$，核可逐点展开为
+
+$$
+\frac{1}{1-i(u+v)}
+=\frac{q(v)}{1-iuq(v)}
+=\sum_{k=0}^\infty u^k i^k q(v)^{k+1}.
+$$
+
+记 $T_k$ 为第 $k$ 项对应的算子。在 $(0,s)$ 上有 $\|q^{k+1}\|_2\le\|q\|_2=\sqrt B$，包括 $s=\infty$。对 $u^{2k}$ 积分并使用秩一范数公式，得到
+
+$$
+\|T_k\|_1\le E_0\frac{r^k}{\sqrt{2k+1}},\qquad
+\|T_0\|_1=E_0 .
+$$
+
+因此算子级数在迹范数下绝对收敛。各项标量核的绝对值之和由 $|q(v)|/(1-r)$ 控制，该函数在矩形上平方可积。控制收敛给出核在 $L^2$ 下的极限，故迹范数级数的和就是 Cauchy 角块。由反三角不等式，
+
+$$
+\left|\|C_{1,r,s}\|_1-E_0\right|
+\le\sum_{k\ge1}\|T_k\|_1
+\le E_0\frac{r}{\sqrt3(1-r)} .
+$$
+
+从 $k=2$ 开始求和给出余项上界 $E_0r^2/(\sqrt5(1-r))$。令 $F=T_0+T_1$，其核为 $q+up$。用正交归一的输出向量 $1/\sqrt r$ 及 $\sqrt{12}(u-r/2)/r^{3/2}$ 表示 $F$，两行的标量核为
+
+$$
+\sqrt r\,(q+rp/2),\qquad \frac{r^{3/2}}{\sqrt{12}}\,p.
+$$
+
+$FF^*$ 在这两个向量张成的空间上的矩阵 $G$ 是两行的 Gram 矩阵。矩阵元为一行与另一行的复共轭之积的积分。两行范数的平方和给出迹。从第一行减去第二行的适当倍数，消去第一行中的 $p$ 项，Gram 行列式保持不变。于是
+
+$$
+\operatorname{Tr}G=rB+r^2\operatorname{Re}Z+\frac{r^3}{3}D,\qquad
+\det G=\frac{r^4}{12}(BD-|Z|^2).
+$$
+
+$G$ 的两个特征值是 $F$ 的奇异值的平方，必要时计入零。将这两个平方根之和平方，得到
+
+$$
+\frac{\|F\|_1^2}{rB}
+=\frac{\operatorname{Tr}G+2\sqrt{\det G}}{rB}
+=1+r\left[\frac{\operatorname{Re}Z}{B}
++\frac1{\sqrt3}\sqrt{\frac D B-\frac{|Z|^2}{B^2}}\right]
++\frac{r^2D}{3B}.
+$$
+
+Cauchy–Schwarz 不等式给出 $|Z|^2\le BD$，而 $|p|\le|q|$ 给出 $0\le D\le B$。方括号内的量介于 $-1$ 与 $1+1/\sqrt3$ 之间。对 $0<r\le1/2$，平方比值至少为 $1-r\ge1/2$，且有绝对上界。在此固定区间上对平方根作 Taylor 展开，得到 $\|F\|_1/E_0$ 的一致展开。由 $k\ge2$ 的迹范数余项上界，同一展开适用于 $\|C_{1,r,s}\|_1/E_0$。
+
+当 $s=\infty$ 时，代换 $v=\tan\theta$ 给出 $B=\pi/2$、$D=\int_0^{\pi/2}\cos^2\theta\,d\theta=\pi/4$。由 $\overline q p=(-v+i)/(1+v^2)^2$ 积分得 $Z=-1/2+i\pi/4$。此时 $r$ 的系数为
+
+$$
+\frac12\left[-\frac1\pi+\frac1{\sqrt3}\sqrt{\frac14-\frac1{\pi^2}}\right]<0 .
+$$
+
+将根式项与 $1/\pi$ 平方比较，严格不等式由 $\pi<4$ 得出，而 $\pi/4=\int_0^1(1+t^2)^{-1}\,dt<1$。因此半直线上首项的相对误差有非零的线性项。由于 $B,D,Z$ 随 $s\to\infty$ 收敛到各自的半直线值，充分大的固定有限 $s$ 也给出非零系数，故相对误差在有限长边上同样无法一致地成为 $o(r)$。
+
+当 $0<r\le s\to0$ 时，由 $0\le s-\arctan s\le s^3/3$ 得 $\|C_{a,L,R}\|_1=\sqrt{rs}\,(1+O(r+s^2))$。当 $r\to0$ 且 $s\to\infty$ 时，有限 $s$ 满足 $\pi/2-\arctan s=\int_s^\infty(1+t^2)^{-1}\,dt\le1/s$，故 $\|C_{a,L,R}\|_1=\sqrt{\pi r/2}\,(1+O(r+1/s))$，其中 $1/\infty=0$。固定 $s>0$ 时，$\sqrt r$ 的首项系数为随 $s$ 严格递增的 $\sqrt{\arctan s}$。
+
+:::
+
+## 有限窗中实际格边的切割代价
+
+沿用先移除截断的精确二阶模型，窗宽参数为 $A>0$。令 $I=(-1,1)$，$P$ 为乘以 $I$ 的示性函数的投影，$K_A$ 为符号 $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$ 的全线协方差乘子。参考态是 $\sigma=X/W$，其中 $X=(K_AP)^*(K_AP)=PK_A^2P$，$W=\operatorname{Tr}X$。在 $v$ 坐标的 Lebesgue 测度下，酉 Fourier 约定给出 $X$ 在 $I$ 上的核。 [精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+$$
+\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
+=\frac1{2\pi(4/A-i(v-v'))}.
+$$
+
+这是正秩一积分，向量 $v\mapsto e^{i\xi v}$ 在 $L^2(I,dv)$ 上连续依赖于 $\xi$，平方范数为 $2$。因此被积算子的全迹范数为 $(1/\pi)e^{-4\xi/A}$，积分即得 $W=A/(4\pi)$。作坐标变换 $t=Av/4$，对应的酉映射为 $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$。核乘上 Jacobian 因子 $4/A$ 并除以 $W$，得到 $\sigma$ 在宽度归一化坐标中的核
+
+$$
+\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
+$$
+
+在 $J_A$ 的一个子区间内于 $t=c$ 切割。令右侧长度为 $L$、左侧长度为 $R$。对右侧输出取 $u=t-c$，对左侧输入取 $v=c-t'$。平移和反射保持 Lebesgue 测度，且 $t-t'=u+v$。因此右上块除去系数 $2/A$ 后为 $C=C_{1,L,R}$。由参考态的自伴性，另一块是它的伴随。在右、左子空间组成的直和上，切割所删去的算子为
+
+$$
+\frac2A
+\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
+$$
+
+不带系数的矩阵的平方为 $\operatorname{diag}(CC^*,C^*C)$。取正平方根再取迹，得该次切割在参考态上的全迹范数代价恰为 $(4/A)\|C\|_1$，一侧长度为零时代价为零。 [Cauchy 切割与等长格](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-cuts)
+
+有限窗证明先在中心切开，再在一个半窗中选取舍弃端点区域的实际格边。令 $d=1-|v|$、$z=\sqrt d$、$h=\sqrt{\log(eA)/A}$。当 $0<\ell\le1$ 时，普通格的边界为 $z_j=e^{-j\ell/2}$（$0\le j\le n$），其中采用以下任一种取整。
+
+$$
+n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
+\qquad\text{或}\qquad
+n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
+$$
+
+充分大的 $A$ 满足 $z_0=1>10h$，且两种取整均给出 $z_n\le\sqrt{2e/A}<10h$。沿 $z_j$ 递减的顺序，记最后一个满足 $z_j\ge10h$ 的边界为 $z_*$。它的下一格边低于 $10h$，故 $10h\le z_*<10e^{\ell/2}h$。端点一侧 $z<z_*$ 的 $t$ 长度为 $m=Az_*^2/4$，半窗其余部分的长度为 $M=A(1-z_*^2)/4$。当 $A$ 充分大时，两者分别为短边与长边，且对 $0<\ell\le1$ 一致有
+
+$$
+25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
+$$
+
+因此这一次半窗切割的全迹范数代价为
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\frac2A\log(1+2m)+O(A^{-1})
+=\frac2A\log\log A+O(A^{-1}).
+$$
+
+也可在同一个半窗内取 $\ell=A^{-2}$，于首个普通格边 $d=e^{-\ell}$ 切割。充分大的 $A$ 下，两种取整均包含这条格边。与中心相邻的格长度为 $m=(A/4)(1-e^{-A^{-2}})$，半窗其余长度为 $M=(A/4)e^{-A^{-2}}$。由指数的 Taylor 展开，$m=(4A)^{-1}(1+O(A^{-2}))$，且 $M\sim A/4$。令 $r=m$、$s=M$，使用长边趋于无穷的短边估计，得到全迹范数代价
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
+$$
+
+这两个代价均针对参考态的一次格边切割。有限窗整体误差还涉及其余切割及交叉证明中的其他逼近误差。 [平方根距离网格与参考态误差](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-reference)
+
+两侧长度均有限时，还可使用[有限矩形的几何平均界](appendix-h-cauchy-finite-window.md#lem-ou-cauchy-corner-trace)。

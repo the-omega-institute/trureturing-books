@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2fa0a077f363b177d305e9227b98de2fa7a90077",
-  "pinned_at": "2026-12-12T08:00:10Z",
+  "commit": "9cefd19ed60c59d6bd0a4831acdfc702c167234b",
+  "pinned_at": "2026-12-12T08:44:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1410,6 +1410,19 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerTail.cauchy_corner_tail_trace": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTail",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTail.cauchy_corner_tail_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:129ad91d53fe3d90aac3b6e586a2cd363145d6afc5882349eec79270e8c1bca1",
+      "line": 323,
+      "signature": "theorem cauchy_corner_tail_trace (a m N : ℝ) (J : Set ℝ) (ha : 0 < a) (hm : 0 ≤ m) (hN : 0 ≤ N) (hJ : MeasurableSet J) (hsub : J ⊆ Ioi N) : ∃ (hK : MemLp (tailKernel a m J) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel a m J) hK)), traceNorm (integralKernelOp vol (tailKernel a m J) hK) hT ≤ Real.sqrt Real.pi * Real.sqrt (m / (a + N))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerTrace.cauchy_corner_trace": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerTrace",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerTrace.cauchy_corner_trace",
@@ -2509,6 +2522,19 @@
       "statement_id": "sha256:2fe4cee302c60f02e4092d6f504fe6fd18593ad3a26cb0964549d12d2b102aa0",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:1b669d6f32193f3d3bcbbcf3ed24aec618872a71ba2e627d1484c564e7c39a56",
+      "line": 462,
+      "signature": "theorem subcritical_joint_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit",
