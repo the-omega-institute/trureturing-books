@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5f30b2d0afcbcb459aab6b726a611a30e7df5c4a",
-  "pinned_at": "2026-12-12T06:34:23Z",
+  "commit": "2fa0a077f363b177d305e9227b98de2fa7a90077",
+  "pinned_at": "2026-12-12T07:37:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1414,7 +1414,7 @@
       "module": "D5/S3/Analytic/Fourier/CauchyCornerTrace",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerTrace.cauchy_corner_trace",
       "kind": "theorem",
-      "statement_id": "sha256:1b07e509536487995a929e20a510ec22e62f5789e6e3f78d6dd5a3ce27868713",
+      "statement_id": "sha256:00c29d5c20d15b6b09693ff56c4d2b9467aec0d4119106ba9950af7a769d3ce0",
       "line": 221,
       "signature": "theorem cauchy_corner_trace (a L R : ℝ) (ha : 0 < a) (hL : 0 ≤ L) (hR : 0 ≤ R) : ∃ (hK : MemLp (cornerKernel a L R) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (cornerKernel a L R) hK)), traceNorm (integralKernelOp vol (cornerKernel a L R) hK) hT ≤ 1 / Real.sqrt 2 * Real.sqrt (Real.log (1 + 2 * L / a) * Real.log (1 + 2 * R / a))",
       "axioms": [
@@ -2449,6 +2449,19 @@
       "statement_id": "sha256:0c3cc0b1ead745cabfd4b94ec620557441a9f5f6786f0e7348e0128495d8b5f2",
       "line": 538,
       "signature": "theorem fixed_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.moving_cap_weak_gap_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:ca8195b27f3250aa6d1fc4c2e4b79745d2d32a870635ab0fc8fb99a3724002f9",
+      "line": 353,
+      "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

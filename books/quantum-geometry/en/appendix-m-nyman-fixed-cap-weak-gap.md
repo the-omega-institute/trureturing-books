@@ -41,4 +41,30 @@ For $c<\rho$, the mean $m=(u+v)/2$ must satisfy $1-m\ge g$, and the inward slope
 Putting $g=y\varepsilon^{1/(n+3)}$ reduces the comparison to minimizing $ay^n+b/y^3$ over $y>0$. Multiplying by a positive cube reduces the lower bounds to polynomial inequalities. The trial uses $y=k$ and the unit anti-diagonal direction. Its mean is $m_*$ for $c>\rho$ and $1-g$ for $c\le\rho$. The full proof is checked by the Lean kernel.
 :::
 
-The curvature excess has order $\varepsilon^{1/4}$ below the threshold and $\varepsilon^{2/5}$ at or above it. The statement allows either endpoint share and holds at each fixed $c\in(0,1)$. A limit with $c$ varying with $\varepsilon$ would need estimates uniform in $c$, including across the threshold. [Joint weak-gap and small-cap curvature](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-joint-curvature-limit)
+The curvature excess has order $\varepsilon^{1/4}$ below the threshold and $\varepsilon^{2/5}$ at or above it. The statement allows either endpoint share and holds at each fixed $c\in(0,1)$. [Joint weak-gap and small-cap curvature](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-joint-curvature-limit)
+
+## A Cap That Moves with the Gap Weights
+
+The fixed-cap formula treats the two sides of the threshold separately. When the cap approaches the threshold on the scale of the optimal half-gap, the distance of the unconstrained repeated-depth minimizer from the boundary enters the limiting coefficient.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-weak-gap title="Curvature as the moving cap crosses the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic"}
+Let $\rho$ be the unique real root of $P(\rho)=0$, which lies in $(0,1)$. Let $t=\varepsilon^{1/5}\downarrow0$ and suppose $w(t)=(1-\rho/c(t))/t\to w\in\mathbb R$. This implies $c(t)\to\rho$. The anchor weight is one and the two gap weights are $t^5s(t)$ and $t^5(1-s(t))$, where $s(t)$ eventually lies in $[0,1]$. Set $Q(t)=Q_{c(t)}(t^5)$ and use
+$$
+A=\frac{30\rho^2-33\rho+36}{1-\rho},\qquad
+b=\frac{\rho^2-2\rho+4}{4(2-\rho)(1-\rho)},\qquad
+D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2}.
+$$
+Write $x_+=\max(0,x)$. Subtracting the pure-anchor infimum at the same moving cap gives
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}(\min(1,\rho/c(t)))}{t^2}
+=\inf_{y>0}\left[Ay^2+\frac b{y^3}
++D\big((y-w)_+^2-(-w)_+^2\big)\right].
+$$
+:::
+
+::: proof
+Write the half-gap as $ty$ and the mean depth as $1-tr$. Feasibility gives $r\ge y$. The unconstrained anchor minimizer corresponds to $r=w(t)$, so the radial comparison uses $r=\max(y,w(t))$ and the pure-anchor baseline uses $r=\max(0,w(t))$. Along near minimizers, completing the square in the anchor Hessian gives a quadratic lower bound in the half-gap. Multiplying the two gap Hessians by the cube of the half-gap gives the same limiting coefficient $b$, even when the share itself has no limit. A uniform comparison of squared positive parts controls all feasible $y$. Using the indicated mean depth and the anti-diagonal unit direction gives the matching limit. The full proof is checked by the Lean kernel.
+:::
+
+At $w=0$, the coefficient is the minimum of $(A+D)y^2+b/y^3$. For $w\ge (3b/(2A))^{1/5}$, the minimizer of $Ay^2+b/y^3$ satisfies $y\le w$, so the radial term vanishes there. The limit covers finite $w$ and includes both endpoint shares.
