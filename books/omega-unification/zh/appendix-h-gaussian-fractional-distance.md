@@ -412,7 +412,7 @@ $$
 
 这里可把矩形算子嵌入相应 Hilbert 空间直和的非对角块来应用乘积界。施加 $1-\Pi_{A,\ell}$ 至多使误差加倍，因此尾格和跨侧块也受这个误差控制。[冻结的乘积迹类性](#thm-ou-gaussian-hs-product-class) · [冻结的乘积范数界](#thm-ou-gaussian-hs-product-bound)
 
-取 $x=e^{-s}$、$z=e^{-t}$，酉变换分别带入 Jacobian 平方根 $e^{-s/2}$、$e^{-t/2}$。去掉常相位后，模型越窗核为 $h(t-s)=1/[4\pi\cosh((t-s)/2)]$，其中 $0<s<n\ell$、$t\in\mathbb R$。令 $q=e^w$，则 $h$ 的卷积乘子为 $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$。故 Gram 卷积乘子为 $g(\xi)=1/(4\cosh^2(\pi\xi))$。将 Gram 核变回正半轴上的距离坐标，可直接积分
+取 $x=e^{-s}$、$z=e^{-t}$，酉变换分别带入 Jacobian 平方根 $e^{-s/2}$、$e^{-t/2}$。去掉常相位后，模型越窗核为 $h(t-s)=1/[4\pi\cosh((t-s)/2)]$，其中 $0<s<n\ell$、$t\in\mathbb R$。令 $q=e^w$，则 $h$ 的卷积乘子为 $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$。故 Gram 卷积乘子为 $g(\xi)=1/(4\cosh^2(\pi\xi))$。Lean 验证了[连续 Hankel 核的傅里叶乘子](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanFourier.continuousKernel_fourier)。将 Gram 核变回正半轴上的距离坐标，可直接积分
 
 $$
 \frac{\sqrt{xy}}{4\pi^2}\int_0^\infty\frac{dz}{(x+z)(y+z)}
@@ -732,7 +732,7 @@ $$
 =\ell/\pi+1/2 .
 $$
 
-最后一项用到 $g$ 的偶性及其在正半轴的单调性。$f(\theta)=\|F_\theta-C_0\|_1$ 为周期函数，反三角不等式给出 $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$。每段 $[\theta_p,\theta_{p+1}]$（$\theta_n=2\pi$）的左端样值与段内平均之差至多为该段变差。因此
+最后一项用到 $g$ 的偶性及其在正半轴的单调性。[标量总变差的 Lean 证明](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanSpectrumVariation.carlemanSpectrum_variation) 验证了 $g$ 在全频率轴上的总变差等于 $|g'|$ 的积分，且两者均为 $1/2$。[标量变化之和的 Lean 估计](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanPhaseVariation.carlemanSpectrum_phasePartitionVariation_le) 验证了，在跨距至多一周的单调不减有限相位分割上，对各整数模态的相邻样值差取绝对值并求和，所得至多为 $1/2$。跨距不足一周或 $\ell=0$ 时，不等式严格成立。$f(\theta)=\|F_\theta-C_0\|_1$ 为周期函数，反三角不等式给出 $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$。每段 $[\theta_p,\theta_{p+1}]$（$\theta_n=2\pi$）的左端样值与段内平均之差至多为该段变差。因此
 
 $$
 \left|\sum_{p=0}^{n-1} f(\theta_p)-n\int_0^{2\pi}f(\theta)\,\frac{d\theta}{2\pi}\right|
@@ -819,6 +819,8 @@ $$
 ::: {.proof #pf-ou-order-two-large-spacing-hankel}
 本证明由 loning 提供。
 
+Lean 验证了[Hankel 迹范数界](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.originalOperator_traceNorm_bounds)、[间距至少为一时的相位一致误差界](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.finiteCellSymbol_uniform_Hankel_error)以及胞元模型的[归一化相位平均极限](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.normalizedCellDisturbance_large_spacing)。 Lean 也验证了间距至少为一且完整胞元数为正时的[有限截面相位平均估计](lean:D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation.finiteOffDiagonal_phaseMean_error)。
+
 **Hankel 算子的迹与符号。** 对 $s>0$ 作几何级数展开，得 $k(s)=(4\pi^2)^{-1}\sum_{q\ge0}s e^{-\alpha_q s}$，其中 $\alpha_q=q+\tfrac12$。设 $f_\alpha(x)=e^{-\alpha x}$、$g_\alpha(x)=xf_\alpha(x)$，记 $u\otimes v$ 为秩一算子 $b\mapsto u\langle v,b\rangle$，内积对第二个变量线性。相应的算子级数为
 
 $$
@@ -900,7 +902,7 @@ $$
 
 由上面的迹公式，$K$ 中超出 $\pi^2/2$ 的部分来自 $H$ 的负谱。下面把这项修正写成按重数求和的级数，并考察只保留右尾 $(R,\infty)$ 时的谱。这里的右尾压缩与上文保留 $(0,R)$ 的 $H_R$ 方向相反。
 
-::: {.corollary #cor-ou-hankel-right-tail-inertia title="Hankel 算子右尾压缩的正负谱与零谱" status="written-proof" proof="pf-ou-hankel-right-tail-inertia" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9909, comment 7618556410, Corollary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1979"}
+::: {.corollary #cor-ou-hankel-right-tail-inertia title="Hankel 算子右尾压缩的正负谱与零谱" lean="D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum"}
 令 $H$ 为 [@thm-ou-order-two-large-spacing-hankel] 中核为 $k(x+y)$ 的 Hankel 算子。对每个有限的 $R\ge 0$，记 $H^{>R}$ 为 $H$ 在 $L^2(R,\infty)$ 上的压缩，各 $L^2$ 空间均取 Lebesgue 测度。则 $H^{>R}$ 自伴、属迹类且为单射。按重数计，严格正特征值和严格负特征值各有无穷多个。零是谱点，也是两侧特征值的聚点。零特征空间为 $\{0\}$。
 
 在 $R=0$ 时，$H^{>0}=H$。大间距系数满足
@@ -913,6 +915,8 @@ $$
 :::
 
 ::: {.proof #pf-ou-hankel-right-tail-inertia}
+Lean 验证了右尾压缩的谱，以及迹范数表达式 $8\pi^2\|H\|_1$ 中的负谱和。[右尾谱](lean:D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia) · [负谱和](lean:D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum)
+
 本证明由 loning 提供。
 
 **加权分解。** 设 $\mathcal H=L^2(0,\infty)$。令 $I_R:L^2(R,\infty)\to\mathcal H$ 为零延拓，$U_R:L^2(R,\infty)\to\mathcal H$ 为酉平移 $(U_R v)(x)=v(x+R)$。于是 $H^{>R}=I_R^*HI_R$，而 $U_RH^{>R}U_R^{-1}$ 的核为 $k(2R+x+y)$。记 $c=1/(4\pi^2)$、$\alpha_q=q+\tfrac12$（$q\ge 0$）、$f_q(x)=e^{-\alpha_q x}$ 和 $g_q(x)=xf_q(x)$。内积对第二个变量线性。令 $a_q=\langle f_q,u\rangle$、$b_q=\langle g_q,u\rangle$，加权分析映射 $A:\mathcal H\to\mathcal E=\ell^2(\mathbb N_0;\mathbb C^2)$ 定义如下。

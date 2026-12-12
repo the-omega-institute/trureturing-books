@@ -90,6 +90,56 @@ $$
 
 将总违背体积 $V_{\mathrm{CHSH}} = 4 + 4\sqrt{2} - 3\pi \approx 0.232076$（单个角帽体积为 $1 + \sqrt{2} - \frac{3\pi}{4} \approx 0.058019$）除以 $\frac{8}{3}$，即得 $\mathcal{T}$ 的精确三元体积占比：可分八面体占 $\frac{1}{2}$（$0.500000$），纠缠但 CHSH 局域占 $\frac{9\pi}{8} - 1 - \frac{3\sqrt{2}}{2} \approx 0.412971$，CHSH 违背区仅占 $\frac{3}{2} + \frac{3\sqrt{2}}{2} - \frac{9\pi}{8} \approx 0.087029$——换言之，贝尔对角纠缠体积中逾五分之四都满足全部自旋 CHSH 不等式。
 
+上面的违背体积比例对应经典阈值处的上尾概率。提高阈值后，仍只需考察四个角帽，变化的是每个有序扇区内圆弧的位置。
+
+::: {.theorem #thm-bell-diagonal-chsh-tetrahedron-tail title="Bell 对角态 CHSH 分数的上尾分布" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail.volumeTail_exact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail.volumeTail_cubic_limit"}
+在 $\mathcal T$ 上取归一化三维欧氏体积，令 $X=S_{\max}/2$。对 $1\le b\le\sqrt2$，记 $F(b)=\Pr(X>b)$，$q=\sqrt{b^2-1}$。则
+$$
+\begin{aligned}
+F(b)
+&=9\int_{b/\sqrt2}^{1}(1-x)\bigl(x-\sqrt{b^2-x^2}\bigr)\,dx\\
+&=\frac32+\frac{3b^3}{\sqrt2}
+-\frac32(2b^2+1)q
+-\frac92 b^2\left(\arcsin\frac1b-\frac\pi4\right).
+\end{aligned}
+$$
+因此 $F(1)=\frac32+\frac{3\sqrt2}{2}-\frac{9\pi}{8}$，而 $F(\sqrt2)=0$。上尾概率在 Tsirelson 端点按三次幂衰减。
+$$
+\lim_{b\uparrow\sqrt2}\frac{F(b)}{(2-b^2)^3}=\frac3{64}.
+$$
+等价地，对分数容差 $d>0$，当 $d\downarrow0$ 时有 $\Pr(2\sqrt2-S_{\max}<d)\sim\frac{3\sqrt2}{32}d^3$。
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-tetrahedron-tail}
+在上面的有序扇区中，严格不等式 $x^2+y^2>b^2\ge1$ 仍然推出 $x+y>1$。四面体的面 $z=x+y-1$ 与排序平面 $z=y$ 之间的厚度为 $1-x$。固定 $x$ 后，允许的 $y$ 值从圆周 $\sqrt{b^2-x^2}$ 到直线 $y=x$，区间在 $b/\sqrt2<x\le1$ 时有正长度。$24$ 个扇区的交集只在零体积的边界上。除以四面体总体积 $8/3$ 后得到系数 $9$。积分中的两个根式项分别由半圆的原函数与代换 $u=b^2-x^2$ 求得。
+
+在端点附近，令 $a=b/\sqrt2$，$s=\sqrt{b^2-x^2}$。在 $[a,1]$ 上，$x-s=2(x-a)(x+a)/(x+s)$。比值 $(x+a)/(x+s)$ 介于 $1$ 和 $(1+a)/(a+\sqrt{b^2-1})$ 之间，后者趋于 $1$。由 $\int_a^1(1-x)(x-a)\,dx=(1-a)^3/6$ 可得 $F(b)\sim3(1-a)^3$，再用 $2-b^2=2(1-a)(1+a)$ 即得极限。用 $b=\sqrt2-d/2$ 代换可得分数容差的等价形式。
+
+完整证明由 Lean 内核检查。
+:::
+
+在分数分布的低端，次水平立体是三个正交圆柱的交。它在四个面心接触四面体，半径一超过这个阈值，四个面就会切去正体积。
+
+::: {.theorem #thm-bell-diagonal-chsh-first-clipping title="CHSH 次水平集与贝尔四面体的首次接触" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.cylinderSolid_subset_tetrahedron_iff D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.volumeCDF_eq_uncut_sub_loss D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.volumeCDF_through_contact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.clippingLoss_exact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.clippingLoss_cubic_limit"}
+在贝尔对角四面体 $\mathcal T$ 上取归一化欧氏体积。令 $X=S_{\max}/2$、$G(b)=\Pr(X\le b)$，以及 $b_0=\sqrt2/3$。在非负阈值中，未受物理条件裁剪的次水平集 $C_b=\{\boldsymbol t\in\mathbb R^3:t_i^2+t_j^2\le b^2\ (i<j)\}$ 完全包含在 $\mathcal T$ 内，当且仅当 $0\le b\le b_0$。对非负 $b$，以下未截切三次公式成立，当且仅当 $b\le b_0$。
+$$
+G(b)=3(2-\sqrt2)b^3.
+$$
+用 $D(b)$ 记 $C_b\setminus\mathcal T$ 的体积除以 $8/3$，则对所有 $b\ge0$，$D(b)=3(2-\sqrt2)b^3-G(b)$。设 $c=b/\sqrt2$、$\delta=3c-1$。当 $b_0\le b\le1$ 时，令 $u_b=(1+2\sqrt{5b^2-1})/5$，则
+$$
+D(b)=\frac{\delta^3}{4}+9\int_c^{u_b}\left(\sqrt{b^2-x^2}-\frac{1-x}{2}\right)^2dx.
+$$
+当 $b$ 从右侧趋于 $b_0$ 时，$D(b)/\delta^3\to1$。
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-first-clipping}
+将三个圆柱不等式相加，可以把欧氏半径限制在 $\sqrt{3/2}\,b$ 以内。每个面的线性函数在对应的带符号对角线上达到最大值 $3c$。把立体分成正方体 $[-c,c]^3$ 和恰有一个带符号坐标超过 $c$ 的六块区域。每块的横截面为正方形，未裁剪总体积是 $8(2-\sqrt2)b^3$。半径超过接触阈值后，可取 $1/3<r<c$。以 $(r,r,r)$ 为中心的足够小的开球仍在圆柱交集内，并位于四面体的一个面之外，因此损失体积严格为正。
+
+对 $b\le1$，四个面外的区域互不相交。每个面从正方体切下一个单纯形，并从相邻三块区域切下三角形截面。归一化后，单纯形项贡献 $\delta^3/4$。在 $x=c+h$ 处，积分中平方之前的高度等于 $(\delta-h)/2$ 减去一个非负修正量，后者在接触附近由常数倍的 $h^2$ 控制。在 $0\le h\le\delta$ 上，线性高度的平方给出实际正高度平方的上界。对足够小的正 $\delta$，把线性高度的零点移到 $\delta-16\delta^2$，就得到平方的下界。归一化积分后，三角形部分夹在 $3(\delta-16\delta^2)^3/4$ 与 $3\delta^3/4$ 之间。在 $b=1$ 处，对上尾概率取补便得到同一个累积分布值。
+
+完整证明由 Lean 内核检查。
+:::
+
 沿主对角线 $\mathbf{t} = (-p, -p, -p)$，Werner 族 $\rho_W(p) = (1 - p)\frac{I_4}{4} + p\lvert\Psi^-\rangle\langle\Psi^-\rvert$（R. F. Werner，*Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model*，*Phys. Rev. A* **40**(8)，1989，pp. 4277–4281，[10.1103/PhysRevA.40.4277](https://doi.org/10.1103/PhysRevA.40.4277)；及 Peres 1996，Eqs. (7)–(8)）把这一分层浓缩为一条一维切片。该族的物理区间为 $[-\frac{1}{3}, 1]$，可分区间为 $[-\frac{1}{3}, \frac{1}{3}]$；因 $M(\rho_W(p)) = 2p^2$，CHSH 违背当且仅当 $p > \frac{1}{\sqrt{2}} \approx 0.707107$ 时发生，留下宽为 $\frac{1}{\sqrt{2}} - \frac{1}{3} \approx 0.373773$ 的纠缠—CHSH 局域间隙 $(\frac{1}{3}, \frac{1}{\sqrt{2}}]$。
 
 纯整数不等式 $2 \cdot 7^2 = 98 < 100 = 10^2$ 与 $2 \cdot 5^2 = 50 > 49 = 7^2$ 直接将阈值夹在 $p = \frac{7}{10}$（$M = \frac{49}{50}$，$S_{\max} = \frac{7\sqrt{2}}{5} \approx 1.979899 < 2$，但 $C = \frac{11}{20}$）与 $p = \frac{5}{7}$（$M = \frac{50}{49}$，$S_{\max} = \frac{10\sqrt{2}}{7} \approx 2.020305 > 2$）之间。下表并列连续体积占比（保留六位小数）与分母 $N = 12, 24$ 的有限整数格点普查（边界归入非严格区域）：
@@ -200,6 +250,6 @@ $$
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**证据边界。** 本小节的贝尔对角四面体与可分八面体体积比、CHSH 违背体积精确积分 $4 + 4\sqrt{2} - 3\pi$、纯态勾股守恒律、有理见证表与部分转置秩锐度示例均为书面推导与数值复核，并援引上列 Peres、Horodecki、Wootters、Werner 与 Gisin 的文献结果，不属于本书新增的 Lean 形式化定理（本节已由 Lean 内核验证的结论为 [@lemma-bell-mixed-marginal] 与 [@thm-partial-transpose-rank-saturation]）。 固定并发度时的分布及其违背比例由 [@thm-bell-diagonal-chsh-slice-distribution] 与 [@thm-bell-diagonal-chsh-slice-violation] 核验。
+**证据边界。** [@thm-bell-diagonal-chsh-tetrahedron-tail] 给出四面体总体积上的 CHSH 上尾及其端点极限的 Lean 核验。取 $b=1$ 即得上文的违背体积比例。固定并发度时的分布及其违背比例由 [@thm-bell-diagonal-chsh-slice-distribution] 与 [@thm-bell-diagonal-chsh-slice-violation] 核验。可分态体积比例、纯态勾股守恒律、有理见证表与部分转置秩锐度示例采用上文的书面推导与文献。
 
 至此，球心边缘、关联张量与部分转置秩如何把可分态、纠缠 CHSH 局域态与 CHSH 违背态层层分开已经完全量化。带着 $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ 与 $\rho_{\mathrm{cl}}$、$\lvert\Phi^+\rangle$ 的精确对照，下文 [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) 将直接展开 CHSH 算子的平方，揭示超越经典上界 $2$ 的几何引擎如何来自两侧非对易测量尺的换位子面积。

@@ -412,7 +412,7 @@ $$
 
 The rectangular maps can be placed in off-diagonal blocks of the appropriate Hilbert space direct sum to apply the product bound. Applying $1-\Pi_{A,\ell}$ at most doubles the error, which thus accounts for the tail cells and the blocks between sides. [Frozen trace-class product membership](#thm-ou-gaussian-hs-product-class) · [Frozen product norm bound](#thm-ou-gaussian-hs-product-bound)
 
-The changes of variables $x=e^{-s}$ and $z=e^{-t}$ give the unitary Jacobian factors $e^{-s/2}$ and $e^{-t/2}$. Up to a constant phase, the model crossing kernel becomes $h(t-s)=1/[4\pi\cosh((t-s)/2)]$ on $0<s<n\ell$, $t\in\mathbb R$. With $q=e^w$, the convolution multiplier of $h$ is $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$. The Gram convolution multiplier is therefore $g(\xi)=1/(4\cosh^2(\pi\xi))$. Returning to the positive distance coordinates gives the Gram kernel by direct integration,
+The changes of variables $x=e^{-s}$ and $z=e^{-t}$ give the unitary Jacobian factors $e^{-s/2}$ and $e^{-t/2}$. Up to a constant phase, the model crossing kernel becomes $h(t-s)=1/[4\pi\cosh((t-s)/2)]$ on $0<s<n\ell$, $t\in\mathbb R$. With $q=e^w$, the convolution multiplier of $h$ is $(2\pi)^{-1}\int_0^\infty q^{-1/2-i\xi}/(1+q)\,dq=1/(2\cosh(\pi\xi))$. The Gram convolution multiplier is therefore $g(\xi)=1/(4\cosh^2(\pi\xi))$. Lean verifies the [Fourier multiplier of the continuous Hankel kernel](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanFourier.continuousKernel_fourier). Returning to the positive distance coordinates gives the Gram kernel by direct integration,
 
 $$
 \frac{\sqrt{xy}}{4\pi^2}\int_0^\infty\frac{dz}{(x+z)(y+z)}
@@ -732,7 +732,7 @@ $$
 =\ell/\pi+1/2 .
 $$
 
-The last integral uses evenness and monotonicity on the positive half-line. The function $f(\theta)=\|F_\theta-C_0\|_1$ is periodic, and the reverse triangle inequality gives $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$. On each interval $[\theta_p,\theta_{p+1}]$, with $\theta_n=2\pi$, the difference between the left sample and the interval mean is bounded by the variation on that interval. Hence
+The last integral uses evenness and monotonicity on the positive half-line. The [Lean proof of scalar variation](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanSpectrumVariation.carlemanSpectrum_variation) verifies that the total variation of $g$ on the full frequency axis equals the integral of $|g'|$, with both equal to $1/2$. The [Lean estimate for the summed scalar changes](lean:D5/S3/Quantum/Analysis/Hankel/CarlemanPhaseVariation.carlemanSpectrum_phasePartitionVariation_le) bounds the sum of absolute differences between successive samples, summed over all integer modes, by $1/2$ on any nondecreasing finite phase partition with span at most one period. The bound is strict when the span is shorter than one period or $\ell=0$. The function $f(\theta)=\|F_\theta-C_0\|_1$ is periodic, and the reverse triangle inequality gives $\operatorname{Var}(f)\le\operatorname{Var}_1(F)$. On each interval $[\theta_p,\theta_{p+1}]$, with $\theta_n=2\pi$, the difference between the left sample and the interval mean is bounded by the variation on that interval. Hence
 
 $$
 \left|\sum_{p=0}^{n-1} f(\theta_p)-n\int_0^{2\pi}f(\theta)\,\frac{d\theta}{2\pi}\right|
@@ -819,6 +819,8 @@ In the cutoff-first, full-weight covariance model after carrier removal, use $\e
 ::: {.proof #pf-ou-order-two-large-spacing-hankel}
 loning contributed this proof.
 
+Lean verifies the [Hankel trace-norm bounds](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.originalOperator_traceNorm_bounds), the [uniform phase error at spacing at least one](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.finiteCellSymbol_uniform_Hankel_error), and the [normalized phase-average limit](lean:D5/S3/Quantum/Analysis/Hankel/LargeSpacingSymbol.normalizedCellDisturbance_large_spacing) for the cell model. It also verifies the [finite-section phase average estimate](lean:D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation.finiteOffDiagonal_phaseMean_error) for a positive number of complete cells at spacing at least one.
+
 **Trace and sign of the Hankel operator.** For $s>0$ the geometric expansion gives $k(s)=(4\pi^2)^{-1}\sum_{q\ge0}s e^{-\alpha_q s}$ with $\alpha_q=q+\tfrac12$. Put $f_\alpha(x)=e^{-\alpha x}$ and $g_\alpha(x)=xf_\alpha(x)$. Write $u\otimes v$ for the rank-one map $b\mapsto u\langle v,b\rangle$, with the inner product linear in the second argument. The operator series is
 
 $$
@@ -900,7 +902,7 @@ Here $n+1=O(\log A/\ell)$, so $\ell\delta_{\rm full}(\sigma_2)=O((\log A)^2/A)\t
 
 The trace formula above identifies the negative spectrum of $H$ as the source of the correction to $\pi^2/2$ in $K$. We can write that correction as a sum over the negative eigenvalues and ask which signs persist when we keep only the right tail $(R,\infty)$. The earlier compression $H_R$ keeps the interval $(0,R)$.
 
-::: {.corollary #cor-ou-hankel-right-tail-inertia title="Positive, negative, and zero spectrum of the Hankel right-tail compression" status="written-proof" proof="pf-ou-hankel-right-tail-inertia" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9909, comment 7618556410, Corollary" request="https://github.com/the-omega-institute/trureturing-requests/issues/1979"}
+::: {.corollary #cor-ou-hankel-right-tail-inertia title="Positive, negative, and zero spectrum of the Hankel right-tail compression" lean="D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum"}
 Let $H$ be the Hankel operator with kernel $k(x+y)$ from [@thm-ou-order-two-large-spacing-hankel]. For each finite $R\ge 0$, let $H^{>R}$ be the compression of $H$ to $L^2(R,\infty)$, with Lebesgue measure in all $L^2$ spaces. Then $H^{>R}$ is self-adjoint, trace class, and injective. It has infinitely many strictly positive and infinitely many strictly negative eigenvalues, counted with multiplicity. Zero belongs to the spectrum and is an accumulation point of eigenvalues from both sides. Its eigenspace is $\{0\}$.
 
 At $R=0$, we have $H^{>0}=H$. The large-spacing coefficient satisfies
@@ -913,6 +915,8 @@ where the sum runs over the negative eigenvalues of $H$, counted with multiplici
 :::
 
 ::: {.proof #pf-ou-hankel-right-tail-inertia}
+Lean verifies the right-tail spectrum and the negative spectral sum for the trace-norm expression $8\pi^2\|H\|_1$. [Right-tail spectrum](lean:D5/S3/Quantum/Analysis/Hankel/RightTailInertia.right_tail_inertia) · [Negative spectral sum](lean:D5/S3/Quantum/Analysis/Hankel/RightTailInertia.large_spacing_trace_expression_of_negative_spectrum)
+
 loning contributed this proof.
 
 **Weighted factorization.** Set $\mathcal H=L^2(0,\infty)$. Let $I_R:L^2(R,\infty)\to\mathcal H$ extend by zero and let $U_R:L^2(R,\infty)\to\mathcal H$ be the unitary translation $(U_Rv)(x)=v(x+R)$. Then $H^{>R}=I_R^*HI_R$, and $U_RH^{>R}U_R^{-1}$ has kernel $k(2R+x+y)$. Put $c=1/(4\pi^2)$, $\alpha_q=q+\tfrac12$ for $q\ge 0$, $f_q(x)=e^{-\alpha_q x}$, and $g_q(x)=xf_q(x)$. Take the inner product linear in its second argument and set $a_q=\langle f_q,u\rangle$ and $b_q=\langle g_q,u\rangle$. Define the weighted analysis map $A:\mathcal H\to\mathcal E=\ell^2(\mathbb N_0;\mathbb C^2)$ by

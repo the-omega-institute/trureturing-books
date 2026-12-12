@@ -244,3 +244,322 @@ For the bit implementation, choose a further independent fair sign $\xi$ and ask
 For the lower bound even with the ordinate, fix $\beta=0$ and use the whole-window hard pair. Its coordinates satisfy $|y_i|\le1/2$ and $|y_1-y_0|=O_{f,L}(\epsilon r^2)$. Since $C\pm B$ are cosines, $|C|+|B|\le1$. Therefore $1-(C+By_i)^2\ge(1-|C|)/2$ and $B^2/(1-C^2)\le\sin^2(\Gamma b)$ when $|C|<1$. At $|C|=1$ the sign laws coincide. The conditional Bernoulli relative entropy is bounded by a constant times $|y_1-y_0|^2\sin^2(\Gamma b)$. The ordinate law is common and $\mathbb E\sin^2(\Gamma b)=O(b\log(1/b))$. Below $1/b$ use $\sin^2(\Gamma b)\le b^2\Gamma^2$ and the cumulative zero count. Above $1/b$ use the Poisson mass tail. Summing conditional information over adaptive calls and testing the target gap $3\epsilon$ gives the second lower order. The same bound holds for the bit, which is computed from the ordinate and controller choices.
 
 When the ordinate is erased, the eight randomized settings give the upper bound with contrast floor proportional to $h$. The leading odd response has slope $J>0$ and the derivative of the smooth remainder is $O(h^3)$ uniformly for small $h$. For the lower bound keep the chosen settings in the transcript and again fix $\beta=0$. In each such setting the mean is $[F_{1/2}(s+b)+F_{1/2}(s-b)]/2+q[F_{1/2}(s+b)-F_{1/2}(s-b)]y/2$. The distributional formula gives a continuous, locally Lipschitz $F_{1/2}$ near $c_2$, so the multiplier of $y$ is $O(h)$. The first positive ordinate obeys $3\pi<c_2\gamma_1<7\pi/2$, hence its positive weight gives $|F_{1/2}(c_2)|<1$. For small $h$ the means on the hard pair stay uniformly away from $\pm1$. The per-call relative entropy is then $O_{f,L}(h^2\epsilon^2r^4)$ even with known settings. The same binary test proves the first lower order. [Local distributional formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Ordinate bounds](appendix-a-transfer-spectrum.md#ou-finite-spectral-ordinate-boxes)
+
+#### One-bit readout with a finite zero cutoff {#ou-zeta-signed-window-ordinate-cutoff}
+
+Each primitive call draws directly from the Poisson law conditioned on $0<|\Gamma|\le H$. Keep the same target, accuracy and shared timing offset as above. Put $U=\min(H,1/(64h))$. For sufficiently large $H$ and small $h>0$, the optimal deterministic call budget with full ordinate access is
+$$
+\Theta_{f,L}\!\left(\frac{r^{-4}\epsilon^{-2}\log(1/\alpha)}{h^2 U\log U}\right).
+$$
+The constants are uniform in $H$ and $h$. The probe attains the same order by returning $Z$ and the acceptance bit $\mathbf 1\{U/2<|\Gamma|\le U,\ \sin(c_2|\Gamma|)\ge1/8\}$. The budget counts every rejected call. At $H=\infty$ this gives the full-law order using acceptance only at heights up to $1/(64h)$.
+
+The frozen classical RH input gives $x^\rho=\sqrt x\,e^{i\gamma\log x}$. The [fixed-base Landau formula in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) at $x=2,4$ gives $\sum_{0<\gamma\le X}e^{ikc_2\gamma}=O(X)$ for $k=1,2$. Subtract at $X=U$ and $U/2$. The band $(U/2,U]$ contains order $U\log U$ positive zero occurrences, counting multiplicity. For a uniform band occurrence $\gamma$ write $V=\sin(c_2\gamma)$. Then $\mathbb E V=O(1/\log U)$ and $\mathbb E V^2=1/2+O(1/\log U)$. For large $U$ we have $\mathbb E V\ge-1/16$ and $\mathbb E V^2\ge3/8$, which give $\mathbb E\max(V,0)\ge(\mathbb E V^2+\mathbb E V)/2\ge5/32$. Because $\max(V,0)\le1$, at least $1/28$ of the band occurrences satisfy $V\ge1/8$. Each signed occurrence in the band has mass comparable to $U^{-2}$, since its original mass has that order and the mass of the conditioning interval is bounded between a fixed positive constant and one. Thus the acceptance probability is $p\asymp(\log U)/U$.
+
+Fix the nominal position $s=c_2-2h$ and choose an independent fair shift sign $q$ on each call. On acceptance,
+$$
+|\Gamma|\,|s+\beta-c_2|\le5/128,\qquad \sin(|\Gamma|(s+\beta))\ge11/128.
+$$
+Also $hU/4<b|\Gamma|\le hU/2\le1/128$. Return $-qZ$ on acceptance. The conditional average over $q$ cancels the intercept and gives $y\sin(|\Gamma|(s+\beta))\sin(b|\Gamma|)$. Consequently the accepted signal and reference have a common contrast bounded below by a fixed positive multiple of $hU$. The acceptance bit is independent of $q$, the input and the offset. Given the preceding accepted records, the next request for an accepted reading has expected raw cost $1/p$. Applying this cost to the stopped reference walk and the preceding block cap gives the factor $(hU)^{-2}/p\asymp(h^2 U\log U)^{-1}$.
+
+For the lower bound, use the whole-window hard pair and fix $\beta=0$. With the full ordinate, the relative entropy per raw call is $O_{f,L}(\epsilon^2r^4\,\mathbb E_H\sin^2(b\Gamma))$, where $\mathbb E_H$ is expectation under the conditioned law. For $H\le1/(64h)$, bound $\sin^2(b\gamma)$ by $b^2\gamma^2$ and sum against the Poisson weights with multiplicity to obtain $O(h^2H\log H)$. For $H>1/(64h)$, divide the full-law bound $O(h\log(1/h))$ by the mass of the conditioning interval to get $O(h^2 U\log U)$. Apply the relative entropy chain rule to the adaptive transcript and test the $3\epsilon$ target gap for the matching lower bound. Data processing transfers the bound to the acceptance bit.
+
+#### Calibration from the same signal state {#ou-zeta-signed-window-adjacent-calibration}
+
+The finite-cutoff budget is also optimal when every call uses the unknown signal state at the selected frequency. Keep the same acceptance bit, timing offset and ordinate law. Use adjacent settings $s_1=c_2-2h$ and $s_2=c_2-h$. Choose the setting index $j$ and shift sign $q$ independently and fairly on each call. At fixed $\Gamma,\beta$, write the conditional mean of $Z$ as $C_j-qD_jy$, where
+$$
+C_j=\cos(\Gamma(s_j+\beta))\cos(\Gamma b),\qquad
+D_j=\sin(\Gamma(s_j+\beta))\sin(\Gamma b).
+$$
+Since $s_2-s_1=2b$, cosine subtraction and sine addition both give
+$$
+C_1-C_2=D_1+D_2
+=2\sin\bigl(\Gamma(s_1+b+\beta)\bigr)\sin(\Gamma b)\cos(\Gamma b).
+$$
+Therefore $Z$ at $s_1$ and $-Z$ at $s_2$ form a sign whose mean after averaging over $j,q$ is $(D_1+D_2)/2$. The sign $-qZ$ has mean $y(D_1+D_2)/2$. Use different fresh calls for these two readings. After accepting, they supply independent calibration and signal signs conditional on the experiment's shared offset. The calibration sign comes from the same unknown state and averaging over $q$ cancels its dependence on $y$.
+
+The acceptance bit depends only on the ordinate. The accepted offset phase for either setting differs from $c_2|\Gamma|$ by at most $5/128$, so both shifted sines at $|\Gamma|$ are at least $11/128$. With $hU/4<b|\Gamma|\le hU/2$, the two sign streams thus have a common positive contrast of order $hU$. The geometric waiting time is independent of the accepted reading and still has mean $1/p$. Apply the stopped reference walk and the same cap on raw calls to obtain the previous budget. The lower bound above covers the larger class of procedures that can also prepare a separate reference. [Budget from two streams with a common contrast](#ou-zeta-signed-window-contrast-cost)
+
+#### Which timing choices must stay private? {#ou-zeta-signed-window-timing-visibility}
+
+Use the frozen classical RH input and the measured sign model above. The hidden offset $\beta\in[-b,b]$ is sampled independently of the fresh zero ordinate. Its law can depend on the query frequency, the past, and either the nominal position $s$ or the shift sign $q$. If the law sees $q$, the signed prime target can be unidentifiable even with the full zero spectrum. If it sees $s$ and $q$ is private, any fixed nonempty finite cutoff can still make the target unidentifiable. Here $r,\epsilon$ are sufficiently small, with thresholds allowed to depend on the fixed cutoff. With the full spectrum and a fresh fair $q$ sampled after the offset, a single nominal position $s=2b$ attains the sharp call order
+$$
+\frac{r^{-4}\epsilon^{-2}\log(1/\alpha)}{b\log(1/b)}
+$$
+uniformly for sufficiently small $b>0$. This order counts calls to the measured-sign probe. In both impossibility statements, reference calls are allowed when the offset law can distinguish the preparation type.
+
+At a retained ordinate $\gamma$, put $a=\cos(b\gamma)$ and $d=\sin(b\gamma)$. Writing $\phi(\gamma)=\mathbb E e^{i\gamma\beta}$ and $y=\widehat K(u)$, the conditional sign mean is
+$$
+\operatorname{Re}\bigl(e^{i\gamma s}\phi(\gamma)(a+iqyd)\bigr).
+$$
+Use the two recovery kernels at the common shift $S=L+1$. Use the uncorrected kernel for input zero and mix it with the corrected kernel for input one, with weight $3\epsilon$ divided by their target separation. The two inputs have moment $r$ and target gap $3\epsilon$. The uncorrected quadratic edge gives $A^2y_0\to(c/2)(S-x)^2$ uniformly for $u=A+x$, $|x|\le L$. Thus $y_0,y_1\asymp r^2$ and $y_0/y_1=1+O(\epsilon)$ uniformly on the query window. [Whole-window lower bound](#ou-zeta-signed-whole-window)
+
+If $q$ is visible, at input $\ell$ take offsets $b$ and $-b$ with probabilities $(1+qy_{1-\ell})/2$ and $(1-qy_{1-\ell})/2$. Both inputs then give the same product $(a+iqy_0d)(a+iqy_1d)$ inside the real part for every real $s,\gamma$.
+
+For visible $s$ and a fixed finite cutoff, use the uniform offset law at input zero. Write $\phi_i^0$ for its moments at the distinct positive retained ordinates $\gamma_i$. At input one prescribe
+$$
+\phi_i=e^{-i\gamma_i s}\bigl(\operatorname{Re}(e^{i\gamma_i s}\phi_i^0)
++i(y_0/y_1)\operatorname{Im}(e^{i\gamma_i s}\phi_i^0)\bigr).
+$$
+These moments give the same conditional means for both $q$ and both signs of the ordinate. Their change from $\phi^0$ is $O(\epsilon)$ uniformly in $s,u$. To realize the change, let $V$ be the vector of the retained cosines and sines of $\beta$, and let $\bar V$ and $G$ be its mean and covariance under the uniform law. A linear combination of the entries of $V$ that is constant on the interval has all coefficients zero, by independence of the distinct exponential frequencies. Therefore $G$ is positive definite. If $\Delta$ lists the prescribed real moment increments, the density $1+(G^{-1}\Delta)^{\mathsf T}(V-\bar V)$ relative to the uniform law has mass one and realizes them. It is positive for sufficiently small $\epsilon$ at each fixed cutoff.
+
+Both constructions leave the two inputs with the same conditional binary law at every observed ordinate. Use a common offset law on reference calls if those calls are available. Iterated conditioning gives identical adaptive transcripts, and the disjoint success intervals give worst-case failure probability at least $1/2$.
+
+If every nominal setting satisfies $|s|\le M$, the error threshold at finite cutoff can be made explicit. Let $m\ge1$ be the number of distinct positive retained ordinates. When the offset law sees $s$ and the shift sign $q$ stays private, every call budget has worst-case failure probability at least $1/2$ for sufficiently small $r$ whenever
+$$
+0<\epsilon\le c_{f,L}[C(1+M/b)]^{-2m}.
+$$
+Here $C$ is absolute, and the smallness requirement on $r$ depends only on the fixed test and window. The zero count $m\lesssim H\log(3+H)$ implies that uniform success probability greater than $1/2$ at error tolerance $\epsilon<c_{f,L}$ requires cutoff height $H$ satisfying
+$$
+\log(c_{f,L}/\epsilon)\lesssim H\log(3+H)\log(2+M/b).
+$$
+
+Let $\nu$ be uniform probability on $[-b,b]$ and $\nu_s$ its image under $\beta\mapsto-2s-\beta$. Put $D=2m+1$, $\tau=b/D$, and $\Omega=\{0,\pm\gamma_1,\ldots,\pm\gamma_m\}$. For $t>b$ write $t=\beta_0+N\tau$, with $N=\lfloor(t+b)/\tau\rfloor$ and $\beta_0\in[-b,-b+\tau)$. Divide $z^N$ by the monic polynomial with roots $e^{i\omega\tau}$ for $\omega\in\Omega$, retaining repetitions if nodes coincide. Write the remainder as $\sum_{j<D}q_{Nj}z^j$. Conjugation symmetry gives real coefficients and the identity
+$$
+e^{i\omega t}=\sum_{j<D}q_{Nj}e^{i\omega(\beta_0+j\tau)}
+\qquad(\omega\in\Omega).
+$$
+The interpolation points lie in $[-b,0)$. For $t<-b$ apply the identity at $-t,-\omega$ and reflect the interpolation points into $(0,b]$. Keep points already in $[-b,b]$ unchanged.
+
+In the Newton expansion of the remainder, the order-$k$ divided difference of $z^N$ equals the sum of all monomials of total degree $N-k$ in the $k+1$ nodes. This follows from the divided-difference recursion and extends to repeated nodes by continuity. There are $\binom Nk$ monomials and every node has modulus one. The degree-$k$ Newton product has coefficient absolute sum at most $2^k$, so
+$$
+\sum_{j<D}|q_{Nj}|\le\sum_{k<D}2^k\binom Nk
+\le D[6e(1+M/b)]^{D-1}.
+$$
+The last bound uses $D\le N\le2D(1+M/b)$ on the extrapolation branches and $\binom Nk\le(eN/k)^k$.
+
+Integrate these signed point replacements against $\nu_s(dt)$. Each extrapolation branch uses at most $2D+2$ source grid cells because the source interval has length $2b$. In each source cell a fixed interpolation index gives a translation or reflection. The image cells corresponding to different indices are disjoint up to endpoints. The resulting measure therefore has a real signed density $w_s$ relative to $\nu$ with
+$$
+\|w_s\|_\infty\le1+(2D+2)D[6e(1+M/b)]^{D-1}.
+$$
+Its moments on $\Omega$ equal those of $\nu_s$, including mass one at zero frequency.
+
+Put $k=y_0/y_1$. At input one use density $(1+k)/2+(1-k)w_s/2$ relative to $\nu$. The ratio bound $|1-k|\le C_{f,L}\epsilon$ and the stated tolerance make this density differ from one by at most $1/2$, and its integral equals one. The reflected moment is $e^{-2i\omega s}\overline{\phi^0(\omega)}$, so the mixture preserves the real part of $e^{i\omega s}\phi^0(\omega)$ and scales the imaginary part by $k$. This matches the binary conditional law at every query, ordinate, and shift sign. The adaptive testing argument above then applies.
+
+##### The sharp radius at a fixed finite spectrum {#ou-zeta-signed-window-fixed-spectrum-radius}
+
+At one fixed query frequency, compare two positive coordinates $0<y_0\le y_1\le1$. Keep the $m$ distinct positive ordinates $\gamma_j$ fixed, retain the ordinate, shift sign $q$, and measurement sign $Z$, and allow all nominal settings in $[-M,M]$ with $M>0$. The offset law still sees $s$ and is chosen before the current shift sign and ordinate. Write $\Delta_b$ for the supremum of $1-y_0/y_1$ for which the two one-call families intersect at every setting. The laws realizing intersection may depend on $s$ and on the input.
+
+Set $N=2m$ and $x_j=\gamma_j^2$. Let $\ell_j$ be the Lagrange basis at the nodes $x_j$ and define
+$$
+F(t)=1-\sum_j\ell_j(0)\cos(\gamma_j t),
+\qquad a=\frac{\prod_j\gamma_j^2}{N!},
+\qquad A=\max_{|s|\le M}|F(2s)|.
+$$
+Then $A>0$ and
+$$
+\lim_{b\downarrow0}\frac{\Delta_b}{b^{2m}}
+=\frac{2^{3-2m}a}{A}.
+$$
+
+For small $b$, the sine and cosine of $b\gamma_j$ are nonzero at every retained ordinate. Comparing the two shift-conditioned means gives equality of the real parts of $e^{is\gamma_j}\phi_i(\gamma_j)$ and scales the input-zero imaginary part by $k=y_0/y_1$ to obtain the input-one imaginary part. Equivalently, the input-one moments must equal those of the mixture of the input-zero law and its image under $t\mapsto-2s-t$, with reflected weight $(1-k)/2$.
+
+The degree-$N$ Taylor polynomial at zero determines every element of the real span of $1,\cos(\gamma_jt),\sin(\gamma_jt)$. For the even coefficients the interpolation nodes are $0,x_1,\ldots,x_m$. For the odd coefficients they are $x_1,\ldots,x_m$ after extracting $\gamma_j$ from the sine coefficients. Both systems are Vandermonde systems. Let $f_r$ have Taylor polynomial $t^r$ for $1\le r\le N$. Interpolation gives $\sum_j\ell_j(0)x_j^d$ equal to one for $d=0$, zero for $1\le d<m$, and $(-1)^{m+1}\prod_j x_j$ for $d=m$, by subtracting $\prod_j(x-x_j)$ from $x^m$. Thus $F(t)=a t^N+O(t^{N+2})$, $f_N=F/a$, and $A>0$.
+
+This same moment bounds any feasible $\lambda=(1-k)/b^N$. Choose a fixed $s_*$ with $0<s_*\le M$ and $F(-2s_*)>0$. Both offset laws have $F$-moment $O(b^N)$. The difference of their $F$-moments is $(1-k)/2$ times the input-zero average of $F(-2s_*-t)-F(t)$, which is bounded below by a positive constant for small $b$. Hence every feasible $\lambda$ stays bounded.
+
+In the rescaled coordinates $\Phi_b(t)=(b^{-r}f_r(t))_{r=1}^N$, the moment hull $K_b=\operatorname{conv}\Phi_b([-b,b])$ converges to the hull $K$ of $(x,x^2,\ldots,x^N)$ for $x\in[-1,1]$. The hull $L_{b,s,\lambda}$ of the mixtures
+$$
+(1-\lambda b^N/2)\Phi_b(bx)+(\lambda b^N/2)\Phi_b(-2s-bx),
+\qquad -1\le x\le1,
+$$
+intersects $K_b$ exactly when the two observation families intersect. The reflected term tends to zero in each coordinate $r<N$ and to $\lambda F(2s)/(2a)$ in the last. The convergence is uniform over $x$, $s$ and bounded $\lambda$ and persists for the hulls in Hausdorff distance.
+
+The difference body $K-K$ meets the last coordinate axis in $[-D,D]e_N$, where $D=2^{2-N}$. For the upper bound, two laws with the same lower moments have their difference of $N$th moments equal to their difference of integrals of $2^{1-N}T_N$, the monic Chebyshev polynomial with uniform norm $2^{1-N}$. Equality follows at the sorted extrema $z_0<\cdots<z_N$ of $T_N$. The weights $w_j=1/\prod_{i\ne j}(z_j-z_i)$ vanish in sums against degrees below $N$ and give one against $z^N$, by leading coefficients in Lagrange interpolation. Their signs agree with $T_N(z_j)$ and their absolute sum is $2^{N-1}$. Normalizing their positive and negative parts gives two laws with the required difference $D$.
+
+The moment body $K$ is full dimensional by the Vandermonde determinant on any $N+1$ distinct points. Its difference body contains a ball about zero and hence, by convexity, balls of a common positive radius about any closed subsegment of $(-D,D)e_N$. When $\lambda<2aD/A$, the limiting bodies $K-K-(\lambda F(2s)/(2a))e_N$ therefore all contain a common ball about zero. Uniform convergence of their support functions implies $0\in K_b-L_{b,s,\lambda}$ for small $b$ and all settings. Conversely, take $s$ attaining $A$ and pass to a limit along any bounded feasible sequence of $\lambda$. Membership of zero in the difference body gives $\lambda A/(2a)\le D$ in the limit. This proves the formula.
+
+##### Endpoint settings and a growing cutoff {#ou-zeta-signed-window-joint-cutoff}
+
+*Hand derivation.* Let $H$ bound the distinct retained ordinates, put $d=2m+1$, and write $\lambda_*=2^{3-2m}a/A$ for the leading coefficient above. If $2MH\le d/2$, the only maximizers of $|F(2s)|$ on $[-M,M]$ are $s=\pm M$. With $\rho=2MH/d$ and $\sigma^2=\sum_j\gamma_j^2/((m+1)d)$, one has
+
+$$
+2M^2\sigma^2(1-\rho^2)
+\le\log\!\left(\frac{\lambda_*(2M)^{2m}}{2^{3-2m}}\right)
+\le2M^2\sigma^2(1+4\rho^2).
+$$
+
+The finite-spectrum limit defining $\lambda_*$ still takes $b\downarrow0$ for each retained set. For the actual zeta spectrum truncated at $H$, the endpoint conclusion holds under the frozen RH for every fixed $M>0$ and all sufficiently large $H$. The displayed logarithm is then $2M^2\sigma^2(1+O_M((\log\log H)^{-2}))$.
+
+To see the endpoint property, put $x_0=0$ and let $X=\sum_{j=0}^m P_jx_j$ for uniform simplex proportions $(P_0,\ldots,P_m)$. Let $U$ be independent with density proportional to $(1-u^2)^{m-1}$ on $[-1,1]$ and define $h(z)=\mathbb E\cos(zU)$. Then
+
+$$
+F(t)=a t^{2m}G(t),\qquad
+G(t)=\mathbb E h(t\sqrt X),\qquad
+\sigma^2=\frac{\bar x}{d},\qquad \bar x=\mathbb E X.
+$$
+
+The interpolation remainder for $g(x)=\cos(t\sqrt x)$ gives $F(t)=(-1)^m(\prod_{j=1}^m x_j)g[x_0,\ldots,x_m]$. The divided difference is $\mathbb E g^{(m)}(X)/m!$. For a monomial $x^{m+k}$ this follows from the simplex moments and the complete homogeneous polynomial in the nodes of degree $k$. The power series then gives the formula for $g$. The beta moments $\mathbb E U^{2k}=(1/2)_k/(m+1/2)_k$ give $g^{(m)}(x)=(-1)^m m!t^{2m}h(t\sqrt x)/(2m)!$ by termwise differentiation.
+
+Integration by parts gives $h''+(d-1)h'/z+h=0$. While $h>0$ put $q=-h'/h$. It obeys
+
+$$
+q'=q^2-(d-1)q/z+1,\qquad
+q(z)=z/d+z^3/(d^2(d+2))+O(z^5).
+$$
+
+Fix $0<Z_0\le d/2$ and set $K=2/(1+\sqrt{1-4Z_0^2/d^2})$. The functions $z/d$ and $Kz/d$ are lower and upper solutions on $(0,Z_0]$. The upper residual is $K-1-K^2z^2/d^2\ge0$ and the lower residual is $-z^2/d^2$. The expansion orders them near zero. Comparison bounds $q$ and integration gives
+$$
+e^{-Kz^2/(2d)}\le h(z)\le e^{-z^2/(2d)},\qquad
+-z h'(z)\le (Kz^2/d)h(z).
+$$
+The positive lower bound excludes a first zero on this interval.
+
+At $0<t\le2M$ use $Z_0=tH$ and $c=t^2/(2d)$. Jensen gives $G(t)\ge e^{-Kc\bar x}$, where $K-1\le4(tH/d)^2$. For the upper bound let $E_j$ be independent mean-one exponentials. Their sum $T$ has mean $n=m+1$ and is independent of the uniform proportions $(E_j/T)$. Conditioning on the proportions and using Jensen gives
+$$
+\mathbb E e^{-c(X-\bar x)}
+\le \mathbb E e^{-(c/n)\sum_j E_j(x_j-\bar x)}
+=\prod_{j=0}^m(1+c(x_j-\bar x)/n)^{-1}.
+$$
+The logarithm of the product is at most $c^2H^2\bar x/n$. Indeed the shifts sum to zero, have magnitude at most $1/4$, and satisfy $-\log(1+u)+u\le u^2$. Combining with $h(t\sqrt X)\le e^{-cX}$ bounds $\log G(t)$ between $-c\bar x(1+4(tH/d)^2)$ and $-c\bar x(1-(tH/d)^2)$. Also $-tG'(t)\le(d/2)G(t)$ since $K\le2$. Thus $F$ is positive and strictly increasing on $(0,2M]$. The normalized coefficient in the display is $1/G(2M)$, giving the bounds.
+
+Now assume $0<b\le M/2$, $bH<\pi/2$, and $(2M+b)H\le d/2$. The exact hidden radius satisfies
+
+$$
+\log\Delta_b=-2m\log(M/b)+O(m).
+$$
+
+uniformly in the ordinate set, with an absolute implicit constant. In fact, the signed density above gives $\Delta_b\ge1/(1+\sup_s\|w_s\|_\infty)$, using the nonnegative probability density $1+\delta(w_s-1)/2$ at relative gap $\delta=1-y_0/y_1$. For the upper bound take $s=M$ and $B=2M-b$. Under matching, the input-one direct $F$-moment is at most $F(b)$. Its expression as the input-zero direct and reflected mixture is at least $\delta F(B)/2$, since $F$ is nonnegative and increasing up to $2M+b$. Thus $\Delta_b\le2F(b)/F(B)$. The bounds on $G$ yield $F(b)/F(B)\le(b/B)^{2m}e^{d/4}$. Together with the density lower bound and $M/b\ge2$, this proves the logarithmic estimate.
+
+For two specified coordinates with $\delta>2F(b)/F(B)$ an explicit test at $s=M$ uses the sampled absolute-ordinate index $J$ of probability $p_J>0$ and the two signs. Put
+
+$$
+W_*=1-\frac{\ell_J(0)}{p_J}\left(
+\frac{\cos(M\gamma_J)}{\cos(b\gamma_J)}Z
+-\frac{\sin(M\gamma_J)}{y_1\sin(b\gamma_J)}qZ\right).
+$$
+
+Its conditional mean under input one is at most $F(b)$. Under input zero the conditional mean is at least $\delta F(B)/2$, because the contrast divided by $y_1$ scales the rotated imaginary moments by $y_0/y_1$ and leaves the real moments intact. Let $g=\delta F(B)/2-F(b)>0$ and $D_*=\sup|W_*-1|$ over the finite alphabet. Testing the sample mean against the midpoint gives error at most $\exp(-ng^2/(8D_*^2))$ after $n$ calls by conditional Hoeffding, including offset laws depending on the observed past.
+
+For zeta, the Riemann–von Mangoldt count with multiplicity is of order $H\log H$. The frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies RH for the bound $S(t)=O(\log t/\log\log t)$. This bounds each jump by $O(\log H/\log\log H)$ at heights at most $H$. Hence $m\gg H\log\log H$. This gives the endpoint result for fixed $M$ and the joint estimate uniformly for $0<b\le1/H$ at sufficiently large $H$. [Frozen RH declaration](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [Carneiro, Chandee and Milinovich, Theorem 2](https://doi.org/10.1007/s00208-012-0876-z)
+
+##### Testing with separated actual ordinates {#ou-zeta-signed-window-spaced-ordinate-test}
+
+*Hand derivation.* When some retained ordinates lie very close together, the endpoint score can use a subset with controlled spacing. Use the preceding private-shift model at a fixed query frequency. Fix $M>0$, compare two specified coordinates $0<y_0<y_1\le1$, and take $0<b\le M/2$. Write $\delta=1-y_0/y_1$. There is an integer $J\ge1$ depending only on $M$. Set
+$$
+h=\frac1{16M},\qquad
+n=\max\!\left(J+1,\left\lceil\frac{\log(4/\delta)}{2\log(M/b)}\right\rceil\right),
+\qquad H_n=h(J+n+1).
+$$
+Suppose $bH_n\le1$. Use the full Poisson-weighted ordinate law or its conditioning to $0<|\Gamma|\le H$ with $H\ge H_n$. At the single nominal setting $s=M$, the following number of calls suffices for maximal error $0<\alpha\le1/8$.
+$$
+C_M n^{4J+8}C_0^n(b y_1\delta)^{-2}\log(1/\alpha).
+$$
+Here $C_0$ is absolute. The offset law may depend on the observed past.
+
+The fixed-length zero count supplies the selected ordinates. Counting multiplicity, the open interval $(t-h/8,t+h/8)$ contains $(h/(8\pi))\log t+o(\log t)$ zeros. The main term follows from the Riemann–von Mangoldt formula. The frozen RH and the bound on $S(t)$ cited above give an $o(\log t)$ endpoint error, using the limits from inside the interval. Thus $J$ can be chosen so that each such interval centered at $h(J+j)$ contains an actual positive ordinate. Choose one $\gamma_j$ from each interval for $1\le j\le n$. These are distinct and satisfy $hj\le\gamma_j\le H_n\le2hn$. Since $(2M+b)H_n\le5n/16<(2n+1)/2$, the preceding endpoint test applies to the selected spectrum.
+
+Use the preceding score $W_*$ on selected observations, with $\ell_j$ interpolating at the selected squared ordinates and $p_j$ the actual absolute-ordinate probability, including both signs and all occurrences. Assign score one to every unselected observation. In the conditional expectation, $1/p_j$ cancels the probability of the selected observation. The correction therefore gives the sum over selected modes and the constant term integrates to one. The two conditional mean bounds remain valid and the budget counts every call.
+
+Let $B=2M-b$ and form $F,a,G$ from the selected spectrum. Since $B\ge3M/2$ and $e^{3/8}<3/2$, the preceding ratio bound gives $F(b)/F(B)\le(b/B)^{2n}e^{(2n+1)/4}\le(b/M)^{2n}\le\delta/4$. Also $a\ge h^{2n}(n!)^2/(2n)!\ge(h/2)^{2n}$ and $G(B)\ge e^{-(2n+1)/4}$. With $Bh/2\ge3/64$ this gives $F(B)\ge c_0^n$ for an absolute $c_0>0$. The two conditional mean bounds are therefore separated by at least $\delta c_0^n/4$.
+
+The interpolation weights use only the spacing of the selected ordinates. At unshifted nodes $j^2$, the absolute Lagrange coefficient at zero is
+$$
+\prod_{k\ne j}\frac{k^2}{|k-j|(k+j)}
+=\frac{2(n!)^2}{(n-j)!(n+j)!}\le2.
+$$
+Replacing $j$ by $J+j$ leaves the denominator factors no smaller and increases the numerator product by at most $\prod_{k=1}^n(1+J/k)^2\le C_J n^{2J}$. Write $\gamma_j/h=J+j+e_j$ with $|e_j|\le\varepsilon=1/8$. Each numerator factor increases by at most $(1+\varepsilon/(J+k))^2$. The two kinds of denominator factors retain at least the fractions $1-2\varepsilon/|k-j|$ and $1-2\varepsilon/(2J+k+j)$. The inequalities $\log(1+u)\le u$ and $-\log(1-u)\le2u$ bound the three logarithmic costs by $2\varepsilon$, $8\varepsilon$ and $4\varepsilon$ times the harmonic sum, respectively. Hence $|\ell_j(0)|\le C_J n^{2J+2}$.
+
+The full Poisson law has a finite normalizing constant and conditioning on the cutoff can only raise the retained probabilities. Thus $p_j\ge c/(1+\gamma_j^2)$ and $p_j^{-1}\le C_M n^2$. Since $bh\le b\gamma_j\le1$, the sine and cosine denominators are at least $bh\sin(1)$ and $\cos(1)$, respectively. The score therefore satisfies $D_*\le C_M n^{2J+4}/(b y_1)$. Substituting this range and the mean separation into the conditional Hoeffding bound and rounding up gives the stated call budget. The budget counts measurement calls given the selected ordinates and their sampling probabilities.
+
+##### Testing with alternating phases {#ou-zeta-signed-window-alternating-phase}
+
+*Hand derivation.* Now take $h=\pi/(2M)$ and choose $J\ge2$ even, large enough that every interval of radius $h/8$ centered at $h(J+j)$ contains a positive ordinate. With $0<b<1/(eh)$ choose
+
+$$
+n=\max\!\left(J+1,\left\lceil\frac{\log(16/\delta)}{2\log(1/(ehb))}\right\rceil\right),
+\qquad H_n=h(J+n+1).
+$$
+
+Suppose $bH_n\le1/2$ and the law retains all ordinates through $H_n$. A test at $s=M$ has deterministic call budget $O_M((by_1\delta)^{-2}\log(1/\alpha))$ for maximal error $0<\alpha\le1/8$.
+
+Select one $\gamma_j$ from each of the first $n$ intervals. Use the preceding interpolation polynomial $F(t)=1-\sum_j\ell_j(0)\cos(\gamma_j t)$ and put $L=1+\sum_j|\ell_j(0)|$. The simplex and beta representation above gives $0\le F(\beta)\le (bH_n)^{2n}/(2n)!\le(ehb)^{2n}\le\delta/16$ for $|\beta|\le b$, using $H_n\le2hn$. The reflected phase $(2M+\beta)\gamma_j$ is within $\pi/8+1/2<\pi/3$ of $\pi(J+j)$. Since $\operatorname{sgn}\ell_j(0)=(-1)^{j-1}$, it follows that $-\ell_j(0)\cos((2M+\beta)\gamma_j)\ge|\ell_j(0)|/2$ and $F(2M+\beta)\ge L/2$.
+
+Use $W_*/L$, with score $1/L$ on unselected observations. At input one its mean conditional on the current offset is $F(\beta)/L$. At input zero that mean is $[(1-\delta/2)F(\beta)+(\delta/2)F(2M+\beta)]/L$. Thus the means conditioned on the past are at most $\delta/16$ and at least $\delta/4$, respectively. On a selected ordinate the factor in parentheses in $W_*$ has absolute value at most $C/(by_1\gamma_j)$. Since $p_j^{-1}\le C(1+\gamma_j^2)$ and $\gamma_j\ge h$, the second moment of the nonconstant part is at most $C_M(by_1)^{-2}\sum_j\ell_j(0)^2/L^2\le C_M(by_1)^{-2}$.
+
+If the conditional variance is at most $V$, the block mean tested against $\delta/8$ makes an error only if the sum of its centered increments has magnitude at least the block length times $\delta/16$. The increments are orthogonal conditional on the initial history. Chebyshev gives conditional error at most $1/4$ in blocks of $\lceil 1024V/\delta^2\rceil$ calls. For each block error indicator $E_i$, the conditional expectation of $3^{E_i}$ is at most $3/2$. Iteration and Markov's inequality give probability at most $(\sqrt3/2)^K$ of at least half of $K$ blocks erring. This gives the stated bound and allows the offset law to depend on the observed past.
+
+##### Sharp call cost from a band of retained ordinates {#ou-zeta-signed-window-high-band-cost}
+
+*Hand derivation.* Put $U=\min(H,(2b)^{-1})$, with $H=\infty$ for the full Poisson law. For each fixed $\kappa>0$, when $U$ is sufficiently large and $\delta\ge b^\kappa$, the optimal deterministic call budget for the same two specified scalar inputs and maximal error $0<\alpha\le1/8$ has order
+
+$$
+\frac{\log(1/\alpha)}{y_1^2\delta^2 b^2 U\log U}.
+$$
+
+One endpoint setting $s=M$ attains this order. The lower bound allows adaptive nominal settings.
+
+Choose a fixed even $n\ge2$ with $n-1>\kappa$. Form disjoint groups of $n$ consecutive phase cells in $[U/2,U]$, each starting at an odd multiple of $h$. The cells have radius $h/8$ as above. There are $G\asymp_{M,n}U$ groups. The same fixed-interval count gives $\asymp_M\log U$ occurrences per cell, uniformly in the band. Each cell has probability $P_{gj}\asymp_M\log U/U^2$ in either sampling law, because the normalizer is bounded between one fixed zero's contribution and the full Poisson mass.
+
+For each group select a node in each cell independently according to its conditional ordinate law. Every resulting polynomial satisfies $F(2M+\beta)\ge L/2$ and $0\le F(\beta)\le (bU)^{2n}/(2n)!$. Each squared node is at least $U^2/4$, and $|\gamma_k^2-\gamma_1^2|\le2Uh(n+1)$. Hence $L\ge|\ell_1(0)|\ge[U/(8h(n+1))]^{n-1}$. This gives $F(\beta)/L\le C_{M,n}b^{n-1}(bU)^{n+1}\le\delta/16$ for all sufficiently large $U$.
+
+The pooled score has constant term $G^{-1}\sum_g\mathbb E(1/L_g)$. On an observation in cell $(g,j)$, take its ordinate as the node of that cell and draw the other nodes independently from their cell laws. Subtract $\ell_j(0)/(G L_g P_{gj})$ times the same parenthesized factor in $W_*$. Outside the cells keep only the constant. The probability $P_{gj}$ cancels in expectation and the observed ordinate has the required conditional law. The conditional means are therefore the average normalized means over groups and node choices. They are at most $\delta/16$ at input one and at least $\delta/4$ at input zero. Averaging out the auxiliary draws gives a deterministic score.
+
+On this band the parenthesized factor is bounded by $C/(bUy_1)$. The score has at most one nonconstant term per call. Its conditional variance is bounded by
+
+$$
+\frac{C}{G^2(bUy_1)^2}\sum_{g,j}\frac{\mathbb E(\ell_j(0)^2/L_g^2)}{P_{gj}}
+\ \le\ \frac{C_{M,n}}{b^2 y_1^2 U\log U},
+$$
+
+using $\sum_j\ell_j(0)^2/L_g^2\le1$ in each group. The preceding block argument gives the upper bound.
+
+For the lower bound choose the same independent uniform offset on $[-b,b]$ in both worlds at every setting. Put $t=b|\Gamma|$, $v=s|\Gamma|$ and $c_t=\sin(t)/t$. The binary means are $u_i=c_t(\cos t\cos v-qy_i\sin t\sin v)$. For $0<t\le1/2$ let $R=\cos t\sin v+qy_0\sin t\cos v$. Orthogonal rotation gives $1-u_0^2\ge 1-c_t^2+c_t^2R^2$. Here $1-c_t^2\ge c t^2$, $c_t$ and $\cos t$ are bounded below, and $\cos t|\sin v|\le |R|+t$. Thus the denominator is at least a constant times $\sin^2 v$, while $|u_1-u_0|\le y_1\delta t|\sin v|$. The binary divergence is at most $(u_1-u_0)^2/(1-u_0^2)$ and is zero at $\sin v=0$. For $t\ge1/2$, $\sup|c_t|<1$ gives divergence at most $C(y_1\delta)^2$.
+
+Averaging the two bounds gives per-call divergence at most $C y_1^2\delta^2 b^2 U\log U$. Below height $U$ the Poisson-weighted expectation of $t^2$ is at most $C b^2 N(U)\ll b^2 U\log U$. If the law extends above $U=(2b)^{-1}$, partial summation gives tail mass $O(\log U/U)$, of the same order. The adaptive transcript chain rule bounds divergence after $N$ calls by $N$ times the per-call bound. Jensen's inequality gives affinity at least $e^{-D/2}$ for transcript divergence $D$. The variation bound by affinity gives maximal testing error at least $e^{-D}/4$, proving the lower call order.
+
+##### Growing groups and one ordinate bit {#ou-zeta-signed-window-growing-groups}
+
+*Hand derivation.* Fix $A>0$. The sharp call order also holds for $\delta\ge b^{(\log U)^A/4}$ at sufficiently large $U$. In addition to the signs $q,Z$, the controller needs only one ordinate bit per call with fresh shared randomness.
+
+Let $n$ be the largest even integer at most $(\log U)^A$. Take cells of radius $r=C/\log\log U$ centered at $hk+\theta_\ell$, with shifts $\theta_\ell$ spaced by $3r$ in $[-h/16,h/16]$. Keep complete cells in $[U/2,U]$. The $K\asymp_M1/r$ shifts give pairwise disjoint cells. The zero count in each cell is $(r/\pi)\log U+O(r)+O(\log U/\log\log U)$ by the fixed RH bound on $S(t)$ at its endpoints. Taking fixed $C$ sufficiently large, the Poisson probability of each cell is comparable to $(\log U)/(K U^2)$. In each shift use every consecutive $n$-cell block with odd starting index. This gives $G\asymp_M KU$ blocks, since $n=o(U)$. The inequality $r+|\theta_\ell|\le h/8$ ensures $F(2M+\beta)/L\ge1/2$ as before.
+
+At the exact centers $\nu_j=a+h(j-1)$, with $a\asymp U$ and $P=\prod_k\nu_k^2$, the absolute interpolation coefficient is
+
+$$
+\frac{P}{\nu_j^2 h^{n-1}(j-1)!(n-j)!\prod_{k\ne j}(\nu_k+\nu_j)}.
+$$
+
+Replacing $\nu_j^2$ by $a^2$ and each sum by $2a$ changes its logarithm by $O_M(n^2/U)$, leaving a common factor times $\binom{n-1}{j-1}$. A displacement of at most $r$ in each node changes the logarithms of numerator and sum factors by $O(nr/U)$ in total. The difference factors contribute $O_M(r\log n)$ by summing $r/(h|k-j|)$ over $k\ne j$. All errors are bounded uniformly for $n\le(\log U)^A$. Dividing by $L$ gives $|\ell_j(0)|/L\le C_{M,A}2^{1-n}\binom{n-1}{j-1}$. The direct-term calculation above gives
+
+$$
+0\le F(\beta)/L\le b^{n-1}(bU)^{n+1}\frac{(8h(n+1))^{n-1}}{(2n)!}\le (C_Mb)^{n-1}\le\delta/16.
+$$
+
+For the last two inequalities use $(2n)!\ge(2n/e)^{2n}$, $bU\le1/2$, $n-1\ge(\log U)^A/2$ and $\log(1/(C_M b))\ge3\log(1/b)/4$ for large $U$.
+
+Average the normalized scores over all blocks and node choices. At an observed cell sum the contributions from its containing blocks, averaging their coefficients over the other nodes. Each possible position $j$ occurs at most once for that cell. The binomial bound therefore gives a constant bound on the sum of absolute normalized coefficients. Division by $G$ and the cell probability gives a one-call correction bounded by $C_{M,A}/(b y_1\log U)$ and supported on cells of total probability $O(\log U/U)$. The mean separation survives the average and the variance is again $O(1/(b^2y_1^2U\log U))$. The block argument and uniform-offset information bound give both call bounds.
+
+Write the deterministic pooled score as $c-Z[f_0(\gamma)+qf_1(\gamma)]$, with $\gamma=|\Gamma|$ and $D\ll1/(b y_1\log U)$ bounding both coefficient functions. After the offset is chosen draw independent shared fair coins $J\in\{0,1\}$ and $R\in\{-1,1\}$. On the cells report a bit $B_{\rm bit}$ equal to one with probability $1/2+R f_J(\gamma)/(2D)$, and report zero off the cells. The conditional expectation of $4DRB_{\rm bit}Zq^J$ given $\gamma,q,Z$ is $Z[f_0(\gamma)+qf_1(\gamma)]$. Averaging also over the ordinate, the second moment given the past is at most $16D^2$ times the band probability. Thus the encoded score attains the upper order and the full-ordinate lower bound still applies.
+
+##### Estimating an unknown scalar {#ou-zeta-signed-window-unknown-scalar}
+
+*Hand derivation.* In the same scalar model let $y\in[-1,1]$ be unknown. For sufficiently large $U$, $b^{(\log U)^A/4}\le\varepsilon\le1/8$ and $0<\alpha\le1/8$, the sharp deterministic budget to estimate $y$ to absolute error $\varepsilon$ with failure probability at most $\alpha$ has order
+
+$$
+\frac{\log(1/\alpha)}{\varepsilon^2b^2U\log U}.
+$$
+
+Use the growing groups with target gap $\varepsilon$ and setting $s=M$. Write the score designed for reference $v>0$ as $c-A_0-B_0/v$, with $A_0=Zg_0(\gamma)$, $B_0=qZg_1(\gamma)$, $g_0=f_0$ and $g_1=v f_1$. The coefficients depend only on the band and sampling parameters. Both are bounded by $D_0\ll1/(b\log U)$. Let $r_0,\rho$ be the direct and reflected normalized means given the past, so $0\le r_0\le\varepsilon/16$ and $1/2\le\rho\le1$, using $|F|\le L$. The cosine identities in the endpoint score give
+
+$$
+a=\mathbb E[c-A_0\mid\mathrm{past}]=(r_0+\rho)/2,\qquad
+\mathbb E[B_0\mid\mathrm{past}]=y(a-r_0).
+$$
+
+Use the same encoding with $g_J,D_0$. The estimators $4D_0 R B_{\rm bit}Z\mathbf 1_{\{J=0\}}$ and $4D_0 R B_{\rm bit}qZ\mathbf 1_{\{J=1\}}$ have the respective conditional means of $A_0,B_0$. Each has conditional variance $O(1/(b^2U\log U))$. Within a block average $c$ minus the first estimator and average the second estimator. Conditional Chebyshev and a union bound put both averages within $\varepsilon/16$ of their predictable averages with conditional probability at least $3/4$ in blocks of $\lceil C_{M,A}/(\varepsilon^2b^2U\log U)\rceil$ calls. On that event the first average is at least $1/4-\varepsilon/16>1/8$. Subtracting $y$ times it from the second observed average has absolute value at most $3\varepsilon/16$. The ratio is within $\varepsilon$ of $y$. Clip it to $[-1,1]$, use zero when the denominator is at most $1/8$, and take a median over $O(\log(1/\alpha))$ blocks using the previous bound on conditional block errors.
+
+For the lower bound use $y_0=1/2$ and $y_1=1/2+3\varepsilon$, which have disjoint $\varepsilon$-success intervals. The uniform-offset information bound uses only their absolute gap. It gives divergence $O(\varepsilon^2b^2U\log U)$ per call with full ordinate access and adaptive settings. The same two-point argument proves the lower order.
+
+##### Recovery from the full spectrum {#ou-zeta-signed-window-full-spectrum-recovery}
+
+For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.
+
+For a fixed $k$, the normalized cosines at $\lambda_{nk}$ perturb the orthonormal half-integer cosine basis of $L^2(0,m)$. In the Taylor expansion of their synthesis operator, the term of degree $j$ has norm at most $(m\delta)^j/j!$ by orthonormality of the corresponding cosine or sine system and $\|x^j\|_\infty=m^j$. The perturbation norm is at most $e^{m\delta}-1$, so the synthesis operator is invertible with a uniform inverse bound. Expand the derivative of $\min(x,1)$ in the perturbed cosines with coefficients $a_{nk}$. Then $\sum_n|a_{nk}|^2\le C_m$ uniformly in $k$. Integration from zero is continuous from $L^2(0,m)$ into $C([0,m])$, so $\sum_n(a_{nk}/\lambda_{nk})\sin(\lambda_{nk}x)=1$ on $[1,3]$, with uniform convergence there.
+
+Given the absolute ordinate, assign an occurrence uniformly among its multiplicities. A selected occurrence $(n,k)$ has probability $p_{nk}$ proportional to $(\gamma_{nk}^2+1/4)^{-1}$. On it use the score
+$$
+-qZ\,\frac{a_{nk}}{M p_{nk}\lambda_{nk}\sin\lambda_{nk}},
+$$
+and use zero on unselected occurrences. Conditional on an occurrence and the current offset, averaging $-qZ$ gives $y\sin(\lambda_{nk}x)\sin\lambda_{nk}$. Thus the mean score is $y$ by averaging the $M$ integrated series. The disjoint occurrence labels and $p_{nk}\lambda_{nk}^2\gtrsim b^2$ give second moment at most $C_m/(Mb^2)$. Averaging over the auxiliary label given $q,Z,\Gamma$ preserves the mean and can only decrease the second moment.
+
+Apply the prime weights above to obtain conditional second moment $O_{f,L}(r^{-4}/[b\log(1/b)])$. Finite score tables have the same bound and can make the conditional bias at most $\epsilon/2$ by uniform convergence. Conditional Chebyshev and block medians give the upper call order even when the offset changes with the history. The earlier per-call divergence bound at offset zero is valid for arbitrary nominal positions, since its trigonometric inequalities are pointwise in $s$. Its factor $\mathbb E\sin^2(b\Gamma)=O(b\log(1/b))$ yields the matching lower order. [Full-ordinate divergence and block estimates](#ou-zeta-signed-window-ordinate-bit)

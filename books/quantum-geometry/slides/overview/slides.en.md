@@ -246,14 +246,14 @@ section: "Part III · theorems"
 ---
 
 <div class="body">
-  <p class="kicker">Theorem 9.2 · Theorem 10.9</p>
+  <p class="kicker">Theorem 9.2 · Theorem 10.11</p>
   <h2 class="t">Two axes reach every rotation; the Gram matrix <em>fixes all relative geometry</em></h2>
 <TheoremCard class="compact mt-s" label="Theorem 9.2" title="Finite rotation words from two noncollinear axes" gid="D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word" cite="thm-two-axis-finite-word">
 
 Let $a, b \in \mathbb{R}^3$ satisfy $\langle a, b\rangle^2 < \lVert a\rVert^2 \lVert b\rVert^2$. Then every orthogonal map $R$ of determinant $1$ is the product of a finite word of rotations about the axes $a$ and $b$.
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="Theorem 10.9" title="Ambient unitary reconstruction from equal complex Gram matrices" gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" cite="thm-gram-unitary-reconstruction">
+<TheoremCard class="compact mt-s" label="Theorem 10.11" title="Ambient unitary reconstruction from equal complex Gram matrices" gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" cite="thm-gram-unitary-reconstruction">
 
 For complex matrices $A, B \in M_{m\times n}(\mathbb{C})$, if $B^*B = A^*A$, there is a unitary $U$ with $B = UA$.
 
@@ -320,14 +320,13 @@ section: "Part IV · theorems"
 ---
 
 <div class="body">
-  <p class="kicker">Theorem 13.11 · Corollary 13.9</p>
   <h2 class="t">Classical models cap at <em>2</em>, the CHSH operator at <em>2√2</em></h2>
-<TheoremCard class="compact mt-s" label="Theorem 13.14" title="The CHSH bound of finite deterministic fiber models is exactly 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
+<TheoremCard class="compact mt-s" label="Theorem 13.16" title="The CHSH bound of finite deterministic fiber models is exactly 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
 
 For a nonnegative normalized weight $\mu$ on a finite fiber, every deterministic fiber model has $\lvert\operatorname{classicalCHSH}(\mu, \mathrm{model})\rvert \le 2$, and $2$ is the greatest of these values.
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="Corollary 13.12" title="The fixed two-qubit CHSH operator has maximum expectation 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
+<TheoremCard class="compact mt-s" label="Corollary 13.14" title="The fixed two-qubit CHSH operator has maximum expectation 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
 
 Over all two-qubit states $\rho$, the values of $\operatorname{Re}\operatorname{Tr}(\rho \cdot \mathrm{chshOperator})$ have greatest element $2\sqrt2$: some state attains it, none exceeds it.
 

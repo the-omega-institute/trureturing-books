@@ -189,6 +189,90 @@ $$
 **四段鼓包累加成 2√2 − 2。** 横轴是两方向的夹角。三对方向落在 $45^\circ$，青色的余弦弧比暗色的折线高 $0.207$；第四对落在 $135^\circ$，弧比折线低 $0.207$，这一项带着减号，也算 $+0.207$。四段品红合计 $2\sqrt{2} - 2 \approx 0.828$：弧上的四个点叠成 $2.828$，折线上的叠成 $2$。在 $0^\circ$、$90^\circ$、$180^\circ$ 弧与折线重合；这条折线只属于这个玩具模型。
 :::
 
+角度盘上的转动引出另一个问题。把 Alice 的两支箭头固定在 $0,\alpha$，让 Bob 保持张角 $\beta$，把整对箭头转到 $\theta,\theta+\beta$。在余弦关联上乘同一个可见度 $\eta$ 后，转过半圈，有多大一段还能越过经典线 $2$？这里每到一个角度就比较四种减号位置的 CHSH 绝对值。Bob 再转半圈时四项关联同时变号，最大绝对值照旧，所以半圈恰好是一个周期。
+
+::: {.theorem #thm-planar-chsh-violation-arcs title="平面余弦模型的 CHSH 违反弧与转角比例" lean="D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_eq_envelope D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_periodic D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_peak D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_empty D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_arcs D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_normalized_volume D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationInterval_normalized_volume"}
+设 $\alpha,\beta\in[0,\pi]$，$\eta\in[0,1]$，四项关联为 $E_{ij}=\eta\cos(a_i-b_j)$，其中 $(a_0,a_1)=(0,\alpha)$，$(b_0,b_1)=(\theta,\theta+\beta)$。令 $M(\theta)$ 为四个「三加一减」组合的最大绝对值，并记
+
+$$
+r=\sqrt{1+\sin\alpha\,\sin\beta},\qquad
+\psi=\arccos\!\left(\frac{\cos((\alpha-\beta)/2)}{r}\right).
+$$
+
+$M$ 的最大值是 $2\eta r$。若 $\eta r\le 1$，没有转角使 $M>2$。若 $\eta r>1$，记 $\delta=\arccos(1/(\eta r))$。在以 $x=\theta-(\alpha-\beta)/2$ 表示的半圈 $[-\pi/2,\pi/2)$ 内，满足 $M>2$ 的 $x$ 恰好落在两个不相交的开区间
+
+$$
+(-\psi-\delta,-\psi+\delta)\;\cup\;(\psi-\delta,\psi+\delta).
+$$
+
+因此在该半圈均匀选取转角时，严格违反所占比例为 $4\delta/\pi$。从任意角度开始取半圈，比例都相同。
+:::
+
+::: {.proof #pf-planar-chsh-violation-arcs}
+记 $C=\cos((\alpha-\beta)/2)$、$T=\sin((\alpha+\beta)/2)$。展开四个余弦之和，再取绝对值中的最大者，得 $M=2\eta(C|\cos x|+T|\sin x|)$。其中 $C,T\ge 0$ 且 $C^2+T^2=r^2$，所以括号内是长为 $r$ 的向量 $(C,T)$ 在单位向量 $(\cos|x|,\sin|x|)$ 上的投影。对齐时达到峰值。超过 $2$ 要求这两个向量的夹角小于 $\delta$。因为 $\eta C,\eta T\le 1$，两个区间落在半圈内，各长 $2\delta$，并且互不相交。整个分数函数以 $\pi$ 为周期，所以严格违反集合在任何半圈内的长度相同。完整证明由 Lean 内核检查。
+:::
+
+例如两侧都张成直角时，两个峰在 $x=\pm\pi/4$。把可见度降到 $\sqrt{2/3}$ 后，弧的半宽是 $\pi/6$，合起来仍占半圈的三分之二。
+
+正交张角时的结果见 Wallman、Liang 与 Bartlett 的式 (13) 和 (58)。[^wallman-planar-chsh]
+
+[^wallman-planar-chsh]: Wallman, Joel J., Yeong-Cherng Liang, and Stephen D. Bartlett. 2011. “Generating nonclassical correlations without fully aligning measurements.” *Physical Review A* 83 (2), 022110. [10.1103/PhysRevA.83.022110](https://doi.org/10.1103/PhysRevA.83.022110).
+
+如果关联张量沿两条轴的强度不同，Alice 的朝向也会改变违反弧。把 [§13.2 中的纯态关联张量](ch13-s02-bell-states.md#sec-ch13-2-1-2-pure-state-pythagorean-lock) 限制到 $(Z,X)$ 平面便得到这种情形。
+
+::: {.theorem #thm-anisotropic-chsh-rotation title="平面关联张量的严格 CHSH 违反比例" lean="D5/S3/QuantumBounds/AnisotropicCHSHRotation.rotation_law D5/S3/QuantumBounds/AnisotropicCHSHRotation.diagonal_pi_div_three"}
+写 $e(t)=(\cos t,\sin t)$，取实平面张量 $T$。Alice 的两支箭头指向 $\gamma,\gamma+\alpha$，Bob 的指向 $\theta,\theta+\beta$。令 $p=T^\top e(\gamma)$、$q=T^\top e(\gamma+\alpha)$，假设 $\|p\|,\|q\|\le1$。以 $p,q$ 与 Bob 单位向量的内积为四项关联，并取四个「三加一减」组合的最大绝对值 $M(\theta)$。设 $c=\cos(\beta/2)$、$s=\sin(\beta/2)$、$d=|\det(p,q)|$，记
+$$
+U=c^2\|p\|^2+s^2\|q\|^2+|\sin\beta|d,\qquad
+V=c^2\|q\|^2+s^2\|p\|^2+|\sin\beta|d.
+$$
+当 $\theta$ 在模 $\pi$ 的圆上均匀取值时，$M(\theta)>2$ 的集合由两条互不相交的开弧组成，半宽分别为 $H(U)$ 和 $H(V)$。这里 $H(z)=0$（$z\le1$），$H(z)=\arccos(1/\sqrt z)$（$z>1$）。半宽为零的弧为空，严格违反的比例为
+$$
+\Pr(M>2)=\frac{2}{\pi}\bigl(H(U)+H(V)\bigr).
+$$
+
+每条非空弧的中心都按模 $\pi$ 取值。第一条的中心是 $\arg(cp+\varepsilon sJq)-\beta/2$，其中 $J(x,y)=(-y,x)$。当 $\sin\beta\,\det(p,q)\ge0$ 时取 $\varepsilon=-1$，其余情形取 $\varepsilon=1$。交换 $p,q$ 即得第二条弧的中心。空弧对违反集合没有贡献。
+
+在 $(Z,X)$ 基下取 $T=\operatorname{diag}(1,1/2)$，固定 $\alpha=\beta=\pi/3$ 时，公式适用于 Alice 的任意朝向。此时 $U=\tfrac34\|p\|^2+\tfrac14\|q\|^2+\tfrac38$，交换 $p,q$ 就得到 $V$。
+:::
+
+::: {.proof #pf-anisotropic-chsh-rotation}
+用 Bob 两支箭头的中间角 $\theta+\beta/2$ 展开关联和。按减号落在哪一行把四个分数分成两组。每组的两个分数都是单一谐波，振幅除以 $2$ 再平方后，行列式项符号相反。两个平方的均值不超过 $1$，所以每组最多有一个分数能越过 $2$。较大的平方分别为 $U,V$，各自对应的余弦绝对值超过阈值的开弧半宽为 $H(U),H(V)$。两组候选分数的和与差都化成两个有界关联的带符号之和再乘 $2$，绝对值至多为 $4$。因此两个候选无法同时严格越过 $2$，弧长可以直接相加。 完整证明由 Lean 内核检查。
+:::
+
+两边张角均为直角时，两个变换后的方向来自 $T$ 的两行一起旋转。它们的平方长度和等于 $\|T\|_{\mathrm F}^2$，行列式绝对值保持为 $|\det T|$。因此 $U=V=\|T\|_{\mathrm F}^2/2+|\det T|=(s_1+s_2)^2/2$，其中 $s_1,s_2$ 为奇异值。两条弧的半宽和总违反比例都与 Alice 的朝向无关。
+
+把 $-\pi/6,0,\pi/3$ 依次代入对角张量的公式，得到 $(U,V)=(19/16,19/16),(79/64,61/64),(13/16,13/16)$，因而分别有两条、一条和零条非空违反弧。这个例子的张量来自 $\cos(\pi/12)|00\rangle+\sin(\pi/12)|11\rangle$。两边张角始终是 $60^\circ$，光是把 Alice 的角平分线由 $Z$ 转向 $X$，就能从两条违反弧降到零条。CHSH 符号组合的互斥性见 Liang 等人的补充材料 §I.2 的式 (23)。[^liang-chsh-exclusive] Hall 与 Cheng 的定理 1 在测量无偏、强度和张角固定的条件下，对两边朝向优化峰值。[^hall-cheng-fixed-openings]
+
+[^liang-chsh-exclusive]: Liang, Yeong-Cherng, Nicholas Harrigan, Stephen D. Bartlett, and Terry Rudolph. 2010. “Nonclassical Correlations from Randomly Chosen Local Measurements.” *Physical Review Letters* 104 (5), 050401. [10.1103/PhysRevLett.104.050401](https://doi.org/10.1103/PhysRevLett.104.050401). [作者稿补充材料 §I.2](https://arxiv.org/html/0909.0990v3#S1.SS2).
+
+[^hall-cheng-fixed-openings]: Hall, Michael J. W., and Shuming Cheng. 2022. “Generalising the Horodecki Criterion to Nonprojective Qubit Observables.” *Journal of Physics A: Mathematical and Theoretical* 55 (4), 045301. [10.1088/1751-8121/ac44ee](https://doi.org/10.1088/1751-8121/ac44ee).
+
+在对角张量的例子里继续转动 Alice，可以问一个关于整个半圈的问题。Bob 恰好有零条、一条、两条非空违反弧的概率各是多少？
+
+::: {.theorem #thm-planar-chsh-arc-count title="均匀转动 Alice 时的 CHSH 违反弧数分布" lean="D5/S3/QuantumBounds/AnisotropicCHSHArcCount.arc_count_law"}
+取 $T=\operatorname{diag}(a,b)$，其中 $0\le b\le a\le1$。固定张角 $\alpha,\beta$，令 Alice 的第一支箭头 $\gamma$ 在模 $\pi$ 的圆上均匀取值。记 $N$ 为 Bob 非空严格违反弧的条数。沿用 [@thm-anisotropic-chsh-rotation] 的两个平方振幅，$N=\mathbf 1_{\{U>1\}}+\mathbf 1_{\{V>1\}}$。设
+$$
+m=\frac{a^2+b^2}{2}+ab|\sin\alpha\sin\beta|,\qquad
+A=\cos\alpha,\qquad B=\sin\alpha\cos\beta,\qquad
+r=\frac{a^2-b^2}{2}\sqrt{A^2+B^2}.
+$$
+如果 $r=0$，则 $m>1$ 时恒有 $N=2$，$m\le1$ 时恒有 $N=0$。如果 $r>0$，令 $h$ 为把 $(1-m)/r$ 截到 $[-1,1]$ 后的反余弦，并令 $\Delta=\arccos\bigl((A^2-B^2)/(A^2+B^2)\bigr)$。写 $u_+=\max(u,0)$，记
+$$
+p=\frac{h}{\pi},\qquad
+j=\frac{(2h-\Delta)_++(2h-(2\pi-\Delta))_+}{2\pi}.
+$$
+那么 $(\Pr(N=0),\Pr(N=1),\Pr(N=2))=(1-2p+j,\ 2p-2j,\ j)$。这个分布与所选半圈的起点无关。
+:::
+
+::: {.proof #pf-planar-chsh-arc-count}
+换成倍角 $x=2\gamma+\alpha$，就可以在整圈上取均匀长度。展开两个平方振幅，得到 $m+\frac{a^2-b^2}{2}(A\cos x\pm B\sin x)$。振幅 $r$ 为零时，两式恒等于 $m$。在 $r>0$ 的情形下，计算弧长时，两个超阈值集合都可用半宽为 $h$ 的弧来表示，两中心的圆周距离为 $\Delta$。把第一个集合放在 $(-h,h)$ 中，把第二个中心放在 $\Delta$。第二个集合只有中心在 $\Delta$ 与 $\Delta-2\pi$ 的两份平移能与第一个在正长度上重叠，故交集比例是 $j$。各集合占 $p$，于是只落入一个的比例是 $2p-2j$，两个都没落入的比例是 $1-2p+j$。等于阈值的点不激活弧。特别地，谐波的最小值等于阈值时，挖去的点不改变长度。完整证明由 Lean 内核检查。
+:::
+
+仍取 $T=\operatorname{diag}(1,1/2)$，两边张角为 $\pi/3$ 时有 $h=\pi/2$ 和 $\Delta=\arccos(1/7)$。一条弧的概率是 $\Delta/\pi$，零条和两条的概率各为 $(\pi-\Delta)/(2\pi)$。
+
+令 $t=\arcsin(3/4)$。把这个张量的两个张角改成 $(\pi/2,t)$，两个中心恰好相对，因此除了两个等号点，总有一条非空弧。交换两个张角后，两个中心重合，半圈朝向给零条弧，另一半给两条。两个模型的最优 CHSH 值都等于 $2\sqrt{m+r}$，而且每条弧各有一半的机会非空。两条弧会不会在同一 Alice 朝向下同时出现，由中心距离决定。
+
 ::: {.remark #rem-bell-chsh-literature title="一般经典局域隐变量上界、一般 Tsirelson 定理与无超光速通信边界（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 在将本章的形式化定理与量子基础物理文献对照时，应当严格区分以下三个层面的经典与量子结论：
 

@@ -169,6 +169,18 @@ $$
 共享单态越过经典界 2 卡：两座三元数场共享零总自旋单态圆弧，单场边缘缩至球心 $\frac{1}{2}I_2$，而四组 $45^\circ$ 切角将圆弧余弦关联叠至齐雷尔松上界 $2\sqrt{2} > 2$（贝尔态最大混合边缘、经典纤维界、局域对易坍缩与标准见证齐雷尔松最大值均经 Lean 内核验证，再生核乘积与局域层析依据经典文献论证）。
 :::
 
+**可数比特射线的复合模型。** 在每个标记站点取一对单位射线代表，令 $r_k=|\langle a_k,b_k\rangle|$，$\theta_k=\arccos r_k$。比较有限前缀时，振幅模与玻恩保真度分别相乘。把这两种读数延展到尾积，可以得到一个精确的可数判据。
+
+::: {.theorem #thm-ch39-countable-projective-tails title="正尾积与平方 Fubini–Study 角" lean="D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.tailProduct_pos_iff"}
+对复内积空间中的两列单位向量，总能找到振幅模尾积为正的起点，当且仅当 $\sum_k\theta_k^2$ 收敛。将振幅模替换为玻恩保真度 $r_k^2$，结论仍成立。固定起点 $s$ 后，振幅模尾积为正当且仅当平方角级数收敛，且从 $s$ 起的每个因子都非零。
+:::
+
+::: {.theorem #thm-ch39-countable-projective-gns title="典范乘积表示的射线判据" lean="D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS.product_ray_gns_dichotomy"}
+给定两列标记比特射线，在由其逐站重叠构造的代数上取典范乘积态对。两者的 GNS 表示酉等价当且仅当 $\sum_k\theta_k^2$ 收敛。该级数发散时，两表示不相交。
+:::
+
+例如，只在一处取正交射线，其余各处完全相同，则越过该处的任何尾积都等于一。若每一处都取同一个非零角，平方角之和发散。把可数模型接到折叠几何时，还需在所有有限切面上给出相容的站点嵌入、态制备和观测量。[复合规则的开放问题](https://github.com/the-omega-institute/trureturing-books/issues/8449)
+
 ::: {.remark #rem-ch39-axiom-omega-composites-round-trip title="复合系统中的往返律：纠缠被迫出现，仪器来自辅助系统，单次结果不由结构给出"}
 **往返律延续到复合系统时纠缠被迫出现（手工推导）。** 以下三条都是模型假设：复合系统有一个只带单一时钟的核空间；选定相容的复时钟定向，并假设乘积构型的复振幅相乘，从而独立射线检验的概率相乘；复合系统也满足干涉律，即态集合含全体乘积单位向量，且对任意两态 $x, w$ 都有一个态 $s_x(w)$ 对一切乘积检验态 $y$ 满足 §39.1 的干涉律 $c(y, s_x w) + c(y, w) = 2c(w, x)\,c(y, x)$，这相当于一条受限的叠加原理。则 $s_x(w) = 2c(x, w)\,x - w$，全部单位向量都是态，纯态构成 $\mathbb{CP}^{2^N - 1}$，这些反射生成 $\mathrm{O}(V_N)$（$s_x$ 是关于直线 $\mathbb{R}x$ 的反射；有限维实内积空间中，一个线性等距属于全体直线反射 $w \mapsto 2\langle\hat{v}, w\rangle\hat{v} - w$ 生成的群，当且仅当维数为偶数或它的行列式为一，[`mem_closure_lineReflections_iff`](lean:D5/S3/Quantum/Algebra/Comparison/LineReflectionGeneration.mem_closure_lineReflections_iff)；$V_N \cong \mathbb{C}^{2^N}$ 的实维数 $2^{N+1}$ 是偶数，所以生成的群是整个 $\mathrm{O}(V_N)$），其中与复合时钟对易者构成 $\mathrm{U}(2^N)$：每个幺正变换都是往返反射的乘积。例：$N = 2$、$x = \lvert 00\rangle$、$w = \lvert{+}{+}\rangle$ 时 $s_x(w) = \frac{1}{2}(\lvert 00\rangle - \lvert 01\rangle - \lvert 10\rangle - \lvert 11\rangle)$，共生度为 $1$，即最大纠缠；逐分量反射给出乘积态 $\lvert{-}{-}\rangle$，而 $\kappa_2(w, \lvert{-}{-}\rangle) = \frac{1}{2} \ne \frac{1}{4} = c_2(w, x)^2$，违反往返律。
 

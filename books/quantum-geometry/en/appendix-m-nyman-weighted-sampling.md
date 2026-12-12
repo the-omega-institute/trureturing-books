@@ -314,6 +314,22 @@ At $c=0$, homogeneity reduces the Hessian to its values on $v=1$ multiplied by $
 The full proof is checked by the Lean kernel.
 :::
 
+#### The radial threshold at a fixed cap
+
+Set the anchor weight to one and both gap weights to zero. Write $F_c$ for the normalized cost and $q_c(m)$ for its curvature at the repeated depth $(m,m)$ in the unit anti-diagonal direction $d_-=(1,-1)/\sqrt2$. Let $P(x)=40-76x+53x^2-24x^3$.
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="Fixed-cap radial minimum and separated samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum"}
+For real $c,m$ with $m>0$ and $cm<1$,
+
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5},\qquad q_c'(m)=-\frac{P(cm)}{2(1-cm)^2m^6}.
+$$
+
+The polynomial $P$ has one real root $\rho\in(0.82224,0.82225)$. For each $0<c<1$, the unique minimizer of $q_c$ on $0<m\le1$ is $\min(1,\rho/c)$. If $c>\rho$, some $0<u<v\le1$ has curvature of $F_c$ in direction $d_-$ strictly below $q_c(1)$. At $c=1/2$, the curvature of $F_c$ at $(1/2,1)$ in the unit direction $(-7/25,24/25)$ is strictly below $q_{1/2}(3/4)$. The infimum over all separated depths $0<u<v\le1$ and all Euclidean unit directions $d$ is $q_c(m_*)$, where $m_*=\min(1,\rho/c)$. Every separated sample has Hessian strictly above that value.
+:::
+
+Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature. For the sharp bound, subtract $q_c(m_*)I$ from the Hessian in the orthonormal mean and gap basis. The radial lower bound gives a strict gap entry at positive separation. For the determinant, clear positive denominators and use nonnegative ratio variables, splitting at $c=\rho$ and, above the cap threshold, at $cm=\rho$. Reducing by $P(\rho)=0$ and bounding $\rho$ with rational endpoints certifies positivity. Along $(m_*-2h,m_*-h)$ in direction $d_-$, the Hessian tends to $q_c(m_*)$ as $h\downarrow0$, including when $m_*=1$. The theorem uses zero gap weights. A limit from positive gap weights also requires control of the singular Hessian near collision.
+
 #### Fifth-root shifts for a weak anchor weight
 
 ::: {.theorem #thm-app-m-nyman-weak-anchor-curvature-limit title="Weak anchor-weight asymptotics for curvature and the minimizing depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit"}
@@ -486,6 +502,49 @@ Each implication localizes its samples before the cap comparison. On those famil
 :::
 
 Either sign of the anti-diagonal direction is allowed. A fixed positive cap still admits the near-minimizing samples above. The characterization covers bounded oscillation of $c/s$.
+
+#### Near-minimizers for every shrinking cap
+
+Centering the cap increment at the colliding depths extends the localization law to all shrinking caps, including $c$ much larger than $s$. In the exact cap expansion, write $A_1,A_{2,c},I_{3,c}$ for the three smooth cost remainders $\mathtt{anchorFirst}$, $\mathtt{anchorSecond}$, and $\mathtt{innerThird}$. Let $D_-$ denote the second derivative at $(1,1)$ in direction $(1,-1)/\sqrt2$. The correction is
+
+$$
+J_c=c(\alpha+2\beta)D_-A_1+c^2(\alpha+\beta)D_-A_{2,c}+c^3\beta D_-I_{3,c}.
+$$
+
+::: {.theorem #thm-app-m-nyman-shrinking-cap-localization title="Centered curvature and near-minimizers for shrinking caps" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeightedShrinkingCapLocalization.weighted_shrinking_cap_localization"}
+Keep the weights, $s$, and the admissible samples of [@thm-app-m-nyman-near-minimizer-localization]. Let $c=c(\varepsilon)$ be eventually positive with $c\to0$, let $M=c^5m$, and let $L$ be the zero-cap infimum of [@thm-app-m-nyman-joint-curvature-limit]. There is $K\ge0$ such that eventually
+
+$$
+|M-L-J_c|\le Kcs.
+$$
+
+Write $B=4(\alpha+\beta)$ and $q=Cc$. There is one constant $C\ge0$ for all weights, shares, and shrinking cap paths. With this $C$, eventually $|M-L-J_c|\le q(L-B)$ and every admissible sample with $u\ge1/3$ satisfies
+
+$$
+(1-q)(H_0-L)-2q(L-B)\le H_c-M\le (1+q)(H_0-L)+2q(L-B).
+$$
+
+Every eventually admissible sample family satisfies $(H_c-M)/s\to0$ exactly when
+
+$$
+\frac{1-v}{s}\to0,\qquad
+\frac{v-u}{s}\to(6/5)^{1/4},\qquad
+\frac{(d_1+d_2)^2}{s}\to0 .
+$$
+
+:::
+
+::: proof
+On $1/3\le u<v\le1$, the unit-weight zero-cap anchor Hessian minus $4$ controls the depth displacement from $(1,1)$ and $(d_1+d_2)^2$. With weight $\alpha+\beta$, the excess controls these two quantities multiplied by $\alpha+\beta$. Swapping the two depths leaves each smooth remainder unchanged. At the corner this makes its two diagonal Hessian entries equal. The change in its unit directional value from the anti-diagonal value is then proportional to $(d_1+d_2)^2$. Bounded third derivatives control depth variation, and the relative bound of [@thm-app-m-nyman-outer-hessian-cap-relative] controls the singular outer increment. For all nonnegative weights, $0\le c\le1/2$, and legal samples in the box, these estimates give the theorem's uniform bound
+
+$$
+|H_c-H_0-J_c|\le Cc\, [H_0-4(\alpha+\beta)] .
+$$
+
+The zero-cap minimizer and finite-cap trial points of arbitrarily small error lie in this depth box for sufficiently small $\varepsilon$. Taking the two infima gives $|M-L-J_c|\le Cc[L-4(\alpha+\beta)]$, and the joint curvature limit bounds the bracket by a constant times $s$. The same comparison transfers $o(s)$ excess between the finite and zero caps. Applying it also at the auxiliary cap $c'=s$ gives the three geometric limits from the bounded-ratio characterization. The full proof is checked by the Lean kernel.
+:::
+
+These conclusions apply to every rate $c\to0$, with no restriction on the ratio $c/s$. The fixed positive-cap behavior is a separate problem.
 
 ### Only the anchor reading has uncertainty
 

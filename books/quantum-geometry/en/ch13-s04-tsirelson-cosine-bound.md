@@ -189,6 +189,90 @@ At the cardinal angles $0^\circ, 90^\circ, 180^\circ$, both curves coincide at $
 **Four bulges add up to 2√2 − 2.** The horizontal axis is the angle between two directions. Three pairs land at $45^\circ$, where the cyan cosine arc stands $0.207$ above the dark polyline; the fourth lands at $135^\circ$, where the arc is $0.207$ below it, and with its minus sign that also counts $+0.207$. The four magenta segments add up to $2\sqrt{2} - 2 \approx 0.828$: the points on the arc stack to $2.828$, those on the line to $2$. Arc and line meet at $0^\circ$, $90^\circ$ and $180^\circ$; the polyline belongs to this toy model only.
 :::
 
+The dial's rotation raises a question about the whole turn. Fix Alice's arrows at $0,\alpha$, keep Bob's separation $\beta$ fixed, and rotate his pair to $\theta,\theta+\beta$. After scaling each cosine correlation by the same visibility $\eta$, what fraction of a half-turn still clears the classical line at $2$? At each angle, compare the absolute CHSH scores for the four possible positions of the minus sign. A further half-turn reverses all four correlators and preserves these absolute scores, so a half-turn is one full period.
+
+::: {.theorem #thm-planar-chsh-violation-arcs title="CHSH violation arcs and their rotation fraction in the planar cosine model" lean="D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_eq_envelope D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_periodic D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_peak D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_empty D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_arcs D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_normalized_volume D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationInterval_normalized_volume"}
+Let $\alpha,\beta\in[0,\pi]$ and $\eta\in[0,1]$. Set $E_{ij}=\eta\cos(a_i-b_j)$ for $(a_0,a_1)=(0,\alpha)$ and $(b_0,b_1)=(\theta,\theta+\beta)$. Let $M(\theta)$ be the largest absolute value of the four CHSH sums with one minus sign. Write
+
+$$
+r=\sqrt{1+\sin\alpha\,\sin\beta},\qquad
+\psi=\arccos\!\left(\frac{\cos((\alpha-\beta)/2)}{r}\right).
+$$
+
+The maximum of $M$ is $2\eta r$. If $\eta r\le 1$, no rotation gives $M>2$. If $\eta r>1$, set $\delta=\arccos(1/(\eta r))$. On the half-turn parameterized by $x=\theta-(\alpha-\beta)/2\in[-\pi/2,\pi/2)$, the rotations with $M>2$ are precisely the two disjoint open intervals
+
+$$
+(-\psi-\delta,-\psi+\delta)\;\cup\;(\psi-\delta,\psi+\delta).
+$$
+
+For a uniformly chosen rotation on this half-turn, the fraction giving strict violation is $4\delta/\pi$. The fraction is the same for a half-turn starting at any angle.
+:::
+
+::: {.proof #pf-planar-chsh-violation-arcs}
+Put $C=\cos((\alpha-\beta)/2)$ and $T=\sin((\alpha+\beta)/2)$. Expanding the cosine sums and taking the largest absolute value gives $M=2\eta(C|\cos x|+T|\sin x|)$. The coefficients $C,T$ are nonnegative and $C^2+T^2=r^2$, so the expression in parentheses is the projection of the length-$r$ vector $(C,T)$ onto the unit vector $(\cos|x|,\sin|x|)$. The peak occurs when the vectors align. Clearing $2$ requires the angle between them to be less than $\delta$. Since $\eta C,\eta T\le 1$, both intervals lie within the half-turn, each has length $2\delta$, and they are disjoint. The score has period $\pi$, so the strict violation set has the same length on every half-turn. The full proof is checked by the Lean kernel.
+:::
+
+For example, with both pairs at right angles, the peaks lie at $x=\pm\pi/4$. At visibility $\sqrt{2/3}$ the arc half-width is $\pi/6$, so the two arcs cover two-thirds of the half-turn.
+
+Wallman, Liang, and Bartlett give the orthogonal case in Eqs. (13) and (58).[^wallman-planar-chsh]
+
+[^wallman-planar-chsh]: Wallman, Joel J., Yeong-Cherng Liang, and Stephen D. Bartlett. 2011. “Generating nonclassical correlations without fully aligning measurements.” *Physical Review A* 83 (2), 022110. [10.1103/PhysRevA.83.022110](https://doi.org/10.1103/PhysRevA.83.022110).
+
+When the correlation tensor has different strengths along the two axes, Alice's orientation can change the violation arcs. Restricting the [pure-state correlation tensor in §13.2](ch13-s02-bell-states.md#sec-ch13-2-1-2-pure-state-pythagorean-lock) to the $(Z,X)$ plane gives an example.
+
+::: {.theorem #thm-anisotropic-chsh-rotation title="Strict CHSH violation fraction for a planar correlation tensor" lean="D5/S3/QuantumBounds/AnisotropicCHSHRotation.rotation_law D5/S3/QuantumBounds/AnisotropicCHSHRotation.diagonal_pi_div_three"}
+Write $e(t)=(\cos t,\sin t)$ and take a real planar tensor $T$. Alice's directions are $\gamma,\gamma+\alpha$ and Bob's are $\theta,\theta+\beta$. Set $p=T^\top e(\gamma)$ and $q=T^\top e(\gamma+\alpha)$, with $\|p\|,\|q\|\le1$. The four correlations are the inner products of $p,q$ with Bob's two unit vectors. Write $M(\theta)$ for the largest magnitude of the four CHSH sums with one minus sign. With $c=\cos(\beta/2)$, $s=\sin(\beta/2)$, and $d=|\det(p,q)|$, put
+$$
+U=c^2\|p\|^2+s^2\|q\|^2+|\sin\beta|d,\qquad
+V=c^2\|q\|^2+s^2\|p\|^2+|\sin\beta|d.
+$$
+For $\theta$ uniform on the circle modulo $\pi$, the event $M(\theta)>2$ is the union of two disjoint open arcs of half-widths $H(U)$ and $H(V)$. Here $H(z)=0$ for $z\le1$ and $H(z)=\arccos(1/\sqrt z)$ for $z>1$. An arc of half-width zero is empty. The strict violation fraction is
+$$
+\Pr(M>2)=\frac{2}{\pi}\bigl(H(U)+H(V)\bigr).
+$$
+
+The center of each nonempty arc is read modulo $\pi$. For the first, take $\arg(cp+\varepsilon sJq)-\beta/2$, where $J(x,y)=(-y,x)$ and $\varepsilon=-1$ when $\sin\beta\,\det(p,q)\ge0$, with $\varepsilon=1$ otherwise. For the second center, interchange $p$ and $q$. An empty arc has no effect on the event.
+
+For the diagonal tensor $T=\operatorname{diag}(1,1/2)$ in $(Z,X)$ order and openings $\alpha=\beta=\pi/3$, the formulas hold at every Alice orientation. In this case $U=\tfrac34\|p\|^2+\tfrac14\|q\|^2+\tfrac38$, with $p,q$ interchanged for $V$.
+:::
+
+::: {.proof #pf-anisotropic-chsh-rotation}
+Expand the correlation sums about Bob's midpoint angle $\theta+\beta/2$. Group the four scores by the row that carries the minus sign. Within each group the two scores are single harmonics. Dividing their amplitudes by $2$ and squaring gives opposite determinant terms. Their mean is at most $1$, so at most one score in each group can exceed $2$ in magnitude. The larger squares are $U$ and $V$. For each, an absolute cosine exceeding threshold gives an open arc of half-width $H(U)$ or $H(V)$. The sum and difference of the two candidate scores each reduce to twice a signed sum of two bounded correlations and have magnitude at most $4$. Thus strict violations cannot occur together and their arc lengths add. The full proof is checked by the Lean kernel.
+:::
+
+For orthogonal openings, the two transformed directions are the rows of $T$ rotated together. Their squared norms sum to $\|T\|_{\mathrm F}^2$, and the absolute determinant stays $|\det T|$. Thus $U=V=\|T\|_{\mathrm F}^2/2+|\det T|=(s_1+s_2)^2/2$ for singular values $s_1,s_2$. The two half-widths and the total violation fraction are independent of Alice's orientation.
+
+At the three angles $-\pi/6,0,\pi/3$ in the diagonal example, substitution gives $(U,V)=(19/16,19/16),(79/64,61/64),(13/16,13/16)$, respectively. These give two, one, and zero nonempty arcs. The example tensor comes from $\cos(\pi/12)|00\rangle+\sin(\pi/12)|11\rangle$. Both openings stay at $60^\circ$. Turning Alice's bisector from $Z$ to $X$ takes the number of violation arcs from two to zero. Liang et al. give the mutual exclusivity of the CHSH sign choices in Supplementary Materials §I.2, Eq. (23).[^liang-chsh-exclusive] Hall and Cheng's Theorem 1 optimizes the peak over the two orientations for unbiased observables with fixed strengths and openings.[^hall-cheng-fixed-openings]
+
+[^liang-chsh-exclusive]: Liang, Yeong-Cherng, Nicholas Harrigan, Stephen D. Bartlett, and Terry Rudolph. 2010. “Nonclassical Correlations from Randomly Chosen Local Measurements.” *Physical Review Letters* 104 (5), 050401. [10.1103/PhysRevLett.104.050401](https://doi.org/10.1103/PhysRevLett.104.050401). [Author's manuscript, Supplementary Materials §I.2](https://arxiv.org/html/0909.0990v3#S1.SS2).
+
+[^hall-cheng-fixed-openings]: Hall, Michael J. W., and Shuming Cheng. 2022. “Generalising the Horodecki Criterion to Nonprojective Qubit Observables.” *Journal of Physics A: Mathematical and Theoretical* 55 (4), 045301. [10.1088/1751-8121/ac44ee](https://doi.org/10.1088/1751-8121/ac44ee).
+
+In the diagonal example, keep turning Alice and ask about the whole half-turn. How often does Bob have exactly zero, one, or two nonempty violation arcs?
+
+::: {.theorem #thm-planar-chsh-arc-count title="Distribution of CHSH violation arc counts under uniform Alice rotation" lean="D5/S3/QuantumBounds/AnisotropicCHSHArcCount.arc_count_law"}
+Take $T=\operatorname{diag}(a,b)$ with $0\le b\le a\le1$. Fix the openings $\alpha,\beta$, and let Alice's first direction $\gamma$ be uniform on the circle modulo $\pi$. Let $N$ count Bob's nonempty strict violation arcs. With the squared half-amplitudes in [@thm-anisotropic-chsh-rotation], $N=\mathbf 1_{\{U>1\}}+\mathbf 1_{\{V>1\}}$. Set
+$$
+m=\frac{a^2+b^2}{2}+ab|\sin\alpha\sin\beta|,\qquad
+A=\cos\alpha,\qquad B=\sin\alpha\cos\beta,\qquad
+r=\frac{a^2-b^2}{2}\sqrt{A^2+B^2}.
+$$
+If $r=0$, then $N=2$ everywhere for $m>1$ and $N=0$ everywhere for $m\le1$. If $r>0$, let $h$ be the arccosine of $(1-m)/r$ clipped to $[-1,1]$, and put $\Delta=\arccos\bigl((A^2-B^2)/(A^2+B^2)\bigr)$. Write $u_+=\max(u,0)$ and define
+$$
+p=\frac{h}{\pi},\qquad
+j=\frac{(2h-\Delta)_++(2h-(2\pi-\Delta))_+}{2\pi}.
+$$
+Then $(\Pr(N=0),\Pr(N=1),\Pr(N=2))=(1-2p+j,\ 2p-2j,\ j)$. The distribution is independent of the chosen half-turn's starting angle.
+:::
+
+::: {.proof #pf-planar-chsh-arc-count}
+The doubled angle $x=2\gamma+\alpha$ has uniform length on the full circle. Expanding the squared half-amplitudes gives $m+\frac{a^2-b^2}{2}(A\cos x\pm B\sin x)$. At $r=0$ both expressions equal $m$. For $r>0$ the two superlevel sets have half-width $h$ for the length calculation, and their centers are separated by circular distance $\Delta$. Place the first interval at $(-h,h)$ and the second center at $\Delta$. Only the copies of the second interval centered at $\Delta$ and $\Delta-2\pi$ can overlap the first in positive length. Their two contributions give intersection proportion $j$. Each set covers proportion $p$, so exactly one covers proportion $2p-2j$, and the complement of their union covers $1-2p+j$. Equality at the threshold leaves the corresponding arc empty. In particular, when a harmonic reaches equality at its minimum, the removed point has zero length. The full proof is checked by the Lean kernel.
+:::
+
+For $T=\operatorname{diag}(1,1/2)$ and $\alpha=\beta=\pi/3$, we have $h=\pi/2$ and $\Delta=\arccos(1/7)$. Exactly one arc occurs with probability $\Delta/\pi$. Zero and two arcs each occur with probability $(\pi-\Delta)/(2\pi)$.
+
+Let $t=\arcsin(3/4)$ and keep the same tensor. With openings $(\pi/2,t)$ the two centers are antipodal. There is one nonempty arc at every Alice orientation outside the two threshold points. Swap the openings and the centers coincide. Half the orientations give no arc and half give two. In both cases the optimized CHSH value is $2\sqrt{m+r}$ and each arc is nonempty with probability $1/2$. The separation of the centers determines how often both arcs occur at the same Alice orientation.
+
 ::: {.remark #rem-bell-chsh-literature title="The General Classical Local-Hidden-Variable Bound, the General Tsirelson Theorem, and No-Signaling (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** To situate the frozen theorems of this chapter within the broader foundations literature, three classical results and physical boundaries should be kept distinct:
 

@@ -1,0 +1,270 @@
+# 固定深度上限下弱间距权重的尖锐曲率渐近
+
+纯锚定计算给出了间距权重为零时的最优曲率下界。间距总权重为正时，深度重合会产生奇异代价。纯锚定极小点可以位于具有非零斜率的上限端点、临界端点或内部。这三种情形中，锚定曲率与奇异项的平衡各有不同。[纯锚定下确界](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-fixed-cap-radial-threshold)
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-weak-gap title="间距权重趋零时的尖锐曲率修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapWeakGap.fixed_cap_weak_gap_asymptotic"}
+固定 $0<c<1$，将锚权归一为一。对充分接近零的每个 $\varepsilon>0$，给内、外间距项分配权重 $\varepsilon s(\varepsilon)$ 和 $\varepsilon(1-s(\varepsilon))$，其中 $s(\varepsilon)\in[0,1]$。令 $Q_c(\varepsilon)$ 为归一化成本 Hessian 在 $0<u<v\le1$ 和欧氏单位方向上的下确界。这里 $(u,v)$ 是变换后深度除以 $c$ 得到的坐标，归一化成本为 $c^3F(cu,cv)$。
+
+令 $\rho$ 为 $P(x)=40-76x+53x^2-24x^3$ 在 $(0.82224,0.82225)$ 中的根，设 $m_*=\min(1,\rho/c)$ 和 $x=cm_*$，并记
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5}.
+$$
+
+间距系数 $b$ 与锚定二次项系数 $A$ 为
+$$
+b=\frac{x^2-2x+4}{4m_*^2(2-x)(1-x)},
+\qquad
+A=\frac{30x^2-33x+36}{(1-x)m_*^7}.
+$$
+阶数 $n$ 与有效锚定系数 $a$ 满足
+$$
+(n,a)=
+\begin{cases}
+(1,P(c)/(2(1-c)^2)),& c<\rho,\\
+(2,A+c(76-106c+72c^2)/(4(1-c)^2)),& c=\rho,\\
+(2,A),& c>\rho .
+\end{cases}
+$$
+此时 $a,b>0$。令 $k=(3b/(na))^{1/(n+3)}$，则
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q_c(\varepsilon)-q_c(m_*)}{\varepsilon^{n/(n+3)}}
+=\left(1+\frac n3\right)ak^n.
+$$
+:::
+
+::: proof
+在曲率接近下确界的水平集上，锚定 Hessian 使较小深度远离零。锚定下界的等号条件迫使两深度都趋于 $m_*$，且单位方向两坐标之和趋零。记 $g=(v-u)/2$，内外间距 Hessian 分别乘以 $g^3$ 后趋于同一个系数 $b$。沿方向限制的分子光滑，分母为沿该直线变化的间距。由此得到的共同系数允许份额没有极限。
+
+当 $c<\rho$ 时，均值 $m=(u+v)/2$ 满足 $1-m\ge g$，向内斜率贡献 $ag$。当 $c=\rho$ 时，斜率消失，径向二次项在半间距项上再贡献 $q_c''(1)g^2/2$。当 $c>\rho$ 时，恢复样本可保持均值 $m_*$，只需付出半间距项。在临界值及其上方，清分母后的混合项一次系数在 $x=\rho$ 处消失，因此优化方向后仍保留该二次系数。
+
+令 $g=y\varepsilon^{1/(n+3)}$，比较化为在 $y>0$ 上求 $ay^n+b/y^3$ 的最小值。乘以正的三次幂将下界化为多项式不等式。试探样本取 $y=k$ 与反对角单位方向。其均值在 $c>\rho$ 时取 $m_*$，在 $c\le\rho$ 时取 $1-g$。完整证明由 Lean 内核检查。
+:::
+
+曲率超额在临界值以下为 $\varepsilon^{1/4}$ 阶，在临界值及其上方为 $\varepsilon^{2/5}$ 阶。对于每个固定的 $c\in(0,1)$，份额可以取区间两端。 [弱间距与小上限的联动曲率](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-joint-curvature-limit)
+
+## 上限随间距权重移动
+
+固定上限的公式分别处理临界值两侧。若上限到临界值的距离与最优半间距同阶，重复深度的自由最优点到边界的距离也进入极限系数。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-weak-gap title="移动上限穿过径向临界值时的曲率极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic"}
+令 $\rho$ 为 $P(\rho)=0$ 的唯一实根，它位于 $(0,1)$。取 $t=\varepsilon^{1/5}\downarrow0$，设 $w(t)=(1-\rho/c(t))/t\to w\in\mathbb R$。这推出 $c(t)\to\rho$。锚定权重为一，内外间距权重分别为 $t^5s(t)$ 和 $t^5(1-s(t))$，其中 $s(t)$ 最终落在 $[0,1]$。令 $Q(t)=Q_{c(t)}(t^5)$，并设
+$$
+A=\frac{30\rho^2-33\rho+36}{1-\rho},\qquad
+b=\frac{\rho^2-2\rho+4}{4(2-\rho)(1-\rho)},\qquad
+D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2}.
+$$
+写 $x_+=\max(0,x)$。在同一个移动上限处扣除纯锚定下确界，得到
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}(\min(1,\rho/c(t)))}{t^2}
+=\inf_{y>0}\left[Ay^2+\frac b{y^3}
++D\big((y-w)_+^2-(-w)_+^2\big)\right].
+$$
+:::
+
+::: proof
+以 $ty$ 为半间距、$1-tr$ 为平均深度，可行性给出 $r\ge y$。自由纯锚定最优平均深度对应 $r=w(t)$，所以径向比较取到 $r=\max(y,w(t))$，而其纯锚定基线取到 $r=\max(0,w(t))$。对趋近下确界的样本，锚定海森矩阵在消去方向混合项后给出二次半间距下界。两种间距海森项乘以半间距的三次方后联合趋于 $b$，因此份额本身可以不收敛。正部平方的统一估计控制所有可行的 $y$。试探点取上述平均深度和反对角单位方向，给出相同的极限。完整证明由 Lean 内核核验。
+:::
+
+当 $w=0$ 时，系数由 $(A+D)y^2+b/y^3$ 的最小值给出。若 $w\ge (3b/(2A))^{1/5}$，$Ay^2+b/y^3$ 的最优点已满足 $y\le w$，因此径向项在最优点为零。定理适用于有限 $w$，也包含份额取零或一的情形。
+
+## 上限给最优半间距留下足够空间
+
+有限偏移公式中，一旦径向最优点为最优半间距留下足够空间，系数就取内部情形的值。有些振荡或发散的偏移也给出相同系数。
+
+::: {.theorem #thm-app-m-nyman-saturated-moving-cap-weak-gap title="逼近径向临界值时的内部曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedMovingCapWeakGap.saturated_moving_cap_weak_gap_asymptotic"}
+令 $t=\varepsilon^{1/5}\downarrow0$，且 $c(t)\to\rho$。锚定权重为一，两个间距权重为 $t^5s(t)$ 和 $t^5(1-s(t))$，其中 $s(t)$ 最终位于 $[0,1]$。令 $Q(t)=Q_{c(t)}(t^5)$、$k=(3b/(2A))^{1/5}$ 及 $W(t)=(1-\rho/c(t))/t$，其中 $A,b$ 取自有限偏移公式。若对每个 $r<k$，最终都有 $W(t)>r$，则最终 $c(t)>\rho$，并且
+$$
+\lim_{t\downarrow0}\frac{Q(t)-q_{c(t)}(\rho/c(t))}{t^2}
+=\min_{y>0}\left(Ay^2+\frac b{y^3}\right)=\frac53 Ak^2.
+$$
+:::
+
+::: proof
+对趋近下确界的样本，锚定项有半间距的二次下界，对角径向超额非负。两个间距项缩放后给出相同的极点系数 $b$。恢复样本取半间距 $tk$、平均深度 $1-t\max(k,W(t))$ 和反对角单位方向。径向位移除以 $t$ 后为 $(k-W(t))_+$，趋于零。其余两项给出内部最小值。完整证明由 Lean 内核核验。
+:::
+
+偏移条件允许 $W(t)$ 从下方逼近 $k$，也涵盖零点附近的 $c(t)=\rho/(1-\sqrt{t})$，此时 $W(t)=1/\sqrt{t}$ 发散。若偏移收敛到小于 $k$ 的值，有限偏移公式中仍保留径向项。
+
+
+## 从临界值下方较慢逼近
+
+若上限从临界值下方逼近，且偏移远大于 $\varepsilon^{1/5}$，边界处的径向斜率主导锚定曲率超额。
+
+::: {.theorem #thm-app-m-nyman-subcritical-joint-weak-gap title="从临界值下方逼近时的联合曲率极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic"}
+令 $\varepsilon\downarrow0$。设 $c(\varepsilon)\to\rho$，且最终 $c(\varepsilon)<\rho$。以 $\delta=\rho/c(\varepsilon)-1$ 记正的径向偏移，并假定 $\varepsilon/\delta^5\to0$。锚定权重为一，内外间距权重为 $\varepsilon s(\varepsilon)$ 和 $\varepsilon(1-s(\varepsilon))$，其中 $s(\varepsilon)$ 最终落在 $[0,1]$。令 $Q(\varepsilon)$ 为该上限和权重下的归一化曲率下确界。取上一节的 $b,D$，则
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q(\varepsilon)-q_{c(\varepsilon)}(1)}
+     {\delta^{3/4}\varepsilon^{1/4}}
+=\frac{8D}{3}\left(\frac{3b}{2D}\right)^{1/4}.
+$$
+:::
+
+::: proof
+对逼近下确界的样本，平均深度 $m$ 趋于一。用中值定理把径向割线斜率写成介于 $m$ 与一之间的某个 $x$ 处导数的相反数，并因式分解径向多项式。径向损失含因子 $\delta+1-x\ge\delta$。以 $\ell=(\varepsilon/\delta)^{1/4}$ 为半间距尺度，试探点取半间距 $\ell y$、平均深度 $1-\ell y$ 和反对角单位方向。此时 $(1-x)/\delta\to0$，所以径向下界可达。两种间距项有同一极限系数 $b$，而试探点上锚定项中余下的二次半间距贡献趋零。最后在 $y>0$ 上最小化 $2Dy+b/y^3$。完整证明由 Lean 内核核验。
+:::
+
+在这一尺度上，径向斜率还决定了近极小样本距离边界有多远。
+
+::: {.theorem #thm-app-m-nyman-subcritical-localization title="径向阈值下方的 Hessian 样本定位" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalSampleLocalization.subcritical_near_minimizers_localize"}
+沿用 [@thm-app-m-nyman-subcritical-joint-weak-gap] 的上限路径、权重及 $\varepsilon/\delta^5\to0$ 条件。令 $\ell=(\varepsilon/\delta)^{1/4}$，$k_-=(3b/(2D))^{1/4}$。对任意最终可行的样本路径，其深度为 $0<u<v\le1$，方向为欧氏单位向量，记该样本的归一化方向 Hessian 为 $H$。若 $(H-Q)/(\delta\ell)\to0$，则
+$$
+\frac{v-u}{2\ell}\longrightarrow k_-,
+\qquad
+\frac{1-(u+v)/2}{\ell}\longrightarrow k_-.
+$$
+:::
+
+::: proof
+径向割线下界保留了整个均值退量。令 $y=(v-u)/(2\ell)$、$r=(1-(u+v)/2)/\ell$，则 $r\ge y>0$。缩放样本能量的极限下界由标量剖面 $2Dy+b/y^3$ 和非负余量 $2D(r-y)$ 给出。值极限与近极小条件使标量剖面趋于其最小值，同时迫使 $r-y\to0$。完整证明由 Lean 内核检查。
+:::
+
+因而上端深度满足 $1-v=o(\ell)$，下端深度满足 $(1-u)/\ell\to2k_-$。当 $\delta$ 与 $\varepsilon^{1/5}$ 同阶且归一化偏移收敛时，应使用上节的有限偏移公式。对固定的 $c<\rho$，第一节给出依赖于 $c$ 的系数。
+
+## 逼近临界值时的统一相对公式
+
+上限逼近临界值时，归一化偏移可以在三种情形之间往返。将当前偏移代入扣除基线后的标量轮廓，就能得到适用于整条路径的相对渐近式。
+
+::: {.theorem #thm-app-m-nyman-all-path-weak-gap title="径向临界值处的弱间距相对曲率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap.all_path_weak_gap_relative_asymptotic"}
+令 $t=\varepsilon^{1/5}\downarrow0$，且 $c(t)\to\rho$。锚定权重为一，两个间距权重分别为 $t^5s(t)$ 和 $t^5(1-s(t))$，其中 $s(t)$ 最终位于 $[0,1]$。令 $Q(t)=Q_{c(t)}(t^5)$、$W(t)=(1-\rho/c(t))/t$。用 $P_{\mathrm{gap}}(w)$ 表示 [@thm-app-m-nyman-moving-cap-weak-gap] 右侧在 $w$ 处的正标量下确界。则
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}\bigl(\min(1,\rho/c(t))\bigr)}
+     {t^2P_{\mathrm{gap}}(W(t))}=1.
+$$
+:::
+
+::: proof
+标量下确界在每个有限偏移处连续。偏移达到最优缩放半间距后，它就等于内部情形的值。若 $w=-z^4$ 且 $z>0$，代换 $y=x/z$ 得到主项 $z^3\min_{x>0}(2Dx+b/x^3)$。把极小点 $x$ 代回可将超额控制在 $(A+D)x^2/z^2$ 以内。对任意趋于零的时间序列，取一条偏移在扩展实数中收敛的子列。保留这些时刻的上限，并把其余时刻的上限补成属于同一情形的路径。有限偏移、内部和临界值下方的公式在三种情形中给出同一个相对极限。完整证明由 Lean 内核核验。
+:::
+
+例如，对 $n=0,1,\ldots$，在 $t=1/(2n+1)$ 处令 $W(t)=-1/\sqrt{t}$，在其他正时刻令 $W(t)=1/\sqrt{t}$。上限 $c(t)=\rho/(1-tW(t))$ 趋于 $\rho$。沿 $1/(2n+1)$ 与 $1/(2n+2)$ 的偏移分别趋于负无穷和正无穷，而相对公式适用于整条路径。
+
+上限必须逼近 $\rho$。由固定上限公式，若取常值 $c>\rho$，同一比值的极限为 $(c/\rho)^5$。份额条件保证两个间距权重都非负。例如，在 $c=\rho$ 时取 $s(t)=-2/t^5$，内侧权重为 $-2$。固定 $v=1/2$，令 $u\downarrow0$，则沿 $(1,0)$ 的方向 Hessian 无下界。
+
+## 最优缩放半间距
+
+令 $A,b,D$ 为 [@thm-app-m-nyman-moving-cap-weak-gap] 中的正临界系数。下面的定理适用于任意三个正系数。
+
+::: {.theorem #thm-app-m-nyman-optimal-profile-half-gap title="最优半间距及其锐利偏移界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/ProfileHalfGap.centered_profile_optimizer"}
+设 $k=(3b/(2A))^{1/5}$。对每个实偏移 $w$，轮廓
+$$
+F_w(y)=Ay^2+b/y^3+D\big((y-w)_+^2-(-w)_+^2\big),\qquad y>0,
+$$
+在唯一的点 $z(w)\in(0,k]$ 取得下确界，且
+$$
+2z(w)^4\big(Az(w)+D(z(w)-w)_+\big)=3b.
+$$
+对每个 $y>0$ 均有 $F_w(y)-F_w(z(w))\ge A(y-z(w))^2$。当 $y\le k$ 时，系数可提高至 $5A$。当 $w\ge k$ 时，$z(w)=k$。当 $w<k$ 时，$\max(0,w)<z(w)<k$。对每一对 $w_1\le w_2$，
+$$
+0\le z(w_2)-z(w_1)\le \frac{D}{5A+D}(w_2-w_1).
+$$
+$D/(5A+D)$ 是整个实偏移轴上的最小 Lipschitz 常数。
+:::
+
+::: proof
+驻点表达式随正半间距连续严格递增，在零与 $k$ 处的取值夹住 $3b$。逆立方项与平方正部项扣去切线后，得到全域二次下界。在 $(0,k]$ 内，逆立方项对二次系数再贡献 $4A$。驻点式中的极点项 $3b/z^4$ 的下降量至少是两根距离的 $8A$ 倍。比较两根得到偏移界。在活跃段将 $w$ 表成 $z$ 的函数，并使割线从左侧趋近 $z=k$，得到常数的锐利性。完整证明由 Lean 内核核验。
+:::
+
+标量试探点的轮廓值若超出最小值至多 $E$，则 $|y-z(w)|\le\sqrt{E/A}$。对方向 Hessian 样本使用此估计，需要在相同归一化下用标量轮廓给出带可控误差的下界。切线支撑不等式见 Boyd 与 Vandenberghe。 [Convex Optimization, §3.1.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=83)
+
+## 近极小 Hessian 样本的深度定位
+
+标量最优点还决定实际近极小方向样本的深度。沿用 [@thm-app-m-nyman-moving-cap-weak-gap] 的权重与有限偏移条件 $W(t)\to w\in\mathbb R$。
+
+::: {.theorem #thm-app-m-nyman-finite-offset-localization title="有限偏移下 Hessian 样本的定位" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteOffsetLocalization.finite_offset_near_minimizers_localize"}
+记 $H(t,p)$ 为归一化方向 Hessian，$Q(t)$ 为它在可行样本上的下确界。取任意最终可行的样本路径 $p(t)$，其深度满足 $0<u(t)<v(t)\le1$，方向为单位向量。若
+$$
+\frac{H(t,p(t))-Q(t)}{t^2}\longrightarrow 0,
+$$
+则
+$$
+\frac{v(t)-u(t)}{2t}\longrightarrow z(w),
+\qquad
+\frac{1-(u(t)+v(t))/2}{t}\longrightarrow \max(w,z(w)),
+$$
+其中 $z(w)>0$ 是 [@thm-app-m-nyman-optimal-profile-half-gap] 中的唯一极小点。
+:::
+
+::: proof
+有限偏移的值渐近确定缩放样本值的极限，纯锚项下界先迫使两个深度都趋于一。记 $y=(v-u)/(2t)$、$r=(1-(u+v)/2)/t$，可行性给出 $r\ge y>0$。局部下界包含正二次项、逆立方项和正的径向平方项。样本值有界使 $y,r$ 有界并让 $y$ 远离零，因此可以用极限替换各系数。标量二次差值控制 $y-z(w)$。当 $r\ge y$ 时，径向超额 $(r-w)^2-(y-w)_+^2$ 控制 $(r-\max(w,y))^2$，从而给出均值退量的极限。完整证明由 Lean 内核检查。
+:::
+
+偏移低于切换值 $k$ 时，缩放半间距和均值退量具有相同的极限。$w=k$ 时二者都趋于 $k$。$w>k$ 时半间距趋于 $k$，均值退量趋于 $w$。这是有限偏移下的近极小点收敛。相关的一般结论见 Rockafellar 与 Wets。 [Variational Analysis，第 7.33 定理](https://sites.math.washington.edu/~rtr/papers/rtr169-VarAnalysis-RockWets.pdf#page=274)
+
+进入饱和区间后，以自由径向深度 $\rho/c(t)$ 为中心，就可以容纳归一化偏移发散的路径。
+
+::: {.theorem #thm-app-m-nyman-saturated-localization title="饱和区间内 Hessian 样本的定位" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedSampleLocalization.saturated_near_minimizers_localize"}
+沿用 [@thm-app-m-nyman-saturated-moving-cap-weak-gap] 的权重和上限条件。取任意最终可行的方向样本路径 $p(t)$，其深度为 $0<u(t)<v(t)\le1$。若 $(H(t,p(t))-Q(t))/t^2\to0$，则
+$$
+\frac{v(t)-u(t)}{2t}\longrightarrow k,\qquad
+\frac{\rho/c(t)-(u(t)+v(t))/2}{t}\longrightarrow 0.
+$$
+:::
+
+::: proof
+饱和值公式给出缩放样本能量的极限 $Ak^2+b/k^3$。局部下界中的正二次项与逆立方项把缩放半间距限制在远离零的有界区间，径向平方项控制相对自由中心的误差。以极限替换系数后，标量最优值差和径向平方分别迫使两个坐标收敛。完整证明由 Lean 内核检查。
+:::
+
+该结论涵盖 $W(t)\to+\infty$，也涵盖 $W(t)$ 从下方趋于 $k$。当 $W(t)\to-\infty$ 时，阈值下方的定理 [@thm-app-m-nyman-subcritical-localization] 给出尺度 $\ell=(t^5/\delta)^{1/4}$ 上的定位，其中 $\delta=-tW(t)$。两条定理分别在各自区间的尺度上给出定位。
+
+## 任意上限路径下的深度定位
+
+沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
+
+::: {.theorem #thm-app-m-nyman-all-path-localization title="任意上限路径下的 Hessian 样本深度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathSampleLocalization.all_path_near_minimizers_localize"}
+设 $t\downarrow0$ 且 $c(t)\to\rho$。取任意最终可行的样本路径，其深度满足 $0<u<v\le1$，方向为欧氏单位向量。令 $H(t)$ 为该样本的归一化方向 Hessian，$Q(t)$ 为同一上限下的下确界。若 $(H(t)-Q(t))/(t^2P_{\mathrm{gap}}(W(t)))\to0$，则
+$$
+\frac{v-u}{2t z(W(t))}\longrightarrow1,
+\qquad
+\frac{1-(u+v)/2-t\max(W(t),z(W(t)))}{t z(W(t))}
+\longrightarrow0.
+$$
+:::
+
+::: proof
+取一条偏移在扩充实数中收敛的子列。在所选时刻之外，用同一区间的上限和可行的近极小样本延拓路径。有限偏移处的标量最优点为正且连续。偏移趋正无穷时，最优点最终为常数。当 $w<0$ 时，驻点方程给出 $(-w)z(w)^4=3b/(2D)-(A+D)z(w)^5/D$。因而当 $w\to-\infty$ 时，$(-w)^{1/4}z(w)\to(3b/(2D))^{1/4}$。所以 $t z(W(t))$ 在阈值下方等价于该区间的尺度乘以最优点系数。三个区间的定位定理都给出相同的相对极限。完整证明由 Lean 内核核验。
+:::
+
+这些极限适用于相对值定理中的振荡上限，也适用于反复回到某个有限偏移的路径。用上限与 Hessian 超额显式控制样本误差的统一界仍待证明。
+
+## 标量试探点的相对误差
+
+::: {.theorem #thm-app-m-nyman-relative-profile-stability title="标量半间距的尖锐相对稳定性" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RelativeProfileStability.sharp_relative_profile_stability"}
+沿用 [@thm-app-m-nyman-optimal-profile-half-gap] 中的剖面 $F_w$ 和正最优点 $z(w)$，其中 $A,b,D>0$。令 $P(w)=F_w(z(w))>0$、$r=y/z(w)$、$e=(F_w(y)-P(w))/P(w)$。对任意实数 $w$ 和 $y>0$，
+$$
+e \ge \frac{r^{-3}+3r-4}{4},
+\qquad
+(r-1)^2\le\frac{16}{9}e(1+e).
+$$
+对任意固定的 $r>0$，取 $y=r z(w)$。当 $w\to-\infty$ 时，相对超额趋于 $(r^{-3}+3r-4)/4$。取任意固定的 $r\ne1$ 即得系数 $1/4$ 的尖锐性。
+:::
+
+::: proof
+在最优点减去逆立方项的切线，余项为 $(b/z^3)(r^{-3}+3r-4)$。其余切线余项非负。最优点的中心化径向项至多为 $2Dz(z-w)_+$，结合驻点方程得到 $P(w)\le4b/z^3$。恒等式 $r^{-3}+3r-4=(r-1)^2(3/r+2/r^2+1/r^3)$ 给出 $3(r-1)^2\le4re$。再用 $3r-4\le4e$ 得到平方误差界。当 $w<0$ 时，精确分子与分母除以 $b/z^3$ 后的修正项均与 $z^5$ 成正比，因此趋于零。完整证明由 Lean 内核核验。
+:::
+
+取 $A=b=D=1$，$r=1/2$ 与 $r=2$ 分别给出 $e\ge11/8$ 与 $e\ge17/32$。两条不等式在 $w\to-\infty$ 时都趋于等号。条件 $b>0$ 保证相对归一化所用的最小值为正。当 $b=0$ 且 $w=0$ 时，下确界为零且无法取得。条件 $D>0$ 使最优半间距在尖锐性极限中趋于零。当 $D=0$ 时，剖面与 $w$ 无关，$r=2$ 时的相对超额恒为 $29/20$。若要在有限尺度下控制 Hessian 样本误差，还需在相应归一化下估计实际 Hessian 与标量剖面之间的误差。
+
+## 径向项的有限尺度误差
+
+::: {.theorem #thm-app-m-nyman-finite-scale-radial title="中心化径向曲率的相对比较" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleRadialComparison.finite_scale_radial_comparison"}
+令 $\rho\in(0,1)$ 满足 $40-76\rho+53\rho^2-24\rho^3=0$。对 $0<c<1$ 和 $0<m\le1$，记 $d=\rho/c$、$z=\min(1,d)$。设
+$$
+f_c(m)=\frac{8-7cm+6c^2m^2}{2(1-cm)m^5},
+\qquad R=(m-d)^2-(z-d)^2,
+\qquad D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2},
+$$
+则存在常数 $C\ge0$ 和 $\eta>0$，使得只要 $|c-\rho|+1-m<\eta$，就有
+$$
+R\ge0,\qquad |f_c(m)-f_c(z)-DR|\le C(|c-\rho|+1-m)R.
+$$
+:::
+
+::: proof
+$f_c(x)$ 与 $(x-d)^2$ 的导数含有共同因子 $x-d$。当 $m$ 与 $z$ 不同时，这个因子在两者之间的开区间内非零。柯西中值定理在同一个中间点比较两项的差值。所得系数在 $(c,x)=(\rho,1)$ 附近光滑，并在该点取值 $D$。中间深度与一的距离至多为 $\max(1-m,1-z)$，且 $1-z\le |c-\rho|/c$。局部 Lipschitz 界给出所述误差。当 $m=z$ 时，两项差值均为零。完整证明由 Lean 内核核验。
+:::
+
+代入 $m=1-tr$、$d=1-tw$，参照差值除以 $t^2$ 后为 $(r-w)^2-(-w)_+^2$。即使两个平方项近乎相消，误差仍由这一差值控制。取 $c=\rho/(1+s)$、$t=s^2$、$m=1-s^2$，偏移量为 $w=-1/s$，且 $R=s^3(2+s)$。这项比较控制径向误差。要得到有限尺度的样本定位，还需控制间距和方向系数，并给出实际 Hessian 下确界的相应误差界。

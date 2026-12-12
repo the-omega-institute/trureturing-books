@@ -908,3 +908,79 @@ Their absolute magnitudes are $O(D^3q^2)=O(q^{32})$. Clearing common factors can
 The body inverse Gauss map and the short induced-geodesic boundary-value maps are analytic in a common regular neighborhood. Lengths vary by $O(\delta)$, and initial and final geodesic velocities in a unit parameter interval vary by $O(\delta)$. Dividing by the original positive leg lengths, whose minimum has order $\epsilon^3$, gives the stated normalized tangent and right-angle error. In a radial tangent frame the spherical connection coefficients along these curves are $O(\epsilon)$. The curves and their derivatives vary by $O(\delta)$, so their transport equation coefficients vary by $O(\epsilon\delta)$ and the loop transport matrices have the same variation bound. The common endpoint direction changes by $O(\delta/\epsilon)$, and changing the roll axis by that amount changes the conjugation of a loop matrix of the form $I+O(\epsilon^2)$ by $O(\epsilon\delta)$. Thus the original exact relative roll still gives the asserted approximate equivalence at the new endpoint direction. In particular choosing $\delta=O(\epsilon^N)$ for any $N>3$ retains exact normal clocks while the remaining physical and transport errors decrease at the corresponding arbitrarily high algebraic orders.
 
 At $\epsilon=0.04$ the rational construction has also been replayed using exact rational arithmetic for the frame, every triple overlap and the pair quadric. With approximation denominators $q=2^{28},2^{32},2^{36}$ the maximum waypoint errors were approximately $3.44\cdot10^{-9},2.98\cdot10^{-10},2.28\cdot10^{-11}$. The corresponding numerical physical length differences were $6.24\cdot10^{-10},2.11\cdot10^{-11},5.44\cdot10^{-12}$ and the rolled transport differences were $9.37\cdot10^{-11},2.56\cdot10^{-12},3.93\cdot10^{-13}$. All exact normal product checks passed. The length, physical angle and transport errors were calculated by induced-geodesic shooting.
+
+## Rational prefix marks on the actual matched paths {#ou-actual-rational-prefix-realization}
+
+`ARGUED` Use the [terminal-matched induced-geodesic family](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) off the waist. The two paths have one and two right joins. They share the endpoint, physical length $L$, signed transport and total reset clock. Mark both paths at the same fraction $s=1/6$ of the physical length. There are arbitrarily short matched paths on which both prefix normals are rational, with either the same or different prescribed exact Hopf classes. The base can move on a fixed regular latitude. At a fixed rational base one can instead prescribe the full three-leg prefix normal jointly with the two-leg scalar overlap.
+
+In the limiting chord frame set $C=1-A$ and $D=\sqrt{A^2+C^2}$. The meridional direction $U$ satisfies $U\cdot h=0$ and $U\cdot k=\eta$. Vary $A$ and $\eta$ near $2/3$ and $1/\sqrt2$. Keep the sign of $U\cdot n$ that gives a positive middle leg. The limit first directions for the three-leg and two-leg paths are
+
+$$
+e=\frac{Ah+Ck}{D},\qquad E=\frac{Ch+Ak}{D}.
+$$
+
+The matched construction extends smoothly in these parameters since its implicit matching Jacobian stays nonsingular. Its initial two outer fractions stay above $s$. A rotation of the mounting about $U$ rotates the nonzero angular projection of the actual first direction $T$ of the three-leg path. Its limiting meridional component is $C\eta/D$, with nonzero derivative in $\eta$. The two mount parameters therefore give local coordinates on $T$. At fixed base, the marked point of that path is $\exp_p(sLT)$. Thus its normal $N_3$ gives local coordinates on $(L,T)$ at positive length.
+
+Let $\mu=U\cdot T$ and let $R_j=(1+N_0\cdot N_j)/2$ be the scalar prefix reading for path $j$, where $N_0$ is the initial normal. The normal metric is $K_tI+(2-K_t)U\otimes U$. Holding $L,T$ fixed gives
+
+$$
+R_2=1-\frac{s^2L^2}{4}\left[K_t+(2-K_t)\left(\frac{A}{C}\right)^2\mu^2\right]+O(L^3).
+$$
+
+The $A$ derivative of the displayed quadratic coefficient is nonzero since $d(A/C)^2/dA=2A/C^3$. The smooth remainder has the same order after differentiation. The map from the matched parameters to $(N_3,R_2)$ is therefore locally invertible. Choose $N_3$ rational in any prescribed [exact Hopf class](appendix-a-rational-observer-frames.md#ou-hopf-exact-eighty-four-classes), and independently choose $R_2$ rational in its open scalar interval. Every exact class is dense, and rational scalars integral at seven in any specified residue are dense. With rational $N_0$, the other scalar $R_3$ is automatically rational. It can have a different residue from $R_2$ modulo seven. This prescription is valid at the fixed base.
+
+To prescribe both full normals, fix the base latitude $\lambda_0$ and allow its angular position to move. Write $N_j=(\sin\lambda_j,\cos\lambda_j\,\omega_j)$ and put $b=1/\sqrt2$, $\rho_0=b\cos\lambda_0-1/2$ and $\delta=\|\omega_2-\omega_3\|$. The leading changes are
+
+$$
+\lambda_2-\lambda_0=\frac{sLA\eta}{bD}+O(L^2),\qquad
+\lambda_3-\lambda_0=\frac{sLC\eta}{bD}+O(L^2),\qquad
+\delta=\frac{sL(A-C)\sqrt{2-\eta^2}}{\rho_0D}+O(L^2).
+$$
+
+The chord formula uses the angular part of $E-e=(A-C)(k-h)/D$. Set $I=(\lambda_2-\lambda_0)+(\lambda_3-\lambda_0)$ and take the invariant outputs $(\frac{\lambda_2-\lambda_0}{\lambda_3-\lambda_0},I,\delta/I)$. They extend smoothly to the collapse. Their limiting values are $A/C$, $0$ and $b(A-C)\sqrt{2-\eta^2}/(\rho_0\eta)$. The determinant in $(A,L,\eta)$ at the collapse is
+
+$$
+-\frac{2s(A-C)}{\rho_0 C^2D\eta\sqrt{2-\eta^2}},
+$$
+
+which is nonzero. The two latitudes and angular separation can therefore be independently prescribed on an open set for small positive $L$. The common angular $SO(3)$ action supplies the other three local coordinates of a distinct nonantipodal ordered pair of angular unit vectors. The two prefix normals thus range over a product neighborhood on the sphere. Choose two rational normals in the desired exact classes and use the inverse chart to obtain the matched paths. The shared initial normal depends on these marks in this version. A pair with equal marks in the 84-class record gives the same prefix label despite the different join counts.
+
+### A native gate between the marked normals
+
+Take $h=(1+i+j+k)/2$ and $g(q)=h(qi^{-1})h^{-1}i$. This is the ordered native pair of trigrams with imaginary signs $(+,+,+)$ and $(+,-,-)$. Its fixed plane is $F=\{(x+y(i+j+k))i:x,y\in\mathbb R\}$. The rational normal $q_0=(-4-11i+4j-4k)/13$ lies in $F$. Fix the base latitude by $\sin\lambda_0=-4/13$ and allow its angular position to move. Then arbitrarily short terminal-matched paths at this latitude can have rational marks $N_2=g(N_3)$.
+
+To construct them, put $W=F^\perp$, let $U_N$ be the unit meridional tangent at $q_0$, and choose $A=2/3,\eta=1/4$. The squared norm of the projection of $U_N$ to $W$ is $338/459$. Indeed the scalar axis has squared projection $1/3$ to $F$, and its tangent projection to the normal sphere divides the remaining squared norm by $1-16/169$. Write $\alpha=1/b$ and $\beta=\cos\lambda_0/\rho_0>\alpha$. The desired leading difference of the marked normals has meridional component $m=s\alpha(A-C)\eta/D$ and angular magnitude $z=s\beta(A-C)\sqrt{2-\eta^2}/D$. The ratio $m^2/(m^2+z^2)$ is less than $1/31$. Thus a vector in $W$ can have length $\sqrt{m^2+z^2}$ and meridional component $m$. Solve $(g-I)v$ equal to this vector using the invertible restriction of $g-I$ to $W$. Add a tangent vector on the fixed line $F\cap q_0^\perp$ to make $U_N\cdot v=s\alpha C\eta/D$. This line has a nonzero meridional projection. Now $(v,gv)$ has the prescribed first-order latitude increments and angular separation.
+
+Choose rational $N_3$ in the desired exact class within $O(\epsilon^2)$ of the normalization of $q_0+\epsilon v$, and set $N_2=g(N_3)$. The divided shape invariants from the preceding proof tend to their collapse values and have positive latitude sum. The inverse chart supplies exact matched paths with these marks and $L/\epsilon\to1$. Here the real common angular rotation contributes to the realized base orientation. The gate maps the split-denominator carrier to itself, since conjugation by $h$ cycles the imaginary axes and the axial factors preserve that carrier.
+
+Exactly 24 basic gates can occur between such split-denominator marks. When the two sign triples differ in an odd number of positions, their dyadic cyclic exponents are different. The output exponent is the input exponent plus the left exponent minus the right, making the output nonintegral at two for these inputs. Equal triples form a conjugation and preserve the scalar coordinate, whereas the two marked latitudes differ. The remaining 24 pairs differ in two signs. The proper signed permutations of the angular coordinate axes act freely and transitively on these pairs and preserve the body metric and latitude. Applying each permutation to the constructed configuration realizes its gate. At any fixed base on the nondegenerate chart, the finite Hurwitz action can only relate two arbitrarily close marks if it fixes that base. Such an action preserves the initial-normal overlap, whose two values already differ at quadratic order.
+
+### Keeping a gate tag in the RH prefix experiment
+
+Choose $N_3$ with a nonzero dyadic label, zero ternary label and coordinate mod-seven frame. The gate cycles the nonzero dyadic labels and preserves the latter two entries. Rotate this one matched configuration by each of the 24 proper signed permutations. All configurations have the same physical length and scalar prefix overlaps. Each of the six ordered pairs of distinct dyadic labels occurs four times. A uniform admissible gate gives equal marginal label distributions when the gate is erased. Choose the reference dyadic label with zero on the $i$-axis. The unique coordinate where the two trigrams agree then gives the zero axis of the three-leg label. Keeping this three-valued tag identifies the route from one exact prefix. A binary tag has optimal equal-prior success $5/6$. In one tag bin let $d$ be its source counts minus target counts at the three labels. The other bin has difference $-d$, so the total variation is $\sum|d|/24$. At most eight gates cross a proper cut in one direction. Therefore $\sum|d|\le16$, attained by putting the eight gates of one source label in the first bin.
+
+Use the [one-letter zero law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) with the imported critical-line input. Conditioning the six-prime signs on admissibility accepts with probability $3/8+O(1/\log T)$. The conditional ordered-pair probabilities are $1/6+O(1/\log T)$. This gives equal-prior success $1/2+O(1/\log T)$ with the gate erased, $5/6+O(1/\log T)$ with an optimal binary tag, and one with the three-valued tag. Under independent shrinking Fejér offsets each of the six signs is balanced in the four gates for a fixed ordered pair. Thus all single-prime Fourier coefficients vanish and the [six-prime Landau window](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-narrow-arc-parity) sharpens the pair-probability error to $O(T^{-3/4}\log^7(3T))$. An optimal tag may be chosen constant on each ordered pair, for each fixed decision rule, so the sharpened error also applies to the optimal binary success.
+
+## Minimum fidelity rank on the exact rational heap refinements {#ou-hopf-minimum-rational-fidelity-rank}
+
+`ARGUED` Keep the mod-seven frame and the dyadic and ternary labels. A heap equivalence on a group comes from a normal subgroup, since specializing the middle entry of $[x,y,z]=xy^{-1}z$ yields multiplication. The largest normal subgroup contained in the frame stabilizer modulo seven is the center $\{\pm1\}$. Indeed, the action on the seven frames is faithful up to sign. The coordinate frame together with the two frames conjugated by $s=1+3i+6j+5k$ and $s^2$ has stabilizer $\{\pm1\}$. The latter frames have unique axes with a zero coordinate, along $(0,5,2)$ and $(5,2,0)$, respectively. Any signed coordinate permutation preserving both must be diagonal, and the two equal-sign constraints on these axes force the identity rotation.
+
+Thus the split-denominator refinement is $X=(C_2^2\times C_3)\times P$, with $P=\mathrm{PSL}_2(\mathbb F_7)$ of order $168$. The corresponding refinement on spinors integral at three and seven is $Y=(A_4\times C_3)\times P$. The $A_4=C_2^2\rtimes C_3$ factor extends the dyadic bits by the cyclic action of a half-unit. The dyadic exponent is the unique power of the half-unit that makes the spinor integral at two after division. It acts by cyclic permutation of the dyadic bits. Multiplication by this half-unit supplies the three dyadic exponents, while the split-denominator witnesses can still freely specify the bits, the ternary label and the frame rotation. On these fixed groups, the minimum rational Gram ranks for Law II are $21$ and $30$, respectively.
+
+The conjugacy classes of $P$ have orders $1,2,3,4,7,7$ and sizes $1,21,56,42,24,24$. The sum $F$ of its two conjugate degree-three characters takes values $(6,-2,0,2,-1,-1)$ on these classes. The individual degree-three rows have field $\mathbb Q(\sqrt{-7})$. The other character degrees are $1,6,7,8$. The finite replay verifies the six central convolution projections and their ranks $1,9,9,36,49,64$ from quaternion multiplication.
+
+Write $B(t)=2$ at the identity of $C_3$ and $-1$ elsewhere. For $X$ with coordinates $(u,v,t,g)$, put
+
+$$
+\phi_X(u,v,t,g)=\frac{8+(-1)^u F(g)+(-1)^v B(t)}{16}.
+$$
+
+For $Y$ let $D$ be the degree-three tetrahedral rotation character, with values $3,-1,0$ at the identity, involutions and three-cycles, respectively. Use
+
+$$
+\phi_Y(a,t,g)=\frac{4+D(a)+B(t)+F(g)}{15}.
+$$
+
+Each fidelity $\kappa(x,y)=\phi(x^{-1}y)$ is a nonnegative central combination of characters with positive weights on its support. It preserves simultaneous left and right translations and gives a positive semidefinite Gram matrix. The maxima occur only at the identity, and the displayed constants make the attained minimum zero. The support ranks are $1+18+2$ and $1+9+2+18$.
+
+For the lower bound, any allowed Gram matrix acts by scalars on the irreducible character blocks. The constant block contributes one because the fidelity is normalized and nonnegative. An active nontrivial $P$ block costs at least $36$ ranks when its degree is at least six. The paired degree-three rows cost at least $18$. Twisting them by a nontrivial external $C_3$ character costs at least $36$ because $\mathbb Q(\sqrt{-7})$ and $\mathbb Q(\sqrt{-3})$ are distinct quadratic fields, giving a Galois orbit of size four. The external $C_3$ must be seen by some active block, since otherwise distinct records would have fidelity one. Below rank $36$ it therefore costs at least two extra ranks. This proves $21$ on $X$. On $Y$ the normal Klein four subgroup of $A_4$ also must be seen. The one-dimensional characters erase it. The degree-three $A_4$ block costs at least nine ranks, and tensoring it with a nontrivial $P$ block costs at least $81$. If it carries the external $C_3$ as well, its conjugate pair costs eighteen. This gives the lower bound of $30$ on $Y$. Both records inherit the group heap and retain outer-slot noncommutativity.

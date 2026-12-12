@@ -1,0 +1,270 @@
+# Sharp Weak-Gap Curvature at a Fixed Cap
+
+The pure-anchor calculation gives the best curvature bound at zero gap weights. With positive total gap weight, collisions incur a singular cost. Its balance with the anchor curvature depends on whether the pure-anchor minimum occurs at the cap with a nonzero slope, at the threshold, or in the interior. [Pure-anchor infimum](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-fixed-cap-radial-threshold)
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-weak-gap title="Sharp curvature correction for vanishing gap weights" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapWeakGap.fixed_cap_weak_gap_asymptotic"}
+Fix $0<c<1$ and normalize the anchor weight to one. For each $\varepsilon>0$ close to zero, give the inner and outer gap terms weights $\varepsilon s(\varepsilon)$ and $\varepsilon(1-s(\varepsilon))$, where $s(\varepsilon)\in[0,1]$. Let $Q_c(\varepsilon)$ be the infimum of the normalized cost Hessian over $0<u<v\le1$ and Euclidean unit directions. Here $(u,v)$ are the transformed depths divided by $c$, and the normalized cost is $c^3F(cu,cv)$.
+
+Let $\rho$ be the root in $(0.82224,0.82225)$ of $P(x)=40-76x+53x^2-24x^3$, set $m_*=\min(1,\rho/c)$ and $x=cm_*$, and use
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5}.
+$$
+
+Define the gap coefficient $b$ and the quadratic anchor coefficient $A$ by
+$$
+b=\frac{x^2-2x+4}{4m_*^2(2-x)(1-x)},
+\qquad
+A=\frac{30x^2-33x+36}{(1-x)m_*^7}.
+$$
+The order $n$ and the effective anchor coefficient $a$ satisfy
+$$
+(n,a)=
+\begin{cases}
+(1,P(c)/(2(1-c)^2)),& c<\rho,\\
+(2,A+c(76-106c+72c^2)/(4(1-c)^2)),& c=\rho,\\
+(2,A),& c>\rho .
+\end{cases}
+$$
+Then $a,b>0$. With $k=(3b/(na))^{1/(n+3)}$,
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q_c(\varepsilon)-q_c(m_*)}{\varepsilon^{n/(n+3)}}
+=\left(1+\frac n3\right)ak^n.
+$$
+:::
+
+::: proof
+On near-minimizing curvature levels, the anchor Hessian keeps the smaller depth away from zero. Its equality case then forces both depths toward $m_*$ and the sum of the unit-direction coordinates toward zero. With $g=(v-u)/2$, multiplying each gap Hessian by $g^3$ gives the same limiting coefficient $b$. A smooth numerator divided by the line's gap yields this coefficient, so the mixture also converges when the share has no limit.
+
+For $c<\rho$, the mean $m=(u+v)/2$ must satisfy $1-m\ge g$, and the inward slope contributes $ag$. At $c=\rho$, the slope vanishes and the radial quadratic term contributes $q_c''(1)g^2/2$ in addition to the half-gap term. At $c>\rho$, the recovery samples fit at mean $m_*$ and require only the half-gap term. At and above the threshold the cleared linear mixed entry vanishes at $x=\rho$, so optimizing the direction preserves the quadratic coefficient.
+
+Putting $g=y\varepsilon^{1/(n+3)}$ reduces the comparison to minimizing $ay^n+b/y^3$ over $y>0$. Multiplying by a positive cube reduces the lower bounds to polynomial inequalities. The trial uses $y=k$ and the unit anti-diagonal direction. Its mean is $m_*$ for $c>\rho$ and $1-g$ for $c\le\rho$. The full proof is checked by the Lean kernel.
+:::
+
+The curvature excess has order $\varepsilon^{1/4}$ below the threshold and $\varepsilon^{2/5}$ at or above it. The statement allows either endpoint share and holds at each fixed $c\in(0,1)$. [Joint weak-gap and small-cap curvature](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-joint-curvature-limit)
+
+## A Cap That Moves with the Gap Weights
+
+The fixed-cap formula treats the two sides of the threshold separately. When the cap approaches the threshold on the scale of the optimal half-gap, the distance of the unconstrained repeated-depth minimizer from the boundary enters the limiting coefficient.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-weak-gap title="Curvature as the moving cap crosses the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic"}
+Let $\rho$ be the unique real root of $P(\rho)=0$, which lies in $(0,1)$. Let $t=\varepsilon^{1/5}\downarrow0$ and suppose $w(t)=(1-\rho/c(t))/t\to w\in\mathbb R$. This implies $c(t)\to\rho$. The anchor weight is one and the two gap weights are $t^5s(t)$ and $t^5(1-s(t))$, where $s(t)$ eventually lies in $[0,1]$. Set $Q(t)=Q_{c(t)}(t^5)$ and use
+$$
+A=\frac{30\rho^2-33\rho+36}{1-\rho},\qquad
+b=\frac{\rho^2-2\rho+4}{4(2-\rho)(1-\rho)},\qquad
+D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2}.
+$$
+Write $x_+=\max(0,x)$. Subtracting the pure-anchor infimum at the same moving cap gives
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}(\min(1,\rho/c(t)))}{t^2}
+=\inf_{y>0}\left[Ay^2+\frac b{y^3}
++D\big((y-w)_+^2-(-w)_+^2\big)\right].
+$$
+:::
+
+::: proof
+Write the half-gap as $ty$ and the mean depth as $1-tr$. Feasibility gives $r\ge y$. The unconstrained anchor minimizer corresponds to $r=w(t)$, so the radial comparison uses $r=\max(y,w(t))$ and the pure-anchor baseline uses $r=\max(0,w(t))$. Along near minimizers, completing the square in the anchor Hessian gives a quadratic lower bound in the half-gap. Multiplying the two gap Hessians by the cube of the half-gap gives the same limiting coefficient $b$, even when the share itself has no limit. A uniform comparison of squared positive parts controls all feasible $y$. Using the indicated mean depth and the anti-diagonal unit direction gives the matching limit. The full proof is checked by the Lean kernel.
+:::
+
+At $w=0$, the coefficient is the minimum of $(A+D)y^2+b/y^3$. For $w\ge (3b/(2A))^{1/5}$, the minimizer of $Ay^2+b/y^3$ satisfies $y\le w$, so the radial term vanishes there. The limit covers finite $w$ and includes both endpoint shares.
+
+## Caps with Enough Room for the Interior Half-Gap
+
+The finite-offset formula reaches its interior value once the radial minimizer has enough room for the optimal half-gap. The same coefficient applies to some offsets that oscillate or diverge.
+
+::: {.theorem #thm-app-m-nyman-saturated-moving-cap-weak-gap title="Interior curvature for caps approaching the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedMovingCapWeakGap.saturated_moving_cap_weak_gap_asymptotic"}
+Let $t=\varepsilon^{1/5}\downarrow0$ and $c(t)\to\rho$. Use unit anchor weight and gap weights $t^5s(t)$ and $t^5(1-s(t))$, where $s(t)$ eventually lies in $[0,1]$. Set $Q(t)=Q_{c(t)}(t^5)$, $k=(3b/(2A))^{1/5}$ and $W(t)=(1-\rho/c(t))/t$, with $A,b$ from the finite-offset profile. If for every $r<k$ one has $W(t)>r$ eventually, then $c(t)>\rho$ eventually and
+$$
+\lim_{t\downarrow0}\frac{Q(t)-q_{c(t)}(\rho/c(t))}{t^2}
+=\min_{y>0}\left(Ay^2+\frac b{y^3}\right)=\frac53 Ak^2.
+$$
+:::
+
+::: proof
+At near minimizers the anchor term has a quadratic half-gap lower bound, and the diagonal radial excess is nonnegative. Rescaling the two gap terms gives the pole coefficient $b$. For recovery take half-gap $tk$, mean depth $1-t\max(k,W(t))$ and the anti-diagonal unit direction. The radial displacement in units of $t$ is $(k-W(t))_+$, which tends to zero. The remaining two terms give the interior minimum. The full proof is checked by the Lean kernel.
+:::
+
+The offset condition permits approach to $k$ from below. It also covers $c(t)=\rho/(1-\sqrt{t})$ near zero, where $W(t)=1/\sqrt{t}$ diverges. For a convergent offset below $k$, the finite-offset profile keeps its radial term.
+
+
+## Approaching the Threshold More Slowly from Below
+
+When the cap approaches the threshold from below and the offset is much larger than $\varepsilon^{1/5}$, the radial slope at the boundary governs the anchor curvature excess.
+
+::: {.theorem #thm-app-m-nyman-subcritical-joint-weak-gap title="Joint curvature limit for a cap approaching the threshold from below" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic"}
+Let $\varepsilon\downarrow0$. Suppose $c(\varepsilon)\to\rho$ with $c(\varepsilon)<\rho$ eventually. Write $\delta=\rho/c(\varepsilon)-1$ for the positive radial offset and assume $\varepsilon/\delta^5\to0$. Use anchor weight one and gap weights $\varepsilon s(\varepsilon)$ and $\varepsilon(1-s(\varepsilon))$, where $s(\varepsilon)$ eventually lies in $[0,1]$. Let $Q(\varepsilon)$ be the normalized curvature infimum at this cap and these weights. With $b,D$ from the preceding section,
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q(\varepsilon)-q_{c(\varepsilon)}(1)}
+     {\delta^{3/4}\varepsilon^{1/4}}
+=\frac{8D}{3}\left(\frac{3b}{2D}\right)^{1/4}.
+$$
+:::
+
+::: proof
+The mean depth $m$ tends to one along near minimizers. The mean value theorem expresses $(q_c(m)-q_c(1))/(1-m)$ as $-q_c' (x)$ at some $x$ between $m$ and one. Factoring the radial polynomial yields the factor $\delta+1-x\ge\delta$. For $\ell=(\varepsilon/\delta)^{1/4}$, the trial takes half-gap $\ell y$, mean depth $1-\ell y$ and the anti-diagonal unit direction. Then $(1-x)/\delta\to0$, so the radial bound is sharp. The gap terms share the limiting coefficient $b$, and the quadratic anchor term vanishes on the rescaled trial. Minimizing $2Dy+b/y^3$ over $y>0$ gives the asserted coefficient. The full proof is checked by the Lean kernel.
+:::
+
+On this scale, the radial slope also determines how far a near-minimizing sample lies from the boundary.
+
+::: {.theorem #thm-app-m-nyman-subcritical-localization title="Localization of Hessian samples below the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalSampleLocalization.subcritical_near_minimizers_localize"}
+Use the cap path, weights and condition $\varepsilon/\delta^5\to0$ from [@thm-app-m-nyman-subcritical-joint-weak-gap]. Let $\ell=(\varepsilon/\delta)^{1/4}$ and $k_-=(3b/(2D))^{1/4}$. Take any eventually feasible sample path with depths $0<u<v\le1$ and a Euclidean unit direction, and let $H$ be its normalized directional Hessian. If $(H-Q)/(\delta\ell)\to0$, then
+$$
+\frac{v-u}{2\ell}\longrightarrow k_-,
+\qquad
+\frac{1-(u+v)/2}{\ell}\longrightarrow k_-.
+$$
+:::
+
+::: proof
+The radial secant lower bound retains the entire mean deficit. With $y=(v-u)/(2\ell)$ and $r=(1-(u+v)/2)/\ell$, feasibility gives $r\ge y>0$. The limiting comparison for the scaled sample energy consists of the scalar profile $2Dy+b/y^3$ and the nonnegative excess $2D(r-y)$. The value limit and near-minimality force the scalar profile to its minimum and force $r-y\to0$. The full proof is checked by the Lean kernel.
+:::
+
+The upper depth therefore satisfies $1-v=o(\ell)$, and the lower depth satisfies $(1-u)/\ell\to2k_-$. When $\delta$ is comparable to $\varepsilon^{1/5}$ and the normalized offset converges, the preceding finite-offset formula applies. For each fixed $c<\rho$, the first section gives the cap-dependent coefficient.
+
+## One Relative Formula for Caps Approaching the Threshold
+
+The normalized offset can move between the three regimes as the cap approaches the threshold. Evaluating the centered scalar profile at the current offset gives a relative asymptotic along the whole path.
+
+::: {.theorem #thm-app-m-nyman-all-path-weak-gap title="Relative weak-gap curvature at the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap.all_path_weak_gap_relative_asymptotic"}
+Let $t=\varepsilon^{1/5}\downarrow0$ and $c(t)\to\rho$. Use anchor weight one and gap weights $t^5s(t)$ and $t^5(1-s(t))$ with $s(t)$ eventually in $[0,1]$. Define $Q(t)=Q_{c(t)}(t^5)$ and $W(t)=(1-\rho/c(t))/t$. Let $P_{\mathrm{gap}}(w)$ denote the positive scalar infimum on the right of [@thm-app-m-nyman-moving-cap-weak-gap], evaluated at $w$. Then
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}\bigl(\min(1,\rho/c(t))\bigr)}
+     {t^2P_{\mathrm{gap}}(W(t))}=1.
+$$
+:::
+
+::: proof
+The scalar infimum depends continuously on each finite offset and equals the interior value once $w$ reaches the optimal scaled half-gap. When $w=-z^4$ with $z>0$, the substitution $y=x/z$ gives the leading scalar minimum $z^3\min_{x>0}(2Dx+b/x^3)$. Evaluating at the minimizing $x$ bounds the excess by $(A+D)x^2/z^2$. Along any sequence of times tending to zero one can extract a subsequence whose offsets converge in the extended real line. Extend the cap from those times to a path in the same regime. The finite-offset, interior and below-threshold formulas then give the same relative limit in all three cases. The full proof is checked by the Lean kernel.
+:::
+
+For example, take $W(t)=-1/\sqrt{t}$ at $t=1/(2n+1)$ for $n=0,1,\ldots$ and $W(t)=1/\sqrt{t}$ at all other positive times. The cap $c(t)=\rho/(1-tW(t))$ tends to $\rho$. Along $1/(2n+1)$ and $1/(2n+2)$ the offsets diverge in opposite directions, and the relative formula applies to the entire path.
+
+The cap must approach $\rho$. A fixed cap $c>\rho$ gives the limit $(c/\rho)^5$ in the same quotient, by the fixed-cap formula. The share restriction keeps both gap weights nonnegative. For instance, at $c=\rho$ the choice $s(t)=-2/t^5$ gives inner weight $-2$, and the directional Hessian along $(1,0)$ is unbounded below as $u\downarrow0$ at $v=1/2$.
+
+## The Optimal Scaled Half-Gap
+
+Let $A,b,D$ be the positive threshold coefficients in [@thm-app-m-nyman-moving-cap-weak-gap]. The optimizer theorem applies to any positive triple.
+
+::: {.theorem #thm-app-m-nyman-optimal-profile-half-gap title="Optimal half-gap and its sharp offset bound" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/ProfileHalfGap.centered_profile_optimizer"}
+Set $k=(3b/(2A))^{1/5}$. For each real $w$ the profile
+$$
+F_w(y)=Ay^2+b/y^3+D\big((y-w)_+^2-(-w)_+^2\big),\qquad y>0,
+$$
+attains its infimum at a unique point $z(w)\in(0,k]$ satisfying
+$$
+2z(w)^4\big(Az(w)+D(z(w)-w)_+\big)=3b.
+$$
+For every $y>0$, $F_w(y)-F_w(z(w))\ge A(y-z(w))^2$. For $y\le k$ the coefficient improves to $5A$. For $w\ge k$ we have $z(w)=k$. For $w<k$ we have $\max(0,w)<z(w)<k$. For every $w_1\le w_2$,
+$$
+0\le z(w_2)-z(w_1)\le \frac{D}{5A+D}(w_2-w_1).
+$$
+The constant $D/(5A+D)$ is the least Lipschitz constant over real offsets.
+:::
+
+::: proof
+The stationary expression is continuous and strictly increasing in the positive half-gap. Its values at zero and $k$ bracket $3b$. Subtracting the tangent expressions for the inverse cube and the squared positive part gives the global quadratic bound. Within $(0,k]$ the inverse cube contributes another $4A$ to the quadratic bound. The drop of the stationary pole $3b/z^4$ is at least $8A$ times the separation of two roots. Comparing the roots gives the offset bound. For sharpness, solve the active equation for $w$ as a function of $z$ and take secants to $z=k$ from the left. The full proof is checked by the Lean kernel.
+:::
+
+A scalar trial of excess at most $E$ has $|y-z(w)|\le\sqrt{E/A}$. Applying this estimate to a directional Hessian sample requires a lower bound by the scalar profile in the same normalization, up to a controlled error. The supporting-tangent inequality is given by Boyd and Vandenberghe. [Convex Optimization, §3.1.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=83)
+
+## Depths of Near-Minimizing Hessian Samples
+
+The scalar optimizer also determines the depths of almost optimal directional samples. Use the weights and the finite-offset hypothesis $W(t)\to w\in\mathbb R$ from [@thm-app-m-nyman-moving-cap-weak-gap].
+
+::: {.theorem #thm-app-m-nyman-finite-offset-localization title="Localization of finite-offset Hessian samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteOffsetLocalization.finite_offset_near_minimizers_localize"}
+Let $H(t,p)$ be the normalized directional Hessian, and $Q(t)$ its infimum over feasible samples. Take any eventually feasible path $p(t)$ with depths $0<u(t)<v(t)\le1$ and unit directions. If
+$$
+\frac{H(t,p(t))-Q(t)}{t^2}\longrightarrow 0,
+$$
+then
+$$
+\frac{v(t)-u(t)}{2t}\longrightarrow z(w),
+\qquad
+\frac{1-(u(t)+v(t))/2}{t}\longrightarrow \max(w,z(w)),
+$$
+where $z(w)>0$ is the unique minimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
+:::
+
+::: proof
+The finite-offset value law fixes the limiting scaled sample value. The pure-anchor bound first forces both depths to approach one. In the scaled variables $y=(v-u)/(2t)$ and $r=(1-(u+v)/2)/t$, feasibility gives $r\ge y>0$. The local lower bound contains a positive quadratic term, an inverse cube, and a positive radial square. The bounded sample value keeps $y$ and $r$ bounded and keeps $y$ away from zero, so the coefficients can be replaced by their limits. The scalar quadratic gap controls $y-z(w)$. For $r\ge y$, the radial excess $(r-w)^2-(y-w)_+^2$ bounds $(r-\max(w,y))^2$, giving the mean-depth limit. The full proof is checked by the Lean kernel.
+:::
+
+Below the switching offset $k$, the scaled half-gap and mean deficit have the same limit. At $w=k$ they both tend to $k$. At $w>k$, the half-gap tends to $k$ and the mean deficit tends to $w$. For a general result on convergence of near-minimizers, see Rockafellar and Wets. [Variational Analysis, Theorem 7.33](https://sites.math.washington.edu/~rtr/papers/rtr169-VarAnalysis-RockWets.pdf#page=274)
+
+In the saturated regime, centering at the free radial depth $\rho/c(t)$ also accommodates paths with a diverging normalized offset.
+
+::: {.theorem #thm-app-m-nyman-saturated-localization title="Localization of saturated Hessian samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedSampleLocalization.saturated_near_minimizers_localize"}
+Use the weights and cap hypothesis from [@thm-app-m-nyman-saturated-moving-cap-weak-gap]. Take any eventually feasible directional sample path $p(t)$ with depths $0<u(t)<v(t)\le1$. If $(H(t,p(t))-Q(t))/t^2\to0$, then
+$$
+\frac{v(t)-u(t)}{2t}\longrightarrow k,\qquad
+\frac{\rho/c(t)-(u(t)+v(t))/2}{t}\longrightarrow 0.
+$$
+:::
+
+::: proof
+The saturated value law gives $Ak^2+b/k^3$ as the limiting scaled sample energy. A positive quadratic term and the inverse-cube term keep the scaled half-gap in a bounded interval away from zero. The radial square controls the error about the free center. After replacing the coefficients by their limits, the scalar optimality gap and the radial square force convergence of the two coordinates. The full proof is checked by the Lean kernel.
+:::
+
+The result covers $W(t)\to+\infty$ and $W(t)$ approaching $k$ from below. When $W(t)\to-\infty$, the below-threshold theorem [@thm-app-m-nyman-subcritical-localization] gives localization on the scale $\ell=(t^5/\delta)^{1/4}$ with $\delta=-tW(t)$. These limits describe the two regimes at their respective scales.
+
+## Depth Localization Along Arbitrary Cap Paths
+
+Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
+
+::: {.theorem #thm-app-m-nyman-all-path-localization title="Hessian sample depths along arbitrary cap paths" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathSampleLocalization.all_path_near_minimizers_localize"}
+Suppose $t\downarrow0$ and $c(t)\to\rho$. Take any eventually feasible path with depths $0<u<v\le1$ and a Euclidean unit direction. Write $H(t)$ for its normalized directional Hessian and $Q(t)$ for the capped infimum. If $(H(t)-Q(t))/(t^2P_{\mathrm{gap}}(W(t)))\to0$, then
+$$
+\frac{v-u}{2t z(W(t))}\longrightarrow1,
+\qquad
+\frac{1-(u+v)/2-t\max(W(t),z(W(t)))}{t z(W(t))}
+\longrightarrow0.
+$$
+:::
+
+::: proof
+Along a subsequence with convergent offset in the extended real line, extend the cap and sample away from the chosen times by a cap in the same regime and feasible approximate minimizers. At a finite offset, the scalar optimizer is positive and continuous. When the offset tends to positive infinity, the optimizer is eventually constant. For $w<0$ the stationary equation gives $(-w)z(w)^4=3b/(2D)-(A+D)z(w)^5/D$. It follows that $(-w)^{1/4}z(w)\to(3b/(2D))^{1/4}$ as $w\to-\infty$. Thus $t z(W(t))$ is asymptotic to the subcritical length multiplied by $(3b/(2D))^{1/4}$. The three regime-specific localization results give the same relative limits. The full proof is checked by the Lean kernel.
+:::
+
+The limits apply to the oscillating cap in the relative value law and to paths that repeatedly revisit a finite offset. An explicit uniform bound on the sample errors in terms of the cap and Hessian excess remains open.
+
+## Relative Error of the Scalar Trial
+
+::: {.theorem #thm-app-m-nyman-relative-profile-stability title="Sharp relative stability of the scalar half-gap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RelativeProfileStability.sharp_relative_profile_stability"}
+Use the profile $F_w$ and its positive minimizer $z(w)$ from [@thm-app-m-nyman-optimal-profile-half-gap], with $A,b,D>0$. Put $P(w)=F_w(z(w))>0$, $r=y/z(w)$, and $e=(F_w(y)-P(w))/P(w)$. For every real $w$ and every $y>0$,
+$$
+e \ge \frac{r^{-3}+3r-4}{4},
+\qquad
+(r-1)^2\le\frac{16}{9}e(1+e).
+$$
+For each fixed $r>0$, the excess at $y=r z(w)$ tends to $(r^{-3}+3r-4)/4$ as $w\to-\infty$. Any fixed $r\ne1$ gives sharpness of the coefficient $1/4$.
+:::
+
+::: proof
+At the minimizer, subtracting the tangent to the inverse cube gives the remainder $(b/z^3)(r^{-3}+3r-4)$. The other tangent remainders are nonnegative. The centered radial value at $z$ is at most $2Dz(z-w)_+$, and the stationary equation then gives $P(w)\le4b/z^3$. The identity $r^{-3}+3r-4=(r-1)^2(3/r+2/r^2+1/r^3)$ gives $3(r-1)^2\le 4re$. Since $3r-4\le4e$, this yields the squared error bound. For $w<0$, the extra terms in the exact numerator and denominator divided by $b/z^3$ are proportional to $z^5$, which tends to zero. The full proof is checked by the Lean kernel.
+:::
+
+With $A=b=D=1$, the bounds for $r=1/2$ and $r=2$ are $e\ge11/8$ and $e\ge17/32$, respectively. Both become equalities in the limit $w\to-\infty$. The assumption $b>0$ gives a positive minimum in the relative normalization. With $b=0$ and $w=0$ the infimum is zero and unattained. The assumption $D>0$ gives the shrinking half-gap used for sharpness. With $D=0$ the profile is independent of $w$, and at $r=2$ its relative excess is $29/20$. A finite-scale bound for Hessian samples requires an estimate of the error between the actual Hessian and the scalar profile in the corresponding normalization.
+
+## Finite-Scale Error of the Radial Term
+
+::: {.theorem #thm-app-m-nyman-finite-scale-radial title="Relative comparison of the centered radial curvature" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleRadialComparison.finite_scale_radial_comparison"}
+Let $\rho\in(0,1)$ solve $40-76\rho+53\rho^2-24\rho^3=0$. For $0<c<1$ and $0<m\le1$, write $d=\rho/c$ and $z=\min(1,d)$. With
+$$
+f_c(m)=\frac{8-7cm+6c^2m^2}{2(1-cm)m^5},
+\qquad R=(m-d)^2-(z-d)^2,
+\qquad D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2},
+$$
+there are constants $C\ge0$ and $\eta>0$ such that whenever $|c-\rho|+1-m<\eta$,
+$$
+R\ge0,\qquad |f_c(m)-f_c(z)-DR|\le C(|c-\rho|+1-m)R.
+$$
+:::
+
+::: proof
+The derivatives of $f_c(x)$ and $(x-d)^2$ share a factor $x-d$, which is nonzero strictly between $m$ and $z$ when they differ. Cauchy's mean value theorem compares both differences at the same intermediate point. The resulting coefficient is smooth near $(c,x)=(\rho,1)$ and equals $D$ there. The intermediate depth is at distance at most $\max(1-m,1-z)$ from one, with $1-z\le |c-\rho|/c$. A local Lipschitz bound gives the stated error. When $m=z$, both differences vanish. The full proof is checked by the Lean kernel.
+:::
+
+With $m=1-tr$ and $d=1-tw$, the reference difference divided by $t^2$ is $(r-w)^2-(-w)_+^2$. The bound remains relative to this difference when the two squares nearly cancel. For $c=\rho/(1+s)$, $t=s^2$ and $m=1-s^2$, the offset is $w=-1/s$ and $R=s^3(2+s)$. The comparison covers the radial term. The gap and direction coefficients and a matching estimate for the actual Hessian infimum are still needed for finite-scale sample localization.
