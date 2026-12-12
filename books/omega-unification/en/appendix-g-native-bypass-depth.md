@@ -246,3 +246,36 @@ $$
 The formula uses the full native tangent constant $\kappa(\rho)$. The corresponding commuting-endpoint model uses $\kappa_{\mathrm{comm}}(\rho)$. Both laws allow adaptive comparison settings and use a common recipe sampled freshly in each shot.
 
 A fixed nonzero $|\Delta|$ gives order $\ell^5/D^3$. To attain it, take any regular branch over fixed-length log-lag intervals tending to infinity. The count $n_*(\ell)=N_0(T_*(\ell))$ increases with derivative of order $e^\ell\ell^2$. Its image on an interval $[\ell_0,\ell_0+c]$ has length of order $e^{\ell_0}\ell_0^2$. Every zero count jump there is $O(\ell_0/\log\ell_0)$, by the left and right RH argument bounds, so there are attained counts $k=N_+(\gamma)$ in the middle half of the image. Fix $c_0'>0$. Invert the predictor count to set $n_*(\ell)=k+\operatorname{sgn}(h_*)c_0'$ and take the actual cutoff $T=\gamma$. The two smoothed counts differ by $O(\ell/\log\ell)$, and both heights have order $e^\ell\ell$. The derivative $N_0'$ between them has order $\ell$, so the cutoff lies in the required bracket for a sufficiently large fixed constant. This gives $\Delta=-\operatorname{sgn}(h_*)c_0'$ with all multiplicities included. On the balanced orthogonal routes at the calibrated shutter, $D$ is of order the cube of the common total length, so the corresponding order in physical length $L$ is $L^{-9}\log^5(1/L)$. [Calibrated prefix-clock lag](appendix-g-calibrated-path-noise.md#ou-actual-balanced-terminal-reference)
+
+## A strict gap between the full and commuting models {#ou-native-bypass-full-noise-strict}
+
+In the full native model, $\kappa(\rho)<\kappa_{\rm comm}(\rho)$ for every $\rho>0$. To prove this, normalize a putative optimal dual coefficient system to take value one on the stationary sixth mode. Equality against the two-multiset displacement forces the coefficient sign on each positive row to be the sign of $\beta_j$, with row total $\beta_j$. Equal-count coefficients are nonnegative and sum to $L$. Let $m_{HJ}$ be the absolute coefficient of histories $H,J$, oriented by decreasing length. Put $a=|H\setminus J|$, $b=|J\setminus H|$ and $j=a-b$. The only supported $(a,b)$ are $(1,0),(2,0),(3,0),(4,0),(5,0),(6,0),(4,1),(5,1),(2,2),(3,3)$, as these are the coordinates attaining the weighted maximum of the displacement.
+
+The functional must vanish on every placement of $(1,1,1,1,7,7)$ and $(4,5,5,5,5,5)$ because both have positive weight in the witness. It also vanishes on every placement of $(5,5,5,5,11,11)$. In the latter two-exception mixture, the average score agrees with that of $(1,1,1,1,7,7)$. The even cosines agree, and the two odd rows where they differ have equal mass and the same parity law on a singleton and its complement. For each exceptional pair $P$, subtract the two zero equations for bases one and five. This shows that the sum over $P$ of the difference between row-one singleton mass and row-five missing-singleton mass is zero. Hence their difference $d_i$ vanishes at each slot $i$.
+
+Adding the same equations shows that $\sum_{|e\cap P|=1}x_e=0$, where $x_e$ is row-two mass with exclusive pair $e$, minus nested row-four mass with missing pair $e$, minus twice the equal-count $2+2$ mass with missing pair $e$. Indeed, the phase sign is $(-1)^{|P\cap(H\mathbin{\triangle}J)|}$, and a complementary pair has the same parity. The equations force $x_e=0$. If $s_i=\sum_{e\ni i}x_e$, the equation at $\{i,j\}$ reads $s_i+s_j-2x_{\{i,j\}}=0$. Summing at each vertex and then over all vertices gives $\sum_i s_i=0$, $s_i=0$ and $x_e=0$.
+
+Consider the ordered tuple $(A,B,B,B,B,B)$ of native endpoints. In coordinates $(1,i,j,k)$ their twice-matrices are
+$$
+2A=\begin{pmatrix}0&0&0&-2\\0&-2&0&0\\-2&0&0&0\\0&0&-2&0\end{pmatrix},
+\qquad
+2B=\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\-1&1&1&-1\\1&1&-1&-1\end{pmatrix}.
+$$
+The doubled left and right unit factors are $((-1,-1,-1,1),(1,1,-1,1))$ for $A$ and $((0,0,-2,0),(1,-1,-1,1))$ for $B$. On the carrier direction $x=(3,-5,3,-1)$ let $E_{HJ}$ be the dark operator, using full chronological products including shared slots. Write $t=\sqrt3$ and $\sigma_j=\operatorname{sgn}(\beta_j)$ for $j>0$, with $\sigma_0=1$.
+
+Form a linear combination of the coefficient equations. Use row multipliers $(192-8t,-56+8t,104-8t,-152+16t,0,-256+48t)$ and equal-count multiplier $-32+16t$. Multiply the first slot identity $d_1=0$ by $-16t$ and the other slot identities by $-24$. Multiply the five identities $x_{\{1,i\}}=0$ by $-16+8t$ and the zero score on the placement $(4,5,5,5,5,5)$ by $128+32t$. Let $Q_{HJ}$ be the coefficient of $m_{HJ}$ in this linear combination. The nonzero cases of $4(Q_{HJ}-8\sigma_jx^\top E_{HJ}x)$ are as follows. The columns describe whether slot one is absent, shared, or exclusive to $H$ or $J$.
+
+| $(a,b)$ | Absent or shared | Exclusive to $H$ | Exclusive to $J$ |
+| --- | --- | --- | --- |
+| $(1,0)$ | $-224+160t$ | $0$ | |
+| $(3,0)$ | $-32+32t$ | $0$ | |
+| $(4,0)$ | $128-64t$ | $256-128t$ | |
+| $(4,1)$ | $-32+32t$ | $0$ | $-64+64t$ |
+| $(5,1)$ | | $256-128t$ | $0$ |
+
+All other supported entries are zero. These identities follow by multiplying the two matrices in chronological order for the 921 supported pairs. Every residual is nonnegative. Summing the inequalities against $m_{HJ}$ gives
+$$
+8x^\top\Big(\sum_{H,J}\sigma_j m_{HJ}E_{HJ}\Big)x
+\le -\frac{152}{9}+8\sqrt3<0 .
+$$
+This violates positivity on the normalized state $xx^\top/44$. The weighted dual maximum is attained, so equality with the commuting bound is impossible at any positive noise ratio. The leading shot budget is strictly larger for the full model.
