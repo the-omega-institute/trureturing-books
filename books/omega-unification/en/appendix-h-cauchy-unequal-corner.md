@@ -196,6 +196,56 @@ Applying the resolvent identity from the leading proof once more bounds the rema
 
 :::
 
+::: {.lemma #lem-ou-cauchy-thin-deficit lean="D5/S3/Analytic/Fourier/CauchyCornerThinSign.cauchy_corner_thin_deficit" title="Relative trace-norm deficit for a thin Cauchy corner"}
+
+Set the regularizer to $a=1$ and suppose the real numbers $r,\theta,\ell$ satisfy $0<r\le\ell/960$. For a finite longer side, take $J=(0,s)$ for real $s$ with $r\le s$, and set $\theta=\arctan s$ and $\ell=\min(s,1)$. For a half-line longer side, take $J=(0,\infty)$ and set $\theta=\pi/2$ and $\ell=1$.
+
+On the full-line complex Lebesgue space $L^2(\mathbb R)$, let $T$ be the integral operator with the zero-extended kernel
+
+$$
+\mathbf 1_{(0,r)}(u)\,\mathbf 1_J(v)\,\frac{1}{1-i(u+v)}.
+$$
+
+The kernel is square integrable on $\mathbb R^2$, the operator $T$ is trace class, and its full trace norm satisfies
+
+$$
+\frac{r\ell}{240}
+\le 1-\frac{\|T\|_1}{\sqrt{r\theta}}
+\le \frac{r\ell}{2}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-deficit}
+
+For a finite longer side, integrating $(1+t^2)^{-1}\ge 1/2$ over $[0,\ell]$ gives $\theta\ge\ell/2$. For $s\le1$ we have $\arctan s\le s$. For $s>1$ we have $\arctan s<\pi/2<8/5$. On the half-line, $\ell=1$ and $1/2\le\pi/2<8/5$. Thus both cases give $0<\ell\le1$, $\ell/2\le\theta\le(8/5)\ell$, and $0<\theta\le\pi/2$.
+
+The coefficient of $r$ in the first relative correction is $-b(\theta)$, where
+
+$$
+b(\theta)=\frac{\sin^2\theta-\sqrt{(\theta^2-\sin^2\theta)/3}}{4\theta}.
+$$
+
+The bounds $\theta-\theta^3/6\le\sin\theta\le\theta$ give $\theta^2-\sin^2\theta=(\theta-\sin\theta)(\theta+\sin\theta)\le\theta^4/3$, so the square root is at most $\theta^2/3$. Sine concavity gives the chord bound $\sin\theta\ge 2\theta/\pi$. Since $\pi^2<10$, we have $\sin^2\theta\ge(2/5)\theta^2$, so the numerator is at least $\theta^2/15$. The square root is nonnegative and $\sin^2\theta\le\theta^2$, so the numerator is at most $\theta^2$. Dividing by $4\theta$ and applying the angle bounds gives
+
+$$
+\frac{\theta}{60}\le b(\theta)\le\frac{\theta}{4},
+\qquad
+\frac{\ell}{120}\le b(\theta)\le\frac{2\ell}{5}.
+$$
+
+Since $r\le\ell/960\le1/2$, the estimate for the first relative correction gives square integrability of the kernel and trace class for $T$. Write $d=1-\|T\|_1/\sqrt{r\theta}$ for the relative deficit. The same estimate gives $|d-rb(\theta)|\le4r^2$. [@lem-ou-cauchy-thin-correction]
+
+The thinness assumption makes the quadratic error at most half the linear deficit.
+
+$$
+4r^2\le\frac{r\ell}{240}\le\frac{rb(\theta)}{2}<rb(\theta).
+$$
+
+Thus $d\ge r\ell/120-r\ell/240=r\ell/240$ and $d\le 2r\ell/5+r\ell/240\le r\ell/2$. The full proof is checked by the Lean kernel.
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,

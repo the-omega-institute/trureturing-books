@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3838d0d1fd642781d3196a1afb98bc92fcf7b742",
-  "pinned_at": "2026-12-12T15:37:12Z",
+  "commit": "c4b2c4b56d8098a13882b153b7f810d054deaf3a",
+  "pinned_at": "2026-12-12T16:22:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1508,6 +1508,19 @@
       "statement_id": "sha256:0d3320d12cc547df90917fb1cc554541c6c2df3983220017ce94f2e6acb8953d",
       "line": 701,
       "signature": "theorem cauchy_corner_thin_correction (r : ℝ) (J : Set ℝ) (θ : ℝ) (hr : 0 < r) (hr₁ : r ≤ 1 / 2) (hJ : (∃ s : ℝ, r ≤ s ∧ J = Ioo 0 s ∧ θ = Real.arctan s) ∨ (J = Ioi 0 ∧ θ = Real.pi / 2)) : ∃ (hK : MemLp (tailKernel 1 r J) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel 1 r J) hK)), |traceNorm (integralKernelOp vol (tailKernel 1 r J) hK) hT / Real.sqrt (r * θ) - 1 - r * ((-Real.sin θ ^ 2 + Real.sqrt ((θ ^ 2 - Real.sin θ ^ 2) / 3)) / (4 * θ))| ≤ 4 * r ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerThinSign.cauchy_corner_thin_deficit": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerThinSign",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerThinSign.cauchy_corner_thin_deficit",
+      "kind": "theorem",
+      "statement_id": "sha256:456ff3bdbe8f979b9f9af7254e8fac46ae0a909e497f2af07abdeb663c19efd9",
+      "line": 83,
+      "signature": "theorem cauchy_corner_thin_deficit (r : ℝ) (J : Set ℝ) (θ ℓ : ℝ) (hr : 0 < r) (hrℓ : r ≤ ℓ / 960) (hJ : (∃ s : ℝ, r ≤ s ∧ J = Ioo 0 s ∧ θ = Real.arctan s ∧ ℓ = min s 1) ∨ (J = Ioi 0 ∧ θ = Real.pi / 2 ∧ ℓ = 1)) : ∃ (hK : MemLp (tailKernel 1 r J) 2 (Measure.prod vol vol)) (hT : IsTraceClass (integralKernelOp vol (tailKernel 1 r J) hK)), 1 - traceNorm (integralKernelOp vol (tailKernel 1 r J) hK) hT / Real.sqrt (r * θ) ∈ Icc (r * ℓ / 240) (r * ℓ / 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
