@@ -1,6 +1,6 @@
 # Polynomial heat envelopes and critical-degree deformation {#sec-appm-polynomial-clock-envelopes}
 
-Remote-root count changes the optimal observation clock under preparation budgets. The [quintic acquisition comparison](appendix-m-positive-clock-acquisition.md#sec-appm-positive-clock-acquisition) supplies the four-root fourth-order jet, final-clock theorem and exact balanced peak. Here retain its $\epsilon,c,y,C_0,\alpha,K,T,H(c),H_*$ and original reading, first explaining the critical limit of effective root number, then treating six remote roots with equal-size groups and five with quadratic cancellation. These comparisons are manual proofs, not Lean verification; they change only the auxiliary source degree and leave the original quintic radii intact.
+Remote-root count changes the optimal observation clock under preparation budgets. The [quintic acquisition comparison](appendix-m-positive-clock-acquisition.md#sec-appm-positive-clock-acquisition) supplies the four-root fourth-order jet, final-clock theorem and exact balanced peak. Here retain its $\epsilon,c,y,C_0,\alpha,K,T,H(c),H_*$ and original reading, first explaining the critical limits of effective root number and seven moments, then treating six remote roots with equal-size groups and five with quadratic cancellation. These comparisons are manual proofs, not Lean verification; they change only the auxiliary source degree and leave the original quintic radii intact.
 
 **The critical boundary of root counting: sixth moments can reverse the clock.** First separate an individual source's heat response from the envelope over all feasible sources. The inverse-square budget extends the preceding fourth-order jet to countable canonical products with an error independent of root count. It gives a direct comparison: two sources of the same degree fifteen, with the same drift and second and fourth moments, can select opposite clocks. The following is a self-contained manual derivation, not Lean verification.
 
@@ -38,7 +38,7 @@ M(c,v,H(c))-M(c,v,0)
 \end{aligned}
 $$
 
-Thus a fixed critical source with $B>0$ uniquely selects the final clock, and one with $B<0$ uniquely selects zero. A fixed gap in the relevant coefficient likewise gives a common cutoff from these estimates. Neither $B=0$ nor coefficients shrinking with $c$ are decided here; when $r=0$ the peak is identically one and the effective number is undefined.
+Thus a fixed critical source with $B>0$ uniquely selects the final clock, and one with $B<0$ uniquely selects zero. A fixed gap in the relevant coefficient likewise gives a common cutoff from these estimates. Neither $B=0$ nor coefficients shrinking with $c$ are decided by this sixth-order estimate; below we compute eighth order on the $p_3=0$ slice; when $r=0$ the peak is identically one and the effective number is undefined.
 
 **Why infinitely many roots preserve uniform errors.** From $|1-w|^2\le\exp(-2\operatorname{Re}w+|w|^2)$ we get $|E_1(w)|\le e^{|w|^2/2}$. Together with $E_1(w)=1+O(w^2)$, square summability gives local uniform product convergence; even for complex $\epsilon$,
 
@@ -116,7 +116,95 @@ Consequently for every $c>0$, the source $P_{c,q}(z)=z\prod_{j=1}^7(1-cq_jz^2)$ 
 
 One can also retain these moments with infinitely many distinct remote roots. Starting from either list, add $\eta2^{-k}$, $k\ge1$, whose first, second and third power sums are $\eta,\eta^2/3,\eta^3/7$. Adjust two unequal original weights to restore the first two moment constraints; their Jacobian is $2(q_2-q_1)\ne0$, so the real implicit-function theorem gives an exact solution for sufficiently small $\eta>0$. Keep the tail below a fixed fraction of the original smallest weight, preserving positivity, distinctness and separation from the tail; continuity preserves the strict $B$ sign. The uniform Gaussian proof applies directly, without assigning finite degree to an infinite product.
 
-**The original physical budgets survive.** Both finite sources and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
+**The double-critical surface: seven moments still do not determine the clock.** When the quadratic and cubic clock coefficients both cancel, attainable root configurations must still be distinguished from formal moment vectors. In the family above assume additionally $p_3=0$, without requiring pairwise symmetry. After reducing the same root-count-independent cutoff if needed, uniformly
+
+$$
+\begin{aligned}
+x_*&=2hs\epsilon+(-2+18h+24h^3)p_5\epsilon^5+O_\kappa(\epsilon^7),\\
+M&=1+rc+E_hc^2+J_hc^3+K_hc^4+O_\kappa(c^5),\\
+K_h&=-8h^3r^4+(240h^3-40h^2)r^2p_4\\
+&\quad+(-480h^3+124h^2-6h)p_4^2\\
+&\quad+(-1120h^3+280h^2-12h)rp_6\\
+&\quad+(2520h^3-756h^2+54h-1)p_8.
+\end{aligned}
+$$
+
+Here $E_h,J_h$ are as above with $p_3=0$; the remainder still includes one clock derivative, and exact peak independence from $s,b$ persists. On the balanced double-critical slice the formula becomes
+
+$$
+\begin{aligned}
+p_3&=0,&5p_4&=r^2,&7p_6&=(2/5)r^3,\\
+D(v)&=175p_8-3r^4,&C(v)&=(54/175)D(v),\\
+W(h)&=h-14h^2+(140/3)h^3,\\
+M&=1+rc-(r^2/5)c^2+(2r^3/35)c^3\\
+&\quad+[-p_8+C(v)W(h)]c^4+O_\kappa(c^5),\\
+\partial_hM&=C(v)(1-28h+140h^2)c^4+O_\kappa(c^5),\\
+M(c,v,H(c))-M(c,v,0)
+&=C(v)W(H(c))c^4+O_\kappa(H(c)c^5).
+\end{aligned}
+$$
+
+Since $1-28H_*>999/1000$, every fixed source with $D>0$ uniquely selects the final clock for sufficiently small $c$, while one with $D<0$ uniquely selects zero. The cutoff may depend on nonzero $D$; a fixed positive gap in $|D|$ gives a common cutoff. This does not decide $D=0$, coefficients shrinking with $c$, or the $p_3\ne0$ part of $B=0$. It remains an individual-source comparison, without classifying the global envelope at arbitrary degree.
+
+**The eighth-order peak calculation and its uniform remainder.** The preceding Gaussian domination, nonzero denominators, unique peak and analytic-centre argument already control every fixed finite order of parameter derivatives. They therefore extend through $\epsilon^{10}$ without finite-dimensional compactness. Since $p_3=0$, we have $A_3=0$; the second-order reading is independent of the centre, the fourth-order term is even in it, and the first possible slope occurs at fifth order. Using the preceding $Q_n,A_2,A_4,A_6$ gives
+
+$$
+\begin{aligned}
+A_8&=(r^4/384-r^2p_4/32+p_4^2/32+rp_6/12-p_8/8)Q_9/z,\\
+L_5&=-(p_5/5)Q_6/z,\\
+L_8&=A_8-A_2A_6-A_4^2/2+A_2^2A_4-A_2^4/4,\\
+\operatorname{Im}[-L_5''(i)]/2&=(-2+18h+24h^3)p_5,\\
+\operatorname{Im}[-L_8'(i)]&=K_h.
+\end{aligned}
+$$
+
+The last two identities follow by differentiating the displayed finite Laurent polynomials term by term. The zeroth-order curvature is $-2$, so the fifth-order slope gives the stated centre; its motion first affects peak height at $O(\epsilon^{10})$. Evaluation at centre zero therefore gives the actual optimized eighth-order coefficient. Peak parity in $\epsilon$ removes ninth order; the uniform holomorphic bounds and Cauchy estimates give the $O(\epsilon^{10})=O(c^5)$ remainder and one $h$ derivative. Substituting the two critical moment equalities gives $K_h=-p_8+C(v)W(h)$. Differentiating in $h$ and integrating over the original interval proves the sign classification and the gain remainder retaining its $H(c)$ factor.
+
+**Actual degree-twenty-nine sources with the same seven moments and opposite clocks.** Put $\delta=10^{-6}$. Choose eleven rational weights for each source, then use three roots of a rational cubic to complete the first three power sums:
+
+$$
+\begin{aligned}
+t^+&=(27/1000+j\delta)_{j=1}^4\ \mathbin{\Vert}\ (j\delta)_{j=1}^7,\\
+t^-&=(1/100+j\delta)_{j=1}^{11},\\
+A&=1/2-\sum_{j=1}^{11}t_j,&C_2&=1/10-\sum_{j=1}^{11}t_j^2,\\
+E&=1/35-\sum_{j=1}^{11}t_j^3,&U&=(A^2-C_2)/2,\\
+V&=(E-AC_2+UA)/3,&f(X)&=X^3-AX^2+UX-V.
+\end{aligned}
+$$
+
+The symbol $\mathbin{\Vert}$ denotes concatenation; compute $A,C_2,E,U,V,f$ independently for each column. For every open interval below the product of the corresponding $f$ values at its endpoints is strictly negative; the table gives numerators with common denominator $10^9$:
+
+| Root | Positive source | Negative source |
+| --- | --- | --- |
+| $10^9q_1$ | $(28132272,28132273)$ | $(4841634,4841635)$ |
+| $10^9q_2$ | $(59224196,59224197)$ | $(81354516,81354517)$ |
+| $10^9q_3$ | $(304605531,304605532)$ | $(303737848,303737849)$ |
+
+These strict signs can be checked by rational substitution. The intermediate-value theorem gives one root in each of three disjoint positive intervals, exhausting the cubic's roots. Each interval also avoids every $t_j$ in its column, and the eleven fixed weights $t_j$ are positive and internally distinct. Thus all fourteen entries of $q=(q_1,q_2,q_3,t_1,\ldots,t_{11})$ are positive and distinct, proving actual real-root feasibility. Newton identities give exactly
+
+$$
+\begin{aligned}
+\sum_jq_j&=1/2,&\sum_jq_j^2&=1/10,&\sum_jq_j^3&=1/35,\\
+p_8&=2\left[AE-UC_2+VA+\sum_{j=1}^{11}t_j^4\right],\\
+D_+&=\frac{46021381267524630113}{2500000000000000000000},\\
+D_-&=-\frac{14190153570887981827}{2500000000000000000000},\\
+\frac{18408}{10^6}&<D_+<\frac{18409}{10^6},&
+-\frac{5677}{10^6}&<D_-<-\frac{5676}{10^6}.
+\end{aligned}
+$$
+
+Although the first three weights are algebraic, the eighth moments and $D_\pm$ are rationally determined by these formulas. Now take the actual sources
+
+$$
+P_{c,q}(z)=z\prod_{j=1}^{14}(1-cq_jz^2),\qquad
+v=(\sqrt{q_1},-\sqrt{q_1},\ldots,\sqrt{q_{14}},-\sqrt{q_{14}}).
+$$
+
+For every $c>0$, both have exact degree twenty-nine, a simple origin and twenty-eight distinct nonzero real remote roots. All odd moments vanish, and $r=1,p_4=1/5,p_6=2/35$. Thus both sources have the same canonical moments of orders one through seven, degree, zero drift and zero canonical Gaussian coefficient, but opposite $D$ signs, selecting opposite endpoints of the same original clock interval at sufficiently small budgets. Oddness and peak uniqueness put the centre exactly at zero. The complete readings differ: even their zero-clock peaks already separate at order $c^4$. This supplies neither an observation-noise lower bound nor a minimal-degree theorem.
+
+The comparison also extends to infinitely many distinct roots. Append $\eta2^{-k}$, $k\ge1$, to either fourteen-weight list; its first four power sums are $\eta,\eta^2/3,\eta^3/7,\eta^4/15$. Adjust three unequal original weights to restore the first three constraints. The Jacobian determinant is six times their nonzero Vandermonde product, so the real implicit-function theorem gives an exact adjustment for sufficiently small $\eta>0$. The finite coordinates remain positive and distinct; keep the tail below a fixed fraction of the original minimum to separate it from them. Continuity preserves the strict $D$ sign. Pairing positive and negative square roots gives two infinite canonical products with the same moments through order seven and opposite clocks; the uniform Gaussian proof applies directly. The following physical budgets cover degree fifteen, degree twenty-nine and both infinite extensions.
+
+**The original physical budgets survive.** Both finite source pairs and their infinite extensions use $s=0$; the linear exponentials of symmetric canonical factors cancel exactly, so no extra exponential precedes heat. Restoring physical height $y$ gives remote roots $\pm y/\sqrt{cq_j}$ and
 
 $$
 \begin{aligned}
