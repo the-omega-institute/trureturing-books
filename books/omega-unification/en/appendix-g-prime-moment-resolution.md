@@ -304,6 +304,37 @@ These moments give the same conditional means for both $q$ and both signs of the
 
 Both constructions leave the two inputs with the same conditional binary law at every observed ordinate. Use a common offset law on reference calls if those calls are available. Iterated conditioning gives identical adaptive transcripts, and the disjoint success intervals give worst-case failure probability at least $1/2$.
 
+If every nominal setting satisfies $|s|\le M$, the error threshold at finite cutoff can be made explicit. Let $m\ge1$ be the number of distinct positive retained ordinates. When the offset law sees $s$ and the shift sign $q$ stays private, every call budget has worst-case failure probability at least $1/2$ for sufficiently small $r$ whenever
+$$
+0<\epsilon\le c_{f,L}[C(1+M/b)]^{-2m}.
+$$
+Here $C$ is absolute, and the smallness requirement on $r$ depends only on the fixed test and window. The zero count $m\lesssim H\log(3+H)$ implies that uniform success probability greater than $1/2$ at error tolerance $\epsilon<c_{f,L}$ requires cutoff height $H$ satisfying
+$$
+\log(c_{f,L}/\epsilon)\lesssim H\log(3+H)\log(2+M/b).
+$$
+
+Let $\nu$ be uniform probability on $[-b,b]$ and $\nu_s$ its image under $\beta\mapsto-2s-\beta$. Put $D=2m+1$, $\tau=b/D$, and $\Omega=\{0,\pm\gamma_1,\ldots,\pm\gamma_m\}$. For $t>b$ write $t=\beta_0+N\tau$, with $N=\lfloor(t+b)/\tau\rfloor$ and $\beta_0\in[-b,-b+\tau)$. Divide $z^N$ by the monic polynomial with roots $e^{i\omega\tau}$ for $\omega\in\Omega$, retaining repetitions if nodes coincide. Write the remainder as $\sum_{j<D}q_{Nj}z^j$. Conjugation symmetry gives real coefficients and the identity
+$$
+e^{i\omega t}=\sum_{j<D}q_{Nj}e^{i\omega(\beta_0+j\tau)}
+\qquad(\omega\in\Omega).
+$$
+The interpolation points lie in $[-b,0)$. For $t<-b$ apply the identity at $-t,-\omega$ and reflect the interpolation points into $(0,b]$. Keep points already in $[-b,b]$ unchanged.
+
+In the Newton expansion of the remainder, the order-$k$ divided difference of $z^N$ equals the sum of all monomials of total degree $N-k$ in the $k+1$ nodes. This follows from the divided-difference recursion and extends to repeated nodes by continuity. There are $\binom Nk$ monomials and every node has modulus one. The degree-$k$ Newton product has coefficient absolute sum at most $2^k$, so
+$$
+\sum_{j<D}|q_{Nj}|\le\sum_{k<D}2^k\binom Nk
+\le D[6e(1+M/b)]^{D-1}.
+$$
+The last bound uses $D\le N\le2D(1+M/b)$ on the extrapolation branches and $\binom Nk\le(eN/k)^k$.
+
+Integrate these signed point replacements against $\nu_s(dt)$. Each extrapolation branch uses at most $2D+2$ source grid cells because the source interval has length $2b$. In each source cell a fixed interpolation index gives a translation or reflection. The image cells corresponding to different indices are disjoint up to endpoints. The resulting measure therefore has a real signed density $w_s$ relative to $\nu$ with
+$$
+\|w_s\|_\infty\le1+(2D+2)D[6e(1+M/b)]^{D-1}.
+$$
+Its moments on $\Omega$ equal those of $\nu_s$, including mass one at zero frequency.
+
+Put $k=y_0/y_1$. At input one use density $(1+k)/2+(1-k)w_s/2$ relative to $\nu$. The ratio bound $|1-k|\le C_{f,L}\epsilon$ and the stated tolerance make this density differ from one by at most $1/2$, and its integral equals one. The reflected moment is $e^{-2i\omega s}\overline{\phi^0(\omega)}$, so the mixture preserves the real part of $e^{i\omega s}\phi^0(\omega)$ and scales the imaginary part by $k$. This matches the binary conditional law at every query, ordinate, and shift sign. The adaptive testing argument above then applies.
+
 For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.
 
 For a fixed $k$, the normalized cosines at $\lambda_{nk}$ perturb the orthonormal half-integer cosine basis of $L^2(0,m)$. In the Taylor expansion of their synthesis operator, the term of degree $j$ has norm at most $(m\delta)^j/j!$ by orthonormality of the corresponding cosine or sine system and $\|x^j\|_\infty=m^j$. The perturbation norm is at most $e^{m\delta}-1$, so the synthesis operator is invertible with a uniform inverse bound. Expand the derivative of $\min(x,1)$ in the perturbed cosines with coefficients $a_{nk}$. Then $\sum_n|a_{nk}|^2\le C_m$ uniformly in $k$. Integration from zero is continuous from $L^2(0,m)$ into $C([0,m])$, so $\sum_n(a_{nk}/\lambda_{nk})\sin(\lambda_{nk}x)=1$ on $[1,3]$, with uniform convergence there.
