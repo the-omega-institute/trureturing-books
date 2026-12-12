@@ -626,6 +626,145 @@ Then $B_1\le\beta(c,d)\le B_0$ and $1-c+3c^2/4-6c^3<\beta(c,d)<1-c+3c^2/4$. Bala
 
 [The adjacent technical page](appendix-m-quintic-acquisition.md) retains the complete proofs and evaluates the cubic radius coefficient at fixed $\kappa=d/\sqrt c=\alpha/\sqrt{C_0}$: it is $13/16,7/8,17/16$ on $0<\kappa<1$, $1\le\kappa<2$, $\kappa\ge2$, respectively. Away from the next excluded threshold, the error is less than $480c^4$. Near the thresholds, a uniform formula retaining norm slack bounds the error by $170c^{7/2}$ and gives a $\sqrt c$ layer below $1$ and a $c$ layer below $2$. These remain manual zero-time proofs; they do not transfer the sharp endpoints or collision witnesses to positive clocks.
 
+### How a positive clock moves the fixed-budget boundary {#sec-appm-local-quadrature-positive-clock}
+
+The sharp zero-time boundary does not transfer directly to positive time: heat converts real gauge drift into a position displacement. The following manual derivation retains the original budgets; it is not Lean verification. Fix $y,\kappa>0$ and set
+
+$$
+\begin{aligned}
+\epsilon&=\sqrt c,& C_0&=c/y^2,&\alpha&=\kappa\epsilon/y,\\
+K&=2+c,&H(c)&=\frac1{8192(2+c)^2},&T&=y^2H(c),\\
+\sigma(\kappa)&=\min\{\kappa,\sqrt{12/7}\},&H_*&=1/32768.
+\end{aligned}
+$$
+
+These budgets stay fixed within each experiment. Sources remain real-rooted exact quintics of origin order one or two, with simple remaining roots, zero canonical Gaussian coefficient, $|a|<\alpha$, nonorigin inverse-square sum at most $C_0$, both raw and stripped initial reading moduli at most $K$, and the simple-class tail cap $1/4$. No exponential is applied before heat. The scalar of the same physical source is
+
+$$
+I_F(x,h)=\operatorname{Im}\left[-y\frac{(T_{y^2h}F)'(y(x+i))}{(T_{y^2h}F)(y(x+i))}\right],\qquad
+|x|\le b,\quad 0\le h\le H(c).
+$$
+
+Centres and clocks may be independently unknown for the two candidates. For every fixed $\kappa>0$, finite constants $M_\kappa,c_\kappa>0$ exist such that, for $0<c<c_\kappa$, a unique critical robust radius $\beta_{\rm heat}\in(0,1)$ satisfies
+
+$$
+\begin{aligned}
+\left|\beta_{\rm heat}-\left(\sqrt{1-2H(c)}-2H(c)\sigma(\kappa)\sqrt c\right)\right|&\le M_\kappa c,\\
+\beta_{\rm heat}&=\sqrt{1-2H_*}-\frac{\sigma(\kappa)}{16384}\sqrt c+O_\kappa(c).
+\end{aligned}
+$$
+
+Below it there is a positive source-uniform additive scalar tolerance. At the critical radius every positive uniform tolerance fails; noiseless classification at that endpoint is left undetermined. Above it two actual quintics satisfying every original budget have identical scalars. If both candidates use the known fixed clock $h=H(c)$, their own critical radius has the same expansion; equality of the two exact radii is not asserted.
+
+**Compactification retaining the original reading.** Write $\zeta=z/y$ and use reciprocal-root coordinates
+
+$$
+P_m(\zeta)=\zeta^m\prod_{i=1}^{5-m}(1-\epsilon v_i\zeta),\qquad
+p_2=\sum_i v_i^2\le1,\quad s=\sum_i v_i,\quad |s|\le\kappa.
+$$
+
+The lowest origin coefficient stays one; zero and repeated coordinates occur only in the compactification. Actual reciprocal roots are $\epsilon v_i/y$ and the drift is $-\epsilon s/y$. For $c<1/4$ the simple tail is at most $c$. At the initial point, put $u=\epsilon v$; then
+
+$$
+q_m(i,0)=A(u)+iB_m(u),\qquad
+A(u)=\sum_i\frac{u_i}{1+u_i^2},\quad B_m(u)=m+\sum_i\frac{u_i^2}{1+u_i^2}.
+$$
+
+Stripping subtracts the real number $\sum_i u_i$; each nonorigin term has modulus $u_i^2/\sqrt{1+u_i^2}$, so the total modulus is at most $m+c\le2+c$. The simple raw modulus is at most $1+2\sqrt c\le2+c$. Thus the exact compact parameter sets are
+
+$$
+\begin{aligned}
+U&=\{v\in\mathbb R^4:p_2\le1,\ |s|\le\kappa\},\\
+V_c&=\{v\in\mathbb R^3:p_2\le1,\ |s|\le\kappa,\ A(\epsilon v)^2+B_2(\epsilon v)^2\le(2+c)^2\}.
+\end{aligned}
+$$
+
+The double-class raw modulus constraint cannot be dropped. Uniformly on the unit ball,
+
+$$
+A(\epsilon v)^2+B_2(\epsilon v)^2=4+c(4p_2+s^2)+r,\qquad |r|\le9c^2.
+$$
+
+Indeed, $|A-\epsilon s|\le\epsilon^3$ and $|A|+\epsilon|s|\le2\sqrt3\epsilon$. With $q=B_2-2$, we have $0\le cp_2-q\le c^2$ and $q^2\le c^2$; the two squared-term errors are respectively less than $4c^2$ and at most $5c^2$. Since $p_2\ge s^2/3$, feasible vectors obey $7s^2/3\le4+10c$. Conversely set $s_c=(1-2c)\sigma(\kappa)$ and take all three coordinates equal to $s_c/3$. Its squared norm is at most $4/7$, and its raw squared modulus is at most $4+4c-7c^2+16c^3<(2+c)^2$ for $0<c<1/2$. Including reflection gives
+
+$$
+\sigma(\kappa)-3c\le\max_{v\in V_c}|s|\le\sigma(\kappa)+2c.
+$$
+
+This produces $\sqrt{12/7}$; retaining only the norm budget would incorrectly give $\sqrt3$. Actual exact quintics are dense in both compact sets: contract the vector, then perturb to distinct nonzero coordinates, obtaining strict drift and norm slack. For $V_c$ the raw modulus must also improve. Put $\mathcal R(u)=A(u)^2+B_2(u)^2$; its even analyticity gives uniformly
+
+$$
+\frac d{d\lambda}\mathcal R(\lambda u)
+=2\lambda\left(4\|u\|^2+\left(\sum_i u_i\right)^2\right)+O(\lambda^3\|u\|^4)>0,
+\qquad 0<\lambda\le1,\quad 0<\|u\|\ll1.
+$$
+
+The leading term is at least $8\lambda\|u\|^2$ and uniformly dominates the remainder. Contraction therefore gives strict raw slack; the zero vector already has it. A sufficiently small generic perturbation preserves all constraints, including the stripped and simple-tail bounds proved above. This proves physical density without assuming a general raw constraint is star shaped.
+
+**Heat converts drift into centre displacement.** For a real-rooted source of degree at most five, product differentiation gives $|P^{(k)}/P|\le5!/(5-k)!$ on $\operatorname{Im}\zeta\ge1$. Hence, for $0\le h\le H_*$,
+
+$$
+\left|\frac{T_hP}{P}-1\right|\le20h+60h^2<\frac1{1000},\qquad
+T_h(\zeta f)=\zeta T_hf+2h(T_hf)'.
+$$
+
+All actual denominators are nonzero; positive heat is not assumed to preserve real-rootedness. Put $q_m^0=-(T_h\zeta^m)'/(T_h\zeta^m)$ and $j_m=\operatorname{Im}q_m^0(x+i,h)$. From $P_m=\zeta^m-\epsilon s\zeta^{m+1}+O(c)$ and the commutator above,
+
+$$
+\begin{aligned}
+q_{P_m}(\zeta,h)&=q_m^0(\zeta,h)+\epsilon s\left[1-2h(q_m^0)'(\zeta,h)\right]+O(c),\\
+I_{P_m}(x,h)&=j_m(x,h)-2h\epsilon s\,\partial_xj_m(x,h)+O(c)\\
+&=j_m(x-2h\epsilon s,h)+O(c).
+\end{aligned}
+$$
+
+On bounded centre intervals these remainders, including the needed centre and time derivatives, are uniform: finite polynomial heat, compactness and the denominator bound supply analytic Taylor estimates. The real first-order offset disappears on taking the imaginary part, while its heat-induced displacement remains. Direct calculation gives
+
+$$
+\begin{aligned}
+j_1(x,h)&=\frac1{1+x^2},&
+j_2(x,h)&=\frac{2(x^2+1-2h)}{(x^2-1+2h)^2+4x^2},\\
+b_0(h)&=\sqrt{1-2h},&j_2(b_0(h),h)&=1,\qquad
+\partial_xj_2(b_0(h),h)=-\frac1{b_0(h)}.
+\end{aligned}
+$$
+
+**Endpoint localization and the robust threshold.** Let $S_c(b)$ be the maximum scalar over $U$, $|x|\le b$, $0\le h\le H(c)$, and $D_c(b)$ the corresponding minimum over $V_c$. Compactness, continuity and physical density identify these with the physical supremum and infimum. Substituting $x=br$, $|r|\le1$, proves continuity in $b$; $S_c$ is nondecreasing and $D_c$ nonincreasing. Near one, $S_c(b)=1+O_\kappa(c)$: the zero vector gives one, while $j_1\le1-a x^2$ and its first-order perturbation is bounded by $C\epsilon|x|$. Completing the square proves the upper bound and places a maximizing centre at $O(\epsilon)$.
+
+The double minimum occurs exactly at $x=\pm b,h=H(c)$. To justify this, the zero-time baseline $2/(1+x^2)$ has a fixed strict gap between $|x|\le9/10$ and outer endpoints near one; it persists throughout $[0,H_*]$ and under the uniform small-$c$ perturbation. Derivative signs on the outer strip follow directly from these polynomials:
+
+$$
+\begin{aligned}
+\mathcal D&=(x^2-1+2h)^2+4x^2,\\
+N_x&=(1+x^2)^2+4h(1-x^2)-12h^2,&\partial_xj_2&=-4xN_x/\mathcal D^2,\\
+N_h&=3x^4+2x^2-1+4h(x^2+1)-4h^2,&\partial_hj_2&=-4N_h/\mathcal D^2.
+\end{aligned}
+$$
+
+On $9/10\le|x|\le11/10$, $0\le h\le H_*$, both $N_x,N_h>0$: the perturbation in the first is less than $1/1000$ in absolute value, while $(1+x^2)^2\ge1$; the heat-free part of the second exceeds two. The denominator has positive lower and finite upper bounds there, so both negative derivatives have uniform strict margins, preserved by the actual sources in $C^1$. Moving outwards in position and forwards in time reduces the reading. Reflecting all reciprocal roots reflects the centre, so the two endpoint envelopes agree. Thus
+
+$$
+D_c(b)=\min_{v\in V_c}I_{P_2}(b,H(c)),\qquad
+D_c(\beta_{\rm heat})=S_c(\beta_{\rm heat}).
+$$
+
+Each function in the first minimum has a negative $b$ derivative uniformly bounded away from zero. Using a minimizing vector at the smaller endpoint and integrating proves that $D_c$, hence $D_c-S_c$, is locally strictly decreasing. The gap is positive at radius zero and negative at $b=1$, since $H(c)\to H_*>0$, $j_2(1,H(c))<1$ and $S_c(1)\ge1$. Uniform baseline estimates confine every zero to a small neighbourhood of $b_0(H(c))$. Continuity and strict decrease give exactly one zero; global monotonicity makes the gap positive below it and negative above it.
+
+Half the positive gap is the midpoint threshold tolerance. At the critical point physical density supplies opposite-label records arbitrarily close together, whose midpoint defeats every positive uniform tolerance. Above it, density supplies an actual simple reading $s_0<2$ and a smaller actual double endpoint reading. At centre zero the same double source and clock give $2+O(\epsilon)>s_0$; nonzero denominators and the intermediate value theorem yield an exact scalar collision. Larger radii reuse a witness just above the threshold. The same proof works with both clocks fixed at $H(c)$: the simple-envelope bound $1+O(c)$ and centre-zero comparison still hold.
+
+**Leading displacement.** Write $H=H(c)$ and $b_0=b_0(H)$. Nearby, $\ell(b,H)=-2H\partial_xj_2(b,H)>0$; the drift-support bound and heat expansion give
+
+$$
+\begin{aligned}
+D_c(b)&=j_2(b,H)-\epsilon\sigma(\kappa)\ell(b,H)+O_\kappa(c),\\
+0&=-\frac{\beta_{\rm heat}-b_0}{b_0}-\frac{2H\epsilon\sigma(\kappa)}{b_0}+O_\kappa(c).
+\end{aligned}
+$$
+
+For the first line use the support upper bound for a lower estimate, and the feasible reflected equal-coordinate vector above for an upper estimate. The threshold equation first gives $\beta_{\rm heat}=b_0+O_\kappa(\epsilon)$; Taylor expansion at $b_0$ then gives the second line. Multiplication by $b_0$ proves the radius estimate, and $H(c)=H_*+O(c)$ gives its alternative expansion. The fixed-clock problem has the same calculation.
+
+The constants $M_\kappa,c_\kappa$ are existential and unevaluated. This asymptotic result does not evaluate the complete positive-time minimax curve or exact optimizers, and it does not replace the earlier explicit zero-time estimates. Collisions concern the scalar only, not equality of full complex readings, actual $\Xi$ simplicity or other arithmetic generalizations. The following two positive-time operating points retain their explicit noise constants.
+
 ### A wider position interval throughout the original heat window {#sec-appm-local-quadrature-wider-window}
 
 Now restore degree at most five, the original inverse-square budget and the original $K,T$, without changing any physical parameter. The actual denominator bound, $|q_F|<6$ and heat error $1/200$ hold at every real centre. For independently unknown $|R_s|,|R_m|\le3y/4$ and $t_s,t_m\in[0,T]$, the initial simple reading is at most $M<253/200$ and the initial double reading is at least $32/25$. Applying the heat error separately gives

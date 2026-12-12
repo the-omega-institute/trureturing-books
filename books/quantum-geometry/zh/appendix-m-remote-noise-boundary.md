@@ -626,6 +626,145 @@ $$
 
 [相邻专题页](appendix-m-quintic-acquisition.md)保留这些估计的完整证明，并计算固定 $\kappa=d/\sqrt c=\alpha/\sqrt{C_0}$ 时的三次半径系数：在 $0<\kappa<1$、$1\le\kappa<2$、$\kappa\ge2$ 三个区间分别为 $13/16,7/8,17/16$。与下一个被排除阈值保持距离时，误差小于 $480c^4$。在阈值附近，保留范数松弛量的统一公式将误差控制为 $170c^{7/2}$，并给出从下方趋近 $1$ 的 $\sqrt c$ 过渡层和趋近 $2$ 的 $c$ 过渡层。这些仍是手工零时刻证明，不把尖锐端点或碰撞见证转移到正时钟。
 
+### 正时钟如何移动固定预算边界 {#sec-appm-local-quadrature-positive-clock}
+
+零时刻的锐界不能直接搬到正时刻：热流把实规范漂移转成位置偏移。以下给出保留原始预算的手工推导，不是 Lean 验证。固定 $y,\kappa>0$，令
+
+$$
+\begin{aligned}
+\epsilon&=\sqrt c,& C_0&=c/y^2,&\alpha&=\kappa\epsilon/y,\\
+K&=2+c,&H(c)&=\frac1{8192(2+c)^2},&T&=y^2H(c),\\
+\sigma(\kappa)&=\min\{\kappa,\sqrt{12/7}\},&H_*&=1/32768.
+\end{aligned}
+$$
+
+每次实验中的这些预算固定。源仍是精确五次实根多项式，原点阶数为一或二，其余根单重；典范高斯系数为零，$|a|<\alpha$，非零根逆平方和不超过 $C_0$，原始及剥离的初始读数模均不超过 $K$，单根类仍有 $1/4$ 尾预算。不在热流前乘指数。记同一物理源的标量为
+
+$$
+I_F(x,h)=\operatorname{Im}\left[-y\frac{(T_{y^2h}F)'(y(x+i))}{(T_{y^2h}F)(y(x+i))}\right],\qquad
+|x|\le b,\quad 0\le h\le H(c).
+$$
+
+两个候选的中心与时钟可独立未知。对每个固定 $\kappa>0$，存在有限 $M_\kappa,c_\kappa>0$，使 $0<c<c_\kappa$ 时有唯一临界稳健半径 $\beta_{\rm heat}\in(0,1)$，满足
+
+$$
+\begin{aligned}
+\left|\beta_{\rm heat}-\left(\sqrt{1-2H(c)}-2H(c)\sigma(\kappa)\sqrt c\right)\right|&\le M_\kappa c,\\
+\beta_{\rm heat}&=\sqrt{1-2H_*}-\frac{\sigma(\kappa)}{16384}\sqrt c+O_\kappa(c).
+\end{aligned}
+$$
+
+半径更小时有源一致的正加性标量容差；在临界点，每个正一致容差都失败，但这里不判定该点的无噪声分类；更大时有两个满足全部原始预算的实际五次源，标量恰好相同。若两个候选都使用已知固定时钟 $h=H(c)$，其自身的临界半径也有同一展开，未断言两种精确半径相等。
+
+**保留原始读数的紧化。** 写 $\zeta=z/y$，用逆根坐标
+
+$$
+P_m(\zeta)=\zeta^m\prod_{i=1}^{5-m}(1-\epsilon v_i\zeta),\qquad
+p_2=\sum_i v_i^2\le1,\quad s=\sum_i v_i,\quad |s|\le\kappa.
+$$
+
+原点最低系数始终为一；零坐标与重复坐标只在紧化中使用。实际逆根是 $\epsilon v_i/y$，漂移为 $-\epsilon s/y$。当 $c<1/4$，单根尾至多为 $c$。在初始点，令 $u=\epsilon v$，则
+
+$$
+q_m(i,0)=A(u)+iB_m(u),\qquad
+A(u)=\sum_i\frac{u_i}{1+u_i^2},\quad B_m(u)=m+\sum_i\frac{u_i^2}{1+u_i^2}.
+$$
+
+剥离读数减去实数 $\sum_i u_i$，其非原点各项模为 $u_i^2/\sqrt{1+u_i^2}$，故总模至多 $m+c\le2+c$。单根原始读数模至多 $1+2\sqrt c\le2+c$。因此两个精确紧参数集为
+
+$$
+\begin{aligned}
+U&=\{v\in\mathbb R^4:p_2\le1,\ |s|\le\kappa\},\\
+V_c&=\{v\in\mathbb R^3:p_2\le1,\ |s|\le\kappa,\ A(\epsilon v)^2+B_2(\epsilon v)^2\le(2+c)^2\}.
+\end{aligned}
+$$
+
+双根类的原始模约束不能删去。在单位球上一致地有
+
+$$
+A(\epsilon v)^2+B_2(\epsilon v)^2=4+c(4p_2+s^2)+r,\qquad |r|\le9c^2.
+$$
+
+确实，$|A-\epsilon s|\le\epsilon^3$、$|A|+\epsilon|s|\le2\sqrt3\epsilon$；令 $q=B_2-2$，则 $0\le cp_2-q\le c^2$、$q^2\le c^2$，两平方项误差分别小于 $4c^2$ 与不超过 $5c^2$。由 $p_2\ge s^2/3$，可行向量满足 $7s^2/3\le4+10c$。反之取 $s_c=(1-2c)\sigma(\kappa)$ 与三项均为 $s_c/3$ 的向量；其范数平方至多 $4/7$，原始模平方至多 $4+4c-7c^2+16c^3<(2+c)^2$，其中 $0<c<1/2$。连同反射得
+
+$$
+\sigma(\kappa)-3c\le\max_{v\in V_c}|s|\le\sigma(\kappa)+2c.
+$$
+
+这正是 $\sqrt{12/7}$ 的来源；只保留范数预算会错误地给出 $\sqrt3$。实际精确五次源在这两个紧集中稠密：先缩小向量，再微扰为非零互异坐标，便有严格漂移及范数余量。对 $V_c$ 还须证明原始模也改善。令 $\mathcal R(u)=A(u)^2+B_2(u)^2$；其解析偶性给出一致展开
+
+$$
+\frac d{d\lambda}\mathcal R(\lambda u)
+=2\lambda\left(4\|u\|^2+\left(\sum_i u_i\right)^2\right)+O(\lambda^3\|u\|^4)>0,
+\qquad 0<\lambda\le1,\quad 0<\|u\|\ll1.
+$$
+
+主项至少 $8\lambda\|u\|^2$，一致支配余项。故缩小后原始模有严格余量；零向量本来就有严格余量。足够小的泛型微扰保持全部约束，先前证明的剥离模与单根尾界也保持。这证明了实际源的稠密性，而非假设一般原始模约束呈星形。
+
+**热流把漂移变成中心偏移。** 对实根次数至多五的源，在 $\operatorname{Im}\zeta\ge1$ 上乘积微分给出 $|P^{(k)}/P|\le5!/(5-k)!$。因此对 $0\le h\le H_*$，
+
+$$
+\left|\frac{T_hP}{P}-1\right|\le20h+60h^2<\frac1{1000},\qquad
+T_h(\zeta f)=\zeta T_hf+2h(T_hf)'.
+$$
+
+所有实际分母均非零；没有假设正热流保持实根。记 $q_m^0=-(T_h\zeta^m)'/(T_h\zeta^m)$、$j_m=\operatorname{Im}q_m^0(x+i,h)$。由 $P_m=\zeta^m-\epsilon s\zeta^{m+1}+O(c)$ 和上述交换恒等式，得到
+
+$$
+\begin{aligned}
+q_{P_m}(\zeta,h)&=q_m^0(\zeta,h)+\epsilon s\left[1-2h(q_m^0)'(\zeta,h)\right]+O(c),\\
+I_{P_m}(x,h)&=j_m(x,h)-2h\epsilon s\,\partial_xj_m(x,h)+O(c)\\
+&=j_m(x-2h\epsilon s,h)+O(c).
+\end{aligned}
+$$
+
+在有界中心区间上，这些余项及所需中心、时间导数一致受控：有限多项式热流、紧性和分母下界保证其解析 Taylor 界。取虚部时实的一阶偏置消失，但热诱导的位置偏移保留。直接计算
+
+$$
+\begin{aligned}
+j_1(x,h)&=\frac1{1+x^2},&
+j_2(x,h)&=\frac{2(x^2+1-2h)}{(x^2-1+2h)^2+4x^2},\\
+b_0(h)&=\sqrt{1-2h},&j_2(b_0(h),h)&=1,\qquad
+\partial_xj_2(b_0(h),h)=-\frac1{b_0(h)}.
+\end{aligned}
+$$
+
+**端点定位与稳健阈值。** 令 $S_c(b)$ 为 $U$、$|x|\le b$、$0\le h\le H(c)$ 上的最大标量，$D_c(b)$ 为 $V_c$ 上同一区间内的最小标量。紧性、连续性和物理稠密性使它们等于实际源的上、下确界。代入 $x=br$、$|r|\le1$ 得二者关于 $b$ 连续；$S_c$ 不减，$D_c$ 不增。在一附近，$S_c(b)=1+O_\kappa(c)$：零向量给出一；而 $j_1\le1-a x^2$，一阶扰动至多 $C\epsilon|x|$，配方给出上界，最大点为 $O(\epsilon)$。
+
+双根最小点恰在 $x=\pm b,h=H(c)$。为核实这一步，零时刻基线 $2/(1+x^2)$ 在 $|x|\le9/10$ 与接近一的外端点间有固定严格间隙；它在整个 $[0,H_*]$ 及小 $c$ 的一致扰动下仍保持。外带上的导数符号由以下多项式直接给出：
+
+$$
+\begin{aligned}
+\mathcal D&=(x^2-1+2h)^2+4x^2,\\
+N_x&=(1+x^2)^2+4h(1-x^2)-12h^2,&\partial_xj_2&=-4xN_x/\mathcal D^2,\\
+N_h&=3x^4+2x^2-1+4h(x^2+1)-4h^2,&\partial_hj_2&=-4N_h/\mathcal D^2.
+\end{aligned}
+$$
+
+在 $9/10\le|x|\le11/10$、$0\le h\le H_*$，有 $N_x,N_h>0$：第一式的扰动绝对值小于 $1/1000$，而 $(1+x^2)^2\ge1$；第二式的无热主项大于二。分母在此带有正下界及有限上界，故两个负导数有一致严格余量，实际源的 $C^1$ 扰动保持符号。把中心向外、时钟向后移动便降低读数。反射全部逆根同时反射中心，所以两侧端点包络相同，因而
+
+$$
+D_c(b)=\min_{v\in V_c}I_{P_2}(b,H(c)),\qquad
+D_c(\beta_{\rm heat})=S_c(\beta_{\rm heat}).
+$$
+
+第一式中各函数的 $b$ 导数一致为负且远离零；使用较小端点的极小向量并积分，便知 $D_c$ 局部严格递减，故 $D_c-S_c$ 也如此。中心半径零处间隙为正，而 $b=1$ 处为负，因为 $H(c)\to H_*>0$、$j_2(1,H(c))<1$ 且 $S_c(1)\ge1$。一致基线估计把所有零点局限在 $b_0(H(c))$ 的小邻域，故连续性与严格递减给出唯一零点。全局单调性使更小半径的间隙为正、更大的为负。
+
+正间隙的一半给出中点阈值的容差。临界点的物理稠密性给出任意接近的相反标签记录，中点使任何正一致容差失败。超过临界点，先由稠密性取实际单根读数 $s_0<2$ 与更低的实际双根端点读数；同一双根源在同一时钟的中心零处为 $2+O(\epsilon)>s_0$。非零分母与介值定理便给出精确标量碰撞。更大半径沿用刚越过阈值的见证。若两源时钟都固定为 $H(c)$，相同证明仍成立；单根包络的 $1+O(c)$ 界和中心零处比较均保持。
+
+**首项位移。** 写 $H=H(c)$、$b_0=b_0(H)$。在其邻域内 $\ell(b,H)=-2H\partial_xj_2(b,H)>0$，由漂移支撑界和热流展开，
+
+$$
+\begin{aligned}
+D_c(b)&=j_2(b,H)-\epsilon\sigma(\kappa)\ell(b,H)+O_\kappa(c),\\
+0&=-\frac{\beta_{\rm heat}-b_0}{b_0}-\frac{2H\epsilon\sigma(\kappa)}{b_0}+O_\kappa(c).
+\end{aligned}
+$$
+
+第一式的下界用支撑上界，上界用前述可行的反射等坐标向量。阈值等式先给出 $\beta_{\rm heat}=b_0+O_\kappa(\epsilon)$，再在 $b_0$ 处 Taylor 展开即得第二式；乘以 $b_0$ 证明所述半径估计。由 $H(c)=H_*+O(c)$ 得另一展开。固定时钟问题有同一计算。
+
+常数 $M_\kappa,c_\kappa$ 只证存在，未数值求出；这个渐近结论不计算完整正时刻极小极大曲线或精确优化者，也不替代先前带显式常数的零时刻估计。这里的碰撞只涉及标量，不是完整复读数相等，更不推出实际 $\Xi$ 的单纯性或其他算术推广。下面保留两组有显式噪声常数的正时刻工作点。
+
 ### 整个原始热时间窗内的较宽位置范围 {#sec-appm-local-quadrature-wider-window}
 
 现在恢复次数至多五、原始平方倒数预算以及原来的 $K,T$，不改任何物理参数。前面的实际分母、$|q_F|<6$ 和热误差 $1/200$ 在全部实中心成立。对于各自独立未知的 $|R_s|,|R_m|\le3y/4$、$t_s,t_m\in[0,T]$，初始简单源虚部至多 $M<253/200$，初始二重源虚部至少 $32/25$。分别施加热误差便得
