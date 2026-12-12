@@ -163,6 +163,40 @@ If each frame independently prepares a normalized real integer vector in the com
 
 **How many frames can one direction measurement supply? (Manual derivation.)** Measure a single qubit with the spin-coherent measurement $F(dv)=(I+v\cdot\sigma)d\Omega/(4\pi)$ and retain outcomes in the standard positive octant $O$. At each subdivision, read the branch containing that direction. Three subdivisions give one frame. Reading $N$ frames requires only $64^N$ cells and one outside outcome. A cell $C$ has effect $F(C)=(\Omega_C I+A_C\cdot\sigma)/(4\pi)$, where $\Omega_C$ is its solid angle and $A_C=\frac12\oint_{\partial C}v\times dv$ is its vector area with the positively oriented boundary. The octant effect is $B=(2I+\sigma_x+\sigma_y+\sigma_z)/16$. The maximally mixed input samples the octant uniformly in area. For an input with Bloch vector $r$, the conditional density relative to uniform area is $(1+r\cdot v)/(1+(r_x+r_y+r_z)/2)$. [Spin-coherent measurement](https://arxiv.org/abs/2107.12396)
 
+<a id="robin-depth20-three-label-born"></a>
+
+**What is the probability of reading zero after a hit under one of three cyclic labelings? (Manual derivation and interval check.)** Take the minimizing parent address $q_*=2523759673263656795310646970031865500$ at frame 20. For one labeling, let $P_0$ be the cell that reads $q_*$ and $Q_0$ its child that actually reads zero in the next frame. Cyclically permute the standard axes by $0\to1\to2\to0$ to obtain the cells for the other two labelings. The parent word chooses the center and then a corner. The three parent cells therefore lie in distinct corner children and have disjoint interiors. Write $P$ and $Q$ for the unions of the parent and child cells, respectively. [Replay of the minimizing parent address](https://github.com/the-omega-institute/trureturing-experiments/blob/8e2d6b19d20e75f27d520b28017335cd6b963721/experiments/quantum-geometry/replay/robin-depth20-minimum.py)
+
+Set $\mathbf d=(1,1,1)/\sqrt3$ and $c_S=\mathbf d\cdot A_S/\Omega_S$. For $S=P_0,Q_0$, its three rotations have total area $3\Omega_S$ and vector area $3\Omega_Sc_S\mathbf d$, since the components transverse to $\mathbf d$ cancel. Let $z\in[-1,1]$ be the projection of the input's Bloch vector onto this axis. The measurement effects give
+
+$$
+\Pr(Q\mid P)=p(z)=\frac{\Omega_{Q_0}}{\Omega_{P_0}}\,
+\frac{1+zc_{Q_0}}{1+zc_{P_0}}.
+$$
+
+The parent has positive area, so $|c_{P_0}|<1$. The sign of $p'(z)$ is the sign of $c_{Q_0}-c_{P_0}$. Substitution at $z=\pm1$ gives the extrema over input states.
+
+For the replay, expand $q_*$ in base four and remove the leading sentinel $1$. Apply the remaining $60$ cuts from the most significant digit onward, starting with the three coordinate unit vectors. A corner digit $i$ retains column $i$ and adds it to the other two columns. A center digit $3$ replaces the columns with $(w_0+w_1,w_1+w_2,w_2+w_0)$ in that order. Append three $0$ digits to obtain $Q_0$. For the resulting positively oriented integer vertices $a,b,c$, evaluate
+
+$$
+\Omega=2\arctan\frac{\det(a,b,c)}{\|a\|\|b\|\|c\|+(a\cdot b)\|c\|+(b\cdot c)\|a\|+(c\cdot a)\|b\|},
+$$
+
+$$
+A=\frac12\sum_{(u,v)=(a,b),(b,c),(c,a)}
+\arctan\frac{\|u\times v\|}{u\cdot v}\,\frac{u\times v}{\|u\times v\|}.
+$$
+
+The edge dot products here are all positive. The vector-area formula multiplies the central angle of each short geodesic edge by its oriented unit normal, then sums over the three edges. [Solid-angle formula of van Oosterom and Strackee](https://doi.org/10.1109/TBME.1983.325207)
+
+Real ball arithmetic at both 512 and 768 bits checks the direct three-cell sum and the axial projection. Both precisions give $c_{Q_0}>c_{P_0}$ and
+
+$$
+0.15340995653934875428<p(z)<0.15340995653934875440.
+$$
+
+For a maximally mixed input conditioned on the root octant, the parent event itself has probability $6\Omega_{P_0}/\pi\approx2.89688\cdot10^{-38}$. The direction is measured once. The $15.341\%$ is the next-frame hit probability given the parent event.
+
 After $r\ge1$ frames, choose any representative direction in each closed cell and assign it the cell's conditional Born probability. Let $W_\infty$ be the smallest essential maximum angular distance over all couplings of this discrete distribution and the measured one. The [cell diameters in §30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md#sec-ch30-7-3) give
 
 $$
