@@ -420,6 +420,8 @@ A logarithmic upper bound and optimal coefficient at arbitrary $H$, small-positi
 a bounded value remainder or second term, and the inner dual atom extremum remain unresolved.
 At zero tolerance the full class is exactly feasible but every feasible law has infinite expected actual length;
 the constant-path zero-cost threshold and strict boundary are proved in the [tolerance analysis](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-slack).
+[Gaussian model mixtures, fixed thresholds and forward grids](appendix-a-native-rh-gaussian-mixtures.md)
+gives finite-window error floors, actual path costs and a necessary coarse-width population for that construction subclass, while retaining the full-class problem at arbitrary horizons.
 The following speed-cap and proper-time results retain their respective constant-speed scope.
 
 ## A sharp speed order for constant-speed native circles

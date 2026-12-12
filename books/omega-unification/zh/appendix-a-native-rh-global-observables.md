@@ -410,6 +410,7 @@ $$
 每个竞争律均具有正转向时长；[二值基准](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-binary)保留其自身的精确代价展开。
 值函数余项这里只是 $o_H(D)$。任意 $H$ 的对数上界与最优系数、小正容差最小律及唯一性、值的有界余项或第二项、对偶内原子极值仍未确定。
 零容差下完整类精确可行而每个律期望实际长度无穷；常路径的零代价阈值与严格边界见[容差分析](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-circle-slack)。
+[高斯模型混合、固定阈值与前向网格](appendix-a-native-rh-gaussian-mixtures.md)进一步给出该构造子类的有限时窗误差下界、实际路径代价与必要的粗网格模型比例，并保留任意跨度的全类问题。
 以下限速与固有时结果继续针对其各自的常速类。
 
 ## 常速原生圆轨道的尖锐限速阶
