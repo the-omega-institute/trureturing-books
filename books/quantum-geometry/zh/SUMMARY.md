@@ -343,6 +343,7 @@
 - [附录 J 有限环境退相干历史实现与饱和障碍](appendix-j.md)
   - [J.1 有限环境的历史实现与饱和障碍](ch04-s02-s02-finite-environment-histories.md)
   - [J.2 独立选胞的整条历史与副本预算](appendix-j-s02-klein64-path-sampling.md)
+    - [J.2.1 有限前缀的精度、读长与存储](appendix-j-s02-s01-klein64-lcm-prefix.md)
   - [J.3 逐拍穿喉的闭合帧：分类、失稳与对称保护](appendix-j-s03-klein64-closed-frames.md)
     - [J.3.1 闭合帧的算术指数与有理代表](appendix-j-s03-s01-klein64-arithmetic-index.md)
     - [J.3.2 三维整数紧标架与七槽有理投影](appendix-j-s03-s02-ternary-integer-tight-frames.md)

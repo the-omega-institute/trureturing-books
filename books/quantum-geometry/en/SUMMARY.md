@@ -343,6 +343,7 @@
 - [Appendix J Finite-Environment Decoherence Histories and Saturation Obstructions](appendix-j.md)
   - [J.1 Finite-environment histories and saturation obstructions](ch04-s02-s02-finite-environment-histories.md)
   - [J.2 Independent cell draws over an infinite history](appendix-j-s02-klein64-path-sampling.md)
+    - [J.2.1 Precision, reading time, and memory from finite prefixes](appendix-j-s02-s01-klein64-lcm-prefix.md)
   - [J.3 Closed frames of the throat beat: classification, instability, and symmetry protection](appendix-j-s03-klein64-closed-frames.md)
     - [J.3.1 Arithmetic indices and rational representatives of closed frames](appendix-j-s03-s01-klein64-arithmetic-index.md)
     - [J.3.2 Three-dimensional integer tight frames and seven-slot rational projections](appendix-j-s03-s02-ternary-integer-tight-frames.md)
