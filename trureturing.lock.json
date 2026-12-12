@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "97bbc339d2928e9a425754bc2d3638f4be90f38b",
-  "pinned_at": "2026-12-12T07:48:15Z",
+  "commit": "2fa0a077f363b177d305e9227b98de2fa7a90077",
+  "pinned_at": "2026-12-12T08:00:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2462,6 +2462,19 @@
       "statement_id": "sha256:0c3cc0b1ead745cabfd4b94ec620557441a9f5f6786f0e7348e0128495d8b5f2",
       "line": 538,
       "signature": "theorem fixed_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.moving_cap_weak_gap_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:ca8195b27f3250aa6d1fc4c2e4b79745d2d32a870635ab0fc8fb99a3724002f9",
+      "line": 353,
+      "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -41,4 +41,30 @@ $$
 令 $g=y\varepsilon^{1/(n+3)}$，比较化为在 $y>0$ 上求 $ay^n+b/y^3$ 的最小值。乘以正的三次幂将下界化为多项式不等式。试探样本取 $y=k$ 与反对角单位方向。其均值在 $c>\rho$ 时取 $m_*$，在 $c\le\rho$ 时取 $1-g$。完整证明由 Lean 内核检查。
 :::
 
-曲率超额在临界值以下为 $\varepsilon^{1/4}$ 阶，在临界值及其上方为 $\varepsilon^{2/5}$ 阶。对于每个固定的 $c\in(0,1)$，份额可以取区间两端。若让 $c$ 随 $\varepsilon$ 变化，还需对 $c$ 一致的估计，包括穿过临界值的情形。[弱间距与小上限的联动曲率](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-joint-curvature-limit)
+曲率超额在临界值以下为 $\varepsilon^{1/4}$ 阶，在临界值及其上方为 $\varepsilon^{2/5}$ 阶。对于每个固定的 $c\in(0,1)$，份额可以取区间两端。 [弱间距与小上限的联动曲率](appendix-m-nyman-weighted-sampling.md#thm-app-m-nyman-joint-curvature-limit)
+
+## 上限随间距权重移动
+
+固定上限的公式分别处理临界值两侧。若上限到临界值的距离与最优半间距同阶，重复深度的自由最优点到边界的距离也进入极限系数。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-weak-gap title="移动上限穿过径向临界值时的曲率极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic"}
+令 $\rho$ 为 $P(\rho)=0$ 的唯一实根，它位于 $(0,1)$。取 $t=\varepsilon^{1/5}\downarrow0$，设 $w(t)=(1-\rho/c(t))/t\to w\in\mathbb R$。这推出 $c(t)\to\rho$。锚定权重为一，内外间距权重分别为 $t^5s(t)$ 和 $t^5(1-s(t))$，其中 $s(t)$ 最终落在 $[0,1]$。令 $Q(t)=Q_{c(t)}(t^5)$，并设
+$$
+A=\frac{30\rho^2-33\rho+36}{1-\rho},\qquad
+b=\frac{\rho^2-2\rho+4}{4(2-\rho)(1-\rho)},\qquad
+D=\frac{\rho(76-106\rho+72\rho^2)}{4(1-\rho)^2}.
+$$
+写 $x_+=\max(0,x)$。在同一个移动上限处扣除纯锚定下确界，得到
+$$
+\lim_{t\downarrow0}
+\frac{Q(t)-q_{c(t)}(\min(1,\rho/c(t)))}{t^2}
+=\inf_{y>0}\left[Ay^2+\frac b{y^3}
++D\big((y-w)_+^2-(-w)_+^2\big)\right].
+$$
+:::
+
+::: proof
+以 $ty$ 为半间距、$1-tr$ 为平均深度，可行性给出 $r\ge y$。自由纯锚定最优平均深度对应 $r=w(t)$，所以径向比较取到 $r=\max(y,w(t))$，而其纯锚定基线取到 $r=\max(0,w(t))$。对趋近下确界的样本，锚定海森矩阵在消去方向混合项后给出二次半间距下界。两种间距海森项乘以半间距的三次方后联合趋于 $b$，因此份额本身可以不收敛。正部平方的统一估计控制所有可行的 $y$。试探点取上述平均深度和反对角单位方向，给出相同的极限。完整证明由 Lean 内核核验。
+:::
+
+当 $w=0$ 时，系数由 $(A+D)y^2+b/y^3$ 的最小值给出。若 $w\ge (3b/(2A))^{1/5}$，$Ay^2+b/y^3$ 的最优点已满足 $y\le w$，因此径向项在最优点为零。定理适用于有限 $w$，也包含份额取零或一的情形。
