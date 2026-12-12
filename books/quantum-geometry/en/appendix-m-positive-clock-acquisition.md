@@ -452,6 +452,145 @@ At $h=0$, $R=1$, recovering the earlier zero-clock first switch. At every listed
 
 Every compact maximizer in the window has repeated nonorigin reciprocal coordinates. Actual distinct-root sources therefore never attain the peak, including at the tie. Conversely, contract any compact maximizing vector, then perturb generically within its norm and strict-drift slack to obtain four distinct nonzero real reciprocals. The raw modulus stays at most $1+2\sqrt c\le2+c$, the stripped modulus at most $1+c\le2+c$, and the simple tail at most $c<1/4$. The heat readings of these actual exact quintics converge to the compact peak by the nonzero denominator bound. Thus the maximum is the unattained physical supremum. This only gives a simple-envelope plateau on the balanced side: the double envelope still depends on the drift cap, so no positive-clock acquisition-radius plateau or new radius coefficient follows. All preceding fixed-cap results and the double, endpoint and radius arguments below retain their own scopes.
 
+**Near-optimal readings and two source orbits.** The exact maximizer classification leaves an observation question: does a scalar close to the maximum force its source close to the actual winning orbit? In the first-switch window, uniform stability must retain both candidate orbits and their exact branch gaps. This remains a manual derivation, with all preceding budgets, $\lambda\in\mathcal I$, $h\in[0,H_*]$ and centre radii retained; the common small-budget cutoff may be reduced throughout. Set
+
+$$
+\begin{aligned}
+W_0&=\{\pi v_0:\pi\in\mathfrak S_4\},&
+W_1&=\{\sigma\pi v_\kappa:\pi\in\mathfrak S_4,\ \sigma\in\{-1,1\}\},\\
+\Delta_0&=S-B,&\Delta_1&=S-E_1,&r&=\|v\|^2.
+\end{aligned}
+$$
+
+All distances are Euclidean in the $v$ coordinates, minimized over root permutations and common reflection: actual nonorigin reciprocal-root distance divided by $\sqrt{C_0}$, rather than an arbitrary polynomial-coefficient or root-position distance. Constants $a>0$ and $C<\infty$, independent of the listed parameters, exist such that every $v\in U$ at sufficiently small $c>0$ satisfies
+
+$$
+\begin{aligned}
+S-M(c,v,h)&\ge ac(1-r)
++a\min_{j\in\{0,1\}}\{c^2\operatorname{dist}(v,W_j)^2+\Delta_j\},\\
+S-M(c,v,h)\le\rho&\ \Longrightarrow\quad
+1-r\le C\rho/c,\qquad
+\operatorname{dist}(v,W_0\cup W_1)\le C\sqrt\rho/c.
+\end{aligned}
+$$
+
+Thus $\rho=O(c^3)$ forces only an $O(c^2)$ norm deficit and $O(\sqrt c)$ distance to the union of the two orbits. These constants and the common budget cutoff are existential results, not numerical certificates for a specified finite budget.
+
+First strengthen the preceding sphere-chart proof to retain exact gaps. In a balanced chart, exact stationarity and the uniformly negative Hessian give the first line below; in a 3:1 chart, the preceding multiplier and Lagrangian inequality give the second:
+
+$$
+\begin{aligned}
+S-M(c,v(z),h)&\ge\Delta_0+\eta c^2\|z\|^2,\\
+S-M(c,v(z),h)&\ge\Delta_1+c^2\tau[\kappa-g(z)]
++\eta c^2\|z-z_\delta\|^2,\\
+\tau&=2A(h)\lambda\epsilon/3+O(\epsilon^2)>0.
+\end{aligned}
+$$
+
+When taking the Hessian, $\tau$ is fixed at the candidate maximizer's multiplier. Reflected charts use $g=-\sum_i v_i$, making the drift slack $\kappa-|s|$ in either case. On the finitely many fixed small chart balls, coordinate maps and their inverses are uniformly Lipschitz, so coordinate differences and Euclidean distances to the associated orbit points are uniformly comparable. The exact $\Delta_j$ has not been multiplied by a loss factor.
+
+Every feasible sphere point outside these charts also has a uniform deficit. Remove the chart interiors from the fixed compact set $\{u:\|u\|=1,\ |\sum_i u_i|\le1\}$. The function $p_4-1/4$ has a positive lower bound there: its zeros are precisely the covered equal-magnitude sign vertices, while same-sign vertices have sums $\pm2$ and are excluded. Comparing with the feasible $v_0$ therefore gives some $\gamma>0$ such that
+
+$$
+S-M(c,u,h)\ge B-M(c,u,h)
+=A(h)c^2[p_4(u)-1/4]+O(c^3)\ge\gamma c^2.
+$$
+
+On the sphere the orbit distances are at most two, and the preceding $\mathcal Q$ expansion gives $|E_1-B|=O(c^3)$. Reducing a fixed positive coefficient therefore combines the local estimates and the outside deficit into the stated sphere stability bound.
+
+The whole ball remains to be covered without radially enlarging a source at an active drift cap. For $r\ge1/2$, write $e=(1,1,1,1)$, $q=v-(s/4)e$, and use the sum-preserving path
+
+$$
+\begin{aligned}
+v_R&=(s/4)e+\sqrt{\frac{R-s^2/4}{r-s^2/4}}\,q,
+\qquad r\le R\le1,&u&=v_1,\\
+\sum_i(v_R)_i&=s,&\|v_R\|^2&=R,&
+\left\|\frac{dv_R}{dR}\right\|&\le1.
+\end{aligned}
+$$
+
+Since $|s|\le\kappa<1$, the denominator $r-s^2/4\ge1/4$ and the entire path preserves drift feasibility. The $C^1_v$ peak expansion gives $\nabla_vM=2cv+O(c^2)$, while $v_R\cdot dv_R/dR=1/2$. Hence
+
+$$
+\begin{aligned}
+\frac d{dR}M(c,v_R,h)&=c+O(c^2)\ge c/2,\\
+M(c,u,h)-M(c,v,h)&\ge(c/2)(1-r),\\
+\|u-v\|&=\sqrt{1-s^2/4}-\sqrt{r-s^2/4}\le2(1-r).
+\end{aligned}
+$$
+
+If $u$ lies in a chart of type $j$, its exact local gap and this path give a uniform $\eta_0>0$ such that
+
+$$
+\begin{aligned}
+S-M(c,v,h)&\ge(c/2)(1-r)+\Delta_j
++\eta_0c^2\operatorname{dist}(u,W_j)^2,\\
+\operatorname{dist}(v,W_j)^2
+&\le2\operatorname{dist}(u,W_j)^2+8(1-r)^2.
+\end{aligned}
+$$
+
+Type 1 also retains the nonnegative term $c^2\tau(\kappa-|s|)$ because the path preserves $s$. Choose $2a\le\eta_0$, $a\le1$ and $ac+8ac^2\le c/2$ to obtain the desired whole-ball inequality. If $u$ is outside the charts, use $\gamma c^2$, the radial deficit above, distances at most two and $\Delta_j=O(c^3)$, reducing $a$ again. Finally, if $r<1/2$, the uniform expansion gives $M\le1+c/2+O(c^2)$ whereas $B\ge1+c+O(c^2)$, so $S-M\ge c/4$. A further uniform reduction of $a$ bounds the right side, at most $ac+a(4c^2+O(c^3))$, in this case as well. This covers the zero vector, active drift and all nonphysical compactification points. Dropping nonnegative terms proves the two near-optimality conclusions.
+
+**Exact gaps determine the identifiable branch.** Analytic expansion and the positive lower endpoint of $\mathcal I$ give $0<m\le-\mathcal Q_\lambda\le M_0<\infty$ throughout the window. Integrating from the actual analytic root $\lambda_*$, rather than its truncated expansion, gives
+
+$$
+mc^3|\lambda-\lambda_*|\le|E_1-B|
+\le M_0c^3|\lambda-\lambda_*|.
+$$
+
+At a strict non-tie, suppose $\rho<\min\{c/4,\gamma c^2,\Delta_{\rm loser}\}$ and $S-M\le\rho$. The low-norm estimate first forces $r\ge1/2$. Its sum-preserving sphere lift $u$ can lie neither outside the charts nor in a losing chart: the latter's local estimate would give $S-M\ge\Delta_{\rm loser}>\rho$. It therefore lies in a winning chart and $\operatorname{dist}(v,W_{\rm winner})\le C\sqrt\rho/c$. The excluded chart is that of the sphere lift, and exclusion uses the exact local gap, rather than $a\Delta_j$ from the coarser global bound. If an actual reading itself lies within $\rho$ of $S$, its peak $M$ is at least that reading and this sufficient condition applies; it is not source identification from arbitrary incomplete data. In a type-1 chart, retaining the multiplier term also gives
+
+$$
+S-M\ge\Delta_1+(c/2)(1-r)+c^2\tau(\kappa-|s|)
++\eta_0c^2\operatorname{dist}(u,W_1)^2,
+\qquad \kappa-|s|\le C\rho/c^{5/2}.
+$$
+
+The last conclusion concerns near-optimal sources in that chart. Inward loss at the active constraint is linear and cannot always be replaced by a quadratic drift penalty; the branch-selection scalar scale is $c^3|\lambda-\lambda_*|$.
+
+The distance between the two unit-norm orbits is exact. The largest inner product pairs two positive $a_\kappa$ entries with the balanced vector's $+1/2$, and the remaining $a_\kappa$ and $-b_\kappa$ with $-1/2$, giving $(a_\kappa+b_\kappa)/2=d_\kappa/2$. Common reflection leaves this optimum unchanged. Thus
+
+$$
+\operatorname{dist}(W_0,W_1)
+=\sqrt{2-d_\kappa}
+=\sqrt{2-\sqrt{(4-\kappa^2)/3}}\longrightarrow1.
+$$
+
+Fix $h$ and $\lambda$ on either strict side of the limiting switch, and choose the wrong exact branch vector. Its distance to the winning orbit tends to one, but its scalar deficit is only $\Theta(c^3)$. Consequently no $a_0>0$ independent of $c$ makes $S-M\ge a_0c^2\operatorname{dist}(v,W_{\rm winner})^2$ hold uniformly for every feasible source, even when each positive budget has a unique winning orbit. At the exact tie, the maximizer set is already the union of both orbits.
+
+For fixed sufficiently small $c,h$, view the envelope as a function of the cap $\kappa$. It equals the constant branch $B$ to the left of $\kappa_*$ and $E_1$ to the right. It is continuous, but the chain rule and exact multiplier identity give the one-sided derivatives
+
+$$
+\begin{aligned}
+S_\kappa(\kappa_* -)&=0,&
+S_\kappa(\kappa_* +)&=c^2\tau_*>0,\\
+c^2\tau_*&=c^{5/2}\left[\frac{\sqrt{A(h)J(h)}}{2\sqrt3}
++O(\sqrt c)\right],\\
+\frac{S-B}{c^3}&=\max\{0,\mathcal Q(\epsilon,\lambda,h)\}
+\longrightarrow\max\{0,J/16-A\lambda^2/3\}.
+\end{aligned}
+$$
+
+The last convergence is uniform on the listed compact window. The orbit separation above shows that no exact compact maximizer selection is continuous across the switch, even after quotienting by permutations and common reflection. Normalized reciprocal geometry makes a finite jump while the envelope's slope jump tends to zero; no jump in an unnormalized polynomial metric is asserted.
+
+**Sharp loss scales and physical sources.** On the balanced winning side, take $v_t=\sqrt{1-t}\,v_0$ for $t>0$, and $u_t=\cos t\,v_0+\sin t\,(1,-1,0,0)/\sqrt2$. The first has exact peak $B(c(1-t),h)$; the second preserves unit norm and zero sum. The identity $B_c=1+O(c)$, exact balanced stationarity, the sphere Hessian $2I$ of $p_4$ and the uniform $C^2$ remainder give
+
+$$
+\begin{aligned}
+S-M(c,v_t,h)&=ct[1+O(c)],\\
+S-M(c,u_t,h)&=A(h)c^2t^2+O(c^2|t|^3+c^3t^2),\\
+E_1(c,\kappa,h)-E_1(c,\kappa-\xi,h)
+&=c^2\tau\xi+O(c^2\xi^2),\qquad \xi\downarrow0.
+\end{aligned}
+$$
+
+The third line fixes $c,h$ on the type-1 winning side. On the sphere $cr$ is constant, so the analytic branch and peak expansion bound its second derivative by $O(c^2)$, while $\tau=\Theta(\sqrt c)$. The three lines make the radial $c$, tangential $c^2$ and linear inward-drift $c^{5/2}$ loss scales sharp.
+
+All these compact witnesses transfer to physical sources: multiply by $1-\eta$, then add a generic zero-sum vector of norm less than $\eta/100$. A sufficiently small perturbation gives norm and strict-drift slack, four distinct nonzero real reciprocals and a simple origin, still of exact degree five. The raw reading, stripped reading and simple tail retain the respective bounds $1+2\sqrt c\le2+c$, $1+c\le2+c$ and $c<1/4$. The nonzero heat denominator bound makes the peak and its localized centre continuous. Taking $\eta$ sufficiently small at each fixed parameter set therefore transfers the wrong-branch counterexample and sharpness scales to actual distinct-root sources; the original experiment imposes no positive lower bound on root separation. Repeated coordinates in the exact compact maximizers still exclude physical attainment. No continuous family of exact physical maximizers is asserted.
+
+For independently unknown clocks, apply these stability bounds at the original final clock $H(c)$, without replacing it by $H_*$. For every fixed source with $r\ge1/2$, the preceding analytic expansion gives $\partial_hM\ge c^2r^2/2-O(c^3)>0$ throughout the clock interval, so maximizing that source's clock also selects $H(c)$. Low-norm sources are excluded by the uniform $c/4$ deficit. The same conclusions therefore hold for near-optimal sources with independently optimized clocks. This concerns source stability of the finite quintic simple envelope; it supplies no new double/simple radius coefficient, arithmetic positivity proof or actual $\Xi$ zero simplicity. We now return to endpoints and radii of the complete two-class experiment.
+
 **Endpoint localization and the robust threshold.** Let $S_c(b)$ be the maximum scalar over $U$, $|x|\le b$, $0\le h\le H(c)$, and $D_c(b)$ the corresponding minimum over $V_c$. Compactness, continuity and physical density identify these with the physical supremum and infimum. Substituting $x=br$, $|r|\le1$, proves continuity in $b$; $S_c$ is nondecreasing and $D_c$ nonincreasing. The preceding peak calculation gives $S_c(b)=1+c+O(c^2)$ near one, with each maximizing simple centre at $O(\epsilon)$.
 
 The double minimum occurs exactly at $x=\pm b,h=H(c)$. To justify this, the zero-time baseline $2/(1+x^2)$ has a fixed strict gap between $|x|\le9/10$ and outer endpoints near one; it persists throughout $[0,H_*]$ and under the uniform small-$c$ perturbation. Derivative signs on the outer strip follow directly from these polynomials:
