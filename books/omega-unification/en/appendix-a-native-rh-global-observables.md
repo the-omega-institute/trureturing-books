@@ -469,3 +469,126 @@ $$
 \frac{H}{2\pi MB}(D+\log D)^2+O_H(D).
 $$
 The exact proper-time RH law requires infinite mean coordinate time elapsed on every positive proper duration.
+
+## Local synchronization of the proper and coordinate clocks
+
+`ARGUED` On the signed native circle, use the same random initial phase and the same positive RH ordinate $\Gamma$ for both clock readings. The law of $\Gamma$ has mass $a_\gamma/M$ per positive ordinate occurrence, where $a_\gamma=2/(\gamma^2+1/4)$ and $M=K(0)$. Let $B=c/\rho_0$ and $\Omega=\Gamma/\sqrt{1+(\Gamma/B)^2}$ as in the ultrastatic proper-time model. The expected cross-clock overlap is
+$$
+S(\tau,t)=\mathbb E\cos(\Gamma\tau-\Omega t).
+$$
+Write $m_2=\mathbb E\Omega^2>0$ and $L=\log(1/\tau)$. For any fixed $r>0$, and all sufficiently small $\tau>0$, there is a unique maximizer $t_*(\tau)$ of $S(\tau,\cdot)$ on $[-r,r]$. It is positive and interior, with
+$$
+t_*(\tau)=\frac{B}{2\pi M m_2}\,\tau L^2+O(\tau L).
+$$
+The improvement over reading at $t=0$ and the remaining loss are
+$$
+\begin{aligned}
+S(\tau,t_*)-S(\tau,0)
+&=\frac{B^2}{8\pi^2 M^2m_2}\,\tau^2 L^4+O(\tau^2 L^3),\\
+1-S(\tau,t_*)
+&=\frac{U(\tau)}{M}
+-\frac{B^2}{8\pi^2 M^2m_2}\,\tau^2 L^4+O(\tau^2 L^3)
+\sim\frac{\tau L}{2M},
+\end{aligned}
+$$
+where $U=M-K$. The positive optimizer is also the unique maximizer on $[0,r]$.
+
+### The initial coordinate derivative
+
+Since $0<\Omega<B$, all coordinate-time derivatives can be taken under the expectation. In particular
+$$
+A(\tau)=\partial_t S(\tau,0)=\mathbb E[\Omega\sin(\Gamma\tau)].
+$$
+Set $X=1/\tau$. The positive-ordinate count with multiplicity gives $N_+(X)=O(X\log X)$. The weighted partial summation estimates for the native circle are
+$$
+\mathbb P(\Gamma>X)=O(\log X/X),\qquad
+\mathbb E[\Gamma\,\mathbf1_{\Gamma\le X}]
+=\frac{\log^2 X}{2\pi M}+O(\log X).
+$$
+For the truncated third moment, $\gamma^3a_\gamma\le2\gamma$ gives $\mathbb E[\Gamma^3\mathbf1_{\Gamma\le X}]=O(X^2\log X)$. Thus omitting $\Gamma>X$ costs $O(\tau L)$ in $A(\tau)$, and replacing $\sin(\Gamma\tau)$ by $\Gamma\tau$ on $\Gamma\le X$ costs $O(\tau^3 X^2\log X)=O(\tau L)$. Since $B-\Omega=O_B(\Gamma^{-2})$ at infinity, the function $\Gamma(B-\Omega)$ is bounded and replacing $\Omega$ by $B$ in the truncated first moment costs $O(\tau)$. Combining these estimates gives
+$$
+A(\tau)=\frac{B}{2\pi M}\tau L^2+O(\tau L)>0
+$$
+for sufficiently small $\tau>0$.
+
+### Uniform coordinate curvature and optimal overlap
+
+Put $D(\tau,t)=-\partial_t^2 S(\tau,t)=\mathbb E[\Omega^2\cos(\Gamma\tau-\Omega t)]$. For real $a,b$ the circle chord triangle inequality gives
+$$
+1-\cos(a-b)\le 2(1-\cos a)+2(1-\cos b).
+$$
+Since $\mathbb E[1-\cos(\Gamma\tau)]=U(\tau)/M$ and $\Omega^4\le B^2\Omega^2$, we obtain the uniform bound
+$$
+0\le m_2-D(\tau,t)\le 2B^2U(\tau)/M+B^2m_2t^2.
+$$
+On any fixed $[-r_0,r_0]$ with $0<r_0\le1/(2B)$, the curvature satisfies $m_2/2\le D(\tau,t)\le m_2$ for sufficiently small $\tau$. The first derivative decreases strictly across this interval. It is positive at zero, and
+$$
+\partial_t S(\tau,r_0)=A(\tau)-\int_0^{r_0}D(\tau,u)\,du<0
+$$
+for sufficiently small $\tau$. There is therefore exactly one critical point in this interval and it is the maximizer. The identity $A(\tau)=\int_0^{t_*}D(\tau,u)\,du$ first gives $A(\tau)/m_2\le t_*\le 2A(\tau)/m_2$. On that range, $U(\tau)/M=O(\tau L)$ and $t_*^2=O(\tau^2L^4)=o(\tau L)$, so $D(\tau,u)=m_2+O(\tau L)$ uniformly for $0\le u\le t_*$. Consequently
+$$
+t_*=\frac{A(\tau)}{m_2}\bigl(1+O(\tau L)\bigr),\qquad
+S(\tau,t_*)-S(\tau,0)
+=\int_0^{t_*}uD(\tau,u)\,du
+=\frac{A(\tau)^2}{2m_2}\bigl(1+O(\tau L)\bigr).
+$$
+Substitution of the first derivative asymptotic proves the formulas. The identity $S(\tau,0)=K(\tau)/M$ gives the remaining loss. More explicitly, the pinned cusp with linear coefficient $c_0$ gives
+$$
+1-S(\tau,t_*)=\frac{\tau L}{2M}-\frac{c_0\tau}{M}
+-\frac{B^2}{8\pi^2 M^2m_2}\tau^2L^4+O(\tau^2L^3).
+$$
+
+To see uniqueness on any fixed $[-r,r]$, take $r_0=\min(r,1/(2B))$. For each fixed $t\ne0$, $S(0,t)<1$. Equality would require all distinct compressed ordinates to lie in $(2\pi/t)\mathbb Z$, even though they form an infinite bounded set. Thus $S(0,t)$ stays uniformly below one on the compact set $r_0\le |t|\le r$. Also $\sup_t|S(\tau,t)-S(0,t)|\le(\mathbb E|e^{i\Gamma\tau}-1|^2)^{1/2}=\sqrt{2U(\tau)/M}$. Since $S(\tau,0)\to1$, any maximizer on $[-r,r]$ lies in the interval of strict concavity for sufficiently small $\tau$.
+
+### Lower-order synchronization coefficients
+
+`ARGUED` Use $A(\tau)=\partial_t S(\tau,0)$, $m_2=\mathbb E\Omega^2$, $L=\log(1/\tau)$, and $d=\log(2\pi)$. The positive-ordinate count $N_+$ includes analytic multiplicities. The cumulative Riemann–von Mangoldt bound gives
+$$
+N_+(u)=\frac{u}{2\pi}(\log u-d-1)+O(\log^2 u).
+$$
+Put $n(u)=(\log u-d)/(2\pi)$ and $g_B(u)=2u\Omega(u)/(u^2+1/4)$, where $\Omega(u)=u/\sqrt{1+(u/B)^2}$. The finite part
+$$
+C_B=\lim_{T\to\infty}\left[
+\sum_{0<\gamma\le T}g_B(\gamma)-\frac{B}{2\pi}(\log T)^2
++\frac{Bd}{\pi}\log T\right]
+$$
+exists with error $O_B(\log^2 T/T)$. Indeed $g_B(u)=2B/u+O_B(u^{-3})$ and $g'_B(u)=O_B(u^{-2})$. For $u\ge1$, the count residual $E(u)=N_+(u)-u(\log u-d-1)/(2\pi)$ is $O(\log^2(2u))$. Integration by parts on $(T,R]$ shows that the tail of $\int g_B\,dE$ is bounded by $|g_B(T)E(T)|+\int_T^\infty |g'_B(u)E(u)|\,du=O_B(\log^2 T/T)$. The other residual $(g_B(u)-2B/u)n(u)$ is absolutely integrable at infinity. The reference primitive is the integral of $(2B/u)n(u)$ from $1$ to $T$, and all occurrences at or below $1$ contribute directly to $C_B$.
+
+Let $F_B(u)$ be the cumulative residual after subtracting $(2B/u)n(u)\,du$ on $[1,\infty)$ from the measure with atom weights $g_B(\gamma)$. Thus $F_B(0)=0$ and $F_B(u)-C_B=O_B(\log^2(2u)/u)$ for $u\ge1$. For $k(v)=\sin v/v$, with $k(0)=1$, integration by parts gives
+$$
+\int_0^\infty k(\tau u)\,dF_B(u)
+=C_B-\int_0^\infty (F_B(u)-C_B)\tau k'(\tau u)\,du
+=C_B+O_B(\tau L^2).
+$$
+The upper boundary vanishes since $F_B$ is bounded and $k$ decays. Using $|k'(v)|=O(v)$ for $v\le1$ and $|k'(v)|\le2/v$ for $v\ge1$, the three ranges $[0,1]$, $[1,1/\tau]$, and $[1/\tau,\infty)$ contribute respectively $O_B(\tau^2)$, $O_B(\tau L^2)$, and $O_B(\tau L^2)$ to the absolutely convergent derivative integral.
+
+The reference term in $MA(\tau)/\tau$ is
+$$
+\frac B\pi\int_\tau^\infty \frac{\sin x}{x^2}(\log x+L-d)\,dx .
+$$
+For $0<s<1$, integration by parts and the Laplace-regularized cosine integral give
+$$
+\int_0^\infty x^{s-2}\sin x\,dx=\frac{\Gamma(s)\cos(\pi s/2)}{1-s}.
+$$
+Subtracting $1/s$ corresponds to subtracting $\mathbf 1_{(0,1)}(x)/x$ from $\sin x/x^2$ before Mellin weighting. This yields a function analytic near $s=0$. Its constant and linear coefficients are
+$$
+c_1=1-\gamma_E,\qquad c_2=1-\gamma_E+\frac{\gamma_E^2}{2}-\frac{\pi^2}{24}.
+$$
+Hence the integrals of $\sin x/x^2$ and $(\sin x/x^2)\log x$ over $[\tau,\infty)$ are $L+c_1+O(\tau^2)$ and $-L^2/2+c_2+O(\tau^2L)$, respectively. Putting
+$$
+P_B(L)=\frac{L^2}{2}+(c_1-d)L+c_2-dc_1+\frac{\pi C_B}{B}
+$$
+gives
+$$
+A(\tau)=\frac{B\tau}{\pi M}P_B(L)+O_B(\tau^2L^2).
+$$
+
+Along the interval $0\le t\le t_*(\tau)=O_B(\tau L^2)$, the uniform curvature estimate gives $-\partial_t^2 S(\tau,t)=m_2+O_B(\tau L)$. The stationarity and gain integrals at the unique local maximizer therefore yield
+$$
+\begin{aligned}
+t_*(\tau)&=\frac{B\tau}{\pi M m_2}P_B(L)+O_B(\tau^2 L^3),\\
+S(\tau,t_*)-S(\tau,0)
+&=\frac{B^2\tau^2}{2\pi^2 M^2m_2}P_B(L)^2+O_B(\tau^3 L^5).
+\end{aligned}
+$$
+In particular the squared polynomial gives all five logarithmic coefficients of the gain at order $\tau^2$. Subtracting that gain from the exact loss $U(\tau)/M$ gives the optimized loss, which still has leading term $\tau L/(2M)$.

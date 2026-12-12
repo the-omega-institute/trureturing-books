@@ -89,6 +89,18 @@ $$
 
 因此，所有达到最优平均值的装置都有相同的三个成功率 $S_{jj}=4/5$。Dunjko 与 Andersson 的均匀化引理保证总有一个均匀装置可达到最优平均值。等号分类则确定了所有最优装置的 Gram 矩阵。[Dunjko 与 Andersson，§3，引理 2](https://arxiv.org/pdf/1206.5093v1#page=5)
 
+若成功标志只有一维，则成功 Gram 矩阵形如 $S=zz^*$。这里的 $z$ 是外积分解中的向量，其分量是缩放后成功标志坐标的共轭。三个标签可以有不同的成功率 $|z_j|^2$。记 $D_\omega=\operatorname{diag}(1,\omega,\omega^2)$，令 $\tilde z=D_\omega z$。以 $D_\omega$ 作酉共轭把 $P$ 变为 $J/3$，其中 $J$ 是全一矩阵。该变换保持各标签的成功率和失败 Gram 矩阵的半正定性。
+
+::: {.theorem #thm-trine-one-dimensional-mean title="三态一维标志的尖锐平均成功率" lean="D5/S3/Quantum/PureState/TrineSingleFlagMean.one_dimensional_mean_success_bound D5/S3/Quantum/PureState/TrineSingleFlagMean.one_dimensional_mean_success_eq_iff"}
+对于等先验的三个赤道三态输入，一维成功标志的平均成功率至多为 $274/363$。当且仅当 $\tilde z$ 由 $\sqrt{2/3}(1,1,-13/11)$ 作坐标置换和整体单位相位乘法得到时，达到等号。
+:::
+
+::: {.proof #pf-trine-one-dimensional-mean}
+令 $x=\sqrt{3/2}\,\tilde z$，则半正定矩阵 $H=12D_\omega R D_\omega^*$ 等于 $9\operatorname{diag}(1-|x_j|^2)+3J+xx^*$。最大振幅平方小于 $169/121$ 时，压缩到 $e_i$ 与 $e_j-e_k$ 张成的子空间可得振幅平方和严格小于 $2+169/121$。最大振幅平方至少为 $169/121$ 时，选取对应坐标 $i$，沿两个方向 $5e_j-11e_i$（$j\ne i$）检验半正定性。将两个不等式相加可知，上界 $2+169/121$ 减去振幅平方和所得差额的 $135$ 倍，至少为超出量 $|x_i|^2-169/121$ 的一个正倍数加上两个模方 $|x_j+(11/13)x_i|^2$ 各自的 $65$ 倍。达到上界时，超出量和两个模方都必须为零，故 $|x_i|=13/11$，且对每个 $j\ne i$ 有 $x_j=-(11/13)x_i$。当 $x=(1,1,-13/11)$ 时，$H$ 是向量 $(2,2,10/11)$ 的外积，因此上界可以达到。完整证明由 Lean 内核检查。
+:::
+
+最优的三个成功率为 $2/3$、$2/3$ 和 $338/363$，顺序可任意置换。允许不同的标签成功率把一维标志的最优值提高到 $2/3$ 以上。把成功空间放宽到二维则可达到 $4/5$。
+
 下面的通用近似克隆对任意纯输入都交出输出，保真度衡量副本的准确程度。
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="Bužek–Hillery 通用 1→2 克隆等距与 5/6 最优性边界"}
