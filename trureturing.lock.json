@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "482a3f0f7c06959e5e8cdb951f7e82cf17c17b0c",
-  "pinned_at": "2026-12-12T12:01:28Z",
+  "commit": "7334923560cd4ace69f88cc626652843c8235eee",
+  "pinned_at": "2026-12-12T12:35:06Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42994,11 +42994,24 @@
         "propext"
       ]
     },
+    "D5/S3/QuantumBounds/AnisotropicCHSHArcCount.arc_count_law": {
+      "module": "D5/S3/QuantumBounds/AnisotropicCHSHArcCount",
+      "name": "D5.S3.QuantumBounds.AnisotropicCHSHArcCount.arc_count_law",
+      "kind": "theorem",
+      "statement_id": "sha256:2a096a82dd1554e9f73a364d7af28b76338ad6f531d5a32bed2b203a5f1a2cf0",
+      "line": 402,
+      "signature": "theorem arc_count_law {a b : ℝ} (hb : 0 ≤ b) (hba : b ≤ a) (ha : a ≤ 1) (α t β : ℝ) : let frequencies",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/QuantumBounds/AnisotropicCHSHRotation.diagonal_pi_div_three": {
       "module": "D5/S3/QuantumBounds/AnisotropicCHSHRotation",
       "name": "D5.S3.QuantumBounds.AnisotropicCHSHRotation.diagonal_pi_div_three",
       "kind": "theorem",
-      "statement_id": "sha256:a992cc07b3e88c2846ace707c767a51a50f3d81cfce5d75a500d71f24e1fd298",
+      "statement_id": "sha256:5d7f51d9f6c530a4980ddb002ae272a979a91998dec36b1c8f8b5d579cd4069d",
       "line": 362,
       "signature": "theorem diagonal_pi_div_three (γ : ℝ) : let amplitudes",
       "axioms": [
@@ -43011,7 +43024,7 @@
       "module": "D5/S3/QuantumBounds/AnisotropicCHSHRotation",
       "name": "D5.S3.QuantumBounds.AnisotropicCHSHRotation.rotation_law",
       "kind": "theorem",
-      "statement_id": "sha256:a992cc07b3e88c2846ace707c767a51a50f3d81cfce5d75a500d71f24e1fd298",
+      "statement_id": "sha256:5d7f51d9f6c530a4980ddb002ae272a979a91998dec36b1c8f8b5d579cd4069d",
       "line": 285,
       "signature": "theorem rotation_law {p q : Plane} (β : ℝ) (hp : lengthSq p ≤ 1) (hq : lengthSq q ≤ 1) : let event",
       "axioms": [
