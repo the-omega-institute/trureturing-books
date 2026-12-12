@@ -432,6 +432,35 @@ Its conditional mean under input one is at most $F(b)$. Under input zero the con
 
 For zeta, the Riemann–von Mangoldt count with multiplicity is of order $H\log H$. The frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies RH for the bound $S(t)=O(\log t/\log\log t)$. This bounds each jump by $O(\log H/\log\log H)$ at heights at most $H$. Hence $m\gg H\log\log H$. This gives the endpoint result for fixed $M$ and the joint estimate uniformly for $0<b\le1/H$ at sufficiently large $H$. [Frozen RH declaration](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [Carneiro, Chandee and Milinovich, Theorem 2](https://doi.org/10.1007/s00208-012-0876-z)
 
+##### Testing with separated actual ordinates {#ou-zeta-signed-window-spaced-ordinate-test}
+
+*Hand derivation.* When some retained ordinates lie very close together, the endpoint score can use a subset with controlled spacing. Use the preceding private-shift model at a fixed query frequency. Fix $M>0$, compare two specified coordinates $0<y_0<y_1\le1$, and take $0<b\le M/2$. Write $\delta=1-y_0/y_1$. There is an integer $J\ge1$ depending only on $M$. Set
+$$
+h=\frac1{16M},\qquad
+n=\max\!\left(J+1,\left\lceil\frac{\log(4/\delta)}{2\log(M/b)}\right\rceil\right),
+\qquad H_n=h(J+n+1).
+$$
+Suppose $bH_n\le1$. Use the full Poisson-weighted ordinate law or its conditioning to $0<|\Gamma|\le H$ with $H\ge H_n$. At the single nominal setting $s=M$, the following number of calls suffices for maximal error $0<\alpha\le1/8$.
+$$
+C_M n^{4J+8}C_0^n(b y_1\delta)^{-2}\log(1/\alpha).
+$$
+Here $C_0$ is absolute. The offset law may depend on the observed past.
+
+The fixed-length zero count supplies the selected ordinates. Counting multiplicity, the open interval $(t-h/8,t+h/8)$ contains $(h/(8\pi))\log t+o(\log t)$ zeros. The main term follows from the Riemann–von Mangoldt formula. The frozen RH and the bound on $S(t)$ cited above give an $o(\log t)$ endpoint error, using the limits from inside the interval. Thus $J$ can be chosen so that each such interval centered at $h(J+j)$ contains an actual positive ordinate. Choose one $\gamma_j$ from each interval for $1\le j\le n$. These are distinct and satisfy $hj\le\gamma_j\le H_n\le2hn$. Since $(2M+b)H_n\le5n/16<(2n+1)/2$, the preceding endpoint test applies to the selected spectrum.
+
+Use the preceding score $W_*$ on selected observations, with $\ell_j$ interpolating at the selected squared ordinates and $p_j$ the actual absolute-ordinate probability, including both signs and all occurrences. Assign score one to every unselected observation. In the conditional expectation, $1/p_j$ cancels the probability of the selected observation. The correction therefore gives the sum over selected modes and the constant term integrates to one. The two conditional mean bounds remain valid and the budget counts every call.
+
+Let $B=2M-b$ and form $F,a,G$ from the selected spectrum. Since $B\ge3M/2$ and $e^{3/8}<3/2$, the preceding ratio bound gives $F(b)/F(B)\le(b/B)^{2n}e^{(2n+1)/4}\le(b/M)^{2n}\le\delta/4$. Also $a\ge h^{2n}(n!)^2/(2n)!\ge(h/2)^{2n}$ and $G(B)\ge e^{-(2n+1)/4}$. With $Bh/2\ge3/64$ this gives $F(B)\ge c_0^n$ for an absolute $c_0>0$. The two conditional mean bounds are therefore separated by at least $\delta c_0^n/4$.
+
+The interpolation weights use only the spacing of the selected ordinates. At unshifted nodes $j^2$, the absolute Lagrange coefficient at zero is
+$$
+\prod_{k\ne j}\frac{k^2}{|k-j|(k+j)}
+=\frac{2(n!)^2}{(n-j)!(n+j)!}\le2.
+$$
+Replacing $j$ by $J+j$ leaves the denominator factors no smaller and increases the numerator product by at most $\prod_{k=1}^n(1+J/k)^2\le C_J n^{2J}$. Write $\gamma_j/h=J+j+e_j$ with $|e_j|\le\varepsilon=1/8$. Each numerator factor increases by at most $(1+\varepsilon/(J+k))^2$. The two kinds of denominator factors retain at least the fractions $1-2\varepsilon/|k-j|$ and $1-2\varepsilon/(2J+k+j)$. The inequalities $\log(1+u)\le u$ and $-\log(1-u)\le2u$ bound the three logarithmic costs by $2\varepsilon$, $8\varepsilon$ and $4\varepsilon$ times the harmonic sum, respectively. Hence $|\ell_j(0)|\le C_J n^{2J+2}$.
+
+The full Poisson law has a finite normalizing constant and conditioning on the cutoff can only raise the retained probabilities. Thus $p_j\ge c/(1+\gamma_j^2)$ and $p_j^{-1}\le C_M n^2$. Since $bh\le b\gamma_j\le1$, the sine and cosine denominators are at least $bh\sin(1)$ and $\cos(1)$, respectively. The score therefore satisfies $D_*\le C_M n^{2J+4}/(b y_1)$. Substituting this range and the mean separation into the conditional Hoeffding bound and rounding up gives the stated call budget. The budget counts measurement calls given the selected ordinates and their sampling probabilities.
+
 ##### Recovery from the full spectrum {#ou-zeta-signed-window-full-spectrum-recovery}
 
 For the full-spectrum upper bound with $q$ private, set $x=(s+\beta)/b\in[1,3]$ and take a fixed integer $m>3$. Use the half-integer grid $\xi_n=(n+\tfrac12)\pi/m$, $n\ge0$. Choose $\delta>0$ so that the bands $|\lambda-\xi_n|<\delta$ are disjoint, $e^{m\delta}-1<1$, and $|\sin\lambda|\ge\tfrac12\sin(\pi/(2m))$ on every band. Each band contains at least $M\asymp b^{-1}\log(1/b)$ actual positive zero occurrences at the rescaled frequencies $\lambda=b\gamma$. Indeed the main term of the count increment is bounded below by a constant times $b^{-1}\log((n+1)/b)$, while the endpoint errors are $O(\log((n+1)/b))$. Choose $M$ occurrences in each band and label them $k=1,\ldots,M$.
