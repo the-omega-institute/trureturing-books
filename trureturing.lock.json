@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "07130e2828267a59ab2721ccec575f71b1627bf2",
-  "pinned_at": "2026-12-12T10:40:03Z",
+  "commit": "e8d77b9560701b02a36cccef83cb328d7ceebb95",
+  "pinned_at": "2026-12-12T11:10:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2475,6 +2475,19 @@
       "statement_id": "sha256:c1a4331cca220938e88344fd77c37e1b27509c05176d9142b129ffdb3be1b720",
       "line": 895,
       "signature": "theorem optimal_three_anchored_ratios {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) : let cost (z : ℝ × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap.all_path_weak_gap_relative_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.AllPathWeakGap.all_path_weak_gap_relative_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:f31ec60da840e9873a1909330b04c8968b001e488855c449b5ed2446faebe48a",
+      "line": 529,
+      "signature": "theorem all_path_weak_gap_relative_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
