@@ -30,4 +30,20 @@ $$
 $$
 d(G_{r,s})^2=\frac{44}{125}r^2+\frac{24}{25}rE(T)+6E(T)^2 .
 $$
-这一等式来自该族的显式谱分块与最近轨道证明，并有精确有理数复算。第五谱切片的特征值则为 $2-r/10$，支撑在涉及第五坐标的反对称坐标对上，其保留块能量为零。要推广到一般的第五特征值，还须控制舍去的一行一列并构造相容的对齐系数。全类原始 Gram 的前五谱和最大值为 $19$。同一实验分析还构造了 $(h,\lambda_2,\operatorname{tr}(G^2))$ 相同而达到的距离不同的正定 Gram 矩阵。 [实验族与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e7376e7a0b5da95ab3b4c0304a9929b18f21aca4/experiments/quantum-geometry/flat-product-maximizer-distance.md) · [正文的锐谱和界](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#thm-ch39-flat-five-by-five-fifth-prefix)
+这一等式来自该族的显式谱分块与最近轨道证明，并有精确有理数复算。第五谱切片的特征值则为 $2-r/10$，支撑在涉及第五坐标的反对称坐标对上，其保留块能量为零。要推广到一般的第五特征值，还须控制舍去的一行一列并构造相容的对齐系数。同一实验分析还构造了 $(h,\lambda_2,\operatorname{tr}(G^2))$ 相同而达到的距离不同的正定 Gram 矩阵。 [实验族与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/e7376e7a0b5da95ab3b4c0304a9929b18f21aca4/experiments/quantum-geometry/flat-product-maximizer-distance.md)
+
+实半正定 Gram 矩阵 $G$ 作用在 $\mathbb R^5\otimes\mathbb R^5$ 上。原始 Gram 类要求对任意实向量 $x,y$ 都有 $(x\otimes y)^{\mathsf T}G(x\otimes y)\le\|x\|^2\|y\|^2$。在这一类中，前五谱和的最大值为 $19$。取等时，按重数计的前五个特征值为 $(5,4,4,4,2)$，所以秩至少为 $5$。Lean 定理给出取等时可达到的最大秩 $8$。 [正文的锐谱和界](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#thm-ch39-flat-five-by-five-fifth-prefix) · [秩上界的 Lean 定理](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.raw_product_bounded_five_by_five_greatest_rank_at_prefix_equality)
+
+对八元数参考矩阵 $S$ 作谱截断，就能逐一达到这些秩。它的正特征值依次为 $(5,4,4,4,2,2,2,2)$。对每个 $k\in\{5,6,7,8\}$，保留最大的 $k$ 个特征值及其标准正交特征向量，将其余特征值置零，得到 $S_k$。由于 $S_k$ 与 $S-S_k$ 都半正定，$S_k$ 仍满足乘积读数上界。它的前五谱和仍为 $19$，秩为 $k$。因此，原始类取等时的可能秩恰为 $\{5,6,7,8\}$。 [八元数见证及其谱的 Lean 源码](lean:D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.octonion_five_by_five_rank_eight_attainment)
+
+若另要求精确乘积平坦，标准乘积基的 $25$ 个对角读数相加便给出迹 $25$。前五个之后的特征值之和为 $6$，且每个至多为 $2$，所以其中至少三个为正。结合秩上界，此时取等只能是秩 $8$，由 $S$ 达到。
+
+## 复五乘五乘积上界 {#sec-appendix-r-complex-cap}
+
+设 $G$ 是 $\mathbb C^5\otimes\mathbb C^5$ 上的 Hermitian 半正定 Gram 矩阵。原始问题仅要求对任意一对单位向量 $x,y$ 有 $(x\otimes y)^*G(x\otimes y)\le 1$，迹可随 $G$ 变化。将 $G$ 的特征值按从大到小排列，计入重数。记 $M_{\mathbb C}$ 为其前五个特征值之和在上述约束下的最大值。由反对称模构成的 Gram 矩阵以前五谱 $(4,2,2,2,2)$ 取到 12。有理数证书给出 $12\le M_{\mathbb C}<71743/5000=14.3486$。 [见证](https://github.com/the-omega-institute/trureturing-experiments/blob/dc7bdd29616890d61faeb91184c435e915d0ebaa/experiments/quantum-geometry/replay/complex-five-by-five-prefix-interval/README.md#a-feasible-gram-attaining-12) · [证明与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/dc7bdd29616890d61faeb91184c435e915d0ebaa/experiments/quantum-geometry/replay/complex-five-by-five-prefix-interval/weighted-minor-residual.md)
+
+::: {.theorem #thm-ch39-complex-product-cap-endpoint title="复模型中联合维数倒数的乘积上界" lean="D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint.eq_maximallyMixed_of_product_cap,D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint.maximallyMixed_feasible,D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint.rank_five_readout_of_product_cap"}
+设 $B$ 是 $\mathbb C^5\otimes\mathbb C^5$ 上迹为一的 Hermitian 矩阵。若对任意一对单位向量 $x,y$ 有 $\operatorname{Re}[(x\otimes y)^*B(x\otimes y)]\le 1/25$，则 $B=I_{25}/25$。矩阵 $I_{25}/25$ 满足该上界。对任意秩五正交投影 $P$，均有 $\operatorname{Tr}(BP)=1/5$。同一迹恒等式也适用于任意秩五幂等矩阵 $P$。
+:::
+
+任一乘积正交归一基的 25 个读数之和为一，因此在此上界下，每个读数都等于 $1/25$。每个单位乘积向量都能扩充到这样的基，再由复局域层析确定该态。因此它的最大的五个特征值之和为 $1/5$。
