@@ -333,6 +333,44 @@ The minimum remains $q_*$ over all joint states with positive partial transpose 
 
 Rationality can be tested through denominators. The sum of the eight matching-label diagonal entries of a rational density matrix is rational. In the attaining family above, stationarity of the four amplitudes under the marginal constraint gives six integer polynomial equations after adjoining a Lagrange multiplier and the objective value. The Jacobian is invertible throughout the isolating box. Homogenizing and perturbing these equations gives a determinant and hence a nonzero integer polynomial vanishing at $q_*$, with coefficients of magnitude at most $225^{42504}<2^{340032}$. A rational $q_*$ would have reduced denominator below this bound. Interval arithmetic encloses $q_*$ between two Farey neighbors with determinant one whose denominators sum to a 340041-bit integer. Every rational strictly between them has denominator at least that sum. Thus $q_*$ is irrational. [Denominator bound, Farey interval and reproducible certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7419363735)
 
+## Initial minima under independent uniform gates {#klein64-fair-robin-minima}
+
+Choose each arithmetic gate independently and uniformly. Starting from sentinel $1$ gives an address $q_t$ uniform over the integers in $[64^t,2\cdot64^t)$. Write $q_t=2^a b$ with $b$ odd, and set $C=e^\gamma$, $h=\ln64$, and $H=64C/63$. The successive differences on a zero ray are
+$$
+R(64^{k+1}q_t)-R(64^kq_t)
+=C\ln\!\left(1+\frac h{\ln q_t+kh}\right)-\frac{63}{64}D(b)2^{-a-6k}.
+$$
+As $\ln q_t\ge h$, the positive log increment retains at least half its value at the next step. This follows from its integral $\int_0^h(\ln q_t+kh+u)^{-1}\,du$. The magnitude of the negative term shrinks by $1/64$ at each step. The starting address therefore minimizes the ray precisely when the first increment is nonnegative, and it is the unique minimum when the first increment is positive. The first-step threshold is $D(b)\le H2^a\ln(1+h/\ln q_t)=(H2^a/t)(1+O(1/t))$, uniformly across the layer.
+
+### Cumulative counts and the odd-part limit
+
+For $2^s\le t<2^{s+1}$ write $a=s+j$ and $x=t/2^s$. For fixed $j$, the probability of this valuation is $2^{-s-j-1}$. Given the valuation, the odd part is uniform on an interval of odd integers. By the Chinese remainder theorem, finite collections of odd-prime valuations converge to independent geometric variables $V_p$ with masses $(1-1/p)p^{-v}$. Truncate the odd divisor sum at $d\le L$. In an interval of $X$ odd integers with endpoint $O(X)$, the hit probability for odd $d$ is at most $1/d+1/X$. The expected truncation tail is thus $O(L^{-1}+\ln(2X)/X)$. The full odd-part variable converges in distribution to $Y=\prod_{p\ {\rm odd}}D(p^{V_p})$, with $\mathbb E Y=\sum_{d\ {\rm odd}}d^{-2}<\infty$. The event $E_M=\{V_p\ge v_p(M)\text{ for all }p\mid M\}$ can be retained for fixed odd $M$.
+
+In the depth sum, $D(b)\ge1$ truncates the negative end of $j$. The contribution of $j>J$ to a block expectation is $O(2^{-J})$. The single-block mean therefore tends to
+$$
+\sum_{j\in\mathbb Z}2^{-j-1}\int_1^2\Pr(E_M,\ Y\le H2^j/x)\,dx
+=\frac12\int_0^\infty\Pr(E_M,\ Y\le H/u)\,du
+=\frac H2\,\mathbb E[\mathbf1_{E_M}/Y].
+$$
+Substituting $u=x/2^j$ joins the integration intervals into the positive half-line. Equality at the threshold may be omitted in the integral because each given $Y$ gives a single equality point in $x$. Each block spans $\ln2$ in log depth, so the cumulative expected count divided by $\ln T$ tends to the displayed limit divided by $\ln2$.
+
+For the almost-sure result, discard the first $s^4$ frames of each block and the frames with $a>2s$. Both discarded counts have summable block expectations. Remaining candidates satisfy $s-O(1)\le a\le2s$. Use $L=s^2$ in the odd-divisor estimate. For each fixed $\varepsilon>0$, the expected number of candidates in a block with truncation error above $\varepsilon$ is $O_\varepsilon(s^{-2})$. Bracket the exact threshold by $(1\pm\varepsilon)H2^a/t$ and shift the truncated odd sum by $\pm\varepsilon$. These two counts eventually bracket the true count. Given the entire history at the block start, after the first $s^4$ frames the random tail is uniform on at least $64^{s^4}$ consecutive integers. The count conditions use only the residue modulo $2^{2s+1}M\,\operatorname{lcm}(1,\ldots,L)$. Its log size is $O(s^2\ln s)$, so the total variation distance from uniform residues times the block length tends to zero. The same integral gives the conditional means of the bounding counts, using $Y+\varepsilon$ with $(1-\varepsilon)H$ and $Y-\varepsilon$ with $(1+\varepsilon)H$.
+
+Each count requires $s-O(1)$ trailing zero bits. For a required width $u$, two frames $d$ steps apart satisfy both requirements with probability $2^{-u}64^{-d}$ if $6d<u$, and $2^{-2u}$ otherwise. Summation of single and paired probabilities bounds the block second moments uniformly. Subtracting the conditional block means gives martingale differences whose second moments after division by $s$ are summable. The accumulated deviation is therefore $o(s)$ almost surely. Let $\varepsilon$ decrease to zero and use monotonicity between successive block endpoints to obtain the limit for all $T$. The same squeeze applies when the first increment must be strictly positive.
+
+### The phase at a fixed depth
+
+The law of $Y$ has no atoms. By divergence of the sum of prime reciprocals, partition the odd primes into finite consecutive groups in which the probability that every valuation vanishes is between $1/3$ and $1/2$, after an optional finite initial segment. Two independent samples almost surely give infinitely many groups where exactly one sample is all zero. Conditional on the two unordered log contributions in every group, the swaps are independent and fair. In the first $n$ groups, choose the $k$ groups with a positive difference of this kind and fix all other contributions. To give a prescribed difference of the total logs, the choices of signs on these $k$ positive differences must form an antichain. Their probability is at most $2^{-k}\binom{k}{\lfloor k/2\rfloor}$. With increasing $n$, almost surely $k$ tends to infinity. Thus two independent copies of $Y$ coincide with probability zero.
+
+Along a subsequence with $t/2^{\lfloor\log_2t\rfloor}\to x$, the valuation decomposition gives $tP_t\to\sum_j x2^{-j-1}\Pr(Y\le H2^j/x)$. Sum the geometric tail for each fixed $Y$. With $v=\log_2t$ and $u=v+\log_2(Y/H)$, this gives
+$$
+B(v)=H\mathbb E[2^{u-\lceil u\rceil}/Y],\qquad
+\widehat B_\ell=\frac{H^{1-iw}\mathbb E[Y^{-1+iw}]}{2(\ln2-2\pi i\ell)},\qquad w=2\pi\ell/\ln2 .
+$$
+The absence of atoms and dominated convergence give continuity, and integer depths can approach every phase. The second formula integrates against $e^{-2\pi i\ell v}$ over one period. Each odd prime contributes a factor with real part at least $1-2/p>0$ and distance from one at most $|-1+iw|/[p(p-1)]$, so the complex product is nonzero.
+
+Compute local factors for $p\le10^6$, bounding the terms with $p^v\ge2^{80}$ by the full remaining geometric probability. For omitted primes, $\ln D(p^{V_p})\le1/(p-1)$ with nonzero probability $1/p$. The inequality $e^{-z}\cos(wz)\ge1-z-w^2z^2/2$ for $z\ge0$ bounds the modulus of each local factor between $1-1/[p(p-1)]-w^2/[2p(p-1)^2]$ and one. Summing the losses over the integer tail bounds the modulus of the omitted product below by $1-(1+w^2/(2\cdot10^6))/10^6$. Outward-rounded 160-bit intervals give the period mean in $(1.0929688,1.0929712)$ and $\pi|\widehat B_1|>0.13452$. Rotate the first coefficient to be real and bound the positive and negative half periods of the cosine by the extrema of $B$. This gives $\max B-\min B\ge\pi|\widehat B_1|$.
+
 ## One input attains the bound at every horizon
 
 The excess off-diagonal weight at step $k$ sums to $e_k=(d-1)r_k^2/(n-1)$. The observed law thus draws from the ideal law with probability $Z_k/(Z_k+e_k)$ and otherwise from the excess weights. Couple the ideal and observed draws by using the same sample in the first case. With $Z_k\ge\sum_i p_i^2\ge1/d$, this bounds the probability of any discrepancy in the first $T$ steps.
