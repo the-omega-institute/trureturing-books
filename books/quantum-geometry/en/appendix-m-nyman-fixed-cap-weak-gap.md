@@ -68,3 +68,23 @@ Write the half-gap as $ty$ and the mean depth as $1-tr$. Feasibility gives $r\ge
 :::
 
 At $w=0$, the coefficient is the minimum of $(A+D)y^2+b/y^3$. For $w\ge (3b/(2A))^{1/5}$, the minimizer of $Ay^2+b/y^3$ satisfies $y\le w$, so the radial term vanishes there. The limit covers finite $w$ and includes both endpoint shares.
+
+## Approaching the Threshold More Slowly from Below
+
+When the cap approaches the threshold from below and the offset is much larger than $\varepsilon^{1/5}$, the radial slope at the boundary governs the anchor curvature excess.
+
+::: {.theorem #thm-app-m-nyman-subcritical-joint-weak-gap title="Joint curvature limit for a cap approaching the threshold from below" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic"}
+Let $\varepsilon\downarrow0$. Suppose $c(\varepsilon)\to\rho$ with $c(\varepsilon)<\rho$ eventually. Write $\delta=\rho/c(\varepsilon)-1$ for the positive radial offset and assume $\varepsilon/\delta^5\to0$. Use anchor weight one and gap weights $\varepsilon s(\varepsilon)$ and $\varepsilon(1-s(\varepsilon))$, where $s(\varepsilon)$ eventually lies in $[0,1]$. Let $Q(\varepsilon)$ be the normalized curvature infimum at this cap and these weights. With $b,D$ from the preceding section,
+$$
+\lim_{\varepsilon\downarrow0}
+\frac{Q(\varepsilon)-q_{c(\varepsilon)}(1)}
+     {\delta^{3/4}\varepsilon^{1/4}}
+=\frac{8D}{3}\left(\frac{3b}{2D}\right)^{1/4}.
+$$
+:::
+
+::: proof
+The mean depth $m$ tends to one along near minimizers. The mean value theorem expresses $(q_c(m)-q_c(1))/(1-m)$ as $-q_c' (x)$ at some $x$ between $m$ and one. Factoring the radial polynomial yields the factor $\delta+1-x\ge\delta$. For $\ell=(\varepsilon/\delta)^{1/4}$, the trial takes half-gap $\ell y$, mean depth $1-\ell y$ and the anti-diagonal unit direction. Then $(1-x)/\delta\to0$, so the radial bound is sharp. The gap terms share the limiting coefficient $b$, and the quadratic anchor term vanishes on the rescaled trial. Minimizing $2Dy+b/y^3$ over $y>0$ gives the asserted coefficient. The full proof is checked by the Lean kernel.
+:::
+
+When $\delta$ is comparable to $\varepsilon^{1/5}$ and the normalized offset converges, the preceding finite-offset formula applies. For each fixed $c<\rho$, the first section gives the cap-dependent coefficient.
