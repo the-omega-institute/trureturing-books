@@ -272,7 +272,7 @@ $f_c(x)$ 与 $(x-d)^2$ 的导数含有共同因子 $x-d$。当 $m$ 与 $z$ 不�
 ## 锚项的半隙与方向控制
 
 ::: {.theorem #thm-app-m-nyman-finite-scale-anchor title="锚 Hessian 的有限尺度双边估计" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleAnchorComparison.finite_scale_anchor_comparison"}
-令 $\rho$ 为上面三次方程的实根。该根唯一，且属于 $(0,1)$。取 $0<c<1$，令 $m$ 为平均深度，$g$ 为半隙，满足 $0\le g<m$ 与 $m+g\le1$。设 $E=|c-\rho|+1-m$，$A=(30\rho^2-33\rho+36)/(1-\rho)$，并用 $H_{\mathrm a}(c,m,g;d)$ 表示深度 $(m-g,m+g)$ 处沿方向 $d$ 的纯锚归一化直线 Hessian。存在 $C\ge0$、$\kappa>0$ 和 $\eta>0$，使 $E<\eta$ 时，对每个欧氏单位方向 $d=(d_1,d_2)$ 都有
+令 $\rho$ 为上面三次方程的实根。该根唯一，且属于 $(0,1)$。取 $0<c<1$，令 $m$ 为平均深度，$g$ 为半隙，满足 $0\le g<m$ 与 $m+g\le1$。设 $E=|c-\rho|+1-m$，$A=(30\rho^2-33\rho+36)/(1-\rho)$，并用 $H_{\mathrm a}(c,m,g;d)$ 表示深度 $(m-g,m+g)$ 处沿方向 $d$ 的纯锚归一化直线 Hessian。存在对上述帽参数和深度统一的 $C\ge0$、$\kappa>0$ 和 $\eta>0$，使 $E<\eta$ 时，对每个欧氏单位方向 $d=(d_1,d_2)$ 都有
 $$
 H_{\mathrm a}(c,m,g;d)\ge f_c(m)+(A-CE)g^2+\kappa(d_1+d_2)^2.
 $$

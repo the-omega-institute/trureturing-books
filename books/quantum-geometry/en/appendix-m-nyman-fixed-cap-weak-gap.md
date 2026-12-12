@@ -272,7 +272,7 @@ With $m=1-tr$ and $d=1-tw$, the reference difference divided by $t^2$ is $(r-w)^
 ## Half-Gap and Directional Control of the Anchor Term
 
 ::: {.theorem #thm-app-m-nyman-finite-scale-anchor title="Finite-scale bounds for the anchor Hessian" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleAnchorComparison.finite_scale_anchor_comparison"}
-Let $\rho$ be a real root of the cubic above. The root is unique and lies in $(0,1)$. Take $0<c<1$, a mean depth $m$ and a half-gap $g$ with $0\le g<m$ and $m+g\le1$. Set $E=|c-\rho|+1-m$ and $A=(30\rho^2-33\rho+36)/(1-\rho)$. Write $H_{\mathrm a}(c,m,g;d)$ for the anchor-only normalized line Hessian at depths $(m-g,m+g)$ in direction $d$. There exist $C\ge0$, $\kappa>0$ and $\eta>0$ such that, for $E<\eta$ and every Euclidean unit direction $d=(d_1,d_2)$,
+Let $\rho$ be a real root of the cubic above. The root is unique and lies in $(0,1)$. Take $0<c<1$, a mean depth $m$ and a half-gap $g$ with $0\le g<m$ and $m+g\le1$. Set $E=|c-\rho|+1-m$ and $A=(30\rho^2-33\rho+36)/(1-\rho)$. Write $H_{\mathrm a}(c,m,g;d)$ for the anchor-only normalized line Hessian at depths $(m-g,m+g)$ in direction $d$. There exist $C\ge0$, $\kappa>0$ and $\eta>0$, uniform over these caps and depths, such that for $E<\eta$ and every Euclidean unit direction $d=(d_1,d_2)$,
 $$
 H_{\mathrm a}(c,m,g;d)\ge f_c(m)+(A-CE)g^2+\kappa(d_1+d_2)^2.
 $$
