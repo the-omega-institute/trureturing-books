@@ -192,4 +192,20 @@ where $z(w)>0$ is the unique minimizer from [@thm-app-m-nyman-optimal-profile-ha
 The finite-offset value law fixes the limiting scaled sample value. The pure-anchor bound first forces both depths to approach one. In the scaled variables $y=(v-u)/(2t)$ and $r=(1-(u+v)/2)/t$, feasibility gives $r\ge y>0$. The local lower bound contains a positive quadratic term, an inverse cube, and a positive radial square. The bounded sample value keeps $y$ and $r$ bounded and keeps $y$ away from zero, so the coefficients can be replaced by their limits. The scalar quadratic gap controls $y-z(w)$. For $r\ge y$, the radial excess $(r-w)^2-(y-w)_+^2$ bounds $(r-\max(w,y))^2$, giving the mean-depth limit. The full proof is checked by the Lean kernel.
 :::
 
-Below the switching offset $k$, the scaled half-gap and mean deficit have the same limit. At $w=k$ they both tend to $k$. At $w>k$, the half-gap tends to $k$ and the mean deficit tends to $w$. These are qualitative limits at finite offsets. Uniform rates and the corresponding sample geometry at infinite offsets remain open here. [Variational Analysis, Theorem 7.33](https://sites.math.washington.edu/~rtr/papers/rtr169-VarAnalysis-RockWets.pdf#page=274)
+Below the switching offset $k$, the scaled half-gap and mean deficit have the same limit. At $w=k$ they both tend to $k$. At $w>k$, the half-gap tends to $k$ and the mean deficit tends to $w$. For a general result on convergence of near-minimizers, see Rockafellar and Wets. [Variational Analysis, Theorem 7.33](https://sites.math.washington.edu/~rtr/papers/rtr169-VarAnalysis-RockWets.pdf#page=274)
+
+In the saturated regime, centering at the free radial depth $\rho/c(t)$ also accommodates paths with a diverging normalized offset.
+
+::: {.theorem #thm-app-m-nyman-saturated-localization title="Localization of saturated Hessian samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedSampleLocalization.saturated_near_minimizers_localize"}
+Use the weights and cap hypothesis from [@thm-app-m-nyman-saturated-moving-cap-weak-gap]. Take any eventually feasible directional sample path $p(t)$ with depths $0<u(t)<v(t)\le1$. If $(H(t,p(t))-Q(t))/t^2\to0$, then
+$$
+\frac{v(t)-u(t)}{2t}\longrightarrow k,\qquad
+\frac{\rho/c(t)-(u(t)+v(t))/2}{t}\longrightarrow 0.
+$$
+:::
+
+::: proof
+The saturated value law gives $Ak^2+b/k^3$ as the limiting scaled sample energy. A positive quadratic term and the inverse-cube term keep the scaled half-gap in a bounded interval away from zero. The radial square controls the error about the free center. After replacing the coefficients by their limits, the scalar optimality gap and the radial square force convergence of the two coordinates. The full proof is checked by the Lean kernel.
+:::
+
+The result covers $W(t)\to+\infty$ and $W(t)$ approaching $k$ from below. The convergence is qualitative. Uniform rates and sample localization when $W(t)\to-\infty$ remain open here.

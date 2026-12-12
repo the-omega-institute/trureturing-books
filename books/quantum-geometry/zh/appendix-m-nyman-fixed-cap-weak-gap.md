@@ -192,4 +192,20 @@ $$
 有限偏移的值渐近确定缩放样本值的极限，纯锚项下界先迫使两个深度都趋于一。记 $y=(v-u)/(2t)$、$r=(1-(u+v)/2)/t$，可行性给出 $r\ge y>0$。局部下界包含正二次项、逆立方项和正的径向平方项。样本值有界使 $y,r$ 有界并让 $y$ 远离零，因此可以用极限替换各系数。标量二次差值控制 $y-z(w)$。当 $r\ge y$ 时，径向超额 $(r-w)^2-(y-w)_+^2$ 控制 $(r-\max(w,y))^2$，从而给出均值退量的极限。完整证明由 Lean 内核检查。
 :::
 
-偏移低于切换值 $k$ 时，缩放半间距和均值退量具有相同的极限。$w=k$ 时二者都趋于 $k$。$w>k$ 时半间距趋于 $k$，均值退量趋于 $w$。这些结论给出有限偏移的定性极限。统一速率和无穷偏移下的样本几何仍待研究。 [Variational Analysis，第 7.33 定理](https://sites.math.washington.edu/~rtr/papers/rtr169-VarAnalysis-RockWets.pdf#page=274)
+偏移低于切换值 $k$ 时，缩放半间距和均值退量具有相同的极限。$w=k$ 时二者都趋于 $k$。$w>k$ 时半间距趋于 $k$，均值退量趋于 $w$。这是有限偏移下的近极小点收敛。相关的一般结论见 Rockafellar 与 Wets。 [Variational Analysis，第 7.33 定理](https://sites.math.washington.edu/~rtr/papers/rtr169-VarAnalysis-RockWets.pdf#page=274)
+
+进入饱和区间后，以自由径向深度 $\rho/c(t)$ 为中心，就可以容纳归一化偏移发散的路径。
+
+::: {.theorem #thm-app-m-nyman-saturated-localization title="饱和区间内 Hessian 样本的定位" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedSampleLocalization.saturated_near_minimizers_localize"}
+沿用 [@thm-app-m-nyman-saturated-moving-cap-weak-gap] 的权重和上限条件。取任意最终可行的方向样本路径 $p(t)$，其深度为 $0<u(t)<v(t)\le1$。若 $(H(t,p(t))-Q(t))/t^2\to0$，则
+$$
+\frac{v(t)-u(t)}{2t}\longrightarrow k,\qquad
+\frac{\rho/c(t)-(u(t)+v(t))/2}{t}\longrightarrow 0.
+$$
+:::
+
+::: proof
+饱和值公式给出缩放样本能量的极限 $Ak^2+b/k^3$。局部下界中的正二次项与逆立方项把缩放半间距限制在远离零的有界区间，径向平方项控制相对自由中心的误差。以极限替换系数后，标量最优值差和径向平方分别迫使两个坐标收敛。完整证明由 Lean 内核检查。
+:::
+
+该结论涵盖 $W(t)\to+\infty$，也涵盖 $W(t)$ 从下方趋于 $k$。这里得到的是定性收敛。统一速率及 $W(t)\to-\infty$ 时的样本定位仍待研究。
