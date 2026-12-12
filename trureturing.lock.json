@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "75e43a615dfcbbae1b36b92ad71768b4d81e6782",
-  "pinned_at": "2026-12-12T17:44:53Z",
+  "commit": "13088309896a0ea7d5e968a7561661054a58fade",
+  "pinned_at": "2026-12-12T18:07:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -34928,11 +34928,76 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.clippingLoss_cubic_limit": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.clippingLoss_cubic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "line": 793,
+      "signature": "theorem clippingLoss_cubic_limit : Tendsto (fun b => clippingLoss b / (3*cutoff b-1)^3) (𝓝[>] (Real.sqrt 2 / 3)) (𝓝 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.clippingLoss_exact": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.clippingLoss_exact",
+      "kind": "theorem",
+      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "line": 662,
+      "signature": "theorem clippingLoss_exact {b : ℝ} (hc : Real.sqrt 2 / 3 ≤ b) (hb : b ≤ 1) : clippingLoss b = 9 * (∫ x in (1/3:ℝ)..cutoff b, (x-(1-x)/2)^2) + 9 * (∫ x in cutoff b..(1+2*Real.sqrt (5*b^2-1))/5, (arc b x-(1-x)/2)^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.cylinderSolid_subset_tetrahedron_iff": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.cylinderSolid_subset_tetrahedron_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "line": 67,
+      "signature": "theorem cylinderSolid_subset_tetrahedron_iff {b : ℝ} (hb : 0 ≤ b) : cylinderSolid b ⊆ tetrahedron ↔ b ≤ Real.sqrt 2 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.volumeCDF_eq_uncut_sub_loss": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeCDF_eq_uncut_sub_loss",
+      "kind": "theorem",
+      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "line": 322,
+      "signature": "theorem volumeCDF_eq_uncut_sub_loss {b : ℝ} (hb : 0 ≤ b) : volumeCDF b = 3*(2-Real.sqrt 2)*b^3 - clippingLoss b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.volumeCDF_through_contact": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeCDF_through_contact",
+      "kind": "theorem",
+      "statement_id": "sha256:4b027cfee5ad644a981c87b74b7d0e5aed97f24394542ce4718c1d9e605ae35d",
+      "line": 344,
+      "signature": "theorem volumeCDF_through_contact {b : ℝ} (hb : 0 ≤ b) : volumeCDF b = 3*(2-Real.sqrt 2)*b^3 ↔ b ≤ Real.sqrt 2 / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail.volumeTail_cubic_limit": {
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeTail_cubic_limit",
       "kind": "theorem",
-      "statement_id": "sha256:e99bcfa50488096ca8ad5055dbea560dbed9350511d68b3143427bd6486b4ecb",
+      "statement_id": "sha256:35b99953cd5e86dec53dccceb10d0f286506c9fc3db90f635b22366fe1fbfa08",
       "line": 671,
       "signature": "theorem volumeTail_cubic_limit : Tendsto (fun b => volumeTail b / (2-b^2)^3) (𝓝[<] (Real.sqrt 2)) (𝓝 (3/64))",
       "axioms": [
@@ -34945,7 +35010,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/TetrahedronTail",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.volumeTail_exact",
       "kind": "theorem",
-      "statement_id": "sha256:e99bcfa50488096ca8ad5055dbea560dbed9350511d68b3143427bd6486b4ecb",
+      "statement_id": "sha256:35b99953cd5e86dec53dccceb10d0f286506c9fc3db90f635b22366fe1fbfa08",
       "line": 584,
       "signature": "theorem volumeTail_exact {b : ℝ} (hb : 1 ≤ b) (hbr : b ≤ Real.sqrt 2) : volumeTail b = 9 * (∫ x in b / Real.sqrt 2..1, (1-x)*(x-Real.sqrt (b^2-x^2))) ∧ 9 * (∫ x in b / Real.sqrt 2..1, (1-x)*(x-Real.sqrt (b^2-x^2))) = 3/2 + 3*b^3 / Real.sqrt 2 - 3/2*(2*b^2+1)*Real.sqrt (b^2-1) - 9/2*b^2*(Real.arcsin (1/b)-Real.pi/4)",
       "axioms": [

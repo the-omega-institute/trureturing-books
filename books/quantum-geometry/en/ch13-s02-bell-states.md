@@ -118,6 +118,28 @@ For the endpoint put $a=b/\sqrt2$ and $s=\sqrt{b^2-x^2}$. On $[a,1]$ one has $x-
 The full proof is checked by the Lean kernel.
 :::
 
+At the lower end of the score distribution, the sublevel solid is the intersection of three orthogonal cylinders. It touches the tetrahedron at four face centers. The faces cut off positive volume as soon as the radius exceeds this threshold.
+
+::: {.theorem #thm-bell-diagonal-chsh-first-clipping title="First contact with the Bell tetrahedron" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.cylinderSolid_subset_tetrahedron_iff D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.volumeCDF_eq_uncut_sub_loss D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.volumeCDF_through_contact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.clippingLoss_exact D5/S3/Quantum/Entanglement/BellDiagonalCHSH/FirstClipping.clippingLoss_cubic_limit"}
+Give the Bell-diagonal tetrahedron $\mathcal T$ normalized Euclidean volume. Put $X=S_{\max}/2$, $G(b)=\Pr(X\le b)$, and $b_0=\sqrt2/3$. The unrestricted sublevel solid $C_b=\{\boldsymbol t\in\mathbb R^3:t_i^2+t_j^2\le b^2\text{ for }i<j\}$ is contained in $\mathcal T$ exactly when $b\le b_0$ for nonnegative $b$. For nonnegative $b$, the cumulative law is exactly the uncut cubic if and only if $b\le b_0$.
+$$
+G(b)=3(2-\sqrt2)b^3.
+$$
+The volume $D(b)$ of $C_b\setminus\mathcal T$, divided by $8/3$, equals $3(2-\sqrt2)b^3-G(b)$ for every $b\ge0$. Put $c=b/\sqrt2$ and $\delta=3c-1$. For $b_0\le b\le1$, let $u_b=(1+2\sqrt{5b^2-1})/5$. Then
+$$
+D(b)=\frac{\delta^3}{4}+9\int_c^{u_b}\left(\sqrt{b^2-x^2}-\frac{1-x}{2}\right)^2dx.
+$$
+As $b\downarrow b_0$ from above, $D(b)/\delta^3\to1$.
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-first-clipping}
+Adding the three cylinder inequalities bounds the Euclidean radius by $\sqrt{3/2}\,b$. Each face functional reaches its maximum $3c$ at the corresponding signed diagonal. Split the solid into the cube $[-c,c]^3$ and six regions where a single signed coordinate exceeds $c$. The transverse sections in those regions are squares, giving unrestricted volume $8(2-\sqrt2)b^3$. Above contact, choose $r$ with $1/3<r<c$. A small open ball around $(r,r,r)$ remains in the solid and lies beyond a tetrahedron face, so the lost volume is strictly positive.
+
+For $b\le1$ the four exterior caps are disjoint. Each clips a simplex from the cube and triangular sections from three adjacent regions. The simplex term contributes $\delta^3/4$ after normalization. For a triangular section at $x=c+h$, the unsquared height in the integral is $(\delta-h)/2$ minus a nonnegative correction bounded by a constant times $h^2$ near contact. The squared positive height is bounded above by the square of the linear height on $0\le h\le\delta$. For small positive $\delta$, shifting the end of this linear profile to $\delta-16\delta^2$ gives a lower bound on the square. The two normalized integrals squeeze the protrusion term between $3(\delta-16\delta^2)^3/4$ and $3\delta^3/4$. At $b=1$ the cumulative law meets the upper-tail formula by complementation.
+
+The full proof is checked by the Lean kernel.
+:::
+
 Along the main diagonal $\mathbf{t} = (-p, -p, -p)$, the Werner family $\rho_W(p) = (1 - p)\frac{I_4}{4} + p\lvert\Psi^-\rangle\langle\Psi^-\rvert$ (R. F. Werner, *Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model*, *Phys. Rev. A* **40**(8), 1989, pp. 4277–4281, [10.1103/PhysRevA.40.4277](https://doi.org/10.1103/PhysRevA.40.4277); and Peres 1996, Eqs. (7)–(8)) condenses this layering into a one-dimensional slice. This family is physical on $[-\frac{1}{3}, 1]$ and separable on $[-\frac{1}{3}, \frac{1}{3}]$; since $M(\rho_W(p)) = 2p^2$, CHSH violation occurs exactly when $p > \frac{1}{\sqrt{2}} \approx 0.707107$, leaving a gap of width $\frac{1}{\sqrt{2}} - \frac{1}{3} \approx 0.373773$ on the entangled CHSH-local interval $(\frac{1}{3}, \frac{1}{\sqrt{2}}]$.
 
 Pure integer comparisons $2 \cdot 7^2 = 98 < 100 = 10^2$ and $2 \cdot 5^2 = 50 > 49 = 7^2$ bracket this threshold between $p = \frac{7}{10}$ ($M = \frac{49}{50}$, $S_{\max} = \frac{7\sqrt{2}}{5} \approx 1.979899 < 2$, yet $C = \frac{11}{20}$) and $p = \frac{5}{7}$ ($M = \frac{50}{49}$, $S_{\max} = \frac{10\sqrt{2}}{7} \approx 2.020305 > 2$). The table below pairs the continuum fractions (rounded to six decimal places) with finite integer-grid censuses at denominators $N = 12, 24$ (boundaries assigned to the non-strict regions):
