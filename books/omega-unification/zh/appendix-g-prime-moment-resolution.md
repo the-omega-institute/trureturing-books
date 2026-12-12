@@ -464,10 +464,12 @@ $$
 ##### 用交替相位检验 {#ou-zeta-signed-window-alternating-phase}
 
 *手工推导。* 改取 $h=\pi/(2M)$，选充分大的偶数 $J\ge2$，使以 $h(J+j)$ 为中心、半径 $h/8$ 的每个区间含有一个正纵坐标。给定 $0<b<1/(eh)$，取
+
 $$
 n=\max\!\left(J+1,\left\lceil\frac{\log(16/\delta)}{2\log(1/(ehb))}\right\rceil\right),
 \qquad H_n=h(J+n+1).
 $$
+
 设 $bH_n\le1/2$，且抽样律保留到高度 $H_n$。只用设置 $s=M$，就能以 $O_M((by_1\delta)^{-2}\log(1/\alpha))$ 次确定预算调用达到最大错误率 $0<\alpha\le1/8$。
 
 在前 $n$ 个区间各选一个 $\gamma_j$。用上文的插值多项式 $F(t)=1-\sum_j\ell_j(0)\cos(\gamma_j t)$，记 $L=1+\sum_j|\ell_j(0)|$。由上文的单纯形与 beta 分布表示及 $H_n\le2hn$，当 $|\beta|\le b$ 时，$0\le F(\beta)\le (bH_n)^{2n}/(2n)!\le(ehb)^{2n}\le\delta/16$。反射相位 $(2M+\beta)\gamma_j$ 离 $\pi(J+j)$ 不超过 $\pi/8+1/2<\pi/3$。又有 $\operatorname{sgn}\ell_j(0)=(-1)^{j-1}$，所以 $-\ell_j(0)\cos((2M+\beta)\gamma_j)\ge|\ell_j(0)|/2$，进而 $F(2M+\beta)\ge L/2$。
@@ -479,9 +481,11 @@ $$
 ##### 保留纵坐标频带上的最优调用阶 {#ou-zeta-signed-window-high-band-cost}
 
 *手工推导。* 令 $U=\min(H,(2b)^{-1})$，全谱 Poisson 律取 $H=\infty$。固定 $\kappa>0$。当 $U$ 充分大且 $\delta\ge b^\kappa$ 时，同一对指定标量输入在最大错误率 $0<\alpha\le1/8$ 下的最优确定调用预算的阶为
+
 $$
 \frac{\log(1/\alpha)}{y_1^2\delta^2 b^2 U\log U}.
 $$
+
 单个端点设置 $s=M$ 达到此阶。下界允许自适应选择标称设置。
 
 固定偶数 $n\ge2$，使 $n-1>\kappa$。在 $[U/2,U]$ 内把相邻的 $n$ 个相位区间分成互不相交的组，每组首中心为 $h$ 的奇数倍。区间半径仍为 $h/8$，组数 $G\asymp_{M,n}U$。相同的定长区间计数给出，每个区间在整个频带上一致地含有 $\asymp_M\log U$ 个按重数计的纵坐标。两种抽样律下，各区间概率 $P_{gj}\asymp_M\log U/U^2$，因为归一化常数介于一个固定零点的贡献和完整 Poisson 质量之间。
@@ -491,10 +495,12 @@ $$
 合并得分的常数项为 $G^{-1}\sum_g\mathbb E(1/L_g)$。若观测落入区间 $(g,j)$，用观测纵坐标作该节点，并从相应区间条件律独立抽取同组其余节点。减去 $\ell_j(0)/(G L_g P_{gj})$ 乘以 $W_*$ 的同一个括号因子。若未落入这些区间，保留常数项。取期望时区间概率 $P_{gj}$ 抵消，且观测纵坐标服从所需的条件律。条件均值因此是对组和节点选择的归一化均值再取平均，在输入一至多为 $\delta/16$，在输入零至少为 $\delta/4$。对辅助抽样取平均可得到确定得分。
 
 在该频带上，括号因子的绝对值至多为 $C/(bUy_1)$。每次调用最多有一个非常数项。条件方差上界为
+
 $$
 \frac{C}{G^2(bUy_1)^2}\sum_{g,j}\frac{\mathbb E(\ell_j(0)^2/L_g^2)}{P_{gj}}
 \ \le\ \frac{C_{M,n}}{b^2 y_1^2 U\log U},
 $$
+
 这里每组均有 $\sum_j\ell_j(0)^2/L_g^2\le1$。前述分组论证给出调用上界。
 
 求下界时，每一设置在两种输入下都使用相同的独立均匀偏移，支撑为 $[-b,b]$。令 $t=b|\Gamma|$、$v=s|\Gamma|$、$c_t=\sin(t)/t$。二元均值为 $u_i=c_t(\cos t\cos v-qy_i\sin t\sin v)$。当 $0<t\le1/2$ 时，令 $R=\cos t\sin v+qy_0\sin t\cos v$。由正交旋转可得 $1-u_0^2\ge 1-c_t^2+c_t^2R^2$。此时 $1-c_t^2\ge c t^2$，$c_t$、$\cos t$ 有正下界，且 $\cos t|\sin v|\le |R|+t$。故分母至少为常数乘以 $\sin^2 v$，而 $|u_1-u_0|\le y_1\delta t|\sin v|$。二元散度至多为 $(u_1-u_0)^2/(1-u_0^2)$，并在 $\sin v=0$ 时为零。当 $t\ge1/2$ 时，$\sup|c_t|<1$，散度至多为 $C(y_1\delta)^2$。
