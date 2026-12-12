@@ -28152,6 +28152,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/Hankel/CarlemanSpectrumVariation.carlemanSpectrum_variation": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CarlemanSpectrumVariation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.carlemanSpectrum_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:0f51e3df64516896ed7689199ce726008b06bf3e87f9a375c80d0f16954702a4",
+      "line": 196,
+      "signature": "theorem carlemanSpectrum_variation (s : Set ℝ) : eVariationOn carlemanSpectrum s ≤ ENNReal.ofReal (1 / 2) ∧ eVariationOn carlemanSpectrum univ = ENNReal.ofReal (∫ x : ℝ, |deriv carlemanSpectrum x|) ∧ (∫ x : ℝ, |deriv carlemanSpectrum x|) = 1 / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation.finiteOffDiagonal_phaseMean_error": {
       "module": "D5/S3/Quantum/Analysis/Hankel/FiniteSections/CyclicApproximation",
       "name": "D5.S3.Quantum.Analysis.Hankel.finiteOffDiagonal_phaseMean_error",
