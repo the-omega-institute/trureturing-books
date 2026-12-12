@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9cefd19ed60c59d6bd0a4831acdfc702c167234b",
-  "pinned_at": "2026-12-12T08:44:19Z",
+  "commit": "e74d45af26c0a930b3c6c206c5c01042c9a6a587",
+  "pinned_at": "2026-12-12T09:18:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1410,6 +1410,32 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerSquare.carleman_square_trace": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerSquare",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerSquare.carleman_square_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:0e0029d1d6683718d2c0fb24da4011820808126d1e78ff4ff777f2a6daea6d1d",
+      "line": 142,
+      "signature": "theorem carleman_square_trace (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hK : MemLp (carlemanKernel a m) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (carlemanKernel a m) hK)), 0 ≤ integralKernelOp vol (carlemanKernel a m) hK ∧ traceNorm (integralKernelOp vol (carlemanKernel a m) hK) hT = 1 / 2 * Real.log (1 + 2 * m / a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerSquareComparison.cauchy_corner_square_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:9fa6fd8991cf2c8e1221ce9da5331d3f45fa987862482eb2e216fc4043ba99dd",
+      "line": 316,
+      "signature": "theorem cauchy_corner_square_comparison (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hS : MemLp (cornerKernel a m m) 2 volPair) (hB : MemLp (carlemanKernel a m) 2 volPair) (hST : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS)) (hDT : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB)), traceNorm (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB) hDT ≤ Real.sqrt 2 ∧ |traceNorm (integralKernelOp vol (cornerKernel a m m) hS) hST - 1 / 2 * Real.log (1 + 2 * m / a)| ≤ ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerTail.cauchy_corner_tail_trace": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerTail",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerTail.cauchy_corner_tail_trace",
@@ -2522,6 +2548,19 @@
       "statement_id": "sha256:2fe4cee302c60f02e4092d6f504fe6fd18593ad3a26cb0964549d12d2b102aa0",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedMovingCapWeakGap.saturated_moving_cap_weak_gap_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedMovingCapWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SaturatedMovingCapWeakGap.saturated_moving_cap_weak_gap_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:8e27e503b01dca05f0a1e6a4d0438f3145a57bed764f93a2fb310d586e36a39c",
+      "line": 313,
+      "signature": "theorem saturated_moving_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap.subcritical_joint_weak_gap_asymptotic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalJointWeakGap",

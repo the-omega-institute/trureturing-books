@@ -69,6 +69,25 @@ Write the half-gap as $ty$ and the mean depth as $1-tr$. Feasibility gives $r\ge
 
 At $w=0$, the coefficient is the minimum of $(A+D)y^2+b/y^3$. For $w\ge (3b/(2A))^{1/5}$, the minimizer of $Ay^2+b/y^3$ satisfies $y\le w$, so the radial term vanishes there. The limit covers finite $w$ and includes both endpoint shares.
 
+## Caps with Enough Room for the Interior Half-Gap
+
+The finite-offset formula reaches its interior value once the radial minimizer has enough room for the optimal half-gap. The same coefficient applies to some offsets that oscillate or diverge.
+
+::: {.theorem #thm-app-m-nyman-saturated-moving-cap-weak-gap title="Interior curvature for caps approaching the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SaturatedMovingCapWeakGap.saturated_moving_cap_weak_gap_asymptotic"}
+Let $t=\varepsilon^{1/5}\downarrow0$ and $c(t)\to\rho$. Use unit anchor weight and gap weights $t^5s(t)$ and $t^5(1-s(t))$, where $s(t)$ eventually lies in $[0,1]$. Set $Q(t)=Q_{c(t)}(t^5)$, $k=(3b/(2A))^{1/5}$ and $W(t)=(1-\rho/c(t))/t$, with $A,b$ from the finite-offset profile. If for every $r<k$ one has $W(t)>r$ eventually, then $c(t)>\rho$ eventually and
+$$
+\lim_{t\downarrow0}\frac{Q(t)-q_{c(t)}(\rho/c(t))}{t^2}
+=\min_{y>0}\left(Ay^2+\frac b{y^3}\right)=\frac53 Ak^2.
+$$
+:::
+
+::: proof
+At near minimizers the anchor term has a quadratic half-gap lower bound, and the diagonal radial excess is nonnegative. Rescaling the two gap terms gives the pole coefficient $b$. For recovery take half-gap $tk$, mean depth $1-t\max(k,W(t))$ and the anti-diagonal unit direction. The radial displacement in units of $t$ is $(k-W(t))_+$, which tends to zero. The remaining two terms give the interior minimum. The full proof is checked by the Lean kernel.
+:::
+
+The offset condition permits approach to $k$ from below. It also covers $c(t)=\rho/(1-\sqrt{t})$ near zero, where $W(t)=1/\sqrt{t}$ diverges. For a convergent offset below $k$, the finite-offset profile keeps its radial term.
+
+
 ## Approaching the Threshold More Slowly from Below
 
 When the cap approaches the threshold from below and the offset is much larger than $\varepsilon^{1/5}$, the radial slope at the boundary governs the anchor curvature excess.
