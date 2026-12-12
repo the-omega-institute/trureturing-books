@@ -384,11 +384,15 @@ $$
 
 This function is continuous and strictly decreasing, with phase mean one. Its values on the open arc lie strictly between the endpoint limits, so the left endpoint limit is strictly above one and the right endpoint limit strictly below one. There is a unique $\phi_*\in(0,2\pi)$ with $\operatorname{Tr}S_b(\phi_*)=0$.
 
+Lean verifies the [geometric alias-mass formula](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.aliasMass_eq_geometric), the [explicit crossing equation](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.aliasMass_eq_one_iff), and the [unique interior crossing](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.exists_unique_aliasMass_eq_one).
+
 At that phase both kernels extend continuously to $[0,1]^2$. The alias kernels $e^{i(\phi_*+2\pi j)(u-v)}$ have modulus one and the weights are summable, so the kernel series for $R_b(\phi_*)$ converges uniformly. Integrating gives the kernel $(1-ib(u-v))^{-1}$ for $C_b$. At $(u,v)=(1,0)$ all aliases have phase factor $e^{i\phi_*}$ and their weights sum to one. The two kernel values there are
 
 $$
 e^{i\phi_*},\qquad (1-ib)^{-1}.
 $$
+
+Lean verifies the [continuous kernel transform](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.integral_density_exp_I) and the [strict modulus inequality at unit lag](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.equalMass_kernel_separation).
 
 Their moduli differ for $b>0$. If the operators were equal, their Hilbert–Schmidt kernels would agree almost everywhere, hence everywhere on the open square by continuity and on the closed square by taking limits. Thus $A_*=S_b(\phi_*)$ is a nonzero self-adjoint trace-class operator of trace zero. Its positive and negative parts $(A_*)_+$ and $(A_*)_-$ both have positive trace.
 
