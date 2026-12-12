@@ -104,7 +104,7 @@ The complete record $\mathcal H$ also retains every full four-coordinate body ex
 
 The reference measure is the product of counting measure on finite signed-state/address strings, Lebesgue measure $dA$ for initial age, and the declared common dominating measure for auxiliary outcomes. Completion times and body readings are deterministic images of these coordinates, with no extra independent time density. Given the native path, write the auxiliary outcome density as $J_\xi(\mathcal H)$, normalized over all outcomes. Only a common preparation, control, and conditional instrument kernel with no remaining dependence on the source label allows one to write a common $J(\mathcal H)$.
 
-::: {.theorem #thm-ou-native-record-density title="Complete native record density and short/slow posteriors" status="written-proof" proof="pf-ou-native-record-density" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix H, native record density and posterior" request="PENDING_NATIVE_RECORD_DENSITY"}
+::: {.theorem #thm-ou-native-record-density title="Complete native record density and short/slow posteriors" status="written-proof" proof="pf-ou-native-record-density" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix H, native record density and posterior" request="https://github.com/the-omega-institute/trureturing-requests/issues/2019"}
 In the fixed-$h$, full-source P7/P8 model above, the finite-record density relative to the declared reference measure and its posterior are
 
 $$
@@ -243,7 +243,7 @@ $$
 
 Each cell has exactly three rays: in the conjugation group of $H/\{\pm1\}$, the stabilizer of $D_0$ is $\{I,C,C^2\}$ with $C(x,y,z)=(z,x,y)$. Thus equal-cell rays differ by the three-cycle of $(s,s)$. Exactly two shortest outgoing edges remain in the cell; every other legal edge leaves it. Freeness of the ray action and distinctness of the literal ray operators exclude a third internal edge. All $48$ nontip labels occur. The alphabet remains the original $49$ labels, with the same detector.
 
-::: {.theorem #thm-ou-native-record-cost title="Cost boundary for bounded observation, native return, and rare waiting" status="written-proof" proof="pf-ou-native-record-cost" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix H, all-outcome native observation and return cost" request="PENDING_NATIVE_RECORD_COST"}
+::: {.theorem #thm-ou-native-record-cost title="Cost boundary for bounded observation, native return, and rare waiting" status="written-proof" proof="pf-ou-native-record-cost" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix H, all-outcome native observation and return cost" request="https://github.com/the-omega-institute/trureturing-requests/issues/2018"}
 Retain the fixed $h$, original P7/P8, and ideal native readings above. Take $0<t<\delta$. Let $B_t$ indicate different full-body readings at the two times, and $V_t$ different old49 labels. At each source put $p_\xi=1/B(s_\xi)$ and $e_\xi=1-2p_\xi$. The exhaustive outcome probabilities are
 
 $$

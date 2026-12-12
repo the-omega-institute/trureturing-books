@@ -104,7 +104,7 @@ $$
 
 参考测度是有限有符号状态／地址字符串的计数测度、初始年龄的 Lebesgue 测度 $dA$ 与所声明辅助结果的共同支配测度之积。完成时刻与体读数是这些坐标的确定性像，没有另乘独立的时间密度。给定原生路径，设辅助结果密度为 $J_\xi(\mathcal H)$，归一化时包括所有结果。只有共同制备、控制及条件仪器核不再依赖来源标签时，才可写成同一个 $J(\mathcal H)$。
 
-::: {.theorem #thm-ou-native-record-density title="完整原生记录的密度与短慢后验" status="written-proof" proof="pf-ou-native-record-density" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix H, native record density and posterior" request="PENDING_NATIVE_RECORD_DENSITY"}
+::: {.theorem #thm-ou-native-record-density title="完整原生记录的密度与短慢后验" status="written-proof" proof="pf-ou-native-record-density" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix H, native record density and posterior" request="https://github.com/the-omega-institute/trureturing-requests/issues/2019"}
 在上述固定 $h$、完整来源 P7/P8 模型中，相对所声明参考测度，有限记录的密度与后验为
 
 $$
@@ -243,7 +243,7 @@ $$
 
 这里每个格恰有三条射线：$H/\{\pm1\}$ 的共轭群中，$D_0$ 的稳定子是 $\{I,C,C^2\}$，$C(x,y,z)=(z,x,y)$，于是同格恰相差 $(s,s)$ 的三循环。恰有两条最短出边留在该格，其余合法边离开；因为射线作用自由，而不同字面地址的射线算子互异，没有第三条同格边。全部 $48$ 个非尖端标签均出现，仍是原 $49$ 字母表，不换成另一个探测器。
 
-::: {.theorem #thm-ou-native-record-cost title="有界观察、原生回返与稀有等待的成本边界" status="written-proof" proof="pf-ou-native-record-cost" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix H, all-outcome native observation and return cost" request="PENDING_NATIVE_RECORD_COST"}
+::: {.theorem #thm-ou-native-record-cost title="有界观察、原生回返与稀有等待的成本边界" status="written-proof" proof="pf-ou-native-record-cost" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix H, all-outcome native observation and return cost" request="https://github.com/the-omega-institute/trureturing-requests/issues/2018"}
 保持上述固定 $h$、原 P7/P8 和理想原生读数。取 $0<t<\delta$，令 $B_t$ 表示两次全体读数不同，$V_t$ 表示两次 old49 标签不同。对每个来源置 $p_\xi=1/B(s_\xi)$、$e_\xi=1-2p_\xi$。全部结果的概率为
 
 $$
