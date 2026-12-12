@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "21249a936ba580012e90c379f1f08c5bbe83a1cd",
-  "pinned_at": "2026-12-12T00:41:56Z",
+  "commit": "a27988afea78d50c5d374af611a3f6056b62ccf6",
+  "pinned_at": "2026-12-12T01:12:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2403,6 +2403,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:c0cc6d3227bfbb25767738bb705e74e396dd9a92fffd2cf3938ed0174e19f2c1",
+      "line": 308,
+      "signature": "theorem fixed_cap_anchor_radial_threshold : let direction : ℝ × ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.OuterHessianCapRelative.normalized_outer_hessian_relative",
@@ -2420,8 +2433,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureAnchorCurvatureLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.PureAnchorCurvatureLimit.pure_anchor_curvature_limit",
       "kind": "theorem",
-      "statement_id": "sha256:fd79ecd11f616ea70efdeddb7d9f219cb8d8480d5ee41027f5bd9e254a6d873b",
-      "line": 624,
+      "statement_id": "sha256:469f4cd77b1e86da5f8d9d093a89680471b54cda65400071be5cd46efcdd136c",
+      "line": 626,
       "signature": "theorem pure_anchor_curvature_limit : let readCost"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/PureInnerCurvatureLimit.pure_inner_curvature_limit": {

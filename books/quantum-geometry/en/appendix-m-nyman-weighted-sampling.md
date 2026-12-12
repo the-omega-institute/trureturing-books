@@ -314,6 +314,22 @@ At $c=0$, homogeneity reduces the Hessian to its values on $v=1$ multiplied by $
 The full proof is checked by the Lean kernel.
 :::
 
+#### The radial threshold at a fixed cap
+
+Set the anchor weight to one and both gap weights to zero. Write $F_c$ for the normalized cost and $q_c(m)$ for its curvature at the repeated depth $(m,m)$ in the unit anti-diagonal direction $d_-=(1,-1)/\sqrt2$. Let $P(x)=40-76x+53x^2-24x^3$.
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="Fixed-cap radial minimum and separated samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold"}
+For real $c,m$ with $m>0$ and $cm<1$,
+
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5},\qquad q_c'(m)=-\frac{P(cm)}{2(1-cm)^2m^6}.
+$$
+
+The polynomial $P$ has one real root $\rho\in(0.82224,0.82225)$. For each $0<c<1$, the unique minimizer of $q_c$ on $0<m\le1$ is $\min(1,\rho/c)$. If $c>\rho$, some $0<u<v\le1$ has curvature of $F_c$ in direction $d_-$ strictly below $q_c(1)$. At $c=1/2$, the curvature of $F_c$ at $(1/2,1)$ in the unit direction $(-7/25,24/25)$ is strictly below $q_{1/2}(3/4)$.
+:::
+
+Differentiating twice along the anti-diagonal at a repeated depth gives the curvature formula. The sign of $P$ determines radial monotonicity, and continuity carries the interior minimizer's strict improvement over the corner to separated samples. The fixed-mean example gives $1420488/78125<25472/1215$, so diagonal curvature at the same mean can exceed a separated sample's curvature. The infimum over all separated depths and unit directions remains open.
+
 #### Fifth-root shifts for a weak anchor weight
 
 ::: {.theorem #thm-app-m-nyman-weak-anchor-curvature-limit title="Weak anchor-weight asymptotics for curvature and the minimizing depth" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit"}

@@ -314,6 +314,22 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+#### 固定上限的径向阈值
+
+令锚权为一、两个间距权为零。记 $F_c$ 为归一化代价，$q_c(m)$ 为其在等深点 $(m,m)$ 沿单位反对角方向 $d_-=(1,-1)/\sqrt2$ 的曲率。令 $P(x)=40-76x+53x^2-24x^3$。
+
+::: {.theorem #thm-app-m-nyman-fixed-cap-radial-threshold title="固定上限的径向极小值与分离样本" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold"}
+对任意实数 $c,m$，若 $m>0$ 且 $cm<1$，则
+
+$$
+q_c(m)=\frac{8-7cm+6(cm)^2}{2(1-cm)m^5},\qquad q_c'(m)=-\frac{P(cm)}{2(1-cm)^2m^6}.
+$$
+
+$P$ 的唯一实根 $\rho$ 位于 $(0.82224,0.82225)$。对每个 $0<c<1$，$q_c$ 在 $0<m\le1$ 上的唯一极小点是 $\min(1,\rho/c)$。若 $c>\rho$，存在 $0<u<v\le1$，使 $F_c$ 在 $(u,v)$ 沿 $d_-$ 的曲率严格小于 $q_c(1)$。取 $c=1/2$，$F_c$ 在 $(1/2,1)$ 沿单位方向 $(-7/25,24/25)$ 的曲率严格小于 $q_{1/2}(3/4)$。
+:::
+
+在等深点沿反对角线求两次导数得到曲率公式，$P$ 的符号决定径向单调性，连续性把内部极小点相对于角点的严格改进传到分离样本。固定均值的例子给出 $1420488/78125<25472/1215$，表明同均值的对角曲率并非所有方向的下界。遍历全部分离深度与单位方向的下确界仍待确定。
+
 #### 弱锚权的五次根位移
 
 ::: {.theorem #thm-app-m-nyman-weak-anchor-curvature-limit title="弱锚权下曲率与极小深度的渐近律" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit"}
