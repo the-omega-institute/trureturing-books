@@ -169,10 +169,10 @@ Expanding $u$ in the basis and applying injectivity of $J$ reduces $Tu=cJu$ to c
 A shared singlet passes the classical bound 2 card: two ternion fields sharing a zero-total-spin singlet have maximally mixed single-field marginals $\frac{1}{2}I_2$ while four $45^\circ$-spaced coplanar slices carry circular-arc cosine correlations up to Tsirelson's bound $2\sqrt{2} > 2$ (Bell maximally mixed marginal, classical fiber bound, commuting collapse, and canonical-witness Tsirelson maximum are Lean-verified; reproducing-kernel tensor and local tomography follow classical literature).
 :::
 
-**A countable composite model of qubit rays.** At each marked site, choose unit representatives of the two rays and set $r_k=|\langle a_k,b_k\rangle|$ and $\theta_k=\arccos r_k$. On finite prefixes, the overlap amplitudes multiply and so do the Born fidelities. Passing to tail products gives a criterion for a countable family.
+**A countable composite model of qubit rays.** At each marked site, choose unit representatives of the two rays and set $r_k=|\langle a_k,b_k\rangle|$ and $\theta_k=\arccos r_k$. On finite prefixes, the overlap moduli multiply and so do the Born fidelities. Passing to tail products gives a criterion for a countable family.
 
 ::: {.theorem #thm-ch39-countable-projective-tails title="Positive tails and squared Fubini–Study angles" lean="D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.tailProduct_pos_iff"}
-For two sequences of unit vectors in a complex inner product space, some tail product of the overlap amplitudes is positive exactly when $\sum_k\theta_k^2$ converges. The same equivalence holds for the Born fidelities $r_k^2$. At a fixed cutoff $s$, positivity of the amplitude tail also requires every factor from $s$ onward to be nonzero.
+For two sequences of unit vectors in a complex inner product space, some tail product of the overlap moduli $r_k$ is positive exactly when $\sum_k\theta_k^2$ converges. The same equivalence holds for the Born fidelities $r_k^2$. At a fixed cutoff $s$, the overlap-modulus tail is positive exactly when the series converges and every factor from $s$ onward is nonzero.
 :::
 
 ::: {.theorem #thm-ch39-countable-projective-gns title="A ray criterion for the canonical product representations" lean="D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS.product_ray_gns_dichotomy"}

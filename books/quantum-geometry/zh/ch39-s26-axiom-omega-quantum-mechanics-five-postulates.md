@@ -172,7 +172,7 @@ $$
 **可数比特射线的复合模型。** 在每个标记站点取一对单位射线代表，令 $r_k=|\langle a_k,b_k\rangle|$，$\theta_k=\arccos r_k$。比较有限前缀时，振幅模与玻恩保真度分别相乘。把这两种读数延展到尾积，可以得到一个精确的可数判据。
 
 ::: {.theorem #thm-ch39-countable-projective-tails title="正尾积与平方 Fubini–Study 角" lean="D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.tailProduct_pos_iff"}
-对复内积空间中的两列单位向量，总能找到振幅模尾积为正的起点，当且仅当 $\sum_k\theta_k^2$ 收敛。将振幅模替换为玻恩保真度 $r_k^2$，结论仍成立。若先固定起点 $s$，振幅模尾积为正还要求从 $s$ 起的每个因子都非零。
+对复内积空间中的两列单位向量，总能找到振幅模尾积为正的起点，当且仅当 $\sum_k\theta_k^2$ 收敛。将振幅模替换为玻恩保真度 $r_k^2$，结论仍成立。固定起点 $s$ 后，振幅模尾积为正当且仅当平方角级数收敛，且从 $s$ 起的每个因子都非零。
 :::
 
 ::: {.theorem #thm-ch39-countable-projective-gns title="典范乘积表示的射线判据" lean="D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS.product_ray_gns_dichotomy"}
