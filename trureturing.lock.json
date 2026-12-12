@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5f30b2d0afcbcb459aab6b726a611a30e7df5c4a",
-  "pinned_at": "2026-12-12T06:34:23Z",
+  "commit": "2fa0a077f363b177d305e9227b98de2fa7a90077",
+  "pinned_at": "2026-12-12T08:00:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1414,7 +1414,7 @@
       "module": "D5/S3/Analytic/Fourier/CauchyCornerTrace",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerTrace.cauchy_corner_trace",
       "kind": "theorem",
-      "statement_id": "sha256:1b07e509536487995a929e20a510ec22e62f5789e6e3f78d6dd5a3ce27868713",
+      "statement_id": "sha256:00c29d5c20d15b6b09693ff56c4d2b9467aec0d4119106ba9950af7a769d3ce0",
       "line": 221,
       "signature": "theorem cauchy_corner_trace (a L R : ℝ) (ha : 0 < a) (hL : 0 ≤ L) (hR : 0 ≤ R) : ∃ (hK : MemLp (cornerKernel a L R) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (cornerKernel a L R) hK)), traceNorm (integralKernelOp vol (cornerKernel a L R) hK) hT ≤ 1 / Real.sqrt 2 * Real.sqrt (Real.log (1 + 2 * L / a) * Real.log (1 + 2 * R / a))",
       "axioms": [
@@ -2449,6 +2449,19 @@
       "statement_id": "sha256:0c3cc0b1ead745cabfd4b94ec620557441a9f5f6786f0e7348e0128495d8b5f2",
       "line": 538,
       "signature": "theorem fixed_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.moving_cap_weak_gap_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:ca8195b27f3250aa6d1fc4c2e4b79745d2d32a870635ab0fc8fb99a3724002f9",
+      "line": 353,
+      "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -43132,6 +43145,97 @@
       "statement_id": "sha256:9c2aa5574b319e98453d9c0136976488e5e6d030fcb67e39c1cf3cdb622a2afb",
       "line": 832,
       "signature": "theorem bell_value_le {n m : ℕ} (d : ℕ) (hd : 2 ≤ d) (A : Fin 2 → Matrix (Fin n) (Fin n) ℂ) (B : Fin d → Matrix (Fin m) (Fin m) ℂ) (ρ : DensityState (Fin n × Fin m)) (hA : ∀ x, A x ∈ unitaryGroup (Fin n) ℂ) (hB : ∀ y, B y ∈ unitaryGroup (Fin m) ℂ) : bellValue d A B ρ.1 ≤ 2 / Real.sin (Real.pi / (2 * (d : ℝ)))"
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_eq_envelope": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.maxScore_eq_envelope",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 81,
+      "signature": "theorem maxScore_eq_envelope {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : 0 ≤ η) (θ : ℝ) : maxScore α β η θ = 2 * η * (cos (center α β) * |cos (θ - center α β)| + sin ((α + β) / 2) * |sin (θ - center α β)|)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_peak": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.maxScore_peak",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 218,
+      "signature": "theorem maxScore_peak {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : 0 ≤ η) : (∀ θ, maxScore α β η θ ≤ 2 * η * radius α β) ∧ maxScore α β η (peakPhase α β + center α β) = 2 * η * radius α β",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_periodic": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.maxScore_periodic",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 175,
+      "signature": "theorem maxScore_periodic (α β η : ℝ) : Periodic (maxScore α β η) π",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationInterval_normalized_volume": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.violationInterval_normalized_volume",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 351,
+      "signature": "theorem violationInterval_normalized_volume (α β η start : ℝ) : (volume {θ ∈ Ico start (start + π) | 2 < maxScore α β η θ}).toReal / π = (volume (violationSet α β η)).toReal / π",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_arcs": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.violationSet_eq_arcs",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 254,
+      "signature": "theorem violationSet_eq_arcs {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : η ≤ 1) (hthreshold : 1 < η * radius α β) : let ψ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_empty": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.violationSet_eq_empty",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 246,
+      "signature": "theorem violationSet_eq_empty {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : 0 ≤ η) (hthreshold : η * radius α β ≤ 1) : violationSet α β η = ∅",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_normalized_volume": {
+      "module": "D5/S3/QuantumBounds/PlanarCHSHViolationArcs",
+      "name": "D5.S3.QuantumBounds.PlanarCHSHViolationArcs.violationSet_normalized_volume",
+      "kind": "theorem",
+      "statement_id": "sha256:477ed3ff3eeb9a236881a2d4aeac38e8d3be1820755f697d136dac3ae5687c97",
+      "line": 334,
+      "signature": "theorem violationSet_normalized_volume {α β η : ℝ} (hα : α ∈ Icc 0 π) (hβ : β ∈ Icc 0 π) (hη : η ∈ Icc 0 1) : (volume (violationSet α β η)).toReal / π = if 1 < η * radius α β then 4 * halfWidth α β η / π else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumBounds/RobertsonSchrodinger.gram_wedge_identity": {
       "module": "D5/S3/QuantumBounds/RobertsonSchrodinger",
