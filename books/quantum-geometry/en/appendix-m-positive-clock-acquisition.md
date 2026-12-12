@@ -591,6 +591,154 @@ All these compact witnesses transfer to physical sources: multiply by $1-\eta$, 
 
 For independently unknown clocks, apply these stability bounds at the original final clock $H(c)$, without replacing it by $H_*$. For every fixed source with $r\ge1/2$, the preceding analytic expansion gives $\partial_hM\ge c^2r^2/2-O(c^3)>0$ throughout the clock interval, so maximizing that source's clock also selects $H(c)$. Low-norm sources are excluded by the uniform $c/4$ deficit. The same conclusions therefore hold for near-optimal sources with independently optimized clocks. This concerns source stability of the finite quintic simple envelope; it supplies no new double/simple radius coefficient, arithmetic positivity proof or actual $\Xi$ zero simplicity. We now return to endpoints and radii of the complete two-class experiment.
 
+**Four spatial probes distinguish the source orbits.** Equal peaks at the switch do not prevent spatial readings from distinguishing the source geometries. Here is a complete manual derivation in the same simple-source experiment, not Lean verification. Retain the preceding $U$, $\lambda\in\mathcal I$, $h\in[0,H_*]$ and $9/10\le b\le11/10$; the physical clock still ends at $H(c)$. Write $I_v(x,h)=I_{P_1}(x,h)$, $X=x_*(\epsilon,v,h)$ and $p_j=\sum_i v_i^j$. Take four readings around an approximate centre $\zeta=X+e$ and define
+
+$$
+\begin{aligned}
+D_d(\zeta)&=I_v(\zeta+d,h)-I_v(\zeta-d,h),\\
+\mathcal Z_v(\zeta,h)&=\frac{25}{32}D_{1/2}(\zeta)
+-\frac{289}{256}D_{1/4}(\zeta),\\
+\mathcal K&=\frac{111}{256},&\mathcal B&=-\frac{5064}{7225}.
+\end{aligned}
+$$
+
+There are common $e_0,\epsilon_0>0$ and $C<\infty$ such that, uniformly on the entire four-dimensional unit ball, the listed clocks, $0<\epsilon<\epsilon_0$ and $|e|\le e_0$,
+
+$$
+\begin{aligned}
+\left|\mathcal Z_v(X+e,h)-\mathcal K\epsilon^3p_3\right|
+&\le C\left(\epsilon^5+\epsilon^4|e|+|e|^3\right),\\
+|\mathcal Z_{\rm obs}-\mathcal Z_v|&\le\frac{489}{128}\eta.
+\end{aligned}
+$$
+
+The second line assumes separately bounded deterministic additive errors of absolute value at most $\eta$ in each scalar reading; no probabilistic independence is required. The four absolute weights sum to exactly $2(25/32+289/256)=489/128$, so the triangle inequality proves that line. Choose $e_0\le1/16$ and reduce $\epsilon_0$ so all four probes remain in the original centre interval. Neither the height nor the clock is extended. All constants and small-budget cutoffs are existential, rather than numerically certified finite operating points.
+
+**Deflating the local heat root and cancelling centre error.** Let $e_j$ be the elementary symmetric functions of the four coordinates, with $e_1=s$. The finite heat polynomial is exactly
+
+$$
+\begin{aligned}
+T_hP_1(z)&=z-\epsilon s(z^2+2h)+\epsilon^2e_2(z^3+6hz)\\
+&\quad-\epsilon^3e_3(z^4+12hz^2+12h^2)
++\epsilon^4e_4(z^5+20hz^3+60h^2z).
+\end{aligned}
+$$
+
+At $\epsilon=0$, the derivative at the origin root is one. The real analytic implicit function theorem and compactness of the parameters give a unique simple real root $R$ near zero on a common analytic neighbourhood. Reflection makes $R$ odd in $\epsilon$. Substituting $R=a\epsilon+d\epsilon^3+O(\epsilon^5)$ gives $a=2hs$ and $d=4h^2(s^3-3se_2+3e_3)=4h^2p_3$. Thus
+
+$$
+\begin{aligned}
+R&=2hs\epsilon+4h^2p_3\epsilon^3+O(\epsilon^5),\\
+T_hP_1(z)&=(z-R)V(z),&V(z)&=\sum_{j=0}^4 b_jz^j,\\
+b_0&=1+O(\epsilon^2),&
+b_j&=(-\epsilon)^je_j+O(\epsilon^{j+2}),\quad 1\le j\le4.
+\end{aligned}
+$$
+
+The last line follows directly by synthetic division from the highest coefficient down: $b_j=[z^{j+1}]T_hP_1+Rb_{j+1}$, with $b_5=0$. Heat corrections have at least two extra powers of $\epsilon$, and $R=O(\epsilon)$ preserves the estimate; reflection also gives $b_j$ parity $j$. These are finite polynomial identities, without an assumption that all roots remain real after positive heat. Only the local root $R$ must be real.
+
+On a fixed disk slightly larger than $|z|\le2$, $V$ is uniformly close to one. Expanding the analytic quotient gives real coefficients $\ell_j$ such that
+
+$$
+\begin{aligned}
+-V'/V&=\ell_0+\ell_1z+\ell_2z^2+\ell_3z^3
++O_{C^2}(\epsilon^5),\\
+\ell_j&=\epsilon^{j+1}p_{j+1}+O(\epsilon^{j+3}),\qquad 0\le j\le3,\\
+I_v(x,h)&=f(x-R)+\ell_1+2\ell_2x+\ell_3(3x^2-1)
++O_{C^2}(\epsilon^5),\\
+f(t)&=\frac1{1+t^2}.
+\end{aligned}
+$$
+
+Here $O_{C^2}$ controls the reading and two $x$ derivatives together. Indeed, the coefficient of $z^j$ in the quotient has no power below $\epsilon^{j+1}$, has parity $j+1$, and has its leading term given by Newton identities; terms with $j\ge4$ start at least at $\epsilon^5$. Uniform analytic bounds on the larger disk control the remainder and the required derivatives, so this is more than a pointwise series calculation. Taking the imaginary part removes the real constant $\ell_0$. The known bound $X=O(\epsilon)$ and peak stationarity give
+
+$$
+\begin{aligned}
+0&=f'(X-R)+2\ell_2+6\ell_3X+O(\epsilon^5),\\
+X-R&=\epsilon^3p_3+O(\epsilon^5),\\
+X&=2hs\epsilon+(1+4h^2)p_3\epsilon^3+O(\epsilon^5).
+\end{aligned}
+$$
+
+The first line and $f'(t)=-2t+O(t^3)$ first give $X-R=O(\epsilon^3)$; substitution then gives the second line. Put $t=\zeta-R$. The symmetric difference of the local pole satisfies the exact identity
+
+$$
+\begin{aligned}
+\frac{(1+d^2)^2}{4d}\,[f(t+d)-f(t-d)]
+&=\frac{-t}{1+\beta_dt^2+\gamma_dt^4},\\
+\beta_d&=\frac{2(1-d^2)}{(1+d^2)^2},&
+\gamma_d&=\frac1{(1+d^2)^2}.
+\end{aligned}
+$$
+
+Take $d=1/2,1/4$ and subtract. The respective weights $25/32,289/256$ cancel the $-t$ term exactly, leaving $\mathcal B t^3+O(t^5)$ from the local pole, where $\mathcal B=\beta_{1/2}-\beta_{1/4}=24/25-480/289$. The remote constant $\ell_1$ also cancels, the linear term contributes $\mathcal K\ell_2$, and the quadratic term contributes $3\mathcal K\ell_3\zeta$, since $(1+(1/2)^2)^2-(1+(1/4)^2)^2=\mathcal K$. Together with $t=e+O(\epsilon^3)$ and $\zeta=O(\epsilon)+e$,
+
+$$
+\mathcal Z_v=\mathcal B t^3+O(t^5)
++\mathcal K\ell_2+3\mathcal K\ell_3\zeta+O(\epsilon^5)
+=\mathcal K\epsilon^3p_3
++O(\epsilon^5+\epsilon^4|e|+|e|^3).
+$$
+
+This proves the stated uniform error bound, including repeated or zero compact coordinates and $v=0$, without differentiating a selected source maximizer.
+
+**From near-optimality to an orbit label.** On $W_0$, $p_3=0$; on $W_1$, $p_3=\pm(1/4+O(\epsilon))$. The latter also follows directly from $p_3(v_{1-\delta})=1/4-3\delta/4+O(\delta^2)$. On the unit ball $\|\nabla p_3\|\le3$, so $p_3$ is $3$-Lipschitz. If $S-M(c,v,h)\le\rho$, the preceding stability bound gives distance to $W_0\cup W_1$ at most $C\sqrt\rho/c$. When $\rho=o(c^2)$, positive separation of the two orbits places the source close to exactly one orbit type. For its associated label,
+
+$$
+\begin{aligned}
+\frac{\mathcal Z_{\rm obs}}{\mathcal Kc^{3/2}}
+&=\begin{cases}
+O(\sqrt\rho/c+c+E),&\text{near }W_0,\\
+\pm1/4+O(\sqrt c+\sqrt\rho/c+c+E),&\text{near }W_1,
+\end{cases}\\
+E&=\frac{c^2|e|+|e|^3+\eta}{c^{3/2}}.
+\end{aligned}
+$$
+
+Consequently, along any family satisfying the following conditions and for sufficiently small $c$, the threshold $|\mathcal Z_{\rm obs}|=\mathcal Kc^{3/2}/8$ identifies the orbit type:
+
+$$
+\rho=o(c^2),\qquad e=o(\sqrt c),\qquad\eta=o(c^{3/2}).
+$$
+
+Equivalently, sufficiently small fixed positive constants in the three normalized error bounds also suffice after reducing the common budget cutoff; these constants are not evaluated here. At the natural peak-loss scale $\rho=O(c^3)$, the source-distance term is $O(\sqrt c)$. Physical sources require $\rho>0$, while compact sources permit $\rho=0$. This identifies the geometric neighbourhood that produced the data, without guaranteeing that it is the globally winning branch: when the exact branch gap is below the tolerance, both types can be near-optimal. At the exact switch their peaks agree, yet the spatial contrast distinguishes their geometry. Reflection reverses the contrast sign, so the absolute-value decision respects common reflection; permutations leave the readings unchanged.
+
+The error bound between the approximate centre and that source's actual peak remains an input. These four readings have not been proved to acquire the peak themselves, and this is not a four-sample simple-versus-double classification theorem.
+
+**Sharp boundaries for the specified observation experiment.** For the balanced compact source, symmetry gives $X=R=p_3=0$. At $e=\tau\epsilon$, the expansions above give, uniformly for bounded $\tau$ and permitted clocks,
+
+$$
+\begin{aligned}
+\frac{\mathcal Z_{v_0}(\tau\epsilon,h)}{\epsilon^3}
+&\longrightarrow\mathcal B\tau^3,&
+\frac{\mathcal Z_{v_\kappa}(X,h)}{\epsilon^3}
+&\longrightarrow\mathcal K/4,\\
+\tau_0&=-\left(\frac{\mathcal K}{4|\mathcal B|}\right)^{1/3}.
+\end{aligned}
+$$
+
+At the exact switch $\lambda_*(\epsilon,h)$, divide the difference of the two contrasts by $\epsilon^3$. Its lower coefficients vanish identically, so the quotient extends analytically to $\epsilon=0$. At $\tau=\tau_0$, its $\tau$ derivative is $3\mathcal B\tau_0^2\ne0$. The implicit function theorem gives $e=\epsilon[\tau_0+O(\epsilon)]$ for which the miscentred balanced source and centred 3:1 source have exactly equal contrasts, with both probe banks still in the original interval. Thus arbitrary $O(\sqrt c)$ centre errors cannot guarantee a uniformly vanishing normalized moment error for this fixed scalar contrast; sufficiently small fixed multiples can still satisfy the preceding identification bound.
+
+This is not an impossibility theorem for every estimator using the four individual readings: their uncancelled common odd component may carry centre information. For one unweighted symmetric pair, the local pole term is $-4de/(1+d^2)^2+O(e^3)$; isolating an $\epsilon^3$ moment signal through that difference alone requires $e=o(\epsilon^3)$. The four-probe cancellation relaxes this to $e=o(\epsilon)$, with sharpness referring only to the error-propagation power for this fixed contrast.
+
+A separate boundary concerns independently bounded additive noise. Treat the centre coordinate as an unreported nuisance and observe only the four-dimensional true-centred record. Put $\mathcal U=\{-1/2,-1/4,1/4,1/2\}$. Then
+
+$$
+\begin{aligned}
+\mathcal R_v&=(I_v(X+u,h))_{u\in\mathcal U},\\
+I_v(X+u,h)&=f(u)+\epsilon^2p_2
++\epsilon^3p_3[2u+f'(u)]+O(\epsilon^4),\\
+\frac{\|\mathcal R_{v_\kappa}-\mathcal R_{v_0}\|_\infty}{\epsilon^3}
+&\longrightarrow\frac9{100}.
+\end{aligned}
+$$
+
+The second line follows by substituting $X-R=\epsilon^3p_3+O(\epsilon^5)$ into the reading expansion. Both compact branches have $p_2=1$, while their third moments differ by a quantity tending to $1/4$. On this probe bank the maximum of $|2u+f'(u)|=|2u[1-(1+u^2)^{-2}]|$ is $9/25$, attained at $|u|=1/2$. The last line therefore holds at the exact switch and throughout the moving window. The midpoint of the records lies half their distance from each; the separately bounded noise boxes overlap at $(9/200+o(1))c^{3/2}$. Combined with identification for sufficiently small noise above, the power $c^{3/2}$ is sharp for these four true-centred readings with centre location unreported. This does not assert that $9/200$ is the optimal constant for the contrast or a larger observation experiment; if $X$ is reported as well, this lower bound cannot be applied directly to the augmented data.
+
+Finally transfer these witnesses to physical sources. Multiply each compact branch by $1-\delta$, then add a generic zero-sum perturbation of norm less than $\delta/100$, making the four reciprocals distinct and nonzero while retaining strict drift and norm slack. The original raw reading, stripped reading and tail remain bounded respectively by $1+2\sqrt c\le2+c$, $1+c\le2+c$ and $c<1/4$. Analytic bounds give $\nabla_vM=O(c)$; taking $\delta=o(c^2)$ makes the peak loss $o(c^3)$. The nonzero denominator and continuous peak location transfer the contrast, centred-record and noise-overlap asymptotics to these exact quintics. The nonzero $\tau$ derivative at the exact contrast collision persists under sufficiently small source perturbations, so retuning $e$ retains an exact collision. Repeated coordinates still prevent physical attainment of the compact maximum.
+
+These estimates include $h=0$ and are uniform over the permitted clocks; independently optimized clocks still use exactly the original $h=H(c)$. The same leading term also applies to a single observation at any permitted clock, without treating different sources' clocks as equal. In physical coordinates the height is $y$, horizontal displacements are $\pm y/4,\pm y/2$, and centre error is $ye$; source distances retain the budget-normalized reciprocal metric. This geometric discriminator for finite simple sources gives neither a degree-free conclusion nor actual $\Xi$ simplicity, an independent arithmetic RH route or general Hecke, Dedekind or Artin GRH. We now return to the original simple/double endpoint and radius question.
+
 **Endpoint localization and the robust threshold.** Let $S_c(b)$ be the maximum scalar over $U$, $|x|\le b$, $0\le h\le H(c)$, and $D_c(b)$ the corresponding minimum over $V_c$. Compactness, continuity and physical density identify these with the physical supremum and infimum. Substituting $x=br$, $|r|\le1$, proves continuity in $b$; $S_c$ is nondecreasing and $D_c$ nonincreasing. The preceding peak calculation gives $S_c(b)=1+c+O(c^2)$ near one, with each maximizing simple centre at $O(\epsilon)$.
 
 The double minimum occurs exactly at $x=\pm b,h=H(c)$. To justify this, the zero-time baseline $2/(1+x^2)$ has a fixed strict gap between $|x|\le9/10$ and outer endpoints near one; it persists throughout $[0,H_*]$ and under the uniform small-$c$ perturbation. Derivative signs on the outer strip follow directly from these polynomials:

@@ -591,6 +591,154 @@ $$
 
 独立未知时钟时，在原始终时钟 $H(c)$ 应用这些稳定性界，不能把它换成 $H_*$。对任何 $r\ge1/2$ 的固定源，前述解析展开在整个时钟区间给出 $\partial_hM\ge c^2r^2/2-O(c^3)>0$，所以该源最大化时钟也选择 $H(c)$；低范数源由一致的 $c/4$ 亏损排除。因此对独立优化时钟的近最优源仍有相同结论。以上只处理有限五次单根包络的源稳定性，不产生新的双根／单根半径系数、算术正性证明或实际 $\Xi$ 零点单重性。下面回到完整两类实验的端点与半径。
 
+**四个空间探针辨认源轨道。** 峰高在切换处完全相同，源几何却仍可由空间读数区分。以下给出同一单根实验的完整手工推导，不是 Lean 验证。沿用上述 $U$、$\lambda\in\mathcal I$、$h\in[0,H_*]$ 和 $9/10\le b\le11/10$；物理时钟仍只到 $H(c)$。写 $I_v(x,h)=I_{P_1}(x,h)$、$X=x_*(\epsilon,v,h)$、$p_j=\sum_i v_i^j$。在近似中心 $\zeta=X+e$ 两侧取四个读数，定义
+
+$$
+\begin{aligned}
+D_d(\zeta)&=I_v(\zeta+d,h)-I_v(\zeta-d,h),\\
+\mathcal Z_v(\zeta,h)&=\frac{25}{32}D_{1/2}(\zeta)
+-\frac{289}{256}D_{1/4}(\zeta),\\
+\mathcal K&=\frac{111}{256},&\mathcal B&=-\frac{5064}{7225}.
+\end{aligned}
+$$
+
+存在共同的 $e_0,\epsilon_0>0$ 和 $C<\infty$，使对整个四维单位球、上述时钟及 $0<\epsilon<\epsilon_0$、$|e|\le e_0$ 一致成立
+
+$$
+\begin{aligned}
+\left|\mathcal Z_v(X+e,h)-\mathcal K\epsilon^3p_3\right|
+&\le C\left(\epsilon^5+\epsilon^4|e|+|e|^3\right),\\
+|\mathcal Z_{\rm obs}-\mathcal Z_v|&\le\frac{489}{128}\eta.
+\end{aligned}
+$$
+
+第二行假设每个标量读数分别受到绝对值至多 $\eta$ 的确定性加性误差，不要求概率独立性。四个权重的绝对值之和恰为 $2(25/32+289/256)=489/128$，故三角不等式给出该行。可取 $e_0\le1/16$ 并缩小 $\epsilon_0$，使四个探针均在原中心区间内；没有改变高度或延长时钟。所有常数与小预算界均为存在性结论，不是经数值认证的有限工作点。
+
+**分离局部热零点并抵消中心误差。** 记 $e_j$ 为四个坐标的初等对称式，特别地 $e_1=s$。有限热多项式精确为
+
+$$
+\begin{aligned}
+T_hP_1(z)&=z-\epsilon s(z^2+2h)+\epsilon^2e_2(z^3+6hz)\\
+&\quad-\epsilon^3e_3(z^4+12hz^2+12h^2)
++\epsilon^4e_4(z^5+20hz^3+60h^2z).
+\end{aligned}
+$$
+
+在 $\epsilon=0$，原点根的导数为一。实解析隐函数定理与参数紧性给出零附近唯一的实单根 $R$，并给出共同解析邻域。反射使 $R$ 关于 $\epsilon$ 为奇函数。代入 $R=a\epsilon+d\epsilon^3+O(\epsilon^5)$，逐项得到 $a=2hs$ 和 $d=4h^2(s^3-3se_2+3e_3)=4h^2p_3$。因而
+
+$$
+\begin{aligned}
+R&=2hs\epsilon+4h^2p_3\epsilon^3+O(\epsilon^5),\\
+T_hP_1(z)&=(z-R)V(z),&V(z)&=\sum_{j=0}^4 b_jz^j,\\
+b_0&=1+O(\epsilon^2),&
+b_j&=(-\epsilon)^je_j+O(\epsilon^{j+2}),\quad 1\le j\le4.
+\end{aligned}
+$$
+
+最后一行可由高次到低次的综合除法直接核对：$b_j=[z^{j+1}]T_hP_1+Rb_{j+1}$，取 $b_5=0$。热修正比首项至少多两个 $\epsilon$ 次幂，$R=O(\epsilon)$ 保持该估计；反射还给出 $b_j$ 的奇偶性为 $j$。这些都是有限多项式恒等式，不假设正热流后所有根仍为实数。只需局部根 $R$ 为实。
+
+在一个稍大于 $|z|\le2$ 的固定圆盘上，$V$ 一致接近一。展开解析商得到实系数 $\ell_j$，使
+
+$$
+\begin{aligned}
+-V'/V&=\ell_0+\ell_1z+\ell_2z^2+\ell_3z^3
++O_{C^2}(\epsilon^5),\\
+\ell_j&=\epsilon^{j+1}p_{j+1}+O(\epsilon^{j+3}),\qquad 0\le j\le3,\\
+I_v(x,h)&=f(x-R)+\ell_1+2\ell_2x+\ell_3(3x^2-1)
++O_{C^2}(\epsilon^5),\\
+f(t)&=\frac1{1+t^2}.
+\end{aligned}
+$$
+
+这里 $O_{C^2}$ 同时控制读数及两次 $x$ 导数。具体地，商中 $z^j$ 的系数没有低于 $\epsilon^{j+1}$ 的项，奇偶性为 $j+1$，首项由牛顿恒等式给出；$j\ge4$ 的项至少从 $\epsilon^5$ 开始。稍大圆盘上的一致解析界控制余项及所需导数，故不是仅逐点的级数运算。虚部消去实常数 $\ell_0$。由已知 $X=O(\epsilon)$ 及峰值驻定性，
+
+$$
+\begin{aligned}
+0&=f'(X-R)+2\ell_2+6\ell_3X+O(\epsilon^5),\\
+X-R&=\epsilon^3p_3+O(\epsilon^5),\\
+X&=2hs\epsilon+(1+4h^2)p_3\epsilon^3+O(\epsilon^5).
+\end{aligned}
+$$
+
+先由第一行与 $f'(t)=-2t+O(t^3)$ 得到 $X-R=O(\epsilon^3)$，再代回便得第二行。令 $t=\zeta-R$。局部极点的对称差满足精确恒等式
+
+$$
+\begin{aligned}
+\frac{(1+d^2)^2}{4d}\,[f(t+d)-f(t-d)]
+&=\frac{-t}{1+\beta_dt^2+\gamma_dt^4},\\
+\beta_d&=\frac{2(1-d^2)}{(1+d^2)^2},&
+\gamma_d&=\frac1{(1+d^2)^2}.
+\end{aligned}
+$$
+
+取 $d=1/2,1/4$ 并相减，两权重分别为 $25/32,289/256$，恰好抵消 $-t$ 项；局部极点剩下 $\mathcal B t^3+O(t^5)$，其中 $\mathcal B=\beta_{1/2}-\beta_{1/4}=24/25-480/289$。远端常数 $\ell_1$ 也消去，线性项贡献 $\mathcal K\ell_2$，二次项贡献 $3\mathcal K\ell_3\zeta$，因为 $(1+(1/2)^2)^2-(1+(1/4)^2)^2=\mathcal K$。结合 $t=e+O(\epsilon^3)$ 与 $\zeta=O(\epsilon)+e$，
+
+$$
+\mathcal Z_v=\mathcal B t^3+O(t^5)
++\mathcal K\ell_2+3\mathcal K\ell_3\zeta+O(\epsilon^5)
+=\mathcal K\epsilon^3p_3
++O(\epsilon^5+\epsilon^4|e|+|e|^3).
+$$
+
+这就证明所述一致误差界，包含重复或零紧化坐标与 $v=0$；全程没有对所选源极大者求导。
+
+**从近最优性到轨道标签。** 在 $W_0$ 上 $p_3=0$；在 $W_1$ 上 $p_3=\pm(1/4+O(\epsilon))$。后一式也可由 $p_3(v_{1-\delta})=1/4-3\delta/4+O(\delta^2)$ 直接得到。单位球上 $\|\nabla p_3\|\le3$，故 $p_3$ 为 $3$-Lipschitz。若 $S-M(c,v,h)\le\rho$，前述稳定性给出到 $W_0\cup W_1$ 的距离至多 $C\sqrt\rho/c$；当 $\rho=o(c^2)$ 时，源因两轨道的正分离而接近恰好一种轨道类型。对相应标签，有
+
+$$
+\begin{aligned}
+\frac{\mathcal Z_{\rm obs}}{\mathcal Kc^{3/2}}
+&=\begin{cases}
+O(\sqrt\rho/c+c+E),&\text{near }W_0,\\
+\pm1/4+O(\sqrt c+\sqrt\rho/c+c+E),&\text{near }W_1,
+\end{cases}\\
+E&=\frac{c^2|e|+|e|^3+\eta}{c^{3/2}}.
+\end{aligned}
+$$
+
+因此沿任何满足下列条件的族，充分小的 $c$ 时，以 $|\mathcal Z_{\rm obs}|=\mathcal Kc^{3/2}/8$ 为分界就能识别轨道类型：
+
+$$
+\rho=o(c^2),\qquad e=o(\sqrt c),\qquad\eta=o(c^{3/2}).
+$$
+
+等价地，三个归一化误差上界的充分小固定正常数也足够，只须进一步缩小共同预算界；这里不计算这些常数。在自然峰高损失尺度 $\rho=O(c^3)$，源距离项为 $O(\sqrt c)$。实际源须有 $\rho>0$，紧化源允许 $\rho=0$。此处识别的是产生读数的几何邻域，不保证它是全局胜出分支：精确分支间隙小于容差时，两类源都可近最优；在精确切换处两峰完全相等，空间对比仍区分其几何。反射改变对比的符号，绝对值判据尊重共同反射商；置换不改变读数。
+
+输入条件仍包括近似中心到该源真实峰位的误差界。这四个读数尚未被证明能自行获取峰位；这里也没有单根与双根的四采样分类定理。
+
+**指定观测实验的尖锐边界。** 对平衡紧化源，对称性给出 $X=R=p_3=0$。在 $e=\tau\epsilon$，上述展开对有界 $\tau$ 和允许时钟一致地给出
+
+$$
+\begin{aligned}
+\frac{\mathcal Z_{v_0}(\tau\epsilon,h)}{\epsilon^3}
+&\longrightarrow\mathcal B\tau^3,&
+\frac{\mathcal Z_{v_\kappa}(X,h)}{\epsilon^3}
+&\longrightarrow\mathcal K/4,\\
+\tau_0&=-\left(\frac{\mathcal K}{4|\mathcal B|}\right)^{1/3}.
+\end{aligned}
+$$
+
+在精确切换 $\lambda_*(\epsilon,h)$，把两对比之差除以 $\epsilon^3$；低阶系数恒为零，故该商解析延拓至 $\epsilon=0$。在 $\tau=\tau_0$，其 $\tau$ 导数为 $3\mathcal B\tau_0^2\ne0$。隐函数定理遂给出 $e=\epsilon[\tau_0+O(\epsilon)]$，使偏心平衡源与居中三比一源的对比精确相同，且两组探针都留在原区间。因此对这个固定标量对比，任意的 $O(\sqrt c)$ 中心误差不能保证归一化矩误差一致趋零；充分小的固定倍数仍可满足前述判别界。
+
+这不是所有使用四个单独读数的估计法的不可能性定理：未消去的共同奇分量可能携带中心信息。对一个未加权的对称探针对，局部极点项为 $-4de/(1+d^2)^2+O(e^3)$；只用该差分离 $\epsilon^3$ 矩信号，就须有 $e=o(\epsilon^3)$。四探针抵消把这一要求放宽到 $e=o(\epsilon)$，其尖锐性仅指上述固定对比的误差传播幂次。
+
+另一个边界针对分别有界的加性噪声。把中心坐标视为不报告的干扰参数，只观察真实居中的四维记录。令 $\mathcal U=\{-1/2,-1/4,1/4,1/2\}$，则
+
+$$
+\begin{aligned}
+\mathcal R_v&=(I_v(X+u,h))_{u\in\mathcal U},\\
+I_v(X+u,h)&=f(u)+\epsilon^2p_2
++\epsilon^3p_3[2u+f'(u)]+O(\epsilon^4),\\
+\frac{\|\mathcal R_{v_\kappa}-\mathcal R_{v_0}\|_\infty}{\epsilon^3}
+&\longrightarrow\frac9{100}.
+\end{aligned}
+$$
+
+第二行由 $X-R=\epsilon^3p_3+O(\epsilon^5)$ 代入读数展开得到。两紧化分支都有 $p_2=1$，而三阶矩之差趋于 $1/4$；在该探针组上，$|2u+f'(u)|=|2u[1-(1+u^2)^{-2}]|$ 的最大值为 $9/25$，取在 $|u|=1/2$。故最后一行在精确切换处乃至整个移动窗口成立。两记录的中点距每个记录均为其间距的一半；分别有界的噪声盒在 $(9/200+o(1))c^{3/2}$ 时相交。结合上面的充分小噪声判别，$c^{3/2}$ 幂次对这四个真实居中且不报告中心位置的读数是尖锐的。没有断言 $9/200$ 是对比或更大观测实验的最优常数；若同时报告 $X$，这个下界便不能直接用于增广数据。
+
+最后将上述见证转为实际源。把各紧化分支乘以 $1-\delta$，再加范数小于 $\delta/100$ 的一般零和扰动，使四个逆根非零互异，并保持严格漂移与范数余量。原始读数、剥离读数及尾仍分别至多 $1+2\sqrt c\le2+c$、$1+c\le2+c$ 和 $c<1/4$。解析界给出 $\nabla_vM=O(c)$；取 $\delta=o(c^2)$，峰高损失便是 $o(c^3)$。分母非零及峰位连续性把对比、居中记录和噪声重叠的渐近式传给这些精确五次源。精确对比碰撞处非零的 $\tau$ 导数在充分小源扰动后仍非零，重调 $e$ 即保留精确碰撞。重复坐标仍使紧化极大值不能由实际源取到。
+
+以上估计包含 $h=0$，并对整个允许时钟一致；独立优化时钟时仍精确用原来的 $h=H(c)$。任何单次允许时钟观测也适用同一主项，未把不同源时钟当成相等。物理坐标中高度为 $y$，横向偏移为 $\pm y/4,\pm y/2$，中心误差为 $ye$；源距离仍用预算归一化的逆根度量。该有限单根源的几何判别既不给出无次数限制的结论，也不证明实际 $\Xi$ 零点单重性、独立算术 RH 路线或一般 Hecke、Dedekind、Artin GRH。下面回到原来的单根与双根端点及半径问题。
+
 **端点定位与稳健阈值。** 令 $S_c(b)$ 为 $U$、$|x|\le b$、$0\le h\le H(c)$ 上的最大标量，$D_c(b)$ 为 $V_c$ 上同一区间内的最小标量。紧性、连续性和物理稠密性使它们等于实际源的上、下确界。代入 $x=br$、$|r|\le1$ 得二者关于 $b$ 连续；$S_c$ 不减，$D_c$ 不增。前述峰值计算已给出接近一时 $S_c(b)=1+c+O(c^2)$，且每个单根中心最大点为 $O(\epsilon)$。
 
 双根最小点恰在 $x=\pm b,h=H(c)$。为核实这一步，零时刻基线 $2/(1+x^2)$ 在 $|x|\le9/10$ 与接近一的外端点间有固定严格间隙；它在整个 $[0,H_*]$ 及小 $c$ 的一致扰动下仍保持。外带上的导数符号由以下多项式直接给出：
