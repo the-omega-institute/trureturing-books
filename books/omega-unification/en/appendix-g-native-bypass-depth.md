@@ -411,3 +411,55 @@ $$
 U_j=P_j^{-1}A_jP_{j-1},\qquad I.
 $$
 Closure and inversion preserve the signed word group. The final frame is common to all histories and preserves every inner product. Conversely $B_j=I$ realizes every ordinary bypass recipe. Thus the two sets of attainable tables coincide, even for noncommuting endpoints. The original sixth-weight obstruction persists for every common lag in this coherent experiment. Separate matching does not imply coherent matching.
+
+## Independent records and noncommuting endpoints {#ou-native-slot-advantage}
+
+In the coherent six-position comparison, let each slot leave its own pair of pure records of real overlap $v=1-2p\in[0,1]$. Trace them out on the target side. The simulator uses the ordinary signed native recipes without a compulsory recording channel. For histories $S,S'$ write $j=|S|-|S'|$, $H=S\triangle S'$ and $h=|H|$. The real overlap is $c_jv^h$ with $c_j=\mathbb E\cos(j\Gamma d)$. Let $w_k$ be the normalized Fourier weights of the even extension of $c_0,\ldots,c_6$ modulo twelve. On a regular obstructed branch put $g=-w_6\asymp D^2/\ell^2$, $\ell=\log(1/D)$.
+
+For commuting endpoints the least $p$ has order $D/\ell^3$. Allowing noncommuting endpoints, every fixed $C>15^{2/3}$ gives an exact recipe at $p=Cg^{2/3}$ for small $D$. This is strictly smaller in order since $g^{2/3}\ell^3/D\to0$. The uniform probability margin gives a lower bound of order $g$ in the full model, since recording moves each probability by at most $hp\le6p$.
+
+### Commuting lower bound
+
+Average real overlaps on disjoint histories of sizes $a\ge b$ over their placements. Order the averages by increasing $a+b\le6$, then increasing $b$. Their scalar product with
+$$
+L=(121,116,-26,-92,-120,-120,-98,1,-19,-2,118,2,1,100,27,-9)
+$$
+is nonnegative for every commuting mixture. Simultaneous diagonalization reduces this to six twelfth roots on each common eigenvector. Here is a finite verification algorithm. For each of the $12376$ sorted exponent lists $0\le k_1\le\cdots\le k_6<12$, sum over all ternary vectors $\delta\in\{-1,0,1\}^6$ having $a$ positive and $b$ negative entries with $a\ge b$. Add
+$$
+\frac{180 L_{ab}}{\binom6a\binom{6-a}b}\,2\cos(\pi k\cdot\delta/6).
+$$
+This computes 360 times the score. The doubled cosine table starts with $2,\sqrt3,1,0,-1,-\sqrt3$ and continues with their negatives. Accumulate the two integer coefficients separately and compare squared magnitudes for opposite signs. Exactly 22 lists give zero and the others give positive scores.
+
+Summing coefficients by $a-b$ gives $(1,-2,2,-2,2,-2,1)$, so the target starts at $-12g$. Its derivative at zero is $O(D\ell)$ since $\sum(a+b)L_{ab}=0$ and $1-c_j=O(D\ell)$. The second derivative is bounded. Hence $12g\le O(pD\ell+p^2)$, giving $p\gtrsim g/(D\ell)$ whether $p$ exceeds $D\ell$ or stays below it.
+
+### Commuting construction
+
+Write $Q$ for the product Bernoulli mask law of parameter $p$. Repeat the native rotation of angle $t_k=k\pi/6$, multiplying its endpoint by $-I$ on the mask $M$. The signed masses $w_kQ(M)$ give the desired overlap. To repair them put
+$$
+A_k=(-1)^k(3-2\cos t_k)/5,\qquad B_k=(-1)^k(3-3\cos t_k)/5.
+$$
+For every $M$ add $gQ(M)A_k$ at $(k,M)$ and $gQ(M)B_k/6$ at each of its six single-bit neighbours in mode $k$. After removing the common mask sign the change is proportional to $\sum_k\cos(jt_k)[A_k+(1-h/3)B_k]$. Orthogonality kills it for $|j|\le4$. For $|j|=5$ one has $h=5$ and the cosine coefficient vanishes. For $|j|=6$ one has $h=6$ and the constant vanishes. This also preserves total mass. Since $A_6=1$ and all even corrections are nonnegative, it suffices that the smallest odd weight exceed $g[1+6(1-p)/(5p)]$ by the neighbour probability ratio. The odd weights have order $D\ell$, proving the upper bound.
+### Two noncommuting slots
+
+The even periodic extension of $j^2$ through six has sixth weight $1/2$. Thus $d_j=c_j+2gj^2$ has weights $u_k$ with $u_6=0$. All other weights are positive for small $D$ since $g=o(D)$, and $u_0\to1$. Use their repeated rotations with masks of law $Q$.
+
+Choose a uniform pair $a<b$. Use quaternion conjugation by $\mathbf j$ at $a$ and left multiplication by $\mathbf i$ at $b$. On the plane spanned by $1,\mathbf i$ they act as $(x,y)\mapsto(x,-y)$ and $(x,y)\mapsto(-y,x)$. Start at $(x,y)=(\sqrt{1-p},-\sqrt p)$. Use identities elsewhere and mask only those four outside positions independently with probability $p$.
+
+Put $\delta_i=1_S(i)-1_{S'}(i)$. Before the outside masks the overlap is
+$$
+1_{\delta_b=0}v^{|\delta_a|}+2xy\delta_a\delta_b
+$$
+by the two plane actions. After masking and averaging, the first term is the mean sign $\widehat J(H)$ for the mask law $J$ obtained by making bit $b$ fair in $Q$ and averaging over pairs. The second term is supported on pairs inside $H$. Since $2\sum_{a<b}\delta_a\delta_b=j^2-h$, the resulting overlap $R$ satisfies
+$$
+mR=m\widehat J(H)-2g(j^2-h)v^h,\qquad
+m=\frac{30gv^2}{\sqrt{p(1-p)}}.
+$$
+Add this pair recipe with mass $m$ and replace the zero-mode mask masses by
+$$
+u_0 Q(M)-mJ(M)+g\sum_{a=1}^6[Q(M\triangle\{a\})-Q(M)].
+$$
+The shifts contribute $-2ghv^h$, giving exactly $c_jv^h$. The diagonal guarantees total mass one. Since $J(M)/Q(M)\le1/(2p)$, nonnegativity follows from
+$$
+u_0\ge6g+\frac{15gv^2}{p^{3/2}\sqrt{1-p}}.
+$$
+At the proposed scale the right side tends to $15/C^{3/2}<1$. All random choices precede the selection of histories.
