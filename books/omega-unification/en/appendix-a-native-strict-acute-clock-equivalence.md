@@ -77,6 +77,22 @@ If a nontrivial $\rho$ had an eigenvalue of modulus one, equality in the unitary
 
 `IMPORT` Under the frozen RH relative full-word estimate [@thm-ou-ch03-imported-rh], at depth $D=3N$ each complete word has probability $64^{-D}(1+e)$ with $|e|\le C2^D/\log T$ for sufficiently large $\log T/2^D$. Conditioning on the selected finite word class or its signed-identity subfamily gives TV error at most $\eta/(1-\eta)$ relative to the ideal uniform law, where $\eta=C8^N/\log T<1$. These conditions retain the same positive ordinate for the six clocks and all dyadic depths. Thus the same Haar limits for intrinsic observables hold when $N\to\infty$ and $\log T/8^N\to\infty$. The finite intrinsic laws are atomic and the limiting statement is weak convergence.
 
+### Hidden holonomy with fixed native address counts {#ou-fixed-address-count-holonomy}
+
+Use the reflected loops $W=(13,455,330)$ and $W'=(15015,429,10)$ at the strictly acute matching point $u_*$. The two blocks $WW'$ and $W'W$ have the same clock records, the same multiset of all six addresses, and signed identity return. Each elementary loop returns to the same spatial base point. The scalar clock equality is the pointwise equality under the reflected ultrastatic schedules above. Every history built from $N$ of these two blocks therefore has identical scalar records, address counts and signed return at all block boundaries. Its intrinsic frame can nevertheless tend in distribution to Haar measure on $SO(3)$.
+
+To verify the intrinsic part, let $R$ and $R'=JRJ^{-1}$ be the two loop transports in the common registered tangent space. The spatial reflection $J$ fixes the base point and reverses tangent orientation. Thus for the oriented unit axis $a=U/\|U\|$ of $R$, the axis of the reflected rotation with the same signed angle is $-Ja$. The positive-scalar Spin product for $RR'$ has scalar coordinate
+$$
+ g=1-\sin^2(\theta/2)(1-a\cdot Ja).
+$$
+In the displayed axis $U$, the two components changed by $J$ are $\pm(w-x)^2$. Put $F=4(w+x)^2(w^2+x^2)$ and $E=2(w-x)^4$. We have $a\cdot Ja=(F-E)/(F+E)$. On the entire preparation interval $w>x>w/2>0$, so $0<E<F/32$. Hence $31/33<a\cdot Ja<1$. Since $0<\theta<\pi/3$, it follows that $65/66<g<1$. In particular $RR'$ and $R'R$ have positive principal angle below $\pi/3$, and any finite order is greater than six.
+
+The two product axes are distinct. They are conjugate by $R$. If their lines agreed, $R$ would preserve the axis line of $RR'$ and that line would be the axis of $R$, since $\theta$ is neither zero nor a half-turn. Then $R$ would commute with $RR'$ and with $R'$, contradicting the distinct elementary axes. A proper closed subgroup of $SO(3)$ cannot contain two such distinct axes with rotation orders greater than six, by the circle-normalizer and finite rotation group classification. Thus the two block transports generate a dense subgroup.
+
+In the ideal equally weighted block menu, the intrinsic law is the convolution power of the two point masses at the block transports. In every nontrivial irreducible unitary representation the mean of the two representation matrices has spectral radius less than one. A unit-modulus eigenvalue would force a common invariant line by equality in the norm triangle inequality, contrary to density and the absence of nontrivial one-dimensional representations of $SO(3)$. Therefore the frame law converges weakly to Haar. For any fixed registered unit tangent $e$, the mean squared displacement tends to $2$.
+
+Under the imported RH word estimate, at depth $6N$ every complete address word differs from its ideal uniform weight by relative error at most $\eta=C64^N/\log T$. Conditioning to this menu changes its ideal law by at most $B(\eta)=\eta/(1+\sqrt{1-\eta^2})$ in total variation. The same Haar limit holds for $\log T/64^N\to\infty$. In particular the full additive address histogram, the signed identity and the matched scalar clock histories can coexist with arbitrarily dispersed registered intrinsic frames.
+
 ## Independent return addresses and exact signed-tag selection
 
 `CERT` Both addresses 10 and 330 send $C$ to $A$ in the strictly acute family, and each uses the same prescribed short normal arc. The four original words $(13,455,330),(13,455,10),(15015,429,10),(15015,429,330)$ have respective signed factors $(P^e,Q^e)$ for $e=1,2,-1,-2$. The two positive exponents use the same geometry $R$ and the two negative exponents use the same geometry $R'$. Each choice retains the actual length and log-clock schedules of the reflected construction.
