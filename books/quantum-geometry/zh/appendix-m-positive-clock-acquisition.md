@@ -1,6 +1,6 @@
 # 正时钟下的五次获取半径与中心优化 {#sec-appm-positive-clock-acquisition}
 
-[零时刻的五次半径与漂移过渡](appendix-m-quintic-acquisition.md)把预算优化和时钟误差分开；这里保留原始物理实验，完整推导正时钟的临界半径、无噪声端点和中心优化后的下一阶修正。再对 $0<\kappa<1$ 求出精确的平衡单根包络，区分紧化极值与实际源的未取到上确界。原有的[远距噪声与局部分类比较](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-positive-clock)保留结论入口及显式工作点。
+[零时刻的五次半径与漂移过渡](appendix-m-quintic-acquisition.md)把预算优化和时钟误差分开；这里保留原始物理实验，完整推导正时钟的临界半径、无噪声端点和中心优化后的下一阶修正。再对固定 $0<\kappa<1$ 求出精确的平衡单根包络，并定位接近漂移上限一的第一个热依赖切换，区分紧化极值与实际源的未取到上确界。原有的[远距噪声与局部分类比较](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-positive-clock)保留结论入口及显式工作点。
 
 零时刻的锐界不能直接搬到正时刻：热流把实规范漂移转成位置偏移。以下给出保留原始预算的手工推导，不是 Lean 验证。固定 $y,\kappa>0$，令
 
@@ -312,7 +312,145 @@ F_w(0)=\frac{N_{\rm bal}(c,0)}{D_{\rm bal}(c,0)},\qquad
 F_w'(0)=\frac{\epsilon^3}{2(1+c/4)^2}>0.
 $$
 
-所以某个足够小的正中心给出严格大于平衡峰高的值。$w$ 对 $\kappa\ge1$ 紧可行；即使 $\kappa=1$，略微收缩后再微扰为非零互异坐标，也能使漂移严格、范数小于一，同时由连续性保留严格改进，其余预算仍由上述界保证。故失败不是重根或非严格漂移造成的假象。此例否定把平衡极大者结论一致推广到 $\kappa\ge1$，但不分类该区间的极大者，也不确定某个固定正终时钟处的过渡。
+所以某个足够小的正中心给出严格大于平衡峰高的值。$w$ 对 $\kappa\ge1$ 紧可行；即使 $\kappa=1$，略微收缩后再微扰为非零互异坐标，也能使漂移严格、范数小于一，同时由连续性保留严格改进，其余预算仍由上述界保证。故失败不是重根或非严格漂移造成的假象。此例否定把平衡极大者结论一致推广到 $\kappa\ge1$，并引出下面对原始正时钟下第一个过渡的定位；它本身不分类该区间的极大者。
+
+**接近一的漂移上限与第一个精确切换。** 固定 $\kappa<1$ 的结论在 $\kappa\uparrow1$ 时并不一致。要定位过渡，仍用同一实际热读数和原始预算，但在这一段让漂移上限随预算移动。记 $B(c,h)=N_{\rm bal}/D_{\rm bal}$，并令
+
+$$
+\begin{aligned}
+L&=\sqrt3/4,&\mathcal I&=[L/2,3L/2],&\kappa&=1-\lambda\epsilon,\\
+A(h)&=1-10h,&J(h)&=1+4h-20h^2,&R(h)&=J(h)/A(h),\\
+L_0(h)&=\frac{\sqrt3}{4}\sqrt{R(h)},\\
+d_\kappa&=\sqrt{(4-\kappa^2)/3},&a_\kappa&=(\kappa+d_\kappa)/4,&
+b_\kappa&=(3d_\kappa-\kappa)/4,\\
+v_\kappa&=(a_\kappa,a_\kappa,a_\kappa,-b_\kappa),&
+E_1(c,\kappa,h)&=M(c,v_\kappa,h).
+\end{aligned}
+$$
+
+向量 $v_\kappa$ 精确满足 $p_2=1,s=\kappa$。存在 $\epsilon_0>0$，使 $0<\epsilon<\epsilon_0$ 时，对所有 $h\in[0,H_*]$、$9/10\le b\le11/10$ 和 $\lambda\in\mathcal I$ 同时成立：真实紧包络为
+
+$$
+\begin{aligned}
+S(c,\kappa,h)&:=\max_{v\in U}M(c,v,h)=\max\{B(c,h),E_1(c,\kappa,h)\},\\
+\lambda_*(\epsilon,h)&=L_0(h)-\frac{19}{32}R(h)\epsilon+O(\epsilon^2),\\
+\kappa_*(c,h)&=1-L_0(h)\sqrt c+\frac{19}{32}R(h)c+O(c^{3/2}).
+\end{aligned}
+$$
+
+其中 $\lambda_*\in\mathcal I$ 是两精确分支唯一相等的位置，并向 $\epsilon=0$ 及所列时钟区间的邻域联合实解析延拓。$\lambda<\lambda_*$ 时，全部紧极大者恰为 $v_\kappa$ 的置换及共同反射；$\lambda>\lambda_*$ 时恰为 $v_0$ 的置换；相等时恰为这两类轨道的并。每个向量都只有一个中心最大点，与所列半径 $b$ 无关；平衡中心为零，共同反射使另一中心变号。余项及其 $h$ 导数一致，但小预算界和余项常数未数值求出。下面补足精确分类与切换的手工证明。
+
+前述解析峰高可以再展开为
+
+$$
+M(c,v,h)=1+cp_2+c^2[-A(h)p_4-2hp_2^2]+c^3G_h(v)+O(c^4),
+$$
+
+其中 $G_h$ 解析，余项带一致的 $C^2_v$ 及 $C^1_h$ 控制。解析性与偶性保证这些控制，并非从数值采样推得。首先在整个单位球上 $\nabla_v^2M=2cI+O(c^2)$。若紧极大者满足 $p_2<1$，取穿过它的足够短非零零和弦，两个端点仍在单位球内且漂移和完全不变。沿弦的严格凸性使中点小于两端平均值，与极大性矛盾。因此每个极大者都满足 $p_2=1$，即使漂移约束活跃也成立。
+
+在单位球面上，与可行的平衡向量比较给出
+
+$$
+p_4-\frac14=\sum_i(v_i^2-1/4)^2=O(c).
+$$
+
+确实，峰高之差给出 $A(h)c^2(p_4-1/4)\le Cc^3$，而 $A$ 一致为正。取 $w_i=\operatorname{sgn}(v_i)/2$，分解平方差便得 $\|v-w\|\le2\sqrt{p_4-1/4}=O(\sqrt c)$。所以所有全局极大者都落在等模符号顶点的固定小球面邻域内。全同号顶点的和为 $\pm2$，由 $\kappa=1-\lambda\epsilon$ 一致排除；余下只有平衡及 3:1、1:3 顶点。此步覆盖了所有全局竞争者。
+
+在每个顶点采用切平面坐标
+
+$$
+\begin{aligned}
+v(z)&=\sqrt{1-\|z\|^2}\,w+z,\qquad z\cdot w=0,\\
+\Phi(c,z,h)&=\frac{M(c,v(z),h)-1-c}{c^2},\\
+\Phi&=-A(h)p_4(v(z))-2h+cG_h(v(z))+O(c^2),\\
+\nabla_z^2\Phi(0,0,h)&=-2A(h)I.
+\end{aligned}
+$$
+
+商在 $c=0$ 的奇点可去。有限多个坐标邻域及紧时钟区间给出固定凸切平面球，其内 $\Phi$ 的 Hessian 一致负定。平衡顶点沿用上面两对置换及共同反射的精确驻定论证；此处其漂移约束不活跃，故 $v_0$ 是各平衡邻域中的唯一极大点，峰高为 $B$。
+
+在 $w=(1,1,1,-1)/2$ 处，令 $t=(1,1,1,1)-w$、$\delta=1-\kappa=\lambda\epsilon$。有 $t\cdot w=0$、$\|t\|^2=3$，并且
+
+$$
+\begin{aligned}
+g(z)&:=\sum_i v_i(z)=\sqrt{1-\|z\|^2}+t\cdot z,\\
+z_\delta&=-(\delta/3)t+O(\delta^2),&v(z_\delta)&=v_\kappa,\\
+\nabla\Phi(c,z_\delta,h)&=\tau(c,\delta,h)\nabla g(z_\delta),&
+\tau&=2A(h)\delta/3+O(\delta^2+c)>0.
+\end{aligned}
+$$
+
+乘子等式是精确的：前三项置换固定 $v_\kappa$，其在切平面内的固定子空间恰为 $t$ 所张直线，因此两个梯度共线；$\nabla g\ne0$。展开 $\nabla\Phi=-2Az+O(\|z\|^2+c)$ 与 $\nabla g=t+O(\|z\|)$ 给出乘子估计。由于 $\lambda$ 有正下界，$O(\epsilon)$ 主项一致支配 $O(\epsilon^2)$ 误差。又 $\tau\to0$，故整个凸坐标球上 $\Phi-\tau g$ 的 Hessian 仍一致负定，在 $z_\delta$ 梯度为零。Taylor 积分余项给出某个 $\eta>0$，使
+
+$$
+\Phi(c,z,h)\le\Phi(c,z_\delta,h)+\tau[g(z)-\kappa]-\eta\|z-z_\delta\|^2.
+$$
+
+每个可行点都有 $g(z)\le\kappa$，另一侧漂移不等式在此邻域不活跃，故 $v_\kappa$ 是该邻域唯一可行极大点。这没有假设弯曲可行集是凸集。置换及共同反射覆盖全部其余邻域，证明包络确实是所列两个精确分支的最大值。
+
+决定切换只需两个有限热系数。仍记 $w=(1,1,1,-1)/2$，把它的精确热多项式在 $x=2h\epsilon+a\epsilon^3$ 处相除，得到
+
+$$
+\begin{aligned}
+[\epsilon^6]I_{P_w}(2h\epsilon+a\epsilon^3,h)
+&=\frac{1+4h-28h^2}{8}-(a-h^2-1/4)^2,\\
+G_h(v_0)&=\frac{1+4h-36h^2}{16},&
+G_h(w)-G_h(v_0)&=\frac{J(h)}{16},\\
+p_4(v_{1-\delta})&=\frac14+\frac{\delta^2}{3}+\frac{\delta^3}{9}+O(\delta^4),\\
+G_h(v_{1-\delta})&=G_h(w)-\frac{3J(h)}8\delta+O(\delta^2).
+\end{aligned}
+$$
+
+第一行对 $a$ 最大化取 $a=h^2+1/4$；平衡分式给出第二行。为完整复算最后一行，在 $\delta=0$ 微分以下有限多项式及其热读数：
+
+$$
+\begin{aligned}
+\widetilde P_\delta(z)&=z[1-\epsilon(1/2-\delta/6)z]^3
+[1-\epsilon(-1/2-\delta/2)z],\\
+x_\delta&=2h(1-\delta)\epsilon+(1+4h^2)(1/4-3\delta/4)\epsilon^3,\\
+q_k&=[\epsilon^k](T_h\widetilde P_\delta)(i+x_\delta),&
+n_k&=[\epsilon^k](-(T_h\widetilde P_\delta)')(i+x_\delta),\\
+q_0&=i,&r_k&=\frac{n_k-\sum_{j=1}^kq_jr_{k-j}}{i}.
+\end{aligned}
+$$
+
+递推从 $r_0=n_0/i$ 开始。代入前述 $Q_1,\ldots,Q_5$，对递推式逐项微分并取虚部，所得 $\epsilon^0,\epsilon^2,\epsilon^4$ 系数均为零，$\epsilon^6$ 系数为 $-3J(h)/8$。这里 $v_{1-\delta}'|_{\delta=0}=(-1/6,-1/6,-1/6,-1/2)$，故所用多项式具有精确球面分支的同一切向导数。前述中心展开保证真中心与截断中心只差 $O(\epsilon^5)$；驻定与有界二阶导数使峰高误差为 $O(\epsilon^{10})$，所以这确实计算了 $G_h$ 及其分支导数，而不是固定错误中心的读数。所有余项的一致性来自解析 Taylor 界。
+
+沿精确约束分支，链式法则与乘子等式给出 $\partial_\kappa E_1=c^2\tau>0$。因此 $E_1-B$ 随 $\lambda$ 严格递减。其归一化差解析可除为
+
+$$
+\begin{aligned}
+\mathcal Q(\epsilon,\lambda,h)
+&=\frac{E_1(\epsilon^2,1-\lambda\epsilon,h)-B(\epsilon^2,h)}{\epsilon^6}\\
+&=\frac J{16}-\frac{A\lambda^2}{3}
++\epsilon\left[-\frac{A\lambda^3}{9}-\frac{3J\lambda}{8}\right]+O(\epsilon^2).
+\end{aligned}
+$$
+
+低于 $\epsilon^6$ 的各系数恒为零，故 $\epsilon=0$ 奇点联合解析可去。所列时钟区间上 $A,J>0$ 且 $1\le R<1001/1000$，所以 $\mathcal I$ 两端在 $\epsilon=0$ 的符号相反；其中唯一零点为 $L_0(h)$，且 $\mathcal Q_\lambda(0,L_0,h)=-2AL_0/3<0$。解析隐函数定理及紧性给出一致的局部解析根。端点符号与正 $\epsilon$ 时的精确导数 $\mathcal Q_\lambda=-\tau/\epsilon<0$ 排除整个 $\mathcal I$ 中的其他根，也给出两侧及相等时的完整极大者分类。进一步有
+
+$$
+\begin{aligned}
+\partial_\epsilon\lambda_*(0,h)
+&=\frac{-AL_0^3/9-3JL_0/8}{2AL_0/3}
+=-\frac{19J}{32A},\\
+R'(h)&=\frac{14-40h+200h^2}{A(h)^2}>0,&
+14-40h+200h^2&=200(h-1/10)^2+12.
+\end{aligned}
+$$
+
+这证明所述两个边界系数。$L_0'(h)$ 在紧时钟区间上有正下界，余项的 $C^1_h$ 控制因而保证充分小正 $\epsilon$ 时精确的 $\partial_h\lambda_*>0$，即 $\partial_h\kappa_*<0$。这是真实切换的热单调性。
+
+未知时钟仍精确选择原始 $H(c)$，且可在这个移动漂移窗口内一致证明。范数饱和后 $p_4\ge1/4$，故 $\partial_hM=c^2(10p_4-2)+O(c^3)\ge c^2/4$。对 $h_1<h_2$，取 $h_1$ 的一个极大向量，保持这个可行源不变积分到 $h_2$，再取最大值，便得 $S(c,\kappa,h_2)>S(c,\kappa,h_1)$。没有微分源的极大化选择，也没有借用非一致的固定 $\kappa$ 小预算界。因此未知时钟的精确分支与切换均使用 $h=H(c)$；只在展开边界时可用 $H(c)=H_*+O(c)$，得到
+
+$$
+\kappa_*^{\rm terminal}(c)
+=1-L_0(H_*)\sqrt c+\frac{19}{32}R(H_*)c+O(c^{3/2}).
+$$
+
+在 $h=0$，$R=1$，恢复先前的零时钟第一切换。对每个所列正时钟，$\kappa=1$ 的紧见证还满足 $M(c,w,h)-B(c,h)=c^3J(h)/16+O(c^4)>0$；收缩及泛型微扰保留严格改进，故上限一的障碍也适用于实际源及原始终时钟，但这里不分类 $\kappa\ge1$ 的全部极大者。
+
+窗口内每个紧极大者都有重复非原点逆根，所以实际互异根源都不能取到峰高，包括两分支相等时。反之，先收缩任意紧极大向量，再在范数和严格漂移余量内泛型微扰，得到四个非零互异实逆根；原始模仍至多 $1+2\sqrt c\le2+c$，剥离模至多 $1+c\le2+c$，单根尾至多 $c<1/4$。这些实际精确五次源的热读数由非零分母界连续趋于紧峰高。因此该最大值就是实际源的未取到上确界。这只给出平衡侧的单根包络平台；双根包络仍依赖漂移上限，并未得到正时钟获取半径平台或新的半径系数。前述所有固定漂移结果及下面的双根、端点和半径论证继续按各自范围适用。
 
 **端点定位与稳健阈值。** 令 $S_c(b)$ 为 $U$、$|x|\le b$、$0\le h\le H(c)$ 上的最大标量，$D_c(b)$ 为 $V_c$ 上同一区间内的最小标量。紧性、连续性和物理稠密性使它们等于实际源的上、下确界。代入 $x=br$、$|r|\le1$ 得二者关于 $b$ 连续；$S_c$ 不减，$D_c$ 不增。前述峰值计算已给出接近一时 $S_c(b)=1+c+O(c^2)$，且每个单根中心最大点为 $O(\epsilon)$。
 

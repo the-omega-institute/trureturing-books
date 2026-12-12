@@ -1,6 +1,6 @@
 # Positive-clock quintic acquisition radii and centre optimization {#sec-appm-positive-clock-acquisition}
 
-[The zero-time quintic radius and drift transitions](appendix-m-quintic-acquisition.md) separate budget optimization from clock error. Here the original physical experiment is retained while deriving the positive-clock critical radius, its noiseless endpoint and the next correction after optimizing the centre. For $0<\kappa<1$, the exact balanced simple envelope is then evaluated, separating compact extrema from an unattained physical supremum. The [remote-noise and local-classification comparison](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-positive-clock) retains the entry to these results and the explicit operating points.
+[The zero-time quintic radius and drift transitions](appendix-m-quintic-acquisition.md) separate budget optimization from clock error. Here the original physical experiment is retained while deriving the positive-clock critical radius, its noiseless endpoint and the next correction after optimizing the centre. For fixed $0<\kappa<1$, the exact balanced simple envelope is then evaluated and the first heat-dependent switch near drift cap one located, separating compact extrema from an unattained physical supremum. The [remote-noise and local-classification comparison](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-positive-clock) retains the entry to these results and the explicit operating points.
 
 The sharp zero-time boundary does not transfer directly to positive time: heat converts real gauge drift into a position displacement. The following manual derivation retains the original budgets; it is not Lean verification. Fix $y,\kappa>0$ and set
 
@@ -312,7 +312,145 @@ F_w(0)=\frac{N_{\rm bal}(c,0)}{D_{\rm bal}(c,0)},\qquad
 F_w'(0)=\frac{\epsilon^3}{2(1+c/4)^2}>0.
 $$
 
-A sufficiently small positive centre therefore gives a value strictly above the balanced peak. The vector $w$ is compact-feasible for $\kappa\ge1$. Even at $\kappa=1$, slight contraction followed by perturbation to distinct nonzero coordinates makes the drift strict and the norm less than one, while continuity preserves the strict improvement. All other budgets follow from the same bounds above. The failure is therefore not an artifact of repeated roots or non-strict drift. This excludes extending the balanced-optimizer assertion uniformly to $\kappa\ge1$; it neither classifies maximizers there nor locates a transition at a fixed positive final clock.
+A sufficiently small positive centre therefore gives a value strictly above the balanced peak. The vector $w$ is compact-feasible for $\kappa\ge1$. Even at $\kappa=1$, slight contraction followed by perturbation to distinct nonzero coordinates makes the drift strict and the norm less than one, while continuity preserves the strict improvement. All other budgets follow from the same bounds above. The failure is therefore not an artifact of repeated roots or non-strict drift. This excludes extending the balanced-optimizer assertion uniformly to $\kappa\ge1$ and motivates locating the first transition at the original positive clock below; the example itself does not classify maximizers there.
+
+**The first exact switch near drift cap one.** The fixed-$\kappa<1$ result is not uniform as $\kappa\uparrow1$. To locate the transition, retain the same actual heat reading and original budgets, but allow the drift cap to move with the budget in this paragraph. Write $B(c,h)=N_{\rm bal}/D_{\rm bal}$ and set
+
+$$
+\begin{aligned}
+L&=\sqrt3/4,&\mathcal I&=[L/2,3L/2],&\kappa&=1-\lambda\epsilon,\\
+A(h)&=1-10h,&J(h)&=1+4h-20h^2,&R(h)&=J(h)/A(h),\\
+L_0(h)&=\frac{\sqrt3}{4}\sqrt{R(h)},\\
+d_\kappa&=\sqrt{(4-\kappa^2)/3},&a_\kappa&=(\kappa+d_\kappa)/4,&
+b_\kappa&=(3d_\kappa-\kappa)/4,\\
+v_\kappa&=(a_\kappa,a_\kappa,a_\kappa,-b_\kappa),&
+E_1(c,\kappa,h)&=M(c,v_\kappa,h).
+\end{aligned}
+$$
+
+The vector $v_\kappa$ has exactly $p_2=1,s=\kappa$. There is $\epsilon_0>0$ such that, for $0<\epsilon<\epsilon_0$, simultaneously for all $h\in[0,H_*]$, $9/10\le b\le11/10$ and $\lambda\in\mathcal I$, the actual compact envelope is
+
+$$
+\begin{aligned}
+S(c,\kappa,h)&:=\max_{v\in U}M(c,v,h)=\max\{B(c,h),E_1(c,\kappa,h)\},\\
+\lambda_*(\epsilon,h)&=L_0(h)-\frac{19}{32}R(h)\epsilon+O(\epsilon^2),\\
+\kappa_*(c,h)&=1-L_0(h)\sqrt c+\frac{19}{32}R(h)c+O(c^{3/2}).
+\end{aligned}
+$$
+
+Here $\lambda_*\in\mathcal I$ is the unique equality of the two exact branches, extending jointly real analytically to $\epsilon=0$ and a neighbourhood of the listed clock interval. For $\lambda<\lambda_*$, all compact maximizers are exactly the permutations and common reflections of $v_\kappa$; for $\lambda>\lambda_*$, exactly the permutations of $v_0$; at equality, exactly the union of both orbits. Each vector has one maximizing centre, independent of the listed radius $b$. The balanced centre is zero; common reflection negates the other centre. Remainders and their $h$ derivatives are uniform, but the small-budget cutoff and remainder constants are not numerically evaluated. The following manual proof establishes the exact classification and switch.
+
+The preceding analytic peak has the further expansion
+
+$$
+M(c,v,h)=1+cp_2+c^2[-A(h)p_4-2hp_2^2]+c^3G_h(v)+O(c^4),
+$$
+
+where $G_h$ is analytic and the remainder has uniform $C^2_v$ and $C^1_h$ control. These controls follow from analyticity and evenness, rather than numerical sampling. First, on the whole unit ball $\nabla_v^2M=2cI+O(c^2)$. If a compact maximizer had $p_2<1$, a sufficiently short nonzero zero-sum chord through it would have both endpoints inside the ball and preserve the drift sum exactly. Strict convexity along the chord makes its midpoint smaller than the average of its endpoints, contradicting maximality. Every maximizer therefore has $p_2=1$, even when the drift constraint is active.
+
+On the unit sphere, comparison with the feasible balanced vector gives
+
+$$
+p_4-\frac14=\sum_i(v_i^2-1/4)^2=O(c).
+$$
+
+Indeed the peak difference gives $A(h)c^2(p_4-1/4)\le Cc^3$, with $A$ uniformly positive. Choose $w_i=\operatorname{sgn}(v_i)/2$; factoring the differences of squares gives $\|v-w\|\le2\sqrt{p_4-1/4}=O(\sqrt c)$. Thus all global maximizers lie in fixed small sphere neighbourhoods of equal-magnitude sign vertices. The same-sign vertices have sums $\pm2$ and are uniformly excluded by $\kappa=1-\lambda\epsilon$. Only balanced, 3:1 and 1:3 vertices remain. This covers every global competitor.
+
+At each vertex use tangent coordinates
+
+$$
+\begin{aligned}
+v(z)&=\sqrt{1-\|z\|^2}\,w+z,\qquad z\cdot w=0,\\
+\Phi(c,z,h)&=\frac{M(c,v(z),h)-1-c}{c^2},\\
+\Phi&=-A(h)p_4(v(z))-2h+cG_h(v(z))+O(c^2),\\
+\nabla_z^2\Phi(0,0,h)&=-2A(h)I.
+\end{aligned}
+$$
+
+The quotient's singularity at $c=0$ is removable. Finitely many charts and the compact clock interval supply fixed convex tangent balls on which the Hessian of $\Phi$ is uniformly negative definite. At balanced vertices reuse the exact stationarity argument from pair permutations and common reflection above. Their drift constraint is inactive here, so $v_0$ is the unique maximum in each balanced neighbourhood, with peak $B$.
+
+At $w=(1,1,1,-1)/2$, put $t=(1,1,1,1)-w$ and $\delta=1-\kappa=\lambda\epsilon$. Then $t\cdot w=0$, $\|t\|^2=3$, and
+
+$$
+\begin{aligned}
+g(z)&:=\sum_i v_i(z)=\sqrt{1-\|z\|^2}+t\cdot z,\\
+z_\delta&=-(\delta/3)t+O(\delta^2),&v(z_\delta)&=v_\kappa,\\
+\nabla\Phi(c,z_\delta,h)&=\tau(c,\delta,h)\nabla g(z_\delta),&
+\tau&=2A(h)\delta/3+O(\delta^2+c)>0.
+\end{aligned}
+$$
+
+The multiplier identity is exact. Permutations of the first three coordinates fix $v_\kappa$, and their fixed subspace in the tangent plane is precisely the line spanned by $t$. Both gradients therefore lie on that line, with $\nabla g\ne0$. Expanding $\nabla\Phi=-2Az+O(\|z\|^2+c)$ and $\nabla g=t+O(\|z\|)$ gives the multiplier estimate. Since $\lambda$ has a positive lower bound, its leading $O(\epsilon)$ term uniformly dominates the $O(\epsilon^2)$ error. Also $\tau\to0$, so the Hessian of $\Phi-\tau g$ stays uniformly negative definite on the entire convex chart ball, with zero gradient at $z_\delta$. Taylor's integral remainder gives some $\eta>0$ such that
+
+$$
+\Phi(c,z,h)\le\Phi(c,z_\delta,h)+\tau[g(z)-\kappa]-\eta\|z-z_\delta\|^2.
+$$
+
+Every feasible point has $g(z)\le\kappa$; the opposite drift inequality is inactive in this neighbourhood. Hence $v_\kappa$ is its unique feasible maximum. No convexity of the curved feasible set was assumed. Permutations and common reflection cover every remaining neighbourhood, proving that the envelope is the maximum of the two stated exact branches.
+
+Only two finite heat coefficients determine the switch. Still write $w=(1,1,1,-1)/2$. Dividing its exact heat polynomials at $x=2h\epsilon+a\epsilon^3$ gives
+
+$$
+\begin{aligned}
+[\epsilon^6]I_{P_w}(2h\epsilon+a\epsilon^3,h)
+&=\frac{1+4h-28h^2}{8}-(a-h^2-1/4)^2,\\
+G_h(v_0)&=\frac{1+4h-36h^2}{16},&
+G_h(w)-G_h(v_0)&=\frac{J(h)}{16},\\
+p_4(v_{1-\delta})&=\frac14+\frac{\delta^2}{3}+\frac{\delta^3}{9}+O(\delta^4),\\
+G_h(v_{1-\delta})&=G_h(w)-\frac{3J(h)}8\delta+O(\delta^2).
+\end{aligned}
+$$
+
+The first line is maximized over $a$ at $a=h^2+1/4$; the balanced fraction gives the second line. To reproduce the last line completely, differentiate the following finite polynomial and its heat reading at $\delta=0$:
+
+$$
+\begin{aligned}
+\widetilde P_\delta(z)&=z[1-\epsilon(1/2-\delta/6)z]^3
+[1-\epsilon(-1/2-\delta/2)z],\\
+x_\delta&=2h(1-\delta)\epsilon+(1+4h^2)(1/4-3\delta/4)\epsilon^3,\\
+q_k&=[\epsilon^k](T_h\widetilde P_\delta)(i+x_\delta),&
+n_k&=[\epsilon^k](-(T_h\widetilde P_\delta)')(i+x_\delta),\\
+q_0&=i,&r_k&=\frac{n_k-\sum_{j=1}^kq_jr_{k-j}}{i}.
+\end{aligned}
+$$
+
+Start the recurrence with $r_0=n_0/i$. Substitute the displayed $Q_1,\ldots,Q_5$, differentiate the recurrence term by term and take imaginary parts. The resulting $\epsilon^0,\epsilon^2,\epsilon^4$ coefficients are zero, while the $\epsilon^6$ coefficient is $-3J(h)/8$. Here $v_{1-\delta}'|_{\delta=0}=(-1/6,-1/6,-1/6,-1/2)$, so the polynomial has the same tangent derivative as the exact sphere branch. The preceding centre expansion makes the true and truncated centres differ by only $O(\epsilon^5)$; stationarity and the bounded second derivative make their peak values differ by $O(\epsilon^{10})$. These are therefore coefficients of $G_h$ and its branch derivative, rather than readings at an incorrectly fixed centre. Uniform remainders follow from analytic Taylor bounds.
+
+Along the exact constrained branch, the chain rule and multiplier identity give $\partial_\kappa E_1=c^2\tau>0$. Thus $E_1-B$ strictly decreases with $\lambda$. Its normalized difference admits analytic division:
+
+$$
+\begin{aligned}
+\mathcal Q(\epsilon,\lambda,h)
+&=\frac{E_1(\epsilon^2,1-\lambda\epsilon,h)-B(\epsilon^2,h)}{\epsilon^6}\\
+&=\frac J{16}-\frac{A\lambda^2}{3}
++\epsilon\left[-\frac{A\lambda^3}{9}-\frac{3J\lambda}{8}\right]+O(\epsilon^2).
+\end{aligned}
+$$
+
+Every coefficient below $\epsilon^6$ vanishes identically, so the singularity at $\epsilon=0$ is jointly analytically removable. On the listed clock interval $A,J>0$ and $1\le R<1001/1000$. Thus the two endpoints of $\mathcal I$ have opposite signs at $\epsilon=0$; the only zero there is $L_0(h)$, with $\mathcal Q_\lambda(0,L_0,h)=-2AL_0/3<0$. The analytic implicit function theorem and compactness give a uniform local analytic root. Endpoint signs and the exact derivative $\mathcal Q_\lambda=-\tau/\epsilon<0$ for positive $\epsilon$ exclude any other root in the whole interval $\mathcal I$, and give the complete maximizer classification on both sides and at the tie. Moreover,
+
+$$
+\begin{aligned}
+\partial_\epsilon\lambda_*(0,h)
+&=\frac{-AL_0^3/9-3JL_0/8}{2AL_0/3}
+=-\frac{19J}{32A},\\
+R'(h)&=\frac{14-40h+200h^2}{A(h)^2}>0,&
+14-40h+200h^2&=200(h-1/10)^2+12.
+\end{aligned}
+$$
+
+This proves the two boundary coefficients. Since $L_0'(h)$ has a positive lower bound on the compact clock interval, the remainder's $C^1_h$ control gives the exact inequality $\partial_h\lambda_*>0$ for sufficiently small positive $\epsilon$, hence $\partial_h\kappa_*<0$. This is heat monotonicity of the actual switch.
+
+Unknown clocks still select the original $H(c)$ exactly, with a uniform proof in this moving-cap window. Norm saturation gives $p_4\ge1/4$, hence $\partial_hM=c^2(10p_4-2)+O(c^3)\ge c^2/4$. For $h_1<h_2$, take a maximizing vector at $h_1$, retain that same feasible source while integrating to $h_2$, and then maximize. This proves $S(c,\kappa,h_2)>S(c,\kappa,h_1)$. No source argmax is differentiated and no nonuniform fixed-$\kappa$ budget cutoff is reused. Thus the exact unknown-clock branches and switch use $h=H(c)$. Only when expanding the boundary may one use $H(c)=H_*+O(c)$ to obtain
+
+$$
+\kappa_*^{\rm terminal}(c)
+=1-L_0(H_*)\sqrt c+\frac{19}{32}R(H_*)c+O(c^{3/2}).
+$$
+
+At $h=0$, $R=1$, recovering the earlier zero-clock first switch. At every listed positive clock the compact witness for $\kappa=1$ also satisfies $M(c,w,h)-B(c,h)=c^3J(h)/16+O(c^4)>0$. Contraction and generic perturbation preserve the strict improvement, so the cap-one obstruction holds for actual sources and the original final clock as well. This does not classify all maximizers for $\kappa\ge1$.
+
+Every compact maximizer in the window has repeated nonorigin reciprocal coordinates. Actual distinct-root sources therefore never attain the peak, including at the tie. Conversely, contract any compact maximizing vector, then perturb generically within its norm and strict-drift slack to obtain four distinct nonzero real reciprocals. The raw modulus stays at most $1+2\sqrt c\le2+c$, the stripped modulus at most $1+c\le2+c$, and the simple tail at most $c<1/4$. The heat readings of these actual exact quintics converge to the compact peak by the nonzero denominator bound. Thus the maximum is the unattained physical supremum. This only gives a simple-envelope plateau on the balanced side: the double envelope still depends on the drift cap, so no positive-clock acquisition-radius plateau or new radius coefficient follows. All preceding fixed-cap results and the double, endpoint and radius arguments below retain their own scopes.
 
 **Endpoint localization and the robust threshold.** Let $S_c(b)$ be the maximum scalar over $U$, $|x|\le b$, $0\le h\le H(c)$, and $D_c(b)$ the corresponding minimum over $V_c$. Compactness, continuity and physical density identify these with the physical supremum and infimum. Substituting $x=br$, $|r|\le1$, proves continuity in $b$; $S_c$ is nondecreasing and $D_c$ nonincreasing. The preceding peak calculation gives $S_c(b)=1+c+O(c^2)$ near one, with each maximizing simple centre at $O(\epsilon)$.
 
