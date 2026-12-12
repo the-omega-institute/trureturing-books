@@ -415,6 +415,43 @@ Derivation. (a) The real span of $U(M_n(F))$ is $M_n(F)$: the span is closed und
 
 So the "central complex structure" of `H7` can be restated (`MODEL`): **every difference part comes with a similarity reading, and this correspondence is linear, invertible and unchanged by a change of frame through a fair element.**
 
+<a id="appe-operator-closure"></a>
+
+In a single complex matrix block let $B$ be the commutant of the common gates and use the positive definite pairing $\langle a,b\rangle=\operatorname{Tr}(a^*b)/\dim H$. If all point pairings are real, the complex span of the points is the complexification of their real span. For $v,w$ in that real span, $\|v+iw\|^2=\|v\|^2+\|w\|^2$. Consequently real pairings of $v+iw$ with every point force $w=0$. This proves the converse in §39.4.4 and shows that the real feature rank equals the complex dimension of the point span. With a five-dimensional commutant, Laws (I) and (II), noncommutativity, chain connectedness, reading completeness, and spanning by the points give the hypotheses of the kernel-checked rank-five isomorphism. A reading-preserving extension in the same commutant that is a ternary comparison structure still has feature rank at most five, so the kernel-checked maximality theorem applies. [Rank-five isomorphism, Item 2](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#thm-ch39-axiom-omega-complete-rank-five-isomorphism) · [Maximality, Item 1](ch39-s27-self-contained-ternion-particle-and-no-exterior.md#thm-ch39-axiom-omega-quaternion-model-maximality)
+
+| Space with common gates acting on each cell | Closure within the real point span | Points span the complex commutant | Complex commutant dimension | Feature rank |
+| --- | --- | --- | ---: | ---: |
+| Three two-level cells | Yes | Yes | 5 | 5 |
+| Four two-level cells with the points below | Yes | No | 14 | 5 |
+| Five two-level cells with the points below | No | Yes | 42 | 42 |
+
+The four-cell total spins $2,1,0$ have multiplicities $1,3,2$. On their multiplicity spaces let the points act as $1,1\oplus x,x$, respectively, with $x$ a unit quaternion represented by a complex two-by-two matrix. The whole operator has eight identity dimensions and four copies of $x$, so the reading is $(1+t)/2$, with $t=\langle x,y\rangle$. A candidate in the point span with real readings has coordinates $(a,b)$. Nonnegativity and touching zero give $a=\|b\|$, and unit self-pairing gives $a^2+\|b\|^2=2$, so it is already a point. Let $P$ project onto the five-dimensional spin-$2$ space, and $Q$ onto the three dimensions of the spin-$1$ sector on which every point acts as the identity. The operator $3P-5Q$ is trace-orthogonal to every point and normalizes to a lawful zero-reading candidate. The four cells satisfy point closure and have extra commuting directions (manual derivation).
+
+The five-cell total spins $5/2,3/2,1/2$ have multiplicities $1,4,5$. On these three multiplicity spaces let the points act by spins $0,3/2,2$, respectively. The matrix coefficients of the three inequivalent irreducibles are orthogonal, so the points span all $1+4^2+5^2=42$ dimensions of the commutant. The characters $U_3(t)=8t^3-4t$ and $U_4(t)=16t^4-12t^2+1$ give the normalized trace
+$$
+\kappa(x,y)=\frac{6+4U_3(t)+2U_4(t)}{32}=\frac{(1+t)^2(2t-1)^2}{4}.
+$$
+The point representation is faithful, so ternary transport inherits associativity, cancellation and noncommutativity from the unit quaternions. This real Gram kernel is bi-invariant, attains zero, and attains one only at $t=1$. Continuity gives chain connectedness, and compactness with separation gives reading completeness. Take $x=(1+\sqrt3\,i)/2$ and $y=\bar x$. Both read zero against the identity point and their mutual reading is $1/4$. Writing their operators as $g(x),g(y)$, the candidate $(g(x)+g(y))/\sqrt{5/2}$ has unit self-pairing, nonnegative readings and a zero reading. Its scalar on the trivial multiplicity block is $2/\sqrt{5/2}$, which excludes it from the unitary point set. Both examples are cell composites and each fails a different closure condition (manual derivation).
+
+For a direct sum of two copies of the three-cell world, keep the diagonal points $(g_3(x),g_3(x))$ with $g_3(x)=I_4\oplus(I_2\otimes x)$ and take the normalized trace in each block. Closure can still hold. The two components of a candidate must read zero against the same old point. A normalized three-cell candidate with nonnegative readings and a zero against that point is its unique antipode, so the two components agree. The complex span of the points is the diagonal copy, while the full commutant is the direct sum of the two copies. With center-valued readings, an extra hypothesis is therefore needed to infer spanning of the full commutant from closure.
+
+<a id="appe-private-factors"></a>
+
+**Private factors with arbitrary common gates (manual derivation).** In the normalized-trace model above, take the common gates to form a given group. A factor $K$ is private if $H=H_0\otimes K$ with $\dim K>1$, every point has the form $p\otimes I_K$, and every common gate has the form $g\otimes h$. Point closure requires every lawful candidate in the real point span to be a point. Transformation closure requires the complex point span to equal the commutant of the common gates. In the first three rows the common gates act by left translations on each cell. The last row lets the gates act independently on the extra factor.
+
+| Operator model | Point closure | Transformation closure | No private factor |
+| --- | --- | --- | --- |
+| Three two-level cells | Yes | Yes | Yes |
+| Five-cell model above | No | Yes | Yes |
+| Two spin-$1/2$ cells and one spin-$1$ cell | Yes | No | Yes |
+| Three two-level cells with a $d>1$ dimensional factor and $U(d)$ in the gates | Yes | Yes | No |
+
+In the third row, the total-spin $0,1,2$ sectors have dimensions $1,6,5$. A point acts by $x\in\mathrm{Sp}(1)$ on the multiplicity space of spin $1$, and by the identity in the other two sectors. The reading is again $(1+t)/2$, with the same point closure as for three two-level cells. The complex point span has dimension $5$, while the commutant is the six-dimensional algebra $\mathbb C\oplus M_2(\mathbb C)\oplus\mathbb C$. Its extra dimension distinguishes the two sectors on which every point acts as the identity. [Whole-space trace example](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3)
+
+To rule out private factors in the first three rows, use both the points and the gates. If the points act trivially on $K$, the multiplicity of every irreducible point representation is divisible by $\dim K$. The cellwise left translations are a representation of $\mathrm{SU}(2)$. If they act as products on the two factors, the projective factor actions lift through the covering $\mathrm{SU}(n)\to\mathrm{PU}(n)$ because $\mathrm{SU}(2)$ is simply connected. The spin-$1/2$ point representation in the three-cell row and the spin-$2$ point representation in the five-cell row each have multiplicity $2$, giving $\dim K=2$. On the sector where the points act trivially, the gates act irreducibly in dimensions four and six respectively. By angular-momentum addition, a tensor product of two $\mathrm{SU}(2)$ representations of dimension greater than one is reducible. In the third row the spin-$1/2$ point representation has multiplicity $3$, so $\dim K=3$ and the entire spin-$1$ action of the gates on that multiplicity space must come from $K$. The sector where the points act trivially has spins $0$ and $2$. A product of spin $1$ and a two-dimensional representation instead has spins $1/2$ and $3/2$, or two copies of spin $1$. [Model convention for reference points and backgrounds](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-24-2)
+
+In the last row the points are $p\otimes I_K$ and the common gates are $g\otimes h$, with $g$ a cellwise left translation and $h$ ranging over $U(d)$. By Schur's lemma the new commutant is $G_0'\otimes I_K$, where $G_0$ is the original three-cell gate group. The normalization cancels the dimension of the extra factor, preserving all point readings and both closures. With gates $g\otimes I_K$ alone, the commutant would have dimension $5d^2$. With arbitrary common gates, each condition can fail while the other two hold. [Zero readings in Level 4](ch39-s27-self-contained-ternion-particle-and-no-exterior.md#sec-ch39-27-4)
+
 ::: {.remark #rem-appe-dictionary-independence title="The Dictionary Does Not Follow from Clauses I–IV and Positivity, and It Gives the Complex Carrier of H4 (Manual Derivation and Literature)"}
 **Manual derivation.**
 
