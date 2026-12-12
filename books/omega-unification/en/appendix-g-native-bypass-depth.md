@@ -77,3 +77,50 @@ Enumerating the products in $\mathbb Q(\sqrt3)$ and enclosing the finite sine-in
 The other tests at depths two through five remain positive for every $a>0$. At depth six the products with vanishing nodes $12346$, $12456$ and $23456$ are negative for every finite $a>0$ after integration, and the other three integrals are positive. Thus $\alpha_n$ is the last crossing at depth $n$ for $2\le n\le5$. On either strict side of a crossing the cone decision persists for small $D$.
 
 At $a\to\alpha_n$, let $Q_n$ be its controlling product. Its root is simple since it lies strictly within a monotone grid interval. The sign of the exact facet is positive when $\ell(a-\alpha_n)$ lies a fixed amount above $-G_{Q_n}(\alpha_n)/F_{Q_n}'(\alpha_n)$ and negative when it lies a fixed amount below. In the four depths these shift coefficients are enclosed in $(-0.330480,-0.330478)$, $(-0.3859923,-0.3859919)$, $(-0.26481,-0.26479)$ and $(-0.52464,-0.52462)$. They follow by integrating the cosine power series in $G_Q$ termwise and bounding the factorial tail by a geometric series. At a vanishing first-order margin the same finite cone test applies to the actual probabilities.
+
+## Linear probability margins for varying native words {#ou-native-bypass-linear-facet-margin}
+
+Near the bounded-cutoff thresholds at depths four and five, and near the large-cutoff threshold at depth six, let $g$ be the violation of the controlling inequality. The best maximum probability error of a common native recipe is of order $g$, including recipes with varying words. The controlling products vanish at nodes $456$, $1456$ and $23456$ in the increasing order of the six cosine nodes. The last product tests the Fourier weight at $-1$. The repeated-word construction gives the upper bound. The lower bound comes from measured linear inequalities valid for all tuples.
+
+Let $E(U,V)=(U-V)^*(U-V)/4$ and let $P$ be the sum of these operators over equal-count bypass pairs. On $K=\ker P$, the output of every history of length $m$ is $B^mv$, where $B$ is the final endpoint. If $R_m=E(B^m,I)$ and the facet coefficients are $\beta_m$, put $R=\sum_m\beta_m R_m$. This spectral operator is positive. A linear combination $M$ of measured operators with the same coefficients on the ideal probabilities compresses to $R$ on $K$. It suffices to arrange $Mv=0$ on $K\cap\ker R$. On the positive part of the compression, its quadratic form absorbs the cross terms with $K^\perp$. On $K^\perp$, $P$ is positive definite. Hence $M+CP$ is positive for a finite $C$, which can be common to all tuples since the alphabet is finite. The ideal equal-count probabilities are zero, so the inequality bounds $g$ by a constant times the maximum observed error.
+
+For $v\in K\cap\ker R$, let $W$ be its cyclic subspace under $B$. The two real rotation cosines of a bilateral endpoint are $\cos(\alpha+\beta),\cos(\alpha-\beta)$ for factor angles in $\{0,\pi/3,\pi/2,2\pi/3,\pi\}$. With a central factor they coincide. The other unordered pairs are $\{1,-1/2\}$, $\{-1,1/2\}$, $\{-1,1\}$ and $\{-\sqrt3/2,\sqrt3/2\}$. At depths four and five, if $v$ lies on the primitive $\sqrt3/2$ rotation plane, its endpoint stabilizer is trivial. A real unit vector in this plane conjugates a body diagonal to a coordinate axis, or conversely. An extra stabilizing pair would conjugate two native axes of the same type. For coordinate axes the dot products with the reference axis on the two sides would lie in $\{0,\pm1\}$ and $\{\pm1/\sqrt3\}$. For body diagonals they would lie in $\{\pm1,\pm1/3\}$ and $\{\pm1/\sqrt3\}$. In both cases this is impossible. Singleton equivalence then forces every word to equal $B$.
+
+At the remaining saturated vectors, the late words act as $B$ on $W$. For a word at position $j$, equal-count comparisons give its action on $v,Bv,\ldots,B^{j-1}v$. At depth four the remaining cyclic dimension is at most two, and at depth five it is at most three. The last three slots therefore suffice at either depth. At depth six the last four suffice. If $v,Bv,B^2v$ are independent, an orientation-preserving orthogonal map of a four-dimensional carrier agreeing with $B$ on them equals $B$. Otherwise the cyclic dimension is at most two.
+
+Let $C_m$ compare the last $m$ late slots with empty. For an early block $X$ of length $e$, let $D(X,k)$ compare $X$ followed by $\max(-k,0)$ late slots against $\max(k,0)$ late slots alone. Write $L_X=X^*-B^{-e}$ with $X$ now the product of that block, and $\Delta(X,k)=D(X,k)-C_{|e-k|}$ when the latter count uses late slots alone. On the selected vectors,
+$$
+ C_m v=R_m v,\qquad D(X,k)v=R_{|e-k|}v-L_XB^kv/4.
+$$
+This follows by expanding the two cross terms, using the inverse late action on $W$ and the forward relation $Xv=B^ev$.
+
+At depth four take $X=A_1$. The base representative is $\sum_{m\le3}\beta_m C_m+\beta_4D(X,-3)$. Subtract $\beta_4\Delta(X,3)$. On the rotation types with cosine $1/2$ or $1$, $B^{-3}v=B^3v$. On the cosine-zero type those powers are $\pm Bv$, both killed by $L_X$. The corrected representative therefore agrees with $R$ on the saturated vectors.
+
+At depth five take $G=A_1$, $X=A_2$ and $Y=A_2A_1$. Subtract $\beta_4\Delta(X,3)$ and
+$$
+ \beta_5[\Delta(Y,3)+\Delta(G,0)+\Delta(G,3)-\Delta(G,-1)-\Delta(G,2)]
+$$
+from the base $\sum_{m\le3}\beta_m C_m+\beta_4D(X,-3)+\beta_5D(Y,-3)$. To verify this, the remaining types obey $B^3v=-v$, $B^2v=v$ or $B^2v=-v$. The first two give $B^{-3}v=B^3v$. On the last, their difference is $2Bv$, and $L_Y=L_GB^{-1}$ on $W$. The polynomial $1+B^3-B^{-1}-B^2$ is zero on the first two types and equals twice the identity on the last. Also $L_XBv=0$. These identities cancel both deviations from $R$.
+
+At depth six use $\sum_{m\le4}\beta_m C_m+\beta_5D(X,-4)+\beta_6D(Y,-4)$ with the same early blocks. On the primitive type or the pair $\{1,-1/2\}$, $B^{-4}v$ equals $-B^2v$ or $B^2v$ respectively, and both $L_X,L_Y$ kill $B^2v$. On the remaining single rotation types, of cosine 0 or $1/2$, $L_X$ kills $W$, $L_Y=L_GB^{-1}$ on $W$, and $B^{-5}v$ equals $-Bv$ or $Bv$. Thus the base representative already agrees with $R$. This finishes the linear inequalities at all three depths.
+
+With independent known flip rate $r$ and $a=1-2r>0$, the sharp number of shots in these obstructed transition windows is $(r+as)/(a^2g^2)$ in order, where $s$ is the largest positive-count ideal probability and $g=o(s)$. For the upper bound the linear inequality gives one fixed-scale discrepant mean among finitely many tests. Empirical acceptance at the ideal means and Bernoulli monotonicity control both errors at the claimed budget. For the lower bound a repeated-word repair lies within $O(g)$ on the positive counts and agrees on all equal counts. The ideal and repaired positive rates are all of order $s$, so their per-shot squared Hellinger distance is $O(a^2g^2/(r+as))$, also conditional on the setting in adaptive selection.
+
+## The vanishing leading margin at the six-slot cutoff {#ou-native-bypass-zero-leading-margin}
+
+Keep $\ell,x,\lambda_*,\xi,S$ from the large-cutoff window. Let $a_j=2(-1)^j$ for $1\le j\le5$ and $a_6=1$, so that $S(x)=\sum_j a_j\sin(jx)/j$. Put $C(x)=\sum_j a_j\cos(jx)/j^2$, $c_0=\log\lambda_*+1-\log(2\pi)$ and $\Xi=\xi-c_0+S(x)/\lambda_*$. Uniformly for bounded $\xi$, the deciding weight satisfies
+$$
+ \frac{24\pi Z_Tx}{D}w_6^T
+ =\Xi+\frac{-\log\ell-\xi+(c_0-1-\xi)S(x)/\lambda_*-2C(x)/\lambda_*^2}{\ell}
+   +O\!\left(\frac{(\log\ell)^2}{\ell^2}\right).
+$$
+If $\Xi=0$, or more generally $\Xi=o(\log\ell/\ell)$, the weight is negative. Six slots are the minimum separating depth and the optimal maximum probability error has order $D\log\ell/\ell^2$ even for varying words. At zero detector flip noise the sharp shot count then has order $\ell^5/[D(\log\ell)^2]$ from the linear facet bound.
+
+Let $L=\log(T/(2\pi))$. The inverse transform gives $(Z_T/Z)w_6^T=w_6^\infty-[W+\sum_j a_j K_j]/(12Z)$, where $W$ is omitted spectral mass before normalization and $K_j$ is the corresponding cosine-weighted tail. The zero-count density gives $W=D(L+1)/(2\pi x)+O(\log T/T^2)$. With $f(u)=(\ell+\log(u/(2\pi)))/u^2$, it gives $K_j=D\int_x^\infty f(u)\cos(ju)\,du/(2\pi)+O(\log T/T^2+D\log T/T)$. Two integrations by parts give boundary terms $-f(x)\sin(jx)/j$ and $-f'(x)\cos(jx)/j^2$. A third integration bounds the remaining integral by $O((\ell+\log x)/x^4)$. Including $w_6^\infty=D/(24\pi Z\lambda_*)+O(D^2)$ yields
+$$
+ \frac{24\pi Z_Tx}{D}w_6^T
+ =x/\lambda_*-L-1+(L/x)S(x)+((1-2L)/x^2)C(x)+O(\ell^{-2}).
+$$
+Expanding $x=\lambda_*(\ell+\log\ell+\xi)$ gives the claimed formula.
+
+Let $M=\max_x|S(x)|$. At fixed $\xi=c_0-M/\lambda_*$ the leading margin is nonpositive and the second term makes it negative for all sufficiently small $D$. At fixed $\xi=c_0+M/\lambda_*$ both signs occur on subsequences. The phase $x\bmod 2\pi$ can be held at any chosen point by taking a sequence of $\ell$ values. At a minimizer of $S$, the second term forces a negative sign, while any phase strictly above that minimum gives a positive sign.
