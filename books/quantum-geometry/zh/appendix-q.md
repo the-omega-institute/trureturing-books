@@ -475,6 +475,10 @@ $$
 
 若两个脉冲都非零，同样的积分读数能区分它们吗？把同一脉冲的复制体放得足够远，使它们在脉冲作用期间彼此没有因果影响。两种度规共用同一个空间平移不变的入射 Hadamard 态和同一应力重整化处方。每对复制体对全空间二次应力读数的贡献只取决于它们的有序位移。将中心放在同一轴上的 $\{0,1,4,10,12,17\}$ 与 $\{0,1,8,11,13,17\}$，所得有序位移多重集完全相同。两组中心在刚性空间等距映射下互不等价。在每个晚时切片上，两种共形度规相对于共同辐射背景的全空间积分应力差均相同。 [积分应力相同的分离脉冲](https://github.com/the-omega-institute/trureturing-experiments/blob/de8b316cba679e2e20db398d4d6acbd1db5a805c/experiments/quantum-geometry/radiation-homometric-returns/README.md)
 
+前面的晚时应力读数在度规回到辐射背景后检验共形脉冲。要在一阶检验一般度规方向，可取 $g_\lambda=(At)^2(\eta_{\rm M}+\lambda h)$，其中 $h$ 为光滑实对称张量，其时空支撑为 $t>0$ 内的紧集。两种演化共用实无质量标量场的入射平直模，曲率耦合为 $\xi$。真空成对产生的复 Born 振幅在每条未来类时傅里叶纤维上分出两种曲率读数。在粒子对的静止系中，角向四极项给出线性 Weyl 曲率的电型分量，由此得到该处的全部 Weyl 变分。去掉共同的模归一化因子后，角平均给出 $-(\xi-1/6)\widehat S$，其中 $S=(At)^2\delta R_g$。当 $\xi\ne1/6$ 时，紧支撑核由无穷小微分同胚产生。在 $\xi=1/6$ 时，紧支撑共形方向也属于该核。 [成对产生振幅读出的曲率](https://github.com/the-omega-institute/trureturing-experiments/blob/dbf629e22e7329a164cf8d0eda2d3d8b53860585/experiments/quantum-geometry/radiation-pair-curvature/README.md)
+
+要读出类空傅里叶纤维，可在扣去自由恒等项后保留单粒子散射的复振幅及其相位。在动量转移 $K=(\tau,q)$ 的时间分量为零的 Breit 系中，固定相对能量带 $1\le v^0_{\rm Breit}/\sqrt{K^2}\le\Lambda$，其中 $\Lambda>1$，$v=p+k$ 为出射和入射零质量粒子的四动量之和。各方位谐波及其在带内的变化给出 Weyl 变分，在 $\xi\ne1/6$ 时也给出标量项。合并两锥上的振幅读数，便能控制实验室坐标系中 Weyl 变分的傅里叶 $L^2$ 范数，权重为 $w(K)=|K^2|/(\tau^2+|q|^2)$。这个权重的幂次是最优的。集中在近光状频率的紧支撑脉冲可使两种振幅范数趋于零，而实验室 Weyl 曲率的无权范数仍有正下界，且 $0\le\alpha<1$ 时 $w^\alpha$ 都给不出一致估计。 [交叉散射与光锥附近的最优权重](https://github.com/the-omega-institute/trureturing-experiments/blob/67b4694197a610078c144732c80c49f224904ade/experiments/quantum-geometry/radiation-crossed-curvature/README.md)
+
 ## Q.2 去除纵向模截断 {#sec-q-longitudinal-cutoff}
 
 固定正的 $\hbar$ 并增加纵向模时，出现新的障碍。利用非负权重 $1\pm\cos(kx)$ 的 Jensen 不等式，由对数迹的均值与第 $k$ 个 Fourier 系数绝对值的指数从下方控制正构形能量。在声模或冻结面积规范相干极化中，该线性正交变量的相干噪声方差均正比于 $k$ 增长。一组高频模遂在指定均值时给出 $\|B_N\|\le C\exp(-c\sqrt N)$。量子化均值且采用一致的 Fock 嵌入时，$B_N$ 强收敛到零，$K_N$ 的每个有界能量谱投影均强收敛到零。获得非平凡的连续动力学需要进一步构造。 [未重整化纵向截断逃逸](https://github.com/the-omega-institute/trureturing-experiments/blob/1d92d233dfdf31fc516046c41cf82790641cdecb/experiments/quantum-geometry/radiation-reciprocal-continuum-obstruction/README.md)
