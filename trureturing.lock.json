@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "13088309896a0ea7d5e968a7561661054a58fade",
-  "pinned_at": "2026-12-12T17:43:04Z",
+  "pinned_at": "2026-12-12T18:07:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2699,6 +2699,19 @@
       "statement_id": "sha256:fbbdf4c60a9a74830c9346bbede8bd416ab20baa7b24c90d8f0fd85a4d58def0",
       "line": 488,
       "signature": "theorem subcritical_joint_weak_gap_asymptotic : let readCurvature"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalSampleLocalization.subcritical_near_minimizers_localize": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SubcriticalSampleLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SubcriticalSampleLocalization.subcritical_near_minimizers_localize",
+      "kind": "theorem",
+      "statement_id": "sha256:75948b8ba8f96ec270092840d5d7da5e3332d23a839334f2fca0e1ae4ed26d19",
+      "line": 102,
+      "signature": "theorem subcritical_near_minimizers_localize : let readHessian (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit.weak_anchor_curvature_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/WeakAnchorCurvatureLimit",
