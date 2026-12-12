@@ -107,7 +107,9 @@ The weight bound implies $\epsilon\ge0$ and makes $j$ positive. The shift bound 
 
 ## Crossover Limit and Endpoint Criteria {#sec-ou-cauchy-crossover-theorem}
 
-::: {.theorem #thm-ou-order-two-cauchy-crossover title="Finite-product crossover for the order-two Cauchy contrast" status="written-proof" proof="pf-ou-order-two-cauchy-crossover" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #9998, comment 7633126011, Model and theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1989"}
+The [finite-window error bounds](appendix-h-cauchy-finite-window.md) quantify this limit at the actual product $x=A\ell$. For the local coefficient, the [strict decrease theorem](appendix-h-cauchy-finite-window.md#thm-ou-cauchy-cell-strict-decrease) gives a positive lower slope on every compact interval of cell widths.
+
+::: {.theorem #thm-ou-order-two-cauchy-crossover title="Finite-product crossover for the order-two Cauchy contrast" status="written-proof" proof="pf-ou-order-two-cauchy-crossover" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Crossover Limit and Endpoint Criteria and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1989"}
 
 In the cutoff-first model above, set $x=A\ell$. For $H\ge6$ and $0<\ell\le1$, the following estimates have absolute constants for both floor conventions.
 
@@ -437,6 +439,8 @@ Finally, along any sequence with $A\to\infty$ and $\ell\to0$, every subsequence 
 
 ## Small-Product Endpoint Expansion {#sec-ou-cauchy-small-product-expansion}
 
+The [higher-order expansion](appendix-h-cauchy-finite-window.md#thm-ou-cauchy-small-product-cubic) resolves the next two terms in the small-product deficit.
+
 Use the cutoff-first, full-weight, single-carrier Cauchy model from [Exact Model and Bloch Fibers](#sec-ou-cauchy-crossover-model). At fixed $A$ and window center, first remove the Gaussian cutoff and then remove the carrier. The resulting exact covariance on $(-A,A)$ has kernel $(1-i(y-y')/2)^{-1}$ relative to $dy'/(2A)$. All logarithms are natural, and complex Hilbert space inner products are linear in the second argument. The full trace norm is $\|Z\|_1=\operatorname{Tr}|Z|$, and the half trace norm is $\tfrac12\|Z\|_1$.
 
 Set $v=y/A$, $I=(-1,1)$, and $a=2/A$. Let $P=P_I$ be multiplication by the indicator of $I$. The full-line convolution operator $K_A$ has kernel $k_A(z)=[2\pi(a-iz)]^{-1}$ and multiplier $\mathbf1_{\xi>0}e^{-a\xi}$ under the unitary Fourier convention with forward phase $e^{-i\xi v}$. In $L^2(I,dv)$ the covariance is a positive scalar multiple of $B=PK_AP$. The reference state and order-two contrast use the same normalizations as before.
@@ -482,7 +486,7 @@ $$
 
 Here $Q(0)=2$ and $Q(\infty)=0$. The two floors may alternate arbitrarily along the sequence.
 
-::: {.theorem #thm-ou-cauchy-small-product-expansion title="Small-product endpoint expansion for the order-two Cauchy contrast" status="written-proof" proof="pf-ou-cauchy-small-product-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #10016, comment 7635787674, Model and theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1992"}
+::: {.theorem #thm-ou-cauchy-small-product-expansion title="Small-product endpoint expansion for the order-two Cauchy contrast" status="written-proof" proof="pf-ou-cauchy-small-product-expansion" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Small-Product Endpoint Expansion and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1992"}
 
 In these normalizations, the cell deficit satisfies
 
@@ -679,7 +683,7 @@ $$
 \frac AH\Delta_D\longrightarrow\Phi(c).
 $$
 
-::: {.theorem #thm-ou-cauchy-large-product-asymptotic title="Large-product endpoint expansion for the order-two Cauchy contrast" status="written-proof" proof="pf-ou-cauchy-large-product-asymptotic" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #10021, comment 7636506477, Model and theorem" request="https://github.com/the-omega-institute/trureturing-requests/issues/1993"}
+::: {.theorem #thm-ou-cauchy-large-product-asymptotic title="Large-product endpoint expansion for the order-two Cauchy contrast" status="written-proof" proof="pf-ou-cauchy-large-product-asymptotic" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Large-Product Endpoint Expansion and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1993"}
 
 For every $b\ge1$ the following bound holds with $C=\pi+6+8\sqrt2$.
 
@@ -709,7 +713,7 @@ $$
 :::
 
 ::: {.proof #pf-ou-cauchy-large-product-asymptotic}
-The proof is due to loning. See the [original proof](https://github.com/the-omega-institute/trureturing-books/issues/10021#issuecomment-7636506477).
+The proof is due to loning.
 
 ### Fourier Coefficients of the Bloch Symbol {#sec-ou-cauchy-large-product-fourier}
 
