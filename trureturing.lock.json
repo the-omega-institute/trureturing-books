@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "30bd31a29f11fa0d00ec7d42af633e6e301703b0",
-  "pinned_at": "2026-12-11T23:22:07Z",
+  "commit": "5418493513a97139c139f7530365e7f72a0ec90d",
+  "pinned_at": "2026-12-12T00:34:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -39754,6 +39754,45 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint.eq_maximallyMixed_of_product_cap": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint",
+      "name": "D5.S3.Quantum.Information.GramGeometry.ComplexProductCapEndpoint.eq_maximallyMixed_of_product_cap",
+      "kind": "theorem",
+      "statement_id": "sha256:cf1a80bcdb87fa8ed4b6356b79d98496e6a6a7b449c0434328d1edb2fd32c700",
+      "line": 261,
+      "signature": "theorem eq_maximallyMixed_of_product_cap {m n : ℕ} (A : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ) (hA : A.IsHermitian) (htrace : A.trace = 1) (hcap : ∀ (x : EuclideanSpace ℂ (Fin m)) (y : EuclideanSpace ℂ (Fin n)), ‖x‖ = 1 → ‖y‖ = 1 → productExpectation A x y ≤ 1 / ((m : ℝ) * (n : ℝ))) : A = maximallyMixed m n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint.maximallyMixed_feasible": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint",
+      "name": "D5.S3.Quantum.Information.GramGeometry.ComplexProductCapEndpoint.maximallyMixed_feasible",
+      "kind": "theorem",
+      "statement_id": "sha256:cf1a80bcdb87fa8ed4b6356b79d98496e6a6a7b449c0434328d1edb2fd32c700",
+      "line": 278,
+      "signature": "theorem maximallyMixed_feasible {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) : (maximallyMixed m n).IsHermitian ∧ (maximallyMixed m n).trace = 1 ∧ ∀ (x : EuclideanSpace ℂ (Fin m)) (y : EuclideanSpace ℂ (Fin n)), ‖x‖ = 1 → ‖y‖ = 1 → productExpectation (maximallyMixed m n) x y ≤ 1 / ((m : ℝ) * (n : ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint.rank_five_readout_of_product_cap": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/ComplexProductCapEndpoint",
+      "name": "D5.S3.Quantum.Information.GramGeometry.ComplexProductCapEndpoint.rank_five_readout_of_product_cap",
+      "kind": "theorem",
+      "statement_id": "sha256:cf1a80bcdb87fa8ed4b6356b79d98496e6a6a7b449c0434328d1edb2fd32c700",
+      "line": 301,
+      "signature": "theorem rank_five_readout_of_product_cap (A P : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℂ) (hA : A.IsHermitian) (htrace : A.trace = 1) (hcap : ∀ (x y : EuclideanSpace ℂ (Fin 5)), ‖x‖ = 1 → ‖y‖ = 1 → productExpectation A x y ≤ 1 / 25) (hP : P * P = P) (hRank : P.rank = 5) : (A * P).trace = (1 : ℂ) / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FiveByFiveFlatProductPurity",
       "name": "D5.S3.Quantum.Information.GramGeometry.FiveByFiveFlatProductPurity.sharp_normalized_flat_five_by_five_purity",
@@ -39839,6 +39878,19 @@
       "line": 265,
       "signature": "theorem rank_two_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram a b c d z).rank = 2 ↔ a = c ∧ b = d ∧ a ^ 2 + b ^ 2 = 1 ∧ z = -1"
     },
+    "D5/S3/Quantum/Information/GramGeometry/RankFiveProjection.sharp_normalized_flat_five_by_five_projection": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RankFiveProjection",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RankFiveProjection.sharp_normalized_flat_five_by_five_projection",
+      "kind": "theorem",
+      "statement_id": "sha256:ef567aab2fd81d6d21bc8adfc71012d16a781b97a80715843ce584cc32ab9909",
+      "line": 167,
+      "signature": "theorem sharp_normalized_flat_five_by_five_projection : IsGreatest {q : ℝ | ∃ B P : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ, (B.PosSemidef ∧ B.trace = 1 ∧ (∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) = (25 : ℝ)⁻¹ * ((x ⬝ᵥ x) * (y ⬝ᵥ y)))) ∧ P.IsHermitian ∧ P * P = P ∧ P.rank = 5 ∧ (P * B).trace = q} ((19 : ℝ) / 25)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveExactPrefix.raw_product_bounded_five_by_five_prefix_le_nineteen": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveExactPrefix",
       "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveExactPrefix.raw_product_bounded_five_by_five_prefix_le_nineteen",
@@ -39846,6 +39898,32 @@
       "statement_id": "sha256:e432108e0eb202b103a295e8494ef7b1f9e6260faaa0131380cf4dc66bfbd2d6",
       "line": 133,
       "signature": "theorem raw_product_bounded_five_by_five_prefix_le_nineteen (B : Matrix (Fin 5 × Fin 5) (Fin 5 × Fin 5) ℝ) (hB : B.PosSemidef) (hbound : ∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (B *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) : let l (i : Fin 5)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.octonion_five_by_five_rank_eight_attainment": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveRankAtPrefixEquality.octonion_five_by_five_rank_eight_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:1606e886c605fe53eee9d854735174257e547e3e93cf8762826d852f01661382",
+      "line": 746,
+      "signature": "theorem octonion_five_by_five_rank_eight_attainment : ∃ (G : Matrix Joint Joint ℝ) (hG : G.PosSemidef), (∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (G *ᵥ productVector x y) = (x ⬝ᵥ x) * (y ⬝ᵥ y)) ∧ (∑ i : Fin 5, hG.isHermitian.eigenvalues₀ (Fin.castLE (by decide : 5 ≤ Fintype.card Joint) i)) = 19 ∧ G.rank = 8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality.raw_product_bounded_five_by_five_greatest_rank_at_prefix_equality": {
+      "module": "D5/S3/Quantum/Information/GramGeometry/RealFiveByFiveRankAtPrefixEquality",
+      "name": "D5.S3.Quantum.Information.GramGeometry.RealFiveByFiveRankAtPrefixEquality.raw_product_bounded_five_by_five_greatest_rank_at_prefix_equality",
+      "kind": "theorem",
+      "statement_id": "sha256:1606e886c605fe53eee9d854735174257e547e3e93cf8762826d852f01661382",
+      "line": 796,
+      "signature": "theorem raw_product_bounded_five_by_five_greatest_rank_at_prefix_equality : IsGreatest {r : ℕ | ∃ (G : Matrix Joint Joint ℝ) (hG : G.PosSemidef), (∀ x y : Fin 5 → ℝ, productVector x y ⬝ᵥ (G *ᵥ productVector x y) ≤ (x ⬝ᵥ x) * (y ⬝ᵥ y)) ∧ (∑ i : Fin 5, hG.isHermitian.eigenvalues₀ (Fin.castLE (by decide : 5 ≤ Fintype.card Joint) i)) = 19 ∧ G.rank = r} 8",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
