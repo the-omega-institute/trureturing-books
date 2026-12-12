@@ -1475,6 +1475,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerThin",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerThin.cauchy_corner_thin_leading",
+      "kind": "theorem",
+      "statement_id": "sha256:05630669a20025d92791d106b9e667f9bdc462efe61b8167d475986c201fce07",
+      "line": 282,
+      "signature": "theorem cauchy_corner_thin_leading (r : ℝ) (J : Set ℝ) (θ : ℝ) (hr : 0 ≤ r) (hr₁ : r < 1) (hJ : (∃ s : ℝ, r ≤ s ∧ J = Ioo 0 s ∧ θ = Real.arctan s) ∨ (J = Ioi 0 ∧ θ = Real.pi / 2)) : ∃ (hK : MemLp (tailKernel 1 r J) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel 1 r J) hK)), |traceNorm (integralKernelOp vol (tailKernel 1 r J) hK) hT - Real.sqrt (r * θ)| ≤ Real.sqrt (r * θ) * r / (Real.sqrt 3 * (1 - r)) ∧ (0 < r → |traceNorm (integralKernelOp vol (tailKernel 1 r J) hK) hT / Real.sqrt (r * θ) - 1| ≤ r / (Real.sqrt 3 * (1 - r)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerTrace.cauchy_corner_trace": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerTrace",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerTrace.cauchy_corner_trace",

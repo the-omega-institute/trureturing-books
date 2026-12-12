@@ -129,6 +129,40 @@ The tail estimate at threshold $0$ gives square integrability of the half-line a
 
 :::
 
+::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Leading trace-norm estimate for a thin Cauchy corner"}
+
+Set the regularizer to $a=1$ and suppose $0\le r<1$. For $J=(0,s)$ with real $s\ge r$, set $\theta=\arctan s$. For $J=(0,\infty)$, set $\theta=\pi/2$. On the full-line complex Lebesgue space $L^2(\mathbb R)$, let $T$ be the integral operator with the zero-extended kernel
+
+$$
+\mathbf 1_{(0,r)}(u)\,\mathbf 1_J(v)\,\frac{1}{1-i(u+v)}.
+$$
+
+The kernel is square integrable on $\mathbb R^2$, the operator $T$ is trace class, and its full trace norm satisfies
+
+$$
+\left|\|T\|_1-\sqrt{r\theta}\right|
+\le \frac{\sqrt{r\theta}\,r}{\sqrt3(1-r)}.
+$$
+
+For $r>0$ the relative error satisfies
+
+$$
+\left|\frac{\|T\|_1}{\sqrt{r\theta}}-1\right|
+\le \frac{r}{\sqrt3(1-r)}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-thin-leading}
+
+The tail estimate at threshold $0$ gives square integrability of the kernel and trace class for $T$. [@lem-ou-cauchy-corner-tail]
+
+Put $b(v)=(1-iv)^{-1}$. Setting $u=0$ in the denominator gives the operator $T_0$ with kernel $\mathbf 1_{(0,r)}(u)\mathbf 1_J(v)b(v)$. The identity $\int_J |b(v)|^2\,dv=\int_J (1+v^2)^{-1}\,dv=\theta$ and the rank-one norm formula give $\|T_0\|_1=\sqrt{r\theta}$. Put $g(u)=iu\,\mathbf 1_{(0,r)}(u)$ and write $M_f$ for multiplication by $f$. For $D=T-T_0$, the scalar resolvent identity gives $D=M_g(T_0+D)M_b$.
+
+The moment $\int_0^r u^2\,du=r^3/3$ gives $\|M_g T_0\|_1=\sqrt{\theta r^3/3}$. With $\|M_g\|\le r$ and $\|M_b\|\le1$, the trace-norm ideal inequality gives $\|D\|_1\le\sqrt{\theta r^3/3}+r\|D\|_1$. Rearranging and applying the reverse triangle inequality gives the absolute bound. At $r=0$ the output interval is empty and $T=0$. For $r>0$ we have $\theta>0$, so dividing by $\sqrt{r\theta}$ gives the relative bound. The full proof is checked by the Lean kernel.
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
