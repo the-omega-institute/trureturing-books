@@ -189,6 +189,33 @@ At the cardinal angles $0^\circ, 90^\circ, 180^\circ$, both curves coincide at $
 **Four bulges add up to 2√2 − 2.** The horizontal axis is the angle between two directions. Three pairs land at $45^\circ$, where the cyan cosine arc stands $0.207$ above the dark polyline; the fourth lands at $135^\circ$, where the arc is $0.207$ below it, and with its minus sign that also counts $+0.207$. The four magenta segments add up to $2\sqrt{2} - 2 \approx 0.828$: the points on the arc stack to $2.828$, those on the line to $2$. Arc and line meet at $0^\circ$, $90^\circ$ and $180^\circ$; the polyline belongs to this toy model only.
 :::
 
+The dial can also answer a question about the whole turn. Fix Alice's arrows at $0,\alpha$, keep Bob's separation $\beta$ fixed, and rotate his pair to $\theta,\theta+\beta$. After scaling each cosine correlation by the same visibility $\eta$, what fraction of a half-turn still clears the classical line at $2$? At each angle, compare the absolute CHSH scores for the four possible positions of the minus sign. A further half-turn reverses all four correlators and preserves these absolute scores, so a half-turn is one full period.
+
+::: {.theorem #thm-planar-chsh-violation-arcs title="CHSH violation arcs and their rotation fraction in the planar cosine model" lean="D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_eq_envelope D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_periodic D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_peak D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_empty D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_arcs D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_normalized_volume D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationInterval_normalized_volume"}
+Let $\alpha,\beta\in[0,\pi]$ and $\eta\in[0,1]$. Set $E_{ij}=\eta\cos(a_i-b_j)$ for $(a_0,a_1)=(0,\alpha)$ and $(b_0,b_1)=(\theta,\theta+\beta)$. Let $M(\theta)$ be the largest absolute value of the four CHSH sums with one minus sign. Write
+
+$$
+r=\sqrt{1+\sin\alpha\,\sin\beta},\qquad
+\psi=\arccos\!\left(\frac{\cos((\alpha-\beta)/2)}{r}\right).
+$$
+
+The maximum of $M$ is $2\eta r$. If $\eta r\le 1$, no rotation gives $M>2$. If $\eta r>1$, set $\delta=\arccos(1/(\eta r))$. On the half-turn parameterized by $x=\theta-(\alpha-\beta)/2\in[-\pi/2,\pi/2)$, the rotations with $M>2$ are precisely the two disjoint open intervals
+
+$$
+(-\psi-\delta,-\psi+\delta)\;\cup\;(\psi-\delta,\psi+\delta).
+$$
+
+For a uniformly chosen rotation on this half-turn, the fraction giving strict violation is $4\delta/\pi$. The fraction is the same for a half-turn starting at any angle.
+:::
+
+::: {.proof #pf-planar-chsh-violation-arcs}
+Put $C=\cos((\alpha-\beta)/2)$ and $T=\sin((\alpha+\beta)/2)$. Expanding the cosine sums and taking the largest absolute value gives $M=2\eta(C|\cos x|+T|\sin x|)$. The coefficients $C,T$ are nonnegative and $C^2+T^2=r^2$, so the expression in parentheses is the projection of the length-$r$ vector $(C,T)$ onto the unit vector $(\cos|x|,\sin|x|)$. The peak occurs when the vectors align. Clearing $2$ requires the angle between them to be less than $\delta$. Since $\eta C,\eta T\le 1$, both intervals lie within the half-turn, each has length $2\delta$, and they are disjoint. The score has period $\pi$, so the strict violation set has the same length on every half-turn. The full proof is checked by the Lean kernel.
+:::
+
+For example, with both pairs at right angles, the peaks lie at $x=\pm\pi/4$. At visibility $\sqrt{2/3}$ the arc half-width is $\pi/6$, so the two arcs cover two-thirds of the half-turn.
+
+Wallman, Liang, and Bartlett give the orthogonal case in Eqs. (13) and (58). [Source](https://doi.org/10.1103/PhysRevA.83.022110)
+
 ::: {.remark #rem-bell-chsh-literature title="The General Classical Local-Hidden-Variable Bound, the General Tsirelson Theorem, and No-Signaling (Literature Result, Not Formalized in This Book)"}
 **Literature result, not formalized in this book.** To situate the frozen theorems of this chapter within the broader foundations literature, three classical results and physical boundaries should be kept distinct:
 

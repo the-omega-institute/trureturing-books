@@ -189,6 +189,33 @@ $$
 **四段鼓包累加成 2√2 − 2。** 横轴是两方向的夹角。三对方向落在 $45^\circ$，青色的余弦弧比暗色的折线高 $0.207$；第四对落在 $135^\circ$，弧比折线低 $0.207$，这一项带着减号，也算 $+0.207$。四段品红合计 $2\sqrt{2} - 2 \approx 0.828$：弧上的四个点叠成 $2.828$，折线上的叠成 $2$。在 $0^\circ$、$90^\circ$、$180^\circ$ 弧与折线重合；这条折线只属于这个玩具模型。
 :::
 
+角度盘还可以回答一个比「峰值有多高」更贴近转动的问题。把 Alice 的两支箭头固定在 $0,\alpha$，让 Bob 保持张角 $\beta$，把整对箭头转到 $\theta,\theta+\beta$。在余弦关联上乘同一个可见度 $\eta$ 后，转过半圈，有多大一段还能越过经典线 $2$？这里每到一个角度就比较四种减号位置的 CHSH 绝对值。Bob 再转半圈时四项关联同时变号，最大绝对值照旧，所以半圈恰好是一个周期。
+
+::: {.theorem #thm-planar-chsh-violation-arcs title="平面余弦模型的 CHSH 违反弧与转角比例" lean="D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_eq_envelope D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_periodic D5/S3/QuantumBounds/PlanarCHSHViolationArcs.maxScore_peak D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_empty D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_eq_arcs D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationSet_normalized_volume D5/S3/QuantumBounds/PlanarCHSHViolationArcs.violationInterval_normalized_volume"}
+设 $\alpha,\beta\in[0,\pi]$，$\eta\in[0,1]$，四项关联为 $E_{ij}=\eta\cos(a_i-b_j)$，其中 $(a_0,a_1)=(0,\alpha)$，$(b_0,b_1)=(\theta,\theta+\beta)$。令 $M(\theta)$ 为四个「三加一减」组合的最大绝对值，并记
+
+$$
+r=\sqrt{1+\sin\alpha\,\sin\beta},\qquad
+\psi=\arccos\!\left(\frac{\cos((\alpha-\beta)/2)}{r}\right).
+$$
+
+$M$ 的最大值是 $2\eta r$。若 $\eta r\le 1$，没有转角使 $M>2$。若 $\eta r>1$，记 $\delta=\arccos(1/(\eta r))$。在以 $x=\theta-(\alpha-\beta)/2$ 表示的半圈 $[-\pi/2,\pi/2)$ 内，满足 $M>2$ 的 $x$ 恰好落在两个不相交的开区间
+
+$$
+(-\psi-\delta,-\psi+\delta)\;\cup\;(\psi-\delta,\psi+\delta).
+$$
+
+因此在该半圈均匀选取转角时，严格违反所占比例为 $4\delta/\pi$。从任意角度开始取半圈，比例都相同。
+:::
+
+::: {.proof #pf-planar-chsh-violation-arcs}
+记 $C=\cos((\alpha-\beta)/2)$、$T=\sin((\alpha+\beta)/2)$。展开四个余弦之和，再取绝对值中的最大者，得 $M=2\eta(C|\cos x|+T|\sin x|)$。其中 $C,T\ge 0$ 且 $C^2+T^2=r^2$，所以括号内是长为 $r$ 的向量 $(C,T)$ 在单位向量 $(\cos|x|,\sin|x|)$ 上的投影。对齐时达到峰值。超过 $2$ 要求这两个向量的夹角小于 $\delta$。因为 $\eta C,\eta T\le 1$，两个区间落在半圈内，各长 $2\delta$，并且互不相交。整个分数函数以 $\pi$ 为周期，所以严格违反集合在任何半圈内的长度相同。完整证明由 Lean 内核检查。
+:::
+
+例如两侧都张成直角时，两个峰在 $x=\pm\pi/4$。把可见度降到 $\sqrt{2/3}$ 后，弧的半宽是 $\pi/6$，合起来仍占半圈的三分之二。
+
+正交张角时的结果见 Wallman、Liang 与 Bartlett 的式 (13) 和 (58)。 [文献](https://doi.org/10.1103/PhysRevA.83.022110)
+
 ::: {.remark #rem-bell-chsh-literature title="一般经典局域隐变量上界、一般 Tsirelson 定理与无超光速通信边界（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 在将本章的形式化定理与量子基础物理文献对照时，应当严格区分以下三个层面的经典与量子结论：
 
