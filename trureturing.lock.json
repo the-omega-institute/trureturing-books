@@ -1221,6 +1221,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analysis/AffineOdeSeparation.separate": {
+      "module": "D5/S3/Analysis/AffineOdeSeparation",
+      "name": "D5.S3.Analysis.AffineOdeSeparation.separate",
+      "kind": "theorem",
+      "statement_id": "sha256:89c84fa2a8f43a220bce22b149fd392831a3f13fff777e51484b6dd6e62fd2c9",
+      "line": 36,
+      "signature": "theorem separate {𝕜 : Type} [RCLike 𝕜] {n r : ℕ} (a : ℝ) (parameter : Fin n → 𝕜) (hinj : Function.Injective parameter) (B p : ℝ → 𝕜) (hB : ∀ t ∈ Ioi a, B t ≠ 0) (hp : ∀ t ∈ Ioi a, p t ≠ 0) (coef : Fin (r + 1) → ℝ → 𝕜) (jet : Fin n → Fin (r + 1) → ℝ → 𝕜) (weightedDeriv : Fin n → ℝ → 𝕜) (hjet : ∀ i (j : Fin r) t, t ∈ Ioi a → HasDerivAt (jet i j.castSucc) (jet i j.succ t) t) (hweighted : ∀ i t, t ∈ Ioi a → HasDerivAt (fun t => B t * jet i 0 t) (weightedDeriv i t) t) (hode : ∀ i t, t ∈ Ioi a → (∑ j, coef j t * jet i j t) + parameter i * p t * weightedDeriv i t = 0) (hdecay : ∀ i, Tendsto (fun t =>",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision.cycloidal_remainingTime": {
       "module": "D5/S3/Analysis/ExponentialRadialCoordinates/RadialKeplerCollision",
       "name": "OmegaMath.ExponentialRadialCoordinates.RadialKeplerCollision.cycloidal_remainingTime",
