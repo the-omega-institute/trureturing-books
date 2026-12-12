@@ -1,6 +1,6 @@
 # Fixed-budget quintic acquisition radii and drift transitions {#sec-appm-quintic-acquisition}
 
-[The preceding exact minimax characterization](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-fixed-budget) reduces zero-time classification from one imaginary component to a compact optimization over four reciprocal roots. This page evaluates the small-budget acquisition radius: a second-order enclosure uniform in every positive drift cap, the cubic coefficient at fixed drift ratio, and the distinct threshold scales with next-order competition near their crossovers. The estimates complement one another; the original explicit remainders remain available for quantitative certificates.
+[The preceding exact minimax characterization](appendix-m-remote-noise-boundary.md#sec-appm-local-quadrature-fixed-budget) reduces zero-time classification from one imaginary component to a compact optimization over four reciprocal roots. This page evaluates the small-budget acquisition radius: a second-order enclosure uniform in every positive drift cap, the cubic coefficient at fixed drift ratio, the distinct threshold scales with next-order competition near their crossovers, and a direct determination of the unique exact first-layer switch and balanced-radius plateau. The estimates complement one another; the original explicit remainders remain available for quantitative certificates.
 
 Retain the original $y,C_0,\alpha>0$, $K=2+C_0y^2$, and $T=y^2/(8192K^2)$. Physical sources are real-rooted polynomials of exact degree five, with origin order one or two, simple remaining real roots, zero canonical Gaussian coefficient, strict drift $|a|<\alpha$, nonzero-root inverse-square sum at most $C_0$, and both raw and stripped initial readings bounded by $K$; the simple class also retains its Poisson tail cap $1/4$. No exponential is applied before heat. Put $c=C_0y^2$, $d=\alpha y$, and retain $I_u,S_{c,d},\beta(c,d),b_*$ from the preceding page. Zero coordinates and repeated roots enter only the compact extrema: contraction followed by a generic real perturbation sufficiently small for the supplied drift cap approximates them by actual quintics satisfying every strict budget.
 
@@ -345,7 +345,7 @@ $$
 \end{aligned}
 $$
 
-Here $|v_i|\le1$, $|p_3|\le1$, and the first two bracketed terms are positive semidefinite. If a maximizer had $s<1$, choose a nonzero zero-sum direction $e$. A sufficiently short chord $v\pm te$ remains inside the unit ball and preserves the drift sum exactly, so both endpoints are feasible. Strict convexity makes the midpoint value smaller than the average of the endpoint values, a contradiction. Thus every global proxy maximizer has $s=1$. This is a conclusion about $J_c$, not an assumption about the actual rational-reading maximizer; their only bridge remains the proved $32c^4$ error.
+Here $|v_i|\le1$, $|p_3|\le1$, and the first two bracketed terms are positive semidefinite. If a maximizer had $s<1$, choose a nonzero zero-sum direction $e$. A sufficiently short chord $v\pm te$ remains inside the unit ball and preserves the drift sum exactly, so both endpoints are feasible. Strict convexity makes the midpoint value smaller than the average of the endpoint values, a contradiction. Thus every global proxy maximizer has $s=1$. This step proves a statement about $J_c$ alone; the present asymptotic comparison uses the proved $32c^4$ error to reach the actual rational reading. Norm saturation for the actual maximizer is proved directly below.
 
 Consequently $q=0$, $r=p_4-1/4\le2c$, and $\|v-w\|_2\le2\sqrt{2c}$. As $c\to0$, every global proxy maximizer therefore lies in an arbitrarily small fixed neighbourhood of an equal-magnitude sign vertex. Reflection and permutation reduce all cases to $m=\sum w_i=0,1,2$, covering every sign pattern.
 
@@ -508,6 +508,157 @@ $$
 
 This proves the two radius formulas, with no additional unknown factor in the new fractional-order term.
 
-The refined asymptotic branches therefore tie at $\mu=-19/32$ and $\mu=3/32$. The corresponding asymptotic ties in the outer parameter are $\lambda=\sqrt3/4-(19/32)\sqrt c$ and $\lambda=3/16+(3/32)\sqrt c$. They compare only the orders computed here: they assert neither a unique exact finite-$c$ switch nor a classification of optimizing sources for the actual rational reading at a tie. An $O(c^4)$ value remainder cannot resolve the next $O(c)$ displacement in the outer parameter. At a fixed positive $\mu$-distance from a tie, the sign of the refined branch difference is determined for sufficiently small $c$; at the tie, the maximum formulas remain valid.
+The refined asymptotic branches therefore tie at $\mu=-19/32$ and $\mu=3/32$. The corresponding asymptotic ties in the outer parameter are $\lambda=\sqrt3/4-(19/32)\sqrt c$ and $\lambda=3/16+(3/32)\sqrt c$. These expansions alone compare only the computed orders: they locate neither a unique exact finite-$c$ switch nor the optimizing sources for the actual rational reading at a tie. An $O(c^4)$ value remainder cannot resolve the next $O(c)$ displacement in the outer parameter. At a fixed positive $\mu$-distance from a tie, the sign of the refined branch difference is determined for sufficiently small $c$; at the tie, the maximum formulas remain valid.
+
+### The unique exact first-layer switch and radius plateau {#sec-appm-quintic-exact-first-switch}
+
+For the first layer, a direct analysis of the actual reading resolves the uncertainty left by the asymptotic tie. The following complete written proof covers only this window and leaves the second exact switch undetermined. Fix
+
+$$
+\varepsilon=\sqrt c,\qquad \lambda_0=\frac{\sqrt3}{4},\qquad
+I_1=[\lambda_0/2,3\lambda_0/2],\qquad
+\kappa=1-\lambda\sqrt c,\quad\lambda\in I_1.
+$$
+
+For every sufficiently small $c>0$, there is a unique exact switch $\lambda_*(\varepsilon)$ in $I_1$. It is real analytic near zero and satisfies
+
+$$
+\begin{aligned}
+\lambda_*(\varepsilon)&=\frac{\sqrt3}{4}
+-\frac{19}{32}\varepsilon+O(\varepsilon^2),\\
+\kappa_*(c)&=1-\frac{\sqrt3}{4}\sqrt c
++\frac{19}{32}c+O(c^{3/2}).
+\end{aligned}
+$$
+
+Write $w_0=(1,1,-1,-1)/2$ and retain the first layer's exact vector $v_\delta=(A,A,A,-B)$, with $\delta=1-\kappa$. Let $E_1(c,\kappa)$ be its actual reading at the unique localized maximizing position constructed below, and put $E_0(c)=S_0=1+4c/(4+c)$. Then exactly
+
+$$
+S(c,\kappa)=\max\{E_0(c),E_1(c,\kappa)\}.
+$$
+
+For $\lambda<\lambda_*$, $E_1>E_0$, and all compact optimizing vectors are permutations and common sign reflections of $v_\delta$. For $\lambda>\lambda_*$, $E_0>E_1$, and all optimizers are permutations of $w_0$. At equality, exactly these two families optimize. Each optimizing vector has a unique maximizing position: zero for the balanced vector, and reversed by common reflection for the other family. No claim is needed that the losing branch's localized maximum is its fixed vector's global spatial maximum. The exact radius satisfies
+
+$$
+\begin{aligned}
+\beta(c,\kappa\sqrt c)&=\sqrt{\frac{4-3c}{4+5c}}
+&& (\lambda\ge\lambda_*),\\
+\beta(c,\kappa\sqrt c)&<\sqrt{\frac{4-3c}{4+5c}}
+&& (\lambda<\lambda_*).
+\end{aligned}
+$$
+
+The small-budget cutoff and remainder constants here are proved to exist but are not numerically evaluated. The earlier explicit $170c^{7/2}$ and $480c^4$ bounds remain available on their respective domains.
+
+**The actual objective also exhausts the norm budget.** The preceding complete-square bound already places every joint global source-position maximizer at $|x|<6c^{3/2}$. It is not a statement about every fixed vector's spatial extrema. Set $x=c^{3/2}\xi$ and write the actual rational objective as
+
+$$
+\begin{aligned}
+R(c,\xi,v)&=\frac1{1+c^3\xi^2}
++\sum_i\frac{cv_i^2}{1+cv_i^2-2c^2\xi v_i+c^4\xi^2v_i^2},\\
+I_{\sqrt c v}(x)&=R(c,\xi,v),\qquad
+\|v\|_2\le1,\quad |\xi|\le6.
+\end{aligned}
+$$
+
+All denominators equal one at $c=0$, so $R$ is analytic near this compact set. The physical source denominators are also directly positive. For one coordinate term put $a_0=-2c^2\xi$, $b_0=c+c^4\xi^2$. Then
+
+$$
+\frac{d^2}{dv_i^2}\frac{cv_i^2}{1+a_0v_i+b_0v_i^2}
+=\frac{2c(1-3b_0v_i^2-a_0b_0v_i^3)}
+{(1+a_0v_i+b_0v_i^2)^3}.
+$$
+
+For $0<c\le1/100$, $|a_0|\le1/500$, $0\le b_0\le11/1000$, the denominator base is at least $499/500$, and the numerator factor is at least $1-33/1000-11/500000>24/25$. Thus the diagonal Hessian in $v$ is positive definite, with uniform expansion $\nabla_v^2R=2c\,\mathrm{Id}+O(c^2)$. If a joint maximizer had $\|v\|_2<1$, keep its $\xi$ fixed and take a sufficiently short two-sided chord along a nonzero zero-sum direction. Both norm and drift constraints remain feasible, while strict convexity contradicts maximality. Hence every actual joint maximizer also has $\|v\|_2=1$.
+
+**Unique analytic elimination of the position.** The function $H=\partial_\xi R/(2c^3)$ has a removable analytic extension, with exact formula
+
+$$
+\begin{aligned}
+H(c,\xi,v)&=-\frac{\xi}{(1+c^3\xi^2)^2}
++\sum_i\frac{v_i^3(1-c^2\xi v_i)}
+{(1+cv_i^2-2c^2\xi v_i+c^4\xi^2v_i^2)^2},\\
+H(0,\xi,v)&=p_3(v)-\xi,\qquad \partial_\xi H(0,\xi,v)=-1.
+\end{aligned}
+$$
+
+Since $|p_3|\le1$ on the unit ball, compactness and uniform continuity give $H_\xi<-1/2$ and $H$ of opposite signs at $\xi=-6,6$, positive at the former and negative at the latter, for sufficiently small $|c|$. The intermediate value theorem and strict decrease give a unique root $\xi(c,v)$. The analytic implicit function theorem makes it analytic on a neighbourhood of $\{0\}$ times the unit ball; uniqueness joins the local solutions. It is permutation invariant, odd under common reflection, and satisfies $\xi(c,v)=p_3(v)+O(c)$ uniformly. Since $R_{\xi\xi}=2c^3H_\xi<0$, this root is the unique maximizing position in the localized interval. Every joint maximizer must use it.
+
+Define $E(c,v)=R(c,\xi(c,v),v)$. Analytic division and substitution give
+
+$$
+\begin{aligned}
+R&=1+cp_2-c^2p_4+c^3(p_6+2\xi p_3-\xi^2)+O(c^4),\\
+E&=1+cp_2-c^2p_4+c^3G(v)+O(c^4).
+\end{aligned}
+$$
+
+The remainders are uniform also for every fixed finite number of derivatives, because the denominators remain nonzero on a slightly larger compact neighbourhood. On the sphere compare a joint maximum with $E(c,w_0)=E_0$. Boundedness of $G$ gives $p_4-1/4=O(c)$. The identities and bound
+
+$$
+p_4-\frac14=\sum_i(v_i^2-1/4)^2,\qquad
+\|v-w\|_2\le2\sqrt{p_4-1/4},\quad
+w_i=\operatorname{sign}(v_i)/2
+$$
+
+therefore cover every actual maximizer by arbitrarily small common neighbourhoods of the equal-magnitude vertices. All coordinates are nonzero for sufficiently small $c$. Since $\kappa\to1$ uniformly over $\lambda\in I_1$, the all-equal-sign vertices are excluded, leaving only the balanced and $3{:}1$, $1{:}3$ patterns. Thus global chart coverage holds for the actual objective.
+
+**Exact local branches and a sufficient maximum condition.** In these sphere charts define the new actual reduced function
+
+$$
+\widetilde F_c(z)=\frac{E(c,v(z))-1-c}{c^2}
+=-p_4(v(z))+cG(v(z))+O(c^2).
+$$
+
+Its singularity at $c=0$ is removable, it is jointly analytic, and $\nabla_z^2\widetilde F_0(0)=-2\,\mathrm{Id}$. Choose common small convex chart balls and a small-budget range so that $\nabla^2\widetilde F_c\le-\mathrm{Id}$ throughout. At $w_0$, $H(c,0,w_0)=0$ exactly, because the positive and negative cubic terms have equal denominators. The $i$th entry of $R_v$ there is $2cv_i/(1+cv_i^2)^2$, parallel to $w_0$. Since $R_\xi=0$, the envelope identity gives $E_v=R_v$. The balanced chart's tangent gradient therefore vanishes exactly. Its drift constraint is inactive, so strict concavity gives the unique local maximizer $w_0$, with value $E_0$.
+
+In a positive-sum $3{:}1$ chart retain $w=(1,1,1,-1)/2$, $t=(1,1,1,1)-w$, and put $g(z)=\sum_i v_i(z)=\sqrt{1-\|z\|_2^2}+t\cdot z$. The preceding exact $v_\delta$ satisfies $g(z_\delta)=\kappa$. The fixed tangent subspace of the first-three-coordinate permutation group is still the line through $t$. Thus for the actual function too,
+
+$$
+\begin{aligned}
+\nabla\widetilde F_c(z_\delta)&=\tau(c,\delta)\nabla g(z_\delta),\\
+\tau(c,\delta)&=2\delta/3+O(\delta^2+c)>0.
+\end{aligned}
+$$
+
+This follows from $z_\delta=-(\delta/3)t+O(\delta^2)$, $\nabla\widetilde F_c(z)=-2z+O(\|z\|_2^2+c)$, and $\nabla g=t+O(\|z\|_2)$. The positive lower endpoint of $I_1$ makes multiplier positivity uniform. Since $\tau\to0$, the Lagrangian $\widetilde F_c-\tau g$ still has a uniformly negative Hessian throughout the common chart ball. Taylor's integral formula along segments therefore gives a fixed $\eta_1>0$ such that
+
+$$
+\widetilde F_c(z)\le\widetilde F_c(z_\delta)
++\tau(g(z)-\kappa)-\eta_1\|z-z_\delta\|_2^2.
+$$
+
+Every feasible point has $g(z)\le\kappa$; the other drift inequality is inactive in this chart. Hence $v_\delta$ is the unique constrained chart maximum of the actual reduced objective, without assuming the feasible set convex. Permutation and reflection handle the remaining charts. Actual global coverage and the strict bound below $E_0$ outside the localized position interval then prove the exact two-branch formula and the full classification of optimizing vectors and positions.
+
+**Exact monotonicity turns the asymptotic tie into a unique switch.** Differentiate along the $v_\delta$ branch with respect to $\kappa$. The identity $g(z_\kappa)=\kappa$ and the actual multiplier identity give the error-free envelope derivative
+
+$$
+\partial_\kappa E_1(c,\kappa)=c^2\tau(c,1-\kappa)>0.
+$$
+
+Thus for each sufficiently small $c>0$, $E_1-E_0$ is strictly decreasing in $\lambda$ throughout $I_1$. Set $c=\varepsilon^2$, $\delta=\varepsilon\lambda$, and use the preceding expansions of $p_4(v_\delta)$ and $G(v_\delta)$ to obtain
+
+$$
+\begin{aligned}
+Q(\varepsilon,\lambda)
+&=\frac{E_1(\varepsilon^2,1-\varepsilon\lambda)-E_0(\varepsilon^2)}
+{\varepsilon^6}\\
+&=\frac1{16}-\frac{\lambda^2}{3}
++\varepsilon\left(-\frac{\lambda^3}{9}-\frac{3\lambda}{8}\right)
++O(\varepsilon^2).
+\end{aligned}
+$$
+
+The numerator is jointly analytic, and all its coefficients below degree six in $\varepsilon$ vanish identically in $\lambda$. The quotient therefore has a jointly analytic extension at zero, with uniform remainder and derivative bounds on $I_1$. At the two endpoints $Q(0,\lambda)$ has opposite signs; its unique zero is $\lambda_0$, with $Q_\lambda(0,\lambda_0)=-\sqrt3/6\ne0$. The analytic implicit function theorem supplies a local analytic root. Endpoint signs and exact strict monotonicity make it the only root in the whole window. For positive $\varepsilon$ the exact identity is also $Q_\lambda=-\tau/\varepsilon<0$. Differentiating at zero gives
+
+$$
+\lambda_*'(0)=
+\frac{-\lambda_0^3/9-3\lambda_0/8}{2\lambda_0/3}
+=-\frac{19}{32}.
+$$
+
+This proves the switch expansion and exact branch selection. The formula $\beta=\sqrt{2/S-1}$ gives the balanced plateau. The radius is continuous at the switch but has an exact corner: its derivative in $\lambda$ on the unbalanced side is $\varepsilon c^2\tau/(S^2\beta)>0$, and on the balanced side it is zero. At the switch the former is $(\sqrt3/6)c^3+O(c^{7/2})$. The radius is not asserted analytic across the switch.
+
+The optimizing vectors have repeated coordinates and cannot themselves be physical quintics with simple remaining roots. First contract them to obtain norm and strict-drift slack, then take a smaller generic real perturbation making all four coordinates nonzero and distinct. The source $z\prod_i(1-\sqrt c\,v_i z/y)$ is then a physical exact quintic. Its tail remains at most $c<1/4$, its raw initial reading at most $1+2\sqrt c\le2+c=K$, and its stripped reading at most $1+c<K$. Density therefore transfers the compact maximum to the physical supremum without asserting physical attainment. The double-class infimum and its nonattainment are unchanged. This exact first-switch determination respects the critical-radius endpoint trichotomy and does not promote the second layer's asymptotic tie to an exact switch.
 
 Every saturated compact witness still returns, by contraction and a generic perturbation depending on the supplied positive drift cap, to physical exact quintics with simple nonzero roots. The original endpoint trichotomy remains: positive uniform noise margin for $b<\beta$, noiseless threshold classification but no positive uniform margin at $b=\beta$, and actual scalar collisions for $b>\beta$. The uniform transition formula asserts neither full complex equality nor positive-clock sharp radii, actual $\Xi$ simplicity, or general Hecke, Dedekind, or Artin GRH.
