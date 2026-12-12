@@ -159,7 +159,7 @@ The tail estimate at threshold $0$ gives square integrability of the kernel and 
 
 Put $b(v)=(1-iv)^{-1}$. Setting $u=0$ in the denominator gives the operator $T_0$ with kernel $\mathbf 1_{(0,r)}(u)\mathbf 1_J(v)b(v)$. The identity $\int_J |b(v)|^2\,dv=\int_J (1+v^2)^{-1}\,dv=\theta$ and the rank-one norm formula give $\|T_0\|_1=\sqrt{r\theta}$. Put $g(u)=iu\,\mathbf 1_{(0,r)}(u)$ and write $M_f$ for multiplication by $f$. For $D=T-T_0$, the scalar resolvent identity gives $D=M_g(T_0+D)M_b$.
 
-The moment $\int_0^r u^2\,du=r^3/3$ gives $\|M_g T_0\|_1=\sqrt{\theta r^3/3}$. With $\|M_g\|\le r$ and $\|M_b\|\le1$, the trace-norm ideal inequality gives $\|D\|_1\le\sqrt{\theta r^3/3}+r\|D\|_1$. Rearranging and applying the reverse triangle inequality gives the absolute bound. At $r=0$ the output interval is empty and $T=0$. For $r>0$ we have $\theta>0$, so dividing by $\sqrt{r\theta}$ gives the relative bound. The Lean kernel checked the proof of this lemma. [Lean source at this revision](https://github.com/the-omega-institute/trureturing/blob/6e7eb991f3d78f8e026a9fecca42c572bbf13482/D5/S3/Analytic/Fourier/CauchyCornerThin.lean#L138-L308)
+The moment $\int_0^r u^2\,du=r^3/3$ gives $\|M_g T_0\|_1=\sqrt{\theta r^3/3}$. With $\|M_g\|\le r$ and $\|M_b\|\le1$, the trace-norm ideal inequality gives $\|D\|_1\le\sqrt{\theta r^3/3}+r\|D\|_1$. Rearranging and applying the reverse triangle inequality gives the absolute bound. At $r=0$ the output interval is empty and $T=0$. For $r>0$ we have $\theta>0$, so dividing by $\sqrt{r\theta}$ gives the relative bound. The full proof is checked by the Lean kernel.
 
 :::
 

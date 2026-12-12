@@ -159,7 +159,7 @@ $$
 
 令 $b(v)=(1-iv)^{-1}$。在分母中令 $u=0$，得到算子 $T_0$，其核为 $\mathbf 1_{(0,r)}(u)\mathbf 1_J(v)b(v)$。由 $\int_J |b(v)|^2\,dv=\int_J (1+v^2)^{-1}\,dv=\theta$ 和秩一范数公式，$\|T_0\|_1=\sqrt{r\theta}$。令 $g(u)=iu\,\mathbf 1_{(0,r)}(u)$，用 $M_f$ 表示乘以 $f$ 的算子。对 $D=T-T_0$，标量预解式恒等式给出 $D=M_g(T_0+D)M_b$。
 
-由 $\int_0^r u^2\,du=r^3/3$，有 $\|M_g T_0\|_1=\sqrt{\theta r^3/3}$。结合 $\|M_g\|\le r$、$\|M_b\|\le1$，迹范数的理想不等式给出 $\|D\|_1\le\sqrt{\theta r^3/3}+r\|D\|_1$。移项后应用反三角不等式，即得绝对误差界。$r=0$ 时输出区间为空，$T=0$。$r>0$ 时 $\theta>0$，除以 $\sqrt{r\theta}$ 即得相对误差界。本引理的证明由 Lean 内核检查。 [此版本的 Lean 源码](https://github.com/the-omega-institute/trureturing/blob/6e7eb991f3d78f8e026a9fecca42c572bbf13482/D5/S3/Analytic/Fourier/CauchyCornerThin.lean#L138-L308)
+由 $\int_0^r u^2\,du=r^3/3$，有 $\|M_g T_0\|_1=\sqrt{\theta r^3/3}$。结合 $\|M_g\|\le r$、$\|M_b\|\le1$，迹范数的理想不等式给出 $\|D\|_1\le\sqrt{\theta r^3/3}+r\|D\|_1$。移项后应用反三角不等式，即得绝对误差界。$r=0$ 时输出区间为空，$T=0$。$r>0$ 时 $\theta>0$，除以 $\sqrt{r\theta}$ 即得相对误差界。完整证明由 Lean 内核检查。
 
 :::
 
