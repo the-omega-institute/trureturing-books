@@ -132,7 +132,7 @@ $$
 
 :::
 
-还可以把交错乘积中两个 Cauchy 因子的参数 $a$ 与 $-a$ 一起延拓。取 $a=i(N-\delta)$，其中 $0\le\delta\le N$，并写成 $v=N+w$，两个分母分别变成 $u+w+\delta$ 和 $2N+x+w-\delta$。下面的分解给出了这些核的有限子式怎样随坐标次序变号。
+在虚平移下，交错乘积的两个延拓 Cauchy 因子给出一个实核。设 $N>0$，取 $a=i(N-\delta)$，其中 $0\le\delta\le N$，并写成 $v=N+w$。两个分母分别为 $u+w+\delta$ 和 $2N+x+w-\delta$。下面的分解给出这个核的有限子式怎样随坐标次序变号。
 
 ::: {.lemma #lem-ou-cauchy-tail-ordered-minors lean="D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization" title="Cauchy 尾子式的符号分解"}
 

@@ -132,7 +132,7 @@ Alternate the outputs between two levels approaching $0$ and $m$. Put inputs app
 
 :::
 
-The parameters $a$ and $-a$ in the two Cauchy factors of the alternating product also admit a joint continuation. Take $a=i(N-\delta)$ with $0\le\delta\le N$ and write $v=N+w$. The two denominators become $u+w+\delta$ and $2N+x+w-\delta$. The factorization below determines how the signs of the finite kernel minors depend on the coordinate orders.
+At an imaginary shift, the two continued Cauchy factors of the alternating product give a real kernel. Let $N>0$, take $a=i(N-\delta)$ with $0\le\delta\le N$, and write $v=N+w$. The two denominators are $u+w+\delta$ and $2N+x+w-\delta$. The factorization below determines how the signs of the finite kernel minors depend on the coordinate orders.
 
 ::: {.lemma #lem-ou-cauchy-tail-ordered-minors lean="D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization" title="Sign factorization of the Cauchy tail minors"}
 
