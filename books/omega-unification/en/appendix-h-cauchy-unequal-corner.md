@@ -71,6 +71,42 @@ For $m>0$, set $h=\sqrt{m(m+N)}$, $k=h-m$, and $b=(h+m)/(h-m)$. The substitution
 
 :::
 
+The squared Hilbert–Schmidt norm of the same tail gives an exact comparison across signed shifts.
+
+::: {.lemma #lem-ou-cauchy-tail-first-squared-moment lean="D5/S3/Analytic/Fourier/CauchyCornerTailMoment.cauchy_corner_tail_first_squared_moment" title="First squared spectral moment of the Cauchy tail"}
+
+Let $m\ge0$, $N>0$, and $a\in\mathbb R$. On complex Lebesgue $L^2(\mathbb R)$ let $D_a$ have kernel $1/(a-i(u+v))$ on $(0,m)\times(N,\infty)$, extended by zero. The kernel is square integrable for every $a$. Its Gram operator $D_a^*D_a$ is trace class. For $E(a)=\operatorname{Re}\operatorname{tr}(D_a^*D_a)$,
+$$
+E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2},
+\qquad E(0)=\log(1+m/N).
+$$
+For all $a,c\in\mathbb R$,
+$$
+E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{and}\ |a|<|c|,
+\qquad
+E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{or}\ |a|=|c|.
+$$
+The quadratic remainder satisfies the following bound for every signed shift.
+$$
+0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr]
+\le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-first-squared-moment}
+
+The trace of the Gram operator equals the integral of the squared modulus of the kernel. The integrand depends on the shift through $a^2$. For $|a|<|c|$ the integrand at $a$ is strictly larger on the rectangle, which has positive measure when $m>0$. When $m=0$ the integral is zero at every shift.
+
+Write $h=u+v$. The scalar identity
+$$
+\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4}
++\frac{a^4}{h^4(h^2+a^2)}
+$$
+bounds the last term between $0$ and $|a|^4/h^6$. Integrating $h^{-2}$, $h^{-4}$ and $h^{-6}$ first in $v$ and then in $u$ gives the logarithm and the two endpoint differences. The full proof is checked by the Lean kernel.
+
+:::
+
 The tail estimate controls the error from the part of the longer side beyond the square. On the square itself, use the shifted Carleman operator for comparison. For real $a>0$ and $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
 
 $$
