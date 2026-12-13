@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d507b27c2951b0374f538a9cf6472dd51cebf745",
-  "pinned_at": "2026-12-13T00:51:41Z",
+  "commit": "d4318c0d7518b061d14f8e935758e7b3cb27ad8b",
+  "pinned_at": "2026-12-13T01:23:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2657,6 +2657,19 @@
       "statement_id": "sha256:6b268238a5da44694e7abd6961b4c9521c774f47723d380f03071cdc862903b4",
       "line": 89,
       "signature": "theorem finite_scale_radial_comparison : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapInfimum.finite_scale_weak_gap_infimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapInfimum",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleWeakGapInfimum.finite_scale_weak_gap_infimum",
+      "kind": "theorem",
+      "statement_id": "sha256:ffc71aa4ac4a7c0eb722467c424e4223bb839a6d9e4db47cfa28b70dada4e93c",
+      "line": 388,
+      "signature": "theorem finite_scale_weak_gap_infimum : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34074,8 +34087,8 @@
       "module": "D5/S3/Quantum/Analysis/TraceClass/Dilation",
       "name": "D5.S3.Quantum.Analysis.TraceClass.Dilation.traceClass_dilation",
       "kind": "theorem",
-      "statement_id": "sha256:57a83be7c266964d056c2fda45ee194e802ee2d042a58bac726f8b899df99e4e",
-      "line": 63,
+      "statement_id": "sha256:bd34f62af86adf150be20fcfefa089f0974e835420d3c9f6e42da5197ff42d54",
+      "line": 80,
       "signature": "theorem traceClass_dilation {Y : H →L[ℂ] H} (hY : IsTraceClass Y) : ∃ hD : IsTraceClass (dilation Y), traceNorm (dilation Y) hD = 2 * traceNorm Y hY",
       "axioms": [
         "Classical.choice",
