@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "b030a7560e2c684b8a7e6c816fdb8221dede3fc9",
-  "pinned_at": "2026-12-13T22:56:13Z",
+  "pinned_at": "2026-12-13T23:25:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2993,6 +2993,19 @@
       "statement_id": "sha256:b43afe8194d32a9b60ea0b8652ac14e70f85f55906062b4dfa4a8e5cd70fe023",
       "line": 349,
       "signature": "theorem moving_cap_contact_deficit : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDisplacement.moving_cap_contact_displacement": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactDisplacement.moving_cap_contact_displacement",
+      "kind": "theorem",
+      "statement_id": "sha256:5abbf1f2514adaa1a06107b0bd45183e34260f285ec44b01adbdae85384dedc5",
+      "line": 168,
+      "signature": "theorem moving_cap_contact_displacement : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",

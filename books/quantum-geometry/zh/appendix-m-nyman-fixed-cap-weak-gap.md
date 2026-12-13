@@ -308,6 +308,33 @@ $$
 
 当 $W\ge W_*(t)$ 时，$Q=Q_{\mathrm{stat}}$。阈值等号同时属于上深度接触情形。损失比较始终在同一移动上限和同一权重下进行。
 
+### 最优深度对的位移
+
+沿用最小值损失估计的移动上限参数。记 $s(t,W)$ 为同一上限下约化剖面的局部驻点，$z_*(t,W)$ 为一个全局 Hessian 极小解的缩放深度对。令
+$$
+b=\frac{(-D,5A)}{5A+D},\qquad d_*=(W_*(t)-W)_+ .
+$$
+两个坐标分别是缩放半间隙 $r$ 和缩放均值亏量 $q$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-displacement title="最优深度对的统一位移估计" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDisplacement.moving_cap_contact_displacement"}
+阈值 $W_*$ 在零尺度处为 $C^2$。正尺度 $t$ 在接触附近时，所有全局极小解都取得同一深度对，且上深度等于一当且仅当 $W\le W_*(t)$。
+
+对每个 $\epsilon>0$，在 $(0,k)$ 的充分小邻域内，正尺度 $t$ 的每个全局极小解都满足
+$$
+\|z_*-s-d_*b\|_\infty\le \epsilon d_* .
+$$
+若 $t\downarrow0$ 时 $(W(t)-k)/t\to\lambda$，则
+$$
+\frac{z_*(t,W(t))-s(t,W(t))}{t}\longrightarrow (W_*'(0)-\lambda)_+ b .
+$$
+:::
+
+::: proof
+记 $d=(r_s-q_s)_+$、$P=s+db$，令二次型 $R(u,v)=5Au^2+Dv^2$。展开二次型并利用可行性 $r\le q$，得到 $R(z-s)\ge R(P-s)+R(z-P)$。最优深度与可行投影处都适用相对 Taylor 估计，再利用极小性，得到 $R(z_*-P)\le 2\delta R(P-s)/(1-\delta)$，其中比较误差 $\delta>0$ 可任取充分小。由 $R(P-s)=Cd^2$ 及二次型对最大范数平方的控制，投影误差任意小于 $d$ 的给定正倍数。横向估计允许以任意小的相对误差将 $d$ 换成 $d_*$。沿给定路径有 $d_*/t\to (W_*'(0)-\lambda)_+$，归一化误差趋于零。
+:::
+
+阈值处及以上的缩放深度对等于同一上限下的驻点。阈值以下的主导修正使缩放半间隙减小、缩放均值亏量增大。估计适用于所述径向根模型和权重。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
