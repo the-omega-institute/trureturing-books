@@ -334,6 +334,8 @@ $$
 
 Bochner 版 Fubini 定理给出几乎处处定义的可测积分场，三角不等式给出收缩性。将同一估计用于两个代表元的差，所得 $L^1$ 元素相同。典范场 $R_b,C_b,S_b$ 一致有界，因而对每个 $\theta$ 的积分均存在。共轭和积分保持正性，且由 Haar 测度和迹的不变性，相位积分后的迹也保持不变。
 
+对任意正格宽和任意调制频率概率测度，Lean 验证了典范带符号场[在乘积测度下 Bochner 可积](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.modulatedPhaseSample_integrable)、[样本迹范数在相位和频率上积分等于原曲线值](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.phaseAverage_integral_norm)，以及[平均场的相位平均迹范数上界](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.phaseAverage_norm_le_profile)。
+
 对 $b_2>b_1>0$ 及 $r>0$，在频率轴上计算卷积。
 
 $$

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e78b104dce40ae39a67743fae088193fd9656802",
-  "pinned_at": "2026-12-13T13:19:57Z",
+  "commit": "699249c596d568fad70c6f33d2604a2c15207f6b",
+  "pinned_at": "2026-12-13T14:17:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28794,6 +28794,45 @@
       "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
       "line": 446,
       "signature": "theorem profile_tendsto_two : Tendsto profile (𝓝[>] (0 : ℝ)) (𝓝 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.modulatedPhaseSample_integrable": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.modulatedPhaseSample_integrable",
+      "kind": "theorem",
+      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
+      "line": 259,
+      "signature": "theorem modulatedPhaseSample_integrable {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : Integrable (modulatedPhaseSample b) (μ.prod ν)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.phaseAverage_integral_norm": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverage_integral_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
+      "line": 270,
+      "signature": "theorem phaseAverage_integral_norm {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ∫ t, ‖modulatedPhaseSample b (t, θ)‖ ∂μ ∂ν) = μ.real univ * profile b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.phaseAverage_norm_le_profile": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverage_norm_le_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
+      "line": 284,
+      "signature": "theorem phaseAverage_norm_le_profile {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ‖∫ t, modulatedPhaseSample b (t, θ) ∂μ‖ ∂ν) ≤ μ.real univ * profile b",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
