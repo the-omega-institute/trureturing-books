@@ -337,4 +337,28 @@ $$
 A fixed scalar trial bounds $t^2P(W)$ by a constant times $(|c-\rho|+t)^2$. Below that energy, nonnegativity of the weighted gap contribution brings the anchor excess into the local estimate. The estimate bounds the squared half-gap and the squared displacement of the mean from $z$, so the lower-depth deficit is at most a constant times $|c-\rho|+t$. The radial term for any feasible mean dominates the scalar radial term at the same half-gap. Taking the infimum yields the lower comparison. The feasible optimal-profile trial supplies the upper comparison. The full proof is checked by the Lean kernel.
 :::
 
-The estimate allows every real offset $W$ and both pure weight splits. It controls the infimum value. Quantitative bounds on the location of near-minimizing samples require an estimate of how excess energy controls distance to the optimal half-gap and feasible mean.
+The estimate allows every real offset $W$ and both pure weight splits. It controls the infimum value.
+
+## Finite-Scale Localization of Near-Minimizing Samples
+
+::: {.theorem #thm-app-m-nyman-finite-scale-localization title="Uniform finite-scale localization of near-minimizing samples" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapLocalization.finite_scale_weak_gap_localization"}
+Use the same cap, weights and domain as in [@thm-app-m-nyman-finite-scale-infimum]. Let $y_*=y(W)>0$ be the optimizer of the centered profile, with minimum $P(W)>0$. For an admissible sample with Hessian value $H$, put
+$$
+g=(v-u)/2,qquad m=(u+v)/2,qquad m_*=1-t\max(W,y_*),
+\qquad \Delta=|c-\rho|+t+\frac{H-Q(c,t,s)}{t^2P(W)}.
+$$
+There exist $C\ge0$ and $\eta>0$ such that for $\Delta<\eta$,
+$$
+\left|\frac{g}{t y_*}-1\right|+\frac{|m-m_*|}{t y_*}\le C\sqrt{\Delta},
+\qquad \frac{(d_1+d_2)^2}{t^2P(W)}\le C\Delta .
+$$
+The constants are uniform across all offsets and weight splits. The Lean statement also supplies the infimum estimate cited above.
+:::
+
+::: proof
+At low energy the local Hessian comparison retains three nonnegative terms. They are the scalar profile excess at $g/t$, the radial loss from projecting $\rho/c$ onto $m\le 1-g$, and the squared mean-direction component. The finite-scale bound on $Q$ bounds their sum by a constant times $\Delta t^2P(W)$. The relative stability of the scalar profile then bounds the half-gap ratio.
+
+Write $m_g=\min(\rho/c,1-g)$ and set $x=|m-m_g|/(t y_*)$ and $k=(-W)_+/y_*$. The radial loss controls $x^2+2kx$ on the scale $t^2y_*^2$. The optimizer equation bounds $P(W)/y_*^2$ by a constant times $1+k$. Consequently $x^2+2kx\le C_1\Delta(1+k)$. For $k\le1$ use the quadratic term. For $k\ge1$ the linear term gives $x\le C_1\Delta$, which also gives an $O(\sqrt{\Delta})$ bound for small $\Delta$. Finally, $|m_g-m_*|\le|g-t y_*|$ by the Lipschitz property of the maximum. The full proof is checked by the Lean kernel.
+:::
+
+The estimate applies to actual samples arbitrarily close to the infimum, including at the cap switch and for both pure weights. Optimality of the two finite-scale exponents for the actual Hessian remains open.

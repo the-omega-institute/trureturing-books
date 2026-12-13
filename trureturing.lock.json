@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8e62f57e9b701cb7f412e5dbda1405bc62fd836e",
-  "pinned_at": "2026-12-13T02:11:13Z",
+  "commit": "a17703cfc002503ef81bdeacd5b4d6e4ce41e676",
+  "pinned_at": "2026-12-13T02:48:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2680,9 +2680,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapInfimum",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleWeakGapInfimum.finite_scale_weak_gap_infimum",
       "kind": "theorem",
-      "statement_id": "sha256:ffc71aa4ac4a7c0eb722467c424e4223bb839a6d9e4db47cfa28b70dada4e93c",
-      "line": 388,
-      "signature": "theorem finite_scale_weak_gap_infimum : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
+      "statement_id": "sha256:540ae80d77212ddfc2ef78111275a5899de887be42c5a73fe985f563e7b37215",
+      "line": 22,
+      "signature": "theorem finite_scale_weak_gap_infimum : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapLocalization.finite_scale_weak_gap_localization": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleWeakGapLocalization.finite_scale_weak_gap_localization",
+      "kind": "theorem",
+      "statement_id": "sha256:c5006bcb51d720ea9121caa52526a721a7dba2198e8b67594db12f7f2e054d1a",
+      "line": 639,
+      "signature": "theorem finite_scale_weak_gap_localization : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
