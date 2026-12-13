@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f113335e0d0196d9d37c9de178470ee886e10dba",
-  "pinned_at": "2026-12-12T23:05:04Z",
+  "commit": "dcc983840f72ab7430f314e0c0e344eda38b7ae4",
+  "pinned_at": "2026-12-12T23:59:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1508,6 +1508,19 @@
       "statement_id": "sha256:076c08be185bd5543cf0c831baf42658346119e5f26b54373bebd840e4c410dc",
       "line": 419,
       "signature": "theorem cauchy_corner_far_tail_correction (a m N : ℝ) (ha : 0 < a) (hm : 0 < m) (hN : 0 < N) (hτ : Real.sqrt (a ^ 2 + m ^ 2) / N ≤ 1 / 2) : ∃ (hK : MemLp (tailKernel a m (Ioi N)) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel a m (Ioi N)) hK)), |traceNorm (integralKernelOp vol (tailKernel a m (Ioi N)) hK) hT / Real.sqrt (m / N) - (1 - m / (6 * N))| ≤ (4 / 3) * (a ^ 2 + m ^ 2) / N ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerTailSecondCorrection.cauchy_corner_far_tail_second_correction": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTailSecondCorrection",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTailSecondCorrection.cauchy_corner_far_tail_second_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:d492fe8d5e699ecbd2790de683f15597bebe2925f7bcf2578f7345f930aec822",
+      "line": 888,
+      "signature": "theorem cauchy_corner_far_tail_second_correction (a m N : ℝ) (ha : 0 < a) (hm : 0 < m) (hN : 0 < N) (hδ : Real.sqrt (a ^ 2 + m ^ 2) / N ≤ 1 / 8) : ∃ (hK : MemLp (tailKernel a m (Ioi N)) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel a m (Ioi N)) hK)), |traceNorm (integralKernelOp vol (tailKernel a m (Ioi N)) hK) hT / Real.sqrt (m / N) - (1 - m / (6 * N) + (3 * m ^ 2 / 40 - a ^ 2 / 6) / N ^ 2)| ≤ 5 * (Real.sqrt (a ^ 2 + m ^ 2) / N) ^ 3",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
