@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "817004f96d2e22b5a3d5a4e79d7fc29ce3b083ea",
-  "pinned_at": "2026-12-13T01:37:53Z",
+  "commit": "a17703cfc002503ef81bdeacd5b4d6e4ce41e676",
+  "pinned_at": "2026-12-13T02:27:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2680,9 +2680,17 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapInfimum",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleWeakGapInfimum.finite_scale_weak_gap_infimum",
       "kind": "theorem",
-      "statement_id": "sha256:ffc71aa4ac4a7c0eb722467c424e4223bb839a6d9e4db47cfa28b70dada4e93c",
-      "line": 388,
-      "signature": "theorem finite_scale_weak_gap_infimum : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
+      "statement_id": "sha256:540ae80d77212ddfc2ef78111275a5899de887be42c5a73fe985f563e7b37215",
+      "line": 22,
+      "signature": "theorem finite_scale_weak_gap_infimum : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapLocalization.finite_scale_weak_gap_localization": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapLocalization",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleWeakGapLocalization.finite_scale_weak_gap_localization",
+      "kind": "theorem",
+      "statement_id": "sha256:c5006bcb51d720ea9121caa52526a721a7dba2198e8b67594db12f7f2e054d1a",
+      "line": 639,
+      "signature": "theorem finite_scale_weak_gap_localization : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35374,7 +35382,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.octahedron_score_second_moment",
       "kind": "theorem",
-      "statement_id": "sha256:2a194f3de4aa168fba38fbe1960c5166e047b2b428f49b207edc6b6f5a5ea7d5",
+      "statement_id": "sha256:cfc8bba9e831d37c1f05a2d8ae50fc8c4e5672a09c1cbb4dae0f21462ffacd8a",
       "line": 333,
       "signature": "theorem octahedron_score_second_moment : (∫ p in octahedron, scoreSq p.1 p.2.1 p.2.2 ∂volume) / volume.real octahedron = 13 / 45",
       "axioms": [
@@ -35387,7 +35395,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.tetrahedron_score_second_moment",
       "kind": "theorem",
-      "statement_id": "sha256:2a194f3de4aa168fba38fbe1960c5166e047b2b428f49b207edc6b6f5a5ea7d5",
+      "statement_id": "sha256:cfc8bba9e831d37c1f05a2d8ae50fc8c4e5672a09c1cbb4dae0f21462ffacd8a",
       "line": 555,
       "signature": "theorem tetrahedron_score_second_moment : (∫ p in tetrahedron, scoreSq p.1 p.2.1 p.2.2 ∂volume) / volume.real tetrahedron = 47 / 90",
       "axioms": [

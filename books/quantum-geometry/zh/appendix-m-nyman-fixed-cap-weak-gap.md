@@ -337,4 +337,28 @@ $$
 固定一个标量试探，可将 $t^2P(W)$ 控制在 $(|c-\rho|+t)^2$ 的常数倍以内。低于这一能量的样本，其加权隙项非负，因而锚项超额落入局部估计的适用范围。局部估计控制半隙平方和平均深度相对 $z$ 的位移平方，从而将较低深度的亏量控制在 $|c-\rho|+t$ 的常数倍以内。任一可行平均深度的径向项都不小于同一半隙下的标量径向项。取下确界得到下界，可行的最优剖面试探给出上界。完整证明由 Lean 内核检查。
 :::
 
-该估计覆盖任意实数偏移 $W$ 及两种纯权重。它控制下确界的数值。要定量定位近极小样本，还需用能量超额控制样本与最优半隙和可行平均深度的距离。
+该估计覆盖任意实数偏移 $W$ 及两种纯权重。它控制下确界的数值。
+
+## 近极小样本的有限尺度定位
+
+::: {.theorem #thm-app-m-nyman-finite-scale-localization title="近极小样本的一致有限尺度定位" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapLocalization.finite_scale_weak_gap_localization"}
+沿用 [@thm-app-m-nyman-finite-scale-infimum] 中的上限、权重和可行域。记 $y_*=y(W)>0$ 为中心化剖面的最优半隙比，最小值为 $P(W)>0$。对 Hessian 值为 $H$ 的任一可行样本，令
+$$
+g=(v-u)/2,\qquad m=(u+v)/2,\qquad m_*=1-t\max(W,y_*),
+\qquad \Delta=|c-\rho|+t+\frac{H-Q(c,t,s)}{t^2P(W)} .
+$$
+存在 $C\ge0$ 和 $\eta>0$，使得当 $\Delta<\eta$ 时，
+$$
+\left|\frac{g}{t y_*}-1\right|+\frac{|m-m_*|}{t y_*}\le C\sqrt{\Delta},
+\qquad \frac{(d_1+d_2)^2}{t^2P(W)}\le C\Delta .
+$$
+常数对所有偏移和权重拆分一致。Lean 陈述同时给出上文的下确界估计。
+:::
+
+::: proof
+低能量下的局部 Hessian 比较保留三个非负项，分别是 $g/t$ 处的标量剖面超额、把 $\rho/c$ 投影到 $m\le 1-g$ 后的径向损失，以及平均方向分量的平方。$Q$ 的有限尺度估计将三项之和控制在 $\Delta t^2P(W)$ 的常数倍以内。由标量剖面的相对稳定性即可控制半隙比。
+
+令 $m_g=\min(\rho/c,1-g)$、$x=|m-m_g|/(t y_*)$ 和 $k=(-W)_+/y_*$。径向损失在 $t^2y_*^2$ 尺度下控制 $x^2+2kx$。最优点方程将 $P(W)/y_*^2$ 控制在 $1+k$ 的常数倍以内，得到 $x^2+2kx\le C_1\Delta(1+k)$。当 $k\le1$ 时用二次项。当 $k\ge1$ 时，线性项给出 $x\le C_1\Delta$，因而在小 $\Delta$ 下也有 $O(\sqrt{\Delta})$ 界。最后，最大值函数的 Lipschitz 性质给出 $|m_g-m_*|\le |g-t y_*|$。完整证明由 Lean 内核检查。
+:::
+
+该估计适用于任意接近下确界的实际样本，包含上限约束切换点和两种纯权重。实际 Hessian 的两个有限尺度指数是否最优仍是开放问题。
