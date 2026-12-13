@@ -68,3 +68,60 @@ $$
 $$
 
 The quadratic factor $\zeta_K$ is covered by the written Dirichlet factorization in I.2; the new factor $L_K(s,\psi)$ is exactly the unreduced dihedral frontier. Controlling its zeros remains `OPEN`. This reduction also resolves neither zeta-zero simplicity nor an independent complete human-readable RH proof.
+## A single quadratic Hecke detector inside an A5 extension
+
+A cyclic cutout can also lie over an intermediate field of a nonabelian extension. Let $M/k$ be a finite Galois extension of number fields with group $A_5$, and choose a Klein four subgroup $V$ and one of its nontrivial quadratic characters $\psi$. Put $F=M^V$ and $E=M^{\ker\psi}$. Then $[F:k]=15$, $[E:k]=30$, and $E/F$ is quadratic. Class field theory identifies $\psi$ with a finite-order Hecke character over $F$. Write
+
+$$
+H(s)=L_F(s,\psi),\qquad R(s)=\frac{\zeta_M(s)}{\zeta_k(s)}.
+$$
+
+The quotient is initially an identity of meromorphic functions; at base-field zeros it requires continuation, rather than pointwise division. We will show that $R$ is holomorphic in the open critical strip and has exactly the same zero set as $H$. This is a manual derivation (`ARGUED`) using the class-field and induction theory cited above. It does not assume holomorphy of irreducible Artin functions.
+
+Order the irreducible $A_5$ characters as $(1,\chi_3,\chi'_3,\chi_4,\chi_5)$. Their degrees are $(1,3,3,4,5)$, and their values on involutions are $(1,-1,-1,0,1)$. Since $\psi$ sums to $-1$ on the three nonidentity elements of $V$, Frobenius reciprocity gives
+
+$$
+\left\langle\chi\vert_V,\psi\right\rangle
+=\frac{\chi(1)-\chi(2A)}4,
+\qquad \eta=\operatorname{Ind}_V^{A_5}\psi=(0,1,1,1,1).
+$$
+
+Thus all three nontrivial choices of $\psi$ have the same induced character and hence the same full $H$. The other required induction rows follow entry by entry from $|J|^{-1}\sum_{g\in J}\chi(g)\overline{\theta(g)}$:
+
+| Symbol | Character induced from a subgroup | Irreducible multiplicities |
+| :--- | :--- | :--- |
+| $P$ | $\operatorname{Ind}_{A_4}^{A_5}1$ | $(1,0,0,1,0)$ |
+| $Q$ | $\operatorname{Ind}_{S_3}^{A_5}\mathrm{sgn}$ | $(0,1,1,1,0)$ |
+| $T$ | $\operatorname{Ind}_{A_4}^{A_5}\omega$ | $(0,0,0,0,1)$ |
+| $D$ | $\operatorname{Ind}_{D_5}^{A_5}\mathrm{sgn}$ | $(0,1,1,0,0)$ |
+| $U$ | $\operatorname{Ind}_{C_5}^{A_5}\lambda$ | $(0,1,0,1,1)$ |
+| $W$ | $\operatorname{Ind}_{C_5}^{A_5}\lambda^2$ | $(0,0,1,1,1)$ |
+
+Here $D_5$ has order ten, and $\omega$ is a nontrivial cubic character of $A_4/V$. Choose a faithful character $\lambda$ of $C_5$ and label the two three-dimensional characters so that $U$ has the displayed row. The same letters denote the full $L$-functions of these induced characters. The function $P$ is the Dedekind $\zeta$ function of a quintic intermediate field; the other five are entire Hecke functions from nontrivial linear characters. All are therefore holomorphic in the open critical strip and are not identically zero, by their right-half-plane Euler products.
+
+These identities retain every ramified finite prime. The local factor is $\det(1-X\operatorname{Fr}_v\mid W_0^{I_v})^{-1}$, where $X=(Nv)^{-s}$ and $W_0$ is the representation. After taking inertia invariants, split the induced representation into blocks indexed by primes upstairs. Each Frobenius cycle of residue degree $f$ contributes $\det(1-X^f A_v)$, where $A_v$ is the local Frobenius action on that block. This is precisely the upstairs factor, including when its invariant space is zero. The full Euler products thus agree for $\operatorname{Re}s>1$, and meromorphic continuation gives the global identities. Deleting ramified factors would not establish them.
+
+The regular character is $(1,3,3,4,5)$. Adding the displayed vectors first gives $\eta=Q+T$, then the analytic identities
+
+$$
+\begin{aligned}
+H&=QT, & R&=H^2UWT,\\
+H^5&=RDQ, & \zeta_M&=PQ^3T^5.
+\end{aligned}
+$$
+
+The second identity makes $R$ holomorphic in the strip; the second and third together show that $R$ and $H$ have the same zero set. More precisely, at any strip point $\rho$, put $a=\operatorname{ord}_\rho\zeta_k$, $h=\operatorname{ord}_\rho H$, and $r=\operatorname{ord}_\rho R$. These are finite nonnegative integers, and
+
+$$
+\max(2h,3h-a)\le r\le5h.
+$$
+
+The identities $R=H^2UWT$ and $H^5=RDQ$ give $2h\le r\le5h$. If $p,q,t$ are the nonnegative orders of $P,Q,T$ at $\rho$, then $h=q+t$ and $a+r=p+3q+5t$, so $a+r-3h=p+2t\ge0$. Finally, $\zeta_M=\zeta_kR$ is a product of holomorphic functions. In the zero-location notation above,
+
+$$
+\operatorname{ZL}(\zeta_M)
+\Longleftrightarrow
+\operatorname{ZL}(\zeta_k)\ \text{and}\ \operatorname{ZL}(H).
+$$
+
+When $k=\mathbb Q$, the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the base-field condition. The remaining input concerns the zeros of this quadratic Hecke function over the degree-fifteen field $F$. The extension $F/\mathbb Q$ is nonnormal with normal closure $M$, so cyclicity of $E/F$ does not turn $H$ into a Dirichlet function over the rationals. The reduction isolates a single detector; it does not prove its GRH. For a general base field the $\zeta_k$ condition remains a separate input. The argument also proves neither Artin holomorphy nor zero simplicity nor an independent complete human-readable RH proof.
