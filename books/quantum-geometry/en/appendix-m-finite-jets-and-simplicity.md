@@ -600,9 +600,128 @@ $$
 \end{aligned}
 $$
 
-Hence $U$ has **exact degree $2N-2$**. The total multiplicity of the real roots of a nonzero real polynomial cannot exceed its degree. At each fixed $y>0$, there are therefore at most $2N-2$ stationary real times in the reading's domain, counted with multiplicity; the same bound holds for forward times $t\ge0$. Excluding denominator zeros can only reduce the count. No preservation of real roots by heat is assumed; in particular, this applies to every finite source $P(z)=z\prod_{j=1}^N(1-q_jz^2)$, $q_j>0$, including repeated weights. Attainment of the bound is not claimed.
+Hence $U$ has **exact degree $2N-2$**. The total multiplicity of the real roots of a nonzero real polynomial cannot exceed its degree. At each fixed $y>0$, there are therefore at most $2N-2$ stationary real times in the reading's domain, counted with multiplicity; the same bound holds for forward times $t\ge0$. Excluding denominator zeros can only reduce the count. No preservation of real roots by heat is assumed; in particular, this applies to every finite source $P(z)=z\prod_{j=1}^N(1-q_jz^2)$, $q_j>0$, including repeated weights. The calculation below attains the bound for $N=2$; attainment for $N\ge3$ is not claimed.
 
-The cubic boundary is directly calculable. Take $P(z)=z-z^3/2$, so $G_t(z)=(1-3t)z-z^3/2$ and
+### When a quintic source has exactly two stationary times {#sec-appm-quintic-stationary-classification}
+
+A real-rooted source already shows why the stationary-time bound cannot universally improve to $N-1$. This remains a complete manual derivation, not separately checked in Lean. Fix the source and height before varying physical time: take $q_1,q_2>0$ and $y>0$, and set
+
+$$
+P(z)=z(1-q_1z^2)(1-q_2z^2)=z-az^3+bz^5,
+\qquad a=q_1+q_2,\quad b=q_1q_2,\quad a^2\ge4b.
+$$
+
+The finite heat sum and its reading polynomials are
+
+$$
+\begin{aligned}
+G_t(z)&=(1-6at+60bt^2)z+(-a+20bt)z^3+bz^5,\\
+A(t)&=y[1+ay^2+by^4-(6a+20by^2)t+60bt^2],\\
+B(t)&=1+3ay^2+5by^4-(6a+60by^2)t+60bt^2.
+\end{aligned}
+$$
+
+Set
+
+$$
+\begin{aligned}
+t_0&=\frac{a+2by^2}{20b},\\
+K&=3a^2+8b^2y^4-20b,\\
+H&=9a^2+40b^2y^4-60b=3K+16b^2y^4.
+\end{aligned}
+$$
+
+Expansion and completion of the square give the full stationarity numerator
+
+$$
+U(t)=2y^3[1200b^2(t-t_0)^2+K].
+$$
+
+On the original domain $A(t)\ne0$, the exact count of stationary real times is as follows. All these times are positive, so the forward-time count is identical.
+
+| Condition | Count | Type |
+| --- | ---: | --- |
+| $K\ge0$ | 0 | For $K=0$, the only numerator zero is excluded from the domain. |
+| $K<0,\ H\ne0$ | 2 | $t_-$ is a strict local maximum; $t_+$ is a strict local minimum. |
+| $K<0,\ H=0$ | 1 | Only the strict local maximum $t_-$ remains; $t_+$ is a double pole. |
+
+When $K<0$, the two numerator roots are
+
+$$
+t_\pm=\frac{a+2by^2\pm\sqrt{-K/3}}{20b}.
+$$
+
+Both are simple, and even the smaller one is positive: $t_0>0$ and
+
+$$
+3(a+2by^2)^2+K
+=2[3a^2+6aby^2+10b^2y^4-10b]>0,
+$$
+
+where $3a^2-10b\ge2b>0$. The signs of $U$ are successively positive, negative and positive, while $A^2>0$ on the domain. Every admissible root therefore has the extremum type in the table and stationarity multiplicity one.
+
+Denominator exclusions require their own proof. Direct calculation gives
+
+$$
+\begin{aligned}
+B-A/y&=2y^2(a+2by^2-20bt),\\
+A(t_0)&=-\frac{yK}{20b},\qquad B(t_0)=-\frac{K}{20b},\\
+A'(t_0)&=-8by^3,\qquad \operatorname{disc}_t A=4y^2H.
+\end{aligned}
+$$
+
+If $A(r)=U(r)=0$, then $B(r)A'(r)=0$: either $A,B$ share a zero or $A$ has a double zero. The first identity forces any shared zero to be $t_0$, which occurs exactly when $K=0$. Here $U$ has a double root, but $A'(t_0)\ne0$, so the original reading is undefined. With $x=t-t_0$, cancellation gives
+
+$$
+J(t,y)=\frac1y\frac{x-4y^2/5}{x-2y^2/15}.
+$$
+
+Even if one separately fills in the removable value, the derivative at $t_0$ is $75/(2y^3)>0$, so it is still not stationary. If $H=0$, then
+
+$$
+\begin{aligned}
+K&=-\frac{16}{3}b^2y^4<0,\qquad t_\pm=t_0\pm\frac{y^2}{15},\\
+A(t_+)&=A'(t_+)=0,\qquad B(t_+)=-\frac83by^4\ne0,\\
+A(t_-)&=\frac{16}{15}by^5\ne0.
+\end{aligned}
+$$
+
+The larger root is thus a genuine double pole, while the smaller one remains readable. These cases exhaust all simultaneous numerator and denominator zeros, proving the entire table.
+
+The classification also gives exact source-spacing and height thresholds. Put $\Delta=20b-3a^2$. If $\Delta\le0$, then $K>0$ at every $y>0$, and the reading is strictly increasing on each connected component of its domain. If $\Delta>0$, define
+
+$$
+y_c^4=\frac{\Delta}{8b^2},\qquad
+y_p^4=\frac{3\Delta}{40b^2}=\frac35y_c^4.
+$$
+
+For $0<y<y_c$ there are two stationary readings except at $y=y_p$, where there is one; for $y\ge y_c$ there are none. The pair disappears at a shared zero when $y=y_c$, not at an admissible degenerate stationary reading. Writing $r=q_1/q_2$, the condition $\Delta>0$ is equivalent to $3r^2-14r+3<0$, or
+
+$$
+\frac{7-2\sqrt{10}}3<r<\frac{7+2\sqrt{10}}3.
+$$
+
+Thus even a positive real-root source can have no stationary time at any positive height when its spacing is too large.
+
+Take normalized weights $q_1=1/6$ and $q_2=1/3$. Then $2(q_1+q_2)=1$, and the source has five distinct real zeros $0,\ \pm\sqrt6,\ \pm\sqrt3$. At $y=1$,
+
+$$
+a=\frac12,\qquad b=\frac1{18},\qquad
+K=-\frac{109}{324},\qquad H=-\frac{311}{324},\qquad
+t_\pm=\frac{33\pm\sqrt{327}}{60}>0.
+$$
+
+The table ensures both readings are defined, attaining the $2N-2$ bound for $N=2$. This does not assert attainment within the original short-time budget: writing $C_0=2(q_1+q_2)$, that experiment requires $c=C_0y^2<1/4$ and $t\le y^2/[8192(2+c)^2]$, whereas this example has $c=1$. Scaling source and height together preserves the corresponding dimensionless clock and cannot automatically repair the window restriction.
+
+One can also distinguish the original source from the evolved polynomial's real-rootedness. Write $d_1=1-6at+60bt^2$ and $d_3=-a+20bt$. If $G_t$ still has only real zeros, the factorization $G_t(z)/z=b(z^2-u)(z^2-v)$ with $u,v\ge0$ gives $d_1\ge0$, $d_3\le0$ and $d_3^2\ge4bd_1$. Then
+
+$$
+U=4y^3[3d_3^2-6d_3by^2+10b^2y^4-10bd_1]>0,
+$$
+
+because $3d_3^2-10bd_1\ge2bd_1\ge0$, the remaining terms are nonnegative, and $10b^2y^4>0$. Stationarity in this quintic model therefore occurs only after forward heat has lost full real-rootedness; this is not an all-degree monotonicity theorem. The source and height remain fixed throughout, only time varies, and no spatial optimization or conclusion about actual $\Xi$ simplicity is made.
+
+The cubic boundary shows that five is the minimum nonlinear odd degree admitting such stationarity. A general cubic source $P(z)=c_1z+c_3z^3$, $c_3\ne0$, gives $U=12c_3^2y^3>0$. For example, take $P(z)=z-z^3/2$, so $G_t(z)=(1-3t)z-z^3/2$ and
 
 $$
 U(t)=3y^3,\qquad
