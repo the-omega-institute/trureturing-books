@@ -1,0 +1,531 @@
+# Tail Probabilities for Absolute Zero Ordinates on the Global Raw Clock
+
+Can we tell sampling by instruction count from sampling by elapsed time if we see only the zero mark? Yes. It suffices to ask whether the absolute ordinate reaches a given threshold. At every sufficiently high threshold, sampling by time gives a strictly smaller probability of a yes. We can detect this difference even when the source of the gate is hidden.
+
+## A tail inequality for the zero mark {#ou-mark-tail-law}
+
+**Model and result.** We use the `MODEL` of [gates with halved factors](appendix-a-native-factor-halving.md#ou-factor-half-operators) and [one global raw clock](appendix-a-native-factor-halving.md#ou-factor-half-suspension). The proof is a manual argument within this model, `ARGUED`.
+
+On the signed rational unit sphere $Q=S^3\cap\mathbb Q^4$ use all 64 ordered addresses $a=(\alpha,\beta)$. Each coordinate of the two imaginary triples takes the values $\pm1$ independently. We count addresses separately even when successors coincide. Quaternion multiplication and extraction of the scalar part give
+
+$$
+\begin{aligned}
+M_aq&=(3+\alpha)q(3-\beta)/12,\\
+s=s_a(q)&=q\cdot M_aq=(9+\alpha\cdot(q\beta\bar q))/12.
+\end{aligned}
+$$
+
+Fix one pointwise finite, strictly positive Borel weight $w:(0,1)\to(0,\infty)$ for every address, state and mark. Only inside the strict guard $0<s<1$ do we set $b_z(q,a)=w(s)s^z$ and assign duration $\tau=-\log s$. Elsewhere set $b_z=0$ without evaluating $w$. Use the [original row sum and kernel](appendix-a-native-factor-halving.md#ou-factor-half-degree) $D_z(q)=\sum_a b_z(q,a)$ and $K_z(q,a)=b_z(q,a)/D_z(q)$. Since $1/2\le s\le1$, only fixed slots are forbidden. For each $\beta$ at most one $\alpha$ fixes the state, so the row sums are positive and finite at every finite $z\ge0$.
+
+Let $H$ be the 24 Hurwitz units and $G$ the group acting by multiplication by such units on both sides. Write $h(Gq)$ for the least positive common coordinate denominator attained on that orbit. Take the [per-point height law](appendix-a-native-factor-halving.md#ou-factor-half-degree) $\mu(q)=h(Gq)^{-6}/Z$, where $Z=\sum_{q\in Q}h(Gq)^{-6}\in(0,\infty)$.
+
+The [full zero preparation](appendix-a-native-factor-halving.md#ou-factor-half-product) uses the zeros $1/2+i\gamma_\ell$ supplied by classical RH [@thm-ou-ch03-imported-rh], retaining both signs and every occurrence up to analytic multiplicity. For any real center $u_0$ and width $a_0>0$ take $p_\ell$ proportional to $a_0/(a_0^2+(u_0-\gamma_\ell)^2)$. We also allow the prescribed mixtures of separately normalized laws. The cited section proves normalization and unbounded support by a right-closed count with multiplicities and a dyadic sum over both signs. Each probability is positive and $0<|\gamma_\ell|<\infty$. Draw $\ell$ once and keep it for the entire path. Fix $0<\kappa<\infty$ and use $K_{z_\ell}$ at every step, where $z_\ell=\kappa|\gamma_\ell|$.
+
+Let $\Pi(q,\ell)\ge0$ be any stationary joint law at instruction epochs with marginals $\mu,p$. Each edge displays its signed source throughout $[0,\tau)$. Normalize by duration once across all paths and let $\rho_{\rm mark}$ be the resulting mark law. There exists a finite threshold $y_0>0$ such that for every finite $y\ge y_0$,
+
+$$
+\begin{aligned}
+E_y&=\{\ell:z_\ell\ge y\},\\
+\rho_{\rm mark}(E_y)&<p(E_y).
+\end{aligned}
+$$
+
+The threshold may depend on $w$. In absolute ordinates the threshold is $y_0/\kappa$. The inequality compares the total mass of the tail. It makes no claim of a decrease at every individual occurrence in it. The two marginals are [jointly attainable at epochs](appendix-a-native-factor-halving.md#ou-factor-half-margins), and we allow every joint law meeting the hypotheses. We impose no requirement that the source law in ordinary time remain $\mu$.
+
+**Proof idea.** Within a communicating class, increasing the tilt favors shorter edges. But different marks may fall in entirely different classes. We first compare the mean duration on the part of the tail assigned to each class with the mean for that class as a whole. The height law at the two endpoints then forces a gap between the class mean and the global mean in all but finitely many classes. Only in those remaining classes do we need to increase the tilt class by class.
+
+## Comparing the actual tail within each class {#ou-mark-tail-mixtures}
+
+All epoch probabilities and expectations below include the address drawn from the kernel, giving law $\Pi(q,\ell)K_{z_\ell}(q,a)$. The [proof for the two suspension normalizations](appendix-a-native-factor-halving.md#ou-factor-half-suspension) gives nonexplosion in both directions. Integrating over age on each edge gives
+
+$$
+\begin{aligned}
+t_\ell(q)&=\sum_{a:\,0<s_a(q)<1}K_{z_\ell}(q,a)\tau(q,a),\\
+T&=\sum_{q,\ell}\Pi(q,\ell)t_\ell(q)=\mathbb E\tau,\\
+\rho(q,\ell)&=\Pi(q,\ell)t_\ell(q)/T.
+\end{aligned}
+$$
+
+Every legal duration is positive, with maximum $\log2$ only at $s=1/2$. Since $\mu(1)>0$ and the addresses of overlap $5/6$ at $1$ have positive probability at every mark, $0<T<\log2$. To compare means, measure the shortfall from the maximum duration. Put
+
+$$
+\begin{aligned}
+X&=2s-1,\qquad 0\le X<1,\\
+\Delta&=\log2-\tau=\log(1+X),\\
+B&=\mathbb E\Delta=\log2-T.
+\end{aligned}
+$$
+
+Every finite threshold has $p(E_y)>0$. Summing the formula for $\rho$ gives
+
+$$
+\frac{\rho_{\rm mark}(E_y)}{p(E_y)}
+=\frac{\log2-\mathbb E(\Delta\mid E_y)}{T}.
+$$
+
+Thus it suffices to show that the mean shortfall in the tail strictly exceeds $B$. We will place one number, $1/20$, strictly between them.
+
+### The edge law, including zero cells {#ou-mark-tail-edges}
+
+By [legal reachability](appendix-a-native-factor-halving.md#ou-factor-half-words), the orbits of the half-step group $\Gamma=\langle M_a\rangle$ are exactly the closed communicating classes. Persistence lets us apply the [total-degree criterion](appendix-a-native-factor-halving.md#ou-factor-half-degree) separately at each mark. Since $\mu$ is positive at every point, each class has positive mass at some mark. Thus every class has finite $S_C(0)$, where $S_C(z)=\sum_{q\in C}D_z(q)$. The bounds $2^{-z}D_0\le D_z\le D_0$ allow normalization at every finite $z\ge0$.
+
+Put $u_{C\ell}=\sum_{q\in C}\Pi(q,\ell)$. The [classification of conditional laws](appendix-a-native-factor-halving.md#ou-factor-half-product) gives
+
+$$
+\begin{aligned}
+\sum_\ell u_{C\ell}&=\mu(C),\\
+\sum_C u_{C\ell}&=p_\ell,\\
+\Pi(q,\ell)&=u_{C\ell}\frac{D_{z_\ell}(q)}{S_C(z_\ell)}
+\qquad(q\in C).
+\end{aligned}
+$$
+
+We still require $\sum_\ell\Pi(q,\ell)=\mu(q)$ pointwise. When $u_{C\ell}=0$ all the corresponding point masses vanish. We condition on the cell only when $u_{C\ell}>0$. Multiplying by $K_{z_\ell}$ cancels the row sum, giving the following addressed edge law at $z=z_\ell$.
+
+$$
+\begin{aligned}
+P_{C,z}(q,a)&=b_z(q,a)/S_C(z)\qquad(q\in C),\\
+g_C(z)&=\mathbb E_{P_{C,z}}\Delta .
+\end{aligned}
+$$
+
+For $z'>z$ the common weight $w$ lets us multiply this edge law by $s^{z'-z}$ and renormalize. Hence
+
+$$
+g_C(z')-g_C(z)
+=\frac{\operatorname{Cov}_{P_{C,z}}(\Delta,s^{z'-z})}
+{\mathbb E_{P_{C,z}}s^{z'-z}}\ge0.
+$$
+
+The denominator is positive. On two independent samples, take the difference of the values of each function and multiply the two differences. The expectation is twice the covariance. Both functions are bounded and strictly increasing in $s$, so the covariance is positive if there are two distinct legal overlaps and zero if there is only one.
+
+### Allowing the class weights to vary {#ou-mark-tail-weights}
+
+Write $B_C=\sum_\ell u_{C\ell}g_C(z_\ell)/\mu(C)$ for the epoch mean shortfall conditional on the class. Put $U_C(y)=\sum_{\ell\in E_y}u_{C\ell}$. Comparing the tail within this class to the entire class gives
+
+$$
+\begin{aligned}
+&\mu(C)\left(\sum_{\ell\in E_y}u_{C\ell}g_C(z_\ell)-U_C(y)B_C\right)\\
+&\quad=\sum_{\ell\in E_y,\ j\notin E_y}
+u_{C\ell}u_{Cj}\big(g_C(z_\ell)-g_C(z_j)\big)\ge0.
+\end{aligned}
+$$
+
+On expanding the left side, the terms with both indices in the tail cancel in pairs. The sum of absolute values of the weighted differences is at most $\mu(C)^2\log2$, and the remaining pairs have $z_\ell\ge y>z_j$. We include all occurrences tied at the threshold. Equality holds if the tail or its complement has zero mass in the class. If both have positive mass and there is more than one overlap, the inequality is strict. The comparison allows the class weights to vary with the mark throughout.
+
+## A strict gap forced by the height law {#ou-mark-tail-gap}
+
+We use three arithmetic facts, proved below.
+
+- The [height count](#ou-mark-tail-count) gives $24h^2\prod_{p\mid h}(1+1/p)$ signed points at each odd height $h$, with the product over prime divisors. Only odd heights occur. For any event invariant under left multiplication by $H$, the uniform average over primitive integral numerators in $q=x/h$, $|x|^2=h^2$, gives its proportion in the whole layer.
+- The [classification of communicating classes](#ou-mark-tail-classes) gives exactly one class $C_D$ for each positive integer $D$ coprime to six. It comprises all the points at heights $D3^n$, $n=0,1,\ldots$. We call the layer of height $D$ the bottom layer.
+- The [distribution of directions on four squares](#ou-mark-tail-directions) shows that as $D$ tends to infinity through integers coprime to six, the directions $x/D$ of primitive integral numerators in the bottom layer become uniform on the round sphere, even within each residue $x\bmod3$ of norm one modulo three.
+
+### Why the global mean duration is close to the maximum {#ou-mark-tail-overall}
+
+The height-one layer is exactly $H$. If both ends of an edge are in $H$, the overlap is the real part of a Hurwitz unit. The only legal value is $1/2$, with zero shortfall. Thus $\Delta>0$ requires at least one endpoint outside $H$. Both endpoints have epoch law $\mu$ by stationarity, so
+
+$$
+B\le 2(\log2)\mu(Q\setminus H).
+$$
+
+Multiply the point count by the mass per point and compare the other layers with the height-one layer to obtain
+
+$$
+\begin{aligned}
+\frac{\mu(Q\setminus H)}{\mu(H)}
+&=\sum_{\substack{h\ge3\\2\nmid h}} h^{-4}
+       \prod_{p\mid h}(1+1/p)\\
+&\le\left(\sum_{\substack{k\ge1\\2\nmid k}} k^{-4}\right)
+    \left(\sum_{\substack{d\ge1\\2\nmid d}} d^{-5}\right)-1.
+\end{aligned}
+$$
+
+Expand the product into a sum of reciprocals of squarefree divisors, allow all divisors and write $h=kd$ to get the upper bound. For $j=4,5$ the sum over odd integers at exponent $j$ is at most
+
+$$
+1+3^{-j}+\tfrac12\int_3^\infty t^{-j}\,dt,
+$$
+
+Indeed, from five onward each term is bounded by the average over the preceding interval of length two. The two bounds are $55/54,1955/1944$. Their product minus one is $2549/104976<1/40$. Thus $\mu(Q\setminus H)<1/40$ and $B<1/20$.
+
+### How the bottom layer limits long instructions {#ou-mark-tail-bottom}
+
+Let $\Pr_D$ denote the epoch probability conditional on $C_D$, still including the sampled address. Since no edge crosses between classes, conditioning on the source being in this class is equivalent to conditioning on the destination being there. By stationarity the law of either endpoint is $\mu|_{C_D}/\mu(C_D)$. This requires no Markov property after hiding the mark.
+
+The height count gives the ratio of the total mass above the bottom layer to its mass as
+
+$$
+(1+1/3)\sum_{n\ge1}3^{-4n}=\frac1{60}.
+$$
+
+Thus each endpoint lies outside the bottom layer with probability $1/61$. If both are in the bottom layer, their coordinate denominators are prime to three. The same holds for the reduced denominator of their inner product $s$. Long instructions require small $X=2s-1$. Combining these two requirements limits the choice of address.
+
+For $0\le t\le1/8$ let $F_D(t)$ be the fraction of bottom-layer sources admitting some address for which the denominator of $s$ is prime to three and $X\le t$. Left multiplication by $H$ merely permutes the choices of $\alpha$ in the overlap formula by even sign flips and cyclic permutations. The event is therefore invariant under this action, and we can use primitive integral numerators in $q=x/D$. Since $N(x)=D^2$ is prime to three, the [level-zero calculation at three](appendix-a-native-factor-halving.md#ou-factor-half-height) makes the denominator condition equivalent to
+
+$$
+\alpha\cdot(x\beta\bar x)\equiv0\pmod3.
+$$
+
+Fix $x\bmod3$. Invertibility of $x$ modulo three makes $x\beta\bar x$ a nonzero imaginary vector there. Its squared length $3D^4$ is divisible by three, so all three coordinates are nonzero modulo three. For each $\beta$ only the two choices of $\alpha$ matching this vector up to overall sign modulo three qualify. Among these 16 addresses, $(\alpha,\beta)$ and $(-\alpha,-\beta)$ give the same overlap. Thus at most eight projections enter the union bound. The transition kernel still counts all 64 addresses.
+
+For uniform $q$ on the round $S^3$, the vector $q\beta\bar q$ is uniform on the two-sphere of radius $\sqrt3$. Indeed, left unit multiplication preserves round measure, and [axis-angle conjugations](appendix-a-native-factor-halving.md#ou-factor-half-midpoints) give every rotation in three dimensions. The polar angle $\theta$ from the direction of $\alpha$ has distribution proportional to $\sin\theta\,d\theta$, so
+
+$$
+X=\frac{3+\alpha\cdot(q\beta\bar q)}6
+  =\frac{1+\cos\theta}{2}
+$$
+
+is uniform on $[0,1]$. The boundary $X=t$ is null, including at $t=0$. In each residue, apply convergence of directions and the union bound to at most eight events. A weighted average over the finitely many residues then gives $\limsup_D F_D(t)\le8t$. We need no independence between projections. Here and below $D$ tends to infinity through integers coprime to six.
+
+Conditional on membership in the bottom layer, the source is uniform there. Allowing for the two exceptional endpoint events gives
+
+$$
+\begin{aligned}
+\Pr_D\{X\le t\}&\le 2/61+(60/61)F_D(t),\\
+\liminf_D\Pr_D\{X>t\}&\ge b-8t,\qquad b=59/61 .
+\end{aligned}
+$$
+
+The second line uses one as a larger coefficient of $F_D(t)$. Write $\log(1+X)=\int_0^1\mathbf1_{\{t<X\}}\,dt/(1+t)$. Apply Tonelli, then Fatou's lemma on the fixed interval $[0,b/8]$ with $1/(1+t)\ge8/9$, to obtain
+
+$$
+\begin{aligned}
+\liminf_D B_{C_D}
+&\ge \frac89\int_0^{b/8}(b-8t)\,dt\\
+&=\frac{b^2}{18}>\frac1{20}.
+\end{aligned}
+$$
+
+The last comparison is $20\cdot59^2=69620>66978=18\cdot61^2$. Only the endpoint laws entered this bound. Indeed we may replace $\Pr_D\{X>t\}$ by the lower bound $\max(0,b-F_D(t))$ before integration to obtain the same estimate independently of the edge flow. Thus $B_{C_D}>1/20$ for all sufficiently large $D$, with the lower cutoff on $D$ independent of the particular coupling.
+
+### One finite threshold for the remaining classes {#ou-mark-tail-cutoff}
+
+In each remaining class $C$ choose a source and a legal address with overlap $s_0\ge3/4$. In fact, for any source and $\beta$, match $\alpha$ to the signs of the components of $q\beta\bar q$, using either sign at zero. The dot product is positive and at most three. At equality the vectors coincide, and flipping one sign gives dot product one. This gives $3/4\le s_0<1$.
+
+Keep just that slot in the normalizing denominator to obtain
+
+$$
+P_{C,z}\{s\le2/3\}
+\le\frac{S_C(0)}{w(s_0)}
+      \left(\frac{2/3}{s_0}\right)^z
+\longrightarrow0.
+$$
+
+The prefactor is finite and the base is at most $8/9$. On the complement, $\Delta>\log(4/3)>1/20$, the last comparison following by integration of $1/(1+t)$ on $[0,1/3]$. Thus $g_C(z)$ eventually exceeds $1/20$. Taking the maximum of the thresholds needed for just these finitely many classes gives one finite $y_0>0$. We compare only finite tilts, and the prefactor depends on $w$.
+
+Now fix any finite $y\ge y_0$. For sufficiently large $D$, use the [within-class tail comparison](#ou-mark-tail-mixtures) and $B_{C_D}>1/20$. For the remaining classes use the termwise bound just proved. In every class,
+
+$$
+\sum_{\ell\in E_y}u_{C\ell}g_C(z_\ell)\ge U_C(y)/20,
+$$
+
+with strict inequality when $U_C(y)>0$. The terms are nonnegative and the left side is bounded by $U_C(y)\log2$. The countably many $U_C(y)$ sum to $p(E_y)>0$, so at least one is positive. Summation preserves strictness, and division by the tail probability gives
+
+$$
+\mathbb E(\Delta\mid E_y)>1/20>B .
+$$
+
+Substitution in the [probability ratio](#ou-mark-tail-mixtures) gives the strict inequality in the stated direction. It remains to prove the arithmetic facts. We count points first, then use one estimate for four squares at a fixed modulus in two ways. Modulo $D^2$ it supplies the multipliers needed for the class argument. Modulo three it gives the distribution of directions in the bottom layer.
+
+## Counting signed points at each height {#ou-mark-tail-count}
+
+By [removal of the factor two](appendix-a-native-factor-halving.md#ou-factor-half-height), the height is the odd part of the least positive denominator. To include both integral and half-integral numerators, use the Hurwitz order
+
+$$
+\mathcal O=\mathbb Z^4\cup(\mathbb Z+\tfrac12)^4.
+$$
+
+The norm $N(A)=A\bar A$ takes integer values, since in the half-integral case four odd squares sum to a multiple of four. Conjugation preserves the order. The coordinate units and $\eta=(1+i+j+k)/2$ generate its additive group. Since $\eta^2=\eta-1$ and multiplication by a coordinate unit on either side permutes coordinates with signs, the order is closed under multiplication. Its units are exactly the norm-one elements $H$.
+
+### Left ideals and matrices at odd moduli {#ou-mark-tail-ideals}
+
+Every nonzero left ideal has the form $\mathcal O A$. Take a nonzero $A$ of least norm in the ideal. For any $Y$ in it, approximate $YA^{-1}$ by a point $B$ of $\mathcal O$ at distance strictly less than one. Rounding each coordinate to the nearest integer gives distance at most one. Equality occurs only if all four coordinates are half-integers, in which case take the point itself. Thus $Y-BA$ lies in the ideal and has norm less than $N(A)$, so it vanishes. Right multiplication by $A$ scales lengths by $\sqrt{N(A)}$ in dimension four. Comparing lattice covolumes gives index $[\mathcal O:\mathcal O A]=N(A)^2$.
+
+For any odd $m>1$ we have a ring isomorphism
+
+$$
+\mathcal O/m\mathcal O\simeq M_2(\mathbb Z/m\mathbb Z).
+$$
+
+First solve $u^2+v^2\equiv-1\pmod m$. Modulo each prime divisor $p$, the squares and minus one minus the squares each form a set of size $(p+1)/2$, so they intersect. Some coordinate of the solution is nonzero. Given a solution modulo $p^j$, adding $p^j t$ to this coordinate $c$ changes the sum of squares by $2cp^j t$ modulo $p^{j+1}$. Since $2c$ is a unit modulo $p$, we can choose $t$ to lift one digit at a time. Combine the solutions by the Chinese remainder theorem.
+
+As two is invertible, the four coordinate units give a basis modulo $m$. Send $1$ to the identity matrix and take
+
+$$
+\begin{aligned}
+i&\longmapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix},\\
+j&\longmapsto\begin{pmatrix}u&v\\v&-u\end{pmatrix}.
+\end{aligned}
+$$
+
+Both matrices square to $-I$ and they anticommute. Together with $I$ and their product they span the matrix ring. Indeed, the two symmetric traceless directions $(u,v),(v,-u)$ have determinant one, and two is invertible. The trace equals twice the scalar coordinate, so conjugation corresponds to the adjugate and norm to determinant.
+
+### From row lines to point counts {#ou-mark-tail-lines}
+
+In the following counts $p$ denotes a prime. The points of odd height $h$ are exactly the $A/h$ with
+
+$$
+\begin{aligned}
+&A\in\mathcal O,\qquad N(A)=h^2,\\
+&A\notin p\mathcal O\quad(p\mid h).
+\end{aligned}
+$$
+
+Indeed, the least denominator can only be $h$ or $2h$. In the latter case the four coordinates of the primitive numerator are odd, so $hq\in\mathcal O$ in either case. Since two is a unit at each odd prime, a factor $p\mid h$ can be canceled exactly when $hq\in p\mathcal O$. This also proves the converse.
+
+Suppose $h>1$. Represent such an $A$ by a matrix modulo $h^2$. At each $p^e\Vert h^2$ the matrix has a unit pivot and determinant zero. Use the pivot row to eliminate the corresponding entry of the other row. The remaining entry vanishes by the determinant condition. Thus the two rows span a line, a free rank-one direct summand generated by a row with a unit coordinate. The local lines combine by the Chinese remainder theorem.
+
+Since $\bar A A=h^2$, the left ideal $\mathcal O A$ contains $h^2\mathcal O$. Its image modulo $h^2$ consists of all matrices with both rows on that line, since left multiplication takes independent linear combinations of the rows. Conversely, for a given line of this kind the preimage of those matrices is a left ideal. Each row has $h^2$ choices out of $h^4$, giving index $h^4$. Its generator must have norm $h^2$ and be indivisible by each $p\mid h$, since otherwise all matrices of the ideal would vanish modulo that prime. Its row line is the one prescribed.
+
+Generators of the same left ideal are left multiples of each other with equal norms, so they differ precisely by a left unit. Modulo $p^e$ there are $p^{2e}-p^{2e-2}$ rows with a unit coordinate. Those generating the same line are the $p^e-p^{e-1}$ distinct unit multiples of any one of them. The total number of lines is therefore
+
+$$
+\prod_{p^e\Vert h^2}
+\frac{p^{2e}-p^{2e-2}}{p^e-p^{e-1}}
+=h^2\prod_{p\mid h}(1+1/p).
+$$
+
+Left multiplication by $H$ gives 24 distinct points for each nonzero generator. At $h=1$ we have the 24 units directly, consistent with the empty product.
+
+Each left-unit orbit has an integral numerator representative, since removing the factor two used only left multiplication. An integral numerator of odd square norm has exactly one odd coordinate by reduction modulo four. The eight axial units preserve integrality, while the sixteen half-integral units give a nonintegral half-integer in every coordinate. Thus each orbit has **exactly eight** integral numerators. Any left-invariant event has the same proportion in this third of the representatives as in the whole layer. We still count all states individually. In particular the total number of primitive integral vectors is
+
+$$
+N_h^*=8h^2\prod_{p\mid h}(1+1/p)\ge8h^2 .
+$$
+
+This lower bound is independent of the classification of communicating classes.
+
+## The part of the height coprime to six identifies the class {#ou-mark-tail-classes}
+
+Write $\mathcal O_3=\mathcal O[1/3]$ and $\mathcal U=\{U\in\mathcal O_3:N(U)=1\}$. We first show that $\Gamma$ allows independent left and right multiplication by arbitrary elements of $\mathcal U$. Put
+
+$$
+\begin{aligned}
+F_\alpha&=(3+\alpha)/2,\\
+N(F_\alpha)&=3,\\
+v_\alpha&=F_\alpha/\sqrt3 .
+\end{aligned}
+$$
+
+By the [even-word decomposition of the half-step group](appendix-a-native-factor-halving.md#ou-factor-half-words), squares give the original gates, so we can multiply by $H$ on either side alone. Padding the other side with inverse pairs realizes any even word in the $v_\alpha$ on one side. The action conjugates the right factor, which amounts to inversion in the norm-one group.
+
+Modulo three, $F_\alpha$ gives a nonzero two-by-two matrix of trace and determinant zero. It has rank one and square zero, so its kernel equals its image. Two such matrices with the same row line have the same kernel and hence the same image. They map the same one-dimensional quotient to the same line, so they are proportional. The only nonzero scalars modulo three are $\pm1$. The sign triples up to simultaneous sign reversal therefore give four distinct row lines, exhausting all four.
+
+The left ideal $\mathcal O F_\alpha$ contains $3\mathcal O$ and reduces to all matrices with both rows in the associated line. Every element of norm divisible by three has rank at most one upon reduction, so we can take out some $F_\alpha$ as a right factor. This also works for the zero matrix. Each division divides the norm by three. For $A/3^n\in\mathcal U$ with $A\in\mathcal O$ we have $N(A)=3^{2n}$. After extracting $2n$ factors only a Hurwitz unit remains. Thus $A/3^n$ is a unit times an even word in the $v_\alpha$, proving availability on both sides.
+
+### From row lines modulo a square to exact rational points {#ou-mark-tail-lifting}
+
+The [height decomposition](appendix-a-native-factor-halving.md#ou-factor-half-height) shows that the part $D$ coprime to six in $h(Gq)=D3^n$ is constant on each $\Gamma$-orbit. Conversely take $q,q'$ with the same $D$ and set
+
+$$
+\begin{aligned}
+A&=Dq,\\
+A'&=Dq',\\
+N(A)&=N(A')=D^2 .
+\end{aligned}
+$$
+
+Both belong to $\mathcal O_3$, and the exact height makes both nonzero modulo every $p\mid D$. For $D>1$ fix $m=D^2$. Three is invertible modulo $m$, so the matrix representation still applies, and the rows of each of $A,A'$ span a line.
+
+**Lifting multipliers.** For any fixed $m>1$ coprime to six, $\mathcal U$ maps onto $\mathrm{SL}_2(\mathbb Z/m\mathbb Z)$ by reduction. Indeed, write the prescribed matrix as a quaternion $r$ of norm one modulo $m$. Periodicity of three in the finite unit group gives arbitrarily large $R=3^n\equiv1\pmod m$. By the [fixed-modulus count](#ou-mark-tail-directions) in the next section, for every sufficiently large such $R$ there is a primitive integral vector $x\equiv r\pmod m$ with $N(x)=R^2$. Thus $x/R\in\mathcal U$ reduces to $r$. We fix $D$ first, so no uniform estimate for growing moduli is required.
+
+In each prime-power component complete a generating row of each line to the first row of a determinant-one matrix. A unit coordinate suffices. The inverse of the first matrix times the second carries the first row line to the second by right multiplication. Combine by the Chinese remainder theorem and lift to $U\in\mathcal U$ as above. Modulo $D^2$, each row of $A'$ is a linear combination of the rows of $AU$. Since $(AU)\overline{AU}=D^2$, this gives $A'\overline{AU}\equiv0\pmod{D^2}$. Hence
+
+$$
+\begin{aligned}
+V&=\frac{A'\overline{AU}}{D^2}\in\mathcal O_3,\\
+N(V)&=1,\\
+VqU&=q'.
+\end{aligned}
+$$
+
+The last identity follows from $V(AU)=A'$. For $D=1$ set $U=1$ and use the same formula without any congruence. Thus any two points in $C_D$ are in the same orbit and communicate by legal words. The [height count](#ou-mark-tail-count) ensures that every listed layer is nonempty.
+
+## Residues and directions on four squares at a fixed modulus {#ou-mark-tail-directions}
+
+Fix odd $m>1$ and let $R$ run through the positive odd integers coprime to $m$. Set
+
+$$
+\mathcal A_R=\{r\in(\mathbb Z/m\mathbb Z)^4:|r|^2\equiv R^2\pmod m\}.
+$$
+
+Let $N_R^*(r)$ count primitive integral vectors with $|x|^2=R^2$ and $x\equiv r\pmod m$. For each $r\in\mathcal A_R$ and $0<\epsilon<1/4$ we have
+
+$$
+N_R^*(r)=\frac{N_R^*}{|\mathcal A_R|}+O_{m,\epsilon}(R^{7/4+\epsilon}).
+$$
+
+Within each such residue the empirical distribution giving equal mass to the directions $x/R$ converges to normalized round measure on $S^3$. The [independent point count](#ou-mark-tail-count) $N_R^*\ge8R^2$ will ensure that every allowed residue occurs for all sufficiently large $R$.
+
+First drop primitivity. For a homogeneous polynomial $P$ in four real variables write
+
+$$
+S_r(P)=\sum_{\substack{x\in\mathbb Z^4,\ |x|^2=R^2\\x\equiv r\ (m)}}P(x/R).
+$$
+
+For $P$ of spherical mean zero we will prove $S_r(P)=O_{P,m,\epsilon}(R^{7/4+\epsilon})$. For $P=1$ we will prove the same bound for the difference $S_r(1)-S_{r'}(1)$ at any two allowed residues $r,r'$. This formulation cancels the zero frequency before we estimate the sums.
+
+### Dividing the circle into arcs about rational points {#ou-mark-tail-arcs}
+
+In this section $q$ denotes a denominator. Put $e(v)=\exp(2\pi i v)$ and $e_q(v)=e(v/q)$. Define
+
+$$
+\begin{aligned}
+f_t(v)&=P(v)\exp(-\pi|v|^2)e(t|v|^2),\\
+\widehat f_t(\xi)&=\int_{\mathbb R^4}f_t(v)e(-v\cdot\xi)\,dv .
+\end{aligned}
+$$
+
+Orthogonality of the integer frequencies gives
+
+$$
+\begin{aligned}
+&\exp(-\pi)S_r(P)\\
+&\quad=\int_{\mathbb R/\mathbb Z} e(-R^2\theta)
+\sum_{x\equiv r\ (m)} f_0(x/R)e(\theta|x|^2)\,d\theta .
+\end{aligned}
+$$
+
+Gaussian decay ensures absolute convergence. Integration keeps only the terms with $|x|^2=R^2$, where the Gaussian factor equals $\exp(-\pi)$.
+
+Order the reduced fractions $b/q$ with $q\le R$ around the circle, separating neighbors at their mediant, the sum of the numerators divided by the sum of the denominators. For $q>1$ the left and right neighbor denominators $q_-,q_+$ are the unique integers in $(R-q,R]$ congruent to $b^{-1},-b^{-1}\pmod q$, respectively. Indeed, taking numerators $(bq_--1)/q,(bq_++1)/q$ gives determinants of absolute value one with the original fraction. For any fraction strictly between a proposed neighbor and $b/q$, the numerator-denominator vector has positive integer coefficients in that integral basis. Its denominator is therefore at least the sum of the two denominators, exceeding $R$.
+
+The arc thus extends by $1/[q(q+q_-)]$ to the left and $1/[q(q+q_+)]$ to the right. At $0/1$ both neighboring denominators equal $R$. Ignoring the null endpoints, the displacement $\delta=\theta-b/q$ satisfies $|\delta|\le1/(qR)$. For fixed $q>1$ and nonzero $\delta$, requiring the arc to admit that displacement just places an upper bound on the neighbor denominator on the relevant side. The selected $b$ are therefore exactly the units whose inverses lie in a cyclic interval modulo $q$. Negation only reverses the interval. At $\delta=0$ all are selected.
+
+### Coset expansion and cancellation at zero frequency {#ou-mark-tail-cosets}
+
+Set $t=R^2\delta$. On each arc group $x$ by its vector residue $c$ modulo $mq$. The integrand becomes
+
+$$
+\begin{aligned}
+&e(-R^2\delta)e_q(-bR^2)\left(\frac{R}{mq}\right)^4\\
+&\quad{}\times\sum_{k\in\mathbb Z^4}\widehat f_t(Rk/(mq))G_r(b,q,k),\\
+&G_r(b,q,k)=\sum_{\substack{c\bmod mq\\ c\equiv r\ (m)}}
+ e_q(b|c|^2)e_{mq}(k\cdot c).
+\end{aligned}
+$$
+
+To see this, periodize $f_t(x/R)$ with period $mq$ in each coordinate. Integrating over one period and changing variables gives Fourier coefficient $(R/(mq))^4\widehat f_t(Rk/(mq))$ at $k$. Evaluation at $c$ gives the positive phase $e_{mq}(k\cdot c)$. The Gaussian and its derivatives decay rapidly, so repeated integration by parts after periodization gives absolutely summable coefficients. For fixed $R$ there are finitely many arcs and $t$ is bounded. These estimates hold uniformly on the arcs, justifying termwise integration.
+
+To see that the series recovers the periodic function, convolve on the rescaled unit torus with the product of four one-dimensional Fejér kernels. Each kernel $n^{-1}|\sum_{j=0}^{n-1}e(ju)|^2$ has integral one. The geometric sum formula shows its mass outside every neighborhood of zero tends to zero. The product kernel has the same property. Uniform continuity then gives uniform convergence of the convolutions to the original function. Since the kernels are trigonometric polynomials, two continuous functions with equal coefficients have identical convolutions and thus coincide in the limit.
+
+For a homogeneous $P$ of spherical mean zero, radial integration gives $\widehat f_t(0)=0$. For a difference of counts it suffices to show that $G_r(b,q,0)$ is independent of the allowed residue $r$. Modulo $m$, the quaternion $r'\bar r/R^2$ has norm one and carries $r$ to $r'$ by left multiplication. Lift it to norm one modulo $mq$. At each prime dividing $m$, some coordinate is a unit and twice that coordinate is a unit as well. The digit correction above therefore lifts the norm equation to the required prime power. At the other prime powers take the identity, then combine by the Chinese remainder theorem. Even when $m,q$ have common factors, left multiplication gives a norm-preserving bijection between the two summation sets, with conjugation giving the inverse multiplier. This preserves the quadratic phase and cancels the zero frequency.
+
+### Summing over the selected numerators {#ou-mark-tail-sums}
+
+Let $d$ be the product of the primes with $p\Vert q$ and $p\nmid 2mR$. Write $q=d n$, so $(d,n)=1$. Let $\omega(d)$ count distinct prime factors and let $\mathcal I(q,\delta)$ be the set of reduced numerators selected above. For fixed $q,\delta,k,r$ we claim
+
+$$
+\begin{aligned}
+&\left|\sum_{b\in\mathcal I(q,\delta)}
+   e_q(-bR^2)G_r(b,q,k)\right|\\
+&\qquad\ll_m \log(2q)\,q^3\,2^{\omega(d)}d^{-1/4}.
+\end{aligned}
+$$
+
+At $q=1$ there is just one term and $c$ is specified modulo $m$, giving the bound directly. For $q>1$ expand the cyclic interval indicator in characters of $b^{-1}$. Among the Fourier coefficients normalized by $1/q$, the constant term is at most one. For $1\le j<q$ the geometric sum gives a bound $O(1/\min(j,q-j))$ since $|1-e_q(j)|=2|\sin(\pi j/q)|$. The absolute values thus sum to $O(\log(2q))$. It suffices to bound the complete sum with extra factor $e_q(jb^{-1})$ uniformly in $j$.
+
+Take an integral representative of $r$ and write $c=r+my$ with $y$ ranging over all four-vectors modulo $q$. This parametrization works without coprimality of $m,q$. Apart from the constant factor $e_{mq}(k\cdot r)$, the summand over units $b$ and vectors $y$ modulo $q$ is
+
+$$
+e_q\big(b(|r+my|^2-R^2)+k\cdot y+jb^{-1}\big).
+$$
+
+The Chinese remainder theorem factors the sum into a term modulo $n$ and a term modulo each $p\mid d$. In each coprime component the local phase is multiplied by the inverse of the product of the other moduli in that component.
+
+**The factor modulo $n$.** For fixed unit $b$ each coordinate gives a quadratic sum with leading coefficient $A$ equal to $m^2$ times a unit. For any linear coefficient $B'$,
+
+$$
+\left|\sum_{v\bmod n}e_n(Av^2+B'v)\right|^2
+\le n\gcd(2A,n).
+$$
+
+Expand the squared modulus and put the two variables a difference $h$ apart. The resulting linear sum vanishes unless $2Ah\equiv0\pmod n$. There are $\gcd(2A,n)\le2m^2$ such differences. Multiply the four coordinate bounds and sum over at most $n$ choices of $b$ to get $O_m(n^3)$, including even moduli. At modulus one take the factor to be one.
+
+**The factor modulo $p\mid d$.** Call the unit multiplying the local phase $c_p$. The substitution $v=r+my$ gives linear coefficient vector $c_p m^{-1}k$. Completing the square in each coordinate gives, up to a factor of absolute value one independent of $b$,
+
+$$
+\begin{aligned}
+&\sum_{b\in\mathbb F_p^\times}G(c_p b)^4
+ e_p(Ab+B'/b),\\
+&A=-c_p R^2,\\
+&B'=c_p\left(j-\frac{|k|^2}{4m^2}\right),\\
+&G(a)=\sum_{v\bmod p}e_p(av^2).
+\end{aligned}
+$$
+
+Fractions here are field operations in $\mathbb F_p$. For $a\ne0$ the difference calculation for the squared modulus leaves only $h=0$, so $|G(a)|=\sqrt p$. Let $\chi$ be the quadratic character with $\chi(0)=0$. Count square roots by $1+\chi(v)$. The constant part sums to zero, and substitution of $av$ in the character part gives $G(a)=\chi(a)G(1)$. Thus the fourth power is independent of $b$ and has magnitude $p^2$.
+
+Write the remaining sum as $K(A,B')=\sum_{b\ne0}e_p(Ab+B'/b)$. For $A\ne0$ we have $|K(A,B')|\le2p^{3/4}$. To see this, sum $|K|^4$ over all $A,B'\bmod p$. Orthogonality gives $p^2$ times the number of ways to choose two ordered pairs of nonzero elements with equal sums and equal reciprocal sums. If the common sum is nonzero, dividing by the reciprocal sum gives the product, leaving at most two choices of second pair per first pair. At sum zero there are $(p-1)^2$ choices of both pairs together. Thus
+
+$$
+\sum_{A,B'\bmod p}|K(A,B')|^4\le3p^2(p-1)^2.
+$$
+
+Scaling the variable gives the same value at $(uA,B'/u)$, yielding $p-1$ distinct parameter pairs as $u$ runs over the units. Thus $|K(A,B')|^4\le3p^2(p-1)$, including $B'=0$. Here $A=-c_pR^2\ne0$, so restoring the fourth power gives the local bound $2p^{3-1/4}$. Multiplying the factors and accounting for the interval expansion proves the claimed bound, with an empty product when $d=1$.
+
+### Total contribution of the nonzero frequencies {#ou-mark-tail-frequencies}
+
+For some $c>0$ we have
+
+$$
+|\widehat f_t(\xi)|\ll_P(1+|t|)^{-2}
+\exp\left(-\frac{c|\xi|^2}{(1+|t|)^2}\right).
+$$
+
+First take $P=1$ and set $a=1-2it$. The transform is $a^{-2}\exp(-\pi|\xi|^2/a)$. Indeed, for real $a>0$ integration by parts gives $F'(\xi)=-2\pi\xi F(\xi)/a$ for the one-dimensional Gaussian transform $F$. Squaring the integral and using polar coordinates gives $F(0)=a^{-1/2}$. Take the product in four dimensions and extend analytically to $\operatorname{Re}a>0$ by local Gaussian domination. Multiplying by a coordinate acts by differentiation in the corresponding frequency divided by $-2\pi i$. The same domination permits differentiation under the integral. Since $|a|\ge1$, the resulting polynomial factors are bounded by a constant times a fixed power of $(1+|\xi|/|a|)$. As $\operatorname{Re}(1/a)=|a|^{-2}$, reducing the positive constant in the exponential absorbs these powers.
+
+For $u>0$,
+
+$$
+\sum_{k\in\mathbb Z^4\setminus\{0\}}\exp(-c|k|^2/u^2)\ll_c u^4.
+$$
+
+When $u\ge1$, compare each of the four one-dimensional sums with an integral. When $u<1$, extract $\exp(-c/(2u^2))$ and bound the remainder by the Gaussian sum at $u=1$ with constant $c/2$. The extracted factor is $O_c(u^4)$. Taking $u=mq(1+|t|)/R$ therefore gives
+
+$$
+\begin{aligned}
+&\int_{|t|\le R/q}\sum_{k\ne0}|\widehat f_t(Rk/(mq))|\,dt\\
+&\qquad\ll_{P,m}(q/R)^4\int_0^{R/q}(1+t)^2\,dt
+\ll_{P,m}q/R,
+\end{aligned}
+$$
+
+since $R/q\ge1$. For each $q,\delta$ sum over the selected $b$ first, since the transform is independent of $b$. Combine the [numerator sum bound](#ou-mark-tail-sums) with this integral and use $d\delta=dt/R^2$. The powers give $R^{-2}(R/q)^4 q^3(q/R)=R$. Thus in both applications the nonzero frequencies contribute at most a constant times
+
+$$
+R\sum_{q\le R}\log(2q)\,2^{\omega(d)}d^{-1/4}.
+$$
+
+For fixed $n$ sum first over $d\le R/n$. For any $\eta>0$, $2^{\omega(d)}\ll_\eta d^\eta$ by absorbing the finitely many primes with $p^\eta<2$ into the constant. Since $\sum_{d\le Y}d^{-1/4}\ll Y^{3/4}$, this part costs at most $O_\eta(R^\eta(R/n)^{3/4})$ apart from the logarithm.
+
+In a possible $n$, primes dividing $2mR$ may have arbitrary exponents. Every other prime that occurs has exponent at least two. Write $\mathcal N$ for the set of these possible $n$. Then
+
+$$
+\begin{aligned}
+\sum_{n\in\mathcal N} n^{-3/4}
+&\le\prod_{p\mid 2mR}(1-p^{-3/4})^{-1}\\
+&\quad{}\times\prod_{p\nmid 2mR}
+\left(1+\frac{p^{-3/2}}{1-p^{-3/4}}\right)
+\ll_{m,\eta} R^\eta .
+\end{aligned}
+$$
+
+The second product is uniformly bounded by convergence of $\sum_{j\ge2}j^{-3/2}$. In the first, each sufficiently large prime contributes at most $p^\eta$. The product of these distinct primes is at most $2mR$, and the small primes cost a bounded factor. Take $\eta=\epsilon/3$ and use $\log(2R)\ll_\eta R^\eta$ to get the required $O_{P,m,\epsilon}(R^{7/4+\epsilon})$.
+
+### Removing common factors and taking the direction limit {#ou-mark-tail-primitive}
+
+Any prime dividing all coordinates of $x$ also divides $R$. Apply inclusion-exclusion over the prime divisors of $R$. For each squarefree $l\mid R$, in the terms with all coordinates divisible by $l$ substitute $x/l$. The radius becomes $R/l$ and the residue becomes $l^{-1}r\bmod m$. Since $(R,m)=1$, this inverse exists and the new residue is allowed at the new radius. The direction is unchanged. As $\sum_{l\ge1}l^{-7/4-\epsilon}<\infty$, both the mean-zero sum and the count difference retain the same error bound on restriction to primitive points. We can absorb radius one in the constant.
+
+Average the count differences over the second residue to get the counting formula at the start of this section. Since $|\mathcal A_R|\le m^4$ and $7/4+\epsilon<2$, each allowed residue eventually contains at least a positive constant times $R^2$ primitive points. Dividing by the count in that residue shows that averages of homogeneous polynomials of spherical mean zero tend to zero.
+
+For an even-degree homogeneous polynomial, subtract its spherical mean times $|v|^{\deg P}$ to reach this case. Odd degrees have spherical mean zero by antipodal symmetry. Summing by degree gives convergence of averages for every polynomial. Extend a continuous function $f$ on the sphere to $[-1,1]^4$ by $f(v/|v|)\min(1,2|v|)$ away from zero and zero at zero. Rescale the cube to $[0,1]^4$. At each point, take four independent binomial proportions from $n$ trials each, using the four coordinates as success probabilities. The expected value of the extended function at this random vector is a polynomial in the coordinates by the binomial expansion. The four variances sum to at most $1/n$, so the probability of distance greater than $\delta>0$ from the given point is at most $1/(n\delta^2)$. Use uniform continuity nearby and twice the supremum norm times that probability farther away. This gives uniform polynomial approximation, proving convergence for continuous tests of direction.
+
+Finally, bound the indicator of the [bottom-layer projection event](#ou-mark-tail-gap) $X\le t$ from below and above by continuous functions decreasing linearly from one to zero on $[t-\delta,t]$ and $[t,t+\delta]$, respectively, and extended by one on the left and zero on the right. First take the direction limit, then let $\delta\downarrow0$. The bounds agree since $X=t$ has round measure zero. Here $m=3$ is fixed and $R=D$. For the earlier [lifting of multipliers](#ou-mark-tail-classes) we fixed $m=D^2$ and took $R=3^n$, using only the counting result. This proves both arithmetic inputs to the strict tail inequality.
+
+## Which preparations can still preserve the mark? {#ou-mark-tail-boundary}
+
+If we first normalize the [conditional suspension](appendix-a-native-factor-halving.md#ou-factor-half-suspension) of each mark by its own mean duration $m_\ell$ and then mix with $p_\ell$, we preserve $p$ occurrence by occurrence. With a single effective tilt $z_*$, including $z_*=0$ at zero gain, the [prescribed-tilt weight](appendix-a-native-factor-halving.md#ou-factor-half-height) makes $\mu\otimes p$ stationary at epochs. Each mark then has the same source law and kernel, so $m_\ell=T$ and even global normalization preserves the mark. The [source law still changes](appendix-a-native-factor-halving.md#ou-factor-half-global-clock).
+
+The full zero law at finite positive gain gives unbounded, individually finite tilts. For this preparation the mark alone distinguishes sampling on the global raw clock from sampling at epochs. The duration rule and the [geometric comparison of two identical half steps](ch15-s05-s03-spin-minimizing-arc-signs.md#ou-spin-factor-halving) are unchanged. The probability difference selects no physical clock or master connection.
