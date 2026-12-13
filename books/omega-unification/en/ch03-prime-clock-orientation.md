@@ -720,3 +720,47 @@ Track the earliest allowed leg and the remaining full readings in the clique rec
 **A common chronological schedule.** Every qualifying pool can use leg 2 at $4:5$, leg 4 at $5:4$ and the last leg at $s=117/500$, in that order. The stable clique recursion succeeds on all six minimal pools with only the pair chosen at each step allowed to depend on previous reports.
 
 Even with all six inputs available, fixing all three pairs in advance as well as the times fails. For the triple and larger-pool tests refine the 32 final cells at $117/500$, $1/3$ and $1/\sqrt3$. For each of the fifteen pairs retain the inclusion-minimal open-cell edge sets across all legs. These lists have 130 entries in total. Any three entries with repetition have a common edge. The corresponding two words admit common reports at all three queries by the open-cell argument, including for a shared offset.
+
+**Feedback only at the last query.** On this common schedule read 03 twice. The following last-pair menus have minimum size for their pools even when the two preassigned pairs may vary.
+
+| Pool | Last pair options |
+|---|---|
+| 0123 | 02, 13 |
+| 0134 | 03, 04, 13 |
+| 0135 | 01, 03, 35 |
+| 0234 | 02, 03, 04 |
+| 0235 | 02, 03, 35 |
+| 0345 | 04, 35 |
+
+Intersect the first two stable compatibility graphs. For every maximal clique a listed last pair separates all its members. A singleton menu is excluded by the fixed-pair result. For the four three-option rows, try all ordered choices of the first two pairs and all two-option menus. A sufficiently small negative common offset puts the three queries in cells 17, 14 and 7 of legs 2, 4 and 5 respectively, numbered from zero. The last query moves just left of the added division point. In the intersection of the first two open-cell graphs there is always a clique retaining an edge for each last option. Coordinatewise intersection gives two common reports on this clique. Either last choice therefore leaves ambiguity.
+
+**Changing the schedule.** With three predetermined times and only the last pair chosen from feedback, four minimal pools admit binary feedback. Besides 0123 and 0345, use legs 2 and 4 both at $4:5$ and the final leg at $s=1/4$. For 0134 read 03 twice then choose 04 or 13. For 0235 read 03 then 02 then choose 03 or 25. The same stable clique test verifies both.
+
+For 0135 and 0234 three options remain necessary. Intersect any two inclusion-minimal open-cell graphs for the preassigned readings. If this intersection shares an edge with every minimal full-pool graph, even observing the entire pool at the predetermined last time leaves ambiguity. Otherwise test every two final pair graphs from the minimal lists. In every case a clique in the intersection contains an edge of each final graph, possibly different edges. Its common first two reports therefore defeat either choice. Enlarging any graph preserves this obstruction. The argument covers shared offsets by moving all three times slightly into cell interiors together.
+
+**Choosing the last time by feedback.** For 0135 and 0234 two options still fail when each specifies its own time and pair after the first two fixed readings, provided observations proceed chronologically. Retain minimal open-cell graphs separately for each pair and leg. For each choice of the first two graphs allow both final options independently anywhere from the later of the first two legs onward, with no order constraint inside a leg. In every case the first two graphs have a common clique containing an edge from each final graph. This suffices because the two common reports fix the chosen option. For a shared offset, avoid the finitely many cell boundaries for both potential final times and the first two times simultaneously.
+
+**The first report alone cannot suffice.** For 0135 and 0234, even the entire first report cannot reliably select a fixed two-query continuation in chronological order. For each pool the replay checks 54 retained first graphs, keeping the leg and pair labels. Each has a clique with the following property. For every two subsequent choices on the same or later legs, some edge of the clique belongs to both subsequent graphs. The edge may depend on the continuation. Give the clique's common first report. Once that report fixes both later choices, the corresponding edge supplies two words consistent with the entire transcript. For a shared offset, continuity preserves the first report on an open interval, allowing the two later times to avoid cell boundaries. Thus a guaranteed three-query strategy on these pools must use information from the second report in selecting the last query.
+
+**Two successive bits still fail.** For 0135 and 0234 the worst-case number of final options is exactly three even if the full first report can determine the second query and the two proposed final actions. For each of the 54 first graphs the replay finds a clique with the following property. For every allowed second graph and every two final options, the second graph restricted to that clique has a subclique containing an edge from each final graph. The subclique may depend on both options. Give the common first report, then use the subclique for the chosen second action and menu to give a common second report. Either final decision leaves ambiguity. With a shared offset preserve each report on a smaller open interval as above. The displayed three-option menus attain the bound.
+
+**One bit with replay.** For any $e\in\{1,2,4,5\}$ use inputs $0,3,e$. Read 03 on leg 2 at $4:5$ and on leg 5 at $s=117/500$. Then replay leg 4, choosing between $4:5$ with inputs $0,e$ and $5:4$ with inputs $0,3$. Interchanging the weights reflects the sample about the arc midpoint. For each of the four choices of $e$, every maximal clique in the intersection of the first two stable compatibility graphs is separated by one of the two replay actions. This gives a single binary decision for both 0135 and 0234. The fixed-pair exclusion proves that zero feedback cannot suffice.
+
+**Classification for triples with replay.** With two preassigned pair readings and one binary choice of a final time and pair, a triple works exactly when it contains 03. The symmetric replay above proves sufficiency. For every other mixed triple, intersect two minimal open-cell graphs for the first two readings and try every two minimal graphs for the last alternatives, with repetition and no leg ordering. In each case a clique in the intersection contains an edge from each alternative. For 012, 045, 123 and 345 the replay finds a single clique for each prefix containing an edge from every possible final graph. Even unrestricted feedback after two preassigned readings therefore fails for these four. For a shared offset keep both initial reports valid on a smaller open interval before avoiding boundaries for the selected final action.
+
+**Three replay options.** The ten remaining mixed triples each require exactly three final actions. Read the indicated pair twice, first on leg 2 at $4:5$ and then on leg 5 at $s=117/500$. Each entry in the last two columns specifies one possible pair at the indicated replay position.
+
+| Pool | Repeated pair | Leg 4 at $4:5$ | Leg 3 at $1:2$ |
+|---|---|---|---|
+| 014 | 04 | 01 | 01, 04 |
+| 015 | 15 | 01, 05 | 15 |
+| 025 | 02 | 05 | 05, 02 |
+| 124 | 24 | 24, 12 | 24 |
+| 125 | 15 | 15, 12 | 15 |
+| 134 | 13 | 34 | 34, 13 |
+| 145 | 15 | 15, 45 | 15 |
+| 234 | 24 | 23, 34 | 24 |
+| 235 | 35 | 23 | 23, 35 |
+| 245 | 24 | 24, 45 | 24 |
+
+For every row, each maximal clique in the intersection of the two initial stable compatibility graphs is separated by at least one listed replay action. The binary exclusion above proves minimality.
