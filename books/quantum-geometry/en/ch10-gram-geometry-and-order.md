@@ -291,6 +291,30 @@ Let two realizations of the binary $Z$-axis Lüders measurement use the same fix
 
 When all four means vanish, both $\eta=0$ and $\eta=1$ give probability $1/4$ to each joint outcome for every equatorial input. With a $+Z$ preparation, the first positive outcome has [probability $(1+\eta)/2$](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal), which separates the two strengths.
 
+### Recovering the strength from two readout axes {#sec-luders-paired-readout}
+
+Now keep the same preparations and use two calibrated rank-one readouts in separate runs. The unknown unitary $U$ stays the same across the two readouts and both first outcomes. Let $A_{ij}$ be the average of the two conditional means for readout $i$ and preparation $+j$, with $j=X,Y$. If $P_1,P_2$ are the calibrated projectors, define
+\[
+g=2\operatorname{Re}\Tr(P_1 P_2)-1,\qquad
+G=\begin{pmatrix}1&g\\g&1\end{pmatrix}.
+\]
+The entry $g$ is the dot product of the oriented Bloch axes. For axes that are neither parallel nor antiparallel, $|g|<1$.
+
+::: {.theorem #thm-luders-paired-readout title="Two readout axes determine the Lüders strength" lean="D5/S3/Quantum/Measurement/Instruments/LudersPairedReadout.maximum_readout_quotient"}
+For $0\le\eta\le1$ and $|g|<1$, the branch averages from the two calibrated readouts satisfy
+\[
+\max_{k\in\mathbb R^2\setminus\{0\}}
+\frac{\|A^{\mathsf T}k\|^2}{k^{\mathsf T}Gk}=1-\eta^2.
+\]
+The maximum is attained.
+:::
+
+::: {.proof #pf-luders-paired-readout}
+Let the rows of $[B\mid z]$ be the Bloch axes of $U^*P_1U$ and $U^*P_2U$, with $z$ the column of vertical coordinates. The equatorial joint law gives $A=\sqrt{1-\eta^2}\,B$. Conjugation preserves the trace pairing of the projectors, so $G=BB^{\mathsf T}+zz^{\mathsf T}$. Therefore the quotient is $(1-\eta^2)(1-(z^{\mathsf T}k)^2/(k^{\mathsf T}Gk))$. The denominator is positive for nonzero $k$. If $z\ne0$, choose $k=(-z_2,z_1)^{\mathsf T}$ to attain the upper bound. If $z=0$, every nonzero $k$ attains it. The full proof is checked by the Lean kernel.
+:::
+
+The nonnegative square root of one minus this maximum gives $\eta$. For instance, take the laboratory $X$ and $Y$ readouts and $U=I$. The branch differences vanish on both readouts, while $A=\sqrt{1-\eta^2}\,I_2$ still recovers the strength. Repeating a readout can leave the ambiguity from one axis intact. With two copies of the same readout, conjugate its axis to $Z$ at $\eta=0$ and to $X$ at $\eta=1$. Both experiments give zero conditional means on the two equatorial preparations.
+
 ## 10.3 Hairy Ball, Hopf Fibers, and the Rotor Sphere {#sec-hairy-ball-hopf-rotors}
 
 Why does local coordinate descriptions on the Bloch sphere $S^2$ inevitably run into gauge patches, phase twists, and singular poles? Why can we not simply assign a smooth tangent ruler and a smooth unit spinor $\lvert\psi(p)\rangle$ to every direction $p \in S^2$ once and for all?

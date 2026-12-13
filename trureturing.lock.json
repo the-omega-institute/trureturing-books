@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9610c93aa9a1cd4aa21275d5211b82c3c7cd9948",
-  "pinned_at": "2026-12-13T19:21:47Z",
+  "commit": "75cfb237eb7c4f76ea1c4bd243adf312cb91496d",
+  "pinned_at": "2026-12-13T20:11:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35197,8 +35197,8 @@
       "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand",
       "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverRandomizedBand.minimax",
       "kind": "theorem",
-      "statement_id": "sha256:b3cff981e72018cd1ac3decc9515f1f296f588658590f6fc60b82481e76dafb9",
-      "line": 508,
+      "statement_id": "sha256:28634f159fa8e8f614229b4df31479c5ebc1fe5b1fdc6291618d0a94e145d115",
+      "line": 520,
       "signature": "theorem minimax (N : ℕ) {h : ℝ} (hh : 0 < h) (hh' : h < π / 4) : let w",
       "axioms": [
         "Classical.choice",
@@ -42168,8 +42168,8 @@
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.admissible_table_strengths",
       "kind": "theorem",
-      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
-      "line": 438,
+      "statement_id": "sha256:1e556833dc0bb772bc2dc5c60b0cfded9943896581b0aa7f7f2526364ff4c188",
+      "line": 439,
       "signature": "theorem admissible_table_strengths (P : QubitMatrix) (hP : RankOneReadout P) (m : Bool → Bool → ℝ) : let r",
       "axioms": [
         "Classical.choice",
@@ -42181,7 +42181,7 @@
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.equatorial_joint_law",
       "kind": "theorem",
-      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
+      "statement_id": "sha256:1e556833dc0bb772bc2dc5c60b0cfded9943896581b0aa7f7f2526364ff4c188",
       "line": 137,
       "signature": "theorem equatorial_joint_law (P : QubitMatrix) (hP : RankOneReadout P) (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (U : QubitUnitary) : ∃ n : Axis, ‖n‖ = 1 ∧ star (U : QubitMatrix) * P * (U : QubitMatrix) = blochMatrix 1 n ∧ ∀ (x y : ℝ), x ^ 2 + y ^ 2 ≤ 1 → ∀ b c, joint P η U x y 0 b c = (1 + sign c * (Real.sqrt (1 - η ^ 2) * n 0 * x + Real.sqrt (1 - η ^ 2) * n 1 * y + sign b * (η * n 2))) / 4",
       "axioms": [
@@ -42194,8 +42194,8 @@
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.no_extra_equatorial_discrimination",
       "kind": "theorem",
-      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
-      "line": 417,
+      "statement_id": "sha256:1e556833dc0bb772bc2dc5c60b0cfded9943896581b0aa7f7f2526364ff4c188",
+      "line": 418,
       "signature": "theorem no_extra_equatorial_discrimination (P : QubitMatrix) (hP : RankOneReadout P) (η ξ : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (hξ : ξ ∈ Set.Icc (0 : ℝ) 1) (U V : QubitUnitary) (h : table P η U = table P ξ V) : ∀ x y : ℝ, x ^ 2 + y ^ 2 ≤ 1 → ∀ b c, joint P η U x y 0 b c = joint P ξ V x y 0 b c",
       "axioms": [
         "Classical.choice",
@@ -42207,9 +42207,22 @@
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.positive_z_marginal",
       "kind": "theorem",
-      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
-      "line": 495,
+      "statement_id": "sha256:1e556833dc0bb772bc2dc5c60b0cfded9943896581b0aa7f7f2526364ff4c188",
+      "line": 496,
       "signature": "theorem positive_z_marginal (P : QubitMatrix) (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (U : QubitUnitary) : joint P η U 0 0 1 true false + joint P η U 0 0 1 true true = (1 + η) / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/LudersPairedReadout.maximum_readout_quotient": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/LudersPairedReadout",
+      "name": "D5.S3.Quantum.Measurement.Instruments.LudersPairedReadout.maximum_readout_quotient",
+      "kind": "theorem",
+      "statement_id": "sha256:29b4512233510d478635416895dc1ad8ddbce898b172541d3781b77cd6f7982b",
+      "line": 94,
+      "signature": "theorem maximum_readout_quotient (P Q : QubitMatrix) (hP : RankOneReadout P) (hQ : RankOneReadout Q) (hn : |readoutOverlap P Q| < 1) (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (U : QubitUnitary) : IsGreatest (readoutQuotients P Q (table P η U) (table Q η U)) (1 - η ^ 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -297,6 +297,30 @@ $$
 
 例如，四个均值全为零时，$\eta=0$ 与 $\eta=1$ 都使每个赤道输入的四项联合概率各为 $1/4$。换用 $+Z$ 制备，第一步的[正结果概率](lean:D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.positive_z_marginal)为 $(1+\eta)/2$，可以直接区分这两个强度。
 
+### 由两个读出轴恢复测量强度 {#sec-luders-paired-readout}
+
+保持原来的两种制备，分别使用两个已校准的秩一读出。两个读出设置和第一个测量的两个分支都使用同一个未知酉算符 $U$。记 $A_{ij}$ 为第 $i$ 个读出在 $+j$ 制备上的两个分支条件均值的平均，$j=X,Y$。设 $P_1,P_2$ 为已校准的投影，定义
+\[
+g=2\operatorname{Re}\Tr(P_1 P_2)-1,\qquad
+G=\begin{pmatrix}1&g\\g&1\end{pmatrix}.
+\]
+其中 $g$ 是两个有向 Bloch 轴的内积。两轴不共线时，$|g|<1$。
+
+::: {.theorem #thm-luders-paired-readout title="两个读出轴确定 Lüders 测量强度" lean="D5/S3/Quantum/Measurement/Instruments/LudersPairedReadout.maximum_readout_quotient"}
+当 $0\le\eta\le1$ 且 $|g|<1$ 时，两个已校准读出的分支均值满足
+\[
+\max_{k\in\mathbb R^2\setminus\{0\}}
+\frac{\|A^{\mathsf T}k\|^2}{k^{\mathsf T}Gk}=1-\eta^2.
+\]
+最大值可以取到。
+:::
+
+::: {.proof #pf-luders-paired-readout}
+令 $[B\mid z]$ 的两行分别为 $U^*P_1U$ 和 $U^*P_2U$ 的 Bloch 轴，其中列向量 $z$ 收集两个纵向坐标。赤道联合分布给出 $A=\sqrt{1-\eta^2}\,B$。酉共轭保持两个投影的迹配对，所以 $G=BB^{\mathsf T}+zz^{\mathsf T}$。因此商等于 $(1-\eta^2)(1-(z^{\mathsf T}k)^2/(k^{\mathsf T}Gk))$。对非零 $k$，分母为正。若 $z\ne0$，取 $k=(-z_2,z_1)^{\mathsf T}$ 即达到上界。若 $z=0$，任意非零 $k$ 都达到上界。完整证明由 Lean 内核检查。
+:::
+
+用一减去这个最大值，再取非负平方根，就得到 $\eta$。例如，选实验室 $X,Y$ 方向的读出并令 $U=I$。两组读出的分支差都为零，但 $A=\sqrt{1-\eta^2}\,I_2$ 仍可恢复强度。重复使用同一个读出可能保留单轴测量的不确定性。把同一个读出复制两次，在 $\eta=0$ 时把它的轴共轭到 $Z$，在 $\eta=1$ 时共轭到 $X$。两个实验在这两种赤道制备下都给出全零的条件均值表。
+
 ## 10.3 毛球、霍普纤维与旋转器球 {#sec-hairy-ball-hopf-rotors}
 
 既然球面上的局部坐标与连续移动处处受制于路径依赖与相位扭转，为什么我们不能干脆在布洛赫球面 $S^2$ 的每一个方向 $p \in S^2$ 上，都事先钉死一根平滑变化的“标准切向量尺子”和“标准零相位旋量代表元”，从而一劳永逸地消灭贝里相位与规范坐标卡切换？
