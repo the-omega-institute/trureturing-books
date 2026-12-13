@@ -537,3 +537,41 @@ $$
 Indeed on any fixed half-line bounded away from zero the divided difference estimate gives uniform convergence of the denominator divided by $s^2\operatorname{Var}_\theta X$ to $1/16$. Near zero the same normalized denominator stays above $1/32$.
 
 Clipping and inversion now give the upper estimate, capped at one by the zero estimator. For the reverse direction fix any interior $\theta,t$ with nonzero clock derivative. Increase $\theta$ until the endpoint reading drops by $2\epsilon$, possible locally when $\epsilon/h\to0$. By the mean value theorem the increment is asymptotic to $32\epsilon/(s^2\operatorname{Var}_\theta X)$. Endpoint sufficiency gives common midpoint data, so half the resulting clock separation is a lower bound. Taking the supremum proves the equivalent. For the order estimate at all noise levels use a fixed small parameter increment times $\min(1,\epsilon/h)$ in the same argument, since locally the endpoint derivative is $O(h)$ and the chosen clock derivative stays bounded away from zero.
+
+### Adapting the window to the clock
+
+Keep the fixed spectrum and deterministic error $\epsilon$ per reading of $Q$. Now allow sequential choices of $v$ within the explicit moment window for every parameter still compatible with the data. Write $\theta\ge h$ and fix a sufficiently small constant $H_0>h$. For all sufficiently small positive $\epsilon$, uniform clock error $O(\epsilon)$ is attainable with
+$$
+O\left(1+\frac{\log(H_0/h)}{\log(1/\epsilon)}\right)
+$$
+readings. The constants are independent of $h$. This order is necessary even for a sufficiently small fixed accuracy under the same window restriction.
+
+Write $r=\min(\theta,H_0)$ and let $0<b\le r$ be a certified lower bound. At $v=c\sqrt b$ with the previous fixed $c$, there are constants $0<A<B$ such that
+$$
+A b/r\le Q_\theta(v)\le B b/r.
+$$
+Indeed $r\mathbb E_\theta X$ is bounded above and away from zero by the scaled moment limit and monotonicity. Integrating the derivative estimate for $f_v$ gives an error at most $v^4\mathbb E_\theta X^2/12$ around $v^2\mathbb E_\theta X/16$, negligible by the window condition. Both window conditions hold by the preceding limits at $b$.
+
+Start at $b=h$. At $b=H_0$ use the fixed half-line inversion. Otherwise take the reading $y$. If $y\le3\epsilon$, replace $b$ by $Ab/(4\epsilon)$ and repeat. This remains a lower bound since $Q_\theta(v)\le4\epsilon$. If $y>3\epsilon$, set
+$$
+b'=\frac{Ab}{y+\epsilon}.
+$$
+Then $Ar/(2B)\le b'\le r$ because $y+\epsilon\le2Q_\theta(v)$. Take one final reading at $c\sqrt{b'}$ and invert on the parameters consistent with the first reading of this step and the certified bound. More explicitly, restrict to $b'\le r\le 2Bb'/A$, clip to the closed reading range and invert, allowing the limiting clock at infinity.
+
+For this last inversion the ratio $|\partial_\theta C_\theta(t)|/\operatorname{Var}_\theta X$ is uniformly $O(r)$ by Cauchy–Schwarz at zero and the first-gap bound elsewhere. The final reading derivative has magnitude at least $c^2 b'\operatorname{Var}_\theta X/32$. Hence the error is $O(\epsilon)$ uniformly in real time. The repeated updates multiply $b$ by $A/(4\epsilon)$, proving the count.
+
+For necessity follow a deterministic strategy on all-zero answers. Suppose all $\theta\ge b$ are still possible with $b\le H_0$. The explicit moment restriction at $b$ forces $v^2\le Kb$ by the scaled moments. Since $|Q_\theta(v)|\le 2v^2\mathbb E_\theta X$, zero remains possible for all $\theta\ge K'b/\epsilon$ whenever $K'b/\epsilon\le H_0$, for a fixed sufficiently large $K'$. This follows by monotonicity of the mean and its upper bound at the new floor. Beginning at $h$, the strategy cannot stop while this argument retains both $H_0$ and $2H_0$ if the required error is less than half their clock distance. That distance is positive by the distinct second moments. Iteration gives the stated lower order, including the need for at least one reading.
+
+### A fixed number of readings
+
+For each fixed integer $k\ge1$, the minimax uniform clock error with at most $k$ adaptive readings satisfies
+$$
+E_k(h,\epsilon)\asymp_k\min\{1,\max(\epsilon,\epsilon^k/h)\}.
+$$
+Indeed run the rule above until one reading remains. An earlier large response allows the final inversion with error $O(\epsilon)$. If every previous response was small, the certified floor is $b=h(A/(4\epsilon))^{k-1}$. The last reading at $c\sqrt b$ then gives error $O(\epsilon/b)$ by the fixed-window bound, capped at one by the zero estimate. Reaching $H_0$ earlier permits immediate fixed half-line inversion.
+
+For the lower bound choose a fixed short parameter interval starting at $H_0$ on which the derivative of one clock value has constant sign and magnitude bounded below. This exists by the small-lag expansion. On this interval $|\partial_\theta Q_\theta(v)|\le Dv^2$ for a fixed $D$ by the covariance formula and $|f_v(X)|\le2v^2X$. Every permitted query while even one parameter in this interval remains feasible has bounded $v$. Two parameters there separated by a sufficiently small constant times $\epsilon$ therefore admit common midpoint answers recursively at every step, giving the $\epsilon$ lower bound.
+
+Set $b=h(K'/\epsilon)^{k-1}$. If $b>H_0$, the preceding bound suffices since $\epsilon^k/h<(K')^{k-1}\epsilon/H_0$. Otherwise answer zero for the first $k-1$ readings. The entire fixed interval remains possible, and the last query satisfies $v^2\le Kb$. A pair in the interval separated by a small constant times $\min(1,\epsilon/b)$ admits a common final midpoint answer. Half their clock distance proves the remaining lower bound. Stopping earlier on this history leaves the whole interval unresolved.
+
+Thus a fixed budget $k$ achieves $O(\epsilon)$ exactly when $h=\Omega(\epsilon^{k-1})$. For $h=H_0\epsilon^\alpha$ with fixed $\alpha>0$ the least such budget is $1+\lceil\alpha\rceil$. When $\log(H_0/h)/\log(1/\epsilon)\to\infty$ and $\epsilon\to0$, the leading multiplier of that ratio in the required count is one. Indeed the upper and lower iteration denominators are $\log(A/(4\epsilon))$ and $\log(K'/\epsilon)$, and rounding and the final readings cost only a bounded additive term.
