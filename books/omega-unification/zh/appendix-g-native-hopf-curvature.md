@@ -390,3 +390,150 @@ $$
 \sim H\log H/(2\pi Z),
 $$
 其中 $Z$ 是原高斯归一化常数。这确定了 $Z$，进而确定每个重数。在 RH 假设下，这些数据给出素数显式公式所需的非平凡零点。上述局部加权误差估计没有给出含噪数据解析延拓的误差界。
+
+### 有限次含噪遗憾读数能确定什么
+
+固定 $Q$ 的短时适用范围内的 $a>0$ 和目标时刻 $t>a$。设存在 $b>0$ 使 $\mathbb E e^{b\gamma^2}\le M$，高斯时钟在 $b<\sigma^2/2$ 时满足此条件。设每次 $Q$ 读数的绝对误差至多为 $\epsilon$（将遗憾误差乘以 $81/10$）。无需校准二阶矩。
+
+在 $a\sqrt{j/n}$ 处取读数，以 $z=j/n$ 为变量作多项式插值，其中 $j=0,\ldots,n$，原点使用精确零值。将 $z^k$ 的系数除以
+$$
+c_k=1+4^{-k}-2(9/16)^k,\qquad 1\le k\le n.
+$$
+在 $u=(t/a)^2$ 处求值后用一减去该值。记 $P_n(L)=M(L^2/(b(n+2)))^{n+1}$，则所得估计满足
+$$
+|\widehat C(t)-C(t)|\le P_n(t)+8[2e(1+u)]^n(\epsilon+4P_n(a)).
+$$
+
+事实上，由下一偶次项的泰勒余项界和 $\mathbb E\gamma^{2n+2}\le M(n+1)!/b^{n+1}$，余弦均值的 $2n$ 次泰勒多项式在 $[-L,L]$ 上的误差至多为 $P_n(L)$。伸缩差分将时间平方的每个非常数项系数乘以 $c_k\ge1/8$（在一阶取得最小值）。对节点 $j/n$ 的拉格朗日基多项式，将系数绝对值按 $u^k$ 加权求和。分子各因子用 $1+u$ 控制，所得上界为 $(1+u)^n n^n/(j!(n-j)!)$。对节点求和并用 $n!\ge(n/e)^n$ 即得估计。记 $\ell=\log(1/\epsilon)$，噪声充分小时取 $n=\lceil2\ell/\log\ell\rceil$，固定参数下误差至多为 $\epsilon\exp(O(\ell/\log\ell))$。
+
+### 为什么固定放大倍数不够
+
+考虑具有共同指数矩上界的更广泛正频率分布族。此处比较的分布没有改变黎曼 ζ 函数的零点。即使能读取整个含噪区间，在对数尺度上通常仍需同阶的指数修正。
+
+令 $J$ 服从参数为 $2n,1/2$ 的二项分布。选 $d>0$ 使 $dt<1$，且对每个正整数 $n$，$d\sqrt n$ 都不是整数。分别以 $J$ 为偶数和奇数为条件，将频率 $d+(J-n)/\sqrt n$ 取绝对值折叠。对 $0<b<1/2$，两族分布均具有所需的一致指数矩界。事实上，Hoeffding 不等式给出 $|J-n|/\sqrt n\ge v$ 的条件概率至多为 $4e^{-v^2}$。折叠频率的平方至多为 $2d^2+2(J-n)^2/n$。由有限差分，$n>2$ 时两种分布的二阶和四阶矩相同，故由矩判据可取共同的充分小观测窗口。
+
+由二项式定理，两个余弦均值之差为
+$$
+2(-1)^n\cos(dx)\sin^{2n}(x/(2\sqrt n)).
+$$
+因此两条 $Q$ 曲线在 $[0,a]$ 上相差至多 $2\epsilon_n$，其中 $\epsilon_n=4(a/(2\sqrt n))^{2n}$。两者的中点是任一分布容许的观测。在 $t$ 处，对此观测的任何估计至少在一种分布上的误差达到
+$$
+\cos(dt)\sin^{2n}(t/(2\sqrt n))\ge c(t,d)\epsilon_n(t/a)^{2n}
+$$
+其中存在正常数使该式对所有充分大的 $n$ 成立，因为当 $y=t/(2\sqrt n)$ 时，$(\sin y/y)^{2n}\to e^{-t^2/12}$。由 $\log(1/\epsilon_n)=n\log n+O(n)$，沿该序列得到与上界同阶的对数修正。这一障碍涉及矩先验下的外推，对更窄的算术分布族不提供下界。
+
+当 $\epsilon_n\le\epsilon<\epsilon_{n-1}$ 时，同一对分布仍适用，且 $\epsilon_{n-1}/\epsilon_n=(4n/a^2)(n/(n-1))^{n-1}\le4en/a^2$。二阶矩为 $d^2+1/2$，由尾估计知四阶矩一致有界。固定共同的充分小的 $a$，取满足上述一致矩界且包含这些分布对的分布族。由于 $n$ 的多项式因子可被 $(t/a)^{2n}$ 吸收，确定性有界噪声下的最优最坏情形误差为 $\epsilon\exp(\Theta(\ell/\log\ell))$。
+
+### 对数放大的精确渐近式
+
+记 $\mathcal E(\epsilon)$ 为从 $[0,a]$ 上带有确定性一致噪声 $\epsilon$ 的 $Q$ 估计 $C(t)$ 时的极小极大绝对误差。取满足 $\mathbb E e^{b\gamma^2}\le M$ 和 $\mu_2\ge m_0>0$ 的全部正频率分布，其中 $e^{bm_0}<M$。由四阶矩界可在共同的短时窗口内选取 $a$。固定 $t>a$，记 $L=\log\ell$，则
+$$
+\log\frac{\mathcal E(\epsilon)}{\epsilon}
+=\operatorname{arcosh}(2u-1)\left(\frac{\ell}{L}+\frac{\ell\log L}{L^2}\right)
++O(\ell/L^2).
+$$
+上界仅需有限次读数。下界用到了频率分布可以变化这一条件。
+
+对原点取零的多项式令 $\mathcal Bp(z)=p(z)+p(z/4)-2p(9z/16)$。各正次单项式上的特征值为 $c_k$。记 $q=\mathcal Bp$，所有范数取在 $[0,1]$ 上，则
+$$
+|p'(0)|=8|q'(0)|,\qquad
+\|p''\|_\infty\le(128/39)\|q''\|_\infty.
+$$
+这是因为两项伸缩后二阶导数的权重之和为 $89/128$。对次数至多为 $n\ge1$ 的多项式，两次应用马尔可夫多项式不等式再积分，得到 $\|p\|_\infty\le 24n^4\|q\|_\infty$。
+
+将时间平方变量 $z=(x/a)^2$ 均分为 $4n^2$ 段。在原点取零且次数至多为 $n$ 的多项式中，选取与读数的最大偏差最小者。对 $D(a\sqrt z)$ 的泰勒多项式施加变换后，拟合误差至多为 $\epsilon+4P_n(a)$。因此拟合多项式与该变换后多项式之差的网格范数至多为上述数值的两倍。由马尔可夫导数界为一致范数的 $2n^2$ 倍，该差的一致范数至多为其网格范数的两倍。反演 $\mathcal B$ 后，在 $u>1$ 处使用切比雪夫极值不等式。用一减去估计值，所得误差至多为
+$$
+P_n(t)+96n^4 T_n(2u-1)(\epsilon+4P_n(a)).
+$$
+取满足 $n\log n-Cn\ge\ell$ 的最小充分大整数，其中固定常数 $C$ 取得足够大，使两个泰勒余项均小于 $\epsilon$。
+
+反过来，选取 $d>\sqrt{m_0}$，满足 $e^{bd^2}<M$、$\cos(dt)\ne0$ 且 $d\sqrt n$ 从不为整数。考虑
+$$
+f_n(x)=\cos(dx)\left[T_n\left(2\frac{1-\cos(x/\sqrt n)}{1-\cos(a/\sqrt n)}-1\right)-(-1)^n\right].
+$$
+对充分大的 $n$，该函数在零点取零，在观测区间上绝对值至多为二。在 $t$ 处内部自变量为 $2u-1+O(1/n)$，故 $\log|f_n(t)|=n\operatorname{arcosh}(2u-1)+O(1)$。
+
+按余弦展开并将所有频率折叠到正半轴。所得符号测度总质量为零，支撑点至多为 $d+\sqrt n$，总变差至多为 $(Kn)^n$，其中 $K$ 为固定常数。事实上，内部余弦仿射式的系数绝对值之和为 $O(n)$，余弦乘积展开后的系数绝对值之和至多为两个原和的乘积，再用切比雪夫递推式归纳即可。将测度乘以 $\epsilon/4$，取满足 $n\log n+Cn\le\ell$ 的最大充分大整数，必要时增大 $C$。缩放后的总变差乘以 $e^{b(d+\sqrt n)^2}$ 趋于零。在约当分解的正负两部分各自在 $d$ 处补入相同质量，使两者成为概率测度。其指数矩和二阶矩分别趋于 $e^{bd^2}$ 和 $d^2$，故均属于所取分布族。两条 $Q$ 曲线相差至多 $2\epsilon$，而目标值相差 $\epsilon|f_n(t)|/4$。取中点数据即得下界。
+
+由代入和中值定理，两种次数选择都给出 $n=\ell/L+\ell\log L/L^2+O(\ell/L^2)$。由 $T_n(2u-1)=\cosh(n\operatorname{arcosh}(2u-1))$，上下界在所述精度内一致。
+
+### 固定黎曼零点谱的一次读数
+
+现在固定[高斯素数时钟](ch03-prime-clock-orientation.md)中实际的正纵坐标及重数。只允许 $\theta=\sigma^2/2\ge\theta_0>0$ 变化。令 $X=\gamma^2$，其不同取值为 $x_1<x_2<\cdots$，记在 $\theta_0$ 下 $x_1$ 的概率为 $p_0$。置 $\Delta=x_2-x_1$。对独立同分布的 $X,Y$，在 $\theta_0$ 下定义
+$$
+H=\frac{\mathbb E[(X-Y)^2(X+Y)]}{\mathbb E[(X-Y)^2]}.
+$$
+选定读数时刻 $s>0$，使 $s^2H\le1/8$ 且 $(5s/2)^2\mathbb E_{\theta_0}X^2/\mathbb E_{\theta_0}X\le10^{-12}$。后一条件在整个分布族内成立，因为该比值是将权重乘以 $X$ 后的均值，随指数倾斜参数递减。于是
+$$
+\sup_{t\in\mathbb R}|C_\theta(t)-C_\eta(t)|
+\le \frac{64}{s^2 p_0\Delta}|Q_\theta(s)-Q_\eta(s)|.
+$$
+
+令 $g_v(X)=1-\cos(v\sqrt X)$，$f=g_s+g_{s/2}-2g_{3s/4}$，则 $Q_\theta(s)=\mathbb E_\theta f$。正弦余项给出 $|g_v'(X)-v^2/2|\le v^4X/12$，故 $|f'(X)-s^2/16|\le s^4 X/6$。用协方差的独立副本恒等式，并在两个自变量之间积分，得
+$$
+\left|\frac{\operatorname{Cov}_\theta(X,f(X))}{\operatorname{Var}_\theta X}-\frac{s^2}{16}\right|\le s^4H/12.
+$$
+事实上，差商误差至多为 $s^4(X+Y)/12$。计算其加权平均时，联合分布按 $(X-Y)^2$ 重新加权。此时 $X+Y$ 的均值随 $\theta$ 递减，因为其导数等于方差的负值。高斯可和性保证以上求导合法。因此 $-\partial_\theta Q_\theta(s)\ge s^2\operatorname{Var}_\theta X/32>0$。
+
+首个原子的概率至少为 $p_0$，由独立副本公式得 $\operatorname{Var}_\theta X\ge p_0\Delta\,\mathbb E_\theta(X-x_1)$。将余弦中心化并从 $X$ 中减去 $x_1$，得 $|\partial_\theta C_\theta(t)|\le2\mathbb E_\theta(X-x_1)$。积分即得结论。
+
+将含噪读数投影到闭值域，计入集中于 $x_1$ 的极限点质量，再按单调性反演。上述常数乘以噪声即控制恢复后整个时钟的误差。即使使用 $[0,s]$ 上全部读数，这个误差阶也无法改进。在参数域内部的紧区间上，各读数的导数一致有界，而固定充分小的非零时滞时，$\partial_\theta C_\theta(t)=t^2\operatorname{Var}_\theta X/2+O(t^4)$ 一致远离零。因此取相距噪声乘以某个小正常数的两个参数，就能得到共同的中点数据。参数本身在整个半轴上没有一致反演界，因为当 $\theta\to\infty$ 时读数收敛。
+
+### 端点充分性与首个谱隙
+
+在同一窗口中，任意两条读数曲线在 $[0,s]$ 上的一致距离等于它们在 $s$ 处的距离。令 $f_v=g_v+g_{v/2}-2g_{3v/4}$。记 $y=v\sqrt X$，则
+$$
+\partial_X\partial_v g_v(X)=\tfrac v4(\sin y/y+\cos y).
+$$
+它与 $v/2$ 之差的绝对值至多为 $v^3X/6$。由 $1+2^{-4}+2(3/4)^4<2$，$f_v$ 的混合导数与 $v/8$ 之差的绝对值至多为 $v^3X/3$。同样的独立副本估计给出
+$$
+-\partial_v\partial_\theta Q_\theta(v)\ge\operatorname{Var}_\theta X\,(v/8-v^3H/6)>0
+\quad(0<v\le s).
+$$
+积分即得距离结论。
+
+令 $z=e^{-\Delta\theta}$，$z_0=e^{-\Delta\theta_0}$，$q(z)=Q_\theta(s)$。则 $q$ 在 $[0,z_0]$ 上连续可微，导数有上界和严格正的下界。只需检验零点。以 $m_j$ 表示 $x_j$ 对应的重数，将所有权重除以首项。其余比值为 $(m_j/m_1)z^{(x_j-x_1)/\Delta}$，其中 $j\ge2$。由 $z_0$ 处的高斯可和性，比值级数及其一阶导数级数均一致收敛。因此
+$$
+q'(0)=A=\frac{m_2}{m_1}(f_s(x_2)-f_s(x_1))>0.
+$$
+事实上，独立副本的权重给出 $H\ge x_1+x_2$，故前述差商界保证正性。
+
+设 $\theta_0\le\theta\le U$，读数的一致绝对噪声至多为 $\epsilon$。仅用端点或使用整条曲线估计 $\theta$ 的精确极小极大绝对误差均为
+$$
+\frac{1}{2\Delta}\max\{\log(w/z): e^{-\Delta U}\le z\le w\le z_0,\ q(w)-q(z)\le2\epsilon\}.
+$$
+取端点读数所容许的参数区间中点即得上界。任一可行参数对都能以两条完整曲线的中点为共同观测，故反向不等式也成立。
+
+当 $U\to\infty$ 和 $\epsilon\downarrow0$ 同时成立时，该误差渐近等于
+$$
+\frac{1}{2\Delta}\log(1+2\epsilon e^{\Delta U}/A).
+$$
+下界取 $z=e^{-\Delta U}$ 为起点，将读数增加 $2\epsilon$。坐标增量为 $(2/A+o(1))\epsilon$。达到最大值的参数对必有 $z\to0$，因为远离零时对数比值为 $O(\epsilon)$，而下界除以 $\epsilon$ 趋于无穷。于是 $w\to0$，由导数连续性得到相同的渐近上界。因此在扩张的参数区间上一致恢复的充要条件为 $\epsilon e^{\Delta U}\to0$。
+
+### 高斯宽度下界趋于零
+
+令参数范围为 $\theta\ge h$，其中 $h\downarrow0$。固定 $0<c\le10^{-7}$，取 $s=c\sqrt h$。用实时间上的一致范数衡量整个时钟的误差，设读数区间 $[0,s]$ 上确定性噪声至多为 $\epsilon$，允许任意有界函数作为估计，记极小极大误差为 $E(h,\epsilon)$。则
+$$
+E(h,\epsilon)\asymp\min(1,\epsilon/h).
+$$
+进一步，当噪声为正且 $\epsilon/h\to0$ 时，
+$$
+E(h,\epsilon)\sim\frac{16K}{c^2}\frac{\epsilon}{h},\qquad
+K=\sup_{\theta>0,\,t\in\mathbb R}
+\frac{|\partial_\theta C_\theta(t)|}{\operatorname{Var}_\theta X}.
+$$
+
+为核对观测窗口，使用黎曼–冯·曼戈尔特计数公式得到
+$$
+\lim_{h\downarrow0}\mathbb E_h[(hX)^j]=\Gamma(j+1/2)/\Gamma(1/2),\quad j=1,2,3.
+$$
+事实上，令 $y=\sqrt h\,\gamma$，将计数函数与 $y^{2j}e^{-y^2}$ 的导数的相反数相乘后积分。将换元后的计数除以 $h^{-1/2}\log(1/h)$，所得极限为 $y/(4\pi)$，且一致上界为 $1+y^2$ 的常数倍。用控制收敛定理并除以 $j=0$ 的结果即得公式。因此在 $h$ 处计算 $H$ 时，$hH\to3$ 且 $h\mathbb E_hX^2/\mathbb E_hX\to3/2$。当 $h$ 充分小时，两个读数条件均成立。
+
+由柯西–施瓦茨不等式和 $\operatorname{Var}_\theta X\sim1/(2\theta^2)$，定义 $K$ 的比值在 $\theta\downarrow0$ 时一致趋于零。在其余任意远离零的半轴上，首个谱隙估计保证其有界，而短时展开保证某处为正。故
+$$
+\sup_{\theta\ge h,t\in\mathbb R}
+\frac{s^2|\partial_\theta C_\theta(t)|}{|\partial_\theta Q_\theta(s)|}\longrightarrow16K.
+$$
+事实上，在任意固定的远离零的半轴上，由差商估计，分母除以 $s^2\operatorname{Var}_\theta X$ 后一致趋于 $1/16$。在零点附近，同一归一化分母仍大于 $1/32$。
+
+将读数投影到闭值域后反演即得上界，另取恒零估计可将上界限制为一。反向估计中，在内部固定时钟导数非零的任意 $\theta,t$。增大 $\theta$ 直到端点读数下降 $2\epsilon$，当 $\epsilon/h\to0$ 时这可在局部实现。由中值定理，增量渐近等于 $32\epsilon/(s^2\operatorname{Var}_\theta X)$。由端点充分性，两者可有共同的中点数据，故时钟距离的一半给出下界。取上确界即得渐近等价式。对任意噪声水平，在同一论证中取固定小常数乘以 $\min(1,\epsilon/h)$ 作为参数增量即可得到阶估计，因为局部端点导数为 $O(h)$，且所选时钟导数一致远离零。
