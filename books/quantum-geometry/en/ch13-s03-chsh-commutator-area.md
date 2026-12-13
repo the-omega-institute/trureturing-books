@@ -150,6 +150,43 @@ Under the two-point hypothesis $\operatorname{spectrum}_{\mathbb R}C\subseteq\{N
 
 The two-qubit roots appear in the CHSH analysis of Valcarce, Zivy, Sangouard, and Sekatski. Kaniewski uses Jordan's lemma to reduce pairs of Hermitian involutions to blocks of size at most two. The argument here gives the multiplicities directly on the commutator eigenspaces. [Valcarce et al.](https://doi.org/10.1103/PhysRevResearch.4.013049) · [Kaniewski](https://doi.org/10.1103/PhysRevResearch.2.033420)
 
+The algebra behind the sign pairing also determines every odd trace of the CHSH operator. Write $\Tr$ for the ordinary matrix trace, so $\Tr I=D$. Use the same $S$ and $C=-K\otimes_{\mathrm K}L$ as above.
+
+::: {.theorem #thm-chsh-odd-trace-moments title="Odd CHSH traces and cancellation of mixed terms" lean="D5/S3/QuantumBounds/CHSHTraceMoments.trace_odd_pow_mul_area_pow D5/S3/QuantumBounds/CHSHTraceMoments.trace_odd_pow"}
+Let the local index types be finite with decidable equality. If $A_0^2=A_1^2=I$ and Bob’s matrices are arbitrary, then for all natural numbers $r,k$,
+$$
+\Tr(S^{2r+1}C^{k+1})=0 .
+$$
+If $B_0^2=B_1^2=I$ also holds, then for every natural number $r$,
+$$
+\Tr(S^{2r+1})=4^r\Tr S .
+$$
+:::
+
+::: {.proof #pf-chsh-odd-trace-moments}
+Use the lifted commutators $P=K\otimes_{\mathrm K}I$ and $Q=I\otimes_{\mathrm K}L$. Alice’s involution equations give $PS=-SP$, so $P$ anticommutes with $R=S^{2r+1}$. Also $PQ=QP=-C$ and hence $PC=CP$. Set $T=RQC^k$. The two multiplication orders give $PT=RC^{k+1}$ and $TP=-RC^{k+1}$. Their traces agree by cyclicity, which forces the mixed trace to vanish.
+
+The algebra in [@prop-landau-area-square] uses the four square-one equations and gives $S^{2r+3}=S^{2r+1}(4I+C)$. Its trace is $4\Tr(S^{2r+1})$ by the first identity at $k=0$. Induction from $r=0$ gives the second formula. The full proof is checked by the Lean kernel.
+:::
+
+For the Hermitian observables discussed above, on the $C=0$ sector, the roots $+2$ and $-2$ can have different multiplicities. Each odd power multiplies their trace contribution by $4^r$. For instance, take $A_0=B_0=Z\oplus 1$ and $A_1=B_1=X\oplus 1$ with the Pauli matrices $X,Z$. All four local traces are $1$, so the trace formula above gives $\Tr S=2$ and the theorem gives $\Tr(S^3)=8$.
+
+The even traces retain information about nonzero commutator sectors.
+
+::: {.theorem #thm-chsh-even-trace-moments title="Even CHSH traces from local commutators" lean="D5/S3/QuantumBounds/LandauIdentity/Involutions.trace_even_pow_of_sq_eq_one"}
+Under the four square-one equations, for each natural number $r$, let $E_r$ be the set of even integers from $0$ to $r$. Then
+$$
+\Tr(S^{2r})=\sum_{j\in E_r}
+\binom{r}{j}4^{r-j}\Tr(K^j)\Tr(L^j).
+$$
+:::
+
+::: {.proof #pf-chsh-even-trace-moments}
+Expand $(4I+C)^r$. Conjugation by $A_0$ sends $K$ to $-K$, and conjugation by $B_0$ sends $L$ to $-L$, so the local odd traces vanish. The Kronecker trace factors, and the sign in $C$ is positive at every surviving power. The full proof is checked by the Lean kernel.
+:::
+
+In equal local dimensions this is the ordinary-trace form of Yin et al.’s normalized expansion. [Yin et al., equation (8)](https://arxiv.org/pdf/1512.00223#page=3)
+
 ::: {.figure src="ch13-spectrum"}
 **Two-qubit CHSH roots as the area parameter varies.** The four magenta curves are $\pm\sqrt{4+N}$ and $\pm\sqrt{4-N}$. For $0<N<4$ each root occurs once in the two-qubit example. At $N=0$ the roots meet at $\pm2$, each twice for the traceless Pauli observables used here. At $N=4$ the inner roots meet at zero, of multiplicity two, while each outer root occurs once.
 :::

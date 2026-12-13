@@ -150,6 +150,43 @@ $$
 
 Valcarce、Zivy、Sangouard 和 Sekatski 的 CHSH 分析给出了双比特的根。Kaniewski 用 Jordan 引理把厄米对合算子对约化成至多二维的块。这里的论证直接在换位子特征空间上确定重数。[Valcarce 等](https://doi.org/10.1103/PhysRevResearch.4.013049) · [Kaniewski](https://doi.org/10.1103/PhysRevResearch.2.033420)
 
+谱的正负配对所用的代数关系也决定了 CHSH 算子的所有奇次迹。这里 $\Tr$ 是普通矩阵迹，满足 $\Tr I=D$。仍用上文的 $S$ 和 $C=-K\otimes_{\mathrm K}L$。
+
+::: {.theorem #thm-chsh-odd-trace-moments title="CHSH 奇次迹与混合项消去" lean="D5/S3/QuantumBounds/CHSHTraceMoments.trace_odd_pow_mul_area_pow D5/S3/QuantumBounds/CHSHTraceMoments.trace_odd_pow"}
+设两侧的矩阵指标类型有限，且相等可判定。若 $A_0^2=A_1^2=I$，Bob 的矩阵任意，则对所有自然数 $r,k$，
+$$
+\Tr(S^{2r+1}C^{k+1})=0 .
+$$
+若还满足 $B_0^2=B_1^2=I$，则对每个自然数 $r$，
+$$
+\Tr(S^{2r+1})=4^r\Tr S .
+$$
+:::
+
+::: {.proof #pf-chsh-odd-trace-moments}
+沿用提升到两个张量因子的换位子 $P=K\otimes_{\mathrm K}I$ 与 $Q=I\otimes_{\mathrm K}L$。Alice 的对合方程给出 $PS=-SP$，因此 $P$ 与 $R=S^{2r+1}$ 反交换。又有 $PQ=QP=-C$，所以 $PC=CP$。令 $T=RQC^k$，按两种次序相乘分别得 $PT=RC^{k+1}$ 与 $TP=-RC^{k+1}$。迹的循环性使两者的迹相等，故混合项的迹为零。
+
+[@prop-landau-area-square] 的代数展开只用到四个平方等式，因此 $S^{2r+3}=S^{2r+1}(4I+C)$。取第一式中的 $k=0$，得到 $\Tr(S^{2r+3})=4\Tr(S^{2r+1})$。从 $r=0$ 归纳即得第二式。完整证明由 Lean 内核检查。
+:::
+
+回到上文的厄米观测量。在 $C=0$ 的扇区，根 $+2$ 与 $-2$ 的重数可以不同。取奇次幂时，这一扇区对迹的贡献乘上 $4^r$。例如用泡利矩阵 $X,Z$ 取 $A_0=B_0=Z\oplus 1$ 及 $A_1=B_1=X\oplus 1$。四个局部矩阵的迹都是 $1$，上文的迹公式给出 $\Tr S=2$，从而该定理给出 $\Tr(S^3)=8$。
+
+偶次迹保留了非零换位子扇区的信息。
+
+::: {.theorem #thm-chsh-even-trace-moments title="由局部换位子计算 CHSH 偶次迹" lean="D5/S3/QuantumBounds/LandauIdentity/Involutions.trace_even_pow_of_sq_eq_one"}
+设四个平方等式均成立。对每个自然数 $r$，令 $E_r$ 为 $0$ 到 $r$ 之间的所有偶数，则
+$$
+\Tr(S^{2r})=\sum_{j\in E_r}
+\binom{r}{j}4^{r-j}\Tr(K^j)\Tr(L^j).
+$$
+:::
+
+::: {.proof #pf-chsh-even-trace-moments}
+展开 $(4I+C)^r$。用 $A_0$ 共轭把 $K$ 变成 $-K$，用 $B_0$ 共轭把 $L$ 变成 $-L$，故两个局部换位子的奇次迹都为零。张量积的迹等于两个迹的乘积，而 $C$ 的负号在保留的偶次项里变成正号。完整证明由 Lean 内核检查。
+:::
+
+两侧维数相同时，这就是 Yin 等人的归一化展开所对应的普通迹公式。 [Yin 等人，式（8）](https://arxiv.org/pdf/1512.00223#page=3)
+
 ::: {.figure src="ch13-spectrum"}
 **双比特 CHSH 的根随面积参数变化。** 四条品红曲线为 $\pm\sqrt{4+N}$ 与 $\pm\sqrt{4-N}$。当 $0<N<4$ 时，双比特算例中四个根各出现一次。当 $N=0$ 时，根汇合为 $\pm2$，这里的无迹泡利观测量使两者各有两重。当 $N=4$ 时，内侧两根汇合为两重的零，外侧两根各出现一次。
 :::
