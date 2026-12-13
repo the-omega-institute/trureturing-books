@@ -498,3 +498,57 @@ On this boundary the stationary equation $\partial_rS(t,y(t))=0$ has a smooth so
 
 For $W(t)=S(t,y(t))$, stationarity gives $W'(t)=\partial_t S(t,y(t))$. Differentiating once more gives $W''(0)/2=Q$. The common cubic limit identifies $W'(0)=L$. The $t^5$ comparison error vanishes after division by $t^4$, and the relative directional gain supplies the coefficient for $I$.
 :::
+
+## The Anti-Diagonal Infimum Is Attained at a Unique Depth Pair
+
+::: {.theorem #thm-app-m-nyman-restricted-depth-attainment title="Unique restricted depth minimizer" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment.restricted_depth_attainment"}
+Keep the radial threshold, weights $(1,0,t^5)$, and normalized Hessian in the anti-diagonal direction from [@thm-app-m-nyman-quartic-depth-infima]. There is a depth ratio $y$, of class $C^2$ at zero, with
+$$
+y(0)=z,\qquad y'(0)=-\frac{M}{F_0''(z)}.
+$$
+The same branch satisfies $\partial_rS(t,y(t))=0$ in a two-sided neighborhood of zero. For every sufficiently small $t>0$, the feasible depth pair $x_t=(1-2ty(t),1)$ attains $I_g(t)$. Every other feasible pair has strictly larger Hessian in this direction. In particular the minimizing half-gap is $tz-t^2M/F_0''(z)+o(t^2)$.
+:::
+
+::: proof
+The finite-scale depth estimate applies to every feasible pair with value below $I_g(t)+t^5$. Indeed, its normalized excess over the joint infimum is bounded above by
+$$
+t+\frac{I_g(t)-I(t)+t^5}{t^2P},
+$$
+which tends to zero by [@thm-app-m-nyman-global-directional-gain]. Thus all these pairs have $(g/t,(1-m)/t)$ close to $(z,z)$ uniformly at a fixed small $t$.
+
+Within this sublevel set, a pair with $q=(1-m)/t>r$ strictly decreases its Hessian upon moving to $q=r$ at fixed $r=g/t$. The normalized boundary Hessian has positive second derivative in $r$ near $(0,z)$, so its stationary branch $y(t)$ strictly improves every other nearby boundary point. The implicit derivative of $\partial_rS(t,y(t))=0$ gives the displayed formula for $y'(0)$.
+
+Feasible pairs with values arbitrarily close to the infimum lie in this same sublevel set. The comparisons give $H_t(x_t)\le I_g(t)$, and feasibility gives the opposite inequality. Within the sublevel, equality requires $q=r=y(t)$. Outside the sublevel the value is at least $I_g(t)+t^5$.
+:::
+
+This result applies at the radial threshold for sufficiently small positive scales in the fixed anti-diagonal direction.
+
+## Joint minimizers and the shift in depth
+
+When direction is included in the minimization, the depths still lie on the same boundary. The optimal direction and the depth ratio along that boundary both change.
+
+::: {.theorem #thm-app-m-nyman-joint-depth-direction title="Joint minimizers and displacement from the anti-diagonal minimum" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/JointDepthDirection.joint_depth_direction_attainment"}
+Use the radial threshold, weights $(1,0,t^5)$, and normalization of [@thm-app-m-nyman-quartic-depth-infima]. Allow depths $0<u<v\le 1$ and directions on the Euclidean unit circle. Let $e_m=(1,1)/\sqrt2$ and $e_g=(-1,1)/\sqrt2$. For every sufficiently small $t>0$, the joint infimum $I(t)$ is attained at the unique depth pair $(1-2ty_J(t),1)$ and at exactly two directions $d_t$ and $-d_t$. Choose $d_t=a(t)e_m+\beta(t)e_g$ with $\beta(t)>0$. If $y_g$ is the exact minimizing anti-diagonal branch in [@thm-app-m-nyman-restricted-depth-attainment], then $y_J$ and $y_g$ are both $C^2$ at zero and satisfy
+
+$$
+y_J(0)=y_g(0)=z,\qquad
+y_J'(0)=y_g'(0)=-\frac{M}{F_0''(z)}.
+$$
+
+With the mixed-entry coefficient $K$ and collision diagonal separation $G$ of [@thm-app-m-nyman-global-directional-gain], the limits as $t\downarrow 0$ are
+
+$$
+\frac{a(t)}{t^2}\longrightarrow -\frac{K}{G},
+\qquad
+\frac{y_J(t)-y_g(t)}{t^2}\longrightarrow
+\frac{4K^2}{z G F_0''(z)}.
+$$
+:::
+
+::: proof
+Both scaled depth coordinates tend uniformly to $z$ on the sublevel set below the joint infimum plus $t^5$. The directional Hessian has positive diagonal separation there, and its mixed entry is $t^2$ times a smooth function. Exact minimization on the unit circle gives two opposite directions and subtracts $t^4$ times a smooth function from the anti-diagonal Hessian. After division by $t^2$, this correction preserves the zero-scale deficit derivative and the first derivatives of the radial stationary equation. On the localized sublevel, the resulting comparison moves the minimizing depth to the boundary, where the positive second derivative gives a unique radial minimum.
+
+At zero scale, the gain coefficient along the boundary varies with the half-gap ratio $r$ as $K^2(r/z)^4/G$. Comparing the two stationary equations and applying the mean-value theorem between their solutions gives the displacement coefficient. The full proof is checked by the Lean kernel.
+:::
+
+Both branches have upper depth $1$. The lower depth of the joint minimizer lies $8K^2t^3/(zGF_0''(z))+o(t^3)$ below that of the restricted minimizer. The comparison applies to sufficiently small positive scales at cap one, the radial threshold, and the stated weights.
