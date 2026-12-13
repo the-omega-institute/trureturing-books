@@ -204,6 +204,8 @@ The first term comes from ruling out every completion with a small common diviso
 
 <a id="robin-six-valuation-peak-sieve"></a>
 
+The derivation in this section was contributed by loning.
+
 **Finding score peaks from six trailing-zero classes (manual derivation).** For $n>5040$, set $y=\ln n$, $h=\ln64$ and $a=v_2(n)$. Write $D(n)=\sigma(n)/n$, $C=e^\gamma$, $L(n)=C\ln\ln n$, $R(n)=L(n)-D(n)$ and $T(n)=D(n)/L(n)$. Appending an arithmetic zero frame preserves the odd part and raises the factor at two from $2-2^{-a}$ to $2-2^{-a-6}$. Compare the relative increase of this factor with $\ln(y+h)/\ln y-1$. Then $T(64n)>T(n)$ exactly when $2^{a+1}<F(y)$, where
 
 $$

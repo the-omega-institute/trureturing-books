@@ -204,6 +204,8 @@ $$\left(\frac{J_s\ln64}{2Y^{3/4}}\right)^2+\frac{\sqrt Y(C\ln Y-M_s)}{C}\longrig
 
 <a id="robin-six-valuation-peak-sieve"></a>
 
+本节推导由贡献者 loning 提出。
+
 **用六档尾零找分数峰（手工推导）。** 对 $n>5040$，写 $y=\ln n$、$h=\ln64$、$a=v_2(n)$。记 $D(n)=\sigma(n)/n$、$C=e^\gamma$、$L(n)=C\ln\ln n$、$R(n)=L(n)-D(n)$，比值 $T(n)=D(n)/L(n)$。追加一个算术零帧时，奇部不变，二因子由 $2-2^{-a}$ 增至 $2-2^{-a-6}$。比较这个因子的相对增量与 $\ln(y+h)/\ln y-1$，得到 $T(64n)>T(n)$ 当且仅当 $2^{a+1}<F(y)$，其中
 
 $$

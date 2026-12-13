@@ -6,6 +6,8 @@ Let $R$ be an unknown density matrix of dimension $d=8$, with populations $p_i=R
 
 ## Robin margins along a single measured direction {#klein64-single-direction-robin-density}
 
+The derivation in this section was contributed by loning.
+
 Measure a direction once in the root octant, then subdivide the cell that contains it at each frame. To bound the probability of a small margin at a prescribed depth, first ask how much of each parent cell a specified tail can occupy.
 
 Intersect the cone of each cell with the plane $x+y+z=1$. Dividing the three integer columns that generate the cone by their coordinate sums gives the section's vertices. Call these sums the column heights, sort them as $a\le b\le c$, and write $\kappa=c/a$. If $V,W$ are the parent and child column matrices, the relative area of the child triangle is $|\det W/\det V|$ times the product of the parent heights, divided by the product of the child heights. The two tetrahedra with apex at the origin have the same altitude, so their volume ratio equals the ratio of the section areas.
@@ -397,6 +399,8 @@ Rationality can be tested through denominators. The sum of the eight matching-la
 
 ## Initial minima under independent uniform gates {#klein64-fair-robin-minima}
 
+The derivation in this section was contributed by loning. Let $D(n)=\sigma(n)/n$ and $R(n)=e^\gamma\ln\ln n-D(n)$. Write $P_t$ for the probability that the address at frame $t$ minimizes its zero-padding ray.
+
 Choose each arithmetic gate independently and uniformly. Starting from sentinel $1$ gives an address $q_t$ uniform over the integers in $[64^t,2\cdot64^t)$. Write $q_t=2^a b$ with $b$ odd, and set $C=e^\gamma$, $h=\ln64$, and $H=64C/63$. The successive differences on a zero ray are
 $$
 R(64^{k+1}q_t)-R(64^kq_t)
@@ -457,6 +461,8 @@ Consequently, for $0<a<1$, a sequence of memoryless instruments can approximate 
 **Requiring an output on every attempt ($a=1$) changes the answer.** Restrict the inputs to $R_p=\operatorname{diag}(p,1-p,0,\ldots,0)$. At each step the probability $f_k(p)$ of reporting $(0,0)$ is a polynomial of degree at most $n$. Grouping the diagonal entries of the measurement effect by the number of zeros in the input basis word gives its degree-$n$ Bernstein coefficients, all in $[0,1]$. The Cesàro averages over the first $T$ steps thus admit a coefficientwise convergent subsequence with a polynomial limit $f$. The ideal frequency $g(p)=p^2/[p^2+(1-p)^2]$ is nonpolynomial, so $f(p)\ne g(p)$ for some rational $0<p<1$. Choose subsequence lengths $T_j\ge2^j$. The empirical average of the independent indicators has variance at most $1/(4T_j)$. Chebyshev's inequality and summability imply that the observed frequency along this subsequence converges almost surely to $f(p)$ under the instrument and to $g(p)$ under the ideal law. These frequency events distinguish the two paths with worst-case total variation one under every retention schedule.
 
 ## Robin minima conditioned on the signed terminal {#klein64-terminal-robin-mean}
+
+The derivation in this section was contributed by loning.
 
 ### Joint mixing of the group and odd residues
 
@@ -523,7 +529,9 @@ Put $P=p^2$ and $Q=p^2+(1-p)^2$. Expansion in principal minors gives $\deg c_l\l
 
 ### A Robin divisibility sieve for a recorded window {#klein64-robin-record-window}
 
-An ordered address record allows a search for strictly negative margins within a measured window. Read the same blueprint over $W\ge1$ consecutive complete-frame depths under the three initial cyclic labelings. Each reader starts at the sentinel $1$ and updates $q\gets64q+g$ with its own arithmetic gate $g\in\{0,\ldots,63\}$. Write $C=e^\gamma$, $D(n)=\sigma(n)/n$, and $R(n)=C\ln\ln n-D(n)$ for the Robin margin of a legal integer $n>5040$.
+The derivation in this section was contributed by loning.
+
+An ordered address record allows a search for strictly negative margins within a measured window. Read the same blueprint over $W\ge1$ consecutive complete-frame depths under the three initial cyclic labelings. Each reader starts at sentinel $1$ at the beginning of the full blueprint, carries the prefix address into the selected window and updates $q\gets64q+g$ with its own arithmetic gate $g\in\{0,\ldots,63\}$. Write $C=e^\gamma$, $D(n)=\sigma(n)/n$, and $R(n)=C\ln\ln n-D(n)$ for the Robin margin of a legal integer $n>5040$.
 
 First find a divisibility condition required for a nonpositive margin. Suppose $y=\ln\ln n\ge31$ and some prime $p$ satisfies $p^{e+1}\le106y^3$, where $e=v_p(n)$. Multiplying by $p^{12}$ changes just one local divisor factor, giving
 $$
