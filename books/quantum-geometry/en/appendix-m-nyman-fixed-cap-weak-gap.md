@@ -455,8 +455,6 @@ The anchor mixed entry contains one factor of the half-gap $g$ and a first-order
 At the sample chosen for $I_g$, the pointwise directional gain minus $t^5$ bounds $I_g-I$ below. At the sample chosen for $I$, the pointwise gain plus $t^5$ bounds $I_g-I$ above. After division by $t^4$, both bounds have the same limit. Lean checks the comparison using approximate minimizers.
 :::
 
-This is a relative expansion for two depth-optimized infima. An absolute expansion of either infimum to fourth order remains open.
-
 ## The Two Infima Have the Same Cubic Correction
 
 ::: {.theorem #thm-app-m-nyman-cubic-depth-infima title="Common cubic correction at the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/CubicDepthInfima.cubic_depth_infima"}
@@ -475,4 +473,28 @@ Write the outer cost as $R/(2g)$ and multiply its anti-diagonal Hessian by $g^3$
 For a feasible $t^5$-approximate minimizer of $I_g$, localization gives $r,q\to z$ and feasibility gives $q\ge r>0$. Since $d(1)>0$, the leading expression $a(1)r^2+d(1)q^2+b(1)/r^3$ is at least $P$. It equals $P$ on the recovery path $(1-2tz,1)$. The two paths bound the normalized restricted infimum with the same limiting value. The relative fourth-order theorem gives $(I_g-I)/t^3\to0$, so $I$ has the same cubic coefficient.
 :::
 
-The individual fourth-order coefficients remain open.
+## The Absolute Fourth-Order Coefficients
+
+::: {.theorem #thm-app-m-nyman-quartic-depth-infima title="Fourth-order coefficients of the two infima" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/QuarticDepthInfima.quartic_depth_infima"}
+Use the radial threshold, weights $(1,0,t^5)$, optimizer $z$, and coefficients $P$ and $L$ from [@thm-app-m-nyman-cubic-depth-infima]. The positive optimizer $z$ is unique and satisfies $2(a(1)+d(1))z^5=3b(1)$. Let $S$ be a profile that gives a local $C^3$ extension about every $(0,r)$ with $r>0$ of the anti-diagonal Hessian at depths $(1-2tr,1)$ after subtracting $f(1)$ and dividing by $t^2$ for $t,r>0$ and $2tr<1$. Then $S(0,r)=F_0(r)$ for $r>0$. Set $U(r)=\partial_tS(0,r)$ and $V(r)=\tfrac12\partial_{tt}S(0,r)$, so $U(z)=L$. For $r>0$, the linear coefficient in $t$ and its derivative at $z$ are
+$$
+U(r)=-r^3\bigl(a'(1)+d'(1)\bigr)-\frac{b'(1)}{r^2},\qquad
+M=U'(z)=-3z^2\bigl(a'(1)+d'(1)\bigr)+\frac{2b'(1)}{z^3}.
+$$
+The fourth-order coefficient is
+$$
+Q=V(z)-\frac{M^2}{2F_0''(z)},\qquad
+F_0''(z)=2(a(1)+d(1))+\frac{12b(1)}{z^5}>0.
+$$
+As $t\downarrow0$, the quotient $(J(t)-f(1)-t^2P-t^3L)/t^4$ tends to $Q$ for $J=I_g$ and to $Q-K^2/G$ for $J=I$, with $K<0$ and $G>0$ as in [@thm-app-m-nyman-global-directional-gain]. The joint coefficient is strictly smaller.
+:::
+
+::: proof
+Write $r=g/t$ and $q=(1-m)/t$. The exact anchor decomposition and the pole-regularized outer Hessian give a smooth normalized Hessian near $(t,r,q)=(0,z,z)$. Its zero-time value is $a(1)r^2+d(1)q^2+b(1)/r^3$, so its partial derivative in $q$ at $(0,z,z)$ is $2zd(1)>0$. Close to this point the objective increases with $q$ at fixed $t,r$. Feasibility gives $q\ge r$, and setting $q=r$ preserves feasibility for small positive $t$ near the optimizer.
+
+Along the boundary with fixed $r>0$, the cubic path formula gives the right slope of $S(t,r)$ at zero. Since $S$ is smooth there, this slope equals $U(r)$. Differentiating the formula for $U$ in $r$ gives $M$.
+
+On this boundary the stationary equation $\partial_rS(t,y(t))=0$ has a smooth solution with $y(0)=z$. The positive second derivative in $r$ makes the branch a local minimum, with $y'(0)=-M/F_0''(z)$. A feasible trial on the branch bounds $I_g$ above. A $t^5$-approximate minimizer of $I_g$ is localized near $(0,z,z)$. Moving it to the boundary and then to the stationary branch cannot increase its value. The difference between the trial Hessian and $I_g$ is therefore at most $t^5$.
+
+For $W(t)=S(t,y(t))$, stationarity gives $W'(t)=\partial_t S(t,y(t))$. Differentiating once more gives $W''(0)/2=Q$. The common cubic limit identifies $W'(0)=L$. The $t^5$ comparison error vanishes after division by $t^4$, and the relative directional gain supplies the coefficient for $I$.
+:::
