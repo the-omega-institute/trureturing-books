@@ -147,6 +147,21 @@ $$
 
 在两点谱假设 $\operatorname{spectrum}_{\mathbb R}C\subseteq\{N,-N\}$、$0<N\le 4$ 下，两个扇区张成整个空间，各有维数 $D/2$。当 $0<N<4$ 时，四个根各有重数 $D/4$。当 $N=4$ 时，零的重数为 $D/2$，$\pm2\sqrt 2$ 各有重数 $D/4$。若 $D>0$，这些重数保证相应特征值都出现。若 $D=0$，各维数均为零，谱为空。由厄米矩阵的特征基公式 `Matrix.IsHermitian.charpoly_eq`，按上述重数将各特征值 $s$ 对应的因子 $X-s$ 相乘，即得特征多项式。两对根给出的二次因子分别是 $X^2-(4+N)$ 和 $X^2-(4-N)$，后者在 $N=4$ 时为 $X^2$。当 $D>0$ 时，外侧两个非零根的重数表明 $D$ 能被 $4$ 整除。由此得到 $\chi_S(X)=((X^2-4)^2-N^2)^{D/4}$，而 $D=0$ 时空积为 $1$。
 
+端点的重数可以直接由两侧的观测量对算出。记 $\{X,Y\}=XY+YX$ 为反对易子。
+
+::: {.theorem #thm-chsh-signed-endpoint-multiplicities title="正负 Tsirelson 端点的重数" lean="D5/S3/QuantumBounds/CHSHEndpointMultiplicity.endpointMultiplicity"}
+对上述四个有限维厄米对合算子，记 $a=\dim_{\mathbb C}\ker\{A_0,A_1\}$，$b=\dim_{\mathbb C}\ker\{B_0,B_1\}$。两侧空间可以维数不同，也允许零维。$a$ 与 $b$ 均为偶数，且
+$$
+m(2\sqrt 2)=m(-2\sqrt 2)=\frac{a}{2}\frac{b}{2}.
+$$
+因此，两侧反对易子的核都非零，当且仅当正负端点各自出现。
+:::
+
+::: {.proof #pf-chsh-signed-endpoint-multiplicities}
+对一侧观测量 $X,Y$，令 $N=\{X,Y\}$、$F=i[X,Y]$。对合方程给出 $N^2+F^2=4I$。因为 $N$ 与 $F$ 都是厄米矩阵，$F$ 的特征值落在 $[-2,2]$，且 $\ker N=E_F(2)\oplus E_F(-2)$。用 $X$ 共轭把 $F$ 变为 $-F$，所以这两个直和分量维数相同。两侧各用一次这项结论，并记 $G=i[B_0,B_1]$。有向面积算子是 $C=F\otimes_{\mathrm K}G$。在张量积特征基中，特征值逐项相乘。$[-2,2]$ 内两数相乘得 $4$，只能取 $(2,2)$ 或 $(-2,-2)$。于是 $d(4)=2(a/2)(b/2)$。由 [@thm-chsh-sector-multiplicities] 的正负配对，两个 CHSH 端点各分得一半维数。完整证明由 Lean 内核检查。
+:::
+
+例如，取 $A_0=Z\oplus I_1$、$A_1=X\oplus I_1$、$B_0=Z\oplus I_2$、$B_1=X\oplus I_2$，其中 $X,Z$ 为泡利矩阵。泡利块反对易，单位块的反对易子是 $2I$。因此两侧的核各为二维，在 $3\times 4$ 张量积上，正负端点的重数各为 $1$。若任意一侧的观测量对易，则该侧的反对易子是可逆乘积的两倍，两个端点的重数均为零。Kiukas 与 Werner 对两个观测量的分解已揭示极大违背与局部反对易扇区的联系。[Kiukas 与 Werner，第 III 节](https://arxiv.org/pdf/0912.3740v1#page=4)
 
 Valcarce、Zivy、Sangouard 和 Sekatski 的 CHSH 分析给出了双比特的根。Kaniewski 用 Jordan 引理把厄米对合算子对约化成至多二维的块。这里的论证直接在换位子特征空间上确定重数。[Valcarce 等](https://doi.org/10.1103/PhysRevResearch.4.013049) · [Kaniewski](https://doi.org/10.1103/PhysRevResearch.2.033420)
 

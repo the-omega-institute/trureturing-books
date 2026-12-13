@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "38f7078562960e256a83f3ec6911769277b81c0b",
-  "pinned_at": "2026-12-13T07:16:43Z",
+  "commit": "6187a42e9c9d75fb37dfdfa471f2a57d3d1e430a",
+  "pinned_at": "2026-12-13T08:04:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28635,8 +28635,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_lt_two",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 344,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 346,
       "signature": "theorem profile_lt_two {b : ℝ} (hb : 0 < b) : profile b < 2",
       "axioms": [
         "Classical.choice",
@@ -28648,8 +28648,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_pos",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 154,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 156,
       "signature": "theorem profile_pos {b : ℝ} (hb : 0 < b) : 0 < profile b",
       "axioms": [
         "Classical.choice",
@@ -28661,8 +28661,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_tendsto_two",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 444,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 446,
       "signature": "theorem profile_tendsto_two : Tendsto profile (𝓝[>] (0 : ℝ)) (𝓝 2)",
       "axioms": [
         "Classical.choice",
@@ -43779,6 +43779,19 @@
       "statement_id": "sha256:5d7f51d9f6c530a4980ddb002ae272a979a91998dec36b1c8f8b5d579cd4069d",
       "line": 285,
       "signature": "theorem rotation_law {p q : Plane} (β : ℝ) (hp : lengthSq p ≤ 1) (hq : lengthSq q ≤ 1) : let event",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHEndpointMultiplicity.endpointMultiplicity": {
+      "module": "D5/S3/QuantumBounds/CHSHEndpointMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHEndpointMultiplicity.endpointMultiplicity",
+      "kind": "theorem",
+      "statement_id": "sha256:c276001ae20bb74124e9c800216939e621149dcd0913547fb1beb69a748bcfa2",
+      "line": 290,
+      "signature": "theorem endpointMultiplicity (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ) (hA₀ : A₀.IsHermitian ∧ A₀ ^ 2 = 1) (hA₁ : A₁.IsHermitian ∧ A₁ ^ 2 = 1) (hB₀ : B₀.IsHermitian ∧ B₀ ^ 2 = 1) (hB₁ : B₁.IsHermitian ∧ B₁ ^ 2 = 1) : let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
