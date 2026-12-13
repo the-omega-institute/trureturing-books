@@ -651,7 +651,13 @@ Loning 给出以下双标签推导。两个标签的条件独立性给出 $\math
 
    **沿一次测得的方向保留前缀，最后可以自由选择的帧数如何影响 Robin 余量？（手工推导）** 固定 $0<\alpha<1$，在总深度 $t$ 上读取同一方向的前 $t-s$ 帧，其中 $s=t^{\alpha+o(1)}$。在 [§30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md) 通过正号检验的两门续写中任取末段，再任意补零，求最小余量。对几乎每个测得的方向，这个最小值是 $(1-\alpha+o(1))e^\gamma\ln t$。特别地，只开放 $\lfloor\sqrt t\rfloor$ 个末帧时，极限比例为 $1/2$。
 
-   每个前缀的构造已给出上界。为证实测前缀的下界，取 $\alpha<\eta<\theta<\beta<1$，把任何续写的地址奇部约数比超过 $(\beta e^\gamma/2)\ln t$ 的深度称为异常。按 Mertens 乘积，奇素数不超过 $t^\theta$ 的欧拉因子总积至多 $(\theta+o(1))(e^\gamma/2)\ln t$。地址小于 $2\cdot64^t$，其大于 $t^2$ 的素因子在乘积对数上合计只贡献 $O(t^{-1})$。所以将 $[t^\theta,t^2]$ 分为 $O(\ln t)$ 个倍增区间时，至少一个 $[P,2P)$ 含有 $K=\lceil cP/\ln t\rceil$ 个整除该地址的素数，其中 $c>0$ 可统一选取。取其中 $K$ 个组成奇乘积 $d$。此区间的候选乘积有 $\exp(O(P/\ln P))$ 个，且 $64^w\le d$，其中 $w=\lfloor K\log_{64}P\rfloor\asymp P$。若 $w>t$，则 $d$ 已大于地址。
+   以下上下界的推导由 Loning 给出。逐个前缀构造上界时，记 $C=e^\gamma$，$z=\lfloor8\lfloor\log_2 t\rfloor^3/27\rfloor$，$M$ 是 $\operatorname{lcm}(1,\ldots,z)$ 的奇部。取 $x=\lfloor s/(\ln s)^2\rfloor$，令 $N$ 为 $\operatorname{lcm}(1,\ldots,x)$ 的奇部，并将 $3$ 的赋值截到 $v_3(M)$。最终有 $x>z$。瞄准 $h\equiv N\pmod{3N}$，则 $M\mid h$、$3M\nmid h$。若末门规定为 $e\in\{4,8\}$，倒数第二帧的目标余数是 $64^{-1}(N-e)\pmod{3N}$。
+
+   对奇模数 $q>1$，门 $4,8$ 的独立等概率选择可用 $O(\ln q\,\ln\ln(3q))$ 帧覆盖全部余数。置 $B=\lceil\log_{64} q\rceil$，以 $B$ 帧为一块。对频率 $l$，令 $r_j$ 是 $4l64^j/q$ 模 $1$ 的居中代表，则一块的傅里叶系数绝对值为 $F(l)=\prod_{j=0}^{B-1}|\cos(\pi r_j)|$。整数列 $c_j=64r_j-r_{j+1}$ 确定 $r_0$ 所在的长度 $64^{-B}<1/q$ 的区间，因而确定 $l\bmod q$。若 $c_j\ne0$，则 $|r_j|\ge1/128$，该因子至多为 $\rho=\cos(\pi/128)<1$。用 Hölder 不等式合并 $m$ 块。因乘 $64^B$ 置换频率，非零频率的系数绝对值总和至多为 $\sum_{l\ne0}F(l)^m$。按 $c_j$ 的非零位置和取值计数，此和至多 $(1+64\rho^m)^B-1$。取 $m=O(\ln(B+1))$ 使它小于 $1$，则傅里叶反演给每个余数严格正的概率。
+
+   因 $\ln(3N)=O(x)$，所需帧数为 $O(x\ln x)=o(s)$，其余自由帧可先任填。记 $D(n)=\sigma(n)/n$，奇部 $u$ 满足 $N\mid u$。Mertens 乘积给出 $D(u)\ge D(N)\sim(C/2)\ln x$。截去素数幂的相对损失趋于零，因为每个固定奇素数的保留幂次趋于无穷，且各局部损失有可求和的 $O(p^{-2})$ 上界。又 $\ln x=(\alpha+o(1))\ln t$。取 $k=\lceil\ln\ln t\rceil$，此时补零后的二因子趋于 $2$，而 $\ln\ln(64^kh)=\ln t+O(1)$。于是射线最小余量至多 $(1-\alpha+o(1))C\ln t$，对前缀一致。
+
+   为证实测前缀的下界，取 $\alpha<\eta<\theta<\beta<1$，把任何续写的地址奇部约数比超过 $(\beta e^\gamma/2)\ln t$ 的深度称为异常。按 Mertens 乘积，奇素数不超过 $t^\theta$ 的欧拉因子总积至多 $(\theta+o(1))(e^\gamma/2)\ln t$。地址小于 $2\cdot64^t$，其大于 $t^2$ 的素因子在乘积对数上合计只贡献 $O(t^{-1})$。所以将 $[t^\theta,t^2]$ 分为 $O(\ln t)$ 个倍增区间时，至少一个 $[P,2P)$ 含有 $K=\lceil cP/\ln t\rceil$ 个整除该地址的素数，其中 $c>0$ 可统一选取。取其中 $K$ 个组成奇乘积 $d$。此区间的候选乘积有 $\exp(O(P/\ln P))$ 个，且 $64^w\le d$，其中 $w=\lfloor K\log_{64}P\rfloor\asymp P$。若 $w>t$，则 $d$ 已大于地址。
 
    把地址拆成依次长 $\ell=\min(w,t-s)$、$t-s-\ell$ 和 $s$ 的门词 $U,V,W$。固定 $d,V,W$ 后，由 $64$ 在模 $d$ 下可逆，整除要求带哨兵的 $U$ 地址位于一个指定余数类。它的取值区间只有 $64^\ell\le d$ 个整数，所以至多有一个这样的 $U$。记 $\lambda$ 为归一化平面面积，$a_i$ 为 $U$ 的列和，$B$ 为 $V$ 的非负列变换矩阵。用归一化列的行列式求面积，得到
    $$
