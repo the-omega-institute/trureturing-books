@@ -231,3 +231,111 @@ $$
 Indeed the [zero-count bound](ch03-s04-s09-zero-readouts-and-prime-smoothing.md) $N_+(y)\le y\log y$ gives $Z\le2\pi z\log T$. Integrate the omitted weight by parts and drop the nonpositive boundary term. The scaled tail is at most $4U\int_z^\infty v^2\log(v/\sigma)e^{-v^2/2}\,dv$. Integrate once more, using $ve^{-v^2/2}$ as the differentiated factor up to sign. The remaining integral of $(1+\log(v/\sigma))e^{-v^2/2}$ is bounded using $1\le v/z$ and another integration by parts.
 
 For $\sigma=1/1024$, the three cutoffs above lie below $T=8192$. At $\eta=10^{-13}$ the two contributions are below $7.94\cdot10^{-12}$ and $6.16\cdot10^{-11}$ respectively. This uniform budget assumes exact finite sums. For absolute evaluation errors $\delta_D,\delta_Z$ add $U(\delta_D+(1+\eta)\delta_Z)/A^2$. The replay certifies the bounds without enumerating ordinates.
+
+### A finite three-cutoff recovery experiment {#ou-prime-actual}
+
+Keep $\sigma=1/1024$ and the three positive cutoff weights. Arb at 100-bit precision counts 8049 positive ordinates through 8192. The three prefixes contain 1530, 2987 and 4549 ordinates. Enclose the first 8050 zeros in order, checking the critical real part, strict separation and cutoff comparisons. At $x=U,3U,5U$ the finite reference calculation above has interval radius below $10^{-20}$ before adding measurement noise and the omitted tail.
+
+For the mixed law write $M_k(x)=\mathbb E\cos^k(x\sigma\gamma)$. Averaging the orientations independently gives precisely these multipliers. The first positive root $x_*$ of $M_3$ and the smallest retained gain $g=M_1(x_*)$ satisfy
+$$
+1.9407126129574<x_*<1.9407126129576,\qquad
+0.016283259352<g<0.016283259353 .
+$$
+Bisect $[0,U]$ 45 times by sign. Verify negative derivative on the final bracket. On the preceding interval bisect until the interval value is positive or the derivative is negative and the right endpoint is positive. This takes nine nodes. Even moments at contact exceed $g$ and the absolute third and fifth harmonic readings exceed $g$, proving the retained minimum by the RMS formula. The retained triple gain lies in $(0.02820343251,0.02820343252)$.
+
+The two nearest recovery points $x_-,x_+$ on either side satisfy
+$$
+-0.447267573<x_-^2-x_*^2<-0.447267571,\qquad
+0.492917233<x_+^2-x_*^2<0.492917235 .
+$$
+Solve $M_5(x_-)=g$ and $M_1(x_+)=-g$ by 33 bisections within $x_*\pm0.16$. Check every other absolute multiplier exceeds $g$ at each respective endpoint. Throughout the intervening interval the first, third and fifth moments decrease strictly by interval differentiation, using 1, 5 and 7 subdivision nodes respectively. Since $-g<M_5(x_*)<0$, level five prevents recovery on the open left segment and level one on the open right segment. Thus shortening is optimal for this finite mixture.
+
+### Restoring the full Gaussian spectrum {#ou-prime-full-recovery}
+
+At the same $\sigma=1/1024$, use all positive ordinates with Gaussian weight. Write $x_\infty$ for the first positive third-level zero and $g_\infty$ for the smallest retained gain there. The enclosures are
+$$
+1.9407137356<x_\infty<1.9407137358,\qquad
+0.0162832968<g_\infty<0.0162832970 .
+$$
+Thus $1.1226\cdot10^{-6}<x_\infty-x_*<1.1229\cdot10^{-6}$. For the two nearest recovery offsets in squared scaled time we obtain
+$$
+-0.44725929<s_-<-0.44725927,\qquad
+0.4929218<s_+<0.4929220 .
+$$
+The shorter correction remains on the left.
+
+To certify this, write $v=\sigma\gamma$. In $D$ units the omitted mass and first absolute $v$ moment above 8192 are at most
+$$
+E_0=4\pi e^{-32}\cdot66,\qquad E_1=4\pi e^{-32}(512+24+3/8).
+$$
+Indeed $\log(v/\sigma)\le2v$ for $v\ge8$. Apply the count bound by parts to $v^j e^{-v^2/2}$ for $j=0,1$, dropping the negative boundary term. The resulting bound is $4\pi\int_8^\infty v^{3+j}e^{-v^2/2}\,dv$. Gaussian integration by parts and $\int_8^\infty e^{-v^2/2}\,dv\le e^{-32}/8$ give the constants. Enlarge the numerator of each cosine power by $\pm E_0$, its derivative by $\pm kE_1$, and its denominator by $[0,E_0]$.
+
+Bracket each root within $10^{-4}$ of the corresponding mixture value. Bisect up to 25 times, retaining the bracket whenever a sign is undecided. The preceding first-root exclusion again takes nine nodes. The monotonicity checks take 1, 5 and 7 nodes for powers one, three and five. All inactive tests remain strict at the recovery points and the same active levels determine both thresholds.
+
+### Stability under a change of window {#ou-prime-window-band}
+
+For the full Gaussian law let $\sigma=b/1024$ with $0.99995\le b\le1.00005$. Uniformly on this closed interval, the first third-level zero and both nearest recovery points satisfy
+$$
+1.9406<x_\infty<1.9408,\qquad
+1.818<x_-<1.826,\qquad 2.060<x_+<2.068 .
+$$
+Thus $x_-^2+x_+^2>2x_\infty^2$ throughout, so shortening still wins in squared scaled time. The active constraints are again level five on the left and level one on the right.
+
+The cutoff remains 8192. In the two tail bounds replace $8$ by $a=8\min b$, giving $4\pi e^{-a^2/2}$ times $a^2+2$ and $a^3+3a+3/a$ respectively. For the endpoint signs and the gain at the root, bound the finite numerator by its value at $b=1$ plus $b-1$ times an interval derivative. With $v=\sigma\gamma$, $z=xv$ and $G=2\pi\sigma e^{-v^2/2}$, each derivative is
+$$
+\partial_b(G\cos^k z)=\frac Gb\cos^{k-1}z\big((1-v^2)\cos z-kz\sin z\big).
+$$
+Sum before multiplying by the common perturbation. Add the uniform tail afterwards. The denominator uses direct interval evaluation. As above, nine nodes certify positivity before the left bracket and 1, 5 and 7 nodes certify strict decrease across all three brackets for the odd levels. Direct interval tests verify every inactive inequality.
+
+Throughout this band widening the window moves the first cancellation earlier in scaled time but later in physical time.
+$$
+-0.123<x_\infty'(b)<-0.106,\qquad
+0.001775<\frac{d}{db}\left(\frac{b x_\infty(b)}{1024}\right)<0.001792 .
+$$
+
+Write $F=\sum G\cos^3 z$. Gaussian decay and the zero count bound give uniform absolute convergence of both first derivative series on the bracket. Let $E_0,E_1$ denote the two tail bounds above. For the second moment the same integration by parts, dropping the negative boundary term and using $v^3-2v\le v^3$, gives
+$$
+E_2=4\pi\int_a^\infty v^5 e^{-v^2/2}\,dv=4\pi e^{-a^2/2}(a^4+4a^2+8).
+$$
+Thus the omitted part of $F_b$ has modulus at most $(E_0+E_2+3|x|E_1)/\min b$. Since $F_x<0$, implicit differentiation gives $x_\infty'=-F_b/F_x$. Evaluating on the entire root bracket and applying the product rule yields both bounds.
+
+Set $r=x_\infty$ and $s_\pm=x_\pm^2-r^2$. Both recovery points move earlier in scaled time and later in physical time. Both squared-time distances grow, with the shorter left distance growing faster throughout this band.
+$$
+-0.0052<s_-'<-0.0046,\quad 0.0042<s_+'<0.0048,\quad (s_-+s_+)'<0.
+$$
+
+Write $F_k=\sum G\cos^k z$, $(p,q)=\nabla_{b,x}F_1(b,r)$ and $(B_\pm,X_\pm)=\nabla_{b,x}F_k(b,x_\pm)$, taking $(k,\epsilon)=(5,1)$ on the left and $(1,-1)$ on the right. Cancel the common mass in $F_k(b,x_\pm)=\epsilon F_1(b,r)$. Differentiation gives
+$$
+x_\pm'=\frac{\epsilon(p+q r')-B_\pm}{X_\pm},\qquad
+\frac{(s_-+s_+)'}2=(L-H)p-LB_--HB_++((L-H)q-2r)r',
+$$
+where $L=x_-/X_-$ and $H=x_+/X_+$. Collecting shared terms before interval evaluation resolves the last sign.
+
+First tighten each bracket by the mean value bound $x(b)\in x(1)+(b-1)[x']$, once for the root and twice for each recovery point. For each finite gradient use its value at $(1,x(1))$ plus the interval Hessian on the enclosing rectangle applied to $(b-1,x-x(1))$. Add the full gradient tails only afterwards, bounded respectively by $(E_0+E_2+k|x|E_1)/\min b$ and $kE_1$. Substitution certifies the inequalities above and $x_\pm'<0<x_\pm+b x_\pm'$.
+
+### A reversal of the nearer recovery side {#ou-prime-switch}
+
+Keep $\sigma=b/1024$ and the full Gaussian law. There is exactly one tie inside the following interval.
+$$
+I=[28.602408,28.602410],\qquad D=x_-^2+x_+^2-2r^2,\qquad -0.00217<D'(b)<-0.00213 .
+$$
+The left endpoint has $D>0$ and the right endpoint has $D<0$. Thus shortening wins before the tie and lengthening afterwards within $I$.
+
+The first root and the two recoveries still satisfy the same three equations. Here $|M_1(5r)|<g=M_1(r)$, yet the fifth retained gain exceeds $g$. Indeed $M_1(3r)=-3g$ by triple cancellation, so the first and third frequencies alone contribute $(10+5\cdot9)g^2/16$ to its square. The third retained gain is $\sqrt3g$ and each even RMS dominates its mean, checked above $g$.
+
+For reproduction use 100-bit Arb with the 278 positive ordinates through 512. For $t=512,1024,2048$ check $N_+(2t)<t\log t$ to extend the count bound down to 512. Use the same tails with $a=512\min\sigma$. Bracket $(r,x_-,x_+)$ about $(1.33344150238,1.14714727421,1.49672496213)$ with radii $(5,50,50)10^{-7}$. Verify positivity of the third moment before the left bracket, negative odd derivatives across the brackets and all inactive inequalities as before. Apply the implicit formulas throughout and repeat the endpoint sign tests with radii $(2,20,20)10^{-12}$ around the endpoint centers in the replay.
+
+### First reversal from the reference window {#ou-prime-cover}
+
+In fact $D>0$ throughout $1\le b\le28.602408$. Hence the tie just isolated is the first one starting at the reference window. No assertion about $0<b<1$ is needed here.
+
+Partition geometrically with ratio 1.05, clipping the last block. In each block take $B$ just below its lower endpoint and use
+$$
+H=((b/B)^2-1)/2,\quad y=bx/B,\quad v=B\gamma/1024,\quad
+C(t,H)=\sum w e^{-Hv^2}\cos(tv),\quad w=2\pi(B/1024)e^{-v^2/2}.
+$$
+Then $0\le H<0.052$ and $C_H=C_{tt}$. Recover the unnormalized moments by the binomial cosine expansion at multiples of $y$. The common mass factor cancels. Interval Newton inclusion for all three equations uses a center minus the residual there divided by the derivative interval on the box, strictly inside that box. Verify third-moment positivity up to the left bracket, negative odd derivatives across all brackets, and every inactive gain inequality as above. Bisect until each cell gives either positive $(b/B)^2D$ or a strictly negative derivative of that quantity in $H$ by implicit differentiation. Starting with the verified positive right endpoint, move backwards. The roots agree at shared boundaries by the first-root and nearest-recovery properties. Only the sign passes between blocks.
+
+For reproducibility, take the initial zero segment below 8300 divided by the block's lower endpoint. Extend the count check to 256 by doubling. At the last included ordinate $a=v>8$, the previous second-moment tail bounds all three readings $C,C_t,C_{tt}$. In the finite part replace ordinates by midpoints with errors below $10^{-19}$. For $|t|<25$, $v<9$ and $d=0,1,2$, the derivative in $v$ of each weighted term of $\partial_t^d C$ has modulus below $10^4$ by the product rule. Fewer than 9000 terms and $B/1024<0.03$ give total error below $10^{-12}$.
+
+Put $A_j=\sum wv^{2j}$ for this finite midpoint sum. Expand in $H$ through degree ten, bounding the eleventh derivative by $A_{11}+A_{12}$. For coefficient derivatives of order $m=d+2j$ in $t$, expand around a half-integer $c$ through degree 19. Bound derivative $m+20$ by the sum of the two adjacent even moments bracketing its order. Obtain the center derivatives of order $i$ from the degree 439 Taylor polynomial at zero using 448-bit arithmetic, adding $A_{220}|c|^{440-i}/(440-i)!$ for the remainder. All subsequent interval tests use 100 bits.
