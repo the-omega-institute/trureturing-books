@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9610c93aa9a1cd4aa21275d5211b82c3c7cd9948",
-  "pinned_at": "2026-12-13T19:21:47Z",
+  "commit": "7e147eaa61ee926f489ee71537fd26d5db2c0006",
+  "pinned_at": "2026-12-13T19:53:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1586,6 +1586,19 @@
       "statement_id": "sha256:19d55913b4d5600410c59d7053bd0f9a98053f7bcbb28350fd3f44dd409776ae",
       "line": 126,
       "signature": "theorem cauchy_corner_tail_first_squared_moment (m N : ℝ) (hm : 0 ≤ m) (hN : 0 < N) : ∃ hK : ∀ a, MemLp (tailKernel a m (Ioi N)) 2 volPair, let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:bb44453eaa5e245153e95eb97e8cc53258c580a20f018f39418bb0e29ea78111",
+      "line": 211,
+      "signature": "theorem cauchy_corner_tail_minor_factorization (k : ℕ) (A C : Fin k → ℝ) (hA : ∀ i, 0 < A i) (hC : ∀ j, 0 < C j) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
