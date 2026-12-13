@@ -147,6 +147,21 @@ The dimensions $d(c)$ and the real part of $\Tr S$ therefore determine the spect
 
 Under the two-point hypothesis $\operatorname{spectrum}_{\mathbb R}C\subseteq\{N,-N\}$ with $0<N\le 4$, the two sectors fill the whole space and each has dimension $D/2$. For $0<N<4$ the four roots each have multiplicity $D/4$. For $N=4$, zero has multiplicity $D/2$ and each of $\pm 2\sqrt 2$ has multiplicity $D/4$. For $D>0$ these multiplicities ensure occurrence. For $D=0$ all the dimensions vanish and the spectrum is empty. To obtain the characteristic polynomial, multiply the factors $X-s$ in the Hermitian eigenbasis, counting each eigenvalue with its multiplicity as in `Matrix.IsHermitian.charpoly_eq`. The paired quadratic factors are $X^2-(4+N)$ and $X^2-(4-N)$, with the latter equal to $X^2$ at $N=4$. The nonzero outer roots show that $4$ divides $D$ in positive dimension. The counts thus give $\chi_S(X)=((X^2-4)^2-N^2)^{D/4}$, with the empty product equal to $1$ at $D=0$.
 
+The endpoint counts can be computed directly from the two local pairs. Write $\{X,Y\}=XY+YX$ for the anticommutator.
+
+::: {.theorem #thm-chsh-signed-endpoint-multiplicities title="Multiplicity at the signed Tsirelson endpoints" lean="D5/S3/QuantumBounds/CHSHEndpointMultiplicity.endpointMultiplicity"}
+For the four finite-dimensional Hermitian involutions above, let $a=\dim_{\mathbb C}\ker\{A_0,A_1\}$ and $b=\dim_{\mathbb C}\ker\{B_0,B_1\}$. The local dimensions may differ and may be zero. Both $a$ and $b$ are even, and
+$$
+m(2\sqrt 2)=m(-2\sqrt 2)=\frac{a}{2}\frac{b}{2}.
+$$
+Thus each signed endpoint occurs exactly when both local anticommutators have a nonzero kernel.
+:::
+
+::: {.proof #pf-chsh-signed-endpoint-multiplicities}
+For a local pair $X,Y$, put $N=\{X,Y\}$ and $F=i[X,Y]$. The involution equations give $N^2+F^2=4I$. Since $N$ and $F$ are Hermitian, every eigenvalue of $F$ lies in $[-2,2]$, and $\ker N=E_F(2)\oplus E_F(-2)$. Conjugation by $X$ sends $F$ to $-F$, so the two summands have equal dimension. Apply this to both parties and write $G=i[B_0,B_1]$. The signed area is $C=F\otimes_{\mathrm K}G$. The eigenvalues of a tensor product multiply in the product eigenbasis. A product of two numbers from $[-2,2]$ equals $4$ only for the pairs $(2,2)$ and $(-2,-2)$. Consequently $d(4)=2(a/2)(b/2)$. The sign pairing in [@thm-chsh-sector-multiplicities] gives half that dimension to each CHSH endpoint. The full proof is checked by the Lean kernel.
+:::
+
+For example, take $A_0=Z\oplus I_1$, $A_1=X\oplus I_1$, $B_0=Z\oplus I_2$, and $B_1=X\oplus I_2$, where $X,Z$ are the Pauli matrices. The Pauli blocks anticommute and the identity blocks have anticommutator $2I$. Each local kernel has dimension $2$, so each endpoint has multiplicity $1$ on the $3\times 4$ tensor product. If either local pair commutes, its anticommutator is twice an invertible product, and both endpoint multiplicities vanish. The connection between maximal violation and the local anticommuting sector appears in the two-observable decomposition of Kiukas and Werner. [Kiukas and Werner, §III](https://arxiv.org/pdf/0912.3740v1#page=4)
 
 The two-qubit roots appear in the CHSH analysis of Valcarce, Zivy, Sangouard, and Sekatski. Kaniewski uses Jordan's lemma to reduce pairs of Hermitian involutions to blocks of size at most two. The argument here gives the multiplicities directly on the commutator eigenspaces. [Valcarce et al.](https://doi.org/10.1103/PhysRevResearch.4.013049) · [Kaniewski](https://doi.org/10.1103/PhysRevResearch.2.033420)
 

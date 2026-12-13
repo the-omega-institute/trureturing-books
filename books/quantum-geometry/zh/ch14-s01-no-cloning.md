@@ -101,6 +101,40 @@ $$
 
 最优的三个成功率为 $2/3$、$2/3$ 和 $338/363$，顺序可任意置换。允许不同的标签成功率把一维标志的最优值提高到 $2/3$ 以上。把成功空间放宽到二维则可达到 $4/5$。
 
+最优均值要求三个输入的成功率相同。如果允许另外两个输入的成功率下降，指定标签最多能提高到多少？用上文的对角相位矩阵 $D_\omega$ 共轭成功和失败 Gram 矩阵 $S,R$，再在行与列中互换指定标签 $j$ 和标签 $0$。记得到的矩阵为 $X,Y$。残差关系化为 $8Y=6I+2J+X-9\operatorname{diag}(X)$，其中 $\operatorname{diag}(X)$ 只保留 $X$ 的对角元，且 $X_{00}=S_{jj}$。
+
+::: {.theorem #thm-trine-designated-success title="三态精确克隆的指定标签成功率上界" lean="D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_bound D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_eq_iff"}
+对任一三次本原单位根 $\omega$ 所确定的三个等距态，任取标签 $j$。设 $S$ 是 $3\times 3$ 复矩阵，以两份输入和三份目标的 Gram 矩阵 $A,B$ 定义 $R=A-B\circ S$。若 $S,R$ 均半正定，则 $S_{jj}\le 14/15$。两矩阵可行且等号成立，当且仅当 $S$ 的秩为一、$R$ 的秩为二，并且变换后的矩阵满足下式，其中 $u=(7,-5,-5)^\mathsf{T}$、$w=(2,5,5)^\mathsf{T}$、$d=(0,1,-1)^\mathsf{T}$。
+$$
+X=\frac{2}{105}uu^*,\qquad
+Y=\frac{1}{60}ww^*+\frac{3}{28}dd^* .
+$$
+:::
+
+::: {.proof #pf-trine-designated-success}
+取 $v=(5,-1,-1)^\mathsf{T}$、$a=(10,7,7)^\mathsf{T}$，把残差公式代入 $v^*Yv$，得到
+$$
+2700\left(\frac{14}{15}-X_{00}\right)=112v^*Yv+a^*Xa+63d^*Xd .
+$$
+右侧都是非负二次型。等号迫使 $Xa=Xd=0$，故 $X$ 的像落在 $u$ 张成的复直线上。指定的对角元固定了系数 $2/105$。把这个 $X$ 代入残差关系，得到公式中的 $Y$。$w,d$ 线性无关，所以 $Y$ 的秩为二。反过来，式中的两个矩阵都是正系数的外积之和，且 $X_{00}=14/15$。完整证明由 Lean 内核检查。
+:::
+
+撤销标签交换和相位共轭，便得到每个指定标签唯一的最优 Gram 矩阵对。其余两个标签的成功率各为 $10/21$。成功辅助向量张成一维空间，失败向量张成二维空间。若三个输入仍等可能，这个方案的平均成功率是 $22/35$。前面的最优均值 $4/5$ 则要求三个标签都取 $4/5$。
+
+也可以让两个标签共享优先权。把这两个标签排在前两位，记 $X,Y$ 为相位共轭并重排后的成功和失败 Gram 矩阵。把这两个标签的平均成功率推至最高时，两者的成功率恰好相同，第三个标签仍有余地。
+
+::: {.theorem #thm-trine-paired-success title="三态精确克隆的双标签最优成功率" lean="D5/S3/Quantum/PureState/TrinePairedSuccess.paired_success_optimum"}
+对上文的两份到三份克隆，任取两个不同的输入标签。设成功矩阵 $S$ 与失败残差 $R=A-B\circ S$ 均半正定，按上文相位共轭并重排，把指定标签放在坐标 $0,1$。 任一可行方案都满足 $(X_{00}+X_{11})/2\le 6/7$。等号成立时，第三个标签的成功率恰好遍历 $0\le t\le 9/16$。每个 $t$ 确定一对 Gram 矩阵
+$$
+X=\frac67 vv^*+t ee^*,\qquad Y=\frac17 ww^*+\left(\frac9{16}-t\right)ee^*,\quad
+v=(1,-1,0)^\mathsf{T},\quad w=(1,1,7/4)^\mathsf{T},\quad e=(0,0,1)^\mathsf{T}.
+$$
+:::
+
+::: {.proof #pf-trine-paired-success}
+取 $u=(1,1,0)^\mathsf{T}$，残差关系给出 $12-7(X_{00}+X_{11})=8v^*Yv+u^*Xu$。等号迫使 $Yv=Xu=0$。前两行确定成功矩阵的 $2\times2$ 块，第三行的两个方程分别确定余下两个非对角元的差与和，所以两者都为零。用 $e$ 检查 $X$ 得到 $t\ge 0$，用 $(-7/4,0,1)^\mathsf{T}$ 检查 $Y$ 得到 $t\le 9/16$。在此区间内，两个矩阵都是半正定外积之和，又满足残差关系。撤销相位共轭和重排，便得到原标签下达到上界的矩阵对。 完整证明由 Lean 内核检查。
+:::
+
 下面的通用近似克隆对任意纯输入都交出输出，保真度衡量副本的准确程度。
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="Bužek–Hillery 通用 1→2 克隆等距与 5/6 最优性边界"}

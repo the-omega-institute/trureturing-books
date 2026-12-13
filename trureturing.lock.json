@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "73d2dc34ae9df623ccc596b2a61ed087ecd3ad31",
-  "pinned_at": "2026-12-13T08:43:04Z",
+  "pinned_at": "2026-12-13T09:17:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28540,6 +28540,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellDensityVariation.density_L1_scale_bound": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellDensityVariation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.density_L1_scale_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b990e75fbe10da4ccdf991917f98be6112d759367af24694ca8e0c261745396c",
+      "line": 153,
+      "signature": "theorem density_L1_scale_bound {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) : (∫ x : ℝ, |density b x - density a x|) ≤ 2 * exp (-1) * log (b / a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe.equalCellOscillation_ne_zero": {
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.equalCellOscillation_ne_zero",
@@ -28651,6 +28664,58 @@
       "statement_id": "sha256:641c89d368a1802fc6561227f03fcf5d940ed7b1710d078fecc241a1ad0b6b45",
       "line": 162,
       "signature": "theorem trace_equalCellOscillation_eq {b : ℝ} (hb : 0 < b) (θ : ℝ) : TraceClass.tracePairing 1 (equalCellOscillation b θ) = (aliasMass (2 * π) b θ : ℂ) - 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.circleField_density_dist_le": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.circleField_density_dist_le",
+      "kind": "theorem",
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 556,
+      "signature": "theorem circleField_density_dist_le {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : (∫ θ, ‖equalCellCircleField b θ - equalCellCircleField a θ‖ ∂ν) ≤ 2 * ∫ t : ℝ, |density b t - density a t|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_continuousAt": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_continuousAt",
+      "kind": "theorem",
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 626,
+      "signature": "theorem profile_continuousAt {a : ℝ} (ha : 0 < a) : ContinuousAt profile a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_log_dist_le",
+      "kind": "theorem",
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 592,
+      "signature": "theorem profile_log_dist_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) : |profile b - profile a| ≤ 4 * exp (-1) * log (b / a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le_abs": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_log_dist_le_abs",
+      "kind": "theorem",
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 613,
+      "signature": "theorem profile_log_dist_le_abs {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : |profile b - profile a| ≤ 4 * exp (-1) * |log (b / a)|",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42169,6 +42234,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_bound": {
+      "module": "D5/S3/Quantum/PureState/TrineDesignatedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrineDesignatedSuccess.designated_success_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:8c958a0ee9e5b109b3c6fafb80c710f1235461fa1fe08ff9d448b1d7cf3dd595",
+      "line": 238,
+      "signature": "theorem designated_success_bound (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (j : Fin 3) (S : Matrix (Fin 3) (Fin 3) ℂ) (hS : S.PosSemidef) (hR : (gramResidual (twoCopyGram ω) (threeCopyGram ω) S 1).PosSemidef) : (S j j).re ≤ 14 / 15",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_eq_iff": {
+      "module": "D5/S3/Quantum/PureState/TrineDesignatedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrineDesignatedSuccess.designated_success_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8c958a0ee9e5b109b3c6fafb80c710f1235461fa1fe08ff9d448b1d7cf3dd595",
+      "line": 249,
+      "signature": "theorem designated_success_eq_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (j : Fin 3) (S : Matrix (Fin 3) (Fin 3) ℂ) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/PureState/TrineHeraldedCloning.mean_success_bound": {
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.mean_success_bound",
@@ -42254,6 +42345,19 @@
       "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 300,
       "signature": "theorem unrestricted_threshold (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (p : ℝ) (hp : 0 ≤ p) : (∃ C : Matrix (Fin 3) (Fin 3) ℂ, C.PosSemidef ∧ (∀ i, C i i = 1) ∧ (gramResidual (twoCopyGram ω) (threeCopyGram ω) C p).PosSemidef) ↔ p ≤ 4 / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrinePairedSuccess.paired_success_optimum": {
+      "module": "D5/S3/Quantum/PureState/TrinePairedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrinePairedSuccess.paired_success_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:00afdcbe8b2af8c4719dd3393264948eaa33e91290a20d3cad73e918afe4fd8c",
+      "line": 204,
+      "signature": "theorem paired_success_optimum (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) : let v : Fin 3 → ℂ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -43805,6 +43909,19 @@
       "statement_id": "sha256:5d7f51d9f6c530a4980ddb002ae272a979a91998dec36b1c8f8b5d579cd4069d",
       "line": 285,
       "signature": "theorem rotation_law {p q : Plane} (β : ℝ) (hp : lengthSq p ≤ 1) (hq : lengthSq q ≤ 1) : let event",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHEndpointMultiplicity.endpointMultiplicity": {
+      "module": "D5/S3/QuantumBounds/CHSHEndpointMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHEndpointMultiplicity.endpointMultiplicity",
+      "kind": "theorem",
+      "statement_id": "sha256:c276001ae20bb74124e9c800216939e621149dcd0913547fb1beb69a748bcfa2",
+      "line": 290,
+      "signature": "theorem endpointMultiplicity (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ) (hA₀ : A₀.IsHermitian ∧ A₀ ^ 2 = 1) (hA₁ : A₁.IsHermitian ∧ A₁ ^ 2 = 1) (hB₀ : B₀.IsHermitian ∧ B₀ ^ 2 = 1) (hB₁ : B₁.IsHermitian ∧ B₁ ^ 2 = 1) : let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

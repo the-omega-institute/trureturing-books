@@ -284,6 +284,8 @@ $$
 
 当 $b'$ 在 $b>0$ 的紧邻域内时，这些密度有共同的可积指数控制函数。由控制收敛和有限截面公式，$q$ 连续，且只要 $N\to\infty$ 与 $b_N\to b>0$，便有 $q_N(b_N)\to q(b)$。又因 $0\le q_N\le2$，可得 $0\le q\le2$。
 
+Lean 由同一迹归一化相位平均的对数界验证了 [$q$ 在每个正格宽处连续](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_continuousAt)。
+
 ### 亏损态的一致比较 {#sec-ou-cauchy-crossover-defect}
 
 对 $m=m_{\mathrm d}$、$b=\ell$，上面的系数计算给出块核 $k_{\mathrm d}(u-v-p\ell)$。这些是对数深度定理中的同一组块。该定理的证明把越界卷积因子 $h(z)=1/(4\pi\cosh(z/2))$ 的乘子平方，得到 $m_{\mathrm d}$ 以及核 $k_{\mathrm d}(z)=z/(8\pi^2\sinh(z/2))$ 的连续延拓。因此本文的 $F_{\mathrm d,\ell}-C_{\mathrm d,\ell}$ 与该定理的非对角符号有相同的 Fourier 系数。Fejér 逼近给出它们在 Bochner $L^1$ 中相等，单格迹均为 $\ell k_{\mathrm d}(0)$，所以两处定义的 $d_\ell$ 相同。见 [@thm-ou-order-two-critical-depth-disturbance]。
