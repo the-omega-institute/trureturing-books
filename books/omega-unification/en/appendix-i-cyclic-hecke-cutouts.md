@@ -125,3 +125,61 @@ $$
 $$
 
 When $k=\mathbb Q$, the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the base-field condition. The remaining input concerns the zeros of this quadratic Hecke function over the degree-fifteen field $F$. The extension $F/\mathbb Q$ is nonnormal with normal closure $M$, so cyclicity of $E/F$ does not turn $H$ into a Dirichlet function over the rationals. The reduction isolates a single detector; it does not prove its GRH. For a general base field the $\zeta_k$ condition remains a separate input. The argument also proves neither Artin holomorphy nor zero simplicity nor an independent complete human-readable RH proof.
+
+## Two Quintic Hecke Inputs over a Degree-Twelve Intermediate Field {#sec-ou-appb-a5-quintic-cutout}
+
+A cyclic cutout can also lie inside a nonsolvable extension. The [degree-twenty A5 comparison](appendix-i-a5-positive-factors.md) uses one subfield zeta input; choosing an order-five subgroup lowers the intermediate field's relative degree to twelve, but requires control of two Hecke functions. This remains a manual derivation (`ARGUED`) using the classical induction and holomorphy above, not a new GRH proof.
+
+Let $M/k$ be a finite Galois extension of number fields with group $G=A_5$. Choose $C_5=\langle c\rangle$, where $c=(0\,1\,2\,3\,4)$, put $F=M^{C_5}$, and view a faithful character $\psi$ as the corresponding primitive finite-order Hecke character of $F$. Then
+
+$$
+[F:k]=12,\qquad [M:F]=5,\qquad
+Z=\zeta_F,\quad U=L_F(\cdot,\psi),\quad V=L_F(\cdot,\psi^2).
+$$
+
+The even permutation $w=(1\,4)(2\,3)$ satisfies $wcw^{-1}=c^{-1}$ and induces an automorphism of $F$ preserving absolute ideal norms. Equivariance of class-field reciprocity and reindexing the full Euler products give equalities at the same argument:
+
+$$
+L_F(s,\psi)=L_F(s,\psi^4),\qquad
+L_F(s,\psi^2)=L_F(s,\psi^3),\qquad
+\zeta_M=ZU^2V^2.
+$$
+
+Prove these first in the half-plane of absolute convergence, then continue. The normalizer orbits on characters are $\{0\},\{1,4\},\{2,3\}$ and do not identify $U$ with $V$; complex conjugation alone would also conjugate the argument. The preceding local determinant proof retains every ramified prime: with $t=(N\mathfrak p)^{-s}$, the local denominator is $(1-t^f)^{5/(ef)}$, or $1-t$ in the totally ramified case.
+
+**No additional subfield-zeta hypothesis is needed.** Separate the base factor by putting $R=\zeta_M/\zeta_k$ and $K=UV$. The quotient means the continued meromorphic germ, including continuation across removable singularities. Choose $A\simeq A_4$ and $D_5\le G$, let $\omega$ be a nontrivial cubic character of $A/V_4$ and $\epsilon$ the sign character of the order-ten group $D_5$, and write $P=\zeta_{M^A}$, $T=L_{M^A}(\cdot,\omega)$ and $D=L_{M^{D_5}}(\cdot,\epsilon)$. Ordering irreducible characters by dimension gives these induction multiplicities:
+
+| Function or representation | $1$ | $\chi_3$ | $\chi_3'$ | $\chi_4$ | $\chi_5$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $P$ | 1 | 0 | 0 | 1 | 0 |
+| $T$ | 0 | 0 | 0 | 0 | 1 |
+| $D$ | 0 | 1 | 1 | 0 | 0 |
+| $U$ | 0 | 1 | 0 | 1 | 1 |
+| $V$ | 0 | 0 | 1 | 1 | 1 |
+| Regular representation | 1 | 3 | 3 | 4 | 5 |
+
+The first two rows were computed by character averaging in the degree-twenty comparison. On the order-five subgroup, the restrictions of $\chi_3,\chi_3',\chi_4,\chi_5$ are respectively $1+\psi+\psi^4$, $1+\psi^2+\psi^3$, $\psi+\psi^2+\psi^3+\psi^4$ and $1+\psi+\psi^2+\psi^3+\psi^4$, so reciprocity gives the two quintic-character rows. The group $D_5$ has five involutions and four nontrivial order-five elements; averaging against its sign character gives the row for $D$. Adding rows verifies the full identities
+
+$$
+R=K^2DT,\qquad \zeta_k^2K^3=RP^2T.
+$$
+
+Equal characters give isomorphic complex representations; the inertia-invariant determinant argument above applies at ramified primes as well. These are therefore identities of full L-functions. The nontrivial finite-order Hecke factors are entire, $P,\zeta_k$ are holomorphic in the open critical strip, and the first identity also makes $R$ holomorphic there. Euler products ensure none is identically zero. At any point $\rho$ in the strip, let $a,u,v,r$ be the nonnegative zero orders of $\zeta_k,U,V,R$, respectively, and put $n=u+v$. Then
+
+$$
+\begin{aligned}
+r&=2n+\operatorname{ord}_\rho D+\operatorname{ord}_\rho T,\\
+2a+3n&=r+2\operatorname{ord}_\rho P+\operatorname{ord}_\rho T,\\
+2n&\le r\le3n+2a.
+\end{aligned}
+$$
+
+At every off-line point, nonvanishing of the three inputs gives $a=n=0$, hence $r=0$. Conversely, the positive holomorphic product $\zeta_M=\zeta_kR$ and the lower bound imply nonvanishing of the base and both Hecke factors. Thus
+
+$$
+\operatorname{ZL}(\zeta_M)
+\Longleftrightarrow
+\operatorname{ZL}(\zeta_k)\land\operatorname{ZL}(U)\land\operatorname{ZL}(V).
+$$
+
+This assumes no holomorphy of irreducible Artin factors. The product $K$ packages two Hecke functions; it is not the Hecke function of one linear character, and no conductor or runtime comparison is made. When $k=\mathbb Q$, frozen [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the base input. The normal closure of $F$ is $M$, since in the simple group $A_5$ the core of $C_5$ is trivial; being cyclic over a degree-twelve field does not turn the two new inputs into rational Dirichlet functions. Zero control for $U,V$ remains `OPEN`; general Dedekind, Hecke and Artin GRH, on-line Artin poles, zero simplicity and an independent complete human RH proof retain their separate boundaries.
