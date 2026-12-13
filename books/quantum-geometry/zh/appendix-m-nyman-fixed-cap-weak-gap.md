@@ -455,8 +455,6 @@ $$
 在为 $I_g$ 选出的样本处，逐点方向增益减去 $t^5$ 给出 $I_g-I$ 的下界。在为 $I$ 选出的样本处，逐点增益加上 $t^5$ 给出上界。除以 $t^4$ 后，两界有共同极限。Lean 验证了基于近似最小点的比较。
 :::
 
-这给出两个深度优化下确界的相对展开。任一下确界的绝对四阶展开仍是开放问题。
-
 ## 两个下确界具有相同的三阶修正
 
 ::: {.theorem #thm-app-m-nyman-cubic-depth-infima title="径向阈值处的共同三阶修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/CubicDepthInfima.cubic_depth_infima"}
@@ -475,4 +473,28 @@ $$
 对 $I_g$ 取误差小于 $t^5$ 的可行近似最小点。局部化给出 $r,q\to z$，可行性给出 $q\ge r>0$。由 $d(1)>0$，主项 $a(1)r^2+d(1)q^2+b(1)/r^3$ 至少为 $P$，而在恢复深度 $(1-2tz,1)$ 上恰等于 $P$。两条路径分别给出归一化下确界的上下界，且极限相同。相对四阶增益给出 $(I_g-I)/t^3\to0$，故联合下确界具有同一三阶系数。
 :::
 
-两个下确界各自的四阶系数仍未确定。
+## 两个下确界各自的四阶系数
+
+::: {.theorem #thm-app-m-nyman-quartic-depth-infima title="两个下确界的四阶系数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/QuarticDepthInfima.quartic_depth_infima"}
+沿用 [@thm-app-m-nyman-cubic-depth-infima] 的径向阈值、权重 $(1,0,t^5)$、最小点 $z$ 以及系数 $P$ 和 $L$。正最小点 $z$ 唯一，满足 $2(a(1)+d(1))z^5=3b(1)$。当 $t,r>0$ 且 $2tr<1$ 时，将深度 $(1-2tr,1)$ 处的反对角 Hessian 扣除 $f(1)$ 并除以 $t^2$。记 $S$ 为所得函数的延拓。对每个 $r>0$，$S$ 在 $(0,r)$ 附近为 $C^3$，且 $S(0,r)=F_0(r)$。令 $U(r)=\partial_tS(0,r)$、$V(r)=\tfrac12\partial_{tt}S(0,r)$，有 $U(z)=L$。对 $r>0$，关于 $t$ 的一次系数及其在 $z$ 处的导数为
+$$
+U(r)=-r^3\bigl(a'(1)+d'(1)\bigr)-\frac{b'(1)}{r^2},\qquad
+M=U'(z)=-3z^2\bigl(a'(1)+d'(1)\bigr)+\frac{2b'(1)}{z^3}.
+$$
+四阶系数为
+$$
+Q=V(z)-\frac{M^2}{2F_0''(z)},\qquad
+F_0''(z)=2(a(1)+d(1))+\frac{12b(1)}{z^5}>0.
+$$
+当 $t\downarrow0$ 时，商 $(J(t)-f(1)-t^2P-t^3L)/t^4$ 对 $J=I_g$ 趋于 $Q$，对 $J=I$ 趋于 $Q-K^2/G$，其中 $K<0$ 与 $G>0$ 沿用 [@thm-app-m-nyman-global-directional-gain]，故联合下确界的四阶系数严格小于受限下确界的系数。
+:::
+
+::: proof
+令 $r=g/t$、$q=(1-m)/t$。锚点的精确分解和去除极点后的外层 Hessian 给出了 $(t,r,q)=(0,z,z)$ 附近光滑的归一化 Hessian。它在零时刻取值 $a(1)r^2+d(1)q^2+b(1)/r^3$，故在 $(0,z,z)$ 处关于 $q$ 的偏导数为 $2zd(1)>0$。固定 $t,r$ 后，目标在该点附近随 $q$ 增大。可行性给出 $q\ge r$。对足够小的正 $t$ 和 $z$ 附近的 $r$，取 $q=r$ 仍可行。
+
+固定边界上的 $r>0$，三阶路径公式给出 $S(t,r)$ 在零处的右斜率。由 $S$ 的光滑性，该斜率等于 $U(r)$。对 $U$ 关于 $r$ 求导并取 $r=z$，得到 $M$。
+
+在这条边界上，驻点方程 $\partial_rS(t,y(t))=0$ 有光滑解 $y(0)=z$。对 $r$ 的二阶导数为正，保证该分支局部最小，且 $y'(0)=-M/F_0''(z)$。在分支上取可行试值，为 $I_g$ 给出上界。误差小于 $t^5$ 的可行近似最小点位于 $(0,z,z)$ 附近。先将它移到边界，再移到驻点分支，两步都不会增大目标。因此试值 Hessian 与 $I_g$ 的差至多为 $t^5$。
+
+设 $W(t)=S(t,y(t))$。由驻点方程得 $W'(t)=\partial_tS(t,y(t))$，再求导得到 $W''(0)/2=Q$。共同三阶极限给出 $W'(0)=L$。比较误差除以 $t^4$ 后趋于零，相对方向增益给出 $I$ 的四阶系数。
+:::
