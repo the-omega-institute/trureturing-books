@@ -396,7 +396,13 @@ Lean 验证了[连续核的变换公式](lean:D5/S3/Quantum/Analysis/Hankel/Cauc
 
 当 $b>0$ 时，两者模长不同。若两算子相等，则其 Hilbert–Schmidt 核几乎处处相等，由连续性在开方形上处处相等，再取极限也会在闭方形上相等。由此可知 $A_*=S_b(\phi_*)$ 是非零、迹为零的自伴迹类算子，其正部 $(A_*)_+$ 和负部 $(A_*)_-$ 的迹均为正。
 
-对任意可测集 $E\subset(0,1)$，令 $Q_E$ 为乘以 $\mathbf 1_E$ 的算子，则 $\operatorname{Tr}(Q_E P_t)=\langle e^{it\cdot},Q_Ee^{it\cdot}\rangle=|E|$。将此式用于混叠和与压缩积分，得到 $\operatorname{Tr}(Q_E A_*)=|E|(\operatorname{Tr}R_b(\phi_*)-1)=0$。令 $f_j,g_k$ 分别为正部与负部对应严格正特征值 $\lambda_j,\nu_k$ 的正交归一特征向量。特征值之和有限，故两个谱级数均在迹范数下收敛，可逐项与 $Q_E$ 作迹配对。由 Tonelli 定理，对角密度
+Lean 核对了任意实相位下的[带符号迹](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation.trace_equalCellOscillation_eq)、[自伴性](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation.equalCellOscillation_selfAdjoint)和[算子非零性](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe.equalCellOscillation_ne_zero)。在等迹相位，带符号迹为零。
+
+对任意可测集 $E\subset(0,1)$，令 $Q_E$ 为乘以 $\mathbf 1_E$ 的算子，则 $\operatorname{Tr}(Q_E P_t)=\langle e^{it\cdot},Q_Ee^{it\cdot}\rangle=|E|$。将此式用于混叠和与压缩积分，得到 $\operatorname{Tr}(Q_E A_*)=|E|(\operatorname{Tr}R_b(\phi_*)-1)=0$。
+
+Lean 也验证了任意可测集上的[局部化迹公式](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellLocalizedTrace.localized_trace_equalCellOscillation)。
+
+令 $f_j,g_k$ 分别为正部与负部对应严格正特征值 $\lambda_j,\nu_k$ 的正交归一特征向量。特征值之和有限，故两个谱级数均在迹范数下收敛，可逐项与 $Q_E$ 作迹配对。由 Tonelli 定理，对角密度
 
 $$
 \rho_+(u)=\sum_j\lambda_j|f_j(u)|^2,\qquad

@@ -396,7 +396,13 @@ Lean verifies the [continuous kernel transform](lean:D5/S3/Quantum/Analysis/Hank
 
 Their moduli differ for $b>0$. If the operators were equal, their Hilbert–Schmidt kernels would agree almost everywhere, hence everywhere on the open square by continuity and on the closed square by taking limits. Thus $A_*=S_b(\phi_*)$ is a nonzero self-adjoint trace-class operator of trace zero. Its positive and negative parts $(A_*)_+$ and $(A_*)_-$ both have positive trace.
 
-For a measurable set $E\subset(0,1)$, let $Q_E$ multiply by $\mathbf 1_E$. Then $\operatorname{Tr}(Q_E P_t)=\langle e^{it\cdot},Q_Ee^{it\cdot}\rangle=|E|$. Applying this identity to the alias sum and the compression integral gives $\operatorname{Tr}(Q_E A_*)=|E|(\operatorname{Tr}R_b(\phi_*)-1)=0$. Let $f_j,g_k$ be orthonormal eigenvectors of the positive and negative parts for their strictly positive eigenvalues $\lambda_j,\nu_k$, respectively. The eigenvalues are summable, so both spectral series converge in trace norm and can be paired with $Q_E$ term by term. By Tonelli, the diagonal densities
+Lean checks the [signed trace](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation.trace_equalCellOscillation_eq), [self-adjointness](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation.equalCellOscillation_selfAdjoint), and [operator nonvanishing](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe.equalCellOscillation_ne_zero) at every real phase. At the equal-mass phase the signed trace is zero.
+
+For a measurable set $E\subset(0,1)$, let $Q_E$ multiply by $\mathbf 1_E$. Then $\operatorname{Tr}(Q_E P_t)=\langle e^{it\cdot},Q_Ee^{it\cdot}\rangle=|E|$. Applying this identity to the alias sum and the compression integral gives $\operatorname{Tr}(Q_E A_*)=|E|(\operatorname{Tr}R_b(\phi_*)-1)=0$.
+
+Lean also verifies the [localized trace formula](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellLocalizedTrace.localized_trace_equalCellOscillation) for every measurable set.
+
+Let $f_j,g_k$ be orthonormal eigenvectors of the positive and negative parts for their strictly positive eigenvalues $\lambda_j,\nu_k$, respectively. The eigenvalues are summable, so both spectral series converge in trace norm and can be paired with $Q_E$ term by term. By Tonelli, the diagonal densities
 
 $$
 \rho_+(u)=\sum_j\lambda_j|f_j(u)|^2,\qquad
