@@ -102,6 +102,38 @@ $$
 
 :::
 
+下面的显式界给出有限截断与极限之间仍有多少差距。
+
+::: {.theorem #thm-ou-cauchy-finite-part-residual lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual" title="Cauchy 角有限部分的显式余量下界"}
+
+沿用上一定理的 $F(r)$，令
+
+$$
+B(r)=\frac{\log 2-\operatorname{arsinh}(2r)+\log(1+2r)}{2}.
+$$
+
+存在 $d\in[\tfrac12\log 2,\sqrt2]$，使得 $F(r)\to d$ 当 $r\to\infty$。对每个 $r\ge0$，
+
+$$
+0<B(r)\le d-F(r),\qquad
+\lim_{r\to\infty}rB(r)=\frac14.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-finite-part-residual}
+
+令 $G(r)=\tfrac12\log 2-B(r)$。求导得到上一定理的增量密度，因此对 $0\le r\le R$，有 $G(R)-G(r)\le F(R)-F(r)$。对 $r\ge0$，不等式 $\sqrt{1+4r^2}<2+2r$ 给出 $G(r)<\tfrac12\log 2$。令 $t=1/(2r)$，则对 $r>0$，
+
+$$
+B(r)=H(t),\qquad
+H(t)=\frac12\log\frac{2(1+t)}{1+\sqrt{1+t^2}}.
+$$
+
+由 $H(0)=0$ 和 $H'(0)=1/2$，有 $G(r)\to\tfrac12\log 2$ 且 $rB(r)=H(t)/(2t)\to1/4$。在增量不等式中令 $R\to\infty$，得到 $B(r)\le d-F(r)$。再取 $r=0$ 得到 $d\ge\tfrac12\log 2$。完整证明由 Lean 内核检查。
+
+:::
+
 固定实数 $a>0$ 和 $m\ge0$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，用 $T_J$ 表示由下列零延拓核给出的积分算子。
 
 $$

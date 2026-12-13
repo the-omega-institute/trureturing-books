@@ -102,6 +102,38 @@ Compress $C_R$ to $(0,r)$ and to $(r,R)$. The two diagonal blocks have trace nor
 
 :::
 
+The next bound quantifies how far the finite truncation still lies below the limit.
+
+::: {.theorem #thm-ou-cauchy-finite-part-residual lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual" title="An explicit residual lower bound for the Cauchy corner finite part"}
+
+Use $F(r)$ from the preceding theorem and put
+
+$$
+B(r)=\frac{\log 2-\operatorname{arsinh}(2r)+\log(1+2r)}{2}.
+$$
+
+There is a $d\in[\tfrac12\log 2,\sqrt2]$ such that $F(r)\to d$ as $r\to\infty$. For each $r\ge0$,
+
+$$
+0<B(r)\le d-F(r),\qquad
+\lim_{r\to\infty}rB(r)=\frac14.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-finite-part-residual}
+
+Put $G(r)=\tfrac12\log 2-B(r)$. Differentiation gives the increment density in the preceding theorem, so $G(R)-G(r)\le F(R)-F(r)$ for $0\le r\le R$. For $r\ge0$, the inequality $\sqrt{1+4r^2}<2+2r$ gives $G(r)<\tfrac12\log 2$. Set $t=1/(2r)$. For $r>0$,
+
+$$
+B(r)=H(t),\qquad
+H(t)=\frac12\log\frac{2(1+t)}{1+\sqrt{1+t^2}}.
+$$
+
+Since $H(0)=0$ and $H'(0)=1/2$, we have $G(r)\to\tfrac12\log 2$ and $rB(r)=H(t)/(2t)\to1/4$. Taking $R\to\infty$ in the increment inequality gives $B(r)\le d-F(r)$. Setting $r=0$ then gives $d\ge\tfrac12\log 2$. The full proof is checked by the Lean kernel.
+
+:::
+
 Fix real $a>0$ and $m\ge0$. On the complex Lebesgue space $L^2(\mathbb R)$, write $T_J$ for the integral operator with the zero-extended kernel
 
 $$
