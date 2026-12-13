@@ -158,7 +158,42 @@ $$
 
 子式的符号因此等于 $V(A)V(C)$ 的符号。若任一坐标组含有重复值，子式为零。若输出和输入坐标 $U,X$ 各自严格递增且位于 $(0,m)$，取 $A_i=U_i+\delta$、$C_i=2N+X_i-\delta$，得到严格正子式。这个结论也覆盖 $\delta=0$ 和 $\delta=N$。
 
-尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
+### 有序子式的对数曲率 {#sec-ou-cauchy-tail-minor-curvature}
+
+把平移参数写成 $a=ib$，并让 $b$ 在整个闭区间 $[-N,N]$ 上变化。固定 $N,m>0$ 和整数 $k\ge1$，记 $\Omega_k(m)=\{0<u_1<\cdots<u_k<m\}$。对 $U,X\in\Omega_k(m)$，设
+
+$$
+K_b(U,X)=\det\!\left[
+  \int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}
+\right]_{i,j=1}^k,\qquad
+L_{U,X}(b)=\log K_b(U,X).
+$$
+
+子式的符号分解给出 $K_b(U,X)>0$。每组固定坐标在 $b=\pm N$ 处仍有正的分母偏移，因此端点的导数取实参数的普通导数。令 $C_k=k^2(3k^2-1)/((4k^2-1)(N+m)^2)$。
+
+::: {.theorem #thm-ou-cauchy-compound-sharp-curvature lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_curvature_sInf" title="对数曲率的精确下确界"}
+
+在 $b\in[-N,N]$ 和 $U,X\in\Omega_k(m)$ 上，$L_{U,X}''(b)$ 的下确界为 $C_k$。
+
+:::
+
+::: {.theorem #thm-ou-cauchy-tail-minor-curvature-sequences lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_minimizing_iff" title="趋近曲率下确界的序列"}
+
+若每个 $b_n\in[-N,N]$ 且 $U_n,X_n\in\Omega_k(m)$，则 $L_{U_n,X_n}''(b_n)\to C_k$ 当且仅当 $b_n\to0$，且两组坐标都逐坐标趋于 $m$。
+
+:::
+
+在紧化积分的加权分布下，曲率等于倒数因子乘积的对数对 $b$ 的二阶导数的均值，加上同一分布下该对数的一阶导数的方差。正的四阶矩控制偏移的平方和，迫使逼近下确界的坐标合拢。取两组相同的严格递增坐标，让它们在零平移时从下方趋于 $m$，就能逼近该下确界。
+
+::: {.theorem #thm-ou-cauchy-tail-minor-chord-modulus lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest" title="闭区间上的最佳共同凸性常数"}
+
+使每对 $U,X\in\Omega_k(m)$ 的函数 $b\mapsto L_{U,X}(b)-Cb^2/2$ 在 $[-N,N]$ 上凸的最大实数 $C$ 是 $C_k$。
+
+:::
+
+### 实正则化参数下的估计
+
+回到实正则化参数 $a>0$。尾部估计控制长边超出正方形的部分所带来的误差。在正方形上则以平移 Carleman 算子作比较。设 $m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
 
 $$
 K_S(u,v)=\frac{1}{a-i(u+v)},\qquad K_{B_a}(u,v)=\frac{1}{a+u+v}.

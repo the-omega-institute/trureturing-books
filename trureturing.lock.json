@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "df73d1a02cc025ba8ee07eb4b793aee2fd0fa064",
-  "pinned_at": "2026-12-13T22:54:45Z",
+  "commit": "b030a7560e2c684b8a7e6c816fdb8221dede3fc9",
+  "pinned_at": "2026-12-13T23:25:26Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1422,6 +1422,45 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompoundSharpness",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest",
+      "kind": "theorem",
+      "statement_id": "sha256:bb8acc6c6cb1a2a5e181f1a7b2044da7deb9985e0257cfa48c4d411adbc73cf1",
+      "line": 419,
+      "signature": "theorem continuedCauchyCompound_chordModulus_isGreatest (hk : 0 < k) (hN : 0 < N) (hm : 0 < m) : IsGreatest {C : ℝ | ∀ U ∈ orderedChamber (k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_curvature_sInf": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompoundSharpness",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompoundSharpness.continuedCauchyCompound_curvature_sInf",
+      "kind": "theorem",
+      "statement_id": "sha256:bb8acc6c6cb1a2a5e181f1a7b2044da7deb9985e0257cfa48c4d411adbc73cf1",
+      "line": 352,
+      "signature": "theorem continuedCauchyCompound_curvature_sInf (hk : 0 < k) (hN : 0 < N) (hm : 0 < m) : sInf {r : ℝ | ∃ b ∈ Icc (-N) N, ∃ U ∈ orderedChamber (k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_minimizing_iff": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompoundSharpness",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompoundSharpness.continuedCauchyCompound_minimizing_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:bb8acc6c6cb1a2a5e181f1a7b2044da7deb9985e0257cfa48c4d411adbc73cf1",
+      "line": 305,
+      "signature": "theorem continuedCauchyCompound_minimizing_iff (hk : 0 < k) (hN : 0 < N) (hm : 0 < m) {b : ℕ → ℝ} {U X : ℕ → Fin k → ℝ} (hb : ∀ n, b n ∈ Icc (-N) N) (hU : ∀ n, U n ∈ orderedChamber m) (hX : ∀ n, X n ∈ orderedChamber m) : Tendsto (fun n => deriv (deriv (fun t => Real.log (continuedCauchyCompound N t (U n) (X n)))) (b n)) atTop (𝓝 (curvatureFloor k N m)) ↔ Tendsto b atTop (𝓝 0) ∧ Tendsto U atTop (𝓝 fun _ => m) ∧ Tendsto X atTop (𝓝 fun _ => m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyCornerCenteredRank.cauchy_corner_centered_rank_approximation": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerCenteredRank",
