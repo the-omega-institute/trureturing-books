@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "62cfc6f11cfc8acdcbe813a3f8b6e3e43cb0bccb",
-  "pinned_at": "2026-12-13T14:52:33Z",
+  "commit": "a466eb97b730abe70c418674680c60dae7be5d1f",
+  "pinned_at": "2026-12-13T15:32:40Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1586,6 +1586,19 @@
       "statement_id": "sha256:19d55913b4d5600410c59d7053bd0f9a98053f7bcbb28350fd3f44dd409776ae",
       "line": 126,
       "signature": "theorem cauchy_corner_tail_first_squared_moment (m N : ℝ) (hm : 0 ≤ m) (hN : 0 < N) : ∃ hK : ∀ a, MemLp (tailKernel a m (Ioi N)) 2 volPair, let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerTailPhase.cauchy_corner_tail_phase_range": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTailPhase",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTailPhase.cauchy_corner_tail_phase_range",
+      "kind": "theorem",
+      "statement_id": "sha256:dd4b38e862481b2032d6df763ec5f64c5e759161d54bf324dd24fe1c9308a13c",
+      "line": 216,
+      "signature": "theorem cauchy_corner_tail_phase_range (m N : ℝ) (k : ℕ) (b : ℝ) (hm : 0 < m) (hN : 0 < N) (hb : 0 < b) (hk : 2 ≤ k) (z : ℝ) : (∃ p : (Fin k → ℝ) × (Fin k → ℝ), (∀ i, 0 < p.1 i ∧ p.1 i < m) ∧ (∀ i, N < p.2 i) ∧ (∑ i, (Real.arctan (b / (p.2 i + p.1 i)) - Real.arctan (b / (p.2 i + p.1 (finRotate k i))))) = z) ↔ -((k / 2 : ℕ) : ℝ) * (Real.arctan (b / N) - Real.arctan (b / (N + m))) < z ∧ z < ((k / 2 : ℕ) : ℝ) * (Real.arctan (b / N) - Real.arctan (b / (N + m)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

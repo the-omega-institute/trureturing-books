@@ -107,6 +107,31 @@ bounds the last term between $0$ and $|a|^4/h^6$. Integrating $h^{-2}$, $h^{-4}$
 
 :::
 
+For a nonzero real shift $a$, set $b=|a|$. In the cyclic trace integral, each edge pairs two consecutive output coordinates with one input coordinate. The identity $a-i(u+v)=-i(u+v+ia)$ makes the constant phases of the two factors on each edge cancel. Summing the edge phases gives the real-valued phase $-\operatorname{sgn}(a)\Theta$ of the cyclic product, with $\Theta$ defined below. The magnitude of each edge phase difference shrinks as its input moves farther from the cutoff. Around the whole cycle, the numbers of rising and falling edges control the attainable phase.
+
+::: {.lemma #lem-ou-cauchy-tail-cycle-phase-range lean="D5/S3/Analytic/Fourier/CauchyCornerTailPhase.cauchy_corner_tail_phase_range" title="Exact cyclic phase range of the half-line Cauchy tail"}
+
+Let $m,N,b>0$ and let $k\ge2$ be an integer. For $1\le i\le k$, take $0<u_i<m$ and $v_i>N$, and put $u_{k+1}=u_1$. Define
+$$
+\Theta(u,v)=\sum_{i=1}^k\left[
+\arctan\frac{b}{u_i+v_i}-\arctan\frac{b}{u_{i+1}+v_i}
+\right],
+\qquad
+q=\left\lfloor\frac{k}{2}\right\rfloor,\qquad
+R=\arctan\frac{b}{N}-\arctan\frac{b}{N+m}.
+$$
+As these coordinates vary over the stated open intervals, the image of $\Theta$ is exactly $(-qR,qR)$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-cycle-phase-range}
+
+Set every input to $N$ as a reference. The edge differences telescope, so the positive and negative variations have equal total magnitude. Each reference difference has magnitude at most $R$, and the smaller of the two sign classes has at most $q$ edges. Restoring the physical inputs $v_i>N$ preserves the sign of each nonzero edge and strictly decreases its magnitude. The total phase therefore lies inside the open interval.
+
+Alternate the outputs between two levels approaching $0$ and $m$. Put inputs approaching $N$ on the $q$ rising edges before the cycle closes. Send the remaining inputs to infinity. This approaches $qR$, and exchanging the two input assignments approaches $-qR$. In odd degree there is one additional edge whose output coordinates agree. For any interior phase, choose two configurations close enough to the endpoints that their phases bracket the target. Interpolate linearly between the coordinates of the two configurations and apply the intermediate value theorem. The full proof is checked by the Lean kernel.
+
+:::
+
 The tail estimate controls the error from the part of the longer side beyond the square. On the square itself, use the shifted Carleman operator for comparison. For real $a>0$ and $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
 
 $$
