@@ -231,7 +231,28 @@ The depth Hessian there has diagonal entries $10A,2D$ and zero mixed entry. The 
 The entire sublevel below the original infimum plus $t^5$ lies in a compact feasible neighborhood on which the reduced objective is strictly convex. This gives a global minimizer, and strict convexity fixes its depths. An interior minimizer must be stationary. When the nearby unconstrained stationary point lies strictly inside $q\ge r$, it is the unique constrained minimum. The direction equality condition gives the two opposite unit vectors. The full proof is checked by the Lean kernel.
 :::
 
-The contact criterion includes equality at $W=W_*(t)$. Its range is local in $(t,W)$ and uses the stated weights. The value of $W_*'(0)$ remains to be determined. For the convex comparison with an affine constraint, see Boyd and Vandenberghe. [Convex Optimization, §5.5.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=258)
+The contact criterion includes equality at $W=W_*(t)$. Its range is local in $(t,W)$ and uses the stated weights. For the convex comparison with an affine constraint, see Boyd and Vandenberghe. [Convex Optimization, §5.5.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=258)
+
+### The slope of the contact curve at zero scale
+
+At the nominal offset $W=k$, the stationary point of the zero-scale profile lies on the constraint boundary. At positive scales, contact at that offset depends on how $W_*(t)$ moves away from $k$. Let $A_m$ and $b_m$ denote the mean-depth derivatives of the two collision coefficients at $m=1$ with the cap fixed at $\rho$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-slope title="Exact slope of the contact curve" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope"}
+Under the radial-root, weight and neighborhood conditions of [@thm-app-m-nyman-moving-cap-contact], the contact threshold satisfies
+$$
+W_*'(0)=-k^2-\frac{k^2A_m+b_m/k^3}{2D}<0.
+$$
+Hence $W_*(t)<k$ for all sufficiently small positive $t$. At $W=k$, the unique optimal depth pair has $v<1$.
+:::
+
+::: proof
+Differentiate the reduced profile in time. The regularized outer term has zero first derivative in the gap at zero gap, and the direction-minimization correction has zero first time derivative. Interchanging time and depth derivatives gives the time derivative of the depth gradient at $(t,W,r,q)=(0,k,k,k)$,
+$$
+\left(10Ak^2,\ -k^2 A_m-\frac{b_m}{k^3}\right).
+$$
+Along the contact curve, $q=r$. The depth Hessian is $\mathrm{diag}(10A,2D)$, and the derivative of the gradient with respect to $W$ is $(0,-2D)$. Differentiating the two stationarity equations gives $r'(0)=-k^2$ from the first and the stated slope from the second. By $3b=2Ak^5$, the sign follows from $2D+A_m+(2A/3)b_m/b>0$. Substituting the coefficients and clearing positive denominators gives a polynomial whose terms can be bounded on the rational interval $[4/5,5/6]$ containing the radial root. Strict convexity and sublevel localization connect the threshold from the same stationary branch to the global optimum. The full proof is checked by the Lean kernel.
+:::
+
 
 ## Depth Localization Along Arbitrary Cap Paths
 
