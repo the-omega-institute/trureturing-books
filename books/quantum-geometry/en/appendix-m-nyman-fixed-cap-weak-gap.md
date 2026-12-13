@@ -210,6 +210,29 @@ The saturated value law gives $Ak^2+b/k^3$ as the limiting scaled sample energy.
 
 The result covers $W(t)\to+\infty$ and $W(t)$ approaching $k$ from below. When $W(t)\to-\infty$, the below-threshold theorem [@thm-app-m-nyman-subcritical-localization] gives localization on the scale $\ell=(t^5/\delta)^{1/4}$ with $\delta=-tW(t)$. These limits describe the two regimes at their respective scales.
 
+### The exact contact curve for a moving cap
+
+At the switching offset $k$, the limiting near-minimizer formula gives the same limit for the scaled half-gap and mean deficit. At positive scales, exact contact is determined by a curve in the time and offset variables.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-contact title="Exact contact at the moving cap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve.moving_cap_contact_curve"}
+Let $\rho$ be the radial threshold and take $A$ and $b$ from [@thm-app-m-nyman-optimal-profile-half-gap]. Set $k=(3b/(2A))^{1/5}$. Use weights $(1,0,t^5)$ and cap $c=\rho/(1-tW)$. There is a function $W_*$ that is $C^2$ at zero and satisfies $W_*(0)=k$. For every $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, the Hessian over normalized depths $0<u<v\le1$ and Euclidean unit directions attains its infimum. All minimizers share one depth pair and their directions are exactly two opposite unit vectors. The upper depth satisfies
+$$
+v=1\quad\Longleftrightarrow\quad W\le W_*(t).
+$$
+:::
+
+::: proof
+Write $u=1-tq-tr$ and $v=1-tq+tr$, so $v\le1$ is $q\ge r$. Subtract the collision baseline at $\rho/c=1-tW$, minimize over the unit circle, and divide by $t^2$. The reduced objective has a $C^3$ extension across $t=0$ near $(r,q,W)=(k,k,k)$. Its zero-scale profile is
+$$
+Ar^2+\frac{b}{r^3}+D(q-W)^2.
+$$
+The depth Hessian there has diagonal entries $10A,2D$ and zero mixed entry. The unconstrained stationary branch is $(k,W)$ at $t=0$, and the $W$ derivative of its deficit minus half-gap is one at the transition. The implicit function theorem gives the curve where these coordinates coincide and fixes the sign on either side.
+
+The entire sublevel below the original infimum plus $t^5$ lies in a compact feasible neighborhood on which the reduced objective is strictly convex. This gives a global minimizer, and strict convexity fixes its depths. An interior minimizer must be stationary. When the nearby unconstrained stationary point lies strictly inside $q\ge r$, it is the unique constrained minimum. The direction equality condition gives the two opposite unit vectors. The full proof is checked by the Lean kernel.
+:::
+
+The contact criterion includes equality at $W=W_*(t)$. Its range is local in $(t,W)$ and uses the stated weights. The value of $W_*'(0)$ remains to be determined. For the convex comparison with an affine constraint, see Boyd and Vandenberghe. [Convex Optimization, §5.5.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=258)
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
