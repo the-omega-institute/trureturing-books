@@ -1436,6 +1436,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual",
+      "kind": "theorem",
+      "statement_id": "sha256:37c3d53b8cf54b390d7105205f63c466d7aebf5286aca10e67fd39ef112ae653",
+      "line": 152,
+      "signature": "theorem cauchy_corner_finite_part_residual : ∃ d ∈ Icc (Real.log 2 / 2) (Real.sqrt 2), Tendsto finitePart atTop (𝓝 d) ∧ (∀ r : ℝ, 0 ≤ r → 0 < residualLowerBound r ∧ residualLowerBound r ≤ d - finitePart r) ∧ Tendsto (fun r : ℝ => r * residualLowerBound r) atTop (𝓝 (1 / 4))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_half_line_convergence": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerRectangle",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerRectangle.cauchy_corner_half_line_convergence",
