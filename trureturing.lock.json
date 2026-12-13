@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6038e7889589a1a67f2a0fe6377b8e28c4112ad6",
-  "pinned_at": "2026-12-13T11:38:52Z",
+  "commit": "68ee11c6841a13f6831f5b0f2a14f3fa307ee827",
+  "pinned_at": "2026-12-13T13:02:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2946,8 +2946,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/QuarticDepthInfima",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.QuarticDepthInfima.quartic_depth_infima",
       "kind": "theorem",
-      "statement_id": "sha256:9a9bfea9fc54e87a1192cb808e1685f52f457370039d83cc4d8f355c9f661fc5",
-      "line": 623,
+      "statement_id": "sha256:3eae063e69e2c3ce300f2f854787e563007fdda2f4730526f9b6414e218eba77",
+      "line": 183,
       "signature": "theorem quartic_depth_infima : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
@@ -2962,6 +2962,19 @@
       "statement_id": "sha256:9b83728acaea48d2f32203e29d48c25d2669f0bc7962f350b63dec6fd2ada79b",
       "line": 121,
       "signature": "theorem sharp_relative_profile_stability : let readProfile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment.restricted_depth_attainment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.RestrictedDepthAttainment.restricted_depth_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:21c57a88bb16b8a4bae6297cc13b8e4daf440292bc01d0b9f3e0307804143232",
+      "line": 87,
+      "signature": "theorem restricted_depth_attainment : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

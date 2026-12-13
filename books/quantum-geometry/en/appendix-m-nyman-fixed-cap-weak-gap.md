@@ -498,3 +498,27 @@ On this boundary the stationary equation $\partial_rS(t,y(t))=0$ has a smooth so
 
 For $W(t)=S(t,y(t))$, stationarity gives $W'(t)=\partial_t S(t,y(t))$. Differentiating once more gives $W''(0)/2=Q$. The common cubic limit identifies $W'(0)=L$. The $t^5$ comparison error vanishes after division by $t^4$, and the relative directional gain supplies the coefficient for $I$.
 :::
+
+## The Anti-Diagonal Infimum Is Attained at a Unique Depth Pair
+
+::: {.theorem #thm-app-m-nyman-restricted-depth-attainment title="Unique restricted depth minimizer" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment.restricted_depth_attainment"}
+Keep the radial threshold, weights $(1,0,t^5)$, and normalized Hessian in the anti-diagonal direction from [@thm-app-m-nyman-quartic-depth-infima]. There is a depth ratio $y$, of class $C^2$ at zero, with
+$$
+y(0)=z,\qquad y'(0)=-\frac{M}{F_0''(z)}.
+$$
+The same branch satisfies $\partial_rS(t,y(t))=0$ in a two-sided neighborhood of zero. For every sufficiently small $t>0$, the feasible depth pair $x_t=(1-2ty(t),1)$ attains $I_g(t)$. Every other feasible pair has strictly larger Hessian in this direction. In particular the minimizing half-gap is $tz-t^2M/F_0''(z)+o(t^2)$.
+:::
+
+::: proof
+The finite-scale depth estimate applies to every feasible pair with value below $I_g(t)+t^5$. Indeed, its normalized excess over the joint infimum is bounded above by
+$$
+t+\frac{I_g(t)-I(t)+t^5}{t^2P},
+$$
+which tends to zero by [@thm-app-m-nyman-global-directional-gain]. Thus all these pairs have $(g/t,(1-m)/t)$ close to $(z,z)$ uniformly at a fixed small $t$.
+
+Within this sublevel set, a pair with $q=(1-m)/t>r$ strictly decreases its Hessian upon moving to $q=r$ at fixed $r=g/t$. The normalized boundary Hessian has positive second derivative in $r$ near $(0,z)$, so its stationary branch $y(t)$ strictly improves every other nearby boundary point. The implicit derivative of $\partial_rS(t,y(t))=0$ gives the displayed formula for $y'(0)$.
+
+Feasible pairs with values arbitrarily close to the infimum lie in this same sublevel set. The comparisons give $H_t(x_t)\le I_g(t)$, and feasibility gives the opposite inequality. Within the sublevel, equality requires $q=r=y(t)$. Outside the sublevel the value is at least $I_g(t)+t^5$.
+:::
+
+This result applies at the radial threshold for sufficiently small positive scales in the fixed anti-diagonal direction.
