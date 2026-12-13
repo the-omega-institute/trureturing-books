@@ -212,6 +212,70 @@ $$
 
 For $N\ge2\sqrt{a^2+m^2}$, the absolute remainder is at most $4\sqrt m(a^2+m^2)/(3N^{5/2})$. [@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-correction]
 
+Keeping one more term gives a second-order coefficient with separate contributions from the short width $m$ and the regularizer $a$.
+
+::: {.lemma #lem-ou-cauchy-far-tail-second-correction lean="D5/S3/Analytic/Fourier/CauchyCornerTailSecondCorrection.cauchy_corner_far_tail_second_correction" title="Second relative trace-norm correction for a distant Cauchy tail"}
+
+Suppose $a,m,N>0$ and $\delta=\sqrt{a^2+m^2}/N\le 1/8$. On complex Lebesgue $L^2(\mathbb R)$, let $T$ be the integral operator with kernel
+
+$$
+K(u,v)=\frac{\mathbf 1_{(0,m)}(u)\,\mathbf 1_{(N,\infty)}(v)}{a-i(u+v)}.
+$$
+
+The kernel is square integrable and $T$ is trace class. Its full trace norm $n_N=\|T\|_1$ satisfies
+
+$$
+\left|\frac{n_N}{\sqrt{m/N}}-
+\left(1-\frac{m}{6N}+\frac{3m^2/40-a^2/6}{N^2}\right)\right|
+\le 5\delta^3.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-far-tail-second-correction}
+
+On the support rectangle put $z=u+ia$. The zero-extended kernel $i/v-iz/v^2+iz^2/v^3$ defines an operator $F$ of rank at most three. The residual kernel $R$ satisfies
+
+$$
+R+\frac{z}{v}R=-\frac{iz^3}{v^4}.
+$$
+
+The right side is a rank-one kernel with trace norm at most $\sqrt{m/N}\,\delta^3$. The second term on the left corresponds to multiplication by the supported functions $z$ and $1/v$. The product of the multiplier norms is at most $\delta$. Hence $\|T-F\|_1/\sqrt{m/N}\le\delta^3/(1-\delta)\le 8\delta^3/7$.
+
+Write $s_1,s_2,s_3$ for the first three singular values of $F/\sqrt{m/N}$. Put $p=\sum_j s_j$, $q=\sum_{j<k}s_js_k$, and $d=s_1s_2s_3$, and write $U=\sum_j s_j^2$ and $V=\sum_{j<k}s_j^2s_k^2$. Expanding the squares gives
+
+$$
+p^2=U+2q,\qquad q^2=V+2dp.
+$$
+
+For $j=0,1,2$, take the separated factors on their respective support intervals $(0,m)$ and $(N,\infty)$.
+
+$$
+f_j(u)=\frac{i}{\sqrt m}\left(\frac{z}{N}\right)^j,
+\qquad g_j(v)=\frac{(-1)^j\sqrt N\,N^j}{v^{j+1}}.
+$$
+
+Extend both sets of factors by zero. The kernel of $F/\sqrt{m/N}$ is then $\sum_{j=0}^2 f_j(u)\overline{g_j(v)}$. Put $r=m/N$ and $b=a/N$. Changing variables to $t=u/m$ on the output side and $x=N/v$ on the input side gives the Gram matrix entries
+
+$$
+(G_{\mathrm{out}})_{jk}=\int_0^1\overline{(rt+ib)^j}(rt+ib)^k\,dt,
+\qquad (G_{\mathrm{in}})_{jk}=\int_0^1(-x)^{j+k}\,dx=\frac{(-1)^{j+k}}{j+k+1}.
+$$
+
+For $B=G_{\mathrm{in}}G_{\mathrm{out}}$, we have $U=\operatorname{Re}\operatorname{Tr}B$, $V=(U^2-\operatorname{Re}\operatorname{Tr}(B^2))/2$, and $d^2=\det B$. Substituting these quantities into the two identities gives scalar estimates yielding $|p-(1-r/6+3r^2/40-b^2/6)|\le 3\delta^3$. The reverse triangle inequality adds the residual bound to give the stated $5\delta^3$ bound. The full proof is checked by the Lean kernel.
+
+:::
+
+**Hand derivation.** By the half-line truncation identity, the truncation error $n_N$ has the expansion below for fixed $a,m>0$.
+
+$$
+n_N=\sqrt m\,N^{-1/2}-\frac{m^{3/2}}6N^{-3/2}
++\sqrt m\left(\frac{3m^2}{40}-\frac{a^2}{6}\right)N^{-5/2}
++O_{a,m}(N^{-7/2}).
+$$
+
+For $N\ge8\sqrt{a^2+m^2}$, the absolute remainder is at most $5\sqrt m\,(a^2+m^2)^{3/2}N^{-7/2}$. [@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-second-correction]
+
 ::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Leading trace-norm estimate for a thin Cauchy corner"}
 
 Set the regularizer to $a=1$ and suppose $0\le r<1$. For $J=(0,s)$ with real $s\ge r$, set $\theta=\arctan s$. For $J=(0,\infty)$, set $\theta=\pi/2$. On the full-line complex Lebesgue space $L^2(\mathbb R)$, let $T$ be the integral operator with the zero-extended kernel

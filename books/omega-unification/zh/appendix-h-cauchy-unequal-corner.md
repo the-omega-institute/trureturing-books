@@ -212,6 +212,70 @@ $$
 
 当 $N\ge2\sqrt{a^2+m^2}$ 时，绝对余项至多为 $4\sqrt m(a^2+m^2)/(3N^{5/2})$。[@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-correction]
 
+再保留一项，便能看出短边宽度 $m$ 和正则化参数 $a$ 对第二阶系数的不同影响。
+
+::: {.lemma #lem-ou-cauchy-far-tail-second-correction lean="D5/S3/Analytic/Fourier/CauchyCornerTailSecondCorrection.cauchy_corner_far_tail_second_correction" title="Cauchy 远尾迹范数的第二阶相对修正"}
+
+设 $a,m,N>0$，且 $\delta=\sqrt{a^2+m^2}/N\le 1/8$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为以下核确定的积分算子。
+
+$$
+K(u,v)=\frac{\mathbf 1_{(0,m)}(u)\,\mathbf 1_{(N,\infty)}(v)}{a-i(u+v)}.
+$$
+
+该核平方可积，$T$ 属于迹类。其全迹范数 $n_N=\|T\|_1$ 满足
+
+$$
+\left|\frac{n_N}{\sqrt{m/N}}-
+\left(1-\frac{m}{6N}+\frac{3m^2/40-a^2/6}{N^2}\right)\right|
+\le 5\delta^3.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-far-tail-second-correction}
+
+在支撑矩形内令 $z=u+ia$。取零延拓核 $i/v-iz/v^2+iz^2/v^3$ 所定义的秩至多为三的算子 $F$。余项核 $R$ 满足
+
+$$
+R+\frac{z}{v}R=-\frac{iz^3}{v^4}.
+$$
+
+右端是秩一核，迹范数至多为 $\sqrt{m/N}\,\delta^3$。左端第二项对应乘以截断后的 $z$ 和 $1/v$，两个乘法算子的范数之积至多为 $\delta$。因此 $\|T-F\|_1/\sqrt{m/N}\le\delta^3/(1-\delta)\le 8\delta^3/7$。
+
+把 $F$ 除以 $\sqrt{m/N}$，将其前三个奇异值记为 $s_1,s_2,s_3$。记 $p=\sum_j s_j$、$q=\sum_{j<k}s_js_k$、$d=s_1s_2s_3$，并记 $U=\sum_j s_j^2$、$V=\sum_{j<k}s_j^2s_k^2$。直接展开得
+
+$$
+p^2=U+2q,\qquad q^2=V+2dp.
+$$
+
+对 $j=0,1,2$，在各自的支撑区间 $(0,m)$ 和 $(N,\infty)$ 上取分离因子
+
+$$
+f_j(u)=\frac{i}{\sqrt m}\left(\frac{z}{N}\right)^j,
+\qquad g_j(v)=\frac{(-1)^j\sqrt N\,N^j}{v^{j+1}}.
+$$
+
+将两组因子分别作零延拓，$F/\sqrt{m/N}$ 的核就是 $\sum_{j=0}^2 f_j(u)\overline{g_j(v)}$。令 $r=m/N$、$b=a/N$。在输出侧令 $t=u/m$，在输入侧令 $x=N/v$，得到两组因子的 Gram 矩阵元素
+
+$$
+(G_{\mathrm{out}})_{jk}=\int_0^1\overline{(rt+ib)^j}(rt+ib)^k\,dt,
+\qquad (G_{\mathrm{in}})_{jk}=\int_0^1(-x)^{j+k}\,dx=\frac{(-1)^{j+k}}{j+k+1}.
+$$
+
+令 $B=G_{\mathrm{in}}G_{\mathrm{out}}$，则 $U=\operatorname{Re}\operatorname{Tr}B$、$V=(U^2-\operatorname{Re}\operatorname{Tr}(B^2))/2$、$d^2=\det B$。将这些量代入上述两个恒等式作标量估计，得到 $|p-(1-r/6+3r^2/40-b^2/6)|\le 3\delta^3$。用反三角不等式加入余项，得到所述的 $5\delta^3$ 界。完整证明由 Lean 内核检查。
+
+:::
+
+**手工推导。** 由半直线截断的算子恒等式，固定 $a,m>0$ 时，截断误差 $n_N$ 满足
+
+$$
+n_N=\sqrt m\,N^{-1/2}-\frac{m^{3/2}}6N^{-3/2}
++\sqrt m\left(\frac{3m^2}{40}-\frac{a^2}{6}\right)N^{-5/2}
++O_{a,m}(N^{-7/2}).
+$$
+
+当 $N\ge8\sqrt{a^2+m^2}$ 时，绝对余项至多为 $5\sqrt m\,(a^2+m^2)^{3/2}N^{-7/2}$。[@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-second-correction]
+
 ::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Cauchy 角块短边情形的迹范数首项估计"}
 
 取正则化参数 $a=1$，设 $0\le r<1$。若 $J=(0,s)$ 且实数 $s\ge r$，取 $\theta=\arctan s$。若 $J=(0,\infty)$，取 $\theta=\pi/2$。在全线的复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为由下列零延拓核给出的积分算子。

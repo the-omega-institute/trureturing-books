@@ -1514,6 +1514,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerTailSecondCorrection.cauchy_corner_far_tail_second_correction": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTailSecondCorrection",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTailSecondCorrection.cauchy_corner_far_tail_second_correction",
+      "kind": "theorem",
+      "statement_id": "sha256:d492fe8d5e699ecbd2790de683f15597bebe2925f7bcf2578f7345f930aec822",
+      "line": 888,
+      "signature": "theorem cauchy_corner_far_tail_second_correction (a m N : ℝ) (ha : 0 < a) (hm : 0 < m) (hN : 0 < N) (hδ : Real.sqrt (a ^ 2 + m ^ 2) / N ≤ 1 / 8) : ∃ (hK : MemLp (tailKernel a m (Ioi N)) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel a m (Ioi N)) hK)), |traceNorm (integralKernelOp vol (tailKernel a m (Ioi N)) hK) hT / Real.sqrt (m / N) - (1 - m / (6 * N) + (3 * m ^ 2 / 40 - a ^ 2 / 6) / N ^ 2)| ≤ 5 * (Real.sqrt (a ^ 2 + m ^ 2) / N) ^ 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerThin",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerThin.cauchy_corner_thin_leading",
