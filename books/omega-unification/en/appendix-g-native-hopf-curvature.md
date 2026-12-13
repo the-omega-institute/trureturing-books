@@ -390,3 +390,150 @@ $$
 \sim H\log H/(2\pi Z),
 $$
 where $Z$ is the original Gaussian normalizer, by the Riemann–von Mangoldt formula. This fixes $Z$ and therefore every multiplicity. Under RH these data specify the nontrivial zeros for the prime explicit formula. The local weighted error estimate does not bound analytic continuation from noisy data.
+
+### What finite noisy regret readings determine
+
+Fix $a>0$ inside the short-time range for $Q$, and a target $t>a$. Assume $\mathbb E e^{b\gamma^2}\le M$ for some $b>0$, as holds for the Gaussian clock when $b<\sigma^2/2$. Suppose each reading of $Q$ has absolute error at most $\epsilon$ (multiply regret errors by $81/10$). No second moment calibration is needed.
+
+Interpolate the readings at $a\sqrt{j/n}$ as a polynomial in $z=j/n$, for $j=0,\ldots,n$, using the exact zero at the origin. Divide its coefficient of $z^k$ by
+$$
+c_k=1+4^{-k}-2(9/16)^k,\qquad 1\le k\le n.
+$$
+Evaluate at $u=(t/a)^2$ and subtract from one. For $P_n(L)=M(L^2/(b(n+2)))^{n+1}$, the resulting estimate satisfies
+$$
+|\widehat C(t)-C(t)|\le P_n(t)+8[2e(1+u)]^n(\epsilon+4P_n(a)).
+$$
+
+Indeed the degree $2n$ Taylor polynomial of the cosine mean has error at most $P_n(L)$ on $[-L,L]$, by the next even Taylor bound and $\mathbb E\gamma^{2n+2}\le M(n+1)!/b^{n+1}$. The dilation difference multiplies each nonconstant coefficient in squared time by $c_k\ge1/8$ (the minimum occurs at one). For the Lagrange basis at node $j/n$, sum absolute coefficients weighted by $u^k$. Bounding each numerator factor by $1+u$ gives at most $(1+u)^n n^n/(j!(n-j)!)$. Summing over nodes and using $n!\ge(n/e)^n$ proves the estimate. With $\ell=\log(1/\epsilon)$, taking $n=\lceil2\ell/\log\ell\rceil$ for sufficiently small noise gives error at most $\epsilon\exp(O(\ell/\log\ell))$ for fixed parameters.
+
+### Why a constant amplification factor fails
+
+Consider the wider class of positive frequency laws with a common exponential moment bound. This comparison does not vary the zeros of the zeta function. Even access to the whole noisy interval cannot generally remove the exponential correction in order of magnitude on the logarithmic scale.
+
+Let $J$ be binomial with parameters $2n,1/2$. Choose $d>0$ with $dt<1$ and $d\sqrt n$ nonintegral for every positive integer $n$. Fold the frequency $d+(J-n)/\sqrt n$ by absolute value, conditioning separately on even and odd $J$. Both laws have uniformly bounded exponential moments of the required kind for $0<b<1/2$. Indeed Hoeffding gives conditional tails at most $4e^{-v^2}$ for $|J-n|/\sqrt n\ge v$. The squared folded frequency is at most $2d^2+2(J-n)^2/n$. Both laws have the same second and fourth moments for $n>2$ by finite differences, and admit a common sufficiently small observation window by the moment criterion.
+
+By the binomial theorem the difference of cosine means is
+$$
+2(-1)^n\cos(dx)\sin^{2n}(x/(2\sqrt n)).
+$$
+Consequently the two $Q$ curves on $[0,a]$ differ by at most $2\epsilon_n$ where $\epsilon_n=4(a/(2\sqrt n))^{2n}$. Their midpoint is an admissible observation for either law. At $t$ any estimator on this observation errs for at least one law by at least
+$$
+\cos(dt)\sin^{2n}(t/(2\sqrt n))\ge c(t,d)\epsilon_n(t/a)^{2n}
+$$
+for some positive constant and all large $n$, since $(\sin y/y)^{2n}\to e^{-t^2/12}$ at $y=t/(2\sqrt n)$. As $\log(1/\epsilon_n)=n\log n+O(n)$, this matches the order of the logarithmic correction along the sequence. The obstruction concerns extrapolation under a moment prior. It gives no lower bound for a narrower arithmetic family.
+
+For $\epsilon_n\le\epsilon<\epsilon_{n-1}$ the same pair works, and $\epsilon_{n-1}/\epsilon_n=(4n/a^2)(n/(n-1))^{n-1}\le4en/a^2$. The second moment is $d^2+1/2$ and the fourth moments are uniformly bounded by the tail estimate. Fix a common sufficiently small $a$ and a class containing these pairs with the stated uniform moment bounds. The worst-case optimal error for deterministic bounded noise is therefore $\epsilon\exp(\Theta(\ell/\log\ell))$ since the polynomial factor in $n$ is absorbed by $(t/a)^{2n}$.
+
+### Sharp logarithmic amplification
+
+Write $\mathcal E(\epsilon)$ for minimax absolute error in estimating $C(t)$ from $Q$ on $[0,a]$ with deterministic uniform noise $\epsilon$. Take all positive frequency laws with $\mathbb E e^{b\gamma^2}\le M$ and $\mu_2\ge m_0>0$, where $e^{bm_0}<M$. Choose $a$ within a common short window, possible by the fourth moment bound. For fixed $t>a$ and $L=\log\ell$,
+$$
+\log\frac{\mathcal E(\epsilon)}{\epsilon}
+=\operatorname{arcosh}(2u-1)\left(\frac{\ell}{L}+\frac{\ell\log L}{L^2}\right)
++O(\ell/L^2).
+$$
+The upper bound uses only finitely many readings. The lower bound requires the freedom to vary the frequency law.
+
+On polynomials vanishing at zero put $\mathcal Bp(z)=p(z)+p(z/4)-2p(9z/16)$. Its eigenvalues on positive monomial degrees are $c_k$. For $q=\mathcal Bp$, all norms on $[0,1]$,
+$$
+|p'(0)|=8|q'(0)|,\qquad
+\|p''\|_\infty\le(128/39)\|q''\|_\infty.
+$$
+Indeed the two scaled second derivatives have total weight $89/128$. Applying Markov's polynomial inequality twice and integrating gives $\|p\|_\infty\le 24n^4\|q\|_\infty$ for degree at most $n\ge1$.
+
+Use the uniform grid of $4n^2$ subintervals in squared time $z=(x/a)^2$. Fit a polynomial of degree at most $n$ vanishing at zero by minimizing the maximum discrepancy to the readings. The transformed Taylor polynomial of $D(a\sqrt z)$ fits within $\epsilon+4P_n(a)$. Thus the difference from this transformed polynomial has grid norm at most twice that amount and uniform norm at most twice its grid norm by Markov's derivative bound $2n^2$ times the uniform norm. Invert $\mathcal B$ and use the Chebyshev extremal inequality at $u>1$. Subtracting the estimate from one costs at most
+$$
+P_n(t)+96n^4 T_n(2u-1)(\epsilon+4P_n(a)).
+$$
+Choose the least large integer with $n\log n-Cn\ge\ell$ for a sufficiently large fixed $C$ so both Taylor tails are below $\epsilon$.
+
+For the converse choose $d>\sqrt{m_0}$ with $e^{bd^2}<M$, $\cos(dt)\ne0$ and $d\sqrt n$ never integral. Consider
+$$
+f_n(x)=\cos(dx)\left[T_n\left(2\frac{1-\cos(x/\sqrt n)}{1-\cos(a/\sqrt n)}-1\right)-(-1)^n\right].
+$$
+For large $n$ it vanishes at zero and has magnitude at most two on the observation interval. At $t$ the inner argument is $2u-1+O(1/n)$, so $\log|f_n(t)|=n\operatorname{arcosh}(2u-1)+O(1)$.
+
+Expand in cosines and fold all frequencies to positive values. The resulting signed measure has mass zero, support below or equal to $d+\sqrt n$ and total variation at most $(Kn)^n$ for a fixed $K$. Indeed the inner affine cosine expression has coefficient sum in absolute value $O(n)$, cosine products do not increase the product of these sums, and the Chebyshev recurrence gives the bound by induction. Scale by $\epsilon/4$ and take the largest large integer with $n\log n+Cn\le\ell$, increasing $C$ if needed. The scaled total variation times $e^{b(d+\sqrt n)^2}$ tends to zero. Add identical mass at $d$ to each Jordan part to make both probabilities. Their exponential and second moments tend to $e^{bd^2}$ and $d^2$, so they belong to the class. Their $Q$ curves differ by at most $2\epsilon$ while their target values differ by $\epsilon|f_n(t)|/4$. Taking midpoint data proves the lower estimate.
+
+Both degree choices give $n=\ell/L+\ell\log L/L^2+O(\ell/L^2)$ by substitution and the mean value theorem. Since $T_n(2u-1)=\cosh(n\operatorname{arcosh}(2u-1))$, the bounds agree to the stated precision.
+
+### One reading for the fixed zeta spectrum
+
+Now fix the actual positive ordinates and multiplicities from the [Gaussian prime clock](ch03-prime-clock-orientation.md). Only $\theta=\sigma^2/2\ge\theta_0>0$ varies. Write $X=\gamma^2$, with distinct values $x_1<x_2<\cdots$, and let $p_0$ be the probability of $x_1$ at $\theta_0$. Put $\Delta=x_2-x_1$. For independent copies $X,Y$ define at $\theta_0$
+$$
+H=\frac{\mathbb E[(X-Y)^2(X+Y)]}{\mathbb E[(X-Y)^2]}.
+$$
+Choose a fixed reading time $s>0$ with $s^2H\le1/8$ and $(5s/2)^2\mathbb E_{\theta_0}X^2/\mathbb E_{\theta_0}X\le10^{-12}$. This latter condition holds throughout the family because the ratio is a mean under weights multiplied by $X$, decreasing under exponential tilting. Then
+$$
+\sup_{t\in\mathbb R}|C_\theta(t)-C_\eta(t)|
+\le \frac{64}{s^2 p_0\Delta}|Q_\theta(s)-Q_\eta(s)|.
+$$
+
+To prove this, let $g_v(X)=1-\cos(v\sqrt X)$ and $f=g_s+g_{s/2}-2g_{3s/4}$, so $Q_\theta(s)=\mathbb E_\theta f$. The sine remainder gives $|g_v'(X)-v^2/2|\le v^4X/12$, hence $|f'(X)-s^2/16|\le s^4 X/6$. The independent-copy identity for covariance and integration between the two arguments give
+$$
+\left|\frac{\operatorname{Cov}_\theta(X,f(X))}{\operatorname{Var}_\theta X}-\frac{s^2}{16}\right|\le s^4H/12.
+$$
+Indeed the divided difference error is at most $s^4(X+Y)/12$. Its weighted mean uses the tilt of the pair law by $(X-Y)^2$, under which the mean of $X+Y$ decreases with $\theta$ since its derivative is minus its variance. All differentiations follow from Gaussian summability. Thus $-\partial_\theta Q_\theta(s)\ge s^2\operatorname{Var}_\theta X/32>0$.
+
+The first atom has probability at least $p_0$, so the pair formula gives $\operatorname{Var}_\theta X\ge p_0\Delta\,\mathbb E_\theta(X-x_1)$. Meanwhile $|\partial_\theta C_\theta(t)|\le2\mathbb E_\theta(X-x_1)$ by centering the cosine and subtracting $x_1$ from $X$. Integrating proves the claim.
+
+Clip a noisy reading to the closed range, including the limiting point mass at $x_1$, and invert by monotonicity. The same constant times the noise controls the entire recovered clock. The order is sharp even with all readings on $[0,s]$: on a compact interior parameter interval their derivatives are uniformly bounded, while at a sufficiently small fixed nonzero lag $\partial_\theta C_\theta(t)=t^2\operatorname{Var}_\theta X/2+O(t^4)$ is bounded away from zero. Two parameters separated by a small constant times the noise therefore admit common midpoint data. The parameter itself has no uniform inverse bound on the half-line because the readings converge as $\theta\to\infty$.
+
+### Endpoint sufficiency and the first spectral gap
+
+In the same window the sup distance between any two reading curves on $[0,s]$ equals their distance at $s$. To see this, write $f_v=g_v+g_{v/2}-2g_{3v/4}$. For $y=v\sqrt X$,
+$$
+\partial_X\partial_v g_v(X)=\tfrac v4(\sin y/y+\cos y).
+$$
+The difference from $v/2$ is at most $v^3X/6$. Since $1+2^{-4}+2(3/4)^4<2$, the mixed derivative of $f_v$ differs from $v/8$ by at most $v^3X/3$. The same pair estimate gives
+$$
+-\partial_v\partial_\theta Q_\theta(v)\ge\operatorname{Var}_\theta X\,(v/8-v^3H/6)>0
+\quad(0<v\le s).
+$$
+Integration gives the distance assertion.
+
+Let $z=e^{-\Delta\theta}$, $z_0=e^{-\Delta\theta_0}$, and $q(z)=Q_\theta(s)$. Then $q$ is continuously differentiable on $[0,z_0]$ with derivative bounded above and bounded away from zero. Only zero needs checking. With $m_j$ the multiplicity at $x_j$, divide all weights by the first. The remaining ratios are $(m_j/m_1)z^{(x_j-x_1)/\Delta}$ for $j\ge2$. Their series and first derivatives converge uniformly by Gaussian summability at $z_0$. Hence
+$$
+q'(0)=A=\frac{m_2}{m_1}(f_s(x_2)-f_s(x_1))>0.
+$$
+Indeed $H\ge x_1+x_2$ by the pair weights, so the earlier divided difference bound proves positivity.
+
+Suppose $\theta_0\le\theta\le U$ and the uniform absolute reading noise is at most $\epsilon$. The exact minimax absolute error for $\theta$ using either the endpoint or the entire curve is
+$$
+\frac{1}{2\Delta}\max\{\log(w/z): e^{-\Delta U}\le z\le w\le z_0,\ q(w)-q(z)\le2\epsilon\}.
+$$
+The midpoint of the feasible parameter interval from the endpoint gives the upper bound. Each feasible pair admits the midpoint of its two full curves as common data, giving the reverse inequality.
+
+Jointly as $U\to\infty$ and $\epsilon\downarrow0$ this error is asymptotic to
+$$
+\frac{1}{2\Delta}\log(1+2\epsilon e^{\Delta U}/A).
+$$
+For the lower bound start at $z=e^{-\Delta U}$ and increase the reading by $2\epsilon$. The coordinate increment is $(2/A+o(1))\epsilon$. A maximizing pair must have $z\to0$, since away from zero its log ratio is $O(\epsilon)$ while the lower bound divided by $\epsilon$ diverges. Then $w\to0$ as well, giving the same upper estimate by continuity of the derivative. Thus uniform consistency for the growing parameter interval holds exactly when $\epsilon e^{\Delta U}\to0$.
+
+### Removing the lower bound on Gaussian width
+
+Let the admissible half-line be $\theta\ge h$ with $h\downarrow0$. Use $s=c\sqrt h$ for a fixed $0<c\le10^{-7}$. For the entire clock in uniform norm on real time, let $E(h,\epsilon)$ denote minimax error with deterministic noise at most $\epsilon$ on the reading interval $[0,s]$, allowing arbitrary bounded function estimates. Then
+$$
+E(h,\epsilon)\asymp\min(1,\epsilon/h).
+$$
+In fact as $\epsilon/h\to0$ with positive noise,
+$$
+E(h,\epsilon)\sim\frac{16K}{c^2}\frac{\epsilon}{h},\qquad
+K=\sup_{\theta>0,\,t\in\mathbb R}
+\frac{|\partial_\theta C_\theta(t)|}{\operatorname{Var}_\theta X}.
+$$
+
+To check the window, the Riemann–von Mangoldt count gives
+$$
+\lim_{h\downarrow0}\mathbb E_h[(hX)^j]=\Gamma(j+1/2)/\Gamma(1/2),\quad j=1,2,3.
+$$
+Indeed integrate the counting function against the negative derivative of $y^{2j}e^{-y^2}$ after setting $y=\sqrt h\,\gamma$. Dividing the rescaled count by $h^{-1/2}\log(1/h)$ gives limit $y/(4\pi)$ and a uniform bound by a constant times $1+y^2$. Dominated convergence and division by the case $j=0$ give the formula. Thus $hH\to3$ with $H$ evaluated at $h$, and $h\mathbb E_hX^2/\mathbb E_hX\to3/2$. Both reading conditions hold for small $h$.
+
+The ratio defining $K$ tends uniformly to zero as $\theta\downarrow0$ by Cauchy–Schwarz and $\operatorname{Var}_\theta X\sim1/(2\theta^2)$. On every remaining half-line it is bounded by the first-gap estimate, and it is positive somewhere by the small-lag expansion. Consequently
+$$
+\sup_{\theta\ge h,t\in\mathbb R}
+\frac{s^2|\partial_\theta C_\theta(t)|}{|\partial_\theta Q_\theta(s)|}\longrightarrow16K.
+$$
+Indeed on any fixed half-line bounded away from zero the divided difference estimate gives uniform convergence of the denominator divided by $s^2\operatorname{Var}_\theta X$ to $1/16$. Near zero the same normalized denominator stays above $1/32$.
+
+Clipping and inversion now give the upper estimate, capped at one by the zero estimator. For the reverse direction fix any interior $\theta,t$ with nonzero clock derivative. Increase $\theta$ until the endpoint reading drops by $2\epsilon$, possible locally when $\epsilon/h\to0$. By the mean value theorem the increment is asymptotic to $32\epsilon/(s^2\operatorname{Var}_\theta X)$. Endpoint sufficiency gives common midpoint data, so half the resulting clock separation is a lower bound. Taking the supremum proves the equivalent. For the order estimate at all noise levels use a fixed small parameter increment times $\min(1,\epsilon/h)$ in the same argument, since locally the endpoint derivative is $O(h)$ and the chosen clock derivative stays bounded away from zero.
