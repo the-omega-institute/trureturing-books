@@ -764,3 +764,67 @@ For 0135 and 0234 three options remain necessary. Intersect any two inclusion-mi
 | 245 | 24 | 24, 45 | 24 |
 
 For every row, each maximal clique in the intersection of the two initial stable compatibility graphs is separated by at least one listed replay action. The binary exclusion above proves minimality.
+
+**Two successive binary decisions with replay.** For the four triples requiring early feedback, first read the indicated pair on leg 5 at $s=1/4$. The first bit selects a branch. Read its leading action, then use the second bit to choose one of the two actions in parentheses. A and B denote legs 2 and 4 respectively at $4:5$, and C denotes leg 3 at $1:2$. The digits specify the input pair.
+
+| Pool | First pair | Branch 0 | Branch 1 |
+|---|---|---|---|
+| 012 | 02 | A02 (B01, B02) | C02 (A01, A02) |
+| 045 | 04 | A04 (B04, B05) | C04 (A04, A05) |
+| 123 | 13 | A12 (A12, B12) | A13 (B23, C13) |
+| 345 | 35 | A35 (B34, C35) | A45 (B35, C35) |
+
+Each first stable compatibility graph has 88 maximal cliques. For each clique at least one branch works. Restrict the branch's second observation graph to the clique. Every maximal clique of this restriction is separated by at least one of the two final actions. Thus the first decision can be made using the first report alone and the second using both reports.
+
+**One decision after the first report.** Each of these four pools needs exactly three possible continuations when no later feedback is available. Start on leg 5 at $s=117/500$. Choose one column after the first report and execute both actions in it using the notation above.
+
+| Pool | First pair | Choice 1 | Choice 2 | Choice 3 |
+|---|---|---|---|---|
+| 012 | 02 | A02, C02 | A12, C01 | A02, B12 |
+| 045 | 04 | A04, C04 | A04, B45 | A45, C05 |
+| 123 | 13 | A13, C13 | A13, B12 | A12, C23 |
+| 345 | 35 | A35, C35 | A35, B45 | A45, C34 |
+
+Every maximal clique of the first stable compatibility graph has a column whose two graphs share no edge within that clique. For necessity, for each minimal first open-cell graph and each maximal clique record the continuations that separate it, testing intersections of any two minimal graphs with repetition. No two continuations together cover all cliques. Indeed, for each proposed first continuation the lists for cliques it misses have empty intersection. Thus a single binary decision at the first report cannot suffice.
+
+**One rule for all four pools.** Let $y$ be the unique index divisible by three, $x$ the other index of the same parity and $z$ the remaining index. Read $xy$ first. Up to column order the three continuations are
+$$
+(Axy,Cxy),\quad(Axy,Bxz),\quad(Axz,Cyz).
+$$
+For each maximal clique of the initial stable graph add the weights $1,2,4$ of the continuations that separate it, in the displayed order. For sums from one through seven every pool gives counts $(9,19,5,7,14,3,5)$, with zero uncovered cliques. This common distribution on 60 cliques does not establish graph isomorphism.
+
+**An explicit isomorphism.** Write $b=(1+i+j+k)/2$, $T(q)=iq\bar b$ and $H(q)=qi\bar q$. Consider the isometries
+$$
+L(q)=iq,\qquad R(a+ui+vj+wk)=a-ui-wj-vk.
+$$
+Since $b^3=-1$, we have $L=T^3$. The images of $i,j,k$ under $R$ satisfy the quaternion multiplication rules, so $R$ is an automorphism. It sends $b$ to $\bar b$ and conjugates $T$ to $T^{-1}$. On orbit labels modulo six the two maps thus act by $r\mapsto r+3$ and $r\mapsto-r$. Antipodal representatives give the same Hopf image.
+
+Conjugating a gate by $L$ conjugates its left factor by $i$. Conjugating by $R$ applies the automorphism to both factors. Both operations preserve the signed half-unit choices and the terminal powers. They transport each shortest arc at unchanged speed. If $H(q)=(X,Y,Z)$, then $H(Lq)=(X,-Y,-Z)$ and $H(Rq)=(X,Z,Y)$. These signed permutations preserve the error boxes and stable separation tests. Thus conjugation gives a bijection on words preserving the first graph and each continuation relation after relabelling. The identity, $R$, $LR$ and $L$ carry 012 to 012, 045, 123 and 345 respectively. The same transport applies to any sequence of queries at the same times, including adaptive replay.
+
+**Completeness of the symmetry group.** Among round isometries of $S^3$ preserving the twelve-point orbit and sending each Hopf fiber into a fiber, the full group is $\{L^mR^e:0\le m<4,\ 0\le e<2\}$. Every member already preserves the gates and acts by a signed coordinate permutation on the Hopf image.
+
+Indeed a round isometry preserves inner products and extends orthogonally by taking the images of an orthonormal basis. On the six antipodal classes the Hopf images in order are $i,-k,j,i,k,-j$. Hence the unique coincident pair 03 is preserved. Composing on the left by a power of $L$ brings the image of 1 to 1. The image of $i$ is then $\pm i$, so composing with $R$ if needed fixes $i$ too.
+
+Only orbit points 1 and 2 by index have first two real coordinates $(1/2,1/2)$. Their last two coordinates are $(1,-1)/2$ and $(1,1)/2$. Fixing both points forces the identity. Swapping them negates only the $k$ coordinate. This reflection separates the equal Hopf images of $(1+k)/\sqrt2$ and $(i+j)/\sqrt2$, so it is excluded. Thus the eight maps exhaust the possibilities. Since $RLR=L^{-1}$ and $L^2=-I$, the group is dihedral of order eight and induces precisely the four permutations $r\mapsto\pm r+b$ modulo six with $b\in\{0,3\}$.
+
+**Discrete compatibility suffices.** Keep orbit preservation but require equal Hopf images to remain equal only on the twelve orbit points. The unique coincident pair still gives the same normalization. The remaining reflection $F(a+ui+vj+wk)=a+ui+vj-wk$ sends $T^4(1)$ to $(-1+i+j-k)/2$, outside the orbit. Thus the group is still dihedral of order eight.
+
+Gate preservation alone does not exclude this reflection. It reverses multiplication and commutes with conjugation, so it sends a gate with factors $(p,q)$ by conjugation to the gate with factors $(\overline{F(q)},\overline{F(p)})$. Both factors still range over the same eight half-units. Yet $H(FT(1))=H(FT^4(1))=j$ while the original images are opposite. Comparing the actions on $1,i,j,k$ also gives $FT^mF\in\langle T\rangle$ only for $m=0,6$ modulo twelve.
+
+**Before observation.** The full round symmetry group of the orbit is dihedral of order 24. Compose any orbit symmetry with a power of $T$ to fix 1. The only orbit points orthogonal to 1 are $\pm i$. Composing with $R$ if needed fixes $i$ as well. The preceding argument leaves only the identity, since $F$ misses the orbit. Conversely the maps $T^mR^e$ act by $r\mapsto m+(-1)^e r$ modulo twelve. These 24 permutations are distinct and $RTR=T^{-1}$. On antipodal classes they give twelve permutations.
+
+All 24 preserve the native gate set. Conjugation by $T$ rotates the two factors by conjugation with $i$ and $b$ respectively, giving signed coordinate permutations of their imaginary parts. The Hopf observation singles out the orthogonal pair 03 among the three pairs 03, 14 and 25. Its stabilizer requires $m\equiv0\pmod3$, explaining the reduction from 24 to eight.
+
+**Varying the Hopf axis.** For a unit imaginary $u$ let $H_u(q)=qu\bar q$. Write $q_r=T^r(1)$. Two distinct antipodal classes have equal images exactly when $\bar q_r q_s$ commutes with $u$, equivalently when its nonzero imaginary part is parallel to $u$. Evaluating all fifteen products gives the following exhaustive list. Axis coordinates specify unoriented lines. The last column counts orbit symmetries preserving the coincidence relation.
+
+| Axis | Coincident pairs | Order |
+|---|---|---|
+| $(1,0,0)$ | 03 | 8 |
+| $(0,1,0)$ | 14 | 8 |
+| $(0,0,1)$ | 25 | 8 |
+| $(1,1,-1)$ | 01, 34 | 8 |
+| $(1,-1,1)$ | 05, 23 | 8 |
+| $(1,-1,-1)$ | 12, 45 | 8 |
+| $(1,1,1)$ | 02, 04, 13, 15, 24, 35 | 24 |
+
+Every unlisted axis has six distinct images and all 24 symmetries preserve that discrete relation. For the full fiber relation the answer depends on the line even then. The maps $T,R$ transport the axis by conjugation with $b$ and by $R$ respectively, up to sign. On lines these are a coordinate cycle and a transposition. Thus the action factors onto $S_3$ with kernel of order four. A symmetry preserves all fibers as a partition exactly when it fixes the axis line, as seen from the fiber through 1. A three-cycle fixes only the diagonal line. A transposition fixes a line when the exchanged coordinates agree or when they are opposite and the third vanishes. Hence the order is 24 on the diagonal, eight on the other transposition-fixed lines, and four elsewhere. On each listed axis the two stabilizers agree by inclusion and the counts above.
