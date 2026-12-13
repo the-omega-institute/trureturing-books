@@ -406,6 +406,8 @@ $$
 
 对正迹类算子 $U,V$，若 $\|U-V\|_1=\operatorname{Tr}U+\operatorname{Tr}V$，则其支撑正交。事实上，令 $S=\operatorname{sign}(U-V)$，取等要求 $\operatorname{Tr}((1-S)U)$ 与 $\operatorname{Tr}((1+S)V)$ 两个非负量均为零。这两个量是 $(1-S)^{1/2}U^{1/2}$ 与 $(1+S)^{1/2}V^{1/2}$ 的平方 Hilbert–Schmidt 范数，故支撑分别落在 $S$ 的 $1$ 与 $-1$ 特征空间。取 $U=F_b(\theta)$、$V=C_0(b)$。在 $0<\theta<2\pi$ 上，$U$ 非零而 $V$ 有全支撑，因此三角不等式处处严格，积分即得 $q(b)<2$。
 
+Lean 验证了迹归一化后的单位格相位平均[严格为正](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_pos)、[严格小于二](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_lt_two)，以及[格宽趋零时的右极限](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_tendsto_two)。形式证明把一个别名项与其邻近频率上的连续混合项作比较，得到严格上界。
+
 ### Schur 收缩与严格端点判据 {#sec-ou-cauchy-crossover-endpoints}
 
 在 $(0,N)$ 的单位格坐标中，取 $b_2>b_1>0$，令 $\alpha=b_1/b_2$。通分可得
