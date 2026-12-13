@@ -11,10 +11,10 @@ In the normalized mirror coordinate $t\in[0,1]$, the center and the third corner
 For any basis populations $p_i$, take the diagonal frames independently with weights $a_i=p_i^2/\sum_j p_j^2$ and write $\mu_a$ for the mirror law. Define
 
 $$
-
-H=-\sum_i a_i\log a_i,\qquad
-\lambda=-\sum_i a_i\int\log|g_i'(t)|\,d\mu_a(t),\qquad 0\log0=0.
-
+\begin{aligned}
+H&=-\sum_i a_i\log a_i,\\
+\lambda&=-\sum_i a_i\int\log\lvert g_i'(t)\rvert\,d\mu_a(t),\qquad 0\log0=0.
+\end{aligned}
 $$
 
 For $q=a_7<1$, the local dimension at almost every point is $H/\lambda$. Grouping three bits in the cylinder argument of §39.11 gives the information and contraction per frame. The law of large numbers gives $H$ and the ergodic theorem applied to the derivative at successive tail points gives $\lambda\ge(1-q)\log2$. The denominator distortion at depth $n$ frames is polynomial in $3n$. A tail close to the right endpoint must begin with a long run of ones, and a tail close to the left endpoint begins with a zero followed by such a run. A run of $3m+3$ ones in either position requires at least $m$ consecutive complete frames of type 7, with total probability at most $2q^m$ for the two events. Taking $m=\lceil\sqrt n\rceil$ gives the same subexponential comparison between balls and cylinders. A single address repeated deterministically gives a point mass.

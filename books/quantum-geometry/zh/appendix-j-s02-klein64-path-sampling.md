@@ -11,10 +11,10 @@
 对任意基底布居 $p_i$，取各对角帧独立，帧权重为 $a_i=p_i^2/\sum_jp_j^2$，镜面极限律记为 $\mu_a$。令
 
 $$
-
-H=-\sum_i a_i\log a_i,\qquad
-\lambda=-\sum_i a_i\int\log|g_i'(t)|\,d\mu_a(t),\qquad 0\log0=0.
-
+\begin{aligned}
+H&=-\sum_i a_i\log a_i,\\
+\lambda&=-\sum_i a_i\int\log\lvert g_i'(t)\rvert\,d\mu_a(t),\qquad 0\log0=0.
+\end{aligned}
 $$
 
 若 $q=a_7<1$，几乎每一点的局部维数为 $H/\lambda$。沿用 §39.11 中等幅例子的柱区间论证，按帧计算信息量与收缩量。大数律给出 $H$，在连续尾点上取导数再用遍历定理给出 $\lambda\ge(1-q)\log2$。在 $n$ 帧深处，分母的畸变至多为 $3n$ 的多项式。尾点接近右端需以连续多个 1 起步，接近左端则需首位 0 后接连续多个 1。两种位置中，出现 $3m+3$ 个连续 1 都需要至少 $m$ 个完整的 7 号帧，两种事件的总概率至多 $2q^m$。取 $m=\lceil\sqrt n\rceil$，球与柱的半径比较仍只损失次指数因子。始终只取一个地址时得到一个点质量。
