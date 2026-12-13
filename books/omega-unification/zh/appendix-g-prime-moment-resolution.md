@@ -764,6 +764,36 @@ $$
 
 这给出标量下界。在 $\eta=\rho$ 时有 $g_\rho=0$，且由角度上界知 $\rho=O_\lambda(a)$，故同一不等式给出角度下界。对于固定 $\kappa>0$ 与 $3<\nu<4$，若 $\eta=a/2-\kappa h^\nu$，则 $g_\eta\sim\sqrt2\kappa h^\nu$，全谱调用量中的几何因子随之为 $h^{-2\nu}$。精确的歧义边界由 $\eta\ge\rho$ 给出。
 
+#### 逼近平直联络时的一致阈值 {#ou-zeta-transport-first-step-uniform}
+
+当备择参数逼近任一平直端点时，首步读出的结论在 $0<\lambda<1$ 上仍一致成立。沿用上节的 $a$，对固定 $C$ 与 $0\le\eta\le Ca$，
+
+$$
+\rho=\frac a2+O(ah),\qquad
+g_\eta=\frac{(a-2\eta)_+}{\sqrt2}+O_C(ah),\qquad
+a=\sqrt2\,\lambda^2(1-\lambda)h^3(1+O(h^2)).
+$$
+
+由正弦乘积得到 $a$ 的一致展开，且 $z=a\cot(\lambda c)=\lambda(1-\lambda)h^2(1+O(h^2))$。为控制 $y$，令 $\ell=\lambda h$、$s=\lambda c$、$D_0=p_j=v_j=1/\sqrt2+O(h^2)$、$E_0=(p\times v)_j=O(h)$。将两腿旋子与直达弧的逆旋子相乘，得到
+
+$$
+y=\sin s\cos^2\ell-\cos s(2D_0\sin\ell\cos\ell+E_0\sin^2\ell).
+$$
+
+按 $h$ 展开至一阶得到 $\lambda(c-2D_0h)$，余项在关于 $\lambda$ 的 $C^2([0,1])$ 范数下为 $O(h^3)$。因此 $\sup_\lambda |y''(\lambda)|=O(h^3)$。相对提升一致接近 $1$，由连续性可知小 $h$ 时两个平直端点的提升均为 $1$。由 $y(0)=y(1)=0$ 的插值界，得 $|y|\le\lambda(1-\lambda)\sup|y''|/2$。
+
+此时 $z^2=O(ah)$，且 $w=1+O(z^2)$。沿用上节两条测量列的线性式以及短弧平方根的线性近似，余项均为 $O(ah)$。同一平衡标架的保留条目远离极点，给出带此余项的上界。对使 $g_\eta$ 最小的标架，各中心差为 $O_C(a)$。由 $j$ 列得 $PBi=O_C(a/z)=O_C(\lambda h)$，所以 $yPBi=O_C(ah)$，而 $k$ 列测得的差在欧氏范数下为 $2a+O_C(ah)$。由正交性与三组 $k$ 投影之间的 $O_C(a)$ 差异，其范数平方均为 $1+O_C(h^2)$。按同样的四次中心移动和两次区间间距估计，得 $2a\le 2\sqrt2\,g_\eta+4\eta+O_C(ah)$。取 $\eta=\rho$ 即给出角度下界。
+
+对复合备择 $\lambda\in[\delta,1-\delta]$、$0<\delta\le1/2$，$a$ 的最小值为 $a_\delta$。两个正弦的乘积对称，并在 $1/2$ 以前递增，而 $\sin(\lambda c)$ 在全区间递增。当 $\eta\le Ca_\delta$ 时，对 $a\ge a_\delta$ 取 $(a-2\eta)_+/\sqrt2-O_C(ah)$ 的下确界。若 $a_\delta>2\eta$，小 $h$ 时此下界随 $a$ 递增。若 $a_\delta\le2\eta$，间距非负即给出所需下界。取 $\lambda=\delta$ 得上界。因此复合阈值与标量间距仍满足上述展开，其中 $a$ 换成 $a_\delta$。
+
+角误差低于 $a_\delta/2$ 的任一固定比例时，最优全谱调用量与下式同阶
+
+$$
+\frac{\log(1/\alpha)}{b^2T_*\,\delta^4(1-\delta)^2h^6}.
+$$
+
+该结论允许 $\delta$ 随 $h$ 变化。上界在整个复合备择内拟合有限测量坐标的报告区间，同时遍历标架与联络参数。下界取单个参数 $\delta$ 即得。有限谱沿用复合间距除以 $16$ 的充分高度条件。若备择取整个开区间 $(0,1)$，$g_0$ 在平直端点趋于零，因此在任一固定低于 $1/2$ 的错误率下，一致调用预算为无穷。
+
 #### 镜像折行的互补联络
 
 对两条镜像折行，取 $\mu=1-\lambda$，其中 $0<\lambda<1$、$\lambda\ne1/2$。两种参数给出的相对旋转主转角相同，但带标号相对旋转相距
@@ -776,3 +806,33 @@ $$
 小 $h$ 时，该距离为 $4\arcsin(\sqrt2 B|D|)$，与 $\lambda(1-\lambda)|2\lambda-1|h^3$ 同阶，常数在所述参数区间一致。代入带标号比较定理，未知公共标架时的尖锐调用阶为 $\log(1/\alpha)/([\lambda(1-\lambda)|2\lambda-1|]^2 h^6 b^2T_*)$。 [两种互补参数的精确相对转角距离](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
 
 已知标架时，单条折行的旋子是 $T(\lambda)=e^{-\lambda hv}e^{-\lambda hp}$，$p,v$ 是正交单位纯虚四元数。将乘积对 $\lambda$ 求导，在 $[0,1]$ 上一致得到 $T'(\lambda)=-h(p+v)+O(h^2)$。积分到 $\mu$，得旋子距离与 $|\lambda-\mu|h$ 同阶。两个旋子的内积对小 $h$ 为正，故其旋转距离同阶。从两根正交输出列可选一个有相应间距的标量坐标，给出上界。两路的任意查询都满足同阶的投影差上界，给出下界。因此已知标架时的调用阶为 $\log(1/\alpha)/((2\lambda-1)^2 h^2 b^2T_*)$。有限高度时在相应上界使用的标量精度处代入上节的充分高度条件。
+
+##### 首步轴区分互补联络 {#ou-zeta-transport-first-step-mirrors}
+
+沿用首步读出的条件，将输入和分析轴都限于有向的 $j,k$，两条镜像路线仍保留三次尺度的间距。令 $U_0,U_1$ 为参数 $\lambda,1-\lambda$ 下从负路线到正路线的相对旋转。在镜像路线的约定下，提升为 $w+a_s i+z_s k$，其中 $s=0,1$。将镜像旋子相乘，得 $w=1-2B^2$ 及
+
+$$
+\Delta=|a_1-a_0|=2B\sqrt{1+\cos^2h}|D|,\qquad
+|z_1-z_0|=2B\sin h\,|D|.
+$$
+
+镜像乘积公式中 $e=k$、$j\times e=i$。对参数 $\nu_s\in\{\lambda,1-\lambda\}$，有 $z_s=2B\cos^2(\nu_s h)$，而 $a_s$ 为 $-2B$ 乘正向旋子的 $j$ 分量，后者一致为 $O(h)$。于是 $z_s=2B(1+O(h^2))$、$a_s=O(Bh)$。对不同的互补内点参数及任意 $0<c<\pi/2$，有 $w>0$、$\Delta>0$。不同的 $i$ 分量同时排除 $U_1=U_0$ 和 $U_1=SU_0S$。两个混合乘积的提升实部绝对值都是 $w\Delta$，因而排除两个半转条件，四种完全歧义的情形均不成立。 [镜像旋子的乘积](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
+
+小 $h$ 时，对两个世界在负路线标号上取同一有效标架，由相对旋转距离的上界得 $g_0,\rho=O(\Delta)$。在使 $g_0$ 最小的标架下，设 $X=PA$、$Y=PB_1$ 为两个负路线标架的测量行。$Y-X$ 与 $YU_1-XU_0$ 的 $j,k$ 列范数都至多 $\sqrt2 g_0$。四元数共轭给出恒等式
+
+$$
+w(U_s-I)k=-a_s(U_s+I)j,\qquad
+(U_s-I)j=-2wz_s i+2(w^2-1)j+2wa_s k.
+$$
+
+若 $\|Xj\|\ge1/\sqrt2$，分别用 $Y,X$ 投影第一条恒等式并作差。两个标号的差异相加或相减，范数均至多为 $2\sqrt2 g_0$。因而 $\Delta\|X(U_0+I)j\|\le2\sqrt2(w+|a_1|)g_0$，左边的范数至少为 $\sqrt2-O(B)$。
+
+否则由测量行的正交性，$\|Xi\|,\|Xk\|\ge1/\sqrt2$。其余两列相差 $O(g_0)$，所以 $(Yi)(Yi)^{\mathsf T}=(Xi)(Xi)^{\mathsf T}+O(g_0)$。沿 $Xi$ 及其正交方向投影，得 $Yi=\sigma Xi+O(g_0)$，$\sigma\in\{-1,1\}$。第二条恒等式给出两组测量所得 $j$ 列增量之差
+
+$$
+2w[-(z_1\sigma-z_0)Xi+(a_1-a_0)Xk]+O(Bg_0).
+$$
+
+若 $\sigma=-1$，沿 $Xi$ 的项与 $B$ 同阶，而 $\Delta=O(Bh)$，与小 $h$ 时该增量差为 $O(g_0)=O(\Delta)$ 矛盾。若 $\sigma=1$，方括号的范数至少为 $\Delta(1/\sqrt2-\sin h/\sqrt{1+\cos^2h})$。两个可行情形均一致地给出 $g_0\gtrsim\Delta$，再由 $g_0\le2\rho$ 得到角度下界。
+
+因此阈值和零误差间距都与 $\Delta\asymp\lambda(1-\lambda)|2\lambda-1|h^3$ 同阶。参数重合或落在平直端点时，两者均为零。对低于 $\Delta$ 充分小固定比例的角误差，$g_\eta\ge(g_0-2\eta)_+$ 保持这个间距。幂权全谱调用量与 $\log(1/\alpha)/(b^2T_*\Delta^2)$ 同阶，有限谱沿用精度 $g_\eta/16$ 的充分高度条件。
