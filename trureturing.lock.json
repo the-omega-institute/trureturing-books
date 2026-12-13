@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dcc983840f72ab7430f314e0c0e344eda38b7ae4",
-  "pinned_at": "2026-12-13T00:19:51Z",
+  "commit": "becbb1dba03707a7b7a5de903db7cb31c686b45f",
+  "pinned_at": "2026-12-13T00:18:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35338,6 +35338,32 @@
       "statement_id": "sha256:067fd34f1d51bc4309143e3efc9f1b801626549528756612a037cfbb32ff4741",
       "line": 245,
       "signature": "theorem violation_strictMono : StrictMonoOn violation (Ioc 0 critical)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment.octahedron_score_second_moment": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.octahedron_score_second_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:2a194f3de4aa168fba38fbe1960c5166e047b2b428f49b207edc6b6f5a5ea7d5",
+      "line": 333,
+      "signature": "theorem octahedron_score_second_moment : (∫ p in octahedron, scoreSq p.1 p.2.1 p.2.2 ∂volume) / volume.real octahedron = 13 / 45",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment.tetrahedron_score_second_moment": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.tetrahedron_score_second_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:2a194f3de4aa168fba38fbe1960c5166e047b2b428f49b207edc6b6f5a5ea7d5",
+      "line": 555,
+      "signature": "theorem tetrahedron_score_second_moment : (∫ p in tetrahedron, scoreSq p.1 p.2.1 p.2.2 ∂volume) / volume.real tetrahedron = 47 / 90",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

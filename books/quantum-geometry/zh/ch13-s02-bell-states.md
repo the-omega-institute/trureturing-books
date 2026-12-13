@@ -215,6 +215,25 @@ $$
 
 **手工推导。** 对 $0<c<1$，四个角上的三角形面积相等，坐标反射保持 $Q$ 不变。每个三角形的内蕴面积是投影面积的 $\sqrt3$ 倍，归一化时约去该因子。因此，在并发度为 $c$ 的贝尔对角态中按内蕴面积均匀取样，$\mathbb E[(S_{\max}/2)^2\mid C=c]$ 就是上式。取 $c=0$，公式给出极限三角面上的均值 $13/27$。在整个贝尔四面体上按体积均匀取样时，事件 $C=0$ 恰好是可分八面体，故其条件测度是八面体的归一化体积。令上式中的 $c\uparrow1$，代入多项式得极限 $2$。此时三角形边长与 $1-c$ 成正比，截面收缩到四个贝尔顶点，各顶点的半分数平方均为 $2$。
 
+现在可以沿着同一套投影坐标，计算按体积取样时的半分数平方均值。
+
+::: {.theorem #thm-bell-diagonal-chsh-volume-second-moments title="贝尔对角态的 CHSH 半分数平方的体积均值" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment.octahedron_score_second_moment D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment.tetrahedron_score_second_moment"}
+记 $Q$ 为上文的 CHSH 半分数平方。贝尔对角相关坐标上的三维勒贝格体积给出
+$$
+\frac{\displaystyle\int_{\mathcal O}Q\,dV}{\operatorname{vol}(\mathcal O)}=\frac{13}{45},
+\qquad
+\frac{\displaystyle\int_{\mathcal T}Q\,dV}{\operatorname{vol}(\mathcal T)}=\frac{47}{90}.
+$$
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-volume-second-moments}
+在可分八面体的一个非负卦限中，令 $s=x+y+z$。变换 $(s,x,y)\mapsto(x,y,s-x-y)$ 的行列式为 $1$。定住 $s$ 时，投影三角形是零并发度图按 $s$ 缩放后的图形。面积和 $Q$ 各贡献一个 $s^2$，所以截面积分是 $(13/54)s^4$。在 $0\le s\le1$ 上积分得到 $13/270$。八个卦限因反射而等价，由此得到八面体的积分 $52/135$。
+
+四面体还有四个正并发度角区。每区的坐标和为 $s=1+2c$。用 $ds=2\,dc$ 乘上投影面积 $(1-c)^2/2$，再乘以 [@thm-bell-diagonal-chsh-slice-second-moment] 的面积均值，在 $0<c<1$ 上积分得到每区的贡献 $34/135$。加上可分区后，四面体的积分为 $188/135$。分别除以区域体积 $4/3$ 和 $8/3$ 即得结论。
+
+完整证明由 Lean 内核检查。
+:::
+
 ### 13.2.1.2 纯态勾股纠缠守恒律与有理纯态族 {#sec-ch13-2-1-2-pure-state-pythagorean-lock}
 
 转向一般归一化双比特纯态 $\lvert\psi\rangle = \sum_{i,j=0}^1 c_{ij}\lvert ij\rangle$，将其四个振幅排成 $2 \times 2$ 矩阵 $A = (c_{ij})$（满足 $\|A\|_F^2 = 1$）。直接对第二个或第一个指标求和即得两个约化边缘态 $\rho_A = A A^*$ 与 $\rho_B = A^T \overline{A}$：两者共享迹 $1$ 与行列式 $|\det A|^2$，因而具有完全相同的二元特征谱 $\frac{1 \pm \sqrt{1 - C^2}}{2}$，其中 $C(\psi) := 2|\det A| = 2|c_{00}c_{11} - c_{01}c_{10}| \in [0, 1]$ 正是纯态并发度（Wootters 1998，Eq. (7)）。对照单比特布洛赫行列式 $\det\rho_A = \frac{1 - \|\vv{r}\|^2}{4}$，立得双侧局域布洛赫长度恒等且与并发度构成精确勾股关系 $\|\vv{r}\|^2 + C(\psi)^2 = 1$；再结合十六个双体泡利乘积的正交归一化关系 $4\Tr(\rho^2) = 1 + \|\vv{r}\|^2 + \|\vv{s}\|^2 + \|T\|_F^2 = 4$，关联扇区的弗罗贝尼乌斯平方范数被唯一锁定为 $\|T\|_F^2 = 1 + 2C(\psi)^2$。
@@ -289,6 +308,6 @@ $$
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**证据边界。** [@thm-bell-diagonal-chsh-tetrahedron-tail] 给出四面体总体积上的 CHSH 上尾及其端点极限的 Lean 核验。取 $b=1$ 即得上文的违背体积比例。可分八面体内的条件分布和三次上尾由 [@thm-separable-bell-octahedron-chsh-distribution] 核验。固定并发度时的分布及其违背比例由 [@thm-bell-diagonal-chsh-slice-distribution] 与 [@thm-bell-diagonal-chsh-slice-violation] 核验。固定并发度下半分数平方的均值由 [@thm-bell-diagonal-chsh-slice-second-moment] 核验。可分态体积比例、纯态勾股守恒律、有理见证表与部分转置秩锐度示例采用上文的书面推导与文献。
+**证据边界。** [@thm-bell-diagonal-chsh-tetrahedron-tail] 给出四面体总体积上的 CHSH 上尾及其端点极限的 Lean 核验。取 $b=1$ 即得上文的违背体积比例。可分八面体内的条件分布和三次上尾由 [@thm-separable-bell-octahedron-chsh-distribution] 核验。固定并发度时的分布及其违背比例由 [@thm-bell-diagonal-chsh-slice-distribution] 与 [@thm-bell-diagonal-chsh-slice-violation] 核验。固定并发度下半分数平方的均值由 [@thm-bell-diagonal-chsh-slice-second-moment] 核验。两个体积均值由 [@thm-bell-diagonal-chsh-volume-second-moments] 核验。可分态体积比例、纯态勾股守恒律、有理见证表与部分转置秩锐度示例采用上文的书面推导与文献。
 
 至此，球心边缘、关联张量与部分转置秩如何把可分态、纠缠 CHSH 局域态与 CHSH 违背态层层分开已经完全量化。带着 $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ 与 $\rho_{\mathrm{cl}}$、$\lvert\Phi^+\rangle$ 的精确对照，下文 [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) 将直接展开 CHSH 算子的平方，揭示超越经典上界 $2$ 的几何引擎如何来自两侧非对易测量尺的换位子面积。

@@ -628,3 +628,145 @@ $$
 Taking $r=z_U/z_V$ makes every row equal to $\rho$. On the other half use $r=1$, giving at most ten per row. For an integer certificate take $x=(12I+G)^{500}\mathbf1$. Every ratio $(Gx)_M/(15x_M)$ lies strictly between $0.79775454182$ and $0.79775454183$. Multiplying the corresponding inequalities by $z_M x_M$ and summing bounds $\rho/15$ in the same interval.
 
 Since $\rho>10$, the minimum worst row is exactly $\rho$. The neighbour shifts have ratio $O(g/p)=o(1)$ and $u_0\to1$, so every fixed $C>[(2-\sqrt2)\rho]^{2/3}$ suffices for small $g$. The [full coefficient](#ou-native-slot-universal) therefore satisfies $C_*<3.6627$. Optimality here concerns this conditional allocation with fixed positive ratios.
+
+## A uniform rate for unequal Fourier weights {#ou-native-slot-rate}
+
+In the [common coefficient problem](#ou-native-slot-universal) normalize the weights at indices zero and six to $1,-y^6$ with $y>0$. Write the other ten weights as $y^3u_k$ and let $m=\min u_k$, $M=\max u_k$. There are positive rational exponents $\delta,\nu$ such that uniformly as $m\to\infty$, $y\to0$ with $M\le y^{-\delta}$,
+$$
+\left|p_{\min}/y^4-C_*\right|\le m^{-\nu}.
+$$
+In particular for the regular branches the normalized error is $O(L^{-\nu})$ with $L=\log(1/y^6)$.
+
+Use equal amplitudes $u_k=u$ and eliminate the carrier matrices from the test at $p=t y^4$ as before. Let $B,N$ bound the degrees in $u,t$ respectively of all resulting sign polynomials. Take
+$$
+\nu=1/(N+1),\qquad\delta=1/(B+2).
+$$
+
+For each nonzero polynomial collect terms $y^i u^j a_{ij}(t)$ and choose the smallest $i$, then largest $j$ there with $a_{ij}$ not identically zero. For fixed $t$ sufficiently close to $C_*$ on either side, all chosen coefficients are nonzero. Their signs decide feasibility eventually along $u=L$ by dominance. The corresponding normalized minimum tends to $C_*$ by the comparison below.
+
+More explicitly, compare all-equal amplitudes $L$ and $L^2$ with the original reference amplitudes $L,L^2$ by monotonicity. The two equal tests have identical eventual truth for every fixed trial, since doubling all powers of $L$ preserves their order. Thus below $C_*$ both fail and above it both succeed.
+
+Now use $t=C_*\pm u^{-\nu}$. After division by the selected monomial $y^iu^j$ the remainder is $O(u^{-1}+yu^B)=O(u^{-1})$ because $yu^{B+2}\le1$. The selected coefficient has magnitude at least a positive constant times $u^{-N\nu}$ by its order of vanishing at $C_*$. Since $N\nu<1$, its sign wins uniformly and agrees with the fixed trial on the same side. Identically zero polynomials remain zero.
+
+The lower trial fails even with every amplitude equal to $M$, and the upper trial succeeds already with every amplitude equal to $m$. Monotonicity therefore brackets the normalized minimum between $C_*-M^{-\nu}$ and $C_*+m^{-\nu}$. This rate depends on elimination degrees and does not supply numerical values for them.
+
+### Explicit exponents from a boundary polynomial {#ou-native-slot-rate-explicit}
+
+An alternative argument permits the explicit choices
+$$
+r=4\cdot714=2856,\qquad H=2\cdot40^{714},\qquad
+\delta=\frac1{H+2},\qquad \nu=\frac1{6H+1}.
+$$
+These are conservative existence bounds. The determinant used below need never be expanded.
+
+For two distinct histories let $j$ be their last differing slot, numbered from one. All later factors cancel by orthogonality. At slot $j$ order the pair by putting the absent bit first. This leaves $4^{j-1}$ pairs of prefixes. Complementing both histories and reordering fixes $2^{j-1}$ of these pairs, precisely those with complementary prefixes. Thus there are $(1365+63)/2=714$ orbits off the diagonal.
+
+The target is invariant under simultaneous complementation since the length difference changes sign and the mask distance stays fixed. The cone is stable too. For slots $A_j$ put $P_0=I$, $P_j=A_jP_{j-1}$. In a complemented history multiply the running state on the left by $P_j^{-1}$. A skipped bit of the original history now acts as identity, and a retained bit acts by $P_j^{-1}P_{j-1}$, again a signed group endpoint. The final common orthogonal factor preserves all overlaps. Thus averaging each pure table with its complement preserves feasibility in both directions on invariant targets. Including the common diagonal gives dimension at most $715$.
+
+At a feasible point approached by infeasible parameters, take a shortest representation by averaged pure tables of unit mass with positive coefficients. The tables are linearly independent, since subtracting a suitable multiple of any dependence would leave nonnegative coefficients with one fewer term. If there were $715$ tables, they would form a basis of the space defined by the common diagonal, suffix cancellation and complement symmetry. All nearby targets lie in this same space, so their coefficients in this fixed basis would remain positive by continuity, contradicting the infeasible approach. Thus for positive mass at either kind of transition we need only lists of lengths $1\le k\le714$. For each finite choice of their endpoint tuples absorb the square roots of the masses in their real four-vectors, giving at most $r$ variables $X$. Let $F$ be the sum of squares of the entry residuals against the equal-amplitude target. It is quartic in $X$ and coercive since a diagonal residual is $\|X\|^2$ minus the target mass. Its minimum is continuous in the parameters by the same bound locally uniformly. The target is affine in $u$ and of degree at most six in $t$ by the six mask factors.
+
+At any feasible boundary point of positive target mass choose a shortest attaining list. Setting any single block to zero gives a strictly positive minimum of $F$, or else the list shortens. By continuity and finiteness these restricted minima remain bounded away from zero nearby. Testing the original attaining vector shows that for nearby parameters and sufficiently small $\epsilon>0$ every minimizer of $G=F+\epsilon\sum_i X_i^4$ has all blocks nonzero. At each such parameter the minimum tends to that of $F$ by testing a minimizer of $F$.
+
+Independent block sign changes preserve $G$. Retain monomials with each exponent below three and odd degree in each block. Each block contributes $(3^4-1)/2=40$ choices, giving $K=40^k$ monomials. Their evaluations cannot all vanish at a minimizer here, since we may multiply one nonzero coordinate per block.
+
+At critical points reduce products of these monomials with $G$ degree by degree. For every block-odd monomial $m$ of degree $j\le2r+4$ divisible by some $X_i^3$, choose one such index and impose $(m/X_i^3)\partial_iG=0$. All terms remain block-odd. For the divisible monomials at this degree the simultaneous coefficient matrix is $4\epsilon I+R_j$, where $R_j$ comes from the quartic part of $F$ and is independent of target parameters. Thus it is invertible outside finitely many perturbation values. Solving leaves only retained terms at degree $j$ and terms two degrees lower. The resulting multiplication matrix has the minimum as an eigenvalue because the evaluated vector is nonzero.
+
+In passing from input degree $a$ to output degree $b$ the entry has degree at most $(a+4-b)/2$ in $u$ and six times this in $t$. Indeed the initial quartic, quadratic and constant parts cost zero, one and two target factors respectively, and each two-degree drop costs at most one more. In a determinant term the degree differences telescope. Thus the characteristic polynomial in $z$ has degrees at most $2K,12K$ in $u,t$. Clear denominators depending only on $\epsilon$ before taking its lowest coefficient.
+
+Take the lowest nonzero Laurent coefficient as a polynomial in the parameters and $z$. For the shortest list throughout the neighborhood it vanishes at $z=\min F$ by taking the limit after removing the corresponding power of $\epsilon$. Divide this coefficient by its largest common power of $z$ and set $z=0$, obtaining a nonzero polynomial $Q(y,u,t)$ for each tuple list. At a positive interior threshold choose a shortest list attaining feasibility there. Approaching from smaller trials, this list has strictly positive minimum tending to zero. Division by the power of $z$ is valid along that approach, hence $Q$ vanishes at the threshold.
+
+To localize the equal-profile threshold, fix a small interval around $C_*$ inside the positive axis. The earlier sign argument for fixed trials gives convergence whenever $u\to\infty$ more slowly than every power of $1/y$. For the larger power range, at fixed $y$ vary $u$ continuously between $L$ and the desired value.
+
+Choose the interval so that the leading coefficient in the preceding monomial order of each nonzero $Q$ has no roots there except possibly $C_*$. At the two fixed endpoints, no $Q$ vanishes along the amplitude segment for sufficiently small $y$ and large $u$. Indeed the divided remainder is uniformly $O(v^{-1}+yv^H)$ at intermediate amplitude $v$, and $yv^{H+2}\le1$ eventually. Feasibility cannot change at either endpoint along this segment. At a transition choose a shortest attaining list on the feasible boundary and approach from infeasible amplitudes. The same minimum argument forces its $Q$ to vanish. Thus the threshold remains inside the interval.
+
+At any $t$ in this interval with $|t-C_*|\ge u^{-\nu}$ the chosen coefficient has magnitude at least a constant times $u^{-6H\nu}$, whereas the divided remainder is $O(u^{-1})$. Hence no boundary root can occur there. Apply the same amplitude sandwich as above.
+
+### A numerical floor for the full group {#ou-native-slot-rate-floor}
+
+Use the spaces and score of the [sharp order proof](#ou-native-sharp-slot-order), writing $\mathcal M$ for its score. On a regular obstructed branch we obtain
+$$
+C_*\ge[24\cdot5.31(\sqrt5+3)]^{-2/3}>0.01309.
+$$
+
+Use only the rectangles with empty background and call their joint kernel $H_2$. Thus $J\subseteq H\subseteq H_2$. The score kernel inside $J$ still pairs to zero against $H_2$. Indeed the null cancellation proof uses only the pair identity $Z_{12}=Z_{13}+Z_{24}-Z_{34}$ before applying late rotations, and the identities $y_{ij}=y_{ik}+y_{jl}-y_{kl}$ at empty background. In particular the additive representation for the scalar pair entries in the zero rotating case uses only these same rectangles. No test at a larger background is needed.
+
+On the fifteen pair histories the six inclusion indicators are independent and annihilated by all these rectangles. Indeed a dependence would make every pair of coefficients sum to zero. Conversely, pair entries annihilated by every rectangle have the additive form $b_i+b_j$ by the scalar pair argument in the sharp order proof. Thus the rectangle space has dimension nine. Select a basis of nine formal rectangle rows. Each has expected squared output at most $64p^2$.
+
+Let $S$ be the stacked norm of the nine original rectangle outputs and $R$ the maximum norm over all empty-background rectangles. Both have root mean square at most $24p$. For the second claim project the fifteen pair outputs onto the nine-dimensional orthogonal complement of the inclusion indicators in the history index. On this complement the target Gram form is $(1-(1-2p)^2)^2 I$, since the constant and intersection-size matrices vanish there. Every rectangle has coefficient norm two, giving the bound by taking the trace.
+
+Let $P$ denote the pair projection above, $Z^{(v)}$ the pair outputs of $v$, and $T=2\|PZ^{(v)}\|$. Then $R\le T$ and the root mean square of $T$ is at most $24p$. The sum of outer products of the 45 distinct rectangle rows up to sign equals $20P$. Indeed the sum is permutation invariant, so its entries depend only on intersection size. It acts by a scalar on the complement of the indicators since constant and intersection-size matrices vanish there. It kills the indicators and has trace $45\cdot4$.
+
+Permute any fixed nine-row basis uniformly over the six slots. Each row is uniform up to sign, so the average squared stacked norm is $(9/45)20\|PZ^{(v)}\|^2=T^2$. Choose a minimizing permutation separately on each draw before selecting the scalar carrier rows and computing the volume. Then $S\le T$ pointwise.
+
+Write $v=j+s+r$ according to $J,H_2\cap J^\perp,H_2^\perp$. The bound on $\mathbb E\|v-j\|^2$ is unchanged. The uniform spectral gap of the rectangle tests over the finite alphabet gives $\mathbb E\|r\|^2=O(p^2)$.
+
+Let $n$ be the projection of $j$ onto the kernel of the score restricted to $J$, and $q=j-n$. The finite alphabet gives a uniform positive gap on the nonzero part. Since $n$ pairs to zero with $H_2$, completing squares in $q$ gives for some $c>0$
+$$
+\mathcal M(v)\ge c\|q\|^2+2\mathcal M(n,r)-O(\|s\|^2+\|r\|^2).
+$$
+At the optimum the expected score is $-g+o(g)$, with $g\asymp p^{3/2}$. The expected quadratic error is $O(pb+p^2)=o(g)$. Even the crude estimate $\mathbb E|\mathcal M(n,r)|=O(p)$ gives $\mathbb E\|q\|^2=O(p)$. To improve this to $o(p)$, project $n$ onto $K$ inside $J$. Its distance to $K$ has mean square $O(p)$ by the distance estimate for $v$. The distance from $n$ to the intersection of its score kernel with $K$ obeys the same estimate by the finite positive angle bound (restrict the projection onto $K^\perp$ to the score kernel and discard its kernel). This intersection pairs to zero against every carrier. Thus Cauchy–Schwarz gives $\mathbb E|\mathcal M(n,r)|=O(p^{3/2})$, as needed.
+
+Use the orthogonal increments $e_i$ of $n$. For distinct indices, replacing $v$ by $n$ in singleton differences changes their expected squared norms by $o(p)$ by Cauchy–Schwarz, since $\mathbb E\|v-n\|^2=o(p)$. Hence
+$$
+\mathbb E(\|e_i\|^2+\|e_j\|^2)=2(1-(1-2p)^2)+o(p)=8p+o(p).
+$$
+Combining three pair equations gives $\mathbb E\|e_i\|^2=4p+o(p)$ for each slot.
+
+In the null cancellation proof the rotating part of $n$ pairs to zero even with an arbitrary test carrier. Indeed on $K$ the whole pairing vanishes and the increments are zero. Off $K$ the only nontrivial rotating part has order three, so the derivative coefficients vanish before imposing any rectangle on the test carrier. The remaining affine history has no second differences. Polarizing the two singleton terms therefore gives
+$$
+2\mathcal M(n,r)=\tfrac12\langle-e_1+e_3/2,d_2(r)\rangle+
+\tfrac12\langle e_2,-d_1(r)+d_3(r)/2\rangle .
+$$
+By orthogonality and $\|d_i(r)\|\le2\|r\|$, its absolute value is bounded by
+$$
+\left(\sqrt{\|e_1\|^2+\|e_3\|^2/4}+\tfrac32\|e_2\|\right)\|r\|.
+$$
+
+Put
+$$
+Q=(1+3/\sqrt5)(\|e_1\|^2+\|e_3\|^2/4)+(1+\sqrt5/3)\tfrac94\|e_2\|^2.
+$$
+
+Weighted Cauchy–Schwarz bounds the singleton parenthesis by $\sqrt Q$. We will show
+
+$$
+|2\mathcal M(n,r)|\le5.31\sqrt Q\,T,\qquad
+\mathbb E Q=(\sqrt5+3)^2p+o(p).
+$$
+
+Double the scalar carrier rows of these tests. Each doubled history matrix has integer rows of constant parity within each row, since the transpose sends coordinate units to Hurwitz units. Signed addition preserves this property. For $d>0$ independent doubled rows each maximal minor is divisible by $2^{d-1}$ by subtracting its first column from the others. For $d=3$ append a row of ones. The resulting determinant is divisible by eight, so the four signed minors divided by four have even sum. They are not all zero, hence their squared sum after division is at least two. By Cauchy–Binet the three-row volume is at least $4\sqrt2$.
+
+Each doubled row is twice a sum of four Hurwitz units with signs absorbed. If all four coincide, divide this row by four, retaining constant parity and the same kernel. Otherwise at least three of the six pairings are between distinct units, with inner product at most $1/2$. Thus every resulting row has squared norm at most $4(4+2(3+3/2))=52$.
+
+Consider only nonzero cross terms. Since $n\ne0$ lies in the kernel, a row basis has rank at most three. With smallest singular value $\sigma>0$ it gives $\|r\|\le2S/\sigma$, since row selection and shortening cannot increase the output norm. In rank zero $r=0$.
+
+In rank two the Gram matrix of the shortened doubled basis rows has diagonal $4a,4b$ and off-diagonal $2c$ by parity, with $1\le a,b\le13$. Its determinant is $4(4ab-c^2)$, hence at least twelve. At equality $a+b\le20$ by checking $4ab-3=c^2$ over these thirteen choices per index. Thus the squared distance multiplier on $S$ is at most $\max(4\cdot80/12,4\cdot104/16)<5.31^2$ by the trace and determinant. Rank one is immediate.
+
+### A short normal in rank three {#ou-native-slot-rate-normal}
+
+In rank three let $V$ denote the basis volume. The two largest singular values have product at most $3\cdot52/2=78$, so $\|r\|\le156S/V$. The signed minors divided by four give a normal $h$ of length $V/4$ spanning $H_2$. Its integer coordinates have even sum. Every history preserves this lattice, since multiplication by a Hurwitz unit on either side sends the generators $\pm e_a\pm e_b$ (coordinate units here, $a\ne b$) to integer vectors of squared length two.
+
+In rank three $V^2$ is divisible by 32 since $V^2=16\|h\|^2$ and the normal has even coordinate sum. For $V^2\ge864$ use $156/V<5.31$. Otherwise $V^2\le832$.
+
+For $(i,j)=(1,2),(2,3)$ put $D_{ij}=\langle e_i,d_j(r)\rangle+\langle e_j,d_i(r)\rangle$. All rectangles on $r$ agree with those on $v$. With nonzero rotating part choose late zero increments $j<k<l$ as in the cancellation proof. Write $X_S=x_S(n)$ and $Z_S=x_S(r)$. Then
+$$
+D_{ij}=-\langle X_{ij},Z_{ij}-Z_{ik}-Z_{jl}+Z_{kl}\rangle.
+$$
+Indeed $X_{ij}$ differs from $X_{ik},X_{jl},X_{kl}$ by $e_j,e_i,e_i+e_j$ respectively. The four matched inner products cancel by orthogonality. Both late actions fix both earlier increments, so the remaining pairings reduce to the singleton differences above. Hence $|D_{ij}|\le\|n\|R$.
+
+Otherwise $f=n$. In the identity $D_{ij}=-\langle f+e_i+e_j,y_{ij}(r)\rangle$ use positions four and five to eliminate the increment part up to $\|e_i+e_j\|R\le2\|n\|R$. Choose three zero positions $a<b<c$. Scalar entries $\langle f,y_{st}(r)\rangle$ vanish on pairs ending at $c$ and on $ab$. Below $c$, two pairs sharing an index differ by at most $\|n\|R$ by completing the rectangle with $c$. Any pair below $c$ is within two such steps of $ab$, and $j\le c$. This bounds the scalar contribution.
+
+Write $F_{ij}=\|e_i-e_j\|$. For $D_{ij}\ne0$ this difference is nonzero by orthogonality, so the two singleton outputs on $h$ differ by a nonzero lattice vector of norm at least $\sqrt2$, giving $\|n\|\le VF_{ij}/(4\sqrt2)$. Retaining the increment term separately in the rectangle estimate gives
+$$
+|D_{ij}|\le(2\|n\|+F_{ij})R\le(1+2\sqrt{26})F_{ij}T.
+$$
+The final bound also holds for a zero pairing. By orthogonality and Cauchy–Schwarz,
+$$
+(F_{12}/2+F_{23}/4)^2\le F_{12}^2/2+F_{23}^2/8\le Q/[2(1+3/\sqrt5)].
+$$
+
+Since $(1+2\sqrt{26})^2<5.31^2\cdot2(1+3/\sqrt5)$, the pointwise claim follows from $2\mathcal M(n,r)=-D_{12}/2+D_{23}/4$. Taking expectations by Cauchy–Schwarz, using the singleton moments and comparing scores yields
+$$
+g\le24\cdot5.31(\sqrt5+3)p^{3/2}+o(g).
+$$
+Divide by $g$ and pass to the limit to conclude.
