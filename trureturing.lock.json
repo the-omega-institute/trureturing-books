@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7e147eaa61ee926f489ee71537fd26d5db2c0006",
-  "pinned_at": "2026-12-13T19:53:29Z",
+  "commit": "0e76509f4777b23fab61ab6b5b2fa258fe8a435a",
+  "pinned_at": "2026-12-13T21:21:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2943,7 +2943,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
       "kind": "theorem",
-      "statement_id": "sha256:233c756a0fae4474ffa713c04a2bb12cde0bc9f5cc0b35366f0f89919e8a671c",
+      "statement_id": "sha256:84b33c6dbf42e04e2def81a962894b8aac38370f5faedb9af1fb1278e62adef2",
       "line": 895,
       "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
@@ -2951,14 +2951,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactDeficit.moving_cap_contact_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:b4528761b8dabc64152f9112f641e2638c29074a555f38ee4ad5316e45f84c1f",
-      "line": 320,
-      "signature": "theorem moving_cap_contact_deficit : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:b43afe8194d32a9b60ea0b8652ac14e70f85f55906062b4dfa4a8e5cd70fe023",
+      "line": 349,
+      "signature": "theorem moving_cap_contact_deficit : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",
@@ -2967,6 +2962,19 @@
       "statement_id": "sha256:c84aafb0c063aff05bcb394692031c6560a3be64311f752b5c7c61aa7f41091f",
       "line": 593,
       "signature": "theorem moving_cap_contact_slope : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss.moving_cap_contact_value_loss": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactValueLoss.moving_cap_contact_value_loss",
+      "kind": "theorem",
+      "statement_id": "sha256:df263e9b57f9a6c5100665f3e2fd6159626fbdb9a1bafda5b80eb9077665d380",
+      "line": 351,
+      "signature": "theorem moving_cap_contact_value_loss : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative",
@@ -35206,12 +35214,25 @@
       "line": 251,
       "signature": "lemma von_neumann_entropy_basisPinchingState (rho : DensityState n) : vonNeumannEntropy (basisPinchingState rho) = -(∑ i, (densityMatrix rho i i).re * Real.log (densityMatrix rho i i).re)"
     },
+    "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff.clipping_threshold": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff",
+      "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverAsymmetricCutoff.clipping_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:5189d38eaa8e1d7a6df8bb9ec706202bd95f287dbb4e41d63d629d9518484a8e",
+      "line": 514,
+      "signature": "theorem clipping_threshold (N : ℕ) (hN : 1 ≤ N) {a b : ℝ} (ha : 0 < a) (ha' : a < 1) (hb : 0 ≤ b) (hba : b ≤ a) : let d : ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand.minimax": {
       "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand",
       "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverRandomizedBand.minimax",
       "kind": "theorem",
-      "statement_id": "sha256:b3cff981e72018cd1ac3decc9515f1f296f588658590f6fc60b82481e76dafb9",
-      "line": 508,
+      "statement_id": "sha256:28634f159fa8e8f614229b4df31479c5ebc1fe5b1fdc6291618d0a94e145d115",
+      "line": 520,
       "signature": "theorem minimax (N : ℕ) {h : ℝ} (hh : 0 < h) (hh' : h < π / 4) : let w",
       "axioms": [
         "Classical.choice",
@@ -42181,8 +42202,8 @@
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.admissible_table_strengths",
       "kind": "theorem",
-      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
-      "line": 438,
+      "statement_id": "sha256:1e556833dc0bb772bc2dc5c60b0cfded9943896581b0aa7f7f2526364ff4c188",
+      "line": 439,
       "signature": "theorem admissible_table_strengths (P : QubitMatrix) (hP : RankOneReadout P) (m : Bool → Bool → ℝ) : let r",
       "axioms": [
         "Classical.choice",
@@ -42194,7 +42215,7 @@
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.equatorial_joint_law",
       "kind": "theorem",
-      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
+      "statement_id": "sha256:1e556833dc0bb772bc2dc5c60b0cfded9943896581b0aa7f7f2526364ff4c188",
       "line": 137,
       "signature": "theorem equatorial_joint_law (P : QubitMatrix) (hP : RankOneReadout P) (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (U : QubitUnitary) : ∃ n : Axis, ‖n‖ = 1 ∧ star (U : QubitMatrix) * P * (U : QubitMatrix) = blochMatrix 1 n ∧ ∀ (x y : ℝ), x ^ 2 + y ^ 2 ≤ 1 → ∀ b c, joint P η U x y 0 b c = (1 + sign c * (Real.sqrt (1 - η ^ 2) * n 0 * x + Real.sqrt (1 - η ^ 2) * n 1 * y + sign b * (η * n 2))) / 4",
       "axioms": [
@@ -42207,8 +42228,8 @@
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.no_extra_equatorial_discrimination",
       "kind": "theorem",
-      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
-      "line": 417,
+      "statement_id": "sha256:1e556833dc0bb772bc2dc5c60b0cfded9943896581b0aa7f7f2526364ff4c188",
+      "line": 418,
       "signature": "theorem no_extra_equatorial_discrimination (P : QubitMatrix) (hP : RankOneReadout P) (η ξ : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (hξ : ξ ∈ Set.Icc (0 : ℝ) 1) (U V : QubitUnitary) (h : table P η U = table P ξ V) : ∀ x y : ℝ, x ^ 2 + y ^ 2 ≤ 1 → ∀ b c, joint P η U x y 0 b c = joint P ξ V x y 0 b c",
       "axioms": [
         "Classical.choice",
@@ -42220,8 +42241,8 @@
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.positive_z_marginal",
       "kind": "theorem",
-      "statement_id": "sha256:8c87d87dc96c2f726bef281309802d6d4735a207750dfd63deddcbe25ea775a9",
-      "line": 495,
+      "statement_id": "sha256:1e556833dc0bb772bc2dc5c60b0cfded9943896581b0aa7f7f2526364ff4c188",
+      "line": 496,
       "signature": "theorem positive_z_marginal (P : QubitMatrix) (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) (U : QubitUnitary) : joint P η U 0 0 1 true false + joint P η U 0 0 1 true true = (1 + η) / 2",
       "axioms": [
         "Classical.choice",
