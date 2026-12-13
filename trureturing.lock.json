@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "f8774445b384104e7fa27ee01fe3c0cb19fdf277",
-  "pinned_at": "2026-12-13T12:00:14Z",
+  "pinned_at": "2026-12-13T12:42:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42293,6 +42293,32 @@
       "statement_id": "sha256:8c958a0ee9e5b109b3c6fafb80c710f1235461fa1fe08ff9d448b1d7cf3dd595",
       "line": 249,
       "signature": "theorem designated_success_eq_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (j : Fin 3) (S : Matrix (Fin 3) (Fin 3) ℂ) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineEqualPairFrontier.equal_pair_success_feasible_iff": {
+      "module": "D5/S3/Quantum/PureState/TrineEqualPairFrontier",
+      "name": "D5.S3.Quantum.PureState.TrineEqualPairFrontier.equal_pair_success_feasible_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:52f2bd918bbd71f8a01451cedc64fd6e9dc4ddee433e074370ee7fbe30a23f08",
+      "line": 198,
+      "signature": "theorem equal_pair_success_feasible_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) (p q : ℝ) : (∃ S : Matrix (Fin 3) (Fin 3) ℂ, S.PosSemidef ∧ (gramResidual (twoCopyGram ω) (threeCopyGram ω) S 1).PosSemidef ∧ S (σ 0) (σ 0) = (p : ℂ) ∧ S (σ 1) (σ 1) = (q : ℂ) ∧ S (σ 2) (σ 2) = (q : ℂ)) ↔ 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 6 / 7 ∧ let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineEqualPairFrontier.equal_pair_success_maximum_iff": {
+      "module": "D5/S3/Quantum/PureState/TrineEqualPairFrontier",
+      "name": "D5.S3.Quantum.PureState.TrineEqualPairFrontier.equal_pair_success_maximum_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:52f2bd918bbd71f8a01451cedc64fd6e9dc4ddee433e074370ee7fbe30a23f08",
+      "line": 426,
+      "signature": "theorem equal_pair_success_maximum_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) (p : ℝ) : let feasible : Set ℝ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

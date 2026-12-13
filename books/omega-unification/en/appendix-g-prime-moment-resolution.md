@@ -794,6 +794,61 @@ $$
 
 This holds also for $\delta$ depending on $h$. The upper bound fits the finite set of measured coordinate intervals over all frames and parameters in the composite alternative. The lower bound uses the single parameter $\delta$. Use the same finite-height condition at the composite gap divided by $16$. On the entire open interval $(0,1)$, $g_0$ approaches zero at the flat endpoints, so the uniform budget is infinite at every fixed error level below $1/2$.
 
+##### The critical offset at the central connection {#ou-zeta-transport-first-step-central}
+
+At $\lambda=1/2$, the same signed-axis experiment distinguishes flat transport even at the critical fifth-order offset. Put $t=\sin(c/2)=\sin h/\sqrt2$, $d=\cos(c/2)$, $D=\sin^2(h/2)/d$, $a=Dt$, and $\eta_0=a/2-at^2$. Then
+
+$$
+\rho=\eta_0+\frac{a^2}{2}+o(h^6),\qquad
+g_\eta=\frac{(a-2\eta-2at^2+a^2)_+}{\sqrt2}+o(h^6)
+\quad\text{for }\eta=\eta_0+O(h^6).
+$$
+
+For the tolerance $\eta=a/2-\kappa h^5$, the critical constant is $\kappa_*=1/(8\sqrt2)$, since $at^2=\kappa_*h^5+O(h^7)$. At $\kappa=\kappa_*$ the residual gap is $g_\eta\sim a^2/\sqrt2\sim h^6/(32\sqrt2)$. This gives geometric factor $h^{-12}$ in the optimal full-spectrum budget. For fixed $\kappa>\kappa_*$ the gap is asymptotic to $\sqrt2(\kappa-\kappa_*)h^5$, giving factor $h^{-10}$. For $\kappa<\kappa_*$ the two worlds admit identical records for small $h$. At a finite height, use the preceding sufficient cutoff at precision $g_\eta/16$ whenever the gap is positive.
+
+Write $v_0=ti+dk$. The relative lift is $w+Dv_0$, where $w=\sqrt{1-D^2}$. Indeed, the plus rotor has real part $r=\cos^2(h/2)$, transverse part $Dk$, and $j$ component $v$ with $dv=-t[\cos h+\sin^2(h/2)]=-tr$ by the leg product. Multiplying by the inverse direct lift $d+tj$ cancels that $j$ component.
+
+Let $R$ be the short square root of the alternative relative rotation. Write the two effective alternative frames as $C R^{-1},C R$ and the common flat frame as $A$. Put $b_0=PCi$, $m=PCj$, $\ell=PCk$, $Y=db_0-t\ell$, $x=(Cj)_i$, $y=(Ck)_i$, $J=PAj$, and $K=PAk$. The alternative projections are
+
+$$
+wm\pm DY\quad\text{at input }j,\qquad
+\ell+t(1-w)Y\pm am\quad\text{at input }k.
+$$
+
+Changing the order of the two signs within a column leaves the comparison with its common flat center unchanged. Denote the average alternative column by $M_j$ or $M_k$.
+
+**An upper bound from a tilted frame.** Take $e=(j+k)/\sqrt2$, $f=(k-j)/\sqrt2$, and $\phi=2\arcsin(t)-D/2-2h^3$. Use $Ci=\cos\phi\,i+\sin\phi\,f$, $Cj=e$, $Ck=-\sin\phi\,i+\cos\phi\,f$. Then $Y=\sin(\phi-\arcsin t)f$ and $M_k=L f$, where $L=\cos\phi+t(1-w)\sin(\phi-\arcsin t)$. Set $J=e$. To define $K=L'f$, take $L'/\sqrt2$ to be the cosine of the midpoint of the angles with cosines $(L+a)/\sqrt2$ and $(L-a)/\sqrt2$. The other coordinate has the reflected angles and the same midpoint construction. Since $L'=L+O(a^2)$ and $1-L$ has order $h^2$, one obtains a proper flat frame by taking its $j$ column to be $e$ and its $k$ column with projection $L'f$ and omitted component of magnitude $\sqrt{1-(L')^2}$.
+
+The largest $j$ polar difference from its flat center is at most $1-w+D\sin(\phi-\arcsin t)+O(a^2)=a-2Dh^3+O(h^6)$. The largest $k$ difference is half the difference between the two alternative angles, namely $a/\sqrt{2-L^2}+O(a^3)=a-2at^2+a^2+O(h^7)$ because $\sin^2\phi=4t^2-2tD+O(h^4)$. The $j$ difference is smaller by order $h^5$, since $2Dh^3/h^5\to1/2$ and $2at^2/h^5\to1/(4\sqrt2)$. This proves the angular upper bound. In the sixth-order window the $j$ intervals overlap. The positive part of the $k$ angle difference minus $2\eta$ gives the scalar upper bound after multiplication by the cosine slope $1/\sqrt2+O(h^2)$.
+
+**Localization of minimizing frames.** For $\eta=a/2+O(h^5)$ the same frame bounds $g_\eta$ above by $(a-2\eta-2at^2)_+/\sqrt2+O(h^6)$. The maximal angular difference is still on $k$, and both columns convert angular gaps to scalar ones with slopes $1/\sqrt2+O(h^2)$. At minimizing frames the scalar center discrepancies are $O(a)$, and the first-column argument gives $PCi=O(h)$ since $C=B R$ and $R-I=O(h^2)$. The three scalar centers of each column are within $O(a)$ of its $M_j$ or $M_k$. The norm of the two polar sines is $\sqrt{2-\|M\|^2}+O(a)$, since the center projections and their means have norms at most one. Thus the two alternative centers in a column have difference in norm at most
+
+$$
+4\eta\sqrt{2-\|M\|^2}+2\sqrt2\,g_\eta+O(a^2).
+$$
+
+For $j$ this bounds $2D\|Y\|$, giving $\|Y\|\le t+O(h^3)$ and $\|b_0\|\le2t+O(h^3)$. For $k$ it bounds $2a\sqrt{1-x^2}$, with $M_k=\ell+O(h^6)$ and $x^2+y^2=\|b_0\|^2$. Expanding gives
+
+$$
+\sqrt2\,g_\eta\ge a-2\eta-\frac a2\|b_0\|^2-O(h^6).
+$$
+
+Using $\|b_0\|\le2t+O(h^3)$ and $g_\eta\ge0$ gives the matching fifth-order scalar estimate. In particular, for $\eta=\eta_0-L_0 h^6$ and sufficiently large fixed $L_0$, the gap is positive. The angular upper bound already gives $\rho\le\eta_0+O(h^6)$, so $\rho=\eta_0+O(h^6)$.
+
+**Lower bound in the sixth-order window.** Now let $\eta=\eta_0+O(h^6)$. The upper bound gives $g_\eta=O(h^6)$, so the last inequality forces $\|b_0\|^2\ge4t^2-O(h^3)$. Combining this with $\|db_0-t\ell\|\le t+O(h^3)$ and $\|\ell\|=1+O(h^2)$ gives $b_0/(2t)=\ell+o(1)$ by expanding the squared norm. Orthogonality then gives $x=o(h)$ and $y^2\sim4t^2$.
+
+Even near a pole, the inverse cosine bound puts each alternative polar angle within $2\eta+O(\sqrt{g_\eta})=O(a)$ of the flat angle. The two alternative $k$ directions are within $O(a)$ in angle of $Ck$, since the square-root rotation has sine $D$ and its axis has cross product with $k$ of norm $t$. The sine is 1-Lipschitz in angle, so the sines of the flat and alternative polar angles each differ from $\sqrt{1-\ell_n^2}$ by $O(a)$, including at the poles. Each movement within its clipped report interval has absolute scalar displacement at most $\eta$ times the sine at its center plus $O(\eta^2)$ by Taylor's formula for cosine. Thus the two movements total at most $2\eta\sqrt{1-\ell_n^2}+O(\eta a+\eta^2)=2\eta\sqrt{1-\ell_n^2}+O(h^6)$ on coordinate $n$. Taking the larger center difference over the two signs gives
+
+$$
+a|m_n|+|K_n-\ell_n|\le 2\eta\sqrt{1-\ell_n^2}+O(h^6).
+$$
+
+Squaring after dropping the second term, with $1-\ell_n^2=m_n^2+(b_0)_n^2$, gives $(b_0)_n^2\ge4t^2m_n^2-O(h^3)$. As $b_0/(2t)=\ell+o(1)$, both $\ell_n^2\ge m_n^2-o(1)$. Their squared norms and both row sums $m_n^2+\ell_n^2$ tend to one, so each absolute entry tends to $1/\sqrt2$. In this regime the preceding coordinate inequality gives $K-\ell=O(h^5)$ because $\sqrt{1-\ell_n^2}=|m_n|+O(h^2)$.
+
+Put $E=J-wm$. The corresponding $j$ inequality is $D|Y_n|+|E_n|\le2\eta\sqrt{1-m_n^2}+O(h^6)$. Take its dot product with the vector of weights $|Y_n|/\|Y\|$. The weighted sine sum is at most $\sqrt{2-\|m\|^2}=\sqrt{1+x^2}$ by Cauchy–Schwarz. Since $2\eta=a+O(h^5)$ and $x=O(h)$, the weighted right side is at most $a+O(h^5)$. On the left, $D\|Y\|\ge D(t-O(h^2))=a-O(h^4)$. Both weights tend to $1/\sqrt2$, so $E=O(h^4)$. The flat Gram determinant $(1-\|J\|^2)(1-\|K\|^2)-(J\cdot K)^2$ vanishes because the omitted row has rank at most one. At $(wm,\ell)$ the expression is $D^2y^2$. Expanding about that pair, with $m\cdot\ell=-xy=o(h^2)$ and $K-\ell=O(h^5)$, gives $0=D^2y^2-2w(m\cdot E)y^2+o(h^6)$. Indeed the change in the second diagonal factor is $O(h^5)$, multiplied by the first factor $O(h^2)$. The change in the cross term before squaring is $O(h^4)$, multiplied by $m\cdot\ell=o(h^2)$, and the correction $\|E\|^2y^2$ is smaller still. Hence $m\cdot E=D^2/2+o(h^4)$. Since the weights approach the coordinate magnitudes of $m$, the weighted contribution of $|E_n|$ is at least $D^2/2+o(h^4)$. It follows that $\|Y\|\le t-D/2+o(h^2)$ and $\|b_0\|^2\le4t^2-2tD+o(h^3)$.
+
+Finally add the two signed facing inequalities in the $k$ column and divide by two so its flat center cancels. The averaged alternative polar sine differs from $\sqrt{1-\ell_n^2}$ by $O(h^6)$, using the two opposite order-$a$ deviations and their order-$h^6$ midpoint shift. The flat sine differs by $O(h^5)$. These differences multiply $\sin\eta$, so $a|m_n|\le g_\eta+2\eta\sqrt{1-\ell_n^2}+o(h^6)$. Taking norms and expanding yields $\sqrt2\,g_\eta\ge a-2\eta-a\|b_0\|^2/2+o(h^6)\ge a-2\eta-2at^2+a^2+o(h^6)$. Nonnegativity gives the positive part. The fifth-order localization permits $\eta=\rho$ in this inequality, proving the matching angular lower bound.
+
 #### Complementary connections on mirrored folds
 
 For the two reflected folds, compare $\mu=1-\lambda$ with $0<\lambda<1$, $\lambda\ne1/2$. The two parameters have equal principal angles for their relative rotations. Their labeled relative rotations are separated by
