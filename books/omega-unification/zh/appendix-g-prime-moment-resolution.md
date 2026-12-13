@@ -716,6 +716,56 @@ $$
 
 未知标架时，将两路相对旋转拟合到 $c_L\eta h^2$ 的精度，区分恒等旋转与远离恒等的情形。设 $\lambda_\eta=(1-\sqrt{1+4\eta})/2$，满足 $|\lambda_\eta(1-\lambda_\eta)|=\eta$。对 $\lambda=0$ 与 $\lambda_\eta$，由两标号比较的下界，调用量至少为上述未知标架阶。已知标架时在直达路上取输入 $i$、分析轴 $Fk$，得到标量 $\sin(2\lambda c)$，其中直达弧长 $c\asymp h$。其导数在 $[-L,L]$ 上至少为 $c$。备择参数距 $0$ 和 $1$ 分别至少为 $\eta/(L+1)$，故这一坐标即可作间距为 $c_L\eta h$ 的区分。对同一对参数 $0,\lambda_\eta$，任一路旋转相差 $O(\eta h)$，因为每条腿的输运旋子为 $e^{-\lambda h_\ell p_\ell}$，改变参数后用旋转度量的三角不等式即可对腿长求和。这给出已知标架的下界。
 
+#### 首步有向轴上的正交折行阈值 {#ou-zeta-transport-first-step-fold}
+
+`MODEL / ARGUED` 在直达弧与正向折行的两个标号下，把输入方向和分析轴都限为首步严格守卫可达的 $j,k$ 有向轴。每一标号上的四种轴对可独立选取并重复读出，输入基已知，每个世界有一个任意但固定的公共左标架。弧线及其输运作为给定的路线输入。对固定 $0<\lambda<1$，检验平直联络 $\lambda\in\{0,1\}$ 与此内点联络。两路线的端点与对数钟相同。判别的角度阈值及标量间距为
+
+$$
+\rho=\frac a2+O_\lambda(h^4),\qquad
+g_\eta=\frac{(a-2\eta)_+}{\sqrt2}+O_{\lambda,C}(h^4),
+\qquad
+a=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)}
+      \sin(\lambda c)
+ =\sqrt2\,\lambda^2(1-\lambda)h^3+O_\lambda(h^5).
+$$
+
+这里 $c$ 是直达弧长，满足 $\cos c=\cos^2h$，$a$ 是相对旋转的单位四元数提升在遗漏轴 $i$ 上的分量绝对值。标量展开对 $0\le\eta\le C a$ 一致，其中 $C$ 固定。对任意固定 $0<\epsilon_0<1/2$，当 $0\le\eta\le(1/2-\epsilon_0)a$ 且 $h$ 充分小时，幂权全谱上的最优确定性调用量与 $\log(1/\alpha)/(b^2T_*h^6)$ 同阶。有限谱沿用上述精度 $g_\eta/16$ 的充分高度条件。 [有限有向读出的间距与调用量](#ou-zeta-transport-finite-signed-queries) · [首步轴的可达性](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+令 $P$ 取 $j,k$ 两行，$S=\operatorname{diag}(1,-1,-1)$ 为绕遗漏轴的半转。由上文对遗漏分量的分析，$A$ 的 $j,k$ 块将旋转限制为 $A$ 或 $SAS$。设两世界的相对旋转分别为 $U_0,U_1$，则两组有效旋转可写为 $A,AU_0$ 与 $B,BU_1$，其中 $A,B$ 在 $SO(3)$ 中任取。逐标号选择是否共轭得到四种读数一致条件
+
+$$
+U_1=U_0,\qquad U_1=SU_0S,\qquad
+\operatorname{tr}(U_1SU_0^{-1})=-1,\qquad
+\operatorname{tr}(U_0U_1^{-1}S)=-1.
+$$
+
+只在第二标号共轭时，$B=A$ 且 $A^{-1}SA=U_1SU_0^{-1}$。只在第一标号共轭时，$B=SAS$ 且 $A^{-1}SA=U_0U_1^{-1}S$。$SO(3)$ 中迹为 $-1$ 的旋转恰为半转，均与 $S$ 共轭。平直情形 $U_0=I$ 下，四个条件合起来就是 $a=0$，因为迹 $-1$ 等价于单位四元数提升的实部为零，半转提升可取 $i$。
+
+**相对旋转及有限尺度界。** 沿用正向折行的约定，$M=e^{jc/2}$、$U_+=Me^{i\beta}$。两腿方向 $p,v$ 分别由 $Me^{i\beta}$ 和 $e^{-i\beta}M$ 的虚部归一化得到。其和在垂直于 $j$ 的平面内沿 $-k$，故 $p\times v$ 的垂直分量沿 $+k$。折行旋子 $T_\lambda$ 的垂直分量是 $d k$，其中 $d=\sin(\lambda h)\sin((1-\lambda)h)/\cos(c/2)$。相对提升 $e^{\lambda cj}T_\lambda$ 的 $i$ 分量为 $d\sin(\lambda c)$，在所述内点情形为正。 [镜像路线的输运公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs) · [等时与平直联络](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-one-right-route-flatness)
+
+对任意备择相对旋转 $U=U_1$，置 $W=(U-I)P^{\mathsf T}$。设 $U$ 的主转角为 $\theta$、单位轴为 $u$。由 $(U-I)^{\mathsf T}(U-I)=4\sin^2(\theta/2)(I-uu^{\mathsf T})$ 可知 $W$ 的较小奇异值为 $2a$，恒等旋转时同样成立。舍去最大的左奇异向量可取到 $\min_B\|PBW\|_{\mathrm F}=2a$。两标号上与平直块的最大条目差至少为 $\|PBW\|_{\mathrm F}/4$，因为两个备择块之差是 $PBW$，且 $2\times2$ 矩阵最大条目绝对值至少为 Frobenius 范数的一半。取达到最小范数的 $B$ 并令 $A=B$ 给出上界。因此 $a/2\le g_0\le2a$，且 $g_\eta\ge(g_0-2\eta)_+$。由余弦的 Lipschitz 性得 $\rho\ge a/4$。删去提升的 $i$ 分量并归一化，得到距 $U$ 为 $2\arcsin a$ 的歧义旋转。沿用该旋转的歧义标架，第二标号的极角移动至多 $2\arcsin a$，故 $\rho\le\arcsin a$。$a=1$ 时由通用界 $\rho\le\pi/2$ 得到同一上界。
+
+将正向折行的相对提升写为 $w+a i+y j+z k$。由 $c=\sqrt2h+O(h^3)$、$p_j=v_j=1/\sqrt2+O(h^2)$ 和 $(p\times v)_j=O(h)$，折行提升的 $j$ 分量为 $-\sqrt2\lambda h+O_\lambda(h^3)$。乘上直达弧的逆旋子后，一阶项抵消，所以 $y=O_\lambda(h^3)$。同时 $z=\lambda(1-\lambda)h^2+O_\lambda(h^4)$ 且 $w=1+O_\lambda(h^4)$。四元数共轭于是给出
+
+$$
+(U-I)j=-2z i+2a k+O_\lambda(h^4),\qquad
+(U-I)k=2y i-2a j+O_\lambda(h^4).
+$$
+
+取 $B$ 为绕 $i$ 转过 $\pi/4$ 的旋转，$A=BU^{1/2}$，平方根取短弧上的中点。因为 $PBi=0$ 且 $U^{1/2}-I=(U-I)/2+O_\lambda(h^4)$，两个标号上的各项标量差绝对值均为 $a/\sqrt2+O_\lambda(h^4)$。中心条目的绝对值为 $1/\sqrt2+O_\lambda(h^3)$，所以极角差为 $a+O_\lambda(h^4)$。每个面对的标量端点移动 $\eta/\sqrt2+O_{\lambda,C}(h^4)$，由此得到两个展开的上界。
+
+取使 $g_\eta$ 达到最小的标架。由上界及 $\eta=O(a)$，每个标量中心差都至多为 $g_\eta+2\eta=O_{\lambda,C}(a)$。故 $PB(U-I)j=O_{\lambda,C}(a)$，而 $z$ 与 $h^2$ 同阶，从而 $PBi=O_{\lambda,C}(h)$。旋转的正交性给出 $\|PBj\|_2,\|PBk\|_2=1+O_{\lambda,C}(h^2)$，于是 $\|PB(U-I)k\|_2=2a+O_{\lambda,C}(h^4)$。
+
+对 $X=PBk,PBUk,PAk$ 中任一投影，$\|X\|_2^2=1+O_{\lambda,C}(h^2)$，因为后两个投影与第一个至多相差 $O_{\lambda,C}(a)$。设 $p_n$ 为对应的两极角，则 $\sum_{n=j,k}\sin^2 p_n=2-\|X\|_2^2$。对余弦作 Taylor 展开，即使区间在极点被截断，两坐标从中心到任意报告的欧氏移动都至多为 $\eta(1+O_{\lambda,C}(h^2))+O(\eta^2)$。两备择区间分别距同一平直区间至多 $g_\eta$。从第一个备择中心经过平直中心连到第二个备择中心，需要四次中心与区间点之间的移动及两次区间间距，因而
+
+$$
+2a\le 2\sqrt2\,g_\eta+4\eta+O_{\lambda,C}(h^4).
+$$
+
+这给出标量下界。在 $\eta=\rho$ 时有 $g_\rho=0$，且由角度上界知 $\rho=O_\lambda(a)$，故同一不等式给出角度下界。对于固定 $\kappa>0$ 与 $3<\nu<4$，若 $\eta=a/2-\kappa h^\nu$，则 $g_\eta\sim\sqrt2\kappa h^\nu$，全谱调用量中的几何因子随之为 $h^{-2\nu}$。精确的歧义边界由 $\eta\ge\rho$ 给出。
+
+#### 镜像折行的互补联络
+
 对两条镜像折行，取 $\mu=1-\lambda$，其中 $0<\lambda<1$、$\lambda\ne1/2$。两种参数给出的相对旋转主转角相同，但带标号相对旋转相距
 
 $$
