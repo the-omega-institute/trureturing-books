@@ -172,7 +172,7 @@ $$
 
 把候选父址在三个循环标号下的无序记录分别编成词典，每位读者只发本地词条号，未收录则发零。已知留下的是哪两路时，若两词条共同指向一个候选，就能恢复实际父址，并对任意精度复用其分解。若没有共同候选，该射线处处严格为正。[任失一路的读数与条件通信界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430649308) 若寄存器最后只回答三帧地址是否入表，在全部 $64^3$ 个有序词上，判定含 54 个地址的约数和筛表恰需 84 个状态，判定含 1024 个地址的欧拉函数筛表恰需 150 个状态。即使步号公开，零误差量子记忆也受此下界约束。每张表各用一组 64 个置换门，三个位置复用，就能达到对应下界。若某个共同后缀能使两个前缀得到相反的入表答案，它们的记忆态必须正交。逐步计算这些后缀强制的维数便得下界。回答入表意味着该地址保留作 Robin 余量检验。 [入表判定的维数与置换复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8e2d6b19d20e75f27d520b28017335cd6b963721/experiments/quantum-geometry/replay/robin-ray-dictionaries.py) 内表检验父址的约数比是否超过本层顶端的标尺上界。由本书冻结的 [@thm-robin-of-rh] 与 [@conj-riemann-hypothesis]，所有大于 $5040$ 的端点余量严格为正，故各层 $t\ge3$ 的内表都为空。约数和外表在充分深的层上也为空。[两张有限表的界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7430690806)
 
-大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421368802)
+大量小因子与很长的零尾可以同时出现在一条可认证为正的射线上。以同一根方向和固定的初始标号为例，取 $y=\ln(2T)/8$，把 $y<p\le2y$ 的素数相乘得 $P$。对几乎每个方向，每个充分大的整数 $T$ 都有至少 $T^{0.42}$ 个帧深 $t\in[T,2T]$，其地址 $q_t$ 同时含有 $L_y$ 的全部奇因子和至少 $\lceil t^{1/4}\rceil$ 个末尾四进位零，并且与 $P$ 互素。每个补零端点 $n=64^k q_t$ 也与 $P$ 互素。乘回这批缺失素数会把 $D(n)$ 提高到 $D(nP)=D(n)\prod_{p\mid P}(1+1/p)$，而 $\ln\ln(nP)-\ln\ln n=O(\ln T/T)$ 对全部 $k\ge0$ 一致。将 Axler 的约数比上界用于 $nP$，便得到整条射线的最低余量 $m_t>1.2\,\ln t/\ln\ln t$。[同时命中的计数与整射线正余量推导](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-divisible-zero-window)
 
 顺此进入蓝图前两层几何微观结构（`MODEL` + `手工推导` / `NUM`）：
 
@@ -266,7 +266,7 @@ $$
 
 从每个合格起点数到实际零段末尾，连起点和同一标号的重复整除命中一并计入，平均命中数发散。若只从上一门非零、下一门为零的合格起点计数，均值有限，在 $M=9$ 时约为 $0.70279439$。这里统计的是整除筛的触发次数。[两种抽样的均值](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7425646719)
 
-固定一个标号并要求 $9\mid q_i(t)$，还可让末零数随深度 $t$ 增长。对几乎每个根方向，末 $\lceil\sqrt{t\ln t}\rceil$ 个四进位都是零且满足该整除条件的深度有无穷多个；改为 $\lceil\sqrt t\,\ln t\rceil$ 个末零，两项条件都满足的深度只有有限多个。[增长阈值的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7420929781)
+固定一个标号并要求 $9\mid q_i(t)$，还可让末零数随深度 $t$ 增长。对几乎每个根方向，末 $\lceil\sqrt{t\ln t}\rceil$ 个四进位都是零且满足该整除条件的深度有无穷多个；改为 $\lceil\sqrt t\,\ln t\rceil$ 个末零，两项条件都满足的深度只有有限多个。[增长阈值的级数判据](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-long-zero-threshold)
 
 这条末零串判据也限制了观察三条射线所需的时间。对同一次方向测量，记 $m_i(t)$ 为第 $i$ 个标号在第 $t$ 帧的地址沿补零射线所取的最低 Robin 余量。三个 $m_i(t)$ 除以 $C\ln(t\ln64)$ 都趋于 $1$，其中 $C=e^\gamma$。要看出它们的差别，记录
 
