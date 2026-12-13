@@ -210,6 +210,29 @@ $$
 
 该结论涵盖 $W(t)\to+\infty$，也涵盖 $W(t)$ 从下方趋于 $k$。当 $W(t)\to-\infty$ 时，阈值下方的定理 [@thm-app-m-nyman-subcritical-localization] 给出尺度 $\ell=(t^5/\delta)^{1/4}$ 上的定位，其中 $\delta=-tW(t)$。两条定理分别在各自区间的尺度上给出定位。
 
+### 移动上限的精确接触曲线
+
+在切换偏移 $k$ 处，近极小点的缩放半间距和均值退量趋于同一个极限。正尺度下的精确接触由时间与偏移平面中的一条曲线判定。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-contact title="移动上限的精确接触" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve.moving_cap_contact_curve"}
+设 $\rho$ 为径向阈值，$A,b$ 沿用 [@thm-app-m-nyman-optimal-profile-half-gap]。令 $k=(3b/(2A))^{1/5}$，取权重 $(1,0,t^5)$，上限 $c=\rho/(1-tW)$。存在函数 $W_*$，在零处为 $C^2$，且 $W_*(0)=k$。每当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，Hessian 在归一化深度 $0<u<v\le1$ 与欧氏单位方向上的下确界可达。所有极小点具有同一个深度对，其方向恰为一对相反的单位向量。上端深度满足
+$$
+v=1\quad\Longleftrightarrow\quad W\le W_*(t).
+$$
+:::
+
+::: proof
+写成 $u=1-tq-tr$、$v=1-tq+tr$，则 $v\le1$ 等价于 $q\ge r$。减去碰撞深度 $\rho/c=1-tW$ 处的基准，在单位圆上最小化，再除以 $t^2$。所得目标在 $(r,q,W)=(k,k,k)$ 附近可作跨过 $t=0$ 的 $C^3$ 延拓。零尺度剖面为
+$$
+Ar^2+\frac{b}{r^3}+D(q-W)^2.
+$$
+该点的深度 Hessian 对角元为 $10A,2D$，混合项为零。无约束驻点分支在 $t=0$ 时等于 $(k,W)$，其均值退量与半间距之差对 $W$ 的导数在切换点等于一。隐函数定理给出两坐标相等的曲线，并确定曲线两侧的符号。
+
+原目标低于下确界加 $t^5$ 的整个次水平集落在紧致可行邻域内，约化目标在那里严格凸。紧致性给出全局极小点，严格凸性确定其深度。若极小点在内部，它必为驻点。若邻近的无约束驻点严格满足 $q>r$，它就是唯一的约束极小点。方向等号条件给出一对相反的单位向量。完整证明由 Lean 内核核验。
+:::
+
+接触判据包含 $W=W_*(t)$ 的等号情形，适用于 $(t,W)$ 的所述局部范围和给定权重。$W_*'(0)$ 的值仍待确定。带仿射约束的凸比较可参见 Boyd 与 Vandenberghe。 [Convex Optimization，第 5.5.3 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=258)
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。

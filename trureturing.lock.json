@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a466eb97b730abe70c418674680c60dae7be5d1f",
-  "pinned_at": "2026-12-13T15:32:40Z",
+  "commit": "ec0e5b2d6f7dc0d47dc12f8e7ee4f8a72f793a87",
+  "pinned_at": "2026-12-13T16:22:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2920,6 +2920,19 @@
       "statement_id": "sha256:fc14f91663ca3dacdff0e3459849a5f553d8896bf744c5999fdee29230a0edca",
       "line": 247,
       "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve.moving_cap_contact_curve": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
+      "kind": "theorem",
+      "statement_id": "sha256:955bc65c6b94506916f8dfe9e9c8337aa9b0710a4bfbe7f5d0483ba93309bdee",
+      "line": 730,
+      "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42381,8 +42394,8 @@
       "module": "D5/S3/Quantum/PureState/TrineEqualPairFrontier",
       "name": "D5.S3.Quantum.PureState.TrineEqualPairFrontier.equal_pair_success_feasible_iff",
       "kind": "theorem",
-      "statement_id": "sha256:52f2bd918bbd71f8a01451cedc64fd6e9dc4ddee433e074370ee7fbe30a23f08",
-      "line": 198,
+      "statement_id": "sha256:7826a9e709c2970786ff8bb3ec9ea11d62f5f27b0c3d01af792ae5ba0ef65684",
+      "line": 227,
       "signature": "theorem equal_pair_success_feasible_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) (p q : ℝ) : (∃ S : Matrix (Fin 3) (Fin 3) ℂ, S.PosSemidef ∧ (gramResidual (twoCopyGram ω) (threeCopyGram ω) S 1).PosSemidef ∧ S (σ 0) (σ 0) = (p : ℂ) ∧ S (σ 1) (σ 1) = (q : ℂ) ∧ S (σ 2) (σ 2) = (q : ℂ)) ↔ 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 6 / 7 ∧ let b",
       "axioms": [
         "Classical.choice",
@@ -42394,8 +42407,8 @@
       "module": "D5/S3/Quantum/PureState/TrineEqualPairFrontier",
       "name": "D5.S3.Quantum.PureState.TrineEqualPairFrontier.equal_pair_success_maximum_iff",
       "kind": "theorem",
-      "statement_id": "sha256:52f2bd918bbd71f8a01451cedc64fd6e9dc4ddee433e074370ee7fbe30a23f08",
-      "line": 426,
+      "statement_id": "sha256:7826a9e709c2970786ff8bb3ec9ea11d62f5f27b0c3d01af792ae5ba0ef65684",
+      "line": 473,
       "signature": "theorem equal_pair_success_maximum_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) (p : ℝ) : let feasible : Set ℝ",
       "axioms": [
         "Classical.choice",
