@@ -301,4 +301,25 @@ $$
 把纯内项和纯外项的代价各写成光滑分子除以深度差。沿直线求二阶导并乘 $g^3$ 后，分子的二阶导数带因子 $g^2$，一阶导数带因子 $g$。剩余项为分子乘 $((d_2-d_1)/2)^2$。两种分子在碰撞点的值均为 $2b$。局部 Lipschitz 界和导数的算子范数界给出两种纯权重共有的误差界，凸组合保留此界。完整证明由 Lean 内核核验。
 :::
 
-主项沿平均方向为零，沿反对角方向等于 $b$。完整 Hessian 的下界还需要用锚项保留的平均方向罚项吸收逆立方项的方向损失。确定实际下确界还需要与下界匹配的可行试探。
+逆三次方估计给出了方向损失的大小。低超额样本的锚项均值惩罚可以吸收这一损失。
+
+## 方向控制与最优剖面试探
+
+::: {.theorem #thm-app-m-nyman-finite-scale-weighted title="加权 Hessian 的有限尺度界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeightedComparison.finite_scale_weighted_comparison"}
+令 $\rho$ 满足锚三次方程，并沿用上面的系数 $A$、$D$ 和 $b$。给定 $0<c<1$，取权重 $(1,\varepsilon s,\varepsilon(1-s))$，其中 $\varepsilon\ge0$、$0\le s\le1$。在半隙 $g>0$ 的可行深度 $(m-g,m+g)$ 处，令 $H$ 为归一化方向 Hessian 减去 $f_c(z)$ 的值，其中 $z=\min(1,\rho/c)$。设 $E=|c-\rho|+1-(m-g)$，$R=(m-\rho/c)^2-(z-\rho/c)^2$。存在仅依赖于 $\rho$ 的 $C\ge0$、$\kappa>0$ 和 $\eta>0$。若 $E<\eta$ 且 $H\le\kappa/4$，则对该欧氏单位方向 $d$ 有
+$$
+H\ge(1-CE)\left(Ag^2+DR+\frac{\varepsilon b}{g^3}\right)
+  +\frac{\kappa}{2}(d_1+d_2)^2.
+$$
+
+取 $\varepsilon=t^5$，其中 $t>0$。设 $W=(1-\rho/c)/t$，令 $y(W)$ 为中心化标量剖面的最优点，$P(W)$ 为其最小值。取 $g=t y(W)$、$m=1-t\max(W,y(W))$。当 $|c-\rho|+t$ 足够小时，这两个深度可行。沿单位反对角方向，有统一常数 $C'\ge0$ 使
+$$
+H\le \bigl(1+C'(|c-\rho|+t)\bigr)t^2P(W).
+$$
+:::
+
+::: proof
+两种纯隙 Hessian 都非负。总超额小时，锚项下界同时控制平均分量和非负的隙贡献。正则化估计再控制方向损失的系数，吸收该损失至多消耗一半的锚项罚量。对于上界，标量最优点有统一上界，所以正负帽偏移下的试探深度都靠近参考深度。该试探的径向项和逆立方项按精确比例缩放。完整证明由 Lean 内核核验。
+:::
+
+可行试探给出实际下确界的上界。要得到匹配的统一下界，还需证明近极小样本进入局部窗口，并控制相对误差中的深度亏量。
