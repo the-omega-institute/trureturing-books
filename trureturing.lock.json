@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7aa98002a328d43a513b33b34066e27c6c5afbe9",
-  "pinned_at": "2026-12-12T23:44:02Z",
+  "commit": "d507b27c2951b0374f538a9cf6472dd51cebf745",
+  "pinned_at": "2026-12-13T00:22:31Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2602,7 +2602,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/AllPathWeakGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.AllPathWeakGap.all_path_weak_gap_relative_asymptotic",
       "kind": "theorem",
-      "statement_id": "sha256:2e62ae5c3d5468256ffcd6250507d6ab114eb4d689da1e57a51e15aee5155a36",
+      "statement_id": "sha256:68c319747389a1006d37568d1421b85f8386e188836e9b3138083b91b38fe56c",
       "line": 529,
       "signature": "theorem all_path_weak_gap_relative_asymptotic : let readCurvature",
       "axioms": [
@@ -2663,11 +2663,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeightedComparison.finite_scale_weighted_comparison": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeightedComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleWeightedComparison.finite_scale_weighted_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:05c4561fa9dc3004349f531d9ad2aa756a8d0528befed6e139b3b3da21b51b3d",
+      "line": 338,
+      "signature": "theorem finite_scale_weighted_comparison : let readH (p : ℝ × ℝ × ℝ × ℝ × ℝ × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapAnchorRadial.fixed_cap_anchor_global_infimum",
       "kind": "theorem",
-      "statement_id": "sha256:16b787ddddceaa1068cd9901b9f3b5eff87f2058c05fb7d803967ee27cbfc2f8",
+      "statement_id": "sha256:4245581b48edff14712c338171d08c9ccf52d5f8b672cb7c07aa6f6d5f9da0bc",
       "line": 918,
       "signature": "theorem fixed_cap_anchor_global_infimum : let read",
       "axioms": [
@@ -2680,7 +2693,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:16b787ddddceaa1068cd9901b9f3b5eff87f2058c05fb7d803967ee27cbfc2f8",
+      "statement_id": "sha256:4245581b48edff14712c338171d08c9ccf52d5f8b672cb7c07aa6f6d5f9da0bc",
       "line": 312,
       "signature": "theorem fixed_cap_anchor_radial_threshold : let direction : ℝ × ℝ",
       "axioms": [

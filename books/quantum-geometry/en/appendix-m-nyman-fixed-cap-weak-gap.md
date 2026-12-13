@@ -301,4 +301,25 @@ $$
 Write each pure cost as a smooth numerator divided by the depth difference. Taking two derivatives along the line and multiplying by $g^3$ leaves a factor $g^2$ on the second derivative of the numerator and a factor $g$ on its first derivative. The remaining term is the numerator times $((d_2-d_1)/2)^2$. Both numerators equal $2b$ at collision. A local Lipschitz bound and derivative operator norm bounds give the same error estimate for the two pure weights, and convex averaging preserves it. The full proof is checked by the Lean kernel.
 :::
 
-The leading term vanishes in the mean direction and equals $b$ in the anti-diagonal direction. A lower bound for the full Hessian still needs to absorb the directional loss in the inverse-cube term using the mean penalty in the anchor bound. Identifying the actual infimum also requires a feasible trial that matches the lower bound.
+The inverse-cube estimate quantifies the directional loss. At low excess, the anchor mean penalty absorbs it.
+
+## Directional Control and an Optimal-Profile Trial
+
+::: {.theorem #thm-app-m-nyman-finite-scale-weighted title="Finite-scale bounds for the weighted Hessian" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeightedComparison.finite_scale_weighted_comparison"}
+Let $\rho$ solve the anchor cubic, and use the coefficients $A$, $D$ and $b$ above. For $0<c<1$, take weights $(1,\varepsilon s,\varepsilon(1-s))$ with $\varepsilon\ge0$ and $0\le s\le1$. At feasible depths $(m-g,m+g)$ with $g>0$, let $H$ be the normalized directional Hessian minus $f_c(z)$, with $z=\min(1,\rho/c)$. Set $E=|c-\rho|+1-(m-g)$ and $R=(m-\rho/c)^2-(z-\rho/c)^2$. There exist $C\ge0$, $\kappa>0$ and $\eta>0$, depending only on $\rho$, such that any Euclidean unit direction $d$ with $E<\eta$ and $H\le\kappa/4$ satisfies
+$$
+H\ge(1-CE)\left(Ag^2+DR+\frac{\varepsilon b}{g^3}\right)
+  +\frac{\kappa}{2}(d_1+d_2)^2.
+$$
+
+For $\varepsilon=t^5$ with $t>0$, take $W=(1-\rho/c)/t$, let $y(W)$ minimize the centered scalar profile, and let $P(W)$ be its minimum. Put $g=t y(W)$ and $m=1-t\max(W,y(W))$. For sufficiently small $|c-\rho|+t$, these depths are feasible. With the unit anti-diagonal direction, there is a uniform $C'\ge0$ such that
+$$
+H\le \bigl(1+C'(|c-\rho|+t)\bigr)t^2P(W).
+$$
+:::
+
+::: proof
+Each pure gap Hessian is nonnegative. At low total excess, the anchor bound controls the mean component and the nonnegative gap contribution. The regularized estimate then bounds the coefficient multiplying the directional loss, which uses at most half the anchor penalty. For the upper bound, the scalar optimizer is uniformly bounded, so the proposed trial stays near the reference depths for either sign of the cap offset. Its radial and inverse-cube terms scale exactly. The full proof is checked by the Lean kernel.
+:::
+
+The feasible upper trial bounds the actual infimum from above. A matching uniform lower estimate needs to bring near-minimizing samples into the local window and control their depth deficit in the relative error.
