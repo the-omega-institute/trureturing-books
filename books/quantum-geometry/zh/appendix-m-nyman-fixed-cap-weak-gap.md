@@ -456,3 +456,23 @@ $$
 :::
 
 这给出两个深度优化下确界的相对展开。任一下确界的绝对四阶展开仍是开放问题。
+
+## 两个下确界具有相同的三阶修正
+
+::: {.theorem #thm-app-m-nyman-cubic-depth-infima title="径向阈值处的共同三阶修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/CubicDepthInfima.cubic_depth_infima"}
+沿用 [@thm-app-m-nyman-global-directional-gain] 的临界上限 $\rho$、权重 $(1,0,t^5)$ 与两个下确界。记 $f(m)$ 为重合深度 $m$ 处的锚点反对角曲率，$a(m)$ 为该处的半间隙平方系数，$d(m)$ 为精确分解 $f(m)-f(1)=(m-1)^2d(m)$ 的径向系数，$b(m)$ 为外层 Hessian 的逆三次主系数。对应的 Lean 函数为 anchorScaleCoefficient、radialCoefficient 和 leadingGap。三者的上限均取 $\rho$，径向系数的参考阈值也取 $\rho$。令 $z>0$ 在 $y>0$ 上最小化 $F_0(y)=(a(1)+d(1))y^2+b(1)/y^3$，并令 $P=F_0(z)$。对每个 $J\in\{I_g,I\}$，
+$$
+\lim_{t\downarrow0}\frac{J(t)-f(1)-t^2P}{t^3}
+=-z^3\bigl(a'(1)+d'(1)\bigr)-\frac{b'(1)}{z^2}.
+$$
+:::
+
+::: proof
+沿局部化的深度路径令 $r=g/t$、$q=(1-m)/t$，则 $r,q\to z$。锚点 Hessian 由 $f(m)$ 与 $g^2$ 乘以 $(m,g^2)$ 的光滑函数相加得到。后一个函数在零间隙处等于 $a(m)$。扣除各自的二阶主项并除以 $t^3$ 后，径向项和半间隙项分别趋于 $-z^3d'(1)$ 和 $-z^3a'(1)$。
+
+将外层代价写为 $R/(2g)$，并把其反对角 Hessian 乘以 $g^3$。$R/2$ 中半间隙的一阶变化为 $g\,DR(1,1)[(-1,1)]/2$，梯度项贡献其相反数，二阶导数项带有因子 $g^2$。一阶只剩 $R(m,m)/2=b(m)$ 的均值方向变化。乘回权重 $t^5$、扣除 $t^2 b(1)/r^3$ 并除以 $t^3$ 后，外层项趋于 $-b'(1)/z^2$。
+
+对 $I_g$ 取误差小于 $t^5$ 的可行近似最小点。局部化给出 $r,q\to z$，可行性给出 $q\ge r>0$。由 $d(1)>0$，主项 $a(1)r^2+d(1)q^2+b(1)/r^3$ 至少为 $P$，而在恢复深度 $(1-2tz,1)$ 上恰等于 $P$。两条路径分别给出归一化下确界的上下界，且极限相同。相对四阶增益给出 $(I_g-I)/t^3\to0$，故联合下确界具有同一三阶系数。
+:::
+
+两个下确界各自的四阶系数仍未确定。
