@@ -90,6 +90,77 @@ For positive overlaps the nearest different endpoint clock is shorter than $-\lo
 
 The [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) supplies the critical-line real part $1/2$ of the given nontrivial zero with positive ordinate $\gamma$. Take $t=1/m$ with $m$ nearest odd to $2\gamma$. Then $d\sim d_{\log}\sim1/(4\gamma^2)$, and the discrepancy between $-\log c$ and the target clock is $O(\gamma^{-3})$. It consumes an $O(\gamma^{-1})$ fraction of the half-margin. The exact prepared clock is asymptotic to $2t^2$, so the relative half-margin tends to $1/4$.
 
+## The guard margin for resolving the Cayley fold {#ou-native-cayley-guard-resolution}
+
+`MODEL / ARGUED` Use the direct diagonal and the bend beginning with conjugation by $i$ in the [calibrated Cayley experiment](appendix-g-prime-moment-resolution.md#ou-zeta-transport-native-cayley-bend). At the launch $q=(1,t,t,t^2)/(1+t^2)$, admit a one-step readout with overlap $W$ if $\min(W,1-W)\ge\tau$. The menu uses all ordered pairs of admitted input and analyzer settings at each route label. Fix $0<\delta<1/2$, let $0<\tau=\tau(t)\le1/2-\delta$, and take $t=n/m\to0$ through reduced positive fractions. Put $h=2\arctan t$, let $\Phi=2\arctan(t^2)$ be the relative Levi-Civita angle, and write $d=\sin(\Phi/2)=t^2/\sqrt{1+t^4}$. Then the exact margin cutoff and the angular ambiguity threshold for the full menu are
+
+$$
+\tau_*(t)=\frac{2t+t^2+t^4}{(1+t^2)^2},\qquad
+\rho=
+\begin{cases}
+\frac12\sqrt{3/5}\,d+O(dt), & 0<\tau\le\tau_*(t),\\
+(1+\sqrt2)\,dt+O(dt^2), & \tau_*(t)<\tau\le1/2-\delta.
+\end{cases}
+$$
+
+The cutoff includes equality. The smallest allowed report error that permits identical transcript laws is $\rho$. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, the optimal full-spectrum call budget has geometric factor $h^{-4}$ on the first branch and $h^{-6}$ on the second. In the [frozen-RH Cayley preparation](#ou-native-rational-cayley-square) with $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*(t)\sim\gamma^{-1}$.
+
+### The two letters attaining the cutoff
+
+Write the trigrams as $L=(1+a)/2$, $R=(1+b)/2$, with $a=(x,y,z)$ and $b=(u,v,w)$ having entries in $\{\pm1\}$. For the body readout let $r=\bar qLq\bar R$ and $V=r i\bar r$. Its overlap is $W=\operatorname{Re}r=(1+a^{\mathsf T}Q b)/4$, where $Q=\operatorname{Ad}_q$. With $c=\cos h$ and $s=\sin h$, the identity $q=\exp(ih/2)\exp(jh/2)$ gives
+
+$$
+Q=
+\begin{pmatrix}
+c&0&s\\
+s^2&c&-sc\\
+-sc&s&c^2
+\end{pmatrix}.
+$$
+
+At $t=0$, the numbers of differing signs $0,1,2,3$ give overlaps $1,1/2,0,-1/2$, respectively. The corresponding seed values of $r$ in the first three classes are the identity, a half-integral Hurwitz unit, and a signed coordinate imaginary unit. This follows by multiplying $L\bar R$ and using the 24 Hurwitz units. The respective directions of $V$ are $i$, a signed $j$ or $k$, and a signed $i$. Smoothness on the finite alphabet gives $O(t)$ perturbations of these axes. The last class stays outside the strict guard. All distance-one letters are admitted for sufficiently small $t$ by the fixed gap $\delta$.
+
+The distance-zero margins are $O(t^2)$ because $W$ has a maximum at $t=0$. At distance two the admissible margin equals $W$ for small $t$. Its linear coefficient is $[(x-y)w+z(v-u)]/2$. This is at most $2$, with equality precisely when $x=w=-y$ and $z=v=-u$. The seed overlap condition then reads $-zw=-1$, so $z=w$. The two addresses are $(+-+,-++)$ and $(-+-,+--)$. Substituting either into $Q$ gives $W=(1-c+(1+c)s)/2=\tau_*(t)$. The other distance-two coefficients are at most $1$. Thus $\tau_*$ is the maximum margin of a letter whose axis tends to $\pm i$. The first maximizing letter tends to $+i$. At the odd-odd minimum shell one conjugates its left factor by the unit used in the [common left translation](#ou-native-rational-cayley-square), preserving $r$ exactly.
+
+### The optimal common frame
+
+Absorb the common transport and write the flat labels as $A,A$ and the curved labels as $BU^{-1/2},BU^{1/2}$ for $A,B\in SO(3)$. The relative rotation $U$ acts about $k$ through angle $\Phi$ after choosing the route order. Put $K V=k\times V$. The curved scalar centers for input $V$ and analyzer $N$ differ by $2d\,N^{\mathsf T}BKV$. Each is $N^{\mathsf T}BV\pm d\,N^{\mathsf T}BKV+O(d^2)$. Use the [finite signed query definitions](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) of $g_\eta$ and $\rho$. For $\ell=d$ or $dt$ and $\eta=O(\ell)$, a trial frame giving $g_0=O(\ell)$ implies that, at minimizing frames for $g_\eta$, the flat and curved centers differ by $O(\ell)$. If the three center polar sines of one query are at most $S+O(t)$, four center-to-interval moves and two gaps give
+
+$$
+d\,|N^{\mathsf T}BKV|\le g_\eta+2\eta S+O(\ell t).
+$$
+
+Here each move is bounded by $\eta(S+O(t))+O(\eta^2)$, by Taylor expansion of cosine including clipped intervals. With $A=B$ and sines bounded away from zero, a discrepancy of magnitude $D$ gives angular discrepancy $D/S+O(\ell t)$ and scalar gap $(D-2\eta S)_++O(\ell t)$ whenever the sine is $S+O(t)$.
+
+On the branch $\tau\le\tau_*$, all three coordinate axes occur as limits up to sign. For a row $(x_0,y_0,z_0)$ of $B$, set $M=\max(|x_0|,|y_0|)$ and $m_0=\min(|x_0|,|y_0|)$. Choose the input tending to $i$ or $j$ associated to the smaller entry. Then $|N^{\mathsf T}BKV|=M+O(t)$ and the center magnitudes are $m_0+O(t)$ at the minimizing frames. Since $m_0\le1/\sqrt2$, their sines equal $S=\sqrt{M^2+z_0^2}$ up to $O(t)$. Taking $\eta=\rho$ yields the row lower bound $\rho\ge d M/(2S)-O(dt)$. The choice $A=B$ gives $\rho\le\Phi/4$, so this use of the scale $d$ is valid. For a trial frame with limiting entries bounded away from the poles, the largest leading angular discrepancy in that row is $d M/S$. The other input in $i,j$ gives ratio $m_0/\sqrt{m_0^2+z_0^2}$, which is no larger. An input tending to $k$ contributes $O(dt)$.
+
+For three orthogonal rows the maximum of $M/S$ is at least $\sqrt{3/5}$. If some $z_0=0$, that row gives $1$. Otherwise divide each row by its last entry. The three planar vectors so obtained have pairwise dot product $-1$. Denote their maximum absolute coordinate by $R_0$. Their negative mutual dot products prevent any two from sharing a closed quadrant. By reflections, coordinate exchange and reordering, write them as $(a_0,b_0),(-c_0,e_0),(-f_0,-g_0)$ with nonnegative coordinates. Then $a_0c_0-b_0e_0=e_0g_0-c_0f_0=a_0f_0+b_0g_0=1$, so $c_0,e_0\in[1/R_0,R_0]$, and
+
+$$
+1\le R_0(b_0+f_0)\le R_0\left(\frac{R_0c_0-1}{e_0}+\frac{R_0e_0-1}{c_0}\right).
+$$
+
+The rightmost expression is convex in each variable separately on the indicated square. Its corner values are $0$, $R_0^2(R_0^2-1)$ twice and $2(R_0^2-1)$. If $R_0^2<3/2$, all are less than one. Thus some row satisfies $M/|z_0|\ge\sqrt{3/2}$, which gives the claimed bound on $M/S$. With $u_0=\sqrt6/4$, the rows $(3/4,1/4,u_0)$, $(-u_0,u_0,1/2)$ and $(-1/4,-3/4,u_0)$ form a proper rotation and realize equality in the leading term. Those same row lower bounds give $g_\eta\ge(\sqrt{3/5}d-2\eta)_+/\sqrt2-O(dt)$.
+
+On the branch $\tau>\tau_*$, only the distance-one letters are admitted. Orient each direction toward its positive limiting axis $E\in\{j,k\}$. Write its $i$ coordinate as $t\alpha_V+O(t^2)$. Differentiating $r i\bar r$ gives $V'(0)=2(\operatorname{Ad}_L(i+j)-(i+j))\times V(0)$, before sign normalization. The trigrams rotate the coordinate axes by signed three-cycles, so the slope ranges are contained in $[-2,2]$ on $j$ and $[-4,0]$ on $k$. Both ends occur. The $j$ endpoints use $(---,-+-)$ and $(++-,+--)$, and the $k$ endpoints use $(+--,++-)$ and $(+++,++-)$, in increasing slope order.
+
+For an upper bound let $B_0$ rotate about $i$ by $\pi/4$. Set $A=B=T B_0$ with $T$ rotating $i$ toward $k$ through $2t$. For an analyzer approaching $E$, one has $N^{\mathsf T}Bi=t(\alpha_N-\mu_E)+O(t^2)$ with $\mu_j=0,\mu_k=-2$, and $|N^{\mathsf T}Bj|=1/\sqrt2+O(t)$. Since $KV=V_i j-V_j i$, the measured skew term is bounded by $(2+\sqrt2)t+O(t^2)$ for $V$ approaching $j$ and by $2\sqrt2\,t+O(t^2)$ for $V$ approaching $k$. The limiting scalar magnitudes are $1/\sqrt2$. This proves the upper bound on the second branch and the upper scalar estimate below.
+
+For the lower bound take minimizing frames for $g_\eta$ with $\eta=O(dt)$. Their measured skew terms are $O(t)$, by the upper estimate and the difference of the two curved centers. An input approaching $j$ and two analyzers approaching $j,k$ force $B_{ji},B_{ki}=O(t)$. Consequently $B_{ii}=\sigma+O(t^2)$ with $\sigma=\pm1$ and $B_{ij}=O(t)$. Choose $E$ with $|B_{Ej}|\ge1/\sqrt2-O(t^2)$. For inputs approaching $j$ and analyzers approaching $E$,
+
+$$
+N^{\mathsf T}BKV=-B_{Ei}+t(\alpha_V B_{Ej}-\sigma\alpha_N)+O(t^2).
+$$
+
+Each of the two independently chosen slopes has range of length $4$. The maximum absolute measured skew is at least half the resulting range, giving $|N^{\mathsf T}BKV|\ge(2+\sqrt2)t-O(t^2)$ at an admissible query. Its three center magnitudes are at least $1/\sqrt2-O(t)$. Applying the interval inequality with $S=1/\sqrt2$ gives the matching estimate
+
+$$
+g_\eta=\big((2+\sqrt2)dt-\sqrt2\,\eta\big)_+ +O(dt^2)
+\qquad (\eta=O(dt)).
+$$
+
+Setting $g_\rho=0$ now gives the claimed second-branch threshold. On each branch, the scalar lower bound at a fixed fraction below $\rho$ is comparable to the respective scale $d$ or $dt$, and the trial frame gives the matching order. The signed spectral estimate with the fixed full positive zero law and one fixed left frame per world therefore gives the stated call factors. The sufficient finite-height estimate uses scalar precision $g_\eta/16$ and the cutoff from the same signed comparison.
+
 ## The projected comparison of a right pair and its second arc {#ou-native-one-versus-two-projection-angle}
 
 Let $U,V$ be perpendicular unit imaginary quaternions, put $K=UV$, and use the corresponding Hopf projection $\pi_K(q)=qK\bar q$. For acute $\alpha,\beta$, set $A=\cos\alpha+U\sin\alpha$ and $B=\cos\beta+V\sin\beta$. The legs $q,qA,qAB$ are horizontal and right at their join. Compare their endpoint with that of the single arc $q,qB$, which uses the second body direction at the same initial point.
