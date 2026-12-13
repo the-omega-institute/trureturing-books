@@ -600,7 +600,7 @@ $$
 \end{aligned}
 $$
 
-Hence $U$ has **exact degree $2N-2$**. The total multiplicity of the real roots of a nonzero real polynomial cannot exceed its degree. At each fixed $y>0$, there are therefore at most $2N-2$ stationary real times in the reading's domain, counted with multiplicity; the same bound holds for forward times $t\ge0$. Excluding denominator zeros can only reduce the count. No preservation of real roots by heat is assumed; in particular, this applies to every finite source $P(z)=z\prod_{j=1}^N(1-q_jz^2)$, $q_j>0$, including repeated weights. The calculation below attains the bound for $N=2$; attainment for $N\ge3$ is not claimed.
+Hence $U$ has **exact degree $2N-2$**. The total multiplicity of the real roots of a nonzero real polynomial cannot exceed its degree. At each fixed $y>0$, there are therefore at most $2N-2$ stationary real times in the reading's domain, counted with multiplicity; the same bound holds for forward times $t\ge0$. Excluding denominator zeros can only reduce the count. No preservation of real roots by heat is assumed; in particular, this applies to every finite source $P(z)=z\prod_{j=1}^N(1-q_jz^2)$, $q_j>0$, including repeated weights. Below, the bound is attained for $N=2$, while additional heat structure improves it to two for $N=3$; attainment of the general degree bound for $N\ge4$ is not claimed.
 
 ### When a quintic source has exactly two stationary times {#sec-appm-quintic-stationary-classification}
 
@@ -720,6 +720,84 @@ U=4y^3[3d_3^2-6d_3by^2+10b^2y^4-10bd_1]>0,
 $$
 
 because $3d_3^2-10bd_1\ge2bd_1\ge0$, the remaining terms are nonnegative, and $10b^2y^4>0$. Stationarity in this quintic model therefore occurs only after forward heat has lost full real-rootedness; this is not an all-degree monotonicity theorem. The source and height remain fixed throughout, only time varies, and no spatial optimization or conclusion about actual $\Xi$ simplicity is made.
+
+### Strict convexity reduces the septic bound to two {#sec-appm-septic-stationary-convexity}
+
+The general degree bound uses only the leading cancellation; it ignores the heat equation's constraints on the remaining coefficients. For every real odd source of exact degree seven and every fixed $y>0$, there are at most two stationary real times in the domain, counted with multiplicity, and hence at most two forward times. This stronger bound needs no initial real-rootedness and is attained by one fixed source with seven distinct real zeros. Here is a complete manual derivation, not separately checked in Lean.
+
+Write the current heat polynomial and coefficient equations as
+
+$$
+\begin{aligned}
+G_t(z)&=\alpha(t)z+\beta(t)z^3+\gamma(t)z^5+\delta z^7,\\
+\alpha'&=6\beta,\qquad \beta'=20\gamma,\qquad
+\gamma'=42\delta,\qquad \delta'=0,\qquad \delta\ne0.
+\end{aligned}
+$$
+
+These equations follow from $\partial_tG=\partial_z^2G$ for the finite heat sum. Put $s=y^2$, so $A/y=\alpha-\beta s+\gamma s^2-\delta s^3$ and $B=\alpha-3\beta s+5\gamma s^2-7\delta s^3$. Expand $V=U/(4y^3)$ and differentiate using the coefficient equations:
+
+$$
+\begin{aligned}
+V={}&3\beta^2-10\alpha\gamma+(42\alpha\delta-6\beta\gamma)s\\
+&+(10\gamma^2-12\beta\delta)s^2-20\gamma\delta s^3+21\delta^2s^4,\\
+V'={}&60\beta\gamma-420\alpha\delta-120\gamma^2s
++600\gamma\delta s^2-840\delta^2s^3,\\
+V''={}&1200\gamma^2-10080\gamma\delta s+25200\delta^2s^2\\
+={}&1200\left(\gamma-\frac{21}{5}\delta s\right)^2
++4032\delta^2s^2>0.
+\end{aligned}
+$$
+
+Thus $U''=4y^3V''>0$, so $U'$ is strictly increasing and has at most one real root, necessarily simple if it exists. If the distinct real roots of $U$ are $r_1<\cdots<r_k$ with multiplicities $m_1,\ldots,m_k$, then $U'$ has total multiplicity $\sum_j(m_j-1)$ at those points, and Rolle's theorem supplies another root between each adjacent pair. Hence $\sum_jm_j-1\le1$, giving total multiplicity at most two. The conclusion also holds when there are no real roots. On $A\ne0$, division by the analytic nonvanishing factor $A^2$ preserves zero multiplicities; restricting to forward time can only reduce the count.
+
+**A fixed source with simple real zeros attains the bound.** Take
+
+$$
+P(z)=z(1-z^2/12)(1-z^2/6)(1-z^2/4)
+=z-\frac{z^3}{2}+\frac{11z^5}{144}-\frac{z^7}{288}.
+$$
+
+Its seven zeros $0,\ \pm\sqrt{12},\ \pm\sqrt6,\ \pm2$ are distinct and real; its three paired weights satisfy $C_0=2\sum_jq_j=1$. Fix $y=1$. The finite heat sum gives
+
+$$
+\begin{aligned}
+A(t)&=\frac{455}{288}-\frac{673t}{144}+\frac{145t^2}{24}-\frac{35t^3}{12},\\
+B(t)&=\frac{93}{32}-\frac{133t}{16}+\frac{215t^2}{24}-\frac{35t^3}{12},\\
+U(t)&=\frac{F(t)}{6912},\\
+F(t)&=58800t^4-146720t^3+137960t^2-47080t+3111.
+\end{aligned}
+$$
+
+Only these exact rational signs are needed, without quartic radicals:
+
+$$
+\begin{aligned}
+F(0)&=3111>0,& F(1/4)&=-33589/16<0,\\
+F(1/2)&=-604<0,& F(3/4)&=33771/16>0.
+\end{aligned}
+$$
+
+The intermediate value theorem gives a root in each of $(0,1/4)$ and $(1/2,3/4)$; the upper bound excludes other real roots and forces both to be simple. The denominator is readable because
+
+$$
+A'(t)=-\frac{35}{4}\left(t-\frac{29}{42}\right)^2-\frac{253}{504}<0,
+\qquad A(3/4)=\frac{559}{2304}>0.
+$$
+
+Thus $A\ge559/2304$ throughout $[0,3/4]$. These are two admissible positive stationary times, respectively a strict local maximum and minimum of the reading. The source starts with simple real zeros; no real-root preservation for the evolved polynomial is asserted.
+
+Multiplicity and denominator conditions cannot be dropped either. At $y=1$, the two general real odd sources $P_1=2z-7z^3-z^7$ and $P_2=2z+3z^3-z^7$ both give
+
+$$
+U(t)=10080t^2(70t^2-28t+5).
+$$
+
+The quadratic factor has discriminant $-616$ and is strictly positive. For $P_1$, $A=10$ at $t=0$, giving an admissible double stationary time; for $P_2$, $A=B=0$, so the same numerator root is excluded from the domain. These two control sources are not asserted to be real-rooted.
+
+The septic witness still has $C_0y^2=1$, outside the original requirement $C_0y^2<1/4$, and its two times are not proved to satisfy the original short window $t\le y^2/[8192(2+C_0y^2)^2]$. The conclusion fixes the physical source and height before varying physical time, with no spatial optimization. The sharp septic bound two shows that a quartic numerator need not admit four real stationary times; sharp bounds in degrees nine and above remain unsettled here.
+
+### Lower-degree boundaries and an infinite-spectrum comparison {#sec-appm-stationary-degree-boundaries}
 
 The cubic boundary shows that five is the minimum nonlinear odd degree admitting such stationarity. A general cubic source $P(z)=c_1z+c_3z^3$, $c_3\ne0$, gives $U=12c_3^2y^3>0$. For example, take $P(z)=z-z^3/2$, so $G_t(z)=(1-3t)z-z^3/2$ and
 
