@@ -254,6 +254,34 @@ Along the contact curve, $q=r$. The depth Hessian is $\mathrm{diag}(10A,2D)$, an
 :::
 
 
+### How far the optimum moves below the cap
+
+Let $W_*(t)$ be the contact threshold and let $v_*(t,W)$ be the upper depth of the globally minimizing depth pair. Write $x_+=\max(0,x)$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-deficit title="Uniform upper-depth deficit near contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit.moving_cap_contact_deficit"}
+Keep the radial root, moving cap, and weights of [@thm-app-m-nyman-moving-cap-slope]. For each $0<\epsilon<1$, there is a neighborhood of $(0,k)$ such that for $t>0$ in that neighborhood,
+$$
+\begin{aligned}
+(1-\epsilon)t\bigl(W-W_*(t)\bigr)_+
+&\le 1-v_*(t,W) \\
+&\le (1+\epsilon)t\bigl(W-W_*(t)\bigr)_+ .
+\end{aligned}
+$$
+If $\bigl(W(t)-k\bigr)/t\to\lambda$ as $t\downarrow0$, then
+$$
+\frac{1-v_*(t,W(t))}{t^2}\longrightarrow
+\bigl(\lambda-W_*'(0)\bigr)_+ .
+$$
+:::
+
+::: proof
+The global optimizer has $v_*=1$ on the contact side, including equality. On the interior side, localization puts its scaled depths inside the neighborhood of the reduced profile. Exact minimization over directions transfers optimality to that profile. The affine depth constraint is strict, so the reduced gradient vanishes. Local uniqueness gives the same stationary branch $s(t,W)=(r(t,W),q(t,W))$ used to define contact.
+
+For $g=q-r$, the zero-scale section $s(0,W)=(k,W)$ gives $\partial_Wg(0,k)=1$. The threshold satisfies $g(t,W_*(t))=0$. Continuity of the transverse derivative and the mean value theorem bound $g(t,W)$ between $(1-\epsilon)(W-W_*(t))$ and $(1+\epsilon)(W-W_*(t))$ above the threshold. Since $1-v_*=t(q-r)$ there, the bound extends across the contact side by the positive part. Along the stated path, the difference of the two secant slopes converges to $\lambda-W_*'(0)$. Taking the positive part and using the estimate gives the limit.
+:::
+
+The estimate includes offsets with $W-W_*(t)=o(t)$. At $W=k$ the limit coefficient is the positive number $-W_*'(0)$. At $\lambda=W_*'(0)$ the estimate gives $1-v_*=o(t^2)$. The side of contact in that case depends on the sign of the finer difference $W(t)-W_*(t)$.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
