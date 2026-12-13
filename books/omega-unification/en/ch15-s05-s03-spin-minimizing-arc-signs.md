@@ -249,6 +249,8 @@ In [ordinary time](appendix-a-native-factor-halving.md#ou-factor-half-suspension
 
 At $1$ the shorter instructions all lead to points of height at least three. In stationarity each such point can receive at most $1/729$ of the mass $\mu(1)$, keeping the mean duration close to $\log2$. One step away at $q_*=(2+i+2j)/3$, even the longest instruction lasts only $\log(27/14)$. The [calculation over all addresses](appendix-a-native-factor-halving.md#ou-factor-half-global-clock) gives $d(q_*)\le\log(27/14)<d(1)$. The source marginal alone rules out preserving both.
 
+**What if the probe reports only the absolute ordinate of the zero?** Under the same global clock, for every such joint law at epochs, the probability of reading $|\gamma_\ell|\ge y/\kappa$ is strictly smaller than at epochs for every sufficiently high finite $y$. Here $\kappa$ is the fixed positive gain, and the threshold may depend on the common weight. [This mark reading](appendix-a-native-factor-halving.md#ou-factor-half-mark-clock) counts both signs and all multiplicities in the tail. The [proof](appendix-h-native-mark-tails.md#ou-mark-tail-law) compares the mean duration in the tail directly with the global mean, without observing the source.
+
 Returning to probe calibration, in three dimensions we can read the midpoint directly through the Hopf map.
 
 ## Spin(3), Hopf midpoints, and the TFT boundary {#ou-spin-hopf-tft}

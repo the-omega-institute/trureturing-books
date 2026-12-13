@@ -8,6 +8,8 @@ Now let a single draw of a zero govern the entire path at fixed positive gain. W
 
 **What would we see at an ordinary instant of time?** Suppose we read the signed source of each instruction for its entire duration. Weighting all paths together by the current duration on the raw clock necessarily changes the per-point height law. No stationary correlation can prevent this, for any admissible weight, zero preparation or finite positive gain. [Two states one step apart](#ou-factor-half-global-clock) reveal why. Stationarity limits the probability of taking a short instruction from $1$. At the other state even the longest instruction takes less than the mean time from $1$.
 
+Even the zero alone distinguishes the two sampling laws. With both prescribed marginals at epochs, the global raw clock strictly reduces the [tail probability for the absolute ordinate](#ou-factor-half-mark-clock) at every sufficiently high threshold. The threshold may depend on the common weight.
+
 We start from [native blocking and the rational-sphere preparation](appendix-h-native-reflection-and-elapsed-time.md#ou-native-pell-link-reflection-detail) and compare the elementary instructions. The choices of alphabet and sampling law are `MODEL`. The deductions below are manual arguments within that model, `ARGUED`.
 
 ## Two operators at one address {#ou-factor-half-operators}
@@ -844,9 +846,25 @@ $$
 
 Equality on the left would require all flow from $q_*$ to use the smallest overlap. Since $\mu(q_*)>0$, at least one mark has positive joint mass there. It gives positive probability to every legal address, including those with larger overlap, so the left inequality is also strict here.
 
-Both points have positive mass and even belong to the same communicating class. Their mean durations cannot both equal $T$. The comparison leaves open whether the global clock can preserve the mark marginal alone.
+Both points have positive mass and even belong to the same communicating class. Their mean durations cannot both equal $T$.
 
 The weak inequality on the left already suffices. Thus the conclusion holds for any nonnegative flow on these legal addressed edges whose incoming and outgoing masses both equal $\mu$ pointwise. Multiplying each edge mass by its raw duration and normalizing by the total necessarily changes the source law. This holds even when we recover $\mu$ at epochs at a single fixed finite nonnegative tilt, including zero. The [independent-product obstruction](#ou-factor-half-product) uses a sequence of finite tilts tending to infinity. This comparison needs no such sequence.
+
+### Can we detect the difference from the zero mark alone? {#ou-factor-half-mark-clock}
+
+The source comparison used only the row means $d(q)$. Now consider the column means $m_\ell$ on their own, with no requirement on the source law in ordinary time. Keep the full persistent zero preparation, finite positive gain and any admissible common weight $w$ of this section. For each stationary joint law $\Pi$ with epoch marginals $\mu,p$, write $\rho_{\rm mark}(\ell)=\sum_q\rho(q,\ell)$. There exists a finite $y_0>0$, possibly depending on $w$, such that every finite $y\ge y_0$ satisfies
+
+$$
+\begin{aligned}
+E_y&=\{\ell:\kappa|\gamma_\ell|\ge y\},\\
+\rho_{\rm mark}(E_y)&=\frac1T\sum_{\ell\in E_y}p_\ell m_\ell
+<p(E_y).
+\end{aligned}
+$$
+
+Thus even the mark law alone cannot survive. The comparison concerns total tail mass and gives no separate inequality for each high occurrence. The difficulty is that high marks may be assigned to different communicating classes. The [proof of the tail inequality](appendix-h-native-mark-tails.md#ou-mark-tail-law) first compares the mean duration in the tail of each class with its mean over the whole class. It then uses [height counts and bottom-layer directions](appendix-h-native-mark-tails.md#ou-mark-tail-gap) to control all but finitely many classes. This gives a mean duration strictly below $T$ in the tail.
+
+Normalizing each conditional suspension separately before mixing preserves $p$. With only one effective tilt, including the case of zero gain, the prescribed-tilt product preparation gives equal column means, so [even global normalization preserves the mark](appendix-h-native-mark-tails.md#ou-mark-tail-boundary). The source law still changes.
 
 ### The real-sphere preparation and the scope of the geometric comparison
 
