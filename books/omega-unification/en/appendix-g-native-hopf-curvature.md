@@ -575,3 +575,80 @@ For the lower bound choose a fixed short parameter interval starting at $H_0$ on
 Set $b=h(K'/\epsilon)^{k-1}$. If $b>H_0$, the preceding bound suffices since $\epsilon^k/h<(K')^{k-1}\epsilon/H_0$. Otherwise answer zero for the first $k-1$ readings. The entire fixed interval remains possible, and the last query satisfies $v^2\le Kb$. A pair in the interval separated by a small constant times $\min(1,\epsilon/b)$ admits a common final midpoint answer. Half their clock distance proves the remaining lower bound. Stopping earlier on this history leaves the whole interval unresolved.
 
 Thus a fixed budget $k$ achieves $O(\epsilon)$ exactly when $h=\Omega(\epsilon^{k-1})$. For $h=H_0\epsilon^\alpha$ with fixed $\alpha>0$ the least such budget is $1+\lceil\alpha\rceil$. When $\log(H_0/h)/\log(1/\epsilon)\to\infty$ and $\epsilon\to0$, the leading multiplier of that ratio in the required count is one. Indeed the upper and lower iteration denominators are $\log(A/(4\epsilon))$ and $\log(K'/\epsilon)$, and rounding and the final readings cost only a bounded additive term.
+
+### Which native word laws can joint Hopf readings distinguish?
+
+Use one random native word on all selected representatives in each trial. Record the three Hopf images of the basis axes at each representative, keeping the common draw. A word and its negative have identical records. On the resulting 144 classes, the full matrix of uncentered second moments determines every probability law exactly if and only if the selected indices contain four cyclically consecutive residues modulo six. Even all six first moments together with total mass have rank only 55. This experiment recovers a law on terminal transformations modulo sign, leaving the spelling and intermediate history undetermined.
+
+Here is a finite proof. Let $P$ cycle the coordinate axes in order and let
+$$
+G=\{\operatorname{diag}(x,y,xy)P^j:x,y\in\{-1,1\},\ 0\le j<3\}.
+$$
+Conjugation by each Hurwitz unit gives one of these rotations, with opposite units giving the same rotation. Indeed the coordinate units give diagonal signs and conjugation by $(1+i+j+k)/2$ gives $P$. The 288 transformations above project onto $G^2$ since simultaneous negation was already identified and each rotation pair has at most two lifts there. For $(A,B)\in G^2$ concatenate the entries of the following matrices into a vector $v_{A,B}$ for the selected indices $r$:
+$$
+A\operatorname{diag}(1,(-1)^r,(-1)^r)P^{-r}B^\top.
+$$
+These are the conjugation matrices of the transformed representatives. Use the vectors as rows of $V$ and put $K=VV^\top$. The Gram matrix for the second moment features is the entrywise square of $K$. For the augmented first moments it is $K$ plus the all-ones matrix. The constant feature is already a sum of squares of one column, and each entry is its signed cofactor, so adding first moments to second moments changes no rank.
+
+For reproducibility, loop over nonempty subsets of the six indices, form the integer Gram matrix and count pivots by rational elimination. For the square one may split by the difference of the two cyclic exponents modulo three because different differences give disjoint entry supports. In order of subset sizes one through six the ranks with their frequencies are
+$$
+12:6,\quad
+36:3,\ 48:12,\quad
+48:2,\ 99:12,\ 111:6,\quad
+126:6,\ 135:3,\ 144:6,\quad
+144:6,\quad 144:1.
+$$
+At size four the full ranks occur at the six translates of $\{0,1,2,3\}$. At deficient rank a nonzero null direction for the moment map has zero sum, so small opposite perturbations of the uniform law give distinct indistinguishable laws. Full rank permits linear inversion. Independent redraws at different representatives would replace cross moments by products of means and lose this conclusion.
+
+### Minimum number of joint input pairs
+
+Assume all within-input second moments are available. Count a pair when all cross products of the two nine-entry records are measured with a shared draw. For four consecutive inputs numbered zero through three, five pairs are necessary and sufficient. The only pair that can be omitted is $(1,2)$. With five or six inputs the minimum falls to four. Number five consecutive available inputs zero through four and pair input one with each of the other four. Cyclic relabeling preserves rank since shifting by one replaces every input rotation by left and right multiplication by fixed members of $G$, permuting the rows.
+
+To verify, let $D_i$ be the Gram matrix for the nine entries at input $i$. For a set of pairs $E$ take the rank of
+$$
+\sum_i D_i\circ D_i+\sum_{(i,j)\in E}D_i\circ D_j
+$$
+where the first sum runs over available inputs and $\circ$ denotes entrywise multiplication. With four inputs all fifteen choices of four pairs have deficient rank, and deleting one of six pairs gives full rank only for the stated deletion. With five and six inputs the empty ranks are 48 and 57. Testing each pair alone adds at most 27 dimensions, so even three pairs give rank at most $57+3\cdot27=138$ by subadditivity modulo the initial feature span. The indicated four pairs give rank 144 in both cases.
+
+### Stability at the four-pair minimum
+
+With five inputs there are exactly two successful four-pair choices, and with six there are 36. In all these cases, writing $M$ for the linear map from class probabilities to the measured moments,
+$$
+\|p-p'\|_2\le\tfrac14\|Mp-Mp'\|_2.
+$$
+The constant is sharp. Stack all 81 entries of each within-input matrix and of each selected cross matrix, counting each pair in one orientation only.
+
+Here is a small integer verification. The three exponent-difference blocks of the Gram matrix are equivalent by multiplying $A$ on the left by $P$, which permutes output rows. In the zero-difference block order the 48 rows by common exponent and then the four independent sign bits. Transform the signs by the normalized Walsh matrix of order 16. Each matrix entry of a record is zero or a fixed sign times a character of those bits for each exponent, with the character determined by the row and column. Products are again characters. Thus the transform separates sixteen symmetric three-by-three blocks. Equivalently conjugate by the unnormalized sign matrix on each exponent and divide by 16.
+
+Loop over the four-element subsets of the available pairs. Retain those with all sixteen determinants nonzero. This gives the counts above. Subtract 16 from each diagonal entry of each retained block. All principal minors are nonnegative and some block has zero determinant for each choice. Hence the least Gram eigenvalue is 16. Taking opposite copies of a minimizing eigenvector in two equivalent exponent-difference blocks gives a zero-sum minimizing direction. Small perturbations of the uniform law in that direction prove sharpness.
+
+### One draw and third moments
+
+A single exact joint record identifies the sampled class if and only if the selected set contains at least three indices and both parities. To see this, write $Q_r$ for the input rotations. Matching two records forces the relative right rotation to commute with each $Q_r^{-1}Q_j$ for a fixed selected $r$, and then determines the relative left rotation. Within $G$, a nonidentity diagonal sign has centralizer the four diagonal signs. A rotation with nonzero cyclic exponent has centralizer its three powers, since no nonidentity diagonal sign commutes with a three-cycle. Thus two indices leave at least three choices. Three of one parity give only powers of $P$. In a mixed triple choose the anchor in the repeated parity. Its same-parity partner forces the centralizer into the powers of $P$, while the opposite-parity partner has a nonidentity diagonal factor and excludes both nontrivial powers.
+
+The full uncentered third moment of the concatenated record determines the distribution of the record for every nonempty subset. Indeed for the entrywise cube of $K$ the exact ranks are 12 for one input, 36 for opposite indices three apart, 48 for other pairs and same-parity triples, and 144 otherwise. These follow by the same integer elimination and equal the numbers of distinct records. Thus any mixed triple suffices for arbitrary class laws at order three, while none suffices at order two. One draw identifies its own class only, without identifying its sampling probabilities.
+
+### One signed reading beyond the Hopf quotient
+
+Given an exact identifying record, distinguish the two lifts by one additional real reading $\langle u,Gq_0\rangle$ on the same draw with a fixed unit vector $u$ in four dimensions. This requires access to the signed quaternion. Every Hopf image alone is unchanged by global negation. The sharp worst-case absolute noise threshold for this extra channel is $1/\sqrt{28}$, with strict inequality required. Up to coordinate signs and permutations the optimal directions are
+$$
+(1,1,1,5)/\sqrt{28},\qquad (1,3,3,3)/\sqrt{28},\qquad (2,2,2,4)/\sqrt{28}.
+$$
+
+Indeed the possible outputs at $q_0$ are exactly the 24 Hurwitz units by the full left and right unit action. The margin is the least absolute inner product with these units, since the candidates are antipodes and midpoint noise makes them indistinguishable at equality. For positive margin divide the direction by the margin and sort its absolute coordinates as $a\le b\le c\le d$. The coordinate units give $a\ge1$. The half-coordinate units require every signed sum to have magnitude at least two. Put $p=d-c$ and $q=b-a$. In particular $|p-q|\ge2$ and $|p-a-b|\ge2$.
+
+If $p\ge a+b+2$, then $d\ge5$. Otherwise $p\le a+b-2$. In this case either $q\ge p+2$, giving $b\ge3$, or $p\ge q+2$, forcing $a\ge2$ and $d\ge4$. These three cases give componentwise lower bounds by the three displayed numerators respectively. Each has squared norm 28 and meets all signed sum tests, proving both optimality and completeness.
+
+### Decoding all native letters from prefixes
+
+Suppose each step applies exactly one of the 64 letters and we can query the current prefix at any input index and basis axis, receiving the signed Hopf vector. From the identity start, five such queries per step suffice to recover the entire spelling, including its signed lift. Five are necessary in the worst case for immediate decoding even with adaptive axis choices.
+
+Indeed the eight positive-real trigrams induce the eight rotations of nonzero cyclic exponent, bijectively since no two are antipodal. If the previous left and right exponents are $a,b$ modulo three, the new pair ranges over all rotations with respective exponents unequal to $a,b$. Query axes $i,j$ at each of inputs zero and one. At input two query $j$ if $b=0$ and $i$ otherwise. For each of the nine choices of $a,b$, filtering the 144 rows above and retaining just these five columns of the rotation records gives 64 distinct tuples. Dividing the new pair by the previous pair on the right recovers the letter and hence its prime label.
+
+Among the candidates, 32 have exponent difference $a-b$ because both increments can be equal in two ways, with sixteen sign choices each. At fixed difference the output coordinate of every basis query is fixed, leaving only its sign. Four binary answers cannot distinguish 32 possibilities. Finally, omitting an intermediate prefix can hide a letter followed by its inverse. Conjugating both trigrams gives another legal letter, so any of 64 such two-step loops leaves identical records outside the missing prefix.
+
+### Correcting one erroneous basis image
+
+Allow one arbitrarily replaced vector per step. Nine queries are necessary and sufficient for immediate decoding. Number the axes zero through two in order. At inputs zero and one measure all three axes, at input two measure both axes other than $b$, and at input three measure axis $b-1$ modulo three. In each of the nine filtered tables above, count unequal vector positions for each of the $\binom{64}{2}$ row pairs. The minimum is three, so the Hamming balls of radius one are disjoint. Starting from the identity, induction restores every letter.
+
+Even adaptive strategies need nine. Restrict to the 32 candidates of common exponent difference and allow only sign flips. Pad any shorter strategy to eight queries. For each candidate the clean transcript and the eight transcripts with one flip are distinct by the first differing answer. At each node only two answers are possible for this restricted family. Correct decoding would therefore require $32\cdot9\le2^8$, a contradiction.
