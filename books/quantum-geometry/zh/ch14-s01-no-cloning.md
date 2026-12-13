@@ -159,6 +159,34 @@ $$
 
 在转折点 $(p,q)=(338/363,2/3)$，[@thm-trine-one-dimensional-mean] 的最优方案以秩一的成功 Gram 矩阵达到上界。若把单独标签推至 $p=14/15$，其余标签的最大共同成功率是 $10/21$。
 
+::: {.theorem #thm-trine-equal-pair-frontier-rigidity title="上边界上唯一的 Gram 矩阵对及其秩" lean="D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_rigidity D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_ranks"}
+固定可行性证明中的相位与标签顺序。设 $q$ 是给定 $p$ 时的最大共同成功率，令 $b=\min(q,6-8q)$，$a=\sqrt{p(q+b)/2}$。原模型中的成功 Gram 矩阵记为 $S$，残余 Gram 矩阵记为 $R$。在相位变换后的坐标下，成功 Gram 矩阵 $X$ 与残余 Gram 矩阵的八倍 $M$ 唯一确定，具体如下。
+$$
+X=\begin{pmatrix}p&-a&-a\\-a&q&b\\-a&b&q\end{pmatrix},
+\qquad
+M=\begin{pmatrix}
+8(1-p)&2-a&2-a\\
+2-a&8(1-q)&2+b\\
+2-a&2+b&8(1-q)
+\end{pmatrix}.
+$$
+换回原坐标即可确定 $S$ 与 $R$。两者的秩如下。
+
+| 指定标签的成功率 $p$ | $\operatorname{rank}S$ | $\operatorname{rank}R$ |
+| --- | ---: | ---: |
+| $0$ | 1 | 2 |
+| $0<p<9/16$ | 2 | 2 |
+| $9/16\le p<338/363$ | 2 | 1 |
+| $338/363$ | 1 | 1 |
+| $338/363<p\le14/15$ | 1 | 2 |
+:::
+
+::: {.proof #pf-trine-equal-pair-frontier-rigidity}
+当 $q<6/7$ 时，最大性迫使标量可行性不等式取等号。残余矩阵的压缩半径随 $\operatorname{Re}X_{12}$ 严格递增，因此两个压缩上界之和只有在 $\operatorname{Re}X_{12}=b$ 时才能达到二。当 $q=6/7$ 时，这个实部的上下界都等于 $b=-q$。在 $b$ 处，向量 $e_1-e_2$ 在至少一个 Gram 矩阵上的二次型为零。由半正定性，该向量属于该矩阵的核。非对角元的仿射关系因而给出复数等式 $X_{12}=b$ 及 $X_{01}=X_{02}=u$。成功矩阵的压缩给出 $|u|\le a$。两段曲线上，两条实部界迫使 $\operatorname{Re}u=-a$。平台上 $a=0$。所以处处有 $u=-a$。
+
+在基 $e_0,(e_1+e_2)/\sqrt2,(e_1-e_2)/\sqrt2$ 下，两个反对称特征值分别是 $q-b$ 和 $6-8q-b$。成功矩阵的对称块行列式为零，且恰在 $p>0$ 时非零。残余矩阵的对称块迹为正。当使用八倍残余矩阵 $M$ 时，这个块的行列式在两段曲线上为零，在平台上为 $(128/7)(9/16-p)$。由此得到表中的秩。在第二个接点，两个反对称特征值同时为零。 完整证明由 Lean 内核检查。
+:::
+
 下面的通用近似克隆对任意纯输入都交出输出，保真度衡量副本的准确程度。
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="Bužek–Hillery 通用 1→2 克隆等距与 5/6 最优性边界"}

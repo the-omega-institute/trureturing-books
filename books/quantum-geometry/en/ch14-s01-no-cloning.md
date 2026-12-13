@@ -159,6 +159,34 @@ Averaging over the swap of the equal labels and over complex conjugation preserv
 
 At the bend $(p,q)=(338/363,2/3)$, the [@thm-trine-one-dimensional-mean] optimizer attains the boundary with a rank-one success Gram. At $p=14/15$, the largest common probability is $10/21$.
 
+::: {.theorem #thm-trine-equal-pair-frontier-rigidity title="The unique Gram pair and its ranks along the upper boundary" lean="D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_rigidity D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_ranks"}
+Fix the phase and label order used in the feasibility proof. Let $q$ be greatest at the prescribed $p$, let $b=\min(q,6-8q)$, and put $a=\sqrt{p(q+b)/2}$. Write $S$ for the success Gram and $R$ for the residual Gram in the original model. In the phase-adjusted coordinates the success Gram $X$ and eight times the adjusted residual Gram $M$ take the following unique values.
+$$
+X=\begin{pmatrix}p&-a&-a\\-a&q&b\\-a&b&q\end{pmatrix},
+\qquad
+M=\begin{pmatrix}
+8(1-p)&2-a&2-a\\
+2-a&8(1-q)&2+b\\
+2-a&2+b&8(1-q)
+\end{pmatrix}.
+$$
+Changing back to the original coordinates determines $S$ and $R$. Their ranks are
+
+| Designated success $p$ | $\operatorname{rank}S$ | $\operatorname{rank}R$ |
+| --- | ---: | ---: |
+| $0$ | 1 | 2 |
+| $0<p<9/16$ | 2 | 2 |
+| $9/16\le p<338/363$ | 2 | 1 |
+| $338/363$ | 1 | 1 |
+| $338/363<p\le14/15$ | 1 | 2 |
+:::
+
+::: {.proof #pf-trine-equal-pair-frontier-rigidity}
+At $q<6/7$, maximality forces the scalar feasibility inequality to be an equality. The residual compression radius is strictly increasing in $\operatorname{Re}X_{12}$, so the sum of the two compression bounds can reach two only when $\operatorname{Re}X_{12}=b$. At $q=6/7$, the two bounds on that entry coincide at $b=-q$. At $b$ one of the Grams has zero quadratic form on $e_1-e_2$. Positive semidefiniteness puts this vector in its kernel. The affine relation between the off-diagonal entries then forces $X_{12}=b$ and $X_{01}=X_{02}=u$ as complex equalities. The success compression gives $|u|\le a$. The two real bounds give $\operatorname{Re}u=-a$ on each curved branch, and the plateau has $a=0$. Thus $u=-a$ everywhere.
+
+In the basis $e_0,(e_1+e_2)/\sqrt2,(e_1-e_2)/\sqrt2$, the antisymmetric eigenvalues are $q-b$ and $6-8q-b$. The symmetric success block has determinant zero and is nonzero exactly when $p>0$. The symmetric residual block has positive trace. Its determinant vanishes on the curved branches, and on the plateau it is $(128/7)(9/16-p)$ for $M$. These blocks give the table, including the second junction where both antisymmetric eigenvalues vanish. The full proof is checked by the Lean kernel.
+:::
+
 Universal approximate cloning gives an output for every pure input. Fidelity measures the accuracy of the copies.
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="The Bužek–Hillery Universal 1→2 Cloning Isometry and the 5/6 Optimality Bound"}

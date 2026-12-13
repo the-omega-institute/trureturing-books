@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "62cfc6f11cfc8acdcbe813a3f8b6e3e43cb0bccb",
-  "pinned_at": "2026-12-13T14:09:27Z",
+  "commit": "09e978ce77a9405edac1ef1f98f70a5cba7894ec",
+  "pinned_at": "2026-12-13T14:47:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42329,8 +42329,8 @@
       "module": "D5/S3/Quantum/PureState/TrineEqualPairFrontier",
       "name": "D5.S3.Quantum.PureState.TrineEqualPairFrontier.equal_pair_success_feasible_iff",
       "kind": "theorem",
-      "statement_id": "sha256:52f2bd918bbd71f8a01451cedc64fd6e9dc4ddee433e074370ee7fbe30a23f08",
-      "line": 198,
+      "statement_id": "sha256:7826a9e709c2970786ff8bb3ec9ea11d62f5f27b0c3d01af792ae5ba0ef65684",
+      "line": 227,
       "signature": "theorem equal_pair_success_feasible_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) (p q : ℝ) : (∃ S : Matrix (Fin 3) (Fin 3) ℂ, S.PosSemidef ∧ (gramResidual (twoCopyGram ω) (threeCopyGram ω) S 1).PosSemidef ∧ S (σ 0) (σ 0) = (p : ℂ) ∧ S (σ 1) (σ 1) = (q : ℂ) ∧ S (σ 2) (σ 2) = (q : ℂ)) ↔ 0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ q ∧ q ≤ 6 / 7 ∧ let b",
       "axioms": [
         "Classical.choice",
@@ -42342,9 +42342,35 @@
       "module": "D5/S3/Quantum/PureState/TrineEqualPairFrontier",
       "name": "D5.S3.Quantum.PureState.TrineEqualPairFrontier.equal_pair_success_maximum_iff",
       "kind": "theorem",
-      "statement_id": "sha256:52f2bd918bbd71f8a01451cedc64fd6e9dc4ddee433e074370ee7fbe30a23f08",
-      "line": 426,
+      "statement_id": "sha256:7826a9e709c2970786ff8bb3ec9ea11d62f5f27b0c3d01af792ae5ba0ef65684",
+      "line": 473,
       "signature": "theorem equal_pair_success_maximum_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) (p : ℝ) : let feasible : Set ℝ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_ranks": {
+      "module": "D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality",
+      "name": "D5.S3.Quantum.PureState.TrineEqualPairFrontier.equal_pair_success_maximum_ranks",
+      "kind": "theorem",
+      "statement_id": "sha256:a79b190323ce7271cfa032cf4f39b4f5fac8f5783244b95f9a361cef5b1b1e8d",
+      "line": 343,
+      "signature": "theorem equal_pair_success_maximum_ranks (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) (p q : ℝ) (hQ : IsGreatest (Feasible ω σ p) q) (S : Gram) (hS : Fits ω σ p q S) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_rigidity": {
+      "module": "D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality",
+      "name": "D5.S3.Quantum.PureState.TrineEqualPairFrontier.equal_pair_success_maximum_rigidity",
+      "kind": "theorem",
+      "statement_id": "sha256:a79b190323ce7271cfa032cf4f39b4f5fac8f5783244b95f9a361cef5b1b1e8d",
+      "line": 235,
+      "signature": "theorem equal_pair_success_maximum_rigidity (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) (p q : ℝ) (hQ : IsGreatest (Feasible ω σ p) q) : let d",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
