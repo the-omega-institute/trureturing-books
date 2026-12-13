@@ -456,3 +456,23 @@ At the sample chosen for $I_g$, the pointwise directional gain minus $t^5$ bound
 :::
 
 This is a relative expansion for two depth-optimized infima. An absolute expansion of either infimum to fourth order remains open.
+
+## The Two Infima Have the Same Cubic Correction
+
+::: {.theorem #thm-app-m-nyman-cubic-depth-infima title="Common cubic correction at the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/CubicDepthInfima.cubic_depth_infima"}
+Keep the cap $\rho$, weights $(1,0,t^5)$, and the two infima from [@thm-app-m-nyman-global-directional-gain]. Write $f(m)$ for the anti-diagonal anchor curvature at repeated depth $m$. Let $a(m)$ be the coefficient of the squared half-gap there, $d(m)$ the radial coefficient in $f(m)-f(1)=(m-1)^2d(m)$, and $b(m)$ the leading inverse-cube coefficient of the outer Hessian. These are the Lean functions anchorScaleCoefficient, radialCoefficient and leadingGap with cap $\rho$ and, for the radial coefficient, reference threshold $\rho$. Let $z>0$ minimize $F_0(y)=(a(1)+d(1))y^2+b(1)/y^3$ over $y>0$ and set $P=F_0(z)$. For each $J\in\{I_g,I\}$,
+$$
+\lim_{t\downarrow0}\frac{J(t)-f(1)-t^2P}{t^3}
+=-z^3\bigl(a'(1)+d'(1)\bigr)-\frac{b'(1)}{z^2}.
+$$
+:::
+
+::: proof
+On a localized depth path, set $r=g/t$ and $q=(1-m)/t$, so $r,q\to z$. The anchor Hessian is the sum of $f(m)$ and $g^2$ times a smooth function of $(m,g^2)$ that equals $a(m)$ at zero gap. Subtract the quadratic terms and divide by $t^3$. The radial and gap contributions tend to $-z^3d'(1)$ and $-z^3a'(1)$, respectively.
+
+Write the outer cost as $R/(2g)$ and multiply its anti-diagonal Hessian by $g^3$. The term $R/2$ contributes a first-order half-gap change of $g\,DR(1,1)[(-1,1)]/2$. The gradient term contributes its negative, and the second-derivative term carries a factor $g^2$. Only the mean derivative of $R(m,m)/2=b(m)$ contributes at first order. After reinstating the weight $t^5$ and subtracting $t^2 b(1)/r^3$, the outer term divided by $t^3$ tends to $-b'(1)/z^2$.
+
+For a feasible $t^5$-approximate minimizer of $I_g$, localization gives $r,q\to z$ and feasibility gives $q\ge r>0$. Since $d(1)>0$, the leading expression $a(1)r^2+d(1)q^2+b(1)/r^3$ is at least $P$. It equals $P$ on the recovery path $(1-2tz,1)$. The two paths bound the normalized restricted infimum with the same limiting value. The relative fourth-order theorem gives $(I_g-I)/t^3\to0$, so $I$ has the same cubic coefficient.
+:::
+
+The individual fourth-order coefficients remain open.
