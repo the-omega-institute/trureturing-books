@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6038e7889589a1a67f2a0fe6377b8e28c4112ad6",
-  "pinned_at": "2026-12-13T11:05:22Z",
+  "commit": "f8774445b384104e7fa27ee01fe3c0cb19fdf277",
+  "pinned_at": "2026-12-13T12:00:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1573,6 +1573,19 @@
       "statement_id": "sha256:076c08be185bd5543cf0c831baf42658346119e5f26b54373bebd840e4c410dc",
       "line": 419,
       "signature": "theorem cauchy_corner_far_tail_correction (a m N : ℝ) (ha : 0 < a) (hm : 0 < m) (hN : 0 < N) (hτ : Real.sqrt (a ^ 2 + m ^ 2) / N ≤ 1 / 2) : ∃ (hK : MemLp (tailKernel a m (Ioi N)) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel a m (Ioi N)) hK)), |traceNorm (integralKernelOp vol (tailKernel a m (Ioi N)) hK) hT / Real.sqrt (m / N) - (1 - m / (6 * N))| ≤ (4 / 3) * (a ^ 2 + m ^ 2) / N ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerTailMoment.cauchy_corner_tail_first_squared_moment": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTailMoment",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTailMoment.cauchy_corner_tail_first_squared_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:19d55913b4d5600410c59d7053bd0f9a98053f7bcbb28350fd3f44dd409776ae",
+      "line": 126,
+      "signature": "theorem cauchy_corner_tail_first_squared_moment (m N : ℝ) (hm : 0 ≤ m) (hN : 0 < N) : ∃ hK : ∀ a, MemLp (tailKernel a m (Ioi N)) 2 volPair, let D",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
