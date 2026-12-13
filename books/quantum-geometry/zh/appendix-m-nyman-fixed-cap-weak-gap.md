@@ -388,4 +388,24 @@ $$
 在扰动后的半隙处使用反对角方向上界，并与实际下确界的下界比较。两项相对有限尺度误差均为 $t$ 阶。代入 $t=\varepsilon^3$ 后，这两项误差均可纳入二次上界。两个深度等式由样本的明确表达式直接得到。Lean 核验该样本的可行性和所述不等式。
 :::
 
-对任意 $\alpha>1/2$，任一深度误差除以 $\Delta^\alpha$ 后，均不小于 $C^{-\alpha}\varepsilon^{1-2\alpha}$，并在 $\varepsilon\downarrow0$ 时无界。这证明 [@thm-app-m-nyman-finite-scale-localization] 中深度指数的最优性。该样本的反对角方向分量和为零。方向指数的最优性仍是开放问题。
+对任意 $\alpha>1/2$，任一深度误差除以 $\Delta^\alpha$ 后，均不小于 $C^{-\alpha}\varepsilon^{1-2\alpha}$，并在 $\varepsilon\downarrow0$ 时无界。这证明 [@thm-app-m-nyman-finite-scale-localization] 中深度指数的最优性。该样本的反对角方向分量和为零。
+
+## 平方方向误差指数的最优性
+
+固定深度在未扰动的标量最优试样处，只改变单位方向。
+
+::: {.theorem #thm-app-m-nyman-finite-scale-direction-exponent title="达到平方方向误差尺度的可行样本族" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleDirectionSharpness.finite_scale_direction_exponent_witness"}
+固定 $c=\rho$ 和 $s=0$。取上节的标量最优点 $z>0$，且 $P(0)=F_0(z)>0$。对所有充分小的 $\varepsilon>0$，令 $t=\varepsilon^3$，取深度 $(u,v)=(1-2tz,1)$。存在与 $\varepsilon$ 无关的常数 $C\ge0$，使得对每个这样的 $\varepsilon$，都可选取欧氏单位方向 $d$，使样本满足 $0<u<v\le1$ 和下式。这里 $H$ 是归一化成本在该样本处的方向 Hessian，$Q$ 是其在同一上限与权重下取遍所有 $0<u<v\le1$ 的深度对和欧氏单位方向的下确界。
+$$
+0<\Delta=t+\frac{H-Q(\rho,t,0)}{t^2P(0)}\le C\varepsilon^2,\qquad
+\frac{(d_1+d_2)^2}{t^2P(0)}=\frac{2\varepsilon^2}{P(0)} .
+$$
+:::
+
+::: proof
+在同一深度点，写 $d_-=(1,-1)/\sqrt2$、$d_+=(1,1)/\sqrt2$，令 $a=t\varepsilon$。取 $\sqrt{1-a^2}d_-\pm a d_+$ 中 Hessian 较小的方向。两者都是单位方向，分量和的平方均为 $2a^2$。两者的 Hessian 取平均时，交叉项相消，得到 $(1-a^2)H(d_-)+a^2H(d_+)$。
+
+反对角方向相对下确界的归一化超额为 $O(t)$。纯均值方向的锚项在深度趋于 $(1,1)$ 时有统一上界，间隙 Hessian 的逆立方首项在该方向消失。余项为 $O((tz)^{-2})$，乘外侧权重 $t^5$ 后为 $O(t^3)$。纯锚项给 $Q$ 提供了统一下界，因此 $H(d_+)-Q$ 有统一上界。乘上 $a^2$ 再除以 $t^2P(0)$，该项为 $O(\varepsilon^2)$。完整证明由 Lean 内核检查。
+:::
+
+对任意 $\alpha>1$，归一化平方方向误差与 $\Delta^\alpha$ 的比值至少为 $2\varepsilon^{2-2\alpha}/(P(0)C^\alpha)$，随 $\varepsilon\downarrow0$ 而无界。这一样本族固定上限 $c=\rho$ 与权重拆分 $s=0$，外侧权重 $t^5$ 随尺度而变，足以证明 [@thm-app-m-nyman-finite-scale-localization] 的统一平方方向指数 $1$ 最优。

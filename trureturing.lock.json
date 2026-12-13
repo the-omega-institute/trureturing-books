@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "87bb0ff89f2e3317f599bf051e10613b089eaef1",
-  "pinned_at": "2026-12-13T03:19:52Z",
+  "commit": "a7d1f640e7382d15c27c96d044166e864043ffbe",
+  "pinned_at": "2026-12-13T04:47:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2683,6 +2683,19 @@
       "statement_id": "sha256:f085e3ca4874e874a1bcfdf229db769e2cfa4dc3297d3743b555ad6f14c4aefd",
       "line": 184,
       "signature": "theorem finite_scale_depth_exponent_witness : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleDirectionSharpness.finite_scale_direction_exponent_witness": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleDirectionSharpness",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleDirectionSharpness.finite_scale_direction_exponent_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:62420ae5503b899ca49ff9d0c721c1e49dabfc42d1b57331a0be7355d7768fd2",
+      "line": 164,
+      "signature": "theorem finite_scale_direction_exponent_witness : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
