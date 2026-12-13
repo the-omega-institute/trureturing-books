@@ -126,6 +126,62 @@ $$
 
 When $k=\mathbb Q$, the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the base-field condition. The remaining input concerns the zeros of this quadratic Hecke function over the degree-fifteen field $F$. The extension $F/\mathbb Q$ is nonnormal with normal closure $M$, so cyclicity of $E/F$ does not turn $H$ into a Dirichlet function over the rationals. The reduction isolates a single detector; it does not prove its GRH. For a general base field the $\zeta_k$ condition remains a separate input. The argument also proves neither Artin holomorphy nor zero simplicity nor an independent complete human-readable RH proof.
 
+## The ramification cost of the quadratic detector {#sec-ou-appb-a5-ramification}
+
+The quintic subfield discriminant bounds the arithmetic size of the quadratic Hecke input over the degree-fifteen field, without assuming its zero locations. Continue with that quadratic construction, put $E_5=M^{A_4}$ and $F_{20}=M^{C_3}$, and write $D_X$ for the positive absolute discriminant of a number field $X$. This is a manual derivation (`ARGUED`), using the conductor and discriminant formulas in [J.-P. Serre (1979), Local Fields, VI Sections 2–3](https://doi.org/10.1007/978-1-4757-5673-9). The finite arithmetic conductor $q_H=D_FN_{F/\mathbb Q}\mathfrak f_F(\psi)$ includes the Hecke base field's discriminant. The bounds are
+
+$$
+\begin{aligned}
+q_H&=\frac{D_E}{D_F}=\frac{D_{F_{20}}}{D_{E_5}},\\
+D_{E_5}^3&\le q_H\le\frac{D_{E_5}^5}{D_k^{10}},\\
+D_{E_5}^4&\le D_{F_{20}}\le\frac{D_{E_5}^6}{D_k^{10}}.
+\end{aligned}
+$$
+
+Here $E/F$ remains the preceding quadratic extension, with $[E:k]=30$ and $[F:k]=15$. To prove the bounds, let $\pi=\operatorname{Ind}_{A_4}^{A_5}1$ be the five-point permutation representation and $\eta=\operatorname{Ind}_V^{A_5}\psi$ the quadratic detector representation. Their character values are
+
+| Element order | $1$ | $2$ | $3$ | $5$ |
+| --- | ---: | ---: | ---: | ---: |
+| $\pi$ | 5 | 1 | 2 | 0 |
+| $\eta$ | 15 | -1 | 0 | 0 |
+
+The two conjugacy classes of five-cycles give the same column. For $\pi$, count fixed points. For $B=\ker\psi$, the identity $\operatorname{Ind}_B1=\operatorname{Ind}_V1+\eta$ computes the second row by subtracting the thirty-point and fifteen-point coset permutation characters, whose rows are $(30,2,0,0)$ and $(15,3,0,0)$.
+
+For any subgroup $J\le A_5$, let $n_j(J)$ count its elements of order $j$, and put $a_J=15-\dim\eta^J$ and $b_J=5-\dim\pi^J$. Character averaging gives the exact identities
+
+$$
+a_J-3b_J=\frac{4n_2(J)+6n_3(J)}{|J|},\qquad
+5b_J-a_J=\frac{4n_2(J)+10n_5(J)}{|J|}.
+$$
+
+Both right sides are nonnegative. The first vanishes precisely for $J=1$ or $J\simeq C_5$, and the second precisely for $J=1$ or $J\simeq C_3$: after excluding the other element orders, Cauchy's theorem and $|J|\mid60$ give the classification.
+
+At a ramified finite prime $v$ of $k$, take the actual lower ramification groups $G_i$ in a completion of $M$, with inertia group $G_0$. The conductor exponent of a representation $W$ is
+
+$$
+a_v(W)=\sum_{i\ge0}\frac{|G_i|}{|G_0|}\operatorname{codim}W^{G_i}.
+$$
+
+Only finitely many terms are nonzero. Apply both identities to every $G_i$ and sum with these positive weights to obtain $3a_v(\pi)\le a_v(\eta)\le5a_v(\pi)$. This retains every higher ramification group, including wild ramification. At an unramified prime both conductor exponents are zero. Since the $i=0$ weight is one and $G_i\le G_0$, equality on the left holds precisely for inertia $C_5$, and equality on the right precisely for inertia $C_3$, regardless of ramification depth.
+
+The conductor-discriminant formula identifies $\mathfrak f_k(\pi)$ with the relative discriminant ideal $\mathfrak d_{E_5/k}$. The exponent bounds at every prime give the stronger integral-ideal divisibilities
+
+$$
+\mathfrak d_{E_5/k}^{\,3}\mid\mathfrak f_k(\eta)
+\mid\mathfrak d_{E_5/k}^{\,5}.
+$$
+
+The permutation representation decompositions $\operatorname{Ind}_{C_3}1=\eta+\pi$ and $\operatorname{Ind}_B1=\eta+\operatorname{Ind}_V1$ follow from the character table. Apply the same conductor formula and additivity, then use $D_X=D_k^{[X:k]}N_{k/\mathbb Q}\mathfrak d_{X/k}$, to obtain
+
+$$
+q_H=D_k^{15}N_{k/\mathbb Q}\mathfrak f_k(\eta),\qquad
+D_{E_5}=D_k^5N_{k/\mathbb Q}\mathfrak d_{E_5/k}.
+$$
+
+The equality $q_H=D_E/D_F$ also follows directly from the quadratic conductor-discriminant formula. The two integral ideal quotients have norms $q_H/D_{E_5}^3$ and $D_{E_5}^5/(D_k^{10}q_H)$, both positive integers. Thus, beyond the displayed inequalities, $D_{E_5}^3\mid q_H$ and $D_k^{10}q_H\mid D_{E_5}^5$. Equality in the global lower bound holds precisely when every ramified finite prime has inertia $C_5$; equality in the upper bound holds precisely when each has inertia $C_3$. With no finite ramification both conditions hold and the endpoints coincide.
+
+The constants $3$ and $5$ are locally optimal: tame inertia $C_5$ gives $(a_v(\eta),a_v(\pi))=(12,4)$, and tame inertia $C_3$ gives $(10,2)$. Actual examples are the cyclic tame extensions $\mathbb Q_{11}(\sqrt[5]{11})/\mathbb Q_{11}$ and $\mathbb Q_7(\sqrt[3]{7})/\mathbb Q_7$: Hensel lifting supplies the required roots of unity, and Eisenstein's criterion gives the degrees. No global $A_5$ field attaining either endpoint is asserted. These conductor and discriminant comparisons are independent of GRH and establish no runtime, Artin holomorphy or new zero-location result.
+
 ## Two Quintic Hecke Inputs over a Degree-Twelve Intermediate Field {#sec-ou-appb-a5-quintic-cutout}
 
 A cyclic cutout can also lie inside a nonsolvable extension. The [degree-twenty A5 comparison](appendix-i-a5-positive-factors.md) uses one subfield zeta input; choosing an order-five subgroup lowers the intermediate field's relative degree to twelve, but requires control of two Hecke functions. This remains a manual derivation (`ARGUED`) using the classical induction and holomorphy above, not a new GRH proof.
