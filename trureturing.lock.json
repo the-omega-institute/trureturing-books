@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d507b27c2951b0374f538a9cf6472dd51cebf745",
-  "pinned_at": "2026-12-13T00:51:41Z",
+  "commit": "7d4621f5fca21f19cd7258f37ad3c8fdec997e90",
+  "pinned_at": "2026-12-13T01:29:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1430,6 +1430,19 @@
       "statement_id": "sha256:26439459a10867479aa3d0edbcd4ab35709b739a9be5cc043d346cf0e0fe8efc",
       "line": 432,
       "signature": "theorem cauchy_corner_finite_part : finitePart 0 = 0 ∧ (∀ r R : ℝ, 0 ≤ r → r ≤ R → (∫ x in r..R, incrementDensity x) ≤ finitePart R - finitePart r ∧ (r < R → finitePart r < finitePart R)) ∧ ∃ d ∈ Icc (0 : ℝ) (Real.sqrt 2), Tendsto finitePart atTop (𝓝 d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual",
+      "kind": "theorem",
+      "statement_id": "sha256:37c3d53b8cf54b390d7105205f63c466d7aebf5286aca10e67fd39ef112ae653",
+      "line": 152,
+      "signature": "theorem cauchy_corner_finite_part_residual : ∃ d ∈ Icc (Real.log 2 / 2) (Real.sqrt 2), Tendsto finitePart atTop (𝓝 d) ∧ (∀ r : ℝ, 0 ≤ r → 0 < residualLowerBound r ∧ residualLowerBound r ≤ d - finitePart r) ∧ Tendsto (fun r : ℝ => r * residualLowerBound r) atTop (𝓝 (1 / 4))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -34087,8 +34100,8 @@
       "module": "D5/S3/Quantum/Analysis/TraceClass/Dilation",
       "name": "D5.S3.Quantum.Analysis.TraceClass.Dilation.traceClass_dilation",
       "kind": "theorem",
-      "statement_id": "sha256:57a83be7c266964d056c2fda45ee194e802ee2d042a58bac726f8b899df99e4e",
-      "line": 63,
+      "statement_id": "sha256:bd34f62af86adf150be20fcfefa089f0974e835420d3c9f6e42da5197ff42d54",
+      "line": 80,
       "signature": "theorem traceClass_dilation {Y : H →L[ℂ] H} (hY : IsTraceClass Y) : ∃ hD : IsTraceClass (dilation Y), traceNorm (dilation Y) hD = 2 * traceNorm Y hY",
       "axioms": [
         "Classical.choice",
