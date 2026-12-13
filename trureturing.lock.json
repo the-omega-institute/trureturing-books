@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "063796ad854efb6c4a7d9f21b9504ee5346e5773",
-  "pinned_at": "2026-12-13T03:24:38Z",
+  "commit": "87bb0ff89f2e3317f599bf051e10613b089eaef1",
+  "pinned_at": "2026-12-13T03:19:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2676,6 +2676,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleDepthSharpness.finite_scale_depth_exponent_witness": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleDepthSharpness",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleDepthSharpness.finite_scale_depth_exponent_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:f085e3ca4874e874a1bcfdf229db769e2cfa4dc3297d3743b555ad6f14c4aefd",
+      "line": 184,
+      "signature": "theorem finite_scale_depth_exponent_witness : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleGapComparison.finite_scale_gap_comparison": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleGapComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleGapComparison.finite_scale_gap_comparison",
@@ -2727,14 +2740,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeightedComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleWeightedComparison.finite_scale_weighted_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:05c4561fa9dc3004349f531d9ad2aa756a8d0528befed6e139b3b3da21b51b3d",
+      "statement_id": "sha256:1d5eeb8a4b082b268b919899b4b4f39ed2a7db24438364e58f64ff001341caf5",
       "line": 338,
-      "signature": "theorem finite_scale_weighted_comparison : let readH (p : ℝ × ℝ × ℝ × ℝ × ℝ × (ℝ × ℝ))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem finite_scale_weighted_comparison : let readH (p : ℝ × ℝ × ℝ × ℝ × ℝ × (ℝ × ℝ))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial.fixed_cap_anchor_global_infimum": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",

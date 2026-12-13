@@ -125,3 +125,61 @@ $$
 $$
 
 当 $k=\mathbb Q$ 时，[经典 RH 的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供基域条件；剩余输入是次数十五数域 $F$ 上这个二次 Hecke 函数的零点位置。$F/\mathbb Q$ 非正规，正规闭包为 $M$，所以 $E/F$ 循环并不把 $H$ 变成有理数域上的 Dirichlet 函数。该归约只把检测对象缩到一个函数，未证明它的 GRH。一般基域的 $\zeta_k$ 条件仍须另给；此论证也不证明 Artin 全纯性、零点单重性或独立完整的人类可读 RH 证明。
+
+## 十二次中间域上的两个五阶 Hecke 输入 {#sec-ou-appb-a5-quintic-cutout}
+
+循环切出也可以位于非可解扩张内部。[次数二十的 A5 比较](appendix-i-a5-positive-factors.md)以一个子域 ζ 为输入；改取五阶子群，可把中间域的相对次数降到十二，但须控制两个 Hecke 函数。以下仍为使用上述经典诱导与全纯性的手工推导（`ARGUED`），不是新的 GRH 证明。
+
+令 $M/k$ 为数域的有限 Galois 扩张，群为 $G=A_5$。取 $C_5=\langle c\rangle$，其中 $c=(0\,1\,2\,3\,4)$，令 $F=M^{C_5}$，并把忠实角色 $\psi$ 视为 $F$ 上对应的本原有限阶 Hecke 角色。于是
+
+$$
+[F:k]=12,\qquad [M:F]=5,\qquad
+Z=\zeta_F,\quad U=L_F(\cdot,\psi),\quad V=L_F(\cdot,\psi^2).
+$$
+
+偶置换 $w=(1\,4)(2\,3)$ 满足 $wcw^{-1}=c^{-1}$，在 $F$ 上诱导保持绝对理想范数的自同构。类域互反律的等变性及完整 Euler 乘积的重排给出同一自变量处的相等：
+
+$$
+L_F(s,\psi)=L_F(s,\psi^4),\qquad
+L_F(s,\psi^2)=L_F(s,\psi^3),\qquad
+\zeta_M=ZU^2V^2.
+$$
+
+先在绝对收敛半平面证明，再作延拓。正规化子的角色轨道为 $\{0\},\{1,4\},\{2,3\}$，不把 $U$ 与 $V$ 识别；仅用复共轭还会共轭自变量。前面的局部行列式证明保留全部分歧素数：若 $t=(N\mathfrak p)^{-s}$，局部分母为 $(1-t^f)^{5/(ef)}$；完全分歧时为 $1-t$。
+
+**子域 ζ 无需另加零点假设。** 将基域因子单列，置 $R=\zeta_M/\zeta_k$、$K=UV$。商表示延拓的亚纯芽，包含可去奇点处的延拓值。取 $A\simeq A_4$、$D_5\le G$，令 $\omega$ 为 $A/V_4$ 的非平凡三次角色，$\epsilon$ 为阶十的 $D_5$ 的符号角色，并记 $P=\zeta_{M^A}$、$T=L_{M^A}(\cdot,\omega)$、$D=L_{M^{D_5}}(\cdot,\epsilon)$。按不可约角色的维数排序，诱导重数为：
+
+| 函数或表示 | $1$ | $\chi_3$ | $\chi_3'$ | $\chi_4$ | $\chi_5$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $P$ | 1 | 0 | 0 | 1 | 0 |
+| $T$ | 0 | 0 | 0 | 0 | 1 |
+| $D$ | 0 | 1 | 1 | 0 | 0 |
+| $U$ | 0 | 1 | 0 | 1 | 1 |
+| $V$ | 0 | 0 | 1 | 1 | 1 |
+| 正则表示 | 1 | 3 | 3 | 4 | 5 |
+
+前两行已在次数二十的比较中按角色平均算出。对五阶子群，$\chi_3,\chi_3',\chi_4,\chi_5$ 的限制分别为 $1+\psi+\psi^4$、$1+\psi^2+\psi^3$、$\psi+\psi^2+\psi^3+\psi^4$、$1+\psi+\psi^2+\psi^3+\psi^4$，故互反律给出两条五阶角色的行。$D_5$ 有五个对合及四个非平凡五阶元素；对符号角色作平均，得到 $D$ 的行。逐行相加可核对完整恒等式
+
+$$
+R=K^2DT,\qquad \zeta_k^2K^3=RP^2T.
+$$
+
+相同角色给出同构复表示；上述惯性不变空间行列式论证在分歧处同样适用。因此这些是完整 L 函数恒等式。非平凡有限阶 Hecke 因子为整函数，$P,\zeta_k$ 在开临界带内全纯，第一式还给出 $R$ 的全纯性。Euler 乘积保证它们不恒为零。对带内任一点 $\rho$，令 $a,u,v,r$ 分别为 $\zeta_k,U,V,R$ 的非负零点阶数，置 $n=u+v$。于是
+
+$$
+\begin{aligned}
+r&=2n+\operatorname{ord}_\rho D+\operatorname{ord}_\rho T,\\
+2a+3n&=r+2\operatorname{ord}_\rho P+\operatorname{ord}_\rho T,\\
+2n&\le r\le3n+2a.
+\end{aligned}
+$$
+
+在每个离线点，三个输入非零给出 $a=n=0$，继而 $r=0$。反向由全纯正乘积 $\zeta_M=\zeta_kR$ 及下界，得到基域和两个 Hecke 因子均非零。因此
+
+$$
+\operatorname{ZL}(\zeta_M)
+\Longleftrightarrow
+\operatorname{ZL}(\zeta_k)\land\operatorname{ZL}(U)\land\operatorname{ZL}(V).
+$$
+
+这没有假定不可约 Artin 因子的全纯性。$K$ 是两个 Hecke 函数的乘积，不是单个线性角色的 Hecke 函数；这里也没有导子或运行时间的比较。当 $k=\mathbb Q$ 时，冻结的 [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供基域输入。$F$ 的正规闭包为 $M$，因为单群 $A_5$ 中 $C_5$ 的核交平凡；所以“在十二次域上循环”不把这两个新输入变成有理 Dirichlet 家族。$U,V$ 的零点控制仍为 `OPEN`；一般 Dedekind、Hecke、Artin GRH、临界线上的 Artin 极点、零点单重性与独立完整的人类 RH 证明仍各有其边界。

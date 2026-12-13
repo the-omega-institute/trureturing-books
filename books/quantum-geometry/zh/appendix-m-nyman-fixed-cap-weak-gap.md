@@ -361,4 +361,31 @@ $$
 令 $m_g=\min(\rho/c,1-g)$、$x=|m-m_g|/(t y_*)$ 和 $k=(-W)_+/y_*$。径向损失在 $t^2y_*^2$ 尺度下控制 $x^2+2kx$。最优点方程将 $P(W)/y_*^2$ 控制在 $1+k$ 的常数倍以内，得到 $x^2+2kx\le C_1\Delta(1+k)$。当 $k\le1$ 时用二次项。当 $k\ge1$ 时，线性项给出 $x\le C_1\Delta$，因而在小 $\Delta$ 下也有 $O(\sqrt{\Delta})$ 界。最后，最大值函数的 Lipschitz 性质给出 $|m_g-m_*|\le |g-t y_*|$。完整证明由 Lean 内核检查。
 :::
 
-该估计适用于任意接近下确界的实际样本，包含上限约束切换点和两种纯权重。实际 Hessian 的两个有限尺度指数是否最优仍是开放问题。
+该估计适用于任意接近下确界的实际样本，包含上限约束切换点和两种纯权重。
+
+## 深度误差指数的最优性
+
+::: {.theorem #thm-app-m-nyman-finite-scale-depth-exponent title="达到平方根尺度深度误差的可行样本族" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleDepthSharpness.finite_scale_depth_exponent_witness"}
+固定 $c=\rho$ 和 $s=0$。令 $z=y(0)>0$ 为 $F_0(y)=(A+D)y^2+b/y^3$ 的最优点，并设 $P(0)=F_0(z)$。对所有充分小的 $\varepsilon>0$，取
+$$
+t=\varepsilon^3,\qquad g=t z(1+\varepsilon),\qquad
+m=1-g,\qquad d=(1,-1)/\sqrt2 .
+$$
+深度 $u=m-g$ 和 $v=m+g$ 给出可行样本。记该样本的实际 Hessian 为 $H$，下确界为 $Q(\rho,t,0)$，则存在常数 $C\ge0$，使得
+$$
+0<\Delta=t+\frac{H-Q(\rho,t,0)}{t^2P(0)}\le C\varepsilon^2,qquad
+\left|\frac{g}{t z}-1\right|=\frac{|m-(1-t z)|}{t z}=\varepsilon .
+$$
+:::
+
+::: proof
+标量最优点满足 $2(A+D)z^5=3b$。代入 $r=1+\varepsilon$，得到
+$$
+\frac{F_0(rz)-P(0)}{P(0)}
+=(r-1)^2\frac{3r^3+6r^2+4r+2}{5r^3}
+\le 3\varepsilon^2 .
+$$
+在扰动后的半隙处使用反对角方向上界，并与实际下确界的下界比较。两项相对有限尺度误差均为 $t$ 阶。代入 $t=\varepsilon^3$ 后，这两项误差均可纳入二次上界。两个深度等式由样本的明确表达式直接得到。Lean 核验该样本的可行性和所述不等式。
+:::
+
+对任意 $\alpha>1/2$，任一深度误差除以 $\Delta^\alpha$ 后，均不小于 $C^{-\alpha}\varepsilon^{1-2\alpha}$，并在 $\varepsilon\downarrow0$ 时无界。这证明 [@thm-app-m-nyman-finite-scale-localization] 中深度指数的最优性。该样本的反对角方向分量和为零。方向指数的最优性仍是开放问题。
