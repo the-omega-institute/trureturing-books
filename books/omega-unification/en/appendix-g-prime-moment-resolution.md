@@ -563,3 +563,125 @@ $$
 and use zero on unselected occurrences. Conditional on an occurrence and the current offset, averaging $-qZ$ gives $y\sin(\lambda_{nk}x)\sin\lambda_{nk}$. Thus the mean score is $y$ by averaging the $M$ integrated series. The disjoint occurrence labels and $p_{nk}\lambda_{nk}^2\gtrsim b^2$ give second moment at most $C_m/(Mb^2)$. Averaging over the auxiliary label given $q,Z,\Gamma$ preserves the mean and can only decrease the second moment.
 
 Apply the prime weights above to obtain conditional second moment $O_{f,L}(r^{-4}/[b\log(1/b)])$. Finite score tables have the same bound and can make the conditional bias at most $\epsilon/2$ by uniform convergence. Conditional Chebyshev and block medians give the upper call order even when the offset changes with the history. The earlier per-call divergence bound at offset zero is valid for arbitrary nominal positions, since its trigonometric inequalities are pointwise in $s$. Its factor $\mathbb E\sin^2(b\Gamma)=O(b\log(1/b))$ yields the matching lower order. [Full-ordinate divergence and block estimates](#ou-zeta-signed-window-ordinate-bit)
+
+## Comparing labeled transports in an unknown common frame {#ou-zeta-transport-common-frame}
+
+`MODEL / ARGUED` Consider two specified families of transport rotations $(R_i^{(a)})_{i\in I}$ with $a\in\{0,1\}$ and the same finite nonempty label set $I$. In world $a$, a single unknown rotation $F_a\in SO(3)$ multiplies all $R_i^{(a)}$ on the left and stays fixed across calls. A call chooses a label $i$, a unit input direction $v$ and a unit analyzer $n$. Its Hopf coordinate is $y=\langle n,F_aR_i^{(a)}v\rangle$. Write $d_{\rm rot}$ for principal-angle distance and set
+
+$$
+\Delta=\max_{i,j\in I}d_{\rm rot}\bigl((R_i^{(0)})^{-1}R_j^{(0)},(R_i^{(1)})^{-1}R_j^{(1)}\bigr).
+$$
+
+Under the power-weighted spectral readout below, for $\Delta>0$ the optimal deterministic call budget for worst-case error at most $0<\alpha\le1/8$ is
+
+$$
+\Theta\!\left(\frac{\log(1/\alpha)}{\Delta^2 b^2T_*}\right).
+$$
+
+The two labels at a maximizing pair suffice for this order. At $\Delta=0$, the two worlds admit identical observation laws and worst-case error is at least $1/2$.
+
+Put $D_i=R_i^{(0)}(R_i^{(1)})^{-1}$. Multiply the two relative rotations by $R_i^{(0)}$ on the left and $(R_j^{(1)})^{-1}$ on the right. Bi-invariance makes their distance equal to $d_{\rm rot}(D_i,D_j)$, so $\Delta$ is the diameter of the residual rotations. Also $d_{\rm rot}(F_0R_i^{(0)},F_1R_i^{(1)})=d_{\rm rot}(D_i,F_0^{-1}F_1)$. The least possible maximum discrepancy is the radius of the smallest enclosing metric ball,
+
+$$
+\delta_*=\min_{G\in SO(3)}\max_i d_{\rm rot}(D_i,G),\qquad \Delta/2\le\delta_*\le\Delta .
+$$
+
+Compactness gives a minimizing center. The triangle inequality on a diametral pair gives the lower bound, and any $D_i$ serves as a center for the upper bound. For two routes the midpoint of a shortest rotation arc attains the lower bound. At $\Delta=0$, choosing $F_0^{-1}F_1$ equal to the common $D_i$ makes every projection agree.
+
+The upper radius bound is also attained. Three residual rotations about one axis through $0,\pm 2\pi/3$ have diameter $2\pi/3$. Their unit-quaternion lifts define three unoriented lines at spacing $\pi/3$ in the scalar-axis plane. A lift of any center projects to this plane with length at most one. For a nonzero projection, symmetry puts its direction at $\phi\in[0,\pi/6]$, so its absolute inner product with the representative at $-\pi/3$ is at most $\cos(\phi+\pi/3)\le1/2$. A zero projection also satisfies this bound. The principal-angle formula gives a maximum distance of at least $2\pi/3$, attained at the identity.
+
+For the upper call bound, choose a maximizing pair. On each route, use two orthogonal unit inputs $v_1,v_2$ and estimate the six coordinates of their output columns to precision $\varepsilon=\Delta/64$. Fit those columns by least squares over rotations, which attains a minimum by compactness. Comparison with the true columns gives combined Euclidean error at most $2\sqrt6\,\varepsilon$. For rotations a distance $t$ apart and relative axis $u$, the squared sum of the two column differences is
+
+$$
+4\sin^2(t/2)\left(2-\sum_{\ell=1}^2\langle u,v_\ell\rangle^2\right)\ge4\sin^2(t/2).
+$$
+
+It follows that each fitted rotation has angle error at most $\pi\sqrt6\,\varepsilon$. The relative rotation cancels the common left factor and has error less than $\Delta/2$. Choose the nearer candidate. The twelve scalar estimates each use failure probability $\alpha/12$.
+
+For the lower bound, fix $F_0^{-1}F_1$ at a minimizing center for the entire experiment. Each allowed query has projection difference at most $2\sin(\delta_*/2)\le\Delta$. With the uniform offsets below, the full-ordinate divergence per call is at most $C\Delta^2b^2T_*$. The conditional relative entropy chain rule applies to adaptive transcripts. Data processing on the terminal decision gives total divergence at least $(1-2\alpha)\log((1-\alpha)/\alpha)$, which gives the matching call bound.
+
+### Scalar calibration on the power-weighted spectrum {#ou-zeta-transport-power-weighted-calibration}
+
+`MODEL / ARGUED` Use the positive zero ordinates from the frozen classical RH, with each analytic occurrence counted separately. Fix $\sigma>1$ and give each occurrence weight proportional to $(1+\gamma^2)^{-\sigma/2}$, optionally conditioning on $0<\gamma\le H$. After choosing the nominal setting $|s|\le M$, the hidden offset $\beta\in[-b,b]$ may depend on the history, setting and query. Then draw a fresh ordinate and fair shift sign $q$ independently. The measurement sign $Z$ has conditional mean
+
+$$
+\cos((s+\beta)\gamma)\cos(b\gamma)-qy\sin((s+\beta)\gamma)\sin(b\gamma).
+$$
+
+For fixed $\sigma$ and $M>0$ and sufficiently small $b$, a fixed $y\in[-1,1]$ can be estimated to any $0<\varepsilon\le1/8$ from the measurement sign and one encoded ordinate bit at cost $O(\log(1/\alpha)/(\varepsilon^2b^2T_*))$, with full-spectrum factor
+
+$$
+T_*=\begin{cases}
+b^{-(3-\sigma)}\log(1/b),&1<\sigma<3,\\
+(\log(1/b))^2,&\sigma=3,\\
+1,&\sigma>3 .
+\end{cases}
+$$
+
+At finite height set $U=\min(H,1/(2b))$ and use $T_*=(\log U)^2$ when $\sigma=3$. For any fixed $0<\theta<1$, a sufficient cutoff is $H\ge C s^{-1}(\log(2/\varepsilon))^{1/\theta}$. The construction takes $s=8b$ for $1<\sigma<3$, $s=U^{-1/2}$ for $\sigma=3$, with $U=1/(2b)$ on the full spectrum, and a sufficiently small fixed positive $s$ for $\sigma>3$. Constants may depend on $\sigma,\theta,M$. Choose them so that $s\le M$ and $b/s\le1/8$. [Frozen classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+The zero count gives order $V\log V$ occurrences in each sufficiently high dyadic band $[V,2V]$. Multiplying by the occurrence weights and summing yields
+
+$$
+T=\mathbb E[\gamma^2\mathbf 1_{\{s\gamma\le1/2\}}]\asymp T_*,
+\qquad \mathbb E\min((b\gamma)^2,1)\lesssim b^2T_*.
+$$
+
+For the first comparison, sum band contributions $V^{3-\sigma}\log V$ up to $1/(2s)$. The sufficient height includes this range. At $\sigma=3$, $\log(1/s)=\tfrac12\log U$. At $\sigma>3$ the second moment converges and the fixed selected interval contains positive mass. For the second comparison, use the same sum below $1/b$ and sum band masses $O(V^{1-\sigma}\log V)$ above it. The finite-height normalizer stays between the weight of one fixed low zero and the full normalizer. The uniform-offset bound with a full ordinate is pointwise in $\gamma$. It bounds the Bernoulli divergence by $C|y-y'|^2\min((b\gamma)^2,1)$, so summing with the new weights gives the claimed information bound. [Pointwise uniform-offset argument](appendix-g-native-hopf-nine-reads.md#ou-nine-hopf-single-bit-drifting)
+
+For the construction write $a=b/s$, $z=s\gamma$, $t=(s+\beta)/s$ and $B_0=\mathbf 1_{\{0<z\le1/2\}}$. The odd score $X=q(1-Z)B_0$ has conditional mean $yD(t)$, where
+
+$$
+D(t)=\mathbb E[B_0\sin(az)\sin(tz)]\asymp bsT
+$$
+
+is positive on $[1-a,1+a]$. The fair sign makes the conditional mean of $qB_0$ zero. On acceptance, $1-\mathbb E[Z\mid q,\gamma,\beta]\le C z^2$ by $1-\cos x\le x^2/2$, $|\sin x|\le|x|$ and $|y|\le1$. Thus $\mathbb E[X^2\mid\beta]\le Cs^2T$. The function $D$ is odd in $t$, with derivatives of every order bounded by $CbsT$ on each fixed bounded $t$ interval because $z\le1/2$.
+
+Use period $8$ with frequencies $\xi_n=n\pi/4$. Choose an even cutoff $\chi$ and an odd cutoff $\psi$ supported in $(-4,4)$, equal to one on $[-2,2]$ and $[3/4,5/4]$ respectively, with derivative bounds $C A^j(j!)^{1/\theta}$. To construct them, convolve uniform interval laws of half widths $c j^{-1/\theta}$ to obtain an even kernel of arbitrarily small support, then convolve slightly larger interval indicators with it. Differentiating the first $j$ uniform kernels gives finite signed measures. Their total variations times the next kernel's density bound give $C A^j(j!)^{1/\theta}$. A further convolution gives a continuous derivative. A symmetric interval gives $\chi$. For $\psi$, subtract the reflection of the cutoff for the positive interval.
+
+Put $F=\psi D$. This is even and agrees with $D$ on the offset range. Use the weighted Fourier norm $\|f\|_\kappa=\sum_n e^{\kappa|n|^\theta}|\widehat f_n|$. Its weight is submultiplicative since $|n+m|^\theta\le |n|^\theta+|m|^\theta$. The derivative bounds and Leibniz rule give $\|F\|_\kappa\lesssim bsT$ and $\|\chi(e^{iut}-1)\|_\kappa\lesssim |u|$ for $|u|\le1$. Indeed, integration by parts $\lfloor c|n|^\theta\rfloor$ times for small fixed $c$ gives decay $Ce^{-c'|n|^\theta}$ times $bsT$ and $|u|$ respectively. Choosing $0<\kappa<c'$ gives summability.
+
+Choose a sufficiently small fixed $\delta>0$. In each band $|\nu-\xi_n|\le\delta$ for $1\le n\le N$, choose $K\asymp s^{-1}\log(1/s)$ distinct actual occurrences with scaled frequencies $\nu_{nk}=s\gamma_{nk}$. The choices can satisfy $|\cos(a\nu_{nk})|^{-1}\lesssim n+1$. When $a\xi_n\le\pi/8$, the cosine stays away from zero throughout the band. Otherwise $n\gtrsim1/a$, and the band contains a subinterval of length comparable to $\delta$ at distance at least a fixed multiple of $\delta$ from the cosine zeros. On that interval the cosine has absolute value at least $c_\delta a$. The unscaled subinterval has length of order $\delta/s$ and height of order $(n+1)/s$. The Riemann–von Mangoldt main term there gives $\gtrsim_\delta s^{-1}\log((n+1)/s)$ occurrences with endpoint errors $O(\log((n+1)/s))$. Small enough $s$ makes the main term dominate. At finite height require $(\xi_N+\delta)/s\le H$.
+
+Set $\nu_{0k}=0$ and $\nu_{-n,k}=-\nu_{nk}$. For each $k$, let $E_k c$ be the Fourier coefficients of
+
+$$
+\sum_{|n|\le N}c_n e^{i\xi_nt}\chi(t)\bigl(e^{i(\nu_{nk}-\xi_n)t}-1\bigr).
+$$
+
+Submultiplicativity gives $\|E_k c\|_\kappa\le C\delta\|c\|_\kappa$. With $P_N$ the frequency projection and $C\delta<1/2$, solve $(I+P_N E_k)c^{(k)}=P_N\widehat F$ by a Neumann series. This gives $\|c^{(k)}\|_\kappa\lesssim bsT$. Reflection and conjugation preserve the equation, giving real symmetric coefficients. Since $\chi=1$ on the offset interval,
+
+$$
+D_k(t)=c_0^{(k)}+2\sum_{n=1}^N c_n^{(k)}\cos(\nu_{nk}t)
+$$
+
+agrees there with the periodic function of coefficients $(I+E_k)c^{(k)}$. The latter agrees with $F$ on all low Fourier coefficients. The difference has weighted norm $O(bsT)$, giving $|D_k-D|\lesssim bsT e^{-\kappa N^\theta}$ on the offset interval. A sufficiently large multiple of $(\log(2/\varepsilon))^{1/\theta}$ for $N$ makes this error at most $\varepsilon D/32$ and fits the stated finite cutoff.
+
+Each chosen occurrence has probability $p_{nk}\asymp s^\sigma(n+1)^{-\sigma}$. At a repeated ordinate, choose its occurrence index uniformly after reading the ordinate. Use the deterministic reference term $K^{-1}\sum_k c_0^{(k)}$ and score $Z w_{nk}$ with $w_{nk}=2c_n^{(k)}/(Kp_{nk}\cos(a\nu_{nk}))$ on selected occurrences and zero elsewhere. Averaging over $q$ gives reference mean $K^{-1}\sum_k D_k(t)$. The coefficient decay and cosine bound give $|w_{nk}|\le A_b=CbsT/(Ks^\sigma)$. The probability of a selected occurrence is $O(Ks^\sigma)$.
+
+After the offset, choose the odd or reference branch with equal probability and apply the reciprocal branch probability when decoding. The odd branch retains $B_0$. On the reference branch use a shared fair sign and uniform draw. The bit is true when the occurrence is selected, the sign matches the weight and the draw is at most $|w|/A_b$. Decode a true bit as the shared sign times $2A_b$ and a false bit as zero. The decoded weight has mean $w$ and second moment at most $2A_b^2$ on selected occurrences. The conditional variance of the reference score is at most
+
+$$
+C A_b^2 K s^\sigma\ \lesssim\ s^2T\,\frac{b^2T}{s^{\sigma-1}\log(1/s)}\ \lesssim\ s^2T .
+$$
+
+The last ratio is $O((b/s)^2)$, $O(\log U/U)$ and $O(b^2)$ in the subcritical, critical and supercritical cases, respectively.
+
+Average both scores over a block. Their predictable means are $y$ times the average of $D$ and a positive reference value within $\varepsilon/32$ of that average in relative error. Martingale orthogonality and conditional Chebyshev give $O(1/(\varepsilon^2b^2T))$ calls per block to put both sample means within $c\varepsilon bsT$ of their predictable averages with probability at least $3/4$. For small fixed $c$ the denominator is positive and their ratio differs from $y$ by at most $\varepsilon$. One can output zero on a nonpositive denominator. The block median needs $O(\log(1/\alpha))$ blocks since each block has conditional failure probability at most $1/4$ given the past. This yields the scalar estimate used for the transport test.
+
+### Direct arcs, orthogonal folds and complementary connections {#ou-zeta-transport-orthogonal-comparisons}
+
+`MODEL / ARGUED` Compare a direct arc and a two-leg orthogonal fold at their common endpoint on the round $S^3$, with the original logarithmic clock. Let $h$ be the leg length and $\lambda$ the connection parameter. At fixed $L\ge1$, $|\lambda|\le L$, and small $h$, the relative angle is $2|\lambda(1-\lambda)|h^2(1+O_L(h^2))$. Read the transport rotations with the preceding Hopf spectral law. To test $\lambda\in\{0,1\}$ against $|\lambda(1-\lambda)|\ge\eta$ for small $0<\eta$, the optimal budgets are of order $\log(1/\alpha)/(\eta^2h^4 b^2T_*)$ for an unknown common frame and $\log(1/\alpha)/(\eta^2h^2 b^2T_*)$ for a known frame. [Direct and orthogonal transport angle](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-one-right-route-flatness)
+
+For an unknown frame, estimate the relative rotation to precision $c_L\eta h^2$ to separate the identity from the alternative. Set $\lambda_\eta=(1-\sqrt{1+4\eta})/2$, for which $|\lambda_\eta(1-\lambda_\eta)|=\eta$. The two-label comparison at $0,\lambda_\eta$ gives the lower order. For a known frame use input $i$ and analyzer $Fk$ on the direct arc. The scalar is $\sin(2\lambda c)$ for direct arc length $c\asymp h$. Its derivative on $[-L,L]$ is at least $c$ for small $h$. Under the alternative, $\lambda$ differs from both $0$ and $1$ by at least $\eta/(L+1)$. This single coordinate gives separation of order $\eta h$. For the pair $0,\lambda_\eta$, the route rotations differ by $O(\eta h)$ since each leg rotor has form $e^{-\lambda h_\ell p_\ell}$ and the metric triangle inequality sums the changes along the legs. The information bound gives the known-frame lower order.
+
+For the two reflected folds, compare $\mu=1-\lambda$ with $0<\lambda<1$, $\lambda\ne1/2$. The two parameters have equal principal angles for their relative rotations. Their labeled relative rotations are separated by
+
+$$
+2\arccos|1-4B^2 D^2|,\qquad
+B=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)},\quad D=\sin((2\lambda-1)h).
+$$
+
+For small $h$ this is $4\arcsin(\sqrt2 B|D|)\asymp\lambda(1-\lambda)|2\lambda-1|h^3$ uniformly in the stated range. The labeled comparison gives optimal unknown-frame call order $\log(1/\alpha)/([\lambda(1-\lambda)|2\lambda-1|]^2 h^6 b^2T_*)$. [Exact distance for complementary parameters](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
+
+For a known frame the individual folded rotor is $T(\lambda)=e^{-\lambda hv}e^{-\lambda hp}$ for orthogonal unit imaginary quaternions $p,v$. Differentiating gives $T'(\lambda)=-h(p+v)+O(h^2)$ uniformly on $[0,1]$. Integrating from $\lambda$ to $\mu$ gives rotor separation of order $|\lambda-\mu|h$. The rotors have positive inner product at small $h$, so the rotation distance has the same order. The two orthogonal columns contain a scalar coordinate with separation of this order, giving the upper bound. The same bound on the projection gap for every query on either route gives the lower bound. The known-frame call order is therefore $\log(1/\alpha)/((2\lambda-1)^2h^2b^2T_*)$. At finite height apply the sufficient cutoff at the scalar precision used in each upper bound.

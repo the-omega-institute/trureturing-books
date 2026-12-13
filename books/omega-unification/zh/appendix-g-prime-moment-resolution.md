@@ -563,3 +563,125 @@ $$
 其余记录取零。给定该零点记录及当前偏移，对 $-qZ$ 取期望得到 $y\sin(\lambda_{nk}x)\sin\lambda_{nk}$。对 $M$ 个积分级数取平均，得到读数均值 $y$。不同零点记录对应互斥事件，而 $p_{nk}\lambda_{nk}^2\gtrsim b^2$，故读数的二阶矩至多为 $C_m/(Mb^2)$。给定 $q,Z,\Gamma$ 对辅助编号取条件期望，可以保持均值并使二阶矩不增。
 
 乘以前面的素数权重，条件二阶矩为 $O_{f,L}(r^{-4}/[b\log(1/b)])$。有限读数表有同一二阶矩界，并可由一致收敛使条件偏差不超过 $\epsilon/2$。即使偏移随过去记录改变，条件 Chebyshev 不等式和分组中位数仍给出上界。之前在偏移为零时得到的逐次相对熵界对任意标称位置成立，因为其中的三角不等式对每个 $s$ 都成立。该界中的因子 $\mathbb E\sin^2(b\Gamma)=O(b\log(1/b))$ 给出匹配的下界。[完整谱序坐标下的相对熵界及分组估计](#ou-zeta-signed-window-ordinate-bit)
+
+## 公共标架未知时的带标号输运比较 {#ou-zeta-transport-common-frame}
+
+`MODEL / ARGUED` 设有两套给定的输运旋转 $(R_i^{(a)})_{i\in I}$，其中 $a\in\{0,1\}$，$I$ 是非空有限标号集。第 $a$ 种情形中，同一个未知旋转 $F_a\in SO(3)$ 左乘所有 $R_i^{(a)}$，且在全部调用中固定。每次可选一路 $i$、单位制备方向 $v$ 和单位分析轴 $n$，其 Hopf 投影为 $y=\langle n,F_aR_i^{(a)}v\rangle$。以 $d_{\rm rot}$ 记主转角距离，定义
+
+$$
+\Delta=\max_{i,j\in I}d_{\rm rot}\bigl((R_i^{(0)})^{-1}R_j^{(0)},(R_i^{(1)})^{-1}R_j^{(1)}\bigr).
+$$
+
+在下述幂权谱读出模型中，若 $\Delta>0$，使最坏情形误判概率至多为 $0<\alpha\le1/8$ 的最优确定性调用预算为
+
+$$
+\Theta\!\left(\frac{\log(1/\alpha)}{\Delta^2 b^2T_*}\right).
+$$
+
+在达到最大值的两条路上测量即可达到此阶。若 $\Delta=0$，两种情形允许完全相同的观测律，最坏情形误判概率至少为 $1/2$。
+
+令 $D_i=R_i^{(0)}(R_i^{(1)})^{-1}$。将两套相对旋转同时左乘 $R_i^{(0)}$、右乘 $(R_j^{(1)})^{-1}$，由度量的双不变性得 $d_{\rm rot}(D_i,D_j)$ 正是定义 $\Delta$ 时的对应项。同理，$d_{\rm rot}(F_0R_i^{(0)},F_1R_i^{(1)})=d_{\rm rot}(D_i,F_0^{-1}F_1)$。因此两套观测旋转的最小最大差异为最小包围球半径
+
+$$
+\delta_*=\min_{G\in SO(3)}\max_i d_{\rm rot}(D_i,G),\qquad \Delta/2\le\delta_*\le\Delta .
+$$
+
+紧致性保证取到最小值。直径端点与三角不等式给出左界，取任一 $D_i$ 为球心给出右界。两条路时，最短旋转弧的中点取到左界。若 $\Delta=0$，取 $F_0^{-1}F_1$ 为共同的 $D_i$，全部投影相同。
+
+右界也可取到。绕同一轴转过 $0,\pm 2\pi/3$ 的三个残余旋转直径为 $2\pi/3$。将其单位四元数提升视为标量与轴张成平面中的三条无向直线，相邻线夹角为 $\pi/3$。任一球心提升向该平面投影后的长度至多为一。若投影非零，可用三线组的对称将其方向归入 $\phi\in[0,\pi/6]$，则它与方向为 $-\pi/3$ 的直线代表的绝对内积至多为 $\cos(\phi+\pi/3)\le1/2$。零投影也满足此界。主转角公式给出最大距离至少为 $2\pi/3$，单位旋转取等。
+
+上界的构造取达到 $\Delta$ 的标号对。在每条路上用两个正交单位输入 $v_1,v_2$，将两根输出列的六个坐标各估到 $\varepsilon=\Delta/64$。将估计列作最小二乘旋转拟合，紧致性保证解存在。比较拟合与真实两列，合并欧氏误差至多为 $2\sqrt6\,\varepsilon$。两旋转相距 $t$、相对轴为 $u$ 时，两列之差的平方和为
+
+$$
+4\sin^2(t/2)\left(2-\sum_{\ell=1}^2\langle u,v_\ell\rangle^2\right)\ge4\sin^2(t/2).
+$$
+
+故每次拟合的转角误差至多为 $\pi\sqrt6\,\varepsilon$。取两路的相对旋转消去共同左因子。相对旋转误差小于 $\Delta/2$，选择更近的候选即可。十二个标量估计各用失败预算 $\alpha/12$。
+
+下界取 $F_0^{-1}F_1$ 为最小包围球的球心。每种情形都在所有调用中固定该情形的标架。每一允许查询的投影差至多为 $2\sin(\delta_*/2)\le\Delta$。采用下述均匀偏移比较，每次完整纵标记录的相对熵至多为 $C\Delta^2b^2T_*$。对自适应记录应用条件相对熵链式法则，再在最终判决上用数据处理不等式，得到总相对熵至少为 $(1-2\alpha)\log((1-\alpha)/\alpha)$。这给出匹配的下界。
+
+### 幂权谱上的逐次标量标定 {#ou-zeta-transport-power-weighted-calibration}
+
+`MODEL / ARGUED` 取冻结经典 RH 的正零点纵标，按解析重数逐个计入。固定 $\sigma>1$，每个出现的权重正比于 $(1+\gamma^2)^{-\sigma/2}$，可条件化到 $0<\gamma\le H$。每次选标称位置 $|s|\le M$ 后，隐藏偏移 $\beta\in[-b,b]$ 可依赖整段历史、当次位置和查询。此后独立抽取新纵标与公平移位符号 $q$，测量符号 $Z$ 的条件均值为
+
+$$
+\cos((s+\beta)\gamma)\cos(b\gamma)-qy\sin((s+\beta)\gamma)\sin(b\gamma).
+$$
+
+给定 $\sigma$、$M>0$ 和充分小的 $b$，固定 $y\in[-1,1]$ 可用测量符号与一个编码纵标位估到任意 $0<\varepsilon\le1/8$，预算为 $O(\log(1/\alpha)/(\varepsilon^2 b^2 T_*))$，其中全谱下
+
+$$
+T_*=\begin{cases}
+b^{-(3-\sigma)}\log(1/b),&1<\sigma<3,\\
+(\log(1/b))^2,&\sigma=3,\\
+1,&\sigma>3 .
+\end{cases}
+$$
+
+有限高度下令 $U=\min(H,1/(2b))$，临界情形 $\sigma=3$ 用 $T_*=(\log U)^2$。任取固定 $0<\theta<1$，充分的高度条件为 $H\ge C s^{-1}(\log(2/\varepsilon))^{1/\theta}$。构造取 $s=8b$（$1<\sigma<3$）、$s=U^{-1/2}$（$\sigma=3$，全谱令 $U=1/(2b)$），或取充分小的固定正 $s$（$\sigma>3$）。常数可依赖 $\sigma,\theta,M$，并取到使 $s\le M$ 与 $b/s\le1/8$。[经典 RH 的冻结输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+零点计数公式给出充分大的二进区间 $[V,2V]$ 约 $V\log V$ 个纵标。乘以每个纵标的权重再求和，就有
+
+$$
+T=\mathbb E[\gamma^2\mathbf 1_{\{s\gamma\le1/2\}}]\asymp T_*,
+\qquad \mathbb E\min((b\gamma)^2,1)\lesssim b^2T_* .
+$$
+
+第一式逐带累加 $V^{3-\sigma}\log V$ 至 $1/(2s)$。在次临界权重下，充分的高度条件包含这一段；临界权重下 $\log(1/s)=\tfrac12\log U$；超临界权重下二阶矩收敛且选定区间含正质量。第二式在 $1/b$ 以下同样分带，在其以上累加各带质量 $O(V^{1-\sigma}\log V)$。有限高度的归一化常数由一个固定低零点权重与全谱总权重夹住。完整纵标下的均匀偏移论证是逐纵标的，给出 Bernoulli 相对熵至多 $C|y-y'|^2\min((b\gamma)^2,1)$，因此在这里仅需用第二式换权求和。[均匀偏移的逐纵标界](appendix-g-native-hopf-nine-reads.md#ou-nine-hopf-single-bit-drifting)
+
+为构造上界，记 $a=b/s$、$z=s\gamma$、$t=(s+\beta)/s$，令 $B_0=\mathbf 1_{\{0<z\le1/2\}}$。用奇部得分 $X=q(1-Z)B_0$，条件均值为 $yD(t)$，其中
+
+$$
+D(t)=\mathbb E[B_0\sin(az)\sin(tz)]\asymp bsT
+$$
+
+在 $t\in[1-a,1+a]$ 上为正。公平符号使得 $qB_0$ 的条件均值为零。由上面的测量律，$1-\mathbb E[Z\mid q,\gamma,\beta]\le C z^2$ 在接受事件上逐点成立，因为 $1-\cos x\le x^2/2$、$|\sin x|\le |x|$，且 $|y|\le1$。于是 $\mathbb E[X^2\mid\beta]\le Cs^2T$。函数 $D$ 为奇函数，因为 $t$ 只出现在最后一个正弦里。由 $0<z\le1/2$，其在任一固定有界区间上的各阶导数均由 $CbsT$ 控制。
+
+取周期 $8$，频率 $\xi_n=n\pi/4$。取偶截断 $\chi$ 和奇截断 $\psi$，支撑于 $(-4,4)$，分别在 $[-2,2]$ 和 $[3/4,5/4]$ 上等于一。可使它们的 $j$ 阶导数界为 $C A^j(j!)^{1/\theta}$。一种构造是将半宽 $c j^{-1/\theta}$ 的均匀区间律无限卷积，得到支撑在任意小邻域的偶核，再与稍宽的区间指标卷积。逐个微分前 $j$ 个均匀核，其全变差的乘积乘以下一个核的密度上界至多为 $C A^j(j!)^{1/\theta}$。再留一个核卷积给出导数的连续性。对称区间给出 $\chi$，正区间所得函数减去其反射给出 $\psi$。
+
+令 $F=\psi D$。它是周期偶函数，并在偏移范围内等于 $D$。用加权傅里叶范数 $\|f\|_\kappa=\sum_n e^{\kappa|n|^\theta}|\widehat f_n|$。权重因 $|n+m|^\theta\le |n|^\theta+|m|^\theta$ 而具有次乘性。Leibniz 公式和上述导数界给出 $\|F\|_\kappa\lesssim bsT$ 及 $\|\chi(e^{iut}-1)\|_\kappa\lesssim |u|$（$|u|\le1$）。具体地，在频率 $n$ 处分部积分 $\lfloor c|n|^\theta\rfloor$ 次，取充分小的 $c$，得到 $Ce^{-c'|n|^\theta}$ 的衰减，前因子分别为 $bsT$ 和 $|u|$。取 $0<\kappa<c'$ 即可求和。
+
+取足够小的固定 $\delta>0$。在每个 $|\nu-\xi_n|\le\delta$（$1\le n\le N$）内选 $K\asymp s^{-1}\log(1/s)$ 个不同的实际纵标出现，记其缩放频率为 $\nu_{nk}=s\gamma_{nk}$。可以同时使 $|\cos(a\nu_{nk})|^{-1}\lesssim n+1$。若 $a\xi_n\le\pi/8$，余弦在整个窄带上远离零。否则 $n\gtrsim1/a$，窄带中有长度与 $\delta$ 同阶的子区间，与最近余弦零点相距至少 $\delta$ 的某个正常数倍，故余弦绝对值至少为 $c_\delta a$。未缩放的子区间长度与 $\delta/s$ 同阶，高度与 $(n+1)/s$ 同阶。Riemann–von Mangoldt 主项在该区间给出 $\gtrsim_\delta s^{-1}\log((n+1)/s)$ 个出现，端点误差为 $O(\log((n+1)/s))$。充分小的 $s$ 使主项控制误差。有限高度时须有 $(\xi_N+\delta)/s\le H$。
+
+令 $\nu_{0k}=0$、$\nu_{-n,k}=-\nu_{nk}$。对每个 $k$，把系数向量 $c=(c_n)_{|n|\le N}$ 送到
+
+$$
+\sum_{|n|\le N} c_n e^{i\xi_nt}\chi(t)\bigl(e^{i(\nu_{nk}-\xi_n)t}-1\bigr)
+$$
+
+的傅里叶系数，记为 $E_k c$。次乘性给出 $\|E_k c\|_\kappa\le C\delta\|c\|_\kappa$。令 $P_N$ 是频率截断，取 $C\delta<1/2$，以 Neumann 级数解 $(I+P_N E_k)c^{(k)}=P_N\widehat F$。有 $\|c^{(k)}\|_\kappa\lesssim bsT$。反射和共轭保持方程，故解的系数实且对称。在偏移范围内 $\chi=1$，所以
+
+$$
+D_k(t)=c_0^{(k)}+2\sum_{n=1}^N c_n^{(k)}\cos(\nu_{nk}t)
+$$
+
+在这里等于系数为 $(I+E_k)c^{(k)}$ 的周期函数。后者与 $F$ 之差在低频全为零，加权范数仍为 $O(bsT)$，故 $|D_k-D|\lesssim bsT e^{-\kappa N^\theta}$。取 $N$ 为 $(\log(2/\varepsilon))^{1/\theta}$ 的充分大倍数，可使偏差不超过 $\varepsilon D/32$，并满足所述高度条件。
+
+选中出现的概率为 $p_{nk}\asymp s^\sigma(n+1)^{-\sigma}$。若同一个纵标有重数，可在读到纵标后均匀抽取其中一个出现编号。以 $K^{-1}\sum_k c_0^{(k)}$ 作常数项，其余参考得分在选中处取 $Z w_{nk}$，其中 $w_{nk}=2c_n^{(k)}/(Kp_{nk}\cos(a\nu_{nk}))$，在非选中处取零。平均掉 $q$ 的奇部就得到参考均值 $K^{-1}\sum_k D_k(t)$。由系数衰减和余弦界，$|w_{nk}|\le A_b=CbsT/(Ks^\sigma)$，全部选中出现的概率为 $O(Ks^\sigma)$。
+
+在偏移确定后公平地选择奇部或参考支路，解码时用其概率的倒数作权。奇部保留 $B_0$。参考支路再共享一个公平符号和一个均匀随机数，若出现被选中、符号与权重同号且随机数不超过 $|w|/A_b$，就返回一位真值。当位为真时解码为共享符号乘 $2A_b$，否则为零。解码权的条件均值为 $w$，二阶矩在选中处至多为 $2A_b^2$。参考得分的条件方差因此至多为
+
+$$
+C A_b^2 K s^\sigma\ \lesssim\ s^2T\,\frac{b^2T}{s^{\sigma-1}\log(1/s)}\ \lesssim\ s^2T.
+$$
+
+最后的比值在次临界、临界、超临界三种情形分别为 $O((b/s)^2)$、$O(\log U/U)$ 和 $O(b^2)$。
+
+在一组调用中同时平均两支路的得分。其可预测均值分别是 $y$ 乘以平均 $D$，以及距该平均 $D$ 至多 $\varepsilon/32$ 倍的正参考值。由鞅差正交性和条件 Chebyshev 不等式，取 $O(1/(\varepsilon^2b^2T))$ 次调用可使两个平均值都在真实可预测平均值的 $c\varepsilon bsT$ 以内，概率至少为 $3/4$。充分小的 $c$ 保证分母为正且两者之比距 $y$ 至多 $\varepsilon$。异常分母可输出零。条件中位数放大只需 $O(\log(1/\alpha))$ 组，因为给定此前历史，每组失败概率仍至多为 $1/4$。这给出所需标量估计。
+
+### 直达弧、正交折行与互补联络 {#ou-zeta-transport-orthogonal-comparisons}
+
+`MODEL / ARGUED` 在圆球 $S^3$ 的共同终点比较直达弧与两条正交弧腿。保留原有对数钟，令 $h$ 为一腿弧长，$\lambda$ 为联络参数。对固定 $L\ge1$，当 $|\lambda|\le L$ 且 $h$ 充分小时，两路的相对转角为 $2|\lambda(1-\lambda)|h^2(1+O_L(h^2))$。以下把输运旋转用上述 Hopf 谱读出测量。检验 $\lambda\in\{0,1\}$ 对 $|\lambda(1-\lambda)|\ge\eta$，其中 $0<\eta$ 充分小。共同标架未知时，最优调用量与 $\log(1/\alpha)/(\eta^2h^4 b^2T_*)$ 同阶。已知标架时，与 $\log(1/\alpha)/(\eta^2h^2 b^2T_*)$ 同阶。 [直达弧与正交折行的转角界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-one-right-route-flatness)
+
+未知标架时，将两路相对旋转拟合到 $c_L\eta h^2$ 的精度，区分恒等旋转与远离恒等的情形。设 $\lambda_\eta=(1-\sqrt{1+4\eta})/2$，满足 $|\lambda_\eta(1-\lambda_\eta)|=\eta$。对 $\lambda=0$ 与 $\lambda_\eta$，由两标号比较的下界，调用量至少为上述未知标架阶。已知标架时在直达路上取输入 $i$、分析轴 $Fk$，得到标量 $\sin(2\lambda c)$，其中直达弧长 $c\asymp h$。其导数在 $[-L,L]$ 上至少为 $c$。备择参数距 $0$ 和 $1$ 分别至少为 $\eta/(L+1)$，故这一坐标即可作间距为 $c_L\eta h$ 的区分。对同一对参数 $0,\lambda_\eta$，任一路旋转相差 $O(\eta h)$，因为每条腿的输运旋子为 $e^{-\lambda h_\ell p_\ell}$，改变参数后用旋转度量的三角不等式即可对腿长求和。这给出已知标架的下界。
+
+对两条镜像折行，取 $\mu=1-\lambda$，其中 $0<\lambda<1$、$\lambda\ne1/2$。两种参数给出的相对旋转主转角相同，但带标号相对旋转相距
+
+$$
+2\arccos|1-4B^2 D^2|,\qquad
+B=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)},\quad D=\sin((2\lambda-1)h).
+$$
+
+小 $h$ 时，该距离为 $4\arcsin(\sqrt2 B|D|)$，与 $\lambda(1-\lambda)|2\lambda-1|h^3$ 同阶，常数在所述参数区间一致。代入带标号比较定理，未知公共标架时的尖锐调用阶为 $\log(1/\alpha)/([\lambda(1-\lambda)|2\lambda-1|]^2 h^6 b^2T_*)$。 [两种互补参数的精确相对转角距离](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
+
+已知标架时，单条折行的旋子是 $T(\lambda)=e^{-\lambda hv}e^{-\lambda hp}$，$p,v$ 是正交单位纯虚四元数。将乘积对 $\lambda$ 求导，在 $[0,1]$ 上一致得到 $T'(\lambda)=-h(p+v)+O(h^2)$。积分到 $\mu$，得旋子距离与 $|\lambda-\mu|h$ 同阶。两个旋子的内积对小 $h$ 为正，故其旋转距离同阶。从两根正交输出列可选一个有相应间距的标量坐标，给出上界。两路的任意查询都满足同阶的投影差上界，给出下界。因此已知标架时的调用阶为 $\log(1/\alpha)/((2\lambda-1)^2 h^2 b^2T_*)$。有限高度时在相应上界使用的标量精度处代入上节的充分高度条件。
