@@ -467,6 +467,8 @@ $$
 
 在 $x=1$ 处分段，分别积分 $xe^{-x}$ 和 $-xe^{-x}$ 的导数，两段积分各为 $1/e$。由标量微积分基本定理及 Tonelli 定理，$\|p_{b_2}-p_{b_1}\|_{L^1(\mathbb R)}\le(2/e)\log(b_2/b_1)$。再用反三角不等式和第一个密度估计，得 $q(b_1)-q(b_2)$ 的对数上界。
 
+Lean 验证了[相位平均的场距离界](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.circleField_density_dist_le)、[密度的对数界](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellDensityVariation.density_L1_scale_bound)，以及相位平均的[有序](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le)与[对称](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le_abs)对数界。
+
 由收缩性和反三角不等式，
 
 $$

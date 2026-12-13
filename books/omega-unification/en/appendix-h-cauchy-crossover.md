@@ -284,6 +284,8 @@ $$
 
 For $b'$ in a compact neighborhood of $b>0$, the densities have a common integrable exponential majorant. Dominated convergence and the finite-section formula give continuity of $q$ and $q_N(b_N)\to q(b)$ whenever $N\to\infty$ and $b_N\to b>0$. Since $0\le q_N\le2$, we also have $0\le q\le2$.
 
+Lean verifies [positive-width continuity of $q$](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_continuousAt) from the logarithmic bound for the same trace-normalized phase mean.
+
 ### Uniform Defect-State Comparison {#sec-ou-cauchy-crossover-defect}
 
 For $m=m_{\mathrm d}$ and $b=\ell$, the coefficient calculation above gives block kernels $k_{\mathrm d}(u-v-p\ell)$. These are the blocks in the logarithmic-depth theorem. Its proof squares the multiplier of the crossing convolution factor $h(z)=1/(4\pi\cosh(z/2))$ to obtain $m_{\mathrm d}$ and the continuously extended kernel $k_{\mathrm d}(z)=z/(8\pi^2\sinh(z/2))$. Thus $F_{\mathrm d,\ell}-C_{\mathrm d,\ell}$ and the off-diagonal symbol in that theorem have the same Fourier coefficients. Fejér approximation identifies them in Bochner $L^1$. The one-cell trace is $\ell k_{\mathrm d}(0)$ in both, so the coefficients $d_\ell$ agree. See [@thm-ou-order-two-critical-depth-disturbance].

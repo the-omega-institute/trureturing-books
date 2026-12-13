@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "419cce7d7cd4f8d65b1123e43969447b73401567",
-  "pinned_at": "2026-12-13T06:38:57Z",
+  "commit": "db64d983879e9235c5babfcfdb4c5cf790354f80",
+  "pinned_at": "2026-12-13T07:27:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28501,6 +28501,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellDensityVariation.density_L1_scale_bound": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellDensityVariation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.density_L1_scale_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b990e75fbe10da4ccdf991917f98be6112d759367af24694ca8e0c261745396c",
+      "line": 153,
+      "signature": "theorem density_L1_scale_bound {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) : (∫ x : ℝ, |density b x - density a x|) ≤ 2 * exp (-1) * log (b / a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe.equalCellOscillation_ne_zero": {
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.equalCellOscillation_ne_zero",
@@ -28618,12 +28631,64 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.circleField_density_dist_le": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.circleField_density_dist_le",
+      "kind": "theorem",
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 556,
+      "signature": "theorem circleField_density_dist_le {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : (∫ θ, ‖equalCellCircleField b θ - equalCellCircleField a θ‖ ∂ν) ≤ 2 * ∫ t : ℝ, |density b t - density a t|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_continuousAt": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_continuousAt",
+      "kind": "theorem",
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 626,
+      "signature": "theorem profile_continuousAt {a : ℝ} (ha : 0 < a) : ContinuousAt profile a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_log_dist_le",
+      "kind": "theorem",
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 592,
+      "signature": "theorem profile_log_dist_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) : |profile b - profile a| ≤ 4 * exp (-1) * log (b / a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le_abs": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_log_dist_le_abs",
+      "kind": "theorem",
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 613,
+      "signature": "theorem profile_log_dist_le_abs {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : |profile b - profile a| ≤ 4 * exp (-1) * |log (b / a)|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_lt_two": {
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_lt_two",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 344,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 346,
       "signature": "theorem profile_lt_two {b : ℝ} (hb : 0 < b) : profile b < 2",
       "axioms": [
         "Classical.choice",
@@ -28635,8 +28700,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_pos",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 154,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 156,
       "signature": "theorem profile_pos {b : ℝ} (hb : 0 < b) : 0 < profile b",
       "axioms": [
         "Classical.choice",
@@ -28648,8 +28713,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_tendsto_two",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 444,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 446,
       "signature": "theorem profile_tendsto_two : Tendsto profile (𝓝[>] (0 : ℝ)) (𝓝 2)",
       "axioms": [
         "Classical.choice",
