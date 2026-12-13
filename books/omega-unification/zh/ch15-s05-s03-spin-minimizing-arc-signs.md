@@ -252,6 +252,15 @@ $$
 
 **怎样单独读出一个出现项的历元概率？** 额外假设读数能区分正负号和重数位置，并给出当前指令的完整时长 $r$。预先指定一个出现项，命中时记 $I=1$，否则记 $I=0$。在普通时间取期望，$\mathbb E(I/r)/\mathbb E(1/r)$ 就[精确恢复该项的历元概率](appendix-h-native-mark-tails.md#ou-mark-duration-recovery)。从同一平稳悬挂取 $N\ge1$ 个独立副本各读一次，用两个样本均值代替两个期望，[均方误差](appendix-h-native-mark-tails.md#ou-mark-duration-risk)至多为 $45(\log 2)/N$。沿一条路径多读几次仍只会遇到同一个标记。
 
+**若只能分辨时长落在哪一格呢？** 先定格宽 $0<\epsilon\le\log 2$，只读出现项 $\ell$ 和向上取整的完整时长 $u=\epsilon\lceil r/\epsilon\rceil$。仍以刚才指定的出现项为目标，记其历元概率为 $p_*$。用 $1/u$ 加权，因单个出现项本身就是一个事件，[总体误差](appendix-h-native-mark-tails.md#ou-mark-rounded-loss)满足
+
+$$
+\left|\frac{\mathbb E(I/u)}{\mathbb E(1/u)}-p_*\right|
+<\frac{45\epsilon}{4+45\epsilon}.
+$$
+
+从同一平稳悬挂的独立副本各读一次，用 $\sum_i I_i/u_i$ 除以 $\sum_i 1/u_i$，[均方误差](appendix-h-native-mark-tails.md#ou-mark-rounded-risk)至多为 $45(\log 2)/N+4(45\epsilon/(4+45\epsilon))^2$。若只分一格，所得就是普通时间的命中频率。要逼近按次数抽样的概率，可让格宽趋零、独立副本数趋于无穷，[两者的相对速度任意](appendix-h-native-mark-tails.md#ou-mark-rounded-limits)。
+
 回到探针标定，三维情形还有一个直接的 Hopf 读数。
 
 ## Spin(3)、Hopf 中点与 TFT 边界 {#ou-spin-hopf-tft}

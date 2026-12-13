@@ -4,6 +4,8 @@
 
 若同时读出带符号的零点出现项和当前指令的**完整时长**，还能找回按次数抽样的分布吗？用时越长，指令越容易被看到。用时长的倒数加权并归一化，就能从这对读数的平稳分布[精确恢复全部历元标记律](#ou-mark-duration-recovery)。对事先选定的任一有界复值标记函数 $f$，从同一平稳悬挂独立抽取 $N\ge1$ 次，这样估计历元均值的[均方误差](#ou-mark-duration-risk)至多为 $45(\log 2)\|f\|_\infty^2/N$。
 
+若完整时长只能按格宽 $\epsilon$ 向上取整呢？仍用所报时长的倒数加权。对 $0<\epsilon\le\log 2$，[校正后的总体分布](#ou-mark-rounded-recovery)与历元律的全变差距离小于 $45\epsilon/(4+45\epsilon)$。即使指令可以任意短，[均方误差界](#ou-mark-rounded-risk)中 $1/N$ 的系数也保持不变，只须另加一个随格宽平方趋零的项。
+
 ## 零点标记的尾概率不等式 {#ou-mark-tail-law}
 
 **模型与结论。** 沿用[逐因子对半的门](appendix-a-native-factor-halving.md#ou-factor-half-operators)与[全局原始钟](appendix-a-native-factor-halving.md#ou-factor-half-suspension)的 `MODEL`。以下是模型内的手工推导 `ARGUED`。
@@ -19,7 +21,9 @@ $$
 
 各门址共用一个逐点有限、严格正的 Borel 权 $w:(0,1)\to(0,\infty)$，对所有状态和标记都相同。严格守卫 $0<s<1$ 内才取 $b_z(q,a)=w(s)s^z$ 和时长 $\tau=-\log s$，守卫外置 $b_z=0$，不求 $w$ 的值。用[原来的行和与核](appendix-a-native-factor-halving.md#ou-factor-half-degree) $D_z(q)=\sum_a b_z(q,a)$、$K_z(q,a)=b_z(q,a)/D_z(q)$。因 $1/2\le s\le1$，只禁用不动位置。每个 $\beta$ 至多有一个这样的 $\alpha$，故各行和在有限 $z\ge0$ 时有限且正。
 
-令 $H$ 为 24 个 Hurwitz 单位，$G$ 为左右各乘一个这样的单位所得的作用群。记 $h(Gq)$ 为该轨道能达到的最小正公共坐标分母。取[逐点高度律](appendix-a-native-factor-halving.md#ou-factor-half-degree) $\mu(q)=h(Gq)^{-6}/Z$，其中 $Z=\sum_{q\in Q}h(Gq)^{-6}\in(0,\infty)$。
+这里 $q\beta\bar q$ 和 $\alpha$ 的长度都是 $\sqrt3$，反向和同向分别给出 $s=1/2$ 和 $s=1$，也只有这两种情形能取到相应端点。两侧因子 $3+\alpha,3-\beta$ 的模平方都是 12，故 $M_a$ 保持单位模，$s=1$ 恰指 $M_aq=q$。
+
+令 $H$ 为 [24 个 Hurwitz 单位](#ou-mark-tail-count)，$G$ 为 $q\mapsto lq\bar b$（$l,b\in H$）给出的作用群。若固定所有点，固定 $1$ 先给出 $l=b$，与 $i,j,k$ 交换又迫使 $l=\pm1$。故只有同时翻号不改变作用，共有 $24^2/2=288$ 个不同作用。$q$ 和 $-q$ 仍分别计数。记 $h(Gq)$ 为该轨道能达到的最小正公共坐标分母。取[逐点高度律](appendix-a-native-factor-halving.md#ou-factor-half-degree) $\mu(q)=h(Gq)^{-6}/Z$，其中 $Z=\sum_{q\in Q}h(Gq)^{-6}\in(0,\infty)$。
 
 [完整的零点准备](appendix-a-native-factor-halving.md#ou-factor-half-product)用经典 RH [@thm-ou-ch03-imported-rh] 给出的 $1/2+i\gamma_\ell$，保留正负两侧和每个解析重数位置。任取实中心 $u_0$、宽度 $a_0>0$，令 $p_\ell$ 正比于 $a_0/(a_0^2+(u_0-\gamma_\ell)^2)$，也允许按原准备混合分别归一化的律。该节用计重数的右闭计数式及两侧的二进分段求和证明了归一化和支撑无界。每项概率都正，$0<|\gamma_\ell|<\infty$。只抽一次 $\ell$，沿整条路径保持。固定 $0<\kappa<\infty$，每步用 $K_{z_\ell}$，其中 $z_\ell=\kappa|\gamma_\ell|$。
 
@@ -659,6 +663,214 @@ $$
 代入[倒数权的二阶矩界](#ou-mark-duration-moment)即得结论，$F>0$ 时所给上界为严格上界。常函数的误差恒为零。反过来，每个出现项都有正的普通时间概率，所以 $N$ 次全读到该项的概率为正。若均方误差为零，每个这样的事件都迫使 $f(\ell)=\theta$。
 
 当 $N=1$ 时估计值就是 $f(\ell_1)$。取充分高的尾事件的指示函数，期望便严格小于目标值。精确恢复针对总体分布，有限样本的保证针对每个预先选定的函数。
+
+## 完整时长向上取整后能恢复到什么精度 {#ou-mark-rounded-recovery}
+
+取整使同一格内的长短指令得到同一个权。最短的那些指令究竟损失了多少质量？控制这个损失只需上面已经求出的一个量，即历元上时长倒数的均值。它还同时控制抽样误差。
+
+**读数与结论。** 沿用[完整时长的模型与历元律](#ou-mark-duration-recovery)，以下仍是 `MODEL` 内的手工推导 `ARGUED`。记 $L=\log 2$。在看到数据前固定格宽 $0<\epsilon\le L$ 和有界函数 $f:\mathcal L\to\mathbb C$，令 $F=\|f\|_\infty$。目标是 $\theta=p(f)$，相应级数绝对收敛，因为 $\sum_\ell p_\ell|f(\ell)|\le F$。
+
+在普通时间只报告 $(\ell,u)$。$\ell$ 仍区分两侧及每个解析重数位置，$u$ 由当前指令的实际完整时长 $r$ 给出
+
+$$
+u=\epsilon\lceil r/\epsilon\rceil .
+$$
+
+记这对读数的平稳律为 $P_\epsilon$。对读数空间上任一概率律 $R$，用同一公式校正每个事件 $E\subseteq\mathcal L$ 的概率。将它用于总体律，得到
+
+$$
+\begin{aligned}
+\mathcal R_\epsilon(R)(E)
+&=\frac{\mathbb E_R[\mathbf 1_{\{\ell\in E\}}/u]}
+        {\mathbb E_R[1/u]},\\
+\nu_\epsilon&=\mathcal R_\epsilon(P_\epsilon).
+\end{aligned}
+$$
+
+取**同一平稳悬挂的 $N\ge1$ 个独立副本**，各读一次。将同一公式用于这些读数的经验分布，再对 $f$ 积分，得到
+
+$$
+\widehat\theta_{N,\epsilon}
+=\frac{\sum_{i=1}^N f(\ell_i)/u_i}{\sum_{i=1}^N 1/u_i}.
+$$
+
+两种比值都可把 $u$ 换成格号 $u/\epsilon$，公因子会消去。计算时看不到 $r$、起点、门址、类、年龄或剩余时间，也无须输入准备参数、$p,w,\kappa,\Pi,T$ 或任何条件均值。沿同一条路径反复读数，标记始终不变，不能代替独立副本。
+
+对[全部允许的准备、共用权、有限正增益和平稳联合律](#ou-mark-tail-law)，一致地有
+
+$$
+\begin{aligned}
+D_\epsilon&=\frac{45\epsilon}{4+45\epsilon},\\
+\|\nu_\epsilon-p\|_{\mathrm{TV}}&<D_\epsilon,\\
+\mathbb E|\widehat\theta_{N,\epsilon}-\theta|^2
+&\le F^2\left(\frac{45\log 2}{N}+4D_\epsilon^2\right).
+\end{aligned}
+$$
+
+$F>0$ 时均方误差也严格小于所给上界。因而可以在[增加样本的同时缩小格宽](#ou-mark-rounded-limits)，无须规定两者的相对速度。
+
+**格子与端点。** 共分 $J=\lceil L/\epsilon\rceil$ 格。对 $k=1,\ldots,J$，第 $k$ 格是 Borel 集 $((k-1)\epsilon,k\epsilon]\cap(0,L]$，报告 $k\epsilon$。正的整倍数原样报告。第一格容纳任意短的合法指令，零时长不会出现。末格即使不足一格，$r=L$ 时仍报告 $J\epsilon$，不截回 $L$。守卫外不定义读数和倒数。于是
+
+$$
+\begin{aligned}
+0&\le u-r<\epsilon,\\
+r&\le u\le J\epsilon<L+\epsilon,\\
+\frac1{J\epsilon}&\le\frac1u\le\frac1\epsilon .
+\end{aligned}
+$$
+
+读数空间是离散的 $\mathcal L\times\{k\epsilon:1\le k\le J\}$。两个分母都有限且严格为正。对不交事件的部分并，分子由单调收敛给出可数可加性，取全集又与分母相同，故校正后仍是概率律。
+
+当 $\epsilon=L$ 时，所有读数的权都相同。样本比值退化为算术平均，总体校正给出普通时间的原始标记律 $\rho_{\rm mark}$。[充分高处的严格尾差](#ou-mark-tail-law)说明此时 $\nu_L\ne p$。
+
+### 取整损失的质量与全变差 {#ou-mark-rounded-loss}
+
+先写清楚按什么律求平均。对于每个 $x\in Q$ 和每个 $\ell$，[持久标记的平稳性](appendix-a-native-factor-halving.md#ou-factor-half-product)在这里是
+
+$$
+\Pi(x,\ell)=\sum_q\ \sum_{\substack{a\in\mathcal A(q)\\M_aq=x}}
+                 \Pi(q,\ell)K_{z_\ell}(q,a).
+$$
+
+按 $p$ 取一次标记，起点的条件律为 $\Pi(\cdot,\ell)/p_\ell$。上式把通向 $x$ 的门址逐个计入。对所有合法门址求和，带址历元律 $\Lambda=\Pi K_{z_\ell}$ 就还原为 $\Pi$，两边缘恰是 $\mu,p$。以下容许任何这样的联合律，包括[类与标记的零格](#ou-mark-tail-edges)，无须假定每个 $w$ 都能实现这两个边缘。
+
+由[双向不爆炸](appendix-a-native-factor-halving.md#ou-factor-half-words)和[全局悬挂的平稳性](appendix-a-native-factor-halving.md#ou-factor-half-suspension)，当前带址边与年龄的质量元仍为 $\Lambda(q,\ell,a)\,dv/T$，$0\le v<r$，其中 $0<T=\mathbb E_\Lambda r<L$。对读数的非负可测函数 $g$ 有
+
+$$
+\mathbb E_{P_\epsilon}g(\ell,u)
+=\frac1T\mathbb E_\Lambda\big[r\,g(\ell,\epsilon\lceil r/\epsilon\rceil)\big].
+$$
+
+对事件逐边积掉年龄便得此式。年龄端点为零测集，时长在分格端点的原子则按右闭规则全部计入。非负简单函数逼近与单调收敛给出一般情形，Tonelli 允许重排非负各项。绝对可积的复值函数可分实部、虚部处理。
+
+同一对读数可能来自多条边，每条边仍各乘自己的 $r/T$。这个因子严格为正且有限，故读数事件为零测集当且仅当其历元原像为零测集。无须在零格上取条件律，每个出现项在普通时间都有正概率。
+
+**每条边保留的比例。** 乘上 $1/u$ 后，除去公共因子 $1/T$，剩下 $t=r/u$。令 $a_\epsilon=\mathbb E_\Lambda t$，$\delta=1-a_\epsilon$。有 $0<t\le1$，等号 $t=1$ 恰在 $r$ 为格宽的整倍数时成立。记 $C=45/4$。由[倒数矩估计](#ou-mark-duration-moment)，
+
+$$
+\mathbb E_\Lambda(1/r)\le 6\mathbb E_\mu h^2\le C.
+$$
+
+这里用的是[奇高度逐层计数](#ou-mark-tail-lines)和合法边上 $6h^2(1-s)$ 为正整数。既不要求时长有统一正下界，也不要求对无界的 $z_\ell$ 取矩。即使在第一格，由 $u-r<\epsilon$ 也有
+
+$$
+\begin{aligned}
+1&\le t^{-1}<1+\epsilon/r,\\
+1&\le a_\epsilon\mathbb E_\Lambda(t^{-1})
+   <a_\epsilon(1+C\epsilon).
+\end{aligned}
+$$
+
+第二行左边对 $\sqrt t,1/\sqrt t$ 用 Cauchy–Schwarz 不等式，两者由第一行和倒数矩界都平方可积。右边来自第一行的严格不等式对概率律积分。解得 $a_\epsilon>1/(1+C\epsilon)$，故 $\delta<D_\epsilon$。
+
+Cauchy–Schwarz 取等要求 $t$ 几乎处处为常数。$\delta=0$ 更要求几乎处处 $t=1$。这里两者都不可能。在起点 $1$，两个符号三元组相差 $j$ 位时，$s=1-j/6$，共有 $8\binom3j$ 个门址。除去 $j=0$，其余每个门址在每一行都有正概率。因 $\mu(1)>0$，$L$ 与 $\log(6/5)$ 都有正的历元质量。两者之比为无理数，否则会有正整数 $m,n$ 满足 $2^m=(6/5)^n$，与素因子分解矛盾。两个报告值的比却是有理数，故 $t$ 不可能恒定，特别是 $\delta>0$。
+
+**归一化的影响。** 用非负测度 $\xi$ 记录各出现项损失的质量。把倒数权代入读数积分式，对每个 $E\subseteq\mathcal L$ 得
+
+$$
+\begin{aligned}
+\xi(E)&=\mathbb E_\Lambda[(1-t)\mathbf 1_{\{\ell\in E\}}],\\
+\xi(\mathcal L)&=\delta,\\
+T\mathbb E_{P_\epsilon}(1/u)&=a_\epsilon,\\
+a_\epsilon\nu_\epsilon(E)
+&=\mathbb E_\Lambda[t\mathbf 1_{\{\ell\in E\}}]\\
+&=p(E)-\xi(E).
+\end{aligned}
+$$
+
+故 $\nu_\epsilon-p=\delta\nu_\epsilon-\xi$。右侧相减的两份质量各为 $\delta$。差的各项绝对可和，总和为零。取所有正差项组成的事件就达到最大绝对差，等于绝对值之和的一半。于是
+
+$$
+\begin{aligned}
+\|\nu_\epsilon-p\|_{\mathrm{TV}}
+&=\sup_{E\subseteq\mathcal L}|\nu_\epsilon(E)-p(E)|\\
+&=\tfrac12\sum_\ell|\nu_\epsilon(\{\ell\})-p_\ell|
+<\delta<D_\epsilon .
+\end{aligned}
+$$
+
+严格性来自抵消。因 $t>0$ 且每个 $p_\ell>0$，$\nu_\epsilon$ 在每项上都为正。可数集上的 $\xi$ 总质量为正，至少有一个正原子，在该项就有严格抵消。
+
+固定格宽下，$\nu_\epsilon=p$ 当且仅当 $\xi=\delta\nu_\epsilon$。损失为正本身不能判定归一后的偏差。对指定的 $f$，绝对求和给出 $|\nu_\epsilon(f)-\theta|\le2F\|\nu_\epsilon-p\|_{\mathrm{TV}}$。这个偏差为零当且仅当 $\xi(f)=\delta\nu_\epsilon(f)$。
+
+### 为什么抽样项的系数不变 {#ou-mark-rounded-risk}
+
+只在证明中将分子、分母同乘未知的 $T$。以下用 $X,Y$ 表示一次普通时间读数给出的
+
+$$
+\begin{aligned}
+X&=T/u,\\
+Y&=Xf(\ell).
+\end{aligned}
+$$
+
+期望取自 $P_\epsilon$ 或相应的独立乘积律。由[读数积分式与损失测度](#ou-mark-rounded-loss)，
+
+$$
+\begin{aligned}
+\mathbb E X&=1-\delta,\\
+\mathbb E Y&=\theta-\xi(f),\\
+\mathbb E X^2&=T\mathbb E_\Lambda(r/u^2)\\
+&\le T\mathbb E_\Lambda(1/r)<LC,\\
+\mathbb E|Y|^2&\le F^2\mathbb E X^2 .
+\end{aligned}
+$$
+
+这里 $u\ge r>0$，故对非负平方先用积分式再用倒数矩界即可。由 $|Y|\le FX$，一次矩的复值积分也绝对收敛。格宽趋零时，不需要给 $1/u$ 找一个共同的逐点上界。
+
+用横线表示样本均值，简写 $\widehat\theta=\widehat\theta_{N,\epsilon}$。比值 $\bar Y/\bar X$ 是所读函数值的凸组合，故 $|\widehat\theta|\le F$。将两个样本均值分别与原来的历元目标 $\theta$ 和总质量 $1$ 比较，得到
+
+$$
+\widehat\theta-\theta
+=(\bar Y-\theta)-\widehat\theta(\bar X-1).
+$$
+
+这样两处取整误差都进入差值，无须再除以保留下来的质量 $a_\epsilon$。对 $V=X,Y$ 和任一常数 $c\in\mathbb C$，
+
+$$
+\mathbb E|\bar V-c|^2
+=\frac{\mathbb E|V|^2-|\mathbb E V|^2}{N}
+ +|\mathbb E V-c|^2.
+$$
+
+事实上，中心化的均值与常数偏移之间的交叉项期望为零。展开中心化均值的模平方，二阶矩保证各乘积可积。不同副本的中心化项与另一项的共轭之积因独立而期望为零。其余 $N$ 项各给出 $\mathbb E|V|^2-|\mathbb E V|^2$，再除以 $N^2$ 即得上式。
+
+用 $|b-d|^2\le2|b|^2+2|d|^2$ 和 $|\xi(f)|\le F\delta$，可得
+
+$$
+\begin{aligned}
+\mathbb E|\widehat\theta-\theta|^2
+&\le 2\mathbb E|\bar Y-\theta|^2+2F^2\mathbb E|\bar X-1|^2\\
+&\le 4F^2\left(\frac{\mathbb E X^2}{N}+\delta^2\right)\\
+&\le 4F^2\left(\frac{LC}{N}+D_\epsilon^2\right).
+\end{aligned}
+$$
+
+最后一步在 $F>0$ 时严格，且 $4LC=45\log 2$。因 $|\theta|\le F$，还可与 $4F^2$ 取较小值。推导无须假设分子与分母独立，也没有用到比值无偏。
+
+$N=1$ 时无论格宽如何，比值就是 $f(\ell_1)$，期望为 $\mathbb E_\Lambda[r f(\ell)]/T$。取充分高的尾事件的指示函数，期望就严格低于目标。对每个有限 $N$，常函数都恰好给出目标值，只有零函数使所列误差上界也为零。反过来，每个出现项都有正概率在全部 $N$ 个独立副本中同时出现。此时比值等于该项的函数值。均方误差若为零，就必有每项的 $f(\ell)=\theta$。
+
+### 缩小格宽与增加样本 {#ou-mark-rounded-limits}
+
+**总体。** 当 $\epsilon\to0$ 时，$D_\epsilon\to0$。[全变差界](#ou-mark-rounded-loss)对所有允许的模型一致，因而恢复整个可数标记律，保留每个符号和重数位置。这一步直接控制所有事件，无须交换逐项极限与无穷求和，也无须各次分格相互嵌套。
+
+**固定格宽。** 样本比值的均方极限是 $\nu_\epsilon(f)$。确实，$\bar X\ge T/(J\epsilon)>0$，而 $Y-\nu_\epsilon(f)X$ 由总体比值公式知均值为零，且二阶可积。把这些中心化量的样本均值除以 $\bar X$，得到
+
+$$
+\mathbb E|\widehat\theta_{N,\epsilon}-\nu_\epsilon(f)|^2
+\le\left(\frac{J\epsilon}{T}\right)^2
+\frac{\mathbb E|Y-\nu_\epsilon(f)X|^2}{N}.
+$$
+
+**联合极限。** 对任意 $N\to\infty$、$\epsilon\to0$ 的序列，[有限样本界](#ou-mark-rounded-risk)给出对每个预先选定的 $f$ 一致于模型的均方收敛，目标是 $p(f)$。对任一 $\eta>0$，由 Markov 不等式，
+
+$$
+\Pr\big(|\widehat\theta_{N,\epsilon}-p(f)|>\eta\big)
+\le \frac{F^2}{\eta^2}\left(\frac{45\log 2}{N}+4D_\epsilon^2\right)
+\longrightarrow 0 .
+$$
+
+每一批内部须从同一平稳悬挂独立取样，各批之间无须指定耦合。总体分布的保证不推出经验分布的期望全变差界，函数也不能看过数据再选。这里没有断言固定正格宽或有限样本下一般能精确恢复，也没有断言无偏性、最优性或隐藏参数可辨识。读数与独立副本都是模型假设，未给出物理测量或抽样装置。
 
 ## 哪些准备仍能保留标记 {#ou-mark-tail-boundary}
 
