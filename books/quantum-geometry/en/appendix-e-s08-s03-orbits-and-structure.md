@@ -416,7 +416,7 @@ $$
 =\frac{1+\cos\theta}2
 =\cos^2\frac{\theta}2.
 $$
-For a unit-quaternion lift of the relative rotation, write $t$ for its real part. The reading is $t^2$ for either sign of the lift. The four diagonal sign matrices of determinant $1$ average to zero and span the diagonal matrices. Multiplying on the left by determinant-$1$ signed permutation matrices produces a span containing every matrix unit. The pairs $(1,R)$ therefore span ten dimensions, and the reading has feature rank $10$.
+For a unit-quaternion lift of the relative rotation, write $t$ for its real part. The reading is $t^2$ for either sign of the lift. The four diagonal sign matrices of determinant $1$ average to zero and span the diagonal matrices. Multiplying on the left by determinant-$1$ signed permutation matrices produces a span containing every matrix unit. The pairs $(1,R)$ therefore span ten dimensions, and the reading has feature rank $10$. On the antipodal quotient of the unit quaternions, $t^2$ is the projective reading. The same kernel's rank is recorded in [the round-trip remark in §39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#rem-ch39-axiom-omega-round-trip-closing-law).
 :::
 
 ::: {.remark #rem-appe-generator-reading-dictionary title="A Generator–Reading Dictionary Exists Exactly When the Center Contains a Right-Angle Comparison (Manual Derivation and Numerical Check)"}
