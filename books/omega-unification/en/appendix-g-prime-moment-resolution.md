@@ -764,6 +764,36 @@ $$
 
 This bounds the scalar gap from below. At $\eta=\rho$ one has $g_\rho=0$ and the angular upper bound gives $\rho=O_\lambda(a)$, so the same inequality gives the angular lower bound. For fixed $\kappa>0$ and $3<\nu<4$, taking $\eta=a/2-\kappa h^\nu$ gives $g_\eta\sim\sqrt2\kappa h^\nu$ and a geometric factor $h^{-2\nu}$ in the full-spectrum budget. The exact ambiguity boundary is $\eta\ge\rho$.
 
+#### A connection range that approaches flatness {#ou-zeta-transport-first-step-uniform}
+
+The first-step comparison holds uniformly for $0<\lambda<1$ as the alternative approaches either flat connection. With the same $a$ as above, for any fixed $C$ and $0\le\eta\le Ca$,
+
+$$
+\rho=\frac a2+O(ah),\qquad
+g_\eta=\frac{(a-2\eta)_+}{\sqrt2}+O_C(ah),\qquad
+a=\sqrt2\,\lambda^2(1-\lambda)h^3(1+O(h^2)).
+$$
+
+The sine product gives the uniform expansion of $a$, and $z=a\cot(\lambda c)=\lambda(1-\lambda)h^2(1+O(h^2))$. To bound $y$, write $\ell=\lambda h$, $s=\lambda c$, $D_0=p_j=v_j=1/\sqrt2+O(h^2)$ and $E_0=(p\times v)_j=O(h)$. Multiplying the two leg rotors and the inverse direct rotor gives
+
+$$
+y=\sin s\cos^2\ell-\cos s(2D_0\sin\ell\cos\ell+E_0\sin^2\ell).
+$$
+
+Taylor expansion in $h$ to linear order gives $\lambda(c-2D_0 h)$ plus a remainder of order $h^3$ in $C^2([0,1])$ with respect to $\lambda$. In particular, $\sup_\lambda|y''(\lambda)|=O(h^3)$. At both flat endpoints the relative lift is $1$ for small $h$, by continuity and its uniform proximity to $1$. The interpolation bound with $y(0)=y(1)=0$ gives $|y|\le\lambda(1-\lambda)\sup|y''|/2$.
+
+Now $z^2=O(ah)$ and $w=1+O(z^2)$. The two measured column increments have the preceding linear forms with remainder $O(ah)$, as does the linear approximation of the short square root. The same balanced frame gives the upper bounds with this remainder since the retained entries stay away from the poles. At frames minimizing $g_\eta$, the center gaps are $O_C(a)$. The $j$ column forces $PBi=O_C(a/z)=O_C(\lambda h)$, so $yPBi=O_C(ah)$ and the $k$ column has measured difference $2a+O_C(ah)$ in Euclidean norm. The three $k$ projections have squared norms $1+O_C(h^2)$ by orthogonality and their mutual $O_C(a)$ differences. Their cosine report intervals therefore give $2a\le 2\sqrt2\, g_\eta+4\eta+O_C(ah)$ by the same four movements and two gaps. Applying the inequality at $\eta=\rho$ proves the angular lower bound.
+
+For the composite alternative $\lambda\in[\delta,1-\delta]$, $0<\delta\le1/2$, the minimum of $a$ is $a_\delta$. The two-sine factor is symmetric and increasing up to $1/2$, and $\sin(\lambda c)$ is increasing throughout. For $\eta\le Ca_\delta$, the scalar lower bound is the infimum of $(a-2\eta)_+/\sqrt2-O_C(ah)$ over $a\ge a_\delta$. If $a_\delta>2\eta$, this bound is increasing in $a$ for small $h$. For $a_\delta\le2\eta$ the asserted leading lower bound follows from nonnegativity of the gap. Taking $\lambda=\delta$ gives the upper bound. The composite angular threshold and scalar gap thus have the displayed expansions with $a_\delta$ in place of $a$.
+
+For any fixed fraction below $a_\delta/2$, the optimal full-spectrum budget is of order
+
+$$
+\frac{\log(1/\alpha)}{b^2T_*\,\delta^4(1-\delta)^2h^6}.
+$$
+
+This holds also for $\delta$ depending on $h$. The upper bound fits the finite set of measured coordinate intervals over all frames and parameters in the composite alternative. The lower bound uses the single parameter $\delta$. Use the same finite-height condition at the composite gap divided by $16$. On the entire open interval $(0,1)$, $g_0$ approaches zero at the flat endpoints, so the uniform budget is infinite at every fixed error level below $1/2$.
+
 #### Complementary connections on mirrored folds
 
 For the two reflected folds, compare $\mu=1-\lambda$ with $0<\lambda<1$, $\lambda\ne1/2$. The two parameters have equal principal angles for their relative rotations. Their labeled relative rotations are separated by
@@ -776,3 +806,33 @@ $$
 For small $h$ this is $4\arcsin(\sqrt2 B|D|)\asymp\lambda(1-\lambda)|2\lambda-1|h^3$ uniformly in the stated range. The labeled comparison gives optimal unknown-frame call order $\log(1/\alpha)/([\lambda(1-\lambda)|2\lambda-1|]^2 h^6 b^2T_*)$. [Exact distance for complementary parameters](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
 
 For a known frame the individual folded rotor is $T(\lambda)=e^{-\lambda hv}e^{-\lambda hp}$ for orthogonal unit imaginary quaternions $p,v$. Differentiating gives $T'(\lambda)=-h(p+v)+O(h^2)$ uniformly on $[0,1]$. Integrating from $\lambda$ to $\mu$ gives rotor separation of order $|\lambda-\mu|h$. The rotors have positive inner product at small $h$, so the rotation distance has the same order. The two orthogonal columns contain a scalar coordinate with separation of this order, giving the upper bound. The same bound on the projection gap for every query on either route gives the lower bound. The known-frame call order is therefore $\log(1/\alpha)/((2\lambda-1)^2h^2b^2T_*)$. At finite height apply the sufficient cutoff at the scalar precision used in each upper bound.
+
+##### First-step axes distinguish complementary connections {#ou-zeta-transport-first-step-mirrors}
+
+The same two mirror labels retain the cubic separation when both input and analyzer are limited to signed $j,k$ pairs, with the first-step assumptions above. Let $U_0,U_1$ be the minus-to-plus relative rotations at $\lambda,1-\lambda$. Their lifts in the mirror convention have the form $w+a_s i+z_s k$ for $s=0,1$. Multiplying the mirrored rotors gives $w=1-2B^2$ and
+
+$$
+\Delta=|a_1-a_0|=2B\sqrt{1+\cos^2h}|D|,\qquad
+|z_1-z_0|=2B\sin h\,|D|.
+$$
+
+In the mirrored product formula $e=k$ and $j\times e=i$. At each parameter $\nu_s\in\{\lambda,1-\lambda\}$, $z_s=2B\cos^2(\nu_s h)$ and $a_s$ is $-2B$ times the $j$ component of the plus rotor, which is uniformly $O(h)$. Hence $z_s=2B(1+O(h^2))$ and $a_s=O(Bh)$. For distinct complementary interior parameters and every $0<c<\pi/2$, $w>0$ and $\Delta>0$. The differing $i$ components exclude both $U_1=U_0$ and $U_1=SU_0S$. The lifts of the two mixed half-turn products have real parts of magnitude $w\Delta$, which excludes the other two possibilities for exact ambiguity. [Mirrored rotor products](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
+
+For small $h$, taking the same effective frame at the minus label in both worlds gives $g_0,\rho=O(\Delta)$ by the upper bound on relative rotation distance. At frames minimizing $g_0$, let $X=PA$ and $Y=PB_1$ be the measured rows of the two effective minus-label frames. On $j,k$, both $Y-X$ and $YU_1-XU_0$ have column norms at most $\sqrt2 g_0$. Quaternion conjugation gives the exact identities
+
+$$
+w(U_s-I)k=-a_s(U_s+I)j,\qquad
+(U_s-I)j=-2wz_s i+2(w^2-1)j+2wa_s k.
+$$
+
+If $\|Xj\|\ge1/\sqrt2$, subtract the first identities projected by $Y,X$. Each sum or difference of the two label discrepancies has norm at most $2\sqrt2 g_0$. It follows that $\Delta\|X(U_0+I)j\|\le2\sqrt2(w+|a_1|)g_0$, and the norm on the left is at least $\sqrt2-O(B)$.
+
+Otherwise $\|Xi\|,\|Xk\|\ge1/\sqrt2$ by orthonormality of the measured rows. The other two columns agree to $O(g_0)$, so $(Yi)(Yi)^{\mathsf T}=(Xi)(Xi)^{\mathsf T}+O(g_0)$ and $Yi=\sigma Xi+O(g_0)$ for $\sigma\in\{-1,1\}$, by projecting along and perpendicular to $Xi$. The second identity then gives the difference of the measured $j$ increments as
+
+$$
+2w[-(z_1\sigma-z_0)Xi+(a_1-a_0)Xk]+O(Bg_0).
+$$
+
+For $\sigma=-1$, the $i$ term has size of order $B$, while $\Delta=O(Bh)$, contradicting the bound $O(g_0)=O(\Delta)$ on the difference for small $h$. For $\sigma=1$, the norm of the bracket is at least $\Delta(1/\sqrt2-\sin h/\sqrt{1+\cos^2h})$. Both cases that can occur thus give $g_0\gtrsim\Delta$ uniformly, and $g_0\le2\rho$ gives the angular lower bound.
+
+Consequently the threshold and zero-error gap are each of order $\Delta\asymp\lambda(1-\lambda)|2\lambda-1|h^3$. They vanish at coincident parameters or at the flat endpoints. For error below a sufficiently small fixed fraction of $\Delta$, $g_\eta\ge(g_0-2\eta)_+$ preserves this scale. The power-weighted full-spectrum call order is $\log(1/\alpha)/(b^2T_*\Delta^2)$, with the same sufficient cutoff at $g_\eta/16$.
