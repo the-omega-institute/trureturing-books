@@ -127,6 +127,12 @@ $$
 
 只读一个算术余量也能找回父址。设只知 $t\ge3$ 与 $U=64^t$，事先选择补 $K=16U^2$ 帧零，读数的绝对误差至多 $2^{-(18t+11)}$。此时可先辨认分母至多 $2U$ 的有理数 $H=2D(\mathrm{odd}(q))$，再由同一读数辨认 $q$。三帧时，$65$ 位二进小数已足以在整层找回 $332640$。这个选法要补 $1099511627776$ 帧。若已知父址在 §39.11 的 $54$ 项候选表内，允许误差最大的单次读法只需补 $28$ 帧，半径上确界为 $0.00027849361718\ldots$，最近的地址是 $467775,460845$。在 $1024$ 项表内，唯一最优的是补 $694$ 帧，半径上确界为 $0.00000274688025526\ldots$，最近的是 $489510,499905$。严格小于相应半径即可辨址。 [单读候选表](https://github.com/the-omega-institute/trureturing-experiments/blob/196b006b527050584fbcaa6c6c75520e217ee179/experiments/quantum-geometry/replay/robin-single-candidate-probe.py)
 
+<a id="robin-reversible-register-dimension"></a>
+
+**拒绝表外输入所需的寄存器维数（Loning）。** 设词表中各词同长。第 $r$ 步尚能接入词表的前缀有 $P_r$ 个。对每个门数出追加它后仍可接入词表的前缀，记这些计数的最小值为 $c_r$。给任一个活前缀接上使它入表的后缀，即可在末次测量中把它与任意其他前缀区分开。末次读数要求零误差，后缀作用可逆，所以两个不同活前缀的状态正交，且每个活态都与死前缀状态张成的空间正交。
+
+记死空间维数为 $e_r$，有 $e_0=0$。由达到 $c_r$ 的门作用时，原死空间和 $P_r-c_r$ 个新失活的正交状态一起等距送入下一层死空间。因此 $e_{r+1}\ge e_r+P_r-c_r$，总维数至少为 $P_t+\sum_{r=0}^{t-1}(P_r-c_r)$。紧表三帧的 $P$ 为 $(1,41,54,54)$，$c$ 为 $(0,0,0)$，下界是 $150$。外表的 $P$ 为 $(1,64,1007,1024)$，$c$ 为 $(1,5,12)$，下界是 $2078$。下列重放对每张表验证同一组 $64$ 个置换可复用三次，逐一接受全部表内父址并拒绝其余有序词，达到两个下界。 [寄存器构造与全部输入的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/8e2d6b19d20e75f27d520b28017335cd6b963721/experiments/quantum-geometry/replay/robin-ray-dictionaries.py)
+
 若在擦除前允许保存 $a=v_2(q)$ 的一个标签，一次余量读数能判断哪一侧？固定 $\tau,\delta>0$，承诺 $m(q)\le\tau/2$ 或 $m(q)\ge2\tau$。从保留的有序门、标签和一个绝对误差至多 $\delta$ 的 $R(64^{k_t}q)$ 读数判断。对每条 $L_t=o(t)$ 的缺窗长度序列，要求在所有充分大的层上对每个窗位、承诺地址及允许的读数都正确。令 $Y=t\ln64$，至多 $N_t\ge1$ 个不同标签可实现这一要求，当且仅当 $\log_2\ln Y-N_t-6k_t$ 在大深度有统一上界。可保存 $\min(a,N_t-1)$，定长传输需 $\lceil\log_2 N_t\rceil$ 位。每补一个算术零帧，地址乘 $64$，赋值增加 $6$。例如已知末门为 $40$ 时，$q=64b+40$ 给出 $a=3$，所以原址的约数比恰为整条零尾射线上约数比上确界的 $15/16$。[赋值标签的构造与必要性证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431866558)
 
 固定 $N_t=N$、$k_t=k$ 时，若缺窗长至多 $\lfloor t^\alpha\rfloor$，两侧判别对所有充分大层成立的精确范围是 $\alpha<1-2^{-N-6k}$，等号处已有不可区分的地址。取 $k=0$，零、一、两个附加比特分别容纳 $1,2,4$ 种标签，对应临界幂 $1/2,3/4,15/16$。沿一次条件 Born 测量所得的几乎每条方向，逐帧发送一个固定标号的完整赋值还可用变长码。写 $a=2m+e$，先用 Elias gamma 码发送 $m+1$，再发送奇偶位 $e$，平均每帧用 $2.991081$ 位。[固定容量的临界幂](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431926662) · [典型方向的平均传输位数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7431950050)
