@@ -4,6 +4,44 @@ Suppose every ideal reading lies on the diagonal, while an instrument reports an
 
 Let $R$ be an unknown density matrix of dimension $d=8$, with populations $p_i=R_{ii}$. Fix the cumulative coherence retention $r_k\in[0,1]$ at each step $k$. The cell-selection model in [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) assigns weight $p_i^2$ to a diagonal address and $r_k^2|R_{ij}|^2$ to an off-diagonal address. Dividing by the total weight $Z_k$ gives a distribution $q_k$. Independent draws give the product of these distributions on paths.
 
+## Robin margins along a single measured direction {#klein64-single-direction-robin-density}
+
+The derivation in this section was contributed by loning.
+
+Measure a direction once in the root octant, then subdivide the cell that contains it at each frame. To bound the probability of a small margin at a prescribed depth, first ask how much of each parent cell a specified tail can occupy.
+
+Intersect the cone of each cell with the plane $x+y+z=1$. Dividing the three integer columns that generate the cone by their coordinate sums gives the section's vertices. Call these sums the column heights, sort them as $a\le b\le c$, and write $\kappa=c/a$. If $V,W$ are the parent and child column matrices, the relative area of the child triangle is $|\det W/\det V|$ times the product of the parent heights, divided by the product of the child heights. The two tetrahedra with apex at the origin have the same altitude, so their volume ratio equals the ratio of the section areas.
+
+A corner cut adds the retained column to each of the other two columns and preserves the absolute determinant. A center cut replaces the columns by their three pairwise sums and doubles the absolute determinant. In either cut, the sorted middle and largest heights increase by at least the old minimum $a$, and the minimum cannot decrease. A center cut also at least doubles the minimum. Thus after $3r$ cuts in $r$ frames, with $\ell$ center cuts, the final heights are at least $2^\ell a,b+3ra,c+3ra$. The factors of $2^\ell$ cancel in the area formula, leaving the upper bound
+
+$$
+\frac{bc}{(b+3ra)(c+3ra)}\le \left(\frac{\kappa}{\kappa+3r}\right)^2
+$$
+
+for the area fraction of the specified tail. Retaining the same smallest corner at every cut attains the first expression. After nine cuts from the root, for instance, the largest area fraction is exactly $1/100$.
+
+The root heights satisfy the triangle inequalities, and both kinds of cut preserve them. A center cut gives $\kappa\le2$, and the next corner cut gives $\kappa\le3$. At a switch of corners, the newly retained height is at least the old middle height, and the old maximum is at most twice the middle height. Hence the switch also gives $\kappa\le3$. The first corner cut from the root satisfies the same bound. Each further cut retaining that corner increases the ratio by $1$. If a fixed depth ends with $l$ cuts at the same corner, then $\kappa\le l+2$. Conditional on the first cut of this run, the next $l-1$ cuts have area fraction at most $9/(l+2)^2$, by the area bound with $l-1$ in place of $3r$. Sum over the possible starts. At each start the eligible prefixes occupy at most the root area in total. For normalized planar area $\Pr_{\rm plane}$ and $x\ge2$, this gives
+
+$$
+\Pr_{\rm plane}(\kappa>x)\le \sum_{l+2>x}\frac{9}{(l+2)^2}\le\frac{18}{x},
+$$
+
+where $l\ge1$. The root and cells ending in a center cut have $\kappa\le2$. For $x<2$, use the probability bound of one. Now select at most one tail of $r$ frames per parent cell. With $f(x)=(x/(x+3r))^2$, the total planar probability of the selected cells is at most $\mathbb E f(\kappa)\le\int_0^\infty f'(x)(18/x)\,dx=6/r$.
+
+Radial projection onto the unit sphere has area Jacobian $1/(\sqrt3\|x\|^3)\le3$. The root planar triangle has area $\sqrt3/2$, while the root spherical octant $O$ has area $\pi/2$ and vector area $(\pi/4)(1,1,1)$. For any input Bloch vector $\mathbf s$, the weight $1+\mathbf s\cdot\omega$ is at most $2$, and its integral over $O$ is at least $\pi(2-\sqrt3)/4$. Thus root-conditioned Born probability is bounded by $12\sqrt3/[\pi(2-\sqrt3)]<25$ times normalized planar probability. The selected tails together have conditional probability at most $150/r$.
+
+Let $q_t$ be the sentinel address after $t$ frames. A zero-gate endpoint $n=64^kq_t>5040$ has margin $R(n)=C\ln\ln n-D(n)$, where $C=e^\gamma$ and $D(n)=\sigma(n)/n$. Put $P=\lfloor(\ln t)^3\rfloor$ and let $M$ be the odd part of $\operatorname{lcm}(1,\ldots,P)$. If $M\nmid q_t$, some odd prime power $p^b\le P$ fails to divide every zero-gate endpoint. With $e=v_p(n)<b$, we have $D(pn)=(1+\delta)D(n)$ for $\delta=p^{-e-1}/D(p^e)\in[2/(3P),1/3]$. Write $y=\ln\ln n$ and $y'=\ln\ln(pn)$. [Axler's Theorem 1.1](https://doi.org/10.1017/S0004972717000624) gives
+
+$$
+R(n)\ge\frac{C\delta y-C(y'-y)-0.1209/(y')^2}{1+\delta}.
+$$
+
+For sufficiently large $t$, we have $y\ge\ln(t\ln64)>\ln t$. Hence $P\le y^3$ and $y'-y\le(\ln p)e^{-y}\le3(\ln y)e^{-y}$. Since $0.1209/C<1/3$, the error $C(y'-y)+0.1209/(y')^2$ is smaller than $C/(3y^2)\le Cy/(3P)$. Substitution yields $R(n)>Cy/(4P)>C/(4\ln^2 t)$ for every admissible endpoint on the ray.
+
+Take $r=\lfloor\log_{64}M\rfloor$. The prime number theorem gives $\ln M\sim P$, so $r$ is of order $(\ln t)^3$ and eventually $r<t$. For a fixed parent prefix, the arithmetic suffixes of length $r$ give $64^r$ consecutive addresses. The blueprint recoding puts those suffixes in bijection with the tail cells. Since $64^r\le M$, at most one tail per parent has $M\mid q_t$. The probability of some endpoint with margin at most $C/(4\ln^2 t)$ at depth $t$ is therefore $O((\ln t)^{-3})$, uniformly over input states.
+
+Let $N(T)$ count the exceptional depths up to $T$. Bound the probabilities up to $\sqrt T$ by one and sum over the remaining depths to get $\mathbb E N(T)=O(T/(\ln T)^3)$. For $T=2^j$ and fixed $0<\varepsilon<2$, Markov's inequality gives $\Pr[N(T)>T/(\ln T)^{2-\varepsilon}]=O(j^{-1-\varepsilon})$. By the Borel–Cantelli lemma the event occurs only finitely often almost surely. Monotonicity of $N(T)$ extends the bound between successive powers of two, so the exceptional depths have natural density zero almost surely.
+
 ## Mirror limits with unequal populations {#sec-klein64-weighted-mirror}
 
 In the normalized mirror coordinate $t\in[0,1]$, the center and the third corner act by $f_0(t)=(1-t)/2$ and $f_1(t)=1/(2-t)$. If address $i$ has bits $b_1b_2b_3$, its frame map is $g_i=f_{b_1}\circ f_{b_2}\circ f_{b_3}$. [Mirror coding and the fair dimension in §39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md#ex-ch39-klein64-mirror-law)
@@ -359,6 +397,46 @@ The minimum remains $q_*$ over all joint states with positive partial transpose 
 
 Rationality can be tested through denominators. The sum of the eight matching-label diagonal entries of a rational density matrix is rational. In the attaining family above, stationarity of the four amplitudes under the marginal constraint gives six integer polynomial equations after adjoining a Lagrange multiplier and the objective value. The Jacobian is invertible throughout the isolating box. Homogenizing and perturbing these equations gives a determinant and hence a nonzero integer polynomial vanishing at $q_*$, with coefficients of magnitude at most $225^{42504}<2^{340032}$. A rational $q_*$ would have reduced denominator below this bound. Interval arithmetic encloses $q_*$ between two Farey neighbors with determinant one whose denominators sum to a 340041-bit integer. Every rational strictly between them has denominator at least that sum. Thus $q_*$ is irrational. [Denominator bound, Farey interval and reproducible certificate](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7419363735)
 
+## Initial minima under independent uniform gates {#klein64-fair-robin-minima}
+
+The derivation in this section was contributed by loning. Let $D(n)=\sigma(n)/n$ and $R(n)=e^\gamma\ln\ln n-D(n)$. Write $P_t$ for the probability that the address at frame $t$ minimizes its zero-padding ray.
+
+Choose each arithmetic gate independently and uniformly. Starting from sentinel $1$ gives an address $q_t$ uniform over the integers in $[64^t,2\cdot64^t)$. Write $q_t=2^a b$ with $b$ odd, and set $C=e^\gamma$, $h=\ln64$, and $H=64C/63$. The successive differences on a zero ray are
+$$
+R(64^{k+1}q_t)-R(64^kq_t)
+=C\ln\!\left(1+\frac h{\ln q_t+kh}\right)-\frac{63}{64}D(b)2^{-a-6k}.
+$$
+As $\ln q_t\ge h$, the positive log increment retains at least half its value at the next step. This follows from its integral $\int_0^h(\ln q_t+kh+u)^{-1}\,du$. The magnitude of the negative term shrinks by $1/64$ at each step. The starting address therefore minimizes the ray precisely when the first increment is nonnegative, and it is the unique minimum when the first increment is positive. The first-step threshold is $D(b)\le H2^a\ln(1+h/\ln q_t)=(H2^a/t)(1+O(1/t))$, uniformly across the layer.
+
+### Cumulative counts and the odd-part limit
+
+For $2^s\le t<2^{s+1}$ write $a=s+j$ and $x=t/2^s$. For fixed $j$, the probability of this valuation is $2^{-s-j-1}$. Given the valuation, the odd part is uniform on an interval of odd integers. By the Chinese remainder theorem, finite collections of odd-prime valuations converge to independent geometric variables $V_p$ with masses $(1-1/p)p^{-v}$. Truncate the odd divisor sum at $d\le L$. In an interval of $X$ odd integers with endpoint $O(X)$, the hit probability for odd $d$ is at most $1/d+1/X$. The expected truncation tail is thus $O(L^{-1}+\ln(2X)/X)$. The full odd-part variable converges in distribution to $Y=\prod_{p\ {\rm odd}}D(p^{V_p})$, with $\mathbb E Y=\sum_{d\ {\rm odd}}d^{-2}<\infty$. The event $E_M=\{V_p\ge v_p(M)\text{ for all }p\mid M\}$ can be retained for fixed odd $M$.
+
+In the depth sum, $D(b)\ge1$ truncates the negative end of $j$. The contribution of $j>J$ to a block expectation is $O(2^{-J})$. The single-block mean therefore tends to
+$$
+\sum_{j\in\mathbb Z}2^{-j-1}\int_1^2\Pr(E_M,\ Y\le H2^j/x)\,dx
+=\frac12\int_0^\infty\Pr(E_M,\ Y\le H/u)\,du
+=\frac H2\,\mathbb E[\mathbf1_{E_M}/Y].
+$$
+Substituting $u=x/2^j$ joins the integration intervals into the positive half-line. Equality at the threshold may be omitted in the integral because each given $Y$ gives a single equality point in $x$. Each block spans $\ln2$ in log depth, so the cumulative expected count divided by $\ln T$ tends to the displayed limit divided by $\ln2$.
+
+For the almost-sure result, discard the first $s^4$ frames of each block and the frames with $a>2s$. Both discarded counts have summable block expectations. Remaining candidates satisfy $s-O(1)\le a\le2s$. Use $L=s^2$ in the odd-divisor estimate. For each fixed $\varepsilon>0$, the expected number of candidates in a block with truncation error above $\varepsilon$ is $O_\varepsilon(s^{-2})$. Bracket the exact threshold by $(1\pm\varepsilon)H2^a/t$ and shift the truncated odd sum by $\pm\varepsilon$. These two counts eventually bracket the true count. Given the entire history at the block start, after the first $s^4$ frames the random tail is uniform on at least $64^{s^4}$ consecutive integers. The count conditions use only the residue modulo $2^{2s+1}M\,\operatorname{lcm}(1,\ldots,L)$. Its log size is $O(s^2\ln s)$, so the total variation distance from uniform residues times the block length tends to zero. The same integral gives the conditional means of the bounding counts, using $Y+\varepsilon$ with $(1-\varepsilon)H$ and $Y-\varepsilon$ with $(1+\varepsilon)H$.
+
+Each count requires $s-O(1)$ trailing zero bits. For a required width $u$, two frames $d$ steps apart satisfy both requirements with probability $2^{-u}64^{-d}$ if $6d<u$, and $2^{-2u}$ otherwise. Summation of single and paired probabilities bounds the block second moments uniformly. Subtracting the conditional block means gives martingale differences whose second moments after division by $s$ are summable. The accumulated deviation is therefore $o(s)$ almost surely. Let $\varepsilon$ decrease to zero and use monotonicity between successive block endpoints to obtain the limit for all $T$. The same squeeze applies when the first increment must be strictly positive.
+
+### The phase at a fixed depth
+
+The law of $Y$ has no atoms. By divergence of the sum of prime reciprocals, partition the odd primes into finite consecutive groups in which the probability that every valuation vanishes is between $1/3$ and $1/2$, after an optional finite initial segment. Two independent samples almost surely give infinitely many groups where exactly one sample is all zero. Conditional on the two unordered log contributions in every group, the swaps are independent and fair. In the first $n$ groups, choose the $k$ groups with a positive difference of this kind and fix all other contributions. To give a prescribed difference of the total logs, the choices of signs on these $k$ positive differences must form an antichain. Their probability is at most $2^{-k}\binom{k}{\lfloor k/2\rfloor}$. With increasing $n$, almost surely $k$ tends to infinity. Thus two independent copies of $Y$ coincide with probability zero.
+
+Along a subsequence with $t/2^{\lfloor\log_2t\rfloor}\to x$, the valuation decomposition gives $tP_t\to\sum_j x2^{-j-1}\Pr(Y\le H2^j/x)$. Sum the geometric tail for each fixed $Y$. With $v=\log_2t$ and $u=v+\log_2(Y/H)$, this gives
+$$
+B(v)=H\mathbb E[2^{u-\lceil u\rceil}/Y],\qquad
+\widehat B_\ell=\frac{H^{1-iw}\mathbb E[Y^{-1+iw}]}{2(\ln2-2\pi i\ell)},\qquad w=2\pi\ell/\ln2 .
+$$
+The absence of atoms and dominated convergence give continuity, and integer depths can approach every phase. The second formula integrates against $e^{-2\pi i\ell v}$ over one period. Each odd prime contributes a factor with real part at least $1-2/p>0$ and distance from one at most $|-1+iw|/[p(p-1)]$, so the complex product is nonzero.
+
+Compute local factors for $p\le10^6$, bounding the terms with $p^v\ge2^{80}$ by the full remaining geometric probability. For omitted primes, $\ln D(p^{V_p})\le1/(p-1)$ with nonzero probability $1/p$. The inequality $e^{-z}\cos(wz)\ge1-z-w^2z^2/2$ for $z\ge0$ bounds the modulus of each local factor between $1-1/[p(p-1)]-w^2/[2p(p-1)^2]$ and one. Summing the losses over the integer tail bounds the modulus of the omitted product below by $1-(1+w^2/(2\cdot10^6))/10^6$. Outward-rounded 160-bit intervals give the period mean in $(1.0929688,1.0929712)$ and $\pi|\widehat B_1|>0.13452$. Rotate the first coefficient to be real and bound the positive and negative half periods of the cosine by the extrema of $B$. This gives $\max B-\min B\ge\pi|\widehat B_1|$.
+
 ## One input attains the bound at every horizon
 
 The excess off-diagonal weight at step $k$ sums to $e_k=(d-1)r_k^2/(n-1)$. The observed law thus draws from the ideal law with probability $Z_k/(Z_k+e_k)$ and otherwise from the excess weights. Couple the ideal and observed draws by using the same sample in the first case. With $Z_k\ge\sum_i p_i^2\ge1/d$, this bounds the probability of any discrepancy in the first $T$ steps.
@@ -381,6 +459,43 @@ If $\sum_k v_k^0=\infty$, the instrument reports off-diagonal cells infinitely o
 Consequently, for $0<a<1$, a sequence of memoryless instruments can approximate the infinite path uniformly over all inputs as the per-attempt budget grows **if and only if** $\sum_k r_k^2<\infty$. In the divergent case each instrument of finite uniform budget has path error one on at least one of the two displayed states.
 
 **Requiring an output on every attempt ($a=1$) changes the answer.** Restrict the inputs to $R_p=\operatorname{diag}(p,1-p,0,\ldots,0)$. At each step the probability $f_k(p)$ of reporting $(0,0)$ is a polynomial of degree at most $n$. Grouping the diagonal entries of the measurement effect by the number of zeros in the input basis word gives its degree-$n$ Bernstein coefficients, all in $[0,1]$. The Cesàro averages over the first $T$ steps thus admit a coefficientwise convergent subsequence with a polynomial limit $f$. The ideal frequency $g(p)=p^2/[p^2+(1-p)^2]$ is nonpolynomial, so $f(p)\ne g(p)$ for some rational $0<p<1$. Choose subsequence lengths $T_j\ge2^j$. The empirical average of the independent indicators has variance at most $1/(4T_j)$. Chebyshev's inequality and summability imply that the observed frequency along this subsequence converges almost surely to $f(p)$ under the instrument and to $g(p)$ under the ideal law. These frequency events distinguish the two paths with worst-case total variation one under every retention schedule.
+
+## Robin minima conditioned on the signed terminal {#klein64-terminal-robin-mean}
+
+The derivation in this section was contributed by loning.
+
+### Joint mixing of the group and odd residues
+
+Use the uniform gates and left-composition convention in §39.11. A bilateral operator is a pair $(l,r)$ of Hurwitz units, with simultaneous negation giving the same operator. Integer Hamilton multiplication with coordinates doubled gives the same signed terminal for words $(0,0)$, $(30,43)$, and $(51,29)$. The last two words have coprime two-digit values $1963$ and $3293$. Three frames reach all $288$ classes. Of the words that reach the identity, $189,262,189$ have addresses in residue classes $0,1,2$ modulo $3$.
+
+Fourier transform in the odd residue modulus $d$. At nonzero frequency $n$, the two-frame block operator averages $4096$ terms. The term for digits $a,b$ is group translation times $e^{2\pi i n(64a+b)/d}$. Pair the zero block with one of the two blocks having the same terminal. The norm is at most $1-(2/4096)(1-|\cos(\pi nA/d)|)$, where $A$ is chosen from $1963,3293$ with $nA$ nonzero modulo $d$. Concatenation of blocks multiplies the frequencies successively by $4096$. Within $1+\lceil\log_{4096} d\rceil$ consecutive blocks some $\|4096^j nA/d\|\ge1/(2\cdot4096)$, where the norm is distance to the nearest integer. Otherwise the nonzero distance starts at least $1/d$ and grows by a factor of $4096$ at each step. This gives a uniform strict contraction for each group of blocks. At frequency zero, three-frame convolution is bounded below on every group element and approaches uniformity exponentially. Fourier inversion gives the joint error $O(\exp[-ct/(1+\ln d)])$ for each residue and terminal. The inverse transform divides by $d$, absorbing the number of frequencies.
+
+### The saturated divisor ratio and integer minimum
+
+Let $h=\ln64$, $C=e^\gamma$, $a=v_2(q)$, and $H=2D(\operatorname{odd}q)$. Truncate the odd divisor sum at $\exp(\sqrt t)$ and apply the mixing bound termwise. The conditioning probability tends to $1/288$. The omitted weighted terms are bounded using the unconditional divisibility probability $1/d+64^{-t}$, multiplied by a bounded conditioning factor. Thus
+$$
+\mathbb E[H\mid G_t=g]=2\sum_{d\ {\rm odd}}d^{-2}+O(e^{-c'\sqrt t})
+=\pi^2/4+O(e^{-c'\sqrt t}).
+$$
+Write $x=\log_{64}q=t+\xi$ with $0\le\xi<1/6$, and set $b=H2^{-a-1}$. The exact margin is $C\ln[h(x+k)]-H+b64^{-k}$. The harmonic bound on the divisor sum gives $b=O(t)$. At sufficiently large $k=O(\ln t)$ the negative exponential increment is smaller than the positive logarithmic one, and the successive increment bounds preserve this order. Hence the minimum lies in this range. Taylor expansion there gives error $O((\ln t)^2/t^2)$. The dimensionless part of the linearized minimum is $\xi+\min_{k\ge0}(k+(tb/C)64^{-k})$, whose minimizer lies in the same range.
+
+Allow all integer $k$ temporarily and put $y=\log_{64}(63tb/(64C))$. Consecutive differences give a minimum at $k=\lceil y\rceil$ with value $y+f(\lceil y\rceil-y)$, where $f(w)=w+(64/63)64^{-w}$ for $0\le w\le1$. The endpoint values agree, giving a continuous periodic extension. Restoring $k\ge0$ changes the minimum by at most a constant times $(1+|y|)\mathbf1_{y<0}$. Since $H\ge2$ and the valuation in a uniform layer has a geometric tail, $\Pr(y<-u\mid g)=O(64^{-u}/t)$ uniformly for $u\ge0$. The expected clipping error in the original margin units is $O(t^{-2})$.
+
+### The common period and its first harmonic
+
+Fix a short leading word to approximate $\xi$ and a short final word to truncate $a$. Apply the joint mixing bound to the middle word, using that the fixed final word acts bijectively on odd residues and translates the group. Then remove the odd-divisor truncation using its expectation bound. Conditional on any terminal, $(\xi,a,H)$ converges jointly to $(\log_{64}(1+U),A,2Y)$. Here $U$ is uniform on $[0,1]$, $\Pr(A=j)=2^{-j-1}$, and $Y=\prod_{p\ {\rm odd}}D(p^{V_p})$ comes from independent valuations with $\Pr(V_p=v)=(1-1/p)p^{-v}$. The three variables are independent. The bounded first moments of $H$ give uniform integrability of $\ln H$, and $a$ has a uniform geometric tail. Setting $Z=\log_{64}[(63/(64C))Y2^{-A}]$ gives
+$$
+P(s)=(2\ln2-1)/h+\mathbb E Z+\mathbb E f(-s-Z).
+$$
+The periodic translates are uniformly continuous, so phase subsequences yield the margin expansion at all depths. Finiteness of the terminal group makes the remainder uniform.
+
+Put $\tau=2\pi$ and $\omega=\tau/h$. Integrating $w$ and $64^{-w}$ separately gives $|\widehat f_1|=h/(\tau\sqrt{h^2+\tau^2})$. The geometric law gives $|\mathbb E e^{i\omega A\ln2}|=1/\sqrt3$. Hence
+$$
+|\widehat P_1|
+=\frac{h}{\tau\sqrt{3(h^2+\tau^2)}}\prod_{p\ {\rm odd}}
+\left|(1-1/p)\sum_{v\ge0}p^{-v}\exp(i\omega\ln D(p^v))\right|.
+$$
+Use 192-bit intervals for $p\le10000$, bounding both components by the remaining geometric mass after it falls below $2^{-128}$. For the omitted primes, $\cos u\ge1-u^2/2$, $\ln D(p^{V_p})\le1/(p-1)$ and $\Pr(V_p>0)=1/p$ bound the tail modulus between $1-\omega^2/[4(10000-1)^2]$ and one. This gives $\pi|\widehat P_1|>0.1534874353$. Center the range of any continuous real periodic function at zero and integrate against a cosine with the phase of its first coefficient to obtain $\max P-\min P\ge\pi|\widehat P_1|$.
 
 ## Saving unused measurement records
 
@@ -411,6 +526,30 @@ $$
 counting the empty word as one. By Cayley–Hamilton the simulator's conditional mean given all preceding records is $\operatorname{tr}(H_p(T_p)\sigma)=0$. The readings on different windows are therefore uncorrelated and, for fixed $p$, uniformly bounded. Their mean over $N$ windows has variance $O(1/N)$, so along $N=2^j$ it converges almost surely to zero. The ideal windows are independent and their mean converges along this same subsequence to $H_p(g(p))$.
 
 Put $P=p^2$ and $Q=p^2+(1-p)^2$. Expansion in principal minors gives $\deg c_l\le n(L-l)$. Thus $Q^LH_p(P/Q)$ has degree at most $(n+2)L$ and reduces modulo $Q$ to $P^L$. Since $P$ and $Q$ are coprime, this polynomial is nonzero. Outside its finitely many roots, the distinct window limits make the path laws mutually singular. At a root this test is inconclusive. The bound assumes a time-homogeneous device and a hard cap per actual output. Finite automata that may keep tossing coins until they halt can simulate rational-function coins under a different input budget. [Mossel and Peres, *New coins from old*](https://arxiv.org/abs/math/0304143)
+
+### A Robin divisibility sieve for a recorded window {#klein64-robin-record-window}
+
+The derivation in this section was contributed by loning.
+
+An ordered address record allows a search for strictly negative margins within a measured window. Read the same blueprint over $W\ge1$ consecutive complete-frame depths under the three initial cyclic labelings. Each reader starts at sentinel $1$ at the beginning of the full blueprint, carries the prefix address into the selected window and updates $q\gets64q+g$ with its own arithmetic gate $g\in\{0,\ldots,63\}$. Write $C=e^\gamma$, $D(n)=\sigma(n)/n$, and $R(n)=C\ln\ln n-D(n)$ for the Robin margin of a legal integer $n>5040$.
+
+First find a divisibility condition required for a nonpositive margin. Suppose $y=\ln\ln n\ge31$ and some prime $p$ satisfies $p^{e+1}\le106y^3$, where $e=v_p(n)$. Multiplying by $p^{12}$ changes just one local divisor factor, giving
+$$
+\frac{D(p^{12}n)}{D(n)}
+=1+\frac{1-p^{-12}}{p^{e+1}-1}>1+\frac{d}{y^3},
+\qquad d=\frac{4095}{4096\cdot106}.
+$$
+Set $y'=\ln\ln(p^{12}n)$. Since $\ln(1+u)\le u$, we have $y'-y\le12e^{-y}\ln(106y^3)$. Axler's Theorem 2 gives $D(p^{12}n)/C<y'+0.0094243/(y')^2$, so
+$$
+\frac{y^2 R(n)}C >
+\frac{d-0.0094243-12y^2e^{-y}\ln(106y^3)}{1+d/y^3}
+>\frac{1}{200000}.
+$$
+For the last inequality, $y^2e^{-y}\ln(106y^3)$ decreases on $y\ge31$, and twelve times its value at $31$ is less than $12\cdot31^2\cdot16/10^{13}$. For legal integers with $y<31$, Theorem 5 of Morrill and Platt directly gives $R(n)>0$. Thus if $R(n)\le0$, every prime power at most $Q=106\cdot31^3=3157846$ divides $n$. [Axler, Theorem 2](https://doi.org/10.1007/s11139-022-00683-0) · [Morrill and Platt, Theorem 5](https://math.colgate.edu/~integers/v28/v28.pdf#page=6)
+
+Let $M$ be the odd part of $\operatorname{lcm}(1,\ldots,Q)$. Use the sieve of Eratosthenes to list the odd primes up to $Q$. For each prime $p$, start at $p$ and multiply by $p$ until the next multiplication would exceed $Q$. The integer product of the $227380$ resulting maximal powers has bit length $4555847$, giving $64^{759307}<M<64^{759308}$. Zero extensions multiply by powers of $64$, so retain only frames with $M\mid q$. For two such frames $h$ steps apart, the base-$64$ value $z$ of the intervening gates satisfies $0\le z<64^h$ and $M\mid z$. If $z=0$, the two addresses lie in one run of zeros. If $z>0$, then $z\ge M$ forces $h\ge759308$. Each labeling therefore contributes at most $\lceil W/759308\rceil$ retained runs.
+
+Let $b$ be the first address of a run inside the window, with observed addresses $b,64b,\ldots,64^s b$. Since $M\mid b$, we have $b>5040$. Use the integer comparison in §22.4. Put $u_j=\lfloor\log_2 b\rfloor+6j$ and take the first index $k$ with $63\sigma(\operatorname{odd} b)/(b64^{j+1})\le18/u_j$, where $\operatorname{odd} b$ is the largest odd divisor of $b$. The margin decreases strictly up to $k$ and increases strictly from $k+1$ onward. For the whole ray use $k,k+1$. For the observed endpoints use $\min(k,s),\min(k+1,s)$ and remove duplicates. Each list contains at most $6\lceil W/759308\rceil$ integers. A negative rational upper bound certifies a witness. If the true minimum is zero, the candidate list still terminates while sign refinement may continue. [Adjacent minima in §22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4)
 
 ### Giving the instrument a public clock
 
