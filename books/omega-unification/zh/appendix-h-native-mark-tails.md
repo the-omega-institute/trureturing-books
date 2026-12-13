@@ -2,6 +2,8 @@
 
 只读零点标记，能分辨按指令次数和按用时抽样吗？能。只问“零点的绝对高度是否达到给定门槛”就够了。对每个充分高的门槛，按用时抽到肯定答案的概率都严格较小。即使看不到门的起点，这个差别仍然存在。
 
+若同时读出带符号的零点出现项和当前指令的**完整时长**，还能找回按次数抽样的分布吗？用时越长，指令越容易被看到。用时长的倒数加权并归一化，就能从这对读数的平稳分布[精确恢复全部历元标记律](#ou-mark-duration-recovery)。对事先选定的任一有界复值标记函数 $f$，从同一平稳悬挂独立抽取 $N\ge1$ 次，这样估计历元均值的[均方误差](#ou-mark-duration-risk)至多为 $45(\log 2)\|f\|_\infty^2/N$。
+
 ## 零点标记的尾概率不等式 {#ou-mark-tail-law}
 
 **模型与结论。** 沿用[逐因子对半的门](appendix-a-native-factor-halving.md#ou-factor-half-operators)与[全局原始钟](appendix-a-native-factor-halving.md#ou-factor-half-suspension)的 `MODEL`。以下是模型内的手工推导 `ARGUED`。
@@ -523,6 +525,140 @@ $$
 对于偶次齐次多项式，减去球面均值乘以 $|v|^{\deg P}$ 就归到刚才的情形。奇次的球面均值由反足对称性为零。按次数相加，就有任意多项式的平均值收敛。要处理球面连续函数 $f$，在 $[-1,1]^4$ 的非零点用 $f(v/|v|)\min(1,2|v|)$ 延拓，在零点取零。把立方体缩放到 $[0,1]^4$，在每个点以四个坐标为成功概率，取四个独立的 $n$ 次二项试验的成功比例。延拓函数在此随机向量上的期望由二项展开是坐标的多项式。四个比例的方差之和至多 $1/n$，故距给定点超过 $\delta>0$ 的概率至多 $1/(n\delta^2)$。用函数的一致连续性控制近处，以两倍上确界范数乘该概率控制远处，就得到一致多项式逼近。这证明了连续函数的方向极限。
 
 最后，对[底层投影](#ou-mark-tail-gap)的事件 $X\le t$，分别在 $[t-\delta,t]$ 与 $[t,t+\delta]$ 上用从一线性降至零的连续函数作下、上界，区间外向两侧延拓为一和零。先取方向极限，再令 $\delta\downarrow0$，因 $X=t$ 的圆球测度为零，两界相合。这里固定 $m=3$ 而取 $R=D$。先前[提升乘子](#ou-mark-tail-classes)时固定 $m=D^2$ 而取 $R=3^n$，只用了计数部分。至此严格尾概率不等式的两个算术用途都已得到证明。
+
+## 从完整时长恢复历元标记律 {#ou-mark-duration-recovery}
+
+**观测假设。** 沿用[尾概率不等式的全部条件](#ou-mark-tail-law)，以下仍是 `MODEL` 内的手工推导 `ARGUED`。对每个允许的共用权、完整零点准备和有限正增益，取任一满足条件的平稳历元联合律 $\Pi$。不要求每个权都容许这样的联合律。标记与沟通类可以相关，也允许[类与标记的格子](#ou-mark-tail-edges)质量为零。
+
+记 $\mathcal L$ 为可数的零点出现项集。在普通时间只读出 $(\ell,r)$。其中 $\ell\in\mathcal L$ 区分正负号和同一零点的各个重数位置，$r=\tau(q,a)$ 是当前指令从开始到结束的实际总用时。起点、门址、沟通类、已经过的时间和剩余时间都不可见。这里把完整时长作为额外读数，未假定已有相应的物理探针。
+
+同一对量在指令历元和普通时间的分布分别记为 $P_0,P$，定义在离散的 $\mathcal L$ 与 Borel 区间 $(0,\log 2]$ 的乘积上。对合法门址 $a\in\mathcal A(q)$，记
+
+$$
+\Lambda(q,\ell,a)=\Pi(q,\ell)K_{z_\ell}(q,a).
+$$
+
+[全局悬挂](appendix-a-native-factor-halving.md#ou-factor-half-suspension)在 $0\le v<\tau$ 上的质量元是 $\Lambda(q,\ell,a)\,dv/T$，其中[同一个均值](#ou-mark-tail-mixtures)满足 $0<T=\mathbb E_\Lambda\tau<\log 2$。对任一非负可测函数 $g$，先积掉年龄 $v$，端点为零测集，得到
+
+$$
+\begin{aligned}
+\int g\,dP
+&=\frac1T\sum_{q,\ell}\sum_{a\in\mathcal A(q)}
+  \Lambda(q,\ell,a)\,\tau\,g(\ell,\tau)\\
+&=\frac1T\int r\,g(\ell,r)\,dP_0 .
+\end{aligned}
+$$
+
+各门址分别计数。即使许多条边给出同一对读数，它们也都乘上同一个 $r/T$。上式从非负简单函数由单调收敛得到，非负各项可任意换序。零格不贡献质量，无须在其上取条件律。因 $0<r/T<\infty$，两律的零测集相同。
+
+取 $W=1/r$。对任意 $E\subseteq\mathcal L$，代入 $W$ 和 $W\mathbf 1_{\{\ell\in E\}}$。历元各行门址概率和为一，$\Pi$ 的标记边缘为 $p$，故
+
+$$
+\begin{aligned}
+m&=\mathbb E_P W=1/T,\\
+\mathbb E_P[W\mathbf 1_{\{\ell\in E\}}]&=p(E)/T,\\
+\mathcal R(P)(E)
+&=\frac{\mathbb E_P[W\mathbf 1_{\{\ell\in E\}}]}{\mathbb E_P W}=p(E).
+\end{aligned}
+$$
+
+分母有限且正。对不交并的部分和用单调收敛，可知 $\mathcal R(P)$ 是可数可加的概率律。即便倾斜量相同，各出现项也逐项恢复。这个比值只用观测律 $P$，不用输入 $p,w,\kappa,\Pi,T$ 或任何条件平均用时。原始读数仍满足 $P(\ell\in E_y)<\mathcal R(P)(E_y)$（每个充分高的有限 $y$），[原始起点律也仍然改变](appendix-a-native-factor-halving.md#ou-factor-half-global-clock)。
+
+### 短指令的倒数权有多大 {#ou-mark-duration-moment}
+
+固定一个门址，[有理点的稠密性](appendix-a-native-factor-halving.md#ou-factor-half-clock)允许 $x>0$ 趋于零，此时 $s=1-x/2$ 从下方趋于一。每个这样的起点都有正的 $\mu$ 质量，合法门址在各个有限倾斜量下都能以正概率选到。因此 $W$ 没有统一上界。要控制抽样误差，只需估计
+
+$$
+\mathbb E_P W^2=\frac1T\,\mathbb E_\Lambda\frac{1}{\tau} .
+$$
+
+这是上面的非负积分公式取 $g=1/r^2$，尚未假定二阶矩有限。关键是用有理点的高度控制它能走的最短指令。
+
+令 $h=h(Gq)$。由[奇高度的表示](#ou-mark-tail-lines)，$A=hq$ 属于 [Hurwitz 整四元数环](#ou-mark-tail-count) $\mathcal O$，允许四个坐标都是半整数。用[半步因子](#ou-mark-tail-classes) $F_\alpha=(3+\alpha)/2\in\mathcal O$，取 $U=F_\alpha A\overline{F_\beta}$。因 $\mathcal O$ 对乘法和共轭封闭，$U\in\mathcal O$。于是
+
+$$
+\begin{aligned}
+M_aq&=\frac{U}{3h},\\
+6h^2s&=2A\cdot U\\
+&=|A+U|^2-|A|^2-|U|^2\in\mathbb Z ,
+\end{aligned}
+$$
+
+最后一步用了 $\mathcal O$ 中每个元素的模平方都是整数。合法时 $6h^2(1-s)$ 是正整数，故
+
+$$
+\tau=\int_s^1\frac{dt}{t}>1-s\ge\frac1{6h^2}.
+$$
+
+这包括 $s=1/2$。$s=1$ 的门址已禁用，$s=0$ 不会出现，守卫外既不求权也不取时长倒数。
+
+[逐层计数](#ou-mark-tail-lines)给出高度一的 24 个单位，故 $Z\ge24$。计入每层全部有符号点，以下各和取正奇数，乘积取素因子，得
+
+$$
+\begin{aligned}
+\mathbb E_\mu h^2
+&=\frac{24}{Z}\sum_h\frac1{h^2}
+   \prod_{b\mid h}(1+1/b)\\
+&\le\sum_h\frac1{h^2}\sum_{d\mid h}\frac1d\\
+&=\left(\sum_k k^{-2}\right)\left(\sum_d d^{-3}\right)
+\le\frac{15}{8}.
+\end{aligned}
+$$
+
+乘积展开只取无平方因子的约数，放宽到所有约数后写 $h=kd$，非负性允许分离两和。对 $j=2,3$ 和奇数 $n\ge3$，有 $n^{-j}\le\tfrac12\int_{n-2}^n t^{-j}\,dt$，故相应的和至多为 $1+1/[2(j-1)]$，分别为 $3/2$ 和 $5/4$。
+
+先对门址求和，再用 $\sum_\ell\Pi(q,\ell)=\mu(q)$，就有
+
+$$
+\begin{aligned}
+\mathbb E_\Lambda(1/\tau)&\le6\mathbb E_\mu h^2\le45/4,\\
+\frac{\mathbb E_P W^2}{m^2}
+&=T\,\mathbb E_\Lambda(1/\tau)<\frac{45}{4}\log 2 .
+\end{aligned}
+$$
+
+这个界对全部允许的准备一致，无须对零点高度或倾斜量另加矩条件。
+
+### 独立抽样的均方误差 {#ou-mark-duration-risk}
+
+在看到数据前固定任一有界函数 $f:\mathcal L\to\mathbb C$，记 $F=\|f\|_\infty$、$\theta=p(f)=\sum_\ell p_\ell f(\ell)$。从**同一平稳悬挂的独立副本**各读一次，得到 $N\ge1$ 对 $(\ell_i,r_i)$。沿同一条路径反复读数会一直读到同一个 $\ell$，不满足这个抽样条件。将恢复公式用于经验分布，得到
+
+$$
+\begin{aligned}
+\widehat\theta_N
+&=\frac{\sum_{i=1}^N f(\ell_i)/r_i}{\sum_{i=1}^N 1/r_i},\\
+\mathbb E|\widehat\theta_N-\theta|^2
+&\le \frac{45(\log 2)F^2}{N}.
+\end{aligned}
+$$
+
+为证此界，令 $Y=Wf(\ell)$。由 $|Y|\le FW$，可对实部、虚部分别用绝对收敛求和，得 $\mathbb E_P Y=m\theta$，且 $Y$ 二阶可积。用横线表示样本均值。每个 $W_i$ 有限且至少为 $1/\log 2$，故比值处处有定义。它是 $f(\ell_i)$ 的凸组合，模至多为 $F$。由 $\widehat\theta_N\bar W=\bar Y$ 得
+
+$$
+m(\widehat\theta_N-\theta)
+=(\bar Y-m\theta)-\widehat\theta_N(\bar W-m).
+$$
+
+对 $V=Y,W$，展开中心化样本均值的模平方。不同副本的中心化项与另一项的共轭之积因独立而期望为零，余下 $N$ 个对角项给出
+
+$$
+\mathbb E|\bar V-\mathbb E_P V|^2
+=\frac{\mathbb E_P|V|^2-|\mathbb E_P V|^2}{N}.
+$$
+
+因此用 $|u-v|^2\le2|u|^2+2|v|^2$，无须分子与分母独立，就有
+
+$$
+\begin{aligned}
+m^2\mathbb E|\widehat\theta_N-\theta|^2
+&\le \frac{2}{N}\left(\mathbb E_P|Y|^2+F^2\mathbb E_P W^2\right)\\
+&\le \frac{4F^2}{N}\mathbb E_P W^2 .
+\end{aligned}
+$$
+
+代入[倒数权的二阶矩界](#ou-mark-duration-moment)即得结论，$F>0$ 时所给上界为严格上界。常函数的误差恒为零。反过来，每个出现项都有正的普通时间概率，所以 $N$ 次全读到该项的概率为正。若均方误差为零，每个这样的事件都迫使 $f(\ell)=\theta$。
+
+当 $N=1$ 时估计值就是 $f(\ell_1)$。取充分高的尾事件的指示函数，期望便严格小于目标值。精确恢复针对总体分布，有限样本的保证针对每个预先选定的函数。
 
 ## 哪些准备仍能保留标记 {#ou-mark-tail-boundary}
 

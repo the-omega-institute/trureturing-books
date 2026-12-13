@@ -866,6 +866,8 @@ $$
 
 若沿用逐标记归一的悬挂，混合后自然保留 $p$。只有一个有效倾斜量时，包括零增益，指定倾斜量的乘积准备让各列用时均值相同，[全局归一也保留标记](appendix-h-native-mark-tails.md#ou-mark-tail-boundary)。这与起点律必变相容。
 
+**若还能读出当前指令的完整时长呢？** 仍用全局原始钟。设读数为带符号、计重数的出现项 $\ell$ 与完整时长 $r$。对年龄积分使每条边的历元质量乘上 $r/T$。用 $1/r$ 给读数加权，再除以权的均值，就能[恢复整个历元标记律](appendix-h-native-mark-tails.md#ou-mark-duration-recovery)，无须知道 $m_\ell$ 或 $T$。短指令的权可以任意大，但逐点高度律给出[统一的均方误差界](appendix-h-native-mark-tails.md#ou-mark-duration-risk)。从同一平稳悬挂独立读 $N\ge1$ 次，估计事先选定的有界复值标记函数 $f$ 的历元均值，均方误差至多为 $45(\log 2)\|f\|_\infty^2/N$。校正读数并不改变原始钟下的尾概率。
+
 ### 实球准备与几何比较的范围
 
 另在实球上取 $w=1$。对 Haar 概率 $m$，密度 $D_z/\int D_z\,dm$ 由 $2^{-z}\le D_z\le64$ 可归一。按[实球的逆门址换元](appendix-a-arc-body-transport.md#ou-body-real-epoch-preparation)，每个保测作用与其逆配对给出可逆性。由传递性和球面的无穷性，Haar 单点质量为零，因此这份准备给 $Q$ 零质量。[固定原始钟的增量限制](appendix-a-arc-body-transport.md#ou-body-fixed-raw-clock-path-boundary)与[变化的 70 地址极限](appendix-a-arc-body-transport.md#ou-body-retained-native-raw-limit)各有自己的字母表。后者保留原门，另加缩小的单侧旋子并指定实准备与增益，不能移用来证明这里的有理过程保持不变。

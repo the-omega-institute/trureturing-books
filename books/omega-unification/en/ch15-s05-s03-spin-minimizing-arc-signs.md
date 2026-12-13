@@ -251,6 +251,8 @@ At $1$ the shorter instructions all lead to points of height at least three. In 
 
 **What if the probe reports only the absolute ordinate of the zero?** Under the same global clock, for every such joint law at epochs, the probability of reading $|\gamma_\ell|\ge y/\kappa$ is strictly smaller than at epochs for every sufficiently high finite $y$. Here $\kappa$ is the fixed positive gain, and the threshold may depend on the common weight. [This mark reading](appendix-a-native-factor-halving.md#ou-factor-half-mark-clock) counts both signs and all multiplicities in the tail. The [proof](appendix-h-native-mark-tails.md#ou-mark-tail-law) compares the mean duration in the tail directly with the global mean, without observing the source.
 
+**How can we single out the epoch probability of one occurrence?** Suppose the reading distinguishes signs and multiplicity slots and also gives the full duration $r$ of the current instruction. Choose one slot in advance. Set $I=1$ if we see that slot and $I=0$ otherwise. With expectations taken in ordinary time, $\mathbb E(I/r)/\mathbb E(1/r)$ [recovers the slot's epoch probability exactly](appendix-h-native-mark-tails.md#ou-mark-duration-recovery). Take one reading from each of $N\ge1$ independent copies of the same stationary suspension. Replacing the two expectations by sample means gives [mean squared error](appendix-h-native-mark-tails.md#ou-mark-duration-risk) at most $45(\log 2)/N$. Repeated readings along one path still give only one mark.
+
 Returning to probe calibration, in three dimensions we can read the midpoint directly through the Hopf map.
 
 ## Spin(3), Hopf midpoints, and the TFT boundary {#ou-spin-hopf-tft}
