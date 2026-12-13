@@ -629,3 +629,72 @@ For exclusion divide each leg into sixteen equal cells of the normalized endpoin
 At the same strict error threshold $1/2$, all admissible replay pairs for a given profile share a minimum-size first input set. For 22233 take 013. For 22332, 22333, 23223, 23323, 23332, 32232, 32233 and 33232 take 0123. For every remaining profile with an admissible pair take 012. Thus 31 of the 59 admissible combinations require three inputs and 28 require four.
 
 Repeat the preceding compatibility test using only those coordinates at the first query. For the lower bound repeat the cell exclusion with every first input set one smaller, keeping the replay pair unchanged. Full-leg groups can still be used because their members remain identical on projection. Every smaller set is excluded by extension to a tested set. In particular 22233 and 23223 have equal total time and the same admissible replay pairs, yet the latter requires one more first input.
+
+### Selecting a pair after observation {#ou-prime-pools}
+
+Observe every input in a common pool at the first time. Then select a replay pair from the pool and a time based on the report. With strict coordinate error below $1/2$, all twenty profiles now work, including 23232, 23233 and 23322 where no fixed pair suffices. Minimum pools are as follows.
+
+| Profiles | One minimum pool |
+|---|---|
+| 22323, 32223, 32332, 33222, 33223, 33322 | 012 |
+| 22233, 22332, 22333, 32322, 32323 | 013 |
+| 23232, 23233 | 1245 |
+| 23223, 23322, 23323, 23332, 32232, 32233, 33232 | 0123 |
+
+For each compatible collection allow any one pair that separates it at a replay sample. In the exclusion test require the same first-report collection to defeat every available pair throughout the replay domain. Test all pools one smaller than the displayed sizes. This proves minimality by monotonicity.
+
+Alternatively require every originally admissible pair to remain available after the same first observation. For the seventeen profiles with a nonempty list the minimum size is $\max(m,|U|)$, where $m$ is the fixed-pair first minimum and $U$ is the union of listed pairs. Both lower bounds are necessary. The replay verifies attainment by requiring a successful replay time for each listed pair on every compatible collection, with a common first time and a pool containing $U$.
+
+**A common pool requires all six inputs.** Fix the pool before learning the profile, allowing the sampling strategy to depend on the revealed profile. For 23232 the exclusion test rules out each five-input pool omitting one of $1,2,4,5$. For 23322 it rules out each pool omitting $0$ or $3$. Every proper pool lies inside one of these six excluded pools for the corresponding profile. Conversely, the full pool can ignore the extra first readings and use the row of the table for the revealed profile.
+
+**Three first positions are necessary and sufficient.** Use all six inputs. A position specifies a leg numbered from one and the endpoint weight $t=b/(a+b)$ for ratio $a:b$. Choose one position after learning the profile. This counts positions across profiles, with one first query per experiment. The replay remains adaptive.
+
+| First position | Profiles |
+|---|---|
+| Midpoint of leg 2 | 23223, 23322, 23323, 23332, 32223, 32322, 32323, 32332 |
+| End of leg 4 | 22332, 22333, 33222, 33223 |
+| Midpoint of leg 4 | All eight remaining profiles |
+
+The compatibility test succeeds at each specified position. For necessity, number the sixteen closed cells from zero on each leg. The continuous exclusion test rules out every cell outside the following windows. For 23223 retain only leg 2 with $7/16\le t\le9/16$. For 22233 retain only leg 4 with $7/16\le t\le9/16$. For 33222 retain leg 4 with $15/16\le t\le1$ and leg 5 with $0\le t\le9/16$. These necessary windows are disjoint even after identifying adjacent endpoints. Each therefore requires a separate position.
+
+**Six elapsed times are necessary and sufficient.** Start the clock at zero and take one tick per $\pi/6$ of arc. The preceding schedule uses only $\{7/2,4,15/2,8,17/2,10\}$ after one adjustment. On 33232 the fourth leg starts at tick 8 and spans a right angle. Use $1:\sqrt3$ there to advance by $\pi/3$ and read at tick 10. The compatibility check compares $|u+v\sqrt3|$ with $64$ exactly by squaring and checking signs, where $u=x+3z$ and $v=4y-x-z$ for scaled differences $x,y,z$ in start, middle and end order.
+
+For the lower bound subdivide each leg into 32 cells. In the order of the six ticks above take profiles 23223, 32223, 22233, 22323, 23232, 33322. Exclusion leaves only leg 2 for the first two and leg 4 for the rest. Each tick is the corresponding leg midpoint. On the odd entries of this list the leg angle is $\theta=\pi/2$ and the necessary window is $15/32\le t\le17/32$. On even entries it is $\theta=\pi/3$ with $15/32\le t\le20/32$.
+
+In the frame centered at the arc midpoint the weighted vector has coordinates $(\cos(\theta/2),(2t-1)\sin(\theta/2))$. Thus the absolute displacement in ticks is
+$$
+\frac6\pi\arctan\bigl(|2t-1|\tan(\theta/2)\bigr).
+$$
+Using $\arctan x\le x$ for $x\ge0$, this is below $1/8$ on odd entries and below $3/10$ on even entries. Adjacent centers differ by at least half a tick, so the six windows are disjoint.
+
+**The two minima cannot coincide.** For 33232 exclusion confines the first position to leg 4 with $15/32\le t\le26/32$. With only three positions the windows for 23223, 22233 and 33222 force it to share the position of 22233. Hence $15/32\le t\le17/32$, putting its time within $1/8$ of $19/2$. This misses all six necessary time windows. The original three positions attain seven times by adding $19/2$ to the six ticks. The adjustment above attains six times with four positions. Thus the optimal count pairs (positions, times) are $(3,7)$ and $(4,6)$.
+
+**Minimum pools cost two more clock readings across the profiles.** Require each known profile to use a pool of minimum size. The optimal pairs become $(3,9)$ and $(4,8)$. In both constructions use the minimum pools displayed above and replace every leg 4 endpoint query by the midpoint of leg 5. The compatibility test succeeds in all twenty cases, including both choices on 33232.
+
+For 22332 and 22333 test every three-input pool, restricting replay pairs to that pool. Exclusion leaves only leg 5 with $15/32\le t\le17/32$. Both legs start at tick 10. The midpoint ticks are $11$ and $23/2$ respectively, with displacement below $1/8$ by the same angle bound. These windows are disjoint from each other and from the preceding six, which remain necessary by monotonicity. With three positions the extra window at $19/2$ for 33232 also remains necessary. This proves both lower bounds.
+
+To recover either original optimum, enlarge 013 to 0123 on 22332 and 22333 alone. The replay verifies both original schedules with every other pool at its displayed minimum. Each enlargement is necessary in size, since leaving either profile at three inputs forces its own additional time window even if all other profiles use six inputs.
+
+**First clock jitter.** Use all six inputs, strict coordinate error below $1/2$ and exact replay timing. For nine profiles the only possible first query is the indicated midpoint. Leg 2 is forced for 23223, 23322, 23323, 23332 and leg 4 for 22233, 23232, 23233, 32232, 32233. To exclude every other time, remove the midpoint from the two adjacent first-query cells on that leg. In each signed Bernstein inequality require strict positivity at the outer endpoint and nonnegative remaining coefficients. The outer basis weight is positive throughout the half-open cell. Keep replay cells closed. The exclusion test now covers the entire punctured domain.
+
+The remaining eleven tolerate an unknown first-time displacement of at most $1/4096$ tick. Use leg 2 at $4:5$ for 32223, 32322, 32323, 32332 and leg 4 at $4:5$ for 22323, 33232, 33322. Use leg 4 at $1:2$ for 22332, 22333 and leg 5 at $2:1$ for 33222, 33223.
+
+In the first compatibility test discard a pair only when a nominal coordinate gap exceeds one or two individually constant coordinates differ by one. Constancy follows by matching the quadratic numerator to a multiple of the denominator. Strict gaps are at least $1+1/976$ by the integer denominators. For a unit quaternion the Hopf image $q i\bar q$ changes by at most twice the arc displacement by the triangle inequality. Thus even different clock offsets in two candidate explanations reduce the gap by at most $2\pi/(3\cdot4096)<1/976$. Every discarded pair stays incompatible. The replay check succeeds for every remaining compatible collection.
+
+**Independent jitter at both queries.** Exactly 32322 and 32323 tolerate positive timing uncertainty on both clocks under the same strict coordinate error. Each allows unknown offsets of up to $1/4096$ tick on both queries. Start on either leg 2 or leg 4 at $4:5$. For every retained collection the replay finds a pair and a leg at one of the ratios $4:5,5:4,1:2,2:1,1:3,3:1,1:1,1:4,4:1$ separating every two candidates by the preceding stable coordinate test. The same denominator bound applies. All these samples stay inside their legs under the offsets, since the smaller normalized endpoint weight is at least $1/5$ and the sine of either leg angle exceeds $1/2$.
+
+For the other eighteen profiles run the exclusion test on open cells at both queries. For each sign require all Bernstein coefficients nonnegative and at least one positive. Every basis weight is positive in the interior. Any first timing interval of positive length contains an interior time, where the test supplies a common report. After that report fixes the replay pair and nominal time, any positive replay tolerance again permits an interior time with two indistinguishable candidates. Independence allows those two timing choices together. No assertion about failure at cell boundaries is needed.
+
+**A common unknown offset gives the same classification.** Require both queries to stay in the time domain for all allowed offsets. Pick an offset inside its allowed interval putting the first query inside a cell. The common report for the finite obstructing collection satisfies strict inequalities, so by continuity it stays valid throughout a smaller open offset interval. Hold this report fixed. It determines a single replay pair and nominal time. Only finitely many offsets send that time to a cell boundary. Choose any other offset in the smaller interval. Both observations now use the same offset and the replay obstruction still applies. The two positive constructions already allow this restriction.
+
+**Pools under timing uncertainty.** For either known profile 32322 or 32323 a pool tolerates positive jitter on both queries exactly when it contains at least one of 013, 023, 034, 035, 0125, 0145, 1234, 2345. Thus 21 of the 64 subsets work. For each listed triple the stable separation check succeeds on either leg 2 or leg 4 at $4:5$. For each listed quadruple it succeeds on leg 4 at $4:5$. Always restrict replay pairs to the pool. The open-cell test excludes every inclusion-maximal subset among the remaining 43. Ignoring extra inputs proves both monotonicity implications. The same classification holds for a common offset by the preceding continuity argument.
+
+**Hidden profile.** Suppose the profile is either 32322 or 32323, with no duration signal and all queries confined to their common time domain. Exactly three adaptive queries suffice to recover both profile and word, even with independent jitter of $1/4096$ tick and strict coordinate errors below $1/2$.
+
+The two catalogues have the same 160 distinct four-leg observation prefixes, matched by endpoint and middle data. Within 32322 group words by their entire fifth-leg data. The replay finds one group in which each earlier leg has a repeated whole-leg trace, possibly from different pairs. If queried first on leg 5, this group gives one report and no single further query separates it. If queried first on an earlier leg, take the corresponding repeated pair. A second query on leg 5 cannot distinguish that pair, while an earlier query cannot distinguish either member from its matched prefix in 32323. This lower bound holds even for exact observations on all six inputs.
+
+Use pool 013. Query leg 2 at $4:5$ and replay a selected pair on the first four legs only. The stable separation test identifies the prefix. At tick 11 the final-leg ratios are $1:1$ and $\sqrt3:1$ respectively. For each matched pair the replay verifies a coordinate gap above $11/10$ on some input in the pool, bounding $\sqrt3$ between $1.732$ and $1.733$ in the scaled linear expression. Include that input in the last pair. The clock displacement bound keeps the gap above one, separating the two remaining words.
+
+**Two inputs with a hidden profile.** Under independent timing jitter, a fixed pair admits a finite identifying schedule exactly when its indices have the same parity. For each of the nine mixed pairs, already within 32322 the replay finds two distinct words with coordinate gaps strictly below one throughout every open cell on every leg. At each adaptive query a permitted clock displacement can land inside a cell, where the two words admit a common report. This defeats any finite strategy.
+
+For each of the six same-parity pairs take the midpoints of legs 1 and 3, the ratio $4:5$ on legs 2 and 4, and tick 11. Compare all $\binom{320}{2}$ pairs of candidates. The first four queries use the stable separation test. For any pair still unresolved the tick 11 check gives a gap above $1.001$ by the same radical enclosure. This exceeds one even after the worst timing loss $2\pi/(3\cdot4096)$. Thus five fixed queries suffice. The three-query lower bound still applies.
