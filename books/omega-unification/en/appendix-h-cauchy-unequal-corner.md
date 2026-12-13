@@ -248,7 +248,21 @@ $$
 p^2=U+2q,\qquad q^2=V+2dp.
 $$
 
-The inner products of the output powers of $z$ and the input functions $v^{-1},v^{-2},v^{-3}$ form two Gram matrices. Their product gives $U,V,d^2$, so the two identities give scalar estimates for $p$ and $q$. With $r=m/N$ and $b=a/N$, these yield $|p-(1-r/6+3r^2/40-b^2/6)|\le 3\delta^3$. The reverse triangle inequality adds the residual bound to give the stated $5\delta^3$ bound. The full proof is checked by the Lean kernel.
+For $j=0,1,2$, take the separated factors on their respective support intervals $(0,m)$ and $(N,\infty)$.
+
+$$
+f_j(u)=\frac{i}{\sqrt m}\left(\frac{z}{N}\right)^j,
+\qquad g_j(v)=\frac{(-1)^j\sqrt N\,N^j}{v^{j+1}}.
+$$
+
+Extend both sets of factors by zero. The kernel of $F/\sqrt{m/N}$ is then $\sum_{j=0}^2 f_j(u)\overline{g_j(v)}$. Put $r=m/N$ and $b=a/N$. Changing variables to $t=u/m$ on the output side and $x=N/v$ on the input side gives the Gram matrix entries
+
+$$
+(G_{\mathrm{out}})_{jk}=\int_0^1\overline{(rt+ib)^j}(rt+ib)^k\,dt,
+\qquad (G_{\mathrm{in}})_{jk}=\int_0^1(-x)^{j+k}\,dx=\frac{(-1)^{j+k}}{j+k+1}.
+$$
+
+For $B=G_{\mathrm{in}}G_{\mathrm{out}}$, we have $U=\operatorname{Re}\operatorname{Tr}B$, $V=(U^2-\operatorname{Re}\operatorname{Tr}(B^2))/2$, and $d^2=\det B$. Substituting these quantities into the two identities gives scalar estimates yielding $|p-(1-r/6+3r^2/40-b^2/6)|\le 3\delta^3$. The reverse triangle inequality adds the residual bound to give the stated $5\delta^3$ bound. The full proof is checked by the Lean kernel.
 
 :::
 

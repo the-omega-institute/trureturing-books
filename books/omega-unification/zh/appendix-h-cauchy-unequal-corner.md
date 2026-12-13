@@ -248,7 +248,21 @@ $$
 p^2=U+2q,\qquad q^2=V+2dp.
 $$
 
-用输出侧 $z$ 的幂和输入侧 $v^{-1},v^{-2},v^{-3}$ 的内积组成两个 Gram 矩阵。它们的乘积给出 $U,V,d^2$，使上述两个恒等式成为关于 $p,q$ 的标量估计。设 $r=m/N$、$b=a/N$，估计得到 $|p-(1-r/6+3r^2/40-b^2/6)|\le 3\delta^3$。用反三角不等式加入余项，得到所述的 $5\delta^3$ 界。完整证明由 Lean 内核检查。
+对 $j=0,1,2$，在各自的支撑区间 $(0,m)$ 和 $(N,\infty)$ 上取分离因子
+
+$$
+f_j(u)=\frac{i}{\sqrt m}\left(\frac{z}{N}\right)^j,
+\qquad g_j(v)=\frac{(-1)^j\sqrt N\,N^j}{v^{j+1}}.
+$$
+
+将两组因子分别作零延拓，$F/\sqrt{m/N}$ 的核就是 $\sum_{j=0}^2 f_j(u)\overline{g_j(v)}$。令 $r=m/N$、$b=a/N$。在输出侧令 $t=u/m$，在输入侧令 $x=N/v$，得到两组因子的 Gram 矩阵元素
+
+$$
+(G_{\mathrm{out}})_{jk}=\int_0^1\overline{(rt+ib)^j}(rt+ib)^k\,dt,
+\qquad (G_{\mathrm{in}})_{jk}=\int_0^1(-x)^{j+k}\,dx=\frac{(-1)^{j+k}}{j+k+1}.
+$$
+
+令 $B=G_{\mathrm{in}}G_{\mathrm{out}}$，则 $U=\operatorname{Re}\operatorname{Tr}B$、$V=(U^2-\operatorname{Re}\operatorname{Tr}(B^2))/2$、$d^2=\det B$。将这些量代入上述两个恒等式作标量估计，得到 $|p-(1-r/6+3r^2/40-b^2/6)|\le 3\delta^3$。用反三角不等式加入余项，得到所述的 $5\delta^3$ 界。完整证明由 Lean 内核检查。
 
 :::
 
