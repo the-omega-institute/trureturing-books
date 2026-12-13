@@ -339,3 +339,191 @@ Then $0\le H<0.052$ and $C_H=C_{tt}$. Recover the unnormalized moments by the bi
 For reproducibility, take the initial zero segment below 8300 divided by the block's lower endpoint. Extend the count check to 256 by doubling. At the last included ordinate $a=v>8$, the previous second-moment tail bounds all three readings $C,C_t,C_{tt}$. In the finite part replace ordinates by midpoints with errors below $10^{-19}$. For $|t|<25$, $v<9$ and $d=0,1,2$, the derivative in $v$ of each weighted term of $\partial_t^d C$ has modulus below $10^4$ by the product rule. Fewer than 9000 terms and $B/1024<0.03$ give total error below $10^{-12}$.
 
 Put $A_j=\sum wv^{2j}$ for this finite midpoint sum. Expand in $H$ through degree ten, bounding the eleventh derivative by $A_{11}+A_{12}$. For coefficient derivatives of order $m=d+2j$ in $t$, expand around a half-integer $c$ through degree 19. Bound derivative $m+20$ by the sum of the two adjacent even moments bracketing its order. Obtain the center derivatives of order $i$ from the degree 439 Taylor polynomial at zero using 448-bit arithmetic, adding $A_{220}|c|^{440-i}/(440-i)!$ for the remainder. All subsequent interval tests use 100 bits.
+
+### When level six takes over {#ou-prime-six}
+
+For $28.602410\le b\le56$ the shorter recovery in squared time stays on the right, determined by level one. On the left the active level changes exactly once, from five to six, at
+$$
+55.51344<b_c<55.51346.
+$$
+Both bind at equality. This separates a change in the limiting observation from a change in the optimal direction.
+
+Write $\ell$ for the continuation of the level-five candidate and $h$ for the right recovery. The retained minimum remains $g=M_1(r)<1/2$. Indeed for even $k=2,4,6$ the zero frequency alone gives squared RMS at least $\binom{k}{k/2}2^{-k}\ge5/16$. The odd bounds at triple cancellation apply unchanged.
+
+Continue the preceding interval cover using cutoff numerator 9000, extending the count check to 128. Fewer than 300 ordinates per block and $B/1024<0.055$ keep the midpoint error below $10^{-12}$. Propagate negativity of $\ell^2+h^2-2r^2$ forwards using direct signs or negative derivatives in the block coordinates. Check all previous recovery inequalities except level six at $\ell$. There the slack $M_6(\ell)-g$ is positive through $b=55$. On the final block $[55,56]$ its unnormalized version has negative derivative in $H$ by implicit differentiation, and opposite signs at the displayed endpoints.
+
+In the final block extend the odd monotonicity test left by $0.01$ in $y$ from the candidate. On this extension the sixth moment decreases strictly and starts above threshold. Once the slack turns negative, the sixth crossing is therefore the nearest admissible left point. Indeed the odd moments there exceed threshold and $M_2\ge M_4\ge M_6$. Moving the left point farther out preserves the right advantage. The two left branches meet with different slopes since the slack derivative is nonzero and the spatial derivative of level six, $\partial_y M_6$, is strictly negative.
+
+### A second reversal with both levels fixed {#ou-prime-return}
+
+On $56\le b\le80$ the left recovery stays at level six. The right recovery passes from one to six at $b_R$. The right side stays nearer until $b_2$, then the left wins again.
+$$
+66.58152<b_R<66.58154,\qquad 77.55256<b_2<77.55258 .
+$$
+Thus identical active levels on both sides allow opposite orderings in squared time.
+
+Use the same cover, extending the count bound to 64. With $B/1024<0.08$ and fewer than 300 terms the midpoint allowance still suffices. Check the first triple zero and retained minimum as before. Write $p$ for the descending sixth crossing on the left. All odd moments exceed $g$ there. Between $p$ and $r$ subdivide until each box has sixth moment below $g$ or negative sixth-moment slope. Starting at equality this excludes every closer point.
+
+On the right $M_1$ decreases to $-g$ at $h$, excluding earlier recovery. Through $b=66$ the other levels pass strictly there. From $b=66$ also enclose the rising sixth crossing $q$ and verify positive sixth-moment slope between $h$ and $q$. On $[66,67]$ the first moment decreases between them and both candidates satisfy $M_3,M_5<-g$. Thus the right recovery is $\max(h,q)$. The unnormalized slack of level six at $h$ decreases strictly in $H$ and changes sign across the first bracket. From $67$ onwards $q>h$ and all odd moments at $q$ lie below $-g$.
+
+Check $p^2+h^2<2r^2$ through $67$. From $66$ the difference $p^2+q^2-2r^2$ is negative through $77$ and positive from $78$. In the intervening block its expression in $y$ coordinates increases strictly in $H$ by implicit differentiation and crosses zero in the second bracket. Both transitions are unique.
+
+### Stable order and movable event locations {#ou-prime-movable}
+
+Assume RH. Multiply each Gaussian weight by $1+u_\gamma$, constant across windows. For sufficiently small $\|u\|_\infty$ the four events on $[1,80]$ retain their order and types. Yet all four locations can be prescribed independently in a neighborhood of their original values, even with any fixed finite list of cosine readings at positive windows outside the four original event windows held exactly fixed. This changes the observation law only.
+
+Indeed Gaussian domination gives uniform control in $C^1$ on compact rectangles. At either tie the first root and both recovery crossings are simple, all inactive tests are strict and the distance difference crosses transversely. At either handoff the two competing crossings are simple and their slopes differ, with a strict distance preference. Locally take the farther of the two competing thresholds on that side. Away from these neighborhoods the strict margins persist by compactness. In detail, remove small neighborhoods of the first root and nearest crossings, where the derivative signs control the branches. On the remaining closed intervening intervals the third moment before its first zero is positive, and between the root and either recovery the minimum absolute moment minus the target is negative. Each applicable strict inequality has uniform margin. A finite cover in the window parameter suffices.
+
+For each fixed reading preserve its numerator and mass, retaining $m$ distinct rows after removing duplicates. At each proposed event window prescribe the following five unnormalized moments, evaluated at the **original** scaled positions. Write $F_k(x)$ for the weighted numerator, including $F_0$ for mass. Preserve $F_0,F_1(r),F_3(r)$ at their original event values. Also preserve the two entries in the corresponding row below, writing $l,h$ for the original left and right recoveries.
+$$
+\begin{array}{c|cc}
+1& F_5(l)&F_1(h)\\
+2& F_5(l)&F_6(l)\\
+3& F_1(h)&F_6(h)\\
+4& F_6(l)&F_6(h)
+\end{array}
+$$
+The resulting equations are linear in the multipliers. By local stability these equalities realize exactly the requested events.
+
+To see full rank at the original windows, within each window strip the common Gaussian. The central rows span frequencies $0,r,3r$ in units of $\sigma$. In row one $5l>3r>h>r$ by the tie brackets. In row two the fifth power has frequency $l<r$ and the sixth has at least one of $2l,4l,6l$ outside the central set. In row three $r<h<3r$ since $F_1(3r)=-3F_1(r)$ and $h$ is the first crossing of $-F_1(r)$ after $r$. Here $6h$ is largest. In row four remove the largest frequency $6h$ first, then at least one of $2l,4l,6l$ is new.
+
+For distinct windows order the Gaussian rates increasingly. After division by the slowest Gaussian, its cosine polynomial must tend to zero along the ordinates in any vanishing relation. Landau's fixed-argument formula under RH gives
+$$
+\sum_{0<\gamma\le T}e^{it\gamma}=O_t(T)\qquad(t\ne0)
+$$
+by taking the argument $\exp(|t|)$ and conjugating if necessary. Since $N_+(T)\sim T\log T/(2\pi)$, the mean square along these ordinates tends to the sum of squares of the distinct exponential coefficients. Thus this polynomial vanishes identically. Repeat for every rate.
+
+Consequently one can select $m+20$ ordinate columns even beyond any fixed finite prefix. The minor remains invertible nearby. Solve on these columns alone, leaving all other multipliers one. Continuity gives positive multipliers arbitrarily close to one for sufficiently small displacements. The size of that neighborhood may depend on the prefix and readings.
+
+### Exact identification at sampled event windows {#ou-prime-identify}
+
+Allow finite measurements even at the original event windows. A normalized cosine reading of value $c$ at position $t$ fixes the linear residual $F_1(t)-cF_0=0$ at its own window. Also allow fixed linear combinations of normalized readings within one window, cleared of their common denominator. Let $V$ span these measurement rows in the multiplier variables. For one event write its two table entries as $A_i(x_i)$ and choose signs $s_i$ so that $A_i(x_i)=s_iF_1(r)$ at the original event.
+
+The event stays exactly at its original window under every sufficiently small data-preserving perturbation if and only if $V$ contains all three rows
+$$
+F_3(r),\qquad A_1(x_1)-s_1 F_1(r),\qquad A_2(x_2)-s_2 F_1(r).
+$$
+Indeed these rows suffice by branch uniqueness. They are independent by the preceding rank proof, so three tailored scalar contrasts are necessary and sufficient when designed from the known event. Other windows cannot supply a missing row.
+
+For necessity, if containment fails, choose a finitely supported data-preserving direction with nonzero residual vector $(a,d_1,d_2)$ by column rank. First vary the four spatial slopes $P=F_3'(r),Q=F_1'(r),S_i=A_i'(x_i)$ independently near their original values while keeping all measured and event values fixed. This is possible because differentiating each cosine polynomial in the ordinate gives the spatial derivative row times its positive position divided by the ordinate, after stripping the Gaussian. Independence modulo constants gives independent sine polynomials. In a relation with value rows, strip the slowest Gaussian and divide by the ordinate. The Landau mean-square argument kills the sine terms, then the undivided relation kills the value terms. Repeat across windows and select a finite minor.
+
+At such a perturbed base, differentiation along the chosen direction at the original window gives
+$$
+\dot r=-a/P,\qquad \dot x_i=(s_i Q\dot r-d_i)/S_i .
+$$
+Use the event function $J=x_1^2+x_2^2-2r^2$ for a tie and $J=x_1-x_2$ for a handoff. Both partials in the crossing positions are nonzero. If $\dot J$ vanished for all nearby slope choices, varying each $S_i$ separately would force both numerators to vanish identically. Varying $Q$ then gives $a=d_1=d_2=0$, a contradiction. Thus arbitrarily near the original law there are data-preserving perturbations moving the event in either direction by transversality.
+
+For individual normalized cosine readings the sharp counts in chronological order are $6,8,6,8$. Start with $r,3r$ and include the positive harmonics of each table entry, namely $x,3x,5x$ for level five, $2x,4x,6x$ for six and $x$ for one. At each event the listed frequencies are pairwise separated by more than $0.001$ in scaled coordinates. This follows by repeating the interval Newton and branch tests over the four event brackets with cutoff 512. Every listed frequency occurs with nonzero coefficient in some required row, so omitting it violates containment. Conversely the listed readings span all three rows since the constant coefficient is fixed by vanishing at the original law. Thus fixing all four events takes 28 individual readings or 12 tailored contrasts in this local design.
+
+### Sharp local amplification {#ou-prime-amplification}
+
+Measure absolute error in $b$ against the maximum absolute change of the three residuals divided by mass, or of the individual normalized cosine readings. Keep all sampling positions and windows fixed. Write $J_b$ for the total derivative along the unperturbed crossing branches with respect to window parameter $b$. Set
+$$
+W_i=J_{x_i}/S_i,\qquad B=\sum_i s_i W_i,\qquad
+R=(J_r+BQ)/P,\qquad L=F_0/|J_b|.
+$$
+The sharp local constants for these two data norms are respectively
+$$
+K_c=L\left(|R|+\sum_i|W_i|\right),\qquad
+K_f=L\left(|3R/4-B|+|R|/4+\sum_i m_i|W_i|\right),
+$$
+where $m_i=11/16$ at level six and $m_i=1$ otherwise. In chronological order the 100-bit interval tests give
+$$
+\begin{array}{c|cc}
+ & K_c & K_f\\
+1&(8931,8951)&(9145,9166)\\
+2&(1206,1209)&(760,762)\\
+3&(1176,1179)&(704,706)\\
+4&(1655,1659)&(1121,1124)
+\end{array}
+$$
+
+Indeed the event displacement differential is $(Ra+\sum_i W_i d_i)/J_b$ by the preceding formulas. For the normalized residuals multiply the coefficients by mass. In the individual readings the shared fundamental contributes $3R/4-B$ before this factor, the third harmonic contributes $R/4$, and the other terms have disjoint support. Their nonconstant binomial coefficients sum to one except at level six, where the constant uses $5/16$.
+
+For either data vector $z$ of changes the absolute displacement is bounded by $(K+O(\|u\|_\infty))\|z\|_\infty$ with its corresponding constant. To see uniformity even for near cancellations, solve the three root equations and the event equation jointly in the four positions including the window. At the original positions the perturbed residual vector is the perturbed mass times the three normalized residuals, with zero event entry. Integrate the Jacobian on the segment to the perturbed solution. Its inverse differs from the original inverse by $O(\|u\|_\infty)$ by Gaussian domination, smooth dependence and $P S_1 S_2 J_b\ne0$. Finally the full row rank realizes the maximizing coefficient signs by finite weight variations to first order. This proves sharpness for local law perturbations.
+
+### A common precision budget {#ou-prime-budget}
+
+Consider the linearized experiment. Let $z$ collect changes in distinct normalized cosine readings, grouped by window. The four event differentials $v_e\cdot z$ have disjoint supports. Allow measurement rows $\|a_j\|_1\le1$ with positive precisions $\sum_j p_j=N$. The error model is a weighted Euclidean ball. The optimal worst absolute event error satisfies
+$$
+\inf\ \sup_{\sum_j p_j(a_j\cdot z)^2\le1}\ \max_e |v_e\cdot z|
+=\sqrt{\sum_e K_e^2/N},\qquad K_e=\|v_e\|_1 .
+$$
+
+Indeed put $t_e=\sum_j p_j(a_j\cdot\operatorname{sgn}v_e)^2$ with signs zero off support. Then $\sum_e t_e\le N$ by disjointness and row normalization. Testing each sign direction gives the lower bound $\max_e K_e/\sqrt{t_e}$, infinite if any denominator vanishes. The Landau rank argument permits all such infinitesimal changes. Allocate $N_e=NK_e^2/\sum_f K_f^2$ to event $e$, split proportionally to the absolute coefficients among its individual readings. Cauchy–Schwarz gives equality.
+
+Twelve designed contrasts attain the same bound while retaining exact local identification. In each three-dimensional residual row space complete $v_e$ to a basis with $u,w$. Split it into $v_e/3+\delta u,v_e/3+\delta w,v_e/3-\delta(u+w)$. The interval checks give nonzero coefficients throughout the event support, so for small positive $\delta$ these independent pieces have matching signs. Their norms sum to $K_e$. Normalize each by its norm and split $N_e$ in proportion to those norms. The same inequality applies.
+
+At $N=1$ the optimum lies in $(9272,9292)$ with $0.9727<N_1/N<0.9730$. Restricting instead to the original three residual rows per event, each normalized by its coefficient norm, replaces $K_e$ by $L(|R|+\sum_i(1+m_i)|W_i|)$ because the residual coordinates are independent. The corresponding optimum lies in $(13822,13852)$. These bounds concern the stated local budget model.
+
+### A finite perturbation radius {#ou-prime-finite-radius}
+
+Let $\tau=\|u\|_\infty/10^{-10}\le1$. Around each original event take radii $(10^{-6},10^{-6},10^{-6},10^{-5})$ in $(r,x_1,x_2,b)$ and use the maximum norm scaled by those radii. Each box contains exactly one solution of the corresponding four equations. Its window displacement satisfies
+$$
+|\Delta b_e|\le 1.37\cdot10^{-6}\tau,\qquad
+|\Delta b_e-(1+\theta_e)v_e\cdot z|\le3.84\cdot10^{-8}\tau ,
+$$
+where $\theta_e$ is the relative mass change at the original window, so $|\theta_e|\le10^{-10}\tau$. For either optimal design above, $|v_e\cdot z|$ is bounded by $9292\sqrt{\sum_j p_j(a_j\cdot z)^2/N}$. This certificate is local to the four boxes.
+
+Take the three unnormalized residuals followed by $J$ as system $G$. Enclose its Jacobian $A$ over the enlarged position and window intervals, multiplying each finite weight by $[1-10^{-10},1+10^{-10}]$ and enlarging the tail by the upper multiplier. Use the inverse $C$ of the midpoint matrix. The replay verifies $\|I-CA\|<0.014$ and $\|CG(y_0)\|\le0.135\tau$ at the original event $y_0$, using component bounds $F_0\|u\|_\infty(1,2,2,0)$ with original mass. It repeats first-root and recovery exclusions and strict inactive tests throughout the enclosures. Thus the iteration $y\mapsto y-CG(y)$ contracts into the box and gives scaled displacement at most $0.135\tau/0.986$.
+
+Both the inverse of the integrated perturbed Jacobian and the original inverse, applied to the same initial residual, differ from the preconditioned residual by at most $0.014\cdot0.135\tau/0.986$ in scaled norm. Subtract the two solutions of these linear systems and restore the window scale. The negative original inverse gives the linear reading formula multiplied by the perturbed-to-original mass ratio, proving the second bound.
+
+The same boxes give a quadratic refinement.
+$$
+|\Delta b_e-(1+\theta_e)v_e\cdot z|\le c_e\tau^2,\qquad
+(c_1,c_2,c_3,c_4)=(1.25\cdot10^{-9},9.5\cdot10^{-11},8\cdot10^{-11},9.3\cdot10^{-11}).
+$$
+
+In the first three scaled rows the initial shift bound plus $0.137$ times the defect row sum is below $0.017$. Thus the spatial and window displacements are bounded by $X\tau,Y\tau$ with $X=1.7\cdot10^{-8},Y=1.37\cdot10^{-6}$. For each numerator let $D$ with subscripts denote absolute termwise derivative bounds over the box, covering original and perturbed weights. Use the product rule with the first two phase derivatives of the cosine power bounded by $k,k^2$. For moments through order four the fourth-moment tail suffices, obtained as before with polynomial $a^6+6a^4+24a^2+48$.
+
+Expand the perturbed equations in position about the original event, retaining the original Jacobian. The derivative change at the center and the second-order remainder together cost at most the following per numerator, after factoring out $\tau^2$.
+$$
+10^{-10}(X D_x+Y D_b)+(X^2D_{xx}+2XYD_{xb}+Y^2D_{bb})/2.
+$$
+Sum these bounds within each residual. For the event equation use $4X^2$ at ties and zero at handoffs. Applying the entrywise absolute preconditioner to this vector, taking the scaled maximum norm and multiplying by $10^{-5}/0.986$ bounds the window component after inversion of the original Jacobian. The replay verifies the four constants above.
+
+### Excluding additional events {#ou-prime-global}
+
+For any fixed sequence of relative weight changes with $\|u\|_\infty\le10^{-10}$ there are exactly two distance ties and two changes of active recovery level on $[1,80]$. The four local solutions above exhaust them.
+
+Repeat the heat cover with cutoff numerator 8300 below $28$ and 9000 thereafter. Write $E$ for the second-moment tail bound plus the midpoint allowance. Increase the radius for each of $C,C_t,C_{tt}$ by
+$$
+10^{-10}(A_0+A_1+E).
+$$
+Indeed $v^d e^{-Hv^2}\le1+v^2$ for $d=0,1,2$, and on the omitted tail each is bounded by $v^2$. The heat identity still holds because each multiplier is independent of the window.
+
+The replay checks the first root, retained minimum and recovery exclusions across 95 blocks. In block coordinates the squared difference decreases strictly in $H$ on $[28,29]$ and increases strictly on $[77,78]$. The unnormalized sixth-level slack at the competing crossing decreases strictly on $[55,56]$ on the left and $[66,67]$ on the right. Each block therefore admits at most one event of its stated type. The earlier local certificates supply existence. Elsewhere the strict signs exclude further events. In the left handoff block the fifth candidate already gives a negative squared difference and moving left only decreases it. In the right handoff block both candidates give negative differences. Positive rescaling at block boundaries preserves all signs.
+
+### A common set of seven angles {#ou-prime-seven}
+
+In the commuting planar model put $c_j=C(j\sigma x)$ at each window, with the fixed relative weight changes above. For $0.99995\le b\le1.00005$ and $x$ in any of $[1.818,1.826],[1.9406,1.9408],[2.060,2.068]$, use the even twelve-point Fourier inversion
+$$
+w_k=\frac{1+2\sum_{j=1}^5 c_j\cos(\pi kj/6)+(-1)^k c_6}{12},\qquad 0\le k<12.
+$$
+At cutoff 8192 the interval replay gives $2\sum_{j=1}^5|c_j|+|c_6|<0.64$ including the perturbed tail. Thus every weight exceeds $0.03$. Merge opposite angles for real overlaps. Draw one of $k\pi/6$ for $0\le k\le6$ once for all six slots and add the independent mask shifts. Fourier inversion recovers all seven cosine moments including mass, hence the entire real overlap table for each fixed mask. This statement concerns planar observations only.
+
+Seven is minimal among fixed angles with adjustable probabilities on even one open window interval at fixed $x>0$. Indeed $1,c_1,\ldots,c_6$ are linearly independent as functions of $b$. A relation would extend to all positive windows by real analyticity, since the Gaussian sums converge locally normally near every positive window. As $b$ tends to infinity the lowest ordinate $\gamma_1$ dominates, so the same linear combination of $\cos(jb x\gamma_1/1024)$ tends to zero. This periodic polynomial must vanish identically. The observation curve therefore has affine dimension six. Even a countable fixed catalogue with adaptive selection of at most six angles cannot suffice, since each such affine span meets the curve only at isolated parameter values. A single fixed probability law on fixed angles gives a constant vector and cannot work across the interval.
+
+### One rational preparation {#ou-prime-rational-preparation}
+
+Use the [signed bilateral group](appendix-a-rational-orthogonal-gates.md) of 288 native actions. All Hurwitz pairs occur since the 24 squared pairs have kernel the two common signs. Set $v=(1+i+j+k)/2$ and $T(q)=iq\bar v$. Then $T^6=-I$ and, starting at $1$,
+$$
+\langle 1,T^m1\rangle
+=\cos(m\pi/2)\cos(m\pi/3)+\sin(m\pi/2)\sin(m\pi/3)/\sqrt3
+=\alpha\cos(m\pi/6)+(1-\alpha)\cos(5m\pi/6),
+\quad \alpha=(1+1/\sqrt3)/2.
+$$
+This follows by taking the scalar part. For the seven folded probabilities $p_k$ above, draw one power $T^k$ for all slots. Multiplication of the angle index by five modulo twelve followed by folding exchanges only indices one and five. Keep the other probabilities and replace the exchanged pair by
+$$
+\frac{p_1+p_5\pm\sqrt3(p_1-p_5)}2
+$$
+with plus for one. Both exceed $0.095$ throughout the three boxes by direct interval evaluation. This inverts the two-mode mixture exactly. Apply $T^6$ at masked selected slots. Orthogonality reduces every overlap to a signed power difference, giving the full averaged real table with one common rational preparation. The sampling probabilities may be real and depend on the clock. No matching of intermediate trajectories is assumed.
+
+### Timing the twelve powers {#ou-prime-timing}
+
+Use the [six-prime gate labels and constant-speed arcs](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md). Compile each power as a signed action on all inputs. Its shortest gate count is zero for the identity, three for $T^6$ and two otherwise. Require one common word length across powers, no waiting, and the same total duration on all inputs $T^j1$. The least length becomes four, achievable with total arc $10\pi/6$. Requiring all intermediate gate boundaries to coincide raises it to five, with 20 common duration profiles.
+
+Here is the finite enumeration. Store a pair of doubled Hurwitz units modulo simultaneous negation. Starting at identity multiply on the left by each of the 64 pairs at every step. Breadth first search visits 288 actions. For each transition compute the six overlaps of the old and new images of the first six orbit points, since the others are antipodes. Map $1,1/2,0,-1/2,-1$ to $0,2,3,4,6$ in arc units $\pi/6$. Retain each action and cumulative six-vector through depth three. No constant vector is then available for every power. For synchronized legs discard nonconstant transition vectors and retain the entire sequence of common entries. At depth four no profile is shared by all powers, though each power has a profile summing to ten. At depth five the shared profiles include $(2,2,2,3,3)$. These recursions are exhaustive since the current action determines all successor costs.
+
+Even this last profile allows the identity words $(6006,1001,1001,1,5005)$ and $(5,5,30,1,5005)$ in execution order. From $1$ their first boundary readings $qi\bar q$ are $-j$ and $-k$. Synchronized endpoints and clocks therefore leave an intermediate Hopf distinction.
