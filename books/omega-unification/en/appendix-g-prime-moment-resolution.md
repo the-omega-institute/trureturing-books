@@ -887,6 +887,40 @@ $$
 
 Using $\|L\|_{\rm F}\ge1$ and $g_\eta\ge0$ gives the matching scalar lower bound. The angular upper bound allows $\eta=\rho=O(a)$, where $g_\rho=0$, so the same inequality gives the angular lower bound. Since $h^2\sim2/M$ on these primitive integer preparations, the geometric call factor is also of order $M^2$.
 
+#### One-step gate choices resolve the blind Cayley bend {#ou-zeta-transport-native-cayley-bend}
+
+`MODEL / ARGUED` In the calibrated two-route experiment, ideal $j,k$ settings cannot distinguish the Cayley square's $j$-first bend from the diagonal. Actual one-step settings recover the distinction. Let $t=n/m\to0$ for coprime integers $m>n>0$, and put $h=2\arctan t$. Use $(++-,+--)$ for the setting tending to $j$ and either $(+++,++-)$ or $(+--,++-)$ for the setting tending to $k$. The angular thresholds are $h^4/8+O(h^5)$ and $h^3/4+O(h^4)$, respectively. At errors below any fixed fraction of the respective threshold, the full-spectrum geometric call factors are $h^{-8}$ and $h^{-6}$. Both routes use complete-word endpoint arcs with the same logarithmic clock. [Native Cayley square](appendix-a-native-cayley-projections.md#ou-native-rational-cayley-square)
+
+Start at $q=(1,t,t,t^2)/(1+t^2)$ and first use conjugation by $i$. This first body direction is $-j$. Put $c=\cos h$ and $s=\sin h$. The two body increments are $c-sj$ and $c-csi+s^2k$, obtained by multiplying each endpoint by the conjugate of its start on the left. Their product is $c^2-si-csj$. The triangle is right since the leg overlaps are $c$ and the diagonal overlap is $c^2$. The first tangent direction $-j$ crossed with the diagonal's imaginary part gives $-sk$. Its ambient lift is parallel on all sides, so the Levi-Civita relative rotation $U$ has axis $k$ up to sign and angle $\Phi=2\arctan(t^2)$ by spherical excess. If $V$ contains the ideal columns $j,k$, the image of $(U-I)V$ is a line. Choose a left frame $B$ carrying that line into the omitted analyzer direction $i$. Then $V^{\mathsf T}B V=V^{\mathsf T}BUV$, which also fits the flat world with frame $B$. [Right-triangle transport](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+For an actual setting with left and right trigram units $(L,R)$ use $v=r i\bar r$ with $r=\bar qLq\bar R$. All three overlaps equal $1/2$ at $t=0$. The change in each is at most $2\|q-1\|=2\sqrt2\,t/\sqrt{1+t^2}<1/2$ for $0<t\le1/6$, by unitarity of $L,R$ and the triangle inequality. This gives the strict guard. Write $v_j,v_k,v'_k$ for the three settings in the order given above. Write $r=r_0+r_i i+r_j j+r_k k$. The axis coordinates are $1-2(r_j^2+r_k^2)$, $2(r_i r_j+r_0 r_k)$, and $2(r_i r_k-r_0 r_j)$. Substitution of $q=1+t(i+j)+t^2(k-1)+O(t^3)$ gives
+
+$$
+\begin{aligned}
+v_j&=2ti+(1-2t^2)j+4t^2k+O(t^3),\\
+v_k&=2tj+(1-2t^2)k+O(t^3),\\
+v'_k&=k-4ti+2tj+O(t^2).
+\end{aligned}
+$$
+
+Here the $i$ coordinate of $v_k$ has no quadratic term. The omitted unit normal $\nu$ is the normalized cross product of the two setting vectors. Its $k$ component is $4t^2+O(t^3)$ with $v_k$ and $4t+O(t^2)$ with $v'_k$. With $d=\sin(\Phi/2)=t^2/\sqrt{1+t^4}$, put $a=d|\nu\cdot k|$. Thus $a=4t^4+O(t^5)$ or $4t^3+O(t^4)$, and $a/d=O(t)$. Fresh copies of $q$ allow both axes as independently selected inputs and analyzers. On the odd-odd minimum shell, left translation by its Hurwitz unit conjugates each $L$ by that unit and preserves $r$ and the guard. [One-step Hopf settings](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+For either pair the exact quantities $\rho,g_\eta$ of the common-frame experiment satisfy
+
+$$
+\rho=a/2+O(at),\qquad
+g_\eta=(a-2\eta)_+/\sqrt2+O_{C_0}(at)
+\quad (0\le\eta\le C_0a).
+$$
+
+To prove this with nonorthogonal settings, let $V$ have the actual columns and choose orthonormal $e,f$ in their plane with $f$ the normalized projection of $k$ and $e=j+O(t)$. Then $f=k+O(t)$, $V=(e,f)(I+O(t))$, and $D=U-I$ obeys $D^{\mathsf T}D=4d^2(I-kk^{\mathsf T})$. Hence $De,Df$ are orthogonal of lengths $2d,2a$. The identity $D z=\sin\Phi\, k\times z+(1-\cos\Phi)(k(k\cdot z)-z)$, with the sign of $\Phi$ chosen for $U$, gives $De/(2d)=\pm\nu+O(t)$. For $f$ the first term has direction $\pm e$ and length $|\sin\Phi|\,|\nu\cdot k|$. The second term has length $(1-\cos\Phi)|\nu\cdot k|$. Thus $Df/(2a)=\pm e+O(t)$.
+
+For an upper bound choose $B$ sending $De/(2d)$ to $\nu$ and $Df/(2a)$ to $(e+f)/\sqrt2$. Both $Be,Bf$ are then within $O(t)$ of two orthonormal balanced vectors in the analyzer plane. Write the two alternative effective rotations as $B,BU$, absorbing the first route into the common left frame. The two flat rotations agree. Choose their shared rotation $A=BS$, where $S$ is the plane rotation through a signed angle $a$ with sign chosen so $B(S-I)f=BDf/2+O(at)$. The change on $e$ has length $a+O(a^2)$ along $Bf$ up to $O(a^2)$. Thus all center discrepancies are at most $a/\sqrt2+O(at)$, including when returning from $e,f$ to the actual columns. The polar sines are $1/\sqrt2+O(t)$. Cosine interval movements give the scalar upper bound and the polar differences give the angular upper bound.
+
+At a minimizing pair for $g_\eta$, each alternative center is $O_{C_0}(a)$ from the flat center. Consequently $V^{\mathsf T}BDV=O_{C_0}(a)$ and $V^{\mathsf T}BDe=O_{C_0}(a)$. The direction $BDe/(2d)$ lies within $O_{C_0}(t)$ of $\pm\nu$. By orthogonality the measured norm of $BDf$ is $2a+O_{C_0}(at)$. The actual second input has coefficients $1+O(t)$ along $f$ and $O(t)$ along $e$, so its measured change still has norm $2a+O_{C_0}(at)$. Before applying $B$, the actual second input makes angle $\pi/2+O(t)$ with $De$. The corresponding two-coordinate center at the first label therefore has norm $1+O_{C_0}(t)$, as do the two other centers within $O_{C_0}(a)$ of it. For each, the polar-sine vector has norm $1+O_{C_0}(t)$. Connecting the alternative centers through the flat center uses four moves of norm at most $\eta(1+O_{C_0}(t))+O(\eta^2)$ and two gaps of norm at most $\sqrt2 g_\eta$. This gives $2a\le4\eta+2\sqrt2 g_\eta+O_{C_0}(at)$. The scalar lower bound follows, and at $\eta=\rho=O(a)$ the vanishing gap gives the angular lower bound. At the true threshold the closed intervals permit exact ambiguity. Below a fixed fraction of the threshold, the inherited spectral comparison uses $g_\eta\asymp a$ and, at finite height, scalar precision $g_\eta/16$. [Signed spectral comparison](#ou-zeta-transport-finite-signed-queries)
+
+Among one-step settings whose guard margin stays positive as $t\to0$, the cubic threshold has the best possible order. Every such axis is $O(t)$ from one of $\pm j,\pm k$ by the seed classification and the smooth finite gate alphabet. Write the alternative rotations symmetrically as $BU^{-1/2},BU^{1/2}$. Choose $A=B$ to be rotation by $\pi/4$ about $i$. It preserves the limiting measurement plane and puts all limiting scalar magnitudes at $1/\sqrt2$. The skew part of $U^{\pm1/2}$ is $\pm d[k]_\times$, which sends the limiting input plane into the missing direction $i$. Its measured entries are thus $O(dt)$, and the symmetric part minus the identity is $O(d^2)$. All polar differences are $O(t^3)$, simultaneously for the entire menu. The pair using $(+--,++-)$ attains this order.
+
 #### Complementary connections on mirrored folds
 
 For the two reflected folds, compare $\mu=1-\lambda$ with $0<\lambda<1$, $\lambda\ne1/2$. The two parameters have equal principal angles for their relative rotations. Their labeled relative rotations are separated by
