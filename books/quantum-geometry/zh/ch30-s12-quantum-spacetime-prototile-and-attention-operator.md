@@ -308,7 +308,7 @@ $$
 
 <span id="robin-direction-preparations"></span>
 
-**由截零误差得到的方向律。** 采用 §39.11 的两种方向律 $P,Q_N$。记 $z_t$ 为末尾零四进位数，令 $c=2/(3\pi^2)$。由 $v_2(q_t)=2z_t+O(1)$ 和奇部约数比介于 $1$ 与 $O(\ln t)$，$(-y)_+$ 与 $z_t/3$ 的逐项差值绝对值至多为 $O(1+\ln\ln t+\min(z_t,C_0\ln t))$，其中 $C_0$ 为绝对常数。子步 $s$ 的零串入口在年龄 $j$ 处的条件尾为 $H_s/((j+u_s)(j+v_s))$，其中 $0<u_s,v_s\le2$、$H_s=u_sv_s$。每个子步的入口权重平均几乎必然趋于 $4/\pi^2$。 [零串尾与入口权重](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)
+**由截零误差得到的方向律（Loning）。** 采用 §39.11 的两种方向律 $P,Q_N$。记 $z_t$ 为末尾零四进位数，令 $c=2/(3\pi^2)$。由 $v_2(q_t)=2z_t+O(1)$ 和奇部约数比介于 $1$ 与 $O(\ln t)$，$(-y)_+$ 与 $z_t/3$ 的逐项差值绝对值至多为 $O(1+\ln\ln t+\min(z_t,C_0\ln t))$，其中 $C_0$ 为绝对常数。子步 $s$ 的零串入口在年龄 $j$ 处的条件尾为 $H_s/((j+u_s)(j+v_s))$，其中 $0<u_s,v_s\le2$、$H_s=u_sv_s$。每个子步的入口权重平均几乎必然趋于 $4/\pi^2$。 [零串尾与入口权重](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)
 
 将 $j$ 乘以条件尾，在一个模三的余数类上求和，可知入口 $s$ 截至第 $T$ 帧贡献的整帧年龄期望为 $(H_s/3)\ln(1+3T-s)+O(H_s)$。用 $\ln T$ 替换所有对数共损失 $O(T)$，因为 $H_s\le4$ 且 $\sum_{j\le3T}|\ln(j/T)|=O(T)$。跨过某个固定前缀的初始零串具有倒平方尾，期望贡献仅为 $O(\ln T)$。对入口权重用有界收敛，得到 $\mathbb E\sum_{t\le T}z_t\sim(4/\pi^2)T\ln T$。在任一固定的正面积前缀下，条件期望也有同一首项。
 
@@ -320,7 +320,7 @@ $$
 
 <span id="robin-direction-visible-frames"></span>
 
-**只读记录的首段。** 令 $m=\lfloor\theta N\rfloor$、$\lambda(\theta)=\min(1,\max(0,\ln\theta/\ln64))$。把 $G_N$ 拆成截至 $m$ 的已见贡献 $U$ 与之后的贡献 $V$，两者仍用整窗分母。前面的估计给出 $U/\ln N$ 依概率趋于 $c\lambda(\theta)$，且 $\mathbb E V/\ln N\to2c(1-\lambda(\theta))$。
+**只读记录的首段（Loning）。** 令 $m=\lfloor\theta N\rfloor$、$\lambda(\theta)=\min(1,\max(0,\ln\theta/\ln64))$。把 $G_N$ 拆成截至 $m$ 的已见贡献 $U$ 与之后的贡献 $V$，两者仍用整窗分母。前面的估计给出 $U/\ln N$ 依概率趋于 $c\lambda(\theta)$，且 $\mathbb E V/\ln N\to2c(1-\lambda(\theta))$。
 
 对 $\theta<64$，在 $m$ 之后等待至多 $\epsilon N$ 帧，找一个末位为中心的整帧。由比例窗口的间隔估计，这段内几乎必然最终有正比于 $N$ 的平衡入口。从相隔的入口试下一帧的中心位，各次条件成功概率都有正下界，故全部失败的概率至多为 $\exp(-c_1N)$，其中 $c_1>0$。这样的等待因而以趋一概率成功。 [比例窗口中的平衡入口](appendix-j-s02-klein64-path-sampling.md#klein64-robin-short-window-band)
 
@@ -330,9 +330,19 @@ $$
 
 为证上界，选取可见成功率严格高于 $r$ 的 $\theta$。第 $m$ 层边界的弧位于至多 $3\cdot64^m$ 个大圆上。围绕这些大圆取宽 $N^{-2}64^{-m}$ 的带，$P$ 质量为 $O(N^{-2})$。由 $G_N=O(N)$ 且 $\mathbb E_PG_N\asymp\ln N$，其 $Q_N$ 质量为 $O(1/(N\ln N))$。三轴估计使用数量级为 $N^5\,64^{2m}$ 的份数，由有界变量集中不等式，估计误差以趋一概率小于带宽。按估得的前缀判决可渐近达到可见最优值，给出所需的指数上界。
 
+对 $1/2<r<3/4$，令 $\theta_r=64^{4r-2}$，并记三个切分都选择中心的整帧在平稳律下的概率为 $p$。在耦合下界与估计上界分别从下方、上方趋近 $\theta_r$，得到
+
+$$
+2p\ln3\,\theta_r
+\ \le\ \liminf_{N\to\infty}\frac{\ln K_N(r)}{N}
+\ \le\ \limsup_{N\to\infty}\frac{\ln K_N(r)}{N}
+\ \le\ 2\ln64\,\theta_r .
+$$
+全中心帧的平面面积份额为 $1/64$。不变密度相对于归一平面面积处处至少为 $27/(4\pi^2)$，因此 $p\ge27/(256\pi^2)$。
+
 <span id="robin-direction-frame-budget"></span>
 
-**把帧分给独立重抽的方向。** 记 $c(x)=1-\lambda(x)/2$、$c(0)=1$。用 $\lfloor BN\rfloor$ 帧读取 $H$ 条独立方向，成功率极限为
+**把帧分给独立重抽的方向（Loning）。** 记 $c(x)=1-\lambda(x)/2$、$c(0)=1$。用 $\lfloor BN\rfloor$ 帧读取 $H$ 条独立方向，成功率极限为
 $$
 1-\frac12\min_{\theta_j\ge0,\ \sum_{j=1}^H\theta_j\le B}\prod_{j=1}^Hc(\theta_j).
 $$

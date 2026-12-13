@@ -308,7 +308,7 @@ For example, read blueprint gate $22=112_4$ from the root and then repeat $54=31
 
 <span id="robin-direction-preparations"></span>
 
-**Direction laws from the clipping error.** Use the two laws $P,Q_N$ from §39.11. Write $z_t$ for the trailing number of zero base-four digits and $c=2/(3\pi^2)$. Since $v_2(q_t)=2z_t+O(1)$ and the odd divisor ratio lies between $1$ and $O(\ln t)$, the pointwise difference between $(-y)_+$ and $z_t/3$ is bounded by $O(1+\ln\ln t+\min(z_t,C_0\ln t))$ for an absolute $C_0$. On a zero-run entrance at substep $s$, the conditional tail has the form $H_s/((j+u_s)(j+v_s))$ at age $j$, with $0<u_s,v_s\le2$ and $H_s=u_sv_s$. The entrance weights have mean per substep $4/\pi^2$ almost surely. [Zero-run tails and entrance weights](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)
+**Direction laws from the clipping error (Loning).** Use the two laws $P,Q_N$ from §39.11. Write $z_t$ for the trailing number of zero base-four digits and $c=2/(3\pi^2)$. Since $v_2(q_t)=2z_t+O(1)$ and the odd divisor ratio lies between $1$ and $O(\ln t)$, the pointwise difference between $(-y)_+$ and $z_t/3$ is bounded by $O(1+\ln\ln t+\min(z_t,C_0\ln t))$ for an absolute $C_0$. On a zero-run entrance at substep $s$, the conditional tail has the form $H_s/((j+u_s)(j+v_s))$ at age $j$, with $0<u_s,v_s\le2$ and $H_s=u_sv_s$. The entrance weights have mean per substep $4/\pi^2$ almost surely. [Zero-run tails and entrance weights](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)
 
 The expected age contributed at frame boundaries through frame $T$ by an entrance at $s$ is $(H_s/3)\ln(1+3T-s)+O(H_s)$, by summing $j$ times the tail on one residue class modulo three. Replacing these logarithms by $\ln T$ costs $O(T)$, because $H_s\le4$ and $\sum_{j\le3T}|\ln(j/T)|=O(T)$. Any initial run crossing a fixed prefix adds only $O(\ln T)$ in expectation by its inverse-square tail. Bounded convergence for the entrance weights now gives $\mathbb E\sum_{t\le T}z_t\sim(4/\pi^2)T\ln T$, also conditional on any fixed positive-area prefix.
 
@@ -320,7 +320,7 @@ It follows that $Q_N$ tends to $P$ on each fixed cell and hence weakly, by appro
 
 <span id="robin-direction-visible-frames"></span>
 
-**Reading an initial part of the record.** Let $m=\lfloor\theta N\rfloor$ and set $\lambda(\theta)=\min(1,\max(0,\ln\theta/\ln64))$. Split $G_N$ into its contribution $U$ through $m$ and later contribution $V$, with the same window denominator for both. The preceding estimates give $U/\ln N\to c\lambda(\theta)$ in probability and $\mathbb E V/\ln N\to2c(1-\lambda(\theta))$.
+**Reading an initial part of the record (Loning).** Let $m=\lfloor\theta N\rfloor$ and set $\lambda(\theta)=\min(1,\max(0,\ln\theta/\ln64))$. Split $G_N$ into its contribution $U$ through $m$ and later contribution $V$, with the same window denominator for both. The preceding estimates give $U/\ln N\to c\lambda(\theta)$ in probability and $\mathbb E V/\ln N\to2c(1-\lambda(\theta))$.
 
 For $\theta<64$, wait up to $\epsilon N$ frames after $m$ for a frame ending at a center. Use the marks and the conditional center probability at balanced frames. In an interval of $\epsilon N$ frames the mark-gap estimate for proportional windows gives order $N$ aligned balanced entrances almost surely eventually. Testing a center at the next frame from spaced entrances leaves conditional failure probability at most $\exp(-c_1N)$ for some $c_1>0$. Thus the wait succeeds with probability tending to one. [Balanced entrances in proportional windows](appendix-j-s02-klein64-path-sampling.md#klein64-robin-short-window-band)
 
@@ -330,9 +330,19 @@ The visible likelihood $L_{N,m}=\mathbb E_P(G_N\mid\mathcal F_m)/\mathbb E_PG_N$
 
 For the upper bound, take $\theta$ giving visible success strictly above $r$. The depth-$m$ boundary consists of arcs from at most $3\cdot64^m$ great circles. A band of width $N^{-2}64^{-m}$ around them has $P$ mass $O(N^{-2})$ and $Q_N$ mass $O(1/(N\ln N))$ since $G_N=O(N)$ and $\mathbb E_PG_N\asymp\ln N$. Three-axis estimation with order $N^5\,64^{2m}$ copies has error below this width with probability tending to one by bounded-variable concentration. The resulting prefix decision attains the visible success asymptotically. This proves both exponential bounds.
 
+For $1/2<r<3/4$, set $\theta_r=64^{4r-2}$ and let $p$ be the stationary probability that all three cuts of a frame choose the center. Approaching $\theta_r$ from below in the coupling bound and from above in the estimation bound gives
+
+$$
+2p\ln3\,\theta_r
+\ \le\ \liminf_{N\to\infty}\frac{\ln K_N(r)}{N}
+\ \le\ \limsup_{N\to\infty}\frac{\ln K_N(r)}{N}
+\ \le\ 2\ln64\,\theta_r .
+$$
+The all-center frame has planar area fraction $1/64$. The invariant density relative to normalized planar area is at least $27/(4\pi^2)$, so $p\ge27/(256\pi^2)$.
+
 <span id="robin-direction-frame-budget"></span>
 
-**Allocating frames across independent directions.** Put $c(x)=1-\lambda(x)/2$, with $c(0)=1$. Across $H$ independent draws and a total budget of $\lfloor BN\rfloor$ frames, the limiting success is
+**Allocating frames across independent directions (Loning).** Put $c(x)=1-\lambda(x)/2$, with $c(0)=1$. Across $H$ independent draws and a total budget of $\lfloor BN\rfloor$ frames, the limiting success is
 $$
 1-\frac12\min_{\theta_j\ge0,\ \sum_{j=1}^H\theta_j\le B}\prod_{j=1}^Hc(\theta_j).
 $$
