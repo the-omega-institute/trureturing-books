@@ -215,6 +215,25 @@ The full proof is checked by the Lean kernel.
 
 **Direct derivation.** For $0<c<1$, the four corner triangles have equal area, and coordinate reflections preserve $Q$. In each triangle intrinsic area is $\sqrt3$ times projected area. The factor cancels when we normalize. Thus for Bell-diagonal states of concurrence $c$ sampled uniformly by intrinsic area, $\mathbb E[(S_{\max}/2)^2\mid C=c]$ equals the displayed ratio. Setting $c=0$ gives the mean $13/27$ on a limiting triangular face. Under uniform volume on the Bell tetrahedron, the event $C=0$ is the separable octahedron, so its conditional measure is the octahedron's normalized volume. Taking $c\uparrow1$ in the polynomial gives the limit $2$. The triangular side length is proportional to $1-c$, so the slice contracts to the four Bell vertices, each with squared half-score $2$.
 
+The same projected coordinates also give the mean squared half-score under uniform volume sampling.
+
+::: {.theorem #thm-bell-diagonal-chsh-volume-second-moments title="Volume means of the squared CHSH half-score for Bell-diagonal states" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment.octahedron_score_second_moment D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment.tetrahedron_score_second_moment"}
+Let $Q$ be the squared CHSH half-score defined above. Three-dimensional Lebesgue volume in Bell-diagonal correlation coordinates gives
+$$
+\frac{\displaystyle\int_{\mathcal O}Q\,dV}{\operatorname{vol}(\mathcal O)}=\frac{13}{45},
+\qquad
+\frac{\displaystyle\int_{\mathcal T}Q\,dV}{\operatorname{vol}(\mathcal T)}=\frac{47}{90}.
+$$
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-volume-second-moments}
+In one nonnegative octant of the separable octahedron let $s=x+y+z$. The map $(s,x,y)\mapsto(x,y,s-x-y)$ has determinant $1$. At fixed $s$ the projected triangle is the zero-concurrence chart dilated by $s$. Its area and $Q$ each contribute a factor $s^2$, so its score integral is $(13/54)s^4$. Integrating over $0\le s\le1$ gives $13/270$. Reflections identify the eight octants and give the octahedron integral $52/135$.
+
+The tetrahedron also has four positive-concurrence corners. In each corner $s=1+2c$. Multiply $ds=2\,dc$ by the projected area $(1-c)^2/2$ and the area mean in [@thm-bell-diagonal-chsh-slice-second-moment]. Integrating over $0<c<1$ gives a contribution of $34/135$ per corner. Adding the separable region gives $188/135$ for the whole tetrahedron. Dividing by the corresponding volumes $4/3$ and $8/3$ yields the two means.
+
+The full proof is checked by the Lean kernel.
+:::
+
 ### 13.2.1.2 Pure-State Pythagorean Lock and Rational Families {#sec-ch13-2-1-2-pure-state-pythagorean-lock}
 
 Turn now to an arbitrary normalized two-qubit pure state $\lvert\psi\rangle = \sum_{i,j=0}^1 c_{ij}\lvert ij\rangle$, arranged as the $2 \times 2$ amplitude matrix $A = (c_{ij})$ with $\|A\|_F^2 = 1$. Summing over the second or first index gives the reduced marginals $\rho_A = A A^*$ and $\rho_B = A^T \overline{A}$: both have trace $1$ and determinant $|\det A|^2$, hence the same two-point spectrum $\frac{1 \pm \sqrt{1 - C^2}}{2}$, where $C(\psi) := 2|\det A| = 2|c_{00}c_{11} - c_{01}c_{10}| \in [0, 1]$ is the pure-state concurrence (Wootters 1998, Eq. (7)). Comparing with the single-qubit Bloch determinant $\det\rho_A = \frac{1 - \|\vv{r}\|^2}{4}$ shows that both local Bloch lengths coincide and satisfy the exact Pythagorean lock $\|\vv{r}\|^2 + C(\psi)^2 = 1$; combining this with the Pauli orthogonality identity $4\Tr(\rho^2) = 1 + \|\vv{r}\|^2 + \|\vv{s}\|^2 + \|T\|_F^2 = 4$ locks the squared Frobenius norm of the correlation sector to $\|T\|_F^2 = 1 + 2C(\psi)^2$.
@@ -289,6 +308,6 @@ Writing $\rho_{\mathrm{cl}} := \mathrm{classicalCorrelatedDensity} = \frac{1}{4}
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**Evidence boundary.** The evidence for the whole-volume CHSH tail and its endpoint limit is recorded in [@thm-bell-diagonal-chsh-tetrahedron-tail]. The same tail at $b=1$ gives the violating volume fraction above. The conditional distribution and cubic upper tail on the separable octahedron are checked in [@thm-separable-bell-octahedron-chsh-distribution]. The fixed-concurrence distribution and violation fraction have their own Lean citations in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation]. The mean of the squared half-score at fixed concurrence is checked in [@thm-bell-diagonal-chsh-slice-second-moment]. The separable volume ratio, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples use the written arguments and sources cited above.
+**Evidence boundary.** The evidence for the whole-volume CHSH tail and its endpoint limit is recorded in [@thm-bell-diagonal-chsh-tetrahedron-tail]. The same tail at $b=1$ gives the violating volume fraction above. The conditional distribution and cubic upper tail on the separable octahedron are checked in [@thm-separable-bell-octahedron-chsh-distribution]. The fixed-concurrence distribution and violation fraction have their own Lean citations in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation]. The mean of the squared half-score at fixed concurrence is checked in [@thm-bell-diagonal-chsh-slice-second-moment]. The uniform-volume means are checked in [@thm-bell-diagonal-chsh-volume-second-moments]. The separable volume ratio, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples use the written arguments and sources cited above.
 
 This quantifies how central marginals, correlation tensors, and partial-transpose ranks layer separable, entangled CHSH-local, and CHSH-violating states. Carrying $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ and the contrast between $\rho_{\mathrm{cl}}$ and $\lvert\Phi^+\rangle$ directly into operator algebra, [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) next squares the CHSH operator to show how the excess beyond the classical bound $2$ arises from the commutator area of noncommuting measurements on both sides.
