@@ -122,6 +122,40 @@ $$
 
 Huang、Doherty 与 Flammia 推导了不等相干旋转的正向逻辑信道。Wagner 等人利用综合征关联和 Fourier 矩识别二元或泡利错误参数。这里刻画闭参数区间上带符号相干项和逻辑翻转概率的联合可达集合。[正向信道](https://arxiv.org/pdf/1805.08227) · [二元错误率反演](https://arxiv.org/pdf/2010.02243#page=6) · [泡利矩的可识别性](https://arxiv.org/pdf/2107.14252#page=12)
 
+**测得的综合征能区分哪些逻辑态**
+
+仍用重复编码与独立旋转，现取 $n\ge2$，各旋转角可为任意实数。对逻辑密度矩阵 $\rho$，记 $P_\rho(s)$ 为校正前相邻 $ZZ$ 校验结果 $s=(s_1,\ldots,s_{n-1})$ 的概率。令独立符号 $Z_i$ 的均值为 $\cos\theta_i$，记 $q_\theta(s)$ 为 $(Z_iZ_{i+1})_{i=1}^{n-1}$ 的分布。若 $n$ 为偶数，令 $\chi(s)=\prod_{j=1}^{n/2}s_{2j-1}$，即互不相交的相邻配对上测得的校验符号之积。
+
+::: {.theorem #thm-repetition-syndrome-born-law title="奇数和偶数长度的综合征测量分布" lean="D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_odd D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_even"}
+$n$ 为奇数时，每个逻辑输入都满足 $P_\rho(s)=q_\theta(s)$。$n$ 为偶数时，
+$$
+P_\rho(s)=q_\theta(s)+\frac{(-1)^{n/2}}{2^{n-1}}\,\chi(s)
+\left(\prod_{i=1}^n\sin\theta_i\right)\operatorname{Tr}(\rho X).
+$$
+:::
+
+::: {.proof #pf-repetition-syndrome-born-law}
+取属于该综合征的一个计算基位串，令 $E$ 为取值为一的位点集合。第一位与全部相邻校验决定整个位串，故同一结果恰含 $E$ 和 $E^c$ 两个基向量。令 $a_E$ 为各位点振幅之积，在 $E$ 上取 $-i\sin(\theta_i/2)$，其余取 $\cos(\theta_i/2)$。将旋转后的编码限制到这两个基向量对应的行，得到矩阵 $a_E I+a_{E^c}X$。对输入 $\rho$ 应用玻恩规则，得到两个模平方与干涉项 $2\operatorname{Re}(\overline{a_E}a_{E^c})\operatorname{Tr}(\rho X)$。两个模平方相加即 $q_\theta(s)$。
+
+逐位相乘得到 $\overline{a_E}a_{E^c}=(-i)^n(-1)^{|E|}2^{-n}\prod_i\sin\theta_i$。长度为奇数时其实部为零。长度为偶数时，每个位点在互不相交的相邻配对中恰出现一次，故 $(-1)^{|E|}=\chi(s)$，相位为实数。这就给出带符号的干涉修正。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-repetition-syndrome-total-variation title="保留一个奇偶位即可保留综合征的总变差距离" lean="D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_odd D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_even_tv D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.chi_preserves_tv D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.x_eigenstates_even_tv"}
+在同一组角度下比较两个逻辑输入。长度为奇数时，两个分布的总变差距离 $d_{\mathrm{TV}}(P_\rho,P_\sigma)=\tfrac12\sum_s|P_\rho(s)-P_\sigma(s)|$ 为零。长度为偶数时，
+$$
+d_{\mathrm{TV}}(P_\rho,P_\sigma)
+=\tfrac12\left|\prod_i\sin\theta_i\right|
+\left|\operatorname{Tr}(\rho X)-\operatorname{Tr}(\sigma X)\right|.
+$$
+只记录一位 $\chi(s)$ 所得的两个分布具有相同的距离。长度为偶数时，逻辑 $X$ 的两个本征态对应的距离为 $\left|\prod_i\sin\theta_i\right|$。
+:::
+
+::: {.proof #pf-repetition-syndrome-total-variation}
+两条分布相减时，$q_\theta$ 抵消。偶数长度下，剩余的概率差是一个常数乘以 $\chi(s)$。共 $2^{n-1}$ 个结果，各自的绝对差相同，求和恰好约去相应的分母。在同一符号组内，各差值同号或为零，所以先求和再取绝对值仍得到同一结果。逻辑 $X$ 两个本征态的期望值分别为 $+1$ 和 $-1$。 完整证明由 Lean 内核检查。
+:::
+
+两个位点时，结果 $s_1$ 对应的干涉系数为 $-s_1\sin\theta_1\sin\theta_2/2$。偶数长度下，若所有角度都是 $\pi/2$，两个 $X$ 本征态各自确定地产生相反的 $\chi$。只要有一个 $\sin\theta_i$ 为零，所有逻辑输入的综合征分布就相同。Huang、Doherty 与 Flammia 的前向推导给出了统一角和非统一角下的互补分支振幅。这里进一步求出两个测量分布的距离，并证明互不相交配对的校验符号之积精确保留该距离。 [Huang–Doherty–Flammia，式 (34)–(37)](https://arxiv.org/pdf/1805.08227#page=10)
+
 正交综合征只是最透明的坐标形状：它把系数矩阵先验地写成对角形式。冻结源码还给出了不要求对角化的有限矩形版本。其输入 $E_a$ 是 $n\times d$ 矩阵，输出恢复算子是 $d\times n$ 矩阵；因此它真正跨越了物理空间与逻辑空间的维数边界。
 
 ::: {.theorem #thm-finite-kraus-recovery-sufficiency title="有限矩形 Kraus 标量条件给出充分的实际恢复" lean="D5/S3/Quantum/Recovery/FiniteKrausReversibility.scalar_products_construct_left_inverse"}
