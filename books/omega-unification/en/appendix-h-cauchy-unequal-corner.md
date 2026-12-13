@@ -158,7 +158,42 @@ Termwise integration of the product of two finite Cauchy determinant expansions 
 
 The minor therefore has the sign of $V(A)V(C)$. A repeated entry in either tuple makes the minor vanish. For output and input coordinates $U,X$ that are each strictly increasing in $(0,m)$, set $A_i=U_i+\delta$ and $C_i=2N+X_i-\delta$ to get a strictly positive minor. This covers the endpoints $\delta=0$ and $\delta=N$.
 
-The tail estimate controls the error from the part of the longer side beyond the square. On the square itself, use the shifted Carleman operator for comparison. For real $a>0$ and $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
+### Log Curvature of the Ordered Minors {#sec-ou-cauchy-tail-minor-curvature}
+
+Write the shift as $a=ib$ and let $b$ range over the full closed interval $[-N,N]$. Fix $N,m>0$ and an integer $k\ge1$, and write $\Omega_k(m)=\{0<u_1<\cdots<u_k<m\}$. For $U,X\in\Omega_k(m)$, set
+
+$$
+K_b(U,X)=\det\!\left[
+  \int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}
+\right]_{i,j=1}^k,\qquad
+L_{U,X}(b)=\log K_b(U,X).
+$$
+
+The sign factorization gives $K_b(U,X)>0$. For each fixed pair of tuples, the denominator offsets remain positive at $b=\pm N$, so the endpoint derivatives are ordinary real derivatives. Let $C_k=k^2(3k^2-1)/((4k^2-1)(N+m)^2)$.
+
+::: {.theorem #thm-ou-cauchy-compound-sharp-curvature lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_curvature_sInf" title="Exact infimum of log curvature"}
+
+The infimum of $L_{U,X}''(b)$ over $b\in[-N,N]$ and $U,X\in\Omega_k(m)$ is $C_k$.
+
+:::
+
+::: {.theorem #thm-ou-cauchy-tail-minor-curvature-sequences lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_minimizing_iff" title="Sequences approaching the curvature infimum"}
+
+If $b_n\in[-N,N]$ and $U_n,X_n\in\Omega_k(m)$ for every $n$, then $L_{U_n,X_n}''(b_n)\to C_k$ if and only if $b_n\to0$ and every coordinate of both tuples tends to $m$.
+
+:::
+
+Under the tilted law in the compactified integral, the curvature is the mean of the second derivative in $b$ of the log reciprocal product plus the variance of its first derivative. A positive fourth moment controls the sum of squared offsets and forces the coalescence. Two identical, strictly increasing tuples can approach $m$ from below at zero shift, so admissible values approach the infimum.
+
+::: {.theorem #thm-ou-cauchy-tail-minor-chord-modulus lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest" title="Best common convexity modulus on the closed interval"}
+
+The largest real $C$ for which $b\mapsto L_{U,X}(b)-Cb^2/2$ is convex on $[-N,N]$ for every $U,X\in\Omega_k(m)$ is $C_k$.
+
+:::
+
+### Bounds for Real Regularization
+
+Return to the real regularization parameter $a>0$. The tail estimate controls the error from the part of the longer side beyond the square. On the square, use the shifted Carleman operator for comparison. For $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
 
 $$
 K_S(u,v)=\frac{1}{a-i(u+v)},\qquad K_{B_a}(u,v)=\frac{1}{a+u+v}.
