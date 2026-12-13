@@ -261,6 +261,7 @@
       - [原生源保持回返的逐点渐近](appendix-h-native-pointwise-return.md)
     - [固定原生轨道的统一负反射证书](appendix-h-native-uniform-reflection-certificate.md)
     - [H.2.2 具有正反射型的随机化 Hopf 读数](appendix-h-randomized-hopf-readout.md)
+      - [延迟霍普夫读出的连续校准](appendix-h-hopf-continuous-calibration.md)
     - [H.2.3 圆弧体内在度量上的正转移](appendix-h-actual-guarded-intrinsic-epoch.md)
       - [实际 θ 素数幂钟的精确误差](appendix-h-actual-theta-clock-errors.md)
       - [用高斯零点尾读取重叠钟](appendix-h-gaussian-clock-readout.md)
