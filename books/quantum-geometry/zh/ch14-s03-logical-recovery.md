@@ -137,7 +137,7 @@ $$
 ::: {.proof #pf-repetition-syndrome-born-law}
 取属于该综合征的一个计算基位串，令 $E$ 为取值为一的位点集合。第一位与全部相邻校验决定整个位串，故同一结果恰含 $E$ 和 $E^c$ 两个基向量。令 $a_E$ 为各位点振幅之积，在 $E$ 上取 $-i\sin(\theta_i/2)$，其余取 $\cos(\theta_i/2)$。将旋转后的编码限制到这两个基向量对应的行，得到矩阵 $a_E I+a_{E^c}X$。对输入 $\rho$ 应用玻恩规则，得到两个模平方与干涉项 $2\operatorname{Re}(\overline{a_E}a_{E^c})\operatorname{Tr}(\rho X)$。两个模平方相加即 $q_\theta(s)$。
 
-逐位相乘得到 $\overline{a_E}a_{E^c}=(-i)^n(-1)^{|E|}2^{-n}\prod_i\sin\theta_i$。长度为奇数时其实部为零。长度为偶数时，每个位点在互不相交的相邻配对中恰出现一次，故 $(-1)^{|E|}=\chi(s)$，相位为实数。这就给出带符号的干涉修正。
+逐位相乘得到 $\overline{a_E}a_{E^c}=(-i)^n(-1)^{|E|}2^{-n}\prod_i\sin\theta_i$。长度为奇数时其实部为零。长度为偶数时，每个位点在互不相交的相邻配对中恰出现一次，故 $(-1)^{|E|}=\chi(s)$，相位为实数。这就给出带符号的干涉修正。 完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-repetition-syndrome-total-variation title="保留一个奇偶位即可保留综合征的总变差距离" lean="D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_odd D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_even_tv D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.chi_preserves_tv D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.x_eigenstates_even_tv"}
@@ -151,7 +151,7 @@ $$
 :::
 
 ::: {.proof #pf-repetition-syndrome-total-variation}
-两条分布相减时，$q_\theta$ 抵消。偶数长度下，剩余的概率差是一个常数乘以 $\chi(s)$。共 $2^{n-1}$ 个结果，各自的绝对差相同，求和恰好约去相应的分母。在同一符号组内，各差值同号或为零，所以先求和再取绝对值仍得到同一结果。逻辑 $X$ 两个本征态的期望值分别为 $+1$ 和 $-1$。
+两条分布相减时，$q_\theta$ 抵消。偶数长度下，剩余的概率差是一个常数乘以 $\chi(s)$。共 $2^{n-1}$ 个结果，各自的绝对差相同，求和恰好约去相应的分母。在同一符号组内，各差值同号或为零，所以先求和再取绝对值仍得到同一结果。逻辑 $X$ 两个本征态的期望值分别为 $+1$ 和 $-1$。 完整证明由 Lean 内核检查。
 :::
 
 两个位点时，结果 $s_1$ 对应的干涉系数为 $-s_1\sin\theta_1\sin\theta_2/2$。偶数长度下，若所有角度都是 $\pi/2$，两个 $X$ 本征态各自确定地产生相反的 $\chi$。只要有一个 $\sin\theta_i$ 为零，所有逻辑输入的综合征分布就相同。Huang、Doherty 与 Flammia 的前向推导给出了统一角和非统一角下的互补分支振幅。这里进一步求出两个测量分布的距离，并证明互不相交配对的校验符号之积精确保留该距离。 [Huang–Doherty–Flammia，式 (34)–(37)](https://arxiv.org/pdf/1805.08227#page=10)

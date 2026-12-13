@@ -137,7 +137,7 @@ $$
 ::: {.proof #pf-repetition-syndrome-born-law}
 Fix one computational word in the syndrome, with set of ones $E$. The first bit and all the adjacent checks determine the word, so there are exactly two words in the outcome, $E$ and $E^c$. Let $a_E$ be the product of the local factors $-i\sin(\theta_i/2)$ on $E$ and $\cos(\theta_i/2)$ elsewhere. Restricting the rotated encoding to the two words gives the matrix $a_E I+a_{E^c}X$. Its squared norm against $\rho$ yields the two squared amplitudes and the interference term $2\operatorname{Re}(\overline{a_E}a_{E^c})\operatorname{Tr}(\rho X)$. The two squares give $q_\theta(s)$.
 
-Multiplying the local interference factors gives $\overline{a_E}a_{E^c}=(-i)^n(-1)^{|E|}2^{-n}\prod_i\sin\theta_i$. Its real part vanishes at odd length. At even length every site occurs once in the disjoint pairs, so $(-1)^{|E|}=\chi(s)$ and the phase is real. This gives the signed correction.
+Multiplying the local interference factors gives $\overline{a_E}a_{E^c}=(-i)^n(-1)^{|E|}2^{-n}\prod_i\sin\theta_i$. Its real part vanishes at odd length. At even length every site occurs once in the disjoint pairs, so $(-1)^{|E|}=\chi(s)$ and the phase is real. This gives the signed correction. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-repetition-syndrome-total-variation title="One measured parity preserves the full syndrome distance" lean="D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_odd D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_even_tv D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.chi_preserves_tv D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.x_eigenstates_even_tv"}
@@ -151,7 +151,7 @@ The two laws induced by the one-bit measurement record $\chi(s)$ have the same d
 :::
 
 ::: {.proof #pf-repetition-syndrome-total-variation}
-Subtracting the laws cancels $q_\theta$. At even length the remaining mass difference is one constant times $\chi(s)$. Each of the $2^{n-1}$ absolute differences is identical, which cancels the corresponding denominator. Within either sign class the differences all have the same sign or vanish, so summing them before taking the absolute value gives the same answer. The $X$ eigenstates have expectations $+1$ and $-1$.
+Subtracting the laws cancels $q_\theta$. At even length the remaining mass difference is one constant times $\chi(s)$. Each of the $2^{n-1}$ absolute differences is identical, which cancels the corresponding denominator. Within either sign class the differences all have the same sign or vanish, so summing them before taking the absolute value gives the same answer. The $X$ eigenstates have expectations $+1$ and $-1$. The full proof is checked by the Lean kernel.
 :::
 
 With two sites the interference coefficient at outcome $s_1$ is $-s_1\sin\theta_1\sin\theta_2/2$. If all angles are $\pi/2$ at even length, the two $X$ eigenstates give opposite values of $\chi$ with certainty. If any $\sin\theta_i$ vanishes, the syndrome laws agree for all inputs. The forward calculations of Huang, Doherty, and Flammia contain the complementary branch amplitudes for uniform and nonuniform rotations. The result here gives the distance between the measured laws and its exact preservation by the product of the disjoint check signs. [Huang–Doherty–Flammia, Eqs. (34)–(37)](https://arxiv.org/pdf/1805.08227#page=10)
