@@ -16886,6 +16886,71 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Lorentz/QuaternionBlochCenter.outgoing_center": {
+      "module": "D5/S3/Geometry/Lorentz/QuaternionBlochCenter",
+      "name": "D5.S3.Geometry.Lorentz.QuaternionBlochCenter.outgoing_center",
+      "kind": "theorem",
+      "statement_id": "sha256:89ad71646a5934d0bf59ff4ed67529b5af56c768f456c6dd836dffae3831cb09",
+      "line": 153,
+      "signature": "theorem outgoing_center (w₁ w₂ : ℍ[ℝ]) (h₁ : w₁.re = 0) (h₂ : w₂.re = 0) (hc : 1 - w₁ * w₂ ≠ 0) : let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/QuaternionBlochCenter.spinCoords_filter_neg_k": {
+      "module": "D5/S3/Geometry/Lorentz/QuaternionBlochCenter",
+      "name": "D5.S3.Geometry.Lorentz.QuaternionBlochCenter.spinCoords_filter_neg_k",
+      "kind": "theorem",
+      "statement_id": "sha256:89ad71646a5934d0bf59ff4ed67529b5af56c768f456c6dd836dffae3831cb09",
+      "line": 51,
+      "signature": "theorem spinCoords_filter_neg_k (w q : ℍ[ℝ]) (hw : w.re = 0) : spinCoords (QuaternionBoostFactor.filter filterAxis w q) = (spinFilter w).mulVec (spinCoords q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/QuaternionBoostFactor.ordered_factors": {
+      "module": "D5/S3/Geometry/Lorentz/QuaternionBoostFactor",
+      "name": "D5.S3.Geometry.Lorentz.QuaternionBoostFactor.ordered_factors",
+      "kind": "theorem",
+      "statement_id": "sha256:40f6915e8685ac71cfd3ab358929dd662abfd79f67d7ef2279862c726fabc9b8",
+      "line": 25,
+      "signature": "theorem ordered_factors (axis w₁ w₂ q : ℍ[ℝ]) (haxis : axis * axis = -1) (hc : 1 - w₁ * w₂ ≠ 0) : filter axis w₁ (filter axis w₂ q) = (1 - w₁ * w₂) * filter axis ((1 - w₁ * w₂)⁻¹ * (w₁ + w₂)) q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/QuaternionBoostFactor.ordered_outgoing_factor": {
+      "module": "D5/S3/Geometry/Lorentz/QuaternionBoostFactor",
+      "name": "D5.S3.Geometry.Lorentz.QuaternionBoostFactor.ordered_outgoing_factor",
+      "kind": "theorem",
+      "statement_id": "sha256:40f6915e8685ac71cfd3ab358929dd662abfd79f67d7ef2279862c726fabc9b8",
+      "line": 106,
+      "signature": "theorem ordered_outgoing_factor (axis w₁ w₂ q : ℍ[ℝ]) (haxis : axis * axis = -1) (hc : 1 - w₁ * w₂ ≠ 0) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/QuaternionBoostFactor.ordered_polar_factor": {
+      "module": "D5/S3/Geometry/Lorentz/QuaternionBoostFactor",
+      "name": "D5.S3.Geometry.Lorentz.QuaternionBoostFactor.ordered_polar_factor",
+      "kind": "theorem",
+      "statement_id": "sha256:40f6915e8685ac71cfd3ab358929dd662abfd79f67d7ef2279862c726fabc9b8",
+      "line": 57,
+      "signature": "theorem ordered_polar_factor (w₁ w₂ : ℍ[ℝ]) (h₁ : w₁.re = 0) (h₂ : w₂.re = 0) (hn₁ : Quaternion.normSq w₁ < 1) (hn₂ : Quaternion.normSq w₂ < 1) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Lorentz/ReggeSchlafli4D.dihedral_cosine": {
       "module": "D5/S3/Geometry/Lorentz/ReggeSchlafli4D",
       "name": "D5.S3.Geometry.Lorentz.ReggeSchlafli4D.dihedral_cosine",
