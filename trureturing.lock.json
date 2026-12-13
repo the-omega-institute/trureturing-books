@@ -1423,6 +1423,19 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerCenteredRank.cauchy_corner_centered_rank_approximation": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerCenteredRank",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerCenteredRank.cauchy_corner_centered_rank_approximation",
+      "kind": "theorem",
+      "statement_id": "sha256:f2867703fc737c9cf44be2e4a97c7ac8ba495c9427ea7c7b69bade00188d1483",
+      "line": 416,
+      "signature": "theorem cauchy_corner_centered_rank_approximation (a m N : ℝ) (ha : 0 < a) (hm : 0 < m) (hN : 0 < N) (k : ℕ) : let S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePart",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePart.cauchy_corner_finite_part",
