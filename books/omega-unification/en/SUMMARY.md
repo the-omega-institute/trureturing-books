@@ -261,6 +261,7 @@
       - [Pointwise Asymptotics of Native Source-Held Returns](appendix-h-native-pointwise-return.md)
     - [A Uniform Negative Reflection Certificate on a Fixed Native Orbit](appendix-h-native-uniform-reflection-certificate.md)
     - [H.2.2 A Randomized Hopf Readout with Positive Reflection Form](appendix-h-randomized-hopf-readout.md)
+      - [Continuous calibration of the delayed Hopf readout](appendix-h-hopf-continuous-calibration.md)
     - [H.2.3 Positive Transfer on the Intrinsic Arc Body](appendix-h-actual-guarded-intrinsic-epoch.md)
       - [Sharp Errors of the Actual Theta Clock](appendix-h-actual-theta-clock-errors.md)
       - [Reading the Overlap Clock from Gaussian Zero Tails](appendix-h-gaussian-clock-readout.md)
