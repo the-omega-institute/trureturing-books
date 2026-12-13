@@ -36,6 +36,24 @@ Rotate the Laplace parameter by $\pi/4$ and split the positive time variable bet
 
 :::
 
+The same tail remains trace class through zero regularization when the input starts at a positive threshold.
+
+::: {.lemma #lem-ou-cauchy-tail-regularizer-trace-norm lean="D5/S3/Analytic/Fourier/CauchyCornerTailContinuity.cauchy_corner_tail_regularizer_trace_norm" title="Trace-norm continuity of the Cauchy tail in the regularizer"}
+
+Let $m\ge0$, $N>0$, and $a,c\in\mathbb R$. On complex Lebesgue $L^2(\mathbb R)$, let $D_r$ for $r\in\{a,c\}$ have kernel $(r-i(u+v))^{-1}$ on $(0,m)\times(N,\infty)$, extended by zero. Both kernels are square integrable and both operators are trace class. Their difference is trace class and satisfies
+
+$$
+\|D_a-D_c\|_1\le \frac{|a-c|}{2N}\sqrt{\frac{2m}{N+2m}}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-regularizer-trace-norm}
+
+On the support of either kernel, $|(r-i(u+v))^{-1}|\le v^{-1}$, which gives square integrability. For the difference, write the Laplace integrand at time $t>0$ as a product of the features $\sqrt t\,e^{-(N/2+u)t}$ and $\sqrt t\,e^{-(v-N/2)t}$ with the multiplier $i(e^{-iat}-e^{-ict})/t$. Its modulus is at most $|a-c|$ by the chord bound on the unit circle. The squared Hilbert–Schmidt norms of the two unweighted features are $m/[N(N+2m)]$ and $1/(2N)$. The product bound gives the stated trace-norm estimate. Comparing with $D_1$, which is trace class by the measurable-tail estimate, gives the individual trace-class witnesses. The full proof is checked by the Lean kernel.
+
+:::
+
 The tail estimate controls the error from the part of the longer side beyond the square. On the square itself, use the shifted Carleman operator for comparison. For real $a>0$ and $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
 
 $$
