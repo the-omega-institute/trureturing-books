@@ -467,6 +467,8 @@ $$
 
 Split at $x=1$ and integrate the derivatives of $xe^{-x}$ and $-xe^{-x}$, respectively, to get $1/e$ from each interval. The scalar fundamental theorem of calculus and Tonelli give $\|p_{b_2}-p_{b_1}\|_{L^1(\mathbb R)}\le(2/e)\log(b_2/b_1)$. The reverse triangle inequality and the first density estimate give the logarithmic upper bound for $q(b_1)-q(b_2)$.
 
+Lean verifies the [phase-averaged field bound](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.circleField_density_dist_le), the [logarithmic density bound](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellDensityVariation.density_L1_scale_bound), and the phase mean's [ordered](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le) and [symmetric](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_log_dist_le_abs) logarithmic bounds.
+
 Contraction and the reverse triangle inequality give
 
 $$
