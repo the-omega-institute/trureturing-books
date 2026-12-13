@@ -82,6 +82,7 @@
     - [Reunion readouts for three-state populations](ch03-three-state-population-reunion.md)
   - [C.8 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
     - [Mixed prime-power windows and their resolution](ch03-mixed-prime-power-windows.md)
+    - [Orientation and recovery in the Gaussian prime clock](ch03-prime-clock-orientation.md)
   - [C.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [C.9.7 Clock Calibration from Prime-Power Jumps](ch03-s04-s09-s01-prime-jump-calibration.md)
     - [Sharing and switching rates on two gate legs](ch03-s04-s09-two-leg-clock-sharing.md)
