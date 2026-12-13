@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "df73d1a02cc025ba8ee07eb4b793aee2fd0fa064",
-  "pinned_at": "2026-12-13T22:54:45Z",
+  "pinned_at": "2026-12-13T23:29:45Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -45125,6 +45125,32 @@
       "statement_id": "sha256:4814468ecc84e1ef38bfa78828a7dde5cd86c90c6e638f95c97c195788ed1754",
       "line": 364,
       "signature": "theorem monitored_spectral_mean (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) : (occupiedSpectrum U v).Finite ∧ (occupiedSpectrum U v).ncard = Module.finrank ℂ (cyclicSpace U v) ∧ HasSum (fun n : ℕ => (n + 1 : ℝ) * returnProbability U v (n + 1)) ((occupiedSpectrum U v).ncard : ℝ) ∧ HasSum (fun n : ℕ => returnProbability U v (n + 1)) 1"
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail.three_probes_determine": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredThreeProbeTail.three_probes_determine",
+      "kind": "theorem",
+      "statement_id": "sha256:e920d9f37083623fa3be500344540706172f78f974e282ea0cb6af5ac198281a",
+      "line": 651,
+      "signature": "theorem three_probes_determine {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℂ E'] [FiniteDimensional ℂ E'] (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) (V : E' ≃ₗᵢ[ℂ] E') (v' : E') (hv' : ‖v'‖ = 1) (m : ℕ) (hm : 1 ≤ m) (hd : m + 2 = Module.finrank ℂ (cyclicSpace U v)) (hd' : m + 2 = Module.finrank ℂ (cyclicSpace V v')) (hvan : ∀ j : ℕ, 0 < j → j < m → inner ℂ v ((U.toLinearMap ^ j) v) = 0) (hvan' : ∀ j : ℕ, 0 < j → j < m → inner ℂ v' ((V.toLinearMap ^ j) v') = 0) (h₀ : returnProbability U v m = returnProbability V v' m) (h₁ : returnProbability U v (m + 1) = returnProbability V v' (m + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail.two_probes_insufficient": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredThreeProbeTail.two_probes_insufficient",
+      "kind": "theorem",
+      "statement_id": "sha256:e920d9f37083623fa3be500344540706172f78f974e282ea0cb6af5ac198281a",
+      "line": 846,
+      "signature": "theorem two_probes_insufficient : ¬ two_probes_determine_claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline.excess_probes": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline",
