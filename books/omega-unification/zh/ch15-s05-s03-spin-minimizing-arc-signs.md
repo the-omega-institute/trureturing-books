@@ -248,6 +248,8 @@ $$
 
 从 $1$ 出发，用时较短的指令都通向高度至少为三的点。平稳时，每个这样的终点能接收的概率至多是 $\mu(1)$ 的 $1/729$，所以平均用时接近 $\log2$。走一步到 $q_*=(2+i+2j)/3$，最长用时却只有 $\log(27/14)$。[逐门址计算](appendix-a-native-factor-halving.md#ou-factor-half-global-clock)给出 $d(q_*)\le\log(27/14)<d(1)$。仅起点这一项就排除了两个边缘同时保持。
 
+**若探针只报告零点的绝对高度呢？** 在同一全局钟下，对上述每种历元联合律，读到 $|\gamma_\ell|\ge y/\kappa$ 的概率在每个充分高的有限门槛 $y$ 上都严格小于历元概率。这里 $\kappa$ 是固定的正增益，门槛可随共用权而变。[这个标记读数](appendix-a-native-factor-halving.md#ou-factor-half-mark-clock)把尾内所有符号和重数合计。[证明](appendix-h-native-mark-tails.md#ou-mark-tail-law)直接比较尾部与全局的平均用时，无须读出起点。
+
 回到探针标定，三维情形还有一个直接的 Hopf 读数。
 
 ## Spin(3)、Hopf 中点与 TFT 边界 {#ou-spin-hopf-tft}
