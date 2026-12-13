@@ -77,6 +77,25 @@ $S$ 与 $iB_a$ 的旋转 Laplace 表示共用空间指数因子。将系数之�
 
 :::
 
+把 Laplace 系数估计按固定的无量纲时间分段，可以收紧统一上界。
+
+::: {.lemma #lem-ou-cauchy-square-strict-upper lean="D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison_improved" title="Cauchy 正方形比较的显式改进上界"}
+
+设 $a>0$、$m\ge0$。$S$ 和 $B_a$ 的核平方可积，且 $S$ 与 $S-iB_a$ 都属于迹类。令 $U=\sqrt2(1-e^{-2}/2)$。则
+
+$$
+\|S-iB_a\|_1\le U,\qquad
+\left|\|S\|_1-\frac12\log(1+2m/a)\right|\le U,\qquad U<\sqrt2.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-square-strict-upper}
+
+在旋转 Laplace 分解中取 $\rho=1/\sqrt2$。系数差的模至多为 $2e^{-\rho at}\min(\rho at,1)$。先对空间变量积分后，用 $a e^{-\rho at}$ 控制两个 Hilbert–Schmidt 范数平方的积分密度，并在 $t>2/(\rho a)$ 将该密度减半。积分得到 $U$，从而控制乘积的迹范数。反三角不等式给出对数误差界。完整证明由 Lean 内核检查。
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-square-logarithmic-finite-part lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part" title="对称 Cauchy 角的对数有限部分"}
 
 在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $C_r$ 为正则化参数等于 $1$、核在 $(0,r)^2$ 上等于 $(1-i(u+v))^{-1}$ 且在其余部分为零的算子。以 $\|\cdot\|_1$ 记全迹范数，定义
@@ -102,11 +121,27 @@ $$
 
 :::
 
+::: {.theorem #thm-ou-cauchy-finite-part-strict-upper lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part_improved" title="Cauchy 有限部分的改进上界"}
+
+中心化迹范数 $F(r)$ 在 $r\to\infty$ 时收敛到极限 $d$，且
+
+$$
+0\le d\le\sqrt2(1-e^{-2}/2).
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-finite-part-strict-upper}
+
+有限部分收敛定理给出极限。取 $a=1$，改进的正方形比较对所有 $r\ge0$ 给出 $F(r)$ 的上界，该上界传到极限。完整证明由 Lean 内核检查。
+
+:::
+
 下面的显式界给出有限截断与极限之间仍有多少差距。
 
 ::: {.theorem #thm-ou-cauchy-finite-part-residual lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual" title="Cauchy 角有限部分的显式余量下界"}
 
-沿用上一定理的 $F(r)$，令
+沿用对数有限部分定理中的 $F(r)$ [@thm-ou-cauchy-square-logarithmic-finite-part]，令
 
 $$
 B(r)=\frac{\log 2-\operatorname{arsinh}(2r)+\log(1+2r)}{2}.
@@ -123,7 +158,7 @@ $$
 
 ::: {.proof #pf-ou-cauchy-finite-part-residual}
 
-令 $G(r)=\tfrac12\log 2-B(r)$。求导得到上一定理的增量密度，因此对 $0\le r\le R$，有 $G(R)-G(r)\le F(R)-F(r)$。对 $r\ge0$，不等式 $\sqrt{1+4r^2}<2+2r$ 给出 $G(r)<\tfrac12\log 2$。令 $t=1/(2r)$，则对 $r>0$，
+令 $G(r)=\tfrac12\log 2-B(r)$。求导得到对数有限部分定理中的增量密度，因此对 $0\le r\le R$，有 $G(R)-G(r)\le F(R)-F(r)$。对 $r\ge0$，不等式 $\sqrt{1+4r^2}<2+2r$ 给出 $G(r)<\tfrac12\log 2$。令 $t=1/(2r)$，则对 $r>0$，
 
 $$
 B(r)=H(t),\qquad

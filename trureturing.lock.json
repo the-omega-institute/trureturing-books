@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e8d44fb68c859b6a510f477cf85182fc1fe099f8",
-  "pinned_at": "2026-12-13T05:20:23Z",
+  "commit": "e3b3349ee26723c42816945eb720bd274c162d6b",
+  "pinned_at": "2026-12-13T06:05:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1440,9 +1440,22 @@
       "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePart",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePart.cauchy_corner_finite_part",
       "kind": "theorem",
-      "statement_id": "sha256:26439459a10867479aa3d0edbcd4ab35709b739a9be5cc043d346cf0e0fe8efc",
+      "statement_id": "sha256:d03f89d1386086c3313e58bb2c9ba6c63992528c1017a7d45e88b2c1324739fc",
       "line": 432,
       "signature": "theorem cauchy_corner_finite_part : finitePart 0 = 0 ∧ (∀ r R : ℝ, 0 ≤ r → r ≤ R → (∫ x in r..R, incrementDensity x) ≤ finitePart R - finitePart r ∧ (r < R → finitePart r < finitePart R)) ∧ ∃ d ∈ Icc (0 : ℝ) (Real.sqrt 2), Tendsto finitePart atTop (𝓝 d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part_improved": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePart",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePart.cauchy_corner_finite_part_improved",
+      "kind": "theorem",
+      "statement_id": "sha256:d03f89d1386086c3313e58bb2c9ba6c63992528c1017a7d45e88b2c1324739fc",
+      "line": 456,
+      "signature": "theorem cauchy_corner_finite_part_improved : ∃ d ∈ Icc (0 : ℝ) (Real.sqrt 2 * (1 - Real.exp (-2) / 2)), Tendsto finitePart atTop (𝓝 d)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1505,9 +1518,22 @@
       "module": "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerSquareComparison.cauchy_corner_square_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:9fa6fd8991cf2c8e1221ce9da5331d3f45fa987862482eb2e216fc4043ba99dd",
-      "line": 316,
+      "statement_id": "sha256:0079a76e651927d02e14509c16a39ca0e231776197f6c8c5466b3b8b42362451",
+      "line": 389,
       "signature": "theorem cauchy_corner_square_comparison (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hS : MemLp (cornerKernel a m m) 2 volPair) (hB : MemLp (carlemanKernel a m) 2 volPair) (hST : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS)) (hDT : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB)), traceNorm (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB) hDT ≤ Real.sqrt 2 ∧ |traceNorm (integralKernelOp vol (cornerKernel a m m) hS) hST - 1 / 2 * Real.log (1 + 2 * m / a)| ≤ ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison_improved": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerSquareComparison.cauchy_corner_square_comparison_improved",
+      "kind": "theorem",
+      "statement_id": "sha256:0079a76e651927d02e14509c16a39ca0e231776197f6c8c5466b3b8b42362451",
+      "line": 362,
+      "signature": "theorem cauchy_corner_square_comparison_improved (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hS : MemLp (cornerKernel a m m) 2 volPair) (hB : MemLp (carlemanKernel a m) 2 volPair) (hST : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS)) (hDT : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB)), traceNorm (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB) hDT ≤ B₀ ∧ |traceNorm (integralKernelOp vol (cornerKernel a m m) hS) hST - 1 / 2 * Real.log (1 + 2 * m / a)| ≤ ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
