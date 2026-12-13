@@ -388,4 +388,24 @@ $$
 The anti-diagonal upper estimate at the perturbed gap and the lower bound on the actual infimum have relative error of order $t$. Since $t=\varepsilon^3$, their errors fit inside a quadratic bound. Both depth equalities follow from the explicit sample. Lean checks the feasibility and the stated inequalities.
 :::
 
-For any $\alpha>1/2$, the ratio of either depth error to $\Delta^\alpha$ is at least $C^{-\alpha}\varepsilon^{1-2\alpha}$ and is unbounded as $\varepsilon\downarrow0$. This proves optimality of the depth exponent in [@thm-app-m-nyman-finite-scale-localization]. The sample uses the anti-diagonal direction, whose component sum is zero. The optimal directional exponent remains open.
+For any $\alpha>1/2$, the ratio of either depth error to $\Delta^\alpha$ is at least $C^{-\alpha}\varepsilon^{1-2\alpha}$ and is unbounded as $\varepsilon\downarrow0$. This proves optimality of the depth exponent in [@thm-app-m-nyman-finite-scale-localization]. The sample uses the anti-diagonal direction, whose component sum is zero.
+
+## The Squared Direction Exponent Is Optimal
+
+Keep the depths at the unperturbed scalar recovery sample and vary the unit direction.
+
+::: {.theorem #thm-app-m-nyman-finite-scale-direction-exponent title="A feasible sample family attaining the squared direction scale" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleDirectionSharpness.finite_scale_direction_exponent_witness"}
+Fix $c=\rho$ and $s=0$. Take the scalar minimizer $z>0$ from the previous section, with $P(0)=F_0(z)>0$. For every sufficiently small $\varepsilon>0$, put $t=\varepsilon^3$ and use the depths $(u,v)=(1-2tz,1)$. There is a constant $C\ge0$, independent of $\varepsilon$, such that for each such $\varepsilon$ one can choose a Euclidean unit direction $d$ with $0<u<v\le1$ and the bounds below. Here $H$ is the directional Hessian of the normalized cost at the selected sample. The infimum $Q$ ranges over all depth pairs $0<u<v\le1$ and all Euclidean unit directions at the same cap and weights.
+$$
+0<\Delta=t+\frac{H-Q(\rho,t,0)}{t^2P(0)}\le C\varepsilon^2,\qquad
+\frac{(d_1+d_2)^2}{t^2P(0)}=\frac{2\varepsilon^2}{P(0)} .
+$$
+:::
+
+::: proof
+At the common depth point, write $d_-=(1,-1)/\sqrt2$ and $d_+=(1,1)/\sqrt2$, and set $a=t\varepsilon$. Choose the smaller Hessian of the two directions $\sqrt{1-a^2}d_-\pm a d_+$. Both are unit directions with squared component sum $2a^2$. Averaging their Hessians cancels the cross terms and leaves $(1-a^2)H(d_-)+a^2H(d_+)$.
+
+The anti-diagonal recovery sample has normalized excess $O(t)$ above the infimum. In the pure mean direction the anchor term stays bounded as the depths approach $(1,1)$, and the leading inverse-cube gap term vanishes. The gap remainder is $O((tz)^{-2})$, so the outer weight $t^5$ makes it $O(t^3)$. The pure anchor gives a uniform lower bound on $Q$, so $H(d_+)-Q$ is bounded above. Multiplying by $a^2$ and dividing by $t^2P(0)$ gives a contribution of order $\varepsilon^2$. The full proof is checked by the Lean kernel.
+:::
+
+For any $\alpha>1$, the ratio of the normalized squared direction error to $\Delta^\alpha$ is at least $2\varepsilon^{2-2\alpha}/(P(0)C^\alpha)$, which is unbounded as $\varepsilon\downarrow0$. This family fixes the cap $c=\rho$ and split $s=0$ while the outer weight $t^5$ varies with scale. It shows that the uniform squared direction exponent $1$ in [@thm-app-m-nyman-finite-scale-localization] is optimal.
