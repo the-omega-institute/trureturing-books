@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "73d2dc34ae9df623ccc596b2a61ed087ecd3ad31",
-  "pinned_at": "2026-12-13T09:17:32Z",
+  "commit": "6038e7889589a1a67f2a0fe6377b8e28c4112ad6",
+  "pinned_at": "2026-12-13T10:44:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2693,8 +2693,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/CubicDepthInfima",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.CubicDepthInfima.cubic_depth_infima",
       "kind": "theorem",
-      "statement_id": "sha256:2f0425bf59fb10493b65e78fc3ec7380103f01cb8760a0422a5aca8c2168cf60",
-      "line": 332,
+      "statement_id": "sha256:a32e5998cf3e08ba177bacebef80531c4d91f30c34b7a9c9ed157e2b6b88ce34",
+      "line": 342,
       "signature": "theorem cubic_depth_infima : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
@@ -2928,6 +2928,19 @@
       "statement_id": "sha256:2fe4cee302c60f02e4092d6f504fe6fd18593ad3a26cb0964549d12d2b102aa0",
       "line": 643,
       "signature": "theorem pure_outer_curvature_limit : let readCost"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/QuarticDepthInfima.quartic_depth_infima": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/QuarticDepthInfima",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.QuarticDepthInfima.quartic_depth_infima",
+      "kind": "theorem",
+      "statement_id": "sha256:9a9bfea9fc54e87a1192cb808e1685f52f457370039d83cc4d8f355c9f661fc5",
+      "line": 623,
+      "signature": "theorem quartic_depth_infima : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RelativeProfileStability.sharp_relative_profile_stability": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RelativeProfileStability",
@@ -42355,7 +42368,7 @@
       "module": "D5/S3/Quantum/PureState/TrinePairedSuccess",
       "name": "D5.S3.Quantum.PureState.TrinePairedSuccess.paired_success_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:00afdcbe8b2af8c4719dd3393264948eaa33e91290a20d3cad73e918afe4fd8c",
+      "statement_id": "sha256:cd8ba24e3b1fefcd1f0be10051d959fa618b69d119dc73783183ac89014f5aed",
       "line": 204,
       "signature": "theorem paired_success_optimum (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) : let v : Fin 3 → ℂ",
       "axioms": [
