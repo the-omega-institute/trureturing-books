@@ -409,3 +409,31 @@ The anti-diagonal recovery sample has normalized excess $O(t)$ above the infimum
 :::
 
 For any $\alpha>1$, the ratio of the normalized squared direction error to $\Delta^\alpha$ is at least $2\varepsilon^{2-2\alpha}/(P(0)C^\alpha)$, which is unbounded as $\varepsilon\downarrow0$. This family fixes the cap $c=\rho$ and split $s=0$ while the outer weight $t^5$ varies with scale. It shows that the uniform squared direction exponent $1$ in [@thm-app-m-nyman-finite-scale-localization] is optimal.
+
+## Optimizing the Direction at Fixed Recovery Depths
+
+::: {.theorem #thm-app-m-nyman-signed-directional-gain title="Signed tilt and fourth-order gain at fixed recovery depths" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SignedDirectionGain.signed_directional_gain"}
+Fix $c=\rho$ and $s=0$, with $N(\rho)=0$ for $N(c)=40-76c+53c^2-24c^3$. For any fixed $z>0$, use depths $(1-2tz,1)$ and weights $(1,0,t^5)$. Let $H_t(d)$ be the directional Hessian of the cap-normalized cost at those depths. In the orthonormal basis $e_m=(1,1)/\sqrt2$ and $e_g=(-1,1)/\sqrt2$, write
+$$
+H_t(ae_m+be_g)=A_ta^2+2B_tab+Q_tb^2 .
+$$
+Here $A_t=H_t(e_m)$, $Q_t=H_t(e_g)$, $B_t=(H_t((0,1))-H_t((1,0)))/2$, and $\lambda_t$ is the infimum over $a^2+b^2=1$ at the prescribed depths. Let $G$ be the pure anchor Hessian at $(1,1)$ in direction $e_m$ minus its value in direction $e_g$, and set $K=\rho N'(\rho)z^2/[2(1-\rho)^2]$. Then $G>0$, $K<0$, and as $t\downarrow0$,
+$$
+A_t-Q_t\to G,\qquad \frac{B_t}{t^2}\to K,\qquad
+\frac{Q_t-\lambda_t}{t^4}\to\frac{K^2}{G}.
+$$
+There are real functions $a_t,b_t$ for which the depths are feasible and $a_te_m+b_te_g$ attains $\lambda_t$ with $a_t^2+b_t^2=1$ and $b_t>0$ for all sufficiently small $t>0$. This choice satisfies $a_t/t^2\to-K/G$.
+:::
+
+::: proof
+The leading inverse-cube terms of the outer Hessian agree on the two coordinate directions. Their difference is $O((tz)^{-2})$, so the outer mixed entry after weighting by $t^5$ is $O(t^3)$. The anchor term uses the polynomial expansion
+$$
+-\frac{N(\rho(1-g))}{g}
+=\rho N'(\rho)-(53-72\rho)\rho^2g-24\rho^3g^2,\qquad g=tz .
+$$
+This yields the limit $K$, which is negative since $N'(\rho)=-72(\rho-53/72)^2-2663/72$. The weighted outer diagonal entries tend to zero, and the anchor diagonals tend to their collision values with positive difference $G$.
+
+For $D_t=A_t-Q_t>0$, set $E_t=2B_t^2/(\sqrt{D_t^2+4B_t^2}+D_t)$. The identity $E_t(D_t+E_t)=B_t^2$ makes the difference between the directional Hessian and $Q_t-E_t$ equal to $(\sqrt{D_t+E_t}\,a+B_tb/\sqrt{D_t+E_t})^2$ on the unit circle. The normalized vector proportional to $(-B_t,D_t+E_t)$ makes the square zero and has positive gap component. Taking the limits gives the stated gain and tilt. The full proof is checked by the Lean kernel.
+:::
+
+The fourth-order gain compares directions at the common depth pair $(1-2tz,1)$. The expansion of the infimum with the depths also allowed to vary remains open at this order.

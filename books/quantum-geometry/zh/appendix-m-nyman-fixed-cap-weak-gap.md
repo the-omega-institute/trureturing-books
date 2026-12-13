@@ -409,3 +409,31 @@ $$
 :::
 
 对任意 $\alpha>1$，归一化平方方向误差与 $\Delta^\alpha$ 的比值至少为 $2\varepsilon^{2-2\alpha}/(P(0)C^\alpha)$，随 $\varepsilon\downarrow0$ 而无界。这一样本族固定上限 $c=\rho$ 与权重拆分 $s=0$，外侧权重 $t^5$ 随尺度而变，足以证明 [@thm-app-m-nyman-finite-scale-localization] 的统一平方方向指数 $1$ 最优。
+
+## 固定恢复深度下的最优方向
+
+::: {.theorem #thm-app-m-nyman-signed-directional-gain title="固定恢复深度下的有符号偏移与四阶增益" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SignedDirectionGain.signed_directional_gain"}
+固定 $c=\rho$、$s=0$，其中 $N(\rho)=0$，$N(c)=40-76c+53c^2-24c^3$。对任意固定 $z>0$，取深度 $(1-2tz,1)$ 和权重 $(1,0,t^5)$。令 $H_t(d)$ 为这对深度处帽归一化代价的方向 Hessian。在标准正交基 $e_m=(1,1)/\sqrt2$、$e_g=(-1,1)/\sqrt2$ 下写成
+$$
+H_t(ae_m+be_g)=A_ta^2+2B_tab+Q_tb^2 .
+$$
+这里 $A_t=H_t(e_m)$，$Q_t=H_t(e_g)$，$B_t=(H_t((0,1))-H_t((1,0)))/2$，$\lambda_t$ 为指定深度处 $a^2+b^2=1$ 上的下确界。令 $G$ 为 $(1,1)$ 处纯锚 Hessian 沿 $e_m$ 与沿 $e_g$ 的取值之差，取 $K=\rho N'(\rho)z^2/[2(1-\rho)^2]$。则 $G>0$，$K<0$，且当 $t\downarrow0$ 时，
+$$
+A_t-Q_t\to G,\qquad \frac{B_t}{t^2}\to K,\qquad
+\frac{Q_t-\lambda_t}{t^4}\to\frac{K^2}{G}.
+$$
+存在实函数 $a_t,b_t$，使得对充分小的 $t>0$，深度可行，且 $a_te_m+b_te_g$ 达到 $\lambda_t$，其中 $a_t^2+b_t^2=1$、$b_t>0$。这一选择满足 $a_t/t^2\to-K/G$。
+:::
+
+::: proof
+外层 Hessian 沿两条坐标方向的逆立方主项相同，两者之差为 $O((tz)^{-2})$，乘上 $t^5$ 后给出 $O(t^3)$ 的混合项。锚项使用多项式展开
+$$
+-\frac{N(\rho(1-g))}{g}
+=\rho N'(\rho)-(53-72\rho)\rho^2g-24\rho^3g^2,\qquad g=tz .
+$$
+由此得到极限 $K$。由 $N'(\rho)=-72(\rho-53/72)^2-2663/72$ 可知 $K<0$。加权外层 Hessian 的对角项趋于零，锚项的对角项趋于碰撞点的取值，且两者之差 $G$ 为正。
+
+对 $D_t=A_t-Q_t>0$，令 $E_t=2B_t^2/(\sqrt{D_t^2+4B_t^2}+D_t)$。由 $E_t(D_t+E_t)=B_t^2$，单位圆上的方向 Hessian 减去 $Q_t-E_t$ 等于 $(\sqrt{D_t+E_t}\,a+B_tb/\sqrt{D_t+E_t})^2$。与 $(-B_t,D_t+E_t)$ 同向的单位向量使平方项为零，且间隙方向分量为正。取极限即得所述增益与方向偏移。完整证明经 Lean 内核检查。
+:::
+
+四阶增益比较的是同一深度对 $(1-2tz,1)$ 处的方向。允许深度同时变化时，下确界的四阶展开仍是开放问题。
