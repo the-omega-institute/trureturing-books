@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "0e76509f4777b23fab61ab6b5b2fa258fe8a435a",
-  "pinned_at": "2026-12-13T21:21:24Z",
+  "commit": "df73d1a02cc025ba8ee07eb4b793aee2fd0fa064",
+  "pinned_at": "2026-12-13T22:28:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2955,6 +2955,19 @@
       "line": 349,
       "signature": "theorem moving_cap_contact_deficit : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDisplacement.moving_cap_contact_displacement": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDisplacement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactDisplacement.moving_cap_contact_displacement",
+      "kind": "theorem",
+      "statement_id": "sha256:5abbf1f2514adaa1a06107b0bd45183e34260f285ec44b01adbdae85384dedc5",
+      "line": 168,
+      "signature": "theorem moving_cap_contact_displacement : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlope.moving_cap_contact_slope",
@@ -2967,14 +2980,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactValueLoss.moving_cap_contact_value_loss",
       "kind": "theorem",
-      "statement_id": "sha256:df263e9b57f9a6c5100665f3e2fd6159626fbdb9a1bafda5b80eb9077665d380",
-      "line": 351,
-      "signature": "theorem moving_cap_contact_value_loss : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:981e9abba4307efcbe89a33ba12da07a90a521acefe8ce469ded86aec295b193",
+      "line": 394,
+      "signature": "theorem moving_cap_contact_value_loss : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative",
@@ -44993,9 +45001,14 @@
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredContraction",
       "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.CyclicMonitoredContraction.cyclic_future_kernel_eq_bot",
       "kind": "theorem",
-      "statement_id": "sha256:8001628b65492fc63847ae0222f60c334645f820927f218b2b75e8a64282fbc3",
-      "line": 75,
-      "signature": "theorem cyclic_future_kernel_eq_bot (U : E ≃ₗᵢ[ℂ] E) (v : E) : (⨅ n : ℕ, LinearMap.ker ((cyclicClick U v).toLinearMap.comp ((cyclicStep U v).toLinearMap ^ n))) = ⊥"
+      "statement_id": "sha256:cadb942fadb5ff15121ec42d7374cb849bf15aeeea993e4679154fd0594797e0",
+      "line": 77,
+      "signature": "theorem cyclic_future_kernel_eq_bot (U : E ≃ₗᵢ[ℂ] E) (v : E) : (⨅ n : ℕ, LinearMap.ker ((cyclicClick U v).toLinearMap.comp ((cyclicStep U v).toLinearMap ^ n))) = ⊥",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredPowerBound.cyclic_power_contraction": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/CyclicMonitoredPowerBound",
@@ -45023,7 +45036,7 @@
       "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredNearCycleReturn.realize_vanishing_overlaps",
       "kind": "theorem",
       "statement_id": "sha256:18ddc40e1068d4926fa9ceb2fd9a2ca4fbc9e1897df9e1cf10db8cc23d2a297f",
-      "line": 232,
+      "line": 157,
       "signature": "theorem realize_vanishing_overlaps (m : ℕ) (hm : 1 ≤ m) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) : ∃ (U : EuclideanSpace ℂ (Fin (m + 1)) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin (m + 1))) (v : EuclideanSpace ℂ (Fin (m + 1))), ‖v‖ = 1 ∧ m + 1 = Module.finrank ℂ (cyclicSpace U v) ∧ (∀ j : ℕ, 0 < j → j < m → inner ℂ v ((U.toLinearMap ^ j) v) = 0) ∧ ‖inner ℂ v ((U.toLinearMap ^ m) v)‖ ^ 2 = r",
       "axioms": [
         "Classical.choice",
