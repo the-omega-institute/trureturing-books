@@ -894,18 +894,25 @@ $$
 从 $q=(1,t,t,t^2)/(1+t^2)$ 出发，折行先用 $i$ 共轭，第一条边的体坐标方向为 $-j$。设 $c=\cos h$、$s=\sin h$。对每条边，用起点的共轭左乘终点，可得体坐标增量 $c-sj$ 和 $c-csi+s^2k$。其乘积为 $c^2-si-csj$。两段的内积均为 $c$，对角弧的内积为 $c^2$，故接合处是直角。首段方向 $-j$ 与对角弧增量的虚部叉乘，得到 $-sk$。它提升到环境空间后沿三边平行，故由球面盈量得到 Levi-Civita 相对旋转 $U$ 的轴为 $k$（差一个整体符号），旋转角为 $\Phi=2\arctan(t^2)$。若 $V$ 的列为理想的 $j,k$，则 $(U-I)V$ 的像是一条直线。取左标架 $B$ 把该直线转到未读出的 $i$ 方向，此时 $V^{\mathsf T}BV=V^{\mathsf T}BUV$，平直模型也可用同一个 $B$ 拟合。[直角三角形的输运角](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
 
 对实际左右三爻单位 $(L,R)$，令 $r=\bar qLq\bar R$，并以 $v=ri\bar r$ 作为有向读出。在 $t=0$，三个地址的重叠 $\operatorname{Re}r$ 均为 $1/2$。由 $L,R$ 的单位范数与三角不等式，每个重叠的改变量至多为 $2\|q-1\|=2\sqrt2\,t/\sqrt{1+t^2}$，在 $0<t\le1/6$ 严格小于 $1/2$，因此满足严格门限。按上述地址顺序记三个轴为 $v_j,v_k,v'_k$。写 $r=r_0+r_i i+r_j j+r_k k$。轴坐标依次为 $1-2(r_j^2+r_k^2)$、$2(r_i r_j+r_0 r_k)$ 和 $2(r_i r_k-r_0 r_j)$。代入 $q=1+t(i+j)+t^2(k-1)+O(t^3)$ 得到
-\[
-v_j=2ti+(1-2t^2)j+4t^2k+O(t^3),\qquad
-v_k=2tj+(1-2t^2)k+O(t^3),\qquad v'_k=k-4ti+2tj+O(t^2).
-\]
+
+$$
+\begin{aligned}
+v_j&=2ti+(1-2t^2)j+4t^2k+O(t^3),\\
+v_k&=2tj+(1-2t^2)k+O(t^3),\\
+v'_k&=k-4ti+2tj+O(t^2).
+\end{aligned}
+$$
+
 其中 $v_k$ 的 $i$ 坐标无二次项。用两读出轴的单位叉积作为未读出法向量 $\nu$，与 $v_k$ 配对时其 $k$ 坐标为 $4t^2+O(t^3)$，与 $v'_k$ 配对时为 $4t+O(t^2)$。令 $d=\sin(\Phi/2)=t^2/\sqrt{1+t^4}$ 和 $a=d|\nu\cdot k|$，则 $a$ 分别为 $4t^4+O(t^5)$ 及 $4t^3+O(t^4)$，且 $a/d=O(t)$。每次从新的 $q$ 副本制备，使两个轴可分别选作输入或分析轴。在奇奇最小壳上，用相应 Hurwitz 单位左移时也用该单位共轭每个 $L$，从而保持 $r$ 和门限。[一步 Hopf 读出](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
 
 对任一组轴，公共标架实验中的精确量 $\rho,g_\eta$ 满足
-\[
+
+$$
 \rho=a/2+O(at),\qquad
 g_\eta=(a-2\eta)_+/\sqrt2+O_{C_0}(at)
 \quad (0\le\eta\le C_0a).
-\]
+$$
+
 实际两轴并不正交。取它们张成平面内的标准正交基 $e,f$，令 $f$ 为 $k$ 在该平面上的单位投影，$e=j+O(t)$。于是 $f=k+O(t)$，实际列矩阵满足 $V=(e,f)(I+O(t))$。记 $D=U-I$，有 $D^{\mathsf T}D=4d^2(I-kk^{\mathsf T})$，故 $De,Df$ 正交，长度分别为 $2d,2a$。取 $U$ 对应的有向角 $\Phi$，代入 $D z=\sin\Phi\, k\times z+(1-\cos\Phi)(k(k\cdot z)-z)$，得 $De/(2d)=\pm\nu+O(t)$。对 $f$，第一项的方向为 $\pm e$，长度为 $|\sin\Phi|\,|\nu\cdot k|$。第二项的长度为 $(1-\cos\Phi)|\nu\cdot k|$，故 $Df/(2a)=\pm e+O(t)$。
 
 上界取 $B$ 把 $De/(2d)$ 送到 $\nu$，把 $Df/(2a)$ 送到 $(e+f)/\sqrt2$。这样 $Be,Bf$ 距分析平面内两条等分坐标且相互正交的轴均为 $O(t)$。把首条路线的旋转吸收到公共左标架后，另一模型的有效旋转为 $B,BU$。平直模型的两个旋转相同，取 $A=BS$，其中 $S$ 在该平面内旋转有向角 $a$，旋向使 $B(S-I)f=BDf/2+O(at)$。它在 $e$ 上的改变量沿 $Bf$，长度为 $a+O(a^2)$，方向误差对应的向量余项为 $O(a^2)$。因此换回实际的输入与分析轴后，各中心读数之差至多为 $a/\sqrt2+O(at)$，极角正弦均为 $1/\sqrt2+O(t)$。余弦区间的端点变化给出标量上界，极角差给出角度上界。
