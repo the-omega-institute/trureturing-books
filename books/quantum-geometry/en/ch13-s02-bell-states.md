@@ -234,6 +234,35 @@ The tetrahedron also has four positive-concurrence corners. In each corner $s=1+
 The full proof is checked by the Lean kernel.
 :::
 
+Uniform volume also lets us ask how the score changes after imposing a concurrence threshold. Write $A_a=\{t\in\mathcal T:C(t)>a\}$ and let $V$ denote three-dimensional Lebesgue volume in the correlation coordinates.
+
+::: {.theorem #thm-bell-diagonal-chsh-concurrence-tail title="Concurrence tail volume and conditional squared CHSH half-score" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/ConcurrenceTail.concurrenceTail_volume_normalized D5/S3/Quantum/Entanglement/BellDiagonalCHSH/ConcurrenceTail.concurrenceTail_score_second_moment"}
+Sample uniformly by volume from the Bell tetrahedron. For every real threshold $a$,
+$$
+\frac{V(A_a)}{V(\mathcal T)}=\begin{cases}
+1 & a<0,\\
+(1-a)^3/2 & 0\le a<1,\\
+0 & a\ge1 .
+\end{cases}
+$$
+For $a<1$ the event has positive volume and
+$$
+\frac{\displaystyle\int_{A_a} Q\,dV}{V(A_a)}
+=\begin{cases}
+47/90 & a<0,\\
+(19a^2+37a+34)/45 & 0\le a<1 .
+\end{cases}
+$$
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-concurrence-tail}
+For $0\le a<1$, the inequality $C>a$ holds exactly when a Bell weight exceeds $(1+a)/2$. The four weights sum to $1$, so the four caps are disjoint. In each cap the reflected section coordinates are $(x,y,1+2c-x-y)$, where $c=C$. The projected area $(1-c)^2/2$ and the absolute Jacobian $2$ give the per-cap volume element $(1-c)^2\,dc$. Integrating over $a<c<1$ gives volume $(1-a)^3/3$ per cap. Weight the same volume element by the slice mean in [@thm-bell-diagonal-chsh-slice-second-moment] to obtain the squared half-score integral $(1-a)^3(19a^2+37a+34)/135$ per cap. The four equal contributions cancel when forming the conditional mean.
+
+A negative threshold keeps the entire tetrahedron and gives the ambient mean in [@thm-bell-diagonal-chsh-volume-second-moments]. Concurrence is at most $1$, so the event is empty for $a\ge1$. The full proof is checked by the Lean kernel.
+:::
+
+At $a=0$, the strict cut removes the entire separable octahedron and leaves half the total volume. The mean squared half-score jumps from $47/90$ to $34/45$. As $a$ approaches $1$ from below, the conditional mean tends to $2$. At and above $1$ the conditioning volume is zero and the conditional mean is undefined.
+
 ### 13.2.1.2 Pure-State Pythagorean Lock and Rational Families {#sec-ch13-2-1-2-pure-state-pythagorean-lock}
 
 Turn now to an arbitrary normalized two-qubit pure state $\lvert\psi\rangle = \sum_{i,j=0}^1 c_{ij}\lvert ij\rangle$, arranged as the $2 \times 2$ amplitude matrix $A = (c_{ij})$ with $\|A\|_F^2 = 1$. Summing over the second or first index gives the reduced marginals $\rho_A = A A^*$ and $\rho_B = A^T \overline{A}$: both have trace $1$ and determinant $|\det A|^2$, hence the same two-point spectrum $\frac{1 \pm \sqrt{1 - C^2}}{2}$, where $C(\psi) := 2|\det A| = 2|c_{00}c_{11} - c_{01}c_{10}| \in [0, 1]$ is the pure-state concurrence (Wootters 1998, Eq. (7)). Comparing with the single-qubit Bloch determinant $\det\rho_A = \frac{1 - \|\vv{r}\|^2}{4}$ shows that both local Bloch lengths coincide and satisfy the exact Pythagorean lock $\|\vv{r}\|^2 + C(\psi)^2 = 1$; combining this with the Pauli orthogonality identity $4\Tr(\rho^2) = 1 + \|\vv{r}\|^2 + \|\vv{s}\|^2 + \|T\|_F^2 = 4$ locks the squared Frobenius norm of the correlation sector to $\|T\|_F^2 = 1 + 2C(\psi)^2$.
@@ -308,6 +337,6 @@ Writing $\rho_{\mathrm{cl}} := \mathrm{classicalCorrelatedDensity} = \frac{1}{4}
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**Evidence boundary.** The evidence for the whole-volume CHSH tail and its endpoint limit is recorded in [@thm-bell-diagonal-chsh-tetrahedron-tail]. The same tail at $b=1$ gives the violating volume fraction above. The conditional distribution and cubic upper tail on the separable octahedron are checked in [@thm-separable-bell-octahedron-chsh-distribution]. The fixed-concurrence distribution and violation fraction have their own Lean citations in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation]. The mean of the squared half-score at fixed concurrence is checked in [@thm-bell-diagonal-chsh-slice-second-moment]. The uniform-volume means are checked in [@thm-bell-diagonal-chsh-volume-second-moments]. The separable volume ratio, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples use the written arguments and sources cited above.
+**Evidence boundary.** The evidence for the whole-volume CHSH tail and its endpoint limit is recorded in [@thm-bell-diagonal-chsh-tetrahedron-tail]. The same tail at $b=1$ gives the violating volume fraction above. The conditional distribution and cubic upper tail on the separable octahedron are checked in [@thm-separable-bell-octahedron-chsh-distribution]. The fixed-concurrence distribution and violation fraction have their own Lean citations in [@thm-bell-diagonal-chsh-slice-distribution] and [@thm-bell-diagonal-chsh-slice-violation]. The mean of the squared half-score at fixed concurrence is checked in [@thm-bell-diagonal-chsh-slice-second-moment]. The uniform-volume means are checked in [@thm-bell-diagonal-chsh-volume-second-moments]. The concurrence tail volume and its conditional mean are checked in [@thm-bell-diagonal-chsh-concurrence-tail]. The separable volume ratio, pure-state Pythagorean conservation law, rational witness tables, and partial-transpose rank sharpness examples use the written arguments and sources cited above.
 
 This quantifies how central marginals, correlation tensors, and partial-transpose ranks layer separable, entangled CHSH-local, and CHSH-violating states. Carrying $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ and the contrast between $\rho_{\mathrm{cl}}$ and $\lvert\Phi^+\rangle$ directly into operator algebra, [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) next squares the CHSH operator to show how the excess beyond the classical bound $2$ arises from the commutator area of noncommuting measurements on both sides.

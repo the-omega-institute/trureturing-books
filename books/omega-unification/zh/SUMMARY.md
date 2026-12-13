@@ -82,6 +82,7 @@
     - [三态母体的重逢读数](ch03-three-state-population-reunion.md)
   - [C.8 素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)
     - [混合素数幂窗口及其分辨率](ch03-mixed-prime-power-windows.md)
+    - [高斯素数时钟的方向与恢复](ch03-prime-clock-orientation.md)
   - [C.9 零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [C.9.7 素数幂跳跃的时钟标定](ch03-s04-s09-s01-prime-jump-calibration.md)
     - [两段门路径上的共用与切换](ch03-s04-s09-two-leg-clock-sharing.md)
