@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f467323d093015bd5a064ce9a547a50e2bba5d8b",
-  "pinned_at": "2026-12-13T07:46:27Z",
+  "commit": "6187a42e9c9d75fb37dfdfa471f2a57d3d1e430a",
+  "pinned_at": "2026-12-13T08:34:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -42156,6 +42156,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_bound": {
+      "module": "D5/S3/Quantum/PureState/TrineDesignatedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrineDesignatedSuccess.designated_success_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:8c958a0ee9e5b109b3c6fafb80c710f1235461fa1fe08ff9d448b1d7cf3dd595",
+      "line": 238,
+      "signature": "theorem designated_success_bound (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (j : Fin 3) (S : Matrix (Fin 3) (Fin 3) ℂ) (hS : S.PosSemidef) (hR : (gramResidual (twoCopyGram ω) (threeCopyGram ω) S 1).PosSemidef) : (S j j).re ≤ 14 / 15",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_eq_iff": {
+      "module": "D5/S3/Quantum/PureState/TrineDesignatedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrineDesignatedSuccess.designated_success_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8c958a0ee9e5b109b3c6fafb80c710f1235461fa1fe08ff9d448b1d7cf3dd595",
+      "line": 249,
+      "signature": "theorem designated_success_eq_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (j : Fin 3) (S : Matrix (Fin 3) (Fin 3) ℂ) : let R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/PureState/TrineHeraldedCloning.mean_success_bound": {
       "module": "D5/S3/Quantum/PureState/TrineHeraldedCloning",
       "name": "D5.S3.Quantum.PureState.TrineHeraldedCloning.mean_success_bound",
@@ -42241,6 +42267,19 @@
       "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 300,
       "signature": "theorem unrestricted_threshold (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (p : ℝ) (hp : 0 ≤ p) : (∃ C : Matrix (Fin 3) (Fin 3) ℂ, C.PosSemidef ∧ (∀ i, C i i = 1) ∧ (gramResidual (twoCopyGram ω) (threeCopyGram ω) C p).PosSemidef) ↔ p ≤ 4 / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrinePairedSuccess.paired_success_optimum": {
+      "module": "D5/S3/Quantum/PureState/TrinePairedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrinePairedSuccess.paired_success_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:00afdcbe8b2af8c4719dd3393264948eaa33e91290a20d3cad73e918afe4fd8c",
+      "line": 204,
+      "signature": "theorem paired_success_optimum (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) : let v : Fin 3 → ℂ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -43792,6 +43831,19 @@
       "statement_id": "sha256:5d7f51d9f6c530a4980ddb002ae272a979a91998dec36b1c8f8b5d579cd4069d",
       "line": 285,
       "signature": "theorem rotation_law {p q : Plane} (β : ℝ) (hp : lengthSq p ≤ 1) (hq : lengthSq q ≤ 1) : let event",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHEndpointMultiplicity.endpointMultiplicity": {
+      "module": "D5/S3/QuantumBounds/CHSHEndpointMultiplicity",
+      "name": "D5.S3.QuantumBounds.CHSHEndpointMultiplicity.endpointMultiplicity",
+      "kind": "theorem",
+      "statement_id": "sha256:c276001ae20bb74124e9c800216939e621149dcd0913547fb1beb69a748bcfa2",
+      "line": 290,
+      "signature": "theorem endpointMultiplicity (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ) (hA₀ : A₀.IsHermitian ∧ A₀ ^ 2 = 1) (hA₁ : A₁.IsHermitian ∧ A₁ ^ 2 = 1) (hB₀ : B₀.IsHermitian ∧ B₀ ^ 2 = 1) (hB₁ : B₁.IsHermitian ∧ B₁ ^ 2 = 1) : let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
