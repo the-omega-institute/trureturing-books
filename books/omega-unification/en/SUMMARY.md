@@ -295,3 +295,4 @@
       - [I.4.1.1 Exact Endpoints for Complete Eleven-Sector Matching Blocks](appendix-b-cm-endpoints.md)
   - [I.5 CM Cell Schur Certificates and Inverse Bounds](appendix-b-cm-schur-inverses.md)
   - [I.6 CM Multilevel Elimination and Signed Gamma Comparison](appendix-b-cm-multilevel-schur.md)
+  - [I.7 Center Deletion and Spectral Isolation of the Weil Prime Matrix](appendix-i-center-deletion.md)
