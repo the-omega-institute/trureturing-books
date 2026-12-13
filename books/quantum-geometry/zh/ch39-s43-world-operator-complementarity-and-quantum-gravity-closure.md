@@ -646,6 +646,10 @@ $$
 
    沿非零的 $a$ 选取第三个 Bloch 轴。若 $a=0$，第三轴可任取。记 $w=|a|$，则统一的线性单比特映射把 $(x,y,z)$ 送到 $(cx-wy,wx+cy,cz)$。Lean 验证了它保持迹，并且完全正当且仅当 $-1/3\le c\le1$ 且 $4w^2\le(1-c)(1+3c)$。例如 $c=0$ 时，$w=1/2$ 恰在边界，$w=3/5$ 仍把 Bloch 球映入自身，但其归一化 Choi 矩阵有特征值 $-1/20$。 [冻结声明](lean:D5/S3/Quantum/AURICOmega/HopfTransport/SkewPhaseChannel.skewMap_spec) · [六组有理复算](https://github.com/the-omega-institute/trureturing-experiments/blob/034348ffe944299c6f7ac8ea787ea890588e8bdd/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md)
 
+   **两次退极化标定的原生相位模型。** 取固定的正交三角形输运及其逆向。首步的两个相位块基点为 $1$ 和 $(4+3i)/5$，第二步的基点为 $(3+4i)/5$。每种符号选择基点或基点右乘 $i$。首步每块内两种符号等权，第二步两种符号的边际也等权。两次分别采用各自边际标定都给出完全退极化。保留中点的提升态并允许两步符号关联时，一切下降到射线的仿射终点都形如 $r\mapsto a\times r$。首步块概率若由射线决定，则 $\|a\|\le288/625$。允许概率依赖完整提升态时，上限升至 $72/125$。两个上限都能取到。后一边界的归一化 Choi 最小特征值为 $-19/500$，所以仅凭两次退极化标定和终点射线仿射性不能推出完全正性。 [原生相位实验](https://github.com/the-omega-institute/trureturing-experiments/pull/3673) · [平衡矩盘的形式证明](https://github.com/the-omega-institute/trureturing/pull/43856)
+
+   将同一模型应用到 $n$ 个产品提升态，在第二步用乘积为正的均匀符号掩码关联各胞。两个单独标定及终点的所有真子系统都给出最大混合。设局部斜转移幅度为 $\eta=\|a\|\le72/125$。从产品制备得到的联合终点有唯一线性延拓，它在全部密度矩阵上保持正性的充要条件为 $(2\eta)^n\le2$，完全正性的充要条件为 $\eta\le1/2$。在两胞 $\eta=9/16$ 的有理例子中，延拓的归一化 Choi 最小特征值为 $-17/1024$。折叠区域怎样实现下文的 Bell 读出仍是开放问题。 [多原胞复算](https://github.com/the-omega-institute/trureturing-experiments/pull/3675)
+
    两个原胞即使各自测得同一个斜相位信道，也还需指定同次运行中两个误差标签的联合分布。这里取一个预制单态，两边先施加泡利门，再施加同一个固定旋转。令 $d=\sqrt{c^2+w^2}$，边缘概率均为 $(1+c+2d,1-c,1-c,1+c-2d)/4$（按 $I,X,Y,Z$ 排列）。各向同性输出的关联张量为 $-tI_3$ 时，在所有满足边缘条件的联合分布中，可达参数恰为 $\max(-1/3,2d-1)\le t\le1$。[固定泡利边缘下的冻结定理](lean:D5/S3/Quantum/AURICOmega/HopfTransport/WernerPauliCoupling.exists_hopfWernerTensor_iff)
 
    在上面的有理三角形中 $d=7/15$，所以最小的 $t$ 是 $-1/15$。同一单胞信道允许 $t=0$ 的完全混合输出，也允许 $t=3/4$。后一组用 $A_0=-X,A_1=-Y$、$B_{0,1}=(3X\pm4Y)/5$ 测得 CHSH 值 $21/10$，超过界 $2$。各分支只施加局域幺正门，可分输入保持可分。共享单态的制备和联合分布的选择都是这套两胞模型的输入。[两胞精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f01b3a08cf0f927adc04a15ed09303f39524d7ab/experiments/ch39-omega-research/replay/ch39-hopf-holonomy-channel.md#同一单胞信道的两胞-bell-读数)
