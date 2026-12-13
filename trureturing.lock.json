@@ -28407,6 +28407,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe.equalCellOscillation_ne_zero": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.equalCellOscillation_ne_zero",
+      "kind": "theorem",
+      "statement_id": "sha256:dcefdf6c50b50e4b157936b8fccadf79dafb4bbec1a34edcf45b4efefbbbca9b",
+      "line": 267,
+      "signature": "theorem equalCellOscillation_ne_zero {b φ : ℝ} (hb : 0 < b) : equalCellOscillation b φ ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellLocalizedTrace.localized_trace_equalCellOscillation": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellLocalizedTrace",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.localized_trace_equalCellOscillation",
+      "kind": "theorem",
+      "statement_id": "sha256:b5ffb6521df646259af0658f88385ebff3232f35532575a258b19e25dbe09b71",
+      "line": 82,
+      "signature": "theorem localized_trace_equalCellOscillation {b : ℝ} (hb : 0 < b) (φ : ℝ) {s : Set ℝ} (hs : MeasurableSet s) : TraceClass.tracePairing (localizeCell s hs) (equalCellOscillation b φ) = ((aliasMass (2 * Real.pi) b φ : ℂ) - 1) * (Measure.real μ₁ s : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass.aliasMass_eq_geometric": {
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellMass",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.aliasMass_eq_geometric",
@@ -28466,6 +28492,32 @@
       "statement_id": "sha256:dc06e4b8b7e988309d7004b77d62b27d310e8921e1e99ab67084b09e8758da2b",
       "line": 140,
       "signature": "theorem integral_density_exp_I {b : ℝ} (hb : 0 < b) (x : ℝ) : (∫ t : ℝ, (density b t : ℂ) * Complex.exp (Complex.I * x * t)) = (1 - Complex.I * b * x)⁻¹",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation.equalCellOscillation_selfAdjoint": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.equalCellOscillation_selfAdjoint",
+      "kind": "theorem",
+      "statement_id": "sha256:8622624ce9f1fe6e008ea3a50e779e473455a76c6fa057bc9faf3bef6f0991c3",
+      "line": 179,
+      "signature": "theorem equalCellOscillation_selfAdjoint {b : ℝ} (hb : 0 < b) (θ : ℝ) : IsSelfAdjoint (equalCellOscillation b θ).1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation.trace_equalCellOscillation_eq": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.trace_equalCellOscillation_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:8622624ce9f1fe6e008ea3a50e779e473455a76c6fa057bc9faf3bef6f0991c3",
+      "line": 161,
+      "signature": "theorem trace_equalCellOscillation_eq {b : ℝ} (hb : 0 < b) (θ : ℝ) : TraceClass.tracePairing 1 (equalCellOscillation b θ) = (aliasMass (2 * π) b θ : ℂ) - 1",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
