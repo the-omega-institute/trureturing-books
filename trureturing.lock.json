@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a466eb97b730abe70c418674680c60dae7be5d1f",
-  "pinned_at": "2026-12-13T14:12:57Z",
+  "pinned_at": "2026-12-13T14:51:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2900,6 +2900,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/JointDepthDirection.joint_depth_direction_attainment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/JointDepthDirection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.JointDepthDirection.joint_depth_direction_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:5b9b696edb75135e6e8e4e2ac905e2cdb1bd411b2934561172d75fc79e7293d3",
+      "line": 638,
+      "signature": "theorem joint_depth_direction_attainment : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap.moving_cap_weak_gap_asymptotic": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.moving_cap_weak_gap_asymptotic",
@@ -2988,6 +3001,19 @@
       "statement_id": "sha256:9b83728acaea48d2f32203e29d48c25d2669f0bc7962f350b63dec6fd2ada79b",
       "line": 121,
       "signature": "theorem sharp_relative_profile_stability : let readProfile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment.restricted_depth_attainment": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.RestrictedDepthAttainment.restricted_depth_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:21c57a88bb16b8a4bae6297cc13b8e4daf440292bc01d0b9f3e0307804143232",
+      "line": 87,
+      "signature": "theorem restricted_depth_attainment : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
