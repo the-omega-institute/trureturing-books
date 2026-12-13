@@ -68,3 +68,60 @@ $$
 $$
 
 I.2 的书面 Dirichlet 分解已经覆盖二次因子 $\zeta_K$；新因子 $L_K(s,\psi)$ 正是尚未约化的二面体前沿。它的零点控制仍为 `OPEN`。这项约化同样未解决 ζ 零点单重性或独立完整的人类可读 RH 证明。
+## A5 扩张中的单个二次 Hecke 检测器
+
+循环割出也能发生在非交换扩张的中间域上。设 $M/k$ 是伽罗瓦群为 $A_5$ 的有限数域扩张，取 Klein 四元子群 $V$ 及其任一非平凡二次特征 $\psi$。令 $F=M^V$、$E=M^{\ker\psi}$，则 $[F:k]=15$、$[E:k]=30$，而 $E/F$ 是二次扩张。类域论把 $\psi$ 识别为 $F$ 上的有限阶 Hecke 特征。记
+
+$$
+H(s)=L_F(s,\psi),\qquad R(s)=\frac{\zeta_M(s)}{\zeta_k(s)}.
+$$
+
+这里的商首先是亚纯函数的恒等式；基域零点处须解析延拓，不能把它解释为逐点除法。下面说明 $R$ 在开临界带内全纯，且与 $H$ 有完全相同的零点集合。这是沿用上文全局类域论与诱导理论的手工推导（`ARGUED`），不假设不可约 Artin 函数全纯。
+
+按 $(1,\chi_3,\chi'_3,\chi_4,\chi_5)$ 排列 $A_5$ 的不可约特征，其次数为 $(1,3,3,4,5)$，在二阶元素上的值为 $(1,-1,-1,0,1)$。由于 $\psi$ 在 $V$ 的三个非单位元上的和为 $-1$，Frobenius 互反给出
+
+$$
+\left\langle\chi\vert_V,\psi\right\rangle
+=\frac{\chi(1)-\chi(2A)}4,
+\qquad \eta=\operatorname{Ind}_V^{A_5}\psi=(0,1,1,1,1).
+$$
+
+所以三个非平凡 $\psi$ 给出同一诱导特征，进而给出同一完整 $H$。其余所需诱导行可逐项用 $|J|^{-1}\sum_{g\in J}\chi(g)\overline{\theta(g)}$ 计算：
+
+| 记号 | 从子群诱导的特征 | 不可约重数向量 |
+| :--- | :--- | :--- |
+| $P$ | $\operatorname{Ind}_{A_4}^{A_5}1$ | $(1,0,0,1,0)$ |
+| $Q$ | $\operatorname{Ind}_{S_3}^{A_5}\mathrm{sgn}$ | $(0,1,1,1,0)$ |
+| $T$ | $\operatorname{Ind}_{A_4}^{A_5}\omega$ | $(0,0,0,0,1)$ |
+| $D$ | $\operatorname{Ind}_{D_5}^{A_5}\mathrm{sgn}$ | $(0,1,1,0,0)$ |
+| $U$ | $\operatorname{Ind}_{C_5}^{A_5}\lambda$ | $(0,1,0,1,1)$ |
+| $W$ | $\operatorname{Ind}_{C_5}^{A_5}\lambda^2$ | $(0,0,1,1,1)$ |
+
+这里 $D_5$ 的阶为十，$\omega$ 是 $A_4/V$ 的非平凡三次特征；选择 $C_5$ 的忠实特征 $\lambda$ 并标记两个三维特征，使 $U$ 具有表中向量。同一字母也表示该诱导特征的完整 $L$ 函数。$P$ 是五次中间域的 Dedekind $\zeta$，其余五个来自非平凡一维特征的 Hecke 函数均为整函数；故它们在开临界带内全纯，且由右半平面的 Euler 乘积知它们不恒为零。
+
+这些等式保留每个分歧素位。具体地，局部因子为 $\det(1-X\operatorname{Fr}_v\mid W_0^{I_v})^{-1}$，其中 $X=(Nv)^{-s}$，$W_0$ 是相应表示。取惯性不变量后，把诱导表示按上方素理想分块；Frobenius 的每个剩余次数为 $f$ 的循环给出 $\det(1-X^f A_v)$，其中 $A_v$ 是该块上的局部 Frobenius。这正是上方素位的因子，包括不变量空间为零的情形。于是全 Euler 乘积在 $\operatorname{Re}s>1$ 相等，再由亚纯延拓得到全局恒等式。不能删掉分歧因子后直接作此结论。
+
+正则特征为 $(1,3,3,4,5)$。将表中向量相加，先得 $\eta=Q+T$，再得下列解析恒等式：
+
+$$
+\begin{aligned}
+H&=QT, & R&=H^2UWT,\\
+H^5&=RDQ, & \zeta_M&=PQ^3T^5.
+\end{aligned}
+$$
+
+第二个等式使 $R$ 在临界带内全纯；第二、三个等式合起来说明 $R$ 与 $H$ 的零点集合相同。更精确地，对任意带内点 $\rho$，设 $a=\operatorname{ord}_\rho\zeta_k$、$h=\operatorname{ord}_\rho H$、$r=\operatorname{ord}_\rho R$，则它们均为有限非负整数，且
+
+$$
+\max(2h,3h-a)\le r\le5h.
+$$
+
+由 $R=H^2UWT$ 和 $H^5=RDQ$ 得 $2h\le r\le5h$。再令 $p,q,t$ 分别为 $P,Q,T$ 在 $\rho$ 的非负阶数，由 $h=q+t$ 与 $a+r=p+3q+5t$ 得 $a+r-3h=p+2t\ge0$。最后，$\zeta_M=\zeta_kR$ 是两个全纯函数的乘积，故按上文的零点位置记号，
+
+$$
+\operatorname{ZL}(\zeta_M)
+\Longleftrightarrow
+\operatorname{ZL}(\zeta_k)\ \text{and}\ \operatorname{ZL}(H).
+$$
+
+当 $k=\mathbb Q$ 时，[经典 RH 的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供基域条件；剩余输入是次数十五数域 $F$ 上这个二次 Hecke 函数的零点位置。$F/\mathbb Q$ 非正规，正规闭包为 $M$，所以 $E/F$ 循环并不把 $H$ 变成有理数域上的 Dirichlet 函数。该归约只把检测对象缩到一个函数，未证明它的 GRH。一般基域的 $\zeta_k$ 条件仍须另给；此论证也不证明 Artin 全纯性、零点单重性或独立完整的人类可读 RH 证明。
