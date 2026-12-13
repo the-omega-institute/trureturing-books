@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "df73d1a02cc025ba8ee07eb4b793aee2fd0fa064",
-  "pinned_at": "2026-12-13T22:54:45Z",
+  "commit": "8d739ac8c22da61177169cb8723b35ec64ca9d1d",
+  "pinned_at": "2026-12-13T23:30:47Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28244,7 +28244,12 @@
       "kind": "theorem",
       "statement_id": "sha256:a454d46f0d45a47f3bc1cf02cdf900059490097b01a453b9e26fbefdb8fd6ac3",
       "line": 65,
-      "signature": "theorem cos_add_sin_smul_pow (n : ℍ[ℝ]) (hre : n.re = 0) (hn : ‖n‖ = 1) (θ : ℝ) (k : ℕ) : (((Real.cos θ : ℝ) : ℍ[ℝ]) + Real.sin θ • n) ^ k = ((Real.cos (k * θ) : ℝ) : ℍ[ℝ]) + Real.sin (k * θ) • n"
+      "signature": "theorem cos_add_sin_smul_pow (n : ℍ[ℝ]) (hre : n.re = 0) (hn : ‖n‖ = 1) (θ : ℝ) (k : ℕ) : (((Real.cos θ : ℝ) : ℍ[ℝ]) + Real.sin θ • n) ^ k = ((Real.cos (k * θ) : ℝ) : ℍ[ℝ]) + Real.sin (k * θ) • n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/UnitQuaternionPolar.exists_eq_cos_arccos_add_sin_smul": {
       "module": "D5/S3/Quantum/AURICOmega/UnitQuaternionPolar",
@@ -28252,7 +28257,12 @@
       "kind": "theorem",
       "statement_id": "sha256:a454d46f0d45a47f3bc1cf02cdf900059490097b01a453b9e26fbefdb8fd6ac3",
       "line": 31,
-      "signature": "theorem exists_eq_cos_arccos_add_sin_smul (q : ℍ[ℝ]) (hq : ‖q‖ = 1) : ∃ n : ℍ[ℝ], n.re = 0 ∧ ‖n‖ = 1 ∧ q = ((Real.cos (Real.arccos q.re) : ℝ) : ℍ[ℝ]) + Real.sin (Real.arccos q.re) • n"
+      "signature": "theorem exists_eq_cos_arccos_add_sin_smul (q : ℍ[ℝ]) (hq : ‖q‖ = 1) : ∃ n : ℍ[ℝ], n.re = 0 ∧ ‖n‖ = 1 ∧ q = ((Real.cos (Real.arccos q.re) : ℝ) : ℍ[ℝ]) + Real.sin (Real.arccos q.re) • n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Algebra/CommonCoefficientPlane.common_plane": {
       "module": "D5/S3/Quantum/Algebra/CommonCoefficientPlane",
@@ -35461,6 +35471,58 @@
       "statement_id": "sha256:db64ac80d31c38529ebef4720cc395ba99d517f4e8d1d38fc144cebcc8508ebb",
       "line": 217,
       "signature": "theorem projection_probability_flow (H P : Matrix n n ℂ) (rho : DensityState n) (hH : H.IsHermitian) (hP : IsStarProjection P) : (∀ t : ℝ, (projectionProbability H rho P t : ℂ) = bornProbability (evolvedDensity H rho t) P) ∧ (∀ t : ℝ, HasDerivAt (projectionProbability H rho P) (Complex.re (Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H)))) t ∧ ((Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))).re : ℂ) = Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))) ∧ (H * P - P * H = 0 → ∀ t : ℝ, projectionProbability H rho P t = projectionProbabili"
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_classification": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseCommonProbe.common_probe_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:b0cf21413ab8edf39bd755f02a163e9830b64d11b77b02dbf3f9029b425adba4",
+      "line": 392,
+      "signature": "theorem common_probe_classification {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseCommonProbe.common_probe_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b0cf21413ab8edf39bd755f02a163e9830b64d11b77b02dbf3f9029b425adba4",
+      "line": 145,
+      "signature": "theorem common_probe_iff {u v x : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) (hx : IsUnitPure x) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.pair_certifies_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseCommonProbe.pair_certifies_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b0cf21413ab8edf39bd755f02a163e9830b64d11b77b02dbf3f9029b425adba4",
+      "line": 604,
+      "signature": "theorem pair_certifies_iff {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) {m n : ℕ} (hmn : m ≤ n) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.universally_certifying_pair_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseCommonProbe.universally_certifying_pair_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b0cf21413ab8edf39bd755f02a163e9830b64d11b77b02dbf3f9029b425adba4",
+      "line": 819,
+      "signature": "theorem universally_certifying_pair_iff {m n : ℕ} (hmn : m < n) : (∀ {u v x : ℍ[ℝ]}, IsUnitPure u → IsUnitPure v → ∀ α β : ℝ, IsUnitPure x → let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_agreement_iff": {
       "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
