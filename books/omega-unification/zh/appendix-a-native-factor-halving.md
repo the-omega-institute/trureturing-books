@@ -523,7 +523,18 @@ $$
 
 ### 保留符号与解析重数
 
-经典 RH [@thm-ou-ch03-imported-rh] 在这里给出的算术输入是每个非平凡零点形如 $1/2+i\gamma_\ell$。同一高度按解析重数逐次编号，正负两侧各自保留。沿用 [C.7 的泊松准备](ch03-s04-poisson-preparations-and-clock-readouts.md)，对原实中心 $u_0$ 和宽度 $a>0$，每个出现项 $\ell$ 的质量为
+经典 RH [@thm-ou-ch03-imported-rh] 在这里给出的算术输入是每个非平凡零点形如 $1/2+i\gamma_\ell$。同一高度按解析重数逐次编号，正负两侧各自保留。Dirichlet 级数的系数为实数，故由解析延拓有 $\zeta(\bar s)=\overline{\zeta(s)}$。共轭处的局部展开逐项共轭，零点阶数相同。
+
+还须排除 $\gamma_\ell=0$。在 $\operatorname{Re}s>1$ 将偶数项分出，得到
+
+$$
+(1-2^{1-s})\zeta(s)
+=\sum_{j\ge1}\big((2j-1)^{-s}-(2j)^{-s}\big).
+$$
+
+每个括号等于 $\int_{2j-1}^{2j}s x^{-s-1}\,dx$。在 $\operatorname{Re}s>0$ 的任一紧集上，取 $\operatorname{Re}s\ge\sigma>0$ 和 $|s|\le B$，各项的模就至多为 $B(2j-1)^{-1-\sigma}$。因此级数局部一致收敛，等式由解析延拓在这个半平面去掉 $s=1$ 后仍成立。在 $s=1/2$ 各项严格为正，左侧因子 $1-\sqrt2$ 非零，故 $\zeta(1/2)\ne0$。
+
+沿用 [C.7 的泊松准备](ch03-s04-poisson-preparations-and-clock-readouts.md)，对原实中心 $u_0$ 和宽度 $a>0$，每个出现项 $\ell$ 的质量为
 
 $$
 \begin{aligned}
@@ -539,7 +550,11 @@ N_+(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right)
        +\frac78+O(\log T)\qquad(T\to\infty).
 $$
 
-事实上以端点计半的计数在 $T-1,T+1$ 夹住右闭计数，主项改变量为 $O(\log T)$。所以有无穷多个正高度出现项且高度无界。将两侧合计，在 $2^n>2|u_0|$ 后，$2^n\le|\gamma_\ell|<2^{n+1}$ 内至多有 $O((n+1)2^n)$ 项，每项 $O_a(2^{-2n})$。由 $\sum(n+1)2^{-n}<\infty$ 和有限首段，分母有限且正。Tonelli 保证概率混合后总质量仍为一，每项仍为正。
+具体说，所引计数式在端点处计半。把它用在 $T-1$ 和 $T+1$，所得两数夹住 $N_+(T)$，即使 $T$ 处有重零点也包括其全部重数。主项的导数是 $\log(T/(2\pi))/(2\pi)$，移动一个单位只改变 $O(\log T)$。这就给出上式。每个有界区间内只有有限多项，而 $N_+(T)$ 随 $T\to\infty$ 趋于无穷，故两侧出现项合成可数集，绝对高度无界。
+
+对整数 $n\ge0$，当 $2^n>2|u_0|$ 时，由共轭配对，$2^n\le|\gamma_\ell|<2^{n+1}$ 内至多有 $2N_+(2^{n+1})=O((n+1)2^n)$ 项。每项都有 $|u_0-\gamma_\ell|>2^{n-1}$，故 $b_\ell\le4a\,2^{-2n}$。有限首段与 $\sum_{n\ge0}(n+1)2^{-n}<\infty$ 给出有限且正的分母。
+
+各 $b_\ell$ 对准备参数连续，分母是可数个非负可测函数之和，故每个 $p_\ell$ 可测。对原准备指定的概率混合，先在每个分量内归一化，再积分。Tonelli 允许将对出现项的求和移到积分内，故混合后总质量仍为一。每项在每个分量中都严格为正，积分后也严格为正。
 
 固定有限增益 $\kappa>0$，置 $z_\ell=\kappa|\gamma_\ell|$。按[持久耦合](appendix-h-native-reflection-and-elapsed-time.md#ou-same-tilt-zero-reflection-detail)只抽一次 $\ell$，以后每步都保持它，使用同一个 $w$ 下的 $K_{z_\ell}$。条件核只看绝对高度，故[原生后验](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)可以合计同一绝对高度的概率。这里的标记 $\ell$ 仍逐项保留符号与出现编号。
 
@@ -867,6 +882,10 @@ $$
 若沿用逐标记归一的悬挂，混合后自然保留 $p$。只有一个有效倾斜量时，包括零增益，指定倾斜量的乘积准备让各列用时均值相同，[全局归一也保留标记](appendix-h-native-mark-tails.md#ou-mark-tail-boundary)。这与起点律必变相容。
 
 **若还能读出当前指令的完整时长呢？** 仍用全局原始钟。设读数为带符号、计重数的出现项 $\ell$ 与完整时长 $r$。对年龄积分使每条边的历元质量乘上 $r/T$。用 $1/r$ 给读数加权，再除以权的均值，就能[恢复整个历元标记律](appendix-h-native-mark-tails.md#ou-mark-duration-recovery)，无须知道 $m_\ell$ 或 $T$。短指令的权可以任意大，但逐点高度律给出[统一的均方误差界](appendix-h-native-mark-tails.md#ou-mark-duration-risk)。从同一平稳悬挂独立读 $N\ge1$ 次，估计事先选定的有界复值标记函数 $f$ 的历元均值，均方误差至多为 $45(\log 2)\|f\|_\infty^2/N$。校正读数并不改变原始钟下的尾概率。
+
+**若完整时长只能向上取整呢？** 预先固定 $0<\epsilon\le\log 2$，只报告 $(\ell,u)$，其中 $u=\epsilon\lceil r/\epsilon\rceil$。落在同一格的两条边可能有不同的实际用时。用 $1/u$ 加权后，每条边还留下因子 $r/u$。即使第一格中的这个比值可以任意小，[高度给出的倒数矩](appendix-h-native-mark-tails.md#ou-mark-duration-moment)仍能控制各格合计损失的质量。归一后，[总体标记律与 $p$ 的全变差距离](appendix-h-native-mark-tails.md#ou-mark-rounded-loss)小于 $45\epsilon/(4+45\epsilon)$。
+
+当 $\epsilon=\log 2$ 时，权全相等，仍会看到上面的严格尾差。要恢复 $p$，可以逐渐缩小格宽。对同一平稳悬挂的独立副本各读一次，[用读数计算的比值](appendix-h-native-mark-tails.md#ou-mark-rounded-recovery)在原均方误差上界上只需加 $4\|f\|_\infty^2(45\epsilon/(4+45\epsilon))^2$。[抽样次数趋于无穷与格宽趋零](appendix-h-native-mark-tails.md#ou-mark-rounded-limits)可按任意相对速度进行。整个过程中，全局悬挂都用实际的 $r$ 计时。
 
 ### 实球准备与几何比较的范围
 

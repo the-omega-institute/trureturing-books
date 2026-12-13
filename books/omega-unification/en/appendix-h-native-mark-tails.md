@@ -4,6 +4,8 @@ Can we tell sampling by instruction count from sampling by elapsed time if we se
 
 Can we recover the law at instruction epochs if we observe both the signed zero occurrence and the **full duration** of the current instruction? Longer instructions are more likely to be seen. Weighting by reciprocal duration and normalizing [recovers the entire epoch mark law](#ou-mark-duration-recovery) exactly from the stationary law of this pair. For any bounded complex function $f$ of the mark chosen in advance, the same rule estimates its epoch mean from $N\ge1$ independent draws from the same stationary suspension with [mean squared error](#ou-mark-duration-risk) at most $45(\log 2)\|f\|_\infty^2/N$.
 
+What if we see only the smallest multiple of $\epsilon$ at least as large as the full duration, together with the mark? Use the reciprocal of the reported duration. For $0<\epsilon\le\log 2$, the [corrected population law](#ou-mark-rounded-recovery) is within $45\epsilon/(4+45\epsilon)$ of the epoch law in total variation. Even though instructions can be arbitrarily short, the coefficient of $1/N$ in the [mean squared error bound](#ou-mark-rounded-risk) stays the same. The additional term tends to zero quadratically in the bin width.
+
 ## A tail inequality for the zero mark {#ou-mark-tail-law}
 
 **Model and result.** We use the `MODEL` of [gates with halved factors](appendix-a-native-factor-halving.md#ou-factor-half-operators) and [one global raw clock](appendix-a-native-factor-halving.md#ou-factor-half-suspension). The proof is a manual argument within this model, `ARGUED`.
@@ -19,7 +21,9 @@ $$
 
 Fix one pointwise finite, strictly positive Borel weight $w:(0,1)\to(0,\infty)$ for every address, state and mark. Only inside the strict guard $0<s<1$ do we set $b_z(q,a)=w(s)s^z$ and assign duration $\tau=-\log s$. Elsewhere set $b_z=0$ without evaluating $w$. Use the [original row sum and kernel](appendix-a-native-factor-halving.md#ou-factor-half-degree) $D_z(q)=\sum_a b_z(q,a)$ and $K_z(q,a)=b_z(q,a)/D_z(q)$. Since $1/2\le s\le1$, only fixed slots are forbidden. For each $\beta$ at most one $\alpha$ fixes the state, so the row sums are positive and finite at every finite $z\ge0$.
 
-Let $H$ be the 24 Hurwitz units and $G$ the group acting by multiplication by such units on both sides. Write $h(Gq)$ for the least positive common coordinate denominator attained on that orbit. Take the [per-point height law](appendix-a-native-factor-halving.md#ou-factor-half-degree) $\mu(q)=h(Gq)^{-6}/Z$, where $Z=\sum_{q\in Q}h(Gq)^{-6}\in(0,\infty)$.
+Both $q\beta\bar q$ and $\alpha$ have length $\sqrt3$. The endpoints $s=1/2$ and $s=1$ occur precisely when these vectors point in opposite directions and in the same direction, respectively. The two factors $3+\alpha,3-\beta$ each have squared norm 12, so $M_a$ preserves unit norm and $s=1$ means exactly $M_aq=q$.
+
+Let $H$ be the [24 Hurwitz units](#ou-mark-tail-count) and $G$ the group of maps $q\mapsto lq\bar b$ with $l,b\in H$. For a map fixing every point, fixing $1$ gives $l=b$ and commuting with $i,j,k$ forces $l=\pm1$. Thus only simultaneous sign reversal leaves the action unchanged, giving $24^2/2=288$ distinct maps. We still count $q$ and $-q$ separately. Write $h(Gq)$ for the least positive common coordinate denominator attained on that orbit. Take the [per-point height law](appendix-a-native-factor-halving.md#ou-factor-half-degree) $\mu(q)=h(Gq)^{-6}/Z$, where $Z=\sum_{q\in Q}h(Gq)^{-6}\in(0,\infty)$.
 
 The [full zero preparation](appendix-a-native-factor-halving.md#ou-factor-half-product) uses the zeros $1/2+i\gamma_\ell$ supplied by classical RH [@thm-ou-ch03-imported-rh], retaining both signs and every occurrence up to analytic multiplicity. For any real center $u_0$ and width $a_0>0$ take $p_\ell$ proportional to $a_0/(a_0^2+(u_0-\gamma_\ell)^2)$. We also allow the prescribed mixtures of separately normalized laws. The cited section proves normalization and unbounded support by a right-closed count with multiplicities and a dyadic sum over both signs. Each probability is positive and $0<|\gamma_\ell|<\infty$. Draw $\ell$ once and keep it for the entire path. Fix $0<\kappa<\infty$ and use $K_{z_\ell}$ at every step, where $z_\ell=\kappa|\gamma_\ell|$.
 
@@ -659,6 +663,214 @@ $$
 The [second moment bound for reciprocal weights](#ou-mark-duration-moment) proves the stated inequality, which is strict for $F>0$. Constant functions always give zero error. Conversely, every slot has positive probability in ordinary time, so there is positive probability of seeing that slot in all $N$ draws. Zero mean squared error forces $f(\ell)=\theta$ on each such event.
 
 For $N=1$ the estimate is just $f(\ell_1)$. Take the indicator of a sufficiently high tail and its expectation is strictly below the target. Exact recovery concerns the population law. The finite-sample guarantee applies to each function fixed in advance.
+
+## How accurate is recovery from rounded durations? {#ou-mark-rounded-recovery}
+
+Rounding gives long and short instructions in the same bin the same weight. How much mass do the shortest instructions lose? One quantity we have already bounded controls the loss. It is the epoch mean of the reciprocal duration, and it also controls the sampling error.
+
+**Readings and result.** Keep the [model and epoch law used for full durations](#ou-mark-duration-recovery). The argument is again manual, `ARGUED` within `MODEL`. Write $L=\log 2$. Before seeing the data, fix a bin width $0<\epsilon\le L$ and a bounded function $f:\mathcal L\to\mathbb C$ with $F=\|f\|_\infty$. The target is $\theta=p(f)$, an absolutely convergent sum since $\sum_\ell p_\ell|f(\ell)|\le F$.
+
+At an ordinary instant we observe only $(\ell,u)$. The slot $\ell$ still distinguishes both signs and each occurrence up to analytic multiplicity. The actual full duration $r$ of the current instruction determines the report
+
+$$
+u=\epsilon\lceil r/\epsilon\rceil .
+$$
+
+Write $P_\epsilon$ for the stationary law of this pair. For any probability law $R$ on the readings, use the following correction for every event $E\subseteq\mathcal L$. Applying it to the population law gives $\nu_\epsilon$.
+
+$$
+\begin{aligned}
+\mathcal R_\epsilon(R)(E)
+&=\frac{\mathbb E_R[\mathbf 1_{\{\ell\in E\}}/u]}
+        {\mathbb E_R[1/u]},\\
+\nu_\epsilon&=\mathcal R_\epsilon(P_\epsilon).
+\end{aligned}
+$$
+
+Take one reading from each of **$N\ge1$ independent copies of the same stationary suspension**. Apply the same correction to their empirical distribution and integrate $f$ to obtain
+
+$$
+\widehat\theta_{N,\epsilon}
+=\frac{\sum_{i=1}^N f(\ell_i)/u_i}{\sum_{i=1}^N 1/u_i}.
+$$
+
+In both ratios the bin number $u/\epsilon$ can replace $u$ since the common factor cancels. The true duration $r$, source, address, class, age and remaining time are hidden. Neither calculation requires the preparation parameters, $p,w,\kappa,\Pi,T$ or any conditional mean. Repeated readings along one path retain the same mark and cannot replace independent copies.
+
+Uniformly over [all admitted preparations, common weights, finite positive gains and stationary couplings](#ou-mark-tail-law), we have
+
+$$
+\begin{aligned}
+D_\epsilon&=\frac{45\epsilon}{4+45\epsilon},\\
+\|\nu_\epsilon-p\|_{\mathrm{TV}}&<D_\epsilon,\\
+\mathbb E|\widehat\theta_{N,\epsilon}-\theta|^2
+&\le F^2\left(\frac{45\log 2}{N}+4D_\epsilon^2\right).
+\end{aligned}
+$$
+
+For $F>0$ the mean squared error is also strictly below its bound. We can [increase the sample size and reduce the bin width](#ou-mark-rounded-limits) at any relative rates.
+
+**Bins and endpoints.** There are $J=\lceil L/\epsilon\rceil$ bins. For $k=1,\ldots,J$, bin $k$ is the Borel set $((k-1)\epsilon,k\epsilon]\cap(0,L]$ with report $k\epsilon$. Positive exact multiples are unchanged. The first bin contains arbitrarily short legal instructions and zero duration never occurs. Even if the last bin is only partly filled, $r=L$ gives $J\epsilon$ without clipping to $L$. Outside the guard we assign no report or reciprocal. Thus
+
+$$
+\begin{aligned}
+0&\le u-r<\epsilon,\\
+r&\le u\le J\epsilon<L+\epsilon,\\
+\frac1{J\epsilon}&\le\frac1u\le\frac1\epsilon .
+\end{aligned}
+$$
+
+The space of readings is the discrete set $\mathcal L\times\{k\epsilon:1\le k\le J\}$. Both denominators are finite and strictly positive. Monotone convergence of the numerator over partial unions of disjoint events gives countable additivity. On the whole space the numerator equals the denominator, so the correction gives a probability law.
+
+At $\epsilon=L$ the weights all coincide. The sample ratio reduces to the arithmetic mean and the population correction returns the raw ordinary-time mark law $\rho_{\rm mark}$. The [strict discrepancy in sufficiently high tails](#ou-mark-tail-law) shows that $\nu_L\ne p$.
+
+### Mass lost to rounding and total variation {#ou-mark-rounded-loss}
+
+First specify the law under which we average. For each $x\in Q$ and each $\ell$, [stationarity with a persistent mark](appendix-a-native-factor-halving.md#ou-factor-half-product) means
+
+$$
+\Pi(x,\ell)=\sum_q\ \sum_{\substack{a\in\mathcal A(q)\\M_aq=x}}
+                 \Pi(q,\ell)K_{z_\ell}(q,a).
+$$
+
+Draw the mark once from $p$, then draw the source conditionally from $\Pi(\cdot,\ell)/p_\ell$. The equation counts every address leading to $x$. Summing the addressed epoch law $\Lambda=\Pi K_{z_\ell}$ over all legal addresses gives back $\Pi$ with exact marginals $\mu,p$. We allow every such coupling, including [zero cells for classes and marks](#ou-mark-tail-edges), without assuming that every $w$ admits one.
+
+By [nonexplosion in both directions](appendix-a-native-factor-halving.md#ou-factor-half-words) and [stationarity of the global suspension](appendix-a-native-factor-halving.md#ou-factor-half-suspension), the current addressed edge and age still have measure $\Lambda(q,\ell,a)\,dv/T$ on $0\le v<r$, with $0<T=\mathbb E_\Lambda r<L$. For every nonnegative measurable function $g$ of the readings,
+
+$$
+\mathbb E_{P_\epsilon}g(\ell,u)
+=\frac1T\mathbb E_\Lambda\big[r\,g(\ell,\epsilon\lceil r/\epsilon\rceil)\big].
+$$
+
+For events, integrate out the age on each edge. Age endpoints have measure zero, while duration atoms at bin boundaries count in full according to the right-closed convention. Approximation by nonnegative simple functions and monotone convergence give the general formula. Tonelli permits all nonnegative regroupings. For absolutely integrable complex functions, apply the formula to real and imaginary parts.
+
+Several edges can give the same pair of readings, each with its own factor $r/T$. This factor is strictly positive and finite, so an event of readings is null exactly when its epoch preimage is null. No conditioning on empty cells is needed and each slot has positive probability in ordinary time.
+
+**The fraction retained on each edge.** Weighting by $1/u$ and removing the common factor $1/T$ leaves $t=r/u$. Write $a_\epsilon=\mathbb E_\Lambda t$ and $\delta=1-a_\epsilon$. Then $0<t\le1$, with $t=1$ exactly at grid points. Set $C=45/4$. The [reciprocal moment estimate](#ou-mark-duration-moment) gives
+
+$$
+\mathbb E_\Lambda(1/r)\le 6\mathbb E_\mu h^2\le C.
+$$
+
+This uses the [count at each odd height](#ou-mark-tail-lines) and the fact that $6h^2(1-s)$ is a positive integer on legal edges. It requires neither a uniform positive lower bound on durations nor any moment of the unbounded tilts $z_\ell$. Even in the first bin, $u-r<\epsilon$ gives
+
+$$
+\begin{aligned}
+1&\le t^{-1}<1+\epsilon/r,\\
+1&\le a_\epsilon\mathbb E_\Lambda(t^{-1})
+   <a_\epsilon(1+C\epsilon).
+\end{aligned}
+$$
+
+The lower bound in the second line is Cauchy–Schwarz applied to $\sqrt t,1/\sqrt t$, both square integrable by the first line and the moment bound. Integrating the strict inequality in the first line against the epoch probability gives the upper bound. Thus $a_\epsilon>1/(1+C\epsilon)$ and $\delta<D_\epsilon$.
+
+Equality in Cauchy–Schwarz requires $t$ to be constant almost surely. Zero loss would require $t=1$ almost surely. Both are impossible here. At source $1$, triples differing in $j$ signs give $s=1-j/6$ at $8\binom3j$ addresses. After excluding $j=0$, every remaining address has positive probability in every row there. Since $\mu(1)>0$, both $L$ and $\log(6/5)$ have positive epoch mass. Their ratio is irrational, since otherwise $2^m=(6/5)^n$ for positive integers $m,n$, contrary to prime factorization. The ratio of their reports is rational, so $t$ cannot be constant. In particular $\delta>0$.
+
+**The effect of normalization.** Let the nonnegative measure $\xi$ record the mass lost at each slot. Substituting the reciprocal weight into the integral formula gives, for every $E\subseteq\mathcal L$,
+
+$$
+\begin{aligned}
+\xi(E)&=\mathbb E_\Lambda[(1-t)\mathbf 1_{\{\ell\in E\}}],\\
+\xi(\mathcal L)&=\delta,\\
+T\mathbb E_{P_\epsilon}(1/u)&=a_\epsilon,\\
+a_\epsilon\nu_\epsilon(E)
+&=\mathbb E_\Lambda[t\mathbf 1_{\{\ell\in E\}}]\\
+&=p(E)-\xi(E).
+\end{aligned}
+$$
+
+Hence $\nu_\epsilon-p=\delta\nu_\epsilon-\xi$. The two measures on the right each have mass $\delta$. Their differences at the slots are absolutely summable and sum to zero. Taking the event of all positive differences attains the largest absolute discrepancy, half the sum of absolute values. Thus
+
+$$
+\begin{aligned}
+\|\nu_\epsilon-p\|_{\mathrm{TV}}
+&=\sup_{E\subseteq\mathcal L}|\nu_\epsilon(E)-p(E)|\\
+&=\tfrac12\sum_\ell|\nu_\epsilon(\{\ell\})-p_\ell|
+<\delta<D_\epsilon .
+\end{aligned}
+$$
+
+Cancellation gives the strict inequality. Since $t>0$ and every $p_\ell>0$, $\nu_\epsilon$ gives positive mass to every slot. The measure $\xi$ has positive mass on a countable set, so it has at least one positive atom. There is strict cancellation at that slot.
+
+At fixed bin width, $\nu_\epsilon=p$ exactly when $\xi=\delta\nu_\epsilon$. Positive loss alone does not determine the bias after normalization. For the chosen $f$, absolute summation gives $|\nu_\epsilon(f)-\theta|\le2F\|\nu_\epsilon-p\|_{\mathrm{TV}}$. This bias vanishes exactly when $\xi(f)=\delta\nu_\epsilon(f)$.
+
+### Why the sampling coefficient stays the same {#ou-mark-rounded-risk}
+
+For the proof alone, multiply numerator and denominator by the unknown $T$. For one ordinary-time reading put
+
+$$
+\begin{aligned}
+X&=T/u,\\
+Y&=Xf(\ell).
+\end{aligned}
+$$
+
+Expectations are under $P_\epsilon$ or its independent product. By the [integral formula and the measure of lost mass](#ou-mark-rounded-loss),
+
+$$
+\begin{aligned}
+\mathbb E X&=1-\delta,\\
+\mathbb E Y&=\theta-\xi(f),\\
+\mathbb E X^2&=T\mathbb E_\Lambda(r/u^2)\\
+&\le T\mathbb E_\Lambda(1/r)<LC,\\
+\mathbb E|Y|^2&\le F^2\mathbb E X^2 .
+\end{aligned}
+$$
+
+Since $u\ge r>0$, we can apply the integral formula to the nonnegative square before using the reciprocal moment bound. The complex first moment is absolutely convergent by $|Y|\le FX$. We need no common pointwise upper bound on $1/u$ as the bin width shrinks.
+
+Use bars for sample means and abbreviate $\widehat\theta=\widehat\theta_{N,\epsilon}$. The ratio $\bar Y/\bar X$ is a convex combination of the observed function values, so $|\widehat\theta|\le F$. Compare the two sample means with the original epoch target $\theta$ and total mass $1$ to obtain
+
+$$
+\widehat\theta-\theta
+=(\bar Y-\theta)-\widehat\theta(\bar X-1).
+$$
+
+This puts both rounding errors into differences without dividing by the retained mass $a_\epsilon$. For $V=X,Y$ and any constant $c\in\mathbb C$,
+
+$$
+\mathbb E|\bar V-c|^2
+=\frac{\mathbb E|V|^2-|\mathbb E V|^2}{N}
+ +|\mathbb E V-c|^2.
+$$
+
+Indeed, the cross term between the centered mean and the constant shift has expectation zero. Expand the squared modulus of the centered mean. The second moments make all products integrable. By independence, a centered term from one copy times the conjugate of a centered term from another has expectation zero. Each of the remaining $N$ terms contributes $\mathbb E|V|^2-|\mathbb E V|^2$ before division by $N^2$.
+
+Using $|b-d|^2\le2|b|^2+2|d|^2$ and $|\xi(f)|\le F\delta$ gives
+
+$$
+\begin{aligned}
+\mathbb E|\widehat\theta-\theta|^2
+&\le 2\mathbb E|\bar Y-\theta|^2+2F^2\mathbb E|\bar X-1|^2\\
+&\le 4F^2\left(\frac{\mathbb E X^2}{N}+\delta^2\right)\\
+&\le 4F^2\left(\frac{LC}{N}+D_\epsilon^2\right).
+\end{aligned}
+$$
+
+The last step is strict for $F>0$, and $4LC=45\log 2$. Since $|\theta|\le F$, we may also cap the bound at $4F^2$. The argument assumes neither independence of numerator and denominator nor unbiasedness of the ratio.
+
+For $N=1$ the ratio is $f(\ell_1)$ at every resolution, with expectation $\mathbb E_\Lambda[r f(\ell)]/T$. For the indicator of a sufficiently high tail this expectation is strictly below the target. For every finite $N$, constant functions give the target exactly, and only the zero function makes the displayed bound vanish as well. Conversely, each slot has positive probability of appearing in all $N$ independent copies at once. On that event the ratio equals the function value at that slot. Zero mean squared error thus forces $f(\ell)=\theta$ at every slot.
+
+### Finer bins and larger samples {#ou-mark-rounded-limits}
+
+**Population.** As $\epsilon\to0$, $D_\epsilon\to0$. The [total variation bound](#ou-mark-rounded-loss) holds uniformly over the admitted models, so it recovers the entire countable mark law, retaining each sign and multiplicity slot. It controls all events directly without interchanging a pointwise limit and an infinite sum. The grids need not be nested.
+
+**Fixed bin width.** The mean square limit of the sample ratio is $\nu_\epsilon(f)$. Indeed $\bar X\ge T/(J\epsilon)>0$, and $Y-\nu_\epsilon(f)X$ has mean zero by the population ratio and finite second moment. Dividing the sample mean of these centered variables by $\bar X$ gives the bound
+
+$$
+\mathbb E|\widehat\theta_{N,\epsilon}-\nu_\epsilon(f)|^2
+\le\left(\frac{J\epsilon}{T}\right)^2
+\frac{\mathbb E|Y-\nu_\epsilon(f)X|^2}{N}.
+$$
+
+**Joint limit.** Along every sequence with $N\to\infty$ and $\epsilon\to0$, the [finite-sample estimate](#ou-mark-rounded-risk) gives mean square convergence to $p(f)$ uniformly over models for each prespecified $f$. For any $\eta>0$, Markov's inequality gives
+
+$$
+\Pr\big(|\widehat\theta_{N,\epsilon}-p(f)|>\eta\big)
+\le \frac{F^2}{\eta^2}\left(\frac{45\log 2}{N}+4D_\epsilon^2\right)
+\longrightarrow 0 .
+$$
+
+Each sample must consist of independent draws from the same stationary suspension. No coupling between samples of different sizes or resolutions is needed. The population guarantee gives no bound here on expected empirical total variation, and the function must be chosen before seeing the data. We claim no general exactness at fixed positive bin width or with finite data, unbiasedness, optimality or identification of hidden parameters. The readings and independent copies are model assumptions. The argument supplies no physical instrument or sampler.
 
 ## Which preparations can still preserve the mark? {#ou-mark-tail-boundary}
 

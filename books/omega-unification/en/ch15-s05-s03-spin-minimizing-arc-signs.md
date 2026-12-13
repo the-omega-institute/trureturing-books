@@ -253,6 +253,15 @@ At $1$ the shorter instructions all lead to points of height at least three. In 
 
 **How can we single out the epoch probability of one occurrence?** Suppose the reading distinguishes signs and multiplicity slots and also gives the full duration $r$ of the current instruction. Choose one slot in advance. Set $I=1$ if we see that slot and $I=0$ otherwise. With expectations taken in ordinary time, $\mathbb E(I/r)/\mathbb E(1/r)$ [recovers the slot's epoch probability exactly](appendix-h-native-mark-tails.md#ou-mark-duration-recovery). Take one reading from each of $N\ge1$ independent copies of the same stationary suspension. Replacing the two expectations by sample means gives [mean squared error](appendix-h-native-mark-tails.md#ou-mark-duration-risk) at most $45(\log 2)/N$. Repeated readings along one path still give only one mark.
 
+**What if we can tell only which bin contains the duration?** Fix $0<\epsilon\le\log 2$ in advance. Read only the occurrence $\ell$ and the full duration rounded up to $u=\epsilon\lceil r/\epsilon\rceil$. Write $p_*$ for the epoch probability of the same prespecified slot. Since that slot alone is an event, the [population error](appendix-h-native-mark-tails.md#ou-mark-rounded-loss) with weights $1/u$ satisfies
+
+$$
+\left|\frac{\mathbb E(I/u)}{\mathbb E(1/u)}-p_*\right|
+<\frac{45\epsilon}{4+45\epsilon}.
+$$
+
+Take one reading from each independent copy of the same stationary suspension. Dividing $\sum_i I_i/u_i$ by $\sum_i 1/u_i$ gives [mean squared error](appendix-h-native-mark-tails.md#ou-mark-rounded-risk) at most $45(\log 2)/N+4(45\epsilon/(4+45\epsilon))^2$. With just one bin this is the ordinary-time hit frequency. To approach the probability under sampling by count, let the bin width tend to zero and the number of copies to infinity [at any relative rates](appendix-h-native-mark-tails.md#ou-mark-rounded-limits).
+
 Returning to probe calibration, in three dimensions we can read the midpoint directly through the Hopf map.
 
 ## Spin(3), Hopf midpoints, and the TFT boundary {#ou-spin-hopf-tft}

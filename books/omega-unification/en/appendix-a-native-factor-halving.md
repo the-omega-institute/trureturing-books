@@ -523,7 +523,18 @@ Thus in a fixed class $N\le B_C3^j$ for finite $B_C$. Bounding the four integer 
 
 ### Signs and analytic multiplicities
 
-The arithmetic input from classical RH [@thm-ou-ch03-imported-rh] is that each nontrivial zero has the form $1/2+i\gamma_\ell$. Give each occurrence at a height its own index up to analytic multiplicity, retaining both signs separately. Use the [Poisson preparation of C.7](ch03-s04-poisson-preparations-and-clock-readouts.md). For the original real center $u_0$ and width $a>0$, the mass of occurrence $\ell$ is given by
+The arithmetic input from classical RH [@thm-ou-ch03-imported-rh] is that each nontrivial zero has the form $1/2+i\gamma_\ell$. Give each occurrence at a height its own index up to analytic multiplicity, retaining both signs separately. The real coefficients of the Dirichlet series give $\zeta(\bar s)=\overline{\zeta(s)}$ by analytic continuation. The local expansions at conjugate points have conjugate coefficients, so the orders of vanishing agree.
+
+We also need to rule out $\gamma_\ell=0$. Separating the even terms for $\operatorname{Re}s>1$ gives
+
+$$
+(1-2^{1-s})\zeta(s)
+=\sum_{j\ge1}\big((2j-1)^{-s}-(2j)^{-s}\big).
+$$
+
+Each pair equals $\int_{2j-1}^{2j}s x^{-s-1}\,dx$. On any compact subset of $\operatorname{Re}s>0$, take $\operatorname{Re}s\ge\sigma>0$ and $|s|\le B$. The modulus of the pair is at most $B(2j-1)^{-1-\sigma}$. The series thus converges locally uniformly, and the identity extends throughout this half-plane away from $s=1$. At $s=1/2$ every pair is positive and the factor $1-\sqrt2$ is nonzero, so $\zeta(1/2)\ne0$.
+
+Use the [Poisson preparation of C.7](ch03-s04-poisson-preparations-and-clock-readouts.md). For the original real center $u_0$ and width $a>0$, the mass of occurrence $\ell$ is given by
 
 $$
 \begin{aligned}
@@ -539,7 +550,11 @@ N_+(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right)
        +\frac78+O(\log T)\qquad(T\to\infty).
 $$
 
-Indeed, counting an endpoint with half weight at $T-1$ and $T+1$ brackets the right-closed count at $T$, and the main term changes by $O(\log T)$. There are infinitely many positive occurrences at unbounded heights. Counting both signs, once $2^n>2|u_0|$ the block $2^n\le|\gamma_\ell|<2^{n+1}$ contains at most $O((n+1)2^n)$ terms of size $O_a(2^{-2n})$ each. Since $\sum(n+1)2^{-n}<\infty$ and the initial part is finite, the denominator is positive and finite. Tonelli preserves unit mass under a probability mixture, and each occurrence still has positive mass.
+The cited count assigns half weight at its endpoint. Its values at $T-1$ and $T+1$ bracket $N_+(T)$, including the full multiplicity of any zero at $T$. The derivative of the main term is $\log(T/(2\pi))/(2\pi)$, so moving the endpoint by one changes that term by $O(\log T)$. This gives the displayed estimate. The count is finite on bounded intervals and tends to infinity with $T$. Together the two signs give a countable set of occurrences with unbounded absolute heights.
+
+For integers $n\ge0$ with $2^n>2|u_0|$, conjugate pairing bounds the number of slots in $2^n\le|\gamma_\ell|<2^{n+1}$ by $2N_+(2^{n+1})=O((n+1)2^n)$. Each satisfies $|u_0-\gamma_\ell|>2^{n-1}$, so $b_\ell\le4a\,2^{-2n}$. The finite initial part and $\sum_{n\ge0}(n+1)2^{-n}<\infty$ give a finite positive denominator.
+
+Each $b_\ell$ is continuous in the preparation parameters. The denominator is a countable sum of nonnegative measurable functions, so each $p_\ell$ is measurable. For a probability mixture prescribed by the preparation, normalize within each component before integrating. Tonelli takes the sum over slots inside the integral, preserving total mass one. Each slot has strictly positive mass in every component and hence in the mixture.
 
 Fix finite gain $\kappa>0$ and put $z_\ell=\kappa|\gamma_\ell|$. Under the [persistent coupling](appendix-h-native-reflection-and-elapsed-time.md#ou-same-tilt-zero-reflection-detail) sample $\ell$ once and keep it at every step, using $K_{z_\ell}$ with the same $w$ throughout. The conditional kernel sees only absolute height, so the [native posterior](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) can aggregate probabilities at the same absolute height. Here the mark $\ell$ retains the sign and the occurrence index.
 
@@ -867,6 +882,10 @@ Thus even the mark law alone cannot survive. The comparison concerns total tail 
 Normalizing each conditional suspension separately before mixing preserves $p$. With only one effective tilt, including the case of zero gain, the prescribed-tilt product preparation gives equal column means, so [even global normalization preserves the mark](appendix-h-native-mark-tails.md#ou-mark-tail-boundary). The source law still changes.
 
 **What if we can also read the full duration of the current instruction?** Keep the global raw clock. Suppose we observe the signed occurrence $\ell$, including its multiplicity slot, and the full duration $r$. Integrating over age multiplies each edge's epoch mass by $r/T$. Weighting the readings by $1/r$ and dividing by the mean weight [recovers the entire epoch mark law](appendix-h-native-mark-tails.md#ou-mark-duration-recovery) without knowing $m_\ell$ or $T$. Short instructions can carry arbitrarily large weights, yet the per-point height law gives a [uniform mean squared error bound](appendix-h-native-mark-tails.md#ou-mark-duration-risk). With $N\ge1$ independent draws from the same stationary suspension, the mean squared error in estimating the epoch mean of a prespecified bounded complex mark function $f$ is at most $45(\log 2)\|f\|_\infty^2/N$. Correcting the readings leaves the raw tail probabilities unchanged.
+
+**What if the full duration is rounded up?** Fix $0<\epsilon\le\log 2$ in advance and report only $(\ell,u)$ with $u=\epsilon\lceil r/\epsilon\rceil$. Two edges in the same bin can have different durations. Weighting by $1/u$ leaves a factor $r/u$ on each edge. This fraction can be arbitrarily small in the first bin, yet the [reciprocal moment from the height law](appendix-h-native-mark-tails.md#ou-mark-duration-moment) controls the total mass lost across all bins. The [total variation distance from the corrected population law to $p$](appendix-h-native-mark-tails.md#ou-mark-rounded-loss) is less than $45\epsilon/(4+45\epsilon)$.
+
+At $\epsilon=\log 2$ all weights coincide and the strict tail discrepancy persists. To recover $p$, let the bin width shrink. With one reading from each independent copy of the same stationary suspension, the [ratio computed from the readings](appendix-h-native-mark-tails.md#ou-mark-rounded-recovery) needs only an extra $4\|f\|_\infty^2(45\epsilon/(4+45\epsilon))^2$ in the earlier mean squared error bound. The [sample size can tend to infinity and the bin width to zero](appendix-h-native-mark-tails.md#ou-mark-rounded-limits) at any relative rates. The global suspension uses the actual duration $r$ throughout.
 
 ### The real-sphere preparation and the scope of the geometric comparison
 
