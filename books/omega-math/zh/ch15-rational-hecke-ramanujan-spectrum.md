@@ -160,6 +160,63 @@ $$
 
 同一列全空间试探误差还把定位与单重性连成两道速率门槛（手工推论）。设整数 $N_j\ge2$ 趋于无穷，$v_j\in V_{N_j}$，$U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$。仅有 $\liminf_jU_j\log N_j<\infty$ 就已迫使 RH 定位：任何右半带零点都会给全部 $d_N^2$ 一个固定正下界，使该乘积趋于无穷；反射再排除左半带。达到更强的 $\liminf_jU_j\log N_j\le2\lambda_1$ 则进一步消去重数代价，迫使全部零点单重。[姊妹卷同一附录](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty)给出完整的极限下确界论证；该论证独立于上述临界线定理，仍须构造保留整个半直线误差的试探上界。
 
+单个向量所见的谱还可能遗漏整个本征空间。下面把玻色占据数与有限置换接起来，给出一个能逐项核对的例子；它为正性路线提供有限谱模型，同时显露把模型搬回算术时必须保留的信息。
+
+**玻色占据与星形换位：真空看见什么？**
+**手工推导，未在 Lean 中形式化。** 固定整数 $N\ge1$。把分拆 $\lambda$ 写为占据数 $(m_j)_{j\ge1}$，令 $|\lambda|=\sum_jjm_j\le N$。单项式 $p_\lambda=\prod_jp_j^{m_j}$ 两两正交，平方范数取为 $z_\lambda=\prod_jj^{m_j}m_j!$。以 $P_N$ 表示删除加权次数大于 $N$ 的单项式的正交投影，定义
+
+$$
+J_N=P_N\left(\sum_{j=1}^N\left(p_j+j\frac{\partial}{\partial p_j}\right)\right)P_N,
+\qquad \Omega=p_\varnothing=1.
+$$
+
+这里 $p_j$ 表示乘法算子，和式的两项互为伴随。在正交归一占据基中，增加一个 $j$ 模粒子的系数是 $\sqrt{j(m_j+1)}$；重复占据的阶乘不能删去。例如 $N=2$ 时，
+
+$$
+\begin{aligned}
+J_2 1&=p_1+p_2,&J_2p_1&=1+p_1^2,\\
+J_2p_1^2&=2p_1,&J_2p_2&=2.
+\end{aligned}
+$$
+
+**同一个算子如何成为换位之和。** 在群代数 $\mathbb C[S_{N+1}]$ 中令每个置换有范数 $1$，标出符号 $0$。固定 $0$ 的置换群通过共轭作用；记 $O_\lambda$ 为不含 $0$ 的循环长度组成 $\lambda$ 的轨道，含 $0$ 的循环长为 $N+1-|\lambda|$。其稳定子大小为 $z_\lambda$，故 $|O_\lambda|=N!/z_\lambda$，映射
+
+$$
+U(p_\lambda)=\frac{z_\lambda}{\sqrt{N!}}\sum_{\sigma\in O_\lambda}\sigma
+$$
+
+是到轨道不变子空间的等距同构。左乘星形换位和 $J=\sum_{i=1}^N(0\,i)$ 保持这个子空间。一个外部 $j$ 循环可用 $jm_j$ 种换位并入含 $0$ 的循环；从含 $0$ 的循环中切出一个 $j$ 循环，在每个 $1\le j\le N-|\lambda|$ 处恰有一种换位。目标与来源轨道大小之比把这两种计数分别变为 $j\,\partial/\partial p_j$ 与乘以 $p_j$，所以 $UJ_N=JU$。特别地，$U\Omega$ 是所有 $(N+1)$ 循环的归一化类和，不是单个置换。
+
+**精确的真空谱分布。** 记 $\delta_a$ 为点 $a$ 处的单位质量。$J_N$ 在单位向量 $\Omega$ 处的谱测度恰为
+
+$$
+\mu_N=\sum_{k=1}^N\frac{k}{N(N+1)}(\delta_k+\delta_{-k}).
+$$
+
+证明使用两个经典表示论输入：Vershik 与 Okounkov，*A New Approach to the Representation Theory of the Symmetric Groups. II*（2005，[arXiv:math/0503040v3](https://arxiv.org/abs/math/0503040v3)），Theorem 5.8（第 22 页）的分支与内容公式，以及 Theorem 8.1（第 27 页）的长循环特征标公式。这些在此属于文献结果。有限群 Plancherel 公式给归一化长循环类向量在不可约表示 $\rho$ 中的总质量 $|\chi_\rho(c)|^2/(N+1)$：其 Fourier 矩阵为 $\sqrt{N!}\chi_\rho(c)I/\dim\rho$，代入权重 $\dim\rho/(N+1)!$ 即得。
+
+长循环只在钩形 $(N+1-r,1^r)$、$0\le r\le N$ 上有非零特征标，值为 $(-1)^r$，故各钩形的总质量为 $1/(N+1)$。钩形维数为 $\binom Nr$；删除最后一格的内容为 $N-r$ 或 $-r$，相应维数为 $\binom{N-1}r$ 或 $\binom{N-1}{r-1}$。不存在的角给出零项。除以 $\binom Nr$ 后的比例分别为 $(N-r)/N$ 与 $r/N$；对钩形求和便得到上式。总质量为 $2\sum_{k=1}^Nk/[N(N+1)]=1$。在 $N=2$ 处，$\pm1$ 各有质量 $1/6$，$\pm2$ 各有质量 $1/3$，二阶矩为 $3=\|J_2\Omega\|^2$。
+
+**真空看不见的方向。** 在 $N=3$ 处令 $q=3p_1-3p_2-p_1^3+p_3$。逐项代入同一个截断算子，得到
+
+$$
+\begin{aligned}
+J_3q&=3(1+p_1^2+p_1p_2)-3(2+p_1p_2)-3p_1^2+3=0,\\
+\|q\|^2&=9+18+6+3=36,\qquad \langle\Omega,q\rangle=0.
+\end{aligned}
+$$
+
+因此 $0$ 确实是 $J_3$ 的本征值，却不在 $\mu_3$ 的支撑中。对所有 $k\ge1$，自伴性还给出 $\langle J_3^k\Omega,q\rangle=\langle\Omega,J_3^kq\rangle=0$，所以真空不是全空间的循环向量。
+
+缩放 $J_N/N$ 后的真空测度则满足，对每个 $h\in C([-1,1])$，
+
+$$
+\frac1{N(N+1)}\sum_{k=1}^Nk\bigl(h(k/N)+h(-k/N)\bigr)
+\longrightarrow\int_{-1}^1h(x)|x|\,dx.
+$$
+
+这只是普通 Riemann 和给出的概率测度弱收敛，不需 RH 或素数定理。将它识别为某个连续 Fock 算子的真空律，需要另外证明该算子的构造与矩极限；将其用于原生 Weil 素数算子，还须证明算术权重、所有素数幂及两臂共用一个真空的精确对应。这里没有证明这些步骤、算子范数收敛或零点单重性。它也不把 Alpöge 的 theta-lift 格体积机制与 Weil 正性机制认作同一个证明。
+
 ::: {.problem #prob-ch15-post-grh-simplicity title="临界线定位之后：非平凡零点是否全部单重？"}
 对每个满足 $0<\operatorname{Re}\rho<1$ 与 $\zeta(\rho)=0$ 的 $\rho$，证明 $\zeta'(\rho)\ne0$，即 $m(\rho)=1$。经典 RH 与狄利克雷 GRH 确定零点位置，尚未解决这个问题；上面的正性与自伴性算例说明，单靠这两种抽象性质不能排除重数。
 :::
