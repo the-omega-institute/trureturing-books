@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "48de47fd488755ea7d78ff97018b09ad46acfc82",
-  "pinned_at": "2026-12-13T07:40:59Z",
+  "commit": "d0c8915c554a5623badd67533bcf3850785be683",
+  "pinned_at": "2026-12-13T07:52:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2816,6 +2816,19 @@
       "statement_id": "sha256:3ec216d9c7e07166c4d13228e24871cdb68e5b40bac00335286f1f881606b9e0",
       "line": 533,
       "signature": "theorem fixed_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/GlobalDirectionGain.global_directional_gain": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/GlobalDirectionGain",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.GlobalDirectionGain.global_directional_gain",
+      "kind": "theorem",
+      "statement_id": "sha256:b72dae76ab637186fd68aa6cc5b8150ae18f879ab4aa5b7d34f54b3954a7dc6b",
+      "line": 596,
+      "signature": "theorem global_directional_gain : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -42241,6 +42254,19 @@
       "statement_id": "sha256:171153dea7d58d5310bab3c51df953417144690bc3f5ff85ea1f1d44c1c4b94e",
       "line": 300,
       "signature": "theorem unrestricted_threshold (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (p : ℝ) (hp : 0 ≤ p) : (∃ C : Matrix (Fin 3) (Fin 3) ℂ, C.PosSemidef ∧ (∀ i, C i i = 1) ∧ (gramResidual (twoCopyGram ω) (threeCopyGram ω) C p).PosSemidef) ↔ p ≤ 4 / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrinePairedSuccess.paired_success_optimum": {
+      "module": "D5/S3/Quantum/PureState/TrinePairedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrinePairedSuccess.paired_success_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:00afdcbe8b2af8c4719dd3393264948eaa33e91290a20d3cad73e918afe4fd8c",
+      "line": 204,
+      "signature": "theorem paired_success_optimum (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (σ : Fin 3 ≃ Fin 3) : let v : Fin 3 → ℂ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

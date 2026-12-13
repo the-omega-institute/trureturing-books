@@ -121,6 +121,20 @@ Every quadratic form on the right is nonnegative. At equality $Xa=Xd=0$, so the 
 
 Undoing the label swap and the phase conjugation gives the unique attaining pair for each label. In that pair the other two labels each succeed with probability $10/21$. The success auxiliary vectors span one dimension and the failure vectors span two. For equally likely inputs this choice has mean success $22/35$. The earlier optimal mean of $4/5$ requires every label to attain $4/5$.
 
+Two labels can share priority. Put the favored pair first and write $X,Y$ for the success and failure Grams after the same phase conjugation and relabeling. Optimizing the pair gives both favored labels the same probability. The third label still has room to vary.
+
+::: {.theorem #thm-trine-paired-success title="Optimal success for two designated trine labels" lean="D5/S3/Quantum/PureState/TrinePairedSuccess.paired_success_optimum"}
+For the same two-to-three cloning problem, choose any two distinct input labels. Let the success Gram $S$ and failure residual $R=A-B\circ S$ be positive semidefinite. Use the phase conjugation above and reorder the chosen labels to coordinates $0,1$. For every feasible pair, $(X_{00}+X_{11})/2\le 6/7$. At equality the possible third probabilities fill $0\le t\le 9/16$. Each $t$ specifies the Gram pair
+$$
+X=\frac67 vv^*+t ee^*,\qquad Y=\frac17 ww^*+\left(\frac9{16}-t\right)ee^*,\quad
+v=(1,-1,0)^\mathsf{T},\quad w=(1,1,7/4)^\mathsf{T},\quad e=(0,0,1)^\mathsf{T}.
+$$
+:::
+
+::: {.proof #pf-trine-paired-success}
+To see the upper bound, use $u=(1,1,0)^\mathsf{T}$ in the identity $12-7(X_{00}+X_{11})=8v^*Yv+u^*Xu$. A zero gap forces $Yv=Xu=0$. The first two rows fix the $2\times2$ success block. The third rows give the difference and the sum of the two remaining off-diagonal entries, so both vanish. Testing $X$ on $e$ gives $t\ge 0$. Testing $Y$ on $(-7/4,0,1)^\mathsf{T}$ gives $t\le 9/16$. Throughout the interval both displayed matrices are sums of positive semidefinite outer products. Their residual identity gives an attaining pair after undoing the phase conjugation and relabeling. The full proof is checked by the Lean kernel.
+:::
+
 Universal approximate cloning gives an output for every pure input. Fidelity measures the accuracy of the copies.
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="The Bužek–Hillery Universal 1→2 Cloning Isometry and the 5/6 Optimality Bound"}
