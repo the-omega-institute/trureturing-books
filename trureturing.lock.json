@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "b030a7560e2c684b8a7e6c816fdb8221dede3fc9",
-  "pinned_at": "2026-12-13T23:25:26Z",
+  "commit": "f8185c6b5644b1ff11236e3dbf859e36fde2e0a4",
+  "pinned_at": "2026-12-13T23:58:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2982,7 +2982,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
       "kind": "theorem",
-      "statement_id": "sha256:84b33c6dbf42e04e2def81a962894b8aac38370f5faedb9af1fb1278e62adef2",
+      "statement_id": "sha256:35d4ae1790095cd5f0e8d3b400425174d542e29ba889095a1aa7a81c5a43be35",
       "line": 895,
       "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
@@ -3001,6 +3001,19 @@
       "statement_id": "sha256:5abbf1f2514adaa1a06107b0bd45183e34260f285ec44b01adbdae85384dedc5",
       "line": 168,
       "signature": "theorem moving_cap_contact_displacement : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier.moving_cap_contact_multiplier": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactMultiplier.moving_cap_contact_multiplier",
+      "kind": "theorem",
+      "statement_id": "sha256:44b54f32e1ece40e64d261212bd67a9a31c293e7b497b7e30668cbd466b25f2f",
+      "line": 309,
+      "signature": "theorem moving_cap_contact_multiplier : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -28283,7 +28296,12 @@
       "kind": "theorem",
       "statement_id": "sha256:a454d46f0d45a47f3bc1cf02cdf900059490097b01a453b9e26fbefdb8fd6ac3",
       "line": 65,
-      "signature": "theorem cos_add_sin_smul_pow (n : ℍ[ℝ]) (hre : n.re = 0) (hn : ‖n‖ = 1) (θ : ℝ) (k : ℕ) : (((Real.cos θ : ℝ) : ℍ[ℝ]) + Real.sin θ • n) ^ k = ((Real.cos (k * θ) : ℝ) : ℍ[ℝ]) + Real.sin (k * θ) • n"
+      "signature": "theorem cos_add_sin_smul_pow (n : ℍ[ℝ]) (hre : n.re = 0) (hn : ‖n‖ = 1) (θ : ℝ) (k : ℕ) : (((Real.cos θ : ℝ) : ℍ[ℝ]) + Real.sin θ • n) ^ k = ((Real.cos (k * θ) : ℝ) : ℍ[ℝ]) + Real.sin (k * θ) • n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/UnitQuaternionPolar.exists_eq_cos_arccos_add_sin_smul": {
       "module": "D5/S3/Quantum/AURICOmega/UnitQuaternionPolar",
@@ -28291,7 +28309,12 @@
       "kind": "theorem",
       "statement_id": "sha256:a454d46f0d45a47f3bc1cf02cdf900059490097b01a453b9e26fbefdb8fd6ac3",
       "line": 31,
-      "signature": "theorem exists_eq_cos_arccos_add_sin_smul (q : ℍ[ℝ]) (hq : ‖q‖ = 1) : ∃ n : ℍ[ℝ], n.re = 0 ∧ ‖n‖ = 1 ∧ q = ((Real.cos (Real.arccos q.re) : ℝ) : ℍ[ℝ]) + Real.sin (Real.arccos q.re) • n"
+      "signature": "theorem exists_eq_cos_arccos_add_sin_smul (q : ℍ[ℝ]) (hq : ‖q‖ = 1) : ∃ n : ℍ[ℝ], n.re = 0 ∧ ‖n‖ = 1 ∧ q = ((Real.cos (Real.arccos q.re) : ℝ) : ℍ[ℝ]) + Real.sin (Real.arccos q.re) • n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Algebra/CommonCoefficientPlane.common_plane": {
       "module": "D5/S3/Quantum/Algebra/CommonCoefficientPlane",

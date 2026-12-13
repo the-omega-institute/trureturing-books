@@ -335,6 +335,26 @@ $$
 
 阈值处及以上的缩放深度对等于同一上限下的驻点。阈值以下的主导修正使缩放半间隙减小、缩放均值亏量增大。估计适用于所述径向根模型和权重。
 
+### 接触乘子与局部最小值的敏感性
+
+沿用同一上限和权重。记 $F=F_{t,W}$ 为约化剖面，$z_*=(r_*,q_*)$ 为最优的缩放深度对，并设 $C=5AD/(5A+D)$、$d_*=(W_*(t)-W)_+$。对充分靠近 $(0,k)$ 的每个固定 $(t,W)$，取 $t>0$，在 $(k,k)$ 附近的固定开球内对 $r-q\le u$ 取 $F$ 的下确界 $V(u)$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-multiplier title="接触乘子与约束松弛的敏感性" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier.moving_cap_contact_multiplier"}
+最优深度处的梯度为 $\nabla F(z_*)=(-\mu,\mu)$，其中 $\mu\ge0$，且 $\mu(r_*-q_*)=0$。对每个 $\epsilon>0$，在充分小的邻域内且 $t>0$ 时，
+$$
+|\mu-2C d_*|\le\epsilon d_* .
+$$
+可以选取开球使得 $V(0)=F(z_*)$ 且 $V'(0)=-\mu$。在接触阈值处及阈值以上，该导数为零。
+:::
+
+::: proof
+两个可行切向 $\pm(1,1)$ 上的方向导数均非负，因此两个梯度分量相加为零。沿内向 $(0,1)$ 的导数给出 $\mu$ 的符号，严格可行时两个分量均为零。驻点对的梯度为零，接触附近的深度 Hessian 趋于 $\operatorname{diag}(10A,2D)$。结合统一位移估计可得 $\mu=2D(5A/(5A+D))d_*+o(d_*)$，余项满足所述估计。
+
+由凸支撑平面与互补条件得到 $F(z_*)-\mu u\le V(u)$。当 $u$ 充分接近零时，无论正负，$z_*+u(1,0)$ 均在开球内且满足扰动后的约束。该点的值为 $F(z_*)-\mu u+o(|u|)$，从而得到双侧导数。
+:::
+
+这里仅扰动仿射约束。实际深度上限也进入剖面，对该上限求导还需剖面对参数的导数。乘子的这一解释对应 Boyd 与 Vandenberghe 第 5.6.3 节的局部敏感性关系。 [《凸优化》](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。

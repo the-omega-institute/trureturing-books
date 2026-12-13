@@ -335,6 +335,26 @@ Write $d=(r_s-q_s)_+$ and $P=s+db$. With the quadratic form $R(u,v)=5Au^2+Dv^2$,
 
 At and above the threshold, the scaled depth pair equals the same-cap stationary pair. Below it, the leading correction decreases the scaled half-gap and increases the scaled mean deficit. The estimate concerns the optimizer under the fixed radial-root model and weights.
 
+### Contact multiplier and local value sensitivity
+
+Keep the same cap and weights. Write $F=F_{t,W}$ for the reduced profile, $z_*=(r_*,q_*)$ for the scaled minimizing depths, $C=5AD/(5A+D)$ and $d_*=(W_*(t)-W)_+$. For each fixed $(t,W)$ sufficiently near $(0,k)$ with $t>0$, take the infimum $V(u)$ of $F$ in a fixed open ball about $(k,k)$ with $r-q\le u$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-multiplier title="Contact multiplier and sensitivity to constraint relaxation" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier.moving_cap_contact_multiplier"}
+The gradient at the minimizing depths is $\nabla F(z_*)=(-\mu,\mu)$, where $\mu\ge0$ and $\mu(r_*-q_*)=0$. For each $\epsilon>0$, on a sufficiently small neighborhood with $t>0$,
+$$
+|\mu-2C d_*|\le\epsilon d_* .
+$$
+There is a choice of the ball for which $V(0)=F(z_*)$ and $V'(0)=-\mu$. In particular, the derivative is zero at and above the contact threshold.
+:::
+
+::: proof
+The feasible tangent directions $\pm(1,1)$ force the two gradient coordinates to sum to zero. The inward direction $(0,1)$ gives the sign of $\mu$, and at a strictly feasible point both coordinates vanish. The stationary pair has zero gradient. The depth Hessian tends to $\operatorname{diag}(10A,2D)$ near contact, so the uniform displacement estimate gives $\mu=2D(5A/(5A+D))d_*+o(d_*)$ with the stated error bound.
+
+Convexity gives $F(z_*)-\mu u\le V(u)$ by the supporting plane and complementary slackness. For small $u$ of either sign, $z_*+u(1,0)$ is feasible for the perturbed constraint and lies inside the ball. Its value is $F(z_*)-\mu u+o(|u|)$, proving the two-sided derivative.
+:::
+
+The perturbation varies only the affine constraint. A change in the physical cap also varies the profile and requires its parameter derivative. The multiplier interpretation is the local sensitivity relation in Boyd and Vandenberghe, §5.6.3. [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
