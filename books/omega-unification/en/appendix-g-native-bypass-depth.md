@@ -605,3 +605,26 @@ Consider a reference family in which the four remaining even weights equal $\sqr
 At fixed $t$ take the smallest power of $y$ with a nonzero coefficient and within that coefficient the highest surviving power of $L$. This determines the eventual sign of each polynomial because $y L^N\to0$ for every fixed $N$. If no term survives the polynomial vanishes. Thus eventual feasibility is a semialgebraic condition on $t$. The reference minimum divided by $x^{2/3}$ has an extended limit, since a trial strictly between distinct lower and upper limits could not have an eventual decision. A positive finite limit is the algebraic lower endpoint of the eventual feasibility set.
 
 Replacing $L$ everywhere by $aL$ for any fixed $a>0$ preserves every leading sign, including at exceptional trial values where coefficients vanish. This scales the four even weights by $a$ and the six odd weights by $a^2$. Choosing sufficiently small and sufficiently large fixed factors brackets the actual weights on each regular branch. By monotonicity both comparison thresholds have the same limit after scaling. The [sharp order](#ou-native-sharp-slot-order) ensures positivity and finiteness, and the [two-slot allocation](#ou-native-slot-tilted) gives the stated upper bound since $x/g\to1$. This argument characterizes the coefficient without computing its value.
+
+## Conditioning the preparation on the mask {#ou-native-slot-conditional}
+
+Keep the [tilted gates](#ou-native-slot-tilted) and number the positions zero through five. The simulator may draw its carrier jointly with all endpoints before the histories are chosen. For each $a<b$ and mask $N$ on the four other positions, fix $r=r_{abN}>0$. Take $u=pr^2$ and use the input $\sqrt{1-u}\,e-\sqrt u\,f$, with outside signs fixed by $N$. Give this draw unconditional mass
+$$
+m_{abN}=\frac{2gv^2 Q_{\rm out}(N)}{\beta\sqrt{u(1-u)}} ,
+$$
+where $Q_{\rm out}$ is the four-bit marginal of $Q$. This changes the mixed term to $-4gv^2 Q_{\rm out}(N)(-1)^{|N\cap H|}\delta_a\delta_b$. Whenever the product is nonzero both selected bits differ. Summing over outside masks and pairs gives $-2g(j^2-h)v^h$.
+
+Let $J_{abN}$ fix $N$ and flip the selected bits independently with probabilities $u,q$ respectively. In the previous zero-mode correction replace $mJ$ by $\sum m_{abN}J_{abN}$. The same neighbour shifts supply $-2ghv^h$ and the diagonal ensures normalization. For mask $M$, only its own outside restriction contributes per pair. Dividing by $Q(M)$ cancels the outside mass. At $p=Cg^{2/3}$ a pair with $b\notin M$ costs $O(g/\sqrt p)$. For $b\in M$ the late bit gives a factor $q/p$ and the early factor tends to $r^2$ or one according as $a$ is present or absent. The total ratio subtracted thus tends to $(2-\sqrt2)L(M)/C^{3/2}$, where
+$$
+L(M)=\sum_{a<b,\ b\in M}r_{abN}^{2\,1_{a\in M}-1},
+\qquad N=M\setminus\{a,b\}.
+$$
+
+Join $U=N\cup\{b\}$ to $V=U\cup\{a\}$ by one edge per triple. Their contributions are $1/r$ and $r$. No edge changes bit five. On the 32 masks containing that bit the graph is connected since every other bit can toggle. Write $G$ for its adjacency matrix with multiplicities and $\rho$ for its largest eigenvalue with positive eigenvector $z$. The arithmetic-geometric mean inequality gives
+$$
+\sum_M z_M^2 L(M)\ge\sum_{UV}2z_Uz_V=\rho\sum_M z_M^2.
+$$
+
+Taking $r=z_U/z_V$ makes every row equal to $\rho$. On the other half use $r=1$, giving at most ten per row. For an integer certificate take $x=(12I+G)^{500}\mathbf1$. Every ratio $(Gx)_M/(15x_M)$ lies strictly between $0.79775454182$ and $0.79775454183$. Multiplying the corresponding inequalities by $z_M x_M$ and summing bounds $\rho/15$ in the same interval.
+
+Since $\rho>10$, the minimum worst row is exactly $\rho$. The neighbour shifts have ratio $O(g/p)=o(1)$ and $u_0\to1$, so every fixed $C>[(2-\sqrt2)\rho]^{2/3}$ suffices for small $g$. The [full coefficient](#ou-native-slot-universal) therefore satisfies $C_*<3.6627$. Optimality here concerns this conditional allocation with fixed positive ratios.
