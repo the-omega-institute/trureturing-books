@@ -716,6 +716,56 @@ This bound is uniform as the transports approach each other. For $\eta\le\sin(\d
 
 For an unknown frame, estimate the relative rotation to precision $c_L\eta h^2$ to separate the identity from the alternative. Set $\lambda_\eta=(1-\sqrt{1+4\eta})/2$, for which $|\lambda_\eta(1-\lambda_\eta)|=\eta$. The two-label comparison at $0,\lambda_\eta$ gives the lower order. For a known frame use input $i$ and analyzer $Fk$ on the direct arc. The scalar is $\sin(2\lambda c)$ for direct arc length $c\asymp h$. Its derivative on $[-L,L]$ is at least $c$ for small $h$. Under the alternative, $\lambda$ differs from both $0$ and $1$ by at least $\eta/(L+1)$. This single coordinate gives separation of order $\eta h$. For the pair $0,\lambda_\eta$, the route rotations differ by $O(\eta h)$ since each leg rotor has form $e^{-\lambda h_\ell p_\ell}$ and the metric triangle inequality sums the changes along the legs. The information bound gives the known-frame lower order.
 
+#### The fold threshold on first-step signed axes {#ou-zeta-transport-first-step-fold}
+
+`MODEL / ARGUED` Use the direct arc and plus fold as the two labels, with input directions and analyzers restricted to the signed $j,k$ axes reachable in the first strictly guarded step. All four axis pairs at each label can be chosen independently and used repeatedly. The input basis is known, and each world has one arbitrary but fixed common left frame. The paths and their transports are inputs to this experiment. Compare the flat connections $\lambda\in\{0,1\}$ with one fixed $0<\lambda<1$. The two paths have the same endpoint and logarithmic clock. The angular ambiguity threshold and scalar gap are
+
+$$
+\rho=\frac a2+O_\lambda(h^4),\qquad
+g_\eta=\frac{(a-2\eta)_+}{\sqrt2}+O_{\lambda,C}(h^4),
+\qquad
+a=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)}
+      \sin(\lambda c)
+ =\sqrt2\,\lambda^2(1-\lambda)h^3+O_\lambda(h^5).
+$$
+
+Here $c$ is the direct arc length with $\cos c=\cos^2h$, and $a$ is the magnitude of the omitted $i$ component of the unit-quaternion lift of the relative rotation. The scalar expansion holds uniformly for $0\le\eta\le C a$ at each fixed $C$. For fixed $0<\epsilon_0<1/2$ and $0\le\eta\le(1/2-\epsilon_0)a$, the optimal deterministic call budget on the full power-weighted spectrum is of order $\log(1/\alpha)/(b^2T_*h^6)$ for sufficiently small $h$. At finite height use the preceding sufficient cutoff at scalar precision $g_\eta/16$. [Gap and call budget for finite signed queries](#ou-zeta-transport-finite-signed-queries) · [First-step axis reachability](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+Let $P$ select rows $j,k$, and let $S=\operatorname{diag}(1,-1,-1)$ be the half-turn about the omitted axis. The $j,k$ block of $A$ determines the possibilities $A$ and $SAS$, where the second choice reverses the omitted components of the two measured columns. For relative rotations $U_0,U_1$, the two sets of effective rotations are $A,AU_0$ and $B,BU_1$, with $A,B$ independently arbitrary in $SO(3)$. Choosing whether to conjugate at each label gives four conditions for equal readings.
+
+$$
+U_1=U_0,\qquad U_1=SU_0S,\qquad
+\operatorname{tr}(U_1SU_0^{-1})=-1,\qquad
+\operatorname{tr}(U_0U_1^{-1}S)=-1.
+$$
+
+Conjugating only at the second label gives $B=A$ and $A^{-1}SA=U_1SU_0^{-1}$. Conjugating only at the first gives $B=SAS$ and $A^{-1}SA=U_0U_1^{-1}S$. A proper rotation is conjugate to $S$ exactly when its trace is $-1$. For the flat world $U_0=I$, the union of the four conditions is $a=0$. Indeed, trace $-1$ is equivalent to a zero real part of the unit-quaternion lift, and $i$ is a lift of $S$.
+
+**Relative rotation and finite-scale bounds.** In the plus-fold convention, $M=e^{jc/2}$ and $U_+=Me^{i\beta}$. Normalize the imaginary parts of $Me^{i\beta}$ and $e^{-i\beta}M$ to obtain the leg directions $p,v$. The component of their sum perpendicular to $j$ points along $-k$, so the perpendicular component of $p\times v$ points along $+k$. The fold rotor $T_\lambda$ has perpendicular component $dk$, where $d=\sin(\lambda h)\sin((1-\lambda)h)/\cos(c/2)$. The $i$ component of the relative lift $e^{\lambda cj}T_\lambda$ is $d\sin(\lambda c)$, which is positive for the interior connection under consideration. [Transport on the mirrored paths](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs) · [Equal clock and flat connections](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-one-right-route-flatness)
+
+For any alternative relative rotation $U=U_1$, put $W=(U-I)P^{\mathsf T}$. If $U$ has principal angle $\theta$ and unit axis $u$, then $(U-I)^{\mathsf T}(U-I)=4\sin^2(\theta/2)(I-uu^{\mathsf T})$. Its restriction to the two measured columns gives $2a$ as the smaller singular value of $W$, with the same conclusion at the identity. Omitting the leading left singular direction attains $\min_B\|PBW\|_{\mathrm F}=2a$. The two alternative blocks differ by $PBW$, and the maximum entry magnitude of a $2\times2$ matrix is at least half its Frobenius norm. The maximum entry gap on either label against the flat block is therefore at least $\|PBW\|_{\mathrm F}/4$. Taking this minimizing $B$ and setting $A=B$ gives the upper bound. Thus $a/2\le g_0\le2a$ and $g_\eta\ge(g_0-2\eta)_+$. The Lipschitz bound for cosine gives $\rho\ge a/4$. Deleting the lift's $i$ component and normalizing gives an ambiguous rotation at distance $2\arcsin a$ from $U$. Using its ambiguous frames moves the polar angles on the second label by at most $2\arcsin a$, giving $\rho\le\arcsin a$. At $a=1$ the general bound $\rho\le\pi/2$ gives the same upper bound.
+
+Write the relative lift of the plus fold as $w+a i+y j+z k$. From $c=\sqrt2h+O(h^3)$, $p_j=v_j=1/\sqrt2+O(h^2)$ and $(p\times v)_j=O(h)$, the $j$ component of the fold lift is $-\sqrt2\lambda h+O_\lambda(h^3)$. The inverse direct lift cancels its linear term, giving $y=O_\lambda(h^3)$. Also $z=\lambda(1-\lambda)h^2+O_\lambda(h^4)$ and $w=1+O_\lambda(h^4)$. Quaternion conjugation gives
+
+$$
+(U-I)j=-2z i+2a k+O_\lambda(h^4),\qquad
+(U-I)k=2y i-2a j+O_\lambda(h^4).
+$$
+
+Take $B$ to be rotation about $i$ through $\pi/4$ and $A=BU^{1/2}$, with the square root on the short arc. Since $PBi=0$ and $U^{1/2}-I=(U-I)/2+O_\lambda(h^4)$, the absolute entry differences on both labels are $a/\sqrt2+O_\lambda(h^4)$. The center entries have magnitudes $1/\sqrt2+O_\lambda(h^3)$, so the corresponding polar-angle gaps are $a+O_\lambda(h^4)$. Each facing scalar endpoint moves by $\eta/\sqrt2+O_{\lambda,C}(h^4)$. These estimates give the two upper bounds.
+
+Choose frames minimizing $g_\eta$. The upper bound and $\eta=O(a)$ make every scalar center gap at most $g_\eta+2\eta=O_{\lambda,C}(a)$. Thus $PB(U-I)j=O_{\lambda,C}(a)$, so $PBi=O_{\lambda,C}(h)$ because $z$ has order $h^2$. Orthogonality gives $\|PBj\|_2,\|PBk\|_2=1+O_{\lambda,C}(h^2)$, and consequently $\|PB(U-I)k\|_2=2a+O_{\lambda,C}(h^4)$.
+
+Each projection $X=PBk,PBUk,PAk$ has squared norm $1+O_{\lambda,C}(h^2)$, since the latter two differ from the first by $O_{\lambda,C}(a)$. For its two polar angles $p_n$ this gives $\sum_{n=j,k}\sin^2 p_n=2-\|X\|_2^2$. Taylor expansion of cosine bounds the Euclidean movement from the center to any pair of reports by $\eta(1+O_{\lambda,C}(h^2))+O(\eta^2)$, including intervals clipped at a pole. The two alternative intervals at each coordinate are both within gap $g_\eta$ of the same flat interval. Connecting the two alternative centers through the flat center incurs four movements between a center and an interval point and two interval gaps. Thus
+
+$$
+2a\le 2\sqrt2\,g_\eta+4\eta+O_{\lambda,C}(h^4).
+$$
+
+This bounds the scalar gap from below. At $\eta=\rho$ one has $g_\rho=0$ and the angular upper bound gives $\rho=O_\lambda(a)$, so the same inequality gives the angular lower bound. For fixed $\kappa>0$ and $3<\nu<4$, taking $\eta=a/2-\kappa h^\nu$ gives $g_\eta\sim\sqrt2\kappa h^\nu$ and a geometric factor $h^{-2\nu}$ in the full-spectrum budget. The exact ambiguity boundary is $\eta\ge\rho$.
+
+#### Complementary connections on mirrored folds
+
 For the two reflected folds, compare $\mu=1-\lambda$ with $0<\lambda<1$, $\lambda\ne1/2$. The two parameters have equal principal angles for their relative rotations. Their labeled relative rotations are separated by
 
 $$
