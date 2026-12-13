@@ -308,6 +308,33 @@ Write $d=(r_s-q_s)_+$ for the stationary point's violation of the constraint. It
 
 For $W\ge W_*(t)$, the two values agree. At equality the upper depth also touches the cap. The comparison always uses the same moving cap and weights.
 
+### Displacement of the minimizing depths
+
+Retain the moving-cap parameters of the value-loss estimate. Let $s(t,W)$ be the local stationary pair of the same-cap reduced profile, and let $z_*(t,W)$ be the scaled depth pair from a global Hessian minimizer. Set
+$$
+b=\frac{(-D,5A)}{5A+D},\qquad d_*=(W_*(t)-W)_+ .
+$$
+Here the coordinates are the scaled half-gap $r$ and scaled mean deficit $q$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-displacement title="Uniform displacement of the minimizing depths" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDisplacement.moving_cap_contact_displacement"}
+The threshold $W_*$ is $C^2$ at zero. For positive $t$ sufficiently near contact, all global minimizers share one attained depth pair, and the upper depth is one exactly when $W\le W_*(t)$.
+
+For every $\epsilon>0$, on a sufficiently small neighborhood of $(0,k)$ with $t>0$, every global minimizer satisfies
+$$
+\|z_*-s-d_*b\|_\infty\le \epsilon d_* .
+$$
+If $(W(t)-k)/t\to\lambda$ as $t\downarrow0$, then
+$$
+\frac{z_*(t,W(t))-s(t,W(t))}{t}\longrightarrow (W_*'(0)-\lambda)_+ b.
+$$
+:::
+
+::: proof
+Write $d=(r_s-q_s)_+$ and $P=s+db$. With the quadratic form $R(u,v)=5Au^2+Dv^2$, a feasible point $z$ satisfies $R(z-s)\ge R(P-s)+R(z-P)$. This follows by expansion and $r\le q$. The relative Taylor comparison applies both at the global minimizing depths and at the feasible projection. Minimality then gives $R(z_*-P)\le 2\delta R(P-s)/(1-\delta)$ for each sufficiently small comparison error $\delta>0$. Since $R(P-s)=Cd^2$ and $R$ controls the squared sup norm, the projection error is bounded by an arbitrarily small multiple of $d$. The transverse estimate replaces $d$ with $d_*$ at arbitrarily small relative error. For the limit, $d_*/t\to (W_*'(0)-\lambda)_+$ and the normalized error tends to zero.
+:::
+
+At and above the threshold, the scaled depth pair equals the same-cap stationary pair. Below it, the leading correction decreases the scaled half-gap and increases the scaled mean deficit. The estimate concerns the optimizer under the fixed radial-root model and weights.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
