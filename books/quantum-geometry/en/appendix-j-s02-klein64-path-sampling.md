@@ -67,9 +67,23 @@ For a general input $R$, put $P=\sum_i R_{ii}^2$ and $C_{\rm off}=\sum_{i\ne j}|
 
 A finite address can also determine the long-run precision across three labelings. See [the prefix test and memory bounds for whole-frame readers](appendix-j-s02-s01-klein64-lcm-prefix.md#klein64-lcm-prefix).
 
+## Joint residue frequencies for three labels {#klein64-robin-joint-residues}
+
+Use the [short control words in §30.12](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-three-label-short-control). For odd $M$, the accessible states are $S=\{q: q_0+4q_1+7q_2\equiv3\pmod{\gcd(M,9)}\}$, and the control word supplies a full branch joining any two such states. Each cut acts by an invertible affine update on $S$, so the invariant simplex law times the uniform law on $S$ is invariant for the frame map.
+
+Loning derives the directional frequencies using the [bounded-distortion argument for the frame map](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-long-zero-threshold). A positive invariant fiber contains a density point with infinitely many balanced frame prefixes. Bounded distortion maps a subsequence of those prefixes to one state fiber of full measure. The full branches from the control argument then give full measure in every state fiber. Thus the joint map is ergodic. Along almost every root direction each state has frequency $\gcd(M,9)/M^3$. The product law also gives independence of the current residue state and the geometric suffix.
+
+For $M=9$, fixing one coordinate to zero leaves nine states, fixing two leaves one, and three cannot be zero. Among the $81$ states, $57,21,3$ have zero, one and two zero coordinates, respectively. In particular the divisibility test certifies all three rays at a fraction $19/27$ of the depths. If $n>5040$ and $9\nmid n$, then $D(3n)\ge(13/12)D(n)$ for $D(n)=\sigma(n)/n$. With $C=e^\gamma$, $y=\ln\ln n$, $y'=\ln\ln(3n)$, we have $y>21/10$, $y'-y<11/85$ and $C>7/4$. Axler's inequality gives
+$$
+\frac{D(n)}{Cy}
+<\frac{12}{13}\left(1+\frac{11/85+0.1209/((7/4)(21/10)^2)}{21/10}\right)
+<\frac{99}{100}.
+$$
+Zero frames preserve the exponent of $3$, so the margin bound $R(n)>C\ln\ln n/100$ holds at every endpoint above $5040$ on the ray. [Axler, Theorem 1.1](https://doi.org/10.1017/S0004972717000624)
+
 ### A signed terminal at square depth {#klein64-robin-square-depth}
 
-Start at depth $64$ with the root sentinel $1$. Put $W=64^{64}$ and $b=\operatorname{bitlength}(2W)=386$. Reserve $S=2^{18}$ in the product budget $W$. For each odd prime $p\le251$ and $p^j\le2W$, rank the available factor $p$ by the integer score $\lfloor b^3\ln(1+1/(p+\cdots+p^j))/\ln p\rfloor$. Admit the factors in decreasing score, breaking ties by increasing $p$ and then $j$. Stop before the first factor that would make the product with $S$ exceed $W$. This factor is $251$ with $j=1$. Double the resulting product with $S$ until it lies in $(W/2,W]$, and double once more to reach the root interval $[W,2W)$. The resulting parent is
+Loning gives the calibration below. Start at depth $64$ with the root sentinel $1$. Put $W=64^{64}$ and $b=\operatorname{bitlength}(2W)=386$. Reserve $S=2^{18}$ in the product budget $W$. For each odd prime $p\le251$ and $p^j\le2W$, rank the available factor $p$ by the integer score $\lfloor b^3\ln(1+1/(p+\cdots+p^j))/\ln p\rfloor$. Admit the factors in decreasing score, breaking ties by increasing $p$ and then $j$. Stop before the first factor that would make the product with $S$ exceed $W$. This factor is $251$ with $j=1$. Double the resulting product with $S$ until it lies in $(W/2,W]$, and double once more to reach the root interval $[W,2W)$. The resulting parent is
 $$
 q=2^{23}3^65^47^3(11\cdot13\cdot17\cdot19)^2\prod_{\substack{23\le p\le241\\p\ \mathrm{prime}}}p.
 $$
