@@ -214,6 +214,36 @@ $$
 
 更小的偶坐标平面包含在某个最大平面中。主子矩阵交错只能增大其两个最小协方差特征值，所以最大平面控制最坏情形。无噪声的统一符号识别同时满足且仅满足 $\operatorname{rank}(P_VP)\ge\dim V-1$。
 
+## 两次同址半步保留什么 {#ou-spin-factor-halving}
+
+前面排除了没有隐藏符号的查询。这时极小中点唯一，恰好可以分清两个问题。把算子沿群弧走一半，作用在探针上，会把探针送到球面短弧的中点吗？
+
+以四维原生门为例。这里用 $A$ 表示门本身，$\alpha,\beta$ 是两个纯虚符号三元组。把 64 个门址的左右因子角从 $\pi/3$ 各减半到 $\pi/6$，提议的 `MODEL` 改为
+
+$$
+\begin{aligned}
+Aq&=\frac{(1+\alpha)q(1-\beta)}4,\\
+Mq&=\frac{(3+\alpha)q(3-\beta)}{12}.
+\end{aligned}
+$$
+
+**手工推导 `ARGUED`。** $A$ 固定一个二维平面，在正交补上转 $2\pi/3$，故没有负单位特征值。由[极小对数分类](#ou-spin-minimal-logarithms)，$M$ 就是唯一群中点，$M^2q=Aq$ 连符号都保留。取 $q=1$，$\alpha=i+j+k$，$\beta=-i+j+k$。第一步给出 $(5+3i+j-k)/6$，圆球中点却是 $(3+i+j-k)/\sqrt{12}$。两步用时 $2\log(6/5)$，原步用时 $\log2$。
+
+对每条合法原边，若在两条路径各自的时间中点观察探针，就会得到两个不同的有符号状态。令 $x$ 为单位探针在转动平面上的投影长度平方。原重叠 $c=1-3x/2$，两段各有重叠 $s=1-x/2$。严格守卫 $0<c<1$ 等价于 $0<x<2/3$。此时 $2s^2-1<c$，而 $s^2>c$，故
+
+$$
+\begin{aligned}
+2\arccos s&>\arccos c,\\
+-2\log s&<-\log c.
+\end{aligned}
+$$
+
+固定分量使弧偏离大圆，重叠相乘又使较长的折线耗时更短。[三种中点的比较](appendix-a-native-factor-halving.md#ou-factor-half-midpoints)解释这两个不同的状态何时会在弧体上读作同一个尖端。[有理边界与时钟](appendix-a-native-factor-halving.md#ou-factor-half-clock)还说明 $2/3\le x\le1$ 时两个半步仍合法，原门已禁用。
+
+指定重复同一门址与独立抽两次不同。后者第二步可能抽到逆门址而返回。半步门把有理单位球上的有限轨道扩成稠密的可数无穷类。[总度判据](appendix-a-native-factor-halving.md#ou-factor-half-degree)排除了常权平稳概率，[分母构造](appendix-a-native-factor-halving.md#ou-factor-half-height)却能在一个指定倾斜量上恢复原逐点高度律。若完整零点标记只抽一次，增益固定为正且各标记共用一个权，[独立乘积不可能平稳](appendix-a-native-factor-halving.md#ou-factor-half-product)，但[相关准备能保住两个边缘](appendix-a-native-factor-halving.md#ou-factor-half-margins)。这些是指令历元结论，[普通时间](appendix-a-native-factor-halving.md#ou-factor-half-suspension)还须按边时长取样。
+
+回到探针标定，三维情形还有一个直接的 Hopf 读数。
+
 ## Spin(3)、Hopf 中点与 TFT 边界 {#ou-spin-hopf-tft}
 
 当 $n=3$ 时，最大负平面为二维，故 $m=1$，一个单位探针即足够。等行能量构造是单列 $(1,1,1)/\sqrt3$，两种精确半间隙均为 $\sqrt{2/3}$。若 $R_t$ 在四元数共轭下是角度 $2t$ 的旋转，则其常速半弧长中点把标定向量送到[前面中点分析](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-budgets)中使用的同一个 Hopf 中点向量。[前面的有序目标小节](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-targets)给出有序目标计数。$\mathrm{SO}(3)$ 角度与单位球面 $\mathrm{Spin}(3)$ 长度之间的二倍尺度只改变长度，不改变中点向量或阈值。

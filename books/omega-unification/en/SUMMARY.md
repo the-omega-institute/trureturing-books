@@ -260,6 +260,7 @@
   - [H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
     - [H.2.1 Reflection Positivity and Elapsed Time for Native Arc Paths](appendix-h-native-reflection-and-elapsed-time.md)
       - [Pointwise Asymptotics of Native Source-Held Returns](appendix-h-native-pointwise-return.md)
+      - [Paths, Clocks, and Stationary Laws after Halving the Factors of a Native Gate](appendix-a-native-factor-halving.md)
     - [A Uniform Negative Reflection Certificate on a Fixed Native Orbit](appendix-h-native-uniform-reflection-certificate.md)
     - [H.2.2 A Randomized Hopf Readout with Positive Reflection Form](appendix-h-randomized-hopf-readout.md)
       - [Continuous calibration of the delayed Hopf readout](appendix-h-hopf-continuous-calibration.md)
