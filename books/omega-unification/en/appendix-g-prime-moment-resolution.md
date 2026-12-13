@@ -921,6 +921,8 @@ At a minimizing pair for $g_\eta$, each alternative center is $O_{C_0}(a)$ from 
 
 Among one-step settings whose guard margin stays positive as $t\to0$, the cubic threshold has the best possible order. Every such axis is $O(t)$ from one of $\pm j,\pm k$ by the seed classification and the smooth finite gate alphabet. Write the alternative rotations symmetrically as $BU^{-1/2},BU^{1/2}$. Choose $A=B$ to be rotation by $\pi/4$ about $i$. It preserves the limiting measurement plane and puts all limiting scalar magnitudes at $1/\sqrt2$. The skew part of $U^{\pm1/2}$ is $\pm d[k]_\times$, which sends the limiting input plane into the missing direction $i$. Its measured entries are thus $O(dt)$, and the symmetric part minus the identity is $O(d^2)$. All polar differences are $O(t^3)$, simultaneously for the entire menu. The pair using $(+--,++-)$ attains this order.
 
+The exact transition for a shrinking guard margin, including the optimal full-menu constants, follows from the 64 letters at the Cayley launch. [Guard margin and resolution](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+
 #### Complementary connections on mirrored folds
 
 For the two reflected folds, compare $\mu=1-\lambda$ with $0<\lambda<1$, $\lambda\ne1/2$. The two parameters have equal principal angles for their relative rotations. Their labeled relative rotations are separated by

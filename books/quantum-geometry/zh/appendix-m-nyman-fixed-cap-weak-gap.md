@@ -282,6 +282,32 @@ $$
 
 估计也涵盖 $W-W_*(t)=o(t)$ 的偏移。取 $W=k$ 时，极限系数为正数 $-W_*'(0)$。若 $\lambda=W_*'(0)$，则 $1-v_*=o(t^2)$。此时接触与否取决于更小尺度上 $W(t)-W_*(t)$ 的符号。
 
+### 上限造成的最小值损失
+
+令 $Q(t,W)$ 为全局最小的方向 Hessian 值。使用同一个上限 $c=\rho/(1-tW)$，把光滑延拓的约化剖面在局部无约束驻点 $s(t,W)$ 处求值，乘以 $t^2$ 后加回公共对角基线，得到比较值 $Q_{\mathrm{stat}}(t,W)$。驻点越过上限时，这个比较值仍由延拓给出。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-value-loss title="上限接触附近的统一最小值损失" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss.moving_cap_contact_value_loss"}
+沿用径向根、权重 $(1,0,t^5)$ 和接触阈值 $W_*(t)$。记 $A=A(\rho,1)$、$D=D(\rho,\rho,1)$、$C=5AD/(5A+D)$。对每个 $0<\epsilon<1$，在 $(0,k)$ 的充分小邻域内，正尺度 $t$ 满足
+$$
+(1-\epsilon)Ct^2\bigl(W_*(t)-W\bigr)_+^2
+\le Q(t,W)-Q_{\mathrm{stat}}(t,W)
+\le (1+\epsilon)Ct^2\bigl(W_*(t)-W\bigr)_+^2 .
+$$
+若 $t\downarrow0$ 时 $(W(t)-k)/t\to\lambda$，则
+$$
+\frac{Q(t,W(t))-Q_{\mathrm{stat}}(t,W(t))}{t^4}
+\longrightarrow C\bigl(W_*'(0)-\lambda\bigr)_+^2 .
+$$
+:::
+
+::: proof
+精确方向约化和定位把全局最小值化为局部约化剖面在 $r\le q$ 上取得的最小值。剖面在零尺度的深度 Hessian 是 $\operatorname{diag}(10A,2D)$。从驻点沿线段作二阶 Taylor 估计。梯度为零，Hessian 的连续性和正定性给出相对于 $5A(\Delta r)^2+D(\Delta q)^2$ 的双侧估计。
+
+设 $d=(r_s-q_s)_+$ 为驻点的约束违反量。把驻点移到可行域的加权最小代价是 $Cd^2$。当 $d>0$ 时，最优增量为 $(-Dd/(5A+D),5Ad/(5A+D))$，其深度恰在边界。当 $d=0$ 时，零增量已可行。由横向导数和阈值处的等式，$d$ 在阈值下方等价于 $W_*(t)-W$，并可取得任意小的相对误差。乘回 Hessian 值中的 $t^2$ 即得一致估计。沿给定路径，$(W_*(t)-W(t))/t$ 趋于 $W_*'(0)-\lambda$，取正部和平方即得极限。
+:::
+
+当 $W\ge W_*(t)$ 时，$Q=Q_{\mathrm{stat}}$。阈值等号同时属于上深度接触情形。损失比较始终在同一移动上限和同一权重下进行。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。

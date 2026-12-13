@@ -282,6 +282,32 @@ For $g=q-r$, the zero-scale section $s(0,W)=(k,W)$ gives $\partial_Wg(0,k)=1$. T
 
 The estimate includes offsets with $W-W_*(t)=o(t)$. At $W=k$ the limit coefficient is the positive number $-W_*'(0)$. At $\lambda=W_*'(0)$ the estimate gives $1-v_*=o(t^2)$. The side of contact in that case depends on the sign of the finer difference $W(t)-W_*(t)$.
 
+### Loss in the minimum value from the upper cap
+
+Let $Q(t,W)$ be the global minimum of the directional Hessian. For the same cap $c=\rho/(1-tW)$, evaluate the smooth extension of the reduced profile at its local unconstrained stationary point $s(t,W)$, multiply the result by $t^2$, then restore the common diagonal baseline to obtain $Q_{\mathrm{stat}}(t,W)$. The extension supplies this comparison value even where the stationary point violates the cap.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-value-loss title="Uniform minimum value loss near upper-cap contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss.moving_cap_contact_value_loss"}
+Use the radial root, weights $(1,0,t^5)$, and contact threshold $W_*(t)$ above. Write $A=A(\rho,1)$, $D=D(\rho,\rho,1)$ and $C=5AD/(5A+D)$. For every $0<\epsilon<1$, at positive scales $t$ in a sufficiently small neighborhood of $(0,k)$,
+$$
+(1-\epsilon)Ct^2\bigl(W_*(t)-W\bigr)_+^2
+\le Q(t,W)-Q_{\mathrm{stat}}(t,W)
+\le (1+\epsilon)Ct^2\bigl(W_*(t)-W\bigr)_+^2 .
+$$
+If $(W(t)-k)/t\to\lambda$ as $t\downarrow0$, then
+$$
+\frac{Q(t,W(t))-Q_{\mathrm{stat}}(t,W(t))}{t^4}
+\longrightarrow C\bigl(W_*'(0)-\lambda\bigr)_+^2 .
+$$
+:::
+
+::: proof
+Exact direction reduction and localization express the global minimum through the attained local profile minimum subject to $r\le q$. The depth Hessian of the profile at zero scale is $\operatorname{diag}(10A,2D)$. Along a segment from the stationary point the first derivative vanishes at the start. Continuity and positive definiteness of the Hessian give a two-sided relative Taylor bound with quadratic form $5A(\Delta r)^2+D(\Delta q)^2$.
+
+Write $d=(r_s-q_s)_+$ for the stationary point's violation of the constraint. Its weighted projection onto the feasible half-space costs $Cd^2$. For $d>0$, the increments are $(-Dd/(5A+D),5Ad/(5A+D))$ and the projection lies on the boundary. For $d=0$, zero increments are feasible. The transverse derivative and equality at contact give arbitrarily small relative error between $d$ and the offset below $W_*(t)$. Restoring the $t^2$ factor in the Hessian yields the uniform estimate. Along the given path, $(W_*(t)-W(t))/t$ tends to $W_*'(0)-\lambda$. Taking the positive part and squaring yields the limit.
+:::
+
+For $W\ge W_*(t)$, the two values agree. At equality the upper depth also touches the cap. The comparison always uses the same moving cap and weights.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
