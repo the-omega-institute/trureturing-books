@@ -92,20 +92,28 @@ The [frozen RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-importe
 
 ## The guard margin for resolving the Cayley fold {#ou-native-cayley-guard-resolution}
 
-`MODEL / ARGUED` Use the direct diagonal and the bend beginning with conjugation by $i$ in the [calibrated Cayley experiment](appendix-g-prime-moment-resolution.md#ou-zeta-transport-native-cayley-bend). At the launch $q=(1,t,t,t^2)/(1+t^2)$, admit a one-step readout with overlap $W$ if $\min(W,1-W)\ge\tau$. The menu uses all ordered pairs of admitted input and analyzer settings at each route label. Fix $0<\delta<1/2$, let $0<\tau=\tau(t)\le1/2-\delta$, and take $t=n/m\to0$ through reduced positive fractions. Put $h=2\arctan t$, let $\Phi=2\arctan(t^2)$ be the relative Levi-Civita angle, and write $d=\sin(\Phi/2)=t^2/\sqrt{1+t^4}$. Then the exact margin cutoff and the angular ambiguity threshold for the full menu are
+`MODEL / ARGUED` Compare the direct diagonal with the bend beginning with conjugation by $i$. At the launch $q=(1,t,t,t^2)/(1+t^2)$, admit a one-step readout with overlap $W$ if $\min(W,1-W)\ge\tau$. The menu uses all ordered pairs of admitted input and analyzer settings at each route label. Take $t=n/m\to0$ through reduced positive fractions and allow any positive margin $\tau=\tau(t)$. Put $h=2\arctan t$, $\Phi=2\arctan(t^2)$ for the relative Levi-Civita angle, $d=\sin(\Phi/2)=t^2/\sqrt{1+t^4}$, and $D=(1+t^2)^2$. For all sufficiently small $t$ the three cutoffs are ordered as displayed. [Calibrated Cayley experiment](appendix-g-prime-moment-resolution.md#ou-zeta-transport-native-cayley-bend)
 
 $$
-\tau_*(t)=\frac{2t+t^2+t^4}{(1+t^2)^2},\qquad
+\tau_*=\frac{2t+t^2+t^4}{D}
+<\tau_{\rm switch}=\frac12-\frac{t(1-t)^2}{D}
+<\tau_{\max}=\frac12-\frac{t^2(1-t^2)}{D}.
+$$
+
+For a nonempty menu, the smallest report error allowing identical transcript laws is $\rho$. The asymptotics are uniform in $\tau$ on each indicated range.
+
+$$
 \rho=
 \begin{cases}
-\frac12\sqrt{3/5}\,d+O(dt), & 0<\tau\le\tau_*(t),\\
-(1+\sqrt2)\,dt+O(dt^2), & \tau_*(t)<\tau\le1/2-\delta.
+\frac12\sqrt{3/5}\,d+O(dt), & 0<\tau\le\tau_*,\\
+(1+\sqrt2)\,dt+O(dt^2), & \tau_*<\tau\le\tau_{\rm switch},\\
+\sqrt3\,dt+O(dt^2), & \tau_{\rm switch}<\tau\le\tau_{\max}.
 \end{cases}
 $$
 
-The cutoff includes equality. The smallest allowed report error that permits identical transcript laws is $\rho$. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, the optimal full-spectrum call budget has geometric factor $h^{-4}$ on the first branch and $h^{-6}$ on the second. In the [frozen-RH Cayley preparation](#ou-native-rational-cayley-square) with $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*(t)\sim\gamma^{-1}$.
+At each cutoff the settings attaining equality are still admitted. For $\tau>\tau_{\max}$ the menu is empty and the nonempty-query definition of $\rho$ is inapplicable. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, the optimal full-spectrum call budget has geometric factor $h^{-4}$ on the first branch and $h^{-6}$ on both higher branches. With $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*\sim\gamma^{-1}$. [Frozen-RH Cayley preparation](#ou-native-rational-cayley-square)
 
-### The two letters attaining the cutoff
+### The guard cutoffs
 
 Write the trigrams as $L=(1+a)/2$, $R=(1+b)/2$, with $a=(x,y,z)$ and $b=(u,v,w)$ having entries in $\{\pm1\}$. For the body readout let $r=\bar qLq\bar R$ and $V=r i\bar r$. Its overlap is $W=\operatorname{Re}r=(1+a^{\mathsf T}Q b)/4$, where $Q=\operatorname{Ad}_q$. With $c=\cos h$ and $s=\sin h$, the identity $q=\exp(ih/2)\exp(jh/2)$ gives
 
@@ -118,9 +126,36 @@ s^2&c&-sc\\
 \end{pmatrix}.
 $$
 
-At $t=0$, the numbers of differing signs $0,1,2,3$ give overlaps $1,1/2,0,-1/2$, respectively. The corresponding seed values of $r$ in the first three classes are the identity, a half-integral Hurwitz unit, and a signed coordinate imaginary unit. This follows by multiplying $L\bar R$ and using the 24 Hurwitz units. The respective directions of $V$ are $i$, a signed $j$ or $k$, and a signed $i$. Smoothness on the finite alphabet gives $O(t)$ perturbations of these axes. The last class stays outside the strict guard. All distance-one letters are admitted for sufficiently small $t$ by the fixed gap $\delta$.
+At $t=0$, the numbers of differing signs $0,1,2,3$ give overlaps $1,1/2,0,-1/2$, respectively. The corresponding seed values of $r$ in the first three classes are the identity, a half-integral Hurwitz unit, and a signed coordinate imaginary unit. This follows by multiplying $L\bar R$ and using the 24 Hurwitz units. The respective directions of $V$ are $i$, a signed $j$ or $k$, and a signed $i$. Smoothness on the finite alphabet gives $O(t)$ perturbations of these axes. The last class stays outside the strict guard.
 
 The distance-zero margins are $O(t^2)$ because $W$ has a maximum at $t=0$. At distance two the admissible margin equals $W$ for small $t$. Its linear coefficient is $[(x-y)w+z(v-u)]/2$. This is at most $2$, with equality precisely when $x=w=-y$ and $z=v=-u$. The seed overlap condition then reads $-zw=-1$, so $z=w$. The two addresses are $(+-+,-++)$ and $(-+-,+--)$. Substituting either into $Q$ gives $W=(1-c+(1+c)s)/2=\tau_*(t)$. The other distance-two coefficients are at most $1$. Thus $\tau_*$ is the maximum margin of a letter whose axis tends to $\pm i$. The first maximizing letter tends to $+i$. At the odd-odd minimum shell one conjugates its left factor by the unit used in the [common left translation](#ou-native-rational-cayley-square), preserving $r$ exactly.
+
+For the distance-one letters put $P=D(W-1/2)$. Substituting $c=(1-t^2)/(1+t^2)$ and $s=2t/(1+t^2)$ into $Q$ gives
+
+$$
+\begin{aligned}
+4P={}&2[(x-y)w+z(v-u)]t+(4yu-2zw-2)t^2\\
+     &+2[(x+y)w+z(u+v)]t^3+(-xu-yv+zw-1)t^4 .
+\end{aligned}
+$$
+
+Its possible magnitudes, in strictly increasing order for small positive $t$, are
+
+$$
+(p_1,p_2,p_3,p_4,p_5,p_6)=
+(t^2(1-t^2),\,t(1-t)^2,\,t(1-t^2),\,t(1+t)^2,\,2t-t^2-t^4,\,2t+t^2+t^4).
+$$
+
+In the table a signed index $s_0$ means $P=\operatorname{sgn}(s_0)p_{|s_0|}$. The column specifies the sign of $a$ to flip to obtain $b$. Simultaneously negating both triples preserves $P$, so these rows cover all 24 distance-one letters.
+
+| $a$ | Flip first | Flip second | Flip third |
+|---|---:|---:|---:|
+| $+++$ | $2$ | $-3$ | $1$ |
+| $++-$ | $-4$ | $3$ | $1$ |
+| $+-+$ | $3$ | $2$ | $-6$ |
+| $+--$ | $-3$ | $-4$ | $5$ |
+
+At the successive levels $1/2-p_\nu/D$ in decreasing order, $4,4,8,4,2,2$ letters enter. The highest two levels are $\tau_{\max}$ and $\tau_{\rm switch}$. Even the lowest of the six lies above $\tau_*$ for small $t$.
 
 ### The optimal common frame
 
@@ -142,24 +177,34 @@ $$
 
 The rightmost expression is convex in each variable separately on the indicated square. Its corner values are $0$, $R_0^2(R_0^2-1)$ twice and $2(R_0^2-1)$. If $R_0^2<3/2$, all are less than one. Thus some row satisfies $M/|z_0|\ge\sqrt{3/2}$, which gives the claimed bound on $M/S$. With $u_0=\sqrt6/4$, the rows $(3/4,1/4,u_0)$, $(-u_0,u_0,1/2)$ and $(-1/4,-3/4,u_0)$ form a proper rotation and realize equality in the leading term. Those same row lower bounds give $g_\eta\ge(\sqrt{3/5}d-2\eta)_+/\sqrt2-O(dt)$.
 
-On the branch $\tau>\tau_*$, only the distance-one letters are admitted. Orient each direction toward its positive limiting axis $E\in\{j,k\}$. Write its $i$ coordinate as $t\alpha_V+O(t^2)$. Differentiating $r i\bar r$ gives $V'(0)=2(\operatorname{Ad}_L(i+j)-(i+j))\times V(0)$, before sign normalization. The trigrams rotate the coordinate axes by signed three-cycles, so the slope ranges are contained in $[-2,2]$ on $j$ and $[-4,0]$ on $k$. Both ends occur. The $j$ endpoints use $(---,-+-)$ and $(++-,+--)$, and the $k$ endpoints use $(+--,++-)$ and $(+++,++-)$, in increasing slope order.
+Above $\tau_*$ all admitted letters have distance one. Orient each direction toward its positive limiting axis $E\in\{j,k\}$. Flipping a direction complements the polar angles in both worlds and preserves the comparison. Write its $i$ coordinate as $t\alpha_V+O(t^2)$. For a trigram $L$, $\operatorname{Ad}_L v=(a(a\cdot v)-v+a\times v)/2$. This signed three-cycle has opposite permutation direction for the two values of $xyz$. Since $a,b$ have opposite sign products, $\operatorname{Ad}_L\operatorname{Ad}_{\bar R}i$ is along $k$ for $xyz=1$ and along $j$ for $xyz=-1$. Differentiating the oriented readout gives $V'(0)=2(\operatorname{Ad}_L(i+j)-(i+j))\times E$. Thus $\alpha_V=2(z-1)$ on $k$ and $\alpha_V=2y$ on $j$.
 
-For an upper bound let $B_0$ rotate about $i$ by $\pi/4$. Set $A=B=T B_0$ with $T$ rotating $i$ toward $k$ through $2t$. For an analyzer approaching $E$, one has $N^{\mathsf T}Bi=t(\alpha_N-\mu_E)+O(t^2)$ with $\mu_j=0,\mu_k=-2$, and $|N^{\mathsf T}Bj|=1/\sqrt2+O(t)$. Since $KV=V_i j-V_j i$, the measured skew term is bounded by $(2+\sqrt2)t+O(t^2)$ for $V$ approaching $j$ and by $2\sqrt2\,t+O(t^2)$ for $V$ approaching $k$. The limiting scalar magnitudes are $1/\sqrt2$. This proves the upper bound on the second branch and the upper scalar estimate below.
+At the highest level the four letters $(+++,++-)$, $(--+,---)$, $(++-,+++)$ and $(---,--+)$ give $(E,\alpha_V)=(k,0),(k,0),(j,2),(j,-2)$, respectively. At $\tau_{\rm switch}$ the letter $(-+-,---)$ supplies $(k,-4)$. The slope formula bounds all later additions by those same extrema. Hence the analyzer slope half-ranges $(r_j,r_k)$ are $(2,0)$ on the highest nonempty branch and $(2,2)$ on the middle branch. The two extreme input slopes on $j$ are available on both.
 
-For the lower bound take minimizing frames for $g_\eta$ with $\eta=O(dt)$. Their measured skew terms are $O(t)$, by the upper estimate and the difference of the two curved centers. An input approaching $j$ and two analyzers approaching $j,k$ force $B_{ji},B_{ki}=O(t)$. Consequently $B_{ii}=\sigma+O(t^2)$ with $\sigma=\pm1$ and $B_{ij}=O(t)$. Choose $E$ with $|B_{Ej}|\ge1/\sqrt2-O(t^2)$. For inputs approaching $j$ and analyzers approaching $E$,
+For the middle branch let $B_0$ rotate about $i$ by $\pi/4$. Set $A=B=T B_0$ with $T$ rotating $i$ toward $k$ through $2t$. For an analyzer approaching $E$, one has $N^{\mathsf T}Bi=t(\alpha_N-\mu_E)+O(t^2)$ with $\mu_j=0,\mu_k=-2$, and $|N^{\mathsf T}Bj|=1/\sqrt2+O(t)$. Since $KV=V_i j-V_j i$, the measured skew term is bounded by $(2+\sqrt2)t+O(t^2)$ for $V$ approaching $j$ and by $2\sqrt2\,t+O(t^2)$ for $V$ approaching $k$. All limiting polar sines are $1/\sqrt2$.
+
+For the highest branch take $A=B$ to rotate about $i$ by $\pi/3$. For $V$ approaching $j$, the skew term is $t(\alpha_V B_{Ej}-\alpha_N)+O(t^2)$. Its absolute bounds for $E=j,k$ are $3t+O(t^2)$ and $\sqrt3\,t+O(t^2)$, and the polar sines are $\sqrt3/2+O(t)$ and $1/2+O(t)$ respectively. For $V$ approaching $k$, both $V_i=O(t^2)$ and $V_j=O(t)$, so the skew term is $O(t^2)$. These queries also have sines bounded away from zero. Dividing by the polar sines and halving the angular discrepancy gives the claimed upper bounds for $\rho$ on the two branches.
+
+For the lower bounds take minimizing frames for $g_\eta$ with $\eta=O(dt)$. The trials give $g_\eta=O(dt)$ and thus flat and curved scalar centers differ by $O(dt)$. The difference of the curved centers bounds the skew terms by $O(t)$. An input approaching $j$ and two analyzers approaching $j,k$ force $B_{ji},B_{ki}=O(t)$. Consequently $B_{ii}=\sigma+O(t^2)$ with $\sigma=\pm1$ and $B_{ij}=O(t)$. For inputs approaching $j$ and analyzers approaching $E$,
 
 $$
 N^{\mathsf T}BKV=-B_{Ei}+t(\alpha_V B_{Ej}-\sigma\alpha_N)+O(t^2).
 $$
 
-Each of the two independently chosen slopes has range of length $4$. The maximum absolute measured skew is at least half the resulting range, giving $|N^{\mathsf T}BKV|\ge(2+\sqrt2)t-O(t^2)$ at an admissible query. Its three center magnitudes are at least $1/\sqrt2-O(t)$. Applying the interval inequality with $S=1/\sqrt2$ gives the matching estimate
+The two slopes can be selected independently, so some query has skew magnitude at least $t(2|B_{Ej}|+r_E)-O(t^2)$. For that query the curved polar sines are $S_E+O(t)$ with $S_E=\|E\times Bj\|=\sqrt{1-B_{Ej}^2}$ by the norm inequality for the cross products. The flat sine differs from either curved sine by $O(\sqrt{dt})$ because the squared sines differ by $O(dt)$. The interval inequality therefore gives, including at the poles,
+
+$$
+dt(2|B_{Ej}|+r_E)\le g_\eta+2\eta S_E+O(dt^2).
+$$
+
+Write $X=|B_{jj}|$ and $Y=|B_{kj}|$, so $X^2+Y^2=1-O(t^2)$. On the middle branch the larger entry is at least $1/\sqrt2-O(t^2)$ and $r_E=2$ for either row. With the middle trial this gives the matching estimate
 
 $$
 g_\eta=\big((2+\sqrt2)dt-\sqrt2\,\eta\big)_+ +O(dt^2)
 \qquad (\eta=O(dt)).
 $$
 
-Setting $g_\rho=0$ now gives the claimed second-branch threshold. On each branch, the scalar lower bound at a fixed fraction below $\rho$ is comparable to the respective scale $d$ or $dt$, and the trial frame gives the matching order. The signed spectral estimate with the fixed full positive zero law and one fixed left frame per world therefore gives the stated call factors. The sufficient finite-height estimate uses scalar precision $g_\eta/16$ and the cutoff from the same signed comparison.
+On the highest branch, if $X\ge1/2$, the $j$ row gives $g_\eta\ge 3dt-\sqrt3\,\eta-O(dt^2)$. Otherwise $Y\ge\sqrt3/2-O(t^2)$ and the $k$ row gives $g_\eta\ge\sqrt3\,dt-\eta-O(dt^2)$. At $\eta=\rho$ the gap $g_\rho$ is zero, which proves the two angular lower bounds. At a fixed fraction below $\rho$, the scalar lower bounds and trial frames give $g_\eta\asymp d$ on the lowest branch and $g_\eta\asymp dt$ on the other two. The signed spectral estimate with the fixed full positive zero law and one fixed left frame per world then gives the stated call factors. The sufficient finite-height estimate uses scalar precision $g_\eta/16$ and the cutoff from the same signed comparison.
 
 ## The projected comparison of a right pair and its second arc {#ou-native-one-versus-two-projection-angle}
 
