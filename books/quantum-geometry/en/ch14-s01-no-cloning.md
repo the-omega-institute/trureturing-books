@@ -101,6 +101,26 @@ After rescaling $x=\sqrt{3/2}\,\tilde z$, the positive semidefinite matrix $H=12
 
 The optimal label probabilities are $2/3$, $2/3$, and $338/363$, in any order. Allowing the label probabilities to differ raises the one-dimensional optimum above $2/3$. Allowing the success space to have dimension two raises it further to $4/5$.
 
+The best mean treats all three inputs equally. How much can one label gain if the others give up some of their success probability? Conjugate the success and failure Grams $S,R$ by the diagonal phase matrix $D_\omega$ above, then swap the designated label $j$ with label $0$ in both rows and columns. Write $X,Y$ for the resulting Grams. Their residual equation is $8Y=6I+2J+X-9\operatorname{diag}(X)$, where $\operatorname{diag}(X)$ retains just the diagonal of $X$. In particular, $X_{00}=S_{jj}$.
+
+::: {.theorem #thm-trine-designated-success title="Sharp designated-label success probability for exact trine cloning" lean="D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_bound D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_eq_iff"}
+For the three trine states given by any primitive cube root $\omega$, fix any label $j$. Let $S$ be a complex $3\times 3$ matrix and let $R=A-B\circ S$ for the two-copy input and three-copy target Grams $A,B$. If $S$ and $R$ are positive semidefinite, then $S_{jj}\le 14/15$. Feasibility and equality hold exactly when $S$ has rank one, $R$ has rank two, and their transformed matrices are given by the following formulas, with $u=(7,-5,-5)^\mathsf{T}$, $w=(2,5,5)^\mathsf{T}$, and $d=(0,1,-1)^\mathsf{T}$.
+$$
+X=\frac{2}{105}uu^*,\qquad
+Y=\frac{1}{60}ww^*+\frac{3}{28}dd^* .
+$$
+:::
+
+::: {.proof #pf-trine-designated-success}
+Set $v=(5,-1,-1)^\mathsf{T}$ and $a=(10,7,7)^\mathsf{T}$. Evaluating the residual on $v$ gives
+$$
+2700\left(\frac{14}{15}-X_{00}\right)=112v^*Yv+a^*Xa+63d^*Xd .
+$$
+Every quadratic form on the right is nonnegative. At equality $Xa=Xd=0$, so the image of $X$ lies on the complex line spanned by $u$. The designated diagonal fixes the coefficient $2/105$. Substituting this $X$ gives the displayed $Y$. The vectors $w,d$ are linearly independent, so $Y$ has rank two. Conversely, each displayed matrix is a sum of outer products with positive coefficients, and $X_{00}=14/15$. The full proof is checked by the Lean kernel.
+:::
+
+Undoing the label swap and the phase conjugation gives the unique attaining pair for each label. In that pair the other two labels each succeed with probability $10/21$. The success auxiliary vectors span one dimension and the failure vectors span two. For equally likely inputs this choice has mean success $22/35$. The earlier optimal mean of $4/5$ requires every label to attain $4/5$.
+
 Universal approximate cloning gives an output for every pure input. Fidelity measures the accuracy of the copies.
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="The Bužek–Hillery Universal 1→2 Cloning Isometry and the 5/6 Optimality Bound"}

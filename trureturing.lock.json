@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "419cce7d7cd4f8d65b1123e43969447b73401567",
-  "pinned_at": "2026-12-13T06:38:57Z",
+  "commit": "48de47fd488755ea7d78ff97018b09ad46acfc82",
+  "pinned_at": "2026-12-13T07:40:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28622,8 +28622,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_lt_two",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 344,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 346,
       "signature": "theorem profile_lt_two {b : ℝ} (hb : 0 < b) : profile b < 2",
       "axioms": [
         "Classical.choice",
@@ -28635,8 +28635,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_pos",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 154,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 156,
       "signature": "theorem profile_pos {b : ℝ} (hb : 0 < b) : 0 < profile b",
       "axioms": [
         "Classical.choice",
@@ -28648,8 +28648,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_tendsto_two",
       "kind": "theorem",
-      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
-      "line": 444,
+      "statement_id": "sha256:0508a12e246dad2f6d3ef49d20c34abe7a7c514efba787676af99342ed0cc3d1",
+      "line": 446,
       "signature": "theorem profile_tendsto_two : Tendsto profile (𝓝[>] (0 : ℝ)) (𝓝 2)",
       "axioms": [
         "Classical.choice",
@@ -42124,6 +42124,32 @@
       "statement_id": "sha256:1f87834d0a49200bd2da377f9d67ebbe35827a2c090b25e6dc908e41d9b4ed0e",
       "line": 125,
       "signature": "theorem top_projection_minimizes_trace_distance (ρ : Matrix n n ℂ) (pos : ρ.PosSemidef) (traceOne : ρ.trace = 1) (k : n) (largest : ∀ j, pos.isHermitian.eigenvalues j ≤ pos.isHermitian.eigenvalues k) : let c",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_bound": {
+      "module": "D5/S3/Quantum/PureState/TrineDesignatedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrineDesignatedSuccess.designated_success_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:8c958a0ee9e5b109b3c6fafb80c710f1235461fa1fe08ff9d448b1d7cf3dd595",
+      "line": 238,
+      "signature": "theorem designated_success_bound (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (j : Fin 3) (S : Matrix (Fin 3) (Fin 3) ℂ) (hS : S.PosSemidef) (hR : (gramResidual (twoCopyGram ω) (threeCopyGram ω) S 1).PosSemidef) : (S j j).re ≤ 14 / 15",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/TrineDesignatedSuccess.designated_success_eq_iff": {
+      "module": "D5/S3/Quantum/PureState/TrineDesignatedSuccess",
+      "name": "D5.S3.Quantum.PureState.TrineDesignatedSuccess.designated_success_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8c958a0ee9e5b109b3c6fafb80c710f1235461fa1fe08ff9d448b1d7cf3dd595",
+      "line": 249,
+      "signature": "theorem designated_success_eq_iff (ω : ℂ) (hw : IsPrimitiveRoot ω 3) (j : Fin 3) (S : Matrix (Fin 3) (Fin 3) ℂ) : let R",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
