@@ -498,3 +498,57 @@ $$
 
 设 $W(t)=S(t,y(t))$。由驻点方程得 $W'(t)=\partial_tS(t,y(t))$，再求导得到 $W''(0)/2=Q$。共同三阶极限给出 $W'(0)=L$。比较误差除以 $t^4$ 后趋于零，相对方向增益给出 $I$ 的四阶系数。
 :::
+
+## 反对角方向的下确界由唯一深度对达到
+
+::: {.theorem #thm-app-m-nyman-restricted-depth-attainment title="唯一的受限深度最小点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment.restricted_depth_attainment"}
+沿用 [@thm-app-m-nyman-quartic-depth-infima] 的径向阈值、权重 $(1,0,t^5)$ 与反对角方向的归一化 Hessian。存在在零处为 $C^2$ 的深度比例 $y$，满足
+$$
+y(0)=z,\qquad y'(0)=-\frac{M}{F_0''(z)}.
+$$
+同一分支在零的双侧邻域内满足 $\partial_rS(t,y(t))=0$。对每个足够小的 $t>0$，可行深度对 $x_t=(1-2ty(t),1)$ 达到 $I_g(t)$。所有其他可行深度对在该方向的 Hessian 都严格更大。因此最优半间隙为 $tz-t^2M/F_0''(z)+o(t^2)$。
+:::
+
+::: proof
+有限尺度的深度估计适用于所有取值低于 $I_g(t)+t^5$ 的可行深度对。它们相对联合下确界的归一化超额受
+$$
+t+\frac{I_g(t)-I(t)+t^5}{t^2P}
+$$
+所控制。由 [@thm-app-m-nyman-global-directional-gain]，该上界趋于零。因此对固定的足够小正 $t$，整个次水平集的 $(g/t,(1-m)/t)$ 一致接近 $(z,z)$。
+
+在此子水平集内，若 $q=(1-m)/t>r$，固定 $r=g/t$ 并将 $q$ 降到可行边界 $q=r$ 会严格降低 Hessian。归一化边界 Hessian 在 $(0,z)$ 附近关于 $r$ 的二阶导数为正，所以驻点分支 $y(t)$ 的取值严格小于其他邻近边界点。对 $\partial_rS(t,y(t))=0$ 隐式求导即得 $y'(0)$ 的公式。
+
+取值任意接近下确界的可行深度对都落在上述次水平集内。比较给出 $H_t(x_t)\le I_g(t)$，可行性给出反向不等式。次水平集内仅 $q=r=y(t)$ 能取等，集外的取值至少为 $I_g(t)+t^5$。
+:::
+
+这个结论适用于径向阈值处足够小的正尺度和固定反对角方向。
+
+## 联合最小点与深度位移
+
+若方向也参与最小化，深度对仍落在同一条端点边界上。变化发生在单位方向及沿边界的最优深度比例。
+
+::: {.theorem #thm-app-m-nyman-joint-depth-direction title="联合最小点与反对角最小点的位移" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/JointDepthDirection.joint_depth_direction_attainment"}
+沿用 [@thm-app-m-nyman-quartic-depth-infima] 的径向阈值、权重 $(1,0,t^5)$ 和归一化。允许深度取 $0<u<v\le 1$，方向取欧氏单位圆。令 $e_m=(1,1)/\sqrt2$，$e_g=(-1,1)/\sqrt2$。对每个充分小的 $t>0$，联合下确界 $I(t)$ 由唯一深度对 $(1-2ty_J(t),1)$ 达到，达到最小值的方向恰为 $d_t$ 和 $-d_t$。取 $d_t=a(t)e_m+\beta(t)e_g$，其中 $\beta(t)>0$。若 $y_g$ 是 [@thm-app-m-nyman-restricted-depth-attainment] 的实际反对角最优分支，则 $y_J,y_g$ 在零处均为 $C^2$，并满足
+
+$$
+y_J(0)=y_g(0)=z,\qquad
+y_J'(0)=y_g'(0)=-\frac{M}{F_0''(z)}.
+$$
+
+以 [@thm-app-m-nyman-global-directional-gain] 的混合项系数 $K$ 和碰合时的对角差 $G$ 记号，当 $t\downarrow 0$ 时有
+
+$$
+\frac{a(t)}{t^2}\longrightarrow -\frac{K}{G},
+\qquad
+\frac{y_J(t)-y_g(t)}{t^2}\longrightarrow
+\frac{4K^2}{z G F_0''(z)}.
+$$
+:::
+
+::: proof
+在联合下确界加 $t^5$ 以下的整个次水平集，两个缩放后的深度坐标一致趋于 $z$。此处方向 Hessian 的对角差保持为正，混合项可写成 $t^2$ 乘一个光滑函数。对单位圆精确最小化得到两个相反的方向，并从反对角 Hessian 中减去 $t^4$ 乘一个光滑函数。除以 $t^2$ 后，这项修正保留了零尺度的亏量导数和径向驻点方程的一阶导数。因此在该次水平集内，比较把最优深度推到端点边界，再由沿边界的正二阶导数确定唯一径向最小点。
+
+零尺度的方向增益系数在边界上随半间隙比例 $r$ 按 $K^2(r/z)^4/G$ 变化。比较两条驻点方程，并在它们之间应用中值定理，得到位移的极限系数。完整证明由 Lean 内核检查。
+:::
+
+两条分支对应的上深度都等于 $1$。联合最小点的下深度比受限最小点的下深度小 $8K^2t^3/(zGF_0''(z))+o(t^3)$。这项比较适用于有帽 $1$、径向阈值和上述权重路径下的充分小正尺度。
