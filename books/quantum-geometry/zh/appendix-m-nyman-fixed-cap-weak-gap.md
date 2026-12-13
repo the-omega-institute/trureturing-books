@@ -254,6 +254,34 @@ $$
 :::
 
 
+### 最优深度离开上限的幅度
+
+记 $W_*(t)$ 为接触阈值，$v_*(t,W)$ 为全局最优深度对的上深度，并写 $x_+=\max(0,x)$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-deficit title="接触阈值附近的统一上深度亏量" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit.moving_cap_contact_deficit"}
+沿用 [@thm-app-m-nyman-moving-cap-slope] 的径向根、移动上限与权重。对每个 $0<\epsilon<1$，存在 $(0,k)$ 的邻域，使得邻域内的正尺度 $t$ 满足
+$$
+\begin{aligned}
+(1-\epsilon)t\bigl(W-W_*(t)\bigr)_+
+&\le 1-v_*(t,W) \\
+&\le (1+\epsilon)t\bigl(W-W_*(t)\bigr)_+ .
+\end{aligned}
+$$
+若 $t\downarrow0$ 时 $\bigl(W(t)-k\bigr)/t\to\lambda$，则
+$$
+\frac{1-v_*(t,W(t))}{t^2}\longrightarrow
+\bigl(\lambda-W_*'(0)\bigr)_+ .
+$$
+:::
+
+::: proof
+接触侧的全局最优上深度为 $1$，其中包含阈值等号情形。在内点侧，定位结论将全局最优解的缩放深度放入约化剖面的邻域。方向上的精确极小化将最优性传给约化剖面。此时仿射深度约束严格成立，因此约化梯度为零。局部唯一性给出定义接触曲线时的同一驻点分支 $s(t,W)=(r(t,W),q(t,W))$。
+
+令 $g=q-r$。由零尺度截面 $s(0,W)=(k,W)$ 得 $\partial_Wg(0,k)=1$，且在阈值处有 $g(t,W_*(t))=0$。横向导数的连续性和均值定理把阈值上方的 $g(t,W)$ 夹在 $(1-\epsilon)(W-W_*(t))$ 与 $(1+\epsilon)(W-W_*(t))$ 之间。代入该侧的 $1-v_*=t(q-r)$，再取正部即可覆盖接触侧。沿所述路径，两条割线的斜率之差趋于 $\lambda-W_*'(0)$。对其取正部并应用双侧估计，即得极限。
+:::
+
+估计也涵盖 $W-W_*(t)=o(t)$ 的偏移。取 $W=k$ 时，极限系数为正数 $-W_*'(0)$。若 $\lambda=W_*'(0)$，则 $1-v_*=o(t^2)$。此时接触与否取决于更小尺度上 $W(t)-W_*(t)$ 的符号。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
