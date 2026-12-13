@@ -67,7 +67,7 @@ $$
 
 ::: {.proof #pf-ou-cauchy-tail-zero-trace-norm}
 
-For $m>0$, set $h=\sqrt{m(m+N)}$, $k=h-m$, and $b=(h+m)/(h-m)$. The substitutions $r=2h/(u+k)-1$ and $s=2h/(v-k)+1$ take the two active intervals onto $(1,b)$. Use the respective square-root Jacobians to weight the Laplace features $e^{-rt}$ and $e^{-st}$ for $t>0$. The resulting feature operators $F$ and $G$ satisfy $D_0=iF^*G$. Substitution shows that their two Gram operators on the time variable agree, $FF^*=GG^*$. Thus $(F^*G)^*(F^*G)=(G^*G)^2$ and $|D_0|=G^*G$. Integrating the squared input feature first in $t$ and then in $s$ gives $\operatorname{tr}(G^*G)=\int_1^b(2s)^{-1}\,ds=\tfrac12\log b$. Since $b=(\sqrt{1+m/N}+\sqrt{m/N})^2$, this gives the formula. For $m=0$ the output interval is empty, so the norm is zero.
+For $m>0$, set $h=\sqrt{m(m+N)}$, $k=h-m$, and $b=(h+m)/(h-m)$. The substitutions $r=2h/(u+k)-1$ and $s=2h/(v-k)+1$ take the two active intervals onto $(1,b)$. Use the respective square-root Jacobians to weight the Laplace features $e^{-rt}$ and $e^{-st}$ for $t>0$. The resulting feature operators $F$ and $G$ satisfy $D_0=iF^*G$. Substitution shows that their two Gram operators on the time variable agree, $FF^*=GG^*$. Thus $(F^*G)^*(F^*G)=(G^*G)^2$ and $|D_0|=G^*G$. Integrating the squared input feature first in $t$ and then in $s$ gives $\operatorname{tr}(G^*G)=\int_1^b(2s)^{-1}\,ds=\tfrac12\log b$. Since $b=(\sqrt{1+m/N}+\sqrt{m/N})^2$, this gives the formula. For $m=0$ the output interval is empty, so the norm is zero. The full proof is checked by the Lean kernel.
 
 :::
 
