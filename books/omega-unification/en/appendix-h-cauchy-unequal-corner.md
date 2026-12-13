@@ -77,6 +77,25 @@ The rotated Laplace representations of $S$ and $iB_a$ share the spatial exponent
 
 :::
 
+Splitting the Laplace coefficient estimate at a fixed scaled time gives a smaller uniform constant.
+
+::: {.lemma #lem-ou-cauchy-square-strict-upper lean="D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison_improved" title="An explicit sharper bound for the Cauchy square"}
+
+Suppose $a>0$ and $m\ge0$. The kernels of $S$ and $B_a$ are square integrable, and $S$ and $S-iB_a$ are trace class. Put $U=\sqrt2(1-e^{-2}/2)$. Then
+
+$$
+\|S-iB_a\|_1\le U,\qquad
+\left|\|S\|_1-\frac12\log(1+2m/a)\right|\le U,\qquad U<\sqrt2.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-square-strict-upper}
+
+In the rotated Laplace factorization, let $\rho=1/\sqrt2$. The modulus of the coefficient difference is at most $2e^{-\rho at}\min(\rho at,1)$. Integrating the two spatial factors bounds each squared Hilbert–Schmidt norm by the integral of $a e^{-\rho at}$ with half its mass density removed on $t>2/(\rho a)$. This gives $U$ and bounds the trace norm of the product. The reverse triangle inequality gives the logarithmic estimate. The full proof is checked by the Lean kernel.
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-square-logarithmic-finite-part lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part" title="The logarithmic finite part of the symmetric Cauchy corner"}
 
 On complex Lebesgue $L^2(\mathbb R)$, let $C_r$ have regularizer $1$ and kernel $(1-i(u+v))^{-1}$ on $(0,r)^2$, extended by zero. With $\|\cdot\|_1$ denoting the full trace norm, set
@@ -102,11 +121,27 @@ Compress $C_R$ to $(0,r)$ and to $(r,R)$. The two diagonal blocks have trace nor
 
 :::
 
+::: {.theorem #thm-ou-cauchy-finite-part-strict-upper lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part_improved" title="A sharper upper bound for the Cauchy finite part"}
+
+The centered trace norm $F(r)$ converges as $r\to\infty$ to a limit $d$ satisfying
+
+$$
+0\le d\le\sqrt2(1-e^{-2}/2).
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-finite-part-strict-upper}
+
+The finite-part convergence theorem gives the limit. The strengthened square comparison at $a=1$ bounds $F(r)$ above for all $r\ge0$, so the bound passes to the limit. The full proof is checked by the Lean kernel.
+
+:::
+
 The next bound quantifies how far the finite truncation still lies below the limit.
 
 ::: {.theorem #thm-ou-cauchy-finite-part-residual lean="D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual" title="An explicit residual lower bound for the Cauchy corner finite part"}
 
-Use $F(r)$ from the preceding theorem and put
+Use $F(r)$ from the logarithmic finite-part theorem [@thm-ou-cauchy-square-logarithmic-finite-part] and put
 
 $$
 B(r)=\frac{\log 2-\operatorname{arsinh}(2r)+\log(1+2r)}{2}.
@@ -123,7 +158,7 @@ $$
 
 ::: {.proof #pf-ou-cauchy-finite-part-residual}
 
-Put $G(r)=\tfrac12\log 2-B(r)$. Differentiation gives the increment density in the preceding theorem, so $G(R)-G(r)\le F(R)-F(r)$ for $0\le r\le R$. For $r\ge0$, the inequality $\sqrt{1+4r^2}<2+2r$ gives $G(r)<\tfrac12\log 2$. Set $t=1/(2r)$. For $r>0$,
+Put $G(r)=\tfrac12\log 2-B(r)$. Differentiation gives the increment density in the logarithmic finite-part theorem, so $G(R)-G(r)\le F(R)-F(r)$ for $0\le r\le R$. For $r\ge0$, the inequality $\sqrt{1+4r^2}<2+2r$ gives $G(r)<\tfrac12\log 2$. Set $t=1/(2r)$. For $r>0$,
 
 $$
 B(r)=H(t),\qquad
