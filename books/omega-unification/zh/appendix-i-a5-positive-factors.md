@@ -43,4 +43,65 @@ $$
 
 特别地，$z=0$ 当且仅当 $m=0$，从而 $\operatorname{ZL}(Z_3)\Longleftrightarrow\operatorname{ZL}(\zeta_M)$。辅助函数 $U_3$ 不再需要独立的零点位置条件；非循环子群给出的正乘积分解提供了这一步。不能仅从循环乘积中删去 $U_3$：虚角色阶数向量 $(0,1,1,-1,0)$ 的所有循环限制重数非负，且 $z=0,m=2$，却使 $\operatorname{Ind}_A^G1$ 的阶数为 $-1$，违反中间域 ζ 的全纯性。
 
-这个比较没有证明上述任一零点位置条件。即使 $k=\mathbb Q$，$F_3$ 的正规闭包仍为非阿贝尔的 $M$：$A_5$ 的单性使三阶子群 $C$ 的所有共轭之交平凡。因此，这个二十次域的 ζ 不属于[附录 I 的冻结 Dirichlet 族](appendix-i.md#sec-ou-appi-sota)直接控制的阿贝尔扩张情形。它也不排除不可约 Artin 因子在临界线上的极点，不证明零点单性，也不提供完整的独立人工 RH 证明。这里减少的是所需零点位置输入的数量，没有导子或计算耗时的比较。
+这个比较没有证明上述任一零点位置条件。即使 $k=\mathbb Q$，$F_3$ 的正规闭包仍为非阿贝尔的 $M$：$A_5$ 的单性使三阶子群 $C$ 的所有共轭之交平凡。因此，这个二十次域的 ζ 不属于[附录 I 的冻结 Dirichlet 族](appendix-i.md#sec-ou-appi-sota)直接控制的阿贝尔扩张情形。它也不排除不可约 Artin 因子在临界线上的极点，不证明零点单性，也不提供完整的独立人工 RH 证明。这里减少的是所需零点位置输入的数量。导子与无穷处大小还可作下面的独立比较。
+
+## 精确导子节省：去掉整个五次因子 {#sec-ou-appb-a5-conductor-comparison}
+
+十五与二十的比较还能精确到导子与无穷处因子，而不只比较域次数。以下仍为手工推导（`ARGUED`）。沿用 $E=M^A$ 与 $F_3=M^C$。如 [I.2.3 的二次比较](appendix-i-cyclic-hecke-cutouts.md)，取 Klein 四元子群 $V$ 及其非平凡二次角色 $\psi$，置 $F_2=M^V$、$E_2=M^{\ker\psi}$、$H=L_{F_2}(\cdot,\psi)$；本比较中的域次数均相对于 $k$。令 $D_X=|\operatorname{disc}(X/\mathbb Q)|$，$\mathfrak f_\psi$ 为二次扩张 $E_2/F_2$ 对应的本原 Hecke 角色的有限导子，置 $q_H=D_{F_2}N_{F_2/\mathbb Q}(\mathfrak f_\psi)$。上面的 $Z_3=PQT$ 与 I.2.3 的 $H=QT$ 已给出完整恒等式，而导子比较为
+
+$$
+\begin{aligned}
+\zeta_{F_3}&=H\zeta_E,\\
+q_H&=\frac{D_{E_2}}{D_{F_2}}
+    =\frac{D_{F_3}}{D_E},\\
+D_{E_2}D_E&=D_{F_3}D_{F_2}.
+\end{aligned}
+$$
+
+导子等式包括野分歧，证明如下。两处比较的诱导角色行给出真正的复表示直和
+
+$$
+\operatorname{Ind}_C^G1\simeq
+\eta\oplus\operatorname{Ind}_A^G1,
+\qquad\eta=\operatorname{Ind}_V^G\psi.
+$$
+
+特征零下相同角色确定同构表示；取惯性不变空间与 Frobenius 行列式即重得第一式的全部局部因子。对 $k$ 的有限素理想 $v$，在 $M$ 的一个完备化中记下分歧群为 $G_i$，$G_0$ 为惯性群。有限像复表示 $U$ 的 Artin 导子指数为
+
+$$
+a_v(U)=\sum_{i\ge0}\frac{|G_i|}{|G_0|}
+       \bigl(\dim U-\dim U^{G_i}\bigr).
+$$
+
+只有有限项非零；每项在直和下可加，所以所有高分歧群的贡献也可加，并非只核对温和惯性。由置换表示的导子—判别式公式与诱导导子公式，若 $\mathfrak d_{X/k}$ 表示相对判别式理想，则
+
+$$
+\begin{aligned}
+\mathfrak d_{F_3/k}
+ &=\mathfrak f_k(\eta)\mathfrak d_{E/k},\\
+\mathfrak f_k(\eta)
+ &=\mathfrak d_{F_2/k}N_{F_2/k}(\mathfrak f_\psi).
+\end{aligned}
+$$
+
+对理想取绝对范数，并用 $D_X=D_k^{[X:k]}N_{k/\mathbb Q}(\mathfrak d_{X/k})$，得到 $D_{F_3}/D_E=D_k^{15}N_{k/\mathbb Q}(\mathfrak f_k(\eta))=q_H$。基域的判别式幂在一般 $k$ 时不可省略。二次导子—判别式公式给出 $\mathfrak f_\psi=\mathfrak d_{E_2/F_2}$；再用判别式塔 $D_{E_2}=D_{F_2}^2N_{F_2/\mathbb Q}(\mathfrak f_\psi)$ 即得其余等式。这里使用经典 Artin 导子与导子—判别式定理（[Serre, Local Fields, VI §§2–3](https://doi.org/10.1007/978-1-4757-5673-9)）；这些算术接口不因前面的零点推导而获得 Lean 验证。
+
+无穷处仍保留同一个直和。采用 $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$、$\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)=\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)$，并以 $\Lambda_X(s)=D_X^{s/2}\Gamma_{\mathbb R}(s)^{r_1(X)}\Gamma_{\mathbb C}(s)^{r_2(X)}\zeta_X(s)$ 及对应的本原 Hecke 完成式作归一化，则 $\Lambda_{F_3}=\Lambda_H\Lambda_E$。这是亚纯恒等式，不是在极点处作逐点相除。$k=\mathbb Q$ 时，复共轭 $c$ 为单位元或二阶元，三个表示在二阶元上的迹分别为 $0,-1,1$。以 $(\dim U\pm\operatorname{tr}c)/2$ 计算两种实移位的重数，得到
+
+| $c$ | $F_3$ 的签名 $(r_1,r_2)$ | $H$ 的实 gamma 移位 | $E$ 的签名 $(r_1,r_2)$ |
+| --- | --- | --- | --- |
+| $1$ | $(20,0)$ | $0$ 十五次 | $(5,0)$ |
+| $2A$ | $(0,10)$ | $0$ 七次，$1$ 八次 | $(1,2)$ |
+
+所以二次输入去掉整个五次域判别式因子与五个**实** gamma 因子；第二行的 $E$ 给出三次移位 $0$ 与两次移位 $1$，不能说成五个复 gamma 因子。一般 $k$ 时，逐实处作同样计算；每个复处分别贡献 $\Gamma_{\mathbb C}^{20}$、$\Gamma_{\mathbb C}^{15}$、$\Gamma_{\mathbb C}^{5}$，总共节省 $5[k:\mathbb Q]$ 个实因子。
+
+为使“解析大小”有可核对的含义，明确取 $\mathcal C_U(t)=q_U\prod_\mu(1+|1/2+it+\mu|)$，其中 $t\in\mathbb R$，$\mu$ 逐重数列出实 gamma 移位，$q_{\zeta_X}=D_X$。该约定下乘积精确相乘。仍取 $k=\mathbb Q$，置 $u=1+\sqrt{t^2+1/4}$、$v=1+\sqrt{t^2+9/4}$，则
+
+$$
+\frac{\mathcal C_{Z_3}(t)}{\mathcal C_H(t)}
+=\mathcal C_P(t)
+=\begin{cases}D_Eu^5,&c=1,\\D_Eu^3v^2,&c\in2A,\end{cases}
+\qquad\ge D_E(1+|t|)^5.
+$$
+
+该比值在 $|t|\to\infty$ 时渐近于 $D_E|t|^5$。这是指定归一化下的导子与无穷处大小比较，不是运行时间测量；构造数域与本原角色、取得输入数据及认证零点的成本仍须另行分析。基域的零点位置仍为单独输入。这个大小比较不排除临界线上的 Artin 极点，也不证明一般 Hecke／Dedekind／Artin GRH、零点单重性或独立完整的人类可读 RH 证明。
