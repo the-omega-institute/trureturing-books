@@ -4,7 +4,9 @@ What survives if we take the principal half step of each rotor in a native bilat
 
 **The stationary preparation changes too.** On the rational unit sphere and on the set of all rational rays, every communicating class of the new gates is countably infinite and dense. For a pointwise finite, strictly positive Borel weight on overlaps, a class admits a stationary probability at instruction epochs exactly when its total weighted degree is finite. Eligibility is independent of the finite nonnegative tilt. Constant weights leave no eligible class. We will use overlap denominators to make every class eligible and to recover the original per-point height law on the rational unit sphere at any one preassigned tilt.
 
-Now let a single draw of a zero govern the entire path at fixed positive gain. With one weight shared by all zeros, no independent product of state and zero is stationary on either countable carrier. On the rational unit sphere we can nevertheless prescribe both the original height law and the complete zero law as marginals. We split a reversible flow of edges by overlap to correlate the initial state with the zero.
+Now let a single draw of a zero govern the entire path at fixed positive gain. With one weight shared by all zeros, no independent product of state and zero is stationary on either countable carrier. On the rational unit sphere we can nevertheless [preserve both the original height law and the full zero law at instruction epochs](#ou-factor-half-margins). We split a reversible flow of edges by overlap to correlate the initial state with the zero.
+
+**What would we see at an ordinary instant of time?** Suppose we read the signed source of each instruction for its entire duration. Weighting all paths together by the current duration on the raw clock necessarily changes the per-point height law. No stationary correlation can prevent this, for any admissible weight, zero preparation or finite positive gain. [Two states one step apart](#ou-factor-half-global-clock) reveal why. Stationarity limits the probability of taking a short instruction from $1$. At the other state even the longest instruction takes less than the mean time from $1$.
 
 We start from [native blocking and the rational-sphere preparation](appendix-h-native-reflection-and-elapsed-time.md#ou-native-pell-link-reflection-detail) and compare the elementary instructions. The choices of alphabet and sampling law are `MODEL`. The deductions below are manual arguments within that model, `ARGUED`.
 
@@ -572,7 +574,7 @@ On $Q$ we can see the difference directly. At $1$, Hamming distances $0,1,2,3$ g
 
 ## Preserving both marginals {#ou-factor-half-margins}
 
-Drop independence but keep a single draw, one common weight and both exact marginals. For specified $w,\kappa,p$, a stationary joint law on $Q$ has state marginal $\mu$ for some choice of [conditional mixture](#ou-factor-half-product) exactly when every class is eligible and the probability coefficients can be chosen to satisfy, on every class,
+Drop independence but keep a single draw, one common weight and both exact marginals at instruction epochs. For specified $w,\kappa,p$, a stationary joint law on $Q$ has state marginal $\mu$ for some choice of [conditional mixture](#ou-factor-half-product) exactly when every class is eligible and the probability coefficients can be chosen to satisfy, on every class,
 
 $$
 \sum_\ell p_\ell a_{\ell C}\frac{D_{z_\ell}(q)}{S_C(z_\ell)}=\mu(q)
@@ -663,9 +665,32 @@ For the actual preparation draw $\ell$ once from $p$, then draw $q$ from $\Pi(q,
 
 ## From instruction epochs to ordinary time {#ou-factor-half-suspension}
 
-The probabilities above describe observations at instruction boundaries. In ordinary time a longer current edge is more likely to be seen. Every legal half step has $0<\tau\le\log2$, so the mean duration $m_\ell$ conditional on $\ell$ is finite and positive. The classwise degree formula and inverse-address pairing give reversibility of every conditional law, with detailed balance preserved under class mixtures. Together with [two-sided nonexplosion](#ou-factor-half-words) these are the hypotheses of the [marked raw-clock suspension](appendix-a-arc-body-transport.md#ou-body-raw-clock-marked-suspension).
+At instruction boundaries we count each chosen edge once. In a continuous record of the current source, an edge lasting twice as long occupies twice as much time. Can we correlate the state with the zero so as to offset this bias exactly?
 
-Let $\mathcal Q_\ell$ be the conditional two-sided stationary chain law with addresses and let $\tau_0$ denote the current duration. Bias the entire chain by $\tau_0/m_\ell$, then choose age $v$ uniformly on the current edge. The resulting measure is
+**The height law under one global raw clock.** On the signed rational unit sphere $Q$, take any [full persistent zero law](#ou-factor-half-product) $p$. The center may be any real number and the width any positive number. We also allow the prescribed mixtures of laws normalized separately at each center. Fix any gain $0<\kappa<\infty$ and one common pointwise finite, strictly positive Borel overlap weight $w$. Keep all 64 ordered half-step addresses with their multiplicities and sample from the [half-step kernel](#ou-factor-half-degree) $K_{z_\ell}$ with $z_\ell=\kappa|\gamma_\ell|$. Write $\mathcal A(q)$ for the addresses satisfying $0<s_a(q)<1$. Only these have a duration $\tau(q,a)=-\log s_a(q)$.
+
+Let $\Pi(q,\ell)\ge0$ be any stationary joint law at instruction epochs with marginals $\mu,p$. Read the source $q$ throughout $0\le v<\tau(q,a)$ and switch to the next source at the right endpoint. After a single global duration bias of the epoch law, **the source marginal necessarily differs from $\mu$**. Hence the two marginals cannot both survive. We allow the coefficients $a_{\ell C}$ of [all class mixtures](#ou-factor-half-margins) to depend on the mark, including zero coefficients and zero cells of the joint law. The observation uses no interpolation along the spherical arc and adds no waiting time.
+
+### Two ways to normalize
+
+First construct the suspension for any stationary epoch law with mark marginal $p$. Given $q,\ell$, the kernel gives a mean duration $t_\ell(q)$. Averaging over sources at a given mark gives $m_\ell$. Averaging over marks gives the global mean $T$, a scalar distinct from the scaling array $T_{s\ell}$.
+
+$$
+\begin{aligned}
+t_\ell(q)&=\sum_{a\in\mathcal A(q)}K_{z_\ell}(q,a)\tau(q,a),\\
+m_\ell&=\frac{1}{p_\ell}\sum_q\Pi(q,\ell)t_\ell(q),\\
+T&=\sum_\ell p_\ell m_\ell\\
+ &=\sum_{q,\ell}\Pi(q,\ell)t_\ell(q).
+\end{aligned}
+$$
+
+Every legal edge has $0<\tau\le\log2$, with $\tau=\log2$ exactly at $s=1/2$. The guard excludes fixed slots at $s=1$. Thus all three means lie in $(0,\log2]$. Nonnegativity permits rearrangement by Tonelli without any moment assumption on zero heights. Equality $T=\log2$ would require overlap $1/2$ almost surely. With source law $\mu$, the state $1$ has positive mass and its legal addresses of overlaps $5/6,2/3$ have positive probability at every mark. Hence $T<\log2$ in this case.
+
+Let $\mathcal Q$ be the law of the two-sided stationary chain with addresses and $\mathcal Q_\ell$ its conditional law given $\ell$. On any finite interval of instructions, start at the left end with $\Pi$ and multiply the successive address probabilities, updating by $q\mapsto M_a q$ and retaining the mark. Summing out the last step uses row normalization and summing out the first uses stationarity. The finite laws are therefore consistent. The coordinate spaces are countable, so the Kolmogorov extension theorem gives the two-sided law. The finite laws are independent of the starting index, giving invariance under the epoch shift. Persistence and $p_\ell>0$ give the same invariance for each conditional law.
+
+The classwise degree formula and inverse-address pairing give reversibility of every conditional law, with detailed balance preserved under class mixtures. Together with [two-sided nonexplosion](#ou-factor-half-words) these are the hypotheses of the [marked raw-clock suspension](appendix-a-arc-body-transport.md#ou-body-raw-clock-marked-suspension).
+
+Write $\tau_0$ for the current duration. Given $\ell$, bias the entire chain by $\tau_0/m_\ell$, then choose age $v$ uniformly on the current edge. The uniform density $1/\tau_0$ cancels the factor $\tau_0$ in the bias, giving the measure
 
 $$
 \begin{aligned}
@@ -674,7 +699,156 @@ $$
 \end{aligned}
 $$
 
-Translation in the interior preserves the age measure. At the roof, outgoing mass cancels incoming mass on the next edge by shift invariance of the chain law. This gives ordinary-time stationarity. Normalizing separately per occurrence before mixing with $p_\ell$ retains the original mark law. A single global duration bias gives mark masses $p_\ell m_\ell/\sum_j p_jm_j$ instead, preserving $p$ exactly when the means agree on its support. No intensity moment is needed. An epoch preparation alone does not specify an ordinary-time slice.
+Normalizing separately at each occurrence and then mixing with $p_\ell$ preserves $p$, since each conditional measure integrates to one. Mixing the epoch laws first, biasing by $\tau_0/T$ and choosing a uniform age gives the global suspension
+
+$$
+\mathcal Q(d\omega)\,\frac{dv}{T},
+\qquad 0\le v<\tau_0(\omega).
+$$
+
+Both preparations are stationary in ordinary time. Let $\sigma$ shift to the next edge. Define the boundary times for all integer $n$ by $S_0=0$ and $S_{n+1}-S_n=\tau_0\circ\sigma^n$. Two-sided nonexplosion makes the intervals $[S_n,S_{n+1})$ a partition of the real line. For a time shift $h$, split the integral of any nonnegative measurable observable according to which interval contains $v+h$. In term $n$ change variables to
+
+$$
+\begin{aligned}
+\omega'&=\sigma^n\omega,\\
+v'&=v+h-S_n(\omega).
+\end{aligned}
+$$
+
+The chain law is shift invariant, and translation preserves Lebesgue measure in age on each path. The new age lies in $[0,\tau_0(\omega'))$. Adding the successive durations gives $S_j(\omega')=S_{j+n}(\omega)-S_n(\omega)$, so the old age restriction becomes
+
+$$
+v'-h\in[S_{-n}(\omega'),S_{1-n}(\omega')).
+$$
+
+Summing over $n$ by Tonelli counts each $v'-h$ exactly once, even at a boundary. This recovers the original integral for the global suspension. The argument also applies with $\mathcal Q_\ell,m_\ell$ before mixing. It needs no intensity moment and makes no assertion of spatial time reversibility for the observation that holds the source fixed.
+
+### The two marginals of the global suspension
+
+Now take any $\Pi$ with epoch marginals $\mu,p$. In the global suspension integrate over age on each legal edge and then sum over addresses. The joint probability of reading source $q$ and mark $\ell$ is
+
+$$
+\begin{aligned}
+\rho(q,\ell)
+ &=\frac{\Pi(q,\ell)}{T}
+   \sum_{a\in\mathcal A(q)}K_{z_\ell}(q,a)\int_0^{\tau(q,a)}dv\\
+ &=\frac{\Pi(q,\ell)t_\ell(q)}{T}.
+\end{aligned}
+$$
+
+Let $d(q)$ be the mean duration conditional on source $q$ at an instruction epoch. Taking row and column sums gives
+
+$$
+\begin{aligned}
+d(q)&=\frac{1}{\mu(q)}\sum_\ell\Pi(q,\ell)t_\ell(q),\\
+\sum_\ell\rho(q,\ell)&=\mu(q)\frac{d(q)}{T},\\
+\sum_q\rho(q,\ell)&=p_\ell\frac{m_\ell}{T}.
+\end{aligned}
+$$
+
+Since $\mu(q)$ and $p_\ell$ are positive at every index, the source law survives exactly when $d(q)=T$ for every $q$. The mark law survives exactly when $m_\ell=T$ for every $\ell$. As $T=\sum_j p_jm_j$, the latter says that the mark means agree on the support. Zero cells remain zero under the bias. We never divide by $\Pi(q,\ell)$ or require $\rho=\Pi$.
+
+### Why the global clock must change the height law {#ou-factor-half-global-clock}
+
+Consider just the first condition. Sum the epoch probabilities at source $q$ and address $a$ over the marks to obtain the edge flow
+
+$$
+\Phi(q,a)=\sum_\ell\Pi(q,\ell)K_{z_\ell}(q,a).
+$$
+
+Row normalization gives the outgoing mass and stationarity gives the incoming mass. All terms are nonnegative, so summing over marks by Tonelli gives
+
+$$
+\begin{aligned}
+\sum_a\Phi(q,a)&=\mu(q),\\
+\sum_{q,a:\,M_aq=r}\Phi(q,a)
+ &=\sum_\ell\Pi(r,\ell)=\mu(r).
+\end{aligned}
+$$
+
+Each edge therefore carries at most the total mass entering its destination. Even when several addresses lead to the same point, each contributes its own summand. Thus
+
+$$
+\begin{aligned}
+\Phi(q,a)&\le\mu(M_aq),\\
+d(q)&=\sum_{a\in\mathcal A(q)}\frac{\Phi(q,a)}{\mu(q)}\tau(q,a).
+\end{aligned}
+$$
+
+Neither formula requires the sequence of sources to remain Markov after we hide the mark.
+
+**How much probability can the shorter instructions carry at $1$?** With $k$ mismatches between the two sign triples, $s_a(1)=1-k/6$ and there are $8\binom{3}{k}$ addresses. Excluding the eight fixed slots leaves $24,24,8$ slots at overlaps $5/6,2/3,1/2$ respectively. The last group takes the full $\log2$.
+
+In the first two groups the real part of the destination $r=M_a1$ is the overlap itself, with reduced denominator divisible by three. As in the [height calculation](#ou-factor-half-height), the matrices of $G$ and their inverses have dyadic entries. If any point in $Gr$ had denominator prime to three, applying the inverse would give such a denominator at $r$. Thus $h(Gr)\ge3$, whereas $h(G1)=1$. The per-point height law gives, for each address in the first two groups,
+
+$$
+\frac{\Phi(1,a)}{\mu(1)}
+\le\frac{\mu(r)}{\mu(1)}
+\le 3^{-6}=\frac1{729}.
+$$
+
+An instruction falls short of $\log2$ by $\log(2s)$, which vanishes at $s=1/2$. Even allowing every address in the first two groups its full upper bound on flow, the mean shortfall satisfies
+
+$$
+\begin{aligned}
+\log2-d(1)
+ &\le\frac{24}{729}\left(\log\frac53+\log\frac43\right)\\
+ &<\frac8{243}<\frac1{28}<\log\frac{28}{27}.
+\end{aligned}
+$$
+
+For $x>0$, integrating $1/(1+t)$ on $[0,x]$ gives $x/(1+x)<\log(1+x)<x$. Use the upper bound at $2/3,1/3$ and the lower bound at $1/27$, with $8\cdot28=224<243$ for the middle comparison. Hence $d(1)>\log2-\log(28/27)=\log(27/14)$.
+
+**How long can an instruction last one step away?** Take $(\alpha,\beta)=(+++,--+)$. Direct multiplication gives
+
+$$
+q_* = M_a1=\frac{8+4i+8j}{12}=\frac{2+i+2j}{3}.
+$$
+
+This is a unit quaternion and the overlap is $2/3$, so the step is legal. Now consider all addresses afresh at $q_*$. Put $P=2+i+2j$, so $N(P)=9$. Writing $P=2+u$, quaternion multiplication and the [overlap formula](#ou-factor-half-height) give
+
+$$
+\begin{aligned}
+g=P\beta\bar P
+ &=(4-|u|^2)\beta+2(u\cdot\beta)u+4u\times\beta\\
+ &=\begin{pmatrix}
+ 1&4&8\\
+ 4&7&-4\\
+ -8&4&-1
+ \end{pmatrix}\beta,\\
+s_a(q_*)&=\frac{81+\alpha\cdot g}{108}.
+\end{aligned}
+$$
+
+Negating the right triple negates $g$, so it suffices to calculate the four cases with positive first sign.
+
+| $\beta$ | $g$ | $\|g\|_1$ |
+| --- | --- | --- |
+| $+++$ | $(13,7,-5)$ | $25$ |
+| $++-$ | $(-3,15,-3)$ | $21$ |
+| $+-+$ | $(5,-7,-13)$ | $25$ |
+| $+--$ | $(-11,1,-11)$ | $23$ |
+
+For each $\beta$, the eight choices of $\alpha$ attain the extreme dot products $-\|g\|_1$ and $\|g\|_1$ by opposing or matching each sign. The overlaps at all 64 addresses therefore satisfy
+
+$$
+\frac{14}{27}=\frac{81-25}{108}
+\le s_a(q_*)\le\frac{81+25}{108}=\frac{53}{54}.
+$$
+
+Both endpoints occur and every slot is legal. The longest duration is $\log(27/14)$, giving
+
+$$
+d(q_*)\le\log(27/14)<d(1).
+$$
+
+Equality on the left would require all flow from $q_*$ to use the smallest overlap. Since $\mu(q_*)>0$, at least one mark has positive joint mass there. It gives positive probability to every legal address, including those with larger overlap, so the left inequality is also strict here.
+
+Both points have positive mass and even belong to the same communicating class. Their mean durations cannot both equal $T$. The comparison leaves open whether the global clock can preserve the mark marginal alone.
+
+The weak inequality on the left already suffices. Thus the conclusion holds for any nonnegative flow on these legal addressed edges whose incoming and outgoing masses both equal $\mu$ pointwise. Multiplying each edge mass by its raw duration and normalizing by the total necessarily changes the source law. This holds even when we recover $\mu$ at epochs at a single fixed finite nonnegative tilt, including zero. The [independent-product obstruction](#ou-factor-half-product) uses a sequence of finite tilts tending to infinity. This comparison needs no such sequence.
+
+### The real-sphere preparation and the scope of the geometric comparison
 
 Separately, on the real sphere take $w=1$. Against Haar probability $m$ the density $D_z/\int D_z\,dm$ is normalizable by $2^{-z}\le D_z\le64$. The [real-sphere change of variables](appendix-a-arc-body-transport.md#ou-body-real-epoch-preparation) pairs each measure-preserving address with its inverse, giving reversibility. By transitivity and infinitude of the sphere every Haar singleton is null, so this preparation gives $Q$ zero mass. The [fixed raw-clock increment restriction](appendix-a-arc-body-transport.md#ou-body-fixed-raw-clock-path-boundary) and the [varying 70-address limits](appendix-a-arc-body-transport.md#ou-body-retained-native-raw-limit) each concern their own alphabet. The latter retain the native gates and add shrinking one-sided rotors with specified real preparations and gains. They give no preservation result for the rational process here.
 

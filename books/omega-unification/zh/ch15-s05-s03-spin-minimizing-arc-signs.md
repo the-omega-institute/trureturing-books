@@ -240,7 +240,13 @@ $$
 
 固定分量使弧偏离大圆，重叠相乘又使较长的折线耗时更短。[三种中点的比较](appendix-a-native-factor-halving.md#ou-factor-half-midpoints)解释这两个不同的状态何时会在弧体上读作同一个尖端。[有理边界与时钟](appendix-a-native-factor-halving.md#ou-factor-half-clock)还说明 $2/3\le x\le1$ 时两个半步仍合法，原门已禁用。
 
-指定重复同一门址与独立抽两次不同。后者第二步可能抽到逆门址而返回。半步门把有理单位球上的有限轨道扩成稠密的可数无穷类。[总度判据](appendix-a-native-factor-halving.md#ou-factor-half-degree)排除了常权平稳概率，[分母构造](appendix-a-native-factor-halving.md#ou-factor-half-height)却能在一个指定倾斜量上恢复原逐点高度律。若完整零点标记只抽一次，增益固定为正且各标记共用一个权，[独立乘积不可能平稳](appendix-a-native-factor-halving.md#ou-factor-half-product)，但[相关准备能保住两个边缘](appendix-a-native-factor-halving.md#ou-factor-half-margins)。这些是指令历元结论，[普通时间](appendix-a-native-factor-halving.md#ou-factor-half-suspension)还须按边时长取样。
+若在每一步用独立随机数按当前状态抽取门址，第二步就可能抽到逆门址而返回。此时半步门把有符号有理单位球上的有限轨道扩成稠密的可数无穷类。[总度判据](appendix-a-native-factor-halving.md#ou-factor-half-degree)排除了常权平稳概率，[分母构造](appendix-a-native-factor-halving.md#ou-factor-half-height)却能在一个指定倾斜量上恢复原逐点高度律 $\mu$。
+
+**按指令次数看，和按用时看，能保住同一份高度律吗？** 从完整零点律 $p$ 只抽一次带符号、计重数的标记，固定有限正增益，各标记共用一个重叠权。在指令历元，[独立乘积不可能平稳](appendix-a-native-factor-halving.md#ou-factor-half-product)，但对每种允许的零点准备和增益，都可以选权，使[相关准备保住两个边缘](appendix-a-native-factor-halving.md#ou-factor-half-margins) $\mu,p$。
+
+在[普通时间](appendix-a-native-factor-halving.md#ou-factor-half-suspension)，每条合法半步边在 $[0,-\log s)$ 内一直显示起点 $q$。任取允许的权和历元边缘为 $\mu,p$ 的平稳联合律，把所有路径按时长一起归一化，起点边缘就必然改变。因为每个起点的质量都要乘上从该点出发的平均用时 $d(q)$，再除以同一个全局平均用时，保住 $\mu$ 就要求各点的 $d(q)$ 相同。
+
+从 $1$ 出发，用时较短的指令都通向高度至少为三的点。平稳时，每个这样的终点能接收的概率至多是 $\mu(1)$ 的 $1/729$，所以平均用时接近 $\log2$。走一步到 $q_*=(2+i+2j)/3$，最长用时却只有 $\log(27/14)$。[逐门址计算](appendix-a-native-factor-halving.md#ou-factor-half-global-clock)给出 $d(q_*)\le\log(27/14)<d(1)$。仅起点这一项就排除了两个边缘同时保持。
 
 回到探针标定，三维情形还有一个直接的 Hopf 读数。
 
