@@ -107,6 +107,31 @@ $$
 
 :::
 
+对非零的实平移 $a$，令 $b=|a|$。在循环迹积分中，每条边把两个相邻的输出坐标与同一个输入坐标配对。由 $a-i(u+v)=-i(u+v+ia)$，每条边的两个因子中的常数相位相消。沿边相加得到循环乘积的一支实值相位 $-\operatorname{sgn}(a)\Theta$，其中 $\Theta$ 如下定义。单条边的相位差的绝对值会随输入远离截点而减小。沿整个循环相加后，上升边与下降边的数量决定了可达到的相位范围。
+
+::: {.lemma #lem-ou-cauchy-tail-cycle-phase-range lean="D5/S3/Analytic/Fourier/CauchyCornerTailPhase.cauchy_corner_tail_phase_range" title="半线 Cauchy 尾的精确循环相位范围"}
+
+设 $m,N,b>0$，且 $k\ge2$ 为整数。对 $1\le i\le k$，取 $0<u_i<m$ 和 $v_i>N$，并令 $u_{k+1}=u_1$。记
+$$
+\Theta(u,v)=\sum_{i=1}^k\left[
+\arctan\frac{b}{u_i+v_i}-\arctan\frac{b}{u_{i+1}+v_i}
+\right],
+\qquad
+q=\left\lfloor\frac{k}{2}\right\rfloor,\qquad
+R=\arctan\frac{b}{N}-\arctan\frac{b}{N+m}.
+$$
+当这些坐标在上述开区间中变化时，$\Theta$ 的值域恰为 $(-qR,qR)$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-cycle-phase-range}
+
+先把每条边的输入设为 $N$。此时相位差沿循环相消，正项与负项的绝对值总和相等。每条边的参考相位差的绝对值至多为 $R$。正负两类中较少的一类至多有 $q$ 条边。换回实际输入 $v_i>N$ 后，非零的边相位差保留符号，绝对值严格缩小。因此相位和位于开区间内。
+
+让输出在两个靠近 $0$ 和 $m$ 的水平之间交替，将 $q$ 条不跨循环末端的上升边赋予接近 $N$ 的输入，其余边赋予趋于无穷的输入。这样便逼近 $qR$，交换两组输入可逼近 $-qR$。奇数阶多出一条两端输出坐标相等的边。对开区间内任给的相位，取两个足够接近端点的内部配置，使它们的相位分居目标值两侧。逐坐标线性插值后，介值定理给出所求相位。完整证明由 Lean 内核检查。
+
+:::
+
 尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
 
 $$

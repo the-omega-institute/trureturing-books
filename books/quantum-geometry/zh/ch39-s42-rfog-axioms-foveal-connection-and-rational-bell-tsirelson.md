@@ -289,7 +289,7 @@ $$
 
 2. **第二层——外部经典文献与有限精确算术边界（`文献结果` + `手工推导` / `NUM`）**：循环域乘法上边缘希尔伯特定理 90 源出 D. Hilbert（*Jahresber. Deutsch. Math.-Verein.* **4**, 175–546, 1897, Satz 90）；旋量与扭量几何及非共线洛伦兹助推自旋进动见 É. Cartan（1913）、P. A. M. Dirac（1928）、R. Penrose（1967）、L. H. Thomas（*Nature* **117**, 514, 1926）与 E. P. Wigner（*Ann. of Math.* **40**, 149–204, 1939）；局域隐变量不等式、量子齐雷尔松界与对合算符平方代数见 J. S. Bell（*Physics* **1**, 195–200, 1964）、J. F. Clauser, M. A. Horne, A. Shimony & R. A. Holt（*Phys. Rev. Lett.* **23**, 880–884, 1969）、B. S. Cirel'son［Tsirelson］（*Lett. Math. Phys.* **4**, 93–100, 1980）与 L. J. Landau（*Phys. Lett. A* **120**, 54–56, 1987），二进制浮点与锥形精度替代格式见 `IEEE Std 754` 及 J. L. Gustafson & I. T. Yonemoto（2017），以上归入 **`文献结果`**；而四元数希尔伯特 90 折叠度规闭式、倒数反演等距、中央凹共轭联络、单胞 $\mathbb{Q}^8$ 上勾股 CHSH 迹公式与 [@ex-ch39-rfog-foveal-transport-and-pell-chsh-audit] 全部有理账本属 **`手工推导` / `NUM`**；
 
-3. **第三层——模型及其观测方案（`MODEL`）**：`RFOG` 的动力学模型（[@def-ch39-rfog-five-axiom-and-foveal-spinor-model]）和 `Octarcon-64` 工程范式属于这一层。上表给出三项观测方案，本节目前没有无拟合、可用来区分模型与标准理论的定量预测。CHSH 项已能从给定的 $C$ 计算，回声和低多极矩项还需要上表所列的动力学及观测输入。
+3. **第三层——模型及其观测方案（`MODEL`）**：`RFOG` 的动力学模型（[@def-ch39-rfog-five-axiom-and-foveal-spinor-model]）和 `Octarcon-64` 工程范式属于这一层。上表给出三项观测方案，本节目前没有无拟合、可用来区分模型与标准理论的定量预测。有限门数和细分层数目前还缺一条到可实现测角的选择规则。保持原测角公式与纯贝尔种子，分别给定 $C=13$ 与 $C=29$，由 [@thm-ch39-rational-chsh-cutoff] 得平方读数上限 $196/25$ 与 $6724/841$，距 $8$ 分别为 $4/25$ 与 $4/841$。能独立确定实验中允许的测角，才能把其中一个数用作物理检验。回声和低多极矩还需要上表所列的动力学及观测输入。
 
 4. **第四层——四大红色未闭合开放问题（`OPEN`）**：
    - 不预设单胞内部三刀张量积分解、直接从类空分离多枚原胞比较动力学涌现非定域贝尔违背（承接[§30.12.4](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-4)）；
