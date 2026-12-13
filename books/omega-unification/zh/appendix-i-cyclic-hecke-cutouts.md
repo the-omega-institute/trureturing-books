@@ -126,6 +126,62 @@ $$
 
 当 $k=\mathbb Q$ 时，[经典 RH 的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供基域条件；剩余输入是次数十五数域 $F$ 上这个二次 Hecke 函数的零点位置。$F/\mathbb Q$ 非正规，正规闭包为 $M$，所以 $E/F$ 循环并不把 $H$ 变成有理数域上的 Dirichlet 函数。该归约只把检测对象缩到一个函数，未证明它的 GRH。一般基域的 $\zeta_k$ 条件仍须另给；此论证也不证明 Artin 全纯性、零点单重性或独立完整的人类可读 RH 证明。
 
+## 二次检测函数的分歧代价 {#sec-ou-appb-a5-ramification}
+
+用五次子域的判别式，可以定量限制上述十五次域上的二次 Hecke 输入，而不假设其零点位置。继续使用该二次构造，令 $E_5=M^{A_4}$、$F_{20}=M^{C_3}$，并以 $D_X$ 表示数域 $X$ 的正绝对判别式。以下为手工推导（`ARGUED`）；所用导子与判别式公式见 [J.-P. Serre（1979），Local Fields，VI §§2–3](https://doi.org/10.1007/978-1-4757-5673-9)。有限算术导子 $q_H=D_FN_{F/\mathbb Q}\mathfrak f_F(\psi)$ 包含 Hecke 基域的判别式；结论是
+
+$$
+\begin{aligned}
+q_H&=\frac{D_E}{D_F}=\frac{D_{F_{20}}}{D_{E_5}},\\
+D_{E_5}^3&\le q_H\le\frac{D_{E_5}^5}{D_k^{10}},\\
+D_{E_5}^4&\le D_{F_{20}}\le\frac{D_{E_5}^6}{D_k^{10}}.
+\end{aligned}
+$$
+
+这里 $E/F$ 仍是前述相对次数为二的扩张，$[E:k]=30$、$[F:k]=15$。为证明这些界，令 $\pi=\operatorname{Ind}_{A_4}^{A_5}1$ 为五点置换表示，$\eta=\operatorname{Ind}_V^{A_5}\psi$ 为二次检测表示。两者的角色值为
+
+| 元素阶 | $1$ | $2$ | $3$ | $5$ |
+| --- | ---: | ---: | ---: | ---: |
+| $\pi$ | 5 | 1 | 2 | 0 |
+| $\eta$ | 15 | -1 | 0 | 0 |
+
+两个五循环共轭类给出相同的列。$\pi$ 的值直接数不动点；对 $B=\ker\psi$，由 $\operatorname{Ind}_B1=\operatorname{Ind}_V1+\eta$，把三十点和十五点陪集置换角色相减即得 $\eta$ 一行，其两行分别为 $(30,2,0,0)$ 与 $(15,3,0,0)$。
+
+对任意子群 $J\le A_5$，令 $n_j(J)$ 数其中阶为 $j$ 的元素，$a_J=15-\dim\eta^J$、$b_J=5-\dim\pi^J$。角色平均给出精确恒等式
+
+$$
+a_J-3b_J=\frac{4n_2(J)+6n_3(J)}{|J|},\qquad
+5b_J-a_J=\frac{4n_2(J)+10n_5(J)}{|J|}.
+$$
+
+两式右端非负。第一式为零当且仅当 $J=1$ 或 $J\simeq C_5$；第二式为零当且仅当 $J=1$ 或 $J\simeq C_3$：排除其他元素阶后，Cauchy 定理和 $|J|\mid60$ 即得此分类。
+
+在 $k$ 的有限分歧素点 $v$，取 $M$ 的一个完备化中的实际下编号分歧群 $G_i$，其中 $G_0$ 为惯性群。表示 $W$ 的导子指数为
+
+$$
+a_v(W)=\sum_{i\ge0}\frac{|G_i|}{|G_0|}\operatorname{codim}W^{G_i}.
+$$
+
+只有有限多个项非零。对每个 $G_i$ 使用上述两式，按这个正权重求和，便得 $3a_v(\pi)\le a_v(\eta)\le5a_v(\pi)$。这保留了所有高阶分歧群，因而也适用于野分歧。未分歧素点的两个导子指数均为零。由 $i=0$ 项权重为一以及 $G_i\le G_0$，下界取等当且仅当惯性为 $C_5$，上界取等当且仅当惯性为 $C_3$，不受分歧深度影响。
+
+导子—判别式公式把 $\mathfrak f_k(\pi)$ 识别为相对判别式理想 $\mathfrak d_{E_5/k}$；逐素点指数界遂给出更强的整理想整除关系
+
+$$
+\mathfrak d_{E_5/k}^{\,3}\mid\mathfrak f_k(\eta)
+\mid\mathfrak d_{E_5/k}^{\,5}.
+$$
+
+置换表示分解 $\operatorname{Ind}_{C_3}1=\eta+\pi$ 与 $\operatorname{Ind}_B1=\eta+\operatorname{Ind}_V1$ 可由角色表核对。对其应用同一导子公式与可加性，再由 $D_X=D_k^{[X:k]}N_{k/\mathbb Q}\mathfrak d_{X/k}$，得到
+
+$$
+q_H=D_k^{15}N_{k/\mathbb Q}\mathfrak f_k(\eta),\qquad
+D_{E_5}=D_k^5N_{k/\mathbb Q}\mathfrak d_{E_5/k}.
+$$
+
+等式 $q_H=D_E/D_F$ 也可直接由二次扩张的导子—判别式公式得到。两个整理想商的范数分别为 $q_H/D_{E_5}^3$ 与 $D_{E_5}^5/(D_k^{10}q_H)$，都是正整数。因此不仅有上述不等式，还有 $D_{E_5}^3\mid q_H$ 与 $D_k^{10}q_H\mid D_{E_5}^5$。全局下界取等，当且仅当每个有限分歧素点的惯性均为 $C_5$；上界取等，当且仅当均为 $C_3$。有限处全不分歧时，两条件均真且两端相同。
+
+常数 $3$ 与 $5$ 在局部意义下最优：驯惯性 $C_5$ 的 $(a_v(\eta),a_v(\pi))=(12,4)$，驯惯性 $C_3$ 的该对为 $(10,2)$。例如 $\mathbb Q_{11}(\sqrt[5]{11})/\mathbb Q_{11}$ 与 $\mathbb Q_7(\sqrt[3]{7})/\mathbb Q_7$ 就是这样的循环驯扩张；Hensel 提升给出所需单位根，Eisenstein 判别给出次数。此处未断言存在同时实现全局端点的 $A_5$ 数域。这些仅是独立于 GRH 的导子与判别式比较，不给出运行时间、Artin 全纯性或任何新零点定理。
+
 ## 十二次中间域上的两个五阶 Hecke 输入 {#sec-ou-appb-a5-quintic-cutout}
 
 循环切出也可以位于非可解扩张内部。[次数二十的 A5 比较](appendix-i-a5-positive-factors.md)以一个子域 ζ 为输入；改取五阶子群，可把中间域的相对次数降到十二，但须控制两个 Hecke 函数。以下仍为使用上述经典诱导与全纯性的手工推导（`ARGUED`），不是新的 GRH 证明。
