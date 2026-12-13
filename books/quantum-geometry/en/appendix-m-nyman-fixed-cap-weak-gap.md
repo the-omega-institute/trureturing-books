@@ -322,4 +322,19 @@ $$
 Each pure gap Hessian is nonnegative. At low total excess, the anchor bound controls the mean component and the nonnegative gap contribution. The regularized estimate then bounds the coefficient multiplying the directional loss, which uses at most half the anchor penalty. For the upper bound, the scalar optimizer is uniformly bounded, so the proposed trial stays near the reference depths for either sign of the cap offset. Its radial and inverse-cube terms scale exactly. The full proof is checked by the Lean kernel.
 :::
 
-The feasible upper trial bounds the actual infimum from above. A matching uniform lower estimate needs to bring near-minimizing samples into the local window and control their depth deficit in the relative error.
+## A Uniform Error Bound for the Hessian Infimum
+
+The centered profile controls the curvature across the threshold. At finite scale, a bound on the local Hessian becomes a bound on the whole feasible set once low-excess samples are shown to lie in the range of the local estimate.
+
+::: {.theorem #thm-app-m-nyman-finite-scale-infimum title="Uniform relative error for the weak-gap Hessian infimum" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapInfimum.finite_scale_weak_gap_infimum"}
+Let $\rho$ be the real root of the anchor cubic. For $0<c<1$, $t>0$, and $s\in[0,1]$, write $Q(c,t,s)$ for the infimum of the normalized Hessian with weights $(1,t^5s,t^5(1-s))$ over $0<u<v\le1$ and Euclidean unit directions. Set $z=\min(1,\rho/c)$ and $W=(1-\rho/c)/t$. Let $P(W)$ be the minimum of the centered scalar profile from [@thm-app-m-nyman-optimal-profile-half-gap], with the threshold coefficients $A$, $b$, and $D$. There exist $C\ge0$ and $\eta>0$ such that, whenever $|c-\rho|+t<\eta$, one has $P(W)>0$ and
+$$
+\left|\frac{Q(c,t,s)-f_c(z)}{t^2P(W)}-1\right|\le C(|c-\rho|+t).
+$$
+:::
+
+::: proof
+A fixed scalar trial bounds $t^2P(W)$ by a constant times $(|c-\rho|+t)^2$. Below that energy, nonnegativity of the weighted gap contribution brings the anchor excess into the local estimate. The estimate bounds the squared half-gap and the squared displacement of the mean from $z$, so the lower-depth deficit is at most a constant times $|c-\rho|+t$. The radial term for any feasible mean dominates the scalar radial term at the same half-gap. Taking the infimum yields the lower comparison. The feasible optimal-profile trial supplies the upper comparison. The full proof is checked by the Lean kernel.
+:::
+
+The estimate allows every real offset $W$ and both pure weight splits. It controls the infimum value. Quantitative bounds on the location of near-minimizing samples require an estimate of how excess energy controls distance to the optimal half-gap and feasible mean.

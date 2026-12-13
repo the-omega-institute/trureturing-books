@@ -81,7 +81,7 @@ $$
 
 **在预定深度读出射线极小值（手工推导）。** 沿同一方向细分到第 $t$ 帧，若只保存算术地址 $q_t$ 除以 $L_z=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)$ 的余数，便可恢复 $g=\gcd(q_t,L_z)$。写 $C=e^\gamma$，$D(n)=\sigma(n)/n$，$\operatorname{odd}(g)$ 表示 $g$ 的最大奇因子。用 $C\ln(t\ln64)-2D(\operatorname{odd}(g))$ 估计全部合法补零端点的最小 Robin 余量 $m_t$。这个估计从端点的约数和出发。补 $k=\lceil2\log_{64}(t+1)\rceil$ 个零门时，约数比已接近奇部的饱和值，而参考项只增加 $O(\ln(t+2)/t)$。[射线极小值与奇部读数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413042859)
 
-同一方向上的三个余量差是否独立？固定一个 Bloch 输入，在正八分球测一次方向，沿它细分。在深度 $t$ 记 $X_i(t)=C\ln(t\ln64)-m(q_i(t))$，其中 $i$ 是初始标号。将 $3$ 到 $T$ 的各个深度等权计入。对几乎每条实测方向，当 $T\to\infty$，三元组的经验分布弱收敛，同时每个非负整数阶混合矩的深度平均收敛到相应的极限矩。给定任意正概率的有限蓝图前缀也成立。极限中三项两两独立，均值各为 $\pi^2/4$。沿同一条记录，三项乘积的均值除以三个均值之积，趋于 $177632/177147$，约高出 $0.274\%$。差别来自模 $9$ 的 $81$ 个等可能状态。任给两项余数，第三项由 $q_0+4q_1+7q_2\equiv3\pmod9$ 唯一确定。即使每项读数的绝对误差达 $2^{-7}$，仍有一个取值在 $[0,1]$ 的统计量，在共同方向与三个独立边缘的取样下，其均值相差超过 $0.03579$。[极限分布与三阶矩](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427321953) · [逐方向强律的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427517453) · [误差界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427372559)
+同一方向上的三个余量差是否独立？固定一个 Bloch 输入，在正八分球测一次方向，沿它细分。在深度 $t$ 记 $X_i(t)=C\ln(t\ln64)-m(q_i(t))$，其中 $i$ 是初始标号。将 $3$ 到 $T$ 的各个深度等权计入。对几乎每条实测方向，当 $T\to\infty$，三元组的经验分布弱收敛，同时每个非负整数阶混合矩的深度平均收敛到相应的极限矩。给定任意正概率的有限蓝图前缀也成立。极限中三项两两独立，均值各为 $\pi^2/4$。沿同一条记录，三项乘积的均值除以三个均值之积，趋于 $177632/177147$，约高出 $0.274\%$。差别来自模 $9$ 的 $81$ 个等可能状态。任给两项余数，第三项由 $q_0+4q_1+7q_2\equiv3\pmod9$ 唯一确定。即使每项读数的绝对误差达 $2^{-7}$，仍有一个取值在 $[0,1]$ 的统计量，在共同方向与三个独立边缘的取样下，其均值相差超过 $0.03579$。[极限分布与三阶矩](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-joint-residue-readout) · [逐方向强律的推导](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-joint-odd-part-moments) · [有误差读数的界](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-joint-residue-readout)
 
 已经看到原胞的 $d$ 帧后，余下的每条射线至少还有多少正余量？固定实际前缀 $P$ 和一个标号。在总深度 $s$，令 $B_P(s)$ 为全部相容原始地址 $q$ 及其补零端点 $64^kq$（$k\ge0$）上的最小 Robin 余量，令 $B_s$ 为整个深度层的最小值。当 $d=o(\sqrt s)$ 时，$0\le B_P(s)-B_s=o(s^{-1/2})$，误差对这些前缀和标号一致。令 $r=s-d-1$，$H$ 为已见前缀的地址。在深度 $r$ 取达到全层最小值的 $64^kb$。把 $b$ 换成不小于 $H64^{s-d}$ 的最小倍数，就落入指定前缀。保留同一个 $k$，约数比只增不减，参考项增加至多 $e^\gamma\ln((s+1)/r)$。
 
@@ -234,11 +234,11 @@ $$
 $$
 \mathcal K=\{x\in[0,1]^3:\max_i x_i\ge1/9\}.
 $$
-也就是说，所有三元组都靠近 $\mathcal K$，其中每一点在每个充分大的深度都能由某个共同延伸逼近。至少一个地址至多含一次因子 $3$，在补零后仍然如此。其约数比中来自 $3$ 的因子至多为 $4/3$，即饱和值 $3/2$ 的 $8/9$，这给出三条射线中最大的最低余量在最坏情形下的极限比例 $1/9$。[三射线的最坏保证](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419084911)
+也就是说，所有三元组都靠近 $\mathcal K$，其中每一点在每个充分大的深度都能由某个共同延伸逼近。至少一个地址至多含一次因子 $3$，在补零后仍然如此。其约数比中来自 $3$ 的因子至多为 $4/3$，即饱和值 $3/2$ 的 $8/9$，这给出三条射线中最大的最低余量在最坏情形下的极限比例 $1/9$。[短奇模控制字与三射线的最坏保证](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-joint-ray-limit)
 
-例如，五帧蓝图 $000\mid002\mid010\mid123\mid200$（每帧三位四进数）给出模 $315$ 的余数 $(63,45,210)$。前两个地址分别缺少 $5$、$7$，第三个地址恰含一次 $3$。在更高层保持这些条件，并用中国剩余定理补足增长阈值以内的其他奇素数幂，再在各标号自己的算术射线上补相同数目的零门，三个归一化最低余量便分别逼近 $1/5,1/7,1/9$。补足指定的缺失因子后应用 Axler 的约数和上界，可对每个补零长度同时给出另一侧估计。改变各标号所缺的有限素数集，乘积 $\prod_{p\in F}(1-1/p)$（$p\ge5$）能逼近 $[0,1]$ 中的任意数，从而得到整个区域。区域内每一点到 $(1,1,1)$ 的线段都在其中，但 $(1/9,0,0)$ 与 $(0,1/9,0)$ 的中点在区域外，因此它连通且非凸。[有序极限集与整条射线的双侧估计](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7426840405)
+例如，五帧蓝图 $000\mid002\mid010\mid123\mid200$（每帧三位四进数）给出模 $315$ 的余数 $(63,45,210)$。前两个地址分别缺少 $5$、$7$，第三个地址恰含一次 $3$。在更高层保持这些条件，并用中国剩余定理补足增长阈值以内的其他奇素数幂，再在各标号自己的算术射线上补相同数目的零门，三个归一化最低余量便分别逼近 $1/5,1/7,1/9$。补足指定的缺失因子后应用 Axler 的约数和上界，可对每个补零长度同时给出另一侧估计。改变各标号所缺的有限素数集，乘积 $\prod_{p\in F}(1-1/p)$（$p\ge5$）能逼近 $[0,1]$ 中的任意数，从而得到整个区域。区域内每一点到 $(1,1,1)$ 的线段都在其中，但 $(1/9,0,0)$ 与 $(0,1/9,0)$ 的中点在区域外，因此它连通且非凸。[有序极限集与整条射线的双侧估计](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-joint-ray-limit)
 
-在这个比较中，下一帧写什么会改变答案。若三种标号分别获准追加自己的算术零门，单看原始端点时，上述最坏保证的极限系数为 $1/2$；允许一枚零门便已降至 $1/9$。物理实验也可以让三个读者继续观察同一条蓝图，各自在接下来 $K$ 帧内（含当前帧）挑选最低余量，然后比较三者中最大的值。对所有这样的共同记录取最小值，在相同标尺下，$K=0,1,2$ 的极限依次为 $1/2,1/4,1/256$。例如，第二个后续门可以让另一个标号的地址接上零，从而在同一记录的不同时刻实现不同标号所需的二进赋值。[有限算术补零与共同观测](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419285373) · [任意固定窗长的公式及其证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419320616)
+在这个比较中，下一帧写什么会改变答案。若三种标号分别获准追加自己的算术零门，单看原始端点时，上述最坏保证的极限系数为 $1/2$；允许一枚零门便已降至 $1/9$。物理实验也可以让三个读者继续观察同一条蓝图，各自在接下来 $K$ 帧内（含当前帧）挑选最低余量，然后比较三者中最大的值。对所有这样的共同记录取最小值，在相同标尺下，$K=0,1,2$ 的极限依次为 $1/2,1/4,1/256$。例如，第二个后续门可以让另一个标号的地址接上零，从而在同一记录的不同时刻实现不同标号所需的二进赋值。[有限算术补零与共同观测](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-common-window-limits) · [任意固定窗长的公式及其证明](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-common-window-limits)
 
 选择标号可以提前到哪一帧？以四帧窗口为例。先共同观察 $r$ 帧，再选一个初始标号。它须保护窗口内每个已见端点，也须保护余下 $4-r$ 帧的每个合法续写端点。对最坏的已见蓝图，所能保证的最低 Robin 余量除以 $e^\gamma\ln(t\ln64)$（$t$ 为窗口起始深度），在 $t\to\infty$ 时的极限如下。
 
@@ -246,7 +246,7 @@ $$
 |---|---:|---:|---:|---:|---:|
 | 最佳标号的保证系数 | $2^{-24}$ | $2^{-20}$ | $2^{-14}$ | $2^{-13}$ | $2^{-13}$ |
 
-第三帧一到就能给出看完全窗的保证。一般地，对固定窗宽 $K$，记完全观察的系数为 $G(K)$。若 $1\le r<K$、$n=K-r$，则部分观察的系数为 $\min\{G(K),1/(4\cdot64^n)\}$。这是原胞末位给出的限制。若未来端点含至少 $6n+2$ 个因子 $2$，从选标号那一帧起，算术尾必须全零，当时的地址也须被 $4$ 整除。一次四分中至多一个标号读到末位 $0$。因此，若三个标号各自的最低余量端点都含这么多因子 $2$，其中需要未来续写的端点可以在同一条蓝图上实现。[上下界的构造与一般窗宽的最早选定时刻（手工推导）](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7419647204)
+第三帧一到就能给出看完全窗的保证。一般地，对固定窗宽 $K$，记完全观察的系数为 $G(K)$。若 $1\le r<K$、$n=K-r$，则部分观察的系数为 $\min\{G(K),1/(4\cdot64^n)\}$。这是原胞末位给出的限制。若未来端点含至少 $6n+2$ 个因子 $2$，从选标号那一帧起，算术尾必须全零，当时的地址也须被 $4$ 整除。一次四分中至多一个标号读到末位 $0$。因此，若三个标号各自的最低余量端点都含这么多因子 $2$，其中需要未来续写的端点可以在同一条蓝图上实现。[不同预览时刻的上下界](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-partial-window-commitment)
 
 在有限深度也能直接判正。窗口至多七帧，选标号后至多还剩三帧时，记录各标号是否已读到末二十个二进位全零的地址。选择尚未碰到这种地址、且当前末零数加上剩余帧数的六倍仍小于 $20$ 的标号。这样的标号必定存在，它保护的每个 $a>5040$ 都因 $v_2(a)\le19$ 而严格满足 Robin 不等式。这个末位筛的时间界可以手算：一个标号读到二十个末零时，另两个至多有一个末零，至少再过四帧才可能各自命中。三个标号在同一蓝图上先后命中至少要八帧；有一条八帧蓝图恰好实现了三次命中。这三个整数的五进赋值分别为 $0,0,1$，也都能由素数 $5$ 的筛确认余量严格为正。[Hertlein 定理 1、2](https://math.colgate.edu/~integers/s71/s71.pdf#page=2) · [分叉时的选法与八帧地址](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7420061484)
 
@@ -276,7 +276,7 @@ $$
 
 预先给定非减整数窗宽 $1\le w(T)\le T$，观察 $T$ 至 $T+w(T)$ 的所有三元组。对几乎每个根方向，当 $\sum_{T\ge3}w(T)^{-2}$ 收敛时，这些读数与集合 $\{u\in[0,1]^3:\min_i u_i\le8/9\}$ 的 Hausdorff 距离随 $T\to\infty$ 趋零。每个充分晚的窗口都能在给定误差内看到 $(1,1,8/9)$。模九不变量使至少一个地址至多含一个因子 $3$，给出 $8/9$ 的上界。当级数发散时，存在一列窗口，其中三个坐标在整个窗口内同时趋零。在长同角串的入口选定三个余数，可以使三个地址都避开任意预先给定的有限批大于 $3$ 的素数。允许集合包含 $(1,0,0)$，故按最大坐标距离计算的 Hausdorff 距离的上极限恰为 $1$。
 
-取 $w(T)=\lceil T^\beta\rceil$，$0\le\beta\le1$，每个充分晚的窗口能以任意给定精度看到整个集合，当且仅当 $\beta>1/2$。在临界的对数尺度，取 $w(T)=\lceil\sqrt{T\ln T}(\ln\ln T)^a\rceil$（从充分大的 $T$ 开始），相应条件恰为 $a>1/2$。[幂窗证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427144994) · [一般窗宽的级数判据](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427186340) · [三个坐标同时趋零](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7427355680)
+取 $w(T)=\lceil T^\beta\rceil$，$0\le\beta\le1$，每个充分晚的窗口能以任意给定精度看到整个集合，当且仅当 $\beta>1/2$。在临界的对数尺度，取 $w(T)=\lceil\sqrt{T\ln T}(\ln\ln T)^a\rceil$（从充分大的 $T$ 开始），相应条件恰为 $a>1/2$。[滑动窗的极限集](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-sliding-window-cover) · [一般窗宽的级数判据](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-window-series-convergence) · [三个坐标同时趋零](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-window-common-collapse)
 
 蓝图的末门还给出一个无条件的算术筛。若写完这帧的整数 $m=64q+g>5040$ 具有非正 Robin 余量，则末门必须为 $21$，且入门偏移 $c=0$。确实，$g\ne0$ 时 $m$ 中因子 $2$ 的指数至多为 $5$；$g=0$ 而 $c\ne0$ 时，前缀最后一次选择的角是 $1$ 或 $2$，其后只可能选中央 $3$，所以 $q$ 中因子 $2$ 的指数至多为 $1$，$m$ 中至多为 $7$。Hertlein 对指数至多 $19$ 的整数已证明 Robin 严格不等式，剩余情形只有从 $c=0$ 写 $111_4$。同一文献界还要求非正端点末尾至少有十个四进零；第一次选角 $0$ 后偏移归零，故末三个完整蓝图帧必为 $21\mid21\mid21$。实际触发严格负停机仍需对端点的余量给出负上界。[Hertlein，定理 1](https://math.colgate.edu/~integers/s71/s71.pdf) · [末门筛的量词与证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7410945139)
 

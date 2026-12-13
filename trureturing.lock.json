@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7d4621f5fca21f19cd7258f37ad3c8fdec997e90",
-  "pinned_at": "2026-12-13T01:29:55Z",
+  "pinned_at": "2026-12-13T02:07:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2683,6 +2683,19 @@
       "statement_id": "sha256:6b268238a5da44694e7abd6961b4c9521c774f47723d380f03071cdc862903b4",
       "line": 89,
       "signature": "theorem finite_scale_radial_comparison : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapInfimum.finite_scale_weak_gap_infimum": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleWeakGapInfimum",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleWeakGapInfimum.finite_scale_weak_gap_infimum",
+      "kind": "theorem",
+      "statement_id": "sha256:ffc71aa4ac4a7c0eb722467c424e4223bb839a6d9e4db47cfa28b70dada4e93c",
+      "line": 388,
+      "signature": "theorem finite_scale_weak_gap_infimum : let readH (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
