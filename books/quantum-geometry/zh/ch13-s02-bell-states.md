@@ -234,6 +234,35 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+体积取样时，还可以先设定并发度门槛，再比较通过门槛的状态。记 $A_a=\{t\in\mathcal T:C(t)>a\}$，令 $V$ 为相关坐标上的三维勒贝格体积。
+
+::: {.theorem #thm-bell-diagonal-chsh-concurrence-tail title="并发度上尾的体积与 CHSH 半分数平方的条件均值" lean="D5/S3/Quantum/Entanglement/BellDiagonalCHSH/ConcurrenceTail.concurrenceTail_volume_normalized D5/S3/Quantum/Entanglement/BellDiagonalCHSH/ConcurrenceTail.concurrenceTail_score_second_moment"}
+在贝尔四面体上按体积均匀取样。对每个实数阈值 $a$，
+$$
+\frac{V(A_a)}{V(\mathcal T)}=\begin{cases}
+1 & a<0,\\
+(1-a)^3/2 & 0\le a<1,\\
+0 & a\ge1 .
+\end{cases}
+$$
+对 $a<1$，该事件的体积为正，且
+$$
+\frac{\displaystyle\int_{A_a} Q\,dV}{V(A_a)}
+=\begin{cases}
+47/90 & a<0,\\
+(19a^2+37a+34)/45 & 0\le a<1 .
+\end{cases}
+$$
+:::
+
+::: {.proof #pf-bell-diagonal-chsh-concurrence-tail}
+当 $0\le a<1$ 时，$C>a$ 等价于某个贝尔权重超过 $(1+a)/2$。四个权重加起来等于 $1$，所以得到四个互不相交的角区。在每个角区沿用符号反射后的截面坐标 $(x,y,1+2c-x-y)$，其中 $c=C$。投影面积 $(1-c)^2/2$ 乘以雅可比绝对值 $2$，给出一个角区的体积元 $(1-c)^2\,dc$。在 $a<c<1$ 上积分，得每角体积 $(1-a)^3/3$。再将体积元乘以 [@thm-bell-diagonal-chsh-slice-second-moment] 的截面均值并积分，得每角的半分数平方积分 $(1-a)^3(19a^2+37a+34)/135$。求条件均值时，四个角区的共同倍数约去。
+
+负阈值保留整个四面体，对应 [@thm-bell-diagonal-chsh-volume-second-moments] 的全域均值。并发度至多为 $1$，因此 $a\ge1$ 时事件为空。完整证明由 Lean 内核检查。
+:::
+
+在 $a=0$ 处，严格筛选去掉了整个可分八面体，留下总体积的一半。半分数平方的均值因此由 $47/90$ 跳至 $34/45$。当 $a$ 从下方趋近 $1$ 时，条件均值趋近 $2$。$a\ge1$ 时，事件体积为零，条件均值无定义。
+
 ### 13.2.1.2 纯态勾股纠缠守恒律与有理纯态族 {#sec-ch13-2-1-2-pure-state-pythagorean-lock}
 
 转向一般归一化双比特纯态 $\lvert\psi\rangle = \sum_{i,j=0}^1 c_{ij}\lvert ij\rangle$，将其四个振幅排成 $2 \times 2$ 矩阵 $A = (c_{ij})$（满足 $\|A\|_F^2 = 1$）。直接对第二个或第一个指标求和即得两个约化边缘态 $\rho_A = A A^*$ 与 $\rho_B = A^T \overline{A}$：两者共享迹 $1$ 与行列式 $|\det A|^2$，因而具有完全相同的二元特征谱 $\frac{1 \pm \sqrt{1 - C^2}}{2}$，其中 $C(\psi) := 2|\det A| = 2|c_{00}c_{11} - c_{01}c_{10}| \in [0, 1]$ 正是纯态并发度（Wootters 1998，Eq. (7)）。对照单比特布洛赫行列式 $\det\rho_A = \frac{1 - \|\vv{r}\|^2}{4}$，立得双侧局域布洛赫长度恒等且与并发度构成精确勾股关系 $\|\vv{r}\|^2 + C(\psi)^2 = 1$；再结合十六个双体泡利乘积的正交归一化关系 $4\Tr(\rho^2) = 1 + \|\vv{r}\|^2 + \|\vv{s}\|^2 + \|T\|_F^2 = 4$，关联扇区的弗罗贝尼乌斯平方范数被唯一锁定为 $\|T\|_F^2 = 1 + 2C(\psi)^2$。
@@ -308,6 +337,6 @@ $$
 | $\lvert\psi_{2,1}\rangle$ | $3/5$ | $1$ | $57/25$ | $4/5$ | $-2/5$ | $1 \to 4$ | $2\sqrt{41}/5$ |
 | $\lvert\Phi^+\rangle$ | $0$ | $1$ | $3$ | $1$ | $-1/2$ | $1 \to 4$ | $2\sqrt{2}$ |
 
-**证据边界。** [@thm-bell-diagonal-chsh-tetrahedron-tail] 给出四面体总体积上的 CHSH 上尾及其端点极限的 Lean 核验。取 $b=1$ 即得上文的违背体积比例。可分八面体内的条件分布和三次上尾由 [@thm-separable-bell-octahedron-chsh-distribution] 核验。固定并发度时的分布及其违背比例由 [@thm-bell-diagonal-chsh-slice-distribution] 与 [@thm-bell-diagonal-chsh-slice-violation] 核验。固定并发度下半分数平方的均值由 [@thm-bell-diagonal-chsh-slice-second-moment] 核验。两个体积均值由 [@thm-bell-diagonal-chsh-volume-second-moments] 核验。可分态体积比例、纯态勾股守恒律、有理见证表与部分转置秩锐度示例采用上文的书面推导与文献。
+**证据边界。** [@thm-bell-diagonal-chsh-tetrahedron-tail] 给出四面体总体积上的 CHSH 上尾及其端点极限的 Lean 核验。取 $b=1$ 即得上文的违背体积比例。可分八面体内的条件分布和三次上尾由 [@thm-separable-bell-octahedron-chsh-distribution] 核验。固定并发度时的分布及其违背比例由 [@thm-bell-diagonal-chsh-slice-distribution] 与 [@thm-bell-diagonal-chsh-slice-violation] 核验。固定并发度下半分数平方的均值由 [@thm-bell-diagonal-chsh-slice-second-moment] 核验。两个体积均值由 [@thm-bell-diagonal-chsh-volume-second-moments] 核验。并发度上尾的体积分布及其条件均值由 [@thm-bell-diagonal-chsh-concurrence-tail] 核验。可分态体积比例、纯态勾股守恒律、有理见证表与部分转置秩锐度示例采用上文的书面推导与文献。
 
 至此，球心边缘、关联张量与部分转置秩如何把可分态、纠缠 CHSH 局域态与 CHSH 违背态层层分开已经完全量化。带着 $S_{\max}(\rho) = 2\sqrt{M(\rho)}$ 与 $\rho_{\mathrm{cl}}$、$\lvert\Phi^+\rangle$ 的精确对照，下文 [§13.3](ch13-s03-chsh-commutator-area.md#sec-chsh-commutator-area) 将直接展开 CHSH 算子的平方，揭示超越经典上界 $2$ 的几何引擎如何来自两侧非对易测量尺的换位子面积。
