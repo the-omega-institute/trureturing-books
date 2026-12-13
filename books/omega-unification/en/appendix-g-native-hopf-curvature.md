@@ -176,3 +176,118 @@ The same unrestricted optimum holds through $n=42$ for sufficiently small nonzer
 At $n=42$ keep the total exceptional mass $E$ and split it equally between $(5,38)$ and $(6,37)$. In each interval replace $s,u$ in the increment bounds by their averages over the two placements. This follows by linearity, with the marked contribution at each position averaged in the potential as well. Multiply costs by 252. The same relaxation test stabilizes within 42 passes, proving attainment.
 
 No single fixed pair, symmetric or otherwise, works at this size in the stated construction. In units of $a$ the limiting budget is $784/3$ from the three-block term. For each of the 861 distinct position pairs initialize a distance matrix on vertices zero through 42 with forward cost $3j^2+784-392u$ and reverse cost $-\max(392s,3j^2-784-392u)$ for every interval, and zero diagonal. These are the limiting costs multiplied by three. For each vertex in increasing order replace every entry by the smaller of its old value and the sum through that vertex. Every pair produces a negative diagonal, hence a strictly negative leading cycle cost. This excludes fixed placements for small lags even with freely chosen single-turn probabilities.
+
+### A single placement law for every multiple of three
+
+For each fixed $n=3m$ with $m\ge1$, the sharp unrestricted error at sufficiently small nonzero lag is $E=2(D_n-3D_m)/9$. Three equal blocks give the lower bound. The following construction works with no upper bound on $m$.
+
+Use normalized time in $[0,1]$. With total probability $E$ take a uniform exceptional pair and place it in the slots containing $t,1-t$, where $t$ is independently uniform on $[3/60,13/60]$. Endpoints of slots are immaterial. Put
+$$
+P(x)=9x^5-\tfrac{45}2x^4+20x^3-\tfrac{15}2x^2+\tfrac{16}9x.
+$$
+Use the potential $K P$ on the grid, with $K=(D_n-3E/2)/(7/9)$. At each slot subtract $E/2$ times its conditional probability of being marked from its potential increment, then halve the result to get the probability of a single turn there. Fill the remainder with identities. In units of $n^2a$, the limits of $K,E$ are $1,4/27$. Since $P'>4/9$ and the mark density is at most six, the probabilities are nonnegative for small lags.
+
+For an interval omit lengths $x,y$ at the two ends, ordered by reflection so $0\le x\le y$ and $x+y\le1$. Since $P(1-x)=7/9-P(x)$, the limiting transverse loss minus target loss in these units is
+$$
+R=7/9-P(x)-P(y)+\tfrac{2}{27}\min(1,\max(0,6(13/60-y)))-(1-x-y)^2.
+$$
+It lies between $-4/27$ and $4/27$, with equality only at $(0,0),(0,2/3),(1/3,1/3)$. The full interval and each third have exact losses $D_n-E$ and $D_m+E$ since $P(1/3)=7/27$. All other grid inequalities persist by strict slack and finiteness. The axial loss is at most $E$ throughout.
+
+For an exact check use squares of side $1/60$ with lower corners $(i,j)/60$, $0\le i<30$, $i\le j<60-i$. In local unit coordinates use tensor Bernstein degree five in each variable, replacing each monomial of degree $d$ by coefficient $\binom rd/\binom5d$ at index $r$. All coefficients of $R$ meet both bounds except for the upper test on square $(19,20)$. Index two in either coordinate gives strict bounds on the other squares, and corner equality occurs only as listed. On the exceptional square $P$ is strictly convex in both argument ranges by positive second coefficient differences. Using its tangent at $1/3$ with slope $2/3$ gives the upper bound with equality only at the center partition. Five times the first coefficient differences of $P$ on each cell, scaled by 60, exceed $4/9$.
+
+### Correcting the two nearest grid points
+
+Together with the finite placement calculation this gives the unrestricted optimum for every fixed $n\ge2$ at sufficiently small nonzero lag. Use the maximum of the two balanced bounds above. For $n>42$ the three-block term suffices. It remains to consider $n=3m+r$ with $r=1,2$. Set
+
+$$
+E=\tfrac29(D_n-(3-r)D_m-rD_{m+1}),\qquad K=(D_n-3E/2)/(7/9).
+$$
+
+Keep the same mark law. In the potential $KP$ replace the values at $j/n$ by $D_j+E$ for $j=m,m+1$, and set their reflections by complementing to $7K/9$. This enforces the full loss $D_n-E$ and the two possible outer block losses $D_j+E$. For a central block whose omitted lengths are both corrected, its upper bound reduces to the fact that three balanced integer lengths minimize the sum of the three target losses by strict convexity. Equality holds for balanced triples.
+
+In units of $n^2a$, the limiting values of $E,K$ are $e=4(1-n^{-2})/27$ and $k=1+2/(7n^2)$. For $43\le n<400$ the following integer test suffices. Scale by $378n^7$, evaluate the corrected grid using $D_j/(n^2a)\to(j/n)^2$, and check each successive increment strictly exceeds half the limiting budget times the mark probability. For every pair of grid endpoints add to the potential difference the bonus $e\min(1,\max(0,6(13/60-y)))/2$ and compare to the squared length with tolerance $e$. Multiplying by $20n$ clears the remaining denominators. Equality occurs only in the cases already enforced.
+
+For $n\ge400$ use the preceding Bernstein test with these additional rational checks. The lower slack exceeds $1/50000$ outside cell $(0,0)$ and the upper slack exceeds that amount outside $(0,39),(0,40),(19,19),(19,20),(20,20)$. The first derivative exceeds $1/2$ everywhere and lies between $1.5$ and $1.8$ on the first cell. On $[19/60,21/60]$ the second derivative lies between $1.6$ and $1.7$, and $P<0.30$. These follow from the same coefficients and their first and second differences.
+
+At either corrected point $s$ near one third, $s^2+4/27-P(s)$ lies between $0.15(s-1/3)^2$ and $0.20(s-1/3)^2$ by tangency. Hence the change from $kP(s)$ to $s^2+e$ has magnitude below $1/(4n^2)$ since $|s-1/3|\le2/(3n)$. The derivative bound thus leaves positive single-turn probabilities. The total change of either slack is below $1/n^2$, summing the two grid corrections, the scaling of the potential, the bonus and the tolerance change. This settles all cells with the stated uniform slack.
+
+On the lower corner cell the corrected loss minus target increases in both variables since $2(1-x-y)>1.8k$, so its minimum is at the full interval. On the upper test cells with $i=0$ the same difference decreases in $x$ with derivative below $-1/2$. At $x=0$ write $s=1-y$. Corrected points give exact equality. At all other grid points $|s-1/3|\ge4/(3n)$, so the original upper slack is at least $0.15(4/3)^2/n^2$, exceeding the change $(4/27+2P(s)/7)/n^2$.
+
+On the three central cells the tangent estimate gives original upper slack at least $0.8((x-1/3)^2+(y-1/3)^2)$. If either argument is uncorrected this exceeds $1/n^2$. If both are corrected the balanced partition argument applies directly. Thus only the enforced equalities can persist in the limiting grid test. Finiteness for fixed $n$ transfers the construction to sufficiently small nonzero lags.
+
+### A common window in total time
+
+For the fixed Gaussian ordinate law there exists $T_0>0$ such that the unrestricted formula holds simultaneously for every $n\ge2$ with $0<T=n|h|<T_0$. Normalize losses by $1-C(T)$ and write $F(s)=(1-C(Ts))/(1-C(T))$. Then $F\to s^2$ in $C^2[0,1]$ by the positive second moment and finite fourth moment. In particular the normalized loss is strictly convex for small $T$.
+
+Let $b=1/3$, $e_* =2(1-3F(b))/9$ and $M=1-3e_*/2$. Replace $P$ by the quintic $U$ with $U(0)=0$, $U(s)+U(1-s)=M$, $U(b)=F(b)+e_*$ and $U'(b)=F'(b)$. Indeed $U-M/2$ is odd about $1/2$. The homogeneous interpolation problem forces zeros at both endpoints and double zeros at both thirds, hence only the zero polynomial. Consequently $U\to P$ in $C^2$.
+
+For large grids let $e$ be the normalized balanced three-block bound and $\delta=e_*-e$. Start with $U(s)+3\delta s/2$ and repeat the grid replacements and reflections using $F,e$. For multiples of three no replacement is needed. Otherwise Taylor expansion at $b$ gives $n^2\delta\to4/27$ jointly as $T\to0,n\to\infty$, because the three rounding offsets sum to zero and their squares sum to $2/(3n^2)$.
+
+Here are details ensuring uniformity. Before rounding, the same strict slack away from the listed contact cells persists with half the original margin by uniform convergence. Near $b$, on the two adjacent cells, $F(s)+e_*-U(s)$ lies between $0.145(s-b)^2$ and $0.205(s-b)^2$ by tangency and the second derivative bounds. For nonmultiples take $0.147<n^2\delta<0.150$. Each replacement thus changes the linearly adjusted value by less than $0.25/n^2$, since it subtracts $(1+3s/2)\delta$ from the tangent gap. The net change of either slack from the unrounded test is at most $0.95/n^2$ including the linear shift, mark bonus and budget. Positivity of the probabilities persists by the strict derivative margin, and total probability assigned before filling with identities is $O(1-C(T))$ uniformly.
+
+On the lower corner cell and the two outer upper cells, the strict derivative signs in the previous proof persist by $C^2$ convergence. At an uncorrected outer grid point the upper slack is at least $0.145(4/3)^2/n^2$ before rounding, exceeding the reduction $(1+3s/2)\delta$. On the central cells the tangent bound is now $0.79((x-b)^2+(y-b)^2)$ by convexity of $F$ and the lower curvature bound for $U$. This dominates $0.95/n^2$ whenever either argument is uncorrected. The corrected contacts hold exactly as before. For multiples of three the unrounded estimates suffice directly. These strict estimates apply jointly for all sufficiently large grids and sufficiently small total times. Taking the minimum with the finitely many remaining fixed-size windows proves the claim.
+
+### An explicit moment condition
+
+Let $\mu_j=\mathbb E[\gamma^j]$. A conservative sufficient condition throughout is $0<\rho=T^2\mu_4/\mu_2\le10^{-12}$. Taylor bounds give $1-\rho/12\le 2(1-C(T))/(T^2\mu_2)\le1$. Since $|1-\cos v|\le v^2/2$, the second derivative of $F$ differs from two by at most $2\rho$. Integration from zero gives the same error bound for the function and first derivative relative to $s^2$. Also $1-C(T)\le\rho/2$ by $\mu_2^2\le\mu_4$, so the probability allocations fit.
+
+For $2\le n\le42$ the vector with entries $n^2F(j/n)$ lies within $\ell^1$ distance $2n^3\rho<10^{-6}$ of the squares. Check the vertices of the ball of radius $10^{-6}$ by adding or subtracting that radius at one coordinate at a time. Use the smallest listed position at each size, with the stated mixture at 42. At every vertex the same maximizing block count applies (two for 2 and 4, three otherwise), and the placement graph has no negative cycle. These checks use integer costs after scaling by $252\cdot10^6$. Feasibility extends by convex combination of potentials since the budget is linear there and both lower inequalities are linear separately.
+
+For $43\le n<400$ outside the multiples of three, keep the scaled quintic and four grid replacements of the finite calculation, using the actual normalized three-block bound. The integer test gives slack greater than $10^{-9}$ for all noncontact inequalities and for single-turn positivity. Changing from the squares to $F$ alters the budget by at most $2\rho$, the total potential by $3\rho$ and any grid value by at most $7\rho$ including reflections. Each tested slack therefore changes by less than $20\rho$. The contact equalities are exact by construction.
+
+For the remaining grids use the interpolant. In the basis $(s-1/2)^j$ for $j=1,3,5$, the differences between the odd coefficients of $U$ and $P$ are bounded componentwise by $\rho(613/16,1125/2,1701)$. Indeed invert the three rows of evaluation at zero, evaluation at $b$ and derivative at $b$, taking absolute values of inverse entries and multiplying by $\rho(2,4,2)$, which bounds the changes after centering. The function and its first two derivatives thus change by less than $10^{-7}$ each. This preserves the unrounded slack outside contact cells, the derivative signs and the relaxed curvature bounds used above. For nonmultiples Taylor's theorem gives $|n^2\delta-4/27|\le4\rho/27$ by the squared offset sum, so the same corrections work for every $n\ge400$. This window is sufficient, with no assertion of optimal size.
+
+### One law on all subintervals
+
+Fix $T$ in the explicit window. On normalized time $[0,1]$ test every interval $(s,t]$ against the target at lag $(t-s)T$. Interval transformations multiply in time order, using a single joint law independent of the input. Write $B=1-C(T)$. In this continuous-time test the exact unrestricted error is
+
+$$
+E_\infty=B e_*=\tfrac29\left(1-C(T)-3(1-C(T/3))\right).
+$$
+
+The equal thirds test gives the lower bound. To attain it, let $w$ be six times the indicator of $[3/60,13/60]$ and its reflection, with integral two over their union. With probability $E_\infty$ place the uniform exceptional pair at the reflected times specified above. Assign single half turns the unconditional time density
+$$
+\tfrac B2\left(U'(s)-e_* w(s)/2\right).
+$$
+Put the remaining mass on no events. This density is nonnegative by the derivative margin. Its integral plus the pair mass is $B(M+e_*)/2<1$. Each event applies one complete native word instantaneously.
+
+For any interval the expected number of included exceptional marks contributes half that number to the transverse loss, plus half the probability of including both. The density cancels the first term, leaving $B(U(t)-U(s))$ plus the same both-mark bonus as in the unrounded calculation. The axial loss is at most $E_\infty$. The unrounded bounds therefore apply simultaneously on the entire triangle of intervals. Restriction to any time grid preserves this joint law and its composition identities.
+
+Two word events are necessary in the worst case. If almost every path has at most one nonidentity event, the full transverse loss equals the sum of the three third losses pathwise. An error bound $\epsilon$ then implies $4\epsilon\ge B(1-3F(1/3))$, strictly stronger than the unrestricted bound since $F$ is strictly convex. This counts word events, not individual letters inside a word.
+
+For any partition of normalized mesh $\eta<1/3$, let $E_{\rm grid}$ be its optimum. Choose the nearest grid points to the two thirds. The three block lengths differ from $1/3$ by amounts summing to zero with squared sum at most $3\eta^2/2$. The three-block score inequality and Taylor's theorem yield
+$$
+0\le E_\infty-E_{\rm grid}\le B\|F''\|_\infty\eta^2/6.
+$$
+For equally spaced grids divisible by three the gap vanishes. Along either remaining residue class, the exact balanced bound for $n>42$ gives $n^2(E_\infty-E_{\rm grid})\to 2BF''(1/3)/27$ by the same Taylor argument. Thus the quadratic rate is sharp.
+
+### Which finite grids inherit the optimum?
+
+In the explicit window a finite grid containing zero and one has optimum $E_\infty$ exactly when it contains both $1/3$ and $2/3$. Sufficiency follows by testing thirds. For necessity start with the continuous law above. Its transverse error reaches the bound only on the full interval and the three thirds, by the strict contact estimates. If either cut is absent at most one third is tested, necessarily an outer one.
+
+Decrease the exceptional mass by a small $\lambda>0$, keeping its conditional law. If one third is tested, remove single-turn mass $\lambda/4$ from its interior and add $3\lambda/2$ outside it. If neither is tested simply add $5\lambda/4$ of single-turn mass anywhere inside the horizon. Adjust the no-event mass to normalize. These changes are possible because the density is strictly positive and the no-event mass is positive. The full loss changes by $-3\lambda/2+5\lambda/2=\lambda$. On a tested third the loss changes by $-\lambda/2-2(\lambda/4)=-\lambda$ since it contains exactly one exceptional mark. Thus each transverse contact moves inward. All axial errors are at most $E_\infty-\lambda$, and the finitely many other transverse inequalities remain strict for small enough $\lambda$.
+
+In fact every continuum optimizer has full transverse score loss $B-E_\infty$. Equality in the three-block lower bound forces equality in its full-interval loss estimate. Hence no continuum optimizer restricts optimally to a grid missing either cut. In particular one law cannot optimize all uniform grids, since optimizing the three-slot grid already forces the same full loss.
+
+### Simultaneous optimality on uniform grids
+
+For two distinct uniform sizes at least two, a common optimal law exists exactly when both sizes are divisible by three or the sizes are two and four. Indeed every uniform optimizer saturates its full loss estimate by the maximizing balanced block test, so the optima must coincide. For two and four the same two-block bound is sharp and restricting a four-slot optimizer to the coarser grid suffices. Multiples of three share the continuous law.
+
+To exclude further coincidences, divide errors by $B$. For $n\ge5$ not divisible by three the gap below $e_*$ is
+$$
+\frac{2F''(1/3)}{27n^2}+R_n,\qquad |R_n|\le \rho/n^3.
+$$
+Indeed $|\sin v|\le |v|$ in the third derivative gives $\|F'''\|_\infty\le3\rho$. The three offsets have absolute values $1/(3n),1/(3n),2/(3n)$, giving the stated Taylor bound. These gaps strictly decrease along the indicated sizes since $n^{-2}-(n+1)^{-2}\ge1/(2n^3)$ and $F''(1/3)>1$. Finally the normalized two-block optimum differs from $1/7$ by at most $2\rho$, while the three-block values at five and seven differ from $32/225$ and $64/441$ by at most $2\rho$. The two-block value lies strictly between them.
+
+### Cost of sharing one law
+
+Write $E_n$ for the unrestricted optimum on the uniform grid of size $n$ at the same horizon. For one law take the supremum over $n\ge2$ of its grid error minus $E_n$. The infimum $R$ of this regret satisfies, with $G=E_\infty-E_5$,
+$$
+2G/9\le R\le G-0.0008B.
+$$
+
+Indeed for regret $r$ the full transverse loss is at least $B-E_5-r$ by the five-slot test. The three-slot test bounds it above by $3BF(1/3)+(7/2)(E_\infty+r)$, including the exceptional mass correction. This proves the lower bound.
+
+Set $\lambda=0.0008B$. Reduce the continuous optimizer's exceptional probability by $\lambda$ and add single turns of total probability $5\lambda/4$ at the midpoint, using no-event mass for the balance. The full transverse error becomes $E_\infty-\lambda$ and all axial errors are at most this value. Proper transverse errors increase by at most $5\lambda/2$.
+
+For sizes two, four and five, add $0.0008(5I-N-J)/2$ to the quadratic limiting residual, where $I$ indicates inclusion of the midpoint in the left-open right-closed interval, $N$ is its expected mark count conditional on the pair, and $J$ the conditional probability of both marks. Direct substitution gives absolute value below $4/27-0.0008-10^{-6}$ on every proper grid interval. The moment estimates change this residual and the normalized budget together by less than $10^{-6}$. Thus all these errors stay below $E_\infty-\lambda$. All other sizes have $E_n\ge E_7>E_5+7\lambda/2$ by the uniform classification and its numerical bounds. This proves the claimed improvement over the continuous optimizer, whose regret is $G$.

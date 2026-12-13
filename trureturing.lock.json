@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "db64d983879e9235c5babfcfdb4c5cf790354f80",
-  "pinned_at": "2026-12-13T07:27:47Z",
+  "pinned_at": "2026-12-13T07:55:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2816,6 +2816,19 @@
       "statement_id": "sha256:3ec216d9c7e07166c4d13228e24871cdb68e5b40bac00335286f1f881606b9e0",
       "line": 533,
       "signature": "theorem fixed_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/GlobalDirectionGain.global_directional_gain": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/GlobalDirectionGain",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.GlobalDirectionGain.global_directional_gain",
+      "kind": "theorem",
+      "statement_id": "sha256:b72dae76ab637186fd68aa6cc5b8150ae18f879ab4aa5b7d34f54b3954a7dc6b",
+      "line": 596,
+      "signature": "theorem global_directional_gain : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
