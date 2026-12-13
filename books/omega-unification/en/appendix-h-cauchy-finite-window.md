@@ -334,6 +334,8 @@ $$
 
 Bochner Fubini gives a measurable field of integrals defined almost everywhere, and the triangle inequality proves contraction. Applying the same estimate to the difference of two representatives shows that they give the same $L^1$ element. The canonical fields $R_b,C_b,S_b$ are uniformly bounded, so their integrals exist at every $\theta$. Conjugation and integration preserve positivity. Haar invariance and unitary invariance of the trace preserve the phase-integrated trace.
 
+For positive cell width and any probability measure on the modulation frequency, Lean verifies [Bochner integrability on the product measure](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.modulatedPhaseSample_integrable), [equality of the integrated sample norm with the original profile](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.phaseAverage_integral_norm), and [contraction of the phase-averaged trace norm](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging.phaseAverage_norm_le_profile) for the canonical signed field.
+
 For $b_2>b_1>0$ and $r>0$, convolution on the frequency line gives
 
 $$
