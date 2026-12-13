@@ -436,4 +436,23 @@ This yields the limit $K$, which is negative since $N'(\rho)=-72(\rho-53/72)^2-2
 For $D_t=A_t-Q_t>0$, set $E_t=2B_t^2/(\sqrt{D_t^2+4B_t^2}+D_t)$. The identity $E_t(D_t+E_t)=B_t^2$ makes the difference between the directional Hessian and $Q_t-E_t$ equal to $(\sqrt{D_t+E_t}\,a+B_tb/\sqrt{D_t+E_t})^2$ on the unit circle. The normalized vector proportional to $(-B_t,D_t+E_t)$ makes the square zero and has positive gap component. Taking the limits gives the stated gain and tilt. The full proof is checked by the Lean kernel.
 :::
 
-The fourth-order gain compares directions at the common depth pair $(1-2tz,1)$. The expansion of the infimum with the depths also allowed to vary remains open at this order.
+The fourth-order gain compares directions at the common depth pair $(1-2tz,1)$. The comparison after both objectives optimize the depths is given in [@thm-app-m-nyman-global-directional-gain].
+
+## The Directional Gain Survives Depth Optimization
+
+::: {.theorem #thm-app-m-nyman-global-directional-gain title="Fourth-order difference of the depth-optimized infima" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/GlobalDirectionGain.global_directional_gain"}
+Fix $c=\rho$ and $s=0$ with weights $(1,0,t^5)$. Let $I_g(t)$ be the infimum of the actual directional Hessian in direction $e_g=(-1,1)/\sqrt2$ over all depths $0<u<v\le1$. Let $I(t)=Q(\rho,t,0)$ be the infimum over the same depth pairs and all Euclidean unit directions. Take the positive minimizer $z=y(0)$ of the scalar profile $F_0$ and define $G$ and $K$ as in [@thm-app-m-nyman-signed-directional-gain] with this $z$. Then $G>0$, $K<0$, and
+$$
+\lim_{t\downarrow0}\frac{I_g(t)-I(t)}{t^4}=\frac{K^2}{G}.
+$$
+:::
+
+::: proof
+Choose a feasible sample within $t^5$ of each infimum. The anti-diagonal recovery trial and the lower bound on $I(t)$ give $I_g(t)-I(t)=O(t^3)$, so the normalized excess tends to zero for both samples. The localization estimate yields $g/t\to z$ and $(1-m)/t\to z$ along both depth paths.
+
+The anchor mixed entry contains one factor of the half-gap $g$ and a first-order factor of the mean deficit $1-m$. Their product divided by $t^2$ tends to $z^2$. In the outer mixed entry the common inverse-cube terms cancel, and the finite-scale estimate bounds the remainder by a constant times $(1-u)/g^3$. Multiplication by $t^5$ gives $o(t^2)$ along either path. The diagonal difference tends to $G$. Substitution into the rationalized two-dimensional minimum gives the limit $K^2/G$ for the gain divided by $t^4$ along each path.
+
+At the sample chosen for $I_g$, the pointwise directional gain minus $t^5$ bounds $I_g-I$ below. At the sample chosen for $I$, the pointwise gain plus $t^5$ bounds $I_g-I$ above. After division by $t^4$, both bounds have the same limit. Lean checks the comparison using approximate minimizers.
+:::
+
+This is a relative expansion for two depth-optimized infima. An absolute expansion of either infimum to fourth order remains open.
