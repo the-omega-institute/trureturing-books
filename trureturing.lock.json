@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "419cce7d7cd4f8d65b1123e43969447b73401567",
-  "pinned_at": "2026-12-13T06:10:12Z",
+  "pinned_at": "2026-12-13T06:38:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1449,6 +1449,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part_improved": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePart",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePart.cauchy_corner_finite_part_improved",
+      "kind": "theorem",
+      "statement_id": "sha256:d03f89d1386086c3313e58bb2c9ba6c63992528c1017a7d45e88b2c1324739fc",
+      "line": 456,
+      "signature": "theorem cauchy_corner_finite_part_improved : ∃ d ∈ Icc (0 : ℝ) (Real.sqrt 2 * (1 - Real.exp (-2) / 2)), Tendsto finitePart atTop (𝓝 d)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePartResidual",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerFinitePartResidual.cauchy_corner_finite_part_residual",
@@ -1508,6 +1521,19 @@
       "statement_id": "sha256:0079a76e651927d02e14509c16a39ca0e231776197f6c8c5466b3b8b42362451",
       "line": 389,
       "signature": "theorem cauchy_corner_square_comparison (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hS : MemLp (cornerKernel a m m) 2 volPair) (hB : MemLp (carlemanKernel a m) 2 volPair) (hST : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS)) (hDT : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB)), traceNorm (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB) hDT ≤ Real.sqrt 2 ∧ |traceNorm (integralKernelOp vol (cornerKernel a m m) hS) hST - 1 / 2 * Real.log (1 + 2 * m / a)| ≤ ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison.cauchy_corner_square_comparison_improved": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerSquareComparison",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerSquareComparison.cauchy_corner_square_comparison_improved",
+      "kind": "theorem",
+      "statement_id": "sha256:0079a76e651927d02e14509c16a39ca0e231776197f6c8c5466b3b8b42362451",
+      "line": 362,
+      "signature": "theorem cauchy_corner_square_comparison_improved (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hS : MemLp (cornerKernel a m m) 2 volPair) (hB : MemLp (carlemanKernel a m) 2 volPair) (hST : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS)) (hDT : IsTraceClass (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB)), traceNorm (integralKernelOp vol (cornerKernel a m m) hS - Complex.I • integralKernelOp vol (carlemanKernel a m) hB) hDT ≤ B₀ ∧ |traceNorm (integralKernelOp vol (cornerKernel a m m) hS) hST - 1 / 2 * Real.log (1 + 2 * m / a)| ≤ ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
