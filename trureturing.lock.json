@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "845471188eb0869ee943fabebf035c30d6195942",
-  "pinned_at": "2026-12-13T18:38:56Z",
+  "commit": "3b461d0bd2ce2178c3804e4a5ae7a24deeaac162",
+  "pinned_at": "2026-12-13T19:35:11Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2930,8 +2930,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
       "kind": "theorem",
-      "statement_id": "sha256:0023118ec56de087f216ca2e71df434a7e951ac11c3e1d7dff8020649e30f5a4",
-      "line": 898,
+      "statement_id": "sha256:233c756a0fae4474ffa713c04a2bb12cde0bc9f5cc0b35366f0f89919e8a671c",
+      "line": 895,
       "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope": {
@@ -35180,12 +35180,25 @@
       "line": 251,
       "signature": "lemma von_neumann_entropy_basisPinchingState (rho : DensityState n) : vonNeumannEntropy (basisPinchingState rho) = -(∑ i, (densityMatrix rho i i).re * Real.log (densityMatrix rho i i).re)"
     },
+    "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff.clipping_threshold": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff",
+      "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverAsymmetricCutoff.clipping_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:5189d38eaa8e1d7a6df8bb9ec706202bd95f287dbb4e41d63d629d9518484a8e",
+      "line": 514,
+      "signature": "theorem clipping_threshold (N : ℕ) (hN : 1 ≤ N) {a b : ℝ} (ha : 0 < a) (ha' : a < 1) (hb : 0 ≤ b) (hba : b ≤ a) : let d : ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand.minimax": {
       "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand",
       "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverRandomizedBand.minimax",
       "kind": "theorem",
-      "statement_id": "sha256:b3cff981e72018cd1ac3decc9515f1f296f588658590f6fc60b82481e76dafb9",
-      "line": 508,
+      "statement_id": "sha256:28634f159fa8e8f614229b4df31479c5ebc1fe5b1fdc6291618d0a94e145d115",
+      "line": 520,
       "signature": "theorem minimax (N : ℕ) {h : ℝ} (hh : 0 < h) (hh' : h < π / 4) : let w",
       "axioms": [
         "Classical.choice",
