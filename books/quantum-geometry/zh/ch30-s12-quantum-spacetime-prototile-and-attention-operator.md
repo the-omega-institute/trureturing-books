@@ -246,7 +246,7 @@ $$
 
 <span id="robin-earliest-frame-sampling"></span>
 
-**读取最早极小帧。** 取第 $t$ 层地址 $q=2^ab$，其中 $b$ 为奇数，置 $D=\sigma(b)/b$、$C=e^\gamma$、$x=\log_{64}q\in[t,t+1)$。在算术补零射线上，
+**读取最早极小帧（Loning）。** 取第 $t$ 层地址 $q=2^ab$，其中 $b$ 为奇数，置 $D=\sigma(b)/b$、$C=e^\gamma$、$x=\log_{64}q\in[t,t+1)$。在算术补零射线上，
 $$
 R(64^{k+1}q)-R(64^kq)=C\ln\!\left(1+\frac1{x+k}\right)-\frac{63}{64}2^{-a}64^{-k}D.
 $$
@@ -260,15 +260,19 @@ $$
 
 <span id="robin-earliest-frame-error"></span>
 
-**约数比的允许误差。** 误差界 $\epsilon$ 允许在 $[D-\epsilon,D+\epsilon]$ 内作任一报告。因 $D\ge1$，对 $0<\epsilon<63/65$，两端报告使预测移动的区间长度为 $\log_{64}((D+\epsilon)/(D-\epsilon))<1$。均匀相位中，向上取整可能改变的圆弧恰有此长度，端点概率为零。准确预测给出错帧或任一端报告触发截零的深度权重趋零。因此极限成功权重是 $1-\mathbb E[\log_{64}((D^*+\epsilon)/(D^*-\epsilon))]$。取 $\epsilon=1/128$，区间回放用 $D^*$ 的一、三、五阶负矩展开 $2\operatorname{atanh}(\epsilon/D^*)/\ln64$，并控制余项及遗漏的 Euler 因子，将权重严格夹在 $0.99685371$ 与 $0.99685379$ 之间。 [区间回放](https://github.com/the-omega-institute/trureturing-experiments/blob/cd99ced411b02f95a47e08fed2b59545f5e58ad3/experiments/quantum-geometry/replay/robin-earliest-frame-readout.py)
+**约数比的允许误差（Loning）。** 误差界 $\epsilon$ 允许在 $[D-\epsilon,D+\epsilon]$ 内作任一报告。因 $D\ge1$，对 $0<\epsilon<63/65$，两端报告使预测移动的区间长度为 $\log_{64}((D+\epsilon)/(D-\epsilon))<1$。均匀相位中，向上取整可能改变的圆弧恰有此长度，端点概率为零。准确预测给出错帧或任一端报告触发截零的深度权重趋零。因此极限成功权重是 $1-\mathbb E[\log_{64}((D^*+\epsilon)/(D^*-\epsilon))]$。取 $\epsilon=1/128$，区间回放用 $D^*$ 的一、三、五阶负矩展开 $2\operatorname{atanh}(\epsilon/D^*)/\ln64$，并控制余项及遗漏的 Euler 因子，将权重严格夹在 $0.99685371$ 与 $0.99685379$ 之间。 [区间回放](https://github.com/the-omega-institute/trureturing-experiments/blob/cd99ced411b02f95a47e08fed2b59545f5e58ad3/experiments/quantum-geometry/replay/robin-earliest-frame-readout.py)
 
 <span id="robin-earliest-frame-mean"></span>
 
-**截到零前后的平均误差。** 交叉位置的夹逼给出 $-\eta_t\le K-\max(0,y)\le1+\eta_t$。由于截零的权重趋零，这个有界误差与原始取整误差有相同的弱极限，故平均趋于半帧。记 $z_t$ 为末尾连续零四进位数。由 $a=2z_t+O(1)$ 得
+**截到零前后的平均误差（Loning）。** 交叉位置的夹逼给出 $-\eta_t\le K-\max(0,y)\le1+\eta_t$。由于截零的权重趋零，这个有界误差与原始取整误差有相同的弱极限，故平均趋于半帧。记 $z_t$ 为末尾连续零四进位数。由 $a=2z_t+O(1)$ 得
 $$
 K-y=\frac{z_t}{3}-(\log_{64}t-K)-\log_{64}(D/H)+O(1).
 $$
-§39.11 前面的平均补帧修正给出 $\log_{64}t-K$ 的前缀和为 $O(T\ln\ln T)$。部分求和后，其窗口带符号加权均值为 $O(\ln\ln N)$。由 $1\le D=O(\ln t)$，对数项也为同阶。
+交叉位置的夹逼和 $1\le D=O(\ln t)$ 给出 $\log_{64}t-K=\tfrac13\min(z_t,\log_4 t)+O(1+\ln\ln t)$。为估计截顶年龄的前缀和，取子步视窗 $N=3T$，把年龄截顶于 $m=\lceil\log_4T\rceil$。在每个非零位，其余两列高度与零角列高的比都不超过二。这由中心的平衡性，或不同保留角的更新 $(a,b,c)\mapsto(a,a+b,a+c)$ 与三角不等式得到。因而其后零串至少长 $j\ge1$ 的平面条件概率至多为 $4/j^2$。把 $\min(j,m)$ 乘以该尾界后求和，得到一整条零串的截顶年龄和的条件期望 $O(\ln(m+1))$。
+
+每条零串先截短到 $B=\lceil N^{7/10}\rceil$。得分至多为 $m$ 倍截短后的串长，故条件二阶矩为 $O(m^2\ln(B+1))$。在每个入口减去条件期望。每份得分到下一非零位就已确定，所以这些差是鞅差。到 $N$ 为止的入口至多有 $N$ 个，总方差为 $O(Nm^2\ln(B+1))$。沿二倍递增的 $T$，偏差超过 $N$ 的概率可求和。同期任一入口的零串长于 $B$ 的概率总计 $O(N/B^2)$，也可求和。略去开头几乎必然有限的一条零串只改变有界的一项。由 Borel–Cantelli 引理，沿二倍视窗的总得分为 $O(N\ln(m+1))$。因为截顶和随视窗和截顶值均单调增加，该界适用于所有 $T$。
+
+于是 $\sum_{t\le T}(\log_{64}t-K)=O(T\ln\ln T)$。部分求和后，其窗口带符号加权均值为 $O(\ln\ln N)$。由 $1\le D=O(\ln t)$，对数项也为同阶。
 
 用中心子位作为可能的零串入口，以估计 $z_t$ 的加权均值下界。按细分遍历定理，中心有正的平稳频率。从中心出来后，记 $u,v$ 为另外两列的高度除以保留角的列高，两个比值都在 $[1/2,2]$。连续保留该角 $j$ 次，相当于给另外两列各加 $j$ 倍保留列。因而零串至少长 $j$ 的条件概率是 $uv/((u+j)(v+j))$。入口位于子步 $s$ 时，若零串达到 $j$ 且 $s+j$ 被三整除，则在整帧末贡献年龄 $j$。只数 $j\le B$ 时，每个入口的条件奖励均值至少是 $\ln B$ 的某个固定正倍数。奖励至多为截断串长的平方，由倒平方尾界，截断串长的四阶矩为 $O(B^2)$。每份奖励在下一个中心出现前已确定，因此减去条件均值后构成鞅差。
 
