@@ -215,6 +215,36 @@ $$
 
 Smaller even coordinate planes lie in one of these maximal planes. Principal-submatrix interlacing can only increase their two lowest covariance eigenvalues, so the maximal planes control the worst case. The rank condition $\operatorname{rank}(P_VP)\ge\dim V-1$ is both necessary and sufficient for noiseless uniform sign identification.
 
+## What two identical half steps preserve {#ou-spin-factor-halving}
+
+We excluded queries with no hidden sign. Their unique minimizing midpoint lets us ask a different question. When the operator travels halfway along its group arc, does it take the probe halfway along the shorter spherical arc?
+
+Consider a four-dimensional native gate. Here $A$ denotes the gate itself, and $\alpha,\beta$ are imaginary sign triples. At each of the 64 addresses the proposed `MODEL` halves both factor angles from $\pi/3$ to $\pi/6$, replacing $A$ by $M$,
+
+$$
+\begin{aligned}
+Aq&=\frac{(1+\alpha)q(1-\beta)}4,\\
+Mq&=\frac{(3+\alpha)q(3-\beta)}{12}.
+\end{aligned}
+$$
+
+**Manual argument `ARGUED`.** The gate $A$ fixes a two-plane and rotates its orthogonal complement by $2\pi/3$, so it has no eigenvalue $-1$. By the [classification of minimizing logarithms](#ou-spin-minimal-logarithms), $M$ is the unique group midpoint, and $M^2q=Aq$ preserves even the sign. Take $q=1$, $\alpha=i+j+k$ and $\beta=-i+j+k$. The first step gives $(5+3i+j-k)/6$, whereas the round midpoint is $(3+i+j-k)/\sqrt{12}$. The pair takes time $2\log(6/5)$ and the original step takes $\log2$.
+
+On every legal original edge, the probe's signed states differ halfway through the two paths' respective durations. Let $x$ be the squared length of the unit probe's projection onto the rotating plane. The original overlap is $c=1-3x/2$ and both legs have overlap $s=1-x/2$. The strict guard $0<c<1$ is equivalent to $0<x<2/3$. There $2s^2-1<c$ while $s^2>c$, so
+
+$$
+\begin{aligned}
+2\arccos s&>\arccos c,\\
+-2\log s&<-\log c.
+\end{aligned}
+$$
+
+The fixed component takes the path off the great circle. Multiplying overlaps makes the longer broken path take less time. The [comparison of three midpoints](appendix-a-native-factor-halving.md#ou-factor-half-midpoints) explains when these distinct states register at the same tip of the body. The [rational boundaries and clock](appendix-a-native-factor-halving.md#ou-factor-half-clock) also show that both half steps remain legal for $2/3\le x\le1$, where the original gate is forbidden.
+
+Prescribing a repeated address differs from drawing twice independently. The second draw can return by the inverse address. On the rational unit sphere the half steps enlarge finite orbits into countably infinite dense classes. The [total-degree criterion](appendix-a-native-factor-halving.md#ou-factor-half-degree) excludes stationary probability for constant weights, yet the [denominator construction](appendix-a-native-factor-halving.md#ou-factor-half-height) recovers the original per-point height law at a prescribed tilt. With one draw of the full zero mark, a fixed positive gain and one weight shared by all marks, [no independent product is stationary](appendix-a-native-factor-halving.md#ou-factor-half-product), but [a correlated preparation preserves both marginals](appendix-a-native-factor-halving.md#ou-factor-half-margins). These are instruction-epoch results. [Ordinary time](appendix-a-native-factor-halving.md#ou-factor-half-suspension) also requires sampling by edge duration.
+
+Returning to probe calibration, in three dimensions we can read the midpoint directly through the Hopf map.
+
 ## Spin(3), Hopf midpoints, and the TFT boundary {#ou-spin-hopf-tft}
 
 For $n=3$, a maximal negative plane has dimension two, so $m=1$ and one unit probe is enough. The equal-row construction is the single column $(1,1,1)/\sqrt3$, and both exact half-gaps are $\sqrt{2/3}$. If $R_t$ is the rotation through angle $2t$ under quaternion conjugation, its constant-speed half-arclength midpoint sends the calibrated vector to the same Hopf midpoint vector used in [the preceding midpoint analysis](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-budgets). The ordered-target count is the one in [the preceding ordered-sign section](ch15-s05-s01-one-zero-gate-and-seed.md#ou-one-zero-axis-midpoint-targets). The factor of two between the $\mathrm{SO}(3)$ angle and the unit-round $\mathrm{Spin}(3)$ length changes lengths only; it does not change the midpoint vector or the threshold.

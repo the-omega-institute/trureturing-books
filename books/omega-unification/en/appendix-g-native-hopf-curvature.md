@@ -291,3 +291,102 @@ Indeed for regret $r$ the full transverse loss is at least $B-E_5-r$ by the five
 Set $\lambda=0.0008B$. Reduce the continuous optimizer's exceptional probability by $\lambda$ and add single turns of total probability $5\lambda/4$ at the midpoint, using no-event mass for the balance. The full transverse error becomes $E_\infty-\lambda$ and all axial errors are at most this value. Proper transverse errors increase by at most $5\lambda/2$.
 
 For sizes two, four and five, add $0.0008(5I-N-J)/2$ to the quadratic limiting residual, where $I$ indicates inclusion of the midpoint in the left-open right-closed interval, $N$ is its expected mark count conditional on the pair, and $J$ the conditional probability of both marks. Direct substitution gives absolute value below $4/27-0.0008-10^{-6}$ on every proper grid interval. The moment estimates change this residual and the normalized budget together by less than $10^{-6}$. Thus all these errors stay below $E_\infty-\lambda$. All other sizes have $E_n\ge E_7>E_5+7\lambda/2$ by the uniform classification and its numerical bounds. This proves the claimed improvement over the continuous optimizer, whose regret is $G$.
+
+### Exact cost of a midpoint correction
+
+Keep the continuous optimizer and vary only three probabilities. Remove mass $d$ proportionally from the exceptional pairs, add single turns of mass $p$ at the midpoint and adjust the no-event mass. In the explicit moment window the smallest regret in this family is $5G/7$. In particular
+$$
+2G/9\le R\le 5G/7.
+$$
+
+Indeed the full axial and transverse tests at size five and the middle third at size three bound the regret below by
+$$
+\max\{G-d,\ G-2p+3d/2,\ 2p\}.
+$$
+The middle third contains neither mark and starts at the upper contact. Weight the three terms by $3/7,2/7,2/7$ to get the lower bound within the family. Take $d=2G/7$ and $p=5d/4$. The required no-event mass is available since the initial event probability is below $B/2$ and $B$ is small. This settles the full interval and all axial tests since $E_n\ge E_5$.
+
+Write $h=d/B$, $\delta_n=(E_\infty-E_n)/B$. For an interval $(s,t]$ let $a=(5I-N-J)/2$ as above. Its signed transverse residual in units of $B$ changes by $ah$. The allowed absolute residual is $e_*+5h/2-\delta_n$. Since $-3/2\le a\le5/2$, multiples of three pass immediately.
+
+For a reproducible finite check let $H(u)=\min(1,\max(0,6(13/60-u)))$ and use
+$$
+J=H(\max(s,1-t)),\qquad N=H(s)-H(t)+H(1-t)-H(1-s).
+$$
+Set $g=4/27-32/225$, and take $q_n=1/7$ at two and four and $q_n=4(1-n^{-2})/27$ otherwise for nonmultiples. Loop over $2\le n\le122$ excluding multiples of three, then $s=i/n,t=j/n$ with $0\le i<j\le n$ and $j-i<n$. The minimum of
+$$
+q_n+5g/7-\left|P(t)-P(s)+2J/27-(t-s)^2+2ag/7\right|
+$$
+is $1739753/60810933672$ at $(n,i,j)=(122,40,81)$. The two potential evaluations cost at most $2\cdot10^{-7}$ together when passing to $U$. The remaining changes cost less than $20\rho$ by the moment bounds on $F,e_*,E_n/B,G/B$.
+
+For larger nonmultiples, $\delta_n\le(4+4\rho)/(27n^2)<10^{-5}<h$. The lower inequality thus follows from $a\ge-3/2$, and the upper one follows whenever the midpoint is absent. When it is present the two omitted lengths are at most one half, excluding the outer upper contact cells. Off the central upper contact cells the unrounded upper slack exceeds $10^{-5}$ by the Bernstein and moment estimates. On those central cells set $x=s,y=1-t$. Tangency at $b=1/3$, with $U''>1.58$ there and convexity of $F$, gives upper slack at least
+$$
+0.79((x-b)^2+(y-b)^2)\ge1.58/(9n^2)>\delta_n.
+$$
+Both distances are at least $1/(3n)$ by the residue class. This proves attainment within the midpoint family.
+
+### Five and ten determine the unrestricted regret
+
+In the explicit window a single law attains the exact value
+$$
+R=\tfrac59(E_{10}-E_5).
+$$
+Already the two grids of sizes five and ten force this cost. In particular $R/G\to5/12$ as the horizon shrinks.
+
+Write $e_n=E_n/B$. If the normalized regret is $u$, split ten slots into blocks of sizes four, three and three. The full interval and the first block are visible at size five. So is the union of the last two blocks, whose axial loss controls the exceptional mass by the triple score test. The last two individual blocks use size ten. Thus
+$$
+\tfrac92 e_{10}=1-F(0.4)-2F(0.3)
+\le\tfrac52(e_5+u)+2(e_{10}+u).
+$$
+This gives the claimed lower bound.
+
+For attainment put $r=5(e_{10}-e_5)/9$, $m=e_5+r$, $K=1-3m/2$. With probability $Bm$ place the uniform exceptional pair at reflected times with first time uniform on $[0.08,0.20]$. Its tail is $H(x)=\min(1,\max(0,(20-100x)/12))$. Use a piecewise linear potential $V$ on hundredths with $V(1-x)=K-V(x)$. Read the following numbers in order from index zero through fifty, dividing by $10^7$.
+
+```
+0 155247 288247 419247 549103 689777 780723 826032 865316 942090
+1019784 1096478 1172172 1246911 1334311 1400110 1474137 1547687 1620381 1692075
+1791358 1850578 1905724 1967779 2030538 2066755 2150248 2210220 2255545 2318479
+2391358 2452434 2523555 2584819 2651819 2720446 2788047 2853800 2919282 3003699
+3046914 3144841 3218777 3288963 3363089 3437347 3509131 3614757 3714914 3814815
+3914815
+```
+
+Override three entries before reflection:
+$$
+V(0.3)=F(0.3)+e_{10}+r,\quad V(0.4)=F(0.4)+m,\quad V(0.5)=K/2.
+$$
+Use single turns with density $B(V'-mw/2)/2$, where $w$ is the sum of the two mark densities. Total event probability is $BK/2$. All axial losses are at most $Bm$. For $(s,t]$ put
+$$
+N=H(s)-H(t)+H(1-t)-H(1-s),\quad
+D=V(t)-V(s)+mH(\max(s,1-t))/2-F(t-s).
+$$
+The density test on each hundredth is $V(t)-V(s)\ge mN/2$. The normalized transverse residual is $D$.
+
+Here are exact replication details. First use $F(x)=x^2$, $e_2=e_4=1/7$ and otherwise $e_n=4(1-\mathbf1_{3\nmid n}/n^2)/27$. This gives $r=1/405$. For every $2\le n\le36$ and $0\le i<j\le n$ evaluate $e_n+r-|D|$ at $(s,t)=(i/n,j/n)$. Also test $n=100$ with budget $e_{37}+r-10^{-4}$. The only zeros are
+$$
+(n,i,j)=(5,0,2),(5,0,5),(5,3,5),(10,0,3),(10,3,6),(10,4,7),(10,7,10).
+$$
+The minimum of all other margins including the density tests is $5491591/554445000000$. These comparisons require only rational arithmetic.
+
+Returning to the actual law, $F$ and each $e_n$ change by at most $2\rho$, hence $r,m,K,V$ change by at most $3\rho,5\rho,8\rho,16\rho$ respectively. Every margin changes by less than $50\rho$. The seven zeros persist exactly by reflection, the overrides and $K=V(0.4)+2V(0.3)$ from the lower bound identity.
+
+Finally triangulate the endpoint domain $0\le s\le t\le1$ on hundredths, splitting along $s+t=1$ wherever it crosses a cell. The loss term $D+F(t-s)$ is affine on each triangle. For the squared target the interpolation error is the variance of the vertex lengths, at most $10^{-4}$ since their range is at most $0.02$. Diagonal vertices have zero residual. Thus in the quadratic model the hundredth tests imply the bound $e_{37}+r$ everywhere with more than $9\cdot10^{-6}$ to spare. The same perturbation estimate applies pointwise. Since $e_n\ge e_{37}$ for $n\ge37$, this covers every remaining grid.
+
+### Forced readings and recovery of the prime clock
+
+Every optimizer has the seven transverse contacts above. Use both ordered partitions $(4,3,3)$ and $(3,3,4)$ of ten. For each, equality forces every inequality in the mixed test to be tight. In particular the exceptional event has probability $Bm$ and coincides almost surely with failure of the six-slot adjacent product to have axial score one. Indeed that score is zero on the exceptional event, and the expected axial loss cannot exceed $Bm$. Off the event the triple score excess must vanish. The full transverse loss is $B(1-m)$ and each single block has transverse loss equal to its target loss plus the applicable error budget. These statements about transverse means hold separately at all six inputs on both transverse basis vectors. Each diagonal error reaches its signed bound because their average does, and the Euclidean bound leaves no orthogonal component. Likewise the mean axial image on either six-slot product is $(1-Bm)i$ at every input.
+
+Write $R(T)$ for optimal regret as a function of horizon and $D(x)=1-C(x)$. Subtracting the balanced formulas gives
+$$
+Q(x)=\tfrac{81}{10}R(5x/2)=D(x)+D(x/2)-2D(3x/4).
+$$
+Thus an exact short-time regret curve determines the [Gaussian prime clock](ch03-prime-clock-orientation.md). In fact $\mu_2=16\lim_{x\downarrow0}Q(x)/x^2$. Put $W(x)=D(x)-\mu_2x^2/2$, $Y(x)=Q(x)-\mu_2x^2/16$ and $(Af)(x)=2f(3x/4)-f(x/2)$. Then $W=Y+AW$. On any short interval starting at zero within the formula's domain, use $\|f\|_4=\sup_{x>0}|f(x)|/x^4$ restricted to that interval. Since $2(3/4)^4+(1/2)^4=89/128$, Taylor's bound gives
+$$
+\left\|W-\sum_{j=0}^{k-1}A^jY\right\|_4\le(89/128)^k\mu_4/24.
+$$
+With the quadratic coefficient fixed, perturbing $Y$ costs at most $128/39$ times its error in this norm.
+
+For known $\sigma>0$, Gaussian decay and ordinate counting give locally uniform convergence of the cosine series on the complex plane. The identity theorem and uniqueness of characteristic functions recover the symmetrized probability measure, hence its positive ordinate law by absolute value. If $p_\gamma$ are its folded atom masses, then
+$$
+\sum_{0<\gamma\le H}p_\gamma e^{\sigma^2\gamma^2/2}
+\sim H\log H/(2\pi Z),
+$$
+where $Z$ is the original Gaussian normalizer, by the Riemann–von Mangoldt formula. This fixes $Z$ and therefore every multiplicity. Under RH these data specify the nontrivial zeros for the prime explicit formula. The local weighted error estimate does not bound analytic continuation from noisy data.

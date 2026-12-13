@@ -36,6 +36,24 @@ $$
 
 :::
 
+当输入从正阈值开始时，同一尾部算子在正则化参数经过零时仍为迹类。
+
+::: {.lemma #lem-ou-cauchy-tail-regularizer-trace-norm lean="D5/S3/Analytic/Fourier/CauchyCornerTailContinuity.cauchy_corner_tail_regularizer_trace_norm" title="Cauchy 尾部对正则化参数的迹范数连续性"}
+
+设 $m\ge0$、$N>0$，且 $a,c\in\mathbb R$。对 $r\in\{a,c\}$，令 $D_r$ 为复 Lebesgue 空间 $L^2(\mathbb R)$ 上的积分算子，其核在 $(0,m)\times(N,\infty)$ 上为 $(r-i(u+v))^{-1}$，在其余位置为零。两个核均平方可积，两个算子均为迹类。其差也是迹类，且满足
+
+$$
+\|D_a-D_c\|_1\le \frac{|a-c|}{2N}\sqrt{\frac{2m}{N+2m}}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-regularizer-trace-norm}
+
+在两个核的支撑集上，都有 $|(r-i(u+v))^{-1}|\le v^{-1}$，由此得到平方可积性。对算子之差，把正时间 $t$ 的 Laplace 被积函数写成两个特征 $\sqrt t\,e^{-(N/2+u)t}$、$\sqrt t\,e^{-(v-N/2)t}$ 与乘子 $i(e^{-iat}-e^{-ict})/t$ 的乘积。由单位圆上的弦长界，乘子的模不超过 $|a-c|$。未乘此乘子的两个特征的 Hilbert–Schmidt 范数平方分别为 $m/[N(N+2m)]$ 和 $1/(2N)$。乘积估计给出所述迹范数界。由可测尾部估计，$D_1$ 是迹类。再与 $D_1$ 比较，便知两个原算子均为迹类。完整证明由 Lean 内核检查。
+
+:::
+
 尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
 
 $$
