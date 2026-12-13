@@ -294,18 +294,22 @@ When all four means vanish, both $\eta=0$ and $\eta=1$ give probability $1/4$ to
 ### Recovering the strength from two readout axes {#sec-luders-paired-readout}
 
 Now keep the same preparations and use two calibrated rank-one readouts in separate runs. The unknown unitary $U$ stays the same across the two readouts and both first outcomes. Let $A_{ij}$ be the average of the two conditional means for readout $i$ and preparation $+j$, with $j=X,Y$. If $P_1,P_2$ are the calibrated projectors, define
-\[
+
+$$
 g=2\operatorname{Re}\Tr(P_1 P_2)-1,\qquad
 G=\begin{pmatrix}1&g\\g&1\end{pmatrix}.
-\]
+$$
+
 The entry $g$ is the dot product of the oriented Bloch axes. For axes that are neither parallel nor antiparallel, $|g|<1$.
 
 ::: {.theorem #thm-luders-paired-readout title="Two readout axes determine the Lüders strength" lean="D5/S3/Quantum/Measurement/Instruments/LudersPairedReadout.maximum_readout_quotient"}
 For $0\le\eta\le1$ and $|g|<1$, the branch averages from the two calibrated readouts satisfy
-\[
+
+$$
 \max_{k\in\mathbb R^2\setminus\{0\}}
 \frac{\|A^{\mathsf T}k\|^2}{k^{\mathsf T}Gk}=1-\eta^2.
-\]
+$$
+
 The maximum is attained.
 :::
 

@@ -300,18 +300,22 @@ $$
 ### 由两个读出轴恢复测量强度 {#sec-luders-paired-readout}
 
 保持原来的两种制备，分别使用两个已校准的秩一读出。两个读出设置和第一个测量的两个分支都使用同一个未知酉算符 $U$。记 $A_{ij}$ 为第 $i$ 个读出在 $+j$ 制备上的两个分支条件均值的平均，$j=X,Y$。设 $P_1,P_2$ 为已校准的投影，定义
-\[
+
+$$
 g=2\operatorname{Re}\Tr(P_1 P_2)-1,\qquad
 G=\begin{pmatrix}1&g\\g&1\end{pmatrix}.
-\]
+$$
+
 其中 $g$ 是两个有向 Bloch 轴的内积。两轴不共线时，$|g|<1$。
 
 ::: {.theorem #thm-luders-paired-readout title="两个读出轴确定 Lüders 测量强度" lean="D5/S3/Quantum/Measurement/Instruments/LudersPairedReadout.maximum_readout_quotient"}
 当 $0\le\eta\le1$ 且 $|g|<1$ 时，两个已校准读出的分支均值满足
-\[
+
+$$
 \max_{k\in\mathbb R^2\setminus\{0\}}
 \frac{\|A^{\mathsf T}k\|^2}{k^{\mathsf T}Gk}=1-\eta^2.
-\]
+$$
+
 最大值可以取到。
 :::
 
