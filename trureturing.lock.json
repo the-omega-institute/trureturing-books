@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "79348d40d9fc55bcdbb9a70fd6c47d3261af05c7",
-  "pinned_at": "2026-12-13T17:47:26Z",
+  "commit": "845471188eb0869ee943fabebf035c30d6195942",
+  "pinned_at": "2026-12-13T18:38:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35179,6 +35179,19 @@
       "statement_id": "sha256:5c5eb2eccd84b985c557cacaeecb9fd8f28c87060c42be852dcd73bfe4b2f07b",
       "line": 251,
       "signature": "lemma von_neumann_entropy_basisPinchingState (rho : DensityState n) : vonNeumannEntropy (basisPinchingState rho) = -(∑ i, (densityMatrix rho i i).re * Real.log (densityMatrix rho i i).re)"
+    },
+    "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand.minimax": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand",
+      "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverRandomizedBand.minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:b3cff981e72018cd1ac3decc9515f1f296f588658590f6fc60b82481e76dafb9",
+      "line": 508,
+      "signature": "theorem minimax (N : ℕ) {h : ℝ} (hh : 0 < h) (hh' : h < π / 4) : let w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/GroverBandMinimax.attained_band_minimum": {
       "module": "D5/S3/Quantum/Dynamics/GroverBandMinimax",
