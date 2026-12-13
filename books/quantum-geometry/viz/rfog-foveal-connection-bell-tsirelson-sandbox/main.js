@@ -270,7 +270,7 @@
     const kap = Object.fromEntries(PAIRS.map(([x, y]) => [`${x}${y}`, kappaQ(pts[x].q, pts[y].q)]));
     const kap0 = Object.fromEntries(PAIRS.map(([x, y]) => [`${x}${y}`, kappaQ(PTS.find((s) => s.key === x).q, PTS.find((s) => s.key === y).q)]));
     const kept = PAIRS.every(([x, y]) => same(kap[`${x}${y}`], kap0[`${x}${y}`]));
-    // the Thomas-Wigner term of the chart formula: −x_F × x_p
+    // the cross term of the chart formula (Gibbs-vector law for rotations): −x_F × x_p
     const xf = F.slice(1),
       xp = P_EV.slice(1),
       tw = [-(xf[1] * xp[2] - xf[2] * xp[1]), -(xf[2] * xp[0] - xf[0] * xp[2]), -(xf[0] * xp[1] - xf[1] * xp[0])];
@@ -726,7 +726,7 @@
         if (k === 0) return L('注视点在 1：a、p 在 w &gt; 0 的一侧，喉射线 t = (0, 1, 2, −1) 在外球面 w = 0 上；在它上面仿射图卡要除以 0。', 'The focus is 1: a and p lie on the side w &gt; 0 and the throat ray t = (0, 1, 2, −1) on the outer sphere w = 0, where the affine chart would divide by 0.');
         const f = FOCUS_NAME[k];
         const body = L(`注视 ${f}：${f} ↦ ${qv(r.self)} 回到球心；p ↦ ${qv(r.pts.p.q)}，t ↦ ${qv(r.pts.t.q)}，模方 ${r.pts.t.n2} = ${qn2(FOCI[k])} × 6，没有除法；κ(p, t) = ${fstr(r.kap.pt)} 不变。`, `Focus ${f}: ${f} ↦ ${qv(r.self)} back at the centre; p ↦ ${qv(r.pts.p.q)}, t ↦ ${qv(r.pts.t.q)}, norm ${r.pts.t.n2} = ${qn2(FOCI[k])} × 6, no division; κ(p, t) = ${fstr(r.kap.pt)} stays.`);
-        return k === 1 ? `${body} ${L(`叉积项 −x<sub>a</sub> × x<sub>p</sub> = ${qv(r.tw)}：z = −6，${lens ? '托马斯—维格纳进动' : '离开 z = 0 平面'}。`, `The cross term −x<sub>a</sub> × x<sub>p</sub> = ${qv(r.tw)}: z = −6, ${lens ? 'Thomas-Wigner precession' : 'out of the plane z = 0'}.`)}` : body;
+        return k === 1 ? `${body} ${L(`叉积项 −x<sub>a</sub> × x<sub>p</sub> = ${qv(r.tw)}：z = −6，${lens ? '形状上类比托马斯—维格纳进动' : '离开 z = 0 平面'}。`, `The cross term −x<sub>a</sub> × x<sub>p</sub> = ${qv(r.tw)}: z = −6, ${lens ? 'a formal analogue of Thomas-Wigner precession' : 'out of the plane z = 0'}.`)}` : body;
       }
       case 'bell': {
         if (!m.row) return L('η 在两档之间：所有柱一起变矮。', 'η between two stops: all bars shrink together.');
