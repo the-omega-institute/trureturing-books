@@ -34,7 +34,7 @@
    \Omega_{ii}(\boldsymbol{\psi}, \eta) \;:=\; \frac{\psi_i^2}{N^2}, \qquad \Omega_{ij}(\boldsymbol{\psi}, \eta) \;:=\; (1 - \eta)\frac{\psi_i \psi_j}{N^2}\;\;(i \neq j), \qquad \operatorname{Tr}\bigl(\mathbf{\Omega}(\boldsymbol{\psi}, \eta)\bigr) \;\equiv\; 1, \qquad \mathbf{64} \;=\; \mathbf{8}_{\mathrm{GR}} \oplus \mathbf{56}_{\mathrm{QM}}.
    $$
 
-   矩阵的八个对角位置与五十六个非对角位置对应[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的 `Chair44` 槽位计数。设 $\rho=\boldsymbol{\psi}\boldsymbol{\psi}^{\mathsf T}/N^2$，则 $\mathbf{\Omega}=(1-\eta)\rho+\eta\operatorname{diag}\rho$ 是两种密度矩阵的凸组合。捏合基确定哪些矩阵元被压低。固定这组基与种子 $(1,1,0,\dots,0)$ 时，$|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ 的投影概率是 $1-\eta/2$，所以 $\eta=1/3,2/3$ 可分别给出 $5/6,2/3$（手工推导）。选择其一需要另外给定衰减机制或概率权重。
+   矩阵的八个对角位置与五十六个非对角位置对应[§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)的 `Chair44` 槽位计数。设 $\rho=\boldsymbol{\psi}\boldsymbol{\psi}^{\mathsf T}/N^2$，则 $\mathbf{\Omega}=(1-\eta)\rho+\eta\operatorname{diag}\rho$ 是两种密度矩阵的凸组合。捏合基确定哪些矩阵元被压低。固定这组基与种子 $(1,1,0,\dots,0)$ 时，$|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ 的投影概率是 $1-\eta/2$，所以 $\eta=1/3,2/3$ 可分别给出 $5/6,2/3$（手工推导）。选择其一需要另外给定衰减机制或概率权重。三胞整体的封闭幺正演化保持纯度。在三胞内部丢弃一胞可给出两胞的约化去相干，此时需指定相互作用和保留的子系统。若用更大复合的纯化同时保留三胞输出，丢弃的环境是额外资源。
 
    $$
    \mathbf{\Omega}(\boldsymbol{\psi}, \eta) \;=\; \frac{1}{N^2}\begin{bmatrix}
@@ -303,7 +303,7 @@ $$
 
 若要得到由物质自身维持的静态源，可以先指定一个非相对论的 Schrödinger–Poisson 模型。用同一开格点 Poisson 算子表述吸引势，对任意正耦合和给定正范数，都有指数局域的驻波。所有能量极小态都集中在一个空间奇偶子格，因而只在该子格产生库仑尾。若把势改由一个标量波方程驱动，并将初始势与速度匹配到 Poisson 值，则在固定网格和有限时间内，势和物质分别在一致范数和平方范数下以 $O(c^{-2})$ 收敛。势的误差阶可由单点算例达到。 [束缚态与奇偶选择](https://github.com/the-omega-institute/trureturing-experiments/tree/dcbb61cf96301664f42888c3ea7e08392385fa7e/experiments/quantum-geometry/centered-schrodinger-poisson) [动力学势的 Poisson 极限](https://github.com/the-omega-institute/trureturing-experiments/tree/a291d9e0335687456925e2c42fbc9d2bdd3a6696/experiments/quantum-geometry/centered-schrodinger-wave)
 
-固定步长下，具有同一 Poisson 成对势的线性多体 Hamilton 算子，在乘积初态和平均场缩放下给出这一 Schrödinger–Poisson 演化。两组相关初态可以有相同的单粒子态和全部奇偶占据概率，却在双模实验中保留不同的相干读数，差异在多体极限仍存在。这里的成对相互作用和标量波方程均由模型给定。 [乘积极限与相关初态](https://github.com/the-omega-institute/trureturing-experiments/tree/bdf849e4e45f27a14ec20e117ecf2c084109a246/experiments/quantum-geometry/centered-quantum-mean-field) 本节的线性自旋二方程给出指定源的响应，[附录 Q 的辐射约束](appendix-q.md)也在指定的几何与物质数据下求解（`MODEL`）。要从三胞态得到时空曲率，还需给出时空度规或离散联络、从态到局域守恒应力的映射、两者的耦合及初边值条件，并校准时钟或潮汐探针。量子度规动力学和非线性相对论反作用仍是 `OPEN`。
+固定步长下，具有同一 Poisson 成对势的线性多体 Hamilton 算子，在乘积初态和平均场缩放下给出这一 Schrödinger–Poisson 演化。两组相关初态可以有相同的单粒子态和全部奇偶占据概率，却在双模实验中保留不同的相干读数，差异在多体极限仍存在。这里的成对相互作用和标量波方程均由模型给定。 [乘积极限与相关初态](https://github.com/the-omega-institute/trureturing-experiments/tree/bdf849e4e45f27a14ec20e117ecf2c084109a246/experiments/quantum-geometry/centered-quantum-mean-field) 本节的线性自旋二方程给出指定源的响应，[附录 Q 的辐射约束](appendix-q.md)也在指定的几何与物质数据下求解（`MODEL`）。要从三胞态得到时空曲率，还需给出时空度规或离散联络、从态到局域守恒应力的映射、两者的耦合及初边值条件，并校准时钟或潮汐探针。由三胞态定出这些几何与源数据，并导出一般耦合演化，仍是 `OPEN`。
 
 在固定外源的标量波模型中，量子化的势场仍给出有限的 Poisson 能量。相对于自由场真空，要有 Fock 空间中的基态，每个空间奇偶子格的源量都必须为零。两个源的相对相干位移平方可积，当且仅当八个子格的源量逐一相同。同一单位源移到相邻点便能改变这一判据，即使总源量相同。若场从共同真空出发而两支奇偶源量不同，固定波速下的长时可见度趋零，固定时刻的快波极限则趋于一。 [量子标量源的红外复算](https://github.com/the-omega-institute/trureturing-experiments/tree/174b1ceb85d3b1fbb2cd5980c6d825a040789adc/experiments/quantum-geometry/centered-quantized-source)
 
