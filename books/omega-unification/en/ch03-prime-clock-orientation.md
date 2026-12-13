@@ -828,3 +828,171 @@ All 24 preserve the native gate set. Conjugation by $T$ rotates the two factors 
 | $(1,1,1)$ | 02, 04, 13, 15, 24, 35 | 24 |
 
 Every unlisted axis has six distinct images and all 24 symmetries preserve that discrete relation. For the full fiber relation the answer depends on the line even then. The maps $T,R$ transport the axis by conjugation with $b$ and by $R$ respectively, up to sign. On lines these are a coordinate cycle and a transposition. Thus the action factors onto $S_3$ with kernel of order four. A symmetry preserves all fibers as a partition exactly when it fixes the axis line, as seen from the fiber through 1. A three-cycle fixes only the diagonal line. A transposition fixes a line when the exchanged coordinates agree or when they are opposite and the third vanishes. Hence the order is 24 on the diagonal, eight on the other transposition-fixed lines, and four elsewhere. On each listed axis the two stabilizers agree by inclusion and the counts above.
+
+### Changing the observation equivalence changes the optimal axis
+
+For the six representatives $q_0,\ldots,q_5$ put $p_r=H_u(q_r)$ and sort the absolute coordinates of the unit axis as $A\ge B\ge C$. Write $L=A+B+C$. If $\bar q_r q_s=h+v$ with imaginary part $v$, conjugating both images by $\bar q_r$ gives
+
+$\|p_r-p_s\|^2=\|u(h+v)-(h+v)u\|^2=4(\|v\|^2-(u\cdot v)^2)$.
+
+The seven lines above have doubled imaginary parts given up to sign by twice a coordinate vector or by a diagonal sign vector. Thus the three coordinate pairs have inner products $2u_j^2-1$. The remaining pairs realize all four values $((\pm u_1\pm u_2\pm u_3)^2-1)/2$ modulo global sign.
+
+**Oriented readings.** The least squared chord is $\min\{4(1-A^2),3-L^2\}$. For $A^2\le1/2$, the inequality $1\le AL$ bounds it by one. For $t=A^2\ge1/2$, we have $L\ge\sqrt t+\sqrt{1-t}$ with equality exactly when $C=0$. The decreasing bound $4(1-t)$ and increasing bound $2-2\sqrt{t(1-t)}$ meet at $t=(5+\sqrt5)/10$. Hence the maximum is $2-2/\sqrt5$, attained precisely on the twelve lines of signed permutations of $(1+\sqrt5,2,0)$. The vanishing coordinate forces an antipodal pair.
+
+**Unoriented readings.** Identifying $p$ and $-p$ gives squared chord $2-2|p\cdot p'|$. The largest absolute inner product is
+
+$M=\max\{1-2C^2,AB+BC+CA\}$.
+
+Indeed $2A^2-1\le1-2C^2$, and every diagonal inner product is a signed sum of the three products, with the positive sum realized. Fix $s=C^2$. The smallest possible $A+B$ occurs at $B=C$ since $B+\sqrt{1-s-B^2}$ increases up to $B=A$. As $AB+BC+CA=(L^2-1)/2$, its minimum is $s+2\sqrt{s(1-2s)}$. This increases strictly on $[0,1/3]$ because $\sqrt{1-2s}+2\sqrt s$ does. It meets $1-2s$ at $s=1/(5+2\sqrt2)$. Thus the largest minimum squared chord is $4/(5+2\sqrt2)$, exactly on the twelve lines of signed permutations of $(1+\sqrt2,1,1)$.
+
+The same six states therefore admit positive separation under either convention, yet every oriented optimum gives zero separation after the extra identification. This conclusion uses only the finite orbit and the observation rule.
+
+### One axis for both readings
+
+Write $D,E$ for the oriented and unoriented minimum squared chords. For $0\le s\le s_* = 1/(5+2\sqrt2)$ require $E\ge4s$. The optimum of $D$ is attained at $C^2=s$. With $t=A^2$, put
+
+$F(t,s)=3-(\sqrt t+\sqrt{1-t-s}+\sqrt s)^2$.
+
+* For $0\le s\le1/11$, use the unique $t$ in $[(1-s)/2,1-2s]$ solving $4(1-t)=F(t,s)$. The optimum is $4(1-t)$.
+* For $1/11\le s\le s_*$, take $t=1-2s$. The optimum is $F(1-2s,s)=2-2s-4\sqrt{s(1-2s)}$.
+
+All maximizing lines are signed permutations of $(\sqrt t,\sqrt{1-t-s},\sqrt s)$. At the transition the ratio is $3:1:1$ and $(D,E)=(8/11,4/11)$.
+
+To prove this, fix the actual value $r=C^2$. Then $D=\min\{4(1-t),F(t,r)\}$ and $E=\min\{4r,F(t,r)\}$. On the indicated interval with $s$ replaced by $r$, the first bound on $D$ strictly decreases while the second strictly increases as the two largest coordinates separate. At the left endpoint the first is at least two and the second at most one. At the right endpoint they are $8r$ and $F(1-2r,r)$. The latter decreases strictly from two to zero on $[0,1/3]$, meeting $8r$ at $r=1/11$. This proves uniqueness at fixed $r$.
+
+The optimal value decreases strictly with $r$. On the crossing branch the common interval $[1/2,9/11]$ contains every crossing. At $1/2$ the first bound dominates, and at $9/11$ the second dominates since $F(9/11,r)\ge F(9/11,1/11)=8/11$. Throughout that interval increasing $r$ strictly decreases $F$ at fixed $t$ by bringing the two smaller coordinates closer. Thus the crossing moves to larger $t$. On the endpoint branch strict decrease was already proved. Hence $r\ge s$ forces the claimed upper bound. At $r=s$ the chosen solution has $F\ge4s$, by the crossing formula on the first branch and the definition of $s_*$ on the second. This gives feasibility and exhausts equality.
+
+### A common prime clock before the sign quotient
+
+Use the Gaussian ordinate law at the start of this chapter, assuming RH for its prime interpretation. As an additional observation rule, rotate each vector around the same unit axis $n$ through $\pm h\gamma$ with equal sign probabilities independent of the ordinate. Average the vector before taking any sign quotient, without renormalizing. With $c=C(h)$ the clock correlation, Rodrigues' formula gives the mean operator $P_n+c(I-P_n)$, where $P_n=nn^\top$. Every difference or sum $v=p_i\pm p_j$ therefore has squared output length
+
+$c^2\|v\|^2+(1-c^2)(n\cdot v)^2$.
+
+Both lower bounds $c^2D,c^2E$ are attained for the same choice of $n$. Choose one minimizing difference and one minimizing signed difference, then choose a unit vector perpendicular to both in three dimensions. Thus the entire worst-case boundary scales by $c^2$, including the transition. At $c=0$ both worst-case margins vanish. Near zero lag, $c^2=1-h^2\mathbb E[\gamma^2]+O(h^4)$ by the finite Gaussian fourth moment. This quadratic loss concerns the averaged readout. Each individual common rotation preserves both distances exactly.
+
+### Fixing the clock axis at $i$
+
+Let $k=C(h)^2$. Before averaging, the six vectors are the three cyclic choices of $(x,\pm y,\pm z)$ with linked signs on the last two entries, for $u=(x,y,z)$. Averaging scales the last two entries by $C(h)$. Write $F=3-L^2$ and, for each cyclic choice, put
+
+$$
+J=4|z|\min(|x|,|y|)\mathbf1_{\{xy<0\}},\qquad
+U=k(F+J)+(1-k)(|x|-|y|)^2,\qquad
+V=U+4\max(0,-xy).
+$$
+
+The oriented and unoriented minimum squared distances after averaging are respectively
+
+$$
+D_i=\min\{4k(1-A^2),\min_{\rm cyc}V\},\qquad
+E_i=\min\{4k(1-A^2),4C^2,\min_{\rm cyc}U\}.
+$$
+
+Indeed each pair with the same first coordinate gives the transverse difference and axial sum. Between two such pairs the transverse dot product ranges over $\pm kz(x+y)$. Taking its largest value, and replacing $xy$ by $|xy|$ only for the sign quotient, gives the formulas by expansion. At $k=1/159$ the normalized axes proportional to $(-6,-5,5)$ and $(6,5,5)$ give $E_i$ equal to $122/(159\cdot86)$ and $2/(159\cdot86)$ respectively.
+
+**Oriented optimum for $0<k\le1/3$.** Take the unique $r\in[0,1)$ satisfying $(1+k)(1-r)^2=4k(1+r^2)$. An optimal axis is proportional to $(1,-1,r)$ and the optimum is $4k(1+r^2)/(2+r^2)$. Indeed some pair of coordinates has nonnegative product, so $D_i\le kF+(1-k)(A-C)^2\le(1+k)(A-C)^2$ since $F$ is the sum of the three squared gaps of the absolute coordinates. For $A^2\le1/2$, use $C\ge\sqrt{1-2A^2}$. The resulting increasing bound meets the decreasing within-pair bound at $A^2=1/(2+r^2)$. Larger values of $A$ cannot improve it. Substitution gives equality.
+
+**Unoriented optimum near zero.** As $k\downarrow0$,
+
+$\max_u E_i=\frac83 k-\frac{16}3 k^{3/2}+O(k^2)$.
+
+For the lower bound normalize $(1,-(1-d),1-2d)$ with $d=2\sqrt k$. Before normalization the smaller adjacent cross bound is $6kd^2+4k(1-d)(1-2d)+(1-k)d^2$, exceeding $4k((1-d)^2+(1-2d)^2)$ for small positive $d$ by subtraction. The outer gap alone gives $(1-k)4d^2$ and the axial sum stays away from zero. Dividing the within-pair bound by $3-6d+5d^2$ gives the expansion.
+
+Conversely the within-pair bound forces $A^2=1/3+O(\sqrt k)$ at any maximizer, hence all three magnitudes are $1/\sqrt3+O(\sqrt k)$. Thus $F=O(k)$ and $J\le4/3+O(\sqrt k)$. Each adjacent gap must be at least $2\sqrt{k/3}-O(k)$ by the formula for $U$ and the lower bound. Their mean coordinate magnitude is $L/3=1/\sqrt3+O(k)$, so $A\ge1/\sqrt3+2\sqrt{k/3}-O(k)$. The within-pair bound now gives the matching upper estimate.
+
+### The second oriented branch
+
+For $1/3\le k\le1$ put $\lambda=(1-k)/(2(1+k))$ and define
+
+$$
+N=1+(1-w)^2+\lambda^2w^2,\qquad
+H=(3k-1)/2+2k\lambda+(1+k)\lambda^2/2.
+$$
+
+There is a unique $w\in[0,1]$ with $4/3\le N\le2$ satisfying
+
+$4k(1-1/N)=(1+k)/2+Hw^2/N$.
+
+The common value is the maximum of $D_i$. Normalize $(1,-(1-w),\lambda w)$ to obtain a maximizing axis. The branch starts at $w=0$ and ends at $1-w=(\sqrt5-1)/2$.
+
+For the proof write $W=4k(1-A^2)$ and set
+
+$X=kF+(1-k)(A-C)^2,\qquad Y=kF+(1-k)(B-C)^2+4C(kA+B)$.
+
+At fixed magnitudes the best value is $\min(W,X,Y)$. The bound $X$ follows from a pair with nonnegative product, and $Y$ bounds the pair of smaller magnitudes for either sign. For $(A,-B,C)$ both occur and the remaining cross value exceeds or equals $Y$ since the difference is $(A-C)((1-k)(A-2B+C)+4(B-kC))\ge0$.
+
+For $A^2\le1/2$ the earlier span bound gives at most $(1+k)/2$, attained at $(1,-1,0)/\sqrt2$. For $A^2\ge3/4$ we have $W\le k\le(1+k)/2$. In between, fix $A$ and increase $C$ from zero to $B$. Then $X$ decreases since $B+C$ increases, whereas $Y=2k+(1-k)(1-A^2)-2kA(B-C)+2BC$ increases. Their difference is
+
+$X-Y=(A+B)((1-k)(A-B)-2(1+k)C)$.
+
+They meet at $C=\lambda(A-B)$ since at the upper endpoint $A/B\le\sqrt6$ and $\lambda\le1/4$. This maximizes the smaller cross bound. Substituting $w=1-B/A$ gives $A^2=1/N$ and $X=(1+k)/2+Hw^2/N$ by expansion. On the indicated range $N$ decreases strictly with $w$ since $1-w\ge\lambda w$ there (already $N<4/3$ for $w\ge4/5$). Thus $X$ increases strictly while $W$ decreases from $2k$ to $k$. The endpoint inequalities prove the asserted unique crossing and global optimum.
+
+### Unoriented signs and the upper half of the correlation range
+
+For every $k$ the same sign choice $(A,-B,C)$ maximizes both margins separately at fixed magnitudes. For the unoriented margin the exact result is
+
+$$
+\max_{\rm signs} E_i=\min\{W,4C^2,X,P,Q\},\qquad
+P=kF+(1-k)(A-B)^2+4kBC,\quad Q=kF+(1-k)(B-C)^2+4kAC.
+$$
+
+Indeed $P,Q$ bound the two adjacent cross values by the formula for $J$. Some pair has nonnegative product, giving the bound $X$. The displayed signs realize all three simultaneously.
+
+For $1/2\le k\le1$ set $a=1+2/\sqrt{1+k}$. Then
+
+$\max_u E_i=\frac4{a^2+2}$.
+
+All maximizing axes are proportional to permutations of $(a,-1,1)$ up to overall sign, allowing arbitrary signs at $k=1$. To prove this, use
+
+$E_i\le\min\{4C^2,(1+k)(\sqrt{1-2C^2}-C)^2\}$.
+
+The second bound follows from $X\le(1+k)(A-C)^2$ and $B\ge C$. The increasing and decreasing bounds meet at $C=1/\sqrt{a^2+2}$, with equality requiring $B=C$ and $A=aC$. In units of $C^2$ the within-pair bound is $8k\ge4$, and $X=4$ in these units. Also $P\ge X$ and $Q\ge X$ since $4ka\ge(1-k)(a-1)^2$. For $k<1$ the two equal magnitudes must have opposite signs, since otherwise their cross value is only $2k(a-1)^2<4$ in the same units. At $k=1$ the unboosted value already equals four. For $k<1/2$ the within-pair bound at this candidate is strictly too small, so the displayed envelope cannot be attained.
+
+### The adjacent interval
+
+For $1/5\le k\le1/2$ put $b=\sqrt{1/k-1}$ and $t=b-1$. Let $\beta$ be the unique root in $(1,2)$ of $G(b)=b^7-5b^6+b^5+11b^4-22b^3+38b^2-32b+32$. Take the root $1<v\le2$ of
+
+$(1+k)v^2-2ktv+2kt^2=4$.
+
+Normalize $(1+v,-b,1)$ and denote the resulting magnitudes by $A_0,B_0,C_0$. The optimum equals $4C_0^2$ exactly when $b\le\beta$. Indeed $0\le t\le1$, so the quadratic increases from below four to above four on the indicated interval. In units of $C_0^2$, the bounds $W,4C^2,X$ all equal four. The other two bounds suffice precisely when
+
+$(1-k)t(2v-t)\le4kb,\qquad (1-k)(v^2-t^2)\le4k(1+v)$.
+
+The second inequality follows from $b^2(v^2-t^2)/(1+v)\le b^2(4-t^2)/3\le4$ by monotonicity in $v$ then $b$. The first holds at $t=0$ and otherwise requires $v\le t/2+2/(bt)$. Substituting this positive threshold into the quadratic minus four and multiplying by $4b^2t^2(1+b^2)$ gives $(b+1)G(b)$. The quadratic has just one positive root. Also $G(1)>0>G(2)$ and $(1+x)^7G(1+1/(1+x))$ has descending coefficients $(24,172,522,837,704,226,-56,-40)$, giving uniqueness by Descartes' rule.
+
+Any competing axis reaching this value needs $A\le A_0$ and $C\ge C_0$ by the first two bounds. Thus the candidate squared magnitudes majorize the competitor's squared magnitudes by the first and second partial sums. Concavity of the square root gives $L\ge A_0+B_0+C_0$, while $A-C\le A_0-C_0$. Hence $X$ cannot increase, and equality forces the same magnitudes.
+
+### Exact level selection below one third
+
+For fixed algebraic $0<k<1/3$ evaluate the five homogeneous bounds at $(A,B,C)=(1,b,c)$ using $W=4k(b^2+c^2)$. Require each to exceed $z(1+b^2+c^2)$ with $0<c<b<1$. Strict feasibility is equivalent to $z$ lying below the optimum by continuity and density, even for boundary maximizers.
+
+Project these eight polynomial inequalities first in $c$, then in $b$. At each step retain independent factors and take leading coefficients, discriminants and pairwise resultants of distinct irreducible factors involving the eliminated variable, discarding constants. Between successive real projection roots in $z$, sample one level, then one point per open sector in $b$ and likewise in $c$. Indeed over each open base cell the roots stay simple, ordered and finite by the projection tests. Signs are constant between them, and any strictly feasible fiber contains an open set so exceptional sections cannot be its only witnesses. Thus the endpoint of feasible levels is selected exactly by real root isolation.
+
+At $k=1/10$ the optimum is the unique root in $(188674/1178383,170307/1063670)$ of
+
+$1225912793125z^4-1329295714000z^3+516519509600z^2-84875915520z+4998806784=0$.
+
+Over the rationals the two projections give 281 distinct final factors up to scaling. Only the displayed factor has a root in the closed bracket. Repeating the sector test at the rational endpoints gives feasibility on the left and infeasibility on the right.
+
+### A certificate when the first adjacent bound binds
+
+Suppose $0<k<1/3$ and a sorted unit triple $(A_0,B_0,C_0)$ gives $W=X=P=z>4k/3$ with $Q,4C_0^2\ge z$. Then the optimum is $z$ and these magnitudes are forced.
+
+Indeed any competitor attaining at least $z$ has $A\le A_0$ and $C\ge\sqrt z/2>k$. If $C\ge C_0$ the majorization argument above applies. Otherwise write $d=A-B$. At fixed $C$ we have $P=d^2-2kCd+k(1+C^2)$, convex in $d$ on the interval from zero to the gap at $A=A_0$. The zero endpoint gives at most $4k/3$. At the other endpoint increase $C$ to $C_0$ keeping $A=A_0$. The derivative of $P$ is $2[d(C/B-k)+kC(1-C/B)]$, strictly positive before the endpoint since $C>k$ and $C<B$. Thus both endpoint values were below $z$.
+
+In particular at $k=1/5$ let $\phi=(1+\sqrt5)/2$. The unit axis $(\phi,-1,\phi^{-1})/2$ gives $z=(5-\sqrt5)/10$, with $Q$ and $4C_0^2$ strictly larger by substitution. Both adjacent ratios of magnitudes equal $\phi$.
+
+At $k=1/10$ the isolated quartic root $z$ instead gives $W=P=Q=z$. In the chart $(1,b,c)$ solve these equalities after multiplying $z$ by $1+b^2+c^2$. Lexicographic elimination in $b,c,z$ gives the quartic and two monic linear equations for $b,c$ over $\mathbb Q[z]$. Reducing the remaining inequalities modulo the quartic and counting roots on the bracket gives strict slack and $0.66944<b<0.66946$, $0.46827<c<0.46830$. Normalize $(1,-b,c)$ to get magnitudes $A_0,B_0,C_0$ for this case.
+
+These magnitudes are unique. Again $A\le A_0$ and the convexity argument excludes $C<C_0$. Put $f(t)=kt+\sqrt{z-k-k(1-k)t^2}$. Since $z>0.16>k(1+A_0^2)$, completing squares in $P,Q$ forces $A-B\ge f(C)$ and $B-C\ge f(A)$ with equality for the candidate. Differentiation gives $f'<0$ on $[1/\sqrt3,A_0]$ and $f'>-1$ on $[0,1/\sqrt3]$ using $0.16<z<0.161$. Thus $B-B_0\ge C-C_0$. Any positive increase of $C$ would reduce the first gap faster than its lower bound permits. Equality forces both remaining magnitudes as well.
+
+### A local change of active bounds
+
+In the normalized chart $(1,-b,c)/\sqrt{1+b^2+c^2}$ the switch occurs at the unique root of $5k^6-92k^5+84k^4-90k^3+40k^2-12k+1$ in $(0.1,0.2)$, between $0.119247069312$ and $0.119247069313$. Lexicographic elimination of $W=P=X=Q$ after clearing the common denominator gives this polynomial up to factors of $k$ and $k-1$, with linear recovery of $b,c$. The root gives $0.650<b<0.651$, $0.465<c<0.466$ and $4C^2>W>4k/3$. Thus the first adjacent bound certificate proves uniqueness of the maximizing magnitudes here.
+
+Continue $W=P=Q=z$ from the switch down to zero, excluding zero itself. To check continuation, adjoin in turn the vanishing of the coordinate Jacobian determinant of $(W-P,W-Q)$ after clearing denominators, or of $1-b,b-c,c-0.4,b^2+c^2-0.63$. Lexicographically eliminate $b,c$ in each system. After removing powers of $k$, Sturm counts on $[0,0.12]$ are all zero. Thus compactness and the implicit function theorem continue the solution with $1>b>c>0.4$ and $b^2+c^2>0.63$. The same test gives $b-c>2k$ up to $0.1$ and $b-c>0.18$ from there to the switch, checking the latter inequality down to $0.09$ so the tests overlap and fixing signs at the switch. Hence $4C_0^2>z>1.5k$ for the normalized solution, and $X\ge z$ by the sextic exclusion and the sample.
+
+Any competitor again has $A\le A_0,C\ge C_0$ by the convexity argument. Write $e=B-C,e_0=B_0-C_0$. Raising $A$ to $A_0$ in $Q=e^2-2kAe+k(1+A^2)$ cannot decrease it. Hence $e\ge e_0$ or $e\le2kA_0-e_0$. The latter requires $k>0.1$ and $e<0.06A_0$. Since $B^2+C^2>0.63A_0^2$, this forces $C>0.53A_0$, contradicting $X\le1.12(0.47A_0)^2<z$. Thus $B-B_0\ge C-C_0$. As before $P\ge z$ forces $A-B\ge f(C)$ with equality at the candidate, since $z>1.5k$ and $C^2\le1/3$. These bounds give $f'>-1$ here, forcing identical magnitudes. At $k=0$ every axis gives zero.
+
+The branch $W=P=X$ is globally optimal from the sextic root through $1/(1+\beta^2)$. Write $U,V$ for $W-P,W-X$ after clearing the denominator and $H=\operatorname{Res}_b(U,V)$. For $0.119<k<0.245$ we have $H(k,1/3)<0<H(k,1/2)$ and $H_c>0$ between these endpoints. The linear subresultant in $b$ has negative leading coefficient there. To verify each sign substitute $k=(119+245u)/(1000(1+u))$ and for the interior $c=(1/3+v/2)/(1+v)$. Clearing positive denominators gives only coefficients of the asserted sign apart from zeros. Thus a unique continuous solution lies in this strip. It has $3/5<b<2/3$ by the golden example and zero Sturm counts for $\operatorname{Res}_c(U,V)$ at both boundary values of $b$.
+
+Now $Q-W$ stays positive after the sextic root since the elimination polynomial has no other zero here. Equality $4C^2=W$ requires $b/c=\sqrt{1/k-1}$, impossible below $1/5$ by the strip bounds. Above it the adjacent interval calculation forces the septic threshold since $P=X$ (the positive quadratic root is unique). Both inequalities thus persist up to that threshold. Finally the first adjacent bound certificate needs only $z>k(1+C_0^2)$ and $z>4k^2$ in place of $z>4k/3$, since the zero gap endpoint is bounded by $k(1+C_0^2)$. These follow from $3b^2+2c^2>1$ and $k<1/4$.
