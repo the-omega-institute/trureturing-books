@@ -849,6 +849,44 @@ Put $E=J-wm$. The corresponding $j$ inequality is $D|Y_n|+|E_n|\le2\eta\sqrt{1-m
 
 Finally add the two signed facing inequalities in the $k$ column and divide by two so its flat center cancels. The averaged alternative polar sine differs from $\sqrt{1-\ell_n^2}$ by $O(h^6)$, using the two opposite order-$a$ deviations and their order-$h^6$ midpoint shift. The flat sine differs by $O(h^5)$. These differences multiply $\sin\eta$, so $a|m_n|\le g_\eta+2\eta\sqrt{1-\ell_n^2}+o(h^6)$. Taking norms and expanding yields $\sqrt2\,g_\eta\ge a-2\eta-a\|b_0\|^2/2+o(h^6)\ge a-2\eta-2at^2+a^2+o(h^6)$. Nonnegativity gives the positive part. The fifth-order localization permits $\eta=\rho$ in this inequality, proving the matching angular lower bound.
 
+#### Signed readouts from the native integer square {#ou-zeta-transport-native-square-fold}
+
+`MODEL / ARGUED` The native row and column swaps give a shrinking right fold whose route endpoints and two signed readout settings have exact gate realizations. In the same two-route model with an unknown fixed common left frame per world, compare flat transport with Levi-Civita transport. If $h$ is the common leg length and $a=\sin(\Phi/2)$, where $\Phi$ is the Levi-Civita relative angle, then
+
+$$
+\rho=\frac{a}{2\sqrt3}+O(ah),\qquad
+g_\eta=\left(\frac a2-\sqrt3\,\eta\right)_++O_{C_0}(ah)
+\quad(0\le\eta\le C_0a),\qquad a\sim h^2/4.
+$$
+
+For error below any fixed fraction of $a/(2\sqrt3)$, the optimal full-spectrum call order is $\log(1/\alpha)/(b^2T_*h^4)$ under the inherited spectral and timing assumptions. At finite height use the sufficient cutoff at scalar precision $g_\eta/16$. Exact ambiguity begins at the true radius $\rho$.
+
+Use the square with $x=n+1$, $y=n$, $n\ge1$, $M=x^2+y^2$, and $q=(x^2,xy,xy,y^2)/M$. Write $C_{\rm s}$ for the column swap and $R_{\rm s}$ for the row swap. From $P_0=C_{\rm s}q$ to $R_{\rm s}q$, compare the direct endpoint word $R_{\rm s}C_{\rm s}$ with the two legs through $q$, using words $C_{\rm s}$ and $R_{\rm s}$ in that order. Each recorded leg is the short arc of a complete endpoint word. The two leg overlaps are $1-1/M=\cos h$ and the direct overlap is $\cos^2h$, so the logarithmic clocks agree. The square also specifies the individual gate words and their separately charged instruction times. [Native integer square and instruction clocks](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-integer-square-observers)
+
+At $q=e^{i\theta}e^{j\theta}$ with $2\theta=\pi/2-h$, the outgoing column and row body axes are $p=i\sin h+k\cos h$ and $j$. Their normal $N=j\times p=i\cos h-k\sin h$ gives a constant ambient unit normal $qN$ along the triangle. Its body coordinate at $P_0=q e^{hp}$ is $e^{-hp}N=\cos h\,N-\sin h\,j$. The normal is parallel along each arc, and the rotation around it from the two transports has magnitude $\Phi=2\arctan(\tan^2(h/2))$ by spherical excess. Thus the relative rotation $U$ at the starting point has unit axis $i+O(h)$ up to sign, and half-angle sine $a\sim h^2/4$. [Right-triangle transport angle](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+To obtain readout settings, prepare fresh copies of the same calibrated launch spinor $P_0$. For each copy use one gate with left and right trigram sign triples $(-++,+--)$ or $(+++,++-)$. If the gate is $G$, its body axis is the Hopf image of $\bar P_0G(P_0)$. At the limit $P_*=(1+i+j+k)/2$ the two axes are $j,k$. This follows by conjugating the left factors of the addresses $(++-,+--)$ and $(+++,++-)$ at seed $1$ by $P_*$, leaving the right factors fixed. At the actual $P_0$, multiplication gives overlap $1/2+xy(x+y)/M^2$ for both gates, strictly between zero and one since $xy\le M/2$ and $x+y<M$. As $P_0=P_*+O(h)$, the resulting axes $v_j,v_k$ differ from $j,k$ by $O(h)$. Use those two oriented axes for both input and analyzer in the calibrated nominal frames, with independently selectable and repeatable pairs at each route label. [Guarded settings at seed \(1\)](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+For the minimax calculation write the flat effective rotations as $A,A$ and the alternative rotations as $B U^{-1/2},B U^{1/2}$, where $A,B$ range independently over $SO(3)$ and $U^{1/2}$ is the short square root. The two flat transports agree, and the common left frame in each world permits this reparametrization. Let $P$ select coordinates $j,k$, and let $V$ have columns $v_j,v_k$. Put $L=PBP^{\mathsf T}$ and let $J$ denote rotation by $\pi/2$ in the $j,k$ plane. The alternative blocks $X_\pm=V^{\mathsf T}B U^{\pm1/2}V$ satisfy
+
+$$
+X_\pm=V^{\mathsf T}BV\ \pm aLJ+O(ah),
+\qquad
+\|X_+-X_-\|_{\rm F}=2a\|L\|_{\rm F}+O(ah).
+$$
+
+Here $U^{\pm1/2}=I\pm a[i]_\times+O(ah)$ with the sign of the axis chosen consistently, $[i]_\times z=i\times z$, and $V=P^{\mathsf T}+O(h)$. Reversing the axis interchanges the signs. The block of two rows and two columns always satisfies $1\le\|L\|_{\rm F}^2=1+B_{ii}^2\le2$.
+
+For the upper bounds choose $A=B$ with all four entries of $L$ equal to $1/2$. Such a rotation fixes $(j+k)/\sqrt2$ and sends $(k-j)/\sqrt2$ to $i$. Each center scalar difference has magnitude $a/2+O(ah)$. The centers are $1/2+O(h)$, so each polar difference is $a/\sqrt3+O(ah)$ and each facing endpoint moves by $(\sqrt3/2)\eta+O_{C_0}(ah)$. These give the stated upper bounds.
+
+At frames minimizing $g_\eta$, each center discrepancy is $O_{C_0}(a)$ by the upper bound and the fact that each interval point lies within $\eta$ of its scalar center. Thus all three center blocks are $L+O_{C_0}(h)$ entrywise. Each block $Z$ has vector of polar sines of Euclidean norm $\sqrt{4-\|Z\|_{\rm F}^2}=\sqrt{4-\|L\|_{\rm F}^2}+O_{C_0}(h)$. For all four coordinates together, any move from this center block to a block of reports costs at most $\eta$ times that norm plus $O(\eta^2)$, by Taylor expansion of cosine in angle, including clipped intervals. Connect the two alternative centers through the shared flat center by choosing closest interval points on each label. There are four center-to-report moves and two interval gaps, each gap of Frobenius norm at most $2g_\eta$. Therefore
+
+$$
+2a\|L\|_{\rm F}\le4\eta\sqrt{4-\|L\|_{\rm F}^2}+4g_\eta+O_{C_0}(ah).
+$$
+
+Using $\|L\|_{\rm F}\ge1$ and $g_\eta\ge0$ gives the matching scalar lower bound. The angular upper bound allows $\eta=\rho=O(a)$, where $g_\rho=0$, so the same inequality gives the angular lower bound. Since $h^2\sim2/M$ on these primitive integer preparations, the geometric call factor is also of order $M^2$.
+
 #### Complementary connections on mirrored folds
 
 For the two reflected folds, compare $\mu=1-\lambda$ with $0<\lambda<1$, $\lambda\ne1/2$. The two parameters have equal principal angles for their relative rotations. Their labeled relative rotations are separated by
