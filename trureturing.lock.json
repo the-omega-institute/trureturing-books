@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "0e76509f4777b23fab61ab6b5b2fa258fe8a435a",
-  "pinned_at": "2026-12-13T20:48:14Z",
+  "pinned_at": "2026-12-13T21:21:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35213,6 +35213,19 @@
       "statement_id": "sha256:5c5eb2eccd84b985c557cacaeecb9fd8f28c87060c42be852dcd73bfe4b2f07b",
       "line": 251,
       "signature": "lemma von_neumann_entropy_basisPinchingState (rho : DensityState n) : vonNeumannEntropy (basisPinchingState rho) = -(∑ i, (densityMatrix rho i i).re * Real.log (densityMatrix rho i i).re)"
+    },
+    "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff.clipping_threshold": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff",
+      "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverAsymmetricCutoff.clipping_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:5189d38eaa8e1d7a6df8bb9ec706202bd95f287dbb4e41d63d629d9518484a8e",
+      "line": 514,
+      "signature": "theorem clipping_threshold (N : ℕ) (hN : 1 ≤ N) {a b : ℝ} (ha : 0 < a) (ha' : a < 1) (hb : 0 ≤ b) (hba : b ≤ a) : let d : ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand.minimax": {
       "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand",
