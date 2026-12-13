@@ -107,7 +107,7 @@ bounds the last term between $0$ and $|a|^4/h^6$. Integrating $h^{-2}$, $h^{-4}$
 
 :::
 
-In the cyclic trace integral, each edge pairs two consecutive output coordinates with one input coordinate. Its phase difference shrinks as that input moves farther from the cutoff. Around the whole cycle, the numbers of rising and falling edges control the attainable phase.
+For a nonzero real shift $a$, set $b=|a|$. In the cyclic trace integral, each edge pairs two consecutive output coordinates with one input coordinate. The identity $a-i(u+v)=-i(u+v+ia)$ makes the constant phases of the two factors on each edge cancel. Summing the edge phases gives the real-valued phase $-\operatorname{sgn}(a)\Theta$ of the cyclic product, with $\Theta$ defined below. The magnitude of each edge phase difference shrinks as its input moves farther from the cutoff. Around the whole cycle, the numbers of rising and falling edges control the attainable phase.
 
 ::: {.lemma #lem-ou-cauchy-tail-cycle-phase-range lean="D5/S3/Analytic/Fourier/CauchyCornerTailPhase.cauchy_corner_tail_phase_range" title="Exact cyclic phase range of the half-line Cauchy tail"}
 

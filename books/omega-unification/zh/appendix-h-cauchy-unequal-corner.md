@@ -107,7 +107,7 @@ $$
 
 :::
 
-在循环迹积分中，每条边把两个相邻的输出坐标与同一个输入坐标配对。单条边的相位差会随输入远离截点而减小。沿整个循环相加后，上升边与下降边的数量决定了可达到的相位范围。
+对非零的实平移 $a$，令 $b=|a|$。在循环迹积分中，每条边把两个相邻的输出坐标与同一个输入坐标配对。由 $a-i(u+v)=-i(u+v+ia)$，每条边的两个因子中的常数相位相消。沿边相加得到循环乘积的一支实值相位 $-\operatorname{sgn}(a)\Theta$，其中 $\Theta$ 如下定义。单条边的相位差的绝对值会随输入远离截点而减小。沿整个循环相加后，上升边与下降边的数量决定了可达到的相位范围。
 
 ::: {.lemma #lem-ou-cauchy-tail-cycle-phase-range lean="D5/S3/Analytic/Fourier/CauchyCornerTailPhase.cauchy_corner_tail_phase_range" title="半线 Cauchy 尾的精确循环相位范围"}
 
