@@ -361,4 +361,31 @@ At low energy the local Hessian comparison retains three nonnegative terms. They
 Write $m_g=\min(\rho/c,1-g)$ and set $x=|m-m_g|/(t y_*)$ and $k=(-W)_+/y_*$. The radial loss controls $x^2+2kx$ on the scale $t^2y_*^2$. The optimizer equation bounds $P(W)/y_*^2$ by a constant times $1+k$. Consequently $x^2+2kx\le C_1\Delta(1+k)$. For $k\le1$ use the quadratic term. For $k\ge1$ the linear term gives $x\le C_1\Delta$, which also gives an $O(\sqrt{\Delta})$ bound for small $\Delta$. Finally, $|m_g-m_*|\le|g-t y_*|$ by the Lipschitz property of the maximum. The full proof is checked by the Lean kernel.
 :::
 
-The estimate applies to actual samples arbitrarily close to the infimum, including at the cap switch and for both pure weights. Optimality of the two finite-scale exponents for the actual Hessian remains open.
+The estimate applies to actual samples arbitrarily close to the infimum, including at the cap switch and for both pure weights.
+
+## The Depth Exponent Is Optimal
+
+::: {.theorem #thm-app-m-nyman-finite-scale-depth-exponent title="A feasible sample family attaining the square-root depth scale" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleDepthSharpness.finite_scale_depth_exponent_witness"}
+Fix $c=\rho$ and $s=0$. Let $z=y(0)>0$ be the minimizer of $F_0(y)=(A+D)y^2+b/y^3$ and put $P(0)=F_0(z)$. For all sufficiently small $\varepsilon>0$, the choice
+$$
+t=\varepsilon^3,\qquad g=t z(1+\varepsilon),\qquad
+m=1-g,\qquad d=(1,-1)/\sqrt2
+$$
+gives a feasible sample with depths $u=m-g$ and $v=m+g$. For this sample, with actual Hessian $H$ and infimum $Q(\rho,t,0)$, there is a constant $C\ge0$ such that
+$$
+0<\Delta=t+\frac{H-Q(\rho,t,0)}{t^2P(0)}\le C\varepsilon^2,qquad
+\left|\frac{g}{t z}-1\right|=\frac{|m-(1-t z)|}{t z}=\varepsilon .
+$$
+:::
+
+::: proof
+The scalar stationarity equation is $2(A+D)z^5=3b$. For $r=1+\varepsilon$, substitution gives
+$$
+\frac{F_0(rz)-P(0)}{P(0)}
+=(r-1)^2\frac{3r^3+6r^2+4r+2}{5r^3}
+\le 3\varepsilon^2.
+$$
+The anti-diagonal upper estimate at the perturbed gap and the lower bound on the actual infimum have relative error of order $t$. Since $t=\varepsilon^3$, their errors fit inside a quadratic bound. Both depth equalities follow from the explicit sample. Lean checks the feasibility and the stated inequalities.
+:::
+
+For any $\alpha>1/2$, the ratio of either depth error to $\Delta^\alpha$ is at least $C^{-\alpha}\varepsilon^{1-2\alpha}$ and is unbounded as $\varepsilon\downarrow0$. This proves optimality of the depth exponent in [@thm-app-m-nyman-finite-scale-localization]. The sample uses the anti-diagonal direction, whose component sum is zero. The optimal directional exponent remains open.
