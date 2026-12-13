@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "73d2dc34ae9df623ccc596b2a61ed087ecd3ad31",
-  "pinned_at": "2026-12-13T09:17:32Z",
+  "commit": "b20193d4c17d7406cf8418fbead1605f32967903",
+  "pinned_at": "2026-12-13T10:15:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1586,6 +1586,19 @@
       "statement_id": "sha256:d492fe8d5e699ecbd2790de683f15597bebe2925f7bcf2578f7345f930aec822",
       "line": 888,
       "signature": "theorem cauchy_corner_far_tail_second_correction (a m N : ℝ) (ha : 0 < a) (hm : 0 < m) (hN : 0 < N) (hδ : Real.sqrt (a ^ 2 + m ^ 2) / N ≤ 1 / 8) : ∃ (hK : MemLp (tailKernel a m (Ioi N)) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel a m (Ioi N)) hK)), |traceNorm (integralKernelOp vol (tailKernel a m (Ioi N)) hK) hT / Real.sqrt (m / N) - (1 - m / (6 * N) + (3 * m ^ 2 / 40 - a ^ 2 / 6) / N ^ 2)| ≤ 5 * (Real.sqrt (a ^ 2 + m ^ 2) / N) ^ 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerTailZero.cauchy_corner_tail_zero_trace_norm": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTailZero",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTailZero.cauchy_corner_tail_zero_trace_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:f957f608b1f0bcf6d185fe0e7090d947847aae628aada5ddea14329014297ff8",
+      "line": 332,
+      "signature": "theorem cauchy_corner_tail_zero_trace_norm (m N : ℝ) (hm : 0 ≤ m) (hN : 0 < N) : ∃ (hK : MemLp (tailKernel 0 m (Ioi N)) 2 volPair) (hD : IsTraceClass (integralKernelOp vol (tailKernel 0 m (Ioi N)) hK)), traceNorm (integralKernelOp vol (tailKernel 0 m (Ioi N)) hK) hD = Real.log (Real.sqrt (1 + m / N) + Real.sqrt (m / N))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -54,6 +54,23 @@ $$
 
 :::
 
+正则化参数为零时，迹范数的精确值只取决于比值 $m/N$。
+
+::: {.lemma #lem-ou-cauchy-tail-zero-trace-norm lean="D5/S3/Analytic/Fourier/CauchyCornerTailZero.cauchy_corner_tail_zero_trace_norm" title="Cauchy 尾部在零正则化时的精确迹范数"}
+
+设 $m\ge0$、$N>0$。令 $D_0$ 为复 Lebesgue 空间 $L^2(\mathbb R)$ 上的积分算子，其核在 $(0,m)\times(N,\infty)$ 上为 $i/(u+v)$，在其余位置为零。该核平方可积，$D_0$ 为迹类，且
+$$
+\|D_0\|_1=\log\!\left(\sqrt{1+m/N}+\sqrt{m/N}\right)=\operatorname{arsinh}\sqrt{m/N}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-zero-trace-norm}
+
+当 $m>0$ 时，令 $h=\sqrt{m(m+N)}$、$k=h-m$、$b=(h+m)/(h-m)$。代换 $r=2h/(u+k)-1$ 与 $s=2h/(v-k)+1$ 把两侧的支撑区间分别变为 $(1,b)$。对 $t>0$，用相应的雅可比平方根为拉普拉斯特征 $e^{-rt}$ 和 $e^{-st}$ 加权。所得特征算子 $F$、$G$ 满足 $D_0=iF^*G$。代换表明，时间变量上的两个 Gram 算子相等，即 $FF^*=GG^*$。因此 $(F^*G)^*(F^*G)=(G^*G)^2$，从而 $|D_0|=G^*G$。对输入特征的模平方先沿 $t$ 积分，再沿 $s$ 积分，得到 $\operatorname{tr}(G^*G)=\int_1^b(2s)^{-1}\,ds=\tfrac12\log b$。由 $b=(\sqrt{1+m/N}+\sqrt{m/N})^2$ 即得公式。当 $m=0$ 时，输出区间为空，迹范数为零。
+
+:::
+
 尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
 
 $$

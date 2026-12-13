@@ -54,6 +54,23 @@ On the support of either kernel, $|(r-i(u+v))^{-1}|\le v^{-1}$, which gives squa
 
 :::
 
+At zero regularization the trace norm has an exact value depending only on $m/N$.
+
+::: {.lemma #lem-ou-cauchy-tail-zero-trace-norm lean="D5/S3/Analytic/Fourier/CauchyCornerTailZero.cauchy_corner_tail_zero_trace_norm" title="Exact trace norm of the Cauchy tail at zero"}
+
+Let $m\ge0$ and $N>0$. On complex Lebesgue $L^2(\mathbb R)$ let $D_0$ have kernel $i/(u+v)$ on $(0,m)\times(N,\infty)$, extended by zero. The kernel is square integrable, and $D_0$ is trace class with
+$$
+\|D_0\|_1=\log\!\left(\sqrt{1+m/N}+\sqrt{m/N}\right)=\operatorname{arsinh}\sqrt{m/N}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-zero-trace-norm}
+
+For $m>0$, set $h=\sqrt{m(m+N)}$, $k=h-m$, and $b=(h+m)/(h-m)$. The substitutions $r=2h/(u+k)-1$ and $s=2h/(v-k)+1$ take the two active intervals onto $(1,b)$. Use the respective square-root Jacobians to weight the Laplace features $e^{-rt}$ and $e^{-st}$ for $t>0$. The resulting feature operators $F$ and $G$ satisfy $D_0=iF^*G$. Substitution shows that their two Gram operators on the time variable agree, $FF^*=GG^*$. Thus $(F^*G)^*(F^*G)=(G^*G)^2$ and $|D_0|=G^*G$. Integrating the squared input feature first in $t$ and then in $s$ gives $\operatorname{tr}(G^*G)=\int_1^b(2s)^{-1}\,ds=\tfrac12\log b$. Since $b=(\sqrt{1+m/N}+\sqrt{m/N})^2$, this gives the formula. For $m=0$ the output interval is empty, so the norm is zero.
+
+:::
+
 The tail estimate controls the error from the part of the longer side beyond the square. On the square itself, use the shifted Carleman operator for comparison. For real $a>0$ and $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
 
 $$
