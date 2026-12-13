@@ -132,6 +132,32 @@ Alternate the outputs between two levels approaching $0$ and $m$. Put inputs app
 
 :::
 
+The parameters $a$ and $-a$ in the two Cauchy factors of the alternating product also admit a joint continuation. Take $a=i(N-\delta)$ with $0\le\delta\le N$ and write $v=N+w$. The two denominators become $u+w+\delta$ and $2N+x+w-\delta$. The factorization below determines how the signs of the finite kernel minors depend on the coordinate orders.
+
+::: {.lemma #lem-ou-cauchy-tail-ordered-minors lean="D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization" title="Sign factorization of the Cauchy tail minors"}
+
+Let $k\ge0$ and let $A,C$ be two $k$-tuples of positive real numbers. Write $V(Y)=\prod_{i<j}(Y_j-Y_i)$. Then
+$$
+\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k}
+ = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
+$$
+where
+$$
+J(A,C)=\frac1{k!}\int_{(0,\infty)^k}
+ \frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}
+ \,dW .
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-ordered-minors}
+
+Termwise integration of the product of two finite Cauchy determinant expansions gives $k!$ times the determinant on the left. The finite Cauchy formula supplies the two exterior difference products and $V(W)^2$. On the box $2i-1<W_i<2i$, the coordinates of $W$ are pairwise distinct. The integrand there is strictly positive, with positive denominators. The full proof is checked by the Lean kernel.
+
+:::
+
+The minor therefore has the sign of $V(A)V(C)$. A repeated entry in either tuple makes the minor vanish. For output and input coordinates $U,X$ that are each strictly increasing in $(0,m)$, set $A_i=U_i+\delta$ and $C_i=2N+X_i-\delta$ to get a strictly positive minor. This covers the endpoints $\delta=0$ and $\delta=N$.
+
 The tail estimate controls the error from the part of the longer side beyond the square. On the square itself, use the shifted Carleman operator for comparison. For real $a>0$ and $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
 
 $$

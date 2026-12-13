@@ -132,6 +132,32 @@ $$
 
 :::
 
+还可以把交错乘积中两个 Cauchy 因子的参数 $a$ 与 $-a$ 一起延拓。取 $a=i(N-\delta)$，其中 $0\le\delta\le N$，并写成 $v=N+w$，两个分母分别变成 $u+w+\delta$ 和 $2N+x+w-\delta$。下面的分解给出了这些核的有限子式怎样随坐标次序变号。
+
+::: {.lemma #lem-ou-cauchy-tail-ordered-minors lean="D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization" title="Cauchy 尾子式的符号分解"}
+
+设 $k\ge0$，$A,C$ 是两组长为 $k$ 的正实数，记 $V(Y)=\prod_{i<j}(Y_j-Y_i)$。则
+$$
+\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k}
+ = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
+$$
+其中
+$$
+J(A,C)=\frac1{k!}\int_{(0,\infty)^k}
+ \frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}
+ \,dW .
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-ordered-minors}
+
+把两个有限 Cauchy 行列式展开后逐项积分，所得等于左边行列式的 $k!$ 倍。有限 Cauchy 行列式公式给出两个外部差乘积和 $V(W)^2$。在 $2i-1<W_i<2i$ 的长方体内，$W$ 的坐标两两不同，因此正分母下的被积函数严格为正。完整证明由 Lean 内核检查。
+
+:::
+
+子式的符号因此等于 $V(A)V(C)$ 的符号。若任一坐标组含有重复值，子式为零。若输出和输入坐标 $U,X$ 各自严格递增且位于 $(0,m)$，取 $A_i=U_i+\delta$、$C_i=2N+X_i-\delta$，得到严格正子式。这个结论也覆盖 $\delta=0$ 和 $\delta=N$。
+
 尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
 
 $$
