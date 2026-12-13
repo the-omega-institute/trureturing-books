@@ -688,7 +688,7 @@ This classifies complete future laws, rather than one-step averaged rows or iden
 **When does the joint age/mark posterior suffice?** Impose the further contract that the pending edge
 has no advance preview and that, conditional on $x,z,A=a$, its only revealed information is survival.
 Completed records from the original epoch start and the phase preparations above satisfy this contract;
-other encoded preparations require their own check.
+other encoded preparations require their own check. Disclosure of pending addresses instead uses the [complete addressed density](appendix-h-native-record-posteriors.md#ou-native-record-density-section), retaining P8 length bias, age, and terminal selection without resetting the old posterior at an epoch.
 Put $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$. For $0\le a<\max T_O$ this is strictly positive, and
 
 $$
