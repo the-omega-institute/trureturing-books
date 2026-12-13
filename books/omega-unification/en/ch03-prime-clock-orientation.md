@@ -527,3 +527,105 @@ Use the [six-prime gate labels and constant-speed arcs](ch03-s04-s10-spinor-cloc
 Here is the finite enumeration. Store a pair of doubled Hurwitz units modulo simultaneous negation. Starting at identity multiply on the left by each of the 64 pairs at every step. Breadth first search visits 288 actions. For each transition compute the six overlaps of the old and new images of the first six orbit points, since the others are antipodes. Map $1,1/2,0,-1/2,-1$ to $0,2,3,4,6$ in arc units $\pi/6$. Retain each action and cumulative six-vector through depth three. No constant vector is then available for every power. For synchronized legs discard nonconstant transition vectors and retain the entire sequence of common entries. At depth four no profile is shared by all powers, though each power has a profile summing to ten. At depth five the shared profiles include $(2,2,2,3,3)$. These recursions are exhaustive since the current action determines all successor costs.
 
 Even this last profile allows the identity words $(6006,1001,1001,1,5005)$ and $(5,5,30,1,5005)$ in execution order. From $1$ their first boundary readings $qi\bar q$ are $-j$ and $-k$. Synchronized endpoints and clocks therefore leave an intermediate Hopf distinction.
+
+### Two intermediate observations {#ou-prime-samples}
+
+Fix profile $(2,2,2,3,3)$ and supply the signed final power as side information. Exactly 160 words meet the profile on the cyclic orbit and end at one of the twelve powers. Two fixed intermediate times suffice and are necessary for identification by full Hopf directions. The only possible pair of legs is the second and fourth.
+
+Write $Q(p)=pi\bar p$. On a leg from $p$ to $q$ sample the normalized direction of $ap+bq$ with positive coefficients. The known length fixes the denominator. The numerator satisfies
+$$
+Q(ap+bq)=a(a-b)Q(p)+abQ(p+q)+b(b-a)Q(q).
+$$
+Thus both endpoints and the midpoint determine every reading on a leg. Enumerate the words by retaining every prefix with the required next arc on all six non-antipodal representatives. Group by final power and the three readings per chosen leg on all representatives. No single leg and no pair except legs two and four gives 160 classes. Even on these two legs, using one fixed representative throughout gives only 140 classes for indices zero and three and 158 for the others.
+
+For both legs choose $a:b=1:2$ and use preparations $1,T(1)$. The formula gives all 160 classes. The ratio specifies vector coefficients, with the sampling time determined by constant speed. Sampling both midpoints instead gives only 152 classes even on the whole orbit.
+
+The final power need not be supplied. Drop its index from every key and retain only observed Hopf directions. The largest class count for a single complete leg is 44, and for any pair other than the second and fourth it is 128. For the second and fourth together one fixed orbit input gives 96 or 148 classes even with complete leg data. Yet the same two preparations at the same two times distinguish all 160 words.
+
+In these twelve scalar coordinates the minimum pairwise maximum-norm distance is $3/7$. For each doubled endpoint pair $P,Q$ evaluate the Hopf numerator at $P+2Q$, dividing by its squared norm, 28 on leg two and 20 on leg four. Exact comparison of all 12720 pairs gives the stated distance. Hence arbitrary coordinate errors strictly below $3/14$ allow unique nearest decoding. At equality the coordinate midpoint of a closest pair is ambiguous when reports need not be unit vectors.
+
+### Optimal placement for the two preparations {#ou-prime-placement}
+
+Keep $1,T(1)$ and the two fixed sampling times as design variables only in their positions along legs two and four. The largest minimum coordinate separation is $1/\sqrt3$. Use endpoint weights $1:(1+\sqrt3)$ on leg two and $1:2$ on leg four. The sharp strict error threshold becomes $1/(2\sqrt3)$.
+
+Indeed put $t=b/a$ on leg two and $D=1+t+t^2$. Three pairs identical throughout leg four have respective maximum coordinate differences on leg two
+$$
+t^2/D,\qquad |1-t^2|/D,\qquad (1+2t)/D.
+$$
+The first is at most $1/3$ for $0\le t\le1$. For $t\ge1$ the second increases and the third decreases. Their intersection forces the unique optimal second-leg ratio $t=1+\sqrt3$.
+
+For attainment the replay groups all word pairs into 1249 constraints after dropping duplicate and sign-reversed coordinate polynomials within each leg. At the proposed ratios each constraint contains a numerator of absolute value at least $3+2\sqrt3$ on leg two or $5/\sqrt3$ on leg four, with denominators $6+3\sqrt3$ and $5$ respectively. Signs in the quadratic field are tested by integer squaring after checking the signs of the two terms.
+
+### Changing the preparation pair {#ou-prime-preparation-pairs}
+
+Index orbit representatives by $T^j(1)$ for $0\le j<6$. Even the entire orbit cannot improve the two-time separation $1/\sqrt3$. Three pairs indistinguishable on leg four give upper bounds
+$$
+|1-t^2|/D,\qquad (1+2t)/D,\qquad (t^2+2t)/D.
+$$
+The last two exchange under reciprocation, so the previous upper bound for $t\ge1$ suffices.
+
+Of the fifteen preparation pairs, twelve attain this bound. Use the previous ratios except for $(1,2),(4,5)$ where both ratios are reciprocated. The pair $(0,3)$ leaves a collision throughout both legs. For $(1,4),(2,5)$ a further witness identical on leg four bounds separation by $2t/D$. Intersecting with $|1-t^2|/D$ gives maximum possible separation $2/(1+2\sqrt2)$, attained at second-leg ratio $1+\sqrt2$ and fourth-leg ratio $2$. The replay checks each pair by the same signed polynomial comparison, using the quadratic field of the chosen ratio.
+
+### Feedback in chronological order {#ou-prime-feedback}
+
+Even with all orbit preparations, choosing the second time from the first noisy report cannot raise the sharp strict coordinate error threshold $1/(2\sqrt3)$ for two chronological samples. Reports may have arbitrary coordinate errors and need not lie on the sphere.
+
+Group words by the full first sampled leg, using both endpoints and its midpoint. Call a union of groups ambiguous if every allowed second leg has two distinct words in the union agreeing throughout that leg. The pair may depend on the leg. For each starting leg except the second, enumeration gives an ambiguous single group even with the starting leg itself and every later leg allowed.
+
+For a start on leg two, enumerate pairs of groups whose union is ambiguous even allowing all five legs. The three whole-orbit bounds above each occur as the distance between two such groups at the first time. Hence for any first position some ambiguous union admits the same first report within $1/(2\sqrt3)$ of every member, by taking the coordinate midpoint. Whatever second time the rule selects, two members then agree exactly. The fixed schedule already attains the strict threshold.
+
+### Feedback with replay {#ou-prime-replay}
+
+Allow the same word to be replayed at an earlier time. The sharp strict coordinate error threshold rises to $1/2$. Use the three preparations indexed by $0,1,3$. At the fourth midpoint the 32 distinct full fourth-leg classes have pairwise maximum-norm distances at least one. Decode the class, then sample the second midpoint for the 28 classes where its minimum distance is at least one. In the remaining four use the start of leg two, again with minimum distance at least one. Each nearest decision is unique for errors strictly below the threshold.
+
+For optimality even with all preparations, a first query on leg one, three or five has an ambiguous single group allowing every replay leg. The earlier leg-two obstruction also allowed every leg. For leg four the enumeration supplies two ambiguous unions of two groups each. At endpoint weight ratio $1:t$ their respective intergroup distances are
+$$
+\frac{\max(2,2t)}{1+t^2},\qquad\frac{\max(2t,2t^2)}{1+t^2}.
+$$
+For $t\ge1$ the first is at most one and for $0\le t\le1$ the second is at most one. Taking the coordinate midpoint again prevents guaranteed identification at equality.
+
+### Replay with two fixed preparations {#ou-prime-replay-two}
+
+Keep the same pair of orbit inputs for both queries. The best strict coordinate error threshold over such pairs is $1/(2\sqrt2)$. Three fixed orbit inputs are therefore necessary to reach $1/2$.
+
+Only a first query on leg four can improve the chronological bound, since the other obstructions already allow every replay leg. For each of the fifteen input pairs, grouping by its projected fourth-leg data gives two groups with ambiguous union whose first-report distance is
+$$
+\frac{\max((1-t)^2,|1-t^2|)}{1+t^2}=\frac{|1-t^2|}{1+t^2}.
+$$
+The previous whole-orbit obstructions still apply after projection and give a second upper bound on the distance of an ambiguous pair of groups, $2t/(1+t^2)$. The squares of these bounds sum to one, so the midpoint argument applies at the claimed threshold.
+
+Use indices $0,2$ and first sample leg four at $t=1+\sqrt2$. The 32 groups have pairwise distances at least $1/\sqrt2$. For each decoded group choose the first of the start, midpoint and end of leg two with within-group minimum distance at least $1/\sqrt2$. Exact enumeration verifies existence for every group. For the first test the denominator is $4+2\sqrt2$ and the required absolute numerator is $2+2\sqrt2$. The replay comparisons use squared rational coordinates.
+
+### Changing inputs on replay {#ou-prime-changing-inputs}
+
+To reach the strict threshold $1/2$ the sharp worst-case input counts are three on the first query and two on replay. Indeed the preceding fifteen fourth-leg obstructions persist when grouping by the first pair but testing ambiguity on the full orbit. Hence even unlimited orbit inputs on replay leave the first-pair threshold at $1/(2\sqrt2)$. Conversely, after the three-input fourth midpoint has identified the class, each of the 32 classes admits a pair and a choice among the start, midpoint and end of leg two giving minimum distance at least one.
+
+For the remaining lower bound, one eight-word class agrees throughout leg four on the entire orbit. With any one replay input every other leg except the second has a collision within this class. On leg two write the vector weights as $1-u,u$. Divide $[0,1]$ into 64 equal parts. For each input and each part, enumeration finds a pair whose three absolute coordinate differences stay strictly below one. For each numerator difference the common denominator plus and minus that difference have strictly positive quadratic Bernstein coefficients on the part. These are the symmetric bilinear form evaluated on the two endpoint weight vectors in all three unordered combinations. Thus a common noisy replay report is possible with errors strictly below half, ruling out a single replay input.
+
+### A single feedback bit {#ou-prime-feedback-bit}
+
+For this profile the two replay preparations can be fixed in advance. A distinct pair of indices from $0,\ldots,5$ works at the strict threshold $1/2$ exactly when the indices have the same parity. In particular the initial triple $0,1,3$ already contains the usable pair $1,3$.
+
+For each of the six same-parity pairs and every fourth-leg class, exact comparison gives minimum coordinate distance at least one at the start or midpoint of leg two. Send one bit selecting a successful time. No feedback bit would give a fixed two-time schedule, excluded by the whole-orbit bound. For each of the nine mixed-parity pairs the enumeration finds a fourth-leg class with collisions on every other leg except the second and verifies the preceding Bernstein obstruction on leg two for all six reported coordinates. That class agrees throughout leg four even on the full orbit. Together with the earlier obstruction to starting elsewhere this rules out every mixed-parity pair.
+
+### All synchronized profiles {#ou-prime-profiles}
+
+Allow all six orbit representatives at the first time. Fix the replay pair before observing, but choose its sampling time from the first report. At strict coordinate error below $1/2$, the following list is exhaustive. Each profile has 160 words, the digits give arc lengths in units of $\pi/6$, and 02 denotes indices zero and two. Exactly six profiles obey the parity criterion.
+
+| Profiles | Successful replay pairs |
+|---|---|
+| 22233, 22323, 22332, 22333, 23223, 32223 | 02, 04, 13, 15, 24, 35 |
+| 23232, 23233, 23322 | $\varnothing$ |
+| 23323, 32232, 32233, 32322, 32323 | 03 |
+| 23332, 32332, 33222, 33223 | 12, 45 |
+| 33232, 33322 | 03, 12, 14, 25, 45 |
+
+For each possible first leg group by its complete traces. For sufficiency test endpoint coefficient ratios $1:0,1:1,0:1,1:2,2:1,1:3,3:1$. A collection of groups can share one first report exactly when all pairwise coordinate distances in maximum norm are below one, by taking the midpoint of each coordinate range. Recursively include or omit each group, retaining only compatible groups on inclusion. Each possible collection must admit one replay boundary or midpoint separating every pair of candidate words by at least one.
+
+For exclusion divide each leg into sixteen equal cells of the normalized endpoint weight. Use the preceding Bernstein test to certify strict distance below one throughout a cell. For every first cell find a collection compatible throughout it such that on every replay cell some pair of words in the collection stays strictly below unit distance on the fixed replay inputs. The pair may vary by cell. This rules out arbitrary replay times. The integer replay checks that the two tests decide all 300 cases.
+
+### Minimum first-query inputs {#ou-prime-first-inputs}
+
+At the same strict error threshold $1/2$, all admissible replay pairs for a given profile share a minimum-size first input set. For 22233 take 013. For 22332, 22333, 23223, 23323, 23332, 32232, 32233 and 33232 take 0123. For every remaining profile with an admissible pair take 012. Thus 31 of the 59 admissible combinations require three inputs and 28 require four.
+
+Repeat the preceding compatibility test using only those coordinates at the first query. For the lower bound repeat the cell exclusion with every first input set one smaller, keeping the replay pair unchanged. Full-leg groups can still be used because their members remain identical on projection. Every smaller set is excluded by extension to a tested set. In particular 22233 and 23223 have equal total time and the same admissible replay pairs, yet the latter requires one more first input.
