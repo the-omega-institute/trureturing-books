@@ -71,6 +71,42 @@ $$
 
 :::
 
+同一个尾算子的 Hilbert–Schmidt 范数平方给出了带符号频移之间的精确比较。
+
+::: {.lemma #lem-ou-cauchy-tail-first-squared-moment lean="D5/S3/Analytic/Fourier/CauchyCornerTailMoment.cauchy_corner_tail_first_squared_moment" title="Cauchy 尾的第一平方谱矩"}
+
+设 $m\ge0$，$N>0$，$a\in\mathbb R$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $D_a$ 的核在 $(0,m)\times(N,\infty)$ 上为 $1/(a-i(u+v))$，在矩形外延拓为零。对每个 $a$，该核都平方可积，Gram 算子 $D_a^*D_a$ 属于迹类。记 $E(a)=\operatorname{Re}\operatorname{tr}(D_a^*D_a)$，则
+$$
+E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2},
+\qquad E(0)=\log(1+m/N).
+$$
+对任意 $a,c\in\mathbb R$，成立
+$$
+E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{且}\ |a|<|c|,
+\qquad
+E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{或}\ |a|=|c|.
+$$
+对每个带符号频移，扣除二次项后的余项满足
+$$
+0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr]
+\le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-first-squared-moment}
+
+Gram 算子的迹等于核的模平方积分。被积函数只通过 $a^2$ 依赖于频移。若 $|a|<|c|$，则矩形上对应于 $a$ 的被积函数严格较大。当 $m>0$ 时矩形的测度为正。当 $m=0$ 时，每个频移下的积分都是零。
+
+记 $h=u+v$。利用标量恒等式
+$$
+\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4}
++\frac{a^4}{h^4(h^2+a^2)}
+$$
+可将末项夹在 $0$ 与 $|a|^4/h^6$ 之间。对 $h^{-2}$、$h^{-4}$、$h^{-6}$ 先关于 $v$ 积分，再关于 $u$ 积分，即得到对数和两个端点差。完整证明由 Lean 内核检查。
+
+:::
+
 尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
 
 $$
