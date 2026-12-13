@@ -156,6 +156,20 @@ $$
 
 两个位点时，结果 $s_1$ 对应的干涉系数为 $-s_1\sin\theta_1\sin\theta_2/2$。偶数长度下，若所有角度都是 $\pi/2$，两个 $X$ 本征态各自确定地产生相反的 $\chi$。只要有一个 $\sin\theta_i$ 为零，所有逻辑输入的综合征分布就相同。Huang、Doherty 与 Flammia 的前向推导给出了统一角和非统一角下的互补分支振幅。这里进一步求出两个测量分布的距离，并证明互不相交配对的校验符号之积精确保留该距离。 [Huang–Doherty–Flammia，式 (34)–(37)](https://arxiv.org/pdf/1805.08227#page=10)
 
+总变差距离比较的是同一次测量下的两种制备。如果之后还要使用完整记录，便有另一个问题。只读出一个奇偶位，能否用同一条随机规则，对每个逻辑态都抽样出分布完全相同的完整记录？
+
+::: {.theorem #thm-repetition-syndrome-parity-reconstruction title="单个测量奇偶位何时能重构完整综合征分布" lean="D5/S3/Quantum/Recovery/Repetition/SyndromeParityReconstruction.reconstruct_iff D5/S3/Quantum/Recovery/Repetition/SyndromeParityReconstruction.reconstruct_length_two"}
+固定上述旋转角度及重复码测量。随机重构为 $\chi$ 的每个测量符号指定一个完整综合征概率分布，并且必须对每个逻辑密度矩阵重现完整的测量分布。对于偶数 $n\ge4$，这种重构存在，当且仅当至少一个 $\sin\theta_i$ 为零，或至多一个 $\cos\theta_i$ 非零。$n=2$ 时，任意一对角度都允许重构。
+:::
+
+::: {.proof #pf-repetition-syndrome-parity-reconstruction}
+干涉非零时，将逻辑 $X$ 两个本征态的重构方程相减。设每个奇偶组有 $M$ 个结果，则两条随机输出分布在 $s$ 处的差是 $\chi(s)/M$。在正号组求和得到一。两条分布均非负且各自归一，所以每条分布都集中于自身对应的奇偶组，并在该组内均匀。这个重构恰好在基准分布于每组内恒定时成立。
+
+任意两个位点的符号乘积由综合征确定。翻转其中一个位点和第三个位点，会保留 $\chi$，同时反转所选两位点的乘积。若基准分布在每组内恒定，该乘积的期望必为零。在独立位点分布下，同一个期望等于 $\cos\theta_i\cos\theta_j$。因此至多一个余弦非零。反过来，若至多一个余弦非零，字串与互补字串的权重相加时，唯一可能出现的一次项抵消，基准分布均匀。干涉为零时，两条随机输出都可采用共同的综合征分布。只有两个位点时，测得的奇偶位确定唯一的相邻校验。完整证明由 Lean 内核检查。
+:::
+
+取四个位点的余弦为 $(3/5,3/5,0,0)$、正弦为 $(4/5,4/5,1,1)$。两个奇偶组内的平均基准概率均为 $1/8$。前两个符号不同的字串对应一个基准概率为 $2/25$ 的综合征。若要求从奇偶位重现逻辑 $X$ 两个本征态的分布，就会被迫在从另一组输出此综合征时赋予概率 $2/25-1/8=-9/200$。在这个例子中，奇偶位精确保留完整的总变差距离，重构却无法成立。
+
 正交综合征只是最透明的坐标形状：它把系数矩阵先验地写成对角形式。冻结源码还给出了不要求对角化的有限矩形版本。其输入 $E_a$ 是 $n\times d$ 矩阵，输出恢复算子是 $d\times n$ 矩阵；因此它真正跨越了物理空间与逻辑空间的维数边界。
 
 ::: {.theorem #thm-finite-kraus-recovery-sufficiency title="有限矩形 Kraus 标量条件给出充分的实际恢复" lean="D5/S3/Quantum/Recovery/FiniteKrausReversibility.scalar_products_construct_left_inverse"}
