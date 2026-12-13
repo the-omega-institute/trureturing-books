@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "817004f96d2e22b5a3d5a4e79d7fc29ce3b083ea",
-  "pinned_at": "2026-12-13T01:37:53Z",
+  "commit": "8e62f57e9b701cb7f412e5dbda1405bc62fd836e",
+  "pinned_at": "2026-12-13T02:11:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35084,6 +35084,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/ConcurrenceTail.concurrenceTail_score_second_moment": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/ConcurrenceTail",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.concurrenceTail_score_second_moment",
+      "kind": "theorem",
+      "statement_id": "sha256:96463805d3c4c23d283f54af886bf092368fe97c40021fccd94868cc906aaf30",
+      "line": 243,
+      "signature": "theorem concurrenceTail_score_second_moment {a : ℝ} (ha : a < 1) : (∫ p in concurrenceTail a, scoreSq p.1 p.2.1 p.2.2 ∂volume) / volume.real (concurrenceTail a) = if a < 0 then 47 / 90 else (19 * a ^ 2 + 37 * a + 34) / 45",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/ConcurrenceTail.concurrenceTail_volume_normalized": {
+      "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/ConcurrenceTail",
+      "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.concurrenceTail_volume_normalized",
+      "kind": "theorem",
+      "statement_id": "sha256:96463805d3c4c23d283f54af886bf092368fe97c40021fccd94868cc906aaf30",
+      "line": 228,
+      "signature": "theorem concurrenceTail_volume_normalized (a : ℝ) : volume.real (concurrenceTail a) / volume.real tetrahedron = if a < 0 then 1 else if a < 1 then (1 - a) ^ 3 / 2 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport.cdf_eq_intrinsic": {
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/CornerTransport",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.cdf_eq_intrinsic",
@@ -35374,7 +35400,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.octahedron_score_second_moment",
       "kind": "theorem",
-      "statement_id": "sha256:2a194f3de4aa168fba38fbe1960c5166e047b2b428f49b207edc6b6f5a5ea7d5",
+      "statement_id": "sha256:cfc8bba9e831d37c1f05a2d8ae50fc8c4e5672a09c1cbb4dae0f21462ffacd8a",
       "line": 333,
       "signature": "theorem octahedron_score_second_moment : (∫ p in octahedron, scoreSq p.1 p.2.1 p.2.2 ∂volume) / volume.real octahedron = 13 / 45",
       "axioms": [
@@ -35387,7 +35413,7 @@
       "module": "D5/S3/Quantum/Entanglement/BellDiagonalCHSH/VolumeMoment",
       "name": "D5.S3.Quantum.Entanglement.BellDiagonalCHSH.tetrahedron_score_second_moment",
       "kind": "theorem",
-      "statement_id": "sha256:2a194f3de4aa168fba38fbe1960c5166e047b2b428f49b207edc6b6f5a5ea7d5",
+      "statement_id": "sha256:cfc8bba9e831d37c1f05a2d8ae50fc8c4e5672a09c1cbb4dae0f21462ffacd8a",
       "line": 555,
       "signature": "theorem tetrahedron_score_second_moment : (∫ p in tetrahedron, scoreSq p.1 p.2.1 p.2.2 ∂volume) / volume.real tetrahedron = 47 / 90",
       "axioms": [
