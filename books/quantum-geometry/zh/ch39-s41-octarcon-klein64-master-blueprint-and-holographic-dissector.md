@@ -113,7 +113,7 @@ $$
 $$
 \#\!\left\{t\le T:q_t>5040,\ M\mid q_t,\ R(q_t)=\min_{k\ge0}R(64^kq_t)\right\} \sim \frac{4\ln4}{\pi^2 M}\,\frac{T}{\ln T}.
 $$
-只计起点为唯一最低点的帧，首项也相同。取 $M=1$，首项系数约为 $0.56184394$。相邻余量差把这类帧夹在两道末零门槛之间，两道门槛都是约 $\ln t/\ln4$ 个连续四进位零。对实测方向逐串计数便得到上式。遇到这样的帧，检验 $R(q_t)$ 的符号就能判断整条射线上是否有严格负余量。[计数的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7421733466)。
+只计起点为唯一最低点的帧，首项也相同。取 $M=1$，首项系数约为 $0.56184394$。相邻余量差把这类帧夹在两道末零门槛之间，两道门槛都是约 $\ln t/\ln4$ 个连续四进位零。对实测方向逐串计数便得到上式。遇到这样的帧，检验 $R(q_t)$ 的符号就能判断整条射线上是否有严格负余量。[附录 J.2 的逐路径计数](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)。
 
 若每帧独立制备最大混合态 $I_8/8$，64 个门等概率，连续末零出现得较少。记 $N_M(T)$ 为上式所计的帧数。固定奇数 $M\ge1$，对每个奇素数 $p$ 独立取非负整数 $V_p$，其中 $\Pr(V_p=j)=(1-1/p)p^{-j}$。令 $Y=\prod_{p\text{ 为奇素数}}D(p^{V_p})$，令 $E_M$ 表示所有 $p\mid M$ 都满足 $V_p\ge v_p(M)$。沿几乎每条公平门流，$N_M(T)/\ln T$ 趋于 $\frac{32e^\gamma}{63\ln2}\,\mathbb E[\mathbf1_{E_M}/Y]$；其期望也趋于同一常数。要求起点为唯一最低点仍得同一极限。$M=1$ 时常数约为 $1.09296994$，所以把深度上限从 $T$ 改为 $T^2$，累计计数的首项会加倍。在预先指定的深度，记 $P_t$ 为起点极小的概率（$M=1$）。此时 $tP_t=B(\log_2t)+o(1)$，其中 $B$ 是连续的一周期函数，峰谷差大于 $0.13452$，周期均值就是上述累计系数。[公平门计数与定深相位的推导](appendix-j-s02-klein64-path-sampling.md#klein64-fair-robin-minima)
 
@@ -124,7 +124,7 @@ $$
 \frac{1}{T}\sum_{\substack{3\le t\le T\\ M\mid q_t}}\bigl(\log_{64}t-k_t\bigr)
 =\left(\frac{4}{3\pi^2 M}+o(1)\right)\ln\ln T.
 $$
-分母计入全部 $T$ 帧。如果只在 $M\mid q_t$ 的帧内取平均，它们的自然密度为 $1/M$，系数便是 $4/(3\pi^2)\approx0.135095$。这个修正量来自地址末尾已经写入的连续零位。[由末零串长度推导平均补帧数](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7422188534)。
+分母计入全部 $T$ 帧。如果只在 $M\mid q_t$ 的帧内取平均，它们的自然密度为 $1/M$，系数便是 $4/(3\pi^2)\approx0.135095$。这个修正量来自地址末尾已经写入的连续零位。[由末零串长度推导平均补帧数](appendix-j-s02-klein64-path-sampling.md#klein64-robin-mean-frame)。
 
 在一条实测方向上固定一个标号，写 $q_t=2^ab$，其中 $b$ 为奇数，$D=\sigma(b)/b$。令 $K$ 是从 $q_t$ 沿补零射线最早达到最低余量所需的帧数。相邻两帧的约数比增加量恰为 $(63/64)2^{-a}64^{-k}D$，参考项在候选帧附近每帧约增 $e^\gamma/t$。令 $H=64e^\gamma/63$，取两者相等时的实数帧号
 
@@ -140,17 +140,17 @@ $$
 
 若只给读者沿测量方向制备的量子比特，能分辨两种取样吗？固定初始标号和输入态。两个制备各以 $1/2$ 的先验概率被选中，各自只抽一次根八分球内的方向 $\omega$。第一种用条件 Born 律 $P$，第二种用算术权重 $G_N(\omega)=\langle\max(0,-y)\rangle_N$ 对 $P$ 重新抽样。这里取 $N\le t<64N$ 的归一化 $1/t$ 加权平均，所以第二种方向律是 $Q_N=G_NP/\mathbb E_PG_N$。若告知完整方向，读者判断是哪种制备的最佳成功率趋于 $3/4$。
 
-若读者只收到根据同一 $\omega$ 独立制备的 $k$ 枚纯态 $(I+\omega\cdot\sigma)/2$，即使允许联合测量，固定 $k$ 再令 $N\to\infty$，最佳成功率也趋于 $1/2$。因为每个固定前缀的两种概率趋于相同，而 $k$ 枚态的密度矩阵元是方向的连续函数。反过来，固定 $N$ 并增加 $k$，测量三个 Pauli 分量即可估计方向，达到完整方向的判别率。此后再令 $N\to\infty$ 就得到 $3/4$。[两种制备与极限次序](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428134265)
+若读者只收到根据同一 $\omega$ 独立制备的 $k$ 枚纯态 $(I+\omega\cdot\sigma)/2$，即使允许联合测量，固定 $k$ 再令 $N\to\infty$，最佳成功率也趋于 $1/2$。因为每个固定前缀的两种概率趋于相同，而 $k$ 枚态的密度矩阵元是方向的连续函数。反过来，固定 $N$ 并增加 $k$，测量三个 Pauli 分量即可估计方向，达到完整方向的判别率。此后再令 $N\to\infty$ 就得到 $3/4$。[两种制备与极限次序](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-direction-preparations)
 
-若读者看到的是同一方向的前 $N$、$8N$ 或 $64N$ 个完整蓝图帧，最佳判别成功率分别趋于 $1/2$、$5/8$ 和 $3/4$。若只给同向纯态，固定 $1/2<r<3/4$，记 $K_N(r)$ 为达到成功率 $r$ 所需的最少份数。存在常数 $0<c_r<C_r$，使所有充分大的 $N$ 都满足 $e^{c_rN}\le K_N(r)\le e^{C_rN}$。[可见帧数与同向纯态的份数界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428319787)
+若读者看到的是同一方向的前 $N$、$8N$ 或 $64N$ 个完整蓝图帧，最佳判别成功率分别趋于 $1/2$、$5/8$ 和 $3/4$。若只给同向纯态，固定 $1/2<r<3/4$，记 $K_N(r)$ 为达到成功率 $r$ 所需的最少份数。存在常数 $0<c_r<C_r$，使所有充分大的 $N$ 都满足 $e^{c_rN}\le K_N(r)\le e^{C_rN}$。[可见帧数与同向纯态的份数界](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-direction-visible-frames)
 
-同一个未知制备还可以独立重抽多个方向。设可用方向数 $H\ge22$ 固定，每次读某个方向的下一个完整门，所有方向合计最多读 $64N$ 帧。怎样分帧最容易区分两种制备？在 $N\to\infty$ 时，最优方案是选 22 条方向，每条读约 $32N/11$ 帧。等先验下，成功率趋于 $97.56689719\%$。读满一条方向的 $64N$ 帧时，成功率趋于 $75\%$。这里每次重抽都服从同一个未知方向律。即使允许读者根据已见的门随时改变下一帧要读的方向，最优极限也相同。[总帧数约束下的证明与数值核对](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7428624037)
+同一个未知制备还可以独立重抽多个方向。设可用方向数 $H\ge22$ 固定，每次读某个方向的下一个完整门，所有方向合计最多读 $64N$ 帧。怎样分帧最容易区分两种制备？在 $N\to\infty$ 时，最优方案是选 22 条方向，每条读约 $32N/11$ 帧。等先验下，成功率趋于 $97.56689719\%$。读满一条方向的 $64N$ 帧时，成功率趋于 $75\%$。这里每次重抽都服从同一个未知方向律。即使允许读者根据已见的门随时改变下一帧要读的方向，最优极限也相同。[总帧数约束下的证明与数值核对](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-direction-frame-budget)
 
-固定上述标号和奇数 $M$，把 $M\mid q_t$ 且 $k_t=0$ 的相邻帧合为一段。沿几乎每个实测方向，截至第 $T$ 帧的段首数渐近为 $\frac{12(\ln4)^2}{\pi^2 M}\frac{T}{(\ln T)^2}$。一个非零门就会结束这样的段，因为新地址的二进赋值至多为 $5$。连续的零门使段内各地址沿同一射线前进，余量自段首起单调不减。令 $L_T=\log_{64}T$。从不晚于 $T$ 的段首中均匀取一个，段长至少为 $uL_T$ 帧的比例趋于 $(1+u)^{-2}$。从不晚于 $T$ 的命中帧中均匀取一个，从该帧起还连续命中至少 $uL_T$ 帧的比例趋于 $(1+u)^{-1}$，两式均对每个固定 $u\ge0$ 成立。例如取 $u=1$，两个比例分别趋于四分之一和二分之一。若每帧独立均匀选门，从任何充分晚的段首起，段长至少为整数 $h\ge1$ 帧的条件概率恰为 $64^{1-h}$。[两种取样的段长推导](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7423764662)。
+固定上述标号和奇数 $M$，把 $M\mid q_t$ 且 $k_t=0$ 的相邻帧合为一段。沿几乎每个实测方向，截至第 $T$ 帧的段首数渐近为 $\frac{12(\ln4)^2}{\pi^2 M}\frac{T}{(\ln T)^2}$。一个非零门就会结束这样的段，因为新地址的二进赋值至多为 $5$。连续的零门使段内各地址沿同一射线前进，余量自段首起单调不减。令 $L_T=\log_{64}T$。从不晚于 $T$ 的段首中均匀取一个，段长至少为 $uL_T$ 帧的比例趋于 $(1+u)^{-2}$。从不晚于 $T$ 的命中帧中均匀取一个，从该帧起还连续命中至少 $uL_T$ 帧的比例趋于 $(1+u)^{-1}$，两式均对每个固定 $u\ge0$ 成立。例如取 $u=1$，两个比例分别趋于四分之一和二分之一。若每帧独立均匀选门，从任何充分晚的段首起，段长至少为整数 $h\ge1$ 帧的条件概率恰为 $64^{1-h}$。[附录 J.2 的命中段计数](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)。
 
-取 $z=c\ln t$，存储余数约需 $c\log_2 t$ 位。对每个固定 $c>0$ 和几乎每个根方向，估计值与 $m_t$ 的绝对误差有界，下极限为零，上极限至少为 $C\ln(1+\kappa/c)$，其中 $\kappa=\ln64/(9\ln\lambda)$，$\lambda>1$ 满足 $\lambda^3=\lambda^2+\lambda+1$。这个下界来自截断外的一圈素数。在每个充分大的深度区间 $[T,2T]$，都有一个地址兼含足够多的小素数幂和这圈中的素数。读者看得到前者，后者仍能把约数比提高一个固定正量。对预先选定的非降整数窗宽 $h(T)\ge1$，能否找到任意晚、整段估计都任意准确的窗口 $[T,T+h(T)]$，恰由 $\sum_T h(T)^{-2}$ 是否发散决定。发散时有些窗口连续写入算术零门，整段沿用同一奇部。收敛时，每个充分晚的窗口都含有一个误差超过固定正量的深度。[窗宽判据及临界等号](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413537047)
+取 $z=c\ln t$，存储余数约需 $c\log_2 t$ 位。对每个固定 $c>0$ 和几乎每个根方向，估计值与 $m_t$ 的绝对误差有界，下极限为零，上极限至少为 $C\ln(1+\kappa/c)$，其中 $\kappa=\ln64/(9\ln\lambda)$，$\lambda>1$ 满足 $\lambda^3=\lambda^2+\lambda+1$。这个下界来自截断外的一圈素数。在每个充分大的深度区间 $[T,2T]$，都有一个地址兼含足够多的小素数幂和这圈中的素数。读者看得到前者，后者仍能把约数比提高一个固定正量。对预先选定的非降整数窗宽 $h(T)\ge1$，能否找到任意晚、整段估计都任意准确的窗口 $[T,T+h(T)]$，恰由 $\sum_T h(T)^{-2}$ 是否发散决定。发散时有些窗口连续写入算术零门，整段沿用同一奇部。收敛时，每个充分晚的窗口都含有一个误差超过固定正量的深度。[窗宽判据及临界等号](appendix-j-s02-klein64-path-sampling.md#klein64-robin-residue-window-criterion)
 
-若 $z/\ln t\to\infty$，绝对误差逐层趋零。[临界绝对误差、素数环带与两侧证明](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413243734) · [最小胞面积给出的短窗口下界](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7413407181)
+若 $z/\ln t\to\infty$，绝对误差逐层趋零。[临界绝对误差、素数环带与两侧证明](appendix-j-s02-klein64-path-sampling.md#klein64-robin-residue-window) · [最小胞面积给出的短窗口下界](appendix-j-s02-klein64-path-sampling.md#klein64-robin-short-window-band)
 
 要找出层内各条补零链上分数 $T(n)=\sigma(n)/(n e^\gamma\ln\ln n)$ 的峰值，可以先数地址 $n>5040$ 末尾有几个二进制零。令 $h=\ln64$、$y=\ln n$、$a=v_2(n)$，并设 $F(y)=1+63\ln y/[64\ln(1+h/y)]$。追加一个算术零帧使分数上升，当且仅当 $2^{a+1}<F(y)$。若 $n/64$ 是允许的前驱，分数在 $n$ 取峰值，当且仅当 $F(y)\le 2^{a+1}\le64F(y-h)$。只查固定前缀的后代时须保留该前缀的起始地址。只许从 $q$ 向前追加零帧时也须保留 $q$。
 
@@ -162,7 +162,7 @@ $$
 
 在这一层的分数峰中，$6\le a\le9$ 的地址占 $20/21$，它们的绝对余量在整条双向补零链上都以 $q$ 为最低点。其余两档还要看奇部。例如 $q_1=2^{11}3^{69}$ 与 $q_2=2^{11}3^{46}5^4\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23\cdot29$ 的末两帧同为 $(32,0)$。两者的 $R(q)-R(q/64)$ 分别约为 $+0.044932$ 和 $-0.002467$，整链最低点分别在 $q_1/64$ 和 $q_2$。[§30.12.1 的整链余量比较](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#robin-six-valuation-peak-sieve)
 
-沿几乎每个实测方向，固定一个标号，从首帧读到第 $T$ 帧时，分数峰的个数渐近于 $(48/\pi^2)T/(\log_2 T)^2$。在这些峰中，实际门串随后读出的连续零子位至少与到达峰时已有的末零数一样多的比例趋于 $1/4$。[同一方向上的计数与后继零串](https://github.com/the-omega-institute/trureturing-books/issues/6995#issuecomment-7429966299)
+沿几乎每个实测方向，固定一个标号，从首帧读到第 $T$ 帧时，分数峰的个数渐近于 $(48/\pi^2)T/(\log_2 T)^2$。在这些峰中，实际门串随后读出的连续零子位至少与到达峰时已有的末零数一样多的比例趋于 $1/4$。[附录 J.2 的分数峰计数](appendix-j-s02-klein64-path-sampling.md#klein64-robin-zero-run-frequencies)
 
 <a id="robin-layer-candidates"></a>
 
