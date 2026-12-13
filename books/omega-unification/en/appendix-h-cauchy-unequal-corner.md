@@ -308,6 +308,37 @@ $$
 
 For $N\ge8\sqrt{a^2+m^2}$, the absolute remainder is at most $5\sqrt m\,(a^2+m^2)^{3/2}N^{-7/2}$. [@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-second-correction]
 
+Centering the short interval gives an explicit approximation bound at every finite rank.
+
+::: {.lemma #lem-ou-cauchy-centered-rank-approximation lean="D5/S3/Analytic/Fourier/CauchyCornerCenteredRank.cauchy_corner_centered_rank_approximation" title="Centered finite-rank approximation of a distant Cauchy tail"}
+
+Suppose $a,m,N>0$, and let $k\ge0$ be an integer. On complex Lebesgue $L^2(\mathbb R)$, let $D$ be the integral operator with kernel $1/(a-i(u+v))$ on $(0,m)\times(N,\infty)$, extended by zero. Put
+
+$$
+S=N+\frac m2,\qquad q=\frac{m}{2\sqrt{a^2+S^2}},\qquad
+H=\sqrt{\frac ma\arctan\frac aS}.
+$$
+
+The kernel is square integrable, $D$ is trace class, and $q<1$. There is a trace-class operator $Q$ of rank at most $k$ such that
+
+$$
+\|D-Q\|_1\le\frac{H q^k}{\sqrt{2k+1}(1-q)}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-centered-rank-approximation}
+
+On the support, put $x=u-m/2$ and $z=v+m/2+ia$. The kernel is $i/(z+x)$. Take the sum of the first $k$ separated terms $i(-x)^jz^{-j-1}$, extending each term by zero. Each term has rank at most one, so their sum gives the required rank bound. The residual kernel $R$ satisfies
+
+$$
+R+\frac{x}{z}R=i(-x)^kz^{-k-1}.
+$$
+
+The product of the two multiplier norms is at most $q$. The squared output moment is $m(m/2)^{2k}/(2k+1)$, and the input inverse-square integral is $\arctan(a/S)/a$. Using $|z|\ge\sqrt{a^2+S^2}$ also, the operator on the right has trace norm at most $Hq^k/\sqrt{2k+1}$. The trace ideal inequality moves the multiplier term to the left of the estimate and gives the stated bound. The full proof is checked by the Lean kernel.
+
+:::
+
 ::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Leading trace-norm estimate for a thin Cauchy corner"}
 
 Set the regularizer to $a=1$ and suppose $0\le r<1$. For $J=(0,s)$ with real $s\ge r$, set $\theta=\arctan s$. For $J=(0,\infty)$, set $\theta=\pi/2$. On the full-line complex Lebesgue space $L^2(\mathbb R)$, let $T$ be the integral operator with the zero-extended kernel

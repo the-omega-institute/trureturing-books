@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a17703cfc002503ef81bdeacd5b4d6e4ce41e676",
-  "pinned_at": "2026-12-13T02:48:54Z",
+  "commit": "063796ad854efb6c4a7d9f21b9504ee5346e5773",
+  "pinned_at": "2026-12-13T03:24:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1422,6 +1422,19 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerCenteredRank.cauchy_corner_centered_rank_approximation": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerCenteredRank",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerCenteredRank.cauchy_corner_centered_rank_approximation",
+      "kind": "theorem",
+      "statement_id": "sha256:f2867703fc737c9cf44be2e4a97c7ac8ba495c9427ea7c7b69bade00188d1483",
+      "line": 416,
+      "signature": "theorem cauchy_corner_centered_rank_approximation (a m N : ℝ) (ha : 0 < a) (hm : 0 < m) (hN : 0 < N) (k : ℕ) : let S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyCornerFinitePart.cauchy_corner_finite_part": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerFinitePart",

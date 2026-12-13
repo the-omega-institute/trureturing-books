@@ -308,6 +308,37 @@ $$
 
 当 $N\ge8\sqrt{a^2+m^2}$ 时，绝对余项至多为 $5\sqrt m\,(a^2+m^2)^{3/2}N^{-7/2}$。[@lem-ou-cauchy-half-line-convergence] [@lem-ou-cauchy-far-tail-second-correction]
 
+把短边坐标的原点移到中点，就能对每个有限秩给出明确的截断误差界。
+
+::: {.lemma #lem-ou-cauchy-centered-rank-approximation lean="D5/S3/Analytic/Fourier/CauchyCornerCenteredRank.cauchy_corner_centered_rank_approximation" title="Cauchy 远尾的中点有限秩逼近"}
+
+设 $a,m,N>0$，令 $k\ge0$ 为整数。令 $D$ 为复 Lebesgue 空间 $L^2(\mathbb R)$ 上的积分算子，其核在 $(0,m)\times(N,\infty)$ 上为 $1/(a-i(u+v))$，在支撑外为零。记
+
+$$
+S=N+\frac m2,\qquad q=\frac{m}{2\sqrt{a^2+S^2}},\qquad
+H=\sqrt{\frac ma\arctan\frac aS}.
+$$
+
+该核平方可积，$D$ 属于迹类，且 $q<1$。存在秩至多为 $k$ 的迹类算子 $Q$，使得
+
+$$
+\|D-Q\|_1\le\frac{H q^k}{\sqrt{2k+1}(1-q)}.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-centered-rank-approximation}
+
+在支撑内令 $x=u-m/2$、$z=v+m/2+ia$。核为 $i/(z+x)$。取前 $k$ 个分离项 $i(-x)^jz^{-j-1}$ 的和，每项在支撑外置零。每项至多为秩一，因此其和给出所需的秩界。余项核 $R$ 满足
+
+$$
+R+\frac{x}{z}R=i(-x)^kz^{-k-1}.
+$$
+
+两个乘法算子的范数之积至多为 $q$。输出侧的平方矩是 $m(m/2)^{2k}/(2k+1)$，输入侧的逆平方积分为 $\arctan(a/S)/a$。再由 $|z|\ge\sqrt{a^2+S^2}$，等式右侧对应的迹范数至多为 $Hq^k/\sqrt{2k+1}$。应用迹范数的理想性质，将乘法项移到估计的左侧，得到所述误差界。完整证明由 Lean 内核检查。
+
+:::
+
 ::: {.lemma #lem-ou-cauchy-thin-leading lean="D5/S3/Analytic/Fourier/CauchyCornerThin.cauchy_corner_thin_leading" title="Cauchy 角块短边情形的迹范数首项估计"}
 
 取正则化参数 $a=1$，设 $0\le r<1$。若 $J=(0,s)$ 且实数 $s\ge r$，取 $\theta=\arctan s$。若 $J=(0,\infty)$，取 $\theta=\pi/2$。在全线的复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $T$ 为由下列零延拓核给出的积分算子。
