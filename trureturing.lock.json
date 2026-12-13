@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e3b3349ee26723c42816945eb720bd274c162d6b",
-  "pinned_at": "2026-12-13T06:05:44Z",
+  "commit": "419cce7d7cd4f8d65b1123e43969447b73401567",
+  "pinned_at": "2026-12-13T06:38:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2923,6 +2923,19 @@
       "statement_id": "sha256:bb2daaaaa6452af9b1cec22f76e1ce9c51de3f0fbe283b2cfc9fb4357909b22c",
       "line": 25,
       "signature": "theorem saturated_near_minimizers_localize : let readHessian (input : ℝ × ℝ × ℝ × ((ℝ × ℝ) × (ℝ × ℝ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SignedDirectionGain.signed_directional_gain": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/SignedDirectionGain",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SignedDirectionGain.signed_directional_gain",
+      "kind": "theorem",
+      "statement_id": "sha256:5a68ef8cf548678aee1b90d8f4457362235b360cfa4bc9adca2c8a4f862bfed8",
+      "line": 467,
+      "signature": "theorem signed_directional_gain : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
