@@ -2,6 +2,8 @@
 
 Can we tell sampling by instruction count from sampling by elapsed time if we see only the zero mark? Yes. It suffices to ask whether the absolute ordinate reaches a given threshold. At every sufficiently high threshold, sampling by time gives a strictly smaller probability of a yes. We can detect this difference even when the source of the gate is hidden.
 
+Can we recover the law at instruction epochs if we observe both the signed zero occurrence and the **full duration** of the current instruction? Longer instructions are more likely to be seen. Weighting by reciprocal duration and normalizing [recovers the entire epoch mark law](#ou-mark-duration-recovery) exactly from the stationary law of this pair. For any bounded complex function $f$ of the mark chosen in advance, the same rule estimates its epoch mean from $N\ge1$ independent draws from the same stationary suspension with [mean squared error](#ou-mark-duration-risk) at most $45(\log 2)\|f\|_\infty^2/N$.
+
 ## A tail inequality for the zero mark {#ou-mark-tail-law}
 
 **Model and result.** We use the `MODEL` of [gates with halved factors](appendix-a-native-factor-halving.md#ou-factor-half-operators) and [one global raw clock](appendix-a-native-factor-halving.md#ou-factor-half-suspension). The proof is a manual argument within this model, `ARGUED`.
@@ -523,6 +525,140 @@ Average the count differences over the second residue to get the counting formul
 For an even-degree homogeneous polynomial, subtract its spherical mean times $|v|^{\deg P}$ to reach this case. Odd degrees have spherical mean zero by antipodal symmetry. Summing by degree gives convergence of averages for every polynomial. Extend a continuous function $f$ on the sphere to $[-1,1]^4$ by $f(v/|v|)\min(1,2|v|)$ away from zero and zero at zero. Rescale the cube to $[0,1]^4$. At each point, take four independent binomial proportions from $n$ trials each, using the four coordinates as success probabilities. The expected value of the extended function at this random vector is a polynomial in the coordinates by the binomial expansion. The four variances sum to at most $1/n$, so the probability of distance greater than $\delta>0$ from the given point is at most $1/(n\delta^2)$. Use uniform continuity nearby and twice the supremum norm times that probability farther away. This gives uniform polynomial approximation, proving convergence for continuous tests of direction.
 
 Finally, bound the indicator of the [bottom-layer projection event](#ou-mark-tail-gap) $X\le t$ from below and above by continuous functions decreasing linearly from one to zero on $[t-\delta,t]$ and $[t,t+\delta]$, respectively, and extended by one on the left and zero on the right. First take the direction limit, then let $\delta\downarrow0$. The bounds agree since $X=t$ has round measure zero. Here $m=3$ is fixed and $R=D$. For the earlier [lifting of multipliers](#ou-mark-tail-classes) we fixed $m=D^2$ and took $R=3^n$, using only the counting result. This proves both arithmetic inputs to the strict tail inequality.
+
+## Recovering the epoch mark law from full durations {#ou-mark-duration-recovery}
+
+**Observation hypothesis.** We keep [all the hypotheses of the tail inequality](#ou-mark-tail-law). This is a manual argument (`ARGUED`) within the same `MODEL`. For each admissible common weight, full zero preparation and finite positive gain, take any stationary epoch joint law $\Pi$ satisfying those hypotheses. Existence for every weight is not required. Marks may depend on the communicating class, and [class and mark cells](#ou-mark-tail-edges) may have zero mass.
+
+Let $\mathcal L$ be the countable set of zero occurrences. At an ordinary instant we observe only $(\ell,r)$. The slot $\ell\in\mathcal L$ distinguishes both signs and all copies of a multiple zero. The duration $r=\tau(q,a)$ is the actual time from start to finish of the current instruction. The source, address, class, age and remaining time are hidden. We stipulate this extra duration reading without assuming that a physical probe can supply it.
+
+Write $P_0,P$ for the laws of the same pair at instruction epochs and in ordinary time, respectively, on the product of the discrete set $\mathcal L$ and the interval $(0,\log 2]$ with its Borel sets. For legal addresses $a\in\mathcal A(q)$ put
+
+$$
+\Lambda(q,\ell,a)=\Pi(q,\ell)K_{z_\ell}(q,a).
+$$
+
+The [global suspension](appendix-a-native-factor-halving.md#ou-factor-half-suspension) has mass element $\Lambda(q,\ell,a)\,dv/T$ on $0\le v<\tau$ with [one common mean](#ou-mark-tail-mixtures) $0<T=\mathbb E_\Lambda\tau<\log 2$. For any nonnegative measurable $g$, integrate out the age $v$. The endpoints have measure zero, so
+
+$$
+\begin{aligned}
+\int g\,dP
+&=\frac1T\sum_{q,\ell}\sum_{a\in\mathcal A(q)}
+  \Lambda(q,\ell,a)\,\tau\,g(\ell,\tau)\\
+&=\frac1T\int r\,g(\ell,r)\,dP_0 .
+\end{aligned}
+$$
+
+We count addresses separately. Even when many edges give the same pair of readings, they all acquire the same factor $r/T$. The formula extends from nonnegative simple functions by monotone convergence, and nonnegative terms may be summed in any order. Zero cells contribute nothing and require no conditioning. Since $0<r/T<\infty$, the laws have the same null sets.
+
+Put $W=1/r$. For any $E\subseteq\mathcal L$ substitute $W$ and $W\mathbf 1_{\{\ell\in E\}}$ for $g$. Each epoch row of address probabilities sums to one and $\Pi$ has mark marginal $p$, so
+
+$$
+\begin{aligned}
+m&=\mathbb E_P W=1/T,\\
+\mathbb E_P[W\mathbf 1_{\{\ell\in E\}}]&=p(E)/T,\\
+\mathcal R(P)(E)
+&=\frac{\mathbb E_P[W\mathbf 1_{\{\ell\in E\}}]}{\mathbb E_P W}=p(E).
+\end{aligned}
+$$
+
+The denominator is finite and positive. Monotone convergence over finite partial unions of disjoint sets gives countable additivity of the probability law $\mathcal R(P)$. We recover each occurrence separately even when tilts coincide. The ratio uses only the observed law $P$, with no input of $p,w,\kappa,\Pi,T$ or any conditional mean duration. The raw readings still satisfy $P(\ell\in E_y)<\mathcal R(P)(E_y)$ for every sufficiently high finite $y$, and the [raw source law still changes](appendix-a-native-factor-halving.md#ou-factor-half-global-clock).
+
+### How large can the weight of a short instruction be? {#ou-mark-duration-moment}
+
+For a fixed address, [density of rational points](appendix-a-native-factor-halving.md#ou-factor-half-clock) lets $x>0$ approach zero, so $s=1-x/2$ approaches one from below. Each such source has positive $\mu$ mass, and the legal address has positive probability at every finite tilt. Thus $W$ is unbounded. To control the sampling error we need to bound
+
+$$
+\mathbb E_P W^2=\frac1T\,\mathbb E_\Lambda\frac{1}{\tau} .
+$$
+
+This is the nonnegative integral formula above with $g=1/r^2$, without any presumption that the second moment is finite. The key is to bound the shortest possible instruction from a rational point in terms of its height.
+
+Set $h=h(Gq)$. By the [representation at odd height](#ou-mark-tail-lines), $A=hq$ belongs to the [Hurwitz order](#ou-mark-tail-count) $\mathcal O$, allowing all four coordinates to be half-integers. Using the [half-step factors](#ou-mark-tail-classes) $F_\alpha=(3+\alpha)/2\in\mathcal O$, put $U=F_\alpha A\overline{F_\beta}$. Closure under multiplication and conjugation gives $U\in\mathcal O$. Thus
+
+$$
+\begin{aligned}
+M_aq&=\frac{U}{3h},\\
+6h^2s&=2A\cdot U\\
+&=|A+U|^2-|A|^2-|U|^2\in\mathbb Z ,
+\end{aligned}
+$$
+
+since every element of $\mathcal O$ has integral squared norm. On a legal edge $6h^2(1-s)$ is a positive integer, so
+
+$$
+\tau=\int_s^1\frac{dt}{t}>1-s\ge\frac1{6h^2}.
+$$
+
+This includes $s=1/2$. Addresses with $s=1$ are forbidden and $s=0$ cannot occur. We evaluate neither the weight nor the reciprocal duration outside the guard.
+
+The [layer count](#ou-mark-tail-lines) gives 24 units at height one, so $Z\ge24$. Count all signed points in each layer. Summing over positive odd integers and taking the product over prime divisors gives
+
+$$
+\begin{aligned}
+\mathbb E_\mu h^2
+&=\frac{24}{Z}\sum_h\frac1{h^2}
+   \prod_{b\mid h}(1+1/b)\\
+&\le\sum_h\frac1{h^2}\sum_{d\mid h}\frac1d\\
+&=\left(\sum_k k^{-2}\right)\left(\sum_d d^{-3}\right)
+\le\frac{15}{8}.
+\end{aligned}
+$$
+
+The expansion of the product uses only squarefree divisors. Allow all divisors and write $h=kd$. Nonnegativity permits separation of the sums. For $j=2,3$ and odd $n\ge3$ we have $n^{-j}\le\tfrac12\int_{n-2}^n t^{-j}\,dt$. Thus the sums are bounded by $1+1/[2(j-1)]$, giving $3/2$ and $5/4$ respectively.
+
+Sum first over addresses, then use $\sum_\ell\Pi(q,\ell)=\mu(q)$ to obtain
+
+$$
+\begin{aligned}
+\mathbb E_\Lambda(1/\tau)&\le6\mathbb E_\mu h^2\le45/4,\\
+\frac{\mathbb E_P W^2}{m^2}
+&=T\,\mathbb E_\Lambda(1/\tau)<\frac{45}{4}\log 2 .
+\end{aligned}
+$$
+
+This bound is uniform over all the admitted preparations. It requires no extra moment condition on the zero ordinates or tilts.
+
+### Mean squared error under independent sampling {#ou-mark-duration-risk}
+
+Before seeing the data, fix any bounded function $f:\mathcal L\to\mathbb C$ and write $F=\|f\|_\infty$, $\theta=p(f)=\sum_\ell p_\ell f(\ell)$. Take one reading from each of $N\ge1$ **independent copies of the same stationary suspension**, obtaining pairs $(\ell_i,r_i)$. Repeated readings on one path would always give the same $\ell$ and fail this sampling condition. Applying the recovery formula to the empirical distribution gives the estimate and bound
+
+$$
+\begin{aligned}
+\widehat\theta_N
+&=\frac{\sum_{i=1}^N f(\ell_i)/r_i}{\sum_{i=1}^N 1/r_i},\\
+\mathbb E|\widehat\theta_N-\theta|^2
+&\le \frac{45(\log 2)F^2}{N}.
+\end{aligned}
+$$
+
+To prove the bound, put $Y=Wf(\ell)$. Since $|Y|\le FW$, the real and imaginary parts can be summed absolutely to give $\mathbb E_P Y=m\theta$, and $Y$ is square integrable. Let bars denote sample means. Every $W_i$ is finite and at least $1/\log 2$, so the ratio is always defined. It is a convex combination of the $f(\ell_i)$ and has modulus at most $F$. From $\widehat\theta_N\bar W=\bar Y$ we obtain
+
+$$
+m(\widehat\theta_N-\theta)
+=(\bar Y-m\theta)-\widehat\theta_N(\bar W-m).
+$$
+
+For $V=Y,W$, expand the squared modulus of the centered sample mean. Independence makes each product of a centered term and the conjugate of another copy have mean zero. The $N$ diagonal terms give
+
+$$
+\mathbb E|\bar V-\mathbb E_P V|^2
+=\frac{\mathbb E_P|V|^2-|\mathbb E_P V|^2}{N}.
+$$
+
+Thus $|u-v|^2\le2|u|^2+2|v|^2$ gives the following estimate without requiring independence between numerator and denominator.
+
+$$
+\begin{aligned}
+m^2\mathbb E|\widehat\theta_N-\theta|^2
+&\le \frac{2}{N}\left(\mathbb E_P|Y|^2+F^2\mathbb E_P W^2\right)\\
+&\le \frac{4F^2}{N}\mathbb E_P W^2 .
+\end{aligned}
+$$
+
+The [second moment bound for reciprocal weights](#ou-mark-duration-moment) proves the stated inequality, which is strict for $F>0$. Constant functions always give zero error. Conversely, every slot has positive probability in ordinary time, so there is positive probability of seeing that slot in all $N$ draws. Zero mean squared error forces $f(\ell)=\theta$ on each such event.
+
+For $N=1$ the estimate is just $f(\ell_1)$. Take the indicator of a sufficiently high tail and its expectation is strictly below the target. Exact recovery concerns the population law. The finite-sample guarantee applies to each function fixed in advance.
 
 ## Which preparations can still preserve the mark? {#ou-mark-tail-boundary}
 

@@ -250,6 +250,8 @@ $$
 
 **若探针只报告零点的绝对高度呢？** 在同一全局钟下，对上述每种历元联合律，读到 $|\gamma_\ell|\ge y/\kappa$ 的概率在每个充分高的有限门槛 $y$ 上都严格小于历元概率。这里 $\kappa$ 是固定的正增益，门槛可随共用权而变。[这个标记读数](appendix-a-native-factor-halving.md#ou-factor-half-mark-clock)把尾内所有符号和重数合计。[证明](appendix-h-native-mark-tails.md#ou-mark-tail-law)直接比较尾部与全局的平均用时，无须读出起点。
 
+**怎样单独读出一个出现项的历元概率？** 额外假设读数能区分正负号和重数位置，并给出当前指令的完整时长 $r$。预先指定一个出现项，命中时记 $I=1$，否则记 $I=0$。在普通时间取期望，$\mathbb E(I/r)/\mathbb E(1/r)$ 就[精确恢复该项的历元概率](appendix-h-native-mark-tails.md#ou-mark-duration-recovery)。从同一平稳悬挂取 $N\ge1$ 个独立副本各读一次，用两个样本均值代替两个期望，[均方误差](appendix-h-native-mark-tails.md#ou-mark-duration-risk)至多为 $45(\log 2)/N$。沿一条路径多读几次仍只会遇到同一个标记。
+
 回到探针标定，三维情形还有一个直接的 Hopf 读数。
 
 ## Spin(3)、Hopf 中点与 TFT 边界 {#ou-spin-hopf-tft}
