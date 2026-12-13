@@ -406,6 +406,8 @@ The one-cell compression $C_0(b)$ is injective. If $\langle u,C_0(b)u\rangle=0$,
 
 For positive trace-class operators $U,V$, equality $\|U-V\|_1=\operatorname{Tr}U+\operatorname{Tr}V$ forces their supports to be orthogonal. Indeed, with $S=\operatorname{sign}(U-V)$, equality requires the two nonnegative quantities $\operatorname{Tr}((1-S)U)$ and $\operatorname{Tr}((1+S)V)$ to vanish. These are the squared Hilbert–Schmidt norms of $(1-S)^{1/2}U^{1/2}$ and $(1+S)^{1/2}V^{1/2}$, placing the supports in the $1$ and $-1$ eigenspaces of $S$. For $U=F_b(\theta)$ and $V=C_0(b)$, the first operator is nonzero for $0<\theta<2\pi$ and the second has full support. The triangle inequality is strict on that interval, and integrating gives $q(b)<2$.
 
+Lean verifies the [strictly positive phase mean](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_pos), the [strict upper bound](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_lt_two), and the [right-hand limit at zero width](lean:D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_tendsto_two) for the trace-normalized unit-cell field. The formal upper bound compares one alias to the continuous mixture over nearby frequencies.
+
 ### Schur Contraction and Strict Endpoint Criteria {#sec-ou-cauchy-crossover-endpoints}
 
 In the unit-cell coordinates on $(0,N)$, take $b_2>b_1>0$ and set $\alpha=b_1/b_2$. Multiplying by both denominators gives

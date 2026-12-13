@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ae64110ef50d334673d1241a4f79d86ac5617a83",
-  "pinned_at": "2026-12-13T04:39:30Z",
+  "commit": "e8d44fb68c859b6a510f477cf85182fc1fe099f8",
+  "pinned_at": "2026-12-13T05:20:23Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28453,8 +28453,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellEndpointProbe",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.equalCellOscillation_ne_zero",
       "kind": "theorem",
-      "statement_id": "sha256:dcefdf6c50b50e4b157936b8fccadf79dafb4bbec1a34edcf45b4efefbbbca9b",
-      "line": 267,
+      "statement_id": "sha256:1371a7fa48ada3225357065053fe3ba4ee6a3443d3aacbf5bdaeb4daa6dacfb1",
+      "line": 269,
       "signature": "theorem equalCellOscillation_ne_zero {b φ : ℝ} (hb : 0 < b) : equalCellOscillation b φ ≠ 0",
       "axioms": [
         "Classical.choice",
@@ -28544,8 +28544,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.equalCellOscillation_selfAdjoint",
       "kind": "theorem",
-      "statement_id": "sha256:8622624ce9f1fe6e008ea3a50e779e473455a76c6fa057bc9faf3bef6f0991c3",
-      "line": 179,
+      "statement_id": "sha256:641c89d368a1802fc6561227f03fcf5d940ed7b1710d078fecc241a1ad0b6b45",
+      "line": 180,
       "signature": "theorem equalCellOscillation_selfAdjoint {b : ℝ} (hb : 0 < b) (θ : ℝ) : IsSelfAdjoint (equalCellOscillation b θ).1",
       "axioms": [
         "Classical.choice",
@@ -28557,9 +28557,48 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellOscillation",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.trace_equalCellOscillation_eq",
       "kind": "theorem",
-      "statement_id": "sha256:8622624ce9f1fe6e008ea3a50e779e473455a76c6fa057bc9faf3bef6f0991c3",
-      "line": 161,
+      "statement_id": "sha256:641c89d368a1802fc6561227f03fcf5d940ed7b1710d078fecc241a1ad0b6b45",
+      "line": 162,
       "signature": "theorem trace_equalCellOscillation_eq {b : ℝ} (hb : 0 < b) (θ : ℝ) : TraceClass.tracePairing 1 (equalCellOscillation b θ) = (aliasMass (2 * π) b θ : ℂ) - 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_lt_two": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_lt_two",
+      "kind": "theorem",
+      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
+      "line": 344,
+      "signature": "theorem profile_lt_two {b : ℝ} (hb : 0 < b) : profile b < 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_pos": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
+      "line": 154,
+      "signature": "theorem profile_pos {b : ℝ} (hb : 0 < b) : 0 < profile b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase.profile_tendsto_two": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhase",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_tendsto_two",
+      "kind": "theorem",
+      "statement_id": "sha256:a9a6fc653db8be49052019ad436bc082c5c4f7077908e71777f27ebf7e8b32a5",
+      "line": 444,
+      "signature": "theorem profile_tendsto_two : Tendsto profile (𝓝[>] (0 : ℝ)) (𝓝 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
