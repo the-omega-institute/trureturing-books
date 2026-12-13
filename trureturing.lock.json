@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a7d1f640e7382d15c27c96d044166e864043ffbe",
-  "pinned_at": "2026-12-13T04:47:58Z",
+  "commit": "ae64110ef50d334673d1241a4f79d86ac5617a83",
+  "pinned_at": "2026-12-13T04:39:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -43698,7 +43698,7 @@
       "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
       "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.areaSpectrumBounds",
       "kind": "theorem",
-      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "statement_id": "sha256:a4f33ec87aca28fb715475c8db1ecf190363fb851bff8e315d6c721f1fbb7996",
       "line": 303,
       "signature": "theorem areaSpectrumBounds {c : ℝ} (hc : c ∈ spectrum ℝ C) : -4 ≤ c ∧ c ≤ 4",
       "axioms": [
@@ -43711,7 +43711,7 @@
       "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
       "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.lowerEndpoint",
       "kind": "theorem",
-      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "statement_id": "sha256:a4f33ec87aca28fb715475c8db1ecf190363fb851bff8e315d6c721f1fbb7996",
       "line": 194,
       "signature": "theorem lowerEndpoint : sector C (-4) = LinearMap.ker (S).toLin'",
       "axioms": [
@@ -43724,7 +43724,7 @@
       "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
       "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.rootsOfArea",
       "kind": "theorem",
-      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "statement_id": "sha256:a4f33ec87aca28fb715475c8db1ecf190363fb851bff8e315d6c721f1fbb7996",
       "line": 312,
       "signature": "theorem rootsOfArea {c : ℝ} (hc : c ∈ spectrum ℝ C) (hlo : -4 < c) (hne : c ≠ 0) : let r",
       "axioms": [
@@ -43737,7 +43737,7 @@
       "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
       "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.sectorDimension",
       "kind": "theorem",
-      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "statement_id": "sha256:a4f33ec87aca28fb715475c8db1ecf190363fb851bff8e315d6c721f1fbb7996",
       "line": 242,
       "signature": "theorem sectorDimension (r : ℂ) (hr : r ≠ 0) : Module.finrank ℂ (sector C (r ^ 2 - 4)) = Module.finrank ℂ (sector S r) + Module.finrank ℂ (sector S (-r))",
       "axioms": [
@@ -43750,7 +43750,7 @@
       "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
       "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.twoPointMultiplicity",
       "kind": "theorem",
-      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "statement_id": "sha256:a4f33ec87aca28fb715475c8db1ecf190363fb851bff8e315d6c721f1fbb7996",
       "line": 490,
       "signature": "theorem twoPointMultiplicity (N : ℝ) (hN : 0 < N) (hC : spectrum ℝ C ⊆ {N, -N}) (s : ℝ) (hs : s ^ 2 = 4 + N ∨ s ^ 2 = 4 - N) : (if s = 0 then 2 else 4) * Module.finrank ℂ (sector S (s : ℂ)) = Fintype.card (m × n)",
       "axioms": [
@@ -43763,7 +43763,7 @@
       "module": "D5/S3/QuantumBounds/CHSHSectorMultiplicity",
       "name": "D5.S3.QuantumBounds.CHSHSectorMultiplicity.zeroSectorTrace",
       "kind": "theorem",
-      "statement_id": "sha256:c48606218e82e9af5919646844f188b1c61bfca9180b0a633237786efbd82f4f",
+      "statement_id": "sha256:a4f33ec87aca28fb715475c8db1ecf190363fb851bff8e315d6c721f1fbb7996",
       "line": 363,
       "signature": "theorem zeroSectorTrace : (S).trace.re = 2 * ((Module.finrank ℂ (sector S 2) : ℝ) - (Module.finrank ℂ (sector S (-2)) : ℝ))",
       "axioms": [
@@ -43779,6 +43779,32 @@
       "statement_id": "sha256:5ccf546fb74b1d4784a0a7189b8563bbca1b4c46a85cb08439eb81d0e384631c",
       "line": 101,
       "signature": "theorem chsh_spectrum {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (N : ℝ) (hNpos : 0 < N) (hNlt : N < 4) (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ) (hA₀ : A₀.IsHermitian ∧ A₀ ^ 2 = 1) (hA₁ : A₁.IsHermitian ∧ A₁ ^ 2 = 1) (hB₀ : B₀.IsHermitian ∧ B₀ ^ 2 = 1) (hB₁ : B₁.IsHermitian ∧ B₁ ^ 2 = 1) (hC : spectrum ℝ (-((A₀ * A₁ - A₁ * A₀) ⊗ₖ (B₀ * B₁ - B₁ * B₀))) ⊆ {N, -N}) : let S"
+    },
+    "D5/S3/QuantumBounds/CHSHTraceMoments.trace_odd_pow": {
+      "module": "D5/S3/QuantumBounds/CHSHTraceMoments",
+      "name": "D5.S3.QuantumBounds.CHSHTraceMoments.trace_odd_pow",
+      "kind": "theorem",
+      "statement_id": "sha256:857c0749644dc4441ebc791544da3aea8ade2b6897bb2007956def39bf6783d1",
+      "line": 74,
+      "signature": "theorem trace_odd_pow (hB₀ : B₀ ^ 2 = 1) (hB₁ : B₁ ^ 2 = 1) (r : ℕ) : (S ^ (2 * r + 1)).trace = (4 : ℂ) ^ r * (S).trace",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/CHSHTraceMoments.trace_odd_pow_mul_area_pow": {
+      "module": "D5/S3/QuantumBounds/CHSHTraceMoments",
+      "name": "D5.S3.QuantumBounds.CHSHTraceMoments.trace_odd_pow_mul_area_pow",
+      "kind": "theorem",
+      "statement_id": "sha256:857c0749644dc4441ebc791544da3aea8ade2b6897bb2007956def39bf6783d1",
+      "line": 32,
+      "signature": "theorem trace_odd_pow_mul_area_pow (r k : ℕ) : (S ^ (2 * r + 1) * C ^ (k + 1)).trace = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumBounds/ClassicalFiberBound.DeterministicFiberModel": {
       "module": "D5/S3/QuantumBounds/ClassicalFiberBound",
@@ -43965,8 +43991,21 @@
       "name": "D5.S3.QuantumBounds.LandauIdentity.landau_identity",
       "kind": "theorem",
       "statement_id": "sha256:eb5456fead13460dedc7a9b323bfca88192a4b3902069dadc3e9184bdc7a74f7",
-      "line": 32,
+      "line": 33,
       "signature": "theorem landau_identity {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ) (hA₀ : A₀.IsHermitian ∧ A₀ ^ 2 = 1) (hA₁ : A₁.IsHermitian ∧ A₁ ^ 2 = 1) (hB₀ : B₀.IsHermitian ∧ B₀ ^ 2 = 1) (hB₁ : B₁.IsHermitian ∧ B₁ ^ 2 = 1) : let S"
+    },
+    "D5/S3/QuantumBounds/LandauIdentity/Involutions.trace_even_pow_of_sq_eq_one": {
+      "module": "D5/S3/QuantumBounds/LandauIdentity/Involutions",
+      "name": "D5.S3.QuantumBounds.LandauIdentity.trace_even_pow_of_sq_eq_one",
+      "kind": "theorem",
+      "statement_id": "sha256:3daf4e5cac731b01a183c6a744c14c94bbbdabce437e4d29b7fb1785c18eaabb",
+      "line": 71,
+      "signature": "theorem trace_even_pow_of_sq_eq_one {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (A₀ A₁ : Matrix m m ℂ) (B₀ B₁ : Matrix n n ℂ) (hA₀ : A₀ ^ 2 = 1) (hA₁ : A₁ ^ 2 = 1) (hB₀ : B₀ ^ 2 = 1) (hB₁ : B₁ ^ 2 = 1) (r : ℕ) : let S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumBounds/PeritoTsirelson.bell_value_le": {
       "module": "D5/S3/QuantumBounds/PeritoTsirelson",
