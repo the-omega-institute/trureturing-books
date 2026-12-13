@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "dcc983840f72ab7430f314e0c0e344eda38b7ae4",
-  "pinned_at": "2026-12-12T23:59:56Z",
+  "pinned_at": "2026-12-13T00:19:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2644,6 +2644,19 @@
       "statement_id": "sha256:0a53514e511f063377060f464b1fd6dfc391bb48f9caf378a25e96b152ead27a",
       "line": 142,
       "signature": "theorem finite_scale_anchor_comparison : let readAnchor (sample : ℝ × ℝ × ℝ × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleGapComparison.finite_scale_gap_comparison": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleGapComparison",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleGapComparison.finite_scale_gap_comparison",
+      "kind": "theorem",
+      "statement_id": "sha256:a774b793856052301a25bdf99379c04ccda37cd3e31f479065d3c63cfa7f92df",
+      "line": 109,
+      "signature": "theorem finite_scale_gap_comparison : let readGap (sample : ℝ × ℝ × ℝ × ℝ × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

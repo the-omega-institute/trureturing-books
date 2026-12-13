@@ -127,3 +127,46 @@ $$
 $$
 
 For $0<t\le1/2$ the right side is bounded below by a constant times $t^2+R^2$, and hence by a constant times $\sin^2v$ because $\cos t\,|\sin v|\le |R|+t$. The squared difference of means is at most $|y-y'|^2t^2\sin^2v$. The Bernoulli relative entropy is at most $C|y-y'|^2t^2$ and is zero when $\sin v=0$. For $t\ge1/2$, $|\operatorname{sinc}(t)|$ is bounded away from one and the relative entropy is at most $C|y-y'|^2$. Summing the Poisson weights below $U$ gives $O(b^2U\log U)$. If $H>U=(2b)^{-1}$, the tail probability is bounded by $O(\log U/U)=O(b^2U\log U)$. Thus the conditional relative entropy of each call is $O(d^2b^2U\log U)$ even with the full ordinate. The adaptive chain rule and the two-point bound $e^{-D}/4$ on maximal testing error, where $D$ is the total transcript relative entropy, give the lower bound. At $\eta\ge\rho(r)$ the common midpoint can be used at each request. Both laws then produce identical transcripts, including for adaptive request selection. [Spectral relative entropy estimate](appendix-g-prime-moment-resolution.md#ou-zeta-signed-window-high-band-cost)
+
+## Readout when the analyzer is visible to the errors {#ou-nine-hopf-visible-analyzer}
+
+*Hand derivation.* Allow the unit report $z$ and timing offset $\beta$ to be chosen after the current unit analyzer $a$ is visible. The shift sign, ordinate and encoding randomness are fresh after that choice. The common rotation remains fixed and unknown. Keep the preceding spectral parameters and put $d=\rho(r)-\eta$. When arbitrary unit analyzers can be chosen, the exact identifiability threshold remains $\eta=\rho(r)$. Below it, a measurement sign and one bit of ordinate information per call give the following deterministic upper bounds.
+
+| Ordinate information per call | Range of angular margins | Call upper bound |
+| --- | --- | --- |
+| Band acceptance bit | Every $d>0$ | $O_M((\log(1/\alpha)+\log(1/d))/(d^{7/2}b^2U\log U))$ |
+| Encoded scalar calibration bit | Fixed $A>0$ and $b^{(\log U)^A/4}\le d/256$ | $O_{M,A}((\log(1/\alpha)+\log(1/d))/(d^{5/2}b^2U\log U))$ |
+
+The preceding adaptive two-point lower bound $\Omega(\log(1/\alpha)/(d^2b^2U\log U))$ still holds with the full ordinate. At the threshold the two fixed worlds can still use the same midpoint report for each request. The sharp call order for an unknown common rotation remains open between these bounds.
+
+### Detecting projection signs with the acceptance bit {#ou-nine-hopf-visible-analyzer-sign}
+
+At a fixed request and analyzer, use the same band indicator $B$. Conditional on the current report, offset and past, the scalar score $-qZB$ has mean $w(\beta)\langle a,z\rangle$ and second moment $p$, where $w(\beta)\asymp pbU$ and $p\asymp_M\log U/U$. Write $\tau_a(x)=\pi/2-\angle(a,x)$ for the signed arc distance of the center from the analyzer's equator. This distance is 1-Lipschitz in either the center or the analyzer. If $|\tau_a(x)|\ge\eta+d/4$, every report in the cap has the same projection sign and magnitude at least $\sin(d/4)\gtrsim d$. Use the sign of the mean in a block of $\lceil C/(pb^2U^2d^2)\rceil$ calls. Martingale orthogonality and Chebyshev's inequality bound the conditional error of a prescribed sign by $1/4$. For $J$ tests, take a majority over $O(\log(J/\alpha))$ blocks per test. The preceding conditional amplification ensures that all signs prescribed by the true centers are recovered with probability at least $1-\alpha$.
+
+For any pair of frames of distinct operators, choose one request for which the centers are $2t\ge2\rho(r)$ apart. Write the centers as $x_\pm=\pm\sin t\,a_*+\cos t\,c_*$ for orthogonal unit vectors $a_*,c_*$. If $t=\pi/2$, choose any $c_*\perp a_*$. Let $k$ be a unit normal to both and put $h=\sqrt d/4$. On the arc $a(w)=\sqrt{1-w^2}\,a_*+wk$ for $|w|\le h$, both oriented projections are at least $\sin\rho(r)-d/16$. Since
+
+$$
+\sin\rho(r)-\sin(\eta+d/2)\ge(d/2)\cos\rho(r)\ge d/3,
+$$
+
+every analyzer within chord distance $d/16$ of this arc still forces opposite signs with signed arc margins at least $\eta+d/2$ in magnitude.
+
+For each of the three coordinates, take equally spaced levels in $[-1,1]$ including both endpoints, with spacing at most $h$. Sample the intersection circles with the sphere at arclength gaps at most $d/16$, taking a single point at each degenerate circle. The list has $O(d^{-3/2})$ analyzers. Some coordinate satisfies $|k_j|\ge1/\sqrt3$. The arc endpoints differ by $2h|k_j|>h$ in that coordinate, so the arc crosses a sampled level. A sample on that circle lies within the required chord distance.
+
+Use this analyzer list at each of the nine requests. In an internal $d/4$-net of allowed rotations, accept a candidate when it matches the estimated signs for which its own center has $|\tau_a(x)|\ge\eta+d/2$. A frame within $d/4$ of the true frame imposes only signs forced by the true centers, so it passes on the success event. Two frames of distinct operators impose opposing signs at some test, so at most one operator passes. Counting all calls gives the first row of the table. If the common rotation is known, undo it to use the $r=0$ threshold. The pairs of operators then form a fixed finite list, and one exact separating analyzer per pair suffices. The lower bound at $r=0$ gives the sharp budget $\Theta_M(\log(1/\alpha)/(d_0^2b^2U\log U))$ for $d_0=\rho(0)-\eta>0$.
+
+### Estimating cap projection intervals with the calibrated bit {#ou-nine-hopf-visible-analyzer-calibrated}
+
+At $\theta=\angle(a,x)$ the cap projection interval is
+
+$$
+I_a(x)=[\cos(\min(\pi,\theta+\eta)),\ \cos(\max(0,\theta-\eta))].
+$$
+
+At a fixed request and analyzer use one-bit scalar calibration at nominal setting $s=M$. Conditional on the current $y=\langle a,z\rangle$ and $\beta$, the two score means are $\mu(\beta)$ and $y(\mu(\beta)-r_0(\beta))$, where $\mu(\beta)\ge1/4$ and $0\le r_0(\beta)\le\varepsilon/16$. Even if $y$ and $\beta$ vary jointly with the history, the ratio of the block's predictable means with $r_0$ omitted is a positively weighted average in $I_a(x)$. Restoring $r_0$ changes the numerator by at most $\varepsilon/16$. If both empirical means are within $\varepsilon/16$ of their predictable averages, the empirical denominator is at least $1/4-\varepsilon/16$ and their ratio is within $\varepsilon$ of $I_a(x)$. The variance bounds for the calibrated scores ensure this joint event with conditional probability at least $3/4$ using $O_{M,A}((\varepsilon^2b^2U\log U)^{-1})$ calls. Amplify confidence by the block median. The encoding uses shared randomness drawn after the report and offset. [Single-bit calibration and its precision condition](appendix-g-prime-moment-resolution.md#ou-zeta-signed-window-unknown-scalar)
+
+Use the centers $x_\pm$ of a separating request as above. Set $\ell=1/10$ and consider the arc $a(\phi)=\cos\phi\,a_*+\sin\phi\,c_*$ for $|\phi|\le\ell$. Coordinate levels now need only spacing at most $\sin\ell$, because the endpoints differ by at least $2\sin\ell/\sqrt3$ in one coordinate. Sample their circles with arclength gaps at most $\kappa\sqrt d$ for $\kappa=1/100$. This gives $O(d^{-1/2})$ analyzers, including one $a'$ within spherical distance $\kappa\sqrt d$ of a point of the arc.
+
+If $t\le\pi/2-2\ell$, project $a'$ to the plane of $a_*,c_*$ and normalize. The result is $a(\phi')$ with $|\phi'|\le3\ell/2$. The two center distances there are $\pi/2-t-\phi'$ and $\pi/2+t-\phi'$ in $[\ell/2,\pi-\ell/2]$. At $a'$ their cosines are multiplied by a factor between $1-\kappa^2d$ and one, so each distance moves toward $\pi/2$ by at most $\kappa^2d/\sin(\ell/2)<d/8$. The distances differ by at least $2t-d/4\ge2\eta+7d/4$. The nearer distance plus $\eta$ and the farther distance minus $\eta$ stay in the same interior interval. The cosine derivative then yields a projection interval gap greater than $d/16$. If $t>\pi/2-2\ell$, the two oriented projections on the original arc are at least $\cos(3\ell)$. After sampling, both signed equator margins have magnitude at least $\pi/2-3\ell-\kappa\sqrt d$, above $\eta$ by a fixed positive constant. The projection intervals again have gap at least $d/16$.
+
+Take $\varepsilon=d/256$ and an internal $\varepsilon$-net of allowed frames. Rotating a cap through an angle at most $\varepsilon$ changes either projection endpoint by at most $\varepsilon$. Thus some frame of the true operator fits every scalar estimate within distance $2\varepsilon$ of its interval. Two distinct operators with successful fits would have interval gap at most $4\varepsilon<d/16$ at their separating test. Allocate confidence across the analyzers for all nine requests and use the scalar precision condition at $\varepsilon$. This gives the second row of the table.
