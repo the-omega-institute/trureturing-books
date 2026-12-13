@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f8774445b384104e7fa27ee01fe3c0cb19fdf277",
-  "pinned_at": "2026-12-13T12:42:14Z",
+  "commit": "e78b104dce40ae39a67743fae088193fd9656802",
+  "pinned_at": "2026-12-13T13:19:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2959,8 +2959,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/QuarticDepthInfima",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.QuarticDepthInfima.quartic_depth_infima",
       "kind": "theorem",
-      "statement_id": "sha256:9a9bfea9fc54e87a1192cb808e1685f52f457370039d83cc4d8f355c9f661fc5",
-      "line": 623,
+      "statement_id": "sha256:3eae063e69e2c3ce300f2f854787e563007fdda2f4730526f9b6414e218eba77",
+      "line": 183,
       "signature": "theorem quartic_depth_infima : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
@@ -42818,8 +42818,8 @@
       "module": "D5/S3/Quantum/Recovery/Repetition/OddRound",
       "name": "D5.S3.Quantum.Recovery.Repetition.OddRound.decoded_round_normal",
       "kind": "theorem",
-      "statement_id": "sha256:1ecb2cb6a881c6f84c153a72598a2a5ee8f105fb63a00d1bcd93e466d9b69834",
-      "line": 348,
+      "statement_id": "sha256:c908999f19d13cb464ab017d3fdacb89dd481314ab0c0257d0f9ef9f2f6e879c",
+      "line": 404,
       "signature": "theorem decoded_round_normal {r : ℕ} (θ : Fin (2 * r + 1) → ℝ) : (∀ E : Representative r, (branch θ E)ᴴ * branch θ E = (syndromeWeight θ E : ℂ) • 1) ∧ ∀ ρ, decodedRound θ ρ = normalChannel (majority (fun j => Real.cos (θ j))) (-(tie r / 2) * ∏ j, Real.sin (θ j)) ρ",
       "axioms": [
         "Classical.choice",
@@ -42847,6 +42847,71 @@
       "statement_id": "sha256:99c9985b705be335db337a05a348fed3f562798025d6fea259cf6de9c94d822a",
       "line": 500,
       "signature": "theorem perturbed_law_counterexample (r : ℕ) (hr : 2 ≤ r) : (∀ s, 0 < perturbedLaw r s) ∧ (∑ s, perturbedLaw r s) = 1 ∧ (∀ i j, i ≠ j → pairMoment (perturbedLaw r) i j = 0) ∧ ¬ CharacterIdentities (perturbedLaw r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_even": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast",
+      "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeContrast.born_law_even",
+      "kind": "theorem",
+      "statement_id": "sha256:bc3b482db681ad195e693506ca21bde10cb81c999cdc0fc0c3c80309d015cfb9",
+      "line": 197,
+      "signature": "theorem born_law_even {m : ℕ} (h : Even (m + 1)) (θ : Fin (m + 1) → ℝ) (ρ : Matrix (Fin 2) (Fin 2) ℂ) (hρ : ρ.trace = 1) (s : Syndrome m) : bornLaw θ ρ s = baseline θ s + ((-1 : ℝ) ^ ((m + 1) / 2) / 2 ^ m) * chi s * (∏ j, Real.sin (θ j)) * logicalX ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_even_tv": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast",
+      "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeContrast.born_law_even_tv",
+      "kind": "theorem",
+      "statement_id": "sha256:bc3b482db681ad195e693506ca21bde10cb81c999cdc0fc0c3c80309d015cfb9",
+      "line": 227,
+      "signature": "theorem born_law_even_tv {m : ℕ} (h : Even (m + 1)) (θ : Fin (m + 1) → ℝ) (ρ σ : Matrix (Fin 2) (Fin 2) ℂ) (hρ : ρ.trace = 1) (hσ : σ.trace = 1) : (1 / 2 : ℝ) * ∑ s, |bornLaw θ ρ s - bornLaw θ σ s| = (1 / 2 : ℝ) * |∏ j, Real.sin (θ j)| * |logicalX ρ - logicalX σ|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_odd": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast",
+      "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeContrast.born_law_odd",
+      "kind": "theorem",
+      "statement_id": "sha256:bc3b482db681ad195e693506ca21bde10cb81c999cdc0fc0c3c80309d015cfb9",
+      "line": 178,
+      "signature": "theorem born_law_odd {m : ℕ} (h : Odd (m + 1)) (θ : Fin (m + 1) → ℝ) (ρ : Matrix (Fin 2) (Fin 2) ℂ) (hρ : ρ.trace = 1) (s : Syndrome m) : bornLaw θ ρ s = baseline θ s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.chi_preserves_tv": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast",
+      "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeContrast.chi_preserves_tv",
+      "kind": "theorem",
+      "statement_id": "sha256:bc3b482db681ad195e693506ca21bde10cb81c999cdc0fc0c3c80309d015cfb9",
+      "line": 246,
+      "signature": "theorem chi_preserves_tv {m : ℕ} (θ : Fin (m + 1) → ℝ) (ρ σ : Matrix (Fin 2) (Fin 2) ℂ) (hρ : ρ.trace = 1) (hσ : σ.trace = 1) : (1 / 2 : ℝ) * ∑ b, |chiLaw (bornLaw θ ρ) b - chiLaw (bornLaw θ σ) b| = (1 / 2 : ℝ) * ∑ s, |bornLaw θ ρ s - bornLaw θ σ s|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.x_eigenstates_even_tv": {
+      "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeContrast",
+      "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeContrast.x_eigenstates_even_tv",
+      "kind": "theorem",
+      "statement_id": "sha256:bc3b482db681ad195e693506ca21bde10cb81c999cdc0fc0c3c80309d015cfb9",
+      "line": 279,
+      "signature": "theorem x_eigenstates_even_tv {m : ℕ} (h : Even (m + 1)) (θ : Fin (m + 1) → ℝ) : let plus : Matrix (Fin 2) (Fin 2) ℂ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

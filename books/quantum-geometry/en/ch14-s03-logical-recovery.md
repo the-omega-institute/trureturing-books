@@ -122,6 +122,40 @@ The signs $Z_i$ push forward to the measured parities $Z_iZ_{i+1}$, so these cha
 
 Huang, Doherty, and Flammia derive forward logical channels for nonuniform coherent rotations. Wagner et al. use syndrome correlations and Fourier moments to identify binary or Pauli error parameters. The closed-boundary result here classifies the signed logical coherence together with the logical flip probability. [Forward channel](https://arxiv.org/pdf/1805.08227) · [Binary inversion](https://arxiv.org/pdf/2010.02243#page=6) · [Pauli moment identifiability](https://arxiv.org/pdf/2107.14252#page=12)
 
+**How much the measured syndrome reveals about the logical state**
+
+Keep the repetition encoding and independent rotations, now with $n\ge2$ and arbitrary real angles. Write $P_\rho(s)$ for the probability of the adjacent $ZZ$ outcomes $s=(s_1,\ldots,s_{n-1})$ on a logical density matrix $\rho$, before correction. Let $q_\theta(s)$ be the law of $(Z_iZ_{i+1})_{i=1}^{n-1}$ for independent signs $Z_i$ with means $\cos\theta_i$. For even $n$, put $\chi(s)=\prod_{j=1}^{n/2}s_{2j-1}$, the product of the measured checks on disjoint adjacent pairs.
+
+::: {.theorem #thm-repetition-syndrome-born-law title="The measured syndrome law at odd and even length" lean="D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_odd D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_even"}
+If $n$ is odd, $P_\rho(s)=q_\theta(s)$ for every logical input. If $n$ is even,
+$$
+P_\rho(s)=q_\theta(s)+\frac{(-1)^{n/2}}{2^{n-1}}\,\chi(s)
+\left(\prod_{i=1}^n\sin\theta_i\right)\operatorname{Tr}(\rho X).
+$$
+:::
+
+::: {.proof #pf-repetition-syndrome-born-law}
+Fix one computational word in the syndrome, with set of ones $E$. The first bit and all the adjacent checks determine the word, so there are exactly two words in the outcome, $E$ and $E^c$. Let $a_E$ be the product of the local factors $-i\sin(\theta_i/2)$ on $E$ and $\cos(\theta_i/2)$ elsewhere. Restricting the rotated encoding to the two words gives the matrix $a_E I+a_{E^c}X$. Its squared norm against $\rho$ yields the two squared amplitudes and the interference term $2\operatorname{Re}(\overline{a_E}a_{E^c})\operatorname{Tr}(\rho X)$. The two squares give $q_\theta(s)$.
+
+Multiplying the local interference factors gives $\overline{a_E}a_{E^c}=(-i)^n(-1)^{|E|}2^{-n}\prod_i\sin\theta_i$. Its real part vanishes at odd length. At even length every site occurs once in the disjoint pairs, so $(-1)^{|E|}=\chi(s)$ and the phase is real. This gives the signed correction.
+:::
+
+::: {.theorem #thm-repetition-syndrome-total-variation title="One measured parity preserves the full syndrome distance" lean="D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_odd D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.born_law_even_tv D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.chi_preserves_tv D5/S3/Quantum/Recovery/Repetition/SyndromeContrast.x_eigenstates_even_tv"}
+For two logical inputs at the same angles, the total variation distance $d_{\mathrm{TV}}(P_\rho,P_\sigma)=\tfrac12\sum_s|P_\rho(s)-P_\sigma(s)|$ is zero at odd length. At even length,
+$$
+d_{\mathrm{TV}}(P_\rho,P_\sigma)
+=\tfrac12\left|\prod_i\sin\theta_i\right|
+\left|\operatorname{Tr}(\rho X)-\operatorname{Tr}(\sigma X)\right|.
+$$
+The two laws induced by the one-bit measurement record $\chi(s)$ have the same distance as the full laws. The distance between the two logical $X$ eigenstates is $\left|\prod_i\sin\theta_i\right|$ at even length.
+:::
+
+::: {.proof #pf-repetition-syndrome-total-variation}
+Subtracting the laws cancels $q_\theta$. At even length the remaining mass difference is one constant times $\chi(s)$. Each of the $2^{n-1}$ absolute differences is identical, which cancels the corresponding denominator. Within either sign class the differences all have the same sign or vanish, so summing them before taking the absolute value gives the same answer. The $X$ eigenstates have expectations $+1$ and $-1$.
+:::
+
+With two sites the interference coefficient at outcome $s_1$ is $-s_1\sin\theta_1\sin\theta_2/2$. If all angles are $\pi/2$ at even length, the two $X$ eigenstates give opposite values of $\chi$ with certainty. If any $\sin\theta_i$ vanishes, the syndrome laws agree for all inputs. The forward calculations of Huang, Doherty, and Flammia contain the complementary branch amplitudes for uniform and nonuniform rotations. The result here gives the distance between the measured laws and its exact preservation by the product of the disjoint check signs. [Huang–Doherty–Flammia, Eqs. (34)–(37)](https://arxiv.org/pdf/1805.08227#page=10)
+
 Orthogonal syndromes are the clearest coordinate form: they assume the coefficient matrix is diagonal in advance. The frozen source also gives a finite rectangular construction without that assumption. Its input errors are $n\times d$ matrices, while the recovery operators are $d\times n$ matrices, so the result crosses the physical/logical dimension boundary explicitly.
 
 ::: {.theorem #thm-finite-kraus-recovery-sufficiency title="Finite Rectangular Kraus Scalar Products Give an Actual Recovery" lean="D5/S3/Quantum/Recovery/FiniteKrausReversibility.scalar_products_construct_left_inverse"}
