@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "75cfb237eb7c4f76ea1c4bd243adf312cb91496d",
-  "pinned_at": "2026-12-13T20:11:37Z",
+  "pinned_at": "2026-12-13T21:08:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1586,6 +1586,19 @@
       "statement_id": "sha256:19d55913b4d5600410c59d7053bd0f9a98053f7bcbb28350fd3f44dd409776ae",
       "line": 126,
       "signature": "theorem cauchy_corner_tail_first_squared_moment (m N : ℝ) (hm : 0 ≤ m) (hN : 0 < N) : ∃ hK : ∀ a, MemLp (tailKernel a m (Ioi N)) 2 volPair, let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors",
+      "name": "D5.S3.Analytic.Fourier.CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:bb44453eaa5e245153e95eb97e8cc53258c580a20f018f39418bb0e29ea78111",
+      "line": 211,
+      "signature": "theorem cauchy_corner_tail_minor_factorization (k : ℕ) (A C : Fin k → ℝ) (hA : ∀ i, 0 < A i) (hC : ∀ j, 0 < C j) : let J",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -35192,6 +35205,19 @@
       "statement_id": "sha256:5c5eb2eccd84b985c557cacaeecb9fd8f28c87060c42be852dcd73bfe4b2f07b",
       "line": 251,
       "signature": "lemma von_neumann_entropy_basisPinchingState (rho : DensityState n) : vonNeumannEntropy (basisPinchingState rho) = -(∑ i, (densityMatrix rho i i).re * Real.log (densityMatrix rho i i).re)"
+    },
+    "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff.clipping_threshold": {
+      "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff",
+      "name": "D5.S3.Quantum.Dynamics.GroverBand.GroverAsymmetricCutoff.clipping_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:5189d38eaa8e1d7a6df8bb9ec706202bd95f287dbb4e41d63d629d9518484a8e",
+      "line": 514,
+      "signature": "theorem clipping_threshold (N : ℕ) (hN : 1 ≤ N) {a b : ℝ} (ha : 0 < a) (ha' : a < 1) (hb : 0 ≤ b) (hba : b ≤ a) : let d : ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand.minimax": {
       "module": "D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand",
