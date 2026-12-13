@@ -231,7 +231,28 @@ $$
 原目标低于下确界加 $t^5$ 的整个次水平集落在紧致可行邻域内，约化目标在那里严格凸。紧致性给出全局极小点，严格凸性确定其深度。若极小点在内部，它必为驻点。若邻近的无约束驻点严格满足 $q>r$，它就是唯一的约束极小点。方向等号条件给出一对相反的单位向量。完整证明由 Lean 内核核验。
 :::
 
-接触判据包含 $W=W_*(t)$ 的等号情形，适用于 $(t,W)$ 的所述局部范围和给定权重。$W_*'(0)$ 的值仍待确定。带仿射约束的凸比较可参见 Boyd 与 Vandenberghe。 [Convex Optimization，第 5.5.3 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=258)
+接触判据包含 $W=W_*(t)$ 的等号情形，适用于 $(t,W)$ 的所述局部范围和给定权重。带仿射约束的凸比较可参见 Boyd 与 Vandenberghe。 [Convex Optimization，第 5.5.3 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=258)
+
+### 接触曲线在零尺度的斜率
+
+在名义偏移 $W=k$ 处，零尺度剖面的驻点恰好落在约束边界。判断正尺度的最优深度是否接触上限，需要比较 $W_*(t)$ 与 $k$。记 $A_m$ 与 $b_m$ 为固定上限 $\rho$ 时两个碰撞系数关于均值深度 $m$ 在 $m=1$ 的导数。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-slope title="接触曲线的精确斜率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope"}
+在 [@thm-app-m-nyman-moving-cap-contact] 的径向根、权重与局部范围下，接触阈值满足
+$$
+W_*'(0)=-k^2-\frac{k^2A_m+b_m/k^3}{2D}<0.
+$$
+因此，对充分小的正 $t$，有 $W_*(t)<k$，在 $W=k$ 时唯一的最优深度对满足 $v<1$。
+:::
+
+::: proof
+先对约化剖面取时间导数。正则化的外围项在间距为零处没有一阶间距项，方向极小化产生的修正也没有一阶时间项。交换时间与深度的导数后，剖面深度梯度在 $(t,W,r,q)=(0,k,k,k)$ 的时间导数为
+$$
+\left(10Ak^2,\ -k^2 A_m-\frac{b_m}{k^3}\right).
+$$
+沿接触曲线有 $q=r$。深度 Hessian 为 $\mathrm{diag}(10A,2D)$，梯度对 $W$ 的导数为 $(0,-2D)$。对两条驻点方程求导，第一条得到 $r'(0)=-k^2$，第二条给出所述斜率。利用 $3b=2Ak^5$，其负号归结为 $2D+A_m+(2A/3)b_m/b>0$。将系数代入并清去正分母，可在含径向根的有理区间 $[4/5,5/6]$ 上逐项界定所得多项式。严格凸性和次水平集定位把同一驻点分支给出的阈值接回全局最优解。完整证明由 Lean 内核检查。
+:::
+
 
 ## 任意上限路径下的深度定位
 
