@@ -160,7 +160,7 @@ $$
 在转折点 $(p,q)=(338/363,2/3)$，[@thm-trine-one-dimensional-mean] 的最优方案以秩一的成功 Gram 矩阵达到上界。若把单独标签推至 $p=14/15$，其余标签的最大共同成功率是 $10/21$。
 
 ::: {.theorem #thm-trine-equal-pair-frontier-rigidity title="上边界上唯一的 Gram 矩阵对及其秩" lean="D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_rigidity D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_ranks"}
-固定可行性证明中的相位与标签顺序。设 $q$ 是给定 $p$ 时的最大共同成功率，令 $b=\min(q,6-8q)$，$a=\sqrt{p(q+b)/2}$。原模型中的成功 Gram 矩阵记为 $S$，残余 Gram 矩阵记为 $R$。在相位变换后的坐标下，成功 Gram 矩阵 $X$ 与残余 Gram 矩阵的八倍 $M$ 唯一确定，具体如下。
+固定可行性证明中的相位与标签顺序。设 $q$ 是给定 $p$ 时的最大共同成功率，令 $b=\min(q,6-8q)$，$a=\sqrt{p(q+b)/2}$。原模型中的成功 Gram 矩阵记为 $S$，残余 Gram 矩阵记为 $R$。将变换相位后的残余 Gram 矩阵记为 $R_{\mathrm{adj}}$，令 $M=8R_{\mathrm{adj}}$。调整相位后的成功 Gram 矩阵 $X$ 与缩放后的残余 Gram 矩阵 $M$ 唯一确定，各元素如下。
 $$
 X=\begin{pmatrix}p&-a&-a\\-a&q&b\\-a&b&q\end{pmatrix},
 \qquad

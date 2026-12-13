@@ -160,7 +160,7 @@ Averaging over the swap of the equal labels and over complex conjugation preserv
 At the bend $(p,q)=(338/363,2/3)$, the [@thm-trine-one-dimensional-mean] optimizer attains the boundary with a rank-one success Gram. At $p=14/15$, the largest common probability is $10/21$.
 
 ::: {.theorem #thm-trine-equal-pair-frontier-rigidity title="The unique Gram pair and its ranks along the upper boundary" lean="D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_rigidity D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_ranks"}
-Fix the phase and label order used in the feasibility proof. Let $q$ be greatest at the prescribed $p$, let $b=\min(q,6-8q)$, and put $a=\sqrt{p(q+b)/2}$. Write $S$ for the success Gram and $R$ for the residual Gram in the original model. In the phase-adjusted coordinates the success Gram $X$ and eight times the adjusted residual Gram $M$ take the following unique values.
+Fix the phase and label order used in the feasibility proof. Let $q$ be greatest at the prescribed $p$, let $b=\min(q,6-8q)$, and put $a=\sqrt{p(q+b)/2}$. Write $S$ for the success Gram and $R$ for the residual Gram in the original model. Write $R_{\mathrm{adj}}$ for $R$ in the phase-adjusted coordinates and set $M=8R_{\mathrm{adj}}$. The adjusted success Gram $X$ and the scaled residual Gram $M$ are unique and have the following entries.
 $$
 X=\begin{pmatrix}p&-a&-a\\-a&q&b\\-a&b&q\end{pmatrix},
 \qquad
