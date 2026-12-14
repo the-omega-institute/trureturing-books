@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d0b52fb1b29c72dee3e6244af6060cf7d2e77fba",
-  "pinned_at": "2026-12-14T18:46:53Z",
+  "pinned_at": "2026-12-14T19:19:10Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3308,6 +3308,32 @@
       "statement_id": "sha256:f6b20113c2103bbe36f7bb1610bed37601d7e7b156b6e4f11f83cfbe32e155b4",
       "line": 628,
       "signature": "theorem moving_cap_contact_offset_joint_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw.moving_cap_contact_observation_independent": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactOptimizerInvariantLaw.moving_cap_contact_observation_independent",
+      "kind": "theorem",
+      "statement_id": "sha256:64030e7b7e1e2f1e8a4a07a879ae4719a313a379068181076af15050d5ce76d8",
+      "line": 178,
+      "signature": "theorem moving_cap_contact_observation_independent : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw.moving_cap_contact_offset_law_every_optimizer": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactOptimizerInvariantLaw.moving_cap_contact_offset_law_every_optimizer",
+      "kind": "theorem",
+      "statement_id": "sha256:64030e7b7e1e2f1e8a4a07a879ae4719a313a379068181076af15050d5ce76d8",
+      "line": 204,
+      "signature": "theorem moving_cap_contact_offset_law_every_optimizer : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -36011,6 +36037,58 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.bathBlochRadius_heat_iff": {
+      "module": "D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum",
+      "name": "QubitBathPartialTransposeSpectrum.bathBlochRadius_heat_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:87f6851adf55b1294d1073003d1255221841aee8028a32d4f1e0c004a91ebb0c",
+      "line": 649,
+      "signature": "theorem bathBlochRadius_heat_iff {r s Δ Q b : ℝ} (hs₀ : 0 ≤ s) (hsr : s ≤ r) (hΔ : 0 < Δ) : (∃ ρ : TwoQubits, (∃ U : unitary TwoQubits, conjStarAlgAut ℂ _ U (supportedInput r) = ρ) ∧ partialTraceRight ρ = biasedQubit s ∧ bathHeat Δ r ρ = Q ∧ bathBlochRadius ρ = b) ↔ b ∈ Set.Icc |r - 2 * Q / Δ| (r - s)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.negativity_eq": {
+      "module": "D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum",
+      "name": "QubitBathPartialTransposeSpectrum.negativity_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:87f6851adf55b1294d1073003d1255221841aee8028a32d4f1e0c004a91ebb0c",
+      "line": 505,
+      "signature": "theorem negativity_eq {r s : ℝ} {P : TwoQubits} (hP : IsRankTwoProjection P) (hs₀ : 0 ≤ s) (hr₀ : 0 ≤ r) (hr₁ : r ≤ 1) (hs : partialTraceRight (thermalSpectrumState r P) = biasedQubit s) : let ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.negativity_heat_range": {
+      "module": "D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum",
+      "name": "QubitBathPartialTransposeSpectrum.negativity_heat_range",
+      "kind": "theorem",
+      "statement_id": "sha256:87f6851adf55b1294d1073003d1255221841aee8028a32d4f1e0c004a91ebb0c",
+      "line": 731,
+      "signature": "theorem negativity_heat_range {r s Δ Q : ℝ} (hs₀ : 0 ≤ s) (hsr : s ≤ r) (hr₁ : r ≤ 1) (hΔ : 0 < Δ) (hlo : Δ * s / 2 ≤ Q) (hhi : Q ≤ Δ * (r - s / 2)) : let f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.partialTranspose_spectrum": {
+      "module": "D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum",
+      "name": "QubitBathPartialTransposeSpectrum.partialTranspose_spectrum",
+      "kind": "theorem",
+      "statement_id": "sha256:87f6851adf55b1294d1073003d1255221841aee8028a32d4f1e0c004a91ebb0c",
+      "line": 429,
+      "signature": "theorem partialTranspose_spectrum {r s : ℝ} {P : TwoQubits} (hP : IsRankTwoProjection P) (hs : partialTraceRight (thermalSpectrumState r P) = biasedQubit s) : let ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect": {
       "module": "D5/S3/Quantum/Decoherence/ReducedRecordAccessDefect",
       "name": "D5.S3.Quantum.Decoherence.ReducedRecordAccessDefect.reduced_irreversibility_is_access_defect",
@@ -36298,6 +36376,58 @@
       "statement_id": "sha256:4762d6e1af2e745be63d29650ab3d5ea0c5d6f901bb66b682d4134bc085c24e2",
       "line": 180,
       "signature": "theorem odd_square_inverse_paired_mass (t : ℕ → ℝ) (q : ℕ) (ht : ∀ i, 0 < t i) (hu : ∀ i, t i ≤ 1) (hp : ∀ i < 2 * q, t (i + (2 * q + 1)) = t i) : (q : ℝ) * (q + 1) ≤ ∑ l : Fin q, ∑ d : Fin (q - l.val), ((lowerBlock t (2 * q + 1))⁻¹ ⟨l.val + d.val + 1, by have"
+    },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange.depth_adjacentExchange": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuit.depth_adjacentExchange",
+      "kind": "theorem",
+      "statement_id": "sha256:a371e2f5d320487508b76a8a0701faff0cdcaebd65e841027a49f143ef648caf",
+      "line": 78,
+      "signature": "theorem depth_adjacentExchange (N : ℕ) (S T : Finset ℕ) (h : AdjacentExchange N S T) : depth N (circuit N T) ≤ depth N (circuit N S) + 1 ∧ depth N (circuit N S) ≤ depth N (circuit N T) + 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange.exists_adjacentExchange_depth_ne_iff": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuit.exists_adjacentExchange_depth_ne_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a371e2f5d320487508b76a8a0701faff0cdcaebd65e841027a49f143ef648caf",
+      "line": 356,
+      "signature": "theorem exists_adjacentExchange_depth_ne_iff (N κ : ℕ) : (∃ S T : Finset ℕ, S ⊆ Finset.Icc 1 N ∧ T ⊆ Finset.Icc 1 N ∧ S.card = κ ∧ T.card = κ ∧ AdjacentExchange N S T ∧ depth N (circuit N S) ≠ depth N (circuit N T)) ↔ 0 < κ ∧ κ < N ∧ 3 ≤ N",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange.exists_adjacentExchange_depth_succ": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuit.exists_adjacentExchange_depth_succ",
+      "kind": "theorem",
+      "statement_id": "sha256:a371e2f5d320487508b76a8a0701faff0cdcaebd65e841027a49f143ef648caf",
+      "line": 220,
+      "signature": "theorem exists_adjacentExchange_depth_succ (N κ d : ℕ) : (∃ S T : Finset ℕ, S ⊆ Finset.Icc 1 N ∧ T ⊆ Finset.Icc 1 N ∧ S.card = κ ∧ T.card = κ ∧ AdjacentExchange N S T ∧ depth N (circuit N S) = d ∧ depth N (circuit N T) = d + 1) ↔ κ ≤ N ∧ 1 + N / (min κ (N - κ) + 1) ≤ d ∧ d < 1 + max κ (N - κ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange.exists_depth_iff": {
+      "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange",
+      "name": "D5.S3.Quantum.Dynamics.OpenIntegrableCircuit.exists_depth_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:a371e2f5d320487508b76a8a0701faff0cdcaebd65e841027a49f143ef648caf",
+      "line": 239,
+      "signature": "theorem exists_depth_iff (N κ d : ℕ) : (∃ S : Finset ℕ, S ⊆ Finset.Icc 1 N ∧ S.card = κ ∧ depth N (circuit N S) = d) ↔ κ ≤ N ∧ 1 + N / (min κ (N - κ) + 1) ≤ d ∧ d ≤ 1 + max κ (N - κ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitDepthRefutation.result": {
       "module": "D5/S3/Quantum/Dynamics/OpenIntegrableCircuitDepthRefutation",

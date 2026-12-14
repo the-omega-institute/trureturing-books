@@ -4,7 +4,7 @@
 
 给定八个振幅，把它们的布居放在矩阵对角线上，相干项放在非对角线上。固定读出基底并削弱相干，布居不变，纯度不会升高。这一步把[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)的 `64 = 56 + 8` 槽位分解变成可以手算的密度矩阵。接下来的问题是，矩阵中保留下来的读数何时足以恢复几何，何时还须另给度规、物质耦合或观测规则。 这个三胞模型沿用[§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3)的共同门与逐因子复合条件。给定初态 $\boldsymbol\psi$、读出基底以及有理捏合强度 $\eta$，本节定义 $\mathbf{\Omega}(\boldsymbol\psi,\eta)$，再考察其读数与几何量的关系。将这些选择用于具体物理系统还需给出相应的测量或动力学条件。
 
-[§39.13.1](#sec-ch39-43-1)构造有理世界算符 $\mathbf{\Omega}$，计算固定基捏合下的纯度，并给出贝尔种子的互补圆和部分转置反例。[§39.13.2](#sec-ch39-43-2)把紫外、时间、等效原理、物质耦合与视界五个问题化为可检验的有限模型。[§39.13.3](#sec-ch39-43-3)汇总读数与证据。物质耦合、连续统爱因斯坦方程和跨视界动力学仍是开放问题，并延续到[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)。
+[§39.13.1](#sec-ch39-43-1)构造有理世界算符 $\mathbf{\Omega}$，计算固定基捏合下的纯度，并给出贝尔种子的互补圆和部分转置反例。[§39.13.2](#sec-ch39-43-2)把紫外、时间、等效原理、物质耦合与视界五个问题化为可检验的有限模型。[§39.13.3](#sec-ch39-43-3)汇总读数与证据。物质耦合、连续统爱因斯坦方程和跨视界动力学仍是开放问题，并延续到[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)。 本节使用的模型条件见 [@rem-ch39-world-operator-model-inputs]。
 
 ---
 
