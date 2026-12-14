@@ -357,7 +357,11 @@ $$
 在区间内部，导数的符号由 $\sinh((3u-T)/2)$ 决定。因此 $F$ 仅在 $u=T/3$ 取最小值。此时两个端点转角落在前两次 boost 的相位圆盘边界，反解给出 $D=1$，故 $a=b$。将 $u=T/3$ 代入得 $F=(3R^2-1)/(2R^3)$。再用反余弦的半角恒等式和 $x=P/12$ 处的 $\tanh(3x)=(3\tanh x+\tanh^3 x)/(1+3\tanh^2 x)$，即得反正切形式。 完整证明由 Lean 内核检查。
 :::
 
-无符号最大转角等于周长为 $P$ 的等边快度三角形的面积。上述有符号区间和反解公式给出此定向平面内完整的可达转角及前两段快度分配。[Rhodes 与 Semon，式（113b）](https://arxiv.org/pdf/gr-qc/0501070#page=29) · [Hirsch 等，命题 3.7](https://arxiv.org/pdf/1910.12966#page=4)
+快度三角形的双曲面积给出转角的绝对值（Rhodes 与 Semon，式（113b））。[^rhodes-semon-wigner] 固定周长 $P$ 时，等边三角形的面积最大（Hirsch 等，命题 3.7）。[^hirsch-hyperbolic-polygons]
+
+[^rhodes-semon-wigner]: Rhodes, John A., and Mark D. Semon. 2004. “Relativistic Velocity Space, Wigner Rotation, and Thomas Precession.” *American Journal of Physics* 72 (7), 943–960. [10.1119/1.1652040](https://doi.org/10.1119/1.1652040).
+
+[^hirsch-hyperbolic-polygons]: Hirsch, Jack, Kevin Li, Jackson Petty, and Christopher Xue. 2021. “Certain Hyperbolic Regular Polygonal Tiles are Isoperimetric.” *Geometriae Dedicata* 214, 65–77. [10.1007/s10711-021-00605-2](https://doi.org/10.1007/s10711-021-00605-2).
 
 ## 17.4 世界线分段与固有时 {#sec-proper-time-segments}
 

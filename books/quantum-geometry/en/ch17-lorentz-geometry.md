@@ -329,7 +329,7 @@ The two forward magnitudes are $(P-c+d)/2$ and $(P-c-d)/2$ in either order. Thei
 :::
 
 ::: {.proof #pf-three-boost-signed-slice}
-Left multiplication by $H^{-1}$ leaves the spin rotation $O(\phi)$. On the circle $x^2+y^2=r^2$, the disk condition in [@thm-two-boost-rapidity-disk] reduces to $(C+1)x\ge r^2+C$. The circle meets the disk exactly when $r\le C$, which is equivalent to $2c\le P$. The allowed points on that circle give the stated interval. For $r<C$, one has $x<C$ and the inverse disk formula recovers $D$. Then $B>0$ and the circle parametrization gives the direction. For $r=C$, only the right endpoint of the disk remains, so the right endpoint conditions apply. At zero return rapidity with $P>0$, the same inverse gives $D=1$, $a=b=P/2$ and $	heta\equiv\pi\pmod{2\pi}$. The full proof is checked by the Lean kernel.
+Left multiplication by $H^{-1}$ leaves the spin rotation $O(\phi)$. On the circle $x^2+y^2=r^2$, the disk condition in [@thm-two-boost-rapidity-disk] reduces to $(C+1)x\ge r^2+C$. The circle meets the disk exactly when $r\le C$, which is equivalent to $2c\le P$. The allowed points on that circle give the stated interval. For $r<C$, one has $x<C$ and the inverse disk formula recovers $D$. Then $B>0$ and the circle parametrization gives the direction. For $r=C$, only the right endpoint of the disk remains, so the right endpoint conditions apply. At zero return rapidity with $P>0$, the same inverse gives $D=1$, $a=b=P/2$ and $\theta\equiv\pi\pmod{2\pi}$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-three-boost-total-rotation title="Largest signed rotation under a total rapidity budget" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.total_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.endpoint_equality"}
@@ -357,7 +357,11 @@ $$
 On the interior of the allowed interval, the sign is that of $\sinh((3u-T)/2)$. Thus $F$ has its unique minimum at $u=T/3$. The two endpoint angles at this return length lie on the boundary of the forward disk, so its inverse gives $D=1$ and hence $a=b$. Substituting $u=T/3$ gives $F=(3R^2-1)/(2R^3)$. The half-angle identity for the inverse cosine, with $\tanh(3x)=(3\tanh x+\tanh^3 x)/(1+3\tanh^2 x)$ at $x=P/12$, gives the arctangent form. The full proof is checked by the Lean kernel.
 :::
 
-The unsigned maximum is the area of the equilateral rapidity triangle of perimeter $P$. The signed interval and the inverse formula above describe the complete set of rotations and forward splits in the chosen oriented plane. [Rhodes and Semon, Eq. (113b)](https://arxiv.org/pdf/gr-qc/0501070#page=29) · [Hirsch et al., Proposition 3.7](https://arxiv.org/pdf/1910.12966#page=4)
+The hyperbolic area of the rapidity triangle gives the magnitude of the rotation (Rhodes and Semon, Eq. (113b)).[^rhodes-semon-wigner] At fixed perimeter $P$, the equilateral triangle maximizes that area (Hirsch et al., Proposition 3.7).[^hirsch-hyperbolic-polygons]
+
+[^rhodes-semon-wigner]: Rhodes, John A., and Mark D. Semon. 2004. “Relativistic Velocity Space, Wigner Rotation, and Thomas Precession.” *American Journal of Physics* 72 (7), 943–960. [10.1119/1.1652040](https://doi.org/10.1119/1.1652040).
+
+[^hirsch-hyperbolic-polygons]: Hirsch, Jack, Kevin Li, Jackson Petty, and Christopher Xue. 2021. “Certain Hyperbolic Regular Polygonal Tiles are Isoperimetric.” *Geometriae Dedicata* 214, 65–77. [10.1007/s10711-021-00605-2](https://doi.org/10.1007/s10711-021-00605-2).
 
 ## 17.4 Worldline segments and proper time {#sec-proper-time-segments}
 
