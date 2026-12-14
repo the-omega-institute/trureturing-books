@@ -731,7 +731,7 @@ $$
 
 对每个允许的长边，后一条引理给出同一个短边上限 $1/19200$。给定 $\ell$ 时，分离条件可允许较大的 $r$，例如 $\ell=1$ 时可取到 $1/960$。两条新引理均在 $a=1$ 的坐标中陈述。一般尺度和两边互换由下文书面证明中的“伸缩与转置”处理。 [@thm-ou-cauchy-unequal-corner]
 
-::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
+::: {.theorem #thm-ou-cauchy-unequal-corner lean="D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
 

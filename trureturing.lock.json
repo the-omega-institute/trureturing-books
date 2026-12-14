@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "bae0697b3d6b6fa8b6539095e4f15d3000949680",
-  "pinned_at": "2026-12-14T00:59:24Z",
+  "commit": "65e05be1494db28d58f9098e9655896ee00fd92c",
+  "pinned_at": "2026-12-14T02:04:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1518,27 +1518,17 @@
       "module": "D5/S3/Analytic/Fourier/CauchyCornerRectangle",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerRectangle.cauchy_corner_half_line_convergence",
       "kind": "theorem",
-      "statement_id": "sha256:f488e9558308e576b6907d50d3641fbc364a74b36aba416730fc07ceab86b01a",
-      "line": 157,
-      "signature": "theorem cauchy_corner_half_line_convergence (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hHalf : MemLp (tailKernel a m (Ioi 0)) 2 volPair) (hHalfT : IsTraceClass (integralKernelOp vol (tailKernel a m (Ioi 0)) hHalf)) (hK : ∀ N : ℝ, MemLp (cornerKernel a m N) 2 volPair) (hT : ∀ N, IsTraceClass (integralKernelOp vol (cornerKernel a m N) (hK N))), (∀ N : ℝ, 0 ≤ N → ∃ hD : MemLp (tailKernel a m (Ioi N)) 2 volPair, integralKernelOp vol (tailKernel a m (Ioi 0)) hHalf - integralKernelOp vol (cornerKernel a m N) (hK N) = integralKernelOp vol (tailKernel a m (Ioi N)) hD ∧ ‖TraceClass.ofOperator _ hHalfT - ",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:54bacdaeee6566240307f24860cb0f409f9d001a4e06b22fb62c0bd775d6cd43",
+      "line": 220,
+      "signature": "theorem cauchy_corner_half_line_convergence (a m : ℝ) (ha : 0 < a) (hm : 0 ≤ m) : ∃ (hHalf : MemLp (tailKernel a m (Ioi 0)) 2 volPair) (hHalfT : IsTraceClass (integralKernelOp vol (tailKernel a m (Ioi 0)) hHalf)) (hK : ∀ N : ℝ, MemLp (cornerKernel a m N) 2 volPair) (hT : ∀ N, IsTraceClass (integralKernelOp vol (cornerKernel a m N) (hK N))), (∀ N : ℝ, 0 ≤ N → ∃ hD : MemLp (tailKernel a m (Ioi N)) 2 volPair, integralKernelOp vol (tailKernel a m (Ioi 0)) hHalf - integralKernelOp vol (cornerKernel a m N) (hK N) = integralKernelOp vol (tailKernel a m (Ioi N)) hD ∧ ‖TraceClass.ofOperator _ hHalfT - "
     },
     "D5/S3/Analytic/Fourier/CauchyCornerRectangle.cauchy_corner_rectangle_comparison": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerRectangle",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerRectangle.cauchy_corner_rectangle_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:f488e9558308e576b6907d50d3641fbc364a74b36aba416730fc07ceab86b01a",
-      "line": 121,
-      "signature": "theorem cauchy_corner_rectangle_comparison (a m : ℝ) (J : Set ℝ) (ha : 0 < a) (hm : 0 ≤ m) (hJ : MeasurableSet J) (hshort : Ioo 0 m ⊆ J) (hpositive : J ⊆ Ioi 0) : ∃ (hC : MemLp (tailKernel a m J) 2 volPair) (hCT : IsTraceClass (integralKernelOp vol (tailKernel a m J) hC)), -Real.sqrt 2 ≤ traceNorm (integralKernelOp vol (tailKernel a m J) hC) hCT - 1 / 2 * Real.log (1 + 2 * m / a) ∧ traceNorm (integralKernelOp vol (tailKernel a m J) hC) hCT - 1 / 2 * Real.log (1 + 2 * m / a) ≤ Real.sqrt 2 + Real.sqrt Real.pi * Real.sqrt (m / (a + m))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "statement_id": "sha256:54bacdaeee6566240307f24860cb0f409f9d001a4e06b22fb62c0bd775d6cd43",
+      "line": 184,
+      "signature": "theorem cauchy_corner_rectangle_comparison (a m : ℝ) (J : Set ℝ) (ha : 0 < a) (hm : 0 ≤ m) (hJ : MeasurableSet J) (hshort : Ioo 0 m ⊆ J) (hpositive : J ⊆ Ioi 0) : ∃ (hC : MemLp (tailKernel a m J) 2 volPair) (hCT : IsTraceClass (integralKernelOp vol (tailKernel a m J) hC)), -Real.sqrt 2 ≤ traceNorm (integralKernelOp vol (tailKernel a m J) hC) hCT - 1 / 2 * Real.log (1 + 2 * m / a) ∧ traceNorm (integralKernelOp vol (tailKernel a m J) hC) hCT - 1 / 2 * Real.log (1 + 2 * m / a) ≤ Real.sqrt 2 + Real.sqrt Real.pi * Real.sqrt (m / (a + m))"
     },
     "D5/S3/Analytic/Fourier/CauchyCornerSquare.carleman_square_trace": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerSquare",
@@ -1700,14 +1690,9 @@
       "module": "D5/S3/Analytic/Fourier/CauchyCornerThinCorrection",
       "name": "D5.S3.Analytic.Fourier.CauchyCornerThinCorrection.cauchy_corner_thin_correction",
       "kind": "theorem",
-      "statement_id": "sha256:0d3320d12cc547df90917fb1cc554541c6c2df3983220017ce94f2e6acb8953d",
+      "statement_id": "sha256:25fd5d91fe00520fb864273566569a1fe0b555491832dfb7651a2b31c7a4a76e",
       "line": 701,
-      "signature": "theorem cauchy_corner_thin_correction (r : ℝ) (J : Set ℝ) (θ : ℝ) (hr : 0 < r) (hr₁ : r ≤ 1 / 2) (hJ : (∃ s : ℝ, r ≤ s ∧ J = Ioo 0 s ∧ θ = Real.arctan s) ∨ (J = Ioi 0 ∧ θ = Real.pi / 2)) : ∃ (hK : MemLp (tailKernel 1 r J) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel 1 r J) hK)), |traceNorm (integralKernelOp vol (tailKernel 1 r J) hK) hT / Real.sqrt (r * θ) - 1 - r * ((-Real.sin θ ^ 2 + Real.sqrt ((θ ^ 2 - Real.sin θ ^ 2) / 3)) / (4 * θ))| ≤ 4 * r ^ 2",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem cauchy_corner_thin_correction (r : ℝ) (J : Set ℝ) (θ : ℝ) (hr : 0 < r) (hr₁ : r ≤ 1 / 2) (hJ : (∃ s : ℝ, r ≤ s ∧ J = Ioo 0 s ∧ θ = Real.arctan s) ∨ (J = Ioi 0 ∧ θ = Real.pi / 2)) : ∃ (hK : MemLp (tailKernel 1 r J) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (tailKernel 1 r J) hK)), |traceNorm (integralKernelOp vol (tailKernel 1 r J) hK) hT / Real.sqrt (r * θ) - 1 - r * ((-Real.sin θ ^ 2 + Real.sqrt ((θ ^ 2 - Real.sin θ ^ 2) / 3)) / (4 * θ))| ≤ 4 * r ^ 2"
     },
     "D5/S3/Analytic/Fourier/CauchyCornerThinJoint.cauchy_corner_thin_joint": {
       "module": "D5/S3/Analytic/Fourier/CauchyCornerThinJoint",
@@ -1781,6 +1766,19 @@
       "statement_id": "sha256:72c5f3231bb40e20486782847b68c6ed3d68d830dec66c2b225f465c994ceed1",
       "line": 179,
       "signature": "theorem cauchy_slab_gram {a ε : ℝ} (ha : 0 < a) (hε' : ε < 1) (lo hi : ℝ) (φ j : ℝ → ℝ) (hj : Measurable j) (hweight : ∀ x, |j x - 1| ≤ ε) (hshift : ∀ x y, |φ x - φ y - (x - y)| ≤ ε * |x - y|) : ∃ (hK : MemLp (slabKernel a lo hi) 2 ((volume : Measure ℝ).prod volume)) (hL : MemLp (deformedKernel a lo hi φ j) 2 ((volume : Measure ℝ).prod volume)), let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds": {
+      "module": "D5/S3/Analytic/Fourier/CauchyUnequalCorner",
+      "name": "D5.S3.Analytic.Fourier.CauchyUnequalCorner.unequal_corner_trace_moment_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:c17f9536a2473de980e03014dba838fab61dbfca4136428af15b9001e1126627",
+      "line": 320,
+      "signature": "theorem unequal_corner_trace_moment_bounds {a m θ : ℝ} (ha : 0 < a) (hm : 0 ≤ m) {J output input : Set ℝ} (hJ : (∃ L : ℝ, m ≤ L ∧ J = Ioo 0 L ∧ θ = arctan (L/a)) ∨ (J = Ioi 0 ∧ θ = π / 2)) (hsides : (output = Ioo 0 m ∧ input = J) ∨ (output = J ∧ input = Ioo 0 m)) : ∃ (hK : MemLp (rectangularCornerKernel a output input) 2 (vol.prod vol)) (hT : IsTraceClass (integralKernelOp vol _ hK)), let T",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3026,7 +3024,12 @@
       "kind": "theorem",
       "statement_id": "sha256:d18c29fc0049972ad9ae1a3e1663771ca63c39fa97c4f3017b50a2303dbcc366",
       "line": 309,
-      "signature": "theorem moving_cap_contact_multiplier : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
+      "signature": "theorem moving_cap_contact_multiplier : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",
