@@ -507,10 +507,28 @@ Both normalization masses are finite and positive. For every Borel event $E\subs
 :::
 
 ::: proof
-On $|tb|<1$, reflection $\theta\mapsto\pi-\theta$ preserves the signed sine, so each angular set has equal arc length on the two inverse branches. Intersect the comparison sublevels with the inverse image of the same joint event. The depth and angle Jacobians give common lower and upper measures. Contraction toward the minimizer controls the ratio of their total masses, so the normalized error remains uniform as the conditioning mass tends to zero. The full proof is checked by the Lean kernel.
+On $|tb|<1$, reflection $\theta\mapsto\pi-\theta$ preserves the signed sine. An angular condition expressed through $b$ therefore has the same arc length on the two inverse branches. Intersect the comparison sublevels with the inverse image of the same joint event. The depth and angle Jacobians give common lower and upper measures. Contraction toward the minimizer controls the ratio of their total masses, so the normalized error remains uniform as the conditioning mass tends to zero. The full proof is checked by the Lean kernel.
 :::
 
 Joint events may depend on the sign of $b$. The reference set varies with the minimizer, multiplier and threshold. The estimate applies locally on both sides of contact for the specified cap and weights.
+
+On $|tb|<1$, the signed sine has two distinct inverse angles on the full circle. At a finite threshold the Hessian can test each angle separately. A branch contributes only when its restored sample satisfies the original depth and Hessian conditions.
+
+::: {.theorem #thm-app-m-nyman-contact-signed-density title="Exact signed density at a finite threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSignedDensity.moving_cap_contact_signed_density"}
+Use $t>0$, weights $(1,0,t^5)$, a cap $c\in[0,1]$, and a unit reference direction $d_0$. Restrict the original depth and angle measure to $H<L$, where $L$ is a real threshold, and read the scaled depths $(r,q)$ and $b=\det(d_0,d)/t$ for the sample direction $d$. For $|tb|<1$, restore the depths to $u=1-t(q+r)$ and $v=1-t(q-r)$. At each of the angles $\arcsin(tb)$ and $\pi-\arcsin(tb)$, set $I_+$ and $I_-$, respectively, to one when $0<u<v\le1$ and $H<L$, and to zero otherwise. The unnormalized pushforward has Lebesgue density in $(r,q,b)$
+
+$$
+\frac{2t^3}{\sqrt{1-(tb)^2}}(I_++I_-)
+$$
+
+on $|tb|<1$, with density zero elsewhere. When the conditioning mass is positive and finite, dividing by it gives the conditional density.
+:::
+
+::: proof
+The inverse depth map has absolute Jacobian $2t^2$. Split the circle at the two endpoints where $|\sin\theta|=1$, which have zero angular measure. Each open arc maps bijectively onto $|tb|<1$ and contributes the same absolute inverse derivative $t/\sqrt{1-(tb)^2}$. Apply the restriction independently on the two arcs, then add their measures. The full proof is checked by the Lean kernel.
+:::
+
+For a moving cap $c=\rho/(1-tW)$ in $[0,1]$, take $d_0=d_*$ and $L=Q+\varepsilon t^2$ to obtain the density for the conditioning in the preceding joint law. The two branches can disagree for a quadratic threshold. For the unit reference direction $(1,0)$, use the quadratic form $2xy$ in direction components $(x,y)$. At $t=1$ and $b=1/2$, the two inverse directions have the same $y=1/2$ and opposite $x=\pm\sqrt3/2$, so only one passes the strict threshold $2xy<0$. For the anchored Hessian, the density formula uses its actual indicators.
 
 ### Triangular limit on the active side
 
