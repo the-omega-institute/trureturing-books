@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3bef128298cb167e525a8f8d7b0c9ef6488ff9c3",
-  "pinned_at": "2026-12-14T20:55:50Z",
+  "commit": "572ab63c3391f7f18a93a0139b815124fe30551d",
+  "pinned_at": "2026-12-14T22:41:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3191,6 +3191,19 @@
       "statement_id": "sha256:700398de73e86d1a406f9248a326c07be3aecf48a78967992cb49994789cb1b3",
       "line": 289,
       "signature": "theorem moving_cap_contact_branches_disagree : let read (input : (ℝ × ℝ) × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume",
+      "kind": "theorem",
+      "statement_id": "sha256:22abca10aa1c3ae635727194ec0923ac16a9a0ff97fe43e336720fad412d0f64",
+      "line": 946,
+      "signature": "theorem moving_cap_contact_branch_disagreement_volume : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -19482,7 +19495,7 @@
       "module": "D5/S3/Geometry/Lorentz/WorldlineProperTimeMoments",
       "name": "D5.S3.Geometry.Lorentz.WorldlineProperTimeMoments.properTime_moments",
       "kind": "theorem",
-      "statement_id": "sha256:bdc33cd54ae88bd466e5a3144deb7275a29f105c91430a7af0230f284a6085dc",
+      "statement_id": "sha256:f443fdc62985e1b4b70265868b38a65fa2f358babb1c855b4f1e191ee72daedd",
       "line": 634,
       "signature": "theorem properTime_moments [Nontrivial E] (m : E) (s : ℝ) : (∀ h : ℝ, (‖m‖ ^ 2 ≤ s ∧ s ≤ 1 ∧ lower ‖m‖ s ≤ h ∧ h ≤ Real.sqrt (1 - s)) ↔ ∃ e : E, ‖e‖ = 1 ∧ ∃ p : List (ℝ × E), p.length ≤ 5 ∧ Causal p ∧ (∀ z ∈ p, 0 < z.1 ∧ ∃ r : ℝ, z.2 = r • e) ∧ weightedSum p id = m ∧ weightedSum p (fun v => ‖v‖ ^ 2) = s ∧ properTime p = h) ∧ ((∃ p : List (ℝ × E), Causal p ∧ weightedSum p id = m ∧ weightedSum p (fun v => ‖v‖ ^ 2) = s) ↔ ‖m‖ ^ 2 ≤ s ∧ s ≤ 1) ∧ (‖m‖ ^ 2 ≤ s → s ≤ 1 → lower ‖m‖ s ≤ Real.sqrt (1 - s)) ∧ ∀ p : List (ℝ × E), Causal p → weightedSum p id = m → weightedSum p (fun v => ‖v‖ ^ 2) = s → low",
       "axioms": [
