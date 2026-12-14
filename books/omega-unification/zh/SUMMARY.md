@@ -195,6 +195,7 @@
     - [太极子弧的输运与时钟](appendix-a-arc-body-taiji-subarc-clocks.md)
       - [原生 Cayley 直角路径与霍普夫投影](appendix-a-native-cayley-projections.md)
         - [Cayley 最低守卫支的精确曲线](appendix-a-native-cayley-low-guard-profile.md)
+        - [Cayley 角度阈值的一阶修正](appendix-a-native-cayley-threshold-correction.md)
     - [有理弧体状态与等钟输运](appendix-a-rational-arc-clock-classification.md)
       - [有理观测标架与共同堆商](appendix-a-rational-observer-frames.md)
       - [有理四元数射线的最粗原生忠实堆商](appendix-a-rational-projective-heap-quotients.md)
