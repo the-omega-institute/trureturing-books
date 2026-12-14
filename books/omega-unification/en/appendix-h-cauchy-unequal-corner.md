@@ -77,19 +77,15 @@ The squared Hilbert–Schmidt norm of the same tail gives an exact comparison ac
 
 Let $m\ge0$, $N>0$, and $a\in\mathbb R$. On complex Lebesgue $L^2(\mathbb R)$ let $D_a$ have kernel $1/(a-i(u+v))$ on $(0,m)\times(N,\infty)$, extended by zero. The kernel is square integrable for every $a$. Its Gram operator $D_a^*D_a$ is trace class. For $E(a)=\operatorname{Re}\operatorname{tr}(D_a^*D_a)$,
 $$
-E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2},
-\qquad E(0)=\log(1+m/N).
+E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2}, \qquad E(0)=\log(1+m/N).
 $$
 For all $a,c\in\mathbb R$,
 $$
-E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{and}\ |a|<|c|,
-\qquad
-E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{or}\ |a|=|c|.
+E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{and}\ |a|<|c|, \qquad E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{or}\ |a|=|c|.
 $$
 The quadratic remainder satisfies the following bound for every signed shift.
 $$
-0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr]
-\le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
+0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr] \le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
 $$
 
 :::
@@ -100,8 +96,7 @@ The trace of the Gram operator equals the integral of the squared modulus of the
 
 Write $h=u+v$. The scalar identity
 $$
-\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4}
-+\frac{a^4}{h^4(h^2+a^2)}
+\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4} +\frac{a^4}{h^4(h^2+a^2)}
 $$
 bounds the last term between $0$ and $|a|^4/h^6$. Integrating $h^{-2}$, $h^{-4}$ and $h^{-6}$ first in $v$ and then in $u$ gives the logarithm and the two endpoint differences. The full proof is checked by the Lean kernel.
 
@@ -195,6 +190,12 @@ The same curvature floor governs the product of the leading eigenvalues. The pro
 
 Now set the output and input coordinates equal and approach the upper shift endpoint. Write $d=2N$ and $\delta=N-b$. Integrating the scalar kernel along the diagonal gives a quantity whose finite part can be evaluated directly.
 
+::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="Trace of the continued Cauchy window"}
+
+For $N,m>0$ and $b\in[-N,N]$, extend the scalar kernel $K_b(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ by zero off $(0,m)^2$. The corresponding operator on complex Lebesgue $L^2(\mathbb R)$ factors as $B_-^*B_+$ with Hilbert–Schmidt factors, is trace class, and has trace $\int_0^m K_b(u,u)\,du$. For $e=1/4$ when $b\ge0$ and $e=-1/4$ otherwise, the two factors have kernels $w^e/(N-b+u+w)$ and $w^{-e}/(N+b+u+w)$ on $w>0$, $0<u<m$, extended by zero.
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Finite part of the Cauchy diagonal"}
 
 Fix $N,m>0$. Let $A_\delta$ be the integral over $0<u<m$ of the scalar kernel on the diagonal at $b=N-\delta$, and let $I_0=m\log(1+d/m)+d\log(1+m/d)$. As $\delta\downarrow0$,
@@ -243,8 +244,7 @@ Take the Laplace feature $e^{-(a/2+u)w}$ for $w>0$ and $0<u<m$, and zero elsewhe
 Suppose $a>0$ and $m\ge0$. The kernels of $S$ and $B_a$ are both square integrable on $\mathbb R^2$. Both $S$ and $S-iB_a$ are trace class, and the following bounds hold simultaneously.
 
 $$
-\|S-iB_a\|_1\le\sqrt2,\qquad
-\left|\|S\|_1-\frac12\log(1+2m/a)\right|\le\sqrt2.
+\|S-iB_a\|_1\le\sqrt2,\qquad \left|\|S\|_1-\frac12\log(1+2m/a)\right|\le\sqrt2.
 $$
 
 :::

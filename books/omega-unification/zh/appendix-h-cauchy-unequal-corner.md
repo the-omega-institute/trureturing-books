@@ -77,19 +77,15 @@ $$
 
 设 $m\ge0$，$N>0$，$a\in\mathbb R$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $D_a$ 的核在 $(0,m)\times(N,\infty)$ 上为 $1/(a-i(u+v))$，在矩形外延拓为零。对每个 $a$，该核都平方可积，Gram 算子 $D_a^*D_a$ 属于迹类。记 $E(a)=\operatorname{Re}\operatorname{tr}(D_a^*D_a)$，则
 $$
-E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2},
-\qquad E(0)=\log(1+m/N).
+E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2}, \qquad E(0)=\log(1+m/N).
 $$
 对任意 $a,c\in\mathbb R$，成立
 $$
-E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{且}\ |a|<|c|,
-\qquad
-E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{或}\ |a|=|c|.
+E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{且}\ |a|<|c|, \qquad E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{或}\ |a|=|c|.
 $$
 对每个带符号频移，扣除二次项后的余项满足
 $$
-0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr]
-\le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
+0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr] \le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
 $$
 
 :::
@@ -100,8 +96,7 @@ Gram 算子的迹等于核的模平方积分。被积函数只通过 $a^2$ 依�
 
 记 $h=u+v$。利用标量恒等式
 $$
-\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4}
-+\frac{a^4}{h^4(h^2+a^2)}
+\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4} +\frac{a^4}{h^4(h^2+a^2)}
 $$
 可将末项夹在 $0$ 与 $|a|^4/h^6$ 之间。对 $h^{-2}$、$h^{-4}$、$h^{-6}$ 先关于 $v$ 积分，再关于 $u$ 积分，即得到对数和两个端点差。完整证明由 Lean 内核检查。
 
@@ -195,6 +190,12 @@ $$
 
 令输出与输入坐标相同，再让平移参数趋近上端点。记 $d=2N$ 和 $\delta=N-b$。标量核沿对角线的积分可以直接求出有限部分。
 
+::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="连续 Cauchy 窗算子的迹"}
+
+设 $N,m>0$、$b\in[-N,N]$。将标量核 $K_b(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ 在 $(0,m)^2$ 外延拓为零。复 Lebesgue 空间 $L^2(\mathbb R)$ 上的对应算子可分解为两个 Hilbert–Schmidt 算子的乘积 $B_-^*B_+$，是迹类，且其迹为 $\int_0^m K_b(u,u)\,du$。当 $b\ge0$ 时取 $e=1/4$，否则取 $e=-1/4$。两因子的核在 $w>0$、$0<u<m$ 上分别为 $w^e/(N-b+u+w)$ 与 $w^{-e}/(N+b+u+w)$，其余位置均取零。
+
+:::
+
 ::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Cauchy 核对角积分的有限部分"}
 
 固定 $N,m>0$。令 $A_\delta$ 为平移参数 $b=N-\delta$ 时，标量核沿 $0<u<m$ 对角线的积分，并记 $I_0=m\log(1+d/m)+d\log(1+m/d)$。当 $\delta\downarrow0$ 时，
@@ -243,8 +244,7 @@ $$
 设 $a>0$、$m\ge0$。$S$ 与 $B_a$ 的核均在 $\mathbb R^2$ 上平方可积，$S$ 与 $S-iB_a$ 均为迹类，且同时有
 
 $$
-\|S-iB_a\|_1\le\sqrt2,\qquad
-\left|\|S\|_1-\frac12\log(1+2m/a)\right|\le\sqrt2.
+\|S-iB_a\|_1\le\sqrt2,\qquad \left|\|S\|_1-\frac12\log(1+2m/a)\right|\le\sqrt2.
 $$
 
 :::

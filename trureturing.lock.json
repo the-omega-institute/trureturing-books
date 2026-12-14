@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1cb3afc6e7375e5f00b5f63c0b63e4107d7b826e",
-  "pinned_at": "2026-12-14T06:14:15Z",
+  "commit": "34e0f1f50dfffdf0fce454c2cc89ade23dbf89a9",
+  "pinned_at": "2026-12-14T06:48:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1779,6 +1779,19 @@
       "statement_id": "sha256:9bc91e8489b65ea0c9bc45716f803e8e4cc5bde0f14c3dd72b00253348854759",
       "line": 144,
       "signature": "theorem diagonalIntegral_loss_isBigO {N m : ℝ} (hN : 0 < N) (hm : 0 < m) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace": {
+      "module": "D5/S3/Analytic/Fourier/CauchyEndpointTrace",
+      "name": "D5.S3.Analytic.Fourier.CauchyEndpointTrace.window_operator_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:4099b090ea3a73e3da92cf1818c880e27b2986f3ea52b55ee62cbf46107ffcb3",
+      "line": 362,
+      "signature": "theorem window_operator_trace {N m b : ℝ} (hN : 0 < N) (hm : 0 < m) (hb : b ∈ Icc (-N) N) : ∃ (hA : MemLp (factor m (N - b) (leftExponent b)) 2 ((μ).prod μ)) (hB : MemLp (factor m (N + b) (-leftExponent b)) 2 ((μ).prod μ)) (hK : MemLp (windowKernel N m b) 2 ((μ).prod μ)), integralKernelOp μ (windowKernel N m b) hK = star (integralKernelOp μ _ hA) * integralKernelOp μ _ hB ∧ ∃ hT : IsTraceClass (integralKernelOp μ (windowKernel N m b) hK), trace _ hT = ((∫ u in Ioo 0 m, continuedCauchy N b u u) : ℂ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
