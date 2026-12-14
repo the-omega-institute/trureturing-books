@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d1b302a57012d2132cc51f90b6b5c80ab45435c8",
-  "pinned_at": "2026-12-14T19:00:18Z",
+  "pinned_at": "2026-12-14T19:43:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12817,6 +12817,32 @@
       "line": 82,
       "signature": "theorem nonneg_of_discrim_le_zero {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R} (ha : 0 < a) (hd : discrim a b c ≤ 0) (x y : R) : 0 ≤ a * x ^ 2 + b * x * y + c * y ^ 2"
     },
+    "D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain.four_shot_collision": {
+      "module": "D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain",
+      "name": "D5.S3.Geometry.AngularReadouts.AffineDetectorKnownGain.four_shot_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:dd632af353fe176fc1ec47c00b9c3e738bea3326104562656c5d0b8c2ba963ba",
+      "line": 497,
+      "signature": "theorem four_shot_collision (g : ℝ) (hg : 0 < g) (ref out : List UnitPointer) (hcount : ref.length + out.length ≤ 4) : ∃ dMinus dPlus : Detector, ∃ qMinus qPlus : Rotation, detectorGainSq dMinus = g ^ 2 ∧ detectorGainSq dPlus = g ^ 2 ∧ qMinus.c = -qPlus.c ∧ qMinus.s = -qPlus.s ∧ fixedReadings ref out dMinus qMinus = fixedReadings ref out dPlus qPlus",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain.matched_fit_iff": {
+      "module": "D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain",
+      "name": "D5.S3.Geometry.AngularReadouts.AffineDetectorKnownGain.matched_fit_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:dd632af353fe176fc1ec47c00b9c3e738bea3326104562656c5d0b8c2ba963ba",
+      "line": 162,
+      "signature": "theorem matched_fit_iff (g : ℝ) (hg : 0 < g) (A B : ℝ × ℝ) : let w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold.collision_threshold": {
       "module": "D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold",
       "name": "D5.S3.Geometry.AngularReadouts.AngularCollisionThreshold.collision_threshold",
@@ -20220,6 +20246,45 @@
       "statement_id": "sha256:4ba664312db9cff6d638ce8df7a992cf0db78a7b784ac39d61a055775231ebdf",
       "line": 317,
       "signature": "theorem tendsto_south {p x : E} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) {η : ℝ} (hη : 0 < η) (h₂ : η ≤ 2) : Tendsto (fun n : ℕ => (step p η)^[n] x) atTop (𝓝 (-p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightHarmonicBasin.south_basin": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightHarmonicBasin",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightHarmonicBasin.south_basin",
+      "kind": "theorem",
+      "statement_id": "sha256:36aa02d64933fd9504dea7d7477103f99c3189321ecdbe90ed35842e890d135c",
+      "line": 122,
+      "signature": "theorem south_basin {p x : E} {c N : ℝ} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hc : 0 ≤ c) (hN : c < N) : (Tendsto (orbit p x c N) atTop (𝓝 (-p)) ↔ x ≠ p) ∧ ∀ k, orbit p x c N k = -p → ∀ m, orbit p x c N (k + m) = -p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates.exists_small_coefficient": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightHarmonicRates.exists_small_coefficient",
+      "kind": "theorem",
+      "statement_id": "sha256:b776e1bf02ca511b874b50a9c956446cf5c5ea97e43b0d633fd3d8fdabc829e9",
+      "line": 497,
+      "signature": "theorem exists_small_coefficient {p u : E} {c N : ℝ} (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) (hpu : ⟪p, u⟫_ℝ = 0) (hc : 1 / 2 < c) (hN : c < N) {ε : ℝ} (hε : 0 < ε) : ∃ x : E, ‖x‖ = 1 ∧ x ≠ p ∧ (∀ n, 0 < ‖orbit p x c N n + p‖) ∧ ∃ C : ℝ, 0 < C ∧ C < ε ∧ Tendsto (fun n => time N n ^ c * ‖orbit p x c N n + p‖) atTop (𝓝 C)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates.south_convergence_rates": {
+      "module": "D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates",
+      "name": "D5.S3.Geometry.Riemannian.SphericalHeightHarmonicRates.south_convergence_rates",
+      "kind": "theorem",
+      "statement_id": "sha256:b776e1bf02ca511b874b50a9c956446cf5c5ea97e43b0d633fd3d8fdabc829e9",
+      "line": 453,
+      "signature": "theorem south_convergence_rates {p x : E} {c N : ℝ} (hp : ‖p‖ = 1) (hx : ‖x‖ = 1) (hn : x ≠ p) (hc : 0 ≤ c) (hN : c < N) : let e",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -45911,6 +45976,45 @@
       "statement_id": "sha256:71c02bab5fb29a6d104d374f278a2210f669773250461c9254b0b1e68acee433",
       "line": 77,
       "signature": "theorem tailProduct_pos_iff (r : ℕ → ℝ) (hr : ∀ k, r k ∈ Set.Icc (0 : ℝ) 1) (s : ℕ) : (0 < tailProduct r s) ↔ (∀ k, r (s + k) ≠ 0) ∧ Summable (fun k => Real.arccos (r k) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/Designs/FixedStateFourObservable.fixed_state_sharp_range": {
+      "module": "D5/S3/QuantumBounds/Designs/FixedStateFourObservable",
+      "name": "D5.S3.QuantumBounds.Designs.FixedStateFourObservable.fixed_state_sharp_range",
+      "kind": "theorem",
+      "statement_id": "sha256:3071ce8c90246e94e651dbd45909a948231fbec74dc925bb63575c50967b7e13",
+      "line": 627,
+      "signature": "theorem fixed_state_sharp_range (ρ : DensityState d) : ∃ (p : d → ℝ) (hp : ∀ i, 0 ≤ p i) (ht : ∑ i, p i = 1) (U : Matrix.unitaryGroup d ℂ), let φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/Designs/FixedStateFourObservableEquality.fixed_state_maximum_iff": {
+      "module": "D5/S3/QuantumBounds/Designs/FixedStateFourObservableEquality",
+      "name": "D5.S3.QuantumBounds.Designs.FixedStateFourObservable.fixed_state_maximum_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:483347cfb1c908c20aa6d8d0eb5d1eab51fa090c5ac6893beb268884c1f6b677",
+      "line": 427,
+      "signature": "theorem fixed_state_maximum_iff (ρ : DensityState d) : ∃ (p : d → ℝ) (hp : ∀ i, 0 ≤ p i) (ht : ∑ i, p i = 1) (U : Matrix.unitaryGroup d ℂ), let φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/Designs/FixedStateFourObservableSpecialCases.quotient_dimension_four_iff": {
+      "module": "D5/S3/QuantumBounds/Designs/FixedStateFourObservableSpecialCases",
+      "name": "D5.S3.QuantumBounds.Designs.FixedStateFourObservable.quotient_dimension_four_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0cb9a14d28492b352ff0faf1e18b7b4886c2cacba57437450f3599e45fcfb2c8",
+      "line": 42,
+      "signature": "theorem quotient_dimension_four_iff (ρ : DensityState d) : quotientDimension ρ = 4 ↔ (densityMatrix ρ).rank = 1 ∧ Fintype.card d = 3",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

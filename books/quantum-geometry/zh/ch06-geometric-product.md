@@ -199,9 +199,50 @@ $$
 
 沿固定布洛赫方向向球心收缩时，方差不减；上述平方余量由混合度与协方差平方共同组成（$r_x r_y = 0$ 时只有混合度项）。
 
+四个观测量可以同时张开多大的对易子体积？固定一个有限维密度态 $\rho$。对厄米观测量 $A$ 写 $A^\circ=A-\operatorname{Tr}(\rho A)I$。用同一组内积构成两个四阶矩阵：
+
+$$
+G_{ij}=\operatorname{Re}\operatorname{Tr}(\rho A_i^\circ A_j^\circ),\qquad
+W_{ij}=\operatorname{Im}\operatorname{Tr}(\rho A_i^\circ A_j^\circ).
+$$
+
+这里 $W_{ij}=\operatorname{Tr}(\rho[A_i,A_j])/(2i)$。只考虑 $G$ 正定的四元组，使四个方向在剔除零方差方向后仍线性无关。比值 $\det W/\det G$ 在观测量的实线性换基下不变。
+
+中心化矩阵 $A^\circ\sqrt{\rho}$ 的希尔伯特–施密特范数平方就是方差。这个线性映射的核给出零方差方向。在 $\rho$ 的本征基中，对一个满足 $i<j$ 且 $p_i+p_j>0$ 的指标对，取两个厄米矩阵单位组合 $X_{ij}=E_{ij}+E_{ji}$、$Y_{ij}=-i(E_{ij}-E_{ji})$。平方满足 $X_{ij}^2=Y_{ij}^2=E_{ii}+E_{jj}$，按此顺序相乘得 $X_{ij}Y_{ij}=i(E_{ii}-E_{jj})$。因此两者的协方差范数均为 $\sqrt{p_i+p_j}$，二者的实协方差为零，且 $W(X_{ij},Y_{ij})=p_i-p_j$。归一化后，两个方向正交归一，对易子矩阵元素的绝对值为 $|p_i-p_j|/(p_i+p_j)$。若 $p_i=p_j=0$，则这对方向在商空间中为零。
+
+例如取 $\rho=\operatorname{diag}(1/2,1/3,1/6)$，三个指标对的权重为 $1/5,1/2,1/3$。从 $(1,3)$ 与 $(2,3)$ 两对各取两个归一化观测量，就有 $G=I_4$，两个交替块的强度分别为 $1/2$ 与 $1/3$，行列式比值为 $1/36$。这两对共用一个本征基指标，但占据不同的二维平面。
+
+::: {.theorem #thm-fixed-state-four-observable-range title="固定密度态的四观测量行列式比值" lean="D5/S3/QuantumBounds/Designs/FixedStateFourObservable.fixed_state_sharp_range D5/S3/QuantumBounds/Designs/FixedStateFourObservableSpecialCases.quotient_dimension_four_iff"}
+设 $\rho$ 的秩为 $r$，空间维数为 $d$，记 $D=r(2d-r)-1$。在 $\rho$ 的本征基中，对每个 $i<j$ 且 $p_i+p_j>0$ 的本征值对赋予权重 $|p_i-p_j|/(p_i+p_j)$。记最大的两个权重为 $c_1\ge c_2$，每对指标计一次，缺项补零。遍历全部满足 $G\succ0$ 的四元组，比值 $\det W/\det G$ 的取值集合恰为
+
+$$
+\begin{cases}
+\varnothing,&D<4,\\
+\{1\},&D=4,\\
+[0,(c_1c_2)^2],&D>4.
+\end{cases}
+$$
+
+等式 $D=4$ 恰在三维空间上的纯态时成立。
+:::
+
+::: {.proof #pf-fixed-state-four-observable-range}
+中心化后，协方差商空间有 $r-1$ 个实对角方向。每对满足 $p_i+p_j>0$ 的指标又给出一个实二维平面。除去双零指标对就得到维数 $D$。在协方差正交归一坐标里，交替形式对应的反对称算子 $T$ 在对角方向上为零，在每个二维平面上等于该平面的权重乘以定向四分之一转算子。实线性换基把 $G$ 化为单位阵，并同时消去两个行列式的相同因子。比值成为 $T$ 在四维子空间上的压缩行列式。
+
+压缩有两个旋转块。第一个块的强度至多为 $c_1$。四维子空间含有一个与某个最大权重平面正交的单位向量。压缩算子作用在这个向量上所得的范数，至少等于第二个块的强度，至多等于 $c_2$。取权重最大的两个平面可以达到上界。商空间维数小于四时，不存在这样的张成空间。维数等于四时，张成空间就是整个商空间，两个平面的权重均为一。若 $D>4$ 且上界为正，取一个与这两个平面正交的单位向量，用它连续转动第二个平面中的一个基向量。第二个压缩块可从原值连续缩到零。若上界为零，则每个可取的比值都为零，商空间维数保证存在满足条件的四元组。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-fixed-state-four-observable-equality title="正上界的等号条件" lean="D5/S3/QuantumBounds/Designs/FixedStateFourObservableEquality.fixed_state_maximum_iff"}
+设 $c_2>0$。令 $L$ 为四个观测量在协方差商空间里的像所张成的四维空间。比值等于 $(c_1c_2)^2$ 当且仅当 $T$ 保持 $L$，$L$ 包含每个权重严格大于 $c_2$ 的二维平面，且 $L$ 位于全部权重至少为 $c_2$ 的平面之和中。
+:::
+
+::: {.proof #pf-fixed-state-four-observable-equality}
+达到正上界时，压缩的两个旋转块分别达到强度 $c_1$ 和 $c_2$。若 $c_1>c_2$，第一个块达到全空间的范数上界，因此占据唯一权重最高的平面。第二个块落在它的正交补内，那里的范数上界为 $c_2$。若 $c_1=c_2$，全空间的同一个范数上界适用于两个块。两种情形中，投影到 $L$ 都保留这两个块的向量经 $T$ 作用后的范数，由此得到不变性和谱条件。反过来，这些条件使两个块具有所述权重。完整证明由 Lean 内核检查。
+:::
+
 ## 6.3 双缝干涉与惠勒延迟选择的纯几何拆解：拆掉面积还是保留面积？ {#sec-double-slit-delayed-choice}
 
-现在，让我们带着这把锋利的几何手术刀，走进费曼口中“包含了量子力学唯一真正奥秘”的**双缝干涉实验（double-slit interference）**与约翰·惠勒（John Archibald Wheeler）提出的**延迟选择思想实验（delayed-choice experiment）**。
+两个记录向量已经足以定义重叠与面积。用这两个量可以理解费曼口中“包含了量子力学唯一真正奥秘”的**双缝干涉实验（double-slit interference）**与约翰·惠勒（John Archibald Wheeler）提出的**延迟选择思想实验（delayed-choice experiment）**。
 
 当一颗光子或电子穿过左缝 $\lvert L\rangle$ 与右缝 $\lvert R\rangle$ 时，如果在狭缝后方有某个环境自由度（或者路径探测器）试图记录“粒子到底走了哪条缝”，那么左缝分支会耦合到单位环境记录态 $r_L \in E$（$\|r_L\| = 1$），右缝分支会耦合到单位环境记录态 $r_R \in E$（$\|r_R\| = 1$）。
 
