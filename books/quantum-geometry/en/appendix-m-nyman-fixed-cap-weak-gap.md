@@ -532,6 +532,26 @@ At the same minimizing depth pair, the multiplier estimate [@thm-app-m-nyman-mov
 
 The triangular limit applies along active paths approaching contact with $\varepsilon/d^2\to0$. For general paths across contact the reference density still depends on the multiplier and slack.
 
+### Joint limit on the active side
+
+The triangular law gives the slack marginal. The full law also describes its dependence on the signed angle and the weighted depth center. A large slack leaves a smaller disk for these last two coordinates.
+
+::: {.theorem #thm-app-m-nyman-contact-active-joint-distribution title="Full joint law on the active side" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.moving_cap_active_joint_distribution D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.active_joint_reference_distance"}
+Keep the radial root, cap, weights, sample measure and conditioning of [@thm-app-m-nyman-contact-signed-joint-distribution]. There is a contact curve $W_*$ that is twice continuously differentiable at zero and satisfies $W_*(0)=k$. Near $(0,k)$ with $t>0$, attaining minimizers share a depth pair, whose upper depth equals $1$ exactly when $W\le W_*(t)$. Put $d=W_*(t)-W$, $C=5A+D$ and $a=5AD/C$. For each $\eta>0$ there are a neighborhood of $(0,k)$ and a ceiling $\beta>0$. At each point in that neighborhood with $t>0$ and $d>0$, one attaining minimizer has $r_*=q_*$ and $\mu\ge ad$ and works for every $0<\varepsilon<\beta$.
+
+Use the signed direction coordinate $b=\det(d_*,d_{\rm sample})/t$ of the signed joint law. Read the sample in the coordinates
+$$
+Z=\frac{\mu(q-r)}{\varepsilon},\qquad
+X=\sqrt{\frac C\varepsilon}\left(r-r_*+\frac D C(q-r)\right),\qquad
+Y=\sqrt{\frac{G_0}{\varepsilon}}\,b.
+$$
+Let $K_\alpha=\{(Z,X,Y):Z\ge0,\ X^2+Y^2+Z+\alpha Z^2<1\}$, with $\alpha=a\varepsilon/\mu^2$. The affine chart is bijective and multiplies volume by $J=(\mu/\varepsilon)\sqrt{C/\varepsilon}\sqrt{G_0/\varepsilon}$. It pushes the unnormalized moving reference measure forward to $J^{-1}$ times Lebesgue measure on $K_\alpha$. The actual law differs from normalized Lebesgue measure on $K_\alpha$ by at most $\eta$ on every Borel event. Its absolute probability error from normalized Lebesgue measure on $K_0$ is at most $\eta+\alpha s^2(3-s)/3$ on every Borel event, where $s=2/(1+\sqrt{1+4\alpha})$. The physical law and both reference laws have finite positive normalization masses. On the Borel event $S=K_0\setminus K_\alpha$, the clipped probability is zero, the fixed probability is $\Delta=\alpha s^2(3-s)/3$, and the physical probability belongs to $[0,\min(1,\eta)]$. The fixed probability minus the physical probability lies between $\Delta-\min(1,\eta)$ and $\Delta$. Its absolute value lies between $\max(0,\Delta-\eta)$ and $\max(\Delta,\min(1,\eta)-\Delta)$. The error is also bounded by $\eta+2\alpha/3$ and $\eta+2\varepsilon/(3ad^2)$. With $\lambda=\mu/\sqrt{a\varepsilon}$, one has $\alpha=\lambda^{-2}$ and $\lambda\ge1$ exactly when $\varepsilon\le\mu^2/a$. In particular, $\varepsilon\le ad^2$ gives $\lambda\ge1$.
+:::
+
+::: proof
+The affine change of coordinates maps the moving reference region onto $K_\alpha$. Its constant Jacobian cancels when normalizing. At height $Z=z$ the slice of $K_\alpha$ is a disk of area $\pi(1-z-\alpha z^2)$ for $0\le z\le s$ and has zero area above $s$. Integrating gives $\pi s(4-s)/6$. The two normalized reference laws attain their maximum probability difference on $K_0\setminus K_\alpha$. Its probability under the fixed law is $\alpha s^2(3-s)/3$, with ratio to $\alpha$ tending to $2/3$ as $\alpha\downarrow0$. Apply the signed joint comparison on the inverse image of each event and add this reference error. The full proof is checked by the Lean kernel.
+:::
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].

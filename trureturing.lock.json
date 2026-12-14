@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "02ae09eb3bd2f7a2048172d2cc1bb91caba15e68",
-  "pinned_at": "2026-12-14T14:51:25Z",
+  "commit": "4c5932af1554f051261f36a07088a9c1c02a9d72",
+  "pinned_at": "2026-12-14T15:32:14Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3113,6 +3113,32 @@
       "statement_id": "sha256:fc14f91663ca3dacdff0e3459849a5f553d8896bf744c5999fdee29230a0edca",
       "line": 247,
       "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.active_joint_reference_distance": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ActiveContactJointDistribution.active_joint_reference_distance",
+      "kind": "theorem",
+      "statement_id": "sha256:050306983210f6f522dbb92e03802572c3e7386ef957ba45f18b8bfa176649fc",
+      "line": 371,
+      "signature": "theorem active_joint_reference_distance : let s (α : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.moving_cap_active_joint_distribution": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ActiveContactJointDistribution.moving_cap_active_joint_distribution",
+      "kind": "theorem",
+      "statement_id": "sha256:050306983210f6f522dbb92e03802572c3e7386ef957ba45f18b8bfa176649fc",
+      "line": 394,
+      "signature": "theorem moving_cap_active_joint_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
