@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d0db9e4dc57a227a35185179c8339fd77a307ae6",
-  "pinned_at": "2026-12-14T21:25:44Z",
+  "commit": "3bef128298cb167e525a8f8d7b0c9ef6488ff9c3",
+  "pinned_at": "2026-12-14T20:55:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3347,6 +3347,19 @@
       "statement_id": "sha256:64030e7b7e1e2f1e8a4a07a879ae4719a313a379068181076af15050d5ce76d8",
       "line": 204,
       "signature": "theorem moving_cap_contact_offset_law_every_optimizer : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement",
+      "kind": "theorem",
+      "statement_id": "sha256:6466732ae55acbdc7c7a475e9cff2b00fb19037a01fa9b41fedb18ef8c3327e5",
+      "line": 550,
+      "signature": "theorem moving_cap_contact_prescribed_branch_disagreement : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
