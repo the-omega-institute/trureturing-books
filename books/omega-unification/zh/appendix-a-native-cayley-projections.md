@@ -257,6 +257,36 @@ $$
 
 在中间支，$\xi\ge\sqrt t$ 时，前面的正部公式和 $\rho=(1+\sqrt2)dt+O(dt^2)$ 将 $g_\eta/e$ 的误差控制在 $O(\sqrt t)$。在 $\xi<\sqrt t$ 时，刚得到的阈值附近估计给出同样的误差。因此 $\sqrt2+O(\sqrt t)$ 对所有 $0\le\eta<\rho$ 一致成立。最高支在阈值附近与远离阈值时的估计合在一起也给出 $g_\eta\asymp e$。
 
+**最高余量支在精确阈值处的间距斜率。**
+
+在最高支，对 $e>0$ 且 $\delta=t+e/(dt)$ 充分小的情形，一致有
+
+$$
+\frac{g_\eta}{e}=6\sqrt3-9+O(\delta).
+$$
+
+证明比较 $\eta$ 下的标量最优标架与精确阈值 $\rho$ 处的角度最优标架。任取一对作为起点，其中心差的绝对值为 $O(dt)$，而 $(X,Y)=(1/2,\sqrt3/2)+O(\delta)$。前面的反对称项展开若保留行偏移，$j$ 输入在一行上的最大绝对值为 $|B_{Ei}|+t(2|B_{Ej}|+r_E)+O(t^2)$，因为带号极值成对称分布。对标签 $s=\pm1$，记 $U_s=U^{s/2}$、$x=N^{\mathsf T}AV$、$y=N^{\mathsf T}BU_sV$、$S_E=\sqrt{1-B_{Ej}^2}$。对任一起始误差 $\lambda\in\{\eta,\rho\}$，余弦区间给出对应中心 $|x-y|\le g_\lambda+2\lambda S_E+O(dt^2)$。对两个路线标签取最大值，左侧变为 $|N^{\mathsf T}(A-B)V|+d|N^{\mathsf T}BKV|+O(d^2)$。代入 $g_\lambda\le2e$、$2\lambda/d=2\sqrt3\,t+O(t\delta)$ 及 $d=O(t^2)$，得 $B_{ji},B_{ki}=O(t\delta)$。
+
+由上文的方向导数，定向后的 $j$ 设置为 $v_\pm=j\pm2ti+O(t^2)$。取一个定向后的 $k$ 设置 $w=k+2tj+O(t^2)$，记 $L=A-B$。由 $(U_++U_-)/2=I+O(d^2)$，平均两个标签的中心差得 $N^{\mathsf T}LV=O(dt)$。由此及基底 $(v_+-v_-)/(4t),v_+,w$ 的逆有界，得 $Lv_+,Lw=O(d)$。旋转保持叉积，故 $L(v_+\times w)=(Lv_+)\times(Aw)+(Bv_+)\times(Lw)=O(d)$。这三个输入向量组成的基底逆也有界，故 $L=O(d)$。再用 $v_+,w$ 代入两侧并将它们换回 $j,k$，得平面元素为 $O(dt)$。
+
+对 $k$ 分析器，两个 $j$ 输入的反对称项首项绝对值都是 $\sqrt3\,t$。对 $j$ 分析器，$(N,V)=(v_{-ma},v_a)$ 时首项绝对值为 $3t$，其中 $a=\pm1$、$m=\operatorname{sgn}(B_{ii}B_{jj})$。中心差上界和两个标签的最大值迫使这些查询满足 $N^{\mathsf T}LV=O(dt\delta)$。展开 $w$ 分析器的两项，得 $L_{kj}+2atL_{ki}=O(dt\delta)$，其中 $2tL_{jj}$ 为 $O(dt^2)$，设置的二阶误差贡献 $O(t^2d)$。展开 $j$ 分析器的两项，得 $L_{jj}+2at(L_{ji}-mL_{ij})=O(dt\delta)$。将 $a=\pm1$ 的方程分别相加和相减，得到 $L_{kj},L_{jj}=O(dt\delta)$ 及 $L_{ki},L_{ji}-mL_{ij}=O(d\delta)$。
+
+记 $\sigma=\operatorname{sgn}(B_{ii})$。展开 $A^{\mathsf T}A=B^{\mathsf T}B$ 的前两列正交式，用 $L=O(d)$ 和 $B$ 的粗界得到 $\sigma L_{ij}+B_{jj}L_{ji}+B_{kj}L_{ki}=O(dt)$。故 $(1+|B_{jj}|)L_{ji}=O(d\delta)$，也得到 $L_{ij}=O(d\delta)$。两个 $i$ 列的 $i$ 分量首项同号，横向分量都是 $O(t)$，比较列范数平方即得 $L_{ii}=O(dt\delta)$。最后，$Lk=(Li)\times(Aj)+(Bi)\times(Lj)$。它的范数为 $O(d\delta)$。第一个叉积用 $L_{ii}=O(dt\delta)$ 与 $A_{ij}=O(t)$，第二个叉积用 $Bi=\sigma i+O(t)$ 与 $Lj$ 的 $O(dt\delta)$ 平面分量，故它在 $j,k$ 平面上的投影为 $O(dt\delta)$。因此 $L=O(d\delta)$，整个平面块为 $O(dt\delta)$。
+
+对一个查询取带号间距 $F_\lambda=|x-y|\cos\lambda-(\sqrt{1-x^2}+\sqrt{1-y^2})\sin\lambda$。中心远离两极，所以正部就是区间距离。阈值附近可能达到零的只有前述查询，其中 $k$ 分析器可取两个实际设置中的任一个。其余 $j$ 输入的反对称项绝对值为 $t+O(t\delta)$，而 $k$ 输入的反对称项为 $O(t^2)$。由 $L$ 的加强界，$k$ 输入也满足 $N^{\mathsf T}LV=O(dt\delta)$。故其余查询的间距都至多为 $-c\,dt$，其中 $c>0$ 固定。
+
+两个标架都右乘绕 $i$ 轴的旋转 $R$，用带号角 $\omega$ 表示沿增大 $Y$ 的方向移动。若 $\omega=O(e/(dt))$，平面两列近似正交使 $(X,Y)$ 的改变量为 $(-Y,X)\omega+O(\delta|\omega|)$。$x-y$ 的改变量恰为 $N^{\mathsf T}[L(R-I)-B(R-I)(U_s-I)]V$。第一项为 $O(dt\delta|\omega|)$，因为 $R$ 固定 $i$、$N_i=O(t)$，且 $L$ 满足上述混合元素界与平面元素界。第二项中 $U_s-I=sdK+O(d^2)$，又因 $i$ 分量被消去，$(R-I)KV=V_i(R-I)j$。对可能达到阈值的查询，中心差绝对值的改变量为 $X$ 或 $Y$ 的相应改变量乘 $2dt$，误差为 $O(dt\delta|\omega|)$。这里中心差的首项绝对值为 $3dt$ 或 $\sqrt3\,dt$，其符号保持，且反对称项首项与 $V_iB_{Ej}$ 同号。在共同极限中心求导，两个极角正弦的首项改变量均随 $\sqrt{1-B_{Ej}^2}$ 改变。在 $j$ 分析器下等于 $Y$ 的改变量，在 $k$ 分析器下等于 $X$ 的改变量，误差为 $O(\delta|\omega|)$。
+
+再将 $\lambda$ 改为 $\lambda-r$，其中 $r=\pm e$，两类带号间距的改变量为
+
+$$
+\Delta F_j=-2\sqrt3\,dt\,\omega+\sqrt3\,r+O(e\delta),
+\qquad
+\Delta F_k=4dt\,\omega+r+O(e\delta).
+$$
+
+改变量中的标架误差都带有 $R-I$，且 $dt\,\omega^2=O(e\delta)$，故余项随 $e$ 缩小。取 $\omega=(\sqrt3-1)r/((4+2\sqrt3)dt)$，两个首项改变量都等于 $(6\sqrt3-9)r$。移动后其余查询仍有严格的负间距。从角度最优标架取 $r=e$，即得上界。反过来，从标量最优标架取 $r=-e$，到达误差 $\rho$。按 $\rho$ 的定义，移动后至少有一个查询的极角差不小于 $2\rho$。它的间距非负，故属于可能达到阈值的查询，从而给出原带号间距的下界。在 $e=0$ 处，角度最优标架使每个查询的闭区间相交，故 $g_\rho=0$。
+
 在最低支，设 $\zeta=e/d$。由 $g_\eta\le2e$、$\eta\le\rho$ 和尺度 $d$ 的逐行不等式，每一行都满足
 
 $$
