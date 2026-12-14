@@ -237,6 +237,47 @@ $n = 1$ 一行值得多看一眼：先绕 $y$ 转 $90^\circ$、再绕 $x$ 转 $9
 
 > 两次转动不能交换，可切得足够细，先后之差就小到可以忽略：不对易留下的痕迹，按 $1/n$ 消退。
 
+**两轴转动的精确误差。** 用向量 $a,b\in\mathbb R^3$ 表示两次转动的轴与转角。记 $K(a)x=a\times x$、$r=\lVert a+b\rVert$、$C=\lVert a\times b\rVert$。对 $n\ge1$，令 $P_n=(e^{K(a)/n}e^{K(b)/n})^n$，目标为 $E=e^{K(a+b)}$。误差用欧氏算子范数度量。
+
+::: {.theorem #thm-two-axis-trotter-sharp-error title="精确一阶误差与交换次序对称性" lean="D5/S3/Geometry/Rotations/QuaternionOperatorNorm.tendsto_trotter_error D5/S3/Geometry/Rotations/QuaternionOperatorNorm.trotter_eq_of_cross_eq_zero D5/S3/Geometry/Rotations/QuaternionOperatorNorm.norm_trotter_error_reverse"}
+一阶误差的精确极限为
+$$
+\lim_{n\to\infty} n\,\lVert P_n-E\rVert
+   =\tfrac12 C\,|\operatorname{sinc}(r/2)|,\qquad
+\operatorname{sinc}(t)=
+\begin{cases}
+\sin(t)/t & t\ne0,\\
+1 & t=0 .
+\end{cases}
+$$
+交换每一步的两个因子，对任意 $n$ 都保持误差范数。若 $C=0$，则对所有 $n\ge1$ 都有 $P_n=E$。
+:::
+
+::: {.proof #pf-two-axis-trotter-sharp-error}
+令 $h=1/n$，并记 $S_h=e^{hK(a)/2}e^{hK(b)}e^{hK(a)/2}$。用 $e^{hK(a)/2}$ 共轭 $S_h^n$ 即得 $P_n$。$S_h$ 与 $e^{hK(a+b)}$ 的指数级数在 $h^2$ 次及以下各项一致。所有因子都是转动，逐项比较 $n$ 个因子的乘积，误差为 $O(n^{-2})$。因此 $n(P_n-E)$ 的极限来自共轭，为 $[K(a),E]/2$，其中 $[A,B]=AB-BA$。由 $E K(a) E^{-1}=K(Ea)$ 和 $\lVert K(v)\rVert=\lVert v\rVert$，其范数是 $\lVert a-Ea\rVert/2$。若 $r>0$，$a$ 垂直于 $a+b$ 的分量长为 $C/r$，转过角 $r$ 得到弦长 $2(C/r)|\sin(r/2)|$。若 $r=0$，则 $b=-a$，两因子抵消。一般地，$C=0$ 时两个生成元可交换。交换因子只翻转单步四元数虚部中垂直于 $a,b$ 所在平面的分量，实部保持，取幂也保留此关系。目标四元数的虚部在平面内，故两个相对四元数的实部相等。对单位提升 $p,q$，误差范数 $2\lVert\operatorname{Im}(\bar p q)\rVert$ 由该实部决定。 完整证明由 Lean 内核检查。
+:::
+
+由于 $\operatorname{sinc}(0)=1$，且它的正零点恰为 $\pi$ 的正整数倍，极限为零恰当且仅当 $C=0$，或 $r=2\pi m$ 且 $m$ 是正整数。
+
+在 [@ex-trotter-two-quarter-turns] 的两个四分之一转中，$C=\pi^2/4$、$r=\pi/\sqrt{2}$。一阶系数恰为 $\frac{\pi}{2\sqrt{2}}\sin\!\left(\frac{\pi}{2\sqrt{2}}\right)$，约为 $0.9952$。
+
+::: {.theorem #thm-two-axis-trotter-full-turn title="整周转动的精确二阶误差" lean="D5/S3/Geometry/Rotations/TwoAxisTrotterResonance.tendsto_resonant_trotter_error D5/S3/Geometry/Rotations/QuaternionOperatorNorm.exp_generator_full_turn"}
+若 $r=2\pi m$，其中 $m\ge1$ 是整数，且 $C>0$，则 $E=I$，并且
+$$
+\lim_{n\to\infty}n^2\,\lVert P_n-I\rVert=\frac{C^2}{24r}.
+$$
+:::
+
+::: {.proof #pf-two-axis-trotter-full-turn}
+令 $\psi_h\in[0,\pi]$ 为 $h>0$ 时单步四元数提升的半角。展开两个提升的乘积实部，得到
+$$
+\cos\psi_h=\cos(hr/2)+\frac{C^2}{96}h^4+O(h^6).
+$$
+由此有 $\psi_h/h\to r/2$。把余弦之差写成两个正弦因子的乘积，再用 $\sin t/t\to1$，得 $(\psi_h-hr/2)/h^3\to-C^2/(48r)$。$P_n$ 相对恒等转动的误差范数为 $2|\sin(n\psi_{1/n})|$。代入 $r/2=m\pi$ 并乘以 $n^2$，即得上述极限。 完整证明由 Lean 内核检查。
+:::
+
+例如，取 $a=(2\pi,1,0)$、$b=(0,-1,0)$。目标恰为一整周，且 $C=2\pi$，所以二阶系数为 $\pi/12$。
+
 ## 9.4 有理六轴覆盖与六色下界 {#sec-rational-six-axis-atlas}
 
 既然在南北极处球面两角坐标 $(\theta, \varphi)$ 会发生方位角退化，而在单根观察轴 $\vv{a}$ 下与它成 $90^\circ$ 的赤道大圆 $\{x \in S^2 \mid \langle x, \vv{a}\rangle_{\mathbb{R}} = 0\}$ 又总是落入正交盲区（[第一章](ch01-measurement.md)与[第二章](ch02-born-rule.md)），我们自然要问一个拓扑学问题：
