@@ -581,9 +581,9 @@ $$
 :::
 
 ::: proof
-At a fixed depth, subtract $Q$ from both branch values and divide by $t^2$. Their common part is quadratic in $b$. The remaining terms differ by sign and each contains $t b\sqrt{1-(tb)^2}$ times a bounded coefficient on the localized depth region. With real roots, disagreement lies in intervals of width proportional to $t$ around the roots. When the common quadratic has no real root, disagreement is confined to an interval of width proportional to $t$ around zero.
+At a fixed depth, subtract $Q$ from both branch values and divide by $t^2$. Their common even part is $P(b)=a+d b^2$, with $d$ bounded below by a positive constant on the localized depth region. The odd terms have opposite signs and each contains $t b\sqrt{1-(tb)^2}$ times a bounded coefficient. If $P(b)=\varepsilon$ has real solutions, including a touch at $b=0$, disagreement lies within distance proportional to $t$ of those solutions. If the equation has no real solution, any disagreement lies within distance proportional to $t$ of zero.
 
-A strictly feasible depth patch has the common part at $b=0$ below the threshold and the coefficient of the odd term bounded away from zero. The positive root on each slice then lies away from zero, and an interval of width proportional to $t$ near that root passes exactly one test. Integrate the slice lengths in the depth coordinates. Either sign of an attaining direction gives the same gates. The full proof is checked by the Lean kernel.
+On a strictly feasible depth patch the margin $\varepsilon-P(0)$ and the absolute odd coefficient both have positive lower bounds, and $d$ also has a finite upper bound. The positive threshold crossing is therefore separated from zero. On an interval of length proportional to $t$ near that crossing, exactly one branch passes the test. Integrate the slice lengths over the depths. Either sign of an attaining direction gives the same gates. The full proof is checked by the Lean kernel.
 :::
 
 The constants and the scale range may depend on the fixed excess $\varepsilon$. The leading coefficient of the volume as $t\downarrow0$ remains open.
