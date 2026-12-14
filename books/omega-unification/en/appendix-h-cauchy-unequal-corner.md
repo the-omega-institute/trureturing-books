@@ -746,7 +746,7 @@ The full proof is checked by the Lean kernel.
 
 The uniform lemma gives the same upper limit $1/19200$ on the shorter width for every allowed longer side. For a given $\ell$, the separation condition can allow larger $r$, reaching $1/960$ when $\ell=1$. Both new lemmas are stated in the coordinates with $a=1$. The Dilation and Transpose section of the written proof below handles general scales and exchange of the two sides. [@thm-ou-cauchy-unequal-corner]
 
-::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
+::: {.theorem #thm-ou-cauchy-unequal-corner lean="D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
 
@@ -787,6 +787,12 @@ The constant in $O(r^2)$ is absolute. The coefficient of $r$ is strictly negativ
 :::
 
 ::: {.proof #pf-ou-cauchy-unequal-corner}
+
+Dilation and transposition put the short side on the output interval of length $r$. The rotated Laplace identity factors the corner as a product of two Hilbert–Schmidt operators, giving trace class. Comparison with the short square gives the logarithmic lower bound, and the tail estimate controls the excess along the longer side. A first-order Taylor expansion on the short side gives two rows. Their Gram matrix yields the linear term from the moments $B,D,Z$, and a trace-norm estimate controls the remainder.
+
+The full proof is checked by the Lean kernel.
+
+:::
 
 loning gave the written proof of this theorem.
 
@@ -933,8 +939,6 @@ $$
 Comparing the squares of the radical term and $1/\pi$ reduces the strict inequality to $\pi<4$, which follows from $\pi/4=\int_0^1(1+t^2)^{-1}\,dt<1$. The leading term's relative error on the half-line therefore has a nonzero linear term. As $s\to\infty$, the quantities $B,D,Z$ converge to their half-line values, so a sufficiently large fixed finite $s$ also gives a nonzero coefficient. This rules out a uniform $o(r)$ relative error over finite longer sides as well.
 
 When $0<r\le s\to0$, the bound $0\le s-\arctan s\le s^3/3$ gives $\|C_{a,L,R}\|_1=\sqrt{rs}\,(1+O(r+s^2))$. When $r\to0$ and $s\to\infty$, finite $s$ satisfies $\pi/2-\arctan s=\int_s^\infty(1+t^2)^{-1}\,dt\le1/s$. Thus $\|C_{a,L,R}\|_1=\sqrt{\pi r/2}\,(1+O(r+1/s))$, where $1/\infty=0$. For fixed $s>0$, the leading multiple of $\sqrt r$ is $\sqrt{\arctan s}$, which increases strictly with $s$.
-
-:::
 
 ## Costs of True Cell-Edge Cuts in the Finite Window
 

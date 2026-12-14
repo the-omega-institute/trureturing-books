@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ba809f97beca3b9ea5a4141ecc4b077887db519b",
-  "pinned_at": "2026-12-14T03:28:39Z",
+  "commit": "fbe288639ebc99d6d156db26f130aa984767cecd",
+  "pinned_at": "2026-12-14T04:28:49Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1779,6 +1779,19 @@
       "statement_id": "sha256:72c5f3231bb40e20486782847b68c6ed3d68d830dec66c2b225f465c994ceed1",
       "line": 179,
       "signature": "theorem cauchy_slab_gram {a ε : ℝ} (ha : 0 < a) (hε' : ε < 1) (lo hi : ℝ) (φ j : ℝ → ℝ) (hj : Measurable j) (hweight : ∀ x, |j x - 1| ≤ ε) (hshift : ∀ x y, |φ x - φ y - (x - y)| ≤ ε * |x - y|) : ∃ (hK : MemLp (slabKernel a lo hi) 2 ((volume : Measure ℝ).prod volume)) (hL : MemLp (deformedKernel a lo hi φ j) 2 ((volume : Measure ℝ).prod volume)), let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds": {
+      "module": "D5/S3/Analytic/Fourier/CauchyUnequalCorner",
+      "name": "D5.S3.Analytic.Fourier.CauchyUnequalCorner.unequal_corner_trace_moment_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:c17f9536a2473de980e03014dba838fab61dbfca4136428af15b9001e1126627",
+      "line": 320,
+      "signature": "theorem unequal_corner_trace_moment_bounds {a m θ : ℝ} (ha : 0 < a) (hm : 0 ≤ m) {J output input : Set ℝ} (hJ : (∃ L : ℝ, m ≤ L ∧ J = Ioo 0 L ∧ θ = arctan (L/a)) ∨ (J = Ioi 0 ∧ θ = π / 2)) (hsides : (output = Ioo 0 m ∧ input = J) ∨ (output = J ∧ input = Ioo 0 m)) : ∃ (hK : MemLp (rectangularCornerKernel a output input) 2 (vol.prod vol)) (hT : IsTraceClass (integralKernelOp vol _ hK)), let T",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21170,6 +21183,19 @@
       "statement_id": "sha256:a6a9250bce2f182413007832ec0330410ac6bc4c8d3206d6168c0bb0116435d5",
       "line": 173,
       "signature": "theorem all_native_residual_dimensions (r : Reference) : ∃ (k : Fin 5) (u : Reference), realRotation r = conjugation u (representative k) ∧ Module.finrank ℝ (residual (realRotation r)) = kernelDimension k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/FrameGeometry.strict_reunion_frames": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/FrameGeometry",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.StrictReunion.strict_reunion_frames",
+      "kind": "theorem",
+      "statement_id": "sha256:1939b212d2e37060187b420857cf8f2ef806dc8208191639520984bf7f12f72a",
+      "line": 755,
+      "signature": "theorem strict_reunion_frames {left middle right q₀ : Q} (hleft : Quaternion.normSq left = 1 ∧ left.re = 1/2) (hmiddle : Quaternion.normSq middle = 1 ∧ middle.re = 1/2) (hright : Quaternion.normSq right = 1 ∧ right.re = 1/2) (h₀ : Quaternion.normSq q₀ = 1) (hreunion : gate middle right (gate left middle q₀) = gate left right q₀) (h01 : pairing q₀ (gate left middle q₀) = 0) (h02 : pairing q₀ (gate left right q₀) = 0) (h12 : pairing (gate left middle q₀) (gate left right q₀) = 0) : let q₁",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

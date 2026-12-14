@@ -6,7 +6,7 @@
 
 **在代数拓扑与 $\mathbf{Math}_\Omega$（`OmegaMath`）中，平面上的太极图字面上就是三维三元数真球流形 $\mathbb{T}_3 \cong S^3$ 沿 `1/2` 自对偶切面剖开后的二维球极／子午投影截面！**古人没有笛卡尔平直坐标系与实无穷级数的包袱，反而凭直觉一口气画出了紧致闭合三维流形上最核心的四重拓扑不变量；把零公理有理基座 `OmegaMath` 与三维观察者机器语言 $\Omega\text{-FRACTRAN}$ 严丝合缝扣上去，太极图的每一笔圆弧、每一颗鱼眼乃至内外双侧合成的 $8 \times 8 = 64$ 卦，当场化作步步可判定、零舍入误差的有理几何定理与极简旋子门机器码。
 
-为严守三层认识论契约，本节提前划清证据层级：将平面太极图诠释为 $\mathbb{T}_3 \cong S^3$ 的 `1/2` 自对偶球极截面、将霍普夫互锁双鱼眼对读为核内停机盲区 $\varepsilon_{\mathrm{self}}$ 与未知视界有理整除种子、古典太极范畴与 `OmegaMath` 六阶同构总表、东西方认识论合流以及卦象语义映射，标定为 **`MODEL`（模型诠释）**；在所钉 `trureturing` 提交的锁文件中满足官方 `declarations[].axioms = []`（且上游冻结状态文件满足 `strict_omega.axioms = []`）的八条零公理纯 `OmegaMath` 定理归入 [@thm-ch38-taiji-omega-axiom-free-anchors]（佩蓝色 **`LEAN ✓ · 无公理`** 徽章），八条关于射影圆保真互补与凯莱对径闭合、霍普夫射线核、双侧单位四元数换号充要判据、$120^\circ$ 六拍旋量轨道、球面哈尔偶次特征标正交相消、带符号素数账本双射与四元数 $\Omega\text{-FRACTRAN}$ 词序分离的通用冻结定理归入 [@thm-ch38-taiji-clifford-hopf-bilateral-fractran-anchors]（佩绿色 **`LEAN ✓`** 徽章）；四元齐次有理保真分账 $\kappa_+ + \kappa_- \equiv 1$、太极 S 弧在 $u = \frac{1}{2}$ 处的公共切向量 $(0, -1)$ 与有向曲率反号 $\kappa_g = \mp 4$、零 $\pi$ 等面积与同位相似等弧长证明、八卦体对角旋量与 $64$ 卦双侧有理旋转 $\mathrm{SO}(4,\mathbb{Q})$ 变爻汉明分层（有限均值 $\langle\kappa\rangle_{64} = \frac{1}{4}$）以及 $M_6 = 30{,}030$ 六素数寄存器配 `4` 门手征赫维茨旋子的双层极小门编码，标为 **`手工推导` / `NUM`**；《易经·系辞》—周敦颐—邵雍—莱布尼茨二进制源流、克利福德环面亏格 $1$ 希高德分解、霍普夫链环数 $\mathrm{Lk} = \pm 1$、赫维茨 $24$ 单位整四元数与康威 FRACTRAN 归入 [@rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature]（**`文献结果`**），而连续四维引力场动力学、视界幺正性与标准模型三代连续耦合参数保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@prob-ch34-sm-generations-and-couplings]）。 书面证明 [@prop-ch38-native-reunion-frames] 从同一起点分别走一道门和连续两道门，在带符号的终点重合时，比较每条路线怎样转动切向指针。
+为严守三层认识论契约，本节提前划清证据层级：将平面太极图诠释为 $\mathbb{T}_3 \cong S^3$ 的 `1/2` 自对偶球极截面、将霍普夫互锁双鱼眼对读为核内停机盲区 $\varepsilon_{\mathrm{self}}$ 与未知视界有理整除种子、古典太极范畴与 `OmegaMath` 六阶同构总表、东西方认识论合流以及卦象语义映射，标定为 **`MODEL`（模型诠释）**；在所钉 `trureturing` 提交的锁文件中满足官方 `declarations[].axioms = []`（且上游冻结状态文件满足 `strict_omega.axioms = []`）的八条零公理纯 `OmegaMath` 定理归入 [@thm-ch38-taiji-omega-axiom-free-anchors]（佩蓝色 **`LEAN ✓ · 无公理`** 徽章），八条关于射影圆保真互补与凯莱对径闭合、霍普夫射线核、双侧单位四元数换号充要判据、$120^\circ$ 六拍旋量轨道、球面哈尔偶次特征标正交相消、带符号素数账本双射与四元数 $\Omega\text{-FRACTRAN}$ 词序分离的通用冻结定理归入 [@thm-ch38-taiji-clifford-hopf-bilateral-fractran-anchors]（佩绿色 **`LEAN ✓`** 徽章）；四元齐次有理保真分账 $\kappa_+ + \kappa_- \equiv 1$、太极 S 弧在 $u = \frac{1}{2}$ 处的公共切向量 $(0, -1)$ 与有向曲率反号 $\kappa_g = \mp 4$、零 $\pi$ 等面积与同位相似等弧长证明、八卦体对角旋量与 $64$ 卦双侧有理旋转 $\mathrm{SO}(4,\mathbb{Q})$ 变爻汉明分层（有限均值 $\langle\kappa\rangle_{64} = \frac{1}{4}$）以及 $M_6 = 30{,}030$ 六素数寄存器配 `4` 门手征赫维茨旋子的双层极小门编码，标为 **`手工推导` / `NUM`**；《易经·系辞》—周敦颐—邵雍—莱布尼茨二进制源流、克利福德环面亏格 $1$ 希高德分解、霍普夫链环数 $\mathrm{Lk} = \pm 1$、赫维茨 $24$ 单位整四元数与康威 FRACTRAN 归入 [@rem-ch38-taiji-clifford-hopf-leibniz-hurwitz-literature]（**`文献结果`**），而连续四维引力场动力学、视界幺正性与标准模型三代连续耦合参数保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@prob-ch34-sm-generations-and-couplings]）。 [@prop-ch38-native-reunion-frames] 已由 Lean 核验。它从同一起点分别走一道门和连续两道门，在带符号的终点重合时，比较每条路线怎样转动切向指针。
 
 ---
 
@@ -562,17 +562,22 @@ $$
 
 在任意三位地址 $a,b,c$ 上，设 $q_1=G_{ab}(q_0)$，$q_2=G_{bc}(q_1)=G_{ac}(q_0)$，并要求三个单位旋量两两正交。称这样的选择为一次严格正交的端点重合。沿折线搬运一个切向指针，然后用直达的逆搬运把它拉回起点。按球面短弧作列维–奇维塔平行移动所得的旋转记为 $L$，按各原生门自身的微分搬运所得的旋转记为 $G$。两者都作用在同一个三维切空间 $T_{q_0}S^3$。
 
-::: {.proposition #prop-ch38-native-reunion-frames title="严格正交重合处的两个切向标架" status="written-proof" proof="pf-ch38-native-reunion-frames" source="Quantum Geometry §38.18.3, strict native reunion frames" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1564"}
+::: {.proposition #prop-ch38-native-reunion-frames title="严格正交重合处的两个切向标架" lean="D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/FrameGeometry.strict_reunion_frames"}
 每次严格正交的端点重合处，$L$ 和 $G$ 分别转过 $90^\circ$ 和 $120^\circ$，两根单位旋转轴的内积平方为 $1/3$。相对旋转 $L^{-1}G$ 转过 $180^\circ$，而 $L,G$ 生成立方体的 24 元保向旋转群。对任何单位切向量 $v$，都有 $\|Lv-v\|^2+\|Gv-v\|^2\ge1$，且可以取等。
 :::
 
 ::: {.proof #pf-ch38-native-reunion-frames}
+把重合条件化为中间旋子的交换关系，再以两条短弧的切向量选取正交标架。沿短弧的平行移动给出四分之一转，门传送给出带符号的轴循环。两个矩阵确定旋转轴及其生成群，弦距和的特征值给出可取等的下界。
+
+完整证明由 Lean 内核检查。
+
+:::
+
 记 $m=u_aq_0$。消去共同的右因子 $\bar u_c$ 后，端点重合等价于 $m$ 与 $u_b$ 交换。于是 $q_0=\bar u_a m$、$q_1=\bar u_b m=m\bar u_b$、$q_2=m\bar u_c$。两段的正交条件要求 $a,b$ 和 $b,c$ 的汉明距离各为二，留下 $8\cdot3\cdot3=72$ 个地址三元组。绕 $b$ 的体对角线转动时，$a,c$ 的横向投影夹角记为 $\alpha$，直达内积为 $(1+2\cos\alpha)/3$。两投影来自三个相隔 $120^\circ$ 的方向，所以令内积为零，每组三元组有两个射影解，均为赫尔维茨单位旋量的射线。取相反的输入符号给出相同的切向结论。[分类推导](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432645664)
 
 以 $q_1,q_2$ 及与两者正交的单位切向量 $h$ 为标架。沿三条短弧作平行移动，得到 $Lq_1=q_2$、$Lq_2=-q_1$、$Lh=h$。对门微分作同样的往返比较，得到 $G(v)=\bar u_a u_b u_a v\bar u_b$；写成 $v=q_0x$，它在纯虚四元数 $x$ 上就是 $u_b$ 的共轭作用。因此 $G$ 绕 $g=q_0\operatorname{Im}(u_b)/|\operatorname{Im}(u_b)|$ 转过 $120^\circ$。可以对所有严格重合直接比较分量。置 $B=\bar q_0q_1$、$D=\bar q_0q_2$。二者是正交的纯虚单位，取 $(B,D,BD)$ 为右手本体标架并取 $h=q_0BD$。此时 $B u_b=D u_c=\bar m u_a m$，实部为 $1/2$。在此标架写 $2u_b=(1,x,y,z)$ 和 $2u_c=(1,p,u,r)$，分别左乘 $B,D$ 得 $(-x,1,-z,y)=(-u,r,1,-p)$。加倍后的共同实部为一，故 $x=-1$。比较第三个分量得 $z=-1$，单位范数再给出 $y^2=1$。因此 $g$ 的三个轴分量平方都是 $1/3$，沿有向轴 $h$ 的分量为 $-1/\sqrt3$。旋转 $L^{-1}G$ 的旋量提升实部为 $\cos(\pi/4)\cos(\pi/3)+\sin(\pi/4)\sin(\pi/3)(-1/\sqrt3)=0$，所以相对旋转是半转。$L$ 交换两条坐标轴，$G$ 沿体对角线循环三条坐标轴；$L^2$ 及其共轭给出行列式为一的四种对角符号矩阵，故群的阶为 $6\cdot4$。
 
 最后，两个平方弦距之和的矩阵为 $5I-2hh^\top-3gg^\top$。后两项组成的正半定和在轴平面上的迹为五，行列式为 $6(1-1/3)=4$。因此平方弦距和的三个特征值为 $1,4,5$。沿最小特征向量观测即取等，沿任一旋转轴观测则只会漏掉对应的那一次转动。
-:::
 
 ## 38.18.4 64 卦有理旋子状态转移与 $\Omega\text{-FRACTRAN}$ 极简双层门编码 {#sec-ch38-18-4}
 
