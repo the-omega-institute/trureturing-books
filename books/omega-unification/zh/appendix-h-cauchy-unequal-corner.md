@@ -193,11 +193,17 @@ $$
 
 同一曲率下界也控制领先特征值的乘积。证明用乘积空间的反对称子空间识别行列式算子，再依次分离领先标量特征直线。正的左、右特征函数把核不等式传给谱半径。
 
-令输出与输入坐标相同，再让平移参数趋近上端点。记 $d=2N$ 和 $\delta=N-b$。标量核沿对角线的积分可以直接求出有限部分。
+下一个定理把标量核的对角积分识别为算子迹，且包含平移参数的两个端点。
+
+::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="延拓 Cauchy 窗算子的迹"}
+
+设 $N,m>0$、$b\in[-N,N]$。将标量核 $K_b^{\mathrm{sc}}(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ 在 $(0,m)^2$ 外延拓为零。复 Lebesgue 空间 $L^2(\mathbb R)$ 上的对应算子可分解为两个 Hilbert–Schmidt 算子的乘积 $B_-^*B_+$，是迹类，且其迹为 $\int_0^m K_b^{\mathrm{sc}}(u,u)\,du$。当 $b\ge0$ 时取 $e=1/4$，否则取 $e=-1/4$。以 $w$ 为输出坐标、$u$ 为输入坐标，$B_-$ 与 $B_+$ 的核在 $w>0$、$0<u<m$ 上分别为 $w^e/(N-b+u+w)$ 与 $w^{-e}/(N+b+u+w)$，其余位置均取零。
+
+:::
 
 ::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Cauchy 核对角积分的有限部分"}
 
-固定 $N,m>0$。令 $A_\delta$ 为平移参数 $b=N-\delta$ 时，标量核沿 $0<u<m$ 对角线的积分，并记 $I_0=m\log(1+d/m)+d\log(1+m/d)$。当 $\delta\downarrow0$ 时，
+固定 $N,m>0$，记 $d=2N$ 和 $\delta=N-b$。令 $A_\delta$ 为 $b=N-\delta$ 时标量核沿 $0<u<m$ 的对角积分。按上一定理，它等于该平移参数下的算子迹。记 $I_0=m\log(1+d/m)+d\log(1+m/d)$。当 $\delta\downarrow0$ 时，
 $$
 A_0-A_\delta=\frac{\delta\log(N/\delta)}d +\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right) +O\!\left(\delta^2(1+\log(N/\delta))\right).
 $$
@@ -752,7 +758,7 @@ $$
 
 对每个允许的长边，后一条引理给出同一个短边上限 $1/19200$。给定 $\ell$ 时，分离条件可允许较大的 $r$，例如 $\ell=1$ 时可取到 $1/960$。两条新引理均在 $a=1$ 的坐标中陈述。一般尺度和两边互换由下文书面证明中的“伸缩与转置”处理。 [@thm-ou-cauchy-unequal-corner]
 
-::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
+::: {.theorem #thm-ou-cauchy-unequal-corner lean="D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
 
@@ -794,6 +800,12 @@ $$
 
 ::: {.proof #pf-ou-cauchy-unequal-corner}
 
+先通过伸缩和转置把短边化为长度为 $r$ 的输出区间。旋转 Laplace 恒等式将角点算子分解为两个 Hilbert–Schmidt 算子的乘积，得到迹类性。与短边方形的比较给出对数下界，长边超出方形的部分由尾部估计控制。短边上的一阶 Taylor 展开给出两行。由它们的 Gram 矩阵和矩 $B,D,Z$ 求出线性项，再用迹范数估计控制余项。
+
+完整证明由 Lean 内核检查。
+
+:::
+
 本定理的书面证明由 loning 给出。
 
 ## 伸缩与转置
@@ -821,8 +833,7 @@ $$
 
 $$
 \|f_w\|_2\le\sqrt m,\qquad
-\|g_w\|_2\le
-\left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
+\|g_w\|_2\le \left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
 =\frac{e^{-\rho Nw}}{\sqrt{2\rho w}} .
 $$
 
@@ -849,9 +860,7 @@ $$
 向量在 $w>0$ 时连续，且被积算子的迹范数至多为 $me^{-aw}$。积分在迹类中收敛，核由同样的测试函数配对确定。被积算子为正，迹为 $e^{-aw}\|h_w\|_2^2$。由迹在迹范数下的连续性及 Tonelli 定理，
 
 $$
-\|B_a\|_1=\operatorname{Tr}B_a
-=\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du
-=\frac12\log(1+2m/a).
+\|B_a\|_1=\operatorname{Tr}B_a =\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du =\frac12\log(1+2m/a).
 $$
 
 由于 $\zeta/\overline\zeta=i$，系数 $\zeta e^{-a\overline\zeta w}$ 配上秩一核 $e^{-\overline\zeta(u+v)w}$，积分给出 $iB_a$。对 $S$ 使用前一节的表示，两者共用同一个秩一核。被积算子的范数至多为 $me^{-\rho aw}$，故前述收敛和核识别的论证仍适用。沿 $\overline\zeta$ 到 $\zeta$ 的线段对指数求导并积分，得到
@@ -872,8 +881,7 @@ $$
 在 $L^2(\mathbb R)$ 上，记 $P_I$ 为乘以区间 $I$ 的示性函数的正交投影。令 $C=C_{a,m,M}$。由 $S=CP_{(0,m)}$ 得 $\|S\|_1\le\|C\|_1$。这里用到正交投影对迹范数的收缩性，可将秩一范数公式逐项用于奇异值分解得到。取 $N=m$ 的尾部估计给出
 
 $$
-0\le\|C\|_1-\|S\|_1
-\le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
+0\le\|C\|_1-\|S\|_1 \le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
 $$
 
 由正方形比较、反三角不等式及 $\|iB_a\|_1=\|B_a\|_1$，即得定理中的对数估计。
@@ -940,61 +948,6 @@ $$
 
 当 $0<r\le s\to0$ 时，由 $0\le s-\arctan s\le s^3/3$ 得 $\|C_{a,L,R}\|_1=\sqrt{rs}\,(1+O(r+s^2))$。当 $r\to0$ 且 $s\to\infty$ 时，有限 $s$ 满足 $\pi/2-\arctan s=\int_s^\infty(1+t^2)^{-1}\,dt\le1/s$，故 $\|C_{a,L,R}\|_1=\sqrt{\pi r/2}\,(1+O(r+1/s))$，其中 $1/\infty=0$。固定 $s>0$ 时，$\sqrt r$ 的首项系数为随 $s$ 严格递增的 $\sqrt{\arctan s}$。
 
-:::
-
 ## 有限窗中实际格边的切割代价
 
-沿用先移除截断的精确二阶模型，窗宽参数为 $A>0$。令 $I=(-1,1)$，$P$ 为乘以 $I$ 的示性函数的投影，$K_A$ 为符号 $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$ 的全线协方差乘子。参考态是 $\sigma=X/W$，其中 $X=(K_AP)^*(K_AP)=PK_A^2P$，$W=\operatorname{Tr}X$。在 $v$ 坐标的 Lebesgue 测度下，酉 Fourier 约定给出 $X$ 在 $I$ 上的核。 [精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
-
-$$
-\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
-=\frac1{2\pi(4/A-i(v-v'))}.
-$$
-
-这是正秩一积分，向量 $v\mapsto e^{i\xi v}$ 在 $L^2(I,dv)$ 上连续依赖于 $\xi$，平方范数为 $2$。因此被积算子的全迹范数为 $(1/\pi)e^{-4\xi/A}$，积分即得 $W=A/(4\pi)$。作坐标变换 $t=Av/4$，对应的酉映射为 $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$。核乘上 Jacobian 因子 $4/A$ 并除以 $W$，得到 $\sigma$ 在宽度归一化坐标中的核
-
-$$
-\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
-$$
-
-在 $J_A$ 的一个子区间内于 $t=c$ 切割。令右侧长度为 $L$、左侧长度为 $R$。对右侧输出取 $u=t-c$，对左侧输入取 $v=c-t'$。平移和反射保持 Lebesgue 测度，且 $t-t'=u+v$。因此右上块除去系数 $2/A$ 后为 $C=C_{1,L,R}$。由参考态的自伴性，另一块是它的伴随。在右、左子空间组成的直和上，切割所删去的算子为
-
-$$
-\frac2A
-\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
-$$
-
-不带系数的矩阵的平方为 $\operatorname{diag}(CC^*,C^*C)$。取正平方根再取迹，得该次切割在参考态上的全迹范数代价恰为 $(4/A)\|C\|_1$，一侧长度为零时代价为零。 [Cauchy 切割与等长格](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-cuts)
-
-有限窗证明先在中心切开，再在一个半窗中选取舍弃端点区域的实际格边。令 $d=1-|v|$、$z=\sqrt d$、$h=\sqrt{\log(eA)/A}$。当 $0<\ell\le1$ 时，普通格的边界为 $z_j=e^{-j\ell/2}$（$0\le j\le n$），其中采用以下任一种取整。
-
-$$
-n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
-\qquad\text{或}\qquad
-n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
-$$
-
-充分大的 $A$ 满足 $z_0=1>10h$，且两种取整均给出 $z_n\le\sqrt{2e/A}<10h$。沿 $z_j$ 递减的顺序，记最后一个满足 $z_j\ge10h$ 的边界为 $z_*$。它的下一格边低于 $10h$，故 $10h\le z_*<10e^{\ell/2}h$。端点一侧 $z<z_*$ 的 $t$ 长度为 $m=Az_*^2/4$，半窗其余部分的长度为 $M=A(1-z_*^2)/4$。当 $A$ 充分大时，两者分别为短边与长边，且对 $0<\ell\le1$ 一致有
-
-$$
-25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
-$$
-
-因此这一次半窗切割的全迹范数代价为
-
-$$
-\frac4A\|C_{1,L,R}\|_1
-=\frac2A\log(1+2m)+O(A^{-1})
-=\frac2A\log\log A+O(A^{-1}).
-$$
-
-也可在同一个半窗内取 $\ell=A^{-2}$，于首个普通格边 $d=e^{-\ell}$ 切割。充分大的 $A$ 下，两种取整均包含这条格边。与中心相邻的格长度为 $m=(A/4)(1-e^{-A^{-2}})$，半窗其余长度为 $M=(A/4)e^{-A^{-2}}$。由指数的 Taylor 展开，$m=(4A)^{-1}(1+O(A^{-2}))$，且 $M\sim A/4$。令 $r=m$、$s=M$，使用长边趋于无穷的短边估计，得到全迹范数代价
-
-$$
-\frac4A\|C_{1,L,R}\|_1
-=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
-$$
-
-这两个代价均针对参考态的一次格边切割。有限窗整体误差还涉及其余切割及交叉证明中的其他逼近误差。 [平方根距离网格与参考态误差](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-reference)
-
-两侧长度均有限时，还可使用[有限矩形的几何平均界](appendix-h-cauchy-finite-window.md#lem-ou-cauchy-corner-trace)。
+上面的不等长角块估计给出参考态单次切口的代价。端点格边与靠近中心的第一条格边分别产生不同的渐近尺度，见[有限窗中实际格边的切割代价](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-true-cell-edge-costs)。
