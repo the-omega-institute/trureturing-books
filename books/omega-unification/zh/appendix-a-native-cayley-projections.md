@@ -345,6 +345,10 @@ $$
 
 令 $u=e/\rho\in(0,1]$、$\kappa=\sqrt{3/5}$，记最高支的正部曲线为 $f_{\mathrm{hi}}(\lambda)$。在同一 $u$ 下，最低、中间、最高三支的 $g_\eta/e$ 极限依次为 $2 f_{\mathrm{lo}}(\kappa(1-u))/(\kappa u)$、$\sqrt2$ 和 $f_{\mathrm{hi}}(\sqrt3(1-u))/(\sqrt3\,u)$。最低和最高两式在 $u=0$ 处延拓为各自的精确阈值斜率。最低支的变分公式和最高支的显式公式都给出各自所需参数区间上的 Lipschitz 性。结合固定尺度上的误差及 $\rho$ 的渐近式，可得 $O(t/u)$ 误差。当 $u$ 较小时，精确阈值估计将误差控制在 $O(t+u)$。固定 $u$ 令 $t\to0$，可知极限曲线与对应斜率之差为 $O(u)$。在 $u=\sqrt t$ 处分段，最低与最高支在 $0<u\le1$ 上的一致误差为 $O(\sqrt t)$，中间支在整个区间内的误差为 $O(t)$。
 
+归一化间距的极限从最低支到中间支再到最高支严格递减，且两处差值都有关于 $u$ 的一致正下界。对最低支，令 $a=\kappa(1-u)$。每个标架均有一行满足 $M/S\ge\kappa$，其中 $S=\sqrt{1-m^2}$。由于 $M\ge m$，该行的得分至少为 $\max(\kappa S,\sqrt{1-S^2})-aS$。此式在 $S_0=(1+\kappa^2)^{-1/2}$ 前递减、之后递增，故 $f_{\mathrm{lo}}(a)\ge(\kappa-a)S_0$，归一化极限至少为 $2S_0=\sqrt{5/2}>\sqrt2$。
+
+对最高支，令 $x=1+\lambda$、$s_0=\sqrt{2-x^{-2}}$。在 $0\le\lambda\le\sqrt3$ 上有 $1\le x<3$，故 $J(\lambda)=1+(1-\lambda)s_0$ 满足 $x^6s_0^3 J''(\lambda)=2(x^3-6x^2+2)<0$。由凹性及 $J(\sqrt3)=0$，有 $J(\lambda)/(\sqrt3-\lambda)\le-J'(\sqrt3)=6\sqrt3-9<\sqrt2$。因此，对充分小的 $t>0$，一致误差估计保证实际归一化间距在整个 $0<u\le1$ 内也按此严格排序。
+
 因此，三个非空支的最优全谱调用量均为 $\Theta(\log(1/\alpha)/(b^2T_*e^2))$，其中 $\alpha$ 为最坏情况错误概率，$b$ 与 $T_*$ 沿用谱校准的定义和假设。有限谱高下，只在同一比较的充分截断条件成立时应用上界。取标量精度 $g_\eta/16$ 后，该条件可写为 $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$，其中 $s$ 与 $0<\vartheta<1$ 取自谱校准。 [有限有向查询](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [谱校准](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
 
 ## 直角腿对与第二腿直走的投影比对 {#ou-native-one-versus-two-projection-angle}
