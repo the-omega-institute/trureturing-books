@@ -316,7 +316,7 @@ For $z=2+i$, the least total rapidity is $2\operatorname{arcosh}3$. At $a=b=\ope
 **Close the path with a third boost.** In the polar decomposition $M=H O(\phi)$ of [@thm-two-boost-wigner-image], apply the inverse boost $H^{-1}$ on the left. The rest vector is represented by the identity matrix. The two forward boosts send it to $MM^{\mathsf T}=H^2$. The positive square root $H$ supplies the unique positive inverse boost $H^{-1}$ returning it to the identity. The remaining spatial rotation is $\Omega=2\phi$, with the same orientation convention as above. Write $c\ge0$ for the return rapidity. The positive matrix $H$ has determinant one and trace $2|z|$, so its eigenvalues are $e^{c/2},e^{-c/2}$ with $\cosh(c/2)=|z|$. Count all three lengths in $P=a+b+c$.
 
 ::: {.theorem #thm-three-boost-signed-slice title="Signed angles at a fixed budget and return rapidity" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.signed_slice_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.inverse_slice D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.right_tip_slice"}
-Fix $P\ge0$ and $c\ge0$. Such a closed path exists exactly when $2c\le P$. Put $C=\cosh((P-c)/2)$ and $r=\cosh(c/2)$. The attainable signed angles are exactly those satisfying
+Fix $P\ge0$ and $c\ge0$. Such a closed path exists exactly when $2c\le P$. Put $C=\cosh((P-c)/2)$ and $r=\cosh(c/2)$. When $2c\le P$, the attainable signed angles are exactly those satisfying
 $$
 |\Omega|\le 2\arccos\!\left(\frac{r^2+C}{(C+1)r}\right).
 $$
@@ -329,7 +329,7 @@ The two forward magnitudes are $(P-c+d)/2$ and $(P-c-d)/2$ in either order. Thei
 :::
 
 ::: {.proof #pf-three-boost-signed-slice}
-Left multiplication by $H^{-1}$ leaves the spin rotation $O(\phi)$. On the circle $x^2+y^2=r^2$, the disk condition in [@thm-two-boost-rapidity-disk] reduces to $(C+1)x\ge r^2+C$. The circle meets the disk exactly when $r\le C$, which is equivalent to $2c\le P$. The allowed points on that circle give the stated interval. For $r<C$, one has $x<C$ and the inverse disk formula recovers $D$. Then $B>0$ and the circle parametrization gives the direction. For $r=C$, only the right endpoint of the disk remains, so the right endpoint conditions apply. At zero return rapidity with $P>0$, the same inverse gives $D=1$, $a=b=P/2$ and $\theta\equiv\pi\pmod{2\pi}$. The full proof is checked by the Lean kernel.
+Left multiplication by $H^{-1}$ leaves the spin rotation $O(\phi)$. On the circle $x^2+y^2=r^2$, the disk condition in [@thm-two-boost-rapidity-disk] reduces to $(C+1)x\ge r^2+C$. The forward rapidity sum is $P-c=a+b\ge0$. Under this condition, the circle meets the disk exactly when $r\le C$. Both $c/2$ and $(P-c)/2$ are nonnegative, so monotonicity of $\cosh$ makes this equivalent to $2c\le P$. The allowed points on that circle give the stated interval. For $r<C$, one has $x<C$ and the inverse disk formula recovers $D$. Then $B>0$ and the circle parametrization gives the direction. For $r=C$, only the right endpoint of the disk remains, so the right endpoint conditions apply. At zero return rapidity with $P>0$, the same inverse gives $D=1$, $a=b=P/2$ and $\theta\equiv\pi\pmod{2\pi}$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-three-boost-total-rotation title="Largest signed rotation under a total rapidity budget" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.total_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.endpoint_equality"}

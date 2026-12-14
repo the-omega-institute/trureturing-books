@@ -316,7 +316,7 @@ $$
 **用第三次 boost 闭合路径。** 在 [@thm-two-boost-wigner-image] 的极分解 $M=H O(\phi)$ 中，从左边乘上反向 boost $H^{-1}$，静止向量由单位矩阵表示。前两次 boost 将它送到 $MM^{\mathsf T}=H^2$。正定平方根 $H$ 给出唯一能将它送回单位矩阵的正定反向 boost $H^{-1}$。剩下的空间有符号转角为 $\Omega=2\phi$，沿用上文的定向。记返回快度为 $c\ge0$。正定矩阵 $H$ 的行列式为一，迹为 $2|z|$，所以其特征值为 $e^{c/2},e^{-c/2}$，且 $\cosh(c/2)=|z|$。三段快度都计入总量 $P=a+b+c$。
 
 ::: {.theorem #thm-three-boost-signed-slice title="固定总快度与返回快度时的有符号转角" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.signed_slice_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.inverse_slice D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.right_tip_slice"}
-固定 $P\ge0$ 和 $c\ge0$。这样的闭合路径存在恰当且仅当 $2c\le P$。记 $C=\cosh((P-c)/2)$、$r=\cosh(c/2)$。可达的有符号转角恰为满足下式的 $\Omega$。
+固定 $P\ge0$ 和 $c\ge0$。这样的闭合路径存在恰当且仅当 $2c\le P$。记 $C=\cosh((P-c)/2)$、$r=\cosh(c/2)$。在 $2c\le P$ 时，可达的有符号转角恰为满足下式的 $\Omega$。
 $$
 |\Omega|\le 2\arccos\!\left(\frac{r^2+C}{(C+1)r}\right).
 $$
@@ -329,7 +329,7 @@ $$
 :::
 
 ::: {.proof #pf-three-boost-signed-slice}
-左乘 $H^{-1}$ 后只剩自旋转动 $O(\phi)$。在圆 $x^2+y^2=r^2$ 上，[@thm-two-boost-rapidity-disk] 的圆盘条件化为 $(C+1)x\ge r^2+C$。圆与圆盘相交恰当且仅当 $r\le C$，即 $2c\le P$。可达圆弧给出所述角度区间。若 $r<C$，则 $x<C$，圆盘的反解公式恢复 $D$，此时 $B>0$，再代回圆的参数式即可确定方向。若 $r=C$，交集只剩圆盘右端点，其方向条件直接适用。若返回快度为零而 $P>0$，同一反解给出 $D=1$、$a=b=P/2$ 和 $\theta\equiv\pi\pmod{2\pi}$。完整证明由 Lean 内核检查。
+左乘 $H^{-1}$ 后只剩自旋转动 $O(\phi)$。在圆 $x^2+y^2=r^2$ 上，[@thm-two-boost-rapidity-disk] 的圆盘条件化为 $(C+1)x\ge r^2+C$。前两次 boost 的快度满足 $P-c=a+b\ge0$。在此前提下，圆与圆盘相交恰当且仅当 $r\le C$。由于 $c/2$ 和 $(P-c)/2$ 都非负，$\cosh$ 的单调性给出等价条件 $2c\le P$。可达圆弧给出所述角度区间。若 $r<C$，则 $x<C$，圆盘的反解公式恢复 $D$，此时 $B>0$，再代回圆的参数式即可确定方向。若 $r=C$，交集只剩圆盘右端点，其方向条件直接适用。若返回快度为零而 $P>0$，同一反解给出 $D=1$、$a=b=P/2$ 和 $\theta\equiv\pi\pmod{2\pi}$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-three-boost-total-rotation title="固定总快度时的最大转角" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.total_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.endpoint_equality"}
