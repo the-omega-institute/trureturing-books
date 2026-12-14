@@ -631,7 +631,7 @@ In each active cell of a retained chart, a unique oriented derivative vector max
 
 The table uses $C,D_1>0$, $2A>C$ and $2B>D_1$. For the analyzer on axis $i$, the class I arguments $(-N,-w_m)$ select $(-2,4)$ and the class II arguments $(N,-w_m)$ select $(2,2)$. Both choices are strict since $2N>w_m$. In class III the magnitudes are $(N,w_m)$ or $(w_m,N)$, so the signs select a unique corner of the rectangle. Since $w_m,N,V,W>0$, both arguments for $j$ and the first argument for $k$ are nonzero. Their maximizing vectors are unique as well.
 
-Several actual letters can realize the same derivative vector and differ at higher orders. In each cell keep every admitted letter realizing the selected derivative in its role. Take all ordered input and analyzer pairs from these two lists and retain both labels. This list stays fixed throughout $K_0$. Every other active query misses the maximum in at least one role. Compactness and finiteness then give a common $m_0>0$ with $h_l-G\ge m_0$ for these queries.
+Several actual letters can realize the same derivative vector. In each cell keep every admitted letter realizing the selected derivative in its role. Take all ordered input and analyzer pairs from these two lists and retain both labels. This list stays fixed throughout $K_0$. Every other active query misses the maximum in at least one role. Compactness and finiteness then give a common $m_0>0$ with $h_l-G\ge m_0$ for these queries.
 
 ### Transporting the two frames together
 
