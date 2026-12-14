@@ -271,7 +271,7 @@ $$
 25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
 $$
 
-因此这一次半窗切割的全迹范数代价为
+由 [@thm-ou-cauchy-unequal-corner] 中的不等长角块估计，这次半窗切割的全迹范数代价为
 
 $$
 \frac4A\|C_{1,L,R}\|_1

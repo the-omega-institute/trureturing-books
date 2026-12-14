@@ -197,7 +197,7 @@ The next theorem identifies the integral of the scalar diagonal with the operato
 
 ::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="Trace of the continued Cauchy window"}
 
-For $N,m>0$ and $b\in[-N,N]$, extend the scalar kernel $K_b^{\mathrm{sc}}(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ by zero off $(0,m)^2$. The corresponding operator on complex Lebesgue $L^2(\mathbb R)$ factors as $B_-^*B_+$ with Hilbert–Schmidt factors, is trace class, and has trace $\int_0^m K_b^{\mathrm{sc}}(u,u)\,du$. For $e=1/4$ when $b\ge0$ and $e=-1/4$ otherwise, the two factors have kernels $w^e/(N-b+u+w)$ and $w^{-e}/(N+b+u+w)$ on $w>0$, $0<u<m$, extended by zero.
+For $N,m>0$ and $b\in[-N,N]$, extend the scalar kernel $K_b^{\mathrm{sc}}(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ by zero off $(0,m)^2$. The corresponding operator on complex Lebesgue $L^2(\mathbb R)$ factors as $B_-^*B_+$ with Hilbert–Schmidt factors, is trace class, and has trace $\int_0^m K_b^{\mathrm{sc}}(u,u)\,du$. For $e=1/4$ when $b\ge0$ and $e=-1/4$ otherwise, the kernels of $B_-$ and $B_+$, with output $w$ and input $u$, are $w^e/(N-b+u+w)$ and $w^{-e}/(N+b+u+w)$, respectively, on $w>0$, $0<u<m$, extended by zero.
 
 :::
 

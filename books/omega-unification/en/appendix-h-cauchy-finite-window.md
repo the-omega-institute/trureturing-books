@@ -271,7 +271,7 @@ $$
 25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
 $$
 
-The full trace-norm cost of this single cut of the half-window is therefore
+Applying the unequal-corner estimates in [@thm-ou-cauchy-unequal-corner] gives the full trace-norm cost of this single cut of the half-window
 
 $$
 \frac4A\|C_{1,L,R}\|_1

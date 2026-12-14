@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "34e0f1f50dfffdf0fce454c2cc89ade23dbf89a9",
-  "pinned_at": "2026-12-14T06:48:56Z",
+  "commit": "1d6f977ebd06e8076edcae0ed718aed1ab849ce1",
+  "pinned_at": "2026-12-14T06:50:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3080,6 +3080,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactJointDirection.moving_cap_joint_depth_direction_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactJointDirection",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactJointDirection.moving_cap_joint_depth_direction_error",
+      "kind": "theorem",
+      "statement_id": "sha256:7e3157dfd41e9ee8afb0fff4c9820ad6dc47eccbe0175b2578187b43e3e04d57",
+      "line": 418,
+      "signature": "theorem moving_cap_joint_depth_direction_error : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier.moving_cap_contact_multiplier": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactMultiplier.moving_cap_contact_multiplier",
@@ -3087,6 +3100,19 @@
       "statement_id": "sha256:d18c29fc0049972ad9ae1a3e1663771ca63c39fa97c4f3017b50a2303dbcc366",
       "line": 309,
       "signature": "theorem moving_cap_contact_multiplier : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactNearMinimizer.moving_cap_near_minimum_depth_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactNearMinimizer",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactNearMinimizer.moving_cap_near_minimum_depth_error",
+      "kind": "theorem",
+      "statement_id": "sha256:57f536855735e78c778b2b02bc44a47478de42227e8077c9e2897bd1f6ce941c",
+      "line": 129,
+      "signature": "theorem moving_cap_near_minimum_depth_error : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -5604,8 +5630,8 @@
       "module": "D5/S3/Arith/Lattices/HilbertSmith/CauchyDeterminant",
       "name": "D5.S3.Arith.Lattices.HilbertSmith.CauchyDeterminant.det_cauchyMatrix",
       "kind": "theorem",
-      "statement_id": "sha256:0fcddd12ce7eed2525cd154b61a6d0501026bb4717abe3e8c33a68e9aab8be89",
-      "line": 85,
+      "statement_id": "sha256:6f8a7a434e417cf377d724b572b263f8a0e45f7558894c08109021f3d34f3d75",
+      "line": 86,
       "signature": "theorem det_cauchyMatrix {k : ℕ} (x y : Fin k → K) (hs : ∀ i j, x i + y j ≠ 0) : (cauchyMatrix x y).det = orderedDifferences x * orderedDifferences y / cauchyDenominator x y",
       "axioms": [
         "Classical.choice",

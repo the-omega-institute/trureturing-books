@@ -195,9 +195,9 @@ $$
 
 下一个定理把标量核的对角积分识别为算子迹，且包含平移参数的两个端点。
 
-::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="连续 Cauchy 窗算子的迹"}
+::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="延拓 Cauchy 窗算子的迹"}
 
-设 $N,m>0$、$b\in[-N,N]$。将标量核 $K_b^{\mathrm{sc}}(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ 在 $(0,m)^2$ 外延拓为零。复 Lebesgue 空间 $L^2(\mathbb R)$ 上的对应算子可分解为两个 Hilbert–Schmidt 算子的乘积 $B_-^*B_+$，是迹类，且其迹为 $\int_0^m K_b^{\mathrm{sc}}(u,u)\,du$。当 $b\ge0$ 时取 $e=1/4$，否则取 $e=-1/4$。两因子的核在 $w>0$、$0<u<m$ 上分别为 $w^e/(N-b+u+w)$ 与 $w^{-e}/(N+b+u+w)$，其余位置均取零。
+设 $N,m>0$、$b\in[-N,N]$。将标量核 $K_b^{\mathrm{sc}}(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ 在 $(0,m)^2$ 外延拓为零。复 Lebesgue 空间 $L^2(\mathbb R)$ 上的对应算子可分解为两个 Hilbert–Schmidt 算子的乘积 $B_-^*B_+$，是迹类，且其迹为 $\int_0^m K_b^{\mathrm{sc}}(u,u)\,du$。当 $b\ge0$ 时取 $e=1/4$，否则取 $e=-1/4$。以 $w$ 为输出坐标、$u$ 为输入坐标，$B_-$ 与 $B_+$ 的核在 $w>0$、$0<u<m$ 上分别为 $w^e/(N-b+u+w)$ 与 $w^{-e}/(N+b+u+w)$，其余位置均取零。
 
 :::
 
