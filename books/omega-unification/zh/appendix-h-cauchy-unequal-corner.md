@@ -220,9 +220,9 @@ $$
 
 ### Cauchy 割线跳跃的有限行列式 {#sec-ou-cauchy-bank-finite}
 
-记 $d=2N$、$\delta=N-b$、$A=u+\delta$ 与 $B=d+x-\delta$。用主值对数作部分分式积分，得标量核 $(\operatorname{Log}B-\operatorname{Log}A)/(B-A)$。取 $0<t<\min(m/4,d/8)$，在两侧边值 $\delta=-t\pm i0$ 处，$B$ 保持为正。上侧减下侧时，$A$ 的对数恰在 $0<u<t$ 上增加 $2\pi i$。由此得到 loning 的跳跃公式，在 $0<u<t$、$0<x<m$ 上的核为 $-2\pi i/(d+x-u+2t)$，输出区间外取零。
+记 $d=2N$、$\delta=N-b$、$A=u+\delta$ 与 $B=d+x-\delta$。用主值对数作部分分式积分，得标量核 $(\operatorname{Log}B-\operatorname{Log}A)/(B-A)$，在 $A=B$ 处按连续性取值。取 $0<t<\min(m/4,d/8)$，在两侧边值 $\delta=-t\pm i0$ 处，$B$ 保持为正。上侧减下侧时，$A$ 的对数恰在 $0<u<t$ 上增加 $2\pi i$。由此得到 loning 的跳跃公式，在 $0<u<t$、$0<x<m$ 上的核为 $-2\pi i/(d+x-u+2t)$，输出区间外取零。
 
-换成输出坐标 $p=2-u/t$ 和输入坐标 $y=(d+x)^{-1}$ 后，分母是 $y^{-1}+tp$。输出和输入的酉因子分别为 $\sqrt t$ 和 $1/y$。积分测度给出 $y^{-2}dy$，输入的逆酉变换给出因子 $y$，于是得到实核 $(1+tpy)^{-1}$ 乘以 $-2\pi i\sqrt t$。
+将输出限制在 $(0,t)$，用 $(1,2)$ 上的坐标 $p=2-u/t$。输入坐标 $y=(d+x)^{-1}$ 的范围是 $((d+m)^{-1},d^{-1})$。分母是 $y^{-1}+tp$。输出和输入的酉因子分别为 $\sqrt t$ 和 $1/y$。积分测度给出 $y^{-2}dy$，输入的逆酉变换给出因子 $y$，于是得到实核 $(1+tpy)^{-1}$ 乘以 $-2\pi i\sqrt t$。
 
 ::: {.lemma #lem-ou-cauchy-bank-signed-minor lean="D5/S3/Arith/Lattices/HilbertSmith/CauchyProductDeterminant.signed_minor_factorization" title="带符号子式及其零点归一化"}
 
@@ -241,7 +241,7 @@ $$
 
 :::
 
-由 $g'(0)=-(\sum_i p_i)(\sum_j y_j)$，每个行列式都受到一个坐标和的作用。记 $v_j$ 为中心 $c$、长度 $h>0$ 的区间上首项系数为正、$L^2$ 范数为一的 $j$ 阶平移 Legendre 模态。取 $a_0=0$，并对 $j\ge1$ 取 $a_j=j/(2\sqrt{4j^2-1})$。对实数 $x$，[中心化递推](lean:D5/S3/Analytic/LegendreCenteredMultiplication.centered_mul_mode)给出 $(x-c)v_j(x)=h a_{j+1}v_{j+1}(x)+h a_j v_{\max(j-1,0)}(x)$。
+由 $g'(0)=-(\sum_i p_i)(\sum_j y_j)$，每个 Vandermonde 行列式都乘上一个坐标和。从单项式到 Legendre 模态的三角换基表明，该 Vandermonde 行列式与已占据 Legendre 模态的行列式相差一个常数因子。记 $v_j$ 为中心 $c$、长度 $h>0$ 的区间上首项系数为正、$L^2$ 范数为一的 $j$ 阶平移 Legendre 模态。取 $a_0=0$，并对 $j\ge1$ 取 $a_j=j/(2\sqrt{4j^2-1})$。对实数 $x$，[中心化递推](lean:D5/S3/Analytic/LegendreCenteredMultiplication.centered_mul_mode)给出 $(x-c)v_j(x)=h a_{j+1}v_{j+1}(x)+h a_j v_{\max(j-1,0)}(x)$。
 
 ::: {.lemma #lem-ou-cauchy-bank-legendre-determinant lean="D5/S3/Analytic/LegendreCenteredMultiplication.centered_sum_mul_det" title="已占据 Legendre 模态行列式的单列替换"}
 
@@ -254,7 +254,7 @@ $$
 
 ::: {.proof #pf-ou-cauchy-bank-legendre-determinant}
 
-将递推式依次作用于每一列。每个降阶项和最后一列之前的升阶项都与已有列重复。最后一列的升阶项给出已占据模态之外的第一个方向。完整证明由 Lean 内核检查。
+将递推式依次作用于每一列。零阶模态的降阶项系数为零。其余降阶替换以及最后一列之前的升阶替换都与已有列重复。最后一列的升阶项给出已占据模态之外的第一个方向。完整证明由 Lean 内核检查。
 
 :::
 
