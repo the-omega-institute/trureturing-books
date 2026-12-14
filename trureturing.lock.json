@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "86e7d6a538d84c33288afa380a6e3377bbba696b",
-  "pinned_at": "2026-12-14T10:44:35Z",
+  "commit": "008ea7f9ceb349197397e69cac12357cb2d84dd1",
+  "pinned_at": "2026-12-14T11:28:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -27668,6 +27668,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/RealSingleProbeOptimum.word_real_single_probe_optimum": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/RealSingleProbeOptimum",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.RealSingleProbeOptimum.word_real_single_probe_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:b91fc269c2a9cff00b5bde6b6b8f4c8a1951d37f62f1ea6dfc417e97d7fea511",
+      "line": 64,
+      "signature": "theorem word_real_single_probe_optimum {q : ℍ[ℝ]} (hq : q ≠ 0) (n : ℕ) : let size",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/SharpPrimitiveHeight.sharp_primitive_height": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/SharpPrimitiveHeight",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.SharpPrimitiveHeight.sharp_primitive_height",
+      "kind": "theorem",
+      "statement_id": "sha256:f6649005f64370c98ce2cb54b5d2fd21de5f890155a1b02c1432f94a270e187e",
+      "line": 84,
+      "signature": "theorem sharp_primitive_height (n : ℕ) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale": {
       "module": "D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling",
       "name": "D5.S3.Quantum.AURICOmega.ProjectiveOverlapScaling.kappa_scale",
@@ -28432,6 +28458,19 @@
       "statement_id": "sha256:ad79b99143bbb4d9f3eeb6506bf9f46b98a81ba6b8eb915dc89cb076ff2f7f45",
       "line": 351,
       "signature": "theorem real_two_level_obstruction (Y : TetraJoint (Fin 2) ℚ) (symm : Yᵀ = Y) (positive : (RationalTetraRead Y).PosSemidef) (normal : trace Y = 1) : densityReading (RationalTetraRead Y) ≠ parameterTable 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SevenSlotThreeCycle/LocalGlobal.three_cycle_fixed_locus_local_global": {
+      "module": "D5/S3/Quantum/AURICOmega/SevenSlotThreeCycle/LocalGlobal",
+      "name": "D5.S3.Quantum.AURICOmega.SevenSlotThreeCycle.three_cycle_fixed_locus_local_global",
+      "kind": "theorem",
+      "statement_id": "sha256:ad404ae965a91a675338dd286693b172546ae749f5f57e84b559b4d059e9c766",
+      "line": 484,
+      "signature": "theorem three_cycle_fixed_locus_local_global : (∃ P : Matrix (Fin 7) (Fin 7) ℝ, CommutingProjection P) ∧ (∀ (p : ℕ) [Fact p.Prime], ∃ P : Matrix (Fin 7) (Fin 7) ℚ_[p], CommutingProjection P) ∧ ¬ (∃ P : Matrix (Fin 7) (Fin 7) ℚ, CommutingProjection P)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
