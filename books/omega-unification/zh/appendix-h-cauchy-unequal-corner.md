@@ -191,6 +191,21 @@ $$
 
 :::
 
+令输出与输入坐标相同，再让平移参数趋近上端点。记 $d=2N$ 和 $\delta=N-b$。标量核沿对角线的积分可以直接求出有限部分。
+
+::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Cauchy 核对角积分的有限部分"}
+
+固定 $N,m>0$。令 $A_\delta$ 为平移参数 $b=N-\delta$ 时，标量核沿 $0<u<m$ 对角线的积分，并记 $I_0=m\log(1+d/m)+d\log(1+m/d)$。当 $\delta\downarrow0$ 时，
+$$
+A_0-A_\delta=\frac{\delta\log(N/\delta)}d
++\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right)
++O\!\left(\delta^2(1+\log(N/\delta))\right).
+$$
+
+:::
+
+部分分式分解给出对角核 $\log((d+u-\delta)/(u+\delta))/(d-2\delta)$。对数项来自把原函数 $v\log v-v$ 代入平移后的自变量 $u+\delta$ 的下端点。
+
 ### 实正则化参数下的估计
 
 回到实正则化参数 $a>0$。尾部估计控制长边超出正方形的部分所带来的误差。在正方形上则以平移 Carleman 算子作比较。设 $m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
