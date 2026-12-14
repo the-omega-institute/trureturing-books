@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d44c09246e08390e3ca5b1453484b6aebb7c17c5",
-  "pinned_at": "2026-12-14T13:03:43Z",
+  "commit": "e902bd81f92ddc80bd2060e24628c5a42aa3d9c5",
+  "pinned_at": "2026-12-14T13:40:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3240,7 +3240,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlackDistribution.moving_cap_slack_distribution",
       "kind": "theorem",
-      "statement_id": "sha256:1029bf9364290bb2fcf406fe0885ee0e9b0fcc4f8e7dd5486cc75a202a06d0ef",
+      "statement_id": "sha256:5729dfa9b8960da7021747853d5ca028bf00b822377da4f2e2ca6099245920f3",
       "line": 566,
       "signature": "theorem moving_cap_slack_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3261,7 +3261,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSublevelVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSublevelVolume.moving_cap_sublevel_volume",
       "kind": "theorem",
-      "statement_id": "sha256:c7080648104aaeda9f24d433df342917b5bf7a1d1ee73634b734f6e4a0365afc",
+      "statement_id": "sha256:c70d52aa23f5b715b0fc0c7059f0f05b0b9c12b05702430da68fafd11c8cd180",
       "line": 927,
       "signature": "theorem moving_cap_sublevel_volume : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3277,6 +3277,19 @@
       "statement_id": "sha256:73f1bf6accac453569e79df94335107af476c3967070e669f6810015a3c21eb3",
       "line": 479,
       "signature": "theorem moving_cap_contact_value_loss : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/SignedJointDistribution.moving_cap_signed_joint_distribution": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/SignedJointDistribution",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.SignedJointDistribution.moving_cap_signed_joint_distribution",
+      "kind": "theorem",
+      "statement_id": "sha256:1e80fa452ac995d65e31e62ea5020d137e9ea49464af3ee3850bc0635fe80074",
+      "line": 418,
+      "signature": "theorem moving_cap_signed_joint_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -29655,8 +29668,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.modulatedPhaseSample_integrable",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 259,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 261,
       "signature": "theorem modulatedPhaseSample_integrable {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : Integrable (modulatedPhaseSample b) (μ.prod ν)",
       "axioms": [
         "Classical.choice",
@@ -29668,8 +29681,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverage_integral_norm",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 270,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 272,
       "signature": "theorem phaseAverage_integral_norm {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ∫ t, ‖modulatedPhaseSample b (t, θ)‖ ∂μ ∂ν) = μ.real univ * profile b",
       "axioms": [
         "Classical.choice",
@@ -29681,8 +29694,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverage_norm_le_profile",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 284,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 286,
       "signature": "theorem phaseAverage_norm_le_profile {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ‖∫ t, modulatedPhaseSample b (t, θ) ∂μ‖ ∂ν) ≤ μ.real univ * profile b",
       "axioms": [
         "Classical.choice",

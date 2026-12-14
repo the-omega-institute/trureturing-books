@@ -489,6 +489,29 @@ Intersect the two comparison sublevels with the inverse image of the same event 
 
 The estimate holds for the specified cap and weights on either side of contact, and the event may vary with the parameters. The reference profile keeps the moving multiplier and slack, so its shape can change as the threshold decreases.
 
+### Joint distribution of the depths and signed direction
+
+Slack records one combination of the two depths. To control events that depend on both depth and direction, retain both scaled depths and measure the angle from the minimizing direction.
+
+::: {.theorem #thm-app-m-nyman-contact-signed-joint-distribution title="Joint law of depths and signed direction near contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/SignedJointDistribution.moving_cap_signed_joint_distribution"}
+Keep the radial root, cap, weights and sample measure of [@thm-app-m-nyman-contact-sublevel-volume]. For each $\eta>0$ there is a $\beta>0$ such that at each point sufficiently close to $(0,k)$ with $t>0$, one minimizer attaining $Q$ works for every $0<\varepsilon<\beta$. Its scaled depths are $(r_*,q_*)$, its unit direction is $d_*$, and its multiplier $\mu$ satisfies $\mu\ge0$, $q_*-r_*\ge0$ and $\mu(q_*-r_*)=0$.
+
+Condition on $H<Q+\varepsilon t^2$ and observe the scaled depths $(r,q)$ and the coordinate $b=\det(d_*,d)/t$, where $d$ denotes the sample direction. Let $P$ be the resulting joint law and let $P_{\rm ref}$ be normalized Lebesgue measure on the set
+
+$$
+\left\{(r,q,b)\colon r\le q,\quad
+\mu(q-r)+5A(r-r_*)^2+D(q-q_*)^2+G_0b^2<\varepsilon\right\}.
+$$
+
+Both normalization masses are finite and positive. For every Borel event $E\subseteq\mathbb R^3$, $|P(E)-P_{\rm ref}(E)|\le\eta$.
+:::
+
+::: proof
+On $|tb|<1$, reflection $\theta\mapsto\pi-\theta$ preserves the signed sine, so each angular set has equal arc length on the two inverse branches. Intersect the comparison sublevels with the inverse image of the same joint event. The depth and angle Jacobians give common lower and upper measures. Contraction toward the minimizer controls the ratio of their total masses, so the normalized error remains uniform as the conditioning mass tends to zero. The full proof is checked by the Lean kernel.
+:::
+
+Joint events may depend on the sign of $b$. The reference set varies with the minimizer, multiplier and threshold. The estimate applies locally on both sides of contact for the specified cap and weights.
+
 ### Triangular limit on the active side
 
 Below the contact curve, the multiplier determines the scale at which slack is visible. Use $d=W_*(t)-W$ for the positive distance in the offset coordinate.

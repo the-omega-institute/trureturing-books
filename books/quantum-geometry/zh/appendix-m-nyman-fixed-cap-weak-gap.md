@@ -489,6 +489,29 @@ $$
 
 估计适用于给定上限与权重在接触点的两侧，事件可以随参数变化。参考剖面保留了变化的乘子和松弛量，因此分布形状可以随阈值减小而变化。
 
+### 深度与有符号方向的联合分布
+
+松弛量只记录深度对的一个组合。要控制同时依赖深度和方向的事件，保留两个缩放深度，并用极小方向作为角度原点。
+
+::: {.theorem #thm-app-m-nyman-contact-signed-joint-distribution title="接触附近深度与有符号方向的联合分布" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/SignedJointDistribution.moving_cap_signed_joint_distribution"}
+沿用 [@thm-app-m-nyman-contact-sublevel-volume] 的径向根、上限、权重和样本测度。对每个 $\eta>0$，存在 $\beta>0$，使得在 $(0,k)$ 附近每个 $t>0$ 的参数点，都可选取一个达到下确界 $Q$ 的极小点，适用于所有 $0<\varepsilon<\beta$。记其缩放深度为 $(r_*,q_*)$，单位方向为 $d_*$，乘子为 $\mu$，满足 $\mu\ge0$、$q_*-r_*\ge0$ 和 $\mu(q_*-r_*)=0$。
+
+以 $H<Q+\varepsilon t^2$ 为条件，观测样本的缩放深度 $(r,q)$ 和坐标 $b=\det(d_*,d)/t$，其中 $d$ 是样本的单位方向。令 $P$ 为此条件联合分布，令 $P_{\rm ref}$ 为以下集合上的归一化 Lebesgue 测度。
+
+$$
+\left\{(r,q,b)\colon r\le q,\quad
+\mu(q-r)+5A(r-r_*)^2+D(q-q_*)^2+G_0b^2<\varepsilon\right\}.
+$$
+
+两种归一化质量均有限且为正。对每个 Borel 事件 $E\subseteq\mathbb R^3$，都有 $|P(E)-P_{\rm ref}(E)|\le\eta$。
+:::
+
+::: proof
+在 $|tb|<1$ 内，反射 $\theta\mapsto\pi-\theta$ 保持正弦及其符号，使同一个角坐标集合在两段反解圆弧上的弧长相等。将任意联合事件的原像与上下比较次水平集相交，再由深度和角度的雅可比得到共同的上下测度界。向极小点收缩可控制两个总质量的比率，因此即使条件事件的总质量趋于零，归一化误差也保持一致可控。完整证明由 Lean 内核检查。
+:::
+
+联合事件可以依赖 $b$ 的符号。参考集合随极小点、乘子与阈值变化，结论适用于指定的上限和权重在接触点两侧的局部范围。
+
 ### 活跃侧的三角分布极限
 
 在接触曲线下方，乘子决定了能观察到松弛量的尺度。用 $d=W_*(t)-W$ 表示偏移坐标上的正距离。
