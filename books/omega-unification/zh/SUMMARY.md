@@ -275,6 +275,7 @@
       - [有限宽度—间距乘积下的二阶 Cauchy 对照](appendix-h-cauchy-crossover.md)
       - [二阶 Cauchy 对照的有限窗误差](appendix-h-cauchy-finite-window.md)
       - [不等长 Cauchy 角块的迹范数](appendix-h-cauchy-unequal-corner.md)
+      - [有限 Legendre 截断的 Racah 格点](appendix-h-cauchy-racah-grid.md)
       - [概率窗的缓慢增长阶 Rényi 熵](appendix-h-gaussian-growing-renyi.md)
       - [概率窗的 Airy 算子极限](appendix-h-gaussian-airy-operator.md)
       - [高斯重叠钟的联合登记](appendix-h-gaussian-clock-joint-registration.md)

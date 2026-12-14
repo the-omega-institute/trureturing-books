@@ -275,6 +275,7 @@
       - [Order-Two Cauchy Contrast for a Finite Width–Spacing Product](appendix-h-cauchy-crossover.md)
       - [Finite-Window Error in the Order-Two Cauchy Contrast](appendix-h-cauchy-finite-window.md)
       - [Trace Norm of a Cauchy Corner with Unequal Sides](appendix-h-cauchy-unequal-corner.md)
+      - [The Racah Grid of a Finite Legendre Cut](appendix-h-cauchy-racah-grid.md)
       - [Slowly Growing Rényi Orders of the Probability Window](appendix-h-gaussian-growing-renyi.md)
       - [The Airy Operator Limit of the Probability Window](appendix-h-gaussian-airy-operator.md)
       - [Joint Registration of the Gaussian Overlap Clock](appendix-h-gaussian-clock-joint-registration.md)
