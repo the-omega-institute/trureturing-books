@@ -169,7 +169,15 @@ Here the $O(t+\varepsilon/d)$ error in $B$ changes the row terms after multiplic
 
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
-For $e=\rho-\eta>0$ and $u=e/\rho$, the finite lowest-branch gap satisfies
+Set $\lambda(r)=\rho r/\kappa$ and $J(r)=g_{\lambda(r)}/d-f(r)$. On the lowest branch the remainder satisfies the uniform difference bound
+
+$$
+ |J(b)-J(a)|\le Ct\,|b-a|
+ \quad(0\le a,b\le\kappa),
+ \qquad J(\kappa)=0.
+$$
+
+For $e=\rho-\eta>0$ and $u=e/\rho$, it follows that
 $$
  g_\eta=df\bigl(\kappa(1-u)\bigr)+O(te),
  \qquad
@@ -177,7 +185,7 @@ $$
 $$
 The constants are uniform for $0<u\le1$ and $0<\tau\le\tau_*$. Hence the sharp limiting bounds above give the bounds $4/(3\kappa)-O(t)$ and $3\sqrt{15}/(4+\sqrt6)+O(t)$ for this normalized finite gap. At $e=0$ the interval gap is zero.
 
-Write $a=\kappa\eta/\rho$. Start with an exact minimizing pair for $\eta$ or an angular minimizing pair for $\rho$. Let $r_0=a$ or $r_0=\kappa$, respectively. At $\rho$ an angular minimizing pair also minimizes the interval gap, which is zero there. The frame estimates give $B-B_0(r_0)=O(t)$ and $A-B=O(dt)$, where $B_0(r)$ is the analytic path of equality frames obtained by keeping the row order and signs of the selected $B_0(r_0)$ and varying $p(r)$. Transport both frames by
+Take $r_0\in[0,\kappa]$ and start with a pair minimizing the interval gap at $\lambda(r_0)$. At $r_0=\kappa$ an angular minimizing pair also minimizes the interval gap, which is zero there. The frame estimates give $B-B_0(r_0)=O(t)$ and $A-B=O(dt)$, where $B_0(r)$ is the analytic path of equality frames obtained by keeping the row order and signs of the selected $B_0(r_0)$ and varying $p(r)$. Transport both frames by
 $$
  R(r)=B_0(r_0)^{\mathsf T}B_0(r),\qquad \lambda(r)=\rho r/\kappa.
 $$
@@ -196,4 +204,4 @@ Its positive part is the interval gap.
 
 For any query in an active row and input cell of $B_0(r)$, the leading skew magnitude is at least $2/3$ on the entire path or at least $c\ge\sqrt6/4$ when the input lies in the row of the two equal entries. Thus taking absolute values preserves the $C^1$ bound, and $F(r)=df(r)+O_{C^1}(dt)$. All active cells have these same leading scores throughout the path. In the two inactive cells of the first two columns the leading score falls below $f(r)$ by at least $(p-q)(1-\kappa)$. For input tending to the third axis the leading score is $-r$ times its polar sine, which stays strictly below $f(r)$ with a uniform gap by compactness. For these inactive queries the $C^0$ bound on $X-Y$ suffices. Their signed distances are below $df(r)$ by a fixed positive multiple of $d$ for small $t$.
 
-Integrating the active derivative bound gives $F(a)-F(\kappa)=df(a)+O(dt(\kappa-a))$. Starting at an angular minimizing pair, all signed distances are nonpositive at $\kappa$. Its transport down to $a$ therefore gives the upper bound for $g_\eta$. Starting at a scalar minimizing pair and transporting up to $\kappa$, some query has angular discrepancy at least $2\rho$ by the definition of $\rho$. Its signed distance at $\kappa$ is nonnegative, so it belongs to an active cell. The same difference estimate gives the lower bound. Since $d(\kappa-a)=O(e)$ and $\rho=\kappa d/2+O(dt)$, this proves both displayed estimates, using boundedness of $f(\kappa(1-u))/u$ at zero.
+For each transported pair the largest signed distance is nonnegative at every $r$. Indeed some query has angular discrepancy at least $2\rho\ge2\lambda(r)$ by the definition of $\rho$. The largest signed distance therefore equals the largest interval gap. After dividing by $d$ and subtracting $f(r)$, this maximum is the maximum of the same finite list of active-query remainders, each with derivative bounded by $Ct$. The maximum is Lipschitz with the same constant even when the query or its label changes. Transport from a minimizing pair at $a$ to $b$ to obtain $J(b)-J(a)\le Ct|b-a|$, and interchange $a,b$ for the reverse inequality. Taking $b=\kappa$ proves the two normalized-gap estimates since $d(\kappa-a)=O(e)$, $\rho=\kappa d/2+O(dt)$, and $f(\kappa(1-u))/u$ is bounded at zero.
