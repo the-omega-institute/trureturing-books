@@ -149,6 +149,18 @@ For each supplied $0<\eta\le1$, the supremum of $|S|$ over all finite words is s
 
 In the same model, for $\eta\in[467799/2500000,1]$, every nonempty sequence gives $|S|<14/5$ and the empty sequence attains $14/5$. A fixed 75-beat native sequence exceeds $14/5$ throughout $[0.187100899,0.187100901]$. A 2,358,603-beat sequence gives strict excess at $\eta=0.1871010966621$. By continuity of each finite-word score, together with the all-depth bound and the uniform isolation of the seed, the supremum $\eta_{\sup}$ of positive strengths at which some finite native sequence gives $|S|>14/5$ satisfies $0.1871010966621<\eta_{\sup}<0.1871196$. In the comparison interval $[0.187068,0.18715]$, a nonempty sequence with $|S|\ge14/5$ ends in retained rows 132 or 231. At $\eta_{\sup}$, one nonseed point in the fixed-strength accepted closure has absolute score $14/5$. The exact value of $\eta_{\sup}$ and attainment by a nonempty finite sequence remain open. A physical test with separated detectors requires the specified preparation, transport and regional readouts. [All-depth upper bound](https://github.com/the-omega-institute/trureturing-experiments/blob/4f259ea24a22c21c8ff4a58bcf144e2c9e1194ef/experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.md) · [75-beat witness](https://github.com/the-omega-institute/trureturing-experiments/blob/b351002a612af26d6a78d797a2f162a6f0a67286/experiments/ch39-omega-research/replay/ch39-folded-pell-period26.md#a-finite-entry-at-larger-strength) · [Longer finite witnesses](https://github.com/the-omega-institute/trureturing-experiments/blob/637633046c0d26469acb8da9ead648ead11d083b/experiments/ch39-omega-research/replay/ch39-folded-pell-finite-excess.md) · [Fixed-strength closure and exact replay](https://github.com/the-omega-institute/trureturing-experiments/blob/0b93823d856c5c4d7291a5e424328768638cdbb9/experiments/ch39-omega-research/replay/ch39-folded-pell-fixed-retention.md#the-untagged-threshold-fibers)
 
+Let $\eta_T$ be the threshold of the full accepted depth tail at fixed strength. The depth tail consists of limits of accepted payloads along words whose lengths tend to infinity. The directed-rounding replay gives $L<\eta_T<U$ and $\eta_T\le\eta_{\sup}\le B$ with the following endpoints.
+
+$$
+\begin{aligned}
+L&=0.187101096662163536144233935499481236628340844468618, \\
+U&=0.187101096662163536144233935499481236628346385448, \\
+B&=0.187101096662163536144233935499481236628394184.
+\end{aligned}
+$$
+
+Fixed-strength approximation turns strict excess in the depth tail into strict excess for a finite word. For strengths from $B$ to $1$, every finite native word has squared score at most $196/25$. A tagged suffix cover handles words of depth at least $38$. Rooted native paths and closed interval arithmetic exclude strict excess in shorter words. Whether $\eta_T$ equals $\eta_{\sup}$ remains open. [Depth-tail and finite-word replays](https://github.com/the-omega-institute/trureturing-experiments/blob/5cc8078ebd60cd791d9b75e28456a9876910e1ca/experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/README.md)
+
 **Eigenvalues on the six frames (manual derivation).** A state whose coefficients lie on a single line still has them on that line after a beat: supported on row $b$ (diagonal in that vertex frame), only the terms within the row appear; supported on column $k$ (diagonal in that root frame), only the terms within the column appear. In terms of eigenvalues, take one vector of the frame as label $0$ and label the other three $l=1,2,3$ by the rule "same sign as vector $0$ only under the $l$-th matrix" ($l$ runs along the line), and define three modes
 
 $$
