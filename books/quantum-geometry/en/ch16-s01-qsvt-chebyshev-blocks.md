@@ -82,17 +82,17 @@ Suppose each measured reading differs from its exact value at $x\in[-1,1]$ by at
 If two exact blocks at $x,y\in[-1,1]$ differ coordinatewise by at most $\varepsilon$, then
 
 $$
-|x-y|\le\min\left(\frac{(1+|y|)\varepsilon}{P_x},\frac{(1+|x|)\varepsilon}{P_y}\right)
-,\qquad |x-y|\le\frac{(1+\min(|x|,|y|))\varepsilon}{\delta}.
+|x-y|\le\min\left(\frac{(1+|y|)\varepsilon}{P_x},\frac{(1+|x|)\varepsilon}{P_y}\right),
+\qquad |x-y|\le\frac{(1+\min(|x|,|y|))\varepsilon}{\delta}.
 $$
 :::
 
 ::: {.proof #pf-chebyshev-four-reading-stability}
 For bounded measurement errors choose the recurrence with the larger measured central magnitude. Write $a',b',c',d'$ for the measured values, each within $\varepsilon$ of its exact value, and set $P_x=\max(|b|,|c|)$ and $P'=\max(|b'|,|c'|)$. Then $P'\ge P_x-\varepsilon$. If $|b'|\ge|c'|$ and $P'>0$, use $\widehat{x}=(a'+c')/(2b')$. Subtracting the exact recurrence leaves the residual $(a'-a)+(c'-c)-2x(b'-b)$ over $2b'$. The other branch uses $(b'+d')/(2c')$ and the second recurrence. In either branch two errors enter with coefficient one and the denominator error with coefficient $2|x|$. The residual is at most $2(1+|x|)\varepsilon$, and division by $2P'$ gives the measured bound.
 
-When $\varepsilon<P_x$, the right-hand side is at most $(1+|x|)\varepsilon/(P_x-\varepsilon)$. The sharp floor gives the uniform bound $(1+|x|)\varepsilon/(\delta-\varepsilon)$ whenever $\varepsilon<\delta$. Clipping preserves each bound because projecting onto $[-1,1]$ can only reduce the distance to $x\in[-1,1]$.
+When $\varepsilon<P_x$, the right-hand side is at most $(1+|x|)\varepsilon/(P_x-\varepsilon)$. The sharp floor also gives the bound $(1+|x|)\varepsilon/(\delta-\varepsilon)$ whenever $\varepsilon<\delta$. Clipping preserves each bound because projecting onto $[-1,1]$ can only reduce the distance to $x\in[-1,1]$.
 
-For two exact blocks at $x$ and $y$ with entrywise differences at most $\varepsilon$, let $P_x$ and $P_y$ be their respective central maxima. Use the larger central reading in the block at $x$ as the denominator and subtract the recurrence at $y$. This gives $(1+|y|)\varepsilon/P_x$. Interchange the two blocks and take the smaller of the two bounds.
+For two exact blocks at $x$ and $y$ with entrywise differences at most $\varepsilon$, let $P_x$ and $P_y$ be their respective central maxima. Select the central reading with larger absolute value in the block at $x$ and use twice that reading as the denominator and subtract the recurrence at $y$. This gives $(1+|y|)\varepsilon/P_x$. Interchange the two blocks and take the smaller of the two bounds.
 
 The full proof is checked by the Lean kernel.
 :::

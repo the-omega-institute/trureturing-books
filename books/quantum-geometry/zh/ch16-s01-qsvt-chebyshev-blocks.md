@@ -82,17 +82,17 @@ $$
 若 $x,y\in[-1,1]$ 的两组精确读数逐项相差至多 $\varepsilon$，则
 
 $$
-|x-y|\le\min\left(\frac{(1+|y|)\varepsilon}{P_x},\frac{(1+|x|)\varepsilon}{P_y}\right)
-,\qquad |x-y|\le\frac{(1+\min(|x|,|y|))\varepsilon}{\delta}.
+|x-y|\le\min\left(\frac{(1+|y|)\varepsilon}{P_x},\frac{(1+|x|)\varepsilon}{P_y}\right),
+\qquad |x-y|\le\frac{(1+\min(|x|,|y|))\varepsilon}{\delta}.
 $$
 :::
 
 ::: {.proof #pf-chebyshev-four-reading-stability}
 有界测量误差下，选中央读数绝对值较大的一式。设测量值为 $a',b',c',d'$，每项误差至多为 $\varepsilon$。记 $P_x=\max(|b|,|c|)$、$P'=\max(|b'|,|c'|)$，则 $P'\ge P_x-\varepsilon$。若 $|b'|\ge|c'|$ 且 $P'>0$，取 $\widehat{x}=(a'+c')/(2b')$。减去精确递推后，通分得到分子 $(a'-a)+(c'-c)-2x(b'-b)$，分母为 $2b'$。另一支取 $(b'+d')/(2c')$，减去第二条递推。两支的分子都有两个系数为 $1$ 的误差项和一个系数绝对值为 $2|x|$ 的误差项。它们的绝对值和至多为 $2(1+|x|)\varepsilon$，除以 $2P'$ 就得到测量界。
 
-若 $\varepsilon<P_x$，右边至多为 $(1+|x|)\varepsilon/(P_x-\varepsilon)$。当 $\varepsilon<\delta$ 时，中央读数的锐界给出统一上界 $(1+|x|)\varepsilon/(\delta-\varepsilon)$。把估计值截到 $[-1,1]$ 后，各上界依然成立，因为 $x\in[-1,1]$，截断只会减小到 $x$ 的距离。
+若 $\varepsilon<P_x$，右边至多为 $(1+|x|)\varepsilon/(P_x-\varepsilon)$。当 $\varepsilon<\delta$ 时，中央读数的锐界给出上界 $(1+|x|)\varepsilon/(\delta-\varepsilon)$。把估计值截到 $[-1,1]$ 后，各上界依然成立，因为 $x\in[-1,1]$，截断只会减小到 $x$ 的距离。
 
-若 $x$ 和 $y$ 的两组精确读数逐项相差至多 $\varepsilon$，分别记两组中央读数的最大绝对值为 $P_x$ 和 $P_y$。选 $x$ 那组较大的中央读数作分母，减去 $y$ 的递推式，得到上界 $(1+|y|)\varepsilon/P_x$。交换两组，再取两条界中较小的一条。
+若 $x$ 和 $y$ 的两组精确读数逐项相差至多 $\varepsilon$，分别记两组中央读数的最大绝对值为 $P_x$ 和 $P_y$。选 $x$ 那组绝对值较大的中央读数，用它的两倍作分母，减去 $y$ 的递推式，得到上界 $(1+|y|)\varepsilon/P_x$。交换两组，再取两条界中较小的一条。
 
 完整证明由 Lean 内核检查。
 :::
