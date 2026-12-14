@@ -546,7 +546,27 @@ $$
 If the two reflected angles agreed at both depths, then the reference direction's mean-gap coordinates $(u,v)$ would satisfy $uv=v^2-u^2=0$, in conflict with $u^2+v^2=1$. The midpoint strictly separates the two values at a feasible interior sample. Both inequalities persist in an open neighborhood, which has positive volume. The full proof is checked by the Lean kernel.
 :::
 
-The choice of $L$ depends on the scale, reference direction and selected depth. The theorem gives no uniform lower bound on the disagreement volume. The case of a prescribed threshold remains open here.
+The choice of $L$ depends on the scale, reference direction and selected depth. The theorem gives no uniform lower bound on the disagreement volume.
+
+### Prescribed thresholds in the signed chart
+
+The signed density uses the branch decisions at a threshold set by the conditioning. For the moving cap at contact, a strict bracket of that threshold by two unit-direction Hessian values at one depth already guarantees disagreement.
+
+::: {.theorem #thm-app-m-nyman-contact-prescribed-branch-disagreement title="Positive-volume disagreement at a prescribed threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement"}
+Fix the radial root and associated contact split $k$. Use $W=k$, cap $c=\rho/(1-tk)$, and weights $(1,0,t^5)$. There is a number $\beta>0$ and a common range of sufficiently small positive $t$ with the following property for every unit reference direction $d_0$.
+
+Let $L$ be a threshold. Suppose that at a feasible depth $0<u<v\le1$, two unit directions give Hessian values strictly below and strictly above $L$. Then the set of signed samples $(r,q,b)$, with $|tb|<1$, for which exactly one of the angles $\arcsin(tb)$ and $\pi-\arcsin(tb)$ passes the depth and Hessian conditions has positive Lebesgue measure. This also holds for every $L=Q+\varepsilon t^2$ with $0<\varepsilon<\beta$.
+:::
+
+::: proof
+The depth pair can move into the strict interior while the two Hessian inequalities persist. At fixed cap the directional Hessian is real analytic in the depths. The preceding midpoint theorem gives a nonzero reflection contrast somewhere. The analytic identity theorem therefore gives a nonzero contrast in the open set of bracketing depths.
+
+At such a depth the values in the reference frame are $A+B\cos(2\theta)\pm C\sin(2\theta)$, where $C\ne0$. Write $S=B^2+C^2$ and $\ell=L-A$. The strict bracket implies $\ell^2<S$. Choosing $x=\ell B/S$ and $y=\sqrt{1-x^2}$ gives $C^2 y^2-(\ell-Bx)^2=C^2(1-\ell^2/S)>0$. Set $x=\cos(2\theta)$, $y=\sin(2\theta)$ with $0<\theta<\pi/2$. The corresponding readout $b=\sin(\theta)/t$ has a strict crossing, which persists on an open neighborhood.
+
+At an attaining depth, the minimizing direction gives the lower bracket for $Q+\varepsilon t^2$. Its perpendicular direction has a Hessian excess bounded uniformly away from zero, which supplies the upper bracket on a common small-scale range. The full proof is checked by the Lean kernel.
+:::
+
+The same argument covers every level strictly between $Q$ and the greater directional eigenvalue at an attaining depth. A quantitative lower bound on the disagreement volume remains open.
 
 ### Triangular limit on the active side
 

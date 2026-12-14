@@ -546,7 +546,27 @@ $$
 若两个反射角在两个深度处均给出相等的值，则参考方向在均值与间距基中的坐标 $(u,v)$ 必须满足 $uv=v^2-u^2=0$，这与 $u^2+v^2=1$ 矛盾。中点在严格可行的样本处分开两个 Hessian 值。两个严格不等式在一个开邻域中仍成立，该邻域的体积为正。完整证明由 Lean 内核检查。
 :::
 
-$L$ 的选取依赖尺度、参考方向和所选深度。判定分歧体积的统一下界与预先指定阈值的情形仍待解决。
+$L$ 的选取依赖尺度、参考方向和所选深度。判定分歧体积的统一下界仍待解决。
+
+### 有符号坐标下的预指定阈值
+
+有符号密度按给定的条件阈值计算两个分支的判定。在接触偏移的移动上限模型中，只要同一深度处的两个单位方向值严格夹住阈值，就能保证分支判定发生分歧。
+
+::: {.theorem #thm-app-m-nyman-contact-prescribed-branch-disagreement title="预指定阈值下的正体积分歧" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement"}
+固定径向根与接触半间距 $k$。取 $W=k$、上限 $c=\rho/(1-tk)$ 和权重 $(1,0,t^5)$。存在 $\beta>0$ 及一个共同的充分小正尺度范围，使每个单位参考方向 $d_0$ 都有以下性质。
+
+给定阈值 $L$。若在同一个可行深度对 $0<u<v\le1$ 处，两个单位方向给出的 Hessian 值分别严格低于与高于 $L$，则在 $|tb|<1$ 的有符号样本 $(r,q,b)$ 中，恰有一个逆像角 $\arcsin(tb)$ 或 $\pi-\arcsin(tb)$ 通过深度与 Hessian 条件的集合具有正 Lebesgue 测度。每个 $0<\varepsilon<\beta$ 对应的 $L=Q+\varepsilon t^2$ 也满足此结论。
+:::
+
+::: proof
+将深度对移到严格可行域内，两个 Hessian 严格不等式仍成立。固定上限后，方向 Hessian 对深度实解析。前面的中点定理给出一处非零反射差，所以由解析恒等定理，在夹住阈值的开深度集合内也有一处反射差非零。
+
+在该深度处，两个分支在参考标架中的值为 $A+B\cos(2\theta)\pm C\sin(2\theta)$，其中 $C\ne0$。记 $S=B^2+C^2$ 与 $\ell=L-A$，严格夹逼给出 $\ell^2<S$。取 $x=\ell B/S$、$y=\sqrt{1-x^2}$，则 $C^2 y^2-(\ell-Bx)^2=C^2(1-\ell^2/S)>0$。令 $x=\cos(2\theta)$、$y=\sin(2\theta)$，其中 $0<\theta<\pi/2$。对应读数 $b=\sin(\theta)/t$ 处，阈值严格分开两个分支，且在该点的一个开邻域内仍严格分离。
+
+在达到下确界的深度处，极小方向的值低于 $Q+\varepsilon t^2$。其垂直方向的 Hessian 超额有严格为正的统一下界，所以在共同的小尺度范围内也给出高于阈值的方向。完整证明由 Lean 内核检查。
+:::
+
+结论覆盖严格介于 $Q$ 与达到下确界的深度处较大方向特征值之间的所有阈值。分歧体积的定量下界仍待解决。
 
 ### 活跃侧的三角分布极限
 
