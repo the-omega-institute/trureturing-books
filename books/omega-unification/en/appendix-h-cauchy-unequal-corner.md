@@ -187,7 +187,7 @@ The largest real $C$ for which $b\mapsto L_{U,X}(b)-Cb^2/2$ is convex on $[-N,N]
 
 ::: {.theorem #thm-ou-cauchy-leading-spectral-products lean="D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum.continuedCauchyCompoundOp_leadingEigenvalueProducts" title="Leading eigenvalue products and strict log convexity"}
 
-For $N,m>0$ and $b\in[-N,N]$, let $A_b$ act on complex $L^2(0,m)$ by the scalar kernel inside the determinant defining $K_b$. Let $T_{b,k}$ act by $K_b$ on complex $L^2(\Omega_k(m))$, with Lebesgue measure. The operator $A_b$ has strictly decreasing positive eigenvalues $\lambda_0(b),\lambda_1(b),\ldots$. After excluding the first $n$ of these values, every remaining spectral value has modulus at most $\lambda_n(b)$. The spectral radius of $T_{b,k}$ is $\Lambda_k(b)=\prod_{j<k}\lambda_j(b)$, with $\Lambda_0(b)=1$. For each $k\ge1$, the function $b\mapsto\log\Lambda_k(b)-C_kb^2/2$ is strictly convex on $[-N,N]$.
+For $N,m>0$ and $b\in[-N,N]$, let $A_b$ act on complex $L^2(0,m)$ by the scalar kernel inside the determinant defining $K_b$. For $k\ge1$, let $T_{b,k}$ act by $K_b$ on complex $L^2(\Omega_k(m))$, with Lebesgue measure. In degree zero, $\Omega_0(m)$ consists of the empty tuple with unit mass. The empty determinant is $1$, so $T_{b,0}$ is the identity. The operator $A_b$ has strictly decreasing positive eigenvalues $\lambda_0(b),\lambda_1(b),\ldots$. After excluding the first $n$ of these values, every remaining spectral value has modulus at most $\lambda_n(b)$. For every $k\ge0$, the spectral radius of $T_{b,k}$ is $\Lambda_k(b)=\prod_{j<k}\lambda_j(b)$, with empty product $\Lambda_0(b)=1$. For each $k\ge1$, the function $b\mapsto\log\Lambda_k(b)-C_kb^2/2$ is strictly convex on $[-N,N]$.
 
 :::
 

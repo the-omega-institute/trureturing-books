@@ -187,7 +187,7 @@ $$
 
 ::: {.theorem #thm-ou-cauchy-leading-spectral-products lean="D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum.continuedCauchyCompoundOp_leadingEigenvalueProducts" title="领先特征值乘积及其严格对数凸性"}
 
-固定 $N,m>0$ 并取 $b\in[-N,N]$。记 $A_b$ 为复空间 $L^2(0,m)$ 上的积分算子，其标量核是 $K_b$ 的行列式中的积分。记 $T_{b,k}$ 为带 Lebesgue 测度的复空间 $L^2(\Omega_k(m))$ 上以 $K_b$ 为核的算子。$A_b$ 有严格递减的正特征值 $\lambda_0(b),\lambda_1(b),\ldots$。去掉前 $n$ 个这样的值后，其余谱值的模至多为 $\lambda_n(b)$。$T_{b,k}$ 的谱半径是 $\Lambda_k(b)=\prod_{j<k}\lambda_j(b)$，其中 $\Lambda_0(b)=1$。对每个 $k\ge1$，函数 $b\mapsto\log\Lambda_k(b)-C_kb^2/2$ 在 $[-N,N]$ 上严格凸。
+固定 $N,m>0$ 并取 $b\in[-N,N]$。记 $A_b$ 为复空间 $L^2(0,m)$ 上的积分算子，其标量核是 $K_b$ 的行列式中的积分。对 $k\ge1$，记 $T_{b,k}$ 为带 Lebesgue 测度的复空间 $L^2(\Omega_k(m))$ 上以 $K_b$ 为核的算子。零阶的有序区域 $\Omega_0(m)$ 只有空元组，赋予它单位质量，空行列式为 $1$，因此 $T_{b,0}$ 为恒等算子。$A_b$ 有严格递减的正特征值 $\lambda_0(b),\lambda_1(b),\ldots$。去掉前 $n$ 个这样的值后，其余谱值的模至多为 $\lambda_n(b)$。对每个 $k\ge0$，$T_{b,k}$ 的谱半径是 $\Lambda_k(b)=\prod_{j<k}\lambda_j(b)$，其中空乘积 $\Lambda_0(b)=1$。对每个 $k\ge1$，函数 $b\mapsto\log\Lambda_k(b)-C_kb^2/2$ 在 $[-N,N]$ 上严格凸。
 
 :::
 
