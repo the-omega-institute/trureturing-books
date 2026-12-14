@@ -199,9 +199,50 @@ The first three rows are pure states: the slack comes from the covariance alone,
 
 Along a fixed Bloch direction toward the centre, the variances do not decrease; the squared slack above consists of mixedness together with squared covariance (with only the mixedness term when $r_x r_y = 0$).
 
+How much commutator volume can four observables span at a fixed state? Fix a finite-dimensional density state $\rho$. For a Hermitian observable $A$ write $A^\circ=A-\operatorname{Tr}(\rho A)I$. The same inner products define two four-by-four matrices:
+
+$$
+G_{ij}=\operatorname{Re}\operatorname{Tr}(\rho A_i^\circ A_j^\circ),\qquad
+W_{ij}=\operatorname{Im}\operatorname{Tr}(\rho A_i^\circ A_j^\circ).
+$$
+
+Here $W_{ij}=\operatorname{Tr}(\rho[A_i,A_j])/(2i)$. Consider quadruples with positive-definite $G$, so their four directions stay linearly independent after removing the zero-variance directions. The ratio $\det W/\det G$ is invariant under real changes of basis among the observables.
+
+The centered matrix $A^\circ\sqrt{\rho}$ has squared Hilbert–Schmidt norm equal to the variance. The kernel of the map $A\mapsto A^\circ\sqrt{\rho}$ gives the zero-variance directions. For a pair $i<j$ with $p_i+p_j>0$ in an eigenbasis of $\rho$, use the two Hermitian matrix-unit combinations $X_{ij}=E_{ij}+E_{ji}$ and $Y_{ij}=-i(E_{ij}-E_{ji})$. The squares satisfy $X_{ij}^2=Y_{ij}^2=E_{ii}+E_{jj}$ and the ordered product is $X_{ij}Y_{ij}=i(E_{ii}-E_{jj})$. Thus the two covariance norms are $\sqrt{p_i+p_j}$, their real covariance vanishes, and $W(X_{ij},Y_{ij})=p_i-p_j$. Normalizing gives an orthonormal pair with commutator entry of magnitude $|p_i-p_j|/(p_i+p_j)$. A pair with $p_i=p_j=0$ vanishes in the quotient.
+
+For $\rho=\operatorname{diag}(1/2,1/3,1/6)$ the pair weights are $1/5,1/2,1/3$. The four normalized observables from pairs $(1,3)$ and $(2,3)$ have $G=I_4$ and two alternating blocks of strengths $1/2$ and $1/3$. Their determinant ratio is $1/36$. These pairs share a basis index and occupy distinct two-dimensional planes.
+
+::: {.theorem #thm-fixed-state-four-observable-range title="Four-Observable Determinant Ratios at a Fixed Density State" lean="D5/S3/QuantumBounds/Designs/FixedStateFourObservable.fixed_state_sharp_range D5/S3/QuantumBounds/Designs/FixedStateFourObservableSpecialCases.quotient_dimension_four_iff"}
+Let $r$ be the rank of $\rho$ and $d$ the dimension, and put $D=r(2d-r)-1$. In an eigenbasis of $\rho$, each pair $i<j$ with $p_i+p_j>0$ has weight $|p_i-p_j|/(p_i+p_j)$. Let $c_1\ge c_2$ be the largest two weights, counting each pair once and filling missing entries with zero. Among all quadruples with $G\succ0$, the exact set of ratios $\det W/\det G$ is
+
+$$
+\begin{cases}
+\varnothing,&D<4,\\
+\{1\},&D=4,\\
+[0,(c_1c_2)^2],&D>4.
+\end{cases}
+$$
+
+The equality $D=4$ holds exactly for a pure state in a three-dimensional space.
+:::
+
+::: {.proof #pf-fixed-state-four-observable-range}
+After centering, the covariance quotient has $r-1$ real diagonal directions. Each pair with $p_i+p_j>0$ gives a real two-dimensional plane. Excluding pairs of zero eigenvalues gives dimension $D$. In covariance-orthonormal coordinates, the alternating form is represented by a skew operator $T$ that vanishes on the diagonal directions and acts on each plane by a quarter-turn scaled by the pair weight. A real basis change makes $G$ the identity and cancels the common factor from the two determinants. The ratio becomes the determinant of the compression of $T$ to the four-dimensional span.
+
+The compression has two rotation blocks. The first has strength at most $c_1$. The four-dimensional span contains a unit vector perpendicular to a largest-weight plane. The norm of its image under the compression is at least the second block strength and at most $c_2$. Two planes of largest weight attain the upper bound. A quotient of dimension below four admits no such span. At dimension four, the span is the whole quotient, and both plane weights are one. If $D>4$ and the bound is positive, choose a unit vector perpendicular to both planes and use it to rotate one basis vector of the second plane. The strength of the second compressed block can then vary continuously down to zero. If the upper bound is zero, every admissible ratio is zero, and the dimension guarantees that admissible quadruples exist. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-fixed-state-four-observable-equality title="Equality at the Positive Upper Bound" lean="D5/S3/QuantumBounds/Designs/FixedStateFourObservableEquality.fixed_state_maximum_iff"}
+Suppose $c_2>0$. Let $L$ be the four-dimensional span of the images of the observables in the covariance quotient. The ratio equals $(c_1c_2)^2$ if and only if $T$ preserves $L$, $L$ contains each pair plane of weight strictly above $c_2$, and $L$ lies in the sum of all pair planes of weight at least $c_2$.
+:::
+
+::: {.proof #pf-fixed-state-four-observable-equality}
+At the positive upper bound, the two compressed blocks reach strengths $c_1$ and $c_2$. If $c_1>c_2$, the first block reaches the ambient norm bound, so its plane is the unique highest-weight plane. The second block then lies in its orthogonal complement, where the ambient norm bound is $c_2$. If $c_1=c_2$, this single ambient bound works for both blocks. In each case projection onto $L$ preserves the norms of their images under $T$. This gives invariance and the spectral conditions. Conversely, those conditions give two blocks with the stated weights. The full proof is checked by the Lean kernel.
+:::
+
 ## 6.3 Pure Geometric Dissection of Double-Slit Interference and Wheeler's Delayed Choice: Discarding or Preserving the Area? {#sec-double-slit-delayed-choice}
 
-Equipped with this Pythagorean decomposition, let us step into the **double-slit experiment** and John Archibald Wheeler's **delayed-choice thought experiment**.
+Two record vectors already give an overlap and an area. These two quantities describe the geometry of the **double-slit experiment** and John Archibald Wheeler's **delayed-choice thought experiment**.
 
 When a quantum passes through a left path $\lvert L\rangle$ and a right path $\lvert R\rangle$ while an environmental register (or which-way detector) couples to the two paths, the left branch prepares a unit environmental record vector $r_L \in E$ ($\|r_L\| = 1$) and the right branch prepares a unit environmental record vector $r_R \in E$ ($\|r_R\| = 1$).
 
