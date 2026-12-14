@@ -865,7 +865,7 @@ Thus the prime divisors of $g_d$ are exactly the primes with $d(p)\le d$. For an
 :::
 
 ::: {.proof #pf-ou-native-circle-radix}
-First determine when each prime divides every admissible count. For $2$ and $3$, the low-order moments and explicit configurations give the thresholds. For split primes, choose rational speeds with prescribed residues and positive quadrature weights. For inert primes, a finite-field polynomial gives the divisibility condition, and a construction below that degree shows it is sharp. The radix criterion for the additive semigroup of counts then gives the condition on feasible depths.
+First determine when each prime divides every admissible count. For $2$ and $3$, the low-order moments and explicit configurations give the thresholds. For split primes, choose rational native speeds with prescribed negative $p$-adic valuations while preserving positive quadrature weights. For inert primes, a finite-field polynomial gives the divisibility condition, and a construction below that degree shows it is sharp. The radix criterion for the additive semigroup of counts then gives the condition on feasible depths.
 
 The full proof is checked by the Lean kernel.
 

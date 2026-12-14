@@ -827,8 +827,7 @@ $$
 
 $$
 \|f_w\|_2\le\sqrt m,\qquad
-\|g_w\|_2\le
-\left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
+\|g_w\|_2\le \left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
 =\frac{e^{-\rho Nw}}{\sqrt{2\rho w}} .
 $$
 
@@ -855,9 +854,7 @@ $$
 向量在 $w>0$ 时连续，且被积算子的迹范数至多为 $me^{-aw}$。积分在迹类中收敛，核由同样的测试函数配对确定。被积算子为正，迹为 $e^{-aw}\|h_w\|_2^2$。由迹在迹范数下的连续性及 Tonelli 定理，
 
 $$
-\|B_a\|_1=\operatorname{Tr}B_a
-=\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du
-=\frac12\log(1+2m/a).
+\|B_a\|_1=\operatorname{Tr}B_a =\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du =\frac12\log(1+2m/a).
 $$
 
 由于 $\zeta/\overline\zeta=i$，系数 $\zeta e^{-a\overline\zeta w}$ 配上秩一核 $e^{-\overline\zeta(u+v)w}$，积分给出 $iB_a$。对 $S$ 使用前一节的表示，两者共用同一个秩一核。被积算子的范数至多为 $me^{-\rho aw}$，故前述收敛和核识别的论证仍适用。沿 $\overline\zeta$ 到 $\zeta$ 的线段对指数求导并积分，得到
@@ -878,8 +875,7 @@ $$
 在 $L^2(\mathbb R)$ 上，记 $P_I$ 为乘以区间 $I$ 的示性函数的正交投影。令 $C=C_{a,m,M}$。由 $S=CP_{(0,m)}$ 得 $\|S\|_1\le\|C\|_1$。这里用到正交投影对迹范数的收缩性，可将秩一范数公式逐项用于奇异值分解得到。取 $N=m$ 的尾部估计给出
 
 $$
-0\le\|C\|_1-\|S\|_1
-\le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
+0\le\|C\|_1-\|S\|_1 \le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
 $$
 
 由正方形比较、反三角不等式及 $\|iB_a\|_1=\|B_a\|_1$，即得定理中的对数估计。

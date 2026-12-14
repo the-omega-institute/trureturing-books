@@ -827,8 +827,7 @@ For finite $N$ with $0\le N\le M$, apply this formula to $x=u+v$ on $(0,m)\times
 
 $$
 \|f_w\|_2\le\sqrt m,\qquad
-\|g_w\|_2\le
-\left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
+\|g_w\|_2\le \left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
 =\frac{e^{-\rho Nw}}{\sqrt{2\rho w}} .
 $$
 
@@ -855,9 +854,7 @@ $$
 The vectors are continuous for $w>0$, and the integrand has trace norm at most $me^{-aw}$. The integral converges in the trace class, and pairing with test functions as above identifies its kernel. The integrand is positive and has trace $e^{-aw}\|h_w\|_2^2$. Continuity of the trace in trace norm and Tonelli's theorem give
 
 $$
-\|B_a\|_1=\operatorname{Tr}B_a
-=\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du
-=\frac12\log(1+2m/a).
+\|B_a\|_1=\operatorname{Tr}B_a =\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du =\frac12\log(1+2m/a).
 $$
 
 Since $\zeta/\overline\zeta=i$, integrating the rank-one kernel $e^{-\overline\zeta(u+v)w}$ with scalar $\zeta e^{-a\overline\zeta w}$ gives $iB_a$. The preceding representation for $S$ uses the same rank-one kernel. The norm majorant $me^{-\rho aw}$ gives convergence and identification of the kernel by the same argument. Integrating the derivative of the exponential along the segment from $\overline\zeta$ to $\zeta$ gives
@@ -878,8 +875,7 @@ This comparison reuses the square argument for adjacent cells. [Trace Norm of th
 On $L^2(\mathbb R)$, write $P_I$ for the orthogonal projection given by multiplication by the indicator of an interval $I$. Set $C=C_{a,m,M}$. The identity $S=CP_{(0,m)}$ gives $\|S\|_1\le\|C\|_1$. Orthogonal projections contract the trace norm, as follows by applying the rank-one norm formula term by term to a singular value decomposition. The tail bound with $N=m$ gives
 
 $$
-0\le\|C\|_1-\|S\|_1
-\le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
+0\le\|C\|_1-\|S\|_1 \le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
 $$
 
 The square comparison, the reverse triangle inequality, and $\|iB_a\|_1=\|B_a\|_1$ give the logarithmic estimate in the theorem.
