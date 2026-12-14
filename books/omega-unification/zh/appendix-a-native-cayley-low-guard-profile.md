@@ -1,6 +1,6 @@
 # Cayley 最低守卫支的精确曲线
 
-`MODEL / ARGUED`。Cayley 最低守卫支在每个相对角度余量下都有精确的极限标量间距。这个值由一个参数给出，达到最小值的恰有 96 个正向标架。它们求解了带守卫比较中最低支的变分问题。 [带守卫的 Cayley 比较](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+`MODEL / ARGUED`。Cayley 最低守卫支在每个相对角度余量下都有精确的极限标量间距。这个值由一个参数给出，恰有 96 个正向标架达到最小值。在有限启动下，近最优标架对仍靠近这一族标架，极限归一化间距对有限归一化间距的一致逼近适用于任意小的正余量。 [带守卫的 Cayley 比较](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
 
 ## 精确曲线与最小化标架 {#ou-native-cayley-low-guard-exact-profile}
 
@@ -147,7 +147,7 @@ $$
 在有限 Cayley 比较中取 $0<\tau\le\tau_*$ 和 $0\le\eta\le\rho$。标架对 $A,B$ 沿用带守卫比较中的定义，$d=\sin(\Phi/2)$，$a=\kappa\eta/\rho$。设该标架对的最大区间间距为 $\mathcal D_\eta(A,B)$，其最小值为 $g_\eta$。如果 $\mathcal D_\eta(A,B)\le g_\eta+\varepsilon$ 且 $\varepsilon/d$ 至多为充分小的固定常数，则在整个最低守卫支上一致有
 $$
  \operatorname{dist}(B,\mathcal M_a)=O(t+\varepsilon/d),
- \qquad \|A-B\|=O(dt+\varepsilon).
+ \qquad \|A-B\|=O(d^2+\varepsilon).
 $$
 这些估计包括阈值 $\eta=\rho$。 [带守卫比较的标架与区间定义](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
 
@@ -159,13 +159,31 @@ $$
 $$
 由于 $A-B=O(d)$，中心的绝对值为 $m+O(t)$。其极角正弦为 $\sqrt{1-m^2}+O(t)$，其中 $m\le1/\sqrt2$。每个中心到其区间端点的移动至多为 $\eta\sqrt{1-m^2}+O(dt)$。又有 $|N^{\mathsf T}BKV|=M+O(t)$，故略去第一项、对行取最大值并取正部，即得 $d\mathcal F_a(B)\le\mathcal D_\eta(A,B)+O(dt)$。首项稳定性界于是给出所需距离内的标架 $B_0\in\mathcal M_a$。
 
-按照 $B_0$ 的行列顺序，对切向证明中的四个活跃位置选择相应的输入与分析器设置。在 $B_0$ 上，每个输入位置的绝对值 $m_0$ 为 $c$ 或 $q$，互补位置的绝对值 $M_0$ 满足 $M_0-a\sqrt{1-m_0^2}=f(a)$。同一套区间计算给出
+为收紧 $A-B$ 的界，保留实际设置。用稳定性证明中的正向代表 $B^\circ$ 及带符号排列 $P,Q$ 写出 $B_0=P B^\circ Q$。在小角度坐标邻域内令 $B(X)=P B^\circ\exp H(X)Q$，并用 $B^\circ$ 的坐标标记各位置。由于 $Q$ 保持前两个坐标轴构成的集合，它将 $K$ 共轭为 $K$ 或 $-K$。每对设置均可使用两个路线标签。以 $i$ 标记四个活跃位置，以 $L_i$ 表示上述在这些坐标中的四个线性形式。定义
 $$
- |N^{\mathsf T}(A-B)V|
- \le g_\eta+\varepsilon-df(a)+O(dt+\varepsilon)=O(dt+\varepsilon).
+ H_i(X)=\max_{(N,V)\text{ in cell }i}
+ \left[
+ |N^{\mathsf T}B(X)KV|\cos\eta
+ -\frac{2\sin\eta}{d}\sqrt{1-(N^{\mathsf T}B(X)V)^2}
+ \right].
 $$
-这里 $B$ 的 $O(t+\varepsilon/d)$ 误差，使乘有 $d$ 或 $\eta$ 的行项变化 $O(dt+\varepsilon)$。将实际设置换为坐标轴的代价为 $O(t\|A-B\|)=O(dt)$。前两列各有一个未测试位置，其在 $B_0$ 上的绝对值为 $p$。恒等式 $(A_j+B_j)\cdot(A_j-B_j)=0$ 将该位置的差控制在 $O(dt+\varepsilon)$，因为相应的系数一致远离零。第三列由前两列的叉积得到，故有同样的界。
+每个最大值取遍极限坐标轴与该位置相同的实际设置，允许翻转方向。因此每个位置均有代表，计算中的符号选择不改变绝对得分。对这些设置，斜项的绝对值和极角正弦都一致远离零。对半径为 $R$ 的坐标邻域，最大值中的每个光滑项都有导数 $L_i+O(t+R)$，这里用到 $2\eta/d=a+O(t)$。先估计每一项的增量，再取最大值，得到
+$$
+ H_i(0)=f(a)+O(t),\qquad
+ H_i(X)-H_i(Y)=L_i(X-Y)+O\bigl((t+R)\|X-Y\|\bigr).
+$$
 
+存在 $X^\#=O(t)$，使该邻域内的四个值相等，记共同值为 $\gamma$。事实上，映射 $T=(L_i-L_4)_{i=1}^3$ 一致可逆。四个线性值相等时，由其正系数线性关系可知它们都为零，而其公共核为零。差值映射 $(H_i-H_4)_{i=1}^3=TX+E(X)$ 满足 $E(0)=O(t)$，且 $E$ 的利普希茨常数至多为 $C(t+R)$。固定充分小的 $R$，再取充分小的 $t$，映射 $-T^{-1}E$ 将闭球压缩到自身，故存在所需的点。由增量界和 $\max_i L_i$ 的一致下界，得 $\max_i H_i(X)\ge\gamma+c_0\|X-X^\#\|$，其中 $c_0>0$ 为绝对常数。前两列的另外两个位置的首项得分比 $f(a)$ 至少低 $(p-q)(1-\kappa)$。第三列输入的首项得分为 $-a$ 乘以极角正弦，由紧性也比 $f(a)$ 一致严格小。对充分小的 $R,t$，这些差距在邻域内保持为正。
+
+在此坐标邻域内，各中心的极限绝对值均不超过 $3/4$。因此，对充分小的 $t$，试取标架对与给定标架对的相向区间端点均远离两极。中心 $x,y$ 所对应的端点间带符号距离为 $|x-y|\cos\eta-(\sqrt{1-x^2}+\sqrt{1-y^2})\sin\eta$。由于 $\eta\le\rho$ 时至少有一个查询的角度差不小于 $2\rho$，该距离对查询取最大值即为区间目标。
+
+试取 $A=B=B(X^\#)$ 时，$U_\pm=I\pm dK+O(d^2)$，极角正弦变化为 $O(d)$。结合非活跃位置在首项得分上的严格差距，最大带符号距离除以 $d$ 至多为 $\gamma+O(d)$，从而给出 $g_\eta/d$ 的上界。对给定标架对，在每个活跃位置取达到 $H_i(X)$ 的实际设置 $(N_i,V_i)$。跨两个标签的绝对标量中心差的最大值为 $d|N_i^{\mathsf T}BKV_i|+|N_i^{\mathsf T}(A-B)V_i|+O(d^2)$。由于 $A-B=O(d)$，极角正弦与 $B$ 的中心所对应的正弦相差 $O(d)$。代入带符号距离得
+$$
+ H_i(X)+\frac{|N_i^{\mathsf T}(A-B)V_i|}{d}-O(d)
+ \le \frac{\mathcal D_\eta(A,B)}{d}
+ \le \gamma+O(d)+\frac{\varepsilon}{d}.
+$$
+于是 $\|X-X^\#\|=O(d+\varepsilon/d)$，从而四个 $H_i(X)$ 与 $\gamma$ 的差都为 $O(d+\varepsilon/d)$。四个实测偏移均为 $O(d^2+\varepsilon)$。将这些设置换成极限坐标轴的代价为 $O(t\|A-B\|)$。前两列各有一个未测试位置，其在 $B_0$ 上的绝对值为 $p$。由恒等式 $(A_j+B_j)\cdot(A_j-B_j)=0$，该位置的差可由其余两个位置控制，因为相应系数一致远离零。第三列由前两列的叉积之差得到。故 $\|A-B\|\le C(d^2+\varepsilon)+Ct\|A-B\|$，吸收右边的最后一项即得所列界。两个标架到 $B(X^\#)$ 的距离均为 $O(d+\varepsilon/d)$。
 
 ## 归一化间距的一致逼近 {#ou-native-cayley-low-guard-uniform-gap}
 
@@ -185,7 +203,7 @@ $$
 $$
 常数对 $0<u\le1$ 和 $0<\tau\le\tau_*$ 一致。因此上述最优极限界给出有限归一化间距的下界 $4/(3\kappa)-O(t)$ 和上界 $3\sqrt{15}/(4+\sqrt6)+O(t)$。在 $e=0$ 时，区间间距为零。
 
-取 $r_0\in[0,\kappa]$，从在 $\lambda(r_0)$ 处最小化区间间距的标架对出发。在 $r_0=\kappa$ 时，角度最小化标架对也使区间间距最小，该间距为零。由标架估计，$B-B_0(r_0)=O(t)$，$A-B=O(dt)$。其中 $B_0(r)$ 是取等标架的解析路径，通过固定所选 $B_0(r_0)$ 的行序和符号并改变 $p(r)$ 得到。用下式同时输运两个标架
+取 $r_0\in[0,\kappa]$，从在 $\lambda(r_0)$ 处最小化区间间距的标架对出发。在 $r_0=\kappa$ 时，角度最小化标架对也使区间间距最小，该间距为零。由标架估计，$B-B_0(r_0)=O(t)$，$A-B=O(d^2)$。其中 $B_0(r)$ 是取等标架的解析路径，通过固定所选 $B_0(r_0)$ 的行序和符号并改变 $p(r)$ 得到。用下式同时输运两个标架
 $$
  R(r)=B_0(r_0)^{\mathsf T}B_0(r),\qquad \lambda(r)=\rho r/\kappa.
 $$
@@ -195,7 +213,7 @@ $$
 $$
  -\sigma d\,\bar N^{\mathsf T}B_0(r)K\bar V+O_{C^1}(dt).
 $$
-这里 $O_{C^1}$ 同时控制量本身及其对 $r$ 的一阶导数。这由 $BR-B_0(r)=(B-B_0(r_0))R$、$(A-B)R=O_{C^1}(dt)$、设置误差 $O(t)$ 与 $U_\sigma-I=\sigma dK+O(d^2)$ 得出。两个中心都等于 $\bar N^{\mathsf T}B_0(r)\bar V+O_{C^1}(t)$，故一致远离两极。又有 $\lambda(r)=dr/2+O_{C^1}(dt)$。相对的区间端点之间的带符号距离为
+这里 $O_{C^1}$ 同时控制量本身及其对 $r$ 的一阶导数。这由 $BR-B_0(r)=(B-B_0(r_0))R$、$(A-B)R=O_{C^1}(d^2)$、设置误差 $O(t)$ 与 $U_\sigma-I=\sigma dK+O(d^2)$ 得出。两个中心都等于 $\bar N^{\mathsf T}B_0(r)\bar V+O_{C^1}(t)$，故一致远离两极。又有 $\lambda(r)=dr/2+O_{C^1}(dt)$。相对的区间端点之间的带符号距离为
 $$
  F(r)=|X(r)-Y(r)|\cos\lambda(r)
        -\bigl(\sqrt{1-X(r)^2}+\sqrt{1-Y(r)^2}\bigr)\sin\lambda(r).

@@ -1,6 +1,6 @@
 # The exact lowest-guard Cayley profile
 
-`MODEL / ARGUED`. The lowest Cayley guard branch has an exact limiting scalar separation at every relative angular slack. A single parameter gives the value, and every optimizer is one of 96 proper frames. These frames solve the variational problem in the lowest branch of the guarded comparison. [Guarded Cayley comparison](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+`MODEL / ARGUED`. The lowest Cayley guard branch has an exact limiting scalar separation at every relative angular slack. A single parameter gives the value, and exactly 96 proper frames attain it. At finite launches, nearly optimal frame pairs stay close to this family, and the limiting normalized gap approximates the finite one uniformly down to arbitrarily small positive slack. [Guarded Cayley comparison](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
 
 ## The profile and its minimizing frames {#ou-native-cayley-low-guard-exact-profile}
 
@@ -147,7 +147,7 @@ All four scores are smooth with bounded second derivatives in a fixed neighborho
 Use the finite Cayley comparison with $0<\tau\le\tau_*$ and $0\le\eta\le\rho$. The pair of frames is $A,B$ as in the guarded comparison, $d=\sin(\Phi/2)$, and $a=\kappa\eta/\rho$. Denote the largest interval gap for the pair by $\mathcal D_\eta(A,B)$, whose minimum is $g_\eta$. If $\mathcal D_\eta(A,B)\le g_\eta+\varepsilon$ and $\varepsilon/d$ is at most a sufficiently small fixed constant, then uniformly over the lowest guard branch
 $$
  \operatorname{dist}(B,\mathcal M_a)=O(t+\varepsilon/d),
- \qquad \|A-B\|=O(dt+\varepsilon).
+ \qquad \|A-B\|=O(d^2+\varepsilon).
 $$
 The estimates include the threshold $\eta=\rho$. [Guarded Cayley frame and interval definitions](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
 
@@ -159,13 +159,31 @@ $$
 $$
 The centers have magnitude $m+O(t)$, since $A-B=O(d)$. Their polar sines are $\sqrt{1-m^2}+O(t)$, with $m\le1/\sqrt2$. Each center moves by at most $\eta\sqrt{1-m^2}+O(dt)$ to its interval endpoints. Since $|N^{\mathsf T}BKV|=M+O(t)$, dropping the first term yields $d\mathcal F_a(B)\le\mathcal D_\eta(A,B)+O(dt)$ by maximizing over rows and taking positive parts. Thus the leading stability bound gives a frame $B_0\in\mathcal M_a$ at the required distance from $B$.
 
-Use the row and column order of $B_0$. For the four active entries just used in the tangent proof, choose the corresponding input and analyzer settings. Each input entry at $B_0$ has magnitude $m_0$ equal to $c$ or $q$, and the complementary entry has magnitude $M_0$ with $M_0-a\sqrt{1-m_0^2}=f(a)$. The same interval calculation now gives
+To sharpen the bound on $A-B$, retain the actual settings. Write $B_0=P B^\circ Q$ using the proper representative $B^\circ$ from the stability proof and signed permutations $P,Q$. In a small angle chart put $B(X)=P B^\circ\exp H(X)Q$, and index the cells in the coordinates of $B^\circ$. Since $Q$ preserves the first two coordinate axes as a set, it conjugates $K$ to $K$ or $-K$. The menu contains both route labels for every setting pair. Index the four active cells by $i$ and let $L_i$ be the four linear forms above in these coordinates. Define
 $$
- |N^{\mathsf T}(A-B)V|
- \le g_\eta+\varepsilon-df(a)+O(dt+\varepsilon)=O(dt+\varepsilon).
+ H_i(X)=\max_{(N,V)\text{ in cell }i}
+ \left[
+ |N^{\mathsf T}B(X)KV|\cos\eta
+ -\frac{2\sin\eta}{d}\sqrt{1-(N^{\mathsf T}B(X)V)^2}
+ \right].
 $$
-Here the $O(t+\varepsilon/d)$ error in $B$ changes the row terms after multiplication by $d$ or $\eta$ by $O(dt+\varepsilon)$. Replacing the settings by coordinate axes costs $O(t\|A-B\|)=O(dt)$. In each of the first two columns the untested entry has magnitude $p$ at $B_0$. The identity $(A_j+B_j)\cdot(A_j-B_j)=0$ bounds that remaining difference by $O(dt+\varepsilon)$ because its coefficient is bounded away from zero. Taking the cross product of the first two columns proves the same bound for the third.
+Each maximum is over actual settings with those limiting axes up to sign, so every cell is represented. The sign choices for the calculation leave the absolute score invariant. The skew and the polar sine for these settings are bounded away from zero. For a chart of radius $R$, every smooth term in the maximum has derivative $L_i+O(t+R)$, using $2\eta/d=a+O(t)$. Bounding the increments of every term before taking its maximum gives
+$$
+ H_i(0)=f(a)+O(t),\qquad
+ H_i(X)-H_i(Y)=L_i(X-Y)+O\bigl((t+R)\|X-Y\|\bigr).
+$$
 
+There is an $X^\#=O(t)$ in the chart at which the four values equal some $\gamma$. Indeed the map $T=(L_i-L_4)_{i=1}^3$ is uniformly invertible. Equality of the four linear values forces all to vanish by their positive dependence, and their common kernel is zero. The difference map $(H_i-H_4)_{i=1}^3=TX+E(X)$ has $E(0)=O(t)$ and Lipschitz constant for $E$ bounded by $C(t+R)$. For small fixed $R$ and small $t$, the map $-T^{-1}E$ contracts the closed ball into itself. The increment bound and the uniform lower bound for $\max_i L_i$ give $\max_i H_i(X)\ge\gamma+c_0\|X-X^\#\|$ for some $c_0>0$. The two other cells of the first two columns have leading scores smaller than $f(a)$ by at least $(p-q)(1-\kappa)$. The third input column has leading score $-a$ times the polar sine, which also has a uniform strict gap below $f(a)$ by compactness. These gaps persist in the chart for small $R$ and $t$.
+
+In this chart all limiting center magnitudes are at most $3/4$. Thus the facing interval endpoints for the trial and the given pair lie away from the poles for small $t$. Their signed separation for centers $x,y$ is $|x-y|\cos\eta-(\sqrt{1-x^2}+\sqrt{1-y^2})\sin\eta$. Its maximum over queries equals the interval objective, since at $\eta\le\rho$ some query has angular discrepancy at least $2\rho$.
+
+For the trial $A=B=B(X^\#)$, $U_\pm=I\pm dK+O(d^2)$ and the polar sines change by $O(d)$. Thus the largest signed separation divided by $d$ is at most $\gamma+O(d)$, using the strict leading gaps in the inactive cells. This bounds $g_\eta/d$. For the given pair, take a setting $(N_i,V_i)$ attaining $H_i(X)$ in each active cell. The maximum over both labels of the absolute scalar center differences is $d|N_i^{\mathsf T}BKV_i|+|N_i^{\mathsf T}(A-B)V_i|+O(d^2)$. Since $A-B=O(d)$, the polar sines differ from those at the center for $B$ by $O(d)$. The signed separation then gives
+$$
+ H_i(X)+\frac{|N_i^{\mathsf T}(A-B)V_i|}{d}-O(d)
+ \le \frac{\mathcal D_\eta(A,B)}{d}
+ \le \gamma+O(d)+\frac{\varepsilon}{d}.
+$$
+It follows that $\|X-X^\#\|=O(d+\varepsilon/d)$ and therefore $H_i(X)=\gamma+O(d+\varepsilon/d)$ for all four cells. All four measured offsets are $O(d^2+\varepsilon)$. Replacing those settings by their limiting axes costs $O(t\|A-B\|)$. In each of the first two columns the untested entry has magnitude $p$ at $B_0$. The identity $(A_j+B_j)\cdot(A_j-B_j)=0$ controls that difference by the other two because its coefficient stays away from zero. The third column follows by subtracting cross products. Consequently $\|A-B\|\le C(d^2+\varepsilon)+Ct\|A-B\|$, which gives the stated bound. Both frames are within $O(d+\varepsilon/d)$ of $B(X^\#)$.
 
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
@@ -185,7 +203,7 @@ $$
 $$
 The constants are uniform for $0<u\le1$ and $0<\tau\le\tau_*$. Hence the sharp limiting bounds above give the bounds $4/(3\kappa)-O(t)$ and $3\sqrt{15}/(4+\sqrt6)+O(t)$ for this normalized finite gap. At $e=0$ the interval gap is zero.
 
-Take $r_0\in[0,\kappa]$ and start with a pair minimizing the interval gap at $\lambda(r_0)$. At $r_0=\kappa$ an angular minimizing pair also minimizes the interval gap, which is zero there. The frame estimates give $B-B_0(r_0)=O(t)$ and $A-B=O(dt)$, where $B_0(r)$ is the analytic path of equality frames obtained by keeping the row order and signs of the selected $B_0(r_0)$ and varying $p(r)$. Transport both frames by
+Take $r_0\in[0,\kappa]$ and start with a pair minimizing the interval gap at $\lambda(r_0)$. At $r_0=\kappa$ an angular minimizing pair also minimizes the interval gap, which is zero there. The frame estimates give $B-B_0(r_0)=O(t)$ and $A-B=O(d^2)$, where $B_0(r)$ is the analytic path of equality frames obtained by keeping the row order and signs of the selected $B_0(r_0)$ and varying $p(r)$. Transport both frames by
 $$
  R(r)=B_0(r_0)^{\mathsf T}B_0(r),\qquad \lambda(r)=\rho r/\kappa.
 $$
@@ -195,7 +213,7 @@ For a fixed query, let $X(r)=N^{\mathsf T}AR(r)V$ and $Y(r)=N^{\mathsf T}BR(r)U_
 $$
  -\sigma d\,\bar N^{\mathsf T}B_0(r)K\bar V+O_{C^1}(dt).
 $$
-Here $O_{C^1}$ bounds the quantity and its first derivative in $r$. This follows from $BR-B_0(r)=(B-B_0(r_0))R$, $(A-B)R=O_{C^1}(dt)$, the setting errors $O(t)$, and $U_\sigma-I=\sigma dK+O(d^2)$. Both centers are $\bar N^{\mathsf T}B_0(r)\bar V+O_{C^1}(t)$, so they stay uniformly away from the poles. Also $\lambda(r)=dr/2+O_{C^1}(dt)$. The signed distance of the facing interval endpoints is
+Here $O_{C^1}$ bounds the quantity and its first derivative in $r$. This follows from $BR-B_0(r)=(B-B_0(r_0))R$, $(A-B)R=O_{C^1}(d^2)$, the setting errors $O(t)$, and $U_\sigma-I=\sigma dK+O(d^2)$. Both centers are $\bar N^{\mathsf T}B_0(r)\bar V+O_{C^1}(t)$, so they stay uniformly away from the poles. Also $\lambda(r)=dr/2+O_{C^1}(dt)$. The signed distance of the facing interval endpoints is
 $$
  F(r)=|X(r)-Y(r)|\cos\lambda(r)
        -\bigl(\sqrt{1-X(r)^2}+\sqrt{1-Y(r)^2}\bigr)\sin\lambda(r).
