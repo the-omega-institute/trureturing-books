@@ -264,6 +264,36 @@ cp+(-1)^j\sqrt{1-c^2}\,u,\qquad cp-(-1)^j\sqrt{1-c^2}\,u .
 又因 $h^+/h\to1$，相邻两步倒数之差 $1/h_{n+1}-1/h_n$ 趋于 $12$。把这些差相加并除以 $n$，得到 $1/(nh_n)\to12$，所以 $ne_n^2\to1/6$。
 :::
 
+当步长从下方趋近临界值 2 时，收敛率怎样改变？取 $T_n=n+N$，设第 $n$ 步为 $\eta_n=2-c/T_n$。参数 $c$ 控制接近 2 的速度。
+
+::: {.theorem #thm-spherical-height-harmonic-rates title="调和步长下的三个南极收敛率" lean="D5/S3/Geometry/Riemannian/SphericalHeightHarmonicBasin.south_basin D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates.south_convergence_rates D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates.exists_small_coefficient"}
+取单位高度轴 $p$ 和单位初值 $x_0$，令 $c\ge0$、$N>c$。用上述归一化更新逐步迭代 $x_{n+1}=F_{\eta_n}(x_n)$。轨道收敛到南极 $-p$，当且仅当 $x_0\ne p$。若某一步抵达南极，此后恒在南极。对从北极之外出发且从未抵达南极的轨道，记 $e_n=\lVert x_n+p\rVert$，则
+
+$$
+\begin{aligned}
+T_n e_n^2&\longrightarrow (1-2c)/6 && (0\le c<1/2),\\
+T_n\log(T_n)e_n^2&\longrightarrow 1/6 &&(c=1/2),\\
+T_n^c e_n&\longrightarrow C>0 &&(c>1/2).
+\end{aligned}
+$$
+
+在第三种情形，若存在垂直于 $p$ 的单位向量，则固定同一 $c,N$，可以选到从未抵达南极的初值，使正系数 $C$ 任意小。
+:::
+
+::: {.proof #pf-spherical-height-harmonic-rates}
+由 [@thm-spherical-height-fixed-step]，每一步都固定北极。角距离按 $r_{n+1}=|r_n-\arctan(\eta_n\sin r_n)|$ 更新。每个非极点的角距离都下降。把极限代入步长为 2 的更新，区间 $[0,\pi)$ 内只有零角距离可以保持不变。初始角距离小于 $\pi$，极限也在该区间内。对从北极之外出发且从未抵达南极的轨道，化简精确高度关系可得
+
+$$
+y_{n+1}=(1-c/T_n)^{-2}y_n+\beta_n,\qquad y_n=e_n^{-2},\quad\beta_n\longrightarrow 6 .
+$$
+
+用乘积 $P_0=1$、$P_{n+1}=(1-c/T_n)^{-2}P_n$ 除去线性项。对数差的余项可求和，故极限 $K=\lim P_n/T_n^{2c}$ 存在且为正。$y_n/P_n$ 的增量满足 $\beta_n/P_{n+1}\sim (6/K)T_n^{-2c}$。累加后，若 $2c<1$，则 $y_n/P_n\sim 6T_n^{1-2c}/[K(1-2c)]$；若 $2c=1$，则 $y_n/P_n\sim (6/K)\log T_n$。若 $2c>1$，增量可求和且最终为正，故 $y_n/P_n$ 趋于有限的正数。乘回 $P_n$ 并用 $e_n=y_n^{-1/2}$，得到三个收敛率。
+
+给定一个单位垂直方向，就能选取任意 $0<r_0<b_0$，其中 $b_n=\arccos(1/\eta_n)$。若 $0<r_n<b_n$，则 $\eta_n\cos r_n>1$，转动角 $\arctan(\eta_n\sin r_n)$ 大于 $r_n$，又小于 $\eta_n r_n$。因此 $0<r_{n+1}<(\eta_n-1)r_n\le r_n<b_n\le b_{n+1}$。轨道每步转到南极的另一侧，下一步继续满足同一条件。迭代可得 $e_n\le r_n\le r_0/\sqrt{P_n}$。在第三种情形中取极限，得到 $C\le r_0/\sqrt{K}$。完整证明由 Lean 内核检查。
+:::
+
+当 $c=0$，步长恒为 2，第一条极限给回 [@thm-spherical-height-convergence-rates] 的常数 $1/6$。恰在 $c=1/2$ 时，误差的衰减尺度多出因子 $(\log T_n)^{-1/2}$。
+
 步长大于 2 时，趋近二周期的速度也随步长改变。在一个特殊步长下，角距离误差二次收敛，而固定奇偶子序列的范数误差四次收敛。
 
 ::: {.theorem #thm-spherical-height-two-cycle-rates title="球面高度二周期附近的精确收敛率" lean="D5/S3/Geometry/Riemannian/SphericalHeightTwoCycleRate.supercritical_orbit_rate"}
