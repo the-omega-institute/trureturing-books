@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "4b72b9539cbb24bffbf16b8e31f344e34987dad1",
-  "pinned_at": "2026-12-14T02:52:48Z",
+  "pinned_at": "2026-12-14T03:50:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1779,6 +1779,19 @@
       "statement_id": "sha256:72c5f3231bb40e20486782847b68c6ed3d68d830dec66c2b225f465c994ceed1",
       "line": 179,
       "signature": "theorem cauchy_slab_gram {a ε : ℝ} (ha : 0 < a) (hε' : ε < 1) (lo hi : ℝ) (φ j : ℝ → ℝ) (hj : Measurable j) (hweight : ∀ x, |j x - 1| ≤ ε) (hshift : ∀ x y, |φ x - φ y - (x - y)| ≤ ε * |x - y|) : ∃ (hK : MemLp (slabKernel a lo hi) 2 ((volume : Measure ℝ).prod volume)) (hL : MemLp (deformedKernel a lo hi φ j) 2 ((volume : Measure ℝ).prod volume)), let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds": {
+      "module": "D5/S3/Analytic/Fourier/CauchyUnequalCorner",
+      "name": "D5.S3.Analytic.Fourier.CauchyUnequalCorner.unequal_corner_trace_moment_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:c17f9536a2473de980e03014dba838fab61dbfca4136428af15b9001e1126627",
+      "line": 320,
+      "signature": "theorem unequal_corner_trace_moment_bounds {a m θ : ℝ} (ha : 0 < a) (hm : 0 ≤ m) {J output input : Set ℝ} (hJ : (∃ L : ℝ, m ≤ L ∧ J = Ioo 0 L ∧ θ = arctan (L/a)) ∨ (J = Ioi 0 ∧ θ = π / 2)) (hsides : (output = Ioo 0 m ∧ input = J) ∨ (output = J ∧ input = Ioo 0 m)) : ∃ (hK : MemLp (rectangularCornerKernel a output input) 2 (vol.prod vol)) (hT : IsTraceClass (integralKernelOp vol _ hK)), let T",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
