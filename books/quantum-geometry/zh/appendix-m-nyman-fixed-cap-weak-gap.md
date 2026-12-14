@@ -442,6 +442,32 @@ $$
 
 取 $\eta<\min(5A,D,G_0)$，归一化超额就同时控制深度误差平方和除以 $t^2$ 的角度正弦平方。同一上限乘子还给出 $\mu(q-r)$ 的界。结论适用于权重 $(1,0,t^5)$ 的径向根接触区间，最优单位方向的两个符号都适用。
 
+### 近最优样本的体积
+
+联合误差估计也控制低于给定 Hessian 阈值的样本体积。沿用径向根 $\rho$、上限 $c=\rho/(1-tW)$ 和权重 $(1,0,t^5)$。记 $V_{t,W}(\varepsilon)$ 为满足 $H<Q+\varepsilon t^2$ 的可行样本体积。原始有序深度对采用普通 Lebesgue 测度，单位圆采用总长为 $2\pi$ 的弧长测度。
+
+::: {.theorem #thm-app-m-nyman-contact-sublevel-volume title="跨越上限接触时的近最优体积" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSublevelVolume.moving_cap_sublevel_volume"}
+对任意相对容差 $\eta>0$，存在 $\beta>0$。当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，可按 [@thm-app-m-nyman-actual-joint-error] 选取一个达到最小值的样本。记其余量为 $s=q_*-r_*\ge0$，上限乘子为 $\mu\ge0$，且 $\mu s=0$。令 $a=5AD/(5A+D)$。对每个 $0<\varepsilon<\beta$，令 $w=\sqrt{\varepsilon/a}$、$\lambda=\mu w/\varepsilon$、$\sigma=s/w$。则
+$$
+\begin{aligned}
+V_{\rm ref}
+  &=\frac{4\pi t^3\varepsilon w}{\sqrt{(5A+D)G_0}}\,
+    J(\lambda,\sigma),&
+J(\lambda,\sigma)&=\int_{-\sigma}^{\infty}(1-v^2-\lambda v)_+\,dv,\\
+(1-\eta)_+ V_{\rm ref}&\le V_{t,W}(\varepsilon)
+  \le (1+\eta)V_{\rm ref}.
+\end{aligned}
+$$
+:::
+
+::: proof
+在缩放深度中取中心化法向位移 $u=q-r-s$，对切向位移配方。这一换元保持面积，法向二次项系数化为 $a$。固定 $u$ 后，切向和角度变量构成椭圆，其面积为 $\pi(\varepsilon-\mu u-au^2)_+/\sqrt{(5A+D)G_0}$。在 $u\ge-s$ 上代入 $u=wv$。
+
+深度重建的行列式绝对值为 $2t^2$。以最优方向为基准，角度坐标 $b=\sin(\theta)/t$ 覆盖两段圆弧，合计密度为 $2t/\sqrt{1-t^2b^2}$。在次水平集所在区域，这个密度与 $2t$ 的比一致接近一。联合误差估计把实际次水平集夹在两个相对阈值接近的模型次水平集之间。向最优解收缩保持可行半空间，三维体积乘以收缩比例的立方。这使阈值变化的相对影响在乘子和余量变化时仍能得到统一控制。完整证明由 Lean 内核检查。
+:::
+
+上限活跃时 $\sigma=0$。设 $u_0>0$ 满足 $u_0^2+\lambda u_0=1$，在 $0<v<u_0$ 积分得到 $J(\lambda,0)=u_0/2+u_0^3/6$。当 $\lambda\to\infty$ 时，$u_0\to0$ 且 $\lambda u_0=1-u_0^2\to1$，故 $J(\lambda,0)\sim1/(2\lambda)$。上限不活跃时 $\lambda=0$，令 $m=\min(\sigma,1)$，在 $-m<v<1$ 积分得到 $J(0,\sigma)=2/3+m-m^3/3$。接触处取值 $2/3$，当 $\sigma\ge1$ 时，对完整法向区间上的椭圆截面积分所得的取值为 $4/3$。这些因子都适用于同一个径向根接触模型。估计允许 $t$、$W-k$ 和 $\varepsilon$ 同时趋于零。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
