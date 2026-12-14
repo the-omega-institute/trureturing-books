@@ -773,6 +773,12 @@ The constant in $O(r^2)$ is absolute. The coefficient of $r$ is strictly negativ
 
 ::: {.proof #pf-ou-cauchy-unequal-corner}
 
+Dilation and transposition put the short side on the output interval of length $r$. A rotated Laplace integral represents the kernel as an integral of rank-one operators, giving trace class and the tail bound on the longer side. A first-order Taylor expansion on the short side reduces the linear term to a two-moment Gram matrix. The remainder is controlled in trace norm.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
 loning gave the written proof of this theorem.
 
 ## Dilation and Transpose
@@ -918,8 +924,6 @@ $$
 Comparing the squares of the radical term and $1/\pi$ reduces the strict inequality to $\pi<4$, which follows from $\pi/4=\int_0^1(1+t^2)^{-1}\,dt<1$. The leading term's relative error on the half-line therefore has a nonzero linear term. As $s\to\infty$, the quantities $B,D,Z$ converge to their half-line values, so a sufficiently large fixed finite $s$ also gives a nonzero coefficient. This rules out a uniform $o(r)$ relative error over finite longer sides as well.
 
 When $0<r\le s\to0$, the bound $0\le s-\arctan s\le s^3/3$ gives $\|C_{a,L,R}\|_1=\sqrt{rs}\,(1+O(r+s^2))$. When $r\to0$ and $s\to\infty$, finite $s$ satisfies $\pi/2-\arctan s=\int_s^\infty(1+t^2)^{-1}\,dt\le1/s$. Thus $\|C_{a,L,R}\|_1=\sqrt{\pi r/2}\,(1+O(r+1/s))$, where $1/\infty=0$. For fixed $s>0$, the leading multiple of $\sqrt r$ is $\sqrt{\arctan s}$, which increases strictly with $s$.
-
-:::
 
 ## Costs of True Cell-Edge Cuts in the Finite Window
 
