@@ -309,7 +309,7 @@ $$
 **文献与适用边界。** R. L. Karp、F. Mansouri 与 J. S. Rno，`hep-th/9903221v1`，定理 8（DOI: [10.48550/arXiv.hep-th/9903221](https://doi.org/10.48550/arXiv.hep-th/9903221)）给出的是有序曲率曲面积分关系，并非这里逐字陈述的统一三阶界。其式 (48) 在 $(A_1,A_0)=(-A_\mu,-A_\nu)$ 的代入下给出 $-F$；式 (49)–(50) 的指标与路径次序须连同原文约定阅读，这里的符号则由上述 ODE 和四边顺序直接固定。[arXiv:2004.04700v2](https://arxiv.org/abs/2004.04700v2) 的式 (1.1)（DOI: [10.1088/1361-6382/abb874](https://doi.org/10.1088/1361-6382/abb874)）只给出正方形小回路的 $o(\varepsilon^2)$ 渐近式，也不是本注记的双边长统一三阶估计。这里的定量界是上面完整写出的手工应用，不冒用这些文献或一般估计的形式化证据。在物理势约定下，$-stF=(iq/\hbar)stF^{\mathrm{phys}}_{\mu\nu}(x)$，与上一注记的相位和定向一致。适用对象始终是固定邻域内同一光滑反厄米矩阵联络的实际平行移动；常数是局部的，不提供全局一致界、物理实证或任意晶格模型的连续极限。
 :::
 
-**用有限矩形读回联络参数。** 小回路近似说明曲率怎样进入输运。若两个坐标方向上的联络系数恒定，三个有限回路还可以反过来确定部分联络参数。记完整矩形的两条正向边长为 $s,t>0$，输运为单位四元数 $A=\cos a+u\sin a$、$B=\cos b+v\sin b$，其中 $u,v$ 是单位纯四元数，$a,b$ 是四元数转角。按上面输运方程的顺序，正向回路为 $B^{-1}A^{-1}BA$。用 $1$ 减去回路的归一化迹，等价于一个减去该单位四元数的实部。记完整矩形与两次单独减半边长所得的这个差值为 $R,P,Q$，第一条边减半时读 $P$。
+**用有限矩形读回联络参数。** 小回路近似说明曲率怎样进入输运。当两个坐标方向上的 $\mathfrak{su}(2)$ 联络系数恒定时，三个有限回路可以反过来确定部分联络参数。按上面的输运方程，设这两个系数为 $-\alpha u$ 和 $-\beta v$，其中 $\alpha,\beta\ge0$，$u,v$ 是单位纯四元数。记两条正向边长为 $s,t>0$，令累积角 $a=s\alpha$、$b=t\beta$。直接用这些累积角施加下文的角度界。两条正向边的输运分别为 $A=\cos a+u\sin a$ 和 $B=\cos b+v\sin b$。按上面输运方程的顺序，正向回路为 $B^{-1}A^{-1}BA$。用 $1$ 减去回路的归一化迹，等价于 $1$ 减去回路四元数的实部。记完整矩形与两次单独减半边长所得的这个差值为 $R,P,Q$，第一条边减半时读 $P$。
 
 ::: {.theorem #thm-constant-su2-three-rectangle-inverse title="从三个矩形读数恢复参数" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_readings D5/S3/Quantum/Gauge/ConstantSU2Plaquette.positive_image"}
 若 $0<a,b<\pi$、$\kappa=1-(u\cdot v)^2>0$，则三个读数均为正，且
@@ -328,7 +328,7 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-已知边长时，$a/s$、$b/t$ 是两个系数的大小。读数还确定两根轴的点积平方。
+在上述角度分支上，已知边长即可恢复两个系数的大小 $\alpha=a/s$、$\beta=b/t$。读数还确定两根轴的点积平方。
 
 ::: {.theorem #thm-constant-su2-rectangle-omission title="短角分支的零读数与缺项读数" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.blind_iff D5/S3/Quantum/Gauge/ConstantSU2Plaquette.short_image D5/S3/Quantum/Gauge/ConstantSU2Plaquette.omission_fibers"}
 当 $0\le a,b\le\pi/2$ 时，三个读数全为零，当且仅当 $a=0$、$b=0$ 或两根轴共线。短角像集恰由零三元组与满足上一条像集条件且 $x,y\ge0$ 的正三元组组成。再取满足 $0<x,y<1$、$R<D(x,y)$ 的正短角读数。固定任意两项，余下的一项都可以在一个小的开区间内变化。三种改动都可实现，且每次非零改动都会改变恢复出的 $(x,y,\kappa)$。
@@ -341,7 +341,7 @@ $$
 :::
 
 ::: {.theorem #thm-constant-su2-rectangle-stability title="三个读数的反演稳定性" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_stable"}
-设两组正短角读数的完整矩形读数为 $R,R'$，且 $\max(R,R')\ge\rho>0$。记对应读数的最大差值为 $\varepsilon$。两个余弦的差均至多为 $10\varepsilon/\rho$，两个 $\kappa$ 的差至多为 $(1/\rho+40/\rho^2)\varepsilon$。
+设两组正短角读数的完整矩形读数为 $R,R'$，且 $\max(R,R')\ge\rho>0$。记对应读数之差的绝对值的最大值为 $\varepsilon$。两个余弦的差均至多为 $10\varepsilon/\rho$，两个 $\kappa$ 的差至多为 $(1/\rho+40/\rho^2)\varepsilon$。
 :::
 
 ::: {.proof #pf-constant-su2-rectangle-stability}
