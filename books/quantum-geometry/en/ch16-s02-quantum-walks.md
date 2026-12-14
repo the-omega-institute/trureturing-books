@@ -117,6 +117,44 @@ The [exact first two step conditions](lean:D5/S3/Quantum/Walks/SymmetricCoinWalk
 
 There is also a fixed-time example of rank two. For $p\ge5$, the [exact three-step response rows](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.three_step_rows) at positions $-3,-1,1$ are respectively $(1,1),(2,0),(-1,1)$ multiplied by $1/(\sqrt2)^3$. The response rows from the first two positions are independent, so at time three the [maximizing rays](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_three_iff_circular) are precisely the two circular rays. At other finite cycle lengths and times the actual response equations include every collision and cancellation caused by cyclic wrapping.
 
+Put $d=p/\gcd(p,2)$ and $x_j=-n+2j$ in $\mathbb Z/p\mathbb Z$. A path of $n>0$ steps that ends in the left-moving mode and makes $j$ right moves has $0\le j<n$ and ends at $x_j$. Two such counts yield the same site exactly when their difference is divisible by $d$. Denote the mirror probability difference at $x_j$ by $\Delta_j=|\lambda_c(0,x_j)|^2-|\lambda_c(1,-x_j)|^2$.
+
+::: {.theorem #thm-hadamard-cycle-edge-recovery title="Two mirror differences recover the coin coordinates" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.coinZX_from_edges_before_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.coinZX_from_edges_at_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.equality_before_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.equality_at_collision"}
+For $3\le n\le d$, the first two mirror differences recover $X$ and then $Z$:
+
+$$
+X=2^{n-1}\Delta_0,\qquad
+Z=\frac{2^n\Delta_1-2(n-1)(n-3)X}{4(n-2)}.
+$$
+
+At $n=d+1$ with $d\ge3$, put $s=(-1)^{d-1}$. The same differences recover $Z$ and then $X$:
+
+$$
+Z=s\,2^{n-2}\Delta_0,\qquad
+X=\frac{2^n\Delta_1-4(d-1)Z}{2d(d-2)}.
+$$
+
+In either range, a unit coin maximizes the geometric entanglement exactly when both differences vanish. The maximizing rays are the two circular rays.
+:::
+
+::: {.proof #pf-hadamard-cycle-edge-recovery}
+For $3\le n\le d$, the only path reaching $x_0$ in the left-moving mode takes all steps to the left. The paths reaching $x_1$ have one right move, in any of the first $n-1$ steps. For the second initial coin component, only a right move at the first step changes the sign. The two real amplitude rows are therefore $2^{-n/2}(1,1)$ and $2^{-n/2}(n-1,n-3)$. Substituting into $v_x\cdot(Z,X)$ gives $2^n\Delta_0=2X$ and $2^n\Delta_1=4(n-2)Z+2(n-1)(n-3)X$.
+
+At $n=d+1$, a second right-move count reaches $x_0$. Its unique path starts with $d$ right moves and ends with one left move. The consecutive right moves give sign $s$, and the initial right move reverses that sign for the second coin component. The rows are $2^{-n/2}(1+s,1-s)$ and $2^{-n/2}(d,d-2)$. This time $2^n\Delta_0=4sZ$ and $2^n\Delta_1=4(d-1)Z+2d(d-2)X$. The displayed divisions are valid in their respective ranges. Both differences vanish exactly when $Z=X=0$. The equality criterion on all sites then gives the circular maximizing rays.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-hadamard-four-cycle-rank-one title="Rank drops at the first collision on four sites" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.four_cycle_three_step_failure D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.result"}
+At $p=4$ and $n=3$, the mirror response has rank one. A unit coin maximizes the geometric entanglement exactly when $Z=0$. The unit real coin $(1,1)/\sqrt2$ is one maximizer.
+:::
+
+::: {.proof #pf-hadamard-four-cycle-rank-one}
+Here $d=2$ and $s=-1$. The two accessible left-mode sites give $\Delta_0=-Z/2$ and $\Delta_1=Z/2$ by the same path sum. At every other site the response row is zero. Thus all mirror equations reduce to $Z=0$. The stated real coin has equal component moduli and relative phase zero.
+
+The full proof is checked by the Lean kernel.
+:::
+
 Two strict boundaries apply to [@lemma-symmetric-coin-walk]:
 
 1. **All-mode single-excitation W-state geometric entanglement versus coin–position bipartite entropy**: Here `geometricEntanglement` measures the single-excitation W-state across all $2p$ modes $\iota = \mathrm{Fin}\,2 \times \mathrm{ZMod}\,p$ relative to modewise product states (`1 - gMax`); it is **not** the reduced von Neumann entropy of the coin after tracing out position.
