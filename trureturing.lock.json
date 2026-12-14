@@ -29023,6 +29023,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:f04035a480e93e052c50326fffb3685dabdd47827b9d5be9400c33af599a7d07",
+      "line": 191,
+      "signature": "theorem exists_signed_threshold_dvd_of_score_sq_eq_threshold {c : ℝ} (hc : 0 ≤ c) (hc₁ : c ≤ 1) (gs : List (Fin 64)) {M : Polynomial ℤ} (hprim : M.IsPrimitive) (hirr : Irreducible (M.map (Int.castRingHom ℚ))) (hroot : M.eval₂ (Int.castRingHom ℝ) c = 0) (hhit : score c gs ^ 2 = 196 / 25) : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ M ∣ signedThresholdPolynomial gs s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SmallInvariantSubspaceExclusion.invariant_submodule_eq_bot_or_top": {
       "module": "D5/S3/Quantum/AURICOmega/SmallInvariantSubspaceExclusion",
       "name": "D5.S3.Quantum.AURICOmega.SmallInvariantSubspaceExclusion.invariant_submodule_eq_bot_or_top",
