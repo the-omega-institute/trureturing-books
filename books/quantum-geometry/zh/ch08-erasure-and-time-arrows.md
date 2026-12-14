@@ -317,6 +317,37 @@ $$
 
 对前面基态布居 $p=0.9$ 的热库，$r=4/5$。若目标改为 $s=2/5$，热量可从 $\Delta/5$ 取到 $3\Delta/5$。达到 $\Delta/5$ 的输出全部纠缠，而 $s=r$ 的完整 SWAP 得到乘积态。上述区间使用任意联合酉变换。当系统的能隙与热库相同时，对单激发子空间施加守恒总能量的旋转，即可实现这一最低热耗态族。
 
+离开最低热耗端点后，同一个热量可以对应不同的纠缠程度。末态热库的热量只读出 Bloch 向量沿能量轴的分量 $t=r-2Q/\Delta$。设 $b$ 是这根向量的长度。垂直于能量轴的分量能改变 $b$，同时保持 $Q$ 固定。
+
+::: {.theorem #thm-qubit-bath-negativity-radius title="部分转置谱由两个边缘偏置决定" lean="D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.partialTranspose_spectrum D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.negativity_eq"}
+沿用上述初态及目标系统边缘态 $\tau(s)$，取 $0\le s\le r\le1$。对热库取部分转置后，联合态的四个特征值按重数为
+
+$$
+\frac{1\pm\sqrt{r^2+4sb}}{4},
+\qquad
+\frac{1\pm\sqrt{r^2-4sb}}{4}.
+$$
+这里 $b$ 取自可达联合态。纠缠负性，即部分转置的负特征值绝对值之和，为 $F(b)=\max(0,\sqrt{r^2+4sb}-1)/4$。
+:::
+
+::: {.proof #pf-qubit-bath-negativity-radius}
+把联合态中心化为 $X=4\rho-I$。秩二投影给出 $X^2=r^2I$。用热库的泡利 $Y$ 共轭 $X$ 的热库部分转置，得到 $K=\operatorname{Tr}_B(X)\otimes I-X$。代入固定的系统边缘态，得到 $K^2=r^2I-4sZ\otimes B$，其中 $Z$ 是系统的泡利 $Z$，而 $B=\operatorname{Tr}_S(X)/2$ 的特征值为 $\pm b$。$K$ 的特征值之和为零。按系统指标分块，由 $X^2$ 的分块方程可知，$X$ 的两个对角块之差乘以 $2s$ 是标量矩阵。它与无迹的 $B$ 的乘积也无迹。代入 $K^2$ 的表达式便得到 $\operatorname{Tr}(K^3)=0$，$s=0$ 时同样成立。四个数的和为零时，三次方和等于三个两数之和的乘积再乘一个常数。因此有一对的和为零，另一对也一样。把两对写成 $\pm u$ 和 $\pm v$。由 $K^2$ 的迹得到 $u^2+v^2=2r^2$，由 $K^4$ 的迹得到 $u^4+v^4=2(r^4+(4sb)^2)$。所以两个平方值是 $r^2+4sb$ 和 $r^2-4sb$，也包括平方值重合或为零的情形。将 $K$ 平移并缩放为 $(I+K)/4$，即得上式。较小的平方根不超过 $r\le1$，所以只有较大的平方根可能贡献负性。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-qubit-bath-negativity-heat-range title="固定热量时的精确纠缠负性区间" lean="D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.bathBlochRadius_heat_iff D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.negativity_heat_range"}
+在同一模型中，固定一个可达热量 $Q\in[\Delta s/2,\Delta(r-s/2)]$。所有联合酉变换可实现的热库半径恰为 $[|r-2Q/\Delta|,r-s]$。可达纠缠负性恰为
+
+$$
+\left[F\bigl(|r-2Q/\Delta|\bigr),\ F(r-s)\right].
+$$
+:::
+
+::: {.proof #pf-qubit-bath-negativity-heat-range}
+半径至少等于能量轴投影的绝对值。把热库偏置转到能量轴，再用热量上、下界，可得半径至多为 $r-s$。反过来，先构造具有指定半径的对角热库边缘态，再用局域旋转把它投影到所需的 $t$。这是半径区间中每个值的实现办法。函数 $F$ 连续且单调，因而给出整个负性区间。完整证明由 Lean 内核检查。
+:::
+
+例如取 $r=1$、$s=1/2$ 和 $Q=\Delta/2$。热量固定时，负性可以从 $0$ 连续变化到 $(\sqrt2-1)/4$。在最低热耗端点，$|t|=r-s$，整个区间缩成一个值。
+
 ## 8.3 观察者记忆与时间之箭：为什么“记住过去”必须消耗自由能？ {#sec-observer-memory-time-arrow}
 
 现在，让我们把手术刀对准站在实验台前的**观察者自己**，印证本章开篇的第二句名言：*“所以一切都结束了,没有任何例外,连观察者结构都是这样的”*。

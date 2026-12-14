@@ -6,7 +6,7 @@
 
 在进入正文之前，我们必须对章首题记作一次最诚实的认识论界定：题记忠实保留了作者原始手稿中关于“初始结构、查表顺序与量子门计数”的直觉思考原声，但它只是一段启发性的哲学题记，**绝不构成对 $\mathrm{P} = \mathrm{NP}$ 的数学证明**。在本章中，我们将严格执行三层认识论分级：
 
-1. **第一层（绿色 `LEAN ✓`）**：我们完整证明四条冻结定理——开放边界可积量子电路族的精确最小并行深度公式 $\operatorname{minDepth}(N, \kappa) = \lfloor N/(\kappa + 1)\rfloor + 1$（[@thm-open-circuit-min-depth]）、对两条文献深度猜想公式的显式反例证伪（[@lemma-open-circuit-depth-refutation]）、$2n$ 比特反射对称对角酉算子在 $\{\mathrm{CNOT}, R_z\}$ 门集下的指数级 CNOT 下界 $2^{2n-1} + 2n - 2$（[@prop-reflection-cnot-lower-bound]），以及二分偶圈图上典范闭合遍历的精确步长 $2(n+2)$（[@cor-even-cycle-length]）；
+1. **第一层（绿色 `LEAN ✓`）**：本章的冻结结果包括开放边界可积量子电路族的精确最小并行深度公式 $\operatorname{minDepth}(N, \kappa) = \lfloor N/(\kappa + 1)\rfloor + 1$（$1\le\kappa$ 且 $2\kappa\le N$，[@thm-open-circuit-min-depth]）、相邻异号交换可达的精确深度区间（[@thm-open-circuit-adjacent-depth]）、对两条文献深度猜想公式的显式反例证伪（[@lemma-open-circuit-depth-refutation]）、$2n$ 比特反射对称对角酉算子在 $\{\mathrm{CNOT}, R_z\}$ 门集下的指数级 CNOT 下界 $2^{2n-1} + 2n - 2$（[@prop-reflection-cnot-lower-bound]），以及二分偶圈图上典范闭合遍历的精确步长 $2(n+2)$（[@cor-even-cycle-length]）；
 2. **第二层（文献注记）**：在 [@rem-complexity-growth-literature] 与 [@rem-computational-model-literature] 中澄清态复杂度定义、Nielsen 几何、热化后线性增长叙述的时间窗，以及统一图灵机模型与预存查表成本的核算规则；
 3. **第三层（红色 `OPEN`）**：将全息物理与计算复杂性理论中的三大核心未解问题——**复杂度等于体积（CV）**（[@conj-complexity-equals-volume]）、**$\mathrm{ER}=\mathrm{EPR}$**（[@conj-er-equals-epr]）与 **$\mathrm{P}\neq\mathrm{NP}$**（[@conj-p-neq-np]）——严格标记为不带 `lean` 属性的开放猜想。
 
@@ -112,6 +112,24 @@ $$
 ::: {.viz src="complexity-growth" preset="eight" height="500"}
 **九道门，三层。** N = 8、S = {3, 6}：青色的砖一层层亮起，KN、U5、U2 在第 0 层，U7、U4、U1 在第 1 层，K1、U3、U6 在第 2 层，顶在白线上；灰色虚线是旧公式预测的 4 层（[@ex-open-circuit-depths]）。
 :::
+
+在符号序列中，一次局部交换可能改变多处同号段的边界。例如，交换 $++--$ 中间的两个符号就得到 $+-+-$。最长同号段从两个站位缩短为一个，电路深度从三层降到两层。
+
+::: {.theorem #thm-open-circuit-adjacent-depth title="相邻异号交换与精确深度区间" lean="D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange.depth_adjacentExchange D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange.exists_depth_iff D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange.exists_adjacentExchange_depth_succ D5/S3/Quantum/Dynamics/OpenIntegrableCircuit/AdjacentExchange.exists_adjacentExchange_depth_ne_iff"}
+在开边界电路族中，固定 $N$ 个站位和 $0\le\kappa\le N$ 个正号。交换相邻的两个异号，深度至多改变一层。设 $s=\min(\kappa,N-\kappa)$、$m=N-s$。可以达到的深度恰为区间
+
+$$
+\left[1+\left\lfloor\frac{N}{s+1}\right\rfloor,\,1+m\right]
+$$
+
+内的所有整数。对整数 $d$，存在一次交换把深度从 $d$ 变为 $d+1$，当且仅当这两个深度都在该区间内。存在改变深度的交换，当且仅当 $0<\kappa<N$ 且 $N\ge3$。
+:::
+
+::: {.proof #pf-open-circuit-adjacent-depth}
+交换后的同号区间至多包含一个被交换的站位。这个站位只能是区间端点，去掉它以后，余下区间的符号与交换前相同。对反向交换应用同一论证，就得到另一个方向的深度界。每个同号段都落在一种符号的站位集合里，把两种符号各自聚成一块便达到最大深度。从一个达到已知最小深度的排布出发，每次交换左侧的负号与紧邻的右侧正号。正号站位编号之和不断减小，直到所有正号聚在最左边。这条路径必须跨过每个深度门槛，而一层之界迫使第一次跨过门槛时的两个深度恰好相邻。若两种符号都出现且 $N\ge3$，交换两块分界处的一对异号会把最长同号段从 $m$ 缩短到 $m-1$。只有两个站位且异号时，两种排布都恰好两层。完整证明由 Lean 内核检查。
+:::
+
+当 $N=11$、$\kappa=2$ 时，从四层到十层的每个深度都能达到。上面的四层调度和把两个正号都放在最左端的排布，分别达到两个端点。
 
 ## 20.2 黑洞内部与复杂度—体积猜想 {#sec-complexity-volume-conjecture}
 
@@ -348,7 +366,7 @@ $$
 
 ### 20.4.1 从时空门计数通往无时间因果与场线分野 {#sec-timeless-crystal-page-numbers}
 
-走到第五部收官处，本章经 Lean 4 内核形式化验证的六条结果——固定有序开放边界可积电路族在 $1 \le \kappa$、$2\kappa \le N$ 下的最小并行深度闭式解 $L = \lfloor N/(\kappa+1)\rfloor + 1$（[@thm-open-circuit-min-depth]）、给定摆法的精确深度（[@thm-open-circuit-placement-depth]）、所有转折点数目的最优深度与唯一性判据（[@thm-open-circuit-unique-placement]）、两条文献深度公式的反例证伪（[@lemma-open-circuit-depth-refutation]）、对每个正整数 $n$，都存在 $2n$ 比特反射对称对角酉算子的显式困难见证，其在无辅助比特的固定门集 $\{\mathrm{CNOT}, R_z\}$ 下精确合成（允许全局因子）所需的指数级 $\mathrm{CNOT}$ 门计数下界为 $2^{2n-1} + 2n - 2$（[@prop-reflection-cnot-lower-bound]），以及偶圈图标准闭合遍历的精确步长（[@cor-even-cycle-length]）——与三大开放猜想（[@conj-complexity-equals-volume]、[@conj-er-equals-epr]、[@conj-p-neq-np]）共同立起了一座清晰的几何坐标：在各自的固定电路族与门集约束下，最少层数 $L$ 与困难见证的指数级双比特门数各有严格的适用边界；本书再从中读出局域观察者跨越空间纠缠割、对齐高维相位所付旋转代价的几何诠释。
+走到第五部收官处，本章经 Lean 4 内核形式化验证的结果——固定有序开放边界可积电路族在 $1 \le \kappa$、$2\kappa \le N$ 下的最小并行深度闭式解 $L = \lfloor N/(\kappa+1)\rfloor + 1$（[@thm-open-circuit-min-depth]）、给定摆法的精确深度（[@thm-open-circuit-placement-depth]）、所有转折点数目的最优深度与唯一性判据（[@thm-open-circuit-unique-placement]）、可达的深度区间与一次相邻交换对深度的影响（[@thm-open-circuit-adjacent-depth]）、两条文献深度公式的反例证伪（[@lemma-open-circuit-depth-refutation]）、对每个正整数 $n$，都存在 $2n$ 比特反射对称对角酉算子的显式困难见证，其在无辅助比特的固定门集 $\{\mathrm{CNOT}, R_z\}$ 下精确合成（允许全局因子）所需的指数级 $\mathrm{CNOT}$ 门计数下界为 $2^{2n-1} + 2n - 2$（[@prop-reflection-cnot-lower-bound]），以及偶圈图标准闭合遍历的精确步长（[@cor-even-cycle-length]）——与三大开放猜想（[@conj-complexity-equals-volume]、[@conj-er-equals-epr]、[@conj-p-neq-np]）共同立起了一座清晰的几何坐标：在各自的固定电路族与门集约束下，最少层数 $L$ 与困难见证的指数级双比特门数各有严格的适用边界；本书再从中读出局域观察者跨越空间纠缠割、对齐高维相位所付旋转代价的几何诠释。
 
 这自然引出了一个更深层的本体论与复杂性追问：如果[第十章](ch10-gram-geometry-and-order.md)揭示的格拉姆矩阵重构具有“两两比较、永远一致、顺序无关”的无时间几何刚性，那么为什么局域观察者依然必须承受并行深度 $L$ 的硬下界与 $\mathrm{P} \stackrel{?}{=} \mathrm{NP}$ 的正交视界？在跨越第六部“球外之球”（对角线逃逸、素数谱与 $\psi = \psi(\psi)$）之后，我们将在**第七部“立极”（第 25–28 章）**给出完整的展开：
 
