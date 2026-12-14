@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a8a01e0363be072a904d4439df82f76b4ad69dc9",
-  "pinned_at": "2026-12-14T13:10:03Z",
+  "pinned_at": "2026-12-14T13:55:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1382,6 +1382,71 @@
       "statement_id": "sha256:296a160c79b372e304965c1323d0f3edec3d3b7e1da8a9c15bfff38182e5cc23",
       "line": 23,
       "signature": "theorem golden_inverse_branch_positive_fixed_point_iff : ∀ x : ℝ, 0 < x → ((fun y : ℝ => 1 / (y + 1)) x = x ↔ x = Real.goldenRatio⁻¹)"
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.exact_pair_stability": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.exact_pair_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 351,
+      "signature": "theorem exact_pair_stability (n : ℕ) (x y E : ℝ) (hx : |x| ≤ 1) (hy : |y| ≤ 1) (h : ∀ i, |block n x i - block n y i| ≤ E) : |x - y| ≤ (1 + min |x| |y|) * E / pivotFloor n ∧ |x - y| ≤ min ((1 + |y|) * E / pivotMagnitude (block n x)) ((1 + |x|) * E / pivotMagnitude (block n y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.measured_pivot_stability": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.measured_pivot_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 297,
+      "signature": "theorem measured_pivot_stability (n : ℕ) (x E : ℝ) (r : Fin 4 → ℝ) (hx : |x| ≤ 1) : let s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.reconstruct": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.reconstruct",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 327,
+      "signature": "theorem reconstruct (n : ℕ) (x : ℝ) (hx : |x| ≤ 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.sharp_pivot_floor": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.sharp_pivot_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 160,
+      "signature": "theorem sharp_pivot_floor (n : ℕ) (x : ℝ) (hx : |x| ≤ 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.triple_collision_iff": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.triple_collision_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 398,
+      "signature": "theorem triple_collision_iff (n : ℕ) (x y : ℝ) (hx : |x| ≤ 1) (hy : |y| ≤ 1) : (∀ i : Fin 3, block n x (Fin.castLE (by decide) i) = block n y (Fin.castLE (by decide) i)) ↔ x = y ∨ (Odd (n + 1) ∧ y = -x ∧ block n x 1 = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Chebyshev/PositivityThreshold.eval_T_cos_floor_succ_neg_and_nonneg_before": {
       "module": "D5/S3/Analytic/Chebyshev/PositivityThreshold",
@@ -24370,6 +24435,32 @@
       "line": 45,
       "signature": "theorem exp_remainder_le {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B] [NormOneClass B] (x : B) (r : ℝ) (n : ℕ) (hr : 0 ≤ r) (hx : ‖x‖ ≤ r) (hn : r < n + 1) : ‖exp x - ∑ k ∈ Finset.range n, ((k.factorial : ℝ)⁻¹) • x ^ k‖ ≤ (r ^ n / (n.factorial : ℝ)) / (1 - r / (n + 1))"
     },
+    "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_child_bound_attained": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension",
+      "name": "FiniteCopyCyclicChildDimension.cyclic_child_bound_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:4177fd634cce7b486eb66435e54104dbff1e44734e35668b75553c7c49648073",
+      "line": 54,
+      "signature": "theorem cyclic_child_bound_attained (N : ℕ) (t : M ↪ ZMod d) (w : M → ℝ) (positive : ∀ m, 0 < w m) (mass : ∑ m, w m = 1) : ∃ Φ : QuantumChannel (Fin (N+1) → ZMod d) (ZMod d × M), ∀ (X : Matrix (ZMod d) (ZMod d) ℂ), X.trace = 1 → let Y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension",
+      "name": "FiniteCopyCyclicChildDimension.cyclic_probes_force_child_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:4177fd634cce7b486eb66435e54104dbff1e44734e35668b75553c7c49648073",
+      "line": 33,
+      "signature": "theorem cyclic_probes_force_child_bound (N : ℕ) (t : M ↪ ZMod d) (w : M → ℝ) (positive : ∀ m, 0 < w m) (mass : ∑ m, w m = 1) (Φ : CompletelyPositiveMap (CStarMatrix (Fin (N+1) → ZMod d) (Fin (N+1) → ZMod d) ℂ) (CStarMatrix (ZMod d × H) (ZMod d × H) ℂ)) (observations : ∀ z : ℂ, z = 0 ∨ z ^ (2*(N+1)+1) = 1 → let ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff": {
       "module": "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary",
       "name": "D5.S3.Quantum.AURICOmega.FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff",
@@ -45030,6 +45121,84 @@
       "statement_id": "sha256:95f324cf7519b7d97d0112cdae4f7c8452de7b21ad7c944115a499669590f0c3",
       "line": 57,
       "signature": "theorem sharp_mixed_residue (r : ℝ) : ((∃ Z : Matrix (Fin 2) (Fin 2) ℝ, Z.PosSemidef ∧ (1-Z).PosSemidef ∧ Z 0 1 = r) ↔ |r| ≤ 1/2) ∧ (|r| = 1/2 → ∀ Z : Matrix (Fin 2) (Fin 2) ℝ, Z.PosSemidef → (1-Z).PosSemidef → Z 0 1 = r → Z = balanced r)"
+    },
+    "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.coinZX_from_edges_at_collision": {
+      "module": "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts",
+      "name": "D5.S3.Quantum.Walks.HadamardCycleEdgeReadouts.coinZX_from_edges_at_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:01498b30e9d174d7aa60b7b18ede86ace0025e8765ce9998605d653b6942cead",
+      "line": 391,
+      "signature": "theorem coinZX_from_edges_at_collision (p : ℕ) [NeZero p] (hd : 3 ≤ collisionPeriod p) (c : Fin 2 → ℂ) : let d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.coinZX_from_edges_before_collision": {
+      "module": "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts",
+      "name": "D5.S3.Quantum.Walks.HadamardCycleEdgeReadouts.coinZX_from_edges_before_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:01498b30e9d174d7aa60b7b18ede86ace0025e8765ce9998605d653b6942cead",
+      "line": 372,
+      "signature": "theorem coinZX_from_edges_before_collision (p n : ℕ) [NeZero p] (hn : 3 ≤ n) (hd : n ≤ collisionPeriod p) (c : Fin 2 → ℂ) : let q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.equality_at_collision": {
+      "module": "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts",
+      "name": "D5.S3.Quantum.Walks.HadamardCycleEdgeReadouts.equality_at_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:01498b30e9d174d7aa60b7b18ede86ace0025e8765ce9998605d653b6942cead",
+      "line": 468,
+      "signature": "theorem equality_at_collision (p : ℕ) [NeZero p] (hd : 3 ≤ collisionPeriod p) (c : Fin 2 → ℂ) (hc : UnitSpinor c) : let n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.equality_before_collision": {
+      "module": "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts",
+      "name": "D5.S3.Quantum.Walks.HadamardCycleEdgeReadouts.equality_before_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:01498b30e9d174d7aa60b7b18ede86ace0025e8765ce9998605d653b6942cead",
+      "line": 436,
+      "signature": "theorem equality_before_collision (p n : ℕ) [NeZero p] (hn : 3 ≤ n) (hd : n ≤ collisionPeriod p) (c : Fin 2 → ℂ) (hc : UnitSpinor c) : (geometricEntanglement (walkState p n c) = geometricEntanglement (walkState p n cStar) ↔ c 1 = Complex.I * c 0 ∨ c 1 = -Complex.I * c 0) ∧ (geometricEntanglement (walkState p n c) = geometricEntanglement (walkState p n cStar) ↔ mirrorDifference p n c (edgePosition p n 0) = 0 ∧ mirrorDifference p n c (edgePosition p n 1) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.four_cycle_three_step_failure": {
+      "module": "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts",
+      "name": "D5.S3.Quantum.Walks.HadamardCycleEdgeReadouts.four_cycle_three_step_failure",
+      "kind": "theorem",
+      "statement_id": "sha256:01498b30e9d174d7aa60b7b18ede86ace0025e8765ce9998605d653b6942cead",
+      "line": 524,
+      "signature": "theorem four_cycle_three_step_failure (c : Fin 2 → ℂ) (hc : UnitSpinor c) : (∀ x y : ZMod 4, (responseRow 4 3 x).1 * (responseRow 4 3 y).2 - (responseRow 4 3 x).2 * (responseRow 4 3 y).1 = 0) ∧ (∃ x : ZMod 4, responseRow 4 3 x ≠ (0, 0)) ∧ (geometricEntanglement (walkState 4 3 c) = geometricEntanglement (walkState 4 3 cStar) ↔ (coinZX c).1 = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.result": {
+      "module": "D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts",
+      "name": "D5.S3.Quantum.Walks.HadamardCycleEdgeReadouts.result",
+      "kind": "theorem",
+      "statement_id": "sha256:01498b30e9d174d7aa60b7b18ede86ace0025e8765ce9998605d653b6942cead",
+      "line": 555,
+      "signature": "theorem result : ¬ claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Walks/SymmetricCoinMaximalWalkEntanglement.result": {
       "module": "D5/S3/Quantum/Walks/SymmetricCoinMaximalWalkEntanglement",
