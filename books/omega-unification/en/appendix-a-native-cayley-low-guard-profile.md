@@ -247,6 +247,59 @@ Restore either omitted input $V$. Since $k\times V=O(t)$, the exact rotation abo
 
 At the reduced minimizing pair the full maximum after restoration is at least $g_\eta$. For $\eta<\rho$ only a retained query can attain it, so $g_\eta^{\mathrm{red}}=g_\eta$. At $\eta=\rho$ both minima are zero. On the compact frame domain the angular threshold is the first zero of the minimized gap, so the reduced threshold is still $\rho$. Keeping $m$ analyzer lines, $m-2$ input lines and both labels gives $2m(m-2)$ queries.
 
+### Twelve queries for the leading profile {#ou-native-cayley-leading-query-minimum}
+
+For a nonempty subset $\mathcal R$ of the full menu, write $g_{\mathcal R}$ and $\rho_{\mathcal R}$ for its minimized gap and angular threshold. There are twelve combinations of limiting analyzer axis $h\in\{1,2,3\}$, limiting horizontal input axis $\ell\in\{1,2\}$ and label $\sigma=\pm1$. If every combination has a representative, then uniformly for $0\le b\le\kappa$,
+$$
+ \frac{g_{\mathcal R}(bd/2)}{d}=f(b)+O(t),\qquad
+ \frac{2\rho_{\mathcal R}}d=\kappa+O(t).
+$$
+Use the common report error $bd/2$ and let $S(u)=\sqrt{1-u^2}$. If any combination is missing, the leading threshold decreases strictly, and for sufficiently small $t$, $g_{\mathcal R}(\eta)<g_\eta$ at every $0\le\eta<\rho$. Twelve queries are therefore necessary and sufficient to recover the leading profile and threshold. The minimum for exact reproduction of the whole curve at a finite launch remains open.
+
+**Sufficiency.** Orient each direction toward its limiting axis, so $N=e_h+O(t)$ and $V=e_\ell+O(t)$. At a minimizing pair for either the angular threshold or the interval gap, each tested center difference is $O(d)$. This follows from the angular discrepancy in the first problem and from moving each center by at most $\eta$ in the second. The full menu supplies an $O(d)$ upper bound on each minimum. With $F=A-B$, one representative in each horizontal position gives
+$$
+ |F_{h\ell}|\le O(d)+O(t\|F\|).
+$$
+The third column of a proper frame is the cross product of its first two. Absorbing $O(t\|F\|)$ gives $F=O(d)$. The two labels at a position may use different exact directions since each center difference satisfies
+$$
+ x_\sigma-y_\sigma=F_{h\ell}-\sigma d(BK)_{h\ell}+O(dt).
+$$
+Use $\max(|u-v|,|u+v|)=|u|+|v|$. In each row choose the horizontal input of smaller magnitude $m$. The larger entry has magnitude $M$, giving an absolute center difference of at least $dM-O(dt)$. Both polar sines are $S(m)+O(t)$ with $m\le1/\sqrt2$. Dividing the resulting interval-gap lower bound by $d$ gives $(M-bS(m))_+-O(t)$. The angular-threshold lower bound multiplied by $2/d$ gives $M/S(m)-O(t)$. Maximizing over rows and applying the [exact profile](#ou-native-cayley-low-guard-exact-profile) proves the interval bound. For the angular threshold, take $b$ up to $\kappa$ from below. Since $f(b)>0$, each frame has a row with $M-\kappa S(m)\ge0$. The full menu provides the two matching upper bounds.
+
+**Necessity.** It suffices to give trial frames for the largest subset omitting a single combination. For a proper signed row permutation $P$ and a signed horizontal permutation $T$, set $\chi=\det T$ and $Q_0=\operatorname{diag}(T,\chi)$. Since $Q_0KQ_0^{\mathsf T}=\chi K$, the trial frames $PAQ_0,PBQ_0$ permute the limiting cells and multiply labels by $\chi$. This moves any omission to the reference position below. The actual directions differ from their limits by $O(t)$. For a fixed trial $A=B\exp(dH)$, the center difference divided by $d$ is $(B(H-\sigma K))_{h\ell}+O(t)$ and both centers equal $B_{h\ell}+O(t)$. For trial frames with centers away from the poles, the signed interval difference divided by $d$ is therefore $|(B(H-\sigma K))_{h\ell}|-bS(B_{h\ell})+O(t)$, and the polar discrepancy divided by $d$ is $|(B(H-\sigma K))_{h\ell}|/S(B_{h\ell})+O(t)$. These estimates are uniform over the finite settings.
+
+Take $0<b\le\kappa$ and use the [leading frame and its differentials](#ou-native-cayley-low-guard-frame-stability) at profile parameter $b$. Let
+$$
+ B_0=\begin{pmatrix}c&c&-s\\ p&-q&c\\ q&-p&-c\end{pmatrix},
+ \qquad q=1-p,\quad s=p-q,\quad c^2=2pq .
+$$
+Order the four active cells as $(1,1),(1,2),(2,2),(3,1)$. At the third cell keep one label $\sigma_0$. Write $H_vu=v\times u$ and take $B=B_0\exp(\epsilon H_X)$, $A=B\exp(d\epsilon H_Y)$, where $\epsilon>0$ is independent of $t$. Multiplying the active entries of $B_0H_Y$ by the corresponding signs of $B_0K$ gives, for $Y=(x,y,z)$,
+$$
+ (cz+sy,\ cz+sx,\ pz-cx,\ pz-cy).
+$$
+Set $Y=\sigma_0(-c/p,s/c,s/p)$. Using $ps+c^2=p$, these entries become $\sigma_0(s/c,0,1,0)$. Thus after maximizing the retained labels within each cell, the derivative in $\epsilon$ due to the relative frame offset is $\mathbf v=(s/c,0,-1,0)$ for the scaled signed gap.
+
+Let $L$ be the differential in $X$ of the four leading scores $|(BK)_{h\ell}|-bS(B_{h\ell})$, in the cell order just given. This is the cited display of differentials with its first two entries exchanged. Put $r=bq/S(q)$ and $\nu=bc/S(c)$. The first pair sums to $s(1+\nu)(y-x)$ and the last pair to $c(1-r)(x-y)$. Hence the image of the rank-three map $L$ is the hyperplane orthogonal to $\omega=(w,w,1,1)$ with $w=c(1-r)/(s(1+\nu))$. Since
+$$
+ \omega\cdot\mathbf v=\frac{1-r}{1+\nu}-1<0,
+$$
+choose $X$ so that all entries of $L(X)+\mathbf v$ equal their negative weighted mean. The active scores then fall strictly below $f(b)$. All other cells retain a fixed leading deficit, including the third column with its $O(\epsilon)$ offset. First fix small $\epsilon$, then take $t$ small so that the strict margins absorb the $O(t)$ setting errors. At $0<b<\kappa$ taking positive parts still gives a strict decrease from $f(b)>0$. At $b=\kappa$ all retained signed scores are below a common negative constant. Dividing by the corresponding polar sines then gives a bound $\kappa-\delta$ on all retained polar discrepancies divided by $d$, for a constant $\delta>0$ independent of $t$.
+
+At $b=0$ use a separate explicit trial. Put the omission at $(h,\ell,\sigma)=(1,1,-1)$. Let $B$ be conjugation by the quaternion $7+2i-2j+3k$, and let $A=B\exp(dH_v)$ with $v=(0,-2,1)/12$. The rotation matrix and leading signed differences in the horizontal cells are as follows, with labels ordered $+1,-1$ within each entry.
+$$
+ B=\frac1{66}\begin{pmatrix}40&-50&-16\\34&40&-40\\40&16&50\end{pmatrix},
+ \qquad
+ 792\big((BH_v-BK)_{h\ell},(BH_v+BK)_{h\ell}\big)
+ =\begin{pmatrix}
+ (518,-682)&(440,-520)\\
+ (-520,440)&(374,-442)\\
+ (-76,308)&(440,-520)
+ \end{pmatrix}_{h\ell}.
+$$
+Omit the numerator $-682$. All retained horizontal numerators then have magnitude at most $520$, and the third column has magnitude at most $80$ at the same denominator. Therefore $g_{\mathcal R}(0)/d\le65/99+O(t)<2/3=f(0)$.
+
+Finally, each map $b\mapsto g_{\mathcal R}(bd/2)/d$ is $1$-Lipschitz, since the two intervals move by at most the change in report error each. The fixed angular-threshold decrease leaves a compact comparison interval $[0,\kappa-\delta']$ with $0<\delta'<\delta$. The pointwise strict losses and the Lipschitz bounds give simultaneous strictness there by a finite cover. Above that interval the reduced gap has reached zero, and the full gap remains positive for $\eta<\rho$.
+
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
 Set $\lambda(r)=\rho r/\kappa$ and $J(r)=g_{\lambda(r)}/d-f(r)$. On the lowest branch the remainder satisfies the uniform difference bound
