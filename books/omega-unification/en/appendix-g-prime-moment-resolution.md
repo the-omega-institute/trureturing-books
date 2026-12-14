@@ -764,6 +764,165 @@ $$
 
 This bounds the scalar gap from below. At $\eta=\rho$ one has $g_\rho=0$ and the angular upper bound gives $\rho=O_\lambda(a)$, so the same inequality gives the angular lower bound. For fixed $\kappa>0$ and $3<\nu<4$, taking $\eta=a/2-\kappa h^\nu$ gives $g_\eta\sim\sqrt2\kappa h^\nu$ and a geometric factor $h^{-2\nu}$ in the full-spectrum budget. The exact ambiguity boundary is $\eta\ge\rho$.
 
+#### A connection range that approaches flatness {#ou-zeta-transport-first-step-uniform}
+
+The first-step comparison holds uniformly for $0<\lambda<1$ as the alternative approaches either flat connection. With the same $a$ as above, for any fixed $C$ and $0\le\eta\le Ca$,
+
+$$
+\rho=\frac a2+O(ah),\qquad
+g_\eta=\frac{(a-2\eta)_+}{\sqrt2}+O_C(ah),\qquad
+a=\sqrt2\,\lambda^2(1-\lambda)h^3(1+O(h^2)).
+$$
+
+The sine product gives the uniform expansion of $a$, and $z=a\cot(\lambda c)=\lambda(1-\lambda)h^2(1+O(h^2))$. To bound $y$, write $\ell=\lambda h$, $s=\lambda c$, $D_0=p_j=v_j=1/\sqrt2+O(h^2)$ and $E_0=(p\times v)_j=O(h)$. Multiplying the two leg rotors and the inverse direct rotor gives
+
+$$
+y=\sin s\cos^2\ell-\cos s(2D_0\sin\ell\cos\ell+E_0\sin^2\ell).
+$$
+
+Taylor expansion in $h$ to linear order gives $\lambda(c-2D_0 h)$ plus a remainder of order $h^3$ in $C^2([0,1])$ with respect to $\lambda$. In particular, $\sup_\lambda|y''(\lambda)|=O(h^3)$. At both flat endpoints the relative lift is $1$ for small $h$, by continuity and its uniform proximity to $1$. The interpolation bound with $y(0)=y(1)=0$ gives $|y|\le\lambda(1-\lambda)\sup|y''|/2$.
+
+Now $z^2=O(ah)$ and $w=1+O(z^2)$. The two measured column increments have the preceding linear forms with remainder $O(ah)$, as does the linear approximation of the short square root. The same balanced frame gives the upper bounds with this remainder since the retained entries stay away from the poles. At frames minimizing $g_\eta$, the center gaps are $O_C(a)$. The $j$ column forces $PBi=O_C(a/z)=O_C(\lambda h)$, so $yPBi=O_C(ah)$ and the $k$ column has measured difference $2a+O_C(ah)$ in Euclidean norm. The three $k$ projections have squared norms $1+O_C(h^2)$ by orthogonality and their mutual $O_C(a)$ differences. Their cosine report intervals therefore give $2a\le 2\sqrt2\, g_\eta+4\eta+O_C(ah)$ by the same four movements and two gaps. Applying the inequality at $\eta=\rho$ proves the angular lower bound.
+
+For the composite alternative $\lambda\in[\delta,1-\delta]$, $0<\delta\le1/2$, the minimum of $a$ is $a_\delta$. The two-sine factor is symmetric and increasing up to $1/2$, and $\sin(\lambda c)$ is increasing throughout. For $\eta\le Ca_\delta$, the scalar lower bound is the infimum of $(a-2\eta)_+/\sqrt2-O_C(ah)$ over $a\ge a_\delta$. If $a_\delta>2\eta$, this bound is increasing in $a$ for small $h$. For $a_\delta\le2\eta$ the asserted leading lower bound follows from nonnegativity of the gap. Taking $\lambda=\delta$ gives the upper bound. The composite angular threshold and scalar gap thus have the displayed expansions with $a_\delta$ in place of $a$.
+
+For any fixed fraction below $a_\delta/2$, the optimal full-spectrum budget is of order
+
+$$
+\frac{\log(1/\alpha)}{b^2T_*\,\delta^4(1-\delta)^2h^6}.
+$$
+
+This holds also for $\delta$ depending on $h$. The upper bound fits the finite set of measured coordinate intervals over all frames and parameters in the composite alternative. The lower bound uses the single parameter $\delta$. Use the same finite-height condition at the composite gap divided by $16$. On the entire open interval $(0,1)$, $g_0$ approaches zero at the flat endpoints, so the uniform budget is infinite at every fixed error level below $1/2$.
+
+##### The critical offset at the central connection {#ou-zeta-transport-first-step-central}
+
+At $\lambda=1/2$, the same signed-axis experiment distinguishes flat transport even at the critical fifth-order offset. Put $t=\sin(c/2)=\sin h/\sqrt2$, $d=\cos(c/2)$, $D=\sin^2(h/2)/d$, $a=Dt$, and $\eta_0=a/2-at^2$. Then
+
+$$
+\rho=\eta_0+\frac{a^2}{2}+o(h^6),\qquad
+g_\eta=\frac{(a-2\eta-2at^2+a^2)_+}{\sqrt2}+o(h^6)
+\quad\text{for }\eta=\eta_0+O(h^6).
+$$
+
+For the tolerance $\eta=a/2-\kappa h^5$, the critical constant is $\kappa_*=1/(8\sqrt2)$, since $at^2=\kappa_*h^5+O(h^7)$. At $\kappa=\kappa_*$ the residual gap is $g_\eta\sim a^2/\sqrt2\sim h^6/(32\sqrt2)$. This gives geometric factor $h^{-12}$ in the optimal full-spectrum budget. For fixed $\kappa>\kappa_*$ the gap is asymptotic to $\sqrt2(\kappa-\kappa_*)h^5$, giving factor $h^{-10}$. For $\kappa<\kappa_*$ the two worlds admit identical records for small $h$. At a finite height, use the preceding sufficient cutoff at precision $g_\eta/16$ whenever the gap is positive.
+
+Write $v_0=ti+dk$. The relative lift is $w+Dv_0$, where $w=\sqrt{1-D^2}$. Indeed, the plus rotor has real part $r=\cos^2(h/2)$, transverse part $Dk$, and $j$ component $v$ with $dv=-t[\cos h+\sin^2(h/2)]=-tr$ by the leg product. Multiplying by the inverse direct lift $d+tj$ cancels that $j$ component.
+
+Let $R$ be the short square root of the alternative relative rotation. Write the two effective alternative frames as $C R^{-1},C R$ and the common flat frame as $A$. Put $b_0=PCi$, $m=PCj$, $\ell=PCk$, $Y=db_0-t\ell$, $x=(Cj)_i$, $y=(Ck)_i$, $J=PAj$, and $K=PAk$. The alternative projections are
+
+$$
+wm\pm DY\quad\text{at input }j,\qquad
+\ell+t(1-w)Y\pm am\quad\text{at input }k.
+$$
+
+Changing the order of the two signs within a column leaves the comparison with its common flat center unchanged. Denote the average alternative column by $M_j$ or $M_k$.
+
+**An upper bound from a tilted frame.** Take $e=(j+k)/\sqrt2$, $f=(k-j)/\sqrt2$, and $\phi=2\arcsin(t)-D/2-2h^3$. Use $Ci=\cos\phi\,i+\sin\phi\,f$, $Cj=e$, $Ck=-\sin\phi\,i+\cos\phi\,f$. Then $Y=\sin(\phi-\arcsin t)f$ and $M_k=L f$, where $L=\cos\phi+t(1-w)\sin(\phi-\arcsin t)$. Set $J=e$. To define $K=L'f$, take $L'/\sqrt2$ to be the cosine of the midpoint of the angles with cosines $(L+a)/\sqrt2$ and $(L-a)/\sqrt2$. The other coordinate has the reflected angles and the same midpoint construction. Since $L'=L+O(a^2)$ and $1-L$ has order $h^2$, one obtains a proper flat frame by taking its $j$ column to be $e$ and its $k$ column with projection $L'f$ and omitted component of magnitude $\sqrt{1-(L')^2}$.
+
+The largest $j$ polar difference from its flat center is at most $1-w+D\sin(\phi-\arcsin t)+O(a^2)=a-2Dh^3+O(h^6)$. The largest $k$ difference is half the difference between the two alternative angles, namely $a/\sqrt{2-L^2}+O(a^3)=a-2at^2+a^2+O(h^7)$ because $\sin^2\phi=4t^2-2tD+O(h^4)$. The $j$ difference is smaller by order $h^5$, since $2Dh^3/h^5\to1/2$ and $2at^2/h^5\to1/(4\sqrt2)$. This proves the angular upper bound. In the sixth-order window the $j$ intervals overlap. The positive part of the $k$ angle difference minus $2\eta$ gives the scalar upper bound after multiplication by the cosine slope $1/\sqrt2+O(h^2)$.
+
+**Localization of minimizing frames.** For $\eta=a/2+O(h^5)$ the same frame bounds $g_\eta$ above by $(a-2\eta-2at^2)_+/\sqrt2+O(h^6)$. The maximal angular difference is still on $k$, and both columns convert angular gaps to scalar ones with slopes $1/\sqrt2+O(h^2)$. At minimizing frames the scalar center discrepancies are $O(a)$, and the first-column argument gives $PCi=O(h)$ since $C=B R$ and $R-I=O(h^2)$. The three scalar centers of each column are within $O(a)$ of its $M_j$ or $M_k$. The norm of the two polar sines is $\sqrt{2-\|M\|^2}+O(a)$, since the center projections and their means have norms at most one. Thus the two alternative centers in a column have difference in norm at most
+
+$$
+4\eta\sqrt{2-\|M\|^2}+2\sqrt2\,g_\eta+O(a^2).
+$$
+
+For $j$ this bounds $2D\|Y\|$, giving $\|Y\|\le t+O(h^3)$ and $\|b_0\|\le2t+O(h^3)$. For $k$ it bounds $2a\sqrt{1-x^2}$, with $M_k=\ell+O(h^6)$ and $x^2+y^2=\|b_0\|^2$. Expanding gives
+
+$$
+\sqrt2\,g_\eta\ge a-2\eta-\frac a2\|b_0\|^2-O(h^6).
+$$
+
+Using $\|b_0\|\le2t+O(h^3)$ and $g_\eta\ge0$ gives the matching fifth-order scalar estimate. In particular, for $\eta=\eta_0-L_0 h^6$ and sufficiently large fixed $L_0$, the gap is positive. The angular upper bound already gives $\rho\le\eta_0+O(h^6)$, so $\rho=\eta_0+O(h^6)$.
+
+**Lower bound in the sixth-order window.** Now let $\eta=\eta_0+O(h^6)$. The upper bound gives $g_\eta=O(h^6)$, so the last inequality forces $\|b_0\|^2\ge4t^2-O(h^3)$. Combining this with $\|db_0-t\ell\|\le t+O(h^3)$ and $\|\ell\|=1+O(h^2)$ gives $b_0/(2t)=\ell+o(1)$ by expanding the squared norm. Orthogonality then gives $x=o(h)$ and $y^2\sim4t^2$.
+
+Even near a pole, the inverse cosine bound puts each alternative polar angle within $2\eta+O(\sqrt{g_\eta})=O(a)$ of the flat angle. The two alternative $k$ directions are within $O(a)$ in angle of $Ck$, since the square-root rotation has sine $D$ and its axis has cross product with $k$ of norm $t$. The sine is 1-Lipschitz in angle, so the sines of the flat and alternative polar angles each differ from $\sqrt{1-\ell_n^2}$ by $O(a)$, including at the poles. Each movement within its clipped report interval has absolute scalar displacement at most $\eta$ times the sine at its center plus $O(\eta^2)$ by Taylor's formula for cosine. Thus the two movements total at most $2\eta\sqrt{1-\ell_n^2}+O(\eta a+\eta^2)=2\eta\sqrt{1-\ell_n^2}+O(h^6)$ on coordinate $n$. Taking the larger center difference over the two signs gives
+
+$$
+a|m_n|+|K_n-\ell_n|\le 2\eta\sqrt{1-\ell_n^2}+O(h^6).
+$$
+
+Squaring after dropping the second term, with $1-\ell_n^2=m_n^2+(b_0)_n^2$, gives $(b_0)_n^2\ge4t^2m_n^2-O(h^3)$. As $b_0/(2t)=\ell+o(1)$, both $\ell_n^2\ge m_n^2-o(1)$. Their squared norms and both row sums $m_n^2+\ell_n^2$ tend to one, so each absolute entry tends to $1/\sqrt2$. In this regime the preceding coordinate inequality gives $K-\ell=O(h^5)$ because $\sqrt{1-\ell_n^2}=|m_n|+O(h^2)$.
+
+Put $E=J-wm$. The corresponding $j$ inequality is $D|Y_n|+|E_n|\le2\eta\sqrt{1-m_n^2}+O(h^6)$. Take its dot product with the vector of weights $|Y_n|/\|Y\|$. The weighted sine sum is at most $\sqrt{2-\|m\|^2}=\sqrt{1+x^2}$ by Cauchy–Schwarz. Since $2\eta=a+O(h^5)$ and $x=O(h)$, the weighted right side is at most $a+O(h^5)$. On the left, $D\|Y\|\ge D(t-O(h^2))=a-O(h^4)$. Both weights tend to $1/\sqrt2$, so $E=O(h^4)$. The flat Gram determinant $(1-\|J\|^2)(1-\|K\|^2)-(J\cdot K)^2$ vanishes because the omitted row has rank at most one. At $(wm,\ell)$ the expression is $D^2y^2$. Expanding about that pair, with $m\cdot\ell=-xy=o(h^2)$ and $K-\ell=O(h^5)$, gives $0=D^2y^2-2w(m\cdot E)y^2+o(h^6)$. Indeed the change in the second diagonal factor is $O(h^5)$, multiplied by the first factor $O(h^2)$. The change in the cross term before squaring is $O(h^4)$, multiplied by $m\cdot\ell=o(h^2)$, and the correction $\|E\|^2y^2$ is smaller still. Hence $m\cdot E=D^2/2+o(h^4)$. Since the weights approach the coordinate magnitudes of $m$, the weighted contribution of $|E_n|$ is at least $D^2/2+o(h^4)$. It follows that $\|Y\|\le t-D/2+o(h^2)$ and $\|b_0\|^2\le4t^2-2tD+o(h^3)$.
+
+Finally add the two signed facing inequalities in the $k$ column and divide by two so its flat center cancels. The averaged alternative polar sine differs from $\sqrt{1-\ell_n^2}$ by $O(h^6)$, using the two opposite order-$a$ deviations and their order-$h^6$ midpoint shift. The flat sine differs by $O(h^5)$. These differences multiply $\sin\eta$, so $a|m_n|\le g_\eta+2\eta\sqrt{1-\ell_n^2}+o(h^6)$. Taking norms and expanding yields $\sqrt2\,g_\eta\ge a-2\eta-a\|b_0\|^2/2+o(h^6)\ge a-2\eta-2at^2+a^2+o(h^6)$. Nonnegativity gives the positive part. The fifth-order localization permits $\eta=\rho$ in this inequality, proving the matching angular lower bound.
+
+#### Signed readouts from the native integer square {#ou-zeta-transport-native-square-fold}
+
+`MODEL / ARGUED` The native row and column swaps give a shrinking right fold whose route endpoints and two signed readout settings have exact gate realizations. In the same two-route model with an unknown fixed common left frame per world, compare flat transport with Levi-Civita transport. If $h$ is the common leg length and $a=\sin(\Phi/2)$, where $\Phi$ is the Levi-Civita relative angle, then
+
+$$
+\rho=\frac{a}{2\sqrt3}+O(ah),\qquad
+g_\eta=\left(\frac a2-\sqrt3\,\eta\right)_++O_{C_0}(ah)
+\quad(0\le\eta\le C_0a),\qquad a\sim h^2/4.
+$$
+
+For error below any fixed fraction of $a/(2\sqrt3)$, the optimal full-spectrum call order is $\log(1/\alpha)/(b^2T_*h^4)$ under the inherited spectral and timing assumptions. At finite height use the sufficient cutoff at scalar precision $g_\eta/16$. Exact ambiguity begins at the true radius $\rho$.
+
+Use the square with $x=n+1$, $y=n$, $n\ge1$, $M=x^2+y^2$, and $q=(x^2,xy,xy,y^2)/M$. Write $C_{\rm s}$ for the column swap and $R_{\rm s}$ for the row swap. From $P_0=C_{\rm s}q$ to $R_{\rm s}q$, compare the direct endpoint word $R_{\rm s}C_{\rm s}$ with the two legs through $q$, using words $C_{\rm s}$ and $R_{\rm s}$ in that order. Each recorded leg is the short arc of a complete endpoint word. The two leg overlaps are $1-1/M=\cos h$ and the direct overlap is $\cos^2h$, so the logarithmic clocks agree. The square also specifies the individual gate words and their separately charged instruction times. [Native integer square and instruction clocks](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-integer-square-observers)
+
+At $q=e^{i\theta}e^{j\theta}$ with $2\theta=\pi/2-h$, the outgoing column and row body axes are $p=i\sin h+k\cos h$ and $j$. Their normal $N=j\times p=i\cos h-k\sin h$ gives a constant ambient unit normal $qN$ along the triangle. Its body coordinate at $P_0=q e^{hp}$ is $e^{-hp}N=\cos h\,N-\sin h\,j$. The normal is parallel along each arc, and the rotation around it from the two transports has magnitude $\Phi=2\arctan(\tan^2(h/2))$ by spherical excess. Thus the relative rotation $U$ at the starting point has unit axis $i+O(h)$ up to sign, and half-angle sine $a\sim h^2/4$. [Right-triangle transport angle](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+To obtain readout settings, prepare fresh copies of the same calibrated launch spinor $P_0$. For each copy use one gate with left and right trigram sign triples $(-++,+--)$ or $(+++,++-)$. If the gate is $G$, its body axis is the Hopf image of $\bar P_0G(P_0)$. At the limit $P_*=(1+i+j+k)/2$ the two axes are $j,k$. This follows by conjugating the left factors of the addresses $(++-,+--)$ and $(+++,++-)$ at seed $1$ by $P_*$, leaving the right factors fixed. At the actual $P_0$, multiplication gives overlap $1/2+xy(x+y)/M^2$ for both gates, strictly between zero and one since $xy\le M/2$ and $x+y<M$. As $P_0=P_*+O(h)$, the resulting axes $v_j,v_k$ differ from $j,k$ by $O(h)$. Use those two oriented axes for both input and analyzer in the calibrated nominal frames, with independently selectable and repeatable pairs at each route label. [Guarded settings at seed \(1\)](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+For the minimax calculation write the flat effective rotations as $A,A$ and the alternative rotations as $B U^{-1/2},B U^{1/2}$, where $A,B$ range independently over $SO(3)$ and $U^{1/2}$ is the short square root. The two flat transports agree, and the common left frame in each world permits this reparametrization. Let $P$ select coordinates $j,k$, and let $V$ have columns $v_j,v_k$. Put $L=PBP^{\mathsf T}$ and let $J$ denote rotation by $\pi/2$ in the $j,k$ plane. The alternative blocks $X_\pm=V^{\mathsf T}B U^{\pm1/2}V$ satisfy
+
+$$
+X_\pm=V^{\mathsf T}BV\ \pm aLJ+O(ah),
+\qquad
+\|X_+-X_-\|_{\rm F}=2a\|L\|_{\rm F}+O(ah).
+$$
+
+Here $U^{\pm1/2}=I\pm a[i]_\times+O(ah)$ with the sign of the axis chosen consistently, $[i]_\times z=i\times z$, and $V=P^{\mathsf T}+O(h)$. Reversing the axis interchanges the signs. The block of two rows and two columns always satisfies $1\le\|L\|_{\rm F}^2=1+B_{ii}^2\le2$.
+
+For the upper bounds choose $A=B$ with all four entries of $L$ equal to $1/2$. Such a rotation fixes $(j+k)/\sqrt2$ and sends $(k-j)/\sqrt2$ to $i$. Each center scalar difference has magnitude $a/2+O(ah)$. The centers are $1/2+O(h)$, so each polar difference is $a/\sqrt3+O(ah)$ and each facing endpoint moves by $(\sqrt3/2)\eta+O_{C_0}(ah)$. These give the stated upper bounds.
+
+At frames minimizing $g_\eta$, each center discrepancy is $O_{C_0}(a)$ by the upper bound and the fact that each interval point lies within $\eta$ of its scalar center. Thus all three center blocks are $L+O_{C_0}(h)$ entrywise. Each block $Z$ has vector of polar sines of Euclidean norm $\sqrt{4-\|Z\|_{\rm F}^2}=\sqrt{4-\|L\|_{\rm F}^2}+O_{C_0}(h)$. For all four coordinates together, any move from this center block to a block of reports costs at most $\eta$ times that norm plus $O(\eta^2)$, by Taylor expansion of cosine in angle, including clipped intervals. Connect the two alternative centers through the shared flat center by choosing closest interval points on each label. There are four center-to-report moves and two interval gaps, each gap of Frobenius norm at most $2g_\eta$. Therefore
+
+$$
+2a\|L\|_{\rm F}\le4\eta\sqrt{4-\|L\|_{\rm F}^2}+4g_\eta+O_{C_0}(ah).
+$$
+
+Using $\|L\|_{\rm F}\ge1$ and $g_\eta\ge0$ gives the matching scalar lower bound. The angular upper bound allows $\eta=\rho=O(a)$, where $g_\rho=0$, so the same inequality gives the angular lower bound. Since $h^2\sim2/M$ on these primitive integer preparations, the geometric call factor is also of order $M^2$.
+
+#### One-step gate choices resolve the blind Cayley bend {#ou-zeta-transport-native-cayley-bend}
+
+`MODEL / ARGUED` In the calibrated two-route experiment, ideal $j,k$ settings cannot distinguish the Cayley square's $j$-first bend from the diagonal. Actual one-step settings recover the distinction. Let $t=n/m\to0$ for coprime integers $m>n>0$, and put $h=2\arctan t$. Use $(++-,+--)$ for the setting tending to $j$ and either $(+++,++-)$ or $(+--,++-)$ for the setting tending to $k$. The angular thresholds are $h^4/8+O(h^5)$ and $h^3/4+O(h^4)$, respectively. At errors below any fixed fraction of the respective threshold, the full-spectrum geometric call factors are $h^{-8}$ and $h^{-6}$. Both routes use complete-word endpoint arcs with the same logarithmic clock. [Native Cayley square](appendix-a-native-cayley-projections.md#ou-native-rational-cayley-square)
+
+Start at $q=(1,t,t,t^2)/(1+t^2)$ and first use conjugation by $i$. This first body direction is $-j$. Put $c=\cos h$ and $s=\sin h$. The two body increments are $c-sj$ and $c-csi+s^2k$, obtained by multiplying each endpoint by the conjugate of its start on the left. Their product is $c^2-si-csj$. The triangle is right since the leg overlaps are $c$ and the diagonal overlap is $c^2$. The first tangent direction $-j$ crossed with the diagonal's imaginary part gives $-sk$. Its ambient lift is parallel on all sides, so the Levi-Civita relative rotation $U$ has axis $k$ up to sign and angle $\Phi=2\arctan(t^2)$ by spherical excess. If $V$ contains the ideal columns $j,k$, the image of $(U-I)V$ is a line. Choose a left frame $B$ carrying that line into the omitted analyzer direction $i$. Then $V^{\mathsf T}B V=V^{\mathsf T}BUV$, which also fits the flat world with frame $B$. [Right-triangle transport](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)
+
+For an actual setting with left and right trigram units $(L,R)$ use $v=r i\bar r$ with $r=\bar qLq\bar R$. All three overlaps equal $1/2$ at $t=0$. The change in each is at most $2\|q-1\|=2\sqrt2\,t/\sqrt{1+t^2}<1/2$ for $0<t\le1/6$, by unitarity of $L,R$ and the triangle inequality. This gives the strict guard. Write $v_j,v_k,v'_k$ for the three settings in the order given above. Write $r=r_0+r_i i+r_j j+r_k k$. The axis coordinates are $1-2(r_j^2+r_k^2)$, $2(r_i r_j+r_0 r_k)$, and $2(r_i r_k-r_0 r_j)$. Substitution of $q=1+t(i+j)+t^2(k-1)+O(t^3)$ gives
+
+$$
+\begin{aligned}
+v_j&=2ti+(1-2t^2)j+4t^2k+O(t^3),\\
+v_k&=2tj+(1-2t^2)k+O(t^3),\\
+v'_k&=k-4ti+2tj+O(t^2).
+\end{aligned}
+$$
+
+Here the $i$ coordinate of $v_k$ has no quadratic term. The omitted unit normal $\nu$ is the normalized cross product of the two setting vectors. Its $k$ component is $4t^2+O(t^3)$ with $v_k$ and $4t+O(t^2)$ with $v'_k$. With $d=\sin(\Phi/2)=t^2/\sqrt{1+t^4}$, put $a=d|\nu\cdot k|$. Thus $a=4t^4+O(t^5)$ or $4t^3+O(t^4)$, and $a/d=O(t)$. Fresh copies of $q$ allow both axes as independently selected inputs and analyzers. On the odd-odd minimum shell, left translation by its Hurwitz unit conjugates each $L$ by that unit and preserves $r$ and the guard. [One-step Hopf settings](appendix-g-native-hopf-curvature.md#ou-forward-clock-native-cap-axes)
+
+For either pair the exact quantities $\rho,g_\eta$ of the common-frame experiment satisfy
+
+$$
+\rho=a/2+O(at),\qquad
+g_\eta=(a-2\eta)_+/\sqrt2+O_{C_0}(at)
+\quad (0\le\eta\le C_0a).
+$$
+
+To prove this with nonorthogonal settings, let $V$ have the actual columns and choose orthonormal $e,f$ in their plane with $f$ the normalized projection of $k$ and $e=j+O(t)$. Then $f=k+O(t)$, $V=(e,f)(I+O(t))$, and $D=U-I$ obeys $D^{\mathsf T}D=4d^2(I-kk^{\mathsf T})$. Hence $De,Df$ are orthogonal of lengths $2d,2a$. The identity $D z=\sin\Phi\, k\times z+(1-\cos\Phi)(k(k\cdot z)-z)$, with the sign of $\Phi$ chosen for $U$, gives $De/(2d)=\pm\nu+O(t)$. For $f$ the first term has direction $\pm e$ and length $|\sin\Phi|\,|\nu\cdot k|$. The second term has length $(1-\cos\Phi)|\nu\cdot k|$. Thus $Df/(2a)=\pm e+O(t)$.
+
+For an upper bound choose $B$ sending $De/(2d)$ to $\nu$ and $Df/(2a)$ to $(e+f)/\sqrt2$. Both $Be,Bf$ are then within $O(t)$ of two orthonormal balanced vectors in the analyzer plane. Write the two alternative effective rotations as $B,BU$, absorbing the first route into the common left frame. The two flat rotations agree. Choose their shared rotation $A=BS$, where $S$ is the plane rotation through a signed angle $a$ with sign chosen so $B(S-I)f=BDf/2+O(at)$. The change on $e$ has length $a+O(a^2)$ along $Bf$ up to $O(a^2)$. Thus all center discrepancies are at most $a/\sqrt2+O(at)$, including when returning from $e,f$ to the actual columns. The polar sines are $1/\sqrt2+O(t)$. Cosine interval movements give the scalar upper bound and the polar differences give the angular upper bound.
+
+At a minimizing pair for $g_\eta$, each alternative center is $O_{C_0}(a)$ from the flat center. Consequently $V^{\mathsf T}BDV=O_{C_0}(a)$ and $V^{\mathsf T}BDe=O_{C_0}(a)$. The direction $BDe/(2d)$ lies within $O_{C_0}(t)$ of $\pm\nu$. By orthogonality the measured norm of $BDf$ is $2a+O_{C_0}(at)$. The actual second input has coefficients $1+O(t)$ along $f$ and $O(t)$ along $e$, so its measured change still has norm $2a+O_{C_0}(at)$. Before applying $B$, the actual second input makes angle $\pi/2+O(t)$ with $De$. The corresponding two-coordinate center at the first label therefore has norm $1+O_{C_0}(t)$, as do the two other centers within $O_{C_0}(a)$ of it. For each, the polar-sine vector has norm $1+O_{C_0}(t)$. Connecting the alternative centers through the flat center uses four moves of norm at most $\eta(1+O_{C_0}(t))+O(\eta^2)$ and two gaps of norm at most $\sqrt2 g_\eta$. This gives $2a\le4\eta+2\sqrt2 g_\eta+O_{C_0}(at)$. The scalar lower bound follows, and at $\eta=\rho=O(a)$ the vanishing gap gives the angular lower bound. At the true threshold the closed intervals permit exact ambiguity. Below a fixed fraction of the threshold, the inherited spectral comparison uses $g_\eta\asymp a$ and, at finite height, scalar precision $g_\eta/16$. [Signed spectral comparison](#ou-zeta-transport-finite-signed-queries)
+
+Among one-step settings whose guard margin stays positive as $t\to0$, the cubic threshold has the best possible order. Every such axis is $O(t)$ from one of $\pm j,\pm k$ by the seed classification and the smooth finite gate alphabet. Write the alternative rotations symmetrically as $BU^{-1/2},BU^{1/2}$. Choose $A=B$ to be rotation by $\pi/4$ about $i$. It preserves the limiting measurement plane and puts all limiting scalar magnitudes at $1/\sqrt2$. The skew part of $U^{\pm1/2}$ is $\pm d[k]_\times$, which sends the limiting input plane into the missing direction $i$. Its measured entries are thus $O(dt)$, and the symmetric part minus the identity is $O(d^2)$. All polar differences are $O(t^3)$, simultaneously for the entire menu. The pair using $(+--,++-)$ attains this order.
+
+The exact transition for a shrinking guard margin, including the optimal full-menu constants, follows from the 64 letters at the Cayley launch. [Guard margin and resolution](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+
 #### Complementary connections on mirrored folds
 
 For the two reflected folds, compare $\mu=1-\lambda$ with $0<\lambda<1$, $\lambda\ne1/2$. The two parameters have equal principal angles for their relative rotations. Their labeled relative rotations are separated by
@@ -776,3 +935,33 @@ $$
 For small $h$ this is $4\arcsin(\sqrt2 B|D|)\asymp\lambda(1-\lambda)|2\lambda-1|h^3$ uniformly in the stated range. The labeled comparison gives optimal unknown-frame call order $\log(1/\alpha)/([\lambda(1-\lambda)|2\lambda-1|]^2 h^6 b^2T_*)$. [Exact distance for complementary parameters](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
 
 For a known frame the individual folded rotor is $T(\lambda)=e^{-\lambda hv}e^{-\lambda hp}$ for orthogonal unit imaginary quaternions $p,v$. Differentiating gives $T'(\lambda)=-h(p+v)+O(h^2)$ uniformly on $[0,1]$. Integrating from $\lambda$ to $\mu$ gives rotor separation of order $|\lambda-\mu|h$. The rotors have positive inner product at small $h$, so the rotation distance has the same order. The two orthogonal columns contain a scalar coordinate with separation of this order, giving the upper bound. The same bound on the projection gap for every query on either route gives the lower bound. The known-frame call order is therefore $\log(1/\alpha)/((2\lambda-1)^2h^2b^2T_*)$. At finite height apply the sufficient cutoff at the scalar precision used in each upper bound.
+
+##### First-step axes distinguish complementary connections {#ou-zeta-transport-first-step-mirrors}
+
+The same two mirror labels retain the cubic separation when both input and analyzer are limited to signed $j,k$ pairs, with the first-step assumptions above. Let $U_0,U_1$ be the minus-to-plus relative rotations at $\lambda,1-\lambda$. Their lifts in the mirror convention have the form $w+a_s i+z_s k$ for $s=0,1$. Multiplying the mirrored rotors gives $w=1-2B^2$ and
+
+$$
+\Delta=|a_1-a_0|=2B\sqrt{1+\cos^2h}|D|,\qquad
+|z_1-z_0|=2B\sin h\,|D|.
+$$
+
+In the mirrored product formula $e=k$ and $j\times e=i$. At each parameter $\nu_s\in\{\lambda,1-\lambda\}$, $z_s=2B\cos^2(\nu_s h)$ and $a_s$ is $-2B$ times the $j$ component of the plus rotor, which is uniformly $O(h)$. Hence $z_s=2B(1+O(h^2))$ and $a_s=O(Bh)$. For distinct complementary interior parameters and every $0<c<\pi/2$, $w>0$ and $\Delta>0$. The differing $i$ components exclude both $U_1=U_0$ and $U_1=SU_0S$. The lifts of the two mixed half-turn products have real parts of magnitude $w\Delta$, which excludes the other two possibilities for exact ambiguity. [Mirrored rotor products](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs)
+
+For small $h$, taking the same effective frame at the minus label in both worlds gives $g_0,\rho=O(\Delta)$ by the upper bound on relative rotation distance. At frames minimizing $g_0$, let $X=PA$ and $Y=PB_1$ be the measured rows of the two effective minus-label frames. On $j,k$, both $Y-X$ and $YU_1-XU_0$ have column norms at most $\sqrt2 g_0$. Quaternion conjugation gives the exact identities
+
+$$
+w(U_s-I)k=-a_s(U_s+I)j,\qquad
+(U_s-I)j=-2wz_s i+2(w^2-1)j+2wa_s k.
+$$
+
+If $\|Xj\|\ge1/\sqrt2$, subtract the first identities projected by $Y,X$. Each sum or difference of the two label discrepancies has norm at most $2\sqrt2 g_0$. It follows that $\Delta\|X(U_0+I)j\|\le2\sqrt2(w+|a_1|)g_0$, and the norm on the left is at least $\sqrt2-O(B)$.
+
+Otherwise $\|Xi\|,\|Xk\|\ge1/\sqrt2$ by orthonormality of the measured rows. The other two columns agree to $O(g_0)$, so $(Yi)(Yi)^{\mathsf T}=(Xi)(Xi)^{\mathsf T}+O(g_0)$ and $Yi=\sigma Xi+O(g_0)$ for $\sigma\in\{-1,1\}$, by projecting along and perpendicular to $Xi$. The second identity then gives the difference of the measured $j$ increments as
+
+$$
+2w[-(z_1\sigma-z_0)Xi+(a_1-a_0)Xk]+O(Bg_0).
+$$
+
+For $\sigma=-1$, the $i$ term has size of order $B$, while $\Delta=O(Bh)$, contradicting the bound $O(g_0)=O(\Delta)$ on the difference for small $h$. For $\sigma=1$, the norm of the bracket is at least $\Delta(1/\sqrt2-\sin h/\sqrt{1+\cos^2h})$. Both cases that can occur thus give $g_0\gtrsim\Delta$ uniformly, and $g_0\le2\rho$ gives the angular lower bound.
+
+Consequently the threshold and zero-error gap are each of order $\Delta\asymp\lambda(1-\lambda)|2\lambda-1|h^3$. They vanish at coincident parameters or at the flat endpoints. For error below a sufficiently small fixed fraction of $\Delta$, $g_\eta\ge(g_0-2\eta)_+$ preserves this scale. The power-weighted full-spectrum call order is $\log(1/\alpha)/(b^2T_*\Delta^2)$, with the same sufficient cutoff at $g_\eta/16$.

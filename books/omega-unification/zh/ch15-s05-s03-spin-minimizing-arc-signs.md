@@ -240,7 +240,26 @@ $$
 
 固定分量使弧偏离大圆，重叠相乘又使较长的折线耗时更短。[三种中点的比较](appendix-a-native-factor-halving.md#ou-factor-half-midpoints)解释这两个不同的状态何时会在弧体上读作同一个尖端。[有理边界与时钟](appendix-a-native-factor-halving.md#ou-factor-half-clock)还说明 $2/3\le x\le1$ 时两个半步仍合法，原门已禁用。
 
-指定重复同一门址与独立抽两次不同。后者第二步可能抽到逆门址而返回。半步门把有理单位球上的有限轨道扩成稠密的可数无穷类。[总度判据](appendix-a-native-factor-halving.md#ou-factor-half-degree)排除了常权平稳概率，[分母构造](appendix-a-native-factor-halving.md#ou-factor-half-height)却能在一个指定倾斜量上恢复原逐点高度律。若完整零点标记只抽一次，增益固定为正且各标记共用一个权，[独立乘积不可能平稳](appendix-a-native-factor-halving.md#ou-factor-half-product)，但[相关准备能保住两个边缘](appendix-a-native-factor-halving.md#ou-factor-half-margins)。这些是指令历元结论，[普通时间](appendix-a-native-factor-halving.md#ou-factor-half-suspension)还须按边时长取样。
+若在每一步用独立随机数按当前状态抽取门址，第二步就可能抽到逆门址而返回。此时半步门把有符号有理单位球上的有限轨道扩成稠密的可数无穷类。[总度判据](appendix-a-native-factor-halving.md#ou-factor-half-degree)排除了常权平稳概率，[分母构造](appendix-a-native-factor-halving.md#ou-factor-half-height)却能在一个指定倾斜量上恢复原逐点高度律 $\mu$。
+
+**按指令次数看，和按用时看，能保住同一份高度律吗？** 从完整零点律 $p$ 只抽一次带符号、计重数的标记，固定有限正增益，各标记共用一个重叠权。在指令历元，[独立乘积不可能平稳](appendix-a-native-factor-halving.md#ou-factor-half-product)，但对每种允许的零点准备和增益，都可以选权，使[相关准备保住两个边缘](appendix-a-native-factor-halving.md#ou-factor-half-margins) $\mu,p$。
+
+在[普通时间](appendix-a-native-factor-halving.md#ou-factor-half-suspension)，每条合法半步边在 $[0,-\log s)$ 内一直显示起点 $q$。任取允许的权和历元边缘为 $\mu,p$ 的平稳联合律，把所有路径按时长一起归一化，起点边缘就必然改变。因为每个起点的质量都要乘上从该点出发的平均用时 $d(q)$，再除以同一个全局平均用时，保住 $\mu$ 就要求各点的 $d(q)$ 相同。
+
+从 $1$ 出发，用时较短的指令都通向高度至少为三的点。平稳时，每个这样的终点能接收的概率至多是 $\mu(1)$ 的 $1/729$，所以平均用时接近 $\log2$。走一步到 $q_*=(2+i+2j)/3$，最长用时却只有 $\log(27/14)$。[逐门址计算](appendix-a-native-factor-halving.md#ou-factor-half-global-clock)给出 $d(q_*)\le\log(27/14)<d(1)$。仅起点这一项就排除了两个边缘同时保持。
+
+**若探针只报告零点的绝对高度呢？** 在同一全局钟下，对上述每种历元联合律，读到 $|\gamma_\ell|\ge y/\kappa$ 的概率在每个充分高的有限门槛 $y$ 上都严格小于历元概率。这里 $\kappa$ 是固定的正增益，门槛可随共用权而变。[这个标记读数](appendix-a-native-factor-halving.md#ou-factor-half-mark-clock)把尾内所有符号和重数合计。[证明](appendix-h-native-mark-tails.md#ou-mark-tail-law)直接比较尾部与全局的平均用时，无须读出起点。
+
+**怎样单独读出一个出现项的历元概率？** 额外假设读数能区分正负号和重数位置，并给出当前指令的完整时长 $r$。预先指定一个出现项，命中时记 $I=1$，否则记 $I=0$。在普通时间取期望，$\mathbb E(I/r)/\mathbb E(1/r)$ 就[精确恢复该项的历元概率](appendix-h-native-mark-tails.md#ou-mark-duration-recovery)。从同一平稳悬挂取 $N\ge1$ 个独立副本各读一次，用两个样本均值代替两个期望，[均方误差](appendix-h-native-mark-tails.md#ou-mark-duration-risk)至多为 $45(\log 2)/N$。沿一条路径多读几次仍只会遇到同一个标记。
+
+**若只能分辨时长落在哪一格呢？** 先定格宽 $0<\epsilon\le\log 2$，只读出现项 $\ell$ 和向上取整的完整时长 $u=\epsilon\lceil r/\epsilon\rceil$。仍以刚才指定的出现项为目标，记其历元概率为 $p_*$。用 $1/u$ 加权，因单个出现项本身就是一个事件，[总体误差](appendix-h-native-mark-tails.md#ou-mark-rounded-loss)满足
+
+$$
+\left|\frac{\mathbb E(I/u)}{\mathbb E(1/u)}-p_*\right|
+<\frac{45\epsilon}{4+45\epsilon}.
+$$
+
+从同一平稳悬挂的独立副本各读一次，用 $\sum_i I_i/u_i$ 除以 $\sum_i 1/u_i$，[均方误差](appendix-h-native-mark-tails.md#ou-mark-rounded-risk)至多为 $45(\log 2)/N+4(45\epsilon/(4+45\epsilon))^2$。若只分一格，所得就是普通时间的命中频率。要逼近按次数抽样的概率，可让格宽趋零、独立副本数趋于无穷，[两者的相对速度任意](appendix-h-native-mark-tails.md#ou-mark-rounded-limits)。
 
 回到探针标定，三维情形还有一个直接的 Hopf 读数。
 

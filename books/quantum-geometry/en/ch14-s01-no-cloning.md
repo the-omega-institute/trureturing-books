@@ -135,6 +135,58 @@ $$
 To see the upper bound, use $u=(1,1,0)^\mathsf{T}$ in the identity $12-7(X_{00}+X_{11})=8v^*Yv+u^*Xu$. A zero gap forces $Yv=Xu=0$. The first two rows fix the $2\times2$ success block. The third rows give the difference and the sum of the two remaining off-diagonal entries, so both vanish. Testing $X$ on $e$ gives $t\ge 0$. Testing $Y$ on $(-7/4,0,1)^\mathsf{T}$ gives $t\le 9/16$. Throughout the interval both displayed matrices are sums of positive semidefinite outer products. Their residual identity gives an attaining pair after undoing the phase conjugation and relabeling. The full proof is checked by the Lean kernel.
 :::
 
+The paired optimum gives a plateau, and the single-label optimum gives one endpoint of the same trade-off. Fix the success probability $p$ of one label and ask how high the common probability $q$ of the other two can be. Put the distinct label first in the phase-gauged coordinates. Write $b=\min(q,6-8q)$ and set
+$$
+G(p,q)=\sqrt{p(q+b)/2}+2\sqrt{(1-p)(10-8q+b)}.
+$$
+
+::: {.theorem #thm-trine-equal-pair-frontier title="Success probabilities with two equal trine labels" lean="D5/S3/Quantum/PureState/TrineEqualPairFrontier.equal_pair_success_feasible_iff D5/S3/Quantum/PureState/TrineEqualPairFrontier.equal_pair_success_maximum_iff"}
+For either primitive cube root and any ordering of the labels, the exact cloner can realize $(p,q,q)$ if and only if $0\le p\le1$, $0\le q\le6/7$, and $G(p,q)\ge2$. Here realization means that $S$ and $A-B\circ S$ are positive semidefinite with success diagonal $(p,q,q)$ in the chosen order.
+
+A feasible $q$ exists exactly for $0\le p\le14/15$. Throughout this interval the greatest feasible $q$, denoted $Q$, is attained.
+
+- If $p\le9/16$, then $Q=6/7$.
+- If $9/16<p\le338/363$, then $Q$ is the unique solution in $[2/3,6/7]$ of $\sqrt{p(6-7Q)/2}+8\sqrt{(1-p)(1-Q)}=2$.
+- If $338/363<p\le14/15$, then
+$$
+Q=\frac{1}{p}\left(\frac{2p+\sqrt{72p(1-p)(14-15p)}}{28-27p}\right)^2.
+$$
+:::
+
+::: {.proof #pf-trine-equal-pair-frontier}
+Averaging over the swap of the equal labels and over complex conjugation preserves both Gram inequalities. On the difference of the equal-label basis vectors, positivity bounds their cross entry above by $b$. In the complementary two-dimensional space, raising that entry to $b$ increases one diagonal in each Gram matrix. The two determinant bounds then give $|x|\le a$ and $|2+x|\le G(p,q)-a$, where $a=\sqrt{p(q+b)/2}$ and $x$ is the cross entry involving the distinct label. Since $a\le1$, the bounds intersect exactly when $G(p,q)\ge2$, with $x=-a$ in the intersection. For feasible $p$, the score decreases strictly as $q$ runs from $2/3$ to $6/7$. Evaluating it at $6/7$ and $2/3$ gives the two breakpoints in $p$. For $q\le2/3$, completing the square in $\sqrt{pq}$ gives the larger root on the last branch. The full proof is checked by the Lean kernel.
+:::
+
+At the bend $(p,q)=(338/363,2/3)$, the [@thm-trine-one-dimensional-mean] optimizer attains the boundary with a rank-one success Gram. At $p=14/15$, the largest common probability is $10/21$.
+
+::: {.theorem #thm-trine-equal-pair-frontier-rigidity title="The unique Gram pair and its ranks along the upper boundary" lean="D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_rigidity D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_ranks"}
+Fix the phase and label order used in the feasibility proof. Let $q$ be greatest at the prescribed $p$, let $b=\min(q,6-8q)$, and put $a=\sqrt{p(q+b)/2}$. Write $S$ for the success Gram and $R$ for the residual Gram in the original model. Write $R_{\mathrm{adj}}$ for $R$ in the phase-adjusted coordinates and set $M=8R_{\mathrm{adj}}$. The adjusted success Gram $X$ and the scaled residual Gram $M$ are unique and have the following entries.
+$$
+X=\begin{pmatrix}p&-a&-a\\-a&q&b\\-a&b&q\end{pmatrix},
+\qquad
+M=\begin{pmatrix}
+8(1-p)&2-a&2-a\\
+2-a&8(1-q)&2+b\\
+2-a&2+b&8(1-q)
+\end{pmatrix}.
+$$
+Changing back to the original coordinates determines $S$ and $R$. Their ranks are
+
+| Designated success $p$ | $\operatorname{rank}S$ | $\operatorname{rank}R$ |
+| --- | ---: | ---: |
+| $0$ | 1 | 2 |
+| $0<p<9/16$ | 2 | 2 |
+| $9/16\le p<338/363$ | 2 | 1 |
+| $338/363$ | 1 | 1 |
+| $338/363<p\le14/15$ | 1 | 2 |
+:::
+
+::: {.proof #pf-trine-equal-pair-frontier-rigidity}
+At $q<6/7$, maximality forces the scalar feasibility inequality to be an equality. The residual compression radius is strictly increasing in $\operatorname{Re}X_{12}$, so the sum of the two compression bounds can reach two only when $\operatorname{Re}X_{12}=b$. At $q=6/7$, the two bounds on that entry coincide at $b=-q$. At $b$ one of the Grams has zero quadratic form on $e_1-e_2$. Positive semidefiniteness puts this vector in its kernel. The affine relation between the off-diagonal entries then forces $X_{12}=b$ and $X_{01}=X_{02}=u$ as complex equalities. The success compression gives $|u|\le a$. The two real bounds give $\operatorname{Re}u=-a$ on each curved branch, and the plateau has $a=0$. Thus $u=-a$ everywhere.
+
+In the basis $e_0,(e_1+e_2)/\sqrt2,(e_1-e_2)/\sqrt2$, the antisymmetric eigenvalues are $q-b$ and $6-8q-b$. The symmetric success block has determinant zero and is nonzero exactly when $p>0$. The symmetric residual block has positive trace. Its determinant vanishes on the curved branches, and on the plateau it is $(128/7)(9/16-p)$ for $M$. These blocks give the table, including the second junction where both antisymmetric eigenvalues vanish. The full proof is checked by the Lean kernel.
+:::
+
 Universal approximate cloning gives an output for every pure input. Fidelity measures the accuracy of the copies.
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="The Bužek–Hillery Universal 1→2 Cloning Isometry and the 5/6 Optimality Bound"}

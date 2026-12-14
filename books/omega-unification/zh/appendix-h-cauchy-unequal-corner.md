@@ -71,7 +71,129 @@ $$
 
 :::
 
-尾部估计控制长边超出正方形的部分所带来的误差。对正方形本身，以平移 Carleman 算子作比较。对实数 $a>0$、$m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
+同一个尾算子的 Hilbert–Schmidt 范数平方给出了带符号频移之间的精确比较。
+
+::: {.lemma #lem-ou-cauchy-tail-first-squared-moment lean="D5/S3/Analytic/Fourier/CauchyCornerTailMoment.cauchy_corner_tail_first_squared_moment" title="Cauchy 尾的第一平方谱矩"}
+
+设 $m\ge0$，$N>0$，$a\in\mathbb R$。在复 Lebesgue 空间 $L^2(\mathbb R)$ 上，令 $D_a$ 的核在 $(0,m)\times(N,\infty)$ 上为 $1/(a-i(u+v))$，在矩形外延拓为零。对每个 $a$，该核都平方可积，Gram 算子 $D_a^*D_a$ 属于迹类。记 $E(a)=\operatorname{Re}\operatorname{tr}(D_a^*D_a)$，则
+$$
+E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2},
+\qquad E(0)=\log(1+m/N).
+$$
+对任意 $a,c\in\mathbb R$，成立
+$$
+E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{且}\ |a|<|c|,
+\qquad
+E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{或}\ |a|=|c|.
+$$
+对每个带符号频移，扣除二次项后的余项满足
+$$
+0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr]
+\le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-first-squared-moment}
+
+Gram 算子的迹等于核的模平方积分。被积函数只通过 $a^2$ 依赖于频移。若 $|a|<|c|$，则矩形上对应于 $a$ 的被积函数严格较大。当 $m>0$ 时矩形的测度为正。当 $m=0$ 时，每个频移下的积分都是零。
+
+记 $h=u+v$。利用标量恒等式
+$$
+\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4}
++\frac{a^4}{h^4(h^2+a^2)}
+$$
+可将末项夹在 $0$ 与 $|a|^4/h^6$ 之间。对 $h^{-2}$、$h^{-4}$、$h^{-6}$ 先关于 $v$ 积分，再关于 $u$ 积分，即得到对数和两个端点差。完整证明由 Lean 内核检查。
+
+:::
+
+对非零的实平移 $a$，令 $b=|a|$。在循环迹积分中，每条边把两个相邻的输出坐标与同一个输入坐标配对。由 $a-i(u+v)=-i(u+v+ia)$，每条边的两个因子中的常数相位相消。沿边相加得到循环乘积的一支实值相位 $-\operatorname{sgn}(a)\Theta$，其中 $\Theta$ 如下定义。单条边的相位差的绝对值会随输入远离截点而减小。沿整个循环相加后，上升边与下降边的数量决定了可达到的相位范围。
+
+::: {.lemma #lem-ou-cauchy-tail-cycle-phase-range lean="D5/S3/Analytic/Fourier/CauchyCornerTailPhase.cauchy_corner_tail_phase_range" title="半线 Cauchy 尾的精确循环相位范围"}
+
+设 $m,N,b>0$，且 $k\ge2$ 为整数。对 $1\le i\le k$，取 $0<u_i<m$ 和 $v_i>N$，并令 $u_{k+1}=u_1$。记
+$$
+\Theta(u,v)=\sum_{i=1}^k\left[
+\arctan\frac{b}{u_i+v_i}-\arctan\frac{b}{u_{i+1}+v_i}
+\right],
+\qquad
+q=\left\lfloor\frac{k}{2}\right\rfloor,\qquad
+R=\arctan\frac{b}{N}-\arctan\frac{b}{N+m}.
+$$
+当这些坐标在上述开区间中变化时，$\Theta$ 的值域恰为 $(-qR,qR)$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-cycle-phase-range}
+
+先把每条边的输入设为 $N$。此时相位差沿循环相消，正项与负项的绝对值总和相等。每条边的参考相位差的绝对值至多为 $R$。正负两类中较少的一类至多有 $q$ 条边。换回实际输入 $v_i>N$ 后，非零的边相位差保留符号，绝对值严格缩小。因此相位和位于开区间内。
+
+让输出在两个靠近 $0$ 和 $m$ 的水平之间交替，将 $q$ 条不跨循环末端的上升边赋予接近 $N$ 的输入，其余边赋予趋于无穷的输入。这样便逼近 $qR$，交换两组输入可逼近 $-qR$。奇数阶多出一条两端输出坐标相等的边。对开区间内任给的相位，取两个足够接近端点的内部配置，使它们的相位分居目标值两侧。逐坐标线性插值后，介值定理给出所求相位。完整证明由 Lean 内核检查。
+
+:::
+
+在虚平移下，交错乘积的两个延拓 Cauchy 因子给出一个实核。设 $N>0$，取 $a=i(N-\delta)$，其中 $0\le\delta\le N$，并写成 $v=N+w$。两个分母分别为 $u+w+\delta$ 和 $2N+x+w-\delta$。下面的分解给出这个核的有限子式怎样随坐标次序变号。
+
+::: {.lemma #lem-ou-cauchy-tail-ordered-minors lean="D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization" title="Cauchy 尾子式的符号分解"}
+
+设 $k\ge0$，$A,C$ 是两组长为 $k$ 的正实数，记 $V(Y)=\prod_{i<j}(Y_j-Y_i)$。则
+$$
+\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k}
+ = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
+$$
+其中
+$$
+J(A,C)=\frac1{k!}\int_{(0,\infty)^k}
+ \frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}
+ \,dW .
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-ordered-minors}
+
+把两个有限 Cauchy 行列式展开后逐项积分，所得等于左边行列式的 $k!$ 倍。有限 Cauchy 行列式公式给出两个外部差乘积和 $V(W)^2$。在 $2i-1<W_i<2i$ 的长方体内，$W$ 的坐标两两不同，因此正分母下的被积函数严格为正。完整证明由 Lean 内核检查。
+
+:::
+
+子式的符号因此等于 $V(A)V(C)$ 的符号。若任一坐标组含有重复值，子式为零。若输出和输入坐标 $U,X$ 各自严格递增且位于 $(0,m)$，取 $A_i=U_i+\delta$、$C_i=2N+X_i-\delta$，得到严格正子式。这个结论也覆盖 $\delta=0$ 和 $\delta=N$。
+
+### 有序子式的对数曲率 {#sec-ou-cauchy-tail-minor-curvature}
+
+把平移参数写成 $a=ib$，并让 $b$ 在整个闭区间 $[-N,N]$ 上变化。固定 $N,m>0$ 和整数 $k\ge1$，记 $\Omega_k(m)=\{0<u_1<\cdots<u_k<m\}$。对 $U,X\in\Omega_k(m)$，设
+
+$$
+K_b(U,X)=\det\!\left[
+  \int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}
+\right]_{i,j=1}^k,\qquad
+L_{U,X}(b)=\log K_b(U,X).
+$$
+
+子式的符号分解给出 $K_b(U,X)>0$。每组固定坐标在 $b=\pm N$ 处仍有正的分母偏移，因此端点的导数取实参数的普通导数。令 $C_k=k^2(3k^2-1)/((4k^2-1)(N+m)^2)$。
+
+::: {.theorem #thm-ou-cauchy-compound-sharp-curvature lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_curvature_sInf" title="对数曲率的精确下确界"}
+
+在 $b\in[-N,N]$ 和 $U,X\in\Omega_k(m)$ 上，$L_{U,X}''(b)$ 的下确界为 $C_k$。
+
+:::
+
+::: {.theorem #thm-ou-cauchy-tail-minor-curvature-sequences lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_minimizing_iff" title="趋近曲率下确界的序列"}
+
+若每个 $b_n\in[-N,N]$ 且 $U_n,X_n\in\Omega_k(m)$，则 $L_{U_n,X_n}''(b_n)\to C_k$ 当且仅当 $b_n\to0$，且两组坐标都逐坐标趋于 $m$。
+
+:::
+
+在紧化积分的加权分布下，曲率等于倒数因子乘积的对数对 $b$ 的二阶导数的均值，加上同一分布下该对数的一阶导数的方差。正的四阶矩控制偏移的平方和，迫使逼近下确界的坐标合拢。取两组相同的严格递增坐标，让它们在零平移时从下方趋于 $m$，就能逼近该下确界。
+
+::: {.theorem #thm-ou-cauchy-tail-minor-chord-modulus lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest" title="闭区间上的最佳共同凸性常数"}
+
+使每对 $U,X\in\Omega_k(m)$ 的函数 $b\mapsto L_{U,X}(b)-Cb^2/2$ 在 $[-N,N]$ 上凸的最大实数 $C$ 是 $C_k$。
+
+:::
+
+### 实正则化参数下的估计
+
+回到实正则化参数 $a>0$。尾部估计控制长边超出正方形的部分所带来的误差。在正方形上则以平移 Carleman 算子作比较。设 $m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
 
 $$
 K_S(u,v)=\frac{1}{a-i(u+v)},\qquad K_{B_a}(u,v)=\frac{1}{a+u+v}.

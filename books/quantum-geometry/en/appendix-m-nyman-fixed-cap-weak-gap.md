@@ -210,6 +210,151 @@ The saturated value law gives $Ak^2+b/k^3$ as the limiting scaled sample energy.
 
 The result covers $W(t)\to+\infty$ and $W(t)$ approaching $k$ from below. When $W(t)\to-\infty$, the below-threshold theorem [@thm-app-m-nyman-subcritical-localization] gives localization on the scale $\ell=(t^5/\delta)^{1/4}$ with $\delta=-tW(t)$. These limits describe the two regimes at their respective scales.
 
+### The exact contact curve for a moving cap
+
+At the switching offset $k$, the limiting near-minimizer formula gives the same limit for the scaled half-gap and mean deficit. At positive scales, exact contact is determined by a curve in the time and offset variables.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-contact title="Exact contact at the moving cap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve.moving_cap_contact_curve"}
+Let $\rho$ be the radial threshold and take $A$ and $b$ from [@thm-app-m-nyman-optimal-profile-half-gap]. Set $k=(3b/(2A))^{1/5}$. Use weights $(1,0,t^5)$ and cap $c=\rho/(1-tW)$. There is a function $W_*$ that is $C^2$ at zero and satisfies $W_*(0)=k$. For every $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, the Hessian over normalized depths $0<u<v\le1$ and Euclidean unit directions attains its infimum. All minimizers share one depth pair and their directions are exactly two opposite unit vectors. The upper depth satisfies
+$$
+v=1\quad\Longleftrightarrow\quad W\le W_*(t).
+$$
+:::
+
+::: proof
+Write $u=1-tq-tr$ and $v=1-tq+tr$, so $v\le1$ is $q\ge r$. Subtract the collision baseline at $\rho/c=1-tW$, minimize over the unit circle, and divide by $t^2$. The reduced objective has a $C^3$ extension across $t=0$ near $(r,q,W)=(k,k,k)$. Its zero-scale profile is
+$$
+Ar^2+\frac{b}{r^3}+D(q-W)^2.
+$$
+The depth Hessian there has diagonal entries $10A,2D$ and zero mixed entry. The unconstrained stationary branch is $(k,W)$ at $t=0$, and the $W$ derivative of its deficit minus half-gap is one at the transition. The implicit function theorem gives the curve where these coordinates coincide and fixes the sign on either side.
+
+The entire sublevel below the original infimum plus $t^5$ lies in a compact feasible neighborhood on which the reduced objective is strictly convex. This gives a global minimizer, and strict convexity fixes its depths. An interior minimizer must be stationary. When the nearby unconstrained stationary point lies strictly inside $q\ge r$, it is the unique constrained minimum. The direction equality condition gives the two opposite unit vectors. The full proof is checked by the Lean kernel.
+:::
+
+The contact criterion includes equality at $W=W_*(t)$. Its range is local in $(t,W)$ and uses the stated weights. For the convex comparison with an affine constraint, see Boyd and Vandenberghe. [Convex Optimization, §5.5.3](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=258)
+
+### The slope of the contact curve at zero scale
+
+At the nominal offset $W=k$, the stationary point of the zero-scale profile lies on the constraint boundary. At positive scales, contact at that offset depends on how $W_*(t)$ moves away from $k$. Let $A_m$ and $b_m$ denote the mean-depth derivatives of the two collision coefficients at $m=1$ with the cap fixed at $\rho$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-slope title="Exact slope of the contact curve" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope"}
+Under the radial-root, weight and neighborhood conditions of [@thm-app-m-nyman-moving-cap-contact], the contact threshold satisfies
+$$
+W_*'(0)=-k^2-\frac{k^2A_m+b_m/k^3}{2D}<0.
+$$
+Hence $W_*(t)<k$ for all sufficiently small positive $t$. At $W=k$, the unique optimal depth pair has $v<1$.
+:::
+
+::: proof
+Differentiate the reduced profile in time. The regularized outer term has zero first derivative in the gap at zero gap, and the direction-minimization correction has zero first time derivative. Interchanging time and depth derivatives gives the time derivative of the depth gradient at $(t,W,r,q)=(0,k,k,k)$,
+$$
+\left(10Ak^2,\ -k^2 A_m-\frac{b_m}{k^3}\right).
+$$
+Along the contact curve, $q=r$. The depth Hessian is $\mathrm{diag}(10A,2D)$, and the derivative of the gradient with respect to $W$ is $(0,-2D)$. Differentiating the two stationarity equations gives $r'(0)=-k^2$ from the first and the stated slope from the second. By $3b=2Ak^5$, the sign follows from $2D+A_m+(2A/3)b_m/b>0$. Substituting the coefficients and clearing positive denominators gives a polynomial whose terms can be bounded on the rational interval $[4/5,5/6]$ containing the radial root. Strict convexity and sublevel localization connect the threshold from the same stationary branch to the global optimum. The full proof is checked by the Lean kernel.
+:::
+
+
+### How far the optimum moves below the cap
+
+Let $W_*(t)$ be the contact threshold and let $v_*(t,W)$ be the upper depth of the globally minimizing depth pair. Write $x_+=\max(0,x)$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-deficit title="Uniform upper-depth deficit near contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit.moving_cap_contact_deficit"}
+Keep the radial root, moving cap, and weights of [@thm-app-m-nyman-moving-cap-slope]. For each $0<\epsilon<1$, there is a neighborhood of $(0,k)$ such that for $t>0$ in that neighborhood,
+$$
+\begin{aligned}
+(1-\epsilon)t\bigl(W-W_*(t)\bigr)_+
+&\le 1-v_*(t,W) \\
+&\le (1+\epsilon)t\bigl(W-W_*(t)\bigr)_+ .
+\end{aligned}
+$$
+If $\bigl(W(t)-k\bigr)/t\to\lambda$ as $t\downarrow0$, then
+$$
+\frac{1-v_*(t,W(t))}{t^2}\longrightarrow
+\bigl(\lambda-W_*'(0)\bigr)_+ .
+$$
+:::
+
+::: proof
+The global optimizer has $v_*=1$ on the contact side, including equality. On the interior side, localization puts its scaled depths inside the neighborhood of the reduced profile. Exact minimization over directions transfers optimality to that profile. The affine depth constraint is strict, so the reduced gradient vanishes. Local uniqueness gives the same stationary branch $s(t,W)=(r(t,W),q(t,W))$ used to define contact.
+
+For $g=q-r$, the zero-scale section $s(0,W)=(k,W)$ gives $\partial_Wg(0,k)=1$. The threshold satisfies $g(t,W_*(t))=0$. Continuity of the transverse derivative and the mean value theorem bound $g(t,W)$ between $(1-\epsilon)(W-W_*(t))$ and $(1+\epsilon)(W-W_*(t))$ above the threshold. Since $1-v_*=t(q-r)$ there, the bound extends across the contact side by the positive part. Along the stated path, the difference of the two secant slopes converges to $\lambda-W_*'(0)$. Taking the positive part and using the estimate gives the limit.
+:::
+
+The estimate includes offsets with $W-W_*(t)=o(t)$. At $W=k$ the limit coefficient is the positive number $-W_*'(0)$. At $\lambda=W_*'(0)$ the estimate gives $1-v_*=o(t^2)$. The side of contact in that case depends on the sign of the finer difference $W(t)-W_*(t)$.
+
+### Loss in the minimum value from the upper cap
+
+Let $Q(t,W)$ be the global minimum of the directional Hessian. For the same cap $c=\rho/(1-tW)$, evaluate the smooth extension of the reduced profile at its local unconstrained stationary point $s(t,W)$, multiply the result by $t^2$, then restore the common diagonal baseline to obtain $Q_{\mathrm{stat}}(t,W)$. The extension supplies this comparison value even where the stationary point violates the cap.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-value-loss title="Uniform minimum value loss near upper-cap contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss.moving_cap_contact_value_loss"}
+Use the radial root, weights $(1,0,t^5)$, and contact threshold $W_*(t)$ above. Write $A=A(\rho,1)$, $D=D(\rho,\rho,1)$ and $C=5AD/(5A+D)$. For every $0<\epsilon<1$, at positive scales $t$ in a sufficiently small neighborhood of $(0,k)$,
+$$
+(1-\epsilon)Ct^2\bigl(W_*(t)-W\bigr)_+^2
+\le Q(t,W)-Q_{\mathrm{stat}}(t,W)
+\le (1+\epsilon)Ct^2\bigl(W_*(t)-W\bigr)_+^2 .
+$$
+If $(W(t)-k)/t\to\lambda$ as $t\downarrow0$, then
+$$
+\frac{Q(t,W(t))-Q_{\mathrm{stat}}(t,W(t))}{t^4}
+\longrightarrow C\bigl(W_*'(0)-\lambda\bigr)_+^2 .
+$$
+:::
+
+::: proof
+Exact direction reduction and localization express the global minimum through the attained local profile minimum subject to $r\le q$. The depth Hessian of the profile at zero scale is $\operatorname{diag}(10A,2D)$. Along a segment from the stationary point the first derivative vanishes at the start. Continuity and positive definiteness of the Hessian give a two-sided relative Taylor bound with quadratic form $5A(\Delta r)^2+D(\Delta q)^2$.
+
+Write $d=(r_s-q_s)_+$ for the stationary point's violation of the constraint. Its weighted projection onto the feasible half-space costs $Cd^2$. For $d>0$, the increments are $(-Dd/(5A+D),5Ad/(5A+D))$ and the projection lies on the boundary. For $d=0$, zero increments are feasible. The transverse derivative and equality at contact give arbitrarily small relative error between $d$ and the offset below $W_*(t)$. Restoring the $t^2$ factor in the Hessian yields the uniform estimate. Along the given path, $(W_*(t)-W(t))/t$ tends to $W_*'(0)-\lambda$. Taking the positive part and squaring yields the limit.
+:::
+
+For $W\ge W_*(t)$, the two values agree. At equality the upper depth also touches the cap. The comparison always uses the same moving cap and weights.
+
+### Displacement of the minimizing depths
+
+Retain the moving-cap parameters of the value-loss estimate. Let $s(t,W)$ be the local stationary pair of the same-cap reduced profile, and let $z_*(t,W)$ be the scaled depth pair from a global Hessian minimizer. Set
+$$
+b=\frac{(-D,5A)}{5A+D},\qquad d_*=(W_*(t)-W)_+ .
+$$
+Here the coordinates are the scaled half-gap $r$ and scaled mean deficit $q$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-displacement title="Uniform displacement of the minimizing depths" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDisplacement.moving_cap_contact_displacement"}
+The threshold $W_*$ is $C^2$ at zero. For positive $t$ sufficiently near contact, all global minimizers share one attained depth pair, and the upper depth is one exactly when $W\le W_*(t)$.
+
+For every $\epsilon>0$, on a sufficiently small neighborhood of $(0,k)$ with $t>0$, every global minimizer satisfies
+$$
+\|z_*-s-d_*b\|_\infty\le \epsilon d_* .
+$$
+If $(W(t)-k)/t\to\lambda$ as $t\downarrow0$, then
+$$
+\frac{z_*(t,W(t))-s(t,W(t))}{t}\longrightarrow (W_*'(0)-\lambda)_+ b.
+$$
+:::
+
+::: proof
+Write $d=(r_s-q_s)_+$ and $P=s+db$. With the quadratic form $R(u,v)=5Au^2+Dv^2$, a feasible point $z$ satisfies $R(z-s)\ge R(P-s)+R(z-P)$. This follows by expansion and $r\le q$. The relative Taylor comparison applies both at the global minimizing depths and at the feasible projection. Minimality then gives $R(z_*-P)\le 2\delta R(P-s)/(1-\delta)$ for each sufficiently small comparison error $\delta>0$. Since $R(P-s)=Cd^2$ and $R$ controls the squared sup norm, the projection error is bounded by an arbitrarily small multiple of $d$. The transverse estimate replaces $d$ with $d_*$ at arbitrarily small relative error. For the limit, $d_*/t\to (W_*'(0)-\lambda)_+$ and the normalized error tends to zero.
+:::
+
+At and above the threshold, the scaled depth pair equals the same-cap stationary pair. Below it, the leading correction decreases the scaled half-gap and increases the scaled mean deficit. The estimate concerns the optimizer under the fixed radial-root model and weights.
+
+### Contact multiplier and local value sensitivity
+
+Keep the same cap and weights. Write $F=F_{t,W}$ for the reduced profile, $z_*=(r_*,q_*)$ for the scaled minimizing depths, $C=5AD/(5A+D)$ and $d_*=(W_*(t)-W)_+$. For each fixed $(t,W)$ sufficiently near $(0,k)$ with $t>0$, take the infimum $V(u)$ of $F$ in a fixed open ball about $(k,k)$ with $r-q\le u$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-multiplier title="Contact multiplier and sensitivity to constraint relaxation" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier.moving_cap_contact_multiplier"}
+The gradient at the minimizing depths is $\nabla F(z_*)=(-\mu,\mu)$, where $\mu\ge0$ and $\mu(r_*-q_*)=0$. For each $\epsilon>0$, on a sufficiently small neighborhood with $t>0$,
+$$
+|\mu-2C d_*|\le\epsilon d_* .
+$$
+There is a choice of the ball for which $V(0)=F(z_*)$ and $V'(0)=-\mu$. In particular, the derivative is zero at and above the contact threshold.
+:::
+
+::: proof
+The feasible tangent directions $\pm(1,1)$ force the two gradient coordinates to sum to zero. The inward direction $(0,1)$ gives the sign of $\mu$, and at a strictly feasible point both coordinates vanish. The stationary pair has zero gradient. The depth Hessian tends to $\operatorname{diag}(10A,2D)$ near contact, so the uniform displacement estimate gives $\mu=2D(5A/(5A+D))d_*+o(d_*)$ with the stated error bound.
+
+Convexity gives $F(z_*)-\mu u\le V(u)$ by the supporting plane and complementary slackness. For small $u$ of either sign, $z_*+u(1,0)$ is feasible for the perturbed constraint and lies inside the ball. Its value is $F(z_*)-\mu u+o(|u|)$, proving the two-sided derivative.
+:::
+
+The perturbation varies only the affine constraint. A change in the physical cap also varies the profile and requires its parameter derivative. The multiplier interpretation is the local sensitivity relation in Boyd and Vandenberghe, §5.6.3. [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
@@ -455,8 +600,6 @@ The anchor mixed entry contains one factor of the half-gap $g$ and a first-order
 At the sample chosen for $I_g$, the pointwise directional gain minus $t^5$ bounds $I_g-I$ below. At the sample chosen for $I$, the pointwise gain plus $t^5$ bounds $I_g-I$ above. After division by $t^4$, both bounds have the same limit. Lean checks the comparison using approximate minimizers.
 :::
 
-This is a relative expansion for two depth-optimized infima. An absolute expansion of either infimum to fourth order remains open.
-
 ## The Two Infima Have the Same Cubic Correction
 
 ::: {.theorem #thm-app-m-nyman-cubic-depth-infima title="Common cubic correction at the radial threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/CubicDepthInfima.cubic_depth_infima"}
@@ -475,4 +618,82 @@ Write the outer cost as $R/(2g)$ and multiply its anti-diagonal Hessian by $g^3$
 For a feasible $t^5$-approximate minimizer of $I_g$, localization gives $r,q\to z$ and feasibility gives $q\ge r>0$. Since $d(1)>0$, the leading expression $a(1)r^2+d(1)q^2+b(1)/r^3$ is at least $P$. It equals $P$ on the recovery path $(1-2tz,1)$. The two paths bound the normalized restricted infimum with the same limiting value. The relative fourth-order theorem gives $(I_g-I)/t^3\to0$, so $I$ has the same cubic coefficient.
 :::
 
-The individual fourth-order coefficients remain open.
+## The Absolute Fourth-Order Coefficients
+
+::: {.theorem #thm-app-m-nyman-quartic-depth-infima title="Fourth-order coefficients of the two infima" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/QuarticDepthInfima.quartic_depth_infima"}
+Use the radial threshold, weights $(1,0,t^5)$, optimizer $z$, and coefficients $P$ and $L$ from [@thm-app-m-nyman-cubic-depth-infima]. The positive optimizer $z$ is unique and satisfies $2(a(1)+d(1))z^5=3b(1)$. Let $S$ be a profile that gives a local $C^3$ extension about every $(0,r)$ with $r>0$ of the anti-diagonal Hessian at depths $(1-2tr,1)$ after subtracting $f(1)$ and dividing by $t^2$ for $t,r>0$ and $2tr<1$. Then $S(0,r)=F_0(r)$ for $r>0$. Set $U(r)=\partial_tS(0,r)$ and $V(r)=\tfrac12\partial_{tt}S(0,r)$, so $U(z)=L$. For $r>0$, the linear coefficient in $t$ and its derivative at $z$ are
+$$
+U(r)=-r^3\bigl(a'(1)+d'(1)\bigr)-\frac{b'(1)}{r^2},\qquad
+M=U'(z)=-3z^2\bigl(a'(1)+d'(1)\bigr)+\frac{2b'(1)}{z^3}.
+$$
+The fourth-order coefficient is
+$$
+Q=V(z)-\frac{M^2}{2F_0''(z)},\qquad
+F_0''(z)=2(a(1)+d(1))+\frac{12b(1)}{z^5}>0.
+$$
+As $t\downarrow0$, the quotient $(J(t)-f(1)-t^2P-t^3L)/t^4$ tends to $Q$ for $J=I_g$ and to $Q-K^2/G$ for $J=I$, with $K<0$ and $G>0$ as in [@thm-app-m-nyman-global-directional-gain]. The joint coefficient is strictly smaller.
+:::
+
+::: proof
+Write $r=g/t$ and $q=(1-m)/t$. The exact anchor decomposition and the pole-regularized outer Hessian give a smooth normalized Hessian near $(t,r,q)=(0,z,z)$. Its zero-time value is $a(1)r^2+d(1)q^2+b(1)/r^3$, so its partial derivative in $q$ at $(0,z,z)$ is $2zd(1)>0$. Close to this point the objective increases with $q$ at fixed $t,r$. Feasibility gives $q\ge r$, and setting $q=r$ preserves feasibility for small positive $t$ near the optimizer.
+
+Along the boundary with fixed $r>0$, the cubic path formula gives the right slope of $S(t,r)$ at zero. Since $S$ is smooth there, this slope equals $U(r)$. Differentiating the formula for $U$ in $r$ gives $M$.
+
+On this boundary the stationary equation $\partial_rS(t,y(t))=0$ has a smooth solution with $y(0)=z$. The positive second derivative in $r$ makes the branch a local minimum, with $y'(0)=-M/F_0''(z)$. A feasible trial on the branch bounds $I_g$ above. A $t^5$-approximate minimizer of $I_g$ is localized near $(0,z,z)$. Moving it to the boundary and then to the stationary branch cannot increase its value. The difference between the trial Hessian and $I_g$ is therefore at most $t^5$.
+
+For $W(t)=S(t,y(t))$, stationarity gives $W'(t)=\partial_t S(t,y(t))$. Differentiating once more gives $W''(0)/2=Q$. The common cubic limit identifies $W'(0)=L$. The $t^5$ comparison error vanishes after division by $t^4$, and the relative directional gain supplies the coefficient for $I$.
+:::
+
+## The Anti-Diagonal Infimum Is Attained at a Unique Depth Pair
+
+::: {.theorem #thm-app-m-nyman-restricted-depth-attainment title="Unique restricted depth minimizer" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment.restricted_depth_attainment"}
+Keep the radial threshold, weights $(1,0,t^5)$, and normalized Hessian in the anti-diagonal direction from [@thm-app-m-nyman-quartic-depth-infima]. There is a depth ratio $y$, of class $C^2$ at zero, with
+$$
+y(0)=z,\qquad y'(0)=-\frac{M}{F_0''(z)}.
+$$
+The same branch satisfies $\partial_rS(t,y(t))=0$ in a two-sided neighborhood of zero. For every sufficiently small $t>0$, the feasible depth pair $x_t=(1-2ty(t),1)$ attains $I_g(t)$. Every other feasible pair has strictly larger Hessian in this direction. In particular the minimizing half-gap is $tz-t^2M/F_0''(z)+o(t^2)$.
+:::
+
+::: proof
+The finite-scale depth estimate applies to every feasible pair with value below $I_g(t)+t^5$. Indeed, its normalized excess over the joint infimum is bounded above by
+$$
+t+\frac{I_g(t)-I(t)+t^5}{t^2P},
+$$
+which tends to zero by [@thm-app-m-nyman-global-directional-gain]. Thus all these pairs have $(g/t,(1-m)/t)$ close to $(z,z)$ uniformly at a fixed small $t$.
+
+Within this sublevel set, a pair with $q=(1-m)/t>r$ strictly decreases its Hessian upon moving to $q=r$ at fixed $r=g/t$. The normalized boundary Hessian has positive second derivative in $r$ near $(0,z)$, so its stationary branch $y(t)$ strictly improves every other nearby boundary point. The implicit derivative of $\partial_rS(t,y(t))=0$ gives the displayed formula for $y'(0)$.
+
+Feasible pairs with values arbitrarily close to the infimum lie in this same sublevel set. The comparisons give $H_t(x_t)\le I_g(t)$, and feasibility gives the opposite inequality. Within the sublevel, equality requires $q=r=y(t)$. Outside the sublevel the value is at least $I_g(t)+t^5$.
+:::
+
+This result applies at the radial threshold for sufficiently small positive scales in the fixed anti-diagonal direction.
+
+## Joint minimizers and the shift in depth
+
+When direction is included in the minimization, the depths still lie on the same boundary. The optimal direction and the depth ratio along that boundary both change.
+
+::: {.theorem #thm-app-m-nyman-joint-depth-direction title="Joint minimizers and displacement from the anti-diagonal minimum" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/JointDepthDirection.joint_depth_direction_attainment"}
+Use the radial threshold, weights $(1,0,t^5)$, and normalization of [@thm-app-m-nyman-quartic-depth-infima]. Allow depths $0<u<v\le 1$ and directions on the Euclidean unit circle. Let $e_m=(1,1)/\sqrt2$ and $e_g=(-1,1)/\sqrt2$. For every sufficiently small $t>0$, the joint infimum $I(t)$ is attained at the unique depth pair $(1-2ty_J(t),1)$ and at exactly two directions $d_t$ and $-d_t$. Choose $d_t=a(t)e_m+\beta(t)e_g$ with $\beta(t)>0$. If $y_g$ is the exact minimizing anti-diagonal branch in [@thm-app-m-nyman-restricted-depth-attainment], then $y_J$ and $y_g$ are both $C^2$ at zero and satisfy
+
+$$
+y_J(0)=y_g(0)=z,\qquad
+y_J'(0)=y_g'(0)=-\frac{M}{F_0''(z)}.
+$$
+
+With the mixed-entry coefficient $K$ and collision diagonal separation $G$ of [@thm-app-m-nyman-global-directional-gain], the limits as $t\downarrow 0$ are
+
+$$
+\frac{a(t)}{t^2}\longrightarrow -\frac{K}{G},
+\qquad
+\frac{y_J(t)-y_g(t)}{t^2}\longrightarrow
+\frac{4K^2}{z G F_0''(z)}.
+$$
+:::
+
+::: proof
+Both scaled depth coordinates tend uniformly to $z$ on the sublevel set below the joint infimum plus $t^5$. The directional Hessian has positive diagonal separation there, and its mixed entry is $t^2$ times a smooth function. Exact minimization on the unit circle gives two opposite directions and subtracts $t^4$ times a smooth function from the anti-diagonal Hessian. After division by $t^2$, this correction preserves the zero-scale deficit derivative and the first derivatives of the radial stationary equation. On the localized sublevel, the resulting comparison moves the minimizing depth to the boundary, where the positive second derivative gives a unique radial minimum.
+
+At zero scale, the gain coefficient along the boundary varies with the half-gap ratio $r$ as $K^2(r/z)^4/G$. Comparing the two stationary equations and applying the mean-value theorem between their solutions gives the displacement coefficient. The full proof is checked by the Lean kernel.
+:::
+
+Both branches have upper depth $1$. The lower depth of the joint minimizer lies $8K^2t^3/(zGF_0''(z))+o(t^3)$ below that of the restricted minimizer. The comparison applies to sufficiently small positive scales at cap one, the radial threshold, and the stated weights.

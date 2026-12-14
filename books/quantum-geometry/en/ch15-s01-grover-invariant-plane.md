@@ -153,3 +153,45 @@ For $d=q-2m$, its nominal deviation is $\pi R_m/q$. The angular radius before cl
 :::
 
 Take $\theta_0=3\pi/10$ and write $x=10h/\pi$. The scores of $d=5,3,1$ are $0,2-x,1-2x$, respectively. The admitted widths satisfy $h<\pi/5$, so $x<2$ and the score for $d=3$ can never be smallest. The other two scores meet at $x=1/2$, or $h=\pi/20$. Two iterations are optimal below that width, and measuring the initial state is optimal above it. Both choices give the same guarantee at the threshold.
+
+## Randomizing the iteration count on a symmetric angle band {#sec-grover-randomized-band}
+
+A lottery over counts gives one more way to control the worst-case success. The count is drawn before a single run, independently of the angle. The figure of merit is the smallest, over all allowed angles, of the success probability averaged over that draw. With a symmetric band about $\pi/4$, changing the angle to $x=\cos(2\theta)$ turns the uncertainty into the interval $[-a,a]$ with $a=\sin(2h)$.
+
+::: {.theorem #thm-grover-randomized-band title="The Unique Optimal Grover Lottery" lean="D5/S3/Quantum/Dynamics/GroverBand/GroverRandomizedBand.minimax"}
+Let $0<h<\pi/4$ and $\theta\in[\pi/4-h,\pi/4+h]$. Allow iteration counts $j=0,\ldots,N$. Put $d=2N+1$, $a=\sin(2h)$, and let $T_k$ be the Chebyshev polynomial with $T_k(\cos t)=\cos(kt)$. The unique optimal lottery assigns count $j$ the coefficient of $T_{2j+1}(x)$ in
+
+$$
+\frac{T_d(x/a)}{T_d(1/a)}.
+$$
+
+Its smallest averaged success is attained and equals $\bigl(1-1/T_d(1/a)\bigr)/2$. When $N=0$, the only count is zero and the minimum is $(1-a)/2$.
+:::
+
+::: {.proof #pf-grover-randomized-band}
+If the weights are $w_j$, the double-angle identity gives average success $(1-q(x))/2$, where $q(x)=\sum_j w_jT_{2j+1}(x)$ and $q(1)=1$. The polynomial is odd, so its largest value on $[-a,a]$ is also its largest absolute value there.
+
+Take the $d+1$ interpolation nodes $x_i=a\cos(i\pi/d)$. At the exterior point $1$, the Lagrange weights have alternating signs $(-1)^i$. The values $T_d(x_i/a)=(-1)^i$ show that the sum of the absolute weights is $T_d(1/a)$. Evaluating $q(1)=1$ therefore gives a lower bound $1/T_d(1/a)$ on the largest absolute value of $q$. Equality forces $q(x_i)=(-1)^i/T_d(1/a)$ at every node. Those values determine the whole polynomial.
+
+It remains to check that the resulting coefficients are probabilities. Differentiation and multiplication by $x$ preserve nonnegative Chebyshev coefficients. The first fact follows from $T'_k=kU_{k-1}$ and $U_{m+2}=U_m+2T_{m+2}$, where $U_m$ are the Chebyshev polynomials of the second kind. The second follows from $2xT_k=T_{k+1}+T_{k-1}$ for $k\ge1$ and $xT_0=T_1$. Expanding $T_d((1+t)x)$ with $t=1/a-1>0$ expresses it as a sum of nonnegative multiples of $x^r T_d^{(r)}(x)$. The coefficients occur only at odd orders at most $d$. Dividing by the positive exterior value preserves their signs. Evaluating at $1$ makes their sum one. The full proof is checked by the Lean kernel.
+:::
+
+For example, if $a=3/5$ and $N=1$, the identity $T_3(x)=4x^3-3x$ gives weights $48/73$ at zero iterations and $25/73$ at one iteration. The worst averaged success is $169/365$.
+
+## The exact cutoff on an asymmetric band {#sec-grover-asymmetric-cutoff}
+
+Keep the coordinate $x=\cos(2\theta)$ from [@thm-grover-randomized-band]. Keep the right endpoint $a$ fixed and move the left endpoint of $[-a,a]$ to $-b$. At what point does the optimal iteration lottery change?
+
+::: {.theorem #thm-grover-asymmetric-cutoff title="The Exact Cutoff for the Symmetric Optimal Lottery" lean="D5/S3/Quantum/Dynamics/GroverBand/GroverAsymmetricCutoff.clipping_threshold"}
+Let $0<a<1$, $0\le b\le a$, and allow iteration counts from $0$ through $N$, where $N$ is a positive integer. Put $d=2N+1$. The symmetric optimal lottery still has minimum success $\bigl(1-1/T_d(1/a)\bigr)/2$ on $[-b,a]$, attained at $x=a$. If $b\ge a\cos(\pi/d)$, it is the unique lottery that reaches this guarantee. If $b<a\cos(\pi/d)$, some lottery strictly improves the minimum success on the whole interval.
+:::
+
+::: {.proof #pf-grover-asymmetric-cutoff}
+Set $y_i=a\cos(i\pi/d)$ and $s_i=(-1)^iy_i$ for $0\le i\le N$. These are the points of maximum value of the symmetric optimal polynomial $T_d(x/a)/T_d(1/a)$. The leftmost is $s_1$. The point $s_0=a$ always belongs to the interval, so the symmetric lottery still attains its guarantee there.
+
+Every candidate polynomial is odd, so write $q(x)=xR(x^2)$. Lagrange interpolation of $R$ at $y_i^2$ expresses $q(1)$ as a weighted sum of $q(s_i)$. Each denominator has exactly $i$ negative factors, which cancel the sign of $s_i$. All the resulting weights are strictly positive. While all $s_i$ remain in the interval, the normalization $q(1)=1$ forces any candidate reaching the same guarantee to agree with the symmetric polynomial at every $s_i$. Interpolation determines the polynomial and hence the lottery.
+
+Once $s_1$ leaves the interval, prescribe a perturbation of $-1$ at every other interpolation point. Choose its value at $s_1$ to make the weighted sum zero. This odd polynomial direction preserves $q(1)=1$ and decreases every remaining maximum. Continuity and compactness give a strict decrease of the maximum over the whole interval for a sufficiently small positive step. Each symmetric lottery weight is strictly positive, as follows from the first-order term of the dilation expansion using $xU_{2N}=T_d+2\sum_{j=0}^{N-1}T_{2j+1}$. A small enough step thus keeps the new weights in the probability simplex. The full proof is checked by the Lean kernel.
+:::
+
+For $N=1$ and $a=3/5$, the cutoff is $3/10$. At $b=1/5$, choosing zero iterations with probability $13/20$ and one with probability $7/20$ gives minimum success $291/625$. The symmetric optimum gives $169/365$.

@@ -135,6 +135,58 @@ $$
 取 $u=(1,1,0)^\mathsf{T}$，残差关系给出 $12-7(X_{00}+X_{11})=8v^*Yv+u^*Xu$。等号迫使 $Yv=Xu=0$。前两行确定成功矩阵的 $2\times2$ 块，第三行的两个方程分别确定余下两个非对角元的差与和，所以两者都为零。用 $e$ 检查 $X$ 得到 $t\ge 0$，用 $(-7/4,0,1)^\mathsf{T}$ 检查 $Y$ 得到 $t\le 9/16$。在此区间内，两个矩阵都是半正定外积之和，又满足残差关系。撤销相位共轭和重排，便得到原标签下达到上界的矩阵对。 完整证明由 Lean 内核检查。
 :::
 
+成对最优给出一段平台，单标签最优给出同一条权衡曲线的一个端点。固定一个标签的成功率 $p$，问另外两个标签的共同成功率 $q$ 最大能取多少。相位共轭后，把单独指定的标签排在第一位。记 $b=\min(q,6-8q)$，并令
+$$
+G(p,q)=\sqrt{p(q+b)/2}+2\sqrt{(1-p)(10-8q+b)}.
+$$
+
+::: {.theorem #thm-trine-equal-pair-frontier title="两个三态标签成功率相等时的可行域" lean="D5/S3/Quantum/PureState/TrineEqualPairFrontier.equal_pair_success_feasible_iff D5/S3/Quantum/PureState/TrineEqualPairFrontier.equal_pair_success_maximum_iff"}
+任选本原三次单位根和标签顺序，精确克隆可实现 $(p,q,q)$，当且仅当 $0\le p\le1$、$0\le q\le6/7$ 且 $G(p,q)\ge2$。这里的可实现性指 $S$ 与 $A-B\circ S$ 都半正定，且 $S$ 按给定顺序的对角元为 $(p,q,q)$。
+
+存在可行 $q$ 当且仅当 $0\le p\le14/15$。在这个区间内，可行 $q$ 的最大值 $Q$ 总能达到。
+
+- 当 $p\le9/16$ 时，$Q=6/7$。
+- 当 $9/16<p\le338/363$ 时，$Q$ 是 $[2/3,6/7]$ 内方程 $\sqrt{p(6-7Q)/2}+8\sqrt{(1-p)(1-Q)}=2$ 的唯一解。
+- 当 $338/363<p\le14/15$ 时，
+$$
+Q=\frac{1}{p}\left(\frac{2p+\sqrt{72p(1-p)(14-15p)}}{28-27p}\right)^2.
+$$
+:::
+
+::: {.proof #pf-trine-equal-pair-frontier}
+对两个等成功率标签的交换以及复共轭取平均，保持两个 Gram 矩阵的半正定性。沿这两个标签基向量之差检验半正定性，可得两者之间的非对角元至多为 $b$。在其正交补上，把该元增至 $b$ 会同时增加两个 Gram 矩阵的一项对角元。两项行列式约束给出 $|x|\le a$ 和 $|2+x|\le G(p,q)-a$，其中 $a=\sqrt{p(q+b)/2}$，$x$ 是涉及单独标签的非对角元。因为 $a\le1$，两约束有公共解当且仅当 $G(p,q)\ge2$，此时可取 $x=-a$。对可行的 $p$，当 $q$ 从 $2/3$ 增至 $6/7$ 时，$G(p,q)$ 严格递减。在 $6/7$ 和 $2/3$ 处求值，得到 $p$ 的两个分界点。对 $q\le2/3$ 的公式以 $\sqrt{pq}$ 配方，取较大的根，得到最后一支。完整证明由 Lean 内核检查。
+:::
+
+在转折点 $(p,q)=(338/363,2/3)$，[@thm-trine-one-dimensional-mean] 的最优方案以秩一的成功 Gram 矩阵达到上界。若把单独标签推至 $p=14/15$，其余标签的最大共同成功率是 $10/21$。
+
+::: {.theorem #thm-trine-equal-pair-frontier-rigidity title="上边界上唯一的 Gram 矩阵对及其秩" lean="D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_rigidity D5/S3/Quantum/PureState/TrineEqualPairFrontierEquality.equal_pair_success_maximum_ranks"}
+固定可行性证明中的相位与标签顺序。设 $q$ 是给定 $p$ 时的最大共同成功率，令 $b=\min(q,6-8q)$，$a=\sqrt{p(q+b)/2}$。原模型中的成功 Gram 矩阵记为 $S$，残余 Gram 矩阵记为 $R$。将变换相位后的残余 Gram 矩阵记为 $R_{\mathrm{adj}}$，令 $M=8R_{\mathrm{adj}}$。调整相位后的成功 Gram 矩阵 $X$ 与缩放后的残余 Gram 矩阵 $M$ 唯一确定，各元素如下。
+$$
+X=\begin{pmatrix}p&-a&-a\\-a&q&b\\-a&b&q\end{pmatrix},
+\qquad
+M=\begin{pmatrix}
+8(1-p)&2-a&2-a\\
+2-a&8(1-q)&2+b\\
+2-a&2+b&8(1-q)
+\end{pmatrix}.
+$$
+换回原坐标即可确定 $S$ 与 $R$。两者的秩如下。
+
+| 指定标签的成功率 $p$ | $\operatorname{rank}S$ | $\operatorname{rank}R$ |
+| --- | ---: | ---: |
+| $0$ | 1 | 2 |
+| $0<p<9/16$ | 2 | 2 |
+| $9/16\le p<338/363$ | 2 | 1 |
+| $338/363$ | 1 | 1 |
+| $338/363<p\le14/15$ | 1 | 2 |
+:::
+
+::: {.proof #pf-trine-equal-pair-frontier-rigidity}
+当 $q<6/7$ 时，最大性迫使标量可行性不等式取等号。残余矩阵的压缩半径随 $\operatorname{Re}X_{12}$ 严格递增，因此两个压缩上界之和只有在 $\operatorname{Re}X_{12}=b$ 时才能达到二。当 $q=6/7$ 时，这个实部的上下界都等于 $b=-q$。在 $b$ 处，向量 $e_1-e_2$ 在至少一个 Gram 矩阵上的二次型为零。由半正定性，该向量属于该矩阵的核。非对角元的仿射关系因而给出复数等式 $X_{12}=b$ 及 $X_{01}=X_{02}=u$。成功矩阵的压缩给出 $|u|\le a$。两段曲线上，两条实部界迫使 $\operatorname{Re}u=-a$。平台上 $a=0$。所以处处有 $u=-a$。
+
+在基 $e_0,(e_1+e_2)/\sqrt2,(e_1-e_2)/\sqrt2$ 下，两个反对称特征值分别是 $q-b$ 和 $6-8q-b$。成功矩阵的对称块行列式为零，且恰在 $p>0$ 时非零。残余矩阵的对称块迹为正。当使用八倍残余矩阵 $M$ 时，这个块的行列式在两段曲线上为零，在平台上为 $(128/7)(9/16-p)$。由此得到表中的秩。在第二个接点，两个反对称特征值同时为零。 完整证明由 Lean 内核检查。
+:::
+
 下面的通用近似克隆对任意纯输入都交出输出，保真度衡量副本的准确程度。
 
 ::: {.remark #rem-buzek-hillery-isometry-literature title="Bužek–Hillery 通用 1→2 克隆等距与 5/6 最优性边界"}

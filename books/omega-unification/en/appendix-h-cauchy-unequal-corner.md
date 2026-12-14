@@ -71,7 +71,129 @@ For $m>0$, set $h=\sqrt{m(m+N)}$, $k=h-m$, and $b=(h+m)/(h-m)$. The substitution
 
 :::
 
-The tail estimate controls the error from the part of the longer side beyond the square. On the square itself, use the shifted Carleman operator for comparison. For real $a>0$ and $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
+The squared Hilbert–Schmidt norm of the same tail gives an exact comparison across signed shifts.
+
+::: {.lemma #lem-ou-cauchy-tail-first-squared-moment lean="D5/S3/Analytic/Fourier/CauchyCornerTailMoment.cauchy_corner_tail_first_squared_moment" title="First squared spectral moment of the Cauchy tail"}
+
+Let $m\ge0$, $N>0$, and $a\in\mathbb R$. On complex Lebesgue $L^2(\mathbb R)$ let $D_a$ have kernel $1/(a-i(u+v))$ on $(0,m)\times(N,\infty)$, extended by zero. The kernel is square integrable for every $a$. Its Gram operator $D_a^*D_a$ is trace class. For $E(a)=\operatorname{Re}\operatorname{tr}(D_a^*D_a)$,
+$$
+E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2},
+\qquad E(0)=\log(1+m/N).
+$$
+For all $a,c\in\mathbb R$,
+$$
+E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{and}\ |a|<|c|,
+\qquad
+E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{or}\ |a|=|c|.
+$$
+The quadratic remainder satisfies the following bound for every signed shift.
+$$
+0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr]
+\le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-first-squared-moment}
+
+The trace of the Gram operator equals the integral of the squared modulus of the kernel. The integrand depends on the shift through $a^2$. For $|a|<|c|$ the integrand at $a$ is strictly larger on the rectangle, which has positive measure when $m>0$. When $m=0$ the integral is zero at every shift.
+
+Write $h=u+v$. The scalar identity
+$$
+\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4}
++\frac{a^4}{h^4(h^2+a^2)}
+$$
+bounds the last term between $0$ and $|a|^4/h^6$. Integrating $h^{-2}$, $h^{-4}$ and $h^{-6}$ first in $v$ and then in $u$ gives the logarithm and the two endpoint differences. The full proof is checked by the Lean kernel.
+
+:::
+
+For a nonzero real shift $a$, set $b=|a|$. In the cyclic trace integral, each edge pairs two consecutive output coordinates with one input coordinate. The identity $a-i(u+v)=-i(u+v+ia)$ makes the constant phases of the two factors on each edge cancel. Summing the edge phases gives the real-valued phase $-\operatorname{sgn}(a)\Theta$ of the cyclic product, with $\Theta$ defined below. The magnitude of each edge phase difference shrinks as its input moves farther from the cutoff. Around the whole cycle, the numbers of rising and falling edges control the attainable phase.
+
+::: {.lemma #lem-ou-cauchy-tail-cycle-phase-range lean="D5/S3/Analytic/Fourier/CauchyCornerTailPhase.cauchy_corner_tail_phase_range" title="Exact cyclic phase range of the half-line Cauchy tail"}
+
+Let $m,N,b>0$ and let $k\ge2$ be an integer. For $1\le i\le k$, take $0<u_i<m$ and $v_i>N$, and put $u_{k+1}=u_1$. Define
+$$
+\Theta(u,v)=\sum_{i=1}^k\left[
+\arctan\frac{b}{u_i+v_i}-\arctan\frac{b}{u_{i+1}+v_i}
+\right],
+\qquad
+q=\left\lfloor\frac{k}{2}\right\rfloor,\qquad
+R=\arctan\frac{b}{N}-\arctan\frac{b}{N+m}.
+$$
+As these coordinates vary over the stated open intervals, the image of $\Theta$ is exactly $(-qR,qR)$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-cycle-phase-range}
+
+Set every input to $N$ as a reference. The edge differences telescope, so the positive and negative variations have equal total magnitude. Each reference difference has magnitude at most $R$, and the smaller of the two sign classes has at most $q$ edges. Restoring the physical inputs $v_i>N$ preserves the sign of each nonzero edge and strictly decreases its magnitude. The total phase therefore lies inside the open interval.
+
+Alternate the outputs between two levels approaching $0$ and $m$. Put inputs approaching $N$ on the $q$ rising edges before the cycle closes. Send the remaining inputs to infinity. This approaches $qR$, and exchanging the two input assignments approaches $-qR$. In odd degree there is one additional edge whose output coordinates agree. For any interior phase, choose two configurations close enough to the endpoints that their phases bracket the target. Interpolate linearly between the coordinates of the two configurations and apply the intermediate value theorem. The full proof is checked by the Lean kernel.
+
+:::
+
+At an imaginary shift, the two continued Cauchy factors of the alternating product give a real kernel. Let $N>0$, take $a=i(N-\delta)$ with $0\le\delta\le N$, and write $v=N+w$. The two denominators are $u+w+\delta$ and $2N+x+w-\delta$. The factorization below determines how the signs of the finite kernel minors depend on the coordinate orders.
+
+::: {.lemma #lem-ou-cauchy-tail-ordered-minors lean="D5/S3/Analytic/Fourier/CauchyCornerTailOrderedMinors.cauchy_corner_tail_minor_factorization" title="Sign factorization of the Cauchy tail minors"}
+
+Let $k\ge0$ and let $A,C$ be two $k$-tuples of positive real numbers. Write $V(Y)=\prod_{i<j}(Y_j-Y_i)$. Then
+$$
+\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k}
+ = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
+$$
+where
+$$
+J(A,C)=\frac1{k!}\int_{(0,\infty)^k}
+ \frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}
+ \,dW .
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-tail-ordered-minors}
+
+Termwise integration of the product of two finite Cauchy determinant expansions gives $k!$ times the determinant on the left. The finite Cauchy formula supplies the two exterior difference products and $V(W)^2$. On the box $2i-1<W_i<2i$, the coordinates of $W$ are pairwise distinct. The integrand there is strictly positive, with positive denominators. The full proof is checked by the Lean kernel.
+
+:::
+
+The minor therefore has the sign of $V(A)V(C)$. A repeated entry in either tuple makes the minor vanish. For output and input coordinates $U,X$ that are each strictly increasing in $(0,m)$, set $A_i=U_i+\delta$ and $C_i=2N+X_i-\delta$ to get a strictly positive minor. This covers the endpoints $\delta=0$ and $\delta=N$.
+
+### Log Curvature of the Ordered Minors {#sec-ou-cauchy-tail-minor-curvature}
+
+Write the shift as $a=ib$ and let $b$ range over the full closed interval $[-N,N]$. Fix $N,m>0$ and an integer $k\ge1$, and write $\Omega_k(m)=\{0<u_1<\cdots<u_k<m\}$. For $U,X\in\Omega_k(m)$, set
+
+$$
+K_b(U,X)=\det\!\left[
+  \int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}
+\right]_{i,j=1}^k,\qquad
+L_{U,X}(b)=\log K_b(U,X).
+$$
+
+The sign factorization gives $K_b(U,X)>0$. For each fixed pair of tuples, the denominator offsets remain positive at $b=\pm N$, so the endpoint derivatives are ordinary real derivatives. Let $C_k=k^2(3k^2-1)/((4k^2-1)(N+m)^2)$.
+
+::: {.theorem #thm-ou-cauchy-compound-sharp-curvature lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_curvature_sInf" title="Exact infimum of log curvature"}
+
+The infimum of $L_{U,X}''(b)$ over $b\in[-N,N]$ and $U,X\in\Omega_k(m)$ is $C_k$.
+
+:::
+
+::: {.theorem #thm-ou-cauchy-tail-minor-curvature-sequences lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_minimizing_iff" title="Sequences approaching the curvature infimum"}
+
+If $b_n\in[-N,N]$ and $U_n,X_n\in\Omega_k(m)$ for every $n$, then $L_{U_n,X_n}''(b_n)\to C_k$ if and only if $b_n\to0$ and every coordinate of both tuples tends to $m$.
+
+:::
+
+Under the tilted law in the compactified integral, the curvature is the mean of the second derivative in $b$ of the log reciprocal product plus the variance of its first derivative. A positive fourth moment controls the sum of squared offsets and forces the coalescence. Two identical, strictly increasing tuples can approach $m$ from below at zero shift, so admissible values approach the infimum.
+
+::: {.theorem #thm-ou-cauchy-tail-minor-chord-modulus lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest" title="Best common convexity modulus on the closed interval"}
+
+The largest real $C$ for which $b\mapsto L_{U,X}(b)-Cb^2/2$ is convex on $[-N,N]$ for every $U,X\in\Omega_k(m)$ is $C_k$.
+
+:::
+
+### Bounds for Real Regularization
+
+Return to the real regularization parameter $a>0$. The tail estimate controls the error from the part of the longer side beyond the square. On the square, use the shifted Carleman operator for comparison. For $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
 
 $$
 K_S(u,v)=\frac{1}{a-i(u+v)},\qquad K_{B_a}(u,v)=\frac{1}{a+u+v}.

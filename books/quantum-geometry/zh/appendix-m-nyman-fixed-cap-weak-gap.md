@@ -210,6 +210,151 @@ $$
 
 该结论涵盖 $W(t)\to+\infty$，也涵盖 $W(t)$ 从下方趋于 $k$。当 $W(t)\to-\infty$ 时，阈值下方的定理 [@thm-app-m-nyman-subcritical-localization] 给出尺度 $\ell=(t^5/\delta)^{1/4}$ 上的定位，其中 $\delta=-tW(t)$。两条定理分别在各自区间的尺度上给出定位。
 
+### 移动上限的精确接触曲线
+
+在切换偏移 $k$ 处，近极小点的缩放半间距和均值退量趋于同一个极限。正尺度下的精确接触由时间与偏移平面中的一条曲线判定。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-contact title="移动上限的精确接触" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve.moving_cap_contact_curve"}
+设 $\rho$ 为径向阈值，$A,b$ 沿用 [@thm-app-m-nyman-optimal-profile-half-gap]。令 $k=(3b/(2A))^{1/5}$，取权重 $(1,0,t^5)$，上限 $c=\rho/(1-tW)$。存在函数 $W_*$，在零处为 $C^2$，且 $W_*(0)=k$。每当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，Hessian 在归一化深度 $0<u<v\le1$ 与欧氏单位方向上的下确界可达。所有极小点具有同一个深度对，其方向恰为一对相反的单位向量。上端深度满足
+$$
+v=1\quad\Longleftrightarrow\quad W\le W_*(t).
+$$
+:::
+
+::: proof
+写成 $u=1-tq-tr$、$v=1-tq+tr$，则 $v\le1$ 等价于 $q\ge r$。减去碰撞深度 $\rho/c=1-tW$ 处的基准，在单位圆上最小化，再除以 $t^2$。所得目标在 $(r,q,W)=(k,k,k)$ 附近可作跨过 $t=0$ 的 $C^3$ 延拓。零尺度剖面为
+$$
+Ar^2+\frac{b}{r^3}+D(q-W)^2.
+$$
+该点的深度 Hessian 对角元为 $10A,2D$，混合项为零。无约束驻点分支在 $t=0$ 时等于 $(k,W)$，其均值退量与半间距之差对 $W$ 的导数在切换点等于一。隐函数定理给出两坐标相等的曲线，并确定曲线两侧的符号。
+
+原目标低于下确界加 $t^5$ 的整个次水平集落在紧致可行邻域内，约化目标在那里严格凸。紧致性给出全局极小点，严格凸性确定其深度。若极小点在内部，它必为驻点。若邻近的无约束驻点严格满足 $q>r$，它就是唯一的约束极小点。方向等号条件给出一对相反的单位向量。完整证明由 Lean 内核核验。
+:::
+
+接触判据包含 $W=W_*(t)$ 的等号情形，适用于 $(t,W)$ 的所述局部范围和给定权重。带仿射约束的凸比较可参见 Boyd 与 Vandenberghe。 [Convex Optimization，第 5.5.3 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=258)
+
+### 接触曲线在零尺度的斜率
+
+在名义偏移 $W=k$ 处，零尺度剖面的驻点恰好落在约束边界。判断正尺度的最优深度是否接触上限，需要比较 $W_*(t)$ 与 $k$。记 $A_m$ 与 $b_m$ 为固定上限 $\rho$ 时两个碰撞系数关于均值深度 $m$ 在 $m=1$ 的导数。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-slope title="接触曲线的精确斜率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope"}
+在 [@thm-app-m-nyman-moving-cap-contact] 的径向根、权重与局部范围下，接触阈值满足
+$$
+W_*'(0)=-k^2-\frac{k^2A_m+b_m/k^3}{2D}<0.
+$$
+因此，对充分小的正 $t$，有 $W_*(t)<k$，在 $W=k$ 时唯一的最优深度对满足 $v<1$。
+:::
+
+::: proof
+先对约化剖面取时间导数。正则化的外围项在间距为零处没有一阶间距项，方向极小化产生的修正也没有一阶时间项。交换时间与深度的导数后，剖面深度梯度在 $(t,W,r,q)=(0,k,k,k)$ 的时间导数为
+$$
+\left(10Ak^2,\ -k^2 A_m-\frac{b_m}{k^3}\right).
+$$
+沿接触曲线有 $q=r$。深度 Hessian 为 $\mathrm{diag}(10A,2D)$，梯度对 $W$ 的导数为 $(0,-2D)$。对两条驻点方程求导，第一条得到 $r'(0)=-k^2$，第二条给出所述斜率。利用 $3b=2Ak^5$，其负号归结为 $2D+A_m+(2A/3)b_m/b>0$。将系数代入并清去正分母，可在含径向根的有理区间 $[4/5,5/6]$ 上逐项界定所得多项式。严格凸性和次水平集定位把同一驻点分支给出的阈值接回全局最优解。完整证明由 Lean 内核检查。
+:::
+
+
+### 最优深度离开上限的幅度
+
+记 $W_*(t)$ 为接触阈值，$v_*(t,W)$ 为全局最优深度对的上深度，并写 $x_+=\max(0,x)$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-deficit title="接触阈值附近的统一上深度亏量" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit.moving_cap_contact_deficit"}
+沿用 [@thm-app-m-nyman-moving-cap-slope] 的径向根、移动上限与权重。对每个 $0<\epsilon<1$，存在 $(0,k)$ 的邻域，使得邻域内的正尺度 $t$ 满足
+$$
+\begin{aligned}
+(1-\epsilon)t\bigl(W-W_*(t)\bigr)_+
+&\le 1-v_*(t,W) \\
+&\le (1+\epsilon)t\bigl(W-W_*(t)\bigr)_+ .
+\end{aligned}
+$$
+若 $t\downarrow0$ 时 $\bigl(W(t)-k\bigr)/t\to\lambda$，则
+$$
+\frac{1-v_*(t,W(t))}{t^2}\longrightarrow
+\bigl(\lambda-W_*'(0)\bigr)_+ .
+$$
+:::
+
+::: proof
+接触侧的全局最优上深度为 $1$，其中包含阈值等号情形。在内点侧，定位结论将全局最优解的缩放深度放入约化剖面的邻域。方向上的精确极小化将最优性传给约化剖面。此时仿射深度约束严格成立，因此约化梯度为零。局部唯一性给出定义接触曲线时的同一驻点分支 $s(t,W)=(r(t,W),q(t,W))$。
+
+令 $g=q-r$。由零尺度截面 $s(0,W)=(k,W)$ 得 $\partial_Wg(0,k)=1$，且在阈值处有 $g(t,W_*(t))=0$。横向导数的连续性和均值定理把阈值上方的 $g(t,W)$ 夹在 $(1-\epsilon)(W-W_*(t))$ 与 $(1+\epsilon)(W-W_*(t))$ 之间。代入该侧的 $1-v_*=t(q-r)$，再取正部即可覆盖接触侧。沿所述路径，两条割线的斜率之差趋于 $\lambda-W_*'(0)$。对其取正部并应用双侧估计，即得极限。
+:::
+
+估计也涵盖 $W-W_*(t)=o(t)$ 的偏移。取 $W=k$ 时，极限系数为正数 $-W_*'(0)$。若 $\lambda=W_*'(0)$，则 $1-v_*=o(t^2)$。此时接触与否取决于更小尺度上 $W(t)-W_*(t)$ 的符号。
+
+### 上限造成的最小值损失
+
+令 $Q(t,W)$ 为全局最小的方向 Hessian 值。使用同一个上限 $c=\rho/(1-tW)$，把光滑延拓的约化剖面在局部无约束驻点 $s(t,W)$ 处求值，乘以 $t^2$ 后加回公共对角基线，得到比较值 $Q_{\mathrm{stat}}(t,W)$。驻点越过上限时，这个比较值仍由延拓给出。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-value-loss title="上限接触附近的统一最小值损失" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss.moving_cap_contact_value_loss"}
+沿用径向根、权重 $(1,0,t^5)$ 和接触阈值 $W_*(t)$。记 $A=A(\rho,1)$、$D=D(\rho,\rho,1)$、$C=5AD/(5A+D)$。对每个 $0<\epsilon<1$，在 $(0,k)$ 的充分小邻域内，正尺度 $t$ 满足
+$$
+(1-\epsilon)Ct^2\bigl(W_*(t)-W\bigr)_+^2
+\le Q(t,W)-Q_{\mathrm{stat}}(t,W)
+\le (1+\epsilon)Ct^2\bigl(W_*(t)-W\bigr)_+^2 .
+$$
+若 $t\downarrow0$ 时 $(W(t)-k)/t\to\lambda$，则
+$$
+\frac{Q(t,W(t))-Q_{\mathrm{stat}}(t,W(t))}{t^4}
+\longrightarrow C\bigl(W_*'(0)-\lambda\bigr)_+^2 .
+$$
+:::
+
+::: proof
+精确方向约化和定位把全局最小值化为局部约化剖面在 $r\le q$ 上取得的最小值。剖面在零尺度的深度 Hessian 是 $\operatorname{diag}(10A,2D)$。从驻点沿线段作二阶 Taylor 估计。梯度为零，Hessian 的连续性和正定性给出相对于 $5A(\Delta r)^2+D(\Delta q)^2$ 的双侧估计。
+
+设 $d=(r_s-q_s)_+$ 为驻点的约束违反量。把驻点移到可行域的加权最小代价是 $Cd^2$。当 $d>0$ 时，最优增量为 $(-Dd/(5A+D),5Ad/(5A+D))$，其深度恰在边界。当 $d=0$ 时，零增量已可行。由横向导数和阈值处的等式，$d$ 在阈值下方等价于 $W_*(t)-W$，并可取得任意小的相对误差。乘回 Hessian 值中的 $t^2$ 即得一致估计。沿给定路径，$(W_*(t)-W(t))/t$ 趋于 $W_*'(0)-\lambda$，取正部和平方即得极限。
+:::
+
+当 $W\ge W_*(t)$ 时，$Q=Q_{\mathrm{stat}}$。阈值等号同时属于上深度接触情形。损失比较始终在同一移动上限和同一权重下进行。
+
+### 最优深度对的位移
+
+沿用最小值损失估计的移动上限参数。记 $s(t,W)$ 为同一上限下约化剖面的局部驻点，$z_*(t,W)$ 为一个全局 Hessian 极小解的缩放深度对。令
+$$
+b=\frac{(-D,5A)}{5A+D},\qquad d_*=(W_*(t)-W)_+ .
+$$
+两个坐标分别是缩放半间隙 $r$ 和缩放均值亏量 $q$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-displacement title="最优深度对的统一位移估计" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDisplacement.moving_cap_contact_displacement"}
+阈值 $W_*$ 在零尺度处为 $C^2$。正尺度 $t$ 在接触附近时，所有全局极小解都取得同一深度对，且上深度等于一当且仅当 $W\le W_*(t)$。
+
+对每个 $\epsilon>0$，在 $(0,k)$ 的充分小邻域内，正尺度 $t$ 的每个全局极小解都满足
+$$
+\|z_*-s-d_*b\|_\infty\le \epsilon d_* .
+$$
+若 $t\downarrow0$ 时 $(W(t)-k)/t\to\lambda$，则
+$$
+\frac{z_*(t,W(t))-s(t,W(t))}{t}\longrightarrow (W_*'(0)-\lambda)_+ b .
+$$
+:::
+
+::: proof
+记 $d=(r_s-q_s)_+$、$P=s+db$，令二次型 $R(u,v)=5Au^2+Dv^2$。展开二次型并利用可行性 $r\le q$，得到 $R(z-s)\ge R(P-s)+R(z-P)$。最优深度与可行投影处都适用相对 Taylor 估计，再利用极小性，得到 $R(z_*-P)\le 2\delta R(P-s)/(1-\delta)$，其中比较误差 $\delta>0$ 可任取充分小。由 $R(P-s)=Cd^2$ 及二次型对最大范数平方的控制，投影误差任意小于 $d$ 的给定正倍数。横向估计允许以任意小的相对误差将 $d$ 换成 $d_*$。沿给定路径有 $d_*/t\to (W_*'(0)-\lambda)_+$，归一化误差趋于零。
+:::
+
+阈值处及以上的缩放深度对等于同一上限下的驻点。阈值以下的主导修正使缩放半间隙减小、缩放均值亏量增大。估计适用于所述径向根模型和权重。
+
+### 接触乘子与局部最小值的敏感性
+
+沿用同一上限和权重。记 $F=F_{t,W}$ 为约化剖面，$z_*=(r_*,q_*)$ 为最优的缩放深度对，并设 $C=5AD/(5A+D)$、$d_*=(W_*(t)-W)_+$。对充分靠近 $(0,k)$ 的每个固定 $(t,W)$，取 $t>0$，在 $(k,k)$ 附近的固定开球内对 $r-q\le u$ 取 $F$ 的下确界 $V(u)$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-multiplier title="接触乘子与约束松弛的敏感性" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier.moving_cap_contact_multiplier"}
+最优深度处的梯度为 $\nabla F(z_*)=(-\mu,\mu)$，其中 $\mu\ge0$，且 $\mu(r_*-q_*)=0$。对每个 $\epsilon>0$，在充分小的邻域内且 $t>0$ 时，
+$$
+|\mu-2C d_*|\le\epsilon d_* .
+$$
+可以选取开球使得 $V(0)=F(z_*)$ 且 $V'(0)=-\mu$。在接触阈值处及阈值以上，该导数为零。
+:::
+
+::: proof
+两个可行切向 $\pm(1,1)$ 上的方向导数均非负，因此两个梯度分量相加为零。沿内向 $(0,1)$ 的导数给出 $\mu$ 的符号，严格可行时两个分量均为零。驻点对的梯度为零，接触附近的深度 Hessian 趋于 $\operatorname{diag}(10A,2D)$。结合统一位移估计可得 $\mu=2D(5A/(5A+D))d_*+o(d_*)$，余项满足所述估计。
+
+由凸支撑平面与互补条件得到 $F(z_*)-\mu u\le V(u)$。当 $u$ 充分接近零时，无论正负，$z_*+u(1,0)$ 均在开球内且满足扰动后的约束。该点的值为 $F(z_*)-\mu u+o(|u|)$，从而得到双侧导数。
+:::
+
+这里仅扰动仿射约束。实际深度上限也进入剖面，对该上限求导还需剖面对参数的导数。乘子的这一解释对应 Boyd 与 Vandenberghe 第 5.6.3 节的局部敏感性关系。 [《凸优化》](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
@@ -455,8 +600,6 @@ $$
 在为 $I_g$ 选出的样本处，逐点方向增益减去 $t^5$ 给出 $I_g-I$ 的下界。在为 $I$ 选出的样本处，逐点增益加上 $t^5$ 给出上界。除以 $t^4$ 后，两界有共同极限。Lean 验证了基于近似最小点的比较。
 :::
 
-这给出两个深度优化下确界的相对展开。任一下确界的绝对四阶展开仍是开放问题。
-
 ## 两个下确界具有相同的三阶修正
 
 ::: {.theorem #thm-app-m-nyman-cubic-depth-infima title="径向阈值处的共同三阶修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/CubicDepthInfima.cubic_depth_infima"}
@@ -475,4 +618,82 @@ $$
 对 $I_g$ 取误差小于 $t^5$ 的可行近似最小点。局部化给出 $r,q\to z$，可行性给出 $q\ge r>0$。由 $d(1)>0$，主项 $a(1)r^2+d(1)q^2+b(1)/r^3$ 至少为 $P$，而在恢复深度 $(1-2tz,1)$ 上恰等于 $P$。两条路径分别给出归一化下确界的上下界，且极限相同。相对四阶增益给出 $(I_g-I)/t^3\to0$，故联合下确界具有同一三阶系数。
 :::
 
-两个下确界各自的四阶系数仍未确定。
+## 两个下确界各自的四阶系数
+
+::: {.theorem #thm-app-m-nyman-quartic-depth-infima title="两个下确界的四阶系数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/QuarticDepthInfima.quartic_depth_infima"}
+沿用 [@thm-app-m-nyman-cubic-depth-infima] 的径向阈值、权重 $(1,0,t^5)$、最小点 $z$ 以及系数 $P$ 和 $L$。正最小点 $z$ 唯一，满足 $2(a(1)+d(1))z^5=3b(1)$。当 $t,r>0$ 且 $2tr<1$ 时，将深度 $(1-2tr,1)$ 处的反对角 Hessian 扣除 $f(1)$ 并除以 $t^2$。记 $S$ 为所得函数的延拓。对每个 $r>0$，$S$ 在 $(0,r)$ 附近为 $C^3$，且 $S(0,r)=F_0(r)$。令 $U(r)=\partial_tS(0,r)$、$V(r)=\tfrac12\partial_{tt}S(0,r)$，有 $U(z)=L$。对 $r>0$，关于 $t$ 的一次系数及其在 $z$ 处的导数为
+$$
+U(r)=-r^3\bigl(a'(1)+d'(1)\bigr)-\frac{b'(1)}{r^2},\qquad
+M=U'(z)=-3z^2\bigl(a'(1)+d'(1)\bigr)+\frac{2b'(1)}{z^3}.
+$$
+四阶系数为
+$$
+Q=V(z)-\frac{M^2}{2F_0''(z)},\qquad
+F_0''(z)=2(a(1)+d(1))+\frac{12b(1)}{z^5}>0.
+$$
+当 $t\downarrow0$ 时，商 $(J(t)-f(1)-t^2P-t^3L)/t^4$ 对 $J=I_g$ 趋于 $Q$，对 $J=I$ 趋于 $Q-K^2/G$，其中 $K<0$ 与 $G>0$ 沿用 [@thm-app-m-nyman-global-directional-gain]，故联合下确界的四阶系数严格小于受限下确界的系数。
+:::
+
+::: proof
+令 $r=g/t$、$q=(1-m)/t$。锚点的精确分解和去除极点后的外层 Hessian 给出了 $(t,r,q)=(0,z,z)$ 附近光滑的归一化 Hessian。它在零时刻取值 $a(1)r^2+d(1)q^2+b(1)/r^3$，故在 $(0,z,z)$ 处关于 $q$ 的偏导数为 $2zd(1)>0$。固定 $t,r$ 后，目标在该点附近随 $q$ 增大。可行性给出 $q\ge r$。对足够小的正 $t$ 和 $z$ 附近的 $r$，取 $q=r$ 仍可行。
+
+固定边界上的 $r>0$，三阶路径公式给出 $S(t,r)$ 在零处的右斜率。由 $S$ 的光滑性，该斜率等于 $U(r)$。对 $U$ 关于 $r$ 求导并取 $r=z$，得到 $M$。
+
+在这条边界上，驻点方程 $\partial_rS(t,y(t))=0$ 有光滑解 $y(0)=z$。对 $r$ 的二阶导数为正，保证该分支局部最小，且 $y'(0)=-M/F_0''(z)$。在分支上取可行试值，为 $I_g$ 给出上界。误差小于 $t^5$ 的可行近似最小点位于 $(0,z,z)$ 附近。先将它移到边界，再移到驻点分支，两步都不会增大目标。因此试值 Hessian 与 $I_g$ 的差至多为 $t^5$。
+
+设 $W(t)=S(t,y(t))$。由驻点方程得 $W'(t)=\partial_tS(t,y(t))$，再求导得到 $W''(0)/2=Q$。共同三阶极限给出 $W'(0)=L$。比较误差除以 $t^4$ 后趋于零，相对方向增益给出 $I$ 的四阶系数。
+:::
+
+## 反对角方向的下确界由唯一深度对达到
+
+::: {.theorem #thm-app-m-nyman-restricted-depth-attainment title="唯一的受限深度最小点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/RestrictedDepthAttainment.restricted_depth_attainment"}
+沿用 [@thm-app-m-nyman-quartic-depth-infima] 的径向阈值、权重 $(1,0,t^5)$ 与反对角方向的归一化 Hessian。存在在零处为 $C^2$ 的深度比例 $y$，满足
+$$
+y(0)=z,\qquad y'(0)=-\frac{M}{F_0''(z)}.
+$$
+同一分支在零的双侧邻域内满足 $\partial_rS(t,y(t))=0$。对每个足够小的 $t>0$，可行深度对 $x_t=(1-2ty(t),1)$ 达到 $I_g(t)$。所有其他可行深度对在该方向的 Hessian 都严格更大。因此最优半间隙为 $tz-t^2M/F_0''(z)+o(t^2)$。
+:::
+
+::: proof
+有限尺度的深度估计适用于所有取值低于 $I_g(t)+t^5$ 的可行深度对。它们相对联合下确界的归一化超额受
+$$
+t+\frac{I_g(t)-I(t)+t^5}{t^2P}
+$$
+所控制。由 [@thm-app-m-nyman-global-directional-gain]，该上界趋于零。因此对固定的足够小正 $t$，整个次水平集的 $(g/t,(1-m)/t)$ 一致接近 $(z,z)$。
+
+在此子水平集内，若 $q=(1-m)/t>r$，固定 $r=g/t$ 并将 $q$ 降到可行边界 $q=r$ 会严格降低 Hessian。归一化边界 Hessian 在 $(0,z)$ 附近关于 $r$ 的二阶导数为正，所以驻点分支 $y(t)$ 的取值严格小于其他邻近边界点。对 $\partial_rS(t,y(t))=0$ 隐式求导即得 $y'(0)$ 的公式。
+
+取值任意接近下确界的可行深度对都落在上述次水平集内。比较给出 $H_t(x_t)\le I_g(t)$，可行性给出反向不等式。次水平集内仅 $q=r=y(t)$ 能取等，集外的取值至少为 $I_g(t)+t^5$。
+:::
+
+这个结论适用于径向阈值处足够小的正尺度和固定反对角方向。
+
+## 联合最小点与深度位移
+
+若方向也参与最小化，深度对仍落在同一条端点边界上。变化发生在单位方向及沿边界的最优深度比例。
+
+::: {.theorem #thm-app-m-nyman-joint-depth-direction title="联合最小点与反对角最小点的位移" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/JointDepthDirection.joint_depth_direction_attainment"}
+沿用 [@thm-app-m-nyman-quartic-depth-infima] 的径向阈值、权重 $(1,0,t^5)$ 和归一化。允许深度取 $0<u<v\le 1$，方向取欧氏单位圆。令 $e_m=(1,1)/\sqrt2$，$e_g=(-1,1)/\sqrt2$。对每个充分小的 $t>0$，联合下确界 $I(t)$ 由唯一深度对 $(1-2ty_J(t),1)$ 达到，达到最小值的方向恰为 $d_t$ 和 $-d_t$。取 $d_t=a(t)e_m+\beta(t)e_g$，其中 $\beta(t)>0$。若 $y_g$ 是 [@thm-app-m-nyman-restricted-depth-attainment] 的实际反对角最优分支，则 $y_J,y_g$ 在零处均为 $C^2$，并满足
+
+$$
+y_J(0)=y_g(0)=z,\qquad
+y_J'(0)=y_g'(0)=-\frac{M}{F_0''(z)}.
+$$
+
+以 [@thm-app-m-nyman-global-directional-gain] 的混合项系数 $K$ 和碰合时的对角差 $G$ 记号，当 $t\downarrow 0$ 时有
+
+$$
+\frac{a(t)}{t^2}\longrightarrow -\frac{K}{G},
+\qquad
+\frac{y_J(t)-y_g(t)}{t^2}\longrightarrow
+\frac{4K^2}{z G F_0''(z)}.
+$$
+:::
+
+::: proof
+在联合下确界加 $t^5$ 以下的整个次水平集，两个缩放后的深度坐标一致趋于 $z$。此处方向 Hessian 的对角差保持为正，混合项可写成 $t^2$ 乘一个光滑函数。对单位圆精确最小化得到两个相反的方向，并从反对角 Hessian 中减去 $t^4$ 乘一个光滑函数。除以 $t^2$ 后，这项修正保留了零尺度的亏量导数和径向驻点方程的一阶导数。因此在该次水平集内，比较把最优深度推到端点边界，再由沿边界的正二阶导数确定唯一径向最小点。
+
+零尺度的方向增益系数在边界上随半间隙比例 $r$ 按 $K^2(r/z)^4/G$ 变化。比较两条驻点方程，并在它们之间应用中值定理，得到位移的极限系数。完整证明由 Lean 内核检查。
+:::
+
+两条分支对应的上深度都等于 $1$。联合最小点的下深度比受限最小点的下深度小 $8K^2t^3/(zGF_0''(z))+o(t^3)$。这项比较适用于有帽 $1$、径向阈值和上述权重路径下的充分小正尺度。

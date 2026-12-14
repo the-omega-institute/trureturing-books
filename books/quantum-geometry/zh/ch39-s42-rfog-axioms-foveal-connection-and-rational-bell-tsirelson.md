@@ -4,7 +4,7 @@
 
 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md) 给出八分弧元（`Octarcon` / `Klein64`）的结构蓝图。从有理射线可以导出哪些几何性质？要用它们构造有限动力学模型，还须指定哪些条件？
 
-**有理折叠弧元几何动力学（`RFOG`）**分三步展开。首先，[§39.12.1](#sec-ch39-42-1) 从母模型导出有理载体、平方折叠与格拉姆非负性（I–III）。折叠中的 $\mathbb{F}_{64}$ 有限读出与克莱因奇偶约定，以及射流与深度条件（IV）、观察协议（V），均由模型选定。在完整有理代表元上，倒数反演保持折叠弦距平方，免除零的中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 在 $w=0$ 处仍非奇异，给出射影速度阻尼与非阿贝尔托马斯—维格纳进动。选定的八分格量化器在 $r\ge15$ 时读到最高标量壳，$r\ge16$ 时统一读到同一终末格。第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项观测方案与四层认识论审计，交棒本章收官巅峰[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；有限读出、奇偶约定、条件 IV–V、`Octarcon-64` 工程范式与三项观测方案标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
+**有理折叠弧元几何动力学（`RFOG`）**分三步展开。首先，[§39.12.1](#sec-ch39-42-1) 从母模型导出有理载体、平方折叠与格拉姆非负性（I–III）。折叠中的 $\mathbb{F}_{64}$ 有限读出与克莱因奇偶约定，以及射流与深度条件（IV）、观察协议（V），均由模型选定。在完整有理代表元上，倒数反演保持折叠弦距平方，免除零的中央凹旋子联络 $p \ominus_{\mathcal{Q}} a := \overline{a}\cdot p$ 在 $w=0$ 处仍非奇异；它在仿射卡上是转动合成的吉布斯向量律，相对论的速度合成与托马斯—维格纳转动则来自滤波的有序复合。选定的八分格量化器在 $r\ge15$ 时读到最高标量壳，$r\ge16$ 时统一读到同一终末格。第二，在[§39.12.2](#sec-ch39-42-2)转入单枚 `Octarcon` 的三刀二进制寄存器 $\mathcal{H}_{\mathrm{Oct}} \cong \mathbb{Q}^8$，沿勾股数组对合算符与佩尔近等腰旋子阶梯推导出纯有理贝尔—齐雷尔松纠缠律 $\langle\mathcal{C}\rangle_\eta = \frac{a+b}{c}(2-\eta)$、平方上确界 $\langle\mathcal{C}\rangle_0^2 = 8 - \frac{4(a-b)^2}{c^2} \nearrow 8$ 以及固定 $(3,4,5)$ 测量读到经典界的捏合率 $\eta_c = \frac{4}{7}$；第三，在[§39.12.3](#sec-ch39-42-3)确立 `Octarcon-64` 零除零齐次整数计算工程范式、三项观测方案与四层认识论审计，交棒本章收官巅峰[§39.13](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md)（在本版锁文件解析出的提交下，十二条 `axioms = []` 零公理定理佩蓝色 **`LEAN ✓ · 无公理`** 归入 [@thm-ch39-rfog-omega-axiom-free-anchors]，十六条通用冻结定理佩绿色 **`LEAN ✓`** 归入 [@thm-ch39-rfog-spinor-holonomy-bell-pell-anchors]；希尔伯特—托马斯—维格纳—贝尔—CHSH—齐雷尔松—兰道经典文献归入 **`文献结果`**；折叠度规、中央凹旋子输运与佩尔 CHSH 账本标 **`手工推导` / `NUM`**；有限读出、奇偶约定、条件 IV–V、`Octarcon-64` 工程范式与三项观测方案标 **`MODEL`**；类空分离多原胞原生贝尔实现与连续统三大量化桥严格标红为 **`OPEN`**）。
 
 ---
 
@@ -106,7 +106,7 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
 | $r = 3$（紫外／外区阈值） | $-\frac{4}{5}$ | $\frac{9}{10}$ | $\frac{1}{10} < \frac{1}{8} = \varepsilon_{\mathrm{self}}$ | 跨入喉道邻域（弦距平方跌破 $\frac{1}{8}$） |
 | $r \ge 15$（超视界喉壳） | $\le -\frac{112}{113} < -\frac{7}{8}$ | $\ge \frac{225}{226}$ | $\le \frac{1}{226} \ll \frac{1}{8}$ | 最高标量壳 $b_w=7$。$r>8+\sqrt{63}$ 时全归终末格 `(7,0,0,0)`，包括 $r\ge16$。 |
 
-2. **免除零内禀中央凹旋子联络（Foveal Spinor Connection）与托马斯—维格纳进动**：传统球极坐标卡在赤道喉道 $w = 0$（如 `throatInf = [0 : 1 : 2 : -1]`）处因除以 $w$ 而触发除零崩溃。在 `RFOG` 中，观察者将注视焦点移至旋量 $a = [w_a : \mathbf{x}_a] \neq \mathbf{0}$ 的重定心变换直接定义为无除法的**四元数共轭左乘联络**：
+2. **免除零内禀中央凹旋子联络（Foveal Spinor Connection）：转动合成的吉布斯向量律，及其与相对论速度合成的对照**：传统球极坐标卡在赤道喉道 $w = 0$（如 `throatInf = [0 : 1 : 2 : -1]`）处因除以 $w$ 而触发除零崩溃。在 `RFOG` 中，观察者将注视焦点移至旋量 $a = [w_a : \mathbf{x}_a] \neq \mathbf{0}$ 的重定心变换直接定义为无除法的**四元数共轭左乘联络**：
 
    $$
    p \ominus_{\mathcal{Q}} a \;:=\; \overline{a}\cdot p \;=\; \bigl[\,w_a w_p + \mathbf{x}_a \cdot \mathbf{x}_p \;:\; w_a\mathbf{x}_p - w_p\mathbf{x}_a - \mathbf{x}_a \times \mathbf{x}_p\,\bigr].
@@ -122,7 +122,17 @@ I–III 给出从母模型导出的有理载体、平方折叠与格拉姆非负
    \mathbf{u}_{p \ominus_{\mathcal{Q}} a} \;=\; \frac{\mathbf{u}_p - \mathbf{u}_a - \mathbf{u}_a \times \mathbf{u}_p}{1 + \mathbf{u}_a \cdot \mathbf{u}_p},
    $$
 
-   其中分母 $1 + \mathbf{u}_a\cdot\mathbf{u}_p$ 给出射影相对论速度合成阻尼，而分子中非交换四元数虚部乘积贡献的反对称叉乘项 $-\mathbf{u}_a \times \mathbf{u}_p$ 则在不假定闵可夫斯基助推矩阵的前提下，自动生成非共线连续重定心回路上的**托马斯—维格纳自旋进动（Thomas–Wigner Precession）**与球面**贝里和乐相位（Berry Holonomy）**！
+   这是转动合成的吉布斯向量律，即罗德里格斯—吉布斯向量的合成律（`手工推导`）。把 $[1 : \mathbf{u}]$ 读作绕 $\mathbf{u}$ 方向转过角 $\theta$ 的旋子，$\lVert\mathbf{u}\rVert = \tan\frac{\theta}{2}$，则 $\overline{a}\cdot p$ 是 $a$ 的逆转动与 $p$ 的转动的合成，共线时上式化为正切差角公式 $\tan\frac{\theta_p - \theta_a}{2} = \frac{u_p - u_a}{1 + u_a u_p}$。分母 $1 + \mathbf{u}_a\cdot\mathbf{u}_p$ 与反对称叉乘项 $-\mathbf{u}_a \times \mathbf{u}_p$ 都出自四元数乘法，属于转动，叉乘项记录两个转动不可交换。
+
+   取共线吉布斯坐标 $u_a=\frac12$、$u_p=-\frac12$，其相对吉布斯坐标为 $-\frac43$。另取普通速度 $v_a=\frac12$、$v_p=-\frac12$，以光速为单位，则相对速度为 $\frac{v_p-v_a}{1-v_a v_p}=-\frac45$。重定心 $p \mapsto \overline{a}\cdot p$ 是左平移，把端点比值当作边输运时，闭路上的因子逐一抵消（[§39.13.2](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2)），所以这条规则自身不产生进动。
+
+   相对论的合成出现在滤波一侧（[@rem-ch39-axiom-omega-tier2-velocity-and-de-sitter]，[§39.10.2](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md#sec-ch39-40-2)）。对纯虚四元数 $w$，记 $F_w(q) := q - w\,q\,i$；取 $w = \nu n$ 时它就是强度为 $\nu$、轴为 $n$ 的滤波 $I + \nu\,n\cdot\sigma$ 写在四元数上（Lean 以 $-k$ 为滤波轴陈述这一对应，[`spinCoords_filter_neg_k`](lean:D5/S3/Geometry/Lorentz/QuaternionBlochCenter.spinCoords_filter_neg_k)；对 $q$ 与 $w$ 同时施加 $x\mapsto(1-j)x(1-j)^{-1}$，把右轴 $-k$ 换到 $i$，`手工推导`）。设 $\lVert w_1\rVert, \lVert w_2\rVert < 1$，先作用 $F_{w_2}$、再作用 $F_{w_1}$，并记 $c := 1 - w_1 w_2 = (1 + w_1\cdot w_2) - w_1\times w_2$，则 $c \neq 0$，且
+
+   $$
+   F_{w_1}F_{w_2} \;=\; L_c \circ F_m \;=\; F_{m'} \circ L_c, \qquad m \;=\; c^{-1}(w_1 + w_2), \qquad m' \;=\; (w_1 + w_2)\,c^{-1} \;=\; c\,m\,c^{-1},
+   $$
+
+   其中 $L_c$ 是左乘 $c$；$m$ 仍是纯虚四元数，$\lVert m\rVert < 1$，并且 $\lVert c\rVert^2\bigl(1 - \lVert m\rVert^2\bigr) = \bigl(1 - \lVert w_1\rVert^2\bigr)\bigl(1 - \lVert w_2\rVert^2\bigr)$（[`ordered_factors`](lean:D5/S3/Geometry/Lorentz/QuaternionBoostFactor.ordered_factors)、[`ordered_polar_factor`](lean:D5/S3/Geometry/Lorentz/QuaternionBoostFactor.ordered_polar_factor)、[`ordered_outgoing_factor`](lean:D5/S3/Geometry/Lorentz/QuaternionBoostFactor.ordered_outgoing_factor)，`LEAN ✓`）。两次滤波因而合成一次滤波再接一个转动。叉乘项 $-w_1\times w_2$ 落在转动因子 $c$ 里：$c/\lVert c\rVert$ 是托马斯—维格纳转动，转角 $\theta_W$ 满足 $\tan\frac{\theta_W}{2} = \frac{\lVert w_1\times w_2\rVert}{1 + w_1\cdot w_2}$，与 [@thm-two-boost-wigner-image] 的半转角一致（`手工推导`）。$m$ 是转动之前的半速度，$m'$ 是完整复合输出的半速度。共线时 $c$ 是实数，没有转动，$m = m' = \frac{\nu_1 + \nu_2}{1 + \nu_1\nu_2}\,n$。把 $(I + w_1\cdot\sigma)(I + w_2\cdot\sigma)$ 作用在布洛赫球心上，只要 $c \neq 0$，归一化输出的布洛赫向量就是 $\frac{2\,m'}{1 + \lVert m'\rVert^2}$（[`outgoing_center`](lean:D5/S3/Geometry/Lorentz/QuaternionBlochCenter.outgoing_center)，`LEAN ✓`），它等于两个速度 $\mathbf{v}_j = \frac{2w_j}{1 + \lVert w_j\rVert^2}$ 的爱因斯坦和 $\mathbf{v}_1 \oplus \mathbf{v}_2$（`手工推导`，与该注记所引的文献结果一致）。例如 $w_1 = \frac{i}{2}$、$w_2 = \frac{j}{2}$ 给出 $c = 1 - \frac{k}{4}$、$m = \frac{6i + 10j}{17}$、$m' = \frac{10i + 6j}{17}$，输出布洛赫向量 $\frac{4}{5}i + \frac{12}{25}j$：后作用的速度 $\frac{4}{5}i$ 不变，先作用的速度 $\frac{4}{5}j$ 乘上 $\gamma^{-1} = \frac{3}{5}$，转角满足 $\tan\frac{\theta_W}{2} = \frac{1}{4}$（`NUM`）。对相对滤波序列 $F_{-w_a}F_{w_p}$，记 $c=1+w_a w_p$、$s=w_p-w_a$。转动之前的滤波半速度为 $c^{-1}s$。整个序列作用于球心所得的普通速度为 $\frac{2m^\prime}{1+\lVert m^\prime\rVert^2}$，其中 $m^\prime=sc^{-1}$。共线时两种半速度相等，带符号值为 $\frac{\nu_p-\nu_a}{1-\nu_a\nu_p}$。例如 $w_a=i/2$、$w_p=-i/2$ 时，半速度为 $-4i/5$，普通速度为 $-40i/41$。把吉布斯律的叉乘项称作托马斯—维格纳进动，只是两条公式形状上的类比（`MODEL`）。
 
 3. **等距旋子群 $\mathrm{PSO}(4, \mathbb{Q})$ 对比共形中央凹变焦族 $\mathrm{Conf}(\mathbb{F}_{64})$**：双侧有理四元数旋子作用与跨喉道莫比乌斯换列重整严格分掌“刚体旋转”与“尺度变焦”两套对称群：
 
@@ -241,12 +251,12 @@ $$
 | $\mathbf{u} = (2,-1,3),\; \mathbf{v} = (1,4,-2)$ | $\Phi(\mathbf{u}) = (-\frac{13}{15}, \frac{4}{15}, -\frac{2}{15}, \frac{6}{15}),\; \Phi(\mathbf{v}) = (-\frac{10}{11}, \frac{1}{11}, \frac{4}{11}, -\frac{2}{11})$ | $\Phi_0(\mathbf{u}) = -\frac{13}{15}$ | $\frac{51}{15 \times 22} = \mathbf{\frac{17}{110}}$ |
 | $\mathcal{I}(\mathbf{u}) = (\frac{1}{7},-\frac{1}{14},\frac{3}{14}),\; \mathcal{I}(\mathbf{v}) = (\frac{1}{21},\frac{4}{21},-\frac{2}{21})$ | $\Phi(\mathcal{I}(\mathbf{u})) = (+\frac{13}{15}, \frac{4}{15}, -\frac{2}{15}, \frac{6}{15}),\; \Phi(\mathcal{I}(\mathbf{v})) = (+\frac{10}{11}, \frac{1}{11}, \frac{4}{11}, -\frac{2}{11})$ | $\Phi_0(\mathcal{I}(\mathbf{u})) = +\frac{13}{15} = -\Phi_0(\mathbf{u})$ | $\frac{51/(14\times 21)}{(15/14)(22/21)} = \mathbf{\frac{17}{110}}$ |
 
-2. **$w = 0$ 视界喉道免除零中央凹输运与托马斯进动账本**：取焦点旋量 $a_{\mathrm{foc}} = (1, 2, 0, 0)$（$\lVert a_{\mathrm{foc}}\rVert^2 = 5$）、事件点 $p_{\mathrm{ev}} = (1, 0, 3, 0)$（$\lVert p_{\mathrm{ev}}\rVert^2 = 10$）与赤道喉道点 $t_\infty = (0, 1, 2, -1)$（$w = 0$，$\lVert t_\infty\rVert^2 = 6$）：
+2. **$w = 0$ 视界喉道免除零中央凹输运与叉乘项账本**：取焦点旋量 $a_{\mathrm{foc}} = (1, 2, 0, 0)$（$\lVert a_{\mathrm{foc}}\rVert^2 = 5$）、事件点 $p_{\mathrm{ev}} = (1, 0, 3, 0)$（$\lVert p_{\mathrm{ev}}\rVert^2 = 10$）与赤道喉道点 $t_\infty = (0, 1, 2, -1)$（$w = 0$，$\lVert t_\infty\rVert^2 = 6$）：
 
 | 重定心运算 $\cdot \ominus_{\mathcal{Q}} a_{\mathrm{foc}}$ | 输出齐次整四元数 $\overline{a}_{\mathrm{foc}}\cdot(\cdot)$ | 模方乘积核验 | 物理与几何意义 |
 | :--- | :---: | :---: | :--- |
 | $a_{\mathrm{foc}} \ominus_{\mathcal{Q}} a_{\mathrm{foc}}$ | $\mathbf{(5, 0, 0, 0)} \equiv [1:0:0:0]$ | $25 = 5 \times 5$ | 焦点一步精确自归中至中央凹原点 |
-| $p_{\mathrm{ev}} \ominus_{\mathcal{Q}} a_{\mathrm{foc}}$ | $\mathbf{(1, -2, 3, -6)}$ | $50 = 5 \times 10$ | 平面输入 $(x_a=2,y_p=3)$ 激发出非阿贝尔托马斯项 **$z = -6 \neq 0$** |
+| $p_{\mathrm{ev}} \ominus_{\mathcal{Q}} a_{\mathrm{foc}}$ | $\mathbf{(1, -2, 3, -6)}$ | $50 = 5 \times 10$ | 平面输入 $(x_a=2,y_p=3)$ 经不可交换的叉乘项得到 **$z = -6 \neq 0$** |
 | $t_\infty \ominus_{\mathcal{Q}} a_{\mathrm{foc}}$ | $\mathbf{(2, 1, 0, -5)}$ | $30 = 5 \times 6$ | $w=0$ 赤道喉道全程零除法，$\kappa = \frac{30^2}{50\times 30} = \mathbf{\frac{3}{5}} \equiv \kappa(p_{\mathrm{ev}}, t_\infty)$ |
 
 3. **均匀种子 $\eta = \frac{1}{3}$ 纯度—熵分账与视界硬底线**：对均匀叠加种子 $\boldsymbol{\psi}_{\mathrm{uni}} = [1,1,1,1,1,1,1,1]^\top$（$N^2 = 8, D_4 = 8$），纯度与曲率熵满足显式有理公式：
@@ -289,7 +299,7 @@ $$
 
 2. **第二层——外部经典文献与有限精确算术边界（`文献结果` + `手工推导` / `NUM`）**：循环域乘法上边缘希尔伯特定理 90 源出 D. Hilbert（*Jahresber. Deutsch. Math.-Verein.* **4**, 175–546, 1897, Satz 90）；旋量与扭量几何及非共线洛伦兹助推自旋进动见 É. Cartan（1913）、P. A. M. Dirac（1928）、R. Penrose（1967）、L. H. Thomas（*Nature* **117**, 514, 1926）与 E. P. Wigner（*Ann. of Math.* **40**, 149–204, 1939）；局域隐变量不等式、量子齐雷尔松界与对合算符平方代数见 J. S. Bell（*Physics* **1**, 195–200, 1964）、J. F. Clauser, M. A. Horne, A. Shimony & R. A. Holt（*Phys. Rev. Lett.* **23**, 880–884, 1969）、B. S. Cirel'son［Tsirelson］（*Lett. Math. Phys.* **4**, 93–100, 1980）与 L. J. Landau（*Phys. Lett. A* **120**, 54–56, 1987），二进制浮点与锥形精度替代格式见 `IEEE Std 754` 及 J. L. Gustafson & I. T. Yonemoto（2017），以上归入 **`文献结果`**；而四元数希尔伯特 90 折叠度规闭式、倒数反演等距、中央凹共轭联络、单胞 $\mathbb{Q}^8$ 上勾股 CHSH 迹公式与 [@ex-ch39-rfog-foveal-transport-and-pell-chsh-audit] 全部有理账本属 **`手工推导` / `NUM`**；
 
-3. **第三层——模型及其观测方案（`MODEL`）**：`RFOG` 的动力学模型（[@def-ch39-rfog-five-axiom-and-foveal-spinor-model]）和 `Octarcon-64` 工程范式属于这一层。上表给出三项观测方案，本节目前没有无拟合、可用来区分模型与标准理论的定量预测。CHSH 项已能从给定的 $C$ 计算，回声和低多极矩项还需要上表所列的动力学及观测输入。
+3. **第三层——模型及其观测方案（`MODEL`）**：`RFOG` 的动力学模型（[@def-ch39-rfog-five-axiom-and-foveal-spinor-model]）和 `Octarcon-64` 工程范式属于这一层。上表给出三项观测方案，本节目前没有无拟合、可用来区分模型与标准理论的定量预测。有限门数和细分层数目前还缺一条到可实现测角的选择规则。保持原测角公式与纯贝尔种子，分别给定 $C=13$ 与 $C=29$，由 [@thm-ch39-rational-chsh-cutoff] 得平方读数上限 $196/25$ 与 $6724/841$，距 $8$ 分别为 $4/25$ 与 $4/841$。能独立确定实验中允许的测角，才能把其中一个数用作物理检验。回声和低多极矩还需要上表所列的动力学及观测输入。
 
 4. **第四层——四大红色未闭合开放问题（`OPEN`）**：
    - 不预设单胞内部三刀张量积分解、直接从类空分离多枚原胞比较动力学涌现非定域贝尔违背（承接[§30.12.4](ch30-s12-quantum-spacetime-prototile-and-attention-operator.md#sec-ch30-12-4)）；
