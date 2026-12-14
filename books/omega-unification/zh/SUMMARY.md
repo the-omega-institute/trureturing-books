@@ -262,6 +262,7 @@
       - [原生源保持回返的逐点渐近](appendix-h-native-pointwise-return.md)
       - [原生门逐因子对半后的路径、时钟与平稳律](appendix-a-native-factor-halving.md)
         - [原生半步边流的唯一缩放与共用权](appendix-h-native-weight-canonicality.md)
+          - [全局原始钟下零点绝对高度的均值与增益](appendix-h-native-raw-mean-and-gain.md)
       - [全局原始钟下零点绝对高度的尾概率](appendix-h-native-mark-tails.md)
     - [固定原生轨道的统一负反射证书](appendix-h-native-uniform-reflection-certificate.md)
     - [H.2.2 具有正反射型的随机化 Hopf 读数](appendix-h-randomized-hopf-readout.md)
