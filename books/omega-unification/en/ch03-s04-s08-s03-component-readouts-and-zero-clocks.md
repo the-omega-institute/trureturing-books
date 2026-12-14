@@ -842,7 +842,7 @@ The table allows freely chosen rational retention labels $R=1/2+x/8$. Requiring 
 
 **Which moments can a given address base reproduce with one native clock speed per address?** The freely chosen rational labels of [@thm-ou-klein64-quadrature-exact-degree-seven] match through degree seven on 64 addresses. Keep the same uniform target and require each label to be the first coordinate of a rational point on the unit circle. As the address count grows through powers of the base, the attainable degree is determined by the prime divisors of that base.
 
-::: {.theorem #thm-ou-native-circle-radix status="written-proof" proof="pf-ou-native-circle-radix" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7432621902 and 7432558528" request="https://github.com/the-omega-institute/trureturing-requests/issues/1562" title="Exact native-circle moments by address base"}
+::: {.theorem #thm-ou-native-circle-radix lean="D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix.exact_native_circle_radix" title="Exact native-circle moments by address base"}
 Let $X$ be uniform on $I=[(4-\sqrt7)/8,(4+\sqrt7)/8]$. Each equally probable address carries one speed $r_i=C(\nu_i)=(1-\nu_i^2)/(1+\nu_i^2)$, with $\nu_i\in\mathbb Q\cap[0,1]$ and $r_i$ strictly inside $I$. Speeds may repeat. For each integer $d\ge0$, let $\mathcal N_d$ be the set of positive address counts $N$ for which there are speeds satisfying
 
 $$
@@ -865,6 +865,12 @@ Thus the prime divisors of $g_d$ are exactly the primes with $d(p)\le d$. For an
 :::
 
 ::: {.proof #pf-ou-native-circle-radix}
+First determine when each prime divides every admissible count. For $2$ and $3$, the low-order moments and explicit configurations give the thresholds. For split primes, choose rational speeds with prescribed residues and positive quadrature weights. For inert primes, a finite-field polynomial gives the divisibility condition, and a construction below that degree shows it is sharp. The radix criterion for the additive semigroup of counts then gives the condition on feasible depths.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
 Write $X=(4+\sqrt7\,u)/8$ with $u$ uniform on $[-1,1]$. The odd powers of $u$ average to zero, giving
 
 $$
@@ -910,7 +916,6 @@ $$
 The numerator factors have coefficients integral at $p$. The scalar denominators have inverses integral at $p$ since $v_p(y_j/y_k)=a_k-a_j\ne0$. Hence $\ell_j$ has zero constant term and coefficients of valuation at least $a_j>L$. The weight $\mathbb E\ell_j(Y)$ has positive valuation, and the remaining weight $1-\sum_{j>0}\mathbb E\ell_j(Y)$ is a unit. All weights are strictly positive and can be cleared with a denominator coprime to $p$. This works at every fixed degree. [Split-prime construction and radix criterion](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902)
 
 Positive rational quadrature gives a nonempty $\mathcal N_d$. Concatenating lists adds their moment sums, so $\mathcal N_d\cup\{0\}$ is closed under addition. Choose finitely many admissible counts with gcd $g_d$ and divide them by $g_d$. Fix one of the normalized counts $a$. The nonnegative sums of the normalized counts form a subgroup modulo $a$, since a submonoid of a finite group is a subgroup. Their gcd is one, so they reach every residue. Choose one sum for each residue and add copies of $a$ to cover all sufficiently large integers. It follows that every sufficiently large multiple of $g_d$ is admissible. If all its prime divisors divide $B$, then $g_d\mid B^h$ for all large enough $h$. A missing prime rules out every positive power.
-:::
 
 Base $64$ lacks $3$, so its exactness stops at degree one. Base $6$ lacks $7$ and reaches degree four. Base $42$ lacks $11$ and reaches degree six. Base $462$ lacks $19$ and reaches degree ten. Each bound is attained at sufficiently large depths.
 

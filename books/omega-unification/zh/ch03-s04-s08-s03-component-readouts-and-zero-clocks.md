@@ -825,7 +825,7 @@ $$
 
 **每个地址只用一个原生钟速时，给定进制能精确复现哪些矩？** [@thm-ou-klein64-quadrature-exact-degree-seven] 的自由有理标签可以在 64 个地址上匹配到七阶。沿用同一个均匀目标，把每个标签限定为一个有理单位圆点的第一坐标。此时，地址数随进制的幂增大，精确阶数的上限由进制所含的素因子决定。
 
-::: {.theorem #thm-ou-native-circle-radix status="written-proof" proof="pf-ou-native-circle-radix" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7432621902 and 7432558528" request="https://github.com/the-omega-institute/trureturing-requests/issues/1562" title="原生圆钟的精确矩与地址进制"}
+::: {.theorem #thm-ou-native-circle-radix lean="D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix.exact_native_circle_radix" title="原生圆钟的精确矩与地址进制"}
 令 $X$ 均匀分布在 $I=[(4-\sqrt7)/8,(4+\sqrt7)/8]$ 上。每个等概率地址取一个速度 $r_i=C(\nu_i)=(1-\nu_i^2)/(1+\nu_i^2)$，其中 $\nu_i\in\mathbb Q\cap[0,1]$，且 $r_i$ 严格位于 $I$ 内。速度可以重复。对整数 $d\ge0$，令 $\mathcal N_d$ 为能满足
 
 $$
@@ -848,6 +848,12 @@ $$
 :::
 
 ::: {.proof #pf-ou-native-circle-radix}
+先确定每个素数何时整除所有地址数。对 $2$ 和 $3$，直接用低阶矩与达到界限的配置。对分裂素数，选取具有指定剩余类和正求积权重的有理速度。对惰性素数，用有限域多项式证明整除条件，再用低于该次数的构造证明界限恰好达到。把这些结果代入地址数加法半群的进制判据，就得到可行深度的条件。
+
+完整证明由 Lean 内核检查。
+
+:::
+
 用 $X=(4+\sqrt7\,u)/8$ 表示目标，其中 $u$ 在 $[-1,1]$ 上均匀分布。展开后奇次项相消，得到
 
 $$
@@ -893,7 +899,6 @@ $$
 分子因子的系数在 $p$ 处整，分母因子的倒数也在 $p$ 处整，因为 $v_p(y_j/y_k)=a_k-a_j\ne0$。因此 $\ell_j$ 无常数项，各系数的赋值至少为 $a_j>L$。权重 $\mathbb E\ell_j(Y)$ 具有正赋值，余下的权重 $1-\sum_{j>0}\mathbb E\ell_j(Y)$ 是单位。所有权重都严格为正，可用与 $p$ 互素的公分母分配地址。这对任意固定阶数成立。[分裂素数构造与进制判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902)
 
 正有理求积保证 $\mathcal N_d$ 非空。拼接两组地址时，各阶幂和相加，故 $\mathcal N_d\cup\{0\}$ 对加法封闭。取有限个可行地址数，其最大公因数已等于 $g_d$，并各除以 $g_d$。选其中一个商 $a$。这些商的非负整数和在模 $a$ 下构成有限群的子群，又因最大公因数为 $1$ 而遍及所有剩余类。每类选一个这样的和，再加上任意倍数的 $a$，就覆盖了所有充分大的整数。因此所有充分大的 $g_d$ 的倍数都可行。如果 $g_d$ 的素因子都整除 $B$，则 $g_d\mid B^h$ 对所有充分大的 $h$ 成立。缺少任一素因子时，任何正次幂都不可行。
-:::
 
 基数 $64$ 缺少素因子 $3$，最高只能匹配到一阶。基数 $6$ 缺少 $7$，最高到四阶。基数 $42$ 缺少 $11$，最高到六阶。基数 $462$ 缺少 $19$，最高到十阶。每个上限都可在充分深的地址上达到。
 
