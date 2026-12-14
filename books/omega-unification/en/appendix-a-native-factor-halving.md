@@ -400,7 +400,41 @@ Invariance makes $R$ stochastic. Row normalization of $P_z$ gives $m_zR=m_z$, an
 
 A single eligible class suffices for existence. A law gives **positive mass to every state of the countable carrier** exactly when all classes are eligible and each receives positive mass. For **full support in the inherited topology**, the stationary law on one eligible class already suffices. Every nonempty relatively open set meets that dense class, and each point of the class has positive mass.
 
-At $w=1$ every point has $D_z\ge2^{-z}$, so every infinite class has infinite total degree. A uniform positive lower bound on the legal half-step weights has the same consequence. General weights need no such bound. The [65- and 66-address obstruction](appendix-a-arc-body-transport.md#ou-body-rational-epoch-obstruction) uses an irrational rotation letter to find infinitely many states with the same positive edge weight. Each $M$ has order six. Density alone cannot decide total degree, so we compute it from denominators.
+At $w=1$ every point has $D_z\ge2^{-z}$, so every infinite class has infinite total degree. A uniform positive lower bound on the legal half-step weights has the same consequence. On the signed rational unit sphere $Q$, **lower semicontinuity of the strictly positive weight at even one legal overlap rules out a stationary epoch probability on every class** for every finite $z\ge0$. Every class contributes infinitely many edges near that overlap.
+
+**Which overlaps does a class attain?** Fix $C=\Gamma q_0\subset Q$. Use all 64 ordered addresses and write $s_a(q)=q\cdot M_aq$. Let $I_C$ consist of the values attained for $q\in C$ with $0<s_a(q)<1$, and put $I=\bigcup_C I_C$. Give all overlap sets the topology inherited from the real line. The kernel on $Q$ reads only the values on $I$. Since $I$ is countable, any pointwise finite, strictly positive weight there extends to a Borel weight by setting it equal to one elsewhere in $(0,1)$.
+
+By the [plane decomposition](#ou-factor-half-midpoints), for any fixed address the squared length $x$ of the rotating component varies continuously over $[0,1]$ on the real sphere, so $s=1-x/2$ ranges over $J=[1/2,1]$. The [guard](#ou-factor-half-clock) for the original gate requires $0<c=3s-2<1$. The half step excludes only the fixed case $s=1$. It admits $s=2/3$ where the original endpoints are orthogonal, and smaller overlaps down to $s=1/2$, attained at $q=1$ with $\alpha=-\beta$.
+
+Every nonempty open interval inside $(1/2,1)$ has a nonempty open preimage on the real sphere, which meets $C$ by [density](#ou-factor-half-words). Thus $\overline{I_C}=J$. Every punctured neighborhood of every $t\in J$ contains infinitely many pairwise disjoint such intervals and hence infinitely many distinct overlaps from $I_C$. We approach the endpoints from inside the interval without requiring every class to attain $1/2$.
+
+For $s\in I_C$ let $N_C(s)$ count the pairs $(q,a)$ with $q\in C$ and $s_a(q)=s$. We retain the sign of the source and count addresses separately even when successors coincide. Regrouping nonnegative terms gives
+
+$$
+S_C(z)=\sum_{s\in I_C}N_C(s)w(s)s^z.
+$$
+
+Thus $C$ is eligible exactly when every $t\in J$ has a relatively open neighborhood in which these terms have finite sum. Necessity is immediate. Conversely, compactness gives a finite subcover, and adding the corresponding sums bounds the total from above. This includes checking the mass near $1$ without ever evaluating $w(1)$.
+
+For an eligible class take $z=0$. Each $N_C(s)$ is finite, and for every $\varepsilon>0$ at most $S_C(0)/\varepsilon$ legal pairs $(q,a)$ satisfy $w(s_a(q))\ge\varepsilon$. More precisely, we can set aside finitely many overlaps so that all remaining terms sum to less than $\varepsilon$. At any $t\in J$ shrink a punctured neighborhood to avoid that finite set. We obtain
+
+$$
+\begin{aligned}
+&\lim_{\delta\downarrow0}
+\sum_{\substack{s\in I_C\\0<|s-t|<\delta}}N_C(s)w(s)=0,\\
+&\lim_{\substack{s\to t\\s\in I_C,\ s\ne t}}w(s)=0,
+\end{aligned}
+$$
+
+since each attained value counts at least once. In particular, every $t\in I_C$ is a strict local maximum of $w$ on $I_C$.
+
+For any $I_C\subseteq B\subseteq(0,1)$, nonnegativity and approach through $I_C$ give a punctured lower limit of zero along $B$ at every $t\in J$. At any $t\in B\cap J$, lower semicontinuity relative to $B$ would force all nearby weights on $B$ to exceed $w(t)/2$. For $B=I_C$ this rules out that class. For $B=I$ or $(0,1)$ the same point rules out every class, in particular for continuous weights.
+
+Likewise, if $S_C(z)<\infty$, only finitely many rows reach any given positive threshold in degree. As $q\in C$ approaches any point of the real sphere through points different from it, $D_z(q)$ and each $b_z(q,a)\le D_z(q)$ tend to zero. In the relative topology of $C$ the strictly positive degree is everywhere discontinuous. The edge weight at a fixed address is continuous precisely where the guard forbids that address.
+
+The address probabilities $K_z$ divide by the same vanishing row sum, and the successor law places those probabilities at the respective points $M_aq$. These limits of absolute weights alone decide neither continuity of the address probabilities nor weak continuity of the successor law. They say nothing about the smoothness of physical geometry. A nonatomic preparation on the real sphere gives every countable orbit mass zero and need not normalize on any such orbit.
+
+The [65- and 66-address obstruction](appendix-a-arc-body-transport.md#ou-body-rational-epoch-obstruction) uses an irrational rotation letter to find infinitely many states with the same positive edge weight. Each $M$ has order six. Density alone cannot decide total degree for a general Borel weight, so we compute it from denominators.
 
 ## Recovering the height law at one prescribed tilt {#ou-factor-half-height}
 
@@ -512,6 +546,28 @@ c_C&=\frac{d_0^{-6}}{(400/3)Z}.
 $$
 
 For each prescribed finite $z_*\ge0$, the single fixed weight $w(s)=F(s)s^{-z_*}$ now recovers $\mu$ at $z=z_*$. The class constant $c_C$ enters only the preparation. Keeping this weight while changing the finite tilt leaves every class eligible, though its normalized degree law need not persist.
+
+**Does the weight still tend to zero across classes?** Since $F$ makes every class eligible, its punctured limits along each $I_C$ vanish. Yet on the set $I$ of all attained overlaps, every $t\in J$ satisfies
+
+$$
+\begin{aligned}
+\liminf_{\substack{s\to t\\s\in I,\ s\ne t}}F(s)&=0,\\
+\limsup_{\substack{s\to t\\s\in I,\ s\ne t}}F(s)&=74/9.
+\end{aligned}
+$$
+
+Any one class gives the lower limit. For the upper limit we can avoid the single point $1/2$, leaving $F\le74/9$. To see equality, take $\alpha=\beta=i+j+k$ and put $b=u(i-j)$ in the [rational parametrization of the sphere](#ou-factor-half-clock). Since $i-j$ is perpendicular to the rotation axis, we get
+
+$$
+\begin{aligned}
+q&=\frac{1-2u^2+2u(i-j)}{1+2u^2},\\
+s&=1-\frac{4u^2}{(1+2u^2)^2}.
+\end{aligned}
+$$
+
+As the real parameter $u$ runs from $0$ to $1/\sqrt2$, the overlap varies continuously from $1$ to $1/2$. In the open parameter interval $s<1$ and $2s-1=(1-2u^2)^2/(1+2u^2)^2>0$. Restrict to $u=3m/2^k$ in that interval for positive integers $m,k$. These parameters give states in $Q$. The mesh $3/2^k$ tends to zero, so by continuity their legal overlaps are still dense in $J$. Substitution gives a fraction for $s$ with denominator $(2^{2k}+18m^2)^2$, prime to three. Hence $e(s)=0$ and the weight is exactly $74/9$. The compensating factor $s^{-z_*}$ is continuous and positive on $J$, so the lower limit remains zero and the upper limit becomes $(74/9)t^{-z_*}$.
+
+We can also see why the [total-degree criterion](#ou-factor-half-degree) needs summability. Positivity of $F$ and eligibility of every class show that each $N_C(s)$ is finite. Fix one class, enumerate $I_C$ without repetition as $s_1,s_2,\ldots$ and set $w(s_j)=1/j$, with value one elsewhere. For this Borel weight only finitely many indices reach any given positive threshold, hence only finitely many addressed edges in that class do. All punctured limits along $I_C$ vanish, yet $S_C(0)\ge\sum_{j\ge1}1/j=\infty$.
 
 ### Summability on all rational rays
 
