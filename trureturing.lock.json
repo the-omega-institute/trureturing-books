@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "03c13a1e937b632bb2d84cf2bf34bec53effada5",
-  "pinned_at": "2026-12-14T09:49:44Z",
+  "pinned_at": "2026-12-14T10:45:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28419,6 +28419,19 @@
       "statement_id": "sha256:ad79b99143bbb4d9f3eeb6506bf9f46b98a81ba6b8eb915dc89cb076ff2f7f45",
       "line": 351,
       "signature": "theorem real_two_level_obstruction (Y : TetraJoint (Fin 2) ℚ) (symm : Yᵀ = Y) (positive : (RationalTetraRead Y).PosSemidef) (normal : trace Y = 1) : densityReading (RationalTetraRead Y) ≠ parameterTable 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SevenSlotThreeCycle/LocalGlobal.three_cycle_fixed_locus_local_global": {
+      "module": "D5/S3/Quantum/AURICOmega/SevenSlotThreeCycle/LocalGlobal",
+      "name": "D5.S3.Quantum.AURICOmega.SevenSlotThreeCycle.three_cycle_fixed_locus_local_global",
+      "kind": "theorem",
+      "statement_id": "sha256:ad404ae965a91a675338dd286693b172546ae749f5f57e84b559b4d059e9c766",
+      "line": 484,
+      "signature": "theorem three_cycle_fixed_locus_local_global : (∃ P : Matrix (Fin 7) (Fin 7) ℝ, CommutingProjection P) ∧ (∀ (p : ℕ) [Fact p.Prime], ∃ P : Matrix (Fin 7) (Fin 7) ℚ_[p], CommutingProjection P) ∧ ¬ (∃ P : Matrix (Fin 7) (Fin 7) ℚ, CommutingProjection P)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
