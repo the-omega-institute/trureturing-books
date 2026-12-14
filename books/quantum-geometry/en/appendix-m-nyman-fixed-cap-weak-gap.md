@@ -583,7 +583,7 @@ $$
 \lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon})}{t}
 =\int_{\{0<r\le q,\ F(r,q)<\varepsilon\}}\frac{4|c_0(r,q)|}{G_0}\,dr\,dq>0.
 $$
-If $f_{t,\varepsilon}(r,q)$ is the Lebesgue measure of $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ divided by $t$ and $f_\varepsilon$ is the integrand extended by zero, then $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$.
+If $f_{t,\varepsilon}(r,q)$ is the Lebesgue measure of $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ divided by $t$ and $f_\varepsilon$ is the integrand extended by zero, then $f_\varepsilon$ is integrable, $f_{t,\varepsilon}$ is integrable for all sufficiently small $t>0$, and $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$.
 :::
 ::: proof
 At feasible depths where the limiting margin $\varepsilon-F$ is positive, the squared threshold equation is quadratic in $b^2$. Subtracting the positive square roots of its endpoints yields the positive-side width, and its reflection supplies the other half. The total width divided by $t$ tends to $4|c_0|/G_0$. A negative limiting margin makes both tests fail eventually. The equality level $F=\varepsilon$ has at most two $q$-values for each $r>0$ because $D>0$, so it has zero depth measure. Uniform localization and the linear width bound allow dominated convergence for both the slice lengths and their absolute errors. The lower volume bound gives strict positivity.

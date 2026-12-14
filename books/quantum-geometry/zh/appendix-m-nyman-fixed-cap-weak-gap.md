@@ -583,7 +583,7 @@ $$
 \lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon})}{t}
 =\int_{\{0<r\le q,\ F(r,q)<\varepsilon\}}\frac{4|c_0(r,q)|}{G_0}\,dr\,dq>0.
 $$
-若 $f_{t,\varepsilon}(r,q)$ 是集合 $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ 的 Lebesgue 测度除以 $t$，$f_\varepsilon$ 是将上式被积函数在积分域外置零后的函数，则 $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$。
+若 $f_{t,\varepsilon}(r,q)$ 是集合 $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ 的 Lebesgue 测度除以 $t$，$f_\varepsilon$ 是将上式被积函数在积分域外置零后的函数，则 $f_\varepsilon$ 可积，$f_{t,\varepsilon}$ 在充分小的 $t>0$ 时可积，且 $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$。
 :::
 ::: proof
 极限余量 $\varepsilon-F$ 为正时，将阈值方程平方得到关于 $b^2$ 的二次方程。两个端点的正平方根之差给出正半轴上的宽度，反射给出另一半。总宽度除以 $t$ 后趋于 $4|c_0|/G_0$。极限余量为负时，两个检验最终都不通过。由于 $D>0$，等值集 $F=\varepsilon$ 在每个 $r>0$ 上至多有两个 $q$ 值，所以深度测度为零。统一的局部化估计和线性宽度界使切片长度与绝对误差都可用支配收敛积分。体积下界给出严格正性。
