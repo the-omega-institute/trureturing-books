@@ -257,7 +257,7 @@ $$
 
 On the middle branch, when $\xi\ge\sqrt t$ the positive-part formula and $\rho=(1+\sqrt2)dt+O(dt^2)$ give $g_\eta/e=\sqrt2+O(\sqrt t)$. When $\xi<\sqrt t$ the estimate near the threshold gives the same error. Thus $\sqrt2+O(\sqrt t)$ holds uniformly for all $0\le\eta<\rho$ on this branch. On the highest branch the estimates near and away from the threshold together give $g_\eta\asymp e$.
 
-#### The exact threshold on the highest branch
+**The slope at the exact threshold on the highest branch.**
 
 On the highest branch, uniformly for $e>0$ and $\delta=t+e/(dt)$ sufficiently small,
 
