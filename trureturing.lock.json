@@ -29205,6 +29205,35 @@
       "line": 94,
       "signature": "theorem displacement_conjugation (a b c d : ZMod M) : displacement M a b * displacement M c d * star (displacement M a b) = windowRoot M ^ (b * c - a * d).val • displacement M c d"
     },
+    "D5/S3/Quantum/Algebra/ZeitlinSixJ/Expansion.racah_polynomial_recurrence": {
+      "module": "D5/S3/Quantum/Algebra/ZeitlinSixJ/Expansion",
+      "name": "D5.S3.Quantum.Algebra.ZeitlinSixJ.Expansion.racah_polynomial_recurrence",
+      "kind": "theorem",
+      "statement_id": "sha256:b489781ef00f5b9b4c922c232452a40a646437bb24cdbb264e5ef2f1cc962aad",
+      "line": 188,
+      "signature": "theorem racah_polynomial_recurrence (N j i : ℕ) (hj : j < N) : ((i : ℚ)+1)*((N : ℚ)^2-(i+1)^2)*(racahPolynomial N j i-racahPolynomial N j (i+1)) + (i : ℚ)*((N : ℚ)^2-i^2)*(racahPolynomial N j i-racahPolynomial N j (i-1)) = 2*(2*(i : ℚ)+1)*(j : ℚ)*(j+1)*racahPolynomial N j i"
+    },
+    "D5/S3/Quantum/Algebra/ZeitlinSixJ/GridNormalization.racah_grid_orthogonality": {
+      "module": "D5/S3/Quantum/Algebra/ZeitlinSixJ/GridNormalization",
+      "name": "D5.S3.Quantum.Algebra.ZeitlinSixJ.GridNormalization.racah_grid_orthogonality",
+      "kind": "theorem",
+      "statement_id": "sha256:b93a16475fe356918562940aabc6f58d91f110942a0cfabad93f207318b255e3",
+      "line": 95,
+      "signature": "theorem racah_grid_orthogonality (k n m : ℕ) (hn : n < k) (hm : m < k) : ∑ i ∈ range k, (2*(i : ℚ)+1)*racahPolynomial k n i*racahPolynomial k m i = if n = m then (k : ℚ)^2 / (2*(n : ℚ)+1) else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Algebra/ZeitlinSixJ/Racah.racahPolynomial": {
+      "module": "D5/S3/Quantum/Algebra/ZeitlinSixJ/Racah",
+      "name": "D5.S3.Quantum.Algebra.ZeitlinSixJ.Racah.racahPolynomial",
+      "kind": "def",
+      "statement_id": "sha256:318734d3351724799a660c229c896d33e5eb2561c4ea484e68f05872bd7f4551",
+      "line": 178,
+      "signature": "def racahPolynomial (N j i : ℕ) : ℚ"
+    },
     "D5/S3/Quantum/Analysis/CompactGroups/ContinuousKernelCompact.exists_isCompactOperator_kernel": {
       "module": "D5/S3/Quantum/Analysis/CompactGroups/ContinuousKernelCompact",
       "name": "D5.S3.Quantum.Analysis.CompactGroups.ContinuousKernelCompact.exists_isCompactOperator_kernel",
