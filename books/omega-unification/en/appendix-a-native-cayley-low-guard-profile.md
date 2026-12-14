@@ -185,6 +185,68 @@ $$
 $$
 It follows that $\|X-X^\#\|=O(d+\varepsilon/d)$ and therefore $H_i(X)=\gamma+O(d+\varepsilon/d)$ for all four cells. All four measured offsets are $O(d^2+\varepsilon)$. Replacing those settings by their limiting axes costs $O(t\|A-B\|)$. In each of the first two columns the untested entry has magnitude $p$ at $B_0$. The identity $(A_j+B_j)\cdot(A_j-B_j)=0$ controls that difference by the other two because its coefficient stays away from zero. The third column follows by subtracting cross products. Consequently $\|A-B\|\le C(d^2+\varepsilon)+Ct\|A-B\|$, which gives the stated bound. Both frames are within $O(d+\varepsilon/d)$ of $B(X^\#)$.
 
+## Pointwise and minimax queries {#ou-native-cayley-query-reduction}
+
+For every sufficiently small positive reduced rational launch parameter $t$, the three lowest-guard classes have $128,242,288$ labelled queries, respectively, identifying center pairs up to common sign. At any fixed report error $0\le\eta<\pi/2$, reproducing the largest interval gap at every frame pair requires every query. For the minimax gap $g_\eta$ and the threshold $\rho$, both lines approaching the $k$ axis can be omitted as inputs while keeping all analyzers and both labels. This leaves $96,198,240$ queries and preserves $g_\eta$ and $\rho$ exactly throughout $0\le\eta\le\rho$.
+
+### Counting lines and labels
+
+Use the [finite-launch admission table](appendix-a-native-cayley-threshold-correction.md#ou-native-cayley-low-guard-threshold-correction). Set $q=(1,t,t,t^2)/(1+t^2)$ and $Q=\operatorname{Ad}_q$, and write
+$$
+ C=\frac{1-t^2}{1+t^2},\qquad T=\frac{2t}{1+t^2}.
+$$
+For left and right sign triples $(x,y,z),(u,v,w)$ let $L=(1+xi+yj+zk)/2$ and $R=(1+ui+vj+wk)/2$. The native line is spanned by $r i\bar r$ for $r=\bar q Lq\bar R$, so in $Q$ coordinates it is spanned by $\operatorname{Ad}_L Q\operatorname{Ad}_{\bar R}i$. The last conjugation sends $i$ to $vk$ if $uvw=+1$ and to $-wj$ if $uvw=-1$. Here $Qj=(0,C,T)$ and $Qk=(T,-TC,C^2)$. The images of $(i,j,k)$ under $\operatorname{Ad}_L$ are $(zj,xk,yi)$ if $xyz=+1$ and $(-yk,-zi,-xj)$ if $xyz=-1$. Orient the dominant coordinate positively to obtain
+$$
+\begin{array}{c|cc}
+ &uvw=+1&uvw=-1\\ \hline
+ xyz=+1&(C^2,xT,-zTC)&(zT,0,C)\\
+ xyz=-1&(yTC,C^2,-zT)&(C,-yT,0).
+\end{array}
+$$
+The dominant coordinate separates the three limiting axes. Within each formula the free signs distinguish its lines. The two forms approaching $i$ also differ in their third coordinate. Within each limiting axis the derivative at $t=0$ already distinguishes all the lines in these forms. Returning to the original coordinates adds the same derivative of $Q^{-1}$ on that axis, so the distinct derivatives in the admission table count the exact lines. The distance-one letters give four lines approaching $j$ and two approaching $k$ throughout. The admitted distance-zero and distance-two letters supply $2,5,6$ lines approaching $i$ in the three classes. None of the input lines equals $k$. Its only possible form in $Q$ coordinates would be $(zT,0,C)$, whereas $Qk$ has second coordinate $-TC$.
+
+Let $m$ be the number of lines. An ordered analyzer and input pair $([N],[V])$ and a label $\sigma\in\{-1,1\}$ specify a query. Reversing $N$ or $V$ reverses both scalar centers, reflecting the cosine intervals and preserving the gap. The equality witnesses below distinguish these $2m^2$ queries.
+
+### Unique attainment of the pointwise maximum
+
+For a designated query choose $A_0V=N$ and $BU_\sigma V=-N$. Put $A=H A_0$ with $H$ a rotation about $N$. For $[V']\ne[V]$, the orbit of $H A_0V'$ is a nondegenerate circle, so it meets each $\{N',-N'\}$ at finitely many rotation angles. Avoid all these angles at once. For the input line $[V]$ only the analyzer line $[N]$ can saturate the flat center. The opposite label on this pair cannot put the two centers at opposite poles, since
+$$
+ (U_\sigma-U_{-\sigma})V=2\sigma d\,k\times V\ne0.
+$$
+Thus only the designated query has polar discrepancy $\pi$. For two polar angles $\alpha,\beta$, the [interval endpoint formula](appendix-a-native-cayley-threshold-correction.md) gives the exact gap as
+$$
+ 2\sin\frac{\alpha+\beta}{2}\,
+ \sin\left(\left(\frac{|\alpha-\beta|}{2}-\eta\right)_+\right).
+$$
+For $\eta<\pi/2$ this is at most $2\cos\eta$, with equality exactly when $|\alpha-\beta|=\pi$. The same frame pair therefore witnesses, simultaneously for every such $\eta$, that deleting the designated query changes the pointwise maximum. At $\eta=\pi/2$ all intervals intersect and the gap is identically zero.
+
+### Deletion with the same minimax gap
+
+Remove the two inputs approaching $k$. Write $\mathcal D_\eta^{\mathrm{red}}$ for the retained pointwise maximum and $g_\eta^{\mathrm{red}}$ for its minimum. Take a minimizing frame pair $A,B$, which exists by compactness. Then $\mathcal D_\eta^{\mathrm{red}}\le g_\eta=O(d)$ and $\eta=O(d)$, so the two centers at any retained query differ by $O(d)$. Since $U_\sigma-I=O(d)$, this gives $N^{\mathsf T}(A-B)V=O(d)$. The retained analyzers approach a basis. For retained inputs $v_i,v_j$ approaching $i,j$ it follows that $(A-B)v_i,(A-B)v_j=O(d)$. Proper rotations preserve cross products. With $E=A-B$ we have
+$$
+ E(v_i\times v_j)=(Ev_i)\times(Av_j)+(Bv_i)\times(Ev_j).
+$$
+The basis $v_i,v_j,v_i\times v_j$ is uniformly well conditioned, giving $E=O(d)$.
+
+The row lower bound in the [finite-launch frame estimate](#ou-native-cayley-finite-frame-stability) uses the first two columns. For each row use the axis input associated to the smaller magnitude $m$ and the analyzer along that row's axis. The larger center difference across the two labels contains the skew term with leading magnitude $dM$, where $M$ is the larger horizontal entry magnitude. The same row estimate thus gives
+$$
+ d\,\mathcal F_a(B)\le \mathcal D_\eta^{\mathrm{red}}+O(dt),
+ \qquad a=\kappa\eta/\rho.
+$$
+Since $g_\eta/d=f(a)+O(t)$, linear stability places $B$ within $O(t)$ of a leading minimizing frame.
+
+The four active cells in that estimate are also in the first two columns and retain every setting and both labels in their cells. Use its chart coordinate $X$, active-cell scores $H_i$ and equalized value $\gamma$. The trial $A=B=B(X^\#)$ on the full menu still gives $g_\eta/d\le\gamma+O(d)$. At a maximizing setting for each $H_i$, use the larger center difference across both retained labels to obtain
+$$
+ H_i(X)+\frac{|N_i^{\mathsf T}EV_i|}{d}-O(d)
+ \le \frac{\mathcal D_\eta^{\mathrm{red}}}{d}
+ \le\gamma+O(d).
+$$
+The first inequality also holds at $\eta=\rho$ because a signed endpoint difference is bounded by its interval gap. The four-cell linear growth bound gives $X-X^\#=O(d)$, so the four measured offsets are $O(d^2)$. Replacing settings by their limiting axes adds $O(t\|E\|)$. In each horizontal column the entry that was not measured is controlled by $(A_j+B_j)\cdot(A_j-B_j)=0$. Its coefficient has magnitude $2p\ge4/3$ at the leading frame and stays uniformly away from zero nearby. The third column follows by subtracting cross products. Absorbing $O(t\|E\|)$ gives $A-B=O(d^2)$.
+
+Restore either omitted input $V$. Since $k\times V=O(t)$, the exact rotation about $k$ gives $U_\sigma V-V=O(dt)$. The two centers differ by $O(d^2+dt)=O(dt)$. Every entry of the leading frame has magnitude at most $3/4$, so both centers have magnitude at most $3/4+O(t)$. The arccosine has bounded derivative there and the polar discrepancy is $O(dt)$. For $\rho/2\le\eta\le\rho$, the restored intervals intersect since $\rho/d\to\kappa/2>0$. For $0\le\eta<\rho/2$, we have $a<\kappa/2$. Monotonicity of $f$ and the uniform estimate give $g_\eta/d\ge f(\kappa/2)/2>0$. Each restored gap is $O(dt)$, strictly below $g_\eta$.
+
+At the reduced minimizing pair the full maximum after restoration is at least $g_\eta$. For $\eta<\rho$ only a retained query can attain it, so $g_\eta^{\mathrm{red}}=g_\eta$. At $\eta=\rho$ both minima are zero. On the compact frame domain the angular threshold is the first zero of the minimized gap, so the reduced threshold is still $\rho$. Keeping $m$ analyzer lines, $m-2$ input lines and both labels gives $2m(m-2)$ queries.
+
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
 Set $\lambda(r)=\rho r/\kappa$ and $J(r)=g_{\lambda(r)}/d-f(r)$. On the lowest branch the remainder satisfies the uniform difference bound

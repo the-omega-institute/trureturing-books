@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d0db9e4dc57a227a35185179c8339fd77a307ae6",
-  "pinned_at": "2026-12-14T20:42:13Z",
+  "pinned_at": "2026-12-14T21:25:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3178,6 +3178,19 @@
       "statement_id": "sha256:c5674080e5043f51d69335c340f7f9fa33a84a4687e662abc66603510ecce7f4",
       "line": 320,
       "signature": "theorem moving_cap_active_slack_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement.moving_cap_contact_branches_disagree": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreement.moving_cap_contact_branches_disagree",
+      "kind": "theorem",
+      "statement_id": "sha256:700398de73e86d1a406f9248a326c07be3aecf48a78967992cb49994789cb1b3",
+      "line": 289,
+      "signature": "theorem moving_cap_contact_branches_disagree : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -28952,6 +28965,19 @@
       "statement_id": "sha256:00e41b9f5211e46cec611a7ca463948cafa35d4ee6743e74aea1b670691bfcc2",
       "line": 352,
       "signature": "theorem gateProduct_conj_frameDephase (gs : List (Fin 64)) (a : Fin 3) : ∃ a' : Fin 3, (∀ (c : ℚ) (Y : Mat), (gateProduct gs)ᵀ * frameDephase c a (gateProduct gs * Y * (gateProduct gs)ᵀ) * gateProduct gs = frameDephase c a' Y) ∧ ∀ c : ℚ, c ≠ 1 → ∀ a'' : Fin 3, (gateProduct gs)ᵀ * frameDephase c a (gateProduct gs * square a' 0 * (gateProduct gs)ᵀ) * gateProduct gs = frameDephase c a'' (square a' 0) → a'' = a'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellBellReadoutCap.realLaboratory_bound": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellBellReadoutCap",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellBellReadoutCap.realLaboratory_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b8e8e58c57427070b9556b2241ae2d080b3a7c4b69cad9398c85ab39afb4656f",
+      "line": 719,
+      "signature": "theorem realLaboratory_bound (gs : List (Fin 64)) : |(LabelledQubit.Laboratory.laboratoryFold (9 / 10) gs (castMat laboratorySeed) * LabelledQubit.Laboratory.laboratoryBell).trace| ≤ (14121 / 5000 : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
