@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "4ad23ed377bc550a20b80a3d804e0bd3acf24101",
-  "pinned_at": "2026-12-14T04:55:03Z",
+  "pinned_at": "2026-12-14T05:34:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35578,6 +35578,58 @@
       "statement_id": "sha256:db64ac80d31c38529ebef4720cc395ba99d517f4e8d1d38fc144cebcc8508ebb",
       "line": 217,
       "signature": "theorem projection_probability_flow (H P : Matrix n n ℂ) (rho : DensityState n) (hH : H.IsHermitian) (hP : IsStarProjection P) : (∀ t : ℝ, (projectionProbability H rho P t : ℂ) = bornProbability (evolvedDensity H rho t) P) ∧ (∀ t : ℝ, HasDerivAt (projectionProbability H rho P) (Complex.re (Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H)))) t ∧ ((Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))).re : ℂ) = Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))) ∧ (H * P - P * H = 0 → ∀ t : ℝ, projectionProbability H rho P t = projectionProbabili"
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.calibrated_error_is_greatest": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.PauliShiftCalibration.calibrated_error_is_greatest",
+      "kind": "theorem",
+      "statement_id": "sha256:0de8484b73315fc60bc5603627fd543173907659026f662b622c8db0c0c44ad7",
+      "line": 260,
+      "signature": "theorem calibrated_error_is_greatest {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) : IsGreatest (absoluteErrors R ε (calibratedEstimator ε)) (minimaxError R ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.compatible_slopes_eq_Icc": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.PauliShiftCalibration.compatible_slopes_eq_Icc",
+      "kind": "theorem",
+      "statement_id": "sha256:0de8484b73315fc60bc5603627fd543173907659026f662b622c8db0c0c44ad7",
+      "line": 418,
+      "signature": "theorem compatible_slopes_eq_Icc {R ε Y : ℝ} (hε : 0 ≤ ε) (hY : |Y| ≤ R) : compatibleSlopes R ε Y = Icc (-slopeUpper R ε (-Y)) (slopeUpper R ε Y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.compatible_slopes_nonempty_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.PauliShiftCalibration.compatible_slopes_nonempty_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:0de8484b73315fc60bc5603627fd543173907659026f662b622c8db0c0c44ad7",
+      "line": 443,
+      "signature": "theorem compatible_slopes_nonempty_iff {R ε Y : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) : (compatibleSlopes R ε Y).Nonempty ↔ |Y| ≤ R",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.uniform_error_is_least": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.PauliShiftCalibration.uniform_error_is_least",
+      "kind": "theorem",
+      "statement_id": "sha256:0de8484b73315fc60bc5603627fd543173907659026f662b622c8db0c0c44ad7",
+      "line": 267,
+      "signature": "theorem uniform_error_is_least {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) : IsLeast {B | ∃ F : (ℝ → ℝ) → ℝ, B ∈ upperBounds (absoluteErrors R ε F)} (minimaxError R ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_classification": {
       "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",

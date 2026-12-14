@@ -282,6 +282,42 @@ $$
 
 When $\zeta$ exceeds a fixed positive constant, the preceding low-branch scalar bound gives $g_\eta\asymp d\asymp e$.
 
+#### The slope at the exact threshold
+
+On the lowest branch the interval gap has the uniform refinement
+
+$$
+\frac{g_\eta}{e}=\frac{3\sqrt{15}}{4+\sqrt6}+O(t+e/d)
+\qquad(e=\rho-\eta>0,\ t+e/d\ \text{sufficiently small}).
+$$
+
+The estimate also applies when $e=o(dt)$. At $e=0$ the intervals can meet and $g_\rho=0$.
+
+Use the localization above at a scalar minimizer for $\eta$ or at an angular minimizer for $\rho$. In either case, with $\delta=t+e/d$, there is a leading rotation $B_0$ such that $B-B_0=O(\delta)$ and $A-B=O(d\delta)$. For each query with label $s=\pm1$ put $U_s=U^{s/2}$, $x=N^{\mathsf T}AV$, $y=N^{\mathsf T}BU_sV$, and $S(x)=\sqrt{1-x^2}$. All limiting center magnitudes are at most $3/4$, so the facing endpoints are unclipped. At error level $\lambda$ their signed separation is
+
+$$
+F_\lambda=|x-y|\cos\lambda-(S(x)+S(y))\sin\lambda.
+$$
+
+Its positive part is the interval distance. Express $B_0=P B_*Q$ using signed row and input permutations. For a tangent matrix $H$ in the coordinates of $B_*$, shift both frames on the right by $R=\exp(Q^{\mathsf T}H Q)$. The limiting entries transform by $B_0R=P B_*\exp(H)Q$. Conjugation of $K$ by $Q$ changes it by the determinant of the signed permutation on the first two axes. Together with the query and label signs this only changes the sign of the leading skew, so the following calculation applies to each actual query in its limiting cell of $B_*$.
+
+Only the cells $(1,j),(2,i),(2,j),(3,i)$ can reach zero signed separation near $\lambda=\rho$. The other five cells have $F_\lambda\le-cd$ for some fixed $c>0$ by their strict leading angular gaps. This persists under shifts of size $O(e/d)$ and changes of $\lambda$ by at most $e$. For each of the four cells let $u$ denote the input entry, $q$ its complementary entry from the first two columns, and $du,dq$ their linear changes from $B_*H$. Here $|x-y|/d=|q|+O(\delta)$ stays positive and the sign of $x-y$ is fixed under the shift. The change of $x-y$ is exactly
+
+$$
+N^{\mathsf T}\big[(A-B)(R-I)-B(R-I)(U_s-I)\big]V.
+$$
+
+Since $U_s-I=sdK+O(d^2)$, the change of $|x-y|$ is $d\,\operatorname{sgn}(q)\,dq+O(d(\delta\|H\|+\|H\|^2))$. The error from each angular setting being $O(t)$ from its limiting axis carries the factor $R-I$. The change of $S(x)+S(y)$ is $-2u\,du/S(u)+O(\delta\|H\|+\|H\|^2)$. At either starting error level $\lambda\in\{\eta,\rho\}$ we have $2\lambda/d=\kappa+O(\delta)$. When $\lambda$ changes to $\lambda-r$ with $|r|\le e$ and $\|H\|=O(e/d)$, Taylor expansion of the exact score gives
+
+$$
+\Delta F=d\big(\operatorname{sgn}(q)dq+\kappa u\,du/S(u)\big)+2rS(u)+O(e\delta),
+\qquad \kappa=\sqrt{3/5}.
+$$
+
+Write $w=\sqrt6/4$, $S_o=\sqrt{15}/4$ and $S_m=\sqrt{10}/4$. Choose $H$ with entries $H_{31}=v/2$, $H_{32}=-v/2$, $H_{21}=0$ and the remaining entries given by skew symmetry. The first two columns of $B_*H$ are $v/2$ and $-v/2$ times the third column of $B_*$. Substitution gives the frame terms in parentheses as $(2v/5)(w,-1,-1,w)$ in the stated cell order. The polar sines are $(S_o,S_m,S_m,S_o)$. Taking $v=5(r/d)(S_m-S_o)/(1+w)$ makes all four leading changes equal to $Cr$, where $C=2(S_o+wS_m)/(1+w)=3\sqrt{15}/(4+\sqrt6)$.
+
+At an angular minimizer every $F_\rho\le0$. Use $r=e$ to get trial frames with maximum interval gap at most $Ce+O(e\delta)$. Conversely, use $r=-e$ from a scalar minimizer at $\eta$. At the shifted frames some query has angular discrepancy at least $2\rho$ by the definition of $\rho$. Its signed separation at $\rho$ is nonnegative, so it belongs to the four cells and its original separation at $\eta$ was at least $Ce-O(e\delta)$. These two comparisons yield the estimate with the exact $\rho$.
+
 The optimal full-spectrum call budget on all three nonempty branches is therefore $\Theta(\log(1/\alpha)/(b^2T_*e^2))$, where $\alpha$ is the worst-case error probability and $b,T_*$ have the scope and meaning of the spectral calibration. At finite height the upper bound uses the sufficient cutoff for the same comparison. At scalar precision $g_\eta/16$ this condition takes the form $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$, with $s$ and $0<\vartheta<1$ from the calibration. [Finite signed queries](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [Spectral calibration](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
 
 ## The projected comparison of a right pair and its second arc {#ou-native-one-versus-two-projection-angle}
