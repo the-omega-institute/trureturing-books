@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "86e7d6a538d84c33288afa380a6e3377bbba696b",
-  "pinned_at": "2026-12-14T10:44:35Z",
+  "commit": "d44c09246e08390e3ca5b1453484b6aebb7c17c5",
+  "pinned_at": "2026-12-14T12:00:36Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1382,6 +1382,71 @@
       "statement_id": "sha256:296a160c79b372e304965c1323d0f3edec3d3b7e1da8a9c15bfff38182e5cc23",
       "line": 23,
       "signature": "theorem golden_inverse_branch_positive_fixed_point_iff : ∀ x : ℝ, 0 < x → ((fun y : ℝ => 1 / (y + 1)) x = x ↔ x = Real.goldenRatio⁻¹)"
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.exact_pair_stability": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.exact_pair_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 351,
+      "signature": "theorem exact_pair_stability (n : ℕ) (x y E : ℝ) (hx : |x| ≤ 1) (hy : |y| ≤ 1) (h : ∀ i, |block n x i - block n y i| ≤ E) : |x - y| ≤ (1 + min |x| |y|) * E / pivotFloor n ∧ |x - y| ≤ min ((1 + |y|) * E / pivotMagnitude (block n x)) ((1 + |x|) * E / pivotMagnitude (block n y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.measured_pivot_stability": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.measured_pivot_stability",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 297,
+      "signature": "theorem measured_pivot_stability (n : ℕ) (x E : ℝ) (r : Fin 4 → ℝ) (hx : |x| ≤ 1) : let s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.reconstruct": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.reconstruct",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 327,
+      "signature": "theorem reconstruct (n : ℕ) (x : ℝ) (hx : |x| ≤ 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.sharp_pivot_floor": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.sharp_pivot_floor",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 160,
+      "signature": "theorem sharp_pivot_floor (n : ℕ) (x : ℝ) (hx : |x| ≤ 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.triple_collision_iff": {
+      "module": "D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion",
+      "name": "D5.S3.Analytic.Chebyshev.ConsecutiveReadoutInversion.triple_collision_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:3583e130b013670ba106169d81f925f4c0cba466813683e8554f29c0c79afe59",
+      "line": 398,
+      "signature": "theorem triple_collision_iff (n : ℕ) (x y : ℝ) (hx : |x| ≤ 1) (hy : |y| ≤ 1) : (∀ i : Fin 3, block n x (Fin.castLE (by decide) i) = block n y (Fin.castLE (by decide) i)) ↔ x = y ∨ (Odd (n + 1) ∧ y = -x ∧ block n x 1 = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Chebyshev/PositivityThreshold.eval_T_cos_floor_succ_neg_and_nonneg_before": {
       "module": "D5/S3/Analytic/Chebyshev/PositivityThreshold",
@@ -3162,7 +3227,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlackDistribution.moving_cap_slack_distribution",
       "kind": "theorem",
-      "statement_id": "sha256:e3dedc394a287bf5603da97ef392a621a79b68196999746d5f0967f8699d4c40",
+      "statement_id": "sha256:1029bf9364290bb2fcf406fe0885ee0e9b0fcc4f8e7dd5486cc75a202a06d0ef",
       "line": 566,
       "signature": "theorem moving_cap_slack_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -44874,7 +44939,7 @@
       "module": "D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality",
       "name": "D5.S3.Quantum.Walks.SymmetricCoinWalkEntanglementEquality.all_times_iff_circular",
       "kind": "theorem",
-      "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
+      "statement_id": "sha256:0edb844ea6953c95026662ce08fb983a3c1bc101d2ff451346c29f21d088d8c9",
       "line": 524,
       "signature": "theorem all_times_iff_circular (p : ℕ) [NeZero p] (c : Fin 2 → ℂ) (hc : UnitSpinor c) : (∀ n, geometricEntanglement (walkState p n c) = geometricEntanglement (walkState p n cStar)) ↔ c 1 = Complex.I * c 0 ∨ c 1 = -Complex.I * c 0",
       "axioms": [
@@ -44887,7 +44952,7 @@
       "module": "D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality",
       "name": "D5.S3.Quantum.Walks.SymmetricCoinWalkEntanglementEquality.equality_iff",
       "kind": "theorem",
-      "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
+      "statement_id": "sha256:0edb844ea6953c95026662ce08fb983a3c1bc101d2ff451346c29f21d088d8c9",
       "line": 309,
       "signature": "theorem equality_iff (p : ℕ) [NeZero p] (n : ℕ) (c : Fin 2 → ℂ) (hc : UnitSpinor c) : (geometricEntanglement (walkState p n c) = geometricEntanglement (walkState p n cStar) ↔ ∀ x : ZMod p, Complex.normSq (walkState p n c (0, x)) = Complex.normSq (walkState p n c (1, -x))) ∧ ((∀ x : ZMod p, Complex.normSq (walkState p n c (0, x)) = Complex.normSq (walkState p n c (1, -x))) ↔ ∀ x : ZMod p, (responseRow p n x).1 * (coinZX c).1 + (responseRow p n x).2 * (coinZX c).2 = 0)",
       "axioms": [
@@ -44900,7 +44965,7 @@
       "module": "D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality",
       "name": "D5.S3.Quantum.Walks.SymmetricCoinWalkEntanglementEquality.equality_iff_circular_of_rank_two",
       "kind": "theorem",
-      "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
+      "statement_id": "sha256:0edb844ea6953c95026662ce08fb983a3c1bc101d2ff451346c29f21d088d8c9",
       "line": 475,
       "signature": "theorem equality_iff_circular_of_rank_two (p : ℕ) [NeZero p] (n : ℕ) (c : Fin 2 → ℂ) (hc : UnitSpinor c) (hr : ∃ x y : ZMod p, (responseRow p n x).1 * (responseRow p n y).2 - (responseRow p n x).2 * (responseRow p n y).1 ≠ 0) : geometricEntanglement (walkState p n c) = geometricEntanglement (walkState p n cStar) ↔ c 1 = Complex.I * c 0 ∨ c 1 = -Complex.I * c 0",
       "axioms": [
@@ -44913,7 +44978,7 @@
       "module": "D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality",
       "name": "D5.S3.Quantum.Walks.SymmetricCoinWalkEntanglementEquality.equality_rank_one",
       "kind": "theorem",
-      "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
+      "statement_id": "sha256:0edb844ea6953c95026662ce08fb983a3c1bc101d2ff451346c29f21d088d8c9",
       "line": 457,
       "signature": "theorem equality_rank_one (p : ℕ) [NeZero p] (n : ℕ) (hr : ∀ x y : ZMod p, (responseRow p n x).1 * (responseRow p n y).2 - (responseRow p n x).2 * (responseRow p n y).1 = 0) : ∃ x : ZMod p, responseRow p n x ≠ (0, 0) ∧ ∀ (c : Fin 2 → ℂ), UnitSpinor c → (geometricEntanglement (walkState p n c) = geometricEntanglement (walkState p n cStar) ↔ (responseRow p n x).1 * (coinZX c).1 + (responseRow p n x).2 * (coinZX c).2 = 0)",
       "axioms": [
@@ -44926,7 +44991,7 @@
       "module": "D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality",
       "name": "D5.S3.Quantum.Walks.SymmetricCoinWalkEntanglementEquality.equality_three_iff_circular",
       "kind": "theorem",
-      "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
+      "statement_id": "sha256:0edb844ea6953c95026662ce08fb983a3c1bc101d2ff451346c29f21d088d8c9",
       "line": 589,
       "signature": "theorem equality_three_iff_circular (p : ℕ) [NeZero p] (hp : 5 ≤ p) (c : Fin 2 → ℂ) (hc : UnitSpinor c) : geometricEntanglement (walkState p 3 c) = geometricEntanglement (walkState p 3 cStar) ↔ c 1 = Complex.I * c 0 ∨ c 1 = -Complex.I * c 0",
       "axioms": [
@@ -44939,7 +45004,7 @@
       "module": "D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality",
       "name": "D5.S3.Quantum.Walks.SymmetricCoinWalkEntanglementEquality.equality_zero_one",
       "kind": "theorem",
-      "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
+      "statement_id": "sha256:0edb844ea6953c95026662ce08fb983a3c1bc101d2ff451346c29f21d088d8c9",
       "line": 509,
       "signature": "theorem equality_zero_one (p : ℕ) [NeZero p] (c : Fin 2 → ℂ) (hc : UnitSpinor c) : (geometricEntanglement (walkState p 0 c) = geometricEntanglement (walkState p 0 cStar) ↔ (coinZX c).1 = 0) ∧ (geometricEntanglement (walkState p 1 c) = geometricEntanglement (walkState p 1 cStar) ↔ (coinZX c).2 = 0)",
       "axioms": [
@@ -44952,7 +45017,7 @@
       "module": "D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality",
       "name": "D5.S3.Quantum.Walks.SymmetricCoinWalkEntanglementEquality.response_rank_two_iff",
       "kind": "theorem",
-      "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
+      "statement_id": "sha256:0edb844ea6953c95026662ce08fb983a3c1bc101d2ff451346c29f21d088d8c9",
       "line": 436,
       "signature": "theorem response_rank_two_iff (p n : ℕ) : (∃ x y : ZMod p, (responseRow p n x).1 * (responseRow p n y).2 - (responseRow p n x).2 * (responseRow p n y).1 ≠ 0) ↔ ∃ x y : ZMod p, (amplitudeRow p n x).1 * (amplitudeRow p n y).2 - (amplitudeRow p n x).2 * (amplitudeRow p n y).1 ≠ 0 ∧ (amplitudeRow p n x).1 * (amplitudeRow p n y).1 + (amplitudeRow p n x).2 * (amplitudeRow p n y).2 ≠ 0",
       "axioms": [
@@ -44965,7 +45030,7 @@
       "module": "D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality",
       "name": "D5.S3.Quantum.Walks.SymmetricCoinWalkEntanglementEquality.three_step_rows",
       "kind": "theorem",
-      "statement_id": "sha256:a6b5f914cc055bff93da2a9f2f43f384207dfee24dbae68b918314e4ef3f8d91",
+      "statement_id": "sha256:0edb844ea6953c95026662ce08fb983a3c1bc101d2ff451346c29f21d088d8c9",
       "line": 575,
       "signature": "theorem three_step_rows (p : ℕ) (hp : 5 ≤ p) : let t",
       "axioms": [

@@ -46,6 +46,59 @@ $$
 **转 $m$ 次，影子就是 $T_m(x)$。** 取 $x = \cos\theta = \frac{1}{2}$（$\theta = 60^\circ$）：四支箭头依次转过紫色的角 $\theta$，停在 $0^\circ$、$60^\circ$、$120^\circ$ 与琥珀色的 $180^\circ$；它们落在横轴上的青色影子依次是 $T_0 = 1$、$T_1 = \frac{1}{2}$、$T_2 = -\frac{1}{2}$、$T_3 = -1$，与 [@thm-chebyshev-trace-recurrence] 的递推逐项相符。两条紫色虚线把第 $0$ 支与第 $2$ 支箭头补成菱形，对角线是第 $1$ 支箭头的 $2\cos\theta = 2x$ 倍（这里正好落在它的尖端上），影子随之给出 $T_0 + T_2 = 2xT_1$，即 $1 - \frac{1}{2} = 2 \cdot \frac{1}{2} \cdot \frac{1}{2}$。
 :::
 
+**从投影读数恢复旋转。** 假设前几次幂的读数取不到，我们能读出 $W(x)$ 连续四次幂左上角的带符号实数。取 $k\ge1$，把第 $k-1$ 到第 $k+2$ 次幂的读数记为 $a,b,c,d$。递推给出 $a+c=2xb$ 和 $b+d=2xc$。
+
+::: {.theorem #thm-chebyshev-three-reading-fibers title="三个读数的精确等值类" lean="D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.triple_collision_iff"}
+对 $x,y\in[-1,1]$，前三项相同当且仅当 $x=y$，或 $k$ 为奇数、$y=-x$ 且 $T_k(x)=0$。
+:::
+
+::: {.proof #pf-chebyshev-three-reading-fibers}
+前三次读数中，若 $b\ne0$，相除即可恢复 $x$。若 $b=0$，余弦加法公式给出 $c=-a$ 与 $c^2=1-x^2$。端点 $x=\pm1$ 满足 $|b|=1$，故这里 $c\ne0$。相同的三项只可能把 $x$ 与 $-x$ 混在一起。若 $k$ 为偶数，两个邻项都是奇多项式，非零读数能辨别符号。若 $k$ 为奇数，两个邻项都是偶多项式，$T_k$ 的每个零点与其反射点的三项相同。反射点恰在 $x\ne0$ 时与原来的点不同。$k=1$ 时，$T_1(x)=x$ 的唯一零点就是零。
+
+完整证明由 Lean 内核检查。
+:::
+
+例如 $k=3$ 时，$x=\pm\sqrt3/2$ 的前三项同为 $(1/2,0,-1/2)$，第四项恰好相反。对于次数均至少为二的偶中心三项，已有的两两互素判据也给出嵌入性。[^chebyshev-recovery-embeddings]
+
+::: {.theorem #thm-chebyshev-four-reading-inversion title="四个读数的锐界与反演" lean="D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.sharp_pivot_floor D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.reconstruct"}
+设 $\alpha=\pi/(2k+1)$、$\delta=\sin(\alpha/2)$。对 $x\in[-1,1]$，有 $\max(|b|,|c|)\ge\delta$，且等号恰在 $x=\pm\cos\alpha$ 时成立。四个读数可用中央绝对值较大的一项作分母来恢复 $x$，也可用公式
+
+$$
+x=\frac{ab+2bc+cd}{2(b^2+c^2)}.
+$$
+:::
+
+::: {.proof #pf-chebyshev-four-reading-inversion}
+令 $\theta=\arccos x$。分别把 $k\theta$ 与 $(k+1)\theta$ 写成最近的半整数倍 $\pi$ 加上带符号余量 $u,v\in[-\pi/2,\pi/2]$，于是 $|b|=\sin|u|$、$|c|=\sin|v|$。消去 $\theta$ 得到 $(k+1)u-kv$ 是 $\pi/2$ 的非零奇数倍，其绝对值至多为 $(2k+1)\max(|u|,|v|)$，这就给出下界。等号要求两个余量的绝对值均为 $\alpha/2$ 且符号相反。两余量之差在模 $\pi$ 意义下等于 $\theta$ 或 $-\theta$，故 $\theta=\alpha$ 或 $\pi-\alpha$。在第一个角度，两项相位为 $\pi/2\mp\alpha/2$。反射保留两项读数的绝对值。
+
+用中央读数较大的一式相除，即得第一种反演。将两式分别乘以 $b$ 与 $c$ 再相加，得到第二种反演。由锐界可知平方和严格大于零。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-chebyshev-four-reading-stability title="四个读数的误差界" lean="D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.measured_pivot_stability D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.exact_pair_stability"}
+设测量值与 $x\in[-1,1]$ 对应的四个精确读数逐项相差至多 $\varepsilon$。记 $P_x=\max(|b|,|c|)$、$P'=\max(|b'|,|c'|)$，则 $P'\ge P_x-\varepsilon$。当 $P'>0$ 时，若 $|b'|\ge|c'|$，用 $(a'+c')/(2b')$ 估计 $x$，否则用 $(b'+d')/(2c')$。估计值及其在 $[-1,1]$ 内的截断值误差均至多为 $(1+|x|)\varepsilon/P'$。若 $\varepsilon<P_x$，两项误差均至多为 $(1+|x|)\varepsilon/(P_x-\varepsilon)$。若 $\varepsilon<\delta$，则均至多为 $(1+|x|)\varepsilon/(\delta-\varepsilon)$。
+
+若 $x,y\in[-1,1]$ 的两组精确读数逐项相差至多 $\varepsilon$，则
+
+$$
+|x-y|\le\min\left(\frac{(1+|y|)\varepsilon}{P_x},\frac{(1+|x|)\varepsilon}{P_y}\right)
+\le\frac{(1+\min(|x|,|y|))\varepsilon}{\delta}.
+$$
+:::
+
+::: {.proof #pf-chebyshev-four-reading-stability}
+有界测量误差下，选中央读数绝对值较大的一式。设测量值为 $a',b',c',d'$，每项误差至多为 $\varepsilon$。记 $P_x=\max(|b|,|c|)$、$P'=\max(|b'|,|c'|)$，则 $P'\ge P_x-\varepsilon$。若 $|b'|\ge|c'|$ 且 $P'>0$，取 $\widehat{x}=(a'+c')/(2b')$。减去精确递推后，通分得到分子 $(a'-a)+(c'-c)-2x(b'-b)$，分母为 $2b'$。另一支取 $(b'+d')/(2c')$，减去第二条递推。两支的分子都有两个系数为 $1$ 的误差项和一个系数绝对值为 $2|x|$ 的误差项。它们的绝对值和至多为 $2(1+|x|)\varepsilon$，除以 $2P'$ 就得到测量界。
+
+若 $\varepsilon<P_x$，右边至多为 $(1+|x|)\varepsilon/(P_x-\varepsilon)$。当 $\varepsilon<\delta$ 时，中央读数的锐界给出统一上界 $(1+|x|)\varepsilon/(\delta-\varepsilon)$。把估计值截到 $[-1,1]$ 后，各上界依然成立，因为 $x\in[-1,1]$，截断只会减小到 $x$ 的距离。
+
+若 $x$ 和 $y$ 的两组精确读数逐项相差至多 $\varepsilon$，分别记两组中央读数的最大绝对值为 $P_x$ 和 $P_y$。选 $x$ 那组较大的中央读数作分母，减去 $y$ 的递推式，得到上界 $(1+|y|)\varepsilon/P_x$。交换两组，再取两条界中较小的一条。
+
+完整证明由 Lean 内核检查。
+:::
+
+[^chebyshev-recovery-embeddings]: Gene Freudenburg、Jenna Freudenburg，《Curves Defined by Chebyshev Polynomials》，命题 4.1 及注 4.1，[arXiv:0902.3440](https://arxiv.org/abs/0902.3440)。Pierre-Vincent Koseleff、Daniel Pecker，《Harmonic Knots》，§4.1，[arXiv:1203.4376](https://arxiv.org/abs/1203.4376)，也用同一递推讨论偶中心曲线在平面投影中的双点。
+
 **严格的理论边界**：必须明确指出，[@thm-chebyshev-trace-recurrence] 的前提仅涉及任意交换环 $R$ 中的标量对 $ab = 1$，完全不包含矩阵块编码、奇异值谱或相位角序列的假设；将标量递推接到二维旋转块 $W(x) \in \mathrm{SU}(2)$ 是上述显式手算桥接，而非由 [@thm-chebyshev-trace-recurrence] 直接证出完整的量子奇异值变换（QSVT）定理。尤其不能误以为仅凭该递推就能把“任意多项式”塞进量子电路（完整 QSVT 的多项式可实现性定理详见下文 [@rem-qsvt-walks-literature]）。
 
 ::: {.film src="chebyshev-blocks"}
