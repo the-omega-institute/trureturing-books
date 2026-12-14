@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "efe720862e1886454507a6bf44b52c1a23b0662d",
-  "pinned_at": "2026-12-14T17:32:41Z",
+  "commit": "1cdc8e117daf83d43e20bab581426d220ee41f7f",
+  "pinned_at": "2026-12-14T17:33:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28744,6 +28744,32 @@
       "statement_id": "sha256:00e41b9f5211e46cec611a7ca463948cafa35d4ee6743e74aea1b670691bfcc2",
       "line": 352,
       "signature": "theorem gateProduct_conj_frameDephase (gs : List (Fin 64)) (a : Fin 3) : ∃ a' : Fin 3, (∀ (c : ℚ) (Y : Mat), (gateProduct gs)ᵀ * frameDephase c a (gateProduct gs * Y * (gateProduct gs)ᵀ) * gateProduct gs = frameDephase c a' Y) ∧ ∀ c : ℚ, c ≠ 1 → ∀ a'' : Fin 3, (gateProduct gs)ᵀ * frameDephase c a (gateProduct gs * square a' 0 * (gateProduct gs)ᵀ) * gateProduct gs = frameDephase c a'' (square a' 0) → a'' = a'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.full_retention_score_bound": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryBellGap.full_retention_score_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:428f24895feb26745c5f31d6f771b8e0a8a76a83a2e3de52b01cb4f079a33fd2",
+      "line": 763,
+      "signature": "theorem full_retention_score_bound (gs : List (Fin 64)) : |score 1 gs| ≤ 14 / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.score_gap": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryBellGap.score_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:428f24895feb26745c5f31d6f771b8e0a8a76a83a2e3de52b01cb4f079a33fd2",
+      "line": 556,
+      "signature": "theorem score_gap {c : ℝ} (hc : 0 ≤ c) (hc₁ : c < 1) : ∃ gap : ℝ, 0 < gap ∧ ∀ gs : List (Fin 64), gap ≤ bellEndpoint - |score c gs|",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
