@@ -532,6 +532,26 @@ $$
 
 三角分布极限适用于逼近接触点且 $\varepsilon/d^2\to0$ 的活跃侧路径。对于跨越接触点的一般路径，参考密度仍由乘子和松弛量决定。
 
+### 活跃侧的联合分布极限
+
+三角分布给出了松弛量的边缘分布。联合分布还描述松弛量与有符号角坐标、深度加权中心之间的关系。松弛量越大，后两个坐标所占的圆盘截面越小。
+
+::: {.theorem #thm-app-m-nyman-contact-active-joint-distribution title="活跃侧的完整联合分布" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.moving_cap_active_joint_distribution D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.active_joint_reference_distance"}
+沿用 [@thm-app-m-nyman-contact-signed-joint-distribution] 的径向根、上限、权重、样本测度及条件事件。存在一条在零点二阶连续可微的接触曲线 $W_*$，满足 $W_*(0)=k$。在 $(0,k)$ 附近且 $t>0$ 时，达到下确界的极小点共有同一个深度对，其较大深度恰在 $W\le W_*(t)$ 时等于 $1$。记 $d=W_*(t)-W$、$C=5A+D$、$a=5AD/C$。对每个 $\eta>0$，可选取 $(0,k)$ 的一个邻域和一个上界 $\beta>0$。在该邻域每个 $t>0$ 且 $d>0$ 的参数点，可选取一个极小点，使 $r_*=q_*$、$\mu\ge ad$，且适用于所有 $0<\varepsilon<\beta$。
+
+沿用有符号联合分布的方向坐标 $b=\det(d_*,d_{\rm sample})/t$。用下列坐标读出样本。
+$$
+Z=\frac{\mu(q-r)}{\varepsilon},\qquad
+X=\sqrt{\frac C\varepsilon}\left(r-r_*+\frac D C(q-r)\right),\qquad
+Y=\sqrt{\frac{G_0}{\varepsilon}}\,b.
+$$
+令 $K_\alpha=\{(Z,X,Y):Z\ge0,\ X^2+Y^2+Z+\alpha Z^2<1\}$，其中 $\alpha=a\varepsilon/\mu^2$。该仿射坐标变换是双射，体积因子为 $J=(\mu/\varepsilon)\sqrt{C/\varepsilon}\sqrt{G_0/\varepsilon}$。移动参考测度经此变换推前后，等于 $K_\alpha$ 上 Lebesgue 测度的 $J^{-1}$ 倍。对任意 Borel 事件，实际分布与 $K_\alpha$ 上归一化 Lebesgue 测度的概率差绝对值至多为 $\eta$，与 $K_0$ 上归一化 Lebesgue 测度的概率差绝对值至多为 $\eta+\alpha s^2(3-s)/3$，其中 $s=2/(1+\sqrt{1+4\alpha})$。实际分布和两种参考分布的归一化质量均有限且为正。在 Borel 事件 $S=K_0\setminus K_\alpha$ 上，截断参考概率为零，固定参考概率为 $\Delta=\alpha s^2(3-s)/3$，实际概率落在 $[0,\min(1,\eta)]$ 内。固定参考概率减去实际概率所得的有符号差介于 $\Delta-\min(1,\eta)$ 与 $\Delta$。差的绝对值介于 $\max(0,\Delta-\eta)$ 与 $\max(\Delta,\min(1,\eta)-\Delta)$。概率误差还以 $\eta+2\alpha/3$ 和 $\eta+2\varepsilon/(3ad^2)$ 为上界。若记 $\lambda=\mu/\sqrt{a\varepsilon}$，则 $\alpha=\lambda^{-2}$，而 $\lambda\ge1$ 等价于 $\varepsilon\le\mu^2/a$。因此 $\varepsilon\le ad^2$ 蕴含 $\lambda\ge1$。
+:::
+
+::: proof
+仿射坐标变换把移动参考区域映到 $K_\alpha$，常数雅可比在归一化时约去。在高度 $Z=z$ 处，$K_\alpha$ 的截面为圆盘，在 $0\le z\le s$ 时面积为 $\pi(1-z-\alpha z^2)$，在 $s$ 以上面积为零。对截面积积分得到 $\pi s(4-s)/6$。两种参考分布的最大概率差由差集 $K_0\setminus K_\alpha$ 取得。该差集在固定参考分布下的概率为 $\alpha s^2(3-s)/3$，它与 $\alpha$ 的比值在 $\alpha\downarrow0$ 时趋于 $2/3$。对每个联合事件的原像应用有符号联合分布比较，再加上这一参考误差。完整证明由 Lean 内核检查。
+:::
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
