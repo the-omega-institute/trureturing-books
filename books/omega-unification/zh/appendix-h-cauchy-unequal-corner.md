@@ -204,7 +204,13 @@ $$
 
 :::
 
-部分分式分解给出对角核 $\log((d+u-\delta)/(u+\delta))/(d-2\delta)$。对数项来自把原函数 $v\log v-v$ 代入平移后的自变量 $u+\delta$ 的下端点。
+部分分式分解给出对角核 $\log((d+u-\delta)/(u+\delta))/(d-2\delta)$。对数项来自把原函数 $v\log v-v$ 代入平移后的自变量 $u+\delta$ 的下端点。在端点 $\delta=0$，对角核为 $d^{-1}\log(1+d/u)$，因此下面的变换可直接用于这一对角剖面。
+
+::: {.theorem #thm-ou-cauchy-positive-log-mellin lean="D5/S3/Analytic/Asymptotics/PositiveLogMellin.hasMellin_log_one_add_div" title="正比值对数的 Mellin 变换"}
+
+若 $a>0$ 且 $0<\operatorname{Re}s<1$，积分 $\int_0^\infty u^{s-1}\log(1+a/u)\,du$ 绝对收敛，其值为 $\pi a^s/[s\sin(\pi s)]$。这里 $a^s=\exp(s\log a)$。
+
+:::
 
 ### 实正则化参数下的估计
 

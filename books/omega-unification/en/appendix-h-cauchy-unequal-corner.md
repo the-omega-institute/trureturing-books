@@ -204,7 +204,13 @@ $$
 
 :::
 
-The partial fractions reduce the diagonal kernel to $\log((d+u-\delta)/(u+\delta))/(d-2\delta)$. The logarithmic term comes from evaluating the primitive $v\log v-v$ at the lower endpoint of the shifted argument $u+\delta$.
+The partial fractions reduce the diagonal kernel to $\log((d+u-\delta)/(u+\delta))/(d-2\delta)$. The logarithmic term comes from evaluating the primitive $v\log v-v$ at the lower endpoint of the shifted argument $u+\delta$. At the endpoint $\delta=0$, the diagonal kernel is $d^{-1}\log(1+d/u)$, so the following Mellin transform applies directly to this diagonal profile.
+
+::: {.theorem #thm-ou-cauchy-positive-log-mellin lean="D5/S3/Analytic/Asymptotics/PositiveLogMellin.hasMellin_log_one_add_div" title="Mellin transform of a positive logarithmic ratio"}
+
+If $a>0$ and $0<\operatorname{Re}s<1$, the integral $\int_0^\infty u^{s-1}\log(1+a/u)\,du$ converges absolutely and equals $\pi a^s/[s\sin(\pi s)]$. Here $a^s=\exp(s\log a)$.
+
+:::
 
 ### Bounds for Real Regularization
 
