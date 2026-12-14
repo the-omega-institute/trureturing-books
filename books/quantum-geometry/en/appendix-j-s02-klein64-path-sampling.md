@@ -329,7 +329,7 @@ Basis states and balanced pairs determine the freedom in $K$. In the unitary cas
 :::
 
 ::: {.theorem #thm-klein64-finite-copy-child title="Finite-copy child dimension for cyclic shifts" lean="D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_child_bound_attained"}
-Mix $m$ distinct shifts $(i,j)\mapsto(i+t,j+t)\pmod d$ with positive weights $w_t$ summing to one. A device receives $N\ge1$ identical copies of a state on $d\ge2$ levels. Its completely positive, trace-nonincreasing success branch produces a joint state $Y$ on a $d$-level parent and an $h$-level child. It reads each parent block as $\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$. The smallest $h$ giving the exact mixture on every input with positive success probability is $m$, for every finite $N$. The lower bound already follows from exact readings on one basis state and $2N+1$ specified flat pure states.
+Mix $m$ distinct shifts $(i,j)\mapsto(i+t,j+t)\pmod d$ with positive weights $w_t$ summing to one. A device receives $N\ge1$ identical copies of a state on $d\ge2$ levels. Its completely positive, trace-nonincreasing success branch produces a joint state $Y$ on a $d$-level parent and an $h$-level child. It reads each parent block as $\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$. For every finite $N$, the smallest $h$ for a device that succeeds with positive probability on every input and gives the exact mixture on every input is $m$. The lower bound already follows from positive success probabilities and exact readings on one basis state and $2N+1$ specified flat pure states.
 :::
 
 ::: {.proof #pf-klein64-finite-copy-child}
