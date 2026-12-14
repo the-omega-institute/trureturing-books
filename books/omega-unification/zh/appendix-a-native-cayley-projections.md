@@ -282,6 +282,42 @@ $$
 
 在 $\zeta$ 大于某个固定正数时，最低支的逐行间距下界给出 $g_\eta\asymp d\asymp e$。
 
+#### 精确阈值处的间距斜率
+
+最低余量支的区间间距满足一致估计
+
+$$
+\frac{g_\eta}{e}=\frac{3\sqrt{15}}{4+\sqrt6}+O(t+e/d)
+\qquad(e=\rho-\eta>0,\ t+e/d\ \text{充分小}).
+$$
+
+当 $e=o(dt)$ 时该估计仍成立。在 $e=0$ 处区间可以相交，故 $g_\rho=0$。
+
+取误差 $\eta$ 下的标量最优标架，或取 $\rho$ 处的角度最优标架。令 $\delta=t+e/d$，上述定位在两种情形都给出首项旋转 $B_0$，使 $B-B_0=O(\delta)$ 且 $A-B=O(d\delta)$。对标签 $s=\pm1$ 下的查询，令 $U_s=U^{s/2}$、$x=N^{\mathsf T}AV$、$y=N^{\mathsf T}BU_sV$、$S(x)=\sqrt{1-x^2}$。中心的极限绝对值至多为 $3/4$，故相向端点均不被截断。误差为 $\lambda$ 时，相向端点的带号间距为
+
+$$
+F_\lambda=|x-y|\cos\lambda-(S(x)+S(y))\sin\lambda.
+$$
+
+它的正部就是区间距离。用带号行置换和输入轴置换写成 $B_0=P B_*Q$。给定 $B_*$ 坐标中的切矩阵 $H$，将两个标架同时在右侧乘以 $R=\exp(Q^{\mathsf T}H Q)$。对应的首项旋转变为 $B_0R=P B_*\exp(H)Q$。用 $Q$ 共轭 $K$ 只会乘上前两轴带号置换的行列式。这个符号与输入、分析器及标签的符号合在一起，只改变首项反对称差的符号。因此，每个实际查询都可按它在 $B_*$ 中的极限位置作下面的计算。
+
+在 $\lambda=\rho$ 附近，只有 $(1,j),(2,i),(2,j),(3,i)$ 四个位置的带号间距能达到零。由其余五项的首项极角差严格较小，可取固定 $c>0$ 使它们满足 $F_\lambda\le-cd$。标架移动 $O(e/d)$、$\lambda$ 改变至多 $e$ 后，这五项仍严格为负。对上述四个位置，记输入列元素为 $u$、前两列中另一列的元素为 $q$，并记 $B_*H$ 给出的线性改变量为 $du,dq$。此时 $|x-y|/d=|q|+O(\delta)$ 远离零，且 $x-y$ 在移动中不变号。其改变量恰为
+
+$$
+N^{\mathsf T}\big[(A-B)(R-I)-B(R-I)(U_s-I)\big]V.
+$$
+
+由 $U_s-I=sdK+O(d^2)$，$|x-y|$ 的改变量是 $d\,\operatorname{sgn}(q)\,dq+O(d(\delta\|H\|+\|H\|^2))$。实际查询轴偏离极限轴的 $O(t)$ 误差也带有因子 $R-I$。$S(x)+S(y)$ 的改变量为 $-2u\,du/S(u)+O(\delta\|H\|+\|H\|^2)$。在起始误差 $\lambda\in\{\eta,\rho\}$ 下，有 $2\lambda/d=\kappa+O(\delta)$。将 $\lambda$ 改为 $\lambda-r$，其中 $|r|\le e$，并取 $\|H\|=O(e/d)$，对精确带号间距作泰勒展开得
+
+$$
+\Delta F=d\big(\operatorname{sgn}(q)dq+\kappa u\,du/S(u)\big)+2rS(u)+O(e\delta),
+\qquad \kappa=\sqrt{3/5}.
+$$
+
+记 $w=\sqrt6/4$、$S_o=\sqrt{15}/4$、$S_m=\sqrt{10}/4$。取 $H_{31}=v/2$、$H_{32}=-v/2$、$H_{21}=0$，其余元素由反对称性确定。$B_*H$ 的前两列分别是 $B_*$ 第三列的 $v/2$ 倍和 $-v/2$ 倍。依四个位置的顺序代入，括号内的标架项为 $(2v/5)(w,-1,-1,w)$，极角正弦为 $(S_o,S_m,S_m,S_o)$。取 $v=5(r/d)(S_m-S_o)/(1+w)$，四个首项改变量均为 $Cr$，其中 $C=2(S_o+wS_m)/(1+w)=3\sqrt{15}/(4+\sqrt6)$。
+
+角度最优标架使每个 $F_\rho\le0$。取 $r=e$，移动后的标架在误差 $\eta$ 下给出区间间距上界 $Ce+O(e\delta)$。反过来，从 $\eta$ 下的标量最优标架取 $r=-e$。按 $\rho$ 的定义，移动后至少有一个查询的极角差不小于 $2\rho$，在 $\rho$ 处的带号间距因而非负。它必属上述四项之一，所以它在原标架及误差 $\eta$ 下的带号间距至少为 $Ce-O(e\delta)$。这两个比较给出相对于精确 $\rho$ 的估计。
+
 因此，三个非空支的最优全谱调用量均为 $\Theta(\log(1/\alpha)/(b^2T_*e^2))$，其中 $\alpha$ 为最坏情况错误概率，$b$ 与 $T_*$ 沿用谱校准的定义和假设。有限谱高下，只在同一比较的充分截断条件成立时应用上界。取标量精度 $g_\eta/16$ 后，该条件可写为 $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$，其中 $s$ 与 $0<\vartheta<1$ 取自谱校准。 [有限有向查询](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [谱校准](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
 
 ## 直角腿对与第二腿直走的投影比对 {#ou-native-one-versus-two-projection-angle}

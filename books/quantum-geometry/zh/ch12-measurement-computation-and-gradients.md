@@ -105,7 +105,7 @@ $$
 f(\theta) = c + a\cos\theta + b\sin\theta.
 $$
 
-对这个纯正余弦一阶谐波求导，利用诱导公式 $\cos(\theta + \frac{\pi}{2}) - \cos(\theta - \frac{\pi}{2}) = -2\sin\theta$ 与 $\sin(\theta + \frac{\pi}{2}) - \sin(\theta - \frac{\pi}{2}) = 2\cos\theta$，导数化为左右各移位 $\pm\frac{\pi}{2}$（正交 $90^\circ$）的有限差商——即**参数位移律（parameter-shift rule）**（Schuld et al., 2019；出处详见 [@rem-mbqc-gradients-literature]）：
+对这个纯正余弦一阶谐波求导，利用诱导公式 $\cos(\theta + \frac{\pi}{2}) - \cos(\theta - \frac{\pi}{2}) = -2\sin\theta$ 与 $\sin(\theta + \frac{\pi}{2}) - \sin(\theta - \frac{\pi}{2}) = 2\cos\theta$，导数化为左右各移位 $\pm\frac{\pi}{2}$（各偏离中心 $90^\circ$）的有限差商——即**参数位移律（parameter-shift rule）**（Schuld et al., 2019；出处详见 [@rem-mbqc-gradients-literature]）：
 
 $$
 \partial_\theta f(\theta) = -a\sin\theta + b\cos\theta = \frac{1}{2}\Bigl[f\Bigl(\theta + \frac{\pi}{2}\Bigr) - f\Bigl(\theta - \frac{\pi}{2}\Bigr)\Bigr].
@@ -114,7 +114,29 @@ $$
 （职责边界：[@prop-measurement-gradient-flow] 经 Lean 内核验证的是无穷小对易子导数公式与纯实性；上述两采样点有限位移恒等式额外依赖“参数 $\theta$ 仅在单扇对合泡利门 $e^{-i\theta P_{\mathrm{gen}}/2}$ 中出现一次”的二能级频率结构，作为手算与文献结果列入 [@ex-cluster-shift-and-gradient] 与 [@rem-mbqc-gradients-literature]。）
 :::
 
-两个取值点一旦不隔 $90^\circ$ 而只隔小步长 $\pm h$，差分在斜率非零处就不再精确：对 $f = \cos\theta$，$\theta \pm h$ 两点连成的弦，斜率是切线斜率的 $\sin h / h$ 倍，$h = 30^\circ$ 时幅度短约 $4.5\%$，驻点处则两者同为零；$h$ 取小，这一截偏差按 $h^2$ 缩小，散粒噪声却被 $2h$ 除得更大（本章开头的对照）。
+左右各转四分之一圈时，若执行机构给两个设定角都加上同一个未知偏移 $\delta$，两次读数仍相隔半圈。以想求导的角度为坐标原点，写 $f(x)=c+a\cos x+b\sin x$ 和 $g(x)=f(x+\delta)$。目标斜率为 $b=f'(0)$，半差 $y=(g(\pi/2)-g(-\pi/2))/2$ 读到的是执行中心的斜率 $f'(\delta)=-a\sin\delta+b\cos\delta$。在系数平面上，将第一个投影方向转过 $\delta$ 就得到第二个方向，转角按 $2\pi$ 取模。
+
+::: {.theorem #thm-pauli-shared-offset-minimax title="共同角度偏移下的最优估计" lean="D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.uniform_error_is_least D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.calibrated_error_is_greatest"}
+设 $a^2+b^2\le R^2$、$|\delta|\le\varepsilon$，其中 $R,\varepsilon\ge0$。在所有可读取完整响应 $g$ 的确定性估计量中，对 $b$ 的最小一致绝对误差为 $R\sin d$，其中 $d=\min(\varepsilon,\pi/2)$。只取上述两次读数，输出 $y\cos d$，就能达到这个界。
+:::
+
+取 $f(x)=R\cos(x-d)$ 和 $f(x)=R\cos(x+d)$，分别给它们加上偏移 $d$ 和 $-d$。两个完整响应都是 $R\cos x$，而目标斜率分别为 $\pm R\sin d$。这给出了误差下界。若把 $g$ 的余弦系数记作 $A$，则 $A^2+y^2=a^2+b^2$ 且 $b=A\sin\delta+y\cos\delta$。当 $\varepsilon\le\pi/2$ 时，误差系数的平方长度至多为 $\sin^2 d$。当 $\varepsilon\ge\pi/2$ 时，输出为零，误差至多为 $R$。
+
+::: {.theorem #thm-pauli-shared-offset-slope-interval title="给定两次读数时的斜率区间" lean="D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.compatible_slopes_nonempty_iff D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.compatible_slopes_eq_Icc"}
+在同样的半径与偏移约束下，给定半差 $y$ 有相容斜率当且仅当 $|y|\le R$。此时令 $e=\min(\varepsilon,\pi)$、$h=\sqrt{R^2-y^2}$。所有相容的 $b$ 恰为闭区间 $[-U(-y),U(y)]$，其中
+
+$$
+U(y)=
+\begin{cases}
+R,& y\ge R\cos e,\\
+y\cos e+h\sin e,& y<R\cos e.
+\end{cases}
+$$
+:::
+
+例如 $R=1$、$\varepsilon=\pi/2$、$y=-1$ 时，相容区间为 $[-1,0]$。这里读数完全精确，区间宽度只来自共同偏移。图中的重复采样考察的则是每次测量的散粒噪声。
+
+若两个取值点改为 $\theta\pm h$，其中 $0<h<\pi/2$，中心差分在斜率非零处会低估其幅度。对 $f=\cos\theta$，$\theta\pm h$ 两点连成的弦，斜率是切线斜率的 $\sin h/h$ 倍。取 $h=30^\circ$ 时，幅度短约 $4.5\%$。驻点处两个斜率同为零。减小 $h$ 会使相对偏差按 $h^2$ 缩小，也会用更小的 $2h$ 除散粒噪声，与章首的对照相同。
 
 ::: {.viz src="parameter-shift" preset="step" height="500"}
 **小步长的差分总差一截。** 同一条 $f = \cos\theta$，琥珀色的点在 $\theta = 60^\circ$；$\pm 30^\circ$ 两点连成的品红的弦比虚线切线缓，量尺上品红的条比切线短 $4.5\%$（$\sin h / h = 0.955$），青色的条（左右各 $90^\circ$ 两值之差的一半）停在切线上。
