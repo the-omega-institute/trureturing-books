@@ -379,6 +379,26 @@ The exact reduction adds $D_0(c,1-tW)=D_0(\rho,1)/(1-tW)^5$ to $t^2$ times the m
 
 This cap variation holds the normalized constraint $r\le q$ fixed and changes the profile and the diagonal curvature. The constraint-relaxation derivative in the preceding theorem holds the profile fixed and varies $r-q\le u$. The cap derivative here applies within the local radial-root regime at fixed positive $t$.
 
+### Second derivatives at contact
+
+Let $W_*(t)$ denote the contact threshold, $s(t,W)$ the free stationary depth pair, and $Q(t,W)$ the attained Hessian value from the preceding theorem. Evaluate the depth Hessian $H=(h_{ij})$ of $F_{t,W}$ and the free branch derivative $v=\partial_W s$ at $W=W_*(t)$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-curvature-jump title="Second-derivative jump of the Hessian value" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_curvature_jump_at_contact"}
+At a radial root, for all sufficiently small $t>0$, the left and right derivatives $L(t)$ and $R(t)$ of $\partial_W Q$ at $W_*(t)$ exist and satisfy
+$$
+L(t)-R(t)=t^2\frac{h_{11}h_{22}-h_{12}^2}{h_{11}+2h_{12}+h_{22}}(v_1-v_2)^2>0.
+$$
+Moreover $(L(t)-R(t))/t^2\to 10AD/(5A+D)$ as $t\downarrow0$, where $A$ and $D$ are the anchor scale and radial coefficients in the contact profile. Thus the first derivative exists at contact and has two distinct one-sided derivatives there.
+:::
+
+::: proof
+The localized optimizer lies on the smooth diagonal stationary branch for $W\le W_*(t)$ and on the smooth free stationary branch above it. At contact the branches agree. Put $e=(1,1)^\mathsf{T}$ and let $g=\partial_W\nabla_z F$ at their common point. Differentiating the stationarity equations gives $Hv+g=0$ and $e^\mathsf{T}(Hde+g)=0$, where $de$ is the derivative of the diagonal branch. These are the linearized equality-constrained optimality equations. [Boyd and Vandenberghe, §10.1.1](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=536)
+
+Differentiating the first-derivative formula on each branch gives $L-R=t^2g^\mathsf{T}(de-v)$. The terms from the diagonal baseline and the second partial derivative in $W$ cancel. Substitution from the two stationarity equations yields the displayed fraction. The depth Hessian tends to $\operatorname{diag}(10A,2D)$ and the free derivative tends to $(0,1)$. Since $A,D>0$, the normalized limit is positive. The full proof is checked by the Lean kernel.
+:::
+
+The jump is measured in the offset $W$ at each fixed positive $t$. The statement uses the radial-root model and the local contact regime.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
@@ -397,7 +417,7 @@ $$
 Along a subsequence with convergent offset in the extended real line, extend the cap and sample away from the chosen times by a cap in the same regime and feasible approximate minimizers. At a finite offset, the scalar optimizer is positive and continuous. When the offset tends to positive infinity, the optimizer is eventually constant. For $w<0$ the stationary equation gives $(-w)z(w)^4=3b/(2D)-(A+D)z(w)^5/D$. It follows that $(-w)^{1/4}z(w)\to(3b/(2D))^{1/4}$ as $w\to-\infty$. Thus $t z(W(t))$ is asymptotic to the subcritical length multiplied by $(3b/(2D))^{1/4}$. The three regime-specific localization results give the same relative limits. The full proof is checked by the Lean kernel.
 :::
 
-The limits apply to the oscillating cap in the relative value law and to paths that repeatedly revisit a finite offset. An explicit uniform bound on the sample errors in terms of the cap and Hessian excess remains open.
+The limits apply to the oscillating cap in the relative value law and to paths that repeatedly revisit a finite offset. The finite-scale localization theorem below gives a uniform bound on the sample errors in terms of the cap, scale and Hessian excess. See [@thm-app-m-nyman-finite-scale-localization].
 
 ## Relative Error of the Scalar Trial
 
