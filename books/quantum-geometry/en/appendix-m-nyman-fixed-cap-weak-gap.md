@@ -530,6 +530,24 @@ The inverse depth map has absolute Jacobian $2t^2$. Split the circle at the two 
 
 For a moving cap $c=\rho/(1-tW)$ in $[0,1]$, take $d_0=d_*$ and $L=Q+\varepsilon t^2$ to obtain the density for the conditioning in the preceding joint law. The two branches can disagree for a quadratic threshold. For the unit reference direction $(1,0)$, use the quadratic form $2xy$ in direction components $(x,y)$. At $t=1$ and $b=1/2$, the two inverse directions have the same $y=1/2$ and opposite $x=\pm\sqrt3/2$, so only one passes the strict threshold $2xy<0$. For the anchored Hessian, the density formula uses its actual indicators.
 
+The two threshold decisions can also differ in the moving-cap Hessian itself. The witness uses two interior depth pairs, one of which works for the given reference direction.
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement title="Positive-volume disagreement of the inverse angles" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement.moving_cap_contact_branches_disagree"}
+Fix the radial root $\rho$ and contact split $k$ from the moving-cap law. Set $W=k$ and use cap $c=\rho/(1-tk)$ with weights $(1,0,t^5)$. For any fixed $h>0$, all sufficiently small $t>0$ have the following property for every unit reference direction $d_0$.
+
+For at least one of the two scaled depth pairs $(k,k+h)$ and $(k,k+2h)$, take the midpoint $L$ of the two directional Hessian values at the inverse angles $\arcsin(t)$ and $\pi-\arcsin(t)$, which correspond to $b=1$. Then $L>Q$, and the set of scaled samples where exactly one branch satisfies the original depth and Hessian conditions for $L$ has positive Lebesgue measure.
+:::
+
+::: proof
+Let $D_i$ be the mean diagonal minus the gap diagonal of the Hessian at the $i$th depth, and $B_i$ its mixed entry. Both $D_i$ tend to $G_0>0$. The scaled determinant $t^{-2}(D_1 B_2-D_2 B_1)$ tends to
+$$
+\frac{G_0kh\rho(-76+106\rho-72\rho^2)}{2(1-\rho)^2}<0.
+$$
+If the two reflected angles agreed at both depths, then the reference direction's mean-gap coordinates $(u,v)$ would satisfy $uv=v^2-u^2=0$, in conflict with $u^2+v^2=1$. The midpoint strictly separates the two values at a feasible interior sample. Both inequalities persist in an open neighborhood, which has positive volume. The full proof is checked by the Lean kernel.
+:::
+
+The choice of $L$ depends on the scale, reference direction and selected depth. The theorem gives no uniform lower bound on the disagreement volume. The case of a prescribed threshold remains open here.
+
 ### Triangular limit on the active side
 
 Below the contact curve, the multiplier determines the scale at which slack is visible. Use $d=W_*(t)-W$ for the positive distance in the offset coordinate.
