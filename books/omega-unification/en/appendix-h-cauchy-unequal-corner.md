@@ -191,6 +191,21 @@ The largest real $C$ for which $b\mapsto L_{U,X}(b)-Cb^2/2$ is convex on $[-N,N]
 
 :::
 
+Now set the output and input coordinates equal and approach the upper shift endpoint. Write $d=2N$ and $\delta=N-b$. Integrating the scalar kernel along the diagonal gives a quantity whose finite part can be evaluated directly.
+
+::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Finite part of the Cauchy diagonal"}
+
+Fix $N,m>0$. Let $A_\delta$ be the integral over $0<u<m$ of the scalar kernel on the diagonal at $b=N-\delta$, and let $I_0=m\log(1+d/m)+d\log(1+m/d)$. As $\delta\downarrow0$,
+$$
+A_0-A_\delta=\frac{\delta\log(N/\delta)}d
++\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right)
++O\!\left(\delta^2(1+\log(N/\delta))\right).
+$$
+
+:::
+
+The partial fractions reduce the diagonal kernel to $\log((d+u-\delta)/(u+\delta))/(d-2\delta)$. The logarithmic term comes from evaluating the primitive $v\log v-v$ at the lower endpoint of the shifted argument $u+\delta$.
+
 ### Bounds for Real Regularization
 
 Return to the real regularization parameter $a>0$. The tail estimate controls the error from the part of the longer side beyond the square. On the square, use the shifted Carleman operator for comparison. For $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are

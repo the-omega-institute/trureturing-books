@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "ba809f97beca3b9ea5a4141ecc4b077887db519b",
-  "pinned_at": "2026-12-14T03:00:46Z",
+  "pinned_at": "2026-12-14T03:28:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1740,6 +1740,19 @@
       "statement_id": "sha256:00c29d5c20d15b6b09693ff56c4d2b9467aec0d4119106ba9950af7a769d3ce0",
       "line": 221,
       "signature": "theorem cauchy_corner_trace (a L R : ℝ) (ha : 0 < a) (hL : 0 ≤ L) (hR : 0 ≤ R) : ∃ (hK : MemLp (cornerKernel a L R) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (cornerKernel a L R) hK)), traceNorm (integralKernelOp vol (cornerKernel a L R) hK) hT ≤ 1 / Real.sqrt 2 * Real.sqrt (Real.log (1 + 2 * L / a) * Real.log (1 + 2 * R / a))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO": {
+      "module": "D5/S3/Analytic/Fourier/CauchyEndpointDiagonal",
+      "name": "D5.S3.Analytic.Fourier.CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO",
+      "kind": "theorem",
+      "statement_id": "sha256:9bc91e8489b65ea0c9bc45716f803e8e4cc5bde0f14c3dd72b00253348854759",
+      "line": 144,
+      "signature": "theorem diagonalIntegral_loss_isBigO {N m : ℝ} (hN : 0 < N) (hm : 0 < m) : let d",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
