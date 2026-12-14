@@ -218,6 +218,43 @@ If $a>0$ and $0<\operatorname{Re}s<1$, the integral $\int_0^\infty u^{s-1}\log(1
 
 :::
 
+### Finite Determinants of the Cauchy Bank Jump {#sec-ou-cauchy-bank-finite}
+
+A second use of the Cauchy determinant arises when the upper and lower boundary values of the continued scalar kernel are subtracted. Write $d=2N$ and take $0<t<\min(m/4,d/8)$. The jump in the inward displacement has kernel $-2\pi i/(d+x-u+2t)$ for $0<u<t$ and $0<x<m$, with zero extension in the output. The changes $p=2-u/t$ and $y=(d+x)^{-1}$, with the unitary Jacobian factors, give the real kernel $(1+tpy)^{-1}$ times $-2\pi i\sqrt t$. The signed determinant gives its finite exterior factor. [Written proof of the jump calculation](https://github.com/the-omega-institute/trureturing-books/issues/10394#issuecomment-7684976110)
+
+::: {.lemma #lem-ou-cauchy-bank-signed-minor lean="D5/S3/Arith/Lattices/HilbertSmith/CauchyProductDeterminant.signed_minor_factorization" title="Signed minor and its normalization at zero"}
+
+For real $k$-tuples $p,y$, write $V(z)=\prod_{i<j}(z_j-z_i)$ and $g(t)=\prod_{i,j}(1+tp_i y_j)^{-1}$. The function $g$ is continuous at $0$ and $g(0)=1$. If every $y_j$ and every denominator is nonzero, then
+$$
+\det[(1+tp_i y_j)^{-1}]_{i,j=1}^k
+=(-t)^{k(k-1)/2} V(p)V(y),g(t).
+$$
+For strictly increasing $p,y$ with positive denominators the coefficient $V(p)V(y)g(t)$ is strictly positive. At $k=0$ the empty determinant and products are $1$.
+
+:::
+
+After the Vandermonde factors are extracted, the linear term of $g$ acts on a determinant of the occupied polynomial modes by a sum of coordinates. The next two identities give the centered part of that action. Let $v_j$ be the normalized positive-leading shifted Legendre mode on the interval of center $c$ and length $h>0$. Use $a_0=0$ and $a_j=j/(2\sqrt{4j^2-1})$ for $j\ge1$.
+
+::: {.lemma #lem-ou-cauchy-bank-legendre-step lean="D5/S3/Analytic/LegendreCenteredMultiplication.centered_mul_mode" title="Centered multiplication of one Legendre mode"}
+
+For every real $x$ and $j\ge0$, the modes, viewed over $\mathbb C$, satisfy
+$$
+(x-c)v_j(x)=h a_{j+1}v_{j+1}(x)+h a_j v_{\max(j-1,0)}(x).
+$$
+
+:::
+
+::: {.lemma #lem-ou-cauchy-bank-legendre-determinant lean="D5/S3/Analytic/LegendreCenteredMultiplication.centered_sum_mul_det" title="One replacement in the occupied Legendre determinant"}
+
+For any $k\ge0$ and real coordinates $x_0,\ldots,x_k$, let $D_k$ be the determinant with column $j$ equal to $(v_j(x_i))_{i=0}^k$, for $0\le j\le k$. Let $D_k^+$ replace the last column with $(v_{k+1}(x_i))_{i=0}^k$ in the same position. Then
+$$
+\left(\sum_{i=0}^k(x_i-c)\right)D_k=h a_{k+1}D_k^+.
+$$
+
+:::
+
+Multiplying the determinant by the sum of the coordinates applies the recurrence to each column in turn. A column that repeats a mode already present contributes zero, leaving only the upward step in the last column. The two finite identities thus locate the first direction outside the occupied modes. [Written proof for the moving projections](https://github.com/the-omega-institute/trureturing-books/issues/10397#issuecomment-7685663775)
+
 ### Bounds for Real Regularization
 
 Return to the real regularization parameter $a>0$. The tail estimate controls the error from the part of the longer side beyond the square. On the square, use the shifted Carleman operator for comparison. For $m\ge0$, let $S$ and $B_a$ be the Cauchy corner and shifted Carleman integral operators on the same complex Lebesgue space $L^2(\mathbb R)$. Their kernels on $(0,m)\times(0,m)$ are
