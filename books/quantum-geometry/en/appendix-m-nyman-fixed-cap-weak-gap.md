@@ -399,6 +399,30 @@ Differentiating the first-derivative formula on each branch gives $L-R=t^2g^\mat
 
 The jump is measured in the offset $W$ at each fixed positive $t$. The statement uses the radial-root model and the local contact regime.
 
+### Depth error about the attained minimum
+
+At positive scale the scalar recovery depths can differ from the minimizing depths. In the radial-root contact regime, keep the weights $(1,0,t^5)$ and write $z_*=(r_*,q_*)$ for the actual minimizing scaled depths, $Q$ for the joint Hessian infimum and $\mu$ for the contact multiplier in [@thm-app-m-nyman-moving-cap-multiplier]. For feasible scaled depths $z=(r,q)$ let $\widehat H(z)$ be the Hessian minimum over the unit directions at those depths. Use $A,D$ from the contact profile.
+
+::: {.theorem #thm-app-m-nyman-actual-depth-error title="Finite-scale depth error at the attained Hessian minimum" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactNearMinimizer.moving_cap_near_minimum_depth_error"}
+For every $\eta>0$ there is a depth neighborhood of $(k,k)$ and an $\alpha>0$ such that, for $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, the following hold. For feasible $z$ in the depth neighborhood, $\widehat H(z)$ is attained and
+$$
+\left|\frac{\widehat H(z)-Q}{t^2}-\mu(q-r)-5A(r-r_*)^2-D(q-q_*)^2\right|
+\le\eta\big((r-r_*)^2+(q-q_*)^2\big).
+$$
+For every feasible sample of value $H<Q+\alpha t^2$, with any unit direction, the excess satisfies
+$$
+\frac{H-Q}{t^2}\ge \mu(q-r)+(5A-\eta)(r-r_*)^2+(D-\eta)(q-q_*)^2.
+$$
+:::
+
+::: proof
+The exact reduction over directions expresses $(\widehat H(z)-Q)/t^2$ as the reduced profile difference. Stationarity along the constraint and complementary slackness give the first variation $\mu(q-r)$. The depth Hessian converges to $\operatorname{diag}(10A,2D)$, so the Hessian deviation along the segment joining the two depth pairs gives a uniform bound on the Taylor remainder. [Boyd and Vandenberghe, §9.1.2](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=473)
+
+The finite-scale localization estimate [@thm-app-m-nyman-finite-scale-localization] places low-excess samples in the depth neighborhood. Near contact the scalar minimum stays positive, so a fixed sufficiently small $\alpha$ suffices. Minimization over unit directions gives the lower bound for each original sample. The full proof is checked by the Lean kernel.
+:::
+
+Choose $\eta<\min(5A,D)$ to bound the squared depth error by the normalized Hessian excess. The multiplier term also bounds the slack $q-r$ when the cap is active and $\mu>0$. Along the active boundary this term vanishes, while the quadratic error still controls the tangential displacement. The result applies near contact at a radial root for the specified weights.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].

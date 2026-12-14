@@ -399,6 +399,30 @@ $$
 
 跳跃是在固定正尺度 $t$ 时对偏移 $W$ 求导得到的，结论适用于径向根模型的局部接触区间。
 
+### 实际最优深度附近的误差
+
+在正尺度下，标量试探点的深度可以与实际最优深度不同。在径向根的接触区间固定权重 $(1,0,t^5)$，记 $z_*=(r_*,q_*)$ 为实际最优点的缩放深度，$Q$ 为联合 Hessian 下确界，$\mu$ 为 [@thm-app-m-nyman-moving-cap-multiplier] 的接触乘子。对可行缩放深度 $z=(r,q)$，记 $\widehat H(z)$ 为在该深度对上遍历单位方向所得的 Hessian 最小值。沿用接触剖面的系数 $A,D$。
+
+::: {.theorem #thm-app-m-nyman-actual-depth-error title="达到 Hessian 最小值的深度附近的有限尺度误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactNearMinimizer.moving_cap_near_minimum_depth_error"}
+对每个 $\eta>0$，存在 $(k,k)$ 的深度邻域和 $\alpha>0$，使得 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时有如下结论。对深度邻域内的可行 $z$，$\widehat H(z)$ 可以达到，且
+$$
+\left|\frac{\widehat H(z)-Q}{t^2}-\mu(q-r)-5A(r-r_*)^2-D(q-q_*)^2\right|
+\le\eta\big((r-r_*)^2+(q-q_*)^2\big).
+$$
+对任意单位方向的可行样本，如果 Hessian 值 $H<Q+\alpha t^2$，则
+$$
+\frac{H-Q}{t^2}\ge \mu(q-r)+(5A-\eta)(r-r_*)^2+(D-\eta)(q-q_*)^2.
+$$
+:::
+
+::: proof
+方向的精确约化把 $(\widehat H(z)-Q)/t^2$ 写成约化剖面之差。约束切向的驻点条件与互补松弛给出一阶项 $\mu(q-r)$。深度 Hessian 趋于 $\operatorname{diag}(10A,2D)$，故两深度对之间整条线段上的 Hessian 偏差给出统一的泰勒余项。 [Boyd 与 Vandenberghe，第 9.1.2 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=473)
+
+有限尺度定位把低超额样本放入该深度邻域。接触附近的标量最小值有正下界，因而可固定充分小的 $\alpha$。用单位方向上的最小值给原样本作下界，即得任意方向的估计。完整证明由 Lean 内核检查。见 [@thm-app-m-nyman-finite-scale-localization]。
+:::
+
+取 $\eta<\min(5A,D)$，归一化的 Hessian 超额便直接控制深度误差平方。上限有效且 $\mu>0$ 时，乘子项还控制内侧松弛量 $q-r$。沿有效边界移动时乘子项为零，二次项仍控制切向位移。结论适用于指定权重下径向根附近的接触区间。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。

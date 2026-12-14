@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "ba809f97beca3b9ea5a4141ecc4b077887db519b",
-  "pinned_at": "2026-12-14T03:28:39Z",
+  "commit": "73ef805e5afe0feb7e191deb1287e0575ea21bed",
+  "pinned_at": "2026-12-14T04:18:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3006,9 +3006,14 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
       "kind": "theorem",
-      "statement_id": "sha256:35d4ae1790095cd5f0e8d3b400425174d542e29ba889095a1aa7a81c5a43be35",
-      "line": 895,
-      "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
+      "statement_id": "sha256:55ea9b9d58dd152daf0176a4543fe860e205c0d8218caac7a7a047909b28b316",
+      "line": 948,
+      "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit.moving_cap_contact_deficit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit",
@@ -3049,6 +3054,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactNearMinimizer.moving_cap_near_minimum_depth_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactNearMinimizer",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactNearMinimizer.moving_cap_near_minimum_depth_error",
+      "kind": "theorem",
+      "statement_id": "sha256:57f536855735e78c778b2b02bc44a47478de42227e8077c9e2897bd1f6ce941c",
+      "line": 129,
+      "signature": "theorem moving_cap_near_minimum_depth_error : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlope.moving_cap_contact_slope",
@@ -3061,9 +3079,14 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactValueLoss.moving_cap_contact_value_loss",
       "kind": "theorem",
-      "statement_id": "sha256:981e9abba4307efcbe89a33ba12da07a90a521acefe8ce469ded86aec295b193",
-      "line": 394,
-      "signature": "theorem moving_cap_contact_value_loss : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
+      "statement_id": "sha256:73f1bf6accac453569e79df94335107af476c3967070e669f6810015a3c21eb3",
+      "line": 479,
+      "signature": "theorem moving_cap_contact_value_loss : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative",
