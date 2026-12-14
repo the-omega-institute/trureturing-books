@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "1d6f977ebd06e8076edcae0ed718aed1ab849ce1",
-  "pinned_at": "2026-12-14T07:27:39Z",
+  "pinned_at": "2026-12-14T08:14:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -13621,6 +13621,71 @@
       "statement_id": "sha256:508980eeb02e504aad17d15a215998a39c95a30d49ee67d86e225a97bef86c0c",
       "line": 122,
       "signature": "theorem negative_constrained_kinetic (p : Coefficients) (k : ℝ) (hm : 0 < p.planckSq) (ha : 0 < p.acceleration) (hc : 0 < p.clock) (hD : 0 < p.expansion) (hk : 0 < k) (window : |(2 / 3) * p.planckSq * (p.shear - p.expansion)| * k ^ 2 < p.rods) : let value",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.endpoint_equality": {
+      "module": "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.ClosedThreeBoostWigner.endpoint_equality",
+      "kind": "theorem",
+      "statement_id": "sha256:8bca3ba298e5d4c32e81bd19e7bbfdb16db157f51c7e2de6e3ec382c99d1a34c",
+      "line": 490,
+      "signature": "theorem endpoint_equality {P a b c θ : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hsum : a + b + c = P) (hrad : radius a b θ = cosh (c / 2)) : |2 * halfAngle a b θ| = 4 * arctan (√(tanh (P / 4) * tanh (P / 12) ^ 3)) ↔ a = P / 3 ∧ b = P / 3 ∧ c = P / 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.inverse_slice": {
+      "module": "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.ClosedThreeBoostWigner.inverse_slice",
+      "kind": "theorem",
+      "statement_id": "sha256:8bca3ba298e5d4c32e81bd19e7bbfdb16db157f51c7e2de6e3ec382c99d1a34c",
+      "line": 160,
+      "signature": "theorem inverse_slice {P c φ a b θ : ℝ} (hc : 0 ≤ c) (hbudget : 2 * c < P) (hφ : |φ| < π / 2) (hsum : a + b + c = P) (hfeasible : cosh (c / 2) ^ 2 + cosh ((P - c) / 2) ≤ (cosh ((P - c) / 2) + 1) * (cosh (c / 2) * cos φ)) : let s",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.right_tip_slice": {
+      "module": "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.ClosedThreeBoostWigner.right_tip_slice",
+      "kind": "theorem",
+      "statement_id": "sha256:8bca3ba298e5d4c32e81bd19e7bbfdb16db157f51c7e2de6e3ec382c99d1a34c",
+      "line": 251,
+      "signature": "theorem right_tip_slice {P c φ a b θ : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hbudget : 2 * c = P) (hsum : a + b + c = P) : (radius a b θ = cosh (c / 2) ∧ halfAngle a b θ = φ) ↔ φ = 0 ∧ (a = 0 ∨ b = 0 ∨ cos θ = 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.signed_slice_interval": {
+      "module": "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.ClosedThreeBoostWigner.signed_slice_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:8bca3ba298e5d4c32e81bd19e7bbfdb16db157f51c7e2de6e3ec382c99d1a34c",
+      "line": 108,
+      "signature": "theorem signed_slice_interval (P c Ω : ℝ) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.total_interval": {
+      "module": "D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner",
+      "name": "D5.S3.Geometry.Lorentz.ClosedThreeBoostWigner.total_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:8bca3ba298e5d4c32e81bd19e7bbfdb16db157f51c7e2de6e3ec382c99d1a34c",
+      "line": 401,
+      "signature": "theorem total_interval (P Ω : ℝ) : let R",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
