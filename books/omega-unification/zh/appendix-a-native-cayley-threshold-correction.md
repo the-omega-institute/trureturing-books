@@ -1,6 +1,6 @@
 # Cayley 角度阈值的一阶修正
 
-`MODEL / ARGUED`。在 Cayley 最低守卫支上，归一化间距 $g_\eta/(\rho-\eta)$ 的一阶修正对任意小的正相对余量都有效，余项一致为 $O(t^2)$。修正项取决于四个活跃位置的加权平均。随报告误差增大，I 类菜单中使这一平均值最小的首项标架由一族换为另一族，III 类则多出一组并列最小的标架。两处分界都能精确确定。在角度阈值处，一阶项恰好抵消，由此还能求出有限启动下间距斜率的一阶修正。
+`MODEL / ARGUED`。在 Cayley 最低守卫支上，归一化间距 $g_\eta/(\rho-\eta)$ 的一阶修正对任意小的正相对余量都有效，余项一致为 $O(t^2)$。修正项取决于四个活跃位置的加权平均。随报告误差增大，I 类菜单中使这一平均值最小的首项标架由一族换为另一族，III 类则多出一组并列最小的标架。两处一阶分界都能精确确定。对充分小的有限启动，I 类的两种标架在相应分界附近仍[恰好切换一次](#ou-native-cayley-finite-switch)。阈值处的一阶抵消还给出了三类菜单的斜率次序。
 
 取充分小的正既约有理数 $t$，启动为 $q=(1,t,t,t^2)/(1+t^2)$。在[带守卫的比较](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)中，取 $0<\tau\le\tau_*=(2t+t^2+t^4)/(1+t^2)^2$。记 $d=t^2/\sqrt{1+t^4}$ 为相对旋转角一半的正弦，$\rho$ 为实际菜单的精确角度阈值，$g_\eta$ 为报告误差 $0\le\eta\le\rho$ 下最大区间间距的最小值。令
 
@@ -23,13 +23,27 @@ $$
 \frac{g_\eta}{d}=f(a)+tF_1(a)+O(t^2u),\qquad 0\le u\le1.
 $$
 
-在 $u=0$ 处，$g_\rho$ 与余量同时为零，归一化间距没有定义。对每个固定启动和菜单，[左侧极限](#ou-native-cayley-slack-slope)存在，且以 $a$ 为求导变量有
+在 $u=0$ 处，$g_\rho$ 与余量同时为零，归一化间距没有定义。对每个固定启动和菜单，[左侧极限](#ou-native-cayley-slack-slope)存在。以 $a$ 为求导变量，间距对剩余角度余量的正斜率为
 
 $$
-\lim_{\eta\uparrow\rho}\frac{g_\eta}{\rho-\eta}
-=\frac{3\sqrt{15}}{4+\sqrt6}
- -2t\bigl[H'(\kappa)+C_*f''(\kappa)\bigr]+O(t^2).
+\begin{aligned}
+ \mathcal L&=\lim_{\eta\uparrow\rho}\frac{g_\eta}{\rho-\eta}
+ =\frac{3\sqrt{15}}{4+\sqrt6}+t\beta+O(t^2),\\
+ \beta&=-2\bigl[H'(\kappa)+C_*f''(\kappa)\bigr].
+\end{aligned}
 $$
+
+按下节的守卫分类，一次项系数为
+
+$$
+\begin{aligned}
+ \beta_{\rm I}&=\frac{483\sqrt6-1036}{4\sqrt{15}(4+\sqrt6)},\\
+ \beta_{\rm II}&=\frac{381\sqrt6-820}{4\sqrt{15}(4+\sqrt6)},\\
+ \beta_{\rm III}&=\frac{380\sqrt6-832}{4\sqrt{15}(4+\sqrt6)}.
+\end{aligned}
+$$
+
+有 $\beta_{\rm I}>\beta_{\rm II}>\beta_{\rm III}>0$。固定同一个充分小的 $t$，实际斜率 $\mathcal L$ 也按此顺序严格递减，与角度阈值系数 $C_*$ 的次序相反。
 
 ## 三个一阶系数 {#ou-native-cayley-low-guard-threshold-correction}
 
@@ -564,7 +578,7 @@ $$
 | $P=P_F$ | $4$ | $2$ | $8$ |
 | $P_V\le P\le3/4$ | $2$ | $2$ | $16$ |
 
-这里数的是 96 个首项标架中使一阶变分最小的标架。阈值重标度项 $\theta f'$ 对它们相同。两处分界和这些重数只描述一阶变分，不能据此确定固定正 $t$ 下精确最优标架对的切换位置或个数。
+这里数的是 96 个首项标架中使一阶变分最小的标架。阈值重标度项 $\theta f'$ 对它们相同。仅凭这两处一阶分界和这些重数，不能确定固定正 $t$ 下精确最优标架对的切换位置或个数。下面对余项增量的控制既能处理趋于零的余量，也能判定 I 类在 $a_F$ 附近的实际切换。
 
 ## 逼近阈值时的一致余项 {#ou-native-cayley-slack-uniform}
 
@@ -702,6 +716,154 @@ $$
 
 由此得到开头的归一化公式，余项为 $O(t^2)$，对 $u$ 随 $t$ 趋于零的速度没有限制。
 
+## 有限启动下 I 类标架的局部切换 {#ou-native-cayley-finite-switch}
+
+在 $a_F$ 附近，比较两种中点标架。沿用上表的记号，$i$ 型取 $(i,-+)$，$k$ 型取 $(k,++)$，即给定中间行去向 $d_0$ 和相对行符号 $(\epsilon,\delta)$。两型的列符号都取 $++$，各自允许两种外侧行序。类型按 $B_f$ 所在的坐标邻域判定，$A_f$ 在 $SO(3)$ 中自由选取。
+
+存在与启动和守卫无关的常数 $h,t_0,C_3>0$，使以下结论成立。任取满足 $0<t<t_0$ 的既约有理数 $t$ 和守卫余量 $\tau_2<\tau\le\tau_*$。固定这次启动及其 26 个字母，令
+
+$$
+\begin{aligned}
+ J_F&=[a_F-h,a_F+h]\subset(0,a_V),\\
+ \eta&=\rho a/\kappa,\qquad a\in J_F .
+\end{aligned}
+$$
+
+记两型中最大区间间距的实际最小值为 $G_i(a),G_k(a)$。在整个 $J_F$ 上，$g_\eta=\min(G_i,G_k)$。差值 $G_i-G_k$ 在此区间恰有一个零点 $a_t$，它在区间内部，满足 $|a_t-a_F|\le C_3t$。
+
+当 $a<a_t$ 时只有 $i$ 型最优，在 $a=a_t$ 时两型都达到最小值，当 $a>a_t$ 时只有 $k$ 型最优。唯一性指两型最小值的交点。它不决定哪种外侧行序取胜，也不决定最优标架对的个数。
+
+### 在每个邻域内定位
+
+对固定的 $a$，96 个中心互异。由连续性和紧性，它们在 $J_F$ 上的两两距离有共同的正下界。取充分小的固定半径 $R_0>0$，使闭球 $\|Y\|\le R_0$ 在各 $\Gamma_a$ 下的像互不相交，且旋转指数有光滑局部逆。对每个邻域定义
+
+$$
+ G_\Gamma(a)=\min_{\substack{A_f\in SO(3)\\ \|Y\|\le R_0}}
+ \max_{\mathcal Q}\Psi_\eta(x,y),\qquad B_f=\Gamma_a(Y).
+$$
+
+目标连续，参数域固定且紧，故最小值达到且随 $a$ 连续。每型取对应两个 $G_\Gamma$ 中较小的一个。一个类型即使在全局比较中落后，也要控制其自身的最小化标架对。为此在同一球内比较试验值和下界。
+
+沿用[有限标架稳定性证明中的逐位置估计](appendix-a-native-cayley-low-guard-profile.md#ou-native-cayley-finite-frame-stability)。以 $\mathcal P_l$ 表示活跃位置 $l$ 的实际设置对集合，令
+
+$$
+ \mathcal H_l(Y)=\max_{(n_0,v_0)\in\mathcal P_l}
+ \left[|n_0^{\mathsf T}B_f K v_0|\cos\eta
+ -\frac{2\sin\eta}{d}S(n_0^{\mathsf T}B_f v_0)\right].
+$$
+
+反对称项的绝对值和极角正弦一致远离零。由[四个位置的展开](#ou-native-cayley-slack-equalization)，球内每一项对 $Y$ 的导数都是 $L_l+O(t+R_0)$。先估计每一项的增量再取最大值，得到
+
+$$
+ \mathcal H_l(Y)-\mathcal H_l(Z)
+ =L_l(Y-Z)+O\bigl((t+R_0)\|Y-Z\|\bigr).
+$$
+
+由于 $X_0$ 一致有界，本邻域的均衡坐标 $Y_0=tX_0(a)$ 落在球内。记 $Z_\Gamma=H_\Gamma+\theta f'$。由于 $t^2=O(d)$，均衡方程给出每个位置 $l$ 都满足 $\mathcal H_l(Y_0)=f+tZ_\Gamma+O(d)$。利用 $\max_l L_l(X)\ge c_0\|X\|$，先取小 $R_0$ 再取小 $t$，便有
+
+$$
+ \max_l\mathcal H_l(Y)
+ \ge f+tZ_\Gamma+\tfrac12 c_0\|Y-Y_0\|-O(d).
+$$
+
+试取 $A_f=B_f=\Gamma_a(Y_0)$。实际得分除以 $d$ 后，活跃位置的最大值与 $\mathcal H_l(Y_0)$ 相差 $O(d)$，其余五个位置有固定的首项差距，故 $G_\Gamma/d\le f+tZ_\Gamma+O(d)$。
+
+对本邻域任一最小化标架对，每次报告使中心移动至多 $\eta$，故 $|x-y|\le G_\Gamma+2\eta=O(d)$。扣除 $U_\sigma-I=O(d)$ 的影响后，在两种角色中各取趋近三个坐标轴的实际设置。两组基的逆一致有界，九个配对齐全，故 $A_f-B_f=O(d)$。
+
+在每个位置选实现 $\mathcal H_l(Y)$ 的 $(n_l,v_l)$，记 $m_l=n_l^{\mathsf T}(A_f-B_f)v_l$。由 $\max_\pm|u\pm v|=|u|+|v|$，两个标签中较大的中心差绝对值是 $|m_l|+d|n_l^{\mathsf T}B_f K v_l|+O(d^2)$。两中心的极角正弦与 $S(n_l^{\mathsf T}B_f v_l)$ 都只差 $O(d)$，故
+
+$$
+ \mathcal H_l(Y)+|m_l|/d-O(d)
+ \le G_\Gamma/d\le f+tZ_\Gamma+O(d).
+$$
+
+结合增长下界得 $\|Y-Y_0\|=O(d)$，再用增量估计得每个 $\mathcal H_l(Y)=f+tZ_\Gamma+O(d)$，所以四个 $m_l$ 都是 $O(d^2)$。
+
+换成极限坐标轴的代价是 $O(t\|A_f-B_f\|)$。按原行序，列 $i,j$ 分别只缺第 1、3 行。以 $A_{f,\ell},B_{f,\ell}$ 表示两标架的第 $\ell$ 列，则 $(A_{f,\ell}+B_{f,\ell})\cdot(A_{f,\ell}-B_{f,\ell})=0$ 中缺项的系数绝对值是 $2P+O(t)$，可由另两项控制缺项。第三列取叉积。于是 $\|A_f-B_f\|\le O(d^2)+O(t)\|A_f-B_f\|$，吸收末项得到
+
+$$
+\begin{aligned}
+ G_\Gamma/d&=f+tZ_\Gamma+O(t^2),\\
+ B_f&=\Gamma_a(tX_0+O(t^2)),\qquad A_f-B_f=O(d^2).
+\end{aligned}
+$$
+
+### 两型各自保留的查询
+
+在 $a_F$ 处，按[一阶比较](#ou-native-cayley-slack-switches)，只有这两型的四个邻域达到 $H$。由有限性和连续性，缩小 $h$ 后，其余邻域的 $H_\Gamma-H$ 在 $J_F$ 上有共同的正下界。对全局最小化标架对，[有限标架估计](appendix-a-native-cayley-low-guard-profile.md#ou-native-cayley-finite-frame-stability)使 $B_f$ 落在某个球中，因而其值必等于该球中的最小值。一次项的差乘以 $t$ 后大于一致的二阶误差，故 $g_\eta=\min(G_i,G_k)$。
+
+每型的两种行序有相同的 $Z_\Gamma$，记作 $Z_i,Z_k$。两型的输入项相同，分析器项相差 $2w_m F$，故
+
+$$
+ \Delta(a)=Z_i-Z_k=\frac{w_m F}{w_o+w_m}.
+$$
+
+在 $J_F$ 上 $P>2/3$ 且 $V<0$。令 $v=-V,\ w=W$，则 $w-2v=P-2Q+\nu(2P-Q)>0$。两型的输入都取[阈值附近输入表](#ou-native-cayley-slack-uniform)中 I 类的四个向量，依次为 $(-2,0),(2,2),(2,0),(-2,4)$，因为 $C,D_1>0$ 且 $2A>C,\ 2B>D_1$。将分析器系数向量按行序和符号变换，得到以下横向坐标和取等导数。交换外侧行只改变等权项的次序。
+
+| 类型 | 受测轴 | 支撑函数自变量 | 取等导数 |
+|---|---|---|---|
+| $i$ | $j$ | $(w_m,N)$ | $(2,0)$ |
+| $i$ | $k$ | $(-w_m,N)$ | $(-4,2)$ |
+| $i$ | $i$ | $(-v,-w),\ (w,v)$ | $(2,2),\ (2,2)$ |
+| $k$ | $i$ | $(-N,-w_m)$ | $(-2,4)$ |
+| $k$ | $j$ | $(-N,-w_m)$ | $(-2,-4)$ |
+| $k$ | $k$ | $(v,-w),\ (-w,v)$ | $(0,2),\ (-4,2)$ |
+
+在轴 $i$ 上，两个候选导数的得分之差为 $(x,y)\cdot[(2,2)-(-2,4)]=2(2x-y)$。表中 $i$ 型的两项分别由 $w>2v$ 和 $2w>v$ 得正号，$k$ 型由 $2N>w_m$ 得负号。轴 $j$ 的两个自变量及轴 $k$ 的第一个自变量均非零，选择也严格。
+
+故在每个邻域内，每个位置都能固定两个角色各自唯一的取等导数。保留实现它们的全部实际字母，取两组的全部有序对和两个标签。其余活跃查询至少有一个角色严格落后，由紧性和有限性得一致间隔 $h_l-G\ge m_0>0$。
+
+### 留在原邻域的输运
+
+在两型中的任一固定邻域，所选导数使 $h_l$ 及 $X_0$ 在 $J_F$ 上解析且一阶导数有界。仍取 $B_1(a)=\Gamma_a(tX_0(a))$。从 $a_0\in J_F$ 处达到 $G_\Gamma$ 的标架对出发，按[上述输运](#ou-native-cayley-slack-uniform)右乘 $R(a)=B_1(a_0)^{\mathsf T}B_1(a)$。有
+
+$$
+\begin{aligned}
+ B_f R-B_1(a)&=(B_f-B_1(a_0))R=O_{C^1}(t^2),\\
+ (A_f-B_f)R&=O_{C^1}(d^2).
+\end{aligned}
+$$
+
+从 $B_f R$ 中去掉同一邻域的左右因子，即左乘 $(D_e\Pi B(P))^{\mathsf T}$，右乘 $\operatorname{diag}(\alpha,\beta,1)$，所得中点旋转与 $\exp([tX_0(a)]_\times)$ 相差 $O(t^2)$。单位元附近的旋转对数光滑，故其旋转向量为 $tX_0(a)+O(t^2)$，在整个 $J_F$ 上范数都小于 $R_0$。这样，输运后的标架对仍可在原邻域内作试验。
+
+固定 $\rho$ 和实际字母表，弯折路线按 $B_f R U_\sigma$ 的次序作用。上面的两个偏移界正是逐查询输运展开所需的界。活跃位置上的反对称项和正弦仍远离零，显式部分的混合导数 $\partial_a\partial_t^2$ 仍有界。此处只对显式部分作泰勒展开，无需对最小化标架或最大值求导。将均衡方程用于本邻域，得到
+
+$$
+ \Psi_\eta/d=f+t[Z_\Gamma-(h_l-G)]+O_{C^1}(t^2).
+$$
+
+故输运试验的最大间距除以 $d$ 再减去 $f+tZ_\Gamma$，恰是固定列表上各余项的最大值。其余活跃查询至少低 $m_0t/2$，五个非活跃位置在首项就有固定差距。这个最大值的利普希茨常数至多为 $C_4t^2$，因为最大值之差的绝对值不超过各项之差的绝对值的最大值。
+
+令 $E_\Gamma=G_\Gamma/d-f-tZ_\Gamma$。从 $a$ 输运至 $b$，起点取等，终点给出上界，故 $E_\Gamma(b)-E_\Gamma(a)\le C_4t^2|b-a|$。从 $b$ 处的最小化标架对反向输运即得另一侧的界。
+
+同型两种行序减去的项相同，对两个余项同时取负再用最大值不等式，便知取较小值仍保留此界。于是
+
+$$
+\begin{aligned}
+ L_t(a)&=(G_i-G_k)/d=t\Delta(a)+R_t(a),\\
+ \|R_t\|_\infty+\operatorname{Lip}_{J_F}R_t&\le C_5t^2.
+\end{aligned}
+$$
+
+### 唯一交点
+
+单凭余项的函数值界只能把零点限制在 $a_F$ 附近。要排除反复相交，注意 $F(P_F)=0$，而上面已证 $\dot F(P_F)>0$，点表示对 $P$ 求导。于是
+
+$$
+ \Delta'(a_F)=
+ \left.\frac{w_m}{w_o+w_m}\right|_{a_F}\dot F(P_F)p'(a_F)>0.
+$$
+
+再缩小与 $t$ 无关的 $h>0$，使 $\Delta'\ge m>0$ 在 $J_F$ 上成立。由余项的利普希茨界，对 $a<b$ 有
+
+$$
+ L_t(b)-L_t(a)\ge (tm-C_5t^2)(b-a)>0
+$$
+
+只需 $t$ 充分小。又因 $\Delta(a_F)=0$，左端值至多为 $-tmh+C_5t^2<0$，右端值至少为 $tmh-C_5t^2>0$。连续性和严格递增性给出唯一的内部零点，且 $m|a_t-a_F|\le|\Delta(a_t)|\le C_5t$。取 $C_3=C_5/m$ 即得位置界。
+
+差值的符号确定两侧的最优类型。零点处两组互不相交的邻域各自达到全局最小值，故两型确实共存。
+
 ## 有限启动下的阈值左侧斜率 {#ou-native-cayley-slack-slope}
 
 固定 $t$ 和实际菜单。归一化余项的一致界控制了可能的极限值，还需证明极限存在。令 $e=\rho-\eta$，在 $0<e<\rho$ 时以 $z=\sin e$ 为变量，则
@@ -752,3 +914,72 @@ $$
 \qquad
 p'(a)=\frac{c(D-E)}{w_o+w_m}.
 $$
+
+### 一次项系数的根式
+
+以下只在端点计算，令 $x=\sqrt6,\ y=\sqrt{15}$，记 $M=w_oD+w_mE$。撇号表示对 $a$ 求导，点表示沿曲线对 $P$ 求导。由上式和阈值处的各量得
+
+$$
+\begin{aligned}
+ (c,D,E)&=(x/4,y/4,xy/12),\\
+ (B,C,D_1)&=(x/10,x/20,3/10),\\
+ M&=3y/10,\qquad w_o+w_m=(4+x)/5,\\
+ p'(\kappa)&=y(3x-7)/16,\\
+ \dot a&=1/p'(\kappa)=16(7+3x)/(5y).
+\end{aligned}
+$$
+
+因此 $\beta=p'(\kappa)(2C_*\dot M-\dot T_0)/(w_o+w_m)$。由 $\dot c=-s/c,\ \dot D=Q/D,\ \dot E=s/E$ 得
+
+$$
+\begin{aligned}
+ (\dot Q,\dot s,\dot c,\dot D,\dot E)
+ &=(-1,2,-x/3,1/y,x/y),\\
+ \dot r&=\dot a Q/D-a/D^3=16(1+x)/25,\\
+ \dot\nu&=\dot a c/E+a\dot c/E^3=(80+48x)/25.
+\end{aligned}
+$$
+
+对权重及输入系数用乘积法则，得
+
+$$
+\begin{aligned}
+ 75(\dot w_o,\dot w_m)&=(360+72x,-72-32x),\\
+ 75(\dot B,\dot C,\dot D_1)&=(-216-70x,72+7x,210+72x),\\
+ \dot M&=D\dot w_o+w_o\dot D+E\dot w_m+w_m\dot E\\
+ &=12(7+x)/(5y).
+\end{aligned}
+$$
+
+将 $T_0$ 的四项按系数分开，令
+
+$$
+\begin{aligned}
+ (U_1,U_2,U_3,U_4)&=(8w_o Q+4w_m B,\ w_o C,\ w_m D_1,\ w_o w_m),\\
+ 375(\dot U_1,\dot U_2)&=(-864-288x,\ 396+118x),\\
+ 375(\dot U_3,\dot U_4)&=(324+162x,\ 144+232x).
+\end{aligned}
+$$
+
+用 $(1,\lambda_1,\lambda_2,\lambda_3)$ 与 $(\dot U_1,\dot U_2,\dot U_3,\dot U_4)$ 作内积，以下用下标 $b$ 按 $1,13,24$ 的次序列出三类值。利用 $y^2=15$ 和 $x^2=6$，得到
+
+$$
+\begin{aligned}
+ \tfrac{375}{4}(\dot T_0)_b&=
+ (-702-155x,\ -234+79x,\ 276x),\\
+ \tfrac{375}{4}\,2C_*\dot M&=2(52+bx)(7+x).
+\end{aligned}
+$$
+
+记 $R_b=\tfrac{375}{4}(2C_*\dot M-\dot T_0)$，则
+
+$$
+\begin{aligned}
+ (R_1,R_{13},R_{24})&=(1442+273x,\ 1118+207x,\ 1016+164x),\\
+ \beta&=\frac{(3x-7)R_b}{20y(4+x)}.
+\end{aligned}
+$$
+
+展开分子并用 $x^2=6$ 即得开头的三个根式。因 $54>49$，公共因子中的 $3x-7>0$。又有 $R_1-R_{13}=324+66x$、$R_{13}-R_{24}=102+43x$ 且 $R_{24}>0$，故三个系数严格递减且均为正。
+
+在同一充分小的 $t$ 下，前一类与后一类的实际正斜率之差为 $t$ 乘以相应的正系数差再加 $O(t^2)$。六种菜单的余项界一致，故 I 类严格高于 II 类，II 类严格高于任一 III 类菜单。III 类的 $34,38,40,42$ 字母菜单到一次项为止相同，是否在更高阶分开仍未确定。
