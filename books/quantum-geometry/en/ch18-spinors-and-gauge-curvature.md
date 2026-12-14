@@ -482,7 +482,7 @@ Among rows with $(2m-1)u+(2m+1)v+(2m+3)w=1$, the least cost is $2\lfloor m/2\rfl
 :::
 
 ::: {.proof #pf-consecutive-odd-winding-integer-row-cost}
-Set $S=u+v+w$ and $T=w-u$. The row equation reads $(2m+1)S+2T=1$, so $S$ and the cost are odd. For a row of cost at most $m+1$, the bound $|T|\le m+1$ gives only $(S,T)=(1,-m)$ and $(-1,m+1)$. Both require cost at least $m$. For odd $m$, cost $m$ forces the first pair and $v=0$, yielding the displayed row. For even $m$, the cost is at least $m+1$. With the first pair, $|v|\le1$ and $v$ is odd because $u+w$ is even. The two choices $v=1,-1$ give the first two rows. With the second pair, the bound on $|T|$ is saturated, so $v=0$ and the third row follows. Each displayed row has the stated cost and satisfies the row equation.
+Set $S=u+v+w$ and $T=w-u$. The row equation reads $(2m+1)S+2T=1$, so $S$ and the cost are odd. For a row of cost at most $m+1$, the bound $|T|\le m+1$ gives only $(S,T)=(1,-m)$ and $(-1,m+1)$. Both require cost at least $m$. For odd $m$, cost $m$ forces the first pair and $v=0$, yielding the displayed row. For even $m$, the cost is at least $m+1$. With the first pair, $|v|\le1$ and $v$ is odd because $u+w$ is even. The two choices $v=1,-1$ give the first two rows. With the second pair, the bound on $|T|$ is saturated, so $v=0$ and the third row follows. Each displayed row has the stated cost and satisfies the row equation. The full proof is checked by the Lean kernel.
 :::
 
 At $m=2$ the winding triple is $(3,5,7)$. The optimal factor on the image is $2$, although each fixed integer reconstruction has cost at least $3$. The same one-unit gap occurs for all even $m$.
