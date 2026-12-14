@@ -552,6 +552,31 @@ $$
 仿射坐标变换把移动参考区域映到 $K_\alpha$，常数雅可比在归一化时约去。在高度 $Z=z$ 处，$K_\alpha$ 的截面为圆盘，在 $0\le z\le s$ 时面积为 $\pi(1-z-\alpha z^2)$，在 $s$ 以上面积为零。对截面积积分得到 $\pi s(4-s)/6$。两种参考分布的最大概率差由差集 $K_0\setminus K_\alpha$ 取得。该差集在固定参考分布下的概率为 $\alpha s^2(3-s)/3$，它与 $\alpha$ 的比值在 $\alpha\downarrow0$ 时趋于 $2/3$。对每个联合事件的原像应用有符号联合分布比较，再加上这一参考误差。完整证明由 Lean 内核检查。
 :::
 
+### 跨越接触点的联合分布
+
+到接触曲线的有符号偏移可以与 Hessian 阈值的平方根同阶。考虑其缩放值趋向有限常数的路径。活跃侧的乘子压缩圆盘截面，内侧的松弛量在中心平面下方增添截面。
+
+::: {.theorem #thm-app-m-nyman-contact-offset-joint-distribution title="有限接触偏移下的有符号联合分布" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOffsetJointDistribution.moving_cap_contact_offset_joint_distribution D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOffsetJointDistribution.contact_offset_reference_distance"}
+沿用有符号联合分布的权重、上限和条件样本测度。记 $C=5A+D$、$a=5AD/C$，并记 $s_*=q_*-r_*$ 为达到下确界的深度对的松弛量。接触曲线 $W_*$ 在零点二阶连续可微，满足 $W_*(0)=k$。在 $(0,k)$ 附近且 $t>0$ 时，极小点的深度对相同，其较大深度恰在 $W\le W_*(t)$ 时等于 $1$。
+
+沿一条满足 $(t,W,\varepsilon)\to(0,k,0)$ 且最终有 $t,\varepsilon>0$ 的路径，设 $(W-W_*(t))/\sqrt{\varepsilon}\to\kappa\in\mathbb R$。对有序样本深度 $u,v$，取 $r=(v-u)/(2t)$、$q=(1-(u+v)/2)/t$，极小点的深度采用同样缩放。在下列坐标中读出样本。
+$$
+U=\sqrt{a/\varepsilon}(q-r-s_*),\qquad
+X=\sqrt{C/\varepsilon}\,\frac{5A(r-r_*)+D(q-q_*)}{C},\qquad
+Y=\sqrt{G_0/\varepsilon}\,b.
+$$
+给定任意容差 $\eta>0$，在路径上充分靠近极限的每一点均可选取一个极小点，使任意 Borel 事件的条件概率与下列区域上的均匀概率相差至多 $\eta$。
+$$
+R(c)=\{U\ge-\max(c,0),\quad X^2+Y^2+U^2+2\max(-c,0)U<1\},
+\qquad c=\sqrt a\,\kappa .
+$$
+比较所需的归一化质量均有限且为正。$R(c)$ 与 $R(0)$ 上两种分布的最大概率差绝对值由两层区域的差集取得。对 $c\le0$，令 $\ell=-2c$、$h=(\sqrt{\ell^2+4}-\ell)/2$，该差为 $1-h(3+h^2)/4$。对 $c\ge0$，令 $m=\min(c,1)$，该差为 $(3m-m^3)/(2+3m-m^3)$。因此接触处的误差为零，$c\ge1$ 时等于 $1/2$，而 $c$ 从任一侧趋于零时，误差与 $|c|$ 的比值趋于 $3/2$。
+:::
+
+::: proof
+对两个深度配方得到上述坐标。常数雅可比在参考测度归一化时约去。乘子和松弛量在此坐标中变成 $\ell_\varepsilon=\mu/\sqrt{a\varepsilon}$ 与 $\delta_\varepsilon=s_*\sqrt{a/\varepsilon}$，满足 $\ell_\varepsilon\delta_\varepsilon=0$，所以移动区域为 $R(\delta_\varepsilon-\ell_\varepsilon/2)$。一致乘子估计和深度亏损估计给出该参数的极限 $\sqrt a\,\kappa$。沿轴向积分圆盘面积，得到两侧的体积公式。区域嵌套且体积连续为正，所以归一化概率在所有事件上一致收敛。取极限前应用有符号实际分布比较。若 $c<0$，换元 $Z=(-2c)U$ 得到活跃侧的参考区域，其中 $\alpha=(-2c)^{-2}$。完整证明由 Lean 内核检查。
+:::
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
