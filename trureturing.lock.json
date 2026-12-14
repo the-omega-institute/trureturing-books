@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "4c5932af1554f051261f36a07088a9c1c02a9d72",
-  "pinned_at": "2026-12-14T15:32:14Z",
+  "pinned_at": "2026-12-14T16:09:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1508,6 +1508,32 @@
       "statement_id": "sha256:448829875a03cbae063548832d59c493cfb4edbd5cdafef1bc97e2755cf1adac",
       "line": 238,
       "signature": "theorem continuedCauchyCompoundOp_leadingEigenvalueProducts : ∃ eigenvalues : ℝ → ℕ → ℝ, (∀ b (hb : b ∈ Set.Icc (-N) N), StrictAnti (eigenvalues b) ∧ (∀ n, 0 < eigenvalues b n ∧ Module.End.HasEigenvalue (continuedCauchyScalarOp hN hm hb).toLinearMap (eigenvalues b n : ℂ)) ∧ (∀ n z, z ∈ spectrum ℂ (continuedCauchyScalarOp hN hm hb) → (∀ j < n, z ≠ (eigenvalues b j : ℂ)) → ‖z‖ ≤ eigenvalues b n) ∧ (∀ k, (spectralRadius ℂ (continuedCauchyCompoundOp k hN hm hb)).toReal = ∏ j ∈ range k, eigenvalues b j)) ∧ (∀ k, 0 < k → StrictConvexOn ℝ (Set.Icc (-N) N) (fun b => Real.log (∏ j ∈ range k, eigenvalue",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/ScaledLegendre.spatial_compression_factorization": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/ScaledLegendre",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.ScaledLegendre.spatial_compression_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:c8fd1233e590f85cf4989cc59de3380185319cb6deb1a293bbdca3072cc36f5f",
+      "line": 285,
+      "signature": "theorem spatial_compression_factorization (k : ℕ) (h : ℝ) : (spatialCompression k h = ∑ j : Fin k, InnerProductSpace.rankOne ℂ (windowColumn k j h) (windowColumn k j h)) ∧ (0 ≤ h → ∀ i j : Fin k, ⟪windowColumn k i h, windowColumn k j h⟫_ℂ = (scaledGram k h i j : ℂ)) ∧ (h = 0 → spatialCompression k h = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/ScaledLegendre.tail_gram_readout": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/ScaledLegendre",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.ScaledLegendre.tail_gram_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:c8fd1233e590f85cf4989cc59de3380185319cb6deb1a293bbdca3072cc36f5f",
+      "line": 154,
+      "signature": "theorem tail_gram_readout {k : ℕ} (hk : 0 < k) (a : ℝ) : (∀ i j : Fin k, tailGram k a i j = (-1 : ℝ) ^ (i.val + j.val) * scaledGram k ((k : ℝ)^2 * (1 - a)) i j) ∧ (a = 1 → scaledGram k ((k : ℝ)^2 * (1 - a)) = 0) ∧ (a < 1 → (scaledGram k ((k : ℝ)^2 * (1 - a))).PosDef ∧ ∀ v : Fin k → ℝ, v ≠ 0 → 0 < a → v ⬝ᵥ (scaledGram k ((k : ℝ)^2 * (1 - a)) *ᵥ v) < ∑ j : Fin k, (v j)^2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

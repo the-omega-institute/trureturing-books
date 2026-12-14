@@ -7,9 +7,56 @@ K_k(X,Y)=\sum_{i=0}^{k-1}\frac{2i+1}{k^2}\,
 P_i(1-2X/k^2)P_i(1-2Y/k^2).
 $$
 
-这个核的权重在格点 $z_i=i(i+1)/k^2$ 上给出概率测度 $\nu_k=\sum_{i=0}^{k-1}w_i\delta_{z_i}$，其中 $w_i=(2i+1)/k^2$，$\delta_{z_i}$ 表示 $z_i$ 处的单位原子。有限因子的核在 Newton 基 $\prod_{j<r}(z-z_j)$ 中具有关于 $z$ 的多项式展开，因而其 Gram 行列式取决于关于 $\nu_k$ 的首一正交多项式。
+## 从尾部 Gram 矩阵到空间压缩 {#sec-ou-cauchy-scaled-compression}
+
+令 $u_j(r)=\sqrt{2j+1}\,P_j(1-2r)$、$c_{k,j}(X)=u_j(X/k^2)/k$，其中 $0\le j<k$。于是 $K_k(X,Y)=\sum_{j<k}c_{k,j}(X)c_{k,j}(Y)$。原坐标的尾部 Gram 矩阵和缩放窗口中的 Gram 矩阵分别为
+
+$$
+T_{ij}(a)=\int_a^1 u_i(r)u_j(r)\,dr,\qquad
+G_{ij}(h)=\int_0^h c_{k,i}(X)c_{k,j}(X)\,dX.
+$$
+
+积分带方向，因而这两个矩阵可以对任意实数端点定义。
+
+::: {.theorem #thm-ou-cauchy-scaled-tail-gram lean="D5/S3/Analytic/Fourier/CauchyCompound/ScaledLegendre.tail_gram_readout" title="有限 Legendre 尾部的精确 Gram 矩阵"}
+
+设 $k\ge1$，$a\in\mathbb R$，且 $h=k^2(1-a)$。对所有 $0\le i,j<k$，有 $T_{ij}(a)=(-1)^{i+j}G_{ij}(h)$。当 $a=1$ 时，$G(h)=0$。当 $a<1$ 时，$G(h)$ 正定。若另外有 $0<a$，则每个非零 $v\in\mathbb R^k$ 满足 $v^{\mathsf T}G(h)v<\sum_{j<k}v_j^2$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-scaled-tail-gram}
+
+对 $T(a)$ 作代换 $X=k^2(1-r)$。Legendre 多项式的奇偶性给出 $u_j(1-r)=(-1)^ju_j(r)$，而 $k^{-2}$ 的积分缩放因子分到两个列函数中。$a=1$ 时积分区间退化。若 $a<1$，非零线性组合 $\sum_{j<k}v_jc_{k,j}$ 是非零多项式，因为这些列的次数各不相同。它的平方在 $(0,h)$ 上的积分严格为正。若 $0<a<1$，对原坐标内带符号的系数 $((-1)^jv_j)_j$ 应用同一论证，得到被删去的区间 $(0,a)$ 上的平方积分严格为正。完整单位区间上的平方积分由归一化正交性给出，等于 $\sum_{j<k}v_j^2$。
+
+完整证明由 Lean 内核检查。
+
+:::
+
+令 $\mathcal H_h=L^2(\mathbb R,\mathbf 1_{(0,h)}\,dX;\mathbb C)$，并以 $c_j$ 表示 $c_{k,j}$ 在该空间中的等价类。令 $A_{k,h}$ 为核 $K_k$ 在该空间上定义的积分算子。$k=0$ 时将核定义为空和。
+
+::: {.theorem #thm-ou-cauchy-spatial-compression-factorization lean="D5/S3/Analytic/Fourier/CauchyCompound/ScaledLegendre.spatial_compression_factorization" title="缩放窗口的空间压缩分解"}
+
+对每个自然数 $k$ 和实数 $h$，有
+
+$$
+A_{k,h}f=\sum_{j<k}c_j\langle c_j,f\rangle_{\mathcal H_h}.
+$$
+
+这里内积对第二个变量线性。若 $h\ge0$，则 $\langle c_i,c_j\rangle_{\mathcal H_h}=G_{ij}(h)$，右侧视为复数。若 $h=0$，则 $A_{k,0}=0$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-spatial-compression-factorization}
+
+将核的有限列乘积之和代入积分算子，再将有限求和移出积分。列函数取实值，所以对几乎处处的 $X$，第 $j$ 项等于 $c_j(X)\langle c_j,f\rangle_{\mathcal H_h}$。若 $h\ge0$，改变窗口的端点是否包含在内不会影响 Lebesgue 积分，列内积即为 Gram 矩阵的对应条目。$h=0$ 时限制测度为零，算子因而为零。
+
+完整证明由 Lean 内核检查。
+
+:::
 
 ## 带权正交性 {#sec-ou-cauchy-racah-orthogonality}
+
+这个核的权重在格点 $z_i=i(i+1)/k^2$ 上给出概率测度 $\nu_k=\sum_{i=0}^{k-1}w_i\delta_{z_i}$，其中 $w_i=(2i+1)/k^2$，$\delta_{z_i}$ 表示 $z_i$ 处的单位原子。有限因子的核在 Newton 基 $\prod_{j<r}(z-z_j)$ 中具有关于 $z$ 的多项式展开，因而其 Gram 行列式取决于关于 $\nu_k$ 的首一正交多项式。
 
 设 $N_{k,r}(z)=\prod_{j=0}^{r-1}(z-z_j)$，$D_{k,r}=\prod_{j=1}^r(1-j^2/k^2)$，在 $r=0$ 时两者均为一。对 $0\le n<k$ 定义
 
