@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "572ab63c3391f7f18a93a0139b815124fe30551d",
-  "pinned_at": "2026-12-14T22:41:30Z",
+  "pinned_at": "2026-12-14T22:51:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -45614,6 +45614,84 @@
       "statement_id": "sha256:cdae5903e35014e882b8cae6f901a321f3d050f8d60b8f3e02bd4670c944c838",
       "line": 341,
       "signature": "theorem small_budget_iff {X : Type u} {Y : Type v} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] (k : ℕ) (_hk : 1 ≤ k) (hfour : k ≤ 4) : HasPartition.{u,v,w} X Y k ↔ BudgetFits k (min (Fintype.card X) (Fintype.card Y)) (max (Fintype.card X) (Fintype.card Y))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.disagreement_eq_pairMarginals": {
+      "module": "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability",
+      "name": "D5.S3.Quantum.TensorNetworks.GHZPairMarginalStability.disagreement_eq_pairMarginals",
+      "kind": "theorem",
+      "statement_id": "sha256:6643e722e898a4d2c1e826932aea8a005bd814973b57e915e08e3dd6ca59aeb2",
+      "line": 830,
+      "signature": "theorem disagreement_eq_pairMarginals (w : Weights n) (ρ : DensityState (Word n)) : disagreement w ρ = ∑ p, (w p : ℝ) * pairDisagreement ρ p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.disagreement_eq_zero_iff": {
+      "module": "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability",
+      "name": "D5.S3.Quantum.TensorNetworks.GHZPairMarginalStability.disagreement_eq_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:6643e722e898a4d2c1e826932aea8a005bd814973b57e915e08e3dd6ca59aeb2",
+      "line": 167,
+      "signature": "theorem disagreement_eq_zero_iff (w : Weights n) (ρ : DensityState (Word n)) : disagreement w ρ = 0 ↔ supported (componentConstant w) ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exact_joint_region": {
+      "module": "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability",
+      "name": "D5.S3.Quantum.TensorNetworks.GHZPairMarginalStability.exact_joint_region",
+      "kind": "theorem",
+      "statement_id": "sha256:6643e722e898a4d2c1e826932aea8a005bd814973b57e915e08e3dd6ca59aeb2",
+      "line": 734,
+      "signature": "theorem exact_joint_region (w : Weights n) {m M : ℝ} (h : CutExtrema w m M) (e q d : ℝ) : (∃ ρ : DensityState (Word n), disagreement w ρ = e ∧ leakage ρ = q ∧ nearestDistance ρ d) ↔ 0 ≤ q ∧ q ≤ 1 ∧ m * q ≤ e ∧ e ≤ M * q ∧ q ≤ d ∧ d ≤ Real.sqrt q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exists_cutExtrema": {
+      "module": "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability",
+      "name": "D5.S3.Quantum.TensorNetworks.GHZPairMarginalStability.exists_cutExtrema",
+      "kind": "theorem",
+      "statement_id": "sha256:6643e722e898a4d2c1e826932aea8a005bd814973b57e915e08e3dd6ca59aeb2",
+      "line": 195,
+      "signature": "theorem exists_cutExtrema (w : Weights n) (hn : 2 ≤ n) : ∃ m M, CutExtrema w m M",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exists_nearestDistance": {
+      "module": "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability",
+      "name": "D5.S3.Quantum.TensorNetworks.GHZPairMarginalStability.exists_nearestDistance",
+      "kind": "theorem",
+      "statement_id": "sha256:6643e722e898a4d2c1e826932aea8a005bd814973b57e915e08e3dd6ca59aeb2",
+      "line": 883,
+      "signature": "theorem exists_nearestDistance (ρ : DensityState (Word n)) : ∃ d, nearestDistance ρ d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.sharp_budget": {
+      "module": "D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability",
+      "name": "D5.S3.Quantum.TensorNetworks.GHZPairMarginalStability.sharp_budget",
+      "kind": "theorem",
+      "statement_id": "sha256:6643e722e898a4d2c1e826932aea8a005bd814973b57e915e08e3dd6ca59aeb2",
+      "line": 842,
+      "signature": "theorem sharp_budget (w : Weights n) {m M : ℝ} (h : CutExtrema w m M) (ε : ℝ) (hε : 0 ≤ ε) : let p",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
