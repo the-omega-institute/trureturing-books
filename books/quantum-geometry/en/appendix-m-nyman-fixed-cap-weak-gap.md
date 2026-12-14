@@ -468,6 +468,27 @@ The depth reconstruction has absolute determinant $2t^2$. The angular coordinate
 
 On the active side, $\sigma=0$. If $u_0>0$ solves $u_0^2+\lambda u_0=1$, integration over $0<v<u_0$ gives $J(\lambda,0)=u_0/2+u_0^3/6$. As $\lambda\to\infty$, we have $u_0\to0$ and $\lambda u_0=1-u_0^2\to1$, so $J(\lambda,0)\sim1/(2\lambda)$. On the inactive side, $\lambda=0$. Integrating over $-\min(\sigma,1)<v<1$ gives $J(0,\sigma)=2/3+m-m^3/3$ for $m=\min(\sigma,1)$. The contact value is $2/3$, and integrating the elliptical slices over the full normal interval gives $4/3$ once $\sigma\ge1$. These factors all refer to the same radial-root model near contact. The estimate allows $t$, $W-k$ and $\varepsilon$ to approach zero together.
 
+### Conditional distribution of the slack
+
+The sublevel volume gives the total mass available for sampling. To describe where that mass lies, use the same measure and condition it on $H<Q+\varepsilon t^2$. For sampled depths $0<u_1<u_2\le1$, the scaled slack is $q-r=(1-u_2)/t$.
+
+::: {.theorem #thm-app-m-nyman-contact-slack-distribution title="Conditional slack law across cap contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution.moving_cap_slack_distribution"}
+Keep the radial root, cap, weights, and sample measure of [@thm-app-m-nyman-contact-sublevel-volume]. For each $\eta>0$ there is a $\beta>0$ such that for $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, one can choose an attaining minimizer for all $0<\varepsilon<\beta$. Write $s=q_*-r_*$, and let $\mu$ be the partial derivative of the reduced profile with respect to the scaled mean deficit $q$ at that minimizer, with $s,\mu\ge0$ and $\mu s=0$. For each such $\varepsilon$, use $a,w,\lambda,\sigma$ from [@thm-app-m-nyman-contact-sublevel-volume] at this minimizer. Let $P$ be the law of $v=(q-r-s)/w$ under the conditioned sample measure. Let $P_{\rm ref}$ have density
+$$
+\frac{(1-v^2-\lambda v)_+\mathbf 1_{\{v>-\sigma\}}}{J(\lambda,\sigma)}.
+$$
+Both normalization masses are finite and positive. For every Borel set $E\subseteq\mathbb R$,
+$$
+|P(E)-P_{\rm ref}(E)|\le\eta.
+$$
+:::
+
+::: proof
+Intersect the two comparison sublevels with the inverse image of the same event $E$. This leaves the angular sections even, so the two bounds on the angular Jacobian still apply. On the reference sublevel the elliptical slice at a given slack gives its marginal density. The normalized laws have a common lower measure obtained by dividing the lower comparison measure by the upper total mass. Apply this bound on $E$ and its complement. The relative volume estimate makes the mass of that common measure close to one even when $J(\lambda,\sigma)$ is small. The full proof is checked by the Lean kernel.
+:::
+
+The estimate holds for the specified cap and weights on either side of contact, and the event may vary with the parameters. The reference profile keeps the moving multiplier and slack, so its shape can change as the threshold decreases.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
