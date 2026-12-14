@@ -161,6 +161,12 @@ $E_a$ 是在第 $a$ 行的顶点标架上的去相干（把那个标架下的非
 
 在同一模型中，当 $\eta\in[467799/2500000,1]$ 时，任一非空序列都满足 $|S|<14/5$，空序列取到 $14/5$。一个固定的 75 拍原生序列在整个区间 $[0.187100899,0.187100901]$ 上严格超过 $14/5$。另一个 2,358,603 拍序列在 $\eta=0.1871010966621$ 也严格超过该值。由有限序列得分的连续性、全深度上界及种子的统一隔离，使某个有限原生序列达到 $|S|>14/5$ 的正强度上确界 $\eta_{\sup}$ 满足 $0.1871010966621<\eta_{\sup}<0.1871196$。在比较区间 $[0.187068,0.18715]$ 内，满足 $|S|\ge14/5$ 的非空序列的末三拍保留行必为 132 或 231。在 $\eta_{\sup}$ 处，固定强度的接受闭包含有一个绝对分数为 $14/5$ 的非种子点。$\eta_{\sup}$ 的精确值及是否有非空有限序列取到阈值，仍是开放问题。用分离的探测器做物理检验，需要实现这里指定的制备、输运和各区域读出。 [全深度上界](https://github.com/the-omega-institute/trureturing-experiments/blob/4f259ea24a22c21c8ff4a58bcf144e2c9e1194ef/experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.md) · [75 拍见证](https://github.com/the-omega-institute/trureturing-experiments/blob/b351002a612af26d6a78d797a2f162a6f0a67286/experiments/ch39-omega-research/replay/ch39-folded-pell-period26.md#a-finite-entry-at-larger-strength) · [更长的有限见证](https://github.com/the-omega-institute/trureturing-experiments/blob/637633046c0d26469acb8da9ead648ead11d083b/experiments/ch39-omega-research/replay/ch39-folded-pell-finite-excess.md) · [固定强度闭包与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0b93823d856c5c4d7291a5e424328768638cdbb9/experiments/ch39-omega-research/replay/ch39-folded-pell-fixed-retention.md#the-untagged-threshold-fibers)
 
+::: {.theorem #thm-klein64-pell-signed-threshold-divisibility lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold"}
+**恰好命中阈值时的整数整除。** 每个有限词采用同一保留率 $c=1-\eta$。整数矩阵多项式 $X(c)$ 从 $ww^{\mathsf T}$ 出发，每拍用原生门矩阵的两倍共轭，以 $c$ 为保留率变量捏合，再平方。记 $N(c)=\operatorname{tr}(X(c)B)$、$T(c)=\operatorname{tr}(X(c))$，其中 $B$ 为固定实验室读出。
+
+若在 $c\in[0,1]$ 处有 $S^2=196/25$，且 $M\in\mathbb Z[c]$ 为本原多项式，在有理系数域不可约，并在该保留率处满足 $M(c)=0$，则存在 $s\in\{-1,1\}$，使 $M$ 在整数多项式环中整除 $5N-14sT$。
+:::
+
 令 $\eta_T$ 为固定强度的全接受深度尾临界值。深度尾由门词长度趋于无穷时的接受载荷极限组成。定向舍入复算得到 $L<\eta_T<U$ 且 $\eta_T\le\eta_{\sup}\le B$，其中三个端点为
 
 $$
