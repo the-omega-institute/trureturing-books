@@ -233,6 +233,63 @@ This gives $0\le 2-d_\ell\le C\ell\log(e/\ell)$. Near additivity, the defect com
 
 :::
 
+## Costs of True Cell-Edge Cuts in the Finite Window {#sec-ou-cauchy-true-cell-edge-costs}
+
+Use the exact cutoff-first order-two model with width parameter $A>0$. Let $I=(-1,1)$, let $P$ be multiplication by the indicator of $I$, and let $K_A$ be the full-line covariance multiplier with symbol $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$. The reference state is $\sigma=X/W$, where $X=(K_AP)^*(K_AP)=PK_A^2P$ and $W=\operatorname{Tr}X$. With Lebesgue measure in the $v$ coordinate, the unitary Fourier convention gives the kernel of $X$ on $I$. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+$$
+\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
+=\frac1{2\pi(4/A-i(v-v'))}.
+$$
+
+This is a positive rank-one integral. The vectors $v\mapsto e^{i\xi v}$ depend continuously on $\xi$ in $L^2(I,dv)$ and have squared norm $2$. The integrand therefore has full trace norm $(1/\pi)e^{-4\xi/A}$ and integrating its trace gives $W=A/(4\pi)$. The change of coordinate $t=Av/4$ induces the unitary $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$. Multiplying the kernel by the Jacobian factor $4/A$ and dividing by $W$ gives the kernel of $\sigma$ in the width-normalized coordinate
+
+$$
+\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
+$$
+
+Cut a subinterval of $J_A$ at $t=c$. Let $L$ be the length on the right and $R$ the length on the left. Use $u=t-c$ on the right output and $v=c-t'$ on the left input. Translation and reflection preserve Lebesgue measure, and $t-t'=u+v$. Thus the upper right block with the factor $2/A$ removed is $C=C_{1,L,R}$. The reference state is self-adjoint, so the other block is its adjoint. On the direct sum of the right and left subspaces, the cut removes the operator
+
+$$
+\frac2A
+\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
+$$
+
+The square of the unscaled matrix is $\operatorname{diag}(CC^*,C^*C)$. Taking its positive square root and trace gives the exact full trace-norm cost $(4/A)\|C\|_1$ for this cut of the reference state. A zero length on either side gives zero cost. [Cauchy Cuts and Equal Cells](#sec-ou-cauchy-finite-window-cuts)
+
+The finite-window proof first cuts at the center, then selects the true cell edge on one half-window at which to discard the endpoint region. Put $d=1-|v|$, $z=\sqrt d$, and $h=\sqrt{\log(eA)/A}$. For $0<\ell\le1$, the ordinary cell edges are $z_j=e^{-j\ell/2}$ for $0\le j\le n$, with either floor convention below.
+
+$$
+n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
+\qquad\text{or}\qquad
+n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
+$$
+
+For sufficiently large $A$ we have $z_0=1>10h$, and either floor gives $z_n\le\sqrt{2e/A}<10h$. Let $z_*$ be the last edge with $z_j\ge10h$ in the decreasing sequence of edges. The next edge lies below $10h$, giving $10h\le z_*<10e^{\ell/2}h$. The endpoint side $z<z_*$ has $t$-length $m=Az_*^2/4$ and the rest of the half-window has length $M=A(1-z_*^2)/4$. For sufficiently large $A$ these are the shorter and longer lengths, respectively, and uniformly for $0<\ell\le1$,
+
+$$
+25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
+$$
+
+The full trace-norm cost of this single cut of the half-window is therefore
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\frac2A\log(1+2m)+O(A^{-1})
+=\frac2A\log\log A+O(A^{-1}).
+$$
+
+On the same half-window, one can take $\ell=A^{-2}$ and cut at the first ordinary edge $d=e^{-\ell}$. Both floor conventions include this edge for sufficiently large $A$. The cell adjacent to the center has length $m=(A/4)(1-e^{-A^{-2}})$ and the rest of the half-window has length $M=(A/4)e^{-A^{-2}}$. Taylor expansion of the exponential gives $m=(4A)^{-1}(1+O(A^{-2}))$, and $M\sim A/4$. With $r=m$ and $s=M$, the thin-side estimate for a longer side tending to infinity gives the full trace-norm cost
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
+$$
+
+Each of these costs measures one cell-edge cut of the reference state. The total finite-window error also involves the other cuts and the other approximation errors in the crossover proof. [Square-Root Distance Mesh and Reference Error](#sec-ou-cauchy-finite-window-reference)
+
+For finite side lengths, the [finite rectangle also has a geometric-mean bound](#lem-ou-cauchy-corner-trace).
+
 ## Strict Decrease of the Equal-Cell Cauchy Profile {#sec-ou-cauchy-cell-strict-decrease}
 
 The finite-window estimate compares the finite-section quantity $q_N(b)$ with the phase-averaged profile $q(b)$ at the same cell width. To see how the profile responds to a change in width, compare $q(b_1)$ and $q(b_2)$ before taking the spatial average $Q(x)=\int_0^1 q(xd/4)\,dd$. On rescaling the same Bloch fibers to the unit cell, averaging over phase shifts and modulations produces a strict trace-norm loss at each phase. This loss yields two-sided local bounds for the change in the profile. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)

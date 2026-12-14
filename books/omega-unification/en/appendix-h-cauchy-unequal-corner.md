@@ -77,15 +77,19 @@ The squared Hilbert–Schmidt norm of the same tail gives an exact comparison ac
 
 Let $m\ge0$, $N>0$, and $a\in\mathbb R$. On complex Lebesgue $L^2(\mathbb R)$ let $D_a$ have kernel $1/(a-i(u+v))$ on $(0,m)\times(N,\infty)$, extended by zero. The kernel is square integrable for every $a$. Its Gram operator $D_a^*D_a$ is trace class. For $E(a)=\operatorname{Re}\operatorname{tr}(D_a^*D_a)$,
 $$
-E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2}, \qquad E(0)=\log(1+m/N).
+E(a)=\int_0^m\!\int_N^\infty\frac{dv\,du}{(u+v)^2+a^2},
+\qquad E(0)=\log(1+m/N).
 $$
 For all $a,c\in\mathbb R$,
 $$
-E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{and}\ |a|<|c|, \qquad E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{or}\ |a|=|c|.
+E(c)<E(a)\ \Longleftrightarrow\ m>0\ \text{and}\ |a|<|c|,
+\qquad
+E(c)=E(a)\ \Longleftrightarrow\ m=0\ \text{or}\ |a|=|c|.
 $$
 The quadratic remainder satisfies the following bound for every signed shift.
 $$
-0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr] \le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
+0\le E(a)-E(0)+\frac{a^2}{6}\bigl[N^{-2}-(N+m)^{-2}\bigr]
+\le\frac{|a|^4}{20}\bigl[N^{-4}-(N+m)^{-4}\bigr].
 $$
 
 :::
@@ -96,7 +100,8 @@ The trace of the Gram operator equals the integral of the squared modulus of the
 
 Write $h=u+v$. The scalar identity
 $$
-\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4} +\frac{a^4}{h^4(h^2+a^2)}
+\frac1{h^2+a^2}=\frac1{h^2}-\frac{a^2}{h^4}
++\frac{a^4}{h^4(h^2+a^2)}
 $$
 bounds the last term between $0$ and $|a|^4/h^6$. Integrating $h^{-2}$, $h^{-4}$ and $h^{-6}$ first in $v$ and then in $u$ gives the logarithm and the two endpoint differences. The full proof is checked by the Lean kernel.
 
@@ -188,17 +193,17 @@ For $N,m>0$ and $b\in[-N,N]$, let $A_b$ act on complex $L^2(0,m)$ by the scalar 
 
 The same curvature floor governs the product of the leading eigenvalues. The proof uses the alternating subspace of the product space to identify the determinant operator and successively isolates the leading scalar eigenlines. Positive left and right eigenfunctions transfer the kernel inequality to the spectral radius.
 
-Now set the output and input coordinates equal and approach the upper shift endpoint. Write $d=2N$ and $\delta=N-b$. Integrating the scalar kernel along the diagonal gives a quantity whose finite part can be evaluated directly.
+The next theorem identifies the integral of the scalar diagonal with the operator trace, including at both shift endpoints.
 
 ::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="Trace of the continued Cauchy window"}
 
-For $N,m>0$ and $b\in[-N,N]$, extend the scalar kernel $K_b(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ by zero off $(0,m)^2$. The corresponding operator on complex Lebesgue $L^2(\mathbb R)$ factors as $B_-^*B_+$ with Hilbert–Schmidt factors, is trace class, and has trace $\int_0^m K_b(u,u)\,du$. For $e=1/4$ when $b\ge0$ and $e=-1/4$ otherwise, the two factors have kernels $w^e/(N-b+u+w)$ and $w^{-e}/(N+b+u+w)$ on $w>0$, $0<u<m$, extended by zero.
+For $N,m>0$ and $b\in[-N,N]$, extend the scalar kernel $K_b^{\mathrm{sc}}(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ by zero off $(0,m)^2$. The corresponding operator on complex Lebesgue $L^2(\mathbb R)$ factors as $B_-^*B_+$ with Hilbert–Schmidt factors, is trace class, and has trace $\int_0^m K_b^{\mathrm{sc}}(u,u)\,du$. For $e=1/4$ when $b\ge0$ and $e=-1/4$ otherwise, the two factors have kernels $w^e/(N-b+u+w)$ and $w^{-e}/(N+b+u+w)$ on $w>0$, $0<u<m$, extended by zero.
 
 :::
 
 ::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Finite part of the Cauchy diagonal"}
 
-Fix $N,m>0$. Let $A_\delta$ be the integral over $0<u<m$ of the scalar kernel on the diagonal at $b=N-\delta$, and let $I_0=m\log(1+d/m)+d\log(1+m/d)$. As $\delta\downarrow0$,
+Fix $N,m>0$ and write $d=2N$ and $\delta=N-b$. Let $A_\delta$ be the integral over $0<u<m$ of the scalar kernel on the diagonal at $b=N-\delta$. The preceding theorem identifies it with the trace at that shift. Put $I_0=m\log(1+d/m)+d\log(1+m/d)$. As $\delta\downarrow0$,
 $$
 A_0-A_\delta=\frac{\delta\log(N/\delta)}d +\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right) +O\!\left(\delta^2(1+\log(N/\delta))\right).
 $$
@@ -244,7 +249,8 @@ Take the Laplace feature $e^{-(a/2+u)w}$ for $w>0$ and $0<u<m$, and zero elsewhe
 Suppose $a>0$ and $m\ge0$. The kernels of $S$ and $B_a$ are both square integrable on $\mathbb R^2$. Both $S$ and $S-iB_a$ are trace class, and the following bounds hold simultaneously.
 
 $$
-\|S-iB_a\|_1\le\sqrt2,\qquad \left|\|S\|_1-\frac12\log(1+2m/a)\right|\le\sqrt2.
+\|S-iB_a\|_1\le\sqrt2,\qquad
+\left|\|S\|_1-\frac12\log(1+2m/a)\right|\le\sqrt2.
 $$
 
 :::
@@ -944,57 +950,4 @@ When $0<r\le s\to0$, the bound $0\le s-\arctan s\le s^3/3$ gives $\|C_{a,L,R}\|_
 
 ## Costs of True Cell-Edge Cuts in the Finite Window
 
-Use the exact cutoff-first order-two model with width parameter $A>0$. Let $I=(-1,1)$, let $P$ be multiplication by the indicator of $I$, and let $K_A$ be the full-line covariance multiplier with symbol $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$. The reference state is $\sigma=X/W$, where $X=(K_AP)^*(K_AP)=PK_A^2P$ and $W=\operatorname{Tr}X$. With Lebesgue measure in the $v$ coordinate, the unitary Fourier convention gives the kernel of $X$ on $I$. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
-
-$$
-\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
-=\frac1{2\pi(4/A-i(v-v'))}.
-$$
-
-This is a positive rank-one integral. The vectors $v\mapsto e^{i\xi v}$ depend continuously on $\xi$ in $L^2(I,dv)$ and have squared norm $2$. The integrand therefore has full trace norm $(1/\pi)e^{-4\xi/A}$ and integrating its trace gives $W=A/(4\pi)$. The change of coordinate $t=Av/4$ induces the unitary $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$. Multiplying the kernel by the Jacobian factor $4/A$ and dividing by $W$ gives the kernel of $\sigma$ in the width-normalized coordinate
-
-$$
-\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
-$$
-
-Cut a subinterval of $J_A$ at $t=c$. Let $L$ be the length on the right and $R$ the length on the left. Use $u=t-c$ on the right output and $v=c-t'$ on the left input. Translation and reflection preserve Lebesgue measure, and $t-t'=u+v$. Thus the upper right block with the factor $2/A$ removed is $C=C_{1,L,R}$. The reference state is self-adjoint, so the other block is its adjoint. On the direct sum of the right and left subspaces, the cut removes the operator
-
-$$
-\frac2A
-\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
-$$
-
-The square of the unscaled matrix is $\operatorname{diag}(CC^*,C^*C)$. Taking its positive square root and trace gives the exact full trace-norm cost $(4/A)\|C\|_1$ for this cut of the reference state. A zero length on either side gives zero cost. [Cauchy Cuts and Equal Cells](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-cuts)
-
-The finite-window proof first cuts at the center, then selects the true cell edge on one half-window at which to discard the endpoint region. Put $d=1-|v|$, $z=\sqrt d$, and $h=\sqrt{\log(eA)/A}$. For $0<\ell\le1$, the ordinary cell edges are $z_j=e^{-j\ell/2}$ for $0\le j\le n$, with either floor convention below.
-
-$$
-n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
-\qquad\text{or}\qquad
-n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
-$$
-
-For sufficiently large $A$ we have $z_0=1>10h$, and either floor gives $z_n\le\sqrt{2e/A}<10h$. Let $z_*$ be the last edge with $z_j\ge10h$ in the decreasing sequence of edges. The next edge lies below $10h$, giving $10h\le z_*<10e^{\ell/2}h$. The endpoint side $z<z_*$ has $t$-length $m=Az_*^2/4$ and the rest of the half-window has length $M=A(1-z_*^2)/4$. For sufficiently large $A$ these are the shorter and longer lengths, respectively, and uniformly for $0<\ell\le1$,
-
-$$
-25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
-$$
-
-The full trace-norm cost of this single cut of the half-window is therefore
-
-$$
-\frac4A\|C_{1,L,R}\|_1
-=\frac2A\log(1+2m)+O(A^{-1})
-=\frac2A\log\log A+O(A^{-1}).
-$$
-
-On the same half-window, one can take $\ell=A^{-2}$ and cut at the first ordinary edge $d=e^{-\ell}$. Both floor conventions include this edge for sufficiently large $A$. The cell adjacent to the center has length $m=(A/4)(1-e^{-A^{-2}})$ and the rest of the half-window has length $M=(A/4)e^{-A^{-2}}$. Taylor expansion of the exponential gives $m=(4A)^{-1}(1+O(A^{-2}))$, and $M\sim A/4$. With $r=m$ and $s=M$, the thin-side estimate for a longer side tending to infinity gives the full trace-norm cost
-
-$$
-\frac4A\|C_{1,L,R}\|_1
-=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
-$$
-
-Each of these costs measures one cell-edge cut of the reference state. The total finite-window error also involves the other cuts and the other approximation errors in the crossover proof. [Square-Root Distance Mesh and Reference Error](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-reference)
-
-For finite side lengths, the [finite rectangle also has a geometric-mean bound](appendix-h-cauchy-finite-window.md#lem-ou-cauchy-corner-trace).
+The unequal-corner estimates above give the cost of a single cut of the reference state. The endpoint edge and the first edge near the center have different asymptotic costs. [Costs of true cell-edge cuts in the finite window](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-true-cell-edge-costs)

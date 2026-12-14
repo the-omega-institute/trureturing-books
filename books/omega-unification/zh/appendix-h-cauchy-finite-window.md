@@ -233,6 +233,63 @@ $$
 
 :::
 
+## 有限窗中实际格边的切割代价 {#sec-ou-cauchy-true-cell-edge-costs}
+
+沿用先移除截断的精确二阶模型，窗宽参数为 $A>0$。令 $I=(-1,1)$，$P$ 为乘以 $I$ 的示性函数的投影，$K_A$ 为符号 $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$ 的全线协方差乘子。参考态是 $\sigma=X/W$，其中 $X=(K_AP)^*(K_AP)=PK_A^2P$，$W=\operatorname{Tr}X$。在 $v$ 坐标的 Lebesgue 测度下，酉 Fourier 约定给出 $X$ 在 $I$ 上的核。 [精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+$$
+\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
+=\frac1{2\pi(4/A-i(v-v'))}.
+$$
+
+这是正秩一积分，向量 $v\mapsto e^{i\xi v}$ 在 $L^2(I,dv)$ 上连续依赖于 $\xi$，平方范数为 $2$。因此被积算子的全迹范数为 $(1/\pi)e^{-4\xi/A}$，积分即得 $W=A/(4\pi)$。作坐标变换 $t=Av/4$，对应的酉映射为 $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$。核乘上 Jacobian 因子 $4/A$ 并除以 $W$，得到 $\sigma$ 在宽度归一化坐标中的核
+
+$$
+\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
+$$
+
+在 $J_A$ 的一个子区间内于 $t=c$ 切割。令右侧长度为 $L$、左侧长度为 $R$。对右侧输出取 $u=t-c$，对左侧输入取 $v=c-t'$。平移和反射保持 Lebesgue 测度，且 $t-t'=u+v$。因此右上块除去系数 $2/A$ 后为 $C=C_{1,L,R}$。由参考态的自伴性，另一块是它的伴随。在右、左子空间组成的直和上，切割所删去的算子为
+
+$$
+\frac2A
+\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
+$$
+
+不带系数的矩阵的平方为 $\operatorname{diag}(CC^*,C^*C)$。取正平方根再取迹，得该次切割在参考态上的全迹范数代价恰为 $(4/A)\|C\|_1$，一侧长度为零时代价为零。 [Cauchy 切割与等长格](#sec-ou-cauchy-finite-window-cuts)
+
+有限窗证明先在中心切开，再在一个半窗中选取舍弃端点区域的实际格边。令 $d=1-|v|$、$z=\sqrt d$、$h=\sqrt{\log(eA)/A}$。当 $0<\ell\le1$ 时，普通格的边界为 $z_j=e^{-j\ell/2}$（$0\le j\le n$），其中采用以下任一种取整。
+
+$$
+n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
+\qquad\text{或}\qquad
+n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
+$$
+
+充分大的 $A$ 满足 $z_0=1>10h$，且两种取整均给出 $z_n\le\sqrt{2e/A}<10h$。沿 $z_j$ 递减的顺序，记最后一个满足 $z_j\ge10h$ 的边界为 $z_*$。它的下一格边低于 $10h$，故 $10h\le z_*<10e^{\ell/2}h$。端点一侧 $z<z_*$ 的 $t$ 长度为 $m=Az_*^2/4$，半窗其余部分的长度为 $M=A(1-z_*^2)/4$。当 $A$ 充分大时，两者分别为短边与长边，且对 $0<\ell\le1$ 一致有
+
+$$
+25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
+$$
+
+因此这一次半窗切割的全迹范数代价为
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\frac2A\log(1+2m)+O(A^{-1})
+=\frac2A\log\log A+O(A^{-1}).
+$$
+
+也可在同一个半窗内取 $\ell=A^{-2}$，于首个普通格边 $d=e^{-\ell}$ 切割。充分大的 $A$ 下，两种取整均包含这条格边。与中心相邻的格长度为 $m=(A/4)(1-e^{-A^{-2}})$，半窗其余长度为 $M=(A/4)e^{-A^{-2}}$。由指数的 Taylor 展开，$m=(4A)^{-1}(1+O(A^{-2}))$，且 $M\sim A/4$。令 $r=m$、$s=M$，使用长边趋于无穷的短边估计，得到全迹范数代价
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
+$$
+
+这两个代价均针对参考态的一次格边切割。有限窗整体误差还涉及其余切割及交叉证明中的其他逼近误差。 [平方根距离网格与参考态误差](#sec-ou-cauchy-finite-window-reference)
+
+两侧长度均有限时，还可使用[有限矩形的几何平均界](#lem-ou-cauchy-corner-trace)。
+
 ## 等长格 Cauchy 曲线的严格递减 {#sec-ou-cauchy-cell-strict-decrease}
 
 有限窗估计在同一格长 $b$ 下比较有限截面的 $q_N(b)$ 与相位平均后的 $q(b)$。改变格长时，可以在取空间平均 $Q(x)=\int_0^1 q(xd/4)\,dd$ 之前，直接比较 $q(b_1)$ 和 $q(b_2)$。将同一组 Bloch 纤维缩放到单位格后，相位平移与调制的联合平均在每个相位都产生严格的迹范数损失，由此得到格长变化的局部双侧界。[精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
