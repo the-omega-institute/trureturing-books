@@ -28,7 +28,7 @@ $$
 
 对 $T(a)$ 作代换 $X=k^2(1-r)$。Legendre 多项式的奇偶性给出 $u_j(1-r)=(-1)^ju_j(r)$，而 $k^{-2}$ 的积分缩放因子分到两个列函数中。$a=1$ 时积分区间退化。若 $a<1$，非零线性组合 $\sum_{j<k}v_jc_{k,j}$ 是非零多项式，因为这些列的次数各不相同。它的平方在 $(0,h)$ 上的积分严格为正。若 $0<a<1$，对原坐标内带符号的系数 $((-1)^jv_j)_j$ 应用同一论证，得到被删去的区间 $(0,a)$ 上的平方积分严格为正。完整单位区间上的平方积分由归一化正交性给出，等于 $\sum_{j<k}v_j^2$。
 
-完整证明由 Lean 内核验证。
+完整证明由 Lean 内核检查。
 
 :::
 
@@ -37,9 +37,11 @@ $$
 ::: {.theorem #thm-ou-cauchy-spatial-compression-factorization lean="D5/S3/Analytic/Fourier/CauchyCompound/ScaledLegendre.spatial_compression_factorization" title="缩放窗口的空间压缩分解"}
 
 对每个自然数 $k$ 和实数 $h$，有
+
 $$
 A_{k,h}f=\sum_{j<k}c_j\langle c_j,f\rangle_{\mathcal H_h}.
 $$
+
 这里内积对第二个变量线性。若 $h\ge0$，则 $\langle c_i,c_j\rangle_{\mathcal H_h}=G_{ij}(h)$，右侧视为复数。若 $h=0$，则 $A_{k,0}=0$。
 
 :::
@@ -48,7 +50,7 @@ $$
 
 将核的有限列乘积之和代入积分算子，再将有限求和移出积分。列函数取实值，所以对几乎处处的 $X$，第 $j$ 项等于 $c_j(X)\langle c_j,f\rangle_{\mathcal H_h}$。若 $h\ge0$，改变窗口的端点是否包含在内不会影响 Lebesgue 积分，列内积即为 Gram 矩阵的对应条目。$h=0$ 时限制测度为零，算子因而为零。
 
-完整证明由 Lean 内核验证。
+完整证明由 Lean 内核检查。
 
 :::
 

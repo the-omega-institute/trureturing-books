@@ -37,9 +37,11 @@ Let $\mathcal H_h=L^2(\mathbb R,\mathbf 1_{(0,h)}\,dX;\mathbb C)$, and write $c_
 ::: {.theorem #thm-ou-cauchy-spatial-compression-factorization lean="D5/S3/Analytic/Fourier/CauchyCompound/ScaledLegendre.spatial_compression_factorization" title="Spatial compression on the scaled window"}
 
 For every natural number $k$ and real $h$, one has
+
 $$
 A_{k,h}f=\sum_{j<k}c_j\langle c_j,f\rangle_{\mathcal H_h}.
 $$
+
 The inner product is linear in its second argument. If $h\ge0$, then $\langle c_i,c_j\rangle_{\mathcal H_h}=G_{ij}(h)$, with the right-hand side viewed in $\mathbb C$. At $h=0$, $A_{k,0}=0$.
 
 :::
