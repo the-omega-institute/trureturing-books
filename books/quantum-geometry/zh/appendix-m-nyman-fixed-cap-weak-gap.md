@@ -565,7 +565,7 @@ U=\sqrt{a/\varepsilon}(q-r-s_*),\qquad
 X=\sqrt{C/\varepsilon}\,\frac{5A(r-r_*)+D(q-q_*)}{C},\qquad
 Y=\sqrt{G_0/\varepsilon}\,b.
 $$
-给定任意容差 $\eta>0$，在路径上充分靠近极限的每一点，对每个达到下确界的极小点和每个 Borel 事件，其条件概率与下列区域上的均匀概率相差至多 $\eta$。
+给定任意容差 $\eta>0$，路径上充分靠近极限的每一点都存在达到下确界的极小点。在这些点上，对每个这样的极小点和每个 Borel 事件，其条件概率与下列区域上的均匀概率相差至多 $\eta$。
 $$
 R(c)=\{U\ge-\max(c,0),\quad X^2+Y^2+U^2+2\max(-c,0)U<1\},
 \qquad c=\sqrt a\,\kappa .

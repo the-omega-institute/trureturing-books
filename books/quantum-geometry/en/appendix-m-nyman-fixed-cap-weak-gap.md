@@ -565,7 +565,7 @@ U=\sqrt{a/\varepsilon}(q-r-s_*),\qquad
 X=\sqrt{C/\varepsilon}\,\frac{5A(r-r_*)+D(q-q_*)}{C},\qquad
 Y=\sqrt{G_0/\varepsilon}\,b.
 $$
-For every tolerance $\eta>0$, at every sufficiently late path point and for every attaining minimizer, the conditional probability of each Borel event differs by at most $\eta$ from its uniform probability on
+For every tolerance $\eta>0$, an attaining minimizer exists at every sufficiently late point on the path. At those points, for every attaining minimizer and every Borel event, the conditional probability differs by at most $\eta$ from the uniform probability on
 $$
 R(c)=\{U\ge-\max(c,0),\quad X^2+Y^2+U^2+2\max(-c,0)U<1\},
 \qquad c=\sqrt a\,\kappa .
