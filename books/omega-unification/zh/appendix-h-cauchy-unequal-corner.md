@@ -218,6 +218,46 @@ $$
 
 :::
 
+### Cauchy 割线跳跃的有限行列式 {#sec-ou-cauchy-bank-finite}
+
+记 $d=2N$、$\delta=N-b$、$A=u+\delta$ 与 $B=d+x-\delta$。用主值对数作部分分式积分，得标量核 $(\operatorname{Log}B-\operatorname{Log}A)/(B-A)$，在 $A=B$ 处按连续性取值。取 $0<t<\min(m/4,d/8)$，在两侧边值 $\delta=-t\pm i0$ 处，$B$ 保持为正。上侧减下侧时，$A$ 的对数恰在 $0<u<t$ 上增加 $2\pi i$。由此得到 loning 的跳跃公式，在 $0<u<t$、$0<x<m$ 上的核为 $-2\pi i/(d+x-u+2t)$，输出区间外取零。
+
+将输出限制在 $(0,t)$，用 $(1,2)$ 上的坐标 $p=2-u/t$。输入坐标 $y=(d+x)^{-1}$ 的范围是 $((d+m)^{-1},d^{-1})$。分母是 $y^{-1}+tp$。输出和输入的酉因子分别为 $\sqrt t$ 和 $1/y$。积分测度给出 $y^{-2}dy$，输入的逆酉变换给出因子 $y$，于是得到实核 $(1+tpy)^{-1}$ 乘以 $-2\pi i\sqrt t$。
+
+::: {.lemma #lem-ou-cauchy-bank-signed-minor lean="D5/S3/Arith/Lattices/HilbertSmith/CauchyProductDeterminant.signed_minor_factorization" title="带符号子式及其零点归一化"}
+
+对实 $k$ 元组 $p,y$，记 $V(z)=\prod_{i<j}(z_j-z_i)$ 与 $g(t)=\prod_{i,j}(1+tp_i y_j)^{-1}$。函数 $g$ 在 $0$ 连续，且 $g(0)=1$。若每个 $y_j$ 和每个分母均非零，则
+$$
+\det[(1+tp_i y_j)^{-1}]_{i,j=1}^k
+=(-t)^{k(k-1)/2} V(p)V(y)\,g(t).
+$$
+若 $p,y$ 严格递增且各分母均为正，则系数 $V(p)V(y)g(t)$ 严格为正。$k=0$ 时，空行列式和空乘积均为 $1$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-bank-signed-minor}
+
+对非零输入坐标取倒数并提出对应的行因子，转置后的矩阵即化为加法型 Cauchy 行列式。倒数坐标之差抵消余下的输入坐标幂。完整证明由 Lean 内核检查。
+
+:::
+
+由 $g'(0)=-(\sum_i p_i)(\sum_j y_j)$，每个 Vandermonde 行列式都乘上一个坐标和。从单项式到 Legendre 模态的三角换基表明，该 Vandermonde 行列式与已占据 Legendre 模态的行列式相差一个常数因子。记 $v_j$ 为中心 $c$、长度 $h>0$ 的区间上首项系数为正、$L^2$ 范数为一的 $j$ 阶平移 Legendre 模态。取 $a_0=0$，并对 $j\ge1$ 取 $a_j=j/(2\sqrt{4j^2-1})$。对实数 $x$，[中心化递推](lean:D5/S3/Analytic/LegendreCenteredMultiplication.centered_mul_mode)给出 $(x-c)v_j(x)=h a_{j+1}v_{j+1}(x)+h a_j v_{\max(j-1,0)}(x)$。
+
+::: {.lemma #lem-ou-cauchy-bank-legendre-determinant lean="D5/S3/Analytic/LegendreCenteredMultiplication.centered_sum_mul_det" title="已占据 Legendre 模态行列式的单列替换"}
+
+对 $k\ge0$ 及实数 $x_0,\ldots,x_k$，令 $D_k$ 为 $(v_j(x_i))_{i,j=0}^k$ 的复行列式。令 $D_k^+$ 为把最后一列原位替换成 $(v_{k+1}(x_i))_{i=0}^k$ 所得的行列式。于是
+$$
+\left(\sum_{i=0}^k(x_i-c)\right)D_k=h a_{k+1}D_k^+.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-bank-legendre-determinant}
+
+将递推式依次作用于每一列。零阶模态的降阶项系数为零。其余降阶替换以及最后一列之前的升阶替换都与已有列重复。最后一列的升阶项给出已占据模态之外的第一个方向。完整证明由 Lean 内核检查。
+
+:::
+
 ### 实正则化参数下的估计
 
 回到实正则化参数 $a>0$。尾部估计控制长边超出正方形的部分所带来的误差。在正方形上则以平移 Carleman 算子作比较。设 $m\ge0$，令 $S$ 和 $B_a$ 分别为同一复 Lebesgue 空间 $L^2(\mathbb R)$ 上的 Cauchy 角块和平移 Carleman 积分算子。它们的核在 $(0,m)\times(0,m)$ 上分别为
