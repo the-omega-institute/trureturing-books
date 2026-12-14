@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "7deecd9d42514f6f5ed8bbd02e492d5fda03fedc",
-  "pinned_at": "2026-12-14T06:14:46Z",
+  "pinned_at": "2026-12-14T06:50:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -12518,6 +12518,97 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.even_minimizing_rows": {
+      "module": "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.ConsecutiveOddPhaseReadout.even_minimizing_rows",
+      "kind": "theorem",
+      "statement_id": "sha256:8e9d60aee31455320fdd9465c45433e926996e39f22a3f64b507b5d3a98dcb31",
+      "line": 384,
+      "signature": "theorem even_minimizing_rows {h : ℕ} (hh : 0 < h) (u v w : ℤ) : ((2 * ((2 * h : ℕ) : ℤ) - 1) * u + (2 * ((2 * h : ℕ) : ℤ) + 1) * v + (2 * ((2 * h : ℕ) : ℤ) + 3) * w = 1 ∧ |u| + |v| + |w| = (2 * h + 1 : ℕ)) ↔ (u, v, w) = ((h : ℤ), 1, -(h : ℤ)) ∨ (u, v, w) = ((h : ℤ) + 1, -1, 1 - (h : ℤ)) ∨ (u, v, w) = (-(h : ℤ) - 1, 0, (h : ℤ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.extremal_phase_readings": {
+      "module": "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.ConsecutiveOddPhaseReadout.extremal_phase_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:8e9d60aee31455320fdd9465c45433e926996e39f22a3f64b507b5d3a98dcb31",
+      "line": 61,
+      "signature": "theorem extremal_phase_readings {m : ℕ} (hm : 0 < m) : let x : UnitAddCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.minimum_integer_row_cost": {
+      "module": "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.ConsecutiveOddPhaseReadout.minimum_integer_row_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:8e9d60aee31455320fdd9465c45433e926996e39f22a3f64b507b5d3a98dcb31",
+      "line": 426,
+      "signature": "theorem minimum_integer_row_cost {m : ℕ} (hm : 0 < m) : IsLeast {C : ℤ | ∃ u v w : ℤ, (2 * (m : ℤ) - 1) * u + (2 * (m : ℤ) + 1) * v + (2 * (m : ℤ) + 3) * w = 1 ∧ |u| + |v| + |w| = C} (2 * ((m / 2 : ℕ) : ℤ) + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.odd_minimizing_row": {
+      "module": "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.ConsecutiveOddPhaseReadout.odd_minimizing_row",
+      "kind": "theorem",
+      "statement_id": "sha256:8e9d60aee31455320fdd9465c45433e926996e39f22a3f64b507b5d3a98dcb31",
+      "line": 359,
+      "signature": "theorem odd_minimizing_row (h : ℕ) (u v w : ℤ) : ((2 * ((2 * h + 1 : ℕ) : ℤ) - 1) * u + (2 * ((2 * h + 1 : ℕ) : ℤ) + 1) * v + (2 * ((2 * h + 1 : ℕ) : ℤ) + 3) * w = 1 ∧ |u| + |v| + |w| = (2 * h + 1 : ℕ)) ↔ (u, v, w) = ((h : ℤ) + 1, 0, -(h : ℤ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.phase_eq_iff_of_two_le": {
+      "module": "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.ConsecutiveOddPhaseReadout.phase_eq_iff_of_two_le",
+      "kind": "theorem",
+      "statement_id": "sha256:8e9d60aee31455320fdd9465c45433e926996e39f22a3f64b507b5d3a98dcb31",
+      "line": 220,
+      "signature": "theorem phase_eq_iff_of_two_le {m : ℕ} (hm : 2 ≤ m) (x : UnitAddCircle) : ‖x‖ = (m : ℝ) * readoutNorm m x ↔ x = 0 ∨ x = (↑((m : ℝ) / (2 * m + 1)) : UnitAddCircle) ∨ x = -(↑((m : ℝ) / (2 * m + 1)) : UnitAddCircle)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.sharp_inverse_factor": {
+      "module": "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.ConsecutiveOddPhaseReadout.sharp_inverse_factor",
+      "kind": "theorem",
+      "statement_id": "sha256:8e9d60aee31455320fdd9465c45433e926996e39f22a3f64b507b5d3a98dcb31",
+      "line": 296,
+      "signature": "theorem sharp_inverse_factor {m : ℕ} (hm : 0 < m) : IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x : UnitAddCircle, ‖x‖ ≤ C * readoutNorm m x} (m : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.unit_winding_phase_eq_iff": {
+      "module": "D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout",
+      "name": "D5.S3.Geometry.AngularReadouts.ConsecutiveOddPhaseReadout.unit_winding_phase_eq_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:8e9d60aee31455320fdd9465c45433e926996e39f22a3f64b507b5d3a98dcb31",
+      "line": 278,
+      "signature": "theorem unit_winding_phase_eq_iff (x : UnitAddCircle) : ‖x‖ = readoutNorm 1 x ↔ ‖x‖ = 0 ∨ ‖x‖ = 1 / 4 ∨ ‖x‖ ∈ Set.Icc (1 / 3) (1 / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/AngularReadouts/IntegerPhaseReadoutStability.sharp_inverse_bound": {
       "module": "D5/S3/Geometry/AngularReadouts/IntegerPhaseReadoutStability",
       "name": "D5.S3.Geometry.AngularReadouts.IntegerPhaseReadoutStability.sharp_inverse_bound",
@@ -12538,19 +12629,6 @@
       "statement_id": "sha256:1e6f478c2358890f9149a0cb5302d7d31545f7a6914757ca97bdf31072529e2c",
       "line": 102,
       "signature": "theorem coprime_pair_sharp_inverse_factor {p q : ℕ} (hp : 0 < p) (hq : 0 < q) (hc : p.Coprime q) : ∃ u v : ℤ, (p : ℤ) * u + (q : ℤ) * v = 1 ∧ 2 * |u - v| ≤ (p : ℤ) + (q : ℤ) ∧ |u| + |v| = |u - v| ∧ IsLeast {C : ℤ | ∃ a b : ℤ, (p : ℤ) * a + (q : ℤ) * b = 1 ∧ |a| + |b| = C} |u - v| ∧ IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x : UnitAddCircle, ‖x‖ ≤ C * max ‖p • x‖ ‖q • x‖} (↑(|u - v|) : ℝ) ∧ let x : UnitAddCircle",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor": {
-      "module": "D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout",
-      "name": "D5.S3.Geometry.AngularReadouts.RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor",
-      "kind": "theorem",
-      "statement_id": "sha256:1e6f478c2358890f9149a0cb5302d7d31545f7a6914757ca97bdf31072529e2c",
-      "line": 257,
-      "signature": "theorem three_five_seven_sharp_inverse_factor : IsLeast {C : ℝ | 0 ≤ C ∧ ∀ x : UnitAddCircle, ‖x‖ ≤ C * max ‖3 • x‖ (max ‖5 • x‖ ‖7 • x‖)} 2 ∧ IsLeast {C : ℤ | ∃ a b c : ℤ, 3 * a + 5 * b + 7 * c = 1 ∧ |a| + |b| + |c| = C} 3 ∧ let x : UnitAddCircle",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
