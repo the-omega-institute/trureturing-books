@@ -94,6 +94,28 @@ $$
 Geometrically, instead of nudging the sphere by a tiny angle $\delta\theta \ll 1$, the observer evaluates the expectation value at two **orthogonal $90^\circ$ shifts** on the sphere. Keep the boundary explicit: [@prop-measurement-gradient-flow] certifies the infinitesimal commutator derivative and its realness, whereas the finite $\pm\pi/2$ shift rule relies additionally on the single-gate involutory Pauli frequency expansion ([@rem-mbqc-gradients-literature]).
 :::
 
+Suppose the hardware adds the same unknown offset $\delta$ to both settings. The two commanded quarter turns still give readings half a turn apart. Center the coordinate at the angle of interest and write $f(x)=c+a\cos x+b\sin x$ and $g(x)=f(x+\delta)$. The intended slope is $b=f'(0)$. The half-difference $y=(g(\pi/2)-g(-\pi/2))/2$ gives the slope at the executed center, $f'(\delta)=-a\sin\delta+b\cos\delta$. The two slopes are projections onto different axes in the coefficient plane.
+
+::: {.theorem #thm-pauli-shared-offset-minimax title="Optimal Estimation with a Shared Angle Offset" lean="D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.uniform_error_is_least D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.calibrated_error_is_greatest"}
+Suppose $a^2+b^2\le R^2$ and $|\delta|\le\varepsilon$, where $R,\varepsilon\ge0$. Among deterministic estimators that can read the entire response $g$, the least uniform absolute error for $b$ is $R\sin d$, where $d=\min(\varepsilon,\pi/2)$. The two readings above attain this bound with the estimate $y\cos d$.
+:::
+
+The curves $f(x)=R\cos(x-d)$ and $f(x)=R\cos(x+d)$, executed with offsets $d$ and $-d$, give the same complete response $R\cos x$. Their intended slopes are $\pm R\sin d$, which forces the lower bound. If $A$ denotes the cosine coefficient of $g$, then $A^2+y^2=a^2+b^2$ and $b=A\sin\delta+y\cos\delta$. For $\varepsilon\le\pi/2$, the squared length of the error coefficient vector is at most $\sin^2 d$. For $\varepsilon\ge\pi/2$, the estimate is zero and the error is at most $R$.
+
+::: {.theorem #thm-pauli-shared-offset-slope-interval title="The Slope Interval for a Fixed Half-Difference" lean="D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.compatible_slopes_nonempty_iff D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.compatible_slopes_eq_Icc"}
+Under the same radius and offset bounds, a given half-difference $y$ has a compatible slope exactly when $|y|\le R$. In this case let $e=\min(\varepsilon,\pi)$ and $h=\sqrt{R^2-y^2}$. The compatible values of $b$ form the closed interval $[-U(-y),U(y)]$, where
+
+$$
+U(y)=
+\begin{cases}
+R,& y\ge R\cos e,\\
+y\cos e+h\sin e,& y<R\cos e.
+\end{cases}
+$$
+:::
+
+For example, $R=1$, $\varepsilon=\pi/2$, and $y=-1$ give the interval $[-1,0]$. The interval comes from the common offset even with exact readings. The repeated sampling in the laboratory illustrates shot noise.
+
 Once the two settings sit only a small step $\pm h$ apart instead of $90^\circ$, the difference is no longer exact where the slope is nonzero: for $f = \cos\theta$, the chord through $\theta \pm h$ has $\sin h / h$ times the slope of the tangent, about $4.5\%$ short in magnitude at $h = 30^\circ$, while at stationary points both are zero; making $h$ smaller shrinks this gap like $h^2$, but divides the shot noise by a smaller $2h$ (the comparison at the start of this chapter).
 
 ::: {.viz src="parameter-shift" preset="step" height="500"}
