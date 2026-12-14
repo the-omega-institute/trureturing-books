@@ -489,6 +489,26 @@ $$
 
 估计适用于给定上限与权重在接触点的两侧，事件可以随参数变化。参考剖面保留了变化的乘子和松弛量，因此分布形状可以随阈值减小而变化。
 
+### 活跃侧的三角分布极限
+
+在接触曲线下方，乘子决定了能观察到松弛量的尺度。用 $d=W_*(t)-W$ 表示偏移坐标上的正距离。
+
+::: {.theorem #thm-app-m-nyman-active-contact-slack-distribution title="上限活跃时松弛量的三角分布近似" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactSlackDistribution.moving_cap_active_slack_distribution"}
+沿用 [@thm-app-m-nyman-contact-slack-distribution] 的径向根、上限、权重和样本测度。令 $a=5AD/(5A+D)>0$。存在一条在零点为 $C^2$ 的曲线 $W_*$，满足 $W_*(0)=k$。对每个 $\eta>0$，存在 $\beta>0$，使得 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$、$d>0$ 时，可选同一个达到下确界的极小点，适用于所有 $0<\varepsilon<\beta$ 的阈值。该极小点的松弛量为零，乘子满足 $\mu\ge ad$。以 $H<Q+\varepsilon t^2$ 为条件限制原样本测度，并观测 $z=\mu(1-u_2)/(t\varepsilon)$，其中 $u_2$ 是样本的上深度。令 $\lambda=\mu/\sqrt{a\varepsilon}$。当 $\lambda\ge1$ 时，条件事件的质量有限且为正。对任意 Borel 事件 $E$，都有
+$$
+\left|\Pr(z\in E\mid H<Q+\varepsilon t^2)
+-\int_{E\cap(0,1)}2(1-z)\,dz\right|
+\le \eta+\frac{2}{3\lambda^2}.
+$$
+条件 $\varepsilon\le ad^2$ 保证 $\lambda\ge1$，并将误差控制在 $\eta+2\varepsilon/(3ad^2)$ 以内。
+:::
+
+::: proof
+对同一个极小深度对，[@thm-app-m-nyman-moving-cap-multiplier] 的乘子估计给出 $\mu\ge ad$。若 $\varepsilon\le ad^2$，由此得 $\lambda\ge1$ 且 $\lambda^{-2}\le\varepsilon/(ad^2)$。对任意 $\lambda\ge1$，用 $z=\lambda v$ 换元后，[@thm-app-m-nyman-contact-slack-distribution] 的参考分布在 $z>0$ 上的高度正比于 $(1-z-z^2/\lambda^2)_+$。这个高度由 $(1-z)_+$ 从上方控制，两个积分相差至多 $1/(3\lambda^2)$。上方高度的质量为 $1/2$，故归一化后两种分布对任意事件的概率相差至多 $2/(3\lambda^2)$。用同一换元变换实际分布，保留其 $\eta$ 误差。完整证明由 Lean 内核检查。
+:::
+
+三角分布极限适用于逼近接触点且 $\varepsilon/d^2\to0$ 的活跃侧路径。对于跨越接触点的一般路径，参考密度仍由乘子和松弛量决定。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。

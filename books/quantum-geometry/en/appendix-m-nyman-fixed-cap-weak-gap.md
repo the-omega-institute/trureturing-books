@@ -489,6 +489,26 @@ Intersect the two comparison sublevels with the inverse image of the same event 
 
 The estimate holds for the specified cap and weights on either side of contact, and the event may vary with the parameters. The reference profile keeps the moving multiplier and slack, so its shape can change as the threshold decreases.
 
+### Triangular limit on the active side
+
+Below the contact curve, the multiplier determines the scale at which slack is visible. Use $d=W_*(t)-W$ for the positive distance in the offset coordinate.
+
+::: {.theorem #thm-app-m-nyman-active-contact-slack-distribution title="Triangular approximation for active-cap slack" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactSlackDistribution.moving_cap_active_slack_distribution"}
+Keep the radial root, cap, weights and sample measure of [@thm-app-m-nyman-contact-slack-distribution]. Use $a=5AD/(5A+D)>0$. There is a curve $W_*$ of class $C^2$ at zero with $W_*(0)=k$. For every $\eta>0$, there is $\beta>0$ such that for $(t,W)$ sufficiently close to $(0,k)$ with $t>0$ and $d>0$, one attaining minimizer works for every $0<\varepsilon<\beta$. Its slack is zero and its multiplier satisfies $\mu\ge ad$. Condition the original sample measure on $H<Q+\varepsilon t^2$ and observe $z=\mu(1-u_2)/(t\varepsilon)$, where $u_2$ is the upper depth of the sample. Put $\lambda=\mu/\sqrt{a\varepsilon}$. For $\lambda\ge1$ the conditioning mass is finite and positive. For each Borel event $E$,
+$$
+\left|\Pr(z\in E\mid H<Q+\varepsilon t^2)
+-\int_{E\cap(0,1)}2(1-z)\,dz\right|
+\le \eta+\frac{2}{3\lambda^2}.
+$$
+The condition $\varepsilon\le ad^2$ implies $\lambda\ge1$ and bounds the error by $\eta+2\varepsilon/(3ad^2)$.
+:::
+
+::: proof
+At the same minimizing depth pair, the multiplier estimate [@thm-app-m-nyman-moving-cap-multiplier] gives $\mu\ge ad$. If $\varepsilon\le ad^2$, this gives $\lambda\ge1$ and $\lambda^{-2}\le\varepsilon/(ad^2)$. For any $\lambda\ge1$, use the dilation $z=\lambda v$. In this coordinate, the reference law of [@thm-app-m-nyman-contact-slack-distribution] has height proportional to $(1-z-z^2/\lambda^2)_+$ on $z>0$. That height is bounded above by $(1-z)_+$, and their integrals differ by at most $1/(3\lambda^2)$. Since the upper height has mass $1/2$, the normalized laws differ on each event by at most $2/(3\lambda^2)$. The physical law retains its $\eta$ error under the same change of variable. The full proof is checked by the Lean kernel.
+:::
+
+The triangular limit applies along active paths approaching contact with $\varepsilon/d^2\to0$. For general paths across contact the reference density still depends on the multiplier and slack.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
