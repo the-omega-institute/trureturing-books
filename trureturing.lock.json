@@ -28971,6 +28971,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellBellReadoutCap.realLaboratory_bound": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellBellReadoutCap",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellBellReadoutCap.realLaboratory_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b8e8e58c57427070b9556b2241ae2d080b3a7c4b69cad9398c85ab39afb4656f",
+      "line": 719,
+      "signature": "theorem realLaboratory_bound (gs : List (Fin 64)) : |(LabelledQubit.Laboratory.laboratoryFold (9 / 10) gs (castMat laboratorySeed) * LabelledQubit.Laboratory.laboratoryBell).trace| ≤ (14121 / 5000 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.full_retention_score_bound": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryBellGap.full_retention_score_bound",
