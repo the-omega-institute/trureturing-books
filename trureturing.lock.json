@@ -22042,6 +22042,136 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/CentralReadout.central_restart_law_iff_constant": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/CentralReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.central_restart_law_iff_constant",
+      "kind": "theorem",
+      "statement_id": "sha256:d6948089d999a32348a435d668c1f888f2ec8288a91ca5d4a4007855188eecc6",
+      "line": 189,
+      "signature": "theorem central_restart_law_iff_constant (r : ℕ) (hr : 0 < r) (w : ℝ × ℝ → ℝ) (hw : ContinuousOn w (planarCap 1)) (hn : ∀ z ∈ planarCap 1, 0 ≤ w z) (hc : 0 < w restartBarycenter) : let f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/ContinuousReadout.continuous_corner_variation_tendsto_one": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/ContinuousReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.continuous_corner_variation_tendsto_one",
+      "kind": "theorem",
+      "statement_id": "sha256:2c78f82462dcc46f1b525acf8d1cf611a7d34ebd563e0add961a55aab8d5c086",
+      "line": 215,
+      "signature": "theorem continuous_corner_variation_tendsto_one (w : ℝ × ℝ → ℝ) (hw : ContinuousWithinAt w (planarCap 1) 0) (hnonneg : 0 ≤ᵐ[planarArea.restrict (planarCap 1)] w) (hpos : 0 < w 0) (hnormalized : freshMass w (planarCap 1) = 1) : Tendsto (weightedVariation w) atTop (𝓝 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/ContinuousReadout.held_corner_mass_scaled": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/ContinuousReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.held_corner_mass_scaled",
+      "kind": "theorem",
+      "statement_id": "sha256:2c78f82462dcc46f1b525acf8d1cf611a7d34ebd563e0add961a55aab8d5c086",
+      "line": 36,
+      "signature": "theorem held_corner_mass_scaled (w : ℝ × ℝ → ℝ) (hw : ContinuousWithinAt w (planarCap 1) 0) (hint : IntegrableOn w (planarCap 1) planarArea) : Tendsto (fun n : ℕ => ((n : ℝ)+1)^2 * ((∫ z in heldCap n, w z ∂planarArea) / (planarArea (planarCap 1)).toReal)) atTop (𝓝 (w 0))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/Coordinates.central_projective_map": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/Coordinates",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.central_projective_map",
+      "kind": "theorem",
+      "statement_id": "sha256:35c217f417c8b96fe90e79127467edc43849ed02027c64e3f8966f487e506de7",
+      "line": 151,
+      "signature": "theorem central_projective_map (n : ℕ) : oppositeEdgeCentralProjective n = centeredScale ((-1/2)^n) restartBarycenter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/Coordinates.marked_corner_projective_map": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/Coordinates",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.marked_corner_projective_map",
+      "kind": "theorem",
+      "statement_id": "sha256:35c217f417c8b96fe90e79127467edc43849ed02027c64e3f8966f487e506de7",
+      "line": 99,
+      "signature": "theorem marked_corner_projective_map (n : ℕ) (z : ℝ × ℝ) : projectToRoot (markedTriangle n) z = cornerCoordinates n z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout.conditional_uniform_density": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.conditional_uniform_density",
+      "kind": "theorem",
+      "statement_id": "sha256:8acd22290d3c485ffe12126f45612aab6dca1a9b2a07f4537f0f3b859b8bf034",
+      "line": 161,
+      "signature": "theorem conditional_uniform_density (n : ℕ) {E : Set (ℝ × ℝ)} (hE : MeasurableSet E) (hsub : E ⊆ planarCap 1) : (planarArea (cornerCoordinates n '' E)).toReal / (planarArea (cornerCoordinates n '' planarCap 1)).toReal = (∫ z in E, localDensity n (z.1 + z.2) ∂planarArea) / (planarArea (planarCap 1)).toReal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout.corner_all_events_optimum": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.corner_all_events_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:8acd22290d3c485ffe12126f45612aab6dca1a9b2a07f4537f0f3b859b8bf034",
+      "line": 273,
+      "signature": "theorem corner_all_events_optimum {n : ℕ} {b : ℝ} (hc : b^3 = (n : ℝ) + 1) : MeasurableSet (planarCap (capCut b)) ∧ planarCap (capCut b) ⊆ planarCap 1 ∧ eventGap n (planarCap (capCut b)) = (b-1)*(b+1)^3 / (b^2+b+1)^2 ∧ IsGreatest {r : ℝ | ∃ E : Set (ℝ × ℝ), MeasurableSet E ∧ E ⊆ planarCap 1 ∧ r = |eventGap n E|} ((b-1)*(b+1)^3 / (b^2+b+1)^2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout.seven_returns_variation": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.seven_returns_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:8acd22290d3c485ffe12126f45612aab6dca1a9b2a07f4537f0f3b859b8bf034",
+      "line": 312,
+      "signature": "theorem seven_returns_variation : eventGap 7 (planarCap (3/7)) = 27/49 ∧ IsGreatest {r : ℝ | ∃ E : Set (ℝ × ℝ), MeasurableSet E ∧ E ⊆ planarCap 1 ∧ r = |eventGap 7 E|} (27/49)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout.uniform_variation_asymptotic": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.uniform_variation_asymptotic",
+      "kind": "theorem",
+      "statement_id": "sha256:8acd22290d3c485ffe12126f45612aab6dca1a9b2a07f4537f0f3b859b8bf034",
+      "line": 405,
+      "signature": "theorem uniform_variation_asymptotic : Tendsto (fun n : ℕ => (1 - sSup {r : ℝ | ∃ E : Set (ℝ × ℝ), MeasurableSet E ∧ E ⊆ planarCap 1 ∧ r = |eventGap n E|}) * (n : ℝ) ^ (2/3 : ℝ)) atTop (𝓝 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout.uniform_variation_complement": {
+      "module": "D5/S3/Geometry/UnitQuaternions/OctantRestart/UniformReadout",
+      "name": "D5.S3.Geometry.UnitQuaternions.OctantRestart.uniform_variation_complement",
+      "kind": "theorem",
+      "statement_id": "sha256:8acd22290d3c485ffe12126f45612aab6dca1a9b2a07f4537f0f3b859b8bf034",
+      "line": 323,
+      "signature": "theorem uniform_variation_complement (b : ℝ) : 1 - uniformVariation b = (3*b^2 + 4*b + 2) / (b^2+b+1)^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry.card_objects_mod_three": {
       "module": "D5/S3/Geometry/UnitQuaternions/OctantSlotSymmetry",
       "name": "D5.S3.Geometry.UnitQuaternions.OctantSlotSymmetry.card_objects_mod_three",
