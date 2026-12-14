@@ -4,6 +4,8 @@
 
 Place the populations of eight amplitudes on a matrix diagonal and their coherences off it. Pinching in a fixed basis leaves the populations unchanged and can only decrease the purity. This turns the `64 = 56 + 8` slot count of [§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md) into a density matrix we can compute by hand. The question is when those readings determine geometry and when the calculation requires a separately supplied metric, matter coupling, or measurement rule.
 
+This three-cell model uses the common-gate and factorwise composition assumptions of [§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3). Given a seed $\boldsymbol\psi$, a readout basis and a rational pinching strength $\eta$, this section defines $\mathbf{\Omega}(\boldsymbol\psi,\eta)$ and studies how its readings relate to geometry. Applying those choices to a physical system requires the corresponding measurement or dynamical conditions.
+
 [§39.13.1](#sec-ch39-43-1) constructs the rational world operator $\mathbf{\Omega}$, computes its purity under fixed-basis pinching, and gives a Bell-seed complementarity circle and a partial-transpose counterexample. [§39.13.2](#sec-ch39-43-2) uses finite models to examine five problems involving ultraviolet behavior, time, equivalence, matter coupling, and horizons. [§39.13.3](#sec-ch39-43-3) summarizes the readings and their evidence. Matter coupling, the continuum Einstein equations, and horizon dynamics remain open as we turn to [§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md).
 
 ---
