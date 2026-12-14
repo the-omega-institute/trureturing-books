@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f8185c6b5644b1ff11236e3dbf859e36fde2e0a4",
-  "pinned_at": "2026-12-13T23:58:29Z",
+  "commit": "bae0697b3d6b6fa8b6539095e4f15d3000949680",
+  "pinned_at": "2026-12-14T00:59:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2978,6 +2978,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapDerivative.moving_cap_hessian_value_derivative": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapDerivative",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCapDerivative.moving_cap_hessian_value_derivative",
+      "kind": "theorem",
+      "statement_id": "sha256:61551f1d09dbec4fdd5f2dbee834a0325b7f23081b666de1f96b363d26b3195b",
+      "line": 248,
+      "signature": "theorem moving_cap_hessian_value_derivative : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve.moving_cap_contact_curve": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
@@ -3011,14 +3024,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactMultiplier",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactMultiplier.moving_cap_contact_multiplier",
       "kind": "theorem",
-      "statement_id": "sha256:44b54f32e1ece40e64d261212bd67a9a31c293e7b497b7e30668cbd466b25f2f",
+      "statement_id": "sha256:d18c29fc0049972ad9ae1a3e1663771ca63c39fa97c4f3017b50a2303dbcc366",
       "line": 309,
-      "signature": "theorem moving_cap_contact_multiplier : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem moving_cap_contact_multiplier : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",
