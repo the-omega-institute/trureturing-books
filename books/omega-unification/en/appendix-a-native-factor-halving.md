@@ -4,7 +4,7 @@ What survives if we take the principal half step of each rotor in a native bilat
 
 **The stationary preparation changes too.** On the rational unit sphere and on the set of all rational rays, every communicating class of the new gates is countably infinite and dense. For a pointwise finite, strictly positive Borel weight on overlaps, a class admits a stationary probability at instruction epochs exactly when its total weighted degree is finite. Eligibility is independent of the finite nonnegative tilt. Constant weights leave no eligible class. We will use overlap denominators to make every class eligible and to recover the original per-point height law on the rational unit sphere at any one preassigned tilt.
 
-Now let a single draw of a zero govern the entire path at fixed positive gain. With one weight shared by all zeros, no independent product of state and zero is stationary on either countable carrier. On the rational unit sphere we can nevertheless [preserve both the original height law and the full zero law at instruction epochs](#ou-factor-half-margins). We split a reversible flow of edges by overlap to correlate the initial state with the zero.
+Now let a single draw of a zero govern the entire path at fixed positive gain. With one weight shared by all zeros, no independent product of state and zero is stationary on either countable carrier. On the rational unit sphere we can nevertheless [preserve both the original height law and the full zero law at instruction epochs](#ou-factor-half-margins). We split a reversible flow of edges by overlap to correlate the initial state with the zero. Once we fix the addressed flow below, the zero law and the gain, this scaling [determines the common weight on attained overlaps up to one positive multiplier](appendix-h-native-weight-canonicality.md#ou-native-weight-ray). It therefore fixes the probability of drawing each address.
 
 **What would we see at an ordinary instant of time?** Suppose we read the signed source of each instruction for its entire duration. Weighting all paths together by the current duration on the raw clock necessarily changes the per-point height law. No stationary correlation can prevent this, for any admissible weight, zero preparation or finite positive gain. [Two states one step apart](#ou-factor-half-global-clock) reveal why. Stationarity limits the probability of taking a short instruction from $1$. At the other state even the longest instruction takes less than the mean time from $1$.
 
@@ -598,7 +598,7 @@ $$
 \qquad(q\in C).
 $$
 
-Necessity follows by positivity of $\mu$ and taking the state marginal. Substituting these coefficients in the joint law proves sufficiency. Constant weight one fails the test. We now prove existence of a common weight achieving both marginals for each given $p,\kappa$.
+Necessity follows by positivity of $\mu$ and taking the state marginal. Substituting these coefficients in the joint law proves sufficiency. Constant weight one fails the test. For each given $p,\kappa$, we first fix the addressed flow constructed from the height law, then scale an array to distribute this flow among the zero occurrences. This gives both marginals and lets us ask whether the allocation depends on the finite rectangles we use.
 
 ### Splitting a reversible edge flow by overlap
 
@@ -653,7 +653,7 @@ B_\ell&=U_{s_0\ell}/U_{s_0\ell_0}.
 \end{aligned}
 $$
 
-The minor identities give $U_{s\ell}=A_sB_\ell$. This also holds directly if one dimension is a singleton. The finite arrays served only to prove existence of the countable coupling.
+The minor identities give $U_{s\ell}=A_sB_\ell$. This also holds directly if one dimension is a singleton. So far we have used just one subsequence. The difference of any two scaled arrays has zero sum in every row and column. Comparing the factor ratios with a bounded strictly increasing function forces the difference to vanish in each cell. It follows that [the entire sequence of zero-extended arrays converges in total variation to the same array](appendix-h-native-weight-canonicality.md#ou-native-weight-limit), however fast we exhaust the rows relative to the columns.
 
 ### Recovering one common transition weight
 
