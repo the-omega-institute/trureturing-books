@@ -566,7 +566,27 @@ At such a depth the values in the reference frame are $A+B\cos(2\theta)\pm C\sin
 At an attaining depth, the minimizing direction gives the lower bracket for $Q+\varepsilon t^2$. Its perpendicular direction has a Hessian excess bounded uniformly away from zero, which supplies the upper bracket on a common small-scale range. The full proof is checked by the Lean kernel.
 :::
 
-The same argument covers every level strictly between $Q$ and the greater directional eigenvalue at an attaining depth. A quantitative lower bound on the disagreement volume remains open.
+The same argument covers every level strictly between $Q$ and the greater directional eigenvalue at an attaining depth.
+
+### Volume at a fixed scaled excess
+
+For fixed scaled excess, the width of each angular slice determines how much of the signed chart has different branch decisions.
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-volume title="Linear volume bounds for angular branch disagreement" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume"}
+Use the radial root, nominal offset $W=k$, cap $c=\rho/(1-tk)$ and weights $(1,0,t^5)$. There is a $\beta>0$ such that for each fixed $0<\varepsilon<\beta$ there are constants $c_\varepsilon,C_\varepsilon>0$. At every sufficiently small $t>0$, the capped infimum $Q$ is attained. For every attaining reference direction, let $E_{t,\varepsilon}$ be the set in the signed chart $|tb|<1$ where exactly one inverse angle satisfies the depth and Hessian conditions at $L=Q+\varepsilon t^2$. Its Lebesgue volume in $(r,q,b)$ satisfies
+
+$$
+c_\varepsilon t \le \operatorname{vol}(E_{t,\varepsilon}) \le C_\varepsilon t.
+$$
+:::
+
+::: proof
+At a fixed depth, subtract $Q$ from both branch values and divide by $t^2$. Their common even part is $P(b)=a+d b^2$, with $d$ bounded below by a positive constant on the localized depth region. The odd terms have opposite signs and each contains $t b\sqrt{1-(tb)^2}$ times a bounded coefficient. If $P(b)=\varepsilon$ has real solutions, including a touch at $b=0$, disagreement lies within distance proportional to $t$ of those solutions. If the equation has no real solution, any disagreement lies within distance proportional to $t$ of zero.
+
+On a strictly feasible depth patch the margin $\varepsilon-P(0)$ and the absolute odd coefficient both have positive lower bounds, and $d$ also has a finite upper bound. The positive threshold crossing is therefore separated from zero. On an interval of length proportional to $t$ near that crossing, exactly one branch passes the test. Integrate the slice lengths over the depths. Either sign of an attaining direction gives the same gates. The full proof is checked by the Lean kernel.
+:::
+
+The constants and the scale range may depend on the fixed excess $\varepsilon$. The leading coefficient of the volume as $t\downarrow0$ remains open.
 
 ### Triangular limit on the active side
 
