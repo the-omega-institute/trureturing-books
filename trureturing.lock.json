@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "dc1a13403244e1ecd715ddb4bdcc39e90b092427",
-  "pinned_at": "2026-12-14T16:55:31Z",
+  "commit": "1cdc8e117daf83d43e20bab581426d220ee41f7f",
+  "pinned_at": "2026-12-14T17:33:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28724,6 +28724,32 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.full_retention_score_bound": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryBellGap.full_retention_score_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:428f24895feb26745c5f31d6f771b8e0a8a76a83a2e3de52b01cb4f079a33fd2",
+      "line": 763,
+      "signature": "theorem full_retention_score_bound (gs : List (Fin 64)) : |score 1 gs| ≤ 14 / 5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.score_gap": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryBellGap.score_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:428f24895feb26745c5f31d6f771b8e0a8a76a83a2e3de52b01cb4f079a33fd2",
+      "line": 556,
+      "signature": "theorem score_gap {c : ℝ} (hc : 0 ≤ c) (hc₁ : c < 1) : ∃ gap : ℝ, 0 < gap ∧ ∀ gs : List (Fin 64), gap ≤ bellEndpoint - |score c gs|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SmallInvariantSubspaceExclusion.invariant_submodule_eq_bot_or_top": {
       "module": "D5/S3/Quantum/AURICOmega/SmallInvariantSubspaceExclusion",
       "name": "D5.S3.Quantum.AURICOmega.SmallInvariantSubspaceExclusion.invariant_submodule_eq_bot_or_top",
@@ -35937,8 +35963,8 @@
       "module": "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality",
       "name": "QubitBathHeatOptimality.minimum_heat_output_iff",
       "kind": "theorem",
-      "statement_id": "sha256:0969d7f4430f7c500cf28161d58a2dcdfd0d168006e6b1764f1bae8e7e8008cf",
-      "line": 327,
+      "statement_id": "sha256:007b55e8d9894bf35bae93c34c81a9442c9433c9bd6704d754984c81a039ff6f",
+      "line": 328,
       "signature": "theorem minimum_heat_output_iff {r s Δ : ℝ} (hΔ : Δ ≠ 0) (ρ : TwoQubits) : ((∃ U : unitary TwoQubits, conjStarAlgAut ℂ _ U (supportedInput r) = ρ) ∧ partialTraceRight ρ = biasedQubit s ∧ bathHeat Δ r ρ = Δ * s / 2) ↔ ∃ w : ℂ, normSq w = s * (r - s) / 4 ∧ ρ = minimumHeatState r s w",
       "axioms": [
         "Classical.choice",
@@ -35950,8 +35976,8 @@
       "module": "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality",
       "name": "QubitBathHeatOptimality.minimum_heat_separable_iff",
       "kind": "theorem",
-      "statement_id": "sha256:0969d7f4430f7c500cf28161d58a2dcdfd0d168006e6b1764f1bae8e7e8008cf",
-      "line": 473,
+      "statement_id": "sha256:007b55e8d9894bf35bae93c34c81a9442c9433c9bd6704d754984c81a039ff6f",
+      "line": 474,
       "signature": "theorem minimum_heat_separable_iff {r s : ℝ} {w : ℂ} (hw : normSq w = s * (r - s) / 4) : (separableCone (minimumHeatState r s w) ↔ (partialTranspose (minimumHeatState r s w)).PosSemidef) ∧ ((partialTranspose (minimumHeatState r s w)).PosSemidef ↔ 4 * s * (r - s) ≤ 1 - r ^ 2)",
       "axioms": [
         "Classical.choice",
@@ -35963,8 +35989,8 @@
       "module": "D5/S3/Quantum/Decoherence/QubitBathHeatOptimality",
       "name": "QubitBathHeatOptimality.unitary_heat_iff",
       "kind": "theorem",
-      "statement_id": "sha256:0969d7f4430f7c500cf28161d58a2dcdfd0d168006e6b1764f1bae8e7e8008cf",
-      "line": 155,
+      "statement_id": "sha256:007b55e8d9894bf35bae93c34c81a9442c9433c9bd6704d754984c81a039ff6f",
+      "line": 156,
       "signature": "theorem unitary_heat_iff {r s Δ : ℝ} (hr : 0 ≤ r) (hΔ : 0 < Δ) (Q : ℝ) : (∃ U : unitary TwoQubits, partialTraceRight (conjStarAlgAut ℂ _ U (supportedInput r)) = biasedQubit s ∧ bathHeat Δ r (conjStarAlgAut ℂ _ U (supportedInput r)) = Q) ↔ Δ * |s| / 2 ≤ Q ∧ Q ≤ Δ * (r - |s| / 2)",
       "axioms": [
         "Classical.choice",
