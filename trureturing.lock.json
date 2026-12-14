@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d0b52fb1b29c72dee3e6244af6060cf7d2e77fba",
-  "pinned_at": "2026-12-14T19:54:50Z",
+  "commit": "d1b302a57012d2132cc51f90b6b5c80ab45435c8",
+  "pinned_at": "2026-12-14T19:43:15Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3334,6 +3334,19 @@
       "statement_id": "sha256:64030e7b7e1e2f1e8a4a07a879ae4719a313a379068181076af15050d5ce76d8",
       "line": 204,
       "signature": "theorem moving_cap_contact_offset_law_every_optimizer : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSignedDensity.moving_cap_contact_signed_density": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSignedDensity",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSignedDensity.moving_cap_contact_signed_density",
+      "kind": "theorem",
+      "statement_id": "sha256:ab425ddf2271f5960c4b13a02382e14dd47404313a906818d80db60a1ab08683",
+      "line": 293,
+      "signature": "theorem moving_cap_contact_signed_density : let read (input : ℝ × (ℝ × ℝ) × ((ℝ × ℝ) × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
