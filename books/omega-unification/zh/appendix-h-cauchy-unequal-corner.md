@@ -731,7 +731,7 @@ $$
 
 对每个允许的长边，后一条引理给出同一个短边上限 $1/19200$。给定 $\ell$ 时，分离条件可允许较大的 $r$，例如 $\ell=1$ 时可取到 $1/960$。两条新引理均在 $a=1$ 的坐标中陈述。一般尺度和两边互换由下文书面证明中的“伸缩与转置”处理。 [@thm-ou-cauchy-unequal-corner]
 
-::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
+::: {.theorem #thm-ou-cauchy-unequal-corner lean="D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds" title="不等长 Cauchy 角块的统一对数估计与短边展开"}
 
 算子 $C_{a,L,R}$ 为迹类，且 $m=0$ 时为零。令 $r=m/a$、$s=M/a$，约定 $\arctan(\infty)=\pi/2$。对所有上述边长，
 
@@ -772,6 +772,12 @@ $$
 :::
 
 ::: {.proof #pf-ou-cauchy-unequal-corner}
+
+先通过伸缩和转置把短边化为长度为 $r$ 的输出区间。旋转 Laplace 恒等式将角点算子分解为两个 Hilbert–Schmidt 算子的乘积，得到迹类性。与短边方形的比较给出对数下界，长边超出方形的部分由尾部估计控制。短边上的一阶 Taylor 展开给出两行。由它们的 Gram 矩阵和矩 $B,D,Z$ 求出线性项，再用迹范数估计控制余项。
+
+完整证明由 Lean 内核检查。
+
+:::
 
 本定理的书面证明由 loning 给出。
 
@@ -918,8 +924,6 @@ $$
 将根式项与 $1/\pi$ 平方比较，严格不等式由 $\pi<4$ 得出，而 $\pi/4=\int_0^1(1+t^2)^{-1}\,dt<1$。因此半直线上首项的相对误差有非零的线性项。由于 $B,D,Z$ 随 $s\to\infty$ 收敛到各自的半直线值，充分大的固定有限 $s$ 也给出非零系数，故相对误差在有限长边上同样无法一致地成为 $o(r)$。
 
 当 $0<r\le s\to0$ 时，由 $0\le s-\arctan s\le s^3/3$ 得 $\|C_{a,L,R}\|_1=\sqrt{rs}\,(1+O(r+s^2))$。当 $r\to0$ 且 $s\to\infty$ 时，有限 $s$ 满足 $\pi/2-\arctan s=\int_s^\infty(1+t^2)^{-1}\,dt\le1/s$，故 $\|C_{a,L,R}\|_1=\sqrt{\pi r/2}\,(1+O(r+1/s))$，其中 $1/\infty=0$。固定 $s>0$ 时，$\sqrt r$ 的首项系数为随 $s$ 严格递增的 $\sqrt{\arctan s}$。
-
-:::
 
 ## 有限窗中实际格边的切割代价
 
