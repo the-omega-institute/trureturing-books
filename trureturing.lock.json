@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d44c09246e08390e3ca5b1453484b6aebb7c17c5",
-  "pinned_at": "2026-12-14T13:03:43Z",
+  "commit": "02ae09eb3bd2f7a2048172d2cc1bb91caba15e68",
+  "pinned_at": "2026-12-14T13:52:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3240,7 +3240,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlackDistribution.moving_cap_slack_distribution",
       "kind": "theorem",
-      "statement_id": "sha256:1029bf9364290bb2fcf406fe0885ee0e9b0fcc4f8e7dd5486cc75a202a06d0ef",
+      "statement_id": "sha256:5729dfa9b8960da7021747853d5ca028bf00b822377da4f2e2ca6099245920f3",
       "line": 566,
       "signature": "theorem moving_cap_slack_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3261,7 +3261,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSublevelVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSublevelVolume.moving_cap_sublevel_volume",
       "kind": "theorem",
-      "statement_id": "sha256:c7080648104aaeda9f24d433df342917b5bf7a1d1ee73634b734f6e4a0365afc",
+      "statement_id": "sha256:c70d52aa23f5b715b0fc0c7059f0f05b0b9c12b05702430da68fafd11c8cd180",
       "line": 927,
       "signature": "theorem moving_cap_sublevel_volume : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -29655,8 +29655,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.modulatedPhaseSample_integrable",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 259,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 261,
       "signature": "theorem modulatedPhaseSample_integrable {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : Integrable (modulatedPhaseSample b) (μ.prod ν)",
       "axioms": [
         "Classical.choice",
@@ -29668,8 +29668,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverage_integral_norm",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 270,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 272,
       "signature": "theorem phaseAverage_integral_norm {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ∫ t, ‖modulatedPhaseSample b (t, θ)‖ ∂μ ∂ν) = μ.real univ * profile b",
       "axioms": [
         "Classical.choice",
@@ -29681,8 +29681,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverage_norm_le_profile",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 284,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 286,
       "signature": "theorem phaseAverage_norm_le_profile {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ‖∫ t, modulatedPhaseSample b (t, θ) ∂μ‖ ∂ν) ≤ μ.real univ * profile b",
       "axioms": [
         "Classical.choice",
@@ -36410,8 +36410,8 @@
       "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
       "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.fixed_area_optimum",
       "kind": "theorem",
-      "statement_id": "sha256:3e26f54b3417e78e4b72f6a40d1708d5fc55e6e8fd5b900722ce00035e3d9a21",
-      "line": 372,
+      "statement_id": "sha256:d1119183c00e9cde3c0ad46dae028d8b4db55b7acaad9553d3e6306d247d81a7",
+      "line": 373,
       "signature": "theorem fixed_area_optimum {u : ℍ[ℝ]} (hu : normSq u.im = 1) (α β : ℝ) : let area",
       "axioms": [
         "Classical.choice",
@@ -36423,8 +36423,8 @@
       "module": "D5/S3/Quantum/Dynamics/TwoPulseOrder",
       "name": "D5.S3.Quantum.Dynamics.TwoPulseOrder.order_geometry",
       "kind": "theorem",
-      "statement_id": "sha256:3e26f54b3417e78e4b72f6a40d1708d5fc55e6e8fd5b900722ce00035e3d9a21",
-      "line": 229,
+      "statement_id": "sha256:d1119183c00e9cde3c0ad46dae028d8b4db55b7acaad9553d3e6306d247d81a7",
+      "line": 230,
       "signature": "theorem order_geometry {u v : ℍ[ℝ]} (hu : normSq u.im = 1) (hv : normSq v.im = 1) (α β : ℝ) : let C",
       "axioms": [
         "Classical.choice",
@@ -38382,6 +38382,84 @@
       "statement_id": "sha256:e120add755347585d680a4425178d4ff8762c28eaa13ac661aaec50ee69bea6b",
       "line": 359,
       "signature": "theorem tensorHermBasis_apply (m k : ℕ) (i : HermitianIndex m (Fin 2)) (j : HermitianIndex k (Fin 2)) : tensorHermBasis m k (i, j) = productObservable (complexHermBasis m i) (complexHermBasis k j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.blind_iff": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.blind_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 251,
+      "signature": "theorem blind_iff (e : Edges) (he : e.Short) : measure e = ⟨0, 0, 0⟩ ↔ e.a = 0 ∨ e.b = 0 ∨ e.kappa = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_readings": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.inverse_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 141,
+      "signature": "theorem inverse_readings (e : Edges) (he : e.Positive) : recover (measure e) = (Real.cos e.a, Real.cos e.b, e.kappa)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_stable": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.inverse_stable",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 539,
+      "signature": "theorem inverse_stable : StableOnShort recover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.omission_fibers": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.omission_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 353,
+      "signature": "theorem omission_fibers : ShortOmissionFibers measure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.positive_image": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.positive_image",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 238,
+      "signature": "theorem positive_image (r : Readings) : PositiveImage r ↔ ∃ e : Edges, e.Positive ∧ measure e = r ∧ e.a = Real.arccos r.cosFirst ∧ e.b = Real.arccos r.cosSecond",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.short_image": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.short_image",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 269,
+      "signature": "theorem short_image (r : Readings) : (r = ⟨0, 0, 0⟩ ∨ PositiveShortImage r) ↔ ∃ e : Edges, e.Short ∧ measure e = r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

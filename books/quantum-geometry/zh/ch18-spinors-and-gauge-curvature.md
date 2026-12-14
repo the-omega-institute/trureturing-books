@@ -7,7 +7,7 @@
 1. **为什么有质量的自由狄拉克费米子不能像无质量手性外尔（Weyl）粒子那样将左、右手性分量彻底解耦，而必须由质量项 $m$ 在左右手性分量之间建立非对角线性耦合，使有质量的能量本征态成为左右手性的相干叠加（并在初始纯手性态或正负能叠加波包下展现出可计算的振荡与颤动）？**
 2. **为什么规范相互作用（电磁力与杨—米尔斯规范力）在几何上既不是牛顿式的超距拉拽，也不是单根无锚开放线段上的孤立相位，而是沿着闭合小方格绕行一圈后（或跨越锚定参考端点之间）无法被规范变换抹去的相位不变量？**
 
-章首题记点出了连接这两个问题的几何线索：当我们将“一维幂等判别线（粒子）”与“二维双矢量相位旋转（波与面积）”放到同一个时空网络上考察时，手性旋量耦合与规范联络曲率便显现为同一场论骨架的两个侧面。遵循全书的三层认识论契约，本章将先给出经 Lean 内核验证的二阶反交换对（[@lemma-qubit-clifford-pair]）与协变交换子恒等式（[@prop-covariant-commutator]），再严格证明任意命名图选定生成树上的 $U(1)$ 相位输运定理（[@thm-tree-phase-transport]）及有限图锚定回路相位分类定理（[@cor-anchored-phase-classification]），同时在文献注记中精确界定四维狄拉克方程颤动频率与非阿贝尔连续规范场的适用边界。
+章首题记点出了连接这两个问题的几何线索：当我们将“一维幂等判别线（粒子）”与“二维双矢量相位旋转（波与面积）”放到同一个时空网络上考察时，手性旋量耦合与规范联络曲率便显现为同一场论骨架的两个侧面。遵循全书的三层认识论契约，本章将先给出经 Lean 内核验证的二阶反交换对（[@lemma-qubit-clifford-pair]）与协变交换子恒等式（[@prop-covariant-commutator]），并在常系数模型中用三次矩形读数反演联络参数（[@thm-constant-su2-three-rectangle-inverse]）。随后严格证明任意命名图选定生成树上的 $U(1)$ 相位输运定理（[@thm-tree-phase-transport]）及有限图锚定回路相位分类定理（[@cor-anchored-phase-classification]），同时在文献注记中精确界定四维狄拉克方程颤动频率与非阿贝尔连续规范场的适用边界。
 
 ::: {.figure src="ch18-overview"}
 **图 18。** 本章地图：第 I 栏，二分量手性模型 $H = pZ + mX$ 的两个分量——蓝色的上分量 $Z = +1$ 与橙色斜纹的下分量 $Z = -1$——各自只带对角项 $\pm p$，质量 $m$ 是两者之间唯一的连线；第 II 栏，$3 \times 3$ 格点上青色的生成树是三行横边加最左一列，其余 $4 = m + 1 - n$ 条竖边是弦，品红的那一条弦与树一起围出品红的基本回路；第 III 栏，例题的单个方格在紫色的规范 $g = (1, i, -1, -i)$ 下，四条边中点的相位指针读作 $(i, i, i, -1)$，中心品红的回路相位仍是 $i$（[@cor-anchored-phase-classification]）。
@@ -308,6 +308,49 @@ $$
 
 **文献与适用边界。** R. L. Karp、F. Mansouri 与 J. S. Rno，`hep-th/9903221v1`，定理 8（DOI: [10.48550/arXiv.hep-th/9903221](https://doi.org/10.48550/arXiv.hep-th/9903221)）给出的是有序曲率曲面积分关系，并非这里逐字陈述的统一三阶界。其式 (48) 在 $(A_1,A_0)=(-A_\mu,-A_\nu)$ 的代入下给出 $-F$；式 (49)–(50) 的指标与路径次序须连同原文约定阅读，这里的符号则由上述 ODE 和四边顺序直接固定。[arXiv:2004.04700v2](https://arxiv.org/abs/2004.04700v2) 的式 (1.1)（DOI: [10.1088/1361-6382/abb874](https://doi.org/10.1088/1361-6382/abb874)）只给出正方形小回路的 $o(\varepsilon^2)$ 渐近式，也不是本注记的双边长统一三阶估计。这里的定量界是上面完整写出的手工应用，不冒用这些文献或一般估计的形式化证据。在物理势约定下，$-stF=(iq/\hbar)stF^{\mathrm{phys}}_{\mu\nu}(x)$，与上一注记的相位和定向一致。适用对象始终是固定邻域内同一光滑反厄米矩阵联络的实际平行移动；常数是局部的，不提供全局一致界、物理实证或任意晶格模型的连续极限。
 :::
+
+**用有限矩形读回联络参数。** 小回路近似说明曲率怎样进入输运。若两个坐标方向上的联络系数恒定，三个有限回路还可以反过来确定部分联络参数。记完整矩形的两条正向边长为 $s,t>0$，输运为单位四元数 $A=\cos a+u\sin a$、$B=\cos b+v\sin b$，其中 $u,v$ 是单位纯四元数，$a,b$ 是四元数转角。按上面输运方程的顺序，正向回路为 $B^{-1}A^{-1}BA$。用 $1$ 减去回路的归一化迹，等价于一个减去该单位四元数的实部。记完整矩形与两次单独减半边长所得的这个差值为 $R,P,Q$，第一条边减半时读 $P$。
+
+::: {.theorem #thm-constant-su2-three-rectangle-inverse title="从三个矩形读数恢复参数" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_readings D5/S3/Quantum/Gauge/ConstantSU2Plaquette.positive_image"}
+若 $0<a,b<\pi$、$\kappa=1-(u\cdot v)^2>0$，则三个读数均为正，且
+
+$$
+x=\frac{R}{2P}-1=\cos a,\qquad y=\frac{R}{2Q}-1=\cos b,\qquad
+\kappa=\frac{R}{D(x,y)},\qquad D(x,y)=2(1-x^2)(1-y^2).
+$$
+
+正读数三元组可以在这一分支上实现，当且仅当 $x,y\in(-1,1)$、$R\le D(x,y)$。转角 $\arccos x,\arccos y$ 可取得该三元组。
+:::
+
+::: {.proof #pf-constant-su2-three-rectangle-inverse}
+对单位四元数 $U$，有 $1-\operatorname{Re}U=\|U-1\|^2/2$。将群交换子减一后乘以单位四元数，范数保持不变，并得到差 $BA-AB$。对单位纯轴，$uv-vu=2u\times v$，且 $\|u\times v\|^2=1-(u\cdot v)^2$。因此 $R=2\kappa\sin^2a\sin^2b$，$P$、$Q$ 的公式把对应角换成半角。半角公式先给出两个余弦，再由 $R$ 求出 $\kappa=R/D(x,y)$。若正三元组满足所述不等式，取 $a=\arccos x$、$b=\arccos y$ 并选点积为 $\sqrt{1-\kappa}$ 的单位轴，代回正向公式就得到三个读数。
+
+完整证明由 Lean 内核检查。
+:::
+
+已知边长时，$a/s$、$b/t$ 是两个系数的大小。读数还确定两根轴的点积平方。
+
+::: {.theorem #thm-constant-su2-rectangle-omission title="短角分支的零读数与缺项读数" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.blind_iff D5/S3/Quantum/Gauge/ConstantSU2Plaquette.short_image D5/S3/Quantum/Gauge/ConstantSU2Plaquette.omission_fibers"}
+当 $0\le a,b\le\pi/2$ 时，三个读数全为零，当且仅当 $a=0$、$b=0$ 或两根轴共线。短角像集恰由零三元组与满足上一条像集条件且 $x,y\ge0$ 的正三元组组成。再取满足 $0<x,y<1$、$R<D(x,y)$ 的正短角读数。固定任意两项，余下的一项都可以在一个小的开区间内变化。三种改动都可实现，且每次非零改动都会改变恢复出的 $(x,y,\kappa)$。
+:::
+
+::: {.proof #pf-constant-su2-rectangle-omission}
+正弦在 $[0,\pi/2]$ 中只在零点消失，所以 $R$ 的乘积公式要求某个角为零或 $\kappa=0$。这些情形下 $P$ 和 $Q$ 也为零。足够小的改动仍满足像集的严格不等式，把反演结果代回正向公式又会得到改动后的三项读数。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-constant-su2-rectangle-stability title="三个读数的反演稳定性" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_stable"}
+设两组正短角读数的完整矩形读数为 $R,R'$，且 $\max(R,R')\ge\rho>0$。记对应读数的最大差值为 $\varepsilon$。两个余弦的差均至多为 $10\varepsilon/\rho$，两个 $\kappa$ 的差至多为 $(1/\rho+40/\rho^2)\varepsilon$。
+:::
+
+::: {.proof #pf-constant-su2-rectangle-stability}
+交换两组的次序，使 $R\ge\rho$。将 $2P(1+x)=R$ 与 $2P'(1+x')=R'$ 相减，得到 $2P(x-x')=(R-R')-2(1+x')(P-P')$。因为 $P\ge\rho/4$，第一个余弦的界成立。对 $Q$ 应用同一公式得到第二个界。$D$ 的两个偏导数的绝对值和在 $[0,1]^2$ 上至多为 $4$，故 $|D-D'|\le40\varepsilon/\rho$。最后用 $D(\kappa-\kappa')=R-R'-\kappa'(D-D')$，结合 $D\ge R\ge\rho$ 与 $0<\kappa'\le1$，就得到 $\kappa$ 的误差界。
+
+完整证明由 Lean 内核检查。
+:::
+
+下一节改看图上的 $U(1)$ 边输运，那里每条边的相位是模型的直接输入。
 
 ## 18.3 选定生成树上的相位输运 {#sec-tree-gauge-transport}
 

@@ -7,7 +7,7 @@ In the [previous chapter](ch17-lorentz-geometry.md), we saw how vanishing on the
 1. **Why can a massive free Dirac fermion not decouple into independent left- and right-chiral Weyl modes like a massless chiral fermion, and how does the off-diagonal mass term $m$ couple left- and right-chiral components into massive Dirac energy eigenstates (producing chiral oscillations when initialized in a definite-chirality state or Zitterbewegung when positive- and negative-energy components are superposed)?**
 2. **Why is a gauge interaction — electromagnetic or Yang–Mills — geometrically neither Newtonian action at a distance nor an isolated phase on an unanchored open edge, but an invariant phase captured by closed plaquette loops (and root-to-anchor transport between fixed reference vertices) that no allowed gauge transformation can erase?**
 
-The opening epigraph points to the common geometric thread linking both questions: when one-dimensional idempotent lines (particles) and two-dimensional bivector phase rotations (waves and areas) are placed on a network, chiral spinor coupling and gauge curvature emerge as two facets of a field. Following our three-tier epistemological contract, this chapter begins with the Lean-verified two-dimensional anticommuting Weyl pair ([@lemma-qubit-clifford-pair]) and the algebraic covariant commutator identity ([@prop-covariant-commutator]), then proves the exact spanning-tree phase transport theorem ([@thm-tree-phase-transport]) and anchored loop-phase classification theorem ([@cor-anchored-phase-classification]) for abelian $U(1)$ (`Circle`) gauge fields on named graphs, while keeping four-dimensional Dirac Zitterbewegung and continuum non-abelian gauge theory within explicitly demarcated literature remarks.
+The opening epigraph points to the common geometric thread linking both questions: when one-dimensional idempotent lines (particles) and two-dimensional bivector phase rotations (waves and areas) are placed on a network, chiral spinor coupling and gauge curvature emerge as two facets of a field. Following our three-tier epistemological contract, this chapter begins with the Lean-verified two-dimensional anticommuting Weyl pair ([@lemma-qubit-clifford-pair]) and the algebraic covariant commutator identity ([@prop-covariant-commutator]), and recovers constant connection parameters from three rectangle readings ([@thm-constant-su2-three-rectangle-inverse]). It then proves the exact spanning-tree phase transport theorem ([@thm-tree-phase-transport]) and anchored loop-phase classification theorem ([@cor-anchored-phase-classification]) for abelian $U(1)$ (`Circle`) gauge fields on named graphs, while keeping four-dimensional Dirac Zitterbewegung and continuum non-abelian gauge theory within explicitly demarcated literature remarks.
 
 ::: {.figure src="ch18-overview"}
 **Figure 18.** A map of the chapter. Panel I: the two components of the two-component chiral model $H = pZ + mX$, the blue upper component $Z = +1$ and the orange, striped lower component $Z = -1$, each carry only their diagonal term $\pm p$, and the mass $m$ is the only link between them. Panel II: on a $3 \times 3$ lattice the cyan spanning tree is the three rows and the left column, the other $4 = m + 1 - n$ vertical edges are chords, and the magenta chord closes, through the tree, the magenta fundamental loop. Panel III: the single square of the worked example under the violet gauge $g = (1, i, -1, -i)$; the phase pointers at the edge midpoints read $(i, i, i, -1)$, and the magenta loop phase at the centre is still $i$ ([@cor-anchored-phase-classification]).
@@ -308,6 +308,49 @@ Thus when $s=0$ or $t=0$, the forward and reverse edges cancel exactly, giving $
 
 **Literature and scope.** Theorem 8 of R. L. Karp, F. Mansouri, and J. S. Rno, `hep-th/9903221v1` (DOI: [10.48550/arXiv.hep-th/9903221](https://doi.org/10.48550/arXiv.hep-th/9903221)), gives an ordered curvature surface-integral relation, rather than the literal uniform cubic bound stated here. Its Eq. (48) gives $-F$ under $(A_1,A_0)=(-A_\mu,-A_\nu)$; the indices and path ordering in Eqs. (49)–(50) must be read with the paper's conventions, whereas the ODE and edge order above fix our sign directly. Equation (1.1) of [arXiv:2004.04700v2](https://arxiv.org/abs/2004.04700v2) (DOI: [10.1088/1361-6382/abb874](https://doi.org/10.1088/1361-6382/abb874)) gives only a square-loop $o(\varepsilon^2)$ asymptotic, not this uniform cubic estimate in two side lengths. The quantitative bound here is the manual application written out above; neither these papers nor generic estimates supply formal verification of this inference. In the physical-potential convention, $-stF=(iq/\hbar)stF^{\mathrm{phys}}_{\mu\nu}(x)$, consistent with the phase and orientation in the preceding remark. The scope remains actual parallel transport of one smooth skew-Hermitian matrix connection in a fixed neighborhood. The constants are local; the argument supplies no global uniform bound, physical verification, or continuum limit for an arbitrary lattice model.
 :::
+
+**Recovering connection parameters from finite rectangles.** The small-loop estimate explains how curvature enters transport. With constant connection coefficients in two coordinate directions, three finite loops also recover some of the connection parameters. Take positive side lengths $s,t$ and unit quaternion transports $A=\cos a+u\sin a$ and $B=\cos b+v\sin b$. The unit pure quaternions $u,v$ are the axes, and $a,b$ are the quaternion angles. The transport equation above gives $B^{-1}A^{-1}BA$ for the positively oriented loop. Subtract its normalized trace from one, or equivalently subtract the scalar part of the unit quaternion from one. Denote the readings for the full rectangle and the two rectangles with one side halved by $R,P,Q$, with $P$ corresponding to the first side.
+
+::: {.theorem #thm-constant-su2-three-rectangle-inverse title="Three rectangle readings recover the parameters" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_readings D5/S3/Quantum/Gauge/ConstantSU2Plaquette.positive_image"}
+If $0<a,b<\pi$ and $\kappa=1-(u\cdot v)^2>0$, then the three readings are positive and
+
+$$
+x=\frac{R}{2P}-1=\cos a,\qquad y=\frac{R}{2Q}-1=\cos b,\qquad
+\kappa=\frac{R}{D(x,y)},\qquad D(x,y)=2(1-x^2)(1-y^2).
+$$
+
+A positive triple is realizable on this branch exactly when $x,y\in(-1,1)$ and $R\le D(x,y)$. The angles $\arccos x,\arccos y$ attain it.
+:::
+
+::: {.proof #pf-constant-su2-three-rectangle-inverse}
+A unit quaternion $U$ has $1-\operatorname{Re}U=\|U-1\|^2/2$. Multiplying the group commutator minus one by unit factors preserves its norm and gives the difference $BA-AB$. For pure axes, $uv-vu=2u\times v$ and $\|u\times v\|^2=1-(u\cdot v)^2$. Hence $R=2\kappa\sin^2a\sin^2b$. The formulas for $P$ and $Q$ replace the appropriate angle by its half. The half-angle identity gives the two cosines, followed by $\kappa=R/D(x,y)$. For a positive triple satisfying the stated inequalities, take $a=\arccos x$, $b=\arccos y$ and unit axes with dot product $\sqrt{1-\kappa}$. The forward formulas give all three readings.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Given the side lengths, $a/s$ and $b/t$ give the magnitudes of the two coefficients. The readings also determine the squared dot product of the axes.
+
+::: {.theorem #thm-constant-su2-rectangle-omission title="Zero readings and incomplete readouts on the short-angle branch" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.blind_iff D5/S3/Quantum/Gauge/ConstantSU2Plaquette.short_image D5/S3/Quantum/Gauge/ConstantSU2Plaquette.omission_fibers"}
+For $0\le a,b\le\pi/2$, all three readings vanish exactly when $a=0$, $b=0$ or the axes are collinear. The short-angle image consists of the zero triple and the positive triples satisfying the preceding image conditions with $x,y\ge0$. Now consider a positive short-angle triple with $0<x,y<1$ and $R<D(x,y)$. Each omitted reading can vary throughout a small open interval while the other two stay fixed. All three perturbations are realizable and every nonzero change gives a different recovered $(x,y,\kappa)$.
+:::
+
+::: {.proof #pf-constant-su2-rectangle-omission}
+On $[0,\pi/2]$, the sine vanishes only at zero, and the product formula for $R$ forces one zero angle or $\kappa=0$. Each such case also zeros $P$ and $Q$. The strict image inequalities persist under small perturbations by continuity, and substituting the recovered parameters into the forward formula recovers the three perturbed readings.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-constant-su2-rectangle-stability title="Stability of the three-reading inverse" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_stable"}
+For two positive short-angle triples with full readings $R,R'$ and $\max(R,R')\ge\rho>0$, let $\varepsilon$ be their largest corresponding reading difference. The two cosines differ by at most $10\varepsilon/\rho$, and the two $\kappa$ values differ by at most $(1/\rho+40/\rho^2)\varepsilon$.
+:::
+
+::: {.proof #pf-constant-su2-rectangle-stability}
+Choose the order so $R\ge\rho$. Subtract $2P(1+x)=R$ and $2P'(1+x')=R'$ to obtain $2P(x-x')=(R-R')-2(1+x')(P-P')$. Since $P\ge\rho/4$, the first cosine bound follows, and the formula for $Q$ gives the second. On $[0,1]^2$ the absolute partial derivatives of $D$ sum to at most $4$, which bounds $|D-D'|$ by $40\varepsilon/\rho$. Finally $D(\kappa-\kappa')=R-R'-\kappa'(D-D')$, with $D\ge R\ge\rho$ and $0<\kappa'\le1$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The next section uses $U(1)$ edge phases as the direct inputs of a graph model.
 
 ## 18.3 Phase transport on a selected spanning tree {#sec-tree-gauge-transport}
 
