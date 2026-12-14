@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e72d3574a610380e83d973af970e93a28702239a",
-  "pinned_at": "2026-12-14T14:51:05Z",
+  "pinned_at": "2026-12-14T15:55:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -24474,6 +24474,32 @@
       "line": 45,
       "signature": "theorem exp_remainder_le {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B] [NormOneClass B] (x : B) (r : ℝ) (n : ℕ) (hr : 0 ≤ r) (hx : ‖x‖ ≤ r) (hn : r < n + 1) : ‖exp x - ∑ k ∈ Finset.range n, ((k.factorial : ℝ)⁻¹) • x ^ k‖ ≤ (r ^ n / (n.factorial : ℝ)) / (1 - r / (n + 1))"
     },
+    "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_child_bound_attained": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension",
+      "name": "FiniteCopyCyclicChildDimension.cyclic_child_bound_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:4177fd634cce7b486eb66435e54104dbff1e44734e35668b75553c7c49648073",
+      "line": 54,
+      "signature": "theorem cyclic_child_bound_attained (N : ℕ) (t : M ↪ ZMod d) (w : M → ℝ) (positive : ∀ m, 0 < w m) (mass : ∑ m, w m = 1) : ∃ Φ : QuantumChannel (Fin (N+1) → ZMod d) (ZMod d × M), ∀ (X : Matrix (ZMod d) (ZMod d) ℂ), X.trace = 1 → let Y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension",
+      "name": "FiniteCopyCyclicChildDimension.cyclic_probes_force_child_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:4177fd634cce7b486eb66435e54104dbff1e44734e35668b75553c7c49648073",
+      "line": 33,
+      "signature": "theorem cyclic_probes_force_child_bound (N : ℕ) (t : M ↪ ZMod d) (w : M → ℝ) (positive : ∀ m, 0 < w m) (mass : ∑ m, w m = 1) (Φ : CompletelyPositiveMap (CStarMatrix (Fin (N+1) → ZMod d) (Fin (N+1) → ZMod d) ℂ) (CStarMatrix (ZMod d × H) (ZMod d × H) ℂ)) (observations : ∀ z : ℂ, z = 0 ∨ z ^ (2*(N+1)+1) = 1 → let ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff": {
       "module": "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary",
       "name": "D5.S3.Quantum.AURICOmega.FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff",
@@ -29723,6 +29749,123 @@
       "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
       "line": 286,
       "signature": "theorem phaseAverage_norm_le_profile {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ‖∫ t, modulatedPhaseSample b (t, θ) ∂μ‖ ∂ν) ≤ μ.real univ * profile b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_apply_ae": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverageL1_apply_ae",
+      "kind": "theorem",
+      "statement_id": "sha256:f9570166ee2f69be984b04c4295e813659c8de1f86a61cc3c4659f22456a0971",
+      "line": 161,
+      "signature": "theorem phaseAverageL1_apply_ae {c : ℝ} (hc : 0 < c) {S : PhaseCircle → S₁} (hS : Integrable S ν) : phaseAverageL1 hc (hS.toL1 S) =ᵐ[ν] fun θ => ∫ t, density c t • phaseFieldSample S (t, θ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_contraction": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverageL1_contraction",
+      "kind": "theorem",
+      "statement_id": "sha256:f9570166ee2f69be984b04c4295e813659c8de1f86a61cc3c4659f22456a0971",
+      "line": 171,
+      "signature": "theorem phaseAverageL1_contraction {c : ℝ} (hc : 0 < c) : ‖phaseAverageL1 hc‖ ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.equalCellCircleField_scale_mixture": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.equalCellCircleField_scale_mixture",
+      "kind": "theorem",
+      "statement_id": "sha256:32a2c796d12de9b1a06f3b1d32341c1d240256b14b570c9e6db91df12484d903",
+      "line": 385,
+      "signature": "theorem equalCellCircleField_scale_mixture {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (θ : PhaseCircle) : equalCellCircleField b θ = (a / b) • equalCellCircleField a θ + (1 - a / b) • (∫ t, modulatedPhaseSample a (t, θ) ∂exponentialMeasure b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.modulatedPhaseSample_exponential_integrable": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.modulatedPhaseSample_exponential_integrable",
+      "kind": "theorem",
+      "statement_id": "sha256:32a2c796d12de9b1a06f3b1d32341c1d240256b14b570c9e6db91df12484d903",
+      "line": 371,
+      "signature": "theorem modulatedPhaseSample_exponential_integrable {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (θ : PhaseCircle) : Integrable (fun t => modulatedPhaseSample a (t, θ)) (exponentialMeasure b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseGap_joint_continuous": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseGap_joint_continuous",
+      "kind": "theorem",
+      "statement_id": "sha256:3671dc88cd415cf6fbd568d7ba10e7772a9a6d56dabaafc1c1b81e64341aceb5",
+      "line": 182,
+      "signature": "theorem phaseGap_joint_continuous : ContinuousOn (fun p : ℝ × ℝ => phaseTriangleGap p.1 p.2) (Ioi 0 ×ˢ Ioi 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseTriangleGap_pos": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseTriangleGap_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:3671dc88cd415cf6fbd568d7ba10e7772a9a6d56dabaafc1c1b81e64341aceb5",
+      "line": 27,
+      "signature": "theorem phaseTriangleGap_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : 0 < phaseTriangleGap a b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_drop_bounds": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_drop_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:3671dc88cd415cf6fbd568d7ba10e7772a9a6d56dabaafc1c1b81e64341aceb5",
+      "line": 206,
+      "signature": "theorem profile_drop_bounds {a b : ℝ} (ha : 0 < a) (hab : a < b) : 0 < (b - a) / b * phaseTriangleGap a b ∧ (b - a) / b * phaseTriangleGap a b ≤ profile a - profile b ∧ profile a - profile b ≤ 4 * exp (-1) * log (b / a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_quantitative": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.profile_quantitative",
+      "kind": "theorem",
+      "statement_id": "sha256:3671dc88cd415cf6fbd568d7ba10e7772a9a6d56dabaafc1c1b81e64341aceb5",
+      "line": 317,
+      "signature": "theorem profile_quantitative {a B : ℝ} (ha : 0 < a) (hB : a < B) : ∃ p ∈ Icc a B ×ˢ Icc a B, let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthStrict.incoming_exponential_strict": {
+      "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthStrict",
+      "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.incoming_exponential_strict",
+      "kind": "theorem",
+      "statement_id": "sha256:14d1e5c6f03c7f018de7ba4440c97426b873fc684e33c8f17f1731b82f204769",
+      "line": 83,
+      "signature": "theorem incoming_exponential_strict {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (θ : PhaseCircle) : ‖∫ t, modulatedPhaseSample a (t, θ) ∂exponentialMeasure b‖ < ∫ t, ‖equalCellCircleField a (θ - (t : PhaseCircle))‖ ∂exponentialMeasure b",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -294,7 +294,7 @@ For finite side lengths, the [finite rectangle also has a geometric-mean bound](
 
 The finite-window estimate compares the finite-section quantity $q_N(b)$ with the phase-averaged profile $q(b)$ at the same cell width. To see how the profile responds to a change in width, compare $q(b_1)$ and $q(b_2)$ before taking the spatial average $Q(x)=\int_0^1 q(xd/4)\,dd$. On rescaling the same Bloch fibers to the unit cell, averaging over phase shifts and modulations produces a strict trace-norm loss at each phase. This loss yields two-sided local bounds for the change in the profile. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
 
-::: {.theorem #thm-ou-cauchy-cell-strict-decrease status="written-proof" proof="pf-ou-cauchy-cell-strict-decrease" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Strict Decrease of the Equal-Cell Cauchy Profile and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1998" title="Strict decrease and slope bounds for the exact equal-cell Cauchy profile"}
+::: {.theorem #thm-ou-cauchy-cell-strict-decrease lean="D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_apply_ae D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_contraction D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.modulatedPhaseSample_exponential_integrable D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.equalCellCircleField_scale_mixture D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthStrict.incoming_exponential_strict D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseTriangleGap_pos D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseGap_joint_continuous D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_drop_bounds D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_quantitative" title="Strict decrease and slope bounds for the exact equal-cell Cauchy profile"}
 
 Use Lebesgue measure on $H=L^2(0,1)$ and take the inner product linear in the second argument. Write $\mathcal S_1(H)$ for the trace class and $\|\cdot\|_1$ for the full trace norm. Use representatives $\theta\in[0,2\pi)$ and probability measure $d\mu(\theta)=d\theta/(2\pi)$ on $\mathbb T=\mathbb R/(2\pi\mathbb Z)$. For operator fields, write $\|S\|_{L^1}=\int_{\mathbb T}\|S(\theta)\|_1\,d\mu(\theta)$.
 
@@ -308,7 +308,7 @@ S_b&=R_b-C_b,\qquad q(b)=\|S_b\|_{L^1}.
 \end{aligned}
 $$
 
-For $c>0$, the following formula defines a contraction on $L^1(\mathbb T;\mathcal S_1(H))$.
+For $c>0$, averaging against the exponential density $p_c$ defines a bounded real-linear operator $T_c$ of norm at most one on $L^1(\mathbb T;\mathcal S_1(H))$. For any integrable representative $S$, the following Bochner integral represents $T_c S$ at almost every phase.
 
 $$
 (T_c S)(\theta)=\int_0^\infty p_c(t)M_t S(\theta-t\bmod 2\pi)M_t^*\,dt .
@@ -349,6 +349,11 @@ $$
 :::
 
 ::: {.proof #pf-ou-cauchy-cell-strict-decrease}
+Haar invariance and Bochner integration give the phase-averaging contraction. Equality for the canonical signed field would require one norming contraction for all recurrent balanced-phase samples. Fourier separation rules that out. The signed scale mixture turns the strict loss into a lower bound, and the density variation supplies the upper bound and the local slope estimates.
+
+The full proof is checked by the Lean kernel.
+:::
+
 
 loning gave the written proof of this theorem.
 
@@ -540,7 +545,6 @@ By the density estimates and $q(b')\le2$, the right side tends to zero as $(b',c
 
 The upper bound makes $q$ Lipschitz on each such interval, hence absolutely continuous there and differentiable almost everywhere in its interior. Taking limits in the two finite-difference bounds at differentiability points proves the asserted bounds on $-q'$.
 
-:::
 
 ## Higher-Order Terms at the Small-Product Endpoint {#sec-ou-cauchy-small-product-cubic}
 
