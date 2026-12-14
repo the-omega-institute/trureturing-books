@@ -3314,6 +3314,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw.moving_cap_contact_observation_independent": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactOptimizerInvariantLaw.moving_cap_contact_observation_independent",
+      "kind": "theorem",
+      "statement_id": "sha256:64030e7b7e1e2f1e8a4a07a879ae4719a313a379068181076af15050d5ce76d8",
+      "line": 178,
+      "signature": "theorem moving_cap_contact_observation_independent : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw.moving_cap_contact_offset_law_every_optimizer": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactOptimizerInvariantLaw.moving_cap_contact_offset_law_every_optimizer",
+      "kind": "theorem",
+      "statement_id": "sha256:64030e7b7e1e2f1e8a4a07a879ae4719a313a379068181076af15050d5ce76d8",
+      "line": 204,
+      "signature": "theorem moving_cap_contact_offset_law_every_optimizer : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution.moving_cap_slack_distribution": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlackDistribution.moving_cap_slack_distribution",
