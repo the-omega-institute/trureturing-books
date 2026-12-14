@@ -313,6 +313,52 @@ $$
 
 例如，达到 $z=2+i$ 所需的最小总快度是 $2\operatorname{arcosh}3$。取 $a=b=\operatorname{arcosh}3$，得 $A=2$、$B=1$，所以 $\theta=\pi/2$ 时到达该点。
 
+**用第三次 boost 闭合路径。** 在 [@thm-two-boost-wigner-image] 的极分解 $M=H O(\phi)$ 中，从左边乘上反向 boost $H^{-1}$，静止向量由单位矩阵表示。前两次 boost 将它送到 $MM^{\mathsf T}=H^2$。正定平方根 $H$ 给出唯一能将它送回单位矩阵的正定反向 boost $H^{-1}$。剩下的空间有符号转角为 $\Omega=2\phi$，沿用上文的定向。记返回快度为 $c\ge0$。正定矩阵 $H$ 的行列式为一，迹为 $2|z|$，所以其特征值为 $e^{c/2},e^{-c/2}$，且 $\cosh(c/2)=|z|$。三段快度都计入总量 $P=a+b+c$。
+
+::: {.theorem #thm-three-boost-signed-slice title="固定总快度与返回快度时的有符号转角" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.signed_slice_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.inverse_slice D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.right_tip_slice"}
+固定 $P\ge0$ 和 $c\ge0$。这样的闭合路径存在恰当且仅当 $2c\le P$。记 $C=\cosh((P-c)/2)$、$r=\cosh(c/2)$。可达的有符号转角恰为满足下式的 $\Omega$。
+$$
+|\Omega|\le 2\arccos\!\left(\frac{r^2+C}{(C+1)r}\right).
+$$
+若 $2c<P$，令 $x=r\cos(\Omega/2)$、$y=r\sin(\Omega/2)$，并记
+$$
+D=x-\frac{y^2}{C-x},\qquad d=2\operatorname{arcosh}D,\qquad
+A=\frac{C+D}{2},\quad B=\frac{C-D}{2}.
+$$
+前两段快度为 $(P-c+d)/2$ 和 $(P-c-d)/2$，顺序可交换。由 $\cos\theta=(x-A)/B$ 和 $\sin\theta=y/B$ 唯一确定相对方向，角度相差 $2\pi$ 视为同一方向。若 $2c=P$，则 $\Omega=0$，且可任意分配 $P-c$。前两次 boost 都非零时必须同向，其中一次为零时夹角任意。
+:::
+
+::: {.proof #pf-three-boost-signed-slice}
+左乘 $H^{-1}$ 后只剩自旋转动 $O(\phi)$。在圆 $x^2+y^2=r^2$ 上，[@thm-two-boost-rapidity-disk] 的圆盘条件化为 $(C+1)x\ge r^2+C$。圆与圆盘相交恰当且仅当 $r\le C$，即 $2c\le P$。可达圆弧给出所述角度区间。若 $r<C$，则 $x<C$，圆盘的反解公式恢复 $D$，此时 $B>0$，再代回圆的参数式即可确定方向。若 $r=C$，交集只剩圆盘右端点，其方向条件直接适用。若返回快度为零而 $P>0$，同一反解给出 $D=1$、$a=b=P/2$ 和 $\theta\equiv\pi\pmod{2\pi}$。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-three-boost-total-rotation title="固定总快度时的最大转角" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.total_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.endpoint_equality"}
+固定 $P\ge0$ 时，可达转角填满 $[-\Omega_*,\Omega_*]$，其中
+$$
+\Omega_*=2\arccos\!\left(\frac{3R^2-1}{2R^3}\right)
+=4\arctan\!\sqrt{\tanh(P/4)\tanh^3(P/12)},\qquad R=\cosh(P/6).
+$$
+若 $P>0$，达到任一端点恰当且仅当 $a=b=c=P/3$。固定 $c=P/3$ 也已能实现所有中间转角。若 $P=0$，三段快度与转角都是零。
+:::
+
+::: {.proof #pf-three-boost-total-rotation}
+令 $T=P/2$、$u=c/2$。固定返回快度时，角度界中的反余弦自变量为
+$$
+F(u)=\frac{\cosh^2 u+\cosh(T-u)}{(1+\cosh(T-u))\cosh u},
+\qquad 0\le u\le T/2 .
+$$
+当 $P>0$ 时，对 $F$ 求导并分解得
+
+$$
+F'(u)=\frac{\sinh u\,\sinh((3u-T)/2)\,\sinh T}
+{2\cosh^2 u\,\cosh^3((T-u)/2)} .
+$$
+
+在区间内部，导数的符号由 $\sinh((3u-T)/2)$ 决定。因此 $F$ 仅在 $u=T/3$ 取最小值。此时两个端点转角落在前两次 boost 的相位圆盘边界，反解给出 $D=1$，故 $a=b$。将 $u=T/3$ 代入得 $F=(3R^2-1)/(2R^3)$。再用反余弦的半角恒等式和 $x=P/12$ 处的 $\tanh(3x)=(3\tanh x+\tanh^3 x)/(1+3\tanh^2 x)$，即得反正切形式。 完整证明由 Lean 内核检查。
+:::
+
+无符号最大转角等于周长为 $P$ 的等边快度三角形的面积。上述有符号区间和反解公式给出此定向平面内完整的可达转角及前两段快度分配。[Rhodes 与 Semon，式（113b）](https://arxiv.org/pdf/gr-qc/0501070#page=29) · [Hirsch 等，命题 3.7](https://arxiv.org/pdf/1910.12966#page=4)
+
 ## 17.4 世界线分段与固有时 {#sec-proper-time-segments}
 
 在工程检验与公理化文献中，[@prop-null-cone-rigidity] 常被表述为存在性推论：只要二次型 $S$ 在闵可夫斯基零锥上恒为零，就必然存在某个实标量因子 $f \in \mathbb{R}$，使 $S$ 等于 $\operatorname{minkowski}_d$ 的 $f$ 倍。
