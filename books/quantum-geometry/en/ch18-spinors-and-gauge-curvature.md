@@ -465,13 +465,27 @@ The least recovery factor is the smallest $C=|u|+|v|$ over integer coefficients 
 Any Bézout row gives $x=u(px)+v(qx)$, so the circle triangle inequality gives the upper bound. Shift a Bézout pair by multiples of $(q,-p)$ until its difference $s=u-v$ lies in $[-(p+q)/2,(p+q)/2]$. The two coefficients have opposite signs or one is zero because the multipliers are positive and their weighted sum is one. Thus $|s|=|u|+|v|$. The identities $ps=1-(p+q)v$ and $qs=(p+q)u-1$ send $[s/(p+q)]$ to opposite phases at distance $1/(p+q)$ from zero. The centered lift has distance $|s|/(p+q)$, which forces its row cost to be minimal. Taking the negative of the phase preserves the distances.
 :::
 
-::: {.theorem #thm-three-integer-phase-readouts title="Sharp Recovery from the 3, 5, and 7 Readings" lean="D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor"}
-The readings $(3x,5x,7x)$ have least recovery factor $2$ in the maximum metric. It is attained at $x=[2/5]$, where the three distances are $(1/5,0,1/5)$. Among fixed integer rows that recover every phase from its three readings, the smallest sum of absolute coefficients is $3$.
+**Three consecutive odd windings.** With $m\ge1$ an integer, let the windings be $2m-1,2m+1,2m+3$. For a phase difference $z\in\mathbb T$, write $D_m(z)$ for the largest of the three observed phase distances from zero.
+
+::: {.theorem #thm-three-integer-phase-readouts title="Sharp recovery from three consecutive odd windings" lean="D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.sharp_inverse_factor D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.extremal_phase_readings D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.phase_eq_iff_of_two_le D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.unit_winding_phase_eq_iff"}
+The least constant in $\|z\|_{\mathbb T}\le C D_m(z)$ is $C=m$. At $z=[m/(2m+1)]$ the observed distances are $1/(2m+1),0,1/(2m+1)$. For $m\ge2$, equality occurs precisely at $0$ and $\pm[m/(2m+1)]$. For $m=1$, equality holds at the radii $\|z\|_{\mathbb T}\in\{0,\tfrac14\}\cup[\tfrac13,\tfrac12]$.
 :::
 
-::: proof
-To prove the bound, let $r=\|x\|_{\mathbb T}>0$. Negating the phase if needed gives the lift $r\in(0,1/2]$. If all three observed distances were less than $r/2$, the nearest integers $a,b,c$ to $3r,5r,7r$ would satisfy $5r<2a<7r$, $9r<2b<11r$, and $13r<2c<15r$. The first inequality gives $a=1$ and $2/7<r<2/5$. The second then gives $b=2$ and $r>4/11$. The third would require an integer $c$ strictly between $2$ and $3$. For the integer row, recovering $x$ requires $3u+5v+7w=1$. Thus $|u|+|v|+|w|$ is odd, and cost one is impossible. The row $(2,-1,0)$ has cost three.
+::: {.proof #pf-three-integer-phase-readouts}
+Use a nonnegative representative $r\in[0,\tfrac12]$ after negating the phase if needed. If $m\ge2$, $0<r<\tfrac12$, and $D_m(z)\le r/m$, the nearest integers to the three lifted readings form an arithmetic progression. Their integer second difference has absolute value at most $4D_m(z)<1$. Their common difference lies between $2r-2D_m(z)$ and $2r+2D_m(z)$. This interval is contained in $(0,2)$, so the difference is $1$. The maximum error is now the absolute error at the center plus $1-2r$. Thus $r\ge m/(2m+1)$, and the center error is at least $(2m+1)r-m$. Together these force $r=m/(2m+1)$, which gives the stated witness by substitution. At $r=\tfrac12$ all three readings have distance $\tfrac12$. When $m=1$, the first reading is $r$ and the other two lie within $r$ of integers precisely at the stated radii. The full proof is checked by the Lean kernel.
 :::
+
+A fixed integer row recovers the phase by combining its three readings modulo one. Its cost is the sum of the absolute coefficients, which bounds the factor by the circle triangle inequality.
+
+::: {.theorem #thm-consecutive-odd-winding-integer-row-cost title="Minimum cost of a fixed integer reconstruction" lean="D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.minimum_integer_row_cost D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.odd_minimizing_row D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.even_minimizing_rows"}
+Among rows with $(2m-1)u+(2m+1)v+(2m+3)w=1$, the least cost is $2\lfloor m/2\rfloor+1$. For $m=2h+1$ the only minimizing row is $(h+1,0,-h)$. For $m=2h>0$ the minimizing rows are $(h,1,-h)$, $(h+1,-1,1-h)$ and $(-h-1,0,h)$.
+:::
+
+::: {.proof #pf-consecutive-odd-winding-integer-row-cost}
+Set $S=u+v+w$ and $T=w-u$. The row equation reads $(2m+1)S+2T=1$, so $S$ and the cost are odd. For a row of cost at most $m+1$, the bound $|T|\le m+1$ gives only $(S,T)=(1,-m)$ and $(-1,m+1)$. Both require cost at least $m$. For odd $m$, cost $m$ forces the first pair and $v=0$, yielding the displayed row. For even $m$, the cost is at least $m+1$. With the first pair, $|v|\le1$ and $v$ is odd because $u+w$ is even. The two choices $v=1,-1$ give the first two rows. With the second pair, the bound on $|T|$ is saturated, so $v=0$ and the third row follows. Each displayed row has the stated cost and satisfies the row equation.
+:::
+
+At $m=2$ the winding triple is $(3,5,7)$. The optimal factor on the image is $2$, although each fixed integer reconstruction has cost at least $3$. The same one-unit gap occurs for all even $m$.
 
 ::: {.viz src="lattice-gauge-loop" preset="tree" height="500"}
 **Iron the spanning tree flat: tree edges become 1 and only loop phases are left on the chords.** On four squares, the rail turns every corner by the inverse of its tree transport phase: all 8 cyan tree edges turn to $1$, and the 4 chords keep the phases of their fundamental loops — a chord in the middle column equals the square to its left, a chord in the right column the product of the two squares in its row. This is exactly the shape of the section $\sigma$ ([@cor-anchored-phase-classification]).
