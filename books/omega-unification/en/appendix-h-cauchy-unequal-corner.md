@@ -773,7 +773,7 @@ The constant in $O(r^2)$ is absolute. The coefficient of $r$ is strictly negativ
 
 ::: {.proof #pf-ou-cauchy-unequal-corner}
 
-Dilation and transposition put the short side on the output interval of length $r$. A rotated Laplace integral represents the kernel as an integral of rank-one operators, giving trace class and the tail bound on the longer side. A first-order Taylor expansion on the short side reduces the linear term to a two-moment Gram matrix. The remainder is controlled in trace norm.
+Dilation and transposition put the short side on the output interval of length $r$. The rotated Laplace identity factors the corner as a product of two Hilbert–Schmidt operators, giving trace class. Comparison with the short square gives the logarithmic lower bound, and the tail estimate controls the excess along the longer side. A first-order Taylor expansion on the short side gives two rows. Their Gram matrix yields the linear term from the moments $B,D,Z$, and a trace-norm estimate controls the remainder.
 
 The full proof is checked by the Lean kernel.
 
