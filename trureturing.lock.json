@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "ba809f97beca3b9ea5a4141ecc4b077887db519b",
-  "pinned_at": "2026-12-14T02:45:18Z",
+  "pinned_at": "2026-12-14T03:00:46Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -35540,6 +35540,58 @@
       "line": 217,
       "signature": "theorem projection_probability_flow (H P : Matrix n n ℂ) (rho : DensityState n) (hH : H.IsHermitian) (hP : IsStarProjection P) : (∀ t : ℝ, (projectionProbability H rho P t : ℂ) = bornProbability (evolvedDensity H rho t) P) ∧ (∀ t : ℝ, HasDerivAt (projectionProbability H rho P) (Complex.re (Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H)))) t ∧ ((Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))).re : ℂ) = Complex.I * Matrix.trace (evolvedDensity H rho t * (H * P - P * H))) ∧ (H * P - P * H = 0 → ∀ t : ℝ, projectionProbability H rho P t = projectionProbabili"
     },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_classification": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseCommonProbe.common_probe_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:b0cf21413ab8edf39bd755f02a163e9830b64d11b77b02dbf3f9029b425adba4",
+      "line": 392,
+      "signature": "theorem common_probe_classification {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseCommonProbe.common_probe_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b0cf21413ab8edf39bd755f02a163e9830b64d11b77b02dbf3f9029b425adba4",
+      "line": 145,
+      "signature": "theorem common_probe_iff {u v x : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) (hx : IsUnitPure x) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.pair_certifies_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseCommonProbe.pair_certifies_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b0cf21413ab8edf39bd755f02a163e9830b64d11b77b02dbf3f9029b425adba4",
+      "line": 604,
+      "signature": "theorem pair_certifies_iff {u v : ℍ[ℝ]} (hu : IsUnitPure u) (hv : IsUnitPure v) (α β : ℝ) {m n : ℕ} (hmn : m ≤ n) : let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.universally_certifying_pair_iff": {
+      "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe",
+      "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseCommonProbe.universally_certifying_pair_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:b0cf21413ab8edf39bd755f02a163e9830b64d11b77b02dbf3f9029b425adba4",
+      "line": 819,
+      "signature": "theorem universally_certifying_pair_iff {m n : ℕ} (hmn : m < n) : (∀ {u v x : ℍ[ℝ]}, IsUnitPure u → IsUnitPure v → ∀ α β : ℝ, IsUnitPure x → let P",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_agreement_iff": {
       "module": "D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder",
       "name": "D5.S3.Quantum.Dynamics.PulseControl.RepeatedTwoPulseOrder.irrational_agreement_iff",
@@ -45203,6 +45255,32 @@
       "statement_id": "sha256:4814468ecc84e1ef38bfa78828a7dde5cd86c90c6e638f95c97c195788ed1754",
       "line": 364,
       "signature": "theorem monitored_spectral_mean (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) : (occupiedSpectrum U v).Finite ∧ (occupiedSpectrum U v).ncard = Module.finrank ℂ (cyclicSpace U v) ∧ HasSum (fun n : ℕ => (n + 1 : ℝ) * returnProbability U v (n + 1)) ((occupiedSpectrum U v).ncard : ℝ) ∧ HasSum (fun n : ℕ => returnProbability U v (n + 1)) 1"
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail.three_probes_determine": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredThreeProbeTail.three_probes_determine",
+      "kind": "theorem",
+      "statement_id": "sha256:e920d9f37083623fa3be500344540706172f78f974e282ea0cb6af5ac198281a",
+      "line": 651,
+      "signature": "theorem three_probes_determine {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℂ E'] [FiniteDimensional ℂ E'] (U : E ≃ₗᵢ[ℂ] E) (v : E) (hv : ‖v‖ = 1) (V : E' ≃ₗᵢ[ℂ] E') (v' : E') (hv' : ‖v'‖ = 1) (m : ℕ) (hm : 1 ≤ m) (hd : m + 2 = Module.finrank ℂ (cyclicSpace U v)) (hd' : m + 2 = Module.finrank ℂ (cyclicSpace V v')) (hvan : ∀ j : ℕ, 0 < j → j < m → inner ℂ v ((U.toLinearMap ^ j) v) = 0) (hvan' : ∀ j : ℕ, 0 < j → j < m → inner ℂ v' ((V.toLinearMap ^ j) v') = 0) (h₀ : returnProbability U v m = returnProbability V v' m) (h₁ : returnProbability U v (m + 1) = returnProbability V v' (m + 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail.two_probes_insufficient": {
+      "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail",
+      "name": "D5.S3.QuantumChannels.ProjectionDiagnostics.MonitoredThreeProbeTail.two_probes_insufficient",
+      "kind": "theorem",
+      "statement_id": "sha256:e920d9f37083623fa3be500344540706172f78f974e282ea0cb6af5ac198281a",
+      "line": 846,
+      "signature": "theorem two_probes_insufficient : ¬ two_probes_determine_claim",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline.excess_probes": {
       "module": "D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredTwoPhaseDeadline",

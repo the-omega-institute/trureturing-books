@@ -204,6 +204,28 @@ The chord formula vanishes at $\tau_n=0$ or $1$. For positive amplitude, the fir
 
 The chapter’s perpendicular quarter-turns give $a=1/2$ and $\gamma=1/3$. Their largest squared chords repeat as $0,3,3$, beginning with zero rounds. For a shorter coincidence relative to the denominator, take pulse areas $\alpha=\beta=\pi$ and axes with $\vv{u}\cdot\vv{v}=-1/\sqrt2$. Then $\theta=\pi/4$ and $\gamma=1$. One round gives squared separation $4$ at a maximizing probe. After two rounds the lifts are opposite and the outputs agree at every probe.
 
+When the repetition count is unknown, the probe can still be chosen in advance. Write $P=a+\vv{p}$ and $Q=a+\vv{q}$, where $\vv{p},\vv{q}$ are their imaginary parts. Equality at each round imposes an orthogonality condition through the origin. Taken together, these conditions determine when one probe is optimal at every round.
+
+::: {.theorem #thm-repeated-two-pulse-common-probe title="Two Rounds Determine the Common Optimal Probes" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_iff D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_classification"}
+A unit pure probe attains the maximum chord at every repetition count exactly when it does so after both one and two rounds. Equivalently, it is perpendicular to both $a(\vv{q}-\vv{p})$ and $\vv{p}\times\vv{q}$.
+
+If $\vv{p}=\vv{q}$, or if $a=0$ and $\vv{p}=-\vv{q}$, every unit probe qualifies. In the remaining cases with $a=0$ or $\vv{p}\times\vv{q}=0$, the probes form the great circle perpendicular to the first-round normal, and the first round suffices. If both $a$ and $\vv{p}\times\vv{q}$ are nonzero, the only probes are the two opposite directions along $\vv{p}+\vv{q}$. Each single round admits additional probes.
+:::
+
+::: {.proof #pf-repeated-two-pulse-common-probe}
+Write the two lift powers as $c_n+s_n\vv{p}$ and $c_n+s_n\vv{q}$. The imaginary part of their relative lift is $c_ns_n(\vv{q}-\vv{p})-s_n^2(\vv{p}\times\vv{q})$. Subtracting $4a^2$ times the first-round normal from the second gives $-2a(\vv{q}-\vv{p})$. The first-round normal then recovers the cross-product condition. The imaginary parts have equal length, so their sum is perpendicular to both their difference and their cross product. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-repeated-two-pulse-universal-rounds title="The Unique Pair of Rounds That Works for Every Pulse Pair" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.universally_certifying_pair_iff"}
+Choose two nonnegative integer repetition counts $m<n$. The implication from optimality at both chosen counts to optimality at every count holds for all pulse pairs and unit pure probes if and only if $m=1$ and $n=2$.
+:::
+
+::: {.proof #pf-repeated-two-pulse-universal-rounds}
+When $a$ and $\vv{p}\times\vv{q}$ are nonzero, the [two-round criterion](lean:D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.pair_certifies_iff) gives both constraints exactly when the imaginary parts of $P^m$, $P^n$ and $P^{n-m}$ are all nonzero. For any $n\ge3$, orthogonal axes with equal pulse areas can give $a=\cos(\pi/n)$ while keeping the constraints independent. Then $P^n=-1$ and every probe is optimal at round $n$. Every probe is also optimal at round zero. The full proof is checked by the Lean kernel.
+:::
+
+For this section’s perpendicular quarter-turns, the two common probes can therefore be chosen in advance. Their directions are $\pm(\vv{e}_1+\vv{e}_2)/\sqrt{2}$.
+
 In the Lean module `OrderedThreePulseTrace`, for a finite decidable index type $I$, a complex matrix $X \in M_I(\mathbb{C})$, and real parameter $s \in \mathbb{R}$, define the integrated kernel
 
 $$
