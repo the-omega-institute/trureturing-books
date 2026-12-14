@@ -2,7 +2,9 @@
 
 Take two marked edges equally likely at instruction epochs. If one lasts twice as long as the other, it is twice as likely to be seen at an ordinary instant. Can sampling by elapsed time make the mean absolute zero ordinate finite when its mean at epochs is infinite? For the [fixed native half-step flow and its unique scaling](appendix-h-native-weight-canonicality.md#ou-native-weight-data), **pair durations in increasing order with heights in decreasing order, matching probability mass. Their product has finite mean exactly when the mean height on the raw clock is finite at every finite positive gain.** In that case increasing the gain strictly lowers the mean. Otherwise the mean is infinite at every finite positive gain.
 
-Every Poisson preparation with a fixed real center and positive width has infinite epoch mean and finite raw-time mean at every finite positive gain. Finite mixtures of separately normalized preparations retain this property. Countably infinite mixtures can give either outcome. The arguments below are manual deductions (`ARGUED`) within the same `MODEL`.
+Every Poisson preparation with a fixed real center and positive width has infinite epoch mean and finite raw-time mean at every finite positive gain. Finite mixtures of separately normalized preparations retain this property. Countably infinite mixtures can give either outcome.
+
+Does a finite raw-time mean guarantee finite mean squared error for the average of independent readings? **What matters is whether duration times squared height is integrable under the same pairing.** Every fixed Poisson preparation is a counterexample. The sample mean from independent copies converges almost surely to the raw-time mean, yet its mean squared error is infinite at every finite sample size. The arguments below are manual deductions (`ARGUED`) within the same `MODEL`.
 
 ## A criterion from the two margins {#ou-raw-mean-criterion}
 
@@ -45,6 +47,14 @@ This pairs the margins in opposite order, splitting atoms by probability as need
 - If $B=\infty$, then $M=\infty$, the mean is infinite at all finite positive gains and both endpoint limits are infinite.
 
 Thus finiteness at one finite positive gain is equivalent to finiteness at all such gains. The criterion uses only $r,p$ and their durations and heights. We can apply it before solving for the common weight.
+
+**Second moment and sampling.** With the same two quantiles put
+
+$$
+B^{(2)}=\int_0^1 Q_\tau(u)Q_Y(1-u)^2\,du .
+$$
+
+At every finite positive gain the [raw-time second moment is finite exactly when $B^{(2)}<\infty$](#ou-raw-mean-second). We square the reading only. The tilt in the scaling kernel remains linear in height. If $B<\infty$, take one reading from each of several independent copies of the same global stationary ensemble. The [ordinary sample mean](#ou-raw-mean-sampling) converges to $R_\kappa$ in $L^1$ and in probability, and almost surely along one sequence of independent copies. For each integer $N\ge1$ its mean squared error is finite exactly when $B^{(2)}<\infty$.
 
 ## What a single global normalization measures {#ou-raw-mean-clock}
 
@@ -376,7 +386,7 @@ $$
 p_\ell=\sum_n\lambda_n p^{v_n,a_n}_\ell .
 $$
 
-Omit zero weights. By Tonelli the total mass is still one, each mark has strictly positive mass and the epoch mean is still infinite. The same conclusions hold when integrating over a probability measure on centers, since each unnormalized term is continuous, the normalizer is a positive measurable sum and each normalized term is measurable. In every case we scale with **the mixed $p$**. The common weights of the components may differ, so averaging their raw-time means is not the formula for this preparation.
+Omit zero weights. By Tonelli the total mass is still one, each mark has strictly positive mass and the epoch mean is still infinite. The same holds for any probability measure on pairs $(v,a)$ of real centers and finite positive widths. Each $b_\ell(v,a)$ is continuous and the normalizer is a finite positive measurable sum, so each $p^{v,a}_\ell$ is measurable. By Tonelli the epoch mean of the mixture is the integral of the infinite component means. In every case we scale with **the mixed $p$**. The common weights of the components may differ, so averaging their raw-time means is not the formula for this preparation.
 
 Every finite mixture still has finite moment of order $9/10$ and hence finite raw-time mean at every finite positive gain. In both examples below take $n\ge1$, $\lambda_n=2^{-n}$ and $a_n=1$.
 
@@ -413,9 +423,190 @@ $$
 
 Each bound stands on its own, so the tails need not be disjoint. Taking $X=T_\infty$ gives $B=\infty$.
 
+## Does the original tilt suffice for squared heights? {#ou-raw-mean-second}
+
+For any array $X$ with the given margins write
+
+$$
+\begin{aligned}
+C_2(X)&=\sum_{s,\ell}\tau_sY_\ell^2X(s,\ell),\\
+H_X(x,y)&=X\{\tau>x,Y>y\},\\
+g(x,y)&=[b(y)-F_\tau(x)]_+ ,
+\end{aligned}
+$$
+
+where $[z]_+=\max(z,0)$. By the [opposite-order pairing](#ou-raw-mean-minimum), $H_X\ge g=H_{T_\infty}$. Use $2y\,dy$ in the height direction. Since $Y_\ell^2=\int_0^{Y_\ell}2y\,dy$, Tonelli's theorem gives
+
+$$
+\begin{aligned}
+C_2(X)&=\int_0^{\log 2}\!\int_0^\infty
+  2y H_X(x,y)\,dy\,dx\\
+&\ge C_2(T_\infty)=B^{(2)}>0,\\
+D\,\mathbb E_{\rho_\kappa}Y^2&=C_2(T_\kappa).
+\end{aligned}
+$$
+
+Squaring preserves strict order and ties among positive heights. The saving in a four-cell move simply replaces $Y_j-Y_\ell$ with $Y_j^2-Y_\ell^2$. Thus when the minimum is finite, equality still holds precisely for all margin-preserving splits of the opposite-order pairing among tied columns. In a positive array we can always strictly reduce the contribution of some four cells, ruling out attainment of this finite minimum. If $B^{(2)}=\infty$, every array has infinite cost and the same criterion as before characterizes simultaneous equality at all thresholds.
+
+### The excess between two sets of thresholds
+
+It remains to prove that $B^{(2)}<\infty$ implies $C_2(T_\kappa)<\infty$. The minimization used $C$. Substituting $C_2$ there would change the kernel. Fix $0<\kappa<\infty$ and write $T=T_\kappa$. For $x,y>0$ put
+
+$$
+\begin{aligned}
+H&=H_T(x,y),\\
+J&=T\{\tau\le x/2,Y\le y/2\},\\
+E&=[H-g(x/2,y/2)]_+ .
+\end{aligned}
+$$
+
+At half the thresholds, $H_T(x/2,y/2)-J=b(y/2)-F_\tau(x/2)$. Since $H\le H_T(x/2,y/2)$, the excess over the opposite-order allocation at the lower thresholds satisfies $E\le\min(H,J)$. This leaves two separated rectangles to estimate.
+
+Pick one cell from each of the regions defining $H,J$. The durations differ by more than $x/2$ and the heights by more than $y/2$. Sum over these pairs and exchange the columns using the [cross product identity for the original kernel](#ou-raw-mean-gain). This gives
+
+$$
+\begin{aligned}
+HJ&\le e^{-\kappa xy/4}
+   T\{\tau>x,Y\le y/2\}\\
+  &\qquad\cdot T\{\tau\le x/2,Y>y\}\\
+  &\le e^{-\kappa xy/4}.
+\end{aligned}
+$$
+
+The exchange is a bijection onto pairs of cells in the two new rectangles. All terms are nonnegative, so Tonelli allows the sum to factor. Each rectangle has mass at most one. If either $H$ or $J$ vanishes, so does $E$. In general $E^2\le HJ$ and $E\le J$ give
+
+$$
+E\le\min\big(e^{-\kappa xy/8},F_\tau(x/2)\big).
+$$
+
+The short-duration term allows integration down to $x=0$. By the [duration bound on legal edges](appendix-h-native-mark-tails.md#ou-mark-duration-moment), $\tau>1/(6h^2)$, where $h=h(Gq)$ is the rational height of the source. Using the [count of signed points in each layer](appendix-h-native-mark-tails.md#ou-mark-tail-lines) and $\mu(q)=h^{-6}/Z$ gives
+
+$$
+\begin{aligned}
+\mathbb E_\mu h^{5/2}
+&=\frac{24}{Z}\sum_h h^{-3/2}\prod_{b\mid h}(1+1/b)\\
+&\le\frac{24}{Z}\sum_k k^{-3/2}\sum_d d^{-5/2}<\infty .
+\end{aligned}
+$$
+
+The product runs over prime divisors and the sums over positive odd integers. Expand the product, allow all divisors $d$ in place of squarefree ones and write $h=kd$. On $\tau\le x/2$ we have $1<(3x)^{5/4}h^{5/2}$. Since $L$ has source law $\mu$, it follows that $F_\tau(x/2)\le A x^{5/4}$ with $A=3^{5/4}\mathbb E_\mu h^{5/2}$.
+
+Raise the duration bound to the power $9/10$ and the exponential bound to $1/10$, then multiply. This yields
+
+$$
+\begin{aligned}
+E&\le A^{9/10}x^{9/8}e^{-\kappa xy/80},\\
+\int_0^\infty 2yE\,dy
+&\le 2A^{9/10}(80/\kappa)^2 x^{-7/8}.
+\end{aligned}
+$$
+
+The second line uses $\int_0^\infty t e^{-t}\,dt=1$. Its right side is integrable on $(0,\log 2]$. The integral of $g(x/2,y/2)$ against $2y\,dy\,dx$ is at most $8B^{(2)}$, since after halving both variables the duration integral reaches only $(\log 2)/2$. Combining these estimates with $H\le g(x/2,y/2)+E$ proves sufficiency without any prior moment assumption on $p$.
+
+### Why every Poisson preparation has infinite second moment
+
+The [reciprocal duration estimate](appendix-h-native-mark-tails.md#ou-mark-duration-moment) gives $\mathbb E_r(1/\tau)\le45/4$ using only the geometry of legal edges and the source law $\mu$. In any feasible array $X$, factor $Y$ as $\sqrt{\tau}Y$ times $1/\sqrt{\tau}$. Apply Cauchy–Schwarz on finite sets of cells and exhaust the array by monotone convergence to obtain
+
+$$
+M^2\le C_2(X)\,\mathbb E_r(1/\tau)\le(45/4)C_2(X).
+$$
+
+Taking $X=T_\infty$ shows that finite $B^{(2)}$ forces finite $M$, hence $B\le DM<\infty$. Every [fixed Poisson preparation and every probability mixture of separately normalized ones](#ou-raw-mean-poisson) has $M=\infty$, so all have infinite raw-time second moment. The criterion for a finite raw-time mean remains $B<\infty$, as illustrated by the two countable mixtures above with finite and infinite means respectively.
+
+Finite second moments also occur on this same native flow. Enumerate all occurrences $\ell_n$, $n\ge1$, and normalize $2^{-n}/(1+Y_{\ell_n}^2)$. Each weight is positive, their sum is finite and the unnormalized second moment is at most one. Since $\tau\le\log 2$, every feasible array has $C_2(X)\le(\log 2)\mathbb E_p Y^2<\infty$.
+
+## Errors of independent readings {#ou-raw-mean-sampling}
+
+Fix $L,p,\kappa$. Suppose we are given **independent copies of the same global stationary suspension**, with one absolute height reading $Y^{(i)}$ per copy. The readings are independent and identically distributed, with mark law $\rho_\kappa$. Use this sampling law for expectations and probabilities below and write
+
+$$
+R=R_\kappa,\qquad \bar Y_N=\frac1N\sum_{i=1}^N Y^{(i)} .
+$$
+
+[Recovery of the epoch law by reciprocal duration](appendix-h-native-mark-tails.md#ou-mark-duration-recovery) requires the joint distribution of mark and full duration. The [sampling error bound for bounded readings](appendix-h-native-mark-tails.md#ou-mark-duration-risk) there targets an epoch expectation and cannot be applied directly to the unbounded $Y$. Here the target is the duration-weighted mean itself, so the sample needs no further weighting.
+
+**Finite mean.** If $B<\infty$, then $\mathbb E\bar Y_N=R$. For every integer $N\ge1$,
+
+$$
+\mathbb E(\bar Y_N-R)^2=
+\begin{cases}
+(\mathbb E Y^2-R^2)/N,& B^{(2)}<\infty,\\
+\infty,& B^{(2)}=\infty .
+\end{cases}
+$$
+
+The first line uses the variance identity for independent copies in the cited argument. After centering, cross terms from different copies have expectation zero. Every occurrence has positive $\rho_\kappa$ mass, so at least two distinct heights have positive probability and the variance is strictly positive. For the second line, on $Y^{(1)}>2NR$ we have $\bar Y_N-R\ge Y^{(1)}/(2N)$. Removing a bounded initial segment leaves an infinite second moment. In particular, for every fixed Poisson preparation and every finite mixture the ordinary sample mean is unbiased with infinite mean squared error at every finite $N$.
+
+Take the first $N$ terms of one infinite independent sequence. Since $\mathbb E|Y|=R<\infty$, the strong law for integrable, independent and identically distributed variables gives $\bar Y_N\to R$ almost surely. See Terence Tao, [275A, Notes 3: The weak and strong law of large numbers](https://terrytao.wordpress.com/2015/10/23/275a-notes-3-the-weak-and-strong-law-of-large-numbers/) (2015), Theorem 4(ii), with the proof between Lemma 22 and Exercise 23. Also $0\le\min(\bar Y_N,R)\le R$, so dominated convergence gives
+
+$$
+\mathbb E|\bar Y_N-R|
+=2R-2\mathbb E\min(\bar Y_N,R)\longrightarrow0 .
+$$
+
+Markov's inequality gives convergence in probability as well.
+
+**Infinite mean.** If $B=\infty$, every finite sample has a finite average, but its expectation is infinite and $R$ is no longer a finite estimation target. For every finite real $u$, $\mathbb E(\bar Y_N-u)^2=\infty$, since otherwise Cauchy–Schwarz would give integrability of $\bar Y_N$. Apply the strong law to $\min(Y,m)$ for each positive integer $m$. On the countable intersection of these probability-one events, $\liminf_N\bar Y_N\ge\mathbb E\min(Y,m)$ for every $m$. Letting $m\to\infty$ gives $\bar Y_N\to\infty$ almost surely by monotone convergence. The probability of exceeding any fixed finite threshold thus tends to one.
+
+For a fresh batch of independent copies at each $N$, the sample mean has the same distribution as for the first $N$ terms. The error, $L^1$ and probability conclusions therefore carry over under their respective hypotheses. The almost sure arguments use one sequence. Repeated readings along a single path with its persistent mark always average to the same finite $Y_\ell$. In the finite-mean case this stays a fixed distance away from $R$ with positive probability, since at least one height of positive probability differs from $R$.
+
+### Raising the cap with sample size
+
+Use the same copies. For a finite $t>0$ chosen in advance, replace each reading by $U_t=\min(Y,t)$ and denote the sample mean by $\bar U_{N,t}$. All mass above the cap stays at $t$, so
+
+$$
+R_t^*=\mathbb E U_t
+=\frac1D\sum_{s,\ell}\tau_s T_\kappa(s,\ell)\min(Y_\ell,t).
+$$
+
+If $R<\infty$, the bias relative to $R$ is $-d_t$, where $d_t=R-R_t^*=\mathbb E[(Y-t)_+]>0$ since there is positive mass above every finite cap. Splitting the error into a mean-zero sampling term and the constant bias gives
+
+$$
+\mathbb E(\bar U_{N,t}-R)^2
+=\frac{\mathbb E U_t^2-(R_t^*)^2}{N}+d_t^2.
+$$
+
+A minimum height exists because each bounded interval contains only finitely many occurrences. If $t$ is at or below this minimum, all readings become $t$ and the variance term vanishes. Above the minimum, both the minimum and the cap have positive probability, so the variance term is strictly positive.
+
+For $R<\infty$, take deterministic $t_N\to\infty$ with $t_N\le cN$ for a fixed $c>0$. Pointwise $U_{t_N}^2/N\to0$ with $U_{t_N}^2/N\le cY$, and $0\le(Y-t_N)_+\le Y$. Applying dominated convergence twice shows that the mean squared error for the original mean $R$ tends to zero even when $\mathbb E Y^2=\infty$. Cauchy–Schwarz and Markov's inequality give convergence in $L^1$ and in probability as well.
+
+Along one independent sequence, $t_N\to\infty$ suffices for almost sure convergence. For each fixed positive integer $m$, eventually $\bar U_{N,m}\le\bar U_{N,t_N}\le\bar Y_N$. Each $U_m$ is bounded, so we can apply the strong law for all $m$ on a common event of probability one to obtain
+
+$$
+\liminf_N\bar U_{N,t_N}\ge R_m^*\quad(m\ge1).
+$$
+
+Now let $m\to\infty$. Monotone convergence gives $R_m^*\uparrow R$. For finite $R$ the limit $R$ of the ordinary average also bounds the upper limit. When $R=\infty$, the lower bound alone gives almost sure divergence of the capped averages to infinity.
+
+**Why does accuracy depend on the preparation?** Fix the gain, $N$, an error threshold $z>0$ and $0<\eta<1$. Even a mixture of two separately normalized Poisson preparations can make both sample averages underestimate $R$ by more than $z$ with probability greater than $1-\eta$. Fix the first preparation $p_0$ and take finite $A$ with $p_0\{Y>A\}<\eta/(2N)$. Mix in $p^{v,1}$ with weight $0<\lambda<\eta/(2N)$. For the resulting $p$ the [upper tail comparison](#ou-raw-mean-gain) gives $\rho_\kappa\{Y>A\}\le p\{Y>A\}<\eta/N$. By the union bound all readings are at most $A$ with probability greater than $1-\eta$.
+
+Now take $\delta>0$ with $r\{\tau<\delta\}\le\lambda/4$. As in the [construction with centers at high zeros](#ou-raw-mean-poisson), choosing a sufficiently high positive zero ordinate as center $v$ gives $p\{Y\ge v/2\}\ge\lambda/2$, whence
+
+$$
+\infty>R\ge\delta v\lambda/(8D)>A+z .
+$$
+
+Finiteness follows from finite mixing and the last inequality holds for large enough $v$. On the event above, even after capping, the sample average is at most $A$.
+
 ## What can we identify from the mean? {#ou-raw-mean-reading}
 
-Given $L,p$ with $B<\infty$, an exact ensemble mean in the stated interval identifies one finite positive gain. If $B=\infty$ the mean cannot distinguish gains, though the cross ratio still distinguishes the arrays. With $p$ unknown, even at fixed gain we may redistribute positive probability between the two signs at one absolute height while keeping their total fixed. By the formula for tied columns, splitting them in the new proportions changes only the column factors and gives the unique scaling for the new margins. The mean absolute ordinate is unchanged.
+Given $L,p$ with $B<\infty$, an exact ensemble mean in the stated interval identifies one finite positive gain. If $B=\infty$ the mean cannot distinguish gains, though the cross ratio still distinguishes the arrays.
+
+**Inversion only on the open interval.** Suppose $B<\infty$ and write $\mathcal G$ for the inverse mean curve. For a sample average $Z_N$, report $\mathcal G(Z_N)$ only if $B/D<Z_N<M$. Even the endpoints have no corresponding finite positive gain.
+
+The minimum height $y_*$ satisfies $y_*<B/D$, since $T_\infty$ still gives positive mass to higher values and durations are strictly positive. At every finite $N$ there is positive probability that all readings equal $y_*$. Both the ordinary and capped averages then fall below the interval. If $M<\infty$ there is also positive probability of reading the same height above $M$ every time, putting the ordinary average above the interval. If $M=\infty$ a finite sample cannot reach the upper endpoint. More generally, every possible finite sequence of heights has positive probability at every finite positive gain. The same sequence cannot give two different correct answers. Even with known $L,p$, no rule based on these finite readings can recover the gain almost surely for every gain.
+
+Fix the true gain $\kappa$ and take any $0<a<\kappa<b<\infty$. Strict decrease gives
+
+$$
+\Delta_*=\min(R_a-R_\kappa,R_\kappa-R_b)>0 .
+$$
+
+Whenever $|Z_N-R_\kappa|<\Delta_*$, the inverse is defined and $a<\mathcal G(Z_N)<b$. Thus the probability of failing to report a gain in $(a,b)$ is at most $\Pr\{|Z_N-R_\kappa|\ge\Delta_*\}$. For finite mean squared error, Markov's inequality further bounds this by $\mathbb E(Z_N-R_\kappa)^2/\Delta_*^2$. The gap depends on the true gain and preparation.
+
+For the ordinary average or the capped average with $t_N\to\infty$ and $t_N\le cN$, the failure probability tends to zero pointwise. Along one independent sequence, on the probability-one event where the averages converge, the inverse is eventually defined and tends to $\kappa$ since $a,b$ can approach it arbitrarily closely. This gives no mean squared error bound for the gain.
+
+With $p$ unknown, even at fixed gain we may redistribute positive probability between the two signs at one absolute height while keeping their total fixed. By the formula for tied columns, splitting them in the new proportions changes only the column factors and gives the unique scaling for the new margins. The mean absolute ordinate is unchanged.
 
 **An unknown preparation can also leave the gain ambiguous.** Enumerate all occurrences $\ell_n$ and normalize the weights $2^{-n}/(1+Y_{\ell_n})$ for $n\ge1$. The normalizer is finite and positive and the unnormalized first moment is at most one, so this strictly positive $p$ has $M<\infty$. Choose $Y_j>M$ and mix in a small fraction $0<\epsilon<1$ of the point mass at that occurrence. The new law $p'=(1-\epsilon)p+\epsilon\delta_j$ is still strictly positive and has epoch mean $M'>M$. Mixing $T_\infty$ and $r\otimes\delta_j$ in the same proportions gives a feasible array for the new margins. Thus the new minimum cost satisfies
 
@@ -431,4 +622,4 @@ $$
 
 By the ranges and strict monotonicity of the two mean curves, the reading $z$ requires a gain below $h$ under the original preparation and above $h$ under the new one.
 
-[Recovery of the epoch law by reciprocal duration](appendix-h-native-mark-tails.md#ou-mark-duration-recovery) requires the joint distribution of mark and full duration. The [sampling error bound for bounded readings](appendix-h-native-mark-tails.md#ou-mark-duration-risk) there assumes independent draws and cannot be applied directly to the unbounded $Y$. Identification here presupposes the canonical scaling of the fixed flow and the global stationary ensemble. It does not extend by this argument to all stationary couplings with prescribed source and mark margins, or select a physical preparation, gain or master action. The [four-question balance sheet](README.md#sec-ou-0-1) remains at $4/4$ `MODEL` witnesses and $0/4$ derivations from one master connection with zero post-hoc fitting.
+Identification here presupposes the canonical scaling of the fixed flow and the global stationary ensemble. Independent copies are an additional observation assumption. The argument does not extend to all stationary couplings with prescribed source and mark margins or select a physical edge flow, preparation, gain or master action. The [four-question balance sheet](README.md#sec-ou-0-1) remains at $4/4$ `MODEL` witnesses and $0/4$ derivations from one master connection with zero post-hoc fitting.
