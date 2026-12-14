@@ -334,11 +334,14 @@ The frozen classical RH controls the same observable through the endpoint remain
 
 **If one and two gates can have the same endpoint, how well can an endpoint observer guess which route was taken?** The preceding readout allowed controls on the address bits. Here the word can be replayed while the observer changes the input direction. Compare one step with a specified depth $d\ge2$, giving the two depths equal priors. Draw a gate uniformly from all 64 at each step, independently across steps. Every sampled gate acts as a rational rotor. For an integer implementation, multiply each initial integral probe representative by $4^d$ and retain the resulting scale at each intermediate step. Each elementary matrix has denominator dividing four, so every trigger succeeds through the longer word. Fix that sampled word across all input preparations, which share a calibrated frame. Each reading returns the full projective output line. Thus the observer can change the input while interrogating the same hidden route. Write $T\simeq A_4$ for the twelve projective tetrahedral rotations, $V=\{1,i,j,k\}$ in projective classes, and $S=T\setminus V$ for the eight trigrams.
 
-::: {.proposition #prop-ou-hexagram-depth-inputs title="Endpoint discrimination of one traversal from a longer route" status="written-proof" proof="pf-ou-hexagram-depth-inputs" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Endpoint depth from projective readouts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1626"}
+::: {.proposition #prop-ou-hexagram-depth-inputs title="Endpoint discrimination of one traversal from a longer route" lean="D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout.word_native_single_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout.word_native_third_turn_pair_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativePreparations.word_native_half_turn_pair_attains D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum.shared_word_full_endpoint_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/NormFiveOptimum.norm_five_word_optimum"}
 Put $p=(1+2(-1/2)^d)/3$. One input in $T$ gives optimal success $L_d=1/2+p(2-3p)/4$. Given two native inputs $u,v$, the success is still $L_d$ when $vu^{-1}$ has order three. When $vu^{-1}$ has order two, the optimum rises to $U_d=1-(1-p)^2/2$, the success attainable from the complete endpoint operator. At depth two these values are $9/16$ and $7/8$. A single projective direction with primitive integer representative $(2,1,0,0)$ already attains $U_d$.
 :::
 
-::: {.proof #pf-ou-hexagram-depth-inputs}
+::: {.proof}
+The full proof is checked by the Lean kernel.
+:::
+
 The original derivation and replay are due to loning.
 
 A single side of the endpoint pair $(a,b)$ walks on $T/V\simeq C_3$. One step chooses either nonzero residue with equal probability. The chance $p_d$ of residue zero follows $p_1=0$, $p_{d+1}=(1-p_d)/2$, giving the displayed $p$. Each coset is internally uniform. At depth one both residues are nonzero. At depth $d$ this event has probability $(1-p)^2$, and conditional on the event both depths give the same uniform law on $S^2$. Knowing the two residues therefore attains $U_d$.
@@ -348,7 +351,7 @@ Normalize the first input to the identity by multiplying inputs and outputs on t
 Set $x=vu^{-1}$. The second reading after removal of the known left factor $h$ is $bxb^{-1}$. If $x$ is an involution, this reading identifies the residue of $b$, since $C_3$ cycles the three nonidentity members of $V$. The residue of $h$ then gives the residue of $a$. For $x$ of order three, each fiber of $b\mapsto bxb^{-1}$ is a coset of a three-element centralizer. It contains one element from each residue class. Conditional on $h$ and the residues, the four second readings are equally likely at either depth. This explains why a second native reading can have zero value for inferring depth.
 
 For $q=(2,1,0,0)$, conjugation fixes the $i$-axis, acts on the $j,k$ plane by a rotation with cosine $3/5$ and sine $4/5$, and maps no body-diagonal line to a body-diagonal line. Thus $T\cap q^{-1}Tq=\{1,i\}$. Equal readings $aqb^{-1}=a'qb'^{-1}$ in projective classes imply $b^{-1}b'$ is in this intersection and $a^{-1}a'=q(b^{-1}b')q^{-1}$. Both residues are constant on each output line, which suffices for $U_d$. These probabilities apply to the stated prior. Obtaining the actual gate count for two histories with identical endpoint action requires an observation such as [a midpoint reading](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker). [Likelihoods and exact replay for all pairs of native inputs](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/projective-depth.md)
-:::
+
 
 <a id="ou-prime-clock-hexagram-depth"></a>
 

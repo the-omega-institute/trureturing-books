@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1cb3afc6e7375e5f00b5f63c0b63e4107d7b826e",
-  "pinned_at": "2026-12-14T06:14:15Z",
+  "commit": "fc139ff406980203c7fd8fa5eee97332c1281d2d",
+  "pinned_at": "2026-12-14T06:52:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1805,6 +1805,19 @@
       "statement_id": "sha256:72c5f3231bb40e20486782847b68c6ed3d68d830dec66c2b225f465c994ceed1",
       "line": 179,
       "signature": "theorem cauchy_slab_gram {a ε : ℝ} (ha : 0 < a) (hε' : ε < 1) (lo hi : ℝ) (φ j : ℝ → ℝ) (hj : Measurable j) (hweight : ∀ x, |j x - 1| ≤ ε) (hshift : ∀ x y, |φ x - φ y - (x - y)| ≤ ε * |x - y|) : ∃ (hK : MemLp (slabKernel a lo hi) 2 ((volume : Measure ℝ).prod volume)) (hL : MemLp (deformedKernel a lo hi φ j) 2 ((volume : Measure ℝ).prod volume)), let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds": {
+      "module": "D5/S3/Analytic/Fourier/CauchyUnequalCorner",
+      "name": "D5.S3.Analytic.Fourier.CauchyUnequalCorner.unequal_corner_trace_moment_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:c17f9536a2473de980e03014dba838fab61dbfca4136428af15b9001e1126627",
+      "line": 320,
+      "signature": "theorem unequal_corner_trace_moment_bounds {a m θ : ℝ} (ha : 0 < a) (hm : 0 ≤ m) {J output input : Set ℝ} (hJ : (∃ L : ℝ, m ≤ L ∧ J = Ioo 0 L ∧ θ = arctan (L/a)) ∨ (J = Ioi 0 ∧ θ = π / 2)) (hsides : (output = Ioo 0 m ∧ input = J) ∨ (output = J ∧ input = Ioo 0 m)) : ∃ (hK : MemLp (rectangularCornerKernel a output input) 2 (vol.prod vol)) (hT : IsTraceClass (integralKernelOp vol _ hK)), let T",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -21290,6 +21303,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/FrameGeometry.strict_reunion_frames": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/FrameGeometry",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.StrictReunion.strict_reunion_frames",
+      "kind": "theorem",
+      "statement_id": "sha256:1939b212d2e37060187b420857cf8f2ef806dc8208191639520984bf7f12f72a",
+      "line": 755,
+      "signature": "theorem strict_reunion_frames {left middle right q₀ : Q} (hleft : Quaternion.normSq left = 1 ∧ left.re = 1/2) (hmiddle : Quaternion.normSq middle = 1 ∧ middle.re = 1/2) (hright : Quaternion.normSq right = 1 ∧ right.re = 1/2) (h₀ : Quaternion.normSq q₀ = 1) (hreunion : gate middle right (gate left middle q₀) = gate left right q₀) (h01 : pairing q₀ (gate left middle q₀) = 0) (h02 : pairing q₀ (gate left right q₀) = 0) (h12 : pairing (gate left middle q₀) (gate left right q₀) = 0) : let q₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
@@ -25281,6 +25307,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix.exact_native_circle_radix": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleRadix.exact_native_circle_radix",
+      "kind": "theorem",
+      "statement_id": "sha256:3841c659a8f3e4cd1983b91674e5642f4623269bf069676443212e4ec92d58c4",
+      "line": 82,
+      "signature": "theorem exact_native_circle_radix (d B : ℕ) (hB : 2≤B) : (∀ p : ℕ, p.Prime → (p ∣ Nat.setGcd (addressCounts d : Set ℕ) ↔ onsetReached p d)) ∧ ((∃ h : ℕ, 0<h ∧ B^h ∈ addressCounts d) ↔ ∀ p : ℕ, p.Prime → onsetReached p d → p∣B) ∧ ((∃ h₀ : ℕ, ∀ h ≥ h₀, B^h ∈ addressCounts d) ↔ ∀ p : ℕ, p.Prime → onsetReached p d → p∣B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.finite_return_values": {
       "module": "D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns",
       "name": "D5.S3.Quantum.AURICOmega.NativeClock.PairedOrdinateFiniteReturns.finite_return_values",
@@ -27329,6 +27368,71 @@
       "statement_id": "sha256:feecee6fb6ca869decbc2919975606584855f700794c03835772dbdb1190839c",
       "line": 77,
       "signature": "theorem least_feature_rank (n : ℕ) : IsLeast {r : ℕ | ∃ φ : (Fin n → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, productReading n x y = ⟪φ x, φ y⟫_ℝ} (5^n)"
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum.shared_word_full_endpoint_optimum": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.FullEndpointOptimum.shared_word_full_endpoint_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:a606b9fff09ce75bc3ab1661ff968df25a2ab331dd5a6fdecf463da4ffd14248",
+      "line": 190,
+      "signature": "theorem shared_word_full_endpoint_optimum {β : Type*} (n : ℕ) (observation : (ℍ[ℝ] → ProjectiveReadout ℝ) → β) (decision : β → Bool) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativePreparations.word_native_half_turn_pair_attains": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativePreparations",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativePreparations.word_native_half_turn_pair_attains",
+      "kind": "theorem",
+      "statement_id": "sha256:dbe1dc70cdb0a54e7a14058970236d01dd30d4095f3fe42d442716988bbf61b0",
+      "line": 280,
+      "signature": "theorem word_native_half_turn_pair_attains (n : ℕ) (base : Side) (j : Fin 3) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NormFiveOptimum.norm_five_word_optimum": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NormFiveOptimum",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NormFiveOptimum.norm_five_word_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:f5b590e1423cd6dfc2de956b6533b1ede437a5b35dc8311ac4d0fae52ae34b3b",
+      "line": 42,
+      "signature": "theorem norm_five_word_optimum (n : ℕ) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout.word_native_single_optimum": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.OrderThreeReadout.word_native_single_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:5240cecf9c0282500168b44c904b395cad3c3bc95540f2cd332388fd1c1fa4e3",
+      "line": 433,
+      "signature": "theorem word_native_single_optimum (n : ℕ) (base : Side) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout.word_native_third_turn_pair_optimum": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.OrderThreeReadout.word_native_third_turn_pair_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:5240cecf9c0282500168b44c904b395cad3c3bc95540f2cd332388fd1c1fa4e3",
+      "line": 411,
+      "signature": "theorem word_native_third_turn_pair_optimum (n : ℕ) (base : Side) (j : Fin 8) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale": {
       "module": "D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling",

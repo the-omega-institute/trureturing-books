@@ -334,11 +334,14 @@ $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 
 **一个门和两个门可以有同一端点，只凭端点能以多大把握猜对走了哪条路？** 前一读数允许控制地址位。现在保持门词可复位，只改变输入方向。比较一步与指定的 $d\ge2$ 步，两者先验各半；各步独立地从全部 $64$ 门中等概率抽取一门。每个抽到的门都作为有理旋子作用。若用整数寄存器实现，将每个输入的整数代表先乘 $4^d$，中间各步保持所得尺度。每个基本门矩阵的分母均整除四，因此较长门词的每一步都通过整除触发。同一次实验的各次输入都经过已抽定的同一门词，使用同一副已标定标架，每次记下完整的射影输出方向。这样可以改变输入，继续观察同一条隐藏路线。记 $T\simeq A_4$ 为十二个射影正四面体旋转，$V=\{1,i,j,k\}$ 取射影类，$S=T\setminus V$ 为八个卦旋子。
 
-::: {.proposition #prop-ou-hexagram-depth-inputs title="用端点判别一次通过和较长路线" status="written-proof" proof="pf-ou-hexagram-depth-inputs" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Endpoint depth from projective readouts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1626"}
+::: {.proposition #prop-ou-hexagram-depth-inputs title="用端点判别一次通过和较长路线" lean="D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout.word_native_single_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout.word_native_third_turn_pair_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativePreparations.word_native_half_turn_pair_attains D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum.shared_word_full_endpoint_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/NormFiveOptimum.norm_five_word_optimum"}
 令 $p=(1+2(-1/2)^d)/3$。取一个 $T$ 中的输入，最佳猜中率为 $L_d=1/2+p(2-3p)/4$。取两个原生输入 $u,v$，若 $vu^{-1}$ 为三阶元，最佳猜中率仍为 $L_d$；若为二阶元，猜中率升至 $U_d=1-(1-p)^2/2$，达到已知完整端点算子的上限。判别一步与两步时，这两个值为 $9/16$ 和 $7/8$。取一个由互素整数四元组 $(2,1,0,0)$ 表示的射影方向，一次读数便能达到 $U_d$。
 :::
 
-::: {.proof #pf-ou-hexagram-depth-inputs}
+::: {.proof}
+完整证明由 Lean 内核检查。
+:::
+
 本节的原始推导与复算由 loning 贡献。
 
 端点对 $(a,b)$ 的每一侧都在 $T/V\simeq C_3$ 上行走，单步等概率选取两个非零剩余类。第 $d$ 步剩余类为零的概率满足 $p_1=0$、$p_{d+1}=(1-p_d)/2$，解得上式的 $p$。每一陪集内部均匀。一步时两侧剩余类必均非零，$d$ 步时此事件的概率为 $(1-p)^2$。在该事件下，两种深度在 $S^2$ 上有相同的均匀条件分布。因此只要知道两侧剩余类即可达到 $U_d$。
@@ -348,7 +351,7 @@ $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 取 $x=vu^{-1}$，第二次读数剥去已知左因子 $h$ 后为 $bxb^{-1}$。若 $x$ 为二阶元，因商群 $C_3$ 循环置换 $V$ 中的三个非恒等元，可从此读数得到 $b$ 的剩余类，再用 $h$ 求出 $a$ 的剩余类。若 $x$ 为三阶元，映射 $b\mapsto bxb^{-1}$ 的每一条纤维都是三阶中心化子的陪集，在每个剩余类中恰取一个元素。给定 $h$ 和两侧剩余类，第二次的四种读数在两种深度下都等概率。于是这次观测对判断步数的增益恰为零。
 
 取 $q=(2,1,0,0)$，其共轭固定 $i$ 轴，在 $j,k$ 平面的旋转余弦为 $3/5$、正弦为 $4/5$；它也不把任何体对角线送到另一条或原来那条体对角线上，故 $T\cap q^{-1}Tq=\{1,i\}$。射影类中 $aqb^{-1}=a'qb'^{-1}$ 蕴含 $b^{-1}b'$ 属于此交集且 $a^{-1}a'=q(b^{-1}b')q^{-1}$。因此同一读数的两侧剩余类相同，足以达到 $U_d$。这些猜中率以指定先验为准。若两段历史具有相同的端点作用，要辨认实际步数，还需要[中点读数](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)一类的观测。[似然计算与全部原生输入对的精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/projective-depth.md)
-:::
+
 
 <a id="ou-prime-clock-hexagram-depth"></a>
 
