@@ -355,6 +355,30 @@ Convexity gives $F(z_*)-\mu u\le V(u)$ by the supporting plane and complementary
 
 The perturbation varies only the affine constraint. A change in the physical cap also varies the profile and requires its parameter derivative. The multiplier interpretation is the local sensitivity relation in Boyd and Vandenberghe, §5.6.3. [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
 
+### Value derivative under a moving cap
+
+Fix a positive scale $t$ and keep the weights $(1,0,t^5)$. Vary the cap $c=\rho/(1-tW)$. Let $\widehat Q(t,c)$ be the infimum of the normalized directional Hessian over $0<u<v\le1$ and Euclidean unit directions, and write $Q(t,W)=\widehat Q(t,\rho/(1-tW))$. The reduced profile is $F_{t,W}$ and $D_0(c,m)$ denotes the diagonal curvature.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-value-derivative title="Derivative of the attained value with respect to the cap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapDerivative.moving_cap_hessian_value_derivative"}
+At a radial root, for $(t,W)$ sufficiently near $(0,k)$ with $t>0$, the infimum is attained and all attaining samples have the same scaled depth pair $z_*$. At fixed $t$, the two-sided derivatives satisfy
+$$
+\partial_W Q(t,W) =
+\frac{5tD_0(\rho,1)}{(1-tW)^6}
++t^2\partial_W F_{t,W}(z_*),
+\qquad
+\partial_c\widehat Q(t,c)=\frac{\rho}{tc^2}\,\partial_W Q(t,W).
+$$
+The profile derivative holds $z_*$ fixed. Both derivatives exist at $W=W_*(t)$.
+:::
+
+::: proof
+The localization and reduction put the minimizing depths for nearby offsets in a common compact subset $K$ of $r\le q$. The smooth profile is strictly convex there. Compactness and uniqueness give continuity of the minimizing pair. With $z_w$ denoting that pair at offset $w$, the minimized profile increment from $W$ to $w$ lies between $F_{t,w}(z_w)-F_{t,W}(z_w)$ and $F_{t,w}(z_W)-F_{t,W}(z_W)$. Joint continuity of the partial derivative gives the same linear term with error $o(|w-W|)$ in both bounds. This is the compact-choice-set envelope argument of Milgrom and Segal, Corollary 4. [Envelope Theorems for Arbitrary Choice Sets](https://milgrom.people.stanford.edu/wp-content/uploads/2002/03/Envelope-Theorems.pdf#page=11)
+
+The exact reduction adds $D_0(c,1-tW)=D_0(\rho,1)/(1-tW)^5$ to $t^2$ times the minimized profile. Differentiating this identity and using $W=(1-\rho/c)/t$ gives both formulas.
+:::
+
+This cap variation holds the normalized constraint $r\le q$ fixed and changes the profile and the diagonal curvature. The constraint-relaxation derivative in the preceding theorem holds the profile fixed and varies $r-q\le u$. The cap derivative here applies within the local radial-root regime at fixed positive $t$.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].

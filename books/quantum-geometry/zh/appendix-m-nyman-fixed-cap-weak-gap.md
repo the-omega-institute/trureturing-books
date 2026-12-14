@@ -355,6 +355,30 @@ $$
 
 这里仅扰动仿射约束。实际深度上限也进入剖面，对该上限求导还需剖面对参数的导数。乘子的这一解释对应 Boyd 与 Vandenberghe 第 5.6.3 节的局部敏感性关系。 [《凸优化》](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
 
+### 实际上限变化时的最小值导数
+
+固定正尺度 $t$，沿用权重 $(1,0,t^5)$，令上限 $c=\rho/(1-tW)$ 变化。记 $\widehat Q(t,c)$ 为归一化方向 Hessian 在深度 $0<u<v\le1$ 与欧氏单位方向上的下确界，并记 $Q(t,W)=\widehat Q(t,\rho/(1-tW))$。约化剖面记作 $F_{t,W}$，对角曲率记作 $D_0(c,m)$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-value-derivative title="达到的最小值对实际上限的导数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapDerivative.moving_cap_hessian_value_derivative"}
+在径向根处，当 $(t,W)$ 充分靠近 $(0,k)$ 且 $t>0$ 时，下确界可达到，所有达到它的样本共享同一缩放深度对 $z_*$。固定 $t$ 后，双侧导数满足
+$$
+\partial_W Q(t,W) =
+\frac{5tD_0(\rho,1)}{(1-tW)^6}
++t^2\partial_W F_{t,W}(z_*),
+\qquad
+\partial_c\widehat Q(t,c)=\frac{\rho}{tc^2}\,\partial_W Q(t,W).
+$$
+对剖面求偏导时固定 $z_*$。在 $W=W_*(t)$ 处，两个导数同样存在。
+:::
+
+::: proof
+定位与约化把相邻偏移的最优深度放在 $r\le q$ 的同一个紧子集 $K$ 内。光滑剖面在其中严格凸，紧致性和唯一性给出最优深度对的连续性。用 $z_w$ 表示偏移 $w$ 处的最优深度对，剖面最小值从 $W$ 到 $w$ 的增量夹在 $F_{t,w}(z_w)-F_{t,W}(z_w)$ 和 $F_{t,w}(z_W)-F_{t,W}(z_W)$ 之间。偏导的联合连续性给出两界相同的一阶项，误差均为 $o(|w-W|)$。这是 Milgrom 与 Segal 推论 4 中紧选择集的包络论证。 [《任意选择集上的包络定理》](https://milgrom.people.stanford.edu/wp-content/uploads/2002/03/Envelope-Theorems.pdf#page=11)
+
+精确约化式为剖面最小值乘 $t^2$，再加上 $D_0(c,1-tW)=D_0(\rho,1)/(1-tW)^5$。对该式求导，再用 $W=(1-\rho/c)/t$ 得到两个公式。
+:::
+
+改变上限时，归一化约束 $r\le q$ 固定，剖面和对角曲率随之变化。上一条定理的约束松弛导数则固定剖面并改变 $r-q\le u$。这里的上限导数适用于固定正尺度处的径向根局部区间。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。

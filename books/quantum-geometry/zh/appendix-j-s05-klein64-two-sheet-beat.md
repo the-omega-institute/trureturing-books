@@ -149,6 +149,18 @@ $E_a$ 是在第 $a$ 行的顶点标架上的去相干（把那个标架下的非
 
 在同一模型中，当 $\eta\in[467799/2500000,1]$ 时，任一非空序列都满足 $|S|<14/5$，空序列取到 $14/5$。一个固定的 75 拍原生序列在整个区间 $[0.187100899,0.187100901]$ 上严格超过 $14/5$。另一个 2,358,603 拍序列在 $\eta=0.1871010966621$ 也严格超过该值。由有限序列得分的连续性、全深度上界及种子的统一隔离，使某个有限原生序列达到 $|S|>14/5$ 的正强度上确界 $\eta_{\sup}$ 满足 $0.1871010966621<\eta_{\sup}<0.1871196$。在比较区间 $[0.187068,0.18715]$ 内，满足 $|S|\ge14/5$ 的非空序列的末三拍保留行必为 132 或 231。在 $\eta_{\sup}$ 处，固定强度的接受闭包含有一个绝对分数为 $14/5$ 的非种子点。$\eta_{\sup}$ 的精确值及是否有非空有限序列取到阈值，仍是开放问题。用分离的探测器做物理检验，需要实现这里指定的制备、输运和各区域读出。 [全深度上界](https://github.com/the-omega-institute/trureturing-experiments/blob/4f259ea24a22c21c8ff4a58bcf144e2c9e1194ef/experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.md) · [75 拍见证](https://github.com/the-omega-institute/trureturing-experiments/blob/b351002a612af26d6a78d797a2f162a6f0a67286/experiments/ch39-omega-research/replay/ch39-folded-pell-period26.md#a-finite-entry-at-larger-strength) · [更长的有限见证](https://github.com/the-omega-institute/trureturing-experiments/blob/637633046c0d26469acb8da9ead648ead11d083b/experiments/ch39-omega-research/replay/ch39-folded-pell-finite-excess.md) · [固定强度闭包与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0b93823d856c5c4d7291a5e424328768638cdbb9/experiments/ch39-omega-research/replay/ch39-folded-pell-fixed-retention.md#the-untagged-threshold-fibers)
 
+令 $\eta_T$ 为固定强度的全接受深度尾临界值。深度尾由门词长度趋于无穷时的接受载荷极限组成。定向舍入复算得到 $L<\eta_T<U$ 且 $\eta_T\le\eta_{\sup}\le B$，其中三个端点为
+
+$$
+\begin{aligned}
+L&=0.187101096662163536144233935499481236628340844468618, \\
+U&=0.187101096662163536144233935499481236628346385448, \\
+B&=0.187101096662163536144233935499481236628394184.
+\end{aligned}
+$$
+
+深度尾的严格超越经固定强度逼近给出有限门词。从 $B$ 到 $1$，任意深度的有限原生门词的平方分数都至多为 $196/25$。深度至少 $38$ 的词由带接受标签的末段覆盖控制。更短的词由原生根路径和闭区间算术排除。$\eta_T$ 与 $\eta_{\sup}$ 是否相等仍是开放问题。 [深度尾与有限词的复算](https://github.com/the-omega-institute/trureturing-experiments/blob/5cc8078ebd60cd791d9b75e28456a9876910e1ca/experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/README.md)
+
 **六个标架上的本征值（手工推导）。** 系数只在一条线上的态，一拍之后仍只在那条线上：只支在第 $b$ 行（在那个顶点标架上对角）时只有行内项，只支在第 $k$ 列（在那个根标架上对角）时只有列内项。用本征值写，取那个标架的一个向量作标号 $0$，其余三个向量按“与向量 $0$ 只在第 $l$ 个矩阵上同号”标作 $l=1,2,3$（$l$ 沿着那条线走），记三个模
 
 $$
