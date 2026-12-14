@@ -4,6 +4,8 @@
 
 任取递增的非空有限矩形穷竭全表，将保留的两个边缘分别归一。所得有限缩放表补零后依 $\ell^1$ 和全变差收敛到这张唯一的表。用同一个出现项固定尺度后，两组因子和实际重叠上的权也逐点收敛。门址和准备的选取属于 `MODEL`，下文给出模型内的手工推导 `ARGUED`。
 
+若改按用时抽样，零点绝对高度的均值还有限吗？全变差收敛本身管不住这个无界读数。[均值与增益](appendix-h-native-raw-mean-and-gain.md#ou-raw-mean-criterion)给出只用两个边缘的判据。在均值有限的一侧，固定这两个边缘后，均值还能唯一确定有限正增益。
+
 ## 固定哪一份边流 {#ou-native-weight-data}
 
 在有符号有理单位球 $Q=S^3\cap\mathbb Q^4$ 上保留 $q$ 和 $-q$ 两个状态。按[原生门址](appendix-a-native-factor-halving.md#ou-factor-half-operators)，$a=(\alpha,\beta)$ 是一对有序的纯虚四元数，两边的三个坐标各自独立取 $\pm1$。记
@@ -325,5 +327,7 @@ $$
 先按 $p$ 抽一次 $\ell$，再按 $\Pi(q,\ell)/p_\ell$ 抽起点。每一步按 $K_{z_\ell}$ 抽门址，更新为 $M_a q$，始终保留原标记。一步的带标记边律正是 $E$，终点与标记的联合律又是 $\Pi$。故从任一指令历元起，有限路径的概率都由同一初始律和逐步门址概率的乘积给出。按[双侧链的构造](appendix-a-native-factor-halving.md#ou-factor-half-suspension)，行归一化与平稳性分别允许对末步与首步求和，得到相容的有限维律，从而确定平稳路径律。有限矩形只用于证明，实际抽样用完整的律。
 
 唯一性针对这份 $L$ 和上述按重叠缩放的拆分。只规定 $\mu,p$ 时，[一般平稳耦合](appendix-a-native-factor-halving.md#ou-factor-half-margins)的类混合系数可随标记变化，只须满足相应的概率约束和逐点边缘方程。这里的比较不能推出这些耦合也唯一。若在普通时间持续读出指令起点，[全局原始钟的时长偏置](appendix-a-native-factor-halving.md#ou-factor-half-global-clock)仍会改变 $\mu$。
+
+把起点隐藏起来，每条边的时长 $-\log s$ 仍可从重叠读出。因而按全局用时抽样，只须把表的每行乘上该行时长，再将全表归一一次。这样做会使[每个固定中心的泊松准备](appendix-h-native-raw-mean-and-gain.md#ou-raw-mean-poisson)从历元上的无穷平均绝对高度变为有限均值。允许混合无穷多个中心时，答案取决于有多少短边可以分给高处的零点。
 
 这个构造没有从物理原理选出 $L$、$\kappa$、抽样机制或主作用量。[四问总账](README.md#sec-ou-0-1)不变，$4/4$ 项有 `MODEL` 内见证，从同一主联络出发且无事后拟合地完整推出的有 $0/4$ 项。
