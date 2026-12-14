@@ -4,27 +4,11 @@
 
 给定八个振幅，把它们的布居放在矩阵对角线上，相干项放在非对角线上。固定读出基底并削弱相干，布居不变，纯度不会升高。这一步把[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)的 `64 = 56 + 8` 槽位分解变成可以手算的密度矩阵。接下来的问题是，矩阵中保留下来的读数何时足以恢复几何，何时还须另给度规、物质耦合或观测规则。 这个三胞模型沿用[§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3)的共同门与逐因子复合条件。给定初态 $\boldsymbol\psi$、读出基底以及有理捏合强度 $\eta$，本节定义 $\mathbf{\Omega}(\boldsymbol\psi,\eta)$，再考察其读数与几何量的关系。将这些选择用于具体物理系统还需给出相应的测量或动力学条件。
 
-[§39.13.1](#sec-ch39-43-1)构造有理世界算符 $\mathbf{\Omega}$，计算固定基捏合下的纯度，并给出贝尔种子的互补圆和部分转置反例。[§39.13.2](#sec-ch39-43-2)把紫外、时间、等效原理、物质耦合与视界五个问题化为可检验的有限模型。[§39.13.3](#sec-ch39-43-3)汇总读数与证据。物质耦合、连续统爱因斯坦方程和跨视界动力学仍是开放问题，并延续到[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)。
+[§39.13.1](#sec-ch39-43-1)构造有理世界算符 $\mathbf{\Omega}$，计算固定基捏合下的纯度，并给出贝尔种子的互补圆和部分转置反例。[§39.13.2](#sec-ch39-43-2)把紫外、时间、等效原理、物质耦合与视界五个问题化为可检验的有限模型。[§39.13.3](#sec-ch39-43-3)汇总读数与证据。物质耦合、连续统爱因斯坦方程和跨视界动力学仍是开放问题，并延续到[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md)。 本节使用的模型条件见 [@rem-ch39-world-operator-model-inputs]。
 
 ---
 
 ## 39.13.1 有理世界算符、捏合纯度与互补圆 {#sec-ch39-43-1}
-
-::: {.remark #rem-ch39-world-operator-model-inputs title="第 39 章算符模型的输入"}
-本节按下表设定模型。载体的构造先于初态与读出的选取。
-
-| 环节 | 使用的条件 | 作用 |
-| :-- | :-- | :-- |
-| 母模型 | 法则 (I)、(II) 与比较非交换。采用完备的秩五读数及触零条件。参照点的变化取为左迁移。 | 在上述条件下，母模型给出单位四元数载体与读数。 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) |
-| 没有之外 | 点的条件限制可加入的点。变换的条件限制可加入的对称变换。 | 两个条件分别用于载体与对易代数的推导。 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) |
-| 算符框架 | 选取有限维实 $*$-代数与正迹，以中心块的归一化迹配对定义读数。 | 为比较候选算符模型提供框架。每块的读数和汇总读数都可在此定义。 [附录 E](appendix-e-s08-s03-orbits-and-structure.md) |
-| 复单块 | 比较四类候选时，母模型点与共同门对易并保三元迁移，其基点化群为单位四元数群，并要求同一个旧对径点对在每个中心块的归一化配对都为零。 | 多块候选含一个自旋 1 块，其上旧点配对恒为 1。逐块条件排除这些候选，留下 $M_8(\mathbb C)$。 [逐块配对与反例](https://github.com/the-omega-institute/trureturing-experiments/blob/9ccb2133904b3971a07085d4fcd819a12042d2b1/experiments/ch39-omega-research/replay/ch39-aggregate-trace.md#two-hypotheses-that-force-a-single-block) |
-| 三胞复合 | 共同门逐因子作用在至少两个非平凡因子上，且全对易子为 $\mathbb C\oplus M_2(\mathbb C)$。 | 在复单块模型中，最细等变分解给出三个二能级因子。 [§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3) |
-| 视界与细分 | 寄存器取该层门群的最大可交换读数。第 $L$ 层使用树至第 $L$ 层生成的门。细分由根胞线性传到子胞，门轴无序且不分正负。模型取细分常数 $\lambda=1$。 | 给出在本书所用有限树上核对三层与六个素数的具体规则。 [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) |
-| 世界算符族 | 在载体上选取有理射线、初态 $\boldsymbol\psi$、读出基底、捏合规则与强度 $\eta$。逐拍协议与滤波参数 $\nu$ 各按相应模型给定。 | 这些选择确定本节的 $\mathbf\Omega(\boldsymbol\psi,\eta)$ 及读数适用的协议。 [逐拍协议与滤波](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) |
-
-汇总迹可以恢复母读数而保留四个中心块。一个明确的模型在公共对径处的逐块配对是 $(1,-1,1,1)$，正权汇总为零。另一个推出单块的路径要求三个门不变的层 $*$-子代数两两交换且共同生成全代数，每层的自伴空间具有 $[0]\oplus[1]$ 型，且全体自伴空间维数为 64。附录 E 的标量论证从单块出发，另用全对易代数闭合与逐因子作用。 [四块模型与两条推导](https://github.com/the-omega-institute/trureturing-experiments/blob/9ccb2133904b3971a07085d4fcd819a12042d2b1/experiments/ch39-omega-research/replay/ch39-aggregate-trace.md) · [H7 的条件](appendix-e-s07-intermediate-hypotheses-audit.md)
-:::
 
 ::: {.theorem #thm-ch39-world-op-omega-axiom-free-anchors title="零公理正交三射线四分之一余量与二次扩域贝尔平方恒八、自对偶腰环二阶射流与三阶幂零、单纯两阶幂零与无选择公理二上链正合、赫维茨十二晶核与引力子偏振维数及 FRACTRAN 确定性停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter,D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one,D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1,D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit,D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic,D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
 在 `OmegaMath` 零公理巴格曼—格拉姆几何、二次扩域、二阶有理射流、单纯上链正合复形、赫维茨晶核、无质量引力子横向无迹偏振计数与有理自动机模块中，以下四组十项无公理命题（`axioms = []`）严格成立：

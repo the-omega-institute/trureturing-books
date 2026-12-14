@@ -18,6 +18,22 @@
 | **`H9` 高阶 ZFC 集合存在性、连续统路径积分与 `3+1D` 相互作用量子场论泛函测度及复杂性下界** | 超限集合论、条件稳相 $\delta S=0$、连续统场论与复杂性边界（[@cor-ch32-extensionality-and-quotient]、[@cor-ch32-minkowski-holonomy-and-second-law]、[@cor-ch32-bargmann-holonomy-and-path-product]） | **有限反例**：$V_5$（$65{,}536$ 元）满足外延/空集/基础/分离/并集但否定无穷且在 $V_4 \in V_5$ 处破坏无限制配对与幂集；**可数无穷反例**：$V_\omega$ 满足配对/幂集/替换但仍否定 ZFC 无穷；$\ell^2(\mathbb{N})$ 上非迹类闭合迹在对称截断与 $r$-循环重排下给出异号发散 $+2N \to +\infty$ 对 $(4-r)N \to -\infty$；神谕对 $A, B$ 分离相对化复杂性 | `T4` / `OPEN` | 将高阶集合存在与连续统泛函测度（支撑条件稳相阶梯 $\delta S=0$）显式列为外部输入，区分有限耦合相位重求和收敛性与零耦合微扰调和发散，保持 `3+1D` 杨—米尔斯质量间隙、无神谕 $\mathrm{P}\stackrel{?}{=}\mathrm{NP}$ 以及宇宙学常数、自旋-$2$ 引力与标准模型三代/耦合定量前沿（[§34.11](ch34-s23-cosmological-arrow-and-horizon-floor.md#sec-ch34-cosmological-arrow-and-horizon-floor)–[§33.6](ch34-s25-generations-and-quantitative-boundary.md#sec-ch34-generations-and-quantitative-boundary)：[@prob-ch34-past-hypothesis-and-cosmological-constant]、[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-sm-generations-and-couplings]）为 `OPEN` | `LEAN ✓`（[`relative_semantic_diagonal_ne_listed_decode`](lean:D5/S3/ConceptDynamics/DefinitionEscape/RelativeSemanticDiagonal.relative_semantic_diagonal_ne_listed_decode)、[`bargmann_path_product`](lean:D5/S3/Quantum/Information/BargmannImaginaryMaximizers.bargmann_path_product)、[`trotter_product`](lean:D5/S3/Quantum/Analysis/TrotterProduct.trotter_product)、[`name_compare_run`](lean:D5/S0/Computability/BinaryNameComparison.name_compare_run)）+ `文献结果`（Feynman, Klauder, Cameron, Baker–Gill–Solovay, Chandrasekaran 2026）+ `OPEN` |
 :::
 
-在三胞算符模型中，有限维单块、母模型点的对易代数闭合与共同门的逐因子作用已经选出复振幅。交换扇区仍由 `H7` 的相应条件选定。 [@rem-appe-three-cell-scalar-contrasts] 选取单块的前提见第 39 章的 [@rem-ch39-world-operator-model-inputs]。
+在三胞算符模型中，有限维单块、母模型点的对易代数闭合与共同门的逐因子作用已经选出复振幅。交换扇区仍由 `H7` 的相应条件选定。 [@rem-appe-three-cell-scalar-contrasts]
+
+::: {.remark #rem-ch39-world-operator-model-inputs title="第 39 章算符模型的输入"}
+第 39 章的算符构造使用下列条件。载体的构造先于初态与读出的选取。
+
+| 环节 | 使用的条件 | 作用 |
+| :-- | :-- | :-- |
+| 母模型 | 法则 (I)、(II) 与比较非交换。采用完备的秩五读数及触零条件。参照点的变化取为左迁移。 | 在上述条件下，母模型给出单位四元数载体与读数。 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) |
+| 没有之外 | 点的条件限制可加入的点。变换的条件限制可加入的对称变换。 | 两个条件分别用于载体与对易代数的推导。 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) |
+| 算符框架 | 选取有限维实 $*$-代数与正迹，以中心块的归一化迹配对定义读数。 | 为比较候选算符模型提供框架。每块的读数和汇总读数都可在此定义。 [附录 E](appendix-e-s08-s03-orbits-and-structure.md) |
+| 复单块 | 比较四类候选时，母模型点与共同门对易并保三元迁移，其基点化群为单位四元数群，并要求同一个旧对径点对在每个中心块的归一化配对都为零。 | 多块候选含一个自旋 1 块，其上旧点配对恒为 1。逐块条件排除这些候选，留下 $M_8(\mathbb C)$。 [逐块配对与反例](https://github.com/the-omega-institute/trureturing-experiments/blob/9ccb2133904b3971a07085d4fcd819a12042d2b1/experiments/ch39-omega-research/replay/ch39-aggregate-trace.md#two-hypotheses-that-force-a-single-block) |
+| 三胞复合 | 共同门逐因子作用在至少两个非平凡因子上，且全对易子为 $\mathbb C\oplus M_2(\mathbb C)$。 | 在复单块模型中，最细等变分解给出三个二能级因子。 [§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3) |
+| 视界与细分 | 寄存器取该层门群的最大可交换读数。第 $L$ 层使用树至第 $L$ 层生成的门。细分由根胞线性传到子胞，门轴无序且不分正负。模型取细分常数 $\lambda=1$。 | 给出在本书所用有限树上核对三层与六个素数的具体规则。 [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) |
+| 世界算符族 | 在载体上选取有理射线、初态 $\boldsymbol\psi$、读出基底、捏合规则与强度 $\eta$。逐拍协议与滤波参数 $\nu$ 各按相应模型给定。 | 这些选择确定本节的 $\mathbf\Omega(\boldsymbol\psi,\eta)$ 及读数适用的协议。 [逐拍协议与滤波](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md) |
+
+汇总迹可以恢复母读数而保留四个中心块。一个明确的模型在公共对径处的逐块配对是 $(1,-1,1,1)$，正权汇总为零。另一个推出单块的路径要求三个门不变的层 $*$-子代数两两交换且共同生成全代数，每层的自伴空间具有 $[0]\oplus[1]$ 型，且全体自伴空间维数为 64。附录 E 的标量论证从单块出发，另用全对易代数闭合与逐因子作用。 [四块模型与两条推导](https://github.com/the-omega-institute/trureturing-experiments/blob/9ccb2133904b3971a07085d4fcd819a12042d2b1/experiments/ch39-omega-research/replay/ch39-aggregate-trace.md)
+:::
 
 纵览整张审计总表（[@rem-appe-master-audit-table]），“诸公理皆是比较公理 $\mathcal{A}_0$ 之条件推论”（`MODEL`）的真实数学含义已再无半分含混：它**不是**宣称无需任何输入即可凭空变出连续统泛函测度或超限集合论，而是揭示过去分散在逻辑、算术、几何、量子力学、分析力学与规范热力学教科书里看似互不相干的公设骨架，在剥除典范商化与完备化（`T1`）并纳入第 1 层内生贝里几何与离散路径乘积之后，全部沿着同一条**两槽比较原语 $\mathrm{CMP}$** 有序生长——其中实验物理与演化条件被归约为透明的操作可加性、可重复性、局域层析与显式哈密顿输入（`T2` / `T4`），数域、几何曲率、因果光锥与粒子统计的多样性被精准定位为签名、估值与交换群表示的自然分岔（`T3`），而高阶集合论存在性、连续统场论测度与未决计算复杂性下界则以绝对诚实的反例边界（`T4` / `OPEN`）立石为界。
