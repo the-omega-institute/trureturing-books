@@ -185,6 +185,68 @@ $$
 $$
 于是 $\|X-X^\#\|=O(d+\varepsilon/d)$，从而四个 $H_i(X)$ 与 $\gamma$ 的差都为 $O(d+\varepsilon/d)$。四个实测偏移均为 $O(d^2+\varepsilon)$。将这些设置换成极限坐标轴的代价为 $O(t\|A-B\|)$。前两列各有一个未测试位置，其在 $B_0$ 上的绝对值为 $p$。由恒等式 $(A_j+B_j)\cdot(A_j-B_j)=0$，该位置的差可由其余两个位置控制，因为相应系数一致远离零。第三列由前两列的叉积之差得到。故 $\|A-B\|\le C(d^2+\varepsilon)+Ct\|A-B\|$，吸收右边的最后一项即得所列界。两个标架到 $B(X^\#)$ 的距离均为 $O(d+\varepsilon/d)$。
 
+## 逐对查询与极小极大查询 {#ou-native-cayley-query-reduction}
+
+对充分小的正既约有理发射参数 $t$，最低守卫支的三类菜单分别有 $128,242,288$ 种带标签查询，按两个中心的共同正负号识别。固定误差 $0\le\eta<\pi/2$，若要复现每对标架的最大区间间距，则每种查询都必须保留。若只读出极小极大间距 $g_\eta$ 和阈值 $\rho$，可以把趋于 $k$ 轴的两条直线同时从输入中移除，保留全部分析器和两个标签。三类分别剩 $96,198,240$ 种查询，在整个 $0\le\eta\le\rho$ 上给出完全相同的 $g_\eta$ 和 $\rho$。
+
+### 直线与标签的计数
+
+沿用[有限发射的准入表](appendix-a-native-cayley-threshold-correction.md#ou-native-cayley-low-guard-threshold-correction)。设 $q=(1,t,t,t^2)/(1+t^2)$、$Q=\operatorname{Ad}_q$，并设
+$$
+ C=\frac{1-t^2}{1+t^2},\qquad T=\frac{2t}{1+t^2}.
+$$
+对左右符号三元组 $(x,y,z),(u,v,w)$，令 $L=(1+xi+yj+zk)/2$、$R=(1+ui+vj+wk)/2$。原生直线由 $r i\bar r$ 张成，其中 $r=\bar q Lq\bar R$，故在 $Q$ 坐标中可用 $\operatorname{Ad}_L Q\operatorname{Ad}_{\bar R}i$ 计算。若 $uvw=+1$，$\operatorname{Ad}_{\bar R}i=vk$，若 $uvw=-1$，则为 $-wj$。这里 $Qj=(0,C,T)$、$Qk=(T,-TC,C^2)$。当 $xyz=+1$ 时，$\operatorname{Ad}_L$ 在 $(i,j,k)$ 上的像为 $(zj,xk,yi)$，当 $xyz=-1$ 时则为 $(-yk,-zi,-xj)$。将主坐标取正，得到
+$$
+\begin{array}{c|cc}
+ &uvw=+1&uvw=-1\\ \hline
+ xyz=+1&(C^2,xT,-zTC)&(zT,0,C)\\
+ xyz=-1&(yTC,C^2,-zT)&(C,-yT,0).
+\end{array}
+$$
+主坐标区分三个趋近轴。同一公式中各自由符号取值不同即给出不同直线。趋于 $i$ 轴的两种公式也由第三坐标区分。各趋近轴内，这些公式在 $t=0$ 的导数已经区分所有直线。换回原坐标时，同轴的导数只加上 $Q^{-1}$ 在该轴上的同一导数，故可直接从准入表的不同导数计数。距离一的字始终给出四条趋于 $j$ 的直线和两条趋于 $k$ 的直线。距离零和二的准入字在三类菜单中依次给出 $2,5,6$ 条趋于 $i$ 的直线。没有输入直线等于 $k$，因为唯一可能的 $Q$ 坐标形式 $(zT,0,C)$ 的第二坐标为零，而 $Qk$ 的第二坐标为 $-TC$。
+
+设原菜单有 $m$ 条直线。每个查询按有序分析器和输入直线 $([N],[V])$ 及标签 $\sigma\in\{-1,1\}$ 指定。将 $N$ 或 $V$ 反号使两个中心同时反号，余弦区间相应反射而间距相同。下面的取等构造区分这 $2m^2$ 种查询。
+
+### 逐对最大值的唯一取等
+
+任取一种查询，选定 $A_0V=N$ 和 $BU_\sigma V=-N$。让 $A=H A_0$，其中 $H$ 绕 $N$ 旋转。对任何 $[V']\ne[V]$，$H A_0V'$ 的轨迹为非退化圆，与每个 $\{N',-N'\}$ 至多交于有限个旋转角。一次避开所有这些角即可。对于同一输入直线，只有分析器直线 $[N]$ 的平直中心能达到极值 $\pm1$。在这对直线上，反标签也无法令两中心处在相反的极点，因为
+$$
+ (U_\sigma-U_{-\sigma})V=2\sigma d\,k\times V\ne0.
+$$
+所以只有所选查询的极角差为 $\pi$。为任意两中心的极角记 $\alpha,\beta$，其区间间距为
+$$
+ 2\sin\frac{\alpha+\beta}{2}\,
+ \sin\left(\left(\frac{|\alpha-\beta|}{2}-\eta\right)_+\right).
+$$
+这是[相对区间端点的距离公式](appendix-a-native-cayley-threshold-correction.md)。当 $\eta<\pi/2$，它至多为 $2\cos\eta$，且取等恰要求 $|\alpha-\beta|=\pi$。因此同一组标架对所有这些 $\eta$ 同时证明删去所选查询会改变逐对最大值。$\eta=\pi/2$ 时所有区间相交，间距恒为零。
+
+### 保持极小极大间距的缩减
+
+删去两个趋于 $k$ 的输入。记保留查询的逐对最大间距为 $\mathcal D_\eta^{\mathrm{red}}$，最小值为 $g_\eta^{\mathrm{red}}$。由紧性取一对达到此最小值的标架 $A,B$。有 $\mathcal D_\eta^{\mathrm{red}}\le g_\eta=O(d)$，且 $\eta=O(d)$，故每个保留查询的两个中心相差 $O(d)$。再由 $U_\sigma-I=O(d)$，得到 $N^{\mathsf T}(A-B)V=O(d)$。保留的分析器趋于一组基，故取趋于 $i,j$ 的两个输入 $v_i,v_j$，有 $(A-B)v_i,(A-B)v_j=O(d)$。正向旋转保持叉积。记 $E=A-B$，则
+$$
+ E(v_i\times v_j)=(Ev_i)\times(Av_j)+(Bv_i)\times(Ev_j).
+$$
+三条向量 $v_i,v_j,v_i\times v_j$ 组成条件数一致有界的基，因此 $E=O(d)$。
+
+[有限发射的标架估计](#ou-native-cayley-finite-frame-stability)的逐行下界只用前两列。每一行取较小绝对值 $m$ 对应的输入轴及该行的分析器轴，再取两标签中的较大中心差，其中斜项给出较大绝对值 $M$。所以原逐行证明给出
+$$
+ d\,\mathcal F_a(B)\le \mathcal D_\eta^{\mathrm{red}}+O(dt),
+ \qquad a=\kappa\eta/\rho.
+$$
+由 $g_\eta/d=f(a)+O(t)$ 和标架的线性稳定性，$B$ 距最近的首项取等标架为 $O(t)$。
+
+该估计的四个活跃行列位置也全在前两列，各自的设置和两个标签均完整保留。沿用其中的局部坐标 $X$、活跃得分 $H_i$ 和等化值 $\gamma$。用完整菜单上的 $A=B=B(X^\#)$ 作试验，仍有 $g_\eta/d\le\gamma+O(d)$。保留菜单中取每个 $H_i$ 的最大化设置，再在它的两个标签中取较大中心差，得到
+$$
+ H_i(X)+\frac{|N_i^{\mathsf T}EV_i|}{d}-O(d)
+ \le \frac{\mathcal D_\eta^{\mathrm{red}}}{d}
+ \le\gamma+O(d).
+$$
+第一条不等式也在 $\eta=\rho$ 有效，因为每个带符号端点差都不大于相应的区间间距。四个得分的线性增长使 $X-X^\#=O(d)$，故四个实测偏移为 $O(d^2)$。换到极限坐标轴后，误差再加 $O(t\|E\|)$。前两列各自未测的位置由 $(A_j+B_j)\cdot(A_j-B_j)=0$ 控制，其系数在首项标架处绝对值为 $2p\ge4/3$，附近仍一致远离零。第三列由叉积之差控制。吸收 $O(t\|E\|)$ 得 $A-B=O(d^2)$。
+
+恢复任一个删去的输入 $V$ 时，$k\times V=O(t)$，绕 $k$ 的精确旋转给出 $U_\sigma V-V=O(dt)$。因此两个中心相差 $O(d^2+dt)=O(dt)$。首项标架的所有坐标绝对值至多 $3/4$，所以两中心绝对值至多 $3/4+O(t)$。反余弦在这一区间上有有界导数，极角差也是 $O(dt)$。当 $\rho/2\le\eta\le\rho$，由 $\rho/d\to\kappa/2>0$ 可知被恢复的区间必相交。当 $0\le\eta<\rho/2$，由 $a<\kappa/2$、$f$ 单调递减和一致估计可知 $g_\eta/d\ge f(\kappa/2)/2>0$。恢复的每个间距都为 $O(dt)$，严格小于 $g_\eta$。
+
+只要 $\eta<\rho$，在这对缩减最小化标架上恢复所有查询后，完整最大值至少为 $g_\eta>0$，且其最大项只能来自保留查询。因此 $g_\eta^{\mathrm{red}}=g_\eta$。在 $\eta=\rho$ 时两者均为零。由于紧的标架域上最小值可达，角阈值正是最小间距的第一个零点，故缩减后的阈值仍为 $\rho$。保留 $m$ 条分析器直线、$m-2$ 条输入直线和两个标签，给出 $2m(m-2)$ 种查询。
+
 ## 归一化间距的一致逼近 {#ou-native-cayley-low-guard-uniform-gap}
 
 置 $\lambda(r)=\rho r/\kappa$ 和 $J(r)=g_{\lambda(r)}/d-f(r)$。最低支的余项满足下列一致差值界
