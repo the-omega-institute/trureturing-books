@@ -379,6 +379,26 @@ $$
 
 改变上限时，归一化约束 $r\le q$ 固定，剖面和对角曲率随之变化。上一条定理的约束松弛导数则固定剖面并改变 $r-q\le u$。这里的上限导数适用于固定正尺度处的径向根局部区间。
 
+### 接触点的二阶导数
+
+记 $W_*(t)$ 为接触阈值，$s(t,W)$ 为自由驻点的深度对，$Q(t,W)$ 为上一条定理中的 Hessian 最小值。在 $W=W_*(t)$ 处计算剖面 $F_{t,W}$ 的深度 Hessian $H=(h_{ij})$ 与自由支的导数 $v=\partial_W s$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-curvature-jump title="Hessian 最小值的二阶导数跳跃" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_curvature_jump_at_contact"}
+在径向根处，对充分小的 $t>0$，$\partial_W Q$ 在 $W_*(t)$ 的左、右导数 $L(t)$ 与 $R(t)$ 均存在，且
+$$
+L(t)-R(t)=t^2\frac{h_{11}h_{22}-h_{12}^2}{h_{11}+2h_{12}+h_{22}}(v_1-v_2)^2>0.
+$$
+当 $t\downarrow0$ 时，$(L(t)-R(t))/t^2\to 10AD/(5A+D)$，其中 $A$ 和 $D$ 分别是接触剖面的锚点尺度系数与径向系数。故接触点有一阶导数，而一阶导数在该点的两个单侧导数不同。
+:::
+
+::: proof
+局部最优点在 $W\le W_*(t)$ 时沿光滑的对角驻点支变化，在阈值以上沿光滑的自由驻点支变化。两支在接触点重合。设 $e=(1,1)^\mathsf{T}$，$g=\partial_W\nabla_z F$ 在该点取值，对角支的导数为 $de$。对驻点方程求导得到 $Hv+g=0$ 和 $e^\mathsf{T}(Hde+g)=0$，即等式约束最优性条件的线性化。 [Boyd 与 Vandenberghe，第 10.1.1 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=536)
+
+在两支上分别对一阶导数公式求导，得到 $L-R=t^2g^\mathsf{T}(de-v)$。对角基准项与对 $W$ 的二阶偏导项相消。代入上述两个驻点方程得到分式。深度 Hessian 趋于 $\operatorname{diag}(10A,2D)$，自由支导数趋于 $(0,1)$。由 $A,D>0$ 可知归一化极限为正。 完整证明由 Lean 内核检查。
+:::
+
+跳跃是在固定正尺度 $t$ 时对偏移 $W$ 求导得到的，结论适用于径向根模型的局部接触区间。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
@@ -397,7 +417,7 @@ $$
 取一条偏移在扩充实数中收敛的子列。在所选时刻之外，用同一区间的上限和可行的近极小样本延拓路径。有限偏移处的标量最优点为正且连续。偏移趋正无穷时，最优点最终为常数。当 $w<0$ 时，驻点方程给出 $(-w)z(w)^4=3b/(2D)-(A+D)z(w)^5/D$。因而当 $w\to-\infty$ 时，$(-w)^{1/4}z(w)\to(3b/(2D))^{1/4}$。所以 $t z(W(t))$ 在阈值下方等价于该区间的尺度乘以最优点系数。三个区间的定位定理都给出相同的相对极限。完整证明由 Lean 内核核验。
 :::
 
-这些极限适用于相对值定理中的振荡上限，也适用于反复回到某个有限偏移的路径。用上限与 Hessian 超额显式控制样本误差的统一界仍待证明。
+这些极限适用于相对值定理中的振荡上限，也适用于反复回到某个有限偏移的路径。下文的有限尺度定位定理用上限、尺度和 Hessian 超额显式控制样本误差。见 [@thm-app-m-nyman-finite-scale-localization]。
 
 ## 标量试探点的相对误差
 

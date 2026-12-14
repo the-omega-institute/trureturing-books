@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "32a5567d0e2c99dfe328924a4754175c86ff7b0c",
-  "pinned_at": "2026-12-14T03:33:59Z",
+  "pinned_at": "2026-12-14T04:25:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2970,6 +2970,19 @@
       "statement_id": "sha256:fc14f91663ca3dacdff0e3459849a5f553d8896bf744c5999fdee29230a0edca",
       "line": 247,
       "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_curvature_jump_at_contact": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCapCurvature.moving_cap_curvature_jump_at_contact",
+      "kind": "theorem",
+      "statement_id": "sha256:83e0cb6352fd0660e16092527b6b4ad250dabe5bcc111f22da586c824ac74baa",
+      "line": 640,
+      "signature": "theorem moving_cap_curvature_jump_at_contact : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
