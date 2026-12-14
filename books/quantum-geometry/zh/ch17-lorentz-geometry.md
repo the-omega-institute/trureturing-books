@@ -446,13 +446,13 @@ $$
 同样的速度矩还决定了达到每个固有时所需的最少段数。
 
 ::: {.theorem #thm-worldline-minimal-legs title="固定速度矩所需的最少因果段数" lean="D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.one_leg_iff D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.two_leg_range D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.three_legs_below"}
-只计正时长段。记 $U=\sqrt{1-s}$，并设 $a^2<s\le1$。两段路径所能实现的归一化固有时恰好是 $[H,U]$，其中
+只计正时长段。设 $a^2\le s\le1$，记 $U=\sqrt{1-s}$。只用一段当且仅当 $s=a^2$ 且 $\tau/T=U$。此时加权速度方差为零，每条实现这两个矩的路径在所有正时长段上都以速度 $m$ 行进。若 $a^2<s$，最少用两段的归一化固有时恰好是 $[H,U]$，其中
 
 $$
 H=(1-a)\sqrt{\frac{1-s}{1-2a+s}}.
 $$
 
-当 $L(a,s)\le \tau/T<H$ 时，最少需要三段。所有这些固有时都能用共线速度实现。若 $s=a^2$，加权速度方差为零，一段速度为 $m$ 的直线段就达到唯一的固有时。
+在 $a^2<s$ 时，若 $L(a,s)\le \tau/T<H$，最少用三段。两段和三段都可以取共线速度。
 :::
 
 ::: {.proof #pf-worldline-minimal-legs}

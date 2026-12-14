@@ -446,13 +446,13 @@ In the two-leg example, $T=10$, $a=0$ and $s=9/25$. Both legs have speed $3/5$, 
 The same velocity moments determine the fewest legs needed to realize each proper time.
 
 ::: {.theorem #thm-worldline-minimal-legs title="The fewest causal legs at fixed velocity moments" lean="D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.one_leg_iff D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.two_leg_range D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.three_legs_below"}
-Count only legs of positive duration. Let $U=\sqrt{1-s}$ and suppose $a^2<s\le1$. Two legs realize exactly the normalized proper times in $[H,U]$, where
+Count only legs of positive duration. Suppose $a^2\le s\le1$ and let $U=\sqrt{1-s}$. One leg is possible exactly when $s=a^2$ and $\tau/T=U$. Then the weighted velocity variance is zero, and every path with these moments has velocity $m$ on every positive-duration leg. If $a^2<s$, the normalized proper times that need exactly two legs are the values in $[H,U]$, where
 
 $$
 H=(1-a)\sqrt{\frac{1-s}{1-2a+s}}.
 $$
 
-A value $L(a,s)\le\tau/T<H$ requires three legs. Collinear velocities suffice throughout. If $s=a^2$, the weighted velocity variance vanishes, and a single leg at velocity $m$ realizes the unique proper time.
+For $a^2<s$, each value $L(a,s)\le\tau/T<H$ needs three legs. Collinear velocities suffice for both the two- and three-leg constructions.
 :::
 
 ::: {.proof #pf-worldline-minimal-legs}
