@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d44c09246e08390e3ca5b1453484b6aebb7c17c5",
-  "pinned_at": "2026-12-14T12:28:04Z",
+  "pinned_at": "2026-12-14T13:03:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3113,6 +3113,19 @@
       "statement_id": "sha256:fc14f91663ca3dacdff0e3459849a5f553d8896bf744c5999fdee29230a0edca",
       "line": 247,
       "signature": "theorem moving_cap_weak_gap_asymptotic : let readCurvature",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactSlackDistribution.moving_cap_active_slack_distribution": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactSlackDistribution",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ActiveContactSlackDistribution.moving_cap_active_slack_distribution",
+      "kind": "theorem",
+      "statement_id": "sha256:c5674080e5043f51d69335c340f7f9fa33a84a4687e662abc66603510ecce7f4",
+      "line": 320,
+      "signature": "theorem moving_cap_active_slack_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
