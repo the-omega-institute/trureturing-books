@@ -55,3 +55,13 @@ $$
 
 [定值计算和复算脚本](https://github.com/the-omega-institute/trureturing-experiments/blob/80792b9f2556c03d6552e482d58df914ddd7d456/experiments/quantum-geometry/replay/robin-hurwitz-products.py#L819-L864)
 :::
+
+::: {.remark #rem-klein64-robin-mirrored-minimum title="取补与复制两族的最低 Robin 余量"}
+令 $h=\ln64$、$C=e^\gamma$、$D(n)=\sigma(n)/n$、$t=2\ell-1$。对 $M=64^\ell-1$ 与 $M=64^\ell+1$ 分别取 $q\in[64^t,2\cdot64^t)\cap M\mathbb Z$。当 $\ell\to\infty$，$C\ln\ln(64^kq)-D(64^kq)$ 在所有这些 $q$ 及整数 $k\ge0$ 上的最小值趋于 $C\ln2$。每层父址有限，且沿每条补零射线 $D(64^kq)$ 有界而 $C\ln\ln(64^kq)	o\infty$，所以最小值可以取到。以下书面论证整理自 loning 的证明。所用素数定理为 $\vartheta(x)\sim x$ 与 $\psi(x)\sim x$，并用 $P(x)=\prod_{p\le x}p/(p-1)=C\ln x+o(1)$。[素数定理](https://dlmf.nist.gov/25.16.E3) · [Dusart，《Explicit estimates of some functions over primes》，定理 5.9](https://doi.org/10.1007/s11139-016-9839-4)
+
+写 $q=Mu$，则 $\ln u=ht/2+O(1)$。固定 $B>1$。每个 $p\mid M$ 的乘法阶 $d=\operatorname{ord}_p(2)$ 都整除 $12\ell$。对 $d\le\sqrt t$，同阶素数的积整除 $2^d-1$，所以它们的对数和至多 $\sqrt t\ln2$。对 $d>\sqrt t$，由 $p\equiv1\bmod d$，每个阶至多有 $B\sqrt t$ 个 $p\le Bt$，对数和为 $O_B(\sqrt t\ln t)$。$12\ell$ 的约数个数为 $t^{o(1)}$，因此 $M$ 的这些小素因子只贡献 $o_B(t)$。
+
+于是 $2q$ 中不超过 $Bt$ 的不同素因子的对数和至多 $ht/2+o_B(t)$。同一个对数预算下，取从 2 开始的连续最小素数可使欧拉积最大，因为按升序逐个换成最小的素数只会减少所用预算并增大各因子。由 $\vartheta(x)\sim x$ 与 $P(x)$ 的估计，这一积至多为 $C\ln(ht/2)+o_B(1)$。其余素因子最多有 $O(t/\ln(Bt))$ 个，对应积的对数为 $O(1/(B\ln(Bt)))$，故乘入时至多增加 $O(1/B)$，常数可取与 $B$ 无关。对每个 $k\ge0$，$D(64^kq)$ 不超过 $2q$ 的全部素因子的欧拉积，且 $C\ln\ln(64^kq)\ge C\ln(ht)$。先令 $t\to\infty$，再令 $B\to\infty$，下极限至少为 $C\ln2$。
+
+固定 $0<\eta<1$，令 $y=(1-\eta)ht/2$，$L_y=\operatorname{lcm}(1,\ldots,\lfloor y\rfloor)$。由 $\ln L_y=\psi(y)=y+o(y)$，长度为 $\exp(ht/2+O(1))$ 的乘数区间 $[64^t/M,2\cdot64^t/M)$ 包含 $L_y$ 的倍数 $u$。对 $p^a\le y<p^{a+1}$，$D(L_y)$ 的欧拉因子比满因子多乘 $1-p^{-a-1}$。对 $p\le\sqrt y$，这些因子的亏量各小于 $1/y$。对其余素数，亏量之和不超过 $\sum_{n>\sqrt y}n^{-2}$。故总亏量为 $O(y^{-1/2})$，得到 $D(q)\ge D(L_y)=C\ln y+o(1)$。在 $k=0$ 处取值，因 $\ln q=ht+O(1)$，上极限至多为 $C\ln(2/(1-\eta))$。令 $\eta\downarrow0$ 即得结论。
+:::
