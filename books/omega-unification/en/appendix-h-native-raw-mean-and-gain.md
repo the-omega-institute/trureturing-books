@@ -2,6 +2,8 @@
 
 Take two marked edges equally likely at instruction epochs. If one lasts twice as long as the other, it is twice as likely to be seen at an ordinary instant. Can sampling by elapsed time make the mean absolute zero ordinate finite when its mean at epochs is infinite? For the [fixed native half-step flow and its unique scaling](appendix-h-native-weight-canonicality.md#ou-native-weight-data), **pair durations in increasing order with heights in decreasing order, matching probability mass. Their product has finite mean exactly when the mean height on the raw clock is finite at every finite positive gain.** In that case increasing the gain strictly lowers the mean. Otherwise the mean is infinite at every finite positive gain.
 
+If the preparation is unknown, can we identify the gain from the [probability of every height](#ou-raw-mean-reading)? **Every finite positive gain can produce the same height law, but each requires a different height law at instruction epochs. Recording the full duration of the current step together with height makes both the gain and the epoch height law identifiable.** Neither observation distinguishes signs or multiplicity slots at a given height. These conclusions hold even for an infinite raw-time mean.
+
 Every Poisson preparation with a fixed real center and positive width has infinite epoch mean and finite raw-time mean at every finite positive gain. Finite mixtures of separately normalized preparations retain this property. Countably infinite mixtures can give either outcome.
 
 Does a finite raw-time mean guarantee finite mean squared error for the average of independent readings? **What matters is whether duration times squared height is integrable under the same pairing.** Every fixed Poisson preparation is a counterexample. The sample mean from independent copies converges almost surely to the raw-time mean, yet its mean squared error is infinite at every finite sample size. The arguments below are manual deductions (`ARGUED`) within the same `MODEL`.
@@ -145,7 +147,27 @@ When $B<\infty$ an array of cost $B$ can have no pair allowing a strict saving, 
 
 ## Why a finite minimum cost suffices {#ou-raw-mean-scaling}
 
-Suppose for now that $B<\infty$. The opposite-order pairing may have zero cells, whereas the positive scaling must give mass to every cell. The key is that the native flow itself bounds the mutual information needed for any allocation.
+The opposite-order pairing may have zero cells, whereas the positive scaling must give mass to every cell. The native flow itself bounds the mutual information needed for any allocation. To compare height laws even when the means are infinite, we first ask how much extra time the scaling assigns to zeros above each threshold relative to the opposite-order pairing.
+
+For an array $X$ with margins $r,p$, write $\nu_X$ for the height law after weighting by $\tau_s/D$. For $u\ge0$ the [joint tail bound](#ou-raw-mean-minimum) gives
+
+$$
+\begin{aligned}
+D\nu_X\{Y>u\}
+&=\sum_{s,\ell:\,Y_\ell>u}\tau_s X(s,\ell)\\
+&=\int_0^{\log 2} X\{\tau>x,Y>u\}\,dx\\
+&\ge D\nu_{T_\infty}\{Y>u\}.
+\end{aligned}
+$$
+
+The last line depends only on the duration and height margins. Take the difference of the finite tail probabilities before integrating and put
+
+$$
+\mathcal E(X)=D\int_0^\infty
+\big(\nu_X\{Y>u\}-\nu_{T_\infty}\{Y>u\}\big)\,du .
+$$
+
+Then $\mathcal E(T_\infty)=0$. Additivity of nonnegative integrals and Tonelli's theorem give $C(X)=B+\mathcal E(X)$ even for $B=\infty$. For a margin-preserving change $\delta X$ in finitely many cells, the integrand including the factor $D$ changes by a finite sum of terms $\tau_s\delta X(s,\ell)\mathbf 1_{\{u<Y_\ell\}}$. Thus if $\mathcal E(X)$ starts finite, it stays finite and changes by exactly $\sum_{s,\ell}\tau_sY_\ell\delta X(s,\ell)$.
 
 ### An entropy estimate on the duration side alone
 
@@ -195,13 +217,13 @@ Each part on the right is summable. Thus $0\le\mathcal I(X)\le H(r)$, with $\mat
 
 The set of arrays with fixed margins is compact in the following sense. From any sequence extract a diagonal subsequence converging in $[0,1]$ in every cell. For finite row and column sets $S,V$, the mass outside $S\times V$ is at most $r(I\setminus S)+p(\Lambda\setminus V)$ for every array. Fatou's lemma for nonnegative terms gives the same tail bound for the limit. First let the sum of absolute errors on the finite rectangle tend to zero, then let both tail bounds tend to zero. This gives $\ell^1$ convergence, so the limit retains both margins. Cellwise continuity and nonnegativity also give lower semicontinuity of $C,\mathcal I$ by Fatou's lemma.
 
-For finite $\kappa>0$ minimize
+At each fixed threshold the tail probability converges under $\ell^1$ convergence of the arrays because $\tau_s/D$ is bounded. Fatou's lemma applied to the nonnegative tail difference gives lower semicontinuity of $\mathcal E$. For finite $\kappa>0$ minimize
 
 $$
-\Phi_\kappa(X)=\mathcal I(X)+\kappa C(X).
+\Phi_\kappa(X)=\mathcal I(X)+\kappa\mathcal E(X).
 $$
 
-The value at $T_\infty$ is finite. Taking a subsequence as above from a minimizing sequence gives a minimizer of finite cost. If its cell $(s,\ell)$ were zero, positivity of the margins would give positive cells $(s,j),(t,\ell)$. Subtract a small $\epsilon>0$ from each of these and add it to each of $(s,\ell),(t,j)$. Every cell going from zero to positive changes the mutual information by $\epsilon\log\epsilon+O(\epsilon)$. The terms at initially positive cells are differentiable and change by only $O(\epsilon)$. The cost also changes by $O(\epsilon)$ because only four finite products enter. This contradicts minimality.
+The value at $T_\infty$ is finite. Taking a subsequence as above from a minimizing sequence gives a minimizer with finite $\mathcal E$. If its cell $(s,\ell)$ were zero, positivity of the margins would give positive cells $(s,j),(t,\ell)$. Subtract a small $\epsilon>0$ from each of these and add it to each of $(s,\ell),(t,j)$. Every cell going from zero to positive changes the mutual information by $\epsilon\log\epsilon+O(\epsilon)$. The terms at initially positive cells are differentiable and change by only $O(\epsilon)$. By the finite change formula above, $\mathcal E$ also changes by only $O(\epsilon)$. This contradicts minimality.
 
 Thus every cell is positive and each two-by-two rectangle permits small perturbations of both signs. The vanishing derivative says that
 
@@ -211,15 +233,15 @@ $$
 
 has zero alternating sum around each rectangle. The log margins cancel by row and column. Thus all two-by-two minors of $U(s,\ell)=X(s,\ell)e^{\kappa\tau_sY_\ell}$ vanish. Fixing a pivot $(t,j)$ gives $U(s,\ell)=U(s,j)U(t,\ell)/U(t,j)$. This is a scaling with finite positive factors at every index. The [bounded comparison of factor ratios](appendix-h-native-weight-canonicality.md#ou-native-weight-unique) now identifies the unique minimizer as $T_\kappa$.
 
-Comparing with $T_\infty$ and using one strictly improving four-cell move on the positive array gives
+Using $T_\infty$ as a competitor gives the upper bound below. The lower bound is strict because a four-cell move on the positive array $T_\kappa$ can strictly decrease the nonnegative quantity $\mathcal E$. Together these give
 
 $$
-0<C(T_\kappa)-B
+0<\mathcal E(T_\kappa)
 \le\frac{\mathcal I(T_\infty)-\mathcal I(T_\kappa)}{\kappa}
 \le\frac{H(r)}{\kappa}.
 $$
 
-Strictness uses two distinct durations and two distinct heights. This proves sufficiency and gives the mean limit at infinite gain. No infinite sum of logarithms of the scaling factors or uniform positive lower bound on the kernel was needed.
+Strictness uses two distinct durations and two distinct heights. When $B<\infty$, adding the constant $\kappa B$ gives the minimization of $\mathcal I+\kappa C$, and $B<C(T_\kappa)\le B+H(r)/\kappa$. This proves sufficiency and gives the mean limit at infinite gain. No infinite sum of logarithms of the scaling factors or uniform positive lower bound on the kernel was needed.
 
 ## How the array and the mean vary with gain {#ou-raw-mean-gain}
 
@@ -270,13 +292,15 @@ Hence $\rho_\kappa(E)<p(E)$. Empty and full tails give equality, as do all tails
 
 ### Strict decrease and continuity of the mean
 
-Return to $B<\infty$. Write $C_k=C(T_k)$ and $\mathcal I_k=\mathcal I(T_k)$. For $0<k<h<\infty$ the two arrays differ and each is the unique minimizer at its gain. Evaluating each objective at the other array gives
+Write $\mathcal E_k=\mathcal E(T_k)$ and $\mathcal I_k=\mathcal I(T_k)$. For $0<k<h<\infty$ the cross ratio distinguishes the two arrays and each is the [unique minimizer](#ou-raw-mean-scaling) at its gain. Evaluating each objective at the other array gives
 
 $$
-k(C_k-C_h)<\mathcal I_h-\mathcal I_k<h(C_k-C_h).
+k(\mathcal E_k-\mathcal E_h)<\mathcal I_h-\mathcal I_k<h(\mathcal E_k-\mathcal E_h).
 $$
 
-Thus $C_k>C_h$. If $M<\infty$, comparison with the product array also gives $\mathcal I_k+kC_k<kDM$, so $C_k<DM$. If $M=\infty$, finiteness of $C_k$ already gives strict inequality.
+Thus $\mathcal E_k>\mathcal E_h$. **Given the epoch height law, the raw-time height law distinguishes all finite positive gains, even when all the means are infinite.** The margins fix the tails of the opposite-order pairing. Equal raw-time height laws would therefore give equal finite integrals of the tail differences. We can first choose the same proportions within each tie, since splitting the columns anew by the [formula for equal heights](appendix-h-native-weight-canonicality.md#ou-native-weight-ray) preserves the height law.
+
+Return to $B<\infty$. Writing $C_k=C(T_k)=B+\mathcal E_k$ gives $C_k>C_h$. If $M<\infty$, comparison with the product array also gives $\mathcal I_k+kC_k<kDM$, so $C_k<DM$. If $M=\infty$, finiteness of $C_k$ already gives strict inequality.
 
 Let $k_n\to k>0$ through finite positive gains. Array convergence and lower semicontinuity give
 
@@ -450,7 +474,7 @@ Squaring preserves strict order and ties among positive heights. The saving in a
 
 ### The excess between two sets of thresholds
 
-It remains to prove that $B^{(2)}<\infty$ implies $C_2(T_\kappa)<\infty$. The minimization used $C$. Substituting $C_2$ there would change the kernel. Fix $0<\kappa<\infty$ and write $T=T_\kappa$. For $x,y>0$ put
+It remains to prove that $B^{(2)}<\infty$ implies $C_2(T_\kappa)<\infty$. The cost variation in the minimization uses $\tau_sY_\ell$ in each cell. Replacing it by $\tau_sY_\ell^2$ would change the kernel. Fix $0<\kappa<\infty$ and write $T=T_\kappa$. For $x,y>0$ put
 
 $$
 \begin{aligned}
@@ -590,7 +614,7 @@ Finiteness follows from finite mixing and the last inequality holds for large en
 
 ## What can we identify from the mean? {#ou-raw-mean-reading}
 
-Given $L,p$ with $B<\infty$, an exact ensemble mean in the stated interval identifies one finite positive gain. If $B=\infty$ the mean cannot distinguish gains, though the cross ratio still distinguishes the arrays.
+Given $L,p$ with $B<\infty$, an exact ensemble mean in the stated interval identifies one finite positive gain. If $B=\infty$ the mean cannot distinguish gains, though the [full height law](#ou-raw-mean-gain) still can. With $p$ unknown, even the probability of every height leaves all finite positive gains possible. Of the two observations considered below, only the joint law of height and duration identifies the gain.
 
 **Inversion only on the open interval.** Suppose $B<\infty$ and write $\mathcal G$ for the inverse mean curve. For a sample average $Z_N$, report $\mathcal G(Z_N)$ only if $B/D<Z_N<M$. Even the endpoints have no corresponding finite positive gain.
 
@@ -606,8 +630,6 @@ Whenever $|Z_N-R_\kappa|<\Delta_*$, the inverse is defined and $a<\mathcal G(Z_N
 
 For the ordinary average or the capped average with $t_N\to\infty$ and $t_N\le cN$, the failure probability tends to zero pointwise. Along one independent sequence, on the probability-one event where the averages converge, the inverse is eventually defined and tends to $\kappa$ since $a,b$ can approach it arbitrarily closely. This gives no mean squared error bound for the gain.
 
-With $p$ unknown, even at fixed gain we may redistribute positive probability between the two signs at one absolute height while keeping their total fixed. By the formula for tied columns, splitting them in the new proportions changes only the column factors and gives the unique scaling for the new margins. The mean absolute ordinate is unchanged.
-
 **An unknown preparation can also leave the gain ambiguous.** Enumerate all occurrences $\ell_n$ and normalize the weights $2^{-n}/(1+Y_{\ell_n})$ for $n\ge1$. The normalizer is finite and positive and the unnormalized first moment is at most one, so this strictly positive $p$ has $M<\infty$. Choose $Y_j>M$ and mix in a small fraction $0<\epsilon<1$ of the point mass at that occurrence. The new law $p'=(1-\epsilon)p+\epsilon\delta_j$ is still strictly positive and has epoch mean $M'>M$. Mixing $T_\infty$ and $r\otimes\delta_j$ in the same proportions gives a feasible array for the new margins. Thus the new minimum cost satisfies
 
 $$
@@ -621,5 +643,71 @@ $$
 $$
 
 By the ranges and strict monotonicity of the two mean curves, the reading $z$ requires a gain below $h$ under the original preparation and above $h$ under the new one.
+
+### Which preparations give the same raw-time height law?
+
+The example matches a single number. Now require agreement at every height. Keep the [same globally normalized stationary ensemble](#ou-raw-mean-clock) with $L,r,D$ fixed and both preparation and gain unknown. Write $\mathcal Y=\{Y_\ell:\ell\in\Lambda\}$ for the attained heights and $\Lambda_y=\{\ell:Y_\ell=y\}$ for all occurrences at height $y$, counting every slot of the analytic multiplicity on both sides of the real axis. The epoch mass at this height is $p(y)=\sum_{\ell\in\Lambda_y}p_\ell$.
+
+Combine columns of equal height and call the resulting epoch and raw-time arrays $X,U$ respectively. Tied columns share the same exponential factor, so for finite positive factors $a_s,b_y$ we have
+
+$$
+\begin{aligned}
+X(s,y)&=\sum_{\ell\in\Lambda_y}T_\kappa(s,\ell)
+=a_s b_y e^{-\kappa\tau_s y},\\
+U(s,y)&=\frac{\tau_s}{D}X(s,y),\\
+d_s&=\sum_y U(s,y)=\frac{\tau_s r_s}{D},\qquad
+\nu_y=\sum_s U(s,y).
+\end{aligned}
+$$
+
+Each $\Lambda_y$ is finite. The [proportions within a tie](appendix-h-native-weight-canonicality.md#ou-native-weight-ray) give $T_\kappa(s,\ell)=X(s,y)p_\ell/p(y)$ in every row. Conversely, given a positive scaling $X$ of this form with row sums $r_s$, choose arbitrary positive shares $\theta_\ell$ at each height with $\sum_{\ell\in\Lambda_y}\theta_\ell=1$. Splitting every row of that column in these proportions simply replaces $b_y$ by $b_y\theta_\ell$. This gives the unique scaling for the preparation $p_\ell=\theta_\ell\sum_s X(s,y)$. In the [lift to addressed edges](appendix-h-native-weight-canonicality.md#ou-native-weight-lift) each legal address still receives its share $L(q,a)/r_s$. Weighting by duration takes us back to the same $U$. In particular, redistributing positive mass between signs at fixed height preserves both the mean and the entire joint law.
+
+**Height alone.** The possible laws are exactly the probability laws $\nu$ concentrated on $\mathcal Y$ with $\nu_y>0$ at every $y\in\mathcal Y$. Necessity follows from positivity of every cell of $U$. For sufficiency choose any $0<k<\infty$. On $I\times\mathcal Y$ scale the kernel $e^{-k\tau_s y}$ to row sums $d_s$ and column sums $\nu_y$, obtaining $U_k$. Both margins are strictly positive probability laws on countable sets and each kernel entry is finite and positive. Thus the proofs of [existence on countable sets](appendix-h-native-weight-canonicality.md#ou-native-weight-limit) and [uniqueness](appendix-h-native-weight-canonicality.md#ou-native-weight-unique) apply.
+
+Undo the duration weighting in each row to obtain
+
+$$
+X_k(s,y)=\frac{D}{\tau_s}U_k(s,y),\qquad
+p_k(y)=\sum_s X_k(s,y).
+$$
+
+Only the row factor changes. Each row sums to $Dd_s/\tau_s=r_s$. Summing nonnegative terms in either order gives $\sum_y p_k(y)=\sum_s r_s=1$, with every $p_k(y)$ finite and positive. We need no uniform lower bound on duration. Splitting the columns as above realizes $\nu$.
+
+Conversely, if gain $k$ produces $\nu$, the raw-time array itself is a positive scaling with these margins and hence equals $U_k$. **All inputs giving $\nu$ are obtained by taking any finite positive gain $k$ and setting $p_\ell=\theta_\ell p_k(y)$ for $\ell\in\Lambda_y$.** If two gains required the same epoch height law, we could use the same split at both, giving one preparation that produced $\nu$ at both gains. This contradicts the [strict decrease of the integrated tail difference](#ou-raw-mean-gain). The required epoch height laws are pairwise distinct even when $\sum_y y\nu_y=\infty$.
+
+### What does the full step duration add?
+
+At the same ordinary instant, suppose we also read the duration $\tau_s=-\log s$ of the current step from start to finish in known native clock units. We do not read the age or the remaining time or convert to physical seconds. Since duration identifies $s$, the observed law now gives $U(s,y)=\Pr\{\tau=\tau_s,Y=y\}$ directly.
+
+A joint probability law belongs to the model exactly when it is concentrated on the countable set $\{(\tau_s,y):s\in I,\ y\in\mathcal Y\}$, has positive mass in every such cell and row sums $d_s$, and gives the same finite positive value in the following formula for every $\tau_s<\tau_t$ and $y<z$.
+
+$$
+k=\frac{\log\!\left(\dfrac{U(s,z)U(t,y)}{U(s,y)U(t,z)}\right)}
+{(\tau_t-\tau_s)(z-y)} .
+$$
+
+For instance, take $s=5/6,\ t=2/3$ and the two smallest distinct heights. Ties in height or duration give cross ratio one and are excluded from the division. The slot $s=1$ and all other unattained readings have zero mass and require no conditioning. The limits at zero and infinite gain lie outside the parameter range.
+
+In the [cross product identity](#ou-raw-mean-gain) all row and column factors cancel, including $\tau_s/D$ in the row factor. The logarithm therefore equals $\kappa(\tau_t-\tau_s)(z-y)$. This proves necessity, and a single such rectangle determines $\kappa=k$. Conversely, the identities for all rectangles make every two-by-two minor of $V(s,y)=U(s,y)e^{k\tau_s y}$ vanish. Fix a pivot $(t,z)$. Then $V(s,y)=V(s,z)V(t,y)/V(t,z)$, also in the pivot row or column. This gives finite positive row and column factors.
+
+We can therefore undo the duration weighting row by row. Here we use [reciprocal weighting by full duration](appendix-h-native-mark-tails.md#ou-mark-duration-recovery) with only height visible in place of the occurrence label. The row sums and nonnegativity give directly
+
+$$
+\begin{aligned}
+\mathbb E_U(1/\tau)&=\sum_s d_s/\tau_s=1/D,\\
+p(y)&=D\sum_s U(s,y)/\tau_s
+=\frac{\mathbb E_U[\mathbf 1_{\{Y=y\}}/\tau]}{\mathbb E_U(1/\tau)}.
+\end{aligned}
+$$
+
+These positive masses sum to one. Splitting in any positive proportions and lifting realizes the proposed joint law, proving sufficiency. **Two inputs give the same joint law if and only if their gains agree and their masses $p(y)$ agree at every height.** The two inversion formulas give the forward implication. For the reverse implication use uniqueness of the epoch scaling with row sums $r_s$ and column sums $p(y)$. Only the splits within heights remain free.
+
+### What independent copies reveal
+
+Take one reading per [independent copy of the same global stationary ensemble](#ou-raw-mean-sampling). For either observation, every possible finite record has positive probability under every input. Even with extra randomization, the output distribution given the same record cannot concentrate on two different true values. Thus no rule at any fixed finite sample size recovers the gain or the epoch height law almost surely for all inputs. Inputs giving the same observed law even give the same distribution of the entire independent sequence, since all finite product laws agree.
+
+Along one infinite independent sequence, the [strong law](#ou-raw-mean-sampling) applied to the height indicators gives simultaneous almost sure convergence of the frequencies to their probabilities, since there are countably many heights. With durations available, fix one of the above rectangles in advance. Its four frequencies converge almost surely to their positive cell probabilities. Eventually all four are positive and the log ratio formula applied to them converges by continuity to $\kappa$, so it too is eventually positive. Withhold the gain whenever a cell is empty or the result is nonpositive. Both $1/\tau$ and each $\mathbf 1_{\{Y=y\}}/\tau$ are integrable. Substituting sample averages for expectations above gives a denominator converging to $1/D>0$, so the ratios converge almost surely to $p(y)$ simultaneously for all heights.
+
+These limits hold for each fixed input. They give no uniform precision or mean squared error bound for the gain. Repeated readings along one path with its persistent mark always return the same height $Y_\ell$.
 
 Identification here presupposes the canonical scaling of the fixed flow and the global stationary ensemble. Independent copies are an additional observation assumption. The argument does not extend to all stationary couplings with prescribed source and mark margins or select a physical edge flow, preparation, gain or master action. The [four-question balance sheet](README.md#sec-ou-0-1) remains at $4/4$ `MODEL` witnesses and $0/4$ derivations from one master connection with zero post-hoc fitting.
