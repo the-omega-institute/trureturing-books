@@ -313,6 +313,56 @@ For $x>1$, solve the disk inequality for $C$ to obtain $C\ge x+y^2/(x-1)$. At eq
 
 For $z=2+i$, the least total rapidity is $2\operatorname{arcosh}3$. At $a=b=\operatorname{arcosh}3$, the circle has $A=2$ and $B=1$, so the prescribed point occurs at $\theta=\pi/2$.
 
+**Close the path with a third boost.** In the polar decomposition $M=H O(\phi)$ of [@thm-two-boost-wigner-image], apply the inverse boost $H^{-1}$ on the left. The rest vector is represented by the identity matrix. The two forward boosts send it to $MM^{\mathsf T}=H^2$. The positive square root $H$ supplies the unique positive inverse boost $H^{-1}$ returning it to the identity. The remaining spatial rotation is $\Omega=2\phi$, with the same orientation convention as above. Write $c\ge0$ for the return rapidity. The positive matrix $H$ has determinant one and trace $2|z|$, so its eigenvalues are $e^{c/2},e^{-c/2}$ with $\cosh(c/2)=|z|$. Count all three lengths in $P=a+b+c$.
+
+::: {.theorem #thm-three-boost-signed-slice title="Signed angles at a fixed budget and return rapidity" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.signed_slice_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.inverse_slice D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.right_tip_slice"}
+Fix $P\ge0$ and $c\ge0$. Such a closed path exists exactly when $2c\le P$. Put $C=\cosh((P-c)/2)$ and $r=\cosh(c/2)$. When $2c\le P$, the attainable signed angles are exactly those satisfying
+$$
+|\Omega|\le 2\arccos\!\left(\frac{r^2+C}{(C+1)r}\right).
+$$
+If $2c<P$, set $x=r\cos(\Omega/2)$, $y=r\sin(\Omega/2)$, and
+$$
+D=x-\frac{y^2}{C-x},\qquad d=2\operatorname{arcosh}D,\qquad
+A=\frac{C+D}{2},\quad B=\frac{C-D}{2}.
+$$
+The two forward magnitudes are $(P-c+d)/2$ and $(P-c-d)/2$ in either order. Their relative direction is fixed modulo $2\pi$ by $\cos\theta=(x-A)/B$ and $\sin\theta=y/B$. If $2c=P$, then $\Omega=0$ and every split of $P-c$ is possible. Two nonzero forward boosts must align. A zero forward boost leaves the angle parameter free.
+:::
+
+::: {.proof #pf-three-boost-signed-slice}
+Left multiplication by $H^{-1}$ leaves the spin rotation $O(\phi)$. On the circle $x^2+y^2=r^2$, the disk condition in [@thm-two-boost-rapidity-disk] reduces to $(C+1)x\ge r^2+C$. The forward rapidity sum is $P-c=a+b\ge0$. Under this condition, the circle meets the disk exactly when $r\le C$. Both $c/2$ and $(P-c)/2$ are nonnegative, so monotonicity of $\cosh$ makes this equivalent to $2c\le P$. The allowed points on that circle give the stated interval. For $r<C$, one has $x<C$ and the inverse disk formula recovers $D$. Then $B>0$ and the circle parametrization gives the direction. For $r=C$, only the right endpoint of the disk remains, so the right endpoint conditions apply. At zero return rapidity with $P>0$, the same inverse gives $D=1$, $a=b=P/2$ and $\theta\equiv\pi\pmod{2\pi}$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-three-boost-total-rotation title="Largest signed rotation under a total rapidity budget" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.total_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.endpoint_equality"}
+At fixed $P\ge0$, the attainable angles fill $[-\Omega_*,\Omega_*]$, where
+$$
+\Omega_*=2\arccos\!\left(\frac{3R^2-1}{2R^3}\right)
+=4\arctan\!\sqrt{\tanh(P/4)\tanh^3(P/12)},\qquad R=\cosh(P/6).
+$$
+For $P>0$, the two endpoint angles occur exactly at the realizations with $a=b=c=P/3$. Every intermediate angle is already attainable with $c=P/3$. For $P=0$, all three magnitudes and the rotation are zero.
+:::
+
+::: {.proof #pf-three-boost-total-rotation}
+Let $T=P/2$ and $u=c/2$. The argument of the inverse cosine in the fixed-return bound is
+$$
+F(u)=\frac{\cosh^2 u+\cosh(T-u)}{(1+\cosh(T-u))\cosh u},
+\qquad 0\le u\le T/2 .
+$$
+For $P>0$, differentiate and factor.
+
+$$
+F'(u)=\frac{\sinh u\,\sinh((3u-T)/2)\,\sinh T}
+{2\cosh^2 u\,\cosh^3((T-u)/2)}.
+$$
+
+On the interior of the allowed interval, the sign is that of $\sinh((3u-T)/2)$. Thus $F$ has its unique minimum at $u=T/3$. The two endpoint angles at this return length lie on the boundary of the forward disk, so its inverse gives $D=1$ and hence $a=b$. Substituting $u=T/3$ gives $F=(3R^2-1)/(2R^3)$. The half-angle identity for the inverse cosine, with $\tanh(3x)=(3\tanh x+\tanh^3 x)/(1+3\tanh^2 x)$ at $x=P/12$, gives the arctangent form. The full proof is checked by the Lean kernel.
+:::
+
+The hyperbolic area of the rapidity triangle gives the magnitude of the rotation (Rhodes and Semon, Eq. (113b)).[^rhodes-semon-wigner] At fixed perimeter $P$, the equilateral triangle maximizes that area (Hirsch et al., Proposition 3.7).[^hirsch-hyperbolic-polygons]
+
+[^rhodes-semon-wigner]: Rhodes, John A., and Mark D. Semon. 2004. “Relativistic Velocity Space, Wigner Rotation, and Thomas Precession.” *American Journal of Physics* 72 (7), 943–960. [10.1119/1.1652040](https://doi.org/10.1119/1.1652040).
+
+[^hirsch-hyperbolic-polygons]: Hirsch, Jack, Kevin Li, Jackson Petty, and Christopher Xue. 2021. “Certain Hyperbolic Regular Polygonal Tiles are Isoperimetric.” *Geometriae Dedicata* 214, 65–77. [10.1007/s10711-021-00605-2](https://doi.org/10.1007/s10711-021-00605-2).
+
 ## 17.4 Worldline segments and proper time {#sec-proper-time-segments}
 
 In axiomatic treatments of spacetime geometry, [@prop-null-cone-rigidity] is frequently packaged in existential form: any real quadratic form vanishing on the Minkowski null cone is a scalar multiple of $\operatorname{minkowski}_d$.
