@@ -130,7 +130,7 @@ $$
 若 $n=d+1$ 且 $d\ge3$，令 $s=(-1)^{d-1}$。同样的两个差先给出 $Z$，再给出 $X$。
 
 $$
-Z=s\,2^{n-2}\Delta_0,\qquad
+Z=s\cdot 2^{n-2}\Delta_0,\qquad
 X=\frac{2^n\Delta_1-4(d-1)Z}{2d(d-2)}.
 $$
 
@@ -145,15 +145,17 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-::: {.theorem #thm-hadamard-four-cycle-rank-one title="四点环的首次碰撞使响应降为秩一" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.four_cycle_three_step_failure D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.result"}
-当 $p=4$、$n=3$ 时，镜像响应的秩为一。单位硬币态达到最大几何纠缠当且仅当 $Z=0$。实硬币态 $(1,1)/\sqrt2$ 也达到最大值。
+::: {.theorem #thm-hadamard-four-cycle-rank-one title="四点环首次碰撞时的秩一响应" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.four_cycle_three_step_failure D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.result"}
+当 $p=4$、$n=3$ 时，镜像响应的秩为一。单位硬币态达到最大几何纠缠当且仅当 $Z=0$。因此存在两条圆偏振射线之外的最优射线。
 :::
 
 ::: {.proof #pf-hadamard-four-cycle-rank-one}
-此时 $d=2$、$s=-1$。同样的路径求和给出两个可达左移模式位置的概率差 $\Delta_0=-Z/2$、$\Delta_1=Z/2$。其余位置的响应行均为零。因此所有镜像方程都归结为 $Z=0$。上述实硬币态的两个分量等模，相对相位为零。
+此时 $d=2$、$s=-1$。同样的路径求和给出两个可达左移模式位置的概率差 $\Delta_0=-Z/2$、$\Delta_1=Z/2$。其余位置的响应行均为零。因此所有镜像方程都归结为 $Z=0$。
 
 完整证明由 Lean 内核检查。
 :::
+
+单位实硬币态 $(1,1)/\sqrt2$ 的两个分量等模，所以 $Z=0$，且相对相位为零。它给出了圆偏振射线之外的一个最优例子。
 
 在理解 [@lemma-symmetric-coin-walk] 时，必须严格划清两条概念边界：
 

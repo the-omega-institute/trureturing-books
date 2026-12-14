@@ -130,7 +130,7 @@ $$
 At $n=d+1$ with $d\ge3$, put $s=(-1)^{d-1}$. The same differences recover $Z$ and then $X$:
 
 $$
-Z=s\,2^{n-2}\Delta_0,\qquad
+Z=s\cdot 2^{n-2}\Delta_0,\qquad
 X=\frac{2^n\Delta_1-4(d-1)Z}{2d(d-2)}.
 $$
 
@@ -145,15 +145,17 @@ At $n=d+1$, a second right-move count reaches $x_0$. Its unique path starts with
 The full proof is checked by the Lean kernel.
 :::
 
-::: {.theorem #thm-hadamard-four-cycle-rank-one title="Rank drops at the first collision on four sites" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.four_cycle_three_step_failure D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.result"}
-At $p=4$ and $n=3$, the mirror response has rank one. A unit coin maximizes the geometric entanglement exactly when $Z=0$. The unit real coin $(1,1)/\sqrt2$ is one maximizer.
+::: {.theorem #thm-hadamard-four-cycle-rank-one title="Rank one at the first collision on four sites" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.four_cycle_three_step_failure D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.result"}
+At $p=4$ and $n=3$, the mirror response has rank one. A unit coin maximizes the geometric entanglement exactly when $Z=0$. In particular, there is a maximizing ray outside the two circular rays.
 :::
 
 ::: {.proof #pf-hadamard-four-cycle-rank-one}
-Here $d=2$ and $s=-1$. The two accessible left-mode sites give $\Delta_0=-Z/2$ and $\Delta_1=Z/2$ by the same path sum. At every other site the response row is zero. Thus all mirror equations reduce to $Z=0$. The stated real coin has equal component moduli and relative phase zero.
+Here $d=2$ and $s=-1$. The two accessible left-mode sites give $\Delta_0=-Z/2$ and $\Delta_1=Z/2$ by the same path sum. At every other site the response row is zero. Thus all mirror equations reduce to $Z=0$.
 
 The full proof is checked by the Lean kernel.
 :::
+
+The unit real coin $(1,1)/\sqrt2$ has equal component moduli, so $Z=0$, and relative phase zero. It therefore gives a concrete maximizer outside the two circular rays.
 
 Two strict boundaries apply to [@lemma-symmetric-coin-walk]:
 
