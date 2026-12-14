@@ -111,7 +111,7 @@ $$
 \end{cases}
 $$
 
-At each cutoff the settings attaining equality are still admitted. For $\tau>\tau_{\max}$ the menu is empty and the nonempty-query definition of $\rho$ is inapplicable. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, the optimal full-spectrum call budget has geometric factor $h^{-4}$ on the first branch and $h^{-6}$ on both higher branches. With $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*\sim\gamma^{-1}$. [Frozen-RH Cayley preparation](#ou-native-rational-cayley-square)
+At each cutoff the settings attaining equality are still admitted. For $\tau>\tau_{\max}$ the menu is empty and the nonempty-query definition of $\rho$ is inapplicable. On each nonempty branch the optimal full-spectrum call budget has geometric factor of order $(\rho-\eta)^{-2}$ for every $0\le\eta<\rho$, using the exact threshold $\rho$. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, this is of order $h^{-4}$ on the first branch and $h^{-6}$ on both higher branches. With $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*\sim\gamma^{-1}$. [Frozen-RH Cayley preparation](#ou-native-rational-cayley-square)
 
 ### The guard cutoffs
 
@@ -204,7 +204,56 @@ g_\eta=\big((2+\sqrt2)dt-\sqrt2\,\eta\big)_+ +O(dt^2)
 \qquad (\eta=O(dt)).
 $$
 
-On the highest branch, if $X\ge1/2$, the $j$ row gives $g_\eta\ge 3dt-\sqrt3\,\eta-O(dt^2)$. Otherwise $Y\ge\sqrt3/2-O(t^2)$ and the $k$ row gives $g_\eta\ge\sqrt3\,dt-\eta-O(dt^2)$. At $\eta=\rho$ the gap $g_\rho$ is zero, which proves the two angular lower bounds. At a fixed fraction below $\rho$, the scalar lower bounds and trial frames give $g_\eta\asymp d$ on the lowest branch and $g_\eta\asymp dt$ on the other two. The signed spectral estimate with the fixed full positive zero law and one fixed left frame per world then gives the stated call factors. The sufficient finite-height estimate uses scalar precision $g_\eta/16$ and the cutoff from the same signed comparison.
+On the highest branch, if $X\ge1/2$, the $j$ row gives $g_\eta\ge 3dt-\sqrt3\,\eta-O(dt^2)$. Otherwise $Y\ge\sqrt3/2-O(t^2)$ and the $k$ row gives $g_\eta\ge\sqrt3\,dt-\eta-O(dt^2)$. In both higher branches, setting $\eta=\rho$ makes $g_\rho=0$ and gives the matching lower bounds for $\rho$.
+
+### Scalar separation up to the exact angular threshold
+
+On the highest branch put $\lambda=\eta/(dt)$. Uniformly on bounded ranges of $\lambda\ge0$,
+
+$$
+g_\eta=dt\,\left(1+(1-\lambda)\sqrt{2-(1+\lambda)^{-2}}\right)_+ + O(dt^2).
+$$
+
+Normalize $(X,Y)$ to $(x_1,y_1)=(\cos\theta,\sin\theta)$ with $0\le\theta\le\pi/2$. Each coordinate changes by $O(t^2)$. The identities $S_j=\sqrt{B_{ij}^2+Y^2}$ and $S_k=\sqrt{B_{ij}^2+X^2}$ give $S_j=y_1+O(t)$ and $S_k=x_1+O(t)$ even near a pole. Divide both row inequalities by $dt$. Together with nonnegativity they bound $g_\eta/(dt)$ below by the minimum over $\theta$ of the following expression, up to $O(t)$.
+
+$$
+\max(0,\,2x_1+2-2\lambda y_1,\,2y_1-2\lambda x_1).
+$$
+
+Taking $A=B$ to rotate about $i$ through $\theta$ gives the matching upper bound. For inputs tending to $j$, the largest skew magnitude in the two rows is $(2x_1+2)t+O(t^2)$ and $2y_1t+O(t^2)$, respectively. The polar sines in the two rows are $y_1+O(t)$ and $x_1+O(t)$. Inputs tending to $k$ have center discrepancy $O(dt^2)$. At each query the scalar discrepancy between the flat center and either curved center is $d|N^{\mathsf T}BKV|+O(d^2)$. For a center at polar angle $p$, either endpoint of its scalar interval moves by $\eta\sin p+O(\eta^2)$. A clipped endpoint occurs within angular distance $\eta$ of a pole, where $\eta\sin p=O(\eta^2)$, so the estimate holds there as well. These endpoint movements give the displayed maximum as the leading scalar gap for the trial frames.
+
+The first signed term decreases and the second increases with $\theta$. They meet at $y_1-x_1=(1+\lambda)^{-1}$, with $\theta=\pi/2$ at $\lambda=0$. Their average is $1+(1-\lambda)(x_1+y_1)$, and $x_1+y_1=\sqrt{2-(1+\lambda)^{-2}}$. Taking the positive part gives the formula. Its leading profile first vanishes at $\lambda=\sqrt3$. A fixed fractional distance below the exact threshold gives $g_\eta\asymp dt$ on each higher branch.
+
+To estimate the gap up to the exact threshold, put $e=\rho-\eta>0$ and $\xi=e/(dt)$. At frames minimizing $\rho$, every angular discrepancy is at most $2\rho$, so the cosine Lipschitz bound gives $g_\eta\le2e$. At frames minimizing $g_\eta$, the two row inequalities now give
+
+$$
+2|B_{Ej}|+r_E-2c\sqrt{1-B_{Ej}^2}\le O(t+\xi),\qquad E=j,k,
+$$
+
+where $c=1+\sqrt2$ on the middle branch and $c=\sqrt3$ on the highest branch. This uses $\eta/(dt)\le\rho/(dt)=c+O(t)$. The function $2u+r_E-2c\sqrt{1-u^2}$ on $[0,1]$ increases by at least twice the increase of its argument. On the middle branch both roots are $1/\sqrt2$. On the highest branch the roots are $1/2,\sqrt3/2$ in row order $j,k$. Thus $X,Y$ are each at most their respective roots plus $O(t+\xi)$. The squared roots sum to one and $X^2+Y^2=1-O(t^2)$, so both coordinates are also at least their roots minus $O(t+\xi)$. This argument applies to angular minimizing frames at $\eta=\rho$ with $\xi=0$.
+
+Since $Bi$ lies within $O(t)$ of $\pm i$, the $j,k$ block $C$ of $B$ satisfies $C^{\mathsf T}C=I+O(t^2)$. The orthogonal matrix $C(C^{\mathsf T}C)^{-1/2}$ differs from $C$ by $O(t^2)$. In a two-dimensional orthogonal matrix the two diagonal magnitudes coincide, as do the two off-diagonal magnitudes. All centers for input and analyzer axes tending to $j,k$ are within $O(t)$ of the corresponding entries of $C$. Indeed this holds for the curved centers by the setting expansions, and the flat center differs from either curved center by $O(dt)$. The polar sines, including the sine of each pair's polar midpoint, are consequently $1/\sqrt2+O(t+\xi)$ on the middle branch and between $1/2-O(t+\xi)$ and $\sqrt3/2+O(t+\xi)$ on the highest branch, for small fixed $\xi$. In this range the centers stay away from both poles.
+
+At a query with ordered polar angles $p_-\le p_+$ the gap is zero for $p_+-p_-\le2\eta$. Otherwise it is exactly $2\sin((p_-+p_+)/2)\sin((p_+-p_-)/2-\eta)$. At a scalar minimizing pair of frames some query has angular discrepancy at least $2\rho$, which gives the lower estimates. At an angular minimizing pair all queries have discrepancy at most $2\rho$, which gives the upper estimates with $\xi=0$ in the sine bounds. For $0<\xi$ bounded by a sufficiently small fixed constant this yields
+
+$$
+\begin{aligned}
+g_\eta/e&=\sqrt2+O(t+\xi) &&\text{on the middle branch},\\
+1-O(t+\xi)&\le g_\eta/e\le\sqrt3+O(t) &&\text{on the highest branch}.
+\end{aligned}
+$$
+
+On the middle branch, when $\xi\ge\sqrt t$ the positive-part formula and $\rho=(1+\sqrt2)dt+O(dt^2)$ give $g_\eta/e=\sqrt2+O(\sqrt t)$. When $\xi<\sqrt t$ the estimate near the threshold gives the same error. Thus $\sqrt2+O(\sqrt t)$ holds uniformly for all $0\le\eta<\rho$ on this branch. On the highest branch the estimates near and away from the threshold together give $g_\eta\asymp e$.
+
+On the lowest branch put $\zeta=e/d$. The bound $g_\eta\le2e$, the inequality $\eta\le\rho$ and the row estimate at scale $d$ give, for every row at a scalar minimizing frame,
+
+$$
+M\le\sqrt{3/5}\sqrt{M^2+z_0^2}+O(t+\zeta).
+$$
+
+Squaring gives $M^2\le(3/2)z_0^2+O(t+\zeta)$. Since $1-z_0^2\le2M^2$, every row satisfies $z_0^2\ge1/4-O(t+\zeta)$. The last column has unit norm, so each $z_0^2$ is at most $1/2+O(t+\zeta)$. Every entry of $B$ therefore has square at most $3/4+O(t+\zeta)$. All input and analyzer axes lie within $O(t)$ of signed coordinate axes, so the curved scalar centers inherit the resulting bound away from the poles. The flat center differs from the curved center by $O(d)$, giving a sine of at least $1/2-O(t+\zeta)$ at the polar midpoint. Apply the exact interval formula at a query with angular discrepancy at least $2\rho$ in the scalar minimizing frames. It gives $g_\eta/e\ge1-O(t+\zeta)$ and thus $g_\eta\asymp e$ near the threshold. When $\zeta$ exceeds a fixed positive constant, the preceding low-branch scalar lower bound gives $g_\eta\asymp d\asymp e$.
+
+The optimal full-spectrum call budget on all three nonempty branches is therefore $\Theta(\log(1/\alpha)/(b^2T_*e^2))$, where $\alpha$ is the worst-case error probability and $b,T_*$ have the scope and meaning of the spectral calibration. At finite height the upper bound uses the sufficient cutoff for the same comparison. At scalar precision $g_\eta/16$ this condition takes the form $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$, with $s$ and $0<\vartheta<1$ from the calibration. [Finite signed queries](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [Spectral calibration](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
 
 ## The projected comparison of a right pair and its second arc {#ou-native-one-versus-two-projection-angle}
 
