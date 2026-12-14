@@ -1,6 +1,6 @@
 # 有限 Legendre 截断的 Racah 格点 {#sec-ou-cauchy-racah-grid}
 
-考虑 Cauchy 截断的有限 Legendre 尾部。设秩为 $k\ge1$，$X,Y$ 为缩放尾部坐标中到右端点的距离。取 $P_i(1)=1$，正算子的核为
+[不等长 Cauchy 角块](appendix-h-cauchy-unequal-corner.md#sec-ou-cauchy-unequal-corner)与有限 Legendre 尾部描述截断的不同性质。这里考察有限 Legendre 尾部。设秩为 $k\ge1$，$X,Y$ 为缩放尾部坐标中到右端点的距离。取 $P_i(1)=1$，正算子的核为
 
 $$
 K_k(X,Y)=\sum_{i=0}^{k-1}\frac{2i+1}{k^2}\,
@@ -20,7 +20,7 @@ $$
 
 在格点上，这就是 [Lean 定义的 Racah 值](lean:D5/S3/Quantum/Algebra/ZeitlinSixJ/Racah.racahPolynomial)，是三个自然数指标的有理函数。因为 $k^{2r}N_{k,r}(z_i)=\prod_{j=0}^{r-1}(i-j)(i+j+1)$，当 $i\ge r$ 时等于 $(i+r)!/(i-r)!$，当 $i<r$ 时为零。对 $r<k$，还成立 $1/(k^{2r}D_{k,r})=k(k-r-1)!/(k+r)!$。
 
-这族多项式是经典 Racah 多项式在参数 $(-k,k,0,0)$ 与未缩放变量 $i(i+1)$ 下的特例。终止级数与经典离散范数也给出这一归一化。[DLMF Racah 多项式公式](https://dlmf.nist.gov/18.26.E3) · [DLMF 离散权重与范数](https://dlmf.nist.gov/18.25#iii)
+当 $k\ge2$ 时，这族多项式是经典 Racah 多项式在参数 $(-k,k,0,0)$、格点规模 $N=k-1$ 与未缩放变量 $i(i+1)$ 下的特例。终止级数与经典离散范数也给出这一归一化。[DLMF Racah 多项式公式](https://dlmf.nist.gov/18.26.E3) · [DLMF 离散权重与范数公式 18.25.9–12](https://dlmf.nist.gov/18.25#iii)
 
 ::: {.theorem #thm-ou-cauchy-racah-grid-orthogonality lean="D5/S3/Quantum/Algebra/ZeitlinSixJ/GridNormalization.racah_grid_orthogonality" title="有限格点上的 Racah 正交性"}
 
@@ -42,6 +42,8 @@ $$
 
 对角项可由一个矩阵交换关系求出。设 $M_{ni}=R_n(z_i)$，$W$ 为对角元 $2i+1$ 构成的对角矩阵。恒等式 $\binom nr\binom{n+r}{r}=k^{2r}N_{k,r}(z_n)/(r!)^2$ 表明 $M$ 对称，其第零行与第零列均为一。设 $H=MWM$，由上面的正交性可知 $H$ 为对角矩阵。矩阵 $W^{1/2}MW^{1/2}$ 的平方是 $WH$。矩阵与自身的平方交换，而前者的 $(0,n)$ 元非零，故比较交换关系的 $(0,n)$ 元得到 $(WH)_{nn}=(WH)_{00}$。后者等于 $\sum_{i<k}(2i+1)=k^2$，除以 $2n+1$ 即得对角项。Lean 证明用有理矩阵 $MW$ 得到同一交换关系。
 
+完整证明由 Lean 内核检查。
+
 :::
 
 相对于概率测度 $\nu_k$，$R_n$ 的带权平方范数为 $1/(2n+1)$。当 $k=1$ 时，格点测度只有一个单位原子，且 $R_0=1$。由于 $N_{k,n}$ 为首一多项式，$R_n$ 的最高次项系数为 $(-1)^n\binom{2n}{n}/D_{k,n}$。相应首一格点多项式的平方范数为
@@ -50,4 +52,4 @@ $$
 \frac{D_{k,n}^{\,2}}{(2n+1)\binom{2n}{n}^2}.
 $$
 
-对 $[0,1]$ 上的均匀概率测度，相应首一多项式的范数来自平移 Legendre 多项式 $P_n(1-2z)$，公式等同于将 $D_{k,n}$ 取为一。比值 $D_{k,n}^2$ 给出有限格点对正宽度趋零时谱首项系数的贡献。
+对 $[0,1]$ 上的均匀概率测度，相应首一多项式的范数来自平移 Legendre 多项式 $P_n(1-2z)$，公式等同于将 $D_{k,n}$ 取为一。有限与连续两种首一多项式的平方范数之比为 $D_{k,n}^2$。这个比值给出后续比较两个窗算子所用的格点归一化。
