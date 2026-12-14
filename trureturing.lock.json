@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e72d3574a610380e83d973af970e93a28702239a",
-  "pinned_at": "2026-12-14T14:16:34Z",
+  "pinned_at": "2026-12-14T14:51:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -38421,6 +38421,84 @@
       "statement_id": "sha256:e120add755347585d680a4425178d4ff8762c28eaa13ac661aaec50ee69bea6b",
       "line": 359,
       "signature": "theorem tensorHermBasis_apply (m k : ℕ) (i : HermitianIndex m (Fin 2)) (j : HermitianIndex k (Fin 2)) : tensorHermBasis m k (i, j) = productObservable (complexHermBasis m i) (complexHermBasis k j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.blind_iff": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.blind_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 251,
+      "signature": "theorem blind_iff (e : Edges) (he : e.Short) : measure e = ⟨0, 0, 0⟩ ↔ e.a = 0 ∨ e.b = 0 ∨ e.kappa = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_readings": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.inverse_readings",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 141,
+      "signature": "theorem inverse_readings (e : Edges) (he : e.Positive) : recover (measure e) = (Real.cos e.a, Real.cos e.b, e.kappa)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_stable": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.inverse_stable",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 539,
+      "signature": "theorem inverse_stable : StableOnShort recover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.omission_fibers": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.omission_fibers",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 353,
+      "signature": "theorem omission_fibers : ShortOmissionFibers measure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.positive_image": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.positive_image",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 238,
+      "signature": "theorem positive_image (r : Readings) : PositiveImage r ↔ ∃ e : Edges, e.Positive ∧ measure e = r ∧ e.a = Real.arccos r.cosFirst ∧ e.b = Real.arccos r.cosSecond",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Gauge/ConstantSU2Plaquette.short_image": {
+      "module": "D5/S3/Quantum/Gauge/ConstantSU2Plaquette",
+      "name": "D5.S3.Quantum.Gauge.ConstantSU2Plaquette.short_image",
+      "kind": "theorem",
+      "statement_id": "sha256:1ff78be9cb5b76ca277901e178557a4d81053b8c5210a0910c40fc23a7bc71ad",
+      "line": 269,
+      "signature": "theorem short_image (r : Readings) : (r = ⟨0, 0, 0⟩ ∨ PositiveShortImage r) ↔ ∃ e : Edges, e.Short ∧ measure e = r",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
