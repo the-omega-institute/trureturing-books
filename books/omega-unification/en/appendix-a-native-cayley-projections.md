@@ -111,7 +111,7 @@ $$
 \end{cases}
 $$
 
-At each cutoff the settings attaining equality are still admitted. For $\tau>\tau_{\max}$ the menu is empty and the nonempty-query definition of $\rho$ is inapplicable. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, the optimal full-spectrum call budget has geometric factor $h^{-4}$ on the first branch and $h^{-6}$ on both higher branches. Throughout the two higher branches the factor is of order $(\rho-\eta)^{-2}$ for every $0\le\eta<\rho$, using the exact threshold $\rho$. With $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*\sim\gamma^{-1}$. [Frozen-RH Cayley preparation](#ou-native-rational-cayley-square)
+At each cutoff the settings attaining equality are still admitted. For $\tau>\tau_{\max}$ the menu is empty and the nonempty-query definition of $\rho$ is inapplicable. On each nonempty branch the optimal full-spectrum call budget has geometric factor of order $(\rho-\eta)^{-2}$ for every $0\le\eta<\rho$, using the exact threshold $\rho$. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, this is of order $h^{-4}$ on the first branch and $h^{-6}$ on both higher branches. With $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*\sim\gamma^{-1}$. [Frozen-RH Cayley preparation](#ou-native-rational-cayley-square)
 
 ### The guard cutoffs
 
@@ -206,7 +206,7 @@ $$
 
 On the highest branch, if $X\ge1/2$, the $j$ row gives $g_\eta\ge 3dt-\sqrt3\,\eta-O(dt^2)$. Otherwise $Y\ge\sqrt3/2-O(t^2)$ and the $k$ row gives $g_\eta\ge\sqrt3\,dt-\eta-O(dt^2)$. In both higher branches, setting $\eta=\rho$ makes $g_\rho=0$ and gives the matching lower bounds for $\rho$.
 
-### Scalar separation on the higher branches
+### Scalar separation up to the exact angular threshold
 
 On the highest branch put $\lambda=\eta/(dt)$. Uniformly on bounded ranges of $\lambda\ge0$,
 
@@ -245,7 +245,15 @@ $$
 
 On the middle branch, when $\xi\ge\sqrt t$ the positive-part formula and $\rho=(1+\sqrt2)dt+O(dt^2)$ give $g_\eta/e=\sqrt2+O(\sqrt t)$. When $\xi<\sqrt t$ the estimate near the threshold gives the same error. Thus $\sqrt2+O(\sqrt t)$ holds uniformly for all $0\le\eta<\rho$ on this branch. On the highest branch the estimates near and away from the threshold together give $g_\eta\asymp e$.
 
-The optimal full-spectrum call budget on both higher branches is therefore $\Theta(\log(1/\alpha)/(b^2T_*e^2))$, where $\alpha$ is the worst-case error probability and $b,T_*$ have the scope and meaning of the spectral calibration. On the lowest branch a fixed fractional distance below the threshold still gives $g_\eta\asymp d$. At finite height the upper bound uses the sufficient cutoff for the same comparison. At scalar precision $g_\eta/16$ this condition on the higher branches takes the form $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$, with $s$ and $0<\vartheta<1$ from the calibration. [Finite signed queries](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [Spectral calibration](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
+On the lowest branch put $\zeta=e/d$. The bound $g_\eta\le2e$, the inequality $\eta\le\rho$ and the row estimate at scale $d$ give, for every row at a scalar minimizing frame,
+
+$$
+M\le\sqrt{3/5}\sqrt{M^2+z_0^2}+O(t+\zeta).
+$$
+
+Squaring gives $M^2\le(3/2)z_0^2+O(t+\zeta)$. Since $1-z_0^2\le2M^2$, every row satisfies $z_0^2\ge1/4-O(t+\zeta)$. The last column has unit norm, so each $z_0^2$ is at most $1/2+O(t+\zeta)$. Every entry of $B$ therefore has square at most $3/4+O(t+\zeta)$. All input and analyzer axes lie within $O(t)$ of signed coordinate axes, so the curved scalar centers inherit the resulting bound away from the poles. The flat center differs from the curved center by $O(d)$, giving a sine of at least $1/2-O(t+\zeta)$ at the polar midpoint. Apply the exact interval formula at a query with angular discrepancy at least $2\rho$ in the scalar minimizing frames. It gives $g_\eta/e\ge1-O(t+\zeta)$ and thus $g_\eta\asymp e$ near the threshold. When $\zeta$ exceeds a fixed positive constant, the preceding low-branch scalar lower bound gives $g_\eta\asymp d\asymp e$.
+
+The optimal full-spectrum call budget on all three nonempty branches is therefore $\Theta(\log(1/\alpha)/(b^2T_*e^2))$, where $\alpha$ is the worst-case error probability and $b,T_*$ have the scope and meaning of the spectral calibration. At finite height the upper bound uses the sufficient cutoff for the same comparison. At scalar precision $g_\eta/16$ this condition takes the form $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$, with $s$ and $0<\vartheta<1$ from the calibration. [Finite signed queries](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [Spectral calibration](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
 
 ## The projected comparison of a right pair and its second arc {#ou-native-one-versus-two-projection-angle}
 

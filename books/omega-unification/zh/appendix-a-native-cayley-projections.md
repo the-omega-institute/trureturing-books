@@ -111,7 +111,7 @@ $$
 \end{cases}
 $$
 
-在每个分界处，取等的门址仍获准。若 $\tau>\tau_{\max}$，查询集合为空，规定查询非空的 $\rho$ 定义不适用。固定 $0<\epsilon<1$，误差至多为 $(1-\epsilon)\rho$ 时，最优全谱调用量的几何因子在第一支为 $h^{-4}$，在较高两支均为 $h^{-6}$。在较高两支，任意 $0\le\eta<\rho$ 的几何因子都是 $(\rho-\eta)^{-2}$ 阶，其中 $\rho$ 取实际阈值。取 $t=1/m$，其中 $m$ 为最接近 $2\gamma$ 的奇整数，则 $h\sim\gamma^{-1}$ 且 $\tau_*\sim\gamma^{-1}$。[冻结 RH 的 Cayley 制备](#ou-native-rational-cayley-square)
+在每个分界处，取等的门址仍获准。若 $\tau>\tau_{\max}$，查询集合为空，规定查询非空的 $\rho$ 定义不适用。任意非空支中，最优全谱调用量的几何因子对所有 $0\le\eta<\rho$ 均为 $(\rho-\eta)^{-2}$ 阶，其中 $\rho$ 取实际阈值。固定 $0<\epsilon<1$，误差至多为 $(1-\epsilon)\rho$ 时，该因子在第一支为 $h^{-4}$，在较高两支均为 $h^{-6}$。取 $t=1/m$，其中 $m$ 为最接近 $2\gamma$ 的奇整数，则 $h\sim\gamma^{-1}$ 且 $\tau_*\sim\gamma^{-1}$。[冻结 RH 的 Cayley 制备](#ou-native-rational-cayley-square)
 
 ### 门限余量的分界
 
@@ -206,7 +206,7 @@ $$
 
 在最高支，若 $X\ge1/2$，则 $j$ 行给出 $g_\eta\ge 3dt-\sqrt3\,\eta-O(dt^2)$。若 $X<1/2$，则 $Y\ge\sqrt3/2-O(t^2)$，而 $k$ 行给出 $g_\eta\ge\sqrt3\,dt-\eta-O(dt^2)$。在两支较高余量区间内，取 $\eta=\rho$ 使 $g_\rho=0$，得到与上界匹配的 $\rho$ 下界。
 
-### 较高余量下的标量间距
+### 标量间距与真实角阈值
 
 在最高支，令 $\lambda=\eta/(dt)$，则对有界的 $\lambda\ge0$ 一致有
 
@@ -245,7 +245,15 @@ $$
 
 在中间支，$\xi\ge\sqrt t$ 时，前面的正部公式和 $\rho=(1+\sqrt2)dt+O(dt^2)$ 将 $g_\eta/e$ 的误差控制在 $O(\sqrt t)$。在 $\xi<\sqrt t$ 时，刚得到的阈值附近估计给出同样的误差。因此 $\sqrt2+O(\sqrt t)$ 对所有 $0\le\eta<\rho$ 一致成立。最高支在阈值附近与远离阈值时的估计合在一起也给出 $g_\eta\asymp e$。
 
-由此，两支高余量的最优全谱调用量为 $\Theta(\log(1/\alpha)/(b^2T_*e^2))$，其中 $\alpha$ 为最坏情况错误概率，$b$ 与 $T_*$ 沿用谱校准的定义和假设。在最低支，固定比例低于阈值时仍有 $g_\eta\asymp d$。有限谱高下，只在同一比较的充分截断条件成立时应用上界。取标量精度 $g_\eta/16$ 后，该条件在较高两支可写为 $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$，其中 $s$ 与 $0<\vartheta<1$ 取自谱校准。 [有限有向查询](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [谱校准](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
+在最低支，设 $\zeta=e/d$。由 $g_\eta\le2e$、$\eta\le\rho$ 和尺度 $d$ 的逐行不等式，每一行都满足
+
+$$
+M\le\sqrt{3/5}\sqrt{M^2+z_0^2}+O(t+\zeta).
+$$
+
+平方后得 $M^2\le(3/2)z_0^2+O(t+\zeta)$。又因 $1-z_0^2\le2M^2$，每一行都有 $z_0^2\ge1/4-O(t+\zeta)$。末列平方和为一，所以每一行也有 $z_0^2\le1/2+O(t+\zeta)$。故 $B$ 的所有元素的平方至多为 $3/4+O(t+\zeta)$。全部输入和分析轴都距某个带号坐标轴为 $O(t)$，故弯曲标量中心的绝对值有同样的离极点界。平直中心距弯曲中心为 $O(d)$，两极角中点的正弦因而至少为 $1/2-O(t+\zeta)$。在使 $g_\eta$ 最小的标架上取极角差至少为 $2\rho$ 的查询，得到 $g_\eta/e\ge1-O(t+\zeta)$。这给出阈值附近的 $g_\eta\asymp e$。在 $\zeta$ 大于某个固定正数时，最低支的逐行间距下界给出 $g_\eta\asymp d\asymp e$。
+
+因此，三个非空支的最优全谱调用量均为 $\Theta(\log(1/\alpha)/(b^2T_*e^2))$，其中 $\alpha$ 为最坏情况错误概率，$b$ 与 $T_*$ 沿用谱校准的定义和假设。有限谱高下，只在同一比较的充分截断条件成立时应用上界。取标量精度 $g_\eta/16$ 后，该条件可写为 $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$，其中 $s$ 与 $0<\vartheta<1$ 取自谱校准。 [有限有向查询](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [谱校准](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
 
 ## 直角腿对与第二腿直走的投影比对 {#ou-native-one-versus-two-projection-angle}
 
