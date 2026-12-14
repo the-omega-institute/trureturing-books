@@ -242,6 +242,36 @@ At $\eta=2$, write the height drop as
 This follows from $D-1=4h(2-h)/(D+1)$. Since $h^+/h\to1$, the consecutive reciprocal differences $1/h_{n+1}-1/h_n$ tend to $12$. Summing and dividing by $n$ gives $1/(nh_n)\to12$, hence $ne_n^2\to1/6$.
 :::
 
+How does the critical convergence law change as the step sizes approach 2 from below? Put $T_n=n+N$ and use step size $\eta_n=2-c/T_n$ at iteration $n$. The parameter $c$ sets the approach to 2.
+
+::: {.theorem #thm-spherical-height-harmonic-rates title="Three South-Pole Convergence Rates for Harmonic Step Sizes" lean="D5/S3/Geometry/Riemannian/SphericalHeightHarmonicBasin.south_basin D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates.south_convergence_rates D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates.exists_small_coefficient"}
+Take a unit height axis $p$ and a unit start $x_0$, with $c\ge0$ and $N>c$. Iterate the normalized update above with $x_{n+1}=F_{\eta_n}(x_n)$. The orbit converges to the south pole $-p$ exactly when $x_0\ne p$. If the orbit reaches the south pole at a finite step, it stays there. For a start other than the north pole whose orbit never reaches the south pole, put $e_n=\lVert x_n+p\rVert$. Then
+
+$$
+\begin{aligned}
+T_n e_n^2&\longrightarrow (1-2c)/6 && (0\le c<1/2),\\
+T_n\log(T_n)e_n^2&\longrightarrow 1/6 &&(c=1/2),\\
+T_n^c e_n&\longrightarrow C>0 &&(c>1/2).
+\end{aligned}
+$$
+
+In the third case, if a unit direction perpendicular to $p$ exists, there are starts that never reach the south pole and have arbitrarily small positive $C$ for the same $c,N$.
+:::
+
+::: {.proof #pf-spherical-height-harmonic-rates}
+Each step fixes the north pole by [@thm-spherical-height-fixed-step]. The angular distance follows $r_{n+1}=|r_n-\arctan(\eta_n\sin r_n)|$. It decreases at every nonpolar point. At the limiting step size 2, zero is the only fixed angular distance in $[0,\pi)$. Starting below $\pi$ keeps the limit in that interval. For a non-north start whose orbit never reaches the south pole, rationalizing the exact height recurrence gives
+
+$$
+y_{n+1}=(1-c/T_n)^{-2}y_n+\beta_n,\qquad y_n=e_n^{-2},\quad\beta_n\longrightarrow 6 .
+$$
+
+Divide out the linear factor using $P_0=1$ and $P_{n+1}=(1-c/T_n)^{-2}P_n$. The error in the logarithmic increments is summable, so $K=\lim P_n/T_n^{2c}$ exists and is positive. The increments of $y_n/P_n$ are $\beta_n/P_{n+1}\sim (6/K)T_n^{-2c}$. Summing gives $y_n/P_n\sim 6T_n^{1-2c}/[K(1-2c)]$ when $2c<1$ and $y_n/P_n\sim (6/K)\log T_n$ when $2c=1$. When $2c>1$, the increments are summable and eventually positive, so $y_n/P_n$ tends to a finite positive limit. Multiplying by $P_n$ and using $e_n=y_n^{-1/2}$ gives the three rates.
+
+A unit perpendicular direction lets us choose any $r_0$ with $0<r_0<b_0$, where $b_n=\arccos(1/\eta_n)$. On $0<r_n<b_n$, the turn $\arctan(\eta_n\sin r_n)$ exceeds $r_n$ because $\eta_n\cos r_n>1$. It is less than $\eta_n r_n$. It follows that $0<r_{n+1}<(\eta_n-1)r_n\le r_n<b_n\le b_{n+1}$, so every step crosses to the other side of the south pole and the same bound applies again. Iterating yields $e_n\le r_n\le r_0/\sqrt{P_n}$. In the third case, taking the limit gives $C\le r_0/\sqrt{K}$. The full proof is checked by the Lean kernel.
+:::
+
+At $c=0$ the step stays at 2, and the first limit recovers $1/6$ from [@thm-spherical-height-convergence-rates]. At $c=1/2$ the error scale gains the factor $(\log T_n)^{-1/2}$.
+
 For steps above two, the rate of convergence to the two-cycle depends on the step size. At one exceptional step, the radial error converges quadratically and the norm error along each fixed parity converges at order four.
 
 ::: {.theorem #thm-spherical-height-two-cycle-rates title="Exact rates near the spherical height two-cycle" lean="D5/S3/Geometry/Riemannian/SphericalHeightTwoCycleRate.supercritical_orbit_rate"}
