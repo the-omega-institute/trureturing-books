@@ -468,6 +468,27 @@ $$
 
 上限活跃时 $\sigma=0$。设 $u_0>0$ 满足 $u_0^2+\lambda u_0=1$，在 $0<v<u_0$ 积分得到 $J(\lambda,0)=u_0/2+u_0^3/6$。当 $\lambda\to\infty$ 时，$u_0\to0$ 且 $\lambda u_0=1-u_0^2\to1$，故 $J(\lambda,0)\sim1/(2\lambda)$。上限不活跃时 $\lambda=0$，令 $m=\min(\sigma,1)$，在 $-m<v<1$ 积分得到 $J(0,\sigma)=2/3+m-m^3/3$。接触处取值 $2/3$，当 $\sigma\ge1$ 时，对完整法向区间上的椭圆截面积分所得的取值为 $4/3$。这些因子都适用于同一个径向根接触模型。估计允许 $t$、$W-k$ 和 $\varepsilon$ 同时趋于零。
 
+### 松弛量的条件分布
+
+次水平集体积给出可供采样的总质量。要描述这部分质量集中在哪里，沿用同一测度，并以 $H<Q+\varepsilon t^2$ 为条件。对采样深度 $0<u_1<u_2\le1$，缩放后的松弛量为 $q-r=(1-u_2)/t$。
+
+::: {.theorem #thm-app-m-nyman-contact-slack-distribution title="跨越上限接触时的条件松弛量分布" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution.moving_cap_slack_distribution"}
+沿用 [@thm-app-m-nyman-contact-sublevel-volume] 的径向根、上限、权重和样本测度。对每个 $\eta>0$，存在 $\beta>0$，使得当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，可选取一个达到下确界的极小点，适用于所有 $0<\varepsilon<\beta$。记 $s=q_*-r_*$，以 $\mu$ 表示约化剖面在该点对缩放平均亏量 $q$ 的偏导数，则 $s,\mu\ge0$ 且 $\mu s=0$。对每个这样的 $\varepsilon$，在此极小点按 [@thm-app-m-nyman-contact-sublevel-volume] 定义 $a,w,\lambda,\sigma$。令 $P$ 为条件样本测度下 $v=(q-r-s)/w$ 的分布。令 $P_{\rm ref}$ 的密度为
+$$
+\frac{(1-v^2-\lambda v)_+\mathbf 1_{\{v>-\sigma\}}}{J(\lambda,\sigma)}.
+$$
+两种分布的归一化质量均有限且为正。对任意 Borel 集 $E\subseteq\mathbb R$，都有
+$$
+|P(E)-P_{\rm ref}(E)|\le\eta.
+$$
+:::
+
+::: proof
+将上下两个比较次水平集都与同一事件 $E$ 的原像相交。角向截面仍然关于原点对称，因此角向雅可比的上下界继续适用。对参考次水平集，给定松弛量时的椭圆截面积给出其边缘密度。用下比较测度除以上比较测度的总质量，所得测度同时受两个归一化分布支配。在 $E$ 及其补集上使用这一界。即使 $J(\lambda,\sigma)$ 很小，相对体积估计仍保证该共同测度的总质量接近一。完整证明由 Lean 内核检查。
+:::
+
+估计适用于给定上限与权重在接触点的两侧，事件可以随参数变化。参考剖面保留了变化的乘子和松弛量，因此分布形状可以随阈值减小而变化。
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "03c13a1e937b632bb2d84cf2bf34bec53effada5",
-  "pinned_at": "2026-12-14T09:49:44Z",
+  "commit": "86e7d6a538d84c33288afa380a6e3377bbba696b",
+  "pinned_at": "2026-12-14T10:44:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3158,6 +3158,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution.moving_cap_slack_distribution": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlackDistribution.moving_cap_slack_distribution",
+      "kind": "theorem",
+      "statement_id": "sha256:e3dedc394a287bf5603da97ef392a621a79b68196999746d5f0967f8699d4c40",
+      "line": 566,
+      "signature": "theorem moving_cap_slack_distribution : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope.moving_cap_contact_slope": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlope.moving_cap_contact_slope",
@@ -3170,7 +3183,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSublevelVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSublevelVolume.moving_cap_sublevel_volume",
       "kind": "theorem",
-      "statement_id": "sha256:f51ea85237533af1805eb43e46b9e4d86edcb5dfe8e8f01701567fb4b9a09fb3",
+      "statement_id": "sha256:c7080648104aaeda9f24d433df342917b5bf7a1d1ee73634b734f6e4a0365afc",
       "line": 927,
       "signature": "theorem moving_cap_sublevel_volume : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
