@@ -443,6 +443,28 @@ Cauchy–Schwarz bounds the mean of $\sqrt{1-\|v_i\|^2}$ by the square root of i
 
 In the two-leg example, $T=10$, $a=0$ and $s=9/25$. Both legs have speed $3/5$, so they attain the upper endpoint $8$. To attain the lower endpoint, spend $32/5$ units of coordinate time at rest and $9/5$ units on each of two opposite null legs. The total displacement is still zero and the second moment is still $9/25$. Only the rest leg adds proper time, giving $32/5$. The straight rest worldline spends all $10$ units at rest and has $s=0$.
 
+The same velocity moments determine the fewest legs needed to realize each proper time.
+
+::: {.theorem #thm-worldline-minimal-legs title="The fewest causal legs at fixed velocity moments" lean="D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.one_leg_iff D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.two_leg_range D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.three_legs_below"}
+Count only legs of positive duration. Let $U=\sqrt{1-s}$ and suppose $a^2<s\le1$. Two legs realize exactly the normalized proper times in $[H,U]$, where
+
+$$
+H=(1-a)\sqrt{\frac{1-s}{1-2a+s}}.
+$$
+
+A value $L(a,s)\le\tau/T<H$ requires three legs. Collinear velocities suffice throughout. If $s=a^2$, the weighted velocity variance vanishes, and a single leg at velocity $m$ realizes the unique proper time.
+:::
+
+::: {.proof #pf-worldline-minimal-legs}
+Sort the two speeds as $u\le v$, and put duration fraction $p$ on the faster leg. The reverse triangle inequality gives $pv-(1-p)u\le a$, so $s=uv+(v-u)(pv-(1-p)u)\le a+(1-a)u$. When $a<s<1$, this forces even the slower leg to have speed at least $(s-a)/(1-a)$. Write $r=(s-a)/(1-a)$. Both clock factors are at most $\sqrt{1-r^2}$, and the weighted mean of their squares is $1-s$. Dividing by $\sqrt{1-r^2}$ gives $\tau/T\ge H$. When $s\le a$, the earlier lower endpoint is already $H$. When $s=1$, every positive-duration leg is null and the proper time is zero.
+
+Choose a unit vector $e$ with $m=ae$. Set $V=s-a^2$ and use signed velocities $a+b$ and $a-V/b$ along $e$, giving the first a duration fraction $V/(V+b^2)$. As $b$ varies from $\sqrt{s}-a$ to $1-a$, both velocities stay in $[-1,1]$, both moments stay fixed, and the normalized proper time varies continuously from $U$ to $H$.
+
+If $L(a,s)\le\tau/T<H$, then $a<s<1$. Choose $0\le t<r$ with $(1-s)/\sqrt{1-t^2}=\tau/T$. Assign the fraction $w=(1-s)/(1-t^2)$ to velocity $-te$ and the remaining fractions $(1-w\pm(a+wt))/2$ to velocities $\pm e$. All three durations are positive, the mean velocity is $m$, and the mean squared speed is $s$. The full proof is checked by the Lean kernel.
+:::
+
+In the outbound-and-return example, $a=0$ and $s=9/25$. The shortest proper time with two legs is $40/\sqrt{34}$, attained with a null leg and a slower leg in the opposite direction. The path with proper time $32/5$ falls below that bound and requires all three legs.
+
 ::: {.viz src="rapidity-lightcone" preset="twins" height="500"}
 **Bent 4 + 4 = 8, rest 10.** The turning point $A$ moves from $(5, 0)$ to $(5, 3)$: the ticks on the cyan path drop from 10 to 8 (4 per leg), while the thick white rest worldline keeps all 10; each tick of the outbound leg sits on one of the faint cyan hyperbolas centred at $O$.
 :::
