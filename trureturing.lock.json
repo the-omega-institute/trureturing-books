@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4ad23ed377bc550a20b80a3d804e0bd3acf24101",
-  "pinned_at": "2026-12-14T05:34:41Z",
+  "commit": "97f0215cbf7df342d4209dda6cf44bb3052c68f2",
+  "pinned_at": "2026-12-14T06:13:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1811,6 +1811,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds": {
+      "module": "D5/S3/Analytic/Fourier/CauchyUnequalCorner",
+      "name": "D5.S3.Analytic.Fourier.CauchyUnequalCorner.unequal_corner_trace_moment_bounds",
+      "kind": "theorem",
+      "statement_id": "sha256:c17f9536a2473de980e03014dba838fab61dbfca4136428af15b9001e1126627",
+      "line": 320,
+      "signature": "theorem unequal_corner_trace_moment_bounds {a m θ : ℝ} (ha : 0 < a) (hm : 0 ≤ m) {J output input : Set ℝ} (hJ : (∃ L : ℝ, m ≤ L ∧ J = Ioo 0 L ∧ θ = arctan (L/a)) ∨ (J = Ioi 0 ∧ θ = π / 2)) (hsides : (output = Ioo 0 m ∧ input = J) ∨ (output = J ∧ input = Ioo 0 m)) : ∃ (hK : MemLp (rectangularCornerKernel a output input) 2 (vol.prod vol)) (hT : IsTraceClass (integralKernelOp vol _ hK)), let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyWindowDeficit.physical_window_operator_deficit": {
       "module": "D5/S3/Analytic/Fourier/CauchyWindowDeficit",
       "name": "D5.S3.Analytic.Fourier.CauchyWindowDeficit.physical_window_operator_deficit",
@@ -3032,9 +3045,14 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
       "kind": "theorem",
-      "statement_id": "sha256:35d4ae1790095cd5f0e8d3b400425174d542e29ba889095a1aa7a81c5a43be35",
-      "line": 895,
-      "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
+      "statement_id": "sha256:55ea9b9d58dd152daf0176a4543fe860e205c0d8218caac7a7a047909b28b316",
+      "line": 948,
+      "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit.moving_cap_contact_deficit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactDeficit",
@@ -3087,9 +3105,14 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactValueLoss",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactValueLoss.moving_cap_contact_value_loss",
       "kind": "theorem",
-      "statement_id": "sha256:981e9abba4307efcbe89a33ba12da07a90a521acefe8ce469ded86aec295b193",
-      "line": 394,
-      "signature": "theorem moving_cap_contact_value_loss : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
+      "statement_id": "sha256:73f1bf6accac453569e79df94335107af476c3967070e669f6810015a3c21eb3",
+      "line": 479,
+      "signature": "theorem moving_cap_contact_value_loss : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative.normalized_outer_hessian_relative": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/OuterHessianCapRelative",
@@ -21202,6 +21225,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/FrameGeometry.strict_reunion_frames": {
+      "module": "D5/S3/Geometry/UnitQuaternions/Holonomy/StrictReunion/FrameGeometry",
+      "name": "D5.S3.Geometry.UnitQuaternions.Holonomy.StrictReunion.strict_reunion_frames",
+      "kind": "theorem",
+      "statement_id": "sha256:1939b212d2e37060187b420857cf8f2ef806dc8208191639520984bf7f12f72a",
+      "line": 755,
+      "signature": "theorem strict_reunion_frames {left middle right q₀ : Q} (hleft : Quaternion.normSq left = 1 ∧ left.re = 1/2) (hmiddle : Quaternion.normSq middle = 1 ∧ middle.re = 1/2) (hright : Quaternion.normSq right = 1 ∧ right.re = 1/2) (h₀ : Quaternion.normSq q₀ = 1) (hreunion : gate middle right (gate left middle q₀) = gate left right q₀) (h01 : pairing q₀ (gate left middle q₀) = 0) (h02 : pairing q₀ (gate left right q₀) = 0) (h12 : pairing (gate left middle q₀) (gate left right q₀) = 0) : let q₁",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
@@ -25187,6 +25223,19 @@
       "statement_id": "sha256:78757443e3942bb987fed6fa284f9c550caf1cb95915f294bc6d873ce7f92e0e",
       "line": 44,
       "signature": "theorem uniform_gate_twirl (X : Mat) : gateMean X = (X.trace / 4) • (1 : Mat)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix.exact_native_circle_radix": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.NativeCircleRadix.exact_native_circle_radix",
+      "kind": "theorem",
+      "statement_id": "sha256:3841c659a8f3e4cd1983b91674e5642f4623269bf069676443212e4ec92d58c4",
+      "line": 82,
+      "signature": "theorem exact_native_circle_radix (d B : ℕ) (hB : 2≤B) : (∀ p : ℕ, p.Prime → (p ∣ Nat.setGcd (addressCounts d : Set ℕ) ↔ onsetReached p d)) ∧ ((∃ h : ℕ, 0<h ∧ B^h ∈ addressCounts d) ↔ ∀ p : ℕ, p.Prime → onsetReached p d → p∣B) ∧ ((∃ h₀ : ℕ, ∀ h ≥ h₀, B^h ∈ addressCounts d) ↔ ∀ p : ℕ, p.Prime → onsetReached p d → p∣B)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
