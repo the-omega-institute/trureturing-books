@@ -236,6 +236,47 @@ The row $n = 1$ deserves a second look: a quarter turn about $y$ followed by a q
 
 > Two rotations do not commute, but cut fine enough, the order hardly matters: what non-commutation leaves behind fades like $1/n$.
 
+**The sharp error for two rotation axes.** Regard $a,b\in\mathbb R^3$ as angular displacement vectors. Write $K(a)x=a\times x$, $r=\lVert a+b\rVert$, and $C=\lVert a\times b\rVert$. For $n\ge1$, let $P_n=(e^{K(a)/n}e^{K(b)/n})^n$ and let $E=e^{K(a+b)}$. Use the Euclidean operator norm.
+
+::: {.theorem #thm-two-axis-trotter-sharp-error title="The sharp first-order error and reversal symmetry" lean="D5/S3/Geometry/Rotations/QuaternionOperatorNorm.tendsto_trotter_error D5/S3/Geometry/Rotations/QuaternionOperatorNorm.trotter_eq_of_cross_eq_zero D5/S3/Geometry/Rotations/QuaternionOperatorNorm.norm_trotter_error_reverse"}
+The exact first-order limit is
+$$
+\lim_{n\to\infty} n\,\lVert P_n-E\rVert
+   =\tfrac12 C\,|\operatorname{sinc}(r/2)|,\qquad
+\operatorname{sinc}(t)=
+\begin{cases}
+\sin(t)/t & t\ne0,\\
+1 & t=0 .
+\end{cases}
+$$
+Reversing the two factors preserves the error norm for every $n$. If $C=0$, then $P_n=E$ for every $n\ge1$.
+:::
+
+::: {.proof #pf-two-axis-trotter-sharp-error}
+With $h=1/n$, set $S_h=e^{hK(a)/2}e^{hK(b)}e^{hK(a)/2}$. The product $P_n$ is $S_h^n$ conjugated by $e^{hK(a)/2}$. The exponential series of $S_h$ agrees with that of $e^{hK(a+b)}$ through degree two in $h$. Telescoping across the $n$ powers gives an $O(n^{-2})$ error, since all the factors are rotations. The conjugation contributes $[K(a),E]/2$ to the limit of $n(P_n-E)$, where $[A,B]=AB-BA$. Since $E K(a) E^{-1}=K(Ea)$ and $\lVert K(v)\rVert=\lVert v\rVert$, its norm is $\lVert a-Ea\rVert/2$. If $r>0$, the component of $a$ perpendicular to $a+b$ has length $C/r$. Its chord under rotation through $r$ has length $2(C/r)|\sin(r/2)|$. If $r=0$, then $b=-a$ and the factors cancel. More generally $C=0$ makes the generators commute. For reversal, the one-step quaternion lifts have the same scalar part and their imaginary parts differ only in the sign of the component perpendicular to the plane of $a,b$. The same holds after taking powers. The target lift lies in that plane, so the two relative quaternions have equal scalar parts. For unit lifts $p,q$, the error norm is $2\lVert\operatorname{Im}(\bar p q)\rVert$, which is determined by that scalar part. The full proof is checked by the Lean kernel.
+:::
+
+Since $\operatorname{sinc}(0)=1$ and its positive zeros are the positive integer multiples of $\pi$, the limit vanishes exactly when $C=0$ or $r=2\pi m$ for a positive integer $m$.
+
+For the two quarter turns in [@ex-trotter-two-quarter-turns], $C=\pi^2/4$ and $r=\pi/\sqrt{2}$. The first-order coefficient is exactly $\frac{\pi}{2\sqrt{2}}\sin\!\left(\frac{\pi}{2\sqrt{2}}\right)$, about $0.9952$.
+
+::: {.theorem #thm-two-axis-trotter-full-turn title="The sharp second-order error at a full turn" lean="D5/S3/Geometry/Rotations/TwoAxisTrotterResonance.tendsto_resonant_trotter_error D5/S3/Geometry/Rotations/QuaternionOperatorNorm.exp_generator_full_turn"}
+If $r=2\pi m$ with $m\ge1$ an integer and $C>0$, then $E=I$ and
+$$
+\lim_{n\to\infty}n^2\,\lVert P_n-I\rVert=\frac{C^2}{24r}.
+$$
+:::
+
+::: {.proof #pf-two-axis-trotter-full-turn}
+Let $\psi_h\in[0,\pi]$ be the half-angle of the one-step quaternion lift for $h>0$. Expanding the scalar part of the product of the two lifts gives
+$$
+\cos\psi_h=\cos(hr/2)+\frac{C^2}{96}h^4+O(h^6).
+$$
+In particular $\psi_h/h\to r/2$. Factoring the difference of cosines into two sine factors and using $\sin t/t\to1$ gives $(\psi_h-hr/2)/h^3\to-C^2/(48r)$. The rotation $P_n$ has error norm $2|\sin(n\psi_{1/n})|$ relative to the identity rotation. Since $r/2=m\pi$, multiplying this error by $n^2$ gives the stated limit. The full proof is checked by the Lean kernel.
+:::
+
+For example, take $a=(2\pi,1,0)$ and $b=(0,-1,0)$. The target is a full turn and $C=2\pi$, so the second-order coefficient is $\pi/12$.
+
 ## 9.4 A Rational Six-Axis Cover and the Six-Color Lower Bound {#sec-rational-six-axis-atlas}
 
 Because two-angle coordinates $(\theta, \varphi)$ become singular at the poles and any single reference axis $\vv{a}$ leaves an orthogonal equator $\{x \in S^2 \mid \langle x, \vv{a}\rangle_{\mathbb{R}} = 0\}$ where inner-product overlap vanishes ([Chapter 1](ch01-measurement.md) and [Chapter 2](ch02-born-rule.md)), a natural topological question arises:
