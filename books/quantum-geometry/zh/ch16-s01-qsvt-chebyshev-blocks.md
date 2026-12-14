@@ -61,7 +61,7 @@ $$
 例如 $k=3$ 时，$x=\pm\sqrt3/2$ 的前三项同为 $(1/2,0,-1/2)$，第四项恰好相反。对于次数均至少为二的偶中心三项，已有的两两互素判据也给出嵌入性。[^chebyshev-recovery-embeddings]
 
 ::: {.theorem #thm-chebyshev-four-reading-inversion title="四个读数的锐界与反演" lean="D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.sharp_pivot_floor D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.reconstruct"}
-设 $\alpha=\pi/(2k+1)$、$\delta=\sin(\alpha/2)$。对 $x\in[-1,1]$，有 $\max(|b|,|c|)\ge\delta$，且等号恰在 $x=\pm\cos\alpha$ 时成立。四个读数可用中央绝对值较大的一项作分母来恢复 $x$，也可用公式
+设 $\alpha=\pi/(2k+1)$、$\delta=\sin(\alpha/2)$。对 $x\in[-1,1]$，有 $\max(|b|,|c|)\ge\delta$，且等号恰在 $x=\pm\cos\alpha$ 时成立。若 $|b|\ge|c|$，则 $x=(a+c)/(2b)$。若 $|c|>|b|$，则 $x=(b+d)/(2c)$。两种情形也都可用公式
 
 $$
 x=\frac{ab+2bc+cd}{2(b^2+c^2)}.
@@ -77,7 +77,7 @@ $$
 :::
 
 ::: {.theorem #thm-chebyshev-four-reading-stability title="四个读数的误差界" lean="D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.measured_pivot_stability D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.exact_pair_stability"}
-设测量值与 $x\in[-1,1]$ 对应的四个精确读数逐项相差至多 $\varepsilon$。记 $P_x=\max(|b|,|c|)$、$P'=\max(|b'|,|c'|)$，则 $P'\ge P_x-\varepsilon$。当 $P'>0$ 时，若 $|b'|\ge|c'|$，用 $(a'+c')/(2b')$ 估计 $x$，否则用 $(b'+d')/(2c')$。估计值及其在 $[-1,1]$ 内的截断值误差均至多为 $(1+|x|)\varepsilon/P'$。若 $\varepsilon<P_x$，两项误差均至多为 $(1+|x|)\varepsilon/(P_x-\varepsilon)$。若 $\varepsilon<\delta$，则均至多为 $(1+|x|)\varepsilon/(\delta-\varepsilon)$。
+设测量值与 $x\in[-1,1]$ 对应的四个精确读数逐项相差至多 $\varepsilon$。记 $P_x=\max(|b|,|c|)$、$P'=\max(|b'|,|c'|)$，则 $P'\ge P_x-\varepsilon$。当 $P'>0$ 时，若 $|b'|\ge|c'|$，用 $(a'+c')/(2b')$ 估计 $x$，否则用 $(b'+d')/(2c')$。估计值及其在 $[-1,1]$ 内的截断值误差均至多为 $(1+|x|)\varepsilon/P'$。若 $\varepsilon<P_x$，两项误差均至多为 $(1+|x|)\varepsilon/(P_x-\varepsilon)$。若 $\varepsilon<\delta$，利用统一的分母下界，两项误差均至多为 $(1+|x|)\varepsilon/(\delta-\varepsilon)\le 2\varepsilon/(\delta-\varepsilon)$。
 
 若 $x,y\in[-1,1]$ 的两组精确读数逐项相差至多 $\varepsilon$，则
 
@@ -97,7 +97,7 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-[^chebyshev-recovery-embeddings]: Gene Freudenburg、Jenna Freudenburg，《Curves Defined by Chebyshev Polynomials》，命题 4.1 及注 4.1，[arXiv:0902.3440](https://arxiv.org/abs/0902.3440)。Pierre-Vincent Koseleff、Daniel Pecker，《Harmonic Knots》，§4.1，[arXiv:1203.4376](https://arxiv.org/abs/1203.4376)，也用同一递推讨论偶中心曲线在平面投影中的双点。
+[^chebyshev-recovery-embeddings]: Gene Freudenburg、Jenna Freudenburg，《Curves Defined by Chebyshev Polynomials》（2009），命题 4.1 及注 4.1，[arXiv:0902.3440](https://arxiv.org/abs/0902.3440)。Pierre-Vincent Koseleff、Daniel Pecker，《Harmonic Knots》，*Journal of Knot Theory and Its Ramifications* 25(13)（2016），§4.1，[DOI: 10.1142/S0218216516500747](https://doi.org/10.1142/S0218216516500747)，也用同一递推讨论偶中心曲线在平面投影中的双点。
 
 **严格的理论边界**：必须明确指出，[@thm-chebyshev-trace-recurrence] 的前提仅涉及任意交换环 $R$ 中的标量对 $ab = 1$，完全不包含矩阵块编码、奇异值谱或相位角序列的假设；将标量递推接到二维旋转块 $W(x) \in \mathrm{SU}(2)$ 是上述显式手算桥接，而非由 [@thm-chebyshev-trace-recurrence] 直接证出完整的量子奇异值变换（QSVT）定理。尤其不能误以为仅凭该递推就能把“任意多项式”塞进量子电路（完整 QSVT 的多项式可实现性定理详见下文 [@rem-qsvt-walks-literature]）。
 

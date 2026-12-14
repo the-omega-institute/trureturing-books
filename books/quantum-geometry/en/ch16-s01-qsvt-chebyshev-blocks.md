@@ -46,7 +46,7 @@ has eigenvalues $a = e^{i\theta}$ and $b = e^{-i\theta}$ ($\det W(x) = ab = 1$, 
 **Turn $m$ times and the shadow is $T_m(x)$.** Take $x = \cos\theta = \frac{1}{2}$ ($\theta = 60^\circ$): four arrows, each turned one more violet angle $\theta$, stop at $0^\circ$, $60^\circ$, $120^\circ$ and the amber $180^\circ$. Their cyan shadows on the axis are $T_0 = 1$, $T_1 = \frac{1}{2}$, $T_2 = -\frac{1}{2}$ and $T_3 = -1$, matching the recurrence of [@thm-chebyshev-trace-recurrence] term by term. Two violet dashed lines complete arrows $0$ and $2$ into a rhombus whose diagonal is $2\cos\theta = 2x$ times arrow $1$ (here it ends exactly at its tip), so the shadows give $T_0 + T_2 = 2xT_1$, that is $1 - \frac{1}{2} = 2 \cdot \frac{1}{2} \cdot \frac{1}{2}$.
 :::
 
-**Recovering the rotation from its shadows.** Suppose the first rounds are inaccessible and we can read four consecutive signed corners of the powers of $W(x)$. Let $k\ge1$ and denote the readings from powers $k-1$ through $k+2$ by $a,b,c,d$. The recurrences are $a+c=2xb$ and $b+d=2xc$.
+**Recovering the rotation from its shadows.** Suppose the first rounds are inaccessible and we can read four consecutive signed top-left entries of the powers of $W(x)$. Let $k\ge1$ and denote the readings from powers $k-1$ through $k+2$ by $a,b,c,d$. The recurrences are $a+c=2xb$ and $b+d=2xc$.
 
 ::: {.theorem #thm-chebyshev-three-reading-fibers title="Exact fibers of three readings" lean="D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.triple_collision_iff"}
 For $x,y\in[-1,1]$, the first three readings agree exactly when $x=y$ or when $k$ is odd, $y=-x$ and $T_k(x)=0$.
@@ -61,7 +61,7 @@ The full proof is checked by the Lean kernel.
 At $k=3$, for example, $x=\pm\sqrt3/2$ both give $(1/2,0,-1/2)$. Their fourth readings have opposite signs. The known pairwise coprimality criterion gives the embedding for the even-centered triple among positive degrees at least two.[^chebyshev-recovery-embeddings]
 
 ::: {.theorem #thm-chebyshev-four-reading-inversion title="Sharp floor and inversion from four readings" lean="D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.sharp_pivot_floor D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.reconstruct"}
-Set $\alpha=\pi/(2k+1)$ and $\delta=\sin(\alpha/2)$. For $x\in[-1,1]$ the larger central magnitude satisfies $\max(|b|,|c|)\ge\delta$, with equality exactly at $x=\pm\cos\alpha$. The four readings recover $x$ by the ratio using the larger central magnitude or by the formula
+Set $\alpha=\pi/(2k+1)$ and $\delta=\sin(\alpha/2)$. For $x\in[-1,1]$ the larger central magnitude satisfies $\max(|b|,|c|)\ge\delta$, with equality exactly at $x=\pm\cos\alpha$. If $|b|\ge|c|$, the four readings give $x=(a+c)/(2b)$. If $|c|>|b|$, they give $x=(b+d)/(2c)$. In either case the same value is given by
 
 $$
 x=\frac{ab+2bc+cd}{2(b^2+c^2)}.
@@ -77,7 +77,7 @@ The full proof is checked by the Lean kernel.
 :::
 
 ::: {.theorem #thm-chebyshev-four-reading-stability title="Error bounds for four readings" lean="D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.measured_pivot_stability D5/S3/Analytic/Chebyshev/ConsecutiveReadoutInversion.exact_pair_stability"}
-Suppose each measured reading differs from its exact value at $x\in[-1,1]$ by at most $\varepsilon$. Set $P_x=\max(|b|,|c|)$ and $P'=\max(|b'|,|c'|)$. Then $P'\ge P_x-\varepsilon$. For $P'>0$, choose $(a'+c')/(2b')$ when $|b'|\ge|c'|$ and $(b'+d')/(2c')$ otherwise. The estimate and its clipping to $[-1,1]$ both have errors at most $(1+|x|)\varepsilon/P'$. For $\varepsilon<P_x$, both errors are at most $(1+|x|)\varepsilon/(P_x-\varepsilon)$. For $\varepsilon<\delta$, the uniform bound is $(1+|x|)\varepsilon/(\delta-\varepsilon)$.
+Suppose each measured reading differs from its exact value at $x\in[-1,1]$ by at most $\varepsilon$. Set $P_x=\max(|b|,|c|)$ and $P'=\max(|b'|,|c'|)$. Then $P'\ge P_x-\varepsilon$. For $P'>0$, choose $(a'+c')/(2b')$ when $|b'|\ge|c'|$ and $(b'+d')/(2c')$ otherwise. The estimate and its clipping to $[-1,1]$ both have errors at most $(1+|x|)\varepsilon/P'$. For $\varepsilon<P_x$, both errors are at most $(1+|x|)\varepsilon/(P_x-\varepsilon)$. For $\varepsilon<\delta$, using the uniform lower bound for the denominator gives $(1+|x|)\varepsilon/(\delta-\varepsilon)\le 2\varepsilon/(\delta-\varepsilon)$.
 
 If two exact blocks at $x,y\in[-1,1]$ differ coordinatewise by at most $\varepsilon$, then
 
@@ -97,7 +97,7 @@ For two exact blocks at $x$ and $y$ with entrywise differences at most $\varepsi
 The full proof is checked by the Lean kernel.
 :::
 
-[^chebyshev-recovery-embeddings]: Gene Freudenburg and Jenna Freudenburg, *Curves Defined by Chebyshev Polynomials*, Proposition 4.1 and Remark 4.1, [arXiv:0902.3440](https://arxiv.org/abs/0902.3440). Pierre-Vincent Koseleff and Daniel Pecker, *Harmonic Knots*, §4.1, [arXiv:1203.4376](https://arxiv.org/abs/1203.4376), apply the same recurrence to double points in the even-centered family's planar projection.
+[^chebyshev-recovery-embeddings]: Gene Freudenburg and Jenna Freudenburg, *Curves Defined by Chebyshev Polynomials* (2009), Proposition 4.1 and Remark 4.1, [arXiv:0902.3440](https://arxiv.org/abs/0902.3440). Pierre-Vincent Koseleff and Daniel Pecker, *Harmonic Knots*, *Journal of Knot Theory and Its Ramifications* 25(13) (2016), §4.1, [DOI: 10.1142/S0218216516500747](https://doi.org/10.1142/S0218216516500747), apply the same recurrence to double points in the even-centered family's planar projection.
 
 **Strict mathematical boundary**: [@thm-chebyshev-trace-recurrence] is a scalar recurrence in an arbitrary commutative ring $R$ with $ab = 1$ and makes no assumptions about matrices, singular values, or phase sequences; connecting it to $W(x) \in \mathrm{SU}(2)$ is an explicit hand calculation, not a formalization of the full QSVT theorem. In particular, one cannot realize an arbitrary polynomial from this recurrence alone (the polynomial realizability conditions for full QSVT are recorded in [@rem-qsvt-walks-literature]).
 
