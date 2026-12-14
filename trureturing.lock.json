@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1a79b59307c88c8355c1a3b87c60860b145f766b",
-  "pinned_at": "2026-12-14T04:57:08Z",
+  "commit": "4ad23ed377bc550a20b80a3d804e0bd3acf24101",
+  "pinned_at": "2026-12-14T05:34:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1435,6 +1435,19 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum.continuedCauchyCompoundOp_leadingEigenvalueProducts": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.SpectralBlocks.continuedCauchyCompoundOp_leadingEigenvalueProducts",
+      "kind": "theorem",
+      "statement_id": "sha256:448829875a03cbae063548832d59c493cfb4edbd5cdafef1bc97e2755cf1adac",
+      "line": 238,
+      "signature": "theorem continuedCauchyCompoundOp_leadingEigenvalueProducts : ∃ eigenvalues : ℝ → ℕ → ℝ, (∀ b (hb : b ∈ Set.Icc (-N) N), StrictAnti (eigenvalues b) ∧ (∀ n, 0 < eigenvalues b n ∧ Module.End.HasEigenvalue (continuedCauchyScalarOp hN hm hb).toLinearMap (eigenvalues b n : ℂ)) ∧ (∀ n z, z ∈ spectrum ℂ (continuedCauchyScalarOp hN hm hb) → (∀ j < n, z ≠ (eigenvalues b j : ℂ)) → ‖z‖ ≤ eigenvalues b n) ∧ (∀ k, (spectralRadius ℂ (continuedCauchyCompoundOp k hN hm hb)).toReal = ∏ j ∈ range k, eigenvalues b j)) ∧ (∀ k, 0 < k → StrictConvexOn ℝ (Set.Icc (-N) N) (fun b => Real.log (∏ j ∈ range k, eigenvalue",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest": {
       "module": "D5/S3/Analytic/Fourier/CauchyCompoundSharpness",
