@@ -195,6 +195,7 @@
     - [Taiji Subarc Transport and Clocks](appendix-a-arc-body-taiji-subarc-clocks.md)
       - [Native Cayley right routes and their Hopf projections](appendix-a-native-cayley-projections.md)
         - [The exact lowest-guard Cayley profile](appendix-a-native-cayley-low-guard-profile.md)
+        - [The first Cayley angular-threshold correction](appendix-a-native-cayley-threshold-correction.md)
     - [Rational Arc-Body States and Matched Clocks](appendix-a-rational-arc-clock-classification.md)
       - [Rational Observer Frames and a Common Heap Quotient](appendix-a-rational-observer-frames.md)
       - [The Coarsest Native-Faithful Heap Quotient of Rational Quaternion Rays](appendix-a-rational-projective-heap-quotients.md)
