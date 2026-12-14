@@ -552,6 +552,31 @@ Let $K_\alpha=\{(Z,X,Y):Z\ge0,\ X^2+Y^2+Z+\alpha Z^2<1\}$, with $\alpha=a\vareps
 The affine change of coordinates maps the moving reference region onto $K_\alpha$. Its constant Jacobian cancels when normalizing. At height $Z=z$ the slice of $K_\alpha$ is a disk of area $\pi(1-z-\alpha z^2)$ for $0\le z\le s$ and has zero area above $s$. Integrating gives $\pi s(4-s)/6$. The two normalized reference laws attain their maximum probability difference on $K_0\setminus K_\alpha$. Its probability under the fixed law is $\alpha s^2(3-s)/3$, with ratio to $\alpha$ tending to $2/3$ as $\alpha\downarrow0$. Apply the signed joint comparison on the inverse image of each event and add this reference error. The full proof is checked by the Lean kernel.
 :::
 
+### Joint law across contact
+
+The signed displacement from the contact curve can be comparable to the square root of the Hessian threshold. In this range, hold the scaled displacement fixed in the limit. On the active side the multiplier shrinks the circular cross sections. On the interior side the scaled slack exposes slices below the center plane.
+
+::: {.theorem #thm-app-m-nyman-contact-offset-joint-distribution title="Signed joint law at a finite contact offset" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOffsetJointDistribution.moving_cap_contact_offset_joint_distribution D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOffsetJointDistribution.contact_offset_reference_distance"}
+Keep the weights, cap and conditional sample measure of the signed joint law. Put $C=5A+D$, $a=5AD/C$, and write $s_*=q_*-r_*$ for the slack at the attaining pair. The contact curve $W_*$ is twice continuously differentiable at zero with $W_*(0)=k$. Near $(0,k)$ with $t>0$, minimizers share a depth pair whose upper depth is $1$ exactly when $W\le W_*(t)$.
+
+Along a path with $(t,W,\varepsilon)\to(0,k,0)$ and eventually $t,\varepsilon>0$, suppose $(W-W_*(t))/\sqrt{\varepsilon}\to\kappa\in\mathbb R$. For ordered sample depths $u,v$ use $r=(v-u)/(2t)$ and $q=(1-(u+v)/2)/t$, with the same scaling at the minimizing pair. Read the samples in the coordinates
+$$
+U=\sqrt{a/\varepsilon}(q-r-s_*),\qquad
+X=\sqrt{C/\varepsilon}\,\frac{5A(r-r_*)+D(q-q_*)}{C},\qquad
+Y=\sqrt{G_0/\varepsilon}\,b.
+$$
+For every tolerance $\eta>0$, at every sufficiently late path point one can choose an attaining minimizer so that the conditional probability of every Borel event differs by at most $\eta$ from its uniform probability on
+$$
+R(c)=\{U\ge-\max(c,0),\quad X^2+Y^2+U^2+2\max(-c,0)U<1\},
+\qquad c=\sqrt a\,\kappa .
+$$
+All the normalization masses in this comparison are finite and positive. The largest absolute probability difference between the laws on $R(c)$ and $R(0)$ is attained by the difference of their nested domains. For $c\le0$, put $\ell=-2c$, $h=(\sqrt{\ell^2+4}-\ell)/2$. The difference is $1-h(3+h^2)/4$. For $c\ge0$, put $m=\min(c,1)$. The difference is $(3m-m^3)/(2+3m-m^3)$. Thus it vanishes at contact, equals $1/2$ for $c\ge1$, and its ratio to $|c|$ tends to $3/2$ as $c\to0$ from either side.
+:::
+
+::: proof
+Completing the square in the two depths gives the chart above. Its constant Jacobian cancels in the normalized reference. In that chart the multiplier and the slack become $\ell_\varepsilon=\mu/\sqrt{a\varepsilon}$ and $\delta_\varepsilon=s_*\sqrt{a/\varepsilon}$, with $\ell_\varepsilon\delta_\varepsilon=0$. The moving domain is $R(\delta_\varepsilon-\ell_\varepsilon/2)$. The uniform multiplier and deficit estimates identify this parameter's limit as $\sqrt a\,\kappa$. Integrating circular slices gives the two volume formulas. The regions are nested with continuous positive volumes, so their normalized probabilities converge uniformly over events. Apply the signed physical comparison before taking the limit. When $c<0$, using $Z=(-2c)U$ gives the active reference domain with $\alpha=(-2c)^{-2}$. The full proof is checked by the Lean kernel.
+:::
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
