@@ -465,13 +465,27 @@ $$
 任一贝祖系数对都给出 $x=u(px)+v(qx)$，由圆周距离的三角不等式得到上界。沿 $(q,-p)$ 的整数倍移动一组贝祖系数，使差 $s=u-v$ 落在 $[-(p+q)/2,(p+q)/2]$。由于两个乘数为正，加权和为一，两系数异号或有一个为零，所以 $|s|=|u|+|v|$。由 $ps=1-(p+q)v$ 和 $qs=(p+q)u-1$，输入 $[s/(p+q)]$ 的两个读数互为相反相位，距离均为 $1/(p+q)$。输入的居中提升给出距离 $|s|/(p+q)$，所以该系数代价达到最小值。相位取反保持这些距离。
 :::
 
-::: {.theorem #thm-three-integer-phase-readouts title="乘数为 3、5、7 的尖锐恢复界" lean="D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.three_five_seven_sharp_inverse_factor"}
-在最大距离度量下，$(3x,5x,7x)$ 的最小恢复因子为 $2$。相位 $x=[2/5]$ 达到这个因子，三个观测距离为 $(1/5,0,1/5)$。在能从三个读数恢复任意相位的固定整数系数中，绝对值之和最小为 $3$。
+**三个连续奇数绕数。** 令 $m\ge1$ 为整数，三个绕数为 $2m-1,2m+1,2m+3$。给定相位差 $z\in\mathbb T$，记 $D_m(z)$ 为三个读数到零的距离中的最大值。
+
+::: {.theorem #thm-three-integer-phase-readouts title="三个连续奇数绕数的精确恢复界" lean="D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.sharp_inverse_factor D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.extremal_phase_readings D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.phase_eq_iff_of_two_le D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.unit_winding_phase_eq_iff"}
+使 $\|z\|_{\mathbb T}\le C D_m(z)$ 对所有相位成立的最小常数是 $C=m$。在 $z=[m/(2m+1)]$ 处，三个读数到零的距离依次为 $1/(2m+1),0,1/(2m+1)$。当 $m\ge2$ 时，取等恰发生在 $0$ 和 $\pm[m/(2m+1)]$。当 $m=1$ 时，取等相位到零的距离恰为 $\|z\|_{\mathbb T}\in\{0,\tfrac14\}\cup[\tfrac13,\tfrac12]$。
 :::
 
-::: proof
-令 $r=\|x\|_{\mathbb T}>0$。必要时取相位的相反数，可用 $r\in(0,1/2]$ 作实数提升。若三个观测距离都小于 $r/2$，则 $3r,5r,7r$ 的最近整数 $a,b,c$ 满足 $5r<2a<7r$、$9r<2b<11r$ 和 $13r<2c<15r$。第一个不等式给出 $a=1$ 和 $2/7<r<2/5$。第二个再给出 $b=2$ 和 $r>4/11$。第三个要求整数 $c$ 严格在 $2$ 与 $3$ 之间，矛盾。另一方面，用整数行重构 $x$ 需要 $3u+5v+7w=1$。因此 $|u|+|v|+|w|$ 为奇数，且无法等于一。系数 $(2,-1,0)$ 的绝对值和为三。
+::: {.proof #pf-three-integer-phase-readouts}
+利用相位取负的对称性，选代表元 $r\in[0,\tfrac12]$。若 $m\ge2$、$0<r<\tfrac12$ 且 $D_m(z)\le r/m$，则三个提升读数的最近整数成等差数列，因为它们的二阶差是绝对值至多为 $4D_m(z)<1$ 的整数。公差介于 $2r-2D_m(z)$ 与 $2r+2D_m(z)$ 之间。该区间包含于 $(0,2)$，所以公差为 $1$。此时最大误差等于中央读数的绝对误差加 $1-2r$。于是 $r\ge m/(2m+1)$，而中央误差至少为 $(2m+1)r-m$。合起来只能有 $r=m/(2m+1)$，代入即得取等读数。在 $r=\tfrac12$ 时三个读数到零的距离均为 $\tfrac12$。当 $m=1$ 时，第一个读数的距离就是 $r$，后两个读数到整数的距离同时不超过 $r$ 恰好给出定理中的取等范围。完整证明由 Lean 内核检查。
 :::
+
+固定整数行把三个读数线性组合后取模一，恢复原相位。该行的代价是三个系数绝对值之和，由圆周上的三角不等式给出恢复因子的上界。
+
+::: {.theorem #thm-consecutive-odd-winding-integer-row-cost title="固定整数重构的最小代价" lean="D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.minimum_integer_row_cost D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.odd_minimizing_row D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.even_minimizing_rows"}
+满足 $(2m-1)u+(2m+1)v+(2m+3)w=1$ 的整数行中，最小代价为 $2\lfloor m/2\rfloor+1$。当 $m=2h+1$ 时，唯一最优行为 $(h+1,0,-h)$。当 $m=2h>0$ 时，最优行为 $(h,1,-h)$、$(h+1,-1,1-h)$ 和 $(-h-1,0,h)$。
+:::
+
+::: {.proof #pf-consecutive-odd-winding-integer-row-cost}
+令 $S=u+v+w$、$T=w-u$，则重构方程为 $(2m+1)S+2T=1$，所以 $S$ 和行代价都是奇数。若行代价至多为 $m+1$，则 $|T|\le m+1$，只有 $(S,T)=(1,-m)$ 和 $(-1,m+1)$ 两种可能。两种情形的代价都至少为 $m$。当 $m$ 为奇数且代价为 $m$ 时，只能取第一组，且 $v=0$，从而得到所列的唯一一行。当 $m$ 为偶数时，代价至少为 $m+1$。取第一组时，$|v|\le1$，且 $u+w$ 为偶数，因此 $v$ 只能取 $1$ 或 $-1$，分别得到前两行。取第二组时，$|T|$ 已用尽全部代价，故 $v=0$，由此得到第三行。直接代入可核对各行的方程和代价。 完整证明由 Lean 内核检查。
+:::
+
+取 $m=2$ 就得到 $(3,5,7)$，在读数像集上的最优常数是 $2$，而固定整数重构的代价至少为 $3$。每个偶数 $m$ 都有这一单位的差距。
 
 ::: {.viz src="lattice-gauge-loop" preset="tree" height="500"}
 **沿生成树拧平：树边全变成 1，弦上只剩回路相位。** 四格的格点上，时间轴把每个顶点拧到它的树输运相位的倒数：青色的 8 条树边全部转到 $1$，4 条弦上剩下各自基本回路的相位——中间一列的弦等于它左边那一格，右边一列的弦等于同一行两格相乘。这正是截面 $\sigma$ 的形状（[@cor-anchored-phase-classification]）。
