@@ -1,6 +1,6 @@
 # The first Cayley angular-threshold correction
 
-`MODEL / ARGUED`. On the lowest Cayley guard branch the first correction to the normalized gap $g_\eta/(\rho-\eta)$ has a uniform $O(t^2)$ remainder even at arbitrarily small positive relative slack. A weighted average over four active cells determines the correction. As the report error increases, one family of leading frames replaces another in class I, and a second family ties for the minimum in class III. We locate both switches exactly. Cancellation at the angular threshold also determines the first correction to the slope of the gap at a finite launch.
+`MODEL / ARGUED`. On the lowest Cayley guard branch the first correction to the normalized gap $g_\eta/(\rho-\eta)$ has a uniform $O(t^2)$ remainder even at arbitrarily small positive relative slack. A weighted average over four active cells determines the correction. As the report error increases, one family of leading frames replaces another in class I, and a second family ties for the minimum in class III. We locate both first-order switches exactly. At each sufficiently small finite launch the two class I frame types still [switch exactly once](#ou-native-cayley-finite-switch) near their first-order crossing. Cancellation at the angular threshold also determines the order of the slopes in the three classes.
 
 For a sufficiently small positive reduced rational $t$, use the launch $q=(1,t,t,t^2)/(1+t^2)$. In the [guarded comparison](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution) take $0<\tau\le\tau_*=(2t+t^2+t^4)/(1+t^2)^2$. Write $d=t^2/\sqrt{1+t^4}$ for the sine of half the relative rotation angle, $\rho$ for the exact angular threshold of the actual menu and $g_\eta$ for the minimax interval gap at report error $0\le\eta\le\rho$. Put
 
@@ -23,13 +23,27 @@ $$
 \frac{g_\eta}{d}=f(a)+tF_1(a)+O(t^2u),\qquad 0\le u\le1.
 $$
 
-At $u=0$ both $g_\rho$ and the slack vanish, so the quotient is undefined. For each fixed launch and menu the [left limit](#ou-native-cayley-slack-slope) exists and satisfies, with derivatives in $a$,
+At $u=0$ both $g_\rho$ and the slack vanish, so the quotient is undefined. For each fixed launch and menu the [left limit](#ou-native-cayley-slack-slope) exists. With primes denoting derivatives in $a$, the positive slope per unit of remaining angular slack is
 
 $$
-\lim_{\eta\uparrow\rho}\frac{g_\eta}{\rho-\eta}
-=\frac{3\sqrt{15}}{4+\sqrt6}
- -2t\bigl[H'(\kappa)+C_*f''(\kappa)\bigr]+O(t^2).
+\begin{aligned}
+ \mathcal L&=\lim_{\eta\uparrow\rho}\frac{g_\eta}{\rho-\eta}
+ =\frac{3\sqrt{15}}{4+\sqrt6}+t\beta+O(t^2),\\
+ \beta&=-2\bigl[H'(\kappa)+C_*f''(\kappa)\bigr].
+\end{aligned}
 $$
+
+For the guard classes defined below the linear coefficients are
+
+$$
+\begin{aligned}
+ \beta_{\rm I}&=\frac{483\sqrt6-1036}{4\sqrt{15}(4+\sqrt6)},\\
+ \beta_{\rm II}&=\frac{381\sqrt6-820}{4\sqrt{15}(4+\sqrt6)},\\
+ \beta_{\rm III}&=\frac{380\sqrt6-832}{4\sqrt{15}(4+\sqrt6)}.
+\end{aligned}
+$$
+
+They satisfy $\beta_{\rm I}>\beta_{\rm II}>\beta_{\rm III}>0$. At the same sufficiently small $t$ the actual slopes $\mathcal L$ decrease strictly in this order, reversing the order of the angular threshold coefficients $C_*$.
 
 ## The three coefficients {#ou-native-cayley-low-guard-threshold-correction}
 
@@ -564,7 +578,7 @@ Write the destination $d_0$ followed by the two signs $(\epsilon,\delta)$ in ord
 | $P=P_F$ | $4$ | $2$ | $8$ |
 | $P_V\le P\le3/4$ | $2$ | $2$ | $16$ |
 
-These are the leading frames among the 96 that minimize the first variation. The threshold rescaling term $\theta f'$ is common to all of them. The two switches and multiplicities concern this variation alone. They do not determine the switch locations or multiplicities of exact optimal frame pairs at fixed positive $t$.
+These are the leading frames among the 96 that minimize the first variation. The threshold rescaling term $\theta f'$ is common to all of them. These first-order switches and counts alone do not determine the switch locations or multiplicities of exact optimal frame pairs at fixed positive $t$. Controlling increments of the remainder will let us both handle vanishing slack and resolve the actual class I switch near $a_F$.
 
 ## A uniform remainder up to threshold {#ou-native-cayley-slack-uniform}
 
@@ -702,6 +716,154 @@ $$
 
 This gives the normalized formula at the opening with error $O(t^2)$, with no restriction on how fast $u$ tends to zero with $t$.
 
+## A local switch of class I frames at a finite launch {#ou-native-cayley-finite-switch}
+
+Compare two types of midpoint frame near $a_F$. In the notation above, type $i$ has $(i,-+)$ and type $k$ has $(k,++)$, specifying the middle destination $d_0$ and the relative row signs $(\epsilon,\delta)$. Both types have column signs $++$ and allow either order of the outer rows. The chart containing $B_f$ determines the type. The flat frame $A_f$ ranges freely over $SO(3)$.
+
+There are constants $h,t_0,C_3>0$ independent of launch and guard with the following property. Take any reduced rational $t$ with $0<t<t_0$ and any guard margin $\tau_2<\tau\le\tau_*$. Fix this launch and its 26 letters and let
+
+$$
+\begin{aligned}
+ J_F&=[a_F-h,a_F+h]\subset(0,a_V),\\
+ \eta&=\rho a/\kappa,\qquad a\in J_F .
+\end{aligned}
+$$
+
+Let $G_i(a),G_k(a)$ be the actual minima of the maximum interval gap within the two types. Throughout $J_F$ we have $g_\eta=\min(G_i,G_k)$. The difference $G_i-G_k$ has exactly one zero $a_t$ on this interval. It lies in the interior and satisfies $|a_t-a_F|\le C_3t$.
+
+Only type $i$ minimizes for $a<a_t$, both attain the minimum at $a=a_t$, and only type $k$ minimizes for $a>a_t$. Uniqueness concerns the crossing of the two minima. It leaves open which outer orders attain them and how many frame pairs minimize.
+
+### Localization within each chart
+
+At each $a$ the 96 centers are distinct. By continuity and compactness their pairwise distances are uniformly bounded below by a positive constant on $J_F$. Fix $R_0>0$ small enough that the images of the closed ball $\|Y\|\le R_0$ under the charts $\Gamma_a$ are disjoint and the rotation exponential has a smooth local inverse. In each chart put
+
+$$
+ G_\Gamma(a)=\min_{\substack{A_f\in SO(3)\\ \|Y\|\le R_0}}
+ \max_{\mathcal Q}\Psi_\eta(x,y),\qquad B_f=\Gamma_a(Y).
+$$
+
+The objective is continuous on a fixed compact parameter domain, so the minimum is attained and varies continuously with $a$. The minimum within a type is the smaller of its two values of $G_\Gamma$. We need to locate the minimizing pairs of a type even when it loses globally. For this purpose we compare a trial and a lower bound inside the same ball.
+
+Use the [cell estimates in the finite-frame stability proof](appendix-a-native-cayley-low-guard-profile.md#ou-native-cayley-finite-frame-stability). For the set $\mathcal P_l$ of actual setting pairs in active cell $l$ put
+
+$$
+ \mathcal H_l(Y)=\max_{(n_0,v_0)\in\mathcal P_l}
+ \left[|n_0^{\mathsf T}B_f K v_0|\cos\eta
+ -\frac{2\sin\eta}{d}S(n_0^{\mathsf T}B_f v_0)\right].
+$$
+
+The skew magnitudes and polar sines stay uniformly away from zero. By the [four-cell expansion](#ou-native-cayley-slack-equalization), each term has derivative $L_l+O(t+R_0)$ in $Y$ throughout the ball. Bounding increments of the individual terms before taking the maximum gives
+
+$$
+ \mathcal H_l(Y)-\mathcal H_l(Z)
+ =L_l(Y-Z)+O\bigl((t+R_0)\|Y-Z\|\bigr).
+$$
+
+The equalizing coordinate $Y_0=tX_0(a)$ lies inside the ball because $X_0$ is uniformly bounded. Write $Z_\Gamma=H_\Gamma+\theta f'$. Since $t^2=O(d)$, equalization gives $\mathcal H_l(Y_0)=f+tZ_\Gamma+O(d)$ for every $l$. Applying $\max_l L_l(X)\ge c_0\|X\|$ and choosing first $R_0$ and then $t$ small gives
+
+$$
+ \max_l\mathcal H_l(Y)
+ \ge f+tZ_\Gamma+\tfrac12 c_0\|Y-Y_0\|-O(d).
+$$
+
+Take the trial $A_f=B_f=\Gamma_a(Y_0)$. The maximum actual score in each active cell divided by $d$ differs from $\mathcal H_l(Y_0)$ by $O(d)$, and the other five cells have fixed leading deficits. Hence $G_\Gamma/d\le f+tZ_\Gamma+O(d)$.
+
+At any minimizing pair in this ball each report moves its center by at most $\eta$, so $|x-y|\le G_\Gamma+2\eta=O(d)$. Remove the contribution of $U_\sigma-I=O(d)$ and test actual settings approaching the three axes in each role. Both bases have uniformly bounded inverses and all nine pairs occur, so $A_f-B_f=O(d)$.
+
+Choose $(n_l,v_l)$ attaining $\mathcal H_l(Y)$ in each cell and put $m_l=n_l^{\mathsf T}(A_f-B_f)v_l$. By $\max_\pm|u\pm v|=|u|+|v|$, the larger absolute center difference over both labels is $|m_l|+d|n_l^{\mathsf T}B_f K v_l|+O(d^2)$. Both polar sines differ from $S(n_l^{\mathsf T}B_f v_l)$ by $O(d)$, so
+
+$$
+ \mathcal H_l(Y)+|m_l|/d-O(d)
+ \le G_\Gamma/d\le f+tZ_\Gamma+O(d).
+$$
+
+The growth bound gives $\|Y-Y_0\|=O(d)$. The increment estimate now gives $\mathcal H_l(Y)=f+tZ_\Gamma+O(d)$ in every cell, so all four $m_l$ are $O(d^2)$.
+
+Replacing the settings by their limiting axes costs $O(t\|A_f-B_f\|)$. In the original row order, columns $i,j$ lack only rows 1 and 3 respectively. Write $A_{f,\ell},B_{f,\ell}$ for column $\ell$ of the two frames. The missing difference in $(A_{f,\ell}+B_{f,\ell})\cdot(A_{f,\ell}-B_{f,\ell})=0$ has coefficient of magnitude $2P+O(t)$, so the other two entries control it. The third column follows by cross products. Thus $\|A_f-B_f\|\le O(d^2)+O(t)\|A_f-B_f\|$. Absorbing the last term gives
+
+$$
+\begin{aligned}
+ G_\Gamma/d&=f+tZ_\Gamma+O(t^2),\\
+ B_f&=\Gamma_a(tX_0+O(t^2)),\qquad A_f-B_f=O(d^2).
+\end{aligned}
+$$
+
+### The queries retained by each type
+
+At $a_F$ the [first-order comparison](#ou-native-cayley-slack-switches) gives exactly four charts attaining $H$, two for each type. By finiteness and continuity, after shrinking $h$ all other charts have a common positive lower bound on $H_\Gamma-H$ throughout $J_F$. For a global minimizer the [finite-frame estimate](appendix-a-native-cayley-low-guard-profile.md#ou-native-cayley-finite-frame-stability) places $B_f$ inside one of the balls. Its cost must equal that ball's minimum. The first-order margin times $t$ dominates the uniform second-order errors, so $g_\eta=\min(G_i,G_k)$.
+
+The two orders of each type share the same $Z_\Gamma$, denoted by $Z_i,Z_k$ for the respective types. The input sums agree and the analyzer sums differ by $2w_m F$, giving
+
+$$
+ \Delta(a)=Z_i-Z_k=\frac{w_m F}{w_o+w_m}.
+$$
+
+On $J_F$ we have $P>2/3$ and $V<0$. Put $v=-V,\ w=W$, so $w-2v=P-2Q+\nu(2P-Q)>0$. Both types use the four vectors in the class I column of the [input table near threshold](#ou-native-cayley-slack-uniform), namely $(-2,0),(2,2),(2,0),(-2,4)$, since $C,D_1>0$ and $2A>C,\ 2B>D_1$. Applying the row permutation and signs to the analyzer coefficients gives the following transverse coordinates and maximizing derivatives. Exchanging the outer rows only reorders terms of equal weight.
+
+| Type | Tested axis | Support arguments | Maximizing derivative |
+|---|---|---|---|
+| $i$ | $j$ | $(w_m,N)$ | $(2,0)$ |
+| $i$ | $k$ | $(-w_m,N)$ | $(-4,2)$ |
+| $i$ | $i$ | $(-v,-w),\ (w,v)$ | $(2,2),\ (2,2)$ |
+| $k$ | $i$ | $(-N,-w_m)$ | $(-2,4)$ |
+| $k$ | $j$ | $(-N,-w_m)$ | $(-2,-4)$ |
+| $k$ | $k$ | $(v,-w),\ (-w,v)$ | $(0,2),\ (-4,2)$ |
+
+On axis $i$ the difference of the two candidate scores is $(x,y)\cdot[(2,2)-(-2,4)]=2(2x-y)$. For type $i$ the two signs are positive by $w>2v$ and $2w>v$, respectively. For type $k$ the sign is negative by $2N>w_m$. Both arguments on axis $j$ and the first on axis $k$ are nonzero, so these choices are strict too.
+
+In each chart every cell therefore has a fixed, unique maximizing derivative in each role. Keep every actual letter realizing it, all ordered pairs from the two lists and both labels. Every omitted active query loses strictly in at least one role. Compactness and finiteness give a uniform margin $h_l-G\ge m_0>0$.
+
+### Transport within the same chart
+
+In any fixed chart of either type the selected derivatives make $h_l$ and $X_0$ analytic with bounded first derivatives on $J_F$. Again put $B_1(a)=\Gamma_a(tX_0(a))$. Starting from a pair attaining $G_\Gamma$ at $a_0\in J_F$, use the [joint transport above](#ou-native-cayley-slack-uniform) and multiply both frames on the right by $R(a)=B_1(a_0)^{\mathsf T}B_1(a)$. Then
+
+$$
+\begin{aligned}
+ B_f R-B_1(a)&=(B_f-B_1(a_0))R=O_{C^1}(t^2),\\
+ (A_f-B_f)R&=O_{C^1}(d^2).
+\end{aligned}
+$$
+
+Remove the chart factors from $B_f R$ by multiplying on the left by $(D_e\Pi B(P))^{\mathsf T}$ and on the right by $\operatorname{diag}(\alpha,\beta,1)$. The resulting rotation is within $O(t^2)$ of $\exp([tX_0(a)]_\times)$. Smoothness of the rotation logarithm near the identity gives a rotation vector $tX_0(a)+O(t^2)$ of norm less than $R_0$ throughout $J_F$. Thus the transported pair is admissible in the very same chart.
+
+Keep $\rho$ and the actual alphabet fixed, with the curved route acting in the order $B_f R U_\sigma$. The two offset estimates above are precisely the bounds used in the transport expansion for each query. In active cells the skew magnitudes and sines stay away from zero, and the explicit part still has bounded mixed derivative $\partial_a\partial_t^2$. Taylor expansion of the explicit part requires no derivative of an optimizer or a maximum. Equalizing in this chart gives
+
+$$
+ \Psi_\eta/d=f+t[Z_\Gamma-(h_l-G)]+O_{C^1}(t^2).
+$$
+
+The maximum interval gap of the transported trial divided by $d$, less $f+tZ_\Gamma$, is exactly the maximum of the remainders on the fixed list. Every other active query falls short by at least $m_0t/2$ and the five inactive cells have fixed leading deficits. The maximum is Lipschitz with constant at most $C_4t^2$ since the absolute difference of two maxima is bounded by the largest absolute difference of corresponding entries.
+
+Put $E_\Gamma=G_\Gamma/d-f-tZ_\Gamma$. Transport from $a$ to $b$ gives equality at the start and an upper bound at the end, so $E_\Gamma(b)-E_\Gamma(a)\le C_4t^2|b-a|$. Transport back from a minimizer at $b$ for the opposite bound.
+
+Within a type the subtracted term is common to both orders. Taking the smaller of the two remainders preserves the bound by the same inequality as for maxima, applied after negation. Thus
+
+$$
+\begin{aligned}
+ L_t(a)&=(G_i-G_k)/d=t\Delta(a)+R_t(a),\\
+ \|R_t\|_\infty+\operatorname{Lip}_{J_F}R_t&\le C_5t^2.
+\end{aligned}
+$$
+
+### A unique crossing
+
+A value bound alone can only confine the zeros to a neighborhood of $a_F$. To rule out repeated crossings, recall that $F(P_F)=0$ and $\dot F(P_F)>0$, where the dot denotes differentiation in $P$. Hence
+
+$$
+ \Delta'(a_F)=
+ \left.\frac{w_m}{w_o+w_m}\right|_{a_F}\dot F(P_F)p'(a_F)>0.
+$$
+
+Shrink $h>0$ independently of $t$ so that $\Delta'\ge m>0$ on $J_F$. For $a<b$ the Lipschitz estimate gives
+
+$$
+ L_t(b)-L_t(a)\ge (tm-C_5t^2)(b-a)>0
+$$
+
+for sufficiently small $t$. Since $\Delta(a_F)=0$, the left endpoint value is at most $-tmh+C_5t^2<0$ and the right endpoint value is at least $tmh-C_5t^2>0$. Continuity and strict increase give a unique interior zero with $m|a_t-a_F|\le|\Delta(a_t)|\le C_5t$. This gives the location bound with $C_3=C_5/m$.
+
+The sign of the difference determines the minimizing type on either side. At the zero each of the two disjoint unions of charts attains the global minimum, so both types occur.
+
 ## The slope from the left at a finite launch {#ou-native-cayley-slack-slope}
 
 Fix $t$ and the actual menu. The uniform bound on the normalized remainder constrains possible limits. To prove existence, put $e=\rho-\eta$ and use $z=\sin e$ as the variable for $0<e<\rho$. Then
@@ -752,3 +914,72 @@ $$
 \qquad
 p'(a)=\frac{c(D-E)}{w_o+w_m}.
 $$
+
+### Closed forms for the linear coefficients
+
+For the endpoint calculation put $x=\sqrt6,\ y=\sqrt{15}$ and $M=w_oD+w_mE$. Primes denote derivatives in $a$ and dots denote derivatives along the profile in $P$. The preceding formula and the threshold values give
+
+$$
+\begin{aligned}
+ (c,D,E)&=(x/4,y/4,xy/12),\\
+ (B,C,D_1)&=(x/10,x/20,3/10),\\
+ M&=3y/10,\qquad w_o+w_m=(4+x)/5,\\
+ p'(\kappa)&=y(3x-7)/16,\\
+ \dot a&=1/p'(\kappa)=16(7+3x)/(5y).
+\end{aligned}
+$$
+
+Thus $\beta=p'(\kappa)(2C_*\dot M-\dot T_0)/(w_o+w_m)$. Using $\dot c=-s/c,\ \dot D=Q/D,\ \dot E=s/E$ gives
+
+$$
+\begin{aligned}
+ (\dot Q,\dot s,\dot c,\dot D,\dot E)
+ &=(-1,2,-x/3,1/y,x/y),\\
+ \dot r&=\dot a Q/D-a/D^3=16(1+x)/25,\\
+ \dot\nu&=\dot a c/E+a\dot c/E^3=(80+48x)/25.
+\end{aligned}
+$$
+
+Applying the product rule to the weights and input coefficients yields
+
+$$
+\begin{aligned}
+ 75(\dot w_o,\dot w_m)&=(360+72x,-72-32x),\\
+ 75(\dot B,\dot C,\dot D_1)&=(-216-70x,72+7x,210+72x),\\
+ \dot M&=D\dot w_o+w_o\dot D+E\dot w_m+w_m\dot E\\
+ &=12(7+x)/(5y).
+\end{aligned}
+$$
+
+Separate the four contributions to $T_0$ before applying their coefficients. We obtain
+
+$$
+\begin{aligned}
+ (U_1,U_2,U_3,U_4)&=(8w_o Q+4w_m B,\ w_o C,\ w_m D_1,\ w_o w_m),\\
+ 375(\dot U_1,\dot U_2)&=(-864-288x,\ 396+118x),\\
+ 375(\dot U_3,\dot U_4)&=(324+162x,\ 144+232x).
+\end{aligned}
+$$
+
+Take the dot product of $(1,\lambda_1,\lambda_2,\lambda_3)$ with $(\dot U_1,\dot U_2,\dot U_3,\dot U_4)$. The subscript $b$ below lists the three values in order $1,13,24$. Using $y^2=15$ and $x^2=6$ gives
+
+$$
+\begin{aligned}
+ \tfrac{375}{4}(\dot T_0)_b&=
+ (-702-155x,\ -234+79x,\ 276x),\\
+ \tfrac{375}{4}\,2C_*\dot M&=2(52+bx)(7+x).
+\end{aligned}
+$$
+
+Writing $R_b=\tfrac{375}{4}(2C_*\dot M-\dot T_0)$, we find
+
+$$
+\begin{aligned}
+ (R_1,R_{13},R_{24})&=(1442+273x,\ 1118+207x,\ 1016+164x),\\
+ \beta&=\frac{(3x-7)R_b}{20y(4+x)}.
+\end{aligned}
+$$
+
+Expanding the numerator with $x^2=6$ gives the three radicals at the opening. Since $54>49$, the common factor has $3x-7>0$. Also $R_1-R_{13}=324+66x$, $R_{13}-R_{24}=102+43x$ and $R_{24}>0$, proving strict decrease and positivity of the three coefficients.
+
+At the same sufficiently small $t$, the difference of actual positive slopes between successive classes is $t$ times the corresponding positive coefficient difference plus $O(t^2)$. The error bound is uniform over all six menus. Thus class I has a strictly larger slope than class II, which in turn has a strictly larger slope than every class III menu. The $34,38,40,42$ letter menus in class III agree through first order. Whether their slopes differ at higher orders remains open.
