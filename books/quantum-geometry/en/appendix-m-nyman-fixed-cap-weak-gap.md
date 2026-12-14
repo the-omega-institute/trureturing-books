@@ -566,7 +566,27 @@ At such a depth the values in the reference frame are $A+B\cos(2\theta)\pm C\sin
 At an attaining depth, the minimizing direction gives the lower bracket for $Q+\varepsilon t^2$. Its perpendicular direction has a Hessian excess bounded uniformly away from zero, which supplies the upper bracket on a common small-scale range. The full proof is checked by the Lean kernel.
 :::
 
-The same argument covers every level strictly between $Q$ and the greater directional eigenvalue at an attaining depth. A quantitative lower bound on the disagreement volume remains open.
+The same argument covers every level strictly between $Q$ and the greater directional eigenvalue at an attaining depth.
+
+### Volume at a fixed scaled excess
+
+For fixed scaled excess, the width of each angular slice determines how much of the signed chart has different branch decisions.
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-volume title="Linear volume bounds for angular branch disagreement" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume"}
+Use the radial root, nominal offset $W=k$, cap $c=\rho/(1-tk)$ and weights $(1,0,t^5)$. There is a $\beta>0$ such that for each fixed $0<\varepsilon<\beta$ there are constants $c_\varepsilon,C_\varepsilon>0$. At every sufficiently small $t>0$, the capped infimum $Q$ is attained. For every attaining reference direction, let $E_{t,\varepsilon}$ be the set in the signed chart $|tb|<1$ where exactly one inverse angle satisfies the depth and Hessian conditions at $L=Q+\varepsilon t^2$. Its Lebesgue volume in $(r,q,b)$ satisfies
+
+$$
+c_\varepsilon t \le \operatorname{vol}(E_{t,\varepsilon}) \le C_\varepsilon t.
+$$
+:::
+
+::: proof
+At a fixed depth, subtract $Q$ from both branch values and divide by $t^2$. Their common part is quadratic in $b$. The remaining terms differ by sign and each contains $t b\sqrt{1-(tb)^2}$ times a bounded coefficient on the localized depth region. With real roots, disagreement lies in intervals of width proportional to $t$ around the roots. When the common quadratic has no real root, disagreement is confined to an interval of width proportional to $t$ around zero.
+
+A strictly feasible depth patch has the common part at $b=0$ below the threshold and the coefficient of the odd term bounded away from zero. The positive root on each slice then lies away from zero, and an interval of width proportional to $t$ near that root passes exactly one test. Integrate the slice lengths in the depth coordinates. Either sign of an attaining direction gives the same gates. The full proof is checked by the Lean kernel.
+:::
+
+The constants and the scale range may depend on the fixed excess $\varepsilon$. The leading coefficient of the volume as $t\downarrow0$ remains open.
 
 ### Triangular limit on the active side
 
