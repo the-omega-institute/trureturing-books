@@ -294,7 +294,7 @@ $$
 
 有限窗估计在同一格长 $b$ 下比较有限截面的 $q_N(b)$ 与相位平均后的 $q(b)$。改变格长时，可以在取空间平均 $Q(x)=\int_0^1 q(xd/4)\,dd$ 之前，直接比较 $q(b_1)$ 和 $q(b_2)$。将同一组 Bloch 纤维缩放到单位格后，相位平移与调制的联合平均在每个相位都产生严格的迹范数损失，由此得到格长变化的局部双侧界。[精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
 
-::: {.theorem #thm-ou-cauchy-cell-strict-decrease status="written-proof" proof="pf-ou-cauchy-cell-strict-decrease" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Strict Decrease of the Equal-Cell Cauchy Profile and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1998" title="精确等长格 Cauchy 曲线的严格递减与斜率界"}
+::: {.theorem #thm-ou-cauchy-cell-strict-decrease lean="D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_apply_ae D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_contraction D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.modulatedPhaseSample_exponential_integrable D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.equalCellCircleField_scale_mixture D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthStrict.incoming_exponential_strict D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseTriangleGap_pos D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseGap_joint_continuous D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_drop_bounds D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_quantitative" title="精确等长格 Cauchy 曲线的严格递减与斜率界"}
 
 在 $H=L^2(0,1)$ 上取 Lebesgue 测度，内积对第二个变量线性。记 $\mathcal S_1(H)$ 为迹类，$\|\cdot\|_1$ 为全迹范数。在相位圆 $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ 上取代表元 $\theta\in[0,2\pi)$ 和概率测度 $d\mu(\theta)=d\theta/(2\pi)$。对算子场，记 $\|S\|_{L^1}=\int_{\mathbb T}\|S(\theta)\|_1\,d\mu(\theta)$。
 
@@ -308,7 +308,7 @@ S_b&=R_b-C_b,\qquad q(b)=\|S_b\|_{L^1}.
 \end{aligned}
 $$
 
-对 $c>0$，下式在 $L^1(\mathbb T;\mathcal S_1(H))$ 上定义一个收缩算子。
+对 $c>0$，按指数密度 $p_c$ 平均，在 $L^1(\mathbb T;\mathcal S_1(H))$ 上定义一个范数至多为一的有界实线性算子 $T_c$。对任意可积代表元 $S$，下式的 Bochner 积分在几乎每个相位给出 $T_c S$。
 
 $$
 (T_c S)(\theta)=\int_0^\infty p_c(t)M_t S(\theta-t\bmod 2\pi)M_t^*\,dt .
@@ -349,6 +349,11 @@ $$
 :::
 
 ::: {.proof #pf-ou-cauchy-cell-strict-decrease}
+Haar 测度的平移不变性与 Bochner 积分给出相位平均的收缩性。标准有符号算子场若取等号，反复出现的平衡相位样本就必须共用同一个取到迹范数的收缩算子。傅里叶分离排除了这一点。有符号的尺度混合把严格损失转为下界，密度随尺度的变化给出上界和局部斜率估计。
+
+完整证明由 Lean 内核检查。
+:::
+
 
 本证明由 loning 给出。
 
@@ -540,7 +545,6 @@ $$
 
 上界表明 $q$ 在每个此类区间上都是 Lipschitz 的，因而在该区间上绝对连续，在其内部几乎处处可导。在可导点对两侧差分界取极限，即得 $-q'$ 的上下界。
 
-:::
 
 ## 小乘积端点的高阶项 {#sec-ou-cauchy-small-product-cubic}
 
