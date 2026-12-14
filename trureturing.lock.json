@@ -1785,6 +1785,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace": {
+      "module": "D5/S3/Analytic/Fourier/CauchyEndpointTrace",
+      "name": "D5.S3.Analytic.Fourier.CauchyEndpointTrace.window_operator_trace",
+      "kind": "theorem",
+      "statement_id": "sha256:4099b090ea3a73e3da92cf1818c880e27b2986f3ea52b55ee62cbf46107ffcb3",
+      "line": 362,
+      "signature": "theorem window_operator_trace {N m b : ℝ} (hN : 0 < N) (hm : 0 < m) (hb : b ∈ Icc (-N) N) : ∃ (hA : MemLp (factor m (N - b) (leftExponent b)) 2 ((μ).prod μ)) (hB : MemLp (factor m (N + b) (-leftExponent b)) 2 ((μ).prod μ)) (hK : MemLp (windowKernel N m b) 2 ((μ).prod μ)), integralKernelOp μ (windowKernel N m b) hK = star (integralKernelOp μ _ hA) * integralKernelOp μ _ hB ∧ ∃ hT : IsTraceClass (integralKernelOp μ (windowKernel N m b) hK), trace _ hT = ((∫ u in Ioo 0 m, continuedCauchy N b u u) : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyInputProjection.cauchy_input_projection": {
       "module": "D5/S3/Analytic/Fourier/CauchyInputProjection",
       "name": "D5.S3.Analytic.Fourier.CauchyInputProjection.cauchy_input_projection",
