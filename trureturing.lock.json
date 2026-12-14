@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d1b302a57012d2132cc51f90b6b5c80ab45435c8",
-  "pinned_at": "2026-12-14T19:43:15Z",
+  "commit": "d0db9e4dc57a227a35185179c8339fd77a307ae6",
+  "pinned_at": "2026-12-14T20:42:13Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28978,6 +28978,19 @@
       "statement_id": "sha256:428f24895feb26745c5f31d6f771b8e0a8a76a83a2e3de52b01cb4f079a33fd2",
       "line": 556,
       "signature": "theorem score_gap {c : ℝ} (hc : 0 ≤ c) (hc₁ : c < 1) : ∃ gap : ℝ, 0 < gap ∧ ∀ gs : List (Fin 64), gap ≤ bellEndpoint - |score c gs|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:f04035a480e93e052c50326fffb3685dabdd47827b9d5be9400c33af599a7d07",
+      "line": 191,
+      "signature": "theorem exists_signed_threshold_dvd_of_score_sq_eq_threshold {c : ℝ} (hc : 0 ≤ c) (hc₁ : c ≤ 1) (gs : List (Fin 64)) {M : Polynomial ℤ} (hprim : M.IsPrimitive) (hirr : Irreducible (M.map (Int.castRingHom ℚ))) (hroot : M.eval₂ (Int.castRingHom ℝ) c = 0) (hhit : score c gs ^ 2 = 196 / 25) : ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ M ∣ signedThresholdPolynomial gs s",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
