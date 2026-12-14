@@ -338,7 +338,9 @@ The frozen classical RH controls the same observable through the endpoint remain
 Put $p=(1+2(-1/2)^d)/3$. One input in $T$ gives optimal success $L_d=1/2+p(2-3p)/4$. Given two native inputs $u,v$, the success is still $L_d$ when $vu^{-1}$ has order three. When $vu^{-1}$ has order two, the optimum rises to $U_d=1-(1-p)^2/2$, the success attainable from the complete endpoint operator. At depth two these values are $9/16$ and $7/8$. A single projective direction with primitive integer representative $(2,1,0,0)$ already attains $U_d$.
 :::
 
-::: {.proof}
+::: {.proof #pf-ou-hexagram-depth-inputs}
+The likelihoods depend on the two side residues. A single native reading distinguishes the identity coset. A third-turn pair mixes the same residue classes, while a half-turn pair recovers both residues. The probe $(2,1,0,0)$ also determines both residues from its output line.
+
 The full proof is checked by the Lean kernel.
 :::
 
