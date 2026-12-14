@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "32a5567d0e2c99dfe328924a4754175c86ff7b0c",
-  "pinned_at": "2026-12-14T04:25:28Z",
+  "commit": "1a79b59307c88c8355c1a3b87c60860b145f766b",
+  "pinned_at": "2026-12-14T04:57:08Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1348,6 +1348,19 @@
       "statement_id": "sha256:c465c3438ed6f7aa83a65737b2fd1c67f71493031f2338c4b5705bebe7a48409",
       "line": 96,
       "signature": "theorem normalized_cutoff_heat_strictMono (n : ℕ) (g z : ℕ → ℝ) (B dB : ℝ → ℝ) (b : ℝ) (hprefix : ∀ k ≤ n, (∑ i ∈ range k, g i) ≤ 0) (htotal : (∑ i ∈ range n, g i) < 0) (hz : ∀ i, 0 ≤ z i) (horder : Monotone z) (hB : ∀ x ∈ Ioc 0 b, B x < 0) (hderiv : ∀ x ∈ Ioc 0 b, HasDerivAt B (dB x) x) (hgap : ∀ x ∈ Ioc 0 b, B x < x * dB x) : StrictMonoOn (fun x : ℝ => (x^2 * ∑ i ∈ range n, g i * Real.exp (-(z i / x))) / B x) (Ioc 0 b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Asymptotics/PositiveLogMellin.hasMellin_log_one_add_div": {
+      "module": "D5/S3/Analytic/Asymptotics/PositiveLogMellin",
+      "name": "D5.S3.Analytic.Asymptotics.PositiveLogMellin.hasMellin_log_one_add_div",
+      "kind": "theorem",
+      "statement_id": "sha256:eb3e2488894c1f37abcc4a9dec65029745dda3c1709d37e37f4a312872715a3a",
+      "line": 243,
+      "signature": "theorem hasMellin_log_one_add_div {a : ℝ} (ha : 0 < a) {s : ℂ} (hzero : 0 < s.re) (hone : s.re < 1) : HasMellin (fun u : ℝ => (Real.log (1 + a / u) : ℂ)) s ((Real.pi : ℂ) * (a : ℂ) ^ s / (s * Complex.sin ((Real.pi : ℂ) * s)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
