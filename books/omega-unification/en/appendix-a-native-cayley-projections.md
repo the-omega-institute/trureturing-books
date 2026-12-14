@@ -257,6 +257,36 @@ $$
 
 On the middle branch, when $\xi\ge\sqrt t$ the positive-part formula and $\rho=(1+\sqrt2)dt+O(dt^2)$ give $g_\eta/e=\sqrt2+O(\sqrt t)$. When $\xi<\sqrt t$ the estimate near the threshold gives the same error. Thus $\sqrt2+O(\sqrt t)$ holds uniformly for all $0\le\eta<\rho$ on this branch. On the highest branch the estimates near and away from the threshold together give $g_\eta\asymp e$.
 
+#### The exact threshold on the highest branch
+
+On the highest branch, uniformly for $e>0$ and $\delta=t+e/(dt)$ sufficiently small,
+
+$$
+\frac{g_\eta}{e}=6\sqrt3-9+O(\delta).
+$$
+
+The proof compares minimizers at $\eta$ and at the exact $\rho$. At either starting pair, the absolute center discrepancies are $O(dt)$ and the two row magnitudes obey $(X,Y)=(1/2,\sqrt3/2)+O(\delta)$. Keeping the row offset in the skew expansion above gives a maximal skew of $|B_{Ei}|+t(2|B_{Ej}|+r_E)+O(t^2)$ for $j$ inputs, because the signed extrema are symmetric. Let $U_s=U^{s/2}$ for label $s=\pm1$, $x=N^{\mathsf T}AV$, $y=N^{\mathsf T}BU_sV$, and $S_E=\sqrt{1-B_{Ej}^2}$. At either starting error level $\lambda\in\{\eta,\rho\}$, the cosine interval bound gives $|x-y|\le g_\lambda+2\lambda S_E+O(dt^2)$ for the corresponding centers. Maximizing over the two route labels gives $|N^{\mathsf T}(A-B)V|+d|N^{\mathsf T}BKV|+O(d^2)$. Using $g_\lambda\le2e$, $2\lambda/d=2\sqrt3\,t+O(t\delta)$ and $d=O(t^2)$ in these bounds yields $B_{ji},B_{ki}=O(t\delta)$.
+
+Let $v_\pm=j\pm2ti+O(t^2)$ be the oriented $j$ settings and take one oriented $k$ setting $w=k+2tj+O(t^2)$, using the direction derivative above. Put $L=A-B$. Averaging the two label discrepancies gives $N^{\mathsf T}LV=O(dt)$ because $(U_++U_-)/2=I+O(d^2)$. This bound and the analyzer basis $(v_+-v_-)/(4t),v_+,w$ with bounded inverse give $Lv_+,Lw=O(d)$. Since $A$ and $B$ preserve cross products, $L(v_+\times w)=(Lv_+)\times(Aw)+(Bv_+)\times(Lw)=O(d)$. These three input vectors also have a bounded basis inverse, so $L=O(d)$. Testing $v_+,w$ on both sides again and replacing them by $j,k$ gives planar entries $O(dt)$.
+
+For the $k$ analyzer both $j$ inputs attain the leading skew magnitude $\sqrt3\,t$. For the $j$ analyzer, the leading magnitude $3t$ occurs on $(N,V)=(v_{-ma},v_a)$ with $a=\pm1$ and $m=\operatorname{sgn}(B_{ii}B_{jj})$. The center bound and the maximum over labels now force $N^{\mathsf T}LV=O(dt\delta)$ on these pairs. Expanding the $w$-analyzer measurements gives $L_{kj}+2atL_{ki}=O(dt\delta)$, since the term $2tL_{jj}$ is $O(dt^2)$ and second-order setting errors are $O(t^2d)$. The $j$-analyzer expansions give $L_{jj}+2at(L_{ji}-mL_{ij})=O(dt\delta)$. Adding and subtracting the equations for $a=\pm1$ gives $L_{kj},L_{jj}=O(dt\delta)$ and $L_{ki},L_{ji}-mL_{ij}=O(d\delta)$.
+
+Write $\sigma=\operatorname{sgn}(B_{ii})$. Orthogonality of the first two columns gives $\sigma L_{ij}+B_{jj}L_{ji}+B_{kj}L_{ki}=O(dt)$ by expanding $A^{\mathsf T}A=B^{\mathsf T}B$ and using $L=O(d)$ and the coarse bounds on $B$. Hence $(1+|B_{jj}|)L_{ji}=O(d\delta)$, which also gives $L_{ij}=O(d\delta)$. The two $i$ columns have the same leading $i$ sign and transverse entries $O(t)$. Comparing their squared norms gives $L_{ii}=O(dt\delta)$. Finally $Lk=(Li)\times(Aj)+(Bi)\times(Lj)$. Its norm is $O(d\delta)$ and its projection onto the $j,k$ plane is $O(dt\delta)$ because the first cross product uses $L_{ii}=O(dt\delta)$ and $A_{ij}=O(t)$, while the second uses $Bi=\sigma i+O(t)$ and the $O(dt\delta)$ planar entries of $Lj$. Thus $L=O(d\delta)$ and its full planar block is $O(dt\delta)$.
+
+At a query use the signed separation $F_\lambda=|x-y|\cos\lambda-(\sqrt{1-x^2}+\sqrt{1-y^2})\sin\lambda$, whose positive part is the interval distance since all centers stay away from the poles. The only pairs that can reach zero near the threshold are the $j$ inputs and analyzers identified above, including either $k$ analyzer. The other $j$-input pairs have limiting skew magnitude $t+O(t\delta)$ and the $k$ inputs have skew $O(t^2)$. The improved bounds on $L$ make $N^{\mathsf T}LV=O(dt\delta)$ for $k$ inputs, so every other pair has separation at most $-c\,dt$ for fixed $c>0$.
+
+Right-multiply both frames by a rotation $R$ about $i$ of signed angle $\omega$ in the direction of increasing $Y$. For $\omega=O(e/(dt))$, the changes in $(X,Y)$ are $(-Y,X)\omega+O(\delta|\omega|)$ by the near-orthogonality of the two planar columns. The exact change of $x-y$ is $N^{\mathsf T}[L(R-I)-B(R-I)(U_s-I)]V$. The first term is $O(dt\delta|\omega|)$ since $R$ fixes $i$, $N_i=O(t)$, and the mixed and planar bounds above apply. In the second, $U_s-I=sdK+O(d^2)$ and $(R-I)KV=V_i(R-I)j$ since the $i$ component is killed. Thus at a threshold pair the magnitude increment is $2dt$ times the corresponding change of $X$ or $Y$, up to $O(dt\delta|\omega|)$. The sign is fixed because the center discrepancy has leading magnitude $3dt$ or $\sqrt3\,dt$ and the leading skew has the sign of $V_iB_{Ej}$. Both polar sines have the leading change of $\sqrt{1-B_{Ej}^2}$ by differentiation at their common limiting center. This is the change of $Y$ for the $j$ analyzer and of $X$ for the $k$ analyzer, up to $O(\delta|\omega|)$.
+
+Changing $\lambda$ to $\lambda-r$ with $r=\pm e$ therefore changes the scores for the two types by
+
+$$
+\Delta F_j=-2\sqrt3\,dt\,\omega+\sqrt3\,r+O(e\delta),
+\qquad
+\Delta F_k=4dt\,\omega+r+O(e\delta).
+$$
+
+The remainders are proportional to $e$ because each frame error in the increment carries $R-I$ and $dt\,\omega^2=O(e\delta)$. Set $\omega=(\sqrt3-1)r/((4+2\sqrt3)dt)$. Both leading changes equal $(6\sqrt3-9)r$. The strict gaps for the other pairs persist under this shift. Starting at an angular minimizer and using $r=e$ gives the upper bound. Starting at a scalar minimizer and using $r=-e$ gives a pair at $\rho$, where some query has discrepancy at least $2\rho$. Its nonnegative score must belong to a threshold pair, giving the lower bound on its original score. At $e=0$ an angular minimizer gives intersecting intervals at every query and $g_\rho=0$.
+
 On the lowest branch put $\zeta=e/d$. The bound $g_\eta\le2e$, the inequality $\eta\le\rho$ and the row estimate at scale $d$ give, for every row at a scalar minimizing frame,
 
 $$
