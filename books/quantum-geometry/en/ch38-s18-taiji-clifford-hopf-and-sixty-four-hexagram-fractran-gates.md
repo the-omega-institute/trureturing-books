@@ -567,7 +567,7 @@ At every strict orthogonal reunion, $L$ and $G$ rotate by $90^\circ$ and $120^\c
 :::
 
 ::: {.proof #pf-ch38-native-reunion-frames}
-The reunion condition gives a commutation relation with the middle spinor. The tangents to the short arcs give an orthonormal frame. Parallel transport gives the quarter turn, and gate transport gives a signed cyclic permutation of the axes. Their matrices determine the two axes and the group they generate. The eigenvalues of the squared-chord sum give the attained lower bound.
+The reunion condition gives a commutation relation with the middle spinor. The tangents to the short arcs give an orthonormal frame. Parallel transport gives the quarter turn, and gate transport gives a signed cyclic permutation of the axes. Their matrices determine the two axes and the group they generate. For a unit tangent, the squared-chord sum minus one is a sum of two squares, with a positive coefficient on the first. A specific unit tangent makes both squares vanish, giving equality.
 
 The full proof is checked by the Lean kernel.
 
