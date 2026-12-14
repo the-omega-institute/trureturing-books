@@ -98,4 +98,102 @@ Since $(1-\nu)/2>3/20$, this forces $d_0=\ell=0$ and $X=Y=C$. Equality in the pl
 
 ## Relative slack and threshold
 
-At equal relative slack $0<u\le1$, take $a=\kappa(1-u)$. The published uniform comparison gives the lowest-branch limiting normalized gap as $2f(a)/(\kappa u)$, now specified by the exact parametric formula. Its value at zero angular error, $u=1$, is $4/(3\kappa)$. As $u$ tends to zero it tends to $-2f'(\kappa)$. Implicit differentiation gives $-f'=(E H_p-D G_p)/(H_p-G_p)$. At $a=\kappa$ we have $H_p=4/5$ and $G_p=-4/(5c)$, giving the limiting value $2(D+cE)/(1+c)=3\sqrt{15}/(4+\sqrt6)$. This agrees with the slope at the exact finite-launch threshold in the guarded comparison. [Relative-slack comparison and finite-launch error estimates](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+At equal relative slack $u=(\rho-\eta)/\rho\in(0,1]$, take $a=\kappa(1-u)$. The published uniform comparison gives the lowest-branch limiting normalized gap as $2f(a)/(\kappa u)$, now specified by the exact parametric formula. Its value at zero angular error, $u=1$, is $4/(3\kappa)$. As $u$ tends to zero it tends to $-2f'(\kappa)$. Implicit differentiation gives $-f'=(E H_p-D G_p)/(H_p-G_p)$. At $a=\kappa$ we have $H_p=4/5$ and $G_p=-4/(5c)$, giving the limiting value $2(D+cE)/(1+c)=3\sqrt{15}/(4+\sqrt6)$. This agrees with the leading coefficient in the exact finite-launch threshold estimate in the guarded comparison. [Relative-slack comparison and finite-launch error estimates](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+
+## Sharp bounds over relative slack {#ou-native-cayley-low-guard-sharp-bounds}
+
+The limiting normalized interval gap decreases strictly as the relative slack $u$ increases. Its minimum is $4/(3\kappa)$ at $u=1$, and its supremum for $0<u\le1$ is the limit $3\sqrt{15}/(4+\sqrt6)$ as $u\downarrow0$. At the exact threshold both the interval gap and the slack vanish.
+
+To see this, differentiate along the root $a(p)$, with primes in this paragraph denoting derivatives in $p$. Both $D$ and $E$ increase. Also $q/D<3/8$, $a<4/5$, $-G_p\ge1/2$, and $D-E<1/4$ since $D<31/32$ and $E>23/32$. Therefore $H_p>7/10$ and $a'=(H_p-G_p)/(D-E)>24/5$. Put $r=aq/D$. Then $r'=a'q/D-a/D^3>0$ because $a/(qD^2)<18/5$. Similarly $\nu'=a'c/E+ac'/E^3>0$ since $c>3/5$, $E^2\ge5/9$, and $|c'|<1$ give $a|c'|/(cE^2)<12/5$.
+
+Consequently $H_p=1-r$ decreases and $-G_p=(2p-1)(1+\nu)/c$ increases. The weight $(-G_p)/(H_p-G_p)$ on $D$ in $-f'(a)$ increases. Since $D>E$ and both increase, $-f'(a)$ increases strictly with $a$. Thus $f$ is strictly concave. As $f(\kappa)=0$, the ratio $f(a)/(\kappa-a)$ is the average of $-f'$ on $[a,\kappa]$ and increases strictly with $a$. Substituting $a=\kappa(1-u)$ gives the claim.
+
+## Stability of the minimizing frames {#ou-native-cayley-low-guard-frame-stability}
+
+Let $\mathcal M_a\subset SO(3)$ be the 96 minimizing frames and let $\mathcal F_a(B)$ denote the row objective defining $f(a)$. There are absolute constants $C_1,C_2>0$ such that for every $0\le a\le\kappa$ and $B\in SO(3)$,
+$$
+ C_1\,\operatorname{dist}(B,\mathcal M_a)
+ \le \mathcal F_a(B)-f(a)
+ \le C_2\,\operatorname{dist}(B,\mathcal M_a).
+$$
+The distance uses the Frobenius norm. In particular the stability is linear up to the threshold, where the objective uses its positive part at a zero minimum.
+
+The objective is the maximum of zero and the six signed scores $|B_{r,3-j}|-a\sqrt{1-B_{rj}^2}$ for $j=1,2$. The sine term is $\|e_r\times B e_j\|$, where $e_r,e_j$ are the corresponding coordinate vectors. The triangle inequality gives the upper bound.
+
+By signed row and column permutations it suffices to compute at the proper frame with first two columns $(c,p,q)^{\mathsf T}$ and $(c,-q,-p)^{\mathsf T}$. Its third column is $(-s,c,-c)^{\mathsf T}$ with $s=p-q$. In right exponential coordinates $(x,y,z)$, use the tangent matrix
+$$
+ \begin{pmatrix}
+ 0&-z&y\\ z&0&-x\\ -y&x&0
+ \end{pmatrix}.
+$$
+Four scores equal $f(a)$. They are the two scores in the first row and the scores with input column 2 in row 2 and input column 1 in row 3. Their differentials are given by
+$$
+\begin{aligned}
+ &(1-\nu)c z+s(y-\nu x),\\
+ &-(1-\nu)c z+s(\nu y-x),\\
+ &(-q+rp)z-c(y+rx),\\
+ &(q-rp)z+c(x+ry),
+\end{aligned}
+\qquad r=aq/D,\quad \nu=ac/E.
+$$
+Indeed the first two column changes are $z B e_2-y B e_3$ and $-z B e_1+x B e_3$. Differentiating the complementary absolute entries and the sine terms gives the four displayed forms.
+
+The averages of the first and last two forms are opposite positive multiples of $y-x$. Hence a strictly positive convex combination of all four is zero. On $x=y$, the first and third forms in coordinates $(z,x)$ have determinant $-(1-\nu)(q+rp)\ne0$, using $c^2=2pq$ and $s=p-q$. Thus the common kernel of the four forms is zero. Their maximum is bounded below by a positive multiple of $\|(x,y,z)\|$, uniformly in $a$, by compactness of the parameter interval and unit tangent sphere.
+
+All four scores are smooth with bounded second derivatives in a fixed neighborhood of the displayed frames. Taylor's formula then proves the lower bound near $\mathcal M_a$. It applies also at $a=\kappa$ because the positive part cannot decrease any of the four signed scores. The finitely many equality frames vary continuously with $a$. On the compact set of pairs $(a,B)$ at a fixed positive distance from $\mathcal M_a$ the objective excess has a positive minimum, which extends the lower bound to all $B$.
+
+## Nearly optimal frames at a finite launch {#ou-native-cayley-finite-frame-stability}
+
+Use the finite Cayley comparison with $0<\tau\le\tau_*$ and $0\le\eta\le\rho$. The pair of frames is $A,B$ as in the guarded comparison, $d=\sin(\Phi/2)$, and $a=\kappa\eta/\rho$. Denote the largest interval gap for the pair by $\mathcal D_\eta(A,B)$, whose minimum is $g_\eta$. If $\mathcal D_\eta(A,B)\le g_\eta+\varepsilon$ and $\varepsilon/d$ is at most a sufficiently small fixed constant, then uniformly over the lowest guard branch
+$$
+ \operatorname{dist}(B,\mathcal M_a)=O(t+\varepsilon/d),
+ \qquad \|A-B\|=O(dt+\varepsilon).
+$$
+The estimates include the threshold $\eta=\rho$. [Guarded Cayley frame and interval definitions](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+
+The threshold expansion gives $2\eta/d=a+O(t)$. The leading-profile estimate and the Lipschitz bound of $f$ in its argument give $g_\eta=df(a)+O(dt)$. Here the same row variational formula is defined for all real arguments when $2\eta/d$ exceeds $\kappa$ by $O(t)$, and every row slope has magnitude at most one. Each pair of scalar centers differs by $O(d)$ because their intervals have gap $O(d)$ and each report moves a center by at most $\eta$. Testing settings that approach the three coordinate axes in both roles gives $A-B=O(d)$ by the bounded inverses of those two bases and $U_s-I=O(d)$.
+
+For a row choose a coordinate-axis input associated to $m$ and its coordinate-axis analyzer, using the actual available settings approaching those axes, up to sign. The largest absolute center difference across the two labels is
+$$
+ |N^{\mathsf T}(A-B)V|+d\,|N^{\mathsf T}BKV|+O(d^2).
+$$
+The centers have magnitude $m+O(t)$, since $A-B=O(d)$. Their polar sines are $\sqrt{1-m^2}+O(t)$, with $m\le1/\sqrt2$. Each center moves by at most $\eta\sqrt{1-m^2}+O(dt)$ to its interval endpoints. Since $|N^{\mathsf T}BKV|=M+O(t)$, dropping the first term yields $d\mathcal F_a(B)\le\mathcal D_\eta(A,B)+O(dt)$ by maximizing over rows and taking positive parts. Thus the leading stability bound gives a frame $B_0\in\mathcal M_a$ at the required distance from $B$.
+
+Use the row and column order of $B_0$. For the four active entries just used in the tangent proof, choose the corresponding input and analyzer settings. Each input entry at $B_0$ has magnitude $m_0$ equal to $c$ or $q$, and the complementary entry has magnitude $M_0$ with $M_0-a\sqrt{1-m_0^2}=f(a)$. The same interval calculation now gives
+$$
+ |N^{\mathsf T}(A-B)V|
+ \le g_\eta+\varepsilon-df(a)+O(dt+\varepsilon)=O(dt+\varepsilon).
+$$
+Here the $O(t+\varepsilon/d)$ error in $B$ changes the row terms after multiplication by $d$ or $\eta$ by $O(dt+\varepsilon)$. Replacing the settings by coordinate axes costs $O(t\|A-B\|)=O(dt)$. In each of the first two columns the untested entry has magnitude $p$ at $B_0$. The identity $(A_j+B_j)\cdot(A_j-B_j)=0$ bounds that remaining difference by $O(dt+\varepsilon)$ because its coefficient is bounded away from zero. Taking the cross product of the first two columns proves the same bound for the third.
+
+
+## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
+
+For $e=\rho-\eta>0$ and $u=e/\rho$, the finite lowest-branch gap satisfies
+$$
+ g_\eta=df\bigl(\kappa(1-u)\bigr)+O(te),
+ \qquad
+ \frac{g_\eta}{e}=\frac{2 f\bigl(\kappa(1-u)\bigr)}{\kappa u}+O(t).
+$$
+The constants are uniform for $0<u\le1$ and $0<\tau\le\tau_*$. Hence the sharp limiting bounds above give the bounds $4/(3\kappa)-O(t)$ and $3\sqrt{15}/(4+\sqrt6)+O(t)$ for this normalized finite gap. At $e=0$ the interval gap is zero.
+
+Write $a=\kappa\eta/\rho$. Start with an exact minimizing pair for $\eta$ or an angular minimizing pair for $\rho$. Let $r_0=a$ or $r_0=\kappa$, respectively. At $\rho$ an angular minimizing pair also minimizes the interval gap, which is zero there. The frame estimates give $B-B_0(r_0)=O(t)$ and $A-B=O(dt)$, where $B_0(r)$ is the analytic path of equality frames obtained by keeping the row order and signs of the selected $B_0(r_0)$ and varying $p(r)$. Transport both frames by
+$$
+ R(r)=B_0(r_0)^{\mathsf T}B_0(r),\qquad \lambda(r)=\rho r/\kappa.
+$$
+The path and its first derivative are bounded on $[0,\kappa]$.
+
+For a fixed query, let $X(r)=N^{\mathsf T}AR(r)V$ and $Y(r)=N^{\mathsf T}BR(r)U_\sigma V$, with label $\sigma=\pm1$ and $U_\sigma=U^{\sigma/2}$. Write $\bar N,\bar V$ for the signed coordinate axes approached by $N,V$. The difference $X-Y$ is
+$$
+ -\sigma d\,\bar N^{\mathsf T}B_0(r)K\bar V+O_{C^1}(dt).
+$$
+Here $O_{C^1}$ bounds the quantity and its first derivative in $r$. This follows from $BR-B_0(r)=(B-B_0(r_0))R$, $(A-B)R=O_{C^1}(dt)$, the setting errors $O(t)$, and $U_\sigma-I=\sigma dK+O(d^2)$. Both centers are $\bar N^{\mathsf T}B_0(r)\bar V+O_{C^1}(t)$, so they stay uniformly away from the poles. Also $\lambda(r)=dr/2+O_{C^1}(dt)$. The signed distance of the facing interval endpoints is
+$$
+ F(r)=|X(r)-Y(r)|\cos\lambda(r)
+       -\bigl(\sqrt{1-X(r)^2}+\sqrt{1-Y(r)^2}\bigr)\sin\lambda(r).
+$$
+Its positive part is the interval gap.
+
+For any query in an active row and input cell of $B_0(r)$, the leading skew magnitude is at least $2/3$ on the entire path or at least $c\ge\sqrt6/4$ when the input lies in the row of the two equal entries. Thus taking absolute values preserves the $C^1$ bound, and $F(r)=df(r)+O_{C^1}(dt)$. All active cells have these same leading scores throughout the path. In the two inactive cells of the first two columns the leading score falls below $f(r)$ by at least $(p-q)(1-\kappa)$. For input tending to the third axis the leading score is $-r$ times its polar sine, which stays strictly below $f(r)$ with a uniform gap by compactness. For these inactive queries the $C^0$ bound on $X-Y$ suffices. Their signed distances are below $df(r)$ by a fixed positive multiple of $d$ for small $t$.
+
+Integrating the active derivative bound gives $F(a)-F(\kappa)=df(a)+O(dt(\kappa-a))$. Starting at an angular minimizing pair, all signed distances are nonpositive at $\kappa$. Its transport down to $a$ therefore gives the upper bound for $g_\eta$. Starting at a scalar minimizing pair and transporting up to $\kappa$, some query has angular discrepancy at least $2\rho$ by the definition of $\rho$. Its signed distance at $\kappa$ is nonnegative, so it belongs to an active cell. The same difference estimate gives the lower bound. Since $d(\kappa-a)=O(e)$ and $\rho=\kappa d/2+O(dt)$, this proves both displayed estimates, using boundedness of $f(\kappa(1-u))/u$ at zero.
