@@ -442,6 +442,32 @@ At fixed depths the excess over the pointwise directional minimum equals the eig
 
 For $\eta<\min(5A,D,G_0)$ the normalized excess bounds both squared depth error and squared angular error divided by $t^2$. It also bounds $\mu(q-r)$ using the same cap multiplier. The estimate covers the radial-root contact regime with weights $(1,0,t^5)$, including both signs of the minimizing unit direction.
 
+### Volume of near-minimizing samples
+
+The joint error estimate also controls how many samples lie within a small Hessian threshold. Keep the radial root $\rho$, cap $c=\rho/(1-tW)$ and weights $(1,0,t^5)$. Write $V_{t,W}(\varepsilon)$ for the volume of feasible samples with $H<Q+\varepsilon t^2$. The measure is ordinary Lebesgue measure in the original ordered depths and arc length of total mass $2\pi$ on the unit circle.
+
+::: {.theorem #thm-app-m-nyman-contact-sublevel-volume title="Near-minimum volume across cap contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSublevelVolume.moving_cap_sublevel_volume"}
+For each relative tolerance $\eta>0$, there is a $\beta>0$ such that for $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, an attained minimizer can be chosen as in [@thm-app-m-nyman-actual-joint-error]. Let $s=q_*-r_*\ge0$ and let $\mu\ge0$ be its cap multiplier, with $\mu s=0$. Set $a=5AD/(5A+D)$. For every $0<\varepsilon<\beta$, put $w=\sqrt{\varepsilon/a}$, $\lambda=\mu w/\varepsilon$ and $\sigma=s/w$. Then
+$$
+\begin{aligned}
+V_{\rm ref}
+  &=\frac{4\pi t^3\varepsilon w}{\sqrt{(5A+D)G_0}}\,
+    J(\lambda,\sigma),&
+J(\lambda,\sigma)&=\int_{-\sigma}^{\infty}(1-v^2-\lambda v)_+\,dv,\\
+(1-\eta)_+ V_{\rm ref}&\le V_{t,W}(\varepsilon)
+  \le (1+\eta)V_{\rm ref}.
+\end{aligned}
+$$
+:::
+
+::: proof
+In the scaled depths, use the centered normal displacement $u=q-r-s$ and complete the square in the tangential displacement. This change preserves area, and the normal quadratic coefficient becomes $a$. At a fixed $u$ the tangential and angular variables fill an ellipse with area $\pi(\varepsilon-\mu u-au^2)_+/\sqrt{(5A+D)G_0}$. Substitute $u=wv$ with $u\ge-s$.
+
+The depth reconstruction has absolute determinant $2t^2$. The angular coordinate $b=\sin(\theta)/t$, measured from the minimizing direction, covers two arcs with combined density $2t/\sqrt{1-t^2b^2}$. The sublevels stay in a region where this density divided by $2t$ is uniformly close to one. The joint error estimate puts the actual sublevel between model sublevels at nearby relative thresholds. Contracting toward the minimizer preserves the feasible half-space and scales three-dimensional volume by the cube of the contraction factor. This controls the effect of changing the threshold uniformly as the multiplier and slack vary. The full proof is checked by the Lean kernel.
+:::
+
+On the active side, $\sigma=0$. If $u_0>0$ solves $u_0^2+\lambda u_0=1$, integration over $0<v<u_0$ gives $J(\lambda,0)=u_0/2+u_0^3/6$. As $\lambda\to\infty$, we have $u_0\to0$ and $\lambda u_0=1-u_0^2\to1$, so $J(\lambda,0)\sim1/(2\lambda)$. On the inactive side, $\lambda=0$. Integrating over $-\min(\sigma,1)<v<1$ gives $J(0,\sigma)=2/3+m-m^3/3$ for $m=\min(\sigma,1)$. The contact value is $2/3$, and the full ellipse contributes $4/3$ once $\sigma\ge1$. These factors all refer to the same radial-root model near contact. The estimate allows $t$, $W-k$ and $\varepsilon$ to approach zero together.
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
