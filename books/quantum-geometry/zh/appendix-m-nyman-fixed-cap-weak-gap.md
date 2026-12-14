@@ -550,7 +550,7 @@ $L$ 的选取依赖尺度、参考方向和所选深度。判定分歧体积的�
 
 ### 有符号坐标下的预指定阈值
 
-有符号密度按给定的条件阈值计算两个分支的判定。在接触偏移的移动上限模型中，只要同一深度处的两个单位方向值严格夹住阈值，就能保证分支判定发生分歧。
+有符号密度按给定的条件阈值计算两个分支的判定。在名义偏移 $W=k$ 的移动上限模型中，只要同一深度处的两个单位方向值严格夹住阈值，就能保证分支判定发生分歧。
 
 ::: {.theorem #thm-app-m-nyman-contact-prescribed-branch-disagreement title="预指定阈值下的正体积分歧" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement"}
 固定径向根与接触半间距 $k$。取 $W=k$、上限 $c=\rho/(1-tk)$ 和权重 $(1,0,t^5)$。存在 $\beta>0$ 及一个共同的充分小正尺度范围，使每个单位参考方向 $d_0$ 都有以下性质。

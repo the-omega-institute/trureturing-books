@@ -550,7 +550,7 @@ The choice of $L$ depends on the scale, reference direction and selected depth. 
 
 ### Prescribed thresholds in the signed chart
 
-The signed density uses the branch decisions at a threshold set by the conditioning. For the moving cap at contact, a strict bracket of that threshold by two unit-direction Hessian values at one depth already guarantees disagreement.
+The signed density uses the branch decisions at a threshold set by the conditioning. For the moving cap at the nominal offset $W=k$, a strict bracket of that threshold by two unit-direction Hessian values at one depth already guarantees disagreement.
 
 ::: {.theorem #thm-app-m-nyman-contact-prescribed-branch-disagreement title="Positive-volume disagreement at a prescribed threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement"}
 Fix the radial root and associated contact split $k$. Use $W=k$, cap $c=\rho/(1-tk)$, and weights $(1,0,t^5)$. There is a number $\beta>0$ and a common range of sufficiently small positive $t$ with the following property for every unit reference direction $d_0$.
