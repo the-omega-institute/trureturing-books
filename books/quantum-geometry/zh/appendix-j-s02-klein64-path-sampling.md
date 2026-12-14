@@ -328,17 +328,21 @@ $$
 $K$ 的自由度可由基态及每对坐标的等幅叠加态读出。在幺正情形，去除共同的基置换后，对角槽固定，每对反向槽上各自作用一个 $\bigl(\begin{smallmatrix}t&1-t\\1-t&t\end{smallmatrix}\bigr)$，其中 $0\le t\le1$。在固定态情形，每个对角列等于 $v=q(\tau)$，每对反向列之和等于 $2v$。这些列条件也充分，因为相反方向总有同一权重。
 :::
 
-::: {.theorem #thm-klein64-finite-copy-child title="有限份输入下随机平移的最小子系统维数" status="written-proof" proof="pf-klein64-finite-copy-child" repository="https://github.com/the-omega-institute/trureturing-books" source="Appendix J.2, Finite-copy child dimension for cyclic shifts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1508"}
+::: {.theorem #thm-klein64-finite-copy-child title="有限份输入下随机平移的最小子系统维数" lean="D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_child_bound_attained"}
 以总和为一的正权重 $w_t$ 混合 $m$ 种不同的循环平移 $(i,j)\mapsto(i+t,j+t)\pmod d$。设备接收 $d\ge2$ 维态的 $N\ge1$ 份相同副本。完全正、迹不增的成功分支输出 $d$ 维母系统与 $h$ 维子系统的联合态 $Y$，按母系统分块，以 $\|Y_{ij}\|_F^2/\operatorname{tr}(Y^2)$ 读出各胞。若要求对每个输入都以正概率成功，并精确给出上述混合，则任意有限的 $N$ 所需的最小 $h$ 都等于 $m$。只要在一个基态和指定的 $2N+1$ 个等模纯态上精确读出目标，就能推出同一下界。
 :::
 
 ::: {.proof #pf-klein64-finite-copy-child}
+相位探针迫使单位圆上的各个母系统分块具有相同的 Kraus Gram 矩阵。所得秩界也适用于基态探针，而每种不同平移在该探针下都需要一个非零块。为每种平移配一个正交子标签，可在成功概率为一时达到此下界。
+
+完整证明由 Lean 内核检查。
+:::
+
 先用一份输入实现目标。给每种平移保留一个正交的子标签，以概率 $\sqrt{w_t}/\sum_s\sqrt{w_s}$ 施行平移 $t$。正交分量的块范数平方相加，归一化后，各平移恰按 $w_t$ 加权。
 
 证明下界时，令 $v(z)=e_0+z\sum_{i=1}^{d-1}e_i$。取 $z$ 遍历全部 $2N+1$ 次单位根，再取 $z=0$，每次都制备 $v(z)$ 归一化后的纯态。设 $A_a$ 为成功分支的 Kraus 算子，将各个 $A_av(z)^{\otimes N}$ 作为矩阵 $B(z)$ 的列。共同的归一化系数在读数中约去。将 $B$ 按行分成高度为 $h$ 的块 $B_i$，记 $G_i=B_i^* B_i$。联合输出正比于 $BB^*$，第 $(i,j)$ 块在归一化前的范数平方为 $\operatorname{tr}(G_iG_j)$。
 
-每个相位探针的选胞概率均匀，平移后仍然均匀。比较 $(i,i),(j,j),(i,j)$ 三个权重，得到 $\|G_i-G_j\|_F^2=0$。在单位圆上，$G_i-G_j$ 的每个矩阵元都是幂次介于 $-N$ 和 $N$ 之间的 Laurent 多项式。乘上 $z^N$ 后次数至多为 $2N$，在 $2N+1$ 个单位根上为零，故在整个单位圆上为零。于是圆周上 $B^*B=dG_0$ 的秩至多为 $h$。$B(z)$ 的每个 $h+1$ 阶子式都是 $z$ 的普通多项式，也必在零点消失。因此 $B(0)$ 的秩至多为 $h$。另一方面，基态 $e_0$ 的目标读数迫使联合输出成为块对角矩阵，恰有 $m$ 个非零正半定块；它的秩至少为 $m$，且等于 $B(0)$ 的秩。故 $h\ge m$。[有限组相位探针与秩下界](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7426876142)
-:::
+每个相位探针的选胞概率均匀，平移后仍然均匀。比较 $(i,i),(j,j),(i,j)$ 三个权重，得到 $\|G_i-G_j\|_F^2=0$。在单位圆上，$G_i-G_j$ 的每个矩阵元都是幂次介于 $-N$ 和 $N$ 之间的 Laurent 多项式。乘上 $z^N$ 后次数至多为 $2N$，在 $2N+1$ 个单位根上为零，故在整个单位圆上为零。于是圆周上 $B^*B=dG_0$ 的秩至多为 $h$。$B(z)$ 的每个 $h+1$ 阶子式都是 $z$ 的普通多项式，也必在零点消失。因此 $B(0)$ 的秩至多为 $h$。另一方面，基态 $e_0$ 的目标读数迫使联合输出成为块对角矩阵，恰有 $m$ 个非零正半定块；它的秩至少为 $m$，且等于 $B(0)$ 的秩。故 $h\ge m$。[有限组相位探针与秩下界](lean:D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound)
 
 在 Klein64 上，混合两种不同的循环平移要保留一个量子比特，混合全部八种要保留三个。即使用十份输入，只比较一个基态和二十一个相位态的精确概率，也足以推出这个维数下界。
 

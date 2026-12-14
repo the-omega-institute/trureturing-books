@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "75f6460a294171f46874f38b6e139558bf9a6ae7",
-  "pinned_at": "2026-12-14T12:30:57Z",
+  "commit": "a8a01e0363be072a904d4439df82f76b4ad69dc9",
+  "pinned_at": "2026-12-14T13:03:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -24370,6 +24370,32 @@
       "line": 45,
       "signature": "theorem exp_remainder_le {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B] [NormOneClass B] (x : B) (r : ℝ) (n : ℕ) (hr : 0 ≤ r) (hx : ‖x‖ ≤ r) (hn : r < n + 1) : ‖exp x - ∑ k ∈ Finset.range n, ((k.factorial : ℝ)⁻¹) • x ^ k‖ ≤ (r ^ n / (n.factorial : ℝ)) / (1 - r / (n + 1))"
     },
+    "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_child_bound_attained": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension",
+      "name": "FiniteCopyCyclicChildDimension.cyclic_child_bound_attained",
+      "kind": "theorem",
+      "statement_id": "sha256:4177fd634cce7b486eb66435e54104dbff1e44734e35668b75553c7c49648073",
+      "line": 54,
+      "signature": "theorem cyclic_child_bound_attained (N : ℕ) (t : M ↪ ZMod d) (w : M → ℝ) (positive : ∀ m, 0 < w m) (mass : ∑ m, w m = 1) : ∃ Φ : QuantumChannel (Fin (N+1) → ZMod d) (ZMod d × M), ∀ (X : Matrix (ZMod d) (ZMod d) ℂ), X.trace = 1 → let Y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension.cyclic_probes_force_child_bound": {
+      "module": "D5/S3/Quantum/AURICOmega/FiniteCopyReadout/CyclicChildDimension",
+      "name": "FiniteCopyCyclicChildDimension.cyclic_probes_force_child_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:4177fd634cce7b486eb66435e54104dbff1e44734e35668b75553c7c49648073",
+      "line": 33,
+      "signature": "theorem cyclic_probes_force_child_bound (N : ℕ) (t : M ↪ ZMod d) (w : M → ℝ) (positive : ∀ m, 0 < w m) (mass : ∑ m, w m = 1) (Φ : CompletelyPositiveMap (CStarMatrix (Fin (N+1) → ZMod d) (Fin (N+1) → ZMod d) ℂ) (CStarMatrix (ZMod d × H) (ZMod d × H) ℂ)) (observations : ∀ z : ℂ, z = 0 ∨ z ^ (2*(N+1)+1) = 1 → let ρ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff": {
       "module": "D5/S3/Quantum/AURICOmega/FiniteGroupContrastBoundary",
       "name": "D5.S3.Quantum.AURICOmega.FiniteGroupContrastBoundary.finite_group_contrast_boundary_iff",
@@ -29590,8 +29616,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.modulatedPhaseSample_integrable",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 259,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 261,
       "signature": "theorem modulatedPhaseSample_integrable {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : Integrable (modulatedPhaseSample b) (μ.prod ν)",
       "axioms": [
         "Classical.choice",
@@ -29603,8 +29629,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverage_integral_norm",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 270,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 272,
       "signature": "theorem phaseAverage_integral_norm {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ∫ t, ‖modulatedPhaseSample b (t, θ)‖ ∂μ ∂ν) = μ.real univ * profile b",
       "axioms": [
         "Classical.choice",
@@ -29616,8 +29642,8 @@
       "module": "D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseAveraging",
       "name": "D5.S3.Quantum.Analysis.Hankel.CauchyCell.phaseAverage_norm_le_profile",
       "kind": "theorem",
-      "statement_id": "sha256:55c0d4f30aff27070c4d372c490739e06084b5be89178a49b3fab40df9a9311f",
-      "line": 284,
+      "statement_id": "sha256:f79fed5a1943320975a0c8f53b5df5c79f584d8a8733b42b797ad67823bdaf1b",
+      "line": 286,
       "signature": "theorem phaseAverage_norm_le_profile {b : ℝ} (hb : 0 < b) (μ : Measure ℝ) [IsFiniteMeasure μ] : (∫ θ, ‖∫ t, modulatedPhaseSample b (t, θ) ∂μ‖ ∂ν) ≤ μ.real univ * profile b",
       "axioms": [
         "Classical.choice",
