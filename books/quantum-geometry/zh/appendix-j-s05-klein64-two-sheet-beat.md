@@ -145,7 +145,15 @@ $E_a$ 是在第 $a$ 行的顶点标架上的去相干（把那个标架下的非
 
 **固定佩尔种子的读出（手工推导）。** 取佩尔种子 $(m,n)=(2,1)$，初始态只占据一叶。该叶的密度矩阵为 $ww^{\mathsf T}/10$，其中 $w=(2,1,1,-2)$，槽位顺序为 $(00,01,10,11)$。每拍选定 64 个原生门地址中的一个，按上述规则换叶、共轭、捏合，再取归一化平方。各拍共用同一个外给的 $\eta\in[0,1]$。在选择末端设置前，先确定制备门序列，或确定同一强度下对已完成序列的共同混合。固定的联合分析器忽略叶标签，读取叶内两个因子的四项泡利奇偶期望，得 $S=E_{ZZ}+E_{ZX}+E_{XZ}-E_{XX}$。[制备协议与末端奇偶读出](https://github.com/the-omega-institute/trureturing-experiments/blob/e41c48ef4f9d5df1d5f82a5d2092d49e9b3659ca/experiments/ch39-omega-research/replay/ch39-folded-pell-positive-pinching.md#L10-L76)
 
-给定任意 $0<\eta\le1$，所有有限门序列的 $|S|$ 的上确界严格小于 $2\sqrt{2}$。在 $\eta=1/10$ 时，上确界落在 $(28211/10000,14121/5000]$ 内。同一地址重复五次给出 $S>28211/10000$。随动标架下，每拍捏合保持一行泡利系数，其余六项乘以 $1-\eta$。末端读出的十字形支撑也随标架输运。若十字中心错开，最多两项同时落在态的支撑上，故 $|S|\le2$。若中心对齐，标架固定第 3 行和第 3 列，末拍只可能保持第 1 行或第 2 行。此时正性约束和平方后的迹权重给出上述任意有限拍的界。[任意有限拍的推导与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ce293e97356239e8c27cf1cae76ebd9f42777dd1/experiments/ch39-omega-research/replay/ch39-folded-pell-all-depth.md)
+::: {.theorem #thm-klein64-pell-fixed-retention-gap lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.score_gap"}
+对上述固定初态及实验室读出，每个固定强度 $0<\eta\le1$ 都存在 $\delta_\eta>0$，使该强度下任意有限原生门词满足 $|S|\le 2\sqrt{2}-\delta_\eta$。
+:::
+
+::: {.theorem #thm-klein64-pell-full-retention-bound lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryBellGap.full_retention_score_bound"}
+在全保留 $\eta=0$ 时，对这个固定初态和实验室读出，任意有限原生门词都满足 $|S|\le14/5$。
+:::
+
+在 $\eta=1/10$ 时，上确界落在 $(28211/10000,14121/5000]$ 内。同一地址重复五次给出 $S>28211/10000$。随动标架下，每拍捏合保持一行泡利系数，其余六项乘以 $1-\eta$。末端读出的十字形支撑也随标架输运。若十字中心错开，最多两项同时落在态的支撑上，故 $|S|\le2$。若中心对齐，标架固定第 3 行和第 3 列，末拍只可能保持第 1 行或第 2 行。此时正性约束和平方后的迹权重给出上述任意有限拍的界。[任意有限拍的推导与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ce293e97356239e8c27cf1cae76ebd9f42777dd1/experiments/ch39-omega-research/replay/ch39-folded-pell-all-depth.md)
 
 在同一模型中，当 $\eta\in[467799/2500000,1]$ 时，任一非空序列都满足 $|S|<14/5$，空序列取到 $14/5$。一个固定的 75 拍原生序列在整个区间 $[0.187100899,0.187100901]$ 上严格超过 $14/5$。另一个 2,358,603 拍序列在 $\eta=0.1871010966621$ 也严格超过该值。由有限序列得分的连续性、全深度上界及种子的统一隔离，使某个有限原生序列达到 $|S|>14/5$ 的正强度上确界 $\eta_{\sup}$ 满足 $0.1871010966621<\eta_{\sup}<0.1871196$。在比较区间 $[0.187068,0.18715]$ 内，满足 $|S|\ge14/5$ 的非空序列的末三拍保留行必为 132 或 231。在 $\eta_{\sup}$ 处，固定强度的接受闭包含有一个绝对分数为 $14/5$ 的非种子点。$\eta_{\sup}$ 的精确值及是否有非空有限序列取到阈值，仍是开放问题。用分离的探测器做物理检验，需要实现这里指定的制备、输运和各区域读出。 [全深度上界](https://github.com/the-omega-institute/trureturing-experiments/blob/4f259ea24a22c21c8ff4a58bcf144e2c9e1194ef/experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.md) · [75 拍见证](https://github.com/the-omega-institute/trureturing-experiments/blob/b351002a612af26d6a78d797a2f162a6f0a67286/experiments/ch39-omega-research/replay/ch39-folded-pell-period26.md#a-finite-entry-at-larger-strength) · [更长的有限见证](https://github.com/the-omega-institute/trureturing-experiments/blob/637633046c0d26469acb8da9ead648ead11d083b/experiments/ch39-omega-research/replay/ch39-folded-pell-finite-excess.md) · [固定强度闭包与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/0b93823d856c5c4d7291a5e424328768638cdbb9/experiments/ch39-omega-research/replay/ch39-folded-pell-fixed-retention.md#the-untagged-threshold-fibers)
 
