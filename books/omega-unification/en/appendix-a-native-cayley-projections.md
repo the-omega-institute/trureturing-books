@@ -177,6 +177,18 @@ $$
 
 The rightmost expression is convex in each variable separately on the indicated square. Its corner values are $0$, $R_0^2(R_0^2-1)$ twice and $2(R_0^2-1)$. If $R_0^2<3/2$, all are less than one. Thus some row satisfies $M/|z_0|\ge\sqrt{3/2}$, which gives the claimed bound on $M/S$. With $u_0=\sqrt6/4$, the rows $(3/4,1/4,u_0)$, $(-u_0,u_0,1/2)$ and $(-1/4,-3/4,u_0)$ form a proper rotation and realize equality in the leading term. Those same row lower bounds give $g_\eta\ge(\sqrt{3/5}d-2\eta)_+/\sqrt2-O(dt)$.
 
+Call this rotation $B_*$ and put $R_*=\sqrt{3/2}$. The leading frame problem on the lowest branch has exactly 96 rotations attaining equality. They are the matrices of determinant one obtained from $B_*$ by permuting and changing signs of rows and by signed permutations of the first two columns.
+
+For $R_0$ close to $R_*$, interpolate first in $c_0$ and then in $e_0$ to bound the convex expression by the weighted average of its four corner values. The weight at $(R_0,R_0)$ is
+
+$$
+\frac{c_0-1/R_0}{R_0-1/R_0}\,\frac{e_0-1/R_0}{R_0-1/R_0}.
+$$
+
+This corner gives $1+O(R_0-R_*)$ and the other corners give at most $3/4$ at $R_0=R_*$. The weighted average is at least one, so the displayed weight is at least $1-O(R_0-R_*)$. Both factors lie in $[0,1]$, giving $c_0,e_0=R_*+O(R_0-R_*)$. The individual bounds $b_0\le(R_0c_0-1)/e_0$ and $f_0\le(R_0e_0-1)/c_0$, together with $b_0+f_0\ge1/R_0$, give $b_0,f_0=R_*/3+O(R_0-R_*)$. Recover $a_0,g_0$ from the dot product equations and normalize the rows to unit length. The result is within $O(R_0-R_*)$ of $B_*$. Undoing the quadrant and row sign operations gives a nearby matrix with the original frame's determinant, since the two orthogonal matrices are sufficiently close.
+
+At equality these errors vanish. Swapping the first two columns of $B_*$ is the same as swapping the outer rows and negating the first two columns, so there are six absolute row orders. For each order the three row signs and the two signs on the first two columns produce $2^5$ distinct choices. All entries are nonzero, and the final column identifies the row signs. Negating any row pairs the positive and negative determinants, giving 16 proper rotations for each row order.
+
 Above $\tau_*$ all admitted letters have distance one. Orient each direction toward its positive limiting axis $E\in\{j,k\}$. Flipping a direction complements the polar angles in both worlds and preserves the comparison. Write its $i$ coordinate as $t\alpha_V+O(t^2)$. For a trigram $L$, $\operatorname{Ad}_L v=(a(a\cdot v)-v+a\times v)/2$. This signed three-cycle has opposite permutation direction for the two values of $xyz$. Since $a,b$ have opposite sign products, $\operatorname{Ad}_L\operatorname{Ad}_{\bar R}i$ is along $k$ for $xyz=1$ and along $j$ for $xyz=-1$. Differentiating the oriented readout gives $V'(0)=2(\operatorname{Ad}_L(i+j)-(i+j))\times E$. Thus $\alpha_V=2(z-1)$ on $k$ and $\alpha_V=2y$ on $j$.
 
 At the highest level the four letters $(+++,++-)$, $(--+,---)$, $(++-,+++)$ and $(---,--+)$ give $(E,\alpha_V)=(k,0),(k,0),(j,2),(j,-2)$, respectively. At $\tau_{\rm switch}$ the letter $(-+-,---)$ supplies $(k,-4)$. The slope formula bounds all later additions by those same extrema. Hence the analyzer slope half-ranges $(r_j,r_k)$ are $(2,0)$ on the highest nonempty branch and $(2,2)$ on the middle branch. The two extreme input slopes on $j$ are available on both.
@@ -251,7 +263,24 @@ $$
 M\le\sqrt{3/5}\sqrt{M^2+z_0^2}+O(t+\zeta).
 $$
 
-Squaring gives $M^2\le(3/2)z_0^2+O(t+\zeta)$. Since $1-z_0^2\le2M^2$, every row satisfies $z_0^2\ge1/4-O(t+\zeta)$. The last column has unit norm, so each $z_0^2$ is at most $1/2+O(t+\zeta)$. Every entry of $B$ therefore has square at most $3/4+O(t+\zeta)$. All input and analyzer axes lie within $O(t)$ of signed coordinate axes, so the curved scalar centers inherit the resulting bound away from the poles. The flat center differs from the curved center by $O(d)$, giving a sine of at least $1/2-O(t+\zeta)$ at the polar midpoint. Apply the exact interval formula at a query with angular discrepancy at least $2\rho$ in the scalar minimizing frames. It gives $g_\eta/e\ge1-O(t+\zeta)$ and thus $g_\eta\asymp e$ near the threshold. When $\zeta$ exceeds a fixed positive constant, the preceding low-branch scalar lower bound gives $g_\eta\asymp d\asymp e$.
+Write $\delta=t+\zeta$ and $\kappa=\sqrt{3/5}$. Squaring gives $M^2\le(3/2)z_0^2+O(\delta)$, and $1-z_0^2\le2M^2$ gives $z_0^2\ge1/4-O(\delta)$. Thus $R_0\le R_*+O(\delta)$, and the classification places $B$ within $O(\delta)$ of an equality rotation for every scalar minimizing pair of frames. With $\eta=\rho$ and $\zeta=0$, each angular minimizing pair attains the scalar minimum zero at this error, so its frame bound is $O(t)$.
+
+To locate the queries with the largest angular discrepancy, put $E_0=A-B$ and use the row and column orders of the nearby equality rotation. The flat and curved centers are within $O(d)$, so $N^{\mathsf T}E_0V=O(d)$. Choosing input and analyzer settings near the three signed coordinate axes independently gives two bases with bounded inverses, hence $E_0=O(d)$. Consider the queries corresponding to the four entries of magnitudes $1/4$ or $u_0$ in the first two columns of the equality rotation. Their polar sines are $S_0+O(\delta)$ and their skew magnitudes are $\kappa S_0+O(\delta)$, where $S_0$ denotes the corresponding sine at the equality rotation. The larger absolute center difference across the two labels is $|N^{\mathsf T}E_0V|+d|N^{\mathsf T}BKV|+O(d^2)$. It is at most
+
+$$
+g_\eta+2\eta S_0+O(d\delta)=\kappa d S_0+O(d\delta),
+$$
+
+using $g_\eta\le2e$ and $2\rho/d=\kappa+O(t)$. Hence $N^{\mathsf T}E_0V=O(d\delta)$ for these four entries. Replacing the query settings by the coordinate axes costs $O(t\|E_0\|)$. Each of the first two columns has just one remaining entry, of limiting magnitude $3/4$. The identity $(A_j+B_j)\cdot(E_0)_j=0$ for column $j$ bounds that entry by $O(d\delta)$ as its coefficient stays away from zero. The third columns are the cross products of the first two, giving $E_0=O(d\delta)$.
+
+Queries at the two limiting entries of magnitude $3/4$ have angular discrepancy $d/\sqrt7+O(d\delta)$. Inputs tending to $k$ have discrepancy $O(d\delta)$. For sufficiently small $\delta$, both are strictly below $2\rho$. A query with angular discrepancy at least $2\rho$ at scalar minimizing frames therefore belongs to the other four entries, where its polar midpoint sine is at least $\sqrt{10}/4-O(\delta)$. At angular minimizing frames every midpoint sine is at most $\sqrt{15}/4+O(t)$, since the smallest entry magnitude of the equality rotation is $1/4$. The exact interval formula now gives
+
+$$
+\frac{\sqrt{10}}2-O(t+\zeta)\le \frac{g_\eta}{e}\le\frac{\sqrt{15}}2+O(t)
+\qquad(0<e=\rho-\eta,\ t+\zeta\ \text{sufficiently small}).
+$$
+
+When $\zeta$ exceeds a fixed positive constant, the preceding low-branch scalar bound gives $g_\eta\asymp d\asymp e$.
 
 The optimal full-spectrum call budget on all three nonempty branches is therefore $\Theta(\log(1/\alpha)/(b^2T_*e^2))$, where $\alpha$ is the worst-case error probability and $b,T_*$ have the scope and meaning of the spectral calibration. At finite height the upper bound uses the sufficient cutoff for the same comparison. At scalar precision $g_\eta/16$ this condition takes the form $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$, with $s$ and $0<\vartheta<1$ from the calibration. [Finite signed queries](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [Spectral calibration](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
 
