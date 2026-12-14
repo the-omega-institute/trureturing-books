@@ -138,14 +138,11 @@ $$
 
 设 $k\ge0$，$A,C$ 是两组长为 $k$ 的正实数，记 $V(Y)=\prod_{i<j}(Y_j-Y_i)$。则
 $$
-\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k}
- = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
+\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k} = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
 $$
 其中
 $$
-J(A,C)=\frac1{k!}\int_{(0,\infty)^k}
- \frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}
- \,dW .
+J(A,C)=\frac1{k!}\int_{(0,\infty)^k}\frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}\,dW .
 $$
 
 :::
@@ -163,10 +160,7 @@ $$
 把平移参数写成 $a=ib$，并让 $b$ 在整个闭区间 $[-N,N]$ 上变化。固定 $N,m>0$ 和整数 $k\ge1$，记 $\Omega_k(m)=\{0<u_1<\cdots<u_k<m\}$。对 $U,X\in\Omega_k(m)$，设
 
 $$
-K_b(U,X)=\det\!\left[
-  \int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}
-\right]_{i,j=1}^k,\qquad
-L_{U,X}(b)=\log K_b(U,X).
+K_b(U,X)=\det\!\left[\int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}\right]_{i,j=1}^k,\qquad L_{U,X}(b)=\log K_b(U,X).
 $$
 
 子式的符号分解给出 $K_b(U,X)>0$。每组固定坐标在 $b=\pm N$ 处仍有正的分母偏移，因此端点的导数取实参数的普通导数。令 $C_k=k^2(3k^2-1)/((4k^2-1)(N+m)^2)$。
@@ -191,15 +185,21 @@ $$
 
 :::
 
+::: {.theorem #thm-ou-cauchy-leading-spectral-products lean="D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum.continuedCauchyCompoundOp_leadingEigenvalueProducts" title="领先特征值乘积及其严格对数凸性"}
+
+固定 $N,m>0$ 并取 $b\in[-N,N]$。记 $A_b$ 为复空间 $L^2(0,m)$ 上的积分算子，其标量核是 $K_b$ 的行列式中的积分。对 $k\ge1$，记 $T_{b,k}$ 为带 Lebesgue 测度的复空间 $L^2(\Omega_k(m))$ 上以 $K_b$ 为核的算子。零阶的有序区域 $\Omega_0(m)$ 只有空元组，赋予它单位质量，空行列式为 $1$，因此 $T_{b,0}$ 为恒等算子。$A_b$ 有严格递减的正特征值 $\lambda_0(b),\lambda_1(b),\ldots$。去掉前 $n$ 个这样的值后，其余谱值的模至多为 $\lambda_n(b)$。对每个 $k\ge0$，$T_{b,k}$ 的谱半径是 $\Lambda_k(b)=\prod_{j<k}\lambda_j(b)$，其中空乘积 $\Lambda_0(b)=1$。对每个 $k\ge1$，函数 $b\mapsto\log\Lambda_k(b)-C_kb^2/2$ 在 $[-N,N]$ 上严格凸。
+
+:::
+
+同一曲率下界也控制领先特征值的乘积。证明用乘积空间的反对称子空间识别行列式算子，再依次分离领先标量特征直线。正的左、右特征函数把核不等式传给谱半径。
+
 令输出与输入坐标相同，再让平移参数趋近上端点。记 $d=2N$ 和 $\delta=N-b$。标量核沿对角线的积分可以直接求出有限部分。
 
 ::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Cauchy 核对角积分的有限部分"}
 
 固定 $N,m>0$。令 $A_\delta$ 为平移参数 $b=N-\delta$ 时，标量核沿 $0<u<m$ 对角线的积分，并记 $I_0=m\log(1+d/m)+d\log(1+m/d)$。当 $\delta\downarrow0$ 时，
 $$
-A_0-A_\delta=\frac{\delta\log(N/\delta)}d
-+\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right)
-+O\!\left(\delta^2(1+\log(N/\delta))\right).
+A_0-A_\delta=\frac{\delta\log(N/\delta)}d +\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right) +O\!\left(\delta^2(1+\log(N/\delta))\right).
 $$
 
 :::

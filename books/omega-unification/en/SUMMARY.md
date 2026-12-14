@@ -262,6 +262,7 @@
       - [Pointwise Asymptotics of Native Source-Held Returns](appendix-h-native-pointwise-return.md)
       - [Paths, Clocks, and Stationary Laws after Halving the Factors of a Native Gate](appendix-a-native-factor-halving.md)
         - [Unique scaling and common weights for the native half-step flow](appendix-h-native-weight-canonicality.md)
+          - [Mean Absolute Zero Ordinate and Gain on the Global Raw Clock](appendix-h-native-raw-mean-and-gain.md)
       - [Tail Probabilities for Absolute Zero Ordinates on the Global Raw Clock](appendix-h-native-mark-tails.md)
     - [A Uniform Negative Reflection Certificate on a Fixed Native Orbit](appendix-h-native-uniform-reflection-certificate.md)
     - [H.2.2 A Randomized Hopf Readout with Positive Reflection Form](appendix-h-randomized-hopf-readout.md)

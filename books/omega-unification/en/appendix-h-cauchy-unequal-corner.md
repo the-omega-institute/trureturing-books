@@ -138,14 +138,11 @@ At an imaginary shift, the two continued Cauchy factors of the alternating produ
 
 Let $k\ge0$ and let $A,C$ be two $k$-tuples of positive real numbers. Write $V(Y)=\prod_{i<j}(Y_j-Y_i)$. Then
 $$
-\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k}
- = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
+\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k} = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
 $$
 where
 $$
-J(A,C)=\frac1{k!}\int_{(0,\infty)^k}
- \frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}
- \,dW .
+J(A,C)=\frac1{k!}\int_{(0,\infty)^k}\frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}\,dW .
 $$
 
 :::
@@ -163,10 +160,7 @@ The minor therefore has the sign of $V(A)V(C)$. A repeated entry in either tuple
 Write the shift as $a=ib$ and let $b$ range over the full closed interval $[-N,N]$. Fix $N,m>0$ and an integer $k\ge1$, and write $\Omega_k(m)=\{0<u_1<\cdots<u_k<m\}$. For $U,X\in\Omega_k(m)$, set
 
 $$
-K_b(U,X)=\det\!\left[
-  \int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}
-\right]_{i,j=1}^k,\qquad
-L_{U,X}(b)=\log K_b(U,X).
+K_b(U,X)=\det\!\left[\int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}\right]_{i,j=1}^k,\qquad L_{U,X}(b)=\log K_b(U,X).
 $$
 
 The sign factorization gives $K_b(U,X)>0$. For each fixed pair of tuples, the denominator offsets remain positive at $b=\pm N$, so the endpoint derivatives are ordinary real derivatives. Let $C_k=k^2(3k^2-1)/((4k^2-1)(N+m)^2)$.
@@ -191,15 +185,21 @@ The largest real $C$ for which $b\mapsto L_{U,X}(b)-Cb^2/2$ is convex on $[-N,N]
 
 :::
 
+::: {.theorem #thm-ou-cauchy-leading-spectral-products lean="D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum.continuedCauchyCompoundOp_leadingEigenvalueProducts" title="Leading eigenvalue products and strict log convexity"}
+
+For $N,m>0$ and $b\in[-N,N]$, let $A_b$ act on complex $L^2(0,m)$ by the scalar kernel inside the determinant defining $K_b$. For $k\ge1$, let $T_{b,k}$ act by $K_b$ on complex $L^2(\Omega_k(m))$, with Lebesgue measure. In degree zero, $\Omega_0(m)$ consists of the empty tuple with unit mass. The empty determinant is $1$, so $T_{b,0}$ is the identity. The operator $A_b$ has strictly decreasing positive eigenvalues $\lambda_0(b),\lambda_1(b),\ldots$. After excluding the first $n$ of these values, every remaining spectral value has modulus at most $\lambda_n(b)$. For every $k\ge0$, the spectral radius of $T_{b,k}$ is $\Lambda_k(b)=\prod_{j<k}\lambda_j(b)$, with empty product $\Lambda_0(b)=1$. For each $k\ge1$, the function $b\mapsto\log\Lambda_k(b)-C_kb^2/2$ is strictly convex on $[-N,N]$.
+
+:::
+
+The same curvature floor governs the product of the leading eigenvalues. The proof uses the alternating subspace of the product space to identify the determinant operator and successively isolates the leading scalar eigenlines. Positive left and right eigenfunctions transfer the kernel inequality to the spectral radius.
+
 Now set the output and input coordinates equal and approach the upper shift endpoint. Write $d=2N$ and $\delta=N-b$. Integrating the scalar kernel along the diagonal gives a quantity whose finite part can be evaluated directly.
 
 ::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Finite part of the Cauchy diagonal"}
 
 Fix $N,m>0$. Let $A_\delta$ be the integral over $0<u<m$ of the scalar kernel on the diagonal at $b=N-\delta$, and let $I_0=m\log(1+d/m)+d\log(1+m/d)$. As $\delta\downarrow0$,
 $$
-A_0-A_\delta=\frac{\delta\log(N/\delta)}d
-+\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right)
-+O\!\left(\delta^2(1+\log(N/\delta))\right).
+A_0-A_\delta=\frac{\delta\log(N/\delta)}d +\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right) +O\!\left(\delta^2(1+\log(N/\delta))\right).
 $$
 
 :::
