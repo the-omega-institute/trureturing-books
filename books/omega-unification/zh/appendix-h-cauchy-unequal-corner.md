@@ -220,7 +220,9 @@ $$
 
 ### Cauchy 割线跳跃的有限行列式 {#sec-ou-cauchy-bank-finite}
 
-延拓标量核在割线两侧的边值相减时，也会用到 Cauchy 行列式。记 $d=2N$ 并取 $0<t<\min(m/4,d/8)$。在向内位移变量中，跳跃的核在 $0<u<t$、$0<x<m$ 上为 $-2\pi i/(d+x-u+2t)$，输出区间外取零。换元 $p=2-u/t$ 和 $y=(d+x)^{-1}$，并计入酉变换的 Jacobian 因子，得到实核 $(1+tpy)^{-1}$ 乘以 $-2\pi i\sqrt t$。带符号的行列式给出它的有限外幂因子。 [跳跃公式的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/10394#issuecomment-7684976110)
+记 $d=2N$、$\delta=N-b$、$A=u+\delta$ 与 $B=d+x-\delta$。用主值对数作部分分式积分，得标量核 $(\operatorname{Log}B-\operatorname{Log}A)/(B-A)$。取 $0<t<\min(m/4,d/8)$，在两侧边值 $\delta=-t\pm i0$ 处，$B$ 保持为正。上侧减下侧时，$A$ 的对数恰在 $0<u<t$ 上增加 $2\pi i$。由此得到 loning 的跳跃公式，在 $0<u<t$、$0<x<m$ 上的核为 $-2\pi i/(d+x-u+2t)$，输出区间外取零。
+
+换成输出坐标 $p=2-u/t$ 和输入坐标 $y=(d+x)^{-1}$ 后，分母是 $y^{-1}+tp$。输出和输入的酉因子分别为 $\sqrt t$ 和 $1/y$。积分测度给出 $y^{-2}dy$，输入的逆酉变换给出因子 $y$，于是得到实核 $(1+tpy)^{-1}$ 乘以 $-2\pi i\sqrt t$。
 
 ::: {.lemma #lem-ou-cauchy-bank-signed-minor lean="D5/S3/Arith/Lattices/HilbertSmith/CauchyProductDeterminant.signed_minor_factorization" title="带符号子式及其零点归一化"}
 
@@ -233,27 +235,28 @@ $$
 
 :::
 
-提出 Vandermonde 因子后，$g$ 的一次项通过坐标和作用于已占据多项式模态组成的行列式。接下来两个恒等式给出该作用的中心化部分。记 $v_j$ 为中心 $c$、长度 $h>0$ 的区间上首项系数为正的归一化平移 Legendre 模态。取 $a_0=0$，并对 $j\ge1$ 取 $a_j=j/(2\sqrt{4j^2-1})$。
+::: {.proof #pf-ou-cauchy-bank-signed-minor}
 
-::: {.lemma #lem-ou-cauchy-bank-legendre-step lean="D5/S3/Analytic/LegendreCenteredMultiplication.centered_mul_mode" title="单个 Legendre 模态的中心化乘法"}
-
-对每个实数 $x$ 和 $j\ge0$，在 $\mathbb C$ 上看这些模态，有
-$$
-(x-c)v_j(x)=h a_{j+1}v_{j+1}(x)+h a_j v_{\max(j-1,0)}(x).
-$$
+对非零输入坐标取倒数并提出对应的行因子，转置后的矩阵即化为加法型 Cauchy 行列式。倒数坐标之差抵消余下的输入坐标幂。完整证明由 Lean 内核检查。
 
 :::
 
+由 $g'(0)=-(\sum_i p_i)(\sum_j y_j)$，每个行列式都受到一个坐标和的作用。记 $v_j$ 为中心 $c$、长度 $h>0$ 的区间上首项系数为正、$L^2$ 范数为一的 $j$ 阶平移 Legendre 模态。取 $a_0=0$，并对 $j\ge1$ 取 $a_j=j/(2\sqrt{4j^2-1})$。对实数 $x$，[中心化递推](lean:D5/S3/Analytic/LegendreCenteredMultiplication.centered_mul_mode)给出 $(x-c)v_j(x)=h a_{j+1}v_{j+1}(x)+h a_j v_{\max(j-1,0)}(x)$。
+
 ::: {.lemma #lem-ou-cauchy-bank-legendre-determinant lean="D5/S3/Analytic/LegendreCenteredMultiplication.centered_sum_mul_det" title="已占据 Legendre 模态行列式的单列替换"}
 
-对任意 $k\ge0$ 及实坐标 $x_0,\ldots,x_k$，令 $D_k$ 为第 $j$ 列等于 $(v_j(x_i))_{i=0}^k$ 的行列式，其中 $0\le j\le k$。令 $D_k^+$ 为把最后一列原位替换成 $(v_{k+1}(x_i))_{i=0}^k$ 所得的行列式。于是
+对 $k\ge0$ 及实数 $x_0,\ldots,x_k$，令 $D_k$ 为 $(v_j(x_i))_{i,j=0}^k$ 的复行列式。令 $D_k^+$ 为把最后一列原位替换成 $(v_{k+1}(x_i))_{i=0}^k$ 所得的行列式。于是
 $$
 \left(\sum_{i=0}^k(x_i-c)\right)D_k=h a_{k+1}D_k^+.
 $$
 
 :::
 
-用坐标和乘行列式，等于将递推式依次作用于每一列。替换后的列若重复已占据模态，行列式便为零，因此只剩最后一列的升阶项。这两个有限恒等式给出了已占据模态之外的第一个方向。 [移动投影的书面证明](https://github.com/the-omega-institute/trureturing-books/issues/10397#issuecomment-7685663775)
+::: {.proof #pf-ou-cauchy-bank-legendre-determinant}
+
+将递推式依次作用于每一列。每个降阶项和最后一列之前的升阶项都与已有列重复。最后一列的升阶项给出已占据模态之外的第一个方向。完整证明由 Lean 内核检查。
+
+:::
 
 ### 实正则化参数下的估计
 
