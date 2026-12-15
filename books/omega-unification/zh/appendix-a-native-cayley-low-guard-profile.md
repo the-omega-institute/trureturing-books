@@ -1,6 +1,6 @@
 # Cayley 最低守卫支的精确曲线
 
-`MODEL / ARGUED`。Cayley 最低守卫支在每个相对角度余量下都有精确的极限标量间距。这个值由一个参数给出，恰有 96 个正向标架达到最小值。在有限启动下，近最优标架对仍靠近这一族标架，极限归一化间距对有限归一化间距的一致逼近适用于任意小的正余量。 若用同一查询子集精确复现第一类菜单在有限发射下的整条间距曲线，至少需要 38 个查询。 [带守卫的 Cayley 比较](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+`MODEL / ARGUED`。Cayley 最低守卫支在每个相对角度余量下都有精确的极限标量间距。这个值由一个参数给出，恰有 96 个正向标架达到最小值。在有限启动下，近最优标架对仍靠近这一族标架，极限归一化间距对有限归一化间距的一致逼近适用于任意小的正余量。对充分小的第一类发射参数，若用同一查询子集精确复现整条有限发射间距曲线，至少需要 39 个水平输入查询。 [带守卫的 Cayley 比较](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
 
 ## 精确曲线与最小化标架 {#ou-native-cayley-low-guard-exact-profile}
 
@@ -368,6 +368,135 @@ $$
  0.4479+0.0258+0.0435(0.4609-0.0258)=0.49262685>0.4855,
 $$
 与该标架的允许损失矛盾。所有检验只使用有限个固定参数与标架，且严格的一次项差额压过 $O(t^2)$ 余项。故可统一选取充分小的 $t$，包括 $\mathcal R$ 随 $t$ 变化的情形。
+
+### 四个活跃位置的联合优化 {#ou-native-cayley-joint-query-bound}
+
+在同一第一类菜单范围内，若一个子集在所有 $0\le\eta\le\rho$ 上都保持完整间距，则其中至少有 **39 个水平输入查询**。上界仍为 $96$。四个活跃位置的联合一阶变化给出逐个检验查询子集的方法。
+
+固定 $0\le a<\kappa$，置 $\eta=\rho a/\kappa$。设 $\mathcal R$ 覆盖极限分析器轴、水平输入轴和标签的全部十二种组合。在标架 $\Gamma$ 中，记 $h_l^+$ 和 $h_l^-$ 为位置 $l$ 各标签保留查询的设置系数 $G=J/W_l$ 的最大值。置
+$$
+ M_l=\frac{h_l^++h_l^-}{2},\qquad
+ \delta_l=\frac{h_l^+-h_l^-}{2},\qquad
+ z=(1,-c/s,c/s,-1),\qquad \gamma=s(1-r).
+$$
+则
+$$
+ \frac{g_{\mathcal R}(\eta)}d
+ =f(a)+t\left[\theta f'(a)+
+ \frac{\min_\Gamma\bigl(W\cdot M+\gamma|z\cdot\delta|\bigr)}{2(o+m)}\right]+O(t^2).
+$$
+
+**两种旋转。** 记共同标架的微分为 $L_l(X)$。如上所述，相对旋转的贡献为 $-\sigma\chi g_l(Y)$。将共同符号 $-\chi$ 吸收到 $Y$ 中，两个标签的最大值可写成 $M_l+|\delta_l+g_l(Y)|$。在每个活跃位置，这一项加到 $L_l(X)-\theta S_l$ 上，其中 $(S_1,S_2,S_3,S_4)=(D,E,E,D)$。固定 $Y$ 后，$L$ 的像空间是 $W^\perp$，因此可选共同旋转，使四项系数等于它们的加权平均。$-S_l$ 的加权平均为 $f'(a)$。
+
+相对旋转微分 $g$ 的前三行行列式为 $s(c^2+sP)=sP>0$，且 $z$ 消去 $g$。因此 $v=\delta+g(Y)$ 遍历超平面 $z\cdot v=z\cdot\delta$。由 $W_l\ge\gamma|z_l|$ 有 $\sum_l W_l|v_l|\ge\gamma|z\cdot\delta|$。把残差集中在第二个位置，取 $v_2=(z\cdot\delta)/z_2$ 即达到等号。对每个固定的 $a$ 和标架，这些选择给出有界的 $X,Y$。五个非活跃位置都在首项上严格落后，其中包括保留的竖直输入。由于 $f(a)>0$，充分小的 $t$ 下截取正部后，最大的活跃分数仍等于原值。这给出每个标架中的试探值。
+
+为证反向不等式，用完整间距给出上界 $g_{\mathcal R}(\eta)/d\le f(a)+O(t)$。在最小化标架对处记 $F=A-B$。由[十二查询结论](#ou-native-cayley-leading-query-minimum)中的两列论证，保留的水平代表给出 $F=O(d)$。每个水平位置的两个标签给出与[有限标架估计](#ou-native-cayley-finite-frame-stability)相同的逐行下界，除以 $d$ 后误差为 $O(t)$。首项曲线的稳定性将 $B$ 限制在距某个标架中心 $O(t)$ 的范围内。在四个活跃位置，两个标签的带符号间距取最大值，除以 $d$ 后为 $f(a)+|F_{\mu\ell}|/d+O(t)$。这是因为中心差的首项含 $(BK)_{\mu\ell}$ 的两个符号，两个绝对值中的较大者为 $|(BK)_{\mu\ell}|+|F_{\mu\ell}|/d$。上界迫使这四个分量满足 $F_{\mu\ell}=O(dt)$。列向量恒等式 $(A_\ell+B_\ell)\cdot F_\ell=0$ 控制每个水平列余下的分量，因为其系数的绝对值为 $2P+O(t)$。再将水平列的叉积相减，得到 $F=O(dt)$。因此极小值点在尺度 $t$ 和 $dt$ 下的共同旋转与相对旋转坐标均有界，同一个一阶展开给出 $O(t^2)$ 余项。对其活跃位置的最大值取极小便得到反向不等式。
+
+**删除检验。** 以 $U$ 表示分析器为 $A,\ldots,H$、输入为 $A,\ldots,F$ 且包含两个标签的 $96$ 个查询。在设置对代码后加 $0$ 或 $1$，分别表示标签 $+1$ 或 $-1$。对表中列出的集合 $\mathcal C$，在指定标架上按水平补集 $U\setminus\mathcal C$ 计算 $M,\delta$。各补集仍覆盖十二种组合。优化后的分子等于下列两项的最大值
+$$
+ \sum_{l=1}^4\left(\frac{W_l+\varepsilon\gamma z_l}{2}\,h_l^+
+                   +\frac{W_l-\varepsilon\gamma z_l}{2}\,h_l^-\right),
+ \qquad \varepsilon\in\{-1,1\}.
+$$
+两项的权重都非负。如果每种组合仍有代表，继续删除水平查询只会使分子减小。对表中的检验参数，完整菜单的最小值 $T_*$ 比补集分子大 $1/1000$ 以上。竖直输入的首项严格落后，因此该标架的上界试验也适用于含竖直输入的子集。于是保持间距的子集必须与每个 $\mathcal C$ 相交。
+
+各行不等式可用前述标架构造和分数 $G=J/W_l$ 复算。用 $10^{-15}$ 的整数倍包围 $P$ 和每一步算术结果，下端点向下取整，上端点向上取整。对区间 $[u/10^{15},v/10^{15}]$ 开方，以 $\lfloor\sqrt{10^{15}u}\rfloor/10^{15}$ 和 $\lceil\sqrt{10^{15}v}\rceil/10^{15}$ 包围结果。对每个位置的完整设置取最大值，在 96 个标架中取加权和的最小值，用下端点得到 $T_*$ 的下界。再对 $\mathcal C$ 之外的设置按标签分别取最大值，以上式两项的上端点给出补集上界。所得差的下界最小为 $1047472310680/10^{15}$，对应 $P=107/160$、标架 $kij+-++$ 和 $\mathcal C=\{BA1,DA0,DB0\}$。
+
+| $P$ | 标架 | $\mathcal C$ |
+|---:|---|---|
+| $109/160$ | $jik-+++$ | AA0, AC0, AE0 |
+| $6767/10000$ | $jki--+-$ | AA0, BA0, EC1, EE1, GB1 |
+| $27/40$ | $jki+++-$ | AA0, BA0, GD0, GF0 |
+| $6767/10000$ | $kij--++$ | AA0, BC0, BE0, GD0 |
+| $74999/100000$ | $kji--+-$ | AA0, ED0, EE0, EF0, FE0, FF0, GC1, GD1, GE0, GE1, GF1, HC1, HE1, HF1 |
+| $107/160$ | $jik-+++$ | AA1, AC1 |
+| $3383/5000$ | $jik++++$ | AA1, BC1, BE1 |
+| $331/480$ | $kij-++-$ | AB0, CA1 |
+| $3383/5000$ | $kij-++-$ | AB0, HC0, HE0 |
+| $6767/10000$ | $kij-++-$ | AB1, CA0 |
+| $2/3$ | $kij-+-+$ | AB1, HC1, HE1 |
+| $3383/5000$ | $jik-+++$ | AC0, AC1 |
+| $353/480$ | $ijk--+-$ | AC0, AE0, AE1, AF0, CF1, EB0, ED1, EF1, GA1, GB1, HA1 |
+| $3383/5000$ | $kij++++$ | AC0, AE0, BA0 |
+| $3383/5000$ | $ikj-++-$ | AC0, AE0, CA1, GB0 |
+| $74999/100000$ | $kij--++$ | AC0, BC0, EA0, EB0, GC1, GD0, GD1 |
+| $119/160$ | $ijk--+-$ | AC1, AD1, AE0, AE1, AF1, CF0, EB1, EF0, GA0, GB0, HA0 |
+| $2/3$ | $kij+---$ | AC1, AE1, BA1, BC1, BE1 |
+| $3383/5000$ | $jik--++$ | AC1, AE1, BA1, GB1 |
+| $74999/100000$ | $kij--++$ | AC1, BC1, EA1, EB1, GC0, GD0, GD1 |
+| $119/160$ | $ikj--++$ | AD0, AD1, EA0, EB0, EB1 |
+| $74999/100000$ | $ijk--++$ | AD0, EA1, GA0, GB0 |
+| $3383/5000$ | $ijk-+++$ | AD1, CC0, CE0, DA0, EC0, EC1, EE0, EE1 |
+| $74999/100000$ | $ijk--++$ | AD1, EC1, GA1, GB1 |
+| $353/480$ | $ikj--+-$ | AE0, AE1, EA0, EA1, EB1, GB1, GF1 |
+| $6767/10000$ | $ikj+++-$ | AE0, BC0, BE0, FA0 |
+| $57/80$ | $ikj--+-$ | AE0, EA1, EB1, GD1, GF0, GF1 |
+| $119/160$ | $ikj--+-$ | AE1, EA0, EA1, EB0, GB1, GF0, GF1 |
+| $107/160$ | $jik-++-$ | AF0, HA0 |
+| $3383/5000$ | $kij-++-$ | AF1, HC0, HE0 |
+| $6767/10000$ | $jki+++-$ | BA0, FC0, FE0, FE1 |
+| $107/160$ | $kij+-++$ | BA1, DA0, DB0 |
+| $89/120$ | $ikj+++-$ | BE0, BE1, HF0, HF1 |
+| $111/160$ | $ikj+++-$ | BE1, GB1, HF1 |
+| $6767/10000$ | $kji--++$ | CA0, EA0, EC0, EE0, FC0, FE0 |
+| $6767/10000$ | $kji--++$ | CA1, EA1, EC1, EE1, FC1, FE1 |
+| $3383/5000$ | $jik-++-$ | CC1, CE1, HA1 |
+| $3383/5000$ | $kij+-+-$ | DA0, DA1, DB1, FA1, GC0, GD0, GE0, GE1, GF0 |
+| $161/240$ | $kij+-+-$ | DA0, DA1, DB1, GC1, GE0, GE1 |
+| $3383/5000$ | $kji++++$ | DA0, DA1, EC0, EE0, FA0 |
+| $3383/5000$ | $kji++++$ | DA0, DA1, EC1, EE1, FA1 |
+| $3383/5000$ | $kji++++$ | DA1, EC0, EC1, EE0, EE1, FC1, FE1 |
+| $1353/2000$ | $kji+++-$ | DB0, DB1, ED0, ED1, EF0, EF1 |
+| $107/160$ | $kij+-++$ | DB0, DB1, GD0, GD1, GF0 |
+| $3383/5000$ | $ijk++++$ | DC1, DE1, EA0, EA1, FA1 |
+| $107/160$ | $jik+-++$ | DD0, DD1, DF0, DF1, GA1, GB1 |
+| $59/80$ | $ikj--++$ | EA0, EB0, GC0 |
+| $74999/100000$ | $kji--++$ | EA0, GC0, GD0, GD1, GE0, GF0 |
+| $74999/100000$ | $ikj--++$ | EA1, EB1, GA0, HA0 |
+| $74999/100000$ | $ikj--++$ | EA1, EB1, GC1 |
+| $11/16$ | $jki--+-$ | EC0, ED0, EE0, EF0, FE0, GB0, HF0 |
+| $359/480$ | $jki--++$ | EC0, ED0, EF0, GA0, GC0 |
+| $74999/100000$ | $kji--++$ | EC0, GC1, GD0, GD1, GE1, GF1 |
+| $74999/100000$ | $jki--++$ | EC1, ED1, EE1, EF1, GC0, HC0 |
+| $359/480$ | $jki--++$ | EC1, ED1, EF1, GA1, GC1 |
+| $331/480$ | $ikj+++-$ | FA0, HF0 |
+| $179/240$ | $kji++++$ | FA1, FC1 |
+| $331/480$ | $ikj+++-$ | FA1, HF1 |
+| $6767/10000$ | $jki+++-$ | FC0, FE0, GF1 |
+| $337/480$ | $jki+++-$ | FE0, GD1, GF0, GF1 |
+| $2/3$ | $ikj-+--$ | GA0, HC0, HE0 |
+| $323/480$ | $ikj++++$ | GA1, HC1, HE1 |
+| $2/3$ | $jki-+--$ | GC0, GE0, HA0 |
+| $6767/10000$ | $ikj--++$ | GC1, GE1, HA1 |
+| $119/160$ | $ikj++++$ | HA1, HC1 |
+
+**38 个查询的预算。** 前一节的下界证明给出水平查询的下列条件。
+
+- 极限分析器轴、水平输入轴和标签的十二种组合各有代表。
+- 对每个分析器 $A,B,C,F,G,H$，覆盖四个输入组 $A$、$B$、$\{C,E\}$ 和 $\{D,F\}$。对每个分析器 $D,E$，覆盖两个输入组 $\{A,B\}$ 和 $\{C,D,E,F\}$。每组均含两个标签。这 28 组构成 $U$ 的一个划分。
+- 对 CD、HB、HD、CB、BD、FB、FD 和 BB 各选两个标签，对 BC 和 FC 各选至少一个标签。
+
+把这些条件和表中 65 行都写成选集必须击中的集合。每个指定标签对应一个单元素集合。以下递归判定能否以至多 38 个查询击中所有集合。按分析器、输入和标签后缀排列查询，依次赋予从 $1$ 开始的二的幂。把必选交集按集合大小排序，同样大小按各成员对应的二的幂之和排序，删除重复集合及包含某个更早集合的集合。在每个搜索节点，$S$ 为已选查询，$V$ 为仍可用的查询。初始为 $S=\varnothing$ 和 $V=U$。
+
+~~~text
+search(S, V):
+    repeat:
+        if size(S) + number of original quota groups disjoint from S > 38:
+            return false
+        for each required set still disjoint from S, intersect it with V
+        if there are no such sets: return true
+        if an intersection is empty: return false
+        F = union of the singleton intersections
+        if F is empty: break
+        move F from V to S
+    C = first smallest intersection in the order of the required sets
+    for q in C, in query order:
+        remove q from V
+        if search(S union {q}, V): return true
+    return false
+~~~
+
+其中配额组是第二条的 28 个互不相交的组。预算检验对每个尚未覆盖的组计入至少一个额外查询。单元素交集迫使选择唯一可用查询。分支时，任何可行扩展都必须击中 $C$，其中排在最前的查询确定所在分支，因为此前的查询都已被排除。按输入 $(S,V)$ 缓存结果，搜索共计算 447057 个不同调用并返回假。各检验只用有限个固定参数，且一次项差额严格为正，因此可统一选取充分小的发射参数，允许所选子集随发射参数或守卫而变。
 
 ## 归一化间距的一致逼近 {#ou-native-cayley-low-guard-uniform-gap}
 
