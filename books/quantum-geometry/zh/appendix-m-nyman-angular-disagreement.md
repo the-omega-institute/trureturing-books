@@ -245,6 +245,21 @@ $$
 
 代入 $H=D$，三阶系数为零，五阶系数化为 $-2k/(3G_0H^3)$。在体积模型中 $G_0>0$。若要沿尺度路径将五阶系数用于归一化分歧体积，体积与剖面之差须为 $o(\ell^{-5})$。
 
+::: {.theorem #thm-app-m-nyman-active-finite-scale-rate title="活跃侧有限尺度分歧体积的一致误差界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveRate.active_finite_scale_comparison"}
+仍取径向根、权重与系数 $H,D,k,G_0$ 如上。存在局部 $C^2$ 接触曲线 $W_*$，满足 $W_*(0)=k$，且在 $(t,W)$ 足够接近 $(0,k)$ 时，正尺度 $t$ 的 Hessian 下确界可达到，极小样本的上深度为 $1$ 当且仅当 $W\le W_*(t)$。令 $W=W_*(t)-d$，$\ell=d/s$。对充分小的正 $t,d$、任意 $0<s\le d$ 与任一达到下确界的参考方向，分歧事件 $E$ 在门槛余量 $s^2$ 处满足
+$$
+\ell\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(-\ell)\right|
+\le C(t+d+s),
+$$
+其中常数 $C$ 可统一选取。
+:::
+
+::: proof
+以实际极小深度为中心，把切向位移写成 $su$，法向间隙写成 $s^2 z/d$。接触乘子的一致速率 [@thm-app-m-nyman-active-multiplier-rate] 控制法向线性项。二次能量、转轴后的混合项和角向间隔在有界贡献区域内有同阶误差。用于比较的能量为 $Hu^2+D(u+z/\ell)^2+2az$，其中 $a=HD/(H+D)$。剪切 $u\mapsto u+Dz/((H+D)\ell)$ 后，能量对 $z\ge0$ 的导数至少是 $2a$，因此阈值薄层的面积至多为其厚度的常数倍。薄层外用精确角切片宽度比较，薄层内用一致宽度界，积分即得估计。完整证明由 Lean 内核检查。
+:::
+
+**手工推导。** 沿 $\ell\to\infty$ 且 $\ell^4(t+d+s)\to0$ 的路径，上式给出 $o(\ell^{-5})$ 的体积误差。因而从归一化体积减去相同的一次和三次项再乘 $\ell^5$，极限就是 [@thm-app-m-nyman-contact-active-quintic] 的系数。比如 $d=t$、$s=t^{1+\beta}$ 且 $0<\beta<1/4$ 满足该条件。
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}

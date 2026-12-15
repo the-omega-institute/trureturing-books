@@ -245,6 +245,21 @@ The full proof is checked by the Lean kernel.
 
 Substituting $H=D$ gives a zero cubic coefficient and a fifth-order coefficient of $-2k/(3G_0H^3)$. The volume model has $G_0>0$. Transferring the fifth-order coefficient to the normalized disagreement volume along a scale path requires an $o(\ell^{-5})$ error between the volume and the profile.
 
+::: {.theorem #thm-app-m-nyman-active-finite-scale-rate title="Uniform finite-scale volume error on the active side" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveRate.active_finite_scale_comparison"}
+Use the radial root, weights and coefficients $H,D,k,G_0$ above. There is a local $C^2$ contact curve $W_*$ with $W_*(0)=k$. At nearby $(t,W)$ with $t>0$, the Hessian infimum is attained, and a minimizing sample has upper depth $1$ exactly when $W\le W_*(t)$. Set $W=W_*(t)-d$ and $\ell=d/s$. For all sufficiently small positive $t,d$, every $0<s\le d$ and every attaining reference direction, the disagreement event $E$ at scaled excess $s^2$ satisfies
+$$
+\ell\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(-\ell)\right|
+\le C(t+d+s)
+$$
+with a common constant $C$.
+:::
+
+::: proof
+Center the depths at the actual minimizer and write the tangent displacement as $su$ and the normal gap as $s^2z/d$. The uniform multiplier rate [@thm-app-m-nyman-active-multiplier-rate] controls the linear normal term. The quadratic energy, the rotated mixed entry and the angular separation have errors of the same order on the bounded contributing region. The comparison energy is $Hu^2+D(u+z/\ell)^2+2az$ with $a=HD/(H+D)$. After the shear $u\mapsto u+Dz/((H+D)\ell)$, its derivative in $z\ge0$ is at least $2a$. The area near the threshold is therefore bounded by a constant times the band thickness. Use the exact angular widths outside the band and the uniform width bound inside it, then integrate. The full proof is checked by the Lean kernel.
+:::
+
+**Manual derivation.** Along paths with $\ell\to\infty$ and $\ell^4(t+d+s)\to0$, the volume error is $o(\ell^{-5})$. Subtracting the same linear and cubic terms from the normalized volume and multiplying by $\ell^5$ therefore gives the coefficient in [@thm-app-m-nyman-contact-active-quintic]. For example, $d=t$ and $s=t^{1+\beta}$ with $0<\beta<1/4$ satisfy the path condition.
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
