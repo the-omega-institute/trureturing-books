@@ -1967,6 +1967,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchyDifferentialKernel.chartKernel_intertwines": {
+      "module": "D5/S3/Analytic/Fourier/CauchyDifferentialKernel",
+      "name": "D5.S3.Analytic.Fourier.CauchyDifferentialKernel.chartKernel_intertwines",
+      "kind": "theorem",
+      "statement_id": "sha256:adaf96d436c06f88b797c44cc292fcea1a01c7add238d13e590db8af38b96113",
+      "line": 61,
+      "signature": "theorem chartKernel_intertwines {a d m p y : ℝ} (hden : 1 + a * p * y ≠ 0) : let outputP",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO": {
       "module": "D5/S3/Analytic/Fourier/CauchyEndpointDiagonal",
       "name": "D5.S3.Analytic.Fourier.CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO",
