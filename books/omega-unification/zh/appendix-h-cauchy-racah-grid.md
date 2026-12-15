@@ -99,7 +99,7 @@ $$
 
 :::
 
-上述系数比较的详细计算见[有限配对的书面推导](https://github.com/the-omega-institute/trureturing-books/issues/10465#issuecomment-7707415373)。带符号极限与迹类修正的后续形式化见[请求 #2093](https://github.com/the-omega-institute/trureturing-requests/issues/2093)。
+首个迹类修正、最优迹范数估计及精确惯性的后续形式化进展见[请求 #2093](https://github.com/the-omega-institute/trureturing-requests/issues/2093)。
 
 ## 带权正交性 {#sec-ou-cauchy-racah-orthogonality}
 

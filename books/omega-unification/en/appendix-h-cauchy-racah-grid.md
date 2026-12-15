@@ -99,7 +99,7 @@ The full proof is checked by the Lean kernel.
 
 :::
 
-The coefficient calculation is detailed in the [written derivation of the finite pairing](https://github.com/the-omega-institute/trureturing-books/issues/10465#issuecomment-7707415373). [Formalization request #2093](https://github.com/the-omega-institute/trureturing-requests/issues/2093) tracks the signed limits and the trace-class correction.
+[Formalization request #2093](https://github.com/the-omega-institute/trureturing-requests/issues/2093) tracks the remaining formalization work on the first trace-class correction, sharp trace-norm estimates, and exact inertia.
 
 ## Weighted orthogonality {#sec-ou-cauchy-racah-orthogonality}
 
