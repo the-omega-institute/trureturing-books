@@ -12960,6 +12960,32 @@
       "line": 79,
       "signature": "theorem scaled_diagonal_le_product {J : Type*} [Fintype J] [DecidableEq J] (w : J → ℝ) (p : ℕ) {s : ℝ} (hs : 0 ≤ s) : let envelope"
     },
+    "D5/S3/Fourier/DiskStripeFiber.card_fiber_le": {
+      "module": "D5/S3/Fourier/DiskStripeFiber",
+      "name": "D5.S3.Fourier.DiskStripeFiber.card_fiber_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6b4aac12c951e14c91832c796a0d6eb211ecb2fc6fc492f939ff0183f5c520f6",
+      "line": 70,
+      "signature": "theorem card_fiber_le (b u v : ℝ) (hb : 0 < b) : (fiber b u v).card ≤ ⌈b / 2⌉₊",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Fourier/DiskStripeFiber.exists_rectangle_fiber_eq": {
+      "module": "D5/S3/Fourier/DiskStripeFiber",
+      "name": "D5.S3.Fourier.DiskStripeFiber.exists_rectangle_fiber_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:6b4aac12c951e14c91832c796a0d6eb211ecb2fc6fc492f939ff0183f5c520f6",
+      "line": 111,
+      "signature": "theorem exists_rectangle_fiber_eq (b : ℝ) (hb : 0 < b) (m : ℕ) (hm : 1 ≤ m) (hmb : m ≤ ⌈b / 2⌉₊) : ∃ (a : ℤ) (uLo uHi vLo vHi : ℝ), 0 < uLo ∧ uLo < uHi ∧ uHi < 4 ∧ -b < vLo ∧ vLo < vHi ∧ vHi < b ∧ ∀ u ∈ Set.Ioo uLo uHi, ∀ v ∈ Set.Ioo vLo vHi, fiber b u v = Finset.Ico a (a + (m : ℤ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Fourier/ExactFourthRootGaps.breakpoint_partition": {
       "module": "D5/S3/Fourier/ExactFourthRootGaps",
       "name": "D5.S3.Fourier.ExactFourthRootGaps.breakpoint_partition",
