@@ -263,6 +263,7 @@
   - [38.21 五重自指同构与“定义—量子”商余本体论：劳维尔对角不动点棱镜、多项式理想带余折叠、64 = 7 × 8 + 8 非零余核与自举编译器寄生余数检出](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)
   - [38.22 时空的商余创生机制：互素中国剩余横向空间场、不可交换与辗转求商纵向时间流及恒定被除数相对论守恒](ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.md)
   - [38.23 过去即定义、未来即量子：诺特定义理想升链与稳定化、64 = 2^k × 2^(6−k) 乘性守恒、广义相对论—量子力学时间分界与穿喉引理重开](ch38-s23-past-as-definition-and-future-as-quantum.md)
+  - [38.24 三维空间只是 4³ 的中心 2³ 实核：𝔽₂³ ⊂ 𝔽₄³ 对合不动核、8 + 24 + 24 + 8 同心四壳、1 + 7 量子影子陪集与双向自相似分形嵌套](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
