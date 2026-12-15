@@ -730,6 +730,8 @@ r_\delta=\max_{0<x\le H}\frac{u(x)-\delta}{x}.
 $$
 期望预算 $(N,A)$ 的可行上集的闭包恰为 $Hr_\delta\mathcal C$。求 $\mathcal C$ 时每字至多需要 $287$ 门。采用原模四守卫的偶范数整数种子并将法向量归一化，得到同一个闭包。若 $\delta\ge u(H)$，常值路径给出零预算。若 $\delta=0$，可行律的两项期望资源都无限。小正容差时 $Hr_\delta\sim[H/(2M)]\log(1/\delta)$。
 
+### 下界与有限门字
+
 一个样本在 $(s,t]$ 内的操作构成门字，其端点亏损为 $D$。同一有符号状态再次出现时，可去掉回到该状态的整段门字，保持后续操作可行，两种成本均不增加。原双侧群的有符号轨道至多有 $288$ 点，故剩余字至多 $287$ 门。若 $0<D\le1/2$，则 $J/D\ge2$。端点夹角 $\theta=\arccos(1-D)$ 满足 $D\le\theta^2/2$，而三角不等式给出 $L\ge\rho_0\theta$，故 $L/D\ge2\rho_0$。赤道六边形的原字 $(1,910)$ 把 $(i+j)/\sqrt2$ 依次送到 $(i+k)/\sqrt2$ 和 $(-j+k)/\sqrt2$。两段角都是 $\pi/3$，端点内积为 $-1/2$，故其比值 $(4/3,4\pi\rho_0/9)$ 在两个坐标上均更小。每个区间的正亏损成本比因此都属于 $\mathcal C$。 [双侧群的阶](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-groups)
 
 对非负权重 $p,q$，令 $m_{p,q}=\inf_{(v,w)\in\mathcal C}(pv+qw)$。逐样本有 $pJ+qL\ge m_{p,q}D$，回到原状态时右边为零。加权期望成本若有限，平稳性和区间可加性使它与区间长度成正比。结合 $\mathbb E D\ge u(x)-\delta$，得 $pN+qA\ge Hr_\delta m_{p,q}$。非负权重的支撑半空间刻画闭凸上集，因为严格分离向量的任一负坐标都与可任意增大的预算矛盾。零容差时 $u(x)/x\to\infty$，再分别用 $J\ge D$ 和 $L\ge\rho_0 D$，得到两项期望都无限。
