@@ -7,7 +7,7 @@ K_k(X,Y)=\sum_{i=0}^{k-1}\frac{2i+1}{k^2}\,
 P_i(1-2X/k^2)P_i(1-2Y/k^2).
 $$
 
-同一个次数分界也决定了[端点与倾斜响应](#sec-ou-cauchy-interior-endpoint-tilt)中的模态次序。
+这个模态和式还有一个[精确积分配对](#sec-ou-cauchy-finite-legendre-pairing)的表示。同一个次数分界也决定了[端点与倾斜响应](#sec-ou-cauchy-interior-endpoint-tilt)中的模态次序。
 
 ## 从尾部 Gram 矩阵到空间压缩 {#sec-ou-cauchy-scaled-compression}
 
@@ -56,9 +56,54 @@ $$
 
 :::
 
+## 有限 Legendre 核的精确配对 {#sec-ou-cauchy-finite-legendre-pairing}
+
+当 $k\ge1$ 时，定义截断多项式
+
+$$
+\phi_k(s)=\sum_{m=0}^{k-1}\frac{(-1)^m s^m}{(m!)^2}
+  \prod_{j=1}^{m}\left(1-\frac{j^2}{k^2}\right),
+$$
+
+其中空积为一。
+
+::: {.theorem #thm-ou-cauchy-finite-legendre-pairing lean="D5/S3/Analytic/Fourier/CauchyCompound/FiniteLegendrePairing.scaledKernel_eq_integral" title="有限 Legendre 核的精确积分配对"}
+
+对每个整数 $k\ge1$ 和任意 $X,Y\in\mathbb R$，有
+
+$$
+K_k(X,Y)=\int_0^1\phi_k(tX)\phi_k(tY)\,dt.
+$$
+
+公式包括对角线和任一变量为零的情形，此时 $\phi_k(0)=1$。秩一时 $\phi_1=1$，因而 $K_1(X,Y)=1$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-finite-legendre-pairing}
+
+令 $L_j(s)=P_j(1-2s/k^2)$。将归一化模态的相邻递推写回 $L_j$，得到 $(2j+1)(1-2s/k^2)L_j(s)=(j+1)L_{j+1}(s)+jL_{j-1}(s)$，其中 $j=0$ 时省去后一项。在 $X,Y$ 处分别应用递推，乘以另一变量处的 $L_j$ 后相减，再对 $0\le j<k$ 求和。相邻项逐项抵消，给出 Christoffel–Darboux 恒等式
+
+$$
+2(Y-X)K_k(X,Y)=k\bigl(L_k(X)L_{k-1}(Y)-L_{k-1}(X)L_k(Y)\bigr).
+$$
+
+记 $D=s\,d/ds$，并令 $S(s)=(1-s/k^2)\phi_k(s)$。逐项比较系数，得到 $L_k=S+DS/k$、$L_{k-1}=S-DS/k$ 以及 $D^2S(s)=-s\phi_k(s)$。将前两个恒等式代入边界项，可得 $(X-Y)K_k(X,Y)=W(1)$，其中 $W$ 是朗斯基式
+
+$$
+W(t)=S(tX)(DS)(tY)-(DS)(tX)S(tY).
+$$
+
+对 $W$ 求导时，$tW'(t)$ 中两个 $DS$ 的乘积项抵消。代入 $D^2S(s)=-s\phi_k(s)$ 和 $S$ 的定义后，约去公因子 $t$，得到多项式恒等式 $W'(t)=(X-Y)\phi_k(tX)\phi_k(tY)$。又因 $W(0)=0$，积分后可在 $X\ne Y$ 时约去 $X-Y$。固定 $X$，等式两边均关于 $Y$ 连续，故等式延伸至 $Y=X$。
+
+完整证明由 Lean 内核检查。
+
+:::
+
+首个迹类修正、最优迹范数估计及精确惯性的后续形式化进展见[请求 #2093](https://github.com/the-omega-institute/trureturing-requests/issues/2093)。
+
 ## 带权正交性 {#sec-ou-cauchy-racah-orthogonality}
 
-这个核的权重在格点 $z_i=i(i+1)/k^2$ 上给出概率测度 $\nu_k=\sum_{i=0}^{k-1}w_i\delta_{z_i}$，其中 $w_i=(2i+1)/k^2$，$\delta_{z_i}$ 表示 $z_i$ 处的单位原子。有限因子的核在 Newton 基 $\prod_{j<r}(z-z_j)$ 中具有关于 $z$ 的多项式展开，因而其 Gram 行列式取决于关于 $\nu_k$ 的首一正交多项式。
+$K_k$ 的模态和式中的权重在格点 $z_i=i(i+1)/k^2$ 上给出概率测度 $\nu_k=\sum_{i=0}^{k-1}w_i\delta_{z_i}$，其中 $w_i=(2i+1)/k^2$，$\delta_{z_i}$ 表示 $z_i$ 处的单位原子。有限因子的核在 Newton 基 $\prod_{j<r}(z-z_j)$ 中具有关于 $z$ 的多项式展开，因而其 Gram 行列式取决于关于 $\nu_k$ 的首一正交多项式。
 
 设 $N_{k,r}(z)=\prod_{j=0}^{r-1}(z-z_j)$，$D_{k,r}=\prod_{j=1}^r(1-j^2/k^2)$，在 $r=0$ 时两者均为一。对 $0\le n<k$ 定义
 
