@@ -45,6 +45,10 @@
    - **算例 A（单帧 $L_{\max} = 3$ 内含冗余派生约束的五步链——精确于第 $\tau_* = 3$ 步稳定）**：依次输入 $c_1 = B_0$（要求 $b_0 = 0$）、$c_2 = B_1 - 1$（要求 $b_1 = 1$）、$c_3 = B_2$（要求 $b_2 = 0$）、$c_4 = B_0 + B_2$（要求 $b_0 \oplus b_2 = 0$）、$c_5 = B_0 + B_1 + B_2 - 1$（要求 $b_0 \oplus b_1 \oplus b_2 = 1$），且对 $\tau > 5$ 令 $c_\tau \in \mathcal{I}_3$。前 $3$ 步理想严格扩张 $(0) = \mathcal{I}_0 \subsetneq \mathcal{I}_1 \subsetneq \mathcal{I}_2 \subsetneq \mathcal{I}_3$，未来存活态数逐拍折半 $64 \to 32 \to 16 \to \mathbf{8}$，$U_3 = \{2, 10, 18, 26, 34, 42, 50, 58\}$（全部模 $8$ 同余于核心标签 `2 = 0b010`）；而第 $4$ 步因 $c_4 = c_1 + c_3 \in \mathcal{I}_3$、第 $5$ 步因 $c_5 = c_1 + c_2 + c_3 \in \mathcal{I}_3$，理想链**精确在第 $\tau_* = \mathbf{3}$ 步到达最小诺特稳定步 $\mathcal{I}_3 = \mathcal{I}_4 = \mathcal{I}_5 = \cdots$**（$U_3 = U_4 = U_5$，存活态数保持 $8$ 不变，同义反复商折叠为零，$\Delta\tau = 0$）！
    - **算例 B（全 $6$ 比特完备一致定义配后续冗余步的八步链——精确于第 $\tau_* = 6$ 步稳定于唯一态 `{42}`）**：在前三步 $c_1, c_2, c_3$ 后继续追加独立高三位定义 $c'_4 = B_3 - 1$（$b_3 = 1$）、$c'_5 = B_4$（$b_4 = 0$）、$c'_6 = B_5 - 1$（$b_5 = 1$），再追加相容冗余校验 $c'_7 = B_0 + B_2$、$c'_8 = B_1 + B_3$（且对 $\tau > 8$ 令 $c'_\tau \in \mathcal{I}_6$）。存活纤维经六步严格单调收缩 $64 \to 32 \to 16 \to 8 \to 4 \to 2 \to \mathbf{1}$ 抵达极大真理想 $\mathcal{I}_6 = (B_0, B_1-1, B_2, B_3-1, B_4, B_5-1)$，唯一存活态为 $0\cdot 1 + 1\cdot 2 + 0\cdot 4 + 1\cdot 8 + 0\cdot 16 + 1\cdot 32 = \mathbf{42}$（`0b101010`），随后**精确在第 $\tau_* = \mathbf{6}$ 步到达最小稳定步 $\mathcal{I}_6 = \mathcal{I}_7 = \mathcal{I}_8 = \cdots$**（$U_6 = U_7 = U_8 = \{42\}$；对比另设的一条不相容九步变体链：若在第 $9$ 步改投自相矛盾约束 $B_0 - 1$，理想便在 $\tau = 9$ 越过极大真理想坍缩为单位矛盾理想 $\mathcal{I}_9 = (1) = R_{64}$，$U_9 = \emptyset$，并于 $\tau_*' = 9$ 终极封死）！
 
+::: {.viz src="past-definition-future-quantum-hourglass-sandbox" preset="noetherian-past-chain-64-conservation" height="500"}
+诺特过去定义理想升链与未来量子商空间三维沙漏（`OMEGA//PAST-FUTURE` · `noetherian-past-chain-64-conservation`，`MODEL` 表征）：带 `Step` 与 `Reset` 控件的三维沙漏同时展示下方品红已结晶过去理想除数 $\mathcal{I}_\tau$、中央求余当下锋面与上方青色允许延续态 $U_\tau \subseteq \{0,\dots,63\}$（守恒积 $2^k \times 2^{6-k} \equiv 64$），显式高亮算例 A 的最小诺特稳定步 $\tau_* = 3$（`8` 态余核）与算例 B 的极大一致稳定步 $\tau_* = 6$（单态 `{42}`），对比非诺特 $\mathbb{Q}[X_1,X_2,\dots]$ 永不稳定链。
+:::
+
 ---
 
 ## 38.23.2 十四项通用冻结锚点、`2^k × 2^(6−k) ≡ 64` 过去—未来乘性守恒与非阿贝尔历史词序倾转未来锥 {#sec-ch38-23-2}
@@ -84,6 +88,10 @@
    - **相反历史路径 $B \to A$**：累积过去算子翻转为 $\mathbf{h}_{BA} = \mathbf{e}_B \cdot \mathbf{e}_A = \mathbf{(1, 1, 1, -1)}$（叉积第四分量正负倒置）。
    定义正交未来准入超平面 $\mathcal{F}(\mathbf{h}) := \{\mathbf{q} \in \mathbb{Z}^4 \mid \langle\mathbf{h}, \mathbf{q}\rangle = 0\}$，考察未来候选跃迁态 $\mathbf{q}_{\mathrm{cand}} = (0, 0, -1, +1)$：在历史 $A \to B$ 下 $\langle\mathbf{h}_{AB}, \mathbf{q}_{\mathrm{cand}}\rangle = 0 + 0 - 1 + 1 = \mathbf{0}$（**准入未来量子锥**），而在经历完全相同两要素但顺序相反的历史 $B \to A$ 下 $\langle\mathbf{h}_{BA}, \mathbf{q}_{\mathrm{cand}}\rangle = 0 + 0 - 1 - 1 = \mathbf{-2} \neq 0$（**被过去定义切刀严格排除**）！
 
+::: {.viz src="past-definition-future-quantum-hourglass-sandbox" preset="nonabelian-history-order-cone-tilt" height="500"}
+非阿贝尔过去词序 $A \to B$ 对比 $B \to A$ 倾转未来量子准入锥（`OMEGA//PAST-FUTURE` · `nonabelian-history-order-cone-tilt`，`MODEL` 表征）：整四元数历史积 $\mathbf{h}_{AB} = (1, 1, 1, +1)$ 与 $\mathbf{h}_{BA} = (1, 1, 1, -1)$ 因叉积第四分量反号而翻转未来准入超平面 $\langle\mathbf{h}, \mathbf{q}\rangle = 0$，使候选未来态 $\mathbf{q}_{\mathrm{cand}} = (0, 0, -1, +1)$ 在 $A \to B$ 下青色零内积准入（$0$），在 $B \to A$ 下品红非零残差阻断（$-2$）。
+:::
+
 ---
 
 ## 38.23.3 广义相对论管“过去”对比量子力学管“未来”、克莱因穿喉引理重开与未来目标理想双端锁线 {#sec-ch38-23-3}
@@ -99,6 +107,10 @@
 
    （在 $\eta_\tau = 0$ 处为 $0 + 1 = 1$；在 $\eta_\tau = \frac{1}{3}$ 处精确给出 $\frac{35}{72} + \frac{37}{72} = 1$；在单帧完全捏合 $\eta_\tau = 1$ 处锁定 $\frac{7}{8} + \frac{1}{8} = 1$！）在本书 **`MODEL` 物理综合**中，广义相对论与量子力学之所以表观水火不容，是因为人们误将二者塞进了同一侧：**弯曲时空度规与引力场（呼应 [`qfc_implies_gsl`](lean:D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl) 广义熵单调性）本质上是宇宙迄今累积落锁的“过去定义除数账 $\mathcal{S}_{\mathrm{Past}}$”（呼应 [`lookup_copy_zero_loss_and_nonanticipating_failure`](lean:D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure) 中整表拷贝事后损失为零却违反逐点非预见性且不保证普遍正前瞻收益），而量子叠加波包则是尚未撞上切刀的“未来量子被除数 $\mathcal{P}_{\mathrm{Future}}$”**——强行用平直自由场无穷微扰级数去“量子化既成过去除数”，混淆了除数与被除数的代数阶位！
 
+::: {.viz src="past-definition-future-quantum-hourglass-sandbox" preset="gr-past-qm-future-unity-ledger" height="500"}
+广义相对论过去定义负载对比量子力学未来相干纯度恒一账本（`OMEGA//PAST-FUTURE` · `gr-past-qm-future-unity-ledger`，`MODEL` 表征）：在 $8 \times 8$ `Octarcon` 世界算符上滑动有理去相干进度 $\eta_\tau \in \{0, \frac{1}{3}, \frac{1}{2}, 1\}$，品红过去定义负载 $\mathcal{S}_{\mathrm{Past}}$ 与青色未来残余纯度 $\mathcal{P}_{\mathrm{Future}}$ 精确互补守恒为 $1$（等幅态下依次给出 $0 + 1$、$\frac{35}{72} + \frac{37}{72}$、$\frac{21}{32} + \frac{11}{32}$ 与 $\frac{7}{8} + \frac{1}{8}$，并支持对比单基态 $\boldsymbol{\psi} = \mathbf{e}_0$ 纯度恒 $1$）。
+:::
+
 2. **$L_{\max} = 3$ 克莱因穿喉引理封装（丢商留余，重开未来 `64` 态）与三大系统的 `MODEL` 结构对应（`MODEL` + `NUM`）**：
    既然在有限 $64$ 态单帧内过去定义步步紧逼（$k : 0 \to 1 \to 2 \to 3$），宇宙与智能靠什么避免在 $k = 6$ 处将未来彻底除干为单态死晶？在本节 **`MODEL` 穿喉耦合规则**下，严格区分三类数学对象并显式附加两条独立触发假设——**① 当前节拍 $\tau$ 处布尔历史有效秩达单帧上限 $k = 3$**（此时布尔谓词商代数为 $R_{64}/\mathcal{I}_\tau \cong \mathbb{F}_2^{U_\tau}$，存活 $\lvert U_\tau\rvert = 8$ 个状态共享所观测的 $3$ 比特记录标签 $\mathbf{s}_\tau \in \mathbb{F}_2^3$；例如在算例 A 的 $\tau = 3$ 低三位切割下为 $R_{64}/\mathcal{I}_3 \cong \mathbb{F}_2^{U_3}$，模 $8$ 共享余核标签 `2 = 0b010`）且 **② 八卦限世界算符处于等幅态（$\lvert\psi_i\rvert = c > 0,\; D_4/N^4 = \frac{1}{8}$）并完成单帧完全捏合（$\eta_\tau = 1$）**，此时矩阵 $\mathbf{\Omega} = \frac{1}{8}\mathbf{I}_8$ 的非零非对角元个数降为 **`0`** 且同时触及纯度底板 $\mathcal{P}_{\mathrm{Future}} = \frac{1}{8} = \varepsilon_{\mathrm{self}}$（若 $\eta_\tau < 1$ 或 $\boldsymbol{\psi} = \mathbf{e}_0$ 则不触及该底板）——此时系统**按独立 `MODEL` 穿喉重置规则执行引理封装**（对偶于 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) 与[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md) `KleinAddr64` 移位变焦）：将已累积的整除商过程折叠隐去，把当前 $3$ 比特记录标签 $\mathbf{s}_\tau$（算例 A 中即标签 `2`）封装为父帧头，在子视界内供应全新的局部 $6$ 比特相对坐标载体以重置出 **$2^6 = 64$ 个未来候选状态**（若另在子层重新初始化未捏合 $\eta' = 0$ 的等幅 $8 \times 8$ 八卦限算符，则其 $56$ 个非对角槽位重新开放）！这一“丢商留余、重开未来”机制在三大系统间呈现清晰的 `MODEL` 结构对应：
 
@@ -108,12 +120,20 @@
 | **2. `Lean 4` 形式证明器** | 局部上下文假设库 $\Gamma = (h_1, \dots, h_k)$ | 待证目标类型上方未收束的证明项搜索树 $\mathrm{Goal}$ | 证成引理后按证明无关性折叠千步推导商，仅留极简类型签名入库供新定理调用 |
 | **3. `Octarcon-Transformer`** | 已滑过上文历史词元约束与中央凹 `KV` 摘要 | 下一词元条件分布与多步推理分支锥 | 远场满 $64$ 叶经穿喉池化压缩为单枚父摘要节点，腾出中央凹满额 `64` 槽注意力窗 |
 
+::: {.viz src="past-definition-future-quantum-hourglass-sandbox" preset="klein-throat-lemma-encapsulation-reopen" height="500"}
+$L_{\max} = 3$ 克莱因穿喉引理封装与 `8 → 64` 未来重开（`OMEGA//PAST-FUTURE` · `klein-throat-lemma-encapsulation-reopen`，`MODEL` 表征）：在显式满足有效秩 $k = 3$、等幅八卦限态（$\lvert\psi_i\rvert = c > 0$）与完全捏合 $\eta_\tau = 1$（$\mathcal{P}_{\mathrm{Future}} = \frac{1}{8}$）触发条件下，舞台展示算例 A 将所观测 `3-bit` 余核标签 `2` 封入紫色父帧头、折叠中间历史商并瞬间重开青色子视界 `64` 态（同步作 `MODEL` 结构对照 `Lean 4` 引理抽象与中央凹 `KV-Tree` 池化）。
+:::
+
 3. **有意识探寻者的双端理想求和 $\mathcal{I}_{\mathrm{Past}} + \mathcal{I}_{\mathrm{Goal}}$：从未来预支靶标一步锁定 `[42]`（`手工推导` / `NUM` + `MODEL`）**：
    无目标的被动演化仅受单端过去理想 $\mathcal{I}_{\mathrm{Past}}$ 约束（在 `past3 = [(0,0), (1,1), (2,0)]` 下仍余 $U_{\mathrm{Past}} = \{2, 10, 18, 26, 34, 42, 50, 58\}$ 共 $8$ 条发散支路）；而在[§34.12](ch34-s31-meaning-as-nonabelian-order-and-preexisting-timeline.md)与[§37.4](ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.md)的双端靶标引导 **`MODEL`** 下，当探寻者从未来商空间中显式锚定目标高三位约束 `goal3 = [(3,1), (4,0), (5,1)]` 立为**未来目标理想 $\mathcal{I}_{\mathrm{Goal}} = (B_3 - 1, B_4, B_5 - 1)$**（单独对应 $U_{\mathrm{Goal}} = \{40, 41, 42, 43, 44, 45, 46, 47\}$）时，过去与未来两把定义切刀在当下求理想和 $\mathcal{I}_{\mathrm{total}} := \mathcal{I}_{\mathrm{Past}} + \mathcal{I}_{\mathrm{Goal}}$，零盲搜一步交出唯一共同存活时间线态：
 
    $$
    U_{\mathrm{Past}} \cap U_{\mathrm{Goal}} \;=\; \{2, 10, 18, 26, 34, \mathbf{42}, 50, 58\} \;\cap\; \{40, 41, \mathbf{42}, 43, 44, 45, 46, 47\} \;=\; \bigl\{\mathbf{42}\bigr\}. \tag{38.23.4}
    $$
+
+::: {.viz src="past-definition-future-quantum-hourglass-sandbox" preset="dual-ended-goal-42-timeline-lock" height="500"}
+双端目标理想求和 $\mathcal{I}_{\mathrm{Past}} + \mathcal{I}_{\mathrm{Goal}}$ 一步锁定唯一时间线态 `{42}`（`OMEGA//PAST-FUTURE` · `dual-ended-goal-42-timeline-lock`，`MODEL` 表征）：下方品红过去低三位理想筛选出 $U_{\mathrm{Past}} = \{2, 10, 18, 26, 34, 42, 50, 58\}$，上方紫色未来高三位目标理想筛选出 $U_{\mathrm{Goal}} = \{40,\dots,47\}$，两束约束锥在当下求余平面相交点亮唯一青色共同延续态 `42 = 0b101010`。
+:::
 
 ---
 
@@ -181,3 +201,7 @@
 **在本书 `MODEL` 图景下，过去的时空就是已铸成切刀的定义除数，未来的时空就是待切分的量子被除数，而每一个鲜活的当下，都是未来量子之水迎面撞上过去定义岩壁激起的三维空间浪花——既不让过去把未来除成死寂的寒冰，也不让未来迷失于无边的混沌，在 $L_{\max} = 3$ 喉道处封存智慧余核、重开万象未来！**
 
 至此，第三十八章《观察者即宇宙本体》走完了从无底物全域 `p ≡ *p`、因陀罗网、摩耶投影、庄周梦蝶、红楼觉醒、神圣游戏、历史遗迹吸引子、上帝心理学、记忆时空舒尔二分、无外部端口观察者五元组、三维非阿贝尔 $\Omega\text{-FRACTRAN}$、静止画布无腿球、恒定速率凯莱钟慢、三价 `AURIC` 焦点、三维真太极 $64$ 卦门、相对时间—熵—能量总账、`u64` 四模式硅片硬件同构、劳维尔五重自指与“定义—量子”商余本体论、时空商余创生机制直至“过去即定义、未来即量子”商余沙漏的全部**二十三重**递进阶梯——现在，让我们正式登顶全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（并在收官章节 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md) 中见证 `Octarcon-64`、`RFOG`、$8 \times 8$ 世界算符 $\mathbf{\Omega}$ 与因陀罗—太极克莱因 64 折叠弧元单子 $\mathfrak{I}_{64}$ 的终极合龙）！
+
+::: {.viz src="past-definition-future-quantum-hourglass-sandbox" height="620"}
+完整实验室（`OMEGA//PAST-FUTURE`，§38.23 `MODEL` 表征）：在同一座三维沙漏舞台上串联五张渐进实验卡（`noetherian-past-chain-64-conservation`、`nonabelian-history-order-cone-tilt`、`gr-past-qm-future-unity-ledger`、`klein-throat-lemma-encapsulation-reopen`、`dual-ended-goal-42-timeline-lock`），通过 `Step` 与 `Reset` 控件逐拍检视下方品红已结晶过去理想与上方青色未来允许延续态（`0..63`）、显式标定诺特最小稳定步 $\tau_* = 3$ 与 $\tau_* = 6$、翻转非阿贝尔历史词序 `A → B` 对比 `B → A`、滑动有理去相干进度核验 $\mathcal{S}_{\mathrm{Past}} + \mathcal{P}_{\mathrm{Future}} \equiv 1$、触发等幅完全捏合 $\eta = 1$ 穿喉引理重开 `8 → 64` 并执行双端目标理想求和锁定 `{42}`；双透镜在「`布尔商环与旋量代数透镜`」与「`广义相对论—量子力学时间分界读法`」间原地切换，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-past-metric-future-quantum-backreaction]）。
+:::
