@@ -979,6 +979,14 @@ $$
 
 浮点检验（`NUM`）：取八个槽上最大振幅唯一、带正负号的一个纯态。$t=3$ 时，$T_\eta$ 的轨道的对角元与方程的解的最大差在 $\eta=0.01$ 是 $4.6\times10^{-3}$，在 $\eta=0.0025$ 是 $1.2\times10^{-3}$，与 $\eta$ 成正比；最大本征值与 $1$ 之差约为 $0.03\,\eta^2$。四千条记录与解的偏差的均方根在这两个强度下是 $0.10$ 与 $0.046$，量级是 $\sqrt\eta$。
 
+### 承诺输入集合上的确定性归一化平方 {#klein64-deterministic-copy-thresholds}
+
+设帧源独立提供同一个已去相干的两槽态的副本，标签未知。算例固定 $x=1$、保留系数 $r=1-\eta=4118/4165$，斜率 $t$ 取 $21/50,1,50/21$。斜率 $t$ 对应的输入为 $R_t=\frac{1}{1+t^2}\begin{pmatrix}1&rt\\rt&t^2\end{pmatrix}$，目标为 $\Theta(R_t)=\frac{R_t^2}{\operatorname{Tr}(R_t^2)}$。
+
+同一个完全正保迹信道把每个 $R_t^{\otimes 15}$ 精确送到相应的 $\Theta(R_t)$。八个有理 Choi 块给出构造，14 份副本的有理对偶证书给出大于 $9\times10^{-6}$ 的严格间隙。由可丢弃多余副本，最少恰需 15 份。这里的任务只取一拍中的行态，输入限于这三个预先指定的密度矩阵。 [精确证书与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/517588c0fc87ba434e8bff1f5e7de7a87c3ca5ff/experiments/ch39-omega-research/replay/ch39-deterministic-copy-cost/three-label/threshold/README.md)
+
+在同一保留系数下加入斜率 $t=1/2$，精确最少副本数为 76。75 份的有理分离证书给出下界，76 份的共用信道达到下界。 [四标签证书与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/9567bf144ef3662010751425ecc40e7f4bae14f0/experiments/ch39-omega-research/replay/ch39-deterministic-copy-cost/four-label/README.md)
+
 ## 尚未证明的部分
 
 - 落进哪一个槽，只有充分条件（过半必胜、领先必胜和判据的阶梯）和直和态的精确规则（有效权重），没有完整的规则。上文三个槽的例子里，领先必胜管到 $c<\tfrac12$，判据的阶梯里已经证明的 $N_2$ 管到 $c<0.5885$；浮点实验（`NUM`）里真正的分界约在 $c\approx0.6426$：六十位浮点迭代在 $c=0.1,\ 0.3,\ 0.5,\ 0.6$ 落到第三槽，在 $c=0.65,\ 0.7,\ 0.9,\ 0.99$ 落到第一槽。八个吸引域之间的界面只在棱上的鞍点附近定到了二阶（骨架一节），整体的形状没有刻画。
