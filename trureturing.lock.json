@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "db35832c45c699c349a2fd7bb5fdb111ffe8a862",
-  "pinned_at": "2026-12-15T01:53:33Z",
+  "pinned_at": "2026-12-15T02:31:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -19555,6 +19555,45 @@
       "statement_id": "sha256:993f2199908b88b0f559c6134c3ea8090f27e64da5cec48a9b9d9f3058dbddc5",
       "line": 681,
       "signature": "theorem weyl_null_screen_zero (ray : Fin 5 → FutureNullRay) (hr : Function.Injective ray) (C : Weyl4) : nullTidalSample ray C = 0 ↔ C = 0"
+    },
+    "D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.one_leg_iff": {
+      "module": "D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs",
+      "name": "D5.S3.Geometry.Lorentz.WorldlineProperTimeMinimalLegs.one_leg_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:495663fa41571a454c2a0aefada9f7a27ac11ea0d857345b256e8fcb5a0aa102",
+      "line": 60,
+      "signature": "theorem one_leg_iff (m : E) (s h : ℝ) : ((∃ p, p.length = 1 ∧ Realizes m s h p) ↔ s = ‖m‖ ^ 2 ∧ s ≤ 1 ∧ h = Real.sqrt (1 - s)) ∧ (s = ‖m‖ ^ 2 → ∀ p, Realizes m s h p → ∀ z ∈ p, z.2 = m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.three_legs_below": {
+      "module": "D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs",
+      "name": "D5.S3.Geometry.Lorentz.WorldlineProperTimeMinimalLegs.three_legs_below",
+      "kind": "theorem",
+      "statement_id": "sha256:495663fa41571a454c2a0aefada9f7a27ac11ea0d857345b256e8fcb5a0aa102",
+      "line": 453,
+      "signature": "theorem three_legs_below [Nontrivial E] (m : E) (s h : ℝ) : let gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.two_leg_range": {
+      "module": "D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs",
+      "name": "D5.S3.Geometry.Lorentz.WorldlineProperTimeMinimalLegs.two_leg_range",
+      "kind": "theorem",
+      "statement_id": "sha256:495663fa41571a454c2a0aefada9f7a27ac11ea0d857345b256e8fcb5a0aa102",
+      "line": 301,
+      "signature": "theorem two_leg_range [Nontrivial E] (m : E) (s h : ℝ) (hv : ‖m‖ ^ 2 < s) : ((∃ p, p.length = 2 ∧ Realizes m s h p) ↔ s ≤ 1 ∧ twoLegLower ‖m‖ s ≤ h ∧ h ≤ Real.sqrt (1 - s)) ∧ ((∃ p, p.length = 2 ∧ Realizes m s h p) → ∃ e : E, ‖e‖ = 1 ∧ ‖m‖ • e = m ∧ ∃ p, p.length = 2 ∧ Realizes m s h p ∧ Along e p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/Lorentz/WorldlineProperTimeMoments.properTime_moments": {
       "module": "D5/S3/Geometry/Lorentz/WorldlineProperTimeMoments",
