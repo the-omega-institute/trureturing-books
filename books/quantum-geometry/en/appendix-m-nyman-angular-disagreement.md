@@ -231,7 +231,7 @@ $$
 \left|\frac{\operatorname{vol}(E)}{ts^3\Phi(\kappa)}-1\right|<\eta,
 \qquad \kappa=\frac{W-W_*(t)}{s}.
 $$
-Here $E$ is the signed disagreement set at the strict threshold $Q+s^2t^2$ and volume is Lebesgue measure in the signed chart.
+Here $Q$ is the Hessian infimum at the current $(t,W)$. The two strict gates at $Q+s^2t^2$ define the signed disagreement set $E$. Its volume is Lebesgue measure in the signed chart.
 :::
 
 ::: proof

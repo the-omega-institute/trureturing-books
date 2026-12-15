@@ -231,7 +231,7 @@ $$
 \left|\frac{\operatorname{vol}(E)}{ts^3\Phi(\kappa)}-1\right|<\eta,
 \qquad \kappa=\frac{W-W_*(t)}{s}.
 $$
-这里 $E$ 是两支严格门在阈值 $Q+s^2t^2$ 下的有符号分歧集，体积取自有符号坐标的勒贝格测度。
+这里 $Q$ 是当前 $(t,W)$ 下的 Hessian 下确界。使用阈值 $Q+s^2t^2$ 的两支严格门定义有符号分歧集 $E$，其体积取自有符号坐标的勒贝格测度。
 :::
 
 ::: proof
