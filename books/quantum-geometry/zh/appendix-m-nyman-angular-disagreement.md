@@ -208,6 +208,20 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+::: {.theorem #thm-app-m-nyman-centered-finite-scale-rate title="接触阈值附近及其上方的有限尺度误差界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveRate.centered_finite_scale_comparison"}
+沿用上文的径向根、权重、接触曲线、分歧集 $E$ 和剖面 $\Phi$。存在常数 $C\ge0$ 和 $\delta>0$。当 $0<t,s<\delta$、$|W-k|<\delta$ 且 $\kappa=(W-W_*(t))/s\ge-1$ 时，每个达到 Hessian 下确界的参考方向都满足
+$$
+\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(\kappa)\right|
+\le C(t+s+|W-k|).
+$$
+:::
+
+::: proof
+在实际极小点处平移深度坐标，再按 $s$ 缩放。实际门和剖面的切片都落在一个固定有界区域内。能量接近阈值时，配方把比较能量的等值带化为圆环，面积由带宽控制。两条可行截线有差异的点也落在面积线性受控的带内。当正相对偏移充分大时，两条截线都在支撑外。两条带之外可直接比较精确角切片宽度，在带内则用一致的宽度上界，最后对深度积分。完整证明由 Lean 内核检查。
+:::
+
+对于 $\kappa<-1$，活跃侧估计 [@thm-app-m-nyman-active-finite-scale-rate] 还带有因子 $-\kappa$，对应更窄的法向尺度。
+
 ## 负偏移剖面的下一阶
 
 当 $L=-\ell$ 且 $\ell$ 很大时，剖面的支撑集中在截线附近。椭圆在切向的二次项决定主阶，权重沿截面的偏移决定首个修正。
