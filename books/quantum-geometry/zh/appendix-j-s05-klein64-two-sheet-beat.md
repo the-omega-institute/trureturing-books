@@ -167,6 +167,10 @@ $E_a$ 是在第 $a$ 行的顶点标架上的去相干（把那个标架下的非
 若在 $c\in[0,1]$ 处有 $S^2=196/25$，且 $M\in\mathbb Z[c]$ 为本原多项式，在有理系数域不可约，并在该保留率处满足 $M(c)=0$，则存在 $s\in\{-1,1\}$，使 $M$ 在整数多项式环中整除 $5N-14sT$。
 :::
 
+::: {.theorem #thm-klein64-pell-mod25-residue12 lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold.no_hit_at_mod25_root"}
+**余数 12 排除有限取等。** 固定上文的 Pell 初态、实验室读出和原生门。设 $W$ 是非空有限词，所有拍共用 $c\in[0,1]$。如果本原整数多项式 $Q$ 在 $\mathbb Q[X]$ 中不可约，且在实数 $X=(1-c)/2$ 和模 25 的余数 12 处都取零，则 $W$ 的分数满足 $S^2\ne196/25$。
+:::
+
 令 $\eta_T$ 为固定强度的全接受深度尾临界值。深度尾由门词长度趋于无穷时的接受载荷极限组成。定向舍入复算得到 $L<\eta_T<U$ 且 $\eta_T\le\eta_{\sup}\le B$，其中三个端点为
 
 $$

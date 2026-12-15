@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "db35832c45c699c349a2fd7bb5fdb111ffe8a862",
-  "pinned_at": "2026-12-15T03:01:06Z",
+  "commit": "4f46e59d52cc8c0e9acbe97dbc568e185f53a355",
+  "pinned_at": "2026-12-15T03:33:49Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29166,6 +29166,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold.no_hit_at_mod25_root": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod25Threshold.no_hit_at_mod25_root",
+      "kind": "theorem",
+      "statement_id": "sha256:f2b9c5b6d326c0fab3f879af1a95525b9f005fc0debc2c6087de17308e07d4cf",
+      "line": 411,
+      "signature": "theorem no_hit_at_mod25_root : ¬ has_hit_at_mod25_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold",
@@ -45034,8 +45047,8 @@
       "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeParityReconstruction",
       "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeParityReconstruction.reconstruct_iff",
       "kind": "theorem",
-      "statement_id": "sha256:7125ae8ccbc1c37adc6f3313b76253a37f464106bc21831db6754fb040ac935b",
-      "line": 416,
+      "statement_id": "sha256:cef8c348995a863e9b1d33632cc665be5c5c13ddd2c1a033aef5449aaa402d5c",
+      "line": 417,
       "signature": "theorem reconstruct_iff {m : ℕ} (h : Even (m + 1)) (hn : 4 ≤ m + 1) (θ : Fin (m + 1) → ℝ) : CanReconstruct θ ↔ (∏ j, Real.sin (θ j)) = 0 ∨ ∀ i j, i ≠ j → Real.cos (θ i) * Real.cos (θ j) = 0",
       "axioms": [
         "Classical.choice",
@@ -45047,8 +45060,8 @@
       "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeParityReconstruction",
       "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeParityReconstruction.reconstruct_length_two",
       "kind": "theorem",
-      "statement_id": "sha256:7125ae8ccbc1c37adc6f3313b76253a37f464106bc21831db6754fb040ac935b",
-      "line": 310,
+      "statement_id": "sha256:cef8c348995a863e9b1d33632cc665be5c5c13ddd2c1a033aef5449aaa402d5c",
+      "line": 311,
       "signature": "theorem reconstruct_length_two (θ : Fin 2 → ℝ) : CanReconstruct θ",
       "axioms": [
         "Classical.choice",
