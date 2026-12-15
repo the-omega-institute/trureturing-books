@@ -167,6 +167,10 @@ In the same model, for $\eta\in[467799/2500000,1]$, every nonempty sequence give
 If $S^2=196/25$ at $c\in[0,1]$ and $M\in\mathbb Z[c]$ is primitive with irreducible rational image and $M(c)=0$ there, then for some $s\in\{-1,1\}$, $M$ divides $5N-14sT$ over the integers.
 :::
 
+::: {.theorem #thm-klein64-pell-mod25-residue12 lean="D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold.no_hit_at_mod25_root"}
+**Residue 12 excludes a finite tie.** Keep the Pell seed, laboratory reader, and native gates above. Let $W$ be a nonempty finite word with one retention $c\in[0,1]$ for every row. Suppose a primitive integer polynomial $Q$ is irreducible over $\mathbb Q[X]$, vanishes over the reals at $X=(1-c)/2$, and vanishes at residue 12 modulo 25. Then the score of $W$ satisfies $S^2\ne196/25$.
+:::
+
 Let $\eta_T$ be the threshold of the full accepted depth tail at fixed strength. The depth tail consists of limits of accepted payloads along words whose lengths tend to infinity. The directed-rounding replay gives $L<\eta_T<U$ and $\eta_T\le\eta_{\sup}\le B$ with the following endpoints.
 
 $$
