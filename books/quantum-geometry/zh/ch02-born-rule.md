@@ -143,6 +143,8 @@ $$
 $N$ 次 Bernstein 基张成次数至多为 $N$ 的多项式空间，因此次数分布确定前 $N+1$ 个幂矩。当 $N+1\ge r$ 时，用 $r$ 个互异谱点组成的范德蒙德矩阵恢复谱权重。若 $N+1<r$，拉格朗日插值的首项系数公式表明，权重 $1/\prod_{i\ne j}(\lambda_j-\lambda_i)$ 消去这些幂矩。权重之和为零，将它们的正部、负部分别归一化，就得到两组支撑不交的谱权重。完整证明由 Lean 内核检查。
 :::
 
+比较两组概率 $p,q$ 时，用总变差距离 $d_{\mathrm{TV}}(p,q)=rac12\sum_k|p_k-q_k|$。次数分布和谱布居都用这一定义。
+
 ::: {.theorem #thm-binary-luders-inverse-modulus title="次数分布误差的尖锐放大界" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.inverse_gain_and_modulus D5/S3/Quantum/Measurement/Instruments/BinaryLudersAdjacentGain.inverse_gain_eq_adjacent_max"}
 记 $B$ 为 $N=r-1$ 的次数矩阵，$C=B^{-1}$。当 $r\ge2$ 时，令 $S_k=\sum_j|C_{jk}|$。谱权重相对于次数分布的最佳总变差放大倍数是
 $$
@@ -188,7 +190,7 @@ $$
 两点谱只有一对相邻列，其距离等于谱间隙的倒数。对于三点谱，由系数公式算得两对相邻列距离的共同分母是 $2(b-a)(c-b)$，分子分别为 $a+c$ 与 $2-a-c$。取较大者便得到分子 $1+|a+c-1|$。完整证明由 Lean 内核检查。
 :::
 
-即使重复次数已足以唯一恢复谱布居，恢复仍可能放大误差。较小的谱间隙会使误差放大得更多。
+即使重复次数已足以唯一恢复谱布居，恢复仍可能放大误差。较小的谱间隙可能使误差放大得更多。
 
 [^binary-luders-repeated-measurement]: Erkka Haapasalo、Teiko Heinosaari 与 Yui Kuramochi，*Saturation of repeated quantum measurements*，J. Phys. A 49（2016），33LT01，第 6.2 节式（25）及定理 2 的证明。[期刊](https://doi.org/10.1088/1751-8113/49/33/33LT01) · [全文](https://arxiv.org/pdf/1603.04271#page=10)
 
