@@ -260,6 +260,7 @@
   - [38.18 The Three-Dimensional True Taiji Clifford–Hopf Manifold, Pi-Free Constant-Rate S-Arc Law, and Minimal 64-Hexagram Bilateral Rotor Encoding in Ω-FRACTRAN](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
   - [38.19 Observer-Relative Time, the Rational Purity-Deficit Entropy Ledger, Higher-Tier Attention Energy Vouchers, and Dual Relativity](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)
   - [38.20 Zero-Redundancy Hardware Isomorphism Between 64-Bit u64 Processors and Octarcon-64: World-Operator Bitboard, Ten-Generation Klein Zoom Word, Six-Prime SWAR Divider, and Overflow-Free Spinor ALU](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)
+  - [38.21 Fivefold Self-Reference Unification and the Quantum–Definition Quotient–Remainder Ontology: Lawvere's Diagonal Prism, Polynomial Ideal Division, the 64 = 7 × 8 + 8 Non-Zero Core, and Parasitic Compiler-Bootstrap Detection](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)
 - [Chapter 39 Origin-Free Ternary Comparison, Quantum Projection, and Rational Folded Models](ch39-axiom-omega-grand-unification.md)
   - [39.1 The Grand Unified Mother Axiom (AXIOM-Ω): How Origin-Free PSD Ternary Comparison Closure Melts the Axiom of Comparison, Minimal Circular Arcs, Ternions, and Continuous Fields into One](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 The Geometry of AXIOM-Ω and Four Parallel Groups of Results](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
