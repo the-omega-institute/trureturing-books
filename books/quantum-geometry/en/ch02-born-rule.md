@@ -143,7 +143,7 @@ The count law uniquely determines every population vector exactly when $N+1\ge r
 The degree-$N$ Bernstein basis spans the polynomials of degree at most $N$. The count vector therefore determines the first $N+1$ power moments. The Vandermonde matrix for the $r$ distinct nodes recovers the population once $N+1\ge r$. For $N+1<r$, Lagrange interpolation shows that the weights $1/\prod_{i\ne j}(\lambda_j-\lambda_i)$ annihilate these moments. Their sum is zero. Their positive and negative parts, normalized separately, give the two disjoint populations. The full proof is checked by the Lean kernel.
 :::
 
-For two probability vectors $p,q$, use the total variation distance $d_{\mathrm{TV}}(p,q)=rac12\sum_k|p_k-q_k|$. This convention applies to both the count laws and the spectral populations.
+For two probability vectors $p,q$, use the total variation distance $d_{\mathrm{TV}}(p,q)=\frac12\sum_k|p_k-q_k|$. This convention applies to both the count laws and the spectral populations.
 
 ::: {.theorem #thm-binary-luders-inverse-modulus title="Sharp amplification of count-law error" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.inverse_gain_and_modulus D5/S3/Quantum/Measurement/Instruments/BinaryLudersAdjacentGain.inverse_gain_eq_adjacent_max"}
 Write $B$ for the count matrix at $N=r-1$ and $C=B^{-1}$. When $r\ge2$, let $S_k=\sum_j|C_{jk}|$. The optimal total-variation amplification from the count law to the spectral populations is

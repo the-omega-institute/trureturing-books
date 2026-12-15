@@ -143,7 +143,7 @@ $$
 $N$ 次 Bernstein 基张成次数至多为 $N$ 的多项式空间，因此次数分布确定前 $N+1$ 个幂矩。当 $N+1\ge r$ 时，用 $r$ 个互异谱点组成的范德蒙德矩阵恢复谱权重。若 $N+1<r$，拉格朗日插值的首项系数公式表明，权重 $1/\prod_{i\ne j}(\lambda_j-\lambda_i)$ 消去这些幂矩。权重之和为零，将它们的正部、负部分别归一化，就得到两组支撑不交的谱权重。完整证明由 Lean 内核检查。
 :::
 
-比较两组概率 $p,q$ 时，用总变差距离 $d_{\mathrm{TV}}(p,q)=rac12\sum_k|p_k-q_k|$。次数分布和谱布居都用这一定义。
+比较两组概率 $p,q$ 时，用总变差距离 $d_{\mathrm{TV}}(p,q)=\frac12\sum_k|p_k-q_k|$。次数分布和谱布居都用这一定义。
 
 ::: {.theorem #thm-binary-luders-inverse-modulus title="次数分布误差的尖锐放大界" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.inverse_gain_and_modulus D5/S3/Quantum/Measurement/Instruments/BinaryLudersAdjacentGain.inverse_gain_eq_adjacent_max"}
 记 $B$ 为 $N=r-1$ 的次数矩阵，$C=B^{-1}$。当 $r\ge2$ 时，令 $S_k=\sum_j|C_{jk}|$。谱权重相对于次数分布的最佳总变差放大倍数是
