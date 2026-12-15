@@ -277,3 +277,29 @@ The full proof is checked by the Lean kernel.
 :::
 
 These three results apply to the finite Legendre readout. The physical moving-window identities, the joint asymptotic spectrum, and the remaining criteria are open for formalization. [Formalization request #2078](https://github.com/the-omega-institute/trureturing-requests/issues/2078)
+
+## Strict spectral comparison for a coupled rank-one pencil {#sec-ou-cauchy-coupled-rank-one-comparison}
+
+If the finite Gram family of a moving cut reduces to a fixed rank-one term plus a positive semidefinite term scaled by a real parameter, one can compare eigenvalues at the same ordered index. Strictness depends on whether the positive semidefinite operator acts nontrivially on the vector generating the rank-one term. For example, in $\mathbb C^2$, take $a=(1,0)$ and $B=\operatorname{diag}(0,1)$. Then $Ba=0$ and the largest eigenvalue of $aa^*+uB$ stays at $1$ for $0\le u<1$.
+
+::: {.theorem #thm-ou-cauchy-coupled-rank-one-comparison lean="D5/S3/SpectralTopology/HermitianRankOneStrictMonotonicity.eigenvalue_lt_of_pos" title="Strict eigenvalue comparison for a coupled rank-one pencil"}
+
+Let $E$ be an $n$-dimensional complex inner-product space, let $a\in E$, and let $B$ be a positive semidefinite complex-linear operator on $E$ with $Ba\ne0$. For $u\in\mathbb R$, put $H(u)=aa^*+uB$, where $a^*$ is the adjoint of the map $z\mapsto za$. Write $\lambda_k(u)$ for the eigenvalues of the Hermitian operator $H(u)$ in decreasing order, counted with multiplicity and indexed from zero. Fix $0\le k<n$. For real $s<t$, if $\lambda_k(t)>0$, then $\lambda_k(s)<\lambda_k(t)$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-coupled-rank-one-comparison}
+
+Take the span of the first $k+1$ orthonormal eigenvectors of $H(s)$ and the span of the last $n-k$ orthonormal eigenvectors of $H(t)$. Their dimensions sum to $n+1$, so their intersection contains a unit vector $x$. Write $q_u(x)=\langle x,H(u)x\rangle$. The spectral expansions give the min–max comparison
+
+$$
+\lambda_k(s)\le q_s(x)\le q_t(x)\le\lambda_k(t).
+$$
+
+If the endpoints are equal, then $(t-s)\langle x,Bx\rangle=0$. Since $t-s>0$ and $B$ is positive semidefinite, expanding in an eigenbasis of $B$ gives $Bx=0$. In the first span, every eigenvalue is at least $\lambda_k(s)$, and $q_s(x)=\lambda_k(s)$, so $x$ lies in the $\lambda_k(s)$ eigenspace of $H(s)$. Thus $aa^*x=H(s)x=\lambda_k(s)x$. The common eigenvalue is positive, so $x$ is a nonzero multiple of $a$, contradicting $Bx=0$ and $Ba\ne0$.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
+For the moving cut, first identify the high-subspace Gram operators being compared with this pencil on a common inner-product space, with fixed $a$ and $B$, and verify that $B$ is positive semidefinite and $Ba\ne0$. The theorem then gives strict comparison at each fixed index whose eigenvalue at the larger parameter is positive. The moving high-subspace Gram identification, eigenvalue simplicity, cubic-scale asymptotics, and two-mode insertion remain open steps. [Formalization request #2082](https://github.com/the-omega-institute/trureturing-requests/issues/2082)
