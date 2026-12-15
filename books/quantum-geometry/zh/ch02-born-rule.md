@@ -175,6 +175,8 @@ $$
 在 $\lambda_j$ 取一、在其他节点取零的拉格朗日基多项式，分母为 $\prod_{i\ne j}(\lambda_j-\lambda_i)$。将它展开在 $N$ 次 Bernstein 基上。代入 $u=x/(1+x)$ 后乘以 $(1+x)^N$，第 $k$ 个 Bernstein 多项式变为 $\binom Nk x^k$，分子变为 $\prod_{i\ne j}((1-\lambda_i)x-\lambda_i)$。这给出实节点的有符号矩阵元。节点位于单位区间时，同一系数中的各项符号一致，取绝对值就可以把各因子中的负号换成加号。完整证明由 Lean 内核检查。
 :::
 
+上述系数计算用到 Bernstein–Vandermonde 矩阵求逆。Allen 与 Kirby 给出了计数矩阵的转置的精确求逆公式。[^binary-luders-bernstein-inverse]
+
 ::: {.corollary #cor-binary-luders-small-spectrum title="两点谱与三点谱的闭式公式" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.two_value_gain D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.three_value_gain"}
 若只有两个本征值 $a<b$，则 $A=1/(b-a)$。若有三个本征值 $a<b<c$，则
 $$
@@ -189,6 +191,8 @@ $$
 即使重复次数已足以唯一恢复谱布居，恢复仍可能放大误差。较小的谱间隙会使误差放大得更多。
 
 [^binary-luders-repeated-measurement]: Erkka Haapasalo、Teiko Heinosaari 与 Yui Kuramochi，*Saturation of repeated quantum measurements*，J. Phys. A 49（2016），33LT01，第 6.2 节式（25）及定理 2 的证明。[期刊](https://doi.org/10.1088/1751-8113/49/33/33LT01) · [全文](https://arxiv.org/pdf/1603.04271#page=10)
+
+[^binary-luders-bernstein-inverse]: Larry Allen, Robert C. Kirby, *Structured inversion of the Bernstein–Vandermonde matrix*, 推论 2.2 与定理 2.8. [arXiv:2005.03251](https://arxiv.org/html/2005.03251v1#S2.Thmtheorem2).
 
 ## 2.2 到底什么是“点 C”？ {#sec-ch02-2}
 

@@ -175,6 +175,8 @@ Here $[x^k]$ reads the coefficient of $x^k$. Summing over $j$ yields the $S_k$ u
 For a node $\lambda_j$, the Lagrange polynomial with value one at $\lambda_j$ and zero at the other nodes has denominator $\prod_{i\ne j}(\lambda_j-\lambda_i)$. Express it in the degree-$N$ Bernstein basis. Under the substitution $u=x/(1+x)$, multiplying by $(1+x)^N$ sends the $k$-th Bernstein polynomial to $\binom Nk x^k$. The numerator becomes $\prod_{i\ne j}((1-\lambda_i)x-\lambda_i)$. This gives the signed entry for real nodes. On the unit interval the terms contributing to a fixed coefficient have the same sign, so taking absolute values replaces the minus signs in the factors by plus signs. The full proof is checked by the Lean kernel.
 :::
 
+The coefficient calculation uses Bernstein–Vandermonde inversion. Allen and Kirby give exact inversion formulas for the transpose of the count matrix.[^binary-luders-bernstein-inverse]
+
 ::: {.corollary #cor-binary-luders-small-spectrum title="Closed formulas for two and three spectral values" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.two_value_gain D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.three_value_gain"}
 With two eigenvalues $a<b$, $A=1/(b-a)$. With three eigenvalues $a<b<c$,
 $$
@@ -189,6 +191,8 @@ With two nodes, the single adjacent column distance is the reciprocal gap. With 
 Unique recovery can still amplify errors. Small spectral gaps can increase that amplification.
 
 [^binary-luders-repeated-measurement]: Erkka Haapasalo, Teiko Heinosaari, and Yui Kuramochi, *Saturation of repeated quantum measurements*, J. Phys. A 49 (2016), 33LT01, §6.2, Eq. (25) and the proof of Theorem 2. [Paper](https://doi.org/10.1088/1751-8113/49/33/33LT01) · [Full text](https://arxiv.org/pdf/1603.04271#page=10)
+
+[^binary-luders-bernstein-inverse]: Larry Allen, Robert C. Kirby, *Structured inversion of the Bernstein–Vandermonde matrix*, Corollary 2.2 and Theorem 2.8. [arXiv:2005.03251](https://arxiv.org/html/2005.03251v1#S2.Thmtheorem2).
 
 ## 2.2 What Is "Point C" Really? {#sec-ch02-2}
 

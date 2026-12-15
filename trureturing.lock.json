@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "66514721cd53cd5b360ac4c240d51d5ad0a98f69",
-  "pinned_at": "2026-12-15T06:47:52Z",
+  "pinned_at": "2026-12-15T07:25:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -36670,6 +36670,58 @@
       "statement_id": "sha256:db9e9bb4430d3e35135dc296dee377f026345059326d011ef77987478f8eeea8",
       "line": 32,
       "signature": "theorem environment_marginal_channel {d e : Nat} (record : Fin d -> Fin e -> ℂ) (rho : Matrix (Fin d) (Fin d) ℂ) : let recording : Matrix (Fin d × Fin e) (Fin d) ℂ"
+    },
+    "D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance.lower_endpoint": {
+      "module": "D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance",
+      "name": "D5.S3.Quantum.Decoherence.FixedMarginalTraceDistance.lower_endpoint",
+      "kind": "theorem",
+      "statement_id": "sha256:fd5e1b0bfdd37bd374cc6ff2aaaac21a21843bb9063ca2da78c8977b5d7b93a3",
+      "line": 130,
+      "signature": "theorem lower_endpoint (a : E → ℂ) (ha : star a ⬝ᵥ a = 1) (X : DensityState (S × E)) : 0 ≤ leakage a X ∧ leakage a X ≤ 1 ∧ leakage a X ≤ distance a ha X ∧ (distance a ha X = leakage a X ↔ retained a * CStarMatrix.ofMatrix.symm X.val * (1 - retained a) = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance.singleton_environment_region": {
+      "module": "D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance",
+      "name": "D5.S3.Quantum.Decoherence.FixedMarginalTraceDistance.singleton_environment_region",
+      "kind": "theorem",
+      "statement_id": "sha256:fd5e1b0bfdd37bd374cc6ff2aaaac21a21843bb9063ca2da78c8977b5d7b93a3",
+      "line": 282,
+      "signature": "theorem singleton_environment_region [Nonempty S] [Subsingleton E] (a : E → ℂ) (ha : star a ⬝ᵥ a = 1) (e d : ℝ) : (∃ X : DensityState (S × E), leakage a X = e ∧ distance a ha X = d) ↔ e = 0 ∧ d = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/FixedMarginalTraceDistanceRegion.nontrivial_system_region": {
+      "module": "D5/S3/Quantum/Decoherence/FixedMarginalTraceDistanceRegion",
+      "name": "D5.S3.Quantum.Decoherence.FixedMarginalTraceDistance.nontrivial_system_region",
+      "kind": "theorem",
+      "statement_id": "sha256:8c938fd5450163d4fe211a244ea98b5dd8dc29d8664f2491d39ca115ba002049",
+      "line": 458,
+      "signature": "theorem nontrivial_system_region [Nontrivial S] [Nontrivial E] (a : E → ℂ) (ha : star a ⬝ᵥ a = 1) (e d : ℝ) : (∃ X : DensityState (S × E), leakage a X = e ∧ distance a ha X = d) ↔ 0 ≤ e ∧ e ≤ 1 ∧ e ≤ d ∧ d ≤ (e + Real.sqrt (4 * e - 3 * e ^ 2)) / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/FixedMarginalTraceDistanceRegion.scalar_system_region": {
+      "module": "D5/S3/Quantum/Decoherence/FixedMarginalTraceDistanceRegion",
+      "name": "D5.S3.Quantum.Decoherence.FixedMarginalTraceDistance.scalar_system_region",
+      "kind": "theorem",
+      "statement_id": "sha256:8c938fd5450163d4fe211a244ea98b5dd8dc29d8664f2491d39ca115ba002049",
+      "line": 430,
+      "signature": "theorem scalar_system_region [Nonempty S] [Subsingleton S] [Nontrivial E] (a : E → ℂ) (ha : star a ⬝ᵥ a = 1) (e d : ℝ) : (∃ X : DensityState (S × E), leakage a X = e ∧ distance a ha X = d) ↔ 0 ≤ e ∧ e ≤ 1 ∧ e ≤ d ∧ d ≤ Real.sqrt e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Decoherence/LabelResetSupport.pure_marginal_factors": {
       "module": "D5/S3/Quantum/Decoherence/LabelResetSupport",
