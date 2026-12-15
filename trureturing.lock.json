@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e6b7d56fa9559f9bb69902f93f2128ae2324009c",
-  "pinned_at": "2026-12-15T05:58:28Z",
+  "commit": "75fd571d10770117a214a76ba8ed108326592247",
+  "pinned_at": "2026-12-15T07:08:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3370,7 +3370,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchJointLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchJointLimit.nominal_joint_branch_limit",
       "kind": "theorem",
-      "statement_id": "sha256:b9bd8babe65405fb659c3515510e8524ef39f1c7a1329d9ca7faf3c461e426ae",
+      "statement_id": "sha256:189030c8d6232c07f7e6124a01d194ef4696ce8d166bf9188c2d68cd74eab9ee",
       "line": 648,
       "signature": "theorem nominal_joint_branch_limit {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let A",
       "axioms": [
@@ -47477,7 +47477,7 @@
       "module": "D5/S3/SpectralTopology/HermitianEigenvaluePerturbation",
       "name": "D5.S3.SpectralTopology.HermitianEigenvaluePerturbation.abs_eigenvalues0_sub_le_norm",
       "kind": "theorem",
-      "statement_id": "sha256:888cfecc08c39c89cf7934a2b8d35ab93331d2abb433e7fa5e5be379ca32aa11",
+      "statement_id": "sha256:86c1c2284b219c7bbb9f4f84094a28a071f984de16342a35462937491535c06f",
       "line": 309,
       "signature": "theorem abs_eigenvalues0_sub_le_norm {A B : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) (k : Fin (Fintype.card (Fin n))) : |hA.eigenvalues₀ k - hB.eigenvalues₀ k| ≤ ‖Matrix.toEuclideanCLM (n"
     },
