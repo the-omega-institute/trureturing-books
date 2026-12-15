@@ -1,6 +1,6 @@
 # Finite-Window Error in the Order-Two Cauchy Contrast {#sec-ou-cauchy-finite-window-rate}
 
-The preceding chapter gives the small- and large-product expansions of the crossover curve. In a finite window, the reference coefficient is $Q(x)$ at the actual product $x=A\ell$, and the defect coefficient at the given spacing is $d_\ell$. A finite-section estimate for equal cells leads to uniform error bounds for both contributions to the order-two contrast. After the finite-window trace-norm estimates, we examine the finite endpoint expansion at the equal cut before returning to the cost of cuts at true cell edges.
+The preceding chapter gives the small- and large-product expansions of the crossover curve. In a finite window, the reference coefficient is $Q(x)$ at the actual product $x=A\ell$, and the defect coefficient at the given spacing is $d_\ell$. A finite-section estimate for equal cells leads to uniform error bounds for both contributions to the order-two contrast. After the finite-window trace-norm estimates, we examine the finite endpoint expansion at the equal cut and the left-jet variation at a moving cut before returning to the cost of cuts at true cell edges.
 
 This chapter uses the notation of the [exact model and Bloch fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model).
 
@@ -288,6 +288,119 @@ Write $P(n)$ for the canonical assignment degree. Appending a channel raises the
 
 The full proof is checked by the Lean kernel.
 :::
+
+## First Variation of the Left Legendre Jets {#sec-ou-cauchy-left-jet-variation}
+
+Endpoint assignments determine aperture degrees. Along a moving cut, we also need first-order coefficients. In a slope-two left block with the same offsets on both sides, moving the center raises the order of each jet by one in the differentiated column. Among consecutive jet columns, only replacing the last column can leave a nonzero determinant.
+
+Let $m=n+1$ for $n\in\mathbb N$ and index rows and columns by $0,\ldots,m-1$. For a tuple of nodes $x=(x_i)_{0\le i<m}$, write
+
+$$
+F_h(x)=\frac{1}{h!}\prod_{v=0}^{h-1}\bigl(x-v(v+1)\bigr)
+\quad(h\in\mathbb N),\qquad E(x)_{ih}=F_h(x_i).
+$$
+
+Write $E(x)[h\gets y]$ for the matrix obtained by replacing column $h$ in place with the vector $y$.
+
+::: {.theorem #thm-ou-cauchy-left-jet-det-replace-last title="Last-column replacement for consecutive jet determinants" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.det_replace_last"}
+For every $n\in\mathbb N$ and every $x\in\mathbb R^m$, where $m=n+1$,
+
+$$
+\det\bigl(E(x)[m-1\gets (F_m(x_i))_i]\bigr)
+=\left(\frac{1}{m}\sum_i x_i-\frac{m^2-1}{3}\right)\det E(x).
+$$
+
+The nodes may repeat.
+:::
+
+::: {.proof #pf-ou-cauchy-left-jet-det-replace-last}
+Subtract the node polynomial $\prod_i(X-x_i)$ from $m!F_m$ and divide by $m!$. This preserves the values of $F_m$ at all nodes and leaves a polynomial of degree at most $m-1$. The coefficient of degree $m-1$ is $(\sum_i x_i-\sum_{v=0}^{m-1}v(v+1))/m!$. Lower-degree terms give linear combinations of existing columns, and $F_{m-1}$ has leading coefficient $1/(m-1)!$. Comparing coefficients at that degree gives the identity, including when $\det E(x)=0$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For real $k,w$ and a common tuple of real offsets $j=(j_i)_{0\le i<m}$, the row and column nodes are
+
+$$
+x_i^+=(k+j_i)(k+j_i+1),\qquad x_i^-=(k-1-j_i)(k-j_i).
+$$
+
+Write $B_k(j)=\det E(x^+)\det E(x^-)$. For real speed $a$, the one-sided variation is $V(x,a)=\sum_h\det\bigl(E(x)[h\gets (a F_{h+1}(x_i))_i]\bigr)$, where $0\le h<m$. The product variation at opposite velocities is
+
+$$
+M_{k,w}(j)=V(x^+,w/2)\det E(x^-)+\det E(x^+)V(x^-,-w/2).
+$$
+
+::: {.theorem #thm-ou-cauchy-left-midpoint-variation title="Left-block variation at opposite midpoint velocities" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.left_midpoint_variation"}
+For every $n\in\mathbb N$, every $k,w\in\mathbb R$, and every $j\in\mathbb R^m$, where $m=n+1$,
+
+$$
+M_{k,w}(j)=\frac{w}{2m}\left(\sum_i(x_i^+-x_i^-)\right)B_k(j).
+$$
+
+The product identity includes singular blocks.
+:::
+
+::: {.proof #pf-ou-cauchy-left-midpoint-variation}
+Each earlier replacement is a multiple of the next column, leaving only the last-column terms. Apply [@thm-ou-cauchy-left-jet-det-replace-last] to both. The common offset $(m^2-1)/3$ cancels because the velocities have opposite signs.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Along $\varepsilon=tw$, set $b(t)=1-wt$. The left sliver has midpoint $(1+b)/2$ in the coordinate $v$. The row coordinate is $q=v/b$, and the column coordinate is $q=v$, giving the exact centers and velocities
+
+$$
+\begin{aligned}
+c_+(t)&=\frac{1+b(t)}{2b(t)}, & c_+'(0)&=w/2,\\
+c_-(t)&=\frac{1+b(t)}2, & c_-'(0)&=-w/2.
+\end{aligned}
+$$
+
+At $b(t)=0$, set $c_+(t)=0$ under Lean's convention for division by zero. For degrees $d=(d_i)_i$ in $\mathbb N$, use the phase-removed profile $f_d(q)=P_d(2q-1)=(-1)^dP_d(1-2q)$ with $P_d(1)=1$. Write $G(d,c)_{ih}=f_{d_i}^{(h)}(c)$ for the jet matrix. The Legendre frames are fixed and the projection moments, aperture factors, and row factors are extracted, so only the centers vary with $t$.
+
+::: {.theorem #thm-ou-cauchy-moving-left-midpoint-derivative title="Derivative of the jet product at the exact left centers" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.moving_left_midpoint_derivative"}
+Take any $n,k\in\mathbb N$, $w\in\mathbb R$, and $m=n+1$ natural offsets $j_i<k$. Set $d_i^+=k+j_i$ and $d_i^-=k-1-j_i$, with truncated natural subtraction. The real-variable function
+
+$$
+t\longmapsto \det G(d^+,c_+(t))\,\det G(d^-,c_-(t))
+$$
+
+is differentiable at $t=0$ with derivative $M_{k,w}(j)$, with $k$ and the offsets cast to real numbers.
+:::
+
+::: {.proof #pf-ou-cauchy-moving-left-midpoint-derivative}
+Both centers equal $1$ at zero. The Legendre expansion at the endpoint gives $f_d^{(h)}(1)=F_h(d(d+1))$. By the chain rule the derivative of a jet of order $h$ is the center velocity times the jet of order $h+1$. Multilinearity gives the sum of column replacements on each side, and the product rule gives $M_{k,w}(j)$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+To include the supplied rates, let $\ell_j=-(k+j+\tfrac12)w-\tfrac{3S}{2}(2j+1)$ be the logarithmic variation of the divided singular-factor ratio in equation (11). In the Cauchy model, $S=L+U$ is the sum of the reciprocal endpoints. The supplied diagonal frame, row dilation, and split density rates contribute $Sm^2/2$, $wm(m-1)/2$, and $wm/2$, respectively. Define the centered coefficient using these inputs.
+
+$$
+C_{k,S,w}(j)=M_{k,w}(j)+
+\left(\sum_i\ell_{j_i}+\frac{(S+w)m^2}{2}\right)B_k(j).
+$$
+
+::: {.theorem #thm-ou-cauchy-surviving-left-block-variations title="Variations of the three-jet and two-jet left blocks" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.surviving_left_block_variations"}
+For all $k,S,w\in\mathbb R$, set $J_3=(1,2,3)$ and $J_2=(2,3)$. Then
+
+$$
+\begin{aligned}
+M_{k,w}(J_3)&=5kw\,B_k(J_3),\\
+M_{k,w}(J_2)&=6kw\,B_k(J_2),\\
+C_{k,S,w}(J_3)&=\bigl(-18S+(2k-3)w\bigr)B_k(J_3),\\
+C_{k,S,w}(J_2)&=\bigl(-16S+(4k-4)w\bigr)B_k(J_2).
+\end{aligned}
+$$
+:::
+
+::: {.proof #pf-ou-cauchy-surviving-left-block-variations}
+The node difference is $2k(2j_i+1)$. The means of $2j_i+1$ on the two tuples are $5$ and $6$. Substitute them in [@thm-ou-cauchy-left-midpoint-variation] for the midpoint terms and add the supplied rate sums for the centered coefficients.
+
+The full proof is checked by the Lean kernel.
+:::
+
+These identities supply the slope-two left-block terms within equations (10)–(11). The full exterior coefficients, cancellation rays, and singular modes belong to the broader formalization problem. [Formalization request #2092](https://github.com/the-omega-institute/trureturing-requests/issues/2092)
 
 ## Costs of True Cell-Edge Cuts in the Finite Window {#sec-ou-cauchy-true-cell-edge-costs}
 

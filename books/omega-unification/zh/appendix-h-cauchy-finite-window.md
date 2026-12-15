@@ -1,6 +1,6 @@
 # 二阶 Cauchy 对照的有限窗误差 {#sec-ou-cauchy-finite-window-rate}
 
-上一章给出了交叉曲线在小乘积和大乘积端点的展开。在有限窗中，参考态的比较系数取实际乘积 $x=A\ell$ 处的 $Q(x)$，给定间距下的亏损态则保留 $d_\ell$。从等长格的有限截面入手，可以对这两项在二阶对照中的贡献给出一致误差界。在有限窗的迹范数估计之后，本章先讨论等切口处的有限端点展开，再回到实际格边的切割代价。
+上一章给出了交叉曲线在小乘积和大乘积端点的展开。在有限窗中，参考态的比较系数取实际乘积 $x=A\ell$ 处的 $Q(x)$，给定间距下的亏损态则保留 $d_\ell$。从等长格的有限截面入手，可以对这两项在二阶对照中的贡献给出一致误差界。在有限窗的迹范数估计之后，本章先讨论等切口处的有限端点展开和移动切口的左侧射流变分，再回到实际格边的切割代价。
 
 本章沿用[有限乘积交叉定理的模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)中的记号。
 
@@ -288,6 +288,119 @@ $$
 
 完整证明由 Lean 内核检查。
 :::
+
+## 左侧 Legendre 射流的一阶变分 {#sec-ou-cauchy-left-jet-variation}
+
+端点指派确定了孔径次数，还要计算沿移动切口的一阶系数。对两侧共用同一偏移元组的斜率二左块，中心移动使每一列的射流升一阶。连续阶的列中，只有末列的替换可能留下非零行列式。
+
+令 $m=n+1$，其中 $n\in\mathbb N$，并以 $0,\ldots,m-1$ 为行列下标。对节点元组 $x=(x_i)_{0\le i<m}$，记
+
+$$
+F_h(x)=\frac{1}{h!}\prod_{v=0}^{h-1}\bigl(x-v(v+1)\bigr)
+\quad(h\in\mathbb N),\qquad E(x)_{ih}=F_h(x_i).
+$$
+
+以 $E(x)[h\gets y]$ 记将第 $h$ 列原位换成列向量 $y$ 后的矩阵。
+
+::: {.theorem #thm-ou-cauchy-left-jet-det-replace-last title="连续射流行列式的末列替换" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.det_replace_last"}
+对每个 $n\in\mathbb N$ 和任意 $x\in\mathbb R^m$，其中 $m=n+1$，有
+
+$$
+\det\bigl(E(x)[m-1\gets (F_m(x_i))_i]\bigr)
+=\left(\frac{1}{m}\sum_i x_i-\frac{m^2-1}{3}\right)\det E(x).
+$$
+
+节点可以重复。
+:::
+
+::: {.proof #pf-ou-cauchy-left-jet-det-replace-last}
+从 $m!F_m$ 中减去节点多项式 $\prod_i(X-x_i)$，再除以 $m!$。所得多项式在各节点上的取值与 $F_m$ 相同，次数至多为 $m-1$。其 $m-1$ 次项的系数为 $(\sum_i x_i-\sum_{v=0}^{m-1}v(v+1))/m!$。低于 $m-1$ 次的部分只贡献已有列的线性组合，$F_{m-1}$ 的首项系数为 $1/(m-1)!$。比较该阶系数即得等式，整个推导允许 $\det E(x)=0$。
+
+完整证明由 Lean 内核检查。
+:::
+
+给定实数 $k,w$ 和同一个实偏移元组 $j=(j_i)_{0\le i<m}$，行、列节点分别为
+
+$$
+x_i^+=(k+j_i)(k+j_i+1),\qquad x_i^-=(k-1-j_i)(k-j_i).
+$$
+
+记 $B_k(j)=\det E(x^+)\det E(x^-)$。对实速度 $a$，记单侧变分为 $V(x,a)=\sum_h\det\bigl(E(x)[h\gets (a F_{h+1}(x_i))_i]\bigr)$，其中 $0\le h<m$。相反速度下的乘积变分为
+
+$$
+M_{k,w}(j)=V(x^+,w/2)\det E(x^-)+\det E(x^+)V(x^-,-w/2).
+$$
+
+::: {.theorem #thm-ou-cauchy-left-midpoint-variation title="相反中点速度下的左块变分" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.left_midpoint_variation"}
+对每个 $n\in\mathbb N$、$k,w\in\mathbb R$ 和任意 $j\in\mathbb R^m$，其中 $m=n+1$，有
+
+$$
+M_{k,w}(j)=\frac{w}{2m}\left(\sum_i(x_i^+-x_i^-)\right)B_k(j).
+$$
+
+此乘积恒等式也适用于奇异块。
+:::
+
+::: {.proof #pf-ou-cauchy-left-midpoint-variation}
+替换非末列所得的列是下一列的倍数，故只剩两个末列项。对两项应用 [@thm-ou-cauchy-left-jet-det-replace-last]，两侧相同的 $(m^2-1)/3$ 乘以相反的速度后抵消。
+
+完整证明由 Lean 内核检查。
+:::
+
+沿 $\varepsilon=tw$ 令 $b(t)=1-wt$。左窄区间的 $v$ 中点为 $(1+b)/2$。行坐标为 $q=v/b$，列坐标为 $q=v$，因此两侧的精确中心与速度为
+
+$$
+\begin{aligned}
+c_+(t)&=\frac{1+b(t)}{2b(t)}, & c_+'(0)&=w/2,\\
+c_-(t)&=\frac{1+b(t)}2, & c_-'(0)&=-w/2.
+\end{aligned}
+$$
+
+在 $b(t)=0$ 处按 Lean 的约定取 $c_+(t)=0$。对自然数次数元组 $d=(d_i)_i$，取去相位的轮廓 $f_d(q)=P_d(2q-1)=(-1)^dP_d(1-2q)$，其中 $P_d(1)=1$。记射流矩阵 $G(d,c)_{ih}=f_{d_i}^{(h)}(c)$。这里固定 Legendre 标架，并提出投影矩、孔径及行因子，只让中心随 $t$ 变化。
+
+::: {.theorem #thm-ou-cauchy-moving-left-midpoint-derivative title="精确左侧中心处的射流乘积导数" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.moving_left_midpoint_derivative"}
+取任意 $n,k\in\mathbb N$、$w\in\mathbb R$ 及 $m=n+1$ 个自然数偏移 $j_i<k$。令 $d_i^+=k+j_i$，$d_i^-=k-1-j_i$，其中减法按自然数截断。实变量 $t$ 的函数
+
+$$
+t\longmapsto \det G(d^+,c_+(t))\,\det G(d^-,c_-(t))
+$$
+
+在 $t=0$ 可导，导数为 $M_{k,w}(j)$，其中 $k$ 和各偏移均从自然数视为实数。
+:::
+
+::: {.proof #pf-ou-cauchy-moving-left-midpoint-derivative}
+两中心在零点都等于 $1$。端点恒等式 $f_d^{(h)}(1)=F_h(d(d+1))$ 由 Legendre 多项式的端点展开得到。链式法则把第 $h$ 阶射流的导数写成中心速度乘以第 $h+1$ 阶射流。行列式的列多线性给出两侧的单列替换和，再对乘积求导即得 $M_{k,w}(j)$。
+
+完整证明由 Lean 内核检查。
+:::
+
+为计入给定的速率，设 $\ell_j=-(k+j+\tfrac12)w-\tfrac{3S}{2}(2j+1)$ 为式 (11) 的奇异因子比的对数变分。在原模型中，$S=L+U$ 是两个倒数端点之和。给定的对角标架、行伸缩与两侧密度分摊速率分别贡献 $Sm^2/2$、$wm(m-1)/2$ 和 $wm/2$。用这些输入定义中心化系数
+
+$$
+C_{k,S,w}(j)=M_{k,w}(j)+
+\left(\sum_i\ell_{j_i}+\frac{(S+w)m^2}{2}\right)B_k(j).
+$$
+
+::: {.theorem #thm-ou-cauchy-surviving-left-block-variations title="三射流与二射流左块的变分" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.surviving_left_block_variations"}
+对任意 $k,S,w\in\mathbb R$，令 $J_3=(1,2,3)$、$J_2=(2,3)$，有
+
+$$
+\begin{aligned}
+M_{k,w}(J_3)&=5kw\,B_k(J_3),\\
+M_{k,w}(J_2)&=6kw\,B_k(J_2),\\
+C_{k,S,w}(J_3)&=\bigl(-18S+(2k-3)w\bigr)B_k(J_3),\\
+C_{k,S,w}(J_2)&=\bigl(-16S+(4k-4)w\bigr)B_k(J_2).
+\end{aligned}
+$$
+:::
+
+::: {.proof #pf-ou-cauchy-surviving-left-block-variations}
+节点差为 $2k(2j_i+1)$。在两个元组上，$2j_i+1$ 的均值分别为 $5$ 和 $6$，代入 [@thm-ou-cauchy-left-midpoint-variation] 得到中点项。把给定的速率和分别加到两项上，得到两个中心化系数。
+
+完整证明由 Lean 内核检查。
+:::
+
+这些恒等式给出式 (10)–(11) 中斜率二左块的一部分输入。完整的外幂系数、消去射线与奇异模态属于更广的形式化问题。 [形式化请求 #2092](https://github.com/the-omega-institute/trureturing-requests/issues/2092)
 
 ## 有限窗中实际格边的切割代价 {#sec-ou-cauchy-true-cell-edge-costs}
 
