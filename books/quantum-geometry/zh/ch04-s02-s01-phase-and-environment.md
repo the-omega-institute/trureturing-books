@@ -120,8 +120,8 @@ $$
 
 这里的“类”按**记录向量完全相等**划分，同类内部的相干保留；只有类全是单点时，极限才是逐个基地址的完全去相干。若 $E_1=-E_0$，两向量虽然不相等，却有 $|G_{01}|=1$，不满足严格重叠界：作用只改变相位，不使这项相干的模衰减。向量不同，不能自动当作环境获得了可区分的记录。
 
-::: {.remark #rem-ray-record-orbit title="射线轨道归约、保留环境缺陷界与输出环境纯度约束（手工应用推导，未在本书形式化）"}
-以下四条有限维分析结论均由 [@thm-repeated-record-decay] 与偏迹收缩性直接导出，不属于所引形式化定理盒的附加条款：
+::: {.remark #rem-ray-record-orbit title="射线轨道归约、保留环境缺陷界与输出环境纯度约束"}
+以下结论描述有限维重复记录模型。第 3 项的迹距离可达区间来自 [@thm-near-pure-environment-region]。其余估计使用 [@thm-repeated-record-decay]、偏迹收缩性和下列逐项公式。
 
 1. **按单位射线分组与旋转相干块轨道**：若定义射线等价 $i \sim j \iff \exists u \in \mathbb{C}\,(|u|=1,\; E_i = u E_j)$，为每条射线选定单位代表 $R_i$ 使 $E_i = u_i R_i$ 并令 $U = \operatorname{diag}(u_i)$，则有限个跨射线对的重叠模长由 Cauchy–Schwarz 严格小于 $1$，从而自动存在一致界 $q \in [0, 1)$。记仅保留同射线矩阵元的捏合为 $P_{\mathrm{ray}}$，由 $\Phi_E^N(\rho) = U^N \Phi_R^N(\rho)(U^N)^*$ 与 [@thm-repeated-record-decay] 立即得出对一切 $N \in \mathbb{N}$ 与 $\rho \in M_d(\mathbb{C})$：
    $$
@@ -133,17 +133,46 @@ $$
    \bigl\|\rho_N - \Pi_E(\rho_0)\bigr\|_{\mathrm F} \le 2\sum_{k=0}^{N-1} \delta_k + q^N \bigl\|\rho_0 - \Pi_E(\rho_0)\bigr\|_{\mathrm F}
    $$
    （射线表述下将 $\Pi_E(\rho_0)$ 换为旋转目标 $U_{\mathrm{ray}}^N P_{\mathrm{ray}}(\rho_0)(U_{\mathrm{ray}}^N)^*$）。
-3. **精确与近纯环境边缘态的因子化界及布居支集限制**：对任意联合密度态 $X$（系统边缘态 $\sigma = \Tr_{\mathrm E}(X)$），记环境在纯基态 $p = \lvert a\rangle\langle a\rvert$ 外的布居漏出为 $\varepsilon = 1 - \operatorname{Re}\bigl((\Tr_{\mathrm S} X)_{a,a}\bigr) \in [0, 1]$。令 $P = I \otimes p$、$S = \sqrt{X}$，拆写 $X - \sigma \otimes p = (X - PXP) - (\sigma - A_a)\otimes p$ 并估计两项迹范数（分别为 $\le 2\sqrt{\varepsilon}$ 与 $=\varepsilon$），即得与系统/环境维数均无关的单步缺陷界：
-   $$
-   D(X,\, \sigma \otimes p) \le \sqrt{\varepsilon} + \frac{\varepsilon}{2}.
-   $$
-   特别地，当 $\varepsilon = 0$（即真实环境边缘态精确为 $p$）时必有张量因子化 $X = \sigma \otimes p$；若在各输入步 $0 \le k < N$ 上均有 $\Tr_{\mathrm S}(\tau_k) = p$，则 $\rho_N = R_p^N(\rho_0)$。但若进一步要求受控记录跃迁在**输入与输出两端同时保持同一个纯态 $p$**，则布居支集 $S = \{i : \rho_{ii} > 0\}$ 上必有 $E_i = u_i\lvert a\rangle$（$|u_i| = 1$），从而所有矩阵元模长精确守恒 $|R_p(\rho)_{ij}| = |\rho_{ij}|$（且对固定 $U$，该支集子空间不变、后续步自动保纯）。
+3. **精确与近纯环境边缘态的因子化界及布居支集限制**：以 $p=\lvert a\rangle\langle a\rvert$ 为参考环境纯态。环境在参考射线外的布居漏出是 $\varepsilon=1-\Tr((I\otimes p)X)$。[@thm-near-pure-environment-region] 给出单步因子化缺陷的完整可达区间。$\varepsilon=0$ 时，联合态精确因子化为 $X=\Tr_{\mathrm E}(X)\otimes p$。 若在各输入步 $0 \le k < N$ 上均有 $\Tr_{\mathrm S}(\tau_k) = p$，则 $\rho_N = R_p^N(\rho_0)$。但若进一步要求受控记录跃迁在**输入与输出两端同时保持同一个纯态 $p$**，则布居支集 $S = \{i : \rho_{ii} > 0\}$ 上必有 $E_i = u_i\lvert a\rangle$（$|u_i| = 1$），从而所有矩阵元模长精确守恒 $|R_p(\rho)_{ij}| = |\rho_{ij}|$（且对固定 $U$，该支集子空间不变、后续步自动保纯）。
 4. **真实输出环境纯度控制单步系统相干损失**：不预选参考射线时，对受控记录联合态 $X = W\rho W^*$ 及其两真实边缘态 $\sigma_{\mathrm E} = \Tr_{\mathrm S}(X)$、$\rho' = \Tr_{\mathrm E}(X)$，记 $p_i = \rho_{ii}$、输出环境纯度 $q = \Tr(\sigma_{\mathrm E}^2) = \sum_{i,j} p_i p_j |G_{ij}|^2$。由 $|\rho_{ij}|^2 \le p_i p_j$ 逐项比较即得系统纯度（亦即副对角模平方和）损失 $L_2 = \Tr(\rho^2) - \Tr(\rho'^2) = \sum_{i,j} |\rho_{ij}|^2(1 - |G_{ij}|^2)$ 满足
    $$
    0 \le L_2 \le 1 - q = \Delta,
    $$
    纯系统初态取等号。需严格区分：输出环境达到单位纯度 $q = 1$ 只迫使受占记录落在某条公共射线 $E_i = u_i v$ 上——它既不阻止系统被相位翻转（如 $E_0 = v, E_1 = -v$ 将 $\lvert +\rangle$ 翻为 $\lvert -\rangle$，$L_2 = \Delta = 0$ 而 $D(\rho, \rho') = 1$），也不保证公共射线 $v \neq \lvert a\rangle$ 在固定 $U$ 的下一步继续保纯。
 :::
+
+**给定布居漏出，因子化缺陷能有多大？** 固定环境单位向量 $a$，令 $p=\lvert a\rangle\langle a\rvert$，$P=I\otimes p$。对联合密度态 $X$，记 $\varepsilon=1-\Tr(PX)$、$\delta=D(X,\sigma\otimes p)$，其中 $\sigma=\Tr_{\mathrm E}X$ 是该 $X$ 的实际系统边缘态。
+
+::: {.theorem #thm-near-pure-environment-region title="布居漏出与因子化缺陷的可达域" lean="D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance.singleton_environment_region D5/S3/Quantum/Decoherence/FixedMarginalTraceDistanceRegion.scalar_system_region D5/S3/Quantum/Decoherence/FixedMarginalTraceDistanceRegion.nontrivial_system_region"}
+设系统和环境的维数 $m,n$ 均为正。令 $X$ 取遍联合密度态。若 $n=1$，唯一可达的 $(\varepsilon,\delta)$ 为 $(0,0)$。若 $n\ge2$，可达的点恰好满足
+
+$$
+0\le\varepsilon\le1,\qquad
+\varepsilon\le\delta\le
+\begin{cases}
+\sqrt{\varepsilon},&m=1,\\
+\dfrac{\varepsilon+\sqrt{4\varepsilon-3\varepsilon^2}}{2},&m\ge2.
+\end{cases}
+$$
+:::
+
+::: proof
+对满足 $0<\varepsilon<1$ 的纯联合态，向量在 $P$ 与 $I-P$ 的像中都有非零分量。若 $\varepsilon=0$，联合态等于参考乘积态。若 $\varepsilon=1$，两个态的环境支撑正交，故 $\delta=1$。在中间情形，以两个归一化分量为基。在两个分量张成的空间中，$X-PXP$ 的对角元为 $0,\varepsilon$，副对角元的模为 $\sqrt{\varepsilon(1-\varepsilon)}$，故迹范数为 $\sqrt{4\varepsilon-3\varepsilon^2}$。减去半正定修正项 $(\sigma-\Tr_{\mathrm E}(PXP))\otimes p$ 至多再添它的迹 $\varepsilon$。若系统只有一维，直接比较纯态与参考态，差的对角元为 $-\varepsilon,\varepsilon$，迹范数为 $2\sqrt{\varepsilon}$。利用凹性和纯态分解，两种界都延伸到混态。
+
+构造可达点时，若两个维数均至少为二，取正交归一的系统向量 $s_0,s_1$ 和环境单位向量 $b\perp a$。令 $X$ 在 $s_0\otimes a,s_1\otimes b$ 上的对角元为 $1-\varepsilon,\varepsilon$，交叉项为实数 $0\le c\le\sqrt{\varepsilon(1-\varepsilon)}$。这个族的实际系统边缘态恒定。差算子在 $s_1\otimes a$ 上还有一个对角元 $-\varepsilon$，故 $\delta=(\varepsilon+\sqrt{\varepsilon^2+4c^2})/2$。系统只有一维时，构造中只用一个系统向量，得到 $\delta=\sqrt{\varepsilon^2+c^2}$。完整证明由 Lean 内核核验。
+:::
+
+::: {.theorem #thm-near-pure-environment-lower-equality title="最小缺陷的等号条件" lean="D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance.lower_endpoint"}
+每个联合密度态都满足 $\delta\ge\varepsilon$。等号成立当且仅当 $PX(I-P)=0$，即参考环境射线与其正交补之间的相干块为零。
+:::
+
+::: proof
+测量环境是否离开参考射线给出 $\delta\ge\varepsilon$。若该测量达到迹距离，差算子的正部和负部分别支撑在 $I-P$ 和 $P$ 上。若交叉块为零，正、负两块的迹的绝对值均为 $\varepsilon$。完整证明由 Lean 内核核验。
+:::
+
+一般情形的上界也可由 Regula、Lami 和 Datta 的投影估计导出。若测得各输入步的漏出布居 $\varepsilon_k$，可将上端点代入第 2 项，作为各 $\delta_k$ 的上界。[^near-pure-gentle-projection]
+
+[^near-pure-gentle-projection]: Bartosz Regula、Ludovico Lami 与 Nilanjana Datta，*Tight relations and equivalences between smooth relative entropies*，IEEE Trans. Inf. Theory 72(5)（2026），3051–3073，引理 6，式（56）。[期刊](https://doi.org/10.1109/TIT.2026.3661711) · [全文](https://arxiv.org/html/2501.12447v5#S6.E56)
 
 ::: {.example #ex-ray-record-rotation title="三条记录的手算：同射线相干旋转与跨射线指数收缩"}
 取 $d=3,e=2$ 与单位记录 $E_0=(1,0)$、$E_1=(i,0)$、$E_2=(\frac{3}{5},\frac{4}{5})$，射线类为 $\{0,1\}$ 与 $\{2\}$，相位 $u=(1,i,1)$，跨射线界 $q = \frac{3}{5}$。对全元为 $\frac{1}{3}$ 的等权纯叠加态 $\rho$ 作用 $N$ 步后：同射线元 $(\Phi_E^N(\rho))_{01} = \frac{(-i)^N}{3}$ 模长恒为 $\frac{1}{3}$ 仅作相位旋转；四个跨射线元按 $(\frac{3}{5})^N$ 收缩，到旋转块 $U^N P_{\mathrm{ray}}(\rho)(U^N)^*$ 的 Frobenius 误差为 $\frac{2}{3}(\frac{3}{5})^N$（$N=0,1,10$ 时依次为 $2/3$、$2/5$、$0.0040310784$）。
