@@ -182,18 +182,24 @@ The guarded integer launches give the same infimum through the stationary constr
 
 Normalize count by $Hr_\delta$ and length by $Hr_\delta\rho_0$. The feasible upper budget closure is the closed convex upper hull of two curves
 $$
-(s,A(s)),\qquad (s,B(s)),\qquad 1\le s\le s_*=\frac2{1+t_*},
+(s,B(s)),\qquad (s,C(s)),\qquad 1\le s\le s_*=\frac2{1+t_*}.
 $$
-where
+Writing $y=\sqrt{1-1/s}$ and $z_b(y)=(1-y+\sqrt{1+2y-3y^2})/2$, their length coordinates are
 $$
-A(s)=s\arccos\frac{\sqrt{s-1}}{s},
-\qquad B(s)=\frac s2G(2/s-1).
+B(s)=\frac s2G(2/s-1),\qquad
+C(s)=\frac s2\bigl[\pi-\arcsin(2y z_b(y))\bigr].
 $$
-The endpoint $s=1$ is a limit. Both parameters describe two-letter words. From $(a,b,0)$ with $a,b>0$, $a^2+b^2=1$ and $t=b^2$, the word $(65,2145)$ takes the route $(a,b,0)\to(b,0,-a)\to(a,-b,0)$. Its two diagonal letters have sign addresses $(++-;++-)$ and $(+--;+--)$. The cosines are both $ab$ and the endpoint deficit is $2t$. Setting $t=1/s$ gives $A(s)$. The word $(462,546)$ with $t=2/s-1$ gives $B(s)$. Rational slopes yield guarded integer seeds after a common even scaling and are dense in both families.
+The endpoint $s=1$ is taken by a limit. The word $(462,546)$ with $t=2/s-1$ gives $B(s)$. To obtain $C(s)$, fix $y>0$ and let $x$ increase to the boundary $x=y+z-1$ with $z=\sqrt{1-x^2-y^2}$. The word $(2145,33)$ sends
+$$
+(x,y,z)\longrightarrow (-y,z,-x)\longrightarrow(-x,y,-z).
+$$
+Its two diagonal letters have sign pairs $(-++;-++)$ and $(-+-;-+-)$. The first cosine is $yz-x(y+z)$, which decreases to zero. The second is $yz+x(y+z)$, which is positive and strictly below one since $y<1/2$. The deficit stays $2(1-y^2)$ and the total angle tends to $\pi-\arcsin(2y z_b(y))$. Thus the curve is attained in the closure of the strict class. The two letters are signed permutations. Approximating the launch by rational directions, clearing denominators and doubling gives guarded integer seeds. Strict acuteness persists under approximation at each interior launch.
 
-The word at $t_*$ has the least length ratio of any word. It dominates all words with normalized count at least $s_*$. Every word of three or more letters has $J/D\ge3/2>s_*$. A one-letter word has angle at most $\pi/2$, so its length ratio is at least $\pi/2$, the cost at count one. Any remaining word has two letters and $D>1+t_*>8/5$. To see the last inequality, at $t=3/5$ we have $f'=5/(2\sqrt{114})<1/4$ and $g'=5/\sqrt{21}<11/10$. The degree-six lower cosine polynomial at $9/8$ exceeds $2/5$, so $G(3/5)>\pi/3+9/8>54/25>(8/5)G'(3/5)$. By uniqueness of the stationary point, $t_*>3/5$.
+The word at $t_*$ minimizes length per deficit and dominates all words with normalized count at least $s_*$. A word with three or more letters has $J/D\ge3/2>s_*$. For a one-letter word the length ratio is at least $\pi/2$, the limiting length at count one. The monotonicity of $\theta/(1-\cos\theta)$ on $(0,\pi/2]$ gives this bound. Every remaining word has two letters and $D>1+t_*>8/5$. For the last inequality, at $t=3/5$ we have $f'=5/(2\sqrt{114})<1/4$ and $g'=5/\sqrt{21}<11/10$. The degree-six lower cosine polynomial at $9/8$ exceeds $2/5$, so $G(3/5)>\pi/3+9/8>54/25>(8/5)G'(3/5)$. By uniqueness of the stationary point, $t_*>3/5$. In particular, $y<1/2$ throughout the curves.
 
-On a coordinate plane, the table of target counts covers $D>8/5$. The antipode cannot occur in two acute steps, and the swapped negative target needs at least three steps. The other two targets give the two curves above. The axis and equal-magnitude launches cannot give $D>8/5$ in two letters. Outside the seven planes the endpoint must be a half-turn. The first axis requires at least three letters, and the third has $D\le4/3$ since $z\ge1/\sqrt3$. The second has $D=2(1-y^2)>8/5$, so $y<1/2$. Its angle sum is at least $\pi-\arcsin(2yz_{\rm boundary})$ by the half-turn calculation. Since $z_{\rm boundary}\le\sqrt{1-y^2}$, this is at least $2\arccos(y\sqrt{1-y^2})$. The curve $A$ has exactly this angle sum at the same deficit.
+Outside the seven planes an endpoint with $D>8/5$ requires a half-turn. The first axis requires at least three letters. The third axis gives $D\le4/3$ since $z\ge1/\sqrt3$. The second axis gives $D=2(1-y^2)$ with $y<1/2$. The half-turn estimate above bounds the angle sum below by $\pi-\arcsin(2y z_b(y))$, so $C(s)$ is the best cost at that deficit.
+
+For a coordinate-plane launch with unequal magnitudes the target-count table leaves two possibilities at $D>8/5$. Two acute steps cannot reach the antipode and the swapped negative target needs at least three steps. The target at deficit $1+t$ gives $B(s)$. For the target at deficit $2t$ the angle sum is $2\arccos\sqrt{t(1-t)}$ at its least. An example with this cost is $(462,14)$ sending $(a,b,0)$ through $(b,0,-a)$ to $(a,-b,0)$ with $t=b^2$. At the same deficit the word $(2145,33)$ starts at $x=0$, $y=\sqrt{1-t}$, $z=\sqrt t$ with both cosines equal to $yz$. Its angle sum decreases as $x$ moves to the boundary with $y$ fixed, by the derivative calculation for the second axis. Hence $C(s)$ is no larger than the coordinate flip cost. Axis and equal-magnitude launches have two-step deficit at most $3/2$.
 
 For a sign-plane launch, take each two-edge path from label zero in the 24-state graph. Let $n_1,n_2$ be its edge cosine numerators and $n_0$ its endpoint cosine numerator, with denominator $P=2(t^2+t+1)$. Any path with $D>8/5$ passes three necessary tests on $[0,1]$.
 $$
@@ -207,6 +213,6 @@ n_0 & n_1 & n_2\\
 -t^2-3t-1 & 1-t-t^2 & 2t^2+2t .
 \end{array}
 $$
-Acuteness requires $t^2+t<1$. In the first row $D<3/2$. In the second $D=3/2+t/P<5/3$. Indeed $t/P$ increases on $[0,1]$ and is at most $(\sqrt5-1)/8<1/6$ when $t^2+t\le1$. The two acute cosines sum to $1/2$. By concavity of arccosine on $[0,1]$, their angles sum to at least $\arccos(0)+\arccos(1/2)=5\pi/6$. At the same deficit the curve $A$ has angle sum at most $2\arccos(\sqrt5/6)<5\pi/6$, since $4/5<D/2<5/6$ and $\sqrt5/6>\cos(5\pi/12)$.
+Acuteness requires $t^2+t<1$. In the first row $D<3/2$. In the second $D=3/2+2t/P<11/6$. Indeed $2t/P$ increases on $[0,1]$ and is at most $(\sqrt5-1)/4<1/3$ on $t^2+t\le1$. The two acute cosines sum to $1/2$. By concavity of arccosine on $[0,1]$, their angles sum to at least $5\pi/6$. The coordinate flip at the same deficit has $4/5<D/2<11/12$ and angle sum at most $2\arccos(\sqrt{11}/12)<5\pi/6$, since $\sqrt{11}/12>\cos(5\pi/12)$. The curve $C$ is at most that flip cost and therefore dominates this case as well.
 
-Thus a point on one of the two curves has no greater cost in either coordinate than any given word. Both curves belong to the joint closure, so taking their closed convex upper hull gives precisely the joint budget.
+Thus every word budget pair is bounded below in both coordinates by a point on one of the two curves. Both curves belong to the joint closure, so their closed convex upper hull gives precisely the joint budget.
