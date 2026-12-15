@@ -4,6 +4,8 @@
 
 任取递增的非空有限矩形穷竭全表，将保留的两个边缘分别归一。所得有限缩放表补零后依 $\ell^1$ 和全变差收敛到这张唯一的表。用同一个出现项固定尺度后，两组因子和实际重叠上的权也逐点收敛。门址和准备的选取属于 `MODEL`，下文给出模型内的手工推导 `ARGUED`。
 
+如果只看起点的几个有向霍普夫向量，能确定下一步读数的分布吗？用原权 $F$ 时，能作出这种预测的充要条件是读数把有理单位球上的起点确定到整体符号。这个判据既适用于每个固定的有限非负倾斜量，也适用于按完整零点先验预测第一步。有时一根轴就够了。
+
 若改按用时抽样，零点绝对高度的均值还有限吗？全变差收敛本身管不住这个无界读数。[均值与增益](appendix-h-native-raw-mean-and-gain.md#ou-raw-mean-criterion)给出只用两个边缘的判据。在均值有限的一侧，固定这两个边缘后，均值还能唯一确定有限正增益。
 
 ## 固定哪一份边流 {#ou-native-weight-data}
@@ -325,6 +327,127 @@ $$
 非法门址的条件概率为零。将权在 $I$ 上乘以 $c$，分子分母同乘 $c$，而 $B_\ell$ 除以 $c$。因此核、带标记边流和联合律都不变。相同倾斜量的出现项还给出相同的条件边律 $E(\cdot,\cdot,\ell)/p_\ell$，这由上面的归一化列等式直接得到。
 
 先按 $p$ 抽一次 $\ell$，再按 $\Pi(q,\ell)/p_\ell$ 抽起点。每一步按 $K_{z_\ell}$ 抽门址，更新为 $M_a q$，始终保留原标记。一步的带标记边律正是 $E$，终点与标记的联合律又是 $\Pi$。故从任一指令历元起，有限路径的概率都由同一初始律和逐步门址概率的乘积给出。按[双侧链的构造](appendix-a-native-factor-halving.md#ou-factor-half-suspension)，行归一化与平稳性分别允许对末步与首步求和，得到相容的有限维律，从而确定平稳路径律。有限矩形只用于证明，实际抽样用完整的律。
+
+**已知起点时，用哪一行作预测？** 在刚才的平稳路径上，已知起点 $q$ 时，标记的条件概率是 $\Pi(q,\ell)/\mu(q)$。用它平均共用权 $w(s)=F(s)A_s/r_s$ 给出的各行，所得门址概率为
+
+$$
+\begin{aligned}
+\sum_\ell \frac{\Pi(q,\ell)}{\mu(q)} K_{z_\ell}(q,a)
+&=\frac{\sum_\ell E(q,a,\ell)}{\mu(q)}\\
+&=\frac{L(q,a)}{\mu(q)}.
+\end{aligned}
+$$
+
+由[边流的定义](#ou-native-weight-data)，这正是原权 $F$ 在零倾斜时的行，因为 $\mu(q)=c_{C(q)}D_F(q)$。现在把 $q$ 当作任意指定的起点，用原权 $F$ 作一步预测。为区别于上面的平稳构造，在[半步核](appendix-a-native-factor-halving.md#ou-factor-half-degree)上标出所用的权。对每个固定的 $0\le z<\infty$，令
+
+$$
+\begin{aligned}
+D_z^F(q)&=\sum_{a\in\mathcal A(q)} F(s_a(q))s_a(q)^z,\\
+K_z^F(q,a)&=
+\begin{cases}
+F(s_a(q))s_a(q)^z/D_z^F(q)&a\in\mathcal A(q),\\
+0&a\notin\mathcal A(q).
+\end{cases}
+\end{aligned}
+$$
+
+守卫保留 $1/2$ 和 $2/3$，不求 $F(1)$。由 $1/2\le s<1$ 得 $0<2^{-z}D_F(q)\le D_z^F(q)\le D_F(q)<\infty$。故每行和为一，恰在合法门址上为正。
+
+若在每个起点都用[同一份初始先验](#ou-native-weight-table) $p$ 抽取标记，固定 $0<\kappa<\infty$，则第一步用
+
+$$
+\overline K^F(q,a)=\sum_{\ell\in\Lambda}p_\ell K^F_{z_\ell}(q,a),
+\qquad z_\ell=\kappa|\gamma_\ell|.
+$$
+
+完整的泊松准备保留两种符号和每个解析重数编号，多个中心的律先各自归一再混合。这里每个 $z_\ell$ 都有限，每个条件行也先除以自己的 $D^F_{z_\ell}(q)$。由非负性可交换两次求和，故 $\sum_a\overline K^F(q,a)=\sum_\ell p_\ell=1$，正概率门址仍恰为 $\mathcal A(q)$。无须截断或假定高度矩有限。若沿路径保留同一个标记，过去的读数可能改变标记的后验分布。不能从这一步预测推出擦去标记后的多步过程具有马尔可夫性。
+
+**哪些观测足以预测？** 固定一列观测极 $P=(\mathbf p_1,\ldots,\mathbf p_m)$，其中 $1\le m<\infty$。每个 $\mathbf p_j$ 都是坐标为实数的单位纯虚四元数。各极可以重复，也可以互为反向。读出各个有向向量，令
+
+$$
+\begin{aligned}
+\Phi_P(q)&=(q\mathbf p_j\bar q)_{j=1}^m,\\
+X&=\Phi_P(Q)\subset (S^2)^m,\\
+V&=\bigcap_{j=1}^m\mathbb R\mathbf p_j.
+\end{aligned}
+$$
+
+给 $X$ 赋予欧氏子空间的 Borel 结构。取 $K=K_z^F$ 或 $\overline K^F$。下一次读数的分布是
+
+$$
+\mathcal L_K(q,\cdot)=\sum_a K(q,a)\,\delta_{\Phi_P(M_a q)}.
+$$
+
+即使几个门址到达同一后继，或不同后继给出同一读数，该点的概率也要把这些门址的贡献全部相加。即使[单个门的输出依赖于隐去的相位](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-native-memory)，合计后各读数的概率仍可能与相位无关。例如在[有符号 Hurwitz 轨道](appendix-h-native-reflection-and-elapsed-time.md#ou-native-hopf-orientation-reflection)上，按重叠权抽取合法原门，$qi\bar q$ 转到与它垂直的四个带符号坐标方向的概率各为 $1/4$。这里要检验的是全体 $Q$ 上的半步分布。
+
+**对每个固定的有限非负倾斜量，以及对每份完整先验和每个有限正增益，以下判据分别成立。** 在 $X$ 上存在 Borel 概率核 $H_K$ 使
+
+$$
+H_K(\Phi_P(q),\cdot)=\mathcal L_K(q,\cdot)
+\qquad(q\in Q)
+$$
+
+当且仅当 $V\cap\mathbb Q^3=\{0\}$。核可随所选的律而变。两根不平行的轴总是足够。若各极共线，恰在线上含有非零有理向量时预测失败。例如，只取 $(1,2,0)/\sqrt5$ 时预测失败，尽管这个方向在[固定制备的原门实验](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-hopf-cuts)中能辨清全部 $64$ 个门址。只取 $(1,\sqrt2,0)/\sqrt3$ 却已足够，因为前两个坐标之比无理。
+
+**同一读数有哪些有理起点？** 核存在的必要条件是 $\mathcal L_K$ 在每条有理纤维上恒定。反过来，若各纤维上分别恒定，对 $x\in X$ 任选满足 $\Phi_P(q)=x$ 的 $q\in Q$，取 $H_K(x,\cdot)=\mathcal L_K(q,\cdot)$。这个定义与代表无关，且唯一。每行是有限个点质量的非负加权和，总质量为一。$X$ 可数，单点相对闭，每个子集都是单点的可数并，因而都是 Borel 集。故对每个 $B\subseteq X$，$x\mapsto H_K(x,B)$ 都可测。
+
+先在实球上取 $q,r$，写 $h=\bar q r=x+u$，其中 $x$ 为实部，$u$ 为虚部。对 $r=qh$ 应用[有向读数的交换条件](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-hopf-cuts)，消去共同的左因子 $q$ 得
+
+$$
+\begin{aligned}
+h\mathbf p_j-\mathbf p_j h&=2u\times\mathbf p_j,\\
+\Phi_P(r)=\Phi_P(q)&\iff h\mathbf p_j=\mathbf p_j h
+\quad(1\le j\le m)\\
+&\iff u\in V.
+\end{aligned}
+$$
+
+若有两极不平行，$V=\{0\}$，故 $h=\pm1$，这也解释了[两个方向确定旋转](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-gate-identification)的原因。若各极共线，实纤维为 $q$ 右乘 $\mathbb R\oplus V$ 中的单位圆，重复或反向不增加条件。对 $q\in Q$，由 $r=qh$ 与 $h=\bar q r$ 两式，$r\in Q$ 恰好等价于 $h\in Q$。因此只要 $V\cap\mathbb Q^3=\{0\}$，即使实纤维是圆，有理纤维也恰为 $\{q,-q\}$。
+
+两个起点仍分别计入。由 $M_a(-q)=-M_a q$，两处的重叠、守卫、权和归一化分母逐址相同。又 $\Phi_P(-M_a q)=\Phi_P(M_a q)$，故两行读数分布相同。按同一先验逐项混合后仍相同，两种情形下的核都由此得到。
+
+**被隐去的相位怎样改变下一次读数？** 余下情形中，将一个非零有理方向清去分母，取沿 $\mathbf p_1$ 的本原整数向量 $d$，记 $D=|d|^2$。各极都是 $\pm d/\sqrt D$。有理的相对四元数恰为 $h=x+b d$，其中 $x,b\in\mathbb Q$ 且 $x^2+Db^2=1$，因为用 $h$ 虚部的相应坐标除以 $d$ 的任一非零坐标就得到 $b$。除 $-1$ 外，它们恰由下式给出
+
+$$
+h_t=\frac{1-Dt^2+2td}{1+Dt^2},\qquad t\in\mathbb Q.
+$$
+
+分子的范数平方是 $(1-Dt^2)^2+4Dt^2=(1+Dt^2)^2$。反过来，若 $x\ne-1$，代入 $t=b/(1+x)$ 就还原 $h$。这个逆公式保证不同参数给出不同的点，故每条这样的有理纤维都含无穷多个点。对正整数 $t$，虚部沿 $d$ 的系数为正，故这些 $h_t$ 彼此也不反足。
+
+任取 $q\in Q$，令 $r_t=qh_t\in Q$。它们都与 $q$ 同读。要使这些相位在一步后显现，从 $(1,1,1),(1,1,-1)$ 中依次取第一条与 $d$ 不平行的 $\beta$，这两个向量不平行，必有一条可用。取门址 $a=(\beta,\beta)$，令 $v=(3+\beta)/\sqrt{12}$。由[旋子共轭公式](appendix-a-native-factor-halving.md#ou-factor-half-midpoints)，用 $v$ 共轭将 $d$ 绕 $\beta$ 旋转 $\pi/3$ 得 $d'=vd\bar v$。垂直于 $\beta$ 的非零分量转过这个角，既未保持也未反向，故 $d'$ 与 $d$ 不平行。于是
+
+$$
+\begin{aligned}
+M_a r_t&=(M_a q)g_t,\\
+g_t&=v h_t\bar v=\frac{1-Dt^2+2td'}{1+Dt^2},\\
+Y_t&=\Phi_P(M_a r_t).
+\end{aligned}
+$$
+
+若 $Y_t=Y_k$，两后继的相对四元数 $\bar g_k g_t$ 的虚部必在 $\mathbb R d$ 上。它又在 $\mathbb R d'$ 上，因为 $(d')^2=-D$，平面 $\mathbb R\oplus\mathbb R d'$ 对共轭和乘法封闭。故 $\bar g_k g_t=\pm1$，即 $h_t=\pm h_k$。对正整数参数，这迫使 $t=k$。
+
+令 $S=\{\Phi_P(M_b q):b\in\mathcal A(q)\}$。由正性，这就是两种读数分布在 $q$ 处的全部支撑，非空且至多有 $64$ 点。在 $1,\ldots,66$ 中取使 $Y_t$ 落在 $S\cup\{\Phi_P(q)\}$ 之外的最小 $t$。这样的参数必存在，因为排除的点至多有 $65$ 个。又 $Y_t\ne\Phi_P(r_t)$，故 $M_a r_t\ne r_t$，门址 $a$ 在 $r_t$ 处合法。
+
+特别地，取 $q=1$ 时，$S$ 至多有 $56$ 点。此时 $M_a1=1$，故 $Y_0=\Phi_P(1)$，而上面的相对四元数检验也排除了正整数 $t$ 的 $Y_t=Y_0$，因为 $g_0=h_0=1$ 而 $h_t\ne\pm1$。所以前 $57$ 个正整数就够了。把每个向量读数乘以 $\sqrt D$ 即可用有理数比较是否相等。
+
+写 $r=r_t$，取 $\delta=\operatorname{dist}(Y_t,S)>0$。在整个 $\mathbb R^{3m}$ 上用欧氏距离定义连续函数
+
+$$
+f(y)=\min\{1,\operatorname{dist}(y,S)/\delta\}.
+$$
+
+它在 $S$ 上为零，在 $Y_t$ 处为一。所有门址的贡献都非负，重合也不会抵消，故
+
+$$
+\begin{aligned}
+\int f(y)\,\mathcal L_K(q,dy)&=0,\\
+\int f(y)\,\mathcal L_K(r,dy)&\ge K(r,a)>0.
+\end{aligned}
+$$
+
+这就给出了同读而下一步分布不同的两个有理起点，无须它们在同一沟通类内。给定 $P$ 和 $q$ 就能选定另一点、门址和函数。令 $q=1$，选择便只依赖于 $P$。它们同时适用于所有上述倾斜量、先验和增益，正的概率下界可随所用的律而变。这个判据只涉及精确读数，不保证有限精度下的稳定性或物理可实现性。
+
+**回到平稳路径，哪些量是唯一的？**
 
 唯一性针对这份 $L$ 和上述按重叠缩放的拆分。只规定 $\mu,p$ 时，[一般平稳耦合](appendix-a-native-factor-halving.md#ou-factor-half-margins)的类混合系数可随标记变化，只须满足相应的概率约束和逐点边缘方程。这里的比较不能推出这些耦合也唯一。若在普通时间持续读出指令起点，[全局原始钟的时长偏置](appendix-a-native-factor-halving.md#ou-factor-half-global-clock)仍会改变 $\mu$。
 
