@@ -1,6 +1,6 @@
 # Finite-Window Error in the Order-Two Cauchy Contrast {#sec-ou-cauchy-finite-window-rate}
 
-The preceding chapter gives the small- and large-product expansions of the crossover curve. In a finite window, the reference coefficient is $Q(x)$ at the actual product $x=A\ell$, and the defect coefficient at the given spacing is $d_\ell$. A finite-section estimate for equal cells leads to uniform error bounds for both contributions to the order-two contrast.
+The preceding chapter gives the small- and large-product expansions of the crossover curve. In a finite window, the reference coefficient is $Q(x)$ at the actual product $x=A\ell$, and the defect coefficient at the given spacing is $d_\ell$. A finite-section estimate for equal cells leads to uniform error bounds for both contributions to the order-two contrast. After the finite-window trace-norm estimates, we examine the finite endpoint expansion at the equal cut before returning to the cost of cuts at true cell edges.
 
 This chapter uses the notation of the [exact model and Bloch fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model).
 
@@ -231,6 +231,62 @@ $$
 
 This gives $0\le 2-d_\ell\le C\ell\log(e/\ell)$. Near additivity, the defect comparison, and the reference bound give $\Delta_{\eta-\sigma}=d_\ell+Q(x)+O(R_H)$ because $h=\sqrt{(1+H)e^{-H}}\lesssim H^{-1}$. Multiplying by $(A/H)g/T_2$ and using $0\le d_\ell,Q(x)\le2$ proves the full-norm contrast bound. Division by two gives the half-norm bound. Replacing $d_\ell$ by $2$ increases the full-norm profile by exactly $(2/\pi)(2-d_\ell)$ and the half-norm profile by half that amount.
 
+:::
+
+## Finite Endpoint Assignments at the Equal Cut {#sec-ou-cauchy-endpoint-assignment}
+
+In the separated real Cauchy model at the equal cut, we seek the smallest aperture degree among the assignment terms of the finite endpoint expansion.
+
+At the analytic equal cut, powers of the aperture parameter $t$ grade the terms in the endpoint expansion of a finite minor. An assignment term selects distinct channels and pairs them with the row offsets and the column offsets separately. Channels are ordered by denominator level, with $L_m,U_m,O_m$ at each level $m$ in that order. Channel $i\ge0$ has level $m(i)=\lfloor i/3\rfloor$ and reduced slope $g(i)=\lfloor 2i/3\rfloor$, so the slopes at level $m$ are $2m,2m,2m+1$.
+
+Let the exterior rank $n$ be any nonnegative integer. Let $S,R,C$ be strictly increasing lists of natural numbers for the selected channel indices, row offsets, and column offsets, respectively. Each list is indexed by $0\le a<n$. The independent permutations $\sigma,\tau$ send row and column offset positions, respectively, to positions in $S$. The aperture degree of an assignment term is
+
+$$
+\begin{aligned}
+\mathcal A(S,R,C,\sigma,\tau)
+&=2\sum_{a<n}m(S_a)
+ +\sum_{a<n}R_a\bigl(1+g(S_{\sigma(a)})\bigr)\\
+&\quad+\sum_{a<n}C_a\bigl(1+g(S_{\tau(a)})\bigr).
+\end{aligned}
+$$
+
+The $1$ in each weight $1+g$ accounts for the aperture degree of the outer offset factor. Write $I_a=a$ for the initial list of length $n$. Define the offset and level excesses by
+
+$$
+E(R,C)=\sum_{a<n}\bigl((R_a-a)+(C_a-a)\bigr),
+\qquad
+B(S)=\sum_{a<n}m(S_a)-\sum_{a<n}m(a).
+$$
+
+Subtraction is truncated in the natural numbers. Write $n=3j+s$, where $j=\lfloor n/3\rfloor$ and $s\in\{0,1,2\}$, and define
+
+$$
+N(n)=
+\begin{cases}
+3j(j+1)(2j-1), & s=0,\\
+j(6j^2+9j+1), & s=1,\\
+6j^3+15j^2+9j+2, & s=2.
+\end{cases}
+$$
+
+::: {.theorem #thm-ou-cauchy-equal-cut-assignment-minimum title="Minimum aperture degree for equal-cut endpoint assignments" lean="D5/S3/Analytic/Fourier/CauchyEqualCutEndpointAssignment.endpoint_assignment_minimum"}
+Let $\rho$ be the reversal permutation, $\rho(a)=n-1-a$. For all strictly increasing lists $S,R,C$ as above and every pair of permutations $\sigma,\tau$,
+
+$$
+N(n)+E(R,C)+2B(S)
+\le \mathcal A(S,R,C,\rho,\rho)
+\le \mathcal A(S,R,C,\sigma,\tau).
+$$
+
+The canonical channel prefix and the initial offsets on both sides attain the global minimum, with $\mathcal A(I,I,I,\rho,\rho)=N(n)$. At rank zero the lists are empty, the empty set has one permutation, and the degree and both excesses are zero.
+:::
+
+::: {.proof #pf-ou-cauchy-equal-cut-assignment-minimum}
+The reduced slope is nondecreasing in the channel index. On each side, the rearrangement inequality pairs the increasing offsets with the nonincreasing weights, giving the reverse assignment as a minimizer. Each strictly increasing list of natural numbers dominates $I$ entry by entry, so each reversed weight is at least its prefix counterpart. The weights are at least one, so every unit of offset excess adds at least one to the degree. Every unit of level excess adds two.
+
+Write $P(n)$ for the canonical assignment degree. Appending a channel raises the offsets of the earlier channels by one on each side and assigns the new channel offset zero. Thus $P(n+1)-P(n)=2\bigl(m(n)+n+\sum_{a<n}g(a)\bigr)$. Starting at $P(0)=0$ and grouping the slopes $2m,2m,2m+1$ by level yields the three formulas for $N(n)$.
+
+The full proof is checked by the Lean kernel.
 :::
 
 ## Costs of True Cell-Edge Cuts in the Finite Window {#sec-ou-cauchy-true-cell-edge-costs}

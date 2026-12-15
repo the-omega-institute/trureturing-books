@@ -7,6 +7,8 @@ K_k(X,Y)=\sum_{i=0}^{k-1}\frac{2i+1}{k^2}\,
 P_i(1-2X/k^2)P_i(1-2Y/k^2).
 $$
 
+同一个次数分界也决定了[端点与倾斜响应](#sec-ou-cauchy-interior-endpoint-tilt)中的模态次序。
+
 ## 从尾部 Gram 矩阵到空间压缩 {#sec-ou-cauchy-scaled-compression}
 
 令 $u_j(r)=\sqrt{2j+1}\,P_j(1-2r)$、$c_{k,j}(X)=u_j(X/k^2)/k$，其中 $0\le j<k$。于是 $K_k(X,Y)=\sum_{j<k}c_{k,j}(X)c_{k,j}(Y)$。原坐标的尾部 Gram 矩阵和缩放窗口中的 Gram 矩阵分别为
@@ -100,3 +102,133 @@ $$
 $$
 
 对 $[0,1]$ 上的均匀概率测度，相应首一多项式的范数来自平移 Legendre 多项式 $P_n(1-2z)$，公式等同于将 $D_{k,n}$ 取为一。有限与连续两种首一多项式的平方范数之比为 $D_{k,n}^2$。这个比值给出后续比较两个窗算子所用的格点归一化。
+
+## 有限 Legendre 模态的端点与倾斜 {#sec-ou-cauchy-interior-endpoint-tilt}
+
+Racah 格点用到次数低于 $k$ 的模态。跨过这道次数分界的有限响应把这些模态与次数至少为 $k$ 的模态配对。在实区间的首一 Legendre 坐标中，两个端点各贡献一个外积，倾斜项只出现在首行首列的交点。
+
+设 $L<U$ 为实数。对每个自然数 $s$，用上端点值 $E_s$ 和平方范数 $N_s$ 记首一模态 $p_s$ 的归一化。这里 $P_s$ 是满足 $P_s(1)=1$ 的 Legendre 多项式。
+
+$$
+\begin{aligned}
+E_s &= \frac{(U-L)^s}{\binom{2s}{s}},\\
+N_s &= \frac{(U-L)^{2s+1}}{(2s+1)\binom{2s}{s}^2},\\
+p_s(y) &= (-1)^s E_s P_s\!\left(1-2\frac{y-L}{U-L}\right).
+\end{aligned}
+$$
+
+给定自然数 $k,m,n$，实响应矩阵 $A\in\mathbb R^{m\times n}$ 的行按次数 $k+i$ 排列，$0\le i<m$，列按次数 $d_j=k-1-j$ 降序排列，$0\le j<n$。次数中的减法为自然数减法。记 $\langle f,g\rangle_{L,U}=\int_L^U f(y)g(y)\,dy$，$yp$ 表示函数 $y\mapsto yp(y)$，$\delta_{ab}$ 为 Kronecker 符号。
+
+称 $A$ 满足正规方程，若下列 Gram、倾斜和响应三式对相应的指标均成立。前两式给出积分矩，第三式给出响应矩阵满足的线性方程。
+
+$$
+\begin{aligned}
+\langle p_{d_\ell},p_{d_j}\rangle_{L,U}
+  &= \delta_{\ell j}N_{d_j} &&(0\le \ell,j<n),\\
+\langle p_{k+i},yp_{d_j}\rangle_{L,U}
+  &= \delta_{i0}\delta_{j0}N_k &&(0\le i<m,\ 0\le j<n),\\
+\sum_{\ell=0}^{n-1} A_{i\ell}\langle p_{d_\ell},p_{d_j}\rangle_{L,U}
+  &= 2U^2 p_{k+i}(U)p_{d_j}(U)\\
+  &\quad -2L^2 p_{k+i}(L)p_{d_j}(L)\\
+  &\quad -\frac{k}{2}\langle p_{k+i},yp_{d_j}\rangle_{L,U}
+     &&(0\le i<m,\ 0\le j<n).
+\end{aligned}
+$$
+
+定义 $\mathcal O_m\in\mathbb R^{m\times3}$ 的第 $i$ 行和 $\mathcal I_n\in\mathbb R^{3\times n}$ 的第 $j$ 列为
+
+$$
+\begin{aligned}
+(\mathcal O_m)_{i,:}
+  &= \begin{pmatrix} E_{k+i} & (-1)^iE_{k+i} & \delta_{i0} \end{pmatrix},\\
+(\mathcal I_n)_{:,j}
+  &= \begin{pmatrix}
+        2U^2 E_{d_j}/N_{d_j}\\
+        2L^2(-1)^j E_{d_j}/N_{d_j}\\
+        -\delta_{j0}\dfrac{k}{2}\dfrac{N_k}{N_{k-1}}
+     \end{pmatrix}.
+\end{aligned}
+$$
+
+::: {.theorem #thm-ou-cauchy-endpoint-tilt-factorization lean="D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.endpoint_tilt_factorization" title="端点与倾斜的正规方程分解"}
+
+设 $L,U\in\mathbb R$ 且 $L<U$，$k,m,n$ 为自然数，$n\le k$，且 $A\in\mathbb R^{m\times n}$ 满足上述正规方程。则 $A=\mathcal O_m\mathcal I_n$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-endpoint-tilt-factorization}
+
+Gram 方程把响应式左侧化为 $A_{ij}N_{d_j}$，其中 $N_{d_j}>0$。端点值为 $p_s(U)=E_s$ 与 $p_s(L)=(-1)^sE_s$。因为 $j<k$，有 $k+i+d_j=2k-1+i-j$，所以左端点的符号乘积为 $-(-1)^i(-1)^j$。它与响应式中左端点前的负号相消。倾斜项仅在 $(0,0)$ 处出现，此时 $d_0=k-1$。逐列除以 $N_{d_j}$ 就得到所给乘积。
+
+完整证明由 Lean 内核检查。
+
+:::
+
+带符号的钩形系数还要作两次基变换，并按行列分别乘以符号和尺度因子。记 $\kappa_s=\sqrt{2s+1}\binom{2s}{s}$，即区间 $(1,2)$ 上最高次项系数为正的正交归一 Legendre 多项式的最高次项系数。给定实方阵 $R\in\mathbb R^{m\times m}$ 与 $C\in\mathbb R^{n\times n}$，定义
+
+$$
+\begin{aligned}
+D_{\mathrm{out}} &= \operatorname{diag}_{0\le i<m}\!\left(\frac{(-1)^i}{\kappa_{k+i}}\right),\\
+D_{\mathrm{in}} &= \operatorname{diag}_{0\le j<n}\!\left((-1)^j\kappa_{d_j}\right),\\
+G_k(R,A,C) &= D_{\mathrm{out}}(RAC)D_{\mathrm{in}}.
+\end{aligned}
+$$
+
+::: {.theorem #thm-ou-cauchy-signed-third-minor lean="D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.signed_third_minor" title="首个三阶子式的值与符号"}
+
+设 $0<L<U$，自然数 $k\ge3$，且 $A\in\mathbb R^{3\times3}$ 是满足上述正规方程的首角块，行列指标均为 $0,1,2$。对任意 $a,b,c,d,e,f\in\mathbb R$，分别取单位下三角的残差变换和单位上三角的系数变换
+
+$$
+R=\begin{pmatrix}1&0&0\\a&1&0\\b&c&1\end{pmatrix},
+\qquad
+C=\begin{pmatrix}1&d&e\\0&1&f\\0&0&1\end{pmatrix}.
+$$
+
+令 $G=G_k(R,A,C)$，则
+
+$$
+\det G
+=-\frac{8kU^2L^2N_k\, E_{k+1}E_{k+2}E_{k-2}E_{k-3}}
+        {N_{k-1}N_{k-2}N_{k-3}}\,
+  \prod_{i=0}^2\frac{\kappa_{k-1-i}}{\kappa_{k+i}}
+<0.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-signed-third-minor}
+
+沿 $\mathcal O_3$ 的末列和 $\mathcal I_3$ 的末行展开。各自唯一的非零元都在指标 $0$ 处，余子式的符号均为正。两个行列式为
+
+$$
+\begin{aligned}
+\det\mathcal O_3 &= 2E_{k+1}E_{k+2},\\
+\det\mathcal I_3 &=
+ -\frac{4kU^2L^2N_k\,E_{k-2}E_{k-3}}
+        {N_{k-1}N_{k-2}N_{k-3}}.
+\end{aligned}
+$$
+
+两次三角变换的行列式均为一。行符号与列符号的总乘积为一，只剩最高次项系数之比。将这些因子与 $\det\mathcal O_3\det\mathcal I_3$ 相乘即得公式。由 $0<L<U$ 和 $k\ge3$，负号后的因子全为正。
+
+完整证明由 Lean 内核检查。
+
+:::
+
+同一对矩因子也控制较大矩形块的秩。
+
+::: {.theorem #thm-ou-cauchy-signed-hooks-rank lean="D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.signed_hooks_rank" title="有限带符号钩形块的秩"}
+
+设 $0<L<U$，$k,m,n$ 为自然数，$3\le m$，$3\le n\le k$，且 $A\in\mathbb R^{m\times n}$ 满足上述正规方程。若 $R\in\mathbb R^{m\times m}$ 与 $C\in\mathbb R^{n\times n}$ 满足 $\det R\ne0$、$\det C\ne0$，则 $\operatorname{rank}G_k(R,A,C)=3$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-signed-hooks-rank}
+
+分解经过三维空间，所以 $\operatorname{rank}A\le3$。把 $A$ 限制到起始的三行三列，所得子矩阵为 $\mathcal O_3\mathcal I_3$。上面算出的两个因子行列式均非零，故 $\operatorname{rank}A\ge3$。两个带符号的对角矩阵以及完整的 $R,C$ 都可逆，因此秩保持为三。
+
+完整证明由 Lean 内核检查。
+
+:::
+
+这三个结果适用于有限 Legendre 读出。物理移动窗口的恒等式、联合渐近谱及其余条目仍待形式化。[形式化请求 #2078](https://github.com/the-omega-institute/trureturing-requests/issues/2078)

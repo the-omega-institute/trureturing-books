@@ -1,6 +1,6 @@
 # The exact lowest-guard Cayley profile
 
-`MODEL / ARGUED`. The lowest Cayley guard branch has an exact limiting scalar separation at every relative angular slack. A single parameter gives the value, and exactly 96 proper frames attain it. At finite launches, nearly optimal frame pairs stay close to this family, and the limiting normalized gap approximates the finite one uniformly down to arbitrarily small positive slack. [Guarded Cayley comparison](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+`MODEL / ARGUED`. The lowest Cayley guard branch has an exact limiting scalar separation at every relative angular slack. A single parameter gives the value, and exactly 96 proper frames attain it. At finite launches, nearly optimal frame pairs stay close to this family, and the limiting normalized gap approximates the finite one uniformly down to arbitrarily small positive slack. A fixed Class I menu needs at least 38 queries to reproduce the exact finite-launch gap at every report error. [Guarded Cayley comparison](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
 
 ## The profile and its minimizing frames {#ou-native-cayley-low-guard-exact-profile}
 
@@ -299,6 +299,75 @@ $$
 Omit the numerator $-682$. All retained horizontal numerators then have magnitude at most $520$, and the third column has magnitude at most $80$ at the same denominator. Therefore $g_{\mathcal R}(0)/d\le65/99+O(t)<2/3=f(0)$.
 
 Finally, each map $b\mapsto g_{\mathcal R}(bd/2)/d$ is $1$-Lipschitz, since the two intervals move by at most the change in report error each. The fixed angular-threshold decrease leaves a compact comparison interval $[0,\kappa-\delta']$ with $0<\delta'<\delta$. The pointwise strict losses and the Lipschitz bounds give simultaneous strictness there by a finite cover. Above that interval the reduced gap has reached zero, and the full gap remains positive for $\eta<\rho$.
+
+### A finite-query lower bound for Class I {#ou-native-cayley-class-i-finite-query-bound}
+
+For sufficiently small positive reduced rational launch parameters $t$, take a Class I menu with $\tau_2<\tau\le\tau_*$. If a single query subset $\mathcal R=\mathcal R(t)$ satisfies $g_{\mathcal R}(\eta)=g_\eta$ at every $0\le\eta\le\rho$, then $|\mathcal R|\ge38$. The exact reduction above gives the upper bound $96$. The subset may depend on the launch and guard, and it is shared across report errors at that launch. The proof tests the same subset at several fixed relative errors.
+
+**Frames and losses.** Take $0\le a<\kappa$ and $\eta=\rho a/\kappa$ and use the four active cells. Write $P=p(a)$, $Q=1-P$, $c=\sqrt{2PQ}$, $s=P-Q$, $D=\sqrt{1-Q^2}$ and $E=\sqrt{1-c^2}$, with $a=(P-c)/(D-E)$. Set
+$$
+ r=aQ/D,\quad \nu=ac/E,\quad o=s(1+\nu),\quad m=c(1-r),\qquad
+ W=(o,m,m,o).
+$$
+Permute the rows of $B_*=\left(\begin{smallmatrix}P&Q&c\\-c&c&s\\-Q&-P&c\end{smallmatrix}\right)$ to their physical axes and apply signed row and column diagonals to obtain $B_0=D_e\Pi B_* C$, where $C=\operatorname{diag}(\alpha,\beta,1)$. A chart code gives the three row destinations, the relative row signs $e_i e_j,e_i e_k$ and the column signs $\alpha,\beta$. The determinant fixes the common row sign. Number the four cells in the original row and column order $(1,j),(2,i),(2,j),(3,i)$. Let $\Gamma$ denote the chart at this frame, $G$ the setting contribution of one query and $h_l=\max G$ over the full menu in cell $l$. Put $T_\Gamma=\sum_l W_lh_l$ and $T_*=\min_\Gamma T_\Gamma$, using all six row orders and sixteen sign choices. The first-order correction to the full gap divided by $d$ is $T_*/[2(o+m)]+\theta f'(a)$, with $\theta=aC_*/\kappa$. [Expansion and equalization of the four active cells](appendix-a-native-cayley-threshold-correction.md#ou-native-cayley-slack-equalization)
+
+For a subset let $u_l$ be the smallest $W_l(h_l-G)$ among its retained queries in a cell, allowing either label. Every horizontal cell contains both labels by the twelve-query result. The image of the four frame differentials $L_l$ is $W^\perp$. Thus the four first-order coefficients can be equalized to their weighted mean. Applying this equalization to the subset in any chart gives the necessary condition
+$$
+ \sum_l u_l\le \Delta_\Gamma:=T_\Gamma-T_*.
+$$
+Here $f(a)>0$, and the five inactive cells have a strict leading deficit. Taking positive parts and including the inactive cells therefore preserves a strict first-order decrease. If $\Gamma$ attains $T_*$, every active cell must retain a pair attaining $G=h_l$ under at least one label.
+
+A further test uses the two labels of an outer cell. Let $u\le v$ be the smallest weighted losses under its two labels. Write $\chi=\alpha\beta$ and $H_Yz=Y\times z$. Add the relative frame rotation $A=B\exp(dt C^{\mathsf T}H_Y C)$ to the equalizing trial. This adds $-\sigma\chi g_l(Y)$ to the first-order coefficient of a query in cell $l$, where the four entries of $B_*H_Y$ multiplied by the signs of the corresponding entries of $B_*K$ are
+$$
+ (g_1,g_2,g_3,g_4)=(Pz-cx,\ cz-sy,\ cz+sx,\ Pz+cy),
+ \qquad Y=(x,y,z).
+$$
+The center difference divided by $d$ changes by $t(B_0C^{\mathsf T}H_YC)_{\mu\ell}$. The axis identity $CKC^{\mathsf T}=\chi K$ gives the remaining sign $\chi$ after differentiation of the absolute value. The choices $Y=(-c/P,-s/c,s/P)$ and $Y=(s/c,c/P,s/P)$ give $(1,s/c,0,0)$ and $(0,0,s/c,1)$, respectively. Scale the relevant vector by $(v-u)/(2o)$ with the sign that decreases the score under the better label. Both losses in the outer cell become $(u+v)/2$, while the loss at the affected middle cell falls by at most $m(s/c)(v-u)/(2o)$. Re-equalizing proves that the left side of the necessary condition can be increased by at least
+$$
+ \phi(v-u),\qquad \phi=\frac{r+\nu}{2(1+\nu)}.
+$$
+The test moves one outer cell at a time. The setting and frame expansions have error $O(t^2)$ after division by $d$, using $d=O(t^2)$. In a minimizing leading chart at $a>0$ we have $\phi>0$, so each label of an outer cell must retain a pair attaining $h_l$.
+
+**Counting with the minimizing frames.** Name the actual oriented lines by their derivatives, using $A,B$ near $i$, $C,D,E,F$ near $j$ and $G,H$ near $k$. The transverse coordinates in these orders are
+$$
+ ((2,2),(-2,4)),\quad ((2,0),(-2,0),(2,-4),(-2,-4)),\quad ((0,2),(-4,2)).
+$$
+Different derivatives at one axis give distinct actual lines here. A two-letter code specifies the analyzer and input lines in that order. The letters $C,D,E$ in codes are distinguished by context from the column diagonal and polar sines above. Choose a fixed parameter on either side of the switch $a_F$ inside its strict support neighborhood. The two minimizing row orders on each side give the following unique maximizing setting pairs in cells $1,2,3,4$. [Support data near the switch](appendix-a-native-cayley-threshold-correction.md#ou-native-cayley-finite-switch)
+
+| Chart | Cell 1 | Cell 2 | Cell 3 | Cell 4 |
+|---|---|---|---|---|
+| $jik-+++$ | CD | AA | AC | HB |
+| $kij-+++$ | HD | AA | AC | CB |
+| $ikj++++$ | BD | GA | HC | FB |
+| $jki++++$ | FD | HA | GC | BB |
+
+Eight distinct outer pairs require both labels, and six middle pairs require at least one label each. Testing $a=0$ raises the count to $32$. Here the rows of $3B_*$ are $(2,1,2),(-2,2,1),(-1,-2,2)$, and $3W=(1,2,2,1)$. The minimum of $9 T_\Gamma$ over the six row orders and sixteen sign choices is $34$. For each analyzer $A,B,C,F,G,H$, the four input groups $\{A\},\{B\},\{C,E\},\{D,F\}$ each require a pair. For each such analyzer and input group, remove all its pairs and test whether the resulting lower bound for $9u_l$ exceeds $9\Delta_\Gamma$ in any chart and cell. The finite calculation below yields all $24$ disjoint groups at this endpoint. The eight outer pairs above belong to distinct groups, yielding $24+8=32$.
+
+**Finite certificate and the last six queries.** Write $\mathcal L(l,\mathcal S)$ for the smallest weighted loss after omitting $\mathcal S$ from cell $l$. An asterisk includes all inputs for that analyzer in the cell. Each row gives a strict rational upper bound on $\Delta_\Gamma$ and strict rational lower bounds on the specified losses.
+
+| $P$ | Chart | Upper bound on $\Delta_\Gamma$ | Lower bounds on $\mathcal L$ |
+|---|---|---:|---|
+| $3/4$ | $jik++++$ | $0.340$ | $(3,BC)>0.479$ |
+| $3/4$ | $ijk++++$ | $0.288$ | $(3,FC)>0.391$ |
+| $1353/2000$ | $jik+-++$ | $0.4855$ | $(1,D*)>0.5138$ |
+| $1353/2000$ | $kij+-++$ | $0.4855$ | $(4,D*)>0.5138$, $(4,DB)>0.4479$, $(1,GD)>0.0258$, $(1,\{GD,GF\})>0.4609$ |
+| $1353/2000$ | $jki--++$ | $0.4886$ | $(1,E*)>0.5138$ |
+| $1353/2000$ | $ikj--++$ | $0.4886$ | $(4,E*)>0.5138$ |
+| $1353/2000$ | $ikj+++-$ | $0.0724$ | $(1,BE)>0.0258$, $(3,HF)>0.0609$ |
+| $1353/2000$ | $jki+++-$ | $0.0724$ | $(1,FE)>0.0258$, $(3,GF)>0.0609$ |
+| $1353/2000$ | $kij+-+-$ | $0.5548$ | $(1,GE)>0.0258$, $(3,BF)>0.0609$, $(4,DA)>0.4738$ |
+
+The table follows from the single-query formula. For analyzer axis $\mu$, horizontal input axis $\ell$ and the other horizontal axis $h$, put $u=(B_0)_{\mu\ell},v=(B_0)_{\mu h},z=(B_0)_{\mu k}$. For analyzer derivative $n$ put $R_j=\sum_{p\ne\mu}n_p(B_0)_{pj}$, and write the transverse input derivative as $(x,y)$. Compute the weighted score
+$$
+ J=W_l\left[\operatorname{sgn}(v)(R_h-ux)+\frac{au}{S(u)}(R_\ell+vx+zy)\right],
+$$
+where $S(u)=D$ in an outer row and $S(u)=E$ in the middle row. Loop over the listed derivatives on the two axes, keep their maximum in each cell and sum the four maxima for $T_\Gamma$. Subtract the maximum over entries outside $\mathcal S$ from the cell maximum to compute $\mathcal L$. At $a=0$ use integer $9J$ and run the same deletion test for each analyzer and input group. At the other two parameters set $M=10^{15}$. For every radicand $x$, take $n=\lfloor\sqrt{\lfloor M^2x\rfloor}\rfloor$ to enclose the square root in $[n/M,(n+1)/M]$, then use rational interval endpoints for the arithmetic. Take maxima and minima separately on the lower and upper endpoints. This gives $T_*$ in $(2.17797958,2.17797960)$ at $P=3/4$ and $(3.70883743,3.70883745)$ at $P=1353/2000$. The latter also gives $\phi>0.0435$. The first two rows are strict, so they hold at one common fixed $P<3/4$ close enough to the endpoint, where the gap has positive leading term.
+
+Thus BC and FC are required within two groups already counted. The analyzers D and E are each required on both horizontal input axes, bringing the count to $36$. Since $0.0258+0.0609>0.0724$, one also needs BE or HF and needs FE or GF. Under a budget of $37$, BE or HF consumes the only extra query because BC is specified and HD already occupies its group under both labels. Then FE is absent since FC is specified, GF occurs exactly once, and GD is absent. GE is absent since GC is specified, and BF is absent since both labels of BD are specified. The requirement for D with input axis $i$ leaves exactly one of DA and DB. In $kij+-+-$, omitting DA would make the total loss exceed $0.0258+0.0609+0.4738=0.5605>0.5548$. Thus DA is required and DB is absent. Finally apply the outer-cell two-label test in $kij+-++$. One label has loss at least $0.0258$. The other loses at least $0.4609$ because GD is absent and GF has only one label. Cell 4 loses more than $0.4479$. The left side of the necessary condition therefore exceeds
+$$
+ 0.4479+0.0258+0.0435(0.4609-0.0258)=0.49262685>0.4855,
+$$
+contradicting the allowance of this chart. The tests use finitely many fixed parameters and charts, and their strict first-order deficits dominate the $O(t^2)$ remainders. This gives a common sufficiently small launch range even when $\mathcal R$ varies with $t$.
 
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
