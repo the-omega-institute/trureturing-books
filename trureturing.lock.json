@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6641fda066443a38d6555bdf2a164eee3a41a5fa",
-  "pinned_at": "2026-12-15T09:11:27Z",
+  "commit": "bed6e9b26ec57138d57daf08d5c38ae82b9dd182",
+  "pinned_at": "2026-12-15T10:38:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29326,7 +29326,7 @@
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryDyadicThreshold.no_hit_at_mod8_root",
       "kind": "theorem",
-      "statement_id": "sha256:d6f5d41b7da1c5b8ee61b5db14bd2eb3fd58f6129bb1568b86741fa4e7ccfdac",
+      "statement_id": "sha256:155042bc1a1d1f45f79eee685094f4ff858c70401823cc38a7fa8cb56b42e720",
       "line": 723,
       "signature": "theorem no_hit_at_mod8_root : ¬ has_hit_at_mod8_root",
       "axioms": [
@@ -29340,7 +29340,7 @@
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod25Threshold.no_hit_at_mod25_root",
       "kind": "theorem",
       "statement_id": "sha256:f2b9c5b6d326c0fab3f879af1a95525b9f005fc0debc2c6087de17308e07d4cf",
-      "line": 411,
+      "line": 410,
       "signature": "theorem no_hit_at_mod25_root : ¬ has_hit_at_mod25_root",
       "axioms": [
         "Classical.choice",
@@ -44545,6 +44545,84 @@
       "line": 86,
       "signature": "theorem exists_real_rephasing_iff_triple_products_real {N : ℕ} (G : Matrix (Fin N) (Fin N) ℂ) (hG : G.IsHermitian) (i₀ : Fin N) (hne : ∀ j, G i₀ j ≠ 0) : (∃ θ : Fin N → ℝ, ∀ i j, (Complex.exp (θ i * I) * G i j * Complex.exp (-(θ j) * I)).im = 0) ↔ ∀ i j k, (G i j * G j k * G k i).im = 0"
     },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial.infidelity_eq_three_eighths_iff": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.infidelity_eq_three_eighths_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e9c09c1b55250606ec0a7a8f80121d8c610038da8374f4d4cdd7250873a9fdaa",
+      "line": 143,
+      "signature": "theorem infidelity_eq_three_eighths_iff {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hs : x+y+z=1) : infidelity x y z = 3/8 ↔ (x=1 ∧ y=0 ∧ z=0) ∨ (x=0 ∧ y=1 ∧ z=0) ∨ (x=0 ∧ y=0 ∧ z=1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial.infidelity_eq_zero_iff": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.infidelity_eq_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e9c09c1b55250606ec0a7a8f80121d8c610038da8374f4d4cdd7250873a9fdaa",
+      "line": 121,
+      "signature": "theorem infidelity_eq_zero_iff {x y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) (hs : x+y+z=1) : infidelity x y z = 0 ↔ x = 1/3 ∧ y = 1/3 ∧ z = 1/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelityReadout.fiveKraus_bloch_fidelity": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelityReadout",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.fiveKraus_bloch_fidelity",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf5b78fca93c96f92f201cb7f83363c2b446ef958150a6bf40fc9b0bd5afaec",
+      "line": 222,
+      "signature": "theorem fiveKraus_bloch_fidelity (X Y Z : ℝ) (h : X^2+Y^2+Z^2=1) : let fidelity (p : Option ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere.infidelity_vertex_angular_error": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.infidelity_vertex_angular_error",
+      "kind": "theorem",
+      "statement_id": "sha256:19b6ad47ecc935b1dee2ff869898dbce97d5fabcc38acbc8f5a6426d7a71c305",
+      "line": 176,
+      "signature": "theorem infidelity_vertex_angular_error (v t : Fin 3 → ℝ) (hv : ∀ i, v i ^ 2 = 1/3) (ht : ∑ i, t i ^ 2 = 1) (hvt : ∑ i, v i * t i = 0) {θ : ℝ} (hθ₀ : 0 ≤ θ) : let point (i : Fin 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere.uniform_bloch_fidelity_mean": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.uniform_bloch_fidelity_mean",
+      "kind": "theorem",
+      "statement_id": "sha256:19b6ad47ecc935b1dee2ff869898dbce97d5fabcc38acbc8f5a6426d7a71c305",
+      "line": 60,
+      "signature": "theorem uniform_bloch_fidelity_mean : (∫ t in (-1:ℝ)..1, ∫ θ in (0:ℝ)..(2*π), 1 - infidelity ((1-t^2)*cos θ^2) ((1-t^2)*sin θ^2) (t^2)) / (4*π) = 23/28",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelityUniqueness.full_cube_channel_unique": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelityUniqueness",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.full_cube_channel_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:d3fb05177bb29f36c684a6363184e5f88c4b11e201a635991a91a2f3d49dcc85",
+      "line": 113,
+      "signature": "theorem full_cube_channel_unique (C : QuantumChannel (BitWords 5) (Fin 2)) (promise : ∀ z u, CubePromise z u → (fullAction C.toCompletelyPositiveMap (spinorProjector (tensorSpinor 5 z))).mulVec ![1,z] = 0) (X : Matrix (Fin 6) (Fin 6) ℂ) : fullAction C.toCompletelyPositiveMap (embedDicke 5 * X * (embedDicke 5).conjTranspose) = action X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/PureState/CubeAntipodeHolonomy.improper_bloch_transport": {
       "module": "D5/S3/Quantum/PureState/CubeAntipodeHolonomy",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeHolonomy.improper_bloch_transport",
@@ -44562,7 +44640,7 @@
       "module": "D5/S3/Quantum/PureState/CubeAntipodeInstruments",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeInstruments.Five.five_copy_channel",
       "kind": "theorem",
-      "statement_id": "sha256:d73d74fb426a138dfd28ca8f3bb0a0e06e0f8dcb491f49ed4dd587988e52c745",
+      "statement_id": "sha256:1f51c5a0811f0f1b2dbe81ba87a8c366b8e46e2935e1bad8356afc801084f96a",
       "line": 188,
       "signature": "theorem five_copy_channel : ∃ channel : QuantumChannel (Fin 6) (Fin 2), (∀ X : Matrix (Fin 6) (Fin 6) ℂ, CStarMatrix.ofMatrix.symm (channel.toCompletelyPositiveMap (CStarMatrix.ofMatrix X)) = action X) ∧ ∀ (z : ℂ) (u : ℝ) (_ : 0 < u) (_ : conj z * z = (u : ℂ)) (_ : z^4 = (u : ℂ)^2) (_ : 1 + u^2 = 4*u) (c : ℂ), let v",
       "axioms": [
@@ -44575,7 +44653,7 @@
       "module": "D5/S3/Quantum/PureState/CubeAntipodeInstruments",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeInstruments.Four.four_copy_instrument",
       "kind": "theorem",
-      "statement_id": "sha256:d73d74fb426a138dfd28ca8f3bb0a0e06e0f8dcb491f49ed4dd587988e52c745",
+      "statement_id": "sha256:1f51c5a0811f0f1b2dbe81ba87a8c366b8e46e2935e1bad8356afc801084f96a",
       "line": 69,
       "signature": "theorem four_copy_instrument : (∑ r, (success r).conjTranspose * success r) + (∑ r, (failure r).conjTranspose * failure r) = 1 ∧ ∀ (z : ℂ) (u : ℝ) (_ : 0 < u) (_ : conj z * z = (u : ℂ)) (_ : z^4 = (u : ℂ)^2) (_ : 1 + u^2 = 4*u), PhyslibLeaf.MatrixMap.of_kraus success success (input z u) = (2/3 : ℂ) • target z u",
       "axioms": [
@@ -44588,8 +44666,8 @@
       "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.at_least_five_exact",
       "kind": "theorem",
-      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
-      "line": 792,
+      "statement_id": "sha256:c3c53c36b26aaa5638f418e70e31f7b78a115b35190bc059d34e7235c0c79dc5",
+      "line": 790,
       "signature": "theorem at_least_five_exact (n : Nat) (hn : 5 ≤ n) : ∃ C : QuantumChannel (BitWords n) (Fin 2), ∀ z u, CubePromise z u → fullAction C.toCompletelyPositiveMap ((((1 + (u : ℂ)) ^ n)⁻¹ : ℂ) • spinorProjector (tensorSpinor n z)) = target z u",
       "axioms": [
         "Classical.choice",
@@ -44601,7 +44679,7 @@
       "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.at_most_three_tensor_zero",
       "kind": "theorem",
-      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
+      "statement_id": "sha256:c3c53c36b26aaa5638f418e70e31f7b78a115b35190bc059d34e7235c0c79dc5",
       "line": 470,
       "signature": "theorem at_most_three_tensor_zero (n : Nat) (hn : n ≤ 3) (Φ : CompletelyPositiveMap (CStarMatrix (BitWords n) (BitWords n) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ)) (exactOutput : ∀ z u, CubePromise z u → (fullAction Φ (spinorProjector (tensorSpinor n z))).mulVec ![1,z] = 0) (z : ℂ) : fullAction Φ (spinorProjector (tensorSpinor n z)) = 0",
       "axioms": [
@@ -44614,8 +44692,8 @@
       "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.four_tensor_attains",
       "kind": "theorem",
-      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
-      "line": 645,
+      "statement_id": "sha256:c3c53c36b26aaa5638f418e70e31f7b78a115b35190bc059d34e7235c0c79dc5",
+      "line": 643,
       "signature": "theorem four_tensor_attains : ∃ Φ : CompletelyPositiveMap (CStarMatrix (BitWords 4) (BitWords 4) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ), (∀ M : Matrix (BitWords 4) (BitWords 4) ℂ, M.PosSemidef → (fullAction Φ M).trace.re ≤ M.trace.re) ∧ ∀ z u, CubePromise z u → fullAction Φ ((((1+(u:ℂ))^4)⁻¹ : ℂ) • spinorProjector (tensorSpinor 4 z)) = (2/3 : ℂ) • target z u",
       "axioms": [
         "Classical.choice",
@@ -44627,7 +44705,7 @@
       "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.four_tensor_cp_upper",
       "kind": "theorem",
-      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
+      "statement_id": "sha256:c3c53c36b26aaa5638f418e70e31f7b78a115b35190bc059d34e7235c0c79dc5",
       "line": 443,
       "signature": "theorem four_tensor_cp_upper (Φ : CompletelyPositiveMap (CStarMatrix (BitWords 4) (BitWords 4) ℂ) (CStarMatrix (Fin 2) (Fin 2) ℂ)) (traceNonincreasing : ∀ M : Matrix (BitWords 4) (BitWords 4) ℂ, M.PosSemidef → (fullAction Φ M).trace.re ≤ M.trace.re) (exactOutput : ∀ z u, CubePromise z u → (fullAction Φ (spinorProjector (tensorSpinor 4 z))).mulVec ![1,z] = 0) (z : ℂ) (u : ℝ) (h : CubePromise z u) : (fullAction Φ (spinorProjector (tensorSpinor 4 z))).trace.re / (1+u)^4 ≤ (2/3 : ℝ)",
       "axioms": [
@@ -44640,8 +44718,8 @@
       "module": "D5/S3/Quantum/PureState/CubeAntipodeOptimality",
       "name": "D5.S3.Quantum.PureState.CubeAntipodeOptimality.tensor_spinor_trace",
       "kind": "theorem",
-      "statement_id": "sha256:d13f906891e8adea860608a4fc62d4a3c82071a5fd3b37d00f389b0ee3ca797f",
-      "line": 739,
+      "statement_id": "sha256:c3c53c36b26aaa5638f418e70e31f7b78a115b35190bc059d34e7235c0c79dc5",
+      "line": 737,
       "signature": "theorem tensor_spinor_trace (n : Nat) (z : ℂ) (u : ℝ) (h : CubePromise z u) : (spinorProjector (tensorSpinor n z)).trace = (1 + (u : ℂ)) ^ n",
       "axioms": [
         "Classical.choice",
