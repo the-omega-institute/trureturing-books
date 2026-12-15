@@ -287,3 +287,26 @@ $$
 
 完整证明由 Lean 内核检查。
 :::
+
+正高度切片也给出整个区间 $0\le L\le b$ 上的误差。切片何时消失由椭圆边界与截线的交点确定。
+
+::: {.theorem #thm-app-m-nyman-contact-exact-weight-correction title="换号阈值下方非负截线的精确修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseExactCorrection.contact_profile_exact_positive_correction"}
+沿用 $H,D,G_0>0$、$k\in\mathbb R$ 以及上文的 $a,b,C,B$。对 $0\le L\le b$，记
+$$
+V=\frac{\sqrt{H+D-HD L^2}-HL}{H+D}.
+$$
+则
+$$
+\Phi(C)-\Phi(L)-B(L)
+=\frac{16Dk}{G_0}
+\left[
+\frac{b}{3D}\bigl(1-(1-DV^2)^{3/2}\bigr)-\frac{LV^2}{2}-\frac{V^3}{3}
+\right].
+$$
+:::
+
+::: proof
+能量 $H(L+v)^2+Dv^2$ 在 $v\ge0$ 时严格递增，且在 $v=V$ 时等于 $1$。遗漏区域的正高度切片恰在 $0<v<V$ 时有正宽度，其宽为 $b\sqrt{1-Dv^2}-L-v$。将切片宽度乘以 $v$，从 $0$ 积到 $V$，再乘以 $16Dk/G_0$，即得修正项。当 $L=b$ 时，正高度部分为空，修正项为零。当 $L=0$ 时，修正项为 $16k(b-1/\sqrt{H+D})/(3G_0)$，与半椭圆的加权质量相符。公式在 $0\le L\le b$ 上始终使用未倾斜的椭圆。
+
+完整证明由 Lean 内核检查。
+:::

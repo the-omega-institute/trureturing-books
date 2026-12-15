@@ -287,3 +287,26 @@ The signed weight $-v$ gives $B(L)$ on $0\le L\le C$. Using $|v|$ adds weight $2
 
 The full proof is checked by the Lean kernel.
 :::
+
+The same positive-height slices give the error throughout $0\le L\le b$. The intersection of the cut with the ellipse boundary determines where the slices vanish.
+
+::: {.theorem #thm-app-m-nyman-contact-exact-weight-correction title="Exact correction for a nonnegative cut below the sign threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseExactCorrection.contact_profile_exact_positive_correction"}
+Keep $H,D,G_0>0$, $k\in\mathbb R$, and $a,b,C,B$ as above. For $0\le L\le b$ define
+$$
+V=\frac{\sqrt{H+D-HD L^2}-HL}{H+D}.
+$$
+Then
+$$
+\Phi(C)-\Phi(L)-B(L)
+=\frac{16Dk}{G_0}
+\left[
+\frac{b}{3D}\bigl(1-(1-DV^2)^{3/2}\bigr)-\frac{LV^2}{2}-\frac{V^3}{3}
+\right].
+$$
+:::
+
+::: proof
+The energy $H(L+v)^2+Dv^2$ is strictly increasing for $v\ge0$ and equals $1$ at $v=V$. The omitted horizontal section with $v>0$ has positive width exactly for $0<v<V$, and its width there is $b\sqrt{1-Dv^2}-L-v$. Integrate $v$ times this width from $0$ to $V$ and multiply by $16Dk/G_0$. At $L=b$ the positive-height region is empty, so the correction vanishes. At $L=0$ the correction is $16k(b-1/\sqrt{H+D})/(3G_0)$, in agreement with the weighted half-ellipse mass. The formula uses the untilted ellipse throughout $0\le L\le b$.
+
+The full proof is checked by the Lean kernel.
+:::
