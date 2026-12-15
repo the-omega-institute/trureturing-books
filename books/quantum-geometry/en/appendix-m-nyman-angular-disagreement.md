@@ -1,0 +1,97 @@
+# Angular Branch Disagreement at a Moving Cap
+
+On $|tb|<1$, the signed sine has two distinct inverse angles on the full circle. At a finite threshold the Hessian can test each angle separately. A branch contributes only when its restored sample satisfies the original depth and Hessian conditions.
+
+::: {.theorem #thm-app-m-nyman-contact-signed-density title="Exact signed density at a finite threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSignedDensity.moving_cap_contact_signed_density"}
+Use $t>0$, weights $(1,0,t^5)$, a cap $c\in[0,1]$, and a unit reference direction $d_0$. Restrict the original depth and angle measure to $H<L$, where $L$ is a real threshold, and read the scaled depths $(r,q)$ and $b=\det(d_0,d)/t$ for the sample direction $d$. For $|tb|<1$, restore the depths to $u=1-t(q+r)$ and $v=1-t(q-r)$. At each of the angles $\arcsin(tb)$ and $\pi-\arcsin(tb)$, set $I_+$ and $I_-$, respectively, to one when $0<u<v\le1$ and $H<L$, and to zero otherwise. The unnormalized pushforward has Lebesgue density in $(r,q,b)$
+
+$$
+\frac{2t^3}{\sqrt{1-(tb)^2}}(I_++I_-)
+$$
+
+on $|tb|<1$, with density zero elsewhere. When the conditioning mass is positive and finite, dividing by it gives the conditional density.
+:::
+
+::: proof
+The inverse depth map has absolute Jacobian $2t^2$. Split the circle at the two endpoints where $|\sin\theta|=1$, which have zero angular measure. Each open arc maps bijectively onto $|tb|<1$ and contributes the same absolute inverse derivative $t/\sqrt{1-(tb)^2}$. Apply the restriction independently on the two arcs, then add their measures. The full proof is checked by the Lean kernel.
+:::
+
+For a moving cap $c=\rho/(1-tW)$ in $[0,1]$, take $d_0=d_*$ and $L=Q+\varepsilon t^2$ to obtain the density for the conditioning in [@thm-app-m-nyman-contact-signed-joint-distribution]. The two branches can disagree for a quadratic threshold. For the unit reference direction $(1,0)$, use the quadratic form $2xy$ in direction components $(x,y)$. At $t=1$ and $b=1/2$, the two inverse directions have the same $y=1/2$ and opposite $x=\pm\sqrt3/2$, so only one passes the strict threshold $2xy<0$. For the anchored Hessian, the density formula uses its actual indicators.
+
+The two threshold decisions can also differ in the moving-cap Hessian itself. The witness uses two interior depth pairs, one of which works for the given reference direction.
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement title="Positive-volume disagreement of the inverse angles" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement.moving_cap_contact_branches_disagree"}
+Fix the radial root $\rho$ and contact split $k$ from the moving-cap law. Set $W=k$ and use cap $c=\rho/(1-tk)$ with weights $(1,0,t^5)$. For any fixed $h>0$, all sufficiently small $t>0$ have the following property for every unit reference direction $d_0$.
+
+For at least one of the two scaled depth pairs $(k,k+h)$ and $(k,k+2h)$, take the midpoint $L$ of the two directional Hessian values at the inverse angles $\arcsin(t)$ and $\pi-\arcsin(t)$, which correspond to $b=1$. Then $L>Q$, and the set of scaled samples where exactly one branch satisfies the original depth and Hessian conditions for $L$ has positive Lebesgue measure.
+:::
+
+::: proof
+Let $D_i$ be the mean diagonal minus the gap diagonal of the Hessian at the $i$th depth, and $B_i$ its mixed entry. Both $D_i$ tend to $G_0>0$. The scaled determinant $t^{-2}(D_1 B_2-D_2 B_1)$ tends to
+$$
+\frac{G_0kh\rho(-76+106\rho-72\rho^2)}{2(1-\rho)^2}<0.
+$$
+If the two reflected angles agreed at both depths, then the reference direction's mean-gap coordinates $(u,v)$ would satisfy $uv=v^2-u^2=0$, in conflict with $u^2+v^2=1$. The midpoint strictly separates the two values at a feasible interior sample. Both inequalities persist in an open neighborhood, which has positive volume. The full proof is checked by the Lean kernel.
+:::
+
+The choice of $L$ depends on the scale, reference direction and selected depth. The theorem gives no uniform lower bound on the disagreement volume.
+
+## Prescribed thresholds in the signed chart
+
+The signed density uses the branch decisions at a threshold set by the conditioning. For the moving cap at the nominal offset $W=k$, a strict bracket of that threshold by two unit-direction Hessian values at one depth already guarantees disagreement.
+
+::: {.theorem #thm-app-m-nyman-contact-prescribed-branch-disagreement title="Positive-volume disagreement at a prescribed threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement"}
+Fix the radial root and associated contact split $k$. Use $W=k$, cap $c=\rho/(1-tk)$, and weights $(1,0,t^5)$. There is a number $\beta>0$ and a common range of sufficiently small positive $t$ with the following property for every unit reference direction $d_0$.
+
+Let $L$ be a threshold. Suppose that at a feasible depth $0<u<v\le1$, two unit directions give Hessian values strictly below and strictly above $L$. Then the set of signed samples $(r,q,b)$, with $|tb|<1$, for which exactly one of the angles $\arcsin(tb)$ and $\pi-\arcsin(tb)$ passes the depth and Hessian conditions has positive Lebesgue measure. This also holds for every $L=Q+\varepsilon t^2$ with $0<\varepsilon<\beta$.
+:::
+
+::: proof
+The depth pair can move into the strict interior while the two Hessian inequalities persist. At fixed cap the directional Hessian is real analytic in the depths. The preceding midpoint theorem gives a nonzero reflection contrast somewhere. The analytic identity theorem therefore gives a nonzero contrast in the open set of bracketing depths.
+
+At such a depth the values in the reference frame are $A+B\cos(2\theta)\pm C\sin(2\theta)$, where $C\ne0$. Write $S=B^2+C^2$ and $\ell=L-A$. The strict bracket implies $\ell^2<S$. Choosing $x=\ell B/S$ and $y=\sqrt{1-x^2}$ gives $C^2 y^2-(\ell-Bx)^2=C^2(1-\ell^2/S)>0$. Set $x=\cos(2\theta)$, $y=\sin(2\theta)$ with $0<\theta<\pi/2$. The corresponding readout $b=\sin(\theta)/t$ has a strict crossing, which persists on an open neighborhood.
+
+At an attaining depth, the minimizing direction gives the lower bracket for $Q+\varepsilon t^2$. Its perpendicular direction has a Hessian excess bounded uniformly away from zero, which supplies the upper bracket on a common small-scale range. The full proof is checked by the Lean kernel.
+:::
+
+The same argument covers every level strictly between $Q$ and the greater directional eigenvalue at an attaining depth.
+
+## Volume at a fixed scaled excess
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-volume title="Linear volume bounds for angular branch disagreement" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume"}
+Use the radial root, nominal offset $W=k$, cap $c=\rho/(1-tk)$ and weights $(1,0,t^5)$. For each sufficiently small fixed $\varepsilon>0$ and all sufficiently small $t>0$, the capped infimum $Q$ is attained. For every attaining reference direction, let $E_{t,\varepsilon}$ be the set in the signed chart $|tb|<1$ where exactly one inverse angle satisfies the depth and Hessian conditions at $L=Q+\varepsilon t^2$. The depth conditions are $0<r\le q$ and $t(r+q)<1$, with actual depths $(1-t(q+r),1-t(q-r))$. Its Lebesgue volume in $(r,q,b)$ satisfies $c_\varepsilon t\le\operatorname{vol}(E_{t,\varepsilon})\le C_\varepsilon t$ for positive constants $c_\varepsilon,C_\varepsilon$.
+:::
+::: proof
+Subtract $Q$ and divide by $t^2$ at each depth. The common even term is $P(b)=a+d b^2$ with $d$ uniformly positive on the localized depths. The opposite odd terms are bounded coefficients times $t b\sqrt{1-(tb)^2}$. Disagreement is within $O(t)$ of the roots of $P(b)=\varepsilon$, or within $O(t)$ of zero if there are no real roots. On a strictly feasible depth patch, the margin $\varepsilon-P(0)$ and the absolute odd coefficient have positive lower bounds and $d$ has a finite upper bound. The positive crossing is separated from zero and has a disagreement interval of length bounded below by a positive constant times $t$. Integrating the slices gives the bounds. Either sign of an attaining direction gives the same gates.
+:::
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-coefficient title="Leading coefficient of the disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient"}
+In the same model, choose any attaining reference direction at each sufficiently small $t$. Put $A=\operatorname{anchorScaleCoefficient}(\rho,1)$, $D=\operatorname{radialCoefficient}(\rho,\rho,1)$, $B=\operatorname{leadingGap}(\rho,1)$ and $G_0=\operatorname{jointSeparation}(\rho,(0,k,k))$. Write $F(r,q)=A(r^2-k^2)+D(q-k)^2+B/r^3-B/k^3$ and $c_0(r,q)=-r\rho(q-k)(-76+106\rho-72\rho^2)/(2(1-\rho)^2)$. For each sufficiently small fixed $\varepsilon>0$, every such choice yields the same positive limit
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon})}{t}
+=\int_{\{0<r\le q,\ F(r,q)<\varepsilon\}}\frac{4|c_0(r,q)|}{G_0}\,dr\,dq>0.
+$$
+If $f_{t,\varepsilon}(r,q)$ is the Lebesgue measure of $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ divided by $t$ and $f_\varepsilon$ is the integrand extended by zero, then $f_\varepsilon$ is integrable, $f_{t,\varepsilon}$ is integrable for all sufficiently small $t>0$, and $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$.
+:::
+::: proof
+At feasible depths where the limiting margin $\varepsilon-F$ is positive, the squared threshold equation is quadratic in $b^2$. Subtracting the positive square roots of its endpoints yields the positive-side width, and its reflection supplies the other half. The total width divided by $t$ tends to $4|c_0|/G_0$. A negative limiting margin makes both tests fail eventually. The equality level $F=\varepsilon$ has at most two $q$-values for each $r>0$ because $D>0$, so it has zero depth measure. Uniform localization and the linear width bound allow dominated convergence for both the slice lengths and their absolute errors. The lower volume bound gives strict positivity.
+:::
+
+Here $\varepsilon$ is fixed as $t\downarrow0$, and volume uses Lebesgue measure in the signed chart.
+
+## Small-excess behavior of the coefficient
+
+::: {.theorem #thm-app-m-nyman-contact-branch-small-excess title="Small-excess asymptote of the disagreement coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchSmallExcess.moving_cap_branch_disagreement_small_excess"}
+Let $K(\varepsilon)$ be the depth integral in [@thm-app-m-nyman-contact-branch-disagreement-coefficient], with the same radial root, $A$, $k$ and $G_0$. Then
+$$
+\lim_{\varepsilon\downarrow0}\frac{K(\varepsilon)}{\varepsilon^{3/2}}
+=\frac{16k}{3G_0\sqrt{5A}}>0.
+$$
+:::
+::: proof
+The stationary identity $2Ak^5=3B$ factors the radial part of $F$ as $A(r-k)^2$ times $1+(6kr^2+4k^2r+2k^3)/(3r^3)$. This factor is at least one on $r>0$ and tends to five at $k$. The radial-root equation also gives $|c_0(r,q)|=2Dr|q-k|$ on $r>0$.
+
+Set $r=k+\sqrt{\varepsilon}\,u$, $q=k+\sqrt{\varepsilon}\,v$. The area factor is $\varepsilon$, and $|q-k|=\sqrt{\varepsilon}\,|v|$. The scaled support lies in a fixed rectangle by the quadratic bound. Its indicators converge off the ellipse boundary, which has zero area. Dominated convergence then gives $8Dk/G_0$ times the integral of $|v|$ over $u\le v$, $5Au^2+Dv^2<1$. The map $(u,v)\mapsto(-u,-v)$ preserves the weight and interchanges the two halves. Integrating over $v$ at fixed $u$ gives $(1-5Au^2)/D$ on the full ellipse. Integrating this over $|u|<1/\sqrt{5A}$ and taking half yields $2/(3D\sqrt{5A})$.
+:::
+
+In the volume interpretation, first take $t\downarrow0$ at each fixed $\varepsilon>0$, then take $\varepsilon\downarrow0$. The behavior along varying thresholds $\varepsilon=\varepsilon(t)$ requires a joint estimate.
