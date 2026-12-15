@@ -554,6 +554,38 @@ Thus the eight minimizing charts have orders $jik$ or $kij$ and relative signs $
 
 Every displayed pair survives under both labels. The other active horizontal cells have input axis $i$ or analyzer axis $i$ and retain all their settings. On the eight charts the smallest $3(h_l-G)$ among omitted active settings is $4$, by the same integer cell calculation. For each omitted active query choose a retained endpoint maximizer in its cell with the same label. The gap in $G$ stays at least $2/3$ for $0\le a\le Lt$ once $t$ is small, by continuity and finiteness. The common and relative rotation terms and the angular correction cancel when comparing the two scores, giving a strict signed advantage at least $(2/3)t-O(t^2)$ after division by $d$. Inactive queries still have a uniform leading deficit. Consequently restoration also leaves the maximum unchanged at every reduced minimizing pair on $0\le a\le Lt$. The two comparisons cover the whole error interval. The full gap is positive below $\rho$ and vanishes at $\rho$, so equality of the curves also gives equality of the angular thresholds.
 
+### A 66-query menu for the full error interval {#ou-native-cayley-66-query-menu}
+
+For every sufficiently small positive reduced rational Class I launch, one fixed menu of **66 horizontal queries** preserves $g_\eta$ exactly for every $0\le\eta\le\rho$ and preserves the angular threshold $\rho$. Together with the joint lower bound this gives $39\le N_{\min}\le66$.
+
+For analyzers A, B, C and H, keep both labels for inputs A through F. This gives 48 queries. Add the following 18 queries, giving the analyzer first and the input second, with suffix 0 for $+1$ and 1 for $-1$.
+
+~~~text
+DA1 DB0 DC0 DD1 EA0 EC1 FA0 FB0 FB1 FC1 FD0 FD1 GA0 GA1 GB0 GC0 GC1 GF1
+~~~
+
+**Excluding a chart or restoring its queries.** The menu $\mathcal R$ covers all twelve limiting combinations. Analyzers A, C and H represent the three axes and retain both horizontal input axes under both labels. The preceding section used this coverage and the full trial bound to localize each reduced minimizer in a chart $\Gamma$ with bounded rotation coordinates at scales $t$ and $dt$. The same argument applies to $\mathcal R$. Put $T_{\mathcal R,\Gamma}=W\cdot M+\gamma|z\cdot\delta|$. The uniform signed comparison there, together with the full trial, gives
+$$
+ T_{\mathcal R,\Gamma}-T_*\le O(t)
+$$
+in a reduced minimizing chart. This uses $g_{\mathcal R}(\eta)\le g_\eta$ and the uniform bound on $2(o+m)$.
+
+In each cell and label, let $h^{\mathrm{keep}}$ and $h^{\mathrm{omit}}$ be the maxima of $G$ over the retained and omitted queries. Skip groups with no omissions. Suppose that for every $P$ and every chart $\Gamma$ one has
+$$
+ \max\left\{T_{\mathcal R,\Gamma}-T_*,\
+    \min_{\text{cell and label}}\bigl(h^{\mathrm{keep}}-h^{\mathrm{omit}}\bigr)
+ \right\}\ge\epsilon>0 .
+$$
+A chart where the first term reaches $\epsilon$ cannot contain a reduced minimizer. In the remaining charts, compare each omitted active query with a retained one in its cell and label. The common rotation, relative rotation and angular terms cancel in the difference of their normalized signed scores. The retained query wins by at least $t\epsilon-O(t^2)$. The inactive horizontal cells and vertical inputs have uniform leading deficits. Restoring all omitted queries at a reduced minimizer therefore leaves the clipped maximum unchanged, including when it is zero. Taking minima gives $g_{\mathcal R}(\eta)=g_\eta$. The first zero of the full curve is $\rho$, so the angular thresholds agree.
+
+**Rational interval certificate.** Cover the closed interval $[2/3,3/4]$ by $1024$ closed subintervals with endpoints $(8192+j)/12288$ and $(8193+j)/12288$, for $j=0,\ldots,1023$. On each interval use the $96$ matrices $B_0$ and the formula $G=J/W_l$ above for the four active cells. Evaluate $G$ directly as the bracket in that formula. The following evaluation order reproduces the certificate.
+
+- Round endpoints outward to multiples of $10^{-15}$. For a product take the smallest and largest of the four endpoint products. For division round the reciprocal outward before multiplying. For a square root use the integer square roots of the scaled endpoints, rounding the lower down and the upper up. Use $c=\sqrt{2(PQ)}$, $E=\sqrt{1-c^2}$ and $a=(P-c)/(D-E)$.
+- In each cell compute the interval maxima $h_l,h_l^+,h_l^-$ of the full, retained positive-label and retained negative-label $G$ lists by maximizing the two endpoints separately. Let $U$ be the smallest upper endpoint of $\sum_l W_lh_l$ over all charts. Then $T_*\le U$ even if the minimizing chart changes within the interval.
+- In each chart divide the lower endpoint of $\sum_l W_l(h_l^++h_l^-)+\gamma|\sum_l z_l(h_l^+-h_l^-)|$ by 2 and round down to obtain $R$. For each nonempty omission group subtract the upper endpoint of its omitted maximum from the lower endpoint of its retained maximum. Let $D_{\min}$ be the least of these differences. Record $\max(R-U,D_{\min})$.
+
+All $98304$ chart and interval combinations have positive records. The smallest is $9504329286926/10^{15}$ in chart $jki--++$ at $j=123$, where $10^{15}R=3719964708478734$ and $10^{15}U=3710460379191808$. This positive record may be used for $\epsilon$. The certificate includes both error endpoints and gives one common sufficiently small launch range.
+
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
 Set $\lambda(r)=\rho r/\kappa$ and $J(r)=g_{\lambda(r)}/d-f(r)$. On the lowest branch the remainder satisfies the uniform difference bound
