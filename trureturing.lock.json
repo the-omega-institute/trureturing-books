@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d190cb76ae17036a41f0fb298fd9585ab752538d",
-  "pinned_at": "2026-12-15T14:20:13Z",
+  "commit": "31a30022bd0e2d0472d41e1550eb731f111273a1",
+  "pinned_at": "2026-12-15T15:25:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3646,6 +3646,19 @@
       "statement_id": "sha256:6466732ae55acbdc7c7a475e9cff2b00fb19037a01fa9b41fedb18ef8c3327e5",
       "line": 548,
       "signature": "theorem moving_cap_contact_prescribed_branch_disagreement : let read (input : (ℝ × ℝ) × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveCubic.contact_profile_active_cubic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveCubic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactProfileActiveCubic.contact_profile_active_cubic",
+      "kind": "theorem",
+      "statement_id": "sha256:4013322425e5a3d639f553a0e9be4de2ae65d5636cf3e62f3093c5571070c2f2",
+      "line": 413,
+      "signature": "theorem contact_profile_active_cubic {H D k G : ℝ} (hH : 0 < H) (hD : 0 < D) (hG : 0 < G) : Tendsto (fun l : ℝ => l^3 * (contactProfileMass H D k G (-l) - 2*k/(G*H*l))) atTop (𝓝 (k*(H+D)*(H-D)/(3*G*H^2*D^2)))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
