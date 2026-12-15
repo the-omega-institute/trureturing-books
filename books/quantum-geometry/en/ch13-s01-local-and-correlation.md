@@ -108,3 +108,39 @@ Two strict mathematical boundaries in [@thm-local-correlation-sectors] must be k
 ::: {.figure src="ch13-two-states"}
 **Same marginals, different correlation cells.** Each cell holds $\Tr\bigl(\rho(\sigma_p \otimes \sigma_q)\bigr)$, computed from the two $4\times 4$ density matrices. For the classical correlated state on the left and the Bell state $\lvert\Phi^+\rangle$ on the right, all six cyan local cells in the first row and column are empty, so both have marginals $\frac{1}{2}I_2$; among the magenta correlation cells the classical state fills only $(Z, Z)$, while the Bell state fills $(X, X)$, $(Y, Y)$ and $(Z, Z)$ with $+1$, $-1$, $+1$ ([@thm-local-correlation-sectors], items 7 and 8).
 :::
+
+**How large is the neighborhood that neither marginal can see?** Fix both marginals at their maximally mixed values. Let the smaller factor have dimension $k$ and the larger factor dimension $\ell$. The reference state is $c=I_{k\ell}/(k\ell)$. A Hermitian perturbation $X$ preserves both marginals exactly when its two partial traces vanish. Measure its size by $\|X\|_{\mathrm{HS}}=\sqrt{\Tr(X^*X)}$.
+
+::: {.theorem #thm-fixed-marginal-correlation-inradius title="The sharp positive ball at fixed maximally mixed marginals" lean="D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.exact_quadratic D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.closed_ball_iff D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.larger_ball_witness D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.open_ball_posDef"}
+For $2\le k\le\ell$ and $R\ge0$, every Hermitian perturbation with both partial traces zero and $\|X\|_{\mathrm{HS}}\le R$ gives a density $c+X$ exactly when
+
+$$
+R\le\frac{1}{\ell\sqrt{k^2-1}}.
+$$
+
+For every such perturbation and unit vector $v$, the quadratic form is at least $1/(k\ell)-R\sqrt{1-1/k^2}$. Some perturbation of norm $R$ and some unit vector attain this lower bound. For $R$ larger than the radius, that pair gives a negative quadratic form. At strictly smaller distance than the radius, every such density is positive definite.
+:::
+
+::: proof
+Take a unit vector $v$ and its rank-one projector $P$. Write $A$ and $B$ for its smaller and larger marginal, respectively. The part of $P$ with both partial traces zero is
+
+$$
+Q=P-A\otimes\frac{I_\ell}{\ell}-\frac{I_k}{k}\otimes B+c.
+$$
+
+It has the same inner product with $X$ as $P$, since the three subtracted or added terms pair to zero with $X$. The marginals of $P$ have the same purity $p$, and orthogonal projection gives $\|Q\|_{\mathrm{HS}}^2=1+1/(k\ell)-(1/k+1/\ell)p$. The smaller marginal has $p\ge1/k$, with equality at $A=I_k/k$. Hence $v^*(c+X)v\ge 1/(k\ell)-R\sqrt{1-1/k^2}$. To attain the bound take $v=k^{-1/2}\sum_{i=1}^k e_i\otimes f_i$ with orthonormal vectors on both sides and choose $X$ of length $R$ along $-Q$. The full proof is checked by the Lean kernel.
+:::
+
+When one factor is one-dimensional, its counterpart's marginal is the full state under the natural identification. Fixing that marginal leaves only $c$, so every finite nonnegative relative radius is admissible.
+
+::: {.theorem #thm-fixed-marginal-correlation-contact title="The nearest singular joint states" lean="D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.singular_iff_contact D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.closest_singular_exists"}
+Write $b=1-1/k^2$ and suppose $2\le k\le\ell$. Among the joint states within the sharp closed ball, the singular ones are exactly $c-Q/(k\ell b)$, with $Q$ as above from a unit vector whose smaller marginal is $I_k/k$. At least one such state lies at the sharp radius and has both prescribed marginals.
+:::
+
+::: proof
+A unit kernel vector makes both the inner-product estimate and the projected-norm bound equalities. Its smaller marginal is therefore maximally mixed, and equality in Cauchy–Schwarz fixes $X=-Q/(k\ell b)$. Conversely, this perturbation has the required norm, and its expectation on $v$ vanishes at the positive boundary. The full proof is checked by the Lean kernel.
+:::
+
+For two qubits, the radius is $1/(2\sqrt3)$ and one closest singular state is $(I_4-\lvert\Phi^+\rangle\langle\Phi^+\rvert)/3$. The square case has the same radius as the full trace-one state space. In unequal dimensions with both factors nontrivial the radius above is strictly larger, because fixing the two marginals removes some directions toward singularity.[^fixed-marginal-ambient-ball]
+
+[^fixed-marginal-ambient-ball]: Leonid Gurvits and Howard Barnum, *Largest separable balls around the maximally mixed bipartite quantum state*, Phys. Rev. A 66 (2002), 062311, Corollary 3. In dimension $D$, its Frobenius radius in the trace-one affine space is $1/\sqrt{D(D-1)}$. [Paper](https://doi.org/10.1103/PhysRevA.66.062311) · [Full text](https://arxiv.org/pdf/quant-ph/0204159#page=5)
