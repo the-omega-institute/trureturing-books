@@ -208,6 +208,27 @@ If the estimate failed, a violating sequence would have a subsequence with disti
 The full proof is checked by the Lean kernel.
 :::
 
+## The next term at large negative offsets
+
+When $L=-\ell$ and $\ell$ is large, the profile is concentrated near the cut. The quadratic energy along the cut determines the leading term, and the shift of the weight across each section contributes to its first correction.
+
+::: {.theorem #thm-app-m-nyman-contact-active-cubic title="Cubic correction to the tilted contact profile" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveCubic.contact_profile_active_cubic"}
+For $H,D,G_0>0$ and $k\in\mathbb R$, use the profile $\Phi$ defined above. Then
+$$
+\lim_{\ell\to+\infty}\ell^3\left(\Phi(-\ell)-\frac{2k}{G_0H\ell}\right)
+=\frac{k(H+D)(H-D)}{3G_0H^2D^2}.
+$$
+The coefficient vanishes at $H=D$.
+:::
+
+::: proof
+Set $q=v-u$, $B=H+D$, and $m=H/B$. Completing the square gives the section radius $r^2=(1-aq^2-2a\ell q)/B$ and weight $|x+mq|$. Its integral over $-r<x<r$ is $r^2+(mq)^2-(mq-r)_+^2$. The support endpoint $Q$ satisfies $aQ^2+2a\ell Q=1$ and $\ell Q\to1/(2a)$. The quadratic identity gives the polynomial contribution. The term subtracted near the endpoint has height at most $(mQ)^2$ and support length at most $B(mQ)^2/(2a\ell)$, so its integral is $O(\ell^{-5})$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Along a scale path with $\kappa=-\ell\to-\infty$, transferring the coefficient to the normalized disagreement volume requires an $o(\ell^{-3})$ error between that volume and $\Phi(\kappa)$. The uniform estimate above gives $o(\ell^{-1})$.
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
