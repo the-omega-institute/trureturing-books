@@ -224,24 +224,25 @@ The three-level state arrives late but does reach the wall; once the two-level w
 The two-record triangle controls a single pair of angle budgets. Three orthogonal records already give a different constraint. If their required overlaps with the anchor are $4/5$, $3/5$, and $1/5$, the sum of squared overlaps exceeds one. Each pair alone can meet its thresholds. The obstruction appears when all three shadows are cast by the same unit vector.
 
 ::: {.theorem #thm-unequal-record-angle-budgets title="Exact feasibility of simultaneous record-angle budgets" lean="D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.record_overlap_feasibility"}
-For a finite family of records $m_i$, let $c_i=\cos\alpha_i$ be the smallest allowed overlap with the common unit anchor, where $\alpha_i\in[0,\pi/2]$ is the angle cap for record $i$. Suppose distinct records can have overlap magnitude at most $\gamma$ with $0\le\gamma<1$. Write $d=1-\gamma$. The attainable angle budgets are exactly those for which
+Let $n$ be a nonnegative integer, let $c_i\in[0,1]$ for $1\le i\le n$, and let $0\le\gamma<1$. An angle cap $\alpha_i\in[0,\pi/2]$ corresponds to the overlap magnitude lower bound $c_i=\cos\alpha_i$. Write $d=1-\gamma$ and $(x)_+=\max(x,0)$. The equation $dt=\gamma\sum_i(c_i-t)_+$ has a unique solution $t\in[0,1]$. With this cutoff, the inequality
 $$
-dt=\gamma\sum_i(c_i-t)_+,\qquad
-Q=\frac{1}{d}\sum_i c_i(c_i-t)_+\le1.
+Q=\frac{1}{d}\sum_i c_i(c_i-t)_+\le1
 $$
-Here $(x)_+=\max(x,0)$, and the scalar equation has a unique solution $t\in[0,1]$. Any admissible family in a complex inner product space satisfies this test. Conversely, whenever the test holds, a realization exists in $\mathbb C^{\max(1,n)}$. For an empty family this leaves one dimension for the unit anchor.
+holds if and only if there exist a unit anchor $a$ and $n$ unit records $m_i$ in the complex Euclidean space $\mathbb C^{\max(1,n)}$ with $\lvert\langle a,m_i\rangle\rvert\ge c_i$ for every $i$ and $\lvert\langle m_i,m_j\rangle\rvert\le\gamma$ for every $i\ne j$. For an empty family, $t=Q=0$ and the one-dimensional space accommodates the unit anchor.
 :::
 
 ::: proof
-Both sides are continuous. As $t$ increases, the left side increases strictly and the right side is nonincreasing. The left side is no larger at $0$ and no smaller at $1$. Hence there is a unique cutoff. Set $w_i=(c_i-t)_+/d$. Align each record's phase with the anchor and form the real weighted sum $x=\sum_i w_i m_i$. The squared norm has diagonal contribution $\sum_i w_i^2$. Its remaining terms are bounded by $\gamma\sum_{i\ne j}w_iw_j$. Cauchy–Schwarz gives $Q\le\|x\|$. In the [weighted overlap bound](lean:D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.weighted_record_overlap_bound), these estimates combine as
+Both sides of the cutoff equation are continuous. As $t$ increases, the left side increases strictly and the right side is nonincreasing. The left side is no larger at $0$ and no smaller at $1$. Hence there is a unique cutoff. Set $w_i=(c_i-t)_+/d$. Align each record's phase with the anchor and form the real weighted sum $x=\sum_i w_i m_i$. The squared norm has diagonal contribution $\sum_i w_i^2$. Its remaining terms are bounded by $\gamma\sum_{i\ne j}w_iw_j$. Cauchy–Schwarz gives $Q\le\|x\|$, so
 $$
-\|x\|^2\le d\sum_i w_i^2+\gamma\Bigl(\sum_i w_i\Bigr)^2
+Q^2\le\|x\|^2\le d\sum_i w_i^2+\gamma\Bigl(\sum_i w_i\Bigr)^2
 =\sum_i w_i(dw_i+t)=Q.
 $$
-The last equality holds since each positive weight has $dw_i+t=c_i$. It follows that $Q^2\le Q$.
+The last equality holds since each positive weight has $dw_i+t=c_i$. Since $Q\ge0$, this gives $Q\le1$.
 
 To realize feasible budgets, choose records with Gram matrix $dI+\gamma\mathbf{1}\mathbf{1}^{\mathsf T}$. In dimension $m=\max(1,n)$, the records are $m_i=\sqrt d\,e_i+\beta\mathbf{1}$, with $\beta=(\sqrt{d+m\gamma}-\sqrt d)/m$. For this family $x$ has squared norm $Q$ and overlap $\max(c_i,t)$ with record $i$. When $0<Q\le1$, normalize $x$ to obtain an anchor that meets all thresholds. When $Q=0$, the thresholds are zero and any unit anchor works. The full proof is checked by the Lean kernel.
 :::
+
+In any complex inner product space, a unit anchor and unit records satisfying the same overlap inequalities must have $Q\le1$. With the cutoff weights $w_i$, the quadratic expression above equals $Q$, so $Q^2\le Q$ by the [weighted overlap bound](lean:D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.weighted_record_overlap_bound).
 
 At $\gamma=0$ this is the orthogonal shadow budget $\sum_i c_i^2\le1$. At $\gamma=1$, coincident records and anchor meet every budget. If all $c_i=c$ and $n\ge1$, the test reduces to $n(c^2-\gamma)\le1-\gamma$. Unequal thresholds matter even with two records. At $\gamma=1/2$ and $(c_1,c_2)=(1,0)$ we get $t=1/2$ and $Q=1$. The anchor can coincide with the first record and have overlap $1/2$ with the second. The positive part in the test reflects that the second record may exceed its threshold.
 
