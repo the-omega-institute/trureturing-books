@@ -14648,6 +14648,119 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "spacetime-quotient-remainder-crt-euclid-sandbox",
+      "code": "OMEGA//SPACETIME-QR",
+      "title": "时空的商余创生 · 中国剩余晶格、欧几里得时钟与质量余数喉道",
+      "title_en": "Quotient–Remainder Spacetime · CRT Lattice, Euclidean Clock and Mass-Remainder Throat",
+      "summary": "比较互素模铺满的余数晶格与非互素模留下的空格，转动投影切刀观察复合次序造成的余数差。沿欧几里得递推逐拍除法，再查看凯莱参数如何分配单位被除数，以及质量余数与引力时间商的 64 槽示意。",
+      "summary_en": "Compare the full lattice for coprime moduli with the empty cells for non-coprime moduli, and tilt a projection blade to see how composition order changes the remainder. Step through the Euclidean recurrence, split a unit dividend using the Cayley parameter, and explore a 64-slot model of the mass remainder and gravitational time quotient.",
+      "path": "spacetime-quotient-remainder-crt-euclid-sandbox/",
+      "thumbnail": "spacetime-quotient-remainder-crt-euclid-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.22",
+      "presets": [
+        "crt-coprime-60-spatial-remainder-lattice",
+        "commuting-orthogonal-vs-tilted-45deg-slices",
+        "euclidean-continued-fraction-55-34-clock",
+        "sr-constant-dividend-cayley-budget",
+        "gr-mass-congestion-and-klein-throat-flip"
+      ],
+      "preset_titles": {
+        "crt-coprime-60-spatial-remainder-lattice": {
+          "zh": "两两互素的余数晶格：60 个 u 落进 60 格；非互素 (2, 4, 6) 只剩 12 格、36 格无解",
+          "en": "The pairwise-coprime remainder lattice: 60 values of u fill 60 cells; non-coprime (2, 4, 6) keeps 12 cells and leaves 36 empty"
+        },
+        "commuting-orthogonal-vs-tilted-45deg-slices": {
+          "zh": "正交切刀两种次序都余 (0, 0, 3)；斜切 45° 后余数差 ΔR = (−1, 1, 0)",
+          "en": "Orthogonal blades leave (0, 0, 3) in either order; tilted by 45° they leave ΔR = (−1, 1, 0)"
+        },
+        "euclidean-continued-fraction-55-34-clock": {
+          "zh": "辗转相除时钟：(55, 34) 一拍一拍走满 8 拍，余数逐拍升为除数",
+          "en": "The Euclidean clock: (55, 34) runs all 8 beats, each remainder becoming the next divisor"
+        },
+        "sr-constant-dividend-cayley-budget": {
+          "zh": "恒定被除数：凯莱参数 u 把单位被除数分给固有时的商与空间位移的余",
+          "en": "A constant dividend: the Cayley parameter u splits the unit dividend into a proper-time quotient and a spatial remainder"
+        },
+        "gr-mass-congestion-and-klein-throat-flip": {
+          "zh": "质量余数挤占时间商带宽，余核 8 穿过喉道展开为 8 × 8 = 64（MODEL）",
+          "en": "The mass remainder crowds out the time quotient, and the core 8 crosses the throat into 8 × 8 = 64 (MODEL)"
+        }
+      },
+      "tags": [
+        "中国剩余定理",
+        "正交投影",
+        "辗转相除",
+        "凯莱分账",
+        "史瓦西喉道"
+      ],
+      "tags_en": [
+        "Chinese remainder theorem",
+        "Orthogonal projection",
+        "Euclidean algorithm",
+        "Cayley split",
+        "Schwarzschild throat"
+      ],
+      "theory": [
+        {
+          "label": "§38.22 · 时空的商余创生",
+          "label_en": "§38.22 · Quotient–Remainder Spacetime",
+          "href": "../zh/ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.html#sec-ch38-spacetime-as-quotient-remainder-crt-and-euclidean-clock",
+          "href_en": "../en/ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.html#sec-ch38-spacetime-as-quotient-remainder-crt-and-euclidean-clock"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S0/Certificates/MinkowskiNullConeRigidity.null_cone_spatial_rigidity"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
