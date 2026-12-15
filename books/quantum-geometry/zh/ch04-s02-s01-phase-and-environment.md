@@ -159,7 +159,7 @@ $$
 ::: proof
 对满足 $0<\varepsilon<1$ 的纯联合态，向量在 $P$ 与 $I-P$ 的像中都有非零分量。若 $\varepsilon=0$，联合态等于参考乘积态。若 $\varepsilon=1$，两个态的环境支撑正交，故 $\delta=1$。在中间情形，以两个归一化分量为基。在两个分量张成的空间中，$X-PXP$ 的对角元为 $0,\varepsilon$，副对角元的模为 $\sqrt{\varepsilon(1-\varepsilon)}$，故迹范数为 $\sqrt{4\varepsilon-3\varepsilon^2}$。减去半正定修正项 $(\sigma-\Tr_{\mathrm E}(PXP))\otimes p$ 至多再添它的迹 $\varepsilon$。若系统只有一维，直接比较纯态与参考态，差的对角元为 $-\varepsilon,\varepsilon$，迹范数为 $2\sqrt{\varepsilon}$。利用凹性和纯态分解，两种界都延伸到混态。
 
-构造可达点时，若两个维数均至少为二，取正交归一的系统向量 $s_0,s_1$ 和环境单位向量 $b\perp a$。令 $X$ 在 $s_0\otimes a,s_1\otimes b$ 上的对角元为 $1-\varepsilon,\varepsilon$，交叉项为实数 $0\le c\le\sqrt{\varepsilon(1-\varepsilon)}$。这个族的实际系统边缘态恒定。差算子在 $s_1\otimes a$ 上还有一个对角元 $-\varepsilon$，故 $\delta=(\varepsilon+\sqrt{\varepsilon^2+4c^2})/2$。系统只有一维时，构造中只用一个系统向量，得到 $\delta=\sqrt{\varepsilon^2+c^2}$。完整证明由 Lean 内核核验。
+构造可达点时，若两个维数均至少为二，取正交归一的系统向量 $s_0,s_1$ 和环境单位向量 $b\perp a$。令 $X$ 在 $s_0\otimes a,s_1\otimes b$ 上的对角元为 $1-\varepsilon,\varepsilon$，交叉项为实数 $0\le c\le\sqrt{\varepsilon(1-\varepsilon)}$。这个族的实际系统边缘态恒定。差算子在 $s_1\otimes a$ 上还有一个对角元 $-\varepsilon$，故 $\delta=(\varepsilon+\sqrt{\varepsilon^2+4c^2})/2$。系统只有一维时，构造中只用一个系统向量，得到 $\delta=\sqrt{\varepsilon^2+c^2}$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-near-pure-environment-lower-equality title="最小缺陷的等号条件" lean="D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance.lower_endpoint"}
@@ -167,7 +167,7 @@ $$
 :::
 
 ::: proof
-测量环境是否离开参考射线给出 $\delta\ge\varepsilon$。若该测量达到迹距离，差算子的正部和负部分别支撑在 $I-P$ 和 $P$ 上。若交叉块为零，正、负两块的迹的绝对值均为 $\varepsilon$。完整证明由 Lean 内核核验。
+测量环境是否离开参考射线给出 $\delta\ge\varepsilon$。若该测量达到迹距离，差算子的正部和负部分别支撑在 $I-P$ 和 $P$ 上。若交叉块为零，正、负两块的迹的绝对值均为 $\varepsilon$。完整证明由 Lean 内核检查。
 :::
 
 一般情形的上界也可由 Regula、Lami 和 Datta 的投影估计导出。若测得各输入步的漏出布居 $\varepsilon_k$，可将上端点代入第 2 项，作为各 $\delta_k$ 的上界。[^near-pure-gentle-projection]
