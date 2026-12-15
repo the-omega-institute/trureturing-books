@@ -183,3 +183,27 @@ $$
 :::
 
 这里的法向尺度 $s^2/d$ 小于切向尺度 $s$。当 $d/s$ 保持有限时，截线和乘子的效应由[@thm-app-m-nyman-contact-finite-relative]给出。
+
+## 跨越接触阈值的一致近似
+
+沿同一条移动上限路径，偏移可以随尺度在接触阈值两侧来回变动。每个尺度上的相对偏移同时决定截线的位置与接触项的强度。
+
+::: {.theorem #thm-app-m-nyman-contact-uniform-profile title="有符号分歧体积的一致近似" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchUniformProfile.uniform_contact_branch_profile"}
+固定同一径向根与权重 $(1,0,t^5)$。存在局部接触曲线 $W_*$，它在零点具有 $C^2$ 正则性且满足 $W_*(0)=k$。当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，Hessian 下确界可达到。所有达到下确界的参考方向共享同一对恢复深度，其中上深度恰在 $W\le W_*(t)$ 时等于 1。对偏移 $W$ 和正数 $s$，令 $E$ 为两支严格门在阈值 $Q+s^2t^2$ 下的有符号分歧集。记 $\kappa=(W-W_*(t))/s$、$H=5A$、$a=HD/(H+D)$ 与 $x_+=\max(0,x)$，定义
+$$
+\Phi(L)=\frac{8Dk}{G_0}\int_{\{u-v\le L_+,\ Hu^2+Dv^2+2a(-L)_+(v-u)<1\}} |v|\,du\,dv.
+$$
+对每个 $\eta>0$，存在 $\delta>0$，使得只要 $0<t,s<\delta$ 且 $|W-k|<\delta$，每个达到 Hessian 下确界的参考方向都满足
+$$
+(1+(-\kappa)_+)\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(\kappa)\right|<\eta.
+$$
+这里的体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+积分的可行侧上接触项非负，因此两个二次项将坐标限制在固定矩形内。截线和能量等值线的面积为零，支配收敛给出 $\Phi$ 在有限 $L$ 处的连续性。若 $L\ge\sqrt{1/H+1/D}$，截线已包含整椭圆，故 $\Phi(L)=32k/(3G_0\sqrt H)$。若 $L=-\ell$ 且 $\ell\to+\infty$，代入 $v=u+z/\ell$ 得到极限区域 $z\ge0$、$(H+D)u^2+2az<1$，从而 $\ell\Phi(-\ell)\to2k/(G_0H)$。
+
+若估计失败，可从反例序列中抽取子列，使尺度互异并趋于零，相对偏移趋于有限值或某一端无穷。前三个极限用极小点的上深度刻画同一条接触曲线。在未取样的正尺度取 $s=t^2$。有限极限为 $L$ 时令偏移差为 $Lt^2$，趋于两端无穷时分别取 $\pm t$，并选取达到下确界的参考方向。补全后的路径沿用子列上的取值，并保持同一个相对偏移极限。相应的体积极限与积分极限迫使子列上的加权误差趋于零。负端的两个极限都已含因子 $-\kappa$，剩余因子为 $1+1/(-\kappa)\to1$。
+
+完整证明由 Lean 内核检查。
+:::

@@ -183,3 +183,27 @@ The full proof is checked by the Lean kernel.
 :::
 
 The normal scale $s^2/d$ is smaller than the tangential scale $s$. The finite-rate limit in [@thm-app-m-nyman-contact-finite-relative] describes the regime where $d/s$ stays finite.
+
+## A uniform profile across the contact threshold
+
+Along a path, the same moving cap can be above the contact threshold at some scales and below it at others. At each scale, the relative offset determines both the position of the cut and the strength of the contact term.
+
+::: {.theorem #thm-app-m-nyman-contact-uniform-profile title="Uniform approximation of the signed disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchUniformProfile.uniform_contact_branch_profile"}
+Fix the same radial root and weights $(1,0,t^5)$. There is a local contact curve $W_*$ that is $C^2$ at zero and satisfies $W_*(0)=k$. For $(t,W)$ near $(0,k)$ with $t>0$, the Hessian infimum is attained. All attaining references share the same restored depth pair, whose upper depth equals 1 exactly when $W\le W_*(t)$. For offset $W$ and positive $s$, use the two strict gates at $Q+s^2t^2$ and let $E$ be their disagreement set in signed coordinates. Write $\kappa=(W-W_*(t))/s$, $H=5A$, $a=HD/(H+D)$ and $x_+=\max(0,x)$. Define
+$$
+\Phi(L)=\frac{8Dk}{G_0}\int_{\{u-v\le L_+,\ Hu^2+Dv^2+2a(-L)_+(v-u)<1\}} |v|\,du\,dv.
+$$
+For every $\eta>0$ there is $\delta>0$ such that whenever $0<t,s<\delta$ and $|W-k|<\delta$, every reference attaining the Hessian infimum satisfies
+$$
+(1+(-\kappa)_+)\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(\kappa)\right|<\eta.
+$$
+The volume is Lebesgue measure in the signed coordinates.
+:::
+
+::: proof
+The contact term in the integral is nonnegative on its feasible side. The quadratic terms therefore bound both coordinates in a fixed rectangle. The cut line and energy level have area zero, so dominated convergence gives continuity of $\Phi$ at finite $L$. For $L\ge\sqrt{1/H+1/D}$ the cut contains the whole ellipse and $\Phi(L)=32k/(3G_0\sqrt H)$. For $L=-\ell$ with $\ell\to+\infty$, the substitution $v=u+z/\ell$ gives the limiting region $z\ge0$, $(H+D)u^2+2az<1$ and $\ell\Phi(-\ell)\to2k/(G_0H)$.
+
+If the estimate failed, a violating sequence would have a subsequence with distinct scales tending to zero and relative offsets tending to a finite value or to one of the two infinities. The three preceding limits characterize the same contact curve by the upper depth of the minimizer. At unsampled positive scales, fill in $s=t^2$ and the offset difference $W-W_*(t)=Lt^2$ for a finite limit $L$, or $\pm t$ for the respective infinite limits. Choose a minimizing reference there. The resulting path has the same limiting regime and agrees with the samples. The corresponding volume limit and profile limit force the weighted error on the subsequence to tend to zero. In the negative tail the two limits already include the factor $-\kappa$, and the remaining factor is $1+1/(-\kappa)\to1$.
+
+The full proof is checked by the Lean kernel.
+:::
