@@ -207,3 +207,35 @@ $$
 
 完整证明由 Lean 内核检查。
 :::
+
+## 精确饱和阈值与相对误差
+
+::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
+对 $H,D,k,G_0>0$，沿用[@thm-app-m-nyman-contact-uniform-profile]的积分 $\Phi$，其中 $a=HD/(H+D)$。若 $L<M$，则
+$$
+\Phi(L)=\Phi(M)\quad\Longleftrightarrow\quad L\ge\sqrt{1/H+1/D}.
+$$
+:::
+
+::: proof
+可行区域随偏移扩大。若 $L<0$，可取 $u=0$ 和适当的 $v>0$，使两种偏移下的倾斜能量分居 $1$ 的两侧。若 $0\le L<\sqrt{1/H+1/D}$，沿 $(1/H,-1/D)$ 方向取椭圆内且严格介于两道截线之间的一点。两种选法都在较大偏移新增的区域中给出一块密度非零、面积为正的开集。到达截断阈值后，两个积分区域都是整椭圆。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-app-m-nyman-contact-relative-error title="有符号分歧体积的一致相对误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.uniform_contact_branch_relative_error"}
+固定同一径向根和权重 $(1,0,t^5)$。存在局部接触曲线 $W_*$，它在零点具有 $C^2$ 正则性且满足 $W_*(0)=k$。当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，Hessian 下确界可达到。每个达到下确界的参考方向都具有同一对恢复深度，其中上深度恰在 $W\le W_*(t)$ 时等于 $1$。对每个实数 $L$，积分 $\Phi(L)$ 均为正。
+
+对每个 $\eta>0$，存在 $\delta>0$，使得只要 $0<t,s<\delta$ 且 $|W-k|<\delta$，每个达到下确界的参考方向都满足
+$$
+\left|\frac{\operatorname{vol}(E)}{ts^3\Phi(\kappa)}-1\right|<\eta,
+\qquad \kappa=\frac{W-W_*(t)}{s}.
+$$
+这里 $Q$ 是当前 $(t,W)$ 下的 Hessian 下确界。使用阈值 $Q+s^2t^2$ 的两支严格门定义有符号分歧集 $E$，其体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+每个有限偏移都有密度为正的开区域。偏移有下界时，积分的单调性给出该下界处的正积分值。偏移充分负时，利用 $(-L)\Phi(L)\to2k/(G_0H)$ 得到正下界。这两段给出 $(1+(-L)_+)\Phi(L)$ 的统一正下界。把[@thm-app-m-nyman-contact-uniform-profile]的加权误差除以同一归一化积分，便得到相对误差估计。
+
+完整证明由 Lean 内核检查。
+:::
