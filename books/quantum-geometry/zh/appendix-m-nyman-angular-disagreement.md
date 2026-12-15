@@ -229,6 +229,22 @@ $$
 
 沿满足 $\kappa=-\ell\to-\infty$ 的尺度路径，要使归一化分歧体积继承同一系数，还需证明该体积与 $\Phi(\kappa)$ 的误差为 $o(\ell^{-3})$。上节的一致估计给出 $o(\ell^{-1})$。
 
+::: {.theorem #thm-app-m-nyman-contact-active-quintic title="倾斜接触剖面的五阶修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveQuintic.contact_profile_active_quintic"}
+令 $H,D>0$，$k,G_0\in\mathbb R$，按 Lean 的实数除法约定零分母时商为零。记 $c_3=k(H+D)(H-D)/(3G_0H^2D^2)$。则
+$$
+\lim_{\ell\to+\infty}\ell^5\left(\Phi(-\ell)-\frac{2k}{G_0H\ell}-\frac{c_3}{\ell^3}\right)
+=\frac{k(H+D)^2(3D^2-6HD-H^2)}{24G_0H^3D^4}.
+$$
+:::
+
+::: proof
+利用支集方程 $aQ^2+2a\ell Q=1$ 展开剖面的多项式积分。对上端点的截去项作换元 $z=\ell^3(Q-q)$，便得到固定有界区间上的积分。重缩放被积函数趋于 $(m/(2a)-\sqrt{2az/B})_+^2$。该函数的积分为 $Bm^4/(192a^5)$，从多项式项的五阶系数中扣除这一贡献，再乘以 $8Dk/G_0$。
+
+完整证明由 Lean 内核核验。
+:::
+
+代入 $H=D$，三阶系数为零，五阶系数化为 $-2k/(3G_0H^3)$。在体积模型中 $G_0>0$。若要沿尺度路径将五阶系数用于归一化分歧体积，体积与剖面之差须为 $o(\ell^{-5})$。
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
