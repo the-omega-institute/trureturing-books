@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fbe240ce1a8d0851bc74b39cbb6605b4b26f464c",
-  "pinned_at": "2026-12-15T13:25:57Z",
+  "commit": "cda7eabf659ebd35495cd3c08032b482729e0851",
+  "pinned_at": "2026-12-15T14:13:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -47531,6 +47531,32 @@
       "statement_id": "sha256:1578904958bbda38f619d5d78268fce5f429b5a679843566634600182858f31b",
       "line": 340,
       "signature": "theorem result {m : ℕ} (hm : 3 ≤ m) : (∃ (n : ℕ) (U : Matrix (Fin 3) (Fin m) ℤ), 0 < n ∧ (∀ j, ∑ i, U i j ^ 2 = (n : ℤ)) ∧ (3 : ℤ) • (U * U.transpose) = ((m : ℤ) * (n : ℤ)) • (1 : Matrix (Fin 3) (Fin 3) ℤ)) ↔ m≠5 ∧ m≠7 ∧ m≠10 ∧ m≠13",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.record_overlap_feasibility": {
+      "module": "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility",
+      "name": "D5.S3.QuantumBounds.FubiniStudyRecordFeasibility.record_overlap_feasibility",
+      "kind": "theorem",
+      "statement_id": "sha256:b8ff5d52171f38f5e683c689c15201d55ac5ac72139f5612516f8a72b0bd3bd1",
+      "line": 188,
+      "signature": "theorem record_overlap_feasibility {n : ℕ} (γ : ℝ) (c : Fin n → ℝ) (hγ₀ : 0 ≤ γ) (hγ₁ : γ < 1) (hc : ∀ i, c i ∈ Set.Icc (0 : ℝ) 1) : ∃! t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 ∧ (1 - γ) * t = γ * ∑ i, max (c i - t) 0 ∧ ((∑ i, c i * (max (c i - t) 0 / (1 - γ))) ≤ 1 ↔ ∃ (a : EuclideanSpace ℂ (Fin (max 1 n))) (v : Fin n → EuclideanSpace ℂ (Fin (max 1 n))), ‖a‖ = 1 ∧ (∀ i, ‖v i‖ = 1) ∧ (∀ i, c i ≤ ‖inner ℂ a (v i)‖) ∧ ∀ i j, i ≠ j → ‖inner ℂ (v i) (v j)‖ ≤ γ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.weighted_record_overlap_bound": {
+      "module": "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility",
+      "name": "D5.S3.QuantumBounds.FubiniStudyRecordFeasibility.weighted_record_overlap_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b8ff5d52171f38f5e683c689c15201d55ac5ac72139f5612516f8a72b0bd3bd1",
+      "line": 47,
+      "signature": "theorem weighted_record_overlap_bound (γ : ℝ) (c w : ι → ℝ) (a : E) (v : ι → E) (ha : ‖a‖ = 1) (hv : ∀ i, ‖v i‖ = 1) (hc : ∀ i, 0 ≤ c i) (hbudget : ∀ i, c i ≤ ‖inner ℂ a (v i)‖) (hw : ∀ i, 0 ≤ w i) (hcap : ∀ i j, i ≠ j → ‖inner ℂ (v i) (v j)‖ ≤ γ) : (∑ i, c i * w i) ^ 2 ≤ (1 - γ) * (∑ i, w i ^ 2) + γ * (∑ i, w i) ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

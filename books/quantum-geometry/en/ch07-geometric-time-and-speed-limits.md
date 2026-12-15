@@ -15,6 +15,8 @@ Why does one and the same universe wear two such different faces of time? This c
 1. **Quantum time is oriented bivector area**: The infinitesimal generator $G = -(i/\hbar)H_{\mathrm{op}}$ of any norm-preserving unitary flow $U(t) = \exp\bigl((-it/\hbar)H_{\mathrm{op}}\bigr)$ is necessarily **skew-adjoint** ($G^* = -G$); what the Hamiltonian $H_{\mathrm{op}} = i\hbar G$ measures is the **rate at which bivector rotation area is swept per unit time**;
 2. **Classical time is the one-dimensional idempotent projection line**: Only when an observer intercepts that sweeping area with an idempotent projector $P^2 = P$ — crossing a $90^\circ$ orthogonal wall ($\langle m_0, m_1\rangle = 0$) to register an unmistakable discrete tick — does continuous two-dimensional quantum area condense into a sequential one-dimensional timeline! (These two items are this book's readings, not the conclusion of any Lean theorem; the record-time lower bound below also takes two displacement bounds as hypotheses.)
 
+When several records share one anchor, their angular budgets also obey a joint scalar condition in [Section 7.2](#sec-quantum-speed-limit).
+
 ::: {.figure src="ch07-overview"}
 **Figure 7.** The chapter at a glance. Panel I: an amber arrow turns from $m_0$ to the perpendicular $m_1$, sweeping a magenta quarter disc; its two end points are two ticks. Panel II: against the turning angle $\omega t$, the grey dashed curve is the chance of still reading $\lvert 0\rangle$ when nobody looks, and the cyan curve the chance when $\lvert 0\rangle$ is measured $4$ times, with $0.531$ left at $180^\circ$. Panel III: the deposit $D_{\mathrm{freeze}} = \Delta E_{\mathrm{pass}} - \Delta S/\beta$ against the inverse temperature $\beta$, negative (magenta) left of $\beta_c$ and positive (cyan) to its right.
 :::
@@ -217,6 +219,33 @@ The three-level state arrives late but does reach the wall; once the two-level w
 **Uneven weights: the wall is out of reach.** Weight angle $\alpha = 30^\circ$: on the left a long cyan arrow of $0.75$ and a short one of $0.25$ never cancel, and the amber dot comes no closer to the magenta centre than $0.5 = \lvert\cos 2\alpha\rvert$. On the right the angle rises to $2\alpha = 60^\circ$ at most and never touches the magenta wall.
 :::
 
+### 7.2.1 When unequal angle budgets can be met together {#sec-unequal-record-angle-budgets}
+
+The two-record triangle controls a single pair of angle budgets. Three orthogonal records already give a different constraint. If their required overlaps with the anchor are $4/5$, $3/5$, and $1/5$, the sum of squared overlaps exceeds one. Each pair alone can meet its thresholds. The obstruction appears when all three shadows are cast by the same unit vector.
+
+::: {.theorem #thm-unequal-record-angle-budgets title="Exact feasibility of simultaneous record-angle budgets" lean="D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.record_overlap_feasibility"}
+For a finite family of records $m_i$, let $c_i=\cos\alpha_i$ be the smallest allowed overlap with the common unit anchor, where $\alpha_i\in[0,\pi/2]$ is the angle cap for record $i$. Suppose distinct records can have overlap magnitude at most $\gamma$ with $0\le\gamma<1$. Write $d=1-\gamma$. The attainable angle budgets are exactly those for which
+$$
+dt=\gamma\sum_i(c_i-t)_+,\qquad
+Q=\frac{1}{d}\sum_i c_i(c_i-t)_+\le1.
+$$
+Here $(x)_+=\max(x,0)$, and the scalar equation has a unique solution $t\in[0,1]$. Any admissible family in a complex inner product space satisfies this test. Conversely, whenever the test holds, a realization exists in $\mathbb C^{\max(1,n)}$. For an empty family this leaves one dimension for the unit anchor.
+:::
+
+::: proof
+Both sides are continuous. As $t$ increases, the left side increases strictly and the right side is nonincreasing. The left side is no larger at $0$ and no smaller at $1$. Hence there is a unique cutoff. Set $w_i=(c_i-t)_+/d$. Align each record's phase with the anchor and form the real weighted sum $x=\sum_i w_i m_i$. The squared norm has diagonal contribution $\sum_i w_i^2$. Its remaining terms are bounded by $\gamma\sum_{i\ne j}w_iw_j$. Cauchy–Schwarz gives $Q\le\|x\|$. In the [weighted overlap bound](lean:D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.weighted_record_overlap_bound), these estimates combine as
+$$
+\|x\|^2\le d\sum_i w_i^2+\gamma\Bigl(\sum_i w_i\Bigr)^2
+=\sum_i w_i(dw_i+t)=Q.
+$$
+The last equality holds since each positive weight has $dw_i+t=c_i$. It follows that $Q^2\le Q$.
+
+To realize feasible budgets, choose records with Gram matrix $dI+\gamma\mathbf{1}\mathbf{1}^{\mathsf T}$. In dimension $m=\max(1,n)$, the records are $m_i=\sqrt d\,e_i+\beta\mathbf{1}$, with $\beta=(\sqrt{d+m\gamma}-\sqrt d)/m$. For this family $x$ has squared norm $Q$ and overlap $\max(c_i,t)$ with record $i$. When $0<Q\le1$, normalize $x$ to obtain an anchor that meets all thresholds. When $Q=0$, the thresholds are zero and any unit anchor works. The full proof is checked by the Lean kernel.
+:::
+
+At $\gamma=0$ this is the orthogonal shadow budget $\sum_i c_i^2\le1$. At $\gamma=1$, coincident records and anchor meet every budget. If all $c_i=c$ and $n\ge1$, the test reduces to $n(c^2-\gamma)\le1-\gamma$. Unequal thresholds matter even with two records. At $\gamma=1/2$ and $(c_1,c_2)=(1,0)$ we get $t=1/2$ and $Q=1$. The anchor can coincide with the first record and have overlap $1/2$ with the second. The positive part in the test reflects that the second record may exceed its threshold.
+
+The common anchor constrains which record configurations are possible. The next section follows one evolving state and asks how repeated measurements change its trajectory.
 
 ## 7.3 The Quantum Zeno Effect: Exterior-Area Evolution Frozen by High-Frequency Inner-Product Measurements {#sec-quantum-zeno-effect}
 
