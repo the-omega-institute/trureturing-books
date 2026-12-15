@@ -133,7 +133,7 @@ $$
 $$
 q_k=\sum_{j=0}^{r-1}\binom Nk\lambda_j^k(1-\lambda_j)^{N-k}p_j.
 $$
-两个分支可交换。同样含有 $k$ 次成功的结果串具有同一概率，合并这些结果串即得上式。[Haapasalo、Heinosaari 与 Kuramochi，第 6.2 节](https://arxiv.org/pdf/1603.04271#page=10)
+两个分支可交换。同样含有 $k$ 次成功的结果串具有同一概率，合并这些结果串即得上式。[^binary-luders-repeated-measurement]
 
 ::: {.theorem #thm-binary-luders-informative-length title="首次可辨识的重复次数" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.informative_length"}
 成功次数分布能唯一确定任意谱权重，当且仅当 $N+1\ge r$。若 $N+1<r$，则有两组支撑不交的谱权重给出同一次数分布。标量效应只有一个谱值，零次测量已经足够。
@@ -186,7 +186,7 @@ $$
 两点谱只有一对相邻列，其距离等于谱间隙的倒数。对于三点谱，由系数公式算得两对相邻列距离的共同分母是 $2(b-a)(c-b)$，分子分别为 $a+c$ 与 $2-a-c$。取较大者便得到分子 $1+|a+c-1|$。完整证明由 Lean 内核检查。
 :::
 
-因此，即使重复次数已足以唯一恢复谱权重，谱间隙仍决定误差会放大多少。
+即使重复次数已足以唯一恢复谱布居，恢复仍可能放大误差。较小的谱间隙会使误差放大得更多。
 
 [^binary-luders-repeated-measurement]: Erkka Haapasalo、Teiko Heinosaari 与 Yui Kuramochi，*Saturation of repeated quantum measurements*，J. Phys. A 49（2016），33LT01，第 6.2 节式（25）及定理 2 的证明。[期刊](https://doi.org/10.1088/1751-8113/49/33/33LT01) · [全文](https://arxiv.org/pdf/1603.04271#page=10)
 

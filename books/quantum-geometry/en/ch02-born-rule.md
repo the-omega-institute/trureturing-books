@@ -186,7 +186,7 @@ $$
 With two nodes, the single adjacent column distance is the reciprocal gap. With three nodes, the coefficient formula gives adjacent distances with common denominator $2(b-a)(c-b)$ and numerators $a+c$ and $2-a-c$. Their maximum has numerator $1+|a+c-1|$. The full proof is checked by the Lean kernel.
 :::
 
-Even when there are enough repetitions to recover the spectral populations uniquely, the spectral gaps determine how much error can grow.
+Unique recovery can still amplify errors. Small spectral gaps can increase that amplification.
 
 [^binary-luders-repeated-measurement]: Erkka Haapasalo, Teiko Heinosaari, and Yui Kuramochi, *Saturation of repeated quantum measurements*, J. Phys. A 49 (2016), 33LT01, §6.2, Eq. (25) and the proof of Theorem 2. [Paper](https://doi.org/10.1088/1751-8113/49/33/33LT01) · [Full text](https://arxiv.org/pdf/1603.04271#page=10)
 
