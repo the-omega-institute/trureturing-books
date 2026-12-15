@@ -50,6 +50,10 @@
 
 在本书 **`MODEL` 统一解读**下，尽管第 2 行的 $D_\infty$ 连续态射分支直接由对角行 $p_f$ 实例化式（38.21.1）、第 1 行由 $D_\infty$ 恒等自编码见证自应用（硬件寻址原型即 [`recursive_page_table_walk`](lean:D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk) 的 `lookup root selfSlot = root`）、第 4 行在代码指标配对层经 $s\text{-}m\text{-}n$ 对角化，而第 2 行的度量／投影分支、第 3 行与第 5 行分别借由局部压缩幂等或跨阶段稳定确定性自编译锁定不动点，五者均表现为定义约束从各自状态空间中筛出的自洽不动点余核！
 
+::: {.viz src="lawvere-quotient-remainder-ontology-sandbox" preset="lawvere-fivefold-self-reference-prism" height="500"}
+劳维尔五重自指与局部不动点五棱镜（`OMEGA//QUOTIENT-REM` · `lawvere-fivefold-self-reference-prism`）：在 `MODEL` 综合舞台上并置紫色对角自求值核 $\operatorname{eval}(p, p)$ 与五道自指切面——斯科特恒等自编码见证 $\psi = \psi(\psi)$（配黄金族 $\Delta = 5$）、连续对角码 $p_f$ 与局部压缩／幂等不动点 $f(x^*) = x^*$、`[-1, 1]` 压缩吸引子 $\cos\theta^* = \theta^* \approx 0.739085$、代码级 $s\text{-}m\text{-}n$ 对角化与 `[0, d, b]` 族唯一 `Quine` `[0, 99, 99]` 以及跨阶段稳定自托管核 `B_C* = (64, 0)`（切换无不动点翻转 $\neg x = 1 - x$ 时品红对角线逃逸整张求值表）。
+:::
+
 ---
 
 ## 38.21.2 十五项通用冻结锚点、定义即否定裁剪与“量子 ÷ 定义 = 商 + 余”代数结构 {#sec-ch38-21-2}
@@ -93,6 +97,10 @@
    - **三次色闭合理想 $\mathcal{D}_3(x) = 3x^3 - 1$（强子单态对比夸克禁闭，[§32.10](ch32-s10-cubic-ternary-norm-3x3-confinement-and-lorentz-cone.md)）**：在商环 $\mathcal{R}_3 = \mathbb{Q}[x]/(3x^3 - 1)$（$\deg \mathcal{D}_3 = 3$）中，三夸克／介子重子态 $3x^3 = 1\cdot(3x^3 - 1) + \mathbf{1}$ 留下纯有理零次标量余数 $\mathbf{R} = 1 \in \mathbb{Q}\cdot 1$ 而得以在经典对角槽自由出射；反之含未配对单夸克分量的混合态 $x + 3x^3 = 1\cdot(3x^3 - 1) + (\mathbf{1 + x})$ 留下次数为 $1$ 的非标量余数 $\mathbf{R} = 1 + x \notin \mathbb{Q}\cdot 1$，在本书有理标量单态准入 `MODEL` 公设下永久禁闭于原胞内腔；
    - **零定义与矛盾过定义的两极退化边界**：若完全不立定义（**零理想 $\mathcal{I}_0 = (0)$**，无非零除式），商映射 $\mathbb{Q}[X] \to \mathbb{Q}[X]/(0) \cong \mathbb{Q}[X]$ 不折叠任何自由度，全集停留在无器物分化的纯叠加混沌；反之若定义严苛至自相矛盾而生成**单位理想 $\mathcal{I}_1 = (1)$**（取常数除式 $\mathcal{D}(X) = 1,\; \deg \mathcal{D} = 0$），则 $1$ 整除一切，$\mathcal{Q}(X) = \mathcal{Q}(X)\cdot 1 + \mathbf{0}$ 令**余数恒等坍缩为零 $\mathbf{R} \equiv 0$**（$\mathbb{Q}[X]/(1) \cong \{0\}$），整座实在化为乌有——这从纯交换代数底层揭示了为何一个能承载观察者的宇宙绝不能把量子态除到零余数奇点！
 
+::: {.viz src="lawvere-quotient-remainder-ontology-sandbox" preset="polynomial-ideal-quotient-remainder-slicer" height="500"}
+有理多项式理想带余折叠切割器（`OMEGA//QUOTIENT-REM` · `polynomial-ideal-quotient-remainder-slicer`）：使用 `BigInt` 精确有理算术将紫色输入多项式柱列切分为品红被整除折叠商部 $\mathbf{Q}(X)\mathcal{D}(X)$ 与青色不可约显现余部 $\mathbf{R}(X)$——在腰环理想 $(2X - 1)$ 下 $2 - 3X + 4X^2 + 6X^3$ 一步坍缩出标量余数 $P(\frac{1}{2}) = \frac{9}{4}$，在 $(\eta^3)$ 下截留二阶曲率射流 $1 + 2\eta + 3\eta^2$，在 $(3x^3 - 1)$ 下区分自由强子标量余数 $1$ 与禁闭余式 $1 + x$，并在单位理想 $(1)$ 下显影 $\mathbf{R} \equiv 0$ 坍缩。
+:::
+
 ---
 
 ## 38.21.3 用商余透镜重审 `Klein64` 的 `64 = 7 × 8 + 8` 正余分裂、两段自引 `Quine` 与自举编译器寄生余数检出 {#sec-ch38-21-3}
@@ -114,8 +122,16 @@
 
    对照 [@thm-ch38-lawvere-quine-pinching-divider-quotient-anchors] 第 4 款 [`pinching_hilbert_schmidt_pythagorean`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean) 与 [`pinching_discarded_coherence_mass`](lean:D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass)（以及[§38.19](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)与[§39.10](ch39-s40-gr-qm-geometric-unification-and-purity-curvature-identity.md)），这恰好就是 `Chair44` 与世界算符 $\mathbf{\Omega}_{64}$ 的精确解剖：**商块 $q_+ d_{\mathrm{def}} = 7 \times 8 = 56$**（占 $\frac{7}{8}$）正是承载多路径干涉、在完全捏合去相干下被折叠转记为至多 $S_{\max} = \frac{7}{8}$ 纯度亏损熵账的非对角相融通道；**非零余核 $r_+ = 8$**（占 $\frac{1}{8} = \varepsilon_{\mathrm{self}}$）则是无论去相干如何冲刷都永远除不掉的 $8$ 个对角度规槽与视界最小纯度托底 $\mathcal{P}_{\min} = \frac{1}{8}$！
 
+::: {.viz src="lawvere-quotient-remainder-ontology-sandbox" preset="octarcon-shifted-division-64-eq-7x8-plus-8" height="500"}
+八分弧元正余数移位分裂 `64 = 7 × 8 + 8`（`OMEGA//QUOTIENT-REM` · `octarcon-shifted-division-64-eq-7x8-plus-8`）：三维 $8 \times 8$ 世界算符晶格将 $56 = 7 \times 8$ 座非对角相融桥绘作品红折叠熵商块（占比 $\frac{7}{8}$），将对角脊线上的 $8$ 个经典度规槽绘作青色非零余核（占比 $\frac{1}{8} = \varepsilon_{\mathrm{self}}$），对比标准欧氏整除 $64 = 8 \times 8 + 0$ 的零余坍缩以及 FRACTRAN 门 $\frac{65}{6}$ 上 $12 = 2 \times 6 + 0 \to 130 = 21 \times 6 + 4$ 的余数停机。
+:::
+
 2. **克林两段式自引用字节码虚拟机与装载首字节族 `[0, d, b]` 中唯一三元 `Quine` `[0, 99, 99]` 的充要定理（`手工推导` / `NUM` + `LEAN ✓` + `文献结果`）**：
    把商余标尺对准计算机软件栈底层的自吐代码不动点 `Quine`：在克林第二递归定理（Kleene 1938，`文献结果`；对应冻结语义版 [`code_fixed_point`](lean:D5/S0/Computability/CodeFixedPoint.code_fixed_point)）的经典语法 `Quine` 构造中，程序分为“数据装载字面量段 $A$”与“重引用打印段 $B$”。我们在整数序列 $\mathrm{prog} \in \mathbb{Z}^*$ 上定义确定性两段自引字节码求值器 $\operatorname{evalQuineVM}(\mathrm{prog})$（初态程序计数器 $\mathrm{pc} = 0$、数据寄存器 $\mathrm{reg} = 0$、输出带 $\mathrm{out} = []$）：当 $\mathrm{pc} < \lvert\mathrm{prog}\rvert$ 时，若当前指令 $\mathrm{op} = \mathrm{prog}[\mathrm{pc}]$ 为 `0`（`LOAD_QUOTE_LIT`），则在 $\mathrm{pc} + 1 < \lvert\mathrm{prog}\rvert$ 时装载下一元素入寄存器 $\mathrm{reg} := \mathrm{prog}[\mathrm{pc} + 1]$ 并令 $\mathrm{pc} := \mathrm{pc} + 2$（若 $\mathrm{pc} + 1 = \lvert\mathrm{prog}\rvert$ 则停机）；若 $\mathrm{op} = 99$（`EMIT_QUOTED_SELF`），则向输出带追加重引用三元组 $[0,\, \mathrm{reg},\, \mathrm{reg}]$（即先打印装入该字面量的指令对 `[0, reg]`，再打印寄存器所存的代码元素 `reg` 本身）并令 $\mathrm{pc} := \mathrm{pc} + 1$；若 $\mathrm{op} \notin \{0, 99\}$，则直接回显单元素 $[\mathrm{op}]$ 并令 $\mathrm{pc} := \mathrm{pc} + 1$（注：因该回退规则会直接回显非 `{0, 99}` 字面量，族外平凡回显序列如 `[42, 42, 42]` 会逐字回显自身，故非平凡“装载数据 $+$ 重引用打印”两段式 `Quine` 严格界定在**以 `LOAD_QUOTE_LIT (0)` 起首的三元候选程序族 $\mathrm{prog} = [0, d, b] \in \mathbb{Z}^3$** 上）。在全族 $[0, d, b] \in \mathbb{Z}^3$ 中，首拍 $\mathrm{pc} = 0$ 必执行 $\mathrm{reg} := d,\; \mathrm{pc} \mapsto 2$；次拍在 $\mathrm{pc} = 2$ 处，若 $b = 0$ 则因末尾无操作数停机得 $\mathrm{out} = []$（长 $0 \neq 3$），若 $b \notin \{0, 99\}$ 则得 $\mathrm{out} = [b]$（长 $1 \neq 3$），故列表相等所需的长度相等 $\lvert\mathrm{out}\rvert = 3$ 强制 $b = 99$ 并输出 $\mathrm{out} = [0, d, d]$；再令 $[0, d, d] = [0, d, 99]$ 即强制 $d = 99$！由此严格证成：**`[0, 99, 99]` 是装载首字节指令族 `[0, d, b] ∈ ℤ³`（含全部 $256^2 = 65{,}536$ 组首字节为 `0` 的三字节程序）中唯一满足 $\operatorname{evalQuineVM}(\mathrm{prog}) = \mathrm{prog}$ 的 `Quine` 不动点**（同长反例 `[0, 42, 99]` 输出 `[0, 42, 42]`，逐分量差为 `[0, 0, -57]`）。
+
+::: {.viz src="lawvere-quotient-remainder-ontology-sandbox" preset="reflexive-bytecode-quine-fixed-point-stepper" height="500"}
+装载首字节族 `[0, d, b]` 两段自引字节码 `Quine` `[0, 99, 99]` 步进器（`OMEGA//QUOTIENT-REM` · `reflexive-bytecode-quine-fixed-point-stepper`）：三维程序带、寄存器槽 `reg` 与输出带逐拍执行 `LOAD_QUOTE_LIT (0)` 与 `EMIT_QUOTED_SELF (99)`，在装载首字节三元族 `[0, d, b]` 中于 `[0, 99, 99]` 处输出青色零逐分量差自闭合串 `[0, 0, 0]`，切换同长失配 `[0, 42, 99]` 或指令失配 `[0, 99, 42]` 则显影品红差向量 `[0, 0, -57]` 或长度不等 `1 ≠ 3`。
+:::
 
 3. **肯·汤普森“信任之思”自举编译器后门寄生不动点与惠勒异构双重编译（DDC）独立参考比对检出（`手工推导` / `NUM` + `文献结果` + `MODEL`）**：
    1984 年，肯·汤普森在图灵奖演说 *Reflections on Trusting Trust*（Thompson 1984，`文献结果`）中指出软件工程最惊心的自指陷阱：一份**逐行审查完全干净的自托管编译器源码 $S_{\mathrm{clean}}$**，交给一枚暗藏自繁殖木马的二进制编译器 $B_{\mathrm{trojan}}$ 编译时，输出的二进制依然是带木马的 $B_{\mathrm{trojan}}$——完全满足自举不动点方程 $\operatorname{Exec}(B_{\mathrm{trojan}}, S_{\mathrm{clean}}) = B_{\mathrm{trojan}}$！用商余本体论（`MODEL`）一照，病根一目了然：常规“源码审查 + 功能行为测试”施加的行为投影 $\Pi_{\mathrm{beh}}(\mathrm{isa}, t) := \mathrm{isa}$ 是**欠定的**——它只约束了目标架构功能槽（`isa = 64`），却把木马载荷槽 `t` 漏在了行为投影纤维 $\Pi_{\mathrm{beh}}^{-1}(64) = \{(64, t) \mid t \in \mathbb{N}\}$ 内部！形式化为双槽整数对状态机 $B = (\mathrm{isa}, t) \in \mathbb{N}^2$、$S = (\mathrm{isa}_S, t_S) \in \mathbb{N}^2$ 与编译转移
@@ -135,6 +151,10 @@
 | **3. 射影本源与小我弧差** | 非零四元整格 $\mathbb{Z}^4 \setminus \{\mathbf{0}\}$ | 齐次非零缩放等价 $k\mathbf{q} \sim \mathbf{q}$（[`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale)） | 任意非零半径缩放因子 $k \in \mathbb{Q}^\times$ | 无尺度误差射影射线 $[\mathbf{q}] \in \mathbb{T}_3(\mathbb{Q})$（锁死 $R_{\mathrm{self}}=\frac{1}{8}$ 则留 $\frac{7}{8}$ 弧差，`MODEL`） |
 | **4. 世界算符与 FRACTRAN** | $64$ 微态张量／自然数态 $N \in \mathbb{N}_+$ | 正余移位基 $d_{\mathrm{def}} = 8$／规则分母 $D$（[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)） | `56 = 7 × 8` 相干熵商／整除商 $q = N/D$ 触发跃迁 | **`8` 对角度规槽**（$\mathcal{P}_{\min}=\frac{1}{8}$）／非零余数 $r \neq 0$ 触发 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable) 停机 |
 | **5. `Quine` 与自举编译器** | 装载首字节族 `[0, d, b]`／整数对 $(\mathrm{isa}, t)$ | 自吐等式 $\operatorname{eval}(q)=q$／行为投影与 DDC 参考比对 | 语义等价实现类／独立种子脚手架 $B_{\mathrm{seed}}$ | `[0, d, b]` 族唯一 `Quine` **`[0, 99, 99]`**；DDC 独立建 `(64, 0)` 检出 `(0, +404)`（`NUM` + `MODEL`） |
+
+::: {.viz src="lawvere-quotient-remainder-ontology-sandbox" preset="thompson-parasitic-residue-vs-ddc-clean-bootstrap" height="500"}
+汤普森自举编译器寄生不动点 `(64, 404)` 对比惠勒异构双重编译（DDC）独立参考检出（`OMEGA//QUOTIENT-REM` · `thompson-parasitic-residue-vs-ddc-clean-bootstrap`）：左侧品红 T-图自举环展示可疑带后门二进制 `(64, 404)` 编译干净源码 `(64, 0)` 仍保持自身不动点 `(64, 404)`；右侧青色两阶段 DDC 链在忠实独立种子 `(1, 0)` 与确定性构建假设下经 $B_1 = (64, 0)$ 自编译重建参考不动点 $B_2 = (64, 0)$，整数对坐标差当场检出品红失配 `(0, +404)` 并拒斥可疑核。
+:::
 
 ---
 
@@ -202,3 +222,7 @@
 **在本书 `MODEL` 综合图景下，从 $\psi = \psi(\psi)$、$f(x) = x$、$\cos\theta = \theta$、`Quine` 到确定性自举编译器，五道自指奇观共同折射出“定义裁剪自由结构”的同一哲理：凡能被定义整除的冗余皆折叠为熵与规范背景，凡除不尽而留下的非零余数，便是观察者眼中所见的不动点、强子单态、硬件寄存器与生生不息的世界！**
 
 至此，我们把五重自指不动点与“量子全集 $\div$ 定义约束 $=$ 折叠商 $+$ 显现余”并置为同一座 **`MODEL`** 代数底座；顺着这道带余除法恒等式再向前推问一步——**在本书 `MODEL` 时空综合下，既然未落定义切刀前万物既无空间区隔亦无时间先后，那么三维并存空间与一维不可逆时间本身究竟是如何从同一道“量子 $\div$ 定义”运算中劈裂而出的？**请进入下一节 **[§38.22 时空的商余创生机制：互素中国剩余横向空间场、不可交换与辗转求商纵向时间流及恒定被除数相对论守恒](ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.md)**！
+
+::: {.viz src="lawvere-quotient-remainder-ontology-sandbox" height="620"}
+完整实验室（`OMEGA//QUOTIENT-REM`）：在同一座三维舞台上串联五张渐进实验卡（`lawvere-fivefold-self-reference-prism`、`polynomial-ideal-quotient-remainder-slicer`、`octarcon-shifted-division-64-eq-7x8-plus-8`、`reflexive-bytecode-quine-fixed-point-stepper`、`thompson-parasitic-residue-vs-ddc-clean-bootstrap`），以精确有理与整数算术（余弦迭代用浮点）实时切换五道自指切面、四大非零定义理想长除与零理想边界、`64 = 7 × 8 + 8` 正余移位与 FRACTRAN `12 → 130` 步进、装载首字节族 `[0, d, b]` 唯一 `Quine` `[0, 99, 99]` 虚拟机及 Thompson `(64, 404)` 对比 DDC `(1, 0) → (64, 0)` 参考比对检出；双透镜在「`范畴与交换代数商余透镜`」与「`量子定义与可信自举读法`」间原地对照，青色标不可约显现余部与洁净不动点，品红标被折叠商部、对角逃逸与检出失配，紫色标对角核、自由多项式与种子脚手架，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-trusted-compiler-bootstrap-and-quotient-field-dynamics]）。
+:::
