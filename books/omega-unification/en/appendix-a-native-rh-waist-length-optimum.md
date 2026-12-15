@@ -469,3 +469,57 @@ z_b(y)=1-y^2+O(y^3),\qquad
 g_C(y)=\frac{\pi}{2}-y+\frac{\pi}{2}y^2+O(y^3)
 $$
 give $y_\mu=\mu+\mu^2+O(\mu^3)$ and $g_C(y_\mu)=\pi/2-\mu+c\mu^2+O(\mu^3)$, matching the lower bound.
+
+## The exact least-length point at large spacing ratios {#sec-waist-spacing-large-exact}
+
+For every sufficiently large finite $\lambda$, put $\mu=(\kappa\lambda)^{-1}$ and let $y_\mu>0$ be the small solution of $\alpha_C(y_\mu)=\mu$. The normalized length infimum converges to $g_C(y_\mu)$. Among feasible laws whose normalized lengths converge to this value, the least possible lower limit of normalized count is $1/(1-y_\mu^2)$. The two limits are attainable together, also with guarded even-norm integer launches. Here $g_C$ and $\alpha_C$ are the boundary length ratio and delay coefficient of the $(2145,33)$ family. [Boundary curve and coefficients](#sec-waist-spacing-large-ratio)
+
+### Localization of the supporting minimum
+
+For $D>0$ and $p=1-e$ with $e>0$ small, put
+$$
+Q_p(W)=\frac{\ell+p(D-S)}{D}.
+$$
+Deleting a segment between repeated vertices preserves $D$ and decreases $\ell-pS$, since the cost $f_p(\theta)$ is positive for $\theta>0$. Thus the infimum can be taken among paths with at most $23$ letters. The universal angle bound above gives $Q_p\ge\pi/2$ for $D\le1$ and $Q_p\ge h_p(r)$ for $D\ge1$, where $r=\pi-\arccos(1-D)$. The strict interior gap of $h_1$ and the positive inward derivative at $r=\pi/2$ show that along any sequence of reduced words with $e\downarrow0$ and $Q_p<\pi/2$, we have $D\to2$. At $D=2$ exactly, the bound $h_p(0)=\pi/2$ applies.
+
+Pass to a subsequence of constant letter count and take limits of the angles. Since $S$ is bounded, $Q_1-Q_p\to0$. The universal angle bound gives $Q_1\ge\pi/2$, so the limiting sum of $f_1$ is $2c$, with $c=\pi/2-1$. The limiting total angle is at least $\pi$. The minimum sum of $f_1$ at a fixed total angle increases strictly with that angle. Strict concavity implies that a minimum at total angle $\pi$ has two right angles and all other angles zero. Thus every limiting word in this regime has that angle pattern.
+
+### Comparison of launch directions
+
+For a sign-plane launch $(t,1,-1-t)$, the limit of the first right-angle step must be perpendicular to the launch. The cosines between the launch and signed even permutations have numerators with signed summands $t^2,1,(1+t)^2$ for the identity permutation and $t,1+t,t(1+t)$ for the two cycles. With $0\le t\le1$, cancellation is possible only at $t=0$ or $t^2+t=1$. At the positive root the magnitudes are nonzero and distinct, so the $24$ vertices are distinct and no limiting angle is zero. Such a word must have two letters. The sign-plane two-edge comparison gives $D\le11/6$ for these words, excluding $D\to2$.
+
+For $t\downarrow0$ use the labels of the sign-plane graph above. For an edge from $i$ to $j$, compute $A,B,C$ from the dot product of $v_i t+w_i$ and $v_j t+w_j$, in descending powers of $t$. The numerator is strictly positive near zero precisely when the first nonzero entry of $(C,B,A)$ is positive. A limiting right angle requires $C=0$ and a limiting zero angle requires $C=P(0)=2$. The only labels reached from zero using these edges are $0,2,4,6$. Their successors are
+$$
+\begin{array}{c|cc}
+i & C=2 & C=0\\\hline
+0&4&2\\
+2&6&0\\
+4&0&6\\
+6&2&4
+\end{array}
+$$
+To verify the table, for each of its four rows multiply both columns of the vertex by each original bilateral letter, keeping the results with zero scalar components. Identify the resulting column pair in the $24$ labels. Discard self-loops with $i=j$ before computing $C=w_i\cdot w_j$, $B=v_i\cdot w_j+w_i\cdot v_j$ and $A=v_i\cdot v_j$. Then apply the sign and value tests just stated. Only labels $3,7$ have limiting vector opposite to the launch. The displayed successors therefore exclude a limiting antipode. The coordinate-axis launches permit no nonconstant acute word. At the equal-magnitude coordinate intersections, all allowed angles are $\pi/3$, which also excludes the required pattern. [Sign-plane graph](#sec-waist-sign-planes) · [Two-edge comparison](#sec-waist-joint-frontier)
+
+For a generic launch ordered as $(x,y,z)$, $D\to2$ requires a half-turn with both acute axes used. Their cosines $A=yz+x(y+z)$ and $B=yz-x(y+z)$ satisfy $0<B\le yz\le1/2$. At the limit the angles for both axes are either zero or right. Thus $B\to0$. If $A\to1$, the launch approaches the first rotation axis, where $B=-1/3$. Consequently $A\to0$, so $yz\to0$ and the ordered launch approaches $(0,0,1)$. Both angles then tend to a right angle. The word has just two letters for sufficiently small $e$. The first-coordinate half-turn requires three letters and the third-coordinate half-turn has $D=2(1-z^2)$, so the target is the second-coordinate half-turn with $D=2(1-y^2)$. For fixed $y$, both $\theta_1+\theta_2$ and $A+B=2yz$ decrease as $x$ approaches the acute boundary. Hence $\ell-pS=\theta_1+\theta_2-2p+p(A+B)$ is bounded below by its boundary value, yielding $Q_p\ge g_C(y)+p\alpha_C(y)$. [Generic launches](#sec-waist-generic)
+
+For unequal-magnitude coordinate-plane launches, the endpoint table leaves two nonantipodal types with $D\to2$ and the required limiting angle pattern. The swapped target would require $t\to1/2$, where every letter angle tends to $\pi/3$. For the remaining types, $t\to1$, so $f,g\to\pi/2$. The limiting angle pattern allows at most two steps of types $f,g$. Each run of $h$ steps can be shortened to at most two, with no increase of weighted cost. The retained-small-coordinate target has $D=2t$ and minimal weighted cost $2f_p(f)$. The moved-small-coordinate target has $D=1+t$ and minimal weighted cost $f_p(f)+f_p(g)$. These comparisons follow from the count table and $f_p$ increasing. In the moved case, $f+h\ge g$ also implies $f_p(f)+f_p(h)\ge f_p(g)$ by concavity and $f_p(0)=0$.
+
+For the retained case set $y=\sqrt{1-t}$. Its two $f$ angles have the same cosines as the two-axis generic formula at $x=0$, $z=\sqrt t$, with the same $D$. The comparison of $\theta_1+\theta_2+p(A+B)$ with its boundary value again gives the $C$ lower bound. The moved case gives the $B$ curve. Writing $a=\sqrt{1-t}$ gives $\alpha(t)=a/2+O(a^5)$ and $g(t)=\pi/2-a/2+(\pi/4-1/2)a^2+O(a^3)$. As a function of $\alpha$ its supporting value is $\pi/2-e\alpha+2c\alpha^2+O(\alpha^3)$. Values below $\pi/2$ near $t=1$ require $\alpha=O(e)$, so their infimum is at least $\pi/2-e^2/(8c)+O(e^3)$. The $C$ curve gives $\pi/2-e^2/(4c)+O(e^3)$ by testing $\alpha_C=e/(2c)$. The $B$ curve is therefore separated from the supporting minimum for small $e$. [Coordinate-plane count table](#sec-waist-coordinate-planes)
+
+All these localizations hold uniformly for sufficiently small $e$. Otherwise sequences violating them would have the limiting endpoint and angle pattern already used in the exclusions. On a fixed small interval of $y$ about zero, $\alpha_C$ is invertible. As a function of $\sigma=\alpha_C(y)$, the boundary cost is analytic with expansion $\pi/2-\sigma+c\sigma^2+O(\sigma^3)$, hence is strictly convex near zero. Choosing $p=-g_C'(y_\mu)/\alpha_C'(y_\mu)=1-2c\mu+O(\mu^2)$ makes the unique supporting minimum on this interval occur at $y_\mu$. Denote its value by $C=g_C(y_\mu)+p\mu$. The preceding comparisons give $Q_p(W)\ge C$ for every word with $D>0$. Axis, sign-plane and excluded endpoint types are separated by $\pi/2>C$. The $B$ comparison gives its own positive gap. A sequence with $Q_p\to C$, after deleting segments between repeated vertices, therefore has $D\to 2(1-y_\mu^2)$ and at least two letters.
+
+### From the word bound to the stationary budgets
+
+The word inequality is $\ell\ge(C-p)D+pS$, also at $D=0$ by $S\le2\ell/\pi$. Here $C-p>0$ for small $\mu$. The maximizing-lag and one-gate-lag estimates yield a normalized lower limit at least $C-p\mu=g_C(y_\mu)$. For the upper bound take the delayed $C$ family with $y<y_\mu$ and with a strictly acute launch near its boundary. The strict delay margin gives feasible laws for all small tolerances. Their limiting costs are $(1/(1-y^2),g_C(y))$ as the launch tends to the boundary. Approaching $y_\mu$ with decreasing tolerance cutoffs gives both claimed limits, using rational approximation before each cutoff in the guarded case.
+
+To verify the count lower bound set $Z=\ell-(C-p)D-pS$. For each $\epsilon>0$ there is $B_\epsilon<\infty$ with $J\ge(1/(1-y_\mu^2)-\epsilon)D-B_\epsilon Z$. For $D>0$ and $Z/D\to0$, the supporting comparison forces the stated limit of $D$ and $J\ge2$ after cycle deletion. Away from $Z/D=0$, enlarge $B_\epsilon$ so the right side is nonpositive, and at $D=0$ use $Z\ge0$. Under a sequence of feasible laws approaching the length infimum, the same nonnegative excess argument as for the least-length point near the threshold gives $\mathbb E Z/(\eta_\delta R_\delta)\to0$ and $\mathbb E D/(\eta_\delta R_\delta)\to1$ at a maximizing lag. Stationarity and the word count bound now give $\liminf N/(HR_\delta)\ge1/(1-y_\mu^2)$.
+
+The exact boundary formula gives one more expansion. Using $z_b(y)=1-y^2+y^3+O(y^4)$ gives $\alpha_C(y)=y-y^2+O(y^5)$ and
+$$
+g_C(y)=\pi/2-y+(\pi/2)y^2-\tfrac23 y^3+c y^4+O(y^5).
+$$
+Inversion gives $y_\mu=\mu+\mu^2+2\mu^3+5\mu^4+O(\mu^5)$. Thus the common length limit at large ratios satisfies
+$$
+g_C(y_\mu)=\frac{\pi}{2}-\mu+\left(\frac{\pi}{2}-1\right)\mu^2+
+\left(\pi-\frac83\right)\mu^3+(3\pi-8)\mu^4+O(\mu^5).
+$$
