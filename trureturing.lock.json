@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a024dc53831fdd30181de8ee0c23bdf129dead07",
-  "pinned_at": "2026-12-15T03:15:03Z",
+  "commit": "ce9604feddfbc15be876b0efeef441620b997054",
+  "pinned_at": "2026-12-15T04:21:07Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1500,6 +1500,19 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/FiniteLegendrePairing.scaledKernel_eq_integral": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/FiniteLegendrePairing",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.FiniteLegendrePairing.scaledKernel_eq_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:99cc3ba4719c33025cb682c83242222facddde4949346f19e2035299b1f89a27",
+      "line": 367,
+      "signature": "theorem scaledKernel_eq_integral (n : ℕ) (hn : 0 < n) (x y : ℝ) : ScaledLegendre.scaledKernel n x y = ∫ t in (0 : ℝ)..1, (phi n).eval (t * x) * (phi n).eval (t * y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.endpoint_tilt_factorization": {
       "module": "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt",
