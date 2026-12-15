@@ -239,3 +239,34 @@ $$
 
 完整证明由 Lean 内核检查。
 :::
+
+## 饱和前的加权缺口
+
+::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit title="椭圆帽的精确加权缺口" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit"}
+设 $H,D,G_0>0$ 且 $k\in\mathbb R$，记 $C=\sqrt{1/H+1/D}$、$a=HD/(H+D)$。若 $1/\sqrt H\le L\le C$，则
+$$
+\Phi(C)-\Phi(L)=\frac{16k}{3G_0\sqrt{H+D}}(1-aL^2)^{3/2}.
+$$
+:::
+
+::: proof
+遗漏的椭圆帽是椭圆中满足 $u-v>L$ 的部分。其中每一点都满足 $v<0$，因为 $v\ge0$ 会推出 $u>L+v\ge1/\sqrt H$，落在椭圆外。令 $p=u-v$、$x=v+Hp/(H+D)$。这组坐标保持面积，椭圆变为 $ap^2+(H+D)x^2<1$。固定 $p$ 后，权重 $|v|=Hp/(H+D)-x$ 在对称切片上的积分为 $2Hp\sqrt{1-ap^2}/(H+D)^{3/2}$。对 $p$ 从 $L$ 积到 $C$，利用 $aC^2=1$，再乘以 $8Dk/G_0$。
+
+完整证明由 Lean 内核检查。
+:::
+
+低于 $1/\sqrt H$ 时，遗漏的椭圆帽可以含有 $v>0$ 的点。取 $H=D=1$ 和 $L=3/4$，点 $(u,v)=(7/8,1/16)$ 满足 $u-v=13/16$，且椭圆能量为 $197/256<1$。上述固定符号的切片计算适用于定理给出的区间。
+
+::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit-limit title="趋于饱和的二分之三次幂律" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit_limit"}
+沿用对 $H,D,G_0,k$ 的假设，有
+$$
+\lim_{e\downarrow0}\frac{\Phi(C)-\Phi(C-e)}{e^{3/2}}
+=\frac{16k}{3G_0\sqrt{H+D}}\left(\frac{2}{C}\right)^{3/2}.
+$$
+:::
+
+::: proof
+当 $e>0$ 充分小时，把 $L=C-e$ 代入精确缺口公式，再用 $1-a(C-e)^2=ea(2C-e)$ 化简商。由连续性和 $aC^2=1$ 得所述极限。
+
+完整证明由 Lean 内核检查。
+:::

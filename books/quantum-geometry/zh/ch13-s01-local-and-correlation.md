@@ -108,3 +108,39 @@ $$
 ::: {.figure src="ch13-two-states"}
 **边缘一样，关联格不一样。** 每格是 $\Tr\bigl(\rho(\sigma_p \otimes \sigma_q)\bigr)$，由两个 $4\times 4$ 密度矩阵算出。左边的经典关联态与右边的贝尔态 $\lvert\Phi^+\rangle$，第一行与第一列的六格青色局域格全都空着，两边的边缘态都是 $\frac{1}{2}I_2$；品红的关联格里，经典关联态只占 $(Z, Z)$ 一格，贝尔态占 $(X, X)$、$(Y, Y)$、$(Z, Z)$ 三格，取 $+1$、$-1$、$+1$（[@thm-local-correlation-sectors] 结论 7、8）。
 :::
+
+**两侧边缘都看不见的扰动，能有多大？** 把两侧边缘固定在各自的最大混合态。记较小因子的维数为 $k$，较大因子的维数为 $\ell$，参考态为 $c=I_{k\ell}/(k\ell)$。厄米扰动 $X$ 保持两侧边缘，恰当条件是它的两种偏迹都为零。用 $\|X\|_{\mathrm{HS}}=\sqrt{\Tr(X^*X)}$ 衡量扰动大小。
+
+::: {.theorem #thm-fixed-marginal-correlation-inradius title="固定最大混合边缘时的尖锐正性球" lean="D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.exact_quadratic D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.closed_ball_iff D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.larger_ball_witness D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.open_ball_posDef"}
+设 $2\le k\le\ell$ 且 $R\ge0$。任意两种偏迹都为零且满足 $\|X\|_{\mathrm{HS}}\le R$ 的厄米扰动都使 $c+X$ 成为密度态，当且仅当
+
+$$
+R\le\frac{1}{\ell\sqrt{k^2-1}}.
+$$
+
+对于每个这样的扰动和单位向量 $v$，二次型都至少为 $1/(k\ell)-R\sqrt{1-1/k^2}$。存在范数为 $R$ 的扰动和一个单位向量使下界取等。$R$ 大于上述半径时，这对扰动和向量给出负的二次型。距离严格小于上述半径时，每个这样的密度态均为正定。
+:::
+
+::: proof
+取单位向量 $v$ 与它的秩一投影 $P$，记较小和较大因子上的边缘分别为 $A$ 与 $B$。从 $P$ 中取出两种偏迹都为零的部分，得到
+
+$$
+Q=P-A\otimes\frac{I_\ell}{\ell}-\frac{I_k}{k}\otimes B+c.
+$$
+
+修正的三项与 $X$ 的内积均为零，所以 $Q$ 与 $X$ 的内积等于 $P$ 与 $X$ 的内积。$P$ 的两个边缘具有相同纯度 $p$，正交投影给出 $\|Q\|_{\mathrm{HS}}^2=1+1/(k\ell)-(1/k+1/\ell)p$。较小边缘的纯度至少是 $1/k$，当 $A=I_k/k$ 时取等。因此 $v^*(c+X)v\ge 1/(k\ell)-R\sqrt{1-1/k^2}$。在两侧各取一组正交归一向量，令 $v=k^{-1/2}\sum_{i=1}^k e_i\otimes f_i$，并沿 $-Q$ 取长度为 $R$ 的 $X$，即可达到下界。完整证明由 Lean 内核检查。
+:::
+
+若一个因子只有一维，另一因子的边缘就等于自然坐标下的整个联合态。固定该边缘后，仿射空间只含 $c$，任意有限的非负相对半径都可用。
+
+::: {.theorem #thm-fixed-marginal-correlation-contact title="最近的奇异联合态" lean="D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.singular_iff_contact D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.closest_singular_exists"}
+设 $b=1-1/k^2$ 且 $2\le k\le\ell$。在这个闭球内，奇异联合态恰为 $c-Q/(k\ell b)$，其中 $Q$ 由较小边缘为 $I_k/k$ 的单位向量按上式构造。至少有一个这样的态位于球面，且两个边缘均为给定的最大混合态。
+:::
+
+::: proof
+取一个单位核向量，内积估计和投影范数界都须取等。于是它在较小因子上的边缘是最大混合态，而柯西–施瓦茨不等式的等号条件固定了 $X=-Q/(k\ell b)$。反过来，此扰动具有所需范数，并使半正定边界态在 $v$ 上的期望为零。完整证明由 Lean 内核检查。
+:::
+
+对两个量子比特，半径为 $1/(2\sqrt3)$，$(I_4-\lvert\Phi^+\rangle\langle\Phi^+\rvert)/3$ 是一个最近的奇异态。维数相等时，这个半径与整个迹一态空间的半径相同。两侧维数均至少为二且不等时，固定两个边缘约去了部分走向奇异的方向，上述半径严格更大。[^fixed-marginal-ambient-ball]
+
+[^fixed-marginal-ambient-ball]: Leonid Gurvits 与 Howard Barnum，*Largest separable balls around the maximally mixed bipartite quantum state*，Phys. Rev. A 66（2002），062311，推论 3。维数为 $D$ 时，整个迹一仿射空间中的 Frobenius 半径为 $1/\sqrt{D(D-1)}$。[期刊](https://doi.org/10.1103/PhysRevA.66.062311) · [全文](https://arxiv.org/pdf/quant-ph/0204159#page=5)
