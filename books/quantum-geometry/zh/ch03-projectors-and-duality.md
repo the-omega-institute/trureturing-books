@@ -115,6 +115,50 @@ $$
 **本来就在线上，投也投不动。** 琥珀色的箭头躺在青色的斜线上，没有品红的那一份；投两次，它一次也没有动。单个量子比特只有两支，跨分支相干块 $P_+\rho P_-$ 的大小恰好是品红那一份长度的一半，所以“没有品红”与“是不动点”是同一件事（[@thm-unread-fixed-iff]）。
 :::
 
+换用两套记录基时，第一次投影留下的对角分量还会被第二次投影重新分配。设 $(e_i)$ 和 $(f_j)$ 是同一有限维复空间的两套正交归一基，各由秩一投影定义未读测量 $E$ 和 $F$。每轮按 $E$ 后 $F$ 的顺序做，记 $T=F\circ E$。令 $B_{ji}=|\langle f_j,e_i\rangle|^2$，将两套基各画成一列顶点，在 $B_{ji}>0$ 时连边。
+
+::: {.theorem #thm-alternating-unread-component-limit title="两套未读测量交替时保留的分量质量" lean="D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_balance D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_projector_coordinates D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_mass_invariant D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_readout_unique D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_readout_orthogonal D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.tendsto_pair_readout"}
+每个连通分量 $a$ 在两侧各有 $m_a$ 个基底向量，两侧向量张成同一子空间，记其正交投影为 $R_a$。对任意矩阵 $X$，每轮均保留 $\operatorname{Tr}(R_a X)$，且 $T^nX$ 按希尔伯特–施密特范数收敛到
+
+$$
+\Pi X=\sum_a\frac{\operatorname{Tr}(R_aX)}{m_a}R_a.
+$$
+
+$\Pi X$ 是具有这些分量质量的唯一不动点，残差 $X-\Pi X$ 与整个不动点空间正交。
+:::
+
+::: proof
+分量的正权重全留在分量内，先按行、再按列求和，得到两侧大小相等。基变换矩阵在分量之间的元素为零，所以两侧张成同一子空间。$R_a$ 在两套基下都对角，故每次未读测量都保留它的迹配对。把一行读数看作加权平均，平方范数的亏损就是加权方差之和。不动点的实部和虚部都必须使这些方差为零，于是沿正权重边传播后，每个分量内的对角值恒定。按初始质量取均值就得到 $\Pi X$。残差在每个分量内的迹为零，因此与所有这些不动点正交。下面的收缩估计给出收敛。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-alternating-unread-sharp-rate title="交替未读测量的最佳误差因子" lean="D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.unit_singular_multiplicity D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.sharp_pair_hilbert_schmidt D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.sharp_first_basis_return D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.positive_density_attains"}
+若支持图有 $k$ 个连通分量，$B$ 恰有 $k$ 个等于 $1$ 的奇异值。去掉它们后，记余下的最大奇异值为 $s$，无剩余时取 $s=0$。对任意 $n\ge1$，相对初始残差 $\|X-\Pi X\|_{\mathrm{HS}}$，$\|T^nX-\Pi X\|_{\mathrm{HS}}$ 的最佳统一因子为 $s^{2n-1}$。这个因子在第一套基下实对角的输入上仍然最佳。若把末态再投回第一套基，$\|ET^nX-\Pi X\|_{\mathrm{HS}}$ 的最佳因子为 $s^{2n}$。当 $s>0$ 时，同一个正定的迹一密度态在每个正轮次都能取到 $s^{2n-1}$ 的等号，且初始残差非零。
+:::
+
+::: proof
+同一侧坐标完成一次往返时乘以 $B^{\mathsf T}B$。两侧分别投影的结果若停在第二套坐标，就在前 $n-1$ 次往返之外再乘一次 $B$。分量常数方向恰构成返回矩阵的单位特征空间。将返回矩阵限制在该空间的正交补上，算子范数为 $s^2$。正交补为零空间时，算子范数为零。由此得到两个末端的最佳因子。当 $s>0$ 时，沿对应的实对角特征方向可取到两个界。该方向在每个分量内的和为零，把它缩小后加到最大混合态，便得到正定且迹为一的取等态。当 $s=0$ 时，两个正轮数的误差因子都为零。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-alternating-unread-finite title="交替未读测量何时能在有限轮到达极限" lean="D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.finite_pairs_iff_flat D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.finite_density_pairs_iff_flat D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.pinchings_commute_iff_flat D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.rank_iff_flat"}
+下列条件等价。每个密度态都在某个有限正轮次到达极限，轮次可随初态变化。对所有矩阵一轮就到达极限。两套未读测量可交换。重叠矩阵 $B$ 的秩为 $k$。对每个分量 $a$，该分量的任意行列配对都满足 $B_{ji}=1/m_a$。
+:::
+
+::: proof
+若 $s>0$，前面的同一个取等密度态在每个有限正轮次都保留非零残差。若 $s=0$，一轮便消去所有剩余方向。比较每个对角矩阵单位在第二套基下的读数与其分量的均值，就得到各分量内的重叠值都必须为 $1/m_a$。这个条件等价于只有 $k$ 个非零奇异值。两投影相乘若等于正交投影 $\Pi$，取伴随便得到交换性。若它们可交换，其乘积就是交空间的正交投影。
+
+完整证明由 Lean 内核检查。
+:::
+
+例如，若全空间分成一个单独向量和一个两维 Hadamard 块，一轮后单独向量的概率原样保留，其余两项只留下平均值。若改用二维实旋转基，$0<\theta<\pi/2$ 时支持图连通且 $s=|\cos(2\theta)|$。在 $\theta=\pi/4$ 时一轮混匀，在 $\theta$ 接近零时则可任意慢。Kayalar 和 Weinert（1988，定理 2）给出了两个正交投影的一般误差算子范数。[^alternating-kayalar-weinert]这里的重叠图直接说明哪些方向需要从谱中移去。
+
+这些分量说明交替测量能保存哪些概率总量。接着回到一次读出，问一个有限维系统最多容纳多少条可完美区分的记录。
+
+[^alternating-kayalar-weinert]: Kayalar, Selahattin, and Howard L. Weinert. 1988. “Error Bounds for the Method of Alternating Projections.” *Mathematics of Control, Signals and Systems* 1 (1), 43–59. [10.1007/BF02551235](https://doi.org/10.1007/BF02551235).
+
 一套记录测量把 $d$ 维空间切成若干互不干涉的通道。那么反过来问：一个 $d$ 维系统最多能存放几条可以**毫无差错**读出的记录？如果允许用非正交的态来编码，再配上比投影测量更一般的读出方式，能不能在一个量子比特里塞进三条、四条？所钉仓库的模块 `D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity` 给出了否定的回答，而且前提放得很宽：记录可以是混合态，读出可以是任意一组和为单位元的半正定矩阵。
 
 ::: {.proposition #prop-record-capacity title="d 维系统至多容纳 d 条可完美读出的记录" lean="D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity.finite_memory_history_capacity"}

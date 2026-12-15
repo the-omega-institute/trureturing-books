@@ -36275,6 +36275,188 @@
       "line": 327,
       "signature": "theorem result : claim"
     },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.finite_density_pairs_iff_flat": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementConvergence.finite_density_pairs_iff_flat",
+      "kind": "theorem",
+      "statement_id": "sha256:7e85a0af4cde858ca6234e527817ca3e365422a9665aecf4004ab998e05dc1e3",
+      "line": 647,
+      "signature": "theorem finite_density_pairs_iff_flat (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) : (∀ ρ : D5.S3.Quantum.Foundation.FiniteStateChannel.DensityState ι, ∃ n : ℕ, (pairReadout U)^[n + 1] (CStarMatrix.ofMatrix.symm ρ.1) = componentReadout U (CStarMatrix.ofMatrix.symm ρ.1)) ↔ FlatComponents (transitionMatrix U)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.finite_pairs_iff_flat": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementConvergence.finite_pairs_iff_flat",
+      "kind": "theorem",
+      "statement_id": "sha256:7e85a0af4cde858ca6234e527817ca3e365422a9665aecf4004ab998e05dc1e3",
+      "line": 384,
+      "signature": "theorem finite_pairs_iff_flat (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) : ((∃ n : ℕ, ∀ X : Matrix ι ι ℂ, (pairReadout U)^[n + 1] X = componentReadout U X) ↔ FlatComponents (transitionMatrix U)) ∧ ((∀ X : Matrix ι ι ℂ, pairReadout U X = componentReadout U X) ↔ FlatComponents (transitionMatrix U))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.pinchings_commute_iff_flat": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementConvergence.pinchings_commute_iff_flat",
+      "kind": "theorem",
+      "statement_id": "sha256:7e85a0af4cde858ca6234e527817ca3e365422a9665aecf4004ab998e05dc1e3",
+      "line": 460,
+      "signature": "theorem pinchings_commute_iff_flat (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) : Function.Commute (projectiveReadout : Matrix ι ι ℂ → _) (secondReadout U) ↔ FlatComponents (transitionMatrix U)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.positive_density_attains": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementConvergence.positive_density_attains",
+      "kind": "theorem",
+      "statement_id": "sha256:7e85a0af4cde858ca6234e527817ca3e365422a9665aecf4004ab998e05dc1e3",
+      "line": 525,
+      "signature": "theorem positive_density_attains (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (hs : 0 < subunitSingularValue (transitionMatrix U)) : ∃ ρ : D5.S3.Quantum.Foundation.FiniteStateChannel.DensityState ι, let X : Matrix ι ι ℂ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.sharp_pair_hilbert_schmidt": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementConvergence.sharp_pair_hilbert_schmidt",
+      "kind": "theorem",
+      "statement_id": "sha256:7e85a0af4cde858ca6234e527817ca3e365422a9665aecf4004ab998e05dc1e3",
+      "line": 253,
+      "signature": "theorem sharp_pair_hilbert_schmidt (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (n : ℕ) : IsLeast {c : ℝ | 0 ≤ c ∧ ∀ X : Matrix ι ι ℂ, hsSquare ((pairReadout U)^[n + 1] X - componentReadout U X) ≤ c * hsSquare (X - componentReadout U X)} (subunitSingularValue (transitionMatrix U) ^ (2 * (2 * n + 1))) ∧ IsLeast {c : ℝ | 0 ≤ c ∧ ∀ x : ι → ℝ, hsSquare ((pairReadout U)^[n + 1] (diagonalState x) - componentReadout U (diagonalState x)) ≤ c * hsSquare (diagonalState x - componentReadout U (diagonalState x))} (subunitSingularValue (transitionMatrix U) ^ (2 * (2 * n + 1)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.tendsto_pair_readout": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementConvergence.tendsto_pair_readout",
+      "kind": "theorem",
+      "statement_id": "sha256:7e85a0af4cde858ca6234e527817ca3e365422a9665aecf4004ab998e05dc1e3",
+      "line": 403,
+      "signature": "theorem tendsto_pair_readout (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (X : Matrix ι ι ℂ) : Filter.Tendsto (fun n : ℕ => (pairReadout U)^[n] X) Filter.atTop (nhds (componentReadout U X))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.rank_iff_flat": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementSpectralCases.rank_iff_flat",
+      "kind": "theorem",
+      "statement_id": "sha256:5a81029bddc5fa446152fe4e0a5dac9f01cd9b85ecc56f4e361e2b3923755743",
+      "line": 110,
+      "signature": "theorem rank_iff_flat (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) : let B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.sharp_first_basis_return": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementSpectralCases.sharp_first_basis_return",
+      "kind": "theorem",
+      "statement_id": "sha256:5a81029bddc5fa446152fe4e0a5dac9f01cd9b85ecc56f4e361e2b3923755743",
+      "line": 164,
+      "signature": "theorem sharp_first_basis_return (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (n : ℕ) : IsLeast {c : ℝ | 0 ≤ c ∧ ∀ X : Matrix ι ι ℂ, hsSquare (projectiveReadout ((pairReadout U)^[n + 1] X) - componentReadout U X) ≤ c * hsSquare (X - componentReadout U X)} (subunitSingularValue (transitionMatrix U) ^ (2 * (2 * (n + 1))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.unit_singular_multiplicity": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurementSpectralCases.unit_singular_multiplicity",
+      "kind": "theorem",
+      "statement_id": "sha256:5a81029bddc5fa446152fe4e0a5dac9f01cd9b85ecc56f4e361e2b3923755743",
+      "line": 76,
+      "signature": "theorem unit_singular_multiplicity (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) : let B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_balance": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurements.component_balance",
+      "kind": "theorem",
+      "statement_id": "sha256:1bdaade79e4c995a593c41804ddd4de3e4e943b6338db1170108b88bd35a4a53",
+      "line": 328,
+      "signature": "theorem component_balance (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (a : Sum ι ι) : (columns (transitionMatrix U) a).card = (rows (transitionMatrix U) a).card",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_mass_invariant": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurements.component_mass_invariant",
+      "kind": "theorem",
+      "statement_id": "sha256:1bdaade79e4c995a593c41804ddd4de3e4e943b6338db1170108b88bd35a4a53",
+      "line": 662,
+      "signature": "theorem component_mass_invariant (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (X : Matrix ι ι ℂ) (a : Sum ι ι) (n : ℕ) : (∑ i ∈ columns (transitionMatrix U) a, ((pairReadout U)^[n] X) i i) = ∑ i ∈ columns (transitionMatrix U) a, X i i",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_projector_coordinates": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurements.component_projector_coordinates",
+      "kind": "theorem",
+      "statement_id": "sha256:1bdaade79e4c995a593c41804ddd4de3e4e943b6338db1170108b88bd35a4a53",
+      "line": 612,
+      "signature": "theorem component_projector_coordinates (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (a : Sum ι ι) (X : Matrix ι ι ℂ) : let B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_readout_orthogonal": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurements.component_readout_orthogonal",
+      "kind": "theorem",
+      "statement_id": "sha256:1bdaade79e4c995a593c41804ddd4de3e4e943b6338db1170108b88bd35a4a53",
+      "line": 726,
+      "signature": "theorem component_readout_orthogonal (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (X Y : Matrix ι ι ℂ) (hY : pairReadout U Y = Y) : Matrix.trace (Yᴴ * (X - componentReadout U X)) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_readout_unique": {
+      "module": "D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements",
+      "name": "D5.S3.Quantum.Decoherence.AlternatingUnreadMeasurements.component_readout_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:1bdaade79e4c995a593c41804ddd4de3e4e943b6338db1170108b88bd35a4a53",
+      "line": 367,
+      "signature": "theorem component_readout_unique (U : Matrix ι ι ℂ) (hU : U ∈ unitaryGroup ι ℂ) (X Y : Matrix ι ι ℂ) : Y = componentReadout U X ↔ pairReadout U Y = Y ∧ ∀ i : ι, (∑ k ∈ columns (transitionMatrix U) (.inl i), Y k k) = ∑ k ∈ columns (transitionMatrix U) (.inl i), X k k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior": {
       "module": "D5/S3/Quantum/Decoherence/CanonicalRecordAccessRecovery",
       "name": "D5.S3.Quantum.Decoherence.CanonicalRecordAccessRecovery.canonical_copied_address_record_eq_prior",
