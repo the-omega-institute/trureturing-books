@@ -97,7 +97,7 @@ section: "Part I · theorems"
 ---
 
 <div class="body">
-  <p class="kicker">Theorem 2.4 · Theorem 3.3</p>
+  <p class="kicker">Theorem 2.8 · Theorem 3.3</p>
   <h2 class="t">The Born weight is a <em>squared overlap</em>; unread fixed points are <em>block-diagonal</em></h2>
 <TheoremCard class="compact mt-s" label="Theorem 2.8" title="Squared-modulus reduction of record weights" gid="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction" cite="thm-born-modulus-square">
 

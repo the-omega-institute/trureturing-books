@@ -155,8 +155,14 @@ If two count laws differ by at most $\varepsilon$, their populations can differ 
 The inverse preserves sums. The total-variation unit ball on the zero-sum subspace is the convex hull of differences of coordinate vectors. The inverse gain is therefore the greatest distance between two inverse columns. The column norms form a log-concave sequence, so the largest adjacent sum dominates every two-column sum. Corresponding entries in adjacent columns have nonpositive products, which makes their distance exactly half the adjacent norm sum. Normalizing the positive and negative parts of a maximizing column difference gives a population pair at distance one with count-law distance $1/A$. Interpolating between these populations attains the bound at each budget. The full proof is checked by the Lean kernel.
 :::
 
-::: {.proposition #prop-binary-luders-inverse-entries title="Computing the inverse-column norms" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersInverseCoefficients.inverse_entries"}
-At $N=r-1$ the absolute inverse entries are given by a coefficient of a product:
+::: {.proposition #prop-binary-luders-inverse-entries title="Signed and absolute inverse entries" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersInverseCoefficients.inverse_entries"}
+Take $N=r-1$. The algebraic count matrix is $B_{kj}=\binom Nk\lambda_j^k(1-\lambda_j)^{N-k}$ for strictly increasing real nodes. Its inverse satisfies
+$$
+C_{jk}=
+\frac{[x^k]\prod_{i\ne j}\bigl((1-\lambda_i)x-\lambda_i\bigr)}
+     {\binom Nk\prod_{i\ne j}(\lambda_j-\lambda_i)}.
+$$
+For the spectrum of an effect, all nodes lie in $[0,1]$. Then the absolute entries satisfy
 $$
 |C_{jk}|=
 \frac{[x^k]\prod_{i\ne j}\bigl(\lambda_i+(1-\lambda_i)x\bigr)}
@@ -166,7 +172,7 @@ Here $[x^k]$ reads the coefficient of $x^k$. Summing over $j$ yields the $S_k$ u
 :::
 
 ::: proof
-For a node $\lambda_j$, the Lagrange polynomial with value one at $\lambda_j$ and zero at the other nodes has denominator $\prod_{i\ne j}(\lambda_j-\lambda_i)$. Express it in the degree-$N$ Bernstein basis. Under the substitution $u=x/(1+x)$, multiplying by $(1+x)^N$ sends the $k$-th Bernstein polynomial to $\binom Nk x^k$. The numerator becomes $\prod_{i\ne j}((1-\lambda_i)x-\lambda_i)$. All terms contributing to its $x^k$ coefficient have the same sign, and taking absolute values yields the displayed formula, including when a coefficient is zero. The full proof is checked by the Lean kernel.
+For a node $\lambda_j$, the Lagrange polynomial with value one at $\lambda_j$ and zero at the other nodes has denominator $\prod_{i\ne j}(\lambda_j-\lambda_i)$. Express it in the degree-$N$ Bernstein basis. Under the substitution $u=x/(1+x)$, multiplying by $(1+x)^N$ sends the $k$-th Bernstein polynomial to $\binom Nk x^k$. The numerator becomes $\prod_{i\ne j}((1-\lambda_i)x-\lambda_i)$. This gives the signed entry for real nodes. On the unit interval the terms contributing to a fixed coefficient have the same sign, so taking absolute values replaces the minus signs in the factors by plus signs. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.corollary #cor-binary-luders-small-spectrum title="Closed formulas for two and three spectral values" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.two_value_gain D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.three_value_gain"}

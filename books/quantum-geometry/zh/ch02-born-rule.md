@@ -155,8 +155,14 @@ $$
 逆矩阵保持坐标和。零和子空间的总变差单位球是坐标向量差的凸包，因此逆变换的最大放大倍数就是任意两逆列间的最大距离。逆列的范数序列对数凹，因此最大的相邻范数和支配任意两列的范数和。相邻两列的对应项乘积非正，故其距离恰为相邻范数和的一半。取达到最大距离的逆列差，将它的正部、负部分别归一化，所得谱权重相距一，对应的次数分布相距 $1/A$。在这两组谱权重之间插值，即可对每个预算取等。完整证明由 Lean 内核检查。
 :::
 
-::: {.proposition #prop-binary-luders-inverse-entries title="如何计算逆矩阵的列范数" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersInverseCoefficients.inverse_entries"}
-当 $N=r-1$ 时，逆矩阵各项的绝对值可由乘积的系数给出：
+::: {.proposition #prop-binary-luders-inverse-entries title="逆矩阵的有符号公式与绝对值公式" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersInverseCoefficients.inverse_entries"}
+取 $N=r-1$。对严格递增的实节点，代数计数矩阵为 $B_{kj}=\binom Nk\lambda_j^k(1-\lambda_j)^{N-k}$，其逆矩阵满足
+$$
+C_{jk}=
+\frac{[x^k]\prod_{i\ne j}\bigl((1-\lambda_i)x-\lambda_i\bigr)}
+     {\binom Nk\prod_{i\ne j}(\lambda_j-\lambda_i)}.
+$$
+效应算子的谱节点都在 $[0,1]$ 内。此时，逆矩阵各项的绝对值满足
 $$
 |C_{jk}|=
 \frac{[x^k]\prod_{i\ne j}\bigl(\lambda_i+(1-\lambda_i)x\bigr)}
@@ -166,7 +172,7 @@ $$
 :::
 
 ::: proof
-在 $\lambda_j$ 取一、在其他节点取零的拉格朗日基多项式，分母为 $\prod_{i\ne j}(\lambda_j-\lambda_i)$。将它展开在 $N$ 次 Bernstein 基上。代入 $u=x/(1+x)$ 后乘以 $(1+x)^N$，第 $k$ 个 Bernstein 多项式变为 $\binom Nk x^k$，分子变为 $\prod_{i\ne j}((1-\lambda_i)x-\lambda_i)$。各个贡献给 $x^k$ 系数的项符号一致，取绝对值便得到上式，系数为零时也成立。完整证明由 Lean 内核检查。
+在 $\lambda_j$ 取一、在其他节点取零的拉格朗日基多项式，分母为 $\prod_{i\ne j}(\lambda_j-\lambda_i)$。将它展开在 $N$ 次 Bernstein 基上。代入 $u=x/(1+x)$ 后乘以 $(1+x)^N$，第 $k$ 个 Bernstein 多项式变为 $\binom Nk x^k$，分子变为 $\prod_{i\ne j}((1-\lambda_i)x-\lambda_i)$。这给出实节点的有符号矩阵元。节点位于单位区间时，同一系数中的各项符号一致，取绝对值就可以把各因子中的负号换成加号。完整证明由 Lean 内核检查。
 :::
 
 ::: {.corollary #cor-binary-luders-small-spectrum title="两点谱与三点谱的闭式公式" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.two_value_gain D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.three_value_gain"}

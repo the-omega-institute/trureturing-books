@@ -97,7 +97,7 @@ section: "第一部 · 定理"
 ---
 
 <div class="body">
-  <p class="kicker">定理2.4 · 定理3.3</p>
+  <p class="kicker">定理2.8 · 定理3.3</p>
   <h2 class="t">玻恩权重是<em>内积的模方</em>，未读不动点是<em>块对角</em></h2>
 <TheoremCard class="compact mt-s" label="定理2.8" title="外积矩阵的记录权重模平方归约" gid="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction" cite="thm-born-modulus-square">
 
