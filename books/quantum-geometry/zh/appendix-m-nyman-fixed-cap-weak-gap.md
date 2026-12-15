@@ -570,23 +570,26 @@ $L$ 的选取依赖尺度、参考方向和所选深度。
 
 ### 固定缩放超额时的分歧体积
 
-固定缩放超额后，每个角切片的宽度决定了有符号坐标中分支判定分歧的体积。
-
 ::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-volume title="角分支判定分歧的线性体积界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume"}
-沿用径向根、名义偏移 $W=k$、上限 $c=\rho/(1-tk)$ 和权重 $(1,0,t^5)$。存在 $\beta>0$，使每个固定的 $0<\varepsilon<\beta$ 都有常数 $c_\varepsilon,C_\varepsilon>0$。在每个充分小的正尺度 $t$，上限模型的下确界 $Q$ 可达到。对每个达到下确界的参考方向，令 $E_{t,\varepsilon}$ 为有符号坐标 $|tb|<1$ 中、恰有一个逆像角通过阈值 $L=Q+\varepsilon t^2$ 所对应深度与 Hessian 条件的集合。它在 $(r,q,b)$ 坐标中的 Lebesgue 体积满足
-
-$$
-c_\varepsilon t \le \operatorname{vol}(E_{t,\varepsilon}) \le C_\varepsilon t.
-$$
+沿用径向根、名义偏移 $W=k$、上限 $c=\rho/(1-tk)$ 和权重 $(1,0,t^5)$。对每个充分小的固定 $\varepsilon>0$ 和任意充分小的 $t>0$，上限模型的下确界 $Q$ 可达到。对每个达到下确界的参考方向，令 $E_{t,\varepsilon}$ 为有符号坐标 $|tb|<1$ 中、恰有一个逆像角通过阈值 $L=Q+\varepsilon t^2$ 所对应深度与 Hessian 条件的集合。深度条件为 $0<r\le q$ 和 $t(r+q)<1$，对应实际深度 $(1-t(q+r),1-t(q-r))$。其在 $(r,q,b)$ 中的 Lebesgue 体积满足 $c_\varepsilon t\le\operatorname{vol}(E_{t,\varepsilon})\le C_\varepsilon t$，其中 $c_\varepsilon,C_\varepsilon>0$。
 :::
-
 ::: proof
-固定深度，把两个分支的值都减去 $Q$ 再除以 $t^2$。共有的偶部分为 $P(b)=a+d b^2$，在局部化的深度区域内，$d$ 有严格为正的下界。奇项互为相反数，各为 $t b\sqrt{1-(tb)^2}$ 乘以一个有界系数。若 $P(b)=\varepsilon$ 有实解，包括在 $b=0$ 与阈值相切的情形，分歧点到这些解的距离至多为 $t$ 的常数倍。若该方程无实解，分歧点到零的距离至多为 $t$ 的常数倍。
-
-在一块严格可行的深度区域内，阈值余量 $\varepsilon-P(0)$ 和奇项系数的绝对值都有严格为正的下界，$d$ 也有有限上界。因此正阈值交点与零隔开，交点附近有一段长度为 $t$ 量级的区间，恰好通过一个分支的检验。对切片长度沿深度坐标积分。极小方向取两个符号时得到相同的分支判定。完整证明由 Lean 内核检查。
+固定深度，减去 $Q$ 后除以 $t^2$。公共偶项为 $P(b)=a+d b^2$，在局部化的深度内 $d$ 有统一正下界。相反的奇项为 $t b\sqrt{1-(tb)^2}$ 乘以有界系数。分歧点到 $P(b)=\varepsilon$ 的根的距离为 $O(t)$，无实根时到零的距离为 $O(t)$。在一块严格可行的深度区域内，余量 $\varepsilon-P(0)$ 和奇项系数的绝对值有正下界，$d$ 有有限上界。正交点与零隔开，且附近有长度下界为 $t$ 的正倍数的分歧区间。沿深度积分得到体积界。极小方向取两个符号时给出相同的分支判定。
 :::
 
-常数与尺度范围可依赖固定超额 $\varepsilon$。体积在 $t\downarrow0$ 时的主阶系数仍待解决。
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-coefficient title="分歧体积的主阶系数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient"}
+沿用同一模型，对每个充分小的 $t$ 任取一个达到下确界的参考方向。令 $A=\operatorname{anchorScaleCoefficient}(\rho,1)$、$D=\operatorname{radialCoefficient}(\rho,\rho,1)$、$B=\operatorname{leadingGap}(\rho,1)$ 和 $G_0=\operatorname{jointSeparation}(\rho,(0,k,k))$。记 $F(r,q)=A(r^2-k^2)+D(q-k)^2+B/r^3-B/k^3$，$c_0(r,q)=-r\rho(q-k)(-76+106\rho-72\rho^2)/(2(1-\rho)^2)$。对每个充分小的固定 $\varepsilon>0$，所有这样的选择给出同一严格为正的极限
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon})}{t}
+=\int_{\{0<r\le q,\ F(r,q)<\varepsilon\}}\frac{4|c_0(r,q)|}{G_0}\,dr\,dq>0.
+$$
+若 $f_{t,\varepsilon}(r,q)$ 是集合 $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ 的 Lebesgue 测度除以 $t$，$f_\varepsilon$ 是将上式被积函数在积分域外置零后的函数，则 $f_\varepsilon$ 可积，$f_{t,\varepsilon}$ 在充分小的 $t>0$ 时可积，且 $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$。
+:::
+::: proof
+极限余量 $\varepsilon-F$ 为正时，将阈值方程平方得到关于 $b^2$ 的二次方程。两个端点的正平方根之差给出正半轴上的宽度，反射给出另一半。总宽度除以 $t$ 后趋于 $4|c_0|/G_0$。极限余量为负时，两个检验最终都不通过。由于 $D>0$，等值集 $F=\varepsilon$ 在每个 $r>0$ 上至多有两个 $q$ 值，所以深度测度为零。统一的局部化估计和线性宽度界使切片长度与绝对误差都可用支配收敛积分。体积下界给出严格正性。
+:::
+
+取 $t\downarrow0$ 时固定 $\varepsilon$，体积按有符号坐标中的 Lebesgue 测度计算。
 
 ### 活跃侧的三角分布极限
 

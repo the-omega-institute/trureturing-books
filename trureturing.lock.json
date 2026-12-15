@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4cb1950dc6221a1fe0a31d19d8fcc8d0e9b04fa8",
-  "pinned_at": "2026-12-15T00:07:17Z",
+  "commit": "5cbdf0412d72a735eb5bc4bf2caf4b2d35aefa7d",
+  "pinned_at": "2026-12-15T00:35:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3202,8 +3202,21 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreement.moving_cap_contact_branches_disagree",
       "kind": "theorem",
       "statement_id": "sha256:700398de73e86d1a406f9248a326c07be3aecf48a78967992cb49994789cb1b3",
-      "line": 289,
+      "line": 287,
       "signature": "theorem moving_cap_contact_branches_disagree : let read (input : (ℝ × ℝ) × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient",
+      "kind": "theorem",
+      "statement_id": "sha256:8f32bf04948c26ccd73d8e83e8092f1d577ccca90bd6d51ad9b7cc58e30cab3d",
+      "line": 802,
+      "signature": "theorem moving_cap_contact_branch_disagreement_coefficient : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3214,8 +3227,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume",
       "kind": "theorem",
-      "statement_id": "sha256:22abca10aa1c3ae635727194ec0923ac16a9a0ff97fe43e336720fad412d0f64",
-      "line": 946,
+      "statement_id": "sha256:e0633e7d0d7a00dc08aa7168ba548d0b92f396c142cc8725d3f95641d9c62033",
+      "line": 942,
       "signature": "theorem moving_cap_contact_branch_disagreement_volume : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -3357,7 +3370,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactOptimizerInvariantLaw.moving_cap_contact_observation_independent",
       "kind": "theorem",
-      "statement_id": "sha256:64030e7b7e1e2f1e8a4a07a879ae4719a313a379068181076af15050d5ce76d8",
+      "statement_id": "sha256:24e0150a3e19c41e5b7b862e6e0f14a609294ff00269ad941be982bdd59b740a",
       "line": 178,
       "signature": "theorem moving_cap_contact_observation_independent : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3370,7 +3383,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactOptimizerInvariantLaw.moving_cap_contact_offset_law_every_optimizer",
       "kind": "theorem",
-      "statement_id": "sha256:64030e7b7e1e2f1e8a4a07a879ae4719a313a379068181076af15050d5ce76d8",
+      "statement_id": "sha256:24e0150a3e19c41e5b7b862e6e0f14a609294ff00269ad941be982bdd59b740a",
       "line": 204,
       "signature": "theorem moving_cap_contact_offset_law_every_optimizer : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3384,7 +3397,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement",
       "kind": "theorem",
       "statement_id": "sha256:6466732ae55acbdc7c7a475e9cff2b00fb19037a01fa9b41fedb18ef8c3327e5",
-      "line": 550,
+      "line": 548,
       "signature": "theorem moving_cap_contact_prescribed_branch_disagreement : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -3396,7 +3409,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSignedDensity",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSignedDensity.moving_cap_contact_signed_density",
       "kind": "theorem",
-      "statement_id": "sha256:ab425ddf2271f5960c4b13a02382e14dd47404313a906818d80db60a1ab08683",
+      "statement_id": "sha256:ea1003cafe67ab72c44c2e38ea3a1f7012f0935943efe2172b2ce62370731a24",
       "line": 293,
       "signature": "theorem moving_cap_contact_signed_density : let read (input : ℝ × (ℝ × ℝ) × ((ℝ × ℝ) × ℝ))",
       "axioms": [
