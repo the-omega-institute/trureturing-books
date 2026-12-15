@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "d42b0b4381e810d88f584f20c48f633d1a523d05",
-  "pinned_at": "2026-12-15T00:25:46Z",
+  "pinned_at": "2026-12-15T00:46:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3191,6 +3191,19 @@
       "statement_id": "sha256:700398de73e86d1a406f9248a326c07be3aecf48a78967992cb49994789cb1b3",
       "line": 287,
       "signature": "theorem moving_cap_contact_branches_disagree : let read (input : (ℝ × ℝ) × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient",
+      "kind": "theorem",
+      "statement_id": "sha256:8f32bf04948c26ccd73d8e83e8092f1d577ccca90bd6d51ad9b7cc58e30cab3d",
+      "line": 802,
+      "signature": "theorem moving_cap_contact_branch_disagreement_coefficient : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

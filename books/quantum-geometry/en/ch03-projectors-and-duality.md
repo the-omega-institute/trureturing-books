@@ -138,7 +138,7 @@ If the support graph has $k$ components, exactly $k$ singular values of $B$ equa
 :::
 
 ::: proof
-A complete return on first-basis coordinates multiplies by $B^{\mathsf T}B$. A readout ending in the second basis applies one further $B$ after the preceding $n-1$ complete returns. The component constants span the unit eigenspace of the return matrix, and the largest eigenvalue on its orthogonal complement is $s^2$. When $s>0$, a real diagonal eigenvector attains both factors. Its entries sum to zero within each component, so adding a sufficiently small multiple to the maximally mixed state preserves trace one and positive definiteness. When $s=0$, both positive-round factors are zero.
+A complete return on first-basis coordinates multiplies by $B^{\mathsf T}B$. A readout ending in the second basis applies one further $B$ after the preceding $n-1$ complete returns. The component constants span the unit eigenspace of the return matrix. The operator norm of the restriction to its orthogonal complement is $s^2$, with norm zero on the zero-dimensional space. When $s>0$, a real diagonal eigenvector attains both factors. Its entries sum to zero within each component, so adding a sufficiently small multiple to the maximally mixed state preserves trace one and positive definiteness. When $s=0$, both positive-round factors are zero.
 
 The full proof is checked by the Lean kernel.
 :::
@@ -153,9 +153,11 @@ If $s>0$, the same attaining density state retains a nonzero residual after ever
 The full proof is checked by the Lean kernel.
 :::
 
-For example, a singleton together with a two-dimensional Hadamard block preserves the singleton probability and averages the other two probabilities after one round. For a real rotation through $0<\theta<\pi/2$ in two dimensions, the graph is connected and $s=|\cos(2\theta)|$. At $\theta=\pi/4$ a single round makes the state uniform. Near $\theta=0$ the rate can be arbitrarily slow. [Kayalar and Weinert’s general alternating-projection error formula](https://doi.org/10.1007/BF02551235) gives the abstract norm for two orthogonal projections. Here the overlap graph identifies the modes to remove from the spectrum.
+For example, a singleton together with a two-dimensional Hadamard block preserves the singleton probability and averages the other two probabilities after one round. For a real rotation through $0<\theta<\pi/2$ in two dimensions, the graph is connected and $s=|\cos(2\theta)|$. At $\theta=\pi/4$ a single round makes the state uniform. Near $\theta=0$ the rate can be arbitrarily slow. Kayalar and Weinert (1988, Theorem 2) give the abstract norm for two orthogonal projections.[^alternating-kayalar-weinert] Here the overlap graph identifies the modes to remove from the spectrum.
 
 The components describe the probability masses retained across the two measurements. We now return to a single readout and ask how many perfectly distinguishable records can fit in a finite-dimensional system.
+
+[^alternating-kayalar-weinert]: Kayalar, Selahattin, and Howard L. Weinert. 1988. “Error Bounds for the Method of Alternating Projections.” *Mathematics of Control, Signals and Systems* 1 (1), 43–59. [10.1007/BF02551235](https://doi.org/10.1007/BF02551235).
 
 A record measurement cuts a $d$-dimensional space into non-interfering channels. Turn the question around: how many records can a $d$-dimensional system hold if each must be read back **without any error**? If one is allowed to encode in non-orthogonal states, and to read out by something more general than a projective measurement, could three or four records be squeezed into one qubit? The module `D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity` at the pinned commit answers no, under generous hypotheses: the records may be mixed states and the readout may be any family of positive semidefinite matrices summing to the identity.
 

@@ -570,23 +570,26 @@ The same argument covers every level strictly between $Q$ and the greater direct
 
 ### Volume at a fixed scaled excess
 
-For fixed scaled excess, the width of each angular slice determines how much of the signed chart has different branch decisions.
-
 ::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-volume title="Linear volume bounds for angular branch disagreement" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume"}
-Use the radial root, nominal offset $W=k$, cap $c=\rho/(1-tk)$ and weights $(1,0,t^5)$. There is a $\beta>0$ such that for each fixed $0<\varepsilon<\beta$ there are constants $c_\varepsilon,C_\varepsilon>0$. At every sufficiently small $t>0$, the capped infimum $Q$ is attained. For every attaining reference direction, let $E_{t,\varepsilon}$ be the set in the signed chart $|tb|<1$ where exactly one inverse angle satisfies the depth and Hessian conditions at $L=Q+\varepsilon t^2$. Its Lebesgue volume in $(r,q,b)$ satisfies
-
-$$
-c_\varepsilon t \le \operatorname{vol}(E_{t,\varepsilon}) \le C_\varepsilon t.
-$$
+Use the radial root, nominal offset $W=k$, cap $c=\rho/(1-tk)$ and weights $(1,0,t^5)$. For each sufficiently small fixed $\varepsilon>0$ and all sufficiently small $t>0$, the capped infimum $Q$ is attained. For every attaining reference direction, let $E_{t,\varepsilon}$ be the set in the signed chart $|tb|<1$ where exactly one inverse angle satisfies the depth and Hessian conditions at $L=Q+\varepsilon t^2$. The depth conditions are $0<r\le q$ and $t(r+q)<1$, with actual depths $(1-t(q+r),1-t(q-r))$. Its Lebesgue volume in $(r,q,b)$ satisfies $c_\varepsilon t\le\operatorname{vol}(E_{t,\varepsilon})\le C_\varepsilon t$ for positive constants $c_\varepsilon,C_\varepsilon$.
 :::
-
 ::: proof
-At a fixed depth, subtract $Q$ from both branch values and divide by $t^2$. Their common even part is $P(b)=a+d b^2$, with $d$ bounded below by a positive constant on the localized depth region. The odd terms have opposite signs and each contains $t b\sqrt{1-(tb)^2}$ times a bounded coefficient. If $P(b)=\varepsilon$ has real solutions, including a touch at $b=0$, disagreement lies within distance proportional to $t$ of those solutions. If the equation has no real solution, any disagreement lies within distance proportional to $t$ of zero.
-
-On a strictly feasible depth patch the margin $\varepsilon-P(0)$ and the absolute odd coefficient both have positive lower bounds, and $d$ also has a finite upper bound. The positive threshold crossing is therefore separated from zero. On an interval of length proportional to $t$ near that crossing, exactly one branch passes the test. Integrate the slice lengths over the depths. Either sign of an attaining direction gives the same gates. The full proof is checked by the Lean kernel.
+Subtract $Q$ and divide by $t^2$ at each depth. The common even term is $P(b)=a+d b^2$ with $d$ uniformly positive on the localized depths. The opposite odd terms are bounded coefficients times $t b\sqrt{1-(tb)^2}$. Disagreement is within $O(t)$ of the roots of $P(b)=\varepsilon$, or within $O(t)$ of zero if there are no real roots. On a strictly feasible depth patch, the margin $\varepsilon-P(0)$ and the absolute odd coefficient have positive lower bounds and $d$ has a finite upper bound. The positive crossing is separated from zero and has a disagreement interval of length bounded below by a positive constant times $t$. Integrating the slices gives the bounds. Either sign of an attaining direction gives the same gates.
 :::
 
-The constants and the scale range may depend on the fixed excess $\varepsilon$. The leading coefficient of the volume as $t\downarrow0$ remains open.
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-coefficient title="Leading coefficient of the disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient"}
+In the same model, choose any attaining reference direction at each sufficiently small $t$. Put $A=\operatorname{anchorScaleCoefficient}(\rho,1)$, $D=\operatorname{radialCoefficient}(\rho,\rho,1)$, $B=\operatorname{leadingGap}(\rho,1)$ and $G_0=\operatorname{jointSeparation}(\rho,(0,k,k))$. Write $F(r,q)=A(r^2-k^2)+D(q-k)^2+B/r^3-B/k^3$ and $c_0(r,q)=-r\rho(q-k)(-76+106\rho-72\rho^2)/(2(1-\rho)^2)$. For each sufficiently small fixed $\varepsilon>0$, every such choice yields the same positive limit
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon})}{t}
+=\int_{\{0<r\le q,\ F(r,q)<\varepsilon\}}\frac{4|c_0(r,q)|}{G_0}\,dr\,dq>0.
+$$
+If $f_{t,\varepsilon}(r,q)$ is the Lebesgue measure of $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ divided by $t$ and $f_\varepsilon$ is the integrand extended by zero, then $f_\varepsilon$ is integrable, $f_{t,\varepsilon}$ is integrable for all sufficiently small $t>0$, and $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$.
+:::
+::: proof
+At feasible depths where the limiting margin $\varepsilon-F$ is positive, the squared threshold equation is quadratic in $b^2$. Subtracting the positive square roots of its endpoints yields the positive-side width, and its reflection supplies the other half. The total width divided by $t$ tends to $4|c_0|/G_0$. A negative limiting margin makes both tests fail eventually. The equality level $F=\varepsilon$ has at most two $q$-values for each $r>0$ because $D>0$, so it has zero depth measure. Uniform localization and the linear width bound allow dominated convergence for both the slice lengths and their absolute errors. The lower volume bound gives strict positivity.
+:::
+
+Here $\varepsilon$ is fixed as $t\downarrow0$, and volume uses Lebesgue measure in the signed chart.
 
 ### Triangular limit on the active side
 
