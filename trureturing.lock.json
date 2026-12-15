@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "572ab63c3391f7f18a93a0139b815124fe30551d",
-  "pinned_at": "2026-12-14T22:51:20Z",
+  "commit": "4cb1950dc6221a1fe0a31d19d8fcc8d0e9b04fa8",
+  "pinned_at": "2026-12-15T00:07:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1883,6 +1883,19 @@
       "statement_id": "sha256:4099b090ea3a73e3da92cf1818c880e27b2986f3ea52b55ee62cbf46107ffcb3",
       "line": 362,
       "signature": "theorem window_operator_trace {N m b : ℝ} (hN : 0 < N) (hm : 0 < m) (hb : b ∈ Icc (-N) N) : ∃ (hA : MemLp (factor m (N - b) (leftExponent b)) 2 ((μ).prod μ)) (hB : MemLp (factor m (N + b) (-leftExponent b)) 2 ((μ).prod μ)) (hK : MemLp (windowKernel N m b) 2 ((μ).prod μ)), integralKernelOp μ (windowKernel N m b) hK = star (integralKernelOp μ _ hA) * integralKernelOp μ _ hB ∧ ∃ hT : IsTraceClass (integralKernelOp μ (windowKernel N m b) hK), trace _ hT = ((∫ u in Ioo 0 m, continuedCauchy N b u u) : ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyEqualCutEndpointAssignment.endpoint_assignment_minimum": {
+      "module": "D5/S3/Analytic/Fourier/CauchyEqualCutEndpointAssignment",
+      "name": "D5.S3.Analytic.Fourier.CauchyEqualCutEndpointAssignment.endpoint_assignment_minimum",
+      "kind": "theorem",
+      "statement_id": "sha256:8051b2c6805505a2c8c6a334a9d8206ae37855f72dd3cca8406710c26c8beb49",
+      "line": 208,
+      "signature": "theorem endpoint_assignment_minimum (n : ℕ) : (∀ (channels rows cols : Fin n → ℕ), StrictMono channels → StrictMono rows → StrictMono cols → apertureExponent n + offsetExcess rows cols + 2 * levelExcess channels ≤ assignmentCost channels rows cols Fin.revPerm Fin.revPerm ∧ ∀ rowPerm colPerm : Equiv.Perm (Fin n), assignmentCost channels rows cols Fin.revPerm Fin.revPerm ≤ assignmentCost channels rows cols rowPerm colPerm) ∧ assignmentCost (n",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
