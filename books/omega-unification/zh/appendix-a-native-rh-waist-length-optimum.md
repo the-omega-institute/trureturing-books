@@ -1,6 +1,6 @@
 # 短视窗下赤道原生门的精确弧长代价
 
-原有 Hurwitz 门中，从坐标平面出发的两门字使每单位有符号端点亏损所需的弧长最小。在短视窗平稳 RH 模型中，两族显式门字给出门数和弧长的整个闭预算区域。当容差 $\delta$ 趋于零时，最优弧长常数可容许的最小门间隔在 $\delta/\log(1/\delta)$ 尺度上有一个锐阈值。
+原有 Hurwitz 门中，从坐标平面出发的两门字使每单位有符号端点亏损所需的弧长最小。在短视窗平稳 RH 模型中，两族显式门字给出门数和弧长的整个闭预算区域。当容差 $\delta$ 趋于零时，保持整个联合预算区域的最小门间隔在 $\delta/\log(1/\delta)$ 尺度上有一个锐阈值。
 
 ## 精确最小值 {#sec-waist-length-optimum}
 
@@ -304,7 +304,7 @@ g_*=\frac{G(t_*)}{1+t_*},\qquad
 \alpha_*=\frac{\sqrt{t_*(1-t_*)}}{1+t_*},\qquad
 \lambda_*=\frac{1}{\kappa\alpha_*}.
 $$
-恰在 $\lambda\le\lambda_*$ 时，$A_{\tau(\delta)}(\delta)/(H\rho_0\kappa\ell_\delta)\to g_*$。当 $\lambda>\lambda_*$ 时，其下极限严格大于 $g_*$。由 $\tau=O(\delta/\ell_\delta)$ 和 $d_\tau=O(\tau)$，充分小的 $\delta$ 都可行。实数起点和满足守卫的偶范数整数起点均有这一阈值。固定正 $\lambda$ 时，门数与弧长的完整联合预算区域仍待确定。[精确最小值](#sec-waist-length-optimum)
+恰在 $\lambda\le\lambda_*$ 时，$A_{\tau(\delta)}(\delta)/(H\rho_0\kappa\ell_\delta)\to g_*$。当 $\lambda>\lambda_*$ 时，其下极限严格大于 $g_*$。由 $\tau=O(\delta/\ell_\delta)$ 和 $d_\tau=O(\tau)$，充分小的 $\delta$ 都可行。实数起点和满足守卫的偶范数整数起点均有这一阈值。[精确最小值](#sec-waist-length-optimum) · [联合预算阈值](#sec-waist-joint-spacing)
 
 ### 延后第二个门引起的 Gram 变化
 
@@ -372,3 +372,95 @@ $$
 \frac{u(\tau)-\delta}{\tau\kappa\ell_\delta}\longrightarrow 1-\frac{1}{\kappa\lambda},
 $$
 因为 $\log(1/\tau)=\ell_\delta+O(\log\ell_\delta)$ 且 $\delta/(\tau\ell_\delta)\to1/\lambda$。比较两个强度界得 $\lambda\le\lambda_*$。若 $\lambda>\lambda_*$，任何归一化下确界趋于 $g_*$ 的子列，都可逐项选取任意接近其下确界的可行律，从而得到相同的归一化极限。强度界排除这一极限，故下极限严格大于 $g_*$。
+
+## 联合预算的锐间隔阈值 {#sec-waist-joint-spacing}
+
+令 $R_\delta=\kappa\ell_\delta$，沿用弧长阈值一节中的假设 $\tau(\delta)\ell_\delta/\delta\to\lambda<\infty$。分别以 $HR_\delta$ 和 $H\rho_0R_\delta$ 归一化门数与弧长预算。当 $0\le\lambda\le\lambda_*$ 时，所得闭上集恢复整个无间隔区域。具体地，这些区域内点的任何有限极限均属于无间隔区域，而无间隔区域的每一点都能由对所有充分小的 $\delta$ 选取的预算点逼近。当 $\lambda>\lambda_*$ 时，无间隔区域的最短弧长点无法如此逼近。实数初态与满足守卫的偶范数整数初态均成立。[弧长阈值](#sec-waist-critical-length-spacing)
+
+设 $\mathcal U$ 为 $(s,B(s))$ 与 $(s,C(s))$ 的闭凸上包。解除间隔条件给出上界，故带间隔的归一化区域包含于 $(r_\delta/R_\delta)\mathcal U$。因 $r_\delta/R_\delta\to1$ 且 $\mathcal U$ 闭，任何有限极限均属于 $\mathcal U$。超过阈值时，弧长的严格下极限排除了点 $(2/(1+t_*),g_*)$。[无间隔联合前沿](#sec-waist-joint-frontier) · [弧长阈值](#sec-waist-critical-length-spacing)
+
+为得到反向包含，从两族生成字中取 $D>3/2$ 的严格锐角两门字。两门字的中点恒等式给出 $2\beta=D-S$。若 $\alpha(W)=(D-S)/D\ge0$ 且 $\kappa\lambda\alpha(W)<1$，取 $0<\vartheta<1-\kappa\lambda\alpha(W)$。激活宽度的概率质量至多为 $2u(H)/D<1$。延后 Gram 估计把全视窗误差控制在 $(\vartheta+\kappa\lambda\alpha(W)+o(1))\delta$。每单位时间执行的门字数期望为 $r_{\vartheta\delta}/D$，故归一化成本趋于 $(2/D,L/(\rho_0D))$。下述严格合法初态可用相应的有理方向逼近，清分母后再倍增以满足整数守卫。严格不等式在逼近中保持，成本趋近实数初态的成本。
+
+对于 $B$，延后系数 $\alpha(t)=\sqrt{t(1-t)}/(1+t)$ 在 $[t_*,1)$ 上递减。因此当 $\lambda<\lambda_*$ 时可取任意 $t\in[t_*,1)$。当 $\lambda=\lambda_*$ 时先取 $t>t_*$，再令 $t\downarrow t_*$。令 $t\uparrow1$ 得到归一化门数为一的端点。
+
+对于 $C$，$(2145,33)$ 的两个步余弦之和为 $2yz$，且 $D=2(1-y^2)$。在边界 $z=z_b(y)$ 上，延后系数的极限为
+$$
+\alpha_C(y)=\frac{yz_b(y)-y^2}{1-y^2}.
+$$
+当 $0<y\le\sqrt{(1-t_*)/2}<1/2$ 时，$z_b$ 的公式给出 $z_b(y)\ge1-y/2>y$。球面约束给出 $z_b(y)\le\sqrt{1-y^2}$。令 $w=y/\sqrt{1-y^2}$，则 $0<\alpha_C(y)\le w-w^2\le1/4$。
+
+为与 $\alpha_*$ 比较，在 $t=2/3$ 处考察驻点表达式 $(1+t)G'(t)-G(t)$。余弦加法公式给出 $\cos G(2/3)=(\sqrt2-2\sqrt{14})/9>-\sqrt2/2$，故 $G(2/3)<3\pi/4$。求导得 $(5/3)G'(2/3)=(5/2)(1/\sqrt{14}+1/\sqrt2)>29/12>3\pi/4$，其中用了 $\sqrt{14}<15/4$、$\sqrt2<10/7$ 和 $\pi<22/7$。驻点表达式严格递增，因此 $t_*<2/3$ 且 $\alpha_*>\alpha(2/3)=\sqrt2/5>1/4$。对每个固定的 $y>0$，令 $x$ 经严格锐角初态趋向边界，仍有严格的延后余量。令 $y\downarrow0$ 得到归一化门数为一的端点。
+
+将两条曲线上的点取有限凸组合，再加上非负预算增量，逼近 $\mathcal U$ 中给定的一点。对每个组合，先固定保有严格余量的实际初态，再令 $\delta$ 小到所有入选的律都可行。整条路径的有限混合保持平稳性和逐样本间隔，误差界的凸性保证共同容差，两项期望成本按混合权重线性组合，上预算允许两坐标的非负增量。对逼近精度 $1/j$ 选取递减趋零的容差截点，使固定混合在第 $j$ 个截点以下达到该精度，直到下一个截点再切换混合。这样得到对所有充分小容差的收敛。
+
+## 阈值以上的最短弧长点 {#sec-waist-spacing-length-profile}
+
+设 $g(t)=G(t)/(1+t)$，并在 $\lambda>0$ 时设 $\mu=(\kappa\lambda)^{-1}$。对充分接近 $\lambda_*$ 的 $\lambda>\lambda_*$，令 $t_\lambda\in(t_*,1)$ 满足 $\alpha(t_\lambda)=\mu$。它由下式给出
+$$
+t_\lambda=\frac{1-2\mu^2+\sqrt{1-8\mu^2}}{2(1+\mu^2)} .
+$$
+归一化弧长下确界趋于 $g(t_\lambda)$。在此范围令 $t_0=t_\lambda$，当 $0\le\lambda\le\lambda_*$ 时令 $t_0=t_*$。对归一化弧长趋于 $g(t_0)$ 的可行律，归一化门数的下极限最小可为 $2/(1+t_0)$。两项成本可以同时达到这对极限。
+
+当 $\lambda>\lambda_*$ 接近阈值时，取固定 $t>t_\lambda$ 的延后坐标平面门字给出上界。其延后系数严格小于 $\mu$。先取容差极限，再令 $t\downarrow t_\lambda$，即得上界。满足守卫的初态也适用。
+
+为证下界，取以 $t_*$ 为内点的紧区间 $I\subset(1/2,1)$，使 $g''>0$ 在 $I$ 上成立。这可由 $g''(t_*)=G''(t_*)/(1+t_*)>0$ 得到。由刚性证明，存在 $\gamma>0$，使所有 $D>0$ 且 $\ell/D<g_*+\gamma$ 的门字都在上述坐标平面目标类内，参数 $t\in I$，计数为 $(1,1,0)$。否则，一列反例将与 $\ell/D\to g_*$ 时最终进入这一类的结论矛盾。在该类中，$\ell/D=g(t)$ 且 $(D-S)/D=\alpha(t)$。
+
+令 $p=-g'(t_\lambda)/\alpha'(t_\lambda)>0$，$c=g(t_\lambda)+p\alpha(t_\lambda)$。当 $\lambda\downarrow\lambda_*$ 时，$p\to0$ 且 $c\to g_*$。当 $\lambda$ 充分接近阈值时，$g+p\alpha$ 在 $I$ 上严格凸，在 $t_\lambda$ 处取最小值 $c$。在近最短类以外且 $D>0$ 时，由 $S\le2\ell/\pi$ 得
+$$
+\frac{\ell+p(D-S)}{D}\ge(1-2p/\pi)\frac{\ell}{D}+p
+\ge(1-2p/\pi)(g_*+\gamma)+p>c .
+$$
+当 $D=0$ 时，同一个角度界给出 $\ell\ge pS$。因此每个门字都满足 $\ell\ge(c-p)D+pS$，其中 $c-p>0$。在 $r_\delta$ 的最大化站距上应用此式，并在站距 $\tau$ 处下界平稳逐门亏损强度，得到
+$$
+\frac{A}{H\rho_0}\ge(c-p)r_\delta+p\frac{u(\tau)-\delta}{\tau}.
+$$
+归一化后，下极限至少为 $c-p\mu=g(t_\lambda)$。
+
+刚超过阈值时，弧长常数按二次项增长。对 $\alpha(t_\lambda)=(\kappa\lambda)^{-1}$ 求导，并用 $g'(t_*)=0$，得到
+$$
+g(t_\lambda)-g_*=
+\frac{G''(t_*)}{2(1+t_*)}
+\left(\frac{\alpha_*}{\lambda_*\alpha'(t_*)}\right)^2
+(\lambda-\lambda_*)^2+O((\lambda-\lambda_*)^3).
+$$
+
+为求门数，当 $\lambda\le\lambda_*$ 时取 $p=0$、$c=g_*$。在两个范围内，门字的超额 $Z=\ell-(c-p)D-pS$ 均非负。对每个 $\epsilon>0$，存在有限的 $B_\epsilon$ 使
+$$
+J\ge\left(\frac{2}{1+t_0}-\epsilon\right)D-B_\epsilon Z.
+$$
+当 $D>0$ 且 $Z/D\to0$ 时，$p=0$ 的情形由刚性得 $t\to t_0$，且最终 $J=2$。对 $p>0$，近最短类外的严格差距和 $I$ 上的严格凸极小值给出同一结论。若 $Z/D$ 与零有正距离，取足够大的 $B_\epsilon$ 使右端非正。当 $D=0$ 时，由 $Z\ge0$ 也得右端非正。
+
+在 $r_\delta$ 的一个最大化站距 $\eta_\delta$ 处，精度给出 $\mathbb E D/(\eta_\delta R_\delta)\ge r_\delta/R_\delta\to1$。若 $p>0$，归一化的 $S$ 强度下界趋于 $1-\mu$。在恒等式 $\ell=(c-p)D+pS+Z$ 中，对前两项取期望后扣除这些下界。对于归一化弧长趋于 $g(t_0)$ 的律，所得非负余量与 $\mathbb E Z/(\eta_\delta R_\delta)$ 之和趋于零，因为 $p>0$ 时 $c-p\mu=g(t_0)$，而 $p=0$ 时 $c=g(t_0)$。因此 $\mathbb E Z/(\eta_\delta R_\delta)\to0$ 且 $\mathbb E D/(\eta_\delta R_\delta)\to1$。应用门数不等式与平稳性，并令 $\epsilon\downarrow0$，得到 $\liminf N/(HR_\delta)\ge2/(1+t_0)$。低于阈值时，延后坐标门字在 $t_*$ 处有严格余量，同时给出两个极限。阈值处及其右侧邻域则从上方逼近 $t_0$，以保留严格余量。使用联合预算证明中的递减容差截点即可同时实现两个极限。
+
+## 大间隔比下的最短弧长渐近式 {#sec-waist-spacing-large-ratio}
+
+对每个固定有限 $\lambda$，以 $\mathcal A_-(\lambda)$ 和 $\mathcal A_+(\lambda)$ 记 $A_{\tau(\delta)}(\delta)/(H\rho_0R_\delta)$ 关于 $\delta$ 的下极限与上极限。当 $\mu=(\kappa\lambda)^{-1}\downarrow0$ 时，两者均满足
+$$
+\mathcal A_\pm(\lambda)=\frac{\pi}{2}-\mu+\left(\frac{\pi}{2}-1\right)\mu^2+O(\mu^3).
+$$
+这些界对于具有指定有限间隔比极限的所有间隔函数一致成立。
+
+为证下界，取 $p=1-e$，$0<e<1$。函数 $f_p(x)=x-p(1-\cos x)$ 在 $[0,\pi/2]$ 上非负、递增且凹。固定步角和时，让尽可能多的步角取 $\pi/2$，其余角度至多留下一个非零余量，便使各步的 $f_p$ 之和最小。确实，固定两个内点角度之和后，这两项的 $f_p$ 之和关于任一个角度为凹函数。移到使函数值最小的端点，便可多固定一个边界角。所得最小值随步角和递增，因为 $f_p$ 递增，且在步角和为 $\pi/2$ 的各整数倍处相接。
+
+端点夹角为 $\Theta=\arccos(1-D)$ 的门字，其步角和至少为 $\Theta$。当 $0<D\le1$ 时，所得下界为 $\ell-pS\ge\Theta-pD\ge(\pi/2-p)D$。最后一步使用 $\Theta\le\pi/2$ 时 $1-\cos\Theta$ 的弦线界。当 $1\le D\le2$ 时，令 $r=\pi-\Theta\in[0,\pi/2]$。以 $f_p(\pi/2)+f_p(\pi/2-r)$ 作为最小值，得到
+$$
+\frac{\ell+p(D-S)}{D}\ge h_p(r)
+=\frac{\pi-r+p(\sin r+\cos r-1)}{1+\cos r}.
+$$
+令 $C_p=\min_{0\le r\le\pi/2}h_p(r)\le\pi/2$，上界由端点得到。故两个范围均有 $\ell\ge(C_p-p)D+pS$。当 $D=0$ 时用 $S\le2\ell/\pi$。
+
+令 $c=\pi/2-1$。当 $p=1$ 且 $s=\pi/2-r$ 时，$h_1(r)-\pi/2$ 的符号等于 $f_1(s)-c\sin s$ 的符号。后者在两端均为零，内部导数为 $\cos s\bigl((1-\sin s)/\cos s-c\bigr)$。由于 $(1-\sin s)/\cos s$ 从一递减至零，导数由正变负一次，故函数差在内部严格为正。在 $r=\pi/2$ 端点沿 $s$ 增加方向，$h_p$ 的导数为 $1+p-\pi/2$，当 $p$ 接近一时严格为正。因此 $h_p$ 在该端点的固定邻域内至少为 $\pi/2$。远离两个端点的紧子区间上，严格差距也得以保持。在 $r=0$ 附近作 Taylor 展开得
+$$
+h_{1-e}(r)=\frac{\pi}{2}-\frac e2r+\frac c4r^2+O(er^2+r^3).
+$$
+当 $e$ 充分小时，取 $r=e/c$ 得到小于 $\pi/2$ 的值，故极小点均在零附近。缩小该邻域并取足够小的 $e$，使余项绝对值至多为 $cr^2/8$。由所得下界与 $C_{1-e}<\pi/2$，极小点满足 $r=O(e)$。在此范围内配方，并以 $r=e/c$ 检验上界，得 $C_{1-e}=\pi/2-e^2/(4c)+O(e^3)$。
+
+取 $e=2c\mu$，当 $\mu$ 足够小时有 $C_p-p>0$。结合 $r_\delta$ 的最大化站距估计与短站距估计，归一化下极限至少为 $C_p-p\mu=\pi/2-\mu+c\mu^2+O(\mu^3)$。
+
+上界使用联合预算证明中的 $C$ 族，边界成本为 $g_C(y)=(\pi-\arcsin(2yz_b(y)))/(2(1-y^2))$。由 $\alpha_C(0)=0$ 和 $\alpha_C'(0)=1$，令 $y_\mu$ 为 $\alpha_C(y_\mu)=\mu$ 的小正解。固定略小于 $y_\mu$ 的 $y$，则近边界的严格锐角初态有 $\alpha(W)<\mu$，延后构造给出其归一化弧长极限，守卫初态经逼近也满足同一界。先取容差极限，再取边界极限并令 $y\uparrow y_\mu$，便得 $\mathcal A_+(\lambda)\le g_C(y_\mu)$。展开
+$$
+z_b(y)=1-y^2+O(y^3),\qquad
+\alpha_C(y)=y-y^2+O(y^3),\qquad
+g_C(y)=\frac{\pi}{2}-y+\frac{\pi}{2}y^2+O(y^3)
+$$
+可得 $y_\mu=\mu+\mu^2+O(\mu^3)$ 和 $g_C(y_\mu)=\pi/2-\mu+c\mu^2+O(\mu^3)$，与下界的展开一致。
