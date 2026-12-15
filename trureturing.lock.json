@@ -29309,6 +29309,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold.no_hit_at_mod8_root": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryDyadicThreshold.no_hit_at_mod8_root",
+      "kind": "theorem",
+      "statement_id": "sha256:d15a80fd43c6b2747ec62f93c50cf1f1de70708949acc209608ccbd9c8ce2c54",
+      "line": 715,
+      "signature": "theorem no_hit_at_mod8_root : ¬ has_hit_at_mod8_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold.no_hit_at_mod25_root": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod25Threshold.no_hit_at_mod25_root",
