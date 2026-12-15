@@ -1,6 +1,6 @@
 # The Exact Short-Window Waist Arc Cost
 
-The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the optimal length constant survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$.
+The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the entire joint budget region survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$.
 
 ## The minimum {#sec-waist-length-optimum}
 
@@ -309,7 +309,7 @@ g_*=\frac{G(t_*)}{1+t_*},\qquad
 \alpha_*=\frac{\sqrt{t_*(1-t_*)}}{1+t_*},\qquad
 \lambda_*=\frac{1}{\kappa\alpha_*}.
 $$
-Then $A_{\tau(\delta)}(\delta)/(H\rho_0\kappa\ell_\delta)\to g_*$ exactly for $\lambda\le\lambda_*$. For $\lambda>\lambda_*$ the lower limit is strictly greater than $g_*$. These tolerances are feasible for small $\delta$ because $\tau=O(\delta/\ell_\delta)$ and $d_\tau=O(\tau)$. The result holds for real launches and for guarded even-norm integer launches. The full count–length region at a fixed positive $\lambda$ remains open. [Exact minimum](#sec-waist-length-optimum)
+Then $A_{\tau(\delta)}(\delta)/(H\rho_0\kappa\ell_\delta)\to g_*$ exactly for $\lambda\le\lambda_*$. For $\lambda>\lambda_*$ the lower limit is strictly greater than $g_*$. These tolerances are feasible for small $\delta$ because $\tau=O(\delta/\ell_\delta)$ and $d_\tau=O(\tau)$. The result holds for real launches and for guarded even-norm integer launches. [Exact minimum](#sec-waist-length-optimum) · [Joint-budget threshold](#sec-waist-joint-spacing)
 
 ### The Gram change under a two-letter delay
 
@@ -377,3 +377,95 @@ $$
 \frac{u(\tau)-\delta}{\tau\kappa\ell_\delta}\longrightarrow 1-\frac{1}{\kappa\lambda},
 $$
 since $\log(1/\tau)=\ell_\delta+O(\log\ell_\delta)$ and $\delta/(\tau\ell_\delta)\to1/\lambda$. Comparing the two intensity bounds yields $\lambda\le\lambda_*$. If $\lambda>\lambda_*$, a subsequence of normalized infima tending to $g_*$ would admit feasible laws with the same normalized limit by approximating each infimum. The intensity bound excludes this limit, proving the strict lower-limit assertion.
+
+## The sharp threshold for the joint budget {#sec-waist-joint-spacing}
+
+Let $R_\delta=\kappa\ell_\delta$. As in the [length threshold](#sec-waist-critical-length-spacing), assume $\tau(\delta)\ell_\delta/\delta\to\lambda<\infty$. Divide count budgets by $HR_\delta$ and length budgets by $H\rho_0 R_\delta$. The resulting closed upper regions recover the full undelayed region for $0\le\lambda\le\lambda_*$. More precisely, every finite limit of points of these regions belongs to the undelayed region, and every point of the undelayed region is a limit of points chosen for all sufficiently small $\delta$. For $\lambda>\lambda_*$ the undelayed least-length point cannot be such a limit. The result holds for real and guarded even-norm integer launches.
+
+Write $\mathcal U$ for the closed convex upper hull of $(s,B(s))$ and $(s,C(s))$. Dropping the spacing condition bounds the normalized regions from above by $(r_\delta/R_\delta)\mathcal U$. Since $r_\delta/R_\delta\to1$ and $\mathcal U$ is closed, finite limits belong to $\mathcal U$. The strict lower limit for length above $\lambda_*$ excludes the point $(2/(1+t_*),g_*)$. [Undelayed joint frontier](#sec-waist-joint-frontier) · [Length threshold](#sec-waist-critical-length-spacing)
+
+For the reverse inclusion, use actual strictly acute words of the two generating families with $D>3/2$. For a two-letter word the midpoint identity gives $2\beta=D-S$. If $\alpha(W)=(D-S)/D\ge0$ and $\kappa\lambda\alpha(W)<1$, choose $0<\vartheta<1-\kappa\lambda\alpha(W)$. The active width mass is at most $2u(H)/D<1$. The delayed Gram estimate bounds the uniform error by $(\vartheta+\kappa\lambda\alpha(W)+o(1))\delta$. The law executes $r_{\vartheta\delta}/D$ words per unit time in expectation, so its normalized costs tend to $(2/D,L/(\rho_0D))$. The strictly legal launches used below can be approximated by the corresponding rational directions, with the guard obtained by clearing denominators and doubling. The strict inequalities persist and the costs approach the real costs.
+
+For $B$, the delay coefficient $\alpha(t)=\sqrt{t(1-t)}/(1+t)$ decreases on $[t_*,1)$. Thus for $\lambda<\lambda_*$ we can use every $t\in[t_*,1)$, and at $\lambda=\lambda_*$ we use $t>t_*$ and let $t\downarrow t_*$. Letting $t\uparrow1$ gives the count-one endpoint.
+
+For $C$, the step cosines of $(2145,33)$ sum to $2yz$ and $D=2(1-y^2)$. At the boundary $z=z_b(y)$ the delay coefficient tends to
+$$
+\alpha_C(y)=\frac{yz_b(y)-y^2}{1-y^2}.
+$$
+For $0<y\le\sqrt{(1-t_*)/2}<1/2$, the formula for $z_b$ gives $z_b(y)\ge 1-y/2>y$. The sphere constraint gives $z_b(y)\le\sqrt{1-y^2}$. Hence, with $w=y/\sqrt{1-y^2}$, we have $0<\alpha_C(y)\le w-w^2\le1/4$.
+
+To compare this bound with $\alpha_*$, evaluate the stationary expression $(1+t)G'(t)-G(t)$ at $t=2/3$. The cosine addition formula gives $\cos G(2/3)=(\sqrt2-2\sqrt{14})/9>-\sqrt2/2$, hence $G(2/3)<3\pi/4$. Differentiation gives $(5/3)G'(2/3)=(5/2)(1/\sqrt{14}+1/\sqrt2)>29/12>3\pi/4$, using $\sqrt{14}<15/4$, $\sqrt2<10/7$ and $\pi<22/7$. The stationary expression is strictly increasing, so $t_*<2/3$ and $\alpha_*>\alpha(2/3)=\sqrt2/5>1/4$. For any fixed $y>0$ the strict delay margin therefore holds as $x$ approaches the boundary through strictly acute launches. Let $y\downarrow0$ for the count-one endpoint.
+
+Choose finite convex combinations of these curve points and nonnegative budget increments converging to a given point of $\mathcal U$. Each combination is approximated by fixing actual launches with strict delay margins and then taking $\delta$ small enough for all the finitely many laws. Finite mixtures of whole paths preserve stationarity and samplewise spacing. Convexity of the uniform error bound preserves the common tolerance. The two expected costs mix linearly, and upper budgets permit the nonnegative increments. At approximation accuracy $1/j$ choose decreasing cutoffs tending to zero so the fixed mixture meets that accuracy below the $j$th cutoff. Using it until the next cutoff gives convergence for all small tolerances.
+
+## The least-length point above the threshold {#sec-waist-spacing-length-profile}
+
+Put $g(t)=G(t)/(1+t)$ and $\mu=(\kappa\lambda)^{-1}$ for $\lambda>0$. For all $\lambda>\lambda_*$ sufficiently close to $\lambda_*$, let $t_\lambda\in(t_*,1)$ solve $\alpha(t_\lambda)=\mu$. It is given by
+$$
+t_\lambda=\frac{1-2\mu^2+\sqrt{1-8\mu^2}}{2(1+\mu^2)} .
+$$
+The normalized length infimum converges to $g(t_\lambda)$. Let $t_0=t_\lambda$ in this range and $t_0=t_*$ for $0\le\lambda\le\lambda_*$. Among feasible laws with normalized length tending to $g(t_0)$, the least possible lower limit of normalized count is $2/(1+t_0)$. Both coordinates can be attained together as limits.
+
+For $\lambda>\lambda_*$ near $\lambda_*$, the upper bound comes from the delayed coordinate word with fixed $t>t_\lambda$. Its delay coefficient is strictly below $\mu$. Taking $t\downarrow t_\lambda$ after the tolerance limit gives the upper bound, including guarded launches.
+
+To get the lower bound, fix a compact interval $I\subset(1/2,1)$ containing $t_*$ in its interior, small enough that $g''>0$ on $I$. Indeed $g''(t_*)=G''(t_*)/(1+t_*)>0$. By the rigidity proof, there is $\gamma>0$ such that every word with $D>0$ and $\ell/D<g_*+\gamma$ has the coordinate-plane target and the count $(1,1,0)$ found there, with parameter $t\in I$. Otherwise a sequence contradicts eventual membership in that class as $\ell/D\to g_*$. In this class $\ell/D=g(t)$ and $(D-S)/D=\alpha(t)$.
+
+Set $p=-g'(t_\lambda)/\alpha'(t_\lambda)>0$ and $c=g(t_\lambda)+p\alpha(t_\lambda)$. As $\lambda\downarrow\lambda_*$, $p\to0$ and $c\to g_*$. For all sufficiently close $\lambda$, $g+p\alpha$ is strictly convex on $I$ and has its minimum $c$ at $t_\lambda$. Outside the near-minimal class, with $D>0$, we have
+$$
+\frac{\ell+p(D-S)}{D}\ge(1-2p/\pi)\frac{\ell}{D}+p
+\ge(1-2p/\pi)(g_*+\gamma)+p>c ,
+$$
+where the first inequality uses $S\le2\ell/\pi$. For $D=0$, that same bound gives $\ell\ge pS$. Thus every word obeys $\ell\ge(c-p)D+pS$ with $c-p>0$. Apply this at a maximizing lag of $r_\delta$ and use the stationary letter-deficit intensity at lag $\tau$ to obtain
+$$
+\frac{A}{H\rho_0}\ge(c-p)r_\delta+p\frac{u(\tau)-\delta}{\tau}.
+$$
+After normalization the lower limit is at least $c-p\mu=g(t_\lambda)$.
+
+The increase just above the threshold is quadratic. Differentiating $\alpha(t_\lambda)=(\kappa\lambda)^{-1}$ and using $g'(t_*)=0$ gives
+$$
+g(t_\lambda)-g_*=
+\frac{G''(t_*)}{2(1+t_*)}
+\left(\frac{\alpha_*}{\lambda_*\alpha'(t_*)}\right)^2
+(\lambda-\lambda_*)^2+O((\lambda-\lambda_*)^3).
+$$
+
+For the count assertion take $p=0$, $c=g_*$ when $\lambda\le\lambda_*$. In both ranges the word excess $Z=\ell-(c-p)D-pS$ is nonnegative. For every $\epsilon>0$ there is $B_\epsilon<\infty$ with
+$$
+J\ge\left(\frac{2}{1+t_0}-\epsilon\right)D-B_\epsilon Z.
+$$
+Indeed, when $D>0$ and $Z/D\to0$, rigidity for $p=0$ forces $t\to t_0$ and $J=2$ eventually. For $p>0$ the strict gap outside the near-minimal class and the strict convex minimum on $I$ give the same conclusion. Away from $Z/D=0$ choose $B_\epsilon$ large enough that the right side is nonpositive. At $D=0$ this follows from $Z\ge0$.
+
+At a maximizing lag $\eta_\delta$ of $r_\delta$, accuracy gives $\mathbb E D/(\eta_\delta R_\delta)\ge r_\delta/R_\delta\to1$. For $p>0$, the normalized lower bound for the $S$ intensity tends to $1-\mu$. In the identity $\ell=(c-p)D+pS+Z$, subtract these lower bounds for the first two expected terms. For laws whose normalized lengths tend to $g(t_0)$, the sum of the resulting nonnegative slacks and $\mathbb E Z/(\eta_\delta R_\delta)$ tends to zero, by $c-p\mu=g(t_0)$ for $p>0$ and $c=g(t_0)$ for $p=0$. Thus $\mathbb E Z/(\eta_\delta R_\delta)\to0$ and $\mathbb E D/(\eta_\delta R_\delta)\to1$. The word count bound and stationarity give $\liminf N/(HR_\delta)\ge2/(1+t_0)$ as $\epsilon\downarrow0$. The delayed coordinate construction gives the pair of limits at $t_*$ with strict slack below threshold. At equality and just above the threshold, approximate $t_0$ from above to keep strict slack. Decreasing tolerance cutoffs as in the joint-budget proof realize both limits together.
+
+## The least-length asymptotic at large ratios {#sec-waist-spacing-large-ratio}
+
+For each fixed finite $\lambda$ let $\mathcal A_-(\lambda)$ and $\mathcal A_+(\lambda)$ be the lower and upper limits in $\delta$ of $A_{\tau(\delta)}(\delta)/(H\rho_0 R_\delta)$. As $\mu=(\kappa\lambda)^{-1}\downarrow0$, both limits satisfy
+$$
+\mathcal A_\pm(\lambda)=\frac{\pi}{2}-\mu+\left(\frac{\pi}{2}-1\right)\mu^2+O(\mu^3).
+$$
+The bounds are uniform over spacing schedules with the specified finite limiting ratio.
+
+For the lower bound, take $p=1-e$ with $0<e<1$. On $[0,\pi/2]$ the function $f_p(x)=x-p(1-\cos x)$ is nonnegative, increasing and concave. At a fixed total angle the sum of $f_p$ over the individual angles is minimized by taking as many $\pi/2$ entries as possible and at most one nonzero remainder. Indeed, for two interior angles of fixed sum, the sum of their $f_p$ values is concave as a function of either angle. Moving to a minimizing endpoint puts one more entry at a boundary. The resulting minimum increases with total angle because $f_p$ increases and the values match at each multiple of $\pi/2$.
+
+A word with endpoint separation $\Theta=\arccos(1-D)$ has total angle at least $\Theta$. For $0<D\le1$, the preceding bound is $\ell-pS\ge\Theta-pD\ge(\pi/2-p)D$. The last inequality follows from the chord bound on $1-\cos\Theta$ for $\Theta\le\pi/2$. For $1\le D\le2$, let $r=\pi-\Theta\in[0,\pi/2]$. Using $f_p(\pi/2)+f_p(\pi/2-r)$ for the minimum gives
+$$
+\frac{\ell+p(D-S)}{D}\ge h_p(r)
+=\frac{\pi-r+p(\sin r+\cos r-1)}{1+\cos r}.
+$$
+Let $C_p=\min_{0\le r\le\pi/2}h_p(r)\le\pi/2$, the upper bound following from the endpoints. Thus $\ell\ge(C_p-p)D+pS$ in both ranges. At $D=0$ use $S\le2\ell/\pi$.
+
+Put $c=\pi/2-1$. For $p=1$ and $s=\pi/2-r$, the sign of $h_1(r)-\pi/2$ is the sign of $f_1(s)-c\sin s$. This difference vanishes at both endpoints. Its derivative on the interior is $\cos s\bigl((1-\sin s)/\cos s-c\bigr)$, which changes sign once from positive to negative because $(1-\sin s)/\cos s$ decreases from one to zero. Hence the difference is positive inside. The inward derivative of $h_p$ at the endpoint $r=\pi/2$, as a function of $s$, is $1+p-\pi/2>0$ for $p$ near one, so $h_p\ge\pi/2$ in a fixed neighborhood of that endpoint. On compact subintervals away from both endpoints the strict gap persists. Near $r=0$ Taylor expansion gives
+$$
+h_{1-e}(r)=\frac{\pi}{2}-\frac e2r+\frac c4r^2+O(er^2+r^3).
+$$
+The test $r=e/c$ gives a value smaller than $\pi/2$ for small $e$. All minimizers are therefore near zero. Shrink this neighborhood and take small $e$ so the remainder is bounded by $cr^2/8$. The resulting lower bound and $C_{1-e}<\pi/2$ imply $r=O(e)$ at a minimizer. Completing the square on this range and testing $r=e/c$ gives $C_{1-e}=\pi/2-e^2/(4c)+O(e^3)$.
+
+Take $e=2c\mu$, so $C_p-p>0$ for small $\mu$. The same maximizing-lag and short-lag estimates give a normalized lower limit at least $C_p-p\mu=\pi/2-\mu+c\mu^2+O(\mu^3)$.
+
+For the upper bound, use the $C$ family from the joint-budget proof. The boundary cost is $g_C(y)=(\pi-\arcsin(2yz_b(y)))/(2(1-y^2))$. Since $\alpha_C(0)=0$ and $\alpha_C'(0)=1$, let $y_\mu$ be the small positive solution of $\alpha_C(y_\mu)=\mu$. For each fixed $y$ just below $y_\mu$, strictly acute launches close to the boundary have $\alpha(W)<\mu$. The delayed construction gives their limiting normalized length, with the same bound for guarded directions by approximation. Taking the tolerance limit first, then the boundary limit and $y\uparrow y_\mu$, bounds $\mathcal A_+(\lambda)$ by $g_C(y_\mu)$. The expansions
+$$
+z_b(y)=1-y^2+O(y^3),\qquad
+\alpha_C(y)=y-y^2+O(y^3),\qquad
+g_C(y)=\frac{\pi}{2}-y+\frac{\pi}{2}y^2+O(y^3)
+$$
+give $y_\mu=\mu+\mu^2+O(\mu^3)$ and $g_C(y_\mu)=\pi/2-\mu+c\mu^2+O(\mu^3)$, matching the lower bound.
