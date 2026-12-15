@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "db35832c45c699c349a2fd7bb5fdb111ffe8a862",
-  "pinned_at": "2026-12-15T03:01:06Z",
+  "commit": "3784b123cc96621fd773a13fb242b4be8f547a4c",
+  "pinned_at": "2026-12-15T03:30:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -38373,6 +38373,45 @@
       "line": 56,
       "signature": "def zeroSpan (P : Set A) (f : A →ₗ[ℝ] ℝ) : Submodule ℝ A"
     },
+    "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.balanced_failure_of_coordinate_tests": {
+      "module": "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable",
+      "name": "D5.S3.Quantum.Foundation.PhaseChainObservable.balanced_failure_of_coordinate_tests",
+      "kind": "theorem",
+      "statement_id": "sha256:0f704fde17506a3d37ad789fa86c1663df4a7440c29dd4ea706d5844ce1216be",
+      "line": 75,
+      "signature": "theorem balanced_failure_of_coordinate_tests {N : ℕ} (A : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) (hA : A ∈ Matrix.unitaryGroup (Fin (N + 1)) ℂ) (hcoord : ∀ i, PreservesRay A (Pi.single i 1)) : ∃ z : Fin (N + 1) → Circle, A = Matrix.diagonal (fun i => (z i : ℂ)) ∧ ∀ i j, i ≠ j → balancedRayFailure A i j = balancedFailure (z i) (z j) ∧ balancedFailure (z i) (z j) = ‖(z i : ℂ) - (z j : ℂ)‖ ^ 2 / 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.phase_chain_image": {
+      "module": "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable",
+      "name": "D5.S3.Quantum.Foundation.PhaseChainObservable.phase_chain_image",
+      "kind": "theorem",
+      "statement_id": "sha256:0f704fde17506a3d37ad789fa86c1663df4a7440c29dd4ea706d5844ce1216be",
+      "line": 390,
+      "signature": "theorem phase_chain_image {N : ℕ} (hN : 0 < N) (a b : Circle) : energy '' {z : Fin (N + 1) → Circle | z 0 = a ∧ z (Fin.last N) = b} = Icc (equalStepCost N (principalAngle a b)) ((N : ℝ) - equalStepCost N (if Even N then principalAngle a b else π - principalAngle a b))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.sharp_budget_attainment": {
+      "module": "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable",
+      "name": "D5.S3.Quantum.Foundation.PhaseChainObservable.sharp_budget_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:0f704fde17506a3d37ad789fa86c1663df4a7440c29dd4ea706d5844ce1216be",
+      "line": 439,
+      "signature": "theorem sharp_budget_attainment {N : ℕ} (B : ℝ) (hB : 0 ≤ B) : IsGreatest {e : ℝ | ∃ z : Fin (N + 1) → Circle, energy z ≤ B ∧ balancedFailure (z 0) (z (Fin.last N)) = e} (if N = 0 then 0 else Real.sin ((N : ℝ) * Real.arcsin (√(min B (equalStepCost N π) / (N : ℝ)))) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Foundation/RayPhaseRigidity.PreservesRay": {
       "module": "D5/S3/Quantum/Foundation/RayPhaseRigidity",
       "name": "D5.S3.Quantum.Foundation.RayPhaseRigidity.PreservesRay",
@@ -45034,8 +45073,8 @@
       "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeParityReconstruction",
       "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeParityReconstruction.reconstruct_iff",
       "kind": "theorem",
-      "statement_id": "sha256:7125ae8ccbc1c37adc6f3313b76253a37f464106bc21831db6754fb040ac935b",
-      "line": 416,
+      "statement_id": "sha256:cef8c348995a863e9b1d33632cc665be5c5c13ddd2c1a033aef5449aaa402d5c",
+      "line": 417,
       "signature": "theorem reconstruct_iff {m : ℕ} (h : Even (m + 1)) (hn : 4 ≤ m + 1) (θ : Fin (m + 1) → ℝ) : CanReconstruct θ ↔ (∏ j, Real.sin (θ j)) = 0 ∨ ∀ i j, i ≠ j → Real.cos (θ i) * Real.cos (θ j) = 0",
       "axioms": [
         "Classical.choice",
@@ -45047,8 +45086,8 @@
       "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeParityReconstruction",
       "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeParityReconstruction.reconstruct_length_two",
       "kind": "theorem",
-      "statement_id": "sha256:7125ae8ccbc1c37adc6f3313b76253a37f464106bc21831db6754fb040ac935b",
-      "line": 310,
+      "statement_id": "sha256:cef8c348995a863e9b1d33632cc665be5c5c13ddd2c1a033aef5449aaa402d5c",
+      "line": 311,
       "signature": "theorem reconstruct_length_two (θ : Fin 2 → ℝ) : CanReconstruct θ",
       "axioms": [
         "Classical.choice",
