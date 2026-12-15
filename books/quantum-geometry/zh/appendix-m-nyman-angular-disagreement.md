@@ -118,3 +118,28 @@ $$
 :::
 
 联合极限沿用名义偏移 $W=k$。当 $L=0$ 时复现[@thm-app-m-nyman-contact-branch-small-excess]的常数。当超额缩得更快且 $L=+\infty$ 时，常数增为两倍。
+
+## 移动偏移远低于接触阈值时的分歧体积
+
+让偏移 $W(t)$ 随尺度变化，移动上限成为 $c(t)=\rho/(1-tW(t))$。设 $W_*(t)$ 为局部接触阈值，$W_*(0)=k$。对充分接近 $(0,k)$ 的正尺度，实际极小点共享同一深度对，恢复后的上深度恰在 $W\le W_*(t)$ 时等于 1。
+
+::: {.theorem #thm-app-m-nyman-contact-strongly-active title="强活跃区的分歧体积极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveLimit.strongly_active_branch_limit"}
+沿用同一径向根、权重 $(1,0,t^5)$ 和有符号坐标中的 $E_{t,\varepsilon}$。让 $W(t)\to k$，$s(t)=\sqrt{\varepsilon(t)}>0$ 趋于零，并令 $d(t)=W_*(t)-W(t)$。若 $d(t)/s(t)\to+\infty$，则对每个最终达到下确界的参考方向，令 $H=5A$，有
+$$
+\lim_{t\downarrow0}\frac{d(t)\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^4}
+=\frac{2k}{G_0H}.
+$$
+这里的体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+最终 $d>0$，所以缩放深度的极小点满足 $r_*=q_*$。令 $a=HD/(H+D)$，接触乘子满足 $\mu/d\to 2a$。取 $r=r_*+su$、$q=q_*+su+(s^2/d)z$，深度换元的面积因子为 $s^3/d$，深度可行条件为 $z\ge0$。参考方向的 Hessian 超额除以 $t^2s^2$ 后趋于 $(H+D)u^2+2az$。旋转后的混合项在参考深度为零，除以 $t^2s$ 后趋于 $2Dku$。
+
+在 $z\ge0$ 且 $(H+D)u^2+2az<1$ 时，精确反射切片的宽度除以 $ts$ 后趋于 $8Dk|u|/G_0$。在该区域闭包外，极限为零。边界的面积为零。两支门的接受条件给出同一个有界支撑，混合项的一致估计给出切片宽度的可积上界。由支配收敛，极限为
+$$
+\frac{8Dk}{G_0}\int_{\{z\ge0,\ (H+D)u^2+2az<1\}} |u|\,du\,dz
+=\frac{2k}{G_0H}.
+$$
+:::
+
+这里的法向尺度 $s^2/d$ 小于切向尺度 $s$。有限的 $d/s$ 需要保留截断区域随速率变化的效应，本节的极限只覆盖 $d/s\to+\infty$。
