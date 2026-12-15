@@ -1,6 +1,6 @@
 # 二阶 Cauchy 对照的有限窗误差 {#sec-ou-cauchy-finite-window-rate}
 
-上一章给出了交叉曲线在小乘积和大乘积端点的展开。在有限窗中，参考态的比较系数取实际乘积 $x=A\ell$ 处的 $Q(x)$，给定间距下的亏损态则保留 $d_\ell$。从等长格的有限截面入手，可以对这两项在二阶对照中的贡献给出一致误差界。
+上一章给出了交叉曲线在小乘积和大乘积端点的展开。在有限窗中，参考态的比较系数取实际乘积 $x=A\ell$ 处的 $Q(x)$，给定间距下的亏损态则保留 $d_\ell$。从等长格的有限截面入手，可以对这两项在二阶对照中的贡献给出一致误差界。在有限窗的迹范数估计之后，本章先讨论等切口处的有限端点展开，再回到实际格边的切割代价。
 
 本章沿用[有限乘积交叉定理的模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)中的记号。
 
@@ -231,6 +231,62 @@ $$
 
 这给出 $0\le 2-d_\ell\le C\ell\log(e/\ell)$。由两态的加性误差、亏损态比较和参考态误差，以及 $h=\sqrt{(1+H)e^{-H}}\lesssim H^{-1}$，得到 $\Delta_{\eta-\sigma}=d_\ell+Q(x)+O(R_H)$。乘以 $(A/H)g/T_2$ 并用 $0\le d_\ell,Q(x)\le2$，即得全迹范数的对照界。除以二得到半迹范数界。将 $d_\ell$ 改成 $2$ 时，全迹范数下的比较曲线恰增加 $(2/\pi)(2-d_\ell)$，半迹范数下增加其一半。
 
+:::
+
+## 等切口的有限端点指派 {#sec-ou-cauchy-endpoint-assignment}
+
+在分离的实 Cauchy 模型中，等切口处的有限端点展开给出一组指派项，本节求这些项的最小孔径次数。
+
+在解析等切口上，有限子式的端点展开按孔径参数 $t$ 的幂次分级。每个指派项从互异的通道中选取一组，再将所选通道分别配给行偏移和列偏移。通道按分母层级排列，每层依次为 $L_m,U_m,O_m$。编号 $i\ge0$ 的层级与约化斜率分别为 $m(i)=\lfloor i/3\rfloor$ 和 $g(i)=\lfloor 2i/3\rfloor$，所以第 $m$ 层的斜率依次为 $2m,2m,2m+1$。
+
+令外幂阶数 $n$ 为非负整数，取严格递增的自然数列 $S,R,C$，分别记录所选通道编号、行偏移和列偏移。三个序列均以 $0\le a<n$ 为下标。置换 $\sigma,\tau$ 分别把行偏移和列偏移的位置映到 $S$ 中的位置，两者独立选取。单个指派项的孔径次数为
+
+$$
+\begin{aligned}
+\mathcal A(S,R,C,\sigma,\tau)
+&=2\sum_{a<n}m(S_a)
+ +\sum_{a<n}R_a\bigl(1+g(S_{\sigma(a)})\bigr)\\
+&\quad+\sum_{a<n}C_a\bigl(1+g(S_{\tau(a)})\bigr).
+\end{aligned}
+$$
+
+两侧因子 $1+g$ 中的 $1$ 计入外置偏移因子的孔径次数。以 $I_a=a$ 记长度为 $n$ 的初始序列，偏移超额和层级超额为
+
+$$
+E(R,C)=\sum_{a<n}\bigl((R_a-a)+(C_a-a)\bigr),
+\qquad
+B(S)=\sum_{a<n}m(S_a)-\sum_{a<n}m(a).
+$$
+
+减法按自然数截断。令 $n=3j+s$，其中 $j=\lfloor n/3\rfloor$，$s\in\{0,1,2\}$，并定义
+
+$$
+N(n)=
+\begin{cases}
+3j(j+1)(2j-1), & s=0,\\
+j(6j^2+9j+1), & s=1,\\
+6j^3+15j^2+9j+2, & s=2.
+\end{cases}
+$$
+
+::: {.theorem #thm-ou-cauchy-equal-cut-assignment-minimum title="等切口端点指派的最小孔径次数" lean="D5/S3/Analytic/Fourier/CauchyEqualCutEndpointAssignment.endpoint_assignment_minimum"}
+记 $\rho$ 为反序置换，$\rho(a)=n-1-a$。对上述任意严格递增的 $S,R,C$ 和任意两个置换 $\sigma,\tau$，
+
+$$
+N(n)+E(R,C)+2B(S)
+\le \mathcal A(S,R,C,\rho,\rho)
+\le \mathcal A(S,R,C,\sigma,\tau).
+$$
+
+规范通道前缀与两侧初始偏移取到全局最小值，即 $\mathcal A(I,I,I,\rho,\rho)=N(n)$。当 $n=0$ 时，序列为空，置换是空集上的唯一置换，次数与超额均为零。
+:::
+
+::: {.proof #pf-ou-cauchy-equal-cut-assignment-minimum}
+约化斜率随通道编号弱增。由重排不等式，两侧各自把递增的偏移与弱减的权重配对，得到反序指派的最小值。严格递增的自然数列逐项不小于 $I$，所以反序后的权重逐项不小于前缀对应的权重。权重至少为一，故偏移每超出一单位，次数至少增加一。层级总和每超出一单位，次数增加二。
+
+记规范指派的次数为 $P(n)$。加入下一个通道时，原有通道在两侧的偏移都增加一，新通道的偏移为零。因此 $P(n+1)-P(n)=2\bigl(m(n)+n+\sum_{a<n}g(a)\bigr)$。从 $P(0)=0$ 起，按层将斜率 $2m,2m,2m+1$ 分组求和，得到 $N(n)$ 的三个式子。
+
+完整证明由 Lean 内核检查。
 :::
 
 ## 有限窗中实际格边的切割代价 {#sec-ou-cauchy-true-cell-edge-costs}
