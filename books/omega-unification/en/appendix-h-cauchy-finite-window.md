@@ -289,6 +289,90 @@ Write $P(n)$ for the canonical assignment degree. Appending a channel raises the
 The full proof is checked by the Lean kernel.
 :::
 
+## Finite Channel Assignments for Moving Cuts on Positive Rays {#sec-ou-cauchy-positive-ray-channel-assignment}
+
+At the equal cut, a channel index records the family and denominator level, and reversing the index order puts the slopes in nonincreasing order. Along a moving-cut ray $\varepsilon=tw$ with $t\downarrow0$ and $w>0$, orthogonal polynomial expansion of the interval averages adds a degree index within each family and level. The two right slivers have half-width $wt^2$ and the left sliver has half-width $wt/2$, so the same polynomial degree contributes different powers of the aperture on the two sides.
+
+Write $L_{m,h}$ and $U_{m,h}$ for the right-hand families at the two reciprocal endpoints and $O_{m,h}$ for the left sliver family. The natural numbers $m$ and $h$ are the denominator expansion level and the interval orthogonal polynomial degree, respectively. The base $\beta(\gamma)$ is the part of the aperture degree independent of the offsets. The slope $q(\gamma)$ is the full aperture degree per unit of row or column offset, including the unit contributed by the outer factor in the equal-cut model.
+
+| Channel $\gamma$ | Base $\beta(\gamma)$ | Slope $q(\gamma)$ |
+| --- | --- | --- |
+| $L_{m,h},\,U_{m,h}$ | $2m+4h$ | $2m+1$ |
+| $O_{m,h}$ | $2m+2h$ | $2m+2$ |
+
+For a channel list $\gamma=(\gamma_a)_{0\le a<n}$ of any natural length $n$, let $R,C$ be strictly increasing lists of natural row and column offsets. The permutations $\pi,\tau$ map the offset positions on their respective sides to positions in the channel list. Use the initial offsets $I_a=a$ and the offset excess $E(R,C)=\sum_{a<n}((R_a-a)+(C_a-a))$ from the equal-cut model. The assignment cost is
+
+$$
+\begin{aligned}
+\mathcal W_\gamma(R,C;\pi,\tau)
+&=\sum_{a<n}\beta(\gamma_a)+\sum_{a<n}R_a q(\gamma_{\pi(a)})\\
+&\quad+\sum_{a<n}C_a q(\gamma_{\tau(a)}).
+\end{aligned}
+$$
+
+Let $p$ count channels of slope at least three and $s$ count channels of slope two. The remaining $d=n-p-s$ channels have slope one. For any natural numbers $p,s$ with $p+s\le n$, define the count bound
+
+$$
+\begin{aligned}
+B_n(p,s)={}&2p+3p(p-1)\\
+&+s(s-1)+2s(2p+s-1)\\
+&+4\sum_{j<d}\left\lfloor\frac j2\right\rfloor+d(n+p+s-1).
+\end{aligned}
+$$
+
+Subtraction is truncated in the natural numbers, and empty sums are zero.
+
+::: {.theorem #thm-ou-cauchy-positive-ray-weighted-assignment-bound title="Weighted assignment bound on a positive ray" lean="D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.weighted_assignment_bound"}
+For any $n\in\mathbb N$, suppose the channels in $\gamma$ are pairwise distinct, $R,C$ are strictly increasing, and $\pi,\tau$ are arbitrary permutations. If the permutation $\sigma$ makes $a\mapsto q(\gamma_{\sigma(a)})$ nonincreasing, then
+
+$$
+\begin{aligned}
+B_n(p,s)&\le \mathcal W_\gamma(I,I;\sigma,\sigma),\\
+\mathcal W_\gamma(I,I;\sigma,\sigma)+E(R,C)
+&\le \mathcal W_\gamma(R,C;\sigma,\sigma),\\
+\mathcal W_\gamma(R,C;\sigma,\sigma)&\le \mathcal W_\gamma(R,C;\pi,\tau).
+\end{aligned}
+$$
+
+Equality in the third inequality holds exactly when both $a\mapsto q(\gamma_{\pi(a)})$ and $a\mapsto q(\gamma_{\tau(a)})$ are nonincreasing. Channels of the same slope can be permuted independently on each side.
+:::
+
+::: {.proof #pf-ou-cauchy-positive-ray-weighted-assignment-bound}
+On either side, if a larger offset carries a strictly larger slope, exchanging the two channels lowers the cost by the product of the offset difference and the slope difference. Thus the side costs are minimized exactly by nonincreasing slope assignments. A strictly increasing list of naturals dominates $I$ entry by entry. Every slope is at least one, so replacing the initial offsets by $R,C$ adds at least $E(R,C)$.
+
+Sorting puts the channels into three consecutive blocks with slopes at least three, exactly two, and exactly one, respectively. The first block has base at least two and slope at least three per channel. The second contains only $O_{0,h}$ and has cheapest distinct bases $0,2,\ldots,2(s-1)$. The third has two channels at each base $4h$, giving a base sum of at least $4\sum_{j<d}\lfloor j/2\rfloor$. Adding the three base bounds and the slope charges at the initial offsets on both sides gives $B_n(p,s)$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+At fixed exterior degree, we can therefore compare count pairs first and then check which channels can occupy the corresponding positions.
+
+::: {.theorem #thm-ou-cauchy-positive-ray-exterior-assignment-minima title="Positive-ray assignment minima at exterior degrees six through ten" lean="D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.exterior_assignment_minima"}
+Let $n\in\{6,7,8,9,10\}$, with $M_n$ and the corresponding count pairs given below.
+
+| Exterior degree $n$ | $M_n$ | Attaining $(p,s)$ |
+| ---: | ---: | --- |
+| 6 | 42 | $(0,2),\ (1,1)$ |
+| 7 | 60 | $(1,2)$ |
+| 8 | 82 | $(1,2)$ |
+| 9 | 106 | $(1,2)$ |
+| 10 | 134 | $(1,3),\ (2,2)$ |
+
+1. For all natural numbers $p,s$ with $p+s\le n$, we have $M_n\le B_n(p,s)$, with $B_n(p,s)=M_n$ exactly for the pairs in the row for $n$.
+2. For any list $\gamma$ of pairwise distinct channels, strictly increasing natural offset lists $R,C$, and permutations $\pi,\tau$, we have $M_n+E(R,C)\le\mathcal W_\gamma(R,C;\pi,\tau)$.
+3. For every count pair in the row for $n$, there is a list $\gamma$ of $n$ pairwise distinct channels in nonincreasing slope order, with $p$ slopes at least three and $s$ slopes equal to two, such that $\mathcal W_\gamma(I,I;\mathrm{id},\mathrm{id})=M_n$.
+:::
+
+::: {.proof #pf-ou-cauchy-positive-ray-exterior-assignment-minima}
+Fix $u=p+s$ and write $B_n(p,s)$ as a quadratic in $p$ over the integers. The term that depends on $p$ is $2p(p+1-u)$, minimized at the integers in $0\le p\le u$ closest to $(u-1)/2$. After minimizing over $p$, the forward difference in $u$ is $4u-2\lfloor u/2\rfloor-4\lfloor(n-u-1)/2\rfloor$ and is strictly increasing. It changes from negative to positive across the respective minimizing values $u=2,3,3,3,4$. Substitution gives the five rows. Sorting any assignment and applying the preceding theorem then gives the bound with offset excess.
+
+For each listed $(p,s)$, take the first $p$ entries of $(L_{1,0},U_{1,0})$, follow them with $O_{0,0},\ldots,O_{0,s-1}$, and take the first $d=n-p-s$ entries of $(L_{0,0},U_{0,0},L_{0,1},U_{0,1},\ldots)$ to complete the list. The three blocks have slopes three, two, and one, respectively. Each block attains its base bound, so the initial offsets and the identity permutations give cost $B_n(p,s)=M_n$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+These frozen results bound the aperture degrees of finite assignment terms and exhibit terms attaining the bounds. The channel expansion for the moving operators, signed leading coefficients, operator norm expansions, and singular-subspace projectors belong to the wider formalization request. [Formalization request #2090](https://github.com/the-omega-institute/trureturing-requests/issues/2090)
+
 ## First Variation of the Left Legendre Jets {#sec-ou-cauchy-left-jet-variation}
 
 Endpoint assignments determine aperture degrees. Along a moving cut, we also need first-order coefficients. In a slope-two left block with the same offsets on both sides, moving the center raises the order of each jet by one in the differentiated column. Among consecutive jet columns, only replacing the last column can leave a nonzero determinant.
