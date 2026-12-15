@@ -7,7 +7,7 @@ K_k(X,Y)=\sum_{i=0}^{k-1}\frac{2i+1}{k^2}\,
 P_i(1-2X/k^2)P_i(1-2Y/k^2).
 $$
 
-The same degree cutoff also fixes the order of the modes in the [endpoint and tilt response](#sec-ou-cauchy-interior-endpoint-tilt).
+This mode sum also has an [exact integral pairing](#sec-ou-cauchy-finite-legendre-pairing). The same degree cutoff fixes the order of the modes in the [endpoint and tilt response](#sec-ou-cauchy-interior-endpoint-tilt).
 
 ## From the tail Gram matrix to the spatial compression {#sec-ou-cauchy-scaled-compression}
 
@@ -56,9 +56,54 @@ The full proof is checked by the Lean kernel.
 
 :::
 
+## Exact finite Legendre pairing {#sec-ou-cauchy-finite-legendre-pairing}
+
+For $k\ge1$, define the terminating polynomial
+
+$$
+\phi_k(s)=\sum_{m=0}^{k-1}\frac{(-1)^m s^m}{(m!)^2}
+  \prod_{j=1}^{m}\left(1-\frac{j^2}{k^2}\right),
+$$
+
+where the empty product is one.
+
+::: {.theorem #thm-ou-cauchy-finite-legendre-pairing lean="D5/S3/Analytic/Fourier/CauchyCompound/FiniteLegendrePairing.scaledKernel_eq_integral" title="Exact integral pairing for the finite Legendre kernel"}
+
+For every integer $k\ge1$ and all $X,Y\in\mathbb R$,
+
+$$
+K_k(X,Y)=\int_0^1\phi_k(tX)\phi_k(tY)\,dt.
+$$
+
+The formula holds on the diagonal and when either argument is zero, with $\phi_k(0)=1$. At rank one, $\phi_1=1$ and hence $K_1(X,Y)=1$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-finite-legendre-pairing}
+
+Set $L_j(s)=P_j(1-2s/k^2)$. In terms of $L_j$, the recurrence for adjacent normalized modes reads $(2j+1)(1-2s/k^2)L_j(s)=(j+1)L_{j+1}(s)+jL_{j-1}(s)$, with the last term omitted at $j=0$. Apply the recurrence at $X$ and $Y$, multiply each by $L_j$ at the other argument, subtract, and sum over $0\le j<k$. Adjacent terms cancel, leaving the Christoffel–Darboux identity
+
+$$
+2(Y-X)K_k(X,Y)=k\bigl(L_k(X)L_{k-1}(Y)-L_{k-1}(X)L_k(Y)\bigr).
+$$
+
+Write $D=s\,d/ds$ and set $S(s)=(1-s/k^2)\phi_k(s)$. Matching coefficients gives $L_k=S+DS/k$, $L_{k-1}=S-DS/k$, and $D^2S(s)=-s\phi_k(s)$. Substituting the first two identities into the boundary term gives $(X-Y)K_k(X,Y)=W(1)$ with the Wronskian
+
+$$
+W(t)=S(tX)(DS)(tY)-(DS)(tX)S(tY).
+$$
+
+In $tW'(t)$, the terms containing two $DS$ factors cancel. Substitute $D^2S(s)=-s\phi_k(s)$ and the definition of $S$, then cancel the common polynomial factor $t$ to obtain $W'(t)=(X-Y)\phi_k(tX)\phi_k(tY)$. Since $W(0)=0$, integration gives the pairing after cancelling $X-Y$ for distinct arguments. For fixed $X$, both sides are continuous in $Y$, so the equality extends to $Y=X$.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
+[Formalization request #2093](https://github.com/the-omega-institute/trureturing-requests/issues/2093) tracks the remaining formalization work on the first trace-class correction, sharp trace-norm estimates, and exact inertia.
+
 ## Weighted orthogonality {#sec-ou-cauchy-racah-orthogonality}
 
-The weights in this kernel define the probability measure $\nu_k=\sum_{i=0}^{k-1}w_i\delta_{z_i}$ on the grid $z_i=i(i+1)/k^2$, where $w_i=(2i+1)/k^2$ and $\delta_{z_i}$ denotes the unit atom at $z_i$. In the Newton basis $\prod_{j<r}(z-z_j)$, the finite factor kernel has polynomial dependence on $z$. Its Gram determinants therefore use monic polynomials orthogonal for $\nu_k$.
+The weights in the mode sum for $K_k$ define the probability measure $\nu_k=\sum_{i=0}^{k-1}w_i\delta_{z_i}$ on the grid $z_i=i(i+1)/k^2$, where $w_i=(2i+1)/k^2$ and $\delta_{z_i}$ denotes the unit atom at $z_i$. In the Newton basis $\prod_{j<r}(z-z_j)$, the finite factor kernel has polynomial dependence on $z$. Its Gram determinants therefore use monic polynomials orthogonal for $\nu_k$.
 
 Put $N_{k,r}(z)=\prod_{j=0}^{r-1}(z-z_j)$ and $D_{k,r}=\prod_{j=1}^r(1-j^2/k^2)$, with both products equal to one for $r=0$. For $0\le n<k$ define
 
