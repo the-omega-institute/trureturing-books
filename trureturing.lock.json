@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e6b7d56fa9559f9bb69902f93f2128ae2324009c",
-  "pinned_at": "2026-12-15T05:27:12Z",
+  "pinned_at": "2026-12-15T05:58:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29270,6 +29270,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold.no_hit_at_mod25_root": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod25Threshold.no_hit_at_mod25_root",
+      "kind": "theorem",
+      "statement_id": "sha256:f2b9c5b6d326c0fab3f879af1a95525b9f005fc0debc2c6087de17308e07d4cf",
+      "line": 411,
+      "signature": "theorem no_hit_at_mod25_root : ¬ has_hit_at_mod25_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold",
@@ -38476,6 +38489,45 @@
       "statement_id": "sha256:0a2757e0e438104b91ebf7fdc4b1c556bef19fb0142dad655ee18a5c62a2f7d1",
       "line": 56,
       "signature": "def zeroSpan (P : Set A) (f : A →ₗ[ℝ] ℝ) : Submodule ℝ A"
+    },
+    "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.balanced_failure_of_coordinate_tests": {
+      "module": "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable",
+      "name": "D5.S3.Quantum.Foundation.PhaseChainObservable.balanced_failure_of_coordinate_tests",
+      "kind": "theorem",
+      "statement_id": "sha256:0f704fde17506a3d37ad789fa86c1663df4a7440c29dd4ea706d5844ce1216be",
+      "line": 75,
+      "signature": "theorem balanced_failure_of_coordinate_tests {N : ℕ} (A : Matrix (Fin (N + 1)) (Fin (N + 1)) ℂ) (hA : A ∈ Matrix.unitaryGroup (Fin (N + 1)) ℂ) (hcoord : ∀ i, PreservesRay A (Pi.single i 1)) : ∃ z : Fin (N + 1) → Circle, A = Matrix.diagonal (fun i => (z i : ℂ)) ∧ ∀ i j, i ≠ j → balancedRayFailure A i j = balancedFailure (z i) (z j) ∧ balancedFailure (z i) (z j) = ‖(z i : ℂ) - (z j : ℂ)‖ ^ 2 / 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.phase_chain_image": {
+      "module": "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable",
+      "name": "D5.S3.Quantum.Foundation.PhaseChainObservable.phase_chain_image",
+      "kind": "theorem",
+      "statement_id": "sha256:0f704fde17506a3d37ad789fa86c1663df4a7440c29dd4ea706d5844ce1216be",
+      "line": 390,
+      "signature": "theorem phase_chain_image {N : ℕ} (hN : 0 < N) (a b : Circle) : energy '' {z : Fin (N + 1) → Circle | z 0 = a ∧ z (Fin.last N) = b} = Icc (equalStepCost N (principalAngle a b)) ((N : ℝ) - equalStepCost N (if Even N then principalAngle a b else π - principalAngle a b))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable.sharp_budget_attainment": {
+      "module": "D5/S3/Quantum/Foundation/PhaseRigidity/PhaseChainObservable",
+      "name": "D5.S3.Quantum.Foundation.PhaseChainObservable.sharp_budget_attainment",
+      "kind": "theorem",
+      "statement_id": "sha256:0f704fde17506a3d37ad789fa86c1663df4a7440c29dd4ea706d5844ce1216be",
+      "line": 439,
+      "signature": "theorem sharp_budget_attainment {N : ℕ} (B : ℝ) (hB : 0 ≤ B) : IsGreatest {e : ℝ | ∃ z : Fin (N + 1) → Circle, energy z ≤ B ∧ balancedFailure (z 0) (z (Fin.last N)) = e} (if N = 0 then 0 else Real.sin ((N : ℝ) * Real.arcsin (√(min B (equalStepCost N π) / (N : ℝ)))) ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Foundation/RayPhaseRigidity.PreservesRay": {
       "module": "D5/S3/Quantum/Foundation/RayPhaseRigidity",
