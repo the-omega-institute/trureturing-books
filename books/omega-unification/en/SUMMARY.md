@@ -221,6 +221,7 @@
         - [Axial Spin crossover at four RH stations](appendix-a-native-rh-axial-crossover.md)
       - [Global RH spectral realizations and observations](appendix-a-native-rh-global-observables.md)
       - [Stationary forward-circle approximation and actual cost](appendix-a-native-rh-stationary-circle-cost.md)
+        - [The Exact Short-Window Waist Arc Cost](appendix-a-native-rh-waist-length-optimum.md)
       - [Logarithmic Cost for Forward Circle Paths on Every Fixed Horizon](appendix-a-native-rh-all-horizon-circle-cost.md)
       - [Gaussian model mixtures, fixed thresholds and forward grids](appendix-a-native-rh-gaussian-mixtures.md)
       - [Intrinsic Transport Under Concatenation](appendix-a-native-transport-concatenation.md)
