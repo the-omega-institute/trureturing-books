@@ -1,6 +1,6 @@
 # 短视窗下赤道原生门的精确弧长代价
 
-原有 Hurwitz 门中，从坐标平面出发的两门字使每单位有符号端点亏损所需的弧长最小。在短视窗平稳 RH 模型中，两族显式门字给出门数和弧长的整个闭预算区域。
+原有 Hurwitz 门中，从坐标平面出发的两门字使每单位有符号端点亏损所需的弧长最小。在短视窗平稳 RH 模型中，两族显式门字给出门数和弧长的整个闭预算区域。当容差 $\delta$ 趋于零时，最优弧长常数可容许的最小门间隔在 $\delta/\log(1/\delta)$ 尺度上有一个锐阈值。
 
 ## 精确最小值 {#sec-waist-length-optimum}
 
@@ -291,3 +291,84 @@ $$
 0\le r_{\delta'}-r_\delta\le C_\delta\tau/a_{\delta/2}.
 $$
 故固定正容差时，带间隔的预算区域被夹在无间隔区域的两个缩放之间，缩放差为 $O_\delta(\tau)$。
+
+## 期望弧长的锐间隔阈值 {#sec-waist-critical-length-spacing}
+
+`ARGUED` 沿用上述短视窗平稳模型及严格锐角的门条件。令 $\kappa=1/(2M)$、$\ell_\delta=\log(1/\delta)$。设 $\tau(\delta)>0$ 且
+$$
+\lambda=\lim_{\delta\downarrow0}\frac{\tau(\delta)\ell_\delta}{\delta}\in[0,\infty).
+$$
+以 $A_\tau(\delta)$ 表示容差为 $\delta$、门间隔至少为 $\tau$ 时，长度为 $H$ 的时段内期望实际弧长的下确界。用精确最小值一节中的 $t_*$ 和 $G$ 定义
+$$
+g_*=\frac{G(t_*)}{1+t_*},\qquad
+\alpha_*=\frac{\sqrt{t_*(1-t_*)}}{1+t_*},\qquad
+\lambda_*=\frac{1}{\kappa\alpha_*}.
+$$
+恰在 $\lambda\le\lambda_*$ 时，$A_{\tau(\delta)}(\delta)/(H\rho_0\kappa\ell_\delta)\to g_*$。当 $\lambda>\lambda_*$ 时，其下极限严格大于 $g_*$。由 $\tau=O(\delta/\ell_\delta)$ 和 $d_\tau=O(\tau)$，充分小的 $\delta$ 都可行。实数起点和满足守卫的偶范数整数起点均有这一阈值。固定正 $\lambda$ 时，门数与弧长的完整联合预算区域仍待确定。[精确最小值](#sec-waist-length-optimum)
+
+### 延后第二个门引起的 Gram 变化
+
+取固定的锐角两门路径 $q_-\to v\to q_+$ 及其逆路径。记
+$$
+p=(q_-+q_+)/2,\quad n=(q_+-q_-)/2,\quad z=(v-p)/2,\quad
+D=1-q_-\cdot q_+,\quad \beta=p\cdot(v-p).
+$$
+对宽度 $a\ge2\tau$，为每个网格单元赋独立公平符号 $B_j$。单元 $j$ 的前 $\tau$ 过后，状态为 $p+nB_j$。在前 $\tau$ 内，状态为
+$$
+p+z+\tfrac12 n(B_{j-1}+B_j)-z B_{j-1}B_j.
+$$
+两个符号相同时取共同端点，相异时取 $v$。网格相位均匀。记延后路径和在单元边界执行两个门的路径在站距 $x$ 的期望 Gram 值为 $F_a^\tau(x)$ 和 $F_a^0(x)$。写 $T_b(x)=(b-|x|)_+$。
+
+给定相位，前 $\tau$ 的均值是 $p+z$，其余时段为 $p$。由这些早段的重叠长度，均值项的相位平均 Gram 变化为 $\tau\beta/a+(\|z\|^2/a)\sum_{k\in\mathbb Z}T_\tau(x-ka)$。中心化后的状态中，$nB_j$ 的系数是区间 $[ja,(j+1)a)$ 与 $[ja+\tau,(j+1)a+\tau)$ 的指示函数之半和，$-zB_{j-1}B_j$ 的系数是 $[ja,ja+\tau)$ 的指示函数。不同符号单项式在期望下正交，因此只需计算同一单项式的系数重叠。于是
+$$
+\begin{aligned}
+F_a^\tau(x)-F_a^0(x)
+&=\frac{\tau\beta}{a}
++\frac{\|z\|^2}{a}\left[\sum_{k\in\mathbb Z}T_\tau(x-ka)+T_\tau(x)\right]\\
+&\quad+\frac{\|n\|^2}{4a}
+\left[T_a(x+\tau)+T_a(x-\tau)-2T_a(x)\right].
+\end{aligned}
+$$
+$v,q_-,q_+$ 的单位范数给出 $\beta+2\|z\|^2=\|n\|^2/2$。故在 $0\le x\le\tau$ 上，差值为 $\beta x/a$。在 $x\ge\tau$ 上，减去 $\beta\tau/a$ 后只剩以正整数倍 $ka$ 为中心的三角脉冲，其中包括最后一个括号在 $a$ 处的脉冲。
+
+固定 $0<\vartheta<1$，取容差 $\delta'=\vartheta\delta$ 对应的平稳二值宽度律。由尖点展开和 $m(x)=u(x)-xu'(x)$，最小激活宽度满足 $\eta=m^{-1}(\delta')\sim\vartheta\delta/\kappa$，故 $\delta$ 充分小时 $\eta>4\tau$。连续宽度密度 $(2/D)a b(a)$ 有界，其中 $b(a)=-u''(a)$。脉冲 $T_\tau(x-ka)$ 关于 $a$ 的积分至多是 $\tau^2/k$，且 $x>\tau$ 时在其支撑上有 $a^{-1}\le k/(x-\tau)$。若某个脉冲在 $a\ge\eta$ 的部分有贡献，则 $x\ge\eta-\tau$ 且 $k\le(x+\tau)/\eta$。计入 $a^{-1}$ 再求和，一致得到 $O(\tau^2/\eta)$。原子 $H$ 的贡献为 $O(\tau)$，因为不同正整数倍 $H$ 的脉冲区间互不相交。连续部分和原子合计满足 $\int a^{-1}\,d\nu=2r_{\delta'}/D$。对宽度积分后得到
+$$
+F^\tau(x)-F^0(x)=\alpha(W) r_{\delta'}\min(x,\tau)+O(\tau+\tau^2/\eta),
+\qquad \alpha(W)=2\beta/D,\qquad 0\le x\le H .
+$$
+这里 $W$ 表示该两门路径。当 $\lambda$ 有限时，余项为 $o(\delta)$。
+
+门字 $(462,546)$ 在 $1/2<t<1$ 时的两个步余弦为 $\sqrt{t(1-t)}$ 和 $1-t$，端点内积为 $-t$。代入得 $\alpha(W)=\alpha(t)=\sqrt{t(1-t)}/(1+t)>0$。若 $\kappa\lambda\alpha(t)<1$，取 $\vartheta$ 使得 $\vartheta+\kappa\lambda\alpha(t)<1$。由上式和 $r_{\delta'}\sim\kappa\ell_\delta$，当 $\delta$ 充分小时总误差至多为 $\delta$。延后执行保持期望弧长，每单位时间仍期望执行 $r_{\delta'}/D$ 个门字，故该门字的归一化期望弧长趋于 $G(t)/(1+t)$。规定的宽度质量至多为 $2u(H)/D<1$。满足守卫的整数起点可逼近选定起点，由两个步角和 $D$ 的连续性，逼近时可保持严格的误差余量，弧长之比也随之趋近。
+
+当 $\lambda<\lambda_*$ 时取 $t=t_*$。阈值处先取任意固定 $t>t_*$，利用 $\alpha(t)<\alpha_*$ 得到严格余量，再令 $t\downarrow t_*$。这是因为 $(\alpha^2)'(t)=(1-3t)/(1+t)^3<0$ 在 $[1/2,1)$ 成立。无间隔模型的期望弧长下界提供反向不等式。[无间隔期望弧长](#sec-waist-length-rh)
+
+### 近最短门字的刚性
+
+对任意有限门字，以 $D$ 记端点亏损，$\ell=L/\rho_0$ 记步角之和，$S=\sum_j(1-\cos\theta_j)$ 记逐门亏损之和。锐角给出 $S\le(2/\pi)\ell$。若一列门字满足 $D>0$ 且 $\ell/D\to g_*$，则
+$$
+\frac{S}{D}\longrightarrow 1-\alpha_*.
+$$
+一致下界 $4\pi/9$ 和 $693/500$ 都大于 $g_*$，故这列门字最终只能从不等模的坐标平面起点出发。坐标平面上的比较给出同为 $4\pi/9$ 的下界，唯一例外是目标型 $(0,-b,\pm a)$，其亏损为 $1+t$，最小步角和为 $G(t)$。比值 $G(t)/(1+t)$ 在 $t=1/2$ 和 $t=1$ 连续延拓，端点值都大于 $g_*$。该比值的唯一极小点迫使 $t\to t_*$。[坐标平面上的比较](#sec-waist-coordinate-planes)
+
+在 $t_*$ 附近，三个门角 $f,g,h$ 有正的一致下界。又因 $D\le2$，近最短门字的步角和与门数有界。$f,g$ 步合计至多两步，因为三步的代价已至少是 $\pi$。连续超过两步的 $h$ 段可以在保持端点的同时缩短，至少省去一个 $h$ 角，故原门字的角代价会比 $G(t)$ 多出固定正量。其余门字的计数均落在表的范围内。在 $t_*$ 处，由 $g>f$ 和 $f+h\ge\pi/2>g$，另两种极小计数 $(2,0,1)$、$(0,2,1)$ 的代价严格大于 $(1,1,0)$ 的代价。非极小计数在某个极小计数上至少增添一个正角。由计数有界及各门角的连续性，最终只可能取 $(1,1,0)$。两个步余弦给出 $S/D=1-\alpha(t)$。
+
+因此对每个 $\epsilon>0$，存在有限 $C_\epsilon$，使所有门字满足
+$$
+S\le(1-\alpha_*+\epsilon)D+C_\epsilon(\ell-g_*D).
+$$
+当比值足够接近 $g_*$ 时，由上述极限和 $\ell\ge g_*D$ 得到该式。比值与 $g_*$ 有正距离时，$\ell$ 至多是 $\ell-g_*D$ 的固定倍数。$D=0$ 时也满足这一倍数界，故这两种情形均可用 $S\le(2/\pi)\ell$ 得到所需不等式。
+
+### 短站距的约束
+
+沿一列 $\delta\downarrow0$，设可行律的归一化期望弧长趋于 $g_*$。在 $r_\delta$ 的一个最大化站距 $\eta_\delta$ 处，精度给出 $\mathbb E D/\eta_\delta\ge r_\delta$。由平稳性，$\mathbb E\ell/\eta_\delta=A/(H\rho_0)$，其中 $A$ 是该律在时段 $H$ 内的期望弧长。由 $\ell\ge g_*D$ 和 $r_\delta\sim\kappa\ell_\delta$ 得
+$$
+\frac{\mathbb E D}{\eta_\delta}\sim\kappa\ell_\delta,\qquad
+\frac{\mathbb E(\ell-g_*D)}{\eta_\delta}=o(\ell_\delta).
+$$
+对刚性不等式取期望，逐门亏损的归一化强度 $\mathbb E S/(\eta_\delta\kappa\ell_\delta)$ 的上极限至多为 $1-\alpha_*+\epsilon$。这对所有 $\epsilon>0$ 成立。
+
+站距为 $\tau$ 时，半开区间内至多有一个实际门，端点亏损等于该区间的逐门亏损之和。由平稳性，逐门亏损的强度与所用站距无关，故精度给出该强度的下界 $(u(\tau)-\delta)/\tau$。若 $0<\lambda<\infty$，尖点展开给出
+$$
+\frac{u(\tau)-\delta}{\tau\kappa\ell_\delta}\longrightarrow 1-\frac{1}{\kappa\lambda},
+$$
+因为 $\log(1/\tau)=\ell_\delta+O(\log\ell_\delta)$ 且 $\delta/(\tau\ell_\delta)\to1/\lambda$。比较两个强度界得 $\lambda\le\lambda_*$。若 $\lambda>\lambda_*$，任何归一化下确界趋于 $g_*$ 的子列，都可逐项选取任意接近其下确界的可行律，从而得到相同的归一化极限。强度界排除这一极限，故下极限严格大于 $g_*$。

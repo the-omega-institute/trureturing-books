@@ -1,6 +1,6 @@
 # The Exact Short-Window Waist Arc Cost
 
-The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length.
+The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the optimal length constant survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$.
 
 ## The minimum {#sec-waist-length-optimum}
 
@@ -296,3 +296,84 @@ At any fixed positive tolerance this traps the spaced budget region between two 
 For the first inclusion take $\delta'=\delta-C_\delta\tau$, with $\tau$ small enough that $\delta'\ge\delta/2$ and $2\tau\le a_{\delta/2}$. The two curves in the [joint frontier](#sec-waist-joint-frontier) are limits of strictly acute guarded two-letter words with $D>3/2$. Use one such word in the binary law at tolerance $\delta'$. All active widths are at least $a_{\delta/2}$. At each label change, use the same original word or its inverse as before, executing the first letter at the boundary and the second $\tau$ later. The gap to a gate at the next boundary is at least $a-\tau\ge\tau$. The uniform grid phase gives stationarity, and the intensity and length assignment of each letter are unchanged by this shift, so the expected count and length are unchanged.
 
 At fixed width $a$ and observation time, the delayed path can differ from the instantaneous path only during the first $\tau$ of a cell whose label changed, an event of probability $\tau/(2a)$. The two Gram products at any pair of stations differ by at most two when at least one station is in such a segment. A union bound gives additional error at most $2\tau/a$ uniformly in lag. The active width law satisfies $\int a^{-1}\,d\nu=2r_{\delta'}/D$ by the resource identity in the [stationary budget theorem](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources). Thus the additional error is at most $4\tau r_{\delta'}/D\le(8/3)\tau r_{\delta/2}=C_\delta\tau$. The spaced law meets tolerance $\delta$. Finite mixtures and limits prove the inclusion. The reverse inclusion follows from dropping the spacing restriction. At tolerances between $\delta'$ and $\delta$ all maximizing lags are at least $a_{\delta/2}$. Evaluating at a maximizing lag for $\delta'$ gives $0\le r_{\delta'}-r_\delta\le C_\delta\tau/a_{\delta/2}$, as asserted.
+
+## The sharp spacing threshold for length {#sec-waist-critical-length-spacing}
+
+`ARGUED` Keep the stationary short-window model and the strict acute gate requirements above. Let $\kappa=1/(2M)$ and $\ell_\delta=\log(1/\delta)$. Suppose $\tau(\delta)>0$ and
+$$
+\lambda=\lim_{\delta\downarrow0}\frac{\tau(\delta)\ell_\delta}{\delta}\in[0,\infty).
+$$
+Write $A_\tau(\delta)$ for the infimum of expected actual arc length over a span $H$ at tolerance $\delta$ and spacing $\tau$. With $t_*$ and $G$ from the exact minimum, set
+$$
+g_*=\frac{G(t_*)}{1+t_*},\qquad
+\alpha_*=\frac{\sqrt{t_*(1-t_*)}}{1+t_*},\qquad
+\lambda_*=\frac{1}{\kappa\alpha_*}.
+$$
+Then $A_{\tau(\delta)}(\delta)/(H\rho_0\kappa\ell_\delta)\to g_*$ exactly for $\lambda\le\lambda_*$. For $\lambda>\lambda_*$ the lower limit is strictly greater than $g_*$. These tolerances are feasible for small $\delta$ because $\tau=O(\delta/\ell_\delta)$ and $d_\tau=O(\tau)$. The result holds for real launches and for guarded even-norm integer launches. The full count–length region at a fixed positive $\lambda$ remains open. [Exact minimum](#sec-waist-length-optimum)
+
+### The Gram change under a two-letter delay
+
+Take a fixed acute two-letter path $q_-\to v\to q_+$ and its inverse. Put
+$$
+p=(q_-+q_+)/2,\quad n=(q_+-q_-)/2,\quad z=(v-p)/2,\quad
+D=1-q_-\cdot q_+,\quad \beta=p\cdot(v-p).
+$$
+At width $a\ge2\tau$, label each grid cell by an independent fair sign $B_j$. The state is $p+nB_j$ after the first $\tau$ of cell $j$. During the first $\tau$ it is
+$$
+p+z+\tfrac12 n(B_{j-1}+B_j)-z B_{j-1}B_j.
+$$
+Equal signs give the common endpoint, and opposite signs give $v$. The phase of the grid is uniform. Denote the expected Grams at lag $x$ by $F_a^\tau(x)$ for the delayed path and $F_a^0(x)$ for the path with both letters executed at the boundary. Write $T_b(x)=(b-|x|)_+$.
+
+At fixed phase the mean is $p+z$ during the first $\tau$ and $p$ afterwards. By overlap of the early segments, its phase-averaged Gram changes by $\tau\beta/a+(\|z\|^2/a)\sum_{k\in\mathbb Z}T_\tau(x-ka)$. In the centered state the coefficient of $nB_j$ is the half-sum of the indicators of $[ja,(j+1)a)$ and $[ja+\tau,(j+1)a+\tau)$. The coefficient of $-zB_{j-1}B_j$ is the indicator of $[ja,ja+\tau)$. The sign monomials are orthogonal in expectation, so only overlaps of the coefficient of the same monomial contribute. This gives
+$$
+\begin{aligned}
+F_a^\tau(x)-F_a^0(x)
+&=\frac{\tau\beta}{a}
++\frac{\|z\|^2}{a}\left[\sum_{k\in\mathbb Z}T_\tau(x-ka)+T_\tau(x)\right]\\
+&\quad+\frac{\|n\|^2}{4a}
+\left[T_a(x+\tau)+T_a(x-\tau)-2T_a(x)\right].
+\end{aligned}
+$$
+The unit norms of $v,q_-,q_+$ give $\beta+2\|z\|^2=\|n\|^2/2$. Thus the difference is $\beta x/a$ for $0\le x\le\tau$. For $x\ge\tau$, subtracting $\beta\tau/a$ leaves triangular pulses centered at $ka$ for integers $k\ge1$, including the pulse at $a$ from the last bracket.
+
+Fix $0<\vartheta<1$ and use the stationary binary width law at tolerance $\delta'=\vartheta\delta$. Its least active width $\eta=m^{-1}(\delta')\sim\vartheta\delta/\kappa$ follows from the cusp and $m(x)=u(x)-xu'(x)$. In particular $\eta>4\tau$ for small $\delta$. Its continuous width density $(2/D)a b(a)$ is bounded, where $b(a)=-u''(a)$. A pulse $T_\tau(x-ka)$ integrates in $a$ to at most $\tau^2/k$ and has $a^{-1}\le k/(x-\tau)$ on its support when $x>\tau$. If any pulse contributes from $a\ge\eta$, then $x\ge\eta-\tau$ and $k\le (x+\tau)/\eta$. Summing after the $a^{-1}$ factor gives $O(\tau^2/\eta)$ uniformly in lag. The atom at $H$ contributes $O(\tau)$ because the pulse intervals for distinct positive multiples of $H$ are disjoint. The continuous part and the atom together obey $\int a^{-1}\,d\nu=2r_{\delta'}/D$. Integrating the Gram change over widths gives
+$$
+F^\tau(x)-F^0(x)=\alpha(W) r_{\delta'}\min(x,\tau)+O(\tau+\tau^2/\eta),
+\qquad \alpha(W)=2\beta/D,\qquad 0\le x\le H .
+$$
+Here $W$ denotes the two-letter path and the remainder is $o(\delta)$ for finite $\lambda$.
+
+For $(462,546)$ with $1/2<t<1$, the two step cosines are $\sqrt{t(1-t)}$ and $1-t$, and the endpoint overlap is $-t$. They give $\alpha(W)=\alpha(t)=\sqrt{t(1-t)}/(1+t)>0$. If $\kappa\lambda\alpha(t)<1$, choose $\vartheta$ with $\vartheta+\kappa\lambda\alpha(t)<1$. The last estimate and $r_{\delta'}\sim\kappa\ell_\delta$ give total error at most $\delta$ for small $\delta$. Spacing preserves the expected length. Its normalized limit for this word is $G(t)/(1+t)$, since the delayed law executes $r_{\delta'}/D$ words per unit time in expectation. The prescribed width mass is at most $2u(H)/D<1$. Guarded approximants to the fixed launch keep the strict error margin and approach its length ratio by continuity of the step angles and $D$.
+
+For $\lambda<\lambda_*$ take $t=t_*$. At equality take any fixed $t>t_*$, use the strict margin from $\alpha(t)<\alpha_*$, then let $t\downarrow t_*$. Indeed $(\alpha^2)'(t)=(1-3t)/(1+t)^3<0$ on $[1/2,1)$. The undelayed bound supplies the opposite inequality throughout. [Undelayed expected length](#sec-waist-length-rh)
+
+### Rigidity of near-minimal words
+
+For any finite word let $D$ be its endpoint deficit, $\ell=L/\rho_0$ its sum of angles, and $S=\sum_j(1-\cos\theta_j)$ the sum of its individual letter deficits. The acute angle bound gives $S\le(2/\pi)\ell$. If $D>0$ and $\ell/D\to g_*$, then
+$$
+\frac{S}{D}\longrightarrow 1-\alpha_*.
+$$
+The uniform bounds $4\pi/9$ and $693/500$, both above $g_*$, restrict these words eventually to unequal-magnitude coordinate-plane launches. On those planes the gap $4\pi/9$ excludes all target types except $(0,-b,\pm a)$, whose deficit is $1+t$ and whose least angular cost is $G(t)$. The unique minimum of $G(t)/(1+t)$ forces $t\to t_*$. The ratio extends continuously to $t=1/2$ and $t=1$ with values above $g_*$. [Coordinate-plane comparison](#sec-waist-coordinate-planes)
+
+The three letter angles $f,g,h$ have a positive lower bound near $t_*$. Since $D\le2$, near-minimal words have bounded angular cost and letter counts. They use at most two $f,g$ steps in total since three such steps cost at least $\pi$. Any run of more than two $h$ steps could be shortened with the same endpoints, saving at least one $h$ angle. This would give a fixed excess over $G(t)$ for the original word. The remaining counts lie in the table's range. At $t_*$ the alternative minimal counts $(2,0,1)$ and $(0,2,1)$ cost strictly more than $(1,1,0)$ because $g>f$ and $f+h\ge\pi/2>g$. Every nonminimal count adds at least one positive angle to a minimal count. The bounded counts and continuity therefore force $(1,1,0)$ eventually. The two cosines give $S/D=1-\alpha(t)$.
+
+Consequently for each $\epsilon>0$ there is a finite $C_\epsilon$ such that every word satisfies
+$$
+S\le(1-\alpha_*+\epsilon)D+C_\epsilon(\ell-g_*D).
+$$
+For ratios sufficiently close to $g_*$ this follows from the limit and $\ell\ge g_*D$. Away from $g_*$, the positive gap in the ratio bounds $\ell$ by a fixed multiple of $\ell-g_*D$. The same bound holds at $D=0$, so $S\le(2/\pi)\ell$ gives the inequality in both cases.
+
+### The short-lag constraint
+
+Suppose feasible laws along a sequence $\delta\downarrow0$ have normalized lengths tending to $g_*$. At a maximizing lag $\eta_\delta$ for $r_\delta$, accuracy gives $\mathbb E D/\eta_\delta\ge r_\delta$. Stationarity gives $\mathbb E\ell/\eta_\delta=A/(H\rho_0)$, where $A$ is the expected length of the law over $H$. The bound $\ell\ge g_*D$ and $r_\delta\sim\kappa\ell_\delta$ then give
+$$
+\frac{\mathbb E D}{\eta_\delta}\sim\kappa\ell_\delta,\qquad
+\frac{\mathbb E(\ell-g_*D)}{\eta_\delta}=o(\ell_\delta).
+$$
+Taking expectations in the rigidity inequality bounds the upper limit of the normalized letter-deficit intensity $\mathbb E S/(\eta_\delta\kappa\ell_\delta)$ by $1-\alpha_*+\epsilon$. This holds for each $\epsilon>0$.
+
+At lag $\tau$ the half-open interval contains at most one actual gate. Its endpoint deficit equals the letter-deficit sum, whose intensity is the same by stationarity. Accuracy gives the intensity lower bound $(u(\tau)-\delta)/\tau$. For $0<\lambda<\infty$, the cusp expansion gives
+$$
+\frac{u(\tau)-\delta}{\tau\kappa\ell_\delta}\longrightarrow 1-\frac{1}{\kappa\lambda},
+$$
+since $\log(1/\tau)=\ell_\delta+O(\log\ell_\delta)$ and $\delta/(\tau\ell_\delta)\to1/\lambda$. Comparing the two intensity bounds yields $\lambda\le\lambda_*$. If $\lambda>\lambda_*$, a subsequence of normalized infima tending to $g_*$ would admit feasible laws with the same normalized limit by approximating each infimum. The intensity bound excludes this limit, proving the strict lower-limit assertion.
