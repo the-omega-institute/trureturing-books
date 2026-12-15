@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "5cbdf0412d72a735eb5bc4bf2caf4b2d35aefa7d",
-  "pinned_at": "2026-12-15T00:35:09Z",
+  "pinned_at": "2026-12-15T00:07:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
