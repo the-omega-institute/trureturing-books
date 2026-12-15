@@ -140,6 +140,23 @@ $$
 
 当 $L=0$ 时，积分区域是半椭圆，复现[@thm-app-m-nyman-contact-joint-branch-limit] 中的相应常数。有限 $L>0$ 使截线外移，有限 $L<0$ 则使接触乘子收缩可行侧的次水平区域。
 
+## 移动偏移远高于接触阈值时的分歧体积
+
+::: {.theorem #thm-app-m-nyman-contact-unbounded-inactive title="非活跃区的整椭圆极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchInactiveLimit.unbounded_inactive_branch_limit"}
+沿用同一径向根、权重 $(1,0,t^5)$、移动上限 $\rho/(1-tW(t))$ 和有符号分歧集 $E_{t,s^2}$。设 $t\downarrow0$，$W(t)\to k$，$s(t)\to0$ 且最终为正。若 $(W(t)-W_*(t))/s(t)\to+\infty$，则对每个最终达到 Hessian 下确界的参考方向，
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,s^2})}{t\,s(t)^3}
+=\frac{32k}{3G_0\sqrt H},\qquad H=5A.
+$$
+两支严格门使用阈值 $Q+s^2t^2$，体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+实际极小点的深度间隙在 $s$ 单位下趋于正无穷，接触乘子最终为零。以极小点为中心按 $s$ 缩放后，每个固定深度对最终可行。在单位能量边界之外，精确切片的归一化宽度趋于整椭圆 $Hu^2+Dv^2<1$ 上的 $8Dk|v|/G_0$，在椭圆外趋于零。统一支撑和宽度估计允许积分取极限。整椭圆上 $|v|$ 的积分为 $4/(3D\sqrt H)$。
+
+完整证明由 Lean 内核检查。
+:::
+
 ## 移动偏移远低于接触阈值时的分歧体积
 
 当偏移在接触阈值下方，且回撤远大于 $s$ 时，极小点沿约束边界滑动，法向厚度也需要重新缩放。
