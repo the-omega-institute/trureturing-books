@@ -129,6 +129,61 @@ $$
 文献对应见 Lüders《Concerning the state-change due to the measurement process》的 [Kirkpatrick 英译本](https://arxiv.org/pdf/quant-ph/0403007v2) §2 式 (2a)–(3)、(7)：式 (7) 是未归一化的所选分支 $P_k\rho P_k$，这里再除以它自身的非零迹。§3 式 (9)–(10) 用顺序分支及其他结果的零权重表达确定性。上述应用限于**同一仪器、同一投影测量、无中间演化的立即重复**；效应元只确定结果概率，不单独确定测后态，效应极值性也不唯一选出吕德斯仪器。效应区间的极点定理本身既不陈述前面的全密度态迹逆命题，也不陈述这里的所选分支重复性；未读态映射的幂等性又是另一条结论。
 :::
 
+投影测量的立即重复给出同一结果。如果测量的是一般二值效应，重复读数则提供了效应谱上的概率信息。设已知效应 $E$ 的互异本征值为 $\lambda_0<\cdots<\lambda_{r-1}$，对应谱投影为 $P_j$。固定吕德斯仪器的两个分支 $\sqrt E$ 和 $\sqrt{I-E}$，在同一输入上连续使用 $N$ 次，中间没有其他演化。记 $p_j=\Tr(\rho P_j)$。成功次数 $k$ 的分布为
+$$
+q_k=\sum_{j=0}^{r-1}\binom Nk\lambda_j^k(1-\lambda_j)^{N-k}p_j.
+$$
+两个分支可交换。同样含有 $k$ 次成功的结果串具有同一概率，合并这些结果串即得上式。[Haapasalo、Heinosaari 与 Kuramochi，第 6.2 节](https://arxiv.org/pdf/1603.04271#page=10)
+
+::: {.theorem #thm-binary-luders-informative-length title="首次可辨识的重复次数" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.informative_length"}
+成功次数分布能唯一确定任意谱权重，当且仅当 $N+1\ge r$。若 $N+1<r$，则有两组支撑不交的谱权重给出同一次数分布。标量效应只有一个谱值，零次测量已经足够。
+:::
+
+::: proof
+$N$ 次 Bernstein 基张成次数至多为 $N$ 的多项式空间，因此次数分布确定前 $N+1$ 个幂矩。当 $N+1\ge r$ 时，用 $r$ 个互异谱点组成的范德蒙德矩阵恢复谱权重。若 $N+1<r$，拉格朗日插值的首项系数公式表明，权重 $1/\prod_{i\ne j}(\lambda_j-\lambda_i)$ 消去这些幂矩。权重之和为零，将它们的正部、负部分别归一化，就得到两组支撑不交的谱权重。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-binary-luders-inverse-modulus title="次数分布误差的尖锐放大界" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.inverse_gain_and_modulus D5/S3/Quantum/Measurement/Instruments/BinaryLudersAdjacentGain.inverse_gain_eq_adjacent_max"}
+记 $B$ 为 $N=r-1$ 的次数矩阵，$C=B^{-1}$。当 $r\ge2$ 时，令 $S_k=\sum_j|C_{jk}|$。谱权重相对于次数分布的最佳总变差放大倍数是
+$$
+A=\frac12\max_{0\le k<r-1}(S_k+S_{k+1}).
+$$
+若两个次数分布相差至多 $\varepsilon$，则对应谱权重最大可相差 $\min(1,A\varepsilon)$，并且每个非负 $\varepsilon$ 都有取等的输入对。
+:::
+
+::: proof
+逆矩阵保持坐标和。零和子空间的总变差单位球是坐标向量差的凸包，因此逆变换的最大放大倍数就是任意两逆列间的最大距离。逆列的范数序列对数凹，因此最大的相邻范数和支配任意两列的范数和。相邻两列的对应项乘积非正，故其距离恰为相邻范数和的一半。取达到最大距离的逆列差，将它的正部、负部分别归一化，所得谱权重相距一，对应的次数分布相距 $1/A$。在这两组谱权重之间插值，即可对每个预算取等。完整证明由 Lean 内核检查。
+:::
+
+::: {.proposition #prop-binary-luders-inverse-entries title="如何计算逆矩阵的列范数" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersInverseCoefficients.inverse_entries"}
+当 $N=r-1$ 时，逆矩阵各项的绝对值可由乘积的系数给出：
+$$
+|C_{jk}|=
+\frac{[x^k]\prod_{i\ne j}\bigl(\lambda_i+(1-\lambda_i)x\bigr)}
+     {\binom Nk\prod_{i\ne j}|\lambda_j-\lambda_i|}.
+$$
+这里 $[x^k]$ 表示取 $x^k$ 的系数。对 $j$ 求和，即得尖锐界中的 $S_k$。
+:::
+
+::: proof
+在 $\lambda_j$ 取一、在其他节点取零的拉格朗日基多项式，分母为 $\prod_{i\ne j}(\lambda_j-\lambda_i)$。将它展开在 $N$ 次 Bernstein 基上。代入 $u=x/(1+x)$ 后乘以 $(1+x)^N$，第 $k$ 个 Bernstein 多项式变为 $\binom Nk x^k$，分子变为 $\prod_{i\ne j}((1-\lambda_i)x-\lambda_i)$。各个贡献给 $x^k$ 系数的项符号一致，取绝对值便得到上式，系数为零时也成立。完整证明由 Lean 内核检查。
+:::
+
+::: {.corollary #cor-binary-luders-small-spectrum title="两点谱与三点谱的闭式公式" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.two_value_gain D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.three_value_gain"}
+若只有两个本征值 $a<b$，则 $A=1/(b-a)$。若有三个本征值 $a<b<c$，则
+$$
+A=\frac{1+|a+c-1|}{2(b-a)(c-b)}.
+$$
+:::
+
+::: proof
+两点谱只有一对相邻列，其距离等于谱间隙的倒数。对于三点谱，由系数公式算得两对相邻列距离的共同分母是 $2(b-a)(c-b)$，分子分别为 $a+c$ 与 $2-a-c$。取较大者便得到分子 $1+|a+c-1|$。完整证明由 Lean 内核检查。
+:::
+
+因此，即使重复次数已足以唯一恢复谱权重，谱间隙仍决定误差会放大多少。
+
+[^binary-luders-repeated-measurement]: Erkka Haapasalo、Teiko Heinosaari 与 Yui Kuramochi，*Saturation of repeated quantum measurements*，J. Phys. A 49（2016），33LT01，第 6.2 节式（25）及定理 2 的证明。[期刊](https://doi.org/10.1088/1751-8113/49/33/33LT01) · [全文](https://arxiv.org/pdf/1603.04271#page=10)
+
 ## 2.2 到底什么是“点 C”？ {#sec-ch02-2}
 
 既然外部绝对坐标原点 $C$ 已经被奥卡姆剃刀剃除，一个有趣的问题浮出水面：为什么我们在黑板上画两个单位向量 $\vv{a}$ 与 $\vv{b}$ 的内积图解时，粉笔尖还是会自然而然地标出第三个字母 $C$——也就是从 $\vv{b}$ 的箭头顶端向 $\vv{a}$ 所在直线作垂线时落下的那个**垂足**？

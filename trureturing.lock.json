@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e6b7d56fa9559f9bb69902f93f2128ae2324009c",
-  "pinned_at": "2026-12-15T05:58:28Z",
+  "commit": "66514721cd53cd5b360ac4c240d51d5ad0a98f69",
+  "pinned_at": "2026-12-15T06:47:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -44221,6 +44221,84 @@
       "line": 36,
       "signature": "theorem finite_kraus_instrument_born_marginal {n Setting Outcome Kraus : Type*} [Fintype n] [Nonempty n] [DecidableEq n] [Fintype Outcome] [Fintype Kraus] (instrumentKraus : {K : Setting -> Outcome -> Kraus -> Matrix n n ℂ // ∀ x, ∑ a, ∑ k, star (K x a k) * K x a k = 1}) (rho : DensityState n) : ∀ x a, let state : Matrix n n ℂ"
     },
+    "D5/S3/Quantum/Measurement/Instruments/BinaryLudersAdjacentGain.inverse_gain_eq_adjacent_max": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/BinaryLudersAdjacentGain",
+      "name": "D5.S3.Quantum.Measurement.Instruments.BinaryLudersAdjacentGain.inverse_gain_eq_adjacent_max",
+      "kind": "theorem",
+      "statement_id": "sha256:fe7fd575f137feacf307a294f5dc9c6c315869a2db9f83bf714af40a62e0ea69",
+      "line": 546,
+      "signature": "theorem inverse_gain_eq_adjacent_max {n : ℕ} (nodes : Fin (n + 1) → ℝ) (hn : 0 < n) (hmono : StrictMono nodes) (hunit : ∀ i, nodes i ∈ Set.Icc (0 : ℝ) 1) : inverseGain nodes = (1 / 2 : ℝ) * univ.sup' ⟨⟨0, hn⟩, mem_univ _⟩ (fun k : Fin n => (∑ j, |(countMatrix n nodes)⁻¹ j k.castSucc|) + ∑ j, |(countMatrix n nodes)⁻¹ j k.succ|)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.informative_length": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery",
+      "name": "D5.S3.Quantum.Measurement.Instruments.BinaryLudersCountRecovery.informative_length",
+      "kind": "theorem",
+      "statement_id": "sha256:843961ce680b48f96d4c82ebdb0e7a9737e76b9c31946e513d14c751d76f41b8",
+      "line": 186,
+      "signature": "theorem informative_length (nodes : Fin r → ℝ) (hnodes : StrictMono nodes) : let law",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.inverse_gain_and_modulus": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery",
+      "name": "D5.S3.Quantum.Measurement.Instruments.BinaryLudersCountRecovery.inverse_gain_and_modulus",
+      "kind": "theorem",
+      "statement_id": "sha256:843961ce680b48f96d4c82ebdb0e7a9737e76b9c31946e513d14c751d76f41b8",
+      "line": 253,
+      "signature": "theorem inverse_gain_and_modulus {n : ℕ} (nodes : Fin (n + 2) → ℝ) (hnodes : StrictMono nodes) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/BinaryLudersInverseCoefficients.inverse_entries": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/BinaryLudersInverseCoefficients",
+      "name": "D5.S3.Quantum.Measurement.Instruments.BinaryLudersInverseCoefficients.inverse_entries",
+      "kind": "theorem",
+      "statement_id": "sha256:28e8226b6ee6c9eff98d74f082420371b017114d4d0ad12d8c5bd335aa6295bb",
+      "line": 143,
+      "signature": "theorem inverse_entries (nodes : Fin (n + 1) → ℝ) (hnodes : StrictMono nodes) (j k : Fin (n + 1)) : let entry",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.three_value_gain": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain",
+      "name": "D5.S3.Quantum.Measurement.Instruments.BinaryLudersSmallSpectrumGain.three_value_gain",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2e4e867d0d7be03139a3a31268ae869674624dc841a93fa49ce2b75871e65b",
+      "line": 83,
+      "signature": "theorem three_value_gain {a b c : ℝ} (ha : 0 ≤ a) (hab : a < b) (hbc : b < c) (hc : c ≤ 1) : inverseColumnDistance ![a, b, c] 0 1 = (a+c) / (2*(b-a)*(c-b)) ∧ inverseColumnDistance ![a, b, c] 1 2 = (2-a-c) / (2*(b-a)*(c-b)) ∧ inverseGain ![a, b, c] = (1 + |a+c-1|) / (2*(b-a)*(c-b))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.two_value_gain": {
+      "module": "D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain",
+      "name": "D5.S3.Quantum.Measurement.Instruments.BinaryLudersSmallSpectrumGain.two_value_gain",
+      "kind": "theorem",
+      "statement_id": "sha256:3a2e4e867d0d7be03139a3a31268ae869674624dc841a93fa49ce2b75871e65b",
+      "line": 30,
+      "signature": "theorem two_value_gain {a b : ℝ} (hab : a < b) : inverseGain ![a, b] = 1 / (b - a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength.admissible_table_strengths": {
       "module": "D5/S3/Quantum/Measurement/Instruments/LudersEquatorialStrength",
       "name": "D5.S3.Quantum.Measurement.Instruments.LudersEquatorialStrength.admissible_table_strengths",
@@ -47477,7 +47555,7 @@
       "module": "D5/S3/SpectralTopology/HermitianEigenvaluePerturbation",
       "name": "D5.S3.SpectralTopology.HermitianEigenvaluePerturbation.abs_eigenvalues0_sub_le_norm",
       "kind": "theorem",
-      "statement_id": "sha256:888cfecc08c39c89cf7934a2b8d35ab93331d2abb433e7fa5e5be379ca32aa11",
+      "statement_id": "sha256:86c1c2284b219c7bbb9f4f84094a28a071f984de16342a35462937491535c06f",
       "line": 309,
       "signature": "theorem abs_eigenvalues0_sub_le_norm {A B : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) (k : Fin (Fintype.card (Fin n))) : |hA.eigenvalues₀ k - hB.eigenvalues₀ k| ≤ ‖Matrix.toEuclideanCLM (n"
     },
