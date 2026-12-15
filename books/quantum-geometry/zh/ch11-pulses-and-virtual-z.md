@@ -204,6 +204,28 @@ $$
 
 本节的两次正交四分之一转满足 $a=1/2$、$\gamma=1/3$。从零轮起，最大弦长平方按 $0,3,3$ 循环。取 $\alpha=\beta=\pi$ 及 $\vv{u}\cdot\vv{v}=-1/\sqrt2$，则 $\theta=\pi/4$、$\gamma=1$。第一轮存在弦长平方为 $4$ 的初态。第二轮的两个提升互为相反数，每个初态的两种输出都重合。
 
+轮数未知时，也可以在实验开始前选定初态。写 $P=a+\vv{p}$、$Q=a+\vv{q}$，其中 $\vv{p},\vv{q}$ 为两个提升的虚部。每个轮数的取等条件都是一个过原点的正交约束。把这些约束合在一起，就能判定同一个探针何时在每轮都最优。
+
+::: {.theorem #thm-repeated-two-pulse-common-probe title="两轮判定共用最优探针" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_iff D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_classification"}
+一个单位纯探针在每个轮数都达到该轮的最大弦长，当且仅当它在第 $1$ 和第 $2$ 轮都达到最大值。等价地，它同时垂直于 $a(\vv{q}-\vv{p})$ 和 $\vv{p}\times\vv{q}$。
+
+若 $\vv{p}=\vv{q}$，或 $a=0$ 且 $\vv{p}=-\vv{q}$，所有单位探针都满足条件。其余情形中，若 $a=0$ 或 $\vv{p}\times\vv{q}=0$，满足条件的探针形成垂直于第一轮法向的大圆，只需第一轮。若 $a$ 和 $\vv{p}\times\vv{q}$ 都非零，满足条件的探针恰为 $\vv{p}+\vv{q}$ 方向上的两个对跖点，任一单独轮次都不足以判定。
+:::
+
+::: {.proof #pf-repeated-two-pulse-common-probe}
+将两种提升的幂写成 $c_n+s_n\vv{p}$ 和 $c_n+s_n\vv{q}$。相对提升的虚部是 $c_ns_n(\vv{q}-\vv{p})-s_n^2(\vv{p}\times\vv{q})$。第二轮的法向减去第一轮法向的 $4a^2$ 倍，给出 $-2a(\vv{q}-\vv{p})$，再用第一轮即可恢复叉积约束。两虚部等长，所以其和同时垂直于差与叉积。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-repeated-two-pulse-universal-rounds title="唯一通用的两轮选择" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.universally_certifying_pair_iff"}
+给定两个非负整数轮数 $m<n$。在第 $m$ 和第 $n$ 轮取等能推出每轮取等，这一蕴含对所有允许的脉冲和单位纯探针都成立，当且仅当 $m=1$ 且 $n=2$。
+:::
+
+::: {.proof #pf-repeated-two-pulse-universal-rounds}
+当 $a$ 和 $\vv{p}\times\vv{q}$ 非零时，[两轮判据](lean:D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.pair_certifies_iff)表明，两轮法向恰在 $P^m$、$P^n$ 和 $P^{n-m}$ 的虚部都非零时恢复两个约束。对任意 $n\ge3$，可选用正交轴与相同的脉冲面积，使 $a=\cos(\pi/n)$，且两个约束仍独立。此时 $P^n=-1$，第 $n$ 轮的所有探针都取等。第零轮同样对所有探针取等。完整证明由 Lean 内核检查。
+:::
+
+本节的两次正交四分之一转因此有一对可以预先选定的共用探针，方向为 $\pm(\vv{e}_1+\vv{e}_2)/\sqrt{2}$。
+
 为了在严格的数学分析层面刻画三段有序脉冲积分核与理想三矩阵乘积迹 $\Tr(ABC)$ 之间的定量偏差，Lean 模块 `OrderedThreePulseTrace` 针对有限指标集 $I$ 上的任意复方阵 $X \in M_I(\mathbb{C})$ 与实步长参数 $s \in \mathbb{R}$，定义了积分脉冲核 `pulse0`：
 
 $$

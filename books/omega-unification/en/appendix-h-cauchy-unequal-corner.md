@@ -138,14 +138,11 @@ At an imaginary shift, the two continued Cauchy factors of the alternating produ
 
 Let $k\ge0$ and let $A,C$ be two $k$-tuples of positive real numbers. Write $V(Y)=\prod_{i<j}(Y_j-Y_i)$. Then
 $$
-\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k}
- = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
+\det\!\left[\int_0^\infty \frac{dw}{(A_i+w)(C_j+w)}\right]_{i,j=1}^{k} = V(A)V(C)\,J(A,C),\qquad J(A,C)>0,
 $$
 where
 $$
-J(A,C)=\frac1{k!}\int_{(0,\infty)^k}
- \frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}
- \,dW .
+J(A,C)=\frac1{k!}\int_{(0,\infty)^k}\frac{V(W)^2}{\displaystyle\prod_{i,j=1}^{k}(A_i+W_j)(C_i+W_j)}\,dW .
 $$
 
 :::
@@ -163,10 +160,7 @@ The minor therefore has the sign of $V(A)V(C)$. A repeated entry in either tuple
 Write the shift as $a=ib$ and let $b$ range over the full closed interval $[-N,N]$. Fix $N,m>0$ and an integer $k\ge1$, and write $\Omega_k(m)=\{0<u_1<\cdots<u_k<m\}$. For $U,X\in\Omega_k(m)$, set
 
 $$
-K_b(U,X)=\det\!\left[
-  \int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}
-\right]_{i,j=1}^k,\qquad
-L_{U,X}(b)=\log K_b(U,X).
+K_b(U,X)=\det\!\left[\int_0^\infty\frac{dw}{(N-b+U_i+w)(N+b+X_j+w)}\right]_{i,j=1}^k,\qquad L_{U,X}(b)=\log K_b(U,X).
 $$
 
 The sign factorization gives $K_b(U,X)>0$. For each fixed pair of tuples, the denominator offsets remain positive at $b=\pm N$, so the endpoint derivatives are ordinary real derivatives. Let $C_k=k^2(3k^2-1)/((4k^2-1)(N+m)^2)$.
@@ -188,6 +182,79 @@ Under the tilted law in the compactified integral, the curvature is the mean of 
 ::: {.theorem #thm-ou-cauchy-tail-minor-chord-modulus lean="D5/S3/Analytic/Fourier/CauchyCompoundSharpness.continuedCauchyCompound_chordModulus_isGreatest" title="Best common convexity modulus on the closed interval"}
 
 The largest real $C$ for which $b\mapsto L_{U,X}(b)-Cb^2/2$ is convex on $[-N,N]$ for every $U,X\in\Omega_k(m)$ is $C_k$.
+
+:::
+
+::: {.theorem #thm-ou-cauchy-leading-spectral-products lean="D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum.continuedCauchyCompoundOp_leadingEigenvalueProducts" title="Leading eigenvalue products and strict log convexity"}
+
+For $N,m>0$ and $b\in[-N,N]$, let $A_b$ act on complex $L^2(0,m)$ by the scalar kernel inside the determinant defining $K_b$. For $k\ge1$, let $T_{b,k}$ act by $K_b$ on complex $L^2(\Omega_k(m))$, with Lebesgue measure. In degree zero, $\Omega_0(m)$ consists of the empty tuple with unit mass. The empty determinant is $1$, so $T_{b,0}$ is the identity. The operator $A_b$ has strictly decreasing positive eigenvalues $\lambda_0(b),\lambda_1(b),\ldots$. After excluding the first $n$ of these values, every remaining spectral value has modulus at most $\lambda_n(b)$. For every $k\ge0$, the spectral radius of $T_{b,k}$ is $\Lambda_k(b)=\prod_{j<k}\lambda_j(b)$, with empty product $\Lambda_0(b)=1$. For each $k\ge1$, the function $b\mapsto\log\Lambda_k(b)-C_kb^2/2$ is strictly convex on $[-N,N]$.
+
+:::
+
+The same curvature floor governs the product of the leading eigenvalues. The proof uses the alternating subspace of the product space to identify the determinant operator and successively isolates the leading scalar eigenlines. Positive left and right eigenfunctions transfer the kernel inequality to the spectral radius.
+
+The next theorem identifies the integral of the scalar diagonal with the operator trace, including at both shift endpoints.
+
+::: {.theorem #thm-ou-cauchy-endpoint-operator-trace lean="D5/S3/Analytic/Fourier/CauchyEndpointTrace.window_operator_trace" title="Trace of the continued Cauchy window"}
+
+For $N,m>0$ and $b\in[-N,N]$, extend the scalar kernel $K_b^{\mathrm{sc}}(u,x)=\int_0^\infty dw/[(N-b+u+w)(N+b+x+w)]$ by zero off $(0,m)^2$. The corresponding operator on complex Lebesgue $L^2(\mathbb R)$ factors as $B_-^*B_+$ with Hilbert–Schmidt factors, is trace class, and has trace $\int_0^m K_b^{\mathrm{sc}}(u,u)\,du$. For $e=1/4$ when $b\ge0$ and $e=-1/4$ otherwise, the kernels of $B_-$ and $B_+$, with output $w$ and input $u$, are $w^e/(N-b+u+w)$ and $w^{-e}/(N+b+u+w)$, respectively, on $w>0$, $0<u<m$, extended by zero.
+
+:::
+
+::: {.theorem #thm-ou-cauchy-diagonal-finite-part lean="D5/S3/Analytic/Fourier/CauchyEndpointDiagonal.diagonalIntegral_loss_isBigO" title="Finite part of the Cauchy diagonal"}
+
+Fix $N,m>0$ and write $d=2N$ and $\delta=N-b$. Let $A_\delta$ be the integral over $0<u<m$ of the scalar kernel on the diagonal at $b=N-\delta$. The preceding theorem identifies it with the trace at that shift. Put $I_0=m\log(1+d/m)+d\log(1+m/d)$. As $\delta\downarrow0$,
+$$
+A_0-A_\delta=\frac{\delta\log(N/\delta)}d +\delta\left(\frac{1+\log(m/N)+\log(1+m/d)}d-\frac{2I_0}{d^2}\right) +O\!\left(\delta^2(1+\log(N/\delta))\right).
+$$
+
+:::
+
+The partial fractions reduce the diagonal kernel to $\log((d+u-\delta)/(u+\delta))/(d-2\delta)$. The logarithmic term comes from evaluating the primitive $v\log v-v$ at the lower endpoint of the shifted argument $u+\delta$. At the endpoint $\delta=0$, the diagonal kernel is $d^{-1}\log(1+d/u)$, so the following Mellin transform applies directly to this diagonal profile.
+
+::: {.theorem #thm-ou-cauchy-positive-log-mellin lean="D5/S3/Analytic/Asymptotics/PositiveLogMellin.hasMellin_log_one_add_div" title="Mellin transform of a positive logarithmic ratio"}
+
+If $a>0$ and $0<\operatorname{Re}s<1$, the integral $\int_0^\infty u^{s-1}\log(1+a/u)\,du$ converges absolutely and equals $\pi a^s/[s\sin(\pi s)]$. Here $a^s=\exp(s\log a)$.
+
+:::
+
+### Finite Determinants of the Cauchy Bank Jump {#sec-ou-cauchy-bank-finite}
+
+Write $d=2N$, $\delta=N-b$, $A=u+\delta$, and $B=d+x-\delta$. Partial fractions give the scalar kernel $(\operatorname{Log}B-\operatorname{Log}A)/(B-A)$, with the principal logarithm and the continuous value at $A=B$. For $0<t<\min(m/4,d/8)$, at the upper and lower limits $\delta=-t\pm i0$, $B$ stays positive. The logarithm of $A$ gains $2\pi i$ in the upper-minus-lower difference precisely for $0<u<t$. This gives loning's jump formula $-2\pi i/(d+x-u+2t)$ for $0<u<t$ and $0<x<m$, with zero extension in the output.
+
+Restrict the output to $(0,t)$ and use $p=2-u/t$ on $(1,2)$. On the input use $y=(d+x)^{-1}$ in $((d+m)^{-1},d^{-1})$. The denominator is $y^{-1}+tp$. The unitary factors are $\sqrt t$ on the output and $1/y$ on the input. In the integral the input measure contributes $y^{-2}dy$ and the inverse unitary contributes $y$. These changes give the real kernel $(1+tpy)^{-1}$ times $-2\pi i\sqrt t$.
+
+::: {.lemma #lem-ou-cauchy-bank-signed-minor lean="D5/S3/Arith/Lattices/HilbertSmith/CauchyProductDeterminant.signed_minor_factorization" title="Signed minor and its normalization at zero"}
+
+For real $k$-tuples $p,y$, write $V(z)=\prod_{i<j}(z_j-z_i)$ and $g(t)=\prod_{i,j}(1+tp_i y_j)^{-1}$. The function $g$ is continuous at $0$ and $g(0)=1$. If every $y_j$ and every denominator is nonzero, then
+$$
+\det[(1+tp_i y_j)^{-1}]_{i,j=1}^k
+=(-t)^{k(k-1)/2} V(p)V(y)\,g(t).
+$$
+For strictly increasing $p,y$ with positive denominators the coefficient $V(p)V(y)g(t)$ is strictly positive. At $k=0$ the empty determinant and products are $1$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-bank-signed-minor}
+
+Taking the reciprocal of each nonzero input coordinate and extracting its row factor reduces the transposed matrix to the additive Cauchy determinant. The reciprocal differences cancel the remaining powers of the input coordinates. The full proof is checked by the Lean kernel.
+
+:::
+
+The derivative $g'(0)=-(\sum_i p_i)(\sum_j y_j)$ multiplies each Vandermonde by a coordinate sum. The triangular change from monomials to Legendre modes makes that Vandermonde a constant multiple of the occupied Legendre determinant. Let $v_j$ be the shifted Legendre mode of degree $j$ with positive leading coefficient and unit $L^2$ norm on the interval of center $c$ and length $h>0$. Put $a_0=0$ and $a_j=j/(2\sqrt{4j^2-1})$ for $j\ge1$. The [centered recurrence](lean:D5/S3/Analytic/LegendreCenteredMultiplication.centered_mul_mode) gives $(x-c)v_j(x)=h a_{j+1}v_{j+1}(x)+h a_j v_{\max(j-1,0)}(x)$ for real $x$.
+
+::: {.lemma #lem-ou-cauchy-bank-legendre-determinant lean="D5/S3/Analytic/LegendreCenteredMultiplication.centered_sum_mul_det" title="One replacement in the occupied Legendre determinant"}
+
+For $k\ge0$ and real $x_0,\ldots,x_k$, let $D_k$ be the complex determinant of $(v_j(x_i))_{i,j=0}^k$. Let $D_k^+$ replace its last column in place by $(v_{k+1}(x_i))_{i=0}^k$. Then
+$$
+\left(\sum_{i=0}^k(x_i-c)\right)D_k=h a_{k+1}D_k^+.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-bank-legendre-determinant}
+
+Apply the recurrence to each column in turn. The degree-zero lower term has coefficient zero. Every other lower replacement and every upper replacement before the last column repeats an existing column. The last upward step gives the first direction outside the occupied modes. The full proof is checked by the Lean kernel.
 
 :::
 
@@ -731,7 +798,7 @@ The full proof is checked by the Lean kernel.
 
 The uniform lemma gives the same upper limit $1/19200$ on the shorter width for every allowed longer side. For a given $\ell$, the separation condition can allow larger $r$, reaching $1/960$ when $\ell=1$. Both new lemmas are stated in the coordinates with $a=1$. The Dilation and Transpose section of the written proof below handles general scales and exchange of the two sides. [@thm-ou-cauchy-unequal-corner]
 
-::: {.theorem #thm-ou-cauchy-unequal-corner status="written-proof" proof="pf-ou-cauchy-unequal-corner" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Trace Norm of a Cauchy Corner with Unequal Sides and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/2005" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
+::: {.theorem #thm-ou-cauchy-unequal-corner lean="D5/S3/Analytic/Fourier/CauchyUnequalCorner.unequal_corner_trace_moment_bounds" title="Uniform logarithmic estimate and thin-side expansion for a Cauchy corner with unequal sides"}
 
 The operator $C_{a,L,R}$ is trace class and is zero when $m=0$. Put $r=m/a$ and $s=M/a$, with $\arctan(\infty)=\pi/2$. For all side lengths specified above,
 
@@ -773,6 +840,12 @@ The constant in $O(r^2)$ is absolute. The coefficient of $r$ is strictly negativ
 
 ::: {.proof #pf-ou-cauchy-unequal-corner}
 
+Dilation and transposition put the short side on the output interval of length $r$. The rotated Laplace identity factors the corner as a product of two Hilbert–Schmidt operators, giving trace class. Comparison with the short square gives the logarithmic lower bound, and the tail estimate controls the excess along the longer side. A first-order Taylor expansion on the short side gives two rows. Their Gram matrix yields the linear term from the moments $B,D,Z$, and a trace-norm estimate controls the remainder.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
 loning gave the written proof of this theorem.
 
 ## Dilation and Transpose
@@ -800,8 +873,7 @@ For finite $N$ with $0\le N\le M$, apply this formula to $x=u+v$ on $(0,m)\times
 
 $$
 \|f_w\|_2\le\sqrt m,\qquad
-\|g_w\|_2\le
-\left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
+\|g_w\|_2\le \left(\int_N^\infty e^{-2\rho vw}\,dv\right)^{1/2}
 =\frac{e^{-\rho Nw}}{\sqrt{2\rho w}} .
 $$
 
@@ -828,9 +900,7 @@ $$
 The vectors are continuous for $w>0$, and the integrand has trace norm at most $me^{-aw}$. The integral converges in the trace class, and pairing with test functions as above identifies its kernel. The integrand is positive and has trace $e^{-aw}\|h_w\|_2^2$. Continuity of the trace in trace norm and Tonelli's theorem give
 
 $$
-\|B_a\|_1=\operatorname{Tr}B_a
-=\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du
-=\frac12\log(1+2m/a).
+\|B_a\|_1=\operatorname{Tr}B_a =\int_0^m\int_0^\infty e^{-(a+2u)w}\,dw\,du =\frac12\log(1+2m/a).
 $$
 
 Since $\zeta/\overline\zeta=i$, integrating the rank-one kernel $e^{-\overline\zeta(u+v)w}$ with scalar $\zeta e^{-a\overline\zeta w}$ gives $iB_a$. The preceding representation for $S$ uses the same rank-one kernel. The norm majorant $me^{-\rho aw}$ gives convergence and identification of the kernel by the same argument. Integrating the derivative of the exponential along the segment from $\overline\zeta$ to $\zeta$ gives
@@ -851,8 +921,7 @@ This comparison reuses the square argument for adjacent cells. [Trace Norm of th
 On $L^2(\mathbb R)$, write $P_I$ for the orthogonal projection given by multiplication by the indicator of an interval $I$. Set $C=C_{a,m,M}$. The identity $S=CP_{(0,m)}$ gives $\|S\|_1\le\|C\|_1$. Orthogonal projections contract the trace norm, as follows by applying the rank-one norm formula term by term to a singular value decomposition. The tail bound with $N=m$ gives
 
 $$
-0\le\|C\|_1-\|S\|_1
-\le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
+0\le\|C\|_1-\|S\|_1 \le\sqrt\pi\,\sqrt{\frac{m}{a+m}} .
 $$
 
 The square comparison, the reverse triangle inequality, and $\|iB_a\|_1=\|B_a\|_1$ give the logarithmic estimate in the theorem.
@@ -919,61 +988,6 @@ Comparing the squares of the radical term and $1/\pi$ reduces the strict inequal
 
 When $0<r\le s\to0$, the bound $0\le s-\arctan s\le s^3/3$ gives $\|C_{a,L,R}\|_1=\sqrt{rs}\,(1+O(r+s^2))$. When $r\to0$ and $s\to\infty$, finite $s$ satisfies $\pi/2-\arctan s=\int_s^\infty(1+t^2)^{-1}\,dt\le1/s$. Thus $\|C_{a,L,R}\|_1=\sqrt{\pi r/2}\,(1+O(r+1/s))$, where $1/\infty=0$. For fixed $s>0$, the leading multiple of $\sqrt r$ is $\sqrt{\arctan s}$, which increases strictly with $s$.
 
-:::
-
 ## Costs of True Cell-Edge Cuts in the Finite Window
 
-Use the exact cutoff-first order-two model with width parameter $A>0$. Let $I=(-1,1)$, let $P$ be multiplication by the indicator of $I$, and let $K_A$ be the full-line covariance multiplier with symbol $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$. The reference state is $\sigma=X/W$, where $X=(K_AP)^*(K_AP)=PK_A^2P$ and $W=\operatorname{Tr}X$. With Lebesgue measure in the $v$ coordinate, the unitary Fourier convention gives the kernel of $X$ on $I$. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
-
-$$
-\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
-=\frac1{2\pi(4/A-i(v-v'))}.
-$$
-
-This is a positive rank-one integral. The vectors $v\mapsto e^{i\xi v}$ depend continuously on $\xi$ in $L^2(I,dv)$ and have squared norm $2$. The integrand therefore has full trace norm $(1/\pi)e^{-4\xi/A}$ and integrating its trace gives $W=A/(4\pi)$. The change of coordinate $t=Av/4$ induces the unitary $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$. Multiplying the kernel by the Jacobian factor $4/A$ and dividing by $W$ gives the kernel of $\sigma$ in the width-normalized coordinate
-
-$$
-\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
-$$
-
-Cut a subinterval of $J_A$ at $t=c$. Let $L$ be the length on the right and $R$ the length on the left. Use $u=t-c$ on the right output and $v=c-t'$ on the left input. Translation and reflection preserve Lebesgue measure, and $t-t'=u+v$. Thus the upper right block with the factor $2/A$ removed is $C=C_{1,L,R}$. The reference state is self-adjoint, so the other block is its adjoint. On the direct sum of the right and left subspaces, the cut removes the operator
-
-$$
-\frac2A
-\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
-$$
-
-The square of the unscaled matrix is $\operatorname{diag}(CC^*,C^*C)$. Taking its positive square root and trace gives the exact full trace-norm cost $(4/A)\|C\|_1$ for this cut of the reference state. A zero length on either side gives zero cost. [Cauchy Cuts and Equal Cells](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-cuts)
-
-The finite-window proof first cuts at the center, then selects the true cell edge on one half-window at which to discard the endpoint region. Put $d=1-|v|$, $z=\sqrt d$, and $h=\sqrt{\log(eA)/A}$. For $0<\ell\le1$, the ordinary cell edges are $z_j=e^{-j\ell/2}$ for $0\le j\le n$, with either floor convention below.
-
-$$
-n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
-\qquad\text{or}\qquad
-n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
-$$
-
-For sufficiently large $A$ we have $z_0=1>10h$, and either floor gives $z_n\le\sqrt{2e/A}<10h$. Let $z_*$ be the last edge with $z_j\ge10h$ in the decreasing sequence of edges. The next edge lies below $10h$, giving $10h\le z_*<10e^{\ell/2}h$. The endpoint side $z<z_*$ has $t$-length $m=Az_*^2/4$ and the rest of the half-window has length $M=A(1-z_*^2)/4$. For sufficiently large $A$ these are the shorter and longer lengths, respectively, and uniformly for $0<\ell\le1$,
-
-$$
-25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
-$$
-
-The full trace-norm cost of this single cut of the half-window is therefore
-
-$$
-\frac4A\|C_{1,L,R}\|_1
-=\frac2A\log(1+2m)+O(A^{-1})
-=\frac2A\log\log A+O(A^{-1}).
-$$
-
-On the same half-window, one can take $\ell=A^{-2}$ and cut at the first ordinary edge $d=e^{-\ell}$. Both floor conventions include this edge for sufficiently large $A$. The cell adjacent to the center has length $m=(A/4)(1-e^{-A^{-2}})$ and the rest of the half-window has length $M=(A/4)e^{-A^{-2}}$. Taylor expansion of the exponential gives $m=(4A)^{-1}(1+O(A^{-2}))$, and $M\sim A/4$. With $r=m$ and $s=M$, the thin-side estimate for a longer side tending to infinity gives the full trace-norm cost
-
-$$
-\frac4A\|C_{1,L,R}\|_1
-=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
-$$
-
-Each of these costs measures one cell-edge cut of the reference state. The total finite-window error also involves the other cuts and the other approximation errors in the crossover proof. [Square-Root Distance Mesh and Reference Error](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-finite-window-reference)
-
-For finite side lengths, the [finite rectangle also has a geometric-mean bound](appendix-h-cauchy-finite-window.md#lem-ou-cauchy-corner-trace).
+The unequal-corner estimates above give the cost of a single cut of the reference state. The endpoint edge and the first edge near the center have different asymptotic costs. [Costs of true cell-edge cuts in the finite window](appendix-h-cauchy-finite-window.md#sec-ou-cauchy-true-cell-edge-costs)

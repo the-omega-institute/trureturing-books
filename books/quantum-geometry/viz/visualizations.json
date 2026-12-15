@@ -14542,6 +14542,337 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "lawvere-quotient-remainder-ontology-sandbox",
+      "code": "OMEGA//QUOTIENT-REM",
+      "title": "五重自指与商余本体",
+      "title_en": "Fivefold Self-Reference and the Quotient–Remainder Ontology",
+      "summary": "拖动三维舞台，观察劳维尔对角棱镜的局部不动点、精确多项式商余分解和 64 = 7 × 8 + 8 的正余分裂。逐拍执行装载首字节族中的自吐程序，再用独立双重编译检出可疑编译器的寄生余数。",
+      "summary_en": "Drag through the local fixed points of a Lawvere diagonal prism, exact polynomial division, and the positive-remainder split 64 = 7 × 8 + 8. Step through the self-printing program in the loader-first family, then compare a suspect compiler with an independently rebuilt reference.",
+      "path": "lawvere-quotient-remainder-ontology-sandbox/",
+      "thumbnail": "lawvere-quotient-remainder-ontology-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.21",
+      "presets": [
+        "lawvere-fivefold-self-reference-prism",
+        "polynomial-ideal-quotient-remainder-slicer",
+        "octarcon-shifted-division-64-eq-7x8-plus-8",
+        "reflexive-bytecode-quine-fixed-point-stepper",
+        "thompson-parasitic-residue-vs-ddc-clean-bootstrap"
+      ],
+      "preset_titles": {
+        "lawvere-fivefold-self-reference-prism": {
+          "zh": "劳维尔对角与局部不动点棱镜：对角核 eval(p, p) 与五道定义切面的不动点在 MODEL 层并置，翻转 ¬x 逃出求值表",
+          "en": "Lawvere's diagonal and local fixed-point prism: the diagonal core eval(p, p) set beside the fixed points of five definition slices at MODEL scope, and the flip ¬x escapes the table"
+        },
+        "polynomial-ideal-quotient-remainder-slicer": {
+          "zh": "多项式理想带余切割：对 (2X − 1)、(η³)、(3x³ − 1)、(1) 精确长除 P = Q · D + R，零理想 (0) 无非零除式而不折叠",
+          "en": "Polynomial-ideal slicer: exact long division by (2X − 1), (η³), (3x³ − 1) and (1), P = Q · D + R; the zero ideal (0) has no nonzero divisor and folds nothing"
+        },
+        "octarcon-shifted-division-64-eq-7x8-plus-8": {
+          "zh": "正余移位除法：8 × 8 世界算符分成 56 座非对角桥与 8 个对角槽，对比 64 = 8 × 8 + 0 与 FRACTRAN 65/6",
+          "en": "Shifted division: the 8 × 8 world operator splits into 56 off-diagonal bridges and 8 diagonal slots, against 64 = 8 × 8 + 0 and FRACTRAN 65/6"
+        },
+        "reflexive-bytecode-quine-fixed-point-stepper": {
+          "zh": "两段自引字节码虚拟机逐拍执行：装载首字节族 [0, d, b] 中只有 [0, 99, 99] 吐出自己，失配候选留下余差或长度差",
+          "en": "A two-part self-quoting bytecode VM, step by step: in the loader-first family [0, d, b] only [0, 99, 99] prints itself, and mismatched candidates leave a residual or a length deficit"
+        },
+        "thompson-parasitic-residue-vs-ddc-clean-bootstrap": {
+          "zh": "汤普森木马的寄生不动点对比惠勒 DDC：(64, 404) 自编译不变，独立种子 (1, 0) 两步建出参考核 (64, 0)，坐标差 (0, +404) 检出并拒斥 (64, 404)",
+          "en": "The parasitic fixed point of the Thompson trojan against Wheeler DDC: (64, 404) stays fixed under its own compilation, an independent seed (1, 0) builds the reference (64, 0) in two stages, and the difference (0, +404) detects and rejects (64, 404)"
+        }
+      },
+      "tags": [
+        "劳维尔对角",
+        "不动点",
+        "多项式理想",
+        "正余移位除法",
+        "自吐程序",
+        "异构双重编译"
+      ],
+      "tags_en": [
+        "Lawvere diagonal",
+        "Fixed points",
+        "Polynomial ideals",
+        "Shifted division",
+        "Quine",
+        "Diverse double-compiling"
+      ],
+      "theory": [
+        {
+          "label": "§38.21 · 五重自指与商余本体",
+          "label_en": "38.21 - Fivefold Self-Reference and the Quotient–Remainder Ontology",
+          "href": "../zh/ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.html#sec-ch38-fivefold-self-reference-and-quotient-remainder-ontology",
+          "href_en": "../en/ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.html#sec-ch38-fivefold-self-reference-and-quotient-remainder-ontology"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates"
+        },
+        {
+          "gid": "D5/S0/Computability/CodeFixedPoint.code_fixed_point"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "spacetime-quotient-remainder-crt-euclid-sandbox",
+      "code": "OMEGA//SPACETIME-QR",
+      "title": "时空的商余创生 · 中国剩余晶格、欧几里得时钟与质量余数喉道",
+      "title_en": "Quotient–Remainder Spacetime · CRT Lattice, Euclidean Clock and Mass-Remainder Throat",
+      "summary": "比较互素模铺满的余数晶格与非互素模留下的空格，转动投影切刀观察复合次序造成的余数差。沿欧几里得递推逐拍除法，再查看凯莱参数如何分配单位被除数，以及质量余数与引力时间商的 64 槽示意。",
+      "summary_en": "Compare the full lattice for coprime moduli with the empty cells for non-coprime moduli, and tilt a projection blade to see how composition order changes the remainder. Step through the Euclidean recurrence, split a unit dividend using the Cayley parameter, and explore a 64-slot model of the mass remainder and gravitational time quotient.",
+      "path": "spacetime-quotient-remainder-crt-euclid-sandbox/",
+      "thumbnail": "spacetime-quotient-remainder-crt-euclid-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.22",
+      "presets": [
+        "crt-coprime-60-spatial-remainder-lattice",
+        "commuting-orthogonal-vs-tilted-45deg-slices",
+        "euclidean-continued-fraction-55-34-clock",
+        "sr-constant-dividend-cayley-budget",
+        "gr-mass-congestion-and-klein-throat-flip"
+      ],
+      "preset_titles": {
+        "crt-coprime-60-spatial-remainder-lattice": {
+          "zh": "两两互素的余数晶格：60 个 u 落进 60 格；非互素 (2, 4, 6) 只剩 12 格、36 格无解",
+          "en": "The pairwise-coprime remainder lattice: 60 values of u fill 60 cells; non-coprime (2, 4, 6) keeps 12 cells and leaves 36 empty"
+        },
+        "commuting-orthogonal-vs-tilted-45deg-slices": {
+          "zh": "正交切刀两种次序都余 (0, 0, 3)；斜切 45° 后余数差 ΔR = (−1, 1, 0)",
+          "en": "Orthogonal blades leave (0, 0, 3) in either order; tilted by 45° they leave ΔR = (−1, 1, 0)"
+        },
+        "euclidean-continued-fraction-55-34-clock": {
+          "zh": "辗转相除时钟：(55, 34) 一拍一拍走满 8 拍，余数逐拍升为除数",
+          "en": "The Euclidean clock: (55, 34) runs all 8 beats, each remainder becoming the next divisor"
+        },
+        "sr-constant-dividend-cayley-budget": {
+          "zh": "恒定被除数：凯莱参数 u 把单位被除数分给固有时的商与空间位移的余",
+          "en": "A constant dividend: the Cayley parameter u splits the unit dividend into a proper-time quotient and a spatial remainder"
+        },
+        "gr-mass-congestion-and-klein-throat-flip": {
+          "zh": "质量余数挤占时间商带宽，余核 8 穿过喉道展开为 8 × 8 = 64（MODEL）",
+          "en": "The mass remainder crowds out the time quotient, and the core 8 crosses the throat into 8 × 8 = 64 (MODEL)"
+        }
+      },
+      "tags": [
+        "中国剩余定理",
+        "正交投影",
+        "辗转相除",
+        "凯莱分账",
+        "史瓦西喉道"
+      ],
+      "tags_en": [
+        "Chinese remainder theorem",
+        "Orthogonal projection",
+        "Euclidean algorithm",
+        "Cayley split",
+        "Schwarzschild throat"
+      ],
+      "theory": [
+        {
+          "label": "§38.22 · 时空的商余创生",
+          "label_en": "§38.22 · Quotient–Remainder Spacetime",
+          "href": "../zh/ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.html#sec-ch38-spacetime-as-quotient-remainder-crt-and-euclidean-clock",
+          "href_en": "../en/ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.html#sec-ch38-spacetime-as-quotient-remainder-crt-and-euclidean-clock"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S0/Certificates/MinkowskiNullConeRigidity.null_cone_spatial_rigidity"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "past-definition-future-quantum-hourglass-sandbox",
+      "code": "OMEGA//PAST-FUTURE",
+      "title": "过去即定义、未来即量子的诺特沙漏",
+      "title_en": "The Noetherian Hourglass: Past as Definition, Future as Quantum",
+      "summary": "逐步收紧定义理想，观察 64 个候选态如何在商环中留下 8 态或单态。比较四元数历史的词序与世界算符的纯度账本，再检验克莱因喉道的模型重置和双端目标锁定。",
+      "summary_en": "Advance the defining ideal one cut at a time and see how the quotient retains eight or one of 64 continuations. Reverse the order of quaternion histories, track the world operator’s purity, and explore the model’s Klein-throat reset and two-ended goal lock.",
+      "path": "past-definition-future-quantum-hourglass-sandbox/",
+      "thumbnail": "past-definition-future-quantum-hourglass-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.23",
+      "presets": [
+        "noetherian-past-chain-64-conservation",
+        "nonabelian-history-order-cone-tilt",
+        "gr-past-qm-future-unity-ledger",
+        "klein-throat-lemma-encapsulation-reopen",
+        "dual-ended-goal-42-timeline-lock"
+      ],
+      "preset_titles": {
+        "noetherian-past-chain-64-conservation": {
+          "zh": "诺特过去定义升链：允许延续态逐刀减半，c₄、c₅ 被吸收，2k × 26−k ≡ 64",
+          "en": "The Noetherian chain of past definitions: the permitted continuations halve cut by cut, c₄ and c₅ are absorbed, 2k × 26−k ≡ 64"
+        },
+        "nonabelian-history-order-cone-tilt": {
+          "zh": "历史的次序倾转准入平面：终态 λ = 1 时，同一个 qcand 在 A → B 下内积 0，在 B → A 下 −2",
+          "en": "The order of history tilts the admission plane: at λ = 1, the same qcand has inner product 0 under A → B and −2 under B → A"
+        },
+        "gr-past-qm-future-unity-ledger": {
+          "zh": "同一个世界算符的过去—未来账本：η = 0、1/3、1/2、1 处 0 + 1、35/72 + 37/72、21/32 + 11/32、7/8 + 1/8",
+          "en": "The past–future ledger of one world operator: 0 + 1, 35/72 + 37/72, 21/32 + 11/32 and 7/8 + 1/8 at η = 0, 1/3, 1/2, 1"
+        },
+        "klein-throat-lemma-encapsulation-reopen": {
+          "zh": "克莱因喉道：触发前提都成立时，标签 2 = 010₂ 封进父帧头，6 个新比特重置 64 个候选态",
+          "en": "The Klein throat: when the triggers hold, the tag 2 = 010₂ goes into the parent header and 6 fresh bits reset 64 candidate states"
+        },
+        "dual-ended-goal-42-timeline-lock": {
+          "zh": "双端锁线：过去理想留下 8 条支路，加上未来目标理想只剩 42 = 101010₂",
+          "en": "The two-ended lock: the past ideal leaves 8 branches, and adding the future goal ideal leaves only 42 = 101010₂"
+        }
+      },
+      "tags": [
+        "诺特升链",
+        "布尔商环",
+        "四元数词序",
+        "量子纯度",
+        "克莱因喉道",
+        "双端目标"
+      ],
+      "tags_en": [
+        "Noetherian chains",
+        "Boolean quotient rings",
+        "Quaternion order",
+        "Quantum purity",
+        "Klein throat",
+        "Two-ended goals"
+      ],
+      "theory": [
+        {
+          "label": "§38.23 · 过去即定义、未来即量子",
+          "label_en": "38.23 - The Past as Definition, the Future as Quantum",
+          "href": "../zh/ch38-s23-past-as-definition-and-future-as-quantum.html#sec-ch38-past-as-definition-and-future-as-quantum",
+          "href_en": "../en/ch38-s23-past-as-definition-and-future-as-quantum.html#sec-ch38-past-as-definition-and-future-as-quantum"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

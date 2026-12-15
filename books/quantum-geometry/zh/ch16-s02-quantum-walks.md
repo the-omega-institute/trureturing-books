@@ -117,6 +117,46 @@ $$
 
 秩为二也可在固定步数上实现。当 $p\ge5$ 时，位置 $-3,-1,1$ 的[三步精确振幅行](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.three_step_rows) 分别为 $(1,1),(2,0),(-1,1)$ 乘以 $1/(\sqrt2)^3$。前两个位置的响应行线性独立，因此三步时的[最优射线](lean:D5/S3/Quantum/Walks/SymmetricCoinWalkEntanglementEquality.equality_three_iff_circular) 恰为两条圆偏振射线。对于其他有限环长度与步数，实际响应方程包含循环绕回产生的所有碰撞与相消。
 
+在 $\mathbb Z/p\mathbb Z$ 中记 $d=p/\gcd(p,2)$、$x_j=-n+2j$。走 $n>0$ 步后落在左移模式的路径若有 $j$ 次右移，就满足 $0\le j<n$，终点为 $x_j$。两个右移次数给出同一位置，当且仅当它们的差能被 $d$ 整除。记 $x_j$ 处的镜像概率差为 $\Delta_j=|\lambda_c(0,x_j)|^2-|\lambda_c(1,-x_j)|^2$。
+
+::: {.theorem #thm-hadamard-cycle-edge-recovery title="从两个镜像概率差恢复硬币坐标" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.coinZX_from_edges_before_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.coinZX_from_edges_at_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.equality_before_collision D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.equality_at_collision"}
+若 $3\le n\le d$，前两个镜像概率差先给出 $X$，再给出 $Z$。
+
+$$
+X=2^{n-1}\Delta_0,\qquad
+Z=\frac{2^n\Delta_1-2(n-1)(n-3)X}{4(n-2)}.
+$$
+
+若 $n=d+1$ 且 $d\ge3$，令 $s=(-1)^{d-1}$。同样的两个差先给出 $Z$，再给出 $X$。
+
+$$
+Z=s\cdot 2^{n-2}\Delta_0,\qquad
+X=\frac{2^n\Delta_1-4(d-1)Z}{2d(d-2)}.
+$$
+
+在这两个范围内，单位硬币态恰在两个概率差都为零时达到最大几何纠缠。取到最大值的恰是两条圆偏振射线。
+:::
+
+::: {.proof #pf-hadamard-cycle-edge-recovery}
+若 $3\le n\le d$，落在 $x_0$ 左移模式的唯一一条路径全程向左。落在 $x_1$ 的路径恰有一次右移，可发生在前 $n-1$ 步中的任一步。对第二个初始硬币分量，只有第一步右移才会改变符号。因此两条实振幅行分别为 $2^{-n/2}(1,1)$ 和 $2^{-n/2}(n-1,n-3)$。代入 $v_x\cdot(Z,X)$ 就得到 $2^n\Delta_0=2X$ 和 $2^n\Delta_1=4(n-2)Z+2(n-1)(n-3)X$。
+
+当 $n=d+1$ 时，另一种右移次数也能到达 $x_0$。对应的唯一路径先连续右移 $d$ 次，再向左一步。连续右移贡献符号 $s$，第一步向右使第二个硬币分量的符号再反转一次。此时两条振幅行分别为 $2^{-n/2}(1+s,1-s)$ 和 $2^{-n/2}(d,d-2)$，于是 $2^n\Delta_0=4sZ$，$2^n\Delta_1=4(d-1)Z+2d(d-2)X$。两组公式的分母在各自范围内均非零。两个差同时为零等价于 $Z=X=0$，再由全体位置上的等号判据得出两条圆偏振最优射线。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-hadamard-four-cycle-rank-one title="四点环首次碰撞时的秩一响应" lean="D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.four_cycle_three_step_failure D5/S3/Quantum/Walks/HadamardCycleEdgeReadouts.result"}
+当 $p=4$、$n=3$ 时，镜像响应的秩为一。单位硬币态达到最大几何纠缠当且仅当 $Z=0$。因此存在两条圆偏振射线之外的最优射线。
+:::
+
+::: {.proof #pf-hadamard-four-cycle-rank-one}
+此时 $d=2$、$s=-1$。同样的路径求和给出两个可达左移模式位置的概率差 $\Delta_0=-Z/2$、$\Delta_1=Z/2$。其余位置的响应行均为零。因此所有镜像方程都归结为 $Z=0$。
+
+完整证明由 Lean 内核检查。
+:::
+
+单位实硬币态 $(1,1)/\sqrt2$ 的两个分量等模，所以 $Z=0$，且相对相位为零。它给出了圆偏振射线之外的一个最优例子。
+
 在理解 [@lemma-symmetric-coin-walk] 时，必须严格划清两条概念边界：
 
 1. **多模单激发 W 态几何纠缠 vs 硬币—位置二分约化熵**：定理中的 `geometricEntanglement` 是把全部 $2p$ 个（硬币 $\times$ 位置）模式视作单粒子占据模，计算单激发 W 态相对于 $2p$ 个模式逐模乘积态的几何纠缠 $1 - \mathrm{gMax}$，**绝不能将其篡改或简写为通常教材里的“硬币对位置求偏迹后的二分冯·诺依曼纠缠熵”**。

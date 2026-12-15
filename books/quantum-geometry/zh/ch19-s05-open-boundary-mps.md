@@ -84,6 +84,36 @@ $$
 
 在 [@thm-mps-normalized-interior-recovery] 的轨迹上，精确恢复在全局相位意义下唯一，全局迹误差却无法用真子系统边缘误差的一致连续模控制。任意正噪声容许量下，同一组观测 $\mathcal R(\sigma_n)$ 都与两条迹距离为 $1$ 的一般态相容。链长固定时，有限维数据空间中的范数等价，因此各边缘迹距离的最大值也可以任意小。
 
+GHZ 的两个符号给出相同的真子系统数据。两格点的计算基读数还能告诉我们整条链有多少权重落在两条常值串之外。设 $n\ge2$，记 $C=\operatorname{span}\{|0^n\rangle,|1^n\rangle\}$。给每对位置 $i<j$ 一个权重 $w_{ij}\ge0$，令 $e=\sum_{i<j}w_{ij}\Pr_\rho[X_i\ne X_j]$。这里 $X_i$ 是计算基读出的比特。 当链只有两个格点时，这一对读数来自整个系统。记 $q$ 为读到非常值串的概率，$d_C(\rho)$ 为 $\rho$ 到所有支撑于 $C$ 的密度矩阵的最小迹距离，迹距离采用 $D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$。
+
+::: {.theorem #thm-ghz-pair-marginal-joint-range title="两体读数、支撑外概率与迹距离的精确范围" lean="D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.disagreement_eq_pairMarginals D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.disagreement_eq_zero_iff D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exists_cutExtrema D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exists_nearestDistance D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.exact_joint_region"}
+割的权重为两侧之间的权重和。令 $m$ 和 $M$ 为所有非平凡割的最小和最大权重。对所有 $n$ 比特密度矩阵，三元组 $(e,q,d_C(\rho))$ 的精确可达范围为
+
+$$
+0\le q\le1,\qquad mq\le e\le Mq,\qquad q\le d_C(\rho)\le\sqrt q.
+$$
+
+在 $e=0$ 时，密度矩阵的支撑只包含那些在每条正权边两端取同一比特的串，且每个这样的密度矩阵都有 $e=0$。若正权边连通，零读数恰对应支撑于 $C$ 的密度矩阵。
+:::
+
+::: proof
+一个比特串把位置分成零和一两组。它的总不一致权重就是对应的割权重，故取期望得到 $mq\le e\le Mq$。零读数迫使所有带正概率的串在正权边上取值相同。半正定矩阵的零对角元也使对应行列为零。测量是否落在 $C$ 内给出距离下界 $q$。当 $0<q<1$ 时，将纯化态投影到系统的 $C$ 再归一化，原纯化与投影后的纯化距离为 $\sqrt q$，取偏迹后距离只会减小。$q=1$ 时两支撑正交。反过来，$q>0$ 时可在两条极端割对应的基向量之间分配权重，构造均值为 $e/q$ 的支撑外单位向量。配上一个常值串，在这两个向量张成的平面取对角元 $1-q,q$，取实非对角元 $\sqrt{d^2-q^2}$，所得密度矩阵半正定。把比较态压缩到同一平面并将平面外的质量送回常值串，给出最小距离 $d$。$q=0$ 直接取常值串。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.corollary #cor-ghz-pair-marginal-budget title="不一致读数预算下的最佳误差界" lean="D5/S3/Quantum/TensorNetworks/GHZPairMarginalStability.sharp_budget"}
+给定读数预算 $e\le\varepsilon$，其中 $\varepsilon\ge0$。若 $m>0$，令 $p=\min(1,\varepsilon/m)$。若 $m=0$，取 $p=1$。则 $q\le p$ 且 $d_C(\rho)\le\sqrt p$，并存在一个密度矩阵同时取到两个上界。
+:::
+
+::: proof
+限制 $e$ 后，割的下界控制最大支撑外概率。联合范围在 $(e,q,d)=(mp,p,\sqrt p)$ 处给出同时取等的态。此时构造中的二阶密度块行列式为 $p-d^2=0$，故它是秩一的，也就是割权重为 $m$ 的字与常值字以概率 $p,1-p$ 构成的相干叠加。
+
+完整证明由 Lean 内核检查。
+:::
+
+这个估计保证态接近一个支撑子空间。若需要在该子空间内确定相对相位，前面的 GHZ 例子说明真子系统边缘仍留有歧义。
+
 在宽度三桥图与键维数 $2$ 的一维齐次开边界 MPS 链上，我们已经看到：前者在有序锥域假设下的最大可达秩为 $\min(ad, bc)$（[@thm-bridge-quantum-maxflow-mincut]）；后者在可观测图表内由三格点未归一化前缀边缘确定纯态，至多相差一个全局单位相位（[@thm-mps-observable-phase-recovery]），而链长至少为 $5$ 时，主非零轨迹上的态也可由任意内部连续三格点未归一化边缘作同样恢复（[@thm-mps-generic-interior-recovery]）。恢复轨迹上存在真子系统边缘任意接近的正交态（[@thm-mps-no-uniform-recovery]）。秩饱和并不保证纠缠熵饱和，[@ex-bridge-two-five-flat-spectrum] 已给出精确反例。若在后续模型中额外假设纠缠熵已达到割容量对数给出的上限，这仍是独立的情景假设，并不等同于热平衡。接下来转向量子电路的深度与门计数：它们受到哪些严格限制，与全息复杂性的猜想又有怎样的边界？进入第五部的收官之章——[第二十章](ch20-complexity-and-spacetime.md)。
 
 ::: {.viz src="layered-network-cut" height="560"}

@@ -111,7 +111,7 @@ $$
 \end{cases}
 $$
 
-At each cutoff the settings attaining equality are still admitted. For $\tau>\tau_{\max}$ the menu is empty and the nonempty-query definition of $\rho$ is inapplicable. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, the optimal full-spectrum call budget has geometric factor $h^{-4}$ on the first branch and $h^{-6}$ on both higher branches. With $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*\sim\gamma^{-1}$. [Frozen-RH Cayley preparation](#ou-native-rational-cayley-square)
+At each cutoff the settings attaining equality are still admitted. For $\tau>\tau_{\max}$ the menu is empty and the nonempty-query definition of $\rho$ is inapplicable. On each nonempty branch the optimal full-spectrum call budget has geometric factor of order $(\rho-\eta)^{-2}$ for every $0\le\eta<\rho$, using the exact threshold $\rho$. For errors at most $(1-\epsilon)\rho$ with fixed $0<\epsilon<1$, this is of order $h^{-4}$ on the first branch and $h^{-6}$ on both higher branches. With $t=1/m$ and $m$ the nearest odd integer to $2\gamma$, one has $h\sim\gamma^{-1}$ and $\tau_*\sim\gamma^{-1}$. [Frozen-RH Cayley preparation](#ou-native-rational-cayley-square)
 
 ### The guard cutoffs
 
@@ -177,6 +177,18 @@ $$
 
 The rightmost expression is convex in each variable separately on the indicated square. Its corner values are $0$, $R_0^2(R_0^2-1)$ twice and $2(R_0^2-1)$. If $R_0^2<3/2$, all are less than one. Thus some row satisfies $M/|z_0|\ge\sqrt{3/2}$, which gives the claimed bound on $M/S$. With $u_0=\sqrt6/4$, the rows $(3/4,1/4,u_0)$, $(-u_0,u_0,1/2)$ and $(-1/4,-3/4,u_0)$ form a proper rotation and realize equality in the leading term. Those same row lower bounds give $g_\eta\ge(\sqrt{3/5}d-2\eta)_+/\sqrt2-O(dt)$.
 
+Call this rotation $B_*$ and put $R_*=\sqrt{3/2}$. The leading frame problem on the lowest branch has exactly 96 rotations attaining equality. They are the matrices of determinant one obtained from $B_*$ by permuting and changing signs of rows and by signed permutations of the first two columns.
+
+For $R_0$ close to $R_*$, interpolate first in $c_0$ and then in $e_0$ to bound the convex expression by the weighted average of its four corner values. The weight at $(R_0,R_0)$ is
+
+$$
+\frac{c_0-1/R_0}{R_0-1/R_0}\,\frac{e_0-1/R_0}{R_0-1/R_0}.
+$$
+
+This corner gives $1+O(R_0-R_*)$ and the other corners give at most $3/4$ at $R_0=R_*$. The weighted average is at least one, so the displayed weight is at least $1-O(R_0-R_*)$. Both factors lie in $[0,1]$, giving $c_0,e_0=R_*+O(R_0-R_*)$. The individual bounds $b_0\le(R_0c_0-1)/e_0$ and $f_0\le(R_0e_0-1)/c_0$, together with $b_0+f_0\ge1/R_0$, give $b_0,f_0=R_*/3+O(R_0-R_*)$. Recover $a_0,g_0$ from the dot product equations and normalize the rows to unit length. The result is within $O(R_0-R_*)$ of $B_*$. Undoing the quadrant and row sign operations gives a nearby matrix with the original frame's determinant, since the two orthogonal matrices are sufficiently close.
+
+At equality these errors vanish. Swapping the first two columns of $B_*$ is the same as swapping the outer rows and negating the first two columns, so there are six absolute row orders. For each order the three row signs and the two signs on the first two columns produce $2^5$ distinct choices. All entries are nonzero, and the final column identifies the row signs. Negating any row pairs the positive and negative determinants, giving 16 proper rotations for each row order.
+
 Above $\tau_*$ all admitted letters have distance one. Orient each direction toward its positive limiting axis $E\in\{j,k\}$. Flipping a direction complements the polar angles in both worlds and preserves the comparison. Write its $i$ coordinate as $t\alpha_V+O(t^2)$. For a trigram $L$, $\operatorname{Ad}_L v=(a(a\cdot v)-v+a\times v)/2$. This signed three-cycle has opposite permutation direction for the two values of $xyz$. Since $a,b$ have opposite sign products, $\operatorname{Ad}_L\operatorname{Ad}_{\bar R}i$ is along $k$ for $xyz=1$ and along $j$ for $xyz=-1$. Differentiating the oriented readout gives $V'(0)=2(\operatorname{Ad}_L(i+j)-(i+j))\times E$. Thus $\alpha_V=2(z-1)$ on $k$ and $\alpha_V=2y$ on $j$.
 
 At the highest level the four letters $(+++,++-)$, $(--+,---)$, $(++-,+++)$ and $(---,--+)$ give $(E,\alpha_V)=(k,0),(k,0),(j,2),(j,-2)$, respectively. At $\tau_{\rm switch}$ the letter $(-+-,---)$ supplies $(k,-4)$. The slope formula bounds all later additions by those same extrema. Hence the analyzer slope half-ranges $(r_j,r_k)$ are $(2,0)$ on the highest nonempty branch and $(2,2)$ on the middle branch. The two extreme input slopes on $j$ are available on both.
@@ -204,7 +216,140 @@ g_\eta=\big((2+\sqrt2)dt-\sqrt2\,\eta\big)_+ +O(dt^2)
 \qquad (\eta=O(dt)).
 $$
 
-On the highest branch, if $X\ge1/2$, the $j$ row gives $g_\eta\ge 3dt-\sqrt3\,\eta-O(dt^2)$. Otherwise $Y\ge\sqrt3/2-O(t^2)$ and the $k$ row gives $g_\eta\ge\sqrt3\,dt-\eta-O(dt^2)$. At $\eta=\rho$ the gap $g_\rho$ is zero, which proves the two angular lower bounds. At a fixed fraction below $\rho$, the scalar lower bounds and trial frames give $g_\eta\asymp d$ on the lowest branch and $g_\eta\asymp dt$ on the other two. The signed spectral estimate with the fixed full positive zero law and one fixed left frame per world then gives the stated call factors. The sufficient finite-height estimate uses scalar precision $g_\eta/16$ and the cutoff from the same signed comparison.
+On the highest branch, if $X\ge1/2$, the $j$ row gives $g_\eta\ge 3dt-\sqrt3\,\eta-O(dt^2)$. Otherwise $Y\ge\sqrt3/2-O(t^2)$ and the $k$ row gives $g_\eta\ge\sqrt3\,dt-\eta-O(dt^2)$. In both higher branches, setting $\eta=\rho$ makes $g_\rho=0$ and gives the matching lower bounds for $\rho$.
+
+### Scalar separation up to the exact angular threshold
+
+On the highest branch put $\lambda=\eta/(dt)$. Uniformly on bounded ranges of $\lambda\ge0$,
+
+$$
+g_\eta=dt\,\left(1+(1-\lambda)\sqrt{2-(1+\lambda)^{-2}}\right)_+ + O(dt^2).
+$$
+
+Normalize $(X,Y)$ to $(x_1,y_1)=(\cos\theta,\sin\theta)$ with $0\le\theta\le\pi/2$. Each coordinate changes by $O(t^2)$. The identities $S_j=\sqrt{B_{ij}^2+Y^2}$ and $S_k=\sqrt{B_{ij}^2+X^2}$ give $S_j=y_1+O(t)$ and $S_k=x_1+O(t)$ even near a pole. Divide both row inequalities by $dt$. Together with nonnegativity they bound $g_\eta/(dt)$ below by the minimum over $\theta$ of the following expression, up to $O(t)$.
+
+$$
+\max(0,\,2x_1+2-2\lambda y_1,\,2y_1-2\lambda x_1).
+$$
+
+Taking $A=B$ to rotate about $i$ through $\theta$ gives the matching upper bound. For inputs tending to $j$, the largest skew magnitude in the two rows is $(2x_1+2)t+O(t^2)$ and $2y_1t+O(t^2)$, respectively. The polar sines in the two rows are $y_1+O(t)$ and $x_1+O(t)$. Inputs tending to $k$ have center discrepancy $O(dt^2)$. At each query the scalar discrepancy between the flat center and either curved center is $d|N^{\mathsf T}BKV|+O(d^2)$. For a center at polar angle $p$, either endpoint of its scalar interval moves by $\eta\sin p+O(\eta^2)$. A clipped endpoint occurs within angular distance $\eta$ of a pole, where $\eta\sin p=O(\eta^2)$, so the estimate holds there as well. These endpoint movements give the displayed maximum as the leading scalar gap for the trial frames.
+
+The first signed term decreases and the second increases with $\theta$. They meet at $y_1-x_1=(1+\lambda)^{-1}$, with $\theta=\pi/2$ at $\lambda=0$. Their average is $1+(1-\lambda)(x_1+y_1)$, and $x_1+y_1=\sqrt{2-(1+\lambda)^{-2}}$. Taking the positive part gives the formula. Its leading profile first vanishes at $\lambda=\sqrt3$. A fixed fractional distance below the exact threshold gives $g_\eta\asymp dt$ on each higher branch.
+
+To estimate the gap up to the exact threshold, put $e=\rho-\eta>0$ and $\xi=e/(dt)$. At frames minimizing $\rho$, every angular discrepancy is at most $2\rho$, so the cosine Lipschitz bound gives $g_\eta\le2e$. At frames minimizing $g_\eta$, the two row inequalities now give
+
+$$
+2|B_{Ej}|+r_E-2c\sqrt{1-B_{Ej}^2}\le O(t+\xi),\qquad E=j,k,
+$$
+
+where $c=1+\sqrt2$ on the middle branch and $c=\sqrt3$ on the highest branch. The function $2u+r_E-2c\sqrt{1-u^2}$ increases by at least twice the increase of $u$. On the highest branch its roots are $1/2,\sqrt3/2$ in row order $j,k$, so $X,Y$ are at most their respective roots plus $O(t+\xi)$. On the middle branch use the upper bound from the positive-part formula at the actual $\lambda=\eta/(dt)$. For all $0\le\eta\le\rho$, it gives $g_\eta/(dt)\le 2+\sqrt2-\sqrt2\lambda+O(t)$ since $\rho/(dt)=1+\sqrt2+O(t)$. The right side without the error is the value of $2u+2-2\lambda\sqrt{1-u^2}$ at $u=1/\sqrt2$. This function has the same monotonicity bound, so $X,Y\le 1/\sqrt2+O(t)$ uniformly. In both cases the squares of the reference entries sum to one and $X^2+Y^2=1-O(t^2)$, giving matching lower bounds. Angular minimizers satisfy these estimates with $\eta=\rho$ and $\xi=0$.
+
+Since $Bi$ is within $O(t)$ of $\pm i$, the $j,k$ block $C$ differs by $O(t^2)$ from the orthogonal matrix $C(C^{\mathsf T}C)^{-1/2}$. The diagonal magnitudes of this matrix coincide, as do the off-diagonal magnitudes. The curved centers are within $O(t)$ of the corresponding entries and the flat center differs from either curved center by $O(dt)$. Thus the midpoint sines are $1/\sqrt2+O(t)$ on the middle branch over the full error interval. On the highest branch they lie between $1/2-O(t+\xi)$ and $\sqrt3/2+O(t+\xi)$ for small $\xi$. These centers stay away from the poles.
+
+For ordered polar angles $p_-\le p_+$ the positive gap is $2\sin((p_-+p_+)/2)\sin((p_+-p_-)/2-\eta)$. A scalar minimizing pair has some discrepancy at least $2\rho$, giving a lower bound from that query's midpoint sine and $\sin e$. At an angular minimizing pair every discrepancy is at most $2\rho$, giving an upper bound from the largest midpoint sine at $\xi=0$. The angles are $O(dt)$ apart and $\sin e/e=1+O(e^2)$. It follows that on the middle branch $g_\eta/e=\sqrt2+O(t)$ uniformly for $0\le\eta<\rho$. On the highest branch the same argument gives $1-O(t+\xi)\le g_\eta/e\le\sqrt3+O(t)$ near the threshold. The fixed-fraction estimate gives $g_\eta\asymp e$ elsewhere.
+
+**The slope at the exact threshold on the highest branch.**
+
+On the highest branch, uniformly for $e>0$ and $\delta=t+e/(dt)$ sufficiently small,
+
+$$
+\frac{g_\eta}{e}=6\sqrt3-9+O(\delta).
+$$
+
+The proof compares minimizers at $\eta$ and at the exact $\rho$. At either starting pair, the absolute center discrepancies are $O(dt)$ and the two row magnitudes obey $(X,Y)=(1/2,\sqrt3/2)+O(\delta)$. Keeping the row offset in the skew expansion above gives a maximal skew of $|B_{Ei}|+t(2|B_{Ej}|+r_E)+O(t^2)$ for $j$ inputs, because the signed extrema are symmetric. Let $U_s=U^{s/2}$ for label $s=\pm1$, $x=N^{\mathsf T}AV$, $y=N^{\mathsf T}BU_sV$, and $S_E=\sqrt{1-B_{Ej}^2}$. At either starting error level $\lambda\in\{\eta,\rho\}$, the cosine interval bound gives $|x-y|\le g_\lambda+2\lambda S_E+O(dt^2)$ for the corresponding centers. Maximizing over the two route labels gives $|N^{\mathsf T}(A-B)V|+d|N^{\mathsf T}BKV|+O(d^2)$. Using $g_\lambda\le2e$, $2\lambda/d=2\sqrt3\,t+O(t\delta)$ and $d=O(t^2)$ in these bounds yields $B_{ji},B_{ki}=O(t\delta)$.
+
+Let $v_\pm=j\pm2ti+O(t^2)$ be the oriented $j$ settings and take one oriented $k$ setting $w=k+2tj+O(t^2)$, using the direction derivative above. Put $L=A-B$. Averaging the two label discrepancies gives $N^{\mathsf T}LV=O(dt)$ because $(U_++U_-)/2=I+O(d^2)$. This bound and the analyzer basis $(v_+-v_-)/(4t),v_+,w$ with bounded inverse give $Lv_+,Lw=O(d)$. Since $A$ and $B$ preserve cross products, $L(v_+\times w)=(Lv_+)\times(Aw)+(Bv_+)\times(Lw)=O(d)$. These three input vectors also have a bounded basis inverse, so $L=O(d)$. Testing $v_+,w$ on both sides again and replacing them by $j,k$ gives planar entries $O(dt)$.
+
+For the $k$ analyzer both $j$ inputs attain the leading skew magnitude $\sqrt3\,t$. For the $j$ analyzer, the leading magnitude $3t$ occurs on $(N,V)=(v_{-ma},v_a)$ with $a=\pm1$ and $m=\operatorname{sgn}(B_{ii}B_{jj})$. The center bound and the maximum over labels now force $N^{\mathsf T}LV=O(dt\delta)$ on these pairs. Expanding the $w$-analyzer measurements gives $L_{kj}+2atL_{ki}=O(dt\delta)$, since the term $2tL_{jj}$ is $O(dt^2)$ and second-order setting errors are $O(t^2d)$. The $j$-analyzer expansions give $L_{jj}+2at(L_{ji}-mL_{ij})=O(dt\delta)$. Adding and subtracting the equations for $a=\pm1$ gives $L_{kj},L_{jj}=O(dt\delta)$ and $L_{ki},L_{ji}-mL_{ij}=O(d\delta)$.
+
+Write $\sigma=\operatorname{sgn}(B_{ii})$. Orthogonality of the first two columns gives $\sigma L_{ij}+B_{jj}L_{ji}+B_{kj}L_{ki}=O(dt)$ by expanding $A^{\mathsf T}A=B^{\mathsf T}B$ and using $L=O(d)$ and the coarse bounds on $B$. Hence $(1+|B_{jj}|)L_{ji}=O(d\delta)$, which also gives $L_{ij}=O(d\delta)$. The two $i$ columns have the same leading $i$ sign and transverse entries $O(t)$. Comparing their squared norms gives $L_{ii}=O(dt\delta)$. Finally $Lk=(Li)\times(Aj)+(Bi)\times(Lj)$. Its norm is $O(d\delta)$ and its projection onto the $j,k$ plane is $O(dt\delta)$ because the first cross product uses $L_{ii}=O(dt\delta)$ and $A_{ij}=O(t)$, while the second uses $Bi=\sigma i+O(t)$ and the $O(dt\delta)$ planar entries of $Lj$. Thus $L=O(d\delta)$ and its full planar block is $O(dt\delta)$.
+
+At a query use the signed separation $F_\lambda=|x-y|\cos\lambda-(\sqrt{1-x^2}+\sqrt{1-y^2})\sin\lambda$, whose positive part is the interval distance since all centers stay away from the poles. The only pairs that can reach zero near the threshold are the $j$ inputs and analyzers identified above, including either $k$ analyzer. The other $j$-input pairs have limiting skew magnitude $t+O(t\delta)$ and the $k$ inputs have skew $O(t^2)$. The improved bounds on $L$ make $N^{\mathsf T}LV=O(dt\delta)$ for $k$ inputs, so every other pair has separation at most $-c\,dt$ for fixed $c>0$.
+
+Right-multiply both frames by a rotation $R$ about $i$ of signed angle $\omega$ in the direction of increasing $Y$. For $\omega=O(e/(dt))$, the changes in $(X,Y)$ are $(-Y,X)\omega+O(\delta|\omega|)$ by the near-orthogonality of the two planar columns. The exact change of $x-y$ is $N^{\mathsf T}[L(R-I)-B(R-I)(U_s-I)]V$. The first term is $O(dt\delta|\omega|)$ since $R$ fixes $i$, $N_i=O(t)$, and the mixed and planar bounds above apply. In the second, $U_s-I=sdK+O(d^2)$ and $(R-I)KV=V_i(R-I)j$ since the $i$ component is killed. Thus at a threshold pair the magnitude increment is $2dt$ times the corresponding change of $X$ or $Y$, up to $O(dt\delta|\omega|)$. The sign is fixed because the center discrepancy has leading magnitude $3dt$ or $\sqrt3\,dt$ and the leading skew has the sign of $V_iB_{Ej}$. Both polar sines have the leading change of $\sqrt{1-B_{Ej}^2}$ by differentiation at their common limiting center. This is the change of $Y$ for the $j$ analyzer and of $X$ for the $k$ analyzer, up to $O(\delta|\omega|)$.
+
+Changing $\lambda$ to $\lambda-r$ with $r=\pm e$ therefore changes the scores for the two types by
+
+$$
+\Delta F_j=-2\sqrt3\,dt\,\omega+\sqrt3\,r+O(e\delta),
+\qquad
+\Delta F_k=4dt\,\omega+r+O(e\delta).
+$$
+
+The remainders are proportional to $e$ because each frame error in the increment carries $R-I$ and $dt\,\omega^2=O(e\delta)$. Set $\omega=(\sqrt3-1)r/((4+2\sqrt3)dt)$. Both leading changes equal $(6\sqrt3-9)r$. The strict gaps for the other pairs persist under this shift. Starting at an angular minimizer and using $r=e$ gives the upper bound. Starting at a scalar minimizer and using $r=-e$ gives a pair at $\rho$, where some query has discrepancy at least $2\rho$. Its nonnegative score must belong to a threshold pair, giving the lower bound on its original score. At $e=0$ an angular minimizer gives intersecting intervals at every query and $g_\rho=0$.
+
+On the lowest branch put $\zeta=e/d$. The bound $g_\eta\le2e$, the inequality $\eta\le\rho$ and the row estimate at scale $d$ give, for every row at a scalar minimizing frame,
+
+$$
+M\le\sqrt{3/5}\sqrt{M^2+z_0^2}+O(t+\zeta).
+$$
+
+Write $\delta=t+\zeta$ and $\kappa=\sqrt{3/5}$. Squaring gives $M^2\le(3/2)z_0^2+O(\delta)$, and $1-z_0^2\le2M^2$ gives $z_0^2\ge1/4-O(\delta)$. Thus $R_0\le R_*+O(\delta)$, and the classification places $B$ within $O(\delta)$ of an equality rotation for every scalar minimizing pair of frames. With $\eta=\rho$ and $\zeta=0$, each angular minimizing pair attains the scalar minimum zero at this error, so its frame bound is $O(t)$.
+
+To locate the queries with the largest angular discrepancy, put $E_0=A-B$ and use the row and column orders of the nearby equality rotation. The flat and curved centers are within $O(d)$, so $N^{\mathsf T}E_0V=O(d)$. Choosing input and analyzer settings near the three signed coordinate axes independently gives two bases with bounded inverses, hence $E_0=O(d)$. Consider the queries corresponding to the four entries of magnitudes $1/4$ or $u_0$ in the first two columns of the equality rotation. Their polar sines are $S_0+O(\delta)$ and their skew magnitudes are $\kappa S_0+O(\delta)$, where $S_0$ denotes the corresponding sine at the equality rotation. The larger absolute center difference across the two labels is $|N^{\mathsf T}E_0V|+d|N^{\mathsf T}BKV|+O(d^2)$. It is at most
+
+$$
+g_\eta+2\eta S_0+O(d\delta)=\kappa d S_0+O(d\delta),
+$$
+
+using $g_\eta\le2e$ and $2\rho/d=\kappa+O(t)$. Hence $N^{\mathsf T}E_0V=O(d\delta)$ for these four entries. Replacing the query settings by the coordinate axes costs $O(t\|E_0\|)$. Each of the first two columns has just one remaining entry, of limiting magnitude $3/4$. The identity $(A_j+B_j)\cdot(E_0)_j=0$ for column $j$ bounds that entry by $O(d\delta)$ as its coefficient stays away from zero. The third columns are the cross products of the first two, giving $E_0=O(d\delta)$.
+
+Queries at the two limiting entries of magnitude $3/4$ have angular discrepancy $d/\sqrt7+O(d\delta)$. Inputs tending to $k$ have discrepancy $O(d\delta)$. For sufficiently small $\delta$, both are strictly below $2\rho$. A query with angular discrepancy at least $2\rho$ at scalar minimizing frames therefore belongs to the other four entries, where its polar midpoint sine is at least $\sqrt{10}/4-O(\delta)$. At angular minimizing frames every midpoint sine is at most $\sqrt{15}/4+O(t)$, since the smallest entry magnitude of the equality rotation is $1/4$. The exact interval formula now gives
+
+$$
+\frac{\sqrt{10}}2-O(t+\zeta)\le \frac{g_\eta}{e}\le\frac{\sqrt{15}}2+O(t)
+\qquad(0<e=\rho-\eta,\ t+\zeta\ \text{sufficiently small}).
+$$
+
+When $\zeta$ exceeds a fixed positive constant, the preceding low-branch scalar bound gives $g_\eta\asymp d\asymp e$.
+
+#### The slope at the exact threshold
+
+On the lowest branch the interval gap has the uniform refinement
+
+$$
+\frac{g_\eta}{e}=\frac{3\sqrt{15}}{4+\sqrt6}+O(t+e/d)
+\qquad(e=\rho-\eta>0,\ t+e/d\ \text{sufficiently small}).
+$$
+
+The estimate also applies when $e=o(dt)$. At $e=0$ the intervals can meet and $g_\rho=0$.
+
+Use the localization above at a scalar minimizer for $\eta$ or at an angular minimizer for $\rho$. In either case, with $\delta=t+e/d$, there is a leading rotation $B_0$ such that $B-B_0=O(\delta)$ and $A-B=O(d\delta)$. For each query with label $s=\pm1$ put $U_s=U^{s/2}$, $x=N^{\mathsf T}AV$, $y=N^{\mathsf T}BU_sV$, and $S(x)=\sqrt{1-x^2}$. All limiting center magnitudes are at most $3/4$, so the facing endpoints are unclipped. At error level $\lambda$ their signed separation is
+
+$$
+F_\lambda=|x-y|\cos\lambda-(S(x)+S(y))\sin\lambda.
+$$
+
+Its positive part is the interval distance. Express $B_0=P B_*Q$ using signed row and input permutations. For a tangent matrix $H$ in the coordinates of $B_*$, shift both frames on the right by $R=\exp(Q^{\mathsf T}H Q)$. The limiting entries transform by $B_0R=P B_*\exp(H)Q$. Conjugation of $K$ by $Q$ changes it by the determinant of the signed permutation on the first two axes. Together with the query and label signs this only changes the sign of the leading skew, so the following calculation applies to each actual query in its limiting cell of $B_*$.
+
+Only the cells $(1,j),(2,i),(2,j),(3,i)$ can reach zero signed separation near $\lambda=\rho$. The other five cells have $F_\lambda\le-cd$ for some fixed $c>0$ by their strict leading angular gaps. This persists under shifts of size $O(e/d)$ and changes of $\lambda$ by at most $e$. For each of the four cells let $u$ denote the input entry, $q$ its complementary entry from the first two columns, and $du,dq$ their linear changes from $B_*H$. Here $|x-y|/d=|q|+O(\delta)$ stays positive and the sign of $x-y$ is fixed under the shift. The change of $x-y$ is exactly
+
+$$
+N^{\mathsf T}\big[(A-B)(R-I)-B(R-I)(U_s-I)\big]V.
+$$
+
+Since $U_s-I=sdK+O(d^2)$, the change of $|x-y|$ is $d\,\operatorname{sgn}(q)\,dq+O(d(\delta\|H\|+\|H\|^2))$. The error from each angular setting being $O(t)$ from its limiting axis carries the factor $R-I$. The change of $S(x)+S(y)$ is $-2u\,du/S(u)+O(\delta\|H\|+\|H\|^2)$. At either starting error level $\lambda\in\{\eta,\rho\}$ we have $2\lambda/d=\kappa+O(\delta)$. When $\lambda$ changes to $\lambda-r$ with $|r|\le e$ and $\|H\|=O(e/d)$, Taylor expansion of the exact score gives
+
+$$
+\Delta F=d\big(\operatorname{sgn}(q)dq+\kappa u\,du/S(u)\big)+2rS(u)+O(e\delta),
+\qquad \kappa=\sqrt{3/5}.
+$$
+
+Write $w=\sqrt6/4$, $S_o=\sqrt{15}/4$ and $S_m=\sqrt{10}/4$. Choose $H$ with entries $H_{31}=v/2$, $H_{32}=-v/2$, $H_{21}=0$ and the remaining entries given by skew symmetry. The first two columns of $B_*H$ are $v/2$ and $-v/2$ times the third column of $B_*$. Substitution gives the frame terms in parentheses as $(2v/5)(w,-1,-1,w)$ in the stated cell order. The polar sines are $(S_o,S_m,S_m,S_o)$. Taking $v=5(r/d)(S_m-S_o)/(1+w)$ makes all four leading changes equal to $Cr$, where $C=2(S_o+wS_m)/(1+w)=3\sqrt{15}/(4+\sqrt6)$.
+
+At an angular minimizer every $F_\rho\le0$. Use $r=e$ to get trial frames with maximum interval gap at most $Ce+O(e\delta)$. Conversely, use $r=-e$ from a scalar minimizer at $\eta$. At the shifted frames some query has angular discrepancy at least $2\rho$ by the definition of $\rho$. Its signed separation at $\rho$ is nonnegative, so it belongs to the four cells and its original separation at $\eta$ was at least $Ce-O(e\delta)$. These two comparisons yield the estimate with the exact $\rho$.
+
+**Comparison at the same relative slack.** On the lowest branch define $f_{\mathrm{lo}}(a)=\min_{B\in SO(3)}\max_r(M_r-a\sqrt{1-m_r^2})_+$, where $M_r,m_r$ are the larger and smaller absolute entries of row $r$ in the first two columns. Then $g_\eta/d=f_{\mathrm{lo}}(2\eta/d)+O(t)$ on the full error interval. The row bound above gives the lower estimate before taking the minimum. For the upper bound choose $A=B$ minimizing this expression. The leading scores of the two input coordinates on a row are $M_r-a\sqrt{1-m_r^2}$ and $m_r-a\sqrt{1-M_r^2}$. The first dominates because $a=2\eta/d<1$ and $M_r+m_r\le\sqrt{1-m_r^2}+\sqrt{1-M_r^2}$. Inputs tending to $k$ have center discrepancy $O(dt)$. The setting errors change the polar sines by $O(t)$ by the cross-product norm bound. The endpoint expansions, including clipped endpoints, then give the upper error $O(t)$.
+
+At $a=0$ the minimum is $2/3$. If the entries of the two orthogonal columns all had magnitude at most $b<2/3$, their products would have mixed signs and every entry would have magnitude at least $\sqrt{1-2b^2}>0$. Put the single product of one sign first. The other two absolute products sum to at least $2b\sqrt{1-2b^2}>b^2$. Indeed the two complementary planar vectors can be shortened to norm $\sqrt{1-b^2}$, and their angle is largest when their absolute coordinates are $(b,\sqrt{1-2b^2})$ and its reversal. This contradicts orthogonality. The columns $(2,2,1)/3$ and $(2,-1,-2)/3$, completed by their cross product, attain $2/3$.
+
+Put $u=e/\rho\in(0,1]$, let $\kappa=\sqrt{3/5}$, and denote the highest branch's positive-part profile by $f_{\mathrm{hi}}(\lambda)$. At a common $u$, the limiting values of $g_\eta/e$ on the lowest, middle and highest branches are respectively $2 f_{\mathrm{lo}}(\kappa(1-u))/(\kappa u)$, $\sqrt2$, and $f_{\mathrm{hi}}(\sqrt3(1-u))/(\sqrt3\,u)$. The lowest and highest expressions extend to $u=0$ by their exact-threshold slopes. Both profiles are Lipschitz on the required parameter intervals, by the variational formula for the lowest and the explicit formula for the highest. Their fixed-scale errors and the asymptotics for $\rho$ give an error $O(t/u)$. For small $u$, the exact-threshold estimates give the respective slopes up to $O(t+u)$, so the limiting profiles approach those slopes within $O(u)$ by taking $t\to0$ at fixed $u$. Splitting at $u=\sqrt t$ yields an error $O(\sqrt t)$ over $0<u\le1$ on the lowest and highest branches. The middle branch has error $O(t)$ throughout.
+
+The limiting normalized gaps are strictly ordered from the lowest branch to the middle and then the highest, with a uniform separation in $u$. For the lowest branch set $a=\kappa(1-u)$. Every frame has a row with $M/S\ge\kappa$, where $S=\sqrt{1-m^2}$. Since $M\ge m$, that row's score is at least $\max(\kappa S,\sqrt{1-S^2})-aS$. The expression decreases up to $S_0=(1+\kappa^2)^{-1/2}$ and increases after it. It follows that $f_{\mathrm{lo}}(a)\ge(\kappa-a)S_0$ and the normalized limit is at least $2S_0=\sqrt{5/2}>\sqrt2$.
+
+For the highest branch put $x=1+\lambda$ and $s_0=\sqrt{2-x^{-2}}$. The expression $J(\lambda)=1+(1-\lambda)s_0$ satisfies $x^6s_0^3 J''(\lambda)=2(x^3-6x^2+2)<0$ on $0\le\lambda\le\sqrt3$, since $1\le x<3$. Concavity and $J(\sqrt3)=0$ bound $J(\lambda)/(\sqrt3-\lambda)$ above by $-J'(\sqrt3)=6\sqrt3-9<\sqrt2$. The uniform error estimates therefore give the same strict order for the actual normalized gaps at equal $u$ throughout $0<u\le1$ for sufficiently small $t>0$.
+
+The optimal full-spectrum call budget on all three nonempty branches is therefore $\Theta(\log(1/\alpha)/(b^2T_*e^2))$, where $\alpha$ is the worst-case error probability and $b,T_*$ have the scope and meaning of the spectral calibration. At finite height the upper bound uses the sufficient cutoff for the same comparison. At scalar precision $g_\eta/16$ this condition takes the form $H\ge C s^{-1}(\log(2/e))^{1/\vartheta}$, with $s$ and $0<\vartheta<1$ from the calibration. [Finite signed queries](appendix-g-prime-moment-resolution.md#ou-zeta-transport-finite-signed-queries) · [Spectral calibration](appendix-g-prime-moment-resolution.md#ou-zeta-transport-power-weighted-calibration)
 
 ## The projected comparison of a right pair and its second arc {#ou-native-one-versus-two-projection-angle}
 

@@ -115,6 +115,50 @@ The full proof is checked by the Lean kernel.
 **Already on the line, so nothing to move.** The amber arrow lies on the tilted cyan line and has no magenta part; two presses, and it never moves. A single qubit has two branches, and the size of the cross-branch block $P_+\rho P_-$ is exactly half the length of the magenta part, so "no magenta" and "a fixed point" are one and the same ([@thm-unread-fixed-iff]).
 :::
 
+Switching between two measurement bases redistributes the diagonal weights left by the first measurement. Let $(e_i)$ and $(f_j)$ be two orthonormal bases of the same finite-dimensional complex space, with rank-one unread measurements $E$ and $F$. One round applies $E$ and then $F$, so $T=F\circ E$. Put $B_{ji}=|\langle f_j,e_i\rangle|^2$. Draw one set of vertices for each basis and join a pair whenever $B_{ji}>0$.
+
+::: {.theorem #thm-alternating-unread-component-limit title="The Mass That Survives Alternating Unread Measurements" lean="D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_balance D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_projector_coordinates D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_mass_invariant D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_readout_unique D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurements.component_readout_orthogonal D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.tendsto_pair_readout"}
+Each connected component $a$ has $m_a$ vectors on either side. Both sets span the same subspace, with orthogonal projector $R_a$. Each round preserves $\operatorname{Tr}(R_a X)$ for every matrix $X$, and $T^nX$ converges in Hilbert–Schmidt norm to
+
+$$
+\Pi X=\sum_a\frac{\operatorname{Tr}(R_aX)}{m_a}R_a.
+$$
+
+This is the unique fixed point with the prescribed component masses. The residual $X-\Pi X$ is orthogonal to the entire fixed space.
+:::
+
+::: proof
+All positive weights in a component lie within that component. Summing them by rows and by columns gives the same number of labels on each side. The change-of-basis entries vanish between components, so both sets of vectors span the same subspace. Because $R_a$ is diagonal in both bases, either pinching preserves its trace pairing. A row averages the old weights, and the drop in squared norm is the sum of the weighted row variances. At a fixed point these variances vanish for both the real and imaginary parts. Following the positive edges then gives one constant diagonal coefficient per component. Averaging with the initial masses gives $\Pi X$. The residual has zero trace on each component and hence is orthogonal to every fixed point. The contraction estimate below gives convergence.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-alternating-unread-sharp-rate title="Sharp Error Factors for Alternating Unread Measurements" lean="D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.unit_singular_multiplicity D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.sharp_pair_hilbert_schmidt D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.sharp_first_basis_return D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.positive_density_attains"}
+If the support graph has $k$ components, exactly $k$ singular values of $B$ equal one. Let $s$ be the largest of the remaining singular values, with $s=0$ when none remain. For $n\ge1$, the best uniform factor bounding $\|T^nX-\Pi X\|_{\mathrm{HS}}$ by the initial residual $\|X-\Pi X\|_{\mathrm{HS}}$ is $s^{2n-1}$. It remains sharp on inputs that are real diagonal in the first basis. If we project the final state back onto the first basis, the best factor for $\|ET^nX-\Pi X\|_{\mathrm{HS}}$ is $s^{2n}$. When $s>0$, one positive definite trace-one density state with a nonzero initial residual attains $s^{2n-1}$ at every positive round.
+:::
+
+::: proof
+A complete return on first-basis coordinates multiplies by $B^{\mathsf T}B$. A readout ending in the second basis applies one further $B$ after the preceding $n-1$ complete returns. The component constants span the unit eigenspace of the return matrix. The operator norm of the restriction to its orthogonal complement is $s^2$, with norm zero on the zero-dimensional space. When $s>0$, a real diagonal eigenvector attains both factors. Its entries sum to zero within each component, so adding a sufficiently small multiple to the maximally mixed state preserves trace one and positive definiteness. When $s=0$, both positive-round factors are zero.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-alternating-unread-finite title="When Alternating Unread Measurements Reach the Limit in Finite Time" lean="D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.finite_pairs_iff_flat D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.finite_density_pairs_iff_flat D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementConvergence.pinchings_commute_iff_flat D5/S3/Quantum/Decoherence/AlternatingUnreadMeasurementSpectralCases.rank_iff_flat"}
+The following conditions are equivalent. Every density state reaches the limit after a finite positive number of rounds, which may depend on the state. Every matrix reaches the limit after one round. The two unread measurements commute. The rank of $B$ is $k$. In every component $a$, all row-column pairs within that component have $B_{ji}=1/m_a$.
+:::
+
+::: proof
+If $s>0$, the same attaining density state retains a nonzero residual after every positive number of rounds. If $s=0$, the first round kills all remaining modes. Comparing the second-basis readout of each diagonal matrix unit with its component average forces each block entry to be $1/m_a$. This condition means that precisely the $k$ unit singular values are nonzero. When the two projections multiply to the orthogonal projection $\Pi$, taking adjoints shows that they commute. When they commute, their product projects onto the intersection of their ranges.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For example, a singleton together with a two-dimensional Hadamard block preserves the singleton probability and averages the other two probabilities after one round. For a real rotation through $0<\theta<\pi/2$ in two dimensions, the graph is connected and $s=|\cos(2\theta)|$. At $\theta=\pi/4$ a single round makes the state uniform. Near $\theta=0$ the rate can be arbitrarily slow. Kayalar and Weinert (1988, Theorem 2) give the abstract norm for two orthogonal projections.[^alternating-kayalar-weinert] Here the overlap graph identifies the modes to remove from the spectrum.
+
+The components describe the probability masses retained across the two measurements. We now return to a single readout and ask how many perfectly distinguishable records can fit in a finite-dimensional system.
+
+[^alternating-kayalar-weinert]: Kayalar, Selahattin, and Howard L. Weinert. 1988. “Error Bounds for the Method of Alternating Projections.” *Mathematics of Control, Signals and Systems* 1 (1), 43–59. [10.1007/BF02551235](https://doi.org/10.1007/BF02551235).
+
 A record measurement cuts a $d$-dimensional space into non-interfering channels. Turn the question around: how many records can a $d$-dimensional system hold if each must be read back **without any error**? If one is allowed to encode in non-orthogonal states, and to read out by something more general than a projective measurement, could three or four records be squeezed into one qubit? The module `D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity` at the pinned commit answers no, under generous hypotheses: the records may be mixed states and the readout may be any family of positive semidefinite matrices summing to the identity.
 
 ::: {.proposition #prop-record-capacity title="A d-Dimensional System Holds at Most d Perfectly Readable Records" lean="D5/S3/Quantum/Measurements/FiniteMemoryHistoryCapacity.finite_memory_history_capacity"}

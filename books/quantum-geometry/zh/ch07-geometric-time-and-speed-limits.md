@@ -525,6 +525,22 @@ $$
 它的列向量正交归一，且第 $m$ 步的轨道向量在最后一个基方向上的系数为 $\sqrt{1-r}>0$。这一步的重叠模平方为 $r$。
 :::
 
+### 首次可能返回后还剩两个方向 {#sec-monitored-three-probe-tail}
+
+沿用同一个监测协议。设循环维数为 $d=m+2$，其中 $m\ge1$，并假设在 $1\le j<m$ 时有 $\langle v,U^jv\rangle=0$。记 $p_n$ 为第 $n$ 次探测的首次返回概率。第 $m$ 次之前的概率均为零。到第 $m$ 次探测时，未返回态还可占据两个正交方向。
+
+::: {.theorem #thm-monitored-three-probe-tail title="三次探测确定首次返回分布" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail.three_probes_determine"}
+取两个满足上述条件、且 $m$ 相同的制备。若它们在第 $m$ 次和第 $m+1$ 次探测的返回概率相同，并且在这两个概率都为正时，第 $m+2$ 次的概率也相同，那么它们在每一次正整数探测的首次返回概率都相同。
+:::
+
+::: {.proof #pf-monitored-three-probe-tail}
+自由轨道的前 $m$ 个向量正交归一。最后一个轨道向量与余下两个输入方向，一起映射到检出直线与两个未返回方向。选取这一步的未返回基后，前三个可能非零的返回振幅可写成 $a$、$\rho^2b$ 和 $\rho^2(s^2c-\overline a b^2)$，其中 $\rho^2=1-|a|^2>0$、$s^2=1-|b|^2>0$、$|c|=1$。前两个概率确定 $|a|$ 和 $|b|$。若两者都为正，可在保持所有概率的前提下调整相位，使 $a$ 和 $b$ 都成为正实数。第三个概率随即确定 $c$ 的实部。若仍有不同的 $c$ 可选，它们互为共轭。共轭保持每一步递推的模平方。若前两个概率之一为零，剩下的相位也可消去。完整证明由 Lean 内核检查。
+:::
+
+::: {.example #ex-monitored-two-probes-insufficient title="前两次探测相同，返回分布仍可不同" lean="D5/S3/QuantumChannels/ProjectionDiagnostics/MonitoredThreeProbeTail.two_probes_insufficient"}
+取循环维数为三，在末端幺正块里令 $a=b=1/2$，分别取 $c=1$ 与 $c=-1$。两个模型都给出 $p_1=1/4$ 和 $p_2=9/64$，第三次返回概率分别为 $225/1024$ 和 $441/1024$。所以两次探测无法在整个模型族上确定首次返回分布。
+:::
+
 ### 何时能在有限步内保证返回 {#sec-monitored-finite-deadline}
 
 沿用 [@def-monitored-return] 的秩一监测，记初始单位向量 $v$ 生成的前向循环空间的复维数为 $d$。由 [@prob-monitored-spectral-mean]，平均返回步数为 $d$。若要求在指定步数内以概率 $1$ 返回，轨道须在第 $d$ 步闭合。

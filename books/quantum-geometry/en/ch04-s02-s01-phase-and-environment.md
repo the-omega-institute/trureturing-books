@@ -120,8 +120,8 @@ After ten steps the error relative to the initial off-diagonal residual is $1/10
 
 Classes here mean **identical record vectors**. Coherence within a class survives; the limit is complete dephasing of individual basis addresses only when all classes are singletons. If $E_1=-E_0$, the vectors are distinct but $|G_{01}|=1$, violating the strict overlap bound: the channel changes phase without reducing this coherence's magnitude. Distinct vectors alone do not establish distinguishable environment records.
 
-::: {.remark #rem-ray-record-orbit title="Ray-Orbit Reduction, Retained-Environment Defect Bounds, and Output Environment Purity (Manual Application Derivations, Not Formalized in This Book)"}
-The following four finite-dimensional analytic extensions follow directly from [@thm-repeated-record-decay] and partial-trace contractivity; they are manual derivations outside the cited formal theorem boxes:
+::: {.remark #rem-ray-record-orbit title="Ray-Orbit Reduction, Retained-Environment Defect Bounds, and Output Environment Purity"}
+The following finite-dimensional consequences describe the repeated-record model. The distance region in item 3 comes from [@thm-near-pure-environment-region]. The other estimates use [@thm-repeated-record-decay], partial-trace contractivity, and the entrywise formulas shown below.
 
 1. **Ray grouping and rotating coherent-block orbits**: Define ray equivalence $i \sim j \iff \exists u \in \mathbb{C}\,(|u| = 1,\; E_i = u E_j)$, pick unit ray representatives $R_i$ with $E_i = u_i R_i$, and set $U = \operatorname{diag}(u_i)$. By Cauchy–Schwarz, the finitely many cross-ray overlaps automatically admit a uniform bound $q \in [0, 1)$. Letting $P_{\mathrm{ray}}$ keep only same-ray entries, $\Phi_E^N(\rho) = U^N \Phi_R^N(\rho)(U^N)^*$ and [@thm-repeated-record-decay] yield, for every $N \in \mathbb{N}$ and $\rho \in M_d(\mathbb{C})$,
    $$
@@ -133,17 +133,46 @@ The following four finite-dimensional analytic extensions follow directly from [
    \bigl\|\rho_N - \Pi_E(\rho_0)\bigr\|_{\mathrm F} \le 2\sum_{k=0}^{N-1} \delta_k + q^N \bigl\|\rho_0 - \Pi_E(\rho_0)\bigr\|_{\mathrm F}
    $$
    (or the rotating target $U_{\mathrm{ray}}^N P_{\mathrm{ray}}(\rho_0)(U_{\mathrm{ray}}^N)^*$ in the ray formulation).
-3. **Exact and near-pure environment marginals and population-support restriction**: For any joint density state $X$ with system marginal $\sigma = \Tr_{\mathrm E}(X)$ and leakage $\varepsilon = 1 - \operatorname{Re}\bigl((\Tr_{\mathrm S} X)_{a,a}\bigr) \in [0, 1]$ outside a pure basis state $p = \lvert a\rangle\langle a\rvert$, splitting $X - \sigma \otimes p = (X - PXP) - (\sigma - A_a) \otimes p$ with $P = I \otimes p$ and bounding the two trace norms by $2\sqrt{\varepsilon}$ and $\varepsilon$ yields the dimension-independent single-step bound
-   $$
-   D(X,\, \sigma \otimes p) \le \sqrt{\varepsilon} + \frac{\varepsilon}{2}.
-   $$
-   In particular, $\varepsilon = 0$ forces exact tensor factorization $X = \sigma \otimes p$, and $\Tr_{\mathrm S}(\tau_k) = p$ at every input $0 \le k < N$ gives $\rho_N = R_p^N(\rho_0)$. Requiring a controlled-record step to preserve the **same** pure marginal $p$ at both input and output forces $E_i = u_i \lvert a\rangle$ ($|u_i| = 1$) on the occupied support $S = \{i : \rho_{ii} > 0\}$, conserving every entry magnitude $|R_p(\rho)_{ij}| = |\rho_{ij}|$ (and leaving the supported subspace invariant under a fixed $U$).
+3. **Exact and near-pure environment marginals and population-support restriction**: Take $p=\lvert a\rangle\langle a\rvert$ as the reference pure environment state. The population outside that ray is $\varepsilon=1-\Tr((I\otimes p)X)$. [@thm-near-pure-environment-region] gives the full range of the single-step factorization defect. At $\varepsilon=0$, the joint state factors exactly as $X=\Tr_{\mathrm E}(X)\otimes p$. If $\Tr_{\mathrm S}(\tau_k) = p$ at every input $0 \le k < N$, then $\rho_N = R_p^N(\rho_0)$. Requiring a controlled-record step to preserve the **same** pure marginal $p$ at both input and output forces $E_i = u_i \lvert a\rangle$ ($|u_i| = 1$) on the occupied support $S = \{i : \rho_{ii} > 0\}$, conserving every entry magnitude $|R_p(\rho)_{ij}| = |\rho_{ij}|$ (and leaving the supported subspace invariant under a fixed $U$).
 4. **Actual output environment purity controls single-step coherence loss**: Without fixing a comparison ray, for $X = W\rho W^*$ with actual marginals $\sigma_{\mathrm E} = \Tr_{\mathrm S}(X)$ and $\rho' = \Tr_{\mathrm E}(X)$, write $p_i = \rho_{ii}$ and output environment purity $q = \Tr(\sigma_{\mathrm E}^2) = \sum_{i,j} p_i p_j |G_{ij}|^2$. Comparing $|\rho_{ij}|^2 \le p_i p_j$ termwise bounds the system purity (equivalently off-diagonal Frobenius) loss $L_2 = \Tr(\rho^2) - \Tr(\rho'^2) = \sum_{i,j} |\rho_{ij}|^2(1 - |G_{ij}|^2)$ by
    $$
    0 \le L_2 \le 1 - q = \Delta,
    $$
    with equality for pure system inputs. Note carefully that unit output purity $q = 1$ only forces occupied records onto some shared ray $E_i = u_i v$: it neither prevents phase flips on the system (e.g., $E_0 = v, E_1 = -v$ flips $\lvert +\rangle \to \lvert -\rangle$ with $L_2 = \Delta = 0$ yet $D(\rho, \rho') = 1$) nor guarantees purity at the next step of a fixed $U$ when $v \neq \lvert a\rangle$.
 :::
+
+**How large can the factorization defect be at a given leakage?** Fix a unit environment vector $a$ and let $p=\lvert a\rangle\langle a\rvert$ and $P=I\otimes p$. For a joint density $X$, put $\varepsilon=1-\Tr(PX)$ and $\delta=D(X,\sigma\otimes p)$ with $\sigma=\Tr_{\mathrm E}X$, the system marginal of that $X$.
+
+::: {.theorem #thm-near-pure-environment-region title="Attainable leakage and factorization defect" lean="D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance.singleton_environment_region D5/S3/Quantum/Decoherence/FixedMarginalTraceDistanceRegion.scalar_system_region D5/S3/Quantum/Decoherence/FixedMarginalTraceDistanceRegion.nontrivial_system_region"}
+Let the system and environment have positive dimensions $m$ and $n$. As $X$ varies over joint densities, if $n=1$ the sole attainable pair $(\varepsilon,\delta)$ is $(0,0)$. If $n\ge2$, the attainable pairs are exactly those satisfying
+
+$$
+0\le\varepsilon\le1,\qquad
+\varepsilon\le\delta\le
+\begin{cases}
+\sqrt{\varepsilon},&m=1,\\
+\dfrac{\varepsilon+\sqrt{4\varepsilon-3\varepsilon^2}}{2},&m\ge2.
+\end{cases}
+$$
+:::
+
+::: proof
+For a pure joint state with $0<\varepsilon<1$, both components in the ranges of $P$ and $I-P$ are nonzero. If $\varepsilon=0$, the state already equals its reference product. If $\varepsilon=1$, the product and joint state have orthogonal environment support, so $\delta=1$. For intermediate leakage, use the two normalized components as a basis. On their span, $X-PXP$ has diagonal entries $0,\varepsilon$ and off-diagonal magnitude $\sqrt{\varepsilon(1-\varepsilon)}$, giving trace norm $\sqrt{4\varepsilon-3\varepsilon^2}$. Subtracting the positive correction $(\sigma-\Tr_{\mathrm E}(PXP))\otimes p$ adds at most its trace $\varepsilon$. With a one-dimensional system, the direct pure-state difference instead has diagonal entries $-\varepsilon,\varepsilon$ and trace norm $2\sqrt{\varepsilon}$. The two bounds extend to mixed states by concavity and pure-state decomposition.
+
+For attainment in two or more dimensions on each side, choose orthonormal system vectors $s_0,s_1$ and a unit environment vector $b\perp a$. Put diagonal entries $1-\varepsilon,\varepsilon$ on $s_0\otimes a,s_1\otimes b$ and a real cross term $0\le c\le\sqrt{\varepsilon(1-\varepsilon)}$. The actual system marginal stays fixed along this family. The additional diagonal entry $-\varepsilon$ on $s_1\otimes a$ gives $\delta=(\varepsilon+\sqrt{\varepsilon^2+4c^2})/2$. In a one-dimensional system the same construction uses a single system vector and gives $\delta=\sqrt{\varepsilon^2+c^2}$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-near-pure-environment-lower-equality title="Equality at the minimum defect" lean="D5/S3/Quantum/Decoherence/FixedMarginalTraceDistance.lower_endpoint"}
+Every joint density satisfies $\delta\ge\varepsilon$, with equality exactly when $PX(I-P)=0$, so the coherence block joining the reference environment ray and its orthogonal complement vanishes.
+:::
+
+::: proof
+Testing whether the environment has left the reference ray gives $\delta\ge\varepsilon$. If the test attains the trace distance, the positive and negative parts of the difference are supported on $I-P$ and $P$, respectively. If the cross block vanishes, the positive and negative blocks each have trace $\varepsilon$ in absolute value. The full proof is checked by the Lean kernel.
+:::
+
+The general upper estimate also follows from Regula, Lami and Datta's projection bound. With leakage $\varepsilon_k$ measured at each input, the upper endpoint can be substituted for $\delta_k$ in item 2.[^near-pure-gentle-projection]
+
+[^near-pure-gentle-projection]: Bartosz Regula, Ludovico Lami, and Nilanjana Datta, *Tight relations and equivalences between smooth relative entropies*, IEEE Trans. Inf. Theory 72(5) (2026), 3051–3073, Lemma 6, Eq. (56). [Paper](https://doi.org/10.1109/TIT.2026.3661711) · [Full text](https://arxiv.org/html/2501.12447v5#S6.E56)
 
 ::: {.example #ex-ray-record-rotation title="Three-Record Hand Calculation: Phase Rotation and Cross-Ray Contraction"}
 Take $d=3, e=2$ and unit records $E_0=(1,0)$, $E_1=(i,0)$, $E_2=(\frac{3}{5},\frac{4}{5})$, with ray classes $\{0,1\}$ and $\{2\}$, phases $u=(1,i,1)$, and cross-ray bound $q = \frac{3}{5}$. Starting from the equal-superposition density matrix $\rho_{ij} = \frac{1}{3}$, after $N$ steps the same-ray entry $(\Phi_E^N(\rho))_{01} = \frac{(-i)^N}{3}$ rotates with constant modulus $\frac{1}{3}$, while the four cross-ray entries shrink as $(\frac{3}{5})^N$, yielding Frobenius error $\frac{2}{3}(\frac{3}{5})^N$ to $U^N P_{\mathrm{ray}}(\rho)(U^N)^*$ ($2/3$, $2/5$, and $0.0040310784$ at $N = 0, 1, 10$).

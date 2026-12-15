@@ -4,7 +4,7 @@ What survives if we take the principal half step of each rotor in a native bilat
 
 **The stationary preparation changes too.** On the rational unit sphere and on the set of all rational rays, every communicating class of the new gates is countably infinite and dense. For a pointwise finite, strictly positive Borel weight on overlaps, a class admits a stationary probability at instruction epochs exactly when its total weighted degree is finite. Eligibility is independent of the finite nonnegative tilt. Constant weights leave no eligible class. We will use overlap denominators to make every class eligible and to recover the original per-point height law on the rational unit sphere at any one preassigned tilt.
 
-Now let a single draw of a zero govern the entire path at fixed positive gain. With one weight shared by all zeros, no independent product of state and zero is stationary on either countable carrier. On the rational unit sphere we can nevertheless [preserve both the original height law and the full zero law at instruction epochs](#ou-factor-half-margins). We split a reversible flow of edges by overlap to correlate the initial state with the zero.
+Now let a single draw of a zero govern the entire path at fixed positive gain. With one weight shared by all zeros, no independent product of state and zero is stationary on either countable carrier. On the rational unit sphere we can nevertheless [preserve both the original height law and the full zero law at instruction epochs](#ou-factor-half-margins). We split a reversible flow of edges by overlap to correlate the initial state with the zero. Once we fix the addressed flow below, the zero law and the gain, this scaling [determines the common weight on attained overlaps up to one positive multiplier](appendix-h-native-weight-canonicality.md#ou-native-weight-ray). It therefore fixes the probability of drawing each address.
 
 **What would we see at an ordinary instant of time?** Suppose we read the signed source of each instruction for its entire duration. Weighting all paths together by the current duration on the raw clock necessarily changes the per-point height law. No stationary correlation can prevent this, for any admissible weight, zero preparation or finite positive gain. [Two states one step apart](#ou-factor-half-global-clock) reveal why. Stationarity limits the probability of taking a short instruction from $1$. At the other state even the longest instruction takes less than the mean time from $1$.
 
@@ -400,7 +400,41 @@ Invariance makes $R$ stochastic. Row normalization of $P_z$ gives $m_zR=m_z$, an
 
 A single eligible class suffices for existence. A law gives **positive mass to every state of the countable carrier** exactly when all classes are eligible and each receives positive mass. For **full support in the inherited topology**, the stationary law on one eligible class already suffices. Every nonempty relatively open set meets that dense class, and each point of the class has positive mass.
 
-At $w=1$ every point has $D_z\ge2^{-z}$, so every infinite class has infinite total degree. A uniform positive lower bound on the legal half-step weights has the same consequence. General weights need no such bound. The [65- and 66-address obstruction](appendix-a-arc-body-transport.md#ou-body-rational-epoch-obstruction) uses an irrational rotation letter to find infinitely many states with the same positive edge weight. Each $M$ has order six. Density alone cannot decide total degree, so we compute it from denominators.
+At $w=1$ every point has $D_z\ge2^{-z}$, so every infinite class has infinite total degree. A uniform positive lower bound on the legal half-step weights has the same consequence. On the signed rational unit sphere $Q$, **lower semicontinuity of the strictly positive weight at even one legal overlap rules out a stationary epoch probability on every class** for every finite $z\ge0$. Every class contributes infinitely many edges near that overlap.
+
+**Which overlaps does a class attain?** Fix $C=\Gamma q_0\subset Q$. Use all 64 ordered addresses and write $s_a(q)=q\cdot M_aq$. Let $I_C$ consist of the values attained for $q\in C$ with $0<s_a(q)<1$, and put $I=\bigcup_C I_C$. Give all overlap sets the topology inherited from the real line. The kernel on $Q$ reads only the values on $I$. Since $I$ is countable, any pointwise finite, strictly positive weight there extends to a Borel weight by setting it equal to one elsewhere in $(0,1)$.
+
+By the [plane decomposition](#ou-factor-half-midpoints), for any fixed address the squared length $x$ of the rotating component varies continuously over $[0,1]$ on the real sphere, so $s=1-x/2$ ranges over $J=[1/2,1]$. The [guard](#ou-factor-half-clock) for the original gate requires $0<c=3s-2<1$. The half step excludes only the fixed case $s=1$. It admits $s=2/3$ where the original endpoints are orthogonal, and smaller overlaps down to $s=1/2$, attained at $q=1$ with $\alpha=-\beta$.
+
+Every nonempty open interval inside $(1/2,1)$ has a nonempty open preimage on the real sphere, which meets $C$ by [density](#ou-factor-half-words). Thus $\overline{I_C}=J$. Every punctured neighborhood of every $t\in J$ contains infinitely many pairwise disjoint such intervals and hence infinitely many distinct overlaps from $I_C$. We approach the endpoints from inside the interval without requiring every class to attain $1/2$.
+
+For $s\in I_C$ let $N_C(s)$ count the pairs $(q,a)$ with $q\in C$ and $s_a(q)=s$. We retain the sign of the source and count addresses separately even when successors coincide. Regrouping nonnegative terms gives
+
+$$
+S_C(z)=\sum_{s\in I_C}N_C(s)w(s)s^z.
+$$
+
+Thus $C$ is eligible exactly when every $t\in J$ has a relatively open neighborhood in which these terms have finite sum. Necessity is immediate. Conversely, compactness gives a finite subcover, and adding the corresponding sums bounds the total from above. This includes checking the mass near $1$ without ever evaluating $w(1)$.
+
+For an eligible class take $z=0$. Each $N_C(s)$ is finite, and for every $\varepsilon>0$ at most $S_C(0)/\varepsilon$ legal pairs $(q,a)$ satisfy $w(s_a(q))\ge\varepsilon$. More precisely, we can set aside finitely many overlaps so that all remaining terms sum to less than $\varepsilon$. At any $t\in J$ shrink a punctured neighborhood to avoid that finite set. We obtain
+
+$$
+\begin{aligned}
+&\lim_{\delta\downarrow0}
+\sum_{\substack{s\in I_C\\0<|s-t|<\delta}}N_C(s)w(s)=0,\\
+&\lim_{\substack{s\to t\\s\in I_C,\ s\ne t}}w(s)=0,
+\end{aligned}
+$$
+
+since each attained value counts at least once. In particular, every $t\in I_C$ is a strict local maximum of $w$ on $I_C$.
+
+For any $I_C\subseteq B\subseteq(0,1)$, nonnegativity and approach through $I_C$ give a punctured lower limit of zero along $B$ at every $t\in J$. At any $t\in B\cap J$, lower semicontinuity relative to $B$ would force all nearby weights on $B$ to exceed $w(t)/2$. For $B=I_C$ this rules out that class. For $B=I$ or $(0,1)$ the same point rules out every class, in particular for continuous weights.
+
+Likewise, if $S_C(z)<\infty$, only finitely many rows reach any given positive threshold in degree. As $q\in C$ approaches any point of the real sphere through points different from it, $D_z(q)$ and each $b_z(q,a)\le D_z(q)$ tend to zero. In the relative topology of $C$ the strictly positive degree is everywhere discontinuous. The edge weight at a fixed address is continuous precisely where the guard forbids that address.
+
+The address probabilities $K_z$ divide by the same vanishing row sum, and the successor law places those probabilities at the respective points $M_aq$. These limits of absolute weights alone decide neither continuity of the address probabilities nor weak continuity of the successor law. They say nothing about the smoothness of physical geometry. A nonatomic preparation on the real sphere gives every countable orbit mass zero and need not normalize on any such orbit.
+
+The [65- and 66-address obstruction](appendix-a-arc-body-transport.md#ou-body-rational-epoch-obstruction) uses an irrational rotation letter to find infinitely many states with the same positive edge weight. Each $M$ has order six. Density alone cannot decide total degree for a general Borel weight, so we compute it from denominators.
 
 ## Recovering the height law at one prescribed tilt {#ou-factor-half-height}
 
@@ -513,6 +547,68 @@ $$
 
 For each prescribed finite $z_*\ge0$, the single fixed weight $w(s)=F(s)s^{-z_*}$ now recovers $\mu$ at $z=z_*$. The class constant $c_C$ enters only the preparation. Keeping this weight while changing the finite tilt leaves every class eligible, though its normalized degree law need not persist.
 
+**Does normalization restore continuity?** Take $w=F$. Fix any communicating class $C=\Gamma q_0\subset Q$ on the signed rational unit sphere and give it the Euclidean subspace topology. For $q\in C$ let $B=\{a:M_aq=q\}$ be the set of half-step addresses fixing $q$ and suppose $m=|B|>0$. For every finite $z\ge0$, **the address probability vector is discontinuous at $q$. Even after we combine the masses of coincident successors, the successor law fails to be weakly continuous there.** From $q$ every legal step leaves a small ball about $q$. From all sufficiently close points of the same class other than $q$, the probability of staying in that ball has a uniform positive lower bound.
+
+Among all 64 ordered addresses the guard excludes exactly $s=1$, without evaluating $F(1)$. Both $1/2$ and $2/3$ remain legal. For each $\alpha$ the fixed-point condition $\alpha q=q\beta$ gives at most one $\beta$, and the inverse address $(-\alpha,-\beta)$ also fixes $q$. Thus $m$ is even and at most eight, with eight at $q=1$. Every row has moving addresses and $0<2^{-z}D_F\le D_z\le D_F<\infty$.
+
+The exponent-six height law $\mu=c_C D_F$ with $c_C>0$ gives $\sum_{r\in C}D_F(r)=\mu(C)/c_C<\infty$. Each point at level zero contributes $400/3$, so only finitely many belong to this class. On $Q$ the level $j=2\nu_3(d)$ is even, and the table gives 64 legal slots at $j\ge2$. Thus $q$ has level zero. Take a ball small enough to exclude the other such points in this class. Every punctured ball about $q$, however small, is nonempty and open in $S^3$, so it meets $C$ by [density of the signed orbit](#ou-factor-half-words).
+
+For any $r\in C$ in this punctured neighborhood we have $j=j(r)\ge2$, with $36,24,4$ slots at $e=j+1,j,j-1$ respectively. The smallest value of $F$ in this row is $27^{-j-1}$. Bounding the denominator above by $D_F(r)$ and cancelling the common factor $27^{-j}$ gives, for every address,
+
+$$
+K_z(r,a)\ge\frac{27^{-j-1}s_a(r)^z}{(400/3)27^{-j}}
+=\frac{s_a(r)^z}{3600}.
+$$
+
+Equality holds exactly when $z=0$ and $e(s_a(r))=j+1$, since $D_z(r)<D_F(r)$ for positive tilt. For each $a\in B$ and each fixed finite $z\ge0$, we have $s_a(r)\to1$ as $r\to q$ through $C\setminus\{q\}$. Hence $K_z(r,a)$ has lower limit at least $1/3600$, whereas $K_z(q,a)=0$. The coordinate projections are continuous in the usual topology of the probability simplex inherited from $\mathbb R^{64}$, so the vector is discontinuous at $q$.
+
+Write the successor law as a probability $P_z(r,\cdot)=\sum_a K_z(r,a)\delta_{M_ar}$ on the real sphere $S^3$. Weak continuity requires the expectation of each continuous real function $f$ to vary continuously with the source. Continuity of the address probabilities would suffice by the finite sum $\sum_a K_z(r,a)f(M_ar)$ and continuity of each $M_a$. Coincident successors can hide differences between addresses, so we test the law directly. Set
+
+$$
+\begin{aligned}
+\eta&=\tfrac14\min_{b\notin B}\|M_bq-q\|>0,\\
+f_q(y)&=\max(0,\min(1,2-\|y-q\|/\eta)).
+\end{aligned}
+$$
+
+The minimum runs over a nonempty finite set of positive distances, and $f_q$ is continuous. Each $M_a$ is an isometry, so $\|M_ar-M_aq\|=\|r-q\|$. For $\|r-q\|<\eta$ the successors from $B$ lie at distance $\|r-q\|$ from $q$ and the others at distance at least $4\eta-\|r-q\|>3\eta$. Thus $f_q$ takes the values one and zero on the respective groups. Its expectation is exactly $K_z(r,B)=\sum_{a\in B}K_z(r,a)$, counting every address even at collisions within a group.
+
+Restrict the punctured neighborhood above to this ball. By the triangle inequality the distance from a successor to its source $r$ is below $2\eta$ on $B$ and above $2\eta$ off $B$. Since $s_a(r)=1-\|M_ar-r\|^2/2$, every overlap in $B$ exceeds every overlap outside it.
+
+Both groups have positive mass at zero tilt. The smallest multiplier $s_a(r)^z$ inside is at least the largest outside, so the ratio of the mass inside to the mass outside cannot decrease and increases strictly for $z>0$. Normalization preserves this ratio $t$, and the probability of $B$ is strictly increasing in it, equal to $t/(1+t)$. Thus throughout one punctured neighborhood, simultaneously for all finite $z\ge0$,
+
+$$
+\begin{aligned}
+\int f_q(y)\,P_z(q,dy)&=K_z(q,B)=0,\\
+\int f_q(y)\,P_z(r,dy)&=K_z(r,B)\\
+&\ge K_0(r,B)\ge m/3600>0.
+\end{aligned}
+$$
+
+This rules out weak continuity. The bound on relative weights uses the level formula for $F$. For general Borel weights, decay of the absolute terms alone gives no such bound. The maps $M_a$ and $s_a$ remain smooth on the real sphere. With the compensating weight $F(s)s^{-z_*}$ at the prescribed $z=z_*$, legal terms reduce to $F(s)$ and forbidden terms remain zero. This recovers $\mu$ while retaining both discontinuities of the zero-tilt law.
+
+**Does the weight still tend to zero across classes?** Since $F$ makes every class eligible, its punctured limits along each $I_C$ vanish. Yet on the set $I$ of all attained overlaps, every $t\in J$ satisfies
+
+$$
+\begin{aligned}
+\liminf_{\substack{s\to t\\s\in I,\ s\ne t}}F(s)&=0,\\
+\limsup_{\substack{s\to t\\s\in I,\ s\ne t}}F(s)&=74/9.
+\end{aligned}
+$$
+
+Any one class gives the lower limit. For the upper limit we can avoid the single point $1/2$, leaving $F\le74/9$. To see equality, take $\alpha=\beta=i+j+k$ and put $b=u(i-j)$ in the [rational parametrization of the sphere](#ou-factor-half-clock). Since $i-j$ is perpendicular to the rotation axis, we get
+
+$$
+\begin{aligned}
+q&=\frac{1-2u^2+2u(i-j)}{1+2u^2},\\
+s&=1-\frac{4u^2}{(1+2u^2)^2}.
+\end{aligned}
+$$
+
+As the real parameter $u$ runs from $0$ to $1/\sqrt2$, the overlap varies continuously from $1$ to $1/2$. In the open parameter interval $s<1$ and $2s-1=(1-2u^2)^2/(1+2u^2)^2>0$. Restrict to $u=3m/2^k$ in that interval for positive integers $m,k$. These parameters give states in $Q$. The mesh $3/2^k$ tends to zero, so by continuity their legal overlaps are still dense in $J$. Substitution gives a fraction for $s$ with denominator $(2^{2k}+18m^2)^2$, prime to three. Hence $e(s)=0$ and the weight is exactly $74/9$. The compensating factor $s^{-z_*}$ is continuous and positive on $J$, so the lower limit remains zero and the upper limit becomes $(74/9)t^{-z_*}$.
+
+We can also see why the [total-degree criterion](#ou-factor-half-degree) needs summability. Positivity of $F$ and eligibility of every class show that each $N_C(s)$ is finite. Fix one class, enumerate $I_C$ without repetition as $s_1,s_2,\ldots$ and set $w(s_j)=1/j$, with value one elsewhere. For this Borel weight only finitely many indices reach any given positive threshold, hence only finitely many addressed edges in that class do. All punctured limits along $I_C$ vanish, yet $S_C(0)\ge\sum_{j\ge1}1/j=\infty$.
+
 ### Summability on all rational rays
 
 The same $F$ gives finite total degree on every rational ray orbit. Applying $M$ to primitive $P$ gives a vector integral locally at each prime other than two and three. At least one coordinate remains a unit there, since applying the locally integral inverse would otherwise contradict primitivity. Restoring a primitive representative can therefore change $N$ only by factors supported on two and three. Also $\nu_2(N)\le2$. One or three odd coordinates give odd $N$, two give $N\equiv2\pmod4$ and four give $N\equiv4\pmod8$.
@@ -598,7 +694,7 @@ $$
 \qquad(q\in C).
 $$
 
-Necessity follows by positivity of $\mu$ and taking the state marginal. Substituting these coefficients in the joint law proves sufficiency. Constant weight one fails the test. We now prove existence of a common weight achieving both marginals for each given $p,\kappa$.
+Necessity follows by positivity of $\mu$ and taking the state marginal. Substituting these coefficients in the joint law proves sufficiency. Constant weight one fails the test. For each given $p,\kappa$, we first fix the addressed flow constructed from the height law, then scale an array to distribute this flow among the zero occurrences. This gives both marginals and lets us ask whether the allocation depends on the finite rectangles we use.
 
 ### Splitting a reversible edge flow by overlap
 
@@ -653,7 +749,7 @@ B_\ell&=U_{s_0\ell}/U_{s_0\ell_0}.
 \end{aligned}
 $$
 
-The minor identities give $U_{s\ell}=A_sB_\ell$. This also holds directly if one dimension is a singleton. The finite arrays served only to prove existence of the countable coupling.
+The minor identities give $U_{s\ell}=A_sB_\ell$. This also holds directly if one dimension is a singleton. So far we have used just one subsequence. The difference of any two scaled arrays has zero sum in every row and column. Comparing the factor ratios with a bounded strictly increasing function forces the difference to vanish in each cell. It follows that [the entire sequence of zero-extended arrays converges in total variation to the same array](appendix-h-native-weight-canonicality.md#ou-native-weight-limit), however fast we exhaust the rows relative to the columns.
 
 ### Recovering one common transition weight
 

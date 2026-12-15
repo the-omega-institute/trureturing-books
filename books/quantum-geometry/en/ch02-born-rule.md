@@ -129,6 +129,73 @@ The original [`conditionalState_isState`](lean:D5/S3/Observer/Conditioning.condi
 For the literature correspondence, see Lüders, *Concerning the state-change due to the measurement process*, [Kirkpatrick's English translation](https://arxiv.org/pdf/quant-ph/0403007v2), §2, equations (2a)–(3) and (7): equation (7) is the unnormalized selected branch $P_k\rho P_k$, here divided by its own nonzero trace. Section 3, equations (9)–(10), expresses certainty through sequential branches and vanishing alternative weights. This application concerns **immediate repetition with the same instrument and the same projective measurement, with no intervening evolution**. Effects determine outcome probabilities without specifying the post-measurement state, and effect extremality does not uniquely select the Lüders instrument. The extreme-point theorem for the effect interval itself states neither the all-density-state trace converse above nor this selected-branch repeatability; idempotence of the unread-state map is a further distinct statement.
 :::
 
+Immediate repetition of the projective measurement gives the same result. For a general binary effect, repeated readouts provide information about the probabilities on the effect's spectrum. Suppose the known effect $E$ has distinct eigenvalues $\lambda_0<\cdots<\lambda_{r-1}$, with spectral projections $P_j$. Fix the Lüders branches $\sqrt E$ and $\sqrt{I-E}$ and apply them $N$ times to one input, with no intervening dynamics. Write $p_j=\Tr(\rho P_j)$. The number $k$ of successes has distribution
+$$
+q_k=\sum_{j=0}^{r-1}\binom Nk\lambda_j^k(1-\lambda_j)^{N-k}p_j.
+$$
+The two branches commute. Every outcome string with $k$ successes has the same probability, so summing over those strings gives the formula.[^binary-luders-repeated-measurement]
+
+::: {.theorem #thm-binary-luders-informative-length title="First informative count length" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.informative_length"}
+The count law uniquely determines every population vector exactly when $N+1\ge r$. If $N+1<r$, two populations with disjoint supports give the same law. A scalar effect has just one spectral value, so zero uses suffice.
+:::
+
+::: proof
+The degree-$N$ Bernstein basis spans the polynomials of degree at most $N$. The count vector therefore determines the first $N+1$ power moments. The Vandermonde matrix for the $r$ distinct nodes recovers the population once $N+1\ge r$. For $N+1<r$, Lagrange interpolation shows that the weights $1/\prod_{i\ne j}(\lambda_j-\lambda_i)$ annihilate these moments. Their sum is zero. Their positive and negative parts, normalized separately, give the two disjoint populations. The full proof is checked by the Lean kernel.
+:::
+
+For two probability vectors $p,q$, use the total variation distance $d_{\mathrm{TV}}(p,q)=\frac12\sum_k|p_k-q_k|$. This convention applies to both the count laws and the spectral populations.
+
+::: {.theorem #thm-binary-luders-inverse-modulus title="Sharp amplification of count-law error" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersCountRecovery.inverse_gain_and_modulus D5/S3/Quantum/Measurement/Instruments/BinaryLudersAdjacentGain.inverse_gain_eq_adjacent_max"}
+Write $B$ for the count matrix at $N=r-1$ and $C=B^{-1}$. When $r\ge2$, let $S_k=\sum_j|C_{jk}|$. The optimal total-variation amplification from the count law to the spectral populations is
+$$
+A=\frac12\max_{0\le k<r-1}(S_k+S_{k+1}).
+$$
+If two count laws differ by at most $\varepsilon$, their populations can differ by at most $\min(1,A\varepsilon)$. A pair of inputs attains this bound for each nonnegative $\varepsilon$.
+:::
+
+::: proof
+The inverse preserves sums. The total-variation unit ball on the zero-sum subspace is the convex hull of differences of coordinate vectors. The inverse gain is therefore the greatest distance between two inverse columns. The column norms form a log-concave sequence, so the largest adjacent sum dominates every two-column sum. Corresponding entries in adjacent columns have nonpositive products, which makes their distance exactly half the adjacent norm sum. Normalizing the positive and negative parts of a maximizing column difference gives a population pair at distance one with count-law distance $1/A$. Interpolating between these populations attains the bound at each budget. The full proof is checked by the Lean kernel.
+:::
+
+::: {.proposition #prop-binary-luders-inverse-entries title="Signed and absolute inverse entries" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersInverseCoefficients.inverse_entries"}
+Take $N=r-1$. The algebraic count matrix is $B_{kj}=\binom Nk\lambda_j^k(1-\lambda_j)^{N-k}$ for strictly increasing real nodes. Its inverse satisfies
+$$
+C_{jk}=
+\frac{[x^k]\prod_{i\ne j}\bigl((1-\lambda_i)x-\lambda_i\bigr)}
+     {\binom Nk\prod_{i\ne j}(\lambda_j-\lambda_i)}.
+$$
+For the spectrum of an effect, all nodes lie in $[0,1]$. Then the absolute entries satisfy
+$$
+|C_{jk}|=
+\frac{[x^k]\prod_{i\ne j}\bigl(\lambda_i+(1-\lambda_i)x\bigr)}
+     {\binom Nk\prod_{i\ne j}|\lambda_j-\lambda_i|}.
+$$
+Here $[x^k]$ reads the coefficient of $x^k$. Summing over $j$ yields the $S_k$ used in the sharp bound.
+:::
+
+::: proof
+For a node $\lambda_j$, the Lagrange polynomial with value one at $\lambda_j$ and zero at the other nodes has denominator $\prod_{i\ne j}(\lambda_j-\lambda_i)$. Express it in the degree-$N$ Bernstein basis. Under the substitution $u=x/(1+x)$, multiplying by $(1+x)^N$ sends the $k$-th Bernstein polynomial to $\binom Nk x^k$. The numerator becomes $\prod_{i\ne j}((1-\lambda_i)x-\lambda_i)$. This gives the signed entry for real nodes. On the unit interval the terms contributing to a fixed coefficient have the same sign, so taking absolute values replaces the minus signs in the factors by plus signs. The full proof is checked by the Lean kernel.
+:::
+
+The coefficient calculation uses Bernstein–Vandermonde inversion. Allen and Kirby give exact inversion formulas for the transpose of the count matrix.[^binary-luders-bernstein-inverse]
+
+::: {.corollary #cor-binary-luders-small-spectrum title="Closed formulas for two and three spectral values" lean="D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.two_value_gain D5/S3/Quantum/Measurement/Instruments/BinaryLudersSmallSpectrumGain.three_value_gain"}
+With two eigenvalues $a<b$, $A=1/(b-a)$. With three eigenvalues $a<b<c$,
+$$
+A=\frac{1+|a+c-1|}{2(b-a)(c-b)}.
+$$
+:::
+
+::: proof
+With two nodes, the single adjacent column distance is the reciprocal gap. With three nodes, the coefficient formula gives adjacent distances with common denominator $2(b-a)(c-b)$ and numerators $a+c$ and $2-a-c$. Their maximum has numerator $1+|a+c-1|$. The full proof is checked by the Lean kernel.
+:::
+
+Unique recovery can still amplify errors. Small spectral gaps can increase that amplification.
+
+[^binary-luders-repeated-measurement]: Erkka Haapasalo, Teiko Heinosaari, and Yui Kuramochi, *Saturation of repeated quantum measurements*, J. Phys. A 49 (2016), 33LT01, §6.2, Eq. (25) and the proof of Theorem 2. [Paper](https://doi.org/10.1088/1751-8113/49/33/33LT01) · [Full text](https://arxiv.org/pdf/1603.04271#page=10)
+
+[^binary-luders-bernstein-inverse]: Larry Allen, Robert C. Kirby, *Structured inversion of the Bernstein–Vandermonde matrix*, Corollary 2.2 and Theorem 2.8. [arXiv:2005.03251](https://arxiv.org/html/2005.03251v1#S2.Thmtheorem2).
+
 ## 2.2 What Is "Point C" Really? {#sec-ch02-2}
 
 Once the external coordinate origin $C$ has been shaved away, an instructive puzzle remains: why, whenever we sketch the inner product of two unit vectors $\vv{a}$ and $\vv{b}$ on a blackboard, does our chalk still naturally label a third point $C$ — namely, the **foot of the perpendicular** dropped from the tip of $\vv{b}$ onto the line of $\vv{a}$?

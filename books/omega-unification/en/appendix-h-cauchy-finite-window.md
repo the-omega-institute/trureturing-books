@@ -1,6 +1,6 @@
 # Finite-Window Error in the Order-Two Cauchy Contrast {#sec-ou-cauchy-finite-window-rate}
 
-The preceding chapter gives the small- and large-product expansions of the crossover curve. In a finite window, the reference coefficient is $Q(x)$ at the actual product $x=A\ell$, and the defect coefficient at the given spacing is $d_\ell$. A finite-section estimate for equal cells leads to uniform error bounds for both contributions to the order-two contrast.
+The preceding chapter gives the small- and large-product expansions of the crossover curve. In a finite window, the reference coefficient is $Q(x)$ at the actual product $x=A\ell$, and the defect coefficient at the given spacing is $d_\ell$. A finite-section estimate for equal cells leads to uniform error bounds for both contributions to the order-two contrast. After the finite-window trace-norm estimates, we examine the finite endpoint expansion at the equal cut and the left-jet variation at a moving cut before returning to the cost of cuts at true cell edges.
 
 This chapter uses the notation of the [exact model and Bloch fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model).
 
@@ -233,11 +233,366 @@ This gives $0\le 2-d_\ell\le C\ell\log(e/\ell)$. Near additivity, the defect com
 
 :::
 
+## Coordinates and Differential Intertwining for the Separated Cauchy Kernel {#sec-ou-cauchy-chart-intertwining}
+
+The equal-cut endpoint expansion comes from the separated real Cauchy model. For $a,d,m>0$, the physical kernel is $-2\pi i/(d+x-u+2a)$, with output coordinate $0<u<a$ and input coordinate $0<x<m$. Set $w=d+2a+x$ and use the coordinates $p=2-u/a$ and $y=(w-2a)^{-1}$. The resulting intervals are $(1,2)$ and $((d+m)^{-1},d^{-1})$. Multiplying by $\sqrt a$ on the output side and by $y^{-1}$ on the input side makes the changes of variables unitary on $L^2$. The transformed integral kernel is $-2\pi i\sqrt a\,K_a(p,y)$, where $K_a(p,y)=(1+apy)^{-1}$.
+
+The divergence-form differential expression $D_{P,V}$ acts on a function of $z$ by
+
+$$
+(D_{P,V}f)(z)=(P f')'(z)+V(z)f(z).
+$$
+
+The leading coefficients in the output and input coordinates have four factors each. Together with their respective potentials they are
+
+$$
+\begin{aligned}
+P_{\mathrm{out}}(z)&=(z-1)(z-2)(d+az)(d+m+az),\\
+P_{\mathrm{in}}(z)&=(dz-1)((d+m)z-1)(1+az)(1+2az),\\
+V_{\mathrm{out}}(z)&=a(2d+m)(z-3/4)+2a^2(z-3/4)^2,\\
+V_{\mathrm{in}}(z)&=3a\bigl(d(d+m)z-(2d+m)/4\bigr)\\
+&\quad+a^2\bigl(4d(d+m)z^2-2(2d+m)z+9/8\bigr).
+\end{aligned}
+$$
+
+On the physical rectangle, the same differential expression is transformed into each set of coordinates. Subtracting the scalar $2((2d+m)/4)^2$ in each chart gives the coefficients above with the common factor $d(d+m)$ still present. Dividing both expressions by that factor gives leading coefficients with endpoint factors $(p-1)(p-2)$ and $(y-(d+m)^{-1})(y-d^{-1})$, respectively.
+
+::: {.theorem #thm-ou-cauchy-chart-kernel-intertwining title="Pointwise differential intertwining in normalized Cauchy coordinates" lean="D5/S3/Analytic/Fourier/CauchyDifferentialKernel.chartKernel_intertwines"}
+For all real $a,d,m,p,y$ with $1+apy\ne0$, the following pointwise identity holds.
+
+$$
+\bigl(D_{P_{\mathrm{out}},V_{\mathrm{out}}}K_a(\cdot,y)\bigr)(p)
+=\bigl(D_{P_{\mathrm{in}},V_{\mathrm{in}}}K_a(p,\cdot)\bigr)(y).
+$$
+
+This includes $y=0$, where the denominator is $1$.
+:::
+
+::: {.proof #pf-ou-cauchy-chart-kernel-intertwining}
+With either coordinate fixed, the kernel is the reciprocal of an affine function of the other coordinate. After differentiation, put both sides over $(1+apy)^3$. Substituting the coefficients above gives the same polynomial numerator on both sides.
+
+The full proof is checked by the Lean kernel.
+:::
+
+To pass from the pointwise identity to integral intertwining on the zero-flux domains, the endpoint conditions $P f'\to0$ must eliminate the boundary terms in Green's formula, and the integral operator and its adjoint must each map the source domain into the target domain. The remaining operator-level formalization includes commutation of the output Gram operator on its domain, invariance of the leading rank-$k$ left singular subspace, and analyticity of its graph over the first $k$ Legendre modes. It also includes the finite banded Riccati recurrence that uniquely determines the graph's Taylor coefficients, the vanishing of coefficients when the degree gap exceeds the Taylor order, and transfer of the comparison to the physical operator. See [formalization request #2084](https://github.com/the-omega-institute/trureturing-requests/issues/2084).
+
+The equal-cut assignment below concerns aperture degrees in the corresponding finite endpoint expansion.
+
+## Finite Endpoint Assignments at the Equal Cut {#sec-ou-cauchy-endpoint-assignment}
+
+In the separated real Cauchy model at the equal cut, we seek the smallest aperture degree among the assignment terms of the finite endpoint expansion.
+
+At the analytic equal cut, powers of the aperture parameter $t$ grade the terms in the endpoint expansion of a finite minor. An assignment term selects distinct channels and pairs them with the row offsets and the column offsets separately. Channels are ordered by denominator level, with $L_m,U_m,O_m$ at each level $m$ in that order. Channel $i\ge0$ has level $m(i)=\lfloor i/3\rfloor$ and reduced slope $g(i)=\lfloor 2i/3\rfloor$, so the slopes at level $m$ are $2m,2m,2m+1$.
+
+Let the exterior rank $n$ be any nonnegative integer. Let $S,R,C$ be strictly increasing lists of natural numbers for the selected channel indices, row offsets, and column offsets, respectively. Each list is indexed by $0\le a<n$. The independent permutations $\sigma,\tau$ send row and column offset positions, respectively, to positions in $S$. The aperture degree of an assignment term is
+
+$$
+\begin{aligned}
+\mathcal A(S,R,C,\sigma,\tau)
+&=2\sum_{a<n}m(S_a)
+ +\sum_{a<n}R_a\bigl(1+g(S_{\sigma(a)})\bigr)\\
+&\quad+\sum_{a<n}C_a\bigl(1+g(S_{\tau(a)})\bigr).
+\end{aligned}
+$$
+
+The $1$ in each weight $1+g$ accounts for the aperture degree of the outer offset factor. Write $I_a=a$ for the initial list of length $n$. Define the offset and level excesses by
+
+$$
+E(R,C)=\sum_{a<n}\bigl((R_a-a)+(C_a-a)\bigr),
+\qquad
+B(S)=\sum_{a<n}m(S_a)-\sum_{a<n}m(a).
+$$
+
+Subtraction is truncated in the natural numbers. Write $n=3j+s$, where $j=\lfloor n/3\rfloor$ and $s\in\{0,1,2\}$, and define
+
+$$
+N(n)=
+\begin{cases}
+3j(j+1)(2j-1), & s=0,\\
+j(6j^2+9j+1), & s=1,\\
+6j^3+15j^2+9j+2, & s=2.
+\end{cases}
+$$
+
+::: {.theorem #thm-ou-cauchy-equal-cut-assignment-minimum title="Minimum aperture degree for equal-cut endpoint assignments" lean="D5/S3/Analytic/Fourier/CauchyEqualCutEndpointAssignment.endpoint_assignment_minimum"}
+Let $\rho$ be the reversal permutation, $\rho(a)=n-1-a$. For all strictly increasing lists $S,R,C$ as above and every pair of permutations $\sigma,\tau$,
+
+$$
+N(n)+E(R,C)+2B(S)
+\le \mathcal A(S,R,C,\rho,\rho)
+\le \mathcal A(S,R,C,\sigma,\tau).
+$$
+
+The canonical channel prefix and the initial offsets on both sides attain the global minimum, with $\mathcal A(I,I,I,\rho,\rho)=N(n)$. At rank zero the lists are empty, the empty set has one permutation, and the degree and both excesses are zero.
+:::
+
+::: {.proof #pf-ou-cauchy-equal-cut-assignment-minimum}
+The reduced slope is nondecreasing in the channel index. On each side, the rearrangement inequality pairs the increasing offsets with the nonincreasing weights, giving the reverse assignment as a minimizer. Each strictly increasing list of natural numbers dominates $I$ entry by entry, so each reversed weight is at least its prefix counterpart. The weights are at least one, so every unit of offset excess adds at least one to the degree. Every unit of level excess adds two.
+
+Write $P(n)$ for the canonical assignment degree. Appending a channel raises the offsets of the earlier channels by one on each side and assigns the new channel offset zero. Thus $P(n+1)-P(n)=2\bigl(m(n)+n+\sum_{a<n}g(a)\bigr)$. Starting at $P(0)=0$ and grouping the slopes $2m,2m,2m+1$ by level yields the three formulas for $N(n)$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+## Finite Channel Assignments for Moving Cuts on Positive Rays {#sec-ou-cauchy-positive-ray-channel-assignment}
+
+At the equal cut, a channel index records the family and denominator level, and reversing the index order puts the slopes in nonincreasing order. Along a moving-cut ray $\varepsilon=tw$ with $t\downarrow0$ and $w>0$, orthogonal polynomial expansion of the interval averages adds a degree index within each family and level. The two right slivers have half-width $wt^2$ and the left sliver has half-width $wt/2$, so the same polynomial degree contributes different powers of the aperture on the two sides.
+
+Write $L_{m,h}$ and $U_{m,h}$ for the right-hand families at the two reciprocal endpoints and $O_{m,h}$ for the left sliver family. The natural numbers $m$ and $h$ are the denominator expansion level and the interval orthogonal polynomial degree, respectively. The base $\beta(\gamma)$ is the part of the aperture degree independent of the offsets. The slope $q(\gamma)$ is the full aperture degree per unit of row or column offset, including the unit contributed by the outer factor in the equal-cut model.
+
+| Channel $\gamma$ | Base $\beta(\gamma)$ | Slope $q(\gamma)$ |
+| --- | --- | --- |
+| $L_{m,h},\,U_{m,h}$ | $2m+4h$ | $2m+1$ |
+| $O_{m,h}$ | $2m+2h$ | $2m+2$ |
+
+For a channel list $\gamma=(\gamma_a)_{0\le a<n}$ of any natural length $n$, let $R,C$ be strictly increasing lists of natural row and column offsets. The permutations $\pi,\tau$ map the offset positions on their respective sides to positions in the channel list. Use the initial offsets $I_a=a$ and the offset excess $E(R,C)=\sum_{a<n}((R_a-a)+(C_a-a))$ from the equal-cut model. The assignment cost is
+
+$$
+\begin{aligned}
+\mathcal W_\gamma(R,C;\pi,\tau)
+&=\sum_{a<n}\beta(\gamma_a)+\sum_{a<n}R_a q(\gamma_{\pi(a)})\\
+&\quad+\sum_{a<n}C_a q(\gamma_{\tau(a)}).
+\end{aligned}
+$$
+
+Let $p$ count channels of slope at least three and $s$ count channels of slope two. The remaining $d=n-p-s$ channels have slope one. For any natural numbers $p,s$ with $p+s\le n$, define the count bound
+
+$$
+\begin{aligned}
+B_n(p,s)={}&2p+3p(p-1)\\
+&+s(s-1)+2s(2p+s-1)\\
+&+4\sum_{j<d}\left\lfloor\frac j2\right\rfloor+d(n+p+s-1).
+\end{aligned}
+$$
+
+Subtraction is truncated in the natural numbers, and empty sums are zero.
+
+::: {.theorem #thm-ou-cauchy-positive-ray-weighted-assignment-bound title="Weighted assignment bound on a positive ray" lean="D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.weighted_assignment_bound"}
+For any $n\in\mathbb N$, suppose the channels in $\gamma$ are pairwise distinct, $R,C$ are strictly increasing, and $\pi,\tau$ are arbitrary permutations. If the permutation $\sigma$ makes $a\mapsto q(\gamma_{\sigma(a)})$ nonincreasing, then
+
+$$
+\begin{aligned}
+B_n(p,s)&\le \mathcal W_\gamma(I,I;\sigma,\sigma),\\
+\mathcal W_\gamma(I,I;\sigma,\sigma)+E(R,C)
+&\le \mathcal W_\gamma(R,C;\sigma,\sigma),\\
+\mathcal W_\gamma(R,C;\sigma,\sigma)&\le \mathcal W_\gamma(R,C;\pi,\tau).
+\end{aligned}
+$$
+
+Equality in the third inequality holds exactly when both $a\mapsto q(\gamma_{\pi(a)})$ and $a\mapsto q(\gamma_{\tau(a)})$ are nonincreasing. Channels of the same slope can be permuted independently on each side.
+:::
+
+::: {.proof #pf-ou-cauchy-positive-ray-weighted-assignment-bound}
+On either side, if a larger offset carries a strictly larger slope, exchanging the two channels lowers the cost by the product of the offset difference and the slope difference. Thus the side costs are minimized exactly by nonincreasing slope assignments. A strictly increasing list of naturals dominates $I$ entry by entry. Every slope is at least one, so replacing the initial offsets by $R,C$ adds at least $E(R,C)$.
+
+Sorting puts the channels into three consecutive blocks with slopes at least three, exactly two, and exactly one, respectively. The first block has base at least two and slope at least three per channel. The second contains only $O_{0,h}$ and has cheapest distinct bases $0,2,\ldots,2(s-1)$. The third has two channels at each base $4h$, giving a base sum of at least $4\sum_{j<d}\lfloor j/2\rfloor$. Adding the three base bounds and the slope charges at the initial offsets on both sides gives $B_n(p,s)$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+At fixed exterior degree, we can therefore compare count pairs first and then check which channels can occupy the corresponding positions.
+
+::: {.theorem #thm-ou-cauchy-positive-ray-exterior-assignment-minima title="Positive-ray assignment minima at exterior degrees six through ten" lean="D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.exterior_assignment_minima"}
+Let $n\in\{6,7,8,9,10\}$, with $M_n$ and the corresponding count pairs given below.
+
+| Exterior degree $n$ | $M_n$ | Attaining $(p,s)$ |
+| ---: | ---: | --- |
+| 6 | 42 | $(0,2),\ (1,1)$ |
+| 7 | 60 | $(1,2)$ |
+| 8 | 82 | $(1,2)$ |
+| 9 | 106 | $(1,2)$ |
+| 10 | 134 | $(1,3),\ (2,2)$ |
+
+1. For all natural numbers $p,s$ with $p+s\le n$, we have $M_n\le B_n(p,s)$, with $B_n(p,s)=M_n$ exactly for the pairs in the row for $n$.
+2. For any list $\gamma$ of pairwise distinct channels, strictly increasing natural offset lists $R,C$, and permutations $\pi,\tau$, we have $M_n+E(R,C)\le\mathcal W_\gamma(R,C;\pi,\tau)$.
+3. For every count pair in the row for $n$, there is a list $\gamma$ of $n$ pairwise distinct channels in nonincreasing slope order, with $p$ slopes at least three and $s$ slopes equal to two, such that $\mathcal W_\gamma(I,I;\mathrm{id},\mathrm{id})=M_n$.
+:::
+
+::: {.proof #pf-ou-cauchy-positive-ray-exterior-assignment-minima}
+Fix $u=p+s$ and write $B_n(p,s)$ as a quadratic in $p$ over the integers. The term that depends on $p$ is $2p(p+1-u)$, minimized at the integers in $0\le p\le u$ closest to $(u-1)/2$. After minimizing over $p$, the forward difference in $u$ is $4u-2\lfloor u/2\rfloor-4\lfloor(n-u-1)/2\rfloor$ and is strictly increasing. It changes from negative to positive across the respective minimizing values $u=2,3,3,3,4$. Substitution gives the five rows. Sorting any assignment and applying the preceding theorem then gives the bound with offset excess.
+
+For each listed $(p,s)$, take the first $p$ entries of $(L_{1,0},U_{1,0})$, follow them with $O_{0,0},\ldots,O_{0,s-1}$, and take the first $d=n-p-s$ entries of $(L_{0,0},U_{0,0},L_{0,1},U_{0,1},\ldots)$ to complete the list. The three blocks have slopes three, two, and one, respectively. Each block attains its base bound, so the initial offsets and the identity permutations give cost $B_n(p,s)=M_n$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+These frozen results bound the aperture degrees of finite assignment terms and exhibit terms attaining the bounds. The channel expansion for the moving operators, signed leading coefficients, operator norm expansions, and singular-subspace projectors belong to the wider formalization request. [Formalization request #2090](https://github.com/the-omega-institute/trureturing-requests/issues/2090)
+
+## First Variation of the Left Legendre Jets {#sec-ou-cauchy-left-jet-variation}
+
+Endpoint assignments determine aperture degrees. Along a moving cut, we also need first-order coefficients. In a slope-two left block with the same offsets on both sides, moving the center raises the order of each jet by one in the differentiated column. Among consecutive jet columns, only replacing the last column can leave a nonzero determinant.
+
+Let $m=n+1$ for $n\in\mathbb N$ and index rows and columns by $0,\ldots,m-1$. For a tuple of nodes $x=(x_i)_{0\le i<m}$, write
+
+$$
+F_h(x)=\frac{1}{h!}\prod_{v=0}^{h-1}\bigl(x-v(v+1)\bigr)
+\quad(h\in\mathbb N),\qquad E(x)_{ih}=F_h(x_i).
+$$
+
+Write $E(x)[h\gets y]$ for the matrix obtained by replacing column $h$ in place with the vector $y$.
+
+::: {.theorem #thm-ou-cauchy-left-jet-det-replace-last title="Last-column replacement for consecutive jet determinants" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.det_replace_last"}
+For every $n\in\mathbb N$ and every $x\in\mathbb R^m$, where $m=n+1$,
+
+$$
+\det\bigl(E(x)[m-1\gets (F_m(x_i))_i]\bigr)
+=\left(\frac{1}{m}\sum_i x_i-\frac{m^2-1}{3}\right)\det E(x).
+$$
+
+The nodes may repeat.
+:::
+
+::: {.proof #pf-ou-cauchy-left-jet-det-replace-last}
+Subtract the node polynomial $\prod_i(X-x_i)$ from $m!F_m$ and divide by $m!$. This preserves the values of $F_m$ at all nodes and leaves a polynomial of degree at most $m-1$. The coefficient of degree $m-1$ is $(\sum_i x_i-\sum_{v=0}^{m-1}v(v+1))/m!$. Lower-degree terms give linear combinations of existing columns, and $F_{m-1}$ has leading coefficient $1/(m-1)!$. Comparing coefficients at that degree gives the identity, including when $\det E(x)=0$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+For real $k,w$ and a common tuple of real offsets $j=(j_i)_{0\le i<m}$, the row and column nodes are
+
+$$
+x_i^+=(k+j_i)(k+j_i+1),\qquad x_i^-=(k-1-j_i)(k-j_i).
+$$
+
+Write $B_k(j)=\det E(x^+)\det E(x^-)$. For real speed $a$, the one-sided variation is $V(x,a)=\sum_h\det\bigl(E(x)[h\gets (a F_{h+1}(x_i))_i]\bigr)$, where $0\le h<m$. The product variation at opposite velocities is
+
+$$
+M_{k,w}(j)=V(x^+,w/2)\det E(x^-)+\det E(x^+)V(x^-,-w/2).
+$$
+
+::: {.theorem #thm-ou-cauchy-left-midpoint-variation title="Left-block variation at opposite midpoint velocities" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.left_midpoint_variation"}
+For every $n\in\mathbb N$, every $k,w\in\mathbb R$, and every $j\in\mathbb R^m$, where $m=n+1$,
+
+$$
+M_{k,w}(j)=\frac{w}{2m}\left(\sum_i(x_i^+-x_i^-)\right)B_k(j).
+$$
+
+The product identity includes singular blocks.
+:::
+
+::: {.proof #pf-ou-cauchy-left-midpoint-variation}
+Each earlier replacement is a multiple of the next column, leaving only the last-column terms. Apply [@thm-ou-cauchy-left-jet-det-replace-last] to both. The common offset $(m^2-1)/3$ cancels because the velocities have opposite signs.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Along $\varepsilon=tw$, set $b(t)=1-wt$. The left sliver has midpoint $(1+b)/2$ in the coordinate $v$. The row coordinate is $q=v/b$, and the column coordinate is $q=v$, giving the exact centers and velocities
+
+$$
+\begin{aligned}
+c_+(t)&=\frac{1+b(t)}{2b(t)}, & c_+'(0)&=w/2,\\
+c_-(t)&=\frac{1+b(t)}2, & c_-'(0)&=-w/2.
+\end{aligned}
+$$
+
+At $b(t)=0$, set $c_+(t)=0$ under Lean's convention for division by zero. For degrees $d=(d_i)_i$ in $\mathbb N$, use the phase-removed profile $f_d(q)=P_d(2q-1)=(-1)^dP_d(1-2q)$ with $P_d(1)=1$. Write $G(d,c)_{ih}=f_{d_i}^{(h)}(c)$ for the jet matrix. The Legendre frames are fixed and the projection moments, aperture factors, and row factors are extracted, so only the centers vary with $t$.
+
+::: {.theorem #thm-ou-cauchy-moving-left-midpoint-derivative title="Derivative of the jet product at the exact left centers" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.moving_left_midpoint_derivative"}
+Take any $n,k\in\mathbb N$, $w\in\mathbb R$, and $m=n+1$ natural offsets $j_i<k$. Set $d_i^+=k+j_i$ and $d_i^-=k-1-j_i$, with truncated natural subtraction. The real-variable function
+
+$$
+t\longmapsto \det G(d^+,c_+(t))\,\det G(d^-,c_-(t))
+$$
+
+is differentiable at $t=0$ with derivative $M_{k,w}(j)$, with $k$ and the offsets cast to real numbers.
+:::
+
+::: {.proof #pf-ou-cauchy-moving-left-midpoint-derivative}
+Both centers equal $1$ at zero. The Legendre expansion at the endpoint gives $f_d^{(h)}(1)=F_h(d(d+1))$. By the chain rule the derivative of a jet of order $h$ is the center velocity times the jet of order $h+1$. Multilinearity gives the sum of column replacements on each side, and the product rule gives $M_{k,w}(j)$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+To include the supplied rates, let $\ell_j=-(k+j+\tfrac12)w-\tfrac{3S}{2}(2j+1)$ be the logarithmic variation of the divided singular-factor ratio in equation (11). In the Cauchy model, $S=L+U$ is the sum of the reciprocal endpoints. The supplied diagonal frame, row dilation, and split density rates contribute $Sm^2/2$, $wm(m-1)/2$, and $wm/2$, respectively. Define the centered coefficient using these inputs.
+
+$$
+C_{k,S,w}(j)=M_{k,w}(j)+
+\left(\sum_i\ell_{j_i}+\frac{(S+w)m^2}{2}\right)B_k(j).
+$$
+
+::: {.theorem #thm-ou-cauchy-surviving-left-block-variations title="Variations of the three-jet and two-jet left blocks" lean="D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.surviving_left_block_variations"}
+For all $k,S,w\in\mathbb R$, set $J_3=(1,2,3)$ and $J_2=(2,3)$. Then
+
+$$
+\begin{aligned}
+M_{k,w}(J_3)&=5kw\,B_k(J_3),\\
+M_{k,w}(J_2)&=6kw\,B_k(J_2),\\
+C_{k,S,w}(J_3)&=\bigl(-18S+(2k-3)w\bigr)B_k(J_3),\\
+C_{k,S,w}(J_2)&=\bigl(-16S+(4k-4)w\bigr)B_k(J_2).
+\end{aligned}
+$$
+:::
+
+::: {.proof #pf-ou-cauchy-surviving-left-block-variations}
+The node difference is $2k(2j_i+1)$. The means of $2j_i+1$ on the two tuples are $5$ and $6$. Substitute them in [@thm-ou-cauchy-left-midpoint-variation] for the midpoint terms and add the supplied rate sums for the centered coefficients.
+
+The full proof is checked by the Lean kernel.
+:::
+
+These identities supply the slope-two left-block terms within equations (10)–(11). The full exterior coefficients, cancellation rays, and singular modes belong to the broader formalization problem. [Formalization request #2092](https://github.com/the-omega-institute/trureturing-requests/issues/2092)
+
+## Costs of True Cell-Edge Cuts in the Finite Window {#sec-ou-cauchy-true-cell-edge-costs}
+
+Use the exact cutoff-first order-two model with width parameter $A>0$. Let $I=(-1,1)$, let $P$ be multiplication by the indicator of $I$, and let $K_A$ be the full-line covariance multiplier with symbol $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$. The reference state is $\sigma=X/W$, where $X=(K_AP)^*(K_AP)=PK_A^2P$ and $W=\operatorname{Tr}X$. With Lebesgue measure in the $v$ coordinate, the unitary Fourier convention gives the kernel of $X$ on $I$. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
+
+$$
+\frac1{2\pi}\int_0^\infty e^{-4\xi/A}e^{i\xi(v-v')}\,d\xi
+=\frac1{2\pi(4/A-i(v-v'))}.
+$$
+
+This is a positive rank-one integral. The vectors $v\mapsto e^{i\xi v}$ depend continuously on $\xi$ in $L^2(I,dv)$ and have squared norm $2$. The integrand therefore has full trace norm $(1/\pi)e^{-4\xi/A}$ and integrating its trace gives $W=A/(4\pi)$. The change of coordinate $t=Av/4$ induces the unitary $f(v)\mapsto\sqrt{4/A}\,f(4t/A)$. Multiplying the kernel by the Jacobian factor $4/A$ and dividing by $W$ gives the kernel of $\sigma$ in the width-normalized coordinate
+
+$$
+\frac2A\,\frac1{1-i(t-t')},\qquad t,t'\in J_A=(-A/4,A/4).
+$$
+
+Cut a subinterval of $J_A$ at $t=c$. Let $L$ be the length on the right and $R$ the length on the left. Use $u=t-c$ on the right output and $v=c-t'$ on the left input. Translation and reflection preserve Lebesgue measure, and $t-t'=u+v$. Thus the upper right block with the factor $2/A$ removed is $C=C_{1,L,R}$. The reference state is self-adjoint, so the other block is its adjoint. On the direct sum of the right and left subspaces, the cut removes the operator
+
+$$
+\frac2A
+\begin{pmatrix}0&C\\ C^*&0\end{pmatrix}.
+$$
+
+The square of the unscaled matrix is $\operatorname{diag}(CC^*,C^*C)$. Taking its positive square root and trace gives the exact full trace-norm cost $(4/A)\|C\|_1$ for this cut of the reference state. A zero length on either side gives zero cost. [Cauchy Cuts and Equal Cells](#sec-ou-cauchy-finite-window-cuts)
+
+The finite-window proof first cuts at the center, then selects the true cell edge on one half-window at which to discard the endpoint region. Put $d=1-|v|$, $z=\sqrt d$, and $h=\sqrt{\log(eA)/A}$. For $0<\ell\le1$, the ordinary cell edges are $z_j=e^{-j\ell/2}$ for $0\le j\le n$, with either floor convention below.
+
+$$
+n=\left\lfloor\frac{\log A-\log 2}{\ell}\right\rfloor
+\qquad\text{or}\qquad
+n=\left\lfloor\frac{\log A}{\ell}\right\rfloor .
+$$
+
+For sufficiently large $A$ we have $z_0=1>10h$, and either floor gives $z_n\le\sqrt{2e/A}<10h$. Let $z_*$ be the last edge with $z_j\ge10h$ in the decreasing sequence of edges. The next edge lies below $10h$, giving $10h\le z_*<10e^{\ell/2}h$. The endpoint side $z<z_*$ has $t$-length $m=Az_*^2/4$ and the rest of the half-window has length $M=A(1-z_*^2)/4$. For sufficiently large $A$ these are the shorter and longer lengths, respectively, and uniformly for $0<\ell\le1$,
+
+$$
+25\log(eA)\le m<25e\log(eA),\qquad M\sim A/4 .
+$$
+
+Applying the unequal-corner estimates in [@thm-ou-cauchy-unequal-corner] gives the full trace-norm cost of this single cut of the half-window
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\frac2A\log(1+2m)+O(A^{-1})
+=\frac2A\log\log A+O(A^{-1}).
+$$
+
+On the same half-window, one can take $\ell=A^{-2}$ and cut at the first ordinary edge $d=e^{-\ell}$. Both floor conventions include this edge for sufficiently large $A$. The cell adjacent to the center has length $m=(A/4)(1-e^{-A^{-2}})$ and the rest of the half-window has length $M=(A/4)e^{-A^{-2}}$. Taylor expansion of the exponential gives $m=(4A)^{-1}(1+O(A^{-2}))$, and $M\sim A/4$. With $r=m$ and $s=M$, the thin-side estimate for a longer side tending to infinity gives the full trace-norm cost
+
+$$
+\frac4A\|C_{1,L,R}\|_1
+=\sqrt{2\pi}\,A^{-3/2}\bigl(1+O(A^{-1})\bigr).
+$$
+
+Each of these costs measures one cell-edge cut of the reference state. The total finite-window error also involves the other cuts and the other approximation errors in the crossover proof. [Square-Root Distance Mesh and Reference Error](#sec-ou-cauchy-finite-window-reference)
+
+For finite side lengths, the [finite rectangle also has a geometric-mean bound](#lem-ou-cauchy-corner-trace).
+
 ## Strict Decrease of the Equal-Cell Cauchy Profile {#sec-ou-cauchy-cell-strict-decrease}
 
 The finite-window estimate compares the finite-section quantity $q_N(b)$ with the phase-averaged profile $q(b)$ at the same cell width. To see how the profile responds to a change in width, compare $q(b_1)$ and $q(b_2)$ before taking the spatial average $Q(x)=\int_0^1 q(xd/4)\,dd$. On rescaling the same Bloch fibers to the unit cell, averaging over phase shifts and modulations produces a strict trace-norm loss at each phase. This loss yields two-sided local bounds for the change in the profile. [Exact Model and Bloch Fibers](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)
 
-::: {.theorem #thm-ou-cauchy-cell-strict-decrease status="written-proof" proof="pf-ou-cauchy-cell-strict-decrease" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H, Strict Decrease of the Equal-Cell Cauchy Profile and its proof" request="https://github.com/the-omega-institute/trureturing-requests/issues/1998" title="Strict decrease and slope bounds for the exact equal-cell Cauchy profile"}
+::: {.theorem #thm-ou-cauchy-cell-strict-decrease lean="D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_apply_ae D5/S3/Quantum/Analysis/Hankel/CauchyCellPhaseL1.phaseAverageL1_contraction D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.modulatedPhaseSample_exponential_integrable D5/S3/Quantum/Analysis/Hankel/CauchyCellScaleMixture.equalCellCircleField_scale_mixture D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthStrict.incoming_exponential_strict D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseTriangleGap_pos D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.phaseGap_joint_continuous D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_drop_bounds D5/S3/Quantum/Analysis/Hankel/CauchyCellWidthModulus.profile_quantitative" title="Strict decrease and slope bounds for the exact equal-cell Cauchy profile"}
 
 Use Lebesgue measure on $H=L^2(0,1)$ and take the inner product linear in the second argument. Write $\mathcal S_1(H)$ for the trace class and $\|\cdot\|_1$ for the full trace norm. Use representatives $\theta\in[0,2\pi)$ and probability measure $d\mu(\theta)=d\theta/(2\pi)$ on $\mathbb T=\mathbb R/(2\pi\mathbb Z)$. For operator fields, write $\|S\|_{L^1}=\int_{\mathbb T}\|S(\theta)\|_1\,d\mu(\theta)$.
 
@@ -251,7 +606,7 @@ S_b&=R_b-C_b,\qquad q(b)=\|S_b\|_{L^1}.
 \end{aligned}
 $$
 
-For $c>0$, the following formula defines a contraction on $L^1(\mathbb T;\mathcal S_1(H))$.
+For $c>0$, averaging against the exponential density $p_c$ defines a bounded real-linear operator $T_c$ of norm at most one on $L^1(\mathbb T;\mathcal S_1(H))$. For any integrable representative $S$, the following Bochner integral represents $T_c S$ at almost every phase.
 
 $$
 (T_c S)(\theta)=\int_0^\infty p_c(t)M_t S(\theta-t\bmod 2\pi)M_t^*\,dt .
@@ -292,6 +647,11 @@ $$
 :::
 
 ::: {.proof #pf-ou-cauchy-cell-strict-decrease}
+Haar invariance and Bochner integration give the phase-averaging contraction. Equality for the canonical signed field would require one norming contraction for all recurrent balanced-phase samples. Fourier separation rules that out. The signed scale mixture turns the strict loss into a lower bound, and the density variation supplies the upper bound and the local slope estimates.
+
+The full proof is checked by the Lean kernel.
+:::
+
 
 loning gave the written proof of this theorem.
 
@@ -483,7 +843,6 @@ By the density estimates and $q(b')\le2$, the right side tends to zero as $(b',c
 
 The upper bound makes $q$ Lipschitz on each such interval, hence absolutely continuous there and differentiable almost everywhere in its interior. Taking limits in the two finite-difference bounds at differentiability points proves the asserted bounds on $-q'$.
 
-:::
 
 ## Higher-Order Terms at the Small-Product Endpoint {#sec-ou-cauchy-small-product-cubic}
 

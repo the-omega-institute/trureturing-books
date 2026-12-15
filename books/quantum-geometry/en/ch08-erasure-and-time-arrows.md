@@ -317,6 +317,37 @@ The lone off-diagonal pair has squared magnitude $s(r-s)/4$. The partial transpo
 
 For the bath with ground population $p=0.9$, the bias is $r=4/5$. A target $s=2/5$ can be reached with heat anywhere from $\Delta/5$ to $3\Delta/5$. All outputs attaining $\Delta/5$ are entangled, while the full SWAP at $s=r$ ends in a product. The two results concern bath energy for arbitrary joint unitaries. With a system Hamiltonian of the same gap, an energy-conserving rotation of the one-excitation subspace realizes the minimum-heat family.
 
+Away from minimum heat, the same heat can come with different amounts of entanglement. The bath energy reads only the component $t=r-2Q/\Delta$ of the final bath Bloch vector along the energy axis. Write $b$ for the vector's length. Components perpendicular to the energy axis can change $b$ while $Q$ stays fixed.
+
+::: {.theorem #thm-qubit-bath-negativity-radius title="The Partial-Transpose Spectrum from the Two Marginal Biases" lean="D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.partialTranspose_spectrum D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.negativity_eq"}
+Use the initial state and target system marginal $\tau(s)$ above, with $0\le s\le r\le1$. After partially transposing the bath, the four joint eigenvalues, counted with multiplicity, are
+
+$$
+\frac{1\pm\sqrt{r^2+4sb}}{4},
+\qquad
+\frac{1\pm\sqrt{r^2-4sb}}{4}.
+$$
+Here $b$ comes from an attainable joint state. The entanglement negativity, the sum of the magnitudes of the negative partial-transpose eigenvalues, is $F(b)=\max(0,\sqrt{r^2+4sb}-1)/4$.
+:::
+
+::: {.proof #pf-qubit-bath-negativity-radius}
+Center the joint state by setting $X=4\rho-I$. The rank-two projection gives $X^2=r^2I$. Conjugating the bath partial transpose of $X$ by the bath Pauli $Y$ gives $K=\operatorname{Tr}_B(X)\otimes I-X$. The calibrated system marginal gives $K^2=r^2I-4sZ\otimes B$, where $Z$ is Pauli $Z$ on the system and $B=\operatorname{Tr}_S(X)/2$ has eigenvalues $\pm b$. The eigenvalues of $K$ sum to zero. The block equation for $X^2$ makes $2s$ times the difference of the two system-diagonal bath blocks of $X$ a scalar matrix. It therefore pairs to zero with the traceless matrix $B$. Using the expression for $K^2$ then gives $\operatorname{Tr}(K^3)=0$, including when $s=0$. For four numbers with zero sum, the sum of cubes factors into a constant times three pair sums. One pair therefore sums to zero, and the remaining pair does as well. Write the two pairs as $\pm u$ and $\pm v$. Taking the trace of $K^2$ gives $u^2+v^2=2r^2$. Squaring $K^2$ and taking the trace gives $u^4+v^4=2(r^4+(4sb)^2)$. The squared values are therefore $r^2+4sb$ and $r^2-4sb$, including coincident and zero levels. Shifting and scaling by $(I+K)/4$ yields the displayed spectrum. The smaller square root is at most $r\le1$, so the negativity comes entirely from the larger root. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-qubit-bath-negativity-heat-range title="The Exact Negativity Interval at Fixed Heat" lean="D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.bathBlochRadius_heat_iff D5/S3/Quantum/Decoherence/QubitBathPartialTransposeSpectrum.negativity_heat_range"}
+In the same model, fix attainable heat $Q\in[\Delta s/2,\Delta(r-s/2)]$. The exact range of bath radii over joint unitaries is $[|r-2Q/\Delta|,r-s]$. The attainable negativities fill the interval
+
+$$
+\left[F\bigl(|r-2Q/\Delta|\bigr),\ F(r-s)\right].
+$$
+:::
+
+::: {.proof #pf-qubit-bath-negativity-heat-range}
+The radius is at least the magnitude of its energy-axis projection. To bound it above, rotate the bath bias onto the energy axis and apply the heat bounds. Conversely, first construct a diagonal bath marginal with the desired radius, then rotate it locally to realize the required projection $t$. This attains every radius in the interval. The continuous, nondecreasing function $F$ gives the full negativity interval. The full proof is checked by the Lean kernel.
+:::
+
+For $r=1$, $s=1/2$, and $Q=\Delta/2$, the negativity varies continuously from $0$ to $(\sqrt2-1)/4$ at that one heat value. At minimum heat, $|t|=r-s$ and the interval collapses to one value.
+
 ## 8.3 Observer Memory and the Arrow of Time: Why "Remembering the Past" Must Consume Free Energy {#sec-observer-memory-time-arrow}
 
 Now turn the lens onto the **observer's own memory register**, confirming the second epigraph of this chapter: *"So everything is settled, without a single exception — even the structure of the observer works this way."*

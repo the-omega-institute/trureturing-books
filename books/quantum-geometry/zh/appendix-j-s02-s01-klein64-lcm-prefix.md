@@ -45,3 +45,31 @@ $$
 下界甚至适用于零误差奇偶读者。取 $L=2^{\lfloor\log_2(D/12)\rfloor}$，考虑 $L\le r<2L$、$3L\le s<4L$ 的 $L^2$ 个前缀，首角 $d=3s$ 用蓝图数字 $1$，其后读 $3(s-r)$ 个中央步。它们都在帧边界 $t=2s-r$ 结束。以下续词以 $0$ 表示中央，结尾一直读中央。接 $0^{3q}200$ 时，$Z$ 为偶数当且仅当 $r>q$。首次岔口在 $3s-2$ 个中央步后，提早的蓝图角 $2$ 作更新 $A$，越过存活窗上侧。若中央走过岔口，残差先从下侧出窗。已知 $r$ 时，接 $0^{3r-2}32\,0^{3q+1}20$，偶数当且仅当 $s>q+1$。角字 $32$ 走 $BH$，到达第二段中央串。该串有 $3s-3$ 步，$3q+1$ 既不会等于它，提早的角 $2$ 又从上侧出窗，过晚仍先从下侧出窗。两个续词都正好由完整帧组成。 [蓝图符号与有理判定](https://github.com/the-omega-institute/trureturing-experiments/blob/ac2c041c154309fe582ece3f89de7dbafdd4b1cf/experiments/quantum-geometry/replay/robin-lcm-prefix-limsup.py#L27)
 
 若两前缀的 $r$ 不同，用第一类续词区分。若 $r$ 相同而 $s$ 不同，用第二类。没有公开时钟时，全部 $L^2$ 个状态因此两两可区分。免费模 $M$ 时，取同一余数下最大的组，各前缀看到同一未来时钟序列。由于 $t$ 至多取 $3L$ 种值，该组至少有 $L^2/\min(M,3L)$ 个前缀。绝对时钟则取相同帧数的一组，至少有 $L^2/(3L)$ 个前缀。零误差读者须在每条承诺输入上几乎必然输出，已经停机的结果可存作两个吸收态。对任意可区分对，追加共同续词并等待输出会使两种结果分布的总变差趋于一。量子信道及测量不能增加迹距离，所以两种持久量子态的支撑正交。这给出状态数与维数的同阶下界。取 $M=1$，按二进计数就是 $2\log_2 D+O(1)$ 位。有限小 $D$ 只改变绝对常数。
+
+::: {.remark #rem-klein64-robin-terminal-phase title="父址 478170 的末端相位读数"}
+取已知父址 $478170$，用零门推进，在 $0$ 至 $329$ 步间均匀选择停止时刻 $k$，只在末端读取一次。零门是由 $(1+i+j+k)/2$ 作共轭，将三个正虚轴循环三步。六十四进制展开越过因子 2 的预周期后，余数模数为 $239085$。模此数有 $64^{330}=1$，指数 $165,110,66,30$ 的余数依次为 $191269,79696,65206,83161$。这些指数由 330 除以其各个素因子得到，故周期恰为 330。完整带符号算子或可区分轴的读头给出 $b=k\bmod 3$，条件下的 110 个余相等可能。
+
+对独立的 $D$ 维寄存器，在每拍施同一幺正。条件相位态 $\rho_n$ 与测量元 $E_n$ 满足 $\rho_n\le I$，所以平均成功率至多 $D/110$，也至多一。令 $m=\min(D,110)$，在 $m$ 个基向量上取等幅初态，每拍给第 $a$ 个分量乘 $\exp(2\pi ia/330)$。在各个已知 $b$ 的类中，110 个末态投影之和是 $(110/m)I_m$。把这些投影乘 $m/110$ 得到测量元，在使用的子空间上达到上界。$D=8$ 时为 $4/55$。
+
+若只给三个正 Bloch 轴态 $\rho_j=(I+e_j\cdot\sigma)/2$，令 $v=(1,1,1)/3$、$s=\sqrt{2/3}$。测量元 $(I+(e_j-v)\cdot\sigma/s)/3$ 对轴的成功率是 $(1+s)/3$。上界由正算符 $Y=((1+s)I+v\cdot\sigma)/6$ 给出，因为每个 $Y-\rho_j/3$ 都半正定。各轴内仍有 110 个等可能时刻，故总成功率为 $(1+s)/330$。原生轴态两两不正交，产品态的 330 个独立辅助支撑须两两正交才可完美读出。长度 330 的循环移位恰好达到所需维数。
+
+[定值计算和复算脚本](https://github.com/the-omega-institute/trureturing-experiments/blob/80792b9f2556c03d6552e482d58df914ddd7d456/experiments/quantum-geometry/replay/robin-hurwitz-products.py#L819-L864)
+:::
+
+::: {.remark #rem-klein64-robin-mirrored-minimum title="取补与复制两族的最低 Robin 余量"}
+令 $h=\ln64$、$C=e^\gamma$、$D(n)=\sigma(n)/n$、$t=2\ell-1$。对 $M=64^\ell-1$ 与 $M=64^\ell+1$ 分别取 $q\in[64^t,2\cdot64^t)\cap M\mathbb Z$。当 $\ell\to\infty$，$C\ln\ln(64^kq)-D(64^kq)$ 在所有这些 $q$ 及整数 $k\ge0$ 上的最小值趋于 $C\ln2$。每层父址有限，且沿每条补零射线 $D(64^kq)$ 有界而 $C\ln\ln(64^kq)	o\infty$，所以最小值可以取到。以下书面论证整理自 loning 的证明。所用素数定理为 $\vartheta(x)\sim x$ 与 $\psi(x)\sim x$，并用 $P(x)=\prod_{p\le x}p/(p-1)=C\ln x+o(1)$。[素数定理](https://dlmf.nist.gov/25.16.E3) · [Dusart，《Explicit estimates of some functions over primes》，定理 5.9](https://doi.org/10.1007/s11139-016-9839-4)
+
+写 $q=Mu$，则 $\ln u=ht/2+O(1)$。固定 $B>1$。每个 $p\mid M$ 的乘法阶 $d=\operatorname{ord}_p(2)$ 都整除 $12\ell$。对 $d\le\sqrt t$，同阶素数的积整除 $2^d-1$，所以它们的对数和至多 $\sqrt t\ln2$。对 $d>\sqrt t$，由 $p\equiv1\bmod d$，每个阶至多有 $B\sqrt t$ 个 $p\le Bt$，对数和为 $O_B(\sqrt t\ln t)$。$12\ell$ 的约数个数为 $t^{o(1)}$，因此 $M$ 的这些小素因子只贡献 $o_B(t)$。
+
+于是 $2q$ 中不超过 $Bt$ 的不同素因子的对数和至多 $ht/2+o_B(t)$。同一个对数预算下，取从 2 开始的连续最小素数可使欧拉积最大，因为按升序逐个换成最小的素数只会减少所用预算并增大各因子。由 $\vartheta(x)\sim x$ 与 $P(x)$ 的估计，这一积至多为 $C\ln(ht/2)+o_B(1)$。其余素因子最多有 $O(t/\ln(Bt))$ 个，对应积的对数为 $O(1/(B\ln(Bt)))$，故乘入时至多增加 $O(1/B)$，常数可取与 $B$ 无关。对每个 $k\ge0$，$D(64^kq)$ 不超过 $2q$ 的全部素因子的欧拉积，且 $C\ln\ln(64^kq)\ge C\ln(ht)$。先令 $t\to\infty$，再令 $B\to\infty$，下极限至少为 $C\ln2$。
+
+固定 $0<\eta<1$，令 $y=(1-\eta)ht/2$，$L_y=\operatorname{lcm}(1,\ldots,\lfloor y\rfloor)$。由 $\ln L_y=\psi(y)=y+o(y)$，长度为 $\exp(ht/2+O(1))$ 的乘数区间 $[64^t/M,2\cdot64^t/M)$ 包含 $L_y$ 的倍数 $u$。对 $p^a\le y<p^{a+1}$，$D(L_y)$ 的欧拉因子比满因子多乘 $1-p^{-a-1}$。对 $p\le\sqrt y$，这些因子的亏量各小于 $1/y$。对其余素数，亏量之和不超过 $\sum_{n>\sqrt y}n^{-2}$。故总亏量为 $O(y^{-1/2})$，得到 $D(q)\ge D(L_y)=C\ln y+o(1)$。在 $k=0$ 处取值，因 $\ln q=ht+O(1)$，上极限至多为 $C\ln(2/(1-\eta))$。令 $\eta\downarrow0$ 即得结论。
+:::
+
+::: {.remark #rem-klein64-robin-constant-query-proof title="常字 Robin 余量的原生门查询"}
+**从原生门能读出 Robin 射线在哪一帧最低吗？（手工推导与有限区间核验）** 对三帧常词 $(d,d,d)$，父址为 $q_d=64^3+4161d$，串行门积为 $U_d^3=I$。令 $J(d)$ 为 Robin 余量 $R(64^kq_d)$ 最低时的 $k\ge0$，其中 $R(n)=e^\gamma\log\log n-\sigma(n)/n$。设 $m$ 为 $q_d$ 的奇部。递增下界 $e^\gamma\log\log(64^kq_d)-2\sigma(m)/m$ 一旦超过已核验的最低余量，即可排除整个余尾。$64$ 条射线的最小值均唯一且为正，其中 $20$ 条的 $J=0$，$44$ 条的 $J=1$。例如 $d=0,1$ 分别给出 $J=0,1$。 [已存档的结果](https://github.com/the-omega-institute/trureturing-experiments/blob/80792b9f2556c03d6552e482d58df914ddd7d456/experiments/quantum-geometry/README.md#L107-L109) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/80792b9f2556c03d6552e482d58df914ddd7d456/experiments/quantum-geometry/replay/robin-hurwitz-products.py#L64-L81) · [常词父址](https://github.com/the-omega-institute/trureturing-experiments/blob/80792b9f2556c03d6552e482d58df914ddd7d456/experiments/quantum-geometry/replay/robin-hurwitz-products.py#L139-L149)
+
+为对未知的 $d$ 精确读出 $J$，先制备固定输入，将 $U_d$ 分别作用于独立的四维槽，最后将各槽与闲置参考一同测量。两类间的 $1760$ 个有序对遍及全部 $143$ 个非恒等射影相对门。平行查询最少需三次，此时闲置参考的最小维数为四。记 $C_a(q)=aq\bar a$、$h=(1+i+j+k)/2$。第一槽与参考共享 $\operatorname{vec}(I)/2$，其余两槽共享 $\operatorname{vec}(C_i)/2$。将矩阵按列堆叠得到的张积态有 $16$ 个非零振幅，均为 $\pm1/4$。查询四次时，两对槽分别共享 $\operatorname{vec}(C_i)/2$ 和 $\operatorname{vec}(C_h)/2$，无需闲置参考。两种探针的精确重叠核验都给出两两正交的门输出，按 $J$ 归并即可。 [相对门类与整数重叠核验](https://github.com/the-omega-institute/trureturing-experiments/blob/80792b9f2556c03d6552e482d58df914ddd7d456/experiments/quantum-geometry/replay/robin-hurwitz-products.py#L295-L336)
+
+在 loning 的下界证明中，精确判别要求每个非恒等相对门的重叠均为零，故探针有一条由 $A_4\times A_4$ 编号的正交轨道。设 $H$ 为 Hurwitz 单位群，$Z=\{\pm1\}^2\subset H\times H$，查询 $n$ 次时令 $\chi_n(\epsilon_1,\epsilon_2)=(\epsilon_1\epsilon_2)^n$。轨道张成 $\operatorname{Ind}_{Z}^{H\times H}\chi_n$，所以中心特征标为 $\chi_n$ 的每个不可约型都须以其维数为重数出现。复化载荷为 $V\boxtimes\bar V$，其中 $V$ 为 $H$ 的标准二维表示。取 $H/Q_8$ 的特征标群生成元 $\tau$。$V$ 在 $Q_8$ 上的迹为 $+2,-2$ 各一次及 $0$ 六次，在另外两个陪集上各取 $+1,-1$ 四次。计算特征标内积得 $V^{\otimes2}=1\oplus W_3$ 和 $V^{\otimes3}=2V\oplus(V\otimes\tau)\oplus(V\otimes\tau^2)$，其中 $W_3$ 为三维不可约表示。一次查询缺少 $V$ 的两个扭曲所给的奇型，两次查询缺少 $\tau,\tau^2$ 所给的偶型。三次查询时有一个双侧四维型的重数为一，故闲置参考至少须将其重数乘以四。若混合探针可精确判别，则其每个纯态分量在同一测量下也可精确判别。 [群查询的表示论方法，§4](https://arxiv.org/html/1812.09428v3#S4)
+:::

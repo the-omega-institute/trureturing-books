@@ -313,6 +313,56 @@ $$
 
 例如，达到 $z=2+i$ 所需的最小总快度是 $2\operatorname{arcosh}3$。取 $a=b=\operatorname{arcosh}3$，得 $A=2$、$B=1$，所以 $\theta=\pi/2$ 时到达该点。
 
+**用第三次 boost 闭合路径。** 在 [@thm-two-boost-wigner-image] 的极分解 $M=H O(\phi)$ 中，从左边乘上反向 boost $H^{-1}$，静止向量由单位矩阵表示。前两次 boost 将它送到 $MM^{\mathsf T}=H^2$。正定平方根 $H$ 给出唯一能将它送回单位矩阵的正定反向 boost $H^{-1}$。剩下的空间有符号转角为 $\Omega=2\phi$，沿用上文的定向。记返回快度为 $c\ge0$。正定矩阵 $H$ 的行列式为一，迹为 $2|z|$，所以其特征值为 $e^{c/2},e^{-c/2}$，且 $\cosh(c/2)=|z|$。三段快度都计入总量 $P=a+b+c$。
+
+::: {.theorem #thm-three-boost-signed-slice title="固定总快度与返回快度时的有符号转角" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.signed_slice_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.inverse_slice D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.right_tip_slice"}
+固定 $P\ge0$ 和 $c\ge0$。这样的闭合路径存在恰当且仅当 $2c\le P$。记 $C=\cosh((P-c)/2)$、$r=\cosh(c/2)$。在 $2c\le P$ 时，可达的有符号转角恰为满足下式的 $\Omega$。
+$$
+|\Omega|\le 2\arccos\!\left(\frac{r^2+C}{(C+1)r}\right).
+$$
+若 $2c<P$，令 $x=r\cos(\Omega/2)$、$y=r\sin(\Omega/2)$，并记
+$$
+D=x-\frac{y^2}{C-x},\qquad d=2\operatorname{arcosh}D,\qquad
+A=\frac{C+D}{2},\quad B=\frac{C-D}{2}.
+$$
+前两段快度为 $(P-c+d)/2$ 和 $(P-c-d)/2$，顺序可交换。由 $\cos\theta=(x-A)/B$ 和 $\sin\theta=y/B$ 唯一确定相对方向，角度相差 $2\pi$ 视为同一方向。若 $2c=P$，则 $\Omega=0$，且可任意分配 $P-c$。前两次 boost 都非零时必须同向，其中一次为零时夹角任意。
+:::
+
+::: {.proof #pf-three-boost-signed-slice}
+左乘 $H^{-1}$ 后只剩自旋转动 $O(\phi)$。在圆 $x^2+y^2=r^2$ 上，[@thm-two-boost-rapidity-disk] 的圆盘条件化为 $(C+1)x\ge r^2+C$。前两次 boost 的快度满足 $P-c=a+b\ge0$。在此前提下，圆与圆盘相交恰当且仅当 $r\le C$。由于 $c/2$ 和 $(P-c)/2$ 都非负，$\cosh$ 的单调性给出等价条件 $2c\le P$。可达圆弧给出所述角度区间。若 $r<C$，则 $x<C$，圆盘的反解公式恢复 $D$，此时 $B>0$，再代回圆的参数式即可确定方向。若 $r=C$，交集只剩圆盘右端点，其方向条件直接适用。若返回快度为零而 $P>0$，同一反解给出 $D=1$、$a=b=P/2$ 和 $\theta\equiv\pi\pmod{2\pi}$。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-three-boost-total-rotation title="固定总快度时的最大转角" lean="D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.total_interval D5/S3/Geometry/Lorentz/ClosedThreeBoostWigner.endpoint_equality"}
+固定 $P\ge0$ 时，可达转角填满 $[-\Omega_*,\Omega_*]$，其中
+$$
+\Omega_*=2\arccos\!\left(\frac{3R^2-1}{2R^3}\right)
+=4\arctan\!\sqrt{\tanh(P/4)\tanh^3(P/12)},\qquad R=\cosh(P/6).
+$$
+若 $P>0$，达到任一端点恰当且仅当 $a=b=c=P/3$。固定 $c=P/3$ 也已能实现所有中间转角。若 $P=0$，三段快度与转角都是零。
+:::
+
+::: {.proof #pf-three-boost-total-rotation}
+令 $T=P/2$、$u=c/2$。固定返回快度时，角度界中的反余弦自变量为
+$$
+F(u)=\frac{\cosh^2 u+\cosh(T-u)}{(1+\cosh(T-u))\cosh u},
+\qquad 0\le u\le T/2 .
+$$
+当 $P>0$ 时，对 $F$ 求导并分解得
+
+$$
+F'(u)=\frac{\sinh u\,\sinh((3u-T)/2)\,\sinh T}
+{2\cosh^2 u\,\cosh^3((T-u)/2)} .
+$$
+
+在区间内部，导数的符号由 $\sinh((3u-T)/2)$ 决定。因此 $F$ 仅在 $u=T/3$ 取最小值。此时两个端点转角落在前两次 boost 的相位圆盘边界，反解给出 $D=1$，故 $a=b$。将 $u=T/3$ 代入得 $F=(3R^2-1)/(2R^3)$。再用反余弦的半角恒等式和 $x=P/12$ 处的 $\tanh(3x)=(3\tanh x+\tanh^3 x)/(1+3\tanh^2 x)$，即得反正切形式。 完整证明由 Lean 内核检查。
+:::
+
+快度三角形的双曲面积给出转角的绝对值（Rhodes 与 Semon，式（113b））。[^rhodes-semon-wigner] 固定周长 $P$ 时，等边三角形的面积最大（Hirsch 等，命题 3.7）。[^hirsch-hyperbolic-polygons]
+
+[^rhodes-semon-wigner]: Rhodes, John A., and Mark D. Semon. 2004. “Relativistic Velocity Space, Wigner Rotation, and Thomas Precession.” *American Journal of Physics* 72 (7), 943–960. [10.1119/1.1652040](https://doi.org/10.1119/1.1652040).
+
+[^hirsch-hyperbolic-polygons]: Hirsch, Jack, Kevin Li, Jackson Petty, and Christopher Xue. 2021. “Certain Hyperbolic Regular Polygonal Tiles are Isoperimetric.” *Geometriae Dedicata* 214, 65–77. [10.1007/s10711-021-00605-2](https://doi.org/10.1007/s10711-021-00605-2).
+
 ## 17.4 世界线分段与固有时 {#sec-proper-time-segments}
 
 在工程检验与公理化文献中，[@prop-null-cone-rigidity] 常被表述为存在性推论：只要二次型 $S$ 在闵可夫斯基零锥上恒为零，就必然存在某个实标量因子 $f \in \mathbb{R}$，使 $S$ 等于 $\operatorname{minkowski}_d$ 的 $f$ 倍。
@@ -392,6 +442,28 @@ $$
 :::
 
 在前面的两段例子中，$T=10$、$a=0$、$s=9/25$。两段的速率都是 $3/5$，积累的固有时达到上界 $8$。要达到下界，可以静止 $32/5$ 个坐标时间单位，再沿两个相反方向各走一段时长为 $9/5$ 的光速路径。总位移仍为零，速率平方的平均值仍为 $9/25$。只有静止段积累固有时，结果为 $32/5$。若始终静止，十个单位的坐标时全都计入固有时，此时 $s=0$。
+
+同样的速度矩还决定了达到每个固有时所需的最少段数。
+
+::: {.theorem #thm-worldline-minimal-legs title="固定速度矩所需的最少因果段数" lean="D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.one_leg_iff D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.two_leg_range D5/S3/Geometry/Lorentz/WorldlineProperTimeMinimalLegs.three_legs_below"}
+只计正时长段。设 $a^2\le s\le1$，记 $U=\sqrt{1-s}$。只用一段当且仅当 $s=a^2$ 且 $\tau/T=U$。此时加权速度方差为零，每条实现这两个矩的路径在所有正时长段上都以速度 $m$ 行进。若 $a^2<s$，最少用两段的归一化固有时恰好是 $[H,U]$，其中
+
+$$
+H=(1-a)\sqrt{\frac{1-s}{1-2a+s}}.
+$$
+
+在 $a^2<s$ 时，若 $L(a,s)\le \tau/T<H$，最少用三段。两段和三段都可以取共线速度。
+:::
+
+::: {.proof #pf-worldline-minimal-legs}
+设两段的速率为 $u\le v$，把较快一段的时长占比记为 $p$。反三角不等式给出 $pv-(1-p)u\le a$，从而 $s=uv+(v-u)(pv-(1-p)u)\le a+(1-a)u$。当 $a<s<1$ 时，这把较慢一段的速率也推到了 $(s-a)/(1-a)$ 以上。记 $r=(s-a)/(1-a)$。两个钟速因子都不超过 $\sqrt{1-r^2}$，而它们的平方的加权平均是 $1-s$。除以 $\sqrt{1-r^2}$，得到 $\tau/T\ge H$。当 $s\le a$ 时，前面的下端点已经是 $H$。当 $s=1$ 时，所有正时长段都是光速段，固有时为零。
+
+取单位方向 $e$ 使 $m=ae$。令 $V=s-a^2$，取沿 $e$ 的有符号速度 $a+b$ 与 $a-V/b$，给前者时长占比 $V/(V+b^2)$。当 $b$ 从 $\sqrt{s}-a$ 变到 $1-a$，两个速度始终在 $[-1,1]$ 内，两个矩保持固定，归一化固有时连续地从 $U$ 变到 $H$。
+
+若 $L(a,s)\le\tau/T<H$，此时 $a<s<1$。取 $0\le t<r$ 使 $(1-s)/\sqrt{1-t^2}=\tau/T$，把占比 $w=(1-s)/(1-t^2)$ 分给速度 $-te$，再把剩余时长以 $(1-w\pm(a+wt))/2$ 分给速度 $\pm e$。三段时长都为正，其均速是 $m$，速率平方的均值是 $s$。完整证明由 Lean 内核检查。
+:::
+
+在上面的往返例子中，$a=0$、$s=9/25$。两段的最短固有时是 $40/\sqrt{34}$，由一段光速行程和一段反向的慢速行程达到。$32/5$ 的例子低于这条界，确实需要三段。
 
 ::: {.viz src="rapidity-lightcone" preset="twins" height="500"}
 **折线 4 + 4 = 8，静止 10。** 折返点 $A$ 从 $(5, 0)$ 移到 $(5, 3)$：青色折线上的刻度从 10 个减到 8 个（每段 4 个），白色粗线（静止世界线）始终 10 个；去程的每个刻度都落在以 $O$ 为心的一条淡青色双曲线上。

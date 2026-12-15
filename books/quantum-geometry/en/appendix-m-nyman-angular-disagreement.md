@@ -1,0 +1,312 @@
+# Angular Branch Disagreement at a Moving Cap
+
+On $|tb|<1$, the signed sine has two distinct inverse angles on the full circle. At a finite threshold the Hessian can test each angle separately. A branch contributes only when its restored sample satisfies the original depth and Hessian conditions.
+
+::: {.theorem #thm-app-m-nyman-contact-signed-density title="Exact signed density at a finite threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSignedDensity.moving_cap_contact_signed_density"}
+Use $t>0$, weights $(1,0,t^5)$, a cap $c\in[0,1]$, and a unit reference direction $d_0$. Restrict the original depth and angle measure to $H<L$, where $L$ is a real threshold, and read the scaled depths $(r,q)$ and $b=\det(d_0,d)/t$ for the sample direction $d$. For $|tb|<1$, restore the depths to $u=1-t(q+r)$ and $v=1-t(q-r)$. At each of the angles $\arcsin(tb)$ and $\pi-\arcsin(tb)$, set $I_+$ and $I_-$, respectively, to one when $0<u<v\le1$ and $H<L$, and to zero otherwise. The unnormalized pushforward has Lebesgue density in $(r,q,b)$
+
+$$
+\frac{2t^3}{\sqrt{1-(tb)^2}}(I_++I_-)
+$$
+
+on $|tb|<1$, with density zero elsewhere. When the conditioning mass is positive and finite, dividing by it gives the conditional density.
+:::
+
+::: proof
+The inverse depth map has absolute Jacobian $2t^2$. Split the circle at the two endpoints where $|\sin\theta|=1$, which have zero angular measure. Each open arc maps bijectively onto $|tb|<1$ and contributes the same absolute inverse derivative $t/\sqrt{1-(tb)^2}$. Apply the restriction independently on the two arcs, then add their measures. The full proof is checked by the Lean kernel.
+:::
+
+For a moving cap $c=\rho/(1-tW)$ in $[0,1]$, take $d_0=d_*$ and $L=Q+\varepsilon t^2$ to obtain the density for the conditioning in [@thm-app-m-nyman-contact-signed-joint-distribution]. The two branches can disagree for a quadratic threshold. For the unit reference direction $(1,0)$, use the quadratic form $2xy$ in direction components $(x,y)$. At $t=1$ and $b=1/2$, the two inverse directions have the same $y=1/2$ and opposite $x=\pm\sqrt3/2$, so only one passes the strict threshold $2xy<0$. For the anchored Hessian, the density formula uses its actual indicators.
+
+The two threshold decisions can also differ in the moving-cap Hessian itself. The witness uses two interior depth pairs, one of which works for the given reference direction.
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement title="Positive-volume disagreement of the inverse angles" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement.moving_cap_contact_branches_disagree"}
+Fix the radial root $\rho$ and contact split $k$ from the moving-cap law. Set $W=k$ and use cap $c=\rho/(1-tk)$ with weights $(1,0,t^5)$. For any fixed $h>0$, all sufficiently small $t>0$ have the following property for every unit reference direction $d_0$.
+
+For at least one of the two scaled depth pairs $(k,k+h)$ and $(k,k+2h)$, take the midpoint $L$ of the two directional Hessian values at the inverse angles $\arcsin(t)$ and $\pi-\arcsin(t)$, which correspond to $b=1$. Then $L>Q$, and the set of scaled samples where exactly one branch satisfies the original depth and Hessian conditions for $L$ has positive Lebesgue measure.
+:::
+
+::: proof
+Let $D_i$ be the mean diagonal minus the gap diagonal of the Hessian at the $i$th depth, and $B_i$ its mixed entry. Both $D_i$ tend to $G_0>0$. The scaled determinant $t^{-2}(D_1 B_2-D_2 B_1)$ tends to
+$$
+\frac{G_0kh\rho(-76+106\rho-72\rho^2)}{2(1-\rho)^2}<0.
+$$
+If the two reflected angles agreed at both depths, then the reference direction's mean-gap coordinates $(u,v)$ would satisfy $uv=v^2-u^2=0$, in conflict with $u^2+v^2=1$. The midpoint strictly separates the two values at a feasible interior sample. Both inequalities persist in an open neighborhood, which has positive volume. The full proof is checked by the Lean kernel.
+:::
+
+The choice of $L$ depends on the scale, reference direction and selected depth. The theorem gives no uniform lower bound on the disagreement volume.
+
+## Prescribed thresholds in the signed chart
+
+The signed density uses the branch decisions at a threshold set by the conditioning. For the moving cap at the nominal offset $W=k$, a strict bracket of that threshold by two unit-direction Hessian values at one depth already guarantees disagreement.
+
+::: {.theorem #thm-app-m-nyman-contact-prescribed-branch-disagreement title="Positive-volume disagreement at a prescribed threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement"}
+Fix the radial root and associated contact split $k$. Use $W=k$, cap $c=\rho/(1-tk)$, and weights $(1,0,t^5)$. There is a number $\beta>0$ and a common range of sufficiently small positive $t$ with the following property for every unit reference direction $d_0$.
+
+Let $L$ be a threshold. Suppose that at a feasible depth $0<u<v\le1$, two unit directions give Hessian values strictly below and strictly above $L$. Then the set of signed samples $(r,q,b)$, with $|tb|<1$, for which exactly one of the angles $\arcsin(tb)$ and $\pi-\arcsin(tb)$ passes the depth and Hessian conditions has positive Lebesgue measure. This also holds for every $L=Q+\varepsilon t^2$ with $0<\varepsilon<\beta$.
+:::
+
+::: proof
+The depth pair can move into the strict interior while the two Hessian inequalities persist. At fixed cap the directional Hessian is real analytic in the depths. The preceding midpoint theorem gives a nonzero reflection contrast somewhere. The analytic identity theorem therefore gives a nonzero contrast in the open set of bracketing depths.
+
+At such a depth the values in the reference frame are $A+B\cos(2\theta)\pm C\sin(2\theta)$, where $C\ne0$. Write $S=B^2+C^2$ and $\ell=L-A$. The strict bracket implies $\ell^2<S$. Choosing $x=\ell B/S$ and $y=\sqrt{1-x^2}$ gives $C^2 y^2-(\ell-Bx)^2=C^2(1-\ell^2/S)>0$. Set $x=\cos(2\theta)$, $y=\sin(2\theta)$ with $0<\theta<\pi/2$. The corresponding readout $b=\sin(\theta)/t$ has a strict crossing, which persists on an open neighborhood.
+
+At an attaining depth, the minimizing direction gives the lower bracket for $Q+\varepsilon t^2$. Its perpendicular direction has a Hessian excess bounded uniformly away from zero, which supplies the upper bracket on a common small-scale range. The full proof is checked by the Lean kernel.
+:::
+
+The same argument covers every level strictly between $Q$ and the greater directional eigenvalue at an attaining depth.
+
+## Volume at a fixed scaled excess
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-volume title="Linear volume bounds for angular branch disagreement" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume"}
+Use the radial root, nominal offset $W=k$, cap $c=\rho/(1-tk)$ and weights $(1,0,t^5)$. For each sufficiently small fixed $\varepsilon>0$ and all sufficiently small $t>0$, the capped infimum $Q$ is attained. For every attaining reference direction, let $E_{t,\varepsilon}$ be the set in the signed chart $|tb|<1$ where exactly one inverse angle satisfies the depth and Hessian conditions at $L=Q+\varepsilon t^2$. The depth conditions are $0<r\le q$ and $t(r+q)<1$, with actual depths $(1-t(q+r),1-t(q-r))$. Its Lebesgue volume in $(r,q,b)$ satisfies $c_\varepsilon t\le\operatorname{vol}(E_{t,\varepsilon})\le C_\varepsilon t$ for positive constants $c_\varepsilon,C_\varepsilon$.
+:::
+::: proof
+Subtract $Q$ and divide by $t^2$ at each depth. The common even term is $P(b)=a+d b^2$ with $d$ uniformly positive on the localized depths. The opposite odd terms are bounded coefficients times $t b\sqrt{1-(tb)^2}$. Disagreement is within $O(t)$ of the roots of $P(b)=\varepsilon$, or within $O(t)$ of zero if there are no real roots. On a strictly feasible depth patch, the margin $\varepsilon-P(0)$ and the absolute odd coefficient have positive lower bounds and $d$ has a finite upper bound. The positive crossing is separated from zero and has a disagreement interval of length bounded below by a positive constant times $t$. Integrating the slices gives the bounds. Either sign of an attaining direction gives the same gates.
+:::
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-coefficient title="Leading coefficient of the disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient"}
+In the same model, choose any attaining reference direction at each sufficiently small $t$. Put $A=\operatorname{anchorScaleCoefficient}(\rho,1)$, $D=\operatorname{radialCoefficient}(\rho,\rho,1)$, $B=\operatorname{leadingGap}(\rho,1)$ and $G_0=\operatorname{jointSeparation}(\rho,(0,k,k))$. Write $F(r,q)=A(r^2-k^2)+D(q-k)^2+B/r^3-B/k^3$ and $c_0(r,q)=-r\rho(q-k)(-76+106\rho-72\rho^2)/(2(1-\rho)^2)$. For each sufficiently small fixed $\varepsilon>0$, every such choice yields the same positive limit
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon})}{t}
+=\int_{\{0<r\le q,\ F(r,q)<\varepsilon\}}\frac{4|c_0(r,q)|}{G_0}\,dr\,dq>0.
+$$
+If $f_{t,\varepsilon}(r,q)$ is the Lebesgue measure of $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ divided by $t$ and $f_\varepsilon$ is the integrand extended by zero, then $f_\varepsilon$ is integrable, $f_{t,\varepsilon}$ is integrable for all sufficiently small $t>0$, and $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$.
+:::
+::: proof
+At feasible depths where the limiting margin $\varepsilon-F$ is positive, the squared threshold equation is quadratic in $b^2$. Subtracting the positive square roots of its endpoints yields the positive-side width, and its reflection supplies the other half. The total width divided by $t$ tends to $4|c_0|/G_0$. A negative limiting margin makes both tests fail eventually. The equality level $F=\varepsilon$ has at most two $q$-values for each $r>0$ because $D>0$, so it has zero depth measure. Uniform localization and the linear width bound allow dominated convergence for both the slice lengths and their absolute errors. The lower volume bound gives strict positivity.
+:::
+
+Here $\varepsilon$ is fixed as $t\downarrow0$, and volume uses Lebesgue measure in the signed chart.
+
+## Small-excess behavior of the coefficient
+
+::: {.theorem #thm-app-m-nyman-contact-branch-small-excess title="Small-excess asymptote of the disagreement coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchSmallExcess.moving_cap_branch_disagreement_small_excess"}
+Let $K(\varepsilon)$ be the depth integral in [@thm-app-m-nyman-contact-branch-disagreement-coefficient], with the same radial root, $A$, $k$ and $G_0$. Then
+$$
+\lim_{\varepsilon\downarrow0}\frac{K(\varepsilon)}{\varepsilon^{3/2}}
+=\frac{16k}{3G_0\sqrt{5A}}>0.
+$$
+:::
+::: proof
+The stationary identity $2Ak^5=3B$ factors the radial part of $F$ as $A(r-k)^2$ times $1+(6kr^2+4k^2r+2k^3)/(3r^3)$. This factor is at least one on $r>0$ and tends to five at $k$. The radial-root equation also gives $|c_0(r,q)|=2Dr|q-k|$ on $r>0$.
+
+Set $r=k+\sqrt{\varepsilon}\,u$, $q=k+\sqrt{\varepsilon}\,v$. The area factor is $\varepsilon$, and $|q-k|=\sqrt{\varepsilon}\,|v|$. The scaled support lies in a fixed rectangle by the quadratic bound. Its indicators converge off the ellipse boundary, which has zero area. Dominated convergence then gives $8Dk/G_0$ times the integral of $|v|$ over $u\le v$, $5Au^2+Dv^2<1$. The map $(u,v)\mapsto(-u,-v)$ preserves the weight and interchanges the two halves. Integrating over $v$ at fixed $u$ gives $(1-5Au^2)/D$ on the full ellipse. Integrating this over $|u|<1/\sqrt{5A}$ and taking half yields $2/(3D\sqrt{5A})$.
+:::
+
+In the volume interpretation, first take $t\downarrow0$ at each fixed $\varepsilon>0$, then take $\varepsilon\downarrow0$. The behavior along varying thresholds $\varepsilon=\varepsilon(t)$ requires a joint estimate.
+
+## Joint limit of the disagreement volume
+
+The fixed-excess coefficient takes the small-scale limit first. When the excess also shrinks, the distance from the actual minimizing depth to the depth boundary can be comparable to the radius of the shrinking sublevel.
+
+::: {.theorem #thm-app-m-nyman-contact-joint-branch-limit title="The rate-dependent disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchJointLimit.nominal_joint_branch_limit"}
+Use the same radial root, nominal offset $W=k$, weights $(1,0,t^5)$, and signed-chart set $E_{t,\varepsilon}$, with a reference direction attaining $Q$ for all sufficiently small positive $t$. Let $s(t)=\sqrt{\varepsilon(t)}>0$ tend to zero and write $M=W_*'(0)<0$ for the contact slope. If $t/s(t)\to L<\infty$, then
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^3}
+=\frac{8Dk}{G_0}\int_{\{5Au^2+Dv^2<1,\ u-v\le(-M)L\}} |v|\,du\,dv.
+$$
+At $L=0$, the limit is $16k/(3G_0\sqrt{5A})$. If $t/s(t)\to+\infty$, or if $(-M)L\ge\sqrt{1/(5A)+1/D}$, the full ellipse contributes and the limit is $32k/(3G_0\sqrt{5A})$.
+:::
+
+::: proof
+Center the scaled depths at a minimizer $(r_*,q_*)$ and write $(r,q)=(r_*,q_*)+s(u,v)$. The depth condition $r\le q$ becomes $u-v\le(q_*-r_*)/s$, with $(q_*-r_*)/t\to-M$. At feasible centered depths, evaluate the Hessian in the reference direction, subtract $Q$, and divide by $t^2s^2$. The quotient tends to $5Au^2+Dv^2$. The mixed Hessian entry vanishes at the reference depth, and its centered difference quotient with divisor $t^2s$ tends to $2Dkv$.
+
+The exact reflected slice width divided by $ts$ tends to $8Dk|v|/G_0$ inside the clipped sublevel. The slices vanish in the limit off the sublevel and its boundary. A fixed ball contains their rescaled depth support, and a uniform bound on the normalized widths gives dominated convergence. The depth Jacobian contributes $s^2$. Central inversion splits the weight equally at $L=0$. The maximum of $u-v$ on the closed ellipse is $\sqrt{1/(5A)+1/D}$, which gives the saturation threshold. The volume is the same for either sign of the minimizing direction.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The joint result uses the nominal offset $W=k$. Along rates with $L=0$ it recovers the constant from [@thm-app-m-nyman-contact-branch-small-excess], while the faster-shrinking-excess regime with $L=+\infty$ gives twice that constant.
+
+## Finite relative rates for the moving offset
+
+Let the offset $W(t)$ vary with scale, giving the moving cap $c(t)=\rho/(1-tW(t))$. The local contact threshold $W_*$ is twice continuously differentiable at zero and satisfies $W_*(0)=k$. For positive scales sufficiently near $(0,k)$, the Hessian infimum $Q$ is attained. All minimizers share the same restored depth pair, whose upper depth equals 1 exactly when $W\le W_*(t)$.
+
+::: {.theorem #thm-app-m-nyman-contact-finite-relative title="Disagreement volume at a finite relative contact rate" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchFiniteLimit.finite_relative_branch_limit"}
+Fix the same radial root and weights $(1,0,t^5)$. Let $E_{t,s^2}$ be the disagreement set of the two strict gates at threshold $Q+s^2t^2$ in signed coordinates. Suppose $W(t)\to k$, $s(t)>0$, $s(t)\to0$, and $(W(t)-W_*(t))/s(t)\to L\in\mathbb R$. Write $H=5A$, $a=HD/(H+D)$, and $x_+=\max(0,x)$. For every eventually attaining reference direction,
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,s^2})}{t\,s^3}
+=\frac{8Dk}{G_0}\int_{\{u-v\le L_+,\ Hu^2+Dv^2+2a(-L)_+(v-u)<1\}}|v|\,du,dv.
+$$
+Volume means Lebesgue measure in the signed chart.
+:::
+
+::: proof
+Center at the actual minimizing depth and set $(r,q)=(r_*,q_*)+s(u,v)$. The rescaled gap $(q_*-r_*)/s$ tends to $L_+$ and the rescaled contact multiplier $\mu/s$ tends to $2a(-L)_+$. The two estimates use the same threshold because each characterizes contact by the upper depth of the actual minimizer equaling 1. Complementarity $\mu(q_*-r_*)=0$ reduces the multiplier term to $\mu s(v-u)$. The centered change in the mixed entry divided by $t^2s$ tends to $2Dkv$. Away from the null cut line and energy boundary, the exact reflected slice width divided by $ts$ tends to $8Dk|v|/G_0$ inside the region and to zero outside. The depth change of variables contributes $s^2$. Uniform bounds on the rescaled depth support and normalized slice width give dominated convergence.
+
+The full proof is checked by the Lean kernel.
+:::
+
+At $L=0$ the region is the half ellipse and recovers the corresponding constant in [@thm-app-m-nyman-contact-joint-branch-limit]. A finite $L>0$ moves the cut outward. For finite $L<0$ the contact multiplier shrinks the sublevel set on the feasible side.
+
+## Disagreement volume far above the moving contact threshold
+
+::: {.theorem #thm-app-m-nyman-contact-unbounded-inactive title="The full ellipse limit in the inactive regime" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchInactiveLimit.unbounded_inactive_branch_limit"}
+Keep the same radial root, weights $(1,0,t^5)$, moving cap $\rho/(1-tW(t))$, and signed disagreement set $E_{t,s^2}$. Let $t\downarrow0$, $W(t)\to k$, and $s(t)\to0$ with $s(t)>0$ eventually. If $(W(t)-W_*(t))/s(t)\to+\infty$, then for every eventually attaining Hessian reference direction,
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,s^2})}{t\,s(t)^3}
+=\frac{32k}{3G_0\sqrt H},\qquad H=5A.
+$$
+Both strict gates use the threshold $Q+s^2t^2$. Volume means Lebesgue measure in the signed chart.
+:::
+
+::: proof
+The depth gap at the actual minimizer tends to positive infinity in units of $s$, and the contact multiplier is eventually zero. After centering at the minimizer and scaling by $s$, each fixed depth pair is eventually feasible. Away from the unit energy boundary, the normalized exact slice width tends to $8Dk|v|/G_0$ inside the full ellipse $Hu^2+Dv^2<1$ and to zero outside. Uniform support and width bounds justify taking the limit under the integral. The integral of $|v|$ over the full ellipse is $4/(3D\sqrt H)$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+## Disagreement volume far below the moving contact threshold
+
+Below the contact threshold, a setback much larger than $s$ makes the normal thickness shrink on its own scale.
+
+::: {.theorem #thm-app-m-nyman-contact-strongly-active title="Disagreement volume in the strongly active regime" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveLimit.strongly_active_branch_limit"}
+Keep the same radial root, weights $(1,0,t^5)$ and event $E_{t,\varepsilon}$ in signed coordinates. Let $W(t)\to k$ and $s(t)=\sqrt{\varepsilon(t)}>0$ tend to zero, and put $d(t)=W_*(t)-W(t)$. If $d(t)/s(t)\to+\infty$, then for every eventually attaining reference direction, with $H=5A$,
+$$
+\lim_{t\downarrow0}\frac{d(t)\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^4}
+=\frac{2k}{G_0H}.
+$$
+The volume uses Lebesgue measure in the signed coordinates.
+:::
+
+::: proof
+Eventually $d>0$, so the minimizing scaled depths satisfy $r_*=q_*$. Put $a=HD/(H+D)$. The contact multiplier satisfies $\mu/d\to2a$. Use $r=r_*+su$ and $q=q_*+su+(s^2/d)z$. The area factor is $s^3/d$ and feasibility is $z\ge0$. The Hessian excess in the reference direction divided by $t^2s^2$ tends to $(H+D)u^2+2az$. The rotated mixed entry vanishes at the reference depth and tends to $2Dku$ after division by $t^2s$.
+
+For $z\ge0$ and $(H+D)u^2+2az<1$, the exact reflected slice width divided by $ts$ tends to $8Dk|u|/G_0$. Outside the closure of this region it tends to zero. The boundary has area zero. The accepting gates give a common bounded support and the uniform mixed-entry estimate gives an integrable bound on the widths. Dominated convergence gives
+$$
+\frac{8Dk}{G_0}\int_{\{z\ge0,\ (H+D)u^2+2az<1\}} |u|\,du\,dz
+=\frac{2k}{G_0H}.
+$$
+
+The full proof is checked by the Lean kernel.
+:::
+
+The normal scale $s^2/d$ is smaller than the tangential scale $s$. The finite-rate limit in [@thm-app-m-nyman-contact-finite-relative] describes the regime where $d/s$ stays finite.
+
+## A uniform profile across the contact threshold
+
+Along a path, the same moving cap can be above the contact threshold at some scales and below it at others. At each scale, the relative offset determines both the position of the cut and the strength of the contact term.
+
+::: {.theorem #thm-app-m-nyman-contact-uniform-profile title="Uniform approximation of the signed disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchUniformProfile.uniform_contact_branch_profile"}
+Fix the same radial root and weights $(1,0,t^5)$. There is a local contact curve $W_*$ that is $C^2$ at zero and satisfies $W_*(0)=k$. For $(t,W)$ near $(0,k)$ with $t>0$, the Hessian infimum is attained. All attaining references share the same restored depth pair, whose upper depth equals 1 exactly when $W\le W_*(t)$. For offset $W$ and positive $s$, use the two strict gates at $Q+s^2t^2$ and let $E$ be their disagreement set in signed coordinates. Write $\kappa=(W-W_*(t))/s$, $H=5A$, $a=HD/(H+D)$ and $x_+=\max(0,x)$. Define
+$$
+\Phi(L)=\frac{8Dk}{G_0}\int_{\{u-v\le L_+,\ Hu^2+Dv^2+2a(-L)_+(v-u)<1\}} |v|\,du\,dv.
+$$
+For every $\eta>0$ there is $\delta>0$ such that whenever $0<t,s<\delta$ and $|W-k|<\delta$, every reference attaining the Hessian infimum satisfies
+$$
+(1+(-\kappa)_+)\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(\kappa)\right|<\eta.
+$$
+The volume is Lebesgue measure in the signed coordinates.
+:::
+
+::: proof
+The contact term in the integral is nonnegative on its feasible side. The quadratic terms therefore bound both coordinates in a fixed rectangle. The cut line and energy level have area zero, so dominated convergence gives continuity of $\Phi$ at finite $L$. For $L\ge\sqrt{1/H+1/D}$ the cut contains the whole ellipse and $\Phi(L)=32k/(3G_0\sqrt H)$. For $L=-\ell$ with $\ell\to+\infty$, the substitution $v=u+z/\ell$ gives the limiting region $z\ge0$, $(H+D)u^2+2az<1$ and $\ell\Phi(-\ell)\to2k/(G_0H)$.
+
+If the estimate failed, a violating sequence would have a subsequence with distinct scales tending to zero and relative offsets tending to a finite value or to one of the two infinities. The three preceding limits characterize the same contact curve by the upper depth of the minimizer. At unsampled positive scales, fill in $s=t^2$ and the offset difference $W-W_*(t)=Lt^2$ for a finite limit $L$, or $\pm t$ for the respective infinite limits. Choose a minimizing reference there. The resulting path has the same limiting regime and agrees with the samples. The corresponding volume limit and profile limit force the weighted error on the subsequence to tend to zero. In the negative tail the two limits already include the factor $-\kappa$, and the remaining factor is $1+1/(-\kappa)\to1$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+## Exact saturation and relative error
+
+::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
+For $H,D,k,G_0>0$ use the profile $\Phi$ from [@thm-app-m-nyman-contact-uniform-profile], with $a=HD/(H+D)$. If $L<M$, then
+$$
+\Phi(L)=\Phi(M)\quad\Longleftrightarrow\quad L\ge\sqrt{1/H+1/D}.
+$$
+:::
+
+::: proof
+The feasible region grows with the offset. For $L<0$, take $u=0$ and choose $v>0$ so the tilted energy lies on opposite sides of $1$ at the two offsets. For $0\le L<\sqrt{1/H+1/D}$, choose a point along $(1/H,-1/D)$ inside the ellipse and strictly between the cuts. Each choice gives an open region of positive area with nonzero density that the larger offset adds. At and beyond the cutoff both integrals cover the full ellipse.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-app-m-nyman-contact-relative-error title="Uniform relative error in the signed disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.uniform_contact_branch_relative_error"}
+Fix the same radial root and weights $(1,0,t^5)$. There is a local contact curve $W_*$ with $W_*(0)=k$ that is $C^2$ at zero. For $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, the Hessian infimum is attained. Every attaining reference has the same restored depth pair, and its upper depth equals $1$ exactly when $W\le W_*(t)$. The profile $\Phi(L)$ is positive for every real $L$.
+
+For every $\eta>0$ there is $\delta>0$ such that, for $0<t,s<\delta$ and $|W-k|<\delta$, every attaining reference satisfies
+$$
+\left|\frac{\operatorname{vol}(E)}{ts^3\Phi(\kappa)}-1\right|<\eta,
+\qquad \kappa=\frac{W-W_*(t)}{s}.
+$$
+Here $Q$ is the Hessian infimum at the current $(t,W)$. The two strict gates at $Q+s^2t^2$ define the signed disagreement set $E$. Its volume is Lebesgue measure in the signed chart.
+:::
+
+::: proof
+At each finite offset there is an open region with positive density. For offsets bounded below, monotonicity keeps the integral above the mass at the lower endpoint. At sufficiently negative offsets the limit $(-L)\Phi(L)\to2k/(G_0H)$ supplies a positive lower bound. These two bounds give a common positive lower bound for $(1+(-L)_+)\Phi(L)$. Dividing the weighted error from [@thm-app-m-nyman-contact-uniform-profile] by this normalized profile gives the relative estimate.
+
+The full proof is checked by the Lean kernel.
+:::
+
+## The deficit before saturation
+
+::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit title="Exact weighted ellipse deficit" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit"}
+Let $H,D,G_0>0$ and $k\in\mathbb R$. Set $C=\sqrt{1/H+1/D}$ and $a=HD/(H+D)$. If $1/\sqrt H\le L\le C$, then
+$$
+\Phi(C)-\Phi(L)=\frac{16k}{3G_0\sqrt{H+D}}(1-aL^2)^{3/2}.
+$$
+:::
+
+::: proof
+The omitted cap is the part of the ellipse with $u-v>L$. Every point in it has $v<0$. Indeed, $v\ge0$ would give $u>L+v\ge1/\sqrt H$, outside the ellipse. Write $p=u-v$ and $x=v+Hp/(H+D)$. The change of variables preserves area, and the ellipse becomes $ap^2+(H+D)x^2<1$. On a section with fixed $p$, the weight $|v|=Hp/(H+D)-x$ integrates to $2Hp\sqrt{1-ap^2}/(H+D)^{3/2}$. Integrate from $L$ to $C$ using $aC^2=1$, and multiply by $8Dk/G_0$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Below $1/\sqrt H$ an omitted cap can contain points with $v>0$. For $H=D=1$ and $L=3/4$, the point $(u,v)=(7/8,1/16)$ has $u-v=13/16$ and energy $197/256<1$. The sign-based slice calculation applies on the interval in the theorem.
+
+::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit-limit title="Three-halves power at saturation" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit_limit"}
+Under the same assumptions on $H,D,G_0,k$,
+$$
+\lim_{e\downarrow0}\frac{\Phi(C)-\Phi(C-e)}{e^{3/2}}
+=\frac{16k}{3G_0\sqrt{H+D}}\left(\frac{2}{C}\right)^{3/2}.
+$$
+:::
+
+::: proof
+For sufficiently small $e>0$, the exact deficit formula applies at $L=C-e$. The factorization $1-a(C-e)^2=ea(2C-e)$ gives the quotient. Continuity and $aC^2=1$ give the stated limit.
+
+The full proof is checked by the Lean kernel.
+:::
+
+## The weight sign change
+
+::: {.theorem #thm-app-m-nyman-contact-weight-sign-change title="Cubic correction below the weight sign change" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseSignChange.contact_profile_sign_change_cubic_limit"}
+For $H,D,G_0>0$ and real $k$, write $b=1/\sqrt H$, $C=\sqrt{1/H+1/D}$ and $a=HD/(H+D)$. Define the signed-cap formula $B(L)=16k(1-aL^2)^{3/2}/(3G_0\sqrt{H+D})$. Then
+$$
+\lim_{\delta\downarrow0}
+\frac{\Phi(C)-\Phi(b-\delta)-B(b-\delta)}{\delta^3}
+=\frac{8Dk}{3G_0}.
+$$
+:::
+
+::: proof
+The signed weight $-v$ gives $B(L)$ on $0\le L\le C$. Using $|v|$ adds weight $2v$ where the omitted cap has $v>0$. For $L=b-\delta$ and sufficiently small $\delta>0$, this region lies at $0<v<\delta$. Its horizontal section has width $\max\{0,b\sqrt{1-Dv^2}-(b-\delta+v)\}$. The inequalities $1-Dv^2\le\sqrt{1-Dv^2}\le1$ bound this width between the positive parts of $\delta-bD\delta^2-v$ and $\delta-v$. Integrating each bound against $v\,dv$ gives $(\delta-bD\delta^2)^3/6$ and $\delta^3/6$. After division by $\delta^3$ both bounds tend to $1/6$. The additional factor is $16Dk/G_0$ from the weight $2v$ and the profile normalization.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The same positive-height slices give the error throughout $0\le L\le b$. The intersection of the cut with the ellipse boundary determines where the slices vanish.
+
+::: {.theorem #thm-app-m-nyman-contact-exact-weight-correction title="Exact correction for a nonnegative cut below the sign threshold" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseExactCorrection.contact_profile_exact_positive_correction"}
+Keep $H,D,G_0>0$, $k\in\mathbb R$, and $a,b,C,B$ as above. For $0\le L\le b$ define
+$$
+V=\frac{\sqrt{H+D-HD L^2}-HL}{H+D}.
+$$
+Then
+$$
+\Phi(C)-\Phi(L)-B(L)
+=\frac{16Dk}{G_0}
+\left[
+\frac{b}{3D}\bigl(1-(1-DV^2)^{3/2}\bigr)-\frac{LV^2}{2}-\frac{V^3}{3}
+\right].
+$$
+:::
+
+::: proof
+The energy $H(L+v)^2+Dv^2$ is strictly increasing for $v\ge0$ and equals $1$ at $v=V$. The omitted horizontal section with $v>0$ has positive width exactly for $0<v<V$, and its width there is $b\sqrt{1-Dv^2}-L-v$. Integrate $v$ times this width from $0$ to $V$ and multiply by $16Dk/G_0$. At $L=b$ the positive-height region is empty, so the correction vanishes. At $L=0$ the correction is $16k(b-1/\sqrt{H+D})/(3G_0)$, in agreement with the weighted half-ellipse mass. The formula uses the untilted ellipse throughout $0\le L\le b$.
+
+The full proof is checked by the Lean kernel.
+:::

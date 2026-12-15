@@ -355,6 +355,230 @@ Convexity gives $F(z_*)-\mu u\le V(u)$ by the supporting plane and complementary
 
 The perturbation varies only the affine constraint. A change in the physical cap also varies the profile and requires its parameter derivative. The multiplier interpretation is the local sensitivity relation in Boyd and Vandenberghe, §5.6.3. [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
 
+### Value derivative under a moving cap
+
+Fix a positive scale $t$ and keep the weights $(1,0,t^5)$. Vary the cap $c=\rho/(1-tW)$. Let $\widehat Q(t,c)$ be the infimum of the normalized directional Hessian over $0<u<v\le1$ and Euclidean unit directions, and write $Q(t,W)=\widehat Q(t,\rho/(1-tW))$. The reduced profile is $F_{t,W}$ and $D_0(c,m)$ denotes the diagonal curvature.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-value-derivative title="Derivative of the attained value with respect to the cap" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapDerivative.moving_cap_hessian_value_derivative"}
+At a radial root, for $(t,W)$ sufficiently near $(0,k)$ with $t>0$, the infimum is attained and all attaining samples have the same scaled depth pair $z_*$. At fixed $t$, the two-sided derivatives satisfy
+$$
+\partial_W Q(t,W) =
+\frac{5tD_0(\rho,1)}{(1-tW)^6}
++t^2\partial_W F_{t,W}(z_*),
+\qquad
+\partial_c\widehat Q(t,c)=\frac{\rho}{tc^2}\,\partial_W Q(t,W).
+$$
+The profile derivative holds $z_*$ fixed. Both derivatives exist at $W=W_*(t)$.
+:::
+
+::: proof
+The localization and reduction put the minimizing depths for nearby offsets in a common compact subset $K$ of $r\le q$. The smooth profile is strictly convex there. Compactness and uniqueness give continuity of the minimizing pair. With $z_w$ denoting that pair at offset $w$, the minimized profile increment from $W$ to $w$ lies between $F_{t,w}(z_w)-F_{t,W}(z_w)$ and $F_{t,w}(z_W)-F_{t,W}(z_W)$. Joint continuity of the partial derivative gives the same linear term with error $o(|w-W|)$ in both bounds. This is the compact-choice-set envelope argument of Milgrom and Segal, Corollary 4. [Envelope Theorems for Arbitrary Choice Sets](https://milgrom.people.stanford.edu/wp-content/uploads/2002/03/Envelope-Theorems.pdf#page=11)
+
+The exact reduction adds $D_0(c,1-tW)=D_0(\rho,1)/(1-tW)^5$ to $t^2$ times the minimized profile. Differentiating this identity and using $W=(1-\rho/c)/t$ gives both formulas.
+:::
+
+This cap variation holds the normalized constraint $r\le q$ fixed and changes the profile and the diagonal curvature. The constraint-relaxation derivative in the preceding theorem holds the profile fixed and varies $r-q\le u$. The cap derivative here applies within the local radial-root regime at fixed positive $t$.
+
+### Second derivatives at contact
+
+Let $W_*(t)$ denote the contact threshold, $s(t,W)$ the free stationary depth pair, and $Q(t,W)$ the attained Hessian value from the preceding theorem. Evaluate the depth Hessian $H=(h_{ij})$ of $F_{t,W}$ and the free branch derivative $v=\partial_W s$ at $W=W_*(t)$.
+
+::: {.theorem #thm-app-m-nyman-moving-cap-curvature-jump title="Second-derivative jump of the Hessian value" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_curvature_jump_at_contact"}
+At a radial root, for all sufficiently small $t>0$, the left and right derivatives $L(t)$ and $R(t)$ of $\partial_W Q$ at $W_*(t)$ exist and satisfy
+$$
+L(t)-R(t)=t^2\frac{h_{11}h_{22}-h_{12}^2}{h_{11}+2h_{12}+h_{22}}(v_1-v_2)^2>0.
+$$
+Moreover $(L(t)-R(t))/t^2\to 10AD/(5A+D)$ as $t\downarrow0$, where $A$ and $D$ are the anchor scale and radial coefficients in the contact profile. Thus the first derivative exists at contact and has two distinct one-sided derivatives there.
+:::
+
+::: proof
+The localized optimizer lies on the smooth diagonal stationary branch for $W\le W_*(t)$ and on the smooth free stationary branch above it. At contact the branches agree. Put $e=(1,1)^\mathsf{T}$ and let $g=\partial_W\nabla_z F$ at their common point. Differentiating the stationarity equations gives $Hv+g=0$ and $e^\mathsf{T}(Hde+g)=0$, where $de$ is the derivative of the diagonal branch. These are the linearized equality-constrained optimality equations. [Boyd and Vandenberghe, §10.1.1](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=536)
+
+Differentiating the first-derivative formula on each branch gives $L-R=t^2g^\mathsf{T}(de-v)$. The terms from the diagonal baseline and the second partial derivative in $W$ cancel. Substitution from the two stationarity equations yields the displayed fraction. The depth Hessian tends to $\operatorname{diag}(10A,2D)$ and the free derivative tends to $(0,1)$. Since $A,D>0$, the normalized limit is positive. The full proof is checked by the Lean kernel.
+:::
+
+The jump is measured in the offset $W$ at each fixed positive $t$. The statement uses the radial-root model and the local contact regime.
+
+### Depth error about the attained minimum
+
+At positive scale the scalar recovery depths can differ from the minimizing depths. In the radial-root contact regime, keep the weights $(1,0,t^5)$ and write $z_*=(r_*,q_*)$ for the actual minimizing scaled depths, $Q$ for the joint Hessian infimum and $\mu$ for the contact multiplier in [@thm-app-m-nyman-moving-cap-multiplier]. For feasible scaled depths $z=(r,q)$ let $\widehat H(z)$ be the Hessian minimum over the unit directions at those depths. Use $A,D$ from the contact profile.
+
+::: {.theorem #thm-app-m-nyman-actual-depth-error title="Finite-scale depth error at the attained Hessian minimum" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactNearMinimizer.moving_cap_near_minimum_depth_error"}
+For every $\eta>0$ there is a depth neighborhood of $(k,k)$ and an $\alpha>0$ such that, for $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, the following hold. For feasible $z$ in the depth neighborhood, $\widehat H(z)$ is attained and
+$$
+\left|\frac{\widehat H(z)-Q}{t^2}-\mu(q-r)-5A(r-r_*)^2-D(q-q_*)^2\right|
+\le\eta\big((r-r_*)^2+(q-q_*)^2\big).
+$$
+For every feasible sample of value $H<Q+\alpha t^2$, with any unit direction, the excess satisfies
+$$
+\frac{H-Q}{t^2}\ge \mu(q-r)+(5A-\eta)(r-r_*)^2+(D-\eta)(q-q_*)^2.
+$$
+:::
+
+::: proof
+The exact reduction over directions expresses $(\widehat H(z)-Q)/t^2$ as the reduced profile difference. Stationarity along the constraint and complementary slackness give the first variation $\mu(q-r)$. The depth Hessian converges to $\operatorname{diag}(10A,2D)$, so the Hessian deviation along the segment joining the two depth pairs gives a uniform bound on the Taylor remainder. [Boyd and Vandenberghe, §9.1.2](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=473)
+
+The finite-scale localization estimate [@thm-app-m-nyman-finite-scale-localization] places low-excess samples in the depth neighborhood. Near contact the scalar minimum stays positive, so a fixed sufficiently small $\alpha$ suffices. Minimization over unit directions gives the lower bound for each original sample. The full proof is checked by the Lean kernel.
+:::
+
+Choose $\eta<\min(5A,D)$ to bound the squared depth error by the normalized Hessian excess. The multiplier term also bounds the slack $q-r$ when the cap is active and $\mu>0$. Along the active boundary this term vanishes, while the quadratic error still controls the tangential displacement. The result applies near contact at a radial root for the specified weights.
+
+### Joint depth and direction error
+
+At the same cap and positive scale, fix a joint minimizer with scaled depths $z_*=(r_*,q_*)$ and unit direction $d_*$. For a sample direction $d$, set $b=\det(d_*,d)/t$. The squared quantity $b^2$ is the squared sine of the angle to the minimizing line divided by $t^2$. Let $G_0$ be the positive zero-scale limit of the difference between the mean and half-gap diagonal entries of the directional Hessian at contact.
+
+::: {.theorem #thm-app-m-nyman-actual-joint-error title="Joint depth and direction error at the attained Hessian minimum" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactJointDirection.moving_cap_joint_depth_direction_error"}
+For each $\eta>0$, there exist $R,\alpha>0$ and a fixed depth neighborhood $\max(|r-k|,|q-k|)<R$. For $(t,W)$ sufficiently near $(0,k)$ with $t>0$, there is an attained minimum $(z_*,d_*)$ with contact multiplier $\mu$. For $z=(r,q)$ in this neighborhood with $r\le q$, the reconstructed depths $(1-t(q+r),1-t(q-r))$ are feasible. For every unit direction $d$, the actual Hessian value $H$ there satisfies
+$$
+\left|\frac{H-Q}{t^2}-\mu(q-r)-5A(r-r_*)^2-D(q-q_*)^2-G_0b^2\right|
+\le\eta\big((r-r_*)^2+(q-q_*)^2+b^2\big).
+$$
+Every feasible sample with $H<Q+\alpha t^2$ has its scaled depths in the same neighborhood and obeys the estimate.
+:::
+
+::: proof
+At fixed depths the excess over the pointwise directional minimum equals the eigenvalue gap times the squared sine to the pointwise minimizing line. The mixed entry is $t^2$ times a smooth function, and the gap tends to $G_0>0$. The minimizing direction can be chosen as the anti-diagonal unit direction plus a smooth correction times $t^2$. At fixed $(t,W)$, moving that reference direction from $z_*$ to $z$ changes the raw determinant against $d$ by at most $Ct^2\|z-z_*\|$. Dividing by $t$ gives a bound of $Ct\|z-z_*\|$. This controls the error when the squared angular term is evaluated at $z_*$. The depth estimate and the finite-scale threshold come from [@thm-app-m-nyman-actual-depth-error]. [Zhu, Argentati and Knyazev, equation (3.1)](https://arxiv.org/abs/1207.3240)
+:::
+
+For $\eta<\min(5A,D,G_0)$ the normalized excess bounds both squared depth error and squared angular error divided by $t^2$. It also bounds $\mu(q-r)$ using the same cap multiplier. The estimate covers the radial-root contact regime with weights $(1,0,t^5)$, including both signs of the minimizing unit direction.
+
+### Volume of near-minimizing samples
+
+The joint error estimate also controls how many samples lie within a small Hessian threshold. Keep the radial root $\rho$, cap $c=\rho/(1-tW)$ and weights $(1,0,t^5)$. Write $V_{t,W}(\varepsilon)$ for the volume of feasible samples with $H<Q+\varepsilon t^2$. The measure is ordinary Lebesgue measure in the original ordered depths and arc length of total mass $2\pi$ on the unit circle.
+
+::: {.theorem #thm-app-m-nyman-contact-sublevel-volume title="Near-minimum volume across cap contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSublevelVolume.moving_cap_sublevel_volume"}
+For each relative tolerance $\eta>0$, there is a $\beta>0$ such that for $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, an attained minimizer can be chosen as in [@thm-app-m-nyman-actual-joint-error]. Let $s=q_*-r_*\ge0$ and let $\mu\ge0$ be its cap multiplier, with $\mu s=0$. Set $a=5AD/(5A+D)$. For every $0<\varepsilon<\beta$, put $w=\sqrt{\varepsilon/a}$, $\lambda=\mu w/\varepsilon$ and $\sigma=s/w$. Then
+$$
+\begin{aligned}
+V_{\rm ref}
+  &=\frac{4\pi t^3\varepsilon w}{\sqrt{(5A+D)G_0}}\,
+    J(\lambda,\sigma),&
+J(\lambda,\sigma)&=\int_{-\sigma}^{\infty}(1-v^2-\lambda v)_+\,dv,\\
+(1-\eta)_+ V_{\rm ref}&\le V_{t,W}(\varepsilon)
+  \le (1+\eta)V_{\rm ref}.
+\end{aligned}
+$$
+:::
+
+::: proof
+In the scaled depths, use the centered normal displacement $u=q-r-s$ and complete the square in the tangential displacement. This change preserves area, and the normal quadratic coefficient becomes $a$. At a fixed $u$ the tangential and angular variables fill an ellipse with area $\pi(\varepsilon-\mu u-au^2)_+/\sqrt{(5A+D)G_0}$. Substitute $u=wv$ with $u\ge-s$.
+
+The depth reconstruction has absolute determinant $2t^2$. The angular coordinate $b=\sin(\theta)/t$, measured from the minimizing direction, covers two arcs with combined density $2t/\sqrt{1-t^2b^2}$. The sublevels stay in a region where this density divided by $2t$ is uniformly close to one. The joint error estimate puts the actual sublevel between model sublevels at nearby relative thresholds. Contracting toward the minimizer preserves the feasible half-space and scales three-dimensional volume by the cube of the contraction factor. This controls the effect of changing the threshold uniformly as the multiplier and slack vary. The full proof is checked by the Lean kernel.
+:::
+
+On the active side, $\sigma=0$. If $u_0>0$ solves $u_0^2+\lambda u_0=1$, integration over $0<v<u_0$ gives $J(\lambda,0)=u_0/2+u_0^3/6$. As $\lambda\to\infty$, we have $u_0\to0$ and $\lambda u_0=1-u_0^2\to1$, so $J(\lambda,0)\sim1/(2\lambda)$. On the inactive side, $\lambda=0$. Integrating over $-\min(\sigma,1)<v<1$ gives $J(0,\sigma)=2/3+m-m^3/3$ for $m=\min(\sigma,1)$. The contact value is $2/3$, and integrating the elliptical slices over the full normal interval gives $4/3$ once $\sigma\ge1$. These factors all refer to the same radial-root model near contact. The estimate allows $t$, $W-k$ and $\varepsilon$ to approach zero together.
+
+### Conditional distribution of the slack
+
+The sublevel volume gives the total mass available for sampling. To describe where that mass lies, use the same measure and condition it on $H<Q+\varepsilon t^2$. For sampled depths $0<u_1<u_2\le1$, the scaled slack is $q-r=(1-u_2)/t$.
+
+::: {.theorem #thm-app-m-nyman-contact-slack-distribution title="Conditional slack law across cap contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution.moving_cap_slack_distribution"}
+Keep the radial root, cap, weights, and sample measure of [@thm-app-m-nyman-contact-sublevel-volume]. For each $\eta>0$ there is a $\beta>0$ such that for $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, one can choose an attaining minimizer for all $0<\varepsilon<\beta$. Write $s=q_*-r_*$, and let $\mu$ be the partial derivative of the reduced profile with respect to the scaled mean deficit $q$ at that minimizer, with $s,\mu\ge0$ and $\mu s=0$. For each such $\varepsilon$, use $a,w,\lambda,\sigma$ from [@thm-app-m-nyman-contact-sublevel-volume] at this minimizer. Let $P$ be the law of $v=(q-r-s)/w$ under the conditioned sample measure. Let $P_{\rm ref}$ have density
+$$
+\frac{(1-v^2-\lambda v)_+\mathbf 1_{\{v>-\sigma\}}}{J(\lambda,\sigma)}.
+$$
+Both normalization masses are finite and positive. For every Borel set $E\subseteq\mathbb R$,
+$$
+|P(E)-P_{\rm ref}(E)|\le\eta.
+$$
+:::
+
+::: proof
+Intersect the two comparison sublevels with the inverse image of the same event $E$. This leaves the angular sections even, so the two bounds on the angular Jacobian still apply. On the reference sublevel the elliptical slice at a given slack gives its marginal density. The normalized laws have a common lower measure obtained by dividing the lower comparison measure by the upper total mass. Apply this bound on $E$ and its complement. The relative volume estimate makes the mass of that common measure close to one even when $J(\lambda,\sigma)$ is small. The full proof is checked by the Lean kernel.
+:::
+
+The estimate holds for the specified cap and weights on either side of contact, and the event may vary with the parameters. The reference profile keeps the moving multiplier and slack, so its shape can change as the threshold decreases.
+
+### Joint distribution of the depths and signed direction
+
+Slack records one combination of the two depths. To control events that depend on both depth and direction, retain both scaled depths and measure the angle from the minimizing direction.
+
+::: {.theorem #thm-app-m-nyman-contact-signed-joint-distribution title="Joint law of depths and signed direction near contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/SignedJointDistribution.moving_cap_signed_joint_distribution"}
+Keep the radial root, cap, weights and sample measure of [@thm-app-m-nyman-contact-sublevel-volume]. For each $\eta>0$ there is a $\beta>0$ such that at each point sufficiently close to $(0,k)$ with $t>0$, one minimizer attaining $Q$ works for every $0<\varepsilon<\beta$. Its scaled depths are $(r_*,q_*)$, its unit direction is $d_*$, and its multiplier $\mu$ satisfies $\mu\ge0$, $q_*-r_*\ge0$ and $\mu(q_*-r_*)=0$.
+
+Condition on $H<Q+\varepsilon t^2$ and observe the scaled depths $(r,q)$ and the coordinate $b=\det(d_*,d)/t$, where $d$ denotes the sample direction. Let $P$ be the resulting joint law and let $P_{\rm ref}$ be normalized Lebesgue measure on the set
+
+$$
+\left\{(r,q,b)\colon r\le q,\quad
+\mu(q-r)+5A(r-r_*)^2+D(q-q_*)^2+G_0b^2<\varepsilon\right\}.
+$$
+
+Both normalization masses are finite and positive. For every Borel event $E\subseteq\mathbb R^3$, $|P(E)-P_{\rm ref}(E)|\le\eta$.
+:::
+
+::: proof
+On $|tb|<1$, reflection $\theta\mapsto\pi-\theta$ preserves the signed sine. An angular condition expressed through $b$ therefore has the same arc length on the two inverse branches. Intersect the comparison sublevels with the inverse image of the same joint event. The depth and angle Jacobians give common lower and upper measures. Contraction toward the minimizer controls the ratio of their total masses, so the normalized error remains uniform as the conditioning mass tends to zero. The full proof is checked by the Lean kernel.
+:::
+
+Joint events may depend on the sign of $b$. The reference set varies with the minimizer, multiplier and threshold. The estimate applies locally on both sides of contact for the specified cap and weights.
+
+[The two inverse angles and their disagreement volume](appendix-m-nyman-angular-disagreement.md).
+
+### Triangular limit on the active side
+
+Below the contact curve, the multiplier determines the scale at which slack is visible. Use $d=W_*(t)-W$ for the positive distance in the offset coordinate.
+
+::: {.theorem #thm-app-m-nyman-active-contact-slack-distribution title="Triangular approximation for active-cap slack" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactSlackDistribution.moving_cap_active_slack_distribution"}
+Keep the radial root, cap, weights and sample measure of [@thm-app-m-nyman-contact-slack-distribution]. Use $a=5AD/(5A+D)>0$. There is a curve $W_*$ of class $C^2$ at zero with $W_*(0)=k$. For every $\eta>0$, there is $\beta>0$ such that for $(t,W)$ sufficiently close to $(0,k)$ with $t>0$ and $d>0$, one attaining minimizer works for every $0<\varepsilon<\beta$. Its slack is zero and its multiplier satisfies $\mu\ge ad$. Condition the original sample measure on $H<Q+\varepsilon t^2$ and observe $z=\mu(1-u_2)/(t\varepsilon)$, where $u_2$ is the upper depth of the sample. Put $\lambda=\mu/\sqrt{a\varepsilon}$. For $\lambda\ge1$ the conditioning mass is finite and positive. For each Borel event $E$,
+$$
+\left|\Pr(z\in E\mid H<Q+\varepsilon t^2)
+-\int_{E\cap(0,1)}2(1-z)\,dz\right|
+\le \eta+\frac{2}{3\lambda^2}.
+$$
+The condition $\varepsilon\le ad^2$ implies $\lambda\ge1$ and bounds the error by $\eta+2\varepsilon/(3ad^2)$.
+:::
+
+::: proof
+At the same minimizing depth pair, the multiplier estimate [@thm-app-m-nyman-moving-cap-multiplier] gives $\mu\ge ad$. If $\varepsilon\le ad^2$, this gives $\lambda\ge1$ and $\lambda^{-2}\le\varepsilon/(ad^2)$. For any $\lambda\ge1$, use the dilation $z=\lambda v$. In this coordinate, the reference law of [@thm-app-m-nyman-contact-slack-distribution] has height proportional to $(1-z-z^2/\lambda^2)_+$ on $z>0$. That height is bounded above by $(1-z)_+$, and their integrals differ by at most $1/(3\lambda^2)$. Since the upper height has mass $1/2$, the normalized laws differ on each event by at most $2/(3\lambda^2)$. The physical law retains its $\eta$ error under the same change of variable. The full proof is checked by the Lean kernel.
+:::
+
+The triangular limit applies along active paths approaching contact with $\varepsilon/d^2\to0$. For general paths across contact the reference density still depends on the multiplier and slack.
+
+### Joint limit on the active side
+
+The triangular law gives the slack marginal. The full law also describes its dependence on the signed angle and the weighted depth center. A large slack leaves a smaller disk for these last two coordinates.
+
+::: {.theorem #thm-app-m-nyman-contact-active-joint-distribution title="Full joint law on the active side" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.moving_cap_active_joint_distribution D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.active_joint_reference_distance"}
+Keep the radial root, cap, weights, sample measure and conditioning of [@thm-app-m-nyman-contact-signed-joint-distribution]. There is a contact curve $W_*$ that is twice continuously differentiable at zero and satisfies $W_*(0)=k$. Near $(0,k)$ with $t>0$, attaining minimizers share a depth pair, whose upper depth equals $1$ exactly when $W\le W_*(t)$. Put $d=W_*(t)-W$, $C=5A+D$ and $a=5AD/C$. For each $\eta>0$ there are a neighborhood of $(0,k)$ and a ceiling $\beta>0$. At each point in that neighborhood with $t>0$ and $d>0$, one attaining minimizer has $r_*=q_*$ and $\mu\ge ad$ and works for every $0<\varepsilon<\beta$.
+
+Use the signed direction coordinate $b=\det(d_*,d_{\rm sample})/t$ of the signed joint law. Read the sample in the coordinates
+$$
+Z=\frac{\mu(q-r)}{\varepsilon},\qquad
+X=\sqrt{\frac C\varepsilon}\left(r-r_*+\frac D C(q-r)\right),\qquad
+Y=\sqrt{\frac{G_0}{\varepsilon}}\,b.
+$$
+Let $K_\alpha=\{(Z,X,Y):Z\ge0,\ X^2+Y^2+Z+\alpha Z^2<1\}$, with $\alpha=a\varepsilon/\mu^2$. The affine chart is bijective and multiplies volume by $J=(\mu/\varepsilon)\sqrt{C/\varepsilon}\sqrt{G_0/\varepsilon}$. It pushes the unnormalized moving reference measure forward to $J^{-1}$ times Lebesgue measure on $K_\alpha$. The actual law differs from normalized Lebesgue measure on $K_\alpha$ by at most $\eta$ on every Borel event. Its absolute probability error from normalized Lebesgue measure on $K_0$ is at most $\eta+\alpha s^2(3-s)/3$ on every Borel event, where $s=2/(1+\sqrt{1+4\alpha})$. The physical law and both reference laws have finite positive normalization masses. On the Borel event $S=K_0\setminus K_\alpha$, the clipped probability is zero, the fixed probability is $\Delta=\alpha s^2(3-s)/3$, and the physical probability belongs to $[0,\min(1,\eta)]$. The fixed probability minus the physical probability lies between $\Delta-\min(1,\eta)$ and $\Delta$. Its absolute value lies between $\max(0,\Delta-\eta)$ and $\max(\Delta,\min(1,\eta)-\Delta)$. The error is also bounded by $\eta+2\alpha/3$ and $\eta+2\varepsilon/(3ad^2)$. With $\lambda=\mu/\sqrt{a\varepsilon}$, one has $\alpha=\lambda^{-2}$ and $\lambda\ge1$ exactly when $\varepsilon\le\mu^2/a$. In particular, $\varepsilon\le ad^2$ gives $\lambda\ge1$.
+:::
+
+::: proof
+The affine change of coordinates maps the moving reference region onto $K_\alpha$. Its constant Jacobian cancels when normalizing. At height $Z=z$ the slice of $K_\alpha$ is a disk of area $\pi(1-z-\alpha z^2)$ for $0\le z\le s$ and has zero area above $s$. Integrating gives $\pi s(4-s)/6$. The two normalized reference laws attain their maximum probability difference on $K_0\setminus K_\alpha$. Its probability under the fixed law is $\alpha s^2(3-s)/3$, with ratio to $\alpha$ tending to $2/3$ as $\alpha\downarrow0$. Apply the signed joint comparison on the inverse image of each event and add this reference error. The full proof is checked by the Lean kernel.
+:::
+
+### Joint law across contact
+
+The signed displacement from the contact curve can be comparable to the square root of the Hessian threshold. In this range, hold the scaled displacement fixed in the limit. On the active side the multiplier shrinks the circular cross sections. On the interior side the scaled slack exposes slices below the center plane.
+
+::: {.theorem #thm-app-m-nyman-contact-offset-joint-distribution title="Signed joint law at a finite contact offset" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOffsetJointDistribution.moving_cap_contact_offset_joint_distribution D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOffsetJointDistribution.contact_offset_reference_distance D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw.moving_cap_contact_observation_independent D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw.moving_cap_contact_offset_law_every_optimizer"}
+Keep the weights, cap and conditional sample measure of the signed joint law. Put $C=5A+D$, $a=5AD/C$, and write $s_*=q_*-r_*$ for the slack at the attaining pair. The contact curve $W_*$ is twice continuously differentiable at zero with $W_*(0)=k$. Near $(0,k)$ with $t>0$, minimizers share a depth pair whose upper depth is $1$ exactly when $W\le W_*(t)$.
+
+Along a path with $(t,W,\varepsilon)\to(0,k,0)$ and eventually $t,\varepsilon>0$, suppose $(W-W_*(t))/\sqrt{\varepsilon}\to\kappa\in\mathbb R$. For ordered sample depths $u,v$ use $r=(v-u)/(2t)$ and $q=(1-(u+v)/2)/t$, with the same scaling at the minimizing pair. Read the samples in the coordinates
+$$
+U=\sqrt{a/\varepsilon}(q-r-s_*),\qquad
+X=\sqrt{C/\varepsilon}\,\frac{5A(r-r_*)+D(q-q_*)}{C},\qquad
+Y=\sqrt{G_0/\varepsilon}\,b.
+$$
+For every tolerance $\eta>0$, an attaining minimizer exists at every sufficiently late point on the path. At those points, for every attaining minimizer and every Borel event, the conditional probability differs by at most $\eta$ from the uniform probability on
+$$
+R(c)=\{U\ge-\max(c,0),\quad X^2+Y^2+U^2+2\max(-c,0)U<1\},
+\qquad c=\sqrt a\,\kappa .
+$$
+Near $(0,k)$ with $t>0$, all minimizing directions lie on the same line. At any threshold, the unnormalized sample measure in these coordinates is independent of the attaining minimizer. All the normalization masses in this comparison are finite and positive. The largest absolute probability difference between the laws on $R(c)$ and $R(0)$ is attained by the difference of their nested domains. For $c\le0$, put $\ell=-2c$, $h=(\sqrt{\ell^2+4}-\ell)/2$. The difference is $1-h(3+h^2)/4$. For $c\ge0$, put $m=\min(c,1)$. The difference is $(3m-m^3)/(2+3m-m^3)$. Thus it vanishes at contact, equals $1/2$ for $c\ge1$, and its ratio to $|c|$ tends to $3/2$ as $c\to0$ from either side.
+:::
+
+::: proof
+Completing the square in the two depths gives the chart above. Its constant Jacobian cancels in the normalized reference. In that chart the multiplier and the slack become $\ell_\varepsilon=\mu/\sqrt{a\varepsilon}$ and $\delta_\varepsilon=s_*\sqrt{a/\varepsilon}$, with $\ell_\varepsilon\delta_\varepsilon=0$. The moving domain is $R(\delta_\varepsilon-\ell_\varepsilon/2)$. The uniform multiplier and deficit estimates identify this parameter's limit as $\sqrt a\,\kappa$. Integrating circular slices gives the two volume formulas. The regions are nested with continuous positive volumes, so their normalized probabilities converge uniformly over events. Apply the signed physical comparison before taking the limit. At the common minimizing depths, positive angular separation forces the determinant of two minimizing directions to vanish. Reversing the reference direction reverses the sample direction at the same circle parameter. Both the directional Hessian and the signed determinant are preserved, so the conditioning event and coordinate readings give the same pushforward measure. When $c<0$, using $Z=(-2c)U$ gives the active reference domain with $\alpha=(-2c)^{-2}$. The full proof is checked by the Lean kernel.
+:::
+
 ## Depth Localization Along Arbitrary Cap Paths
 
 Use $W(t)$, $P_{\mathrm{gap}}$ and the weights of [@thm-app-m-nyman-all-path-weak-gap]. Let $z(w)$ be the scalar optimizer from [@thm-app-m-nyman-optimal-profile-half-gap].
@@ -373,7 +597,7 @@ $$
 Along a subsequence with convergent offset in the extended real line, extend the cap and sample away from the chosen times by a cap in the same regime and feasible approximate minimizers. At a finite offset, the scalar optimizer is positive and continuous. When the offset tends to positive infinity, the optimizer is eventually constant. For $w<0$ the stationary equation gives $(-w)z(w)^4=3b/(2D)-(A+D)z(w)^5/D$. It follows that $(-w)^{1/4}z(w)\to(3b/(2D))^{1/4}$ as $w\to-\infty$. Thus $t z(W(t))$ is asymptotic to the subcritical length multiplied by $(3b/(2D))^{1/4}$. The three regime-specific localization results give the same relative limits. The full proof is checked by the Lean kernel.
 :::
 
-The limits apply to the oscillating cap in the relative value law and to paths that repeatedly revisit a finite offset. An explicit uniform bound on the sample errors in terms of the cap and Hessian excess remains open.
+The limits apply to the oscillating cap in the relative value law and to paths that repeatedly revisit a finite offset. The finite-scale localization theorem below gives a uniform bound on the sample errors in terms of the cap, scale and Hessian excess. See [@thm-app-m-nyman-finite-scale-localization].
 
 ## Relative Error of the Scalar Trial
 

@@ -355,6 +355,230 @@ $$
 
 这里仅扰动仿射约束。实际深度上限也进入剖面，对该上限求导还需剖面对参数的导数。乘子的这一解释对应 Boyd 与 Vandenberghe 第 5.6.3 节的局部敏感性关系。 [《凸优化》](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
 
+### 实际上限变化时的最小值导数
+
+固定正尺度 $t$，沿用权重 $(1,0,t^5)$，令上限 $c=\rho/(1-tW)$ 变化。记 $\widehat Q(t,c)$ 为归一化方向 Hessian 在深度 $0<u<v\le1$ 与欧氏单位方向上的下确界，并记 $Q(t,W)=\widehat Q(t,\rho/(1-tW))$。约化剖面记作 $F_{t,W}$，对角曲率记作 $D_0(c,m)$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-value-derivative title="达到的最小值对实际上限的导数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapDerivative.moving_cap_hessian_value_derivative"}
+在径向根处，当 $(t,W)$ 充分靠近 $(0,k)$ 且 $t>0$ 时，下确界可达到，所有达到它的样本共享同一缩放深度对 $z_*$。固定 $t$ 后，双侧导数满足
+$$
+\partial_W Q(t,W) =
+\frac{5tD_0(\rho,1)}{(1-tW)^6}
++t^2\partial_W F_{t,W}(z_*),
+\qquad
+\partial_c\widehat Q(t,c)=\frac{\rho}{tc^2}\,\partial_W Q(t,W).
+$$
+对剖面求偏导时固定 $z_*$。在 $W=W_*(t)$ 处，两个导数同样存在。
+:::
+
+::: proof
+定位与约化把相邻偏移的最优深度放在 $r\le q$ 的同一个紧子集 $K$ 内。光滑剖面在其中严格凸，紧致性和唯一性给出最优深度对的连续性。用 $z_w$ 表示偏移 $w$ 处的最优深度对，剖面最小值从 $W$ 到 $w$ 的增量夹在 $F_{t,w}(z_w)-F_{t,W}(z_w)$ 和 $F_{t,w}(z_W)-F_{t,W}(z_W)$ 之间。偏导的联合连续性给出两界相同的一阶项，误差均为 $o(|w-W|)$。这是 Milgrom 与 Segal 推论 4 中紧选择集的包络论证。 [《任意选择集上的包络定理》](https://milgrom.people.stanford.edu/wp-content/uploads/2002/03/Envelope-Theorems.pdf#page=11)
+
+精确约化式为剖面最小值乘 $t^2$，再加上 $D_0(c,1-tW)=D_0(\rho,1)/(1-tW)^5$。对该式求导，再用 $W=(1-\rho/c)/t$ 得到两个公式。
+:::
+
+改变上限时，归一化约束 $r\le q$ 固定，剖面和对角曲率随之变化。上一条定理的约束松弛导数则固定剖面并改变 $r-q\le u$。这里的上限导数适用于固定正尺度处的径向根局部区间。
+
+### 接触点的二阶导数
+
+记 $W_*(t)$ 为接触阈值，$s(t,W)$ 为自由驻点的深度对，$Q(t,W)$ 为上一条定理中的 Hessian 最小值。在 $W=W_*(t)$ 处计算剖面 $F_{t,W}$ 的深度 Hessian $H=(h_{ij})$ 与自由支的导数 $v=\partial_W s$。
+
+::: {.theorem #thm-app-m-nyman-moving-cap-curvature-jump title="Hessian 最小值的二阶导数跳跃" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_curvature_jump_at_contact"}
+在径向根处，对充分小的 $t>0$，$\partial_W Q$ 在 $W_*(t)$ 的左、右导数 $L(t)$ 与 $R(t)$ 均存在，且
+$$
+L(t)-R(t)=t^2\frac{h_{11}h_{22}-h_{12}^2}{h_{11}+2h_{12}+h_{22}}(v_1-v_2)^2>0.
+$$
+当 $t\downarrow0$ 时，$(L(t)-R(t))/t^2\to 10AD/(5A+D)$，其中 $A$ 和 $D$ 分别是接触剖面的锚点尺度系数与径向系数。故接触点有一阶导数，而一阶导数在该点的两个单侧导数不同。
+:::
+
+::: proof
+局部最优点在 $W\le W_*(t)$ 时沿光滑的对角驻点支变化，在阈值以上沿光滑的自由驻点支变化。两支在接触点重合。设 $e=(1,1)^\mathsf{T}$，$g=\partial_W\nabla_z F$ 在该点取值，对角支的导数为 $de$。对驻点方程求导得到 $Hv+g=0$ 和 $e^\mathsf{T}(Hde+g)=0$，即等式约束最优性条件的线性化。 [Boyd 与 Vandenberghe，第 10.1.1 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=536)
+
+在两支上分别对一阶导数公式求导，得到 $L-R=t^2g^\mathsf{T}(de-v)$。对角基准项与对 $W$ 的二阶偏导项相消。代入上述两个驻点方程得到分式。深度 Hessian 趋于 $\operatorname{diag}(10A,2D)$，自由支导数趋于 $(0,1)$。由 $A,D>0$ 可知归一化极限为正。 完整证明由 Lean 内核检查。
+:::
+
+跳跃是在固定正尺度 $t$ 时对偏移 $W$ 求导得到的，结论适用于径向根模型的局部接触区间。
+
+### 实际最优深度附近的误差
+
+在正尺度下，标量试探点的深度可以与实际最优深度不同。在径向根的接触区间固定权重 $(1,0,t^5)$，记 $z_*=(r_*,q_*)$ 为实际最优点的缩放深度，$Q$ 为联合 Hessian 下确界，$\mu$ 为 [@thm-app-m-nyman-moving-cap-multiplier] 的接触乘子。对可行缩放深度 $z=(r,q)$，记 $\widehat H(z)$ 为在该深度对上遍历单位方向所得的 Hessian 最小值。沿用接触剖面的系数 $A,D$。
+
+::: {.theorem #thm-app-m-nyman-actual-depth-error title="达到 Hessian 最小值的深度附近的有限尺度误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactNearMinimizer.moving_cap_near_minimum_depth_error"}
+对每个 $\eta>0$，存在 $(k,k)$ 的深度邻域和 $\alpha>0$，使得 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时有如下结论。对深度邻域内的可行 $z$，$\widehat H(z)$ 可以达到，且
+$$
+\left|\frac{\widehat H(z)-Q}{t^2}-\mu(q-r)-5A(r-r_*)^2-D(q-q_*)^2\right|
+\le\eta\big((r-r_*)^2+(q-q_*)^2\big).
+$$
+对任意单位方向的可行样本，如果 Hessian 值 $H<Q+\alpha t^2$，则
+$$
+\frac{H-Q}{t^2}\ge \mu(q-r)+(5A-\eta)(r-r_*)^2+(D-\eta)(q-q_*)^2.
+$$
+:::
+
+::: proof
+方向的精确约化把 $(\widehat H(z)-Q)/t^2$ 写成约化剖面之差。约束切向的驻点条件与互补松弛给出一阶项 $\mu(q-r)$。深度 Hessian 趋于 $\operatorname{diag}(10A,2D)$，故两深度对之间整条线段上的 Hessian 偏差给出统一的泰勒余项。 [Boyd 与 Vandenberghe，第 9.1.2 节](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=473)
+
+有限尺度定位把低超额样本放入该深度邻域。接触附近的标量最小值有正下界，因而可固定充分小的 $\alpha$。用单位方向上的最小值给原样本作下界，即得任意方向的估计。完整证明由 Lean 内核检查。见 [@thm-app-m-nyman-finite-scale-localization]。
+:::
+
+取 $\eta<\min(5A,D)$，归一化的 Hessian 超额便直接控制深度误差平方。上限有效且 $\mu>0$ 时，乘子项还控制内侧松弛量 $q-r$。沿有效边界移动时乘子项为零，二次项仍控制切向位移。结论适用于指定权重下径向根附近的接触区间。
+
+### 深度与方向的联合误差
+
+在同一上限和正尺度下，取一组联合最优解，记其缩放深度为 $z_*=(r_*,q_*)$，单位方向为 $d_*$。对样本方向 $d$，设 $b=\det(d_*,d)/t$。$b^2$ 是样本方向与最优直线的夹角正弦平方除以 $t^2$。记 $G_0$ 为接触处方向 Hessian 的均值与半间隙两条对角项之差在零尺度下的正极限。
+
+::: {.theorem #thm-app-m-nyman-actual-joint-error title="达到 Hessian 最小值时的深度与方向联合误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactJointDirection.moving_cap_joint_depth_direction_error"}
+对每个 $\eta>0$，存在 $R,\alpha>0$，深度邻域取 $\max(|r-k|,|q-k|)<R$。当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，存在达到最小值的 $(z_*,d_*)$，其接触乘子为 $\mu$。对邻域内满足 $r\le q$ 的 $z=(r,q)$，还原所得深度 $(1-t(q+r),1-t(q-r))$ 可行。对任意单位方向 $d$，该处的实际 Hessian 值 $H$ 满足
+$$
+\left|\frac{H-Q}{t^2}-\mu(q-r)-5A(r-r_*)^2-D(q-q_*)^2-G_0b^2\right|
+\le\eta\big((r-r_*)^2+(q-q_*)^2+b^2\big).
+$$
+每个满足 $H<Q+\alpha t^2$ 的可行样本，其缩放深度均在同一邻域内，并满足上述估计。
+:::
+
+::: proof
+固定深度时，方向 Hessian 超出方向最小值的部分，等于特征值间隔乘以样本方向与该深度处最优直线的夹角正弦平方。混合项是光滑函数的 $t^2$ 倍，特征值间隔趋于 $G_0>0$。最优单位方向可以选为反对角单位方向加上光滑修正的 $t^2$ 倍。固定 $(t,W)$ 时，把参考方向从 $z_*$ 移到 $z$，它与 $d$ 的原始行列式改变量至多为 $Ct^2\|z-z_*\|$。除以 $t$ 后该改变量至多为 $Ct\|z-z_*\|$，据此控制在 $z_*$ 计算角度平方项时的误差。深度估计和有限尺度阈值来自 [@thm-app-m-nyman-actual-depth-error]。见 [Zhu、Argentati 与 Knyazev，公式 (3.1)](https://arxiv.org/abs/1207.3240)。
+:::
+
+取 $\eta<\min(5A,D,G_0)$，归一化超额就同时控制深度误差平方和除以 $t^2$ 的角度正弦平方。同一上限乘子还给出 $\mu(q-r)$ 的界。结论适用于权重 $(1,0,t^5)$ 的径向根接触区间，最优单位方向的两个符号都适用。
+
+### 近最优样本的体积
+
+联合误差估计也控制低于给定 Hessian 阈值的样本体积。沿用径向根 $\rho$、上限 $c=\rho/(1-tW)$ 和权重 $(1,0,t^5)$。记 $V_{t,W}(\varepsilon)$ 为满足 $H<Q+\varepsilon t^2$ 的可行样本体积。原始有序深度对采用普通 Lebesgue 测度，单位圆采用总长为 $2\pi$ 的弧长测度。
+
+::: {.theorem #thm-app-m-nyman-contact-sublevel-volume title="跨越上限接触时的近最优体积" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSublevelVolume.moving_cap_sublevel_volume"}
+对任意相对容差 $\eta>0$，存在 $\beta>0$。当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，可按 [@thm-app-m-nyman-actual-joint-error] 选取一个达到最小值的样本。记其余量为 $s=q_*-r_*\ge0$，上限乘子为 $\mu\ge0$，且 $\mu s=0$。令 $a=5AD/(5A+D)$。对每个 $0<\varepsilon<\beta$，令 $w=\sqrt{\varepsilon/a}$、$\lambda=\mu w/\varepsilon$、$\sigma=s/w$。则
+$$
+\begin{aligned}
+V_{\rm ref}
+  &=\frac{4\pi t^3\varepsilon w}{\sqrt{(5A+D)G_0}}\,
+    J(\lambda,\sigma),&
+J(\lambda,\sigma)&=\int_{-\sigma}^{\infty}(1-v^2-\lambda v)_+\,dv,\\
+(1-\eta)_+ V_{\rm ref}&\le V_{t,W}(\varepsilon)
+  \le (1+\eta)V_{\rm ref}.
+\end{aligned}
+$$
+:::
+
+::: proof
+在缩放深度中取中心化法向位移 $u=q-r-s$，对切向位移配方。这一换元保持面积，法向二次项系数化为 $a$。固定 $u$ 后，切向和角度变量构成椭圆，其面积为 $\pi(\varepsilon-\mu u-au^2)_+/\sqrt{(5A+D)G_0}$。在 $u\ge-s$ 上代入 $u=wv$。
+
+深度重建的行列式绝对值为 $2t^2$。以最优方向为基准，角度坐标 $b=\sin(\theta)/t$ 覆盖两段圆弧，合计密度为 $2t/\sqrt{1-t^2b^2}$。在次水平集所在区域，这个密度与 $2t$ 的比一致接近一。联合误差估计把实际次水平集夹在两个相对阈值接近的模型次水平集之间。向最优解收缩保持可行半空间，三维体积乘以收缩比例的立方。这使阈值变化的相对影响在乘子和余量变化时仍能得到统一控制。完整证明由 Lean 内核检查。
+:::
+
+上限活跃时 $\sigma=0$。设 $u_0>0$ 满足 $u_0^2+\lambda u_0=1$，在 $0<v<u_0$ 积分得到 $J(\lambda,0)=u_0/2+u_0^3/6$。当 $\lambda\to\infty$ 时，$u_0\to0$ 且 $\lambda u_0=1-u_0^2\to1$，故 $J(\lambda,0)\sim1/(2\lambda)$。上限不活跃时 $\lambda=0$，令 $m=\min(\sigma,1)$，在 $-m<v<1$ 积分得到 $J(0,\sigma)=2/3+m-m^3/3$。接触处取值 $2/3$，当 $\sigma\ge1$ 时，对完整法向区间上的椭圆截面积分所得的取值为 $4/3$。这些因子都适用于同一个径向根接触模型。估计允许 $t$、$W-k$ 和 $\varepsilon$ 同时趋于零。
+
+### 松弛量的条件分布
+
+次水平集体积给出可供采样的总质量。要描述这部分质量集中在哪里，沿用同一测度，并以 $H<Q+\varepsilon t^2$ 为条件。对采样深度 $0<u_1<u_2\le1$，缩放后的松弛量为 $q-r=(1-u_2)/t$。
+
+::: {.theorem #thm-app-m-nyman-contact-slack-distribution title="跨越上限接触时的条件松弛量分布" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlackDistribution.moving_cap_slack_distribution"}
+沿用 [@thm-app-m-nyman-contact-sublevel-volume] 的径向根、上限、权重和样本测度。对每个 $\eta>0$，存在 $\beta>0$，使得当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，可选取一个达到下确界的极小点，适用于所有 $0<\varepsilon<\beta$。记 $s=q_*-r_*$，以 $\mu$ 表示约化剖面在该点对缩放平均亏量 $q$ 的偏导数，则 $s,\mu\ge0$ 且 $\mu s=0$。对每个这样的 $\varepsilon$，在此极小点按 [@thm-app-m-nyman-contact-sublevel-volume] 定义 $a,w,\lambda,\sigma$。令 $P$ 为条件样本测度下 $v=(q-r-s)/w$ 的分布。令 $P_{\rm ref}$ 的密度为
+$$
+\frac{(1-v^2-\lambda v)_+\mathbf 1_{\{v>-\sigma\}}}{J(\lambda,\sigma)}.
+$$
+两种分布的归一化质量均有限且为正。对任意 Borel 集 $E\subseteq\mathbb R$，都有
+$$
+|P(E)-P_{\rm ref}(E)|\le\eta.
+$$
+:::
+
+::: proof
+将上下两个比较次水平集都与同一事件 $E$ 的原像相交。角向截面仍然关于原点对称，因此角向雅可比的上下界继续适用。对参考次水平集，给定松弛量时的椭圆截面积给出其边缘密度。用下比较测度除以上比较测度的总质量，所得测度同时受两个归一化分布支配。在 $E$ 及其补集上使用这一界。即使 $J(\lambda,\sigma)$ 很小，相对体积估计仍保证该共同测度的总质量接近一。完整证明由 Lean 内核检查。
+:::
+
+估计适用于给定上限与权重在接触点的两侧，事件可以随参数变化。参考剖面保留了变化的乘子和松弛量，因此分布形状可以随阈值减小而变化。
+
+### 深度与有符号方向的联合分布
+
+松弛量只记录深度对的一个组合。要控制同时依赖深度和方向的事件，保留两个缩放深度，并用极小方向作为角度原点。
+
+::: {.theorem #thm-app-m-nyman-contact-signed-joint-distribution title="接触附近深度与有符号方向的联合分布" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/SignedJointDistribution.moving_cap_signed_joint_distribution"}
+沿用 [@thm-app-m-nyman-contact-sublevel-volume] 的径向根、上限、权重和样本测度。对每个 $\eta>0$，存在 $\beta>0$，使得在 $(0,k)$ 附近每个 $t>0$ 的参数点，都可选取一个达到下确界 $Q$ 的极小点，适用于所有 $0<\varepsilon<\beta$。记其缩放深度为 $(r_*,q_*)$，单位方向为 $d_*$，乘子为 $\mu$，满足 $\mu\ge0$、$q_*-r_*\ge0$ 和 $\mu(q_*-r_*)=0$。
+
+以 $H<Q+\varepsilon t^2$ 为条件，观测样本的缩放深度 $(r,q)$ 和坐标 $b=\det(d_*,d)/t$，其中 $d$ 是样本的单位方向。令 $P$ 为此条件联合分布，令 $P_{\rm ref}$ 为以下集合上的归一化 Lebesgue 测度。
+
+$$
+\left\{(r,q,b)\colon r\le q,\quad
+\mu(q-r)+5A(r-r_*)^2+D(q-q_*)^2+G_0b^2<\varepsilon\right\}.
+$$
+
+两种归一化质量均有限且为正。对每个 Borel 事件 $E\subseteq\mathbb R^3$，都有 $|P(E)-P_{\rm ref}(E)|\le\eta$。
+:::
+
+::: proof
+在 $|tb|<1$ 内，反射 $\theta\mapsto\pi-\theta$ 保持有符号正弦。因此，只通过 $b$ 表达的角度条件在两段逆像圆弧上具有相同的弧长。将任意联合事件的原像与上下比较次水平集相交，再由深度和角度的雅可比得到共同的上下测度界。向极小点收缩可控制两个总质量的比率，因此即使条件事件的总质量趋于零，归一化误差也保持一致可控。完整证明由 Lean 内核检查。
+:::
+
+联合事件可以依赖 $b$ 的符号。参考集合随极小点、乘子与阈值变化，结论适用于指定的上限和权重在接触点两侧的局部范围。
+
+[两个逆像角及其分歧体积](appendix-m-nyman-angular-disagreement.md)。
+
+### 活跃侧的三角分布极限
+
+在接触曲线下方，乘子决定了能观察到松弛量的尺度。用 $d=W_*(t)-W$ 表示偏移坐标上的正距离。
+
+::: {.theorem #thm-app-m-nyman-active-contact-slack-distribution title="上限活跃时松弛量的三角分布近似" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactSlackDistribution.moving_cap_active_slack_distribution"}
+沿用 [@thm-app-m-nyman-contact-slack-distribution] 的径向根、上限、权重和样本测度。令 $a=5AD/(5A+D)>0$。存在一条在零点为 $C^2$ 的曲线 $W_*$，满足 $W_*(0)=k$。对每个 $\eta>0$，存在 $\beta>0$，使得 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$、$d>0$ 时，可选同一个达到下确界的极小点，适用于所有 $0<\varepsilon<\beta$ 的阈值。该极小点的松弛量为零，乘子满足 $\mu\ge ad$。以 $H<Q+\varepsilon t^2$ 为条件限制原样本测度，并观测 $z=\mu(1-u_2)/(t\varepsilon)$，其中 $u_2$ 是样本的上深度。令 $\lambda=\mu/\sqrt{a\varepsilon}$。当 $\lambda\ge1$ 时，条件事件的质量有限且为正。对任意 Borel 事件 $E$，都有
+$$
+\left|\Pr(z\in E\mid H<Q+\varepsilon t^2)
+-\int_{E\cap(0,1)}2(1-z)\,dz\right|
+\le \eta+\frac{2}{3\lambda^2}.
+$$
+条件 $\varepsilon\le ad^2$ 保证 $\lambda\ge1$，并将误差控制在 $\eta+2\varepsilon/(3ad^2)$ 以内。
+:::
+
+::: proof
+对同一个极小深度对，[@thm-app-m-nyman-moving-cap-multiplier] 的乘子估计给出 $\mu\ge ad$。若 $\varepsilon\le ad^2$，由此得 $\lambda\ge1$ 且 $\lambda^{-2}\le\varepsilon/(ad^2)$。对任意 $\lambda\ge1$，用 $z=\lambda v$ 换元后，[@thm-app-m-nyman-contact-slack-distribution] 的参考分布在 $z>0$ 上的高度正比于 $(1-z-z^2/\lambda^2)_+$。这个高度由 $(1-z)_+$ 从上方控制，两个积分相差至多 $1/(3\lambda^2)$。上方高度的质量为 $1/2$，故归一化后两种分布对任意事件的概率相差至多 $2/(3\lambda^2)$。用同一换元变换实际分布，保留其 $\eta$ 误差。完整证明由 Lean 内核检查。
+:::
+
+三角分布极限适用于逼近接触点且 $\varepsilon/d^2\to0$ 的活跃侧路径。对于跨越接触点的一般路径，参考密度仍由乘子和松弛量决定。
+
+### 活跃侧的联合分布极限
+
+三角分布给出了松弛量的边缘分布。联合分布还描述松弛量与有符号角坐标、深度加权中心之间的关系。松弛量越大，后两个坐标所占的圆盘截面越小。
+
+::: {.theorem #thm-app-m-nyman-contact-active-joint-distribution title="活跃侧的完整联合分布" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.moving_cap_active_joint_distribution D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ActiveContactJointDistribution.active_joint_reference_distance"}
+沿用 [@thm-app-m-nyman-contact-signed-joint-distribution] 的径向根、上限、权重、样本测度及条件事件。存在一条在零点二阶连续可微的接触曲线 $W_*$，满足 $W_*(0)=k$。在 $(0,k)$ 附近且 $t>0$ 时，达到下确界的极小点共有同一个深度对，其较大深度恰在 $W\le W_*(t)$ 时等于 $1$。记 $d=W_*(t)-W$、$C=5A+D$、$a=5AD/C$。对每个 $\eta>0$，可选取 $(0,k)$ 的一个邻域和一个上界 $\beta>0$。在该邻域每个 $t>0$ 且 $d>0$ 的参数点，可选取一个极小点，使 $r_*=q_*$、$\mu\ge ad$，且适用于所有 $0<\varepsilon<\beta$。
+
+沿用有符号联合分布的方向坐标 $b=\det(d_*,d_{\rm sample})/t$。用下列坐标读出样本。
+$$
+Z=\frac{\mu(q-r)}{\varepsilon},\qquad
+X=\sqrt{\frac C\varepsilon}\left(r-r_*+\frac D C(q-r)\right),\qquad
+Y=\sqrt{\frac{G_0}{\varepsilon}}\,b.
+$$
+令 $K_\alpha=\{(Z,X,Y):Z\ge0,\ X^2+Y^2+Z+\alpha Z^2<1\}$，其中 $\alpha=a\varepsilon/\mu^2$。该仿射坐标变换是双射，体积因子为 $J=(\mu/\varepsilon)\sqrt{C/\varepsilon}\sqrt{G_0/\varepsilon}$。移动参考测度经此变换推前后，等于 $K_\alpha$ 上 Lebesgue 测度的 $J^{-1}$ 倍。对任意 Borel 事件，实际分布与 $K_\alpha$ 上归一化 Lebesgue 测度的概率差绝对值至多为 $\eta$，与 $K_0$ 上归一化 Lebesgue 测度的概率差绝对值至多为 $\eta+\alpha s^2(3-s)/3$，其中 $s=2/(1+\sqrt{1+4\alpha})$。实际分布和两种参考分布的归一化质量均有限且为正。在 Borel 事件 $S=K_0\setminus K_\alpha$ 上，截断参考概率为零，固定参考概率为 $\Delta=\alpha s^2(3-s)/3$，实际概率落在 $[0,\min(1,\eta)]$ 内。固定参考概率减去实际概率所得的有符号差介于 $\Delta-\min(1,\eta)$ 与 $\Delta$。差的绝对值介于 $\max(0,\Delta-\eta)$ 与 $\max(\Delta,\min(1,\eta)-\Delta)$。概率误差还以 $\eta+2\alpha/3$ 和 $\eta+2\varepsilon/(3ad^2)$ 为上界。若记 $\lambda=\mu/\sqrt{a\varepsilon}$，则 $\alpha=\lambda^{-2}$，而 $\lambda\ge1$ 等价于 $\varepsilon\le\mu^2/a$。因此 $\varepsilon\le ad^2$ 蕴含 $\lambda\ge1$。
+:::
+
+::: proof
+仿射坐标变换把移动参考区域映到 $K_\alpha$，常数雅可比在归一化时约去。在高度 $Z=z$ 处，$K_\alpha$ 的截面为圆盘，在 $0\le z\le s$ 时面积为 $\pi(1-z-\alpha z^2)$，在 $s$ 以上面积为零。对截面积积分得到 $\pi s(4-s)/6$。两种参考分布的最大概率差由差集 $K_0\setminus K_\alpha$ 取得。该差集在固定参考分布下的概率为 $\alpha s^2(3-s)/3$，它与 $\alpha$ 的比值在 $\alpha\downarrow0$ 时趋于 $2/3$。对每个联合事件的原像应用有符号联合分布比较，再加上这一参考误差。完整证明由 Lean 内核检查。
+:::
+
+### 跨越接触点的联合分布
+
+到接触曲线的有符号偏移可以与 Hessian 阈值的平方根同阶。考虑其缩放值趋向有限常数的路径。活跃侧的乘子压缩圆盘截面，内侧的松弛量在中心平面下方增添截面。
+
+::: {.theorem #thm-app-m-nyman-contact-offset-joint-distribution title="有限接触偏移下的有符号联合分布" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOffsetJointDistribution.moving_cap_contact_offset_joint_distribution D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOffsetJointDistribution.contact_offset_reference_distance D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw.moving_cap_contact_observation_independent D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw.moving_cap_contact_offset_law_every_optimizer"}
+沿用有符号联合分布的权重、上限和条件样本测度。记 $C=5A+D$、$a=5AD/C$，并记 $s_*=q_*-r_*$ 为达到下确界的深度对的松弛量。接触曲线 $W_*$ 在零点二阶连续可微，满足 $W_*(0)=k$。在 $(0,k)$ 附近且 $t>0$ 时，极小点的深度对相同，其较大深度恰在 $W\le W_*(t)$ 时等于 $1$。
+
+沿一条满足 $(t,W,\varepsilon)\to(0,k,0)$ 且最终有 $t,\varepsilon>0$ 的路径，设 $(W-W_*(t))/\sqrt{\varepsilon}\to\kappa\in\mathbb R$。对有序样本深度 $u,v$，取 $r=(v-u)/(2t)$、$q=(1-(u+v)/2)/t$，极小点的深度采用同样缩放。在下列坐标中读出样本。
+$$
+U=\sqrt{a/\varepsilon}(q-r-s_*),\qquad
+X=\sqrt{C/\varepsilon}\,\frac{5A(r-r_*)+D(q-q_*)}{C},\qquad
+Y=\sqrt{G_0/\varepsilon}\,b.
+$$
+给定任意容差 $\eta>0$，路径上充分靠近极限的每一点都存在达到下确界的极小点。在这些点上，对每个这样的极小点和每个 Borel 事件，其条件概率与下列区域上的均匀概率相差至多 $\eta$。
+$$
+R(c)=\{U\ge-\max(c,0),\quad X^2+Y^2+U^2+2\max(-c,0)U<1\},
+\qquad c=\sqrt a\,\kappa .
+$$
+在 $(0,k)$ 附近且 $t>0$ 时，所有极小方向均落在同一条直线上。对任意阈值，在上述坐标中得到的未归一化样本测度与所选择的极小点无关。比较所需的归一化质量均有限且为正。$R(c)$ 与 $R(0)$ 上两种分布的最大概率差绝对值由两层区域的差集取得。对 $c\le0$，令 $\ell=-2c$、$h=(\sqrt{\ell^2+4}-\ell)/2$，该差为 $1-h(3+h^2)/4$。对 $c\ge0$，令 $m=\min(c,1)$，该差为 $(3m-m^3)/(2+3m-m^3)$。因此接触处的误差为零，$c\ge1$ 时等于 $1/2$，而 $c$ 从任一侧趋于零时，误差与 $|c|$ 的比值趋于 $3/2$。
+:::
+
+::: proof
+对两个深度配方得到上述坐标。常数雅可比在参考测度归一化时约去。乘子和松弛量在此坐标中变成 $\ell_\varepsilon=\mu/\sqrt{a\varepsilon}$ 与 $\delta_\varepsilon=s_*\sqrt{a/\varepsilon}$，满足 $\ell_\varepsilon\delta_\varepsilon=0$，所以移动区域为 $R(\delta_\varepsilon-\ell_\varepsilon/2)$。一致乘子估计和深度亏损估计给出该参数的极限 $\sqrt a\,\kappa$。沿轴向积分圆盘面积，得到两侧的体积公式。区域嵌套且体积连续为正，所以归一化概率在所有事件上一致收敛。取极限前应用有符号实际分布比较。在共同的极小深度处，正的角向分离系数迫使两个极小方向的行列式为零。若参考方向取反，同一圆周参数对应的样本方向也取反，方向 Hessian 和有符号行列式都保持原值。因此同一个条件事件和同一个坐标读数给出相同的推前测度。若 $c<0$，换元 $Z=(-2c)U$ 得到活跃侧的参考区域，其中 $\alpha=(-2c)^{-2}$。完整证明由 Lean 内核检查。
+:::
+
 ## 任意上限路径下的深度定位
 
 沿用 [@thm-app-m-nyman-all-path-weak-gap] 的 $W(t)$、$P_{\mathrm{gap}}$ 和权重。令 $z(w)$ 为 [@thm-app-m-nyman-optimal-profile-half-gap] 中的标量最优点。
@@ -373,7 +597,7 @@ $$
 取一条偏移在扩充实数中收敛的子列。在所选时刻之外，用同一区间的上限和可行的近极小样本延拓路径。有限偏移处的标量最优点为正且连续。偏移趋正无穷时，最优点最终为常数。当 $w<0$ 时，驻点方程给出 $(-w)z(w)^4=3b/(2D)-(A+D)z(w)^5/D$。因而当 $w\to-\infty$ 时，$(-w)^{1/4}z(w)\to(3b/(2D))^{1/4}$。所以 $t z(W(t))$ 在阈值下方等价于该区间的尺度乘以最优点系数。三个区间的定位定理都给出相同的相对极限。完整证明由 Lean 内核核验。
 :::
 
-这些极限适用于相对值定理中的振荡上限，也适用于反复回到某个有限偏移的路径。用上限与 Hessian 超额显式控制样本误差的统一界仍待证明。
+这些极限适用于相对值定理中的振荡上限，也适用于反复回到某个有限偏移的路径。下文的有限尺度定位定理用上限、尺度和 Hessian 超额显式控制样本误差。见 [@thm-app-m-nyman-finite-scale-localization]。
 
 ## 标量试探点的相对误差
 

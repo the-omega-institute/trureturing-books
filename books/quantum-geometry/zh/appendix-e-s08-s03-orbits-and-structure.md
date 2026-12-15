@@ -404,6 +404,31 @@ E.8.2.2 中生成一族公平元的是求异部分（弦率 $-iH$），读出的
 
 三种选择复结构的论证使用不同输入。[@rem-appe-tomography-count] 用复合系统的局域层析计数。[@rem-ch39-axiom-omega-readings-classification] 在三维球面的读法中用二元性选出单胞时钟，[@rem-ch39-axiom-omega-one-clock-for-composites] 再用逐项列出的复合条件获得共同的时钟。这里使用有限维单块、母模型点的对易代数闭合和共同门的逐因子作用。
 
+**有限门下的平衡对易代数。** 在 $A\otimes B=\mathbb C^2\otimes\mathbb C^4$ 上取逐因子幺正门对，两边按同一顺序复合。设联合射影像 $K\leq\mathrm{PU}(2)\times\mathrm{PU}(4)$ 有限，$p:K\to G$ 为二能级因子的投影。用 $K$ 在 $\mathrm{SU}(2)\times\mathrm{SU}(4)$ 中的有限原像 $\widehat K$ 计算张量表示。标量相位对共轭作用无影响。若全复对易代数为 $\mathbb C\oplus M_2(\mathbb C)$，且两个极小中心投影的支撑秩均为 4，就称它为平衡的。此时归一化迹为 $\tau(z,M)=z/2+\operatorname{Tr}(M)/4$。
+
+若四维胞 $B$ 含有不变直线，就将其作用除以该直线的特征标，使 $B$ 的作用降到 $K$。对二重态 $L$，记 $T_L=\operatorname{End}_0(L)$，取无迹共轭作用。因 $\mathrm{PU}(2)\cong\mathrm{SO}(3)$，有限旋转群分类穷尽了 $G$ 的可能。旋转二面体群 $D_n$ 的阶为 $2n$，轴向符号在绕主轴的旋转子群上为 $+1$，在另一陪集上为 $-1$。平衡恰在下列情形成立。
+
+| 二能级投影 $G$ | 按直线归一化后的四维胞 $B$ |
+| --- | --- |
+| 循环群（含平凡群） | 无 |
+| $D_n$，$n\ge2$ | $U\oplus1\oplus\chi$，其中 $U$ 是不可约二重态，$\operatorname{Hom}_K(T_A,T_U)=0$。$n=2$ 时 $\chi$ 可由 $p$ 拉回 $D_2$ 的任一特征标，$n\ge3$ 时可拉回平凡特征标或轴向符号。 |
+| $A_4,S_4,A_5$ | $U\oplus1\oplus1$，其中 $U$ 是不可约二重态，$\operatorname{Hom}_K(T_A,T_U)=0$。 |
+| $S_4,A_5$ 的另一情形 | $T_A\oplus1$，其中 $T_A$ 通过 $p$ 拉回。 |
+
+平衡要求在张量表示中恰有一个四维不可约分量出现一次、一个二维不可约分量出现两次。若 $B$ 不可约，任何二维不可约分量 $W$ 的重数 $\dim\operatorname{Hom}_{\widehat K}(A^*\otimes W,B)$ 至多为 1，因为两边都是四维。若 $G$ 循环，$A$ 分解为两条直线，故可约的 $B$ 给不出四维不可约分量。若 $G$ 非循环，$A$ 不可约，四条胞直线只给出二维分量。在 $2+1+1$ 情形，两条直线给出的二重态等价当且仅当 $\chi$ 出现在 $1\oplus T_A$ 中。两个无迹表示都自对偶且无平凡分量，故 $\dim\operatorname{End}_{\widehat K}(A\otimes U)=1+\dim\operatorname{Hom}_{K}(T_A,T_U)$。对 $n\ge3$ 的 $D_n$，$T_A$ 由轴向符号和不可约赤道平面组成。对 $D_2$，它分成三个非平凡特征标。柏拉图旋转群的 $T_A$ 不可约。 [有限二面体的不可约分类与两门见证](https://github.com/the-omega-institute/trureturing-experiments/blob/a1697eb79ce5ba2f092f929ace776c3ef4e238f3/experiments/ch39-omega-research/replay/ch39-dihedral-irreducible-four.md) · [可约柏拉图群四维胞的证明与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a1697eb79ce5ba2f092f929ace776c3ef4e238f3/experiments/ch39-omega-research/replay/ch39-platonic-reducible-four.md)
+
+在 $3+1$ 情形，三维分量须与 $T_A$ 等价才能再给出一份 $A$。这要求 $G$ 为柏拉图旋转群。此时 $A\otimes T_A=A\oplus\operatorname{Sym}^3 A$，对 $A_4,S_4,A_5$ 的二元提升，对称立方的特征标平方范数依次为 $2,1,1$。在 $2+2$ 情形，必有一个 $U$ 使 $A\otimes U$ 等于同一个二重态的两份，因而要求 $\dim\operatorname{Hom}_K(T_A,T_U)=3$。柏拉图旋转群的 $T_A$ 不可约，故这一维数至多为 1。对 $n\ge3$ 的 $D_n$，要达到 3，$T_U$ 只能由三份轴向符号组成，但其行列式将是轴向符号，而无迹共轭作用的行列式为 1。对 $D_2$，维数 3 强制 $T_U\simeq T_A$。可用保定向的正交变换匹配三个实特征方向，再提升至幺正共轭，使两个二重态的作用只差一个特征标。此时 $A\otimes U$ 是四条不同直线的直和。 [柏拉图群分支的特征标计算](https://github.com/the-omega-institute/trureturing-experiments/blob/a1697eb79ce5ba2f092f929ace776c3ef4e238f3/experiments/ch39-omega-research/replay/ch39-platonic-reducible-four.md) · [八面体和二十面体的三加一见证](https://github.com/the-omega-institute/trureturing-experiments/blob/a1697eb79ce5ba2f092f929ace776c3ef4e238f3/experiments/ch39-omega-research/replay/ch39-polyhedral-three-plus-one.md)
+
+对任一非循环 $G$，让二元提升作用在 $A$ 上，并让独立的四元数群 $Q_8$ 作用在 $U$ 上。取 $B=U\oplus1\oplus1$，两个无迹表示来自不同群因子，故无公共分量并给出平衡。设 $j(z_1,z_2)=(-\bar z_2,\bar z_1)$，有 $j^2=-I$。将两条平凡直线合为 $\mathbb C^2$，则 $J=j\otimes(j\oplus j)$ 与这些提升对易，且 $J^2=I$。四维不可约分量上的 $J$ 给出实结构，重复二重态的重数空间上的 $j$ 给出四元数结构。因此整个张量空间的不动点载体 $(A\otimes B)^J$ 是八维实空间，其全实对易代数为 $\mathbb R\oplus\mathbb H$，实支撑秩仍为 $4,4$，迹权重均为 $1/2$。其复化给出上表的全复对易代数。局域层析的实张量计数另须指定实际的实局域因子。H7 仍须给定局域观测测试与交换扇区。前面的复振幅选择论证使用连通的共同左 $\mathrm{SU}(2)$ 迁移。 [@rem-appe-tomography-count]
+
+[有限分类证明与精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/ca06af89b36be4170432e17b7abc4b2e7988b802/experiments/ch39-omega-research/replay/ch39-finite-balanced-2x4.md)
+
+**有限实正交门。** 在实载体 $\mathbb R^2\otimes\mathbb R^4$ 上，令 $S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$、$Z=\operatorname{diag}(1,-1)$。四组门对 $(S,I_4)$、$(Z,I_2\oplus S)$、$(I_2,S\oplus I_2)$ 和 $(I_2,Z\oplus I_2)$ 以张量积作用，生成有限的带符号置换群。它们的全实对易代数为 $\mathbb R\oplus\mathbb H$，两个中心支撑投影 $P_{\mathbb R},P_{\mathbb H}$ 的秩均为 $4$。母模型配对采用整个载体上的归一化迹 $\tau=\operatorname{Tr}_{\mathbb R}/8$，每个支撑的权重等于其秩除以八。对单位四元数 $q$ 所给的点 $p(q)=(1,q)$，有 $p(q)^{\mathsf T}p(-q)=P_{\mathbb R}-P_{\mathbb H}$，所以在此迹下，对径点的配对为零当且仅当两个支撑秩相等。此处权重均为 $1/2$，配对 $\tau(p(x)^{\mathsf T}p(y))=(1+\operatorname{Re}(\bar x y))/2$ 的秩为五。
+
+在由迹为一的实对称半正定矩阵组成的全态空间上，局域实对称可观测量的乘积张成整体 $36$ 个实对称方向中的 $3\cdot10=30$ 个，其中包括恒等算符。其关于迹配对的正交补为 $\operatorname{Skew}_2\otimes\operatorname{Skew}_4$，维数为六。固定迹后，$35$ 个仿射态参数中有 $29$ 个可由这些乘积读出。令 $D=S\otimes(S\oplus0_2)$，则两态 $(I_8\pm D)/8$ 对每个局域实对称乘积的读数相同，在 $D$ 上的期望值分别为 $\pm1/2$。在门作用下不变的实对称可观测量空间由两个支撑投影张成，二者各为一个局域实对称乘积。H7 另有独立的交换表示条件。
+
+三个实二维因子的同型平衡对易代数受到行列式障碍。 [精确构造与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/57d2f5c0c700493e7d1b45c15d9097194b44671b/experiments/ch39-omega-research/replay/ch39-finite-balanced-real-orthogonal/README.md) · [三个实平面的证明](https://github.com/the-omega-institute/trureturing-experiments/blob/57d2f5c0c700493e7d1b45c15d9097194b44671b/experiments/ch39-omega-research/replay/ch39-finite-balanced-real-orthogonal/THREE-PLANES.md)
+
 **复胞上的实系数重排。** 取 [§30.11.3 的三个复二能级胞](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3)。在单胞上令 $j(z_1,z_2)=(-\overline{z_2},\overline{z_1})$，它与 $SU(2)$ 对易，且 $j^2=-I$。三个胞上的反线性映射 $J=j^{\otimes3}$ 仍有 $J^2=-I$。共同门的两个自旋扇区 $3/2$ 与 $1/2$ 都是四元数型，分别带重数 $1$ 与 $2$。把各扇区的自旋部分取作标准四元数结构后，$J$ 在重数空间上给出平方为 $+I$ 的共轭。因此与共同门及 $J$ 同时对易的复线性算符组成 $\mathbb R\oplus M_2(\mathbb R)$。
 
 六个胞位置置换都与两者对易。限制到恰有一个因子在第二基矢上的三维子空间，置换分成常值直线和二维标准表示。实线性组合在标准平面上可由恒等、一个三循环、一个反射及后两者的乘积张成全部二阶实矩阵，平均全部置换又给出常值直线的投影，故这些组合已经张成五维的对易代数。原比较点在自旋 $3/2$ 扇区上取恒等，在自旋 $1/2$ 的重数空间上取 $SU(2)$。加入与 $J$ 对易的要求后，后者只剩实的特殊酉矩阵，即圆群 $SO(2)$。

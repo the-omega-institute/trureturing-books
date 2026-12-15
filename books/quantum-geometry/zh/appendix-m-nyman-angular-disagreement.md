@@ -1,0 +1,312 @@
+# 移动深度上限下的角分支分歧
+
+当 $|tb|<1$ 时，有符号正弦读数在整个圆周上有两个不同的逆像角。在有限阈值处，Hessian 条件逐一检验这两个角。每个分支仅在还原后的样本满足原来的深度与 Hessian 条件时贡献密度。
+
+::: {.theorem #thm-app-m-nyman-contact-signed-density title="有限阈值下的精确有符号密度" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSignedDensity.moving_cap_contact_signed_density"}
+取 $t>0$、权重 $(1,0,t^5)$、上限 $c\in[0,1]$ 和单位参考方向 $d_0$。把原始深度与角度测度限制到 $H<L$，其中 $L$ 为实数阈值，读出缩放深度 $(r,q)$ 以及 $b=\det(d_0,d)/t$，其中 $d$ 是样本方向。在 $|tb|<1$ 上，把深度还原为 $u=1-t(q+r)$、$v=1-t(q-r)$。在两个逆像角 $\arcsin(tb)$ 和 $\pi-\arcsin(tb)$ 处，若 $0<u<v\le1$ 且 $H<L$，则分别把 $I_+$ 和 $I_-$ 置为一，否则置为零。未归一化推前测度相对于 $(r,q,b)$ 上的 Lebesgue 测度，在 $|tb|<1$ 上的密度为
+
+$$
+\frac{2t^3}{\sqrt{1-(tb)^2}}(I_++I_-)
+$$
+
+在该范围之外密度为零。条件事件的质量有限且为正时，除以该质量即得条件密度。
+:::
+
+::: proof
+深度逆变换的雅可比绝对值为 $2t^2$。在 $|\sin\theta|=1$ 的两个端点处分开圆周，端点的角度测度为零。每段开弧都双射到 $|tb|<1$，对应的逆导数绝对值均为 $t/\sqrt{1-(tb)^2}$。分别对两段弧施加条件，再把所得测度相加。完整证明由 Lean 内核检查。
+:::
+
+当移动上限 $c=\rho/(1-tW)$ 有定义且落在 $[0,1]$ 内时，取 $d_0=d_*$ 与 $L=Q+\varepsilon t^2$，即得[@thm-app-m-nyman-contact-signed-joint-distribution]所用条件事件的密度。两个分支对二次型阈值的判断可以不同。取单位参考方向 $(1,0)$，在方向分量 $(x,y)$ 上考虑二次型 $2xy$。当 $t=1$、$b=1/2$ 时，两逆像方向的 $y$ 均为 $1/2$，而 $x=\pm\sqrt3/2$，恰有一个方向满足严格阈值 $2xy<0$。锚定 Hessian 的密度公式使用其实际的两个指示函数。
+
+移动上限模型中的 Hessian 本身也会给出不同的分支判定。给定参考方向，从两个严格可行的深度对中选一个即可构造见证。
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement title="逆像角在正体积集合上的判定分歧" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement.moving_cap_contact_branches_disagree"}
+沿用移动上限定律的径向根 $\rho$ 与接触半间距 $k$。取 $W=k$、上限 $c=\rho/(1-tk)$ 和权重 $(1,0,t^5)$。对任意固定的 $h>0$，所有充分小的 $t>0$ 对每个单位参考方向 $d_0$ 都有下述性质。
+
+在两个缩放深度对 $(k,k+h)$ 与 $(k,k+2h)$ 中，至少可选一对。取两个逆像角 $\arcsin(t)$ 与 $\pi-\arcsin(t)$ 的方向 Hessian 值的中点 $L$。这两个逆像角都对应 $b=1$。此时 $L>Q$，且恰有一个分支满足阈值 $L$ 所对应原始深度与 Hessian 条件的缩放样本集合具有正 Lebesgue 测度。
+:::
+
+::: proof
+令 $D_i$ 为第 $i$ 个深度处 Hessian 的均值方向对角元减去间距方向对角元，$B_i$ 为混合项。两个 $D_i$ 均趋于 $G_0>0$。缩放行列式 $t^{-2}(D_1 B_2-D_2 B_1)$ 的极限为
+$$
+\frac{G_0kh\rho(-76+106\rho-72\rho^2)}{2(1-\rho)^2}<0.
+$$
+若两个反射角在两个深度处均给出相等的值，则参考方向在均值与间距基中的坐标 $(u,v)$ 必须满足 $uv=v^2-u^2=0$，这与 $u^2+v^2=1$ 矛盾。中点在严格可行的样本处分开两个 Hessian 值。两个严格不等式在一个开邻域中仍成立，该邻域的体积为正。完整证明由 Lean 内核检查。
+:::
+
+$L$ 的选取依赖尺度、参考方向和所选深度。
+
+## 有符号坐标下的预指定阈值
+
+有符号密度按给定的条件阈值计算两个分支的判定。在名义偏移 $W=k$ 的移动上限模型中，只要同一深度处的两个单位方向值严格夹住阈值，就能保证分支判定发生分歧。
+
+::: {.theorem #thm-app-m-nyman-contact-prescribed-branch-disagreement title="预指定阈值下的正体积分歧" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactPrescribedBranchDisagreement.moving_cap_contact_prescribed_branch_disagreement"}
+固定径向根与接触半间距 $k$。取 $W=k$、上限 $c=\rho/(1-tk)$ 和权重 $(1,0,t^5)$。存在 $\beta>0$ 及一个共同的充分小正尺度范围，使每个单位参考方向 $d_0$ 都有以下性质。
+
+给定阈值 $L$。若在同一个可行深度对 $0<u<v\le1$ 处，两个单位方向给出的 Hessian 值分别严格低于与高于 $L$，则在 $|tb|<1$ 的有符号样本 $(r,q,b)$ 中，恰有一个逆像角 $\arcsin(tb)$ 或 $\pi-\arcsin(tb)$ 通过深度与 Hessian 条件的集合具有正 Lebesgue 测度。每个 $0<\varepsilon<\beta$ 对应的 $L=Q+\varepsilon t^2$ 也满足此结论。
+:::
+
+::: proof
+将深度对移到严格可行域内，两个 Hessian 严格不等式仍成立。固定上限后，方向 Hessian 对深度实解析。前面的中点定理给出一处非零反射差，所以由解析恒等定理，在夹住阈值的开深度集合内也有一处反射差非零。
+
+在该深度处，两个分支在参考标架中的值为 $A+B\cos(2\theta)\pm C\sin(2\theta)$，其中 $C\ne0$。记 $S=B^2+C^2$ 与 $\ell=L-A$，严格夹逼给出 $\ell^2<S$。取 $x=\ell B/S$、$y=\sqrt{1-x^2}$，则 $C^2 y^2-(\ell-Bx)^2=C^2(1-\ell^2/S)>0$。令 $x=\cos(2\theta)$、$y=\sin(2\theta)$，其中 $0<\theta<\pi/2$。对应读数 $b=\sin(\theta)/t$ 处，阈值严格分开两个分支，且在该点的一个开邻域内仍严格分离。
+
+在达到下确界的深度处，极小方向的值低于 $Q+\varepsilon t^2$。其垂直方向的 Hessian 超额有严格为正的统一下界，所以在共同的小尺度范围内也给出高于阈值的方向。完整证明由 Lean 内核检查。
+:::
+
+结论覆盖严格介于 $Q$ 与达到下确界的深度处较大方向特征值之间的所有阈值。
+
+## 固定缩放超额时的分歧体积
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-volume title="角分支判定分歧的线性体积界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume"}
+沿用径向根、名义偏移 $W=k$、上限 $c=\rho/(1-tk)$ 和权重 $(1,0,t^5)$。对每个充分小的固定 $\varepsilon>0$ 和任意充分小的 $t>0$，上限模型的下确界 $Q$ 可达到。对每个达到下确界的参考方向，令 $E_{t,\varepsilon}$ 为有符号坐标 $|tb|<1$ 中、恰有一个逆像角通过阈值 $L=Q+\varepsilon t^2$ 所对应深度与 Hessian 条件的集合。深度条件为 $0<r\le q$ 和 $t(r+q)<1$，对应实际深度 $(1-t(q+r),1-t(q-r))$。其在 $(r,q,b)$ 中的 Lebesgue 体积满足 $c_\varepsilon t\le\operatorname{vol}(E_{t,\varepsilon})\le C_\varepsilon t$，其中 $c_\varepsilon,C_\varepsilon>0$。
+:::
+::: proof
+固定深度，减去 $Q$ 后除以 $t^2$。公共偶项为 $P(b)=a+d b^2$，在局部化的深度内 $d$ 有统一正下界。相反的奇项为 $t b\sqrt{1-(tb)^2}$ 乘以有界系数。分歧点到 $P(b)=\varepsilon$ 的根的距离为 $O(t)$，无实根时到零的距离为 $O(t)$。在一块严格可行的深度区域内，余量 $\varepsilon-P(0)$ 和奇项系数的绝对值有正下界，$d$ 有有限上界。正交点与零隔开，且附近有长度下界为 $t$ 的正倍数的分歧区间。沿深度积分得到体积界。极小方向取两个符号时给出相同的分支判定。
+:::
+
+::: {.theorem #thm-app-m-nyman-contact-branch-disagreement-coefficient title="分歧体积的主阶系数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient"}
+沿用同一模型，对每个充分小的 $t$ 任取一个达到下确界的参考方向。令 $A=\operatorname{anchorScaleCoefficient}(\rho,1)$、$D=\operatorname{radialCoefficient}(\rho,\rho,1)$、$B=\operatorname{leadingGap}(\rho,1)$ 和 $G_0=\operatorname{jointSeparation}(\rho,(0,k,k))$。记 $F(r,q)=A(r^2-k^2)+D(q-k)^2+B/r^3-B/k^3$，$c_0(r,q)=-r\rho(q-k)(-76+106\rho-72\rho^2)/(2(1-\rho)^2)$。对每个充分小的固定 $\varepsilon>0$，所有这样的选择给出同一严格为正的极限
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon})}{t}
+=\int_{\{0<r\le q,\ F(r,q)<\varepsilon\}}\frac{4|c_0(r,q)|}{G_0}\,dr\,dq>0.
+$$
+若 $f_{t,\varepsilon}(r,q)$ 是集合 $\{b:(r,q,b)\in E_{t,\varepsilon}\}$ 的 Lebesgue 测度除以 $t$，$f_\varepsilon$ 是将上式被积函数在积分域外置零后的函数，则 $f_\varepsilon$ 可积，$f_{t,\varepsilon}$ 在充分小的 $t>0$ 时可积，且 $\int |f_{t,\varepsilon}-f_\varepsilon|\,dr\,dq\to0$。
+:::
+::: proof
+极限余量 $\varepsilon-F$ 为正时，将阈值方程平方得到关于 $b^2$ 的二次方程。两个端点的正平方根之差给出正半轴上的宽度，反射给出另一半。总宽度除以 $t$ 后趋于 $4|c_0|/G_0$。极限余量为负时，两个检验最终都不通过。由于 $D>0$，等值集 $F=\varepsilon$ 在每个 $r>0$ 上至多有两个 $q$ 值，所以深度测度为零。统一的局部化估计和线性宽度界使切片长度与绝对误差都可用支配收敛积分。体积下界给出严格正性。
+:::
+
+取 $t\downarrow0$ 时固定 $\varepsilon$，体积按有符号坐标中的 Lebesgue 测度计算。
+
+## 主阶系数的小超额渐近
+
+::: {.theorem #thm-app-m-nyman-contact-branch-small-excess title="分歧体积系数的小超额渐近" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchSmallExcess.moving_cap_branch_disagreement_small_excess"}
+令 $K(\varepsilon)$ 为 [@thm-app-m-nyman-contact-branch-disagreement-coefficient] 中的深度积分，沿用同一个径向根以及 $A$、$k$、$G_0$。则
+$$
+\lim_{\varepsilon\downarrow0}\frac{K(\varepsilon)}{\varepsilon^{3/2}}
+=\frac{16k}{3G_0\sqrt{5A}}>0.
+$$
+:::
+::: proof
+驻点恒等式 $2Ak^5=3B$ 将 $F$ 的径向部分分解为 $A(r-k)^2$ 乘以 $1+(6kr^2+4k^2r+2k^3)/(3r^3)$。这个因子在 $r>0$ 上至少为一，在 $r\to k$ 时趋于五。由径向根方程，在 $r>0$ 上还有 $|c_0(r,q)|=2Dr|q-k|$。
+
+令 $r=k+\sqrt{\varepsilon}\,u$、$q=k+\sqrt{\varepsilon}\,v$。面积因子为 $\varepsilon$，且 $|q-k|=\sqrt{\varepsilon}\,|v|$。二次下界把缩放后的支撑限制在一个固定矩形中。其示性函数在零面积的椭圆边界外收敛。支配收敛给出的极限是 $8Dk/G_0$ 乘以 $|v|$ 在 $u\le v$、$5Au^2+Dv^2<1$ 上的积分。变换 $(u,v)\mapsto(-u,-v)$ 保持权重并交换椭圆的两半。对整个椭圆先固定 $u$ 沿 $v$ 积分，得到 $(1-5Au^2)/D$。再在 $|u|<1/\sqrt{5A}$ 上积分并取一半，得到 $2/(3D\sqrt{5A})$。
+:::
+
+解释为体积极限时，先在每个固定的 $\varepsilon>0$ 下取 $t\downarrow0$，再取 $\varepsilon\downarrow0$。阈值随尺度变化的情形 $\varepsilon=\varepsilon(t)$ 需要联合估计。
+
+## 分歧体积的联合极限
+
+固定超额的系数先取小尺度极限。当超额也随尺度缩小时，实际极小深度到可行边界的距离可以与收缩后的次水平集半径同阶。
+
+::: {.theorem #thm-app-m-nyman-contact-joint-branch-limit title="依赖相对速率的分歧体积" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchJointLimit.nominal_joint_branch_limit"}
+沿用同一径向根、名义偏移 $W=k$、权重 $(1,0,t^5)$ 以及有符号坐标中的集合 $E_{t,\varepsilon}$。对所有充分小的正 $t$，参考方向达到 $Q$。设 $s(t)=\sqrt{\varepsilon(t)}>0$ 趋于零，并记接触斜率为 $M=W_*'(0)<0$。若 $t/s(t)\to L<\infty$，则
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^3}
+=\frac{8Dk}{G_0}\int_{\{5Au^2+Dv^2<1,\ u-v\le(-M)L\}} |v|\,du\,dv.
+$$
+当 $L=0$ 时，极限为 $16k/(3G_0\sqrt{5A})$。若 $t/s(t)\to+\infty$，或 $(-M)L\ge\sqrt{1/(5A)+1/D}$，则整个椭圆都贡献积分，极限为 $32k/(3G_0\sqrt{5A})$。
+:::
+
+::: proof
+以实际极小点 $(r_*,q_*)$ 为中心，令 $(r,q)=(r_*,q_*)+s(u,v)$。深度条件 $r\le q$ 化为 $u-v\le(q_*-r_*)/s$，其中 $(q_*-r_*)/t\to-M$。在中心化后的可行深度以参考方向计算 Hessian，减去 $Q$ 后除以 $t^2s^2$，所得商趋于 $5Au^2+Dv^2$。Hessian 混合项在参考深度为零，中心化差商以 $t^2s$ 为分母时趋于 $2Dkv$。
+
+在截断次水平集内，反射分支的精确切片宽度除以 $ts$ 后趋于 $8Dk|v|/G_0$。在该区域及其边界之外，极限为零。缩放后的深度支撑位于固定球内，归一化切片宽度有统一上界，因此可用支配收敛。深度换元的雅可比贡献 $s^2$。在 $L=0$ 时，中心反演平分权重。闭椭圆上的 $u-v$ 最大值为 $\sqrt{1/(5A)+1/D}$，由此得到饱和阈值。极小方向的两个符号给出相同体积。
+
+完整证明由 Lean 内核检查。
+:::
+
+联合极限沿用名义偏移 $W=k$。当 $L=0$ 时复现[@thm-app-m-nyman-contact-branch-small-excess]的常数。当超额缩得更快且 $L=+\infty$ 时，常数增为两倍。
+
+## 移动偏移的有限相对速率
+
+让偏移 $W(t)$ 随尺度变化，移动上限为 $c(t)=\rho/(1-tW(t))$。局部接触阈值 $W_*$ 在零点两次连续可微，且 $W_*(0)=k$。对充分接近 $(0,k)$ 的正尺度，Hessian 下确界 $Q$ 可达到，所有极小点共享恢复后的深度对，其中上深度恰在 $W\le W_*(t)$ 时等于 1。
+
+::: {.theorem #thm-app-m-nyman-contact-finite-relative title="接触阈值附近的分歧体积极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchFiniteLimit.finite_relative_branch_limit"}
+固定同一径向根，取权重 $(1,0,t^5)$，并在有符号坐标中取严格门的阈值为实际下确界 $Q$ 加上超额 $s^2t^2$，并记两支门的分歧集为 $E_{t,s^2}$。设 $W(t)\to k$，$s(t)>0$ 且 $s(t)\to0$，并且 $(W(t)-W_*(t))/s(t)\to L\in\mathbb R$。令 $H=5A$、$a=HD/(H+D)$，记 $x_+=\max(0,x)$。对每个最终达到下确界的参考方向，
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,s^2})}{t\,s^3}
+=\frac{8Dk}{G_0}\int_{\{u-v\le L_+,\ Hu^2+Dv^2+2a(-L)_+(v-u)<1\}}|v|\,du\,dv.
+$$
+体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+以实际极小深度为中心，取 $(r,q)=(r_*,q_*)+s(u,v)$。深度间隙 $(q_*-r_*)/s$ 趋于 $L_+$，接触乘子 $\mu/s$ 趋于 $2a(-L)_+$。这两个估计对应同一个阈值，因为两处的活跃条件都由实际极小点的上深度等于 1 确定。互补条件 $\mu(q_*-r_*)=0$ 将乘子项化为 $\mu s(v-u)$。混合项的中心化差商除以 $t^2s$ 后趋于 $2Dkv$。在该区域内，精确反射切片的宽度除以 $ts$ 后趋于 $8Dk|v|/G_0$，深度换元再给出面积因子 $s^2$。统一有界的深度支撑和归一化切片宽度保证支配收敛。
+
+完整证明由 Lean 内核检查。
+:::
+
+当 $L=0$ 时，积分区域是半椭圆，复现[@thm-app-m-nyman-contact-joint-branch-limit] 中的相应常数。有限 $L>0$ 使截线外移，有限 $L<0$ 则使接触乘子收缩可行侧的次水平区域。
+
+## 移动偏移远高于接触阈值时的分歧体积
+
+::: {.theorem #thm-app-m-nyman-contact-unbounded-inactive title="非活跃区的整椭圆极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchInactiveLimit.unbounded_inactive_branch_limit"}
+沿用同一径向根、权重 $(1,0,t^5)$、移动上限 $\rho/(1-tW(t))$ 和有符号分歧集 $E_{t,s^2}$。设 $t\downarrow0$，$W(t)\to k$，$s(t)\to0$ 且最终为正。若 $(W(t)-W_*(t))/s(t)\to+\infty$，则对每个最终达到 Hessian 下确界的参考方向，
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,s^2})}{t\,s(t)^3}
+=\frac{32k}{3G_0\sqrt H},\qquad H=5A.
+$$
+两支严格门使用阈值 $Q+s^2t^2$，体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+实际极小点的深度间隙在 $s$ 单位下趋于正无穷，接触乘子最终为零。以极小点为中心按 $s$ 缩放后，每个固定深度对最终可行。在单位能量边界之外，精确切片的归一化宽度趋于整椭圆 $Hu^2+Dv^2<1$ 上的 $8Dk|v|/G_0$，在椭圆外趋于零。统一支撑和宽度估计允许积分取极限。整椭圆上 $|v|$ 的积分为 $4/(3D\sqrt H)$。
+
+完整证明由 Lean 内核检查。
+:::
+
+## 移动偏移远低于接触阈值时的分歧体积
+
+当偏移在接触阈值下方，且回撤远大于 $s$ 时，极小点沿约束边界滑动，法向厚度也需要重新缩放。
+
+::: {.theorem #thm-app-m-nyman-contact-strongly-active title="强活跃区的分歧体积极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveLimit.strongly_active_branch_limit"}
+沿用同一径向根、权重 $(1,0,t^5)$ 和有符号坐标中的 $E_{t,\varepsilon}$。让 $W(t)\to k$，$s(t)=\sqrt{\varepsilon(t)}>0$ 趋于零，并令 $d(t)=W_*(t)-W(t)$。若 $d(t)/s(t)\to+\infty$，则对每个最终达到下确界的参考方向，令 $H=5A$，有
+$$
+\lim_{t\downarrow0}\frac{d(t)\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^4}
+=\frac{2k}{G_0H}.
+$$
+这里的体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+最终 $d>0$，所以缩放深度的极小点满足 $r_*=q_*$。令 $a=HD/(H+D)$，接触乘子满足 $\mu/d\to 2a$。取 $r=r_*+su$、$q=q_*+su+(s^2/d)z$，深度换元的面积因子为 $s^3/d$，深度可行条件为 $z\ge0$。参考方向的 Hessian 超额除以 $t^2s^2$ 后趋于 $(H+D)u^2+2az$。旋转后的混合项在参考深度为零，除以 $t^2s$ 后趋于 $2Dku$。
+
+在 $z\ge0$ 且 $(H+D)u^2+2az<1$ 时，精确反射切片的宽度除以 $ts$ 后趋于 $8Dk|u|/G_0$。在该区域闭包外，极限为零。边界的面积为零。两支门的接受条件给出同一个有界支撑，混合项的一致估计给出切片宽度的可积上界。由支配收敛，极限为
+$$
+\frac{8Dk}{G_0}\int_{\{z\ge0,\ (H+D)u^2+2az<1\}} |u|\,du\,dz
+=\frac{2k}{G_0H}.
+$$
+
+完整证明由 Lean 内核检查。
+:::
+
+这里的法向尺度 $s^2/d$ 小于切向尺度 $s$。当 $d/s$ 保持有限时，截线和乘子的效应由[@thm-app-m-nyman-contact-finite-relative]给出。
+
+## 跨越接触阈值的一致近似
+
+沿同一条移动上限路径，偏移可以随尺度在接触阈值两侧来回变动。每个尺度上的相对偏移同时决定截线的位置与接触项的强度。
+
+::: {.theorem #thm-app-m-nyman-contact-uniform-profile title="有符号分歧体积的一致近似" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchUniformProfile.uniform_contact_branch_profile"}
+固定同一径向根与权重 $(1,0,t^5)$。存在局部接触曲线 $W_*$，它在零点具有 $C^2$ 正则性且满足 $W_*(0)=k$。当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，Hessian 下确界可达到。所有达到下确界的参考方向共享同一对恢复深度，其中上深度恰在 $W\le W_*(t)$ 时等于 1。对偏移 $W$ 和正数 $s$，令 $E$ 为两支严格门在阈值 $Q+s^2t^2$ 下的有符号分歧集。记 $\kappa=(W-W_*(t))/s$、$H=5A$、$a=HD/(H+D)$ 与 $x_+=\max(0,x)$，定义
+$$
+\Phi(L)=\frac{8Dk}{G_0}\int_{\{u-v\le L_+,\ Hu^2+Dv^2+2a(-L)_+(v-u)<1\}} |v|\,du\,dv.
+$$
+对每个 $\eta>0$，存在 $\delta>0$，使得只要 $0<t,s<\delta$ 且 $|W-k|<\delta$，每个达到 Hessian 下确界的参考方向都满足
+$$
+(1+(-\kappa)_+)\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(\kappa)\right|<\eta.
+$$
+这里的体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+积分的可行侧上接触项非负，因此两个二次项将坐标限制在固定矩形内。截线和能量等值线的面积为零，支配收敛给出 $\Phi$ 在有限 $L$ 处的连续性。若 $L\ge\sqrt{1/H+1/D}$，截线已包含整椭圆，故 $\Phi(L)=32k/(3G_0\sqrt H)$。若 $L=-\ell$ 且 $\ell\to+\infty$，代入 $v=u+z/\ell$ 得到极限区域 $z\ge0$、$(H+D)u^2+2az<1$，从而 $\ell\Phi(-\ell)\to2k/(G_0H)$。
+
+若估计失败，可从反例序列中抽取子列，使尺度互异并趋于零，相对偏移趋于有限值或某一端无穷。前三个极限用极小点的上深度刻画同一条接触曲线。在未取样的正尺度取 $s=t^2$。有限极限为 $L$ 时令偏移差为 $Lt^2$，趋于两端无穷时分别取 $\pm t$，并选取达到下确界的参考方向。补全后的路径沿用子列上的取值，并保持同一个相对偏移极限。相应的体积极限与积分极限迫使子列上的加权误差趋于零。负端的两个极限都已含因子 $-\kappa$，剩余因子为 $1+1/(-\kappa)\to1$。
+
+完整证明由 Lean 内核检查。
+:::
+
+## 精确饱和阈值与相对误差
+
+::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
+对 $H,D,k,G_0>0$，沿用[@thm-app-m-nyman-contact-uniform-profile]的积分 $\Phi$，其中 $a=HD/(H+D)$。若 $L<M$，则
+$$
+\Phi(L)=\Phi(M)\quad\Longleftrightarrow\quad L\ge\sqrt{1/H+1/D}.
+$$
+:::
+
+::: proof
+可行区域随偏移扩大。若 $L<0$，可取 $u=0$ 和适当的 $v>0$，使两种偏移下的倾斜能量分居 $1$ 的两侧。若 $0\le L<\sqrt{1/H+1/D}$，沿 $(1/H,-1/D)$ 方向取椭圆内且严格介于两道截线之间的一点。两种选法都在较大偏移新增的区域中给出一块密度非零、面积为正的开集。到达截断阈值后，两个积分区域都是整椭圆。
+
+完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-app-m-nyman-contact-relative-error title="有符号分歧体积的一致相对误差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.uniform_contact_branch_relative_error"}
+固定同一径向根和权重 $(1,0,t^5)$。存在局部接触曲线 $W_*$，它在零点具有 $C^2$ 正则性且满足 $W_*(0)=k$。当 $(t,W)$ 充分接近 $(0,k)$ 且 $t>0$ 时，Hessian 下确界可达到。每个达到下确界的参考方向都具有同一对恢复深度，其中上深度恰在 $W\le W_*(t)$ 时等于 $1$。对每个实数 $L$，积分 $\Phi(L)$ 均为正。
+
+对每个 $\eta>0$，存在 $\delta>0$，使得只要 $0<t,s<\delta$ 且 $|W-k|<\delta$，每个达到下确界的参考方向都满足
+$$
+\left|\frac{\operatorname{vol}(E)}{ts^3\Phi(\kappa)}-1\right|<\eta,
+\qquad \kappa=\frac{W-W_*(t)}{s}.
+$$
+这里 $Q$ 是当前 $(t,W)$ 下的 Hessian 下确界。使用阈值 $Q+s^2t^2$ 的两支严格门定义有符号分歧集 $E$，其体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+每个有限偏移都有密度为正的开区域。偏移有下界时，积分的单调性给出该下界处的正积分值。偏移充分负时，利用 $(-L)\Phi(L)\to2k/(G_0H)$ 得到正下界。这两段给出 $(1+(-L)_+)\Phi(L)$ 的统一正下界。把[@thm-app-m-nyman-contact-uniform-profile]的加权误差除以同一归一化积分，便得到相对误差估计。
+
+完整证明由 Lean 内核检查。
+:::
+
+## 饱和前的加权缺口
+
+::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit title="椭圆帽的精确加权缺口" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit"}
+设 $H,D,G_0>0$ 且 $k\in\mathbb R$，记 $C=\sqrt{1/H+1/D}$、$a=HD/(H+D)$。若 $1/\sqrt H\le L\le C$，则
+$$
+\Phi(C)-\Phi(L)=\frac{16k}{3G_0\sqrt{H+D}}(1-aL^2)^{3/2}.
+$$
+:::
+
+::: proof
+遗漏的椭圆帽是椭圆中满足 $u-v>L$ 的部分。其中每一点都满足 $v<0$，因为 $v\ge0$ 会推出 $u>L+v\ge1/\sqrt H$，落在椭圆外。令 $p=u-v$、$x=v+Hp/(H+D)$。这组坐标保持面积，椭圆变为 $ap^2+(H+D)x^2<1$。固定 $p$ 后，权重 $|v|=Hp/(H+D)-x$ 在对称切片上的积分为 $2Hp\sqrt{1-ap^2}/(H+D)^{3/2}$。对 $p$ 从 $L$ 积到 $C$，利用 $aC^2=1$，再乘以 $8Dk/G_0$。
+
+完整证明由 Lean 内核检查。
+:::
+
+低于 $1/\sqrt H$ 时，遗漏的椭圆帽可以含有 $v>0$ 的点。取 $H=D=1$ 和 $L=3/4$，点 $(u,v)=(7/8,1/16)$ 满足 $u-v=13/16$，且椭圆能量为 $197/256<1$。上述固定符号的切片计算适用于定理给出的区间。
+
+::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit-limit title="趋于饱和的二分之三次幂律" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit_limit"}
+沿用对 $H,D,G_0,k$ 的假设，有
+$$
+\lim_{e\downarrow0}\frac{\Phi(C)-\Phi(C-e)}{e^{3/2}}
+=\frac{16k}{3G_0\sqrt{H+D}}\left(\frac{2}{C}\right)^{3/2}.
+$$
+:::
+
+::: proof
+当 $e>0$ 充分小时，把 $L=C-e$ 代入精确缺口公式，再用 $1-a(C-e)^2=ea(2C-e)$ 化简商。由连续性和 $aC^2=1$ 得所述极限。
+
+完整证明由 Lean 内核检查。
+:::
+
+## 权重换号处的三次修正
+
+::: {.theorem #thm-app-m-nyman-contact-weight-sign-change title="权重换号阈值下方的三次修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseSignChange.contact_profile_sign_change_cubic_limit"}
+设 $H,D,G_0>0$ 且 $k\in\mathbb R$，记 $b=1/\sqrt H$、$C=\sqrt{1/H+1/D}$、$a=HD/(H+D)$。令带符号权重对应的公式为 $B(L)=16k(1-aL^2)^{3/2}/(3G_0\sqrt{H+D})$。则
+$$
+\lim_{\delta\downarrow0}
+\frac{\Phi(C)-\Phi(b-\delta)-B(b-\delta)}{\delta^3}
+=\frac{8Dk}{3G_0}.
+$$
+:::
+
+::: proof
+在 $0\le L\le C$ 上，带符号权重 $-v$ 对应 $B(L)$。改用 $|v|$ 后，遗漏椭圆帽中 $v>0$ 的部分增加了权重 $2v$。当 $L=b-\delta$ 且 $\delta>0$ 充分小时，这部分位于 $0<v<\delta$，水平切片宽为 $\max\{0,b\sqrt{1-Dv^2}-(b-\delta+v)\}$。由 $1-Dv^2\le\sqrt{1-Dv^2}\le1$，宽度介于 $\delta-bD\delta^2-v$ 和 $\delta-v$ 的正部之间。以 $v\,dv$ 积分，得到下界 $(\delta-bD\delta^2)^3/6$ 和上界 $\delta^3/6$。除以 $\delta^3$ 后，两界都趋于 $1/6$。额外权重 $2v$ 和剖面的归一化共同给出系数因子 $16Dk/G_0$。
+
+完整证明由 Lean 内核检查。
+:::
+
+正高度切片也给出整个区间 $0\le L\le b$ 上的误差。切片何时消失由椭圆边界与截线的交点确定。
+
+::: {.theorem #thm-app-m-nyman-contact-exact-weight-correction title="换号阈值下方非负截线的精确修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseExactCorrection.contact_profile_exact_positive_correction"}
+沿用 $H,D,G_0>0$、$k\in\mathbb R$ 以及上文的 $a,b,C,B$。对 $0\le L\le b$，记
+$$
+V=\frac{\sqrt{H+D-HD L^2}-HL}{H+D}.
+$$
+则
+$$
+\Phi(C)-\Phi(L)-B(L)
+=\frac{16Dk}{G_0}
+\left[
+\frac{b}{3D}\bigl(1-(1-DV^2)^{3/2}\bigr)-\frac{LV^2}{2}-\frac{V^3}{3}
+\right].
+$$
+:::
+
+::: proof
+能量 $H(L+v)^2+Dv^2$ 在 $v\ge0$ 时严格递增，且在 $v=V$ 时等于 $1$。遗漏区域的正高度切片恰在 $0<v<V$ 时有正宽度，其宽为 $b\sqrt{1-Dv^2}-L-v$。将切片宽度乘以 $v$，从 $0$ 积到 $V$，再乘以 $16Dk/G_0$，即得修正项。当 $L=b$ 时，正高度部分为空，修正项为零。当 $L=0$ 时，修正项为 $16k(b-1/\sqrt{H+D})/(3G_0)$，与半椭圆的加权质量相符。公式在 $0\le L\le b$ 上始终使用未倾斜的椭圆。
+
+完整证明由 Lean 内核检查。
+:::

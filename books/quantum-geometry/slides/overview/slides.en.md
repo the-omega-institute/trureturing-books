@@ -97,9 +97,9 @@ section: "Part I · theorems"
 ---
 
 <div class="body">
-  <p class="kicker">Theorem 2.4 · Theorem 3.3</p>
+  <p class="kicker">Theorem 2.8 · Theorem 3.3</p>
   <h2 class="t">The Born weight is a <em>squared overlap</em>; unread fixed points are <em>block-diagonal</em></h2>
-<TheoremCard class="compact mt-s" label="Theorem 2.4" title="Squared-modulus reduction of record weights" gid="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction" cite="thm-born-modulus-square">
+<TheoremCard class="compact mt-s" label="Theorem 2.8" title="Squared-modulus reduction of record weights" gid="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction" cite="thm-born-modulus-square">
 
 Let $\phi, \psi \in \mathbb{C}^n$. If $P_k = \lvert\phi\rangle\langle\phi\rvert$ and $\rho = \lvert\psi\rangle\langle\psi\rvert$, the record weight of that branch is $\operatorname{recordWeight}(P, \rho, k) = \lvert\langle\phi\mid\psi\rangle\rvert^2$.
 
@@ -321,12 +321,12 @@ section: "Part IV · theorems"
 
 <div class="body">
   <h2 class="t">Classical models cap at <em>2</em>, the CHSH operator at <em>2√2</em></h2>
-<TheoremCard class="compact mt-s" label="Theorem 13.23" title="The CHSH bound of finite deterministic fiber models is exactly 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
+<TheoremCard class="compact mt-s" label="Theorem 13.25" title="The CHSH bound of finite deterministic fiber models is exactly 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
 
 For a nonnegative normalized weight $\mu$ on a finite fiber, every deterministic fiber model has $\lvert\operatorname{classicalCHSH}(\mu, \mathrm{model})\rvert \le 2$, and $2$ is the greatest of these values.
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="Corollary 13.21" title="The fixed two-qubit CHSH operator has maximum expectation 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
+<TheoremCard class="compact mt-s" label="Corollary 13.23" title="The fixed two-qubit CHSH operator has maximum expectation 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
 
 Over all two-qubit states $\rho$, the values of $\operatorname{Re}\operatorname{Tr}(\rho \cdot \mathrm{chshOperator})$ have greatest element $2\sqrt2$: some state attains it, none exceeds it.
 
@@ -423,7 +423,7 @@ section: "Part V · warrant"
       <p>The entanglement entropy of a boundary region is the area of a minimal bulk surface over <Tex t="4G_N" />. The book proves only the discrete width-three max-flow min-cut; the continuum formula and its scope are cited.</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="Conjecture 20.7" title="Complexity equals volume" status="open" cite="conj-complexity-equals-volume">
+      <TheoremCard class="compact" label="Conjecture 20.8" title="Complexity equals volume" status="open" cite="conj-complexity-equals-volume">
         <p>The circuit complexity of the boundary state at time <Tex t="t" /> is proportional to the renormalized volume of the maximal spacelike slice anchored at that time.</p>
       </TheoremCard>
       <p class="lead mt-s">The same chapter states two more open conjectures, <span class="hl-warn">ER=EPR</span> and <span class="hl-warn">P≠NP</span>, neither with a Lean reference.</p>
