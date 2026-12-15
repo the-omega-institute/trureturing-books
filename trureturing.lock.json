@@ -29348,6 +29348,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod4Threshold.no_hit_at_mod4_root": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod4Threshold",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod4Threshold.no_hit_at_mod4_root",
+      "kind": "theorem",
+      "statement_id": "sha256:199d49d8d560d7b703ef48a5b3aa45c029376eeaa06056726c9c25de5deaa8ad",
+      "line": 117,
+      "signature": "theorem no_hit_at_mod4_root : ¬ has_hit_at_mod4_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold",
