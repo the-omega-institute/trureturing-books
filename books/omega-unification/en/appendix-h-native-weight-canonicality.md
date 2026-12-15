@@ -4,6 +4,8 @@ When we divide the same half-step flow among zero occurrences, does the allocati
 
 Take any increasing exhaustion by nonempty finite rectangles and normalize the two retained margins separately. After zero extension, the finite scalings converge in $\ell^1$ and total variation to the unique array. Fixing the scale at one occurrence gives pointwise convergence of both factors and of the weights on attained overlaps. The choices of alphabet and preparation belong to the `MODEL`. The deductions below are manual arguments within it, `ARGUED`.
 
+Suppose we see only a few oriented Hopf vectors at the source. Do they determine the distribution of the next reading? With the original weight $F$, they do so exactly when they determine the rational unit quaternion up to sign. This holds both at a fixed finite nonnegative tilt and for the first step under the full prior on zeros. Sometimes a single axis suffices.
+
 If we sample by elapsed time, is the mean absolute zero ordinate finite? Total variation convergence alone cannot control this unbounded reading. [Mean absolute ordinate and gain](appendix-h-native-raw-mean-and-gain.md#ou-raw-mean-criterion) gives a criterion in terms of the two margins alone. When the mean is finite and the margins are fixed, it also determines the finite positive gain uniquely.
 
 ## Which flow do we fix? {#ou-native-weight-data}
@@ -325,6 +327,127 @@ $$
 Forbidden addresses have conditional probability zero. Multiplying the weight on $I$ by $c$ multiplies numerator and denominator by $c$ while dividing $B_\ell$ by $c$. Thus the kernel, marked flow and joint law all stay the same. Occurrences with equal tilts also give the same conditional edge law $E(\cdot,\cdot,\ell)/p_\ell$ by the normalized column identity above.
 
 Draw $\ell$ once from $p$, then the initial state from $\Pi(q,\ell)/p_\ell$. At each step draw an address from $K_{z_\ell}$ and update to $M_a q$, keeping the original mark throughout. One step has marked edge law $E$ and returns the joint law $\Pi$ for the destination and mark. Starting at any instruction epoch therefore gives the same finite path probabilities, obtained by multiplying the initial law by the successive address probabilities. As in the [construction of the two-sided chain](appendix-a-native-factor-halving.md#ou-factor-half-suspension), row normalization lets us sum out the last step and stationarity the first. These consistent finite-dimensional laws determine the stationary path law. The finite rectangles serve only in the proof. Actual sampling uses the full law.
+
+**Which row predicts the next step from a known source?** On the stationary path just constructed, the conditional probability of a mark at a known source $q$ is $\Pi(q,\ell)/\mu(q)$. Averaging the rows for the common weight $w(s)=F(s)A_s/r_s$ with these probabilities gives the address law
+
+$$
+\begin{aligned}
+\sum_\ell \frac{\Pi(q,\ell)}{\mu(q)} K_{z_\ell}(q,a)
+&=\frac{\sum_\ell E(q,a,\ell)}{\mu(q)}\\
+&=\frac{L(q,a)}{\mu(q)}.
+\end{aligned}
+$$
+
+By the [definition of the flow](#ou-native-weight-data), this is the zero-tilt row for the original weight $F$, since $\mu(q)=c_{C(q)}D_F(q)$. Now prescribe any source $q$ and use $F$ for one-step prediction. We write the weight explicitly on the [half-step kernel](appendix-a-native-factor-halving.md#ou-factor-half-degree) to distinguish it from the stationary construction. For each fixed $0\le z<\infty$ put
+
+$$
+\begin{aligned}
+D_z^F(q)&=\sum_{a\in\mathcal A(q)} F(s_a(q))s_a(q)^z,\\
+K_z^F(q,a)&=
+\begin{cases}
+F(s_a(q))s_a(q)^z/D_z^F(q)&a\in\mathcal A(q),\\
+0&a\notin\mathcal A(q).
+\end{cases}
+\end{aligned}
+$$
+
+The guard admits $1/2$ and $2/3$ and never calls for $F(1)$. Since $1/2\le s<1$ on legal edges, we have $0<2^{-z}D_F(q)\le D_z^F(q)\le D_F(q)<\infty$. Hence each row sums to one and is positive exactly at the legal addresses.
+
+If we draw the mark from the [same initial prior](#ou-native-weight-table) $p$ at every prescribed source, the first step at fixed gain $0<\kappa<\infty$ uses
+
+$$
+\overline K^F(q,a)=\sum_{\ell\in\Lambda}p_\ell K^F_{z_\ell}(q,a),
+\qquad z_\ell=\kappa|\gamma_\ell|.
+$$
+
+The full Poisson preparation keeps both signs and every slot of the analytic multiplicity. When mixing centers, we normalize the law at each center first. Each $z_\ell$ is finite, and each conditional row is itself normalized by its own $D^F_{z_\ell}(q)$ before mixing. Nonnegativity lets us interchange the sums, giving $\sum_a\overline K^F(q,a)=\sum_\ell p_\ell=1$ with positive mass exactly on $\mathcal A(q)$. This needs no truncation or height moment. If a mark persists along a path, past readings can update its posterior. One-step prediction alone does not establish the Markov property over several steps after the mark is hidden.
+
+**Which readings suffice for prediction?** Fix a list $P=(\mathbf p_1,\ldots,\mathbf p_m)$ with $1\le m<\infty$. Each pole $\mathbf p_j$ is a unit imaginary quaternion with real coordinates. Repetitions and antipodal pairs are allowed. We record the oriented vectors and put
+
+$$
+\begin{aligned}
+\Phi_P(q)&=(q\mathbf p_j\bar q)_{j=1}^m,\\
+X&=\Phi_P(Q)\subset (S^2)^m,\\
+V&=\bigcap_{j=1}^m\mathbb R\mathbf p_j.
+\end{aligned}
+$$
+
+Give $X$ the Borel structure inherited from Euclidean space. For $K=K_z^F$ or $\overline K^F$, the law of the next reading is
+
+$$
+\mathcal L_K(q,\cdot)=\sum_a K(q,a)\,\delta_{\Phi_P(M_a q)}.
+$$
+
+At each observed point we add all contributions, both when addresses share a successor and when different successors give the same reading. Even when [the output of a single gate depends on the hidden phase](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-native-memory), the combined probabilities can be independent of that phase. For example, when we sample legal original gates by overlap weight on the [signed Hurwitz orbit](appendix-h-native-reflection-and-elapsed-time.md#ou-native-hopf-orientation-reflection), $qi\bar q$ moves to each of the four signed coordinate directions perpendicular to it with probability $1/4$. Here we test the half-step law on all of $Q$.
+
+**The following criterion holds separately for each fixed finite nonnegative tilt and for each full prior at each finite positive gain.** There exists a Borel probability kernel $H_K$ on $X$ satisfying
+
+$$
+H_K(\Phi_P(q),\cdot)=\mathcal L_K(q,\cdot)
+\qquad(q\in Q)
+$$
+
+if and only if $V\cap\mathbb Q^3=\{0\}$. The kernel may depend on the law. Two nonparallel axes always suffice. For collinear poles prediction fails exactly when their line contains a nonzero rational vector. For example, $(1,2,0)/\sqrt5$ alone fails, although this direction distinguishes all $64$ addresses of the original gates [at one calibrated input](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-hopf-cuts). The pole $(1,\sqrt2,0)/\sqrt3$ alone suffices because the ratio of its first two coordinates is irrational.
+
+**Which rational sources share a reading?** A kernel requires $\mathcal L_K$ to be constant on each rational fiber. Conversely, given constancy, for each $x\in X$ choose any $q\in Q$ with $\Phi_P(q)=x$ and set $H_K(x,\cdot)=\mathcal L_K(q,\cdot)$. This defines the kernel uniquely, independently of the representative. Each row is a finite nonnegative sum of weighted point masses, and the weights sum to one. The set $X$ is countable and its singletons are relatively closed. Every subset is a countable union of singletons and hence Borel. Thus $x\mapsto H_K(x,B)$ is measurable for every $B\subseteq X$.
+
+First take $q,r$ on the real unit sphere and write $h=\bar q r=x+u$ with scalar part $x$ and imaginary part $u$. Writing $r=qh$ and cancelling the common left factor $q$ gives the [commutation test for oriented readings](appendix-g-prototile-observer-readouts.md#mirror-arc-qomega-bilateral-hopf-cuts)
+
+$$
+\begin{aligned}
+h\mathbf p_j-\mathbf p_j h&=2u\times\mathbf p_j,\\
+\Phi_P(r)=\Phi_P(q)&\iff h\mathbf p_j=\mathbf p_j h
+\quad(1\le j\le m)\\
+&\iff u\in V.
+\end{aligned}
+$$
+
+Two nonparallel poles give $V=\{0\}$ and hence $h=\pm1$, explaining why [two directions determine the rotation](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-gate-identification). For collinear poles, the real fiber consists of $q$ multiplied on the right by the unit circle in $\mathbb R\oplus V$. Repeating or reversing a pole adds no constraint. For $q\in Q$, the two products $r=qh$ and $h=\bar q r$ show that $r\in Q$ exactly when $h\in Q$. Thus if $V\cap\mathbb Q^3=\{0\}$, the rational fiber is precisely $\{q,-q\}$ even when the real fiber is a circle.
+
+We still count the two sources separately. Since $M_a(-q)=-M_a q$, the overlaps, guards, weights and normalizing sums agree address by address. Also $\Phi_P(-M_a q)=\Phi_P(M_a q)$, so the observed rows agree. Mixing with the same prior preserves this equality term by term, giving the kernel in both cases.
+
+**How can a hidden phase change the next reading?** In the remaining case, clear denominators in a nonzero rational direction and take the primitive integer vector $d$ pointing along $\mathbf p_1$. Put $D=|d|^2$. Every pole equals $\pm d/\sqrt D$. The rational relative quaternions are exactly $h=x+b d$ with $x,b\in\mathbb Q$ and $x^2+Db^2=1$. Indeed, dividing the corresponding coordinate of the imaginary part of $h$ by any nonzero coordinate of $d$ recovers $b$. Apart from $-1$ these quaternions are precisely
+
+$$
+h_t=\frac{1-Dt^2+2td}{1+Dt^2},\qquad t\in\mathbb Q.
+$$
+
+The numerator has squared norm $(1-Dt^2)^2+4Dt^2=(1+Dt^2)^2$. Conversely, when $x\ne-1$, substituting $t=b/(1+x)$ recovers $h$. This inverse formula gives distinct points for distinct parameters, so each such rational fiber is infinite. For positive integers $t$ the coefficient of $d$ is positive, so no two $h_t$ are antipodal.
+
+Fix any $q\in Q$ and put $r_t=qh_t\in Q$. All have the same reading as $q$. To make the phase visible in one step, choose the first $\beta$ among $(1,1,1),(1,1,-1)$ that is not parallel to $d$. The two vectors are nonparallel, so at least one works. Take address $a=(\beta,\beta)$ and put $v=(3+\beta)/\sqrt{12}$. By the [rotor conjugation formula](appendix-a-native-factor-halving.md#ou-factor-half-midpoints), conjugation by $v$ rotates $d$ through $\pi/3$ about $\beta$ to give $d'=vd\bar v$. This angle neither fixes nor reverses the nonzero component perpendicular to $\beta$, so $d'$ is not parallel to $d$. We obtain
+
+$$
+\begin{aligned}
+M_a r_t&=(M_a q)g_t,\\
+g_t&=v h_t\bar v=\frac{1-Dt^2+2td'}{1+Dt^2},\\
+Y_t&=\Phi_P(M_a r_t).
+\end{aligned}
+$$
+
+If $Y_t=Y_k$, the relative quaternion $\bar g_k g_t$ of the successors must have imaginary part on $\mathbb R d$. That part also lies on $\mathbb R d'$ because $(d')^2=-D$ makes the plane $\mathbb R\oplus\mathbb R d'$ closed under conjugation and multiplication. Hence $\bar g_k g_t=\pm1$, or equivalently $h_t=\pm h_k$. For positive integer parameters this forces $t=k$.
+
+Let $S=\{\Phi_P(M_b q):b\in\mathcal A(q)\}$. By positivity this is the entire support of either observed law from $q$, nonempty and of size at most $64$. Choose the least $t$ among $1,\ldots,66$ for which $Y_t$ lies outside $S\cup\{\Phi_P(q)\}$. Such a choice exists because at most $65$ points are excluded. Also $Y_t\ne\Phi_P(r_t)$, so $M_a r_t\ne r_t$ and address $a$ is legal at $r_t$.
+
+In particular, at $q=1$ the set $S$ has at most $56$ points. Here $M_a1=1$ gives $Y_0=\Phi_P(1)$, and the same relative quaternion test rules out $Y_t=Y_0$ for positive integers $t$ since $g_0=h_0=1$ and $h_t\ne\pm1$. Thus the first $57$ positive integers suffice. Multiplying each vector reading by $\sqrt D$ reduces all equality tests to rational comparisons.
+
+Write $r=r_t$ and put $\delta=\operatorname{dist}(Y_t,S)>0$. Using Euclidean distance, define a continuous function on all of $\mathbb R^{3m}$ by
+
+$$
+f(y)=\min\{1,\operatorname{dist}(y,S)/\delta\}.
+$$
+
+It vanishes on $S$ and equals one at $Y_t$. Every address contributes nonnegatively, so even at coincident readings there is no cancellation. Thus
+
+$$
+\begin{aligned}
+\int f(y)\,\mathcal L_K(q,dy)&=0,\\
+\int f(y)\,\mathcal L_K(r,dy)&\ge K(r,a)>0.
+\end{aligned}
+$$
+
+We have two rational sources with the same reading and different laws for the next one. They need not communicate. Given $P$ and $q$, we have specified the other source, the address and the function. Taking $q=1$ makes the choice depend only on $P$. These witnesses work simultaneously for all the stated tilts, priors and gains, though the positive probability bound can depend on the law. The criterion concerns exact readings and gives no guarantee of stability at finite precision or of physical implementation.
+
+**Returning to the stationary path, what is unique?**
 
 Uniqueness concerns this $L$ and its split by scaling over overlaps. With just $\mu,p$ prescribed, the [general stationary couplings](appendix-a-native-factor-halving.md#ou-factor-half-margins) allow class mixtures depending on the mark, subject to the corresponding probability constraints and pointwise marginal equations. The comparison here does not establish uniqueness for those couplings. If we read the current source in ordinary time, [duration bias on the global raw clock](appendix-a-native-factor-halving.md#ou-factor-half-global-clock) still changes $\mu$.
 
