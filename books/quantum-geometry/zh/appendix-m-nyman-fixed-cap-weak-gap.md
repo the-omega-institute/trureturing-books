@@ -355,6 +355,21 @@ $$
 
 这里仅扰动仿射约束。实际深度上限也进入剖面，对该上限求导还需剖面对参数的导数。乘子的这一解释对应 Boyd 与 Vandenberghe 第 5.6.3 节的局部敏感性关系。 [《凸优化》](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
 
+::: {.theorem #thm-app-m-nyman-active-multiplier-rate title="活跃侧接触乘子的一致收敛速率" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_active_multiplier_rate"}
+在径向根处，记 $H=5A$，取正驻点 $k=(3b/(2A))^{1/5}$，其中 $b$ 是主导半间隙系数。存在局部 $C^2$ 接触曲线 $W_*$，满足 $W_*(0)=k$，并存在常数 $K\ge0$ 和 $\delta>0$。若 $0<t,d<\delta$ 且 $W=W_*(t)-d$，则 Hessian 下确界可达到。每个达到下确界的样本，其归一化上深度均为 1，且乘子满足
+$$
+\left|\frac{\mu}{d}-\frac{2HD}{H+D}\right|\le K(t+d).
+$$
+:::
+
+::: proof
+活跃对角分支在 $d=0$ 处与自由驻点对相交，此时乘子为零。在零尺度，对偏离量求导给梯度带来 $(0,2D)$，而沿共同深度的位移若导数为 $x$，则贡献 $(2Hx,2Dx)$。活跃分支上两个梯度分量之和为零，由此得到 $x=-D/(H+D)$。再对 $d$ 使用中值定理，即得归一化乘子与其在 $(t,d)=(0,0)$ 处的导数之间的所述误差界。
+
+完整证明由 Lean 内核核验。
+:::
+
+该速率控制活跃侧重缩放能量中的法向线性项。要定量逼近归一化分歧体积，还需在整个贡献区域内控制二次能量、Hessian 混合项和角向间隔。
+
 ### 实际上限变化时的最小值导数
 
 固定正尺度 $t$，沿用权重 $(1,0,t^5)$，令上限 $c=\rho/(1-tW)$ 变化。记 $\widehat Q(t,c)$ 为归一化方向 Hessian 在深度 $0<u<v\le1$ 与欧氏单位方向上的下确界，并记 $Q(t,W)=\widehat Q(t,\rho/(1-tW))$。约化剖面记作 $F_{t,W}$，对角曲率记作 $D_0(c,m)$。

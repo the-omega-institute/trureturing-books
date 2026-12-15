@@ -355,6 +355,21 @@ Convexity gives $F(z_*)-\mu u\le V(u)$ by the supporting plane and complementary
 
 The perturbation varies only the affine constraint. A change in the physical cap also varies the profile and requires its parameter derivative. The multiplier interpretation is the local sensitivity relation in Boyd and Vandenberghe, §5.6.3. [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf#page=266)
 
+::: {.theorem #thm-app-m-nyman-active-multiplier-rate title="Uniform rate of the active contact multiplier" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_active_multiplier_rate"}
+At the radial root, write $H=5A$ and take the positive stationary point $k=(3b/(2A))^{1/5}$, where $b$ is the leading gap coefficient. There is a local $C^2$ contact curve $W_*$ with $W_*(0)=k$ and constants $K\ge0$ and $\delta>0$. For $0<t,d<\delta$ and $W=W_*(t)-d$, the Hessian infimum is attained. Every attaining sample has upper normalized depth 1, and its multiplier satisfies
+$$
+\left|\frac{\mu}{d}-\frac{2HD}{H+D}\right|\le K(t+d).
+$$
+:::
+
+::: proof
+The active diagonal branch meets the free stationary pair at $d=0$, where the multiplier vanishes. At zero scale, differentiating with respect to the setback contributes $(0,2D)$ to the gradient, while a common-depth displacement with derivative $x$ contributes $(2Hx,2Dx)$. The sum of the two gradient components is zero on the active branch, giving $x=-D/(H+D)$. The mean-value theorem in $d$ then bounds the normalized multiplier by its derivative at $(t,d)=(0,0)$ plus the stated error.
+
+The full proof is checked by the Lean kernel.
+:::
+
+This rate controls the normal linear term in the rescaled active energy. A quantitative approximation of the normalized disagreement volume also requires control of the quadratic energy, the mixed Hessian entry and the angular separation throughout the contributing region.
+
 ### Value derivative under a moving cap
 
 Fix a positive scale $t$ and keep the weights $(1,0,t^5)$. Vary the cap $c=\rho/(1-tW)$. Let $\widehat Q(t,c)$ be the infimum of the normalized directional Hessian over $0<u<v\le1$ and Euclidean unit directions, and write $Q(t,W)=\widehat Q(t,\rho/(1-tW))$. The reduced profile is $F_{t,W}$ and $D_0(c,m)$ denotes the diagonal curvature.
