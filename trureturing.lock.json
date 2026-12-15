@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "5cbdf0412d72a735eb5bc4bf2caf4b2d35aefa7d",
-  "pinned_at": "2026-12-15T00:07:44Z",
+  "commit": "f5a7c5486de5373ebc038601b3b07b320b0fa1ac",
+  "pinned_at": "2026-12-15T01:16:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1500,6 +1500,45 @@
       "statement_id": "sha256:e44b59bbf668d138e0346f714453db557953d8d141bfe82c2d55abc936a8154e",
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.endpoint_tilt_factorization": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.InteriorEndpointTilt.endpoint_tilt_factorization",
+      "kind": "theorem",
+      "statement_id": "sha256:f6fd62ded92a3d983f0435bc98f508fe261ea58e9f85324b7e968cb9a8c2ff30",
+      "line": 126,
+      "signature": "theorem endpoint_tilt_factorization {L U : ℝ} (hLU : L < U) {k m n : ℕ} {A : Matrix (Fin m) (Fin n) ℝ} (hn : n ≤ k) (hA : NormalEquations L U k A) : A = outputMoments L U k m * inputMoments L U k n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.signed_hooks_rank": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.InteriorEndpointTilt.signed_hooks_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:f6fd62ded92a3d983f0435bc98f508fe261ea58e9f85324b7e968cb9a8c2ff30",
+      "line": 228,
+      "signature": "theorem signed_hooks_rank {L U : ℝ} (hL : 0 < L) (hLU : L < U) {k m n : ℕ} (hm : 3 ≤ m) (hn : 3 ≤ n) (hnk : n ≤ k) {A : Matrix (Fin m) (Fin n) ℝ} (hA : NormalEquations L U k A) (R : Matrix (Fin m) (Fin m) ℝ) (C : Matrix (Fin n) (Fin n) ℝ) (hR : R.det ≠ 0) (hC : C.det ≠ 0) : (signedHooks k R A C).rank = 3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.signed_third_minor": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.InteriorEndpointTilt.signed_third_minor",
+      "kind": "theorem",
+      "statement_id": "sha256:f6fd62ded92a3d983f0435bc98f508fe261ea58e9f85324b7e968cb9a8c2ff30",
+      "line": 193,
+      "signature": "theorem signed_third_minor {L U : ℝ} (hL : 0 < L) (hLU : L < U) {k : ℕ} (hk : 3 ≤ k) {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : NormalEquations L U k A) (a b c d e f : ℝ) : let G",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum.continuedCauchyCompoundOp_leadingEigenvalueProducts": {
       "module": "D5/S3/Analytic/Fourier/CauchyCompound/LeadingSpectrum",
