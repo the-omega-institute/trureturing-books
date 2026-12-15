@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f5a7c5486de5373ebc038601b3b07b320b0fa1ac",
-  "pinned_at": "2026-12-15T01:16:54Z",
+  "commit": "a024dc53831fdd30181de8ee0c23bdf129dead07",
+  "pinned_at": "2026-12-15T01:55:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3269,6 +3269,19 @@
       "statement_id": "sha256:e0633e7d0d7a00dc08aa7168ba548d0b92f396c142cc8725d3f95641d9c62033",
       "line": 942,
       "signature": "theorem moving_cap_contact_branch_disagreement_volume : let read (input : (ℝ × ℝ) × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchSmallExcess.moving_cap_branch_disagreement_small_excess": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchSmallExcess",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchSmallExcess.moving_cap_branch_disagreement_small_excess",
+      "kind": "theorem",
+      "statement_id": "sha256:da254db76fd157b8dcca706cbac5dce53b1cb5e5da93946234cd7f486a86c2d7",
+      "line": 483,
+      "signature": "theorem moving_cap_branch_disagreement_small_excess : let read (input : ℝ × ℝ × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -44787,8 +44800,8 @@
       "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeParityReconstruction",
       "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeParityReconstruction.reconstruct_iff",
       "kind": "theorem",
-      "statement_id": "sha256:7125ae8ccbc1c37adc6f3313b76253a37f464106bc21831db6754fb040ac935b",
-      "line": 416,
+      "statement_id": "sha256:cef8c348995a863e9b1d33632cc665be5c5c13ddd2c1a033aef5449aaa402d5c",
+      "line": 417,
       "signature": "theorem reconstruct_iff {m : ℕ} (h : Even (m + 1)) (hn : 4 ≤ m + 1) (θ : Fin (m + 1) → ℝ) : CanReconstruct θ ↔ (∏ j, Real.sin (θ j)) = 0 ∨ ∀ i j, i ≠ j → Real.cos (θ i) * Real.cos (θ j) = 0",
       "axioms": [
         "Classical.choice",
@@ -44800,8 +44813,8 @@
       "module": "D5/S3/Quantum/Recovery/Repetition/SyndromeParityReconstruction",
       "name": "D5.S3.Quantum.Recovery.Repetition.SyndromeParityReconstruction.reconstruct_length_two",
       "kind": "theorem",
-      "statement_id": "sha256:7125ae8ccbc1c37adc6f3313b76253a37f464106bc21831db6754fb040ac935b",
-      "line": 310,
+      "statement_id": "sha256:cef8c348995a863e9b1d33632cc665be5c5c13ddd2c1a033aef5449aaa402d5c",
+      "line": 311,
       "signature": "theorem reconstruct_length_two (θ : Fin 2 → ℝ) : CanReconstruct θ",
       "axioms": [
         "Classical.choice",
