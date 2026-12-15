@@ -289,6 +289,90 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+## 移动切口正射线上的有限通道指派 {#sec-ou-cauchy-positive-ray-channel-assignment}
+
+等切口模型用一个编号记录通道族与分母层级，按编号反排就能得到弱减的斜率。沿移动切口的正射线 $\varepsilon=tw$（$t\downarrow0$，$w>0$），区间平均的正交多项式展开为每一族、每一层再引入一个次数指标。两块右端窄条的半宽为 $wt^2$，左端窄条的半宽为 $wt/2$，因此同一次数在两类窄条上贡献的孔径幂次不同。
+
+以 $L_{m,h}$、$U_{m,h}$ 表示对应两个倒数端点的右侧通道族，以 $O_{m,h}$ 表示左侧窄条通道族。两个指标 $m,h\in\mathbb N$ 分别是分母展开层级和区间正交多项式次数。通道 $\gamma$ 的基项 $\beta(\gamma)$ 是与偏移无关的孔径次数，斜率 $q(\gamma)$ 是每单位行偏移或列偏移的完整孔径次数，包含等切口模型中外置因子所贡献的单位次数。
+
+| 通道 $\gamma$ | 基项 $\beta(\gamma)$ | 斜率 $q(\gamma)$ |
+| --- | --- | --- |
+| $L_{m,h},\,U_{m,h}$ | $2m+4h$ | $2m+1$ |
+| $O_{m,h}$ | $2m+2h$ | $2m+2$ |
+
+给定长度为自然数 $n$ 的通道表 $\gamma=(\gamma_a)_{0\le a<n}$，用严格递增的自然数列 $R,C$ 记录行偏移和列偏移。置换 $\pi,\tau$ 分别把两侧偏移的位置映到通道表中的位置。沿用初始偏移 $I_a=a$ 与上节的偏移超额 $E(R,C)=\sum_{a<n}((R_a-a)+(C_a-a))$。指派代价为
+
+$$
+\begin{aligned}
+\mathcal W_\gamma(R,C;\pi,\tau)
+&=\sum_{a<n}\beta(\gamma_a)+\sum_{a<n}R_a q(\gamma_{\pi(a)})\\
+&\quad+\sum_{a<n}C_a q(\gamma_{\tau(a)}).
+\end{aligned}
+$$
+
+记 $p$ 为斜率至少为三的通道数，$s$ 为斜率等于二的通道数，其余 $d=n-p-s$ 个通道的斜率均为一。对任意满足 $p+s\le n$ 的自然数 $p,s$，定义计数下界
+
+$$
+\begin{aligned}
+B_n(p,s)={}&2p+3p(p-1)\\
+&+s(s-1)+2s(2p+s-1)\\
+&+4\sum_{j<d}\left\lfloor\frac j2\right\rfloor+d(n+p+s-1).
+\end{aligned}
+$$
+
+减法按自然数截断，空和为零。
+
+::: {.theorem #thm-ou-cauchy-positive-ray-weighted-assignment-bound title="正射线上的加权指派下界" lean="D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.weighted_assignment_bound"}
+对任意 $n\in\mathbb N$，设 $\gamma$ 中的通道两两不同，$R,C$ 严格递增，$\pi,\tau$ 是任意两个置换。若置换 $\sigma$ 使 $a\mapsto q(\gamma_{\sigma(a)})$ 弱减，则有
+
+$$
+\begin{aligned}
+B_n(p,s)&\le \mathcal W_\gamma(I,I;\sigma,\sigma),\\
+\mathcal W_\gamma(I,I;\sigma,\sigma)+E(R,C)
+&\le \mathcal W_\gamma(R,C;\sigma,\sigma),\\
+\mathcal W_\gamma(R,C;\sigma,\sigma)&\le \mathcal W_\gamma(R,C;\pi,\tau).
+\end{aligned}
+$$
+
+第三个不等式取等当且仅当 $a\mapsto q(\gamma_{\pi(a)})$ 与 $a\mapsto q(\gamma_{\tau(a)})$ 都弱减。同一斜率的通道可在两侧各自重排。
+:::
+
+::: {.proof #pf-ou-cauchy-positive-ray-weighted-assignment-bound}
+在任一侧，若较大的偏移配到严格较大的斜率，交换这两个通道会使代价减少，减少量是偏移差与斜率差的乘积。因此两侧分别按斜率弱减指派时，恰好取到该偏移下的最小值。严格递增的自然数列逐项不小于 $I$，而每个斜率至少为一，所以从初始偏移改用 $R,C$ 至少增加 $E(R,C)$。
+
+排序后的位置分成三个连续区段，斜率依次为至少三、等于二、等于一。第一组的每个基项至少为二，斜率至少为三。第二组只有 $O_{0,h}$，互异通道的最低基项依次为 $0,2,\ldots,2(s-1)$。第三组在每个基项 $4h$ 上恰有两个通道，故其基项和至少为 $4\sum_{j<d}\lfloor j/2\rfloor$。把各组的基项下界和两侧初始偏移带来的斜率贡献相加，得到 $B_n(p,s)$。
+
+完整证明由 Lean 内核检查。
+:::
+
+因而，在固定外幂阶数下寻找最小代价，可以先比较两类斜率的计数，再检验相应的通道能否占据这些位置。
+
+::: {.theorem #thm-ou-cauchy-positive-ray-exterior-assignment-minima title="六至十阶外幂的正射线指派最小值" lean="D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.exterior_assignment_minima"}
+令 $n\in\{6,7,8,9,10\}$。记 $M_n$ 及其对应的计数对如下。
+
+| 外幂阶数 $n$ | $M_n$ | 取等的 $(p,s)$ |
+| ---: | ---: | --- |
+| 6 | 42 | $(0,2),\ (1,1)$ |
+| 7 | 60 | $(1,2)$ |
+| 8 | 82 | $(1,2)$ |
+| 9 | 106 | $(1,2)$ |
+| 10 | 134 | $(1,3),\ (2,2)$ |
+
+1. 对任意自然数 $p,s$，若 $p+s\le n$，则 $M_n\le B_n(p,s)$，且 $B_n(p,s)=M_n$ 当且仅当 $(p,s)$ 在表中该阶数的行内。
+2. 对任意两两不同的通道表 $\gamma$、严格递增的自然数偏移列 $R,C$ 和置换 $\pi,\tau$，有 $M_n+E(R,C)\le\mathcal W_\gamma(R,C;\pi,\tau)$。
+3. 对表中每个计数对，都存在一个长度为 $n$ 的通道表 $\gamma$，其中通道两两不同，斜率弱减，斜率至少为三和等于二的通道数分别为 $p,s$，并且 $\mathcal W_\gamma(I,I;\mathrm{id},\mathrm{id})=M_n$。
+:::
+
+::: {.proof #pf-ou-cauchy-positive-ray-exterior-assignment-minima}
+固定 $u=p+s$，在整数中将 $B_n(p,s)$ 写成关于 $p$ 的二次式。其依赖 $p$ 的项为 $2p(p+1-u)$，在 $0\le p\le u$ 中最接近 $(u-1)/2$ 的整数处取到最小值。对 $p$ 取最小值后，关于 $u$ 的相邻差为 $4u-2\lfloor u/2\rfloor-4\lfloor(n-u-1)/2\rfloor$，随 $u$ 严格递增。差分在最小点两边由负转正，五个阶数的最小点依次为 $u=2,3,3,3,4$。代回计数下界得到表中各行。对任意指派先按斜率排序，再用上一条下界，即得含偏移超额的估计。
+
+对表中每个 $(p,s)$，从 $(L_{1,0},U_{1,0})$ 取前 $p$ 项，接上 $O_{0,0},\ldots,O_{0,s-1}$，再从 $(L_{0,0},U_{0,0},L_{0,1},U_{0,1},\ldots)$ 取前 $d=n-p-s$ 项。所得序列的三个通道组分别具有斜率三、二、一。各组恰取到证明中的基项下界，故两侧使用初始偏移与恒等置换时，代价恰为 $B_n(p,s)=M_n$。
+
+完整证明由 Lean 内核检查。
+:::
+
+这些冻结结论给出有限指派项的孔径次数界及其取等实例。实际移动算子的通道展开、带符号的首项系数、算子范数展开与奇异子空间投影仍由更广的形式化请求跟踪。 [形式化请求 #2090](https://github.com/the-omega-institute/trureturing-requests/issues/2090)
+
 ## 有限窗中实际格边的切割代价 {#sec-ou-cauchy-true-cell-edge-costs}
 
 沿用先移除截断的精确二阶模型，窗宽参数为 $A>0$。令 $I=(-1,1)$，$P$ 为乘以 $I$ 的示性函数的投影，$K_A$ 为符号 $\mathbf1_{\{\xi>0\}}e^{-2\xi/A}$ 的全线协方差乘子。参考态是 $\sigma=X/W$，其中 $X=(K_AP)^*(K_AP)=PK_A^2P$，$W=\operatorname{Tr}X$。在 $v$ 坐标的 Lebesgue 测度下，酉 Fourier 约定给出 $X$ 在 $I$ 上的核。 [精确模型与 Bloch 纤维](appendix-h-cauchy-crossover.md#sec-ou-cauchy-crossover-model)

@@ -1954,6 +1954,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.exterior_assignment_minima": {
+      "module": "D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading",
+      "name": "D5.S3.Analytic.Fourier.CauchyPositiveRayChannelGrading.exterior_assignment_minima",
+      "kind": "theorem",
+      "statement_id": "sha256:2a786f66368021b0453869d3aef16f582faf2f60e4cb0b63b819a485cc70ecce",
+      "line": 690,
+      "signature": "theorem exterior_assignment_minima (k : Fin 5) : let n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.weighted_assignment_bound": {
+      "module": "D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading",
+      "name": "D5.S3.Analytic.Fourier.CauchyPositiveRayChannelGrading.weighted_assignment_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:2a786f66368021b0453869d3aef16f582faf2f60e4cb0b63b819a485cc70ecce",
+      "line": 327,
+      "signature": "theorem weighted_assignment_bound {n : ℕ} (channels : Fin n → Channel) (rows cols : Fin n → ℕ) (hinj : Function.Injective channels) (hr : StrictMono rows) (hc : StrictMono cols) (σ rowPerm colPerm : Equiv.Perm (Fin n)) (hs : Antitone (fun i => slope (channels (σ i)))) : countBound n (highCount channels) (twoCount channels) ≤ assignmentCost channels Fin.val Fin.val σ σ ∧ assignmentCost channels Fin.val Fin.val σ σ + offsetExcess rows cols ≤ assignmentCost channels rows cols σ σ ∧ assignmentCost channels rows cols σ σ ≤ assignmentCost channels rows cols rowPerm colPerm ∧ (assignmentCost channels",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchySlabGram.cauchy_slab_gram": {
       "module": "D5/S3/Analytic/Fourier/CauchySlabGram",
       "name": "D5.S3.Analytic.Fourier.CauchySlabGram.cauchy_slab_gram",
