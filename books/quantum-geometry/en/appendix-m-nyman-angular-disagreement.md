@@ -207,3 +207,35 @@ If the estimate failed, a violating sequence would have a subsequence with disti
 
 The full proof is checked by the Lean kernel.
 :::
+
+## Exact saturation and relative error
+
+::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
+For $H,D,k,G_0>0$ use the profile $\Phi$ from [@thm-app-m-nyman-contact-uniform-profile], with $a=HD/(H+D)$. If $L<M$, then
+$$
+\Phi(L)=\Phi(M)\quad\Longleftrightarrow\quad L\ge\sqrt{1/H+1/D}.
+$$
+:::
+
+::: proof
+The feasible region grows with the offset. For $L<0$, take $u=0$ and choose $v>0$ so the tilted energy lies on opposite sides of $1$ at the two offsets. For $0\le L<\sqrt{1/H+1/D}$, choose a point along $(1/H,-1/D)$ inside the ellipse and strictly between the cuts. Each choice gives an open region of positive area with nonzero density that the larger offset adds. At and beyond the cutoff both integrals cover the full ellipse.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-app-m-nyman-contact-relative-error title="Uniform relative error in the signed disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.uniform_contact_branch_relative_error"}
+Fix the same radial root and weights $(1,0,t^5)$. There is a local contact curve $W_*$ with $W_*(0)=k$ that is $C^2$ at zero. For $(t,W)$ sufficiently close to $(0,k)$ with $t>0$, the Hessian infimum is attained. Every attaining reference has the same restored depth pair, and its upper depth equals $1$ exactly when $W\le W_*(t)$. The profile $\Phi(L)$ is positive for every real $L$.
+
+For every $\eta>0$ there is $\delta>0$ such that, for $0<t,s<\delta$ and $|W-k|<\delta$, every attaining reference satisfies
+$$
+\left|\frac{\operatorname{vol}(E)}{ts^3\Phi(\kappa)}-1\right|<\eta,
+\qquad \kappa=\frac{W-W_*(t)}{s}.
+$$
+Here $Q$ is the Hessian infimum at the current $(t,W)$. The two strict gates at $Q+s^2t^2$ define the signed disagreement set $E$. Its volume is Lebesgue measure in the signed chart.
+:::
+
+::: proof
+At each finite offset there is an open region with positive density. For offsets bounded below, monotonicity keeps the integral above the mass at the lower endpoint. At sufficiently negative offsets the limit $(-L)\Phi(L)\to2k/(G_0H)$ supplies a positive lower bound. These two bounds give a common positive lower bound for $(1+(-L)_+)\Phi(L)$. Dividing the weighted error from [@thm-app-m-nyman-contact-uniform-profile] by this normalized profile gives the relative estimate.
+
+The full proof is checked by the Lean kernel.
+:::
