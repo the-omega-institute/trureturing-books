@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e6b7d56fa9559f9bb69902f93f2128ae2324009c",
-  "pinned_at": "2026-12-15T05:58:28Z",
+  "commit": "f0e6a295a6fb3f9a292b7ba605a120dd821eefcb",
+  "pinned_at": "2026-12-15T07:04:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29283,6 +29283,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold.no_hit_at_mod8_root": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryDyadicThreshold.no_hit_at_mod8_root",
+      "kind": "theorem",
+      "statement_id": "sha256:d15a80fd43c6b2747ec62f93c50cf1f1de70708949acc209608ccbd9c8ce2c54",
+      "line": 715,
+      "signature": "theorem no_hit_at_mod8_root : ¬ has_hit_at_mod8_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold.no_hit_at_mod25_root": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod25Threshold",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod25Threshold.no_hit_at_mod25_root",
@@ -47477,7 +47490,7 @@
       "module": "D5/S3/SpectralTopology/HermitianEigenvaluePerturbation",
       "name": "D5.S3.SpectralTopology.HermitianEigenvaluePerturbation.abs_eigenvalues0_sub_le_norm",
       "kind": "theorem",
-      "statement_id": "sha256:888cfecc08c39c89cf7934a2b8d35ab93331d2abb433e7fa5e5be379ca32aa11",
+      "statement_id": "sha256:86c1c2284b219c7bbb9f4f84094a28a071f984de16342a35462937491535c06f",
       "line": 309,
       "signature": "theorem abs_eigenvalues0_sub_le_norm {A B : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) (k : Fin (Fintype.card (Fin n))) : |hA.eigenvalues₀ k - hB.eigenvalues₀ k| ≤ ‖Matrix.toEuclideanCLM (n"
     },
