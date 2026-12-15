@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "8221701e96a92bc7c748c28593e909ea5e7d8cdc",
-  "pinned_at": "2026-12-15T10:29:42Z",
+  "pinned_at": "2026-12-15T11:18:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29348,6 +29348,19 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod4Threshold.no_hit_at_mod4_root": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod4Threshold",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod4Threshold.no_hit_at_mod4_root",
+      "kind": "theorem",
+      "statement_id": "sha256:199d49d8d560d7b703ef48a5b3aa45c029376eeaa06056726c9c25de5deaa8ad",
+      "line": 117,
+      "signature": "theorem no_hit_at_mod4_root : ¬ has_hit_at_mod4_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold": {
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryThresholdPolynomial",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryThresholdPolynomial.exists_signed_threshold_dvd_of_score_sq_eq_threshold",
@@ -44609,6 +44622,84 @@
       "statement_id": "sha256:7d9b5d2da3264553d2abfeacadcdd5fcfae6898abe391bb4f991c279b5f8babb",
       "line": 86,
       "signature": "theorem exists_real_rephasing_iff_triple_products_real {N : ℕ} (G : Matrix (Fin N) (Fin N) ℂ) (hG : G.IsHermitian) (i₀ : Fin N) (hne : ∀ j, G i₀ j ≠ 0) : (∃ θ : Fin N → ℝ, ∀ i j, (Complex.exp (θ i * I) * G i j * Complex.exp (-(θ j) * I)).im = 0) ↔ ∀ i j k, (G i j * G j k * G k i).im = 0"
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial.infidelity_eq_three_eighths_iff": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.infidelity_eq_three_eighths_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e9c09c1b55250606ec0a7a8f80121d8c610038da8374f4d4cdd7250873a9fdaa",
+      "line": 143,
+      "signature": "theorem infidelity_eq_three_eighths_iff {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hs : x+y+z=1) : infidelity x y z = 3/8 ↔ (x=1 ∧ y=0 ∧ z=0) ∨ (x=0 ∧ y=1 ∧ z=0) ∨ (x=0 ∧ y=0 ∧ z=1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial.infidelity_eq_zero_iff": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.infidelity_eq_zero_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:e9c09c1b55250606ec0a7a8f80121d8c610038da8374f4d4cdd7250873a9fdaa",
+      "line": 121,
+      "signature": "theorem infidelity_eq_zero_iff {x y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) (hs : x+y+z=1) : infidelity x y z = 0 ↔ x = 1/3 ∧ y = 1/3 ∧ z = 1/3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelityReadout.fiveKraus_bloch_fidelity": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelityReadout",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.fiveKraus_bloch_fidelity",
+      "kind": "theorem",
+      "statement_id": "sha256:3bf5b78fca93c96f92f201cb7f83363c2b446ef958150a6bf40fc9b0bd5afaec",
+      "line": 222,
+      "signature": "theorem fiveKraus_bloch_fidelity (X Y Z : ℝ) (h : X^2+Y^2+Z^2=1) : let fidelity (p : Option ℂ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere.infidelity_vertex_angular_error": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.infidelity_vertex_angular_error",
+      "kind": "theorem",
+      "statement_id": "sha256:19b6ad47ecc935b1dee2ff869898dbce97d5fabcc38acbc8f5a6426d7a71c305",
+      "line": 176,
+      "signature": "theorem infidelity_vertex_angular_error (v t : Fin 3 → ℝ) (hv : ∀ i, v i ^ 2 = 1/3) (ht : ∑ i, t i ^ 2 = 1) (hvt : ∑ i, v i * t i = 0) {θ : ℝ} (hθ₀ : 0 ≤ θ) : let point (i : Fin 3)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere.uniform_bloch_fidelity_mean": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.uniform_bloch_fidelity_mean",
+      "kind": "theorem",
+      "statement_id": "sha256:19b6ad47ecc935b1dee2ff869898dbce97d5fabcc38acbc8f5a6426d7a71c305",
+      "line": 60,
+      "signature": "theorem uniform_bloch_fidelity_mean : (∫ t in (-1:ℝ)..1, ∫ θ in (0:ℝ)..(2*π), 1 - infidelity ((1-t^2)*cos θ^2) ((1-t^2)*sin θ^2) (t^2)) / (4*π) = 23/28",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/PureState/CubeAntipodeFidelityUniqueness.full_cube_channel_unique": {
+      "module": "D5/S3/Quantum/PureState/CubeAntipodeFidelityUniqueness",
+      "name": "D5.S3.Quantum.PureState.CubeAntipodeFidelity.full_cube_channel_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:d3fb05177bb29f36c684a6363184e5f88c4b11e201a635991a91a2f3d49dcc85",
+      "line": 113,
+      "signature": "theorem full_cube_channel_unique (C : QuantumChannel (BitWords 5) (Fin 2)) (promise : ∀ z u, CubePromise z u → (fullAction C.toCompletelyPositiveMap (spinorProjector (tensorSpinor 5 z))).mulVec ![1,z] = 0) (X : Matrix (Fin 6) (Fin 6) ℂ) : fullAction C.toCompletelyPositiveMap (embedDicke 5 * X * (embedDicke 5).conjTranspose) = action X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/PureState/CubeAntipodeHolonomy.improper_bloch_transport": {
       "module": "D5/S3/Quantum/PureState/CubeAntipodeHolonomy",

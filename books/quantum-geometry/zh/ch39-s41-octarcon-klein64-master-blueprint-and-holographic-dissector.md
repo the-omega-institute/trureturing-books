@@ -435,12 +435,12 @@ $$
 
 五份副本足以精确翻转八个顶点。制备方向落在两个顶点之间时，同一台装置会输出什么？以下用沿实际输入方向测到自旋的概率衡量翻面误差。
 
-::: {.theorem #thm-klein64-cube-fidelity title="五副本立方体翻面的保真度" status="written-proof" proof="pf-klein64-cube-fidelity" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Fidelity of the five-copy cube antipode" request="https://github.com/the-omega-institute/trureturing-requests/issues/1525"}
+::: {.theorem #thm-klein64-cube-fidelity title="五副本立方体翻面的保真度" lean="D5/S3/Quantum/PureState/CubeAntipodeFidelityUniqueness.full_cube_channel_unique D5/S3/Quantum/PureState/CubeAntipodeFidelityReadout.fiveKraus_bloch_fidelity D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial.infidelity_eq_zero_iff D5/S3/Quantum/PureState/CubeAntipodeFidelityPolynomial.infidelity_eq_three_eighths_iff D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere.uniform_bloch_fidelity_mean D5/S3/Quantum/PureState/CubeAntipodeFidelitySphere.infidelity_vertex_angular_error"}
 八个顶点上的精确翻面唯一确定保迹量子信道 $\Phi$ 在五副本对称子空间上的作用。取立方体的面法线为坐标轴，令纯态 $\rho$ 的单位 Bloch 向量为 $(X,Y,Z)$，记 $e_2=X^2Y^2+Y^2Z^2+Z^2X^2$、$e_3=X^2Y^2Z^2$。给定五份相同的 $\rho$，输出与实际输入的对跖态之间的保真度为 $1-L$，其中
 $$
 L=\operatorname{tr}\bigl(\rho\,\Phi(\rho^{\otimes5})\bigr)=\frac{3-7e_2-18e_3}{8}.
 $$
-顶点方向保真度为一，面法线方向取最小值 $5/8$。在球面上均匀取向时，平均保真度为 $23/28$。若制备方向离某个顶点的球面角为 $\theta$ 弧度，则 $L=(13/12)\theta^2+O(\theta^3)$，各切向的二阶系数相同。
+保真度恰在顶点方向为一，恰在面法线方向取最小值 $5/8$。在球面上均匀取向时，平均保真度为 $23/28$。对顶点方向 $v$ 及其单位切向 $t$，将制备方向写成 $v\cos\theta+t\sin\theta$。当 $\theta\ge0$ 时，令 $k=\sqrt2/3$、$e=(1+4k\theta)/3$、$b=\theta/3+2k$。$L$ 与 $(13/12)\theta^2$ 的差的绝对值至多为 $[(39/16)e(b+2k)+(9/4)b^3]\theta^3$。
 :::
 
 ::: {.proof #pf-klein64-cube-fidelity}
@@ -448,7 +448,7 @@ $$
 
 立方体的每个旋转都把八个输入输出对置换回自身。由唯一性，$L$ 在这些旋转下不变。将 $\rho=(I+X\sigma_x+Y\sigma_y+Z\sigma_z)/2$ 代入迹式，得到次数至多六的多项式，可先在旋转群上取平均。同时改变两个坐标的符号，说明单项式的三个指数同为偶数或同为奇数。全奇部分为 $XYZ$ 乘以三个平方量的交错多项式，后者可被三个平方差的乘积整除，总次数至少九。全偶部分是平方量的对称多项式；它们的和为一，故 $L$ 属于 $1,e_2,e_3$ 的线性张成。面法线（$z=0$）、棱中点方向（$z=1$）、顶点给出 $L=3/8,5/32,0$。在 $z=1$ 处，四个多项式输出与 $(1,1)$ 的内积都是 $-2$。代入上一定理的系数矩阵并归一化，即得 $4(20/8)/2^6=5/32$。三值确定上式。
 
-极值由 $0\le e_2\le1/3$、$0\le e_3\le1/27$ 得到。均匀球面上的矩为 $\mathbb E[X^2Y^2]=1/15$、$\mathbb E[X^2Y^2Z^2]=1/105$。最后写 $d_i=n_i^2-1/3$，其中 $n=(X,Y,Z)$。利用 $\sum_i d_i=0$ 展开得 $L=(13/16)\sum_i d_i^2-(9/4)d_1d_2d_3$。设 $n=v\cos\theta+t\sin\theta$，其中 $v$ 为顶点，$t$ 为单位切向量。由 $v_i^2=1/3$ 得 $\sum_i d_i^2=(4/3)\theta^2+O(\theta^3)$。[唯一性证书与制备误差证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7428705188)
+极值由 $0\le e_2\le1/3$、$0\le e_3\le1/27$ 得到。均匀球面上的矩为 $\mathbb E[X^2Y^2]=1/15$、$\mathbb E[X^2Y^2Z^2]=1/105$。最后写 $d_i=n_i^2-1/3$，其中 $n=(X,Y,Z)$。利用 $\sum_i d_i=0$ 展开得 $L=(13/16)\sum_i d_i^2-(9/4)d_1d_2d_3$。设 $n=v\cos\theta+t\sin\theta$，其中 $v$ 为顶点，$t$ 为单位切向量。由 $v_i^2=1/3$ 得 $\sum_i d_i^2=(4/3)\theta^2+O(\theta^3)$。 **手工推导。** 当 $0\le\theta\le1$ 时，由 $k\le1/2$ 得 $e\le1$、$b\le4/3$ 及 $b+2k\le7/3$。代入上界，$\theta^3$ 的系数至多为 $(39/16)(7/3)+(9/4)(4/3)^3=529/48$，对各单位切向均成立。 完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-klein64-reversible-cube-code title="立方体的可逆编码与有理地址代数" status="written-proof" proof="pf-klein64-reversible-cube-code" repository="https://github.com/the-omega-institute/trureturing-books" source="Section 39.11, Reversible cube code and its rational address algebra (6721f890d969)" request="https://github.com/the-omega-institute/trureturing-requests/issues/1530"}
