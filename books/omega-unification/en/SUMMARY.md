@@ -61,6 +61,7 @@
   - [A.13 A Wall-Site Source on the Nineteen-Site Gaussian Shell](appendix-a-gaussian-wall-source.md)
   - [A.14 Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell](appendix-a-gaussian-shell-bond-currents.md)
   - [Determinant holonomy of the periodic-time Wilson reference](appendix-a-periodic-wilson-holonomy.md)
+  - [The odd-parity threshold of the sixteen-slot mirror wall](appendix-a-h16-odd-threshold.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [B.5 Panoramic Matching and Cross-Volume Synthesis with Known Physics](appendix-b-known-physics-atlas.md)
 - [Appendix C An Explicit Constant for the Fixed Haar Window](appendix-c.md)
