@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "8863d3b3aac636125d63b443c62620fec9ed58da",
-  "pinned_at": "2026-12-15T12:25:14Z",
+  "pinned_at": "2026-12-15T12:39:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -38540,6 +38540,84 @@
       "statement_id": "sha256:b74e7a1faaedc61098ed926c523bab2ac4a636cb2f2b89a8f68f6aeff9a344e5",
       "line": 133,
       "signature": "theorem rational_pure_coupling_iff (b : ℝ) (z : ℂ) : (∃ ψ : Word → ℂ, let ρ"
+    },
+    "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.closed_ball_iff": {
+      "module": "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius",
+      "name": "D5.S3.Quantum.Entanglement.Marginals.FixedMarginalInradius.closed_ball_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:270d070dca187b267344856b1c47c0977a2866afb0f6f5a44279733caafafa0e",
+      "line": 438,
+      "signature": "theorem closed_ball_iff (hk : 2 ≤ k) (hkl : k ≤ l) (R : ℝ) (hR : 0 ≤ R) : (∀ X : Joint k l, Correlation X → hs X ≤ R → (center k l + X).PosSemidef) ↔ R ≤ radius k l",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.closest_singular_exists": {
+      "module": "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius",
+      "name": "D5.S3.Quantum.Entanglement.Marginals.FixedMarginalInradius.closest_singular_exists",
+      "kind": "theorem",
+      "statement_id": "sha256:270d070dca187b267344856b1c47c0977a2866afb0f6f5a44279733caafafa0e",
+      "line": 596,
+      "signature": "theorem closest_singular_exists (hk : 2 ≤ k) (hkl : k ≤ l) : ∃ X : Joint k l, Correlation X ∧ hs X = radius k l ∧ (center k l + X).PosSemidef ∧ (center k l + X).det = 0 ∧ partialTraceRight (center k l + X) = mixed k ∧ partialTraceLeft (center k l + X) = mixed l ∧ traceNorm (center k l + X) = 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.exact_quadratic": {
+      "module": "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius",
+      "name": "D5.S3.Quantum.Entanglement.Marginals.FixedMarginalInradius.exact_quadratic",
+      "kind": "theorem",
+      "statement_id": "sha256:270d070dca187b267344856b1c47c0977a2866afb0f6f5a44279733caafafa0e",
+      "line": 335,
+      "signature": "theorem exact_quadratic (hk : 2 ≤ k) (hkl : k ≤ l) (R : ℝ) (hR : 0 ≤ R) : (∀ X : Joint k l, Correlation X → hs X ≤ R → ∀ v : Fin k × Fin l → ℂ, IsUnitVector v → height k l - R * Real.sqrt (bound k) ≤ quadratic (center k l + X) v) ∧ ∃ (X : Joint k l) (v : Fin k × Fin l → ℂ), Correlation X ∧ hs X = R ∧ IsUnitVector v ∧ quadratic (center k l + X) v = height k l - R * Real.sqrt (bound k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.larger_ball_witness": {
+      "module": "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius",
+      "name": "D5.S3.Quantum.Entanglement.Marginals.FixedMarginalInradius.larger_ball_witness",
+      "kind": "theorem",
+      "statement_id": "sha256:270d070dca187b267344856b1c47c0977a2866afb0f6f5a44279733caafafa0e",
+      "line": 453,
+      "signature": "theorem larger_ball_witness (hk : 2 ≤ k) (hkl : k ≤ l) {R : ℝ} (hR : radius k l < R) : ∃ (X : Joint k l) (v : Fin k × Fin l → ℂ), Correlation X ∧ hs X = R ∧ IsUnitVector v ∧ quadratic (center k l + X) v < 0 ∧ ¬ (center k l + X).PosSemidef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.open_ball_posDef": {
+      "module": "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius",
+      "name": "D5.S3.Quantum.Entanglement.Marginals.FixedMarginalInradius.open_ball_posDef",
+      "kind": "theorem",
+      "statement_id": "sha256:270d070dca187b267344856b1c47c0977a2866afb0f6f5a44279733caafafa0e",
+      "line": 469,
+      "signature": "theorem open_ball_posDef (hk : 2 ≤ k) (hl : 0 < l) {X : Joint k l} (hX : Correlation X) (hR : hs X < radius k l) : (center k l + X).PosDef",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius.singular_iff_contact": {
+      "module": "D5/S3/Quantum/Entanglement/Marginals/FixedMarginalInradius",
+      "name": "D5.S3.Quantum.Entanglement.Marginals.FixedMarginalInradius.singular_iff_contact",
+      "kind": "theorem",
+      "statement_id": "sha256:270d070dca187b267344856b1c47c0977a2866afb0f6f5a44279733caafafa0e",
+      "line": 543,
+      "signature": "theorem singular_iff_contact (hk : 2 ≤ k) (hl : 0 < l) {X : Joint k l} (hX : Correlation X) (hXR : hs X ≤ radius k l) : (center k l + X).det = 0 ↔ ∃ v : Fin k × Fin l → ℂ, IsUnitVector v ∧ partialTraceRight (projector v) = mixed k ∧ X = -(height k l / bound k) • normal v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Entanglement/Marginals/IndependentWordMarginals.deletion_kernel_iff": {
       "module": "D5/S3/Quantum/Entanglement/Marginals/IndependentWordMarginals",
