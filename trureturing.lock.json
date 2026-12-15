@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "8863d3b3aac636125d63b443c62620fec9ed58da",
-  "pinned_at": "2026-12-15T11:14:50Z",
+  "pinned_at": "2026-12-15T11:25:56Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3412,6 +3412,32 @@
       "statement_id": "sha256:43c9a235200f329d3518472efad8b709417b6114a663d28a939446bc75817e35",
       "line": 648,
       "signature": "theorem nominal_joint_branch_limit {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchRelativeProfile.contact_profile_eq_iff_saturated",
+      "kind": "theorem",
+      "statement_id": "sha256:1c1fecff8bb8346795104d7e22babfe2d6f7b0bb27784d6c5ff3cbcc0b326051",
+      "line": 299,
+      "signature": "theorem contact_profile_eq_iff_saturated {H D k G L M : ℝ} (hH : 0 < H) (hD : 0 < D) (hk : 0 < k) (hG : 0 < G) (hLM : L < M) : contactProfileMass H D k G L = contactProfileMass H D k G M ↔ √(1/H+1/D) ≤ L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.uniform_contact_branch_relative_error": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchRelativeProfile.uniform_contact_branch_relative_error",
+      "kind": "theorem",
+      "statement_id": "sha256:1c1fecff8bb8346795104d7e22babfe2d6f7b0bb27784d6c5ff3cbcc0b326051",
+      "line": 314,
+      "signature": "theorem uniform_contact_branch_relative_error {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
