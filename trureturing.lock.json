@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "ce9604feddfbc15be876b0efeef441620b997054",
-  "pinned_at": "2026-12-15T04:21:07Z",
+  "pinned_at": "2026-12-15T04:58:19Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1961,6 +1961,32 @@
       "statement_id": "sha256:fd0ec629418a156884e39a7bb0275c5cf1bb8e03105c2603d494f6d3416af29a",
       "line": 249,
       "signature": "theorem cauchy_input_projection {n : ℕ} (m : ℕ) {a : ℝ} (ha : 0 < a) (lo hi : ℝ) (cell : Fin n → Set ℝ) (center : Fin n → ℝ) (hmeas : ∀ j, MeasurableSet (cell j)) (hwidth : ∀ j v, v ∈ cell j → |v - center j| ≤ a / 2) (hcover : ∀ᵐ v ∂(volume : Measure ℝ), v ∈ Icc lo hi ↔ ∃ j, v ∈ cell j) (hdisjoint : ∀ᵐ v ∂(volume : Measure ℝ), ∀ j k, v ∈ cell j → v ∈ cell k → j = k) : let U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.exterior_assignment_minima": {
+      "module": "D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading",
+      "name": "D5.S3.Analytic.Fourier.CauchyPositiveRayChannelGrading.exterior_assignment_minima",
+      "kind": "theorem",
+      "statement_id": "sha256:2a786f66368021b0453869d3aef16f582faf2f60e4cb0b63b819a485cc70ecce",
+      "line": 690,
+      "signature": "theorem exterior_assignment_minima (k : Fin 5) : let n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading.weighted_assignment_bound": {
+      "module": "D5/S3/Analytic/Fourier/CauchyPositiveRayChannelGrading",
+      "name": "D5.S3.Analytic.Fourier.CauchyPositiveRayChannelGrading.weighted_assignment_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:2a786f66368021b0453869d3aef16f582faf2f60e4cb0b63b819a485cc70ecce",
+      "line": 327,
+      "signature": "theorem weighted_assignment_bound {n : ℕ} (channels : Fin n → Channel) (rows cols : Fin n → ℕ) (hinj : Function.Injective channels) (hr : StrictMono rows) (hc : StrictMono cols) (σ rowPerm colPerm : Equiv.Perm (Fin n)) (hs : Antitone (fun i => slope (channels (σ i)))) : countBound n (highCount channels) (twoCount channels) ≤ assignmentCost channels Fin.val Fin.val σ σ ∧ assignmentCost channels Fin.val Fin.val σ σ + offsetExcess rows cols ≤ assignmentCost channels rows cols σ σ ∧ assignmentCost channels rows cols σ σ ≤ assignmentCost channels rows cols rowPerm colPerm ∧ (assignmentCost channels",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
