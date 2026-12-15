@@ -437,6 +437,113 @@ Indeed, when $D>0$ and $Z/D\to0$, rigidity for $p=0$ forces $t\to t_0$ and $J=2$
 
 At a maximizing lag $\eta_\delta$ of $r_\delta$, accuracy gives $\mathbb E D/(\eta_\delta R_\delta)\ge r_\delta/R_\delta\to1$. For $p>0$, the normalized lower bound for the $S$ intensity tends to $1-\mu$. In the identity $\ell=(c-p)D+pS+Z$, subtract these lower bounds for the first two expected terms. For laws whose normalized lengths tend to $g(t_0)$, the sum of the resulting nonnegative slacks and $\mathbb E Z/(\eta_\delta R_\delta)$ tends to zero, by $c-p\mu=g(t_0)$ for $p>0$ and $c=g(t_0)$ for $p=0$. Thus $\mathbb E Z/(\eta_\delta R_\delta)\to0$ and $\mathbb E D/(\eta_\delta R_\delta)\to1$. The word count bound and stationarity give $\liminf N/(HR_\delta)\ge2/(1+t_0)$ as $\epsilon\downarrow0$. The delayed coordinate construction gives the pair of limits at $t_*$ with strict slack below threshold. At equality and just above the threshold, approximate $t_0$ from above to keep strict slack. Decreasing tolerance cutoffs as in the joint-budget proof realize both limits together.
 
+## Two gate-word families attain the same length bound {#sec-waist-spacing-mixed}
+
+`ARGUED` Keep the stationary short-window setting, the strict acute condition and the scaling $\tau R_\delta/\delta\to\kappa\lambda$, with $R_\delta=\kappa\log(1/\delta)$ and $\mu=(\kappa\lambda)^{-1}>0$. The following interval has an optimum obtained by mixing whole stationary paths from two families of two-letter words. With the length and delay functions above and $g_C(y)=[\pi-\arcsin(2yz_b(y))]/[2(1-y^2)]$, put
+$$
+m_B(p)=\min_{1/2\le t\le1}\bigl(g(t)+p\alpha(t)\bigr),\qquad
+m_C(p)=\min_{0\le y\le1/2}\bigl(g_C(y)+p\alpha_C(y)\bigr).
+$$
+There is exactly one $p_\times\in(1/5,11/50)$ with $m_B(p_\times)=m_C(p_\times)=m_\times$. The two minimizing parameters $t_B,y_C$ are unique. Put $a_B=\alpha(t_B)$, $a_C=\alpha_C(y_C)$ and $w=(\mu-a_C)/(a_B-a_C)$. For $a_C<\mu<a_B$, the normalized length infimum converges to the first value below. Among feasible laws whose lengths converge to it, the least possible lower limit of normalized count is the second value.
+$$
+m_\times-p_\times\mu,\qquad
+w\frac{2}{1+t_B}+(1-w)\frac{1}{1-y_C^2}.
+$$
+The two limits are attained together, also with guarded even-norm integer launches. The endpoint delays are approximately $0.21202902$ and $0.27043032$. At $\mu=6/25$ the length and count are approximately $1.39488028$ and $1.14341008$. [Word families](#sec-waist-joint-frontier) · [Stationary normalization](#sec-waist-spacing-length-profile)
+
+### The common bound for finite words
+
+For step angles $\theta_j$, put $f_p(\theta)=\theta-p(1-\cos\theta)$ and $Q_p=p+\sum_j f_p(\theta_j)/D$ for $D>0$. On the acute interval $f_p$ is increasing and nonnegative for these $p$. The angular packing bound uses concavity of $f_p$ at fixed angle sum and the spherical triangle inequality. [Angular packing bound](#sec-waist-spacing-large-ratio)
+
+To prove the word lower bound, fix $p$ in the band. The trial point $y=8/25$ has $g_C(y)+p\alpha_C(y)\le568535617/392700000<181/125$ using $\pi/2<11/7$, $\arccos(2yz_b)<9435/10000$ and $\alpha_C(y)<4977/23375$ at this trial. The last two bounds follow from $91723/100000<z_b<91724/100000$ and the degree-eight upper cosine polynomial at $9435/10000$. The universal acute-angle bound gives $Q_p\ge\pi/2$ for $D\le1$ and for $D=2$. The sign-plane calculation below separates those words from the trial. On coordinate axes there are no nonconstant acute words. On equal-magnitude coordinate intersections all steps have angle $\pi/3$ and a two-step endpoint has $D\le3/2$. Hence the two-step bound is $Q_p\ge4\pi/9+p/3$ and the bound for at least three steps is $Q_p\ge\pi/2+p/4$.
+
+For unequal magnitudes, use launch $(s,1,0)$, $0<s<1$, and the 24 column pairs placing $\pm s$ and $\pm1$ at distinct positions. Order the position of $s$ first, then the position of $1$, and within each pair use plus before minus on each nonzero coordinate. The 64 letters on these pairs give 288 directed nonself edges. Use the shortest-path calculation given below for sign planes, with $P(t)$ replaced by $1+s^2$, and with three destinations omitted from the comparison. These are $(s,-1,0)$ and $(0,-1,\pm s)$. The least computed bounds for all the other destinations with $d_j^+>1$ are $73030739744901/50000000000000$ and $73365785032091/50000000000000$ for $p=1/5,11/50$ respectively, both at interval 999 and label 6. They exceed $29/20$. For the three omitted targets, put $t=1/(1+s^2)$ and let $f,g,h$ be the three angles of the coordinate-plane count table. Three or more $f,g$ steps give $Q_p\ge\pi/2+p/4$, and each run of $h$ steps can be shortened to at most two with the same endpoints and weakly smaller weighted cost. Thus the same count table applies to the omitted targets throughout the parameter range. By monotonicity of $f_p$ and $f_p(f)+f_p(h)\ge f_p(g)$, the moved target has weighted minimum $f_p(f)+f_p(g)$ and gives $g(t)+p\alpha(t)$. The retained target has minimum $2f_p(f)$. For $t\le3/4$ it gives $Q_p\ge4\pi/9+p/3$. Otherwise take $y=\sqrt{1-t}<1/2$ and compare the two angle sum and cosine sum with their acute-boundary values, starting from $x=0$. This gives $g_C(y)+p\alpha_C(y)$ as a lower bound.
+
+For generic directions order the coordinates $0<x\le y\le z$. One acute axis permits only immediate endpoints on its three-cycle and gives $D<1$ whenever the endpoint changes. With both acute axes, set $d=z-y$ and $W=y+z=\sqrt{2(1-x^2)-d^2}$. Here $0<x<1/3$, $0\le d\le1$, $W>1+x$, and $W\ge d+2x$. The two step cosines are $A=((W+x)^2-1)/2$ and $B=((W-x)^2-1)/2$, ordered $A\ge B>0$. Each of the two remaining order-three axes needs at least one step of each type, and its endpoint deficit is at most $(3-(x-d)^2)/2$. The first-coordinate half-turn needs at least three steps and both types, so its weighted numerator is at least $2f_p(\arccos A)+f_p(\arccos B)$. Its deficit is $2(1-x^2)$. A second- or third-coordinate half-turn needs both types and has deficit at most $2(1-y^2)$. For $y<1/2$, move $x$ to the acute boundary with $y$ fixed, as in the [half-turn comparison](#sec-waist-generic). Both the angle sum and cosine sum decrease, so the weighted ratio is bounded below by $g_C(y)+p\alpha_C(y)$.
+
+For the other generic cases the following interval certificate separates them from $181/125$. Enclose $(x,d)$ in rectangles with endpoints on the grid of denominator $2^{16}$, starting at $[0,\lceil2^{16}/3\rceil/2^{16}]\times[0,1]$. For a box $[a,b]\times[c,d_1]$, bound $W$ by the lower root of $2(1-b^2)-d_1^2$ and upper root of $2(1-a^2)-c^2$, rounded outward in units $10^{-6}$. Use zero for a negative lower radicand. Skip boxes with $a\ge1/3$, $W^+\le1+a$, or $W^+<c+2a$. Improve the lower bound to $W^-\ge1+a$. Upper bounds for the two cosines are $((W^++b)^2-1)/2$ and $((W^+-a)^2-1)/2$. Upper bounds for the three deficits, in the order first half-turn, remaining order-three targets, and second/third half-turn when $y\ge1/2$, are
+$$
+2(1-a^2),\quad (3-\max(0,a-d_1,c-b)^2)/2,\quad
+2\bigl(1-\max(1/2,(W^--d_1)/2)^2\bigr).
+$$
+The last case is needed only when $(W^+-c)/2\ge1/2$. Bound each angle and weight as in the sign-plane calculation below, using the degree-ten lower cosine polynomial, angles of denominator 20000 through index 31415, and scale $10^9$. Evaluate $p$ plus the corresponding lower weighted numerator divided by the upper deficit at both ends of the band. If any needed comparison fails to exceed $181/125$, bisect the longer box dimension (bisect $x$ first in a tie), with the split grid index rounded down. The procedure settles 4657 boxes, 4645 needing the $y\ge1/2$ comparison, at depth at most 21. The least exact lower bounds in the three cases are $10445755627/7138671875$, $8955956468652007/6185051388671875$ and $1087321477/750000000$, each above $181/125$. Affinity in $p$ transfers the endpoint comparisons to the band. This proves $Q_p(W)\ge\min(m_B(p),m_C(p))$ for all launch classes. Both family boundaries are approached by legal two-letter words.
+
+### Exact sign-plane comparison
+
+Use 1000 closed parameter intervals $[l,r]=[k/1000,(k+1)/1000]$, $0\le k<1000$. Generate the 264 directed nonself edges by applying the 64 original bilateral letters to the two columns at each of the 24 labels. For each candidate edge with cosine numerator $n(t)$, drop it if the maximum of $n$ on $[l,r]$ is nonpositive. Compute the extrema of all quadratics by their endpoints and any interior vertex. With $P(t)=2(t^2+t+1)$, the upper bound on the edge cosine is
+$$
+u_{ij}=1-\frac{\min_{[l,r]}(P-n)}{P(r)} .
+$$
+For a destination label with launch-to-destination cosine numerator $n_{0j}$, use the upper endpoint deficit $d_j^+=\min(2,\max_{[l,r]}(P-n_{0j})/P(l))$. If $d_j^+\le1$, the universal acute-angle bound already gives $Q_p\ge\pi/2$. For the other labels bound the weighted path cost as follows.
+
+Let $M=10^8$ and $P_6(x)=1-x^2/2+x^4/24-x^6/720$. For each retained edge take the largest integer $0\le m\le15707$ for which $\lfloor M P_6(m/10000)\rfloor\ge\lceil M u_{ij}\rceil$. If the inequality fails for every index, use $m=0$. The angle has lower bound $m/10000$ by the alternating cosine series and monotonicity. Give the edge integer weight
+$$
+\max\left(0,\left\lfloor M\frac{m}{10000}-p\bigl(M-\lfloor M P_6(m/10000)\rfloor\bigr)\right\rfloor\right).
+$$
+Divided by $M$, this lower bounds $f_p$ of the angle because $f_p(x)=x-p(1-\cos x)$ is increasing and nonnegative on the acute interval. Find shortest paths from label zero with these weights. For every reachable $j$ with $d_j^+>1$, add $p$ to the shortest distance divided by $Md_j^+$. The least such value over all intervals and labels is $109645047/75125075$ at $p=1/5$ and $220299103/150250150$ at $p=11/50$. Both minima occur at interval zero and label ten, and both exceed $29/20$. Every fixed-word $Q_p$ is affine in $p$, so the endpoint comparisons establish the band.
+
+### The two contacts
+
+For the crossing, in the $B$ variable $s$ the delay is $s/(2+s^2)$, increasing on $[0,1]$. The four one-dimensional comparisons below certify the two signs and exclude $s\le59/100$ for every $B$ minimizer in the band. For $B$ on $[a,b]$ use the upper cosines $b/(1+b^2)$ and $b^2/(1+b^2)$ and upper deficit $1+1/(1+a^2)$. For $C$ on $[a,b]$ use upper second cosine $b(1-a+\sqrt{1+2b-3a^2}^{\,+})$, upper deficit $2(1-a^2)$, and first angle $\pi/2$. Round square roots outward in units $10^{-10}$. Bound angles with the degree-ten lower and degree-twelve upper cosine polynomials on the grid of denominator 40000 up to index 62832, quantizing the cosine bounds outward in units $10^{-10}$. Use $3141592653589/10^{12}<\pi<3141592653590/10^{12}$, which follows from the alternating arctangent series in Machin's identity. Use the weight lower bound $m/40000-p(1-c^-)$ with $c^-$ the grid polynomial lower cosine at that angle. Clip it below by zero. Bisect each parameter interval failing its threshold comparison.
+
+For an upper trial, bound the arccosine above with the first grid point whose upper cosine is at most the lower cosine of the target. Use the upper root in the positive delay term, and the upper bound on $\pi/2$ for the first angle of $C$. The printed fractions are upper bounds on the resulting trial costs.
+
+| Lower comparison | Upper trial | Certified cells | Maximum depth |
+|---|---:|---:|---:|
+| All $C$ at $p=1/5$ | $B$ at $t=7/10$, $24525515139/17000000000$ | 217 | 11 |
+| All $B$ at $p=11/50$ | $C$ at $y=8/25$, $64957799622227/44880000000000$ | 160 | 10 |
+| $B$ at $s\le59/100$, $p=1/5$ | $B$ at $t=7/10$, $24525515139/17000000000$ | 34 | 8 |
+| $B$ at $s\le59/100$, $p=11/50$ | $B$ at $t=7/10$, $246171666529/170000000000$ | 42 | 9 |
+
+Each lower value strictly exceeds the displayed rational upper trial. The $B$ trial at $t=7/10$ corresponds to $s=\sqrt{3/7}$. In the last two rows the comparison against that fixed trial is affine in $p$ for each fixed $s$, so it holds throughout the band. Thus all $B$ minimizers have slope at least $(59/100)/(2+(59/100)^2)>1/4$. In fact $\alpha_C(y)<6/25$ on $[0,1/2]$. At the boundary $x_b=y+z_b-1\ge y/2$ because $\sqrt{1+2y-3y^2}\ge1$, so $z_b^2\le1-5y^2/4$. With $v=y/\sqrt{1-y^2}$, this gives $\alpha_C(y)\le v\sqrt{1-v^2/4}-v^2<6/25$. For the strict inequality, $(v^2+6/25)^2-v^2(1-v^2/4)=(5/4)v^4-(13/25)v^2+36/625$ has negative discriminant as a quadratic in $v^2$. For $p_2>p_1$, using a $B$ minimizer at $p_2$ shows $m_B(p_2)-m_B(p_1)\ge a_0(p_2-p_1)$ for $a_0>1/4$ as above. Using a $C$ minimizer at $p_1$ gives $m_C(p_2)-m_C(p_1)\le(p_2-p_1)/4$. The difference is strictly increasing and continuous. The two endpoint signs give the stated unique crossing. Neither family is minimized at its count-one endpoint since $m_\times<181/125<\pi/2$. The equal-magnitude boundary $t=1/2$ and the $C$ endpoint $y=1/2$ are likewise separated by the bounds for their classes, with the latter comparison extended by continuity. Thus both are limits of strictly acute actual words of the stated families.
+
+For $1/5\le p\le11/50$, the minimizing parameters in both families are unique. For $B$, write $J=G(t)+p\sqrt{t(1-t)}$. In the notation $s=\sqrt{t(1-t)}$, the second derivative of $\arccos s$ has numerator $1-2s^2+4s^4$ and denominator $4s^3(1-s^2)^{3/2}$. The numerator is at least $3/4$ and $s''=-1/(4s^3)$. Thus
+$$
+t^{3/2}J''\ge\frac{53}{400(1-t)^{3/2}}-\frac{1-t}{(2-t)^{3/2}}>0
+$$
+for $1/2<t<1$. The first term is at least $53\sqrt2/200$ and the second is at most $\sqrt2/(3\sqrt3)$, as seen by monotonicity from $t=1/2$. The derivative numerator $(1+t)J'-J$ is strictly increasing. The minimum is interior by the endpoint comparisons, so it is unique.
+
+For $C$ set $u=1+2y-3y^2$, $c=y(1-y+\sqrt u)$ and $K=\pi/2-2p+\arccos c+pc$. The ratio is $p+K/[2(1-y^2)]$. Direct differentiation gives
+$$
+c'=1-2y+\sqrt u+y(1-3y)/\sqrt u,\qquad
+c''=-2+(2-9y)/\sqrt u-y(1-3y)^2/u^{3/2}.
+$$
+On $[0,1/2]$ one has $u\ge1$, $c''\le0$ and $c'(1/2)=2/\sqrt5>0$. Thus $c$ is increasing and $c'$ is decreasing. The derivative numerator of the ratio is strictly increasing if $(1-y^2)K''+2K>0$. Since
+$$
+K''=(p-1/\sqrt{1-c^2})c''-c(c')^2/(1-c^2)^{3/2},
+$$
+it suffices to bound $(1-y^2)c(c')^2/(1-c^2)^{3/2}<3<2K$. The second inequality follows from $c\le c(1/2)<81/100$, $\cos(3/5)\ge1-(3/5)^2/2>81/100$, and $\pi/2-2p+3/5>3/2$.
+
+For the first inequality use 100 cells $[a,b]=[i/200,(i+1)/200]$. With $r^-,r^+$ the root bounds at denominator $10^6$, put $C^+=b(1-b+r^+(u(b)))$ and $V^+=1-2a+r^+(u(a))+a(1-3a)/R$, where $R=r^-(u(a))$ if the numerator of the last term is nonnegative and $R=r^+(u(a))$ otherwise. These upper bound $c$ and $c'$ throughout the cell. With roots formed by integer square root after scaling by $10^{12}$, every cell satisfies
+$$
+9(1-(C^+)^2)^3-(1-a^2)^2(C^+)^2(V^+)^4>1/10 .
+$$
+The smallest margin occurs at $i=93$. The derivative numerator is strictly increasing, and the interior minimizing parameter is unique.
+
+### Stationary length, equality and gate count
+
+Write $m=m_\times$, $p=p_\times$ and $Z=\ell-(m-p)D-pS\ge0$. The maximizing-lag intensity of $D$ is at least $r_\delta$, and the one-gate lag gives intensity of $S$ at least $(u(\tau)-\delta)/\tau$. The word lower bound also holds at $D=0$ since $\ell\ge(\pi/2)S$. The two coefficients are positive because $m\ge g_*>p>0$. After normalization the lower limit of length is $m-p\mu$. [Two intensity bounds](#sec-waist-spacing-length-profile)
+
+First reduce the word by removing loops between repeated vertices. On a sequence of reduced words with $D>0$ and $Q_p\to m$, the universal lower bound excludes $D\le1$. All uniformly separated types in the preceding proof are also excluded. In the coordinate retained case, the weighted ratio is strictly above the acute-boundary $C$ value for $0<y<1/2$. Indeed, at positive $y$ the boundary has $x_b>0$ and the cosine sum $2yz$ strictly drops from its $x=0$ value. If a sequence in this case approached $m$, then $y$ would approach the interior point $y_C$. The strict cost gap is uniform on a small compact neighborhood of this parameter.
+
+A moved coordinate word with $Q_p\to m$ has parameter tending to $t_B$. On a compact neighborhood of $t_B$, the angles $f,g,h$ are positive. The unique minimizing count vector in the table uses one step of type $f$ and one of type $g$. To see the strict comparison, use $g\ge f$, $f+h\ge g$, and the strict concavity of $f_p$ on $(0,\pi/2)$ to get $f_p(f)+f_p(h)>f_p(g)$. Any additional step costs a uniformly positive amount on the compact parameter neighborhood. The bound of at most two $f,g$ steps and at most six shortened $h$ steps accounts for every competitor whose ratio is below $181/125$. Thus the delay and count ratios converge to the $B$ contact.
+
+A generic word that approaches $m$ has $y$ tending to $y_C$ and $x$ tending to $x_b(y)$ because both the angle sum and the cosine sum decrease along the fixed-$y$ comparison, with strict decrease of the cosine sum. On this compact interior set both limiting angles are positive. Every extra step gives a uniformly positive weighted excess. The third-coordinate half-turn has strictly smaller endpoint deficit than the second by $z_b(y)>y$, so only the second can approach equality. Its two steps give the delay and count of the $C$ contact. Thus the distance from the reduced-word pair $(1-S/D,J/D)$ to the set of the two contact pairs tends to zero whenever $Z/D\to0$. The uniform interpretation follows by taking convergent subsequences of the parameter and the at most 23 retained letters. In the original word, the count is at least the reduced count. The loop's removed letter deficit is bounded by its removed weighted cost divided by $\pi/2-p$, since $\ell_{\rm loop}\ge (\pi/2)S_{\rm loop}$. This cost is at most $Z$. So the original delay differs from the reduced-word delay by an amount tending to zero under $Z/D\to0$.
+
+Let $k(a)=\beta+ra$ be the line through the two delay and count pairs in the statement. At $a=\mu$ its value is the stated interpolation. For each $\epsilon>0$ the preceding classification shows that $J\ge(\beta+r-\epsilon)D-rS$ when $Z/D$ is sufficiently small. This extends to all words as
+$$
+J\ge(\beta+r-\epsilon)D-rS-B_\epsilon Z
+$$
+for a finite constant $B_\epsilon$. For the complementary range, use $(\pi/2-p)S\le(m-p)D+Z$ and take $B_\epsilon$ large enough to make the right side nonpositive. The same argument covers $D=0$ directly. At a maximizing lag, laws attaining the optimum length satisfy $\mathbb E D/(\eta_\delta R_\delta)\to1$, $\mathbb E S/(\eta_\delta R_\delta)\to1-\mu$ and $\mathbb E Z/(\eta_\delta R_\delta)\to0$. Indeed the nonnegative excess and the slacks in the two intensity lower bounds sum to the excess above the supporting length, and both coefficients $m-p,p$ are positive. Stationarity gives $\liminf N/(HR_\delta)\ge\beta+r\mu-\epsilon$. Let $\epsilon$ tend to zero.
+
+For joint attainment, take strictly acute approximants of the two contact words. Choose the entire stationary path from one of the two delayed laws, using the same internal tolerance $\delta'=\vartheta\delta$ and spacing $\tau$. The undelayed expected Grams agree because the width law scales by $2/D_i$ while its conditional loss scales by $D_i/2$. With path weights $w_i$, the leading change in the mixed Gram is
+$$
+r_{\delta'}\min(x,\tau)\sum_i w_i\alpha_i,\qquad \alpha_i=(D_i-S_i)/D_i .
+$$
+The sum of the two uniform error remainders is $o(\delta)$ for fixed approximants and fixed $\vartheta>0$. Thus the uniform error is bounded by $(\vartheta+\kappa\lambda|\sum_i w_i\alpha_i|+o(1))\delta$. First decrease the $B$ weight slightly from $w$, which gives strict slack. Take the actual directions near the contacts, using rational approximants and doubling for the guard when required. Choose a positive $\vartheta$ leaving strict slack in the stated bound. The two expectations converge after normalization to the corresponding mixture of word costs since $r_{\delta'}/R_\delta\to1$ and the word rate is $r_{\delta'}/D_i$. Decreasing tolerance cutoffs allow the $B$ weight to tend to $w$ and the directions to tend to the contacts. Their mean delay is then $\mu$, so the limiting length is $m-p\mu$ by the supporting equalities, and the count is $k(\mu)$. [Delayed Gram estimate](#sec-waist-critical-length-spacing)
+
+At smaller $\mu$, corresponding to larger spacing ratios, the optimal pair eventually comes from the single $C$ family. The asymptotic comparison below locates that regime.
+
 ## The least-length asymptotic at large ratios {#sec-waist-spacing-large-ratio}
 
 For each fixed finite $\lambda$ let $\mathcal A_-(\lambda)$ and $\mathcal A_+(\lambda)$ be the lower and upper limits in $\delta$ of $A_{\tau(\delta)}(\delta)/(H\rho_0 R_\delta)$. As $\mu=(\kappa\lambda)^{-1}\downarrow0$, both limits satisfy
