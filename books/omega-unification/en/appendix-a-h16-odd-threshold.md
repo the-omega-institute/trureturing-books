@@ -40,7 +40,7 @@ $$
 \end{aligned}
 $$
 
-::: {.theorem #thm-ou-appa-h16-odd-threshold title="Odd-parity threshold at every positive gauge coupling" status="written-proof" proof="pf-ou-appa-h16-odd-threshold" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix A, H16 odd-parity threshold (2)"}
+::: {.theorem #thm-ou-appa-h16-odd-threshold title="Odd-parity threshold at every positive gauge coupling" status="written-proof" proof="pf-ou-appa-h16-odd-threshold" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix A, H16 odd-parity threshold (2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/2149"}
 Both sectors exist. Put $J=44d|t|$, $s=32\sqrt2\,d|t|/\Delta$. For $J\le\Delta/10$,
 
 $$
@@ -542,7 +542,7 @@ Every finite strip therefore has $\gamma_p(t,0)<L$ for $0<|t|<\min\{t_*/2,t_*^2\
 
 A separate estimate works directly on traces and has a prefactor linear in the number of space-time cells in the logarithmic comparison. It requires a smaller hopping window. It is independent of the proof of (2).
 
-::: {.proposition #pro-ou-appa-h16-twisted-traces title="Positivity and parity comparison for closed-time twisted traces" status="written-proof" proof="pf-ou-appa-h16-twisted-traces" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix A, H16 twisted traces (12)"}
+::: {.proposition #pro-ou-appa-h16-twisted-traces title="Positivity and parity comparison for closed-time twisted traces" status="written-proof" proof="pf-ou-appa-h16-twisted-traces" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix A, H16 twisted traces (12)" request="https://github.com/the-omega-institute/trureturing-requests/issues/2150"}
 In the model (1), let $0<|t|\le2^{-39}\Delta$, $L_0=2^{-34}/|t|$, $\beta=N L_0$ with integer $N\ge32$, and $\mu=\epsilon-16/L_0=\epsilon-2^{38}|t|$. Thus $\Delta L_0\ge32$ and $\mu\ge\epsilon-\Delta/2>0$. For any piecewise constant link history on $[0,\beta]$ with finitely many pieces and any $k\in G^\Lambda$, use $Y'=-(D+V_t(U(\tau)))Y$, $Y(0)=I$, and define
 
 $$

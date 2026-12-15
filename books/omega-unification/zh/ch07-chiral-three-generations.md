@@ -942,7 +942,7 @@ $$
 
 正能量系数在 $-\beta_W\operatorname{ReTr}U_P$ 约定下给出 $C_{\rm plaq}=-1/(8e_0^3)\simeq-2.63712724629\times10^{-17}$，双副本环玩具的 $256\times256$ 精确对角化也核对了符号。
 
-**强电场下的总谱隙。** 取保持顶点的连通紧李群、正双不变 Casimir 和磁项 $-\beta_B\sum_P\operatorname{ReTr}_R U_P$，$\dim R\le16$。每链至多关联 $b\le(d-1)^2$ 个方圈，立方壁上 $b\le4$。记 $u=g_{\rm YM}$，$\Delta_{\rm el}=u^2 C_2^{\min}/2$，$\Delta_0=\min(\Delta,\Delta_{\rm el})$。充分条件为
+**强电场下的总谱隙。** 在动力学 Kogut–Susskind 模型中，取保持顶点的连通紧李群、正双不变 Casimir 和厄米磁项 $-\beta_B\sum_P\operatorname{ReTr}_R U_P$，其中 $R$ 为幺正表示，$\dim R\le16$。每链至多关联 $b\le(d-1)^2$ 个方圈，立方壁上 $b\le4$。记 $u=g_{\rm YM}$，$\Delta_{\rm el}=u^2 C_2^{\min}/2$，$\Delta_0=\min(\Delta,\Delta_{\rm el})$。充分条件为
 
 $$
 \max\{128d|t|,128|t|+256b|\beta_B|\}\le\Delta_0/64 .

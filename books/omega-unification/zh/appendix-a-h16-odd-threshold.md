@@ -40,7 +40,7 @@ $$
 \end{aligned}
 $$
 
-::: {.theorem #thm-ou-appa-h16-odd-threshold title="任意正的规范耦合下的奇宇称阈值" status="written-proof" proof="pf-ou-appa-h16-odd-threshold" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix A, H16 odd-parity threshold (2)"}
+::: {.theorem #thm-ou-appa-h16-odd-threshold title="任意正的规范耦合下的奇宇称阈值" status="written-proof" proof="pf-ou-appa-h16-odd-threshold" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix A, H16 odd-parity threshold (2)" request="https://github.com/the-omega-institute/trureturing-requests/issues/2149"}
 两个物理扇区均非空。令 $J=44d|t|$，$s=32\sqrt2\,d|t|/\Delta$。若 $J\le\Delta/10$，则
 
 $$
@@ -542,7 +542,7 @@ $$
 
 把时间两端接起来，可以直接比较插入与不插入宇称算符的迹。下面的独立论证要求更小的跃迁窗口，所得对数差的前因子只随时空单元数线性增长。
 
-::: {.proposition #pro-ou-appa-h16-twisted-traces title="闭时间扭转迹的正性与宇称比较" status="written-proof" proof="pf-ou-appa-h16-twisted-traces" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix A, H16 twisted traces (12)"}
+::: {.proposition #pro-ou-appa-h16-twisted-traces title="闭时间扭转迹的正性与宇称比较" status="written-proof" proof="pf-ou-appa-h16-twisted-traces" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix A, H16 twisted traces (12)" request="https://github.com/the-omega-institute/trureturing-requests/issues/2150"}
 仍用式 (1) 的模型，取 $0<|t|\le2^{-39}\Delta$，$L_0=2^{-34}/|t|$，$\beta=N L_0$，其中 $N\ge32$ 为整数，$\mu=\epsilon-16/L_0=\epsilon-2^{38}|t|$。于是 $\Delta L_0\ge32$ 且 $\mu\ge\epsilon-\Delta/2>0$。对 $[0,\beta]$ 上任意有限分段常值链历史和任意 $k\in G^\Lambda$，以 $Y'=-(D+V_t(U(\tau)))Y$、$Y(0)=I$ 定义传播子，令
 
 $$

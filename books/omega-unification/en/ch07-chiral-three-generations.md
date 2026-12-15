@@ -942,7 +942,7 @@ $$
 
 The positive energy coefficient gives, in the $-\beta_W\operatorname{ReTr}U_P$ convention, $C_{\rm plaq}=-1/(8e_0^3)\simeq-2.63712724629\times10^{-17}$. Exact diagonalization of a $256\times256$ two-copy ring model also checks the sign.
 
-**Total gap at strong electric coupling.** Take a compact connected Lie group preserving the vertex, a positive bi-invariant Casimir and magnetic term $-\beta_B\sum_P\operatorname{ReTr}_R U_P$ with $\dim R\le16$. A link meets at most $b\le(d-1)^2$ squares, with $b\le4$ on a cubic wall. Write $u=g_{\rm YM}$, $\Delta_{\rm el}=u^2 C_2^{\min}/2$ and $\Delta_0=\min(\Delta,\Delta_{\rm el})$. A sufficient condition is
+**Total gap at strong electric coupling.** In the dynamical Kogut–Susskind model, take a compact connected Lie group preserving the vertex, a positive bi-invariant Casimir and a Hermitian magnetic term $-\beta_B\sum_P\operatorname{ReTr}_R U_P$ in a unitary representation $R$ with $\dim R\le16$. A link meets at most $b\le(d-1)^2$ squares, with $b\le4$ on a cubic wall. Write $u=g_{\rm YM}$, $\Delta_{\rm el}=u^2 C_2^{\min}/2$ and $\Delta_0=\min(\Delta,\Delta_{\rm el})$. A sufficient condition is
 
 $$
 \max\{128d|t|,128|t|+256b|\beta_B|\}\le\Delta_0/64 .
