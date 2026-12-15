@@ -29326,8 +29326,8 @@
       "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold",
       "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryDyadicThreshold.no_hit_at_mod8_root",
       "kind": "theorem",
-      "statement_id": "sha256:d15a80fd43c6b2747ec62f93c50cf1f1de70708949acc209608ccbd9c8ce2c54",
-      "line": 715,
+      "statement_id": "sha256:d6f5d41b7da1c5b8ee61b5db14bd2eb3fd58f6129bb1568b86741fa4e7ccfdac",
+      "line": 723,
       "signature": "theorem no_hit_at_mod8_root : ¬ has_hit_at_mod8_root",
       "axioms": [
         "Classical.choice",
@@ -29342,6 +29342,19 @@
       "statement_id": "sha256:f2b9c5b6d326c0fab3f879af1a95525b9f005fc0debc2c6087de17308e07d4cf",
       "line": 411,
       "signature": "theorem no_hit_at_mod25_root : ¬ has_hit_at_mod25_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod4Threshold.no_hit_at_mod4_root": {
+      "module": "D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryMod4Threshold",
+      "name": "D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod4Threshold.no_hit_at_mod4_root",
+      "kind": "theorem",
+      "statement_id": "sha256:199d49d8d560d7b703ef48a5b3aa45c029376eeaa06056726c9c25de5deaa8ad",
+      "line": 117,
+      "signature": "theorem no_hit_at_mod4_root : ¬ has_hit_at_mod4_root",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
