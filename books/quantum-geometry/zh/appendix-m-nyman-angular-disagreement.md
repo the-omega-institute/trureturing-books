@@ -270,3 +270,20 @@ $$
 
 完整证明由 Lean 内核检查。
 :::
+
+## 权重换号处的三次修正
+
+::: {.theorem #thm-app-m-nyman-contact-weight-sign-change title="权重换号阈值下方的三次修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseSignChange.contact_profile_sign_change_cubic_limit"}
+设 $H,D,G_0>0$ 且 $k\in\mathbb R$，记 $b=1/\sqrt H$、$C=\sqrt{1/H+1/D}$、$a=HD/(H+D)$。令带符号权重对应的公式为 $B(L)=16k(1-aL^2)^{3/2}/(3G_0\sqrt{H+D})$。则
+$$
+\lim_{\delta\downarrow0}
+\frac{\Phi(C)-\Phi(b-\delta)-B(b-\delta)}{\delta^3}
+=\frac{8Dk}{3G_0}.
+$$
+:::
+
+::: proof
+在 $0\le L\le C$ 上，带符号权重 $-v$ 对应 $B(L)$。改用 $|v|$ 后，遗漏椭圆帽中 $v>0$ 的部分增加了权重 $2v$。当 $L=b-\delta$ 且 $\delta>0$ 充分小时，这部分位于 $0<v<\delta$，水平切片宽为 $\max\{0,b\sqrt{1-Dv^2}-(b-\delta+v)\}$。由 $1-Dv^2\le\sqrt{1-Dv^2}\le1$，宽度介于 $\delta-bD\delta^2-v$ 和 $\delta-v$ 的正部之间。以 $v\,dv$ 积分，得到下界 $(\delta-bD\delta^2)^3/6$ 和上界 $\delta^3/6$。除以 $\delta^3$ 后，两界都趋于 $1/6$。额外权重 $2v$ 和剖面的归一化共同给出系数因子 $16Dk/G_0$。
+
+完整证明由 Lean 内核检查。
+:::

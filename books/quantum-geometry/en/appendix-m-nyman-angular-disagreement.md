@@ -270,3 +270,20 @@ For sufficiently small $e>0$, the exact deficit formula applies at $L=C-e$. The 
 
 The full proof is checked by the Lean kernel.
 :::
+
+## The weight sign change
+
+::: {.theorem #thm-app-m-nyman-contact-weight-sign-change title="Cubic correction below the weight sign change" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseSignChange.contact_profile_sign_change_cubic_limit"}
+For $H,D,G_0>0$ and real $k$, write $b=1/\sqrt H$, $C=\sqrt{1/H+1/D}$ and $a=HD/(H+D)$. Define the signed-cap formula $B(L)=16k(1-aL^2)^{3/2}/(3G_0\sqrt{H+D})$. Then
+$$
+\lim_{\delta\downarrow0}
+\frac{\Phi(C)-\Phi(b-\delta)-B(b-\delta)}{\delta^3}
+=\frac{8Dk}{3G_0}.
+$$
+:::
+
+::: proof
+The signed weight $-v$ gives $B(L)$ on $0\le L\le C$. Using $|v|$ adds weight $2v$ where the omitted cap has $v>0$. For $L=b-\delta$ and sufficiently small $\delta>0$, this region lies at $0<v<\delta$. Its horizontal section has width $\max\{0,b\sqrt{1-Dv^2}-(b-\delta+v)\}$. The inequalities $1-Dv^2\le\sqrt{1-Dv^2}\le1$ bound this width between the positive parts of $\delta-bD\delta^2-v$ and $\delta-v$. Integrating each bound against $v\,dv$ gives $(\delta-bD\delta^2)^3/6$ and $\delta^3/6$. After division by $\delta^3$ both bounds tend to $1/6$. The additional factor is $16Dk/G_0$ from the weight $2v$ and the profile normalization.
+
+The full proof is checked by the Lean kernel.
+:::
