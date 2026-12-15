@@ -979,6 +979,14 @@ After normalization, to first order in $\eta$ this is the pure state with amplit
 
 Numerical check (`NUM`): take a pure state on the eight slots with a unique largest amplitude and amplitudes of both signs. At $t=3$, the largest difference between the diagonal entries of the orbit of $T_\eta$ and those of the solution of the equation is $4.6\times10^{-3}$ at $\eta=0.01$ and $1.2\times10^{-3}$ at $\eta=0.0025$, proportional to $\eta$; the largest eigenvalue differs from $1$ by about $0.03\,\eta^2$. Over four thousand records, the root mean square deviation from the solution is $0.10$ and $0.046$ at these two strengths, of order $\sqrt\eta$.
 
+### Deterministic normalized squaring on promised input sets {#klein64-deterministic-copy-thresholds}
+
+The source supplies independent copies of the same already dephased two-slot state, with an unknown label. Fix $x=1$ and retention $r=1-\eta=4118/4165$, and take the slope $t$ from $21/50,1,50/21$. The input at slope $t$ is $R_t=\frac{1}{1+t^2}\begin{pmatrix}1&rt\\rt&t^2\end{pmatrix}$, and the target is $\Theta(R_t)=\frac{R_t^2}{\operatorname{Tr}(R_t^2)}$.
+
+A single completely positive trace-preserving channel takes each $R_t^{\otimes 15}$ exactly to its corresponding $\Theta(R_t)$. Eight rational Choi blocks give the construction, and a rational dual certificate at 14 copies gives a strict gap greater than $9\times10^{-6}$. Since extra copies can be discarded, the exact minimum is 15. The task returns the row state for one beat on these three prescribed inputs. [Exact certificates and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/517588c0fc87ba434e8bff1f5e7de7a87c3ca5ff/experiments/ch39-omega-research/replay/ch39-deterministic-copy-cost/three-label/threshold/README.md)
+
+Adding the slope $t=1/2$ at the same retention makes the exact minimum 76 copies. A rational separation at 75 copies and a common channel at 76 give the two bounds. [Four-label certificate and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/9567bf144ef3662010751425ecc40e7f4bae14f0/experiments/ch39-omega-research/replay/ch39-deterministic-copy-cost/four-label/README.md)
+
 ## What is not yet proved
 
 - For which slot wins there are only sufficient conditions (the more-than-half test, the lead rule and the ladder of criteria) and an exact rule for direct sums (the effective weight), not a complete rule. In the three-slot example above, the lead rule covers $c<\tfrac12$ and the proved rung $N_2$ of the ladder of criteria covers $c<0.5885$; in floating-point experiments (`NUM`) the actual switch lies near $c\approx0.6426$: a sixty-digit floating-point iteration ends in the third slot for $c=0.1,\ 0.3,\ 0.5,\ 0.6$ and in the first slot for $c=0.65,\ 0.7,\ 0.9,\ 0.99$. The boundaries between the eight basins of attraction are determined to second order only near the saddles on the edges (the section on the skeleton); their global shape is not characterized.
