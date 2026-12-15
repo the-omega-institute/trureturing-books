@@ -229,6 +229,22 @@ The full proof is checked by the Lean kernel.
 
 Along a scale path with $\kappa=-\ell\to-\infty$, transferring the coefficient to the normalized disagreement volume requires an $o(\ell^{-3})$ error between that volume and $\Phi(\kappa)$. The uniform estimate above gives $o(\ell^{-1})$.
 
+::: {.theorem #thm-app-m-nyman-contact-active-quintic title="Fifth-order correction to the tilted contact profile" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveQuintic.contact_profile_active_quintic"}
+Let $H,D>0$ and $k,G_0\in\mathbb R$, with division by zero defined as zero as in Lean. Write $c_3=k(H+D)(H-D)/(3G_0H^2D^2)$. Then
+$$
+\lim_{\ell\to+\infty}\ell^5\left(\Phi(-\ell)-\frac{2k}{G_0H\ell}-\frac{c_3}{\ell^3}\right)
+=\frac{k(H+D)^2(3D^2-6HD-H^2)}{24G_0H^3D^4}.
+$$
+:::
+
+::: proof
+Use the support equation $aQ^2+2a\ell Q=1$ to expand the polynomial integral. Set $z=\ell^3(Q-q)$ in the clipping loss near the upper endpoint. The loss is then integrated over a fixed bounded interval, and its rescaled integrand tends to $(m/(2a)-\sqrt{2az/B})_+^2$. This function has integral $Bm^4/(192a^5)$. Subtract that contribution from the fifth-order polynomial coefficient and multiply by $8Dk/G_0$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Substituting $H=D$ gives a zero cubic coefficient and a fifth-order coefficient of $-2k/(3G_0H^3)$. The volume model has $G_0>0$. Transferring the fifth-order coefficient to the normalized disagreement volume along a scale path requires an $o(\ell^{-5})$ error between the volume and the profile.
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "31a30022bd0e2d0472d41e1550eb731f111273a1",
-  "pinned_at": "2026-12-15T15:25:05Z",
+  "commit": "7d68c32a3a9d3b47f34756125f6ba810b1527f23",
+  "pinned_at": "2026-12-15T16:57:41Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3656,9 +3656,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveCubic",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactProfileActiveCubic.contact_profile_active_cubic",
       "kind": "theorem",
-      "statement_id": "sha256:4013322425e5a3d639f553a0e9be4de2ae65d5636cf3e62f3093c5571070c2f2",
-      "line": 413,
+      "statement_id": "sha256:4d85de712cfdcddc7b4a60f28988d1c2e30b8ebee54086430e78b3ddf8a6f6bb",
+      "line": 426,
       "signature": "theorem contact_profile_active_cubic {H D k G : ℝ} (hH : 0 < H) (hD : 0 < D) (hG : 0 < G) : Tendsto (fun l : ℝ => l^3 * (contactProfileMass H D k G (-l) - 2*k/(G*H*l))) atTop (𝓝 (k*(H+D)*(H-D)/(3*G*H^2*D^2)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveQuintic.contact_profile_active_quintic": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveQuintic",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactProfileActiveQuintic.contact_profile_active_quintic",
+      "kind": "theorem",
+      "statement_id": "sha256:41899e942ac512f4284949f6b3ab0974de6adb31f7a3b08588e8dea84659bae6",
+      "line": 315,
+      "signature": "theorem contact_profile_active_quintic {H D k G : ℝ} (hH : 0 < H) (hD : 0 < D) : let c3",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
