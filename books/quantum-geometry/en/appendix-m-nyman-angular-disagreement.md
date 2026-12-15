@@ -95,3 +95,26 @@ Set $r=k+\sqrt{\varepsilon}\,u$, $q=k+\sqrt{\varepsilon}\,v$. The area factor is
 :::
 
 In the volume interpretation, first take $t\downarrow0$ at each fixed $\varepsilon>0$, then take $\varepsilon\downarrow0$. The behavior along varying thresholds $\varepsilon=\varepsilon(t)$ requires a joint estimate.
+
+## Joint limit of the disagreement volume
+
+The fixed-excess coefficient takes the small-scale limit first. When the excess also shrinks, the distance from the actual minimizing depth to the depth boundary can be comparable to the radius of the shrinking sublevel.
+
+::: {.theorem #thm-app-m-nyman-contact-joint-branch-limit title="The rate-dependent disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchJointLimit.nominal_joint_branch_limit"}
+Use the same radial root, nominal offset $W=k$, weights $(1,0,t^5)$, and signed-chart set $E_{t,\varepsilon}$, with a reference direction attaining $Q$ for all sufficiently small positive $t$. Let $s(t)=\sqrt{\varepsilon(t)}>0$ tend to zero and write $M=W_*'(0)<0$ for the contact slope. If $t/s(t)\to L<\infty$, then
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^3}
+=\frac{8Dk}{G_0}\int_{\{5Au^2+Dv^2<1,\ u-v\le(-M)L\}} |v|\,du\,dv.
+$$
+At $L=0$, the limit is $16k/(3G_0\sqrt{5A})$. If $t/s(t)\to+\infty$, or if $(-M)L\ge\sqrt{1/(5A)+1/D}$, the full ellipse contributes and the limit is $32k/(3G_0\sqrt{5A})$.
+:::
+
+::: proof
+Center the scaled depths at a minimizer $(r_*,q_*)$ and write $(r,q)=(r_*,q_*)+s(u,v)$. The depth condition $r\le q$ becomes $u-v\le(q_*-r_*)/s$, with $(q_*-r_*)/t\to-M$. At feasible centered depths, evaluate the Hessian in the reference direction, subtract $Q$, and divide by $t^2s^2$. The quotient tends to $5Au^2+Dv^2$. The mixed Hessian entry vanishes at the reference depth, and its centered difference quotient with divisor $t^2s$ tends to $2Dkv$.
+
+The exact reflected slice width divided by $ts$ tends to $8Dk|v|/G_0$ inside the clipped sublevel. The slices vanish in the limit off the sublevel and its boundary. A fixed ball contains their rescaled depth support, and a uniform bound on the normalized widths gives dominated convergence. The depth Jacobian contributes $s^2$. Central inversion splits the weight equally at $L=0$. The maximum of $u-v$ on the closed ellipse is $\sqrt{1/(5A)+1/D}$, which gives the saturation threshold. The volume is the same for either sign of the minimizing direction.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The joint result uses the nominal offset $W=k$. Along rates with $L=0$ it recovers the constant from [@thm-app-m-nyman-contact-branch-small-excess], while the faster-shrinking-excess regime with $L=+\infty$ gives twice that constant.
