@@ -216,3 +216,83 @@ $$
 Acuteness requires $t^2+t<1$. In the first row $D<3/2$. In the second $D=3/2+2t/P<11/6$. Indeed $2t/P$ increases on $[0,1]$ and is at most $(\sqrt5-1)/4<1/3$ on $t^2+t\le1$. The two acute cosines sum to $1/2$. By concavity of arccosine on $[0,1]$, their angles sum to at least $5\pi/6$. The coordinate flip at the same deficit has $4/5<D/2<11/12$ and angle sum at most $2\arccos(\sqrt{11}/12)<5\pi/6$, since $\sqrt{11}/12>\cos(5\pi/12)$. The curve $C$ is at most that flip cost and therefore dominates this case as well.
 
 Thus every word budget pair is bounded below in both coordinates by a point on one of the two curves. Both curves belong to the joint closure, so their closed convex upper hull gives precisely the joint budget.
+
+## Minimum time between gates {#sec-waist-minimum-gate-spacing}
+
+`ARGUED` Use the short-window signed-waist model and the joint budget above. Write $u(x)=1-K(x)/M$, $M=K(0)$, and take $H$ on the window where $u$ is strictly increasing and strictly concave and $u(H)<1/4$. Impose a deterministic spacing $\tau\in(0,H]$ between consecutive actual gates on every sample. In particular each timestamp carries at most one actual gate. All original letter, waist, strict acute, integer-guard and stationary law requirements remain. The error is the uniform discrepancy of the expected signed Gram on lags $[0,H]$. Write $N,A$ for the expected gate count and expected actual length over a span of length $H$ and $\rho_0=(\sqrt2-1)/2$.
+
+Let
+$$
+d_\tau=\max_{0\le x\le\tau}\frac{\tau u(x)-xu(\tau)}{\tau+x}, \qquad
+m_\tau=u(\tau)-\tau u'(\tau).
+$$
+For every $0<\tau\le H$, the exact least error is $d_\tau$ and is attained. It satisfies
+$$
+d_\tau=\frac{\tau}{2M}W(e^{-1})+O(\tau^2),
+$$
+where $W(e^{-1})$ is the positive root of $v e^v=e^{-1}$. For all $\delta\in[d_\tau,m_\tau]$, put $r_\delta=\max_{0<x\le H}(u(x)-\delta)/x$. The feasible upper budget closure is exactly
+$$
+N\ge H r_\delta,\qquad A\ge H\rho_0\frac{\pi}{2}r_\delta.
+$$
+Real and guarded even-norm integer directions give the same answers. Equivalently, the two infimal costs are approached jointly by single-letter binary paths.
+
+### Exact lower bound from intervals that see at most one gate
+
+For each actual gate let $d_j=1-q_{j-}\cdot q_{j+}\in(0,1)$, with $q$ the signed unit normal. The marked measure assigning $d_j$ to the gate time has expected mass $c x$ on $(s,s+x]$ by stationarity. It is locally finite and bounded in expectation by the deterministic spacing. For $0\le x\le\tau$ the interval contains at most one gate, including at $x=\tau$ under the half-open convention. Its endpoint deficit therefore equals the sum of its gate deficits, so the expected deficit is $cx$. Accuracy gives $u(x)-\delta\le cx$ and $c\tau\le u(\tau)+\delta$. Eliminating $c$ proves $\delta\ge d_\tau$. Conversely at $c=(u(\tau)+d_\tau)/\tau$ the upper error on this lag interval is at most $d_\tau$ by its definition and the lower error is at least $-d_\tau$ by concavity, using the endpoints $0,\tau$.
+
+Strict concavity gives $0<d_\tau<m_\tau$. In fact $m(x)=u(x)-xu'(x)$ strictly increases from zero. For $0<x<\tau$, the strict upper bound follows from
+$$
+u(x)-x u(\tau)/\tau=\int_0^\tau\!\left[\min(x,a)-(x/\tau)a\right]b(a)\,da
+<\int_0^\tau a b(a)\,da=m_\tau,\quad b(a)=-u''(a).
+$$
+The continuous maximum defining $d_\tau$ lies in the interior.
+
+For $\delta\in[d_\tau,m_\tau]$, the maximizer of $(u(x)-\delta)/x$ occurs at the unique $\eta\le\tau$ with $m(\eta)=\delta$. This follows from its derivative $(\delta-m(x))/x^2$, including the endpoint $\eta=\tau=H$. In particular $r_\delta\ge u'(\tau)$, and every feasible law has $c\ge r_\delta$ by looking at lag $\eta$. Each gate satisfies $1\ge d_j$ and $\rho_0\theta_j\ge\rho_0(\pi/2)d_j$, for $0<\theta_j<\pi/2$ by the spherical angle-to-deficit bound. Adding these charges and taking expectations gives the two lower budget sides.
+
+### A stationary realization on the entire window
+
+Choose one original acute waist gate with endpoint deficit $D$ strictly between $1/2$ and $1$, and its legal inverse. Such $D$ can approach one with guarded even-norm integer launches by the one-letter construction in the [stationary budget theorem](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources). For any width $a\ge\tau$, use one fixed independent random grid phase and independent fair binary labels per cell. The state is one of the two signed endpoints. At a boundary where the label changes, execute the single gate or its inverse. A sample has gaps at least $a\ge\tau$. Its expected deficit at lag $x$ is $(D/2)\min(x/a,1)$ and its mean gate-deficit intensity is $D/(2a)$.
+
+Let $b(a)=-u''(a)$ and use the integral representation of the short-window loss
+$$
+u(x)=x u'(H)+\int_0^H\min(x,a)b(a)\,da.
+$$
+Retain the width density $(2/D)a b(a)\,da$ on $[\tau,H]$ and the atom $(2/D)H u'(H)$ at $H$. Add an atom $(2/D)\tau(r_\delta-u'(\tau))\ge0$ at $\tau$. Fill the remaining probability with a constant path. The total prescribed probability is
+$$
+\frac2D\,[u(H)+\tau r_\delta-u(\tau)].
+$$
+The bracket differs from $u(H)$ by at most $\delta$. The lower difference follows by evaluating the defining maximum of $r_\delta$ at $\tau$. For the upper difference, $d_\tau\le\delta$ gives
+$$
+(u(x)-\delta)/x\le(u(\tau)+\delta)/\tau\quad(0<x\le\tau),
+$$
+and the maximum is attained in that interval. Since $u'(\tau)\ge0$, we have $u(H)+m_\tau\le u(H)+u(\tau)\le2u(H)<1/2$. Choose $D<1$ close enough to one to make this a probability. Every component is stationary on the whole real time axis.
+
+The resulting deficit is $r_\delta x$ before $\tau$. For these lags the upper error is bounded by $\delta$ by the definition of $r_\delta$. The lower error follows by concavity of $u(x)-r_\delta x$ and its endpoint errors $0$ and $u(\tau)-r_\delta\tau\ge-\delta$. For $x\ge\tau$ the error is the constant $u(\tau)-\tau r_\delta$. This proves feasibility throughout $[0,H]$, including at $\delta=d_\tau$. In the constructed law $c=r_\delta$, all gates have the same deficit $D$ and the same angle $\arccos(1-D)$. Consequently
+$$
+(N,A)=\frac{H r_\delta}{D}\left(1,\rho_0\arccos(1-D)\right).
+$$
+Letting guarded $D\uparrow1$ approaches both lower budgets at once. Enlarge both budgets and take closure to obtain the entire rectangle.
+
+### The cusp constant
+
+The short-window cusp used in the [stationary budget theorem](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources) gives $b(a)=1/(2Ma)+O(1)$ near zero. Integrating twice with $u(0)=0$ gives $u(x)=(2M)^{-1}x\log(1/x)+C x+O(x^2)$. Put $x=\tau v$ for $0\le v\le1$. Uniformly in $v$ the expression defining $d_\tau$ becomes
+$$
+\frac{\tau}{2M}\frac{v\log(1/v)}{1+v}+O(\tau^2).
+$$
+Its limiting scalar factor vanishes at the endpoints. Its derivative in the interior has the sign of $-\log v-1-v$, so the unique maximum occurs at $v=W(e^{-1})$. Substitution gives maximum value $v$, yielding the stated expansion. The actual error floor scales linearly with enforced gate spacing, with positive coefficient fixed by the RH cusp.
+
+### Count at larger tolerances and recovery of the joint frontier
+
+The infimum of expected count is $H r_\delta$ throughout $m_\tau\le\delta<u(H)$. For every interval, including those with several spaced gates, $D_{\rm endpoint}\le J$. This holds for $J=0$ and $1$ directly and for $J\ge2$ since $D_{\rm endpoint}\le2$. Taking expectations over stationary intervals gives $N\ge H r_\delta$. For the matching upper bound use the undelayed single-letter binary law from the [stationary budget theorem](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources). If $\delta<m_H$, its retained widths start at the unique $\eta$ with $m(\eta)=\delta$, so $\eta\ge\tau$. If $\delta\ge m_H$, its sole active width is $H\ge\tau$. One letter per grid boundary gives the required spacing. Along guarded seeds with $D\uparrow1$ its costs converge to $(H r_\delta,H\rho_0(\pi/2)r_\delta)$. Thus the count infimum is $Hr_\delta$ for every $d_\tau\le\delta<u(H)$.
+
+Fix $\delta\in(0,u(H))$. Set $a_{\delta/2}=m^{-1}(\delta/2)$ if $\delta/2<m_H$, and $a_{\delta/2}=H$ otherwise. Write $\mathcal C$ for the closed convex upper hull of word ratios $(J/D,L/D)$ in the [joint frontier](#sec-waist-joint-frontier). For $C_\delta=8r_{\delta/2}/3$ and sufficiently small $\tau$, the spaced feasible upper budget closure $\mathcal F_\tau(\delta)$ satisfies
+$$
+H r_{\delta-C_\delta\tau}\mathcal C
+\ \subseteq\ \mathcal F_\tau(\delta)
+\ \subseteq\ H r_\delta\mathcal C .
+$$
+At any fixed positive tolerance this traps the spaced budget region between two dilations of the undelayed region whose scale difference is $O_\delta(\tau)$.
+
+For the first inclusion take $\delta'=\delta-C_\delta\tau$, with $\tau$ small enough that $\delta'\ge\delta/2$ and $2\tau\le a_{\delta/2}$. The two curves in the [joint frontier](#sec-waist-joint-frontier) are limits of strictly acute guarded two-letter words with $D>3/2$. Use one such word in the binary law at tolerance $\delta'$. All active widths are at least $a_{\delta/2}$. At each label change, use the same original word or its inverse as before, executing the first letter at the boundary and the second $\tau$ later. The gap to a gate at the next boundary is at least $a-\tau\ge\tau$. The uniform grid phase gives stationarity, and the intensity and length assignment of each letter are unchanged by this shift, so the expected count and length are unchanged.
+
+At fixed width $a$ and observation time, the delayed path can differ from the instantaneous path only during the first $\tau$ of a cell whose label changed, an event of probability $\tau/(2a)$. The two Gram products at any pair of stations differ by at most two when at least one station is in such a segment. A union bound gives additional error at most $2\tau/a$ uniformly in lag. The active width law satisfies $\int a^{-1}\,d\nu=2r_{\delta'}/D$ by the resource identity in the [stationary budget theorem](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources). Thus the additional error is at most $4\tau r_{\delta'}/D\le(8/3)\tau r_{\delta/2}=C_\delta\tau$. The spaced law meets tolerance $\delta$. Finite mixtures and limits prove the inclusion. The reverse inclusion follows from dropping the spacing restriction. At tolerances between $\delta'$ and $\delta$ all maximizing lags are at least $a_{\delta/2}$. Evaluating at a maximizing lag for $\delta'$ gives $0\le r_{\delta'}-r_\delta\le C_\delta\tau/a_{\delta/2}$, as asserted.

@@ -215,3 +215,79 @@ $$
 锐角要求 $t^2+t<1$。第一行的 $D<3/2$。第二行给出 $D=3/2+2t/P<11/6$，因为 $2t/P$ 在 $[0,1]$ 上递增，当 $t^2+t\le1$ 时至多为 $(\sqrt5-1)/4<1/3$。两个锐角余弦之和为 $1/2$，由反余弦在 $[0,1]$ 上的凹性，总角长至少为 $5\pi/6$。同一亏损下，坐标平面翻转的总角长至多为 $2\arccos(\sqrt{11}/12)<5\pi/6$，因为 $4/5<D/2<11/12$ 且 $\sqrt{11}/12>\cos(5\pi/12)$。曲线 $C$ 的代价至多是翻转代价，因此也支配这类方向。
 
 每个门字的两个预算坐标都不小于两条曲线上某一点的坐标。两条曲线都属于联合预算闭包，所以它们生成的闭凸上集就是联合预算。
+
+## 门之间的最小时间间隔 {#sec-waist-minimum-gate-spacing}
+
+`ARGUED` 沿用前面的短视窗平稳模型，要求每条样本路径上相邻两门相隔至少 $\tau$，其中 $0<\tau\le H$。仍使用有符号赤道法向量、原门集及严格锐角弧，允许符合整数守卫的种子。误差是各站距 $x\in[0,H]$ 的期望 Gram 值与目标的最大绝对差。记
+$$
+d_\tau=\max_{0\le x\le\tau}\frac{\tau u(x)-xu(\tau)}{\tau+x},\qquad
+m(x)=u(x)-xu'(x),\qquad m_\tau=m(\tau).
+$$
+最小误差恰为 $d_\tau$，并可取到。它在 $\tau\downarrow0$ 时满足
+$$
+d_\tau=\frac{\tau}{2M}W(e^{-1})+O(\tau^2),
+$$
+其中 $W(e^{-1})$ 是 $v e^v=e^{-1}$ 的正根。对 $d_\tau\le\delta\le m_\tau$，期望门数 $N$ 与期望弧长 $A$ 的可行上集闭包恰为
+$$
+N\ge Hr_\delta,\qquad A\ge H\rho_0\frac{\pi}{2}r_\delta .
+$$
+满足守卫的偶数范数平方整数种子和实初始方向给出同样的误差下限与预算闭包。
+
+### 至多读到一门的时差
+
+每次实际执行的门有亏损 $d_j=1-q_{j-}\cdot q_{j+}\in(0,1)$。把 $d_j$ 作为其执行时刻上的质量。由平稳性，半开区间 $(s,s+x]$ 上的期望质量为 $cx$。因为门间隔至少为 $\tau$，当 $0\le x\le\tau$ 时区间中至多有一门，故站点端点的期望亏损就是 $cx$。误差容差要求 $u(x)-\delta\le cx$ 以及 $c\tau\le u(\tau)+\delta$。消去 $c$ 得到 $\delta\ge d_\tau$。若取 $c=(u(\tau)+d_\tau)/\tau$，则在 $[0,\tau]$ 上，$u(x)-cx$ 由 $d_\tau$ 的定义至多为 $d_\tau$，由凹性及两个端点的值至少为 $-d_\tau$。
+
+严格凹性给出 $d_\tau>0$，且最大点在内部。令 $b(a)=-u''(a)$。由短视窗积分表示，
+$$
+u(x)-(x/\tau)u(\tau)
+=\int_0^\tau[\min(x,a)-(x/\tau)a]b(a)\,da
+<\int_0^\tau a b(a)\,da=m_\tau,\qquad 0<x<\tau .
+$$
+所以 $d_\tau<m_\tau$。$m(x)$ 从零严格递增，$(u(x)-\delta)/x$ 的导数为 $(\delta-m(x))/x^2$。故对 $d_\tau\le\delta\le m_\tau$，唯一最大点 $\eta$ 满足 $m(\eta)=\delta$，且 $\eta\le\tau$。于是 $r_\delta=u'(\eta)\ge u'(\tau)$，在站距 $\eta$ 处的误差约束给出 $c\ge r_\delta$。逐门有 $1\ge d_j$ 和 $\theta_j\ge(\pi/2)d_j$。后一界来自余弦在 $[0,\pi/2]$ 上的弦线下界。累加实际门数及弧长 $\rho_0\theta_j$ 后取期望，得到上述两个预算下界。
+
+### 整个视窗上的平稳实现
+
+取一门严格锐角原门，端点亏损 $D\in(1/2,1)$，并允许它的合法逆门。原有单门构造给出守卫整数种子上的 $D\uparrow1$。每个宽度 $a\ge\tau$ 对应一个带均匀随机相位的网格，每格独立抽取公平二元标签。标签变化时，在边界执行一个门或其逆门，故同一样本上的门间隔至少为 $a$。跨距 $x$ 的标签变化概率为 $\min(x/a,1)/2$，期望亏损为 $(D/2)\min(x/a,1)$。 [单门构造与宽度混合](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources)
+
+使用
+$$
+u(x)=xu'(H)+\int_0^H\min(x,a)b(a)\,da .
+$$
+在 $[\tau,H]$ 保留宽度密度 $(2/D)ab(a)\,da$，在 $H$ 保留质量 $(2/D)Hu'(H)$，并在 $\tau$ 加入非负质量 $(2/D)\tau(r_\delta-u'(\tau))$。剩余概率给常值路径。规定的总质量是
+$$
+\frac2D[u(H)+\tau r_\delta-u(\tau)] .
+$$
+由 $r_\delta$ 的定义及 $d_\tau\le\delta$ 得 $|\tau r_\delta-u(\tau)|\le\delta$。具体地，在 $\tau$ 处代入定义可得下界，而对 $0<x\le\tau$ 有 $(u(x)-\delta)/x\le(u(\tau)+\delta)/\tau$，最大点也在该区间，故得上界。又因 $u'(\tau)\ge0$，有 $u(H)+m_\tau\le 2u(H)<1/2$，因此取充分接近一的 $D$ 即得到概率律。各分量都定义在全实时间轴上，并对时间平移保持平稳。
+
+所得期望亏损在 $x\le\tau$ 等于 $r_\delta x$，在 $x\ge\tau$ 等于 $u(x)+\tau r_\delta-u(\tau)$。前一段的误差上界来自 $r_\delta$ 的定义，下界来自凹性及两个端点。在后一段，误差恒为 $u(\tau)-\tau r_\delta$。所以整个视窗都满足容差，且 $\delta=d_\tau$ 时也可实现。其成本为
+$$
+(N,A)=\frac{Hr_\delta}{D}\left(1,\rho_0\arccos(1-D)\right).
+$$
+沿守卫种子令 $D\uparrow1$，两个成本同时达到所述闭包边界。两个预算可以独立增大，故闭包恰为上述区域。
+
+### 误差下限的首项
+
+短视窗尖点给出 $b(a)=1/(2Ma)+O(1)$。积分两次并用 $u(0)=0$，得 $u(x)=x\log(1/x)/(2M)+C x+O(x^2)$。在 $d_\tau$ 的最大值中取 $x=\tau v$，对 $0\le v\le1$ 一致地得到
+$$
+\frac{\tau}{2M}\frac{v\log(1/v)}{1+v}+O(\tau^2).
+$$
+标量因子在两个端点为零，导数符号由 $-\log v-1-v$ 决定，故在 $v=W(e^{-1})$ 取唯一最大值。代入得最大值就是 $v$，从而得到首项。
+
+### 较大容差与联合前沿的恢复
+
+对 $m_\tau\le\delta<u(H)$，期望门数的下确界仍是 $Hr_\delta$。任一站距内都有 $D_{\rm endpoint}\le J$，因为零或一门时直接成立，至少两门时用 $D_{\rm endpoint}\le2$。取期望给出下界。上界采用原单门二元宽度律。若 $\delta<m(H)$，保留的宽度从满足 $m(\eta)=\delta$ 的 $\eta\ge\tau$ 起。若 $\delta\ge m(H)$，唯一激活的宽度是 $H$。每个网格边界最多执行一门，间隔约束成立。沿守卫种子令 $D\uparrow1$ 即得到门数下确界。
+
+固定 $0<\delta<u(H)$。若 $\delta/2<m(H)$，令 $a_{\delta/2}=m^{-1}(\delta/2)$，否则令 $a_{\delta/2}=H$。记 $\mathcal C$ 为前述由 $(J/D,L/D)$ 生成的闭凸上集。令 $C_\delta=8r_{\delta/2}/3$。对充分小的 $\tau$，带间隔的预算闭包 $\mathcal F_\tau(\delta)$ 满足
+$$
+H r_{\delta-C_\delta\tau}\mathcal C
+\subseteq\mathcal F_\tau(\delta)
+\subseteq H r_\delta\mathcal C .
+$$
+
+取 $\delta'=\delta-C_\delta\tau$，并令 $\tau$ 小到使 $\delta'\ge\delta/2$、$2\tau\le a_{\delta/2}$。联合前沿的两条曲线都可由 $D>3/2$ 的严格锐角守卫两门字逼近。在容差 $\delta'$ 的二元宽度律中采用其中一个字。标签变化时，仍用对应的原门字或逆字，第一门在边界执行，第二门延后 $\tau$。可能的下一边界距第二门至少 $a-\tau\ge\tau$。均匀相位保持平稳，两门各自的强度与弧长保持，因此期望门数与弧长保持。
+
+对固定宽度 $a$，延后路径与原路径在某一观测时刻取值不同，只可能发生在标签变化后的 $\tau$ 长度内，概率为 $\tau/(2a)$。若两个站点中至少一个落在这种时段，两种 Gram 乘积的绝对差至多为二。并集界给出全视窗的附加误差至多为 $2\tau/a$。由原成本恒等式，激活宽度律 $\nu$ 有 $\int a^{-1}\,d\nu=2r_{\delta'}/D$，故附加误差至多为 $4\tau r_{\delta'}/D\le C_\delta\tau$。该平稳律满足容差 $\delta$。取有限混合和闭包给出左侧包含。右侧由放宽间隔要求得到。$\delta'$ 的最大化站距至少为 $a_{\delta/2}$，在该站距比较两个容差，得到
+$$
+0\le r_{\delta'}-r_\delta\le C_\delta\tau/a_{\delta/2}.
+$$
+故固定正容差时，带间隔的预算区域被夹在无间隔区域的两个缩放之间，缩放差为 $O_\delta(\tau)$。
