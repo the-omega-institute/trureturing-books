@@ -900,7 +900,7 @@ At the $8359$th positive zeta zero, how well can one unitary carry each charge's
 
 ### 7.3.4 Mirror-wall site spectrum, total gaps, odd threshold and the 15-Weyl counterexample {#sec-ou-ch07-smg-fock-gap-and-wall-stability}
 
-Can the lowest odd excitation become arbitrarily cheap as the electric scale tends to zero? For this sixteen-slot wall, sufficiently small hopping gives a positive threshold independent of box size and gauge coupling $u>0$. To see what it protects, compare two excitations at a single site.
+Can the lowest odd excitation become arbitrarily cheap as the electric scale tends to zero? For this sixteen-slot wall, the odd-parity threshold has a positive lower bound when hopping is sufficiently small. This bound is independent of box size and gauge coupling $u>0$. To see what it protects, compare two excitations at a single site.
 
 1. **Site spectrum and accidental symmetries (ARGUED / NUM).** In the order $Q,u^c,d^c,L,e^c,\nu^c$ take $6,3,3,2,1,1$ slots, respectively, with spins $0,1$ in each. Set $A=\mathcal O_{16}^\dagger$ and $H_{\rm SMG}=H_{16}=-g(A+A^\dagger)$ for real $g\ne0$, without extra stabilizers.
 
