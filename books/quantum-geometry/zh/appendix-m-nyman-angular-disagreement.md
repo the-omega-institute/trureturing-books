@@ -208,6 +208,27 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+## 负偏移剖面的下一阶
+
+当 $L=-\ell$ 且 $\ell$ 很大时，剖面的支撑集中在截线附近。椭圆在切向的二次项决定主阶，权重沿截面的偏移决定首个修正。
+
+::: {.theorem #thm-app-m-nyman-contact-active-cubic title="倾斜接触剖面的三次修正" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileActiveCubic.contact_profile_active_cubic"}
+对 $H,D,G_0>0$ 和 $k\in\mathbb R$，沿用上文的 $\Phi$。则
+$$
+\lim_{\ell\to+\infty}\ell^3\left(\Phi(-\ell)-\frac{2k}{G_0H\ell}\right)
+=\frac{k(H+D)(H-D)}{3G_0H^2D^2}.
+$$
+当 $H=D$ 时，该系数为零。
+:::
+
+::: proof
+令 $q=v-u$、$B=H+D$、$m=H/B$。配方后，截面半径满足 $r^2=(1-aq^2-2a\ell q)/B$，权重为 $|x+mq|$。在 $-r<x<r$ 上积分，得到 $r^2+(mq)^2-(mq-r)_+^2$。支撑端点 $Q$ 满足 $aQ^2+2a\ell Q=1$，且 $\ell Q\to1/(2a)$。利用这个恒等式计算多项式部分。末端的扣除项至多为 $(mQ)^2$，其支撑长度至多为 $B(mQ)^2/(2a\ell)$，所以积分为 $O(\ell^{-5})$。
+
+完整证明由 Lean 内核检查。
+:::
+
+沿满足 $\kappa=-\ell\to-\infty$ 的尺度路径，要使归一化分歧体积继承同一系数，还需证明该体积与 $\Phi(\kappa)$ 的误差为 $o(\ell^{-3})$。上节的一致估计给出 $o(\ell^{-1})$。
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
