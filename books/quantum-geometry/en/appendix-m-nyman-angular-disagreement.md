@@ -239,3 +239,34 @@ At each finite offset there is an open region with positive density. For offsets
 
 The full proof is checked by the Lean kernel.
 :::
+
+## The deficit before saturation
+
+::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit title="Exact weighted ellipse deficit" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit"}
+Let $H,D,G_0>0$ and $k\in\mathbb R$. Set $C=\sqrt{1/H+1/D}$ and $a=HD/(H+D)$. If $1/\sqrt H\le L\le C$, then
+$$
+\Phi(C)-\Phi(L)=\frac{16k}{3G_0\sqrt{H+D}}(1-aL^2)^{3/2}.
+$$
+:::
+
+::: proof
+The omitted cap is the part of the ellipse with $u-v>L$. Every point in it has $v<0$. Indeed, $v\ge0$ would give $u>L+v\ge1/\sqrt H$, outside the ellipse. Write $p=u-v$ and $x=v+Hp/(H+D)$. The change of variables preserves area, and the ellipse becomes $ap^2+(H+D)x^2<1$. On a section with fixed $p$, the weight $|v|=Hp/(H+D)-x$ integrates to $2Hp\sqrt{1-ap^2}/(H+D)^{3/2}$. Integrate from $L$ to $C$ using $aC^2=1$, and multiply by $8Dk/G_0$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+Below $1/\sqrt H$ an omitted cap can contain points with $v>0$. For $H=D=1$ and $L=3/4$, the point $(u,v)=(7/8,1/16)$ has $u-v=13/16$ and energy $197/256<1$. The sign-based slice calculation applies on the interval in the theorem.
+
+::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit-limit title="Three-halves power at saturation" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit_limit"}
+Under the same assumptions on $H,D,G_0,k$,
+$$
+\lim_{e\downarrow0}\frac{\Phi(C)-\Phi(C-e)}{e^{3/2}}
+=\frac{16k}{3G_0\sqrt{H+D}}\left(\frac{2}{C}\right)^{3/2}.
+$$
+:::
+
+::: proof
+For sufficiently small $e>0$, the exact deficit formula applies at $L=C-e$. The factorization $1-a(C-e)^2=ea(2C-e)$ gives the quotient. Continuity and $aC^2=1$ give the stated limit.
+
+The full proof is checked by the Lean kernel.
+:::
