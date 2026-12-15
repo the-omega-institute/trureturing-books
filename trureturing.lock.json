@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "fbe240ce1a8d0851bc74b39cbb6605b4b26f464c",
-  "pinned_at": "2026-12-15T12:56:21Z",
+  "pinned_at": "2026-12-15T13:25:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -28487,6 +28487,110 @@
         "propext"
       ]
     },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/AdaptiveCost.sharp_native_cost": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/AdaptiveCost",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativeGateProbe.AdaptiveCost.sharp_native_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:2a773fdf26a1e2b8021031123d61db398b43430893c94bf37b3cbdaf742c3699",
+      "line": 129,
+      "signature": "theorem sharp_native_cost : (∀ second, 160 ≤ ∑ a : Address, twoReadingCost second a) ∧ (∀ second, ∃ a : Address, twoReadingCost second a = 3) ∧ (∑ a : Address, twoReadingCost (fun _ => orderThree) a) = 160 ∧ Function.Injective threeReadings",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/AdaptiveCost.sharp_two_reading_guess_count": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/AdaptiveCost",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativeGateProbe.AdaptiveCost.sharp_two_reading_guess_count",
+      "kind": "theorem",
+      "statement_id": "sha256:2a773fdf26a1e2b8021031123d61db398b43430893c94bf37b3cbdaf742c3699",
+      "line": 89,
+      "signature": "theorem sharp_two_reading_guess_count : (∀ (second : Side → Side) (guess : Side × Side → Address), (univ.filter (fun a => guess (adaptiveRecord second a) = a)).card ≤ 48) ∧ ∃ (second : Side → Side) (guess : Side × Side → Address), (univ.filter (fun a => guess (adaptiveRecord second a) = a)).card = 48",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation.rationalUnit_gaps": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativeGateProbe.IntegerSeparation.rationalUnit_gaps",
+      "kind": "theorem",
+      "statement_id": "sha256:86aa4edf8ff53a28d7d5ee4160c9f2f145d0f65058fa05d8b08555b85bfdb887",
+      "line": 248,
+      "signature": "theorem rationalUnit_gaps : IsGreatest {v : ℚ | ∃ a b : Address, a ≠ b ∧ (outputOverlap rationalUnit a b)^2 = v} (289/324) ∧ IsLeast {v : ℝ | ∃ a b : Address, a ≠ b ∧ Real.arccos (|(outputOverlap rationalUnit a b : ℚ)| : ℚ) = v} (Real.arccos (17/18))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation.rationalUnit_separates": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativeGateProbe.IntegerSeparation.rationalUnit_separates",
+      "kind": "theorem",
+      "statement_id": "sha256:86aa4edf8ff53a28d7d5ee4160c9f2f145d0f65058fa05d8b08555b85bfdb887",
+      "line": 108,
+      "signature": "theorem rationalUnit_separates : Separates rationalUnit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation.sharp_identifying_integer_norm": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativeGateProbe.IntegerSeparation.sharp_identifying_integer_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:86aa4edf8ff53a28d7d5ee4160c9f2f145d0f65058fa05d8b08555b85bfdb887",
+      "line": 235,
+      "signature": "theorem sharp_identifying_integer_norm : IsLeast {n : ℤ | ∃ q : ℍ[ℤ], primitive q ∧ Quaternion.normSq q = n ∧ Separates (rationalProbe q)} 9",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/PolicyTransport.any_first_correct_guesses_le": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/PolicyTransport",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativeGateProbe.PolicyTransport.any_first_correct_guesses_le",
+      "kind": "theorem",
+      "statement_id": "sha256:42d8ef3c3a5dfaf3de3e5bfd0a9c97617aa79d91893bcd21915861acd94a0383",
+      "line": 39,
+      "signature": "theorem any_first_correct_guesses_le (first : Side) (second : Side → Side) (guess : Side × Side → Address) : (univ.filter (fun a => guess (originalRecord first second a) = a)).card ≤ 48",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/PolicyTransport.any_first_worst_and_total": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/PolicyTransport",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativeGateProbe.PolicyTransport.any_first_worst_and_total",
+      "kind": "theorem",
+      "statement_id": "sha256:42d8ef3c3a5dfaf3de3e5bfd0a9c97617aa79d91893bcd21915861acd94a0383",
+      "line": 91,
+      "signature": "theorem any_first_worst_and_total (first : Side) (second : Side → Side) : (160 ≤ ∑ a : Address, (if originalResolved first second a then 2 else 3)) ∧ ∃ a : Address, ¬ originalResolved first second a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/SingleProbeCount.real_common_group_distinct_outputs": {
+      "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/SingleProbeCount",
+      "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativeGateProbe.SingleProbeCount.real_common_group_distinct_outputs",
+      "kind": "theorem",
+      "statement_id": "sha256:f93008afa3b5fba1258db77de434d0e29c6889c5493fd44b65690e6ada75fd0e",
+      "line": 536,
+      "signature": "theorem real_common_group_distinct_outputs {q : ℍ[ℝ]} (hq : q ≠ 0) : let order",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativePreparations.word_native_half_turn_pair_attains": {
       "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativePreparations",
       "name": "D5.S3.Quantum.AURICOmega.ProjectiveDepth.NativePreparations.word_native_half_turn_pair_attains",
@@ -28583,6 +28687,175 @@
       "statement_id": "sha256:644c055a221d2729e0a2eb3a4488d40dfec712269e95dab6a61c7490f227771f",
       "line": 340,
       "signature": "theorem projectiveModel_featureRank_ten : projectiveModel.Noncommutative ∧ projectiveModel.ChainConnected ∧ projectiveModel.TouchesZero ∧ ReadingComplete projectiveModel ∧ (∀ r : ℕ, projectiveModel.HasFeatureRank r ↔ 10 ≤ r) ∧ ∀ p : ProjectiveQuaternion, ∃ a b : ProjectiveQuaternion, a ≠ b ∧ projectiveModel.kappa p a = 0 ∧ projectiveModel.kappa p b = 0"
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/EndpointBound.arbitrary_endpoint_strategy_upper": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/EndpointBound",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.EndpointBound.arbitrary_endpoint_strategy_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:50c7270377ea6f201c01829916b7ab56408938cb8fba399f5b672ec3a54e6cd9",
+      "line": 76,
+      "signature": "theorem arbitrary_endpoint_strategy_upper (n : ℕ) (f : Side × Side → ℝ) (hf : ∀ ab, 0 ≤ f ab ∧ f ab ≤ 1) : mixedSuccess (endpointMass 0) (endpointMass (n+1)) id f ≤ 1-(1-zeroResidueMass (n+2))^2/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/NoisyOptimum.noisy_two_call_optimum": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/NoisyOptimum",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.NoisyOptimum.noisy_two_call_optimum",
+      "kind": "theorem",
+      "statement_id": "sha256:eab13e26091e9ad1702ec5d2b3d69ee8c41d5178a100accc23fde0fc33a3ecf0",
+      "line": 63,
+      "signature": "theorem noisy_two_call_optimum (n : ℕ) (α η : ℝ) (hα : 0 ≤ α) : let U",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/OneCall.one_call_success": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/OneCall",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.OneCall.one_call_success",
+      "kind": "theorem",
+      "statement_id": "sha256:10531b59dc7d6ed7c13d7d6107fb78124b800d7a67a60693a4c715b61111ace7",
+      "line": 262,
+      "signature": "theorem one_call_success (n m : ℕ) {R : Type*} (X : (Fin 4 × R) → (Fin 4 × R) → ℂ) (decision : (Fin 4 → Fin 4 → R → R → ℂ) → ℝ) : (1 - decision (physicalChannelAtDepth n X) + decision (physicalChannelAtDepth m X))/2 = 1/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/OneCall.physical_positive_depth_one_call": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/OneCall",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.OneCall.physical_positive_depth_one_call",
+      "kind": "theorem",
+      "statement_id": "sha256:10531b59dc7d6ed7c13d7d6107fb78124b800d7a67a60693a4c715b61111ace7",
+      "line": 173,
+      "signature": "theorem physical_positive_depth_one_call {R : Type*} (n : ℕ) (X : (Axis × R) → (Axis × R) → ℂ) (i j : Axis) (u v : R) : physicalChannelAtDepth n X i j u v = if i = j then (∑ k : Axis, X (k,u) (k,v)) / 4 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/OptimalEntanglement.exact_depth_two": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/OptimalEntanglement",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.OptimalEntanglement.exact_depth_two",
+      "kind": "theorem",
+      "statement_id": "sha256:9d1d2b061adec059a4b4b412bf33c5e0ff30cf8f493bac12f79613af2ece6bed",
+      "line": 103,
+      "signature": "theorem exact_depth_two : (univ.filter (fun i : Cell => nonidentity i = true)).card = 9 ∧ (∀ (ψ : Cell → ℂ) (E : Matrix Cell Cell ℂ), (∑ x, Complex.normSq (ψ x) = 1) → E.PosSemidef → ((1 : Matrix Cell Cell ℂ)-E).PosSemidef → physicalSuccess 0 ψ E ≤ 7/8) ∧ ∃ (ψ : Cell → ℂ) (E : Matrix Cell Cell ℂ), (∑ x, Complex.normSq (ψ x) = 1) ∧ E.PosSemidef ∧ ((1 : Matrix Cell Cell ℂ)-E).PosSemidef ∧ physicalSuccess 0 ψ E = 7/8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/OptimalEntanglement.optimal_pure_input_entanglement": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/OptimalEntanglement",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.OptimalEntanglement.optimal_pure_input_entanglement",
+      "kind": "theorem",
+      "statement_id": "sha256:9d1d2b061adec059a4b4b412bf33c5e0ff30cf8f493bac12f79613af2ece6bed",
+      "line": 80,
+      "signature": "theorem optimal_pure_input_entanglement (n : ℕ) (ψ : Cell → ℂ) (hnorm : ∑ x : Cell, Complex.normSq (ψ x) = 1) (hopt : ∃ E : Matrix Cell Cell ℂ, E.PosSemidef ∧ ((1 : Matrix Cell Cell ℂ)-E).PosSemidef ∧ physicalSuccess n ψ E = 1-(1-zeroResidueMass (n+2))^2/2) : reducedFirst ψ = (1/4 : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) ∧ (reducedFirst ψ).rank = 4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement.common_output_swap": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.Replacement.common_output_swap",
+      "kind": "theorem",
+      "statement_id": "sha256:939fcffd09149f17dbf3b5f11a2e6a2841700e2c31fc2e231beef2e3d1772471",
+      "line": 134,
+      "signature": "theorem common_output_swap {R : Type*} (X : (Axis × (Axis × R)) → (Axis × (Axis × R)) → ℂ) (i j k l : Axis) (u v : R) : commonOutput (fun x y => X (x.2.1,x.1,x.2.2) (y.2.1,y.1,y.2.2)) k l i j u v = commonOutput X i j k l u v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement.redraw_output": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.Replacement.redraw_output",
+      "kind": "theorem",
+      "statement_id": "sha256:939fcffd09149f17dbf3b5f11a2e6a2841700e2c31fc2e231beef2e3d1772471",
+      "line": 80,
+      "signature": "theorem redraw_output {R : Type*} (n : ℕ) (X : (Axis × (Axis × R)) → (Axis × (Axis × R)) → ℂ) (i j k l : Axis) (u v : R) : physicalChannelAtDepth n (fun x y => physicalChannelAtDepth n X x.2.1 y.2.1 (x.1,x.2.2) (y.1,y.2.2)) k l (i,u) (j,v) = if i = j ∧ k = l then (∑ a : Axis, ∑ b : Axis, X (a,b,u) (a,b,v))/16 else 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement.replace_first_eq_redraw": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.Replacement.replace_first_eq_redraw",
+      "kind": "theorem",
+      "statement_id": "sha256:939fcffd09149f17dbf3b5f11a2e6a2841700e2c31fc2e231beef2e3d1772471",
+      "line": 118,
+      "signature": "theorem replace_first_eq_redraw {R : Type*} (n : ℕ) (X : (Axis × (Axis × R)) → (Axis × (Axis × R)) → ℂ) (i j k l : Axis) (u v : R) : (if i = j then (∑ a : Side, ∑ b : Side, weight n a b * gateAction (a,b) (fun x y => ∑ s : Axis, gateAction (a,b) X s s x y) k l u v)/4 else 0) = commonOutput X i j k l u v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/ResidueLaw.residue_experiment_optimal_probe": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/ResidueLaw",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.ResidueLaw.residue_experiment_optimal_probe",
+      "kind": "theorem",
+      "statement_id": "sha256:e67f16932aa4f58f691fac5efeca721c8bdbd4567c09f1aef4fc812f464d948e",
+      "line": 214,
+      "signature": "theorem residue_experiment_optimal_probe (n : ℕ) (w : Cell → ℝ) (hw : ∀ j, 0 ≤ w j) (hsum : ∑ j, w j = 1) : let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallDensities.physicalWordOutput_eq_sharedWordOutput": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallDensities",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.TwoCallDensities.physicalWordOutput_eq_sharedWordOutput",
+      "kind": "theorem",
+      "statement_id": "sha256:125372fd678aeda5027136b82bd17577968b7b2cf3df0ea4410f8759e0cf61bf",
+      "line": 137,
+      "signature": "theorem physicalWordOutput_eq_sharedWordOutput (n : ℕ) (X : Matrix Cell Cell ℂ) : physicalWordOutput n X = sharedWordOutput n X",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallOptimum.physical_two_call_optimal_lines": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallOptimum",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.TwoCallOptimum.physical_two_call_optimal_lines",
+      "kind": "theorem",
+      "statement_id": "sha256:4d1630f25dcfb4c947617beb31a3c6a2b9bea4b641f6547f8b1117d86f577a3c",
+      "line": 147,
+      "signature": "theorem physical_two_call_optimal_lines (n : ℕ) (ψ : Cell → ℂ) (h : ∑ i : Cell, Complex.normSq (ψ i) = 1) : (∃ E : Matrix Cell Cell ℂ, E.PosSemidef ∧ ((1 : Matrix Cell Cell ℂ)-E).PosSemidef ∧ physicalSuccess n ψ E = 1-(1-zeroResidueMass (n+2))^2/2) ↔ ∃ i : Cell, nonidentity i = true ∧ ∃ z : ℂ, z ≠ 0 ∧ ψ = z • (fun x : Cell => (axisPairInput i x : ℂ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallOptimum.physical_two_call_upper": {
+      "module": "D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallOptimum",
+      "name": "D5.S3.Quantum.AURICOmega.QuantumDepth.TwoCallOptimum.physical_two_call_upper",
+      "kind": "theorem",
+      "statement_id": "sha256:4d1630f25dcfb4c947617beb31a3c6a2b9bea4b641f6547f8b1117d86f577a3c",
+      "line": 174,
+      "signature": "theorem physical_two_call_upper (n : ℕ) (ψ : Cell → ℂ) (h : ∑ i : Cell, Complex.normSq (ψ i) = 1) (E : Matrix Cell Cell ℂ) (hE : E.PosSemidef) (hcap : ((1 : Matrix Cell Cell ℂ)-E).PosSemidef) : physicalSuccess n ψ E ≤ 1-(1-zeroResidueMass (n+2))^2/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.coe_unitary_eq_sphere": {
       "module": "D5/S3/Quantum/AURICOmega/QuaternionComparisonModel",
