@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "3784b123cc96621fd773a13fb242b4be8f547a4c",
-  "pinned_at": "2026-12-15T03:30:39Z",
+  "pinned_at": "2026-12-15T04:09:45Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3269,6 +3269,19 @@
       "statement_id": "sha256:e0633e7d0d7a00dc08aa7168ba548d0b92f396c142cc8725d3f95641d9c62033",
       "line": 942,
       "signature": "theorem moving_cap_contact_branch_disagreement_volume : let read (input : (ℝ × ℝ) × ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchSmallExcess.moving_cap_branch_disagreement_small_excess": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchSmallExcess",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchSmallExcess.moving_cap_branch_disagreement_small_excess",
+      "kind": "theorem",
+      "statement_id": "sha256:da254db76fd157b8dcca706cbac5dce53b1cb5e5da93946234cd7f486a86c2d7",
+      "line": 483,
+      "signature": "theorem moving_cap_branch_disagreement_small_excess : let read (input : ℝ × ℝ × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
