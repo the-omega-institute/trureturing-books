@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a024dc53831fdd30181de8ee0c23bdf129dead07",
-  "pinned_at": "2026-12-15T01:55:54Z",
+  "pinned_at": "2026-12-15T02:39:39Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -26562,6 +26562,32 @@
       "statement_id": "sha256:6279f4aebc0a51c8ff42a708bf540cd9e35786b6a2a3afbeda47ad7f210ff76f",
       "line": 541,
       "signature": "theorem single_return_minimax : (∀ c : ℝ, singleSuccess rayReturnOne (rayReturnTwo c) (fun _ => 0) = 1/2) ∧ (∀ decoder : Bool → ℝ, singleSuccess rayReturnOne (rayReturnTwo (cancellation : ℝ)) decoder = 1/2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ZetaPrimePairEndpoint.zeta_sameOrdinate_endpoint_limits": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ZetaPrimePairEndpoint",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ZetaPrimePairEndpoint.zeta_sameOrdinate_endpoint_limits",
+      "kind": "theorem",
+      "statement_id": "sha256:dd94f91f77e93a17ec0a4fa199c9c48a53176c8dacf637e03c1c6fa9282ca67a",
+      "line": 130,
+      "signature": "theorem zeta_sameOrdinate_endpoint_limits : let w₂₃",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/NativeClock/ZetaPrimePairEndpoint.zeta_sameOrdinate_label_limits": {
+      "module": "D5/S3/Quantum/AURICOmega/NativeClock/ZetaPrimePairEndpoint",
+      "name": "D5.S3.Quantum.AURICOmega.NativeClock.ZetaPrimePairEndpoint.zeta_sameOrdinate_label_limits",
+      "kind": "theorem",
+      "statement_id": "sha256:dd94f91f77e93a17ec0a4fa199c9c48a53176c8dacf637e03c1c6fa9282ca67a",
+      "line": 110,
+      "signature": "theorem zeta_sameOrdinate_label_limits (b c : Fin 8) : Tendsto (fun H : ℝ => (∑ j ∈ cut H, if phaseLabel 2 (ordinate j) = b.val ∧ phaseLabel 3 (ordinate j) = c.val then (weight j : ℝ≥0∞) else 0) / ((∑ j ∈ cut H, weight j : ℕ) : ℝ≥0∞)) atTop (𝓝 (1/64)) ∧ Tendsto (fun H : ℝ => (∑ j ∈ cut H, if phaseLabel 2 (ordinate j) = b.val ∧ phaseLabel 2 (ordinate j) = c.val then (weight j : ℝ≥0∞) else 0) / ((∑ j ∈ cut H, weight j : ℕ) : ℝ≥0∞)) atTop (𝓝 (if b = c then 1/8 else 0))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
