@@ -233,6 +233,51 @@ $$
 
 :::
 
+## 分离 Cauchy 核的坐标与微分交织 {#sec-ou-cauchy-chart-intertwining}
+
+等切口的端点展开源于分离的实 Cauchy 模型。取 $a,d,m>0$，物理核为 $-2\pi i/(d+x-u+2a)$，其中 $0<u<a$ 是输出坐标的范围，$0<x<m$ 是输入坐标的范围。令 $w=d+2a+x$，再取 $p=2-u/a$ 和 $y=(w-2a)^{-1}$。这把两个区间化为 $(1,2)$ 与 $((d+m)^{-1},d^{-1})$。换元时在输出侧乘以 $\sqrt a$、在输入侧乘以 $y^{-1}$，给出 $L^2$ 酉变换。变换后的积分核是 $-2\pi i\sqrt a\,K_a(p,y)$，其中 $K_a(p,y)=(1+apy)^{-1}$。
+
+令 $D_{P,V}$ 表示散度形式的微分表达式，其在变量 $z$ 上的作用为
+
+$$
+(D_{P,V}f)(z)=(P f')'(z)+V(z)f(z).
+$$
+
+输出与输入两侧的首项系数写成四个因子的乘积，与相应的势一并列为
+
+$$
+\begin{aligned}
+P_{\mathrm{out}}(z)&=(z-1)(z-2)(d+az)(d+m+az),\\
+P_{\mathrm{in}}(z)&=(dz-1)((d+m)z-1)(1+az)(1+2az),\\
+V_{\mathrm{out}}(z)&=a(2d+m)(z-3/4)+2a^2(z-3/4)^2,\\
+V_{\mathrm{in}}(z)&=3a\bigl(d(d+m)z-(2d+m)/4\bigr)\\
+&\quad+a^2\bigl(4d(d+m)z^2-2(2d+m)z+9/8\bigr).
+\end{aligned}
+$$
+
+在物理矩形上，同一个微分表达式分别变换到这两套坐标中，再各减去标量 $2((2d+m)/4)^2$，便得到上述系数，其中保留了公共因子 $d(d+m)$。将两侧各除以该因子，就得到首项系数分别以 $(p-1)(p-2)$ 和 $(y-(d+m)^{-1})(y-d^{-1})$ 为端点因子的表达式。
+
+::: {.theorem #thm-ou-cauchy-chart-kernel-intertwining title="归一化 Cauchy 坐标中的逐点微分交织" lean="D5/S3/Analytic/Fourier/CauchyDifferentialKernel.chartKernel_intertwines"}
+对任意实数 $a,d,m,p,y$，只需 $1+apy\ne0$，便有逐点恒等式
+
+$$
+\bigl(D_{P_{\mathrm{out}},V_{\mathrm{out}}}K_a(\cdot,y)\bigr)(p)
+=\bigl(D_{P_{\mathrm{in}},V_{\mathrm{in}}}K_a(p,\cdot)\bigr)(y).
+$$
+
+当 $y=0$ 时，分母为 $1$，恒等式仍成立。
+:::
+
+::: {.proof #pf-ou-cauchy-chart-kernel-intertwining}
+固定其中一个坐标时，核是另一个坐标的仿射函数的倒数。求导后将两侧通分到 $(1+apy)^3$，代入上述系数即得相同的多项式分子。
+
+完整证明由 Lean 内核检查。
+:::
+
+从逐点恒等式推到零通量定义域上的积分算子交织，需要用端点条件 $P f'\to0$ 消去格林公式的边界项，并验证积分算子及其伴随将各自的源定义域映入目标定义域。待形式化的还有输出侧 Gram 算子在该侧定义域上的交换关系、秩为 $k$ 的主左奇异子空间的不变性，以及该子空间在前 $k$ 个 Legendre 模态上所成的图的解析性。有限带状 Riccati 递推对该图泰勒系数的唯一确定、次数差超过泰勒阶数时系数为零的支撑界，以及比较结论向物理算子的转移，也属于[形式化请求 #2084](https://github.com/the-omega-institute/trureturing-requests/issues/2084)。
+
+下面的等切口端点指派讨论相应有限展开中各项的孔径次数。
+
 ## 等切口的有限端点指派 {#sec-ou-cauchy-endpoint-assignment}
 
 在分离的实 Cauchy 模型中，等切口处的有限端点展开给出一组指派项，本节求这些项的最小孔径次数。
