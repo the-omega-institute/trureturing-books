@@ -1,6 +1,6 @@
 # The exact lowest-guard Cayley profile
 
-`MODEL / ARGUED`. The lowest Cayley guard branch has an exact limiting scalar separation at every relative angular slack. A single parameter gives the value, and exactly 96 proper frames attain it. At finite launches, nearly optimal frame pairs stay close to this family, and the limiting normalized gap approximates the finite one uniformly down to arbitrarily small positive slack. A fixed Class I menu needs at least 38 queries to reproduce the exact finite-launch gap at every report error. [Guarded Cayley comparison](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
+`MODEL / ARGUED`. The lowest Cayley guard branch has an exact limiting scalar separation at every relative angular slack. A single parameter gives the value, and exactly 96 proper frames attain it. At finite launches, nearly optimal frame pairs stay close to this family, and the limiting normalized gap approximates the finite one uniformly down to arbitrarily small positive slack. At sufficiently small Class I launches, reproducing the full finite-launch gap at every report error takes at least 39 horizontal queries in a fixed subset. [Guarded Cayley comparison](appendix-a-native-cayley-projections.md#ou-native-cayley-guard-resolution)
 
 ## The profile and its minimizing frames {#ou-native-cayley-low-guard-exact-profile}
 
@@ -368,6 +368,135 @@ $$
  0.4479+0.0258+0.0435(0.4609-0.0258)=0.49262685>0.4855,
 $$
 contradicting the allowance of this chart. The tests use finitely many fixed parameters and charts, and their strict first-order deficits dominate the $O(t^2)$ remainders. This gives a common sufficiently small launch range even when $\mathcal R$ varies with $t$.
+
+### Joint optimization of the four active cells {#ou-native-cayley-joint-query-bound}
+
+In the same Class I regime, a subset that preserves the full gap at every $0\le\eta\le\rho$ contains at least **39 queries with horizontal inputs**. The upper bound remains $96$. The joint first-order change of the four active cells gives a test of each proposed subset.
+
+Fix $0\le a<\kappa$ and $\eta=\rho a/\kappa$. Suppose $\mathcal R$ represents all twelve limiting analyzer-axis, horizontal-input-axis and label combinations. In chart $\Gamma$, let $h_l^+$ and $h_l^-$ be the maxima of the setting coefficient $G=J/W_l$ among retained queries of the respective labels in cell $l$. Put
+$$
+ M_l=\frac{h_l^++h_l^-}{2},\qquad
+ \delta_l=\frac{h_l^+-h_l^-}{2},\qquad
+ z=(1,-c/s,c/s,-1),\qquad \gamma=s(1-r).
+$$
+Then
+$$
+ \frac{g_{\mathcal R}(\eta)}d
+ =f(a)+t\left[\theta f'(a)+
+ \frac{\min_\Gamma\bigl(W\cdot M+\gamma|z\cdot\delta|\bigr)}{2(o+m)}\right]+O(t^2).
+$$
+
+**The two rotations.** Write $L_l(X)$ for the common-frame differential. The relative rotation contributes $-\sigma\chi g_l(Y)$ as above. Reversing $Y$ by the common sign $-\chi$ lets us write the maximum over the two labels as $M_l+|\delta_l+g_l(Y)|$. In each active cell this term is added to $L_l(X)-\theta S_l$, with $(S_1,S_2,S_3,S_4)=(D,E,E,D)$. For fixed $Y$, the image $W^\perp$ of $L$ allows a common rotation equalizing all four coefficients to their weighted mean. The weighted mean of $-S_l$ is $f'(a)$.
+
+The first three rows of the relative differential $g$ have determinant $s(c^2+sP)=sP>0$, and $z$ annihilates $g$. Thus $v=\delta+g(Y)$ ranges over the hyperplane $z\cdot v=z\cdot\delta$. Since $W_l\ge\gamma|z_l|$, one has $\sum_l W_l|v_l|\ge\gamma|z\cdot\delta|$. Equality is achieved by placing the residual in the second cell, with $v_2=(z\cdot\delta)/z_2$. These choices give bounded $X,Y$ for each fixed $a$ and each chart. The five inactive cells have a strict leading deficit, including the retained vertical inputs. Since $f(a)>0$, positive-part clipping leaves the largest active score unchanged for small $t$. This gives the stated trial value in each chart.
+
+For the reverse bound, the full gap provides a reduced upper bound $g_{\mathcal R}(\eta)/d\le f(a)+O(t)$. At a minimizing frame pair let $F=A-B$. The retained horizontal representatives give $F=O(d)$ by the two-column argument in the [twelve-query result](#ou-native-cayley-leading-query-minimum). The two labels in each horizontal cell give the same row bound as in the [finite-frame estimate](#ou-native-cayley-finite-frame-stability), with $O(t)$ error after dividing by $d$. Stability of the leading profile places $B$ within $O(t)$ of a chart center. In each of the four active cells the two labels now give a maximum signed gap, divided by $d$, of $f(a)+|F_{\mu\ell}|/d+O(t)$. This follows by taking the two signs of $(BK)_{\mu\ell}$ in the leading center difference. The two absolute values have maximum $|(BK)_{\mu\ell}|+|F_{\mu\ell}|/d$. The upper bound forces $F_{\mu\ell}=O(dt)$ at those entries. The column identity $(A_\ell+B_\ell)\cdot F_\ell=0$ controls the remaining entry of each horizontal column because its coefficient has magnitude $2P+O(t)$. Subtracting the cross products of the horizontal columns gives $F=O(dt)$. The minimizer therefore has bounded common and relative rotation coordinates at scales $t$ and $dt$, where the same first-order expansion applies with error $O(t^2)$. Minimizing its active maximum yields the reverse bound.
+
+**The deletion tests.** Let $U$ be the $96$ queries with analyzer in $A,\ldots,H$ and input in $A,\ldots,F$, with both labels. Append $0$ or $1$ to a pair code to denote the labels $+1$ or $-1$ respectively. For a listed set $\mathcal C$ in the table below, evaluate $M,\delta$ for the horizontal complement $U\setminus\mathcal C$ in the listed chart. Each complement represents the twelve combinations. The optimized numerator can be computed as the maximum of the two sums
+$$
+ \sum_{l=1}^4\left(\frac{W_l+\varepsilon\gamma z_l}{2}\,h_l^+
+                   +\frac{W_l-\varepsilon\gamma z_l}{2}\,h_l^-\right),
+ \qquad \varepsilon\in\{-1,1\}.
+$$
+Both sums have nonnegative weights. Deleting further horizontal queries can therefore only decrease the numerator as long as every combination remains represented. At the test parameters below, the full minimum $T_*$ exceeds the complement numerator by more than $1/1000$. The upper-bound trial in that chart applies also to a subset with vertical inputs because their leading deficits are strict. It follows that a preserving subset must meet each $\mathcal C$.
+
+To reproduce the inequality in each row, use the chart construction and the score $G=J/W_l$ above. Enclose $P$ and each subsequent arithmetic result in integer multiples of $10^{-15}$, rounding lower endpoints down and upper endpoints up. For a square root of an interval $[u/10^{15},v/10^{15}]$, enclose it between $\lfloor\sqrt{10^{15}u}\rfloor/10^{15}$ and $\lceil\sqrt{10^{15}v}\rceil/10^{15}$. Take maxima over all full settings in each cell and take the minimum weighted sum over all 96 charts, using lower endpoints to bound $T_*$ from below. Then take the label-specific cell maxima outside $\mathcal C$ and use the upper endpoints of the two displayed sums to bound the complement. The smallest resulting lower bound on the difference is $1047472310680/10^{15}$, at $P=107/160$, chart $kij+-++$, and $\mathcal C=\{BA1,DA0,DB0\}$.
+
+| $P$ | Chart | $\mathcal C$ |
+|---:|---|---|
+| $109/160$ | $jik-+++$ | AA0, AC0, AE0 |
+| $6767/10000$ | $jki--+-$ | AA0, BA0, EC1, EE1, GB1 |
+| $27/40$ | $jki+++-$ | AA0, BA0, GD0, GF0 |
+| $6767/10000$ | $kij--++$ | AA0, BC0, BE0, GD0 |
+| $74999/100000$ | $kji--+-$ | AA0, ED0, EE0, EF0, FE0, FF0, GC1, GD1, GE0, GE1, GF1, HC1, HE1, HF1 |
+| $107/160$ | $jik-+++$ | AA1, AC1 |
+| $3383/5000$ | $jik++++$ | AA1, BC1, BE1 |
+| $331/480$ | $kij-++-$ | AB0, CA1 |
+| $3383/5000$ | $kij-++-$ | AB0, HC0, HE0 |
+| $6767/10000$ | $kij-++-$ | AB1, CA0 |
+| $2/3$ | $kij-+-+$ | AB1, HC1, HE1 |
+| $3383/5000$ | $jik-+++$ | AC0, AC1 |
+| $353/480$ | $ijk--+-$ | AC0, AE0, AE1, AF0, CF1, EB0, ED1, EF1, GA1, GB1, HA1 |
+| $3383/5000$ | $kij++++$ | AC0, AE0, BA0 |
+| $3383/5000$ | $ikj-++-$ | AC0, AE0, CA1, GB0 |
+| $74999/100000$ | $kij--++$ | AC0, BC0, EA0, EB0, GC1, GD0, GD1 |
+| $119/160$ | $ijk--+-$ | AC1, AD1, AE0, AE1, AF1, CF0, EB1, EF0, GA0, GB0, HA0 |
+| $2/3$ | $kij+---$ | AC1, AE1, BA1, BC1, BE1 |
+| $3383/5000$ | $jik--++$ | AC1, AE1, BA1, GB1 |
+| $74999/100000$ | $kij--++$ | AC1, BC1, EA1, EB1, GC0, GD0, GD1 |
+| $119/160$ | $ikj--++$ | AD0, AD1, EA0, EB0, EB1 |
+| $74999/100000$ | $ijk--++$ | AD0, EA1, GA0, GB0 |
+| $3383/5000$ | $ijk-+++$ | AD1, CC0, CE0, DA0, EC0, EC1, EE0, EE1 |
+| $74999/100000$ | $ijk--++$ | AD1, EC1, GA1, GB1 |
+| $353/480$ | $ikj--+-$ | AE0, AE1, EA0, EA1, EB1, GB1, GF1 |
+| $6767/10000$ | $ikj+++-$ | AE0, BC0, BE0, FA0 |
+| $57/80$ | $ikj--+-$ | AE0, EA1, EB1, GD1, GF0, GF1 |
+| $119/160$ | $ikj--+-$ | AE1, EA0, EA1, EB0, GB1, GF0, GF1 |
+| $107/160$ | $jik-++-$ | AF0, HA0 |
+| $3383/5000$ | $kij-++-$ | AF1, HC0, HE0 |
+| $6767/10000$ | $jki+++-$ | BA0, FC0, FE0, FE1 |
+| $107/160$ | $kij+-++$ | BA1, DA0, DB0 |
+| $89/120$ | $ikj+++-$ | BE0, BE1, HF0, HF1 |
+| $111/160$ | $ikj+++-$ | BE1, GB1, HF1 |
+| $6767/10000$ | $kji--++$ | CA0, EA0, EC0, EE0, FC0, FE0 |
+| $6767/10000$ | $kji--++$ | CA1, EA1, EC1, EE1, FC1, FE1 |
+| $3383/5000$ | $jik-++-$ | CC1, CE1, HA1 |
+| $3383/5000$ | $kij+-+-$ | DA0, DA1, DB1, FA1, GC0, GD0, GE0, GE1, GF0 |
+| $161/240$ | $kij+-+-$ | DA0, DA1, DB1, GC1, GE0, GE1 |
+| $3383/5000$ | $kji++++$ | DA0, DA1, EC0, EE0, FA0 |
+| $3383/5000$ | $kji++++$ | DA0, DA1, EC1, EE1, FA1 |
+| $3383/5000$ | $kji++++$ | DA1, EC0, EC1, EE0, EE1, FC1, FE1 |
+| $1353/2000$ | $kji+++-$ | DB0, DB1, ED0, ED1, EF0, EF1 |
+| $107/160$ | $kij+-++$ | DB0, DB1, GD0, GD1, GF0 |
+| $3383/5000$ | $ijk++++$ | DC1, DE1, EA0, EA1, FA1 |
+| $107/160$ | $jik+-++$ | DD0, DD1, DF0, DF1, GA1, GB1 |
+| $59/80$ | $ikj--++$ | EA0, EB0, GC0 |
+| $74999/100000$ | $kji--++$ | EA0, GC0, GD0, GD1, GE0, GF0 |
+| $74999/100000$ | $ikj--++$ | EA1, EB1, GA0, HA0 |
+| $74999/100000$ | $ikj--++$ | EA1, EB1, GC1 |
+| $11/16$ | $jki--+-$ | EC0, ED0, EE0, EF0, FE0, GB0, HF0 |
+| $359/480$ | $jki--++$ | EC0, ED0, EF0, GA0, GC0 |
+| $74999/100000$ | $kji--++$ | EC0, GC1, GD0, GD1, GE1, GF1 |
+| $74999/100000$ | $jki--++$ | EC1, ED1, EE1, EF1, GC0, HC0 |
+| $359/480$ | $jki--++$ | EC1, ED1, EF1, GA1, GC1 |
+| $331/480$ | $ikj+++-$ | FA0, HF0 |
+| $179/240$ | $kji++++$ | FA1, FC1 |
+| $331/480$ | $ikj+++-$ | FA1, HF1 |
+| $6767/10000$ | $jki+++-$ | FC0, FE0, GF1 |
+| $337/480$ | $jki+++-$ | FE0, GD1, GF0, GF1 |
+| $2/3$ | $ikj-+--$ | GA0, HC0, HE0 |
+| $323/480$ | $ikj++++$ | GA1, HC1, HE1 |
+| $2/3$ | $jki-+--$ | GC0, GE0, HA0 |
+| $6767/10000$ | $ikj--++$ | GC1, GE1, HA1 |
+| $119/160$ | $ikj++++$ | HA1, HC1 |
+
+**The 38-query budget.** The preceding lower-bound proof gives these requirements on the horizontal selection.
+
+- Meet each of the twelve analyzer-axis, horizontal-input-axis and label combinations.
+- For every analyzer in $A,B,C,F,G,H$, meet the four input groups $A$, $B$, $\{C,E\}$ and $\{D,F\}$. For each analyzer in $D,E$, meet the two input groups $\{A,B\}$ and $\{C,D,E,F\}$. Each group admits both labels. These 28 groups partition $U$.
+- Select both labels of each of CD, HB, HD, CB, BD, FB, FD and BB, and at least one label of each of BC and FC.
+
+Impose these requirements and the 65 table rows, all as sets that the selection must meet. Each prescribed label is a singleton set. The following recursion decides whether the sets can be met with at most 38 queries. Order queries by analyzer, input and label suffix. Assign successive powers of two starting at $1$ to these queries, and order the required sets by size and then by the sum of their powers of two. Remove duplicates and sets that contain an earlier set. At a search node let $S$ be the set already selected and $V$ the remaining available queries. Start with $S=\varnothing$ and $V=U$.
+
+~~~text
+search(S, V):
+    repeat:
+        if size(S) + number of original quota groups disjoint from S > 38:
+            return false
+        for each required set still disjoint from S, intersect it with V
+        if there are no such sets: return true
+        if an intersection is empty: return false
+        F = union of the singleton intersections
+        if F is empty: break
+        move F from V to S
+    C = first smallest intersection in the order of the required sets
+    for q in C, in query order:
+        remove q from V
+        if search(S union {q}, V): return true
+    return false
+~~~
+
+Here the quota groups are the 28 disjoint groups of the second requirement. The budget test counts at least one additional query in each unmet group. Singleton intersections force their only available query. At a branch, any completion must meet $C$. Its first query in $C$ determines the branch because earlier queries have been removed. With memoization on the input $(S,V)$, this search evaluates 447057 distinct calls and returns false. The finitely many tests have fixed parameters and strict first-order deficits, so a common sufficiently small launch range works even when the selected subset depends on the launch or guard.
 
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
