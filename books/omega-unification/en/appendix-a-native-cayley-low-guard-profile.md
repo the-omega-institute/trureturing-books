@@ -498,6 +498,62 @@ search(S, V):
 
 Here the quota groups are the 28 disjoint groups of the second requirement. The budget test counts at least one additional query in each unmet group. Singleton intersections force their only available query. At a branch, any completion must meet $C$. Its first query in $C$ determines the branch because earlier queries have been removed. With memoization on the input $(S,V)$, this search evaluates 447057 distinct calls and returns false. The finitely many tests have fixed parameters and strict first-order deficits, so a common sufficiently small launch range works even when the selected subset depends on the launch or guard.
 
+### An 82-query menu for the full error interval {#ou-native-cayley-82-query-menu}
+
+For every sufficiently small positive reduced rational Class I launch, a single set of **82 horizontal queries** preserves $g_\eta$ for all $0\le\eta\le\rho$. Together with the joint lower bound, the minimum lies between $39$ and $82$.
+
+Keep both labels for inputs A, B, C and D with all eight analyzers. For inputs E and F, keep both labels with analyzers A, B, C and H, and keep label $-1$ with analyzer G. This gives $64+18=82$ queries. An intermediate list of $72$ keeps the same $64$ queries on inputs A–D and only label $-1$ on E and F with analyzers A, B, G and H.
+
+**Uniform signed comparison.** For a retained list $\mathcal R$ write
+$$
+ w_0=2(o+m),\qquad T_{\mathcal R,\Gamma}=W\cdot M+\gamma|z\cdot\delta|.
+$$
+At a reduced minimizing pair in chart $\Gamma$, the same weighted comparison used for the joint formula gives
+$$
+ \frac{g_{\mathcal R}(\eta)}{d}\ \ge\
+ f(a)+t\left(\theta f'(a)+T_{\mathcal R,\Gamma}/w_0\right)-O(t^2).
+$$
+The full equalized trial gives the reverse upper estimate with $T_*$ in place of $T_{\mathcal R,\Gamma}$. Both estimates are uniform on $0\le a\le\kappa$. Indeed, both lists represent the twelve limiting combinations. The two-column argument gives $F=O(d)$ uniformly, and the maximum over both labels in each row bounds the leading row score up to $O(t)$. Uniform linear stability puts $B$ within $O(t)$ of a chart center. The active signed scores force four entries of $F$ to be $O(dt)$, their complementary horizontal entries follow from column orthogonality with pivot magnitude $2P+O(t)$, and the cross product gives $F=O(dt)$. The two rotation coordinates are therefore uniformly bounded. Active skew magnitudes $P$ and $c$ stay positive and the center magnitudes stay below $3/4+O(t)$, so the signed expansion has a uniform $O(t^2)$ remainder. The clipped maximum bounds every signed score from above, which allows the reduced lower estimate at $a=\kappa$ as well. The full upper estimate uses the [uniform expansion](appendix-a-native-cayley-threshold-correction.md#ou-native-cayley-slack-equalization).
+
+**Errors away from the zero endpoint.** Set $A_0=Q-rP$, $B_1=c(1-\nu)$, $C_0=rc$, $D_1=\nu s$, and
+$$
+ X=oC_0,\qquad Y=mD_1,\qquad Z=\gamma C_0 .
+$$
+In the four active cells the input coefficients in transverse coordinates are $(-\chi A_0,\beta C_0)$, $(\chi B_1,-\alpha D_1)$, $(\chi B_1,\beta D_1)$ and $(-\chi A_0,-\alpha C_0)$, with $\chi=\alpha\beta$. These are the [signed input coefficients](appendix-a-native-cayley-threshold-correction.md#ou-native-cayley-slack-switches). Flip $\beta$ from $-1$ to $+1$ and retain the row order, relative row signs and $\alpha$. The common row sign adjusts to keep the frame proper. This leaves the analyzer supports unchanged. For the horizontal input axes, the support functions of the derivative lists are $H_j(x,y)=2|x|+4\max(-y,0)$ and $H_i(x,y)=3y+|2x-y|$. The flip decreases the $j$ supports by $4C_0$ and $4D_1$. Since $2A_0>C_0$ and $2B_1>D_1$, reversing $x$ in $H_i$ changes the value by $2\operatorname{sgn}(x)y$. The two $i$ supports change by $2D_1$ in cell 2 and $-2C_0$ in cell 4. Thus the full numerator in a $\beta=-1$ chart exceeds that of its reflection by $6X+2Y$.
+
+For the $72$ queries in a $\beta=-1$ chart, removing E and F lowers the setting maximum by $4C_0$ in cell 1 and by $4D_1$ in cell 3 whenever the corresponding label is omitted. This follows by matching E with C and F with D, which keeps the first transverse coordinate. If the physical analyzer axis $j$ is on row 3, only one label is lost in each of these cells, and the numerator loses at most $2X+2Y$. If it is on row 1, the numerator loses at most $4X+2Y$. If it is on row 2, the half-loss is $2X+4Y$ and $\delta$ is supported on cell 1 with magnitude $2C_0$. The joint correction returns $2Z$, giving a loss of $2X+4Y-2Z$. In the three cases the reduced numerator exceeds $T_*$ by at least
+$$
+ 4X,\qquad 2X,\qquad 4X+2Z-2Y
+ =2cs\bigl[r(3+2\nu-r)-\nu(1-r)\bigr],
+$$
+respectively. Each lower bound is at least a positive constant times $a$ on the full parameter range. For the last one, put $\ell_0=QE/(cD)$ so $r=\nu\ell_0$. The ratio $\ell_0$ decreases from $\sqrt{5/32}$ to $1/3$ by the [profile weight estimate](appendix-a-native-cayley-threshold-correction.md#ou-native-cayley-slack-equalization). The bracket equals $\nu[(3\ell_0-1)+r(3-\ell_0)]$. Upon dividing by $a$, this expression has a positive continuous extension at zero and is positive at every $a>0$, including $\kappa$. The same property for $X/a$ follows from $C_0/a=cQ/D$.
+
+Choose a fixed $L$ large enough that this $ta$ advantage dominates the $O(t^2)$ errors when $a\ge Lt$. Then every minimizing pair for the $72$ queries lies in a $\beta=+1$ chart. In either active $j$-input cell, a retained C or D query with the same analyzer and label exceeds its omitted E or F counterpart in signed normalized score by $4tC_0+O(t^2)$ or $4tD_1+O(t^2)$, respectively by cell. Both $C_0/a$ and $D_1/a$ extend positively through zero. Enlarge $L$ to make these differences positive at $a\ge Lt$. Inactive queries have a uniform leading signed deficit. Restoring the omitted queries thus leaves the clipped maximum at the reduced minimizing pair equal to the retained maximum, even at threshold. Taking minima gives equality for the $72$ queries on $Lt\le a\le\kappa$. Inclusion gives the same equality for the $82$ queries.
+
+**The zero-error window.** For $0\le a\le Lt$, any omitted active setting from the $82$ list is an E or F input. Its C or D match remains available with the same analyzer and label. Their setting scores differ by at most $4C_0$ or $4D_1$, both $O(a)$. The two nonnegatively weighted sums defining the joint numerator give $T_{\mathcal R,\Gamma}=T_\Gamma+O(a)$. The uniform comparison implies $T_\Gamma-T_*=O(a+t)$ at a reduced minimizer. Thus, for sufficiently small $t$, its chart must attain the full first-order minimum at $a=0$, because the chart family is finite and the numerators are continuous there.
+
+The following integer certificate identifies the endpoint charts. For each row order, the four entries give $9T_\Gamma$ in the relative row sign order $++,+-,-+,--$. Each entry repeats for the four column sign pairs. Compute the entries with the score $3G$ at $a=0$ using the integer matrix $3B_0$ and take the four cell maxima with weights $3W=(1,2,2,1)$.
+
+| Row order | $++$ | $+-$ | $-+$ | $--$ |
+|---|---:|---:|---:|---:|
+| $ijk$ | 48 | 52 | 50 | 50 |
+| $ikj$ | 36 | 44 | 40 | 40 |
+| $jik$ | 46 | 38 | 34 | 50 |
+| $jki$ | 36 | 44 | 40 | 40 |
+| $kij$ | 46 | 38 | 34 | 50 |
+| $kji$ | 48 | 52 | 50 | 50 |
+
+Thus the eight minimizing charts have orders $jik$ or $kij$ and relative signs $-+$. Their middle row has analyzer axis $i$, where the $82$ queries retain both labels of E and F. In cell 1, the same integer score gives the following maximizing pairs.
+
+| Charts | Cell 1 maximizers |
+|---|---|
+| $jik-+++$, $jik-+--$ | CD, CF |
+| $jik-++-$, $jik-+-+$ | CC, CE |
+| $kij-+++$, $kij-+--$ | HD, HF |
+| $kij-++-$, $kij-+-+$ | HC, HE |
+
+Every displayed pair survives under both labels. The other active horizontal cells have input axis $i$ or analyzer axis $i$ and retain all their settings. On the eight charts the smallest $3(h_l-G)$ among omitted active settings is $4$, by the same integer cell calculation. For each omitted active query choose a retained endpoint maximizer in its cell with the same label. The gap in $G$ stays at least $2/3$ for $0\le a\le Lt$ once $t$ is small, by continuity and finiteness. The common and relative rotation terms and the angular correction cancel when comparing the two scores, giving a strict signed advantage at least $(2/3)t-O(t^2)$ after division by $d$. Inactive queries still have a uniform leading deficit. Consequently restoration also leaves the maximum unchanged at every reduced minimizing pair on $0\le a\le Lt$. The two comparisons cover the whole error interval. The full gap is positive below $\rho$ and vanishes at $\rho$, so equality of the curves also gives equality of the angular thresholds.
+
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
 Set $\lambda(r)=\rho r/\kappa$ and $J(r)=g_{\lambda(r)}/d-f(r)$. On the lowest branch the remainder satisfies the uniform difference bound

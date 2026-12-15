@@ -95,3 +95,26 @@ $$
 :::
 
 解释为体积极限时，先在每个固定的 $\varepsilon>0$ 下取 $t\downarrow0$，再取 $\varepsilon\downarrow0$。阈值随尺度变化的情形 $\varepsilon=\varepsilon(t)$ 需要联合估计。
+
+## 分歧体积的联合极限
+
+固定超额的系数先取小尺度极限。当超额也随尺度缩小时，实际极小深度到可行边界的距离可以与收缩后的次水平集半径同阶。
+
+::: {.theorem #thm-app-m-nyman-contact-joint-branch-limit title="依赖相对速率的分歧体积" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchJointLimit.nominal_joint_branch_limit"}
+沿用同一径向根、名义偏移 $W=k$、权重 $(1,0,t^5)$ 以及有符号坐标中的集合 $E_{t,\varepsilon}$。对所有充分小的正 $t$，参考方向达到 $Q$。设 $s(t)=\sqrt{\varepsilon(t)}>0$ 趋于零，并记接触斜率为 $M=W_*'(0)<0$。若 $t/s(t)\to L<\infty$，则
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^3}
+=\frac{8Dk}{G_0}\int_{\{5Au^2+Dv^2<1,\ u-v\le(-M)L\}} |v|\,du\,dv.
+$$
+当 $L=0$ 时，极限为 $16k/(3G_0\sqrt{5A})$。若 $t/s(t)\to+\infty$，或 $(-M)L\ge\sqrt{1/(5A)+1/D}$，则整个椭圆都贡献积分，极限为 $32k/(3G_0\sqrt{5A})$。
+:::
+
+::: proof
+以实际极小点 $(r_*,q_*)$ 为中心，令 $(r,q)=(r_*,q_*)+s(u,v)$。深度条件 $r\le q$ 化为 $u-v\le(q_*-r_*)/s$，其中 $(q_*-r_*)/t\to-M$。在中心化后的可行深度以参考方向计算 Hessian，减去 $Q$ 后除以 $t^2s^2$，所得商趋于 $5Au^2+Dv^2$。Hessian 混合项在参考深度为零，中心化差商以 $t^2s$ 为分母时趋于 $2Dkv$。
+
+在截断次水平集内，反射分支的精确切片宽度除以 $ts$ 后趋于 $8Dk|v|/G_0$。在该区域及其边界之外，极限为零。缩放后的深度支撑位于固定球内，归一化切片宽度有统一上界，因此可用支配收敛。深度换元的雅可比贡献 $s^2$。在 $L=0$ 时，中心反演平分权重。闭椭圆上的 $u-v$ 最大值为 $\sqrt{1/(5A)+1/D}$，由此得到饱和阈值。极小方向的两个符号给出相同体积。
+
+完整证明由 Lean 内核检查。
+:::
+
+联合极限沿用名义偏移 $W=k$。当 $L=0$ 时复现[@thm-app-m-nyman-contact-branch-small-excess]的常数。当超额缩得更快且 $L=+\infty$ 时，常数增为两倍。
