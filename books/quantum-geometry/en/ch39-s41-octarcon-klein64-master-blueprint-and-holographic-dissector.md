@@ -776,6 +776,17 @@ Across Tier V, quantum mechanics, general relativity, and non-equilibrium thermo
 
    A source that can independently supply two copies of the same real purification $|B\rangle=\sum_{ia}B_{ia}|i,a\rangle$, with $BB^\top=\rho$, can prepare the next frame coherently. Project the two eight-dimensional environments onto $8^{-1/2}\sum_a|a,a\rangle$. The two systems then have unnormalized amplitudes $\rho_{ij}/\sqrt8$. Apply a success filter that multiplies off-diagonal amplitudes by $1-\eta$ and preserves the diagonal. Writing $S=D_\eta\rho$, the joint success probability is $\operatorname{Tr}(S^2)/8$. The output is the normalized 64-slot frame $|V_S\rangle$, whose row marginal is the next state (the two-purification construction by contributor loning, manual derivation). The protocol requires two purifications from the source and access to both environments for postselection. Another iteration requires two independently prepared successful frames from the preceding beat. For $0<\eta\le1$, a fixed postselected operation on one copy cannot produce the exact next row state with positive success probability for every unknown two-slot pure seed. Starting with two copies of a real pure seed, the label filter gives the first beat with probability $\operatorname{Tr}(S^2)$. [Two-slot copy bound and label filter](appendix-j-s03-klein64-closed-frames.md#klein64-single-copy-obstruction)
 
+   **Deterministic normalized squaring for three promised states.** The source supplies independent copies of the same already dephased two-slot state, with an unknown label. Fix $x=1$ and retention $r=1-\eta=4118/4165$, and take the slope $t$ from $21/50,1,50/21$. The three inputs and their targets are
+
+   $$
+   R_t=\frac{1}{1+t^2}\begin{pmatrix}1&rt\\rt&t^2\end{pmatrix},
+   \qquad \Theta(R_t)=\frac{R_t^2}{\operatorname{Tr}(R_t^2)}.
+   $$
+
+   A single completely positive trace-preserving channel takes each $R_t^{\otimes 15}$ exactly to its corresponding $\Theta(R_t)$. Eight rational Choi blocks give the construction, and a rational dual certificate at 14 copies gives a strict gap greater than $9\times10^{-6}$. Since extra copies can be discarded, the exact minimum is 15. The task returns the row state for one beat on these three prescribed inputs. [Exact certificates and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/517588c0fc87ba434e8bff1f5e7de7a87c3ca5ff/experiments/ch39-omega-research/replay/ch39-deterministic-copy-cost/three-label/threshold/README.md)
+
+   Adding the slope $t=1/2$ at the same retention makes the exact minimum 76 copies. A rational separation at 75 copies and a common channel at 76 give the two bounds. [Four-label certificate and replay](https://github.com/the-omega-institute/trureturing-experiments/blob/9567bf144ef3662010751425ecc40e7f4bae14f0/experiments/ch39-omega-research/replay/ch39-deterministic-copy-cost/four-label/README.md)
+
    A state that returns to itself after one beat is a closed frame. When all six readings must share a density table, exactly sixteen frames close at $\eta=0$, the equal-amplitude pure states on subspaces. With positive dephasing a closed frame commutes with its diagonal part, and compatibility selects the all-center state $E_{00}$ alone. [Diagonal blocks and the common closed frames](appendix-j-s03-klein64-closed-frames.md#klein64-common-readout-fixed-points)
 
    With a single row and column labeling at $\eta=\tfrac12$, the equal-amplitude state $\rho^*=(I_8+6J_8)/56$ is a closed frame:
