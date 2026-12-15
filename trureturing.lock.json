@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "7d68c32a3a9d3b47f34756125f6ba810b1527f23",
-  "pinned_at": "2026-12-15T16:57:41Z",
+  "commit": "c0e230a1b099db9b0844346e82fc7026a65ac2c1",
+  "pinned_at": "2026-12-15T17:35:34Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3483,12 +3483,25 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_active_multiplier_rate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCapCurvature.moving_cap_active_multiplier_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:b9f75ff03d57d938393474fdf2db4afda27566d38a381e7ebc460141e9d4eda3",
+      "line": 753,
+      "signature": "theorem moving_cap_active_multiplier_rate : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature.moving_cap_curvature_jump_at_contact": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCapCurvature",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCapCurvature.moving_cap_curvature_jump_at_contact",
       "kind": "theorem",
-      "statement_id": "sha256:83e0cb6352fd0660e16092527b6b4ad250dabe5bcc111f22da586c824ac74baa",
-      "line": 640,
+      "statement_id": "sha256:b9f75ff03d57d938393474fdf2db4afda27566d38a381e7ebc460141e9d4eda3",
+      "line": 641,
       "signature": "theorem moving_cap_curvature_jump_at_contact : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
