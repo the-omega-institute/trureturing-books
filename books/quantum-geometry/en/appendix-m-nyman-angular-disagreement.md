@@ -140,6 +140,23 @@ The full proof is checked by the Lean kernel.
 
 At $L=0$ the region is the half ellipse and recovers the corresponding constant in [@thm-app-m-nyman-contact-joint-branch-limit]. A finite $L>0$ moves the cut outward. For finite $L<0$ the contact multiplier shrinks the sublevel set on the feasible side.
 
+## Disagreement volume far above the moving contact threshold
+
+::: {.theorem #thm-app-m-nyman-contact-unbounded-inactive title="The full ellipse limit in the inactive regime" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchInactiveLimit.unbounded_inactive_branch_limit"}
+Keep the same radial root, weights $(1,0,t^5)$, moving cap $\rho/(1-tW(t))$, and signed disagreement set $E_{t,s^2}$. Let $t\downarrow0$, $W(t)\to k$, and $s(t)\to0$ with $s(t)>0$ eventually. If $(W(t)-W_*(t))/s(t)\to+\infty$, then for every eventually attaining Hessian reference direction,
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,s^2})}{t\,s(t)^3}
+=\frac{32k}{3G_0\sqrt H},\qquad H=5A.
+$$
+Both strict gates use the threshold $Q+s^2t^2$. Volume means Lebesgue measure in the signed chart.
+:::
+
+::: proof
+The depth gap at the actual minimizer tends to positive infinity in units of $s$, and the contact multiplier is eventually zero. After centering at the minimizer and scaling by $s$, each fixed depth pair is eventually feasible. Away from the unit energy boundary, the normalized exact slice width tends to $8Dk|v|/G_0$ inside the full ellipse $Hu^2+Dv^2<1$ and to zero outside. Uniform support and width bounds justify taking the limit under the integral. The integral of $|v|$ over the full ellipse is $4/(3D\sqrt H)$.
+
+The full proof is checked by the Lean kernel.
+:::
+
 ## Disagreement volume far below the moving contact threshold
 
 Below the contact threshold, a setback much larger than $s$ makes the normal thickness shrink on its own scale.

@@ -14761,6 +14761,118 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "past-definition-future-quantum-hourglass-sandbox",
+      "code": "OMEGA//PAST-FUTURE",
+      "title": "过去即定义、未来即量子的诺特沙漏",
+      "title_en": "The Noetherian Hourglass: Past as Definition, Future as Quantum",
+      "summary": "逐步收紧定义理想，观察 64 个候选态如何在商环中留下 8 态或单态。比较四元数历史的词序与世界算符的纯度账本，再检验克莱因喉道的模型重置和双端目标锁定。",
+      "summary_en": "Advance the defining ideal one cut at a time and see how the quotient retains eight or one of 64 continuations. Reverse the order of quaternion histories, track the world operator’s purity, and explore the model’s Klein-throat reset and two-ended goal lock.",
+      "path": "past-definition-future-quantum-hourglass-sandbox/",
+      "thumbnail": "past-definition-future-quantum-hourglass-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.23",
+      "presets": [
+        "noetherian-past-chain-64-conservation",
+        "nonabelian-history-order-cone-tilt",
+        "gr-past-qm-future-unity-ledger",
+        "klein-throat-lemma-encapsulation-reopen",
+        "dual-ended-goal-42-timeline-lock"
+      ],
+      "preset_titles": {
+        "noetherian-past-chain-64-conservation": {
+          "zh": "诺特过去定义升链：允许延续态逐刀减半，c₄、c₅ 被吸收，2k × 26−k ≡ 64",
+          "en": "The Noetherian chain of past definitions: the permitted continuations halve cut by cut, c₄ and c₅ are absorbed, 2k × 26−k ≡ 64"
+        },
+        "nonabelian-history-order-cone-tilt": {
+          "zh": "历史的次序倾转准入平面：终态 λ = 1 时，同一个 qcand 在 A → B 下内积 0，在 B → A 下 −2",
+          "en": "The order of history tilts the admission plane: at λ = 1, the same qcand has inner product 0 under A → B and −2 under B → A"
+        },
+        "gr-past-qm-future-unity-ledger": {
+          "zh": "同一个世界算符的过去—未来账本：η = 0、1/3、1/2、1 处 0 + 1、35/72 + 37/72、21/32 + 11/32、7/8 + 1/8",
+          "en": "The past–future ledger of one world operator: 0 + 1, 35/72 + 37/72, 21/32 + 11/32 and 7/8 + 1/8 at η = 0, 1/3, 1/2, 1"
+        },
+        "klein-throat-lemma-encapsulation-reopen": {
+          "zh": "克莱因喉道：触发前提都成立时，标签 2 = 010₂ 封进父帧头，6 个新比特重置 64 个候选态",
+          "en": "The Klein throat: when the triggers hold, the tag 2 = 010₂ goes into the parent header and 6 fresh bits reset 64 candidate states"
+        },
+        "dual-ended-goal-42-timeline-lock": {
+          "zh": "双端锁线：过去理想留下 8 条支路，加上未来目标理想只剩 42 = 101010₂",
+          "en": "The two-ended lock: the past ideal leaves 8 branches, and adding the future goal ideal leaves only 42 = 101010₂"
+        }
+      },
+      "tags": [
+        "诺特升链",
+        "布尔商环",
+        "四元数词序",
+        "量子纯度",
+        "克莱因喉道",
+        "双端目标"
+      ],
+      "tags_en": [
+        "Noetherian chains",
+        "Boolean quotient rings",
+        "Quaternion order",
+        "Quantum purity",
+        "Klein throat",
+        "Two-ended goals"
+      ],
+      "theory": [
+        {
+          "label": "§38.23 · 过去即定义、未来即量子",
+          "label_en": "38.23 - The Past as Definition, the Future as Quantum",
+          "href": "../zh/ch38-s23-past-as-definition-and-future-as-quantum.html#sec-ch38-past-as-definition-and-future-as-quantum",
+          "href_en": "../en/ch38-s23-past-as-definition-and-future-as-quantum.html#sec-ch38-past-as-definition-and-future-as-quantum"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
