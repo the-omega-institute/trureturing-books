@@ -56,6 +56,62 @@ The full proof is checked by the Lean kernel.
 
 :::
 
+## The stripe model on the open disk {#sec-ou-cauchy-disk-stripe-fibers}
+
+The spatial compression above uses finitely many Legendre modes. In the frequency model for stripe compression, the open disk cuts each horizontal lattice down to a finite set. For $b>0$, take the band $B_b=\{(\xi_1,v)\in\mathbb R^2:\xi_1^2+v^2<b^2\}$. With the Fourier phase $e^{-iy\cdot\xi}$, the stripe period $T=\pi/2$ gives angular frequency spacing $2\pi/T=4$. Harmonic $j$ multiplies by $e^{4ijy_1}$ and shifts frequencies by $4j$ horizontally. If $4|j|\ge 2b$, the two ends of the shift cannot both lie in the open disk, so only harmonics with $4|j|<2b$ can connect points within the band.
+
+Write each horizontal coordinate uniquely as $u+4j$ with $0\le u<4$ and $j\in\mathbb Z$. For any real $u,v$, let $r(v)=\sqrt{\max\{0,b^2-v^2\}}$. The indices inside the disk form the finite fiber
+
+$$
+\begin{aligned}
+J_b(u,v)
+  &= \{j\in\mathbb Z:(u+4j)^2+v^2<b^2\}\\
+  &= \mathbb Z\cap
+     \left[\left\lfloor\frac{-r(v)-u}{4}\right\rfloor+1,\,
+           \left\lceil\frac{r(v)-u}{4}\right\rceil\right).
+\end{aligned}
+$$
+
+When $|v|<b$, the slice condition is $-r(v)<u+4j<r(v)$. The interval starts at the first integer strictly above the lower bound and excludes the ceiling of the upper bound. A nonempty fiber consists of consecutive integers. At $|v|\ge b$ the fiber is empty.
+
+::: {.corollary #thm-ou-cauchy-disk-stripe-fiber-cap lean="D5/S3/Fourier/DiskStripeFiber.card_fiber_le" title="Upper bound on disk fiber size"}
+
+Let $b>0$. For all $u,v\in\mathbb R$, we have $|J_b(u,v)|\le \lceil b/2\rceil$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-disk-stripe-fiber-cap}
+
+If a fiber has $n\ge1$ indices, its first and last frequencies are $4(n-1)$ apart, strictly less than the slice length $2r(v)\le 2b$. Thus $n-1<b/2$, or equivalently $n\le\lceil b/2\rceil$. In particular, at $b=2m$ for a positive integer $m$, a fiber of size $m+1$ would span the full diameter $2b$. The open boundary rules this out.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
+Every admissible positive size can be realized by the same block of indices throughout a region of parameters.
+
+::: {.corollary #thm-ou-cauchy-disk-stripe-fiber-rectangle lean="D5/S3/Fourier/DiskStripeFiber.exists_rectangle_fiber_eq" title="Fixed index block on an open rectangle"}
+
+Let $b>0$ and let $m$ be a natural number with $1\le m\le\lceil b/2\rceil$. There exist an integer $a$ and real numbers $u_-,u_+,v_-,v_+$ with $0<u_-<u_+<4$ and $-b<v_-<v_+<b$ such that at every point of the open rectangle $(u_-,u_+)\times(v_-,v_+)$,
+
+$$
+J_b(u,v)=\mathbb Z\cap[a,a+m).
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-disk-stripe-fiber-rectangle}
+
+Set $L=2(m-1)$ and denote the midpoint of $L$ and $\min\{b,L+2\}$ by $r_0$. Choose $v_0=\sqrt{b^2-r_0^2}$, $a=-\lfloor m/2\rfloor$, and $s=(m-1)\bmod 2$. Set $\theta=(r_0-L)/2$ and $u_0=2s+\theta$. Then $0<\theta<1$, and the block runs from frequency $-L+\theta$ to $L+\theta$, both strictly inside $(-r_0,r_0)$. The immediate neighbors, four units farther out on each side, lie strictly outside the slice. Continuity preserves these strict inequalities throughout an open rectangle around $(u_0,v_0)$.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
+The open inequality for each index makes the sets of parameters of a given size measurable. The rectangle has Lebesgue area $(u_+-u_-)(v_+-v_-)>0$. Thus the positive fiber sizes are exactly $1,\ldots,\lceil b/2\rceil$, each attained on a set of positive parameter measure. At $b=2m$, this includes the largest size $m$.
+
+The measurable unitary decomposition, the Toeplitz matrices obtained by reindexing the fibers, the stripe operator's spectrum and essential spectrum, and the spectral claims for the Bessel annulus compression remain open for formalization. [Formalization request #2119](https://github.com/the-omega-institute/trureturing-requests/issues/2119)
+
 ## Exact finite Legendre pairing {#sec-ou-cauchy-finite-legendre-pairing}
 
 For $k\ge1$, define the terminating polynomial

@@ -56,6 +56,62 @@ $$
 
 :::
 
+## 开圆盘的条纹模型 {#sec-ou-cauchy-disk-stripe-fibers}
+
+上节的空间压缩使用有限个 Legendre 模态。条纹压缩的频率模型也有有限的索引集，由开圆盘截取横向格点得到。取 $b>0$，频带为 $B_b=\{(\xi_1,v)\in\mathbb R^2:\xi_1^2+v^2<b^2\}$。在 Fourier 相位 $e^{-iy\cdot\xi}$ 的约定下，周期 $T=\pi/2$ 对应的角频率间距为 $2\pi/T=4$。第 $j$ 个谐波 $e^{4ijy_1}$ 将频率沿水平方向平移 $4j$。若 $4|j|\ge 2b$，平移的两端无法同时落在开圆盘内，因此只有 $4|j|<2b$ 的谐波能在盘内连接两点。
+
+将横坐标唯一写成 $u+4j$，其中 $0\le u<4$、$j\in\mathbb Z$。对任意实数 $u,v$，令 $r(v)=\sqrt{\max\{0,b^2-v^2\}}$。落在盘内的指标构成有限纤维
+
+$$
+\begin{aligned}
+J_b(u,v)
+  &= \{j\in\mathbb Z:(u+4j)^2+v^2<b^2\}\\
+  &= \mathbb Z\cap
+     \left[\left\lfloor\frac{-r(v)-u}{4}\right\rfloor+1,\,
+           \left\lceil\frac{r(v)-u}{4}\right\rceil\right).
+\end{aligned}
+$$
+
+当 $|v|<b$ 时，条件是 $-r(v)<u+4j<r(v)$，所以左端取严格大于下界的第一个整数，右端的向上取整值不纳入。非空纤维由连续整数组成。当 $|v|\ge b$ 时纤维为空。
+
+::: {.corollary #thm-ou-cauchy-disk-stripe-fiber-cap lean="D5/S3/Fourier/DiskStripeFiber.card_fiber_le" title="圆盘纤维的大小上界"}
+
+设 $b>0$。对任意 $u,v\in\mathbb R$，有 $|J_b(u,v)|\le \lceil b/2\rceil$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-disk-stripe-fiber-cap}
+
+若纤维有 $n\ge1$ 个指标，首末频率相距 $4(n-1)$，严格小于切片长度 $2r(v)\le 2b$。于是 $n-1<b/2$，等价于 $n\le\lceil b/2\rceil$。特别地，当 $b=2m$ 且 $m$ 为正整数时，大小 $m+1$ 需要跨度恰为直径 $2b$，开边界排除了这种情形。
+
+完整证明由 Lean 内核检查。
+
+:::
+
+每个容许的正整数大小都可在一片参数区域上由同一个指标块实现。
+
+::: {.corollary #thm-ou-cauchy-disk-stripe-fiber-rectangle lean="D5/S3/Fourier/DiskStripeFiber.exists_rectangle_fiber_eq" title="开矩形上的固定指标块"}
+
+设 $b>0$，$m$ 为自然数且 $1\le m\le\lceil b/2\rceil$。存在整数 $a$ 及实数 $u_-,u_+,v_-,v_+$，满足 $0<u_-<u_+<4$ 与 $-b<v_-<v_+<b$，使得在开矩形 $(u_-,u_+)\times(v_-,v_+)$ 的每一点都有
+
+$$
+J_b(u,v)=\mathbb Z\cap[a,a+m).
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-disk-stripe-fiber-rectangle}
+
+令 $L=2(m-1)$，在 $L$ 与 $\min\{b,L+2\}$ 之间取中点 $r_0$。取 $v_0=\sqrt{b^2-r_0^2}$、$a=-\lfloor m/2\rfloor$、$s=(m-1)\bmod 2$。设 $\theta=(r_0-L)/2$，取 $u_0=2s+\theta$。此时 $0<\theta<1$，指标块的首末频率为 $-L+\theta$ 和 $L+\theta$，均严格落在 $(-r_0,r_0)$ 内。左右紧邻的外侧频率各再移四个单位，严格落在切片之外。连续性使这些严格不等式在 $(u_0,v_0)$ 周围的一个开矩形上同时成立。
+
+完整证明由 Lean 内核检查。
+
+:::
+
+由各指标的开不等式可知，固定大小的参数集可测。上述矩形的 Lebesgue 面积为 $(u_+-u_-)(v_+-v_-)>0$，因此正纤维大小恰为 $1,\ldots,\lceil b/2\rceil$，每个大小都在正测度的参数集上出现。这也包括 $b=2m$ 时的最大大小 $m$。
+
+条纹压缩的可测酉分解、纤维重编号后的 Toeplitz 矩阵、条纹算子的谱与本质谱，以及 Bessel 环域压缩的谱结论，仍待形式化。[形式化请求 #2119](https://github.com/the-omega-institute/trureturing-requests/issues/2119)
+
 ## 有限 Legendre 核的精确配对 {#sec-ou-cauchy-finite-legendre-pairing}
 
 当 $k\ge1$ 时，定义截断多项式
