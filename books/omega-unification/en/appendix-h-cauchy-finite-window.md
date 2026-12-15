@@ -233,6 +233,51 @@ This gives $0\le 2-d_\ell\le C\ell\log(e/\ell)$. Near additivity, the defect com
 
 :::
 
+## Coordinates and Differential Intertwining for the Separated Cauchy Kernel {#sec-ou-cauchy-chart-intertwining}
+
+The equal-cut endpoint expansion comes from the separated real Cauchy model. For $a,d,m>0$, the physical kernel is $-2\pi i/(d+x-u+2a)$, with output coordinate $0<u<a$ and input coordinate $0<x<m$. Set $w=d+2a+x$ and use the coordinates $p=2-u/a$ and $y=(w-2a)^{-1}$. The resulting intervals are $(1,2)$ and $((d+m)^{-1},d^{-1})$. Multiplying by $\sqrt a$ on the output side and by $y^{-1}$ on the input side makes the changes of variables unitary on $L^2$. The transformed integral kernel is $-2\pi i\sqrt a\,K_a(p,y)$, where $K_a(p,y)=(1+apy)^{-1}$.
+
+The divergence-form differential expression $D_{P,V}$ acts on a function of $z$ by
+
+$$
+(D_{P,V}f)(z)=(P f')'(z)+V(z)f(z).
+$$
+
+The leading coefficients in the output and input coordinates have four factors each. Together with their respective potentials they are
+
+$$
+\begin{aligned}
+P_{\mathrm{out}}(z)&=(z-1)(z-2)(d+az)(d+m+az),\\
+P_{\mathrm{in}}(z)&=(dz-1)((d+m)z-1)(1+az)(1+2az),\\
+V_{\mathrm{out}}(z)&=a(2d+m)(z-3/4)+2a^2(z-3/4)^2,\\
+V_{\mathrm{in}}(z)&=3a\bigl(d(d+m)z-(2d+m)/4\bigr)\\
+&\quad+a^2\bigl(4d(d+m)z^2-2(2d+m)z+9/8\bigr).
+\end{aligned}
+$$
+
+On the physical rectangle, the same differential expression is transformed into each set of coordinates. Subtracting the scalar $2((2d+m)/4)^2$ in each chart gives the coefficients above with the common factor $d(d+m)$ still present. Dividing both expressions by that factor gives leading coefficients with endpoint factors $(p-1)(p-2)$ and $(y-(d+m)^{-1})(y-d^{-1})$, respectively.
+
+::: {.theorem #thm-ou-cauchy-chart-kernel-intertwining title="Pointwise differential intertwining in normalized Cauchy coordinates" lean="D5/S3/Analytic/Fourier/CauchyDifferentialKernel.chartKernel_intertwines"}
+For all real $a,d,m,p,y$ with $1+apy\ne0$, the following pointwise identity holds.
+
+$$
+\bigl(D_{P_{\mathrm{out}},V_{\mathrm{out}}}K_a(\cdot,y)\bigr)(p)
+=\bigl(D_{P_{\mathrm{in}},V_{\mathrm{in}}}K_a(p,\cdot)\bigr)(y).
+$$
+
+This includes $y=0$, where the denominator is $1$.
+:::
+
+::: {.proof #pf-ou-cauchy-chart-kernel-intertwining}
+With either coordinate fixed, the kernel is the reciprocal of an affine function of the other coordinate. After differentiation, put both sides over $(1+apy)^3$. Substituting the coefficients above gives the same polynomial numerator on both sides.
+
+The full proof is checked by the Lean kernel.
+:::
+
+To pass from the pointwise identity to integral intertwining on the zero-flux domains, the endpoint conditions $P f'\to0$ must eliminate the boundary terms in Green's formula, and the integral operator and its adjoint must each map the source domain into the target domain. Further formalization covers commutation of the output Gram operator on the output domain, invariance of the leading rank-$k$ left singular subspace, and analyticity of its graph over the first $k$ Legendre modes. It also covers the finite banded Riccati recurrence that uniquely determines the graph's Taylor coefficients, the support bound that these coefficients vanish when the degree gap exceeds the Taylor order, and transfer of the comparison to the physical operator. See [formalization request #2084](https://github.com/the-omega-institute/trureturing-requests/issues/2084).
+
+The equal-cut assignment below concerns aperture degrees in the corresponding finite endpoint expansion.
+
 ## Finite Endpoint Assignments at the Equal Cut {#sec-ou-cauchy-endpoint-assignment}
 
 In the separated real Cauchy model at the equal cut, we seek the smallest aperture degree among the assignment terms of the finite endpoint expansion.

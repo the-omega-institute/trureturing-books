@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8863d3b3aac636125d63b443c62620fec9ed58da",
-  "pinned_at": "2026-12-15T11:14:50Z",
+  "commit": "8eba2237dfd06021ec9ab3377b935d6d476b14f3",
+  "pinned_at": "2026-12-15T12:07:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1961,6 +1961,19 @@
       "statement_id": "sha256:00c29d5c20d15b6b09693ff56c4d2b9467aec0d4119106ba9950af7a769d3ce0",
       "line": 221,
       "signature": "theorem cauchy_corner_trace (a L R : ℝ) (ha : 0 < a) (hL : 0 ≤ L) (hR : 0 ≤ R) : ∃ (hK : MemLp (cornerKernel a L R) 2 volPair) (hT : IsTraceClass (integralKernelOp vol (cornerKernel a L R) hK)), traceNorm (integralKernelOp vol (cornerKernel a L R) hK) hT ≤ 1 / Real.sqrt 2 * Real.sqrt (Real.log (1 + 2 * L / a) * Real.log (1 + 2 * R / a))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyDifferentialKernel.chartKernel_intertwines": {
+      "module": "D5/S3/Analytic/Fourier/CauchyDifferentialKernel",
+      "name": "D5.S3.Analytic.Fourier.CauchyDifferentialKernel.chartKernel_intertwines",
+      "kind": "theorem",
+      "statement_id": "sha256:adaf96d436c06f88b797c44cc292fcea1a01c7add238d13e590db8af38b96113",
+      "line": 61,
+      "signature": "theorem chartKernel_intertwines {a d m p y : ℝ} (hden : 1 + a * p * y ≠ 0) : let outputP",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
