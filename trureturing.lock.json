@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6252a3851b8a7008f61f635dfb3695b1132c98fb",
-  "pinned_at": "2026-12-15T07:33:58Z",
+  "commit": "c7594def7aeb0e51c1fed82d08fd7bb1a8f7aa9d",
+  "pinned_at": "2026-12-15T08:13:59Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3327,6 +3327,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveLimit.strongly_active_branch_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchActiveLimit.strongly_active_branch_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:ad7a81e3f687b19a0802740c632b5770633a961d0b0b55198c847cb0675fb738",
+      "line": 829,
+      "signature": "theorem strongly_active_branch_limit {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement.moving_cap_contact_branches_disagree": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreement.moving_cap_contact_branches_disagree",
@@ -3344,7 +3357,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreementCoefficient.moving_cap_contact_branch_disagreement_coefficient",
       "kind": "theorem",
-      "statement_id": "sha256:fa2367fac1efdbf01508c57cadfd87f4d241195663ef9ffa706b1681f1598489",
+      "statement_id": "sha256:ef814aaa7fa54da9497657dc79af408275ea0f5a2b0b53c0f6ebf36e271d2ab5",
       "line": 802,
       "signature": "theorem moving_cap_contact_branch_disagreement_coefficient : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
@@ -3366,11 +3379,24 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchFiniteLimit.finite_relative_branch_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchFiniteLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchFiniteLimit.finite_relative_branch_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:611ba57cd218f2c66734b86e9616072ad9bf0150629ee55569d27a86bf26ff05",
+      "line": 396,
+      "signature": "theorem finite_relative_branch_limit {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let H",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchJointLimit.nominal_joint_branch_limit": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchJointLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchJointLimit.nominal_joint_branch_limit",
       "kind": "theorem",
-      "statement_id": "sha256:b9bd8babe65405fb659c3515510e8524ef39f1c7a1329d9ca7faf3c461e426ae",
+      "statement_id": "sha256:cb720863cc99d02018aa8285bc93c97d30933135c644a8a0a368c3d5368f033d",
       "line": 648,
       "signature": "theorem nominal_joint_branch_limit {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let A",
       "axioms": [

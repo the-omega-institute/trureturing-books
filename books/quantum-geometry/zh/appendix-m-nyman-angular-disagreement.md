@@ -118,3 +118,51 @@ $$
 :::
 
 联合极限沿用名义偏移 $W=k$。当 $L=0$ 时复现[@thm-app-m-nyman-contact-branch-small-excess]的常数。当超额缩得更快且 $L=+\infty$ 时，常数增为两倍。
+
+## 移动偏移的有限相对速率
+
+让偏移 $W(t)$ 随尺度变化，移动上限为 $c(t)=\rho/(1-tW(t))$。局部接触阈值 $W_*$ 在零点两次连续可微，且 $W_*(0)=k$。对充分接近 $(0,k)$ 的正尺度，Hessian 下确界 $Q$ 可达到，所有极小点共享恢复后的深度对，其中上深度恰在 $W\le W_*(t)$ 时等于 1。
+
+::: {.theorem #thm-app-m-nyman-contact-finite-relative title="接触阈值附近的分歧体积极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchFiniteLimit.finite_relative_branch_limit"}
+固定同一径向根，取权重 $(1,0,t^5)$，并在有符号坐标中取严格门的阈值为实际下确界 $Q$ 加上超额 $s^2t^2$，并记两支门的分歧集为 $E_{t,s^2}$。设 $W(t)\to k$，$s(t)>0$ 且 $s(t)\to0$，并且 $(W(t)-W_*(t))/s(t)\to L\in\mathbb R$。令 $H=5A$、$a=HD/(H+D)$，记 $x_+=\max(0,x)$。对每个最终达到下确界的参考方向，
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,s^2})}{t\,s^3}
+=\frac{8Dk}{G_0}\int_{\{u-v\le L_+,\ Hu^2+Dv^2+2a(-L)_+(v-u)<1\}}|v|\,du\,dv.
+$$
+体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+以实际极小深度为中心，取 $(r,q)=(r_*,q_*)+s(u,v)$。深度间隙 $(q_*-r_*)/s$ 趋于 $L_+$，接触乘子 $\mu/s$ 趋于 $2a(-L)_+$。这两个估计对应同一个阈值，因为两处的活跃条件都由实际极小点的上深度等于 1 确定。互补条件 $\mu(q_*-r_*)=0$ 将乘子项化为 $\mu s(v-u)$。混合项的中心化差商除以 $t^2s$ 后趋于 $2Dkv$。在该区域内，精确反射切片的宽度除以 $ts$ 后趋于 $8Dk|v|/G_0$，深度换元再给出面积因子 $s^2$。统一有界的深度支撑和归一化切片宽度保证支配收敛。
+
+完整证明由 Lean 内核检查。
+:::
+
+当 $L=0$ 时，积分区域是半椭圆，复现[@thm-app-m-nyman-contact-joint-branch-limit] 中的相应常数。有限 $L>0$ 使截线外移，有限 $L<0$ 则使接触乘子收缩可行侧的次水平区域。
+
+## 移动偏移远低于接触阈值时的分歧体积
+
+当偏移在接触阈值下方，且回撤远大于 $s$ 时，极小点沿约束边界滑动，法向厚度也需要重新缩放。
+
+::: {.theorem #thm-app-m-nyman-contact-strongly-active title="强活跃区的分歧体积极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveLimit.strongly_active_branch_limit"}
+沿用同一径向根、权重 $(1,0,t^5)$ 和有符号坐标中的 $E_{t,\varepsilon}$。让 $W(t)\to k$，$s(t)=\sqrt{\varepsilon(t)}>0$ 趋于零，并令 $d(t)=W_*(t)-W(t)$。若 $d(t)/s(t)\to+\infty$，则对每个最终达到下确界的参考方向，令 $H=5A$，有
+$$
+\lim_{t\downarrow0}\frac{d(t)\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^4}
+=\frac{2k}{G_0H}.
+$$
+这里的体积取自有符号坐标的勒贝格测度。
+:::
+
+::: proof
+最终 $d>0$，所以缩放深度的极小点满足 $r_*=q_*$。令 $a=HD/(H+D)$，接触乘子满足 $\mu/d\to 2a$。取 $r=r_*+su$、$q=q_*+su+(s^2/d)z$，深度换元的面积因子为 $s^3/d$，深度可行条件为 $z\ge0$。参考方向的 Hessian 超额除以 $t^2s^2$ 后趋于 $(H+D)u^2+2az$。旋转后的混合项在参考深度为零，除以 $t^2s$ 后趋于 $2Dku$。
+
+在 $z\ge0$ 且 $(H+D)u^2+2az<1$ 时，精确反射切片的宽度除以 $ts$ 后趋于 $8Dk|u|/G_0$。在该区域闭包外，极限为零。边界的面积为零。两支门的接受条件给出同一个有界支撑，混合项的一致估计给出切片宽度的可积上界。由支配收敛，极限为
+$$
+\frac{8Dk}{G_0}\int_{\{z\ge0,\ (H+D)u^2+2az<1\}} |u|\,du\,dz
+=\frac{2k}{G_0H}.
+$$
+
+完整证明由 Lean 内核检查。
+:::
+
+这里的法向尺度 $s^2/d$ 小于切向尺度 $s$。当 $d/s$ 保持有限时，截线和乘子的效应由[@thm-app-m-nyman-contact-finite-relative]给出。

@@ -118,3 +118,51 @@ The full proof is checked by the Lean kernel.
 :::
 
 The joint result uses the nominal offset $W=k$. Along rates with $L=0$ it recovers the constant from [@thm-app-m-nyman-contact-branch-small-excess], while the faster-shrinking-excess regime with $L=+\infty$ gives twice that constant.
+
+## Finite relative rates for the moving offset
+
+Let the offset $W(t)$ vary with scale, giving the moving cap $c(t)=\rho/(1-tW(t))$. The local contact threshold $W_*$ is twice continuously differentiable at zero and satisfies $W_*(0)=k$. For positive scales sufficiently near $(0,k)$, the Hessian infimum $Q$ is attained. All minimizers share the same restored depth pair, whose upper depth equals 1 exactly when $W\le W_*(t)$.
+
+::: {.theorem #thm-app-m-nyman-contact-finite-relative title="Disagreement volume at a finite relative contact rate" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchFiniteLimit.finite_relative_branch_limit"}
+Fix the same radial root and weights $(1,0,t^5)$. Let $E_{t,s^2}$ be the disagreement set of the two strict gates at threshold $Q+s^2t^2$ in signed coordinates. Suppose $W(t)\to k$, $s(t)>0$, $s(t)\to0$, and $(W(t)-W_*(t))/s(t)\to L\in\mathbb R$. Write $H=5A$, $a=HD/(H+D)$, and $x_+=\max(0,x)$. For every eventually attaining reference direction,
+$$
+\lim_{t\downarrow0}\frac{\operatorname{vol}(E_{t,s^2})}{t\,s^3}
+=\frac{8Dk}{G_0}\int_{\{u-v\le L_+,\ Hu^2+Dv^2+2a(-L)_+(v-u)<1\}}|v|\,du,dv.
+$$
+Volume means Lebesgue measure in the signed chart.
+:::
+
+::: proof
+Center at the actual minimizing depth and set $(r,q)=(r_*,q_*)+s(u,v)$. The rescaled gap $(q_*-r_*)/s$ tends to $L_+$ and the rescaled contact multiplier $\mu/s$ tends to $2a(-L)_+$. The two estimates use the same threshold because each characterizes contact by the upper depth of the actual minimizer equaling 1. Complementarity $\mu(q_*-r_*)=0$ reduces the multiplier term to $\mu s(v-u)$. The centered change in the mixed entry divided by $t^2s$ tends to $2Dkv$. Away from the null cut line and energy boundary, the exact reflected slice width divided by $ts$ tends to $8Dk|v|/G_0$ inside the region and to zero outside. The depth change of variables contributes $s^2$. Uniform bounds on the rescaled depth support and normalized slice width give dominated convergence.
+
+The full proof is checked by the Lean kernel.
+:::
+
+At $L=0$ the region is the half ellipse and recovers the corresponding constant in [@thm-app-m-nyman-contact-joint-branch-limit]. A finite $L>0$ moves the cut outward. For finite $L<0$ the contact multiplier shrinks the sublevel set on the feasible side.
+
+## Disagreement volume far below the moving contact threshold
+
+Below the contact threshold, a setback much larger than $s$ makes the normal thickness shrink on its own scale.
+
+::: {.theorem #thm-app-m-nyman-contact-strongly-active title="Disagreement volume in the strongly active regime" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveLimit.strongly_active_branch_limit"}
+Keep the same radial root, weights $(1,0,t^5)$ and event $E_{t,\varepsilon}$ in signed coordinates. Let $W(t)\to k$ and $s(t)=\sqrt{\varepsilon(t)}>0$ tend to zero, and put $d(t)=W_*(t)-W(t)$. If $d(t)/s(t)\to+\infty$, then for every eventually attaining reference direction, with $H=5A$,
+$$
+\lim_{t\downarrow0}\frac{d(t)\operatorname{vol}(E_{t,\varepsilon(t)})}{t\,s(t)^4}
+=\frac{2k}{G_0H}.
+$$
+The volume uses Lebesgue measure in the signed coordinates.
+:::
+
+::: proof
+Eventually $d>0$, so the minimizing scaled depths satisfy $r_*=q_*$. Put $a=HD/(H+D)$. The contact multiplier satisfies $\mu/d\to2a$. Use $r=r_*+su$ and $q=q_*+su+(s^2/d)z$. The area factor is $s^3/d$ and feasibility is $z\ge0$. The Hessian excess in the reference direction divided by $t^2s^2$ tends to $(H+D)u^2+2az$. The rotated mixed entry vanishes at the reference depth and tends to $2Dku$ after division by $t^2s$.
+
+For $z\ge0$ and $(H+D)u^2+2az<1$, the exact reflected slice width divided by $ts$ tends to $8Dk|u|/G_0$. Outside the closure of this region it tends to zero. The boundary has area zero. The accepting gates give a common bounded support and the uniform mixed-entry estimate gives an integrable bound on the widths. Dominated convergence gives
+$$
+\frac{8Dk}{G_0}\int_{\{z\ge0,\ (H+D)u^2+2az<1\}} |u|\,du\,dz
+=\frac{2k}{G_0H}.
+$$
+
+The full proof is checked by the Lean kernel.
+:::
+
+The normal scale $s^2/d$ is smaller than the tangential scale $s$. The finite-rate limit in [@thm-app-m-nyman-contact-finite-relative] describes the regime where $d/s$ stays finite.
