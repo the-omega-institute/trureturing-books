@@ -1,0 +1,212 @@
+# The Exact Short-Window Waist Arc Cost
+
+The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length.
+
+## The minimum {#sec-waist-length-optimum}
+
+`ARGUED` Let $W$ be a finite word in the original 64 bilateral Hurwitz letters with signed unit imaginary vertices $q_0,\dots,q_J$. Each arc is strictly acute and nonconstant. Define
+$$
+D(W)=1-q_0\cdot q_J,\qquad L(W)=\rho_0\sum_{j=1}^J\arccos(q_{j-1}\cdot q_j),\qquad \rho_0=(\sqrt2-1)/2.
+$$
+The same arc length is charged when several letters occur at one station timestamp. [Joint gate and arc budgets](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources)
+
+For $D(W)>0$, the infimum of $L(W)/(\rho_0D(W))$ is $G(t_*)/(1+t_*)$, where
+$$
+G(t)=\arccos\sqrt{t(1-t)}+\arccos(1-t),\qquad
+(1+t_*)G'(t_*)=G(t_*),\qquad \tfrac12<t_*<1.
+$$
+There is a unique root in this interval. The normalized infimum is approximately $1.3857230802$ at $t_*\approx0.6309201240$. The word $(462,546)$ realizes the infimum on the real launch $-\sqrt{1-t_*}\,j+\sqrt{t_*}\,k$. Guarded even-norm integer seeds give the same infimum.
+
+The scalar row of a bilateral operator $q\mapsto Uq\bar V$ is $\bar U V$. When $\bar U V\ne\pm1$, the condition that a prefix sends an imaginary input to the waist puts the input on one of three coordinate planes or four unoriented sign planes $\pm x\pm y\pm z=0$. Indeed, the signed Hurwitz units other than $\pm1$ are the six signed coordinate units and the sixteen half-entry units. This divides the analysis into the coordinate planes, the parts of the sign planes with all coordinates nonzero, and the complement. In these cases there are at most 24 possible waist vertices for any one launch. Deleting the subword between repeated vertices preserves the endpoints and weakly decreases both costs. The joint budget calculation therefore needs at most 23 letters per word. [Bilateral group and grades](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-groups)
+
+## Launches on a coordinate plane {#sec-waist-coordinate-planes}
+
+### The acute graph for unequal magnitudes
+
+The signed coordinate permutations of determinant one on imaginary space extend to quaternion automorphisms, permute the original alphabet and preserve the mod-four guard. We may arrange the signed unit launch as $(a,b,0)$ with $0<a<b$, $a^2+b^2=1$ and $b^2=t$. At an imaginary state with unequal nonzero magnitudes $a,b$, a half-entry bilateral matrix cannot keep the scalar coordinate zero, since the two scalar terms have magnitudes $a/2,b/2$. The other bilateral matrices are signed permutations because all four columns have ternary grade zero. They preserve the magnitude pattern. This establishes the same restriction at each successive gate. [Bilateral algebra and grades](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-groups)
+
+The original signed permutation matrices are exactly the signed 3-cycles of the four coordinates with positive sign on the fixed coordinate and an even number of sign changes on the cycle. Each original letter cubes to the identity, and each signed permutation letter is nonidentity. This forces the stated form. There are $4\cdot2\cdot4=32$ such distinct matrices, equal to the number of original equal-grade letters. Thus the graph of actual acute edges can be evaluated by their permutations and signs alone.
+
+The graph has the 24 states consisting of one $\pm a$, one $\pm b$ and a zero. Distinct adjacent states have different coordinate support pairs. A 3-cycle among the imaginary coordinates changes both occupied positions. One involving the scalar coordinate changes the position of just one of the two occupied coordinates if the output remains imaginary. Since a sign choice has to give positive overlap on the common occupied coordinate, the only possible edge angles are
+$$
+f=\arccos\sqrt{t(1-t)},\qquad g=\arccos(1-t),\qquad h=\arccos t.
+$$
+The $f$ and $g$ steps move the larger coordinate, and the $h$ steps retain its position and sign. We have $g\ge f\ge\pi/3$ and $f+h\ge\pi/2\ge g$. The last inequality follows from $\sqrt{1-t^2}\ge\sqrt{t(1-t)}$.
+
+A ratio below $4\pi/9$ needs endpoint overlap below $-1/2$. For angles at most $2\pi/3$, the spherical triangle bound gives length per deficit at least $4\pi/9$, since the derivative of $\theta/(1-\cos\theta)$ has the sign of $\tan(\theta/2)-\theta$, which first decreases, then increases and is still negative at $2\pi/3$. Also, three or more steps of types $f,g$ cost at least $\pi$, and $D\le2$. Between two successive steps of these types, fixing the larger coordinate gives the complete bipartite graph on the two choices of small-coordinate sign on each of the other two axes. This graph has diameter two. We can replace any run of $h$ steps by at most two, preserving its endpoints. It suffices therefore to compare paths with at most two steps of types $f,g$ combined and at most six of type $h$.
+
+The only target patterns with overlap below $-1/2$ appear in the table. An angle count is ordered as $(n_f,n_g,n_h)$. Each row contains the componentwise minimal counts with $n_f+n_g\le2$ and $n_h\le6$. The two signs of the moved small coordinate in the third row give the same list.
+
+| Target from $(a,b,0)$ | Endpoint deficit | Minimal counts |
+|---|---:|---|
+| $(-a,-b,0)$ | $2$ | $(1,1,1),(2,0,2),(0,2,2)$ |
+| $(a,-b,0)$ | $2t$ | $(2,0,0),(0,2,0),(1,1,1)$ |
+| $(0,-b,\pm a)$ | $1+t$ | $(1,1,0),(2,0,1),(0,2,1)$ |
+| $(-b,-a,0)$ | $1+2\sqrt{t(1-t)}$ | $(0,2,1),(2,0,1),(0,1,2),(1,0,3)$ |
+
+To construct the table, use the symbolic labels $a=1,b=2$. For every state, prepend a zero scalar coordinate and apply the 32 specified signed cycles. Discard any successor with nonzero scalar coordinate or identical state. There is one common supported position. If the product of its labels is negative discard the edge. Otherwise a product of $2,1,4$ labels the edge by $f,g,h$ respectively. Begin at $((1,2,0),0,0,0)$. Repeatedly add reachable state-count tuples by incrementing the edge count until no new tuple in the indicated count bounds arises. Retain a count vector for a target exactly when no different count vector for that target is coordinatewise smaller. These instructions use finite integer comparisons and give the displayed table.
+
+### Comparing the four target types
+
+The antipodal target costs at least $\pi$ by the spherical triangle inequality. The retained-small-coordinate target $(a,-b,0)$ requires $t>3/4$ to qualify and costs at least $2f$ by the table and $g\ge f$. On $[3/4,1)$, $f/t>4\pi/9$. In fact $f$ is convex there, and at $t=9/10$ we have $f>63/50$ and $139/100<f'<141/100$. The value bound follows by evaluating the degree-six lower cosine polynomial at $63/50$, which gives a value greater than $3/10$. The derivative is $40/(3\sqrt{91})$ and the two bounds follow by squaring. The two resulting tangent lower bounds, with slopes $141/100$ on $[3/4,9/10]$ and $139/100$ on $[9/10,1]$, are both greater than $(88/63)t$ at their interval endpoints. Since they are affine on each interval and $4\pi/9<88/63$, the claim follows.
+
+For the swapped negative target, the minimal cost is at least $\min(2f+h,g+2h)$, since $g\ge f$ and $f+h\ge g$. If $t\le3/4$, then $h\ge\arccos(3/4)>2\pi/9$, giving $2f+h>8\pi/9$. The strict bound for $\arccos(3/4)$ uses $\cos(2\pi/9)\ge1-(2\pi/9)^2/2>3/4$ from $\pi<22/7$. If $t\ge3/4$, then $2f+h\ge5\pi/6$ and $(4\pi/9)(1+2\sqrt{t(1-t)})\le(4\pi/9)(1+\sqrt3/2)<5\pi/6$. To bound $g+2h$, put $x=\sqrt{1-t}$. We have $\arcsin(x^2)\le(\pi/3)x^2$ by convexity on $[0,1/2]$, $\arccos(1-x^2)\ge\sqrt2x$, and $\sqrt{1-x^2}\le1-x^2/2$. Consequently
+$$
+g+2h-\frac{4\pi}{9}\bigl(1+2x\sqrt{1-x^2}\bigr)
+\ \ge\ \frac{\pi}{18}+\left(2\sqrt2-\frac{8\pi}{9}\right)x-\frac{\pi x^2}{3}+\frac{4\pi x^3}{9}>0.
+$$
+The linear coefficient is positive and the last two terms sum to at least $-\pi/36$ for $x\ge0$, with minimum at $x=1/2$.
+
+For the target $(0,-b,\pm a)$ the cost minimum is $f+g$, by the table and the inequalities $g\ge f$ and $f+h\ge g$. Rotating the coordinate representation of the launch, this is the word $(462,546)$ from $-aj+bk$, with successive integer formulas $-ai-bj$ and $-ai-bk$. They give the two angle values $f,g$ and $D=1+t$. This yields the minimum below $4\pi/9$.
+
+### The unique minimum and the exceptional directions
+
+At $t=1/2$ the last ratio equals $4\pi/9$, and $(1+t)G'(t)-G(t)=\sqrt3-2\pi/3<0$. At $t\uparrow1$ this difference tends to $+\infty$. It is strictly increasing because $G''>0$ on $[1/2,1)$. To see this, write $s=\sqrt{t(1-t)}$ and calculate
+$$
+(\arccos s)''=\frac{1-2s^2+4s^4}{4s^3(1-s^2)^{3/2}},
+\qquad
+(\arccos(1-t))''=-\frac{1-t}{[t(2-t)]^{3/2}}.
+$$
+After multiplying by $t^{3/2}$ the first is at least $3/[16(1-t)^{3/2}]\ge3\sqrt2/8>1/2$. The magnitude of the second after multiplication is at most $1/2$. This proves the unique minimum.
+
+On a coordinate axis the signed waist vertices in the orbit are basis units, so there are no nonconstant acute moves. At an intersection with two nonzero coordinates of equal magnitudes, take the numerator with two entries $\pm1$, of squared norm two. Signed permutation matrices preserve integrality. The half-entry matrices send a vector with two signed unit entries to an integer vector because each output is a sum of two signed halves. The norm stays two at every step, so at most twelve signed pure imaginary vertices can occur. Every acute step has overlap $1/2$, hence angle $\pi/3$. One step has $D=1/2$, two steps have $D\le3/2$, and three or more have angle sum at least $\pi$. Their ratios are all at least $4\pi/9$. Finally, along the displayed two-letter word rational ratios $b/a$ give a dense set of $t$ and integral prefixes after rescaling the seed. This proves equality of the real and guarded infima.
+
+## Launches on a sign plane {#sec-waist-sign-planes}
+
+### The 24-state graph
+
+Signed coordinate permutations of positive determinant act by quaternion automorphisms on imaginary coordinates, preserving the alphabet and its guard. Global sign reversal commutes with every letter. We may therefore take the input proportional to
+$$
+q(t)=(t,1,-1-t),\qquad 0<t\le1,\qquad \|q(t)\|^2=P(t)=2(t^2+t+1).
+$$
+The launch lies on just one of the seven possible planes. Indeed an intersection with a coordinate or second sign plane would have a zero coordinate. The scalar row $\bar UV$ of a compatible bilateral prefix must therefore be $\pm1$ or one of the four $(\epsilon+\eta(i+j+k))/2$ with $\epsilon,\eta\in\{-1,1\}$. There are 12 possible operators per row in the signed bilateral group. Every compatible prefix sends the whole plane into the waist. The order-three pointwise stabilizer of this plane given by $q\mapsto uqu$, $u=(1+i+j+k)/2$, leaves at most $72/3=24$ distinct restrictions under right multiplication. The 24 signed even permutations of imaginary coordinates are restrictions of the full-waist maps $\pm\operatorname{Ad}(T)$, where $T$ is the group of 24 signed Hurwitz units. They are distinct on the plane because the reflection fixing this plane is no signed permutation. These are thus all the restrictions.
+
+Represent a vertex by the pair of integer columns $(v_S,w_S)$ given by applying its signed even permutation $S$ to $(1,0,-1)$ and $(0,1,-1)$ respectively. Its actual unnormalized vector is $v_St+w_S$. Use unsigned permutations $(x,y,z),(z,x,y),(y,z,x)$ in that order and within each list the eight lexicographically ordered signings with plus preceding minus. Number labels starting at zero. The launch has label zero. To generate the directed edges, for each vertex and original letter $L(a,b)$ apply it to the two pure imaginary columns. Retain the edge if both images have zero scalar component and identify the two output columns with their unique label. The image of a valid prefix under a valid next letter is another compatible prefix, so it always has one of the labels. This enumeration gives 12 successors at each label with no need to decide acuteness yet. The formulas also give a graph on the whole closed parameter interval $[0,1]$. Its endpoint at zero may be used for enclosures of positive parameters.
+
+An edge from $S$ to $T$ has cosine $n(t)/P(t)$, where $n(t)=(v_St+w_S)\cdot(v_Tt+w_T)$. The endpoint cosine at $T$ is given by the same formula from the launch. All these polynomials have integer coefficients. A strict acute word at a given parameter uses only edges with positive cosine and has length in units of $\rho_0$ equal to the sum of their arccosines. Retaining extra edges with an underestimated cost can only decrease the graph's shortest distance.
+
+### Exact enclosure and comparison
+
+For each $j=0,\ldots,999$, consider $t\in[l,r]=[j/1000,(j+1)/1000]$. For a quadratic $n(t)=At^2+Bt+C$ form the three coefficients
+$$
+n(l),\qquad Alr+B(l+r)/2+C,\qquad n(r)
+$$
+and do the same for $P(t)$. These are the degree-two Bernstein coefficients after the change of variable $t=l+(r-l)s$. The three denominator coefficients are positive. Thus the ratio lies between the minimum and maximum of the three coefficient ratios, since at each point it is a weighted average of the ratios with nonnegative weights proportional to the denominator coefficients times the corresponding basis polynomials.
+
+For a directed edge let $c$ be the upper of its three ratios. Drop the edge if $c\le0$. If $c\ge1$ give it length zero. Otherwise give it integer length $h(c)$, the largest integer $0\le h\le157000$ with
+$$
+P_{10}(h/10^5)\ge c,\qquad
+P_{10}(x)=1-x^2/2+x^4/24-x^6/720+x^8/40320-x^{10}/3628800.
+$$
+The alternating cosine series gives $P_{10}(x)\le\cos x$ on $[0,1.57]$, so $h(c)/10^5$ is a lower bound for any actual acute angle on this interval. If desired, $h(c)$ can be found by integer bisection because $P_{10}$ decreases on that interval. Its derivative is negative for $x>0$ since $1-x^2/6+x^4/120-x^6/5040+x^8/362880>0$ there. Compute shortest distances $d_T$ from label zero with these nonnegative integer lengths, assigning infinity if unreachable. Let $c_T^-$ be the lower coefficient ratio for the endpoint at $T$. Check the rational comparison
+$$
+\frac{d_T}{10^5}-\frac{693}{500}(1-c_T^-)>0
+$$
+for each finite $d_T$ with $1-c_T^->3/2$. If the upper endpoint deficit is at most $3/2$, the spherical triangle inequality gives a ratio at least $4\pi/9>693/500$. In the other cases every actual allowed distance is bounded below by $d_T/10^5$ and every actual endpoint deficit is bounded above by $1-c_T^-$. Thus the checked inequality proves the claim.
+
+There are 4,382 interval-target comparisons. Their minimum difference is $2341418616000/200200200000000>0$, at $j=0$ and labels 10 and 20, where $d_T=209208$ and $c_T^-=-2006002/4004004$. To reproduce the calculation, the 64 original letters are generated by the eight doubled factors $(1,\pm1,\pm1,\pm1)$ on each side. Apply them by integer multiplication on the columns and division by four. Use ordinary shortest paths over the resulting 24 labels, and evaluate the rational comparisons at the endpoints given above. All operations in the check are integer addition, multiplication, rational comparisons and bisection.
+
+### Strict comparison with the coordinate-plane word
+
+At signed integer seed $-6j+8k$ the [guarded two-letter word](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources) has adjacent cosines $12/25$ and $9/25$ and endpoint deficit $41/25$. The degree-eight alternating upper cosine polynomial gives
+$$
+\arccos(12/25)<10702/10000,\qquad \arccos(9/25)<12026/10000.
+$$
+For these two inputs $x$ the rational polynomial $1-x^2/2+x^4/24-x^6/720+x^8/40320$ is strictly below the corresponding cosine target. Thus the angle sum is below $22728/10000<(693/500)(41/25)$. Together with the bound outside the seven planes, this places the global infimum within the coordinate-plane class.
+
+## Launches outside the seven planes {#sec-waist-generic}
+
+The scalar row of a bilateral operator $L(U,V)$ is $\bar U V$. Away from the seven planes, each prefix keeping this launch on the waist has row $\pm1$, and therefore preserves the full waist. Its consecutive quotients also preserve the waist. An original letter with that property has equal factors, since both have scalar part $1/2$. The effective group is the 12-element tetrahedral rotation group, and the letters are its eight rotations of order three. [Original group and grades](appendix-a-native-integer-guard-orbits.md#ou-integer-guard-groups)
+
+A proper signed coordinate permutation of the imaginary coordinates extends to a quaternion automorphism and permutes the original alphabet. Global sign reversal of all states also preserves every step, since the operators are linear. Together these symmetries arrange the launch as $(x,y,z)$ with $0<x\le y\le z$ and $x^2+y^2+z^2=1$. In the tetrahedral group model, move from $gq$ to $g h q$. Right multiplication by any order-three $h$ is an original step, since the acting operator $g h g^{-1}$ is another original diagonal letter. Its common length in units of $\rho_0$ is $\arccos(q\cdot hq)$, independent of $g$. For an axis $(\pm1,\pm1,\pm1)/\sqrt3$ the cosine is $[(\pm x\pm y\pm z)^2-1]/2$. Acuteness therefore requires the absolute signed sum to exceed $1$.
+
+Up to overall sign there are four sums $x+y+z$, $-x+y+z$, $x-y+z$, $x+y-z$. The last two cannot be acute if the second is below the threshold, since $|x+y-z|\le1$ when negative and $x+y-z\le x-y+z\le-x+y+z$. The second and third cannot both exceed $1$ because their sum is $2z\le2$. Thus there are at most two acute axes. If both exist they are $(1,1,1)$ and $(1,-1,-1)$ up to an overall sign. Put
+$$
+A=yz+x(y+z),\qquad B=yz-x(y+z),\qquad
+\theta_1=\arccos A,\quad \theta_2=\arccos B,\quad 0<\theta_1\le\theta_2<\pi/2 .
+$$
+A word with endpoint angle at most $2\pi/3$ has ratio at least $4\pi/9$ by the spherical triangle inequality and the derivative of $\theta/(1-\cos\theta)$. A larger endpoint angle in the tetrahedral group can arise only from a half-turn. With one acute axis the reachable cyclic group contains no half-turn. With both axes, a word reaching a half-turn uses at least one letter from each, since one axis alone has order three. Thus its cost is at least $\theta_1+\theta_2$. The half-turn about the first coordinate needs at least three letters. The products of one rotation or its inverse from each of the two axes can have order two only about the second and third coordinates. This follows by multiplying $u=(1+i+j+k)/2$ and $v=(1+i-j-k)/2$ with opposite exponents. The products up to signs in the mixed orders are quaternion units $j,k$. Hence the cost for the first-coordinate half-turn is at least $2\theta_1+\theta_2$.
+
+### Half-turns about the second or third coordinate
+
+For either target the deficit is at most $2(1-y^2)$. If $y\ge1/2$ both endpoint angles are at most $2\pi/3$, so consider $0<y<1/2$. Hold $y$ fixed and let $x$ increase up to the point at which $B=0$, taking $z=\sqrt{1-x^2-y^2}$. This boundary is unique because $y+z-x$ is strictly decreasing, starts above $1$, and is below $1$ by $x=y$. At the boundary,
+$$
+z=\frac{1-y+\sqrt{1+2y-3y^2}}2 .
+$$
+The sum $\theta_1+\theta_2$ is nonincreasing as $x$ increases on this interval. To see this on its interior, use the expressions $A=((y+z+x)^2-1)/2$ and $B=((y+z-x)^2-1)/2$. Differentiation and squaring the positive factors shows that the derivative is nonpositive precisely when
+$$
+(z-x)^2(1+2A)(1-B^2)-(z+x)^2(1+2B)(1-A^2)\ge0.
+$$
+Using $x^2+y^2+z^2=1$, the left side is
+$$
+-4xy(yz-x^2)\bigl[y^4+2y^3z-yz^3-yz-2z^4+x^2\bigr].
+$$
+Here $yz\ge x^2$. The bracket is negative because $2y^3z\le yz/2$, $y^4+x^2\le5/16$, and $2z^4\ge1/2$. This proves the monotonicity and hence the lower bound $\theta_1+\theta_2\ge\pi-\arcsin(2yz)$ with the boundary value of $z$ above.
+
+The exact inequality
+$$
+\sin\!\left(\frac{\pi}{9}(1+8y^2)\right)>y(1-y+\sqrt{1+2y-3y^2}),\qquad 0\le y\le1/2
+$$
+follows from the first integer interval certificate below. The sine argument is at most $\pi/3$, so this gives $\pi-\arcsin(2yz)>(8\pi/9)(1-y^2)$ as required.
+
+### The half-turn about the first coordinate
+
+For fixed $x$, $A$ and $B$ are largest when $y=z$, by their formulas in terms of the signed sums. The acute condition $y+z-x>1$ forces $x<1/3$, since $y+z\le\sqrt{2(1-x^2)}$. Thus it suffices to compare $2\arccos c_+(x)+\arccos c_-(x)$ with $(8\pi/9)(1-x^2)$, where
+$$
+c_\pm(x)=\frac{1-x^2}{2}\pm x\sqrt{2(1-x^2)},\qquad 0\le x\le1/3.
+$$
+Here $c_+$ is increasing and $c_-$ is decreasing. Indeed, with $w=\sqrt{2(1-x^2)}\ge4/3$ their derivatives are $-x\pm(w-2x^2/w)$, and $w-2x^2/w\ge7/6>x$. The second interval certificate gives the strict comparison on the entire closed interval. These cases prove the stated word bound.
+
+### Reproducing the exact interval certificates
+
+All coefficients and comparisons below are rational. For $v\ge0$ put $k(v)=\lfloor\sqrt{\lfloor 10^{12}v\rfloor}\rfloor$. Then $k(v)/10^6\le\sqrt v<(k(v)+1)/10^6$. One can compute the integer square root by bisection.
+
+- For each $j=0,\ldots,499$ put $l=j/1000,r=(j+1)/1000$ and $R=(223/639)(1+8l^2)$. Compare $R-R^3/6$ to $r[1-l+(k(1+2r-3l^2)+1)/10^6]$. The least positive difference is $7678276629118573/3623848875000000000$ at $j=340$. The left bound uses $\pi>223/71$ and the alternating sine series. The truncated sine expression is increasing up to the largest $R$ used here.
+- For each $j=0,\ldots,999$ put $l=j/3000,r=(j+1)/3000$. Upper bounds for $c_+(r)$ and $c_-(l)$ are $(1-r^2)/2+r(k(2(1-r^2))+1)/10^6$ and $(1-l^2)/2-lk(2(1-l^2))/10^6$. For either upper bound $v$, let $\alpha(v)=n/10000$ with $n$ the largest integer from $0$ to $15700$ such that $1-\alpha(v)^2/2+\alpha(v)^4/24-\alpha(v)^6/720\ge v$. The alternating cosine series gives $\alpha(v)\le\arccos v$. Compare $2\alpha(v_+)+\alpha(v_-)$ to $(176/63)(1-l^2)$, using $\pi<22/7$. The least positive difference is $292433/7875000$ at $j=999$. Monotonicity of $c_+,c_-$ makes the same lower angle bounds valid throughout each interval.
+
+## Expected length in the short-window RH model {#sec-waist-length-rh}
+
+Write $u(x)=1-K(x)/M$ for the normalized RH loss, where $M=K(0)$. Use the short-window hypotheses of the joint budget theorem. For $0<\delta<u(H)$ it gives the feasible upper budget closure $Hr_\delta\mathcal C$, with
+$$
+r_\delta=\max_{0<x\le H}\frac{u(x)-\delta}{x},
+$$
+and $\mathcal C$ the closed upper convex hull of the word budget pairs with $D>1/2$. Taking convex combinations, increasing the budgets and taking the closure all preserve the infimum of the length coordinate. The minimizing two-letter family has $D=1+t_*>1/2$. The infimum of expected length is therefore
+$$
+Hr_\delta\,\rho_0\,\frac{G(t_*)}{1+t_*}
+\ \sim\ \frac{H\rho_0}{2M}\frac{G(t_*)}{1+t_*}\log(1/\delta)
+\quad(\delta\downarrow0).
+$$
+The guarded integer launches give the same infimum through the stationary constructions of the joint budget theorem. [Probability law and short-window cusp](appendix-a-native-rh-stationary-circle-cost.md#sec-rh-waist-gate-resources)
+
+## The joint frontier {#sec-waist-joint-frontier}
+
+Normalize count by $Hr_\delta$ and length by $Hr_\delta\rho_0$. The feasible upper budget closure is the closed convex upper hull of two curves
+$$
+(s,A(s)),\qquad (s,B(s)),\qquad 1\le s\le s_*=\frac2{1+t_*},
+$$
+where
+$$
+A(s)=s\arccos\frac{\sqrt{s-1}}{s},
+\qquad B(s)=\frac s2G(2/s-1).
+$$
+The endpoint $s=1$ is a limit. Both parameters describe two-letter words. From $(a,b,0)$ with $a,b>0$, $a^2+b^2=1$ and $t=b^2$, the word $(65,2145)$ takes the route $(a,b,0)\to(b,0,-a)\to(a,-b,0)$. Its two diagonal letters have sign addresses $(++-;++-)$ and $(+--;+--)$. The cosines are both $ab$ and the endpoint deficit is $2t$. Setting $t=1/s$ gives $A(s)$. The word $(462,546)$ with $t=2/s-1$ gives $B(s)$. Rational slopes yield guarded integer seeds after a common even scaling and are dense in both families.
+
+The word at $t_*$ has the least length ratio of any word. It dominates all words with normalized count at least $s_*$. Every word of three or more letters has $J/D\ge3/2>s_*$. A one-letter word has angle at most $\pi/2$, so its length ratio is at least $\pi/2$, the cost at count one. Any remaining word has two letters and $D>1+t_*>8/5$. To see the last inequality, at $t=3/5$ we have $f'=5/(2\sqrt{114})<1/4$ and $g'=5/\sqrt{21}<11/10$. The degree-six lower cosine polynomial at $9/8$ exceeds $2/5$, so $G(3/5)>\pi/3+9/8>54/25>(8/5)G'(3/5)$. By uniqueness of the stationary point, $t_*>3/5$.
+
+On a coordinate plane, the table of target counts covers $D>8/5$. The antipode cannot occur in two acute steps, and the swapped negative target needs at least three steps. The other two targets give the two curves above. The axis and equal-magnitude launches cannot give $D>8/5$ in two letters. Outside the seven planes the endpoint must be a half-turn. The first axis requires at least three letters, and the third has $D\le4/3$ since $z\ge1/\sqrt3$. The second has $D=2(1-y^2)>8/5$, so $y<1/2$. Its angle sum is at least $\pi-\arcsin(2yz_{\rm boundary})$ by the half-turn calculation. Since $z_{\rm boundary}\le\sqrt{1-y^2}$, this is at least $2\arccos(y\sqrt{1-y^2})$. The curve $A$ has exactly this angle sum at the same deficit.
+
+For a sign-plane launch, take each two-edge path from label zero in the 24-state graph. Let $n_1,n_2$ be its edge cosine numerators and $n_0$ its endpoint cosine numerator, with denominator $P=2(t^2+t+1)$. Any path with $D>8/5$ passes three necessary tests on $[0,1]$.
+$$
+\min(5n_0+3P)<0,\qquad \max n_1>0,\qquad\max n_2>0.
+$$
+Evaluate each quadratic at zero, one and its interior critical point if present. Iterating through the two successor lists and removing duplicate triples up to exchange of $n_1,n_2$ gives
+$$
+\begin{array}{c|cc}
+n_0 & n_1 & n_2\\
+-2t^2-2t & 1-t-t^2 & t^2+3t+1\\
+-t^2-3t-1 & 1-t-t^2 & 2t^2+2t .
+\end{array}
+$$
+Acuteness requires $t^2+t<1$. In the first row $D<3/2$. In the second $D=3/2+t/P<5/3$. Indeed $t/P$ increases on $[0,1]$ and is at most $(\sqrt5-1)/8<1/6$ when $t^2+t\le1$. The two acute cosines sum to $1/2$. By concavity of arccosine on $[0,1]$, their angles sum to at least $\arccos(0)+\arccos(1/2)=5\pi/6$. At the same deficit the curve $A$ has angle sum at most $2\arccos(\sqrt5/6)<5\pi/6$, since $4/5<D/2<5/6$ and $\sqrt5/6>\cos(5\pi/12)$.
+
+Thus a point on one of the two curves has no greater cost in either coordinate than any given word. Both curves belong to the joint closure, so taking their closed convex upper hull gives precisely the joint budget.
