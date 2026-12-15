@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "46dab792ce13c173a602936a98478aee41b36434",
-  "pinned_at": "2026-12-15T12:53:10Z",
+  "commit": "fbe240ce1a8d0851bc74b39cbb6605b4b26f464c",
+  "pinned_at": "2026-12-15T13:25:57Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3643,7 +3643,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactProfileEllipseDeficit.contact_profile_ellipse_deficit",
       "kind": "theorem",
-      "statement_id": "sha256:d0728d1a58e096a89499ddfb5f7e6178ed35aedb62a2d374a733c220fa1dd7b7",
+      "statement_id": "sha256:b8884ecb5a28d5f7a8778ee299197b0d25c5b14aa24737e2a57354eb1130e2f9",
       "line": 229,
       "signature": "theorem contact_profile_ellipse_deficit {H D k G L : ℝ} (hH : 0 < H) (hD : 0 < D) (hG : 0 < G) (hL : 1/√H ≤ L) (hU : L ≤ √(1/H+1/D)) : let C",
       "axioms": [
@@ -3656,9 +3656,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactProfileEllipseDeficit.contact_profile_ellipse_deficit_limit",
       "kind": "theorem",
-      "statement_id": "sha256:d0728d1a58e096a89499ddfb5f7e6178ed35aedb62a2d374a733c220fa1dd7b7",
+      "statement_id": "sha256:b8884ecb5a28d5f7a8778ee299197b0d25c5b14aa24737e2a57354eb1130e2f9",
       "line": 276,
       "signature": "theorem contact_profile_ellipse_deficit_limit {H D k G : ℝ} (hH : 0 < H) (hD : 0 < D) (hG : 0 < G) : let C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseSignChange.contact_profile_sign_change_cubic_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseSignChange",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactProfileEllipseSignChange.contact_profile_sign_change_cubic_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:c423626e0138160404b9a2aaa676d6c2410f9e017fe45cb0005ff6c422197531",
+      "line": 410,
+      "signature": "theorem contact_profile_sign_change_cubic_limit {H D k G : ℝ} (hH : 0 < H) (hD : 0 < D) (hG : 0 < G) : let b",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
