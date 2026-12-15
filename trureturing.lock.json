@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "3bfbc2ace4377c861442a47762d992848c0f4c6a",
-  "pinned_at": "2026-12-15T05:48:14Z",
+  "pinned_at": "2026-12-15T06:47:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1501,6 +1501,19 @@
       "line": 322,
       "signature": "theorem zero_bound {N : ℕ} (a μ : Fin N → ℝ) (hμ : StrictAnti μ) (ha : ∃ i, a i ≠ 0) (Z : Finset ℝ) (hZ : ∀ t ∈ Z, exponentialSum a μ t = 0) : Z.card ≤ (List.ofFn a).signVariations"
     },
+    "D5/S3/Analytic/Fourier/CauchyCompound/FiniteLegendrePairing.scaledKernel_eq_integral": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/FiniteLegendrePairing",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.FiniteLegendrePairing.scaledKernel_eq_integral",
+      "kind": "theorem",
+      "statement_id": "sha256:99cc3ba4719c33025cb682c83242222facddde4949346f19e2035299b1f89a27",
+      "line": 367,
+      "signature": "theorem scaledKernel_eq_integral (n : ℕ) (hn : 0 < n) (x y : ℝ) : ScaledLegendre.scaledKernel n x y = ∫ t in (0 : ℝ)..1, (phi n).eval (t * x) * (phi n).eval (t * y)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.endpoint_tilt_factorization": {
       "module": "D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt",
       "name": "D5.S3.Analytic.Fourier.CauchyCompound.InteriorEndpointTilt.endpoint_tilt_factorization",
@@ -1547,6 +1560,58 @@
       "statement_id": "sha256:448829875a03cbae063548832d59c493cfb4edbd5cdafef1bc97e2755cf1adac",
       "line": 238,
       "signature": "theorem continuedCauchyCompoundOp_leadingEigenvalueProducts : ∃ eigenvalues : ℝ → ℕ → ℝ, (∀ b (hb : b ∈ Set.Icc (-N) N), StrictAnti (eigenvalues b) ∧ (∀ n, 0 < eigenvalues b n ∧ Module.End.HasEigenvalue (continuedCauchyScalarOp hN hm hb).toLinearMap (eigenvalues b n : ℂ)) ∧ (∀ n z, z ∈ spectrum ℂ (continuedCauchyScalarOp hN hm hb) → (∀ j < n, z ≠ (eigenvalues b j : ℂ)) → ‖z‖ ≤ eigenvalues b n) ∧ (∀ k, (spectralRadius ℂ (continuedCauchyCompoundOp k hN hm hb)).toReal = ∏ j ∈ range k, eigenvalues b j)) ∧ (∀ k, 0 < k → StrictConvexOn ℝ (Set.Icc (-N) N) (fun b => Real.log (∏ j ∈ range k, eigenvalue",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.det_replace_last": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.LeftJetVariation.det_replace_last",
+      "kind": "theorem",
+      "statement_id": "sha256:36d3b9df4cc9c42230dac2d273720f6f5dec061df01ce73188674b1e8a8084ef",
+      "line": 110,
+      "signature": "theorem det_replace_last (n : ℕ) (nodes : Fin (n + 1) → ℝ) : ((evaluation nodes).updateCol (Fin.last n) (fun i => jet (n + 1) (nodes i))).det = ((∑ i, nodes i) / ((n : ℝ) + 1) - (((n : ℝ) + 1) ^ 2 - 1) / 3) * (evaluation nodes).det",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.left_midpoint_variation": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.LeftJetVariation.left_midpoint_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:36d3b9df4cc9c42230dac2d273720f6f5dec061df01ce73188674b1e8a8084ef",
+      "line": 241,
+      "signature": "theorem left_midpoint_variation (n : ℕ) (k w : ℝ) (slots : Fin (n + 1) → ℝ) : leftMidpointVariation k w slots = (w / (2 * ((n : ℝ) + 1)) * ∑ i, (rowNode k (slots i) - columnNode k (slots i))) * leftJetBlock k slots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.moving_left_midpoint_derivative": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.LeftJetVariation.moving_left_midpoint_derivative",
+      "kind": "theorem",
+      "statement_id": "sha256:36d3b9df4cc9c42230dac2d273720f6f5dec061df01ce73188674b1e8a8084ef",
+      "line": 317,
+      "signature": "theorem moving_left_midpoint_derivative (n k : ℕ) (w : ℝ) (slots : Fin (n + 1) → ℕ) (hslots : ∀ i, slots i < k) : HasDerivAt (movingLeftMidpointBlock k w slots) (leftMidpointVariation k w (fun i => (slots i : ℝ))) 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation.surviving_left_block_variations": {
+      "module": "D5/S3/Analytic/Fourier/CauchyCompound/LeftJetVariation",
+      "name": "D5.S3.Analytic.Fourier.CauchyCompound.LeftJetVariation.surviving_left_block_variations",
+      "kind": "theorem",
+      "statement_id": "sha256:36d3b9df4cc9c42230dac2d273720f6f5dec061df01ce73188674b1e8a8084ef",
+      "line": 369,
+      "signature": "theorem surviving_left_block_variations (k S w : ℝ) : leftMidpointVariation k w (fun i : Fin 3 => (i.val : ℝ) + 1) = (5 * k * w) * leftJetBlock k (fun i : Fin 3 => (i.val : ℝ) + 1) ∧ leftMidpointVariation k w (fun i : Fin 2 => (i.val : ℝ) + 2) = (6 * k * w) * leftJetBlock k (fun i : Fin 2 => (i.val : ℝ) + 2) ∧ centeredLeftVariation k S w (fun i : Fin 3 => (i.val : ℝ) + 1) = (-18 * S + (2 * k - 3) * w) * leftJetBlock k (fun i : Fin 3 => (i.val : ℝ) + 1) ∧ centeredLeftVariation k S w (fun i : Fin 2 => (i.val : ℝ) + 2) = (-16 * S + (4 * k - 4) * w) * leftJetBlock k (fun i : Fin 2 => (i.val : ℝ) +",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
