@@ -261,6 +261,7 @@
   - [38.19 观察者相对时间、有理纯度亏损熵账本、高阶注意力能量凭证与双重相对性](ch38-s19-observer-relative-time-rational-entropy-and-dual-relativity.md)
   - [38.20 现代 64 位处理器 u64 与 Octarcon-64 四模式零冗余硬件同构：世界算符位板、十代穿喉变焦字、六素数 SWAR 整除器与免溢出旋量 ALU](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)
   - [38.21 五重自指同构与“定义—量子”商余本体论：劳维尔对角不动点棱镜、多项式理想带余折叠、64 = 7 × 8 + 8 非零余核与自举编译器寄生余数检出](ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.md)
+  - [38.22 时空的商余创生机制：互素中国剩余横向空间场、不可交换与辗转求商纵向时间流及恒定被除数相对论守恒](ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
