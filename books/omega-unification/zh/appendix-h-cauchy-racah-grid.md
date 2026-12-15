@@ -232,3 +232,29 @@ $$
 :::
 
 这三个结果适用于有限 Legendre 读出。物理移动窗口的恒等式、联合渐近谱及其余条目仍待形式化。[形式化请求 #2078](https://github.com/the-omega-institute/trureturing-requests/issues/2078)
+
+## 耦合秩一算子束的严格谱比较 {#sec-ou-cauchy-coupled-rank-one-comparison}
+
+若移动截断的有限 Gram 族可化为固定秩一项与带实参数的半正定项之和，就可以逐个比较同一排序位置的特征值。严格性取决于半正定项是否作用在生成秩一项的向量上。例如在 $\mathbb C^2$ 中，取 $a=(1,0)$ 和 $B=\operatorname{diag}(0,1)$，则 $Ba=0$，且 $aa^*+uB$ 的最大特征值在 $0\le u<1$ 时恒为 $1$。
+
+::: {.theorem #thm-ou-cauchy-coupled-rank-one-comparison lean="D5/S3/SpectralTopology/HermitianRankOneStrictMonotonicity.eigenvalue_lt_of_pos" title="耦合秩一算子束的严格特征值比较"}
+
+设 $E$ 是 $n$ 维复内积空间，$a\in E$，$B$ 是 $E$ 上的半正定复线性算子，且 $Ba\ne0$。对 $u\in\mathbb R$，设 $H(u)=aa^*+uB$，其中 $a^*$ 是映射 $z\mapsto za$ 的伴随。将自伴算子 $H(u)$ 的特征值按降序排列，按重数计，从 $0$ 开始编号，记为 $\lambda_k(u)$。固定 $0\le k<n$。若 $s,t\in\mathbb R$ 满足 $s<t$ 且 $\lambda_k(t)>0$，则 $\lambda_k(s)<\lambda_k(t)$。
+
+:::
+
+::: {.proof #pf-ou-cauchy-coupled-rank-one-comparison}
+
+取 $H(s)$ 的前 $k+1$ 个正交归一特征向量张成的子空间，以及 $H(t)$ 的后 $n-k$ 个正交归一特征向量张成的子空间。两者维数之和为 $n+1$，故交中有单位向量 $x$。记 $q_u(x)=\langle x,H(u)x\rangle$。谱展开给出极小极大比较
+
+$$
+\lambda_k(s)\le q_s(x)\le q_t(x)\le\lambda_k(t).
+$$
+
+若两端相等，则 $(t-s)\langle x,Bx\rangle=0$。由于 $t-s>0$ 且 $B$ 半正定，按 $B$ 的特征向量展开即得 $Bx=0$。在第一个子空间中，每个特征值都至少为 $\lambda_k(s)$，而 $q_s(x)=\lambda_k(s)$，故 $x$ 属于 $H(s)$ 的 $\lambda_k(s)$ 特征空间。因此 $aa^*x=H(s)x=\lambda_k(s)x$。共同特征值为正，故 $x$ 是 $a$ 的非零倍数，这与 $Bx=0$ 及 $Ba\ne0$ 矛盾。
+
+完整证明由 Lean 内核检查。
+
+:::
+
+应用于移动截断时，需先在同一内积空间中将所比较的高次子空间 Gram 算子识别为该算子束，其中 $a$ 与 $B$ 固定，并验证 $B$ 半正定及 $Ba\ne0$。届时，只要较大参数处对应排序位置的特征值为正，就得到该位置的严格比较。移动高次子空间的 Gram 识别、特征值的单重性、三次尺度渐近及两模态插入仍是开放步骤。[形式化请求 #2082](https://github.com/the-omega-institute/trureturing-requests/issues/2082)

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e6b7d56fa9559f9bb69902f93f2128ae2324009c",
-  "pinned_at": "2026-12-15T05:16:37Z",
+  "commit": "6252a3851b8a7008f61f635dfb3695b1132c98fb",
+  "pinned_at": "2026-12-15T05:54:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -47412,9 +47412,22 @@
       "module": "D5/S3/SpectralTopology/HermitianEigenvaluePerturbation",
       "name": "D5.S3.SpectralTopology.HermitianEigenvaluePerturbation.abs_eigenvalues0_sub_le_norm",
       "kind": "theorem",
-      "statement_id": "sha256:888cfecc08c39c89cf7934a2b8d35ab93331d2abb433e7fa5e5be379ca32aa11",
+      "statement_id": "sha256:86c1c2284b219c7bbb9f4f84094a28a071f984de16342a35462937491535c06f",
       "line": 309,
       "signature": "theorem abs_eigenvalues0_sub_le_norm {A B : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) (k : Fin (Fintype.card (Fin n))) : |hA.eigenvalues₀ k - hB.eigenvalues₀ k| ≤ ‖Matrix.toEuclideanCLM (n"
+    },
+    "D5/S3/SpectralTopology/HermitianRankOneStrictMonotonicity.eigenvalue_lt_of_pos": {
+      "module": "D5/S3/SpectralTopology/HermitianRankOneStrictMonotonicity",
+      "name": "D5.S3.SpectralTopology.HermitianRankOneStrictMonotonicity.eigenvalue_lt_of_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:3a219ac2d68657b46c6067072d2f1d5d152d8cad1f42dfce21aecb571cf9a3a0",
+      "line": 121,
+      "signature": "theorem eigenvalue_lt_of_pos (a : E) (hB : B.IsPositive) (hBa : B a ≠ 0) (hn : finrank ℂ E = n) (k : Fin n) {s t : ℝ} (hst : s < t) (hpos : 0 < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k) : ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (s : ℂ) = (s : ℂ)))).eigenvalues hn k < ((InnerProductSpace.isSymmetric_rankOne_self a).add (hB.isSymmetric.smul (by simp : star (t : ℂ) = (t : ℂ)))).eigenvalues hn k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/StatisticalMechanics/ZTwoHighTemperatureExpansion.sum_sgn_mul_prod_one_add_eq": {
       "module": "D5/S3/StatisticalMechanics/ZTwoHighTemperatureExpansion",
