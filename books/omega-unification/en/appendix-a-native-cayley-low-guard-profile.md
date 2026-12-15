@@ -586,6 +586,48 @@ A chart where the first term reaches $\epsilon$ cannot contain a reduced minimiz
 
 All $98304$ chart and interval combinations have positive records. The smallest is $9504329286926/10^{15}$ in chart $jki--++$ at $j=123$, where $10^{15}R=3719964708478734$ and $10^{15}U=3710460379191808$. This positive record may be used for $\epsilon$. The certificate includes both error endpoints and gives one common sufficiently small launch range.
 
+### A 40-query lower bound for Class I {#ou-native-cayley-40-query-lower-bound}
+
+For the same Class I menu and sufficiently small positive reduced rational launches, any fixed subset preserving the full minimax gap throughout $0\le\eta\le\rho$ contains at least **40 horizontal queries**. Together with the preceding construction, this gives $40\le N_{\min}\le66$.
+
+Use the codes, charts and 65 deletion tests of the [joint four-cell optimization](#ou-native-cayley-joint-query-bound), and add the 29 tests below. In each row remove $\mathcal C$ from the full horizontal list and evaluate the joint numerator of the surviving queries in the given chart. Every complement still represents the twelve limiting combinations. Both sums in the joint formula have nonnegative label weights, so further deletions only decrease the numerator. Every listed $P$ is below $3/4$, so the full leading gap is strictly positive. If the complement numerator lies below the full minimum $T_*$, the strict first-order deficit rules out every subset missing $\mathcal C$. The inactive queries' leading deficits allow the comparison to include any retained vertical inputs.
+
+| $P$ | Chart | $\mathcal C$ |
+|---:|---|---|
+| $359/480$ | $kij--++$ | AA1, EA0, EB0, GD1 |
+| $57/80$ | $jki+++-$ | AA1, BA1, FE1, GF1, HF1 |
+| $3383/5000$ | $kij+-++$ | AC1, AE1, BC1, BE1, DA1, DB1 |
+| $41/60$ | $jki+++-$ | BA0, GD0, GF0, GF1 |
+| $27/40$ | $jki--+-$ | EC1, ED1, EE1, EF1, FC1, FE1, GB1 |
+| $3383/5000$ | $ikj-++-$ | AC1, AE1, CA0, GB1 |
+| $6767/10000$ | $jik+-++$ | BC1, DD0, DD1, DF0, DF1, GB1 |
+| $41/60$ | $ikj+++-$ | FA1, GB0 |
+| $3383/5000$ | $jik++++$ | AA0, BC0, BE0 |
+| $749999/1000000$ | $ijk--++$ | AD1, CC0, EA0, EC0, EC1, ED0, EE0 |
+| $359/480$ | $kij--++$ | AA0, EA1, EB1, GD0 |
+| $59/80$ | $jki--++$ | EC1, ED1, EE1, EF1, GA1 |
+| $6767/10000$ | $ijk--++$ | CC1, CE1, EA1, EC1, EE1, FA1 |
+| $749999/1000000$ | $kji--++$ | AA0, AB0, EA1, GD0, GD1 |
+| $179/240$ | $kji--+-$ | AA0, AB0, BA0, ED0, EE0, EF0, FF0, GC1, GD1, GE0, GE1, GF1 |
+| $3383/5000$ | $kij+-+-$ | BF0, DA0, DA1, DB0, FA0 |
+| $749999/1000000$ | $jik+++-$ | AB1, BE1, BF0, BF1, FC1, FE1, FF1, HA1 |
+| $749999/1000000$ | $kji--++$ | AA0, AB0, EA1, EC0, EC1 |
+| $119/160$ | $ikj--+-$ | AE0, EA0, EA1, EB0, FA0, GF0, GF1 |
+| $107/160$ | $jik-++-$ | AF1, CC0, CE0 |
+| $179/240$ | $ikj--++$ | AD1, EA1, EB1, GA0 |
+| $331/480$ | $jki+++-$ | BA1, FE1, GF0, GF1 |
+| $2/3$ | $jik-++-$ | AD0, AF0, CC1, CE1 |
+| $3383/5000$ | $jik+-++$ | DD0, DD1, DF0, DF1, GA0, GB0 |
+| $3383/5000$ | $kij+-+-$ | BF1, DA0, DA1, DB1, FA1 |
+| $119/160$ | $ikj--++$ | AD0, AD1, EA1, EB0, EB1 |
+| $3383/5000$ | $jik+-+-$ | BF1, DC1, DE1, GA1, GB1, HA1 |
+| $749999/1000000$ | $jik+++-$ | AB0, BE0, BF0, BF1, FC0, FE0, FF0, HA0 |
+| $3383/5000$ | $jik+-+-$ | BF0, DC0, DC1, DE0, DE1, GA0, GB0 |
+
+With the preceding section's outward rounding to $10^{-15}$ and evaluation order, take the upper endpoint of $W\cdot(h^++h^-)+\gamma|z\cdot(h^+-h^-)|$, divide by 2 and round upward. Subtract this upper bound from the minimum of the full-chart lower endpoints. The lower bounds on the 29 differences are all positive. The smallest is $1724892977405/10^{15}$ in the two rows at $P=3383/5000$ with chart $kij+-+-$.
+
+Add the 29 required sets to the previous 123 requirements and run the joint-bound recursion with budget $39$. Removing duplicates and supersets leaves $128$ sets. The recursion evaluates $2203992$ calls and returns false. The 28 quota groups also give a second search. Each requires one query, and eight have two prescribed labels, giving a minimum of $36$. Distribute the three extra positions among the groups and enumerate the choices meeting each group's local requirements. This gives $2404$ nonempty allocations. Skip a required set if every choice in some group meets it. When only one group can meet a remaining set, discard its choices that miss the set. A set that no group can meet rules out the allocation. After propagation, branch on the smallest domain with more than one choice. All allocations are excluded in $3464$ calls. A smaller feasible selection could be extended to size $39$, so it too is excluded. The finitely many fixed parameters and strict deficits give a common sufficiently small launch range.
+
 ## Uniform approximation of the normalized gap {#ou-native-cayley-low-guard-uniform-gap}
 
 Set $\lambda(r)=\rho r/\kappa$ and $J(r)=g_{\lambda(r)}/d-f(r)$. On the lowest branch the remainder satisfies the uniform difference bound
