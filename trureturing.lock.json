@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8221701e96a92bc7c748c28593e909ea5e7d8cdc",
-  "pinned_at": "2026-12-15T11:18:38Z",
+  "commit": "8863d3b3aac636125d63b443c62620fec9ed58da",
+  "pinned_at": "2026-12-15T11:14:50Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3331,7 +3331,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchActiveLimit.strongly_active_branch_limit",
       "kind": "theorem",
-      "statement_id": "sha256:ad7a81e3f687b19a0802740c632b5770633a961d0b0b55198c847cb0675fb738",
+      "statement_id": "sha256:fba1d26bfc21c9936d7d57f6d0c51c311e8141bae2a50bebe660e2451bc275e3",
       "line": 829,
       "signature": "theorem strongly_active_branch_limit {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let H",
       "axioms": [
@@ -3383,7 +3383,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchFiniteLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchFiniteLimit.finite_relative_branch_limit",
       "kind": "theorem",
-      "statement_id": "sha256:9460be3e0f58075482929b44b373d3136914de6f64afc0b754977a6eb375e88a",
+      "statement_id": "sha256:498d97e69dc2fb5023a9e1a57df3f2d6cc02b18d674187ed63074bb763a639c3",
       "line": 396,
       "signature": "theorem finite_relative_branch_limit {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let H",
       "axioms": [
@@ -3409,7 +3409,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchJointLimit",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchJointLimit.nominal_joint_branch_limit",
       "kind": "theorem",
-      "statement_id": "sha256:570f73daa1241af460827035fe67dd9a38b063b7b4777b8d54d94bc9641f5c5c",
+      "statement_id": "sha256:43c9a235200f329d3518472efad8b709417b6114a663d28a939446bc75817e35",
       "line": 648,
       "signature": "theorem nominal_joint_branch_limit {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let A",
       "axioms": [
@@ -3425,6 +3425,19 @@
       "statement_id": "sha256:f0133a9f0bce737bca1621f115c88288f50c26ef9d46d5c6eaf0e05cd70ee782",
       "line": 483,
       "signature": "theorem moving_cap_branch_disagreement_small_excess : let read (input : ℝ × ℝ × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchUniformProfile.uniform_contact_branch_profile": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchUniformProfile",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchUniformProfile.uniform_contact_branch_profile",
+      "kind": "theorem",
+      "statement_id": "sha256:70bc6262baf9186359284b34196f51be91c47546449dfe7f2db001e906650467",
+      "line": 469,
+      "signature": "theorem uniform_contact_branch_profile {rho : ℝ} (hRoot : anchorRadialNumerator rho = 0) : let H",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
