@@ -363,7 +363,7 @@ $$
 :::
 
 ::: proof
-The active diagonal branch meets the free stationary pair at $d=0$, where the multiplier vanishes. At zero scale, differentiating with respect to the setback contributes $(0,2D)$ to the gradient, while a common-depth displacement with derivative $x$ contributes $(2Hx,2Dx)$. The sum of the two gradient components is zero on the active branch, giving $x=-D/(H+D)$. The mean-value theorem in $d$ then bounds the normalized multiplier by its derivative at $(t,d)=(0,0)$ plus the stated error.
+The active diagonal branch meets the free stationary pair at $d=0$, where the multiplier vanishes. At zero scale, differentiating with respect to the setback contributes $(0,2D)$ to the gradient, while a common-depth displacement with derivative $x$ contributes $(2Hx,2Dx)$. The sum of the two gradient components is zero on the active branch, giving $x=-D/(H+D)$. Thus $\partial_d\mu(0,0)=2D(1+x)=2HD/(H+D)$. Since $\mu(t,0)=0$, the mean-value theorem gives $\mu(t,d)/d=\partial_d\mu(t,d^\prime)$ for some $0<d^\prime<d$. The active branch of $\mu$ has a $C^2$ extension, so differentiability of $\partial_d\mu$ at the origin bounds the absolute difference by $K(t+d)$.
 
 The full proof is checked by the Lean kernel.
 :::
@@ -392,7 +392,7 @@ The localization and reduction put the minimizing depths for nearby offsets in a
 The exact reduction adds $D_0(c,1-tW)=D_0(\rho,1)/(1-tW)^5$ to $t^2$ times the minimized profile. Differentiating this identity and using $W=(1-\rho/c)/t$ gives both formulas.
 :::
 
-This cap variation holds the normalized constraint $r\le q$ fixed and changes the profile and the diagonal curvature. The constraint-relaxation derivative in the preceding theorem holds the profile fixed and varies $r-q\le u$. The cap derivative here applies within the local radial-root regime at fixed positive $t$.
+This cap variation holds the normalized constraint $r\le q$ fixed and changes the profile and the diagonal curvature. The constraint-relaxation derivative [@thm-app-m-nyman-moving-cap-multiplier] holds the profile fixed and varies $r-q\le u$. The cap derivative here applies within the local radial-root regime at fixed positive $t$.
 
 ### Second derivatives at contact
 
