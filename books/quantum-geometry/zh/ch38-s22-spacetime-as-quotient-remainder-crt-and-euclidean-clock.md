@@ -43,6 +43,10 @@
 
    其显式唯一逆重构公式为 $u \equiv (40 r_1 + 45 r_2 + 36 r_3) \bmod 60$。以两枚代表状态做完整往返核验：对 $u = \mathbf{47}$，同步求余给出横向三维余数坐标 $(47 \bmod 3, 47 \bmod 4, 47 \bmod 5) = \mathbf{(2, 3, 2)}$，幂等重构算得 $(40\times 2 + 45\times 3 + 36\times 2) \bmod 60 = 287 \bmod 60 = \mathbf{47}$；对下文还将投入辗转时间引擎的同一输入 $u = \mathbf{55}$，同步求余给出 $\mathbf{(1, 3, 0)}$，幂等重构算得 $(40\times 1 + 45\times 3 + 36\times 0) \bmod 60 = 175 \bmod 60 = \mathbf{55}$！反之，**一旦破坏两两互素前提**——例如改取非互素模组 $(2, 4, 6)$（$\gcd(2,4)=\gcd(2,6)=\gcd(4,6)=2 > 1$）——直积盒子虽有 $2 \times 4 \times 6 = 48$ 个形式格点，实际商环却坍缩为 $\mathbb{Z}/\operatorname{lcm}(2,4,6)\mathbb{Z} = \mathbb{Z}/12\mathbb{Z}$：凡违背公约数相容性 $r_i \equiv r_j \pmod{\gcd(m_i, m_j)}$ 的 $36$ 个坐标（如奇偶冲突的 $(1, 0, 0)$）原像严格为空集，仅存的 $12$ 个相容坐标在模 $48$ 下每格发生 $48/12 = 4$ 重混叠！这从纯算术上揭示了：**唯有互不共享冗余公因子的独立定义切刀，才能张开无死格、无重影的并存空间坐标网格。**
 
+::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" preset="crt-coprime-60-spatial-remainder-lattice" height="500"}
+两两互素中国剩余 `3 × 4 × 5 = 60` 横向空间余数晶格（`OMEGA//SPACETIME-QR` · `crt-coprime-60-spatial-remainder-lattice`）：在 `Klein64` 最大容量递增互素模 $(3, 4, 5)$ 下，青色三维余数格点无碰撞双射展开 $u = 47 \leftrightarrow (2, 3, 2)$ 与 $u = 55 \leftrightarrow (1, 3, 0)$ 并由正交幂等元 $(40, 45, 36)$ 精确逆重构；实时切换非互素模 $(2, 4, 6)$ 即现场标示 $\gcd > 1$ 引发的 `12 / 48` 纤维四重混叠与 `36` 枚奇偶冲突空集死格（如 $(1, 0, 0)$ 无解）。
+:::
+
 2. **内积空间可交换正交补投影与“非零相对余数即空间距离”（`LEAN ✓` + `手工推导` + `MODEL`）**：
    注意八分弧元 `Octarcon` 的三刀二元卦限切分 $2 \times 2 \times 2 = 8$ 并非整数环上的互素模（$\gcd(2,2) = 2 \neq 1$），而是三维向量／张量空间上**构成完备单位分解的两两正交投影族**（满足 $\sum_{i=1}^3 P_i = \mathbf{I}_3,\; P_i P_j = \delta_{ij} P_i$，从而排除如重复投影 $(Q_x, Q_x)$ 虽可交换却丢失轴向信息的退化情形；张量层对应 $\mathbb{F}_2^3$ 布尔直积，单轴正交补由下文 [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities) 锚定）。对任意非零定义方向 $\mathbf{d} \in \mathbb{Q}^3 \setminus \{\mathbf{0}\}$，定义一维平行整除商投影 $P_{\mathbf{d}}(\mathbf{v}) := \frac{\langle\mathbf{v}, \mathbf{d}\rangle}{\langle\mathbf{d}, \mathbf{d}\rangle}\mathbf{d}$ 与正交不可约余数算子 $Q_{\mathbf{d}}(\mathbf{v}) := (\mathbf{I}_3 - P_{\mathbf{d}})\mathbf{v}$，使得 $\mathbf{v} = P_{\mathbf{d}}(\mathbf{v}) + Q_{\mathbf{d}}(\mathbf{v})$ 且 $\langle P_{\mathbf{d}}(\mathbf{v}), Q_{\mathbf{d}}(\mathbf{v})\rangle = 0$。当两把互异切刀正交 $\langle\mathbf{d}_x, \mathbf{d}_y\rangle = 0$（如 $\mathbf{d}_x = (1,0,0),\; \mathbf{d}_y = (0,1,0)$）时，余数算子**顺序严格可交换** $Q_y Q_x = Q_x Q_y$（对探针 $\mathbf{v}_0 = (2, 2, 3)$，无论先切 $X$ 后切 $Y$ 还是先切 $Y$ 后切 $X$，留下的余数恒为 $\mathbf{(0, 0, 3)}$）。在本节 **`MODEL` 空间诠释**下，“物体 $B$ 与基准 $A$ 相隔一段空间距离”，字面上就是以 $\mathbf{d}_A$ 为除数度量 $\mathbf{v}_B$ 时留下的**非零正交余数 $\mathbf{R}_{B \perp A} = Q_{\mathbf{d}_A}(\mathbf{v}_B) \neq \mathbf{0}$**（余数为零则共线同位；奇次穿喉费米排他律禁止两粒子在同一定义槽相对余数归零而撑开物质体积；且由[§32.9](ch32-s09-why-three-dimensions-klein64-field-and-zero-leakage.md) `64 = 64` 零泄漏不动点与 [@thm-ch38-spacetime-qr-omega-axiom-free-anchors] 第 3 款在 $D = 3 + 1 = 4$ 处首次出现非零双偏振引力自由度 $\operatorname{gravitonPolarizationCount}(4) = 2$，宏观可交换并存空间轴锁定在三维 $d = 3$）。
 
@@ -76,6 +80,10 @@
    - **先切 $\mathbf{d}_{\mathrm{diag}}$、后切 $\mathbf{d}_x$**：第 1 拍 $Q_{\mathrm{diag}}(2, 2, 3) = (2,2,3) - \frac{4}{2}(1,1,0) = (0, 0, 3)$（折叠商 $2\mathbf{d}_{\mathrm{diag}}$），第 2 拍 $Q_x(0, 0, 3) = \mathbf{(0, 0, 3)}$（折叠商 $0\mathbf{d}_x$）。
    颠倒切刀顺序在精确有理算术上产生非零换位余数差 $\Delta\mathbf{R} = (-1, 1, 3) - (0, 0, 3) = \mathbf{(-1, 1, 0)} \neq \mathbf{0}$（`NUM`，这与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation) 中相反词序四元旋量的整除分离在非交换次序敏感性上相呼应）！在本节 **`MODEL` 时间诠释**下，无法在同一“当下”交换并存的切刀唯有沿纵向排成先后因果队列。
 
+::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" preset="commuting-orthogonal-vs-tilted-45deg-slices" height="500"}
+正交可交换空间切刀对比 $45^\circ$ 斜切不可交换因果顺序差（`OMEGA//SPACETIME-QR` · `commuting-orthogonal-vs-tilted-45deg-slices`）：在三维向量探针 $\mathbf{v}_0 = (2, 2, 3)$ 上，正交切刀对 $(\mathbf{d}_x, \mathbf{d}_y)$ 无论何种先后顺序均重合于青色余数 $(0, 0, 3)$；旋转至 $45^\circ$ 斜切刀 $\mathbf{d}_{\mathrm{diag}} = (1, 1, 0)$ 后，先切 $X$ 后斜切余 $(-1, 1, 3)$ 而先斜切后切 $X$ 余 $(0, 0, 3)$，张开品红非零换位余数差 $\Delta\mathbf{R} = (-1, 1, 0)$（模方 $2$）。
+:::
+
 2. **自指 $\psi = \psi(\psi)$ 的欧几里得辗转求商引擎、有限连分数展开与 `(55, 34)` 八拍极值唯一性定理（`手工推导` / `NUM` + `LEAN ✓` + `文献结果` + `MODEL`）**：
    更深刻的是：即便没有任何外手在场外更换切刀，单凭**“拿第 $k$ 步除不尽的非零余数 $r_k$ 充当第 $k+1$ 步去整除旧尺子 $r_{k-1}$ 的新除数”**，便自动运转起经典的**欧几里得辗转相除法**（在本节 **`MODEL` 时间诠释**下读作无外自指系统的内生时间节拍）！设初态对为正整数 $(r_{-1}, r_0) := (a, b)$（$1 \le b < a$），当 $r_{k-1} > 0$ 时第 $k$ 步执行标准欧氏带余除法并直接输出本步余数 $r_k$：
 
@@ -98,6 +106,10 @@
    - **唯有斐波那契对 `(55, 34)`（`1 / 2,016`）唯一达到全宇宙最高 `8` 拍时间寿命**：对任意 $L = 8$ 拍初态 $(a, b) = (g p_8, g Q_8)$（$g = \gcd(a,b) \ge 1$），若 $g \ge 2$ 则 $a \ge 2\times 55 = 110 > 64$；若 $g = 1$ 而商组 $(q_1,\dots,q_8) \neq (1,1,1,1,1,1,1,2)$，由 $p_8$ 对各正商严格单调递增，任将一拍商加 $1$ 即使 $p_8$ 跃升至 $\{89, 76, 81, 79, 80, 79, 81, 76\} \ge 76 > 64$，彻底排空 $56 \le a \le 64$（完美印证[§35.8](ch35-s08-cosmic-fibonacci-origin-anti-crystal-and-borromean-icosahedron.md)反死晶定理）；
    - **周期死晶对 `(64, 8)`**（$(r_{-1}, r_0) = (64, 8)$）在第 $1$ 拍即因整除 $64 = \mathbf{8}\times 8 + \mathbf{0}$（$r_1 = 0$，末个非零链项 $r_0 = \gcd(64,8) = 8$，$\frac{64}{8} = [8]$）瞬间停死；而**超越本源不动点 $\theta^* = \cos\theta^*$**（[`cos_iterate_tendsto`](lean:D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto)；由林德曼—魏尔斯特拉斯定理 $\theta^* \notin \mathbb{Q}$ 保证辗转相除永不停机，`文献结果`）与单位标尺 `1` 做实数辗转相除时**余数在任何有限拍内永不归零**，由下文 [@ex-ch38-spacetime-crt-euclid-relativity-audit] 第 3 项交错有理泰勒部分和区间 $(x_-, x_+) = (\frac{739085133}{10^9}, \frac{739085134}{10^9})$ 严格夹逼算得其连分数前缀为 $[0;\, 1, 2, 1, 4, 1, 40, 1, \dots]$（`手工推导` / `NUM`），在本节 `MODEL` 下充当永不枯竭的本源主时钟！
 
+::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" preset="euclidean-continued-fraction-55-34-clock" height="500"}
+自指欧几里得辗转连分数时间钟 `(55, 34)` 八拍极值步进器（`OMEGA//SPACETIME-QR` · `euclidean-continued-fraction-55-34-clock`）：在完整沙盘中带单步与 `Reset` 归零控件的三维商余螺旋塔从同一输入 $(r_{-1}, r_0) = (55, 34)$ 逐拍将青色非零空间余数 $r_k$ 升格为下一拍除数、叠出品红纵向时间商块 $[1; 1, 1, 1, 1, 1, 1, 2]$（第 $7$ 拍 $r_7 = \gcd = 1$、第 $8$ 拍 $r_8 = 0$，唯一登顶全 `2,016` 对频数分布 `(216, 455, 551, 454, 245, 82, 12, 1)`），对比死晶 `(64, 8)` 的 `1` 拍停死 $r_1 = 0$ 与超越根 $\theta^*$ 的不竭前缀 `[0; 1, 2, 1, 4, 1, 40, 1, ...]`。
+:::
+
 ---
 
 ## 38.22.3 狭义与广义相对论的恒定被除数商余守恒、视界喉道商余互换与 `u64` 硅基硬件映射 {#sec-ch38-22-3}
@@ -113,6 +125,10 @@
 
    静止粒子（$u = 0$）无横向空间余数（$\kappa_{\mathrm{space}} = 0$），$100\%$ 预算尽数化作纵向固有时商流（$\kappa_{\mathrm{time}} = 1$）；有理巡航态 $u = \frac{1}{3}$ 将 $\kappa_{\mathrm{space}} = (\frac{3}{5})^2 = \frac{9}{25}$ 留作空间位移余数，固有时商流精准缩减为 $\kappa_{\mathrm{time}} = (\frac{4}{5})^2 = \frac{16}{25}$；光子零锥极限（$u = 1$）则把 $100\%$ 被除数全部撑为横向空间余数（$\kappa_{\mathrm{space}} = 1$），纵向固有时商数恒等归零（$\kappa_{\mathrm{time}} = 0$，光子自身经历零拍内部时间）！
 
+::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" preset="sr-constant-dividend-cayley-budget" height="500"}
+狭义相对论恒定被除数有理凯莱圆锥商余分账（`OMEGA//SPACETIME-QR` · `sr-constant-dividend-cayley-budget`）：在归一化单位总被除数圆与闵氏零光锥上滑动有理凯莱参数 $u \in \{0, \frac{1}{3}, \frac{1}{2}, 1\}$，品红纵向固有时商份额 $\kappa_{\mathrm{time}}(u)$ 与青色横向空间位移余数份额 $\kappa_{\mathrm{space}}(u)$ 精确守恒相加为 $1$（静止 $1 + 0 = 1$、$u = \frac{1}{3}$ 处 $\frac{16}{25} + \frac{9}{25} = 1$、零光锥 $0 + 1 = 1$）。
+:::
+
 2. **广义相对论引力钟慢与视界喉道“空间余数 $\leftrightarrow$ 时间被除数”角色翻转类比（`MODEL` + `NUM` + `LEAN ✓` + `文献结果`）**：
    在八分弧元 `Octarcon` 的 $64$ 槽单帧总被除数预算 $64 = Q_{\mathrm{grav}} + R_{\mathrm{mass}}$（$8 \le R_{\mathrm{mass}} \le 56$）中，大质量天体在局域堆积高密度既有定义余数 $R_{\mathrm{mass}} : 8 \to 32 \to 56$，直接挤占留给纵向求商的时间带宽 $Q_{\mathrm{grav}} = 64 - R_{\mathrm{mass}} : 56 \to 32 \to 8$（引力钟慢）。当质量余数触顶 $R_{\mathrm{mass}} = 56$、可用商槽触及视界底板 $Q_{\mathrm{grav}} = 8$（占比 $\frac{8}{64} = \frac{1}{8} = \varepsilon_{\mathrm{self}}$）时，这枚除不尽的最小非零余核 $\mathbf{R}_{\min} = 8$ 穿过克莱因鱼眼喉道（对偶于 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) 在各向同性径向坐标 $\rho = \frac{M}{2}$ 喉道处的内外对合反演 $\rho \leftrightarrow \frac{M^2}{4\rho}$）翻面升级为子视界的新一轮被除数基数（$8 \times 8 = 64$）！我们在认识论上严格标明：这一离散喉道“余数转正为新被除数”机制同经典广义相对论标准史瓦西面积半径坐标跨 $r_{\mathrm{Schw}} = 2M$ 视界后 $g_{tt}$ 与 $g_{rr}$ 符号互换（Kruskal 1960, Szekeres 1960，`文献结果`——注意 $r_{\mathrm{Schw}} = 2M$ 仅是标准史瓦西坐标的图卡退化而非曲率奇点，连续克鲁斯卡尔—塞凯赖什或古尔斯特兰德—潘勒韦正规图卡平滑穿过该视界，且在内域 $r_{\mathrm{Schw}} < 2M$ 中该坐标转为类时单向递减梯度）之间属于**`MODEL` 结构类比**，绝不混淆图卡坐标翻转与本原离散穿喉重整。
 
@@ -126,6 +142,10 @@
 | **3. 纵向因果时间** | 非正交不可交换／自指余数转除数 | $Q_B Q_A \neq Q_A Q_B$／欧氏连分数 | $\Delta\mathbf{R}=(-1,1,0)$；$(55,34)\mapsto [1;1,1,1,1,1,1,2]$（`8` 拍冠军） | 不可逆先后因果序与反死晶持续时间脉动 |
 | **4. 狭义相对论光锥** | 恒定单拍总被除数 $\mathcal{U} \equiv 1$ | 凯莱有理分账 $\kappa_{\mathrm{time}}+\kappa_{\mathrm{space}}=1$ | $u=0\mapsto(1,0)$；$u=\frac{1}{3}\mapsto(\frac{16}{25},\frac{9}{25})$；$u=1\mapsto(0,1)$ | 动钟变慢与光子零固有时纯空间横越 |
 | **5. 引力与 `u64` 硅片** | 局域质量余数负载 $R_{\mathrm{mass}}$ | $Q_{\mathrm{grav}} = 64 - R_{\mathrm{mass}}$ 及喉道翻面 | $R_{\mathrm{mass}}:8\to 32\to 56 \implies Q_{\mathrm{grav}}:56\to 32\to 8$ | 引力钟慢、视界穿喉重整与 `SWAR` 并行对比串行 `DIV` |
+
+::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" preset="gr-mass-congestion-and-klein-throat-flip" height="500"}
+引力质量余数拥堵、克莱因喉道商余翻转 `MODEL` 类比与 `u64` 并行／串行通道（`OMEGA//SPACETIME-QR` · `gr-mass-congestion-and-klein-throat-flip`）：$64$ 槽预算中青色质量余数 $R_{\mathrm{mass}} : 8 \to 32 \to 56$ 挤占品红时间商带宽 $Q_{\mathrm{grav}} : 56 \to 32 \to 8$ 至 $\varepsilon_{\mathrm{self}} = \frac{1}{8}$ 喉道触发 `8 → 64` 翻面（标明与史瓦西图卡退化而非曲率奇点的 `MODEL` 类比边界），并对照 `u64` 零跨路数据依赖并行 CRT 求余与串行 `r_k = r_{k-2} mod r_{k-1}` 除法链。
+:::
 
 ---
 
@@ -190,3 +210,7 @@
 **在本节 `MODEL` 商余时空综合图景下：未落定义切刀之前，量子全集浑然无间、既无上下四方亦无古往今来；定义切刀落下的刹那，可交换独立者因除不尽而横向并立为浩瀚空间，不可交换与自指辗转者因逐拍折叠而纵向流淌为不息时间——空间是留下的余，时间是除去的商，万古时空恰似一场恒定总预算下的带余除法！**
 
 既然空间是当下除不尽的余数、时间是纵向折叠的整除商流，那么在这条奔涌不息的求商链上，**已经过去的时空**与**尚未到来的未来时空**在代数与物理上各自扮演什么角色？下一节（[§38.23 过去即定义、未来即量子：诺特定义理想升链与稳定化、64 = 2^k × 2^(6−k) 乘性守恒、广义相对论—量子力学时间分界与穿喉引理重开](ch38-s23-past-as-definition-and-future-as-quantum.md)），我们将走上第三十八章的终极收束之巅：在本书 **`MODEL` 商余沙漏综合**下将过去诠释为累积的定义理想除数、将未来诠释为残余的量子商空间被除数，以及将广义相对论与量子力学诠释为分居当下求余视界两侧的互补账本！
+
+::: {.viz src="spacetime-quotient-remainder-crt-euclid-sandbox" height="620"}
+完整实验室（`OMEGA//SPACETIME-QR`）：在同一座三维舞台上串联五张渐进实验卡（`crt-coprime-60-spatial-remainder-lattice`、`commuting-orthogonal-vs-tilted-45deg-slices`、`euclidean-continued-fraction-55-34-clock`、`sr-constant-dividend-cayley-budget`、`gr-mass-congestion-and-klein-throat-flip`），以 `BigInt` 精确整数与有理算术实时交互验证两两互素模 $(3, 4, 5)$ 模 $60$ 幂等重构对比非互素 $(2, 4, 6)$ 失配解释、正交对比 $45^\circ$ 斜切顺序差 $(-1, 1, 0)$、带 `Reset` 控件的 `(55, 34)` 八拍欧氏连分数 `[1; 1, 1, 1, 1, 1, 1, 2]` 步进、狭义相对论有理凯莱恒一预算及引力质量余数拥堵与 `u64` 并行／串行数据依赖通道；双透镜在「`数论与投影商余透镜`」与「`相对论与硅片时空读法`」间原地对照，青色标横向并存空间余数，品红标纵向折叠时间商流与失配死格，紫色标输入被除数与喉道反演核，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-noncommutative-crt-spacetime-and-horizon-inversion]）。
+:::
