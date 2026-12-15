@@ -14542,6 +14542,112 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "lawvere-quotient-remainder-ontology-sandbox",
+      "code": "OMEGA//QUOTIENT-REM",
+      "title": "五重自指与商余本体",
+      "title_en": "Fivefold Self-Reference and the Quotient–Remainder Ontology",
+      "summary": "拖动三维舞台，观察劳维尔对角棱镜的局部不动点、精确多项式商余分解和 64 = 7 × 8 + 8 的正余分裂。逐拍执行装载首字节族中的自吐程序，再用独立双重编译检出可疑编译器的寄生余数。",
+      "summary_en": "Drag through the local fixed points of a Lawvere diagonal prism, exact polynomial division, and the positive-remainder split 64 = 7 × 8 + 8. Step through the self-printing program in the loader-first family, then compare a suspect compiler with an independently rebuilt reference.",
+      "path": "lawvere-quotient-remainder-ontology-sandbox/",
+      "thumbnail": "lawvere-quotient-remainder-ontology-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.21",
+      "presets": [
+        "lawvere-fivefold-self-reference-prism",
+        "polynomial-ideal-quotient-remainder-slicer",
+        "octarcon-shifted-division-64-eq-7x8-plus-8",
+        "reflexive-bytecode-quine-fixed-point-stepper",
+        "thompson-parasitic-residue-vs-ddc-clean-bootstrap"
+      ],
+      "preset_titles": {
+        "lawvere-fivefold-self-reference-prism": {
+          "zh": "劳维尔对角与局部不动点棱镜：对角核 eval(p, p) 与五道定义切面的不动点在 MODEL 层并置，翻转 ¬x 逃出求值表",
+          "en": "Lawvere's diagonal and local fixed-point prism: the diagonal core eval(p, p) set beside the fixed points of five definition slices at MODEL scope, and the flip ¬x escapes the table"
+        },
+        "polynomial-ideal-quotient-remainder-slicer": {
+          "zh": "多项式理想带余切割：对 (2X − 1)、(η³)、(3x³ − 1)、(1) 精确长除 P = Q · D + R，零理想 (0) 无非零除式而不折叠",
+          "en": "Polynomial-ideal slicer: exact long division by (2X − 1), (η³), (3x³ − 1) and (1), P = Q · D + R; the zero ideal (0) has no nonzero divisor and folds nothing"
+        },
+        "octarcon-shifted-division-64-eq-7x8-plus-8": {
+          "zh": "正余移位除法：8 × 8 世界算符分成 56 座非对角桥与 8 个对角槽，对比 64 = 8 × 8 + 0 与 FRACTRAN 65/6",
+          "en": "Shifted division: the 8 × 8 world operator splits into 56 off-diagonal bridges and 8 diagonal slots, against 64 = 8 × 8 + 0 and FRACTRAN 65/6"
+        },
+        "reflexive-bytecode-quine-fixed-point-stepper": {
+          "zh": "两段自引字节码虚拟机逐拍执行：装载首字节族 [0, d, b] 中只有 [0, 99, 99] 吐出自己，失配候选留下余差或长度差",
+          "en": "A two-part self-quoting bytecode VM, step by step: in the loader-first family [0, d, b] only [0, 99, 99] prints itself, and mismatched candidates leave a residual or a length deficit"
+        },
+        "thompson-parasitic-residue-vs-ddc-clean-bootstrap": {
+          "zh": "汤普森木马的寄生不动点对比惠勒 DDC：(64, 404) 自编译不变，独立种子 (1, 0) 两步建出参考核 (64, 0)，坐标差 (0, +404) 检出并拒斥 (64, 404)",
+          "en": "The parasitic fixed point of the Thompson trojan against Wheeler DDC: (64, 404) stays fixed under its own compilation, an independent seed (1, 0) builds the reference (64, 0) in two stages, and the difference (0, +404) detects and rejects (64, 404)"
+        }
+      },
+      "tags": [
+        "劳维尔对角",
+        "不动点",
+        "多项式理想",
+        "正余移位除法",
+        "自吐程序",
+        "异构双重编译"
+      ],
+      "tags_en": [
+        "Lawvere diagonal",
+        "Fixed points",
+        "Polynomial ideals",
+        "Shifted division",
+        "Quine",
+        "Diverse double-compiling"
+      ],
+      "theory": [
+        {
+          "label": "§38.21 · 五重自指与商余本体",
+          "label_en": "38.21 - Fivefold Self-Reference and the Quotient–Remainder Ontology",
+          "href": "../zh/ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.html#sec-ch38-fivefold-self-reference-and-quotient-remainder-ontology",
+          "href_en": "../en/ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.html#sec-ch38-fivefold-self-reference-and-quotient-remainder-ontology"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates"
+        },
+        {
+          "gid": "D5/S0/Computability/CodeFixedPoint.code_fixed_point"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }
