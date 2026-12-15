@@ -7,6 +7,8 @@ K_k(X,Y)=\sum_{i=0}^{k-1}\frac{2i+1}{k^2}\,
 P_i(1-2X/k^2)P_i(1-2Y/k^2).
 $$
 
+The same degree cutoff also fixes the order of the modes in the [endpoint and tilt response](#sec-ou-cauchy-interior-endpoint-tilt).
+
 ## From the tail Gram matrix to the spatial compression {#sec-ou-cauchy-scaled-compression}
 
 Put $u_j(r)=\sqrt{2j+1}\,P_j(1-2r)$ and $c_{k,j}(X)=u_j(X/k^2)/k$ for $0\le j<k$. Then $K_k(X,Y)=\sum_{j<k}c_{k,j}(X)c_{k,j}(Y)$. The tail Gram matrix in the original coordinate and the Gram matrix in the scaled window are
@@ -100,3 +102,133 @@ $$
 $$
 
 For the continuous probability measure on $[0,1]$, the corresponding monic norm follows from the shifted Legendre polynomial $P_n(1-2z)$. It is the same expression with $D_{k,n}$ replaced by one. The ratio of the finite and continuous monic squared norms is $D_{k,n}^2$. This ratio provides the grid normalization for a subsequent comparison of the two window operators.
+
+## Endpoint and tilt in finite Legendre modes {#sec-ou-cauchy-interior-endpoint-tilt}
+
+The Racah grid uses degrees below $k$. The finite response across the cut pairs these degrees with degrees at least $k$. In monic Legendre coordinates on a real interval, each endpoint contributes one outer product, and the tilt is supported at the intersection of the first row and column.
+
+Let $L<U$ be real. For each natural number $s$, write $E_s$ for the upper endpoint value and $N_s$ for the squared norm of the monic mode $p_s$. Here $P_s$ is the Legendre polynomial with $P_s(1)=1$.
+
+$$
+\begin{aligned}
+E_s &= \frac{(U-L)^s}{\binom{2s}{s}},\\
+N_s &= \frac{(U-L)^{2s+1}}{(2s+1)\binom{2s}{s}^2},\\
+p_s(y) &= (-1)^s E_s P_s\!\left(1-2\frac{y-L}{U-L}\right).
+\end{aligned}
+$$
+
+For natural numbers $k,m,n$, the real response matrix $A\in\mathbb R^{m\times n}$ has row degrees $k+i$ for $0\le i<m$ and descending column degrees $d_j=k-1-j$ for $0\le j<n$. Subtraction in the degrees is natural-number subtraction. Write $\langle f,g\rangle_{L,U}=\int_L^U f(y)g(y)\,dy$, let $yp$ denote the function $y\mapsto yp(y)$, and let $\delta_{ab}$ be the Kronecker delta.
+
+We say that $A$ satisfies the normal equations if the following Gram, tilt, and response identities hold for the indicated indices. The first two specify the integrated moments. The third specifies the linear equation for the response.
+
+$$
+\begin{aligned}
+\langle p_{d_\ell},p_{d_j}\rangle_{L,U}
+  &= \delta_{\ell j}N_{d_j} &&(0\le \ell,j<n),\\
+\langle p_{k+i},yp_{d_j}\rangle_{L,U}
+  &= \delta_{i0}\delta_{j0}N_k &&(0\le i<m,\ 0\le j<n),\\
+\sum_{\ell=0}^{n-1} A_{i\ell}\langle p_{d_\ell},p_{d_j}\rangle_{L,U}
+  &= 2U^2 p_{k+i}(U)p_{d_j}(U)\\
+  &\quad -2L^2 p_{k+i}(L)p_{d_j}(L)\\
+  &\quad -\frac{k}{2}\langle p_{k+i},yp_{d_j}\rangle_{L,U}
+     &&(0\le i<m,\ 0\le j<n).
+\end{aligned}
+$$
+
+Define row $i$ of $\mathcal O_m\in\mathbb R^{m\times3}$ and column $j$ of $\mathcal I_n\in\mathbb R^{3\times n}$ by
+
+$$
+\begin{aligned}
+(\mathcal O_m)_{i,:}
+  &= \begin{pmatrix} E_{k+i} & (-1)^iE_{k+i} & \delta_{i0} \end{pmatrix},\\
+(\mathcal I_n)_{:,j}
+  &= \begin{pmatrix}
+        2U^2 E_{d_j}/N_{d_j}\\
+        2L^2(-1)^j E_{d_j}/N_{d_j}\\
+        -\delta_{j0}\dfrac{k}{2}\dfrac{N_k}{N_{k-1}}
+     \end{pmatrix}.
+\end{aligned}
+$$
+
+::: {.theorem #thm-ou-cauchy-endpoint-tilt-factorization lean="D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.endpoint_tilt_factorization" title="Endpoint and tilt factorization of the normal equations"}
+
+Let $L,U\in\mathbb R$ with $L<U$, let $k,m,n$ be natural numbers with $n\le k$, and let $A\in\mathbb R^{m\times n}$ satisfy the normal equations above. Then $A=\mathcal O_m\mathcal I_n$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-endpoint-tilt-factorization}
+
+The Gram identity reduces the left side of the response equation to $A_{ij}N_{d_j}$, where $N_{d_j}>0$. The endpoint values are $p_s(U)=E_s$ and $p_s(L)=(-1)^sE_s$. Since $j<k$, we have $k+i+d_j=2k-1+i-j$, so the lower endpoint contributes the sign $-(-1)^i(-1)^j$. Its minus sign cancels the minus sign before the lower endpoint term. The tilt contributes only at $(0,0)$, where $d_0=k-1$. Dividing each column by $N_{d_j}$ gives the product.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
+The signed hook coefficients also use two basis changes and separate sign and scale factors for rows and columns. Put $\kappa_s=\sqrt{2s+1}\binom{2s}{s}$, the positive leading coefficient of the degree-$s$ orthonormal Legendre polynomial on $(1,2)$. For real square matrices $R\in\mathbb R^{m\times m}$ and $C\in\mathbb R^{n\times n}$, define
+
+$$
+\begin{aligned}
+D_{\mathrm{out}} &= \operatorname{diag}_{0\le i<m}\!\left(\frac{(-1)^i}{\kappa_{k+i}}\right),\\
+D_{\mathrm{in}} &= \operatorname{diag}_{0\le j<n}\!\left((-1)^j\kappa_{d_j}\right),\\
+G_k(R,A,C) &= D_{\mathrm{out}}(RAC)D_{\mathrm{in}}.
+\end{aligned}
+$$
+
+::: {.theorem #thm-ou-cauchy-signed-third-minor lean="D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.signed_third_minor" title="Value and sign of the leading third minor"}
+
+Let $0<L<U$ and let $k\ge3$ be natural. Let $A\in\mathbb R^{3\times3}$ be an initial corner satisfying the normal equations above, with row and column indices $0,1,2$. For any $a,b,c,d,e,f\in\mathbb R$, take the unit lower triangular residual change and unit upper triangular coefficient change
+
+$$
+R=\begin{pmatrix}1&0&0\\a&1&0\\b&c&1\end{pmatrix},
+\qquad
+C=\begin{pmatrix}1&d&e\\0&1&f\\0&0&1\end{pmatrix}.
+$$
+
+Put $G=G_k(R,A,C)$. Then
+
+$$
+\det G
+=-\frac{8kU^2L^2N_k\, E_{k+1}E_{k+2}E_{k-2}E_{k-3}}
+        {N_{k-1}N_{k-2}N_{k-3}}\,
+  \prod_{i=0}^2\frac{\kappa_{k-1-i}}{\kappa_{k+i}}
+<0.
+$$
+
+:::
+
+::: {.proof #pf-ou-cauchy-signed-third-minor}
+
+Expand $\det\mathcal O_3$ along the last column and $\det\mathcal I_3$ along the last row. Each has its sole nonzero entry at index $0$, with positive cofactor sign. The two determinants are
+
+$$
+\begin{aligned}
+\det\mathcal O_3 &= 2E_{k+1}E_{k+2},\\
+\det\mathcal I_3 &=
+ -\frac{4kU^2L^2N_k\,E_{k-2}E_{k-3}}
+        {N_{k-1}N_{k-2}N_{k-3}}.
+\end{aligned}
+$$
+
+Both triangular changes have determinant one. The row and column signs have combined product one, leaving the leading-coefficient ratios. Multiplying these factors by $\det\mathcal O_3\det\mathcal I_3$ gives the formula. Every factor after the minus sign is positive because $0<L<U$ and $k\ge3$.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
+The same moment factors control the rank of a larger rectangular block.
+
+::: {.theorem #thm-ou-cauchy-signed-hooks-rank lean="D5/S3/Analytic/Fourier/CauchyCompound/InteriorEndpointTilt.signed_hooks_rank" title="Rank of a finite signed hook block"}
+
+Let $0<L<U$ and let $k,m,n$ be natural numbers with $3\le m$ and $3\le n\le k$. Let $A\in\mathbb R^{m\times n}$ satisfy the normal equations above. If $R\in\mathbb R^{m\times m}$ and $C\in\mathbb R^{n\times n}$ satisfy $\det R\ne0$ and $\det C\ne0$, then $\operatorname{rank}G_k(R,A,C)=3$.
+
+:::
+
+::: {.proof #pf-ou-cauchy-signed-hooks-rank}
+
+The factorization passes through a three-dimensional space, so $\operatorname{rank}A\le3$. Restricting $A$ to its first three rows and columns gives the submatrix $\mathcal O_3\mathcal I_3$. The two determinants computed above are nonzero, so $\operatorname{rank}A\ge3$. Both signed diagonal matrices and the full matrices $R,C$ are invertible, so the rank stays three.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
+These three results apply to the finite Legendre readout. The physical moving-window identities, the joint asymptotic spectrum, and the remaining criteria are open for formalization. [Formalization request #2078](https://github.com/the-omega-institute/trureturing-requests/issues/2078)
