@@ -53,7 +53,11 @@ $$
 \frac{\beta^4t^2m_1}{12}\operatorname{Re}(\phi_x^\dagger W(U_{xy})\phi_y)+O(\beta^6).
 $$
 
-Here $\beta$ is inverse temperature, $t$ is the hopping coefficient, $m_1$ sums squared Yukawa moduli with color multiplicities, and $W$ is the weak block. The leading term can change sign with both radii fixed. It follows from the same finite model trace and survives removal of the degree-sixteen term. Joint preparation of links and site fields and the calibration of energy and time remain to be determined ([@thm-ou-apph-h16-spectral-higgs-response]).
+Here $\beta$ is inverse temperature, $t$ is the hopping coefficient, $m_1$ sums squared Yukawa moduli with color multiplicities, and $W$ is the weak block. The leading term can change sign with both radii fixed. It follows from the same finite model trace and survives removal of the degree-sixteen term ([@thm-ou-apph-h16-spectral-higgs-response]).
+
+**Can identical one-edge laws give different matter readings?** [Appendix H.7](appendix-h-native-gauge-higgs-preparation.md) prepares six site fields and seven links from one history of $22$ native half steps. Compare two ways of sampling. One keeps the same zero mark throughout. The other mixes transition rows at each source using the posterior there. Their signed one-edge laws agree address by address. Block two steps into the first spatial bond. Looking backward and forward from the middle state, a match of right addresses means exactly perfect alignment. If the probability of one right address given the mark is $f$, its contributions to the match probability are the posterior moments $\mathbb E(f^2)$ and $(\mathbb Ef)^2$ respectively.
+
+Both mean normalized alignments are $3/4$. Yet at instruction epochs one row has strictly positive posterior variance for every prior giving positive mass to each signed zero occurrence and every finite positive gain. Fix radius $\rho>0$ and $t^2m_1>0$. Divide the mixed response on each background by $\beta^4 t^2m_1\rho^2(1+2/M^2)/12$. In the small inverse temperature range of [@thm-ou-apph-native-gauge-higgs-preparation], exceeding $11/12$ is equivalent to perfect alignment for every positive slice count $M$ and exact evolution $M=\infty$. Testing first and then counting frequencies reveals the strict excess due to persistence. This finite preparation supplies one joint law. A common action must still explain the physical choice of blocking, embedding, prior and radius and the calibration of energy and time.
 
 ### 15.2.1 The Arithmetic-Clock vs Flavor-Weight Tension
 
