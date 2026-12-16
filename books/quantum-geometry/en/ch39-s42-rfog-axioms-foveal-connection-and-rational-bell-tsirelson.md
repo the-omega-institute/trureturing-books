@@ -221,6 +221,8 @@ In Euclid's parameters the normalized leg difference is $D(m,n)=(m^2-2mn-n^2)/(m
 
    For the fixed $(3,4,5)$ settings the reading falls from $14/5$ to $7/5$, reaching $2$ at $\eta=4/7$. On the same state at that point, the $(20,21,29)$ settings in the table still give $410/203>2$.
 
+   The pinching here is fixed in the computational basis and keeps $\langle Z_1Z_2\rangle=1$. If a frame-independent gate acts on the same seed instead, $\langle Z_1Z_2\rangle$ and $\langle X_1X_2\rangle$ stay equal, and the same settings read $2(a+b)\lvert1+2z\rvert^2/(9c)$, where $z$ is one complex number of that gate. The fixed-basis pinched state with $\eta>0$ therefore cannot be reached this way. [@rem-appe-background-free-records]
+
    To test the state across local measurement settings, keep Alice's $A_0=Z_1,A_1=X_1$ and allow Bob to choose two rational Hermitian involutions independently. Write $d=1-\eta$. For $d>0$ choose a rational $0<t<d$, set $u=(1-t^2)/(1+t^2)$ and $v=2t/(1+t^2)$, and take $B_0=uZ_2+vX_2$, $B_1=uZ_2-vX_2$. Since $u^2+v^2=1$, both observables have outcomes $\pm1$. Substituting $\langle Z_1Z_2\rangle=1$ and $\langle X_1X_2\rangle=d$ in the CHSH operator gives
    $$
    \langle\mathcal C\rangle-2=2(u+dv)-2=\frac{4t(d-t)}{1+t^2}>0 .
