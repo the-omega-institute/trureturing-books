@@ -486,18 +486,25 @@ $$
 
 ### 面极小值截止处的整图体积
 
-**手工推导。** [@thm-app-m-nyman-upper-face-minimum] 和 [@thm-app-m-nyman-contact-uniform-profile] 中的局部接触曲线在充分小的正 $t$ 上重合。对每个这样的 $t$，两者刻画的是使达到者上深度等于 $1$ 的同一个 $w$ 区间。由连续性，两个区间端点都落在共同的参数窗口内。扩张盒比较采用同一面区间上的固定参考极小点。
+::: {.theorem #thm-app-m-nyman-face-minimum-chart-volume title="面极小值截止处的整图剖面" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/FaceMinimumChartVolume.face_minimum_chart_volume_rate"}
+固定径向根。局部接触曲线 $W_*$ 和闭面区间 $[k-R,k+R]$ 满足 [@thm-app-m-nyman-upper-face-minimum] 的性质。记 $d=w-W_*(t)$ 和 $e=t+|w-k|$。设 $E_m$ 为固定参考面能量在该闭区间上唯一的内部极小值，$V^{\rm chart}_{t,w}$ 为严格截止值 $Q+t^2E_m+t^4d^2\ell$ 下的有符号坐标整图分歧体积。
 
-固定 $\ell$，定义 $s=\sqrt{E_m+t^2d^2\ell}$。在接触线上方，$E_m/d^2=a+O(t+|w-k|)$，因此参数充分接近时 $s>0$，且 $s/d\to\sqrt a$、$s\to0$。截止值 $Q+t^2s^2$ 等于 $Q+t^2E_m+t^4d^2\ell$，两种表述使用同一对有符号门。偏移 $d/s$ 趋于饱和点 $1/\sqrt a=\sqrt{1/H+1/D}$。由剖面在该点的连续性及其值 $32k/(3G_0\sqrt H)$，得到
-
+记 $b=E_m/d^2+t^2\ell$，并定义
 $$
-\frac{V^{\rm chart}_{t,w}}{td^3}
-=
-\left(\frac{s}{d}\right)^3\frac{V^{\rm chart}_{t,w}}{ts^3}
-\longrightarrow \frac{32k a^{3/2}}{3G_0\sqrt H}.
+F(b)=\frac{32k b^{3/2}}{3G_0\sqrt H}
+      -\frac{16k\bigl(\max(0,b-a)\bigr)^{3/2}}{3G_0\sqrt{H+D}} .
 $$
+同一个窗口 $0<t<\delta$、$|w-k|<\delta$、$d>0$ 与常数 $C,K\ge0$ 适用于所有达到者和所有实数 $\ell$。当 $0<b\le H$ 时，
+$$
+\left|\frac{V^{\rm chart}_{t,w}}{td^3}-F(b)\right|
+\le C b^{3/2}(e+d\sqrt b).
+$$
+当 $|\ell|t^2\le e$ 时，$0<b\le H$，且归一化体积与 $F(a)=32k a^{3/2}/(3G_0\sqrt H)$ 的差至多为 $Ke$。
+:::
 
-对每个固定截止值，此极限关于所有达到者一致。由于 $e\ge t$，$eV^{\rm chart}_{t,w}/(t^4d^3)$ 发散。扩张盒系数给出盒内的局部贡献。整图下一项对趋近接触线的方式和 $\ell$ 的依赖需要更高阶的估计。
+对于充分小的正 $t$，两条局部接触曲线重合，因为两者都是使达到者的上深度等于 $1$ 的同一个 $w$ 集合的边界。取 $s=d\sqrt b$，则截止值 $Q+t^2s^2$ 与面极小值截止值精确相等。以偏移 $d/s=1/\sqrt b$ 使用居中的有限尺度估计，再乘以 $b^{3/2}$，得到关于 $V^{\rm chart}_{t,w}/(td^3)$ 的估计。当 $b\le a$ 时，偏移在饱和平台上。当 $a<b\le H$ 时，偏移位于 $1/\sqrt H$ 与平台端点之间，被截掉的椭圆帽位于 $v<0$ 一侧，精确缺口给出 $F$ 的第二项。当 $b>H$ 时，椭圆帽可包含 $v>0$ 的点，需要下文的正权重修正。当 $|\ell|t^2\le e$ 时，面极小值的估计给出 $b-a=O(e)$，且 $d=O(e)$。平台项变化为 $O(e)$，缺口项为 $O(e^{3/2})$。
+
+固定 $\ell$ 后，充分小的正 $t$ 满足 $|\ell|t^2\le t\le e$，从而得到固定截止值下的极限。盒内系数给出局部贡献。对固定的 $\ell$，由于 $e\ge t$，整图比值 $eV^{\rm chart}_{t,w}/(t^4d^3)$ 发散。有限尺度比较控制了整图首个余项的大小。它的系数及其对趋近接触线方式和 $\ell$ 的依赖需要更高阶的比较。
 
 ## 饱和前的加权缺口
 
