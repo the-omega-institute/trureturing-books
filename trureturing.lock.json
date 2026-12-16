@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "930f5dc4be63717284eb751a511d44da4f301d39",
-  "pinned_at": "2026-12-16T11:41:27Z",
+  "commit": "7846312d457feff6fefef6924eb56acffa1c77cc",
+  "pinned_at": "2026-12-16T13:08:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3591,8 +3591,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualBoxVolumeRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ActualBoxVolumeRate.actual_localized_box_volume_bound",
       "kind": "theorem",
-      "statement_id": "sha256:e95c07c95c227532864337a2a4ed7e4393d9c1d1cf65922e21c7c4091b7bb194",
-      "line": 678,
+      "statement_id": "sha256:08161dc8b916fb2ae06dd7448b69fe7962746c0be7cceba96ab593a3aa06dcdc",
+      "line": 683,
       "signature": "theorem actual_localized_box_volume_bound : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
@@ -3607,6 +3607,19 @@
       "statement_id": "sha256:a8fcd540f0d9768a570628eeb5609c8811e4fa32182d8efdd2f606d98f4cefd5",
       "line": 93,
       "signature": "theorem actual_growing_box_volume : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualRectangularBoxVolume.actual_rectangular_volume_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualRectangularBoxVolume",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ActualRectangularBoxVolume.actual_rectangular_volume_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:9e6fcc02d970a981568f792d096aea1ab06d8ca983ebcaba50e773ff3d1a86f7",
+      "line": 101,
+      "signature": "theorem actual_rectangular_volume_bound : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3656,8 +3669,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ReflectedBoxVolume.actual_reflected_box_volume",
       "kind": "theorem",
-      "statement_id": "sha256:4714540ca5e16c00b3e7f5e9b37398ded39ef107bd57719c91f4fb5f9045829a",
-      "line": 506,
+      "statement_id": "sha256:27abb58e7d33de25783a95f8f5a41610c97805a7970820cb8dd76640b2ca8c4d",
+      "line": 589,
       "signature": "theorem actual_reflected_box_volume : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
