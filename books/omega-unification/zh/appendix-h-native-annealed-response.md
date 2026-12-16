@@ -40,7 +40,7 @@ $M$ 遍历正整数及精确演化 $\infty$，后者取 $v=0$。固定 [H.6.4](a
 | 横组先于竖组 | $(2+5v+8v^2)/240$ | $1/16$ |
 | 竖组先于横组 | $(1-v^2)/120$ | $0$ |
 
-::: {.theorem #thm-ou-apph-native-annealed-response title="原生平均物质迹的混合响应" proof="pf-ou-apph-native-annealed-response"}
+::: {.theorem #thm-ou-apph-native-annealed-response title="原生平均物质迹的混合响应" status="written-proof" proof="pf-ou-apph-native-annealed-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.8.1, native averaged matter response" request="https://github.com/the-omega-institute/trureturing-requests/issues/2226"}
 对上述全部输入、片数和次序，两律各自的两种响应在四阶以下及五、七阶的系数为零，四阶系数均为 $3K_M/4$。两种差都满足
 
 $$
@@ -61,6 +61,8 @@ $d_\infty=1/120$。八阶系数由下文证明第 5 步的完整公式给出，�
 ## H.8.2 从有序跃迁到全部片数的证明 {#sec-ou-apph-annealed-proof}
 
 ::: {.proof #pf-ou-apph-native-annealed-response}
+本证明沿用《OMEGA 统一》附录 H.8 原稿中的[定理陈述](https://github.com/the-omega-institute/trureturing-books/blob/b734808ef333f1da94f48e24f78694eef483b94a/books/omega-unification/zh/appendix-h-native-annealed-response.md#L43)与[完整论证](https://github.com/the-omega-institute/trureturing-books/blob/b734808ef333f1da94f48e24f78694eef483b94a/books/omega-unification/zh/appendix-h-native-annealed-response.md#L63)。
+
 **1. 保留完整质量，把读数化为有限个背景。** 在 $Q=S^3\cap\mathbb Q^4$ 上保留符号。把 $\{\pm1\}^3$ 视为纯虚四元数。全部 $64$ 个有序地址 $a=(\alpha,b)$ 分别计数，令
 
 $$

@@ -40,7 +40,7 @@ The count $M$ ranges over all positive integers and exact evolution $\infty$, wh
 | Horizontal before vertical | $(2+5v+8v^2)/240$ | $1/16$ |
 | Vertical before horizontal | $(1-v^2)/120$ | $0$ |
 
-::: {.theorem #thm-ou-apph-native-annealed-response title="Mixed responses of the native average of the matter trace" proof="pf-ou-apph-native-annealed-response"}
+::: {.theorem #thm-ou-apph-native-annealed-response title="Mixed responses of the native average of the matter trace" status="written-proof" proof="pf-ou-apph-native-annealed-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.8.1, native averaged matter response" request="https://github.com/the-omega-institute/trureturing-requests/issues/2226"}
 For all these inputs, counts and orders, each response under either law has zero coefficients below degree four and at degrees five and seven. The fourth coefficient is $3K_M/4$ in every case. Both differences satisfy
 
 $$
@@ -61,6 +61,8 @@ At each fixed gain the following hold in the relative $\ell^1$ topology on full-
 ## H.8.2 Proof from ordered hops to all slice counts {#sec-ou-apph-annealed-proof}
 
 ::: {.proof #pf-ou-apph-native-annealed-response}
+The original text of Appendix H.8 in *Omega Unification* gives the [theorem statement](https://github.com/the-omega-institute/trureturing-books/blob/b734808ef333f1da94f48e24f78694eef483b94a/books/omega-unification/en/appendix-h-native-annealed-response.md#L43) and [complete proof](https://github.com/the-omega-institute/trureturing-books/blob/b734808ef333f1da94f48e24f78694eef483b94a/books/omega-unification/en/appendix-h-native-annealed-response.md#L63).
+
 **1. Reduce the readings to finitely many backgrounds while retaining the full law.** Keep signs on $Q=S^3\cap\mathbb Q^4$. Regard $\{\pm1\}^3$ as imaginary quaternions. Count all $64$ ordered addresses $a=(\alpha,b)$ separately and put
 
 $$
