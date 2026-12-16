@@ -1,8 +1,10 @@
-# H.5 冻结链上的十六槽镜像壁能否分出独立二次因子？ {#sec-ou-apph-h16-quadratic-factor}
+# H.5 十六槽镜像壁在冻结链与动力学链上能否分出独立二次因子？ {#sec-ou-apph-h16-quadratic-factor}
 
-能否把[十六槽镜像壁](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability)的产生、湮灭算符任意重组，保持正则反对易关系（CAR），从中分出哪怕一个独立的自由费米模？**冻结规范链后，只要相互作用强度为正且跃迁足够小，任何酉变换都做不到。** 所有有限开盒共用一段这样的跃迁区间。
+能否任意重组[十六槽镜像壁](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability)的产生、湮灭算符，保持正则反对易关系（CAR），分出哪怕一个独立的自由费米模？**正耦合、小跃迁时，冻结链上任何酉变换都做不到。规范链参与运动时，在 Gauss 投影前，随链光滑变化的逐点酉变换即使非线性，也无法在任何非空开集上分出这样的模。** 所有非空有限开长方盒共用单点谱隙的 $1/6144$ 作为充分跃迁半径。有边时两结论都覆盖 (2) 的闭区间，无边时对任意实跃迁成立。
 
 一个自由模若有能差 $\omega>0$，空、满两态的相位在时刻 $\pi/\omega$ 正好相反。独立性让其余每个能级都带上这样一对，整个演化算符的迹便为零。镜像壁上恰有大量占据态既不能再填也不能再抽，单点的迹始终离零很远。问题在于接通各点后，这个差别能否维持到所需的时刻。
+
+[联合哈密顿量](#thm-ou-apph-h16-joint-quadratic)的困难在于电能会微分变换本身。轻模的二次项可随链而变，其余动力学可由链与镜像上的任意自伴算符给出。只要它不作用于轻模，联合哈密顿量与每个轻模矩阵的交换子就不能含波函数的导数。让波函数在一点为零、沿一条链有斜率，就能读出拉回的矩阵在该方向的导数，迫使该导数为零。这样才从联合恒等式推出冻结链上的分解。若只在 [Gauss 不变态](#thm-ou-apph-h16-gauss-occupation)上要求相等，同一个相互作用模型却能让轻模始终空着，精确满足等式。
 
 ## H.5.1 任意酉识别下的谱检验 {#sec-ou-apph-h16-factor-test}
 
@@ -15,7 +17,16 @@ d&=\sum_i\min(2,\ell_i-1)\le6 .
 \end{aligned}
 $$
 
-各坐标可同时取邻点最多的位置。取 $G_6=S(U(3)\times U(2))$，$D=\mathbb C^3\oplus\mathbb C^2$，$R_{16}=\wedge^2D\oplus D^*\oplus\mathbf1$，$L=R_{16}\otimes I_2$。沿用 [H.4.1](appendix-h-h16-common-sources.md#sec-ou-apph-h16-gates) 的物种、基和槽序，盒子大小任意。每点的十六个槽各保留自旋 $0,1$。产生字按槽递增，系数中 $|s|$ 数各括号所在的 $2p$ 位中的一。单点产生算符为
+各坐标可同时取邻点最多的位置。取 $G_6=S(U(3)\times U(2))$，$D=V\oplus W=\mathbb C^3\oplus\mathbb C^2$，$R_{16}=\wedge^2D\oplus D^*\oplus\mathbf1$，$L=R_{16}\otimes I_2$。站点按字典序排列，沿用 [H.4.1](appendix-h-h16-common-sources.md#sec-ou-apph-h16-gates) 的坐标基、对偶基和诱导楔积基。物种依次为
+
+$$
+\begin{aligned}
+&(Q_{\rm quark},u^c,d^c,L_{\rm lep},e^c,\nu^c)\\
+&=(V\otimes W,\wedge^2 V,V^*,W^*,\wedge^2 W,\mathbf1).
+\end{aligned}
+$$
+
+各占 $6,3,3,2,1,1$ 槽，每槽保留自旋 $0,1$。共有 $n=32N$ 个模。按完整模指标，产生算符为外乘，湮灭算符为其伴随，满足 $\{c_i,c_j^\dagger\}=\delta_{ij}I$、$\{c_i,c_j\}=0$。单点产生字按槽递增，系数中 $|s|$ 数各括号所在的 $2p$ 位中的一。取 $A=\mathcal O_{16}^\dagger$，即
 
 $$
 \begin{aligned}
@@ -414,44 +425,232 @@ $$
 若有 $r$ 个单粒子零本征值，负能填满、正能全空，基态重数为 $2^r$。故标量因子必须满足 $k\le r$，反之把所需零模排在最前即得。选出真子空间未必能光滑、局域或规范等变地进行。这些自由分解没有指定手征扇区。
 :::
 
-## H.5.2 独立源与动力学规范场的边界 {#sec-ou-apph-h16-factor-scope}
+## H.5.2 电能如何迫使物质生成元分解 {#sec-ou-apph-h16-factor-scope}
 
-若识别整个等时代数，就须把每个插入送到 $F c_i F^\dagger$、$F c_i^\dagger F^\dagger$ 及其有序乘积，保留独立的源系数。若同一识别还在时间零附近交织两边演化，而右边由 $Q,M$ 分别生成，在零点微分就得 (1)，容许统一平移能量原点。对 Heisenberg 演化，两生成元之差与所有矩阵交换，故只能是标量。甚至只要求在含幺轻模代数上交换子作用与 $Q$ 相同，两生成元之差也必与整个轻模代数交换，因而只作用于余空间。
+在一条坐标线上，若 $f(0)=0$，则 $(Pf)''(0)-P(0)f''(0)=2P'(0)f'(0)$。用不同斜率的 $f$ 就能测出 $P'(0)$。在链空间上，每个轻模矩阵都能这样测一次。
 
-[H.4.8](appendix-h-h16-common-sources.md#sec-ou-apph-h16-car) 对线性正则变换允许任意跃迁。十六次符号经一次收缩留下缺槽，按两个重量条件选定其余十五槽的自旋，就能区分缺槽的两种自旋。不同站点或产生、湮灭两类输出互不抵消。线性变换保留这个单射性，仅含镜像的符号却会被轻模方向收缩为零。非线性变换可破坏次数过滤，(2) 之外的一般酉情形仍未判定。
-
-**辅助变量为何不同？** [H.4.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-auxiliary) 在各层反复分解同一组模。行列是独立 Grassmann 变量，按 $z_1,\bar z_1,\ldots,z_p,\bar z_p$ 取顶次，$e^{-\bar z z}=\prod_i(1+z_i\bar z_i)$ 给一。此处 $c$ 表示新的 Grassmann 列。若代入 $z=D_L c$，交替性让顶次系数乘 $\det D_L$，取系数规则须乘逆行列式，恰好相消。此换元要求方阵可逆，动能有核就失效。这样得到的辅助高斯乘积、源的边缘积分、另换投影作用或孤立一步的分解，都不必给出 (1)。
-
-(12) 不约束 [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) 带输运的热迹的符号。单点大批零能态高于负的基态能量，平移能量原点就会改变它们的读数，不能据此判断无质量。重叠动能的零模属于另一单粒子算符，定义该算符所用的 Wilson 核可逆又是另一条件。
-
-**让链也参与运动。** 在 H.3.1 的 $L^2(G_6^E,dU;\mathcal F)$ 上取概率 Haar 测度，$u>0$。磁项 $u^{-2}\sum_p(5-\operatorname{Re}\operatorname{Tr}_D U_p)$ 对开盒单位方面求和，是标量乘法。电项在光滑截面上为
-
-$$
-K_{\rm el}=\frac{u^2}2\sum_e C_{2,e}=-\frac{u^2}2\sum_j X_j^2 .
-$$
-
-$X_j$ 是各链的双不变度量下沿 $iT_j$ 的不变微分，厄米基满足 $\operatorname{Tr}_D T_iT_j=\delta_{ij}/2$，包括 $\operatorname{diag}(-2,-2,-2,3,3)/\sqrt{60}$。顶点变换 $k$ 的作用为
+**联合算符。** 记 $X=G_6^E$，每链取概率 Haar 测度，在 Gauss 投影前取 $L^2(X,dU;\mathcal F_n)$，其中 $\mathcal F_j=\wedge^\bullet\mathbb C^j$，$\mathcal F_0=\mathbb C$。将上节的 $H$ 写成 $H_{\rm mat}(U,t)$。沿用 [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) 的 $u=g_{\rm YM}>0$，容许任意光滑实能移 $b(U)$，取
 
 $$
 \begin{aligned}
-(kU)_{xy}&=k_x U_{xy} k_y^{-1},\\
-f(U)&\longmapsto S(k) f(k^{-1}U),\\
-S(k)&=\Gamma\left(\bigoplus_x L(k_x)\right).
+H_{\rm full}&=K_{\rm el}+H_{\rm mat}(U,t)\\
+&\quad{}+(V_{\rm mag}(U)+b(U))I,\\
+V_{\rm mag}(U)&=u^{-2}\sum_{p\in\mathcal P}
+(5-\operatorname{Re}\operatorname{Tr}_D U_p),\\
+K_{\rm el}&=\frac{u^2}2\sum_e C_{2,e}
+=-\frac{u^2}2\sum_{j=1}^{12m}X_j^2 .
 \end{aligned}
+\tag{13}
 $$
 
-键按两端共轭，单点项不变。由 Haar 平移与反演不变性，在包括边界的全部顶点平均这个酉作用就投影到不变子空间。
+$\mathcal P$ 中开盒的每个单位方面只计一次，$U_p$ 沿边界依序输运，反向不改变实迹。$G_6$ 紧致且连通，因为从 $SU(3)\times SU(2)\times U(1)$ 到它的映射
 
-若 $F(U)$ 在局部坐标片上光滑，对支撑在片内的光滑截面，用乘积法则得
+$$
+(A_3,A_2,z)\longmapsto\operatorname{diag}(z^{-2}A_3,z^3A_2)
+$$
+
+为满射，取 $z^6$ 为弱块行列式即可。李代数由总迹为零的分块反厄米矩阵组成，实维数 $9+4-1=12$。用单位元处的 $-2\operatorname{Tr}_D(YZ)$ 定双不变度量。在两个无迹部分和中心取正交归一基 $iT_a$，即 $T_a$ 厄米且 $\operatorname{Tr}_D T_aT_b=\delta_{ab}/2$。沿 $U_e\exp(siT_a)$ 在零点求导，遍历各边得到切丛标架 $X_j$。每边的 $C_{2,e}$ 是该边这些导数平方的负和。
+
+中心基向量为 $iY_6/\sqrt{60}$，其中 $Y_6=\operatorname{diag}(-2,-2,-2,3,3)$，$\operatorname{Tr}_D Y_6^2=30$。覆盖圆的荷 $q$ 贡献 $q^2/60$。在大小为 $a=3,2$ 的简单块的定义表示上，由共轭不变性和不可约性，厄米生成元的平方和是标量，迹为 $(a^2-1)/2$，故分别为 $4/3,3/4$。这也给出 H.4.1 的归一化。$m>0$ 时，$2K_{\rm el}/u^2$ 在闭流形 $X$ 的平凡厄米丛上具有标量主符号 $\|\xi\|^2 I$，符合 Li 与 Strohmaier [3, (1.1)] 的 Laplace 型约定，度量体积归一为一。下面直接用乘积法则。
+
+**独立的含义。** 取任意非空开集 $O\subseteq X$，容许 $O=X$。令 $1\le k\le n$，$\mathcal L=\mathcal F_k$，$\mathcal R=\mathcal F_{n-k}$。在 $O$ 上考察
 
 $$
 \begin{aligned}
-F X_j F^\dagger&=X_j+C_j,\qquad C_j=F(X_j F^\dagger),\\
+\mathsf M_F H_{\rm full}\mathsf M_F^\dagger
+&=\widehat Q+I_{\mathcal L}\otimes M,\\
+(\widehat Q\psi)(U)&=(Q(U)\otimes I_{\mathcal R})\psi(U).
+\end{aligned}
+\tag{14}
+$$
+
+这里 $\mathsf M_F$ 是逐点乘以任意光滑复酉场 $F(U):\mathcal F_n\to\mathcal L\otimes\mathcal R$。它识别完整 CAR，可非线性，不要求保宇称或交织指定的规范作用。$Q(U)$ 是轻模 CAR 中光滑的厄米偶多项式，次数至多二，容许配对、标量、重频和零频。
+
+把目标空间写作 $\mathcal L\otimes L^2(O,dU;\mathcal R)$。这里的 $M$ 取后一个空间因子上的任意自伴算符，定义域包含 $C_c^\infty(O;\mathcal R)$。它可以作用于链和镜像，不限制局域性、微分阶数或表达式。式 (1) 的有限矩阵余项须从 (14) 推出。
+
+::: {.theorem #thm-ou-apph-h16-joint-quadratic title="联合规范哈密顿量的独立二次轻模障碍" status="written-proof" proof="pf-ou-apph-h16-joint-quadratic" source="Omega Unification, Appendix H.5.2, joint quadratic obstruction"}
+对上述每个非空有限开长方盒，取 $g,u>0$。$m=0$ 时任取实 $t$，$m>0$ 时取 (2) 的整个闭区间，包括所有盒共用的 $|t|\le\Delta/6144$。对每个 $O$、每个 $1\le k\le n$ 和任意上述 $b,F,Q,M$，(14) 不可能在全部 $C_c^\infty(O;\mathcal L\otimes\mathcal R)$ 上作为 $L^2$ 等式成立。各场只须在测试区域光滑。余项定义在全空间、测试截面延零后把输出限制到片内时，结论也成立。在 $X$ 上测试全部光滑截面，因而也排除了全局自伴算符恒等式。
+:::
+
+::: {.proof #pf-ou-apph-h16-joint-quadratic}
+**定义域。** 全局取 (13) 从光滑截面出发的闭包。对 Haar 不变性求导可知 $X_j$ 反对称，故 $K_{\rm el}$ 对称且非负。将所有链矩阵元和共轭元的次数至多 $r$ 的多项式限制到 $X$，得到递增的有限维空间。每个导数把矩阵元送到矩阵元的线性组合，故保持各空间。并集含常数、对共轭封闭且分离点，由复 Stone–Weierstrass 定理和有限正则 Haar 测度下连续函数的稠密性，它在 $L^2$ 中稠密。
+
+对称性保证相邻空间的正交差也不变。在各差空间上对角化 $K_{\rm el}$，再张量占据基，便得到光滑正交归一本征基。若本征值为 $\lambda_\nu$，系数为 $f_\nu$，对应实对角算符的定义域为
+
+$$
+\sum_\nu(1+\lambda_\nu^2)|f_\nu|^2<\infty .
+$$
+
+逐个基向量测试伴随即见它自伴，截断级数给出核心。在任意光滑截面上对基向量分部积分，$K_{\rm el}f$ 的系数正是 $\lambda_\nu f_\nu$，平方可和。故这个对角算符就是电项的闭包。
+
+紧空间上的光滑厄米势有界。取伴随时有界项可分出，图范数等价，故 (13) 自伴且与电项有相同定义域和核心。酉乘法搬运定义域和光滑核心。全局 $\widehat Q$ 也有界，(14) 右边在 $\operatorname{Dom}M$ 的有限直和上自伴。即使全局算符相等时未明说包含测试截面，逐个轻模基向量测试定义域也给出这一点。反过来，若在光滑核心上一致，右边就自伴延拓了左边的闭包，由极大性两者相等。
+
+局部只用测试截面。$F$ 与 $F^\dagger$ 的乘法在相应测试空间间互逆，紧支撑允许光滑延零。不在片边界指定条件，也不主张局部本质自伴。$m=0$ 时 $X$ 是质量为一的点，以上全化为矩阵。
+
+**先消去余项。** 这一步对任意光滑厄米物质势都成立。对每个常矩阵 $A_L\in\operatorname{End}(\mathcal L)$，置
+
+$$
+A'=A_L\otimes I,\qquad P_A(U)=F(U)^\dagger A'F(U).
+$$
+
+$A'$ 保持测试空间。它只对各镜像分量作常系数线性组合，故在定义域上与 $I\otimes M$ 交换。将 (14) 分别用于 $\mathsf M_F f$ 和 $A'\mathsf M_F f$，用后式减去左乘 $A'$ 的前式，再拉回原空间。对每个测试截面 $f$ 都有
+
+$$
+[H_{\rm full},P_A]f=F^\dagger([Q,A_L]\otimes I)F f .
+\tag{15}
+$$
+
+这里只对输入施加一次 $M$，从未要求输出仍在其定义域。若用全局余项，常矩阵也与延零和限制交换。两边现在都有光滑代表，故 $L^2$ 相等即逐点相等，因为非空开集的有限个平移能覆盖紧群，Haar 测度必为正。
+
+标量势与 $P_A$ 交换，电项给出
+
+$$
+[K_{\rm el},P_A]f=-\frac{u^2}2
+\sum_j\big((X_j^2P_A)f+2(X_jP_A)X_j f\big).
+\tag{16}
+$$
+
+固定 $U_0\in O$，取 $f(U_0)=0$，只令 $X_j f(U_0)=v$，其余标架导数为零。在坐标片中取过该点为零、微分为第 $j$ 个对偶余向量的线性函数，乘任意向量 $v$ 和在该点附近为一的光滑紧支撑截断函数即可。式 (15) 的右边与左边所有零阶项都消失，留下
+
+$$
+-u^2(X_jP_A)(U_0)v=0 .
+$$
+
+$u>0$，故 $P_A$ 的所有一阶导数处处为零。它在每个连通分支上为常矩阵，(16) 中的二阶导数也随之消失。空标架时结论自动成立。
+
+**再读出物质项。** 现在用截断函数任取 $f(U_0)$ 的值。将 (15) 剩余的等式共轭回去，逐点得到
+
+$$
+[FH_{\rm mat}F^\dagger-Q\otimes I,A_L\otimes I]=0 .
+$$
+
+与轻模对角矩阵单位交换使差矩阵分块对角，其余矩阵单位又使各块相同。取公共块 $D_M(U)$，便有
+
+$$
+FH_{\rm mat}F^\dagger=Q(U)\otimes I+I\otimes D_M(U).
+\tag{17}
+$$
+
+$D_M$ 光滑且厄米，直接来自左边与轻模项之差，完全无须给 $M$ 定义点值。取 $F_0=F(U_0)$，因每个 $P_A$ 为常矩阵，在该分支上 $F(U)F_0^\dagger$ 与所有 $A'$ 交换。同一分块论证给出光滑酉矩阵 $W(U)$ 使得
+
+$$
+F(U)=(I\otimes W(U))F_0 .
+$$
+
+故 (17) 中还可改用常识别 $F_0$，只须将 $D_M$ 换成 $W^\dagger D_M W$，$Q(U)$ 保持原样。
+
+具体看联络，乘积法则给出
+
+$$
+\begin{aligned}
+\mathsf M_F X_j\mathsf M_F^\dagger&=X_j+C_j,\qquad C_j=F(X_j F^\dagger),\\
 (X_j+C_j)^2&=X_j^2+2C_j X_j+(X_j C_j)+C_j^2 .
 \end{aligned}
 $$
 
-括号中的系数微分后作乘法。在线性情形，把全部 Majorana 算符写成列，$F\gamma^{\rm old} F^\dagger=O\gamma$，厄米性与 CAR 使 $O$ 实正交。微分并用 $(X_j F)F^\dagger=-C_j$，得
+括号中的系数微分后作乘法。上式中的 $C_j=I\otimes W(X_jW^\dagger)$，所以 $(X_j C_j)+C_j^2$ 也只作用于镜像。将 (17) 代回 (14)，逐个轻模分量可读出 $M$ 在各分支内对测试截面的作用为
+
+$$
+-\frac{u^2}{2}\sum_j (X_j+W(X_jW^\dagger))^2
++(V_{\rm mag}+b)I_{\mathcal R}+D_M .
+$$
+
+这没有分类局部自伴延拓。仅有对所有轻模矩阵成立的 (15) 就足以推出 (17)。
+
+**回到有限谱。** 在 $O$ 中任取一点。(17) 正是 [H.5.1](#pf-ou-apph-h16-quadratic-factor) 的 (1)，能移取零，余项取 $D_M$。由该证明的两个闭区间估计和无边情形，物质基态简单，隙 $G\ge\Delta/2$，故零频不可能。因 $k\ge1$，至少一个正频率 $\omega\ge G$ 按 (4)–(5) 迫使迹在 $\pi/\omega\le2\pi/\Delta<7/\Delta$ 为零。这与 (12) 的下界 $(\alpha/2)^N>0$ 矛盾。
+:::
+
+$m>0$ 时规范场的 Hilbert 空间是无限维的。这里用的隙与迹全属于有限维物质纤维，(3) 的距离下界也只针对冻结链。联合结论排除精确等式，不给出联合算符的范数距离或整个规范系统的谱隙。
+
+## H.5.3 只在 Gauss 不变态上相等 {#sec-ou-apph-h16-gauss-occupation}
+
+**规范作用与定义域。** 对 $h\in G_6^\Lambda$，以 $\Gamma$ 表示所有外幂的直和，取
+
+$$
+\begin{aligned}
+(hU)_{xy}&=h_xU_{xy}h_y^{-1},\\
+S(h)&=\Gamma\left(\bigoplus_x L(h_x)\right),\\
+(\mathcal U_h f)(U)&=S(h)f(h^{-1}U).
+\end{aligned}
+$$
+
+Haar 测度不变，故作用酉。单点产生张量中，同一物种内置换自旋不改系数。交换两个规范指标再重标自旋，产生算符给出负号，故该组规范指标构成顶次交替张量，贡献该物种的行列式。乘积为 H.5.1 算出的 $\det R_{16}=1$。键按两端变换，回路在基点共轭，双不变度量使 Casimir 保持左右平移不变。因此未移能的哈密顿量在光滑核心上与 $\mathcal U_h$ 交换，取闭包后在定义域上仍交换。移能后规范不变当且仅当一切 $h,U$ 都有 $b(hU)=b(U)$。H.5.2 无须这一限制。
+
+取 **全部顶点，包括边界顶点** 的概率 Haar 平均
+
+$$
+\Pi=\int_{G_6^\Lambda}\mathcal U_h\,dh .
+$$
+
+反演不变性给出自伴性，平移不变性使像落入不变子空间，且不变向量原样保留，故为正交投影。若 $b$ 规范不变，预解算符与平均交换，物理子空间便约化 $H_{\rm full}$，物理定义域为 $\Pi\operatorname{Dom}K_{\rm el}$。紧群积分保持光滑性，投影图范数逼近序列即见光滑核心投影后仍为物理核心。
+
+在新坐标中，从 $h^{-1}U$ 到 $U$ 的输运矩阵为
+
+$$
+F(U)S(h)F(h^{-1}U)^\dagger .
+$$
+
+全局投影相应变成 $\mathsf M_F\Pi\mathsf M_F^\dagger$。局部公式要求两端都在 $F$ 的定义域内，规范变换可能将测试截面的支撑移出坐标片。即使区域不变，物理截面也受输运约束，不能任意指定值和一阶导数，常轻模矩阵也未必保持这个空间。下面直接看丢失这一自由的后果。
+
+::: {.theorem #thm-ou-apph-h16-gauss-occupation title="固定轻模占据数时 Gauss 子空间上的精确等式" status="written-proof" proof="pf-ou-apph-h16-gauss-occupation" source="Omega Unification, Appendix H.5.3, fixed light occupation on Gauss states"}
+在 (13) 的每个非空有限开长方盒上，取 $b=0$、$g,u>0$ 和任意实 $t$。存在 $k=1$ 的常酉识别 $F$ 和 (14) 中的自伴余项 $M$，使 $Q=a^\dagger a$ 时，变换后的整个物理子空间约化 (14) 两边，两边在其上定义域相同且作用相同。这里 $a$ 是该轻模的湮灭算符。所有物理态的轻模占据数均为零。
+:::
+
+::: {.proof #pf-ou-apph-h16-gauss-occupation}
+每个顶点同时作中心旋转 $\exp(i\theta Y_6)$，则每条链不动。楔积权重相加，对偶权重反号，故按 H.5.1 的物种次序，权重为 $(1,-4,2,-3,6,0)$。设 $Z\subset\mathcal F_n$ 是总权重为零的空间。只对这个圆平均就知物理波函数几乎处处取值于 $Z$。每个 $H_{\rm mat}(U,t)$ 与该圆交换，电、磁项也保持取值于 $Z$ 的截面。
+
+选一个权重非零的模。其余占据给定后，这个模至多有一个占据数能使总权重为零。因此
+
+$$
+\dim Z\le 2^{n-1}=\dim\mathcal R .
+$$
+
+取等距嵌入 $J:Z\to\mathcal R$。将 $v\mapsto |0\rangle\otimes Jv$ 从 $Z$ 出发，补齐两边的正交归一基，得到整个物质空间上的常酉识别 $F$。在镜像截面上取
+
+$$
+M=K_{\rm el}+V_{\rm mag}I_{\mathcal R}
++J(H_{\rm mat}|_Z)J^\dagger .
+$$
+
+末项在 $JZ$ 的正交补上延零。由 H.5.2 的有界扰动论证，$M$ 在电项定义域上自伴。考察
+
+$$
+\mathcal B_0=|0\rangle\otimes L^2(X;JZ).
+$$
+
+其常纤维投影与电项交换，两边厄米势都保持此块，故它约化两边。$F$ 为常矩阵且 $Q|0\rangle=0$，故两边在此块上有同一受限电项定义域、同一作用。变换后的物理子空间包含在此块内，且由规范对称性约化左边，故也约化块内的公共算符，从而约化右边。单点盒也包括在内。
+:::
+
+因而即使在 (2) 内，只要求物理态上的等式也能成立。但 $a^\dagger$ 将变换后的任何非零物理态送到该块之外。这里没有可在物理空间独立操作的轻模 CAR。
+
+## H.5.4 独立源、演化与适用范围 {#sec-ou-apph-h16-joint-sources}
+
+**源怎样随场搬运？** 若识别整个等时代数，就须把每个插入送到 $F c_i F^\dagger$、$F c_i^\dagger F^\dagger$ 及其有序乘积，保留独立的源系数。在冻结链上，若同一识别还在时间零附近交织两边演化，而右边由 $Q,M$ 分别生成，在零点微分就得 (1)，容许统一平移能量原点。对 Heisenberg 演化，两生成元之差与所有矩阵交换，故只能是标量。甚至只要求在含幺轻模代数上交换子作用与 $Q$ 相同，两生成元之差也必与整个轻模代数交换，因而只作用于余空间。
+
+对 (14)，奇源符号用 $F(-1)^{N_f}F^\dagger$ 搬运的分次，$N_f$ 数全部占据模。插入在目标参考分次下未必为奇，也未必线性。由 H.5.1 的矩阵单位和楔积约定，这样搬运的是整个代数。若算符从一组链的纤维映到另一组链的纤维，左乘出端的 $F$，右乘入端的 $F^\dagger$。复合时相邻逆矩阵相消，无须添加相干态变量。
+
+若同一全局识别在 $s=0$ 的右邻域把 $e^{-sH_{\rm full}}$ 交织为两个从恒等出发、强连续且局部一致有界的族 $A_s B_s$，在测试截面上的右导数分别为 $-\widehat Q$ 和 $-I\otimes M$，则必有 (14)。事实上
+
+$$
+\frac{A_sB_s-I}{s}\psi
+=A_s\frac{B_s-I}{s}\psi+\frac{A_s-I}{s}\psi .
+$$
+
+第一项中差商收敛，$A_s$ 一致有界且强趋于恒等，故保留其极限。左边的导数由谱演算得到。$H_{\rm full}$ 有下界 $-c$，可取 $c\ge0$，故对谱值 $\lambda$ 和 $0<s\le1$，由中值定理有 $|(e^{-s\lambda}-1)/s|\le e^c|\lambda|$。在定义域上用支配收敛即可。此处无须假设随链变化的 $Q$ 与 $M$ 交换，也不能从孤立的一步推出这族等式。
+
+**自由情形有哪些联合分解？** $k=0$ 时取 $Q=0$，全算符归入 $M$。空盒没有轻模。$k=n$ 时镜像纤维虽为一维，余项仍可作用于链函数。若 $g=0$，任取实 $t$，在这个 $k$ 下，用固定的占据基识别便得到
+
+$$
+Q(U)=t\sum_e h_e,\qquad M=K_{\rm el}+V_{\rm mag}+b .
+$$
+
+原来的源保持不变。若还满足 $t=0$ 或 $m=0$，每个 $k$ 都可取 $Q=0$，将上述 $M$ 张量镜像恒等即可。
+
+即使跃迁非零，自由模型中也可选定 $\nu^c$ 的任意一组自旋通道，在所有站点同时抽出。因该物种为平凡表示且跃迁保自旋，所选单粒子空间及其正交补约化每个键。将所选模排在最前分开楔积，两个二次生成元各归一侧，纯规范项与能移全归 $M$。这些构造都保留原链律和 $u>0$。反之，H.5.1 中逐场对角化得到的任意 $k$ 的分解未必保持光滑定义域，即使光滑也须满足 (16) 给出的限制。
+
+**与线性检验的区别。** [H.4.8](appendix-h-h16-common-sources.md#sec-ou-apph-h16-car) 对线性正则变换允许任意跃迁。十六次符号经一次收缩留下缺槽，按两个重量条件选定其余十五槽的自旋，就能区分缺槽的两种自旋。不同站点或产生、湮灭两类输出互不抵消。线性变换保留这个单射性，仅含镜像的符号却会被轻模方向收缩为零。非线性变换可破坏次数过滤，(2) 之外的一般酉情形仍未判定。
+
+再看 (17) 后的联络公式，先不假定 (14)。在线性情形，把全部 Majorana 算符写成列，$F\gamma^{\rm old} F^\dagger=O\gamma$，厄米性与 CAR 使 $O$ 实正交。微分并用 $(X_j F)F^\dagger=-C_j$，得
 
 $$
 [C_j,\gamma]=-O^t(X_j O)\gamma .
@@ -461,11 +660,16 @@ $$
 
 一般情形下，各联络系数须源于同一酉族，却可含高次物质矩阵。例如固定占据基后取 $F=e^{if(U)P_0}$，$f$ 为光滑实函数，$P_0$ 是全空态投影。则 $C_j=-i(X_j f)P_0$，而开头矩阵单位中的真空投影乘积有非零最高次。
 
-任意逐场识别甚至未必保持光滑定义域。规范输运变为 $F(U)S(k)F(k^{-1}U)^\dagger$，限制到不变子空间也未必保留因子或谱重数。
+**辅助变量为何不同？** [H.4.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-auxiliary) 在各层反复分解同一组模。行列是独立 Grassmann 变量，按 $z_1,\bar z_1,\ldots,z_p,\bar z_p$ 取顶次，$e^{-\bar z z}=\prod_i(1+z_i\bar z_i)$ 给一。此处 $c$ 表示新的 Grassmann 列。若代入 $z=D_L c$，交替性让顶次系数乘 $\det D_L$，取系数规则须乘逆行列式，恰好相消。此换元要求方阵可逆，动能有核就失效。这样得到的辅助高斯乘积、源的边缘积分、另换投影作用或孤立一步的分解，都不必给出 (1)。
 
-因此，[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection)中凡另行要求冻结物质生成元满足 (1) 的方案，都在上述范围内受阻，例如固定物质识别且保留相同的独立纯规范项。允许这些联络项的联合微分恒等式、混合链与物质的变换、仅在 Gauss 投影后成立的等式或另一种共同手征作用，仍须各自给出作用、边界条件、源与测度识别并控制物理激发。
+(12) 不约束 [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) 带输运的热迹的符号。单点大批零能态高于负的基态能量，平移能量原点就会改变它们的读数，不能据此判断无质量。重叠动能的零模属于另一单粒子算符，定义该算符所用的 Wilson 核可逆又是另一条件。
 
-上述论证没有取无穷体积或连续极限，未用黎曼猜想或其他算术、Omega 输入。带荷镜像退耦、相对论连续极限与洛伦兹对称、三代选择和物理截止仍未从第一性原理推出。全书仍为模型内 4/4（MODEL），第一性原理 0/4。
+**回到[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection)。** 另行要求 (1) 的方案，例如固定物质识别且保留相同的独立纯规范项，已受 H.5.1 限制。H.5.2 还处理了随链光滑变化的识别。若轻模矩阵参与微分项，(15) 右边也可能含导数，零值测试就不能单独读出 $X_jP_A$。若酉算符混合不同链点，拉回的轻模矩阵甚至未必是乘法算符。沿用此证明须先保证拉回的轻模代数由光滑矩阵乘法实现，并在无限制的测试截面上证明 (15) 的零阶交换子公式。
+
+要检验物理空间中可独立操作的轻模，还须给出它在物理态上的表示，并证明恒等式可提升到投影前，或直接在受限空间上论证。辅助高斯乘积不提供这些条件。其他共同手征作用仍须交代作用、边界条件、源与测度识别并控制物理激发。
+
+上述论证没有取无穷体积、连续或耦合极限，未用黎曼猜想或其他算术、Omega 输入。带荷镜像退耦、相对论连续极限与洛伦兹对称、三代选择和物理截止仍未从第一性原理推出。全书仍为模型内 4/4（MODEL），第一性原理 0/4。
 
 1. S. Bravyi, [Lagrangian representation for fermionic linear optics](https://arxiv.org/html/quant-ph/0404180v2), §II.
 2. I. Klich, [A note on the Full Counting Statistics of paired fermions](https://arxiv.org/html/1403.7824v2), §§II–III.
+3. L. Li and A. Strohmaier, [The local counting function of operators of Dirac and Laplace type](https://arxiv.org/pdf/1509.00198), Introduction, (1.1).

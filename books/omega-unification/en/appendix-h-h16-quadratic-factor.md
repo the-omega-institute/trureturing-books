@@ -1,8 +1,10 @@
-# H.5 Can an Independent Quadratic Factor Split Off from the Sixteen-Slot Wall at Fixed Links? {#sec-ou-apph-h16-quadratic-factor}
+# H.5 Can a Quadratic Factor Split Off from the Sixteen-Slot Wall with Fixed or Dynamical Links? {#sec-ou-apph-h16-quadratic-factor}
 
-Can we extract even one independent free fermion mode from the [sixteen-slot mirror wall](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability) by any change of creators and annihilators preserving the canonical anticommutation relations (CAR)? **For fixed links and positive interaction strength, no unitary can do so when hopping is sufficiently small.** One hopping interval works for all finite open boxes.
+Can we extract even one independent free fermion mode from the [sixteen-slot mirror wall](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability) by any change of creators and annihilators preserving the canonical anticommutation relations (CAR)? **At positive couplings and small hopping, no unitary can do so at fixed links. With dynamical links, no smooth pointwise unitary, even one acting nonlinearly on the fields, can do so on any nonempty open set before Gauss projection.** A hopping magnitude up to $1/6144$ of the site gap suffices on every nonempty finite open rectangular box. Both exclusions hold throughout (2) when there are edges and for every real hopping when there are none.
 
 For a free mode with energy difference $\omega>0$, the empty and occupied states have opposite phases at time $\pi/\omega$. Independence supplies such a pair for every energy level of the rest of the system. The trace of the evolution operator vanishes. On the wall, many occupation patterns block both creation and annihilation, keeping the site trace far from zero. Once we connect the sites, can this difference persist long enough?
+
+For the [joint Hamiltonian](#thm-ou-apph-h16-joint-quadratic), the electric energy differentiates the change of variables itself. The light quadratic may vary with the links. Any self-adjoint operator on links and mirror may govern the remaining dynamics. Since it acts trivially on the light modes, the commutator of the joint Hamiltonian with each light matrix can contain no derivatives of the wavefunction. A wavefunction that vanishes at a point but has a slope along one link detects the variation of the transported matrix in that direction. That variation must vanish. Only then can we deduce a fixed-link splitting from the joint identity. If we require equality only on [Gauss-invariant states](#thm-ou-apph-h16-gauss-occupation), the same interacting model admits exact equality with the light mode always empty.
 
 ## H.5.1 A spectral test for arbitrary unitary identifications {#sec-ou-apph-h16-factor-test}
 
@@ -15,7 +17,16 @@ d&=\sum_i\min(2,\ell_i-1)\le6 .
 \end{aligned}
 $$
 
-We can maximize the number of neighbors in each coordinate simultaneously. Take $G_6=S(U(3)\times U(2))$, $D=\mathbb C^3\oplus\mathbb C^2$, $R_{16}=\wedge^2D\oplus D^*\oplus\mathbf1$ and $L=R_{16}\otimes I_2$. Use the species, basis and slot order of [H.4.1](appendix-h-h16-common-sources.md#sec-ou-apph-h16-gates) on boxes of arbitrary size. At each site retain spins $0,1$ in each of the sixteen slots. The creation word runs in increasing slot order. In each bracket $|s|$ counts the ones in its $2p$ bits. The site creation operator is
+We can maximize the number of neighbors in each coordinate simultaneously. Take $G_6=S(U(3)\times U(2))$, $D=V\oplus W=\mathbb C^3\oplus\mathbb C^2$, $R_{16}=\wedge^2D\oplus D^*\oplus\mathbf1$ and $L=R_{16}\otimes I_2$. Order sites lexicographically and use the coordinate, dual and induced wedge bases of [H.4.1](appendix-h-h16-common-sources.md#sec-ou-apph-h16-gates). The species in order are
+
+$$
+\begin{aligned}
+&(Q_{\rm quark},u^c,d^c,L_{\rm lep},e^c,\nu^c)\\
+&=(V\otimes W,\wedge^2 V,V^*,W^*,\wedge^2 W,\mathbf1).
+\end{aligned}
+$$
+
+They occupy $6,3,3,2,1,1$ slots respectively. Keeping spins $0,1$ in each slot gives $n=32N$ modes. Creation is exterior multiplication and annihilation its adjoint. In full mode indices we have $\{c_i,c_j^\dagger\}=\delta_{ij}I$ and $\{c_i,c_j\}=0$. At a single site the creation word runs in increasing slot order. In each bracket $|s|$ counts the ones in its $2p$ bits. Take $A=\mathcal O_{16}^\dagger$ given by
 
 $$
 \begin{aligned}
@@ -414,44 +425,232 @@ Thus $\sum_j\lambda_j f_j^\dagger f_j$ splits at $k$, with $bI$ assignable to ei
 With $r$ one-body zero eigenvalues, filling the negative energies and leaving the positive ones empty gives ground multiplicity $2^r$. A scalar factor therefore requires $k\le r$, and placing that many zero modes first suffices. A proper subspace need not admit a smooth, local or gauge-equivariant choice. These free splits specify no chiral sector.
 :::
 
-## H.5.2 Independent sources and the boundary with dynamical gauge fields {#sec-ou-apph-h16-factor-scope}
+## H.5.2 How the electric energy forces a splitting of the matter generator {#sec-ou-apph-h16-factor-scope}
 
-An identification of the entire equal-time algebra must carry all insertions to $F c_i F^\dagger$, $F c_i^\dagger F^\dagger$ and their ordered products with independent source coefficients. If it also intertwines evolution near time zero with the product generated by $Q,M$, differentiation at zero gives (1) up to a common energy shift. For Heisenberg evolution the difference of generators commutes with all matrices and is therefore scalar. Even requiring just the commutator action of $Q$ on a unital light algebra forces the difference to commute with that entire algebra. It therefore acts only on the remainder.
+Along one coordinate line, if $f(0)=0$, then $(Pf)''(0)-P(0)f''(0)=2P'(0)f'(0)$. Varying the slope of $f$ reveals $P'(0)$. On link space we can probe every light matrix this way.
 
-[H.4.8](appendix-h-h16-common-sources.md#sec-ou-apph-h16-car) allows arbitrary hopping for linear canonical transformations. First contraction of the degree-sixteen symbol leaves a missing slot. The two weight conditions let the other fifteen spins distinguish the two spins of that slot. Outputs from distinct sites or from creation and annihilation cannot cancel one another. Linear changes preserve this injectivity, while contraction in a light direction kills a mirror-only symbol. Nonlinear changes can destroy the filtration. The general unitary case beyond (2) remains undecided.
-
-**Why are auxiliary variables different?** [H.4.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-auxiliary) repeatedly resolves the same modes at successive layers. Rows and columns are independent Grassmann variables. In order $z_1,\bar z_1,\ldots,z_p,\bar z_p$ the top coefficient of $e^{-\bar z z}=\prod_i(1+z_i\bar z_i)$ is one. Here $c$ denotes a new Grassmann column. Substitution of $z=D_L c$ multiplies the top coefficient by $\det D_L$ by alternation. The extraction rule requires the inverse determinant, cancelling it exactly. This change requires an invertible square matrix and fails when the kinetic map has a nontrivial kernel. Such an auxiliary Gaussian product, a source marginal, a changed projected action or a split of one isolated step need not give (1).
-
-Equation (12) places no sign constraint on the thermal traces with transport in [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal). The many zero-energy states at a site lie above a negative ground energy and move under an energy shift. They do not establish masslessness. Overlap kinetic zero modes belong to a different one-body operator. Invertibility of the Wilson kernel defining it is a separate condition.
-
-**When links evolve.** On $L^2(G_6^E,dU;\mathcal F)$ in H.3.1 take probability Haar measure and $u>0$. The magnetic term $u^{-2}\sum_p(5-\operatorname{Re}\operatorname{Tr}_D U_p)$ over open-box unit squares is a scalar multiplier. On smooth sections the electric term is
-
-$$
-K_{\rm el}=\frac{u^2}2\sum_e C_{2,e}=-\frac{u^2}2\sum_j X_j^2 .
-$$
-
-The $X_j$ are invariant link derivatives along $iT_j$ for the bi-invariant metric. The Hermitian basis satisfies $\operatorname{Tr}_D T_iT_j=\delta_{ij}/2$ and includes $\operatorname{diag}(-2,-2,-2,3,3)/\sqrt{60}$. Vertex transformations $k$ act by
+**The joint operator.** Put $X=G_6^E$ with probability Haar measure on each link. Before Gauss projection use $L^2(X,dU;\mathcal F_n)$, where $\mathcal F_j=\wedge^\bullet\mathbb C^j$ and $\mathcal F_0=\mathbb C$. Write $H_{\rm mat}(U,t)$ for $H$ of the preceding section. With $u=g_{\rm YM}>0$ as in [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) and any smooth real shift $b(U)$, take
 
 $$
 \begin{aligned}
-(kU)_{xy}&=k_x U_{xy} k_y^{-1},\\
-f(U)&\longmapsto S(k) f(k^{-1}U),\\
-S(k)&=\Gamma\left(\bigoplus_x L(k_x)\right).
+H_{\rm full}&=K_{\rm el}+H_{\rm mat}(U,t)\\
+&\quad{}+(V_{\rm mag}(U)+b(U))I,\\
+V_{\rm mag}(U)&=u^{-2}\sum_{p\in\mathcal P}
+(5-\operatorname{Re}\operatorname{Tr}_D U_p),\\
+K_{\rm el}&=\frac{u^2}2\sum_e C_{2,e}
+=-\frac{u^2}2\sum_{j=1}^{12m}X_j^2 .
 \end{aligned}
+\tag{13}
 $$
 
-The bond transforms by endpoint conjugation and the site term is invariant. By translation and inversion invariance of Haar measure, averaging this unitary action over all vertices, including boundary vertices, projects onto the invariant subspace.
+The set $\mathcal P$ counts each elementary square of the open box once. The ordered transport $U_p$ around its boundary has the same real trace in either orientation. The compact group $G_6$ is connected since the map from $SU(3)\times SU(2)\times U(1)$ given by
 
-For $F(U)$ smooth on a chart, apply the product rule on smooth sections supported there to get
+$$
+(A_3,A_2,z)\longmapsto\operatorname{diag}(z^{-2}A_3,z^3A_2)
+$$
+
+is onto. Take $z^6$ equal to the determinant of the weak block. The Lie algebra consists of block skew-Hermitian matrices of total trace zero and has real dimension $9+4-1=12$. Use the bi-invariant metric given at the identity by $-2\operatorname{Tr}_D(YZ)$. Choose an orthonormal basis $iT_a$ adapted to the two traceless summands and the center, so $T_a$ is Hermitian and $\operatorname{Tr}_D T_aT_b=\delta_{ab}/2$. Differentiation along $U_e\exp(siT_a)$ at zero over all edges gives a frame $X_j$ of the tangent bundle. On each edge $C_{2,e}$ is minus the sum of squares of its derivatives.
+
+The central basis vector is $iY_6/\sqrt{60}$ with $Y_6=\operatorname{diag}(-2,-2,-2,3,3)$ and $\operatorname{Tr}_D Y_6^2=30$. Charge $q$ on the covering circle contributes $q^2/60$. In the defining representation of a simple block of size $a=3,2$, conjugation invariance and irreducibility make the sum of squared Hermitian generators scalar. Its trace is $(a^2-1)/2$, giving $4/3,3/4$ respectively. This also recovers the normalization in H.4.1. For $m>0$ the operator $2K_{\rm el}/u^2$ on the trivial Hermitian bundle over the closed manifold $X$ has scalar principal symbol $\|\xi\|^2 I$, as in the Laplace-type convention of Li and Strohmaier [3, (1.1)], with metric volume normalized to one. We use the product rule directly.
+
+**What independence requires.** Take any nonempty open $O\subseteq X$, including $O=X$. Let $1\le k\le n$, $\mathcal L=\mathcal F_k$ and $\mathcal R=\mathcal F_{n-k}$. On $O$ consider
 
 $$
 \begin{aligned}
-F X_j F^\dagger&=X_j+C_j,\qquad C_j=F(X_j F^\dagger),\\
+\mathsf M_F H_{\rm full}\mathsf M_F^\dagger
+&=\widehat Q+I_{\mathcal L}\otimes M,\\
+(\widehat Q\psi)(U)&=(Q(U)\otimes I_{\mathcal R})\psi(U).
+\end{aligned}
+\tag{14}
+$$
+
+Here $\mathsf M_F$ multiplies pointwise by any smooth complex unitary field $F(U):\mathcal F_n\to\mathcal L\otimes\mathcal R$. Its identification of the full CAR may be nonlinear and need neither preserve parity nor intertwine a prescribed gauge action. The smooth Hermitian even polynomial $Q(U)$ in the light CAR has degree at most two, allowing pairing, scalars and repeated or zero frequencies.
+
+Identify the target with $\mathcal L\otimes L^2(O,dU;\mathcal R)$. Here $M$ is any self-adjoint operator on the second factor whose domain contains $C_c^\infty(O;\mathcal R)$. It can act on both links and mirror, with no restriction on locality, order or form. We must deduce the finite matrix remainder in (1) from (14).
+
+::: {.theorem #thm-ou-apph-h16-joint-quadratic title="Obstruction to an independent quadratic light term in the joint gauge Hamiltonian" status="written-proof" proof="pf-ou-apph-h16-joint-quadratic" source="Omega Unification, Appendix H.5.2, joint quadratic obstruction"}
+On every nonempty finite open rectangular box above let $g,u>0$. Take any real $t$ for $m=0$ and the entire closed range (2) for $m>0$, including $|t|\le\Delta/6144$ on all boxes. For every $O$, every $1\le k\le n$ and all $b,F,Q,M$ as above, (14) cannot hold in $L^2$ on all of $C_c^\infty(O;\mathcal L\otimes\mathcal R)$. The fields need be smooth only where tested. The same exclusion holds with a global remainder when tests are extended by zero and outputs restricted to the chart. On $X$ the tests are all smooth sections, so a global self-adjoint identity is also impossible.
+:::
+
+::: {.proof #pf-ou-apph-h16-joint-quadratic}
+**Domains.** Globally take the closure of (13) from smooth sections. Differentiating Haar invariance makes each $X_j$ skew-symmetric, so $K_{\rm el}$ is symmetric and nonnegative. Restrict polynomials of degree at most $r$ in the link entries and their conjugates to $X$. These nested finite-dimensional spaces are invariant under each derivative, since differentiating a matrix entry gives a linear combination of entries. Their union contains constants, is closed under conjugation and separates points. It is dense in $L^2$ by complex Stone-Weierstrass and density of continuous functions for finite regular Haar measure.
+
+Symmetry makes successive orthogonal differences invariant under $K_{\rm el}$ as well. Diagonalizing there and tensoring with occupation vectors gives a smooth orthonormal eigenbasis. For eigenvalues $\lambda_\nu$ and coefficients $f_\nu$, the corresponding real diagonal operator has domain given by
+
+$$
+\sum_\nu(1+\lambda_\nu^2)|f_\nu|^2<\infty .
+$$
+
+Testing the adjoint on individual basis vectors proves self-adjointness. Truncation gives a core. For any smooth section, integration by parts against these vectors shows that $K_{\rm el}f$ has coefficients $\lambda_\nu f_\nu$. They are square summable, so the diagonal operator is precisely the closure of the electric term.
+
+The smooth Hermitian potential is bounded on the compact base. The bounded term passes through the adjoint and the graph norms are equivalent. Thus (13) is self-adjoint with the same domain and core as the electric term. Unitary multiplication transports the domain and smooth core. Globally $\widehat Q$ is also bounded, so the right side of (14) is self-adjoint on the finite direct sum of copies of $\operatorname{Dom}M$. Even if inclusion of tests were implicit in a global operator equality, testing its domain one light coordinate at a time would force this inclusion. Conversely, agreement on the smooth core would make the right side a self-adjoint extension of the closure on the left, giving equality by maximality.
+
+Locally we need only tests. Multiplication by $F$ and $F^\dagger$ gives inverse maps between the test spaces. Compact support allows smooth extension by zero. We impose no chart boundary condition and make no claim of local essential self-adjointness. For $m=0$ the space $X$ is a point of mass one and everything reduces to matrices.
+
+**Eliminate the remainder first.** This step works for any smooth Hermitian matter potential. For every constant $A_L\in\operatorname{End}(\mathcal L)$ put
+
+$$
+A'=A_L\otimes I,\qquad P_A(U)=F(U)^\dagger A'F(U).
+$$
+
+The matrix $A'$ preserves tests. It takes constant linear combinations of the mirror components and hence commutes with $I\otimes M$ on its domain. Apply (14) to $\mathsf M_F f$ and $A'\mathsf M_F f$, subtract $A'$ times the first equation from the second and pull back. For every original test section $f$ we obtain
+
+$$
+[H_{\rm full},P_A]f=F^\dagger([Q,A_L]\otimes I)F f .
+\tag{15}
+$$
+
+We apply $M$ only to inputs and never require its output to lie in its domain. For a global remainder, constant matrices also commute with extension by zero and restriction. Both sides now have smooth representatives. Equality in $L^2$ implies pointwise equality, since every nonempty open set has positive Haar measure by compactness and a finite cover by translates.
+
+The scalar potentials commute with $P_A$. The electric term gives
+
+$$
+[K_{\rm el},P_A]f=-\frac{u^2}2
+\sum_j\big((X_j^2P_A)f+2(X_jP_A)X_j f\big).
+\tag{16}
+$$
+
+Fix $U_0\in O$. Choose $f(U_0)=0$, with $X_j f(U_0)=v$ and all other frame derivatives zero. In coordinates centered at this point, take a linear function with differential the $j$th dual covector. Multiply by the arbitrary vector $v$ and by a smooth compactly supported cutoff equal to one nearby. The right side of (15) and all terms of order zero on the left vanish, leaving
+
+$$
+-u^2(X_jP_A)(U_0)v=0 .
+$$
+
+Since $u>0$, all first derivatives of $P_A$ vanish everywhere. It is constant on each connected component and the second derivatives in (16) vanish too. This holds vacuously for the empty frame.
+
+**Recover the matter term.** Now prescribe any value of $f(U_0)$ with a cutoff. Conjugating the remaining equation in (15) back gives pointwise
+
+$$
+[FH_{\rm mat}F^\dagger-Q\otimes I,A_L\otimes I]=0 .
+$$
+
+Commutation with diagonal light matrix units makes the difference block diagonal. The other units equate all the blocks. Writing $D_M(U)$ for the common block gives
+
+$$
+FH_{\rm mat}F^\dagger=Q(U)\otimes I+I\otimes D_M(U).
+\tag{17}
+$$
+
+The smooth Hermitian matrix $D_M$ comes directly from subtracting the light term on the right from the left side. We never assign a point value to $M$. Put $F_0=F(U_0)$. Constancy of every $P_A$ on this component makes $F(U)F_0^\dagger$ commute with all $A'$. The same block argument gives a smooth unitary $W(U)$ such that
+
+$$
+F(U)=(I\otimes W(U))F_0 .
+$$
+
+Thus we may use the constant identification $F_0$ in (17), replacing only $D_M$ by $W^\dagger D_M W$ and leaving $Q(U)$ unchanged.
+
+To see the connection explicitly, the product rule gives
+
+$$
+\begin{aligned}
+\mathsf M_F X_j\mathsf M_F^\dagger&=X_j+C_j,\qquad C_j=F(X_j F^\dagger),\\
 (X_j+C_j)^2&=X_j^2+2C_j X_j+(X_j C_j)+C_j^2 .
 \end{aligned}
 $$
 
-A differentiated coefficient in parentheses acts by multiplication. In the linear case write all Majoranas as a column with $F\gamma^{\rm old} F^\dagger=O\gamma$. Hermiticity and the CAR make $O$ real orthogonal. Differentiating and using $(X_j F)F^\dagger=-C_j$ gives
+A differentiated coefficient in parentheses acts by multiplication. Here $C_j=I\otimes W(X_jW^\dagger)$, so $(X_j C_j)+C_j^2$ also acts only on the mirror. Substituting (17) into (14) one light coordinate at a time determines the action of $M$ on tests within each component as
+
+$$
+-\frac{u^2}{2}\sum_j (X_j+W(X_jW^\dagger))^2
++(V_{\rm mag}+b)I_{\mathcal R}+D_M .
+$$
+
+This does not classify local self-adjoint extensions. Even (15) alone for all light matrices suffices for (17).
+
+**Return to the finite spectrum.** Fix any point of $O$. Equation (17) is precisely (1) of [H.5.1](#pf-ou-apph-h16-quadratic-factor) with zero shift and remainder $D_M$. The estimates on both closed intervals and the case without edges give a simple matter ground state and gap $G\ge\Delta/2$, excluding zero frequencies. Since $k\ge1$, at least one positive frequency $\omega\ge G$ forces a trace zero at $\pi/\omega\le2\pi/\Delta<7/\Delta$ by (4)–(5). This contradicts the lower bound $(\alpha/2)^N>0$ in (12).
+:::
+
+For $m>0$ the gauge Hilbert space is infinite-dimensional. The gap and trace here belong to the finite matter fiber, and the distance bound (3) also concerns fixed links alone. The joint conclusion excludes exact equality. It gives neither a norm bound for the joint difference nor a gap for the full gauge system.
+
+## H.5.3 Equality only on Gauss-invariant states {#sec-ou-apph-h16-gauss-occupation}
+
+**Gauge action and domain.** For $h\in G_6^\Lambda$, with $\Gamma$ the direct sum of all exterior powers, take
+
+$$
+\begin{aligned}
+(hU)_{xy}&=h_xU_{xy}h_y^{-1},\\
+S(h)&=\Gamma\left(\bigoplus_x L(h_x)\right),\\
+(\mathcal U_h f)(U)&=S(h)f(h^{-1}U).
+\end{aligned}
+$$
+
+Haar invariance makes this action unitary. In the site creation tensor, permuting spins within a species leaves the coefficient unchanged. Interchanging two gauge indices and relabeling the spins gives a minus sign from the creators. Thus the gauge indices in that species form a top-degree alternating tensor and supply its determinant. The product is $\det R_{16}=1$ as computed in H.5.1. Bonds transform at their endpoints and loops by conjugation at the base point. The bi-invariant metric makes the Casimir invariant under both translations. Thus the unshifted Hamiltonian commutes with $\mathcal U_h$ on the smooth core and by closure on its domain. The shifted Hamiltonian is gauge invariant exactly when $b(hU)=b(U)$ for all $h,U$. H.5.2 needs no such restriction.
+
+The Gauss projection is the probability Haar average over **all vertices, including boundary vertices**.
+
+$$
+\Pi=\int_{G_6^\Lambda}\mathcal U_h\,dh .
+$$
+
+Inversion gives self-adjointness and translation makes every vector in the range invariant. Invariant vectors are unchanged, so this is the orthogonal projection onto them. For invariant $b$, the resolvents commute with the average. The physical subspace therefore reduces $H_{\rm full}$ and its domain there is $\Pi\operatorname{Dom}K_{\rm el}$. Compact integration preserves smoothness. Projecting approximations in the graph norm shows that the projected smooth core is a physical core.
+
+In the new coordinates the transport matrix from $h^{-1}U$ to $U$ is
+
+$$
+F(U)S(h)F(h^{-1}U)^\dagger .
+$$
+
+Globally the projection becomes $\mathsf M_F\Pi\mathsf M_F^\dagger$. Locally both endpoints must lie in the domain of $F$, and a gauge transformation may carry the support of a test out of the chart. Even on an invariant region the transport constraint prevents arbitrary choices of values and first derivatives for physical sections. Constant light matrices need not preserve this space either. We can see the effect of this loss of freedom directly.
+
+::: {.theorem #thm-ou-apph-h16-gauss-occupation title="Exact equality on the Gauss subspace at fixed light occupation" status="written-proof" proof="pf-ou-apph-h16-gauss-occupation" source="Omega Unification, Appendix H.5.3, fixed light occupation on Gauss states"}
+For (13) on every nonempty finite open rectangular box take $b=0$, $g,u>0$ and any real $t$. There exist a constant unitary identification $F$ with $k=1$ and a self-adjoint remainder $M$ as in (14) such that, for $Q=a^\dagger a$, the entire transformed physical subspace reduces both sides of (14) and their restrictions have the same domain and action. Here $a$ annihilates the light mode. Every transformed physical state has light occupation zero.
+:::
+
+::: {.proof #pf-ou-apph-h16-gauss-occupation}
+The same central rotation $\exp(i\theta Y_6)$ at every vertex fixes every link. Adding weights in wedge pairs and reversing them on duals gives $(1,-4,2,-3,6,0)$ in the species order of H.5.1. Let $Z\subset\mathcal F_n$ be the space of total weight zero. Averaging over this circle alone shows that physical wavefunctions take values in $Z$ almost everywhere. Each $H_{\rm mat}(U,t)$ commutes with the circle, and the electric and magnetic terms also preserve sections with values in $Z$.
+
+Choose a mode of nonzero weight. For any occupations of the remaining modes, at most one occupation of this mode gives total weight zero. Hence
+
+$$
+\dim Z\le 2^{n-1}=\dim\mathcal R .
+$$
+
+Choose an isometry $J:Z\to\mathcal R$. Extend $v\mapsto |0\rangle\otimes Jv$ from $Z$ to a constant unitary identification $F$ on the full matter space by completing orthonormal bases on both sides. On mirror sections take
+
+$$
+M=K_{\rm el}+V_{\rm mag}I_{\mathcal R}
++J(H_{\rm mat}|_Z)J^\dagger .
+$$
+
+Extend the last term by zero on the orthogonal complement of $JZ$. The bounded perturbation argument in H.5.2 makes $M$ self-adjoint on the electric domain. Consider the block
+
+$$
+\mathcal B_0=|0\rangle\otimes L^2(X;JZ).
+$$
+
+The constant fiber projection onto this block commutes with the electric term and both Hermitian potentials preserve the block. Thus it reduces both sides. Since $F$ is constant and $Q|0\rangle=0$, the two sides have the same restricted electric domain and the same action there. The transformed physical subspace lies in this block and reduces the left side by gauge symmetry. It therefore reduces the common restriction and hence the right side as well. This includes a single site.
+:::
+
+Thus equality on physical states alone is possible even within (2). Yet $a^\dagger$ carries every nonzero transformed physical state outside this block. This construction supplies no independently accessible light CAR on the physical space.
+
+## H.5.4 Independent sources, evolution and scope {#sec-ou-apph-h16-joint-sources}
+
+**How do sources transform?** An identification of the entire equal-time algebra must carry all insertions to $F c_i F^\dagger$, $F c_i^\dagger F^\dagger$ and their ordered products with independent source coefficients. At fixed links, if it also intertwines evolution near time zero with the product generated by $Q,M$, differentiation at zero gives (1) up to a common energy shift. For Heisenberg evolution the difference of generators commutes with all matrices and is therefore scalar. Even requiring just the commutator action of $Q$ on a unital light algebra forces the difference to commute with that entire algebra. It therefore acts only on the remainder.
+
+For (14), use the grading transported by $F(-1)^{N_f}F^\dagger$ for odd source symbols, with $N_f$ counting all occupied modes. The images need be neither odd in the reference target grading nor linear. The matrix units and wedge convention of H.5.1 show that this transports the entire algebra. For a map between fibers at different link fields, multiply on the left by the outgoing $F$ and on the right by the incoming $F^\dagger$. Adjacent inverses cancel under composition. No extra coherent variables enter.
+
+Suppose the same global identification intertwines $e^{-sH_{\rm full}}$ near $s=0$ from the right with a product $A_s B_s$ of strongly continuous, locally uniformly bounded families through the identity. If their right derivatives on tests are $-\widehat Q$ and $-I\otimes M$ respectively, then (14) follows. Indeed,
+
+$$
+\frac{A_sB_s-I}{s}\psi
+=A_s\frac{B_s-I}{s}\psi+\frac{A_s-I}{s}\psi .
+$$
+
+In the first term the difference quotient converges. The uniform bound and strong convergence of $A_s$ to the identity preserve that limit. On the evolution side, spectral calculus gives the derivative. The Hamiltonian $H_{\rm full}$ has a lower bound $-c$ with $c\ge0$. For spectral values $\lambda$ and $0<s\le1$ the mean value theorem gives $|(e^{-s\lambda}-1)/s|\le e^c|\lambda|$, so dominated convergence applies on the domain. We need no commutation of variable $Q$ with $M$. A single step does not imply this family of identities.
+
+**Which joint splittings are available in the free case?** For $k=0$ take $Q=0$ and put everything in $M$. An empty box has no light mode. At $k=n$ the mirror fiber has dimension one but the remainder can still act on link functions. At this $k$, for $g=0$ and any real $t$, identifying the occupation bases by a constant map gives
+
+$$
+Q(U)=t\sum_e h_e,\qquad M=K_{\rm el}+V_{\rm mag}+b .
+$$
+
+The original sources are unchanged. If also $t=0$ or $m=0$, every $k$ works with $Q=0$ and this $M$ tensored with the mirror identity.
+
+Even with nonzero hopping in the free model we can separate any fixed selection of sterile $\nu^c$ spin channels taken over all sites. The species is trivial and hopping preserves spin, so the chosen one-body space and its orthogonal complement reduce every bond. Order the selected modes first and split the wedges. The two quadratic generators act on separate factors, with all gauge-only terms and the shift assigned to $M$. These constructions keep the original link law and $u>0$. The arbitrary-$k$ splittings by pointwise diagonalization in H.5.1 need not preserve the smooth domain. Even a smooth choice must pass the test in (16).
+
+**Comparison with linear changes.** [H.4.8](appendix-h-h16-common-sources.md#sec-ou-apph-h16-car) allows arbitrary hopping for linear canonical transformations. First contraction of the degree-sixteen symbol leaves a missing slot. The two weight conditions let the other fifteen spins distinguish the two spins of that slot. Outputs from distinct sites or from creation and annihilation cannot cancel one another. Linear changes preserve this injectivity, while contraction in a light direction kills a mirror-only symbol. Nonlinear changes can destroy the filtration. The general unitary case beyond (2) remains undecided.
+
+Apply the connection formula following (17) to any smooth identification, without assuming (14). In the linear case write all Majoranas as a column with $F\gamma^{\rm old} F^\dagger=O\gamma$. Hermiticity and the CAR make $O$ real orthogonal. Differentiating and using $(X_j F)F^\dagger=-C_j$ gives
 
 $$
 [C_j,\gamma]=-O^t(X_j O)\gamma .
@@ -461,11 +660,16 @@ The coefficient matrix is skew. By the quadratic commutator formula in H.4.8 a q
 
 In general the connection coefficients must come from one unitary family but can contain high-degree matter matrices. For example, after a fixed occupation identification take $F=e^{if(U)P_0}$ with $f$ smooth and real and $P_0$ the projection onto the empty state. Then $C_j=-i(X_j f)P_0$, and the vacuum projection product in the matrix units above has nonzero top degree.
 
-An arbitrary pointwise identification need not even preserve the smooth domain. Gauge transport becomes $F(U)S(k)F(k^{-1}U)^\dagger$. Restriction to invariants need not preserve factors or spectral multiplicities.
+**Why are auxiliary variables different?** [H.4.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-auxiliary) repeatedly resolves the same modes at successive layers. Rows and columns are independent Grassmann variables. In order $z_1,\bar z_1,\ldots,z_p,\bar z_p$ the top coefficient of $e^{-\bar z z}=\prod_i(1+z_i\bar z_i)$ is one. Here $c$ denotes a new Grassmann column. Substitution of $z=D_L c$ multiplies the top coefficient by $\det D_L$ by alternation. The extraction rule requires the inverse determinant, cancelling it exactly. This change requires an invertible square matrix and fails when the kinetic map has a nontrivial kernel. Such an auxiliary Gaussian product, a source marginal, a changed projected action or a split of one isolated step need not give (1).
 
-Hence the obstruction applies in these ranges to proposals for [Question 2](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection) that separately require (1) for the frozen matter generator, for example a fixed matter identification retaining the same separate gauge-only terms. A joint differential identity allowing these connections, a transformation mixing links and matter, an identity only after Gauss projection or a different common chiral action still requires its own action, boundary conditions, source and measure maps and control of physical excitations.
+Equation (12) places no sign constraint on the thermal traces with transport in [H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal). The many zero-energy states at a site lie above a negative ground energy and move under an energy shift. They do not establish masslessness. Overlap kinetic zero modes belong to a different one-body operator. Invertibility of the Wilson kernel defining it is a separate condition.
 
-The argument takes no infinite-volume or continuum limit and uses neither the Riemann hypothesis nor other arithmetic or Omega inputs. Charged mirror decoupling, a relativistic continuum limit with Lorentz symmetry, generation selection and a physical cutoff have yet to be derived from first principles. The book's accounting remains 4/4 MODEL and 0/4 first principles.
+**Returning to [Question 2](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection).** H.5.1 already constrains proposals that separately require (1), such as a fixed matter identification retaining the same independent gauge-only terms. H.5.2 also treats identifications varying smoothly with the links. If light matrices enter differential terms, derivatives may appear on the right of (15), so tests vanishing at a point need no longer isolate $X_jP_A$. If a unitary mixes distinct link points, a pulled-back light matrix need not even act by multiplication. To use this proof one must establish a representation of the pulled-back light algebra by smooth matrix multipliers and the order-zero commutator law (15) on unrestricted tests.
+
+For a light factor acting independently on physical states one must also give its representation there and justify lifting the identities to the unprojected space, or argue directly on the restricted space. Auxiliary Gaussian products do not supply these hypotheses. A different common chiral action still requires an explicit action, boundary conditions, source and measure maps and control of physical excitations.
+
+The argument takes no infinite-volume, continuum or coupling limit and uses neither the Riemann hypothesis nor other arithmetic or Omega inputs. Charged mirror decoupling, a relativistic continuum limit with Lorentz symmetry, generation selection and a physical cutoff have yet to be derived from first principles. The book's accounting remains 4/4 MODEL and 0/4 first principles.
 
 1. S. Bravyi, [Lagrangian representation for fermionic linear optics](https://arxiv.org/html/quant-ph/0404180v2), §II.
 2. I. Klich, [A note on the Full Counting Statistics of paired fermions](https://arxiv.org/html/1403.7824v2), §§II–III.
+3. L. Li and A. Strohmaier, [The local counting function of operators of Dirac and Laplace type](https://arxiv.org/pdf/1509.00198), Introduction, (1.1).
