@@ -61,6 +61,7 @@
   - [A.13 十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [A.14 十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md)
   - [周期时间 Wilson 参考核的行列式和乐](appendix-a-periodic-wilson-holonomy.md)
+  - [十六槽镜像壁的奇宇称阈值](appendix-a-h16-odd-threshold.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [B.5 已知物理全景匹配与跨卷组合总图](appendix-b-known-physics-atlas.md)
 - [附录 C 固定哈尔窗计数的显式常数](appendix-c.md)
