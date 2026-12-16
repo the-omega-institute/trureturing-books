@@ -371,7 +371,7 @@ $$
 $$
 \left|\mathcal R F_M-\beta^4 c_M\right|
 \le(\log 2)\frac{(|\beta|/R)^6}{1-|\beta|/R},
-\qquad |\beta|<R .
+\qquad |\beta| < R .
 $$
 
 界中没有片数和链矩阵，半径可随体积增大而缩小。

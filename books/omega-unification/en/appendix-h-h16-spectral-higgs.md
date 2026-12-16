@@ -371,7 +371,7 @@ If $C=0$ the response is zero. Otherwise put $R=\log(3/2)/C$. On $|\beta|\le R$ 
 $$
 \left|\mathcal R F_M-\beta^4 c_M\right|
 \le(\log 2)\frac{(|\beta|/R)^6}{1-|\beta|/R},
-\qquad |\beta|<R .
+\qquad |\beta| < R .
 $$
 
 The bound is independent of the number of slices and of the link matrices. The radius can shrink with increasing volume.
