@@ -894,7 +894,7 @@ Use the stationary single-gate width law with density $2x(-v''(x))/D$ for $\eta_
 
 ### The exact joint boundary at fixed tolerance {#sec-waist-finite-tolerance-budget}
 
-`ARGUED` Put $a=\eta/\tau$ and $c=1/(2T)-1$. In the same short-window model, for all sufficiently small $\tau$ and $a_*\le a\le3/2$, the closed upper budgets for count and angular rates have the following boundary. For $b\in[a_*,a]$, the excess count rate $j_\tau$ and angular rate saving $\Delta_\tau$ are
+`ARGUED` Put $a=\eta/\tau$ and $c=1/(2T)-1$. In the same short-window model, for all sufficiently small $\tau$ and $a_*\le a\le8/5$, the closed upper budgets for count and angular rates have the following boundary. For $b\in[a_*,a]$, the excess count rate $j_\tau$ and angular rate saving $\Delta_\tau$ are
 
 $$
 \begin{aligned}
@@ -927,42 +927,56 @@ $$
 b_c=\frac{(P+\lambda)G}{(P+\lambda)G-E_0-\lambda(6-S)} .
 $$
 
-The cycle inequality and sharp limit give $b_c\ge b$ and $b_c\to b$, so choose $b_c<a$. The positive gain of consecutive gates $i,i+1$ determines the gap between those two gates. Use $\tau$ when the gain is positive and $3\tau$ when it is zero. The six gaps are $(1,3,1,1,3,1)\tau$. Use a uniform random phase. The normalized switching times are $0,1,4,5,6,9$ and the period is ten. Let $k(s)$ be the phase-averaged deficit and put $\ell(s)=((S+G)s-G)/10$. We have $k(s)=Ss/10$ on $[0,1]$ and $k=\ell$ on $[1,2]$, since only positive-gain pairs can occur together in these windows.
+The cycle inequality and sharp limit give $b_c\ge b$ and $b_c\to b$, so choose $b_c<a$. Give the positive-gain pairs gaps of $\tau$ and the two zero-gain pairs gaps of $17\tau/4$. Choose the phase uniformly. The normalized period is $M=25/2$.
 
-At the limiting launch $p=(T,1,-1-T)$, the states on the first five unit phase intervals are $Rp,RB_1p,RB_1p,RB_1p,Rp$. Reflection by $R$ gives the other five. The squared norm is four, so $10k(s)$ in the table is ten minus half the sum of the listed inner products.
+Write $k(s)$ for the phased cycle deficit and $\ell(s)=((S+G)s-G)/M$. For $s\in[0,1]$ one has $Mk(s)=Ss$, and for $s\in[1,2]$ one has $k(s)=\ell(s)$. The overlap of a positive-gain pair in this latter interval is $s-1$, and overlap of three gates has zero phase measure. The switching times are $0,1,21/4,25/4,29/4,23/2$ modulo $M$. At the limiting launch $p=(T,1,-1-T)$ the successive states are $A,B,A,C,D,C$, where $A=Rp$, $B=RB_1p$, $C=p$, $D=B_1p$ and $B_1(x,y,z)=(-y,-z,x)$. Each squared norm is four. The off-diagonal dot products, in the order $AB,AC,AD,BC,BD,CD$, are $0,2,-2-2T,-2-2T,-2T,0$.
 
-| Lag $s$ | Unnormalized inner products on the first five phase intervals | Limit of $10k(s)$ |
-|---|---|---|
-| $1$ | $0,4,4,0,2$ | $5$ |
-| $2$ | $0,4,0,-2-2T,-2-2T$ | $10+2T$ |
-| $3$ | $0,0,-2-2T,-2T,-2-2T$ | $12+3T$ |
-| $4$ | $4,-2-2T,-2T,-2T,-2-2T$ | $10+4T$ |
-| $5$ | $2,-2T,-2T,-2T,2$ | $8+3T$ |
+To compute $Mk(s)$, subtract from $M$ the sum of the dot products times the overlap lengths, divided by four. The overlap for intervals $[e_i,e_{i+1})$ and $[e_j,e_{j+1})$ is the sum over $h=0,1$ of $[\min(e_{i+1},e_{j+1}+hM-s)-\max(e_i,e_j+hM-s)]_+$, for $0\le s\le M$. Differences of switching times give the breakpoints. By symmetry $k(M-s)=k(s)$, so the first half suffices to specify the affine pieces and bound the maximum.
 
-The switching times are integers, so the overlaps of the state intervals make $k$ affine between adjacent integer lags. Periodicity and $k(10-s)=k(s)$ give $\sup k<139/100$ for nearby strict cycles. Put $\Phi(s)=10(\ell(s)-k(s))$. The table and symmetry give $\Phi(2)=0$. The slopes on $[2,3]$, $[3,4]$, $[4,5]$, and $[5,6]$ are at most $4,8,9,4$, respectively, since their limits are $3+T,7+T,7+3T,3+T$.
+| $s$ | Limiting $Mk(s)$ |
+|---:|---:|
+| $0$ | $0$ |
+| $1$ | $5$ |
+| $2$ | $10+2T$ |
+| $17/4$ | $29/2+17T/4$ |
+| $21/4$ | $25/2+21T/4$ |
+| $25/4$ | $21/2+17T/4$ |
 
-Put $A_0=3/2$, $q_0=1369/1000<a_*$, and $d=11/8$. Set $\gamma=10\rho_{b_c}/G$ and $\alpha_c=99\kappa/(100\gamma)$. Let $J_q(s)=0$ for $s\le q$ and $J_q(s)=s\log(s/q)-s+q$ for $s>q$. Use the perturbation $f_c=(\ell-\alpha_c J_{b_c})_+$. For small $\tau$ we have $199\kappa/200\le m'(x)\le201\kappa/200$ almost everywhere on $0<x\le6\tau$, and we can take $G>16/13$. At $s\ge2$, the quotient $J_q(s)/(A_0-q)$ increases strictly for $q\in[q_0,A_0)$. Its derivative has the sign of $J_q(s)-(A_0-q)(s-q)/q$. This is positive because $J_q(s)\ge(s-q)^2/(2s)$ and $(s-q)/(2s)\ge(2-A_0)/4>(A_0-q_0)/q_0$. Consequently
-
+Put $q=b_c$ and set $\gamma=M\rho_q/G$. Put $A_0=8/5$, $q_0=1369248/10^6$, $d=136925/10^5$ and $J_q(s)=s\log(s/q)-s+q$ for $s>q$, extended by zero for $s\le q$. Use
 $$
-10\alpha_c J_{b_c}(s)
-\ge \frac{(99/100)(16/13)}{(201/200)(A_0-q_0)}J_{q_0}(s)
-\ge 9J_d(s) \qquad(s\ge2).
+f_c(s)=\left(\ell(s)-\frac{999998\kappa}{10^6\gamma}J_q(s)\right)_+.
 $$
-
-For $s\le2$, the inequality $f_c\le k$ follows from $\ell\le k$. On $[2,3]$ compare $9J_d(s)$ with $4(s-2)$. Their difference has global minimum $8-9d(\exp(4/9)-1)>23/40$, since the first two log series terms at $3/13$ give $\log(8/5)>4/9$. On $[3,4]$ the derivative of $9J_d$ is at least $234/35$. At three its excess over $\Phi$ is at least $9(3\cdot26/35-3+d)-4$, so the excess throughout the interval is at least $33/280$. On $[4,6]$, $\log(4/d)>1$ makes $9J_d'$ exceed nine and hence exceed the slopes of $\Phi$. The first four log series terms at $37/59$ give $9J_d(6)>37>10\ell(6)$. Since $10\ell'<7$, $f_c$ vanishes from six onward. Thus $0\le f_c\le k$ at every lag.
-
-To control the lower error bound, use the increase of $(a-q_0)/a$ with $a$. The inequality $\gamma\le(65/8)(201/200)(a-b_c)\kappa$ and the following comparison imply $\gamma\tau\sup k<\delta$.
-
+For small $\tau$, $m'$ is between $(999999/10^6)\kappa$ and $(1000001/10^6)\kappa$ up to $21\tau/2$. The bounds $6180339887/10^{10}<T<6180339888/10^{10}$ follow from $T^2+T=1$ and give $q_0<a_*<d$. For strict cycles close to the limit, $G>1236067/10^6$ and $M\sup k<17127/1000$ by the table. For $s\ge2$ the derivative of $J_q(s)/(A_0-q)$ has the sign of $s\log(s/q)-A_0(s/q-1)$. The inequality $\log y\ge 2(y-1)/(y+1)$ for $y\ge1$ shows this sign is positive, since $2sq/(s+q)\ge 4q_0/(2+q_0)>A_0$. Also $J_{q_0}(s)\ge J_d(s)$. The bound on $m'$ therefore gives
 $$
-\frac{65}{8}\frac{201}{200}\frac{139}{100}\left(\frac32-q_0\right)
-<\frac{199}{200}\frac32 .
+\frac{999998\kappa M}{10^6\gamma}J_q(s)\ge C_J J_d(s),\qquad C_J=\frac{26783}{5000},
 $$
+using $(999998/1000001)(1236067/10^6)/(A_0-q_0)>C_J$.
 
-Let $v(x)=u(x)-\gamma\tau f_c(x/\tau)$. Where $f_c$ is positive past $b_c$, $\gamma f_c''(s)=-99\kappa/(100s)$. Since $-xu''(x)=m'(x)$, $v$ remains concave. Clipping gives downward jumps in $v'$. The derivatives of $\gamma f_c$ are uniformly bounded and $u'(x)$ diverges at zero, so $v$ is increasing for small $\tau$. At $x_0=b_c\tau$, $f_c$ and $\ell$ have the same value and derivative. Thus $v(x_0)-x_0v'(x_0)=m(x_0)+\gamma\tau G/10=\delta$ and $r_v=v'(x_0)=u'(x_0)-\gamma(S+G)/10$.
+Let $\Phi(s)=M(\ell(s)-k(s))$. The following rational tangents establish $C_JJ_d(s)>\Phi(s)$ throughout $[2,21/2]$. For each row, $L$ is a strict lower bound for $\log(r/d)$ and $C_J(sL-r+d)$ is a lower bound for the tangent to $C_JJ_d$ at $r$. At every listed endpoint the rational tangent bound exceeds the limiting $\Phi$ by more than $1/20$. Substitution uses the phase table and the stated bounds on $T$. The logarithm bounds follow from the first 24 terms of $2\sum_{n\ge0}z^{2n+1}/(2n+1)$ with $z=(r-d)/(r+d)$. Affine interpolation over each listed subinterval preserves the strict inequality for nearby cycles.
+
+| $r$ | $L$ | Endpoints $s$ |
+|---:|---:|:---|
+| $27/10$ | $678/1000$ | $2,17/4$ |
+| $21/4$ | $1343/1000$ | $17/4,21/4$ |
+| $25/4$ | $1518/1000$ | $21/4,25/4,29/4$ |
+| $33/4$ | $1795/1000$ | $29/4,33/4,21/2$ |
+
+At $r=21/2$ the same series gives $\log(r/d)>2036/1000$. Hence $C_JJ_d(r)>M\ell(r)$ and $C_JJ_d'(r)>S+G$ for nearby strict cycles, so $f_c=0$ from this lag onward. On $[0,2]$, $\ell\le k$, and the positive part in the definition of $f_c$ preserves $0\le f_c\le k$. Thus this bound holds for every lag.
+
+The perturbation $v(x)=u(x)-\gamma\tau f_c(x/\tau)$ is increasing and concave for small $\tau$. On the curved positive branch, $v''\le-\kappa/(10^6x)$ almost everywhere by the bound on $m'$, and the positive part produces only downward jumps of $v'$. The perturbing first derivative is uniformly bounded on the support because $\gamma$ is bounded and the factor $\gamma$ cancels in the $J_q$ term. At $x_0=q\tau$, $f_c(q)=\ell(q)$ and $f'_c(q)=\ell'(q)$, so the tangent has slope $r_v=u'(x_0)-\gamma(S+G)/M$ and intercept $\delta$.
 
 Let $\nu$ be the Stieltjes measure of the decrease of $v'_+$ on $(x_0,H)$, with additional mass $v'(H-)$ at $H$. Its total mass is $r_v$. For single-gate deficit $D_0>1/2$, give the fair-block law of width $w$ probability mass $(2w/D_0)\nu(dw)$. At width $w$, the deficit is $(D_0/2)\min(x/w,1)$ and the gate rate is $1/(2w)$. The mixture deficit $V(x)=\int\min(x,w)\nu(dw)$ equals $r_vx$ up to $x_0$ and $v(x)-\delta$ afterward, since its right derivative there is $v'_+$. This accounts for atoms at derivative jumps. The active probability is $2V(H)/D_0\le4u(H)<1$, the count rate is $r_v/D_0$, and the angular rate is $\arccos(1-D_0)r_v/D_0$.
 
-Give the cycle probability $\gamma\tau$ from the remaining constant paths. The uniform bound on $\gamma$ and $4u(H)<1$ leave enough mass for small $\tau$. All widths exceed $\tau$ and the combined error lies in $[-\gamma\tau\sup k,\delta]$, since $0\le v-V\le\delta$ and $0\le f_c\le k$. With the cycle fixed, let $D_0\uparrow1$, then send the cycle to its sharp limit. The cycle adds count and angular rates $6\gamma/10$ and $\gamma(PS+E_0)/10$. Substituting $\gamma/10=\rho_{b_c}/G$ and using $S\to5,G\to2T,E_0/G\to\pi/(12T)$, the total rates tend to $u'(b\tau)+c\rho_b$ and $P(u'(b\tau)-\rho_b/a_*)$. The single-gate law gives the endpoint $b=a$. The resulting closed upper budgets match all the supporting bounds.
+Give the cycle probability $\gamma\tau$ from the remaining constant paths. The uniform bound on $\gamma$ and $4u(H)<1$ leave enough mass for small $\tau$. All widths exceed $\tau$. The signed error $u-V-\gamma\tau k$ equals $v-V-\gamma\tau(k-f_c)$, with $0\le v-V\le\delta$. Before contact, $f_c=(\ell)_+$, so $k-f_c=0$ on $[1,q]$ and $k-f_c\le G/M$ on $[0,1]$. The latter follows from $M(k-\ell)=G(1-s)$ when $\ell\ge0$ and from $Ss\le SG/(S+G)<G$ when $\ell<0$. Consequently the early error is at least $-\tau\rho_q> -\delta$. At and after contact $v-V=\delta$, and $\gamma\tau\sup k<2\delta$ follows from the inequality
+
+$$
+\frac{1000001}{10^6}\frac{17127}{1000}\frac{A_0-q_0}{1236067/10^6}
+<2\frac{999999}{10^6}A_0 .
+$$
+
+and the increase of $(a-q_0)/a$. This proves the original two-sided tolerance.
+
+The cycle contributes count and angular rates $6\gamma/M$ and $\gamma(PS+E_0)/M$. Let the one-gate deficit increase to one and then take the sharp-cycle limit, using $\gamma/M=\rho_q/G$ and $q\to b$. The total rates tend to $u'(b\tau)+c\rho_b$ and $P(u'(b\tau)-\rho_b/a_*)$, yielding the two curvature integrals. The single-gate law covers $b=a$ and the rectangle at $a=a_*$.
 
 For fixed $a,b$ and $\tau$ tending to zero, the curvature weight $-\tau u''(s\tau)$ tends uniformly to $\kappa/s$. The two integrals therefore tend to $\kappa[\log(a/b)+c(a-b)]$ and $P\kappa[(a-b)/a_*-\log(a/b)]$, respectively.
 
