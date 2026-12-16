@@ -276,7 +276,7 @@ $$
 
 ## H.6.6 两站振幅的连通响应 {#sec-ou-apph-h16-spectral-response}
 
-::: {.theorem #thm-ou-apph-h16-spectral-higgs-response title="十六槽壁上谱希格斯配对的连通响应" status="written-proof" proof="pf-ou-apph-h16-spectral-higgs-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.6.6, connected response of the spectral Higgs pair on the H16 wall"}
+::: {.theorem #thm-ou-apph-h16-spectral-higgs-response title="十六槽壁上谱希格斯配对的连通响应" status="written-proof" proof="pf-ou-apph-h16-spectral-higgs-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.6.6, connected response of the spectral Higgs pair on the H16 wall" request="https://github.com/the-omega-institute/trureturing-requests/issues/2215"}
 在 H.6.1 至 H.6.4 的一代有限盒模型中，固定任意静态空间链和站场，取恒等时间输运、普通闭合、零源以及 Gauss 投影前的全壁物质迹。对不同站点 $x,y$，将 $\phi_x,\phi_y$ 分别乘独立实振幅 $p_x,p_y$，保持 $\mu$ 和其余数据不变。令 $\mathcal R$ 取原点泰勒系数 $[p_xp_y]$，或取有限差分
 
 $$

@@ -276,7 +276,7 @@ Thus every coefficient can be recovered even when the integrated trace has zero 
 
 ## H.6.6 Connected response to two site amplitudes {#sec-ou-apph-h16-spectral-response}
 
-::: {.theorem #thm-ou-apph-h16-spectral-higgs-response title="Connected response of the spectral Higgs pair on the H16 wall" status="written-proof" proof="pf-ou-apph-h16-spectral-higgs-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.6.6, connected response of the spectral Higgs pair on the H16 wall"}
+::: {.theorem #thm-ou-apph-h16-spectral-higgs-response title="Connected response of the spectral Higgs pair on the H16 wall" status="written-proof" proof="pf-ou-apph-h16-spectral-higgs-response" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.6.6, connected response of the spectral Higgs pair on the H16 wall" request="https://github.com/the-omega-institute/trureturing-requests/issues/2215"}
 In the one-generation finite box of H.6.1 through H.6.4, fix arbitrary static spatial links and site fields. Use identity temporal transports, ordinary closure, zero sources and the full wall matter trace before Gauss projection. At distinct sites $x,y$ multiply $\phi_x,\phi_y$ by independent real amplitudes $p_x,p_y$, respectively, keeping $\mu$ and all other data fixed. Let $\mathcal R$ extract the Taylor coefficient $[p_xp_y]$ at the origin or take the finite difference
 
 $$
