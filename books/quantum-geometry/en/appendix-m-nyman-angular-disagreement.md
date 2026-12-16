@@ -299,19 +299,21 @@ At the same face point $(r,r)$, let $F_{\mathrm{face}}(r)$ be the normalized exc
 
 ::: {.theorem #thm-app-m-nyman-angular-threshold-shift title="Difference of the two local face thresholds" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/AngularThreshold.moving_cap_angular_threshold_shift"}
 Fix the same radial root. There are $R,\delta>0$, $C\ge0$, and a local contact curve $W_*$ that is $C^2$ at zero with $W_*(0)=k$. For $0<t<\delta$ and $|W-k|<\delta$, the capped Hessian attains its infimum. All attaining pairs share the same scaled depth $x$, and the restored upper depth is $1$ exactly when $W\le W_*(t)$. For each attaining reference with $d=W-W_*(t)>0$, both face energies have unique interior minimizers over $I=[k-R,k+R]$ and satisfy
+
 $$
 \left|
 \frac{\min_I E_{\mathrm{face}}-\min_I F_{\mathrm{face}}}{t^2d^2}
 -\frac{4D^2k^2H^2}{G_0(H+D)^2}
 \right|\le C(t+|W-k|).
 $$
+
 :::
 
 ::: proof
-Write $m_E,m_F$ for the two minimizing coordinates. The minimizing inequalities bound the difference of minima between $E_{\mathrm{face}}(m_E)-F_{\mathrm{face}}(m_E)$ and $E_{\mathrm{face}}(m_F)-F_{\mathrm{face}}(m_F)$. The correction at a sample equals $t^2G_r c_x(r)^2$, where $G_r$ is its eigenvalue gap and $t^2c_x(r)$ is the signed determinant of its minimizing axis and the reference axis. The derivative of the scaled determinant in the second sample coordinate at contact is $2Dk/G_0$. The determinant vanishes at the reference depth, so the two-point remainder is bounded by the sample displacement times $C(t+|W-k|)$. Both minimizing coordinates satisfy $(m-x_2)/d=-H/(H+D)+O(t+|W-k|)$, and $G_r=G_0+O(t+|W-k|)$ there. Substitution gives the same leading correction at both minima. The full proof is checked by the Lean kernel.
+Write $m_E,m_F$ for the two minimizing coordinates. The minimizing inequalities bound the difference of minima between $E_{\mathrm{face}}(m_E)-F_{\mathrm{face}}(m_E)$ and $E_{\mathrm{face}}(m_F)-F_{\mathrm{face}}(m_F)$. The correction at a sample equals $t^2G_r c_x(r)^2$, where $G_r$ is its eigenvalue gap and $t^2c_x(r)$ is the determinant of the minimizing sample direction followed by the reference direction, with both unit representatives chosen to have positive gap-direction component. The derivative of the scaled determinant in the second sample coordinate at contact is $2Dk/G_0$. The determinant vanishes at the reference depth, so at each of the two minimizing points the two-point remainder is bounded by the sample displacement times $C(t+|W-k|)$. Both minimizing coordinates satisfy $(m-x_2)/d=-H/(H+D)+O(t+|W-k|)$, and $G_r=G_0+O(t+|W-k|)$ there. Substitution gives the same leading correction at both minima. The full proof is checked by the Lean kernel.
 :::
 
-The coefficient is positive. For sufficiently small $t+|W-k|$, a cutoff $s^2$ strictly between the two minima admits a direction on the local face while the reference-direction sublevel misses that face. The measure of the reflected disagreement requires the strict inequalities for the two signed directions.
+The coefficient is positive. For $d>0$ and sufficiently small $t+|W-k|$, a cutoff $\min_I F_{\mathrm{face}}<s^2<\min_I E_{\mathrm{face}}$ admits a direction on the local face interval $I$. The reference-direction sublevel misses $I$. The two reflected gates disagree at samples where exactly one direction passes the strict cutoff.
 
 ## Exact saturation and relative error
 
