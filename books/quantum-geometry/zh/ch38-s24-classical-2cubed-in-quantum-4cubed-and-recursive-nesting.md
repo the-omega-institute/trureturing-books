@@ -47,6 +47,12 @@
 
    式（38.24.1）将[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md) `OmegaMask64` 的 `8 + 56 = 64` 矩阵分割字面还原为三维超立方子空间嵌入：$8 \times 8$ 世界算符的主对角元（$\mathbf{r} = \mathbf{c} \iff \mathbf{q} = (0,0,0)$，对应位板 `GR_DIAG_MASK = 0x8040201008040201`）经 $\mathcal{B}_3$ **一一映上**三维对合不动子空间 $\mathbb{F}_2^3 \subset \mathbb{F}_4^3$（基数 $2^3 = \mathbf{8}$）；全部副对角相干桥（$\mathbf{r} \neq \mathbf{c} \iff \mathbf{q} \neq (0,0,0)$，对应 `QM_COH_MASK = 0x7FBFDFEFF7FBFDFE`）**一一映上**外部量子补集 $\mathbb{F}_4^3 \setminus \mathbb{F}_2^3$（基数 $4^3 - 2^3 = 64 - 8 = \mathbf{56}$）！
 
+**从槽位地址读出域迹。** 记矩阵行、列为 $G,P\in\{0,\dots,7\}$，第 $i$ 位为 $g_i,p_i$。行优先地址为 $8G+P$。在 Morton 布局中，第 $i$ 个四进制数字为 $m_i=2g_i+p_i$，整字为 $w=\sum_{i=0}^2 m_i4^i$。式（38.24.1）在单轴上给出 $\beta_i=g_i+(g_i\oplus p_i)\omega$。若 $\{1,\omega\}$ 的系数占标签的低位和高位，则标签为 $t_i=2(g_i\oplus p_i)+g_i$。因为 $\omega^2=\omega+1$，平方把常数项从 $g_i$ 变成 $p_i$，并保持 $\omega$ 的系数，从而实现行列互换。域迹 $\beta_i+\beta_i^2=g_i\oplus p_i$。若按两个三位块存储，则高位块存三根轴的迹，低位块存行号，地址为 $8(G\oplus P)+G$。
+
+移位后的奇位 $g_i$ 与原字的偶位 $p_i$ 在同一位置异或。掩码 $21=1+4+16$ 提取三个偶位，所以 $(w\oplus(w\gg1))\mathbin{\&}21=\sum_i(g_i\oplus p_i)4^i$，其值为零当且仅当 $G=P$。任取八种轴子集之一，只在选中的 $k$ 根轴上要求迹零。每根选中轴有两种对角取值，其余轴各有四种取值，共保留 $4^{3-k}2^k$ 个基方向。筛选条件是 $t_i<2$，即 $m_i\in\{0,3\}$。直接用 $m_i<2$ 会误留地址 $1$，也会误删地址 $3$。
+
+**同一筛选在算符空间中的含义。** 在单比特标准 $Z$ 基中，矩阵单位满足 $ZE_{gp}Z=(-1)^{g+p}E_{gp}$，所以完全去相位 $\mathcal D_Z(A)=(A+ZAZ)/2$ 保留对角单位，并把非对角单位送到零。具体地，$2E_{00}=I+Z$、$2E_{11}=I-Z$、$2E_{01}=X+iY$、$2E_{10}=X-iY$。在泡利基中，$I,Z$ 与 $Z$ 对易，$X,Y$ 与 $Z$ 反对易。按 $I,Z,X,Y$ 编号时，标签小于 2 同样选出保留的基方向。张量积中仅对选中轴施加这个投影，便得到上述维数。标签取余可以编码两个已保留的符号。若先给 $X$ 的标签 2 取余，则得到 $I$ 的标签 0，而 $\mathcal D_Z(X)=0$。 [固定版本的逐项复算](https://github.com/the-omega-institute/omega64mmX/blob/43c9d12b2af7cff258fe6f255b4e5e7f678b370e/crates/omega64mmx-core/tests/cases.rs)
+
 ::: {.viz src="recursive-2cubed-in-4cubed-hypercube-sandbox" preset="f2cubed-in-f4cubed-involution-bijection" height="500"}
 $\mathbb{F}_2^3 \subset \mathbb{F}_4^3$ 平方对合不动核与 $8 \times 8$ 世界算符转置等变双射（`OMEGA//CUBE-2IN4` · `f2cubed-in-f4cubed-involution-bijection`，`MODEL` 表征）：沿进度轴将 $8 \times 8$ 矩阵槽位 $(\mathbf{r}, \mathbf{c})$ 经 $\mathcal{B}_3(\mathbf{r}, \mathbf{c}) = \mathbf{r} + \omega(\mathbf{r}\oplus\mathbf{c})$ 折入中心化 $4 \times 4 \times 4$ 晶格 $\mathcal{L}_4^3 = \{-3,-1,+1,+3\}^3$，青色高亮 $8$ 枚对合不动主对角实核 $\operatorname{Fix}(\varphi^{\times 3}) = \mathbb{F}_2^3$，品红与紫色配对展示 $56$ 座副对角手性槽（如 $(1,5) \leftrightarrow (5,1)$ 对应 $(1,-1,-3) \leftrightarrow (1,-1,+3)$，模方均为 $11$）。
 :::
