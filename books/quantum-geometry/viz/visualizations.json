@@ -14873,6 +14873,126 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "recursive-2cubed-in-4cubed-hypercube-sandbox",
+      "code": "OMEGA//CUBE-2IN4",
+      "title": "经典 2³ 嵌在量子 4³ 中心",
+      "title_en": "Classical 2³ at the Centre of Quantum 4³",
+      "summary": "折叠 8 × 8 槽位得到 4³ 晶格，比较同心四壳与八个陪集，探索双向递归，并检查 u64 十代槽位。",
+      "summary_en": "Fold the 8 × 8 slots into a 4³ lattice, compare four shells with eight cosets, explore two-way recursion, and inspect the ten slots of a u64.",
+      "path": "recursive-2cubed-in-4cubed-hypercube-sandbox/",
+      "thumbnail": "recursive-2cubed-in-4cubed-hypercube-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-16",
+      "chapter": 38,
+      "section": "38.24",
+      "presets": [
+        "f2cubed-in-f4cubed-involution-bijection",
+        "concentric-four-shell-8-24-24-8-explosion",
+        "f4-quotient-1-plus-7-parallel-coset-worlds",
+        "bidirectional-fractal-zoom-169-over-512",
+        "u64-ten-generation-q3d3-slot-inspector"
+      ],
+      "preset_titles": {
+        "f2cubed-in-f4cubed-involution-bijection": {
+          "zh": "平方对合不动核：8 × 8 板折进 4 × 4 × 4 晶格，8 个主对角槽留在中心，56 个副对角槽成 28 对转置对",
+          "en": "The fixed core of the squaring involution: the 8 × 8 board folds into the 4 × 4 × 4 lattice, the 8 diagonal slots stay at the centre and the 56 off-diagonal slots form 28 transpose pairs"
+        },
+        "concentric-four-shell-8-24-24-8-explosion": {
+          "zh": "同心四壳爆炸：模方 3、11、19、27，𝒞Q 全格互换，ℐ₉ 只在内外八角上整格互换",
+          "en": "The four concentric shells burst apart: norm² 3, 11, 19, 27; 𝒞Q swaps on the whole grid, ℐ₉ stays on the grid only between the inner and outer corners"
+        },
+        "f4-quotient-1-plus-7-parallel-coset-worlds": {
+          "zh": "商群 1 + 7 陪集世界：πω 把 64 态分成中心的 C₀₀₀ 与 7 个 ω 偏移的 2³ 立方体",
+          "en": "The 1 + 7 coset worlds of the quotient: πω splits the 64 states into the central C₀₀₀ and 7 ω-shifted 2³ cubes"
+        },
+        "bidirectional-fractal-zoom-169-over-512": {
+          "zh": "双向分形缩放：推开一个经典格看见 8 + 56 的子 4³，账本柱在 L = 3 给出 169/512",
+          "en": "Two-way fractal zoom: opening one classical cell shows a child 4³ of 8 + 56, and the ledger column gives 169/512 at L = 3"
+        },
+        "u64-ten-generation-q3d3-slot-inspector": {
+          "zh": "u64 十代 [q₃ | d₃] 槽塔：wcore 与 Q10 按位与得 0，wddq 得 0x8",
+          "en": "The ten-generation [q₃ | d₃] slot tower of a u64: wcore AND Q10 gives 0, wddq gives 0x8"
+        }
+      },
+      "theory": [
+        {
+          "label": "§38.24 · 经典 2³ 嵌在量子 4³ 中心",
+          "label_en": "§38.24 · Classical 2³ at the Centre of Quantum 4³",
+          "href": "../zh/ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.html#sec-ch38-classical-2cubed-in-quantum-4cubed-and-recursive-nesting",
+          "href_en": "../en/ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.html#sec-ch38-classical-2cubed-in-quantum-4cubed-and-recursive-nesting"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

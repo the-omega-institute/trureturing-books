@@ -1372,7 +1372,13 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.23.3 第 1 条（广义相对论过去定义负载与量子力学未来残余纯度 `S_Past + P_Future ≡ 1` 段）之后、第 2 条之前 | `past-definition-future-quantum-hourglass-sandbox` · `gr-past-qm-future-unity-ledger` |
 | 第三十八章 | §38.23.3 第 2 条（单帧穿喉封装三系统对照表）之后、第 3 条之前 | `past-definition-future-quantum-hourglass-sandbox` · `klein-throat-lemma-encapsulation-reopen` |
 | 第三十八章 | §38.23.3 末（第 3 条双端目标理想求和 `U_Past ∩ U_Goal = {42}` 段之后、§38.23.4 之前） | `past-definition-future-quantum-hourglass-sandbox` · `dual-ended-goal-42-timeline-lock` |
-| 第三十八章 | §38.23 末（全章压轴收官转入第三十九章过渡段之后） | `past-definition-future-quantum-hourglass-sandbox` 完整实验室 |
+| 第三十八章 | §38.23 末（转入 §38.24 过渡段之后） | `past-definition-future-quantum-hourglass-sandbox` 完整实验室 |
+| 第三十八章 | §38.24.1 末（第 2 条 $8 \times 8$ 世界算符到 $\mathbb{F}_4^3$ 转置等变双射 $\mathcal{B}_3$ 段之后、§38.24.2 之前） | `recursive-2cubed-in-4cubed-hypercube-sandbox` · `f2cubed-in-f4cubed-involution-bijection` |
+| 第三十八章 | §38.24.2 第 1 条（中心化 $\mathcal{L}_4^3$ 同心四壳 `8 + 24 + 24 + 8` 与 $\mathcal{C}_Q$／$\mathcal{I}_9$ 双对合段）之后、第 2 条之前 | `recursive-2cubed-in-4cubed-hypercube-sandbox` · `concentric-four-shell-8-24-24-8-explosion` |
+| 第三十八章 | §38.24.2 末（第 2 条 $\mathbb{F}_4^3/\mathbb{F}_2^3$ 的 `1 + 7 = 8` 平行 $2^3$ 陪集与开方基数注记段之后、§38.24.3 之前） | `recursive-2cubed-in-4cubed-hypercube-sandbox` · `f4-quotient-1-plus-7-parallel-coset-worlds` |
+| 第三十八章 | §38.24.3 第 2 条（$L = 0..4$ 首次经典核吸收结晶与 $L = 3$ 窗口 $169/512 = 13^2/8^3$ 段）之后、第 3 条之前 | `recursive-2cubed-in-4cubed-hypercube-sandbox` · `bidirectional-fractal-zoom-169-over-512` |
+| 第三十八章 | §38.24.3 末（第 3 条 `u64` 十代 `[q₃ | d₃]` 掩码与同心四壳解剖总表之后、§38.24.4 之前） | `recursive-2cubed-in-4cubed-hypercube-sandbox` · `u64-ten-generation-q3d3-slot-inspector` |
+| 第三十八章 | §38.24 末（全章压轴收官转入第三十九章过渡段之后） | `recursive-2cubed-in-4cubed-hypercube-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |

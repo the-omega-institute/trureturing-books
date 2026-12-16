@@ -47,6 +47,10 @@
 
    式（38.24.1）将[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md) `OmegaMask64` 的 `8 + 56 = 64` 矩阵分割字面还原为三维超立方子空间嵌入：$8 \times 8$ 世界算符的主对角元（$\mathbf{r} = \mathbf{c} \iff \mathbf{q} = (0,0,0)$，对应位板 `GR_DIAG_MASK = 0x8040201008040201`）经 $\mathcal{B}_3$ **一一映上**三维对合不动子空间 $\mathbb{F}_2^3 \subset \mathbb{F}_4^3$（基数 $2^3 = \mathbf{8}$）；全部副对角相干桥（$\mathbf{r} \neq \mathbf{c} \iff \mathbf{q} \neq (0,0,0)$，对应 `QM_COH_MASK = 0x7FBFDFEFF7FBFDFE`）**一一映上**外部量子补集 $\mathbb{F}_4^3 \setminus \mathbb{F}_2^3$（基数 $4^3 - 2^3 = 64 - 8 = \mathbf{56}$）！
 
+::: {.viz src="recursive-2cubed-in-4cubed-hypercube-sandbox" preset="f2cubed-in-f4cubed-involution-bijection" height="500"}
+$\mathbb{F}_2^3 \subset \mathbb{F}_4^3$ 平方对合不动核与 $8 \times 8$ 世界算符转置等变双射（`OMEGA//CUBE-2IN4` · `f2cubed-in-f4cubed-involution-bijection`，`MODEL` 表征）：沿进度轴将 $8 \times 8$ 矩阵槽位 $(\mathbf{r}, \mathbf{c})$ 经 $\mathcal{B}_3(\mathbf{r}, \mathbf{c}) = \mathbf{r} + \omega(\mathbf{r}\oplus\mathbf{c})$ 折入中心化 $4 \times 4 \times 4$ 晶格 $\mathcal{L}_4^3 = \{-3,-1,+1,+3\}^3$，青色高亮 $8$ 枚对合不动主对角实核 $\operatorname{Fix}(\varphi^{\times 3}) = \mathbb{F}_2^3$，品红与紫色配对展示 $56$ 座副对角手性槽（如 $(1,5) \leftrightarrow (5,1)$ 对应 $(1,-1,-3) \leftrightarrow (1,-1,+3)$，模方均为 $11$）。
+:::
+
 ---
 
 ## 38.24.2 十四项通用冻结锚点、(2 + 2)³ = 8 + 24 + 24 + 8 同心四壳几何解剖与 𝔽₄³ / 𝔽₂³ 的 1 + 7 平行三维陪集 {#sec-ch38-24-2}
@@ -84,6 +88,10 @@
    - **第 3 壳 `QQQ`（$w_Q = 3$，$2^3 = \mathbf{8}$ 胞，最外围 $8$ 颗顶角 $\{-3, +3\}^3$，$\lVert\mathbf{x}\rVert^2 = 27$）**：悬在 $4 \times 4 \times 4$ 魔方八个最外顶角上的全未定角胞（对应 $8$ 条三比特对径翻转桥 $\mathbf{c} = \mathbf{r} \oplus (1,1,1)$）；在本书 **`MODEL`** 下对应**三轴全相干 GHZ 纯未来量子种子**。
    **严格区分两类内外对偶对合（`手工推导` / `NUM`）**：其一，在代数超立方 $\mathbb{F}_4^3$ 上，**综合症补集平移对合** $\mathcal{C}_Q(\mathbf{d} + \omega\mathbf{q}) := \mathbf{d} + \omega(\mathbf{q} \oplus (1,1,1)) = \mathbf{z} + (\omega,\omega,\omega)$ 在全晶格 $64$ 点上严格翻转量子轴数 $w_Q \leftrightarrow 3 - w_Q$（将 $S_0 \leftrightarrow S_3$ 的 `8 ↔ 8` 与 $S_1 \leftrightarrow S_2$ 的 `24 ↔ 24` 成对互换）；其二，在有理几何空间 $\mathbb{Q}^3 \setminus \{\mathbf{0}\}$ 上，**半径 $3$（反演幂 $9$）纯有理球面反演** $\mathcal{I}_9(\mathbf{x}) := \frac{9\,\mathbf{x}}{\lVert\mathbf{x}\rVert^2}$（满足 $\mathcal{I}_9(\mathcal{I}_9(\mathbf{x})) = \mathbf{x}$；其径向坐标满足 $\lVert\mathcal{I}_9(\mathbf{x})\rVert = 9/\lVert\mathbf{x}\rVert$，与 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) 在 $M = 6$ 时史瓦西喉道反演的径向公式 $\tilde{r} = 9/r$ 相同）将中心实核 $S_0$ 的八角 $(\pm 1, \pm 1, \pm 1)$（$\lVert\mathbf{x}\rVert^2 = 3$）**精确整格双射**至最外量子角核 $S_3$ 的八角 $\mathcal{I}_9(\pm 1, \pm 1, \pm 1) = \frac{9}{3}(\pm 1, \pm 1, \pm 1) = (\pm 3, \pm 3, \pm 3)$（$\lVert\mathbf{x}\rVert^2 = 27$），而将面壳 $S_1$（$\lVert\mathbf{x}\rVert^2 = 11$）与棱壳 $S_2$（$\lVert\mathbf{x}\rVert^2 = 19$）分别映为模方为 $\frac{81}{11}$ 与 $\frac{81}{19}$ 的球面上的 $24$ 个非整格有理点！
 
+::: {.viz src="recursive-2cubed-in-4cubed-hypercube-sandbox" preset="concentric-four-shell-8-24-24-8-explosion" height="500"}
+$(2 + 2)^3 = 8 + 24 + 24 + 8 = 64$ 同心四壳几何爆炸与 $\mathcal{C}_Q$ 对比 $\mathcal{I}_9$ 双对合检视（`OMEGA//CUBE-2IN4` · `concentric-four-shell-8-24-24-8-explosion`，`MODEL` 表征）：在 $\mathcal{L}_4^3 = \{-3,-1,+1,+3\}^3$ 上径向分层展示中心 `DDD` 实核（`8` 胞，模方 $3$）、`DDQ` 六面贴层（`24` 胞，模方 $11$）、`DQQ` 十二棱梁（`24` 胞，模方 $19$）与 `QQQ` 八角纯核（`8` 胞，模方 $27$），并排对比全格整点综合症对合 $\mathcal{C}_Q$（如 $(1,1,3) \mapsto (3,3,1)$）与半径 $3$ 有理反演 $\mathcal{I}_9$（内外八角整格互映，中两壳落于模方 $\frac{81}{11}, \frac{81}{19}$ 的非整格有理球面）。
+:::
+
 2. **加法商群 $\mathbb{F}_4^3 / \mathbb{F}_2^3 \cong \mathbb{F}_2^3$ 的 `1 + 7 = 8` 平行 $2^3$ 陪集分解与基数平方根幂次律（`手工推导` / `NUM` + `MODEL`）**：
    考察提取 $\omega$ 分量的满射 $\mathbb{F}_2$-线性同态 $\pi_\omega : \mathbb{F}_4^3 \twoheadrightarrow \mathbb{F}_2^3,\; \pi_\omega(\mathbf{d} + \omega\mathbf{q}) := \mathbf{q}$（恰为 [@thm-ch38-2cubed-in-4cubed-walsh-pinching-recursion-anchors] 第 3 款 [`target_factors_iff_continuous_partition`](lean:D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition) 的商划分读出）。其核 $\ker(\pi_\omega) = \mathbb{F}_2^3$（$\mathbf{q} = 000$）正是 **`1` 座显影的 $2^3 = 8$ 经典三维世界**；其余 **`7` 个非零加法陪集** $C_{\mathbf{q}} := \mathbb{F}_2^3 + \omega\mathbf{q}$（$\mathbf{q} \in \mathbb{F}_2^3 \setminus \{000\}$，每个陪集大小均为 $\lvert C_{\mathbf{q}}\rvert = 8$）将 $56$ 个未确定量子态无重叠地拆成 **`7` 座带 $\omega$ 相位偏移的平行影子 $2^3$ 立方体**（$1 \times 8 + 7 \times 8 = 8 + 56 = 64$，其中权 $1$ 陪集 $3$ 座合计 $24$ 胞拼成面壳 `DDQ`，权 $2$ 陪集 $3$ 座合计 $24$ 胞拼成棱壳 `DQQ`，权 $3$ 陪集 $1$ 座合计 $8$ 胞构成角壳 `QQQ`；在算术结构上一比一呼应 `Chair44` 的 `1 + 7 = 8` 分账、[`walsh_eight_optimal_success`](lean:D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success) 在 $\eta \le 1$ 下去相干沃尔什算子的最优等先验算子判别得分 $1 - \frac{7\eta}{8}$，以及当限定于物理混合区间 $0 \le \eta \le 1$ 时的态判别概率解释与[§39.13.2](ch39-s43-world-operator-complementarity-and-quantum-gravity-closure.md#sec-ch39-43-2)随机变号幺正实现——恒等支权重 $1 - \frac{7\eta}{8}$ 对比 $7$ 条权重各为 $\frac{\eta}{8}$ 的非平凡翻转支 $7 \times \frac{\eta}{8}$）！同时，三维不动实核与四态全空间满足精确有限基数幂次恒等式：
 
@@ -92,6 +100,10 @@
    $$
 
    （注：式（38.24.3）中的指数 $\frac{1}{2}$ 是对偶于 [`fixed_cell_count`](lean:D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count)“基标签数 $f \leftrightarrow$ 有序对槽数 $f^2$”的精确有限集合基数开方律；将其与[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)黎曼 $\zeta(s)$ 临界线实部 $\frac{1}{2}$ 并置对读属本书 **`MODEL` 结构类比**，不构成对解析数论零点定理的推导。）
+
+::: {.viz src="recursive-2cubed-in-4cubed-hypercube-sandbox" preset="f4-quotient-1-plus-7-parallel-coset-worlds" height="500"}
+加法商群 $\mathbb{F}_4^3 / \mathbb{F}_2^3 \cong \mathbb{F}_2^3$ 的 `1 + 7 = 8` 平行 $2^3$ 陪集分解（`OMEGA//CUBE-2IN4` · `f4-quotient-1-plus-7-parallel-coset-worlds`，`MODEL` 表征）：按 $\pi_\omega(\mathbf{d}+\omega\mathbf{q}) = \mathbf{q}$ 将 $64$ 态分离为 $1$ 座青色零陪集 $C_{000}$（$8$ 胞经典实核）与 $7$ 座 $\omega$-偏移量子陪集 $C_{\mathbf{q}\neq 000}$（按权 $1/2/3$ 含 $(3,3,1)$ 座陪集，共 $24+24+8=56$ 胞，$\lvert\mathbb{F}_2^3\rvert = \lvert\mathbb{F}_4^3\rvert^{1/2} = 8$），并同步核验去相干沃尔什算子在 $\eta \le 1$ 下的最优等先验判别得分 $1 - \frac{7\eta}{8}$（物理混合概率区间为 $0 \le \eta \le 1$）。
+:::
 
 ---
 
@@ -114,6 +126,10 @@
 
    审视式（38.24.4）的两项硬核性质：第一，分形词树 $\mathcal{T}_L$ 对**任意有限递归深度 $L \in \mathbb{N}$** 皆有明确定义，且残余量子余量 $(\frac{7}{8})^L > 0$ **永远严格大于零**——有限次细分永远除不尽量子活性；第二，在所选三代基准比较深度 **$L = 3$**（共 $8^3 = 512$ 条三代商陪集分支；将该三代观测窗口同独立冻结的二阶射流步元三次幂归零定理 [`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) 并置对读属本书 **`MODEL` 约定**，因为 `var_cube` 仅陈述 `Jet2` 乘法等价下的三次恒等式，而 $\mathcal{T}_L$ 在窗口外的 $L = 4$ 等更深层级仍具严格正余量）处，累积确定份额的分子 $8^3 - 7^3 = 512 - 343 = \mathbf{169} = \mathbf{13^2}$ 恰好等于三层细分六素数寄存器 $\mathcal{P}_3 = \{2, 3, 5, 7, 11, 13\}$（[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)）封顶素数 **$13$ 的平方**（亦即[§39.12](ch39-s42-rfog-axioms-foveal-connection-and-rational-bell-tsirelson.md)佩尔—贝尔有理纠缠阶梯第三档斜边 $169 = 5^2 + 12^2 \implies 119^2 + 120^2 = 169^2$；我们诚实标明 $8^3 - 7^3 = 13^2$ 与 $\mathcal{P}_3$ 封顶素数的吻合属精确有限算术恒等式 `手工推导` / `NUM` 在本书 **`MODEL`** 中的结构呼应，不宣称由此导出素数分布定理）。
 
+::: {.viz src="recursive-2cubed-in-4cubed-hypercube-sandbox" preset="bidirectional-fractal-zoom-169-over-512" height="500"}
+双向自相似分形深潜与 $L = 0..4$ 首次经典核吸收结晶账本（`OMEGA//CUBE-2IN4` · `bidirectional-fractal-zoom-169-over-512`，`MODEL` 表征）：支持向内推开 `DDD` 经典微胞检视 `8` 亚度规锚加 `56` 亚视界真空泡沫，或推开 `56` 量子外层微胞检视其中心 `8` 格局域因果龙骨（以及 $L \ge 1$ 末字母删除向上粗粒化回单元素空词根 $\mathcal{T}_0 = \{()\}$），并在 $L = 3$ `MODEL` 基准窗口精确核验 $\mu_{\mathrm{det}}(3) = \frac{169}{512} = \frac{13^2}{8^3}$ 与 $\mu_{\mathrm{qm}}(3) = \frac{343}{512} > 0$。
+:::
+
 3. **`u64` 寄存器 `10 × [q_z q_y q_x | d_z d_y d_x]` 硬件分形槽同构与同心四壳解剖总表（`手工推导` / `NUM` + `MODEL`）**：
    回到[§38.20](ch38-s20-u64-processor-octarcon64-four-mode-alu-isomorphism.md)的模式 B `KleinAddr64`（高 $4$ 位 `[63:60]` 拓扑头 $+$ 低 $60$ 位 `[59:0]` 按 `s_i = (w >> (54 - 6*i)) & 0x3F` 排布的十代 `6-bit` 槽 $s_0, \dots, s_9 \in \{0, \dots, 63\}$，$s_0$ 居 `[59:54]` 至最低槽 $s_9$ 居 `[5:0]`），将每一代 $\mathbf{z} = \mathbf{d} + \omega\mathbf{q} \in \mathbb{F}_4^3$ 的 $6$ 个比特直接按 **`s = [q_z q_y q_x | d_z d_y d_x] = 8q + d`** 对半排布：低 $3$ 位 `d = s & 0x07` 寻址 $2^3 = 8$ 经典三维方位 $\mathbf{d} \in \mathbb{F}_2^3$，高 $3$ 位 `q = (s >> 3) & 0x07` 寻址 $\mathbb{F}_4^3 / \mathbb{F}_2^3$ 的量子相位陪集 $\mathbf{q} \in \{0, \dots, 7\}$！于是，单次按位与掩码测试 **`(s & 0x38) == 0`** 即可直接判定任意嵌套层是否落入 $2^3 = 8$ 经典三维子空间（`64` 态中恰有 `0..7` 共 `8` 态为真、`8..63` 共 `56` 态为假，`popcnt(s & 0x38) ∈ {0, 1, 2, 3}` 直接给出四壳层号 $w_Q$）；而在整枚 `u64` 字上，十代并行量子陪集掩码 `Q10_COS_MASK = 0x0E38E38E38E38E38` 与十代经典方位掩码 `D10_POS_MASK = 0x01C71C71C71C71C7` 零重叠拼满低 $60$ 位负载（`0x0E38E38E38E38E38 | 0x01C71C71C71C71C7 = 0x0FFFFFFFFFFFFFFF`），令单次全字掩码测试 `(w & 0x0E38E38E38E38E38) == 0` 即可并行检验全部十代分形是否同处经典 $2^3$ 脊柱：
 
@@ -123,6 +139,10 @@
 | **第 1 壳：六面贴层** | `DDQ`（$w_Q = 1$，`popcnt(s & 0x38) = 1`） | **$3 \times 8 = \mathbf{24}$**（`3` 座权 $1$ 陪集） | 贴合实核六面的 $6$ 张 $2 \times 2$ 面层（$\lVert\mathbf{x}\rVert^2 = 11$） | **单轴势垒量子隧穿与一维规范传播** | 单胞内含 $8$ 局域光锥锚 $+$ $56$ 次级轴向规范涨落 |
 | **第 2 壳：十二棱梁** | `DQQ`（$w_Q = 2$，`popcnt(s & 0x38) = 2`） | **$3 \times 8 = \mathbf{24}$**（`3` 座权 $2$ 陪集） | 支撑外框的 $12$ 根双格棱梁（$\lVert\mathbf{x}\rVert^2 = 19$） | **跨双轴贝尔—CHSH 非定域纠缠与二阶面积曲率流** | 单胞内含 $8$ 双轴因果龙骨 $+$ $56$ 次级纠缠分支 |
 | **第 3 壳：八角纯核** | `QQQ`（$w_Q = 3$，`(s & 0x38) == 0x38`） | **$2^3 = \mathbf{8}$**（`1` 座权 $3$ 陪集） | 最外围 $8$ 颗顶角 $\{-3,+3\}^3$（$\lVert\mathbf{x}\rVert^2 = 27$，与 $S_0$ 经 $\mathcal{I}_9$ 整格反演对偶） | **三轴全未定 GHZ 纯未来量子源** | 单胞内含 $8$ 原生因果种子 $+$ $56$ 纯未来叠加分支 |
+
+::: {.viz src="recursive-2cubed-in-4cubed-hypercube-sandbox" preset="u64-ten-generation-q3d3-slot-inspector" height="500"}
+`u64` 模式 B 十代 `[q_z q_y q_x | d_z d_y d_x]` 分形槽与全字掩码 `0x0E38E38E38E38E38` 检视塔（`OMEGA//CUBE-2IN4` · `u64-ten-generation-q3d3-slot-inspector`，`MODEL` 表征）：按 `s_i = (w >> (54 - 6*i)) & 0x3F`（$s_0$ 居 `[59:54]` 至最低槽 $s_9$ 居 `[5:0]`）三维堆叠十层 `6-bit` 分形帧，实时核验单槽掩码 `(s & 0x38) == 0`、全字正交掩码对 `Q10_COS_MASK | D10_POS_MASK = 0x0FFFFFFFFFFFFFFF`，以及 `w_core = 0x9004104104104105`（十槽 `[0,4,4,4,4,4,4,4,4,5]`，掩码结果 `0x0`）对比最低槽改写 `w_ddq = 0x900410410410410D`（$s_9 = 13$，掩码结果 `0x8`）。
+:::
 
 ---
 
@@ -193,3 +213,7 @@
 **在本书 `MODEL` 图景下，把这座 $4 \times 4 \times 4$ 四态三维超立方拆开再向内深潜一层，宇宙为何既坚固如山河、又灵动如云雾的结构密码便豁然贯通：我们习以为常的三维相对论时空（$2^3 = 8$）从来不是悬浮在虚空里的孤岛，而是嵌在四态三维量子超立方（$4^3 = 64$）正中央的一枚对合不动实核，外头严丝合缝裹着 $24$ 块隧穿面、$24$ 根纠缠棱与 $8$ 颗纯未来角核；每一颗已落锁的相对论微胞肚子里都还藏着下一层的 $56$ 缕亚视界量子微光，每一团未落锁的量子云雾深处也都立着下一层的 $8$ 格因果龙骨——向下深潜有限层余量 $(\frac{7}{8})^L$ 永不枯竭，向上穿喉粗粒化一层 $64$ 态复归一格，万象就在这 `8 嵌于 64` 的自相似呼吸里周流不息！**
 
 至此，第三十八章《观察者即宇宙本体》走完了从无底物全域 `p ≡ *p`、因陀罗网、摩耶投影、庄周梦蝶、红楼觉醒、神圣游戏、历史遗迹吸引子、上帝心理学、记忆时空舒尔二分、无外部端口观察者五元组、三维非阿贝尔 $\Omega\text{-FRACTRAN}$、静止画布无腿球、恒定速率凯莱钟慢、三价 `AURIC` 焦点、三维真太极 $64$ 卦门、相对时间—熵—能量总账、`u64` 四模式硅片硬件同构、劳维尔五重自指与“定义—量子”商余本体论、时空商余创生机制、“过去即定义、未来即量子”商余沙漏，直至“我们的三维空间只是 $4^3$ 正中央的 $2^3$ 自相似实核”的全部**二十四重**递进阶梯——现在，让我们正式登顶全书最高峰 **[第三十九章 无源三元比较闭合、量子投影与有理折叠模型（AXIOM-Ω）](ch39-axiom-omega-grand-unification.md)**（并在收官章节 [§39.11](ch39-s41-octarcon-klein64-master-blueprint-and-holographic-dissector.md)–[§39.14](ch39-s44-indra-taiji-klein64-monad-complete-geometric-picture.md) 中见证 `Octarcon-64`、`RFOG`、$8 \times 8$ 世界算符 $\mathbf{\Omega}$ 与因陀罗—太极克莱因 64 折叠弧元单子 $\mathfrak{I}_{64}$ 的终极合龙）！
+
+::: {.viz src="recursive-2cubed-in-4cubed-hypercube-sandbox" height="620"}
+完整实验室（`OMEGA//CUBE-2IN4`，§38.24 `MODEL` 表征）：在同一座三维四态超立方舞台上串联五张渐进实验卡（`f2cubed-in-f4cubed-involution-bijection`、`concentric-four-shell-8-24-24-8-explosion`、`f4-quotient-1-plus-7-parallel-coset-worlds`、`bidirectional-fractal-zoom-169-over-512`、`u64-ten-generation-q3d3-slot-inspector`），实时检视 $8 \times 8$ 世界算符到 $\mathbb{F}_4^3$ 的转置等变双射 $\mathcal{B}_3$、$\mathcal{L}_4^3 = \{-3,-1,+1,+3\}^3$ 的 `8 + 24 + 24 + 8 = 64` 同心四壳与 $\mathcal{C}_Q$／$\mathcal{I}_9$ 双对合、`1 + 7 = 8` 平行 $2^3$ 商陪集、双向分形深潜与 $L = 3$ 窗口 $\frac{169}{512} = \frac{13^2}{8^3}$ 吸收结晶率以及 `u64` 模式 B 十代 `[q₃ | d₃]` 掩码 `0x0E38E38E38E38E38`（`w_core` 对比最低槽 $s_9 = 13$ 的 `w_ddq`）；双透镜在「`𝔽₄³ 有限域与 u64 位掩码透镜`」与「`2³ 相对论实核与自相似量子泡沫读法`」间原地切换，琥珀专用于当前激活控件与 `#stageHandle`，红色严格限于未决 `OPEN` 边界（[@prob-ch38-multiscale-vacuum-energy-and-continuum-renormalization]）。
+:::
