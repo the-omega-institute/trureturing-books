@@ -486,39 +486,50 @@ $$
 ## 单条周期轨道的指定增益 {#sec-waist-finite-spacing-exact-periodic-gain}
 
 **ARGUED.** 沿用有限间距截点略上方的短视窗条件。给定增益 $0\le g\le\rho_b$，取满足 $\rho_v=g$ 的 $v\in[b,a]$。在 $G=g$ 时，闭上预算区域为
+
 $$
 [n(v),\infty)\times[L(v),\infty).
 $$
+
 普通平稳律与单条确定性合法周期轨道的均匀相位律给出同一区域。逼近序列中的每条轨道都精确达到增益 $g$。这对实数初始方向及满足守卫的偶范数整数初始方向均成立。因此对每个门价 $\lambda\ge0$，下确界为 $L(v)+\lambda n(v)$。
 
 在时差 $v\tau$ 处，误差约束与两门界给出
+
 $$
 vu'(v\tau)-g\le D_v\le v(d+g)-g .
 $$
+
 于是 $d\ge u'(v\tau)-g$。将循环界 $p\ge g/(2T)$ 和 $e\ge g/C$ 分别代入 $n=d+p$ 和 $L=Pd+e$，利用 $1/C=P(1-1/Q)$，得到 $n\ge n(v)$ 及 $L\ge L(v)$。两个下界分别延续到闭包。对于 $g=0$，[单边构造](#sec-waist-finite-spacing-periodic-recovery)逼近角点，且每个周期的增益均为零。
 
 对于 $g>0$，取 $a_j\uparrow a$ 且 $a_c<a_j<a$。令 $b_j=b_\tau(a_j)$、$\delta_j=m(a_j\tau)$ 以及 $\rho_z^{(j)}=(\delta_j-m(z\tau))/\tau$。由[截点的局部导数](#sec-waist-finite-spacing-supports)，充分大的 $j$ 满足 $b_j<b$。在这一范围内，收紧容差使截点增益严格增大。
+
 $$
 \rho_{b_j}^{(j)}=\min_{2<s\le13/4}
 \frac{I_\tau(b_j,s)}{k(s-2)}>\min_{2<s\le13/4}
 \frac{I_\tau(b,s)}{k(s-2)}=\rho_b .
 $$
+
 对该区间内的任意 $s$，分子随小于二的第一个自变量严格递减。在 $b_j$ 所对应的最小化时差上比较两分式即可。分式在二处发散，故该最小化时差存在。特别地，$g=\rho_b$ 时仍有严格的增益余量。
 
 记 $\eta_j=\delta-\delta_j$，选取 $\epsilon_j>0$ 满足
+
 $$
 \epsilon_j<\min\{1/j,\ \rho_{b_j}^{(j)}-g,\ g\tau\eta_j/(8H)\}.
 $$
+
 容差 $\delta_j$ 对应的增益曲线严格递减，故有内部接触点 $z_j$ 使 $\rho_{z_j}^{(j)}=g+\epsilon_j/2$。由 $m(z_j\tau)$ 的等式可知 $z_j\to v$。在 $z_j$ 及容差 $\delta_j$ 下使用[共同初始方向构造](#sec-waist-finite-spacing-periodic-recovery)，使增益对接触值的误差小于 $\epsilon_j/4$，两项代价对各自接触值的误差小于 $1/j$。在同一四状态图上选取周期轨道，使新增的增益误差小于 $\epsilon_j/4$，新增的两项代价误差各小于 $1/j$，亏损的一致误差小于 $\eta_j/4$。若所得周期的增益率和亏损分别为 $G_j,F_j$，则
+
 $$
 g<G_j<g+\epsilon_j,\qquad
 \sup_{0\le x\le H}|F_j(x)-u(x)|\le\delta_j+\eta_j/4 .
 $$
 
 将每段时长乘以 $s_j=G_j/g>1$。门字及初始方向保持不变，每个间距都严格大于 $\tau$，各项率均除以 $s_j$。在均匀相位下，新亏损为 $F_j(x/s_j)$。由跨门次数界，$F_j$ 为 $2/\tau$-利普希茨，因此新增的一致误差至多为
+
 $$
 \frac{2H}{\tau}\frac{G_j-g}{G_j}<\eta_j/4 .
 $$
+
 所以每个律都精确达到增益 $g$，且误差严格小于容差。因为 $s_j\to1$，两项代价趋于 $n(v),L(v)$。取上预算即得所述区域。
 
 ## 周期轨道的时钟网格 {#sec-waist-finite-spacing-clock-grid}
@@ -536,14 +547,18 @@ $$
 **网格强制的误差。** 相位在完整时间圆周上均匀分布时，对整数 $k$ 和 $0\le\theta<1$，时差 $(k+\theta)h$ 的期望亏损等于时差 $kh$ 和 $(k+1)h$ 处亏损的线性插值。这是因为相位由均匀选取的网格编号与独立的步内均匀偏移组成。两个观测时刻之间跨过 $k$ 步或 $k+1$ 步，概率分别为 $1-\theta$ 和 $\theta$。所以亏损在相邻网格点之间为仿射函数，且在零处为零。
 
 即使网格点取值可以任意设定，对于充分小的 $h$，这类函数在 $[0,H]$ 上的一致逼近最小误差仍为 $d_h$。第一格给出[最小门间隔的仿射误差](appendix-a-native-rh-waist-length-optimum.md#sec-waist-minimum-gate-spacing)。最优直线的右端点为 $u(h)+d_h$，且
+
 $$
 d_h=\max_{0\le x\le h}\frac{h u(x)-x u(h)}{h+x}
    =\kappa r_*h+O(h^2),\qquad r_*e^{r_*}=e^{-1},\quad r_*>0 .
 $$
+
 在后续各格将 $u$ 的弦线上移 $d_h$，便与第一格的端点接合。对长度至多为 $h$ 的一格，比较在两端为零的抛物线可知，原弦差介于零和 $h^2\sup(-u'')/8$ 之间。靠近零而又在第一格以外时，$-u''=m'(x)/x\le2\kappa/h$。远离零时曲率有界。最后不足一格时，取到 $H$ 的弦，再将该直线延伸至下一网格点。于是后续每格的弦差都至多为 $\kappa h/4+O(h^2)<2d_h$，这里用到 $r_*>1/8$。上移后的弦线一致误差至多为 $d_h$，因此得到标量逼近的最优值。
 
 因此充分小的 $h$ 下，每个周期网格律的误差都至少为 $d_h$。令 $\tau\downarrow0$，取 $\delta=m(a\tau)$ 且 $a\to a_0>0$。可行性迫使 $h\to0$。若 $h$ 有正下界，则所有亏损函数在某个公共初始区间上都是过原点的直线，而 $u$ 的严格凹性在那里给出固定的正误差下界。由于 $\delta/\tau\to\kappa a_0$，任何可行序列均满足
+
 $$
 \limsup_{\tau\downarrow0}\frac{h}{\tau}\le\frac{a_0}{r_*}.
 $$
+
 在预定网格上，实际的最小间距约束为 $h\lceil\tau/h\rceil$。特别是 $h<\tau$ 时，由[单门视窗的误差界](appendix-a-native-rh-waist-length-optimum.md#sec-waist-minimum-gate-spacing)，充分小的 $h$ 下误差至少为 $d_{2h}>d_h$。
