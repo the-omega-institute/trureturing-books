@@ -289,6 +289,7 @@
       - [The four-mass-pole threshold in the one-singlet lift](appendix-h-light-spectrum-cp-window.md)
   - [H.3 Euclidean Regulation of the Sixteen-Slot Mirror Wall and the Weyl Determinant Line Obstruction](appendix-h-h16-euclidean-regulator.md)
   - [H.4 Can the Sixteen-Slot Mirror Wall and the Light Weyl Modes Share One Set of Sources?](appendix-h-h16-common-sources.md)
+  - [H.5 Can an Independent Quadratic Factor Split Off from the Sixteen-Slot Wall at Fixed Links?](appendix-h-h16-quadratic-factor.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
     - [I.1.1 Common prefactors and absolute scales in theta chains](appendix-i-common-prefactor-composites.md)

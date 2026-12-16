@@ -2,7 +2,7 @@
 
 On the [time lattice of the mirror wall](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal), each spacetime vertex has two site gates. Keep independent sources after each and the variable count comes out exactly right for a four-spin Dirac field. Can one linear change of coordinates separate all light insertions from all mirror insertions? **No such gauge-equivariant product exists at any block background with a gapped Wilson kernel.** Even at index zero with an invertible Weyl map, the degree-sixteen interaction holds each leg together. The quadratic terms then determine which legs are connected.
 
-The answer changes if we also keep sources after each hopping layer and temporal transport. When the Weyl map is bijective, a free light Gaussian splits off from these auxiliary variables. If we ask only what the light sources read when the others are turned off, a species rotation gives a further selection rule. Finally we return to the original equal-time creation and annihilation operators to see what a canonical transformation can separate.
+The answer changes if we also keep sources after each hopping layer and temporal transport. When the Weyl map is bijective, a free light Gaussian splits off from these auxiliary variables. If we ask only what the light sources read when the others are turned off, a species rotation gives a further selection rule. Finally we return to the original equal-time creation and annihilation operators to see what obstructs linear changes at any hopping and whether nonlinear changes can evade that obstruction.
 
 These are finite written arguments (ARGUED). We compare unnormalized functionals at fixed links before the Gauss averages. Only the magnetic example in H.4.6 and the conclusions at that field depend on two conditional inertia counts.
 
@@ -627,6 +627,10 @@ $$
 
 The difference commutes with the full matrix algebra and is scalar. Thus the Casimir, a negative sum of squares of invariant derivatives with the fixed normalization, adds at most matter degree four, including differentiated coefficients. The degree-sixteen obstruction remains. This argument makes no assertion about a transformation defined only on gauge-singlet observables.
 :::
+
+Does the symbol survive nonlinear changes? Put $n_j=c_j^\dagger c_j$. Computing separately on the $n_2=0,1$ blocks shows that the even unitary $e^{i\pi n_1 n_2}$ conjugates $c_1$ to $(1-2n_2)c_1$. Degree one has become degree three. The filtration is lost.
+
+Fix the links and require the matter generator itself to split. We can use the spectrum, which every unitary preserves. A zero frequency would make the ground state degenerate. At positive frequency the two occupations would cancel in pairs in the real-time trace. [H.5](appendix-h-h16-quadratic-factor.md#sec-ou-apph-h16-factor-test) uses the total gap to bound the latest time for this cancellation. On every finite open rectangular box with $g>0$ and $|t|\le\Delta/6144$, the ground state is unique and the trace stays nonzero through that time. H.5 also gives a box-dependent range and explains why nonlinear changes varying with the links require a separate calculation of the electric term.
 
 ## H.4.9 Scope and sources {#sec-ou-apph-h16-common-references}
 
