@@ -2,7 +2,7 @@
 
 原有 Hurwitz 门中，从坐标平面出发的两门字使每单位有符号端点亏损所需的弧长最小。在短视窗平稳 RH 模型中，两族显式门字给出门数和弧长的整个闭预算区域。当容差 $\delta$ 趋于零时，保持整个联合预算区域的最小门间隔在 $\delta/\log(1/\delta)$ 尺度上有一个锐阈值。在同一尺度上，对单门律和两门律的凸包施加平均延后约束，就得到每个有限间隔比下的整个门数与弧长预算。 [有限间隔下的完整预算](#sec-waist-spacing-full-budget) 当间隔比发散且间隔仍小于容差尺度时，半转曲线给出有界余项的弧长公式，门数边界则出现对数代价。 [发散间隔比](#sec-waist-spacing-diverging) 当容差与最小门间隔之比趋于有限值时，正弧长节省在一个由符号平面六门字确定的临界值以上出现。 [正节省的临界值](#sec-waist-finite-tolerance-onset)
 
-在临界值附近，固定容差下的曲率积分给出门数与角长的精确取舍。 [固定容差下的联合边界](#sec-waist-finite-tolerance-budget)
+在临界值附近，固定容差下的曲率积分给出门数与角长的精确取舍。 [固定容差下的联合边界](#sec-waist-finite-tolerance-budget) 配套附录给出固定间距下的逆向界，以及越过该临界比时的二次超额。 [有限间距的临界比](appendix-a-native-rh-waist-finite-spacing.md)
 
 ## 精确最小值 {#sec-waist-length-optimum}
 
