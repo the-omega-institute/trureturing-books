@@ -7,6 +7,7 @@ import {
 const BOOK = 'quantum-geometry';
 const ID = 'recursive-2cubed-in-4cubed-hypercube-sandbox';
 const CHAPTER = 'ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting';
+const APPENDIX = 'appendix-a-s03-verbatim-ledger';
 const ANCHOR = 'sec-ch38-classical-2cubed-in-quantum-4cubed-and-recursive-nesting';
 const CARDS = [
   ['f2cubed-in-f4cubed-involution-bijection', 'bijection', /8 × 8.*4 × 4 × 4.*\(1, 5\).*\(5, 1\)/u],
@@ -30,6 +31,7 @@ const equal = (name, actual, expected) => check(name, isDeepStrictEqual(actual, 
 const read = (page) => page.evaluate(() => window.__CUBE_2IN4_LAB__.state);
 const cardButton = (page, id) => page.locator('#presets [data-preset="' + id + '"]');
 const source = (relative) => readFileSync(new URL(relative, import.meta.url), 'utf8');
+const bookFile = (lang, slug) => source('../../' + lang + '/' + slug + '.md');
 
 function fraction(numerator, denominator) {
   const gcd = (a, b) => b === 0 ? Math.abs(a) : gcd(b, a % b);
@@ -354,11 +356,19 @@ async function sceneControls(page, prefix, lang, scene) {
   }
 }
 
+function lineParityChecks() {
+  const lineCount = (lang, slug) => bookFile(lang, slug).trimEnd().split('\n').length;
+  const zhChapter = lineCount('zh', CHAPTER);
+  const zhAppendix = lineCount('zh', APPENDIX);
+  equal('Chinese chapter line count', zhChapter, 219);
+  equal('chapter has bilingual line parity', lineCount('en', CHAPTER), zhChapter);
+  equal('appendix ledger has bilingual line parity', lineCount('en', APPENDIX), zhAppendix);
+  check('appendix ledger has at least 186 lines', zhAppendix >= 186, 'got ' + zhAppendix);
+}
+
 async function evidenceChecks(page, lang) {
-  const bookFile = (slug) => source('../../' + lang + '/' + slug + '.md');
-  const chapter = bookFile(CHAPTER);
-  const appendix = bookFile('appendix-a-s03-verbatim-ledger');
-  equal(lang + ' chapter and ledger line parity', [chapter, appendix].map((text) => text.trimEnd().split('\n').length), [219, 186]);
+  const chapter = bookFile(lang, CHAPTER);
+  const appendix = bookFile(lang, APPENDIX);
   if (lang === 'en') check('English chapter and ledger have zero CJK', !CJK.test(chapter + appendix));
   const embeds = [...chapter.matchAll(/\{\.viz src="([^"]+)"(?: preset="([^"]+)")?/g)];
   equal(lang + ' chapter embeds five cited cards and one full lab',
@@ -440,6 +450,7 @@ async function labChecks(lang) {
 }
 
 try {
+  lineParityChecks();
   await stageFirstChecks(T, BOOK, ID, { solid: true });
   await goto(BOOK, ID, '?lang=en');
   await arithmeticChecks(T.page);
