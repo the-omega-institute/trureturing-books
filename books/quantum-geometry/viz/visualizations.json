@@ -14993,6 +14993,126 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "past-goal-intersection-now-42-sandbox",
+      "code": "OMEGA//NOW-42",
+      "title": "过去与目标的交集即现在 42",
+      "title_en": "Past ∩ Goal = Now = 42",
+      "summary": "合拢四进制正交平面，筛出无相邻 11 的字，拆分 1/42 缺口积木，沿戴克路径遍历括号树，并检查余弦不动点的度数界与三立方的精确对消。",
+      "summary_en": "Bring the orthogonal base-4 planes together, filter words with no adjacent ones, split the unit-fraction block, trace Dyck paths, and check the fixed-point degree bounds and exact three-cube cancellation.",
+      "path": "past-goal-intersection-now-42-sandbox/",
+      "thumbnail": "past-goal-intersection-now-42-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-16",
+      "chapter": 38,
+      "section": "38.25",
+      "presets": [
+        "base4-orthogonal-planes-now-42-lock",
+        "horizon-complement-pauli-no11-ceiling-42",
+        "prime-2-3-7-hurwitz-gap-one-fortysecond",
+        "catalan-c5-dyck-parenthesization-tree-42",
+        "dottie-42deg-and-bigint-three-cubes-42"
+      ],
+      "preset_titles": {
+        "base4-orthogonal-planes-now-42-lock": {
+          "zh": "逐轴四进制正交平面：青色过去零基 2³ 平面与品红目标全一 2³ 平面合进 4 × 4 × 4 晶格，只焊亮一个字 42，对径伴侣 21",
+          "en": "Orthogonal base-4 planes: the cyan zero-past 2³ plane and the magenta unit-goal 2³ plane close into the 4 × 4 × 4 lattice and weld a single word, 42, whose antipode is 21"
+        },
+        "horizon-complement-pauli-no11-ceiling-42": {
+          "zh": "视界 [q₃ | d₃] 互补与泡利 No-11 上确界：21 座青色塔、8 根紫色互补柱只剩 21 与 42，q > d 锁定 42",
+          "en": "The horizon [q₃ | d₃] complement and the Pauli No-11 ceiling: 21 cyan towers, 8 violet complement pillars of which only 21 and 42 pass, and q > d locks 42"
+        },
+        "prime-2-3-7-hurwitz-gap-one-fortysecond": {
+          "zh": "素数 2、3、7 与最小缺口：2 × 3 × 7 = 42 块拆成 21 + 14 + 6，剩下的一块就是 1/42",
+          "en": "The primes 2, 3, 7 and the least gap: the 2 × 3 × 7 = 42 block splits into 21 + 14 + 6, and the one brick left over is 1/42"
+        },
+        "catalan-c5-dyck-parenthesization-tree-42": {
+          "zh": "六因子括号树：按根部分裂位分成五座塔，选中的一棵树与它的十步戴克路径同步走完",
+          "en": "Bracket trees of six factors: five towers by the split at the root, and the chosen tree walks its ten-step Dyck path"
+        },
+        "dottie-42deg-and-bigint-three-cubes-42": {
+          "zh": "θ* 的 42° 整数基底（360° 度制）与 51 位三立方对消：前 49 位全部抵消，剩下 66 − 24 = 42",
+          "en": "The 42° floor of θ* (360° convention) and the cancelling 51-digit cubes: the first 49 digits cancel and 66 − 24 = 42 remains"
+        }
+      },
+      "theory": [
+        {
+          "label": "§38.25 · 过去与目标的交集即现在 42",
+          "label_en": "§38.25 · Past ∩ Goal = Now = 42",
+          "href": "../zh/ch38-s25-past-goal-intersection-is-now-42.html#sec-ch38-past-goal-intersection-is-now-42",
+          "href_en": "../en/ch38-s25-past-goal-intersection-is-now-42.html#sec-ch38-past-goal-intersection-is-now-42"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S0/Tower/DBonacci/Names.dbonacci_name_card"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm"
+        },
+        {
+          "gid": "D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"
+        },
+        {
+          "gid": "D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

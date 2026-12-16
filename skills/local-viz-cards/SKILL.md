@@ -1378,7 +1378,13 @@ description: 修改或新增《量子计算的几何直觉》的交互可视化�
 | 第三十八章 | §38.24.2 末（第 2 条 $\mathbb{F}_4^3/\mathbb{F}_2^3$ 的 `1 + 7 = 8` 平行 $2^3$ 陪集与开方基数注记段之后、§38.24.3 之前） | `recursive-2cubed-in-4cubed-hypercube-sandbox` · `f4-quotient-1-plus-7-parallel-coset-worlds` |
 | 第三十八章 | §38.24.3 第 2 条（$L = 0..4$ 首次经典核吸收结晶与 $L = 3$ 窗口 $169/512 = 13^2/8^3$ 段）之后、第 3 条之前 | `recursive-2cubed-in-4cubed-hypercube-sandbox` · `bidirectional-fractal-zoom-169-over-512` |
 | 第三十八章 | §38.24.3 末（第 3 条 `u64` 十代 `[q₃ | d₃]` 掩码与同心四壳解剖总表之后、§38.24.4 之前） | `recursive-2cubed-in-4cubed-hypercube-sandbox` · `u64-ten-generation-q3d3-slot-inspector` |
-| 第三十八章 | §38.24 末（全章压轴收官转入第三十九章过渡段之后） | `recursive-2cubed-in-4cubed-hypercube-sandbox` 完整实验室 |
+| 第三十八章 | §38.24 末（转入 §38.25 过渡段之后） | `recursive-2cubed-in-4cubed-hypercube-sandbox` 完整实验室 |
+| 第三十八章 | §38.25.1 第 1 条（逐轴四进制正交平面 $\mathcal{P}_0 \cap \mathcal{G}_1 = \{42\}$ 与对径伴侣 $21$ 段）之后、第 2 条之前 | `past-goal-intersection-now-42-sandbox` · `base4-orthogonal-planes-now-42-lock` |
+| 第三十八章 | §38.25.2 第 1 条（`21` 态泡利 `No-11` 合法集严格上确界 $42 = 34 + 8 = F_9 + F_6$ 与 $4 \times 42 = 13^2 - 1$ 段）之后、第 2 条之前 | `past-goal-intersection-now-42-sandbox` · `horizon-complement-pauli-no11-ceiling-42` |
+| 第三十八章 | §38.25.2 末（第 2 条 $42 = 2 \times 3 \times 7$ 与有序单位分数最小正缺口 $1/42$ 段之后、§38.25.3 之前） | `past-goal-intersection-now-42-sandbox` · `prime-2-3-7-hurwitz-gap-one-fortysecond` |
+| 第三十八章 | §38.25.3 第 1 条（六因子有序完备二元括号树与十步非负归零路径 $C_5 = 42$ 段）之后、第 2 条之前 | `past-goal-intersection-now-42-sandbox` · `catalan-c5-dyck-parenthesization-tree-42` |
+| 第三十八章 | §38.25.3 末（合龙六维对照总表之后、§38.25.4 之前） | `past-goal-intersection-now-42-sandbox` · `dottie-42deg-and-bigint-three-cubes-42` |
+| 第三十八章 | §38.25 末（全章压轴收官转入第三十九章过渡段之后） | `past-goal-intersection-now-42-sandbox` 完整实验室 |
 | 第三十九章 | §39.12 末（转入 §39.13 过渡段之后） | `rfog-foveal-connection-bell-tsirelson-sandbox` 完整实验室 |
 | 第三十九章 | §39.13 末（转入 §39.14 / 终章过渡段之后） | `world-operator-quantum-gravity-closure-sandbox` 完整实验室 |
 | 第三十九章 | §39.14 末（全章压轴收官转入终章过渡段之后） | `indra-taiji-klein64-monad-atlas-sandbox` 完整实验室 |
