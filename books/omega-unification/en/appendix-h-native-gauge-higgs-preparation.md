@@ -447,7 +447,7 @@ $$
 
 This does not differentiate the scaling with respect to $\kappa$. The conditional probabilities agree exactly when $C_q'(z)=0$, in particular at $q=1$ for every $z$. Weighting by duration preserves sign symmetry, so the conditional alignment mean remains $3/4$.
 
-At $q_*$ the **conditional difference is strictly negative** for all sufficiently large supported tilts, with threshold allowed to depend on $w$. For the four right addresses attaining the maximal base, the absolute coordinates are permutations of $(13,7,5)$, so the overlap multisets coincide. Let $h(z)$ denote the total right probability outside this group. Then
+At $q_*$ the **conditional difference is strictly negative** for all sufficiently large supported tilts, with threshold allowed to depend on $w$. For each of the four right addresses $b$ attaining the maximal base, the table in H.7.3 shows that the absolute values of the coordinates of $g_b$ are a permutation of $(13,7,5)$. A signed coordinate permutation takes any one of these vectors to any other. Applying the same permutation to $\alpha$ gives a bijection of the eight left addresses and preserves the dot product $\alpha\cdot g_b$. All $64$ slots are legal, so the four right addresses have identical overlap multisets. With the same weights $w(s)s^z$ and common denominator $D_z(q_*)$, they have equal probabilities. Let $h(z)$ denote the total right probability outside this group. Each member then has $f_b=(1-h(z))/4$, giving
 
 $$
 C_{q_*}(z)=(1-h(z))^2/4+\sum_{b\ \mathrm{outside}}f_b^2 .
