@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "02f9ee08dabeec3dfdff4d653251c4a17a2b2ac0",
-  "pinned_at": "2026-12-16T02:14:55Z",
+  "commit": "7729f97f57643fcaf126ecad4f9b48da8f407de3",
+  "pinned_at": "2026-12-16T03:08:55Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3581,6 +3581,19 @@
       "statement_id": "sha256:5abbf1f2514adaa1a06107b0bd45183e34260f285ec44b01adbdae85384dedc5",
       "line": 168,
       "signature": "theorem moving_cap_contact_displacement : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/AngularThreshold.moving_cap_angular_threshold_shift": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/AngularThreshold",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.AngularThreshold.moving_cap_angular_threshold_shift",
+      "kind": "theorem",
+      "statement_id": "sha256:cbdb9de02715d240853b516bbd6cdcc95dd515e3612258109f76e4440167436e",
+      "line": 588,
+      "signature": "theorem moving_cap_angular_threshold_shift : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

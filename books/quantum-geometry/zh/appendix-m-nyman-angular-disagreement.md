@@ -293,6 +293,26 @@ $$
 
 当且仅当 $s^2>E_{\mathrm{face}}(r_*)$ 时，超额为 $s^2$ 的严格偶部次水平集与这段局部帽面相交。等号成立时，极小点的能量等于截断值。精确的反射角向切片还含有混合项。这里的截断值针对固定参考方向的能量。
 
+## 优化方向降低帽面的能量阈值
+
+在同一帽面上的点 $(r,r)$，以 $F_{\mathrm{face}}(r)$ 表示优化样本方向后的归一化超额。它等于 $(r,r)$ 处的约化剖面减去共同参考深度 $x$ 处的约化剖面。
+
+::: {.theorem #thm-app-m-nyman-angular-threshold-shift title="局部面上两个能量阈值之差" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/AngularThreshold.moving_cap_angular_threshold_shift"}
+固定同一径向根。存在 $R,\delta>0$、$C\ge0$ 和局部接触曲线 $W_*$，其中 $W_*(0)=k$，且 $W_*$ 在零处为 $C^2$。当 $0<t<\delta$ 且 $|W-k|<\delta$ 时，加帽 Hessian 的下确界可达到。所有取等点具有相同的尺度化深度 $x$，且还原后的上深度等于 $1$ 当且仅当 $W\le W_*(t)$。若 $d=W-W_*(t)>0$，则对每个取等的参考方向，两个帽面能量均在 $I=[k-R,k+R]$ 的内部取到唯一最小值，并满足
+$$
+\left|
+\frac{\min_I E_{\mathrm{face}}-\min_I F_{\mathrm{face}}}{t^2d^2}
+-\frac{4D^2k^2H^2}{G_0(H+D)^2}
+\right|\le C(t+|W-k|).
+$$
+:::
+
+::: proof
+记两个最小点为 $m_E,m_F$。将每个最小点代入另一能量，得到最小值之差介于 $E_{\mathrm{face}}(m_E)-F_{\mathrm{face}}(m_E)$ 与 $E_{\mathrm{face}}(m_F)-F_{\mathrm{face}}(m_F)$ 之间。样本处的修正为 $t^2G_r c_x(r)^2$，其中 $G_r$ 为样本的特征值间隙，$t^2 c_x(r)$ 为样本最小方向与参考方向的有向行列式。在接触点，缩放行列式对第二个样本坐标的导数为 $2Dk/G_0$。行列式在参考深度处为零，故两点展开余项可由样本位移乘以 $C(t+|W-k|)$ 控制。对两个最小点均有 $(m-x_2)/d=-H/(H+D)+O(t+|W-k|)$，且样本间隙满足 $G_r=G_0+O(t+|W-k|)$。代入可得两个最小点处相同的首项修正。完整证明由 Lean 内核检查。
+:::
+
+首项系数为正。当 $t+|W-k|$ 充分小时，位于两最小值之间的截断 $s^2$ 会在局部面上接受某个样本方向，而参考方向的严格次水平集尚未触及该面。反射分歧的测度还取决于两个带符号方向上的严格不等式。
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
