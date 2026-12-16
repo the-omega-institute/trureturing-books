@@ -531,25 +531,23 @@ $$
 
 固定 $\ell$ 后，充分小的正 $t$ 满足 $|\ell|t^2\le t\le e$，从而得到固定截止值下的极限。盒内系数给出局部贡献。对固定的 $\ell$，由于 $e\ge t$，整图比值 $eV^{\rm chart}_{t,w}/(t^4d^3)$ 发散。有限尺度比较控制了整图首个余项的大小。一般接触路径下的余项系数仍待确定。
 
-### 固定参考下两个截止值的响应
+### 截止值差商的一致极限
 
-::: {.theorem #thm-app-m-nyman-fixed-reference-response title="固定达到参考下的整图响应" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference.moving_cap_fixed_reference_cutoff_response"}
-固定径向根和满足 $W_*(0)=k$ 的局部接触曲线 $W_*$，沿用上述共同达到窗口和面区间 $[k-R,k+R]$。对接触线上方的一对 $(t,w)$，取一个达到参考，以 $E_m$ 表示其面能量在该闭区间唯一内部极小点处的值。记 $d=w-W_*(t)>0$。对截止参数 $\ell$，记 $V(\ell)$ 为严格截止值 $Q+t^2E_m+t^4d^2\ell$ 下整张有符号图的分歧体积。
+::: {.theorem #thm-app-m-nyman-fixed-reference-response title="整图截止值响应的一致差商" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference.moving_cap_fixed_reference_uniform_secant"}
+固定径向根，取满足 $W_*(0)=k$ 的局部接触曲线 $W_*$、共同达到窗口和闭面区间 $[k-R,k+R]$。对接触线上方的一对 $(t,w)$，选取一个达到参考。设 $E_m$ 为其面能量在该闭区间唯一内部极小点处的值，记 $d=w-W_*(t)>0$。记 $V(\ell)$ 为严格截止值 $Q+t^2E_m+t^4d^2\ell$ 下整张有符号图的分歧体积。
 
-对每对固定的 $\ell_1,\ell_2\in\mathbb R$，有
-
+对每个 $L>0$ 和 $\eta>0$，存在一个参数窗口。在该窗口内，只要 $0<t$、$d>0$，每个达到参考及每对不同的截止值 $\ell_1,\ell_2\in[-L,L]$ 都满足
 $$
-\frac{V(\ell_2)-V(\ell_1)}{t^3d^3}
-\longrightarrow
-\frac{16k\sqrt a}{G_0\sqrt H}(\ell_2-\ell_1)
-\qquad ((t,w)\to(0,k),\ t>0,\ d>0).
+\left|\frac{V(\ell_2)-V(\ell_1)}{t^3d^3(\ell_2-\ell_1)}
+-\frac{16k\sqrt a}{G_0\sqrt H}\right|<\eta .
 $$
-
-给定截止参数对及任意正误差容许量，同一个窗口适用于所有达到者。每个差值中的两次测量共用同一参考和面极小值。
+两次体积测量共用同一个达到参考和同一个面极小值。
 
 :::
 
-两个归一化深度层级相差 $t^2(\ell_2-\ell_1)$。对两次截止值，角切片公式用同一个角度修正把分歧宽度近似为严格深度子水平集的加权平均。相减后，主项是两个层级之间的带权薄层。在 $Hq_1^2+Dq_2^2$ 对应的椭圆极坐标中，修正后能量的径向导数趋向 $2r$。移动可行性边界趋向直线 $q_1-q_2=1$，与层级 $a$ 的椭圆相切。除切点方向外，薄层最终位于可行半平面内。截帽薄层的一致上界允许对全角度积分。定理所用归一化下，角切片比较留下的误差为 $O(d^2)$。
+$|\ell_2-\ell_1|$ 无须满足正下界。交换两个截止值，差商保持相同。乘回 $\ell_2-\ell_1$ 即得固定截止值对的体积差除以 $t^3d^3$ 后的极限。
+
+两个归一化深度层级相差 $t^2(\ell_2-\ell_1)$。在每个角切片中，先将两项精确宽度修正相减。提出角权重后，误差可由常数乘以 $d^2t^2$ 和归一化深度带宽控制。对两个平移能量层级之间的径向薄层作加权积分，再除以层级间距。径向导数控制薄层厚度。在 $Hq_1^2+Dq_2^2$ 对应的椭圆极坐标中，平移能量的径向导数趋向 $2r$。移动可行性边界趋向直线 $q_1-q_2=1$，与层级 $a$ 的椭圆相切。除切点方向外，薄层最终可行。按单位带宽计的截帽薄层有一致上界，因此即使两个截止值趋于重合，也可以对全角度积分。定理给出整图差商的定性极限。线性误差界正在研究。沿一般接触路径的单个截止值首个余项系数仍待确定。
 
 ## 饱和前的加权缺口
 
