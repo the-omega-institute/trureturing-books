@@ -7,6 +7,7 @@
 - **镜像壁的欧氏时间格（[H.3](appendix-h-h16-euclidean-regulator.md)）**。从[第七章](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability)的相互作用出发，直接构造转移算子，区分热反射正性、固定链权重与外尔测度。
 - **镜像壁与轻模的共同源（[H.4](appendix-h-h16-common-sources.md)）。** 保留独立插入，检验轻模能否从壁上分出，并追问规范特征标平凡时零模由谁补齐。
 - **镜像壁的独立二次因子（[H.5](appendix-h-h16-quadratic-factor.md)）。** 冻结链时用物质总隙与实时间迹检验任意酉变换。链参与运动时，电能迫使投影前的分解通过同一检验。只在 Gauss 态上要求相等则可固定轻模占据数。
+- **谱希格斯场的配对输运（[H.6](appendix-h-h16-spectral-higgs.md)）。** 在同一组壁模上加入局域配对，计算两个站点的振幅怎样通过链的弱块耦合。
 
 > **关联拆分**：与十九站高斯壳相关的键流反演与逐站四次连通矩独立编入 [附录 A.14](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)，十九站四次作用的静态源标定归入 [附录 A.2](appendix-a-shell-projection.md#sec-ou-appa-quartic-static-exchange)（[H.2](appendix-a-transfer-spectrum.md) 保留对应原锚点跳转）。
 
@@ -19,5 +20,6 @@
 | **H.3** | [十六槽镜像壁与外尔行列式线](appendix-h-h16-euclidean-regulator.md) | 反射粘合、迹范数极限、单点负权重与所有自旋结构的中心荷障碍 | [§7.3.1](ch07-chiral-three-generations.md#sec-ch07-rough-measure)、[§7.3.4](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability) 与[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection) |
 | **H.4** | [共同源与外尔轻模](appendix-h-h16-common-sources.md) | 两种分解下的全源乘积分类、辅助高斯因子、体积元与回路、条件性物种 Ward 障碍及物理 CAR 检验 | [H.3 的测度问题](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl) 与[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection) |
 | **H.5** | [冻结链与动力学链上的二次因子障碍](appendix-h-h16-quadratic-factor.md) | 迹零点、两个跃迁范围、冻结链的有限体积范数下界、电项交换子与 [Gauss 态上的等式](appendix-h-h16-quadratic-factor.md#thm-ou-apph-h16-gauss-occupation) | [原等时 CAR](appendix-h-h16-common-sources.md#sec-ou-apph-h16-car)、[§7.3.4](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability) 与[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection) |
+| **H.6** | [谱希格斯配对与连通响应](appendix-h-h16-spectral-higgs.md) | 槽位交织、自旋单态、两次跃迁的次序符号与[有限时间片修正](appendix-h-h16-spectral-higgs.md#thm-ou-apph-h16-spectral-higgs-response) | [H.4.1 的独立源](appendix-h-h16-common-sources.md#sec-ou-apph-h16-gates) 与[第十五章](ch15-unified-verdict-and-open-roadmap.md)的共同作用问题 |
 
 与引力相关的诱导牛顿常数、热核紫外抵消与暗能量真空歧义，请对照 [第十一章](ch11-induced-gravity-and-dark-energy.md) 与 [附录 F](appendix-f.md)。
