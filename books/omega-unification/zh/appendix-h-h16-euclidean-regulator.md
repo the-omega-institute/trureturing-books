@@ -30,7 +30,7 @@ $$
 
 其中 $u=g_{\rm YM}>0$，$g=g_{\rm SMG}>0$，$t\in\mathbb R$，$H_{16,x}=-g(\mathcal O_{16,x}+\mathcal O_{16,x}^\dagger)$。$M$ 是磁能，$h_e$ 是保持自旋的协变跃迁。其余约定以及局域因子、插入次序和单点路径在证明中给出。
 
-::: {.theorem #thm-ou-apph-h16-thermal title="镜像壁的局域时间格与热迹" status="written-proof" proof="pf-ou-apph-h16-thermal" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.3.1, thermal wall"}
+::: {.theorem #thm-ou-apph-h16-thermal title="镜像壁的局域时间格与热迹" status="written-proof" proof="pf-ou-apph-h16-thermal" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.3.1, thermal wall" request="https://github.com/the-omega-institute/trureturing-requests/issues/2154"}
 
 对每个 $a>0$ 和整数 $N\ge1$，下述局域因子给出规范协变的时间格。转移算子 $T_a$ 在 $\mathcal H$ 上正且单射，物理空间约化它。反周期（$\sigma=0$）与周期（$\sigma=1$）闭合的配分积分分别为
 
@@ -386,7 +386,7 @@ $$
 
 ## H.3.2 壁群上的外尔线 {#sec-ou-apph-h16-weyl}
 
-::: {.theorem #thm-ou-apph-h16-weyl title="限制到壁群的外尔线障碍" status="written-proof" proof="pf-ou-apph-h16-weyl" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.3.2, restricted Weyl line"}
+::: {.theorem #thm-ou-apph-h16-weyl title="限制到壁群的外尔线障碍" status="written-proof" proof="pf-ou-apph-h16-weyl" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.3.2, restricted Weyl line" request="https://github.com/the-omega-institute/trureturing-requests/issues/2155"}
 
 在周期 $5^4$ 坐标图上取 $G$ 链，用下述闭合第五步、两个带荷表示共同的 Wilson 质量 $139/40$ 和下述相对体积线定向。删去空间绕回边并匹配时间边界符号，拉回链积分前的壁权重。在两个 Wilson 核都可逆的域上，壁标量的规范特征标平凡。使用 [§7.3.1](ch07-chiral-three-generations.md#sec-ch07-rough-measure) 和[附录 A.9](appendix-a.md#sec-ou-appa-period-five-cartan-readings) 的磁场指数输入，周期自旋下 $\bar{\mathbf5}\oplus\mathbf{10}$ 外尔线在下述两个显式场上对常值圆群的荷分别为 $75$ 与 $300$。生成元为
 
