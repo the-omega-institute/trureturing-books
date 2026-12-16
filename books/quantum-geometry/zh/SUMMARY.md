@@ -266,6 +266,7 @@
   - [38.24 三维空间只是 4³ 的中心 2³ 实核：𝔽₂³ ⊂ 𝔽₄³ 对合不动核、8 + 24 + 24 + 8 同心四壳、1 + 7 量子影子陪集与双向自相似分形嵌套](ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.md)
   - [38.25 过去与目标（未来）的交集即现在 42：4³ 超立方双 2³ 正交平面求交、泡利 No-11 上确界 42 = 34 + 8、单位分数缺口 1/42、C₅ = 42 与三立方和 42 合龙](ch38-s25-past-goal-intersection-is-now-42.md)
   - [38.26 《银河系漫游指南》与 Klein64 商余时空：无除数孤立余数 42、十三进制 6 × 9 = 54 = 42₁₃ 防湮灭残差、“别慌” 𝔽₆₄ 远场折叠、56 桥重开非概率引擎与毛巾—巴别鱼—马文三器同构](ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.md)
+  - [38.27 二进制经典时空、四进制量子时空与“二进制即四进制中的去相干定义”：莫顿双端位级同构、伽罗瓦幂等迹与 CNOT 商余桥、泡利超选择除 2 律、混合数基阶梯及硅片—遗传双基对照](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
