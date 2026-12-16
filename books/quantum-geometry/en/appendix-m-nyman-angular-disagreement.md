@@ -423,7 +423,34 @@ For each fixed cutoff, error tolerance, and lower bound on the width, one parame
 
 :::
 
-For each positive integer $n$, choose a parameter window in which the box of width $n$ is feasible and both normalized energy errors are less than $a/(8n^2+1)$. The fixed-box volume estimate gives an absolute error below one after division by $t^4d^3$. Choose the greatest qualifying $n\leq\lceil1/t\rceil$, using width one if none qualifies. Each fixed width eventually qualifies and fits under the upper bound, so the choice diverges. Dividing again by $B^{3/2}$ sends the actual-to-model error to zero, while the normalized model remainder is $O(B^{-1})$ for each fixed cutoff. The construction leaves the rate of growth in the contact parameters unspecified. A matching asymptotic for the entire chart also requires a bound on the volume outside the selected box.
+For each positive integer $n$, choose a parameter window in which the box of width $n$ is feasible and both normalized energy errors are less than $a/(8n^2+1)$. The fixed-box volume estimate gives an absolute error below one after division by $t^4d^3$. Choose the greatest qualifying $n\leq\lceil1/t\rceil$, using width one if none qualifies. Each fixed width eventually qualifies and fits under the upper bound, so the choice diverges. Dividing again by $B^{3/2}$ sends the actual-to-model error to zero, while the normalized model remainder is $O(B^{-1})$ for each fixed cutoff. The quantitative comparison below gives explicit growth rates in the contact parameters.
+
+### Quantitative error on feasible growing boxes
+
+::: {.theorem #thm-app-m-nyman-quantitative-growing-volume title="Error for real box widths" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualBoxVolumeRate.actual_localized_box_volume_bound"}
+For each radial root use a local contact curve $W_*$ that is $C^2$ at zero with $W_*(0)=k$. There are a common face radius $R>0$ and a window $T>0$. For $0<t<T$ and $|w-k|<T$, the capped Hessian attains its infimum $Q$. Its attaining references have the same restored depth pair, whose upper depth is $1$ exactly when $w\leq W_*(t)$.
+
+Write $d=w-W_*(t)$ and $e=t+|w-k|$. For each fixed real cutoff $\ell$ there are $C,L\geq 0$ and $B_0\geq 1$. In one sufficiently small above-contact parameter window, every real $B\geq B_0$ with $eB<1$ gives a feasible box for every attaining reference. Center it at the unique interior minimizer $m$ of the fixed-reference face energy on $[k-R,k+R]$. Let $V_{t,w}(B)$ be the signed-chart disagreement volume restricted to the image of $K_B$ under the sampling map above, at the same strict cutoff. Then
+
+$$
+\left|\frac{V_{t,w}(B)}{t^4d^3B^{3/2}}-\frac{16k(2a)^{3/2}}{3G_0\sqrt{H+D}}\right|
+\leq \frac{C}{B}+LeB^{3/2}.
+$$
+
+:::
+
+In each model threshold strip, coercivity bounds the horizontal coordinates by a constant multiple of $\sqrt B$. The resulting horizontal area is of order $B$. The vertical length is bounded by the energy tolerance divided by $a$. Combining the two strips with the uniform energy tolerance $O(eB^2)$ gives a comparison error of $O(eB^3)$ after division by the Jacobian $t^4d^3$. Each prescribed width $B=e^{-q}$ with $0<q<2/3$ yields an error bounded by $Ce^q+Le^{1-3q/2}$. The choice $q=2/5$ balances the terms.
+
+::: {.theorem #thm-app-m-nyman-whole-chart-lower-bound title="Positive lower bound at the endpoint scale" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/WholeChartVolumeLowerBound.whole_chart_lower_bound_at_endpoint"}
+For each radial root, take the local $C^2$ contact curve, the common attainment window and the fixed-reference face interval as above. For each fixed $\ell\in\mathbb R$, a constant $c>0$ and a smaller parameter window with $d>0$ serve every attaining reference. The full signed-chart disagreement volume $V^{\rm chart}_{t,w}$ at the same strict cutoff and the unique interior face minimum satisfies
+
+$$
+eV^{\rm chart}_{t,w}\geq c\,t^4d^3.
+$$
+
+:::
+
+Choose $B=\lambda e^{-2/3}$ for a small fixed $\lambda>0$. The normalized error from the actual-to-model comparison is at most $L\lambda^{3/2}$, and $C/B$ tends to zero. A small enough $\lambda$ makes the restricted normalized volume bounded below by half the positive model coefficient. The full chart has finite measure for each $t>0$ and contains that restriction. The full-chart asymptotic at this cutoff follows from the uniform profile below.
 
 ## Exact saturation and relative error
 
@@ -456,6 +483,21 @@ At each finite offset there is an open region with positive density. For offsets
 
 The full proof is checked by the Lean kernel.
 :::
+
+### Whole-chart volume at the face-minimum cutoff
+
+**Manual derivation.** The local curves in [@thm-app-m-nyman-upper-face-minimum] and [@thm-app-m-nyman-contact-uniform-profile] agree for small positive $t$. For each such $t$, both characterize the same interval of $w$ for which an attaining reference has upper depth $1$. Their endpoints lie in the common parameter window by continuity. The growing-box comparison uses the fixed-reference minimizer from the same face interval.
+
+For fixed $\ell$, define $s=\sqrt{E_m+t^2d^2\ell}$. Above contact, $E_m/d^2=a+O(t+|w-k|)$, so $s$ is eventually positive, $s/d\to\sqrt a$, and $s\to0$. The cutoff $Q+t^2s^2$ equals $Q+t^2E_m+t^4d^2\ell$, and both descriptions use the same two signed gates. The offset $d/s$ tends to the saturation point $1/\sqrt a=\sqrt{1/H+1/D}$. Continuity of the profile there and its value $32k/(3G_0\sqrt H)$ give
+
+$$
+\frac{V^{\rm chart}_{t,w}}{td^3}
+=
+\left(\frac{s}{d}\right)^3\frac{V^{\rm chart}_{t,w}}{ts^3}
+\longrightarrow \frac{32k a^{3/2}}{3G_0\sqrt H}.
+$$
+
+The limit is uniform over attaining references for each fixed cutoff. In particular, $eV^{\rm chart}_{t,w}/(t^4d^3)$ diverges since $e\ge t$. The coefficient of the growing box describes its local contribution. The dependence of the next full-chart term on the approach to contact and on $\ell$ requires a higher-order estimate.
 
 ## The deficit before saturation
 
