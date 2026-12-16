@@ -539,6 +539,8 @@ The frame equations make an equivariant isomorphism from the trivial scalar line
 
 For a joint theory one would need a common action and background map with boundary conditions, fifth path, masses and source fields specified, and a factorization with the actual light projectors, zero-mode insertions and Jacobians. A compensating line would need reciprocal $\tau,\alpha$ up to frame changes. Evaluation then trivializes the tensor product, even though neither factor can have an equivariant unit on a charged component. Decoupling that leaves a standalone smooth local Weyl measure requires more than a nonzero paired amplitude.
 
+[H.4.5](appendix-h-h16-common-sources.md#sec-ou-apph-h16-volumes) computes the actual volume element and reciprocal transport for a common Dirac field. Identifying those variables with wall variables also requires a comparison of insertions. [H.4.3](appendix-h-h16-common-sources.md#sec-ou-apph-h16-site-products) keeps sources after the site gates alone and [H.4.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-auxiliary) keeps them after all fifteen layers.
+
 For precision, on a connected gapped domain take a piecewise smooth path of projectors $P_s$ and solve $\dot Q=[\dot P_s,P_s]Q$, $Q(0)=I$. Here $Q$ denotes transport. The generator is skew-adjoint. Differentiating $P_s^2=P_s$ gives $P_s\dot P_sP_s=0$ and $[[\dot P_s,P_s],P_s]=\dot P_s$, hence $Q(s)^\dagger P_s Q(s)=P_0$. On a loop the top wedge returns by
 
 $$

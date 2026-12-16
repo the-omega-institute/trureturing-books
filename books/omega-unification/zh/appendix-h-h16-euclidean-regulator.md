@@ -539,6 +539,8 @@ $$
 
 建立联合理论需给出共同作用与背景映射，指定边界条件、第五条路径、质量与源场，并用实际轻模投影、零模插入及 Jacobian 作因子分解。补偿线在变换标架后应具有互逆的 $\tau,\alpha$。此时求值配对平凡化张量积，即使两个因子在带荷分支上各自都没有等变单位截面。单凭配对振幅非零，尚不能在退耦后留下独立的光滑局域外尔测度。
 
+[H.4.5](appendix-h-h16-common-sources.md#sec-ou-apph-h16-volumes) 将在同一个 Dirac 场上算出实际的体积元和互逆输运。要把这些变量认作壁上的变量，还得逐项比较插入。[H.4.3](appendix-h-h16-common-sources.md#sec-ou-apph-h16-site-products) 和 [H.4.4](appendix-h-h16-common-sources.md#sec-ou-apph-h16-auxiliary) 分别检验只在单点门后留源和在全部十五层后留源的情形。
+
 具体地，在连通有隙域取分段光滑投影路径 $P_s$，解 $\dot Q=[\dot P_s,P_s]Q$、$Q(0)=I$，此处 $Q$ 表示输运。生成元斜自伴。微分 $P_s^2=P_s$ 得 $P_s\dot P_sP_s=0$ 与 $[[\dot P_s,P_s],P_s]=\dot P_s$，故 $Q(s)^\dagger P_s Q(s)=P_0$。沿回路，最高外积返回的因子为
 
 $$
