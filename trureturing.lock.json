@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "af92020ac3e3b15c5db4e37d7cd4bd3cf649deff",
-  "pinned_at": "2026-12-16T09:09:53Z",
+  "commit": "80454b9b97c42a070ec4c1ce0baa69e96d698c21",
+  "pinned_at": "2026-12-16T10:23:12Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3587,6 +3587,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualBoxVolumeRate.actual_localized_box_volume_bound": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualBoxVolumeRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ActualBoxVolumeRate.actual_localized_box_volume_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:e95c07c95c227532864337a2a4ed7e4393d9c1d1cf65922e21c7c4091b7bb194",
+      "line": 678,
+      "signature": "theorem actual_localized_box_volume_bound : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualGrowingBoxVolume.actual_growing_box_volume": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualGrowingBoxVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ActualGrowingBoxVolume.actual_growing_box_volume",
@@ -3630,8 +3643,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ReflectedBoxVolume.actual_reflected_box_volume",
       "kind": "theorem",
-      "statement_id": "sha256:38c66008a009a4bafd11749c11c26bfa9260ab9a194a4b81850bcd1c9eba9447",
-      "line": 393,
+      "statement_id": "sha256:4714540ca5e16c00b3e7f5e9b37398ded39ef107bd57719c91f4fb5f9045829a",
+      "line": 506,
       "signature": "theorem actual_reflected_box_volume : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
@@ -3672,6 +3685,19 @@
       "statement_id": "sha256:254d756587a8413a016e0d8b28bf7dc71fd253a174b6c9b5f649fc1de01f6709",
       "line": 576,
       "signature": "theorem moving_cap_upper_face_minimum : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/WholeChartVolumeLowerBound.whole_chart_lower_bound_at_endpoint": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/WholeChartVolumeLowerBound",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.WholeChartVolumeLowerBound.whole_chart_lower_bound_at_endpoint",
+      "kind": "theorem",
+      "statement_id": "sha256:a6ce6ba3a4472db66e5aaff09edf12bba25fd506f57c0ad047b83b1a91318fd7",
+      "line": 95,
+      "signature": "theorem whole_chart_lower_bound_at_endpoint : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
