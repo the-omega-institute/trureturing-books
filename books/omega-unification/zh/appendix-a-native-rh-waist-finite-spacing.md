@@ -168,3 +168,317 @@ $$
 在 $s_\dagger$ 邻域内一致有 $I_\tau(Q,s)=\kappa J_Q(s)+r\tau(s-Q)^2/2+o(\tau)$。用 $s_\dagger$ 给出极小值的上界，再用实际极小点给出下界，即得极小值的一阶系数。临界方程的左边为 $\kappa(a_c-Q)+r\tau(a_c^2-Q^2)/2+o(\tau)$。由 $T,Q,s_\dagger$ 的界，方括号中的值位于 $0.14$ 与 $0.15$ 之间，且 $\mathsf M<1$。 [冻结的曲率余项](https://github.com/the-omega-institute/trureturing/blob/b0a096f62db56e6c6723ee6f539660f1aaa70b2c/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L166)
 
 在名义临界比 $a=A_\dagger$ 处，联合极限因此给出正的角长超额首项 $P\kappa\gamma_\infty^2\sigma^2\tau^2/(2Q^2)$。有限间距对代价的影响由平稳模型中同一个冻结谱核的曲率决定。
+
+## 正增益上限与门数、角长的联合边界 {#sec-waist-finite-spacing-gain-cap}
+
+**ARGUED.** 刚越过临界比时，若限制相邻门对的正增益率，最小角长率会怎样改变？上限从 $\rho_b$ 降到零，最优接触点便沿原支撑曲线从截点 $b$ 移到单门端点 $a$。这段曲线还决定了每个非负门价下的最小代价。下文证明，每个边界点都可用单条周期门轨道逼近。
+
+沿用[有限间距模型](#sec-waist-finite-spacing-threshold)，取充分小的 $\tau>0$ 和 $h=a-a_c(\tau)>0$，使 $1<Q<b=b_\tau(a)<a<2$。容差为 $\delta=m(a\tau)$。以下结论对实初始方向和满足守卫的偶范数整数初始方向均成立。给定 $g\ge0$，在满足容差、间距及 $G\le g$ 的平稳门律上取代价下确界。记
+
+$$
+W_\lambda=L+\lambda n,\qquad \Phi_\lambda(g)=\inf_{G\le g}W_\lambda,\qquad
+\lambda(z)=\frac{P(z/Q-1)}{1+cz},\qquad \lambda_*=\lambda(b).
+$$
+
+由于 $\rho'_z=-m'(z\tau)<0$ 且 $\rho_a=0$，上限唯一确定接触点 $v$。该点和曲线上各点的门数率、角长率满足
+
+$$
+\rho_v=\bar g=\min\{g,\rho_b\},\quad v\in[b,a],\qquad
+n(z)=u'(z\tau)+c\rho_z,\quad L(z)=Pu'(z\tau)-P\rho_z/Q .
+$$
+
+固定 $g$。若存在这样的门律满足 $n\le N$ 和 $L\le U$，就称 $(N,U)$ 为可行上预算。在可行上预算的闭包中，最小门数预算为 $n(a)$，给定 $N$ 时的最小角长预算为
+
+$$
+U_g(N)=
+\begin{cases}
+ L(z), & n(a)\le N\le n(v),\quad n(z)=N,\quad v\le z\le a,\\
+ L(v), & N\ge n(v).
+\end{cases}
+$$
+
+对每个非负门价都有
+
+$$
+\Phi_\lambda(g)=L(z_\lambda)+\lambda n(z_\lambda),\qquad
+z_\lambda=\min\!\left\{a,\max\!\left\{v,\frac{P+\lambda}{P/Q-\lambda c}\right\}\right\},
+\qquad \lambda\ge0 .
+$$
+
+特别地，在截点所支撑的价格区间内，
+
+$$
+\Phi_\lambda(g)=(P+\lambda)u'(v\tau)-(P/Q-\lambda c)\bar g,
+\qquad 0\le\lambda\le\lambda_* .
+$$
+
+**上限给出的下界。** 先取 $0\le\lambda\le\lambda_*$ 和 $g\le\rho_b$。沿用[两滞后证明](#sec-waist-finite-spacing-supercritical)中的 $f,H_\lambda,E_\lambda$，令 $\alpha_\lambda(y)=y(1-H_\lambda)-1$。由 $E_\lambda\ge0$ 及滞后 $v\tau$ 处的[两门重叠公式](#sec-waist-finite-spacing-third-gate)，
+
+$$
+f(v)\le D_v\le vd+(v-1)G
+=\frac{v(W_\lambda-E_\lambda)}{P+\lambda}+\alpha_\lambda(v)G
+\le\frac{vW_\lambda}{P+\lambda}+\alpha_\lambda(v)g .
+$$
+
+最后一步用到 $H_\lambda$ 递增及 $H_{\lambda_*}=1-1/b$，故 $\alpha_\lambda(v)\ge v/b-1\ge0$。代入 $f(v)=vu'(v\tau)-g$ 和 $(P+\lambda)(1-H_\lambda)=P/Q-\lambda c$ 即得所需下界。若 $g>\rho_b$，则 $v=b$，直接用[不限增益的截点下界](#sec-waist-finite-spacing-supercritical)。
+
+**在上限内逼近。** 对每个 $z\in[v,a)$，先固定 $z'\in(z,a)$。由[接触点构造](#sec-waist-finite-spacing-supports)，可行律的两个率可同时趋于 $n(z'),L(z')$。在价格 $\lambda(z')$ 下逼近支撑等式，故 $S_{z'}$ 与 $E_{\lambda(z')}$ 均趋于零。固定 $\tau$ 时各率由 $n\le1/\tau$ 控制。于是对 $d,G$ 的任一子列极限，仿射上界 $y(d+G)-G$ 在 $(1,2)$ 内的 $z'$ 处与 $f(y)$ 相切。斜率和函数值分别给出 $d+G=u'(z'\tau)$ 和 $G=\rho_{z'}$。因此整列增益率趋于 $\rho_{z'}<\rho_z$。令 $z'\downarrow z$，每次选取足够靠后的门律，使三个率的误差都趋于零且逐项满足 $G\le\rho_z\le g$。
+
+当 $z=a$ 时，单门律每次都沿原边折返。每对相邻门的端点亏损为零，有符号增益为两个单门亏损之和的相反数。因此每个严格初始方向都给出 $G=0$，且两个率可趋于 $n(a),L(a)$。这就证明了截点价格区间内的公式。对任意 $\lambda\ge0$，零上限的代价为 $(P+\lambda)u'(a\tau)$，此时边界的第一段缩成一点。
+
+**从上预算到任意门价。** 滞后 $a\tau$ 处的门数界要求 $N\ge n(a)$。因 $c>-1/2$ 且 $z<2$，有 $n'(z)=-m'(z\tau)(1/z+c)<0$，故第一段的 $z$ 唯一。[原支撑不等式](#sec-waist-finite-spacing-supports)给出 $U+\lambda(z)N\ge L(z)+\lambda(z)n(z)$，价格非负使该式对上预算及其极限仍成立。在 $N=n(z)$ 处即得 $U\ge L(z)$。当 $N\ge n(v)$ 时，零门价给出 $U\ge L(v)$。上述构造与预算的向上闭性给出两段边界上的等号。
+
+线性代价连续且对两项预算均单调不减，故在闭上预算上求最小值等于在可行律上求下确界。水平段在 $N=n(v)$ 处取到最小代价。沿曲线有
+
+$$
+\frac{d}{dz}\{L(z)+\lambda n(z)\}
+=m'(z\tau)\left(P/Q-\lambda c-\frac{P+\lambda}{z}\right).
+$$
+
+因 $c<0$，括号内的量在 $(P+\lambda)/(P/Q-\lambda c)$ 处由负变正。将该点限制在 $[v,a]$ 内就得到 $z_\lambda$。因此对所有非负门价，$g\ge\rho_b$ 时施加上限均不增加代价。
+
+## 截点附近的代价与临界尺度 {#sec-waist-finite-spacing-gain-scaling}
+
+以下代价展开与增益估计均取 $0\le\lambda\le\lambda_*$。记不限增益时的下确界为 $W_b=L(b)+\lambda n(b)$。将上限从 $\rho_b$ 降低 $r\in[0,\rho_b]$，以 $v(t)$ 表示降低 $t$ 后的接触点。由[上限公式](#sec-waist-finite-spacing-gain-cap)得
+
+$$
+\begin{aligned}
+t&=\rho_b-\rho_{v(t)}=\int_b^{v(t)}m'(\tau y)\,dy,\\
+\Phi_\lambda(\rho_b-r)-W_b
+&=(P+\lambda)\int_0^r\left(1-H_\lambda-\frac1{v(t)}\right)dt .
+\end{aligned}
+$$
+
+事实上，$\tau u''(y\tau)=-m'(y\tau)/y$，沿曲线对代价求导后用 $dt=m'(y\tau)\,dy$ 换元，即消去 $m'$。固定参数时，$m'$ 在 $b\tau$ 处连续且为正，故 $v(t)=b+t/m'(b\tau)+o(t)$。于是当 $r\downarrow0$ 时，
+
+$$
+\Phi_\lambda(\rho_b-r)-W_b
+=(P+\lambda)\left(\frac{\alpha_\lambda(b)}b\,r+
+\frac{r^2}{2b^2m'(b\tau)}+o(r^2)\right).
+$$
+
+由 $H_\lambda$ 的表达式和 $H_{\lambda_*}=1-1/b$ 可得
+
+$$
+\begin{aligned}
+\alpha_\lambda(b)
+&=\frac{b\bigl(P/(2T)-1/C\bigr)(\lambda_*-\lambda)}
+{(P+\lambda_*)(P+\lambda)}
+=(b/Q-1)\left(1-\frac{\lambda}{\lambda_*}\right)\frac P{P+\lambda},\\
+1-H_\lambda-\frac1{v(t)}
+&=\frac{\alpha_\lambda(b)}b+\frac{v(t)-b}{b\,v(t)} .
+\end{aligned}
+$$
+
+在整个接触区间上，尖点极限 $m'(x)\to\kappa>0$ 给出一致的正下界与有限上界。因此 $v(t)-b$ 介于 $t$ 的两个固定正倍数之间。积分后，代价增量在整个范围内也介于 $\alpha_\lambda(b)r+r^2$ 的两个固定正倍数之间。门价低于 $\lambda_*$ 时首项为线性项，在 $\lambda_*$ 处则为二次项，系数为 $(P+\lambda_*)/[2b^2m'(b\tau)]$。
+
+对 $0<g<\rho_b$，用 $dv/dg=-1/m'(v\tau)$ 得
+
+$$
+\Phi_\lambda'(g)=-(P+\lambda)\frac{\alpha_\lambda(v)}v,\qquad
+\Phi_\lambda''(g)=\frac{P+\lambda}{v^2m'(v\tau)}>0 .
+$$
+
+在 $g=\rho_b$ 处右侧为常值。若 $\lambda<\lambda_*$，左导数严格为负。若 $\lambda=\lambda_*$，两侧一阶导数均为零，左侧二阶导数为正，右侧为零。
+
+**临界比偏移后的极限。** 设 $a=A_\dagger+\nu\tau+o(\tau)$，其中 $\nu>-\sigma$ 固定。由[冻结核的偏移](#sec-waist-finite-spacing-rh-shift)及[截点的联合极限](#sec-waist-finite-spacing-quadratic)，
+
+$$
+h=(\nu+\sigma)\tau+o(\tau),\qquad
+b=Q+\beta\tau+o(\tau),\qquad \beta=\gamma_\infty(\nu+\sigma)>0 .
+$$
+
+若 $\lambda/\lambda_*\to\ell\in[0,1]$ 且 $r/\tau\to R\ge0$，则
+
+$$
+\begin{aligned}
+\lim_{\tau\downarrow0}\frac{\Phi_\lambda(\rho_b-r)-W_b}{\tau^2}
+&=\frac{P}{Q^2}\left((1-\ell)\beta R+\frac{R^2}{2\kappa}\right),\\
+n(b)-n(v(r))&=(1/Q+c)R\tau+o(\tau).
+\end{aligned}
+$$
+
+在 $0\le t\le r$ 上，由定义 $v(t)$ 的积分及尖点一致收敛，有 $v(t)-b=t(1/\kappa+o(1))$，余项一致。代入被积函数的分解，用 $\lambda_*=O(\tau)$ 及 $\alpha_\lambda(b)$ 的精确公式，两项乘以 $P+\lambda$ 后分别为 $P(1-\ell)\beta\tau/Q^2+o(\tau)$ 和 $t(P/(\kappa Q^2)+o(1))$。积分即得第一式，包括 $R=0$。对 $1/v(t)+c$ 从零积分至 $r$ 得第二式。因 $1/Q+c>0$，也可用门数率的降幅指定这一尺度，名义临界比 $\nu=0$ 亦然。
+
+## 近最优门律的增益率与门间距 {#sec-waist-finite-spacing-gain-stability}
+
+对 $0\le\lambda\le\lambda_*$ 和任意可行平稳律，令 $\varepsilon=W_\lambda-W_b\ge0$。存在与小参数 $\tau,h$ 及该区间内的价格无关的常数 $A$，使
+
+$$
+(\rho_b-G)_+\le\frac{A\varepsilon}{\alpha_\lambda(b)+\sqrt{\varepsilon}},
+\qquad (G-\rho_b)_+\le A\varepsilon .
+$$
+
+当 $\varepsilon=0$ 时将第一式右端取为零。若 $G<\rho_b$，取 $g=G$ 和 $r=\rho_b-G$。[代价增量的下界](#sec-waist-finite-spacing-gain-scaling)给出 $r\le C_1\sqrt{\varepsilon}$ 和 $\alpha_\lambda(b)r\le C_2\varepsilon$。前式乘以 $\sqrt{\varepsilon}$ 后与后式相加即得第一界。反过来，对每个 $r>0$ 且 $r\le\rho_b$，上限内的逼近律使增益率趋于 $\rho_b-r$，代价增量趋于与 $\alpha_\lambda(b)r+r^2$ 同阶的量。代回第一界，右端与 $r$ 同阶，故该界在上述价格区间内一致达到最优阶。
+
+对另一侧，在[截点的两滞后估计](#sec-waist-finite-spacing-supercritical)中取较长的归一化滞后 $s\in(2,3)$。在 $b,s$ 两处分别减去接触值 $f(b),f(s)$，并用 $S_2\le CE_\lambda$，得
+
+$$
+\begin{aligned}
+0&\le \frac{b\varepsilon}{P+\lambda}+\alpha_\lambda(b)(G-\rho_b)
+-S_b-\frac{bE_\lambda}{P+\lambda},\\
+0&\le \frac{s\varepsilon}{P+\lambda}-B_\lambda(G-\rho_b)
++KS_b+\left(KC-\frac{s}{P+\lambda}\right)E_\lambda,\\
+B_\lambda&=k(s-2)-(s-1)+sH_\lambda .
+\end{aligned}
+$$
+
+此处 $B_\lambda$ 有一致的正下界。将第二式乘以 $w=\alpha_\lambda(b)/B_\lambda$ 后加到第一式，消去增益差。由于 $w$ 一致趋于零，$S_b,E_\lambda$ 的系数 $-1+wK$ 和 $-(b+ws)/(P+\lambda)+wKC$ 均小于某个固定负数。两项松弛量非负，故 $S_b+E_\lambda\le A_1\varepsilon$。代回第二式得 $G-\rho_b\le A_2\varepsilon$，也涵盖 $\varepsilon=0$。
+
+以 $\mu$ 记相邻门对按归一化间距 $y\ge1$ 和有符号增益 $q$ 标记的平稳强度。由[重叠公式](#sec-waist-finite-spacing-third-gate)，
+
+$$
+D_b=bd+\int(b-y)_+q\,d\mu,\qquad G=\int q_+\,d\mu .
+$$
+
+因此正增益对在 $S_b$ 中贡献 $q_+\min\{y-1,b-1\}$，负增益对贡献非负。对每个 $\xi>0$ 都有
+
+$$
+\int_{y\ge1+\xi}q_+\,d\mu
+\le\frac{A_1\varepsilon}{\min\{\xi,b-1\}} .
+$$
+
+当 $\tau,h\downarrow0$ 时，$\rho_b\to\kappa(A_\dagger-Q)>0$。故在代价超额充分小时，第一界保证 $G$ 有一致的正下界。除以 $G$，就得到间距至少为 $(1+\xi)\tau$ 的门对所占正增益份额的同阶上界。
+
+## 平稳门律的指定增益与增益下限 {#sec-waist-finite-spacing-prescribed-gain}
+
+在普通平稳门律中，允许在开始时随机选择整条轨道所服从的律。这样混合保持平稳性和最小间距，各滞后的期望亏损及 $G,n,L$ 都随权重仿射变化。对 $0\le\lambda\le\lambda_*$，记
+
+$$
+\Psi_\lambda(g)=\inf_{G=g} W_\lambda,\qquad
+\delta_c=m(a_c\tau),\qquad \rho_c=\frac{\delta_c-m(Q\tau)}{\tau}.
+$$
+
+对充分小的 $\tau,h>0$，有 $\rho_c>\rho_b$，且存在一致的正常数 $A_-,A_+$，使
+
+$$
+\begin{aligned}
+\Psi_\lambda(g)&=\Phi_\lambda(g) &&(0\le g\le\rho_b),\\
+A_-(g-\rho_b)&\le \inf_{G\ge g}W_\lambda-W_b
+\le\Psi_\lambda(g)-W_b\le A_+(g-\rho_b) &&(\rho_b<g\le\rho_c).
+\end{aligned}
+$$
+
+**临界接触点。** 在较严容差 $\delta_c<\delta$ 下，[临界点构造](#sec-waist-finite-spacing-supports)给出两个率趋于 $n_c=u'(Q\tau)+c\rho_c$ 和 $L_c=Pu'(Q\tau)-P\rho_c/Q$ 的可行律。由 $Q$ 处的支撑取等条件，增益率趋于 $\rho_c$。这里价格为零，确定增益只需仿射上界与目标相切。这些律在当前容差下仍可行。
+
+由[截点的联合极限](#sec-waist-finite-spacing-quadratic)，$(b-Q)/h\to\gamma_\infty>1$。在 $\tau,h\downarrow0$ 时利用尖点一致收敛可得
+
+$$
+\begin{aligned}
+\rho_c-\rho_b
+&=\int_Q^b m'(\tau y)\,dy-\int_{a_c}^a m'(\tau y)\,dy
+=\kappa(\gamma_\infty-1)h+o(h),\\
+u'(Q\tau)-u'(b\tau)
+&=\int_Q^b \frac{m'(\tau y)}y\,dy
+=\frac{\kappa\gamma_\infty}{Q}h+o(h).
+\end{aligned}
+$$
+
+因而 $\rho_c-\rho_b>0$。代入两项代价得 $L_c-L(b)=P\kappa h/Q+o(h)$ 和 $n_c-n(b)=O(h)$。由于 $\lambda_*=O(h)$，下式对上述门价一致成立。
+
+$$
+\frac{L_c+\lambda n_c-W_b}{\rho_c-\rho_b}
+\longrightarrow\frac{P}{Q(\gamma_\infty-1)} .
+$$
+
+**指定增益。** 当 $0<g<\rho_b$ 时，从 $v$ 的两侧取趋于 $v$ 的接触点。因 $\rho_z$ 严格递减，每次可由[上限内的构造](#sec-waist-finite-spacing-gain-cap)选到增益率分居 $g$ 两侧的律，代价都趋于 $\Phi_\lambda(g)$。混合至增益率恰为 $g$，再用 $\Psi_\lambda(g)\ge\Phi_\lambda(g)$ 即得等号。当 $g=\rho_b$ 时，用从下方逼近 $\rho_b$ 的律和一个增益率严格大于 $\rho_b$ 的固定临界逼近律。后者权重趋于零。当 $g=0$ 时直接用单门律。
+
+对 $\rho_b<g<\rho_c$，取分别逼近截点和临界接触点的两列律。充分靠后时，其增益率 $G_-,G_+$ 满足 $G_-<g<G_+$。给后者权重 $(g-G_-)/(G_+-G_-)$，所得增益率恰为 $g$。取极限得
+
+$$
+\Psi_\lambda(g)-W_b
+\le (g-\rho_b)\frac{L_c+\lambda n_c-W_b}{\rho_c-\rho_b}.
+$$
+
+上述斜率极限给出一致上界。[增益稳定性](#sec-waist-finite-spacing-gain-stability)对每个 $G\ge g$ 的律都给出 $W_\lambda-W_b\ge(g-\rho_b)/A$。
+
+**上端点。** 要在 $g=\rho_c$ 处保持等式约束，先固定一个合法的严格六门周期，使相邻门对的正增益总和 $G_{\rm cyc}>0$。在[六门字](#sec-waist-finite-spacing-supports)中，两次 $R$ 都位于 $B_2$ 与 $B_1$ 之间，故[四个正增益门对](#sec-waist-finite-spacing-third-gate)的增益分别趋于 $T/2$。另两对为折返，故 $G_{\rm cyc}\to2T$。将间距都设为 $\tau$ 并取均匀初相位。充分小的 $\tau$ 下，增益率 $G_{\rm cyc}/(6\tau)$ 超过有界的 $\rho_c$。周期亏损和目标均在 $[0,2]$ 内，故误差至多为二。将该周期以权重 $\eta=(\delta-\delta_c)/4$ 混入临界逼近律，误差至多为
+
+$$
+(1-\eta)\delta_c+2\eta\le\delta_c+(\delta-\delta_c)/2<\delta .
+$$
+
+固定 $\tau,h$ 后，该混合律的增益率趋于 $(1-\eta)\rho_c+\eta G_{\rm cyc}/(6\tau)>\rho_c$。固定其中一个超过 $\rho_c$ 的律，再固定一个增益率低于 $\rho_c$ 的截点逼近律。对每个临界逼近律，按其增益偏差的方向选取另一侧的固定律，混合至 $\rho_c$，已取等时无需混合。因偏差趋于零而两个固定增益率与 $\rho_c$ 的距离均为正，补入的权重趋于零。所得代价趋于 $L_c+\lambda n_c$，故上界延伸到 $\rho_c$，下界仍由稳定性给出。
+
+最后，对两个指定增益各取逼近下确界的律并按固定比例混合，再令代价误差趋于零，可知 $\Psi_\lambda$ 在 $[0,\rho_c]$ 上为凸函数。因此它在 $\rho_b$ 处的右割线斜率有极限，上述两侧界使右导数严格为正且有限。在 $\lambda=\lambda_*$ 时，[二次展开](#sec-waist-finite-spacing-gain-scaling)给出左导数为零。
+
+## 用单条周期门轨道逼近边界 {#sec-waist-finite-spacing-periodic-recovery}
+
+**ARGUED.** 对每个 $g\ge0$，将可行律限制为单条确定性周期门轨道的均匀初相位律，所得[闭上预算区域](#sec-waist-finite-spacing-gain-cap)不变。每条轨道只用一个初始方向，所有门均为合法原生门，间距至少为 $\tau$。整数模型可取满足守卫的偶范数初始方向。每个这样的相位律对实时间平移都是遍历的。这里约束为 $G\le g$。指定正增益的结论仍限于上一节的普通平稳律。
+
+**共同的初始方向。** 取符号平面上的 $x_t=(t,1,-1-t)$，其中 $0<t<T$ 且 $t$ 充分接近 $T$。以下用未归一化向量表示方向。[受守卫六门字的两种定时](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget)共用四个有符号状态。由[相对映射](#sec-waist-finite-spacing-third-gate)，这四个状态依次相连，每条边都可双向通行。
+
+$$
+B_1x_t \longleftrightarrow x_t \longleftrightarrow Rx_t
+\longleftrightarrow RB_1x_t .
+$$
+
+中间的相对映射 $R$ 自逆，两侧的相对映射 $B_1$ 的逆为 $B_2$。六门字在每条边上都往返一次。若 $t=i/j$ 为有理数，取整数向量 $(i,j,-i-j)$，其范数平方为 $2(i^2+ij+j^2)$。正反向都沿用六门字中的合法步，因而保持守卫。在 $x_t$ 处，$B_1$ 这一步的亏损 $D_0(t)$ 满足
+
+$$
+1-D_0(t)=\frac{x_t\cdot B_1x_t}{\|x_t\|^2}
+=\frac{1-t-t^2}{2(t^2+t+1)}>0,\qquad D_0(t)\longrightarrow1 .
+$$
+
+在[宽度律](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget)中也使用这条边。对宽度 $w$，在每个时间块上独立地等概率选取一个端点，只在状态改变时沿边走一步。均匀相位下，相隔 $x$ 的两点落在不同块的概率为 $\min\{x/w,1\}$。若落在不同块，两状态相异的概率为一半。取宽度构造中的斯蒂尔切斯测度 $\nu$。采用共同发射方向后，$V$ 仍由下列权重给出。
+
+$$
+V(x)=\int_{[\tau,H]}\min\{x,w\}\,d\nu(w),\qquad
+d\mathbb P_{\rm width}(w)=\frac{2w}{D_0(t)}\,d\nu(w).
+$$
+
+每个分支的期望亏损为 $D_0(t)\min\{x/w,1\}/2$，乘以 $2w/D_0(t)$ 后得到 $\min\{x,w\}$。由 $V(H)=\int_{[\tau,H]}w\,d\nu(w)$，总权重为
+
+$$
+\frac{2V(H)}{D_0(t)}\le4u(H)<1 .
+$$
+
+这里取 $D_0(t)>1/2$。两个周期分支的总权重为 $O(\tau)$，剩余概率放在常值 $x_t$ 上。每个宽度分支的门数率为 $1/(2w)$，角长率为该率乘以 $\arccos(1-D_0(t))$，增益率为零。因此在固定的严格接触点，令 $t\uparrow T$ 就可同时逼近宽度与周期两部分的极限代价。[接触点构造](#sec-waist-finite-spacing-supports)中的严格相位比较对所有充分靠近 $T$ 的此类初始方向成立，也可全取有理参数。
+
+**在有限图上闭合轨道。** 固定上述图上的一个平稳律，取 $M$ 使任意两顶点之间都能经 $x_t$ 用至多 $M$ 条边相连。独立抽取 $J$ 段长度为 $B>H$ 的样本。平稳性和有限门强度保证固定端点处几乎必然没有门，因为长度趋于零的区间内期望门数趋于零。每段之后都留出同样长的缓冲时间 $D=(M+1)\tau$。从该段的终态出发，经 $x_t$ 到下一段的初态，最后一段接回第一段。若需 $m_0\le M$ 步，就在缓冲时间开始后的 $\tau,2\tau,\ldots,m_0\tau$ 施门，其余时间保持状态。这样两端各留出至少 $\tau$，即使无需施门也保留整个缓冲段。选定样本后，从一次经过 $x_t$ 的时刻起算，得到周期为 $J(B+D)$ 的单条合法轨道。
+
+**所有滞后上的误差。** 记原律与周期轨道均匀相位律在滞后 $x$ 处的期望亏损为 $F_0(x),F_J(x)$，均不除以 $\tau$。对第 $j$ 段的单位方向 $q_j$，令
+
+$$
+Y_j(x)=\frac1{B-H}\int_0^{B-H}
+\bigl(1-q_j(y)\cdot q_j(y+x)\bigr)\,dy,\qquad 0\le x\le H .
+$$
+
+平稳性给出 $\mathbb E Y_j(x)=F_0(x)$。这些起点对应的两个时刻都留在原样本中。其余起点占比为 $(H+D)/(B+D)$，亏损在 $[0,2]$ 内，故
+
+$$
+|F_J(x)-F_0(x)|\le
+\left|\frac1J\sum_{j=1}^J Y_j(x)-F_0(x)\right|+
+\frac{2(H+D)}{B+D}.
+$$
+
+对任一平稳律，滞后改变 $d$ 时，只有第二个观测时刻越过门才会改变亏损，这一事件的概率不超过该段内的期望门数，而期望门数至多为 $|d|/\tau$。故 $F_0,F_J$ 的 Lipschitz 常数均至多为 $2/\tau$。在 $[0,H]$ 上取网格，使每点距某个网格点至多 $\Delta$。将网格上的最大误差推广到全区间，只需再加 $4\Delta/\tau$。
+
+**接合处的三项代价。** 对每段样本，统计门数、步角之和，以及两门都在段内的相邻门对的正增益之和。各除以 $B$ 得到向量 $X_j$，记 $\overline X=J^{-1}\sum_jX_j$。前两项的期望由平稳性给出。将相邻门对的增益记在第二个门上，段内统计至多漏掉第一门所带的一项，其值至多为二。因此
+
+$$
+\mathbb E X_j=(n,L,G-\zeta),\qquad 0\le\zeta\le 2/B .
+$$
+
+每个缓冲段至多增加 $M$ 个门，步角之和至多为 $PM$。段内未统计的门对，其第二门或在缓冲段内，或为某样本的第一门。故包括首尾接合在内，新增门对总数至多为 $J(M+1)$，这也适用于没有门的样本。逐分量有
+
+$$
+0\le (n_J,L_J,G_J)-\frac{B}{B+D}\overline X
+\le\frac{(M,PM,2(M+1))}{B+D}.
+$$
+
+由间距限制，$\overline X\le(1,P,2)(1/\tau+1/B)$，故时间归一化引入的误差至多为此界乘以 $D/(B+D)$。固定 $\tau$ 后，先取充分大的 $B$ 和充分细的网格，使上述确定性误差都充分小。每个网格点的 $Y_j$ 与 $X_j$ 的各分量都有界，且不同样本独立。对每项，样本均值偏离期望超过 $\epsilon>0$ 的概率至多为该项方差除以 $J\epsilon^2$。令 $J$ 充分大，所有这些上界之和小于一。因此存在同一组选定样本，使全区间的亏损误差和三个率的误差同时任意小。
+
+均匀初相位律是时间圆周上均匀测度的像，轨道平移对应圆周平移。任一平移不变事件拉回圆周后，其示性函数在每个平移下几乎处处不变。对平移量积分，由富比尼定理，该函数几乎处处等于自身均值，故事件概率只能为零或一。
+
+**逐条满足约束。** 先取 $g>0$ 及边界上的 $z<a$，其中 $\rho_z\le g$。选 $z_j\in(z,a)$ 递减至 $z$。由[截点的连续性](#sec-waist-finite-spacing-supports)，可取 $a_c<a_j\uparrow a$ 且 $a_j<a$，使
+
+$$
+b_\tau(a_j)<z_j<a_j,\qquad
+\delta_j=m(a_j\tau)<\delta,\qquad
+\frac{\delta_j-m(z_j\tau)}{\tau}<\rho_z\le g .
+$$
+
+在每个严格接触点 $z_j$ 用上述共同初始方向构造容差为 $\delta_j$ 的律。其增益率可任意接近上式左端的增益率，故可令实际增益率 $G^{(j)}<g$，并使门数率与角长率到相应接触值的误差均小于 $1/j$。再选单条周期轨道，使亏损的一致误差小于 $\delta-\delta_j$，增益率误差小于 $g-G^{(j)}$，另两个率的误差均小于 $1/j$。由三角不等式，每条轨道的相位律均满足原容差和增益上限，两个率由连续性趋于 $n(z),L(z)$。
+
+在 $z=a$ 处，改用较严容差 $\delta_j\uparrow\delta$ 下的单门端点 $a_j$。抽样和连接一律限于 $x_t,B_1x_t$ 及其间的双向边。每两个相邻门都互相抵消，故整个周期上严格有 $G=0$。只需让亏损误差小于 $\delta-\delta_j$，并使两个率的误差趋于零。这也涵盖 $g=0$ 的全部边界。每个相位律本身都是平稳律，故原下界仍然成立。反过来，逐点逼近边界并利用预算的向上闭性，就得到同一个闭上预算区域。
