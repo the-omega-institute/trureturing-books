@@ -894,7 +894,7 @@ Use the stationary single-gate width law with density $2x(-v''(x))/D$ for $\eta_
 
 ### The exact joint boundary at fixed tolerance {#sec-waist-finite-tolerance-budget}
 
-`ARGUED` Put $a=\eta/\tau$ and $c=1/(2T)-1$. In the same short-window model, for all sufficiently small $\tau$ and $a_*\le a\le7/5$, the closed upper budgets for count and angular rates have the following boundary. For $b\in[a_*,a]$, the excess count rate $j_\tau$ and angular rate saving $\Delta_\tau$ are
+`ARGUED` Put $a=\eta/\tau$ and $c=1/(2T)-1$. In the same short-window model, for all sufficiently small $\tau$ and $a_*\le a\le3/2$, the closed upper budgets for count and angular rates have the following boundary. For $b\in[a_*,a]$, the excess count rate $j_\tau$ and angular rate saving $\Delta_\tau$ are
 
 $$
 \begin{aligned}
@@ -927,26 +927,42 @@ $$
 b_c=\frac{(P+\lambda)G}{(P+\lambda)G-E_0-\lambda(6-S)} .
 $$
 
-The cycle inequality and sharp limit give $b_c\ge b$ and $b_c\to b$, so choose $b_c<a$. Use gap $\tau$ at a positive-gain pair, gap $2\tau$ elsewhere, and a uniform phase. The normalized switching times are $0,1,3,4,5,7$ and the period is eight. Let $k(s)$ be the phase-averaged deficit and $\ell(s)=((S+G)s-G)/8$. Then $k(s)=Ss/8$ on $[0,1]$ and $k=\ell$ on $[1,2]$. Since the switching times differ by integers, the overlaps of the state intervals make $k$ affine on $[2,3]$. At the limiting launch $(T,1,-1-T)$, the unnormalized inner products at lag three on the first four unit phase intervals are $4,-2-2T,-2T,-2-2T$. Reflection gives the same values on the other four intervals. The squared norm is four, so $k(3)\to1+3T/8$. Also $k(2)\to(10+2T)/8$, so $k(s)>1$ throughout $[2,3]$ for nearby strict cycles.
+The cycle inequality and sharp limit give $b_c\ge b$ and $b_c\to b$, so choose $b_c<a$. The positive gain of consecutive gates $i,i+1$ determines the gap between those two gates. Use $\tau$ when the gain is positive and $3\tau$ when it is zero. The six gaps are $(1,3,1,1,3,1)\tau$. Use a uniform random phase. The normalized switching times are $0,1,4,5,6,9$ and the period is ten. Let $k(s)$ be the phase-averaged deficit and put $\ell(s)=((S+G)s-G)/10$. We have $k(s)=Ss/10$ on $[0,1]$ and $k=\ell$ on $[1,2]$, since only positive-gain pairs can occur together in these windows.
 
-Put $A_0=7/5$ and set
+At the limiting launch $p=(T,1,-1-T)$, the states on the first five unit phase intervals are $Rp,RB_1p,RB_1p,RB_1p,Rp$. Reflection by $R$ gives the other five. The squared norm is four, so $10k(s)$ in the table is ten minus half the sum of the listed inner products.
+
+| Lag $s$ | Unnormalized inner products on the first five phase intervals | Limit of $10k(s)$ |
+|---|---|---|
+| $1$ | $0,4,4,0,2$ | $5$ |
+| $2$ | $0,4,0,-2-2T,-2-2T$ | $10+2T$ |
+| $3$ | $0,0,-2-2T,-2T,-2-2T$ | $12+3T$ |
+| $4$ | $4,-2-2T,-2T,-2T,-2-2T$ | $10+4T$ |
+| $5$ | $2,-2T,-2T,-2T,2$ | $8+3T$ |
+
+The switching times are integers, so the overlaps of the state intervals make $k$ affine between adjacent integer lags. Periodicity and $k(10-s)=k(s)$ give $\sup k<139/100$ for nearby strict cycles. Put $\Phi(s)=10(\ell(s)-k(s))$. The table and symmetry give $\Phi(2)=0$. The slopes on $[2,3]$, $[3,4]$, $[4,5]$, and $[5,6]$ are at most $4,8,9,4$, respectively, since their limits are $3+T,7+T,7+3T,3+T$.
+
+Put $A_0=3/2$, $q_0=1369/1000<a_*$, and $d=11/8$. Set $\gamma=10\rho_{b_c}/G$ and $\alpha_c=99\kappa/(100\gamma)$. Let $J_q(s)=0$ for $s\le q$ and $J_q(s)=s\log(s/q)-s+q$ for $s>q$. Use the perturbation $f_c=(\ell-\alpha_c J_{b_c})_+$. For small $\tau$ we have $199\kappa/200\le m'(x)\le201\kappa/200$ almost everywhere on $0<x\le6\tau$, and we can take $G>16/13$. At $s\ge2$, the quotient $J_q(s)/(A_0-q)$ increases strictly for $q\in[q_0,A_0)$. Its derivative has the sign of $J_q(s)-(A_0-q)(s-q)/q$. This is positive because $J_q(s)\ge(s-q)^2/(2s)$ and $(s-q)/(2s)\ge(2-A_0)/4>(A_0-q_0)/q_0$. Consequently
 
 $$
-J(s)=
-\begin{cases}
-0,&s\le A_0,\\
-s\log(s/A_0)-s+A_0,&s>A_0,
-\end{cases}
-\qquad f(s)=\bigl(\ell(s)-(19/4)J(s)\bigr)_+ .
+10\alpha_c J_{b_c}(s)
+\ge \frac{(99/100)(16/13)}{(201/200)(A_0-q_0)}J_{q_0}(s)
+\ge 9J_d(s) \qquad(s\ge2).
 $$
 
-Near the limiting cycle, $G>16/13$, $\ell(2)<141/100$, $\ell(3)<11/5$, and $\ell'<1$. Integrating $1/y\ge1/B+(B-y)/B^2$ gives $J(B)\ge(B-A_0)^2/(2B)+(B-A_0)^3/(3B^2)$. At $B=2$ the first term gives $(19/4)J(2)\ge171/400$, so $f(2)<1$. The derivative of the unclipped function there is at most $1-(19/4)(2-A_0)/2<0$ and decreases thereafter. At $B=3$ the two terms give $(19/4)J(3)>11/5$, so $f$ vanishes from three onward. Thus $0\le f\le k$ at every lag and $f=\ell$ on $[1,A_0]$. Its positive part has second derivative $-19/(4s)$ after $A_0$, and its first derivative jumps upward at the boundaries of its positive set.
+For $s\le2$, the inequality $f_c\le k$ follows from $\ell\le k$. On $[2,3]$ compare $9J_d(s)$ with $4(s-2)$. Their difference has global minimum $8-9d(\exp(4/9)-1)>23/40$, since the first two log series terms at $3/13$ give $\log(8/5)>4/9$. On $[3,4]$ the derivative of $9J_d$ is at least $234/35$. At three its excess over $\Phi$ is at least $9(3\cdot26/35-3+d)-4$, so the excess throughout the interval is at least $33/280$. On $[4,6]$, $\log(4/d)>1$ makes $9J_d'$ exceed nine and hence exceed the slopes of $\Phi$. The first four log series terms at $37/59$ give $9J_d(6)>37>10\ell(6)$. Since $10\ell'<7$, $f_c$ vanishes from six onward. Thus $0\le f_c\le k$ at every lag.
 
-Take $\gamma=8\rho_{b_c}/G$ and $v(x)=u(x)-\gamma\tau f(x/\tau)$. For sufficiently small $\tau$, $99\kappa/100\le m'(x)\le101\kappa/100$ almost everywhere on $0<x\le3\tau$. Since $a_*>1369/1000$, we have $\gamma\le(13/2)(101/100)(31/1000)\kappa$, so $(19/4)\gamma<99\kappa/100$. Also $\delta=m(a\tau)\ge99\kappa a\tau/100>2\gamma\tau$. Since $-xu''(x)=m'(x)$, this curvature margin and the downward derivative jumps make $v$ concave. The perturbing derivative is bounded and $u'(x)$ diverges at zero, so $v$ remains increasing. Since $b_c<A_0$, at $x_0=b_c\tau$ we have $v(x_0)-x_0v'(x_0)=\delta$ and $r_v=v'(x_0)=u'(x_0)-\gamma(S+G)/8$.
+To control the lower error bound, use the increase of $(a-q_0)/a$ with $a$. The inequality $\gamma\le(65/8)(201/200)(a-b_c)\kappa$ and the following comparison imply $\gamma\tau\sup k<\delta$.
+
+$$
+\frac{65}{8}\frac{201}{200}\frac{139}{100}\left(\frac32-q_0\right)
+<\frac{199}{200}\frac32 .
+$$
+
+Let $v(x)=u(x)-\gamma\tau f_c(x/\tau)$. Where $f_c$ is positive past $b_c$, $\gamma f_c''(s)=-99\kappa/(100s)$. Since $-xu''(x)=m'(x)$, $v$ remains concave. Clipping gives downward jumps in $v'$. The derivatives of $\gamma f_c$ are uniformly bounded and $u'(x)$ diverges at zero, so $v$ is increasing for small $\tau$. At $x_0=b_c\tau$, $f_c$ and $\ell$ have the same value and derivative. Thus $v(x_0)-x_0v'(x_0)=m(x_0)+\gamma\tau G/10=\delta$ and $r_v=v'(x_0)=u'(x_0)-\gamma(S+G)/10$.
 
 Let $\nu$ be the Stieltjes measure of the decrease of $v'_+$ on $(x_0,H)$, with additional mass $v'(H-)$ at $H$. Its total mass is $r_v$. For single-gate deficit $D_0>1/2$, give the fair-block law of width $w$ probability mass $(2w/D_0)\nu(dw)$. At width $w$, the deficit is $(D_0/2)\min(x/w,1)$ and the gate rate is $1/(2w)$. The mixture deficit $V(x)=\int\min(x,w)\nu(dw)$ equals $r_vx$ up to $x_0$ and $v(x)-\delta$ afterward, since its right derivative there is $v'_+$. This accounts for atoms at derivative jumps. The active probability is $2V(H)/D_0\le4u(H)<1$, the count rate is $r_v/D_0$, and the angular rate is $\arccos(1-D_0)r_v/D_0$.
 
-Give the cycle probability $\gamma\tau$ from the remaining constant paths. The uniform bound on $\gamma$ and $4u(H)<1$ leave enough mass for small $\tau$. All widths exceed $\tau$ and the combined error lies in $[-2\gamma\tau,\delta]$, since $0\le v-V\le\delta$ and $0\le f\le k\le2$. With the cycle fixed, let $D_0\uparrow1$, then send the cycle to its sharp limit. The total count rate tends to $u'(b\tau)+c\rho_b$, since the cycle adds $6\gamma/8$ and $S\to5,G\to2T$. The total angular rate tends to $P(u'(b\tau)-\rho_b/a_*)$, since the cycle adds $\gamma(PS+E_0)/8$ and $E_0/G\to\pi/(12T)$. The single-gate law gives the endpoint $b=a$. The resulting closed upper budgets match all the supporting bounds.
+Give the cycle probability $\gamma\tau$ from the remaining constant paths. The uniform bound on $\gamma$ and $4u(H)<1$ leave enough mass for small $\tau$. All widths exceed $\tau$ and the combined error lies in $[-\gamma\tau\sup k,\delta]$, since $0\le v-V\le\delta$ and $0\le f_c\le k$. With the cycle fixed, let $D_0\uparrow1$, then send the cycle to its sharp limit. The cycle adds count and angular rates $6\gamma/10$ and $\gamma(PS+E_0)/10$. Substituting $\gamma/10=\rho_{b_c}/G$ and using $S\to5,G\to2T,E_0/G\to\pi/(12T)$, the total rates tend to $u'(b\tau)+c\rho_b$ and $P(u'(b\tau)-\rho_b/a_*)$. The single-gate law gives the endpoint $b=a$. The resulting closed upper budgets match all the supporting bounds.
 
 For fixed $a,b$ and $\tau$ tending to zero, the curvature weight $-\tau u''(s\tau)$ tends uniformly to $\kappa/s$. The two integrals therefore tend to $\kappa[\log(a/b)+c(a-b)]$ and $P\kappa[(a-b)/a_*-\log(a/b)]$, respectively.
 
