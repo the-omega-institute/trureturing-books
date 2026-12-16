@@ -1,6 +1,6 @@
 # 赤道弧长的有限间距临界比
 
-最小门间距固定时，一个切线条件决定原有门数与角长边界何时能够达到。平稳下界取等迫使三个相邻门形成特定门字，其中两段间距均为允许的最短间距。首末两门的相互项带来额外亏损，从而给出适用于任意平稳门律的逆向界。两周期构造达到仍可实现的支撑点，也给出刚越过临界比时最小角长率的精确二次增量。 [短视窗预算](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget)
+最小门间距固定时，一个切线条件决定原有门数与角长边界何时能够达到。平稳下界取等迫使三个相邻门形成特定门字，其中两段间距均为允许的最短间距。首末两门的相互项带来额外亏损，从而给出适用于任意平稳门律的逆向界。两周期构造达到仍可实现的支撑点。结合两个观测滞后可得临界比以上的完整边界，以及最小角长率的二次增量。 [短视窗预算](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget)
 
 ## 临界比与仍可达到的支撑点 {#sec-waist-finite-spacing-threshold}
 
@@ -108,27 +108,52 @@ j_\tau(Q)-j_\tau(b_\tau(a))=M_Q(1/Q+c)\gamma_\tau(a-a_c)+o(a-a_c).
 $$
 这由 $j_\tau$ 对积分下限的导数和 $b_\tau'(a_c)=\gamma_\tau$ 得出。
 
+## 临界比以上的完整边界 {#sec-waist-finite-spacing-supercritical}
+
+当 $a-a_c$ 为充分小的正数时，已构造的截点也给出任意更大门数上限下的最小角长率。固定 $b=b_\tau(a)$，令 $s\in(2,3)$ 为 $E(a,b,\cdot)$ 的极小点，于是 $I_\tau(b,s)=k(s-2)\rho_b$。对 $0\le\lambda\le\lambda(b)$ 置
+$$
+H_\lambda=\frac{C_\lambda^{-1}}{P+\lambda},\qquad
+\alpha_\lambda=b-1-bH_\lambda,\qquad
+B_\lambda=k(s-2)-(s-1)+sH_\lambda,\qquad w=\alpha_\lambda/B_\lambda .
+$$
+$H_\lambda$ 的导数为 $[P/(2T)-1/C]/(P+\lambda)^2>0$。因 $H_0=1-1/Q$ 且 $bH_{\lambda(b)}=b-1$，有 $0\le\alpha_\lambda\le b/Q-1$ 与 $B_\lambda\ge B_0$。由正极限 $B_0\to k(s_\dagger-2)-(s_\dagger/Q-1)$，在临界比附近 $B_\lambda$ 有一致的正下界。因此当 $\tau$ 与 $a-a_c$ 都趋于零时，$w$ 在这些价格上一致趋于零。固定充分小的 $\tau$，当 $a\downarrow a_c$ 时亦然。
+
+记 $W=L+\lambda n$。将 $d=W/(P+\lambda)-H_\lambda G-E_\lambda/(P+\lambda)$ 代入两个时间窗的界，并用 $S_2\le CE_\lambda$，得到
+$$
+\begin{aligned}
+D_b&=\frac{bW}{P+\lambda}+\alpha_\lambda G-S_b-\frac{bE_\lambda}{P+\lambda},\\
+D_s&\le\frac{sW}{P+\lambda}-B_\lambda G+KS_b+
+\left(KC-\frac{s}{P+\lambda}\right)E_\lambda .
+\end{aligned}
+$$
+将第一个表达式与第二个表达式的 $w$ 倍相加，消去 $G$。两项松弛量的系数为 $-1+wK$ 与 $-(b+ws)/(P+\lambda)+wKC$，充分接近临界比时二者均非正。以 $f(y)=[u(y\tau)-\delta]/\tau$ 记目标下界，在 $b,s$ 两处使用容差下界，得到
+$$
+W\ge(P+\lambda)\frac{f(b)+wf(s)}{b+ws}.
+$$
+置 $d_b=u'(b\tau)-\rho_b$、$G_b=\rho_b$。两项切线恒等式给出 $f(b)=bd_b+(b-1)G_b$ 和 $f(s)=sd_b+[(s-1)-k(s-2)]G_b$。又因 $L(b)=Pd_b+G_b/C$，$n(b)=d_b+G_b/(2T)$，用同样的权重消去 $G_b$，右端恰为 $L(b)+\lambda n(b)$。因此截点在从零到 $\lambda(b)$ 的每个价格下均为最优点。特别地，所有大于 $n(b)$ 的门数上限均有相同的最小角长率 $L(b)$。
+
+在曲线的其余部分，$n(b')$ 在 $[b,a]$ 上严格递减，因为其导数是 $-m'(b'\tau)(1/b'+c)<0$。滞后 $a\tau$ 的门数界要求每个门律满足 $n\ge r_\delta$，而 $n(a)=r_\delta$。结合 $[b,a]$ 上已达到的支撑点以及两个预算的向上闭性，即得到临界比以上的整个闭区域。
+
 ## 角长超额的二次项 {#sec-waist-finite-spacing-quadratic}
 
-设 $L_0=P[u(Q\tau)-\delta]/(Q\tau)$，用 $L_{\min}(\tau,a)$ 表示不限制门数时的角长率下确界。对充分小的固定 $\tau$，当 $h=a-a_c\downarrow0$ 时，
+令 $L_0=P[u(Q\tau)-\delta]/(Q\tau)$。刚越过临界比时，不限门数的精确角长率下确界满足
+$$
+L_{\min}(\tau,a)-L_0=P\int_Q^{b_\tau(a)}m'(y\tau)(1/Q-1/y)\,dy .
+$$
+这是 $L(b_\tau(a))$ 与原支撑值的差。对充分小的固定 $\tau$，当 $h=a-a_c\downarrow0$ 时，
 $$
 L_{\min}(\tau,a)-L_0=\frac{PM_Q\gamma_\tau^2}{2Q^2}h^2+o(h^2).
 $$
-上界取已恢复曲线的 $b=b_\tau(a)$。减去 $L_0$，得到积分 $P\int_Q^b m'(\tau y)(1/Q-1/y)\,dy$，其首项即为上式。
+因为 $b_\tau(a)-Q=\gamma_\tau h+o(h)$，而被积函数在 $Q$ 处为零，导数为 $M_Q/Q^2$。
 
-为得下界，置 $\Delta=L-L_0\ge0$、$\rho=\rho_Q$ 与 $\rho_c=[m(a_c\tau)-m(Q\tau)]/\tau$。$Q$ 处的两项松弛满足 $S_Q+(Q-1)S_2\le Q\Delta/P$。当 $s\ge Q$ 时，从容差下界减去 $sL_0/P$ 得到 $\rho(s/Q-1)-I_\tau(Q,s)$。在三门估计中代入 $d=L/P-(G+S_2)/(PC)$。取 $s=s_\tau$ 后，$G$ 的系数为 $-B$，且 $I_\tau(Q,s_\tau)=k(s_\tau-2)\rho_c$。因此
-$$
-B(\rho-G)\ge k(s_\tau-2)(\rho-\rho_c)-O(\Delta).
-$$
-对逼近下确界的可行律，已有构造给出 $\Delta=O(h^2)$，右边等于 $BM_Q\gamma_\tau h+o(h)$。取小于二的短滞后 $Q+z$，两门估计给出
-$$
-\frac zQ(\rho-G)\le I_\tau(Q,Q+z)+(Q+z)\Delta/P .
-$$
-取 $z=\gamma_\tau h$，并用 $I_\tau(Q,Q+z)=M_Qz^2/(2Q)+o(z^2)$，即得与上界一致的系数。
+在联合极限 $\tau,h\downarrow0$ 下，超额除以 $h^2$ 趋于 $P\kappa\gamma_\infty^2/(2Q^2)\simeq1.366220779\,\kappa$，其中 $\gamma_\infty=k(s_\dagger-2)/[k(s_\dagger-2)-(s_\dagger/Q-1)]$。为验证这一联合极限，固定任意 $\gamma>\gamma_\infty$ 并取 $b=Q+\gamma h$。$(a_c,Q)$ 的早期基准余量一致趋于只有 $s_\dagger$ 一个零点的函数。由 $m'(\tau y)$ 一致趋于 $\kappa$，沿 $(1,\gamma)$ 的方向导数在该零点的固定邻域上最终严格为正。在邻域之外，极限余量严格为正。因此对充分小的 $\tau,h$ 有 $b_\tau(a)\le Q+\gamma h$。若 $0<\gamma<\gamma_\infty$，在 $s_\tau$ 处比较同样的位移得到负余量，因而 $b_\tau(a)>Q+\gamma h$。于是 $(b_\tau(a)-Q)/h\to\gamma_\infty$。代价积分中的曲率一致收敛，给出上述系数。
 
-在联合极限 $\tau,h\downarrow0$ 下，超额除以 $h^2$ 趋于 $P\kappa\gamma_\infty^2/(2Q^2)\simeq1.366220779\,\kappa$，其中 $\gamma_\infty=k(s_\dagger-2)/[k(s_\dagger-2)-(s_\dagger/Q-1)]$。为得到一致的构造，固定任意 $\gamma>\gamma_\infty$ 并取 $b=Q+\gamma h$。$(a_c,Q)$ 的早期基准余量一致趋于只有 $s_\dagger$ 一个零点的函数。由 $m'(\tau y)$ 一致趋于 $\kappa$，沿 $(1,\gamma)$ 的方向导数在该零点的固定邻域上最终严格为正。在邻域之外，极限余量严格为正，晚期余量方面也有一致界。将代价积分除以 $h^2$ 得到极限 $P\kappa\gamma^2/(2Q^2)$，再令 $\gamma$ 从上方趋于 $\gamma_\infty$。下界方面，松弛估计的常数不依赖于间距，且 $\rho-\rho_c=(\kappa+o(1))h$。取 $z=\gamma_\infty h$，对短滞后积分使用同一曲率的一致收敛，即得联合极限。
-
-当 $a\to a_0>A_\dagger$ 且 $a_0$ 有限时，无权支撑值与可行最小角长率的差有正的下极限。假设反而有 $\Delta\to0$。滞后 $\tau$ 的单门界给出 $d\ge[u(\tau)-\delta]/\tau$。由尖点估计，$e=L-Pd$ 有界，因而 $G\le Ce$ 也有界。$Q$ 处的两项松弛都趋于零。沿着 $G\to G_0$ 的子列，从短滞后不等式减去 $sL_0/P$。目标下界趋于 $\kappa[s\log(Q/s)+a_0(s/Q-1)]$，仿射上界趋于 $G_0(s/Q-1)$。两者在 $Q$ 相切，斜率相等给出 $G_0=\kappa(a_0-Q)$。这样一来，$s_\tau$ 处不等式的左边趋于零，其右边则趋于 $k(s_\dagger-2)\kappa(a_0-A_\dagger)>0$。当 $a\to A_\dagger$ 时，超额的极限为零。对任意固定的 $Q<a'<A_\dagger$，小间距时可在更严格的容差 $m(a'\tau)$ 下达到支撑值。该支撑值与 $L_0$ 的差趋于 $P\kappa(A_\dagger-a')/Q$，再令 $a'\uparrow A_\dagger$ 即趋于零。
+当 $a\to a_0>A_\dagger$ 且 $a_0$ 有限时，无权支撑值与可行最小角长率的差也有正的下极限。假设 $\Delta=L-L_0\to0$。滞后 $\tau$ 的单门界给出 $d\ge[u(\tau)-\delta]/\tau$，由尖点估计可知 $e=L-Pd$ 有界，因而 $G\le Ce$ 也有界。$Q$ 处的两项松弛都趋于零。沿着 $G\to G_0$ 的子列，从短滞后不等式减去 $sL_0/P$。目标下界趋于 $\kappa[s\log(Q/s)+a_0(s/Q-1)]$，仿射上界趋于 $G_0(s/Q-1)$。两者在内点 $Q$ 相切，斜率相等给出 $G_0=\kappa(a_0-Q)$。$s_\tau$ 处的三门估计于是要求
+$$
+B(\rho_Q-G)\ge k(s_\tau-2)(\rho_Q-\rho_c)-O(\Delta),
+\qquad \rho_c=\frac{m(a_c\tau)-m(Q\tau)}{\tau}.
+$$
+代入 $d=L/P-(G+S_2)/(PC)$ 后，$G$ 的系数为 $-B$，而松弛量至多为 $\Delta$ 的常数倍。上述不等式左边趋于零，右边则趋于 $k(s_\dagger-2)\kappa(a_0-A_\dagger)>0$。当 $a\to A_\dagger$ 时，超额的极限为零。对任意固定的 $Q<a'<A_\dagger$，小间距时可在更严格的容差 $m(a'\tau)$ 下达到支撑值。该支撑值与 $L_0$ 的差趋于 $P\kappa(A_\dagger-a')/Q$，再令 $a'\uparrow A_\dagger$ 即趋于零。
 
 ## 冻结 RH 核的临界比偏移 {#sec-waist-finite-spacing-rh-shift}
 

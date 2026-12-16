@@ -1,6 +1,6 @@
 # The Finite-Spacing Threshold for Waist Arc Cost
 
-At fixed minimum gate spacing, a scalar tangent condition determines when the earlier count and angle frontier remains attainable. Equality in the stationary bound forces a sequence of three neighboring gates with two shortest gaps. Its outer pair produces a loss at the third gate. This supplies the converse for arbitrary stationary laws. The two-period construction attains the remaining supports and gives the exact quadratic increase in the least angular rate just above the threshold. [The short-window budget](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget)
+At fixed minimum gate spacing, a scalar tangent condition determines when the earlier count and angle frontier remains attainable. Equality in the stationary bound forces a sequence of three neighboring gates with two shortest gaps. Its outer pair produces a loss at the third gate. This supplies the converse for arbitrary stationary laws. The two-period construction attains the remaining supports. Combining two observation lags gives the full frontier just above the threshold and the quadratic increase in the least angular rate. [The short-window budget](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget)
 
 ## The threshold and the remaining supports {#sec-waist-finite-spacing-threshold}
 
@@ -109,27 +109,52 @@ j_\tau(Q)-j_\tau(b_\tau(a))=M_Q(1/Q+c)\gamma_\tau(a-a_c)+o(a-a_c).
 $$
 This is the derivative of $j_\tau$ in its lower integration limit, using $b_\tau'(a_c)=\gamma_\tau$.
 
+## The full frontier above the threshold {#sec-waist-finite-spacing-supercritical}
+
+For sufficiently small positive $a-a_c$, the recovered cutoff point also gives the minimum angle at every larger count cap. To prove this, fix $b=b_\tau(a)$ and let $s\in(2,3)$ minimize $E(a,b,\cdot)$. Thus $I_\tau(b,s)=k(s-2)\rho_b$. For $0\le\lambda\le\lambda(b)$ put
+$$
+H_\lambda=\frac{C_\lambda^{-1}}{P+\lambda},\qquad
+\alpha_\lambda=b-1-bH_\lambda,\qquad
+B_\lambda=k(s-2)-(s-1)+sH_\lambda,\qquad w=\alpha_\lambda/B_\lambda .
+$$
+The derivative of $H_\lambda$ is $[P/(2T)-1/C]/(P+\lambda)^2>0$. Since $H_0=1-1/Q$ and $bH_{\lambda(b)}=b-1$, we have $0\le\alpha_\lambda\le b/Q-1$ and $B_\lambda\ge B_0$. The positive limit $B_0\to k(s_\dagger-2)-(s_\dagger/Q-1)$ bounds $B_\lambda$ away from zero near the threshold. In particular $w$ tends to zero uniformly in these prices as $\tau$ and $a-a_c$ tend to zero. It also tends to zero at each fixed sufficiently small $\tau$ as $a\downarrow a_c$.
+
+Write $W=L+\lambda n$. Substitute $d=W/(P+\lambda)-H_\lambda G-E_\lambda/(P+\lambda)$ into the two window bounds and use $S_2\le CE_\lambda$:
+$$
+\begin{aligned}
+D_b&=\frac{bW}{P+\lambda}+\alpha_\lambda G-S_b-\frac{bE_\lambda}{P+\lambda},\\
+D_s&\le\frac{sW}{P+\lambda}-B_\lambda G+KS_b+
+\left(KC-\frac{s}{P+\lambda}\right)E_\lambda .
+\end{aligned}
+$$
+Adding the first expression to $w$ times the second eliminates $G$. The slack coefficients are $-1+wK$ and $-(b+ws)/(P+\lambda)+wKC$. Both are nonpositive sufficiently close to the threshold. With $f(y)=[u(y\tau)-\delta]/\tau$, the lower tolerances at $b$ and $s$ give
+$$
+W\ge(P+\lambda)\frac{f(b)+wf(s)}{b+ws}.
+$$
+For $d_b=u'(b\tau)-\rho_b$ and $G_b=\rho_b$, the two tangent identities give $f(b)=bd_b+(b-1)G_b$ and $f(s)=sd_b+[(s-1)-k(s-2)]G_b$. Since $L(b)=Pd_b+G_b/C$ and $n(b)=d_b+G_b/(2T)$, the same cancellation makes the right side exactly $L(b)+\lambda n(b)$. The cutoff point minimizes each price from zero through $\lambda(b)$. In particular every count cap above $n(b)$ has minimal angle $L(b)$.
+
+On the remaining curve, $n(b')$ decreases strictly on $[b,a]$ since its derivative is $-m'(b'\tau)(1/b'+c)<0$. Every law has $n\ge r_\delta$ by counting gates at lag $a\tau$, and $n(a)=r_\delta$. Together with the recovered supports on $[b,a]$ and upward closure of the two budgets, this gives the entire closed region just above the threshold.
+
 ## The quadratic angular excess {#sec-waist-finite-spacing-quadratic}
 
-Write $L_0=P[u(Q\tau)-\delta]/(Q\tau)$, and let $L_{\min}(\tau,a)$ be the infimum with arbitrary count. At fixed sufficiently small $\tau$, for $h=a-a_c\downarrow0$,
+With $L_0=P[u(Q\tau)-\delta]/(Q\tau)$, the exact unrestricted angular infimum just above the threshold satisfies
+$$
+L_{\min}(\tau,a)-L_0=P\int_Q^{b_\tau(a)}m'(y\tau)(1/Q-1/y)\,dy .
+$$
+This is the difference between $L(b_\tau(a))$ and the old support. At fixed sufficiently small $\tau$, for $h=a-a_c\downarrow0$,
 $$
 L_{\min}(\tau,a)-L_0=\frac{PM_Q\gamma_\tau^2}{2Q^2}h^2+o(h^2).
 $$
-For the upper bound, use $b=b_\tau(a)$ from the recovered curve. Subtracting $L_0$ gives $P\int_Q^b m'(\tau y)(1/Q-1/y)\,dy$, which has the stated leading term.
+Indeed $b_\tau(a)-Q=\gamma_\tau h+o(h)$, and the integrand has zero value and derivative $M_Q/Q^2$ at $Q$.
 
-For the lower bound put $\Delta=L-L_0\ge0$, $\rho=\rho_Q$ and $\rho_c=[m(a_c\tau)-m(Q\tau)]/\tau$. The two slacks at $Q$ obey $S_Q+(Q-1)S_2\le Q\Delta/P$. Subtract $sL_0/P$ from the lower tolerance to get $\rho(s/Q-1)-I_\tau(Q,s)$ for $s\ge Q$. In the three-gate estimate use $d=L/P-(G+S_2)/(PC)$. At $s=s_\tau$, the coefficient of $G$ after this substitution is $-B$, and $I_\tau(Q,s_\tau)=k(s_\tau-2)\rho_c$. Consequently
-$$
-B(\rho-G)\ge k(s_\tau-2)(\rho-\rho_c)-O(\Delta).
-$$
-For near-minimizing laws the construction makes $\Delta=O(h^2)$ and the right side is $BM_Q\gamma_\tau h+o(h)$. At the short lag $Q+z<2$, the two-gate bound gives
-$$
-\frac zQ(\rho-G)\le I_\tau(Q,Q+z)+(Q+z)\Delta/P .
-$$
-Take $z=\gamma_\tau h$ and use $I_\tau(Q,Q+z)=M_Qz^2/(2Q)+o(z^2)$. This proves the matching coefficient.
+In the joint limit $\tau,h\downarrow0$ the scaled excess tends to $P\kappa\gamma_\infty^2/(2Q^2)\simeq1.366220779\,\kappa$, where $\gamma_\infty=k(s_\dagger-2)/[k(s_\dagger-2)-(s_\dagger/Q-1)]$. To verify the joint limit, take any fixed $\gamma>\gamma_\infty$ and $b=Q+\gamma h$. The reference early margin at $(a_c,Q)$ tends uniformly to a function with sole zero at $s_\dagger$. The directional derivative along $(1,\gamma)$ is eventually positive on a fixed neighborhood of that zero, by uniform convergence of $m'(\tau y)$ to $\kappa$. Outside the neighborhood the limiting margin is strictly positive. This gives $b_\tau(a)\le Q+\gamma h$ for small $\tau,h$. For any $0<\gamma<\gamma_\infty$, evaluating at $s_\tau$ gives a negative margin after the same displacement and hence $b_\tau(a)>Q+\gamma h$. Thus $(b_\tau(a)-Q)/h\to\gamma_\infty$. Uniform convergence of the curvature in the cost integral gives the stated coefficient.
 
-In the joint limit $\tau,h\downarrow0$ the scaled excess tends to $P\kappa\gamma_\infty^2/(2Q^2)\simeq1.366220779\,\kappa$, where $\gamma_\infty=k(s_\dagger-2)/[k(s_\dagger-2)-(s_\dagger/Q-1)]$. For uniform recovery take any fixed $\gamma>\gamma_\infty$ and $b=Q+\gamma h$. The reference early margin at $(a_c,Q)$ tends uniformly to a function with sole zero at $s_\dagger$. The directional derivative along $(1,\gamma)$ is eventually positive on a fixed neighborhood of that zero, by uniform convergence of $m'(\tau y)$ to $\kappa$. Outside the neighborhood the limiting margin is strictly positive. The late margins are uniform there as well. The cost integral divided by $h^2$ tends to $P\kappa\gamma^2/(2Q^2)$. Decrease $\gamma$ to $\gamma_\infty$ after the limit. For the lower bound the slack constant is independent of spacing and $\rho-\rho_c=(\kappa+o(1))h$. Use $z=\gamma_\infty h$ and the uniform convergence of the same curvature in the short-lag integral.
-
-The unweighted support separates by a positive limiting amount whenever $a\to a_0>A_\dagger$ with $a_0$ finite. Suppose instead that $\Delta\to0$. At lag $\tau$ the one-gate bound gives $d\ge[u(\tau)-\delta]/\tau$, so $e=L-Pd$ stays bounded by the cusp estimate and $G\le Ce$ stays bounded. Both slacks at $Q$ vanish. Along a subsequence with $G\to G_0$, subtract $sL_0/P$ from the short-lag inequalities. The target lower bound tends to $\kappa[s\log(Q/s)+a_0(s/Q-1)]$, and the affine upper bound tends to $G_0(s/Q-1)$. They touch at $Q$. Equality of slopes gives $G_0=\kappa(a_0-Q)$. In the inequality at $s_\tau$ the left side then tends to zero while its right side tends to $k(s_\dagger-2)\kappa(a_0-A_\dagger)>0$. At $a\to A_\dagger$ the limiting excess is zero. For any fixed $Q<a'<A_\dagger$ the support is attained at the stricter tolerance $m(a'\tau)$ for small $\tau$. The difference of its supporting value from $L_0$ tends to $P\kappa(A_\dagger-a')/Q$, which decreases to zero as $a'\uparrow A_\dagger$.
+The unweighted support also separates by a positive limiting amount whenever $a\to a_0>A_\dagger$ with $a_0$ finite. Suppose instead that $\Delta=L-L_0\to0$. At lag $\tau$ the one-gate bound gives $d\ge[u(\tau)-\delta]/\tau$, so $e=L-Pd$ stays bounded by the cusp estimate and $G\le Ce$ stays bounded. Both slacks at $Q$ vanish. Along a subsequence with $G\to G_0$, subtract $sL_0/P$ from the short-lag inequalities. The target lower bound tends to $\kappa[s\log(Q/s)+a_0(s/Q-1)]$, and the affine upper bound tends to $G_0(s/Q-1)$. Equality of slopes at their interior contact $Q$ gives $G_0=\kappa(a_0-Q)$. The three-gate bound at $s_\tau$ then requires
+$$
+B(\rho_Q-G)\ge k(s_\tau-2)(\rho_Q-\rho_c)-O(\Delta),
+\qquad \rho_c=\frac{m(a_c\tau)-m(Q\tau)}{\tau}.
+$$
+In fact substituting $d=L/P-(G+S_2)/(PC)$ gives coefficient $-B$ for $G$, and the slacks are bounded by a constant times $\Delta$. The left side tends to zero while the right side tends to $k(s_\dagger-2)\kappa(a_0-A_\dagger)>0$. At $a\to A_\dagger$ the limiting excess is zero. For any fixed $Q<a'<A_\dagger$ the support is attained at the stricter tolerance $m(a'\tau)$ for small $\tau$. The difference of its supporting value from $L_0$ tends to $P\kappa(A_\dagger-a')/Q$, which decreases to zero as $a'\uparrow A_\dagger$.
 
 ## The shift for the frozen RH kernel {#sec-waist-finite-spacing-rh-shift}
 
