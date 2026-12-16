@@ -2,6 +2,8 @@
 
 The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the entire joint budget region survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$. On this scale, constraining the mean delay in a convex hull of one- and two-letter laws gives the complete count and length budget for every finite spacing ratio. [Full spacing budget](#sec-waist-spacing-full-budget) At diverging spacing ratios with spacing below the tolerance scale, the half-turn curve gives a length formula with bounded remainder, and the count boundary acquires a logarithmic cost. [Diverging spacing ratios](#sec-waist-spacing-diverging) When the ratio of tolerance to minimum gate spacing tends to a finite limit, a six-gate word on a sign plane determines the onset of positive arc-length saving. [Onset of positive saving](#sec-waist-finite-tolerance-onset)
 
+Near the onset, integrals of the target curvature give the exact trade-off between gate count and arc length at fixed tolerance. [Joint boundary at fixed tolerance](#sec-waist-finite-tolerance-budget)
+
 ## The minimum {#sec-waist-length-optimum}
 
 `ARGUED` Let $W$ be a finite word in the original 64 bilateral Hurwitz letters with signed unit imaginary vertices $q_0,\dots,q_J$. Each arc is strictly acute and nonconstant. Define
@@ -889,6 +891,64 @@ $$
 Hence $Pk(a)/a>\ell_0$. Choose $\mu>\ell_0/P$ and a closed interval $I$ around $a$ in $(1,2)$ with $a$ in its interior and $k(s)/s\ge\mu$ there. Multiply $k$ by a smooth cutoff supported in $(1,2)$, equal to one on $I$ and valued in $[0,1]$, to obtain $0\le f\le k\le2$. For a small fixed $\gamma>0$ put $v(x)=u(x)-\gamma\tau f(x/\tau)$. The local bounds $-u''(x)=\kappa/x+O(1)$ and $u'(x)\to\infty$ preserve strict concavity and increase on the support. Off the support $v=u$, and $v'$ is locally absolutely continuous away from zero. Write $r_v=\max_{0<x\le H}(v(x)-\delta)/x$. At either endpoint $\tau s$ of $\tau I$, the unperturbed objective falls below $r_\delta$ by a quantity tending to $\kappa[\log(s/a)+a/s-1]>0$. Unimodality gives the same positive lower bound outside $\tau I$ for all small $\tau$. Choose $\gamma$ small enough that the perturbation at $\eta$ costs less than that gap. The maximizer $\eta_v$ therefore belongs to $\tau I$, and $r_v\le r_\delta-\gamma\mu$ because $f(s)/s\ge\mu$ there.
 
 Use the stationary single-gate width law with density $2x(-v''(x))/D$ for $\eta_v<x<H$ and mass $2Hv'(H)/D$ at $H$, where the single-gate deficit $D>1/2$ approaches one from below. Its deficit $V$ equals $r_v x$ up to $\eta_v$ and $v(x)-\delta$ afterward. This follows by integrating the width deficit $(D/2)\min(x/w,1)$ and using $v(\eta_v)-\eta_v v'(\eta_v)=\delta$. Concavity gives $0\le v-V\le\delta$ over the window. All widths exceed $\tau$ and the active mass is at most $4u(H)<1$. Replace $\gamma\tau$ of the constant-path mass with the phased cycle. The combined error lies in $[-2\gamma\tau,\delta]$ because $u(x)-V(x)-\gamma\tau k(x/\tau)=(v(x)-V(x))+\gamma\tau[f(x/\tau)-k(x/\tau)]$. Take $2\gamma<B$ to make it feasible. The angular rate approaches at most $Pr_v+\gamma\ell_0\le Pr_\delta-\gamma(P\mu-\ell_0)$. For $B\ge2\kappa$, take any $a'\in(a_*,2)$ and apply the same construction at the stronger spacing $\sigma=B\tau/(\kappa a')>\tau$. The tolerance and reference rate are the same, and $\delta/\sigma\to\kappa a'$.
+
+### The exact joint boundary at fixed tolerance {#sec-waist-finite-tolerance-budget}
+
+`ARGUED` Put $a=\eta/\tau$ and $c=1/(2T)-1$. In the same short-window model, for all sufficiently small $\tau$ and $a_*\le a\le7/5$, the closed upper budgets for count and angular rates have the following boundary. For $b\in[a_*,a]$, the excess count rate $j_\tau$ and angular rate saving $\Delta_\tau$ are
+
+$$
+\begin{aligned}
+j_\tau(b)&=\int_b^a -\tau u''(s\tau)(1+cs)\,ds,\\
+\Delta_\tau(b)&=P\int_b^a -\tau u''(s\tau)(s/a_*-1)\,ds .
+\end{aligned}
+$$
+
+At the count cap $r_\delta+j_\tau(b)$, the least angular cap is $Pr_\delta-\Delta_\tau(b)$. When $a>a_*$, $j_\tau(b)$ decreases strictly to zero as $b$ runs from $a_*$ to $a$. Raising the count cap further gives the same saving $\Delta_\tau(a_*)$. When $a=a_*$, both budgets reduce to the single-gate rectangle. Real launches and guarded even-norm integer launches give the same closed region.
+
+**Weighted cycle bound.** Add a count price $\lambda\ge0$ to the angular excess, giving $E_\lambda(z)=E(z)+\lambda z$ for a gate with cosine $z$. The total positive gain $G$ of a closed word satisfies $G\le 2T\sum z_i$. On a sign plane the positive pair gain divided by the sum of its two cosines is at most $T$. For $BR$ use $g\le T/2$ and cosine sum $1/2$. For $AB$ use $(1+t-t^2)/(2+2t)\le1/2$, and for $AR,AS$ use $w/(1/2+w)\le2/5$. Summing around the word counts each cosine twice. On a coordinate plane every cycle weight is at most its corresponding cosine because $2t-t^2\le1$. At the equal-magnitude intersections each gate cosine is $1/2$ and each pair gain is at most $1/2$.
+
+For a generic direction keep the four-vertex matrix and use the unnormalized cosine weights $s+u,s-u$. The three cycle bounds now read $Y\le2s$, $U_++V_+\le2s$, and $U_++Y\le3s-u$. The first follows from $v(1-v)\le(1-v^2)/2$. The second follows from $d\ge s+uv$ and $d\ge2s$. For the third, the first suffices if $U\le0$. If $U>0$, the difference $d-(1+v)u-v+v^2$ decreases on $0\le u\le s$ and at $u=s$ is at least $1/4-5v/4+7v^2/4>0$. Thus the gain in this stratum is at most the sum of its cosines. Combining the cosine bound with $G\le(12T/\pi)\sum E(z_i)$ gives
+
+$$
+C_\lambda=\sup\frac{G}{\sum E_\lambda(z_i)}=\frac{12T}{\pi+6\lambda}.
+$$
+
+The same strict acute six-gate cycles approach equality. Per three gates, their gain, angular excess, and cosine sum tend to $T,\pi/12,1/2$. Cycle erasure therefore bounds the stationary positive-gain rate by $C_\lambda e_\lambda$, where $e_\lambda$ is the weighted excess rate. Since a gate contributes deficit $1-z$, we have $L+\lambda n=(P+\lambda)s+e_\lambda$, where $s$ is the rate of single-gate deficits. For $b\in[a_*,a]$ take $\lambda=P(b/a_*-1)/(1+bc)$. Then $(1-1/b)(P+\lambda)C_\lambda=1$. A pair in a window of length $b\tau<2\tau$ has a placement interval of length at most $(b-1)\tau$, which gives
+
+$$
+L+\lambda n\ge(P+\lambda)\frac{u(b\tau)-\delta}{b\tau}.
+$$
+
+Write $\rho_b=(\delta-m(b\tau))/\tau$. The two integrals equal $u'(b\tau)-r_\delta+c\rho_b$ and $P(r_\delta-u'(b\tau)+\rho_b/a_*)$. The identity $P/a_*-\lambda c=(P+\lambda)/b$ makes the proposed budgets attain equality in the weighted bound. Strict decrease of $j_\tau$ follows from $-u''>0$ and $1+bc>0$ in this interval. The window at $\eta$ bounds the count rate below by $r_\delta$, and $\lambda=0$ supplies the bound above the terminal count cap.
+
+**Attaining the boundary.** For $b<a$, use the guarded six-gate cycles approaching the sharp ratio. Let $S,G,E_0$ be the sums of the six one-gate deficits, positive pair gains, and angular excesses. At the prescribed $\lambda$, set
+
+$$
+b_c=\frac{(P+\lambda)G}{(P+\lambda)G-E_0-\lambda(6-S)} .
+$$
+
+The cycle inequality and sharp limit give $b_c\ge b$ and $b_c\to b$, so choose $b_c<a$. Use gap $\tau$ at a positive-gain pair, gap $2\tau$ elsewhere, and a uniform phase. The normalized switching times are $0,1,3,4,5,7$ and the period is eight. Let $k(s)$ be the phase-averaged deficit and $\ell(s)=((S+G)s-G)/8$. Then $k(s)=Ss/8$ on $[0,1]$ and $k=\ell$ on $[1,2]$. Since the switching times differ by integers, the overlaps of the state intervals make $k$ affine on $[2,3]$. At the limiting launch $(T,1,-1-T)$, the unnormalized inner products at lag three on the first four unit phase intervals are $4,-2-2T,-2T,-2-2T$. Reflection gives the same values on the other four intervals. The squared norm is four, so $k(3)\to1+3T/8$. Also $k(2)\to(10+2T)/8$, so $k(s)>1$ throughout $[2,3]$ for nearby strict cycles.
+
+Put $A_0=7/5$ and set
+
+$$
+J(s)=
+\begin{cases}
+0,&s\le A_0,\\
+s\log(s/A_0)-s+A_0,&s>A_0,
+\end{cases}
+\qquad f(s)=\bigl(\ell(s)-(19/4)J(s)\bigr)_+ .
+$$
+
+Near the limiting cycle, $G>16/13$, $\ell(2)<141/100$, $\ell(3)<11/5$, and $\ell'<1$. Integrating $1/y\ge1/B+(B-y)/B^2$ gives $J(B)\ge(B-A_0)^2/(2B)+(B-A_0)^3/(3B^2)$. At $B=2$ the first term gives $(19/4)J(2)\ge171/400$, so $f(2)<1$. The derivative of the unclipped function there is at most $1-(19/4)(2-A_0)/2<0$ and decreases thereafter. At $B=3$ the two terms give $(19/4)J(3)>11/5$, so $f$ vanishes from three onward. Thus $0\le f\le k$ at every lag and $f=\ell$ on $[1,A_0]$. Its positive part has second derivative $-19/(4s)$ after $A_0$, and its first derivative jumps upward at the boundaries of its positive set.
+
+Take $\gamma=8\rho_{b_c}/G$ and $v(x)=u(x)-\gamma\tau f(x/\tau)$. For sufficiently small $\tau$, $99\kappa/100\le m'(x)\le101\kappa/100$ almost everywhere on $0<x\le3\tau$. Since $a_*>1369/1000$, we have $\gamma\le(13/2)(101/100)(31/1000)\kappa$, so $(19/4)\gamma<99\kappa/100$. Also $\delta=m(a\tau)\ge99\kappa a\tau/100>2\gamma\tau$. Since $-xu''(x)=m'(x)$, this curvature margin and the downward derivative jumps make $v$ concave. The perturbing derivative is bounded and $u'(x)$ diverges at zero, so $v$ remains increasing. Since $b_c<A_0$, at $x_0=b_c\tau$ we have $v(x_0)-x_0v'(x_0)=\delta$ and $r_v=v'(x_0)=u'(x_0)-\gamma(S+G)/8$.
+
+Let $\nu$ be the Stieltjes measure of the decrease of $v'_+$ on $(x_0,H)$, with additional mass $v'(H-)$ at $H$. Its total mass is $r_v$. For single-gate deficit $D_0>1/2$, give the fair-block law of width $w$ probability mass $(2w/D_0)\nu(dw)$. At width $w$, the deficit is $(D_0/2)\min(x/w,1)$ and the gate rate is $1/(2w)$. The mixture deficit $V(x)=\int\min(x,w)\nu(dw)$ equals $r_vx$ up to $x_0$ and $v(x)-\delta$ afterward, since its right derivative there is $v'_+$. This accounts for atoms at derivative jumps. The active probability is $2V(H)/D_0\le4u(H)<1$, the count rate is $r_v/D_0$, and the angular rate is $\arccos(1-D_0)r_v/D_0$.
+
+Give the cycle probability $\gamma\tau$ from the remaining constant paths. The uniform bound on $\gamma$ and $4u(H)<1$ leave enough mass for small $\tau$. All widths exceed $\tau$ and the combined error lies in $[-2\gamma\tau,\delta]$, since $0\le v-V\le\delta$ and $0\le f\le k\le2$. With the cycle fixed, let $D_0\uparrow1$, then send the cycle to its sharp limit. The total count rate tends to $u'(b\tau)+c\rho_b$, since the cycle adds $6\gamma/8$ and $S\to5,G\to2T$. The total angular rate tends to $P(u'(b\tau)-\rho_b/a_*)$, since the cycle adds $\gamma(PS+E_0)/8$ and $E_0/G\to\pi/(12T)$. The single-gate law gives the endpoint $b=a$. The resulting closed upper budgets match all the supporting bounds.
+
+For fixed $a,b$ and $\tau$ tending to zero, the curvature weight $-\tau u''(s\tau)$ tends uniformly to $\kappa/s$. The two integrals therefore tend to $\kappa[\log(a/b)+c(a-b)]$ and $P\kappa[(a-b)/a_*-\log(a/b)]$, respectively.
 
 ### A positive saving requires an increase in gate rate
 
