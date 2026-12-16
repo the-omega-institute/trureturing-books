@@ -315,6 +315,20 @@ $$
 
 首项系数为正。当 $d>0$ 且 $t+|W-k|$ 充分小时，截断 $\min_I F_{\mathrm{face}}<s^2<\min_I E_{\mathrm{face}}$ 会在局部帽面区间 $I$ 上接受某个样本方向。参考方向的严格次水平集与 $I$ 无交。恰有一个反射方向通过严格截断的样本构成分歧集。
 
+## 优化帽面极小点附近的正体积分歧
+
+两个阈值之间的严格区间适用于反射通关判定。帽面上的优化样本给出一个低于截断的方向，其反射方向可在同一深度处检验。
+
+::: {.theorem #thm-app-m-nyman-positive-face-disagreement title="帽面极小点附近的正坐标体积" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/LocalDisagreement.moving_cap_positive_disagreement_near_face_minimum"}
+固定同一径向根。存在 $R,\delta>0$ 和局部接触曲线 $W_*$，其中 $W_*(0)=k$，且 $W_*$ 在零处为 $C^2$。当 $0<t<\delta$ 且 $|W-k|<\delta$ 时，加帽 Hessian 的下确界 $Q$ 可达到。所有取等点具有相同的尺度化深度 $x$。还原后的上深度等于 $1$ 当且仅当 $W\le W_*(t)$。
+
+对每个取等的参考方向，若 $W>W_*(t)$，则两个帽面能量都在 $I=[k-R,k+R]$ 的内部达到最小值，方向优化后的能量 $F_{\mathrm{face}}$ 在 $I$ 上有唯一极小点 $r_F$。若 $s>0$ 且 $\min_I F_{\mathrm{face}}<s^2<\min_I E_{\mathrm{face}}$，在 Hessian 截断 $Q+t^2s^2$ 处取两支严格反射门。对任意 $\eta>0$，两门的对称差限制在 $\|z-(r_F,r_F)\|_\infty<\eta$ 内后，在带符号坐标 $(z,b)$ 中具有正的三维 Lebesgue 体积。
+:::
+
+::: proof
+在 $(r_F,r_F)$ 处选取样本极小方向的符号，使它与参考方向的夹角余弦为正。此时带符号角坐标落在坐标图内。旋转后的对角能量差为正，两支反射能量的平均值至少等于参考方向的能量。一个值低于截断，另一个值严格高于截断。把第二个尺度化深度向内移动充分小的正量，两条严格不等式仍成立，因而在指定邻域内得到一个可行开集。完整证明由 Lean 内核检查。
+:::
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
