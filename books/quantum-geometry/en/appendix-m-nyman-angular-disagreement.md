@@ -380,6 +380,33 @@ At fixed $(u,b)$, the model gates take the portions of $[0,B]$ strictly above th
 
 A prescribed growth rate for the box width requires error control along that rate. The volume on the entire signed chart also depends on the region outside the box.
 
+### Growth of the quadratic model
+
+::: {.theorem #thm-app-m-nyman-growing-model-mass title="Growth of the clipped model volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedGrowingBoxVolume.growing_model_mass"}
+Write $A_0=H+D$ and let $M_B$ denote the clipped integral above, with positive $A_0,G_0,a,k$ and a fixed real cutoff $\ell$. There are $B_0>0$ and $C\geq0$ such that, for every $B\geq B_0$,
+
+$$
+\left|M_B-\frac{16k(2a)^{3/2}}{3G_0\sqrt{A_0}}\,B^{3/2}\right|\leq C\sqrt B.
+$$
+
+The coefficient is independent of $\ell$. The starting width and the remainder constant may depend on $\ell$.
+
+:::
+
+Set $c=A_0/(2a)$, $g=G_0/(2a)$, $s=k/g$, and $\sigma=\ell/(2a)+gs^2$. At each inward coordinate $v$, completing the square gives $cu^2+g(b\mp s)^2<v+\sigma$. For sufficiently large $B$, the ellipses at every $0\leq v\leq B$ lie inside the horizontal square. Their radii grow at most as a constant times $\sqrt{B+|\sigma|}$, and their centers stay at $\pm s$ in the $b$ direction.
+
+At a fixed $(u,v)$, let $r=\sqrt{\max\{0,(v+\sigma-cu^2)/g\}}$. The disagreement length is $4\min(s,r)$. The band where $r\geq s$ gives a lower bound, and the full support with $r>0$ gives an upper bound. Integrating their widths in $u$ and then in $v$ gives
+
+$$
+\frac{8s}{\sqrt c}\int_0^B\sqrt{\max(0,v+\sigma-gs^2)}\,dv
+\;\leq M_B\leq\;
+\frac{8s}{\sqrt c}\int_0^B\sqrt{\max(0,v+\sigma)}\,dv .
+$$
+
+For each fixed shift $x$, the integral of $\sqrt{\max(0,v+x)}$ from $0$ to $B$ differs from $\tfrac23 B^{3/2}$ by $O(\sqrt B)$. The common coefficient is $16s/(3\sqrt c)$, which gives the formula. The leading coefficient also follows from the directional variation of an ellipse under translation along $b$. For the connection between directional variation and the measure of a translated symmetric difference, see Galerne's Theorem 13. [doi:10.5566/ias.v30.p39-51](https://doi.org/10.5566/ias.v30.p39-51)
+
+This large-$B$ estimate applies to the quadratic model. To transfer it to the actual Hessian gates, the selected widths must lie within parameter windows that control the actual-to-model error. An estimate for the entire chart also needs control outside those boxes.
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}

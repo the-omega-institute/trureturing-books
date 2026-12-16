@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "95200b71a243d2c585633b249dd091200540989a",
-  "pinned_at": "2026-12-16T06:38:04Z",
+  "commit": "c602f3f728d4ce01c784fcb83857eb8b0d2e76ad",
+  "pinned_at": "2026-12-16T07:50:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3617,7 +3617,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ReflectedBoxVolume.actual_reflected_box_volume",
       "kind": "theorem",
-      "statement_id": "sha256:f224f8b01bf98512f9c44bb94263f33cd3be6aed67776b62eddb4d7b990f2c3a",
+      "statement_id": "sha256:1b661503a28f69c81e497653be521292059c4e7d62e558737918f7d9567a8bfc",
       "line": 393,
       "signature": "theorem actual_reflected_box_volume : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3633,6 +3633,19 @@
       "statement_id": "sha256:af9d72c6704a415bdae4c45546b8ffd3cb890411373db7ee7901dbb0de32e0d4",
       "line": 38,
       "signature": "theorem actual_reflected_face_limit : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedGrowingBoxVolume.growing_model_mass": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedGrowingBoxVolume",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ReflectedGrowingBoxVolume.growing_model_mass",
+      "kind": "theorem",
+      "statement_id": "sha256:6972d331bf9cf41bf17a4bb18a62b0e1319572ac14b3b7c311b751af37e78c71",
+      "line": 435,
+      "signature": "theorem growing_model_mass : let read (input : ℝ × ℝ × ℝ × ℝ × ℝ × ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

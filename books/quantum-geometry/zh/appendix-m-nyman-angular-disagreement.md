@@ -380,6 +380,33 @@ $$
 
 指定盒宽随参数增长的速率，需要沿该速率控制误差。整张有符号坐标图的体积还取决于盒外区域。
 
+### 二次模型的体积增长
+
+::: {.theorem #thm-app-m-nyman-growing-model-mass title="截断模型的体积增长" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedGrowingBoxVolume.growing_model_mass"}
+记 $A_0=H+D$，令 $M_B$ 为上面的截断积分。设 $A_0,G_0,a,k>0$，固定实数截止值 $\ell$。存在 $B_0>0$ 和 $C\geq0$，使每个 $B\geq B_0$ 都满足
+
+$$
+\left|M_B-\frac{16k(2a)^{3/2}}{3G_0\sqrt{A_0}}\,B^{3/2}\right|\leq C\sqrt B.
+$$
+
+首项系数与 $\ell$ 无关。起始盒宽和余项常数可以依赖于 $\ell$。
+
+:::
+
+令 $c=A_0/(2a)$、$g=G_0/(2a)$、$s=k/g$ 和 $\sigma=\ell/(2a)+gs^2$。固定向内坐标 $v$，配方后得到两个平移椭圆 $cu^2+g(b\mp s)^2<v+\sigma$。当 $B$ 足够大时，所有 $0\leq v\leq B$ 对应的椭圆都落在水平正方形内。椭圆半轴至多按 $\sqrt{B+|\sigma|}$ 的常数倍增长，中心在 $b$ 方向固定于 $\pm s$。
+
+固定 $(u,v)$，记 $r=\sqrt{\max\{0,(v+\sigma-cu^2)/g\}}$。分歧长度为 $4\min(s,r)$。在 $r\geq s$ 的区域积分给出下界，在 $r>0$ 的支集按长度 $4s$ 积分给出上界。先沿 $u$、再沿 $v$ 积分得到
+
+$$
+\frac{8s}{\sqrt c}\int_0^B\sqrt{\max(0,v+\sigma-gs^2)}\,dv
+\;\leq M_B\leq\;
+\frac{8s}{\sqrt c}\int_0^B\sqrt{\max(0,v+\sigma)}\,dv .
+$$
+
+对每个固定平移量 $x$，$\sqrt{\max(0,v+x)}$ 从 $0$ 到 $B$ 的积分与 $\tfrac23 B^{3/2}$ 相差 $O(\sqrt B)$。两个界的首项系数都是 $16s/(3\sqrt c)$，代入参数即得所述公式。沿 $b$ 方向平移椭圆时的方向变差也给出同一首项系数。关于方向变差与平移对称差测度的关系，见 Galerne 定理 13。[doi:10.5566/ias.v30.p39-51](https://doi.org/10.5566/ias.v30.p39-51)
+
+上述大盒估计适用于二次模型。要转移到实际 Hessian 门，所选盒宽必须落在控制实际量与模型误差的参数窗口内。整张坐标图的估计还需要控制盒外的体积。
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
