@@ -560,7 +560,31 @@ The two volumes use the same reference and the same face minimum. The bound is u
 
 For a ray on which the shell meets the excluded half-plane, the crossing of the actual face has normalized energy at most $O(t^2)$ above the face minimum. The normalized level is $E_m/d^2+t^2\ell$ and the angular correction to the energy on the contributing elliptic disk is also $O(t^2)$. Quadratic growth on the face places these crossings within distance $O(t)$ of the minimizer in the chart scaled by $d$. Their radial distance from the origin is bounded below, so the discarded directions have angular measure $O(t)$.
 
-On fully retained rays, the radial derivative and the weight give an error of order $t+|w-k|$ after division by the actual energy bandwidth. The uniform integral bound per unit bandwidth controls the discarded directions. The angular slice comparison contributes an additional error of order $d^2t^2$. The first remainder coefficient for an individual volume along a general contact path remains open.
+On fully retained rays, the radial derivative and the weight give an error of order $t+|w-k|$ after division by the actual energy bandwidth. The uniform integral bound per unit bandwidth controls the discarded directions. The angular slice comparison contributes an additional error of order $d^2t^2$.
+
+### Clipping error at a single cutoff
+
+::: {.theorem #thm-app-m-nyman-single-cutoff-clipping title="Cubic clipping bound for a single cutoff" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SingleCutoff.moving_cap_fixed_reference_single_cutoff_clipping"}
+Use the same above-contact parameters, attaining reference and face minimum as in [@thm-app-m-nyman-fixed-reference-response]. For a prescribed $L>0$, choose a common parameter window and a common elliptic disk $\mathcal D=\{q:Hq_1^2+Dq_2^2\le S^2\}$. Write $x$ for the reference coordinates in the scaled depth chart. At the sample $x+dq$, let $g(q)$ be the rotated separation and $c(q)$ the scaled rotated mixed term divided by $d$. Set
+$$
+U(q)=\sqrt{g(q)^2+4t^4d^2c(q)^2},\qquad
+b=E_m/d^2+t^2\ell ,
+$$
+and let $\mathcal U_\ell$ be the set of $(q,z)\in\mathcal D\times[0,1]$ satisfying
+$$
+ \frac{\mathcal E(x+dq)}{d^2}
+ -t^2\frac{2c(q)^2}{U(q)+g(q)}(1-z^2)< b ,
+$$
+where $\mathcal E$ is the normalized fixed-reference sample excess. Let $I_\ell$ be the integral of $4|c(q)|/U(q)$ over $\mathcal U_\ell$ in $dq\,dz$. There exist $C,J\ge0$ such that, for every attaining reference and every $\ell\in[-L,L]$, the part of $I_\ell$ with $q_1-q_2>(x_2-x_1)/d$ is at most $Ct^3$, and
+$$
+\left|\frac{V(\ell)}{td^3}-I_\ell\right|\le Ct^3+Jd^2t^2 .
+$$
+The constants are uniform in $d/t$.
+:::
+
+The excluded sublevel points lie beyond an actual face crossing. Quadratic growth at the face minimum confines the crossings to a tangential interval of length $O(t)$, and the contributing rays have angular measure $O(t)$. Along each of those rays, the radial derivative is bounded below near the face, so the $O(t^2)$ excess available at the crossing bounds the radial thickness by $O(t^2)$. The weight and the polar area factor are bounded on the common disk. Integrating gives the cubic loss. The separate $Jd^2t^2$ term comes from the angular slice comparison.
+
+Both errors are smaller than $t+|w-k|$ to first order in the contact limit. Determining the first remainder coefficient for an individual volume along a general contact path still requires the first variation of $I_\ell$.
 
 ## The deficit before saturation
 
