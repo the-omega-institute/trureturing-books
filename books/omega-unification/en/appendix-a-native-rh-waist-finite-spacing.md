@@ -169,3 +169,317 @@ $$
 Indeed, $I_\tau(Q,s)=\kappa J_Q(s)+r\tau(s-Q)^2/2+o(\tau)$ uniformly near $s_\dagger$. Evaluating the minimum at $s_\dagger$ from above and at its actual minimizer from below gives the first-order coefficient of the minimum. On the left side of the threshold equation the expansion is $\kappa(a_c-Q)+r\tau(a_c^2-Q^2)/2+o(\tau)$. The bracket lies between $0.14$ and $0.15$ by the bounds on $T,Q,s_\dagger$, and $\mathsf M<1$. [Frozen curvature remainder](https://github.com/the-omega-institute/trureturing/blob/b0a096f62db56e6c6723ee6f539660f1aaa70b2c/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L166)
 
 At the nominal ratio $a=A_\dagger$ the joint-limit formula therefore yields the positive leading angular excess $P\kappa\gamma_\infty^2\sigma^2\tau^2/(2Q^2)$. This expresses the finite-spacing dependence through the curvature of the same frozen spectral kernel used in the stationary model.
+
+## The count–angle frontier under a gain cap {#sec-waist-finite-spacing-gain-cap}
+
+**ARGUED.** Just above the threshold, how does a cap on positive adjacent-pair gain change the least angular rate? As the cap falls from $\rho_b$ to zero, the angular optimum moves along the supported curve from the cutoff $b$ to the single-gate endpoint $a$. The remaining part of the curve determines the cost at every nonnegative gate price. We will also recover each boundary point by a sequence of single periodic paths.
+
+Use the [finite-spacing model](#sec-waist-finite-spacing-threshold) with $\tau>0$ and $h=a-a_c(\tau)>0$ sufficiently small that $1<Q<b=b_\tau(a)<a<2$. Keep $\delta=m(a\tau)$. Both real and guarded even-norm integer launches are allowed. For $g\ge0$ take the infimum over stationary laws satisfying the tolerance, spacing and gain cap. Write
+
+$$
+W_\lambda=L+\lambda n,\qquad \Phi_\lambda(g)=\inf_{G\le g}W_\lambda,\qquad
+\lambda(z)=\frac{P(z/Q-1)}{1+cz},\qquad \lambda_*=\lambda(b).
+$$
+
+Since $\rho'_z=-m'(z\tau)<0$ and $\rho_a=0$, the cap determines a unique contact $v$. Write the contact and the rates along the curve as
+
+$$
+\rho_v=\bar g=\min\{g,\rho_b\},\quad v\in[b,a],\qquad
+n(z)=u'(z\tau)+c\rho_z,\quad L(z)=Pu'(z\tau)-P\rho_z/Q .
+$$
+
+At fixed $g$ take the closure of the upper budgets $(N,U)$ for which such a law has $n\le N$ and $L\le U$. The least count budget is $n(a)$ and the least angular budget at count budget $N$ is
+
+$$
+U_g(N)=
+\begin{cases}
+ L(z), & n(a)\le N\le n(v),\quad n(z)=N,\quad v\le z\le a,\\
+ L(v), & N\ge n(v).
+\end{cases}
+$$
+
+For every nonnegative gate price,
+
+$$
+\Phi_\lambda(g)=L(z_\lambda)+\lambda n(z_\lambda),\qquad
+z_\lambda=\min\!\left\{a,\max\!\left\{v,\frac{P+\lambda}{P/Q-\lambda c}\right\}\right\},
+\qquad \lambda\ge0 .
+$$
+
+In particular, throughout the price interval supported by the cutoff,
+
+$$
+\Phi_\lambda(g)=(P+\lambda)u'(v\tau)-(P/Q-\lambda c)\bar g,
+\qquad 0\le\lambda\le\lambda_* .
+$$
+
+**Lower bound from the cap.** First take $0\le\lambda\le\lambda_*$ and $g\le\rho_b$. Use $f,H_\lambda,E_\lambda$ from the [two-lag proof](#sec-waist-finite-spacing-supercritical) and put $\alpha_\lambda(y)=y(1-H_\lambda)-1$. Since $E_\lambda\ge0$, the [two-gate overlap formula](#sec-waist-finite-spacing-third-gate) at lag $v\tau$ gives
+
+$$
+f(v)\le D_v\le vd+(v-1)G
+=\frac{v(W_\lambda-E_\lambda)}{P+\lambda}+\alpha_\lambda(v)G
+\le\frac{vW_\lambda}{P+\lambda}+\alpha_\lambda(v)g .
+$$
+
+The last step uses monotonicity of $H_\lambda$ and $H_{\lambda_*}=1-1/b$, so $\alpha_\lambda(v)\ge v/b-1\ge0$. Substitute $f(v)=vu'(v\tau)-g$ and $(P+\lambda)(1-H_\lambda)=P/Q-\lambda c$ to obtain the asserted lower bound. For $g>\rho_b$ we have $v=b$ and the [unconstrained cutoff bound](#sec-waist-finite-spacing-supercritical) applies directly.
+
+**Recovery within the cap.** For each $z\in[v,a)$ first fix $z'\in(z,a)$. The [contact construction](#sec-waist-finite-spacing-supports) gives feasible laws whose rates tend jointly to $n(z'),L(z')$. They approach equality at price $\lambda(z')$, so $S_{z'}$ and $E_{\lambda(z')}$ tend to zero. At fixed $\tau$ the count bound $n\le1/\tau$ bounds all rates. For every subsequential limit of $d,G$, the affine majorant $y(d+G)-G$ therefore touches $f(y)$ at $z'\in(1,2)$. Matching slope and value gives $d+G=u'(z'\tau)$ and $G=\rho_{z'}$. Thus the whole sequence of gain rates converges to $\rho_{z'}<\rho_z$. As $z'\downarrow z$, choose laws far enough along each sequence that all three rate errors tend to zero and every law satisfies $G\le\rho_z\le g$.
+
+At $z=a$ the single-gate law reverses its last step at every change. Each adjacent pair has zero endpoint deficit and signed gain equal to the negative sum of its two one-gate deficits. Hence $G=0$ for every strict launch while the two rates approach $n(a),L(a)$. This proves the formula on the cutoff price interval. At zero cap the first segment of the boundary reduces to one point, with cost $(P+\lambda)u'(a\tau)$ for every $\lambda\ge0$.
+
+**From budgets to arbitrary prices.** Counting at lag $a\tau$ requires $N\ge n(a)$. Since $c>-1/2$ and $z<2$, we have $n'(z)=-m'(z\tau)(1/z+c)<0$, giving uniqueness on the first segment. The [original support](#sec-waist-finite-spacing-supports) gives $U+\lambda(z)N\ge L(z)+\lambda(z)n(z)$ on upper budgets and their limits because the price is nonnegative. At $N=n(z)$ this yields $U\ge L(z)$. For $N\ge n(v)$ the zero-price bound gives $U\ge L(v)$. The preceding recovery and upward closure give equality on both segments.
+
+The cost is continuous and nondecreasing in both budgets, so its minimum on the closed region equals its infimum over feasible laws. The horizontal segment has a minimum at $N=n(v)$. On the curve,
+
+$$
+\frac{d}{dz}\{L(z)+\lambda n(z)\}
+=m'(z\tau)\left(P/Q-\lambda c-\frac{P+\lambda}{z}\right).
+$$
+
+Since $c<0$, the bracket changes from negative to positive at $(P+\lambda)/(P/Q-\lambda c)$. Restricting this point to $[v,a]$ gives $z_\lambda$. In particular a cap $g\ge\rho_b$ costs nothing at any nonnegative price.
+
+## Cost near the cutoff and critical scaling {#sec-waist-finite-spacing-gain-scaling}
+
+For the cost expansion and gain estimates take $0\le\lambda\le\lambda_*$. Write $W_b=L(b)+\lambda n(b)$ for the unconstrained infimum. Reduce the cap from $\rho_b$ by $r\in[0,\rho_b]$, writing $v(t)$ for the contact after a reduction $t$. The [cap formula](#sec-waist-finite-spacing-gain-cap) gives
+
+$$
+\begin{aligned}
+t&=\rho_b-\rho_{v(t)}=\int_b^{v(t)}m'(\tau y)\,dy,\\
+\Phi_\lambda(\rho_b-r)-W_b
+&=(P+\lambda)\int_0^r\left(1-H_\lambda-\frac1{v(t)}\right)dt .
+\end{aligned}
+$$
+
+Indeed $\tau u''(y\tau)=-m'(y\tau)/y$, so changing variables by $dt=m'(y\tau)\,dy$ cancels the factor $m'$ in the cost derivative along the curve. At fixed parameters, continuity and positivity of $m'$ at $b\tau$ give $v(t)=b+t/m'(b\tau)+o(t)$. Thus as $r\downarrow0$,
+
+$$
+\Phi_\lambda(\rho_b-r)-W_b
+=(P+\lambda)\left(\frac{\alpha_\lambda(b)}b\,r+
+\frac{r^2}{2b^2m'(b\tau)}+o(r^2)\right).
+$$
+
+The formula for $H_\lambda$ and the identity $H_{\lambda_*}=1-1/b$ yield
+
+$$
+\begin{aligned}
+\alpha_\lambda(b)
+&=\frac{b\bigl(P/(2T)-1/C\bigr)(\lambda_*-\lambda)}
+{(P+\lambda_*)(P+\lambda)}
+=(b/Q-1)\left(1-\frac{\lambda}{\lambda_*}\right)\frac P{P+\lambda},\\
+1-H_\lambda-\frac1{v(t)}
+&=\frac{\alpha_\lambda(b)}b+\frac{v(t)-b}{b\,v(t)} .
+\end{aligned}
+$$
+
+The cusp limit $m'(x)\to\kappa>0$ bounds $m'$ above and away from zero uniformly on the contact interval. Hence $v(t)-b$ lies between fixed positive multiples of $t$. Integration bounds the cost increase between fixed positive multiples of $\alpha_\lambda(b)r+r^2$ over the full range. The leading term is linear below $\lambda_*$ and quadratic at $\lambda_*$, with quadratic coefficient $(P+\lambda_*)/[2b^2m'(b\tau)]$.
+
+For $0<g<\rho_b$, using $dv/dg=-1/m'(v\tau)$ gives
+
+$$
+\Phi_\lambda'(g)=-(P+\lambda)\frac{\alpha_\lambda(v)}v,\qquad
+\Phi_\lambda''(g)=\frac{P+\lambda}{v^2m'(v\tau)}>0 .
+$$
+
+The function is constant to the right of $g=\rho_b$. Its left derivative there is strictly negative for $\lambda<\lambda_*$. At $\lambda=\lambda_*$ both first derivatives vanish, while the one-sided second derivatives are positive on the left and zero on the right.
+
+**Limit at the shifted critical ratio.** Let $a=A_\dagger+\nu\tau+o(\tau)$ for fixed $\nu>-\sigma$. The [frozen kernel shift](#sec-waist-finite-spacing-rh-shift) and the [joint cutoff limit](#sec-waist-finite-spacing-quadratic) give
+
+$$
+h=(\nu+\sigma)\tau+o(\tau),\qquad
+b=Q+\beta\tau+o(\tau),\qquad \beta=\gamma_\infty(\nu+\sigma)>0 .
+$$
+
+If $\lambda/\lambda_*\to\ell\in[0,1]$ and $r/\tau\to R\ge0$, then
+
+$$
+\begin{aligned}
+\lim_{\tau\downarrow0}\frac{\Phi_\lambda(\rho_b-r)-W_b}{\tau^2}
+&=\frac{P}{Q^2}\left((1-\ell)\beta R+\frac{R^2}{2\kappa}\right),\\
+n(b)-n(v(r))&=(1/Q+c)R\tau+o(\tau).
+\end{aligned}
+$$
+
+Uniform cusp convergence in the integral defining $v(t)$ gives $v(t)-b=t(1/\kappa+o(1))$ uniformly for $0\le t\le r$. Use $\lambda_*=O(\tau)$ and the exact formula for $\alpha_\lambda(b)$ in the split integrand. After multiplication by $P+\lambda$ its terms are $P(1-\ell)\beta\tau/Q^2+o(\tau)$ and $t(P/(\kappa Q^2)+o(1))$. Integration gives the first formula, including $R=0$. Integrating $1/v(t)+c$ from zero to $r$ gives the second. Since $1/Q+c>0$, the count reduction also specifies this scale, including at the nominal ratio $\nu=0$.
+
+## Gain and timing near the optimum {#sec-waist-finite-spacing-gain-stability}
+
+For $0\le\lambda\le\lambda_*$ and any feasible stationary law let $\varepsilon=W_\lambda-W_b\ge0$. There is a constant $A$ uniform in small $\tau,h$ and in this price interval such that
+
+$$
+(\rho_b-G)_+\le\frac{A\varepsilon}{\alpha_\lambda(b)+\sqrt{\varepsilon}},
+\qquad (G-\rho_b)_+\le A\varepsilon .
+$$
+
+Interpret the first right side as zero at $\varepsilon=0$. If $G<\rho_b$, set $g=G$ and $r=\rho_b-G$. The [cost lower bound](#sec-waist-finite-spacing-gain-scaling) gives $r\le C_1\sqrt{\varepsilon}$ and $\alpha_\lambda(b)r\le C_2\varepsilon$. Multiply the former by $\sqrt{\varepsilon}$ and add the latter. This proves the first estimate. Conversely, for each $0<r\le\rho_b$, recovery within the cap gives gain tending to $\rho_b-r$ and excess cost tending to a quantity comparable to $\alpha_\lambda(b)r+r^2$. The right side of the first estimate is then comparable to $r$, so the order is sharp uniformly over this price range.
+
+For the other side take the longer normalized lag $s\in(2,3)$ in the [two-lag cutoff estimates](#sec-waist-finite-spacing-supercritical). Subtract the contact values $f(b),f(s)$ and use $S_2\le CE_\lambda$ to obtain
+
+$$
+\begin{aligned}
+0&\le \frac{b\varepsilon}{P+\lambda}+\alpha_\lambda(b)(G-\rho_b)
+-S_b-\frac{bE_\lambda}{P+\lambda},\\
+0&\le \frac{s\varepsilon}{P+\lambda}-B_\lambda(G-\rho_b)
++KS_b+\left(KC-\frac{s}{P+\lambda}\right)E_\lambda,\\
+B_\lambda&=k(s-2)-(s-1)+sH_\lambda .
+\end{aligned}
+$$
+
+Here $B_\lambda$ has a uniform positive lower bound. Add the second inequality with weight $w=\alpha_\lambda(b)/B_\lambda$ to the first to cancel the gain difference. Since $w$ tends uniformly to zero, the coefficients $-1+wK$ and $-(b+ws)/(P+\lambda)+wKC$ of $S_b,E_\lambda$ are bounded above by a fixed negative number. Both slacks are nonnegative, so $S_b+E_\lambda\le A_1\varepsilon$. Substitution in the second inequality gives $G-\rho_b\le A_2\varepsilon$, including at $\varepsilon=0$.
+
+Let $\mu$ be the stationary intensity of adjacent pairs marked by normalized gap $y\ge1$ and signed gain $q$. By the [overlap formula](#sec-waist-finite-spacing-third-gate),
+
+$$
+D_b=bd+\int(b-y)_+q\,d\mu,\qquad G=\int q_+\,d\mu .
+$$
+
+Thus a positive pair contributes $q_+\min\{y-1,b-1\}$ to $S_b$, and a negative pair contributes a nonnegative amount. For every $\xi>0$,
+
+$$
+\int_{y\ge1+\xi}q_+\,d\mu
+\le\frac{A_1\varepsilon}{\min\{\xi,b-1\}} .
+$$
+
+As $\tau,h\downarrow0$, $\rho_b\to\kappa(A_\dagger-Q)>0$. The first estimate therefore bounds $G$ away from zero for sufficiently small excess cost. Dividing by $G$ gives the same order of upper bound for the fraction of positive gain carried by gaps of at least $(1+\xi)\tau$.
+
+## Prescribed gain and gain floors for stationary laws {#sec-waist-finite-spacing-prescribed-gain}
+
+For ordinary stationary laws we may choose a law for the entire trajectory at the outset. Such mixtures preserve stationarity and spacing. The expected deficit at each lag and the rates $G,n,L$ are affine in the weights. For $0\le\lambda\le\lambda_*$ write
+
+$$
+\Psi_\lambda(g)=\inf_{G=g} W_\lambda,\qquad
+\delta_c=m(a_c\tau),\qquad \rho_c=\frac{\delta_c-m(Q\tau)}{\tau}.
+$$
+
+For sufficiently small $\tau,h>0$ we have $\rho_c>\rho_b$ and the following bounds with uniform positive constants $A_-,A_+$.
+
+$$
+\begin{aligned}
+\Psi_\lambda(g)&=\Phi_\lambda(g) &&(0\le g\le\rho_b),\\
+A_-(g-\rho_b)&\le \inf_{G\ge g}W_\lambda-W_b
+\le\Psi_\lambda(g)-W_b\le A_+(g-\rho_b) &&(\rho_b<g\le\rho_c).
+\end{aligned}
+$$
+
+**Critical contact.** At the tighter tolerance $\delta_c<\delta$, [critical recovery](#sec-waist-finite-spacing-supports) gives feasible laws with rates tending to $n_c=u'(Q\tau)+c\rho_c$ and $L_c=Pu'(Q\tau)-P\rho_c/Q$. The support equality condition at $Q$ forces gain to tend to $\rho_c$. The price here is zero and tangency of the affine majorant suffices to determine the gain. These laws remain feasible at the current tolerance.
+
+By the [joint cutoff limit](#sec-waist-finite-spacing-quadratic), $(b-Q)/h\to\gamma_\infty>1$. Uniform cusp convergence as $\tau,h\downarrow0$ gives
+
+$$
+\begin{aligned}
+\rho_c-\rho_b
+&=\int_Q^b m'(\tau y)\,dy-\int_{a_c}^a m'(\tau y)\,dy
+=\kappa(\gamma_\infty-1)h+o(h),\\
+u'(Q\tau)-u'(b\tau)
+&=\int_Q^b \frac{m'(\tau y)}y\,dy
+=\frac{\kappa\gamma_\infty}{Q}h+o(h).
+\end{aligned}
+$$
+
+In particular $\rho_c-\rho_b>0$. Substitution gives $L_c-L(b)=P\kappa h/Q+o(h)$ and $n_c-n(b)=O(h)$. Since $\lambda_*=O(h)$, uniformly over the stated prices,
+
+$$
+\frac{L_c+\lambda n_c-W_b}{\rho_c-\rho_b}
+\longrightarrow\frac{P}{Q(\gamma_\infty-1)} .
+$$
+
+**Prescribed gain.** For $0<g<\rho_b$ take contacts tending to $v$ from both sides. Strict decrease of $\rho_z$ lets us select [recovery laws](#sec-waist-finite-spacing-gain-cap) with gains straddling $g$ and both costs tending to $\Phi_\lambda(g)$. Mix to gain exactly $g$ and use $\Psi_\lambda(g)\ge\Phi_\lambda(g)$ for equality. At $g=\rho_b$ mix laws approaching $\rho_b$ from below with a fixed critical approximant of gain strictly above $\rho_b$. Its weight tends to zero. At $g=0$ use the single-gate laws directly.
+
+For $\rho_b<g<\rho_c$ use sequences approaching the cutoff and the critical contact. Eventually their gains satisfy $G_-<g<G_+$. Give the latter law weight $(g-G_-)/(G_+-G_-)$ to obtain gain exactly $g$. Passing to the limit gives
+
+$$
+\Psi_\lambda(g)-W_b
+\le (g-\rho_b)\frac{L_c+\lambda n_c-W_b}{\rho_c-\rho_b}.
+$$
+
+The slope limit gives the uniform upper bound. [Gain stability](#sec-waist-finite-spacing-gain-stability) gives $W_\lambda-W_b\ge(g-\rho_b)/A$ for every law with $G\ge g$.
+
+**Upper endpoint.** To enforce equality at $g=\rho_c$, fix a legal strict six-gate cycle with total positive pair gain $G_{\rm cyc}>0$. In the [six-gate word](#sec-waist-finite-spacing-supports) each of the two $R$ steps lies between $B_2$ and $B_1$. The [four positive pairs](#sec-waist-finite-spacing-third-gate) thus have gains tending to $T/2$ each. The other two pairs are reversals, so $G_{\rm cyc}\to2T$. Set every gap to $\tau$ and use uniform initial phase. For small $\tau$ the rate $G_{\rm cyc}/(6\tau)$ exceeds the bounded $\rho_c$. Both deficit and target lie in $[0,2]$, so the error is at most two. Mix this cycle with a critical approximant, giving the cycle weight $\eta=(\delta-\delta_c)/4$. The error is at most
+
+$$
+(1-\eta)\delta_c+2\eta\le\delta_c+(\delta-\delta_c)/2<\delta .
+$$
+
+At fixed $\tau,h$ the gain of these mixtures tends to $(1-\eta)\rho_c+\eta G_{\rm cyc}/(6\tau)>\rho_c$. Fix one such law above $\rho_c$ and a cutoff approximant below $\rho_c$. Correct each critical approximant to gain $\rho_c$ by mixing with the fixed law on the opposite side, using zero weight if equality already holds. The correction weight tends to zero because the gain error vanishes and both fixed gains are a positive distance from $\rho_c$. The costs thus tend to $L_c+\lambda n_c$, extending the upper bound to $\rho_c$. Stability still gives the lower bound.
+
+Finally, mix near-minimizers at two prescribed gains in any fixed proportion and let their cost errors vanish. This proves convexity of $\Psi_\lambda$ on $[0,\rho_c]$. Its right secant slopes at $\rho_b$ therefore have a limit, and the two bounds make this right derivative positive and finite. At $\lambda=\lambda_*$ the [quadratic expansion](#sec-waist-finite-spacing-gain-scaling) gives left derivative zero.
+
+## Recovery by a single periodic gate path {#sec-waist-finite-spacing-periodic-recovery}
+
+**ARGUED.** For every $g\ge0$ the [closed upper budget region](#sec-waist-finite-spacing-gain-cap) is unchanged if each feasible law is the uniform initial phase law of one deterministic periodic path. Each path uses one launch and legal original gates with gaps at least $\tau$. The integer launch can be guarded and of even norm. Each phase law is ergodic under real time translations. The constraint here is $G\le g$. The preceding result for prescribed positive gain concerns ordinary stationary laws.
+
+**A common launch.** Take $x_t=(t,1,-1-t)$ on the sign plane, with $0<t<T$ sufficiently close to $T$. Use unnormalized representatives for directions. The [two timings of the guarded six-gate word](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget) share four signed states. The [relative maps](#sec-waist-finite-spacing-third-gate) connect them by the reversible path
+
+$$
+B_1x_t \longleftrightarrow x_t \longleftrightarrow Rx_t
+\longleftrightarrow RB_1x_t .
+$$
+
+The middle relative map $R$ is its own inverse and the two outer edges use $B_1$ with inverse $B_2$. The six-gate word traverses each edge once in each direction. For rational $t=i/j$ take the integer vector $(i,j,-i-j)$ of squared norm $2(i^2+ij+j^2)$. Both directions use legal steps of the guarded word and preserve the guard. The deficit $D_0(t)$ of the $B_1$ step at $x_t$ satisfies
+
+$$
+1-D_0(t)=\frac{x_t\cdot B_1x_t}{\|x_t\|^2}
+=\frac{1-t-t^2}{2(t^2+t+1)}>0,\qquad D_0(t)\longrightarrow1 .
+$$
+
+Use the [width law](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget) with this same edge. For width $w$, choose an endpoint independently and fairly on each block, traversing the edge only when the state changes. Under uniform phase, two times a distance $x$ apart lie in different blocks with probability $\min\{x/w,1\}$. In different blocks the states differ with probability one half. Let $\nu$ be the Stieltjes measure from the width construction. Use the same weights for $V$ with the common launch.
+
+$$
+V(x)=\int_{[\tau,H]}\min\{x,w\}\,d\nu(w),\qquad
+d\mathbb P_{\rm width}(w)=\frac{2w}{D_0(t)}\,d\nu(w).
+$$
+
+Indeed, multiplying the deficit $D_0(t)\min\{x/w,1\}/2$ by $2w/D_0(t)$ gives $\min\{x,w\}$. Since $V(H)=\int_{[\tau,H]}w\,d\nu(w)$, the total weight is
+
+$$
+\frac{2V(H)}{D_0(t)}\le4u(H)<1 .
+$$
+
+Here $D_0(t)>1/2$. The two periodic branches have total weight $O(\tau)$, leaving room for the constant state $x_t$ to carry the remaining probability. Each width branch has count rate $1/(2w)$, angular rate equal to this times $\arccos(1-D_0(t))$, and zero positive gain. Thus at a fixed strict contact, taking $t\uparrow T$ gives the limiting width and cycle costs together. The strict phase comparisons in [contact recovery](#sec-waist-finite-spacing-supports) hold for all such launches sufficiently near $T$, including a sequence of rational parameters.
+
+**Closing the path on the finite graph.** Fix a stationary law on this graph. Choose $M$ so that any two vertices can be joined through $x_t$ in at most $M$ edges. Draw $J$ independent sample segments of length $B>H$. Almost surely no gate occurs at a fixed endpoint, since by stationarity and finite intensity the expected count on a shrinking interval tends to zero. After each segment reserve the same buffer of duration $D=(M+1)\tau$. Join its terminal state through $x_t$ to the next initial state, including the last connection back to the first segment. For a connection of $m_0\le M$ steps place gates at $\tau,2\tau,\ldots,m_0\tau$ from the start of the buffer and hold the state for the rest. This leaves at least $\tau$ at both ends and keeps the full buffer even for an empty connection. Once the samples are chosen, starting at a visit to $x_t$ gives one legal path of period $J(B+D)$.
+
+**Uniform control of the lags.** Write $F_0(x),F_J(x)$ for the expected deficits at lag $x$ under the original law and the uniform phase law of the periodic path, without division by $\tau$. For the unit directions $q_j$ of segment $j$ put
+
+$$
+Y_j(x)=\frac1{B-H}\int_0^{B-H}
+\bigl(1-q_j(y)\cdot q_j(y+x)\bigr)\,dy,\qquad 0\le x\le H .
+$$
+
+Stationarity gives $\mathbb E Y_j(x)=F_0(x)$. For these starts both observation times stay inside the sampled segment. The remaining starts occupy a fraction $(H+D)/(B+D)$ and deficits lie in $[0,2]$, so
+
+$$
+|F_J(x)-F_0(x)|\le
+\left|\frac1J\sum_{j=1}^J Y_j(x)-F_0(x)\right|+
+\frac{2(H+D)}{B+D}.
+$$
+
+For either stationary law, a lag change of $d$ can affect the deficit only if the second observation crosses a gate. The probability is at most the expected number of gates crossed, bounded by $|d|/\tau$. Hence $F_0,F_J$ are both $2/\tau$-Lipschitz. On a finite grid within distance $\Delta$ of each point of $[0,H]$, the maximum grid error plus $4\Delta/\tau$ bounds the error on the whole interval.
+
+**The three rates at the joins.** In each sample count the gates, sum their angles and sum positive gains over adjacent pairs wholly inside the sample. Divide by $B$ to form the vector $X_j$ and set $\overline X=J^{-1}\sum_jX_j$. Stationarity gives the first two expectations. Marking each pair at its second gate shows that the internal sum can miss at most the term at the first gate, worth at most two. Thus
+
+$$
+\mathbb E X_j=(n,L,G-\zeta),\qquad 0\le\zeta\le 2/B .
+$$
+
+Each buffer adds at most $M$ gates and at most $PM$ in angle. A pair omitted from the internal sums ends at a buffer gate or at the first gate of a sample. This counts at most $J(M+1)$ extra pairs including the closing join, even when some samples contain no gates. Componentwise the periodic rates satisfy
+
+$$
+0\le (n_J,L_J,G_J)-\frac{B}{B+D}\overline X
+\le\frac{(M,PM,2(M+1))}{B+D}.
+$$
+
+Spacing gives $\overline X\le(1,P,2)(1/\tau+1/B)$, so the change of time normalization costs at most this bound times $D/(B+D)$. At fixed $\tau$ first take $B$ large and the grid fine enough to make the deterministic errors small. Each grid value of $Y_j$ and each coordinate of $X_j$ is bounded, with independent samples across $j$. For each variable the probability that its empirical mean differs from its expectation by more than $\epsilon>0$ is at most its variance divided by $J\epsilon^2$. For large $J$ the sum of these finitely many bounds is less than one. A single choice of samples therefore makes the uniform deficit error and all three rate errors simultaneously as small as desired.
+
+Uniform phase pushes uniform measure on the time circle to the path law and intertwines circle translations with time shifts. The indicator of the pullback of an invariant event agrees almost everywhere with each translate. Integrating over translations and applying Fubini gives equality almost everywhere with its own mean. Its probability is therefore zero or one.
+
+**Feasibility of each path law.** First take $g>0$ and a boundary contact $z<a$ with $\rho_z\le g$. Choose $z_j\in(z,a)$ decreasing to $z$. By [continuity of the cutoff](#sec-waist-finite-spacing-supports) we can take $a_c<a_j\uparrow a$ with $a_j<a$ so that
+
+$$
+b_\tau(a_j)<z_j<a_j,\qquad
+\delta_j=m(a_j\tau)<\delta,\qquad
+\frac{\delta_j-m(z_j\tau)}{\tau}<\rho_z\le g .
+$$
+
+At each strict contact $z_j$ use the common launch construction at tolerance $\delta_j$. The gain can approach the displayed rate arbitrarily closely. Thus choose actual gain $G^{(j)}<g$ and count and angular rates within $1/j$ of their contact values. Now choose one periodic path with uniform deficit error below $\delta-\delta_j$, gain error below $g-G^{(j)}$ and the other two rate errors below $1/j$. By the triangle inequality each phase law satisfies the original tolerance and cap, and continuity gives convergence to $n(z),L(z)$.
+
+At $z=a$ use the single-gate endpoints $a_j$ for tighter tolerances $\delta_j\uparrow\delta$. Restrict both sampling and connections to $x_t,B_1x_t$ and the edge in both directions. Every adjacent pair cancels, so $G=0$ exactly on the entire period. It suffices to keep the deficit error below $\delta-\delta_j$ and let both charge errors vanish. This covers the whole boundary at $g=0$. Every phase law is stationary and hence obeys the original lower bounds. Conversely, recovery of each boundary point and upward closure give the same closed upper budget region.
