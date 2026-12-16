@@ -486,18 +486,25 @@ The full proof is checked by the Lean kernel.
 
 ### Whole-chart volume at the face-minimum cutoff
 
-**Manual derivation.** The local curves in [@thm-app-m-nyman-upper-face-minimum] and [@thm-app-m-nyman-contact-uniform-profile] agree for small positive $t$. For each such $t$, both characterize the same interval of $w$ for which an attaining reference has upper depth $1$. Their endpoints lie in the common parameter window by continuity. The growing-box comparison uses the fixed-reference minimizer from the same face interval.
+::: {.theorem #thm-app-m-nyman-face-minimum-chart-volume title="Full-chart profile at the face-minimum cutoff" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/FaceMinimumChartVolume.face_minimum_chart_volume_rate"}
+Fix the radial root. The curve $W_*$ and the closed face interval $[k-R,k+R]$ have the properties in [@thm-app-m-nyman-upper-face-minimum]. Write $d=w-W_*(t)$ and $e=t+|w-k|$. Let $E_m$ be the value at the unique interior minimizer of the fixed-reference face energy on the closed interval, and let $V^{\rm chart}_{t,w}$ be the signed-chart disagreement volume at the strict cutoff $Q+t^2E_m+t^4d^2\ell$.
 
-For fixed $\ell$, define $s=\sqrt{E_m+t^2d^2\ell}$. Above contact, $E_m/d^2=a+O(t+|w-k|)$, so $s$ is eventually positive, $s/d\to\sqrt a$, and $s\to0$. The cutoff $Q+t^2s^2$ equals $Q+t^2E_m+t^4d^2\ell$, and both descriptions use the same two signed gates. The offset $d/s$ tends to the saturation point $1/\sqrt a=\sqrt{1/H+1/D}$. Continuity of the profile there and its value $32k/(3G_0\sqrt H)$ give
-
+Set $b=E_m/d^2+t^2\ell$ and define
 $$
-\frac{V^{\rm chart}_{t,w}}{td^3}
-=
-\left(\frac{s}{d}\right)^3\frac{V^{\rm chart}_{t,w}}{ts^3}
-\longrightarrow \frac{32k a^{3/2}}{3G_0\sqrt H}.
+F(b)=\frac{32k b^{3/2}}{3G_0\sqrt H}
+      -\frac{16k\bigl(\max(0,b-a)\bigr)^{3/2}}{3G_0\sqrt{H+D}} .
 $$
+One window $0<t<\delta$, $|w-k|<\delta$, $d>0$ and constants $C,K\ge0$ work for all attaining references and all real $\ell$. If $0<b\le H$, then
+$$
+\left|\frac{V^{\rm chart}_{t,w}}{td^3}-F(b)\right|
+\le C b^{3/2}(e+d\sqrt b).
+$$
+If $|\ell|t^2\le e$, then $0<b\le H$ and the difference from $F(a)=32k a^{3/2}/(3G_0\sqrt H)$ is at most $Ke$.
+:::
 
-The limit is uniform over attaining references for each fixed cutoff. In particular, $eV^{\rm chart}_{t,w}/(t^4d^3)$ diverges since $e\ge t$. The coefficient of the growing box describes its local contribution. The dependence of the next full-chart term on the approach to contact and on $\ell$ requires a higher-order estimate.
+The two local contact curves agree for small positive $t$ because both give the boundary of the same set of $w$ for which the attained upper depth equals $1$. Set $s=d\sqrt b$. The cutoff $Q+t^2s^2$ agrees exactly with the face-minimum cutoff. The centered finite-scale estimate at offset $d/s=1/\sqrt b$ becomes an estimate for $V^{\rm chart}_{t,w}/(td^3)$ after multiplication by $b^{3/2}$. For $b\le a$, this offset is on the plateau. For $a<b\le H$, it is between $1/\sqrt H$ and the plateau endpoint, so the omitted ellipse cap lies on the side $v<0$ and its exact deficit gives the second term of $F$. When $b>H$, the cap can contain points with $v>0$ and requires the positive-weight correction below. When $|\ell|t^2\le e$, the face-value estimate gives $b-a=O(e)$, while $d=O(e)$. The plateau term varies by $O(e)$ and the cap term is $O(e^{3/2})$.
+
+For fixed $\ell$ and sufficiently small positive $t$, $|\ell|t^2\le t\le e$, so the fixed-cutoff limit follows. The box coefficient describes the local contribution. For fixed $\ell$, the full-chart ratio $eV^{\rm chart}_{t,w}/(t^4d^3)$ diverges since $e\ge t$. The finite-scale comparison controls the first full-chart remainder in magnitude. Its first coefficient and its dependence on the approach to contact and on $\ell$ require a higher-order comparison.
 
 ## The deficit before saturation
 

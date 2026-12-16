@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "80454b9b97c42a070ec4c1ce0baa69e96d698c21",
-  "pinned_at": "2026-12-16T10:23:12Z",
+  "commit": "930f5dc4be63717284eb751a511d44da4f301d39",
+  "pinned_at": "2026-12-16T11:41:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3620,6 +3620,19 @@
       "statement_id": "sha256:26ead8fdaeb16f227c89d9f72be0d7107d41bf0cafa5b78a712f6fdc749aabf1",
       "line": 588,
       "signature": "theorem moving_cap_angular_threshold_shift : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/FaceMinimumChartVolume.face_minimum_chart_volume_rate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/FaceMinimumChartVolume",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.FaceMinimumChartVolume.face_minimum_chart_volume_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:7c9dc9f809a1885a873348adb2d9f6f69dbfd9422881dca0318cf4f362a862de",
+      "line": 143,
+      "signature": "theorem face_minimum_chart_volume_rate : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
