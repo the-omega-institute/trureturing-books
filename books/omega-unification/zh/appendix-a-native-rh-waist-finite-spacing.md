@@ -546,4 +546,4 @@ $$
 $$
 \limsup_{\tau\downarrow0}\frac{h}{\tau}\le\frac{a_0}{r_*}.
 $$
-合法门轨道能否达到该标量误差仍是开放问题。
+在预定网格上，实际的最小间距约束为 $h\lceil\tau/h\rceil$。特别是 $h<\tau$ 时，由[单门视窗的误差界](appendix-a-native-rh-waist-length-optimum.md#sec-waist-minimum-gate-spacing)，充分小的 $h$ 下误差至少为 $d_{2h}>d_h$。

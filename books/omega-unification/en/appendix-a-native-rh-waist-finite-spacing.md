@@ -547,4 +547,4 @@ Consequently every periodic grid law has error at least $d_h$ for small $h$. For
 $$
 \limsup_{\tau\downarrow0}\frac{h}{\tau}\le\frac{a_0}{r_*}.
 $$
-Attainment of the scalar error by legal gate paths remains open.
+On a prescribed grid the effective minimum gap is $h\lceil\tau/h\rceil$. In particular, when $h<\tau$ the [one-gate window bound](appendix-a-native-rh-waist-length-optimum.md#sec-waist-minimum-gate-spacing) gives error at least $d_{2h}>d_h$ for small $h$.
