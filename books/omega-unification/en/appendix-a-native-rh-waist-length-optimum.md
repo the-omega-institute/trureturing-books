@@ -2,7 +2,7 @@
 
 The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the entire joint budget region survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$. On this scale, constraining the mean delay in a convex hull of one- and two-letter laws gives the complete count and length budget for every finite spacing ratio. [Full spacing budget](#sec-waist-spacing-full-budget) At diverging spacing ratios with spacing below the tolerance scale, the half-turn curve gives a length formula with bounded remainder, and the count boundary acquires a logarithmic cost. [Diverging spacing ratios](#sec-waist-spacing-diverging) When the ratio of tolerance to minimum gate spacing tends to a finite limit, a six-gate word on a sign plane determines the onset of positive arc-length saving. [Onset of positive saving](#sec-waist-finite-tolerance-onset)
 
-Near the onset, integrals of the target curvature give the exact trade-off between gate count and arc length at fixed tolerance. [Joint boundary at fixed tolerance](#sec-waist-finite-tolerance-budget)
+Near the onset, integrals of the target curvature give the exact trade-off between gate count and arc length at fixed tolerance. [Joint boundary at fixed tolerance](#sec-waist-finite-tolerance-budget) The fixed-spacing converse and the quadratic excess beyond its threshold are derived in the companion appendix. [Finite-spacing threshold](appendix-a-native-rh-waist-finite-spacing.md)
 
 ## The minimum {#sec-waist-length-optimum}
 
