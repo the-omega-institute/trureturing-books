@@ -405,7 +405,7 @@ Finally, mix near-minimizers at two prescribed gains in any fixed proportion and
 
 ## Recovery by a single periodic gate path {#sec-waist-finite-spacing-periodic-recovery}
 
-**ARGUED.** For every $g\ge0$ the [closed upper budget region](#sec-waist-finite-spacing-gain-cap) is unchanged if each feasible law is the uniform initial phase law of one deterministic periodic path. Each path uses one launch and legal original gates with gaps at least $\tau$. The integer launch can be guarded and of even norm. Each phase law is ergodic under real time translations. The constraint here is $G\le g$. The preceding result for prescribed positive gain concerns ordinary stationary laws.
+**ARGUED.** For every $g\ge0$ the [closed upper budget region](#sec-waist-finite-spacing-gain-cap) is unchanged if each feasible law is the uniform initial phase law of one deterministic periodic path. Each path uses one launch and legal original gates with gaps at least $\tau$. The integer launch can be guarded and of even norm. Each phase law is ergodic under real time translations. This section uses $G\le g$. The next section treats [exact periodic gain](#sec-waist-finite-spacing-exact-periodic-gain) for $0\le g\le\rho_b$.
 
 **A common launch.** Take $x_t=(t,1,-1-t)$ on the sign plane, with $0<t<T$ sufficiently close to $T$. Use unnormalized representatives for directions. The [two timings of the guarded six-gate word](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget) share four signed states. The [relative maps](#sec-waist-finite-spacing-third-gate) connect them by the reversible path
 

@@ -404,7 +404,7 @@ $$
 
 ## 用单条周期门轨道逼近边界 {#sec-waist-finite-spacing-periodic-recovery}
 
-**ARGUED.** 对每个 $g\ge0$，将可行律限制为单条确定性周期门轨道的均匀初相位律，所得[闭上预算区域](#sec-waist-finite-spacing-gain-cap)不变。每条轨道只用一个初始方向，所有门均为合法原生门，间距至少为 $\tau$。整数模型可取满足守卫的偶范数初始方向。每个这样的相位律对实时间平移都是遍历的。这里约束为 $G\le g$。指定正增益的结论仍限于上一节的普通平稳律。
+**ARGUED.** 对每个 $g\ge0$，将可行律限制为单条确定性周期门轨道的均匀初相位律，所得[闭上预算区域](#sec-waist-finite-spacing-gain-cap)不变。每条轨道只用一个初始方向，所有门均为合法原生门，间距至少为 $\tau$。整数模型可取满足守卫的偶范数初始方向。每个这样的相位律对实时间平移都是遍历的。本节采用约束 $G\le g$。下一节给出 $0\le g\le\rho_b$ 时的[精确周期增益](#sec-waist-finite-spacing-exact-periodic-gain)。
 
 **共同的初始方向。** 取符号平面上的 $x_t=(t,1,-1-t)$，其中 $0<t<T$ 且 $t$ 充分接近 $T$。以下用未归一化向量表示方向。[受守卫六门字的两种定时](appendix-a-native-rh-waist-length-optimum.md#sec-waist-finite-tolerance-budget)共用四个有符号状态。由[相对映射](#sec-waist-finite-spacing-third-gate)，这四个状态依次相连，每条边都可双向通行。
 
