@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "aa25cde71737aa6cb80c2edc7e4bf89acf0a8d1a",
-  "pinned_at": "2026-12-16T21:24:22Z",
+  "commit": "24b01d26c7cc4eaec4310a9c295dc4708861fbd3",
+  "pinned_at": "2026-12-16T23:43:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21130,6 +21130,45 @@
       "statement_id": "sha256:ae198e775ced1d604cc6c0c2262d04cf38998882c3eca1a11cffd32a9be37924",
       "line": 332,
       "signature": "theorem trotter_eq_of_cross_eq_zero (a b : Space) (n : ℕ) (hn : n ≠ 0) (hc : generator a b = 0) : (exp ((n : ℝ)⁻¹ • generator a) * exp ((n : ℝ)⁻¹ • generator b)) ^ n = exp (generator (a + b))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_dvd_of_eight_dvd_normSq": {
+      "module": "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality",
+      "name": "D5.S3.Geometry.Rotations.QuaternionRotationTwoIntegrality.two_dvd_of_eight_dvd_normSq",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec422c413f6ea6531bf39d7ab7093e96541639dfb34e42ceb0428e76a1f8776",
+      "line": 76,
+      "signature": "theorem two_dvd_of_eight_dvd_normSq {a b c d : ℤ} (h : 8 ∣ normSq a b c d) : 2 ∣ a ∧ 2 ∣ b ∧ 2 ∣ c ∧ 2 ∣ d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_col": {
+      "module": "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality",
+      "name": "D5.S3.Geometry.Rotations.QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_col",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec422c413f6ea6531bf39d7ab7093e96541639dfb34e42ceb0428e76a1f8776",
+      "line": 224,
+      "signature": "theorem two_pow_dvd_normSq_iff_col (a b c d : ℤ) (k : ℕ) (j : Fin 3) : 2 ^ k ∣ normSq a b c d ↔ ∀ i, 2 ^ k ∣ rotNum a b c d i j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_row": {
+      "module": "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality",
+      "name": "D5.S3.Geometry.Rotations.QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_row",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec422c413f6ea6531bf39d7ab7093e96541639dfb34e42ceb0428e76a1f8776",
+      "line": 216,
+      "signature": "theorem two_pow_dvd_normSq_iff_row (a b c d : ℤ) (k : ℕ) (i : Fin 3) : 2 ^ k ∣ normSq a b c d ↔ ∀ j, 2 ^ k ∣ rotNum a b c d i j",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -326,13 +326,36 @@ The maximum is reached at the obtuse angle with $\sin\theta=\kappa$.
 **Comparison with data (Literature).** Poh, Joshi, Cerè, Cabello and Kurtsiefer measured $S=2.82759\pm0.00051$ (*Phys. Rev. Lett.* **115**, 180408, 2015, [10.1103/PhysRevLett.115.180408](https://doi.org/10.1103/PhysRevLett.115.180408) ). Christensen, Liang, Brunner, Gisin and Kwiat measured $I_{18}=0.126\pm0.001$ (*Phys. Rev. X* **5**, 041052, 2015, [10.1103/PhysRevX.5.041052](https://doi.org/10.1103/PhysRevX.5.041052) ). Under the assumption above, the four readings are constrained as follows.
 
 - Reading 1: for $C\le12$, $S\le14/5$, which is $54$ standard deviations below the measurement; for $C\ge13$, CHSH no longer constrains it. For $C\le40$, $I_{18}\ge0.1339$, which is more than $7$ standard deviations above it; the excess is $14$ at $C=29$ and $129$ at $C=13$. This reading therefore requires $c_{\max}\ge41$, and the values $C=13$ and $C=29$ used as examples in this section are arithmetic examples only.
-- Reading 2: $M\le12$ is excluded, since the minimum at $M=12$ lies $5$ standard deviations above the measurement. $M=13,14,15$ are not excluded. If $M$ is taken to be the horizon $M_\Omega$, the integer horizons $13,14,15$ that [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) obtains by intersecting the depth range with the register range fall in this band. A measurement of $I_n<0.0989$ would exclude $M\le16$.
+- Reading 2: $M\le12$ is excluded, since the minimum at $M=12$ lies $5$ standard deviations above the measurement. Without noise, $M=13,14,15$ are not excluded; with the visibility reported in the paper, they differ by $4.0$ to $5.7$ standard deviations (see below). If $M$ is taken to be the horizon $M_\Omega$, the integer horizons $13,14,15$ that [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) obtains by intersecting the depth range with the register range fall in this band. A measurement of $I_n<0.0989$ would exclude $M\le16$.
 - Reading 3: not constrained.
-- Reading 4: layer three is excluded, since the minimum over the vertex directions lies $51$ standard deviations above the measurement and the minimum over the barycentric directions $10$. Layer four is not excluded. So the three-layer cutoff of [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) cannot be read as a limit on the measurement directions of a laboratory.
+- Reading 4: layer three is excluded, since the minimum over the vertex directions lies $51$ standard deviations above the measurement and the minimum over the barycentric directions $10$. Layer four is not excluded; with the visibility included, the vertex directions of layer four differ by $3.3$ standard deviations (see below). So the three-layer cutoff of [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) cannot be read as a limit on the measurement directions of a laboratory.
 
-The measured value lies near the minimum of reading 2 at $M=13$, but this is no support for that reading. White noise at visibility $V$ gives $I_n\approx n(1-V)+V\pi^2/(8n)$. Minimizing over $n$, the lowest measurable $I_n$ is about $\pi\sqrt{V(1-V)/2}$ (manual derivation). The experiment reports a visibility of about $0.997$, for which this value is about $0.12$.
+**Including the visibility (manual derivation; the data are Literature).** The comparison above does not include the noise of the apparatus. $I_n$ is a linear combination of $2n$ correlations whose constant terms sum to $n$. So when every correlation is multiplied by the same visibility $V$, every choice of angles gives
 
-**Replay.** In the [exact replay](https://github.com/the-omega-institute/trureturing-experiments/tree/4c1d8dc9aa44cfdf5d02c2f14874dbf9ea32d7fe/experiments/ch39-omega-research/replay/ch39-background-free-records) , `chain_vectors.py` gives the chained values of reading 1, `chain_rays.py` the chained values of reading 2, `chain_circle.py` reading 3, `chsh_window.py` the CHSH ladder of reading 2, `chsh_directions.py` the largest CHSH values of reading 1 in three dimensions, and `chain_split4.py` reading 4.
+$$
+I_n(V)=n(1-V)+V\,I_n(1).
+$$
+
+Take the ideal quantum value $I_n(1)=n\,(1-\cos\frac{\pi}{2n})\approx\pi^2/(8n)$ and minimize over $n$. The lowest measurable $I_n$ is then about $\pi\sqrt{V(1-V)/2}$. Christensen et al. report an interference visibility of $0.997\pm0.0005$ in all bases, for which this value is about $0.12$. So the fact that the measured value lies near the minimum of reading 2 at $M=13$ is no support for that reading. Table III in Appendix C of the same paper lists $I_n$ for $n=2$ to $45$. Quantum mechanics with white noise has the single parameter $V$. A fit to these $44$ points gives $1-V=0.00339$ with $\chi^2=37.3$, consistent with the reported visibility.
+
+If the ideal minimum of a reading is at least $g$, the data require $1-V\le(I_n-g)/(n-g)$ for every $n$. The tightest $n$ gives the visibility $V_{\min}$ that the reading needs. Comparing it with the reported $0.997\pm0.0005$, and including the uncertainty of $I_n$, gives the number of standard deviations between them.
+
+| Reading | $g$ | $V_{\min}$ | Standard deviations |
+| :--- | :--- | :--- | :--- |
+| Reading 2, $M=13$ | $21/170$ | $0.99985$ | $5.7$ |
+| Reading 2, $M=14$ | $3767/33490$ | $0.99929$ | $4.5$ |
+| Reading 2, $M=15$ | $12/113$ | $0.99902$ | $4.0$ |
+| Reading 2, $M=16$ | $5743/58082$ | $0.99870$ | $3.4$ |
+| Reading 2, $M=19$ | $15/181$ | $0.99806$ | $2.1$ |
+| Reading 2, $M=20$ | $10379/130325$ | $0.99794$ | $1.9$ |
+| Reading 1, one plane, $C=41$ (only $n=18$) | about $0.1066$ | $0.99890$ | $3.8$ |
+| Reading 4, layer four, vertex directions | about $0.0979$ | $0.99866$ | $3.3$ |
+| Reading 4, layer four, barycentric directions | about $0.0693$ | $0.99763$ | $1.2$ |
+| Reading 3, $M=13,14,15$ (only $n=18$) | about $0.0717$, $0.0707$, $0.0702$ | $0.99696$, $0.99691$, $0.99688$ | Not constrained: the needed visibility is below the reported value |
+
+So under the two assumptions below, reading 2 differs from the data by $4.0$ to $5.7$ standard deviations at $M=13,14,15$ and by $3.4$ at $M=16$, and falls below $2$ only from $M\ge20$. Reading 3 is still not constrained. This comparison uses two assumptions that the noise-free comparison above does not. First, the noise is isotropic in the measurement plane. The paper says the visibility is the same in all bases but does not list the bases used. If the in-plane correlation matrix has singular values $v_1\ge v_2$, there is the lower bound $I_n\ge n(1-v_1)+\tfrac{v_1+v_2}{2}\,g$, and the noise term contains the larger singular value. Second, the visibility is the value reported in the paper. Within a reading, the $I_n$ data give only an upper bound on $1-V$, so an independently measured visibility is needed. The relative angles $0$ and $\pi$ (parallel and crossed polarizers) correspond to the rays $[1:0]$ and $[0:1]$, which lie on the grid for every $M$, so the measurement of the visibility does not depend on the reading. The noise-free comparison above does not depend on them.
+
+**Replay.** In the [exact replay](https://github.com/the-omega-institute/trureturing-experiments/tree/cd5137d211477e3051416ff97bd1782644900a04/experiments/ch39-omega-research/replay/ch39-background-free-records) , `chain_vectors.py` gives the chained values of reading 1, `chain_rays.py` the chained values of reading 2, `chain_circle.py` reading 3, `chsh_window.py` the CHSH ladder of reading 2, `chsh_directions.py` the largest CHSH values of reading 1 in three dimensions, `chain_split4.py` reading 4, and `chain_visibility.py` the comparison that includes the visibility.
 :::
 
 We close this section by sealing all `RFOG` claims under our four-tier epistemic contract:
