@@ -329,6 +329,57 @@ For each attaining reference with $W>W_*(t)$, both face energies attain their mi
 Choose the sign of the sample's minimizing direction at $(r_F,r_F)$ so that its cosine relative to the reference direction is positive. The signed angular coordinate then lies inside the chart. The average of the two reflected energies is at least the reference-direction energy because the rotated diagonal separation is positive. One reflected value is below the cutoff and the other is strictly above. Both inequalities persist when the second scaled depth is moved inward by a sufficiently small positive amount, creating a feasible open patch within the prescribed neighborhood. The full proof is checked by the Lean kernel.
 :::
 
+## Reflected energies at the scale of the threshold difference
+
+Center the signed chart at the attained fixed-reference face minimum $m$. Write $d=w-W_*(t)>0$, $H=5A$, $a=HD/(H+D)$, and $G_0=\operatorname{jointSeparation}(\rho,(0,k,k))$. For the sample, take
+
+$$
+r=m+tdu,\qquad z=(r,r+t^2dv),\qquad \beta=tdb .
+$$
+
+Here $v\geq 0$ points inward from the upper cap face. The actual reflected angles are $\arcsin(t\beta)$ and $\pi-\arcsin(t\beta)$. Let $E_m$ denote the minimum of the normalized fixed-reference face energy, and let $Q$ denote the attained capped Hessian infimum.
+
+::: {.theorem #thm-app-m-nyman-reflected-face-energy-limit title="Uniform reflected energy limit on a fixed box" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedEnergyLimit.actual_reflected_face_limit"}
+There are a local contact curve $W_*$ and a closed face interval on which the fixed-reference face minimum is unique above contact. For every fixed $B>0$, uniformly over $|u|,|v|,|b|\leq B$, $v\geq 0$, and every attaining reference, subtract $Q+t^2E_m$ from the two Hessian values and divide by $t^4d^2$. As $(t,w)$ tends to $(0,k)$ with $t>0$ and $d>0$, the respective limits are
+
+$$
+(H+D)u^2-2av+G_0b^2-4kab,\qquad
+(H+D)u^2-2av+G_0b^2+4kab .
+$$
+
+The contact curve and the closed face interval can be fixed before choosing the box and error tolerance.
+
+:::
+
+The face derivative vanishes at $m$, so the leading tangential excess is quadratic. The sample derivative also vanishes at the actual interior reference $x$. The weighted displacement of $m$ from $x$ gives the limiting inward slope $-2a$ after division by $d$. Along the same samples, the mixed coefficient divided by $d$ tends to $-2ka$, and reflection reverses its contribution. Reversing the sign of the attaining reference direction preserves both Hessian values.
+
+A cutoff at $Q+t^2E_m+t^4d^2\ell$ meets this scale. The strict gates are therefore sensitive to errors near the two limiting thresholds.
+
+## Reflected disagreement volume in a bounded rescaled box
+
+::: {.theorem #thm-app-m-nyman-reflected-box-volume title="Fixed-box volume limit and error bound" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume.actual_reflected_box_volume"}
+Fix $B>0$ and the box $K_B=[-B,B]\times[0,B]\times[-B,B]$ in $(u,v,b)$. Use the cutoff $Q+t^2E_m+t^4d^2\ell$ with $\ell\in\mathbb R$. Let $V_{t,w}$ be the three-dimensional signed-chart volume of the disagreement restricted to the image of $K_B$. The absolute Jacobian of the sample map is $t^4d^3$.
+
+Write $C_B(s)=\min(B,\max(0,s))$ and
+
+$$
+c_\pm(u,b)=\frac{(H+D)u^2+G_0b^2\mp4kab-\ell}{2a}.
+$$
+
+Then $V_{t,w}/(t^4d^3)$ converges to
+
+$$
+\int_{[-B,B]^2}|C_B(c_+(u,b))-C_B(c_-(u,b))|\,du\,db .
+$$
+
+If the two normalized energy errors are at most $\eta$ on the box, the difference from this integral is at most $8B^2\eta/a$. The bound holds for every attaining reference and the same parameter window works for every $\ell$.
+
+:::
+
+At fixed $(u,b)$, the model gates take the portions of $[0,B]$ strictly above their respective $c_\pm$. Their disagreement length is the difference between the clipped thresholds in absolute value. A perturbation of one energy changes its gate only in a strip of width at most $\eta/a$ in $v$, since the model slope is $-2a$. The two strips over a base of area $4B^2$ give the stated bound. The result concerns fixed bounded boxes in the signed chart.
+
+A prescribed growth rate for the box width requires error control along that rate. The volume on the entire signed chart also depends on the region outside the box.
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
