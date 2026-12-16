@@ -529,7 +529,27 @@ If $|\ell|t^2\le e$, then $0<b\le H$ and the difference from $F(a)=32k a^{3/2}/(
 
 The two local contact curves agree for small positive $t$ because both give the boundary of the same set of $w$ for which the attained upper depth equals $1$. Set $s=d\sqrt b$. The cutoff $Q+t^2s^2$ agrees exactly with the face-minimum cutoff. The centered finite-scale estimate at offset $d/s=1/\sqrt b$ becomes an estimate for $V^{\rm chart}_{t,w}/(td^3)$ after multiplication by $b^{3/2}$. For $b\le a$, this offset is on the plateau. For $a<b\le H$, it is between $1/\sqrt H$ and the plateau endpoint, so the omitted ellipse cap lies on the side $v<0$ and its exact deficit gives the second term of $F$. When $b>H$, the cap can contain points with $v>0$ and requires the positive-weight correction below. When $|\ell|t^2\le e$, the face-value estimate gives $b-a=O(e)$, while $d=O(e)$. The plateau term varies by $O(e)$ and the cap term is $O(e^{3/2})$.
 
-For fixed $\ell$ and sufficiently small positive $t$, $|\ell|t^2\le t\le e$, so the fixed-cutoff limit follows. The box coefficient describes the local contribution. For fixed $\ell$, the full-chart ratio $eV^{\rm chart}_{t,w}/(t^4d^3)$ diverges since $e\ge t$. The finite-scale comparison controls the first full-chart remainder in magnitude. Its first coefficient and its dependence on the approach to contact and on $\ell$ require a higher-order comparison.
+For fixed $\ell$ and sufficiently small positive $t$, $|\ell|t^2\le t\le e$, so the fixed-cutoff limit follows. The box coefficient describes the local contribution. For fixed $\ell$, the full-chart ratio $eV^{\rm chart}_{t,w}/(t^4d^3)$ diverges since $e\ge t$. The finite-scale comparison controls the first full-chart remainder in magnitude. The remainder coefficient along a general approach to contact remains open.
+
+### Response to two cutoffs at a fixed reference
+
+::: {.theorem #thm-app-m-nyman-fixed-reference-response title="Whole-chart response at a fixed attaining reference" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference.moving_cap_fixed_reference_cutoff_response"}
+Fix the radial root and the local contact curve $W_*$ with $W_*(0)=k$. Use the common attainment window and the face interval $[k-R,k+R]$ above. For one above-contact pair $(t,w)$, take an attaining reference and let $E_m$ be its face energy at the unique interior minimizer on that closed interval. Write $d=w-W_*(t)>0$. For a cutoff parameter $\ell$, let $V(\ell)$ be the whole signed-chart disagreement volume at the strict cutoff $Q+t^2E_m+t^4d^2\ell$.
+
+For each fixed pair $\ell_1,\ell_2\in\mathbb R$,
+
+$$
+\frac{V(\ell_2)-V(\ell_1)}{t^3d^3}
+\longrightarrow
+\frac{16k\sqrt a}{G_0\sqrt H}(\ell_2-\ell_1)
+\qquad ((t,w)\to(0,k),\ t>0,\ d>0).
+$$
+
+For each positive error tolerance and each chosen pair, one window works for every attaining reference. Within each difference the reference and the face minimum are shared by both cutoffs.
+
+:::
+
+The two normalized depth levels differ by $t^2(\ell_2-\ell_1)$. The angular slice formula approximates the disagreement width at each cutoff by a weighted average of strict depth sublevels with the same angular correction. Subtracting the two averages gives a weighted shell between the levels. The corrected energy has radial derivative tending to $2r$ in the elliptic polar coordinates for $Hq_1^2+Dq_2^2$. The moving feasibility line tends to $q_1-q_2=1$, tangent to the ellipse at level $a$. Away from the tangency, the shell lies inside the feasible half-plane. The uniform bound for the clipped shell allows integration over all angles. The remaining angular comparison error is $O(d^2)$ in the normalization of the theorem.
 
 ## The deficit before saturation
 
