@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "fb567394a52801feff6e9f09f794ca0ff0d26b22",
-  "pinned_at": "2026-12-16T19:43:04Z",
+  "commit": "aa25cde71737aa6cb80c2edc7e4bf89acf0a8d1a",
+  "pinned_at": "2026-12-16T21:24:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3656,9 +3656,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecantRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SecantRate.moving_cap_fixed_reference_uniform_secant_rate",
       "kind": "theorem",
-      "statement_id": "sha256:ecea75c70692473955cbf4dda2d1267abace71e89906453ac6b5e5dda7247d8b",
-      "line": 617,
+      "statement_id": "sha256:b0f17049f1fb168f1d0a2b383f18cdd51dda8c529df43b6b3237d28b6c2077a9",
+      "line": 464,
       "signature": "theorem moving_cap_fixed_reference_uniform_secant_rate : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SingleCutoff.moving_cap_fixed_reference_single_cutoff_clipping": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SingleCutoff",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SingleCutoff.moving_cap_fixed_reference_single_cutoff_clipping",
+      "kind": "theorem",
+      "statement_id": "sha256:f5b456783f18038c83e9105ee0d67470bfd545f8f5e9336a8a81ed061362f131",
+      "line": 64,
+      "signature": "theorem moving_cap_fixed_reference_single_cutoff_clipping : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
