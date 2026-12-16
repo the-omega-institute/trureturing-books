@@ -208,6 +208,20 @@ If the estimate failed, a violating sequence would have a subsequence with disti
 The full proof is checked by the Lean kernel.
 :::
 
+::: {.theorem #thm-app-m-nyman-centered-finite-scale-rate title="Finite-scale error at and above the contact window" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchActiveRate.centered_finite_scale_comparison"}
+Use the radial root, weights, contact curve, disagreement set $E$, and profile $\Phi$ above. There are constants $C\ge0$ and $\delta>0$. If $0<t,s<\delta$, $|W-k|<\delta$, and $\kappa=(W-W_*(t))/s\ge-1$, every reference attaining the Hessian infimum satisfies
+$$
+\left|\frac{\operatorname{vol}(E)}{ts^3}-\Phi(\kappa)\right|
+\le C(t+s+|W-k|).
+$$
+:::
+
+::: proof
+Center the depth coordinates at the actual minimizer and scale them by $s$. The actual and model slices share a fixed bounded region. Completing the square turns the band near the model energy threshold into a circular annulus whose area is proportional to the band width. The region where the feasible cuts differ also lies in a band with a linear area bound. For sufficiently large positive relative offsets, both cuts lie outside the support. Compare the exact angular widths outside the two bands, use the uniform width bound inside them, and integrate over the depths. The full proof is checked by the Lean kernel.
+:::
+
+For $\kappa<-1$, the active-side estimate [@thm-app-m-nyman-active-finite-scale-rate] includes a factor of $-\kappa$, reflecting the smaller normal scale.
+
 ## The next term at large negative offsets
 
 When $L=-\ell$ and $\ell$ is large, the profile is concentrated near the cut. The quadratic energy along the cut determines the leading term, and the shift of the weight across each section contributes to its first correction.
