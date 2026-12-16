@@ -108,6 +108,16 @@ To apply the two mirrors one at a time by hand, open the full lab below:
 The full lab of Grover's two reflections: drag the initial state on mirror 2 to change $\theta$, change $N$, and apply the mirrors one at a time with ← →; the bars on the right are the success probabilities $\sin^2((2n+1)\theta)$ after each step ([@thm-grover-uniform-rotation]). The $\Omega(\sqrt{N})$ query lower bound is a literature result, not formalized in this book.
 :::
 
+For one marked item, the iterations can be replayed with rational numbers. Write the marked amplitude and each unmarked amplitude as $a/\sqrt N$ and $b/\sqrt N$, starting at $(a,b)=(1,1)$. Flip the sign of the marked amplitude and then reflect all amplitudes about their mean to obtain
+
+$$
+(a,b)\longmapsto
+\left(\frac{(N-2)a+2(N-1)b}{N},\;
+      \frac{-2a+(N-2)b}{N}\right).
+$$
+
+The success probability is $p_j=a_j^2/N$. Exact comparisons from the recurrence give $a_j^2+63b_j^2=64$ for $N=64$ at steps $0$ through $6$. Step $6$ has $p_6>996/1000$ and $p_5,p_7,p_{18}<p_6<p_{31}$. For $N=4096$, $p_{12}<15/100$.
+
 ## A fixed Grover schedule when the angle is uncertain {#sec-grover-angle-band}
 
 Suppose we must choose the iteration count before learning the precise initial angle. If the angle belongs to $[\theta_0-h,\theta_0+h]$, then $n$ ordinary Grover iterations turn that uncertainty interval into an angular interval of half-width $(2n+1)h$. A count that places the nominal state at the success peak can also spread the possible final states far enough to make a shorter count preferable.
