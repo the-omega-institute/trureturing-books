@@ -483,3 +483,68 @@ $$
 At each strict contact $z_j$ use the common launch construction at tolerance $\delta_j$. The gain can approach the displayed rate arbitrarily closely. Thus choose actual gain $G^{(j)}<g$ and count and angular rates within $1/j$ of their contact values. Now choose one periodic path with uniform deficit error below $\delta-\delta_j$, gain error below $g-G^{(j)}$ and the other two rate errors below $1/j$. By the triangle inequality each phase law satisfies the original tolerance and cap, and continuity gives convergence to $n(z),L(z)$.
 
 At $z=a$ use the single-gate endpoints $a_j$ for tighter tolerances $\delta_j\uparrow\delta$. Restrict both sampling and connections to $x_t,B_1x_t$ and the edge in both directions. Every adjacent pair cancels, so $G=0$ exactly on the entire period. It suffices to keep the deficit error below $\delta-\delta_j$ and let both charge errors vanish. This covers the whole boundary at $g=0$. Every phase law is stationary and hence obeys the original lower bounds. Conversely, recovery of each boundary point and upward closure give the same closed upper budget region.
+
+## Prescribing the gain of a periodic path {#sec-waist-finite-spacing-exact-periodic-gain}
+
+**ARGUED.** Keep the short horizon and the hypotheses just above the finite-spacing cutoff. For a prescribed gain $0\le g\le\rho_b$, let $v\in[b,a]$ satisfy $\rho_v=g$. The closed upper budget region at $G=g$ is
+$$
+[n(v),\infty)\times[L(v),\infty).
+$$
+It is the same for ordinary stationary laws and the uniform-phase laws of single deterministic legal periodic paths. Each path in the approximating sequence has gain exactly $g$. The result holds for real launches and guarded even-norm integer launches. In particular the infimum at every gate price $\lambda\ge0$ is $L(v)+\lambda n(v)$.
+
+At lag $v\tau$ the error and two-gate bounds give
+$$
+vu'(v\tau)-g\le D_v\le v(d+g)-g .
+$$
+Thus $d\ge u'(v\tau)-g$. Adding the cycle bounds $p\ge g/(2T)$ and $e\ge g/C$ to $n=d+p$ and $L=Pd+e$ gives $n\ge n(v)$ and $L\ge L(v)$, using $1/C=P(1-1/Q)$. These bounds pass separately to the closure. At $g=0$ the [single-edge recovery](#sec-waist-finite-spacing-periodic-recovery) gives the corner and has zero gain on each period.
+
+For $g>0$ choose $a_j\uparrow a$ with $a_c<a_j<a$. Set $b_j=b_\tau(a_j)$, $\delta_j=m(a_j\tau)$, and $\rho_z^{(j)}=(\delta_j-m(z\tau))/\tau$. By the [local cutoff derivative](#sec-waist-finite-spacing-supports), $b_j<b$ for large $j$. The cutoff gain strictly increases when the tolerance is tightened in this range.
+$$
+\rho_{b_j}^{(j)}=\min_{2<s\le13/4}
+\frac{I_\tau(b_j,s)}{k(s-2)}>\min_{2<s\le13/4}
+\frac{I_\tau(b,s)}{k(s-2)}=\rho_b .
+$$
+At any $s$ in this range the numerator strictly decreases in its first argument below two. Evaluate the two quotients at a minimizing lag for $b_j$. The quotient diverges at two, so that lag exists. This argument also gives strict gain room when $g=\rho_b$.
+
+Write $\eta_j=\delta-\delta_j$. Choose $\epsilon_j>0$ such that
+$$
+\epsilon_j<\min\{1/j,\ \rho_{b_j}^{(j)}-g,\ g\tau\eta_j/(8H)\}.
+$$
+The strictly decreasing gain curve for $\delta_j$ has an interior contact $z_j$ with $\rho_{z_j}^{(j)}=g+\epsilon_j/2$. The identity for $m(z_j\tau)$ implies $z_j\to v$. Use the [common-launch construction](#sec-waist-finite-spacing-periodic-recovery) at $z_j$ and tolerance $\delta_j$. Choose its gain within $\epsilon_j/4$ of the contact gain and its two costs within $1/j$ of the contact costs. On the same four-state graph, periodize with an additional gain error less than $\epsilon_j/4$, each cost error less than $1/j$, and uniform deficit error less than $\eta_j/4$. If $G_j,F_j$ are the gain rate and deficit of the resulting period, then
+$$
+g<G_j<g+\epsilon_j,\qquad
+\sup_{0\le x\le H}|F_j(x)-u(x)|\le\delta_j+\eta_j/4 .
+$$
+
+Stretch every duration by $s_j=G_j/g>1$. The word and launch are unchanged, all gaps exceed $\tau$, and each rate is divided by $s_j$. Under uniform phase the new deficit is $F_j(x/s_j)$. The crossing-count bound makes $F_j$ $2/\tau$-Lipschitz, so the added uniform error is at most
+$$
+\frac{2H}{\tau}\frac{G_j-g}{G_j}<\eta_j/4 .
+$$
+Each law therefore has exact gain $g$ and strict tolerance. Since $s_j\to1$, the two costs tend to $n(v),L(v)$. Taking upper budgets completes the proof.
+
+## Timing periodic paths on a clock grid {#sec-waist-finite-spacing-clock-grid}
+
+**ARGUED.** A period can be placed on a sufficiently fine grid that divides its duration, preserving all three rates and satisfying the same tolerance and spacing. On any sequence of prescribed grids with steps tending to zero, the two optimal rates remain approachable with gain at most $g$ and tending to $g$. For guarded integer launches, if the steps $h$ satisfy $gh\in\mathbb Q$, the gain can be made exactly $g$ on the entire sufficiently fine tail. This compatibility is necessary for exact gain on an integer-launch periodic grid path.
+
+Fix a period of duration $P_0$ with $M_0$ gates, strict tolerance and every cyclic gap strictly above $\tau$. At positive $g$ the stretch just proved gives both margins. At zero gain, take the single-edge recovery with strict tolerance and stretch by a factor slightly above one. Zero gain stays exact and the deficit changes arbitrarily little by the same Lipschitz estimate. Along the sequence let these extra stretch factors tend to one. Put the time origin inside a holding interval at the launch.
+
+For $h=P_0/N_0$ round each gate time to a nearest tick. At most $h$ is lost from any gap, including the cyclic gap, so for small enough $h$ the spacing holds and the ordered word is preserved. The phase coupling disagrees only on intervals swept by the moved gates, of total length at most $M_0h/2$. Applying the union bound to the two observation times and using the deficit range $[0,2]$ bounds the uniform error by $2M_0h/P_0$. The period and its gate, angle, and gain totals are unchanged.
+
+For a prescribed step $h$, first extend the duration to $P_h=h\lceil P_0/h\rceil$ by stretching, and then round. The added uniform error is at most $2Hh/(\tau P_0)+2M_0h/P_h$. It fits the strict tolerance for all sufficiently small $h$. All three rates are multiplied by $P_0/P_h$, which tends to one. Along a sequence of meshes tending to zero, keep each fixed period until the meshes meet the margins for the next chosen approximant. This gives the stated limiting costs and gains.
+
+For a guarded launch the norm-squared of an integer vertex is a fixed positive integer. Dot products before normalization are integers, so the cyclic gain total $W$ is rational. A period of $N_0$ ticks with gain $g$ has $gh=W/N_0$. Conversely, for a fixed exact positive-gain guarded period and a compatible step, $P_0/h=W/(gh)$ is rational. Repeat the period a number of times equal to that ratio's denominator. The longer period fits the grid and preserves the normalized law before rounding. The gap and tolerance margins remain available because the number of gates and duration grow by the same factor in the coupling bound. Rounding preserves exact $g$. The same choice of increasingly accurate approximants gives the asserted tail. At $g=0$ every small mesh already yields exact gain by stretching and rounding.
+
+**Error forced by the grid.** With phase uniform on the full time circle, the lag $(k+\theta)h$, for integer $k$ and $0\le\theta<1$, has expected deficit equal to the interpolation of the deficits at $kh$ and $(k+1)h$. Indeed the phase has a uniform tick index and an independent uniform offset within that tick. The second observation has advance $k$ or $k+1$ with probabilities $1-\theta$ and $\theta$. The deficit is therefore affine between knots and vanishes at zero.
+
+Even with arbitrary knot values, the best uniform approximation error on $[0,H]$ among such functions is $d_h$ for all sufficiently small $h$. On the first cell this is the [minimum-spacing affine error](appendix-a-native-rh-waist-length-optimum.md#sec-waist-minimum-gate-spacing). Its optimal line has endpoint $u(h)+d_h$, and
+$$
+d_h=\max_{0\le x\le h}\frac{h u(x)-x u(h)}{h+x}
+   =\kappa r_*h+O(h^2),\qquad r_*e^{r_*}=e^{-1},\quad r_*>0 .
+$$
+For later cells use the chords of $u$ shifted up by $d_h$ to match that first endpoint. For a cell of length at most $h$, the unshifted chord gap lies between zero and $h^2\sup(-u'')/8$, by comparison with a parabola vanishing at its endpoints. Near zero and beyond the first cell, $-u''=m'(x)/x\le2\kappa/h$. Away from zero the curvature is bounded. On a last partial cell use the chord to $H$ and extend its line to the next knot. Thus every later gap is at most $\kappa h/4+O(h^2)<2d_h$. The strict inequality uses $r_*>1/8$. The shifted chords have uniform error at most $d_h$, proving the scalar optimum.
+
+Consequently every periodic grid law has error at least $d_h$ for small $h$. For $\tau\downarrow0$ with $\delta=m(a\tau)$ and $a\to a_0>0$, feasibility forces $h\to0$. If $h$ stays bounded below, all deficits are linear through zero on a common initial interval, where strict concavity of $u$ gives a fixed positive error floor. Since $\delta/\tau\to\kappa a_0$, any feasible sequence satisfies
+$$
+\limsup_{\tau\downarrow0}\frac{h}{\tau}\le\frac{a_0}{r_*}.
+$$
+Attainment of the scalar error by legal gate paths remains open.
