@@ -274,6 +274,25 @@ Center the depths at the actual minimizer and write the tangent displacement as 
 
 **Manual derivation.** Along paths with $\ell\to\infty$ and $\ell^4(t+d+s)\to0$, the volume error is $o(\ell^{-5})$. Subtracting the same linear and cubic terms from the normalized volume and multiplying by $\ell^5$ therefore gives the coefficient in [@thm-app-m-nyman-contact-active-quintic]. For example, $d=t$ and $s=t^{1+\beta}$ with $0<\beta<1/4$ satisfy the path condition.
 
+## The even energy on the upper cap face
+
+For a fixed scaled reference depth $x$ and an upper-face sample $(r,r)$, let $E_{\mathrm{face}}(r)$ be the normalized excess of the sample in the reference direction. This energy includes the change in the minimizing direction between the two depths.
+
+::: {.theorem #thm-app-m-nyman-upper-face-minimum title="The local upper-face minimum above contact" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/UpperFaceMinimum.moving_cap_upper_face_minimum"}
+Fix the radial root and weights $H=5A$ and $D$ above. There are $R,\delta>0$, $C\ge 0$, and a local contact curve $W_*$ with $W_*(0)=k$ that is $C^2$ at zero. For $0<t<\delta$ and $|W-k|<\delta$, the capped Hessian infimum is attained. All attaining pairs share the same scaled depth $x$, and their upper restored depth equals $1$ exactly when $W\le W_*(t)$. If $d=W-W_*(t)>0$, then $E_{\mathrm{face}}$ has a unique minimizer $r_*$ in $(k-R,k+R)$ over the closed interval $[k-R,k+R]$. It satisfies
+$$
+\left|r_*-\frac{Hx_1+Dx_2}{H+D}\right|\le C(t+|W-k|)d,
+\qquad
+\left|\frac{E_{\mathrm{face}}(r_*)}{d^2}-\frac{HD}{H+D}\right|\le C(t+|W-k|).
+$$
+:::
+
+::: proof
+At the reference depth, the reduced energy is stationary and the squared change of direction has zero first derivative. Along the face the derivative is strictly increasing, with a zero between $x_1$ and $x_2$. Comparing this derivative with the quadratic derivative gives the displacement estimate. Comparing the energies at the true minimum and the quadratic projection gives the value estimate after substituting the relative bound on $x_2-x_1$. The full proof is checked by the Lean kernel.
+:::
+
+The strict even sublevel at excess $s^2$ meets this local face precisely when $s^2>E_{\mathrm{face}}(r_*)$. At equality the minimizing point has energy equal to the cutoff. The exact reflected angular slices also contain a mixed term. The cutoff here concerns the energy in the fixed reference direction.
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
