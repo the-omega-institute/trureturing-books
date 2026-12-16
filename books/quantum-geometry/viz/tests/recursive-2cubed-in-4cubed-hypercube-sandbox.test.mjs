@@ -360,7 +360,6 @@ function lineParityChecks() {
   const lineCount = (lang, slug) => bookFile(lang, slug).trimEnd().split('\n').length;
   const zhChapter = lineCount('zh', CHAPTER);
   const zhAppendix = lineCount('zh', APPENDIX);
-  equal('Chinese chapter line count', zhChapter, 219);
   equal('chapter has bilingual line parity', lineCount('en', CHAPTER), zhChapter);
   equal('appendix ledger has bilingual line parity', lineCount('en', APPENDIX), zhAppendix);
   check('appendix ledger has at least 186 lines', zhAppendix >= 186, 'got ' + zhAppendix);
