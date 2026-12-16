@@ -630,7 +630,9 @@ $$
 
 非线性变换还能用这个符号吗？令 $n_j=c_j^\dagger c_j$。在 $n_2=0,1$ 两块上分别计算，偶酉矩阵 $e^{i\pi n_1 n_2}$ 把 $c_1$ 共轭为 $(1-2n_2)c_1$。一次变成了三次，过滤已不保持。
 
-若冻结链，要求物质生成元本身分开，可以改看任意酉变换都保持的谱。零频会使基态简并，正频则让两个占据态在实时间迹中成对抵消。[H.5](appendix-h-h16-quadratic-factor.md#sec-ou-apph-h16-factor-test) 用总谱隙限定抵消的最迟时刻，证明在所有有限开长方盒上，$g>0$、$|t|\le\Delta/6144$ 时基态唯一，迹到那时仍不为零。该处还给出依赖盒子的范围，并说明为何随链变化的非线性变换须另算电项。
+冻结链后可看酉变换保持的谱。零频使基态简并，正频使两个占据态在实时间迹中成对抵消。[H.5.1](appendix-h-h16-quadratic-factor.md#sec-ou-apph-h16-factor-test) 用物质总隙限定抵消的最迟时刻。在所有有限开长方盒上，$g>0$、$|t|\le\Delta/6144$ 时，基态唯一且迹到那时仍非零。该处还给出依赖盒子的两个闭区间。
+
+若链也参与运动，电项会微分酉变换。设 $u>0$，轻模二次项可随链而变，余项只作用于链与镜像。在同一跃迁范围内，[H.5.2](appendix-h-h16-quadratic-factor.md#thm-ou-apph-h16-joint-quadratic) 用任意斜率的测试截面证明，这种分解将迫使冻结物质也分解，故投影前即使光滑的逐点酉变换非线性也做不到。[只测 Gauss 态](appendix-h-h16-quadratic-factor.md#thm-ou-apph-h16-gauss-occupation)时，固定轻模占据数却能使等式成立。
 
 ## H.4.9 比较的范围与出处 {#sec-ou-apph-h16-common-references}
 

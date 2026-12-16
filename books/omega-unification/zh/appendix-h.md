@@ -6,7 +6,7 @@
 - **有限温转移谱辨识与欧氏反射正性（[H.2](appendix-a-transfer-spectrum.md)）**：给出正定厄米时间转移矩阵的非零频反射偶部谱辨识、能级回路误差界、零温单带自由费米气体 $W_2$ 均方误差与 $W_\infty$ 分位误差分离、占据带能差功率反例、原生 Pell 链反射正性与实际位置 OS 障碍、[第十一章](ch11-induced-gravity-and-dark-energy.md)四谱引力截止送入[第十二章](ch12-shared-arithmetic-clock.md)共同算术钟时的效率和斜率门槛，以及三荷共同酉输运、局部质量全频交换与单态轻中微子 CP 窗口等十九站壳层转移谱延伸证书。
 - **镜像壁的欧氏时间格（[H.3](appendix-h-h16-euclidean-regulator.md)）**。从[第七章](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability)的相互作用出发，直接构造转移算子，区分热反射正性、固定链权重与外尔测度。
 - **镜像壁与轻模的共同源（[H.4](appendix-h-h16-common-sources.md)）。** 保留独立插入，检验轻模能否从壁上分出，并追问规范特征标平凡时零模由谁补齐。
-- **冻结链上的独立二次因子（[H.5](appendix-h-h16-quadratic-factor.md)）。** 回到原等时算符，用总谱隙和实时间迹检验任意酉变换。
+- **镜像壁的独立二次因子（[H.5](appendix-h-h16-quadratic-factor.md)）。** 冻结链时用物质总隙与实时间迹检验任意酉变换。链参与运动时，电能迫使投影前的分解通过同一检验。只在 Gauss 态上要求相等则可固定轻模占据数。
 
 > **关联拆分**：与十九站高斯壳相关的键流反演与逐站四次连通矩独立编入 [附录 A.14](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)，十九站四次作用的静态源标定归入 [附录 A.2](appendix-a-shell-projection.md#sec-ou-appa-quartic-static-exchange)（[H.2](appendix-a-transfer-spectrum.md) 保留对应原锚点跳转）。
 
@@ -18,6 +18,6 @@
 | **H.2** | [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md) | 自由费米气体 $W_2/W_\infty$ 分位误差、正定转移矩阵谱线与能级回路辨识、原生 Pell 链反射正性与位置 OS 障碍、四谱引力截止的钟效率／斜率界、双臂倒数谱对与占据带能差功率反例 | [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)、[第十一章](ch11-induced-gravity-and-dark-energy.md)、[第十二章](ch12-shared-arithmetic-clock.md)、[附录 A.3](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)；欧氏 QFT 反射正性、热 Matsubara 谱函数与单带费米流体响应 |
 | **H.3** | [十六槽镜像壁与外尔行列式线](appendix-h-h16-euclidean-regulator.md) | 反射粘合、迹范数极限、单点负权重与所有自旋结构的中心荷障碍 | [§7.3.1](ch07-chiral-three-generations.md#sec-ch07-rough-measure)、[§7.3.4](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability) 与[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection) |
 | **H.4** | [共同源与外尔轻模](appendix-h-h16-common-sources.md) | 两种分解下的全源乘积分类、辅助高斯因子、体积元与回路、条件性物种 Ward 障碍及物理 CAR 检验 | [H.3 的测度问题](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl) 与[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection) |
-| **H.5** | [冻结链上的二次因子障碍](appendix-h-h16-quadratic-factor.md) | 迹零点、两种跃迁范围与有限体积范数下界 | [原等时 CAR](appendix-h-h16-common-sources.md#sec-ou-apph-h16-car) 与[§7.3.4](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability) |
+| **H.5** | [冻结链与动力学链上的二次因子障碍](appendix-h-h16-quadratic-factor.md) | 迹零点、两个跃迁范围、冻结链的有限体积范数下界、电项交换子与 [Gauss 态上的等式](appendix-h-h16-quadratic-factor.md#thm-ou-apph-h16-gauss-occupation) | [原等时 CAR](appendix-h-h16-common-sources.md#sec-ou-apph-h16-car)、[§7.3.4](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability) 与[第二问](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection) |
 
 与引力相关的诱导牛顿常数、热核紫外抵消与暗能量真空歧义，请对照 [第十一章](ch11-induced-gravity-and-dark-energy.md) 与 [附录 F](appendix-f.md)。

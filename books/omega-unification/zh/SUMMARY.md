@@ -289,7 +289,7 @@
       - [单态提升中四条质量极点的门槛](appendix-h-light-spectrum-cp-window.md)
   - [H.3 十六槽镜像壁的欧氏正则化与外尔行列式线障碍](appendix-h-h16-euclidean-regulator.md)
   - [H.4 十六槽镜像壁与外尔轻模能否共用一套源？](appendix-h-h16-common-sources.md)
-  - [H.5 冻结链上的十六槽镜像壁能否分出独立二次因子？](appendix-h-h16-quadratic-factor.md)
+  - [H.5 十六槽镜像壁在冻结链与动力学链上能否分出独立二次因子？](appendix-h-h16-quadratic-factor.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
     - [I.1.1 Theta 链的公共前因子与绝对尺度](appendix-i-common-prefactor-composites.md)
