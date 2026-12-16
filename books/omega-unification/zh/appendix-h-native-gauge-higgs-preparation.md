@@ -202,7 +202,7 @@ $$
 
 这里 $K_M$ 是响应系数，和带状态、地址自变量的核分开使用。下文证明中给出统一的解析半径 $R$。
 
-::: {.theorem #thm-ou-apph-native-gauge-higgs-preparation title="持续零点标记与谱希格斯响应" status="written-proof" proof="pf-ou-apph-native-gauge-higgs-preparation" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.7.3, persistent zero marks and the spectral Higgs response"}
+::: {.theorem #thm-ou-apph-native-gauge-higgs-preparation title="持续零点标记与谱希格斯响应" status="written-proof" proof="pf-ou-apph-native-gauge-higgs-preparation" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.7.3, persistent zero marks and the spectral Higgs response" request="https://github.com/the-omega-institute/trureturing-requests/issues/2218"}
 在 H.7.1 与 H.7.2 的两种制备下，对全部出现项上处处正的任意先验、任意有限正增益和任意固定 $\rho>0$，两律在指令时刻有相同的带符号逐地址单边律，且 $\mathbb E X=\mathbb E_0 X=3/4$。但
 
 $$

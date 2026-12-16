@@ -202,7 +202,7 @@ $$
 
 The response prefactor $K_M$ is distinct from the kernels with state and address arguments. The proof gives a common analytic radius $R$.
 
-::: {.theorem #thm-ou-apph-native-gauge-higgs-preparation title="Persistent zero marks and the spectral Higgs response" status="written-proof" proof="pf-ou-apph-native-gauge-higgs-preparation" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.7.3, persistent zero marks and the spectral Higgs response"}
+::: {.theorem #thm-ou-apph-native-gauge-higgs-preparation title="Persistent zero marks and the spectral Higgs response" status="written-proof" proof="pf-ou-apph-native-gauge-higgs-preparation" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.7.3, persistent zero marks and the spectral Higgs response" request="https://github.com/the-omega-institute/trureturing-requests/issues/2218"}
 For the two preparations of H.7.1 and H.7.2, take any strictly positive prior on all occurrences, any finite positive gain and any fixed $\rho>0$. At instruction epochs the signed addressed one-edge laws agree and $\mathbb E X=\mathbb E_0 X=3/4$. Yet
 
 $$
