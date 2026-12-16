@@ -53,6 +53,8 @@
 
 **同一筛选在算符空间中的含义。** 在单比特标准 $Z$ 基中，矩阵单位满足 $ZE_{gp}Z=(-1)^{g+p}E_{gp}$，所以完全去相位 $\mathcal D_Z(A)=(A+ZAZ)/2$ 保留对角单位，并把非对角单位送到零。具体地，$2E_{00}=I+Z$、$2E_{11}=I-Z$、$2E_{01}=X+iY$、$2E_{10}=X-iY$。在泡利基中，$I,Z$ 与 $Z$ 对易，$X,Y$ 与 $Z$ 反对易。按 $I,Z,X,Y$ 编号时，标签小于 2 同样选出保留的基方向。张量积中仅对选中轴施加这个投影，便得到上述维数。标签取余可以编码两个已保留的符号。若先给 $X$ 的标签 2 取余，则得到 $I$ 的标签 0，而 $\mathcal D_Z(X)=0$。 [固定版本的逐项复算](https://github.com/the-omega-institute/omega64mmX/blob/43c9d12b2af7cff258fe6f255b4e5e7f678b370e/crates/omega64mmx-core/tests/cases.rs)
 
+同一个 $2\times2$ 载体也可以用来比较两种矩阵函数。对 $A=((1,2),(3,4))$ 和 $B=((2,1),(1,3))$，行列式与积和式分别取两个对角乘积的差与和。操作 $R_2\leftarrow R_2-3R_1$ 后，$A$ 的第二行变为 $(0,-2)$，$B$ 的第二行变为 $(-5,0)$。于是 $A$ 的 $(\det,\operatorname{perm})$ 从 $(-2,10)$ 变为 $(-2,-2)$，$B$ 的值从 $(5,7)$ 变为 $(5,-5)$。积 $AB=((4,7),(10,15))$ 的两值为 $(-10,130)$。
+
 ::: {.viz src="recursive-2cubed-in-4cubed-hypercube-sandbox" preset="f2cubed-in-f4cubed-involution-bijection" height="500"}
 $\mathbb{F}_2^3 \subset \mathbb{F}_4^3$ 平方对合不动核与 $8 \times 8$ 世界算符转置等变双射（`OMEGA//CUBE-2IN4` · `f2cubed-in-f4cubed-involution-bijection`，`MODEL` 表征）：沿进度轴将 $8 \times 8$ 矩阵槽位 $(\mathbf{r}, \mathbf{c})$ 经 $\mathcal{B}_3(\mathbf{r}, \mathbf{c}) = \mathbf{r} + \omega(\mathbf{r}\oplus\mathbf{c})$ 折入中心化 $4 \times 4 \times 4$ 晶格 $\mathcal{L}_4^3 = \{-3,-1,+1,+3\}^3$，青色高亮 $8$ 枚对合不动主对角实核 $\operatorname{Fix}(\varphi^{\times 3}) = \mathbb{F}_2^3$，品红与紫色配对展示 $56$ 座副对角手性槽（如 $(1,5) \leftrightarrow (5,1)$ 对应 $(1,-1,-3) \leftrightarrow (1,-1,+3)$，模方均为 $11$）。
 :::

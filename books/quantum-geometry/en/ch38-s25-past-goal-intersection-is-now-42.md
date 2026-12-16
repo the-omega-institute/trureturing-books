@@ -58,6 +58,19 @@ At $n=3$, the high block is either $010$ or $101$, yielding $21$ and $42$ respec
 
 ---
 
+**Scoring the match of a six-bit word.** For a six-bit target $t$, let $y_i$ say that position $i$ agrees in $w$ and $t$, with indices taken modulo 6. Let $S_t(w)$ count the clauses that hold. First count $y_0\lor y_1\lor y_2$ and $y_3\lor y_4\lor y_5$. Then count five clauses for each $i=0,\dots,5$.
+
+$$
+\begin{aligned}
+ &\neg y_i\lor y_{i+1}\lor y_{i+2}, \qquad \neg y_i\lor y_{i+3}\lor y_{i+4},\\
+ &\neg y_i\lor\neg y_{i+3}\lor y_{i+1},\qquad
+   \neg y_i\lor\neg y_{i+1}\lor y_{i+2},\\
+ &\neg y_i\lor\neg y_{i+2}\lor y_{i+3}.
+\end{aligned}
+$$
+
+At $t=42$, only $w=42$ attains the full score of $32$, and $w=21$ scores $30$. Flipping one bit of $21$ gives $20,23,17,29,5,53$, each scoring $29$. The six one-bit neighbors of $42$ also score $29$ each. The score depends only on $w\oplus t$, so XORing the input and the target with the same six-bit word preserves it. XOR with $42$ moves the target $42$ to $0$, and XOR with $1$ moves it to $43$. Thus every target uniquely attains the full score. A separate finite check yields eight words $\{21,22,25,26,37,38,41,42\}$ whose paired positions $(0,1),(2,3),(4,5)$ each have XOR $1$. The XOR of any three such words still belongs to the set, since each pair gives $1\oplus1\oplus1=1$.
+
 ## 38.25.2 Fourteen General Frozen Anchors, the Pauli No-11 Supremum 42 = 34 + 8, and the Minimal Unit-Fraction Deficit 1/42 {#sec-ch38-25-2}
 
 To ground the non-adjacent-ones binary automaton language and $d$-bonacci word counts, multiscale golden quantization thread injectivity, Cassini's determinant identity, the free commutative monoid on primes over $\mathbb{N}_+$, global cosine fixed-point iteration and rational inverse power-series summation at $\pi$, the Cayley unit-circle critical-line criterion, rank-one Born two-ended pairing weights alongside record-pinching orthogonal projections, recursive page-table self-slot walks, and Schwarzschild throat inversion on kernel-verified foundations, we assemble fourteen general frozen theorems pinned by this edition's lockfile (carrying the **group-level** green **`LEAN ✓`** badge, rendered as `LEAN ✓ · Uses axioms`; at this pin, `2` declarations record explicit nonempty official axiom lists while `12` omit declaration-level axiom fields):
