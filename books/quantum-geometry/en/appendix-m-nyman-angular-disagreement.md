@@ -315,6 +315,20 @@ Write $m_E,m_F$ for the two minimizing coordinates. The minimizing inequalities 
 
 The coefficient is positive. For $d>0$ and sufficiently small $t+|W-k|$, a cutoff $\min_I F_{\mathrm{face}}<s^2<\min_I E_{\mathrm{face}}$ admits a direction on the local face interval $I$. The reference-direction sublevel misses $I$. The two reflected gates disagree at samples where exactly one direction passes the strict cutoff.
 
+## Positive disagreement near the optimized face minimum
+
+The two thresholds create a strict window for the reflected gates. The optimized sample at the face gives a direction below the cutoff. The reflected direction can be tested at the same sample depth.
+
+::: {.theorem #thm-app-m-nyman-positive-face-disagreement title="Positive signed-chart volume near the face minimum" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/LocalDisagreement.moving_cap_positive_disagreement_near_face_minimum"}
+Fix the same radial root. There are $R,\delta>0$ and a local contact curve $W_*$ with $W_*(0)=k$ that is $C^2$ at zero. For $0<t<\delta$ and $|W-k|<\delta$, the capped Hessian attains its infimum $Q$. All attainers share the same scaled depth $x$. The restored upper depth is $1$ exactly when $W\le W_*(t)$.
+
+For each attaining reference with $W>W_*(t)$, both face energies attain their minima in the interior of $I=[k-R,k+R]$. The direction-optimized energy $F_{\mathrm{face}}$ has a unique minimizer $r_F$ on $I$. If $s>0$ and $\min_I F_{\mathrm{face}}<s^2<\min_I E_{\mathrm{face}}$, take the two reflected gates with strict Hessian cutoff $Q+t^2s^2$. For every $\eta>0$ their symmetric difference restricted to $\|z-(r_F,r_F)\|_\infty<\eta$ has positive three-dimensional Lebesgue volume in the signed coordinates $(z,b)$.
+:::
+
+::: proof
+Choose the sign of the sample's minimizing direction at $(r_F,r_F)$ so that its cosine relative to the reference direction is positive. The signed angular coordinate then lies inside the chart. The average of the two reflected energies is at least the reference-direction energy because the rotated diagonal separation is positive. One reflected value is below the cutoff and the other is strictly above. Both inequalities persist when the second scaled depth is moved inward by a sufficiently small positive amount, creating a feasible open patch within the prescribed neighborhood. The full proof is checked by the Lean kernel.
+:::
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
