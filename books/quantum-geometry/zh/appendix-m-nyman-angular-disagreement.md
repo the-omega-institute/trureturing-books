@@ -274,6 +274,25 @@ $$
 
 **手工推导。** 沿 $\ell\to\infty$ 且 $\ell^4(t+d+s)\to0$ 的路径，上式给出 $o(\ell^{-5})$ 的体积误差。因而从归一化体积减去相同的一次和三次项再乘 $\ell^5$，极限就是 [@thm-app-m-nyman-contact-active-quintic] 的系数。比如 $d=t$、$s=t^{1+\beta}$ 且 $0<\beta<1/4$ 满足该条件。
 
+## 上帽面的偶部能量
+
+固定尺度化的参考深度 $x$。对上帽面上的样本 $(r,r)$，记 $E_{\mathrm{face}}(r)$ 为该样本沿参考方向的归一化超额能量。这个能量包含两处深度的极小方向发生变化所产生的修正。
+
+::: {.theorem #thm-app-m-nyman-upper-face-minimum title="接触线上方的局部上帽面极小值" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/UpperFaceMinimum.moving_cap_upper_face_minimum"}
+固定前文的径向根和权重 $H=5A$、$D$。存在 $R,\delta>0$、$C\ge 0$ 和局部接触曲线 $W_*$，其中 $W_*(0)=k$，且 $W_*$ 在零处为 $C^2$。当 $0<t<\delta$ 且 $|W-k|<\delta$ 时，加帽 Hessian 的下确界可达到。所有取等点有相同的尺度化深度 $x$，且还原后的上深度等于 $1$ 当且仅当 $W\le W_*(t)$。若 $d=W-W_*(t)>0$，则 $E_{\mathrm{face}}$ 在闭区间 $[k-R,k+R]$ 上有唯一极小点 $r_*\in(k-R,k+R)$，并且
+$$
+\left|r_*-\frac{Hx_1+Dx_2}{H+D}\right|\le C(t+|W-k|)d,
+\qquad
+\left|\frac{E_{\mathrm{face}}(r_*)}{d^2}-\frac{HD}{H+D}\right|\le C(t+|W-k|).
+$$
+:::
+
+::: proof
+在参考深度处，约化能量的一阶导数为零，方向变化的平方修正的一阶导数也为零。沿帽面的导数严格递增，在 $x_1$ 与 $x_2$ 之间有一个零点。把这个导数与二次模型的导数比较，得到极小点的位移界。在实际极小点和二次投影处分别比较能量，再代入 $x_2-x_1$ 的相对误差界，得到极小值的估计。完整证明由 Lean 内核检查。
+:::
+
+当且仅当 $s^2>E_{\mathrm{face}}(r_*)$ 时，超额为 $s^2$ 的严格偶部次水平集与这段局部帽面相交。等号成立时，极小点的能量等于截断值。精确的反射角向切片还含有混合项。这里的截断值针对固定参考方向的能量。
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
