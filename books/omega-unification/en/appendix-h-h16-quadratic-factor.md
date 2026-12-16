@@ -468,7 +468,7 @@ Here $\mathsf M_F$ multiplies pointwise by any smooth complex unitary field $F(U
 
 Identify the target with $\mathcal L\otimes L^2(O,dU;\mathcal R)$. Here $M$ is any self-adjoint operator on the second factor whose domain contains $C_c^\infty(O;\mathcal R)$. It can act on both links and mirror, with no restriction on locality, order or form. We must deduce the finite matrix remainder in (1) from (14).
 
-::: {.theorem #thm-ou-apph-h16-joint-quadratic title="Obstruction to an independent quadratic light term in the joint gauge Hamiltonian" status="written-proof" proof="pf-ou-apph-h16-joint-quadratic" source="Omega Unification, Appendix H.5.2, joint quadratic obstruction"}
+::: {.theorem #thm-ou-apph-h16-joint-quadratic title="Obstruction to an independent quadratic light term in the joint gauge Hamiltonian" status="written-proof" proof="pf-ou-apph-h16-joint-quadratic" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.5.2, joint quadratic obstruction" request="https://github.com/the-omega-institute/trureturing-requests/issues/2212"}
 On every nonempty finite open rectangular box above let $g,u>0$. Take any real $t$ for $m=0$ and the entire closed range (2) for $m>0$, including $|t|\le\Delta/6144$ on all boxes. For every $O$, every $1\le k\le n$ and all $b,F,Q,M$ as above, (14) cannot hold in $L^2$ on all of $C_c^\infty(O;\mathcal L\otimes\mathcal R)$. The fields need be smooth only where tested. The same exclusion holds with a global remainder when tests are extended by zero and outputs restricted to the chart. On $X$ the tests are all smooth sections, so a global self-adjoint identity is also impossible.
 :::
 
@@ -592,7 +592,7 @@ $$
 
 Globally the projection becomes $\mathsf M_F\Pi\mathsf M_F^\dagger$. Locally both endpoints must lie in the domain of $F$, and a gauge transformation may carry the support of a test out of the chart. Even on an invariant region the transport constraint prevents arbitrary choices of values and first derivatives for physical sections. Constant light matrices need not preserve this space either. We can see the effect of this loss of freedom directly.
 
-::: {.theorem #thm-ou-apph-h16-gauss-occupation title="Exact equality on the Gauss subspace at fixed light occupation" status="written-proof" proof="pf-ou-apph-h16-gauss-occupation" source="Omega Unification, Appendix H.5.3, fixed light occupation on Gauss states"}
+::: {.theorem #thm-ou-apph-h16-gauss-occupation title="Exact equality on the Gauss subspace at fixed light occupation" status="written-proof" proof="pf-ou-apph-h16-gauss-occupation" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.5.3, fixed light occupation on Gauss states" request="https://github.com/the-omega-institute/trureturing-requests/issues/2213"}
 For (13) on every nonempty finite open rectangular box take $b=0$, $g,u>0$ and any real $t$. There exist a constant unitary identification $F$ with $k=1$ and a self-adjoint remainder $M$ as in (14) such that, for $Q=a^\dagger a$, the entire transformed physical subspace reduces both sides of (14) and their restrictions have the same domain and action. Here $a$ annihilates the light mode. Every transformed physical state has light occupation zero.
 :::
 

@@ -468,7 +468,7 @@ $$
 
 把目标空间写作 $\mathcal L\otimes L^2(O,dU;\mathcal R)$。这里的 $M$ 取后一个空间因子上的任意自伴算符，定义域包含 $C_c^\infty(O;\mathcal R)$。它可以作用于链和镜像，不限制局域性、微分阶数或表达式。式 (1) 的有限矩阵余项须从 (14) 推出。
 
-::: {.theorem #thm-ou-apph-h16-joint-quadratic title="联合规范哈密顿量的独立二次轻模障碍" status="written-proof" proof="pf-ou-apph-h16-joint-quadratic" source="Omega Unification, Appendix H.5.2, joint quadratic obstruction"}
+::: {.theorem #thm-ou-apph-h16-joint-quadratic title="联合规范哈密顿量的独立二次轻模障碍" status="written-proof" proof="pf-ou-apph-h16-joint-quadratic" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.5.2, joint quadratic obstruction" request="https://github.com/the-omega-institute/trureturing-requests/issues/2212"}
 对上述每个非空有限开长方盒，取 $g,u>0$。$m=0$ 时任取实 $t$，$m>0$ 时取 (2) 的整个闭区间，包括所有盒共用的 $|t|\le\Delta/6144$。对每个 $O$、每个 $1\le k\le n$ 和任意上述 $b,F,Q,M$，(14) 不可能在全部 $C_c^\infty(O;\mathcal L\otimes\mathcal R)$ 上作为 $L^2$ 等式成立。各场只须在测试区域光滑。余项定义在全空间、测试截面延零后把输出限制到片内时，结论也成立。在 $X$ 上测试全部光滑截面，因而也排除了全局自伴算符恒等式。
 :::
 
@@ -592,7 +592,7 @@ $$
 
 全局投影相应变成 $\mathsf M_F\Pi\mathsf M_F^\dagger$。局部公式要求两端都在 $F$ 的定义域内，规范变换可能将测试截面的支撑移出坐标片。即使区域不变，物理截面也受输运约束，不能任意指定值和一阶导数，常轻模矩阵也未必保持这个空间。下面直接看丢失这一自由的后果。
 
-::: {.theorem #thm-ou-apph-h16-gauss-occupation title="固定轻模占据数时 Gauss 子空间上的精确等式" status="written-proof" proof="pf-ou-apph-h16-gauss-occupation" source="Omega Unification, Appendix H.5.3, fixed light occupation on Gauss states"}
+::: {.theorem #thm-ou-apph-h16-gauss-occupation title="固定轻模占据数时 Gauss 子空间上的精确等式" status="written-proof" proof="pf-ou-apph-h16-gauss-occupation" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.5.3, fixed light occupation on Gauss states" request="https://github.com/the-omega-institute/trureturing-requests/issues/2213"}
 在 (13) 的每个非空有限开长方盒上，取 $b=0$、$g,u>0$ 和任意实 $t$。存在 $k=1$ 的常酉识别 $F$ 和 (14) 中的自伴余项 $M$，使 $Q=a^\dagger a$ 时，变换后的整个物理子空间约化 (14) 两边，两边在其上定义域相同且作用相同。这里 $a$ 是该轻模的湮灭算符。所有物理态的轻模占据数均为零。
 :::
 
