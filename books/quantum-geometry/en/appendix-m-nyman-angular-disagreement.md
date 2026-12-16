@@ -547,7 +547,20 @@ Both volumes use the same attaining reference and the same face minimum.
 
 There is no lower bound on $|\ell_2-\ell_1|$. Interchanging the cutoffs preserves the quotient. Multiplication by $\ell_2-\ell_1$ gives the fixed-pair limit for the volume difference divided by $t^3d^3$.
 
-The normalized depth levels differ by $t^2(\ell_2-\ell_1)$. In each angular slice, subtract the two exact width corrections before estimating. The resulting error is bounded by a constant times $d^2t^2$ times the width of the normalized depth band, after factoring out the angular weight. Integrate over the weighted radial shell and divide by the gap between the shifted energy levels. The radial derivative controls the shell thickness. The shifted energy has radial derivative tending to $2r$ in the elliptic polar coordinates for $Hq_1^2+Dq_2^2$. The moving feasibility line tends to $q_1-q_2=1$, tangent to the ellipse at level $a$. Outside the tangent direction the shell is eventually feasible. A uniform bound for the clipped shell per unit band width permits integration over all angles, including as the two cutoffs approach one another. The theorem gives a qualitative limit for the whole-chart quotient. A linear error bound is under study. The first remainder coefficient for an individual cutoff along a general contact path remains open.
+The normalized depth levels differ by $t^2(\ell_2-\ell_1)$. In each angular slice, subtract the two exact width corrections before estimating. The resulting error is bounded by a constant times $d^2t^2$ times the width of the normalized depth band, after factoring out the angular weight. Integrate over the weighted radial shell and divide by the gap between the shifted energy levels. The radial derivative controls the shell thickness. The shifted energy has radial derivative tending to $2r$ in the elliptic polar coordinates for $Hq_1^2+Dq_2^2$. The moving feasibility line tends to $q_1-q_2=1$, tangent to the ellipse at level $a$. Outside the tangent direction the shell is eventually feasible. A uniform bound for the clipped shell per unit band width permits integration over all angles, including as the two cutoffs approach one another.
+
+::: {.theorem #thm-app-m-nyman-fixed-reference-secant-rate title="Linear error for the whole-chart cutoff secant" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecantRate.moving_cap_fixed_reference_uniform_secant_rate"}
+Under the conditions of [@thm-app-m-nyman-fixed-reference-response], for each $L>0$ there exist $C,\delta>0$ such that for $0<t<\delta$, $|w-k|<\delta$ and $d=w-W_*(t)>0$, all attaining references and all distinct $\ell_1,\ell_2\in[-L,L]$ satisfy
+$$
+\left|\frac{V(\ell_2)-V(\ell_1)}{t^3d^3(\ell_2-\ell_1)}
+-\frac{16k\sqrt a}{G_0\sqrt H}\right|\le C(t+|w-k|).
+$$
+The two volumes use the same reference and the same face minimum. The bound is uniform in the cutoff separation and in $d/t$.
+:::
+
+For a ray on which the shell meets the excluded half-plane, the crossing of the actual face has normalized energy at most $O(t^2)$ above the face minimum. The normalized level is $E_m/d^2+t^2\ell$ and the angular correction to the energy on the contributing elliptic disk is also $O(t^2)$. Quadratic growth on the face places these crossings within distance $O(t)$ of the minimizer in the chart scaled by $d$. Their radial distance from the origin is bounded below, so the discarded directions have angular measure $O(t)$.
+
+On fully retained rays, the radial derivative and the weight give an error of order $t+|w-k|$ after division by the actual energy bandwidth. The uniform integral bound per unit bandwidth controls the discarded directions. The angular slice comparison contributes an additional error of order $d^2t^2$. The first remainder coefficient for an individual volume along a general contact path remains open.
 
 ## The deficit before saturation
 
