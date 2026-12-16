@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "c602f3f728d4ce01c784fcb83857eb8b0d2e76ad",
-  "pinned_at": "2026-12-16T07:50:54Z",
+  "commit": "af92020ac3e3b15c5db4e37d7cd4bd3cf649deff",
+  "pinned_at": "2026-12-16T09:09:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3587,6 +3587,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualGrowingBoxVolume.actual_growing_box_volume": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualGrowingBoxVolume",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ActualGrowingBoxVolume.actual_growing_box_volume",
+      "kind": "theorem",
+      "statement_id": "sha256:a8fcd540f0d9768a570628eeb5609c8811e4fa32182d8efdd2f606d98f4cefd5",
+      "line": 93,
+      "signature": "theorem actual_growing_box_volume : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/AngularThreshold.moving_cap_angular_threshold_shift": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/AngularThreshold",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.AngularThreshold.moving_cap_angular_threshold_shift",
@@ -3617,7 +3630,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ReflectedBoxVolume.actual_reflected_box_volume",
       "kind": "theorem",
-      "statement_id": "sha256:1b661503a28f69c81e497653be521292059c4e7d62e558737918f7d9567a8bfc",
+      "statement_id": "sha256:38c66008a009a4bafd11749c11c26bfa9260ab9a194a4b81850bcd1c9eba9447",
       "line": 393,
       "signature": "theorem actual_reflected_box_volume : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
