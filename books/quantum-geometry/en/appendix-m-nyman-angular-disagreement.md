@@ -403,9 +403,27 @@ $$
 \frac{8s}{\sqrt c}\int_0^B\sqrt{\max(0,v+\sigma)}\,dv .
 $$
 
-For each fixed shift $x$, the integral of $\sqrt{\max(0,v+x)}$ from $0$ to $B$ differs from $\tfrac23 B^{3/2}$ by $O(\sqrt B)$. The common coefficient is $16s/(3\sqrt c)$, which gives the formula. The leading coefficient also follows from the directional variation of an ellipse under translation along $b$. For the connection between directional variation and the measure of a translated symmetric difference, see Galerne's Theorem 13. [doi:10.5566/ias.v30.p39-51](https://doi.org/10.5566/ias.v30.p39-51)
+For each fixed shift $x$, the integral of $\sqrt{\max(0,v+x)}$ from $0$ to $B$ differs from $\tfrac23 B^{3/2}$ by $O(\sqrt B)$. The common coefficient is $16s/(3\sqrt c)$, which gives the formula. The leading coefficient also follows from the directional variation of an ellipse under translation along $b$. For the connection between directional variation and translated symmetric difference, see Lemma 12 and Theorem 13 on p. 45 of Bruno Galerne, “Computation of the Perimeter of Measurable Sets via Their Covariogram. Applications to Random Sets,” *Image Analysis & Stereology* 30 (2011), 39–51. [doi:10.5566/ias.v30.p39-51](https://doi.org/10.5566/ias.v30.p39-51)
 
-This large-$B$ estimate applies to the quadratic model. To transfer it to the actual Hessian gates, the selected widths must lie within parameter windows that control the actual-to-model error. An estimate for the entire chart also needs control outside those boxes.
+To transfer the model estimate to the actual Hessian gates, the box widths must grow while staying inside the parameter windows for the fixed-box comparison.
+
+### A growing box for the actual gates
+
+::: {.theorem #thm-app-m-nyman-actual-growing-volume title="Actual disagreement volume on a selected growing box" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualGrowingBoxVolume.actual_growing_box_volume"}
+For each radial root, there are $R,T>0$ and a local contact curve $W_*$ with $W_*(0)=k$ that is $C^2$ at zero. For $0<t<T$ and $|w-k|<T$, the capped Hessian attains its infimum $Q$. All attainers share the same restored depth pair, and its upper depth is $1$ exactly when $w\leq W_*(t)$.
+
+There is a positive integer width $B(t,w)$ that tends to infinity as $(t,w)$ tends to $(0,k)$ with $t>0$ and $d=w-W_*(t)>0$. The width is independent of the attaining reference and the cutoff parameter. For each fixed $\ell\in\mathbb R$, the image of the selected box lies in the feasible signed chart for parameters sufficiently close to contact. Its restored depths $(x_1',x_2')$ satisfy $0<x_1'<x_2'\leq 1$ and its signed coordinate satisfies $|t\beta|<1$. For the strict cutoff $Q+t^2E_m+t^4d^2\ell$, let $V_{t,w}$ be the signed-chart Lebesgue measure of the symmetric difference of the two gates restricted to the selected box image. It satisfies
+
+$$
+\frac{V_{t,w}}{t^4d^3 B(t,w)^{3/2}}
+\longrightarrow \frac{16k(2a)^{3/2}}{3G_0\sqrt{H+D}} .
+$$
+
+For each fixed cutoff, error tolerance, and lower bound on the width, one parameter window works for all attaining references, with the box for each reference centered at the unique minimizer $m$ of its fixed-reference face energy on $[k-R,k+R]$. This minimizer lies in the interior of the interval.
+
+:::
+
+For each positive integer $n$, choose a parameter window in which the box of width $n$ is feasible and both normalized energy errors are less than $a/(8n^2+1)$. The fixed-box volume estimate gives an absolute error below one after division by $t^4d^3$. Choose the greatest qualifying $n\leq\lceil1/t\rceil$, using width one if none qualifies. Each fixed width eventually qualifies and fits under the upper bound, so the choice diverges. Dividing again by $B^{3/2}$ sends the actual-to-model error to zero, while the normalized model remainder is $O(B^{-1})$ for each fixed cutoff. The construction leaves the rate of growth in the contact parameters unspecified. A matching asymptotic for the entire chart also requires a bound on the volume outside the selected box.
 
 ## Exact saturation and relative error
 

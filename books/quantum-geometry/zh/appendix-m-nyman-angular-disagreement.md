@@ -403,9 +403,27 @@ $$
 \frac{8s}{\sqrt c}\int_0^B\sqrt{\max(0,v+\sigma)}\,dv .
 $$
 
-对每个固定平移量 $x$，$\sqrt{\max(0,v+x)}$ 从 $0$ 到 $B$ 的积分与 $\tfrac23 B^{3/2}$ 相差 $O(\sqrt B)$。两个界的首项系数都是 $16s/(3\sqrt c)$，代入参数即得所述公式。沿 $b$ 方向平移椭圆时的方向变差也给出同一首项系数。关于方向变差与平移对称差测度的关系，见 Galerne 定理 13。[doi:10.5566/ias.v30.p39-51](https://doi.org/10.5566/ias.v30.p39-51)
+对每个固定平移量 $x$，$\sqrt{\max(0,v+x)}$ 从 $0$ 到 $B$ 的积分与 $\tfrac23 B^{3/2}$ 相差 $O(\sqrt B)$。两个界的首项系数都是 $16s/(3\sqrt c)$，代入参数即得所述公式。沿 $b$ 方向平移椭圆时的方向变差也给出同一首项系数。关于方向变差与平移对称差测度的关系，见 Bruno Galerne, “Computation of the Perimeter of Measurable Sets via Their Covariogram. Applications to Random Sets,” *Image Analysis & Stereology* 30 (2011), 39–51，第 45 页引理 12 与定理 13。[doi:10.5566/ias.v30.p39-51](https://doi.org/10.5566/ias.v30.p39-51)
 
-上述大盒估计适用于二次模型。要转移到实际 Hessian 门，所选盒宽必须落在控制实际量与模型误差的参数窗口内。整张坐标图的估计还需要控制盒外的体积。
+将模型估计转移到实际 Hessian 门，还需要让盒宽随参数增长，同时留在固定盒误差估计成立的窗口内。
+
+### 实际门的扩张盒
+
+::: {.theorem #thm-app-m-nyman-actual-growing-volume title="所选扩张盒内的实际分歧体积" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualGrowingBoxVolume.actual_growing_box_volume"}
+对每个径向根，存在 $R,T>0$ 和局部接触曲线 $W_*$。该曲线在零点二阶连续可微，且 $W_*(0)=k$。当 $0<t<T$ 且 $|w-k|<T$ 时，带帽 Hessian 达到下确界 $Q$。所有达到者共享还原深度对，且上深度恰在 $w\leq W_*(t)$ 时等于 $1$。
+
+存在正整数盒宽 $B(t,w)$。当 $(t,w)$ 在 $t>0$ 且 $d=w-W_*(t)>0$ 的范围趋于 $(0,k)$ 时，盒宽趋于无穷。该宽度与达到下确界的参考元和截止值参数无关。每固定一个 $\ell\in\mathbb R$，参数充分靠近接触点时，所选盒的像落在可行的有符号坐标域内。还原深度 $(x_1',x_2')$ 满足 $0<x_1'<x_2'\leq 1$，有符号坐标满足 $|t\beta|<1$。采用严格截止值 $Q+t^2E_m+t^4d^2\ell$，记两支门的对称差在所选盒像上的有符号坐标 Lebesgue 测度为 $V_{t,w}$。则
+
+$$
+\frac{V_{t,w}}{t^4d^3 B(t,w)^{3/2}}
+\longrightarrow \frac{16k(2a)^{3/2}}{3G_0\sqrt{H+D}} .
+$$
+
+固定截止值、误差容许量和盒宽下界后，同一参数窗口适用于所有达到下确界的参考元。每个盒以相应固定参考面能量在 $[k-R,k+R]$ 上的唯一极小点 $m$ 为中心，该极小点位于区间内部。
+
+:::
+
+对每个正整数 $n$，取一个参数窗口，使宽度为 $n$ 的盒可行，且两支归一化能量误差都小于 $a/(8n^2+1)$。固定盒体积估计保证除以 $t^4d^3$ 后，实际体积与模型之差的绝对值小于一。在 $n\leq\lceil1/t\rceil$ 的范围选取满足窗口条件的最大整数，没有符合条件的整数时取宽度一。每个固定宽度最终都满足窗口条件及上界，因此所选宽度发散。再除以 $B^{3/2}$ 后，实际量与模型之间的误差趋于零，固定截止值下模型的归一化余项为 $O(B^{-1})$。这个构造未指定盒宽关于接触参数的增长速率。要得到整张坐标图的匹配渐近式，还需控制所选盒以外的贡献。
 
 ## 精确饱和阈值与相对误差
 
