@@ -531,25 +531,23 @@ The two local contact curves agree for small positive $t$ because both give the 
 
 For fixed $\ell$ and sufficiently small positive $t$, $|\ell|t^2\le t\le e$, so the fixed-cutoff limit follows. The box coefficient describes the local contribution. For fixed $\ell$, the full-chart ratio $eV^{\rm chart}_{t,w}/(t^4d^3)$ diverges since $e\ge t$. The finite-scale comparison controls the first full-chart remainder in magnitude. The remainder coefficient along a general approach to contact remains open.
 
-### Response to two cutoffs at a fixed reference
+### Uniform response across cutoff pairs
 
-::: {.theorem #thm-app-m-nyman-fixed-reference-response title="Whole-chart response at a fixed attaining reference" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference.moving_cap_fixed_reference_cutoff_response"}
-Fix the radial root and the local contact curve $W_*$ with $W_*(0)=k$. Use the common attainment window and the face interval $[k-R,k+R]$ above. For one above-contact pair $(t,w)$, take an attaining reference and let $E_m$ be its face energy at the unique interior minimizer on that closed interval. Write $d=w-W_*(t)>0$. For a cutoff parameter $\ell$, let $V(\ell)$ be the whole signed-chart disagreement volume at the strict cutoff $Q+t^2E_m+t^4d^2\ell$.
+::: {.theorem #thm-app-m-nyman-fixed-reference-response title="Uniform whole-chart cutoff response" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference.moving_cap_fixed_reference_uniform_secant"}
+Fix the radial root and take the local contact curve $W_*$ with $W_*(0)=k$, a common attainment window, and a face interval $[k-R,k+R]$. For one above-contact pair $(t,w)$, choose an attaining reference. Let $E_m$ be its face energy at the unique interior minimizer on that closed interval, and write $d=w-W_*(t)>0$. Let $V(\ell)$ be the whole signed-chart disagreement volume at the strict cutoff $Q+t^2E_m+t^4d^2\ell$.
 
-For each fixed pair $\ell_1,\ell_2\in\mathbb R$,
-
+For every $L>0$ and every $\eta>0$, there is a parameter window in which $0<t$, $d>0$, and every attaining reference and every pair of distinct cutoffs $\ell_1,\ell_2\in[-L,L]$ satisfy
 $$
-\frac{V(\ell_2)-V(\ell_1)}{t^3d^3}
-\longrightarrow
-\frac{16k\sqrt a}{G_0\sqrt H}(\ell_2-\ell_1)
-\qquad ((t,w)\to(0,k),\ t>0,\ d>0).
+\left|\frac{V(\ell_2)-V(\ell_1)}{t^3d^3(\ell_2-\ell_1)}
+-\frac{16k\sqrt a}{G_0\sqrt H}\right|<\eta .
 $$
-
-For each positive error tolerance and each chosen pair, one window works for every attaining reference. Within each difference the reference and the face minimum are shared by both cutoffs.
+Both volumes use the same attaining reference and the same face minimum.
 
 :::
 
-The two normalized depth levels differ by $t^2(\ell_2-\ell_1)$. The angular slice formula approximates the disagreement width at each cutoff by a weighted average of strict depth sublevels with the same angular correction. Subtracting the two averages gives a weighted shell between the levels. The corrected energy has radial derivative tending to $2r$ in the elliptic polar coordinates for $Hq_1^2+Dq_2^2$. The moving feasibility line tends to $q_1-q_2=1$, tangent to the ellipse at level $a$. Away from the tangency, the shell lies inside the feasible half-plane. The uniform bound for the clipped shell allows integration over all angles. The remaining angular comparison error is $O(d^2)$ in the normalization of the theorem.
+There is no lower bound on $|\ell_2-\ell_1|$. Interchanging the cutoffs preserves the quotient. Multiplication by $\ell_2-\ell_1$ gives the fixed-pair limit for the volume difference divided by $t^3d^3$.
+
+The normalized depth levels differ by $t^2(\ell_2-\ell_1)$. In each angular slice, subtract the two exact width corrections before estimating. The resulting error is bounded by a constant times $d^2t^2$ times the width of the normalized depth band, after factoring out the angular weight. Integrate over the weighted radial shell and divide by the gap between the shifted energy levels. The radial derivative controls the shell thickness. The shifted energy has radial derivative tending to $2r$ in the elliptic polar coordinates for $Hq_1^2+Dq_2^2$. The moving feasibility line tends to $q_1-q_2=1$, tangent to the ellipse at level $a$. Outside the tangent direction the shell is eventually feasible. A uniform bound for the clipped shell per unit band width permits integration over all angles, including as the two cutoffs approach one another. The theorem gives a qualitative limit for the whole-chart quotient. A linear error bound is under study. The first remainder coefficient for an individual cutoff along a general contact path remains open.
 
 ## The deficit before saturation
 
