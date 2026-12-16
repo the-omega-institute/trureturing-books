@@ -329,6 +329,57 @@ $$
 在 $(r_F,r_F)$ 处选取样本极小方向的符号，使它与参考方向的夹角余弦为正。此时带符号角坐标落在坐标图内。旋转后的对角能量差为正，两支反射能量的平均值至少等于参考方向的能量。一个值低于截断，另一个值严格高于截断。把第二个尺度化深度向内移动充分小的正量，两条严格不等式仍成立，因而在指定邻域内得到一个可行开集。完整证明由 Lean 内核检查。
 :::
 
+## 阈值差尺度下的反射能量
+
+以固定参考方向的实际面极小点 $m$ 为有符号坐标的中心。记 $d=w-W_*(t)>0$、$H=5A$、$a=HD/(H+D)$ 和 $G_0=\operatorname{jointSeparation}(\rho,(0,k,k))$。取样坐标为
+
+$$
+r=m+tdu,\qquad z=(r,r+t^2dv),\qquad \beta=tdb .
+$$
+
+这里 $v\geq 0$ 从上帽面指向内部。两个反射角依次为 $\arcsin(t\beta)$ 和 $\pi-\arcsin(t\beta)$。记归一化固定参考面能量的最小值为 $E_m$，帽面约束下实际达到的 Hessian 下确界为 $Q$。
+
+::: {.theorem #thm-app-m-nyman-reflected-face-energy-limit title="固定盒上的一致反射能量极限" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedEnergyLimit.actual_reflected_face_limit"}
+存在局部接触曲线 $W_*$ 和一个闭面区间，使接触线上方的固定参考面极小点在该区间内唯一。固定任意 $B>0$。对满足 $|u|,|v|,|b|\leq B$、$v\geq 0$ 的坐标和所有达到下确界的参考方向，分别从两支 Hessian 值减去 $Q+t^2E_m$，再除以 $t^4d^2$。当 $(t,w)$ 在 $t>0$、$d>0$ 的范围趋于 $(0,k)$ 时，两支分别一致收敛到
+
+$$
+(H+D)u^2-2av+G_0b^2-4kab,\qquad
+(H+D)u^2-2av+G_0b^2+4kab .
+$$
+
+接触曲线和闭面区间可以在选取盒子与误差容限之前固定。
+
+:::
+
+面导数在 $m$ 处为零，沿面超额的首项因此为二次项。样本导数在实际内点参考深度 $x$ 处也为零。$m$ 相对 $x$ 的加权位移给出向内导数除以 $d$ 后的极限 $-2a$。对同一批样本，混合系数除以 $d$ 后趋于 $-2ka$，反射改变其贡献的符号。反转达到极小值的参考方向保持两个 Hessian 值。
+
+这个尺度对应截止值 $Q+t^2E_m+t^4d^2\ell$。因此，严格门的判定在两个极限阈值附近对误差敏感。
+
+## 固定缩放盒内的反射分歧体积
+
+::: {.theorem #thm-app-m-nyman-reflected-box-volume title="固定盒内的体积极限与误差界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume.actual_reflected_box_volume"}
+固定 $B>0$，在 $(u,v,b)$ 中取盒 $K_B=[-B,B]\times[0,B]\times[-B,B]$。对 $\ell\in\mathbb R$ 取截止值 $Q+t^2E_m+t^4d^2\ell$。记 $V_{t,w}$ 为 $K_B$ 的像内反射分歧的有符号坐标三维体积。样本映射的雅可比行列式绝对值为 $t^4d^3$。
+
+记 $C_B(s)=\min(B,\max(0,s))$ 以及
+
+$$
+c_\pm(u,b)=\frac{(H+D)u^2+G_0b^2\mp4kab-\ell}{2a}.
+$$
+
+则 $V_{t,w}/(t^4d^3)$ 收敛到
+
+$$
+\int_{[-B,B]^2}|C_B(c_+(u,b))-C_B(c_-(u,b))|\,du\,db .
+$$
+
+若盒内两支归一化能量的误差均不超过 $\eta$，归一化体积与该积分之差的绝对值至多为 $8B^2\eta/a$。这个界对每个达到下确界的参考方向成立，同一参数窗口适用于所有 $\ell$。
+
+:::
+
+固定 $(u,b)$ 时，两个模型门分别接纳 $[0,B]$ 中严格大于各自 $c_\pm$ 的部分。分歧切片的长度等于两个截断阈值之差的绝对值。由于模型在 $v$ 方向的斜率为 $-2a$，单支能量的扰动只能在该方向长度至多 $\eta/a$ 的窄带内改变门的判定。把两条窄带在面积为 $4B^2$ 的底面上积分，得到上述误差界。结论适用于有符号坐标中每个固定的有界盒。
+
+指定盒宽随参数增长的速率，需要沿该速率控制误差。整张有符号坐标图的体积还取决于盒外区域。
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}

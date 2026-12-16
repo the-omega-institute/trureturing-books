@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "237f3dfaa3e5dbe2e09a6620703f5d08ca77f8a7",
-  "pinned_at": "2026-12-16T05:06:42Z",
+  "commit": "95200b71a243d2c585633b249dd091200540989a",
+  "pinned_at": "2026-12-16T06:38:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3409,7 +3409,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreementVolume",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreementVolume.moving_cap_contact_branch_disagreement_volume",
       "kind": "theorem",
-      "statement_id": "sha256:5cad5750eae28aa8c23ddc7ac15105b8d1a6c96d47f15542c06104d21360c498",
+      "statement_id": "sha256:ffb5b9d351e154d9d2eacb91b4272b5d2e2f3628272df01d4a14e237094b1f27",
       "line": 942,
       "signature": "theorem moving_cap_contact_branch_disagreement_volume : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
@@ -3591,7 +3591,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/AngularThreshold",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.AngularThreshold.moving_cap_angular_threshold_shift",
       "kind": "theorem",
-      "statement_id": "sha256:a02e8804eface6b5b0fc1c4b7fe07e7062818ac62f2481742e6eebdc9fdd3c45",
+      "statement_id": "sha256:26ead8fdaeb16f227c89d9f72be0d7107d41bf0cafa5b78a712f6fdc749aabf1",
       "line": 588,
       "signature": "theorem moving_cap_angular_threshold_shift : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3613,11 +3613,37 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume.actual_reflected_box_volume": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedBoxVolume",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ReflectedBoxVolume.actual_reflected_box_volume",
+      "kind": "theorem",
+      "statement_id": "sha256:f224f8b01bf98512f9c44bb94263f33cd3be6aed67776b62eddb4d7b990f2c3a",
+      "line": 393,
+      "signature": "theorem actual_reflected_box_volume : let readH (cn : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedEnergyLimit.actual_reflected_face_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ReflectedEnergyLimit",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.ReflectedEnergyLimit.actual_reflected_face_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:af9d72c6704a415bdae4c45546b8ffd3cb890411373db7ee7901dbb0de32e0d4",
+      "line": 38,
+      "signature": "theorem actual_reflected_face_limit : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/UpperFaceMinimum.moving_cap_upper_face_minimum": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/UpperFaceMinimum",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.UpperFaceMinimum.moving_cap_upper_face_minimum",
       "kind": "theorem",
-      "statement_id": "sha256:530d8b8e864368e800d9a2e0f21b8fad6c9f00ea39f7e75d7697e7208a670748",
+      "statement_id": "sha256:254d756587a8413a016e0d8b28bf7dc71fd253a174b6c9b5f649fc1de01f6709",
       "line": 576,
       "signature": "theorem moving_cap_upper_face_minimum : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3695,7 +3721,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactOptimizerInvariantLaw.moving_cap_contact_observation_independent",
       "kind": "theorem",
-      "statement_id": "sha256:24e0150a3e19c41e5b7b862e6e0f14a609294ff00269ad941be982bdd59b740a",
+      "statement_id": "sha256:0910046bf4dd51af3089bb7960585ad79e2c7b83fb2cc2b4761b3e594d12e1e5",
       "line": 178,
       "signature": "theorem moving_cap_contact_observation_independent : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3708,7 +3734,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactOptimizerInvariantLaw",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactOptimizerInvariantLaw.moving_cap_contact_offset_law_every_optimizer",
       "kind": "theorem",
-      "statement_id": "sha256:24e0150a3e19c41e5b7b862e6e0f14a609294ff00269ad941be982bdd59b740a",
+      "statement_id": "sha256:0910046bf4dd51af3089bb7960585ad79e2c7b83fb2cc2b4761b3e594d12e1e5",
       "line": 204,
       "signature": "theorem moving_cap_contact_offset_law_every_optimizer : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [

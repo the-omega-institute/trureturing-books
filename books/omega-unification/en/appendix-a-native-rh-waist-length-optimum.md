@@ -1,6 +1,6 @@
 # The Exact Short-Window Waist Arc Cost
 
-The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the entire joint budget region survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$. On this scale, constraining the mean delay in a convex hull of one- and two-letter laws gives the complete count and length budget for every finite spacing ratio. [Full spacing budget](#sec-waist-spacing-full-budget) At diverging spacing ratios with spacing below the tolerance scale, the half-turn curve gives a length formula with bounded remainder, and the count boundary acquires a logarithmic cost. [Diverging spacing ratios](#sec-waist-spacing-diverging)
+The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the entire joint budget region survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$. On this scale, constraining the mean delay in a convex hull of one- and two-letter laws gives the complete count and length budget for every finite spacing ratio. [Full spacing budget](#sec-waist-spacing-full-budget) At diverging spacing ratios with spacing below the tolerance scale, the half-turn curve gives a length formula with bounded remainder, and the count boundary acquires a logarithmic cost. [Diverging spacing ratios](#sec-waist-spacing-diverging) When the ratio of tolerance to minimum gate spacing tends to a finite limit, a six-gate word on a sign plane determines the onset of positive arc-length saving. [Onset of positive saving](#sec-waist-finite-tolerance-onset)
 
 ## The minimum {#sec-waist-length-optimum}
 
@@ -813,3 +813,87 @@ When $Q=\infty$, use the supporting minimum $M(0,v)$ from the finite-spacing sec
 For $0<Q<\infty$ and $0<Y<1$, set the inner tolerance to $\delta'=(1-Y-b^{-1/2})\delta$ and use a delayed half-turn law with $\alpha_C r_{\delta'}=Yb$. The smallest active width is much larger than $\tau$. The pulse error $O(\tau)$ fits in the remaining margin $\sqrt b\,\tau$. Strict guarded approximants can change the angular rate, count rate and product $\alpha r_{\delta'}$ by $o(1)$ each. The cusp gives $r_{\delta'}-r\to\kappa\log(1/(1-Y))$. The two-gate ratio $1/(1-y^2)$ adds a count rate $Y^2Q+o(1)$, and the angular saving divided by $b$ tends to $Y$.
 
 For $Q=\infty$ and $0<Y\le1$, set $d_0=\min(\sqrt{q_\delta},(\log b)/2)$ and $\delta'=\delta e^{-d_0}$. Then $\delta'/\tau\ge\sqrt b$ and $r_{\delta'}-r=O(1+d_0)=o(q_\delta)$. With $K\tau$ a uniform pulse bound, take $\alpha_C r_{\delta'}=Y(b-\delta'/\tau-K-2)$ and choose the strict approximation so that this product changes by less than one. The error is at most $\delta$. The angular saving and excess count rate have leading terms $Yb$ and $Y^2q_\delta$. Finally the single-gate law at inner tolerance $\delta$ brings $1-D$ arbitrarily close to zero, giving excess count rate $o(q_\delta)$ and angular rate change $o(b)$. This realizes $Y=X=0$. Enlarge the feasible upper budgets to obtain all remaining points.
+
+## When finite spacing first permits an arc-length saving {#sec-waist-finite-tolerance-onset}
+
+`ARGUED` Let $\delta,\tau\downarrow0$ with $\delta/\tau\to B\in(\kappa,\infty)$ in the short-window stationary model. Write $P=\pi/2$, $T=(\sqrt5-1)/2$, and $L_{\min}=A_{\min}/(H\rho_0)$ for the infimal angular rate. The exact onset of a positive saving below the single-gate rate is
+$$
+B_{\rm crit}=\kappa\,\frac{6T}{6T-1}=\kappa\,\frac{33+3\sqrt5}{29}.
+$$
+For $B\le B_{\rm crit}$ the saving $P r_\delta-L_{\min}$ tends to zero. For $B>B_{\rm crit}$ its lower limit is positive. Both conclusions hold for real launches and guarded even-norm integer launches. A six-gate word on a sign plane supplies the sharp constant.
+
+### Consecutive gates and the stationary lower bound
+
+For successive unit directions $q_i$ let $D(p,q)=1-p\cdot q$, $d_i=D(q_{i-1},q_i)$, and write $\theta_i=\arccos(1-d_i)$. The angular excess over the single-gate ratio is $e_i=\theta_i-Pd_i=E(1-d_i)$, where $E(c)=Pc-\arcsin c$. It is positive for $0<c<1$ by strict concavity and the zero values at $0,1$. The positive change in deficit from seeing two consecutive gates together is
+$$
+g_i=\big(D(q_{i-1},q_{i+1})-d_i-d_{i+1}\big)_+ .
+$$
+Let $C$ be the supremum of $\sum_i g_i/\sum_i e_i$ over nonempty closed acute words with cyclic indices. We compute $C=12T/\pi$ below. For each launch there are at most $288$ signed states and at most $64$ successors per state. In the graph of ordered adjacent states, a transition from $(q_{i-1},q_i)$ to $(q_i,q_{i+1})$ carries $g_i$ and $e_i$. Erasing closed subwalks leaves fewer than $64\cdot288$ transitions, so the gain over any finite segment is bounded by $C$ times its excess plus $2(64\cdot288)$. Mark each pair at its earlier gate. In an interval of duration $R$ at most one such mark is omitted by requiring both gates inside the interval. Taking expectations, dividing by $R$, and letting $R\to\infty$ gives a stationary positive-gain rate at most $Ce$, where $e$ is the rate of the $e_i$. If $s$ is the rate of the $d_i$, the total angular rate is $L=Ps+e$.
+
+Put $m(x)=u(x)-xu'(x)$ and $\eta=m^{-1}(\delta)$, so $r_\delta=u'(\eta)$ and $\eta/\tau\to a=B/\kappa$ by the cusp. When $\tau\le\eta<2\tau$, a half-open window of length $\eta$ contains at most two gates. A pair with gap $b$ is seen together over a set of starting times of length $(\eta-b)_+\le\eta-\tau$. Summing the one-gate deficits and adding at most the positive pair gains gives
+$$
+r_\delta\le s+(1-\tau/\eta)Ce,\qquad L\ge Pr_\delta+[1-PC(1-\tau/\eta)]e .
+$$
+Define $a_*=6T/(6T-1)=(1-1/(PC))^{-1}<2$. For $\tau\le\eta\le a_*\tau$, the closed upper-budget region is the rectangle with corner $(Hr_\delta,H\rho_0 Pr_\delta)$. Indeed the endpoint deficit is at most the gate count on each window, and the earlier single-gate construction attains both bounds in the limit. This proves zero saving eventually for $B<B_{\rm crit}$. At $B=B_{\rm crit}$ the coefficient of $e$ tends to zero. Along near-minimizers, $L\le Pr_\delta+o(1)$ and the lag-$\tau$ window gives $s\ge(u(\tau)-\delta)/\tau$. The difference $u(\tau)/\tau-r_\delta$ tends to $\kappa(1+\log a)$, so $e$ is bounded. The saving again tends to zero. [Single-gate recovery and the cusp](#sec-waist-minimum-gate-spacing)
+
+### The sharp cycle ratio
+
+Use the signed coordinate permutations that preserve the gate alphabet. In the three cases they are the tetrahedral rotations, the proper signed permutations, and the signed even permutations, respectively. Their orbits contain the legal states described in the earlier direction classification. At a launch $q$, choose one relative map $h$ per acute successor $hq$. From a current frame $F$ at $Fq$ the next frame is $Fh$, since conjugation by $F$ preserves the alphabet. Thus a pair of relative moves $h,k$ contributes excess $E(c_h)$ and gain $(c_h+c_k-1-q\cdot hkq)_+$, where $c_h=q\cdot hq$. Conversely, these moves lift to legal letters in the current frame. A closed sequence in the relative-move graph lifts to a closed physical word by repeating it the order of its product in the finite group. The ratio stays the same. To bound any physical cycle, repeat it and decompose its relative-move sequence into simple cycles and a bounded remainder. Divide by the number of repetitions to remove the remainder. Axis directions have no acute moves. With two equal nonzero magnitudes and one zero coordinate, each acute cosine is $1/2$ and each two-step deficit is at most $3/2$. Thus the ratio there is at most $(1/2)/(\pi/12)=6/\pi$. [Coordinate, generic and sign-plane classifications](#sec-waist-coordinate-planes)
+
+On a sign plane take the launch proportional to $p=(t,1,-1-t)$ with $0<t\le1$, and set $N=p\cdot p=2(t^2+t+1)$. The twelve compatible images in the sign-plane classification reduce to the following acute candidates. Omit type $B$ when $t\ge T$.
+
+| Type | Relative maps of $(x,y,z)$ | Cosine numerator |
+|---|---|---|
+| $A$ | $(-z,x,-y),(y,-z,-x)$ | $t^2+3t+1$ |
+| $B$ | $(-y,-z,x),(z,-x,-y)$ | $1-t^2-t$ |
+| $R$ | $(x,-y,z)$ | $2(t^2+t)$ |
+| $S$ | $(-x,y,z)$ | $2(t+1)$ |
+
+For each ordered pair insert the two maps in $p\cdot(h+k-hk)p-N$ and take the positive part. For types $AB$ the positive candidates are $1+t-t^2$, $1+t-3t^2$, and $2t$, with maximum $1+t-t^2$ because $t<T$. For types $AR,AS,BR$ the maximum is $2t$. The other pairs give zero. Put $w=2t/N$, so $c_A=1/2+w\le5/6$. Concavity of $E$ gives $E(c)\ge(\pi/6)c$ up to $1/2$. The chord from $1/2$ to $\sqrt3/2$ gives $E(c)\ge\pi/12+(\pi/30)(c-1/2)$ on $[1/2,5/6]$, since $\sqrt3>12/7$. For $BR$, both cosines lie below $1/2$ and sum to $1/2$, giving a total excess of at least $\pi/12$ and gain at most $T/2$. For $AR$ and $AS$, $(6T/\pi)E(c_A)\ge T/2+(T/5)w\ge w$ because $w\le1/3$ and $T>3/5$. For $AB$, $(6T/\pi)(E(c_A)+E(c_B))\ge[2T+(2T/5)t]/N>(1+t-t^2)/N$ by $1+(19/25)t-t^2\le1+(19/25)^2/4<6/5$. Thus each pair gain is bounded by $6T/\pi$ times the sum of its two excesses. Summing on a cycle counts each excess twice.
+
+For sharpness use $R,B_1,B_2$ twice, with the two $B$ maps in table order. At $p$, $R$ comes from the doubled factors $(1,-1,-1,1)$ and $(1,-1,1,1)$. The $B$ maps use equal doubled factors $(1,1,-1,1)$ and $(1,-1,1,-1)$, respectively. Bilateral multiplication gives the indicated images, and $B_1B_2=1$ while $R^2=1$. The cyclic two-step cosine numerators are $-(t^2+3t+1),N,-(t^2+3t+1)$ per three moves. As $t\uparrow T$ from below, the one-step cosines tend to $(1/2,0,0)$. The positive gains per three moves sum to $4t/N\to T$ and the excesses sum to $\pi/12$ in the limit. For rational $t=j/k<T$ the integer launch $(j,k,-j-k)$ has squared norm $2(j^2+jk+k^2)$ and all angles are strict. The conjugated letters preserve the even-norm guards. This gives the same sharp supremum in both launch classes. [Sign-plane alphabet](#sec-waist-sign-planes)
+
+On a coordinate plane with unequal nonzero magnitudes take $p=(t,1,0)$, $0<t<1$, and $N=1+t^2$. Group the acute successors into four types as follows.
+
+| Type | Relative maps | Weight $w_i$ |
+|---|---|---|
+| $f_+$ | $(y,z,x),(y,-z,-x)$ | $t$ |
+| $f_-$ | $(-z,x,-y),(z,x,y)$ | $t$ |
+| $g$ | $(x,z,-y),(x,-z,y)$ | $t^2$ |
+| $h$ | $(-z,y,x),(z,y,-x)$ | $2t-t^2$ |
+
+Multiplying pairs of these maps gives the matrix of groupwise maximal positive gain numerators, in table order,
+$$
+\begin{pmatrix}
+p_0&2b&t&b\\0&p_0&0&t\\0&t&0&t\\t&b&t&0
+\end{pmatrix},
+\qquad b=t-t^2,\quad p_0=(-t^2+3t-1)_+\le t.
+$$
+The $(i,j)$ entry is at most $w_i+\phi_j-\phi_i$ with $\phi=(0,b,0,b)$. Thus summing around a cycle bounds the gain by $\sum_i w_i/N$. For $f_\pm,g$, the cosine is $w_i/N\le1/2$. For $h$, the cosine is $c=1/N$ and $w_h/N=W(c)=2\sqrt{c(1-c)}-(1-c)$. The function $F(c)=E(c)-(3/7)W(c)$ starts convex and then is concave on $[1/2,1]$, since the sign of $F''$ is the sign of the strictly decreasing $3/14-c^{5/2}/(1+c)^{3/2}$. It satisfies $F(1)=0$, $F(1/2)>0$ and $F(1/2)+F'(1/2)/2=\pi/3-1/\sqrt3-3/7>0$. Its tangent at $1/2$ bounds the convex portion from below and the chord to $1$ bounds the concave portion. Thus every excess is at least $(3/7)w_i/N$ and the cycle ratio is at most $7/3<12T/\pi$. [Coordinate-plane alphabet](#sec-waist-coordinate-planes)
+
+Off the seven planes a single available rotation axis yields zero gain, since its rotations have order three. With two axes use the ordered launch proportional to $(u,(1-v)/2,(1+v)/2)$. Put $s=(1-v^2)/4$ and $d=u^2+(1+v^2)/2$. Then $0\le v<1$, $0<u<s$. The cosines are $A=(s+u)/d$, $B=(s-u)/d$, with $0<B\le1/2$ and $A\le8/9$. The last bound follows by maximizing in $u$ at $s$, where the value is $2s/(1-s)^2$. The relative moves $(z,x,y),(y,z,x),(-z,-x,y),(-y,z,-x)$ give the positive gain matrix multiplied by $d$,
+$$
+\begin{pmatrix}0&0&U_+&0\\0&0&Y&V_+\\V_+&0&0&0\\Y&U_+&0&0\end{pmatrix},
+\quad U=3s-d+uv,\quad V=3s-d-uv,\quad Y=v(1-v).
+$$
+On $[1/2,8/9]$, $E(c)\ge\pi/12+(\pi/36)(c-1/2)$. Indeed the sixth-degree cosine lower polynomial at $19/40$ exceeds $8/9$, and $97\pi/648<19/40$, which gives the chord comparison at $8/9$. Together with the low chord this bounds $(36/(5\pi))dE$ below by the weights $w_A=\min(6(s+u)/5,d/2+(s+u)/5)$ and $w_B=6(s-u)/5$ for the corresponding cosines. In particular $w_A\ge w_B$. Listing simple cycles in the four-entry order reduces the bounds to $Y,U_++V_+\le w_A+w_B$ and $U_++Y\le w_A+2w_B$. Indeed, with one vertex of each type the totals are $Y$ or $U_++V_+$. With two of one type and one of the other the totals are $U_+$ or $V_++Y$, and $V_+$ or $U_++Y$, respectively. With two of each the totals are bounded by $2Y$, $2U_+$, $2V_+$ or $U_++V_++Y$.
+
+For $Y$ use $Y\le2s$ and $Y\le1/4\le d/2$. For $U_++V_+$ it suffices to bound $U$ and $U+V$. Both are at most $12s/5$ by $d\ge1/2$ and $s,uv\le1/4$. Subtracting them from the other trial sum $d/2+7s/5-u$ gives, respectively, a quantity at least $1/10-v/4+23v^2/20>0$ and exactly $(5/2)(u-1/5)^2+(12/5)v^2$. To bound $U+Y$, subtract it from each trial sum for $w_A+2w_B$. Both differences decrease as $u$ increases to $s$. At $u=s$ their lower bounds are $7/20-5v/4+33v^2/20$ and $31/160-5v/4+177v^2/80$. Both are positive by completing the square. This bounds the generic ratio by $36/(5\pi)<12T/\pi$ and finishes the computation of $C$. [Generic angle types](#sec-waist-generic)
+
+### A stationary construction above the onset
+
+Fix $a=B/\kappa\in(a_*,2)$ and take a strict guarded cycle with $P(1-1/a)\sum g_i>\sum e_i$. Repeat it with gap $\tau$ after gate $i$ if $g_i>0$ and gap $2\tau$ otherwise. Use uniform phase over its period $T_0\tau$. Write $k(s)$ for the resulting expected endpoint deficit at lag $s\tau$ and $\ell_0=\sum\theta_i/T_0$. Counting one-gate deficits and pair placements gives
+$$
+\frac{k(s)}{s}=\frac{\sum d_i+(1-1/s)\sum g_i}{T_0},\qquad 1<s<2.
+$$
+Hence $Pk(a)/a>\ell_0$. Choose $\mu>\ell_0/P$ and a closed interval $I$ around $a$ in $(1,2)$ with $a$ in its interior and $k(s)/s\ge\mu$ there. Multiply $k$ by a smooth cutoff supported in $(1,2)$, equal to one on $I$ and valued in $[0,1]$, to obtain $0\le f\le k\le2$. For a small fixed $\gamma>0$ put $v(x)=u(x)-\gamma\tau f(x/\tau)$. The local bounds $-u''(x)=\kappa/x+O(1)$ and $u'(x)\to\infty$ preserve strict concavity and increase on the support. Off the support $v=u$, and $v'$ is locally absolutely continuous away from zero. Write $r_v=\max_{0<x\le H}(v(x)-\delta)/x$. At either endpoint $\tau s$ of $\tau I$, the unperturbed objective falls below $r_\delta$ by a quantity tending to $\kappa[\log(s/a)+a/s-1]>0$. Unimodality gives the same positive lower bound outside $\tau I$ for all small $\tau$. Choose $\gamma$ small enough that the perturbation at $\eta$ costs less than that gap. The maximizer $\eta_v$ therefore belongs to $\tau I$, and $r_v\le r_\delta-\gamma\mu$ because $f(s)/s\ge\mu$ there.
+
+Use the stationary single-gate width law with density $2x(-v''(x))/D$ for $\eta_v<x<H$ and mass $2Hv'(H)/D$ at $H$, where the single-gate deficit $D>1/2$ approaches one from below. Its deficit $V$ equals $r_v x$ up to $\eta_v$ and $v(x)-\delta$ afterward. This follows by integrating the width deficit $(D/2)\min(x/w,1)$ and using $v(\eta_v)-\eta_v v'(\eta_v)=\delta$. Concavity gives $0\le v-V\le\delta$ over the window. All widths exceed $\tau$ and the active mass is at most $4u(H)<1$. Replace $\gamma\tau$ of the constant-path mass with the phased cycle. The combined error lies in $[-2\gamma\tau,\delta]$ because $u(x)-V(x)-\gamma\tau k(x/\tau)=(v(x)-V(x))+\gamma\tau[f(x/\tau)-k(x/\tau)]$. Take $2\gamma<B$ to make it feasible. The angular rate approaches at most $Pr_v+\gamma\ell_0\le Pr_\delta-\gamma(P\mu-\ell_0)$. For $B\ge2\kappa$, take any $a'\in(a_*,2)$ and apply the same construction at the stronger spacing $\sigma=B\tau/(\kappa a')>\tau$. The tolerance and reference rate are the same, and $\delta/\sigma\to\kappa a'$.
+
+### A positive saving requires an increase in gate rate
+
+Let $n$ be the actual gate rate, $j=n-r_\delta\ge0$, and $c_\delta=r_\delta-(u(3\eta)-\delta)/(3\eta)$. For $\tau\le\eta$ and $3\eta\le H$,
+$$
+Pr_\delta-L\le P(\eta/\tau-1)j+3\sqrt3\,P\sqrt{j(j+c_\delta)}.
+$$
+Put $z_i=P-\theta_i$. In an $\eta$ window with gate count $J$ and endpoint deficit $D$, one has $\sum z_i^2\le3P^2(J-D)$. For one gate use $z_i\le P\cos\theta_i$. For two use $J-D\ge1-\cos(z_1+z_2)\ge2(z_1+z_2)^2/\pi^2$ by spherical distance. For at least three use $J\le3(J-D)$. Accuracy therefore bounds the squared shortfall rate by $3P^2j$. Any gate with a neighbor within $\eta$ on both sides forces $J\ge3$ whenever it lies in the middle third of a $3\eta$ window. Such gates have rate at most $9(j+c_\delta)$, so Cauchy–Schwarz gives the square-root term. For each other gate choose a vacant side within $\eta$. If the left side is vacant, then the gate is alone when placed in the last $\tau$ of an $\eta$ window. Use the first $\tau$ when the right side is vacant. These placements are disjoint for distinct gates, giving a remaining shortfall rate at most $P(\eta/\tau)j$. The total shortfall rate is $Pn-L$, which proves the estimate. Since $c_\delta\to\kappa(\log 3-2/3)$ and $\eta/\tau\to B/\kappa$, an $o(1)$ excess gate rate forces the positive saving to vanish.
