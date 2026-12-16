@@ -266,7 +266,7 @@ $k\ge2$ 时和至多为一，$k=1$ 时 $\theta=\pm\pi/3$，和为 $3/2$。$k=0$ 
 
 两边都有 $40000$ 列和同样多的行。要检验这样的配对，先放宽要求，甚至允许行列、站点、时刻任意混合。
 
-::: {.theorem #thm-ou-apph-h16-site-products title="单点门上全部独立源的线性乘积分解" status="written-proof" proof="pf-ou-apph-h16-site-products" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.4.3, site-gate source products"}
+::: {.theorem #thm-ou-apph-h16-site-products title="单点门上全部独立源的线性乘积分解" status="written-proof" proof="pf-ou-apph-h16-site-products" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.4.3, site-gate source products" request="https://github.com/the-omega-institute/trureturing-requests/issues/2176"}
 在 H.4.1 的壁上按 (1)–(3) 保留每步两个单点层后的全部源。允许任意可逆复线性源识别、独立的相互作用因子及非零背景标量。除去因子内部换元，所有乘积恰由下列连通分量的任意分组给出。
 
 - $t=0$ 时有 $125$ 个分量，每个空间点的整条时间柱为一个分量。
@@ -341,7 +341,7 @@ $t=0$ 时其余连接逐点可逆，恰留下各条时间柱。$t\ne0$ 时，把
 
 把已经合成的跃迁与时间输运重新逐层写开。每加一次相干态分解，就多出可以独立求导的源。它能携带哪种轻模？
 
-::: {.theorem #thm-ou-apph-h16-aux-products title="全部层的乘积分类与自由外尔因子" status="written-proof" proof="pf-ou-apph-h16-aux-products" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.4.4, all-layer auxiliary products"}
+::: {.theorem #thm-ou-apph-h16-aux-products title="全部层的乘积分类与自由外尔因子" status="written-proof" proof="pf-ou-apph-h16-aux-products" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.4.4, all-layer auxiliary products" request="https://github.com/the-omega-institute/trureturing-requests/issues/2177"}
 在 [@thm-ou-apph-h16-site-products] 的条件下，每步在两个单点层、十二个匹配层和一个时间输运层后都保留独立源。显式线性换元给出 (1) 乘 $260000$ 个非奇异辅助高斯对。除原分量的分组与因子内换元外，乘积分解的全部自由度恰为辅助空间的正交直和分解，正交性取自二次项对应的交替双线性形式。
 
 在 Wilson 核有隙的背景上，允许任意余因子并计入实际换元行列式，自由重叠轻模积分可分出当且仅当 $D_L$ 为双射。这个因子完全来自辅助对，且可等变地取出。
@@ -448,7 +448,7 @@ $\det R$ 上则取倒数。$Q$ 固定，轻模线取 $P$ 返回因子的倒数�
 
 考察 (6) 的完整 Dirac 对，允许再加任意多成对的壁分解变量或其他权为相反单位荷的变量对。取系数中性、旋转不变的任意偶多项式密度，容许混合相互作用。用正则投影插入，或用交织旋转且保持仅插轻模这一含义的识别。确切地，关掉其余源后，每个定权轻模检验须由同权插入表示。要留下 H.4.2 的轻模泛函，就必须在局部标架中对所有这类检验得到同一非零倍数的高斯读数。也可只在成对壁变量上按此要求读系数。
 
-::: {.theorem #thm-ou-apph-h16-species-ward title="仅插轻模的物种选择定则与补偿下界" status="written-proof" proof="pf-ou-apph-h16-species-ward" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.4.6, species Ward obstruction and sharp compensation"}
+::: {.theorem #thm-ou-apph-h16-species-ward title="仅插轻模的物种选择定则与补偿下界" status="written-proof" proof="pf-ou-apph-h16-species-ward" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.4.6, species Ward obstruction and sharp compensation" request="https://github.com/the-omega-institute/trureturing-requests/issues/2178"}
 记六个物种的指数向量为 $\mathbf I$。上述联合积分若 $\alpha\cdot\mathbf I\ne0$，则关掉其余源后，在局部标架中不可能对所有轻模检验给出 H.4.2 的高斯泛函乘同一个非零常数。
 
 假设质量 $139/40$ 时两种周期单位磁权 $k=\pm1$ 的 $100$ 维块各有 $50-n_+=2$，$n_+$ 为正本征值数。则对每种自旋结构都有连通有隙分支，$\mathbf I=(300,0,0,100,0,0)$。在下述代表场上，整个规范稳定子在轻模线上作用平凡。要让轻扇区中非零的零模检验在联合积分中存活，至少还需 $400$ 个绝对物种荷为一的基本场，等号要求全为正荷。
@@ -602,7 +602,7 @@ $$
 
 现在撤去相干态分解所添的坐标。若要求独立源由原来等时 CAR 的线性正则变换携带，能否把轻模的生成元降到二次？
 
-::: {.corollary #cor-ou-apph-h16-canonical title="物理生成元的十六次障碍" status="written-proof" proof="pf-ou-apph-h16-canonical" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.4.8, canonical generator obstruction"}
+::: {.corollary #cor-ou-apph-h16-canonical title="物理生成元的十六次障碍" status="written-proof" proof="pf-ou-apph-h16-canonical" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.4.8, canonical generator obstruction" request="https://github.com/the-omega-institute/trureturing-requests/issues/2179"}
 在 Gauss 限制前的完整源代数上，取光滑空间链波函数，令
 
 $$
