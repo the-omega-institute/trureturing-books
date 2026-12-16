@@ -766,7 +766,7 @@ Smooth fields lull one into complacency; full lattice path integrals live in the
 
 ### 7.3.1 Rough Center Anomalies, Electromagnetic Cartan Charge, and the Quadratic Index Law
 
-Inside that rough domain, four sharp non-perturbative results set the exact boundaries of what works and what breaks:
+The table gives four nonperturbative tests. Can restricting the group to the mirror wall's $G_6=S(U(3)\times U(2))$ evade the obstruction? Even sitewise frame changes cannot reduce the original $(2,7)$ field to this group. Yet two periodic magnetic backgrounds inside it on $5^4$ give continuous central charges $75,300$ at mass $139/40$. Reduction modulo two proves invertibility after sign changes. Averaging over sixteen determinant-one sign fields then gives a charged open set of positive Haar measure for each spin structure. A gauge scalar cannot serve as an equivariant Weyl volume there. See [Appendix H.3.2](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl) [@thm-ou-apph-h16-weyl].
 
 | Test arena | Explicit lattice construction | Quantitative obstruction or survival bound | Replay certificate |
 | :--- | :--- | :--- | :--- |
@@ -975,6 +975,8 @@ The full-space bottom is also $E_+$ and the entire odd spectrum lies at or above
 
 [Physical odd probes](appendix-a-h16-odd-threshold.md#sec-ou-appa-h16-probes) have imaginary-time correlations decaying at rate at least $\gamma$. The [closed-time twisted traces](appendix-a-h16-odd-threshold.md#sec-ou-appa-h16-traces) [@pro-ou-appa-h16-twisted-traces] give an independent comparison in the narrower window $0<|t|\le2^{-39}\Delta$ at specified long times. Low even levels and decoupling of charged mirrors remain open.
 
+**Does the mirror wall admit a local Euclidean time lattice?** On the same finite open box, adjoint sequences of local gates enclose the electric heat kernel for all $u,g>0$, real $t$, steps $a>0$ and step counts $N\ge1$. Antiperiodic closure makes the ordered reflection pairing a squared norm. Periodic closure subtracts the odd initial sector's contribution and allows negative values even for even observables. At fixed box and couplings, transfer powers differ from the heat semigroup at matching grid times by $O(a)$ in trace norm on compact positive time intervals. Reflection positivity still permits a negative fixed-link ordinary trace on one site. See [Appendix H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) [@thm-ou-apph-h16-thermal].
+
 3. **The 15-Weyl Local Counterexample vs. the 4D Boundary Anomaly (ARGUED / NUM).** Without an additional half-filling ($N=15$) or particle–hole requirement, the universal on-site conjecture that the $30$-mode 15-Weyl Hilbert space admits no $G_6 \times \mathbb{Z}_4^X \times SU(2)_{\mathrm{spin}}$-invariant unique gapped ground state is false: with trivial vacuum lift, setting $X = i^N$ (satisfying the fermionic group law $X^2 = (-1)^N$) and $H_{15} = \mu N$ ($\mu > 0$) directly yields the unique singlet ground state $|0\rangle$ with gap $\mu$. Exact Weyl-character torus integration gives the joint $G_6 \times SU(2)_{\mathrm{spin}}$ singlet dimensions at even fillings $N = 0,2,\dots,30$ as
 
 $$
@@ -988,7 +990,7 @@ This chapter has established the torus-wide five-charge spectral gap ($\lambda_3
 
 1. **Uniqueness of three generations**: globally shared cutoffs across all positive zeros admit $\{1, 3, 7, 15\}$; the widest gap picks $1$, and equal cyclic-character weight still leaves $3$ and $15$. Arc geometry has not yet singled out $3$ uniquely.
 2. **Dynamical origin of the cutoff**: while $T$ reads only shell edge weights, enlarging vertices to conjugate charge pairs collapses the unconstrained minimum to zero and drops #8359's charge-2 count under charge conjugation; deriving the physical cutoff from the underlying action remains open.
-3. **Intrinsic rough-measure protection**: removing the $(I_{\bar{\mathbf{5}}}, I_{\mathbf{10}}) = (2, 7)$ center charge $2 \pmod 5$ and electromagnetic Cartan charge $-100$ in an interacting 4D chiral gauge theory without external four-frame Higgs pinning remains an unsolved lattice problem. The odd threshold and positivity of the specified twisted traces leave the local, gauge-consistent phase of the fermion measure unresolved.
+3. **Intrinsic rough-measure protection**: removing the $(I_{\bar{\mathbf{5}}}, I_{\mathbf{10}}) = (2, 7)$ center charge $2 \pmod 5$ and electromagnetic Cartan charge $-100$ in an interacting 4D chiral gauge theory without external four-frame Higgs pinning remains an unsolved lattice problem. The odd threshold, positivity of the specified twisted traces and thermal reflection positivity leave the local gauge-consistent measure phase unresolved. [Even with strictly positive wall weights](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl), a common action still requires light- and zero-mode factorization, a compensating gauge cocycle, verification on every loop, a local current and a proof of mirror decoupling.
 :::
 
 ::: {.film src="three-light-modes"}

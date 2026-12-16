@@ -287,6 +287,7 @@
     - [Two Clock Readings of a Common Four-Spectrum Cutoff](appendix-h-four-spectrum-clock-readings.md)
     - [A light-spectrum CP time window in the one-singlet lift](appendix-a-light-spectrum-cp-window.md)
       - [The four-mass-pole threshold in the one-singlet lift](appendix-h-light-spectrum-cp-window.md)
+  - [H.3 Euclidean Regulation of the Sixteen-Slot Mirror Wall and the Weyl Determinant Line Obstruction](appendix-h-h16-euclidean-regulator.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
     - [I.1.1 Common prefactors and absolute scales in theta chains](appendix-i-common-prefactor-composites.md)
