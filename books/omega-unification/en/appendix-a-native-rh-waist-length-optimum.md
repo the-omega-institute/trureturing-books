@@ -1,6 +1,6 @@
 # The Exact Short-Window Waist Arc Cost
 
-The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the entire joint budget region survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$. On this scale, constraining the mean delay in a convex hull of one- and two-letter laws gives the complete count and length budget for every finite spacing ratio. [Full spacing budget](#sec-waist-spacing-full-budget)
+The original Hurwitz gates attain the smallest length per signed endpoint deficit with two gates launched in a coordinate plane. In the stationary short-window RH model, two explicit word families give the entire closed budget region for gate count and arc length. As the tolerance $\delta$ tends to zero, the entire joint budget region survives a minimum gate spacing up to a sharp threshold on the scale $\delta/\log(1/\delta)$. On this scale, constraining the mean delay in a convex hull of one- and two-letter laws gives the complete count and length budget for every finite spacing ratio. [Full spacing budget](#sec-waist-spacing-full-budget) At diverging spacing ratios with spacing below the tolerance scale, the half-turn curve gives a length formula with bounded remainder, and the count boundary acquires a logarithmic cost. [Diverging spacing ratios](#sec-waist-spacing-diverging)
 
 ## The minimum {#sec-waist-length-optimum}
 
@@ -740,3 +740,76 @@ These inequalities describe $\mathcal B_\mu$. For fixed $v$, minimize $l+vj$ on 
 ### Attaining the budget by stationary mixtures
 
 For the reverse inclusion take a finite mixture of the generators with average delay $a\le\mu$. If necessary mix in positive probability of the count-one limit to make the delay strictly below $\mu$, with convergent costs as the added probability vanishes. Approximate by guarded strictly acute words with $D>2u(H)$, choosing them close enough that their mean delay $\widetilde a$ satisfies $|\widetilde a|<\mu$. Use a common inner tolerance $\vartheta\delta$. The undelayed Grams coincide, and the smallest active width, of order $\vartheta\delta$, exceeds $2\tau$ for all sufficiently small $\delta$. Thus the delayed laws satisfy samplewise spacing. Their two-letter delay coefficients multiply the same function $\min(s,1)$ in microscopic lag, and the one-letter correction vanishes. Mixing whole stationary paths gives uniform error at most $(\vartheta+\kappa\lambda|\widetilde a|+o(1))\delta$. Choose $\vartheta>0$ in the slack. The normalized costs tend to those of the fixed mixture since $r_{\vartheta\delta}/R_\delta\to1$. Decreasing the approximation error through tolerance cutoffs gives convergence for all small $\delta$, and upper budget increments give the full upper closure. The case $\lambda=0$ uses the same construction with no finite delay constraint and the lower bound at $p=0$. [Uniform Gram estimate](#sec-waist-critical-length-spacing)
+
+## Arc length and gate count at diverging spacing ratios {#sec-waist-spacing-diverging}
+
+`ARGUED` In the same short-window model, suppose $b=\delta/\tau\to\infty$ and $b/R_\delta\to0$. Write $P=\pi/2$, $U=u(\tau)/\tau$, and $G_C(v)=g_C(y)$ at the small root of $\alpha_C(y)=v$. For real launches and guarded even-norm integer launches, the infimum $A_{\min}$ of the expected arc length satisfies
+$$
+\frac{A_{\min}}{H\rho_0}
+=U G_C(b/U)+O(1)
+=P r_\delta-b+P\kappa\log b+(P-1)\frac{b^2}{R_\delta}
+  +O\left(1+\frac{b^3}{R_\delta^2}\right).
+$$
+The bounds are uniform as $b\to\infty$ and $b/R_\delta\to0$. The leading saving from the single-gate length $H\rho_0 P r_\delta$ is $H\rho_0 b$.
+
+The additional gate count required for this saving depends on $q_\delta=b^2/r_\delta$. For feasible upper budgets $(N,A)$ define
+$$
+X_\delta=\frac{N/H-r_\delta}{q_\delta},
+\qquad Y_\delta=\frac{P r_\delta-A/(H\rho_0)}{b}.
+$$
+Suppose $q_\delta\to Q\in[0,\infty]$. The finite limits $(X,Y)$ of the upper budgets are exactly the following points. Both launch classes realize these limits along every spacing schedule satisfying the corresponding hypotheses.
+
+| $Q$ | Region of finite limits |
+|---|---|
+| $0$ | $X\ge0$, $Y\le0$ |
+| $0<Q<\infty$ | $X\ge0$ when $Y\le0$. $X\ge Y^2+(\kappa/Q)\log(1/(1-Y))$ when $0<Y<1$ |
+| $\infty$ | $Y\le1$, $X\ge(\max(Y,0))^2$ |
+
+### Uniform remainder for length
+
+Set $r=r_\delta$, $\eta=m^{-1}(\delta)$, where $m(x)=u(x)-xu'(x)$. The cusp estimate $-u''(x)=\kappa/x+O(1)$ gives $\eta\sim\delta/\kappa$, $r=u'(\eta)=R_\delta+O(1)$, and $U-r=\kappa\log b+O(1)$. The half-turn curve at $y=0$ gives $G_C(v)=P-v+(P-1)v^2+O(v^3)$. These identities yield the displayed expansion from the bounded remainder. [Half-turn curve and angle packing](#sec-waist-spacing-large-ratio)
+
+Set $v=b/U$, $p=-G_C'(v)$, $c=G_C(v)+pv$, and $a=c-p$. The half-turn supporting minimum gives $Z=\ell-pS-aD\ge0$ for every word. Here $p\to1$, $a\to P-1$, and $c\le P$. For a gate of angle $\theta$, put $d=1-\cos\theta$ and $w=\theta-cd\ge0$. Call a gate large if $\theta\ge0.8$, and let $T$ be the sum of the other angles. There is a uniform $\gamma>0$ for which $Z\ge\gamma T$. When there is exactly one large gate, its charge $w$ can be added to this bound. When there are at least three large gates, $\gamma$ times the sum of their charges can be added. [Half-turn supporting minimum](#sec-waist-spacing-large-exact)
+
+With at most one large gate, the spherical triangle inequality and the Lipschitz bound for cosine give $|D-d|\le T$, taking $d=0$ if there is no large gate. The concave function $f_p(\theta)=\theta-p(1-\cos\theta)$ satisfies $f_p(\theta)\ge0.62\theta$ on $[0,0.8]$, and the limit of $a$ is strictly less than $0.62$. The sole large gate contributes $f_p-ad=w$. With at least three large gates, each contributes $f_p(\theta)\ge f_p(0.8)>0.496$, while $D\le2$ and $w\le P$. The inequality $3(0.496)>2(P-1)$ gives a uniform positive $\gamma$.
+
+With two large gates, first erase loops from the word. Each erased angle contributes $f_p(\theta)\ge(1-2/\pi)\theta$. If both large gates remain, only reduced words of at most $23$ gates need be considered. Failure of a uniform bound gives a sequence with $v\to0$, $T>0$ and $Z/T\to0$. Pass to a fixed word and convergent launch directions. The limiting word attains equality in the angle-packing inequality at $p=1$. Positive deficit at most one permits only a single right angle at equality. A strict chord inequality covers deficits between one and two. At deficit two the sum of angles is at least $\pi$. The packed cost grows strictly with that sum, and strict concavity of $f_1$ forces two right angles and zero for all other angles at equality. Thus $T\to0$. Outside the seven planes, the two acute cosines would have to tend to one and zero. The first limit forces the ordered direction to approach $(1,1,1)/\sqrt3$, where the other cosine tends to $-1/3$. On the union of the planes pass to a fixed plane and write the launch as $q_0\cos t+q_1\sin t$ around the limiting direction $q_0$. The chord of any retained small gate is exactly $\lVert(P_i-P_{i-1})q_1\rVert|\sin t|$, where $P_i$ are the linear prefix maps. Its coefficient is positive because the gate is constant on $q_0$ and nonconstant along the sequence. Hence $t=O(T)$ and the two large angles have the form $P-z_i$, with $z_i=O(T)$. The expansion $f_p(P-z_i)=P-p-(1-p)z_i+O(z_i^3)$ and $D\le2$ give $Z\ge2(P-c)+0.62T-o(T)$, a contradiction. [The two cosines for generic launches](#sec-waist-generic)
+
+For a feasible stationary law let $L=A/(H\rho_0)$ be the actual angular length rate and $s$ the rate of individual deficits. A half-open window of length $\tau$ contains at most one gate, giving $s\ge U-b$. Divide time into half-open bins of width $\tau$. Let $B_k$ be the rate of the charge $w$ of large gates with another large gate on both sides at bin distance less than $k$. The total charge rate is $W=L-cs$. Let $Z_k$ be the defect of a window of $k$ consecutive bins, with $k$ a sufficiently large multiple of four. Sum the charges over the $k$ placements of a given bin. A small gate earns at least its $w$. A large gate outside $B_k$ can be placed at the beginning or end with no other large gate in the window, earning its $w$. A gate counted by $B_{k/4}$ has at least $k/2$ middle placements with at least three large gates, earning $\gamma w$ each time. The three classes are disjoint. By stationarity, $\mathbb E Z_k/\tau\ge W-B_k+(\gamma k/2)B_{k/4}$.
+
+For $k\tau\le H$, the cusp gives $u(k\tau)/\tau\ge kU-O(k(1+\log k))$. Apply the accuracy bound $\mathbb E D\ge u(k\tau)-\delta$ to $Z_k$, subtract $W$, and use $kp\ge c$ and $s\ge U-b$. This yields
+$$
+-B_k+\frac{\gamma k}2 B_{k/4}
+\le (k-1)(L-cU+pb)+O(k(1+\log k)).
+$$
+Use $k_j=K4^j$, with $K$ a sufficiently large multiple of four, through the last index $J$ for which $k_J\tau\le H$. Sum with weights $8^{-j}$. Each negative term except the last is absorbed by the next term because $\gamma k_{j+1}/16\ge1$. The last loss is at most $8^{-J}P/\tau=O_H(\sqrt\tau)$, and the weighted errors sum to a constant. Hence $L\ge cU-pb-O(1)=UG_C(b/U)-O(1)$.
+
+For recovery put $h=U/b$, $\epsilon=h^{-1/2}$, $r_0=u'(\tau)$, and $r_2=u'(h\tau)-u'(H)$. Set $T_0=b-m(\tau)/\tau-\epsilon$. Then $h\to\infty$, $h\tau\to0$, and $r_0-r_2=O(1+\log h)$. Use the stationary binary width law with density $2x(-u''(x))/D$ on $\tau\le x<H$ and atom $2Hu'(H)/D$ at $H$. Each component uses its own $D>1/2$, so the total mass is at most $4u(H)<1$. Use a single gate on $[\tau,h\tau)$ and at the atom, and the delayed half-turn pair on $[h\tau,H)$. The internal gap of the pair and the next possible gap are at least $\tau$.
+
+Before delay the loss equals $r_0x$ for $x\le\tau$ and $u(x)-m(\tau)$ afterward. Take a strictly acute half-turn approximation with $|\alpha r_2-T_0|<\epsilon/4$. The integrated delay adds $\alpha r_2\min(x,\tau)$ to the Gram, with zero remainder up to $\tau$ and remainder $O(\tau/h)$ afterward. In the latter estimate the pulses involve only continuous widths at least $h\tau$ and contribute $O(\tau^2/(h\tau))$. The accuracy difference grows from zero on $[0,\tau]$. On $[\tau,H]$ it is $\delta-\epsilon\tau$ up to an error at most $\epsilon\tau/4+O(\tau/h)$, so it stays in $[0,\delta]$. The strict launches of both word types can be guarded by approximating with rational directions, clearing denominators, and doubling. [Width-law Gram estimate](#sec-waist-critical-length-spacing)
+
+Delay preserves the angle and count rates. Approximating both angle ratios to within $\epsilon/U$ gives $L\le P(r_0-r_2)+r_2G_C(T_0/r_2)+o(1)$. For $F(r',T')=r'G_C(T'/r')$, one has $F_{r'}=P+O((T'/r')^2)$ and $F_{T'}\to-1$. After adding the single-gate term, replacing $r_2$ by $r_0$ costs $O((1+\log h)/h^2)$. With $r_0=U-\kappa+o(1)$ and $T_0=b-\kappa+o(1)$, this gives $L\le UG_C(b/U)-\kappa(P-1)+o(1)$.
+
+### Gate-count boundary and recovery
+
+First suppose $Q<\infty$ and $Y>0$. For laws with feasible budgets tending to $(X,Y)$, the actual count rate $n$ satisfies $r\le n\le r+(X+o(1))q_\delta$. The total rate of the differences $z=P-\theta$ is $Pn-L\ge(Y+o(1))b$. Take a window of length $x=a\eta$ for any fixed $a>0$. Accuracy and the cusp expansion give
+$$
+\frac{\mathbb E(J-D)}{x}\le n-\frac{u(x)-\delta}{x}=O_a(1+q_\delta),
+\qquad
+\frac{u(a\eta)-\delta}{a\eta}=r+\kappa(1-\log a-1/a)+o(1).
+$$
+Fix $0<\varepsilon<P$. In a one-gate window with $z\ge\varepsilon$ the gap is $J-D\ge\sin\varepsilon$. In a two-gate window with any $z\ge\varepsilon$, the endpoint angle is at most $\pi-\varepsilon$, so $J-D\ge1-\cos\varepsilon$. For $J\ge3$, one has $J\le3(J-D)$. Hence gates with $z\ge\varepsilon$ have rate $O_{a,\varepsilon}(1+q_\delta)$. Gates with a neighbor strictly within $x$ on both sides also have bounded rate. Such a gate in the middle third of a $3x$ window forces at least three gates, so their rate is at most $9[n-(u(3x)-\delta)/(3x)]$.
+
+After excluding these two classes, the remaining cosine intensity divided by $b$ has lower limit at least $Y\cos\varepsilon$, since $z\le\cos\theta/\cos\varepsilon$. Assign every remaining gate one side without a neighbor within $x$. A gate missing a left neighbor is alone when placed in the last $\tau$ of the window. A gate missing a right neighbor is alone in the first $\tau$. The one-gate events are disjoint after assigning one side per gate. By stationarity their contribution to $\mathbb E(J-D)/x$ has lower limit at least $\kappa Y\cos\varepsilon/a$ because $\tau b/x\to\kappa/a$.
+
+Now take windows containing exactly two gates with $z_1,z_2<\varepsilon$. They carry a rate at least $(Y+o(1))b$ of $z_1+z_2$. In the other windows the sum of the angle differences is bounded by a constant times $J-D$. Use $z\le P\cos\theta$ for a single gate, $J\le3(J-D)$ for at least three gates, and the bound $1-\cos\varepsilon$ for excluded pairs. On the selected pairs, $J-D\ge1-\cos(z_1+z_2)\ge c_\varepsilon(z_1+z_2)^2$, where $c_\varepsilon\to1/2$. The probability of such a window divided by its length is at most $n/2$. Cauchy–Schwarz then gives a gap rate at least $(2c_\varepsilon Y^2+o(1))b^2/n$. Add the disjoint single-gate and pair contributions and let $\varepsilon\downarrow0$ to obtain
+$$
+\liminf(n-r)\ge QY^2+\kappa(1-\log a-(1-Y)/a).
+$$
+For $0<Y<1$, take $a=1-Y$. For $Y\ge1$, letting $a\downarrow0$ excludes bounded excess count. For $Q=0$ and $Y>0$, taking $a=1$ already contradicts $n-r\to0$.
+
+When $Q=\infty$, use the supporting minimum $M(0,v)$ from the finite-spacing section. Near zero, the count and angle ratios on the half-turn curve are $1+y^2+O(y^4)$ and $P-y+O(y^2)$. On the moved-coordinate curve near $t=1$, put $t_0=\sqrt{1-t}$. The ratios are $1+t_0^2/2+O(t_0^4)$ and $P-t_0/2+O(t_0^2)$. Away from these endpoints the count ratio is strictly above one. For large $v$, a parameter beating $P+v$ must be $O(1/v)$. Completing the squares gives improvements of $1/(4v)+O(v^{-2})$ and $1/(8v)+O(v^{-2})$, respectively, so $M(0,v)=P+v-1/(4v)+O(v^{-2})$. Apply the support inequality at lag $\eta$ with $v=Vr/b$. For each fixed $V>0$ it gives $Y\le VX+1/(4V)$. Taking the infimum in $V$ gives $Y\le\sqrt X$. The length asymptotic gives $Y\le1$, and $J\ge D$ gives $X\ge0$. [Supporting inequality for all words](#sec-waist-spacing-full-budget)
+
+For $0<Q<\infty$ and $0<Y<1$, set the inner tolerance to $\delta'=(1-Y-b^{-1/2})\delta$ and use a delayed half-turn law with $\alpha_C r_{\delta'}=Yb$. The smallest active width is much larger than $\tau$. The pulse error $O(\tau)$ fits in the remaining margin $\sqrt b\,\tau$. Strict guarded approximants can change the angular rate, count rate and product $\alpha r_{\delta'}$ by $o(1)$ each. The cusp gives $r_{\delta'}-r\to\kappa\log(1/(1-Y))$. The two-gate ratio $1/(1-y^2)$ adds a count rate $Y^2Q+o(1)$, and the angular saving divided by $b$ tends to $Y$.
+
+For $Q=\infty$ and $0<Y\le1$, set $d_0=\min(\sqrt{q_\delta},(\log b)/2)$ and $\delta'=\delta e^{-d_0}$. Then $\delta'/\tau\ge\sqrt b$ and $r_{\delta'}-r=O(1+d_0)=o(q_\delta)$. With $K\tau$ a uniform pulse bound, take $\alpha_C r_{\delta'}=Y(b-\delta'/\tau-K-2)$ and choose the strict approximation so that this product changes by less than one. The error is at most $\delta$. The angular saving and excess count rate have leading terms $Yb$ and $Y^2q_\delta$. Finally the single-gate law at inner tolerance $\delta$ brings $1-D$ arbitrarily close to zero, giving excess count rate $o(q_\delta)$ and angular rate change $o(b)$. This realizes $Y=X=0$. Enlarge the feasible upper budgets to obtain all remaining points.

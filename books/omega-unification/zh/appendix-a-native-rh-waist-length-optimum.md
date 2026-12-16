@@ -1,6 +1,6 @@
 # 短视窗下赤道原生门的精确弧长代价
 
-原有 Hurwitz 门中，从坐标平面出发的两门字使每单位有符号端点亏损所需的弧长最小。在短视窗平稳 RH 模型中，两族显式门字给出门数和弧长的整个闭预算区域。当容差 $\delta$ 趋于零时，保持整个联合预算区域的最小门间隔在 $\delta/\log(1/\delta)$ 尺度上有一个锐阈值。在同一尺度上，对单门律和两门律的凸包施加平均延后约束，就得到每个有限间隔比下的整个门数与弧长预算。 [有限间隔下的完整预算](#sec-waist-spacing-full-budget)
+原有 Hurwitz 门中，从坐标平面出发的两门字使每单位有符号端点亏损所需的弧长最小。在短视窗平稳 RH 模型中，两族显式门字给出门数和弧长的整个闭预算区域。当容差 $\delta$ 趋于零时，保持整个联合预算区域的最小门间隔在 $\delta/\log(1/\delta)$ 尺度上有一个锐阈值。在同一尺度上，对单门律和两门律的凸包施加平均延后约束，就得到每个有限间隔比下的整个门数与弧长预算。 [有限间隔下的完整预算](#sec-waist-spacing-full-budget) 当间隔比发散且间隔仍小于容差尺度时，半转曲线给出有界余项的弧长公式，门数边界则出现对数代价。 [发散间隔比](#sec-waist-spacing-diverging)
 
 ## 精确最小值 {#sec-waist-length-optimum}
 
@@ -737,3 +737,76 @@ $$
 ### 用平稳混合实现预算
 
 反过来，混合有限多个生成点，使平均延后系数 $a\le\mu$。必要时以小的正概率混入单门极限，使平均延后严格小于 $\mu$。令这一概率趋零，代价趋于原值。用严格锐角且通过守卫的门字作近似，使 $D>2u(H)$，并让实际平均延后系数 $\widetilde a$ 满足 $|\widetilde a|<\mu$。使用共同的内层容差 $\vartheta\delta$。各宽度律的无延后 Gram 相同，最小活跃宽度与 $\vartheta\delta$ 同阶，当 $\delta$ 充分小时超过 $2\tau$，所以延后后仍逐路径满足门间隔。两门字的延后系数都乘以微观时差上的 $\min(s,1)$，单门修正为零。对整条平稳路径作混合，统一误差至多为 $(\vartheta+\kappa\lambda|\widetilde a|+o(1))\delta$。在余量内取固定的 $\vartheta>0$。由于 $r_{\vartheta\delta}/R_\delta\to1$，归一化代价趋于该固定混合的代价。沿递减容差截点减小近似误差，得到所有充分小容差下的收敛，再加非负预算增量即得整个上预算区域。当 $\lambda=0$ 时，同一构造无需有限延后约束，下界取 $p=0$。 [统一 Gram 估计](#sec-waist-critical-length-spacing)
+
+## 发散间隔比下的弧长与门数 {#sec-waist-spacing-diverging}
+
+`ARGUED` 在相同的短视窗模型中，设 $b=\delta/\tau\to\infty$ 且 $b/R_\delta\to0$。记 $P=\pi/2$，$U=u(\tau)/\tau$，$G_C(v)=g_C(y)$，其中 $y$ 是 $\alpha_C(y)=v$ 的近零解。允许实初态或通过守卫的偶范数整数初态时，期望弧长的下确界 $A_{\min}$ 满足
+$$
+\frac{A_{\min}}{H\rho_0}
+=U G_C(b/U)+O(1)
+=P r_\delta-b+P\kappa\log b+(P-1)\frac{b^2}{R_\delta}
+  +O\left(1+\frac{b^3}{R_\delta^2}\right).
+$$
+误差界在 $b\to\infty$ 且 $b/R_\delta\to0$ 时一致。相对于单门弧长 $H\rho_0 P r_\delta$，首项节省为 $H\rho_0 b$。
+
+这个节省所需的额外门数取决于 $q_\delta=b^2/r_\delta$。对可行上预算 $(N,A)$，定义
+$$
+X_\delta=\frac{N/H-r_\delta}{q_\delta},
+\qquad Y_\delta=\frac{P r_\delta-A/(H\rho_0)}{b}.
+$$
+设 $q_\delta\to Q\in[0,\infty]$。上预算的有限极限 $(X,Y)$ 恰为以下各点。两类初态都可沿任一满足相应假设的间隔函数实现这些极限。
+
+| $Q$ | 有限极限区域 |
+|---|---|
+| $0$ | $X\ge0$，$Y\le0$ |
+| $0<Q<\infty$ | $Y\le0$ 时 $X\ge0$。$0<Y<1$ 时 $X\ge Y^2+(\kappa/Q)\log(1/(1-Y))$ |
+| $\infty$ | $Y\le1$，$X\ge(\max(Y,0))^2$ |
+
+### 弧长的一致余项
+
+令 $r=r_\delta$，$\eta=m^{-1}(\delta)$，其中 $m(x)=u(x)-xu'(x)$。尖点估计 $-u''(x)=\kappa/x+O(1)$ 给出 $\eta\sim\delta/\kappa$、$r=u'(\eta)=R_\delta+O(1)$ 和 $U-r=\kappa\log b+O(1)$。由半转曲线在 $y=0$ 处的展开可得 $G_C(v)=P-v+(P-1)v^2+O(v^3)$。这给出上述弧长展开。 [半转曲线与角度装填](#sec-waist-spacing-large-ratio)
+
+取 $v=b/U$、$p=-G_C'(v)$、$c=G_C(v)+pv$ 和 $a=c-p$。由半转支撑极小值，任何门字的 $Z=\ell-pS-aD$ 均非负。这里 $p\to1$、$a\to P-1$ 且 $c\le P$。对角度为 $\theta$ 的一门记 $d=1-\cos\theta$、$w=\theta-cd\ge0$。称 $\theta\ge0.8$ 的门为大角门，令 $T$ 为其余门的角度和。存在统一的 $\gamma>0$ 使 $Z\ge\gamma T$。恰有一大角门时，下界还可加上该门的 $w$。有至少三大角门时，下界还可加上这些门的 $\gamma w$ 之和。 [半转支撑极小值](#sec-waist-spacing-large-exact)
+
+至多有一大角门时，球面三角不等式及余弦的 Lipschitz 界给出 $|D-d|\le T$，没有大角门时取 $d=0$。在 $[0,0.8]$ 上，凹函数 $f_p(\theta)=\theta-p(1-\cos\theta)$ 满足 $f_p(\theta)\ge0.62\theta$，而 $a$ 趋于小于 $0.62$ 的常数。恰有一大角门时，其 $f_p-ad$ 等于 $w$。至少有三大角门时，每门贡献 $f_p(\theta)\ge f_p(0.8)>0.496$，而 $D\le2$、$w\le P$。由于 $3(0.496)>2(P-1)$，可统一取正的 $\gamma$。
+
+恰有两大角门时，先删除门字中的回路。被删除的角度各贡献 $f_p(\theta)\ge(1-2/\pi)\theta$，若仍保留两大角门，只需考虑至多 $23$ 门的缩短门字。若一致下界失效，可令 $v\to0$、$T>0$ 且 $Z/T\to0$，并取子列使门字固定且初态收敛。此时 $p=1$ 的角度装填不等式取等。亏损至多为一时，正亏损的取等只允许一个直角。亏损严格介于一与二之间时有严格弦界。亏损为二时，角度总和至少为 $\pi$，装填代价随角度和严格增加，且 $f_1$ 严格凹，故取等要求两直角，其余角度为零。因而 $T\to0$。若初态始终在七个平面以外，两种锐角余弦必须分别趋于一和零。第一种余弦趋一迫使有序方向趋于 $(1,1,1)/\sqrt3$，此时另一种余弦趋于 $-1/3$。对于平面上的初态，取固定平面的子列，在该平面中写为 $q_0\cos t+q_1\sin t$，其中 $q_0$ 为极限方向。任一仍保留的小角门的弦长恰为 $\lVert(P_i-P_{i-1})q_1\rVert|\sin t|$，$P_i$ 为线性前缀映射。系数严格为正，因为该门在 $q_0$ 处不动，而子列上的门非常值。因此 $t=O(T)$，两大角均形如 $P-z_i$，其中 $z_i=O(T)$。展开 $f_p(P-z_i)=P-p-(1-p)z_i+O(z_i^3)$ 并用 $D\le2$，得到 $Z\ge2(P-c)+0.62T-o(T)$，与假设矛盾。 [一般初态的两种余弦](#sec-waist-generic)
+
+对可行平稳律记 $L=A/(H\rho_0)$ 为实际弧长率，$s$ 为逐门亏损率。长度为 $\tau$ 的半开窗至多有一门，所以 $s\ge U-b$。按宽度 $\tau$ 划分半开时段，记 $B_k$ 为左右两侧均在小于 $k$ 个时段的距离内遇到另一大角门的大角门所贡献的 $w$ 率。总 $w$ 率为 $W=L-cs$。设 $Z_k$ 是连续 $k$ 个时段组成的窗内的 $Z$，其中 $k$ 是充分大的四的倍数。在包含一个给定时段的 $k$ 种窗位置中，小角门累计至少贡献其 $w$。未计入 $B_k$ 的大角门可置于窗的一端，使窗内只有这一大角门，贡献其 $w$。计入 $B_{k/4}$ 的门至少有 $k/2$ 种居中位置使窗内有三大角门，每次可计 $\gamma w$。这三类互不相交，由平稳性得到 $\mathbb E Z_k/\tau\ge W-B_k+(\gamma k/2)B_{k/4}$。
+
+当 $k\tau\le H$，尖点估计给出 $u(k\tau)/\tau\ge kU-O(k(1+\log k))$。将精度条件 $\mathbb E D\ge u(k\tau)-\delta$ 代入 $Z_k$，减去 $W$，再用 $kp\ge c$ 及 $s\ge U-b$，得到
+$$
+-B_k+\frac{\gamma k}2 B_{k/4}
+\le (k-1)(L-cU+pb)+O(k(1+\log k)).
+$$
+取 $k_j=K4^j$，其中 $K$ 是一个充分大的四的倍数，$j$ 取到满足 $k_j\tau\le H$ 的最后一个 $J$。以 $8^{-j}$ 加权求和，由 $\gamma k_{j+1}/16\ge1$，每个非末项的负项均被下一项吸收。最后的损失不超过 $8^{-J}P/\tau=O_H(\sqrt\tau)$，加权误差和有界。因此 $L\ge cU-pb-O(1)=UG_C(b/U)-O(1)$。
+
+为构造上界，置 $h=U/b$、$\epsilon=h^{-1/2}$、$r_0=u'(\tau)$ 和 $r_2=u'(h\tau)-u'(H)$，令 $T_0=b-m(\tau)/\tau-\epsilon$。此时 $h\to\infty$、$h\tau\to0$ 且 $r_0-r_2=O(1+\log h)$。用二值平稳宽度律，连续质量为 $2x(-u''(x))/D$，$\tau\le x<H$，在 $H$ 处有质量 $2Hu'(H)/D$。各分量使用自己的 $D>1/2$，故总质量至多为 $4u(H)<1$。在 $[\tau,h\tau)$ 及原子处用单门，在 $[h\tau,H)$ 用门间隔为 $\tau$ 的延后半转双门字。双门字内部及下一可能门之间的间隔都至少为 $\tau$。
+
+延后前，亏损在 $x\le\tau$ 为 $r_0x$，在 $x\ge\tau$ 为 $u(x)-m(\tau)$。用严格锐角半转近似使 $|\alpha r_2-T_0|<\epsilon/4$。积分后，延后使 Gram 增加 $\alpha r_2\min(x,\tau)$，在 $x\le\tau$ 无余项，其余时差上的余项为 $O(\tau/h)$。这是因为延后只涉及宽度至少为 $h\tau$ 的连续部分，脉冲估计给出 $O(\tau^2/(h\tau))$。精度差在 $[0,\tau]$ 从零增加，在 $[\tau,H]$ 为 $\delta-\epsilon\tau$ 加上至多 $\epsilon\tau/4+O(\tau/h)$ 的误差，故处处在 $[0,\delta]$。由严格不等式、稠密的有理方向及清分母后加倍，两种门字均可通过整数守卫。 [宽度律的 Gram 估计](#sec-waist-critical-length-spacing)
+
+延后保持角度率与门率不变。将两种字的角度比各逼近至 $\epsilon/U$，得到 $L\le P(r_0-r_2)+r_2G_C(T_0/r_2)+o(1)$。函数 $F(r',T')=r'G_C(T'/r')$ 满足 $F_{r'}=P+O((T'/r')^2)$ 和 $F_{T'}\to-1$。加上单门项后，把 $r_2$ 替换为 $r_0$ 的误差为 $O((1+\log h)/h^2)$。再用 $r_0=U-\kappa+o(1)$、$T_0=b-\kappa+o(1)$ 得到 $L\le UG_C(b/U)-\kappa(P-1)+o(1)$。
+
+### 门数边界及实现
+
+先考虑 $Q<\infty$ 且 $Y>0$。对于可行预算趋于 $(X,Y)$ 的律，实际门率 $n$ 满足 $r\le n\le r+(X+o(1))q_\delta$。角度的直角差 $z=P-\theta$ 的总率为 $Pn-L\ge(Y+o(1))b$。对固定 $a>0$ 取窗长 $x=a\eta$。准确度和尖点展开给出
+$$
+\frac{\mathbb E(J-D)}{x}\le n-\frac{u(x)-\delta}{x}=O_a(1+q_\delta),
+\qquad
+\frac{u(a\eta)-\delta}{a\eta}=r+\kappa(1-\log a-1/a)+o(1).
+$$
+固定 $0<\varepsilon<P$。在 $J=1$ 时若 $z\ge\varepsilon$，有 $J-D\ge\sin\varepsilon$。在 $J=2$ 时若有一门 $z\ge\varepsilon$，端点夹角至多为 $\pi-\varepsilon$，故 $J-D\ge1-\cos\varepsilon$。在 $J\ge3$ 时有 $J\le3(J-D)$。因而 $z\ge\varepsilon$ 的门率为 $O_{a,\varepsilon}(1+q_\delta)$。另一类可忽略的门在左右两侧均距另一门不到 $x$。它若出现在 $3x$ 窗的中段，窗内就至少有三门，故其率至多为 $9[n-(u(3x)-\delta)/(3x)]$。
+
+删除这两类之后，剩余门的余弦率除以 $b$ 的下极限至少为 $Y\cos\varepsilon$，因为 $z\le\cos\theta/\cos\varepsilon$。给每门指定一个在距离 $x$ 内没有其他门的方向。缺少左邻的门在窗的最后 $\tau$ 内时，必为窗内唯一一门。缺少右邻的门则可取最初 $\tau$。每门只计一侧，这些单门事件互不相交。由平稳性，其对 $\mathbb E(J-D)/x$ 的贡献下极限至少为 $\kappa Y\cos\varepsilon/a$，因为 $\tau b/x\to\kappa/a$。
+
+另取含恰好两门且 $z_1,z_2<\varepsilon$ 的窗。它们贡献的 $z_1+z_2$ 率至少为 $(Y+o(1))b$。其余窗的直角差之和可用常数倍的 $J-D$ 控制，单门用 $z\le P\cos\theta$，三门及以上用 $J\le3(J-D)$，被排除的两门窗用上面的 $1-\cos\varepsilon$ 界。在所取双门窗上，$J-D\ge1-\cos(z_1+z_2)\ge c_\varepsilon(z_1+z_2)^2$，其中 $c_\varepsilon\to1/2$。这类窗的概率除以窗长至多为 $n/2$，所以 Cauchy–Schwarz 给出的亏损率至少为 $(2c_\varepsilon Y^2+o(1))b^2/n$。合并互不相交的单门和双门贡献，再令 $\varepsilon\downarrow0$，得到
+$$
+\liminf(n-r)\ge QY^2+\kappa(1-\log a-(1-Y)/a).
+$$
+当 $0<Y<1$ 时取 $a=1-Y$。当 $Y\ge1$ 时令 $a\downarrow0$，得到有界额外门率不可能。当 $Q=0$ 且 $Y>0$ 时取 $a=1$，即已与 $n-r\to0$ 矛盾。
+
+当 $Q=\infty$ 时，对所有门字使用有限间隔一节的支撑函数 $M(0,v)$。在半转族的近零参数 $y$ 上，门数和角度比分别为 $1+y^2+O(y^4)$、$P-y+O(y^2)$。在移动坐标族的参数 $t$ 接近一时，置 $t_0=\sqrt{1-t}$，两比分别为 $1+t_0^2/2+O(t_0^4)$、$P-t_0/2+O(t_0^2)$。远离这些端点，门数比严格大于一。以大权重 $v$ 支撑门数时，能压低 $P+v$ 的参数必为 $O(1/v)$。配方得到两族的改进分别为 $1/(4v)+O(v^{-2})$ 与 $1/(8v)+O(v^{-2})$，故 $M(0,v)=P+v-1/(4v)+O(v^{-2})$。在时差 $\eta$ 应用支撑不等式并取 $v=V r/b$，对每个固定 $V>0$ 得 $Y\le VX+1/(4V)$。在 $V>0$ 上取下确界即得 $Y\le\sqrt X$。弧长渐近给出 $Y\le1$，而 $J\ge D$ 给出 $X\ge0$。 [全门字的支撑不等式](#sec-waist-spacing-full-budget)
+
+对于 $0<Q<\infty$ 和 $0<Y<1$，取内层容差 $\delta'=(1-Y-b^{-1/2})\delta$，用延后半转字实现 $\alpha_C r_{\delta'}=Yb$。最小宽度远大于 $\tau$，脉冲误差为 $O(\tau)$，小于留下的 $\sqrt b\,\tau$ 余量。逼近可选为使角度率、门率和 $\alpha r_{\delta'}$ 各改变 $o(1)$ 的严格锐角守卫字。尖点展开给出 $r_{\delta'}-r\to\kappa\log(1/(1-Y))$，而两门比 $1/(1-y^2)$ 增加 $Y^2Q+o(1)$ 的门率，节省的弧长率除以 $b$ 趋于 $Y$。
+
+对于 $Q=\infty$ 和 $0<Y\le1$，令 $d_0=\min(\sqrt{q_\delta},(\log b)/2)$，取 $\delta'=\delta e^{-d_0}$。有 $\delta'/\tau\ge\sqrt b$，$r_{\delta'}-r=O(1+d_0)=o(q_\delta)$。若统一脉冲界为 $K\tau$，取 $\alpha_C r_{\delta'}=Y(b-\delta'/\tau-K-2)$，并使严格近似对该乘积的改变量小于一。误差不超过 $\delta$，角度率节省及额外门率分别趋于所需的 $Yb$ 与 $Y^2q_\delta$ 尺度。最后，单门律在内层容差 $\delta$ 下可将 $1-D$ 任意逼近零，使额外门率为 $o(q_\delta)$，并使角度率改变量为 $o(b)$。这给出 $Y=0$、$X=0$。增加可行上预算得到所有剩余点。
