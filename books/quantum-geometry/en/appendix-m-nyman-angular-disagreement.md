@@ -452,6 +452,31 @@ $$
 
 Choose $B=\lambda e^{-2/3}$ for a small fixed $\lambda>0$. The normalized error from the actual-to-model comparison is at most $L\lambda^{3/2}$, and $C/B$ tends to zero. A small enough $\lambda$ makes the restricted normalized volume bounded below by half the positive model coefficient. The full chart has finite measure for each $t>0$ and contains that restriction. The full-chart asymptotic at this cutoff follows from the uniform profile below.
 
+### Rectangular localization inside the growing box
+
+::: {.theorem #thm-app-m-nyman-rectangular-localization title="Localization and sharper error on the full box" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualRectangularBoxVolume.actual_rectangular_volume_bound"}
+Use the same contact curve $W_*$, face interval $[k-R,k+R]$ and strict cutoff $Q+t^2E_m+t^4d^2\ell$ as above. There are $K\geq 0$ and $0<\delta\leq T$, chosen independently of $\ell$. For each real $\ell$ there are $R_0>0$, $B_0\geq 1$ and $C,L\geq 0$. For $0<t<\delta$, $|w-k|<\delta$ and $d>0$, these constants work for every attaining reference and every real $B\geq B_0$ with $eB<1$.
+
+Center the sampling map at the unique interior face minimum $m$. Throughout the image of $K_B$, the restored depths satisfy $0<x'_1<x'_2\leq 1$ and the signed coordinate satisfies $|t\beta|<1$. At every level $s\leq\ell+KB$, both strict quadratic model sublevels in $K_B$ are contained in the rectangle
+
+$$
+\{(u,v,b): |u|,|b|\leq R_0\sqrt B,\quad 0\leq v\leq B\}.
+$$
+
+For each actual gate, restriction to the sampling image of this rectangle gives the same set as restriction to the image of $K_B$. The same equality holds for the disagreement. Its common volume $V_{t,w}(B)$ satisfies
+
+$$
+\left|\frac{V_{t,w}(B)}{t^4d^3B^{3/2}}
+-\frac{16k(2a)^{3/2}}{3G_0\sqrt{H+D}}\right|
+\leq \frac{C}{B}+LeB.
+$$
+
+:::
+
+The two reflected energy comparisons use the same face minimum and have error at most $KeBh$ on $|u|,|b|\leq h$ and $0\leq v\leq B$ for $1\leq h\leq B$. With $h=B$ and $eB<1$, membership in either actual strict sublevel requires membership in the corresponding quadratic sublevel at $\ell+KB$. Quadratic coercivity confines both enlarged sublevels to the rectangle. For sufficiently large $B$ the rectangle lies inside $K_B$, giving the exact equality of the restricted disagreement sets. On the rectangle the energy error is $O(eB^{3/2})$. The threshold strip area in the two horizontal coordinates is $O(B)$ and its vertical thickness is controlled by the energy error. Dividing by $B^{3/2}$ after accounting for the sampling Jacobian gives $O(eB)$.
+
+For $B=e^{-q}$ with $0<q<1$, the normalized error is bounded by $Ce^q+Le^{1-q}$ for sufficiently small $e$. Taking $q=1/2$ gives $O(\sqrt e)$. These estimates measure the portion of the chart in the sampling image of $K_B$. The unrestricted chart volume has the separate $td^3$ asymptotic below.
+
 ## Exact saturation and relative error
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="Exact onset of the full ellipse plateau" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}

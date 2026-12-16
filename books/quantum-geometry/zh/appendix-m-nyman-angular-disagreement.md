@@ -452,6 +452,31 @@ $$
 
 取 $B=\lambda e^{-2/3}$，其中 $\lambda>0$ 是小的固定常数。实际量到模型的归一化误差不超过 $L\lambda^{3/2}$，而 $C/B$ 趋于零。$\lambda$ 充分小时，盒内归一化体积至少为正模型系数的一半。对每个 $t>0$，整张图的测度有限并包含这个盒内贡献。同一截止值下整图的渐近式可由下文的一致剖面推出。
 
+### 扩张盒内的矩形局部化
+
+::: {.theorem #thm-app-m-nyman-rectangular-localization title="方盒内的局部化与更强误差界" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/ActualRectangularBoxVolume.actual_rectangular_volume_bound"}
+采用上述接触曲线 $W_*$、面区间 $[k-R,k+R]$ 及严格截止值 $Q+t^2E_m+t^4d^2\ell$。先选取与 $\ell$ 无关的 $K\geq 0$ 和 $0<\delta\leq T$。对每个实截止参数 $\ell$，存在 $R_0>0$、$B_0\geq 1$ 与 $C,L\geq 0$。在 $0<t<\delta$、$|w-k|<\delta$ 且 $d>0$ 时，这些常数适用于所有达到者及所有满足 $eB<1$ 的实盒宽 $B\geq B_0$。
+
+以唯一的面内极小点 $m$ 为抽样中心。整个 $K_B$ 的抽样像内，复原深度满足 $0<x'_1<x'_2\leq 1$，有符号坐标满足 $|t\beta|<1$。对每个层级 $s\leq\ell+KB$，两支二次模型在 $K_B$ 内的严格子水平集均包含于下列矩形。
+
+$$
+\{(u,v,b): |u|,|b|\leq R_0\sqrt B,\quad 0\leq v\leq B\}.
+$$
+
+任一实际门限制在此矩形的抽样像内，所得集合等于它限制在 $K_B$ 抽样像内的集合。分歧集合也满足同样的等式。记其共同体积为 $V_{t,w}(B)$，则
+
+$$
+\left|\frac{V_{t,w}(B)}{t^4d^3B^{3/2}}
+-\frac{16k(2a)^{3/2}}{3G_0\sqrt{H+D}}\right|
+\leq \frac{C}{B}+LeB.
+$$
+
+:::
+
+在 $1\leq h\leq B$ 时，两支反射能量比较使用同一个面极小点，在 $|u|,|b|\leq h$ 与 $0\leq v\leq B$ 上的误差均不超过 $KeBh$。取 $h=B$，由 $eB<1$ 可知，若一点落在任一实际严格子水平集中，也落在相应截止值为 $\ell+KB$ 的二次模型子水平集中。二次型的强制性将这两个扩大后的子水平集都限制在矩形内。当 $B$ 充分大时，矩形包含于 $K_B$，因此两个限制后的分歧集合相等。在矩形上，能量误差为 $O(eB^{3/2})$。阈值带的水平面积为 $O(B)$，竖直厚度由能量误差控制。计入抽样雅可比并除以 $B^{3/2}$ 后，实际体积与模型的比较误差为 $O(eB)$。
+
+取 $B=e^{-q}$ 且 $0<q<1$，当 $e$ 充分小时，归一化误差不超过 $Ce^q+Le^{1-q}$。取 $q=1/2$ 得 $O(\sqrt e)$。这些估计适用于图中 $K_B$ 抽样像覆盖的部分。整张图的体积满足下文 $td^3$ 尺度下的渐近式。
+
 ## 精确饱和阈值与相对误差
 
 ::: {.theorem #thm-app-m-nyman-contact-exact-saturation title="整椭圆平台的精确起点" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchRelativeProfile.contact_profile_eq_iff_saturated"}
