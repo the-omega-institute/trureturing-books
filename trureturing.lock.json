@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d061c35b7cb917f5067081b3381732bcb08ba287",
-  "pinned_at": "2026-12-16T17:44:00Z",
+  "commit": "fb567394a52801feff6e9f09f794ca0ff0d26b22",
+  "pinned_at": "2026-12-16T19:43:04Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3643,9 +3643,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FixedReference.moving_cap_fixed_reference_uniform_secant",
       "kind": "theorem",
-      "statement_id": "sha256:f09f091bbb295c760b8ec589e84641b14fb16104688f5362ea241eac4996edb7",
-      "line": 522,
+      "statement_id": "sha256:398e9480f0928bb6d2781b5fd649c0880a018e7e0a76f872680fd8ea5e88410e",
+      "line": 526,
       "signature": "theorem moving_cap_fixed_reference_uniform_secant : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecantRate.moving_cap_fixed_reference_uniform_secant_rate": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecantRate",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SecantRate.moving_cap_fixed_reference_uniform_secant_rate",
+      "kind": "theorem",
+      "statement_id": "sha256:ecea75c70692473955cbf4dda2d1267abace71e89906453ac6b5e5dda7247d8b",
+      "line": 617,
+      "signature": "theorem moving_cap_fixed_reference_uniform_secant_rate : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
