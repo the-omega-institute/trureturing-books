@@ -148,12 +148,12 @@ $$
 
 在联合极限 $\tau,h\downarrow0$ 下，超额除以 $h^2$ 趋于 $P\kappa\gamma_\infty^2/(2Q^2)\simeq1.366220779\,\kappa$，其中 $\gamma_\infty=k(s_\dagger-2)/[k(s_\dagger-2)-(s_\dagger/Q-1)]$。为验证这一联合极限，固定任意 $\gamma>\gamma_\infty$ 并取 $b=Q+\gamma h$。$(a_c,Q)$ 的早期基准余量一致趋于只有 $s_\dagger$ 一个零点的函数。由 $m'(\tau y)$ 一致趋于 $\kappa$，沿 $(1,\gamma)$ 的方向导数在该零点的固定邻域上最终严格为正。在邻域之外，极限余量严格为正。因此对充分小的 $\tau,h$ 有 $b_\tau(a)\le Q+\gamma h$。若 $0<\gamma<\gamma_\infty$，在 $s_\tau$ 处比较同样的位移得到负余量，因而 $b_\tau(a)>Q+\gamma h$。于是 $(b_\tau(a)-Q)/h\to\gamma_\infty$。代价积分中的曲率一致收敛，给出上述系数。
 
-当 $a\to a_0>A_\dagger$ 且 $a_0$ 有限时，无权支撑值与可行最小角长率的差也有正的下极限。假设 $\Delta=L-L_0\to0$。滞后 $\tau$ 的单门界给出 $d\ge[u(\tau)-\delta]/\tau$，由尖点估计可知 $e=L-Pd$ 有界，因而 $G\le Ce$ 也有界。$Q$ 处的两项松弛都趋于零。沿着 $G\to G_0$ 的子列，从短滞后不等式减去 $sL_0/P$。目标下界趋于 $\kappa[s\log(Q/s)+a_0(s/Q-1)]$，仿射上界趋于 $G_0(s/Q-1)$。两者在内点 $Q$ 相切，斜率相等给出 $G_0=\kappa(a_0-Q)$。$s_\tau$ 处的三门估计于是要求
+当 $\tau\to0$、$a\to a_0>A_\dagger$ 且 $a_0$ 有限时，可行角长率下确界超出无权支撑值的量有严格为正的下极限。假设 $\Delta=L-L_0\to0$。滞后 $\tau$ 的单门界给出 $d\ge[u(\tau)-\delta]/\tau$，由尖点估计可知 $e=L-Pd$ 有界，因而 $G\le Ce$ 也有界。$Q$ 处的两项松弛都趋于零。沿着 $G\to G_0$ 的子列，从短滞后不等式减去 $sL_0/P$。目标下界趋于 $\kappa[s\log(Q/s)+a_0(s/Q-1)]$，仿射上界趋于 $G_0(s/Q-1)$。两者在内点 $Q$ 相切，斜率相等给出 $G_0=\kappa(a_0-Q)$。$s_\tau$ 处的三门估计于是要求
 $$
 B(\rho_Q-G)\ge k(s_\tau-2)(\rho_Q-\rho_c)-O(\Delta),
 \qquad \rho_c=\frac{m(a_c\tau)-m(Q\tau)}{\tau}.
 $$
-代入 $d=L/P-(G+S_2)/(PC)$ 后，$G$ 的系数为 $-B$，而松弛量至多为 $\Delta$ 的常数倍。上述不等式左边趋于零，右边则趋于 $k(s_\dagger-2)\kappa(a_0-A_\dagger)>0$。当 $a\to A_\dagger$ 时，超额的极限为零。对任意固定的 $Q<a'<A_\dagger$，小间距时可在更严格的容差 $m(a'\tau)$ 下达到支撑值。该支撑值与 $L_0$ 的差趋于 $P\kappa(A_\dagger-a')/Q$，再令 $a'\uparrow A_\dagger$ 即趋于零。
+代入 $d=L/P-(G+S_2)/(PC)$ 后，$G$ 的系数为 $-B$，而松弛量至多为 $\Delta$ 的常数倍。上述不等式左边趋于零，右边则趋于 $k(s_\dagger-2)\kappa(a_0-A_\dagger)>0$。当 $\tau\to0$ 且 $a\to A_\dagger$ 时，超额趋于零。对任意固定的 $Q<a'<A_\dagger$，小间距时可在更严格的容差 $m(a'\tau)$ 下达到支撑值。该支撑值与 $L_0$ 的差趋于 $P\kappa(A_\dagger-a')/Q$，再令 $a'\uparrow A_\dagger$ 即趋于零。
 
 ## 冻结 RH 核的临界比偏移 {#sec-waist-finite-spacing-rh-shift}
 

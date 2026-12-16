@@ -154,7 +154,7 @@ $$
 B(\rho_Q-G)\ge k(s_\tau-2)(\rho_Q-\rho_c)-O(\Delta),
 \qquad \rho_c=\frac{m(a_c\tau)-m(Q\tau)}{\tau}.
 $$
-In fact substituting $d=L/P-(G+S_2)/(PC)$ gives coefficient $-B$ for $G$, and the slacks are bounded by a constant times $\Delta$. The left side tends to zero while the right side tends to $k(s_\dagger-2)\kappa(a_0-A_\dagger)>0$. At $a\to A_\dagger$ the limiting excess is zero. For any fixed $Q<a'<A_\dagger$ the support is attained at the stricter tolerance $m(a'\tau)$ for small $\tau$. The difference of its supporting value from $L_0$ tends to $P\kappa(A_\dagger-a')/Q$, which decreases to zero as $a'\uparrow A_\dagger$.
+In fact substituting $d=L/P-(G+S_2)/(PC)$ gives coefficient $-B$ for $G$, and the slacks are bounded by a constant times $\Delta$. The left side tends to zero while the right side tends to $k(s_\dagger-2)\kappa(a_0-A_\dagger)>0$. The excess tends to zero in the joint limit $\tau\to0$ and $a\to A_\dagger$. For any fixed $Q<a'<A_\dagger$ the support is attained at the stricter tolerance $m(a'\tau)$ for small $\tau$. The difference of its supporting value from $L_0$ tends to $P\kappa(A_\dagger-a')/Q$, which decreases to zero as $a'\uparrow A_\dagger$.
 
 ## The shift for the frozen RH kernel {#sec-waist-finite-spacing-rh-shift}
 
