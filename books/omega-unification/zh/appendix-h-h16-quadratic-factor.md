@@ -52,7 +52,7 @@ B&=21\cdot51840^2,\qquad \Delta=g\sqrt B(\sqrt2-1),\\
 \end{aligned}
 $$
 
-::: {.theorem #thm-ou-apph-h16-quadratic-factor title="冻结链上任意酉变换下的二次因子障碍" status="written-proof" proof="pf-ou-apph-h16-quadratic-factor" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.5, quadratic factor obstruction"}
+::: {.theorem #thm-ou-apph-h16-quadratic-factor title="冻结链上任意酉变换下的二次因子障碍" status="written-proof" proof="pf-ou-apph-h16-quadratic-factor" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.5, quadratic factor obstruction" request="https://github.com/the-omega-institute/trureturing-requests/issues/2209"}
 取 $g>0$。对上述所有盒、链和实能移，零跃迁时 (1) 不成立。$m=0$ 时结论对所有实 $t$ 成立。$m>0$ 时充分范围为
 
 $$

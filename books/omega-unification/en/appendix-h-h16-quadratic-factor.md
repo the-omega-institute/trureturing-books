@@ -52,7 +52,7 @@ B&=21\cdot51840^2,\qquad \Delta=g\sqrt B(\sqrt2-1),\\
 \end{aligned}
 $$
 
-::: {.theorem #thm-ou-apph-h16-quadratic-factor title="Obstruction to a quadratic factor under arbitrary unitaries at fixed links" status="written-proof" proof="pf-ou-apph-h16-quadratic-factor" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.5, quadratic factor obstruction"}
+::: {.theorem #thm-ou-apph-h16-quadratic-factor title="Obstruction to a quadratic factor under arbitrary unitaries at fixed links" status="written-proof" proof="pf-ou-apph-h16-quadratic-factor" repository="https://github.com/the-omega-institute/trureturing-books" source="Omega Unification, Appendix H.5, quadratic factor obstruction" request="https://github.com/the-omega-institute/trureturing-requests/issues/2209"}
 Let $g>0$. For every such box, link field and real energy shift, (1) is impossible at zero hopping. For $m=0$ this holds for every real $t$. For $m>0$ a sufficient range is
 
 $$
