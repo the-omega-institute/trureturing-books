@@ -51,3 +51,131 @@ For a fixed decoder, each gate can be assigned its best bit independently. Thus 
 Four individual sign reads implement the order tag. Write the labels as the axes $P(i),P(j)$ for the proper signed permutation $P$ of the reference gate. The product of the three source signs is the axis-permutation parity. At even parity the source precedes the target except when the source is the last axis. At odd parity it precedes the target exactly when the source is the first axis. Read the target sign at the corresponding axis. Agreement identifies it as the source axis. For strictly asymmetric priors with $0<r<q$, both unit-imbalance improvements are strictly below $q-r$. An optimum therefore needs two opposite imbalances of magnitude two, which forces the order tag up to relabeling and complementation. Over the 24 sign words, the finite decision-tree recurrence gives worst-case depth four for this tag. At a set of possible words, the required depth is zero if their tags agree. Otherwise it is one plus the minimum over read positions that split the set of the maximum depth of their two children. The recurrence gives depth three after any first read and either sign.
 
 At finite height the optimal risk changes by at most the total variation of the law of the ordered pairs from uniform. For a fixed decoder the optimal encoding still depends only on the ordered pair. The risk of any such rule is the expectation of a number in $[0,1]$ at each pair. The error is therefore $O(1/\log T)$ with the original one-letter law and $O(T^{-3/4}\log^7(3T))$ with the independent Fejér phase offsets. The bounds are uniform in $r$ and $\pi$. [Critical-line word frequencies and Landau window](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-narrow-arc-parity)
+
+## Shape from the fourth-zero trace and the prefix clock {#ou-fixed-base-scalar-shape-recovery}
+
+At the calibrated rational base $Q_0=(1,2,2,0)/3$, take the actual matched pair in a neighborhood of $A=4/7$, $C=3/7$, $\eta=1/\sqrt2$, and use the common prefix fraction $s=1/6$. A common angular rotation fixing the base is an exact isometry of the warped metric and rotates its Gauss normals. Apply it to the entire configuration, including the connector and the round reference. It conjugates $H$ and $K$ by a Spin rotation about the registered meridian, so it preserves the meridional odd traces and the three oriented side half-angles. The clock is invariant by the normal dot product. Let $H$ be the signed physical prefix triangle and $K$ its round reference. The fourth actual positive zero supplies an inversion-odd gate row along the meridian. The common-reference Poisson cosine contrast measures the prefix clock lag $\Delta C=C_3(sL)-C_2(sL)>0$. [Physical triangle and the fourth-zero row](appendix-a-fixed-base-prefix-geometry.md#ou-fixed-base-triangle-fourth-zero) · [Prefix clock lag and the Poisson derivative](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence)
+
+Put $x=A-C$, $z=\eta^2$, $D^2=(1+x^2)/2$, and $k=x/D^2$. For known total length $L$, the raw fourth-zero trace $D_4(H)$ and the clock lag have, after division by $L^2$ and fixed nonzero calibration constants, the limiting shape readout
+$$
+ Y=k\sqrt{1-z},\qquad Z=kz.
+$$
+The first coefficient is the meridional component of the round triangle's leading Spin term, proportional to $(dN_p E)\times(dN_p e)$. The second is the quadratic prefix clock gap of the matched family. Both divided maps converge in $C^1$ in shape parameters. The ratio $Z/Y=z/\sqrt{1-z}$ is strictly increasing, and $k$ is strictly increasing in $x$ for $0<x<1$. The two actual scalar readings therefore determine the three side angles locally. They are encoded by two shape parameters. The asymptotic derivative of the width-$1/2$ Poisson contrast in $\Delta C$ has order $\log(1/L)$ at fixed positive gain here, since $\Delta C\asymp L^2$. A contrast error $\tau$ consequently has equivalent local clock error of order $\tau/\log(1/L)$.
+
+There is a second inverse using the compensated trace $D_4(H)-D_4(K)$ and the same clock. Its calibrated quartic term, after division by $L^4$, is
+$$
+ Q=x k^2 h(z),\qquad h(z)=\sqrt{1-z}(4/3-z).
+$$
+The exact coefficient follows from the cubic connector half-angle times the connector axis's linear meridional component. At fixed $Z$ the prefactor $xk^2$ strictly increases with $x$, while $z$ decreases and $h(z)$ increases. Thus the pair $(Q,Z)$ also has a nonsingular limiting derivative. In the compensated-only experiment the instrument outputs the difference scalar and the clock observation. The shape-dependent reference is internal to that subtraction and its uncertainty is included in the error of the reported difference. The forward calibration $K(x,z,L)$ is known as a function of the unknown shape.
+
+With unknown length in the band $L=\ell t$, use all three scalar readings. After dividing by $\ell^2,\ell^4,\ell^2\log(1/\ell)$ and fixed nonzero constants, the raw trace, compensated trace and Poisson contrast have limits
+$$
+ Y=B\sqrt{1-z},\qquad Q=B^2xh(z),\qquad Z=Bz,\qquad B=t^2 k.
+$$
+The first and third give $z,B$, the second gives $x$, and then $t=\sqrt{B/k}$. This invertible limiting map transfers to the exact small-scale readouts. The instrument supplies these three noisy statistics in the unknown-length experiment. The local inverse fits the exact calibrated maps. Their smooth divided geometric expansions and the uniform derivative asymptotic of the Poisson response give the stated $C^1$ limits.
+
+With arbitrary bounded reporting errors $\epsilon_2,\epsilon_4,\tau$ in the raw trace, compensated trace and population contrast respectively, the optimal local absolute angle errors have orders
+
+| Readouts | Length | Minimax angle error |
+| --- | --- | --- |
+| Raw trace and contrast | Known | $\min(L^3,L\epsilon_2+L\tau/\log(1/L))$ |
+| Compensated trace and contrast | Known | $\min(L^3,\epsilon_4/L+L\tau/\log(1/L))$ |
+| Both traces and contrast | Unknown in the fixed relative band | $\min(\ell^3,\ell\epsilon_2+\epsilon_4/\ell+\ell\tau/\log(1/\ell))$ |
+
+The inverse derivative bounds give the upper rates because each side angle is smooth at scale $L^3$. To see sharpness, the leading magnitude of the connector half-angle divided by $\ell^3$ is proportional to $B^{3/2}x^{3/2}G(z)$, where $G(z)=\sqrt{1-z/2}(2/3-z/2)$. At the calibration $x=1/7,z=1/2$ this coefficient varies along each fibre on which the other recorded scalars are fixed. For known $L$, at fixed $Z$ both $(x/D)^3$ and $G(z)$ increase with $x$. At fixed $Y$ or fixed $Q$, the logarithmic derivatives in $x$ are respectively proportional to $3-(23/15)(1-x^2)$ and $3-(23/33)(3-x^2)$, with the positive denominator $x(1+x^2)$. For unknown scale, fixed $Y,Z$ gives logarithmic derivative $3/(2Q)$ in $Q$. With $Q$ fixed, the connector coefficient is proportional to $B^{-3/2}G(z)h(z)^{-3/2}$. Its logarithmic $z$ derivatives on fixed-$Z$ and fixed-$Y$ fibres are respectively $143/30$ and $4/15$ at the calibration. The replay verifies these nonvanishing derivatives. The $C^1$ limits lift each fibre to the exact observations. A two-point midpoint construction on each fibre requires angle error at least a constant times that channel's term, clipped to the local range of the angle. The largest of these lower bounds has the order of the clipped sum.
+
+## Finite samples for a nonzero prefix lag {#ou-fixed-base-prefix-finite-sample-lag}
+
+Use the fixed-length calibrated actual pair. Write $U=L^2$ and let the unknown lag $u=\kappa\Delta C$ lie in a fixed positive band $[cU,CU]$, with fixed gain $\kappa$. Draw fresh positive ordinates $\gamma\le T$ with weights proportional to $(\gamma^2+1/4)^{-1}$ and analytic multiplicity. A click is Bernoulli with mean $r+a\sin^2(u\gamma/2)$, where $a=1-2r>0$ and the flip rate $r$ is known. Count every raw draw, including ones ignored by a height selector. Use target lag error $0<d\le c_*U$ for a sufficiently small fixed $c_*$ and any fixed confidence greater than $1/2$. [Physical clock gap and its Poisson response](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence)
+
+For $T\ge b/U$ with a fixed $b>0$, let $R=\min(T,1/d)$. With height retained the optimal trial count has order $1/(a^2d^2R\log R)$. One adaptive selection bit per draw attains this order. For the full spectrum, the sharp counts for three height reports are
+
+| Height report | Trial count |
+| --- | --- |
+| Full height or one adaptive selection bit | $1/(a^2 d\log(1/d))$ |
+| One fixed binary tag for every trial | $U/(a^2 d^2\log(1/U))$ |
+| Erased | $(r+aU\log(1/U))/(a^2d^2\log^2(1/U))$ |
+
+These orders hold uniformly for $0\le r<1/2$. In the regime $T\to\infty$ with $UT$ below a sufficiently small fixed constant, the retained and erased counts are respectively
+$$
+ \frac{r+aU^2T^2}{a^2U^2d^2T^3\log T},
+ \qquad
+ \frac{r+aU^2T\log T}{a^2U^2d^2 T^2\log^2 T}.
+$$
+The single fixed bit for the band $(T/2,T]$ attains the retained count in this regime.
+
+### Retained heights and adaptive selection
+
+For two lags at separation of order $d$, the squared conditional Hellinger distance is at most $C a^2\min((d\gamma)^2,1)$. At $r\le1/4$ use data processing from the noiseless square-root probabilities $|\sin(u\gamma/2)|,|\cos(u\gamma/2)|$ and $a\ge1/2$. At $r\ge1/4$ both reported probabilities and their complements are at least $1/4$, so the bound follows from the Lipschitz derivative of the square roots. Averaging below $R$ uses the truncated second moment of order $R\log R$. The possible tail above $R=1/d$ has mass $O(\log R/R)$. Product affinity gives the stated count lower bound even with full height information.
+
+An initial selection band $[b_0/U,2b_0/U]$, with fixed sufficiently small $b_0>0$, has weight of order $U\log(1/U)$ and a conditional click derivative of order $a/U$. It places the lag in a bracket of halfwidth $w_0=c_0U$ for arbitrarily small fixed $c_0$. In a bracket of center $v$ and halfwidth $w\le w_0$, put $R_w=\min(T,c_1/w)$. Select heights in $[R_w/2,R_w]$ where $\sin(v\gamma)$ has one sign and magnitude bounded below by a fixed positive constant. Since $vR_w$ is bounded below, such a set has a fixed positive proportion of the interval for one of its two signs. For bounded $vR_w$ this follows by continuity and compactness. For large $vR_w$ it follows by counting periods. The comparison $|u-v|\gamma\le c_1$ preserves the derivative's sign and lower bound throughout the bracket for small enough $c_1$.
+
+There are $O(1+vR_w)$ selected intervals. The Riemann–von Mangoldt remainder across their endpoints is $O((1+vR_w)\log R_w)$, below the main count of order $R_w\log R_w$. The accepted height probability is therefore of order $\log R_w/R_w$ and the conditional derivative is at least $c_2aR_w$ in magnitude. Conditional mean error of order $aR_ww$ halves the bracket after inverting the exact conditional response. Bernoulli concentration and a bound on the number of selected hits give a raw budget of order $\log(1/p)/(a^2w^2R_w\log R_w)$ at stage failure probability $p$. Assign summable failure allowances decreasing geometrically backward from the last stage. Halving the brackets gives a geometric budget sum, also when $R_w$ saturates at $T$. The last stage has the claimed order.
+
+### Lower bound for a fixed binary tag
+
+The upper bound at full height uses the initial monotone band at every trial. For the lower bound with $0\le r\le1/4$, data processing permits the noiseless detector since $a\ge1/2$. Give the experiment an extra indication of the band $\gamma>1/U$, and give the exact height on its complement. The low part contributes at most $C d^2\log(1/U)/U$ to squared Hellinger distance. The high mass is $W\asymp U\log(1/U)$. Conditional on this high part, let $B$ be the fixed probability of tag one, $S$ the overall click probability, and $F$ its contribution from tag one. The four probabilities are $F,B-F,S-F,1-B-S+F$.
+
+With $v=u/U$, the function $S(v)$ is uniformly Lipschitz. The full mean derivative in $u$ is $O(\log(1/U))$ by the Poisson formula. The low contribution has the same derivative bound by the truncated second moment and $|\sin(u\gamma)|\le C U\gamma$. Subtract and divide by $W$ to get the claim. The scaled high measure tends to $dy/y^2$ on $[1,\infty)$, giving the uniform limit $S_*(v)=\int_1^\infty\sin^2(vy/2)\,dy/y^2$ on the calibrated interval. Its second derivative is $-\sin(v)/(2v)$, so one can choose a fixed subinterval of strict monotonicity. Uniformly in $B$, choose a further subinterval of length bounded below on which $S_*$ avoids $0,1,B,1-B$ by a fixed positive margin. The same separation holds for $S$ for small $U$.
+
+The admissible interval of $F$ has endpoints $F_-=\max(0,S-1+B)$ and $F_+=\min(B,S)$. Their active branches are fixed on this interval. Set $F=F_-+(F_+-F_-)\sin^2\phi$ with $0\le\phi\le\pi/2$. The vector of square roots of the four probabilities is uniformly Lipschitz in $(S,\phi)$. The two entries vanishing at the endpoints have roots $\sqrt{F_+-F_-}\sin\phi$ and $\sqrt{F_+-F_-}\cos\phi$. The interval width is $\min(B,1-B,S,1-S)$, so it is either constant or bounded below. The other probabilities are separated from zero by the margins in $S$. The degenerate $B=0,1$ case uses the one Bernoulli response $S$ directly.
+
+For a step of order $d/U$ there is a pair of points with $\phi$ difference $O(d/U)$. If the continuous step difference changes sign it vanishes somewhere. Otherwise telescope it along consecutive steps inside the interval and use the bounded range of $\phi$. The selected pair also has $S$ difference $O(d/U)$, so the weighted high squared Hellinger contribution is $O(W(d/U)^2)$. This yields the fixed-tag lower bound. For $r\ge1/4$ the square-root probabilities of each conditional Bernoulli channel are uniformly Lipschitz. Apply the same step argument to the unnormalized high tag-one click mass, whose range is at most $\min(B_{\rm tot},W)$ for overall tag mass $B_{\rm tot}$. Its difference divided by $\sqrt{B_{\rm tot}}$ is $O(d\sqrt{\log(1/U)/U})$. Relabel so $B_{\rm tot}\le1/2$. The low tag mass uses Cauchy–Schwarz with the truncated second moment, and the other tag uses the full click derivative. The reported mean differences carry a factor $a$, giving the uniform bound even as $r$ tends to $1/2$. An independently randomized fixed tag enters these arguments through its conditional tag probability at each height.
+
+### Erased heights, cutoff and angle accuracy
+
+Erasing full heights gives a Bernoulli mean $r+a m(u)$ with $m(u)\asymp U\log(1/U)$ and derivative of order $\log(1/U)$ for $m$, by the Poisson derivative. The ratio of squared mean difference to the local variance supplies the two-point information bound and a sample-mean inverse attains it. Below the oscillation cutoff, the ideal click probability and its lag derivative are respectively of orders $U^2\gamma^2$ and $U\gamma^2$. The height-conditional squared Hellinger distance at separation $d$ has order $a^2 U^2d^2\gamma^4/(r+aU^2\gamma^2)$. Its average has the order given by the top half of the height band, using the zero count and the increasing ratio $\gamma^2/(r+aU^2\gamma^2)$. Conditional mean inversion on that half-band attains the retained rate. The unconditional mean and derivative have orders $r+a U^2T\log T$ and $a U T\log T$, yielding the erased rate below the cutoff.
+
+At fixed exact raw fourth-zero scalar and known length, the connector half-angle has derivative of order $L$ in the actual lag, and the joint half-angle vector is Lipschitz at that scale. Thus absolute angle precision $\nu$ corresponds to $d\asymp \nu/L$. For example $\nu=L^4$ gives full-spectrum clock-trial orders $L^{-3}/\log(1/L)$ with adaptive height selection, $L^{-4}/\log(1/L)$ with one fixed bit, and $L^{-6}/\log^2(1/L)$ with erased heights and fixed positive flip rate. [Exact local angle fibre](#ou-fixed-base-scalar-shape-recovery)
+
+### Sharp cutoff for a fixed tag and erased height {#ou-fixed-base-prefix-sharp-cutoff}
+
+The fixed-tag and erased-height rates above extend to every $T\ge b/U$, uniformly over $0\le r<1/2$. Thus the two counts have orders
+$$
+ \frac{U}{a^2d^2\log(1/U)}
+ \qquad\text{and}\qquad
+ \frac{r+aU\log(1/U)}{a^2d^2\log^2(1/U)}.
+$$
+The cutoff is held fixed across the unknown-lag alternatives and may depend on the known scale $U$.
+
+For $u\in[cU,CU]$ use $x=e^u<3/2$ in the inclusive Landau estimate. Its nearest prime power is $2$, and the resonance integral is bounded since $\log(x/2)$ stays away from zero. The critical-line input converts the power sum to $\sum_{\gamma\le t}m_\gamma e^{iu\gamma}$, bounded by $O(\log^2(3t)+U^{-1}\log(2t))$. Partial summation against $t/(t^2+1/4)$ shows that the derivative sum on $H<\gamma\le T$ is bounded by
+$$
+ O\!\left(\frac{\log^2(3H)+U^{-1}\log(2H)}{H}\right),\qquad T\ge H\ge 1/U.
+$$
+Below $1/U$, use $|\sin(u\gamma)|\le CU\gamma$ and the truncated second moment. The total derivative of $m_T(u)=\mathbb E_T\sin^2(u\gamma/2)$ is $O(\log(1/U))$. The full derivative series converges uniformly at fixed $U$ by the tail estimate. [Sharp Landau cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+For the fixed tag, the previous small monotone band supplies the upper bound. When $T\le A/U$ for a fixed $A$, the retained-height lower bound already has the required order. When $T\ge A/U$ for a sufficiently large fixed $A$, the high part $\gamma>1/U$ has probability of order $U\log(1/U)$. Its unnormalized click derivative is $O(\log(1/U))$, so the high conditional total success as a function of $v=u/U$ is uniformly Lipschitz. The proportion of the full high part omitted by the cutoff is at most a constant times $1/A$ for small $U$, by the tail bound $O(\log T/T)$. The high conditional success is therefore uniformly close to the full high-part limit $\int_1^\infty\sin^2(vy/2)\,dy/y^2$. The fixed-length interval used above to keep this limit away from $0,1,B,1-B$ still works for the truncated success, where $B$ is one high tag mass. The same four-probability square-root parametrization and sign-or-telescope argument give a pair of lags at distance $3d$ with squared Hellinger distance $O(a^2d^2\log(1/U)/U)$ at small flip rates. At $r\ge1/4$, the total derivative bound controls the complementary cell in the original sign-or-telescope argument for one high cell. This gives the same bound and completes the fixed-tag lower proof.
+
+For the erased observation, $m_T\asymp U\log(1/U)$ by retaining a small monotone band below $b/U$ for the lower bound and the full mean for the upper bound. The derivative is positive of order $\log(1/U)$. For $b\le UT\le A$, scale $y=U\gamma$. The zero-count measures $(U/\log(1/U))\sum m_\gamma\delta_{U\gamma}$ converge on bounded intervals to $dy/(2\pi)$ with uniform increments on compact intervals away from zero, by the counting remainder. The derivative contribution below $y=\epsilon$ is $O(\epsilon\log(1/U))$ by the truncated second moment. Partial summation on $[\epsilon,A]$ then gives the uniform limit
+$$
+ \frac{m_T'(vU)}{\log(1/U)}
+ =\frac1{4\pi Z}\int_0^{UT}\frac{\sin(vy)}y\,dy+o(1).
+$$
+The sine integral is positive at every positive endpoint by pairing its alternating half-waves with decreasing weight. It has a uniform positive lower bound on the compact range in question, and at $UT=A$ it remains bounded below as $A$ increases. For $T\ge A/U$, compare the unnormalized derivative at $T$ to that at $A/U$ by the Landau tail estimate. The difference is $O(\log(1/U)/A)$ for fixed $A$ and sufficiently small $U$, so the positive bound persists. The normalizers are uniformly comparable to $Z$.
+
+An erased Bernoulli mean $r+a m_T$ therefore changes by order $ad\log(1/U)$ over lag separations of order $d$. The square-root comparison supplies the two-point lower bound with denominator $r+aU\log(1/U)$. Inverting the empirical mean and using its Bernoulli variance gives the matching count.
+
+### Preannounced height tags {#ou-fixed-base-prefix-preannounced-height-tags}
+
+In the same lag experiment, allow the binary height rule to vary between trials and require the whole schedule to be chosen before sampling. The decoder knows the rule used on each draw. Shared randomness independent of the observations and lag is allowed. Fix $r_0>0$. For $r_0\le r<1/2$, $T\ge b/U$, and $0<d\le c_*U$, the optimal raw draw count has order
+$$
+ \frac{U}{a^2d^2\log R},
+ \qquad R=\min(T,1/d).
+$$
+The constants are uniform in $d,T,r$. The schedule constructed below attains this bound for every $0\le r<1/2$. Compared with the adaptive selector, the count increases by a factor of order $UR$. For the full spectrum the factor is $U/d$.
+
+For the lower bound compare $u$ and $u+h$ with $h=3d$, averaging $u$ over a fixed subinterval of length proportional to $U$ with both lags admissible. Let $\alpha(\gamma)$ be the tag-one probability, $B=\mathbb E\alpha$, $p_u(\gamma)=\sin^2(u\gamma/2)$, and $F_\alpha(u)=\mathbb E(\alpha p_u)$. The two tag probabilities agree under both lags. Conditional click probabilities are bounded away from zero and one. The one-draw squared Hellinger distance is at most a constant times
+$$
+ a^2\left(\frac{|\Delta F_\alpha|^2}{B}
+       +\frac{|\Delta F_{1-\alpha}|^2}{1-B}\right),
+ \qquad \Delta F_\alpha=F_\alpha(u+h)-F_\alpha(u),
+$$
+with zero contribution from an empty cell. On heights $\gamma<1/U$, Cauchy–Schwarz and $|\Delta p|\le h\gamma/2$ bound the squared contribution divided by $B$ by $O(h^2\log(1/U)/U)$ using the truncated second moment.
+
+On higher heights $\Delta F_\alpha$ is the real part of a Fourier sum with coefficients $\alpha(\gamma)(1-e^{ih\gamma})\mu_T(\{\gamma\})/2$, where $\mu_T$ is the sampled height law. Partition the frequencies into intervals $I_j=[j/U,(j+1)/U)$, $j\ge1$. Write $A_j$ for the sum of absolute coefficients in a bin and $B_j=\int_{I_j}\alpha\,d\mu_T$. A normalized Gaussian of scale $U$ dominates a constant times the uniform averaging density on the chosen lag interval. Its Fourier transform bounds the absolute coefficient-pair kernel between bins $j,k$ by $\exp[-\max(|j-k|-1,0)^2/4]$. This matrix has bounded row sums. By $2A_jA_k\le A_j^2+A_k^2$, the averaged squared sum is $O(\sum_j A_j^2)$. Absolute summability justifies this expansion at infinite cutoff.
+
+Cauchy–Schwarz gives $A_j^2\le C B_j\mu_T(I_j)\min(1,h(j+1)/U)^2$. At $x=j/U$, the zero-count main term and remainder give $\mu_T(I_j)\le C\log(2+x)/(Ux^2)$, also for a bin truncated by $T$. Multiplying by the squared minimum gives $O(h^2\log R/U)$ uniformly. Below $1/h$ the factor $x^2$ cancels, while above $1/h$ the bound decreases as $\log(2+x)/x^2$. Summing $B_j\le B$ bounds the averaged high-height contribution divided by $B$. The complementary tag cell has the same bound. Thus the mean squared Hellinger distance per draw is $O(a^2d^2\log R/U)$. Sum over the schedule by subadditivity of product squared Hellinger distance. For a randomized schedule include its seed in the transcript and integrate the conditional bound. Some common pair of lags at separation $3d$ therefore has transcript squared Hellinger distance at most $Cna^2d^2\log R/U$. An estimator achieving accuracy $d$ with fixed success above $1/2$ distinguishes this pair with that success probability. The total variation bound in terms of Hellinger distance yields the count lower bound.
+
+For the upper bound, first use the small monotone band of the adaptive construction to localize to radius $w_0=\kappa U$. At each deterministic radius $w=w_0,w_0/2,\ldots$, preassign two batches of trials. The height intervals have centers $G=\min(T/2,\beta/w)$ and $G+e/U$ and common radius $\eta/U$. Choose $e\le b/8$ with $Ce\le\pi/8$, put $\theta=ce/3$, and take $C\eta\le\theta/4$ and $\eta<e/2$. Choose $\beta,\kappa>0$ so that $\beta+\kappa(e+\eta)\le\theta/4$ and $\beta/\kappa\ge2(e+\eta)$. Both intervals lie in $(0,T]$ and have mass of order $\log G/(UG^2)$. Indeed their main zero count is of order $\eta\log G/U$, while the endpoint remainder is $O(\log G)$.
+
+Given the decoder's bracket center $v\in[cU,CU]$, the central phases of the two bands differ by a number in $[ce,Ce]$. At least one phase is at distance $\theta$ or more from $\pi\mathbb Z$. On that interval, for every lag in the bracket, the phase moves by at most $C\eta+w(G+(e+\eta)/U)\le\theta/2$ from the central phase. The conditional click derivative in the chosen band keeps its sign and has magnitude of order $aG$. The two preassigned batches give fresh samples, so binomial and conditional Hoeffding bounds yield mean precision of order $aGw$ for the chosen band with stage failure probability at most $p$. Inversion on the bracket halves its radius. The two batches cost $O(U\log(1/p)/(a^2w^2\log G))$ raw draws. Assign failure probabilities decreasing geometrically backward from the last stage. Going back $j$ stages multiplies $w^{-2}$ by $4^{-j}$ and decreases $\log G$ by at most $j\log 2$. The last stage has $w\asymp d$ and $G\asymp R$, so the sum, including the initial localization, has the asserted order. Each trial uses a predetermined interval tag and the decoder alone uses the preceding localization.
