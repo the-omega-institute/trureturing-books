@@ -127,3 +127,30 @@ For a step of order $d/U$ there is a pair of points with $\phi$ difference $O(d/
 Erasing full heights gives a Bernoulli mean $r+a m(u)$ with $m(u)\asymp U\log(1/U)$ and derivative of order $\log(1/U)$ for $m$, by the Poisson derivative. The ratio of squared mean difference to the local variance supplies the two-point information bound and a sample-mean inverse attains it. Below the oscillation cutoff, the ideal click probability and its lag derivative are respectively of orders $U^2\gamma^2$ and $U\gamma^2$. The height-conditional squared Hellinger distance at separation $d$ has order $a^2 U^2d^2\gamma^4/(r+aU^2\gamma^2)$. Its average has the order given by the top half of the height band, using the zero count and the increasing ratio $\gamma^2/(r+aU^2\gamma^2)$. Conditional mean inversion on that half-band attains the retained rate. The unconditional mean and derivative have orders $r+a U^2T\log T$ and $a U T\log T$, yielding the erased rate below the cutoff.
 
 At fixed exact raw fourth-zero scalar and known length, the connector half-angle has derivative of order $L$ in the actual lag, and the joint half-angle vector is Lipschitz at that scale. Thus absolute angle precision $\nu$ corresponds to $d\asymp \nu/L$. For example $\nu=L^4$ gives full-spectrum clock-trial orders $L^{-3}/\log(1/L)$ with adaptive height selection, $L^{-4}/\log(1/L)$ with one fixed bit, and $L^{-6}/\log^2(1/L)$ with erased heights and fixed positive flip rate. [Exact local angle fibre](#ou-fixed-base-scalar-shape-recovery)
+
+### Sharp cutoff for a fixed tag and erased height {#ou-fixed-base-prefix-sharp-cutoff}
+
+The fixed-tag and erased-height rates above extend to every $T\ge b/U$, uniformly over $0\le r<1/2$. Thus the two counts have orders
+$$
+ \frac{U}{a^2d^2\log(1/U)}
+ \qquad\text{and}\qquad
+ \frac{r+aU\log(1/U)}{a^2d^2\log^2(1/U)}.
+$$
+The cutoff is held fixed across the unknown-lag alternatives and may depend on the known scale $U$.
+
+For $u\in[cU,CU]$ use $x=e^u<3/2$ in the inclusive Landau estimate. Its nearest prime power is $2$, and the resonance integral is bounded since $\log(x/2)$ stays away from zero. The critical-line input converts the power sum to $\sum_{\gamma\le t}m_\gamma e^{iu\gamma}$, bounded by $O(\log^2(3t)+U^{-1}\log(2t))$. Partial summation against $t/(t^2+1/4)$ shows that the derivative sum on $H<\gamma\le T$ is bounded by
+$$
+ O\!\left(\frac{\log^2(3H)+U^{-1}\log(2H)}{H}\right),\qquad T\ge H\ge 1/U.
+$$
+Below $1/U$, use $|\sin(u\gamma)|\le CU\gamma$ and the truncated second moment. The total derivative of $m_T(u)=\mathbb E_T\sin^2(u\gamma/2)$ is $O(\log(1/U))$. The full derivative series converges uniformly at fixed $U$ by the tail estimate. [Sharp Landau cutoff](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+For the fixed tag, the previous small monotone band supplies the upper bound. When $T\le A/U$ for a fixed $A$, the retained-height lower bound already has the required order. When $T\ge A/U$ for a sufficiently large fixed $A$, the high part $\gamma>1/U$ has probability of order $U\log(1/U)$. Its unnormalized click derivative is $O(\log(1/U))$, so the high conditional total success as a function of $v=u/U$ is uniformly Lipschitz. The proportion of the full high part omitted by the cutoff is at most a constant times $1/A$ for small $U$, by the tail bound $O(\log T/T)$. The high conditional success is therefore uniformly close to the full high-part limit $\int_1^\infty\sin^2(vy/2)\,dy/y^2$. The fixed-length interval used above to keep this limit away from $0,1,B,1-B$ still works for the truncated success, where $B$ is one high tag mass. The same four-probability square-root parametrization and sign-or-telescope argument give a pair of lags at distance $3d$ with squared Hellinger distance $O(a^2d^2\log(1/U)/U)$ at small flip rates. At $r\ge1/4$, the total derivative bound controls the complementary cell in the original sign-or-telescope argument for one high cell. This gives the same bound and completes the fixed-tag lower proof.
+
+For the erased observation, $m_T\asymp U\log(1/U)$ by retaining a small monotone band below $b/U$ for the lower bound and the full mean for the upper bound. The derivative is positive of order $\log(1/U)$. For $b\le UT\le A$, scale $y=U\gamma$. The zero-count measures $(U/\log(1/U))\sum m_\gamma\delta_{U\gamma}$ converge on bounded intervals to $dy/(2\pi)$ with uniform increments on compact intervals away from zero, by the counting remainder. The derivative contribution below $y=\epsilon$ is $O(\epsilon\log(1/U))$ by the truncated second moment. Partial summation on $[\epsilon,A]$ then gives the uniform limit
+$$
+ \frac{m_T'(vU)}{\log(1/U)}
+ =\frac1{4\pi Z}\int_0^{UT}\frac{\sin(vy)}y\,dy+o(1).
+$$
+The sine integral is positive at every positive endpoint by pairing its alternating half-waves with decreasing weight. It has a uniform positive lower bound on the compact range in question, and at $UT=A$ it remains bounded below as $A$ increases. For $T\ge A/U$, compare the unnormalized derivative at $T$ to that at $A/U$ by the Landau tail estimate. The difference is $O(\log(1/U)/A)$ for fixed $A$ and sufficiently small $U$, so the positive bound persists. The normalizers are uniformly comparable to $Z$.
+
+An erased Bernoulli mean $r+a m_T$ therefore changes by order $ad\log(1/U)$ over lag separations of order $d$. The square-root comparison supplies the two-point lower bound with denominator $r+aU\log(1/U)$. Inverting the empirical mean and using its Bernoulli variance gives the matching count.
