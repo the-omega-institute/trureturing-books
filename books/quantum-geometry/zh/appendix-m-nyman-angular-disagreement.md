@@ -606,7 +606,16 @@ $$
 v\longmapsto \mathrm D M(p_0,a)[\,v,B_fv\,].
 $$
 
-截止水平中的 $t^2\ell$ 与上界为 $Ct^3+Jd^2t^2$ 的裁剪和切片误差均进入高阶项。$A_t$ 和 $A_w$ 的闭式求值仍是开放问题。[系数求值](https://github.com/the-omega-institute/trureturing/issues/45021)
+截止水平中的 $t^2\ell$ 与上界为 $Ct^3+Jd^2t^2$ 的裁剪和切片误差均进入高阶项。
+
+::: {.theorem #thm-app-m-nyman-cutoff-transverse-coefficient title="横向系数的闭式" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TransverseCoefficient.moving_cap_fixed_reference_transverse_coefficient"}
+沿用同一径向根、截止值及余项估计，记 $C_0=32k a^{3/2}/(3G_0\sqrt H)$、$u_*=D/(H+D)$。$w-k$ 的系数为
+$$
+A_w=-\frac{2C_0}{k}u_*^2 .
+$$
+:::
+
+在零时间线上，驻点对为 $(k,w)$。面上水平在 $u_*$ 处的横向导数为 $b'=-4Hu_*^3/(3k)$。在极坐标中，记 $r_0=\sqrt a$，径向端点的导数包含常数项 $b'/(2r_0)$ 和一项正比于 $\cos^3\theta$ 的修正。混合权重还贡献一项正比于 $\cos\theta$ 的修正，分离量的横向导数为零。角度旋转半周时，这两项变号，权重 $|\sin\theta|$ 保持相同，因此对应的积分为零。水平斜率贡献 $(3b'/(2a))C_0$，代入 $a=Hu_*$ 即得所示系数。时间系数 $A_t$ 仍以上述微分形式给出。 [时间系数求值](https://github.com/the-omega-institute/trureturing/issues/45021)
 
 ## 饱和前的加权缺口
 
