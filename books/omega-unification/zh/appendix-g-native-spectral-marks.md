@@ -233,3 +233,23 @@ $$
 0\le M(p)-\sup_{0<\gamma\le T} f(|\cos(\gamma D)|,p)=O(D^2).
 $$
 黎曼–冯·曼戈尔特公式的余项为 $O(\log t)$，故在 $\arccos(c(p))/D$ 的充分大固定距离内存在纵坐标。其余弦偏差为 $O(D)$，而最大点一阶导数为零，邻域内二阶导数一致有界。
+
+## 最坏相位附近的标记
+
+沿用[移动峰值](#ou-native-mark-noise)及归一化带符号泊松律。设 $\epsilon\downarrow0$、$D=o(\sqrt\epsilon)$、$p=o(1)$、$TD\to\infty$。令 $c_*=c(0)$、$K=-f_{cc}(c_*,0)$。则
+$$
+\Pr_T\{f(|\cos(\Gamma D)|,p)\ge M(p)-\epsilon\}
+\sim\frac{\sqrt{2/K}}{\pi Z(1-c_*^2)^{3/2}}\,D\log(1/D)\sqrt\epsilon .
+$$
+
+由唯一性、紧性和一致收敛，仅解析邻域有贡献。围绕 $c(p)$ 作泰勒展开得两个边界位移 $\pm\sqrt{2\epsilon/K}(1+o(1))$。因此在正相位轴上，该事件由围绕 $|j\pi+\arccos c(p)|$、$j\in\mathbb Z$ 的区间组成，其共同渐近长度为
+$$
+w=2\sqrt{2\epsilon/K}/\sqrt{1-c_*^2}.
+$$
+对固定 $j$ 记 $t_j=|j\pi+\arccos c_*|$。将正负两号合计为正纵坐标的完整权重，由黎曼–冯·曼戈尔特公式得该区间质量为
+$$
+(1+o(1))\frac{D\log(1/D)w}{2\pi Z t_j^2}.
+$$
+纵坐标区间长度渐近于 $w/D\to\infty$，故对数级计数余项可忽略。对所有 $j$，包括截断点切过的区间，计数均为 $O((1+w/D)\log((2+|j|)/D))$，每次出现的权重为 $O(D^2/(1+|j|)^2)$。除以 $D\log(1/D)w$ 后即有与参数无关的可求和控制项。对极限求和，再用余切部分分式展开给出的 $\sum_{j\in\mathbb Z}t_j^{-2}=\csc^2(\arccos c_*)$ 即得结论。
+
+以 RH 为输入，采用[第十二章的 Littlewood 计数余项](ch12-shared-arithmetic-clock.md) $O(\log t/\log\log t)$。记 $B=\log\log(1/D)$。在更弱的窗口要求 $D/B=o(\sqrt\epsilon)$ 下，同一渐近等价式仍成立。各区间纵坐标高度至少为 $1/D$ 的固定正倍数，故计数上界改为 $O((w/D+1/B)\log((2+|j|)/D))$。固定 $j$ 时新余项可忽略，同一可求和控制项仍适用。此外，以 $\arccos(c(p))/D$ 为中心、以 $1/B$ 的充分大固定倍数为半径，计数主项保证区间内至少有一个零点。因此前节二次取样损失改进为 $O(D^2/B^2)$。
