@@ -278,3 +278,23 @@ For centers $z_D\to z=\pm c_*$ the measures of $(X-z_D)/\sqrt\epsilon$ divided b
 Center at the signed conditional mean. The scaled selected submeasure is dominated by this full measure and its second moment is at most $(1/\lambda+o(1))$ times its mass. Chebyshev puts at least half its mass on a fixed compact interval, giving bounded total mass and then tightness. Along any convergent subsequence the limiting mass $b$ has density bounded by $\rho(z)$ and second moment at most $b/\lambda$ by lower semicontinuity. Filling the centered interval first minimizes this moment, giving $b^3/(12\rho(z)^2)\le b/\lambda$. The larger density is at $+c_*$. Conversely choose $|X-c(p)|\le r\sqrt\epsilon$ for fixed $r<\sqrt{3/\lambda}$. The scaled conditional law tends to the uniform law on $[-r,r]$, giving loss $(\lambda r^2/3+o(1))\epsilon$. Letting $r$ increase to the endpoint proves the formula.
 
 Dividing by the full-mark near-peak mass gives $(1+c_*)\sqrt{6K/\lambda}/4\in(0.83985478934,0.83985478935)$. For arithmetic verification substitute $m^2+V$ for $m^2$ in $H$ at $p=0$ and evaluate $H_V/(2H_e)$ at the peak and $V=0$. The peak brackets give $0.31883821662<\lambda<0.31883821663$. The ratio compares two masses. Membership in the selected event need not imply that the individual error exceeds the same threshold.
+
+## Allocating two bits between the peaks {#ou-native-mark-two-bits}
+
+Use the [one-bit setting](#ou-native-mark-bit) with four possible outputs. Sum the probabilities of all outputs whose conditional error is at least $M(p)-\epsilon$. Write $B_2$ for the supremum of this sum and $B_1$ for the one-bit supremum. Put $\kappa=K/2$, $q=(1-c_*)/(1+c_*)$ and
+$$
+F_m=\sqrt{\frac{m^2\lambda}{\lambda+(m^2-1)\kappa}}.
+$$
+Then $B_2/B_1\to F_2+q\in(1.80566309311,1.80566309312)$. Two selected outputs go to the positive cosine peak and one to the negative peak. The fourth collects the remainder.
+
+Each qualifying output has probability at most $B_1=o(1)$, leaving at most three such outputs. Pass to subsequences fixing their peak signs as in the one-bit proof. At one peak with density $\rho$, center at the signed moving peak and scale displacements by $1/\sqrt\epsilon$ and masses by $1/(D\ell\sqrt\epsilon)$. For $m$ selected outputs let the limiting masses be $b_i$ with sum $b$. The aggregate limit has density bounded by $\rho$ since output probabilities given a mark sum to one. The scaled means stay bounded and the scaled variances are bounded by the loss expansion. Tightness and convergence of first moments follow, and zero limiting masses can be dropped.
+
+Let $T$ be the aggregate second moment about the peak and $T_i$ each output's second moment about its own mean, without normalizing masses. By lower semicontinuity and $\lambda>\kappa>0$, the summed loss constraint gives
+$$
+b\ge\kappa T+(\lambda-\kappa)\sum_iT_i
+\ge\frac{\kappa b^3+(\lambda-\kappa)\sum_i b_i^3}{12\rho^2}
+\ge\frac{b^3}{12\rho^2}\left(\kappa+\frac{\lambda-\kappa}{m^2}\right).
+$$
+The second inequality fills intervals at density $\rho$ about the respective centers. Thus the bound is $F_m$ times the one-cell limit at this peak. For $m=1,2$ it is sharp. Divide the centered interval of length $F_m\sqrt{12/\lambda}$ into $m$ equal parts. Their limiting losses are equal by reflection and every moment bound is tight. Shrink the interval by a fixed factor below one before taking limits, then let the factor tend to one.
+
+The negative-to-positive density ratio is $q<1$. The preceding bounds on $\lambda,K,c_*$ give $F_3<1+q$ and $F_2>1$. Hence concentrating all three outputs on either side loses to splitting them, and $F_2+q>1+qF_2$. This proves the allocation and the limit.
