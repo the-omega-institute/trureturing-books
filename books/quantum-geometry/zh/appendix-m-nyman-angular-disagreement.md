@@ -710,7 +710,30 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-对上方展开给出的光滑接触曲线、平稳参考点和零截止面水平，$\lambda>s$ 时 $B_0(\lambda)$ 等于该有限和的一半。$\lambda=\lambda_*$ 处仍需计算实际分支的导数并认证有限和的符号。
+对上方展开给出的光滑接触曲线、平稳参考点和零截止面水平，$\lambda>s$ 时 $B_0(\lambda)$ 等于该有限和的一半。所需导数可以从三个泰勒多项式读出。
+
+::: {.theorem #thm-app-m-nyman-cutoff-coefficient-series title="由有限泰勒数据得到截断系数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff.actual_cutoff_quadratic_expansion_with_series"}
+取径向根 $\rho$、对应的平衡深度 $k$ 和固定斜率 $\lambda>s$。取一致截断展开中的面水平和极坐标数据。记极坐标截止函数 $F_{\theta,\beta}$ 和权重 $P$ 的二阶泰勒多项式中 $t^i(r-r_0)^j$ 的系数分别为 $f_{ij}$ 和 $p_{ij}$，其中 $r_0=\sqrt a$。对每个 $(\theta,\beta,z)$，令
+$$
+r_1=-\frac{f_{10}}{2r_0},\qquad
+r_2=-\frac{f_{20}+f_{11}r_1+r_1^2}{2r_0},\qquad
+I(\theta,\beta,z)=p_{20}+p_{11}r_1+p_{02}r_1^2+p_{01}r_2.
+$$
+再令
+$$
+L_2(\theta)=\frac{125}{216}I(\theta,\sqrt{1/3},3/5)+\frac18 I(\theta,\sqrt{1/3},1),
+\qquad R_2(x)=\frac{L_2(\arccos x)-L_2(-\arccos x)}{\sqrt{1-x^2}}.
+$$
+则 $B_0(\lambda)=\sum_{\sigma\in\{-,+\}}\omega_\sigma\bigl(R_2(-x_\sigma)+R_2(x_\sigma)\bigr)$，其中角节点与权重取自 [@thm-app-m-nyman-quadratic-rule]。
+:::
+
+::: proof
+正则化能量剖面的四阶展开给出平稳梯度的三阶展开。接触处的深度 Hessian 为对角矩阵，对角元为 $2H,2D$。依次作一、二、三次齐次修正，得到平稳深度的多项式。沿接触曲线分解参考点间距，可得接触距离和延拓间距比的二阶系数。两个空间平均给出极坐标系数，以及面坐标移心到 $D/(H+D)$ 后的系数 $a_{ij}$。面平稳值的二阶系数为 $a_{20}-a_{11}^2/(4(H+D))$，它决定极坐标截止函数使用的面水平。
+
+接触处分离度为正。根式的修正项高于二阶，因此权重可使用分离度的二阶泰勒多项式。把 $r=r_0+r_1t+r_2t^2$ 代入截止函数得到两个半径系数，再代入权重得到 $I=J/2$。内层求积使用 $\beta^2$ 的矩 $1/3$，以及 $z^2,z^3,z^4$ 的矩 $1/3,1/4,1/5$。上述取样复现了这四个矩，因此角向求和给出所求系数。完整证明由 Lean 内核检查。
+:::
+
+公式给出固定高于接触曲线的射线上的截断系数，也适用于一次项抵消的射线。严格界 $95<B_0(\lambda_*)<96$ 仍待认证有限和。
 
 ## 饱和前的加权缺口
 
