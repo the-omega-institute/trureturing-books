@@ -91,3 +91,34 @@ E=(\Delta r+\Delta k+2\Delta h)/2+4/N,\qquad
 J=\lfloor N(1/t_{\max}-E)\rfloor.
 $$
 Whenever $JI-\sum n_i M_i$ has positive leading principal minors, the pair is certified on this entire interval since $\|w-n/N\|_1\le E$ and $\|M_i\|\le1$. Pass only uncertified pairs to both halves. All tests finish by depth 16 with 19581 nodes including the root. This proves the support bound and hence optimality by the same sign argument.
+
+## The transition near zero cosine {#ou-native-mark-small}
+
+Continue the [conditional phase interval](#ou-native-mark-arc) with $c=|\cos\theta|$ and $p=0$. Put
+$$
+s=\sqrt3/2,\quad d=1/\sqrt3-1/2,\quad a_0=\frac{3d}{4(s-1/4)}.
+$$
+Let $c_0$ be the root in $(0.07766402935,0.07766402936)$ of
+$$
+(464+256\sqrt3)c^3-(24+16\sqrt3)c^2-(51+16\sqrt3)c+6=0.
+$$
+The preceding two-preparation formula extends down to $c_0$. For $0<c\le c_0$ the optimal maximum dark-probability error is $(c-x)/2$, where $c^2/a_0\le x<c$ and
+$$
+2sx+2c^2(1/2-d)+\sqrt{(1-2x)^2-(x-2c^2)^2}=1-c+x.
+$$
+At zero the circle alone gives zero error.
+
+Add the point $Z=(0,1/2,s,-s)$ to the ellipse and circle. It is attainable by the matrix check below. The ellipse satisfies $g+da\le s-1/4$, with equality at $a_0$. Use this equality point, $Z$, and the circle point $b=(x-2c^2)/(1-2x)$, $t=\sqrt{1-b^2}$ with respective weights
+$$
+2c^2/a_0,\qquad 2x-2c^2/a_0,\qquad 1-2x.
+$$
+The first two overlaps are $x$ and the last two sum to $2c^2$. The equation sets the third to $1-c+x$. Its left side minus right side decreases strictly in $x$ since the radical has derivative $-(2+b)/t$. At $x=c$ the difference is negative since the circle contributes less than one. At $x=c^2/a_0$ moving the radical to one side and comparing squares gives the sign of the displayed cubic (the difference of squares is $c/3$ times the cubic and both sides are positive). The cubic decreases on $[0,1/10]$ and changes sign in the stated bracket. This proves existence and uniqueness and gives zero weight on $Z$ at the transition.
+
+Use the support vector $(r,k,h+1/2,h-1/2)$ with $r=b/t$, $k=2(1/t-s)$ and $h=d-r$. Since $0<b\le c<0.078$ its signs are $(+,+,+,-)$. All three points give support $1/t$. To certify the upper bound on every remaining pair, take the 992 simultaneous conjugacy representatives from the previous check and denote their four symmetric matrices by $A,B,C,D$. Put $z=b/(1+t)$ and
+$$
+H=3(1+z^2)I-6(1+z^2)B+3(1-z^2)D
++\sqrt3(1-z^2)(3B-C-D)-6z(A-C-D).
+$$
+This is the support gap matrix times $3(1-z^2)$. Substitute $z=y/(20(1+y))$, covering $0\le z<1/20$. In every case all coefficients in $y,\lambda$ of $\det(\lambda I+(1+y)^2H)$ are nonnegative by expansion over $\mathbb Q(\sqrt3)$. Hence no negative eigenvalue is possible, since a positive $\lambda$ cannot be a root. This proves optimality by the four signed errors.
+
+Exactly two representatives have $A=0$, $B=I/2$, $C=-D$, $C^2=3I/4$ and $\operatorname{tr}C=0$, giving $Z$ on a top eigenvector. For $c_0\le c\le1/10$ the preceding two-preparation root satisfies $x\le c^2/a_0$. Indeed when $c^2/a_0<c$ the cubic sign at that point is nonpositive and the two equations coincide there. Thus $a\ge a_0$ and the ellipse support dominates $Z$ since $a/(2g)\ge d$. On the other representatives the preceding interval test passes on $[0.077,0.1]$ by depth eight.
