@@ -584,7 +584,29 @@ The constants are uniform in $d/t$.
 
 The excluded sublevel points lie beyond an actual face crossing. Quadratic growth at the face minimum confines the crossings to a tangential interval of length $O(t)$, and the contributing rays have angular measure $O(t)$. Along each of those rays, the radial derivative is bounded below near the face, so the $O(t^2)$ excess available at the crossing bounds the radial thickness by $O(t^2)$. The weight and the polar area factor are bounded on the common disk. Integrating gives the cubic loss. The separate $Jd^2t^2$ term comes from the angular slice comparison.
 
-Both errors are smaller than $t+|w-k|$ to first order in the contact limit. Determining the first remainder coefficient for an individual volume along a general contact path still requires the first variation of $I_\ell$.
+### First variation of the volume at a single cutoff
+
+::: {.theorem #thm-app-m-nyman-cutoff-first-variation title="Uniform first variation of the signed disagreement volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/SignedVolume.moving_cap_fixed_reference_first_variation"}
+Fix a radial root and use the contact curve $W$, contact value $k$, gap $d=w-W(t)>0$, and signed disagreement volume $V(\ell)$ of [@thm-app-m-nyman-single-cutoff-clipping]. Set $a=HD/(H+D)$. There are coefficients $A_t,A_w$ depending only on the radial root such that as $(t,w)\to(0,k)$ with $t,d>0$,
+
+$$
+\frac{V(\ell)}{td^3}
+=\frac{32k\,a^{3/2}}{3G_0\sqrt H}
+ +A_t t+A_w(w-k)+o\bigl(t+|w-k|\bigr).
+$$
+
+For every fixed $L>0$, the remainder is uniform over $\ell\in[-L,L]$, all attaining references, and all positive ratios $d/t$. Each cutoff uses the face minimum associated with the same reference.
+:::
+
+Write $p=(t,w)$, $p_0=(0,k)$, and regard the uncut integral as a function $M(p,b)$ of the parameters and energy level. On each polar ray, substitute $r=R(p,b,\theta,z)u$ with $u\in[0,1]$, where $R$ is the right endpoint of the strict sublevel interval. At contact $R=\sqrt a$, and the signed factor of the mixed weight is proportional to $u\sin\theta$. Its zero set has measure zero. A common bound on the compact domain justifies integrating the pointwise derivative of the absolute weight with the other density factors.
+
+Let $B_f$ be the differential in $p$ of the normalized face energy at contact, evaluated at face coordinate $D/(H+D)$. That coordinate minimizes the contact quadratic along the face. The two coefficients evaluate the same linear functional on $v=(1,0)$ and $v=(0,1)$, respectively.
+
+$$
+v\longmapsto \mathrm D M(p_0,a)[\,v,B_fv\,].
+$$
+
+The level perturbation $t^2\ell$ and the clipping and slice errors bounded by $Ct^3+Jd^2t^2$ enter at higher order. The closed forms of $A_t$ and $A_w$ remain open. [Coefficient evaluation](https://github.com/the-omega-institute/trureturing/issues/45021)
 
 ## The deficit before saturation
 

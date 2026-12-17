@@ -584,7 +584,29 @@ $$
 
 被裁除的次水平点位于射线与实际面交点的外侧。面极小点附近的二次增长把交点限制在长 $O(t)$ 的切向区间内，相应射线的角度测度为 $O(t)$。这些射线在面附近的径向导数有正下界，交点处可用的 $O(t^2)$ 能量超额把径向厚度限制在 $O(t^2)$。共同椭圆盘上的权重与极坐标面积因子均有界，积分给出三次损失。另一个误差项 $Jd^2t^2$ 来自角切片比较。
 
-趋于接触时，两项误差都是 $t+|w-k|$ 的高阶小量。要确定沿一般接触路径的单个体积首个余项系数，还需求 $I_\ell$ 的首变分。
+### 单个截止值的体积一阶展开
+
+::: {.theorem #thm-app-m-nyman-cutoff-first-variation title="有符号分歧体积的一致一阶展开" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/SignedVolume.moving_cap_fixed_reference_first_variation"}
+固定径向根，沿用接触曲线 $W$、接触值 $k$、间隙 $d=w-W(t)>0$ 和 [@thm-app-m-nyman-single-cutoff-clipping] 中的有符号分歧体积 $V(\ell)$。令 $a=HD/(H+D)$。存在只依赖于径向根的系数 $A_t,A_w$，使得在 $t>0$、$d>0$ 且 $(t,w)\to(0,k)$ 时，
+
+$$
+\frac{V(\ell)}{td^3}
+=\frac{32k\,a^{3/2}}{3G_0\sqrt H}
+ +A_t t+A_w(w-k)+o\bigl(t+|w-k|\bigr).
+$$
+
+对每个固定 $L>0$，余项对 $\ell\in[-L,L]$、所有达到最小值的参考点和所有正的 $d/t$ 一致。每个截止值使用同一参考点对应的面极小值。
+:::
+
+令 $p=(t,w)$，$p_0=(0,k)$，并把未裁剪积分视为参数和能量水平的函数 $M(p,b)$。沿每条极坐标射线用 $r=R(p,b,\theta,z)u$ 将径向积分移到 $u\in[0,1]$，其中 $R$ 是严格次水平区间的右端点。接触处 $R=\sqrt a$，混合权重的有符号因子正比于 $u\sin\theta$，其零集的测度为零。对绝对值权重逐点求导后，紧致积分域上的统一界允许把导数移入积分。
+
+令 $B_f$ 为归一化面能量在接触处、面坐标 $D/(H+D)$ 上对 $p$ 的微分。该坐标使接触二次型在面上取最小值。两个系数分别是在 $v=(1,0)$ 和 $v=(0,1)$ 处取值的同一线性泛函
+
+$$
+v\longmapsto \mathrm D M(p_0,a)[\,v,B_fv\,].
+$$
+
+截止水平中的 $t^2\ell$ 与上界为 $Ct^3+Jd^2t^2$ 的裁剪和切片误差均进入高阶项。$A_t$ 和 $A_w$ 的闭式求值仍是开放问题。[系数求值](https://github.com/the-omega-institute/trureturing/issues/45021)
 
 ## 饱和前的加权缺口
 
