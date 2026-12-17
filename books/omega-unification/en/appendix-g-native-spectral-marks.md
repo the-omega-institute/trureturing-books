@@ -31,3 +31,37 @@ Indeed the feasible four-vectors form a compact convex hull of preparations on f
 Counting positive ordinates with multiplicity, Riemann–von Mangoldt gives $(D/\ell)\sum_{\gamma>0}\delta_{\gamma D}^{\rm Dirac}\to dt/(2\pi)$ on compact subintervals of $(0,\infty)$. Integrate $\delta_p(t)/(t^2+D^2/4)$ against this measure up to $TD$ and divide by $Z_T\to Z$. The part below $\eta<1$ has limsup $O(\eta)$ by counting up to $\eta/D$. Above $K>1$, partial summation of $\sum_{\gamma>K/D}\gamma^{-2}$ gives limsup $O(1/K)$. This proves the limit. On a fixed interval about $\arccos(1/4)$ the error exceeds $1/100$ for sufficiently small $D$, so the mass of marks with this error is of order $D\ell$ by counting and the mean bound.
 
 The order of observation matters. Erasing the mark first permits exact agreement on these tests for small $D$ by the large-cutoff five-slot result followed by the same independent signs. Keeping it exposes a discrepancy even when the preparation knows the mark.
+
+## Exact conditional error at cosine one quarter {#ou-native-mark-quarter}
+
+For the [four comparisons](#ou-native-mark-four-tests) with $p=0$ and $\cos\theta=1/4$, the optimal maximum probability error is $(1/4-x)/2$, approximately $0.01185582577957$, where $x$ is the unique root in $(0.2262883484408,0.2262883484410)$ of
+$$
+4096x^4-997376x^3+1190272x^2-300768x+18657=0.
+$$
+The polynomial changes sign from negative to positive and has positive derivative throughout this interval.
+
+For ordered endpoints $U,R$ let $M_i$ be the symmetric parts of $U,R,U^\top R,RU$ in order. These give the overlap vector by quadratic forms. Two families suffice for attainment. Their vectors have forms
+$$
+(a,1/2,1/4+a/2+g,a/2-1/4-g),\qquad (b,0,t,-t),
+$$
+where $a^2/(3/4)+g^2/(3/8)\le1$ and $b^2+t^2\le1$. The finite check below gives both families. In each the normalized pair of matrices for the two variable coordinates consists of anticommuting symmetric involutions. Their joint expectations fill the unit disk under mixing. Indeed every unit linear combination squares to identity and has eigenvalue one by anticommutation with the perpendicular combination. A unit eigenvector for this eigenvalue attains the corresponding boundary point.
+
+Take
+$$
+a=\frac1{16x},\quad b=\frac{x-1/8}{1-2x},\quad
+g=\sqrt{3/8-a^2/2},\quad t=\sqrt{1-b^2}.
+$$
+Mix the displayed vectors with weights $2x,1-2x$. The quartic gives $2xg+(1-2x)t=11/16+x/2$. Indeed squaring twice yields the polynomial up to a positive factor, and on the root interval the right side is positive with square greater than the sum of squares on the left. Thus the mixture equals $(x,x,1-e,-7/8+e)$ for $e=1/4-x$.
+
+For optimality set
+$$
+r=b/t,\quad h=a/(2g)-r,\quad k=2(1/t-1/4-3/(8g)),\qquad
+w=(r,k,h+1/2,h-1/2).
+$$
+The support in direction $w$ on the disk is $\sqrt{1+r^2}=1/t$. On the ellipse it is $k/2+1/4+3/(8g)=1/t$. Both displayed points attain it. The signs of $w$ are $(+,+,+,-)$, so the target exceeds this support by $e\|w\|_1$. This forces maximum overlap error at least $e$ once all other endpoint pairs are checked.
+
+For reproducibility enumerate the 288 distinct actions $z\mapsto u z\bar v$ of Hurwitz unit pairs. In the ellipse test require $M_2=I/2$, $M_4=M_1-M_3$, $X=M_1$, $Y=M_3-I/4-X/2$, with $X^2=3I/4$, $Y^2=3I/8$ and $XY+YX=0$. In the circle test require $M_2=0$, $M_4=-M_3$, $X=M_1$, $Y=M_3$, $X^2=Y^2=I$ and $XY+YX=0$. The counts are 384 and 144 respectively. For the other 82416 pairs all four leading principal minors are positive for
+$$
+1017500I-\sum_i n_i M_i,\qquad n=(188278,242916,549660,-450340).
+$$
+The root interval gives $\|10^6w-n\|_\infty<1$ and $1/t>1.01757$. Since each $M_i$ has norm at most one, the remaining supports are below $1.017504$. This completes the check.
