@@ -295,6 +295,7 @@
   - [H.7 From Persistent Zero Marks to the Joint Preparation of Gauge Links and Higgs Fields](appendix-h-native-gauge-higgs-preparation.md)
     - [Haar convergence of weak transport at signed returns of the native half-step chain](appendix-h-native-return-haar.md)
     - [Identifying a persistent tilt from signed returns of one native half-step chain](appendix-h-native-return-observer.md)
+    - [Path entropy and the choice of joint weights for native half steps](appendix-h-native-path-entropy-selection.md)
   - [H.8 Mixed Responses of the Sixteen-Slot Matter Trace after Averaging over Native Backgrounds](appendix-h-native-annealed-response.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)

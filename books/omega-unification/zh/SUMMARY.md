@@ -295,6 +295,7 @@
   - [H.7 从持续零点标记到规范链路与希格斯场的联合制备](appendix-h-native-gauge-higgs-preparation.md)
     - [原生半步链在带符号回返时的弱相互作用输运与 Haar 收敛](appendix-h-native-return-haar.md)
     - [从一条原生半步链的带符号回返识别持久倾斜参数](appendix-h-native-return-observer.md)
+    - [原生半步的路径熵与联合权重的选择](appendix-h-native-path-entropy-selection.md)
   - [H.8 原生背景平均后的十六槽物质混合响应](appendix-h-native-annealed-response.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
