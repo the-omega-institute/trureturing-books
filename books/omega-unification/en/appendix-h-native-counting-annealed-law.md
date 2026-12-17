@@ -1,10 +1,12 @@
-# Can the averaged matter trace detect a single retained mark after counting zeros?
+# Can the averaged matter trace detect a single retained mark after counting zeros? {#sec-ou-apph-native-counting-annealed-law}
 
-Yes. Keep the same native edge flow. Retaining one zero mark for the whole history and mixing afresh with the source posterior both give mean alignment $3/4$ on the first bond. But take the other three sides of the left square. When the product of cutoff height and gain tends to infinity, the first law gives a **strictly smaller** mean alignment along this detour. Both original mixed probes can therefore distinguish the laws after averaging the trace and taking the logarithm. The proof evaluates the two signed return tests together and controls the combined contribution of all denominators and overlaps.
+Yes. Keep the same native edge flow. Retaining one zero mark for the whole history and mixing afresh with the source posterior both give mean alignment $3/4$ on the first bond. But take the other three sides of the left square. When the product of cutoff height and gain tends to infinity, the first law gives a **strictly smaller** mean alignment along this detour. After averaging the trace and taking the logarithm, both original mixed probes distinguish the laws at degree six for every order and slice count except one vertical-first slice. The proof evaluates the two signed return tests together and controls the combined contribution of all denominators and overlaps.
 
-## 1. Question and theorem
+## 1. Question and theorem {#sec-ou-apph-counting-annealed-theorem}
 
-References below use [this revision of Books](https://github.com/the-omega-institute/trureturing-books/tree/13ff624588c011397bd9cda531ff7b1769835210/books/omega-unification). Use the recalibrated laws $P^\lambda$, $\lambda=\lim T\kappa_T$, and the source-posterior diagnostic $P_\star$ of the [zero-counting theorem, §§1–4](appendix-h-native-zero-counting-limit.md#sec-ou-apph-native-zero-experiment). Work at instruction epochs with the $22$ steps of [H.7.2](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-box) and the original readings of [H.8.1](appendix-h-native-annealed-response.md#sec-ou-apph-annealed-theorem). Write
+Section and equation numbers follow the [original question and theorem](https://github.com/the-omega-institute/trureturing-books/blob/9c96d603246682f3a0492ff3e78660c885d1456b/books/omega-unification/en/appendix-h-native-counting-annealed-law.md#L5-L57) and [proof](https://github.com/the-omega-institute/trureturing-books/blob/9c96d603246682f3a0492ff3e78660c885d1456b/books/omega-unification/en/appendix-h-native-counting-annealed-law.md#L59-L655).
+
+For the prerequisites see [this revision of Books](https://github.com/the-omega-institute/trureturing-books/tree/13ff624588c011397bd9cda531ff7b1769835210/books/omega-unification). Use the recalibrated laws $P^\lambda$, $\lambda=\lim T\kappa_T$, and the source-posterior diagnostic $P_\star$ of the [zero-counting theorem, §§1–4](appendix-h-native-zero-counting-limit.md#sec-ou-apph-native-zero-experiment). Work at instruction epochs with the $22$ steps of [H.7.2](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-box) and the original readings of [H.8.1](appendix-h-native-annealed-response.md#sec-ou-apph-annealed-theorem). Write
 
 $$
 \begin{aligned}
@@ -28,7 +30,8 @@ with the same complex Yukawa parameters. The assertion under test is
 
 > For every actual positive limiting product, including infinity, every admissible set of fixed matter data, every allowed matching order and every positive integer slice count or exact evolution, both probes satisfy $\mathcal R\log E_{P^\lambda}Z_M=\mathcal R\log E_{P_\star}Z_M$ near $\beta=0$.
 
-**Theorem.** The assertion is false. For the $24$ Hurwitz units $\mathcal H$ and the native source marginal $\mu$,
+::: {.theorem #thm-ou-apph-native-counting-annealed-law title="Separation of the zero-counting laws by the averaged matter trace" status="written-proof" proof="pf-ou-apph-native-counting-annealed-law" repository="https://github.com/the-omega-institute/trureturing-books" source="§1, Question and theorem, lines 5–57" request="https://github.com/the-omega-institute/trureturing-requests/issues/2350"}
+The assertion is false. For the $24$ Hurwitz units $\mathcal H$ and the native source marginal $\mu$,
 
 $$
 D(\infty)<-\mu(\mathcal H)/25000 .
@@ -56,9 +59,15 @@ Whenever $D(\lambda)\ne0$, both probes separate at degree six for every order an
 
 For example, use nonempty right-closed equal-count cutoffs with $\kappa_T=1$, and take $\rho=g=t=1$, $\mu_{\rm M}=0$, $y_e=1$ with all other Yukawas zero. Take one horizontal-first slice, so $m_1=1$ and $d_1=1/16$. Both original differences have limiting sixth coefficient strictly greater than $\mu(\mathcal H)/400000$. Below we also pass this separation to finite cutoffs. Even for finite positive products, taking $\kappa_T=10^9/T$ gives a counterexample with both sixth coefficients strictly greater than $\mu(\mathcal H)/800000$.
 
+At a nonempty actual cutoff replace $P^\lambda$ in (1) by $P_T$. If $T\kappa_T\ge10^9$ and $\eta=\sup_{0\le x\le1}|N(Tx)/N(T)-x|\le10^{-9}$, then again $\delta E Y<-\mu(\mathcal H)/50000$. For the matter data in this example, at these cutoffs and for the limiting laws with $10^9\le\lambda\le\infty$, both differences exceed $\beta^6\mu(\mathcal H)/(128\cdot100000)$ for $0<\beta\le10^{-39}$, for every order and count including exact evolution except one vertical-first slice.
+:::
+
+::: {.proof #pf-ou-apph-native-counting-annealed-law}
 The proof splits the detour loss into a return difference and a nonnegative bridge variance. At infinite product the minimum-overlap contribution on the units is close to the diagnostic reading. The strict margin comes from including both ways of passing through denominator three and back to the units, with bounds for everything else. We then carry the sign into the original trace.
 
-## 2. Two margins, one mark and two joins
+<a id="ou-counting-annealed-law"></a>
+
+**2. Two margins, one mark and two joins**
 
 Use Hamilton quaternions on the signed sphere $Q=S^3\cap\mathbb Q^4$. Each of $\alpha,b$ ranges over the eight imaginary sign triples $\pm i\pm j\pm k$. Count the $64$ ordered addresses $a=(\alpha,b)$ separately even when successors coincide. At each step take
 
@@ -85,7 +94,7 @@ $$
 
 Forbidden slots have mass zero. The [height and overlap count](appendix-a-native-factor-halving.md#ou-factor-half-height) uses even level $2m$ here because the norm of the primitive numerator is the square of the denominator. It gives $\sum_a F=D_F$ over legal slots and $0<Z_0<\infty$. The inverse address $(-\alpha,-b)$ preserves $s,d_0$, so $L$ is reversible with source marginal $\mu$.
 
-Classical RH supplies only the location $1/2+i\gamma_\ell$. The [zero-counting theorem, §2](appendix-h-native-zero-counting-limit.md#ou-native-zero-rank) uses in addition equal conjugate multiplicities, absence of zero ordinate and the right-closed positive count with analytic multiplicities
+Classical RH [@thm-ou-ch03-imported-rh] (see the [Prelude, §0.2](README.md#sec-ou-0-2) for Levent Alpöge’s proof) supplies only the location $1/2+i\gamma_\ell$. The [zero-counting theorem, §2](appendix-h-native-zero-counting-limit.md#ou-native-zero-rank) uses in addition equal conjugate multiplicities, absence of zero ordinate and the right-closed positive count with analytic multiplicities
 
 $$
 N(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right)+\frac78+O(\log T).
@@ -147,7 +156,9 @@ $$
 
 using $\mu,K_\star$ for the diagnostic. The sum retains all legal records. At finite product every legal record has positive mass. At infinity precisely the legal constant-overlap records have positive mass. One such preimage suffices for a tuple to have positive mass. Retain zero weights elsewhere. The finite-window total variation convergence in the counting theorem gives convergence of (8).
 
-## 3. Two bridges and a six-step rotation
+<a id="ou-counting-annealed-bridges"></a>
+
+**3. Two bridges and a six-step rotation**
 
 Fix a column or use the diagnostic. Write $\pi$ for the source mass and $K$ for the row. On closed parts we may use unnormalized mass. Put $r=\sqrt3/2$. Simultaneous negation of the two triples preserves row weights, so given the past the next left and right factors both have mean $r$. Iterating from the last step gives conditional mean $r^n$ for an ordinary right product of length $n$, in particular $EX=r^2$. Word by word $\operatorname{Re}(v_{b'}v_b)=(9-b'\cdot b)/12\in[1/2,1]$.
 
@@ -213,7 +224,9 @@ $$
 
 The last step uses $Q_b^{28}\preceq r^{12} Q_b^{16}$. Hölder on the spectral measure of $P^2$ at $\mathbf e_x$ gives $p_4\le p_2^{6/7}p_{16}^{1/7}$. Put $w=p_{16}/p_2$. Then $A_x/p_2\ge w/2-r^6 w^{4/7}\ge-(3/8)(27/56)^{7/3}>-0.07$, minimizing by differentiation. Positive reversible rows give $p_2>0$. This proves (12).
 
-## 4. Denominator levels and coincident successors
+<a id="ou-counting-annealed-levels"></a>
+
+**4. Denominator levels and coincident successors**
 
 Through §6 divide masses by $\mu(\mathcal H)$, giving total mass one to $d_0=1,m=0$. Each $d_0$ is closed. Under the diagnostic, $m$ has transitions
 
@@ -274,7 +287,9 @@ Distinct $B_b$ can coincide only on the plane $z\cdot b=-3c$. Opposite $b$ canno
 
 Conditionally on staying at the same level, count weights in units of $1/16$. With no deletions the sum of squared successor multiplicities is at most $16+2+2$, and with deletions it is $12+2\cdot4$. Same-level point masses are equal so squared weights give the return probability. Adding the bound via the next level gives (14).
 
-## 5. The unit group and the diagnostic
+<a id="ou-counting-annealed-units"></a>
+
+**5. The unit group and the diagnostic**
 
 First restrict to $d_0=1$. Level zero is exactly $\mathcal H$. At a unit $x$ the eight slots with $s=1/2$ have $\alpha=-xb\bar x$ and successor $x\bar u_b$. The remaining legal slots, $24$ each at $2/3,5/6$, go up one level. At infinite product the minimum-overlap part on the units has mass $a_0$. Let $W$ denote the transition on the units by uniform right multiplication by the eight $\bar u_b$. Put $\mathcal U f(x)=xf(x)$. Here (10) gives
 
@@ -366,7 +381,9 @@ $$
 \tag{20}
 $$
 
-## 6. Two kinds of bridges through denominator three and the full mixture
+<a id="ou-counting-annealed-sign"></a>
+
+**6. Two kinds of bridges through denominator three and the full mixture**
 
 Fix $s=2/3$ or $5/6$, still at $d_0=1$. Since $e=1$, the table and proof of §4 show that this flow only alternates between the units and $m=1$. Each unit has $24$ slots of the given kind. Each point on the other side has four slots back to the units, two of each overlap by pairing under $\alpha\mapsto-\alpha$, since these are the only two ascending overlaps from units. Thus the other side has $12$ times as many points as the units. Each side has source mass $1/150$, uniform within that side. Both sides must be included.
 
@@ -475,7 +492,9 @@ $$
 
 By §4, $\mu(\mathcal H)\ge60/(61\cdot1.00256)>0.97$. For $\Lambda\ge10^9,\ \eta\le10^{-9}$ this error is less than $\mu(\mathcal H)/50000$. Combining with (23) proves the finite bound in the theorem and the same bound at actual cutoffs meeting these conditions. Equation (2) of the counting theorem gives $\eta\to0$, with no effective cutoff height asserted here.
 
-## 7. Carrying the sign into the logarithm of the averaged trace
+<a id="ou-counting-annealed-trace"></a>
+
+**7. Carrying the sign into the logarithm of the averaged trace**
 
 **Original trace and bounds.** Use exactly the sixteen slots, two spins, pair matrix, link representation and gates of [H.6.1–4](appendix-h-h16-spectral-higgs.md#sec-ou-apph-h16-spectral-slots). Write $\tau=2^{-192}\operatorname{Tr}$ on the exterior algebra for the six sites. $V_i$ retains $-g(A_i+A_i^\dagger)$, pair creation and annihilation and the complex sterile Majorana data. Store the seven edges once each and use $h_e$ of that section. With identity temporal links,
 
@@ -585,7 +604,9 @@ $$
 
 the tail from degree eight is smaller than half the sixth-order term. Thus for $10^9\le\lambda\le\infty$, except one vertical-first slice, both original differences exceed $\beta^6\mu(\mathcal H)/(128\cdot100000)$. This also holds at actual cutoffs satisfying the product and counting error bounds of §6. The interval is a mathematical guarantee of separation only.
 
-## 8. Analyticity at finite products, zeros and limits
+<a id="ou-counting-annealed-limits"></a>
+
+**8. Analyticity at finite products, zeros and limits**
 
 **Inverting the margin equation directly.** At any finite real center $\lambda_0\ge0$ let $p_s(u)$ denote its column in (5). The kernel bounds $[2^{-\lambda_0},1]$ and the row margin give uniform positive lower and finite upper bounds on $p_s(u)/r_s$. For a complex increment $\zeta$ and a bounded complex sequence $w$ put
 
@@ -654,7 +675,9 @@ The theorem uses instruction epochs. Under the global raw clock of [the counting
 
 With $E$ denoting expectation under either epoch law, the raw-time average trace is $E(\tau_0 Z_M)/\bar\tau$. Given the first step and the retained rank when present, the second right factor has conditional mean $r$ by §3 and the first has real part $r$. Hence $E(\tau_0 X)/\bar\tau=r^2=3/4$. Since $f_2$ is independent of the background (§7), the fourth coefficient of the log of this average is $E(\tau_0 f_4)/\bar\tau$. Applying $\mathcal R f_4=K_M X$ on each tuple still gives $3K_M/4$ for both probes. The change of sampling measure alone does not establish that either probe distinguishes the two clocks.
 
-## 9. Physical scope
+:::
+
+## 9. Physical scope {#sec-ou-apph-counting-annealed-scope}
 
 The original averaged reading retains part of the distinction between the actual joint laws. It selects no physical prior, gain, action, blocking, spatial incidence, weak embedding, radius, energy scale, clock or vacuum for [Chapter 15, Question 1](ch15-unified-verdict-and-open-roadmap.md#ou-ch15-native-zero-counting-limit). This is a written deduction with no new kernel verification. The [master connection](https://github.com/the-omega-institute/trureturing-books/blob/13ff624588c011397bd9cda531ff7b1769835210/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#L26-L51) places minimal arc cells, horizontal gauge links, the vertical Higgs and chiral matter bridge and Regge hinge deficits in one oscillatory functional,
 
@@ -674,7 +697,7 @@ Here $N_h$ are loads and $\delta_h$ are deficits. The common stiffness $g_A^{-2}
 
 The [four original problems](https://github.com/the-omega-institute/trureturing-books/blob/13ff624588c011397bd9cda531ff7b1769835210/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#L351-L359) and the [Prelude](README.md#sec-ou-0-1) still stand at **4/4 MODEL and 0/4 first principles**. Without post-hoc fitting the same action must still meet the following requirements.
 
-1. Determine the absolute scale, lattice-to-continuum and heavy thresholds, higher-loop gauge terms and Planck-cell gravitational operators. Close the inverse-coupling spread of about $3.664$ at $10^{13}$ to $10^{17}\,\mathrm{GeV}$, account for the matching of the squared weak mixing sine from the threshold-free $0.2076$ to $0.23129$, and derive the Higgs quartic near $0.129$, mass near $125.2\,\mathrm{GeV}/c^2$ and $v_{\rm EW}/M_P\sim10^{-17}$.
+1. Determine the absolute scale, lattice-to-continuum and heavy thresholds, higher-loop gauge terms and Planck-cell gravitational operators. Close the inverse-coupling spread of about $3.664$ at $10^{13}$ to $10^{17}\,\mathrm{GeV}$, account for the matching of the squared sine of the weak mixing angle from the threshold-free $0.2076$ to $\sin^2\widehat{\theta}_W(M_Z)=0.23129$, and derive the Higgs quartic near $0.129$, mass near $125.2\,\mathrm{GeV}/c^2$ and $v_{\rm EW}/M_P\sim10^{-17}$.
 2. Give a chiral $\mathrm{SU}(2)_L\times\mathrm U(1)_Y$ operator on the discrete minimal-arc complex addressing the Nielsen–Ninomiya doubling obstruction. Select exactly three generations by a mathematical mechanism such as an index or acceptance-window cohomology theorem and give a strictly local, gauge-invariant interacting four-dimensional measure with a doubler-free continuum limit.
 3. In the same vacuum derive from $D_{\rm int}(\Phi_H)$ the three-generation Yukawa spectra spanning five decades, heavy-sector feedback, CKM and PMNS mixing, CP violation and the neutrino mass operator. Determine whether Planck-suppressed dimension-six $c_6 qqq\ell/M_P^2$ is forbidden to all orders or can give ultra-rare proton decay on a lifetime scale of $10^{45}$ years.
 4. Derive diffeomorphism-covariant massless spin-two propagation with helicities $\pm2$ in the Lorentzian continuum and $G_N$ normalization from Regge deficits and $\nu_0$ clock loads. Control the electroweak potential, vacuum energy and cutoff dependence and derive the positive sign and $\Lambda_{\rm cos}\ell_P^2\sim10^{-122}$ noncircularly without assuming the cosmic horizon radius.

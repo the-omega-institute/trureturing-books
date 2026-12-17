@@ -503,7 +503,9 @@ $$
 
 $\beta=0$ 时两响应均为零。任一标记列缺失、$\rho=0$ 或 $m_1=0$ 时，至少一个振幅不再出现，零半径处归一化对齐度无定义。$t=0$ 时换标架后站点迹确定，平均后对数仍按站相加。若 $C_*=0$，所有生成元均为零。若只剩一个有效倾斜值 $z$（包括零增益延拓），由分解和唯一性得 $T_{s\ell}=r_s p_\ell$，$w(s)$ 正比于 $F(s)s^{-z}$，转移行都等于对照行，各阶相同。以上退化都没有给出严格参数域内的恒等例。插入宇称会因偶奇维数相等而在 $\beta=0$ 得零迹，不能沿用对数论证。给定背景上的纯链标量能量虽无混合导数，放入平均却可能改变背景权。
 
-严格域内的 $D_*$ 能否为零，能否取两种符号，仍待判定。若 $D_*=0$，或一片竖组先行，即使后者有 $D_*\ne0$，下一个条件也要用完整八阶式。容许质量与物质数据能否使任一读法在指定片数或所有片数满足恒等条件，仍是开放问题。开稠密性没有赋予先验或耦合常数任何概率分布。
+在本节的全支撑先验中，严格域内的 $D_*$ 能否为零，能否取两种符号，仍待判定。若 $D_*=0$，或一片竖组先行，即使后者有 $D_*\ne0$，下一个条件也要用完整八阶式。容许质量与物质数据能否使任一读法在指定片数或所有片数满足恒等条件，仍是开放问题。开稠密性没有赋予先验或耦合常数任何概率分布。
+
+[按零点等权计数](appendix-h-native-zero-counting-limit.md#thm-ou-apph-native-zero-counting-limit)时，每次截断都要重新标定。每个固定有限标签集的质量趋于零，故第 7 步的开稠密性无法判定这族律的符号。令 $\lambda=\lim T\kappa_T$，以 $D(\lambda)$ 表示相应的 $\delta E Y$，$\mathcal H$ 表示 $24$ 个 Hurwitz 单位。[两次带符号回返的联合计算](appendix-h-native-counting-annealed-law.md#thm-ou-apph-native-counting-annealed-law)给出 $D(\infty)<-\mu(\mathcal H)/25000$，且在 $10^9\le\lambda<\infty$ 时有 $D(\lambda)<-\mu(\mathcal H)/50000$。对满足[第 6 节计数误差界](appendix-h-native-counting-annealed-law.md#ou-counting-annealed-sign)且 $T\kappa_T\ge10^9$ 的非空截断，后一界也成立。因此凡 $d_M\ne0$，两种差的六阶系数都严格为正。正的有限乘积中，$D$ 至多有有限多个零点，它们是否存在仍待判定。竖组在先的单片仍须检验[完整八阶项](appendix-h-native-counting-annealed-law.md#ou-counting-annealed-trace)。这里没有得到这族律的 $\Xi$ 非零结论。
 
 [第 15 章](ch15-unified-verdict-and-open-roadmap.md)要求共同作用量确定联合计重。这里的书面推导限于指令时刻、第一条树边和有限盒的正热迹。格点关联、分块、弱群嵌入、半径、出现项先验、增益、能量与时间标定、真空和独立的四维动力学仍是模型输入。[主联络与刚度公设](https://github.com/the-omega-institute/trureturing-books/blob/13d502ecd799698cb051e864f6b054642b21760d/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#L9-L51)下几何与场的振荡和能否与此热泛函等同仍未解决。
 

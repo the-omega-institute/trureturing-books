@@ -98,7 +98,11 @@ $$
 
 **零点等权能否决定问题一的共同权重？** 固定同一边流 $L$，给 $0<|\gamma_\ell|\le T$ 内两种符号的每个解析重数槽等质量，用有限正增益 $\kappa_T$ 重新标定，整条历史只抽一次。零点计数极限定理 [@thm-ou-apph-native-zero-counting-limit] 表明，历史律由 $T\kappa_T$ 的极限区分。乘积趋于零时得到诊断律，趋于有限正数时每个有限合法词仍有正条件概率，趋于无穷时整条历史只保留一个重叠值。此时在一个有理源点，[带符号回返输运](appendix-h-native-zero-counting-limit.md#ou-native-zero-cycle)以至少 $37/150$ 的概率落在 $\{I_2,-I_2\}$ 中，故全体有理源点的 Haar 结论不再成立。
 
-记 $b=\lim T\kappa_T$，以区别于上文的熵率系数。在指令时刻，$22$ 步联合制备的第一条键完全对齐的概率相对诊断律增加 $\Delta_b$，且对每个 $0<b<\infty$ 都有 $0=\Delta_0<\Delta_b<\Delta_\infty$。按[逐背景的普通物质迹检验](appendix-h-native-zero-counting-limit.md#ou-native-zero-response)，在给定的严格误差界下，响应越阈频率有同样的增量。这里没有对退火迹或高斯投影后的迹作出推断。等权计数仍留下增益的标度选择，因而没有给出 [@prob-ou-q1-action-and-ew] 所要求的单一底层配分函数。
+记 $b=\lim T\kappa_T$，以区别于上文的熵率系数。在指令时刻，$22$ 步联合制备的第一条键完全对齐的概率相对诊断律增加 $\Delta_b$，且对每个 $0<b<\infty$ 都有 $0=\Delta_0<\Delta_b<\Delta_\infty$。按[逐背景的普通物质迹检验](appendix-h-native-zero-counting-limit.md#ou-native-zero-response)，在给定的严格误差界下，响应越阈频率有同样的增量。这个逐背景检验本身没有给出平均迹的响应。
+
+**先平均后，等权计数还留下什么差别？** 在同一指令时刻制备下，用 $D(b)$ 记上文绕行 $0\to5\to4\to1$ 的平均对齐度之差，仍取持续律减诊断律。令 $\mathcal H$ 为 $24$ 个 Hurwitz 单位。由 [@thm-ou-apph-native-counting-annealed-law]，$D(\infty)<-\mu(\mathcal H)/25000$，对 $10^9\le b<\infty$ 有 $D(b)<-\mu(\mathcal H)/50000$。[满足计数误差界的非空截断](appendix-h-native-counting-annealed-law.md#ou-counting-annealed-sign)在 $T\kappa_T\ge10^9$ 时也有后一界。因此在 H.8 的固定物质数据下，除竖组先行的单片外，两种探针作用于 $\log\mathbb E Z_M$ 所得的差都在六阶严格为正，包含精确演化。例外单片抵消的是六阶项，其全阶等号问题仍未解决。
+
+这里用的是 Gauss 投影前的正热迹。它与[主联络的振荡求和](appendix-h-native-counting-annealed-law.md#sec-ou-apph-counting-annealed-scope)之间的关系仍待建立。等权计数没有选定增益标度，也没有给出 [@prob-ou-q1-action-and-ew] 所要求的单一底层配分函数。
 
 ### 15.2.1 算术钟与味谱权的张力
 
