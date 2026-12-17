@@ -263,3 +263,48 @@ For a restricted lower bound allow the 41 previous directions and the twenty per
 ~~~
 
 For the weighted tangent $a+d^\top x$ direct rational evaluation gives $a+5\min(0,\min_i d_i)>21.50303$. Thus the coefficient for this family lies between $1.9468213$ and $1.946821550483$. The lower endpoint applies only to these 61 directions.
+
+## All two-group symmetric transfers {#ou-native-slot-two-groups}
+
+Allow sums of grid corrections as in the [grid cone](#ou-native-slot-grid-distance), each change invariant under permutations within two nonempty groups of its own choice. The sum need not have any symmetry. For the infimum $F$ of the maximum pair-block eigenvalue over positive triple budgets in this class,
+$$
+21.50303150742<F<21.503031507442,\qquad
+1.94682137282<((2-\sqrt2)^2 F)^{1/3}<1.946821372821.
+$$
+Only the upper endpoint bounds the full native problem.
+
+Add a fifth change to the [four previous transfers](#ou-native-slot-fourth-transfer). Its entries are $(1,0,-3)$ by intersection size with $\{0,1\}$. List these two positions last for orbit elimination. Append the following words to the 36 low columns for the four plus two split.
+
+~~~text
+22220B 22225B 22229B 299908 299968 333306 333316
+333356 333846 338844 38888B 555511 555528 666633
+~~~
+
+Reduced row elimination for $4L(3,0,0)-12L(1,2,0)$ gives rank 44 and a consistent system. Taking free variables zero gives strictly negative coefficients on all 14 words, so moving them across supplies positive draws. In the previous order followed by the fifth change, take amounts
+$$
+10^{-15}(100371624456387,90252332092173,52301595270788,28008656251254,544212480625).
+$$
+Round $s=\sqrt3$ up to $1.7320508075688773$ in debits and down to $1.7320508075688772$ in credits, before taking powers. Denote the reduced budgets by $w_H$. Direct rational substitution gives positive budgets and positive leading principal minors of $21.503031507442 I-L_m(w)$.
+
+For $m=2,\ldots,5$ take weights $t_m$ given by $10^{-15}(3272079939129,38286701786018,214649210905034,743792007369819)$ and the following vectors $z_m$.
+
+~~~text
+472217881843480 881481861451078
+368788701475501 501951406538257 782329648638142
+328823632128208 403648037554595 521626316648100 675906255713374
+308275117715357 359147699457620 429693386020145 509229422663898 576219030296482
+~~~
+
+For $H=\{i,j,m\}$ with $i<j<m$, write $z=z_m$ and set
+$$
+q_H=\frac{t_m(z_i+2z_j)^2}{\|z\|^2w_H^2},\quad
+a=\sum_m t_m\frac{(\mathbf1^\top z_m)^2}{\|z_m\|^2}+\sum_H q_H(2w_H-1).
+$$
+For actual budgets $1+d_H>0$, tangency of the reciprocal at $w_H$ bounds the maximum eigenvalue below by $a-q^\top d$.
+
+Let $\epsilon=10^{-12}$. For each smaller group $S$ of size $b\le3$ (choose the group containing zero in a tie), form $v_j=\sum_{|H\cap S|=j}(q_H+\epsilon)$. The following finite check uses just 31 splits. Form columns of coefficients in ascending powers of $X$ from
+$$
+X^{(b-r)/2}(1+sX)^k(s+X)^{r-k},
+\quad 0\le r\le b,\quad r\equiv b\pmod2,\quad 0\le k\le r.
+$$
+For every split, enumerating nonsingular selections of $b+1$ columns gives at least one inverse sending $v$ to a nonnegative vector. Each column is a [pair product test](#ou-native-slot-nested) up to positive scaling. Use $r$ crossing pairs with $k$ tilts favoring $S$. Each internal pair in $S$ forces one selected position, and each crossing pair gives the ratio $s$ between its two choices. Thus $(q+\epsilon\mathbf1)^\top d\le0$ separately for each summand and hence for their sum. Since $\sum_H d_H>-20$, rational evaluation gives $F\ge a-20\epsilon>21.50303150742$.
