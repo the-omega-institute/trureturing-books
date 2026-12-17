@@ -174,3 +174,35 @@ $$
 Here $\det H=0$ and $\operatorname{tr}(\operatorname{adj} H)>0$. The normalized adjugate is a rank-one state on the kernel. Tracing against $M_i$ gives $(a,a,f,j)$ with $0.942<a<0.943$ and $0.834<f<0.836$ by the same field arithmetic.
 
 Write $e=2(1-c)(c-s)/(2m+n+1)$. Give the kernel point weight $\alpha=e/(1-f)$, the repeated rotation weight $\beta=(1-c+e-\alpha(1-a))/(1-s)$ and the identity the rest. Since $1-a<1-f$, $\beta\ge0$. Also $e+\alpha(a-s)\le 1.5e\le c-s$, so $\alpha+\beta\le1$. The first three coordinates are $c-e,c-e,1-e$ and equality in the support forces the fourth to be $2c^2-1+e$. Thus this preparation attains the bound.
+
+## Worst phase of the four comparisons {#ou-native-mark-peak}
+
+The [noiseless conditional error](#ou-native-mark-four-tests) has a unique maximizing **absolute cosine** $c_*$ over all phases. It satisfies
+$$
+0.23282834768728<c_*<0.23282834768730,\qquad
+0.01191350447417<\max_\theta\delta_0(\theta)<0.01191350447418.
+$$
+
+First exclude $1/2\le c\le7/8$. Sort the 288 distinct Hurwitz actions lexicographically by their row-major entries. Index ordered pairs starting at zero with the second action varying fastest. For each row below mix pairs $6825,4050,4046$ in proportions $A,B,10000-A-B$. Use normalized input vectors $(0,k,-l,k)$, $(p,q,r,t)$ and $(0,6280,-6280,4597)$ respectively.
+
+~~~text
+16c     A     B    k     l      p      q     r      t
+  9  8470  1530  140  9998  -3150  -3645  8654  -1378
+ 10  6859  3141  285  9992  -3028  -3712  8606  -1733
+ 11  5190  3671  411  9983  -2983  -3760  8576  -1850
+ 12  3451  2987  510  9974  -2966  -3820  8553  -1858
+ 13  1629  1639  597  9964  -2944  -3880  8530  -1873
+~~~
+
+Direct rational substitution gives maximum probability errors below $0.007$. Use the exact grid match at $1/2$ and the [small-phase formula](#ou-native-mark-cap) at $7/8$, which also bounds all larger cosines by $0.002$. Mix neighboring preparations by linear interpolation in $c$. Only the fourth target probability is nonlinear, and its interpolation error is at most $1/1024$. Thus the whole middle interval has error below $0.008$.
+
+On the [small-cosine branch](#ou-native-mark-small), $x\ge3c/4$ so the error is at most $c/8<0.01$. To check this when $3c/4$ is inside the root bracket, substitute it into the equation and isolate the radical. Both its required right side and the difference of squares (radicand minus squared right side) divided by $c$ are positive for $0<c\le0.078$, by expanding after $c=0.078u/(1+u)$ and clearing $(1+u)^4$.
+
+The [quarter-cosine witness](#ou-native-mark-quarter) now forces a maximum inside the [two-preparation branch](#ou-native-mark-arc), continued [up to one half](#ou-native-mark-half). Put $e=c-x$ and form
+$$
+P=3x^2/2-2c^4,\quad Q=(1-2x)^2-(x-2c^2)^2,\quad L=1-c-c^2+x/2,
+\qquad H=(L^2-P-Q)^2-4PQ.
+$$
+After substituting $x=c-e$, stationarity implies $H=H_c=0$ since the branch is differentiable. Isolate the roots of $\operatorname{Res}_e(H,H_c)$ by Sturm counting on $[0.077,1/2]$. Besides $1/2$ there are just two, one in the stated bracket and the other in $(0.46282831791206,0.46282831791208)$. Refine both brackets to width $10^{-17}$ and bisect the original unsquared equation 70 times at the left endpoints. The optimum is 1-Lipschitz in $c$ here because each target probability is, so the bracket width bounds the additional error. The second candidate gives less than $0.003$, leaving only the first and yielding the stated bounds.
+
+Consequently for $TD\to\infty$ and $p=o(1)$ the supremum of the optimal conditional error over retained marks tends to this same maximum. Indeed Riemann–von Mangoldt supplies an ordinate with $\gamma D$ in every fixed neighborhood of $\arccos c_*$ for all sufficiently small $D$. Continuity and uniform convergence of $\delta_p$ to $\delta_0$ give the lower limit and the global upper bound. This concerns mark-dependent preparation before the comparison is drawn.
