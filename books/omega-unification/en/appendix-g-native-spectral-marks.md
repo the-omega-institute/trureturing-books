@@ -328,3 +328,49 @@ $$
 b>\frac{2}{\sqrt{\tau+1/3}}+0.00023.
 $$
 Thus $L_3\ge2b>L_2+0.00046$. This is a certified gain, without a claim of optimality for this partition.
+
+## Quadratic envelopes of optimal labels {#ou-native-mark-envelope}
+
+For the [finite partition problem](#ou-native-mark-finite) an optimum fills one interval containing zero in at most $2m-1$ consecutive pieces, for $m\ge1$. Every used label has loss exactly one.
+
+Take an optimizer, dropping empty labels and merging labels with identical means. Freeze each remaining mean $a_i$ and put
+$$
+Q_i(y)=y^2-2(1-\tau)a_i y+(1-\tau)a_i^2-1 .
+$$
+Maximize mass over measurable assignments on $[-4,4]$ subject to each assigned integral of $Q_i$ being nonpositive. The original optimizer remains optimal because recomputing means only relaxes feasibility. Each $Q_i(0)<0$ since $|a_i|\le1/\sqrt\tau$ and $\tau>1/2$. Dividing a small neighborhood of zero among all labels gives strict feasibility.
+
+The attainable vectors of these integrals and mass are compact and convex when randomized assignments are allowed. By finite-dimensional separation with strict feasibility, multipliers $t_i\ge0$ exist so that the optimizer selects the largest of zero and the scores $1-t_i Q_i(y)$ almost everywhere, with complementary slackness. A zero multiplier would give a positive score everywhere, forcing mass eight, whereas the previous moment bound gives mass below five. Hence every multiplier is positive and every constraint tight. The positive score sets are intervals containing zero, so their union is one interval. Distinct means give distinct polynomials, with only finitely many ties.
+
+Read the winning labels from left to right, suppressing repetitions on adjacent pieces. No subsequence $ijij$ with $i\ne j$ can occur since the score difference would change sign three times. If the first symbol occurs $k$ times, the intervening blocks and the suffix use disjoint alphabets. At least $k-1$ blocks are nonempty. Induction on the alphabet gives total length at most $k+2(m-1)-(k-1)=2m-1$.
+
+For three labels the strict gain over two requires all three. Enumerating words of lengths three through five up to reflection and relabeling gives $012,0102,0120,01020,01210$. Let $h=1/\sqrt\tau$. Every used label has mean strictly inside $(-h,h)$ by positive variance. A nondegenerate interval inside $[-h,h]$ has loss strictly below one. Indeed for midpoint $z$ its half-length is at most $h-|z|$, and $(h-|z|)^2/3+\tau z^2<1$ for $|z|<h$ by strict convexity and $\tau>1/3$.
+
+In $012$ both ends of the middle interval lie between the two outer means, contradicting tightness. In $0120$ the common endpoint of the two inner intervals lies between their means. Tightness then forces their other endpoints past $-h$ and $h$ respectively. The outer label has $\mathbb E Y^2>h^2$, forcing loss at least $\tau\mathbb E Y^2>1$. Thus only $0102,01020,01210$ remain.
+
+## The symmetric five-piece candidate {#ou-native-mark-symmetric}
+
+If a three-label optimizer has [word](#ou-native-mark-envelope) $01020$, it is symmetric and its length in the original local coordinate is $2B$, where
+$$
+B^3-3B=4(1-\tau)/\tau,\qquad 2.0499088088<B<2.0499088091.
+$$
+This length is feasible regardless of which word wins.
+
+For the symmetry argument rescale the local coordinate by $\sqrt\tau$, so the loss budget becomes $\tau$ and all means lie in $(-1,1)$. Put $\delta=1-\tau$. For a mean $z$ the frozen quadratic is $Q_z(y)=y^2-2\delta zy+\delta z^2-\tau$. A single interval of mean $z$ has half-length $w(z)=\sqrt{3\tau(1-z^2)}$ by saturation. Let $M$ be the mean of label zero. At both ends of an inner interval the scores tie, so
+$$
+t_z Q_z-t_0 Q_M=(t_z-t_0)((y-z)^2-w(z)^2).
+$$
+Here $t_z>t_0$ by the score ordering inside and outside. Comparing linear coefficients and then evaluating at $z$ gives
+$$
+(t_z/t_0-1)\tau z=\delta(z-M),\qquad
+(t_z/t_0-1)2w(z)^2/3=\delta(z-M)^2 .
+$$
+Distinct means therefore force $M=3z-2/z$. The two inner means are $p,-q$ with $pq=2/3$ and $M=3(p-q)$.
+
+For the full interval with midpoint $b$ and half-length $W$, summing the losses gives $b^2+W^2/3\le1$. Hence $|b|+W\le2<4\sqrt\tau$ and neither boundary is clipped. Both are zeros of the outer score, so $b=\delta M$. Suppose $p>q$ after reflection. Comparing first moments gives
+$$
+\tau W=w(p)+w(q)+\frac{qw(q)-pw(p)}{3(p-q)}
+=w(p)+w(q)+\frac{\tau(p+q)(p^2+q^2-1)}{qw(q)+pw(p)}.
+$$
+Since $2/3<p,q<1$ and $pq=2/3$, $4/3\le p^2+q^2\le13/9$. Thus $w(p)+w(q)\ge\sqrt{5\tau/3}>1$. The denominator is at most $\sqrt{3\tau}<1.37$ and $p+q>1.6$, so the last fraction exceeds $0.23$. This contradicts $W\le\sqrt3$ since $0.618<\tau<0.619$. Hence $p=q=\sqrt{2/3}$ and $M=0$.
+
+Back in the original coordinate the inner intervals have half-length one and centers $\pm\sqrt{2/(3\tau)}$. Give their complement in $[-B,B]$ to label zero. Its mean vanishes and integrating $y^2-1$ over this complement gives zero precisely at the displayed cubic. The root exceeds $1+\sqrt{2/(3\tau)}$ and is unique there by monotonicity, proving feasibility.
