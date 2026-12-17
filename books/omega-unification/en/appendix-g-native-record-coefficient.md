@@ -208,3 +208,25 @@ This leaves 4320 words. Form a matrix with the low columns $L(i,j,k)$ from the $
 ~~~
 
 Solve the transposed system with right side the last unit vector and free variables zero. Elimination over $\mathbb Q(s)$ gives rank 50 and a consistent system. Taking the dot product of this solution with each retained column gives 170 distinct values, all nonnegative (compare opposite signs in $a+bs$ by comparing $a^2$ and $3b^2$). Thus the functional kills the low columns and scores one on $Y$. No nonnegative sum of retained columns can cancel it.
+
+## Exact distance to the commuting grid cone {#ou-native-slot-grid-distance}
+
+Let $K$ consist of all real changes on the twenty mode-zero triples that can be completed to a zero table by signed low terms and nonnegative commuting grid draws. For the [pair-test example](#ou-native-slot-pair-obstruction) $y$, the unique closest point in the maximum norm is $y-r\mathbf1$, where
+$$
+r=\frac{96387884\sqrt3-148202269}{137469036}
+\in(0.136368478804,0.136368478805).
+$$
+
+Use the preceding orbit sums. Put $T_j=L(3-j,j,0)$, $n_j=\binom3j^2$, $E=\sum_j n_j T_j$ and $Y=\sum_j n_j y_j T_j$. Form $M$ with the 36 low columns in increasing $(j,i,k)$ order, the following 21 words and finally $E$.
+
+~~~text
+000039 01100B 029000 123223 145111 158888 22224A
+233344 237333 244123 244337 245123 24A222 269666
+33313B 33334B 344345 444149 455566 566677 666336
+~~~
+
+Take the pivot columns $J$ of $M$ and $I$ of $M^\top$ in their original order. Over $\mathbb Q(\sqrt3)$ both have size 52 and $J$ includes the last 22 columns. With $B=M_{I,J}$ compute $x=B^{-1}Y_I$. Direct substitution gives $M_{:,J}x=Y$, the last entry is $r$ and the 21 preceding entries are strictly negative. Moving these 21 terms to the other side realizes $y-r\mathbf1$.
+
+Extend the last row of $B^{-1}$ by zero outside $I$ to a functional $g$. It kills all low columns and has $g(E)=1$, $g(Y)=r$ and $g(T_j)>0$ for all four indices. To check the grid, for each pair of nondecreasing triples in $\{0,\ldots,11\}$ multiply the doubled cosine orbit column by $57187118976g$. Write the result as $p+q\sqrt3$ with integral $p,q$. For opposite signs test $p(p^2-3q^2)>0$, otherwise test $p+q\ge0$. All 132496 columns pass, with 3340 zeros.
+
+Average any completion of $z\in K$ within the two groups. This gives $\sum_M g(T_{j(M)})z_M\le0$, since the added draws have nonnegative scores. These twenty strictly positive weights sum to one and their weighted average on $y$ is $r$. Thus $\|y-z\|_\infty\ge r$, with equality only when every $y_M-z_M=r$. This also covers changes without group symmetry.
