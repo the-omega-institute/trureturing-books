@@ -180,3 +180,31 @@ $$
 \ge\sum_m t_m f_m(x^0)>21.512157964051.
 $$
 The last constant sum is independent of $x$. Bracket $\sqrt2$ between $1.4142135623730950$ and $1.4142135623730951$ to obtain the coefficient bounds. Only the upper endpoint transfers to the unrestricted native problem.
+
+## A limit of the pair tests {#ou-native-slot-pair-obstruction}
+
+Split the positions into two groups of three. For a triple meeting the second group in $j$ positions assign the mode-zero change
+$$
+(y_0,y_1,y_2,y_3)=(1,-1,s/3,-s/9),\qquad s=\sqrt3.
+$$
+This change passes all the [pair product tests](#ou-native-slot-nested) but cannot be completed to a zero table by signed low terms and nonnegative commuting grid draws.
+
+There are $r=1$ or $3$ crossing pairs. Only split masks contribute. Summing over orientations of internal pairs gives a positive common factor. Up to positive scaling the test on the change is
+$$
+\sum_{u\in\{0,1\}^r}y_{|u|+(3-r)/2}
+\prod_{i=1}^r (1+\epsilon_i(2u_i-1)(2-s)).
+$$
+For $\epsilon_i=\pm1$ direct substitution gives nonpositive values, with equality when all signs are positive. Intermediate tilts follow by multilinearity. Hence any positive atom must vanish on every such equality test, including those with untilted internal pairs.
+
+Here is a finite separation certificate. Average within the two groups and use the preceding doubled cosine orbit sums with rows ordered by lexicographically sorted ternary triples in each group. Of the $364^2$ pairs of sorted exponent triples retain a word exactly when every matching contains an equal internal pair or a crossing pair $(a,c)$, first group first, satisfying
+$$
+1-\cos(a-c)+(2-s)(\cos a-\cos c)=0.
+$$
+This leaves 4320 words. Form a matrix with the low columns $L(i,j,k)$ from the $b=3$ case, the following 19 words, and the final column $Y=\sum_{j=0}^3\binom3j^2 y_j L(3-j,j,0)$.
+
+~~~text
+000033 699666 AAA22A 448888 222255 8BB888 2AA222 444488 033000 666699
+255222 555225 88A399 335224 233229 113222 449334 888779 99A6AA
+~~~
+
+Solve the transposed system with right side the last unit vector and free variables zero. Elimination over $\mathbb Q(s)$ gives rank 50 and a consistent system. Taking the dot product of this solution with each retained column gives 170 distinct values, all nonnegative (compare opposite signs in $a+bs$ by comparing $a^2$ and $3b^2$). Thus the functional kills the low columns and scores one on $Y$. No nonnegative sum of retained columns can cancel it.
