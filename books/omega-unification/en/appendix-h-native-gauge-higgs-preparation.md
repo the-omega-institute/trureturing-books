@@ -402,6 +402,8 @@ For perfect alignment the normalized response is strictly greater than $11/12$. 
 
 Take the response on each background before testing or averaging. We never differentiate the log of a background average. The response means have the same leading term, which alone does not establish equality of the full means.
 
+**Do the crossing frequencies survive the Gauss constraint?** Quantize the six fixed-radius orientations of H.7.2 together with the seven links. The [normal Gauss-state theorem](appendix-h-native-gauss-finite-energy.md#thm-ou-apph-native-gauss-finite-energy) shows that both complete orbit laws concentrate on the same finite set of measure zero. Average a localized density over frames for each record, mix with the original record weights and take the square root to obtain a pure physical state of finite kinetic energy. Perfect alignment now has probability zero, yet the native maximum $1$ is separated from the next value $5/6$. At positive widths satisfying (3) of that theorem, both probes preserve the decision for each record almost surely, at every slice count and in exact evolution. The strict excess under persistence follows.
+
 ## H.7.4 Reading the same event on the raw clock {#sec-ou-apph-native-clock}
 
 Number the current instruction zero and include its successor in the first block. Write $\tau_i=-\log s_{a_i}(q_i)$. Hold the current source throughout age $0\le v < \tau_0$ and switch at the right endpoint. Stationarity, inverse-address balance and [two-sided nonexplosion of legal words](appendix-a-native-factor-halving.md#ou-factor-half-words) allow the [stationary suspension](appendix-a-native-factor-halving.md#ou-factor-half-suspension) for both laws. They share the global mean duration
