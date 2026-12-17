@@ -615,7 +615,22 @@ A_w=-\frac{2C_0}{k}u_*^2 .
 $$
 :::
 
-在零时间线上，驻点对为 $(k,w)$。面上水平在 $u_*$ 处的横向导数为 $b'=-4Hu_*^3/(3k)$。在极坐标中，记 $r_0=\sqrt a$，径向端点的导数包含常数项 $b'/(2r_0)$ 和一项正比于 $\cos^3\theta$ 的修正。混合权重还贡献一项正比于 $\cos\theta$ 的修正，分离量的横向导数为零。角度旋转半周时，这两项变号，权重 $|\sin\theta|$ 保持相同，因此对应的积分为零。水平斜率贡献 $(3b'/(2a))C_0$，代入 $a=Hu_*$ 即得所示系数。时间系数 $A_t$ 仍以上述微分形式给出。 [时间系数求值](https://github.com/the-omega-institute/trureturing/issues/45021)
+在零时间线上，驻点对为 $(k,w)$。面上水平在 $u_*$ 处的横向导数为 $b'=-4Hu_*^3/(3k)$。在极坐标中，记 $r_0=\sqrt a$，径向端点的导数包含常数项 $b'/(2r_0)$ 和一项正比于 $\cos^3\theta$ 的修正。混合权重还贡献一项正比于 $\cos\theta$ 的修正，分离量的横向导数为零。角度旋转半周时，这两项变号，权重 $|\sin\theta|$ 保持相同，因此对应的积分为零。水平斜率贡献 $(3b'/(2a))C_0$，代入 $a=Hu_*$ 即得所示系数。
+
+::: {.theorem #thm-app-m-nyman-cutoff-closed-coefficients title="有符号截止体积的两个闭式系数" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TimeCoefficient.moving_cap_fixed_reference_closed_coefficients"}
+沿用上述径向根、固定参考面极小值和有符号体积的归一化。记 $A(\rho)=\mathrm{anchorScaleCoefficient}(\rho,1)$、$b(\rho)=\mathrm{leadingGap}(\rho,1)$，并令 $\alpha=7A(\rho)-\rho A'(\rho)$、$\gamma=2b(\rho)-\rho b'(\rho)$、$E_{12}=k\alpha-3\gamma/(2k^4)$。接触曲线的斜率为 $W_*'(0)=s=(k^2\alpha+\gamma/k^3)/(2D)-k^2$。上述统一一阶展开的两个系数为
+$$
+A_t=C_0\left(4k-\frac{3E_{12}}{H+D}+\frac{2s u_*^2}{k}\right),
+\qquad A_w=-\frac{2C_0}{k}u_*^2 .
+$$
+在所述邻域中，余项对有界的截止参数、所有达到最小值的参考点和所有正比值 $d/t$ 一致成立。
+:::
+
+::: proof
+面的能级对时间的导数为 $B_t=9ka-2E_{12}u_*(1-u_*)+(4H/(3k))s u_*^3$。固定角度时，径向端点的导数等于 $B_t$ 减去该端点处的能量导数，再除以 $2\sqrt a$。能量导数的对角项在接触椭圆上给出 $7ka$。在带权角度积分中，交叉项在反射下抵消，三次项在半转下抵消。乘上接触混合权重的符号后，混合权重的时间导数中，正比于图卡第一坐标的项角平均为零，剩余贡献为 $6kC_0$，分离量贡献 $-5kC_0$。合起来，质量导数为 $C_0[k+3(B_t-7ka)/(2a)]$，化简即得上式。
+
+完整证明由 Lean 内核检查。
+:::
 
 ## 饱和前的加权缺口
 

@@ -615,7 +615,22 @@ A_w=-\frac{2C_0}{k}u_*^2 .
 $$
 :::
 
-On the zero-time line the stationary pair is $(k,w)$. The derivative of the face level at $u_*$ is $b'=-4Hu_*^3/(3k)$. In polar coordinates, with $r_0=\sqrt a$, the derivative of the radial endpoint has a constant part $b'/(2r_0)$ and a term proportional to $\cos^3\theta$. The mixed weight contributes a term proportional to $\cos\theta$, and the separation has zero transverse derivative. Both odd terms integrate to zero against $|\sin\theta|$ under the half-turn in the angle. The level slope contributes $(3b'/(2a))C_0$. Using $a=Hu_*$ gives the displayed coefficient. The time coefficient $A_t$ still has the differential form above. [Time coefficient evaluation](https://github.com/the-omega-institute/trureturing/issues/45021)
+On the zero-time line the stationary pair is $(k,w)$. The derivative of the face level at $u_*$ is $b'=-4Hu_*^3/(3k)$. In polar coordinates, with $r_0=\sqrt a$, the derivative of the radial endpoint has a constant part $b'/(2r_0)$ and a term proportional to $\cos^3\theta$. The mixed weight contributes a term proportional to $\cos\theta$, and the separation has zero transverse derivative. Both odd terms integrate to zero against $|\sin\theta|$ under the half-turn in the angle. The level slope contributes $(3b'/(2a))C_0$. Using $a=Hu_*$ gives the displayed coefficient.
+
+::: {.theorem #thm-app-m-nyman-cutoff-closed-coefficients title="Closed coefficients of the signed cutoff volume" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TimeCoefficient.moving_cap_fixed_reference_closed_coefficients"}
+Use the same radial root, fixed-reference face minimum and normalization of the signed volume. Write $A(\rho)=\mathrm{anchorScaleCoefficient}(\rho,1)$ and $b(\rho)=\mathrm{leadingGap}(\rho,1)$. Let $\alpha=7A(\rho)-\rho A'(\rho)$, $\gamma=2b(\rho)-\rho b'(\rho)$, and $E_{12}=k\alpha-3\gamma/(2k^4)$. The contact slope is $W_*'(0)=s=(k^2\alpha+\gamma/k^3)/(2D)-k^2$. In the uniform first-order expansion above, the two coefficients are
+$$
+A_t=C_0\left(4k-\frac{3E_{12}}{H+D}+\frac{2s u_*^2}{k}\right),
+\qquad A_w=-\frac{2C_0}{k}u_*^2 .
+$$
+The remainder is uniform for bounded cutoff parameters, every attaining reference and every positive ratio $d/t$ in the stated neighborhood.
+:::
+
+::: proof
+The time derivative of the face level is $B_t=9ka-2E_{12}u_*(1-u_*)+(4H/(3k))s u_*^3$. At a fixed angle, the time derivative of the radial endpoint is the difference between $B_t$ and the derivative of the energy at that endpoint, divided by $2\sqrt a$. The diagonal terms of the energy derivative give $7ka$ on the contact ellipse. In the weighted angular integral, reflection cancels the cross term and a half-turn cancels the cubic term. The term proportional to the first chart coordinate in the mixed-weight time derivative has zero angular mean after multiplication by the sign of the contact weight. The remaining contribution of the mixed weight is $6kC_0$, and the separation contributes $-5kC_0$. Together the mass derivative is $C_0[k+3(B_t-7ka)/(2a)]$, which reduces to the displayed formula.
+
+The full proof is checked by the Lean kernel.
+:::
 
 ## The deficit before saturation
 
