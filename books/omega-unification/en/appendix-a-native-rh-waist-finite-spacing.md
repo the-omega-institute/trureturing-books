@@ -715,6 +715,78 @@ The strict overlap hypothesis can matter. The set $\{0,1,3,12,20,34,38,81,88,94,
 
 For the fixed reversible edge above, apply these tests to $M_j=Pq_j/2$. Each realizing word replays with lag deficit $Dq_j$ and zero positive gain under uniform phase. The sparse criterion therefore also decides feasibility at a prescribed clock period in this fixed-edge class.
 
+#### Width-four capacity and equality cases {#sec-waist-finite-spacing-width-four}
+
+**ARGUED.** Under the sparse hypotheses of the [preceding criterion](#sec-waist-finite-spacing-sparse-periods), let $K=4$ and set
+
+$$
+s_*=\min(N_4,\lfloor N_1/2\rfloor),\qquad
+x_*=\min\bigl(\lfloor(N_1-2s_*)/3\rfloor,N_3+2s_*\bigr),\qquad
+y_*=\max(0,x_*-N_3-s_*).
+$$
+
+The exact capacity condition is
+
+$$
+P\ge T+m(N_1+N_2+N_3+N_4)-(m-1)(x_*+s_*)+y_* .
+$$
+
+The consecutive blocks of one through four ones contribute the four unit vectors in coefficient coordinates. Among the other patterns with endpoints one, $101$ contributes $(3,-2,1,0)$, $1001$ contributes $(2,1,-2,1)$, and $1011,1101$ both contribute $(2,0,-1,1)$. For a pattern with weight $w$ and overlaps $A_1,A_2,A_3$, these vectors come from $(w-2A_1+A_2,A_1-2A_2+A_3,A_2-2A_3,A_3)$.
+
+Let $x,y,z$ count these three types and put $s=y+z$. The remaining consecutive-block multiplicities are $N_1-3x-2s,N_2+2x-y,N_3-x+s+y,N_4-s$. Each nonconsecutive pattern decreases the total pattern count by one relative to $\sum_k N_k$. The spans sum to $T+x+s+y$. Thus the capacity to minimize is $T+m\sum_kN_k-(m-1)(x+s)+y$.
+
+For fixed $s$, where $0\le s\le s_*$, feasibility requires $x\le\lfloor(N_1-2s)/3\rfloor$ and $x\le N_3+2s$. Conversely these bounds allow $y=\max(0,x-N_3-s)$, which is at most $s$ and at most $N_2+2x$. This is the least feasible $y$.
+
+**All minimizing pattern counts.** Put $\nu_*=x_*+s_*$. If $y_*>0$, the only minimizing triple $(s,x,y)$ is $(s_*,x_*,y_*)$. If $y_*=0$, the minimizing triples are precisely
+
+$$
+(s,\nu_*-s,0),\qquad
+\max\!\left(0,3\nu_*-N_1,\left\lceil\frac{\nu_*-N_3}{2}\right\rceil\right)
+\le s\le s_*,\qquad s\in\mathbb Z.
+$$
+
+For fixed $s$, maximal $x$ and then minimal $y$ are forced at a minimum, since $m>2$ and the smallest feasible $y$ increases by at most one per unit increase of $x$. At those choices put
+
+$$
+\nu(s)=x+s=\min\!\left(\left\lfloor\frac{N_1+s}{3}\right\rfloor,N_3+3s\right),
+\qquad y(s)=\max(0,\nu(s)-N_3-2s).
+$$
+
+The function $\nu(s)$ is nondecreasing. If two consecutive choices of $s$ increase $\nu(s)$ by $d>0$, the penalty $y(s)$ can increase by at most $\max(0,d-2)$. The capacity therefore strictly decreases. On a plateau of $\nu$, the penalty changes to $\max(0,y-2)$ at each step. The endpoint $s_*$ therefore attains the displayed capacity. A minimum requires both $\nu(s)=\nu_*$ and $y(s)=y_*$. The latter condition forces $s=s_*$ if $y_*>0$. When $y_*=0$, it is equivalent to $2s\ge\nu_*-N_3$. This already implies $N_3+3s\ge\nu_*$ for $s\ge0$. The remaining constraint $\lfloor(N_1+s)/3\rfloor\ge\nu_*$ is equivalent to $s\ge3\nu_*-N_1$. These inequalities give the displayed interval. It has at most three choices. When $\lfloor(N_1+s)/3\rfloor=\nu_*$, the floor fixes a three-integer interval. If the floor exceeds $\nu_*$ at a minimizing $s$, then $\nu_*=N_3+3s$ and $y(s)=0$ force $s=0$. In that case both terms exceed $\nu_*$ at $s=1$, so $s_*=0$.
+
+At exact capacity within the sparse regime, choose any minimizing triple, take the consecutive-block multiplicities given above, and choose either $1011$ or $1101$ for each occurrence of that type. The short patterns can appear in any cyclic order with exactly $m$ zeros between consecutive patterns. Together with rotations and complementation this describes every attaining word, because the orientation of weight $T$ has its short patterns determined by the separating zero runs.
+
+For example, take $m=79$ and $(N_1,N_2,N_3,N_4)=(8,0,0,1)$. Then $T=12$, $s_*=1$, $x_*=2$, $y_*=1$, and the period is at least $490$ in the sparse regime. Two copies of $101$, one of $1001$, and three of $11$ with $79$ separating zeros after each give equality. Direct counting gives the first three positive half-counts $9,10,11$, followed by $12$ from lag four to lag $79$.
+
+The bound of three minimizing triples is attained. Take $m=211$ and $(N_1,N_2,N_3,N_4)=(6,0,2,2)$. Here $T=20$, $s_*=\nu_*=2$, $y_*=0$, and $s=0,1,2$ all give the minimum period $1710$ within the sparse regime. Each choice gives eight patterns of total span $22$, with $211$ zeros after each pattern. Direct counting of the three constructed words gives half-counts $10,14,18$ at the first three positive lags and $20$ from lag four to lag $211$.
+
+#### Global minimum periods from spectral constraints {#sec-waist-finite-spacing-global-sparse-period}
+
+**ARGUED.** In the [preceding half-count model](#sec-waist-finite-spacing-sparse-periods), keep $T\ge3$, $m\ge6T$, $m\ge2K-2$, and $2m>T(T+1)$. Let $C_*$ be the minimum of $\sum(s+m)$ over the multisets in the sparse criterion. Put
+
+$$
+U=\sum_{k=1}^K k^2N_k,\qquad R=T^2-U.
+$$
+
+If $R>0$, every realizing length below $C_*$ belongs to the finite list
+
+$$
+m<P\le T(T+1)+1,\qquad
+P=2T+c+R/c,\qquad c\mid R,\quad 1\le c\le\sqrt R .
+$$
+
+A word of any length $P\ge C_*$ is furnished by the sparse pattern construction with surplus zeros. Thus if $m\ge2T+R+1$, the minimum over all periods is $C_*$, and every longer integer length is feasible for these fixed half-counts.
+
+For necessity, $P\le m$ would force $M_P=0$, while the prescribed value is positive. For $P>m$, the sparse criterion rules out every $P<C_*$ with $P-1>T(T+1)$. For the remaining $P$, we have $P<2m$, so the full cyclic lag range is prescribed. Each width with $N_k>0$ is at most $T$, hence at most $\lfloor P/2\rfloor$ since $P>m\ge6T$. The zero-frequency identity becomes $w(P-w)=TP-U$. After complementing so $w\le P/2$, the equality $M_m=T$ gives $w\ge T$. With $c=w-T$, the identity reads $c(P-2T-c)=R$, and $P\ge 2w$ implies $R\ge c^2$. For $R>0$ this yields the divisor list. Every listed $c$ satisfies $c+R/c\le1+R$, since $(c-1)(R-c)\ge0$.
+
+The case $R=0$ has one coefficient $N_T=1$. Indeed $R$ is twice the sum of pairwise products of the positive widths counted with multiplicity. Since $M_1=1$, every realizing word has one cyclic run of ones. For its smaller weight $w\le P/2$, the half-count at lag $j$ is $\min(j,P-j,w)$ for $0\le j\le P$. Taking $j=T+1$ forces $w=T$, because $T+1\le m$ and $P-(T+1)\ge5T>T$. The equation $M_m=T$ then forces $P\ge m+T$, and one run of length $T$ followed by at least $m$ zeros realizes every such length.
+
+The $+1$ in the observation length $2T+R+1$ is sharp as a uniform sufficient bound. For $N_1=5$, all other $N_k=0$, and $m=30$, we have $T=5,\ U=5,\ R=20$ and $m=2T+R$. The six sites $\{0,1,3,8,12,18\}$ modulo $31$ give each nonzero ordered difference once. Their word realizes $M_j=5$ through lag $30$ at $P=31=T(T+1)+1$, while $C_*=5(m+1)=155$. The difference count is a finite certificate on the six displayed sites.
+
+For $(N_1,N_2,N_3,N_4)=(8,0,0,1)$ and $m=145$, we have $T=12$, $U=24$, $R=120$, and $m=2T+R+1$. Therefore $C_*=886$ is the global minimum for the prescribed half-counts. The six patterns from the [$490$-tick construction](#sec-waist-finite-spacing-width-four) realize it, now with $145$ zeros after each pattern.
+
+The nonzero-frequency tests can shorten the observation window needed to certify a global minimum. Take $(N_1,N_2,N_3,N_4)=(9,0,0,1)$ and $m=100$, so $T=13$, $U=25$, and $R=144$. The divisor $c=1$ gives $P=171$. For $2\le c\le12$, we have $c+144/c\le74$, because $(c-2)(c-72)\le0$. All other divisor candidates are therefore at most $100$. At $P=171$, the order-three test requires an Eisenstein norm $a^2-ab+b^2=10$ for integers $a,b$. Reduction modulo two forces both integers to be even, in which case the norm is divisible by four. This excludes $171$. The [width-four formula](#sec-waist-finite-spacing-width-four) therefore gives the global minimum $717$, constructed from two $101$, one $1001$, one $1$, and three $11$, each followed by $100$ zeros. Direct counting gives all $101$ prescribed half-counts, including lag zero.
+
 #### A lower bound for any attaining integer trajectory
 
 Let $J$ count the nonconstant gates in one period. At each such gate the deficit is at least $1/N$, since the unnormalized dot product is an integer strictly less than $N$. The one-gate formula at exact attainment gives $J/(NT)\le (u(\ell)+d_\ell)/\ell=O_H(\log(1/\ell))$. The period satisfies $T>H$ for sufficiently small $\ell$ by the preceding duration bound. Within $(0,T)$ the phase-averaged deficit $F$ is affine between the ordered nonzero differences of gate times modulo $T$. On each interval between such differences the pairs of states are fixed in each overlap piece, whose length has integer slope since its endpoints are fixed gate times or gate times shifted by the lag. Thus the slopes of $F$ lie in $a\mathbb Z$ with $a=1/(NT)$, and there are at most $J(J-1)$ breakpoints.
