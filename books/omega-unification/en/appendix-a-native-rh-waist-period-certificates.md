@@ -1,0 +1,125 @@
+# Exact Replay Periods for Rational Mismatch Data
+
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Extending observations of the same plateau through lag $724$ rules out a $1458$-tick word. Finite fields give the constructions. For shorter candidate periods, real Fourier nonnegativity and integral norm conditions constrain the same cyclic autocorrelation. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+
+For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
+
+## Autocorrelation parity at twice an odd length {#sec-waist-autocorrelation-parity}
+
+**ARGUED.** Let $L=2M$ with $M$ odd. For a cyclically symmetric array $a_j=a_{-j\bmod L}$ over $\mathbb F_2$, put $A(z)=\sum_{j=0}^{L-1}a_jz^j$. The array is the autocorrelation modulo two of some binary word of length $L$ exactly when $a_M=0$ and every self-reciprocal irreducible factor of $z^M-1$ has even multiplicity in $\gcd(A,z^{2M}-1)$. A monic factor $f$ is self-reciprocal if $z^{\deg f}f(z^{-1})=f(z)$. If $2^r\equiv-1\bmod M$ for some $r$, all factors are self-reciprocal and the multiplicity condition says that the gcd is a square.
+
+In $R=\mathbb F_2[z]/(z^{2M}-1)$ let $z^*=z^{-1}$. The required representation is $A=XX^*$ because the coefficients of the product count cyclic differences and the representative of $X$ of degree below $L$ gives a binary word. Set $y=z^{M+1}$ and $\epsilon=1+z^M$. Then $y^M=1$, $\epsilon^2=0$, $\epsilon^*=\epsilon$, and $z=y(1+\epsilon)$. These identities give a surjection from $S[\epsilon]/(\epsilon^2)$ onto $R$, where $S=\mathbb F_2[y]/(y^M-1)$. Both rings have dimension $2M$ over $\mathbb F_2$, so the map is an isomorphism. Since $M$ is odd, $y^M-1$ has simple roots and $S$ splits into a product of finite fields.
+
+At $y=1$ the norm of $u+\epsilon v$ is $u^2=u$. Substituting $z=1+\epsilon$ shows that the $\epsilon$ coefficient of $A$ is $A'(1)=a_M$, since the other symmetric pairs cancel in the derivative. This factor requires exactly $a_M=0$.
+
+On each other self-reciprocal factor, inversion is a nontrivial field automorphism of order two, since an element of odd order that equals its inverse must be one. Write $A=a+\epsilon b$. Symmetry puts $a$ and $b$ in the fixed field. If $A=(u+\epsilon v)(u+\epsilon v)^*$ and $a=0$, then $u=0$ and hence $b=0$. The zero target is the norm of zero. For $a\ne0$, choose $uu^*=a$ and $t+t^*=b/a$, then set $v=ut$. If the fixed field has $q$ elements, the norm $u\mapsto u^{q+1}$ is onto its nonzero elements by cyclicity of the multiplicative group. The trace $t\mapsto t+t^*$ has kernel equal to the fixed field and image contained in it, hence is onto. The resulting norm is $a+\epsilon b$. The gcd exponent in this component is zero, one or two according as $a+\epsilon b$ is a unit, a nonzero multiple of $\epsilon$ or zero. The condition therefore excludes exponent one.
+
+Inversion exchanges the remaining factors in pairs. If $\sigma$ is the inversion isomorphism from the second ring to the first, an invariant pair has the form $(a,\sigma^{-1}(a))$ and is the norm of $(a,1)$. The Chinese remainder theorem assembles $X$ from the components. When $2^r\equiv-1\bmod M$, the relation $y^{-1}=y^{2^r}$ preserves every field factor, giving the square test.
+
+## An extended observation window excludes the doubled period {#sec-waist-doubled-period-obstruction}
+
+**ARGUED.** Set $P=729$ and prescribe the mismatch fractions $q_j=2U_j/P$, where $U_j=14\min(j,1)+2\min(j,7)$. A binary word of length $2P$ cannot realize all observations at $0\le j\le724$.
+
+At length $2P$, the required half-counts are $2U_j$. Complement the word if necessary so that $56\le w=56+c\le729$. Reflection leaves only the nine values at $P-4,\ldots,P+4$ unspecified. The reference profile fills these with the plateau value $56$. Its half-count sum is $56\cdot2P-224$. The deficit $224$ consists of $56$ at lag zero and $4(7-j)$ at each of the positive and negative lags $1,\ldots,6$. The actual sum is $w(2P-w)$, so the total deviation of the missing values from the plateau satisfies
+$$
+\Delta_c=c(1346-c)-2912,\qquad -504\le\Delta_c\le9c.
+$$
+The lower bound excludes $c=0,1$. For $3\le c\le673$, the concave function $\Delta_c-9c=c(1337-c)-2912$ is positive at both endpoints, excluding this entire range. Thus $c=2$. The nine missing overlaps are nonnegative with total $9c-\Delta_c=242$.
+
+Write $|j|$ for circular distance. The reference autocorrelation is $2+4(7-|j|)_++28\mathbf 1_{j=0}$. Its Fourier value at a nonzero frequency $k$ is $R_k=56+8\sum_{i=1}^6(7-i)\cos(\pi ki/P)$. Choose the positive weights in the table and set $G_s=\sum_k\lambda_k(-1)^k\cos(\pi ks/P)$ for $0\le s\le4$.
+
+| $k$ | 69 | 226 | 393 | 560 | 729 |
+|---|---:|---:|---:|---:|---:|
+| $\lambda_k$ | 649 | 167 | 89 | 65 | 30 |
+
+Each Fourier value of an actual autocorrelation is the squared modulus of the word polynomial at the corresponding root of unity. Removing the reference value two at each missing lag and bounding the missing contribution by its mass times the greatest $G_s$ gives the following upper bound on the weighted sum of the five squared moduli.
+$$
+\sum_k\lambda_k R_k-2\left(G_0+2\sum_{s=1}^4G_s\right)+242\max_{0\le s\le4}G_s.
+$$
+The sign can be checked with rational arithmetic. Reduce each cosine index modulo $1458$ and up to reflection to $t\in[0,P]$. Set $\pi_0=314159265/10^8$ and replace $\cos(\pi t/P)$ by
+$$
+C_t=10^{-6}\left\lfloor 10^6\sum_{j=0}^{10}\frac{(-1)^j(\pi_0t/P)^{2j}}{(2j)!}\right\rfloor .
+$$
+In Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$, alternating sums of lengths six and seven, and three and four, respectively, give $0<\pi-\pi_0<10^{-8}$. The Taylor remainder is at most $4^{21}/21!$, so after rounding each replacement has error below $2\cdot10^{-6}$. After multiplication by $10^6$, the approximated weighted reference term is $116682578496$ and the five $G_s$ values are $(-536000000,-534263392,-535330005,-535034191,-535066380)$. The upper bound has rational approximation $-2978386496/10^6$. Its error is below $(168+18+242)1000\cdot2\cdot10^{-6}=0.856$, so the weighted sum of squared moduli is strictly negative. This is impossible.
+
+## Integral norm conditions with one fewer observation {#sec-waist-lag-723-integral-norm}
+
+At horizon $723$, take $w=58$ and set $A(P+s)$ for $s=0,\ldots,5$ to $(38,22,26,21,23,12)$, with reflection. All other lags take their reference values. The added deviation is $36+2(20+24+19+21+10)=224$, so the total autocorrelation is $w^2$. Folding modulo six gives $(588,563,548,554,548,563)$, exactly the autocorrelation of the count vector $(7,9,14,10,9,9)$. The Euclidean algorithm over $\mathbb F_2$ gives $\gcd(A,z^{1458}-1)=(z+1)^2$, and the antipodal value $38$ is even.
+
+The completion also has a nonnegative full spectrum. Set $x=\cos(\pi k/P)$ and define the Chebyshev polynomials by $T_0=1$, $T_1=x$, $T_{i+1}=2xT_i-T_{i-1}$. At a nonzero frequency its Fourier value is $R(x)+(-1)^k B(x)$ where $R=56+8\sum_{i=1}^6(7-i)T_i$ and $B=36+2(20T_1+24T_2+19T_3+21T_4+10T_5)$. On the $16$ equal subintervals of $[-1,1]$, the minimum Bernstein coefficients of $(R-B)/(1-x)$ and $R+B$ are $21/80$ and $4777/3072$, respectively. For an interval $[l,h]$, expand $F(l+(h-l)t)=\sum_{j=0}^d b_jt^j$ and compute each Bernstein coefficient as $\sum_{j=0}^i b_j\binom{i}{j}/\binom{d}{j}$. The resulting nonnegativity also covers $x=1$, where $R-B=0$. The zero-frequency value is $w^2$.
+
+**ARGUED.** This completion cannot be the cyclic autocorrelation of an integer word. In $(\mathbb Z/2809\mathbb Z)[z]/(z^2-1708z+1)$, write $S_j=z^j+z^{-j}$. The recurrence $S_0=2$, $S_1=1708$, $S_{j+1}=1708S_j-S_{j-1}$ gives $S_9=1$. Thus $z^9$ satisfies $u^2-u+1=0$, and multiplication by $u+1$ gives $z^{27}=-1$. In particular $z^{1458}=1$ and $z^{729}=-1$. The discriminant modulo $53$ is $34$, and $34^{26}\equiv-1\bmod53$, so the quotient modulo $53$ is a field. The element $z-1$ is a unit in the original ring, and the constant reference term sums to zero. Evaluation of the autocorrelation polynomial gives
+$$
+56+4\sum_{i=1}^{6}(7-i)S_i-(36+20S_1+24S_2+19S_3+21S_4+10S_5)
+\equiv2067=53\cdot39\bmod2809.
+$$
+If $A(z)=X(z)X(z^{-1})$, its vanishing modulo $53$ would force one factor to vanish. Inversion $z\mapsto z^{-1}$ would force the other factor to vanish as well. Their product would be zero modulo $53^2$, contrary to the residue $2067$. Realizability of other completions at horizon $723$ remains open.
+
+## Period constructions on the original observation window {#sec-waist-prime-power-period-witnesses}
+
+**ARGUED.** Return to $0\le j\le363$ and put $m=363$. The tables give the finite data certifying least periods $21P$, $32P$, $43P$ and $rP$ for every integer $r\ge35$.
+
+For a component of width $k\in\{1,7\}$, set $h=\lceil m/k\rceil$ and $D=p+1$. In $\mathbb F_p[u]/(u^2-d)$ take $G=1+gu$ and use the constant coefficient of $G^{e(t+i)}$ as the label of position $i$, for $0\le i<p^2-1$. Mark a one when the label belongs to $S$. In each row $d$ is a nonsquare, $G$ generates the multiplicative group, and $\gcd(e,p^2-1)=1$. The first $h$ labels avoid $S$. Set $a=|S|$. If $D\nmid j$, the two label functionals separated by $j$ are linearly independent, since dependence would force $G^{ej}\in\mathbb F_p^\times$. Enumerating nonzero field elements omits only the equal-label pair $(0,0)$. The half-count at an ordinary positive lag is therefore $a(p-a)$. At $j=sD$, the second label is the first multiplied by $(G^D)^{es}$. For $1\le s\le\lfloor h/D\rfloor$, the displayed $S$ is disjoint from its image under this multiplication, so the half-count is $pa$.
+
+Append a correction word with ones at $h+Db$ for $b\in B$, ending at its last one. At ordinary positive lags its overlap is zero. At exceptional lag $sD$ its overlap is $|B\cap(B-s)|=a^2$. Both pieces start with $h$ zeros, so comparisons across joins at the observed lags meet zeros and the half-counts add. The joined base word therefore has constant half-count $c=a(p-a)+|B|$ at every positive observed lag. After repeating each bit $k$ times, the half-count at $j=qk+b$ is the sum of the original half-counts at $q,q+1$ weighted by $k-b,b$, so it equals $c\min(j,k)$. Cap each cyclic zero gap at $m$ and start at a gap of length $m$. This preserves all observed half-counts because a forward one-to-one distance crossing a shortened gap still exceeds $m$.
+
+Intervals in the table include both endpoints. To check that $G$ is a generator, compute $G^{(p^2-1)/\ell}\ne1$ for each distinct prime factor $\ell$ of $p^2-1$. The constant coefficients obey $b_0=b_1=1$, $b_{i+2}=2b_{i+1}+(dg^2-1)b_i\bmod p$. For the capped length $L$, sum $1+\min(z,m)$ over all cyclic zero gaps $z$ between successive ones in the stretched word. A coefficient-one component uses $0^m1^k$ directly and has length $m+k$.
+
+| Width $k$ | Coefficient $c$ | $p,d,g,e,t$ | $S$ | $B$ | Capped length $L$ |
+|---:|---:|---|---|---|---:|
+| 1 | 56 | 53, 2, 4, 115, 0 | 18 | 0, 1, 4, 6 | 3431 |
+| 1 | 63 | 59, 2, 3, 1, 0 | 49 | 0, 3, 4, 9, 11 | 4455 |
+| 1 | 70 | 61, 2, 2, 7, 21 | 45 | 0–1, 7, 9, 15, 18, 24, 28, 34, 39 | 6457 |
+| 1 | 76 | 67, 2, 3, 19, 0 | 52 | 0–1, 7, 9, 15, 18, 24, 28, 34, 39 | 7275 |
+| 1 | 152 | 73, 5, 3, 125, 52 | 40, 58 | 0–4, 6, 11, 14, 18, 22 | 7312 |
+| 1 | 243 | 79, 3, 1, 913, 0 | 9, 30, 68 | 0–9, 11, 16, 19, 23, 27 | 8703 |
+| 1 | 294 | 97, 5, 6, 235, 26 | 31, 33, 37 | 0, 2–10, 12, 13 | 10922 |
+| 1 | 362 | 89, 3, 8, 647, 26 | 1, 38, 67, 86 | 0–16, 18, 23, 26, 30, 34 | 11248 |
+| 1 | 392 | 97, 5, 6, 103, 48 | 24, 65, 67, 88 | 0–16, 18, 22, 25 | 12192 |
+| 1 | 416 | 103, 3, 1, 1, 63 | 2, 29, 58, 79 | 0–16, 18, 22, 25 | 13502 |
+| 1 | 432 | 107, 2, 13, 5, 0 | 8, 52, 65, 75 | 0–16, 18, 22, 25 | 14429 |
+| 1 | 489 | 97, 5, 6, 275, 18 | 5, 13, 22, 40, 89 | 0–25, 27, 31, 34 | 13061 |
+| 1 | 509 | 101, 2, 8, 11, 49 | 28, 38, 72, 75, 89 | 0–25, 27, 31, 34 | 13986 |
+| 1 | 519 | 103, 3, 1, 109, 42 | 16, 32, 73, 82, 85 | 0–25, 27, 31, 34 | 14452 |
+| 1 | 539 | 107, 2, 13, 5, 21 | 65, 71, 75, 85, 104 | 0–25, 27, 31, 34 | 15397 |
+| 1 | 569 | 113, 3, 4, 53, 0 | 20, 61, 75, 83, 96 | 0–25, 27, 31, 34 | 16879 |
+| 1 | 622 | 103, 3, 1, 355, 25 | 15, 45, 59, 60, 79, 101 | 0–36, 38, 42, 45 | 15592 |
+| 1 | 764 | 127, 3, 2, 1, 28 | 12, 23, 30, 48, 62, 104 | 0–36, 38 | 21336 |
+| 7 | 15 | 13, 2, 2, 1, 6 | 11 | 0, 2, 3 | 1811 |
+| 7 | 16 | 13, 2, 2, 1, 6 | 11 | 0, 1, 4, 6 | 2105 |
+| 7 | 18 | 13, 2, 2, 1, 7 | 11 | 0–1, 5, 7, 11, 14 | 2845 |
+| 7 | 19 | 17, 3, 2, 5, 0 | 3 | 0–1, 3 | 2714 |
+| 7 | 21 | 19, 2, 9, 1, 35 | 8 | 0–1, 3 | 3309 |
+| 7 | 40 | 19, 2, 9, 7, 105 | 1, 4 | 0–4, 6 | 3729 |
+| 7 | 42 | 19, 2, 9, 7, 5 | 2, 10 | 0–2, 4–5, 7–8, 10 | 4289 |
+| 7 | 48 | 23, 5, 1, 1, 0 | 11, 12 | 0–4, 6 | 4820 |
+| 7 | 71 | 23, 5, 1, 1, 21 | 2, 7, 12 | 0–9, 11 | 5906 |
+| 7 | 88 | 29, 2, 4, 1, 0 | 23, 25, 26 | 0–9 | 8027 |
+
+| Multiplier $r$ | Width-one coefficients | Width-seven coefficients | Final zeros |
+|---:|---|---|---:|
+| 21 | 294 | 42 | 98 |
+| 26 | 2 × 1, 362 | 4 × 1, 48 | 678 |
+| 28 | 392 | 8 × 1, 48 | 440 |
+| 30 | 4 × 1, 416 | 1, 19, 40 | 99 |
+| 31 | 2 × 1, 432 | 1, 21, 40 | 34 |
+| 32 | 392, 56 | 48, 16 | 780 |
+| 35 | 1, 489 | 1, 21, 48 | 3591 |
+| 36 | 15 × 1, 489 | 1, 71 | 1447 |
+| 37 | 9 × 1, 509 | 3 × 1, 71 | 2695 |
+| 38 | 13 × 1, 519 | 5 × 1, 71 | 762 |
+| 39 | 7 × 1, 539 | 7 × 1, 71 | 1990 |
+| 40 | 1, 70, 489 | 2 × 40 | 1820 |
+| 41 | 5 × 1, 569 | 2 × 1, 2 × 40 | 2992 |
+| 43 | 539, 63 | 71, 15 | 3778 |
+| 44 | 1, 76, 539 | 88 | 1013 |
+| 45 | 8 × 1, 622 | 19, 71 | 5681 |
+| 46 | 3 × 1, 152, 489 | 21, 71 | 2854 |
+| 48 | 1, 152, 519 | 2 × 48 | 3224 |
+| 50 | 2 × 1, 76, 622 | 1, 19, 2 × 40 | 2313 |
+| 53 | 10 × 1, 243, 489 | 18, 88 | 2361 |
+| 55 | 6 × 1, 764 | 1, 2 × 19, 71 | 4871 |
+
+In each row the width-one coefficients sum to $14r$ and the width-seven coefficients sum to $2r$. Join the components represented by the coefficients and put the tabulated padding at the final join. Each join already has a zero run of length $m$, so the half-counts add to $rU_j$ and the padded length is $rP$. The positive padding at one join makes its cyclic zero run uniquely longest. A period shift must fix the start of that run, so the least period is $rP$.
+
+To add two certified multipliers, join their unpadded components and put the sum of their later padding at the final join. This retains the unique longest zero run. The direct rows together with $42=21+21$, $47=21+26$, $49=21+28$, $51=21+30$, $52=21+31$, and $54=26+28$ cover $35,\ldots,55$. These are $21$ consecutive multipliers. Adding $21$ repeatedly gives every $r\ge35$. The smallest least period over all words realizing the original window remains open.
