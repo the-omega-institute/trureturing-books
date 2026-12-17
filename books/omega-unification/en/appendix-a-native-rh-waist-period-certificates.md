@@ -232,6 +232,7 @@ The same enumeration at $U=516$ gives four ordered triples. Up to reflection the
 ## Exterior rank bounds exclude length 1458 at lag 719 {#sec-waist-lag-719-exterior-rank}
 
 **ARGUED.** Observations through lag $719$ exclude every $1458$-tick binary word for the same target. There are nineteen missing lags, so $-1064\le\Delta_c\le19c$. The lower bound excludes $c=0,1$, and the concave function $\Delta_c-19c=c(1327-c)-2912$ is positive at $3$ and $673$. After complementation $w=58$. The folded autocorrelation is four at circular distances $10$ through $364$. Thus
+
 $$
 K=\sum_{d=-9}^{9}F(d)=58^2-710\cdot4=524 .
 $$
@@ -247,15 +248,19 @@ The refinement uses the center mass bound $a_d=\min(G-1,2(19-d))$ away from each
 There is also a refinement of the baseline rank cap. Among words of mass $G$ compatible with $X$ at all offsets, test if any two distinct such words are mutually far-compatible. When $G\ge5$ and the test finds no edge, the far starts of mass $G$ have ordinary separation at most eighteen. Indeed, these starts lie in $[19,710]$, where any gap larger than eighteen has circular distance at least nineteen. Identical words also cannot give an edge. Thus one interval of at most $28$ sites contains all the far windows of mass $G$. Its mass is at most $b+11$ by rank separation and the bound $4(28-10)=72$ on long pairs. Write $g=G-1$ and $J=b+11$ in this case, and $g=G$, $J=0$ otherwise. We can charge every exterior copy baseline $g$, add $J$ for the possible far windows of mass $G$, and add the excess above $g$ allowed by windows with starts $10,\ldots,18$ on each side.
 
 For a fixed choice of the two margins, complete a side by assigning $v_{19},\ldots,v_{27}\in\{0,1,2\}$, writing $v_0,\ldots,v_{18}$ for the outward anchor and known margin. Retain a completion only if every ten-site sum is at most $M$, every side cap at starts $10,\ldots,18$ holds, all correlations at distances at least ten are at most four, and all binary lower sums at distances one through nine are at most $A(d)$. For $10\le x\le27$ write $r_x^{\rm side}$ for the maximum of $g$ and the actual masses of windows containing $x$ with starts $10,\ldots,18$. Compute the side score
+
 $$
 Q_\sigma=2\sum_{x=10}^{27}v_x(r_x^{\rm side}-g)
  +\sum_{y=19}^{27}\sum_{d=10}^{18}v_yv_{y-d}\bigl(D(y-d,y)-a_d\bigr),
 $$
+
 where $D(x,y)=0$ for $x<10$ and $D(x,y)=\sum_{j=y-9}^{x+9}v_j$ otherwise. For a pair meeting the anchor, the extra long correlation consumes $a_d$ of the exterior budget and gives the negative term. For a pair wholly on this side the actual weighted center contribution replaces the baseline one. The corresponding pairs at the two ends are disjoint. The estimate $2\sum_i n_i e_i\le N+T$ from the rank argument now gives
+
 $$
 2K\le 2(M^2+2C+Ng+J)+N+\sum_{d=10}^{18}(4-h_d)a_d
        +\max Q_L+\max Q_R .
 $$
+
 Separate maximization at the two ends relaxes the compatibility of their completions.
 
 Enumerate anchors from the ternary ten-site words of mass $M$. Keep the smaller of each anchor and its reflection in lexicographic order of their two bit masks for occupied and double sites, with the leftmost site the low bit. For each anchor enumerate the two ternary nine-site margins. Require their masses to respect their side caps at ten, every ten-site sum in $Z$ to be at most $M$, each ordinary long correlation in $Z$ to be at most four, and each short binary lower sum to be at most $A(d)$. The successive counts below require an upper bound of at least $524$ at each stage. Compute the exact separate side maxima for every layout that passes the initial rank bound.
