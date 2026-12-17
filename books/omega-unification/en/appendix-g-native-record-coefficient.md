@@ -113,3 +113,40 @@ x_5&=\tfrac{5+3\sqrt3}{768}[m(3,3,8,8,3,2)+m(4,4,9,9,4,3)].
 \end{aligned}
 $$
 To check, eliminate the 48 low columns, project the kernel to the four triple and sixteen rotation coordinates, and test these identities on its four basis vectors. Convert each triple orbit total back to an individual coordinate by dividing by its orbit size. Both displayed expressions are nonnegative. Relabelling proves the assertion for every position. Thus the [six-transfer bound](#ou-native-slot-transfer-envelope) still applies to this larger choice of coefficients. Other rotation lists remain outside this argument.
+
+## Transfers prescribed by a subset {#ou-native-slot-nested}
+
+We first spell out how a spectral bound gives a probability law for any fixed finite combination of the transfers below. Use the [conditional preparation](appendix-g-native-bypass-depth.md#ou-native-slot-conditional) with $u=pr^2$. For $U=N\cup\{b\}$ and $V=U\cup\{a\}$ the unconditional mass $m_{abN}$ times the mask probabilities divided by $Q$ gives the two exact debits
+$$
+\frac{2gv^2 q}{\beta p\sqrt{u(1-u)}}\left(\frac{1-u}{1-p},\frac{u}{p}\right).
+$$
+Their limits are $(2-\sqrt2)C^{-3/2}(1/r,r)$. The mixed term belongs to this same normalized draw and adds no mass on the diagonal. On each nontrivial retained component take $Gz=\rho Wz$, $z>0$, and $r=z_U/z_V$. Thus the limiting load before the common factor is $(Gz)_M/z_M=\rho W(M)$. Replacing budgets by smaller positive ones increases the pair-block matrix in semidefinite order because each variable term is a positive rank-one matrix divided by a budget.
+
+With strict spectral slack choose fixed large ratios on outgoing edges, which cost only $1/r$ at retained ends. There are finitely many terms, so all retained zero-mode masses are positive for small $g$. Signed low corrections of order $p^3$ fit below triples because the other modes there have mass at least of order $Dp^2$ and $p=o(D)$. Apply the [complement repair](#ou-native-slot-complement-bound) to all remaining deficits, whose total is $O(p^4)=o(D\ell p^3)$. The new commuting atoms have nonnegative weights. Every table identity includes the diagonal where each normalized draw equals one, so the final nonnegative masses sum to one.
+
+Put $s=\sqrt3$. For any $b$-element subset $B$ of the six positions, $1\le b\le3$, the following changes of triple masses are possible in the [transfer construction](#ou-native-slot-double-transfer).
+$$
+d_B(M)=\mathbf1_{B\subseteq M}-s^b\mathbf1_{B\cap M=\varnothing}.
+$$
+
+Move $B$ to the last $b$ slots and average each exponent word within both groups independently. Use the following additional words, with A denoting ten.
+
+~~~text
+1  333882 444993
+2  29992A 33342A 33392A 339922
+3  222244 2222AA 224444 229999 23AAAA 248333 249333
+   24AAAA 333249 33324A 333288 333388 348222 349222
+   388222 44423A 4443AA 444489 44448A
+~~~
+
+Let $L(i,j,k)$ raise the constant exponent $k$ by six at $i$ positions outside and $j$ inside $B$. Form a matrix $T$ of the averaged tables in order of increasing $j,i,k$ (last index fastest), $i+j\le2$, $j\le b$, $0\le k\le5$, followed by the indicated words. As before sum doubled cosines of a representative word over each difference orbit. This multiplies each averaged row by twice its orbit size. Solve
+$$
+Tx=\binom{6-b}3\big(s^b L(3,0,0)-L(3-b,b,0)\big).
+$$
+Reduced row elimination over $\mathbb Q(s)$ with free variables zero gives consistent systems of respective (rows, columns, rank) $(63,32,27),(90,40,34),(100,55,49)$. All last $2,4,19$ entries respectively are positive. For $b=2$ they are $16,16,48,48$. Both triple orbits have size $\binom{6-b}3$, so moving the right side to the left gives exactly $d_B$ per triple. The diagonal ensures zero total change. Scaling by $x_B p^3(1-p)^3$ with fixed $x_B\ge0$ leaves the same lower-layer slack and complement repair as before.
+
+The debit $s^b$ is minimal for this pattern with signed low terms and positive commuting grid draws. Pair each position of $B$ with a distinct outside position and pair the rest. For angles $a,c$ in each pair use the factor
+$$
+1-\cos(a-c)+(2-s)(\cos c-\cos a)
+$$
+when $a$ belongs to $B$, omitting the last term for outside pairs. For unequal cosines the ratio $(1-\cos(a-c))/|\cos c-\cos a|$ equals $|\sin((a-c)/2)/\sin((a+c)/2)|$. For odd grid differences it is at least $\tan(\pi/12)=2-s$ by parity of the sum, and for nonzero even differences modulo twelve at least $1/2$. Thus the product is nonnegative. By disjointness and product-to-sum it is linear in the table. Every low term has an equal pair and vanishes. Only masks splitting every pair contribute. There are $2^{3-b}$ such masks in each charged orbit, with respective scores $8(1\pm(2-s))^b$. Their ratio forces the claimed price.
