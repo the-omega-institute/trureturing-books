@@ -333,3 +333,19 @@ $$
 10^{-14}(9909214942609,9042274148150,4994982472909,2615181472286,684366771715).
 $$
 Using exact $\alpha,\beta$, reduce each change to $a+bs$ and use the preceding lower endpoint for $s$ if $b\ge0$, the upper otherwise. The resulting budgets exceed $0.253$. Rational substitution gives positive leading principal minors of $21.50260181 I-L_m$ for all five blocks. Hence $C_*<1.946808405$ on the same regular branch. This is strictly below the two-group lower endpoint even when each summand can use a different bipartition.
+
+## Refined three-group coefficient bound {#ou-native-slot-three-groups-refined}
+
+For the same regular obstructed branch in the independent-record model, the common coefficient satisfies $C_*<1.946779333$. Use the split $01\mid234\mid5$ of the preceding construction. Index a triple $M$ by $l=2|M\cap\{0,1\}|+\mathbf1_{5\notin M}$. Denote by $T_l$ the sum of the mode-zero triple columns with index $l$.
+
+The replay `native-slot-three-groups-refined.py` uses 54 low-mask columns and 42 grid words on this split. Append $T_0,\ldots,T_4$ and solve with right hand side $T_5$. The rows are the sums of twice the cosine over the 180 ternary orbit classes. Over $\mathbb Q(\sqrt3)$ the resulting matrix has rank 92. Reduced elimination checks the full identity and gives positive coefficients exceeding $0.13$ for all 42 added words. The five triple coefficients, followed by $-1$ at index 5, give the fifth zero-table transfer $f$.
+
+Apply the three suffix changes of sizes one, two and three, the previously checked half-split change, and $f$, with strengths
+$$
+10^{-14}(9492396544912,9053298955970,4792109854942,2677695794092,3420172646849).
+$$
+Adding these changes to one gives the triple budgets. Rational upper and lower endpoints for $\sqrt3$ give entrywise lower budgets $w_{ijm}>0.254$. For each $m=1,\ldots,5$ use
+$$
+L_m=\mathbf1\mathbf1^\top+\sum_{i<j<m}\frac{(e_i+2e_j)(e_i+2e_j)^\top}{w_{ijm}}.
+$$
+All leading principal minors of $21.50163852 I-L_m$ are positive. Replacing the lower budgets by the exact budgets decreases $L_m$ in semidefinite order. The same conditional pair construction and complementary-mask correction yield the coefficient bound, since $(2-\sqrt2)^2\cdot21.50163852<1.946779333^3$.
