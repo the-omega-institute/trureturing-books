@@ -646,7 +646,27 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
-截止割线给出两个截止水平的二阶项之差。抵消射线上单个截止水平的二阶项需要计算该射线上的体积二阶变分。
+截止参数为零时，二阶系数由固定符号的极坐标积分给出。该积分取混合权重在接触处的符号，所用的面水平沿射线与 $E(m)/d^2$ 的光滑延拓一致。
+
+::: {.theorem #thm-app-m-nyman-quadratic-ray title="固定接触射线上的一致二阶展开" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff.actual_cutoff_quadratic_expansion"}
+设 $\rho$ 为径向分子的根。沿 $w=k+\lambda t$ 固定 $\lambda>s$，令 $d=w-W_*(t)$，并记零截止光滑面水平上的固定符号极坐标积分为 $M_\lambda(t)$。则 $B_0(\lambda)=M_\lambda''(0)/2$，且
+$$
+\frac{V(\ell)}{td^3}
+=C_0+(A_t+\lambda A_w)t+
+\left(B_0(\lambda)+\frac{16k\sqrt a}{G_0\sqrt H}\ell\right)t^2+o(t^2).
+$$
+对每个固定有界的截止参数区间，余项对该区间、所有取到最优值的参考点及共同面窗口中的全部极小值一致成立。在 $\lambda=\lambda_*$ 时，正比于 $t$ 的项消失。
+:::
+
+::: proof
+在接触处，归一化面能量对极小化坐标的二阶导数为 $2(H+D)>0$。隐函数定理给出连续可微的驻点分支。沿分支取值时，面方向的偏导数为零，由链式法则得到归一化极小值的二阶连续可微延拓。每个取到最优值的参考点所对应的局部面极小值都与这个驻点一致。
+
+截止方程在 $\sqrt a$ 附近有正则极径。重缩放径向积分区间后，积分域固定且紧。在接触混合权重的每个角度零点处，一阶变分也为零。实际符号与接触符号不同的区域对加权积分只贡献 $o(t^2)$。固定符号的积分沿射线有两个连续的时间导数，通过 Taylor 展开给出零截止的二阶系数。取同一参考点与面极小值的截止割线给出正比于 $\ell$ 的项。
+
+完整证明由 Lean 内核核验。
+:::
+
+$B_0(\lambda_*)$ 的显式数值和符号仍待确定。
 
 ## 饱和前的加权缺口
 

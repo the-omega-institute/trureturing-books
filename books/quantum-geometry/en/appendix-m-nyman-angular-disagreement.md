@@ -646,7 +646,27 @@ The closed formulas give $A_t+sA_w=C_0(4k-3E_{12}/(H+D))$. Rational interval eva
 The complete proof is checked by the Lean kernel.
 :::
 
-The cutoff secant determines the difference between the quadratic terms at two cutoff levels. The quadratic term at a single cutoff on the cancelling ray requires the second variation of the volume along that ray.
+The fixed-sign polar integral defines the quadratic coefficient at cutoff parameter zero. The sign is taken at contact, and the face level in that integral is the smooth extension of $E(m)/d^2$ on the ray.
+
+::: {.theorem #thm-app-m-nyman-quadratic-ray title="Uniform quadratic expansion on a fixed contact ray" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff.actual_cutoff_quadratic_expansion"}
+Let $\rho$ be a root of the radial numerator. On $w=k+\lambda t$ with fixed $\lambda>s$ and $d=w-W_*(t)$, write $M_\lambda(t)$ for the fixed-sign polar mass at the smooth zero-cutoff face level. Then $B_0(\lambda)=M_\lambda''(0)/2$ and
+$$
+\frac{V(\ell)}{td^3}
+=C_0+(A_t+\lambda A_w)t+
+\left(B_0(\lambda)+\frac{16k\sqrt a}{G_0\sqrt H}\ell\right)t^2+o(t^2).
+$$
+For each fixed bounded interval of cutoff parameters the remainder is uniform over that interval, all attaining references and all minima on the common face window. At $\lambda=\lambda_*$ the term proportional to $t$ vanishes.
+:::
+
+::: proof
+At contact the normalized face energy has second derivative $2(H+D)>0$ in the minimized coordinate. The implicit function theorem gives a continuously differentiable branch of stationary points. Along this branch the face derivative vanishes. The chain rule therefore gives a twice continuously differentiable extension of the normalized minimum, and the local stationary point agrees with the minimum for every attaining reference.
+
+The cutoff equation has a regular radial root near $\sqrt a$. Rescaling the radial integration interval gives a compact domain. At every zero of the contact mixed weight its first variation also vanishes. The region where the actual sign and the contact sign differ contributes $o(t^2)$ after weighting. The resulting fixed-sign integral has two continuous time derivatives and gives the zero-cutoff coefficient by Taylor expansion. The cutoff secant at the same reference and face minimum supplies the term proportional to $\ell$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The explicit value and sign of $B_0(\lambda_*)$ remain open.
 
 ## The deficit before saturation
 

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "d13b85db8ca24c358997d223aac821432f9f579e",
-  "pinned_at": "2026-12-17T06:39:54Z",
+  "commit": "68c73bbd5e1a614295e8d42e88e7bb1724e5776c",
+  "pinned_at": "2026-12-17T10:12:43Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3552,7 +3552,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
       "kind": "theorem",
-      "statement_id": "sha256:3ac647c8fe5947f74336947d44805e68c9c5a6f654e3f8aca94001c9c5e96836",
+      "statement_id": "sha256:c484540a85dd336ceec4baa590724b47b9be00789044d8be0c0ceeeb74bca17f",
       "line": 948,
       "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3669,7 +3669,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TimeCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FirstVariation.TimeCoefficient.moving_cap_fixed_reference_closed_coefficients",
       "kind": "theorem",
-      "statement_id": "sha256:51be5549e4c62f9986f7a418d7c939b17ebc83f6b37143cebda2e2393ef5b23f",
+      "statement_id": "sha256:f3c627a7a443bd9f503b4067208c5240a129c561d666e8bcb30bea726d253e5f",
       "line": 196,
       "signature": "theorem moving_cap_fixed_reference_closed_coefficients : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3708,9 +3708,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecantRate",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SecantRate.moving_cap_fixed_reference_uniform_secant_rate",
       "kind": "theorem",
-      "statement_id": "sha256:b0f17049f1fb168f1d0a2b383f18cdd51dda8c529df43b6b3237d28b6c2077a9",
-      "line": 464,
+      "statement_id": "sha256:b8e8f4b932ece1f8ef6630b439466275ad64cdff98e35c4ad3e96d87310224be",
+      "line": 54,
       "signature": "theorem moving_cap_fixed_reference_uniform_secant_rate : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff.actual_cutoff_quadratic_expansion": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SecondVariation.QuadraticCutoff.actual_cutoff_quadratic_expansion",
+      "kind": "theorem",
+      "statement_id": "sha256:e5dd4c170fe643d4e60f484e7122e2235aae8a9fa6b9ea5ccdfc5e4d161d6c0d",
+      "line": 205,
+      "signature": "theorem actual_cutoff_quadratic_expansion : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4033,7 +4046,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlope.moving_cap_contact_slope",
       "kind": "theorem",
-      "statement_id": "sha256:d3ce8cbac5993ba91ec76de89196645c36153ad5e4ad64b70ffbb9d09405738f",
+      "statement_id": "sha256:5cc77c198932710557e694b7ba9ebd22588c357a3718bd81f6fbe9dd99243f7a",
       "line": 602,
       "signature": "theorem moving_cap_contact_slope : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
