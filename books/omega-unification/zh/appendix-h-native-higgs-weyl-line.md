@@ -1,10 +1,10 @@
-# 弱 Higgs 二重态与五步 Weyl 行列式线
+# 弱 Higgs 二重态与五步 Weyl 行列式线 {#sec-ou-apph-native-higgs-weyl-line}
 
-处处非零的弱 Higgs 二重态能否消除[附录 H.3.2](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L387-L554) 中选取规范等变体积元的障碍？**不能。** 取常值的第二个弱基向量时，两个周期磁场的剩余稳定子特征标分别为 $(\det A)^{-100}$ 和 $1$，其中 $A\in U(3)$。把同一组磁场对角元重新分配到各轴，还可使固定所有场对的三阶子群在线上非平凡地作用。对每种自旋结构，都有正乘积测度的开集带有这一障碍。另一方面，只要坐标边上最大的 Higgs 方向误差的八倍不超过正的 Wilson 绝对谱隙，就存在光滑的规范等变单位体积元。第二个磁场与上述 Higgs 向量组成的场对就在此域中。
+处处非零的弱 Higgs 二重态能否消除[附录 H.3.2](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl) 中选取规范等变体积元的障碍？**不能。** 取常值的第二个弱基向量时，两个周期磁场的剩余稳定子特征标分别为 $(\det A)^{-100}$ 和 $1$，其中 $A\in U(3)$。把同一组磁场对角元重新分配到各轴，还可使固定所有场对的三阶子群在线上非平凡地作用。对每种自旋结构，都有正乘积测度的开集带有这一障碍。另一方面，只要坐标边上最大的 Higgs 方向误差的八倍不超过正的 Wilson 绝对谱隙，就存在光滑的规范等变单位体积元。第二个磁场与上述 Higgs 向量组成的场对就在此域中。
 
-这一区分关系到[第七章 §7.3](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-chiral-three-generations.md#L763-L834) 的手征测度问题。固定链变量的旋转可能移动二重态。反过来，即使单看链变量时中心荷非零，平行的二重态也能提供所缺的相位。我们对同一四分量自旋算子证明这两点。下文的磁场数值沿用 H.3.2 公布的周期惯性计数，证据强度限于原有的数值结果。其余论证均为有限维书面证明。
+这一区分关系到[第七章 §7.3](ch07-chiral-three-generations.md#sec-ch07-rough-measure) 的手征测度问题。固定链变量的旋转可能移动二重态。反过来，即使单看链变量时中心荷非零，平行的二重态也能提供所缺的相位。我们对同一四分量自旋算子证明这两点。下文的磁场数值沿用 H.3.2 公布的周期惯性计数，证据强度限于原有的数值结果。其余论证均为有限维书面证明。
 
-## 场对空间与结论
+## 1. 场对空间与结论 {#sec-ou-apph-native-higgs-weyl-result}
 
 取 $X=(\mathbb Z/5)^4$，群 $G=G_6=S(U(3)\times U(2))$ 的定义表示为 $D=V\oplus W=\mathbb C^3\oplus\mathbb C^2$。记从 $y=x+\hat\mu$ 到 $x$ 的输运为 $U_{xy}=(A_{xy},B_{xy})$，其中 $\mu=1,\ldots,4$。反向输运取逆。每个顶点给定周期列向量 $\phi_x\in W\setminus\{0\}$，令 $n_x=\phi_x/\|\phi_x\|$。全顶点群 $G^X$ 的作用与方向误差定义为
 
@@ -51,10 +51,13 @@ $$
 
 这里 $\chi$ 在自旋以外的因子上按恒等变换作用。由 Clifford 关系得 $\chi^\dagger=\chi$、$\chi^2=1$，且 $\gamma_1$ 交换两个手征空间，故两者等维。行列式指最高外幂，约定 $\det 0=\mathbb C$。上式无需两个投影等秩。相邻边的端点矩阵相消，在有序乘积及其伴随中也成立，因而顶点作用 $\rho_R(k)$ 交织相应的核。在谱隙域内，可局部固定围住正谱的围道，对 $(z-H_R^W)^{-1}/(2\pi i)$ 积分，得到光滑的正谱投影。
 
-**定理。** 对每个 $\eta$ 均有以下结论。
+::: {.theorem #thm-ou-apph-native-higgs-weyl-line title="原生五步算子上的 Higgs–Weyl 场对定理" status="written-proof" proof="pf-ou-apph-native-higgs-weyl-line" repository="https://github.com/the-omega-institute/trureturing-books" source="Native Higgs–Weyl pair theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2311"}
 
-1. 采用下文列明的周期磁场输入，$\mathscr L$ 与其对偶在全部有隙场对上均无处处非零的等变截面。甚至有一个正测度开集，使同一个固定的规范变换迫使截面在其上为零。因此，即使只要求对每个固定变换几乎处处满足等变关系，也无法在全域上几乎处处非零。
-2. 无需惯性表，令
+对每个 $\eta$ 均有以下结论。
+
+**1. 全域障碍。** 采用下文列明的周期磁场输入，$\mathscr L$ 与其对偶在全部有隙场对上均无处处非零的等变截面。甚至有一个正测度开集，使同一个固定的规范变换迫使截面在其上为零。因此，即使只要求对每个固定变换几乎处处满足等变关系，也无法在全域上几乎处处非零。
+
+**2. 有隙域上的构造。** 无需惯性表，令
 
 $$
  b(d)=4d\left(1+\sqrt{1-d^2/4}\right)\quad(0\le d<1),\qquad
@@ -63,11 +66,15 @@ $$
 
 在 $\mathcal N$ 上，$\mathscr L$ 有光滑的规范等变单位截面，两个正谱空间的总秩为偶数。给定任意下界 $0<g\le\Delta(U)$ 时，$8\delta\le g$ 即为充分条件，含等号。构造全程的谱隙至少为 $\Delta(U)-b(\delta)$。对每种自旋结构，此开域都有正的乘积测度。
 
+:::
+
+::: {.proof #pf-ou-apph-native-higgs-weyl-line}
+
 从标量线丛出发的等变同构把 $1$ 送到这样的非零截面。反过来，乘以一个处处非零的等变截面就给出同构。对偶单位元上的特征标取逆。下面先证明障碍，再构造体积元。
 
-## 哪些旋转固定场对？
+**2. 哪些旋转固定场对？**
 
-[H.3.1 的覆盖映射](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L82) $(a,b,t)\mapsto(t^{-2}a,t^3b)$ 从 $SU(3)\times SU(2)\times U(1)$ 映满 $G$，因为对目标弱块 $B$ 可取 $t^6=\det B$。其核由满足 $t^6=1$ 的 $(t^2I_3,t^{-3}I_2,t)$ 组成。在 $G$ 本身中，弱投影的核为 $SU(3)$，中心为
+[H.3.1 的覆盖映射](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) $(a,b,t)\mapsto(t^{-2}a,t^3b)$ 从 $SU(3)\times SU(2)\times U(1)$ 映满 $G$，因为对目标弱块 $B$ 可取 $t^6=\det B$。其核由满足 $t^6=1$ 的 $(t^2I_3,t^{-3}I_2,t)$ 组成。在 $G$ 本身中，弱投影的核为 $SU(3)$，中心为
 
 $$
  Z(t)=(t^{-2}I_3,t^3 I_2),\qquad Y_6=(-2,-2,-2,3,3).
@@ -101,11 +108,11 @@ $$
 
 取 $e_1$ 时交换两个弱对角元，得到 $H_1$。若常向量的两个分量均非零，便只剩 $SU(3)$。固定向量要求对应的特征值等于一。仅保持其张成的直线会得到不同的答案。
 
-### 周期情形的数值
+**2.1. 周期情形的数值**
 
 磁荷为 $k$ 的单个权在整个周期盒上的秩差记为 $I(k)$。若 $k\not\equiv0\pmod5$，沿方向 $2,4$ 作 Fourier 展开得到 $25$ 个块。因乘以 $k$ 置换模五剩余类，平移 $x_1$ 或 $x_3$ 可以分别吸收两个 Fourier 相位偏移，并同时保持第五步的有序乘积关系。这样得到 $\mathbb C^5\otimes\mathbb C^5$ 上的两对移位与时钟矩阵，连同四个自旋分量恰为 H.3.2 的 $100$ 维块。
 
-记单块中按重数计算的正特征值个数为 $n_+$。对 $k=1,2,3,4$，沿用其中公布的 $50-n_+=2,1,1,2$，在阈值 $\pm1/100$ 的计数一致。全盒指标为 $25(50-n_+)$。对中性移位，各平移彼此交换，把跃迁项展开成正弦和余弦后，每个动量上的矩阵都是 $\chi,i\chi\gamma_\mu$ 的实线性组合。这些矩阵无迹、两两反对易且平方为一，故组合的平方为标量，有隙时正负号数相等。可逆性见下文。所得表与[附录 A.9](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-a.md#L715-L731) 一致，自变量按模五取值，
+记单块中按重数计算的正特征值个数为 $n_+$。对 $k=1,2,3,4$，沿用其中公布的 $50-n_+=2,1,1,2$，在阈值 $\pm1/100$ 的计数一致。全盒指标为 $25(50-n_+)$。对中性移位，各平移彼此交换，把跃迁项展开成正弦和余弦后，每个动量上的矩阵都是 $\chi,i\chi\gamma_\mu$ 的实线性组合。这些矩阵无迹、两两反对易且平方为一，故组合的平方为标量，有隙时正负号数相等。可逆性见下文。所得表与[附录 A.9](appendix-a.md#sec-ou-appa-period-five-cartan-readings) 一致，自变量按模五取值，
 
 $$
  I(0)=0,\qquad I(\pm1)=50,\qquad I(\pm2)=25.
@@ -139,9 +146,9 @@ $$
 
 前两个读数取 $A=\operatorname{diag}(e^{i\theta},1,1)$，后两个取 $A=e^{i\theta}I_3$。这些圆在 $G$ 中的周期均为 $2\pi$。色标量圆的行列式绕行三次，其三次单位根落在 $SU(3)$ 中。原来的 $75,300$ 对应把 $n$ 送到 $t^3 n$ 的旋转。两者都能被三整除，故在这里限制到 $K_0$ 后均平凡。H.3.2 中指标为 $(2,7)$ 的粗糙 $SU(5)$ 场不能约化到 $G$，这里未使用它。
 
-### 自旋符号与剩余稳定子的精确检验
+**2.2. 自旋符号与剩余稳定子的精确检验**
 
-采用 [H.3.2 的符号场](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L512-L544)。取 $s_i=\pm1$ 且 $\prod_i s_i=1$。在每个自旋符号为负的方向上，把跨界的坐标链变量乘以同一个 $\operatorname{diag}(s_i)$，其余链变量不动，得到 $U_s(d)$。随后重新构造 $T_5$。这些链变量中的符号是实际的规范矩阵元，因此其中的弱符号进入 $\delta$。Higgs 场本身仍为周期场。
+采用 [H.3.2 的符号场](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl)。取 $s_i=\pm1$ 且 $\prod_i s_i=1$。在每个自旋符号为负的方向上，把跨界的坐标链变量乘以同一个 $\operatorname{diag}(s_i)$，其余链变量不动，得到 $U_s(d)$。随后重新构造 $T_5$。这些链变量中的符号是实际的规范矩阵元，因此其中的弱符号进入 $\delta$。Higgs 场本身仍为周期场。
 
 **可逆性。** 论证适用于这里的所有 $d,s,\eta$，包括 $d=0,s=\mathbf1$。在 $\mathbb Q(i,\zeta,\sqrt5)$ 的整数环中将 $5$ 可逆化，再模去 $2$ 上方的一个素理想。事实上，没有一个 $5^j/2$ 是有理代数整数，故 $1/2$ 不在此环中，$(2)$ 包含于某个极大理想。这些场的所有移位及其伴随的矩阵元都在环中，Pauli 矩阵元也一样。因为 $5-\sqrt5=6-2(1+\sqrt5)/2$ 且 $(1+\sqrt5)/2$ 为代数整数，$20(v_\mu-I)$ 的各元均在 $2$ 倍环中。求和可得第五项也具有同样的整除性，伴随项亦然。故 $40H_R^W$ 约化为 $61\chi\otimes I$，由 $\chi^2=I$ 知其可逆。原行列式因而非零。这个论证不给出谱隙大小或扭曲情形的惯性计数。
 
@@ -162,7 +169,7 @@ $$
 
 对**每个** $\eta$ 都能明确给出带荷场对。取 $d^a,e_2$，只把 $s_1,s_4$ 改为负号。记轴投影为 $E_{ii}$。对 $h=E_{11}-E_{44}$，每个有贡献的对偶权或外幂权恰含这两轴中的一轴。它看到周期输运，故荷恰为 $50-150=-100$。此圆固定场对，周期为 $2\pi$。对 $d^b,e_1$，在符号修改与 $h$ 中均改用轴 $1,5$，得 $75-175=-100$。这里没有将任何未抵消的扭曲指标赋成周期值。
 
-## 从不动场对到乘积测度
+**3. 从不动场对到乘积测度**
 
 在不动场对处，等变性要求截面值不变。若线上特征标非平凡，此值只能为零。对给定的圆，在有隙的**不动点集**上，投影与此圆交换，故各权空间上的投影秩都是连续的整数。于是荷在该集合的每个连通分支上为常数。例如轴 $1,4$ 的圆要求每个弱列向量的第一分量都为零。即使只在一点施加此条件，球面测度也为零。单凭这个不动场对论证，无法在一般场对的开集上得到障碍。
 
@@ -190,9 +197,9 @@ $$
 
 取 $N$ 个相同副本时，各指数均乘以 $N$。对每个 $N\ge1$，连续荷 $-100N$ 仍阻碍全局处处非零的截面。上述三阶检验恰在 $3\nmid N$ 时仍有效。若 $3\mid N$，它不给出几乎处处的结论。中性旁观者只贡献平凡特征标。
 
-## 通往平行 Higgs 方向的有隙路径
+**4. 通往平行 Higgs 方向的有隙路径**
 
-[第七章的构造](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L453-L478)及其 [Higgs 标架证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301044735)针对 $D\oplus(\Lambda^2D)^*$，在 $4\delta<g$ 下处理质量为 $-1$ 的标准四方向 Wilson 块的正谱行列式。这里沿用其标架约化与输运思路。当前物质表示是该表示的对偶，正谱行列式取倒数，且[五步格式](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L45-L66)还须控制闭合路径。
+[第七章 §7.2.2 的希格斯标架构造](ch07-s02-lattice-weyl-and-taste-matching.md#ou-higgs-frame-wilson-section)（Auric 与 Lexa，《OMEGA 统一》，[英文版标架插值与输运](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L453-L457)）用本文的记号取物质表示 $D\oplus(\Lambda^2D)^*$，在 $4\delta<g$ 下处理质量为 $-1$ 的标准四方向 Wilson 块的正谱行列式。这里沿用其标架约化与输运思路。当前物质表示是该表示的对偶，正谱行列式取倒数，且[五步格式](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L45-L66)还须控制闭合路径。
 
 **单个方向。** 在四个 Clifford 生成元的实系数空间中，前四个向量组成矩阵 $I-(1-1/\sqrt5)\mathbf1\mathbf1^t/4$，其中 $\mathbf1$ 是全一列向量。此矩阵的平方为 $I-\mathbf1\mathbf1^t/5$。四个向量的负和的长度平方也等于 $4-16/5=4/5$。所以每个 $v_\mu$ 都是 Hermitian 矩阵，平方为 $4I/5$，且与 $\chi$ 反对易。若某个移位的改变量为 $M$，把对应跃迁项的改变量左乘酉矩阵 $\chi$，得到
 
@@ -245,7 +252,7 @@ $$
 
 最后一行用了反三角不等式及标架变换的酉性。整个论证无需移位彼此交换。若 $8\delta\le g\le\Delta(U)$，则 $\delta\le261/320<1$。当 $\delta>0$ 时，$b(\delta)<8\delta$，而 $\delta=0$ 时对齐后的路径为常值。因此即使 $8\delta=g>0$，仍处在 $\mathcal N$ 内部。若 $b(\delta)=\Delta(U)$，下界为零，无法据此判定。输入谱隙闭合或任一 Higgs 列向量为零时，此构造不适用。若输运后的列向量与目标向量互为反向，则 $\delta=2$，该边上 $S(z)=-I$，已超出主值对数的定义域。
 
-## 参照体积元及其输运
+**5. 参照体积元及其输运**
 
 **自旋共轭。** 记自旋坐标上的复共轭为 $\mathcal C$，取 $j_s=\gamma_2\gamma_4\mathcal C$。四个生成元中恰有 $\gamma_2,\gamma_4$ 是纯虚矩阵。两者的乘积是实酉矩阵，平方为 $-I$，与这两个生成元反对易而与另两个交换。因此 $j_s^2=-I$，且 $j_s$ 与所有 $\gamma_\mu$、$\chi$ 和 $v_\mu$ 交换，包括 $v_5$。对任意酉系数空间 $E$，Hermitian 对偶映射 $c_E:E\to E^*$，$u\mapsto\langle u,\cdot\rangle$（内积对第二个变量线性）是反酉的，交织原作用与对偶作用。当质量相同且共用实跨界符号时，逐点作用的 $j_s\otimes c_E$ 因而交织 $E,E^*$ 的核，也交织 $P,Q$。将此用于标量磁场就证明了前面用到的关于 $k$ 的偶性。
 
@@ -265,7 +272,7 @@ $$
 
 对 $Q$ 用同一方法得到固定单位元 $q_0$。事实上，全顶点群在每个参照行列式上均平凡地作用。每个顶点的乘子为 $(\det R(k_x))^2$，因为正手征空间为二维。$\det D^*=(\det D)^{-1}$ 和 $\det\Lambda^2D=(\det D)^4$ 均为一，后式来自每个特征值在四个轴对中出现。将直和的行列式分解时，外积顺序始终先取 $D^*$，再取 $\Lambda^2D$，线之间用普通张量积。成对基确定合并行列式的取向，无需两个带荷块各自具有四元数结构。
 
-**输运。** 在对齐标架中令 $P(t)=\bigoplus_R P_R(t)$，求解 [H.3.2 中的 Kato 输运方程](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L544-L550)
+**输运。** 在对齐标架中令 $P(t)=\bigoplus_R P_R(t)$，求解 [H.3.2 中的 Kato 输运方程](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl)
 
 $$
  \dot M=[\dot P,P]M,\qquad M(0)=I.
@@ -281,7 +288,7 @@ $$
 
 对变换后的输入 $k(U,\phi)$，由上面的计算，两次对齐满足 $a'k=ra$，其中 $r\in H_2^X$。此 $r$ 沿路径时间不变。它交织两条路径，由唯一性知它以共轭联系两个输运，且将初始体积元送到相应的新体积元。撤销对齐后得到 $\sigma(k(U,\phi))=k\cdot\sigma(U,\phi)$。这包括每个场对稳定子的作用。局部基的选择不会在重叠处引入相位。此路径构造无需假定任意闭路上的平行输运与路径无关。
 
-## 相位与定义域边界
+**6. 相位与定义域边界**
 
 定理的两部分合在一起给出一个定量排除条件。在任一稳定子特征标非平凡的有隙场对处，必有 $8\delta>\Delta(U)$，否则取 $g=\Delta(U)$ 即可在该处得到不变的单位元。若 $3\nmid q(U)$，此结论对任意方向选择均成立。由于 $(S^3)^X$ 紧，且有限条边上误差的最大值连续，最小值能够取到，故
 
@@ -312,8 +319,14 @@ $$
  +r_{V\otimes L}+r_V+6r_L=-3\kappa ,
 $$
 
-负号来自相对取向。这样用当前算子的秩恢复了[四方向相位检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301075999)中的秩组合。截面与公共相位无关当且仅当 $\kappa=0$。若要求截面与任意方向选择都无关，还须另作论证。
+负号来自相对取向。这样用当前算子的秩恢复了[§7.2.2 英文版的四方向相位检验](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L459-L465)中的秩组合。截面与公共相位无关当且仅当 $\kappa=0$。若要求截面与任意方向选择都无关，还须另作论证。
 
 对周期的 $d^b,e_2$ 场对有 $\kappa=100$。因此即使中心阻止仅依赖链变量的体积元存在，场对上的截面在此处仍可非零。沿公共正比例缩放，截面不变。取两个百次幂不同的公共相位，沿这两个相位将所有模长缩至零，便在同一纤维中得到不同的极限。全中心也不可能固定该零 Higgs 场处的等变单位元。当路径谱隙余量趋于零时，估计不能保证一致延拓。全部论证均在有限矩阵上进行。
 
-对[问题二](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch15-unified-verdict-and-open-roadmap.md#L133-L190)，体积元给出选定域上的相位。Wilson 谱隙非零时投影已有定义，无质量 Weyl 映射仍可能有零模并需要源插入。H.3.1 中的规范标量拉回后无论取值如何都带平凡特征标。乘上它无法抵消稳定子特征标。镜像壁的双自旋 Fock 空间也没有给出与四分量自旋正谱子空间的等同。仍须由共同作用量选出 Higgs 场、真空、场的定义域与世代，给出局域测度流，并得到无镜像倍增的相互作用手征连续极限。固定的经典黎曼猜想输入保留其算术适用范围，以上有限维论证均未使用它。[四个问题的总账](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch15-unified-verdict-and-open-roadmap.md#L1-L43)仍为 **4/4 MODEL，0/4 第一性原理**，其中电弱、味与质子、引力与暗能量方面的要求也仍待完成。
+:::
+
+## 适用范围与出处 {#sec-ou-apph-native-higgs-weyl-scope}
+
+对[问题二](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)，体积元给出选定域上的相位。Wilson 谱隙非零时投影已有定义，无质量 Weyl 映射仍可能有零模并需要源插入。H.3.1 中的规范标量拉回后无论取值如何都带平凡特征标。乘上它无法抵消稳定子特征标。镜像壁的双自旋 Fock 空间也没有给出与四分量自旋正谱子空间的等同。仍须由共同作用量选出 Higgs 场、真空、场的定义域与世代，给出局域测度流，并得到无镜像倍增的相互作用手征连续极限。固定的经典黎曼猜想输入保留其算术适用范围，以上有限维论证均未使用它。[四个问题的总账](ch15-unified-verdict-and-open-roadmap.md#sec-ch15)仍为 **4/4 MODEL，0/4 第一性原理**，其中电弱、味与质子、引力与暗能量方面的要求也仍待完成。
+
+Auric 与 Lexa，《OMEGA 统一》，[《弱 Higgs 二重态与五步 Weyl 行列式线》中文原文，§1 及完整证明](https://github.com/the-omega-institute/trureturing-books/blob/a2e643103909a0512126dd32113537779a311598/books/omega-unification/zh/appendix-h-native-higgs-weyl-line.md)。周期磁场的数值输入见 [H.3.2 的磁场分块与惯性计数](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl)及其[计算来源](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-sources)。

@@ -1,10 +1,10 @@
-# A weak Higgs doublet and the five-step Weyl determinant line
+# A weak Higgs doublet and the five-step Weyl determinant line {#sec-ou-apph-native-higgs-weyl-line}
 
-Does a nowhere-zero weak doublet remove the obstruction to a gauge-equivariant volume in [Appendix H.3.2](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L387-L554)? **No.** At the constant second weak vector the two periodic magnetic fields have residual characters $(\det A)^{-100}$ and $1$ for $A\in U(3)$. A further assignment of the same magnetic entries makes even the order-three subgroup fixing every pair act nontrivially on the line. For every spin structure the obstruction occurs on an open set of positive product measure. Yet a smooth equivariant unit volume exists whenever eight times the largest Higgs direction error on the coordinate links is at most the positive absolute Wilson gap. The second magnetic pair itself lies in this domain.
+Does a nowhere-zero weak doublet remove the obstruction to a gauge-equivariant volume in [Appendix H.3.2](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl)? **No.** At the constant second weak vector the two periodic magnetic fields have residual characters $(\det A)^{-100}$ and $1$ for $A\in U(3)$. A further assignment of the same magnetic entries makes even the order-three subgroup fixing every pair act nontrivially on the line. For every spin structure the obstruction occurs on an open set of positive product measure. Yet a smooth equivariant unit volume exists whenever eight times the largest Higgs direction error on the coordinate links is at most the positive absolute Wilson gap. The second magnetic pair itself lies in this domain.
 
-The distinction matters for [Chapter 7, §7.3](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-chiral-three-generations.md#L763-L834). A rotation that fixes the links can move the doublet. Conversely, a parallel doublet can supply the missing phase even when the links alone have nonzero central charge. We prove both assertions for the same four-spin operator. The magnetic numbers below use the published periodic inertia inputs of H.3.2 at their reported numerical scope. The remaining arguments are finite written proofs.
+The distinction matters for [Chapter 7, §7.3](ch07-chiral-three-generations.md#sec-ch07-rough-measure). A rotation that fixes the links can move the doublet. Conversely, a parallel doublet can supply the missing phase even when the links alone have nonzero central charge. We prove both assertions for the same four-spin operator. The magnetic numbers below use the published periodic inertia inputs of H.3.2 at their reported numerical scope. The remaining arguments are finite written proofs.
 
-## The pair space and the result
+## 1. The pair space and the result {#sec-ou-apph-native-higgs-weyl-result}
 
 On $X=(\mathbb Z/5)^4$ let $G=G_6=S(U(3)\times U(2))$ with defining space $D=V\oplus W=\mathbb C^3\oplus\mathbb C^2$. Write $U_{xy}=(A_{xy},B_{xy})$ for transport from $y=x+\hat\mu$ to $x$, $\mu=1,\ldots,4$. Reverse transport is the inverse. At each site supply a periodic column $\phi_x\in W\setminus\{0\}$, with $n_x=\phi_x/\|\phi_x\|$. The full group $G^X$ acts by
 
@@ -51,10 +51,13 @@ $$
 
 Here $\chi$ acts trivially off spin. The Clifford relations give $\chi^\dagger=\chi$, $\chi^2=1$ and equal chiral dimensions since $\gamma_1$ exchanges them. A determinant is a top exterior power, with $\det 0=\mathbb C$. No equality of the two ranks is required. The site action $\rho_R(k)$ intertwines the kernels by cancellation of neighboring endpoint matrices, also in the ordered product and its adjoint. The projectors are smooth on the gap domain by integrating $(z-H_R^W)^{-1}/(2\pi i)$ around the positive spectrum on a locally fixed contour.
 
-**Theorem.** For each $\eta$ the following hold.
+::: {.theorem #thm-ou-apph-native-higgs-weyl-line title="Higgs–Weyl pairs for the native five-step operator" status="written-proof" proof="pf-ou-apph-native-higgs-weyl-line" repository="https://github.com/the-omega-institute/trureturing-books" source="Native Higgs–Weyl pair theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2311"}
 
-1. With the periodic magnetic input specified below, $\mathscr L$ and its dual admit no everywhere nonzero equivariant section on the full gapped pair space. There is even a positive-measure open set on which a single fixed gauge transformation forces zero. Thus equivariance almost everywhere for each fixed transformation is incompatible with nonvanishing almost everywhere on the full domain.
-2. Independently of the inertia table, define
+For each $\eta$ the following hold.
+
+**1. Global obstruction.** With the periodic magnetic input specified below, $\mathscr L$ and its dual admit no everywhere nonzero equivariant section on the full gapped pair space. There is even a positive-measure open set on which a single fixed gauge transformation forces zero. Thus equivariance almost everywhere for each fixed transformation is incompatible with nonvanishing almost everywhere on the full domain.
+
+**2. Construction on a gapped domain.** Independently of the inertia table, define
 
 $$
  b(d)=4d\left(1+\sqrt{1-d^2/4}\right)\quad(0\le d<1),\qquad
@@ -63,11 +66,15 @@ $$
 
 On $\mathcal N$ there is a smooth gauge-equivariant unit section of $\mathscr L$. The combined positive rank is even. For any supplied $0<g\le\Delta(U)$ the condition $8\delta\le g$ suffices, including equality. The construction stays gapped by at least $\Delta(U)-b(\delta)$. This open domain has positive product measure for each spin choice.
 
+:::
+
+::: {.proof #pf-ou-apph-native-higgs-weyl-line}
+
 An equivariant isomorphism from the scalar line gives such a nonzero section by taking the image of $1$. Conversely multiplication by a nowhere-zero equivariant section gives the isomorphism. The dual unit uses the inverse character. We prove the obstruction first and construct the volume in the second half.
 
-## Which rotations fix a pair?
+**2. Which rotations fix a pair?**
 
-In the [cover of H.3.1](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L82) the map $(a,b,t)\mapsto(t^{-2}a,t^3b)$ from $SU(3)\times SU(2)\times U(1)$ is onto $G$ by taking $t^6=\det B$ for the target weak block $B$. Its kernel consists of $(t^2I_3,t^{-3}I_2,t)$ with $t^6=1$. In $G$ itself the weak projection has kernel $SU(3)$, and the center is
+In the [cover of H.3.1](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal) the map $(a,b,t)\mapsto(t^{-2}a,t^3b)$ from $SU(3)\times SU(2)\times U(1)$ is onto $G$ by taking $t^6=\det B$ for the target weak block $B$. Its kernel consists of $(t^2I_3,t^{-3}I_2,t)$ with $t^6=1$. In $G$ itself the weak projection has kernel $SU(3)$, and the center is
 
 $$
  Z(t)=(t^{-2}I_3,t^3 I_2),\qquad Y_6=(-2,-2,-2,3,3).
@@ -101,11 +108,11 @@ $$
 
 With $e_1$ the diagonal entries are exchanged, giving $H_1$. A constant vector with both components nonzero leaves just $SU(3)$. Fixing a vector requires its eigenvalue to equal one. Preserving its span would give a different answer.
 
-### The periodic numbers
+**2.1. The periodic numbers**
 
 For a weight of magnetic charge $k$ let $I(k)$ be its periodic rank difference on the full box. For $k\not\equiv0\pmod5$, Fourier expansion in directions $2,4$ gives $25$ blocks. Each of the two Fourier offsets is absorbed by translating $x_1$ or $x_3$ since multiplication by $k$ permutes residues. This simultaneously identifies the ordered fifth step. The resulting two shift-clock pairs on $\mathbb C^5\otimes\mathbb C^5$ with four spins give exactly the $100$-dimensional blocks of H.3.2.
 
-Write $n_+$ for the number of positive eigenvalues of one block, counted with multiplicity. For $k=1,2,3,4$ we use the published differences $50-n_+=2,1,1,2$, with matching counts at cuts $\pm1/100$. The full index is $25(50-n_+)$. For neutral shifts the commuting translations give at each momentum a real combination of $\chi,i\chi\gamma_\mu$ by expanding the hopping terms into cosines and sines. These matrices are traceless pairwise anticommuting involutions, so the square is scalar and the gapped signs balance. Invertibility follows below. Thus, consistently with [Appendix A.9](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-a.md#L715-L731),
+Write $n_+$ for the number of positive eigenvalues of one block, counted with multiplicity. For $k=1,2,3,4$ we use the published differences $50-n_+=2,1,1,2$, with matching counts at cuts $\pm1/100$. The full index is $25(50-n_+)$. For neutral shifts the commuting translations give at each momentum a real combination of $\chi,i\chi\gamma_\mu$ by expanding the hopping terms into cosines and sines. These matrices are traceless pairwise anticommuting involutions, so the square is scalar and the gapped signs balance. Invertibility follows below. Thus, consistently with [Appendix A.9](appendix-a.md#sec-ou-appa-period-five-cartan-readings),
 
 $$
  I(0)=0,\qquad I(\pm1)=50,\qquad I(\pm2)=25.
@@ -139,9 +146,9 @@ $$
 
 The first two readings use $A=\operatorname{diag}(e^{i\theta},1,1)$, the last two $A=e^{i\theta}I_3$. All these circles have period $2\pi$ in $G$. The scalar-color circle runs three times around the determinant, with its cube roots in $SU(3)$. The old $75,300$ count a rotation sending $n$ to $t^3 n$. Both are divisible by three, hence trivial on $K_0$ here. The nonreducible rough $SU(5)$ field of indices $(2,7)$ in H.3.2 is absent from this calculation.
 
-### Spin signs and exact residual tests
+**2.2. Spin signs and exact residual tests**
 
-Use the [sign fields of H.3.2](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L512-L544). Take $s_i=\pm1$ with $\prod_i s_i=1$. Multiply the coordinate links on every negative-spin wrap by the same $\operatorname{diag}(s_i)$, leaving other links unchanged, to get $U_s(d)$. Reconstruct $T_5$ afterwards. The signs in these links are actual gauge entries, so the weak ones enter $\delta$. The Higgs itself stays periodic.
+Use the [sign fields of H.3.2](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl). Take $s_i=\pm1$ with $\prod_i s_i=1$. Multiply the coordinate links on every negative-spin wrap by the same $\operatorname{diag}(s_i)$, leaving other links unchanged, to get $U_s(d)$. Reconstruct $T_5$ afterwards. The signs in these links are actual gauge entries, so the weak ones enter $\delta$. The Higgs itself stays periodic.
 
 **Invertibility.** This works for every $d,s,\eta$ here, including $d=0,s=\mathbf1$. In the ring of integers of $\mathbb Q(i,\zeta,\sqrt5)$ localized by inverting $5$, reduce modulo a prime over $2$. Indeed $1/2$ is not in the ring since no $5^j/2$ is a rational algebraic integer, so $(2)$ lies in a maximal ideal. All shifts and adjoints have entries in the ring on these fields. The Pauli entries do too. The matrices $20(v_\mu-I)$ have entries in twice the ring since $5-\sqrt5=6-2(1+\sqrt5)/2$ and $(1+\sqrt5)/2$ is integral. Summing gives the same divisibility for the fifth coefficient, and it holds for adjoints as well. Thus $40H_R^W$ reduces to $61\chi\otimes I$, invertible because $\chi^2=I$. The original determinant cannot vanish. This gives no quantitative gap or twisted inertia.
 
@@ -162,7 +169,7 @@ Indeed a dual weight sees $s_i^{-1}=s_i$ and a pair sees $s_i s_j$. A minus canc
 
 There is an explicit charged pair for **every** $\eta$. Take $d^a,e_2$ and change just $s_1,s_4$ to minus. Write $E_{ii}$ for the axis projections. For $h=E_{11}-E_{44}$ every contributing dual or pair weight involves exactly one of these axes. It sees periodic transport, so the charge is exactly $50-150=-100$. The circle fixes the pair and has period $2\pi$. With $d^b,e_1$ use axes $1,5$ in both the sign change and $h$, giving $75-175=-100$. No index of an uncancelled twist has been set equal to a periodic one.
 
-## From fixed pairs to product measure
+**3. From fixed pairs to product measure**
 
 At a fixed pair equivariance requires the section value to be invariant, hence zero for a nontrivial line character. For any fixed circle the weight-space ranks of the projectors are continuous integers on the gapped **fixed locus**, since the projectors there commute with the circle. The charge is constant on each connected component of that locus. For example the $1,4$ circle requires every weak column to have first coordinate zero, a round-null condition even at one site. Its fixed-pair proof alone gives no obstruction on an open set of arbitrary pairs.
 
@@ -190,9 +197,9 @@ If all terms on the left were divisible by three then so would be $q_\eta(\mathb
 
 For $N$ identical copies every exponent is multiplied by $N$. The continuous charge $-100N$ still obstructs global nonvanishing for every $N\ge1$. The order-three test above survives exactly for $3\nmid N$. For $3\mid N$ it supplies no almost-everywhere conclusion. A neutral spectator contributes the trivial character.
 
-## A gapped path to parallel Higgs directions
+**4. A gapped path to parallel Higgs directions**
 
-The [Chapter 7 construction](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L453-L478) and its [Higgs-frame proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301044735) use $D\oplus(\Lambda^2D)^*$ and the positive determinant for the standard four-direction Wilson block at mass $-1$ under $4\delta<g$. We use its frame reduction and transport idea. Here the matter is dual to that one, the positive determinant enters reciprocally, and the [five-step stencil](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L45-L66) requires control of the closing path.
+The [Higgs-frame construction in §7.2.2](ch07-s02-lattice-weyl-and-taste-matching.md#ou-higgs-frame-wilson-section) (Auric and Lexa, *Omega Unification*, [English edition, interpolation and transport](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L453-L457)) uses $D\oplus(\Lambda^2D)^*$ in our notation and the positive determinant for the standard four-direction Wilson block at mass $-1$ under $4\delta<g$. We use its frame reduction and transport idea. Here the matter is dual to that one, the positive determinant enters reciprocally, and the [five-step stencil](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L45-L66) requires control of the closing path.
 
 **One direction.** In the real coefficient space of the four Clifford generators the matrix of the first four vectors is $I-(1-1/\sqrt5)\mathbf1\mathbf1^t/4$ with $\mathbf1$ the column of ones. Its square is $I-\mathbf1\mathbf1^t/5$. The negative sum also has squared length $4-16/5=4/5$. Thus every $v_\mu$ is Hermitian with square $4I/5$ and anticommutes with $\chi$. For a change $M$ in one shift, multiplication on the left by the unitary $\chi$ turns the hopping change into
 
@@ -245,7 +252,7 @@ $$
 
 The last line uses the reverse triangle inequality and unitary frame change. The argument requires no commutation of shifts. If $8\delta\le g\le\Delta(U)$ then $\delta\le261/320<1$. For $\delta>0$ one has $b(\delta)<8\delta$, and for $\delta=0$ the aligned path is constant. Thus even $8\delta=g>0$ lies inside $\mathcal N$. At $b(\delta)=\Delta(U)$ the lower estimate is zero and gives no decision. A closed input gap or a zero Higgs column is outside the construction. Antipodal columns after transport would give $\delta=2$ and $S(z)=-I$ on that edge, outside the logarithm chart.
 
-## The reference volume and its transport
+**5. The reference volume and its transport**
 
 **Spin conjugation.** Let $\mathcal C$ be coordinate conjugation on spin and $j_s=\gamma_2\gamma_4\mathcal C$. Precisely $\gamma_2,\gamma_4$ are imaginary. Their product is real, unitary, squares to $-I$, anticommutes with these two and commutes with the other two. Hence $j_s^2=-I$ and $j_s$ commutes with every $\gamma_\mu$, $\chi$ and $v_\mu$, including $v_5$. For any unitary coefficient space $E$, Hermitian duality $c_E:E\to E^*$, $u\mapsto\langle u,\cdot\rangle$ (linear in the second slot), is antiunitary and intertwines the action with its dual. Sitewise $j_s\otimes c_E$ therefore intertwines the kernels for $E,E^*$ at equal mass and real common wrap signs, and likewise $P,Q$. On scalar magnetic fields this proves the evenness in $k$ used above.
 
@@ -265,7 +272,7 @@ On the combined space take $J=j_s\otimes j_m$ at each site. Two antilinear facto
 
 The same procedure on $Q$ gives a fixed unit $q_0$. In fact the full site group acts trivially on each reference determinant. Per site its multiplier is $(\det R(k_x))^2$ since the positive chirality has dimension two. Both $\det D^*=(\det D)^{-1}$ and $\det\Lambda^2D=(\det D)^4$ are one, the latter by counting each eigenvalue in four pairs. We always identify the determinant of a direct sum by wedging first $D^*$, then $\Lambda^2D$, and use ordinary tensor products of lines. The paired basis orients the combined determinant without requiring a quaternionic structure on either charged block separately.
 
-**Transport.** In aligned frames let $P(t)=\bigoplus_R P_R(t)$ and solve the [Kato transport equation used in H.3.2](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L544-L550)
+**Transport.** In aligned frames let $P(t)=\bigoplus_R P_R(t)$ and solve the [Kato transport equation used in H.3.2](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl)
 
 $$
  \dot M=[\dot P,P]M,\qquad M(0)=I.
@@ -281,7 +288,7 @@ where the dot is the induced line action and $a$ is the alignment. On a neighbor
 
 For changed input $k(U,\phi)$ the two alignments satisfy $a'k=ra$ with $r\in H_2^X$ as computed above. This $r$ is constant in path time. It intertwines both paths, so conjugates the transports by uniqueness and carries the initial volumes to the new ones. Undoing alignment gives $\sigma(k(U,\phi))=k\cdot\sigma(U,\phi)$. This covers every pair stabilizer. Local bases never choose a section phase on overlaps. The path prescription does not require path independence of parallel transport along arbitrary loops.
 
-## Phase and domain boundaries
+**6. Phase and domain boundaries**
 
 The two parts give a quantitative exclusion. At any gapped pair with a nontrivial stabilizer character we must have $8\delta>\Delta(U)$, since otherwise we could take $g=\Delta(U)$ and obtain an invariant unit there. If $3\nmid q(U)$ this holds for every choice of directions. Compactness of $(S^3)^X$ and continuity of the maximum over finitely many links give an attaining choice, so
 
@@ -312,8 +319,14 @@ $$
  +r_{V\otimes L}+r_V+6r_L=-3\kappa ,
 $$
 
-where the minus sign comes from the relative orientation. This recovers the rank combination of the [four-direction phase test](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301075999) with ranks of the present operator. Independence of the common phase is equivalent to $\kappa=0$. Independence of arbitrary choices of directions would require more.
+where the minus sign comes from the relative orientation. This recovers the rank combination of the [four-direction phase test in §7.2.2, English edition](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L459-L465) with ranks of the present operator. Independence of the common phase is equivalent to $\kappa=0$. Independence of arbitrary choices of directions would require more.
 
 For the periodic $d^b,e_2$ pair one has $\kappa=100$. Hence the section can be nonzero there even though a volume depending on the links alone is forbidden by the center. Along positive common rescaling it stays fixed. Shrinking all radii to zero along two common phases whose hundredth powers differ gives distinct limits in the same fiber. Nor could an equivariant unit at that zero field be fixed by the full center. As the path gap margin tends to zero the estimates give no uniform extension. All arguments use finite matrices.
 
-For [Question 2](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch15-unified-verdict-and-open-roadmap.md#L133-L190) the volume specifies a phase on a chosen domain. A nonzero Wilson gap defines the projectors even when the massless Weyl map has zero modes and needs source insertions. The gauge scalar of H.3.1 retains trivial character after pullback, whatever its value. Multiplying by it cannot cancel a stabilizer character. The two-spin wall Fock space supplies no identification with the four-spin positive subspaces. A common action still has to select the Higgs, vacuum, field domain and generations, and yield a local measure current and an interacting chiral continuum without mirror doubling. The fixed classical Riemann hypothesis has its arithmetic scope and enters none of these finite arguments. The [four-question balance](https://github.com/the-omega-institute/trureturing-books/blob/e2d11d153652c5b3f9a68e1f3bff142de7fe37fa/books/omega-unification/en/ch15-unified-verdict-and-open-roadmap.md#L1-L43) remains **4/4 MODEL, 0/4 first principles**, including the outstanding electroweak, flavor and proton, and gravity and dark energy requirements.
+:::
+
+## Scope and sources {#sec-ou-apph-native-higgs-weyl-scope}
+
+For [Question 2](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice) the volume specifies a phase on a chosen domain. A nonzero Wilson gap defines the projectors even when the massless Weyl map has zero modes and needs source insertions. The gauge scalar of H.3.1 retains trivial character after pullback, whatever its value. Multiplying by it cannot cancel a stabilizer character. The two-spin wall Fock space supplies no identification with the four-spin positive subspaces. A common action still has to select the Higgs, vacuum, field domain and generations, and yield a local measure current and an interacting chiral continuum without mirror doubling. The fixed classical Riemann hypothesis has its arithmetic scope and enters none of these finite arguments. The [four-question balance](ch15-unified-verdict-and-open-roadmap.md#sec-ch15) remains **4/4 MODEL, 0/4 first principles**, including the outstanding electroweak, flavor and proton, and gravity and dark energy requirements.
+
+Auric and Lexa, *Omega Unification*, [“A weak Higgs doublet and the five-step Weyl determinant line,” original English text, §1 and complete proof](https://github.com/the-omega-institute/trureturing-books/blob/a2e643103909a0512126dd32113537779a311598/books/omega-unification/en/appendix-h-native-higgs-weyl-line.md). For the periodic numerical inputs see the [magnetic blocks and inertia counts in H.3.2](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl) and their [computational sources](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-sources).
