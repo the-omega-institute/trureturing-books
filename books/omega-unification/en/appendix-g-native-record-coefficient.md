@@ -230,3 +230,36 @@ Take the pivot columns $J$ of $M$ and $I$ of $M^\top$ in their original order. O
 Extend the last row of $B^{-1}$ by zero outside $I$ to a functional $g$. It kills all low columns and has $g(E)=1$, $g(Y)=r$ and $g(T_j)>0$ for all four indices. To check the grid, for each pair of nondecreasing triples in $\{0,\ldots,11\}$ multiply the doubled cosine orbit column by $57187118976g$. Write the result as $p+q\sqrt3$ with integral $p,q$. For opposite signs test $p(p^2-3q^2)>0$, otherwise test $p+q\ge0$. All 132496 columns pass, with 3340 zeros.
 
 Average any completion of $z\in K$ within the two groups. This gives $\sum_M g(T_{j(M)})z_M\le0$, since the added draws have nonnegative scores. These twenty strictly positive weights sum to one and their weighted average on $y$ is $r$. Thus $\|y-z\|_\infty\ge r$, with equality only when every $y_M-z_M=r$. This also covers changes without group symmetry.
+
+## A fourth transfer across two groups {#ou-native-slot-fourth-transfer}
+
+With $s=\sqrt3$ take the [two groups](#ou-native-slot-grid-distance) in their original order. For a triple meeting the last group in $j$ positions one can realize the change
+$$
+h_j=(-1,-1,s/3,s/9)_j.
+$$
+Here the words list the **last group first**. Swap their halves before forming columns.
+
+~~~text
+000039 012333 015555 028333 033000 147444 22229B
+224338 226336 228338 229888 23344A 3333AA 333456
+337144 338144 369333 444147 4444BB 666226
+~~~
+
+Append these columns to the 36 low columns. Solving for $\sum_j n_j h_j T_j$ by reduced row elimination over $\mathbb Q(s)$ gives rank 50, a consistent system and, with free variables zero, strictly negative coefficients on all twenty appended columns. Moving them across gives positive draws. The low terms are absorbed as in the [subset construction](#ou-native-slot-nested).
+
+Use the three nested transfers on the last one, two and three positions followed by $h$, with amounts
+$$
+10^{-14}(10038265113129,9023178427551,5255587394558,2836264364160).
+$$
+Use the [same pair blocks](#ou-native-slot-nested-envelope) and the same rational brackets for both roots. Round $s$ upward in debits and downward in credits. Every budget and every leading principal minor of $21.50303739436 I-L_m$ is positive by rational substitution. Thus $C_*<1.946821550483$ under the same branch hypotheses.
+
+For a restricted lower bound allow the 41 previous directions and the twenty permutations of $h$. Every direction decreases the sum of budgets by more than four, so the sum of nonnegative amounts is below five. Reverse both roundings and use the previous convex support argument at the displayed amounts. Take the following Rayleigh vectors in increasing block order and weights $10^{-9}(3273548,38288256,214636876,743801320)$.
+
+~~~text
+472217875 881481865
+368483298 501131526 782998884
+328714521 403379557 521932638 675883139
+308204760 358997779 429835966 509222317 576250027
+~~~
+
+For the weighted tangent $a+d^\top x$ direct rational evaluation gives $a+5\min(0,\min_i d_i)>21.50303$. Thus the coefficient for this family lies between $1.9468213$ and $1.946821550483$. The lower endpoint applies only to these 61 directions.
