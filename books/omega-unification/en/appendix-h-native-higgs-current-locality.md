@@ -1,17 +1,19 @@
-# Exponential locality of the Higgs measure current on the five-step Weyl determinant line
+# Exponential locality of the Higgs measure current on the five-step Weyl determinant line {#sec-ou-apph-native-higgs-current-locality}
 
-In the four-spin kernel of [Appendix H.3.2](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L387-L554), the fifth step closes the ordered path of the first four. Does the relative volume defined by a nowhere-zero weak Higgs doublet give a local measure current? Yes. Suppose the gap stays uniformly positive along the Higgs alignment path and each transported unit column stays a fixed distance from the antipode of the column at the receiving site. Then single-link and single-site current coefficients are uniformly bounded, and all their first derivatives with respect to another link or site decay exponentially in the separation. The same constants work on every periodic four-dimensional rectangular box with sides at least five, for all common real spin boundary signs.
+In the four-spin kernel of [Appendix H.3.2](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl), the fifth step closes the ordered path of the first four. Does the relative volume defined by a nowhere-zero weak Higgs doublet give a local measure current? Yes. Suppose the gap stays uniformly positive along the Higgs alignment path and each transported unit column stays a fixed distance from the antipode of the column at the receiving site. Then single-link and single-site current coefficients are uniformly bounded, and all their first derivatives with respect to another link or site decay exponentially in the separation. The same constants work on every periodic four-dimensional rectangular box with sides at least five, for all common real spin boundary signs.
 
 The essential step is to compute the connection in this particular section. The quaternionic volume at the parallel Higgs endpoint has zero connection form. After integrating the curvature along the path, we must also differentiate the change back to the original frames. The reported periodic magnetic data in Section 7 illustrate how this term can carry a nonzero response to a common phase even for a constant path. We express both terms as traces with localized insertions and use exponential weights in the periodic distance to estimate propagation in both directions between two supports.
 
-## 1. Fields, path and theorem
+## 1. Fields, path and theorem {#sec-ou-apph-native-higgs-current-result}
 
 Let $X=\prod_{\mu=1}^4\mathbb Z/\ell_\mu\mathbb Z$ with $\ell_\mu\ge5$. Take $G=G_6=S(U(3)\times U(2))$ and $D=V\oplus W=\mathbb C^3\oplus\mathbb C^2$. Each positive coordinate edge $e=(x,y)$, $y=x+\hat\mu$, carries transport $U_{xy}=(A_{xy},B_{xy})\in G$ from $y$ to $x$, with the inverse on the reverse edge. Give each site a periodic column $\phi_x=r_x n_x\in W$, $r_x>0$, $\|n_x\|=1$. For $k\in G^X$ the action and the direction defect are
 
 $$
- U_{xy}\mapsto k_x U_{xy} k_y^{-1},\qquad
- \phi_x\mapsto W(k_x)\phi_x,\qquad
- \delta=\max_{xy}\|n_x-B_{xy}n_y\|.
+\begin{aligned}
+ U_{xy}&\mapsto k_x U_{xy} k_y^{-1},\\
+ \phi_x&\mapsto W(k_x)\phi_x,\\
+ \delta&=\max_{xy}\|n_x-B_{xy}n_y\|.
+\end{aligned}
 $$
 
 Unitarity makes $\delta$ gauge invariant. By the parallelogram identity the minimum distance to the receiving antipode is $\sqrt{4-\delta^2}$. This compares columns with their phases, also across the periodic boundary. The fermion signs do not enter this comparison.
@@ -19,8 +21,10 @@ Unitarity makes $\delta$ gauge invariant. By the parallelogram identity the mini
 For $R=D^*,\Lambda^2D$ use $\mathbb C^4\otimes\ell^2(X,R)$ with counting measure. Both representations use the same arbitrary signs $\eta_\mu=\pm1$. On the second factor set
 
 $$
- (T_\mu f)(x)=\eta_\mu^{\mathbf1_{x_\mu=\ell_\mu-1}} R(U_{xy})f(y),
- \qquad T_5=(T_1T_2T_3T_4)^\dagger .
+\begin{aligned}
+ (T_\mu f)(x)&=\eta_\mu^{\mathbf1_{x_\mu=\ell_\mu-1}} R(U_{xy})f(y),\\
+ T_5&=(T_1T_2T_3T_4)^\dagger .
+\end{aligned}
 $$
 
 Use coordinate representatives $0,\ldots,\ell_\mu-1$. Each step is unitary. The fifth carries all signs induced by the ordered product. Let $X_1,X_2,X_3$ be the Pauli matrices in $x,y,z$ order. With common mass $m=139/40$ the kernel is
@@ -31,7 +35,8 @@ $$
   &=(X_1\otimes I,X_2\otimes I,X_3\otimes X_1,X_3\otimes X_2),\\
  \chi&=\gamma_1\gamma_2\gamma_3\gamma_4,\\
  v_\mu&=\gamma_\mu-\frac{1-1/\sqrt5}{4}\sum_{\nu=1}^4\gamma_\nu
- \quad(\mu\le4),\qquad v_5=-\sum_{\mu=1}^4 v_\mu,\\
+ \quad(\mu\le4),\\
+ v_5&=-\sum_{\mu=1}^4 v_\mu,\\
  H_R^W&=\frac{61}{40}\chi\otimes I+
  \sum_{\mu=1}^5\left(\frac{\chi(v_\mu-I)}2\otimes T_\mu+\mathrm{h.c.}\right).
 \end{aligned}
@@ -52,16 +57,15 @@ $$
 
 Here $\chi$ acts trivially off spin. The determinant is the top exterior power, with $\det 0=\mathbb C$. Wedge the direct summands in the order $D^*,\Lambda^2D$, then use ordinary tensor products of lines. The two sides may have different ranks. Pull the line and the relative determinant connection $\nabla$ induced by $Q\,d,P\,d$ back along the map forgetting the Higgs field.
 
-**The section.** We use the construction in [A weak Higgs doublet and the five-step Weyl determinant line](https://github.com/the-omega-institute/trureturing-books/blob/a2e643103909a0512126dd32113537779a311598/books/omega-unification/en/appendix-h-native-higgs-weyl-line.md#L193-L283). With $e_2$ the second weak basis vector put
+**The section.** We use the construction in [Sections 4 and 5 of the proof](appendix-h-native-higgs-weyl-line.md#pf-ou-apph-native-higgs-weyl-line) of [@thm-ou-apph-native-higgs-weyl-line]. With $e_2$ the second weak basis vector put
 
 $$
 \begin{aligned}
- S(z)&=\begin{pmatrix}\bar z_2&z_1\\-\bar z_1&z_2\end{pmatrix},
- &a_x&=(I_3,S(n_x)^{-1}),\qquad F=\rho(a^{-1}),\\
- B'&=S(n_x)^\dagger B_{xy} S(n_y),
- &z&=B'e_2,\qquad D_{xy}=\operatorname{diag}(\det B',1),\\
- U_t'(xy)&=(A_{xy},\exp(t\log S(z))D_{xy}),
- &0&\le t\le1 .
+ S(z)&=\begin{pmatrix}\bar z_2&z_1\\-\bar z_1&z_2\end{pmatrix},\\
+ a_x&=(I_3,S(n_x)^{-1}),\qquad F=\rho(a^{-1}),\\
+ B'&=S(n_x)^\dagger B_{xy} S(n_y),\\
+ z&=B'e_2,\qquad D_{xy}=\operatorname{diag}(\det B',1),\\
+ U_t'(xy)&=(A_{xy},\exp(t\log S(z))D_{xy}),\quad 0\le t\le1 .
 \end{aligned}
 \tag{3}
 $$
@@ -69,8 +73,10 @@ $$
 Take the principal logarithm on $\delta<2$. Define $H_t=H(U_t')$ and $\gamma=\min_{0\le t\le1}\Delta(U_t')$. For $\gamma>0$ write $P_t$ for its positive spectral projector, so $P=F P_1 F^\dagger$. Take the paired unit volumes $q_0,p_0$ of Section 3 in the determinants of $Q,P_0$, respectively. Transport $p_0$ along $P_t$ by Kato parallel transport to obtain $p_1$. Our section and current convention are
 
 $$
- \sigma=a^{-1}\cdot(q_0\otimes p_1^\vee),\qquad
- p_1^\vee(p_1)=1,\qquad \nabla\sigma=i j\,\sigma .
+\begin{aligned}
+ \sigma&=a^{-1}\cdot(q_0\otimes p_1^\vee),\quad p_1^\vee(p_1)=1,\\
+ \nabla\sigma&=i j\,\sigma .
+\end{aligned}
 \tag{4}
 $$
 
@@ -78,11 +84,15 @@ The dot denotes the induced line action, $p_1^\vee$ is the complex linear dual u
 
 **Local variations.** A single-link direction $\alpha$ has flow $U_e\mapsto e^{sX_\alpha}U_e$ with $X_\alpha\in\mathfrak g$ of operator norm at most one on $D$. At a single site take $n_x\mapsto e^{sY_\alpha}n_x$ with $Y_\alpha\in\mathfrak{su}(2)$ and $\|Y_\alpha\|\le1$. All other variables stay fixed. Every such $Y$ satisfies $Y^\dagger Y=\|Y\|^2 I$, so $Y\mapsto Yn$ is an isometry between real spaces of dimension three, covering the full tangent space of the unit sphere, including $in$. Write $D_\alpha$ for differentiation and $j_\alpha=j(D_\alpha)$. In $D_\beta j_\alpha$ keep the generators fixed. This includes the variation of the tangent itself at coincidence, with the indicated order of derivatives. The support $S_\alpha$ consists of the two endpoints of the link or the single site. Use the minimum periodic graph distance $d(\alpha,\beta)$ between supports, minimizing the sum of the shortest cyclic coordinate distances.
 
-**Theorem.** On every such box with every choice of signs, (4) defines a smooth unit section equivariant under the full site group on the open set $\mathcal D=\{\delta<2,\ \gamma>0\}$. The combined positive rank is even. In particular, on the original domain defined by
+::: {.theorem #thm-ou-apph-native-higgs-current-locality title="Measure current and exponential locality of the Higgs section on the five-step Weyl line" status="written-proof" proof="pf-ou-apph-native-higgs-current-locality" repository="https://github.com/the-omega-institute/trureturing-books" source="Native Higgs-section current theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2317"}
+
+On every such box with every choice of signs, (4) defines a smooth unit section equivariant under the full site group on the open set $\mathcal D=\{\delta<2,\ \gamma>0\}$. The combined positive rank is even. In particular, on the original domain defined by
 
 $$
- b(u)=4u(1+\sqrt{1-u^2/4}),\qquad
- \mathcal N=\{\delta<1,\ b(\delta)<\Delta(U)\}
+\begin{aligned}
+ b(u)&=4u(1+\sqrt{1-u^2/4}),\\
+ \mathcal N&=\{\delta<1,\ b(\delta)<\Delta(U)\}
+\end{aligned}
 \tag{5}
 $$
 
@@ -104,15 +114,23 @@ $$
 Section 5 gives finite constants $C_0,C_1$, depending solely on $d_*,g$ and the fixed data of (1), such that
 
 $$
- |j_\alpha|\le C_0,\qquad
- |D_\beta j_\alpha|\le C_1 e^{-2\mu (d(\alpha,\beta)-8)_+},
- \qquad \mu=\tfrac14\log(1+g/20).
+\begin{aligned}
+ |j_\alpha|&\le C_0,\\
+ |D_\beta j_\alpha|&\le C_1 e^{-2\mu (d(\alpha,\beta)-8)_+},\\
+ \mu&=\tfrac14\log(1+g/20).
+\end{aligned}
 \tag{8}
 $$
 
 Here $u_+=\max(u,0)$. Each direction can independently be a link or a site. On $\mathcal N$ one may always take $d_*=1$. Section 2 gives a common choice of positive margins for which (7) holds on a full-dimensional open set for every volume and choice of boundary signs. Section 6 also bounds the effect of finite changes far away without requiring a connecting path between the fields.
 
-## 2. The gap and nonempty domains
+:::
+
+::: {.proof #pf-ou-apph-native-higgs-current-locality}
+
+The argument follows Auric and Lexa, *Omega Unification*, ["Exponential locality of the Higgs measure current on the five-step Weyl determinant line," original English text, §1 and complete proof in §§2–7](https://github.com/the-omega-institute/trureturing-books/blob/6b51b9d9003aeb6e84fd4e8c44a5deb084c101f2/books/omega-unification/en/appendix-h-native-higgs-current-locality.md).
+
+**2. The gap and nonempty domains**
 
 A unit column $z$ determines the unique $SU(2)$ matrix $S(z)$ with that second column. Thus $B'=S(z)D_{xy}$. Since $S(z)+S(z)^\dagger=2\operatorname{Re}z_2\,I$,
 
@@ -137,8 +155,10 @@ For $\delta<1$ change a product of two consecutive steps to its final value one 
 **An open set at every volume.** At identity links the four signed translations commute. Their joint eigenvalues are $e^{ip_\mu}$ with $e^{i\ell_\mu p_\mu}=\eta_\mu$, by solving the translation eigenvalue equation along each coordinate. Set $p_5=-\sum_{\mu=1}^4p_\mu$. Expanding (1) gives $\chi$ times $61/40-\sum\cos p_\mu$ plus $\sum i\chi v_\mu\sin p_\mu$. The Gram matrix gives a scalar square. Summing over the five steps, its value is
 
 $$
- h(p)^2=\left(61/40-\sum_\mu\cos p_\mu\right)^2+
- \sum_\mu\left(\sin p_\mu-\tfrac15\sum_\nu\sin p_\nu\right)^2 .
+\begin{aligned}
+ h(p)^2&=\left(61/40-\sum_\mu\cos p_\mu\right)^2\\
+ &\quad+\sum_\mu\left(\sin p_\mu-\tfrac15\sum_\nu\sin p_\nu\right)^2 .
+\end{aligned}
 \tag{9}
 $$
 
@@ -146,7 +166,7 @@ At a zero all sines would agree and all cosines would have the same modulus, non
 
 Take $0<\epsilon<\min(1/3,c_0/80)$ and require $\|U_e-I\|<\epsilon$ on each edge and $\|n_x-e_2\|<\epsilon$ at each site. Then $\delta<3\epsilon$. The dual changes by at most $\epsilon$. Restrict the tensor square to the exterior square and replace one factor at a time to obtain $2\epsilon$. Replacing the four steps in the closing path gives $8\epsilon$, so the input kernel is within $16\epsilon$ of the free kernel. Hence $\Delta-b(\delta)>c_0-40\epsilon>c_0/2$. These independent open neighborhoods satisfy (7) in all boxes with $d_*=1,\ g=c_0/2$. At any fixed positive radii they have positive measure in each finite box for product probability Haar on the links and uniform sphere probabilities at the sites. Finitely many translates or rotations of each nonempty open factor cover its compact space. This gives no volume-independent probability lower bound.
 
-## 3. Paired volumes and transport
+**3. Paired volumes and transport**
 
 Let $\mathcal C$ be coordinate conjugation on spin. Exactly $\gamma_2,\gamma_4$ are imaginary. Their product is real and unitary, squares to $-I$ and anticommutes with precisely those two generators. Thus $j_s=\gamma_2\gamma_4\mathcal C$ is antiunitary, squares to $-I$ and commutes with all $\gamma_\mu,\chi,v_\mu$. Take the inner product linear in the second slot. For a unitary representation $B$ the Hermitian duality map $c_B:u\mapsto\langle u,\cdot\rangle$ is antiunitary and intertwines $B,B^*$. Hence $j_s\otimes c_B$ intertwines the corresponding kernels with equal mass and common real boundary signs. In particular their positive ranks agree.
 
@@ -178,7 +198,7 @@ Thus $p_0$ is parallel for the determinant connection. The unit $q_0$ is fixed, 
 
 Solve $\dot K_t=[\dot P_t,P_t]K_t$, $K_0=I$. The generator is skew-Hermitian, so $K_t$ is unitary. Differentiating $P_t^2=P_t$ gives $P_t\dot P_t P_t=0$ and $[[\dot P_t,P_t],P_t]=\dot P_t$. Hence $K_t^\dagger P_t K_t=P_0$ and $P_t\dot K_t P_0=0$. Thus $p_t=(\bigwedge^{\rm top} K_t|_{\operatorname{im}P_0})p_0$ is parallel in time. The positive rank stays even and so does its difference from the free rank. Near each input the gap is bounded below by a positive constant along the compact time interval. A fixed resolvent contour gives smooth projectors even at coincidences of eigenvalues of the same sign. Iterating the transport integral equation gives a bound $C^l/l!$ on term $l$ on compact neighborhoods. Each fixed derivative order costs a polynomial in $l$ and a larger $C$, giving smoothness. The difference of two solutions satisfies the integral equation with zero initial value. After $l$ iterations its supremum norm is bounded by itself times $C^l/l!$, proving uniqueness. The transformation $h$ of Section 2 respects the pairing and intertwines the two paths, hence also their transports by uniqueness. Now $a'k=h a$ gives $\sigma(kU,k\phi)=k\cdot\sigma(U,\phi)$, including stabilizers.
 
-## 4. Relative connection, gauge identity and loops
+**4. Relative connection, gauge identity and loops**
 
 For a local orthonormal column frame $Z$ of a projector $\Pi$, differentiating the wedge column by column gives the connection form of the determinant of the positive space $\operatorname{Tr}(Z^\dagger dZ)$. Its exterior derivative is $\operatorname{Tr}(\Pi\,d\Pi\wedge d\Pi)$. Indeed the part of $\operatorname{Tr}(dZ^\dagger\wedge dZ)$ with $\Pi=ZZ^\dagger$ inserted vanishes as the trace of a commutator, using $dZ^\dagger Z=-Z^\dagger dZ$. For the rest use $(1-\Pi)dZ=d\Pi\, Z$. Both forms change sign on the dual.
 
@@ -217,9 +237,9 @@ $$
 
 Indeed $\rho(k)^{-1}K_c$ preserves the initial positive space. The denominator takes its determinant there with contribution one on the complement. The numerator is one. Taking $k=1$ covers all loops, including noncontractible ones. Along any two paths with common endpoints, transport divided by the respective exponential factor takes the initial section to the final one. This is the required integrability. This condition does not require trivial bare holonomy.
 
-## 5. Current coefficients and all first derivatives
+**5. Current coefficients and all first derivatives**
 
-### Link derivatives and supports
+**Link derivatives and supports**
 
 At points satisfying (7) we estimate derivatives on the open domain, even at equality in a margin. No restriction to tangents of a level set is needed. Put
 
@@ -256,9 +276,9 @@ $$
 
 with $4(5+10)=60$ components per site. For a link direction $E_\alpha$ vanishes, and for a site direction it is supported at that site. The derivative $D_\beta E_\alpha$ can be nonzero only at the same site. A site block of $F$ contains at most two defining factors, giving derivative bounds $2,4$. Thus $\|E_\alpha\|\le2$ and $\|D_\beta E_\alpha\|\le8$.
 
-### Exponential weights and resolvents
+**Exponential weights and resolvents**
 
-[Hernández, Jansen and Lüscher, Sections 2.1 through 2.3 and Appendix B](https://arxiv.org/abs/hep-lat/9808010) use a positive spectral lower bound, finite range and bounded derivatives to control the polynomial expansion of the inverse square root. Here $\operatorname{sign} H_t=H_t(H_t^2)^{-1/2}$ with $g^2 I\le H_t^2\le M^2 I$, and we may enlarge the upper bound to separate the bounds strictly. We use the same locality principle and prove the periodic estimates directly by weighted resolvents. Their nearest-neighbor kernel and small plaquette condition do not supply (7).
+P. Hernández, K. Jansen and M. Lüscher, [*Locality properties of Neuberger's lattice Dirac operator*](https://arxiv.org/abs/hep-lat/9808010) (1998, §§2.1–2.3 and Appendix B), use a positive spectral lower bound, finite range and bounded derivatives to control the polynomial expansion of the inverse square root. Here $\operatorname{sign} H_t=H_t(H_t^2)^{-1/2}$ with $g^2 I\le H_t^2\le M^2 I$, and we may enlarge the upper bound to separate the bounds strictly. We use the same locality principle and prove the periodic estimates directly by weighted resolvents. Their nearest-neighbor kernel and small plaquette condition do not supply (7).
 
 For a real $1$-Lipschitz function $f$ on the graph let $W_f=e^{\mu f}$ act by site multiplication and set $[B]_f=W_f B W_f^{-1}$. Each hop acquires $e^{\mu(f(x)-f(y))}$ with exponent of modulus at most $4\mu$. The forward and backward coefficient estimate of Section 2 and the derivative bounds above give
 
@@ -273,9 +293,11 @@ $$
 Here $D^j$ denotes any of the ordered derivatives above, including time derivatives. Take the counterclockwise rectangle $\Gamma$ with real range $[g/2,M+g/2]$ and imaginary range $[-g/2,g/2]$. It encloses the entire positive spectrum and stays at least $g/2$ from the spectrum. Hence $R_z=(z-H_t)^{-1}$ has norm at most $2/g$. By (13) the resolvent times the perturbation has norm at most $1/2$. The geometric series and spectral projection formula give
 
 $$
- \|[R_z]_f\|\le R_*=4/g,\qquad
- P_t=\oint_\Gamma R_z\,\frac{dz}{2\pi i},\qquad
- h_*=\frac{|\Gamma|}{2\pi}=\frac{M+g}{\pi}.
+\begin{aligned}
+ \|[R_z]_f\|&\le R_*=4/g,\\
+ P_t&=\oint_\Gamma R_z\,\frac{dz}{2\pi i},\\
+ h_*&=\frac{|\Gamma|}{2\pi}=\frac{M+g}{\pi}.
+\end{aligned}
 $$
 
 The contour formula follows by integrating on each eigenspace. Near every point under consideration the contour still separates the two parts of the spectrum, so we can differentiate under the integral. Suppress the time subscript temporarily and write $H_\alpha=D_\alpha H_t$, $H_{\beta\alpha}=D_\beta D_\alpha H_t$ and $R=R_z$. The first derivative integrand is $R H_\alpha R$ and the second is
@@ -290,14 +312,17 @@ $$
 This follows by differentiating the inverse and using the ordered product rule. For each term of orders zero through two replace each factor by its uniform weighted norm bound, multiply, sum and integrate with absolute contour length. The respective bounds are
 
 $$
- L_0=h_*R_*,\quad L_1=h_*R_*^2 B_1,\quad
- L_2=h_*(R_*^2 B_2+2R_*^3 B_1^2).
+\begin{aligned}
+ L_0&=h_*R_*,\\
+ L_1&=h_*R_*^2 B_1,\\
+ L_2&=h_*(R_*^2 B_2+2R_*^3 B_1^2).
+\end{aligned}
 \tag{15}
 $$
 
 In particular, taking $f$ to be distance from $y$ gives $\|P_t(x,y)\|\le L_0 e^{-\mu d(x,y)}$.
 
-### Two supports in a trace
+**Two supports in a trace**
 
 For a product $B$ whose factors have these bounds for every $f$, let $b_B$ be the product of the bounds. For site sets $A,C$ take $f$ to be distance from $C$. Then $B=W_f^{-1}[B]_f W_f$ gives
 
@@ -325,15 +350,15 @@ $$
 
 Each link and each site coefficient therefore obeys the estimate under either a link or a site variation, including contact at the same link or site and across the boundary. It controls the full ordered derivatives, hence also their symmetric part. Multiplying $C_1$ by $e^{16\mu}$ allows the decay to be written as $e^{-2\mu d(\alpha,\beta)}$. This proves the theorem.
 
-## 6. Distant changes and Higgs radii
+**6. Distant changes and Higgs radii**
 
 Fix the same box, boundary signs and generators. For two fields satisfying (7), let $S$ be the union of the sites with different directions and both endpoints of every link that differs. If $S$ is empty the current coefficients coincide. Otherwise put $D_0=d(S_\alpha,S)$. Then
 
 $$
 \begin{aligned}
  |j_\alpha'-j_\alpha|&\le C_2 e^{-2\mu(D_0-8)_+},\\
- C_2&=2C_0+r\{2L_0(2M R_*)+
- 2L_0L_1^2(10M R_*+2)\}.
+ C_2&=2C_0+r\{2L_0(2M R_*)\\
+ &\qquad+2L_0L_1^2(10M R_*+2)\}.
 \end{aligned}
 \tag{17}
 $$
@@ -354,14 +379,16 @@ $$
 
 Thus one may impose $r_x\ge r_{\min}>0$ for uniform bounds in the original coordinates. Unit columns need no radius margin.
 
-## 7. Common phase and domain boundaries
+**7. Common phase and domain boundaries**
 
 The constant central element $Z(t)=(t^{-2}I_3,t^3 I_2)$, $|t|=1$, fixes all links. Conversely both blocks of a central element are scalars $a,b$ with $a^3b^2=1$, so take $t=ab$. Write its line action as $t^{q(U)}$. Within each central weight space the positive rank is a continuous integer on gapped paths. Alignment preserves the weight spaces, so we may compute the exponent at $P_0$. On $V^*,W^*,\Lambda^2V,V\otimes W,\det W$ the weights are $2,-3,-4,1,6$, respectively. Let $r_B$ denote the positive rank for coefficient representation $B$ at the parallel endpoint, distinct from the site radius $r_x$. By the conjugation of Section 3 and the wedge pairing $\Lambda^2V\simeq(V\otimes L)^*$, the exponent on the positive determinant is
 
 $$
- 2r_V-3(r_L+r_{\mathbf1})-4r_{V\otimes L}
- +r_{V\otimes L}+r_V+6r_L=-3\kappa,\qquad
- \kappa=r_{\mathbf1}+r_{V\otimes L}-r_L-r_V .
+\begin{aligned}
+ &2r_V-3(r_L+r_{\mathbf1})-4r_{V\otimes L}\\
+ &\quad+r_{V\otimes L}+r_V+6r_L=-3\kappa,\\
+ &\kappa=r_{\mathbf1}+r_{V\otimes L}-r_L-r_V .
+\end{aligned}
 $$
 
 Hence $q(U)=3\kappa$. For any $z=t^3$, equivariance and (4) give
@@ -374,19 +401,25 @@ $$
 
 The projector is fixed along this phase rotation, so the connection there is ordinary differentiation. The three roots give the same answer. Independence of the common phase is equivalent to $\kappa=0$. This does not decide dependence on arbitrary direction changes. For fixed $z$ the current is invariant under pullback. If the common phase varies with the fields, write $z=e^{i\theta}$ locally. The pulled-back current gains $\kappa\,d\theta$ since $\kappa$ is locally constant. No such rephasing was used in (8).
 
-**A periodic magnetic test.** The next examples use the [periodic inertia data of Appendix H.3.2](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/appendix-h-h16-euclidean-regulator.md#L474-L510) as numerical premises solely on $5^4$ with periodic spin. Put $\zeta=e^{2\pi i/5}$. On axis $i$ use diagonal entries $1,\zeta^{d_i x_1},1,\zeta^{d_i x_3}$ in the four directions, with $\sum_i d_i=0$. For magnetic charge $k$ nonzero modulo five, Fourier decomposition in directions $2,4$ gives $25$ blocks. Since $k$ is invertible modulo five, translations in $x_1,x_3$ absorb the offsets and give the cited 100-dimensional blocks including the ordered fifth step. Let $n_+$ count the positive eigenvalues in one block with multiplicity. For $k=1,2,3,4$ the reported $50-n_+$ values are $2,1,1,2$, with matching counts at cuts $\pm1/100$. On this input the charged blocks are gapped. For each such weight the full-box rank difference is $I(k)=\operatorname{rank}Q_k-\operatorname{rank}P_k=25(50-n_+)$ since each block has positive chirality dimension $50$. Together with the neutral block of (9) this gives $I(0)=0,I(\pm1)=50,I(\pm2)=25$, with arguments reduced modulo five. The dual negates the weights and the exterior square adds them in pairs, so
+**A periodic magnetic test.** The next examples use the [periodic inertia data of Appendix H.3.2](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-weyl) and their [computational sources](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-sources) as numerical premises (`NUM`) solely on $5^4$ with periodic spin. Put $\zeta=e^{2\pi i/5}$. On axis $i$ use diagonal entries $1,\zeta^{d_i x_1},1,\zeta^{d_i x_3}$ in the four directions, with $\sum_i d_i=0$. For magnetic charge $k$ nonzero modulo five, Fourier decomposition in directions $2,4$ gives $25$ blocks. Since $k$ is invertible modulo five, translations in $x_1,x_3$ absorb the offsets and give the cited 100-dimensional blocks including the ordered fifth step. Let $n_+$ count the positive eigenvalues in one block with multiplicity. For $k=1,2,3,4$ the reported $50-n_+$ values are $2,1,1,2$, with matching counts at cuts $\pm1/100$. On this input the charged blocks are gapped. For each such weight the full-box rank difference is $I(k)=\operatorname{rank}Q_k-\operatorname{rank}P_k=25(50-n_+)$ since each block has positive chirality dimension $50$. Together with the neutral block of (9) this gives $I(0)=0,I(\pm1)=50,I(\pm2)=25$, with arguments reduced modulo five. The dual negates the weights and the exterior square adds them in pairs, so
 
 $$
- q=(-2,-2,-2,3,3)\cdot C,\qquad
- C_i=-I(-d_i)+\sum_{j\ne i}I(d_i+d_j).
+\begin{aligned}
+ q&=(-2,-2,-2,3,3)\cdot C,\\
+ C_i&=-I(-d_i)+\sum_{j\ne i}I(d_i+d_j).
+\end{aligned}
 $$
 
-For $d=(1,1,1,-3,0)$ we get $C=(75,75,75,75,175)$ and $q=300$. Taking $n_x=e_2$ gives $\delta=0$. The integral in (6) vanishes, leaving the frame term alone to give $\kappa=100$. As all radii shrink to zero, common phases with different hundredth powers give distinct limits in the same fiber. By (18) some site has a nonzero phase coefficient, so the coefficient there in the original unit direction $i n_x$ grows as $1/r_x$. For $d=(1,1,-2,1,-1)$ we get $C=(50,50,150,50,-25)$ and $q=-425$. Now $Z(e^{2\pi i/3})$ fixes every doublet and acts nontrivially on the line, precluding any equivariant unit at that field. These numbers are not assigned to twisted spin or other volumes. The [sign averaging argument in the original construction](https://github.com/the-omega-institute/trureturing-books/blob/a2e643103909a0512126dd32113537779a311598/books/omega-unification/en/appendix-h-native-higgs-weyl-line.md#L142-L192) treats other spin structures separately on the same $5^4$ box.
+For $d=(1,1,1,-3,0)$ we get $C=(75,75,75,75,175)$ and $q=300$. Taking $n_x=e_2$ gives $\delta=0$. The integral in (6) vanishes, leaving the frame term alone to give $\kappa=100$. As all radii shrink to zero, common phases with different hundredth powers give distinct limits in the same fiber. By (18) some site has a nonzero phase coefficient, so the coefficient there in the original unit direction $i n_x$ grows as $1/r_x$. For $d=(1,1,-2,1,-1)$ we get $C=(50,50,150,50,-25)$ and $q=-425$. Now $Z(e^{2\pi i/3})$ fixes every doublet and acts nontrivially on the line, precluding any equivariant unit at that field. These numbers are not assigned to twisted spin or other volumes. The [sign averaging argument in the original construction](appendix-h-native-higgs-weyl-line.md#pf-ou-apph-native-higgs-weyl-line) treats other spin structures separately on the same $5^4$ box.
 
 When $\delta<1$ and $b(\delta)=\Delta(U)$ the estimate from (5) gives only zero as a lower bound. One can still test $\gamma$ directly. The logarithm in (3) includes $\delta=1$. At $\delta=2$ some link gives $-I$, where the principal logarithm fails. At $\gamma=0$ the required gapped path breaks down, and at $\Delta=0$ the input itself fails the gap condition. A zero column has no normalized direction. As $g\downarrow0$ the rate in (8) tends to zero. As $d_*\uparrow2$ the derivative estimates of Section 5 lose uniformity. These bounds decide neither extension to the limit nor failure of locality there.
 
-## 8. Relation to earlier measure currents
+:::
 
-The [four-direction Higgs-frame proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301044735) used a paired volume and curvature integral for the positive determinant at mass $-1$ with matter $D\oplus(\Lambda^2D)^*$ and the input gap test $4\delta<g$. The [common-phase test](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301075999) studied descent when a simple Laplacian eigenline supplies the directions. Chapter 7 illustrates the roles of two localized insertions in [transport between thresholds](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L155-L161) and of frame derivatives in the [local color frame](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L364-L370). For the relative dual orientation of the five-step kernel we apply both operations to independently supplied Higgs columns and links, obtaining (6) through (8) for the specified section itself. Choosing an eigenvector from the links would require separate control of its spatial dependence.
+## 8. Relation to earlier measure currents {#sec-ou-apph-native-higgs-current-scope}
 
-This is a written finite-matrix proof. It bounds local coefficients without assuming a uniform bound on the full extensive form. Exponential decay does not imply strict finite range. We take no infinite-volume or Lorentzian continuum limit. A Wilson gap allows zero modes of the massless Weyl map, which still require source insertions. Support of Gauss-projected states, the trace of the two-spin mirror wall and a physical measure weight are distinct objects. For [Question 2 in Chapter 7](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/ch07-chiral-three-generations.md#L985-L1003) a common action must still select the Higgs field, field domain, vacuum, cutoff and three generations, establish mirror decoupling and yield a local interacting chiral continuum theory. The frozen classical Riemann hypothesis retains its arithmetic scope and enters none of the arguments here. The [four-question balance](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/ch15-unified-verdict-and-open-roadmap.md#L1-L43) remains **4/4 MODEL, 0/4 first principles**. The first-principles requirements for gauge and electroweak scales, flavor and proton stability, and gravity and dark energy also remain in force.
+In [§7.2.2 of *Omega Unification*](ch07-s02-lattice-weyl-and-taste-matching.md#ou-higgs-frame-wilson-section), Auric and Lexa use the positive determinant of the standard four-direction Wilson kernel at mass $-1$ with matter $D\oplus(\Lambda^2D)^*$. For an input gap bound $g_{\rm in}>0$ with $4\delta<g_{\rm in}$, the gap stays at least $g_{\rm in}-4\delta$ as the paired volume is transported from the parallel endpoint. At fixed Higgs directions the calculation of Sections 3 and 4 applies. The paired volume has zero connection form and the Kato frame has zero time component. Thus the positive determinant has link connection form $\int_0^1\operatorname{Tr}(P_t[\dot P_t,D_\alpha P_t])\,dt$, with $P_t$ here the four-direction projector. The same section uses the common-phase character to test descent to links alone when the directions come from a simple lowest Laplacian eigenline.
+
+Chapter 7 illustrates the roles of two localized insertions in [transport between thresholds](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L155-L161) and of frame derivatives in the [local color frame](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L364-L370). For the relative dual orientation of the five-step kernel we apply both operations to independently supplied Higgs columns and links, obtaining (6) through (8) for the specified section itself. Choosing an eigenvector from the links would require separate control of its spatial dependence.
+
+This is a written finite-matrix proof. It bounds local coefficients without assuming a uniform bound on the full extensive form. Exponential decay does not imply strict finite range. We take no infinite-volume or Lorentzian continuum limit. A Wilson gap allows zero modes of the massless Weyl map, which still require source insertions. Support of Gauss-projected states, the trace of the two-spin mirror wall and a physical measure weight are distinct objects. For [Question 2 in Chapter 7](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection) a common action must still select the Higgs field, field domain, vacuum, cutoff and three generations, establish mirror decoupling and yield a local interacting chiral continuum theory. The frozen classical Riemann hypothesis retains its arithmetic scope and enters none of the arguments here. The [four-question balance](ch15-unified-verdict-and-open-roadmap.md#sec-ch15) remains **4/4 MODEL, 0/4 first principles**. The first-principles requirements for gauge and electroweak scales, flavor and proton stability, and gravity and dark energy also remain in force.
