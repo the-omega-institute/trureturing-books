@@ -892,3 +892,44 @@ $$
 \le \alpha\sqrt{\frac{2}{\pi b_0}}(1-1/(4b_0^2))^{-1}\frac{q^{-b_0-1/2}}{\sqrt{\log q}}.
 $$
 若右端至多为 $2\epsilon$，两条曲线的中点同时符合两组系数的误差约束。任何估计器在该类上的最坏系数误差至少为 $\alpha/2$。在算术应用中，上述反演区间用于 RH 钟恒等式中的精确 Mangoldt 系数。
+
+## 素数系数的不确定性如何随速度采样数缩小
+
+`ARGUED` 沿用有界速度反演的系数类与观测区间 $[b_0,L]$。对两个候选响应令 $R(z)=2^z(P(z)-P'(z))$。固定 $1/2<\sigma<b_0$，并用前述 $q=2$ 时在 $\operatorname{Re}z\ge\sigma$ 上的 $|R(z)|\le M$。对区间内 $m$ 个两两不同的速度 $B_i$，定义
+$$
+b_i(z)=\frac{z-B_i}{z+B_i-2\sigma},\qquad
+\Xi_m=\sum_{i=1}^m\prod_{j\ne i}|b_j(B_i)|^{-1},\qquad
+\gamma=2(b_0-\sigma).
+$$
+若两个候选在各读数处的误差均至多为 $\epsilon$，记 $E=2^{L+1}\epsilon$。每个 $B>L$ 都有
+$$
+|R(B)|\le E\Xi_m+(M+E\Xi_m)
+ \exp\!\left(-\frac{\gamma m}{B+L-2\sigma}\right).
+$$
+
+各因子 $b_i$ 在半平面中模长至多为一，在边界上模长为一，并在 $B_i$ 有一阶零点。取全纯插值函数
+$$
+I(z)=\sum_i R(B_i)\prod_{j\ne i}\frac{b_j(z)}{b_j(B_i)} .
+$$
+它在采样点与 $R$ 一致，且在整个半平面上有 $|I|\le E\Xi_m$。将 $R-I$ 除以 $\prod_i b_i$ 并填去采样点处的可去奇点。最大值原理将所得商控制在 $M+E\Xi_m$ 内，因为因子在竖直边界上模长为一，有限乘积在半平面的大圆弧上一致趋于一。对 $B>L$，各因子满足
+$$
+0<b_i(B)=1-\frac{2(B_i-\sigma)}{B+B_i-2\sigma}
+ \le\exp\!\left(-\frac{\gamma}{B+L-2\sigma}\right).
+$$
+相乘即得所述界。若在估计前先对各分子求和，可用 $2(m^{-1}\sum_i B_i-\sigma)$ 替换 $\gamma$。若数据精确，$E=0$，此界对任意 $m$ 个不同的采样速度都成立。
+
+一种明确的采样方式可控制噪声放大。令 $h=(L-b_0)/2$，并取 $B_i=(b_0+L)/2+h\cos\theta_i$，其中 $\theta_i=(2i-1)\pi/(2m)$。以这些速度为根的首一多项式是 $h^m2^{1-m}T_m((z-(b_0+L)/2)/h)$。它在 $B_i$ 处的导数绝对值为 $m(h/2)^{m-1}/\sin\theta_i$。定义 $\Xi_m$ 的乘积中，每个分子 $B_i+B_j-2\sigma$ 至多为 $2(L-\sigma)$。因此 $\Xi_m\le A^{m-1}$，其中 $A=8(L-\sigma)/(L-b_0)$。当 $0<E<M$ 时取 $m=1+\lfloor\log(M/E)/(2\log A)\rfloor$。此时 $E\Xi_m\le\sqrt{ME}$，且 $E\Xi_m\le M A^{-(m-1)}$。
+
+对任一固定系数段 $2,\ldots,N$，在 $B,B+1,\ldots,B+N-2$ 应用上述界，再使用有界 Vandermonde 逆矩阵。令 $\eta=\log((N+1)/2)$、$d=\log((N+1)/N)$、$C=N-2+L-2\sigma$、$B_*=\sqrt{\gamma m/\eta}$。当 $m$ 充分大时取 $B=B_*-C/2-\log B_* /(4\eta)$。由 $B_*^2/(B+C)\ge2B_*-(B+C)$ 得 $\eta B-\gamma m/(B+C)\le-\tfrac12\log B_*$。第一项除以 $e^{-dB}$ 后，因子 $\sqrt B\exp(\eta B-\gamma m/(B+C))$ 有界。Gaussian 尾项已是 $O(e^{-dB})$。因此在精确采样下，可行系数段在最大范数下的直径至多为
+$$
+O\!\left(m^{d/(8\eta)}\exp\left[-d\sqrt{\frac{\gamma m}{\eta}}\right]\right).
+$$
+当 $E$ 趋于零时，所给出的有噪声采样设计也满足该界。单个系数界中的额外插值项至多是 $\sqrt B(N/2)^B M A^{-(m-1)}$ 的固定常数倍，衰减快于所列速率。有限精确采样的歧义因此可随采样增加而缩小。在有界噪声下，按对数增长的选点数已足以得到该界。
+
+同一平衡也可加强前面的连续数据估计。令 $H_0=1+\log(4(L-\sigma)/(L-b_0))$、$G=(L+b_0-2\sigma)/H_0$。在切口势函数的积分中使用 $\log((B+t-2\sigma)/(B-t))=2\operatorname{artanh}((t-\sigma)/(B-\sigma))\ge 2(t-\sigma)/(B-\sigma)$，得 $w(B)\ge G/(B-\sigma)$。在有限段估计中以 $G\tau$ 替换 $\gamma m$，以 $N-2-\sigma$ 替换 $C$，得到 $O(\tau^{d/(8\eta)}\exp(-d\sqrt{G\tau/\eta}))$，其中 $d$ 与 $\eta$ 沿用上文定义。
+
+### 每个读数只需一个尾部指标的精确歧义
+
+对 $m$ 个递增速度，可将以 Mangoldt 系数为基准的精确歧义限制在目标指标 $q$ 和 $m$ 个更大的指标。选取 $q$ 处允许的改动符号 $s$。对大的整数 $T$，在 $[T^i,2T^i]$ 中选取 $n_i$，其中 $1\le i\le m$。当 $-s(-1)^{i-1}$ 为负时选素数，为正时选六的倍数。Bertrand 公设给出所需素数，每个充分大的区间也都包含六的倍数。
+
+在以 $v_{n_i}=(\kappa_{n_i}(B_j))_j$ 为列的矩阵中，由大指标渐近式，对列作正比例缩放后，各元素是 $T^{-iB_j}$ 乘以随 $T$ 增长有统一正下界和有限上界的因子。由重排不等式，反序排列在所有排列 $(i_j)_j$ 中唯一最小化 $\sum_j B_j i_j$，其行列式项因此主导其余项。在以 $v_q$ 替换第 $i$ 列的 Cramer 分子中，将该列移到第一列。它的指数为零，其余指数严格递增，故排序后的分子仍与反序排列同号。移回该列后，$v_q$ 在此基下的对应系数取符号 $(-1)^{i-1}$。因此实现 $-sv_q$ 的修正恰取所选的允许符号。将目标改动与这些修正同乘一个充分小的正数，即可保留系数界，并在给定的 $m$ 个速度处完全匹配响应。
