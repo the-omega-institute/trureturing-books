@@ -92,3 +92,24 @@ $$
 F\ge t v_4+(1-t)v_5-d\cdot x^0+3\min(0,\min_i d[i])>22.02986 .
 $$
 Thus $[(2-\sqrt2)^2 F]^{1/3}$ lies between $1.962592$ and $1.962593$. The lower endpoint limits this particular family of spectral certificates. Other native constructions may improve the full coefficient.
+
+## Arbitrary permutations of the two rotations {#ou-native-slot-orbit-cone}
+
+In the [triple correction](#ou-native-slot-double-transfer), allow arbitrary nonnegative coefficients on every permutation of $(3,3,3,8,8,2)$ and $(4,4,4,9,9,3)$. Allow signed coefficients on the low masks of size at most two in modes zero through five and on the zero-mode triples. Among corrections with identically zero overlap table, the possible triple coefficients are exactly the nonnegative combinations of
+$$
+c_i(M)=(1+\sqrt3)1_{i\in M}-\sqrt3,\qquad i=0,\ldots,5.
+$$
+The earlier construction gives each generator. To prove necessity, average over permutations of any three positions. In the averaged table use one column per orbit with its total coefficient. Entries are sums of doubled cosines over the corresponding ternary difference orbit, as before.
+
+The resulting 270 rows have 72 low columns, 38 rotation columns and eight triple columns. Elimination over $\mathbb Q(\sqrt3)$ gives ranks 101 and 97 with and without the triple columns. The projection of the kernel onto the triple coordinates therefore has dimension $8-101+97=4$. The three individually fixed generators and the average of the other three give four independent vectors there.
+
+Let $V$ be the span of the six generators in the original twenty coordinates. Projection onto $V$ commutes with all permutations. The component perpendicular to $V$ of a feasible triple vector thus averages to zero under each three-position subgroup. Every triple is fixed by one such subgroup, so each coordinate of that component vanishes. The representation $\sum_i x_i c_i$ is unique, since comparing triples differing in one position forces all coefficients in a dependence to coincide and $\sum_i c_i\ne0$.
+
+Now average over the first four positions, preserving $x_4,x_5$. Write $m(k)$ for the total mass on the resulting orbit of $k$. On the kernel of this 135-row matrix the following relations hold
+$$
+\begin{aligned}
+x_4&=\tfrac{5+3\sqrt3}{768}[m(3,3,8,8,2,3)+m(4,4,9,9,3,4)],\\
+x_5&=\tfrac{5+3\sqrt3}{768}[m(3,3,8,8,3,2)+m(4,4,9,9,4,3)].
+\end{aligned}
+$$
+To check, eliminate the 48 low columns, project the kernel to the four triple and sixteen rotation coordinates, and test these identities on its four basis vectors. Convert each triple orbit total back to an individual coordinate by dividing by its orbit size. Both displayed expressions are nonnegative. Relabelling proves the assertion for every position. Thus the [six-transfer bound](#ou-native-slot-transfer-envelope) still applies to this larger choice of coefficients. Other rotation lists remain outside this argument.
