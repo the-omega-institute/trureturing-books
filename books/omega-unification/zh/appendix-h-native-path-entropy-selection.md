@@ -1,14 +1,21 @@
-# 原生半步的路径熵与联合权重的选择
+# 原生半步的路径熵与联合权重的选择 {#sec-ou-apph-native-path-entropy-selection}
 
-给每条指令指定能量，再以正系数奖励路径熵，能否选出 [H.7](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-gauge-higgs-preparation.md) 中全程保留同一个零点标记的制备？固定该节的带地址单边分布后，**唯一最优的观测历史律在每一步都按当前源点的后验重新混合转移行**。保持标记使目标值增加，增量恰为熵系数乘以已知源点时一个地址提供的关于倾斜参数的信息量。这就确定了该规则为第一条空间键选取哪一个完全对齐频率，也揭示了用共同作用量导出持续标记联合权重的困难。即使在任意指定的有限窗口内与最优律完全一致，熵率仍可为零。
+在 [H.7 的联合制备](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-epochs)中，给每条可观测指令指定能量，再以正系数奖励路径熵率，能否选出全程保留同一零点标记的制备？**不能。** 固定带地址单边律后，在全部平稳合法历史律中，每步按当前源点后验混合转移行的诊断律是唯一最优的观测律。能量若只依赖当前状态和地址且可积，各律的平均能量就相同。保留标记会让过去的地址有助于预测下一步，从而降低熵率。目标值恰好增加熵系数乘以已知源点时一个地址提供的关于倾斜参数的信息量。
 
-## 1. 平稳制备与比较问题
+这一规则选中了第一条空间键上较低的完全对齐频率。要看出熵率为何能唯一确定历史律，须区分两种一致性。即使在任意指定的有限窗口内与最优律完全一致，熵率仍可为零。
+
+## 1. 平稳制备与比较问题 {#sec-ou-apph-native-entropy-comparison}
+
+本节沿用原文[比较条件与定理](https://github.com/the-omega-institute/trureturing-books/blob/a48534fdd9d3c696b475a7977d85ee783206a8f6/books/omega-unification/zh/appendix-h-native-path-entropy-selection.md#L5-L47)及[证明](https://github.com/the-omega-institute/trureturing-books/blob/a48534fdd9d3c696b475a7977d85ee783206a8f6/books/omega-unification/zh/appendix-h-native-path-entropy-selection.md#L49-L377)的编号。第 3 至 5 节考察所有竞争律，第 6、7 节计算持续律的信息损失与反向散度，第 8 节回到第一条空间键和共同作用量问题。
 
 在指令时刻观察 $Q=S^3\cap\mathbb Q^4$，区分 $q$ 与 $-q$。采用 Hamilton 四元数，$ij=k$，$q\cdot x=\operatorname{Re}(q\bar x)$。记 $\mathcal B=\{\pm i\pm j\pm k\}$，各符号独立取值。把全部 64 个有序地址 $a=(\alpha,b)\in\mathcal B^2$ 视作不同字母，即使后继重合也逐槽计数。主值因子、更新和逐步准入条件为
 
 $$
-v_b=(3+b)/\sqrt{12},\qquad q'=M_aq=v_\alpha q\bar v_b,\qquad
-0<s_a(q)=q\cdot q'=\frac{9+\alpha\cdot(qb\bar q)}{12}<1 .
+\begin{aligned}
+v_b&=(3+b)/\sqrt{12},\\
+q'&=M_aq=v_\alpha q\bar v_b,\\
+0&<s_a(q)=q\cdot q'=\frac{9+\alpha\cdot(qb\bar q)}{12}<1 .
+\end{aligned}
 $$
 
 由 $b^2=-3$ 得 $v_b^2=(1+b)/2$ 且 $v_b$ 为单位四元数。展开 $(3+\alpha)q(3-b)/12$ 即得有理性与上述实内积。点积中的两个向量长度均为 $\sqrt3$，故 $1/2\le s\le1$。只去掉满足 $\alpha q=qb$ 的不动槽，每个 $b$ 至多去掉一个。$1/2$ 和 $2/3$ 均合法。逆地址 $a^{-1}=(-\alpha,-b)$ 沿反向边保持重叠值。分块时不另加准入条件。
@@ -16,48 +23,68 @@ $$
 用 $L$ 表示 H.7.1 的带地址边流，$\mu$ 表示源点律。第 2 节给出它们和校准后的平稳提升 $\Pi(q,\ell)$。对黎曼 zeta 函数的每个非平凡零点，按正负号和解析重数逐一保留出现标签 $\ell$。取 $p_\ell>0$，$\sum p_\ell=1$，$0<\kappa<\infty$，$z_\ell=\kappa|\gamma_\ell|$。记保留的倾斜参数为 $Z=z_\ell$。持续制备按 $\Pi$ 抽取 $(q_0,\ell)$，全程用共同权重给出的核 $K_{z_\ell}$，其观测律记为 $P$。诊断律 $P_\star$ 从 $\mu$ 出发，每步使用
 
 $$
-K_\star(q,a)=L(q,a)/\mu(q)=\sum_\ell\pi_q(\ell)K_{z_\ell}(q,a),
-\qquad \pi_q(\ell)=\Pi(q,\ell)/\mu(q).
+\begin{aligned}
+K_\star(q,a)&=L(q,a)/\mu(q)=\sum_\ell\pi_q(\ell)K_{z_\ell}(q,a),\\
+\pi_q(\ell)&=\Pi(q,\ell)/\mu(q).
+\end{aligned}
 $$
+
+这里 $P$ 是 H.7.1 中 $\mathbb P$ 忘掉标记后的观测律，$P_\star$ 和 $K_\star$ 分别对应 $\mathbb P_0$ 和 $\bar K$。
 
 比较范围是满足 $q_{i+1}=M_{a_i}q_i$ 且 $(q_i,a_i)\sim L$ 的**全部**合法历史 $(q_i,a_i)$ 的平稳律 $R$。单向或双向记录都取柱集生成的 $\sigma$ 代数。由平稳性，单向记录决定任一平移后的有限区间律。记 $W_n=(a_0,\ldots,a_{n-1})$，$W_0$ 为空词，$R_n$ 为 $(q_0,W_n)$ 的律，令
 
 $$
-H_n(R)=H_R(W_n\mid q_0),\qquad
-h_\star=\sum_q\mu(q)H(K_\star(q,\cdot)),\qquad
-h_c=\sum_{q,\ell}\Pi(q,\ell)H(K_{z_\ell}(q,\cdot)).
+\begin{aligned}
+H_n(R)&=H_R(W_n\mid q_0),\\
+h_\star&=\sum_q\mu(q)H(K_\star(q,\cdot)),\\
+h_c&=\sum_{q,\ell}\Pi(q,\ell)H(K_{z_\ell}(q,\cdot)).
+\end{aligned}
 $$
 
 采用自然对数，$H(u)=-\sum u_i\log u_i$，约定 $0\log0=0$。条件熵是各条件行的熵的加权平均。相对熵 $D$ 和互信息 $I$ 采用同一对数。
 
-**定理。** 对上述每个先验和增益，有以下结论。
+::: {.theorem #thm-ou-apph-native-path-entropy-selection title="固定带地址边流下的条件路径熵率与联合权重" status="written-proof" proof="pf-ou-apph-native-path-entropy-selection" repository="https://github.com/the-omega-institute/trureturing-books" source="Native path entropy theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2277"}
+对上述每个先验和增益，有以下结论。
 
-1. $h(R)=\lim_n H_n(R)/n$ 存在，取值恰为 $[0,h_\star]$，其中 $0<h_\star<\log64$。当 $n\ge1$ 时，
-   $$
-   D_n(R)=D(R_n\Vert P_{\star,n})=nh_\star-H_n(R),\qquad
-   D_n(R)/n\uparrow h_\star-h(R).
-   $$
-   固定 $n$ 时相对熵为零等价于该窗口律相同，单步自动满足。即使要求这一致性，仍可实现整个熵率区间。极限差额为零当且仅当观测历史律 $R=P_\star$。其余每个 $R$ 相对于 $P_\star$ 的全历史相对熵都无穷大。
-2. 持续制备满足 $h(P)=h_c>0$。其严格正的熵率差 $g=h_\star-h_c=I_P(Z;a_0\mid q_0)$ 满足
-   $$
-   D_n(P)=ng-I_P(Z;W_n\mid q_0),\qquad
-   I_P(Z;W_n\mid q_0)\uparrow H_P(Z\mid q_0).
-   $$
-   含标记的信息量由联合制备计算。即使极限无穷大，修正项仍次线性增长。$D_n(P)$ 的逐步增量从零严格递增至 $g$。即使固定增益，对全支撑先验也没有统一正下界。
-3. 对实值 $V$，若 $\sum L|V|<\infty$，固定 $0<\lambda<\infty$，则 $\mathbb E_R V(q_0,a_0)-\lambda h(R)$ 的最小值为 $\sum LV-\lambda h_\star$，只由 $P_\star$ 达到。持续制备的目标值高出 $\lambda g$。
+**1. 熵率与等号。** $h(R)=\lim_n H_n(R)/n$ 存在，取值恰为 $[0,h_\star]$，其中 $0<h_\star<\log64$。当 $n\ge1$ 时，
 
-证明使用经典的 Shannon 条件熵与 Kullback–Leibler 散度。有限字母表下，给定满足平稳相容条件的块分布，延长一个字母的情形见 Oleg Kiriukhin 的 [*Entropy-Rate Selection for Partially Observed Processes*，定理 4.3 和推论 4.4](https://arxiv.org/html/2604.10752v1#S4)。这里源点可数，给定源点后一个字母决定后继，竞争者的记忆长度不限。下文直接证明适用于这种记录的结论。[附录 A 的范数 17 计算](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-a-native-frame-return-tests.md#L273-L303)在给定时钟和标架后考察独立抽取的回路路线。[H.2.1 的反射检验](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-reflection-and-elapsed-time.md#L1-L43)考察原门分块后的转移算子。本文的路径律另由以下制备给定。
+$$
+\begin{aligned}
+D_n(R)&=D(R_n\Vert P_{\star,n})=nh_\star-H_n(R),\\
+D_n(R)/n&\uparrow h_\star-h(R).
+\end{aligned}
+$$
 
-## 2. 原生制备给出的输入
+固定 $n$ 时相对熵为零等价于该窗口律相同，单步自动满足。即使要求这一致性，仍可实现整个熵率区间。极限差额为零当且仅当观测历史律 $R=P_\star$。其余每个 $R$ 相对于 $P_\star$ 的全历史相对熵都无穷大。
+
+**2. 持续标记。** 持续制备满足 $h(P)=h_c>0$。其严格正的熵率差 $g=h_\star-h_c=I_P(Z;a_0\mid q_0)$ 满足
+
+$$
+\begin{aligned}
+D_n(P)&=ng-I_P(Z;W_n\mid q_0),\\
+I_P(Z;W_n\mid q_0)&\uparrow H_P(Z\mid q_0).
+\end{aligned}
+$$
+
+含标记的信息量由联合制备计算。即使极限无穷大，修正项仍次线性增长。$D_n(P)$ 的逐步增量从零严格递增至 $g$。即使固定增益，对全支撑先验也没有统一正下界。
+
+**3. 单步能量。** 对实值 $V$，若 $\sum L|V|<\infty$，固定 $0<\lambda<\infty$，则 $\mathbb E_R V(q_0,a_0)-\lambda h(R)$ 的最小值为 $\sum LV-\lambda h_\star$，只由 $P_\star$ 达到。持续制备的目标值高出 $\lambda g$。
+:::
+
+::: {.proof #pf-ou-apph-native-path-entropy-selection}
+证明使用经典的 Shannon 条件熵与 Kullback–Leibler 散度。有限字母表下，给定满足平稳相容条件的块分布，延长一个字母的情形见 Oleg Kiriukhin 的 [*Entropy-Rate Selection for Partially Observed Processes*，定理 4.3 和推论 4.4](https://arxiv.org/html/2604.10752v1#S4)。这里源点可数，给定源点后一个字母决定后继，竞争者的记忆长度不限。下文直接证明适用于这种记录的结论。[G.7.1 的范数 17 计算](appendix-a-native-frame-return-tests.md#ou-app-norm17-random-frame-returns)在给定时钟和标架后考察独立抽取的回路路线。[H.2.1 的反射检验](appendix-h-native-reflection-and-elapsed-time.md#ou-native-pell-link-reflection-detail)考察原门分块后的转移算子。本文的路径律另由以下制备给定。
+
+**2. 原生制备给出的输入**
 
 设 $d$ 为坐标的最小正公分母，$\nu_p$ 为素数赋值，令 $m=\nu_3(d)$，$d_0=d/(2^{\nu_2(d)}3^m)$。Hurwitz 单位双侧作用的轨道上最小分母为 $h_0(q)=d_0 3^m$。取
 
 $$
 \begin{aligned}
-Z_0&=\sum_q h_0(q)^{-6},&
-\mu(q)&=h_0(q)^{-6}/Z_0,& c(q)&=\frac{d_0^{-6}}{(400/3)Z_0},\\
-e(s)&=\max(0,-\nu_3(s)),&
-L(q,a)&=c(q)F(s_a(q)),&
+Z_0&=\sum_q h_0(q)^{-6},\\
+\mu(q)&=h_0(q)^{-6}/Z_0,\\
+c(q)&=\frac{d_0^{-6}}{(400/3)Z_0},\\
+e(s)&=\max(0,-\nu_3(s)),\\
+L(q,a)&=c(q)F(s_a(q)),\\
 F(s)&=\begin{cases}
 27^{-e(s)} & e(s)\ge1,\\
 74/9 & e(s)=0,\ s\ne1/2,\\
@@ -68,20 +95,22 @@ $$
 
 全文只在合法地址上求权重，禁用槽直接赋零质量。[带符号返回定理的附录 A](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-return-haar.md#L234-L266)在相同的带符号球面、准入条件和逐槽计数下证明了此高度公式、高度 $h$ 的状态数上界 $288(2h+1)^4$ 以及 $\sum_a F(s_a)=(400/3)3^{-6m}$。所以 $0<Z_0<\infty$ 且 $\sum_a L(q,a)=\mu(q)>0$。$M_a$ 与逆变换的矩阵元均在 $\mathbb Z[1/6]$ 内，故 $d_0$ 沿边不变，反向边保持 $L$。对每个实际达到的合法重叠值 $s$，记该值上 $L$ 的总质量为 $r_s$，这给出可数集上的严格正概率向量。
 
-沿用书中固定版本的经典 RH 输入，写非平凡零点为 $1/2+i\gamma_\ell$。[H.7.1](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-gauge-higgs-preparation.md#L56-L57) 另行采用计解析重数的零点计数并排除中心零点。因此标签可数无穷，每个 $|\gamma_\ell|$ 有限且严格正，整体无上界。边际 $r,p$ 都是严格正概率，每个 $s^{z_\ell}$ 有限且严格正。由[带符号返回定理的附录 B](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-return-haar.md#L268-L286)有唯一的缩放阵列
-
-$$
-T_{s\ell}=A_s B_\ell s^{z_\ell},\qquad
-\sum_\ell T_{s\ell}=r_s,\qquad \sum_s T_{s\ell}=p_\ell .
-$$
-
-有限正因子只差互逆的常数倍。固定 $B_{\ell_0}=1$，按[共同权重唯一性一文的 “Fixing the scale” 和 “Back to the stationary path”](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-weight-canonicality.md)，在达到的值上用同一个 $w(s)=F(s)A_s/r_s$，在 $(0,1)$ 其余处取一。对 $s=s_a(q)$ 令
+由经典 RH [@thm-ou-ch03-imported-rh] 得非平凡零点的形式 $1/2+i\gamma_\ell$。[H.7.1](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-gauge-higgs-preparation.md#L56-L57) 另行采用计解析重数的零点计数并排除中心零点。因此标签可数无穷，每个 $|\gamma_\ell|$ 有限且严格正，整体无上界。边际 $r,p$ 都是严格正概率，每个 $s^{z_\ell}$ 有限且严格正。由[带符号返回定理的附录 B](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-return-haar.md#L268-L286)有唯一的缩放阵列
 
 $$
 \begin{aligned}
-D_z(q)&=\sum_{a\ {\rm legal}} w(s_a(q))s_a(q)^z,&
+T_{s\ell}&=A_s B_\ell s^{z_\ell},\\
+\sum_\ell T_{s\ell}&=r_s,\qquad \sum_s T_{s\ell}=p_\ell .
+\end{aligned}
+$$
+
+有限正因子只差互逆的常数倍。固定 $B_{\ell_0}=1$，按[共同权重的归一化](appendix-h-native-weight-canonicality.md#ou-native-weight-ray)，在达到的值上用同一个 $w(s)=F(s)A_s/r_s$，在 $(0,1)$ 其余处取一。对 $s=s_a(q)$ 按[平稳提升](appendix-h-native-weight-canonicality.md#ou-native-weight-lift)令
+
+$$
+\begin{aligned}
+D_z(q)&=\sum_{a\ {\rm legal}} w(s_a(q))s_a(q)^z,\\
 K_z(q,a)&=w(s)s^z/D_z(q),\\
-E(q,a,\ell)&=L(q,a)T_{s\ell}/r_s=c(q)B_\ell w(s)s^{z_\ell},&
+E(q,a,\ell)&=L(q,a)T_{s\ell}/r_s=c(q)B_\ell w(s)s^{z_\ell},\\
 \Pi(q,\ell)&=c(q)B_\ell D_{z_\ell}(q).
 \end{aligned}
 $$
@@ -94,16 +123,17 @@ $$
 
 诊断律用 $\mu(q_0)\prod_i K_\star(q_i,a_i)$。末边求和用行归一化，首边求和用不变性，因而得到相容的平稳律。具体地，对穷尽时间指标的递增有限区间，在 $[0,1)$ 内按可数次序，依照每种延长的质量逐层细分半开区间，跳过零质量。每层分割上一层，各柱集长度等于指定概率。由单调类定理，柱集概率唯一决定概率测度。给定 $q_0$ 时带标记柱集使用 $\pi_{q_0}$，而将 $E/\mu(q)$ 对标记求和即得第 1 节的诊断行。给定更长前缀时须更新后验。
 
-## 3. 预测、散度与等号
+**3. 预测、散度与等号**
 
 概率向量的散度定义为 $D(u\Vert v)=\sum_{u_i>0}u_i\log(u_i/v_i)$，分母为零时取无穷大。由 $\log t\le t-1$，负项绝对值之和至多为 $\sum_{u_i<v_i}(v_i-u_i)$。同一不等式给出 $D\ge0$，等号当且仅当 $u=v$，其中也计入 $v$ 在 $u$ 的支撑外的质量。按分划分组，将对数比拆开，得到组质量的散度加上各正质量组内散度按第一分布取的平均。由负部界，可数求和时也成立，故分组不增加散度。与均匀律比较知 $k$ 个字母的熵满足 $0\le H\le\log k$，下界等号对应点质量，上界等号对应均匀律。每个原生行至少有 56 个正概率字母，且 $q=1$ 时有八个禁用槽。因此 $h_c>0$ 且 $0<h_\star<\log64$。
 
 设 $Y$ 取有限个值，$X,B$ 可数，忽略零概率的条件事件。给定 $X=x$ 时 $Y$ 的分布是细分条件行的平均。展开各行相对于平均行的散度，得
 
 $$
-I(B;Y\mid X)=H(Y\mid X)-H(Y\mid X,B)
-=\mathbb E D(\mathcal L(Y\mid X,B)\Vert\mathcal L(Y\mid X)).
-\tag{1}
+\begin{aligned}
+I(B;Y\mid X)&=H(Y\mid X)-H(Y\mid X,B)\\
+&=\mathbb E D(\mathcal L(Y\mid X,B)\Vert\mathcal L(Y\mid X)).
+\end{aligned}\tag{1}
 $$
 
 对平均行的交叉熵经非负求和得到平均行的熵。两项熵均有限，故增加条件不增熵，等号恰在所有正质量细分给出同一预测时成立。两个有限输出的正联合概率分解后取负对数相加，得到熵的链式法则，也推出 $B,Y$ 有限时式 (1) 的对称性。逐次细分时将式 (1) 的差相加即得信息链式法则，包括从 $B$ 的有限分组再细分到 $B$ 本身。
@@ -111,9 +141,10 @@ $$
 记 $C_j=(q_0,W_j)$，$u_j=H_R(a_j\mid C_j)$，下一字母的预测为 $R(\cdot\mid C_j)$。于是
 
 $$
-H_n(R)=\sum_{j=0}^{n-1}u_j,\qquad
-u_0=h_\star,\qquad
-u_{j+1}\le H_R(a_{j+1}\mid q_1,a_1,\ldots,a_j)=u_j.
+\begin{aligned}
+H_n(R)&=\sum_{j=0}^{n-1}u_j,\qquad u_0=h_\star,\\
+u_{j+1}&\le H_R(a_{j+1}\mid q_1,a_1,\ldots,a_j)=u_j.
+\end{aligned}
 $$
 
 短记录（$j=0$ 时仅为 $q_1$）由 $C_{j+1}$ 决定，末个等号来自平稳性。对单调有界序列取 Cesàro 平均，得 $u_j\downarrow h(R)$。又因 $C_j$ 决定 $q_j$，而已知 $q_j$ 的单边条件律固定，
@@ -126,9 +157,10 @@ $$
 每个合法诊断柱集都有正质量。计算 $R_n$ 相对于诊断律的比值时初始 $\mu$ 消去。在 $R$ 下，诊断转移概率乘积的负对数期望由各时刻的边律给出，等于 $nh_\star$。$R$ 自身相应的期望为 $H_n(R)\le n\log64$。所以对数比可积，且
 
 $$
-D_n(R)=\sum_{j<n}d_j=nh_\star-H_n(R),\qquad
-0\le D_n(R)\le(n-1)h_\star\quad(n\ge1).
-\tag{3}
+\begin{aligned}
+D_n(R)&=\sum_{j<n}d_j=nh_\star-H_n(R),\\
+0&\le D_n(R)\le(n-1)h_\star\quad(n\ge1).
+\end{aligned}\tag{3}
 $$
 
 上界等号当且仅当从第一个字母之后直至第 $n$ 个字母的每次预测几乎处处都确定。按 $L$ 取一条边，之后永远沿它和逆边交替行走，由反向对称性得平稳律，对所有 $n$ 同时达到上界。下界等号要求长度小于 $n$ 的每个正质量前缀都按诊断行预测，相乘即得 $R_n=P_{\star,n}$。反之该等式也使散度为零。$n=1$ 时两界相同。$n=0$ 时熵与散度均为零。
@@ -138,13 +170,15 @@ $d_j$ 从零单调不减地趋于 $h_\star-h(R)$，式 (3) 中从 $n=1$ 起的�
 **由全部过去预测。** 在双向延拓上，记 $U_j$ 为给定从 $q_{-j}$ 到 $q_0$ 的记录后对尚未执行的 $a_0$ 的预测行，$U_\infty$ 的条件为所有这些记录共同生成的 $\sigma$ 代数。则
 
 $$
-h(R)=\mathbb E_R H(U_\infty),\qquad
-h_\star-h(R)=\mathbb E_R D(U_\infty\Vert K_\star(q_0,\cdot)).
+\begin{aligned}
+h(R)&=\mathbb E_R H(U_\infty),\\
+h_\star-h(R)&=\mathbb E_R D(U_\infty\Vert K_\star(q_0,\cdot)).
+\end{aligned}
 $$
 
 事实上，对 $U_j$ 的任一分量 $X_j$，当 $k\ge j$ 时，把 $X_k$ 按较短记录取条件均值得 $X_j$。所以 $\mathbb E(X_k-X_j)^2=\mathbb E X_k^2-\mathbb E X_j^2$，二阶矩递增且至多为一。各分量的 $L^2$ 极限仍非负且和为一，组成概率行。在每个有限过去事件上，其积分与相应字母的指示量积分相同。由单调类定理可推广到生成的 $\sigma$ 代数，从而识别出 $U_\infty$。熵在紧的有限维概率单纯形上一致连续且有界，行误差超过任意固定正数的概率趋于零，故熵的期望也收敛。由平稳性 $\mathbb E H(U_j)=u_j$。如式 (1) 对给定 $q_0$ 的交叉熵取平均得 $h_\star$。因此零熵率恰好对应于给定包括当前状态在内的全部过去后预测几乎处处确定，最大熵率恰好对应于几乎处处按 $K_\star$ 预测。
 
-## 4. 有限窗口能确定多少？
+**4. 有限窗口能确定多少？**
 
 下面给出也适用于其他观测量的加强形式。固定 $m\ge1$ 及一个可实现的完整 $m$ 步记录律 $B_m$，例如 $P_{\star,m}$ 或 $P_m$。长度为 $m-1$ 的前缀与平移后的后缀有同一分布，记为 $B_{m-1}$，零步记录就是一个状态。固定 $B_m$ 后熵率取值恰为
 
@@ -161,9 +195,9 @@ $$
 
 圈和相位合成可数变量 $J$，给定 $J$ 即确定路径。对其任意有限取值子集 $S$，在 $S$ 上透露具体值，其余合成另一个符号。由链式法则，$H_n$ 至多为 $\log(|S|+1)+\Pr(J\notin S)n\log64$，因为只有合并的符号还可能留下不确定性。除以 $n$，先令 $n$ 趋于无穷，再穷尽 $J$，即得零熵率，无须圈或相位的熵有限。将两个平稳律混合，给定二元选择变量时条件词熵是两者的加权平均。去掉此条件由式 (1) 至多增加 $\log2$，且不会减少。因此熵率随混合权重线性变化，式 (4) 得证，也包括 $b_m=0$ 的情形。
 
-**可以指定首次分歧的长度。** 对诊断窗口，$b_m=h_\star$。在上述图的任一顶点，更长一步的窗口配对一条入边和一条出边。其联合质量构成以两侧边质量为边际的表。反过来，任取这样的一组表，总质量为一，且在以 $m$ 步记录为顶点的图上形成平衡的 $(m+1)$ 步记录律，因为在每个这样的记录处两侧边际均为 $B_m$。故可再次使用周期构造。诊断律在每个正质量顶点的表项等于入边质量乘以出边质量再除以顶点质量。逆步允许所有合法前驱，诊断律在所有合法记录上为正，因而至少有两条正入边和两条正出边。选出二乘二子表，在一条对角线上各加 $\varepsilon$，另一条上各减 $\varepsilon$，取正的 $\varepsilon$ 小于两个被减项。这保持两侧边际而改变 $(m+1)$ 步窗口。因此有连续统多个零熵率律能在前 $m$ 步一致，在第 $m+1$ 步就出现分歧。将其中任一个与诊断律混合，可在保持首次分歧长度的同时实现每个小于上界的熵率。能在所有长度上一致的只有诊断律本身。
+**可以指定首次分歧的长度。** 对诊断窗口，$b_m=h_\star$。在上述图的任一顶点，更长一步的窗口配对一条入边和一条出边。其联合质量构成以两侧边质量为边际的表。反过来，任取这样的一组表，总质量为一，且在以 $m$ 步记录为顶点的图上形成平衡的 $(m+1)$ 步记录律，因为在每个这样的记录处两侧边际均为 $B_m$。故可再次使用周期构造。诊断律在每个正质量顶点的表项等于入边质量乘以出边质量再除以顶点质量。逆步允许所有合法前驱，诊断律在所有合法记录上为正，因而至少有两条正入边和两条正出边。选出二乘二子表，在一条对角线上各加 $\varepsilon$，另一条上各减 $\varepsilon$，取正的 $\varepsilon$ 严格小于两个被减项中的较小者。这保持两侧边际而改变 $(m+1)$ 步窗口。因此有连续统多个零熵率律能在前 $m$ 步一致，在第 $m+1$ 步就出现分歧。将其中任一个与诊断律混合，可在保持首次分歧长度的同时实现每个小于上界的熵率。能在所有长度上一致的只有诊断律本身。
 
-## 5. 无穷历史
+**5. 无穷历史**
 
 在一般观测空间上，将相对熵定义为所有有限可测分划上散度的上确界。在可数空间这与第 3 节一致。分组给出一个方向，逐步分离更多单点给出另一方向，因为余组负贡献的绝对值至多为它在第二个分布下的质量。全历史上任一方向的散度都是有限记录散度的单调极限。事实上，以两种概率之和度量对称差，每个可测事件都可由依赖有限区间的事件逼近。可逼近集族包含柱集代数，对补集和可数并封闭，后者只须先选有限子并使遗漏质量任意小。同时逼近有限分划的各项，依次去掉重叠并把余集归入最后一项，由并集界知误差趋于零。由平稳性把共同区间平移至原点。有限表上散度下半连续，因为 $x\log(x/y)$ 在 $x,y>0$ 时连续，$x$ 趋于正值而 $y\to0$ 时趋于无穷，二者趋于零时有下界 $x-y$，在 $x=0,y>0$ 处连续延拓。结合分组即得所称极限。特别地，对每个 $R\ne P_\star$，式 (3) 中的 $D_n(R)$ 线性发散。
 
@@ -179,21 +213,24 @@ $$
 任意 $R$ 限制在 $\mathcal G$ 上都给出平稳次概率。对上述平均取此限制下的积分，由有界收敛得到每个前缀处的诊断预测等式。因此初始质量 $\nu(q)=R(\mathcal G,q_0=q)$ 通过逐步相乘决定此限制。令 $f(q)=\nu(q)/\mu(q)\in[0,1]$。由 $\nu$ 不变和 $L$ 反向对称得 $f(q)=\sum_a K_\star(q,a) f(M_aq)$。于是
 
 $$
-\sum_{q,a}L(q,a)(f(q)-f(M_aq))^2
-=2\sum_q\mu(q) f(q)^2-2\sum_q\mu(q) f(q)^2=0 .
+\begin{aligned}
+&\sum_{q,a}L(q,a)(f(q)-f(M_aq))^2\\
+&=2\sum_q\mu(q) f(q)^2-2\sum_q\mu(q) f(q)^2=0 .
+\end{aligned}
 $$
 
 故 $f$ 沿合法边为常数。在单向柱集上成立的等式因而也适用于平移后的区间，得到
 
 $$
-R|_{\mathcal G}=f(q_0)P_\star,\qquad R|_{\mathcal G^c}\perp P_\star,\qquad
-D(P_\star\Vert R)=\sum_q\mu(q)\log(1/f(q)).
-\tag{5}
+\begin{aligned}
+R|_{\mathcal G}&=f(q_0)P_\star,\qquad R|_{\mathcal G^c}\perp P_\star,\\
+D(P_\star\Vert R)&=\sum_q\mu(q)\log(1/f(q)).
+\end{aligned}\tag{5}
 $$
 
 最后一式用 $\mathcal G^c$ 和 $\mathcal G\cap\{q_0=q\}$ 分划。每个双方质量都为正的格子内归一化后两律一致，故再用任一有限分划细分也不增加该可数表的散度。分离有限多个格子给出反向界。$f=0$ 的项取 $+\infty$。因此 $R\ll P_\star$ 结合固定初始边际强制 $R=P_\star$，相互奇异则要求且只要求 $f$ 处处为零。例如第 3 节的交替律集中在可数多条诊断概率为零的路径上。因为在同一状态处互逆地址有相同重叠值与合法性，单个诊断字母概率至多为 $1/2$。将交替律与权重为 $0<t<1$ 的诊断律混合得到 $f=t$，正向散度无穷而反向散度为有限的 $-\log t$。
 
-## 6. 保持同一标记带来的信息量
+**6. 保持同一标记带来的信息量**
 
 在持续制备下，给定 $q_0$ 和 $\ell$ 后词概率是逐步转移概率的乘积。由链式法则和带标记过程的平稳性，
 
@@ -201,25 +238,28 @@ $$
 H_P(W_n\mid q_0,\ell)=nh_c .
 $$
 
-同一倾斜值 $z$ 的各标签给出相同乘积。事实上，对这些标签 $p_\ell/B_\ell=\sum_s A_s s^z$ 相同，故 $\Pi(q,\ell)/p_\ell$ 也相同。记 $p(z)=\sum_{\ell:z_\ell=z}p_\ell$。给定该类时，观测 $q_0$ 和任意词后各标签的条件质量仍为 $p_\ell/p(z)$，由柱集上的一致性知观察整个历史后也如此。具体地，合法前缀的后验由 $\pi_{q_0}(\ell)$ 乘以第 2 节的转移概率乘积，再除以这些乘积按初始后验所取的加权和得到。每个有限前缀后所有标签仍有正概率。在类总质量固定时，类内重新分配正质量，只需将各 $B_\ell$ 乘以新旧先验之比，两边际即仍成立。由唯一性和重新归一化，观测律不变。
+同一倾斜值 $z$ 的各标签给出相同乘积。事实上，对这些标签 $p_\ell/B_\ell=\sum_s A_s s^z$ 相同，故 $\Pi(q,\ell)/p_\ell$ 也相同。记 $p(z)=\sum_{\ell:z_\ell=z}p_\ell$。给定该类时，观测 $q_0$ 和任意词后各标签的条件质量仍为 $p_\ell/p(z)$，由柱集上的一致性知观察整个历史后也如此。具体地，合法前缀的后验由 $\pi_{q_0}(\ell)$ 乘以第 2 节的转移概率乘积，再除以这些乘积按初始后验所取的加权和得到。每个有限前缀后所有标签仍有正概率。在各类总质量固定时，把出现项先验从 $p$ 改为逐项为正的 $p'$。保持 $A_s$ 不变，令 $B'_\ell=B_\ell p'_\ell/p_\ell$。每列之和变为 $p'_\ell$，而同一类内 $B_\ell/p_\ell$ 相同，所以每行中该类的贡献不变。所得阵列满足边际 $r$ 和 $p'$。由唯一性和重新归一化，观测律不变。
 
 取 $I_0=0$，由式 (1)、(3) 得
 
 $$
 \begin{aligned}
-I_n&=I_P(\ell;W_n\mid q_0)=I_P(Z;W_n\mid q_0)=H_n(P)-nh_c,\\
-g&=I_1=h_\star-h_c
-=\sum_{q,\ell}\Pi(q,\ell)D(K_{z_\ell}(q,\cdot)\Vert K_\star(q,\cdot)),\\
-D_n(P)&=ng-I_n,\qquad I_{j+1}-I_j=u_j(P)-h_c=I_P(Z;a_j\mid C_j).
+I_n&=I_P(\ell;W_n\mid q_0)=I_P(Z;W_n\mid q_0)\\
+&=H_n(P)-nh_c,\\
+g&=I_1=h_\star-h_c\\
+&=\sum_{q,\ell}\Pi(q,\ell)D(K_{z_\ell}(q,\cdot)\Vert K_\star(q,\cdot)),\\
+D_n(P)&=ng-I_n,\\
+I_{j+1}-I_j&=u_j(P)-h_c=I_P(Z;a_j\mid C_j).
 \end{aligned}\tag{6}
 $$
 
 由式 (1) 该散度加权和在 $[0,\log64]$ 内。对倾斜值的有限子集 $S$，用 $Z_S$ 区分 $S$ 中各值并将其余合并。由式 (1)、有限输出的对称性与信息链式法则，
 
 $$
-0\le I_n\le H(Z_S\mid q_0)+\Pr(Z\notin S)n\log64
-\le\log(|S|+1)+\Pr(Z\notin S)n\log64 .
-\tag{7}
+\begin{aligned}
+0\le I_n&\le H(Z_S\mid q_0)+\Pr(Z\notin S)n\log64\\
+&\le\log(|S|+1)+\Pr(Z\notin S)n\log64 .
+\end{aligned}\tag{7}
 $$
 
 只有合并的格子还可能提供额外信息，其平均权重就是无条件尾概率。除以 $n$ 后先令 $n$ 趋于无穷，再穷尽倾斜值，得 $I_n=o(n)$，故 $h(P)=h_c$，特别地 $u_j(P)\downarrow h_c$。第一个上界取 $n=1$，只单列一个倾斜值 $z_0$，得到
@@ -230,9 +270,9 @@ $$
 
 其中 $H_{\rm bin}(x)=H((x,1-x))$，并用了条件化不增加二元熵。以一个标签上的点质量为主，混入权重 $\epsilon\downarrow0$ 的全支撑先验，每次重新校准。此时 $\delta\to0$，上界趋于零，完全无须假定缩放连续。
 
-### 每种有限记忆长度都有严格损失
+**每种有限记忆长度都有严格损失**
 
-采用[持续倾斜参数识别定理第 2 至 4 节和第 6 节](https://github.com/the-omega-institute/trureturing-books/blob/8bbf63b089a513fe8d80913a1581bc54f1d073d3/books/omega-unification/en/appendix-h-native-return-observer.md)中的行几何。在任意 $q$ 及固定 $b$ 处，有理向量 $qb\bar q$ 长度为 $\sqrt3$，至少有两个非零坐标。从各非零坐标的相反符号开始，依次翻转一个符号，点积严格递增。有两个非零坐标时最大值至多为 $\sqrt6<3$，有三个时四种选择至多去掉最后一种。故至少留下三个不同的合法重叠值。取不同的 $s,t$，两槽概率之比随因子 $(s/t)^z$ 严格变化。因此式 (6) 给出 $g>0$。任取达到最大合法重叠值 $s_+$ 的槽，其概率为
+采用[带符号回返观测定理第 2 至 4 节和第 6 节](appendix-h-native-return-observer.md#thm-ou-apph-native-return-observer)中的行几何。在任意 $q$ 及固定 $b$ 处，有理向量 $qb\bar q$ 长度为 $\sqrt3$，至少有两个非零坐标。从各非零坐标的相反符号开始，依次翻转一个符号，点积严格递增。有两个非零坐标时最大值至多为 $\sqrt6<3$，有三个时四种选择至多去掉最后一种。故至少留下三个不同的合法重叠值。取不同的 $s,t$，两槽概率之比随因子 $(s/t)^z$ 严格变化。因此式 (6) 给出 $g>0$。任取达到最大合法重叠值 $s_+$ 的槽，其概率为
 
 $$
 \left(\sum_{a\ {\rm legal}}\frac{w(s_a)}{w(s_+)}
@@ -251,9 +291,10 @@ $$
 于是 $d_j(P)$ 严格递增至 $g$，而 $I_{j+1}-I_j$ 始终为正且严格递减至零。特别地，
 
 $$
-0<D_2(P)=d_1(P)<g,\qquad
-(n-1)D_2(P)\le D_n(P)<(n-1)g\quad(n\ge2).
-\tag{9}
+\begin{aligned}
+&0<D_2(P)=d_1(P)<g,\\
+&(n-1)D_2(P)\le D_n(P)<(n-1)g\quad(n\ge2).
+\end{aligned}\tag{9}
 $$
 
 下界只在两步时取等号。取平均可知从 $n=2$ 起的 $D_n(P)/(n-1)$ 和从 $n=1$ 起的 $D_n(P)/n$ 都严格递增至 $g$。
@@ -276,11 +317,11 @@ $$
 
 $g=0$ 的充要条件是每个正质量状态的后验支撑上各条件行都相同。若用同一缩放方法扩展到任意非空支撑集和有限倾斜值，由两槽概率比知这等价于只有一个有效倾斜值。此时（包括零增益）直接代入并用唯一性得 $T_{s\ell}=r_sp_\ell$，$w(s)$ 正比于 $F(s)s^{-z_0}$。于是 $P=P_\star$，式 (6) 的信息量与差额均为零。只要有两个不同的受支持倾斜值，式 (8) 就成立，无须无界性。实际制备下每个合法有限记录在两律下都有正质量，故分布有别仍不能保证有限观测无误判。
 
-### 修正项的极限
+**修正项的极限**
 
 对实际的 $p,\kappa$，前引带符号返回观测定理适用于每个 $q$。该文第 2 节使用的不变律正是本文第 2 节的两个条件制备所给出的不变律。固定转移核，在平稳起点下，最后一次访问 $q$ 分别发生于各非负时刻的事件互斥且等概率，故概率都为零。给定正质量初态 $q$ 就几乎必然无穷多次返回 $q$，中途不重置，也不把 $-q$ 算作返回。给定转移核，首返词串接后概率相乘，所以各次游程独立同分布，首字母按该行抽样。由该文第 3、4 节，经验行几乎必然识别出类别。倾斜行的 $\log(K_z/w)$ 是 $\log s$ 的斜率为 $z$ 的仿射函数。对诊断行，由缩放方程知变化部分为 $\log\sum_\ell B_\ell s^{z_\ell}$。在三个递增重叠值处，中间重叠值对应的点严格低于连接两端的弦线，因为对两端各项归一化所得的向量应用加权算术几何平均不等式时，倾斜值不同使两向量不等。该定理给出随已完成游程数增加而最终判对的可测判决。
 
-截至第 $n$ 步，以已完成的游程数作判决，尚未完成一次时任取默认值。给定每个源点和核，此计数几乎必然趋于无穷。在每个源点用 $\pi_q$ 混合持续类别，再按 $\mu$ 混合源点，可数个条件失败概率都是零，故总失败概率为零。极限类别在单向历史上区分 $P$ 与 $P_\star$，因而也在双向历史上区分它们。两律相互奇异，双向散度均无穷。判为持续制备的事件在 $P$ 下概率趋于一，在 $P_\star$ 下趋于零，故有限窗口的全变差距离 $\sup_A|P_n(A)-P_{\star,n}(A)|$ 趋于一。这里使用了地址记录，尽管在每个给定源点两律的[带符号返回时累积弱输运](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-return-haar.md#L47-L60)都弱收敛到 Haar 概率。
+截至第 $n$ 步，以已完成的游程数作判决，尚未完成一次时任取默认值。给定每个源点和核，此计数几乎必然趋于无穷。在每个源点用 $\pi_q$ 混合持续类别，再按 $\mu$ 混合源点，可数个条件失败概率都是零，故总失败概率为零。极限类别在单向历史上区分 $P$ 与 $P_\star$，因而也在双向历史上区分它们。两律相互奇异，双向散度均无穷。判为持续制备的事件在 $P$ 下概率趋于一，在 $P_\star$ 下趋于零，故有限窗口的全变差距离 $\sup_A|P_n(A)-P_{\star,n}(A)|$ 趋于一。这里使用了地址记录，尽管在每个给定源点两律的[带符号回返时的累积弱输运](appendix-h-native-return-haar.md#thm-ou-apph-native-return-haar)都弱收敛到 Haar 概率。
 
 固定有限集 $S$，将判决分组，由 $C_n$ 估计 $Z_S$。由有界收敛，错误概率 $e_n$ 趋于零。附加二元错误指示量的熵代价至多为 $H_{\rm bin}(e_n)$。判对时真值确定，判错时剩余熵至多为 $\log(|S|+1)$。因此
 
@@ -292,13 +333,16 @@ $$
 
 这里实际上有 $H(\mu)<\infty$。由第 2 节的高度计数，对数高度的期望至多为常数乘以 $\sum_{h\ge1}h^{-2}\log h$。分解概率的负对数并对非负项求和得到可数联合熵链式法则。因此 $H(Z\mid q_0)\le H(Z)\le H(\mu)+H(Z\mid q_0)$，第一步用有限分组，第二步添入 $q_0$。所以修正项发散当且仅当**倾斜值的熵**无穷。例如从 $k=2$ 开始枚举不同倾斜值，按正比于 $1/(k\log^2 k)$ 的质量分配，再在类内分给每个标签正质量。积分比较给出总质量有限，而熵与 $\sum 1/(k\log k)$ 比较可知发散。无论何种情形，式 (7) 都保证次线性增长。
 
-## 7. 有限记录的反向比较
+**7. 有限记录的反向比较**
 
 对一般的 $R$，依第 3 节逐次按前缀分组，反向散度为 $j<n$ 时各 $D(K_\star(q_j,\cdot)\Vert R(\cdot\mid C_j))$ 在 $P_\star$ 下的均值之和。首次出现缺失的合法前缀时，前一步的预测已经给出无穷大，求和可以停止。即使支撑相同，和也可能无穷。对实际持续律令
 
 $$
-G(s)=\sum_\ell B_\ell s^{z_\ell},\qquad
-J=\sum_s r_s\log^+ G(s),\qquad \log^+ x=\max(0,\log x).
+\begin{aligned}
+G(s)&=\sum_\ell B_\ell s^{z_\ell},\\
+J&=\sum_s r_s\log^+ G(s),\\
+\log^+ x&=\max(0,\log x).
+\end{aligned}
 $$
 
 每个 $0<s<1$ 处函数值都有限。事实上，在达到的值上 $G=F/w$，而这些值可以任意接近一。令有理数 $u\downarrow0$，取 $q=(1-u^2+2ui)/(1+u^2)$ 和地址 $(b,b)$，其中 $b=i+j+k$。因不交换，这个地址移动 $q$，而重叠值趋于一。再用单调性即可。改变 $B$ 的归一化只会使 $\log^+G$ 改变至多一个常数。
@@ -306,8 +350,10 @@ $$
 **对每个 $n\ge2$，$D(P_{\star,n}\Vert P_n)$ 有限当且仅当 $J<\infty$。** 记 $k_a=K_\star(q,a)$。所有合法槽都有统一下界 $k_a\ge c_*>0$。由第 2 节引用的逐行计数，第零层最小权重为 $1/27$，正层为 $27^{-2m-1}$，两种情形均除以 $(400/3)3^{-6m}$，故可取 $c_*=1/3600$。取相反的符号可知每行都有一槽 $d$ 满足 $t=s_d(q)\le3/4$。固定归一化所用的 $\ell_0$，记 $z_0=z_{\ell_0}$。因 $G(s)\ge s^{z_0}$，有 $D_{z_0}\le\sum F$。故在合法槽上
 
 $$
-\pi_q(\ell_0)=\sum_a k_a s_a^{z_0}/G(s_a)\ge c_*2^{-z_0}/G(3/4),\qquad
-K_{z_0}(q,a)/k_a\ge 2^{-z_0}/G(s_a).
+\begin{aligned}
+\pi_q(\ell_0)&=\sum_a k_a s_a^{z_0}/G(s_a)\ge c_*2^{-z_0}/G(3/4),\\
+K_{z_0}(q,a)/k_a&\ge 2^{-z_0}/G(s_a).
+\end{aligned}
 $$
 
 在持续词概率中只保留这一项，反向对数似然比就有上界，为一个依赖 $n$ 的常数加上 $\sum_{i<n}\log^+G(s_{a_i}(q_i))$。当 $J<\infty$ 时该上界在诊断律下可积。
@@ -316,7 +362,7 @@ $$
 
 $$
 \begin{aligned}
-\sum_\ell\pi_q(\ell)K_{z_\ell}(q,a)K_{z_\ell}(q,d)
+&\sum_\ell\pi_q(\ell)K_{z_\ell}(q,a)K_{z_\ell}(q,d)\\
 &\le \sum_\ell\sqrt{\pi_q(\ell)K_{z_\ell}(q,a)\,\pi_q(\ell)K_{z_\ell}(q,d)}\\
 &=\sqrt{k_a k_d}\,\frac{G(\sqrt{st})}{\sqrt{G(s)G(t)}}
 \le C G(s)^{-1/2},
@@ -328,13 +374,15 @@ $$
 任意固定增益下两种情形都可实现。可先指定有限正 $B_\ell$ 使每个 $0<s<1$ 处都有 $G(s)<\infty$，取 $A_s=r_s/G(s)$，把所得列和作为 $p_\ell$。它们均为正且由行和可知总和为一。由缩放唯一性，校准结果只差归一化。$B$ 可和则 $J$ 有限。反之，取互异的可达值 $s_i\uparrow1$，选择互异标签 $\ell_i$，使倾斜值大到满足
 
 $$
-B_{\ell_i}=\exp(1/r_{s_i})s_i^{-z_{\ell_i}},\qquad
-B_{\ell_i}(s_i^2)^{z_{\ell_i}}\le2^{-i}.
+\begin{aligned}
+B_{\ell_i}&=\exp(1/r_{s_i})s_i^{-z_{\ell_i}},\\
+B_{\ell_i}(s_i^2)^{z_{\ell_i}}&\le2^{-i}.
+\end{aligned}
 $$
 
 倾斜值无上界保证选择可行。给余下标签正的可和系数。对每个固定 $0<s<1$，最终有 $s\le s_i^2$，故级数收敛，但 $r_{s_i}\log^+G(s_i)\ge1$。这就得到对全部合法记录有支撑、反向散度无穷而式 (3) 仍有限的制备。
 
-## 8. 变分规则选取哪种物质读数？
+**8. 变分规则选取哪种物质读数？**
 
 第 1 节的目标为 $\mathcal F(R)=\mathbb E_R V(q_0,a_0)-\lambda h(R)$。只要实观测量满足 $\sum L|V|<\infty$，即使无界，它对每个律的贡献也都恰为 $\sum LV$。于是
 
@@ -344,7 +392,7 @@ $$
 
 对有限记录，将 $n$ 步能量相加并用熵 $H_n$，由平稳性得相应差额 $\lambda D_n(R)$。第 3 节的等号条件证明了所述极小值和持续制备的差额。若只用能量，所有竞争者并列。
 
-在 [H.7.2–3 的第一条树边及谱响应](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-gauge-higgs-preparation.md)中，一条历史的 22 条指令给出六个格点和七条链路。前两步始终构成第一条键。在正半径下，其归一化输运对齐度为
+在 [H.7.2–3 的第一条树边及谱响应](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-box)中，一条历史的 22 条指令给出六个格点和七条链路。前两步始终构成第一条键。在正半径下，其归一化输运对齐度为
 
 $$
 X=\operatorname{Re}(v_{b_1}v_{b_0})
@@ -354,8 +402,10 @@ $$
 记 $f_z(q,b)=\sum_\alpha K_z(q,(\alpha,b))$，由第 6 节在中间状态处的分解，
 
 $$
-\Delta=P(X=1)-P_\star(X=1)=
-\sum_q\mu(q)\sum_b\operatorname{Var}_{\pi_q}(f_{z_\ell}(q,b))>0 .
+\begin{aligned}
+\Delta&=P(X=1)-P_\star(X=1)\\
+&=\sum_q\mu(q)\sum_b\operatorname{Var}_{\pi_q}(f_{z_\ell}(q,b))>0 .
+\end{aligned}
 $$
 
 严格正号来自 H.7.3 对右地址的具体计算。在 $(2+i+2j)/3$ 处，$b=++-$ 的最大重叠值为 $102/108$，全行最大值为 $106/108$。固定 $w$，该右地址的正概率沿无界倾斜值趋于零，因而有严格变化。同时反转左右地址符号保持行概率，故在出地址的右边际中反转符号使 $X$ 关于 $3/4$ 对称。两律均值都是 $3/4$，在 $1/2,2/3,5/6,1$ 处的质量差依次为 $\Delta,-\Delta,-\Delta,\Delta$。将两步的式 (3) 按两个极端值与其余值分组，得
@@ -372,10 +422,13 @@ $$
 0<\beta\le R_{\rm an}/2,\qquad 24(\log2)\beta^2<K R_{\rm an}^6.
 $$
 
-分别以实振幅 $u,v$ 乘两个端点的场列，固定其他场与所有链路。对所得对数迹 $F_M(u,v)$，取原点处的 $uv$ 系数或取 $\tfrac14\sum_{u,v=\pm1}uv F_M(u,v)$。由 H.7.3，这两种混合探针在每个背景上给出同一越阈事件。对每个正整数切片数 $M$ 以及精确演化 $M=\infty$，响应超过 $(11/12)\beta^4 K(1+2/M^2)$ 当且仅当 $X=1$。总体频率采用独立制备，每条持续历史重新抽一次标记并全程保留。先平均迹再取对数是另一种观测量。
+分别以实振幅 $u,v$ 乘两个端点的场列，固定其他场与所有链路。对所得对数迹 $F_M(u,v)$，取原点处的 $uv$ 系数或取 $\tfrac14\sum_{u,v=\pm1}uv F_M(u,v)$。由 H.7.3 的 [@thm-ou-apph-native-gauge-higgs-preparation]，这两种混合探针在每个背景上给出同一越阈事件。对每个正整数切片数 $M$ 以及精确演化 $M=\infty$，响应超过 $(11/12)\beta^4 K(1+2/M^2)$ 当且仅当 $X=1$。总体频率采用独立制备，每条持续历史重新抽一次标记并全程保留。先平均迹再取对数是另一种观测量。
 
 **延伸到有限块。** 多步代价可以直接区分这两个律。尽管如此，在同样的正熵奖励下，对任意固定 $m\ge1$，在 $P_m$ 下可积的 $C_m$ 的函数也不能使 $P$ 在具有 $L$ 的全部平稳竞争者中最优。在式 (4) 中取 $B_m=P_m$。最大熵率延拓保持该窗口的全部分布，故代价不变，熵率却增加 $u_{m-1}(P)-h_c=I_m-I_{m-1}>0$。这包括 $m=22$ 时上述格盒的可积读数。此比较并未给出改变代价后的一般最优律。若限制为持续提升，或能量读到隐藏标记，或引入无界记忆、其他动力学场或不同的计数测度，均须另作比较。
+:::
 
-[第 15 章第 15.1–2 节](https://github.com/the-omega-institute/trureturing-books/blob/5e02313844fbba877fe22e7cad828a048af0c504/books/omega-unification/en/ch15-unified-verdict-and-open-roadmap.md#L1-L75)追问共同配分函数如何决定联合权重。这里预先指定了 $L$，给出边际和增益后，缩放才确定相对权重。形式规则为此 $L$ 选出一种历史律，仍须从物理上导出边流、先验、增益、分块、嵌入、半径、尺度和真空的选择。熵率差度量每条指令的 Shannon 信息，不给出熵产生、热量、温度校准、经过时间下的分布或仪器保证。这些结论是模型内的书面证明，未声称已有相匹配的内核验证。
+## 共同作用量还须确定什么？ {#sec-ou-apph-native-entropy-scope}
+
+[第 15.2 节](ch15-unified-verdict-and-open-roadmap.md#ou-ch15-native-entropy-selection)追问共同配分函数如何决定联合权重。这里预先指定了 $L$，给出边际和增益后，缩放才确定相对权重。形式规则为此 $L$ 选出一种历史律，仍须从物理上导出边流、先验、增益、分块、嵌入、半径、尺度和真空的选择。熵率差度量每条指令的 Shannon 信息，不给出熵产生、热量、温度校准、经过时间下的分布或仪器保证。这些结论是模型内的书面证明，未声称已有相匹配的内核验证。
 
 现状仍为 **4/4 项有 MODEL 见证，0/4 项完成第一性原理推导**。无事后拟合的共同作用量仍须确定规范耦合与重阈值匹配、绝对尺度、Higgs 质量和电弱层级。它须恰好选出三代手征粒子，给出严格局域、规范不变的四维相互作用测度及无倍增子的连续极限。同一真空中可迁移的味动力学须控制重扇区反馈、轻子与中微子混合以及保护质子的质量维数为六的算符的紫外系数。Lorentz 协变的连续极限须给出无质量自旋二、Newton 归一化，并在控制电弱势和截断依赖的同时非循环地导出微小正宇宙学常数。

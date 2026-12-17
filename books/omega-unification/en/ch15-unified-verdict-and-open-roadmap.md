@@ -73,6 +73,21 @@ At finite slice counts the matching order determines the detour coefficient. It 
 
 At every rational starting point we can choose three distinct legal overlaps $s$. Let $R(a)$ be the limiting frequency of the corresponding address $a$ and use the common weight $w(s)$ calibrated by the given prior and gain. Plot $\log(R(a)/w(s))$ against $\log s$. Persistence gives a straight line of slope $z_\ell=\kappa|\gamma_\ell|$. For the diagnostic the middle point lies strictly below the chord. The [observation theorem at signed returns](appendix-h-native-return-observer.md#thm-ou-apph-native-return-observer) uses this distinction to separate the laws. No finite record certifies the decision without error. Even an infinite history cannot resolve signs or multiplicity slots at the same absolute ordinate. One path reveals one class draw, so the population frequency of matter responses above still calls for independent preparations. Distinguishing two prescribed laws leaves their physical selection open.
 
+<a id="ou-ch15-native-entropy-selection"></a>
+
+**Which joint weights does a reward for path entropy select?** The two preparations share a Haar limit, yet their address records distinguish them. Now use that record in the selection rule. Fix the signed, addressed one-edge law $L(q,a)$ of H.7.1 at instruction epochs, with source marginal $\mu$. Let $R$ range over all stationary legal history laws with that edge law. Take a real one-instruction energy $V(q,a)$ with $\sum L|V|<\infty$ and fix $0<\lambda<\infty$. Using natural logarithms, put
+
+$$
+\begin{aligned}
+h(R)&=\lim_{n\to\infty}\frac{H_R(a_0,\ldots,a_{n-1}\mid q_0)}{n},\\
+\mathcal F(R)&=\mathbb E_R V(q_0,a_0)-\lambda h(R).
+\end{aligned}
+$$
+
+The mean energy is always $\sum LV$. Given the current state, consulting the past can only reduce the conditional entropy of the next address or leave it unchanged. Maximal rate requires every positive-probability prefix to predict the current row $L(q,a)/\mu(q)$. Hence **the diagnostic is the unique minimizing observed law**. By the [native path entropy theorem](appendix-h-native-path-entropy-selection.md#thm-ou-apph-native-path-entropy-selection), persistence raises the objective by exactly $\lambda I(\kappa|\gamma_\ell|;a_0\mid q_0)>0$, with information computed under the joint preparation of H.7.1. The rule selects the lower probability of perfect alignment and, under the threshold conditions above, the lower crossing frequency.
+
+Agreement with the diagnostic on any one prescribed finite window still permits a stationary extension of rate zero. Conversely, we can match any finite window of the persistent law, including the $22$ instructions preparing the whole box, while strictly increasing the entropy rate. Even replacing the cost by a function of that window integrable under persistence cannot make persistence optimal among these competitors with the same positive entropy reward. For Question 1 this delimits the proposed rule. A common action seeing the hidden mark or additional fields, using unbounded memory or restricting the admissible preparations would require a separate comparison. This Shannon information gives no temperature calibration. The flow, prior, gain and vacuum still need physical justification.
+
 ### 15.2.1 The Arithmetic-Clock vs Flavor-Weight Tension
 
 On the three-window candidates, a single probability distribution for the arithmetic times and the reference flavor stationary condition can match the first four times exactly. Requiring the first five to match the 31-bit dyadic bins excludes every scale. Reweighting by the 19-site neutral-shell resolvent trace makes it possible to match the first five times and the reference flavor stationary condition. The infimum of the sixth-time shift is then about $1.33015563912\times10^{-8}$. At the benchmark common scale, with the first five reference times and the sixth reference time shifted by $+1.360900010\times10^{-8}$ as inputs, 44-bit input bins suffice to pin the seventh-time 35-bit code to `32071996606`, which is $4{,}130$ bins above the reference. [@def-ou-ch12-shared-clock] · [Chapter 12, §§12.1–12.2](ch12-shared-arithmetic-clock.md#122-the-held-out-seventh-time-35-bit-code-and-44-bit-input-precision)

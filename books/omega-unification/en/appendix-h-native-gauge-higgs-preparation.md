@@ -549,6 +549,8 @@ The spatial links of H.7.2 do not use this tangent transport.
 
 **When does persistence first become visible?** Take any legal address $a$ from $q$ to $x$ and return immediately by its inverse. The first step has the same probability under both preparations. Put $f_\ell=K_{z_\ell}(x,a^{-1})$. Reversibility at each mark gives a strictly positive excess $\mu(x)\operatorname{Var}_{\pi_x}(f_\ell)/\mu(q)$ in the probability of the two steps under persistence. Yet their left factors multiply to the identity. The [observation theorem at signed returns](appendix-h-native-return-observer.md#thm-ou-apph-native-return-observer) proves this strict inequality and shows how the initial addresses of excursions along one history identify the retained effective tilt almost surely.
 
+**Which preparation leaves more uncertainty about the next step?** Given just the current spinor, both laws predict the same address distribution. With a retained mark, earlier addresses update its posterior and improve prediction. The [path entropy theorem](appendix-h-native-path-entropy-selection.md#thm-ou-apph-native-path-entropy-selection) fixes the entire addressed flow $L$ at instruction epochs. Among all compatible stationary histories, the diagnostic alone maximizes the conditional path entropy rate. The rate lost under persistence is exactly $I(\kappa|\gamma_\ell|;a_0\mid q_0)>0$. The maximizing law therefore gives the lower probability of perfect alignment in H.7.3.
+
 ## H.7.6 Boundaries of the test and physical inputs {#sec-ou-apph-native-scope}
 
 The [boundaries of H.6.7](appendix-h-h16-spectral-higgs.md#sec-ou-apph-h16-spectral-scope) apply here.

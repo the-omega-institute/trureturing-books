@@ -549,6 +549,8 @@ H.7.2 的空间链路不使用这项切向输运。
 
 **在哪一步能读出标记的持续性？** 从 $q$ 沿任一合法地址 $a$ 到 $x$，随即沿逆地址返回。两种制备走第一步的概率相同。设 $f_\ell=K_{z_\ell}(x,a^{-1})$，则由逐标记的逆行对称性，持续律走完这两步的概率比诊断律高出 $\mu(x)\operatorname{Var}_{\pi_x}(f_\ell)/\mu(q)$，且差值严格为正。两步都走完时，累积左因子却恰为单位元。[带符号回返的观测定理](appendix-h-native-return-observer.md#thm-ou-apph-native-return-observer)证明这一差值，并说明如何从同一条历史各段的首地址几乎必然识别所保留的有效倾斜参数。
 
+**哪种制备给下一步留下更多不确定性？** 单看当前旋子，两律对下一地址作出相同预测。若保留标记，过去的地址会更新对标记的后验，因而能改善预测。[路径熵率定理](appendix-h-native-path-entropy-selection.md#thm-ou-apph-native-path-entropy-selection)在指令时刻固定整个带地址边流 $L$。在所有相容的平稳历史律中，只有诊断律达到最大条件路径熵率。持续律的熵率差恰为 $I(\kappa|\gamma_\ell|;a_0\mid q_0)$，严格大于零。故按此准则选择的律在 H.7.3 中完全对齐的概率较低。
+
 ## H.7.6 判据的边界与物理输入 {#sec-ou-apph-native-scope}
 
 [H.6.7 的边界](appendix-h-h16-spectral-higgs.md#sec-ou-apph-h16-spectral-scope)在这里仍适用。
