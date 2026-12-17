@@ -710,7 +710,34 @@ Differentiate $F_{\theta,\beta}(t,r(t))=0$ twice. At contact $F_r=2r_0$ and $F_{
 The full proof is checked by the Lean kernel.
 :::
 
-For the smooth contact curve, stationary reference and zero-cutoff face level from the expansion above, $B_0(\lambda)$ is half this finite sum when $\lambda>s$. The sign at $\lambda=\lambda_*$ still requires evaluating the derivatives of the actual branches and certifying the resulting sum.
+For the smooth contact curve, stationary reference and zero-cutoff face level from the expansion above, $B_0(\lambda)$ is half this finite sum when $\lambda>s$. The necessary derivatives can be read from three Taylor polynomials.
+
+::: {.theorem #thm-app-m-nyman-cutoff-coefficient-series title="The cutoff coefficient from finite Taylor data" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff.actual_cutoff_quadratic_expansion_with_series"}
+Take the radial root $\rho$, its balanced depth $k$, and a fixed slope $\lambda>s$. Use the face level and polar data from the uniform cutoff expansion. Write $f_{ij}$ and $p_{ij}$ for the coefficients of $t^i(r-r_0)^j$ in the quadratic Taylor polynomials of the polar cutoff $F_{\theta,\beta}$ and weight $P$, with $r_0=\sqrt a$. For each $(\theta,\beta,z)$ form
+$$
+r_1=-\frac{f_{10}}{2r_0},\qquad
+r_2=-\frac{f_{20}+f_{11}r_1+r_1^2}{2r_0},\qquad
+I(\theta,\beta,z)=p_{20}+p_{11}r_1+p_{02}r_1^2+p_{01}r_2.
+$$
+Set
+$$
+L_2(\theta)=\frac{125}{216}I(\theta,\sqrt{1/3},3/5)+\frac18 I(\theta,\sqrt{1/3},1),
+\qquad R_2(x)=\frac{L_2(\arccos x)-L_2(-\arccos x)}{\sqrt{1-x^2}}.
+$$
+Then $B_0(\lambda)=\sum_{\sigma\in\{-,+\}}\omega_\sigma\bigl(R_2(-x_\sigma)+R_2(x_\sigma)\bigr)$, with the angular nodes and weights from [@thm-app-m-nyman-quadratic-rule].
+:::
+
+::: proof
+The fourth-degree expansion of the regularized profile gives the third-degree stationary gradient. At contact the depth Hessian is diagonal with entries $2H,2D$. Successive homogeneous corrections of degrees one, two and three give the stationary depth polynomials. Factoring the reference gap along the contact curve then gives the quadratic coefficients of the distance and the extended gap ratio. The two spatial averages give the polar coefficients and the centered face coefficients $a_{ij}$, with the face coordinate centered at $D/(H+D)$. The stationary face value has quadratic coefficient $a_{20}-a_{11}^2/(4(H+D))$. It supplies the level in the polar cutoff.
+
+At contact the separation is positive. The radical correction begins above degree two, so the weight uses the separation's quadratic Taylor polynomial. Substitution of $r=r_0+r_1t+r_2t^2$ into the cutoff gives the two radius coefficients and yields $I=J/2$ in the weight. The inner rule uses the $\beta^2$ moment $1/3$ and the three radial moments $1/3,1/4,1/5$ of $z^2,z^3,z^4$. The stated nodes reproduce all four moments, so the angular sum gives the coefficient. The full proof is checked by the Lean kernel.
+:::
+
+The formula gives the coefficient for the expansion along the fixed above-contact ray, including the cancelling ray.
+
+::: {.problem #prob-app-m-nyman-cancelling-cutoff-bound title="The quadratic coefficient bound on the cancelling ray"}
+Certify the finite sum in [@thm-app-m-nyman-cutoff-coefficient-series] to decide whether $95<B_0(\lambda_*)<96$, where $\lambda_*$ is the slope that cancels the linear term.
+:::
 
 ## The deficit before saturation
 

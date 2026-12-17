@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "295bd4913c206f5186812a52bd0dc70f5ef8cd07",
-  "pinned_at": "2026-12-17T12:20:02Z",
+  "commit": "6c5b302f6e395a916d3c7247b8cac6692a4f570b",
+  "pinned_at": "2026-12-17T17:28:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3721,9 +3721,22 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SecondVariation.QuadraticCutoff.actual_cutoff_quadratic_expansion",
       "kind": "theorem",
-      "statement_id": "sha256:e5dd4c170fe643d4e60f484e7122e2235aae8a9fa6b9ea5ccdfc5e4d161d6c0d",
-      "line": 205,
+      "statement_id": "sha256:cead0df73fab8d7a0f26c399828b289851ed48f869ac69e4a58aed067a2ebdc1",
+      "line": 598,
       "signature": "theorem actual_cutoff_quadratic_expansion : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff.actual_cutoff_quadratic_expansion_with_series": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/QuadraticCutoff",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SecondVariation.QuadraticCutoff.actual_cutoff_quadratic_expansion_with_series",
+      "kind": "theorem",
+      "statement_id": "sha256:cead0df73fab8d7a0f26c399828b289851ed48f869ac69e4a58aed067a2ebdc1",
+      "line": 206,
+      "signature": "theorem actual_cutoff_quadratic_expansion_with_series : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
