@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Extending observations of the same plateau through lag $722$ rules out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding the word gives a local occupancy constraint that conflicts with the nonnegativity of two cyclic convolution norms. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Extending observations of the same plateau through lag $721$ rules out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding reduces the autocorrelation constraints to a finite test of local occupancies. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -123,7 +123,72 @@ $$
 | 184, 368, 370, 485, 610, 729 | 366965, 68337, 119151, 2395, 13085, 35846 | 750000 | 31250000 | -33904719 |
 | 186, 188, 382, 519, 521, 729 | 238025, 69399, 130601, 52496, 10934, 65886 | 500000 | 28000000 | -28276346 |
 
-To reproduce the last column, sum the $1458$ integer products for each $C_k(s)$, $0\le s\le6$, use $C_k(P+s)=(-1)^kC_k(s)$, and take the largest of the seven rational values defining $V$. In each row $\lfloor V\rfloor+1$ plus the upper cap is strictly negative. Therefore $b_0a_0+1000000a_1$ must exceed that cap, giving the two stated inequalities. The existence of a length-$1458$ realization through lag $721$ remains open.
+To reproduce the last column, sum the $1458$ integer products for each $C_k(s)$, $0\le s\le6$, use $C_k(P+s)=(-1)^kC_k(s)$, and take the largest of the seven rational values defining $V$. In each row $\lfloor V\rfloor+1$ plus the upper cap is strictly negative. Therefore $b_0a_0+1000000a_1$ must exceed that cap, giving the two stated inequalities.
+
+## Local occupancy bounds exclude length 1458 at lag 721 {#sec-waist-lag-721-interval-obstruction}
+
+**ARGUED.** Observations through lag $721$ rule out a length-$1458$ binary word. With fifteen missing lags, the same weight calculation gives $-840\le\Delta_c\le15c$. The cases $c=0,1$ violate the lower bound. For $3\le c\le673$, $\Delta_c-15c=c(1331-c)-2912$ is concave and positive at both endpoints. Hence $w=58$, and the folded sequence $n$ has entries in $\{0,1,2\}$ and mass $58$ on the cycle of length $729$. At every circular distance at least eight, $F$ equals four since $P-8=721$. In fact the following proof needs only $F\le4$ at those distances. The total at the near lags satisfies
+
+$$
+K=\sum_{d=-7}^7 F(d)\ \ge\ 58^2-714\cdot4=508.
+$$
+
+On the cycle, or on any line interval of length at least eight, let $Q_i$ be the mass within seven steps of site $i$ in that domain and $r_i$ the largest mass of an eight-site window containing $i$. Set $e_i=Q_i-r_i$. Sort the $Q_i$ copies of sites by coordinate, repeating each site according to its entry. Two ranks differing by at least $r_i$ must be at distance at least eight. If their distance were smaller, the whole span would extend to an eight-site window within the neighborhood, containing $i$, with at least $r_i+1$ copies. Thus at least $e_i(e_i+1)/2$ pairs in this neighborhood have distance $8,\ldots,14$. For a pair at distance $d$ the possible centers are at most $15-d$ consecutive sites and fit in an eight-site window. If all such windows have mass at most $b$, the total center weight is at most $\min(b,2(15-d))$. Write $p_d$ for the number of copy pairs at distance $d$ in the domain, each counted once, and let $T$ be any upper bound on $\sum_{d=8}^{14}p_d\min(b,2(15-d))$. Summing the rank count with weight $n_i$ gives $\sum_i n_i e_i(e_i+1)/2\le T$. For integer $e\ge0$, both $e\le e(e+1)/2$ and $2e\le1+e(e+1)/2$ hold. With domain mass $N$ this yields
+
+$$
+\sum_i n_i e_i\le\min\bigl(T,\lfloor(N+T)/2\rfloor\bigr).
+$$
+
+Let $M$ be the maximum cyclic eight-site mass. If $M\le6$, use the bound on the full cycle with $b=6$ and $p_d=F(d)\le4$. It gives $T=144$ as an upper bound and thus $K=\sum_i n_i Q_i\le6\cdot58+101=449$. For $7\le M\le16$, rotate a maximizing window $X$ to sites $0,\ldots,7$. Its complement $E=[8,728]$ is a line of mass $N=58-M$. A path between its ends through $X$ has length at least nine, so near pairs in $E$ use ordinary line distances. Let $L$ and $R$ be the seven entries immediately before and after $X$, both in increasing cyclic order. Put $Z=LXR$ and let $C$ count the products for pairs at distance at most seven with one site in $X$ and one outside. Every such pair appears in $Z$. Hence $K=M^2+2C+\sum_{i\in E}n_i Q_i$, with $Q_i$ now taken on $E$.
+
+For any ternary eight-site window $Y$ of mass at most $M$, put $c_t(X,Y)=\sum_{0\le i,i+t<8} X_iY_{i+t}$. Let $B_R$ be the largest mass of $Y$ satisfying $c_t(X,Y)\le4$ for $0\le t\le7$. Define $B_L$ by reversing $X$ in this test. Let $G$ be the cap obtained with all offsets $-7\le t\le7$. Reversing both words negates $t$, so reversing $X$ gives the same $G$. For a window starting at $s$ in $E$, each cross count $c_t(X,Y)$ is bounded by $F(s+t)$ whenever $8\le s+t\le721$. Accordingly starts $8,\ldots,14$ give cap $B_R$ and starts $15,\ldots,714$ give cap $G$. Reflecting by $i\mapsto7-i\bmod729$ sends starts $715,\ldots,721$ to $8,\ldots,14$, giving cap $B_L$ at the other end. Set $b=\max(B_L,B_R)$.
+
+Only the first and last fourteen sites of $E$ can belong to windows exceeding $G$. The first fourteen have mass at most $\operatorname{mass}(R)+B_R$, since the seven sites after $R$ lie in the window beginning at $14$. The analogous mass bound at the other end uses $L$ and $B_L$. Therefore
+
+$$
+\sum_{i\in E}n_i r_i\le S=\min\bigl(Nb,\ NG+(B_L-G)(\operatorname{mass}(L)+B_L)
++(B_R-G)(\operatorname{mass}(R)+B_R)\bigr).
+$$
+
+For $8\le d\le14$ put $h_d=\sum_{j=0}^{21-d} Z_jZ_{j+d}$. All pairs in this sum contribute to $F(d)$ and none contribute to the line count $p_d$ on $E$. Each either meets $X$, or crosses from $L$ to $R$ with line distance $729-d$ in $E$. Thus $p_d\le4-h_d$. The rank bound on $E$ then gives
+
+$$
+T=\sum_{d=8}^{14}(4-h_d)\min\bigl(b,2(15-d)\bigr),\qquad
+K\le U=M^2+2C+S+\min\bigl(T,\lfloor(N+T)/2\rfloor\bigr).
+$$
+
+The finite check uses all $3^8$ vectors for $X$ and $Y$, and all $3^7$ vectors for each of $L$ and $R$. Keep exactly those $Z$ for which every eight-site sum is at most $M$ and every $h_d$ is at most four. All tests use integer sums. The search can discard a strip early when its concatenation with $X$ already violates a bound, since the entries are nonnegative. The following loops specify the calculation with indices in $Z$ starting at zero.
+
+~~~text
+for M in 7 through 16
+    count = 0, largest = 0
+    for X of length 8 and mass M
+        compute B_R, B_L, G by the cross-count tests over Y
+        for each L and R of length 7
+            Z = concatenate(L, X, R)
+            if some 8-site sum exceeds M, skip Z
+            compute h_d for d = 8 through 14
+            if some h_d exceeds 4, skip Z
+            C = sum of Z_i * Z_j for 7 <= i <= 14, |i-j| <= 7, j outside 7..14
+            compute S, T, U by the displayed formulas
+            count = count + 1, largest = max(largest, U)
+    record count and largest
+~~~
+
+| $M$ | Retained ordered triples $(L,X,R)$ | Largest $U$ |
+|---:|---:|---:|
+| 7 | 1235106 | 491 |
+| 8 | 898715 | 481 |
+| 9 | 562404 | 476 |
+| 10 | 310652 | 480 |
+| 11 | 146616 | 474 |
+| 12 | 59968 | 486 |
+| 13 | 20018 | 483 |
+| 14 | 5390 | 506 |
+| 15 | 994 | 463 |
+| 16 | 120 | 441 |
+
+The largest upper bound is $506$, below the necessary $508$. This excludes every completion at lag $721$. The length-$1458$ question through lag $720$ remains open.
 
 ## Period constructions on the original observation window {#sec-waist-prime-power-period-witnesses}
 
