@@ -206,3 +206,30 @@ $$
 After substituting $x=c-e$, stationarity implies $H=H_c=0$ since the branch is differentiable. Isolate the roots of $\operatorname{Res}_e(H,H_c)$ by Sturm counting on $[0.077,1/2]$. Besides $1/2$ there are just two, one in the stated bracket and the other in $(0.46282831791206,0.46282831791208)$. Refine both brackets to width $10^{-17}$ and bisect the original unsquared equation 70 times at the left endpoints. The optimum is 1-Lipschitz in $c$ here because each target probability is, so the bracket width bounds the additional error. The second candidate gives less than $0.003$, leaving only the first and yielding the stated bounds.
 
 Consequently for $TD\to\infty$ and $p=o(1)$ the supremum of the optimal conditional error over retained marks tends to this same maximum. Indeed Riemann–von Mangoldt supplies an ordinate with $\gamma D$ in every fixed neighborhood of $\arccos c_*$ for all sufficiently small $D$. Continuity and uniform convergence of $\delta_p$ to $\delta_0$ give the lower limit and the global upper bound. This concerns mark-dependent preparation before the comparison is drawn.
+
+## Motion of the conditional peak {#ou-native-mark-noise}
+
+Write $f(c,p)$ for the optimal [four-test error](#ou-native-mark-four-tests) at absolute cosine $c$ and independent record flip probability $p$. For sufficiently small $p\ge0$ its maximum $M(p)$ occurs at a unique $c(p)$. Both functions are analytic at zero, with
+$$
+-1.406123399<M'(0)<-1.406123398,\qquad
+1.771560759<c'(0)<1.771560761.
+$$
+Put $v=1-2p$, $m=vc$, $e=2f(c,p)$ and $x=m-e$. Near the [noiseless peak](#ou-native-mark-peak) the target is $(m,m,v^2,2m^2-v^2)$. Use
+$$
+P=3x^2/2-2m^4,\quad Q=(1-2x)^2-(x-2m^2)^2,\quad
+L=v^2-m-m^2+x/2,\quad H=(L^2-P-Q)^2-4PQ.
+$$
+At the peak $P,Q,L,L^2-P-Q$ are positive and $H_e<0$. The implicit root of $H=0$ therefore satisfies $\sqrt P+\sqrt Q=L$ locally. In the [ellipse and circle construction](#ou-native-mark-arc) replace $c$ by $m$ in $a,b$, retaining weights $2x,1-2x$. The four overlaps become $(x,x,v^2-e,2m^2-v^2+e)$. The signs of the supporting normal and all residual matrix gaps are strict at the peak by the interval certificate, hence persist nearby. Both active families retain equality by their support formulas. This proves local optimality and analyticity.
+
+At the noiseless peak $H_c=0$. Implicit differentiation gives
+$$
+K=-f_{cc}=\frac{H_{cc}}{2H_e}\in(0.394586557,0.394586558),\quad
+M'(0)=-\frac{H_p}{2H_e},\quad c'(0)=\frac{H_{ce}H_p-H_{cp}H_e}{H_{cc}H_e}.
+$$
+The bounds follow by expanding the numerators and denominators separately at $p=0$ and bounding each monomial on the preceding peak brackets for $c,e/2$. Strict negative curvature gives a unique nearby analytic critical point. Uniform convergence to the noiseless error and its unique maximum exclude all maximizers outside this neighborhood for small $p$.
+
+If $TD\to\infty$ and $p=o(1)$, then
+$$
+0\le M(p)-\sup_{0<\gamma\le T} f(|\cos(\gamma D)|,p)=O(D^2).
+$$
+Indeed Riemann–von Mangoldt with remainder $O(\log t)$ puts an ordinate within a sufficiently large fixed distance of $\arccos(c(p))/D$. Its cosine misses by $O(D)$ and the first derivative at the maximum vanishes. The second derivative is uniformly bounded nearby.
