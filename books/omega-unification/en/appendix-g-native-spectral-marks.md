@@ -346,3 +346,31 @@ Read the winning labels from left to right, suppressing repetitions on adjacent 
 For three labels the strict gain over two requires all three. Enumerating words of lengths three through five up to reflection and relabeling gives $012,0102,0120,01020,01210$. Let $h=1/\sqrt\tau$. Every used label has mean strictly inside $(-h,h)$ by positive variance. A nondegenerate interval inside $[-h,h]$ has loss strictly below one. Indeed for midpoint $z$ its half-length is at most $h-|z|$, and $(h-|z|)^2/3+\tau z^2<1$ for $|z|<h$ by strict convexity and $\tau>1/3$.
 
 In $012$ both ends of the middle interval lie between the two outer means, contradicting tightness. In $0120$ the common endpoint of the two inner intervals lies between their means. Tightness then forces their other endpoints past $-h$ and $h$ respectively. The outer label has $\mathbb E Y^2>h^2$, forcing loss at least $\tau\mathbb E Y^2>1$. Thus only $0102,01020,01210$ remain.
+
+## The symmetric five-piece candidate {#ou-native-mark-symmetric}
+
+If a three-label optimizer has [word](#ou-native-mark-envelope) $01020$, it is symmetric and its length in the original local coordinate is $2B$, where
+$$
+B^3-3B=4(1-\tau)/\tau,\qquad 2.0499088088<B<2.0499088091.
+$$
+This length is feasible regardless of which word wins.
+
+For the symmetry argument rescale the local coordinate by $\sqrt\tau$, so the loss budget becomes $\tau$ and all means lie in $(-1,1)$. Put $\delta=1-\tau$. For a mean $z$ the frozen quadratic is $Q_z(y)=y^2-2\delta zy+\delta z^2-\tau$. A single interval of mean $z$ has half-length $w(z)=\sqrt{3\tau(1-z^2)}$ by saturation. Let $M$ be the mean of label zero. At both ends of an inner interval the scores tie, so
+$$
+t_z Q_z-t_0 Q_M=(t_z-t_0)((y-z)^2-w(z)^2).
+$$
+Here $t_z>t_0$ by the score ordering inside and outside. Comparing linear coefficients and then evaluating at $z$ gives
+$$
+(t_z/t_0-1)\tau z=\delta(z-M),\qquad
+(t_z/t_0-1)2w(z)^2/3=\delta(z-M)^2 .
+$$
+Distinct means therefore force $M=3z-2/z$. The two inner means are $p,-q$ with $pq=2/3$ and $M=3(p-q)$.
+
+For the full interval with midpoint $b$ and half-length $W$, summing the losses gives $b^2+W^2/3\le1$. Hence $|b|+W\le2<4\sqrt\tau$ and neither boundary is clipped. Both are zeros of the outer score, so $b=\delta M$. Suppose $p>q$ after reflection. Comparing first moments gives
+$$
+\tau W=w(p)+w(q)+\frac{qw(q)-pw(p)}{3(p-q)}
+=w(p)+w(q)+\frac{\tau(p+q)(p^2+q^2-1)}{qw(q)+pw(p)}.
+$$
+Since $2/3<p,q<1$ and $pq=2/3$, $4/3\le p^2+q^2\le13/9$. Thus $w(p)+w(q)\ge\sqrt{5\tau/3}>1$. The denominator is at most $\sqrt{3\tau}<1.37$ and $p+q>1.6$, so the last fraction exceeds $0.23$. This contradicts $W\le\sqrt3$ since $0.618<\tau<0.619$. Hence $p=q=\sqrt{2/3}$ and $M=0$.
+
+Back in the original coordinate the inner intervals have half-length one and centers $\pm\sqrt{2/(3\tau)}$. Give their complement in $[-B,B]$ to label zero. Its mean vanishes and integrating $y^2-1$ over this complement gives zero precisely at the displayed cubic. The root exceeds $1+\sqrt{2/(3\tau)}$ and is unique there by monotonicity, proving feasibility.
