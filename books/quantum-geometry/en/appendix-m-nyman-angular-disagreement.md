@@ -740,7 +740,7 @@ Take the radial root and its corresponding balanced depth. Let $\lambda_*$ be th
 $$
 95<B_0(\lambda_*)<96.
 $$
-For rescaled cutoffs $\ell$ in a fixed bounded interval, the normalized volume $V(\ell)/(td^3)$ is $C_0+[B_0(\lambda_*)+16k\sqrt{a}\,\ell/(G\sqrt{H})]t^2+o(t^2)$. The remainder is uniform over the interval, the energy-minimizing references and their face minima.
+For rescaled cutoffs $\ell$ in a fixed bounded interval, the normalized volume $V(\ell)/(td^3)$ is $C_0+[B_0(\lambda_*)+16k\sqrt{a}\,\ell/(G_0\sqrt{H})]t^2+o(t^2)$. The remainder is uniform over the interval, the energy-minimizing references and their face minima.
 :::
 
 ::: proof
