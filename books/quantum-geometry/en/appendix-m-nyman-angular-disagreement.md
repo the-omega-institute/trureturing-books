@@ -606,7 +606,16 @@ $$
 v\longmapsto \mathrm D M(p_0,a)[\,v,B_fv\,].
 $$
 
-The level perturbation $t^2\ell$ and the clipping and slice errors bounded by $Ct^3+Jd^2t^2$ enter at higher order. The closed forms of $A_t$ and $A_w$ remain open. [Coefficient evaluation](https://github.com/the-omega-institute/trureturing/issues/45021)
+The level perturbation $t^2\ell$ and the clipping and slice errors bounded by $Ct^3+Jd^2t^2$ enter at higher order.
+
+::: {.theorem #thm-app-m-nyman-cutoff-transverse-coefficient title="Closed transverse coefficient" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TransverseCoefficient.moving_cap_fixed_reference_transverse_coefficient"}
+With the same radial root, cutoff and remainder estimate, write $C_0=32k a^{3/2}/(3G_0\sqrt H)$ and $u_*=D/(H+D)$. The coefficient of $w-k$ is
+$$
+A_w=-\frac{2C_0}{k}u_*^2 .
+$$
+:::
+
+On the zero-time line the stationary pair is $(k,w)$. The derivative of the face level at $u_*$ is $b'=-4Hu_*^3/(3k)$. In polar coordinates, with $r_0=\sqrt a$, the derivative of the radial endpoint has a constant part $b'/(2r_0)$ and a term proportional to $\cos^3\theta$. The mixed weight contributes a term proportional to $\cos\theta$, and the separation has zero transverse derivative. Both odd terms integrate to zero against $|\sin\theta|$ under the half-turn in the angle. The level slope contributes $(3b'/(2a))C_0$. Using $a=Hu_*$ gives the displayed coefficient. The time coefficient $A_t$ still has the differential form above. [Time coefficient evaluation](https://github.com/the-omega-institute/trureturing/issues/45021)
 
 ## The deficit before saturation
 

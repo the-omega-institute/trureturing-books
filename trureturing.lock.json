@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4e35cd4e3abbc9a8d9ed88b63cf658650e3f25a3",
-  "pinned_at": "2026-12-17T00:18:37Z",
+  "commit": "a4b8cf17f7ad6df86bb8f917ff3006f9564e6bca",
+  "pinned_at": "2026-12-17T02:05:20Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3383,7 +3383,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactBranchDisagreement",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreement.moving_cap_contact_branches_disagree",
       "kind": "theorem",
-      "statement_id": "sha256:700398de73e86d1a406f9248a326c07be3aecf48a78967992cb49994789cb1b3",
+      "statement_id": "sha256:b19794cf2d9c97412dfa19c11128a408449f67e16c3c5dd8613c5f0633f89d06",
       "line": 286,
       "signature": "theorem moving_cap_contact_branches_disagree : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
@@ -3646,6 +3646,19 @@
       "statement_id": "sha256:f33d5d4aa4ef62b0424cd56e6227d7b8027b39a57636f99463dea238327b0d55",
       "line": 152,
       "signature": "theorem moving_cap_fixed_reference_first_variation : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TransverseCoefficient.moving_cap_fixed_reference_transverse_coefficient": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TransverseCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FirstVariation.TransverseCoefficient.moving_cap_fixed_reference_transverse_coefficient",
+      "kind": "theorem",
+      "statement_id": "sha256:dd4b9591d8fcdb26175e43a0e242c0f869e59c0e29004d857628598b24289872",
+      "line": 114,
+      "signature": "theorem moving_cap_fixed_reference_transverse_coefficient : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
