@@ -666,7 +666,44 @@ $$
 完整证明由 Lean 内核核验。
 :::
 
-$B_0(\lambda_*)$ 的显式数值和符号仍待确定。
+令 $w(t)=k+\lambda t$、$d(t)=w(t)-W(t)$。极坐标图以参考点 $X(t,w(t))$ 为中心，沿 $(r\cos\theta/\sqrt H,r\sin\theta/\sqrt D)$ 移动，再乘以 $d(t)$。记 $\mathcal E,c,g$ 为该图上的光滑归一化相对能量、混合项和旋转后矩阵的对角差。令 $b(t)$ 为面水平，并定义
+$$
+U(t,\theta,r)=\sqrt{g(t,\theta,r)^2+4t^4d(t)^2 c(t,\theta,r)^2},
+\qquad
+F_{\theta,\beta}(t,r)=\mathcal E(t,\theta,r)
+-\frac{2t^2c(t,\theta,r)^2}{U(t,\theta,r)+g(t,\theta,r)}(1-\beta^2)-b(t).
+$$
+把径向积分缩放到 $0<z<1$ 后，振幅为
+$$
+P_{\theta,z}(t,r)=\frac{4r^2 z c(t,\theta,rz)}{\sqrt H\sqrt D\,U(t,\theta,rz)}.
+$$
+令 $r_0=\sqrt a$，下式中的偏导均取在 $(0,r_0)$。对每组 $\theta,\beta,z$ 定义
+$$
+d_1=-\frac{F_t}{2r_0},\qquad
+d_2=-\frac{F_{tt}+2d_1F_{tr}+2d_1^2}{2r_0},\qquad
+J(\theta,\beta,z)=P_{tt}+2d_1P_{tr}+d_1^2P_{rr}+d_2 P_r.
+$$
+
+::: {.theorem #thm-app-m-nyman-quadratic-rule title="固定符号极坐标积分的精确求积" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/Quadrature/FiniteSum.fixed_sign_polar_mass_finite_quadrature_on_ray"}
+取上述径向分子的根 $\rho$ 及对应的平衡深度 $k$。设 $W,X,b$ 在接触点二阶连续可微，满足 $W(0)=k$、$X(0,k)=(k,k)$ 及 $b(0)=a$。固定任意斜率 $\lambda$，径向搜索窗为 $[\sqrt a/2,S]$，其中 $S>\sqrt a$。定义
+$$
+Q(\theta,\beta)=\tfrac9{40}J(\theta,\beta,\tfrac13)+\tfrac9{20}J(\theta,\beta,\tfrac23)+\tfrac{13}{120}J(\theta,\beta,1),\qquad
+L(\theta)=\tfrac{2Q(\theta,0)+Q(\theta,1)}3,\qquad
+R(x)=\frac{L(\arccos x)-L(-\arccos x)}{\sqrt{1-x^2}}.
+$$
+令 $x_\pm=\sqrt{(3\pm 2\sqrt{6/5})/7}$，$\omega_\pm=(18\mp\sqrt{30})/36$。相应固定符号极坐标积分 $M$ 的二阶导数为
+$$
+M''(0)=\sum_{\sigma\in\{-,+\}}\omega_\sigma\bigl(R(-x_\sigma)+R(x_\sigma)\bigr).
+$$
+:::
+
+::: proof
+对 $F_{\theta,\beta}(t,r(t))=0$ 求两次导数，利用接触处的 $F_r=2r_0$ 和 $F_{rr}=2$ 得到 $d_1,d_2$。振幅沿该根的二阶导数属于 $z^2,z^3,z^4,\beta^2z^2$ 的线性张成，两个内层求积由对应矩给出。$L$ 是 $\cos\theta,\sin\theta$ 的总次数至多七的多项式。反射消去正弦的偶次项，分母消去一个正弦因子，余下的 $R$ 是次数至多七的多项式。用四点 Gauss–Legendre 规则积分 $R$。 [NIST DLMF §3.5(v)](https://dlmf.nist.gov/3.5.v)
+
+完整证明由 Lean 内核核验。
+:::
+
+对上方展开给出的光滑接触曲线、平稳参考点和零截止面水平，$\lambda>s$ 时 $B_0(\lambda)$ 等于该有限和的一半。$\lambda=\lambda_*$ 处仍需计算实际分支的导数并认证有限和的符号。
 
 ## 饱和前的加权缺口
 

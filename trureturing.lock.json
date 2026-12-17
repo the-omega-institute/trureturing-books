@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "68c73bbd5e1a614295e8d42e88e7bb1724e5776c",
-  "pinned_at": "2026-12-17T10:12:43Z",
+  "commit": "295bd4913c206f5186812a52bd0dc70f5ef8cd07",
+  "pinned_at": "2026-12-17T12:20:02Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3724,6 +3724,19 @@
       "statement_id": "sha256:e5dd4c170fe643d4e60f484e7122e2235aae8a9fa6b9ea5ccdfc5e4d161d6c0d",
       "line": 205,
       "signature": "theorem actual_cutoff_quadratic_expansion : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/Quadrature/FiniteSum.fixed_sign_polar_mass_finite_quadrature_on_ray": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/Quadrature/FiniteSum",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SecondVariation.Quadrature.fixed_sign_polar_mass_finite_quadrature_on_ray",
+      "kind": "theorem",
+      "statement_id": "sha256:388d75222a27479a068437b9bb428c2269c23da835d230cfd1961cb1b2c43b3c",
+      "line": 117,
+      "signature": "theorem fixed_sign_polar_mass_finite_quadrature_on_ray {rho k slope S : ℝ} {W b : ℝ → ℝ} {x : ℝ × ℝ → ℝ × ℝ} (hRoot : anchorRadialNumerator rho = 0) (hk : k = (3*leadingGap rho 1/(2*anchorScaleCoefficient rho 1))^((5 : ℝ)⁻¹)) (hW₀ : W 0 = k) (hW : ContDiffAt ℝ 2 W 0) (hx₀ : x (0,k) = (k,k)) (hx : ContDiffAt ℝ 2 x (0,k)) (hb : ContDiffAt ℝ 2 b 0) : let readDerivative (mass : ℝ → ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

@@ -666,7 +666,44 @@ The cutoff equation has a regular radial root near $\sqrt a$. Rescaling the radi
 The full proof is checked by the Lean kernel.
 :::
 
-The explicit value and sign of $B_0(\lambda_*)$ remain open.
+Set $w(t)=k+\lambda t$ and $d(t)=w(t)-W(t)$. The polar chart is centered at the reference $X(t,w(t))$ and uses the displacement $d(t)(r\cos\theta/\sqrt H,r\sin\theta/\sqrt D)$. Let $\mathcal E,c,g$ denote the smooth normalized relative energy, mixed term and difference of the rotated matrix’s diagonal entries on this chart. For a face level $b(t)$, define
+$$
+U(t,\theta,r)=\sqrt{g(t,\theta,r)^2+4t^4d(t)^2c(t,\theta,r)^2},
+\qquad
+F_{\theta,\beta}(t,r)=\mathcal E(t,\theta,r)
+-\frac{2t^2c(t,\theta,r)^2}{U(t,\theta,r)+g(t,\theta,r)}(1-\beta^2)-b(t).
+$$
+After rescaling the radial integration to $0<z<1$, the amplitude is
+$$
+P_{\theta,z}(t,r)=\frac{4r^2 z c(t,\theta,rz)}{\sqrt H\sqrt D\,U(t,\theta,rz)}.
+$$
+Write $r_0=\sqrt a$ and evaluate the partial derivatives below at $(0,r_0)$. For each $\theta,\beta,z$ define
+$$
+d_1=-\frac{F_t}{2r_0},\qquad
+d_2=-\frac{F_{tt}+2d_1F_{tr}+2d_1^2}{2r_0},\qquad
+J(\theta,\beta,z)=P_{tt}+2d_1P_{tr}+d_1^2P_{rr}+d_2P_r.
+$$
+
+::: {.theorem #thm-app-m-nyman-quadratic-rule title="Exact quadrature for the fixed-sign polar mass" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/Quadrature/FiniteSum.fixed_sign_polar_mass_finite_quadrature_on_ray"}
+Take a root $\rho$ of the radial numerator and the corresponding balanced depth $k$. Assume $W,X,b$ are twice continuously differentiable at contact, with $W(0)=k$, $X(0,k)=(k,k)$ and $b(0)=a$. Fix any slope $\lambda$ and a radial search window $[\sqrt a/2,S]$ with $S>\sqrt a$. Define
+$$
+Q(\theta,\beta)=\tfrac9{40}J(\theta,\beta,\tfrac13)+\tfrac9{20}J(\theta,\beta,\tfrac23)+\tfrac{13}{120}J(\theta,\beta,1),\qquad
+L(\theta)=\tfrac{2Q(\theta,0)+Q(\theta,1)}3,\qquad
+R(x)=\frac{L(\arccos x)-L(-\arccos x)}{\sqrt{1-x^2}}.
+$$
+Let $x_\pm=\sqrt{(3\pm 2\sqrt{6/5})/7}$ and $\omega_\pm=(18\mp\sqrt{30})/36$. The corresponding fixed-sign polar mass $M$ has second derivative
+$$
+M''(0)=\sum_{\sigma\in\{-,+\}}\omega_\sigma\bigl(R(-x_\sigma)+R(x_\sigma)\bigr).
+$$
+:::
+
+::: proof
+Differentiate $F_{\theta,\beta}(t,r(t))=0$ twice. At contact $F_r=2r_0$ and $F_{rr}=2$, which give $d_1,d_2$. The second derivative of the amplitude along this root belongs to the linear span of $z^2,z^3,z^4,\beta^2z^2$. The corresponding moments give the two inner rules. The function $L$ is a polynomial of total degree at most seven in $\cos\theta,\sin\theta$. Reflection removes even powers of sine, and the denominator removes one sine factor, leaving $R$ of degree at most seven. The four-point Gauss–Legendre rule integrates $R$. [NIST DLMF §3.5(v)](https://dlmf.nist.gov/3.5.v)
+
+The complete proof is checked by the Lean kernel.
+:::
+
+For the smooth contact curve, stationary reference and zero-cutoff face level from the expansion above, $B_0(\lambda)$ is half this finite sum when $\lambda>s$. The sign at $\lambda=\lambda_*$ still requires evaluating the derivatives of the actual branches and certifying the resulting sum.
 
 ## The deficit before saturation
 
