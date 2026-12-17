@@ -122,3 +122,34 @@ $$
 This is the support gap matrix times $3(1-z^2)$. Substitute $z=y/(20(1+y))$, covering $0\le z<1/20$. In every case all coefficients in $y,\lambda$ of $\det(\lambda I+(1+y)^2H)$ are nonnegative by expansion over $\mathbb Q(\sqrt3)$. Hence no negative eigenvalue is possible, since a positive $\lambda$ cannot be a root. This proves optimality by the four signed errors.
 
 Exactly two representatives have $A=0$, $B=I/2$, $C=-D$, $C^2=3I/4$ and $\operatorname{tr}C=0$, giving $Z$ on a top eigenvector. For $c_0\le c\le1/10$ the preceding two-preparation root satisfies $x\le c^2/a_0$. Indeed when $c^2/a_0<c$ the cubic sign at that point is nonpositive and the two equations coincide there. Thus $a\ge a_0$ and the ellipse support dominates $Z$ since $a/(2g)\ge d$. On the other representatives the preceding interval test passes on $[0.077,0.1]$ by depth eight.
+
+## Reaching cosine one half {#ou-native-mark-half}
+
+The [two-preparation formula](#ou-native-mark-arc) remains optimal for $2/5\le c<1/2$. At $c=1/2$ the exact error is zero by a repeated grid rotation. Together with the [small-cosine transition](#ou-native-mark-small) this determines the four-test optimum throughout $0\le|\cos\theta|\le1/2$ at $p=0$.
+
+The same concavity proof gives the unique root $2c^2<x<c$. Thus $2/5<a=c^2/x<1/2$. To bound $b=(x-2c^2)/(1-2x)$, test $b_0=1/4,3/8$ with
+$$
+X=\frac{2c^2+b_0}{1+2b_0},\qquad
+P=3X^2/2-2c^4,\qquad
+L=1-c-c^2+X/2-(1-2X)\sqrt{1-b_0^2}.
+$$
+Both test values lie in $(2c^2,c)$. Substitute $c=(4+5y)/(10+10y)$. The coefficients of $(1+y)^2L$ and $\sigma(1+y)^4(P-L^2)$ are nonnegative with positive constant terms for $\sigma=1,-1$ respectively at the two tests. The root is consequently between the test values and $1/4<b<3/8$.
+
+Use the ellipse and circle parameters
+$$
+q=\frac{g-1/2}{1/2-a},\qquad z=\frac b{1+t},\qquad
+a=\frac{2q^2+4q-1}{2(1+2q^2)},\quad
+g=\frac{1+2q-2q^2}{2(1+2q^2)}.
+$$
+The bounds just proved give $2/5<q<1/2$ by the ellipse equation and $3/25<z<1/5$. With $v=(1+z^2)/(1-z^2)$, $r=2z/(1-z^2)$, $h=a/(2g)-r$ and $k=2v-1/2-3/(4g)$, the support vector $w=(r,k,h+1/2,h-1/2)$ has signs $(+,+,+,-)$. The two preparations attain support $v$.
+
+For the 992 remaining simultaneous conjugacy representatives use independent nonnegative variables $y,u$ and substitute
+$$
+q=\frac{4+5y}{10(1+y)},\qquad z=\frac{3+5u}{25(1+u)}.
+$$
+Form the integer polynomial matrix
+$$
+H=32\cdot250000(1+2q^2)g(1-z^2)(1+y)^2(1+u)^2
+\left(vI-\sum_{i=1}^4w_iM_i\right).
+$$
+In all 992 cases expanding $\det(\lambda I+H)$ gives nonnegative coefficients. To reproduce the check encode $y^iu^j$ at index $i+9j$ for each power of $\lambda$ and use integer convolution in the determinant expansion. Each entry has degree at most two in each variable, so no product of four entries causes an index collision. The leading coefficient in $\lambda$ is one. Thus no positive $\lambda$ can be a root, proving positive semidefiniteness and completing the support argument.
