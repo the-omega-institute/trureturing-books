@@ -905,3 +905,44 @@ $$
 \le \alpha\sqrt{\frac{2}{\pi b_0}}(1-1/(4b_0^2))^{-1}\frac{q^{-b_0-1/2}}{\sqrt{\log q}}.
 $$
 If the right-hand side is at most $2\epsilon$, the midpoint curve is compatible with both coefficient sequences. Every estimator then has worst-case coefficient error at least $\alpha/2$ on this class. In the arithmetic application, the reconstruction intervals apply to the exact Mangoldt coefficients in the RH clock identity.
+
+## How the prime coefficient uncertainty decreases with the number of speeds
+
+`ARGUED` Keep the coefficient class and the interval $[b_0,L]$ of the bounded-speed inversion. For two candidate responses let $R(z)=2^z(P(z)-P'(z))$. Fix $1/2<\sigma<b_0$ and use the preceding bound $|R(z)|\le M$ on $\operatorname{Re}z\ge\sigma$, with $q=2$. For $m$ distinct speeds $B_i$ in the interval set
+$$
+b_i(z)=\frac{z-B_i}{z+B_i-2\sigma},\qquad
+\Xi_m=\sum_{i=1}^m\prod_{j\ne i}|b_j(B_i)|^{-1},\qquad
+\gamma=2(b_0-\sigma).
+$$
+If each candidate fits the same readings to error at most $\epsilon$, put $E=2^{L+1}\epsilon$. For every $B>L$,
+$$
+|R(B)|\le E\Xi_m+(M+E\Xi_m)
+ \exp\!\left(-\frac{\gamma m}{B+L-2\sigma}\right).
+$$
+
+Each $b_i$ has magnitude at most one in the half-plane, magnitude one on its boundary, and a simple zero at $B_i$. Interpolate the observed differences by the holomorphic function
+$$
+I(z)=\sum_i R(B_i)\prod_{j\ne i}\frac{b_j(z)}{b_j(B_i)} .
+$$
+It agrees with $R$ at the samples, and $|I|\le E\Xi_m$ throughout the half-plane. Divide $R-I$ by $\prod_i b_i$, filling the removable singularities at the samples. The maximum principle bounds the quotient by $M+E\Xi_m$. On the vertical boundary the factors have unit magnitude, and on large circular arcs of the half-plane the finite product tends uniformly to one. For $B>L$ each factor satisfies
+$$
+0<b_i(B)=1-\frac{2(B_i-\sigma)}{B+B_i-2\sigma}
+ \le\exp\!\left(-\frac{\gamma}{B+L-2\sigma}\right).
+$$
+Multiplying the bounds proves the estimate. One may replace $\gamma$ by $2(m^{-1}\sum_i B_i-\sigma)$ by summing the individual numerators before bounding them. For exact data $E=0$, the estimate holds for every placement of the $m$ distinct speeds.
+
+One explicit placement controls the noise factor. Let $h=(L-b_0)/2$ and use $B_i=(b_0+L)/2+h\cos\theta_i$ with $\theta_i=(2i-1)\pi/(2m)$. The monic polynomial with these roots is $h^m2^{1-m}T_m((z-(b_0+L)/2)/h)$. Its derivative at $B_i$ has absolute value $m(h/2)^{m-1}/\sin\theta_i$. In the products defining $\Xi_m$, each numerator $B_i+B_j-2\sigma$ is at most $2(L-\sigma)$. Consequently $\Xi_m\le A^{m-1}$, where $A=8(L-\sigma)/(L-b_0)$. For $0<E<M$, choose $m=1+\lfloor\log(M/E)/(2\log A)\rfloor$. Then $E\Xi_m\le\sqrt{ME}$ and $E\Xi_m\le M A^{-(m-1)}$.
+
+For any fixed coefficient block $2,\ldots,N$, combine this bound at $B,B+1,\ldots,B+N-2$ with the bounded Vandermonde inverse. Write $\eta=\log((N+1)/2)$, $d=\log((N+1)/N)$, $C=N-2+L-2\sigma$, and $B_*=\sqrt{\gamma m/\eta}$. For large $m$ take $B=B_*-C/2-\log B_* /(4\eta)$. The inequality $B_*^2/(B+C)\ge 2B_*-(B+C)$ gives $\eta B-\gamma m/(B+C)\le-\tfrac12\log B_*$. After dividing the first term by $e^{-dB}$, its factor $\sqrt B\exp(\eta B-\gamma m/(B+C))$ is bounded. The Gaussian tail term is already $O(e^{-dB})$. In the exact case the maximum-norm diameter of the feasible block is therefore
+$$
+O\!\left(m^{d/(8\eta)}\exp\left[-d\sqrt{\frac{\gamma m}{\eta}}\right]\right).
+$$
+The same bound holds for the indicated noisy sampling design as $E$ decreases. The additional interpolation term in a coefficient bound is at most a fixed constant times $\sqrt B(N/2)^B M A^{-(m-1)}$, which decays faster than the displayed rate. Thus the exact finite-sample ambiguity can decrease as the number of readings increases, and logarithmically many selected speeds suffice for this bound under bounded noise.
+
+The same balancing sharpens the preceding continuous-data bound. Let $H_0=1+\log(4(L-\sigma)/(L-b_0))$ and $G=(L+b_0-2\sigma)/H_0$. In the integral for the slit barrier, use $\log((B+t-2\sigma)/(B-t))=2\operatorname{artanh}((t-\sigma)/(B-\sigma))\ge 2(t-\sigma)/(B-\sigma)$. This gives $w(B)\ge G/(B-\sigma)$. In the finite-block estimate replace $\gamma m$ by $G\tau$ and $C$ by $N-2-\sigma$. The resulting rate is $O(\tau^{d/(8\eta)}\exp(-d\sqrt{G\tau/\eta}))$ with the same definitions of $d$ and $\eta$.
+
+### A finite ambiguity using only one tail index per reading
+
+For $m$ increasing speeds, the exact ambiguity around the Mangoldt coefficients can be supported on the target index $q$ and $m$ larger indices. Choose a permitted sign $s$ at $q$. For large integer $T$, take $n_i$ in $[T^i,2T^i]$ for $1\le i\le m$. Choose a prime when $-s(-1)^{i-1}$ is negative, and a multiple of six when it is positive. Bertrand's postulate supplies the primes, and every sufficiently large interval contains a multiple of six.
+
+For the matrix with columns $v_{n_i}=(\kappa_{n_i}(B_j))_j$, the large-index asymptotic gives each entry, after positive column scaling, as $T^{-iB_j}$ times a positive factor bounded above and below as $T$ increases. The reverse permutation uniquely minimizes $\sum_j B_j i_j$ over permutations $(i_j)_j$, by the rearrangement inequality. Its determinant term therefore dominates all others. In a Cramer numerator with $v_q$ replacing column $i$, move that column first. It has exponent zero, and the remaining exponents are strictly increasing. The sorted numerator again has the sign of the reverse permutation. Undoing the move gives the sign $(-1)^{i-1}$ for the corresponding coefficient of $v_q$ in this basis. Thus the corrections realizing $-sv_q$ have precisely the chosen permitted signs. Multiply the target change and the corrections by a sufficiently small positive number to stay within the coefficient bounds. The responses agree exactly at the $m$ given speeds.
