@@ -1,10 +1,12 @@
-# Counting zeta zeros and retaining one mark on the native half-step chain
+# Counting zeta zeros and retaining one mark on the native half-step chain {#sec-ou-apph-native-zero-counting-limit}
 
-Give equal mass to every signed zero occurrence through height $T$, recalibrate the two margins of H.7, and keep one draw for a whole history. Does this select a single law? **The product $\lambda_T=T\kappa_T$ of cutoff and gain selects a family.** When the product tends to zero we recover the diagnostic that uses the source posterior afresh. At a finite positive limit every legal edge keeps positive conditional probability. At infinity the entire trajectory keeps one overlap, selected by the rank of the zero. Even after hiding the mark, different limiting products give different history laws. At infinite limiting product the universal Haar conclusion at signed returns fails, while the excess of perfect first-bond alignment over the diagnostic reaches its strict maximum in this family.
+Give equal mass to every signed zero occurrence through absolute height $T$, fix the [addressed edge flow of H.7.1](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-epochs), rescale to both margins and keep one draw for a whole history. Does this select a single law? **The product $\lambda_T=T\kappa_T$ of cutoff and gain selects a family.** When the product tends to zero we recover the diagnostic that uses the source posterior afresh. At a finite positive limit every legal edge keeps positive conditional probability. At infinity the entire trajectory keeps one overlap, selected by the rank of the zero. Even after hiding the mark, different limiting products give different history laws. At infinite limiting product the universal Haar conclusion at signed returns fails, while at instruction epochs the excess probability of perfect first-bond alignment over the diagnostic reaches its strict maximum in this family.
 
 The difficulty is that a column of the scaling determines *every* transition on a path. Weak convergence of the overlap and height alone does not justify multiplying conditional probabilities. We put the columns on a common interval and prove convergence there before forming the path products.
 
-## 1. The experiment and the result
+## 1. The experiment and the result {#sec-ou-apph-native-zero-experiment}
+
+Section and equation numbers follow the original [experiment and theorem](https://github.com/the-omega-institute/trureturing-books/blob/22147658cbd8893a4089bbcfe8dba2ae27ba8f36/books/omega-unification/en/appendix-h-native-zero-counting-limit.md#L7-L65) and [complete proof](https://github.com/the-omega-institute/trureturing-books/blob/22147658cbd8893a4089bbcfe8dba2ae27ba8f36/books/omega-unification/en/appendix-h-native-zero-counting-limit.md#L67-L535).
 
 Use Hamilton quaternions with $ij=k$, $\bar q$ denoting conjugation and $q\cdot x=\operatorname{Re}(q\bar x)$. The sphere $Q=S^3\cap\mathbb Q^4$ keeps both signs. Let $\mathcal B=\{\pm i\pm j\pm k\}$ with independent choices of signs. For each of the $64$ ordered addresses $a=(\alpha,b)\in\mathcal B^2$ put
 
@@ -32,7 +34,7 @@ F(s)&=\begin{cases}
 \end{aligned}
 $$
 
-On legal addresses set $L(q,a)=c(q)F(s_a(q))$. Use [the height and overlap count in Appendix A](appendix-a-native-factor-halving.md#ou-factor-half-height), also proved in [the signed-return theorem, Appendix A](appendix-h-native-return-haar.md#thm-ou-apph-native-return-haar), for this signed rational sphere. The primitive numerator has squared norm $d^2$, so the level is $j=2m$. At $j=0$ there are $48$ slots at $e=1$ and $16$ at $e=0$ before exclusions. Negating $\alpha$ sends $s$ to $3/2-s$, pairing fixed slots with $1/2$. At $j>0$ the counts at $e=j+1,j,j-1$ are $36,24,4$, all legal. Thus
+On legal addresses set $L(q,a)=c(q)F(s_a(q))$. Use [the height and overlap count for the halved factors](appendix-a-native-factor-halving.md#ou-factor-half-height), also proved in [the signed-return theorem, Appendix A](appendix-h-native-return-haar.md#thm-ou-apph-native-return-haar), for this signed rational sphere. The primitive numerator has squared norm $d^2$, so the level is $j=2m$. At $j=0$ there are $48$ slots at $e=1$ and $16$ at $e=0$ before exclusions. Negating $\alpha$ sends $s$ to $3/2-s$, pairing fixed slots with $1/2$. At $j>0$ the counts at $e=j+1,j,j-1$ are $36,24,4$, all legal. Thus
 
 $$
 D_F(q)=\sum_{a\ \mathrm{legal}}F(s_a(q))
@@ -51,24 +53,31 @@ $$
 
 Subscripts distinguish the array from the cutoff. Draw $\ell$ once. Conditional on it, use the stationary addressed flow $L(q,a)T_{s\ell}/(r_s p_\ell)$ with $s=s_a(q)$. Start from its source marginal, normalize each row for the transition and update by $q_{i+1}=M_{a_i}q_i$. Denote the observed epoch law on $(q_i,a_i)_{i\in\mathbb Z}$ by $P_T$. The diagnostic $P_\star$ starts at $\mu$ and uses $K_\star=L/\mu$ at each state. Section 4 verifies the source-posterior interpretation.
 
-**Theorem.** Let $T\to\infty$ and $\lambda_T\to\lambda\in[0,\infty]$. Then the following conclusions hold.
+The [fixed-prior gain limits](appendix-h-native-raw-mean-and-gain.md#ou-raw-mean-gain) hold for arrays with fixed margins. The [continuity argument in Appendix A.2 of the Gauss-state analysis](appendix-h-native-gauss-finite-energy.md#ou-apph-native-gauss-scaling) requires full-support approximating priors converging in $\ell^1$ and a finite limiting gain. Some limiting columns may have zero mass. Here every fixed finite set of labels loses all its mass. The [marked-ray experiment](appendix-d-marked-native-words.md#ou-marked-ray-tag-priors) takes fresh independent positive ordinates. Its sign words do not govern these transitions.
 
-1. The stationary histories, jointly with sign and $Y_\ell/T$, converge weakly in the product topology of discrete states, addresses and signs and the usual interval $[0,1]$. The limiting sign is fair and independent, and the limiting relative height $u$ is uniform on that interval. The conditional flows in §§3–4 give the limit $P^\lambda$ after hiding the mark. Every finite unmarked window converges in total variation. At finite $\lambda$ every finite legal word has positive conditional probability from its source. At infinity the supported words use one overlap throughout.
-2. $P^0=P_\star$. Different limiting products give mutually singular observed histories, even from any specified rational source. The cluster laws for arbitrary gains are exactly those given by the cluster parameters. For every sufficiently large finite cutoff the full observed history has total variation distance one from each limit (§5).
-3. Signed returns recur on the actual support. Cumulative left transport converges weakly to Haar probability on $\mathrm{SU}(2)$ at every rational source for each finite limit and for the diagnostic. At infinity a component of posterior mass $37/150$ at one rational source stays in $\{I_2,-I_2\}$ at all returns. Section 6 gives the conditional and mixed limits and the order of limits.
+::: {.theorem #thm-ou-apph-native-zero-counting-limit title="Native zero-counting history and joint preparation limits" status="written-proof" proof="pf-ou-apph-native-zero-counting-limit" repository="https://github.com/the-omega-institute/trureturing-books" source="Native counting-limit theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2319"}
+Let $T\to\infty$ and $\lambda_T=T\kappa_T\to\lambda\in[0,\infty]$. For the stationary laws recalibrated at each cutoff with one draw retained throughout, the following conclusions hold.
+
+1. The stationary histories, jointly with sign and $Y_\ell/T$, converge weakly in the product topology of discrete states, addresses and signs and the usual interval $[0,1]$. The limiting sign is fair and independent, and the limiting relative height $u$ is uniform on that interval. The [conditional columns in §3](#ou-native-zero-columns) determine the [stationary flows in §4](#ou-native-zero-history), giving the limit $P^\lambda$ after hiding the mark. Every finite unmarked window converges in total variation. At finite $\lambda$ every finite legal word has positive conditional probability from its source. At infinity the supported words use one overlap throughout.
+2. $P^0=P_\star$. Different limiting products give mutually singular observed histories, even from any specified rational source. The cluster laws for arbitrary gains are exactly those given by the cluster points of the product. Thus the observed history laws converge weakly if and only if the product converges. For every sufficiently large finite cutoff the full observed history has total variation distance one from each limit ([§5](#ou-native-zero-identification)).
+3. Signed returns recur on the actual support. Cumulative left transport converges weakly to Haar probability on $\mathrm{SU}(2)$ at every rational source for each finite limit and for the diagnostic. Taking $T\kappa_T\to\infty$ first gives the mixture of subgroup Haar probabilities in (11) after hiding the mark. At $q^\dagger=(1+4(i+j+k))/7$ a component of posterior mass $37/150$ stays in $\{I_2,-I_2\}$ at all returns. The two iterated limits differ there. [Section 6](#ou-native-zero-returns) gives the conditional and mixed limits and the results when both indices grow together.
 4. The distribution of the H.7 preparation $\Psi$ converges in total variation. Let $X$ be the normalized transported alignment on its first bond at prescribed radius $\rho>0$. Its mean is $3/4$. In the order $1/2,2/3,5/6,1$ the differences from the diagnostic in the four probabilities are $(\Delta_\lambda,-\Delta_\lambda,-\Delta_\lambda,\Delta_\lambda)$, where
+
    $$
    0=\Delta_0<\Delta_\lambda<\Delta_\infty\qquad(0<\lambda<\infty).
    $$
-   Sections 7–8 give the probabilities, equality conditions and the identical excess for the ordinary matter threshold event under the stated strict error bound. Section 9 gives the global raw-time covariance and proves its strict positivity at infinity.
 
-The [fixed-prior gain limits](appendix-h-native-raw-mean-and-gain.md#ou-raw-mean-gain) hold for arrays with fixed margins. The [changing-prior continuity result, A.2](appendix-h-native-gauss-finite-energy.md#ou-apph-native-gauss-scaling) uses $\ell^1$ convergence of occurrence laws and finite limiting gain. Here every fixed finite set of labels loses all its mass. The [marked-ray experiment](appendix-d-marked-native-words.md#ou-marked-ray-tag-priors) takes fresh independent positive ordinates. Its sign words do not govern these transitions.
+   [Section 7](#ou-native-zero-preparation) gives the four probabilities at instruction epochs and the equality conditions. Under the strict error bound in [§8](#ou-native-zero-response), the threshold event for the ordinary matter trace on each background has the same excess. [Section 9](#ou-native-zero-clock) gives the global raw-time covariance and proves its strict positivity at infinity and for all sufficiently large finite limiting products.
+:::
 
-## 2. From a right-closed count to a uniform rank
+::: {.proof #pf-ou-apph-native-zero-counting-limit}
+<a id="ou-native-zero-rank"></a>
 
-Use RH as the critical-line input. As in [Appendix A, One zero for the entire path](appendix-a-native-factor-halving.md#ou-factor-half-product), conjugation of the Dirichlet series and analytic continuation give equal orders at conjugate zeros. At $1/2$ the series of pairs $(2j-1)^{-s}-(2j)^{-s}$ is strictly positive and equals $(1-2^{1-s})\zeta(s)$ there. Indeed each pair is $\int_{2j-1}^{2j}s x^{-s-1}\,dx$, giving locally uniform convergence for $\operatorname{Re}s>0$ and continuation of the identity from $\operatorname{Re}s>1$ away from $1$. Thus zero ordinate is excluded.
+**2. From a right-closed count to a uniform rank**
 
-The separate input from Brent, Platt and Trudgian, [*Accurate estimation of sums over zeros of the Riemann zeta-function*, §2, (4)–(6)](https://arxiv.org/abs/2009.13791v1), counts positive ordinates with analytic multiplicity and half weight at the upper endpoint. It gives
+We use only the critical-line assertion of classical RH [@thm-ou-ch03-imported-rh]. [Prelude §0.2](README.md#sec-ou-0-2) gives the source of Levent Alpöge’s proof. As in [One zero for the entire path](appendix-a-native-factor-halving.md#ou-factor-half-product), conjugation of the Dirichlet series and analytic continuation give equal orders at conjugate zeros. At $1/2$ the series of pairs $(2j-1)^{-s}-(2j)^{-s}$ is strictly positive and equals $(1-2^{1-s})\zeta(s)$ there. Indeed each pair is $\int_{2j-1}^{2j}s x^{-s-1}\,dx$, giving locally uniform convergence for $\operatorname{Re}s>0$ and continuation of the identity from $\operatorname{Re}s>1$ away from $1$. Thus zero ordinate is excluded.
+
+The separate input from Brent, Platt and Trudgian, *Accurate estimation of sums over zeros of the Riemann zeta-function* ([arXiv:2009.13791v1](https://arxiv.org/abs/2009.13791v1), §2, (4)–(6)), counts positive ordinates with analytic multiplicity and half weight at the upper endpoint. It gives
 
 $$
 N_{\rm mid}(T)=B(T)+O(\log T),\qquad
@@ -102,7 +111,9 @@ $$
 
 In fact $B_\ell=p_\ell/Z_T(u)$ on the slot, so $p_T(s\mid u)=T_{s\ell}/p_\ell$ is identical within each absolute-height tie. The common transition weight is $w_T(s)=F(s)A_{T,s}/r_s$ on $I$, extended by one elsewhere in $(0,1)$, a Borel extension. We recalibrate it at every $T$.
 
-## 3. What a column selects
+<a id="ou-native-zero-columns"></a>
+
+**3. What a column selects**
 
 **Finite limiting product.** Replace $z_T(u)$ in (3) by $\lambda u$. There exists a unique probability vector $A^\lambda$ with positive entries giving the margins $r,du$ by
 
@@ -155,21 +166,25 @@ $$
 
 The two bounds tend to zero termwise and have summable majorants. This proves $\ell^1$ convergence to the point mass, uniformly on compact subintervals of $J_s$ by taking fixed exterior $v,w$ inside $J_s$. No gap between neighboring overlaps is needed.
 
-**Interval boundaries.** Extend $a_s,b_s$ in (5) to $s\in[1/2,1]$ by using the masses strictly below and at or below $s$. The support values $I$ are dense in this interval. Indeed [Appendix A, From the generated group to legal words](appendix-a-native-factor-halving.md#ou-factor-half-words) gives a dense legal orbit from every signed seed for the full alphabet. With one address fixed, the continuous pairing runs from $1/2$ to $1$ as conjugation rotates $b$ from $-\alpha$ to $\alpha$, and every interior value is legal. Thus even on each such orbit the closure of the attained legal overlaps is $[1/2,1]$.
+**Interval boundaries.** Extend $a_s,b_s$ in (5) to $s\in[1/2,1]$ by using the masses strictly below and at or below $s$. The support values $I$ are dense in this interval. Indeed [From the generated group to legal words](appendix-a-native-factor-halving.md#ou-factor-half-words) gives a dense legal orbit from every signed seed for the full alphabet. With one address fixed, the continuous pairing runs from $1/2$ to $1$ as conjugation rotates $b$ from $-\alpha$ to $\alpha$, and every interior value is legal. Thus even on each such orbit the closure of the attained legal overlaps is $[1/2,1]$.
 
 For each $u\in[0,1]$ there is a unique $s$ with $a_s\le u\le b_s$. Take the infimum of points where $b_s\ge u$, using right continuity and the left limit $a_s$, with $a_{1/2}=0$. Uniqueness follows since every open interval between distinct points has positive mass. In particular the closed intervals for different $s\in I$ are disjoint. At their endpoints use $\delta_s$ as the limiting conditional version. On the remaining null set, where the selected real $s$ is absent from $I$, use $\delta_{1/2}$ as an arbitrary version. These choices are Borel and affect no integrated law.
 
 For ranks $u_T\to u$, the columns concentrate at the selected $s$ in the usual topology of $[1/2,1]$. To bound their mass at $t\le y<s$, choose $d\in I$ with $y<d<s$ and $v\in J_d$. Then $v<u$ and $p_T(d\mid v)\to1$. Sum the cross product above over $t\le y$ to bound the mass by
+
 $$
 \exp\big(-\lambda_T(h_T(u_T)-h_T(v))\log(d/y)\big)/p_T(d\mid v)
 $$
+
 for $1/2\le y<s$ and all sufficiently large $T$. This tends to zero. For $t\ge y>s$ choose $s<d<y$ and $v\in J_d$ above $u$. Both differences in the exponent change sign and the same bound tends to zero. Thus if $s\notin I$, every fixed finite set of overlaps loses all mass.
 
 For $s\in I$ and $t\in I$ different from $s$ we have more. Choose $d\in I$ strictly between $t$ and $s$ and $v\in J_d$. For any $w\in J_s$ compare the ratio $p_T(t\mid\cdot)/p_T(d\mid\cdot)$ at $u_T$ with its value at $v$, and the ratio for $d,s$ at $u_T$ with its value at $w$. Both comparison values tend to zero. Multiplying and taking logs in (3) gives
+
 $$
 \limsup_{T\to\infty}\frac1{\lambda_T}\log\frac{p_T(t\mid u_T)}{p_T(s\mid u_T)}
 \le (u-v)\log(t/d)+(u-w)\log(d/s).
 $$
+
 Let $w\to u$ within $J_s$. The first term is strictly negative on either side. Thus each fixed competing overlap has vanishing probability relative to the selected one.
 
 At $u=0$ even the mass at $1/2$ tends to one, since it is nonincreasing in rank by (3) and tends to one at any fixed rank in $J_{1/2}$. At an endpoint in $(0,1)$ of $J_s$, convergence in the discrete overlap space need not hold. Approach the endpoint by interior ranks in $J_s$, or from outside by ranks in other open intervals, which exist arbitrarily close by full measure. In each sequence choose successively larger cutoffs with column mass greater than $1-1/n$ at the interval's own overlap, using the interior result for the $n$th fixed rank. Both sequences of actual slot heights divided by cutoff tend to the endpoint by (2). The masses at $s$ tend to one and zero respectively. In the second sequence every fixed finite set loses mass by concentration in the usual topology.
@@ -183,7 +198,9 @@ $$
 
 For the integrated conclusions the proofs use the arithmetic only through (2) and equal splitting within ties. For example, deleting the endpoint or giving each endpoint occurrence half weight, symmetrically and renormalizing before recalibration, gives the same limits when $T\kappa_T$ has the same limit. The relative mass change is $O(\log T/N(T))$, so the distribution functions still converge uniformly. Use rank intervals of the new lengths and apply (3)–(6) again. This argument requires no uniform stability estimate in the gain.
 
-## 4. The stationary law on its support
+<a id="ou-native-zero-history"></a>
+
+**4. The stationary law on its support**
 
 Use $p(s\mid u)$ for (3), (4) or (5). For legal $s=s_a(q)$ put
 
@@ -234,7 +251,9 @@ Conditioning on $q_0=q$ preserves the observed window and weak conclusions since
 
 At infinity, for $u_T\to u\in[a_s,b_s]$ with $s\in I$ and $n_q(s)>0$, even the rows at a specified $q$ converge to (8). Divide their finitely many weights in (7) by $p_T(s\mid u_T)$ and use the ratio bound for each fixed competitor in §3. Every successor reached with positive limiting probability again has an $s$-slot by reversal. Thus conditional paths from that specified source converge by the same argument, even at the endpoints. This does not imply convergence of the random initial source conditional on such a sequence of slots. If the columns lose all mass on finite overlap sets then $\xi_{u_T}$ loses all mass on finite state sets by (7).
 
-## 5. What one history can distinguish
+<a id="ou-native-zero-identification"></a>
+
+**5. What one history can distinguish**
 
 **Recurrence.** Fix the rank or the diagnostic and write $\xi,K$ for the invariant probability and row. For each $q$ with $\xi(q)>0$ start at $q$ and set $\sigma_0=0$,
 $\sigma_{j+1}=\inf\{n>\sigma_j:q_n=q\}$, using infinity for an empty set. A visit to $-q$ does not count. Under a stationary start, the events of a last visit to $q$ at time $n\ge0$ are disjoint, each of probability $\xi(q)\Pr_q(\sigma_1=\infty)$ by taking decreasing limits of finite events avoiding $q$. Their union is null. Conditioning on $q_0=q$ proves all returns finite simultaneously. Integrating against $\pi_q$ gives the same assertion at every rational source with mark hidden.
@@ -268,7 +287,9 @@ For each full calibration the set of possible row collections on the orbit is co
 
 Finally $[0,\infty]$ is compact under $x\mapsto x/(1+x)$ with infinity sent to one. Every subsequence admits a further subsequence with a limiting product, and §4 identifies its history law. Conversely each cluster product occurs along such a subsequence. Thus the observed histories converge weakly exactly when the product converges. The same cluster description by images holds for fixed windows and $\Psi$, where different images need not separate all parameters. For example the gains $\kappa_T=T^{-2}$, $\lambda/T$ with fixed $\lambda>0$, and $1$ realize the three regimes.
 
-## 6. Weak transport at exact signed returns
+<a id="ou-native-zero-returns"></a>
+
+**6. Weak transport at exact signed returns**
 
 For real coordinates use the identification
 
@@ -311,6 +332,8 @@ $$
 
 It equals $m_H$ exactly when all these groups are full. A proper closed subgroup of the connected sphere group has infinite index, since a finite-index closed subgroup is open by the closedness of the other cosets. Infinitely many disjoint translates force Haar measure zero. A positive mixture component on such a subgroup precludes equality.
 
+<a id="ou-native-zero-cycle"></a>
+
 **A native counterexample.** Consider the proposed extension
 
 > “After taking the counting limit with $\lambda_T\to\infty$, at every $q\in Q$ the cumulative left transport at successive signed returns converges weakly to $m_H$ both for almost every retained rank under the source posterior and for the hidden persistent law.”
@@ -341,7 +364,9 @@ This component also has positive stationary mass $\mu(q^\dagger)37/150$ at the s
 
 If $\lambda_T\to\infty$, two schedules suffice to see the obstruction at $q^\dagger$. For the hidden laws take increasing thresholds $T_j\to\infty$ such that for all $T\ge T_j$ the total variation error at return $j$ against the counting limit at that return is below $1/j$. This is possible by fixed-count convergence. Taking $n_T=j$ on $[T_j,T_{j+1})$ gives the weak limit (11). Alternatively, take $\delta=1/T$ in the net bound, with its positive $c_T$ for all marks at that cutoff. Choose $n_T\ge T$ so that $(1-c_T)^{n_T}<1/T$. The bound for $D_{n_T}$ now gives $m_H$ for every continuous test. Thus the return schedule matters even when both indices diverge.
 
-## 7. The joint preparation and the first bond
+<a id="ou-native-zero-preparation"></a>
+
+**7. The joint preparation and the first bond**
 
 Use [H.7.2](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-box) unchanged. On the open $3\times2\times1$ box suppress the final zero coordinate and order the sites by
 
@@ -412,11 +437,13 @@ $$
 All sums are of bounded expectations. Equality in (16) with $\Delta=0$ requires and suffices that $f$ be posterior-almost surely constant in each row. At infinity this means that $g(q,s)$ is independent of $s$ in the row. At every finite calibration each row has positive probability at all its overlaps, so the latter condition also characterizes equality in (17) row by row.
 
 For $0<\lambda<\infty$ the same condition characterizes vanishing row variance. Indeed $\pi_q$ has positive density everywhere and $f$ is continuous in $u$. A constant component $f_b=h_b$ implies
+
 $$
 \sum_{s:\,n_q(s)>0}
  n_q(s)(g_b(q,s)-h_b)w^\lambda(s)e^{\lambda u\log s}=0
 \qquad(0<u<1).
 $$
+
 Differentiating at an interior point through order one less than the number of bases gives a Vandermonde matrix in distinct $\lambda\log s$, with determinant the nonzero product of pairwise differences. Thus $g_b(q,s)=h_b$ throughout the row. The converse follows by averaging. Independence of $g$ from $s$ is equivalent to identical legal overlap histograms across right triples. Indeed each triple has at least seven legal slots. If there is a fixed slot, the pairing with $1/2$ and positivity of each constant fraction force a fixed slot at every triple. The histogram totals are therefore all seven or all eight, so the constant fractions are $1/8$.
 
 At $q^\dagger$ only $\pm b^\dagger$ occur at $1/2$, while all triples have legal slots. Thus the row has nonconstant $g$ and positive middle mass. Equations (16)–(17) prove $0<\Delta_\lambda<\Delta_\infty$ for $0<\lambda<\infty$. At zero the rows are $K_\star$ and $\Delta_0=0$. The first-bond law thus separates the three regimes. The finer distinction among *all* finite positive parameters in §5 uses the whole addressed history. By §4 the excess converges along each specified product limit. The same column proof with $h_T(u)=u$ in (3) gives continuity of $\Delta_\lambda$ throughout $[0,\infty]$ by (9) and (15). Thus there is no uniform positive lower bound over positive products.
@@ -425,7 +452,9 @@ At $q^\dagger$ only $\pm b^\dagger$ occur at $1/2$, while all triples have legal
 
 At the lowest tilt $z_-$ the multiplier $s^{z_-}/G(\log s)$ of $F$ is strictly decreasing, since its reciprocal is a positive mixture of $s^{z-z_-}$ with some strictly positive exponent. At the highest tilt it is strictly increasing by the reverse argument. Summing the successive increments of either multiplier against the tails shows that each axial right triple has probability greater than $1/8$ at the lowest tilt and less than $1/8$ at the highest. Both extreme tilt classes have positive posterior mass. This proves strictness in (16) for these cutoffs, and (17) is again strict.
 
-## 8. Ordinary matter response on each background
+<a id="ou-native-zero-response"></a>
+
+**8. Ordinary matter response on each background**
 
 Use exactly the one-generation wall of [H.6.1–4](appendix-h-h16-spectral-higgs.md#sec-ou-apph-h16-spectral-slots) and [H.7.3, Static trace](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-separation). There are $N=6$ sites, seven undirected edges and $32N$ fermion modes. Take unit pair strength, wall coupling $g>0$, hopping $t\in\mathbb R$, complex Yukawas $y_\nu,y_e,y_u,y_d$, complex sterile Majorana parameter $\mu_{\rm M}$, static fields, identity temporal links, zero sources and ordinary cyclic closure before Gauss projection. In the notation of H.6.3, $V_x$ is the degree-sixteen site interaction plus the Dirac and sterile pair terms and $h_e$ is the Hermitian hopping operator without $t$. Use the normalized full trace $\tau_F=2^{-32N}\operatorname{Tr}$ and
 
@@ -482,7 +511,9 @@ Thus (14) gives the full background-wise response law and (16) its exact crossin
 
 At $\beta=0$ the normalized trace is one and the response zero. A zero probed column or all Yukawas zero removes an amplitude. At $t=0$ even site terms act on separate occupation factors, so the log is additive. Each case gives zero mixed response even with the sterile term. At zero radius $X$ is undefined. A nonedge or a vanishing real contraction makes the fourth-order coefficient vanish. This alone gives no all-order conclusion. A single site has no such bond. The leading term also holds at $g=0$ and cannot detect the wall coupling. No zero slice count, parity insertion, general temporal transport, time dependence, log of an averaged trace or Gauss-projected trace enters (19).
 
-## 9. Reading the same block in raw time
+<a id="ou-native-zero-clock"></a>
+
+**9. Reading the same block in raw time**
 
 Let $\tau_s=-\log s$, $\tau_i=-\log s_{a_i}(q_i)$ when indexed by instructions, and $\bar\tau=\sum_s r_s\tau_s\in(0,\log2)$. The strict bounds use legality and the row at $1$. In all laws use one global normalization, holding the current source at age $0\le v<\tau_0$ and using the current instruction and its successor for the first bond. The stationary measure is the epoch measure times $dv/\bar\tau$ on this interval. Indeed [two-sided nonexplosion](appendix-a-native-factor-halving.md#ou-factor-half-words) holds for every legal word, hence also after restriction. For completeness, on a path put successive epoch coordinates $S_0=0$, $S_{j+1}-S_j=\tau_j$ in both directions. Under time translation by $t$ split by $v+t\in[S_j,S_{j+1})$, shift the path by $j$ and put $v'=v+t-S_j$. Epoch stationarity and translation of Lebesgue measure turn the original age restriction into $v'-t\in[S_{-j},S_{1-j})$ on the shifted path. These intervals partition the line. Summing the nonnegative pieces proves invariance.
 
@@ -534,11 +565,13 @@ $$
 
 since $(4/3)^3>2$. Hence the infinite-product raw contrast is strictly positive by its own calculation. By (20), this contrast is a difference of bounded two-step expectations with fixed denominator. The same continuity argument as in §7 makes it positive also for all sufficiently large finite products.
 
-## 10. What remains to be selected
+:::
 
-The counting law determines a mathematical family for a prescribed flow. A fixed positive gain belongs to the infinite-product regime. Equal occurrence weights alone select neither that scaling of gain nor a unique joint preparation. The arguments here are written deductions within the model, with no new kernel verification or numerical replay. Repetition on one persistent path does not sample the population of marks.
+## 10. What remains to be selected {#sec-ou-apph-native-zero-scope}
 
-The [AF-GUT master connection](../../quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#def-ch39-af-gut-master-connection), its [open problems](../../quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#prob-ch39-af-gut-threshold-and-proton-stability) and the [Prelude](README.md#sec-ou-0-1) retain **4/4 MODEL witnesses and 0/4 first-principles derivations**. The target is one master functional over minimal arc cells, horizontal gauge links, the vertical Higgs and chiral matter bridge, and Regge hinge deficits. Its phase includes the hinge sum $\sum_h N_h\delta_h/(8\pi)$, with loads $N_h$ and deficits $\delta_h$. The common stiffness $g_A^{-2}=\kappa_{\rm arc}\operatorname{Tr}_{\rm Weyl}(X_A^2)$ for gauge generators $X_A$ at the arc scale remains a postulate. Its coefficient is distinct from the gain in (1). The ordinary static thermal trace supplies no identification with that oscillatory sum. The prior, gain, blocking, spatial incidence, weak embedding, radius, energy and clock conversions, physical dynamics and common vacuum remain to be selected.
+The counting law determines a mathematical family for a prescribed flow. A fixed positive gain belongs to the regime $T\kappa_T\to\infty$. For the [joint weights in Chapter 15, Question 1](ch15-unified-verdict-and-open-roadmap.md#ou-ch15-native-zero-counting-limit), equal occurrence weights alone select neither that scaling of gain nor a unique joint preparation. The arguments here are written deductions within the model, with no new kernel verification or numerical replay. Repetition on one persistent path does not sample the population of marks.
+
+The [AF-GUT master connection](https://github.com/the-omega-institute/trureturing-books/blob/22147658cbd8893a4089bbcfe8dba2ae27ba8f36/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#L26-L51), its [open problems](https://github.com/the-omega-institute/trureturing-books/blob/22147658cbd8893a4089bbcfe8dba2ae27ba8f36/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#L351-L359) and the [Prelude](README.md#sec-ou-0-1) retain **4/4 MODEL witnesses and 0/4 first-principles derivations**. The target is one master functional over minimal arc cells, horizontal gauge links, the vertical Higgs and chiral matter bridge, and Regge hinge deficits. Its phase includes the hinge sum $\sum_h N_h\delta_h/(8\pi)$, with loads $N_h$ and deficits $\delta_h$. The common stiffness $g_A^{-2}=\kappa_{\rm arc}\operatorname{Tr}_{\rm Weyl}(X_A^2)$ for gauge generators $X_A$ at the arc scale remains a postulate. Its coefficient is distinct from the gain in (1). The ordinary static thermal trace supplies no identification with that oscillatory sum. The prior, gain, blocking, spatial incidence, weak embedding, radius, energy and clock conversions, physical dynamics and common vacuum remain to be selected.
 
 1. Without post-hoc fitting, the functional must give the absolute scale, heavy thresholds, higher-loop and gravitational corrections closing the gauge-coupling gap in the $10^{13}$–$10^{17}\,\mathrm{GeV}$ range, the Higgs mass near $125.2\,\mathrm{GeV}/c^2$ and $v/M_P\sim10^{-17}$. These are the stated targets.
 2. It must select exactly three chiral generations by a mathematical mechanism compatible with the fermion-doubling obstruction, and give a strictly local, gauge-invariant, interacting four-dimensional measure with a doubler-free continuum limit.
