@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a4b8cf17f7ad6df86bb8f917ff3006f9564e6bca",
-  "pinned_at": "2026-12-17T02:05:20Z",
+  "commit": "9c8844fcdb2c1df70d5337253da39974d3604f68",
+  "pinned_at": "2026-12-17T04:58:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3133,8 +3133,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FiniteScaleAnchorComparison",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FiniteScaleAnchorComparison.finite_scale_anchor_comparison",
       "kind": "theorem",
-      "statement_id": "sha256:b56aed99376ee2d2900d38ae6dd0692bea30951a2c39bdd46ef503728690849f",
-      "line": 145,
+      "statement_id": "sha256:a6fcfd251f2726398fa5a83173b341b5befbb9782a44d4e93bf0a376fdb3e404",
+      "line": 149,
       "signature": "theorem finite_scale_anchor_comparison : let readAnchor (sample : ℝ × ℝ × ℝ × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
@@ -3227,7 +3227,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapAnchorRadial.fixed_cap_anchor_global_infimum",
       "kind": "theorem",
-      "statement_id": "sha256:4245581b48edff14712c338171d08c9ccf52d5f8b672cb7c07aa6f6d5f9da0bc",
+      "statement_id": "sha256:a4f88cb9a5bdfbe7fe0c3585c4a208671ede2eaefa3092abbfa451f33301ba37",
       "line": 918,
       "signature": "theorem fixed_cap_anchor_global_infimum : let read",
       "axioms": [
@@ -3240,7 +3240,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/FixedCapAnchorRadial",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.FixedCapAnchorRadial.fixed_cap_anchor_radial_threshold",
       "kind": "theorem",
-      "statement_id": "sha256:4245581b48edff14712c338171d08c9ccf52d5f8b672cb7c07aa6f6d5f9da0bc",
+      "statement_id": "sha256:a4f88cb9a5bdfbe7fe0c3585c4a208671ede2eaefa3092abbfa451f33301ba37",
       "line": 312,
       "signature": "theorem fixed_cap_anchor_radial_threshold : let direction : ℝ × ℝ",
       "axioms": [
@@ -3280,7 +3280,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.JointDepthDirection.joint_depth_direction_attainment",
       "kind": "theorem",
       "statement_id": "sha256:5b9b696edb75135e6e8e4e2ac905e2cdb1bd411b2934561172d75fc79e7293d3",
-      "line": 638,
+      "line": 639,
       "signature": "theorem joint_depth_direction_attainment : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
@@ -3384,7 +3384,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactBranchDisagreement.moving_cap_contact_branches_disagree",
       "kind": "theorem",
       "statement_id": "sha256:b19794cf2d9c97412dfa19c11128a408449f67e16c3c5dd8613c5f0633f89d06",
-      "line": 286,
+      "line": 289,
       "signature": "theorem moving_cap_contact_branches_disagree : let read (input : (ℝ × ℝ) × ℝ)",
       "axioms": [
         "Classical.choice",
@@ -3552,7 +3552,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactCurve",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactCurve.moving_cap_contact_curve",
       "kind": "theorem",
-      "statement_id": "sha256:55ea9b9d58dd152daf0176a4543fe860e205c0d8218caac7a7a047909b28b316",
+      "statement_id": "sha256:3ac647c8fe5947f74336947d44805e68c9c5a6f654e3f8aca94001c9c5e96836",
       "line": 948,
       "signature": "theorem moving_cap_contact_curve : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
@@ -3646,6 +3646,19 @@
       "statement_id": "sha256:f33d5d4aa4ef62b0424cd56e6227d7b8027b39a57636f99463dea238327b0d55",
       "line": 152,
       "signature": "theorem moving_cap_fixed_reference_first_variation : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TimeCoefficient.moving_cap_fixed_reference_closed_coefficients": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/TimeCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FirstVariation.TimeCoefficient.moving_cap_fixed_reference_closed_coefficients",
+      "kind": "theorem",
+      "statement_id": "sha256:51be5549e4c62f9986f7a418d7c939b17ebc83f6b37143cebda2e2393ef5b23f",
+      "line": 196,
+      "signature": "theorem moving_cap_fixed_reference_closed_coefficients : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -4007,8 +4020,8 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSlope",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactSlope.moving_cap_contact_slope",
       "kind": "theorem",
-      "statement_id": "sha256:c84aafb0c063aff05bcb394692031c6560a3be64311f752b5c7c61aa7f41091f",
-      "line": 593,
+      "statement_id": "sha256:d3ce8cbac5993ba91ec76de89196645c36153ad5e4ad64b70ffbb9d09405738f",
+      "line": 602,
       "signature": "theorem moving_cap_contact_slope : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactSublevelVolume.moving_cap_sublevel_volume": {
@@ -4175,7 +4188,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.SignedDirectionGain.signed_directional_gain",
       "kind": "theorem",
       "statement_id": "sha256:2bb53ed2006f86feb97c21271b5ca5a495e35ef5d175acb5cccbfd30daa3731b",
-      "line": 467,
+      "line": 473,
       "signature": "theorem signed_directional_gain : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
