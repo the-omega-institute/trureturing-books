@@ -361,7 +361,7 @@ $$
 
 [§32.7.1](ch39-s35-infinity-free-transcendental-free-rational-mathematics.md#sec-ch39-35-1) 的同一句话里有两种说法：状态驻留在高度不超过 $M$ 的格网上；复合运算产生更高的分子分母时，高度界随之提高。前一种限制状态，上面四种读法都按它来读。后一种只限制一步运算。本注记不替正文在两者之间作选择（`MODEL`，未定）。若只限制一步，每一步的高度不超过 $M$ 时，$n$ 步复合所得射线 $[P:Q]$ 满足 $P^2+Q^2\le(2M^2)^n$，非零的 $\kappa=Q^2/(P^2+Q^2)$ 不小于 $(2M^2)^{-n}$；要做出 $0<\kappa\le\varepsilon$ 的状态，至少要 $\ln(1/\varepsilon)/\ln(2M^2)$ 步。步数不限时，能到达的既约射线 $[P:Q]$ 正是 $P^2+Q^2$ 的每个奇素因子都能写成两个不超过 $M$ 的整数的平方和的那些（手工推导）：$M=13$ 时 $[14:1]$ 到不了，因为 $197=14^2+1^2$ 是素数。$M\ge2$ 时这些射线在圆上稠密，因为 $[2:1]$ 转过的角 $\arctan\frac43$ 不是 $\pi$ 的有理倍数。所以在任何有限的测角精度下，这种读法对角度都没有限制，能检验的只有步数律，而它还缺“一步”的物理定义。
 
-**复算。** [精确复算](https://github.com/the-omega-institute/trureturing-experiments/tree/f1e8ff0fad805f8592fe1043e6a6f9f405a925ee/experiments/ch39-omega-research/replay/ch39-background-free-records) 中，`chain_vectors.py` 对应读法一的链式值，`chain_rays.py` 对应读法二的链式值，`chain_circle.py` 对应读法三，`chsh_window.py` 对应读法二的 CHSH 阶梯，`chsh_directions.py` 对应读法一在三维里的 CHSH 最大值，`chain_split4.py` 对应读法四，`chain_visibility.py` 对应计入可见度的比较，`chain_single_beam.py` 对应读法三的有保证下界，包括两个粒子的 $n=18$ 与单个粒子的版本。
+**复算。** [精确复算](https://github.com/the-omega-institute/trureturing-experiments/tree/1912ada132abc1fbfa3b5a0f10cfeb5c44f811da/experiments/ch39-omega-research/replay/ch39-background-free-records) 中，`chain_vectors.py` 对应读法一的链式值，`chain_rays.py` 对应读法二的链式值，`chain_circle.py` 对应读法三，`chsh_window.py` 对应读法二的 CHSH 阶梯，`chsh_directions.py` 对应读法一在三维里的 CHSH 最大值，`chain_split4.py` 对应读法四，`chain_visibility.py` 对应计入可见度的比较，`chain_single_beam.py` 对应读法三的有保证下界，包括两个粒子的 $n=18$ 与单个粒子的版本。
 :::
 
 本节末尾按全书四层认识论契约对 `RFOG` 全部结论作严格封账：
