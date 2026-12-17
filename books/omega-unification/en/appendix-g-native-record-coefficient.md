@@ -69,3 +69,26 @@ The singleton connects once to every pair and each triple has multiplicities one
 $$
 C_*\le[(2-\sqrt2)^2\,22.029864]^{1/3}<1.962593 .
 $$
+
+## Optimizing the six transfers {#ou-native-slot-transfer-envelope}
+
+Consider all nonnegative amounts $x_0,\ldots,x_5$ in the [permuted transfers](#ou-native-slot-double-transfer) with all twenty triple budgets positive. Denote the displayed pair-block matrix there by $L_m(x)$ and the infimum of $\max_m\lambda_{\max}(L_m(x))$ by $F$. Then
+$$
+22.02986<F<22.029864.
+$$
+
+The preceding construction gives the upper bound. For the lower bound, summing the twenty budgets gives $20+10(1-\sqrt3)\sum_a x_a>0$, hence $\sum_a x_a<3$. Replace $\sqrt3$ by the smaller rational $1.73205080756887$. The budgets increase weakly, so the matrices decrease weakly in positive semidefinite order. Take the Rayleigh quotients $f_4,f_5$ of the resulting matrices on the following vectors
+$$
+z_4=(32206648,39268179,50295902,69936143),
+\quad z_5=(30608165,35623535,42604611,52988705,56312949).
+$$
+
+Each quotient is convex since its nonconstant terms are nonnegative multiples of reciprocals of positive affine functions. At the preceding two-position choice $x^0$, put $v_m=f_m(x^0)$ and $d_m=\nabla f_m(x^0)$. With zero-based indices take
+$$
+t=\frac{d_5[4]}{d_5[4]-d_4[4]},\qquad d=t d_4+(1-t)d_5 .
+$$
+Direct rational substitution gives $0<t<1$. Weight the two supporting affine functions by $t,1-t$ and use the bound on the sum of the amounts. This yields
+$$
+F\ge t v_4+(1-t)v_5-d\cdot x^0+3\min(0,\min_i d[i])>22.02986 .
+$$
+Thus $[(2-\sqrt2)^2 F]^{1/3}$ lies between $1.962592$ and $1.962593$. The lower endpoint limits this particular family of spectral certificates. Other native constructions may improve the full coefficient.
