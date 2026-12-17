@@ -150,3 +150,33 @@ $$
 1-\cos(a-c)+(2-s)(\cos c-\cos a)
 $$
 when $a$ belongs to $B$, omitting the last term for outside pairs. For unequal cosines the ratio $(1-\cos(a-c))/|\cos c-\cos a|$ equals $|\sin((a-c)/2)/\sin((a+c)/2)|$. For odd grid differences it is at least $\tan(\pi/12)=2-s$ by parity of the sum, and for nonzero even differences modulo twelve at least $1/2$. Thus the product is nonnegative. By disjointness and product-to-sum it is linear in the table. Every low term has an equal pair and vanishes. Only masks splitting every pair contribute. There are $2^{3-b}$ such masks in each charged orbit, with respective scores $8(1\pm(2-s))^b$. Their ratio forces the claimed price.
+
+## Optimizing all 41 subset transfers {#ou-native-slot-nested-envelope}
+
+Let $F$ be the infimum of $\max_m\lambda_{\max}(L_m)$ with $W(M)=1+\sum_B x_B d_B(M)>0$ on every triple, $x_B\ge0$, $1\le |B|\le3$. Then
+$$
+21.512157964051<F<21.512157964053,\qquad
+1.947096761397<((2-\sqrt2)^2F)^{1/3}<1.947096761398.
+$$
+
+At $x^0$ take the following amounts on the last one, two and three positions respectively, zero elsewhere.
+$$
+10^{-15}(100479783035649,99715240032364,52529267547405).
+$$
+Substitute $s_+=1.7320508075688773$ for $\sqrt3$ throughout the debits $s^{|B|}$. This decreases budgets weakly. Direct rational substitution gives positive budgets and positive leading principal minors of $21.512157964053 I-L_m$ for $2\le m\le5$. The remaining block has eigenvalue one.
+
+For the lower bound substitute $s_-=1.7320508075688772$ instead. This increases budgets weakly on the entire feasible set. Let $f_m$ denote the resulting Rayleigh quotient on $z_m$, using the following rows in increasing order of $m$.
+$$
+\begin{aligned}
+z_2&=(472207258648273,881487552311366),\\
+z_3&=(368465567087231,501118538906101,783015539970760),\\
+z_4&=(323296473572478,393740305233718,503434930413332,697854736352617),\\
+z_5&=(306109514364808,355069339423490,422672503902449,517028730467533,578145289466821).
+\end{aligned}
+$$
+Form $G$ with columns $\nabla f_m(x^0)$, and restrict its rows to the three active sets to get $G_A$. Solve $\mathbf1^\top t=1$, $G_A t=0$. Rational elimination gives a unique positive solution (approximately $0.003296,0.038653,0.213912,0.744139$), with all 38 remaining entries of $Gt$ strictly positive. Each quotient is convex by the reciprocal formula. Its tangent contributes to the following bound.
+$$
+\max_m\lambda_{\max}(L_m(x))\ge\sum_m t_m f_m(x^0)+(Gt)^\top x
+\ge\sum_m t_m f_m(x^0)>21.512157964051.
+$$
+The last constant sum is independent of $x$. Bracket $\sqrt2$ between $1.4142135623730950$ and $1.4142135623730951$ to obtain the coefficient bounds. Only the upper endpoint transfers to the unrestricted native problem.
