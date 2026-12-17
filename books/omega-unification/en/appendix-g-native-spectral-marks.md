@@ -65,3 +65,29 @@ $$
 1017500I-\sum_i n_i M_i,\qquad n=(188278,242916,549660,-450340).
 $$
 The root interval gives $\|10^6w-n\|_\infty<1$ and $1/t>1.01757$. Since each $M_i$ has norm at most one, the remaining supports are below $1.017504$. This completes the check.
+
+## An exact conditional phase interval {#ou-native-mark-arc}
+
+In the [noiseless four comparisons](#ou-native-mark-quarter), put $c=|\cos\theta|$. For $1/10\le c\le2/5$ the optimal maximum dark-probability error is $(c-x)/2$, where $2c^2<x<c$ is the unique solution of
+$$
+\sqrt{3x^2/2-2c^4}+\sqrt{(1-2x)^2-(x-2c^2)^2}=1-c-c^2+x/2.
+$$
+Negating both endpoints reverses just the first two overlaps, so it suffices to take a positive cosine. Use the preceding ellipse and circle in proportions $2x,1-2x$, with
+$$
+a=c^2/x,\quad b=(x-2c^2)/(1-2x),\quad
+g=\sqrt{3/8-a^2/2},\quad t=\sqrt{1-b^2}.
+$$
+The first two overlaps equal $x$ and the last two sum to $2c^2$. The equation makes the third equal to $1-c+x$. Thus all four errors in overlap have magnitude $c-x$.
+
+Write $F$ for the left side minus the right side. Both radicals are concave in $x$ by concavity of $\sqrt{u^2-v^2}$ on $u>|v|$. At $2c^2$ the difference is $c-2c^2>0$. At $x=c$ it is negative since the third overlap would have to reach one, whereas the circle contributes $t=\sqrt{1-c^2}<1$ with positive weight and the ellipse contributes at most one. This gives a unique root with $F_x<0$. Also $F_c\ge1+2c-4c^3/(2c^2)=1$ because the first radical is at least $2c^2$ and the second is nondecreasing in $c$ at fixed $x$ in this region. Thus the root increases with $c$.
+
+Use the preceding formulas for $r,h,k,w$. They still expose both points with support $1/t$. The following interval certificate checks $r,k>0$, $|h|<1/2$ and excludes larger support on the remaining 82416 pairs.
+
+Start with the stated interval. On $[l,u]$ enclose $x$ between the lower bisection bound at $l$ and the upper bound at $u$, taking 35 steps from each initial bracket $[2c^2,c]$. For radicals $\sqrt P+\sqrt Q$ and positive right side $L$, test positivity of $F$ by $L^2<P+Q$ or $(L^2-P-Q)^2<4PQ$. Apply ordinary rational interval operations to the formulas for $a,b,g,t,r,h,k$ in order, bounding each square root by its floor at ten decimal places and the next decimal unit. Subdivide if the bounds do not establish $0<a<4/5$, $0<b<1$ or the required signs.
+
+Put $N=10^{10}$. Round the midpoint of the box for $Nw$ down componentwise to $n$. With $\Delta$ denoting interval width, set
+$$
+E=(\Delta r+\Delta k+2\Delta h)/2+4/N,\qquad
+J=\lfloor N(1/t_{\max}-E)\rfloor.
+$$
+Whenever $JI-\sum n_i M_i$ has positive leading principal minors, the pair is certified on this entire interval since $\|w-n/N\|_1\le E$ and $\|M_i\|\le1$. Pass only uncertified pairs to both halves. All tests finish by depth 16 with 19581 nodes including the root. This proves the support bound and hence optimality by the same sign argument.
