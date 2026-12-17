@@ -206,3 +206,125 @@ $$
 After substituting $x=c-e$, stationarity implies $H=H_c=0$ since the branch is differentiable. Isolate the roots of $\operatorname{Res}_e(H,H_c)$ by Sturm counting on $[0.077,1/2]$. Besides $1/2$ there are just two, one in the stated bracket and the other in $(0.46282831791206,0.46282831791208)$. Refine both brackets to width $10^{-17}$ and bisect the original unsquared equation 70 times at the left endpoints. The optimum is 1-Lipschitz in $c$ here because each target probability is, so the bracket width bounds the additional error. The second candidate gives less than $0.003$, leaving only the first and yielding the stated bounds.
 
 Consequently for $TD\to\infty$ and $p=o(1)$ the supremum of the optimal conditional error over retained marks tends to this same maximum. Indeed Riemann–von Mangoldt supplies an ordinate with $\gamma D$ in every fixed neighborhood of $\arccos c_*$ for all sufficiently small $D$. Continuity and uniform convergence of $\delta_p$ to $\delta_0$ give the lower limit and the global upper bound. This concerns mark-dependent preparation before the comparison is drawn.
+
+## Motion of the conditional peak {#ou-native-mark-noise}
+
+Write $f(c,p)$ for the optimal [four-test error](#ou-native-mark-four-tests) at absolute cosine $c$ and independent record flip probability $p$. For sufficiently small $p\ge0$ its maximum $M(p)$ occurs at a unique $c(p)$. Both functions are analytic at zero, with
+$$
+-1.406123399<M'(0)<-1.406123398,\qquad
+1.771560759<c'(0)<1.771560761.
+$$
+Put $v=1-2p$, $m=vc$, $e=2f(c,p)$ and $x=m-e$. Near the [noiseless peak](#ou-native-mark-peak) the target is $(m,m,v^2,2m^2-v^2)$. Use
+$$
+P=3x^2/2-2m^4,\quad Q=(1-2x)^2-(x-2m^2)^2,\quad
+L=v^2-m-m^2+x/2,\quad H=(L^2-P-Q)^2-4PQ.
+$$
+At the peak $P,Q,L,L^2-P-Q$ are positive and $H_e<0$. The implicit root of $H=0$ therefore satisfies $\sqrt P+\sqrt Q=L$ locally. In the [ellipse and circle construction](#ou-native-mark-arc) replace $c$ by $m$ in $a,b$, retaining weights $2x,1-2x$. The four overlaps become $(x,x,v^2-e,2m^2-v^2+e)$. The signs of the supporting normal and all residual matrix gaps are strict at the peak by the interval certificate, hence persist nearby. Both active families retain equality by their support formulas. This proves local optimality and analyticity.
+
+At the noiseless peak $H_c=0$. Implicit differentiation gives
+$$
+K=-f_{cc}=\frac{H_{cc}}{2H_e}\in(0.394586557,0.394586558),\quad
+M'(0)=-\frac{H_p}{2H_e},\quad c'(0)=\frac{H_{ce}H_p-H_{cp}H_e}{H_{cc}H_e}.
+$$
+The bounds follow by expanding the numerators and denominators separately at $p=0$ and bounding each monomial on the preceding peak brackets for $c,e/2$. Strict negative curvature gives a unique nearby analytic critical point. Uniform convergence to the noiseless error and its unique maximum exclude all maximizers outside this neighborhood for small $p$.
+
+If $TD\to\infty$ and $p=o(1)$, then
+$$
+0\le M(p)-\sup_{0<\gamma\le T} f(|\cos(\gamma D)|,p)=O(D^2).
+$$
+Indeed Riemann–von Mangoldt with remainder $O(\log t)$ puts an ordinate within a sufficiently large fixed distance of $\arccos(c(p))/D$. Its cosine misses by $O(D)$ and the first derivative at the maximum vanishes. The second derivative is uniformly bounded nearby.
+
+## Marks near the worst phase {#ou-native-mark-window}
+
+Keep the [moving peak](#ou-native-mark-noise) and the normalized signed Poisson law. Let $\epsilon\downarrow0$, $D=o(\sqrt\epsilon)$, $p=o(1)$ and $TD\to\infty$. Put $c_*=c(0)$ and $K=-f_{cc}(c_*,0)$. Then
+$$
+\Pr_T\{f(|\cos(\Gamma D)|,p)\ge M(p)-\epsilon\}
+\sim\frac{\sqrt{2/K}}{\pi Z(1-c_*^2)^{3/2}}\,D\log(1/D)\sqrt\epsilon .
+$$
+
+By uniqueness, compactness and uniform convergence only the analytic neighborhood contributes. Taylor expansion about $c(p)$ gives the two boundary displacements $\pm\sqrt{2\epsilon/K}(1+o(1))$. Thus on the positive phase axis the event consists of intervals about $|j\pi+\arccos c(p)|$, $j\in\mathbb Z$, of common asymptotic length
+$$
+w=2\sqrt{2\epsilon/K}/\sqrt{1-c_*^2}.
+$$
+For fixed $j$ write $t_j=|j\pi+\arccos c_*|$. Counting both signs through the positive ordinate with its full weight, Riemann–von Mangoldt gives the mass of this interval as
+$$
+(1+o(1))\frac{D\log(1/D)w}{2\pi Z t_j^2}.
+$$
+Indeed the ordinate interval has length asymptotic to $w/D\to\infty$, absorbing the logarithmic counting remainder. For every $j$, including intervals clipped by the cutoff, the count is $O((1+w/D)\log((2+|j|)/D))$ and the weight per occurrence is $O(D^2/(1+|j|)^2)$. Dividing by $D\log(1/D)w$ therefore gives a summable majorant independent of the parameters. Sum the limits and use $\sum_{j\in\mathbb Z}t_j^{-2}=\csc^2(\arccos c_*)$ from the cotangent partial fractions.
+
+Under the RH input use [Littlewood's counting remainder](ch12-shared-arithmetic-clock.md) $O(\log t/\log\log t)$. Write $B=\log\log(1/D)$. The same equivalent holds under the weaker width requirement $D/B=o(\sqrt\epsilon)$. Indeed each interval count is now bounded by $O((w/D+1/B)\log((2+|j|)/D))$ since its ordinate height is at least a constant times $1/D$. For fixed $j$ the new remainder is negligible and the same summable majorant applies. Moreover a sufficiently large fixed multiple of $1/B$ on either side of $\arccos(c(p))/D$ supplies a positive count by the main term. The preceding quadratic sampling loss therefore improves to $O(D^2/B^2)$.
+
+## How much of the peak can one bit retain? {#ou-native-mark-bit}
+
+In the [shrinking window regime](#ou-native-mark-window), disclose just one bit about the common mark before choosing the comparison. It may be randomized using the mark alone. On the event $E$ that the bit equals one, average the four target probabilities before taking their distance to the native preparation set in maximum norm. Denote this conditional error by $J(E)$. The recipe can adapt to the bit, with no access to the selected comparison.
+
+Let $w$ be the [ellipse and circle normal](#ou-native-mark-quarter) at the [noiseless peak](#ou-native-mark-peak), $\lambda=-w_4/\|w\|_1>0$, and $\ell=\log(1/D)$. Then
+$$
+\sup_{J(E)\ge M(p)-\epsilon}\Pr_T(E)
+\sim \rho(c_*)\sqrt{12/\lambda}\,D\ell\sqrt\epsilon,\qquad
+\rho(z)=\frac{1}{4\pi Z(1-z)\sqrt{1-z^2}} .
+$$
+The bit can select a band of signed cosine $X=\cos(\Gamma D)$ about the **positive** maximizer $c(p)$. Both signs of the ordinate are included.
+
+First consider any sequence of qualifying events. Every weak limit of the conditional laws of $X$ is supported on $\{\pm c_*\}$ by convexity of distance to the feasible convex set, uniform convergence and uniqueness of the maximizing absolute cosine. A nontrivial mixture of the two signs gives strictly smaller error. Indeed mix the attaining preparations in the same proportions. This gives strict slack in the first two errors by sign cancellation. Now add a small positive fraction of a repeated grid recipe matching the last two entries exactly. The latter exists by mixing repeated cosines zero and one to attain second moment $c_*^2$. The first two errors still have slack. Continuity thus forces every limit to be a point mass.
+
+Put $\mu=|\mathbb E[X\mid E]|$ and $V=\operatorname{Var}(X\mid E)$. After sign reflection the averaged overlap target differs from the target at $\mu$ only by $2v^2 V$ in its fourth entry. Near the peak the distance is analytic in $(\mu,p,V)$. Indeed in the [moving-peak equations](#ou-native-mark-noise) replace $m^2$ by $m^2+v^2 V$ throughout, keeping $m=v\mu$. The implicit derivative in the error variable is nonzero, and the strict support gaps persist. The support inequality at the peak is tight, so differentiating the distance in this fourth coordinate gives $w_4/(2\|w\|_1)$ in overlap units. Consequently
+$$
+M(p)-J(E)=(K/2+o(1))(\mu-c(p))^2+(\lambda+o(1))V .
+$$
+
+For centers $z_D\to z=\pm c_*$ the measures of $(X-z_D)/\sqrt\epsilon$ divided by $D\ell\sqrt\epsilon$ converge locally to $\rho(z)$ times Lebesgue measure. Apply the preceding interval count to each inverse branch and sum using the same majorant. The positive phase centers are $|2j\pi+\arccos z|$ and their inverse squares sum to $1/(2(1-z))$. The change of variable contributes $1/\sqrt{1-z^2}$.
+
+Center at the signed conditional mean. The scaled selected submeasure is dominated by this full measure and its second moment is at most $(1/\lambda+o(1))$ times its mass. Chebyshev puts at least half its mass on a fixed compact interval, giving bounded total mass and then tightness. Along any convergent subsequence the limiting mass $b$ has density bounded by $\rho(z)$ and second moment at most $b/\lambda$ by lower semicontinuity. Filling the centered interval first minimizes this moment, giving $b^3/(12\rho(z)^2)\le b/\lambda$. The larger density is at $+c_*$. Conversely choose $|X-c(p)|\le r\sqrt\epsilon$ for fixed $r<\sqrt{3/\lambda}$. The scaled conditional law tends to the uniform law on $[-r,r]$, giving loss $(\lambda r^2/3+o(1))\epsilon$. Letting $r$ increase to the endpoint proves the formula.
+
+Dividing by the full-mark near-peak mass gives $(1+c_*)\sqrt{6K/\lambda}/4\in(0.83985478934,0.83985478935)$. For arithmetic verification substitute $m^2+V$ for $m^2$ in $H$ at $p=0$ and evaluate $H_V/(2H_e)$ at the peak and $V=0$. The peak brackets give $0.31883821662<\lambda<0.31883821663$. The ratio compares two masses. Membership in the selected event need not imply that the individual error exceeds the same threshold.
+
+## Allocating two bits between the peaks {#ou-native-mark-two-bits}
+
+Use the [one-bit setting](#ou-native-mark-bit) with four possible outputs. Sum the probabilities of all outputs whose conditional error is at least $M(p)-\epsilon$. Write $B_2$ for the supremum of this sum and $B_1$ for the one-bit supremum. Put $\kappa=K/2$, $q=(1-c_*)/(1+c_*)$ and
+$$
+F_m=\sqrt{\frac{m^2\lambda}{\lambda+(m^2-1)\kappa}}.
+$$
+Then $B_2/B_1\to F_2+q\in(1.80566309311,1.80566309312)$. Two selected outputs go to the positive cosine peak and one to the negative peak. The fourth collects the remainder.
+
+Each qualifying output has probability at most $B_1=o(1)$, leaving at most three such outputs. Pass to subsequences fixing their peak signs as in the one-bit proof. At one peak with density $\rho$, center at the signed moving peak and scale displacements by $1/\sqrt\epsilon$ and masses by $1/(D\ell\sqrt\epsilon)$. For $m$ selected outputs let the limiting masses be $b_i$ with sum $b$. The aggregate limit has density bounded by $\rho$ since output probabilities given a mark sum to one. The scaled means stay bounded and the scaled variances are bounded by the loss expansion. Tightness and convergence of first moments follow, and zero limiting masses can be dropped.
+
+Let $T$ be the aggregate second moment about the peak and $T_i$ each output's second moment about its own mean, without normalizing masses. By lower semicontinuity and $\lambda>\kappa>0$, the summed loss constraint gives
+$$
+b\ge\kappa T+(\lambda-\kappa)\sum_iT_i
+\ge\frac{\kappa b^3+(\lambda-\kappa)\sum_i b_i^3}{12\rho^2}
+\ge\frac{b^3}{12\rho^2}\left(\kappa+\frac{\lambda-\kappa}{m^2}\right).
+$$
+The second inequality fills intervals at density $\rho$ about the respective centers. Thus the bound is $F_m$ times the one-cell limit at this peak. For $m=1,2$ it is sharp. Divide the centered interval of length $F_m\sqrt{12/\lambda}$ into $m$ equal parts. Their limiting losses are equal by reflection and every moment bound is tight. Shrink the interval by a fixed factor below one before taking limits, then let the factor tend to one.
+
+The negative-to-positive density ratio is $q<1$. The preceding bounds on $\lambda,K,c_*$ give $F_3<1+q$ and $F_2>1$. Hence concentrating all three outputs on either side loses to splitting them, and $F_2+q>1+qF_2$. This proves the allocation and the limit.
+
+## A finite partition for any fixed alphabet {#ou-native-mark-finite}
+
+Use the [two-bit notation](#ou-native-mark-two-bits) and put $\tau=\kappa/\lambda$. At either peak multiply the scaled displacement by $\sqrt\lambda$. Define $L_m$ to be the maximum total length assigned to $m$ labels in a partition of $[-4,4]$ with an additional discard label. Each nonempty selected label, under uniform length on its union of intervals, must satisfy
+$$
+\operatorname{Var}(Y)+\tau(\mathbb E Y)^2\le1.
+$$
+It suffices to allow $3\binom{m+1}2$ internal cuts. Put $L_0=0$. For $n\ge2$ fixed outputs, the supremum of total qualifying probability is asymptotic to
+$$
+\frac{D\ell\sqrt\epsilon}{\sqrt\lambda}
+\max_{i+j=n-1}\left(\rho(c_*)L_i+\rho(-c_*)L_j\right).
+$$
+
+Indeed the preceding compactness argument applies to any fixed number of outputs. At least one must be discarded. After division by the local density, limiting measures have aggregate density at most one. For mean $a$ the loss is the minimum over $z$ of the expectation of $Y^2-2(1-\tau)zY+(1-\tau)z^2$, attained at $z=a$. Since $\tau>0.6$, $|a|\le1/\sqrt\tau$ and this integrand at $a$ exceeds one for $|Y|>4$. Discarding such tails preserves feasibility and decreases length, so for the maximum one must also exclude any advantage from using the tails.
+
+To retain the mass, first sum the losses weighted by the respective masses. The aggregate second moment times $\tau$ is at most the total mass $b$, and filling at unit density gives $\tau b^3/12\le b$. Thus $b<5$. There is enough unused density in $[-5/2,5/2]$ to relocate all mass outside $[-4,4]$. For every original mean $a$ the fixed quadratic above is lower everywhere in this inner interval than anywhere outside the outer one, since $(1-\tau)|a|<0.52$. Relocation preserves each mass and can only reduce its loss after minimizing again.
+
+For the finite partition step allow measurable label probabilities summing to one, counting discard as label zero. The attainable vectors of moments of degrees zero through two for labels $1,\ldots,m$ form a compact convex body by weak-star compactness. Equal probabilities give an interior point by small independent quadratic perturbations absorbed by the discard label, since the polynomial Gram matrix is invertible. At any interior moment vector maximize the integral of $jY^3$ summed against the label probabilities $j=0,\ldots,m$. The concave value function has a supporting affine majorant there. Subtracting its linear moment charges makes the optimizer maximize pointwise among cubics $jY^3+P_j(Y)$ with $\deg P_j\le2$. Ties occur only at the stated finite number of possible cuts. Boundary moment vectors follow by approximation and compactness of ordered cuts and finitely many label sequences. This preserves all three moments and proves attainment. Conversely shrink a maximizing partition slightly toward zero and apply local measure convergence as in the one-bit proof. All nonempty cells then have strict slack. Let the shrink factor tend to one.
+
+For $m\ge3$ the earlier bound $L_m\le\sqrt{12}F_m$ is strict. Attainment of equality would require equal lengths filling adjacent intervals centered collectively at zero. Their means have unequal absolute values, so with equal variances they cannot all have loss one. Yet $L_3>L_2$. Set
+$$
+r=0.04,\qquad a=2.03732,\qquad b=2.04990.
+$$
+Use $[r,a]$ and its reflection separately. Assign the remaining part of $[-b,b]$ to a third label, combining the center and both ends. Endpoints may be assigned arbitrarily. The previous rational brackets give
+$$
+\frac{(a-r)^2}{12}+\tau\frac{(a+r)^2}4<1,\qquad
+\frac{r^3+b^3-a^3}{3(r+b-a)}<1,\qquad
+b>\frac{2}{\sqrt{\tau+1/3}}+0.00023.
+$$
+Thus $L_3\ge2b>L_2+0.00046$. This is a certified gain, without a claim of optimality for this partition.
