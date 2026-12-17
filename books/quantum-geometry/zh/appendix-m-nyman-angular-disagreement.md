@@ -632,6 +632,22 @@ $$
 完整证明由 Lean 内核检查。
 :::
 
+### 沿直线接近接触阈值时的体积比较 {#sec-app-m-nyman-cancellation-ray}
+
+固定斜率 $\lambda>s$，沿 $w=k+\lambda t$ 接近接触阈值。由 $W_*'(0)=s$，间隙 $d=w-W_*(t)=(\lambda-s)t+o(t)$ 对充分小的正 $t$ 为正。归一化体积沿这条射线的一阶系数为 $A_t+\lambda A_w$。
+
+::: {.theorem #thm-app-m-nyman-cancellation-ray title="抵消射线及其两侧的符号" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/CancellationRay.moving_cap_fixed_reference_cancellation_ray"}
+对径向根，有 $3/2<A_t/(C_0k)<38/25$ 且 $A_w<0$。唯一的抵消斜率为 $\lambda_*=A_t/(-A_w)>s$。对每条固定斜率 $\lambda>s$ 的射线，$\lambda<\lambda_*$ 时，归一化有符号分歧体积 $V(\ell)/(td^3)$ 最终严格大于 $C_0$。$\lambda>\lambda_*$ 时，它最终严格小于 $C_0$。在 $\lambda=\lambda_*$ 时，偏差为 $o(t)$。对每个固定的有界截止参数区间，这些比较与余项在该区间及所有取到最优值的参考点及其面极小值上一致成立。
+:::
+
+::: proof
+闭式公式给出 $A_t+sA_w=C_0(4k-3E_{12}/(H+D))$。在径向根区间 $(0.82224,0.82225)$ 上作有理区间求值，得 $4k-3E_{12}/(H+D)>0$ 及 $A_t/(C_0k)$ 的上下界。沿射线的一阶系数为 $(\lambda_*-\lambda)(-A_w)$。当系数非零时，将一致余项控制在其绝对值的一半乘以 $t$ 之内。在抵消斜率处，一阶项消失，同一估计给出 $o(t)$。
+
+完整证明由 Lean 内核检查。
+:::
+
+截止割线给出两个截止水平的二阶项之差。抵消射线上单个截止水平的二阶项需要计算该射线上的体积二阶变分。
+
 ## 饱和前的加权缺口
 
 ::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit title="椭圆帽的精确加权缺口" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit"}

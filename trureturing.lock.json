@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9c8844fcdb2c1df70d5337253da39974d3604f68",
-  "pinned_at": "2026-12-17T04:58:42Z",
+  "commit": "d13b85db8ca24c358997d223aac821432f9f579e",
+  "pinned_at": "2026-12-17T06:39:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3633,6 +3633,19 @@
       "statement_id": "sha256:26ead8fdaeb16f227c89d9f72be0d7107d41bf0cafa5b78a712f6fdc749aabf1",
       "line": 588,
       "signature": "theorem moving_cap_angular_threshold_shift : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/CancellationRay.moving_cap_fixed_reference_cancellation_ray": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/CancellationRay",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FirstVariation.CancellationRay.moving_cap_fixed_reference_cancellation_ray",
+      "kind": "theorem",
+      "statement_id": "sha256:792906e62152ebd2e4321aea2c82f3721770c772bed1f7c4c2a56f6a1e517124",
+      "line": 255,
+      "signature": "theorem moving_cap_fixed_reference_cancellation_ray : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
