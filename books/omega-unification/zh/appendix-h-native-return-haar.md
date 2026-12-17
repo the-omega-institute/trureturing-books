@@ -288,6 +288,8 @@ $$
 
 ## 结论范围与来源
 
+**若同时放宽零点高度截断，次序会影响结论。** 等权计入两种符号及解析重数，逐次重新标定。在每个非空有限截断及有限正增益下，每个入表标记仍让全部合法地址具有正概率。先取回返次数极限便得到 Haar 概率。先令截断趋于无穷，若 $T\kappa_T$ 趋于有限值，结论对每个有理源点仍成立。若 $T\kappa_T\to\infty$，则须按保留的重叠值混合[各支撑子群的 Haar 概率](appendix-h-native-zero-counting-limit.md#ou-native-zero-returns)。在 $q^\dagger=(1+4(i+j+k))/7$ 处，[重叠值为 $1/2$ 的六环](appendix-h-native-zero-counting-limit.md#ou-native-zero-cycle)有源点后验质量 $37/150$，回返输运始终落在 $\{I_2,-I_2\}$ 中。这使两个迭代极限不同。
+
 本文给出指定制备方式下的书面证明，未声称已有对应的冻结版 Lean 验证。趋于无穷的是带符号回返的次数。证明没有给出统一收敛速率、固定实耗时间下的分布、不同链路的乘积 Haar 分布或完整规范群 $G_6$ 的动力学。端点比值沿回路相消为单位元，切空间平行输运则使用另一联络。出现项先验及增益的物理选择仍待解决。H.7.6 的四项第一性原理要求仍全部开放，涉及共同作用量对尺度与耦合的预言、三代手征粒子与局域相互作用测度、同一真空中的味动力学与质子保护，以及洛伦兹引力极限与宇宙学常数。
 
 以下四项背景材料均引自 [*Omega Unification* 的固定版本 997331ffe7189f00fef256d96a6a73a7100a2ea0](https://github.com/the-omega-institute/trureturing-books/tree/997331ffe7189f00fef256d96a6a73a7100a2ea0/books/omega-unification/en)。
