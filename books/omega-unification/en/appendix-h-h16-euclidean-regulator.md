@@ -555,6 +555,8 @@ The finite dynamical wall thus resolves the time-regulator part of [Question 2](
 
 ## H.3.3 Sources and scope {#sec-ou-apph-h16-sources}
 
+The [normal-state question in H.7](appendix-h-native-gauss-finite-energy.md#sec-ou-apph-native-gauss-result) uses the Gauss projection at every vertex as in H.3.1. On the six-site box it quantizes six fixed-radius Higgs orientations alongside the seven quantum links and the full 192-mode wall. Round Laplacians at the sites and the link Casimirs together measure the kinetic cost of preparation. This extra kinematic assumption leaves the Hamiltonian $H$ and the projected thermal trace here unchanged.
+
 The model and finite data come from [Chapter 7](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability) and [Appendix A.9](appendix-a.md#sec-ou-appa-period-five-cartan-readings). The [rough overlap index](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-rough-overlap-index.py) supplies the field, stencil and fiber inertia. The [magnetic Weyl index](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-magnetic-weyl-index.py) supplies the magnetic blocks, inertia and stabilizer weights.
 
 1. M. Lüscher, R. Narayanan, P. Weisz and U. Wolff, [The Schrödinger functional — a renormalizable probe for non-abelian gauge theories](https://arxiv.org/abs/hep-lat/9207009), §4.2, pure gauge transfer and projection.

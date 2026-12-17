@@ -555,6 +555,8 @@ $$
 
 ## H.3.3 来源与适用范围 {#sec-ou-apph-h16-sources}
 
+[H.7 的正规态问题](appendix-h-native-gauss-finite-energy.md#sec-ou-apph-native-gauss-result)沿用 H.3.1 在所有顶点的高斯投影原理。在六点格盒中，除七条量子链路与完整的 192 模壁外，另把六个固定半径的希格斯取向量子化。各点的圆球拉普拉斯算子与链路 Casimir 共同度量制备的动能代价。这项运动学假设不改变本节的哈密顿量 $H$ 或投影热迹。
+
 模型与有限数据见[第七章](ch07-chiral-three-generations.md#sec-ou-ch07-smg-fock-gap-and-wall-stability)和[附录 A.9](appendix-a.md#sec-ou-appa-period-five-cartan-readings)。其中[粗糙重叠指数](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-rough-overlap-index.py)给出场、差分格式和纤维惯性，[磁场外尔指数](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-magnetic-weyl-index.py)给出磁块、惯性和稳定子权。
 
 1. M. Lüscher, R. Narayanan, P. Weisz and U. Wolff, [The Schrödinger functional — a renormalizable probe for non-abelian gauge theories](https://arxiv.org/abs/hep-lat/9207009), §4.2，纯规范转移与投影。

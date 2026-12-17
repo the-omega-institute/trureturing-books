@@ -1,8 +1,10 @@
-# Normal Gauss states, kinetic cost and the persistence test on a gauge–Higgs box
+# Normal Gauss states, kinetic cost and the persistence test on a gauge–Higgs box {#sec-ou-apph-native-gauss-finite-energy}
 
-Can a normal state satisfying Gauss's law reproduce either complete preparation in *Omega Unification*, H.7, once the six Higgs orientations join the seven quantum links of H.3? **Neither law is normal in this representation. Yet finite-energy pure Gauss states reproduce both response frequencies exactly at sufficiently small positive width.** The distinction matters because perfect alignment itself then has probability zero. Fixing the site frames leaves finitely many orbit values. A plaquette determinant detects their singularity and gives an inverse-square energy cost for approaching them. Averaging localized probability densities over frames and taking a square root gives physical vectors. The gap between the four native alignments then protects the original matter test.
+Can a normal state satisfying Gauss's law reproduce either complete preparation in [H.7](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-box) once the six Higgs orientations join the seven quantum links of [H.3](appendix-h-h16-euclidean-regulator.md#sec-ou-apph-h16-thermal)? **Neither law is normal in this representation. Yet finite-energy pure Gauss states reproduce both response frequencies exactly at sufficiently small positive width.** Perfect alignment itself then has probability zero. Fixing the site frames leaves finitely many orbit values. A plaquette determinant detects their singularity and gives an inverse-square energy cost for approaching them. Averaging localized probability densities over frames and taking a square root gives physical vectors. The gap between the four native alignments then protects the original matter test.
 
-## 1. The result
+## 1. The result {#sec-ou-apph-native-gauss-result}
+
+We follow the numbering of the original [hypotheses and theorem](https://github.com/the-omega-institute/trureturing-books/blob/997c2d16de78ce538292a5e9da35dd9ac72a0ce8/books/omega-unification/en/appendix-h-native-gauss-finite-energy.md#L5-L65) and [complete proof](https://github.com/the-omega-institute/trureturing-books/blob/997c2d16de78ce538292a5e9da35dd9ac72a0ce8/books/omega-unification/en/appendix-h-native-gauss-finite-energy.md#L67-L565). [Section 2](#ou-apph-native-gauss-realization) gives a criterion for normal realization and [§3](#ou-apph-native-gauss-records) applies it to the two native orbit laws. [Section 4](#ou-apph-native-gauss-localization) constructs localized states and [§5](#ou-apph-native-gauss-cost) bounds their cost from below. [Section 6](#ou-apph-native-gauss-response) estimates the response and [§7](#ou-apph-native-gauss-width) shows why finite energy suffices to preserve the crossing frequencies.
 
 Use the open $3\times2\times1$ box at instruction epochs. Write $G=S(U(3)\times U(2))$, with blocks $V,W$. The configuration $a$ consists of seven stored links and six unit columns $\xi_x\in\mathbb C^2$, with $\phi_x=\rho\xi_x$, $\rho>0$. Put
 
@@ -13,7 +15,7 @@ $$
 
 Use product probability Haar and round measure $m$, the product metric with link norm squared $-2\operatorname{Tr}(A^2)$ on skew-Hermitian generators and unit round site metrics, and the minimum distance between orbits $d_Y$. Write $\bar m=\pi_*m$. For probabilities on $Y$, $W_1$ is the infimum of mean $d_Y$ over couplings. Section 2 specifies the full 192-mode wall, the action at **all** vertices, the invariant projection $P$ and kinetic form $\mathfrak k$ with positive link and site coefficients $a_e,b_x$. A normal physical state is a positive trace-class operator $\sigma$ of trace one with $P\sigma P=\sigma$. Write $\nu_\sigma$ for its configuration law on $Y$ and $\mathcal E(\sigma)$ for its kinetic expectation.
 
-Let $\nu_+,\nu_0$ be the orbit laws of the persistent and source-posterior preparations of §3, with the entire stationary 22-instruction record. Index the nontrivial zeta zeros $1/2+i\gamma_\ell$ under the frozen RH premise, retaining both signs and each slot of analytic multiplicity. Take $p_\ell>0$, $\sum p_\ell=1$, and $z_\ell=\kappa|\gamma_\ell|$ with $0<\kappa<\infty$. For the first tree bond from $y=x_0$ to $x=x_1$ put
+Let $\nu_+,\nu_0$ be the orbit laws of the persistent and source-posterior preparations of §3, with the entire stationary 22-instruction record. By the frozen classical RH theorem, the nontrivial zeta zeros have the form $1/2+i\gamma_\ell$. Index them with both signs and each slot of analytic multiplicity. Take $p_\ell>0$, $\sum p_\ell=1$, and $z_\ell=\kappa|\gamma_\ell|$ with $0<\kappa<\infty$. For the first tree bond from $y=x_0$ to $x=x_1$ put
 
 $$
 X=\operatorname{Re}(\xi_x^\dagger W(U_{xy})\xi_y),\qquad
@@ -36,7 +38,8 @@ $$
 K>0,\qquad 0<\beta\le R/2,\qquad 24(\log 2)\beta^2<K R^6. \tag{1}
 $$
 
-**Theorem.** In these kinematics the following statements hold.
+::: {.theorem #thm-ou-apph-native-gauss-finite-energy title="Normal Gauss states, kinetic cost and threshold frequencies for the native preparations" status="written-proof" proof="pf-ou-apph-native-gauss-finite-energy" repository="https://github.com/the-omega-institute/trureturing-books" source="Native normal Gauss-state theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2295"}
+In these kinematics the following statements hold.
 
 **1. Exact realization.** A probability $\nu$ on $Y$ is realized by a normal physical state on all bounded invariant Borel configuration readings exactly when $\nu\ll\bar m$. For $h=d\nu/d\bar m$, finite kinetic realization is equivalent to $\sqrt{h\circ\pi}$ belonging to the scalar form domain. Its form value is the minimum kinetic expectation. Both native laws have the same finite orbit support of $\bar m$-measure zero. Even agreement on every continuous invariant reading is impossible for a normal state.
 
@@ -62,11 +65,18 @@ $$
 
 The upper bound on $\sqrt{5/2}\,r$ exceeds $(1-B_*/\log 2)/12>0$. Section 7 gives a larger angular allowance, the equality boundaries and error bounds for general widths and couplings. At every positive width the exact event $X=1$ has probability zero. Thus a fixed finite energy budget suffices for the full family of threshold probabilities at fixed calibration.
 
-The orientation coordinates and kinetic prescription are **MODEL** assumptions. The deductions are written proofs (**ARGUED**). H.3 gives the link representation, H.7 supplies the two records and their strict contrast, and H.6 supplies the background response. The joint conclusion concerns the laws these data induce on physical states. The ordinary trace remains inside a scalar multiplication observable throughout.
+:::
 
-## 2. What a physical density operator can realize
+::: {.proof #pf-ou-apph-native-gauss-finite-energy}
+The orientation coordinates and kinetic prescription are **MODEL** assumptions. The deductions are written proofs (**ARGUED**). H.3 gives the link representation, [H.7.3](appendix-h-native-gauge-higgs-preparation.md#thm-ou-apph-native-gauge-higgs-preparation) supplies the two records and their strict contrast, and [H.6.6](appendix-h-h16-spectral-higgs.md#sec-ou-apph-h16-spectral-response) supplies the background response. The joint conclusion concerns the laws these data induce on physical states. The ordinary trace remains inside a scalar multiplication observable throughout.
 
-### 2.1. Representation and domains
+<a id="ou-apph-native-gauss-realization"></a>
+
+**2. What a physical density operator can realize**
+
+<a id="ou-apph-native-gauss-domains"></a>
+
+**2.1. Representation and domains**
 
 Store $U_{xy}$ from $y=x+\hat\jmath$ to $x$ once per bond, using its inverse for reverse transport. Write $D_5=V\oplus W$ also for the defining space. As in H.3.1 and H.6.1–3 set
 
@@ -108,7 +118,9 @@ Tensor products of the probability-Haar Peter–Weyl basis $\sqrt{d_\lambda}\lam
 
 The orbit metric is $d_Y([a],[b])=\min_k d(a,kb)$, with $d$ the product Riemannian distance. Compactness gives attainment, zero distance identifies a single orbit, and the isometries give the triangle inequality. The continuous surjection from compact $\mathcal C$ makes $Y$ compact with its quotient topology. For bounded Borel $f$ the orbital average $[a]\mapsto\int f(ka)\,dk$ is well defined and Borel. This holds first for continuous $f$ by continuity, then for all bounded Borel $f$ by the bounded monotone class theorem. Hence invariant Borel functions descend. For such a function $f$ multiplication $M_f$ is bounded, commutes with $P$ and acts on $P\mathcal H$. An invariant indicator gives an orthogonal projection, possibly zero. The averaging construction also defines the unique invariant lift of a law on $Y$, by integrating these orbital probabilities. Uniqueness follows by first averaging the test under any invariant lift. This uses neither a free action nor a choice of representatives on the whole quotient.
 
-### 2.2. Exact and finite-energy realization
+<a id="ou-apph-native-gauss-density"></a>
+
+**2.2. Exact and finite-energy realization**
 
 Diagonalize a positive trace-one trace-class operator as $\sigma=\sum_j s_j|\psi_j\rangle\langle\psi_j|$ on the separable space $\mathcal H$, omitting zero eigenvalues. The $\psi_j$ are orthonormal, $s_j>0$ and $\sum_j s_j=1$. The series converges in trace norm, with tail norm equal to omitted mass. By the compact self-adjoint spectral theorem and the trace ideal and basis formulas in Teschl, §6.3, Corollary 6.14 and Lemmas 6.15–16, for bounded Borel $f$,
 
@@ -130,9 +142,13 @@ For finite cost, put $U=(\sqrt{s_j}\psi_j)_j$ with values in the Hilbert direct 
 
 More precisely, for fixed $\eta$ the derivative formula passes to $U$ in $L^2$ by taking an almost everywhere convergent subsequence of arrays, using bounded normalized factors and strong convergence of derivatives. Letting $\eta\downarrow0$ by domination gives the formula with denominator $\|U\|$ where positive and derivative zero elsewhere. Equality in the bound holds precisely when in each frame direction $DU$ is a real multiple of $U$ wherever $U\ne0$ and vanishes on $\{U=0\}$, almost everywhere, by real Cauchy–Schwarz and positive coefficients. Zero kinetic cost means support on constant sections by the zero eigenvalues in (4), hence on constant invariant fiber vectors for physical states. Their law is $\bar m$, itself realized at zero cost.
 
-## 3. The two native records
+<a id="ou-apph-native-gauss-records"></a>
 
-### 3.1. Addresses, flow and the retained draw
+**3. The two native records**
+
+<a id="ou-apph-native-gauss-flow"></a>
+
+**3.1. Addresses, flow and the retained draw**
 
 Use Hamilton quaternions, $q\cdot r=\operatorname{Re}(q\bar r)$, and the signed set $Q=S^3\cap\mathbb Q^4$. Write $\mathcal B=\{\pm1\}^3$ as imaginary quaternions in the $i,j,k$ basis. At every source keep all 64 ordered slots $a'=(\alpha,b)\in\mathcal B^2$, even for coincident successors. The principal roots and half step of H.7.1 are
 
@@ -163,7 +179,7 @@ $$
 
 Appendix A below verifies the height and counts underlying (6). There are at most $288(2h+1)^4$ points of height $h$ by counting numerator vectors and using the common sign kernel of the two groups of order 24. Thus $0<Z_0<\infty$. The legal sum of $F$ is $(400/3)3^{-6n}$, giving row sum $\mu(q)$. The step and inverse have entries in $\mathbb Z[1/6]$, so $d_0$ is constant across an edge. Reversal preserves $s$ by isometry and hence $L$ in each slot. Group by attained legal overlaps $s\in I$ to obtain $r_s=\sum_{q,a':s_{a'}(q)=s}L(q,a')$, a strictly positive probability on a countable set.
 
-Use the frozen classical RH input of Chapter 3, §3.1, solely for the form $1/2+i\gamma_\ell$ of nontrivial zeros. Conjugation preserves orders of vanishing by the real Dirichlet coefficients and continuation. For $\operatorname{Re}s>0$ away from 1 the identity
+Use the classical RH theorem [@thm-ou-ch03-imported-rh] in Chapter 3, §3.1, solely for the form $1/2+i\gamma_\ell$ of nontrivial zeros. Conjugation preserves orders of vanishing by the real Dirichlet coefficients and continuation. For $\operatorname{Re}s>0$ away from 1 the identity
 
 $$
 (1-2^{1-s})\zeta(s)=\sum_{j\ge1}\big((2j-1)^{-s}-(2j)^{-s}\big)
@@ -196,7 +212,9 @@ $$
 
 Indeed (7) gives $E(q,a',\ell)=\Pi(q,\ell)K_{z_\ell}(q,a')$. The diagnostic therefore uses the zero-tilt row with the original $F$. Both preparations give the same signed addressed one-step law. Redrawing from the unconditional prior at each source would generally change it.
 
-### 3.2. One history for all fields
+<a id="ou-apph-native-gauss-fields"></a>
+
+**3.2. One history for all fields**
 
 Write $a_j=(\alpha_j,b_j)$, $q_{j+1}=M_{a_j}q_j$. Give each successively legal record $d'$ its mass
 
@@ -231,7 +249,9 @@ Use $q(x_j)=q_{2j}$, $\xi_{x_j}=\chi(q_{2j})$ and $\phi_{x_j}=\rho\xi_{x_j}$. Ea
 
 Each test controls its own edge. No test discards a record, and the two outcomes may be dependent. Denote this configuration by $\Psi(d')$. The joint mass on a record set $D'$ and Borel configuration set $B$ is $\sum_{d'\in D'}m_i(d')\mathbf1_B(\Psi(d'))$. Replacing $\Psi$ by $\pi\Psi$ gives the joint orbit law and taking all records gives $\nu_i$. Countability gives measurability. Sum masses at all coincidences, including those that arise only after passing to orbits. A change of frame acts on the prepared fields as in §2, with no rationality requirement on the new frame.
 
-### 3.3. Finitely many orbits and the obstruction
+<a id="ou-apph-native-gauss-orbits"></a>
+
+**3.3. Finitely many orbits and the obstruction**
 
 Use $k_x=(I_3,H(\overline{q(x)}))$. All columns become $e_2$ in unit coordinates, and every link from $y$ to $x$ becomes $(I_3,H(r_{xy}))$ since $\overline{q(x)}l_{xy}q(y)=r_{xy}$ for its selected segment. This also proves $X=\operatorname{Re}r_{xy}$ on the first bond. Each right product belongs to a finite list determined by the 22 right addresses and two test outcomes. Thus at most $4\cdot8^{22}$ distinct orbits occur. All legal words with specified signed start have positive mass under either law. The orbit support $S$ is therefore the same finite set for both. This reduction is exact even for unbounded marks and denominators.
 
@@ -241,7 +261,9 @@ Fix either oriented square $p$, and put $Z_p=\det W(U_p)$ with later transports 
 
 Independently, conditional on the other coordinates under $m$, $X$ is a real component of a uniform point of $S^3$. Its level sets are two-spheres or singletons for $|X|\le1$ and empty otherwise, all null. In particular every normal state gives probability zero to $X=\pm1$, the cases of equal and opposite transported unit columns respectively by the squared difference and sum identities. These arguments prove singularity and total variation distance one (supremum over events) for both laws. There is no exception from coincident fields, equal tilts or a special prior.
 
-## 4. Normalized localization on the full space
+<a id="ou-apph-native-gauss-localization"></a>
+
+**4. Normalized localization on the full space**
 
 Regard $\mathcal C$ as the compact group $G^7\times SU(2)^6$ in §2, solely to construct coordinates. Its bi-invariant product metric has dimension $N_c=7(9+4-1)+6\cdot3=102$. For a center $b\in\mathcal C$, use $a=b\exp v$, $|v|<1$ in its product Lie algebra. Each link generator has operator norm at most its length divided by $\sqrt2$ and each round generator has operator norm equal to its length. The principal matrix logarithm therefore recovers every component. The path $b\exp(tv)$ has length $|v|$ for $0\le t\le1$.
 
@@ -291,7 +313,9 @@ The displacement $d(a,kb)$ is at most $|v|<r$ almost surely. Thus the lifted law
 
 In fact, let $\delta_S$ be the smallest distance between distinct points of $S$ (set it to infinity for a singleton). For $2r\le\delta_S$ the open $r$-balls are disjoint, even at equality. Each has exactly its native point mass. Thus nearest-orbit decoding recovers the full discrete law at positive width. Moreover the two regularized orbit laws have precisely the original **mutual** total variation distance in this regime. Conditional on an orbit they use the same kernel, so their distance cannot increase by averaging, and decoding proves the reverse inequality. The distance of each to its own singular target nevertheless remains one.
 
-## 5. The cost forced by a native plaquette
+<a id="ou-apph-native-gauss-cost"></a>
+
+**5. The cost forced by a native plaquette**
 
 On each edge $e$ of $p$ let $D_e$ generate left multiplication by $\exp(itY_6/\sqrt{60})$. Since $Z_p$ contains the character once or its inverse, $D_e Z_p^n=\pm inc Z_p^n$ for integers $n\ge1$ and $c=6/\sqrt{60}$. The character is constant in the two special-unitary directions, meaning the entire color and weak simple factors. Its gradient norm on the product is therefore $2c$ from the four independent edges. Integrating along paths and minimizing over frames gives $|Z_p(y)-Z_p(y')|\le2c\,d_Y(y,y')$. For any state let $D_\sigma=\int|1-Z_p|\,d\nu_\sigma$. This is positive by §3.3 and at most $2cw$ by coupling with either native law. Factoring $1-Z_p^n$ gives $|\int Z_p^n\,d\nu_\sigma|\ge(1-nD_\sigma)_+$.
 
@@ -310,7 +334,15 @@ $$
 \frac{c^2 n^2}4\left(\sum_{e\in p}a_e\right)(1-nD_\sigma)_+^2 . \tag{12}
 $$
 
-This includes infinite energy trivially. The positive part gives zero when the error estimate reaches one. If $0<D_\sigma\le1/2$, choose $n=\lfloor1/(2D_\sigma)\rfloor\ge1/(4D_\sigma)$. Then $1-nD_\sigma\ge1/2$ and (12) is at least $\sum_{e\in p}a_e/(256D_\sigma^2)$. This gives (2), including its upper endpoint. A single continuous observable tending to its native value suffices to force divergence. In particular arbitrary weak recovery does so. Together with (10) this proves the matching order for $W_1$ accuracy, with positive finite coefficients fixed throughout.
+This includes infinite energy trivially. The positive part gives zero when the error estimate reaches one. If $0<D_\sigma\le1/2$, choose $n=\lfloor1/(2D_\sigma)\rfloor$. Since $\lfloor x\rfloor\ge x/2$ for $x\ge1$, we have $v=nD_\sigma\in[1/4,1/2]$. On this interval $v(1-v)$ is increasing and hence at least $3/16$. With $c^2=3/5$, the factor multiplying the sum of the four edge weights in (12) satisfies
+
+$$
+\frac{c^2 n^2}{4}(1-nD_\sigma)^2
+=\frac{c^2[v(1-v)]^2}{4D_\sigma^2}
+\ge\frac{27}{5120D_\sigma^2}>\frac{1}{256D_\sigma^2}.
+$$
+
+For $0<w\le1/(4c)$ we have $D_\sigma\le2cw\le1/2$, so $1/(256D_\sigma^2)\ge1/(1024c^2w^2)>1/(1024w^2)$. This gives (2), including its upper endpoint. A single continuous observable tending to its native value suffices to force divergence. In particular arbitrary weak recovery does so. Together with (10) this proves the matching order for $W_1$ accuracy, with positive finite coefficients fixed throughout.
 
 When $nD_\sigma<1$, the bound (12) is strict. Indeed $\operatorname{Re}(1-Z_p^n)<|1-Z_p^n|$ unless $Z_p^n=\pm1$, a null event by absolute continuity of the character law. Also $|1-Z_p^n|\le n|1-Z_p|$. Thus the real part of the $n$th moment strictly exceeds $1-nD_\sigma$. This proves strictness in (2) as well. For $nD_\sigma\ge1$, equality in (12) means precisely zero kinetic cost, characterized in §2.2.
 
@@ -318,9 +350,13 @@ Weak convergence to either finite target also implies $W_1\to0$ directly. Take a
 
 Finally minimize energy subject to $W_1\le r$ for any $r>0$. The feasible cost is finite by (11). Replace a minimizing sequence by the invariant scalar square roots times $\Omega$ using §2.2. Each has norm one and bounded form value. In the basis of §2.1 only finitely many eigenvectors have energy below any fixed cutoff, by the displayed eigenvalues and finite multiplicities. Above cutoff $L$ the squared norm is at most the common form bound divided by $L$. A diagonal extraction on finite parts therefore gives strong $L^2$ convergence along a subsequence. Its limit is an invariant unit vector and its cost is lower semicontinuous. Squared norms converge in $L^1$ by Cauchy–Schwarz, so orbit laws converge in total variation. The cost of coupling to the target changes by at most the diameter times that variation. Indeed retain the common part of the first marginal in any coupling by its density relative to that marginal and couple the remaining marginals independently after normalization if their mass is positive. Interchanging the two first marginals gives the reverse bound. Hence the constraint is closed and the minimum is attained. It is zero precisely for $r\ge W_1(\bar m,\nu_i)$ by §2.2. At $r=0$ there is no normal feasible state.
 
-## 6. Which matter response distinguishes the records?
+<a id="ou-apph-native-gauss-response"></a>
 
-### 6.1. The two target probabilities
+**6. Which matter response distinguishes the records?**
+
+<a id="ou-apph-native-gauss-contrast"></a>
+
+**6.1. The two target probabilities**
 
 At $q_1=q$ the reversed incoming and outgoing addresses, conditional on $\ell$, are independent with common row $K_{z_\ell}(q,\cdot)$. Indeed their joint mass with $q,\ell$ at values $a',a''$ is $E(M_{a'}q,(a')^{-1},\ell)K_{z_\ell}(q,a'')=\Pi(q,\ell)K_{z_\ell}(q,a')K_{z_\ell}(q,a'')$. Replacing $E,\Pi,K$ by $L,\mu,\bar K$ proves the diagnostic statement. Define $f_z(q,b)=\sum_\alpha K_z(q,(\alpha,b))$ and $\bar f(q,b)=\sum_\ell\pi_q(\ell) f_{z_\ell}(q,b)$. Each component is positive. Negating both triples at a fixed state preserves the overlap and guard, so these probability vectors are even in $b$. For $B=-b_0$, $B'=b_1$ the two-step formula gives
 
@@ -349,7 +385,9 @@ $$
 
 No infinite tilt is sampled. The four mass differences are $(\Delta,-\Delta,-\Delta,\Delta)$. A single effective tilt $z_0$ (including zero gain) gives $T_{s\ell}=r_sp_\ell$ by uniqueness, $w\propto F(s)s^{-z_0}$ and identical unmarked histories. For restricted supports one keeps the variance criterion, with no unboundedness argument unless applicable. Comparing the squared distance to the posterior mean with that to $f_{z_{\ell_0}}$ gives $\Delta\le2\sum_q\mu(q)(1-\pi_q(\ell_0))=2(1-p_{\ell_0})$, since two probability vectors have squared distance at most two. Full priors can approach a point mass. Also at fixed prior $\Delta\to0$ as $\kappa\downarrow0$ by Appendix A. Thus there is no uniform positive excess.
 
-### 6.2. The scalar multiplication observable
+<a id="ou-apph-native-gauss-multiplier"></a>
+
+**6.2. The scalar multiplication observable**
 
 Use the one-generation wall of H.6.1–4 at a fixed configuration, with lexicographic sites, then slots $Q_{\rm quark},u^c,d^c,L_{\rm lep},e^c,\nu^c$ of dimensions $(6,3,3,2,1,1)$ and charges $6Y=(1,-4,2,-3,6,0)$, then spin $0,1$. In color and weak bases $e_i,f_a$, the signed unitary $P_s$ from left particles and conjugated right particles takes the quark $f_a\otimes e_i$ to $e_i\wedge f_a$, anti-up $i$ to $e_j\wedge e_k$ in cyclic order, anti-down $i$ to $e_i^*$, lepton $v$ to $\epsilon_2 v$ in the weak dual basis, and the last two slots to $f_1\wedge f_2,1$. Use the ordered wedge bases in $R_{16}$. Put
 
@@ -397,7 +435,9 @@ $$
 
 Use six matchings by axis and parity of the smaller coordinate, any fixed order with the first applied on the right. Empty products equal identity. The static gates are invertible and both traces are positive at real data. Exterior conjugation gives covariance of each gate. For the wall term, spin coefficients are symmetric within each species, so alternation of creators supplies the product of the species determinants $\det R_{16}=(\det D_5)^{4-1}=1$. Pair congruence and endpoint transport handle the other two factors. The trace, log and each response are therefore invariant. Take either $\mathcal R=[p_xp_y]$ at the origin or $\mathcal R F=\tfrac14\sum_{u,v=\pm1}uv F(u,v)$. Finite matrix analyticity and real positivity give continuous, indeed real analytic, functions on compact $\mathcal C$, so the responses are bounded physical multipliers. The first-bond storage reversal changes no real contraction.
 
-### 6.3. One bound for every background and slice count
+<a id="ou-apph-native-gauss-remainder"></a>
+
+**6.3. One bound for every background and slice count**
 
 The static box is open and bipartite, the marked sites adjacent, and the fields at the other sites are held fixed. These are exactly the hypotheses of the connected response theorem H.6.6, including for regularized links in all of $G$. We give the coefficient calculation in Appendix B. It yields zero response at orders zero through five except for $\beta^4 K_M X$. For both amplitude operations use H.7.3's uniform bound
 
@@ -434,9 +474,13 @@ $$
 
 The last two lines use (1). The strict bound by $1/12$ still holds if the last strict condition of (1) is replaced by equality, since $B_*<\log 2$. This endpoint follows from the improved bound here. In particular $Y_{\mathcal R,M,\beta}>11/12$ on $X=1$ and $Y_{\mathcal R,M,\beta}<11/12$ on $X\le5/6$. This identifies the native event for every record, all matching orders and both probes.
 
-## 7. Positive width and limits
+<a id="ou-apph-native-gauss-width"></a>
 
-### 7.1. Crossing probabilities at finite energy
+**7. Positive width and limits**
+
+<a id="ou-apph-native-gauss-crossing"></a>
+
+**7.1. Crossing probabilities at finite energy**
 
 Put $u=11/12$, $L_X=\sqrt{5/2}$ and $\theta=\arccos X$. On the unit real sphere of columns $\theta$ is the round distance between $\xi_x$ and $W(U_{xy})\xi_y$. Its variation along a path is bounded by the integrated sum of the two site speeds and $1/\sqrt2$ times the link speed. Indeed the weak block derivative in operator norm is at most the full Hilbert–Schmidt speed, and unitaries preserve lengths. The triangle inequality and Cauchy–Schwarz give Lipschitz constant $L_X$ in the product metric and then in $d_Y$ by invariance. The same holds for $X=\cos\theta$. No division by $\sin\theta$ is needed at either endpoint.
 
@@ -485,7 +529,9 @@ If the two subtracted terms sum to less than $\Delta$ this certifies positive ex
 
 For a given calibration the test has no tie mass under **any** normal state. Indeed $Y_{\mathcal R,M,\beta}-u$ is real analytic on the connected configuration manifold and takes both signs by the native records. A nonzero analytic function cannot have all derivatives zero at a point, since the set of such points is open by the power series and closed by continuity, in local coordinates. At every zero choose a first nonzero derivative of positive order. Removing one differentiation gives a derivative vanishing there with nonzero gradient. The regular zero sets of these lower derivatives are locally graphs by the implicit function theorem and hence volume-null by Fubini. Countably many charts, derivatives and graph neighborhoods cover the zeros. Equation (5) gives the assertion. In particular for (11) one has a sharp test for recordwise agreement at any $r$. For each orbit in $S$ and one representative $b$, the open set $b\exp\{|v|<r\}$ must avoid the **strictly** wrong side of the threshold. An intersection contains a positive-volume open set with positive bump density. Gauge covariance gives the same conditional probability for every frame, and the tie set is null. Taking this criterion for every probe and count characterizes simultaneous almost sure agreement at fixed $\beta$, by countability.
 
-### 7.2. Which limits commute?
+<a id="ou-apph-native-gauss-limits"></a>
+
+**7.2. Which limits commute?**
 
 For complex parameters as in §6.3, one slice and $e^{-\delta\mathcal H_m}$ agree through the linear term. Bounding both tails from degree two gives norm error at most $(|\delta| C_*)^2e^{|\delta|C_*}$. The factors have norms at most $e^{|\delta|C_*}$, so telescoping over $M$ replacements bounds the trace difference by $(|\beta|C_*)^2 e^{|\beta|C_*}/M$. On the common disc $|Z-1|\le1/2$ the log is 2-Lipschitz by integrating $1/Z$ on the segment. Apply either amplitude operation and set $D_*=2(RC_*)^2 e^{RC_*}$. The difference of responses has a zero of order at least four at $\beta=0$. The maximum principle applied after division by $\beta^4$ gives
 
@@ -504,7 +550,9 @@ For (11) at fixed positive width the crossing probabilities converge as $M\to\in
 
 For independent preparations the indicators at a fixed test are independent Bernoulli variables of the indicated means. Each persistent history receives one fresh prior draw held for all 22 instructions. For $n$ repetitions the empirical fraction has variance at most $1/(4n)$. Chebyshev at $n=j^2$ gives summable error probabilities for each positive rational tolerance, hence almost sure convergence along the squares and then throughout by the intervening $2j+1$ bounded increments. The empirical difference converges to the difference of means, in particular to $\Delta$ under (3). At fixed $\beta$ one may intersect the probability-one events for the countable tests. No time average along a single retained-mark trajectory is invoked. On the raw elapsed clock H.7.4 instead weights the current record by $-\log s_{a_0}(q_0)$ divided by its common mean in $(0,\log 2)$, since overlaps above $1/2$ occur. The pointwise width argument survives that bias but the epoch variance sign does not follow for the biased difference.
 
-## 8. Boundaries and physical selection
+<a id="ou-apph-native-gauss-scope"></a>
+
+**8. Boundaries and physical selection**
 
 The measured probability is $\operatorname{Tr}(\sigma M_{\mathbf1_{B_{\mathcal R,M,\beta}}})$. The scalar in the test is computed separately on each background from the same ordinary matter trace as in H.6. It is neither the projected transfer trace of H.3.1 nor a response of $\log\mathbb E Z_M$ as in H.8.1. Averaging the logs or their derivatives would also give a different operation from testing first. The vacuum used to realize a density does not replace the full matter trace in the observable.
 
@@ -512,11 +560,15 @@ If an endpoint field is zero or all Yukawas vanish, one amplitude disappears. If
 
 Parity closure has vanishing normalized trace at zero inverse temperature by equal even and odd dimensions. General temporal links need not preserve positivity. The proof does not cover these prescriptions, time-dependent fields, zero slices or a spatial limit. Outside the sufficient margins a bound reaching the threshold cannot certify a strict hit. Exact agreement of frequencies requires neither uniform experimental resolution nor a bound on elapsed physical time. The unnormalized margin scales with $\beta^4 K_M$, and the population excess can approach zero.
 
-The kinematic construction selects no physical prior, gain, blocking, incidence, embedding, radius, kinetic coefficients, energy or time conversion. Stationarity refers to the instruction law. No dynamical stationarity, equilibrium, common action, physical vacuum or gauge-invariant implementation of a measuring instrument follows. The result is specific to this representation and observable. Chapter 15 remains at **4/4 MODEL witnesses and 0/4 first-principles derivations**. A common action without post-hoc fitting still has to fix gauge and heavy-threshold matching, absolute scale, Higgs mass and hierarchy. It must select exactly three chiral generations with a strictly local gauge-invariant interacting four-dimensional measure and doubler-free continuum limit. The same vacuum must account for transferable flavor, heavy feedback, lepton and neutrino mixing and ultraviolet dimension-six proton protection. The Lorentzian limit must yield massless spin two, Newton normalization and a noncircular small positive cosmological constant with electroweak potential and cutoff dependence controlled.
+The kinematic construction selects no physical prior, gain, blocking, incidence, embedding, radius, kinetic coefficients, energy or time conversion. Stationarity refers to the instruction law. No dynamical stationarity, equilibrium, common action, physical vacuum or gauge-invariant implementation of a measuring instrument follows. The result is specific to this representation and observable. [Chapter 15](ch15-unified-verdict-and-open-roadmap.md#ou-ch15-native-gauss-finite-energy) remains at **4/4 MODEL witnesses and 0/4 first-principles derivations**. A common action without post-hoc fitting still has to fix gauge and heavy-threshold matching, absolute scale, Higgs mass and hierarchy. It must select exactly three chiral generations with a strictly local gauge-invariant interacting four-dimensional measure and doubler-free continuum limit. The same vacuum must account for transferable flavor, heavy feedback, lepton and neutrino mixing and ultraviolet dimension-six proton protection. The Lorentzian limit must yield massless spin two, Newton normalization and a noncircular small positive cosmological constant with electroweak potential and cutoff dependence controlled.
 
-## Appendix A. Height, scaling and dependence on calibration
+<a id="ou-apph-native-gauss-calibration"></a>
 
-### A.1. The slot counts in (6)
+**Appendix A. Height, scaling and dependence on calibration**
+
+<a id="ou-apph-native-gauss-height"></a>
+
+**A.1. The slot counts in (6)**
 
 We give the even-level calculation of *Omega Unification*, Appendix A, “Recovering the height law at one prescribed tilt”. Write $q=P_0/d$ with primitive integer numerator of norm squared $N=d^2$. The bilateral Hurwitz matrices and inverses are dyadic, preserving odd denominator exponents. If $d$ is even, primitivity and squares modulo four force all four coordinates odd, whence $d^2\equiv4\bmod 8$. Choose a sign quaternion $B$ congruent to $\bar P_0$ modulo four. Then $BP_0\equiv0\bmod4$ and left multiplication by $B/2$ removes the single factor two. This proves the height formula.
 
@@ -524,7 +576,9 @@ Put $j=\nu_3(N)=2n$, $g_b=P_0 b\bar P_0$. Then $|g_b|^2=3N^2$ and $s=(9N+\alpha\
 
 For $j\ge2$ exactly three coordinates of $P_0$ are nonzero modulo three. Left multiplication by an axial unit moves the zero to the scalar coordinate, conjugating $g_b$ by a signed coordinate rotation and permuting $\alpha$. Write $P_0=\delta+3B$ with imaginary sign triple $\delta$. For $b\ne\pm\delta$, $g_b\equiv2(\delta\cdot b)\delta\bmod3$ is nonzero. For $b=\pm\delta$, $g_b\equiv\pm3\delta\bmod9$ by $\delta^2=-3$ and the cross terms divisible by nine. Write $k=\mathbf1_{\{b=\pm\delta\}}$ and $Y'=g_b/3^k=t'\delta+3X'$ with $t'=\pm1$. Then $9\mid |Y'|^2$ since its valuation is $1+2j-2k$. Expanding modulo nine gives $\delta\cdot X'\equiv t'\bmod3$, so $\delta\cdot Y'$ has valuation one. Every $\alpha\ne\pm\delta$ gives a unit dot product with $Y'$ modulo three. Thus $\nu_3(\alpha\cdot g_b)$ counts the aligned sides, below $j+2$. The $36,24,4$ choices with zero, one, two aligned sides give $e=j+1,j,j-1$, all positive. The two legal sums are $48/27+16(74/9)=400/3$ and $(36/27+24+4\cdot27)27^{-j}=(400/3)3^{-6n}$ as required.
 
-### A.2. Both margins and every countable limit in (7)
+<a id="ou-apph-native-gauss-scaling"></a>
+
+**A.2. Both margins and every countable limit in (7)**
 
 Here is the finite-rectangle argument and uniqueness comparison from the native common-weight theorem. On nonempty increasing finite exhaustions $I_n,J_n$ renormalize each margin by its own retained mass $R_n,P_n$. Minimize $\sum X_{s\ell}\log(X_{s\ell}/J_{s\ell}^*)$, $J_{s\ell}^*=s^{z_\ell}$, on the compact set with these margins, taking $0\log0=0$. A minimizer exists and is positive. Indeed a fraction $t$ toward the positive product law changes zero-cell contributions by $bt\log t+O(t)$ with $b>0$ if any are zero, and the others by $O(t)$. A signed two-by-two cycle variation in either direction now gives vanishing minors of $X/J^*$ by differentiating and exponentiating. A positive matrix with these minors factors by any pivot, $U_{s\ell}=U_{sv}U_{u\ell}/U_{uv}$. This includes single-row or single-column cases by cancellation.
 
@@ -541,7 +595,9 @@ Extend the finite arrays by zero. Every subsequence admits a cellwise convergent
 
 For full priors $p^{(n)}\to p$ in $\ell^1$ and gains $\kappa_n\to\kappa\in[0,\infty)$, the same proof works on the full arrays. Column tails are bounded by $p(V^c)+\|p^{(n)}-p\|_1$ and row tails by $r(D^c)$. Every fixed kernel entry converges to a positive value. If some limit columns have zero mass, they vanish identically and the positive-minor argument applies on the remaining support, which is nonempty. Hence $T^{(n)}\to T$ in $\ell^1$. By (7) each marked edge mass converges and each row sum $\Pi(q,\ell)$ converges by the finite address set. At a positive limit mark the conditional rows converge by division, and at a zero limit mark a whole record is bounded by $p_\ell^{(n)}\to0$. Thus (8) converges cellwise to a probability, hence in $\ell^1$ by the same finite-set argument. Its pushforwards converge in total variation. In particular a fixed full prior at gain tending to zero gives the common unmarked diagnostic limit, without commuting any unbounded moment with a limit. No claim uses an infinite gain or a gain-independent rate.
 
-## Appendix B. The ordered coefficient used in (15)
+<a id="ou-apph-native-gauss-coefficient"></a>
+
+**Appendix B. The ordered coefficient used in (15)**
 
 This calculation instantiates H.6.6 on the box of §3. Occupation phases force a nonzero trace word to balance each mode. Each hop reverses occupation parity on one sublattice whereas all site terms preserve it, so the number of hops is even. Through length five an excess of one degree-sixteen creation or annihilation cannot be balanced by the other at most four quadratic pairs. The degree-sixteen terms balance and the remaining pairs must also balance in number. Thus odd orders through five vanish in the trace and log. The zero-hop specialization factors by sites since every local monomial is even, so its log has no mixed term. Either probe needs at least one marked Dirac pair at each site. At order two none can contribute with hops. At order four one pair at each site and two hops remain, with amplitude exactly $p_xp_y$. In the log subtraction $-([\beta^2]Z_M)^2/2$ a two-hop factor has no amplitude, a one-hop factor vanishes, and two separate marked sites without hops cannot balance at second order. Hence the two-hop coefficient passes unchanged to the log.
 
@@ -564,7 +620,9 @@ $$
 
 The last sum is $M(M^2+2)/3$ by the sums of integers and squares. For $M=1,5,\infty$ the relative factors are $3,27/25,1$. Adding the conjugate direction and summing over $i<j$ gives $t^2(1+2/M^2)\operatorname{Re}\langle D',E'\rangle_2/24$. Section 6.2 reduces it to $K_M X$ with the positive log sign, for both probes. This proves the coefficient used in §6.3.
 
-## Sources and comparison
+:::
+
+## Sources and comparison {#sec-ou-apph-native-gauss-sources}
 
 All book locators refer to the same [English edition of *Omega Unification*](https://github.com/the-omega-institute/trureturing-books/tree/6107675f78d53f8a6be986bcf3ccf7eebb7c137e/books/omega-unification/en).
 
