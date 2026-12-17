@@ -545,6 +545,8 @@ $$
 
 The spatial links of H.7.2 do not use this tangent transport.
 
+**How much freedom remains when the spinor returns?** Continue the history of H.7.1 and read the cumulative left factor at each exact return to the initial rational spinor $q$. Even with $l=q r\bar q$, the [first-return transports](appendix-h-native-return-haar.md#thm-ou-apph-native-return-haar) are dense in $\mathrm{SU}(2)$. A congruence depending on $q$ makes powers of rotations about two distinct axes satisfy the conjugacy constraint. Legal address choices keep the path away from $q$ until the last step. At a fixed zero mark, successive excursions are independent and identically distributed, each multiplying the transport on the left. For every full-support occurrence prior and finite positive gain the cumulative law converges weakly to Haar probability as the return count grows. Mixing the fixed-mark laws with the source posterior $\Pi(q,\ell)/\mu(q)$ gives the same limit, as does the diagnostic chain.
+
 ## H.7.6 Boundaries of the test and physical inputs {#sec-ou-apph-native-scope}
 
 The [boundaries of H.6.7](appendix-h-h16-spectral-higgs.md#sec-ou-apph-h16-spectral-scope) apply here.
