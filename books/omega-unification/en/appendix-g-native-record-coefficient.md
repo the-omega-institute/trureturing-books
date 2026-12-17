@@ -308,3 +308,28 @@ X^{(b-r)/2}(1+sX)^k(s+X)^{r-k},
 \quad 0\le r\le b,\quad r\equiv b\pmod2,\quad 0\le k\le r.
 $$
 For every split, enumerating nonsingular selections of $b+1$ columns gives at least one inverse sending $v$ to a nonnegative vector. Each column is a [pair product test](#ou-native-slot-nested) up to positive scaling. Use $r$ crossing pairs with $k$ tilts favoring $S$. Each internal pair in $S$ forces one selected position, and each crossing pair gives the ratio $s$ between its two choices. Thus $(q+\epsilon\mathbf1)^\top d\le0$ separately for each summand and hence for their sum. Since $\sum_H d_H>-20$, rational evaluation gives $F\ge a-20\epsilon>21.50303150742$.
+
+## A strict gain from three groups {#ou-native-slot-three-groups}
+
+Use the groups $\{0,1\},\{2,3,4\},\{5\}$. Write $e$ for the fifth change of the [two-group bound](#ou-native-slot-two-groups), $d=d_{\{5\}}$, $s=\sqrt3$, and $j=|M\cap\{0,1\}|$. Define
+$$
+y(M)=(s/3,0,1)_j\left((1+s/3)\mathbf1_{5\in M}-1\right).
+$$
+Use the same orbit sums with permutations within each group. Write $T(f)$ for the sum of mode-zero triple columns weighted by $f(M)$ over all twenty masks. Take the 54 low columns (nine mask orbits times six modes), then $T(d),T(e)$ and the following words.
+
+~~~text
+444488 555599 555598 444478 0333A2 299996 29AAA0
+141117 29AAAB 4404B3 141118 559999 19AAA0 332AA2
+281999 5555A8 332259 385889 282999 381999 372282
+184443 194443 484483 55999A 1A1112 382272 333772
+294443 332268 297AAA 348888 382282 258888 4433BA
+333782 2A2224 292224 4433AB 4433BB 463337 453338
+~~~
+
+Solve with right side $-T(y)$ by reduced row elimination over $\mathbb Q(s)$, free variables zero. The system is consistent of rank 89. The last 44 columns are pivots. The coefficients $\alpha,\beta$ on $T(d),T(e)$ are approximately $0.04364573,0.48940378$, and all 42 word coefficients exceed $0.10$. Thus $y+\alpha d+\beta e$ is a realizable change.
+
+Use the first four preceding changes followed by this new one with amounts
+$$
+10^{-14}(9909214942609,9042274148150,4994982472909,2615181472286,684366771715).
+$$
+Using exact $\alpha,\beta$, reduce each change to $a+bs$ and use the preceding lower endpoint for $s$ if $b\ge0$, the upper otherwise. The resulting budgets exceed $0.253$. Rational substitution gives positive leading principal minors of $21.50260181 I-L_m$ for all five blocks. Hence $C_*<1.946808405$ on the same regular branch. This is strictly below the two-group lower endpoint even when each summand can use a different bipartition.
