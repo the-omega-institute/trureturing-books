@@ -670,7 +670,7 @@ Divisibility alone can fail. Take $t\equiv2\pmod4$, $P=6t$, $m=3t$, and $q_j=1/3
 
 #### Spectral obstructions and sparse cyclic periods {#sec-waist-finite-spacing-sparse-periods}
 
-**ARGUED.** Full cyclic lag data constrain integer Fourier norms. Sparse half-counts admit an exact criterion in terms of short binary patterns. Let $x_i\in\{0,1\}$ be indexed modulo an integer $P\ge2$. Write $w=\sum_i x_i$ and $A_x(j)=\sum_i x_i x_{i+j}$. The half-mismatch count is $M_j=w-A_x(j)$. Fix nonnegative integers $N_k$ and prescribe $M_j=\sum_{k=1}^{K}N_k\min(j,k)$ for $0\le j\le m$, with $1\le K\le m$.
+**ARGUED.** Full cyclic lag data constrain Fourier norms and give square and Eisenstein norm tests at orders two and three. Sparse half-counts admit an exact criterion in terms of short binary patterns. Let $x_i\in\{0,1\}$ be indexed modulo an integer $P\ge2$. Write $w=\sum_i x_i$ and $A_x(j)=\sum_i x_i x_{i+j}$. The half-mismatch count is $M_j=w-A_x(j)$. Fix nonnegative integers $N_k$ and prescribe $M_j=\sum_{k=1}^{K}N_k\min(j,k)$ for $0\le j\le m$, with $1\le K\le m$.
 
 **Full cyclic lag data.** Assume $m\ge n=\lfloor P/2\rfloor$. Define the grouped coefficients $H_r=\sum_{\min(k,n)=r}N_k$ for $1\le r\le n$. For a nontrivial $P$th root of unity $z$, an exact realization satisfies
 
