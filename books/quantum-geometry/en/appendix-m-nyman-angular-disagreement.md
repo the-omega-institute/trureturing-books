@@ -733,7 +733,11 @@ The fourth-degree expansion of the regularized profile gives the third-degree st
 At contact the separation is positive. The radical correction begins above degree two, so the weight uses the separation's quadratic Taylor polynomial. Substitution of $r=r_0+r_1t+r_2t^2$ into the cutoff gives the two radius coefficients and yields $I=J/2$ in the weight. The inner rule uses the $\beta^2$ moment $1/3$ and the three radial moments $1/3,1/4,1/5$ of $z^2,z^3,z^4$. The stated nodes reproduce all four moments, so the angular sum gives the coefficient. The full proof is checked by the Lean kernel.
 :::
 
-The formula gives the coefficient for the expansion along the fixed above-contact ray, including the cancelling ray. The strict bound $95<B_0(\lambda_*)<96$ remains open pending certification of the finite sum.
+The formula gives the coefficient for the expansion along the fixed above-contact ray, including the cancelling ray.
+
+::: {.problem #prob-app-m-nyman-cancelling-cutoff-bound title="The quadratic coefficient bound on the cancelling ray"}
+Certify the finite sum in [@thm-app-m-nyman-cutoff-coefficient-series] to decide whether $95<B_0(\lambda_*)<96$, where $\lambda_*$ is the slope that cancels the linear term.
+:::
 
 ## The deficit before saturation
 
