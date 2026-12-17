@@ -37,3 +37,35 @@ $$
 =-\frac1{60}.
 $$
 Indeed permutation averaging and summing over difference sets is equivalent to averaging the positive positions uniformly within each set. The finite sum uses only integer cosines. This example tests the sign argument alone.
+
+## Transferring mass between triple masks {#ou-native-slot-double-transfer}
+
+The [three-bit boundary](#ou-native-slot-complement-bound) can be improved by allowing commuting rotations to vary across positions. Under the same regular branch hypotheses we obtain $C_*<1.962593$.
+
+Number the positions zero through five. For an exponent vector $k$ let $T(k)$ average $\cos(\pi k\cdot\delta/6)$ over permutations of its first five entries. These tables are realized by powers of the native rotation on its $\pi/6$ plane. Write $L(a,b,k)$ for the table with constant exponent $k$ increased by six at $a$ of the first five positions and by $6b$ at position five. Put
+$$
+H=L(2,1,0),\quad J=L(3,0,0),\quad
+P=T(3,3,3,8,8,2),\quad R=T(4,4,4,9,9,3).
+$$
+
+The vector $H-\sqrt3 J+(96\sqrt3-160)(P+R)$ belongs to the span of $L(a,b,k)$ with $b=0,1$, $0\le a\le2-b$ and $0\le k\le5$. To verify this, group the 729 ternary differences by the counts of positive and negative entries among the first five and the last entry. For each exponent list sum twice the cosine on each of the 63 classes using the table
+$$
+(2,\sqrt3,1,0,-1,-\sqrt3,-2,-\sqrt3,-1,0,1,\sqrt3)
+$$
+indexed by $k\cdot\delta$ modulo twelve. These sums differ from the averaged entries only by a common row scaling. Elimination over $\mathbb Q(\sqrt3)$ gives rank 25 for the 30 columns, unchanged on adjoining the stated vector. Subtract its low-mask representation to get a zero table with positive coefficients on $P,R$.
+
+Move the distinguished position five to position $a$ by permutation and multiply the zero table by $10x_a p^3(1-p)^3$. Use $x_4=0.05316543$, $x_5=0.14462702$ and zero elsewhere. Both triple orbits have ten members. Thus the available mass relative to $Q(M)$ on a triple becomes
+$$
+W(M)=1+\sum_{a\in M}x_a-\sqrt3\sum_{a\notin M}x_a .
+$$
+Use $W=1$ below this layer. Changes on smaller masks cost $O(p^3)$, absorbed by strict slack in mode zero and by the other available masses of order at least $Dp^2$ since $p=o(D)$. The large-mask complement repair still costs only $O(p^4)$ per affected entry.
+
+For highest bit $m=1,\ldots,5$, the square of $W^{-1/2}GW^{-1/2}$ on the block of two-bit masks is
+$$
+\mathbf1\mathbf1^\top+\sum_{0\le i<j<m}
+\frac{(e_i+2e_j)(e_i+2e_j)^\top}{W(\{i,j,m\})}.
+$$
+The singleton connects once to every pair and each triple has multiplicities one and two as displayed. Replacing $\sqrt3$ by $1.732050808$ decreases the budgets weakly while keeping them positive. For each resulting matrix $A_m$, rational arithmetic gives positive leading principal minors for $22.029864 I-A_m$. Thus every generalized Perron radius is below $\sqrt{22.029864}$. Using $Gz=\rho Wz$ gives load $\rho W(M)$ at each vertex by the same edge ratios. Keeping strict slack for boundary edges yields
+$$
+C_*\le[(2-\sqrt2)^2\,22.029864]^{1/3}<1.962593 .
+$$
