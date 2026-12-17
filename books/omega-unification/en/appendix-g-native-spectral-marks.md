@@ -253,3 +253,28 @@ $$
 Indeed the ordinate interval has length asymptotic to $w/D\to\infty$, absorbing the logarithmic counting remainder. For every $j$, including intervals clipped by the cutoff, the count is $O((1+w/D)\log((2+|j|)/D))$ and the weight per occurrence is $O(D^2/(1+|j|)^2)$. Dividing by $D\log(1/D)w$ therefore gives a summable majorant independent of the parameters. Sum the limits and use $\sum_{j\in\mathbb Z}t_j^{-2}=\csc^2(\arccos c_*)$ from the cotangent partial fractions.
 
 Under the RH input use [Littlewood's counting remainder](ch12-shared-arithmetic-clock.md) $O(\log t/\log\log t)$. Write $B=\log\log(1/D)$. The same equivalent holds under the weaker width requirement $D/B=o(\sqrt\epsilon)$. Indeed each interval count is now bounded by $O((w/D+1/B)\log((2+|j|)/D))$ since its ordinate height is at least a constant times $1/D$. For fixed $j$ the new remainder is negligible and the same summable majorant applies. Moreover a sufficiently large fixed multiple of $1/B$ on either side of $\arccos(c(p))/D$ supplies a positive count by the main term. The preceding quadratic sampling loss therefore improves to $O(D^2/B^2)$.
+
+## How much of the peak can one bit retain? {#ou-native-mark-bit}
+
+In the [shrinking window regime](#ou-native-mark-window), disclose just one bit about the common mark before choosing the comparison. It may be randomized using the mark alone. On the event $E$ that the bit equals one, average the four target probabilities before taking their distance to the native preparation set in maximum norm. Denote this conditional error by $J(E)$. The recipe can adapt to the bit, with no access to the selected comparison.
+
+Let $w$ be the [ellipse and circle normal](#ou-native-mark-quarter) at the [noiseless peak](#ou-native-mark-peak), $\lambda=-w_4/\|w\|_1>0$, and $\ell=\log(1/D)$. Then
+$$
+\sup_{J(E)\ge M(p)-\epsilon}\Pr_T(E)
+\sim \rho(c_*)\sqrt{12/\lambda}\,D\ell\sqrt\epsilon,\qquad
+\rho(z)=\frac{1}{4\pi Z(1-z)\sqrt{1-z^2}} .
+$$
+The bit can select a band of signed cosine $X=\cos(\Gamma D)$ about the **positive** maximizer $c(p)$. Both signs of the ordinate are included.
+
+First consider any sequence of qualifying events. Every weak limit of the conditional laws of $X$ is supported on $\{\pm c_*\}$ by convexity of distance to the feasible convex set, uniform convergence and uniqueness of the maximizing absolute cosine. A nontrivial mixture of the two signs gives strictly smaller error. Indeed mix the attaining preparations in the same proportions. This gives strict slack in the first two errors by sign cancellation. Now add a small positive fraction of a repeated grid recipe matching the last two entries exactly. The latter exists by mixing repeated cosines zero and one to attain second moment $c_*^2$. The first two errors still have slack. Continuity thus forces every limit to be a point mass.
+
+Put $\mu=|\mathbb E[X\mid E]|$ and $V=\operatorname{Var}(X\mid E)$. After sign reflection the averaged overlap target differs from the target at $\mu$ only by $2v^2 V$ in its fourth entry. Near the peak the distance is analytic in $(\mu,p,V)$. Indeed in the [moving-peak equations](#ou-native-mark-noise) replace $m^2$ by $m^2+v^2 V$ throughout, keeping $m=v\mu$. The implicit derivative in the error variable is nonzero, and the strict support gaps persist. The support inequality at the peak is tight, so differentiating the distance in this fourth coordinate gives $w_4/(2\|w\|_1)$ in overlap units. Consequently
+$$
+M(p)-J(E)=(K/2+o(1))(\mu-c(p))^2+(\lambda+o(1))V .
+$$
+
+For centers $z_D\to z=\pm c_*$ the measures of $(X-z_D)/\sqrt\epsilon$ divided by $D\ell\sqrt\epsilon$ converge locally to $\rho(z)$ times Lebesgue measure. Apply the preceding interval count to each inverse branch and sum using the same majorant. The positive phase centers are $|2j\pi+\arccos z|$ and their inverse squares sum to $1/(2(1-z))$. The change of variable contributes $1/\sqrt{1-z^2}$.
+
+Center at the signed conditional mean. The scaled selected submeasure is dominated by this full measure and its second moment is at most $(1/\lambda+o(1))$ times its mass. Chebyshev puts at least half its mass on a fixed compact interval, giving bounded total mass and then tightness. Along any convergent subsequence the limiting mass $b$ has density bounded by $\rho(z)$ and second moment at most $b/\lambda$ by lower semicontinuity. Filling the centered interval first minimizes this moment, giving $b^3/(12\rho(z)^2)\le b/\lambda$. The larger density is at $+c_*$. Conversely choose $|X-c(p)|\le r\sqrt\epsilon$ for fixed $r<\sqrt{3/\lambda}$. The scaled conditional law tends to the uniform law on $[-r,r]$, giving loss $(\lambda r^2/3+o(1))\epsilon$. Letting $r$ increase to the endpoint proves the formula.
+
+Dividing by the full-mark near-peak mass gives $(1+c_*)\sqrt{6K/\lambda}/4\in(0.83985478934,0.83985478935)$. For arithmetic verification substitute $m^2+V$ for $m^2$ in $H$ at $p=0$ and evaluate $H_V/(2H_e)$ at the peak and $V=0$. The peak brackets give $0.31883821662<\lambda<0.31883821663$. The ratio compares two masses. Membership in the selected event need not imply that the individual error exceeds the same threshold.
