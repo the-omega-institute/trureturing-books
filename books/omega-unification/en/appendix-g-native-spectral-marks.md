@@ -298,3 +298,33 @@ $$
 The second inequality fills intervals at density $\rho$ about the respective centers. Thus the bound is $F_m$ times the one-cell limit at this peak. For $m=1,2$ it is sharp. Divide the centered interval of length $F_m\sqrt{12/\lambda}$ into $m$ equal parts. Their limiting losses are equal by reflection and every moment bound is tight. Shrink the interval by a fixed factor below one before taking limits, then let the factor tend to one.
 
 The negative-to-positive density ratio is $q<1$. The preceding bounds on $\lambda,K,c_*$ give $F_3<1+q$ and $F_2>1$. Hence concentrating all three outputs on either side loses to splitting them, and $F_2+q>1+qF_2$. This proves the allocation and the limit.
+
+## A finite partition for any fixed alphabet {#ou-native-mark-finite}
+
+Use the [two-bit notation](#ou-native-mark-two-bits) and put $\tau=\kappa/\lambda$. At either peak multiply the scaled displacement by $\sqrt\lambda$. Define $L_m$ to be the maximum total length assigned to $m$ labels in a partition of $[-4,4]$ with an additional discard label. Each nonempty selected label, under uniform length on its union of intervals, must satisfy
+$$
+\operatorname{Var}(Y)+\tau(\mathbb E Y)^2\le1.
+$$
+It suffices to allow $3\binom{m+1}2$ internal cuts. Put $L_0=0$. For $n\ge2$ fixed outputs, the supremum of total qualifying probability is asymptotic to
+$$
+\frac{D\ell\sqrt\epsilon}{\sqrt\lambda}
+\max_{i+j=n-1}\left(\rho(c_*)L_i+\rho(-c_*)L_j\right).
+$$
+
+Indeed the preceding compactness argument applies to any fixed number of outputs. At least one must be discarded. After division by the local density, limiting measures have aggregate density at most one. For mean $a$ the loss is the minimum over $z$ of the expectation of $Y^2-2(1-\tau)zY+(1-\tau)z^2$, attained at $z=a$. Since $\tau>0.6$, $|a|\le1/\sqrt\tau$ and this integrand at $a$ exceeds one for $|Y|>4$. Discarding such tails preserves feasibility and decreases length, so for the maximum one must also exclude any advantage from using the tails.
+
+To retain the mass, first sum the losses weighted by the respective masses. The aggregate second moment times $\tau$ is at most the total mass $b$, and filling at unit density gives $\tau b^3/12\le b$. Thus $b<5$. There is enough unused density in $[-5/2,5/2]$ to relocate all mass outside $[-4,4]$. For every original mean $a$ the fixed quadratic above is lower everywhere in this inner interval than anywhere outside the outer one, since $(1-\tau)|a|<0.52$. Relocation preserves each mass and can only reduce its loss after minimizing again.
+
+For the finite partition step allow measurable label probabilities summing to one, counting discard as label zero. The attainable vectors of moments of degrees zero through two for labels $1,\ldots,m$ form a compact convex body by weak-star compactness. Equal probabilities give an interior point by small independent quadratic perturbations absorbed by the discard label, since the polynomial Gram matrix is invertible. At any interior moment vector maximize the integral of $jY^3$ summed against the label probabilities $j=0,\ldots,m$. The concave value function has a supporting affine majorant there. Subtracting its linear moment charges makes the optimizer maximize pointwise among cubics $jY^3+P_j(Y)$ with $\deg P_j\le2$. Ties occur only at the stated finite number of possible cuts. Boundary moment vectors follow by approximation and compactness of ordered cuts and finitely many label sequences. This preserves all three moments and proves attainment. Conversely shrink a maximizing partition slightly toward zero and apply local measure convergence as in the one-bit proof. All nonempty cells then have strict slack. Let the shrink factor tend to one.
+
+For $m\ge3$ the earlier bound $L_m\le\sqrt{12}F_m$ is strict. Attainment of equality would require equal lengths filling adjacent intervals centered collectively at zero. Their means have unequal absolute values, so with equal variances they cannot all have loss one. Yet $L_3>L_2$. Set
+$$
+r=0.04,\qquad a=2.03732,\qquad b=2.04990.
+$$
+Use $[r,a]$ and its reflection separately. Assign the remaining part of $[-b,b]$ to a third label, combining the center and both ends. Endpoints may be assigned arbitrarily. The previous rational brackets give
+$$
+\frac{(a-r)^2}{12}+\tau\frac{(a+r)^2}4<1,\qquad
+\frac{r^3+b^3-a^3}{3(r+b-a)}<1,\qquad
+b>\frac{2}{\sqrt{\tau+1/3}}+0.00023.
+$$
+Thus $L_3\ge2b>L_2+0.00046$. This is a certified gain, without a claim of optimality for this partition.
