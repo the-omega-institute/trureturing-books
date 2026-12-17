@@ -145,6 +145,7 @@
         - [泊松时钟比较的原生旁路深度](appendix-g-native-bypass-depth.md)
         - [原生独立记录系数的优化](appendix-g-native-record-coefficient.md)
         - [标定原生读数的谱标记](appendix-g-native-spectral-marks.md)
+      - [匹配诱导路线的原生端点限制](appendix-g-native-induced-route-exclusion.md)
     - [半转环面与霍普夫读数给出的固有时](appendix-g-timed-hopf-proper-time.md)
     - [原生门商的相容提升、带符号联合参考分离与环境报告误差](appendix-a-native-quotient-sections.md)
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
