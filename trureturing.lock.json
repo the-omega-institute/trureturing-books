@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "aa25cde71737aa6cb80c2edc7e4bf89acf0a8d1a",
-  "pinned_at": "2026-12-16T21:24:22Z",
+  "commit": "4e35cd4e3abbc9a8d9ed88b63cf658650e3f25a3",
+  "pinned_at": "2026-12-17T00:18:37Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -3639,6 +3639,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/SignedVolume.moving_cap_fixed_reference_first_variation": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/SignedVolume",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FirstVariation.SignedVolume.moving_cap_fixed_reference_first_variation",
+      "kind": "theorem",
+      "statement_id": "sha256:f33d5d4aa4ef62b0424cd56e6227d7b8027b39a57636f99463dea238327b0d55",
+      "line": 152,
+      "signature": "theorem moving_cap_fixed_reference_first_variation : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference.moving_cap_fixed_reference_uniform_secant": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FixedReference",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.FixedReference.moving_cap_fixed_reference_uniform_secant",
@@ -3670,7 +3683,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredSampling.Curvature.MovingCapWeakGap.ContactFace.CutoffResponse.SingleCutoff.moving_cap_fixed_reference_single_cutoff_clipping",
       "kind": "theorem",
       "statement_id": "sha256:f5b456783f18038c83e9105ee0d67470bfd545f8f5e9336a8a81ed061362f131",
-      "line": 64,
+      "line": 65,
       "signature": "theorem moving_cap_fixed_reference_single_cutoff_clipping : let readH (input : ℝ × ℝ × (ℝ × ℝ) × (ℝ × ℝ))",
       "axioms": [
         "Classical.choice",
