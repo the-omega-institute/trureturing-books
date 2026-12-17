@@ -666,7 +666,51 @@ $$
 完整证明由 Lean 内核核验。
 :::
 
-$B_0(\lambda_*)$ 的显式数值和符号仍待确定。
+令 $w(t)=k+\lambda t$、$d(t)=w(t)-W(t)$。极坐标图以参考点 $X(t,w(t))$ 为中心。令 $q=(r\cos\theta/\sqrt H,r\sin\theta/\sqrt D)$，并以 $y_u=X(t,w(t))+ud(t)q$（$0\le u\le1$）参数化样本线段。固定 $t,w$ 和参考点，只对样本深度求导。记 $\mathscr E$ 为该参考点的归一化超额能量，$\mathscr C$ 为缩放后的旋转混合项，$g$ 为终点 $y_1$ 处旋转矩阵的对角差。定义
+
+$$
+\mathcal E(t,\theta,r)=\int_0^1(1-u)D_q^2\mathscr E(y_u)\,du,\qquad
+c(t,\theta,r)=\int_0^1 D_q\mathscr C(y_u)\,du.
+$$
+
+给定面水平 $b(t)$，截止方程取为
+$$
+U(t,\theta,r)=\sqrt{g(t,\theta,r)^2+4t^4d(t)^2 c(t,\theta,r)^2},
+\qquad
+F_{\theta,\beta}(t,r)=\mathcal E(t,\theta,r)
+-\frac{2t^2c(t,\theta,r)^2}{U(t,\theta,r)+g(t,\theta,r)}(1-\beta^2)-b(t).
+$$
+将径向积分重缩放到 $[0,1]$，其中 $z\in[0,1]$。振幅为
+$$
+P_{\theta,z}(t,r)=\frac{4r^2 z c(t,\theta,rz)}{\sqrt H\sqrt D\,U(t,\theta,rz)}.
+$$
+令 $r_0=\sqrt a$，下式中的偏导均取在 $(0,r_0)$。对每组 $\theta,\beta,z$ 定义
+$$
+d_1=-\frac{F_t}{2r_0},\qquad
+d_2=-\frac{F_{tt}+2d_1F_{tr}+2d_1^2}{2r_0},\qquad
+J(\theta,\beta,z)=P_{tt}+2d_1P_{tr}+d_1^2P_{rr}+d_2 P_r.
+$$
+
+::: {.theorem #thm-app-m-nyman-quadratic-rule title="固定符号极坐标积分的精确求积" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/SecondVariation/Quadrature/FiniteSum.fixed_sign_polar_mass_finite_quadrature_on_ray"}
+取上述径向分子的根 $\rho$ 及对应的平衡深度 $k$。设 $W,X,b$ 在接触点二阶连续可微，满足 $W(0)=k$、$X(0,k)=(k,k)$ 及 $b(0)=a$。固定任意斜率 $\lambda$，径向搜索窗为 $[\sqrt a/2,S]$，其中 $S>\sqrt a$。定义
+$$
+Q(\theta,\beta)=\tfrac9{40}J(\theta,\beta,\tfrac13)+\tfrac9{20}J(\theta,\beta,\tfrac23)+\tfrac{13}{120}J(\theta,\beta,1),\qquad
+L(\theta)=\tfrac{2Q(\theta,0)+Q(\theta,1)}3,\qquad
+R(x)=\frac{L(\arccos x)-L(-\arccos x)}{\sqrt{1-x^2}}\quad (-1<x<1).
+$$
+令 $x_\pm=\sqrt{(3\pm 2\sqrt{6/5})/7}$，$\omega_\pm=(18\mp\sqrt{30})/36$。当 $t$ 接近零时，沿搜索窗内满足 $F_{\theta,\beta}(t,r)=0$ 的正则极径取振幅 $P$。令 $M(t)$ 为该振幅乘以接触权重（$\sin\theta>0$ 时取 $1$，否则取 $-1$）后在 $(-\pi,\pi)\times[0,1]^2$ 上的积分。则
+$$
+M''(0)=\sum_{\sigma\in\{-,+\}}\omega_\sigma\bigl(R(-x_\sigma)+R(x_\sigma)\bigr).
+$$
+:::
+
+::: proof
+对 $F_{\theta,\beta}(t,r(t))=0$ 求两次导数，利用接触处的 $F_r=2r_0$ 和 $F_{rr}=2$ 得到 $d_1,d_2$。振幅沿该根的二阶导数属于 $z^2,z^3,z^4,\beta^2z^2$ 的线性张成，两个内层求积由对应矩给出。$L$ 是 $\cos\theta,\sin\theta$ 的总次数至多七的多项式。反射消去正弦的偶次项。分母消去一个正弦因子后，用 $\sin^2\theta=1-x^2$ 得到与 $R$ 在 $(-1,1)$ 上相等的至多六次多项式。四点 Gauss–Legendre 规则给出其精确积分。 [NIST DLMF §3.5(v)](https://dlmf.nist.gov/3.5#v)
+
+完整证明由 Lean 内核检查。
+:::
+
+对上方展开给出的光滑接触曲线、平稳参考点和零截止面水平，$\lambda>s$ 时 $B_0(\lambda)$ 等于该有限和的一半。$\lambda=\lambda_*$ 处仍需计算实际分支的导数并认证有限和的符号。
 
 ## 饱和前的加权缺口
 
