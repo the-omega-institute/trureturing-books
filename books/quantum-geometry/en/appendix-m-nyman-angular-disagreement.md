@@ -632,6 +632,22 @@ The time derivative of the face level is $B_t=9ka-2E_{12}u_*(1-u_*)+(4H/(3k))s u
 The full proof is checked by the Lean kernel.
 :::
 
+### Volume comparison along straight approaches to contact {#sec-app-m-nyman-cancellation-ray}
+
+Fix a slope $\lambda>s$ and approach contact along $w=k+\lambda t$. Since $W_*'(0)=s$, the gap satisfies $d=w-W_*(t)=(\lambda-s)t+o(t)$ and is positive for all sufficiently small $t>0$. The first-order coefficient in the normalized volume along this ray is $A_t+\lambda A_w$.
+
+::: {.theorem #thm-app-m-nyman-cancellation-ray title="The cancelling ray and the sign on either side" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactFace/CutoffResponse/FirstVariation/CancellationRay.moving_cap_fixed_reference_cancellation_ray"}
+For the radial root, $3/2<A_t/(C_0k)<38/25$ and $A_w<0$. The unique cancelling slope is $\lambda_*=A_t/(-A_w)>s$. For every fixed $\lambda>s$, the normalized signed disagreement volume $V(\ell)/(td^3)$ eventually exceeds $C_0$ when $\lambda<\lambda_*$ and is smaller than $C_0$ when $\lambda>\lambda_*$. At $\lambda=\lambda_*$ the difference is $o(t)$. For each fixed bounded interval of cutoff parameters, the comparisons and the remainder are uniform over that interval and all attaining references with their face minima.
+:::
+
+::: proof
+The closed formulas give $A_t+sA_w=C_0(4k-3E_{12}/(H+D))$. Rational interval evaluation on the radial-root bracket $(0.82224,0.82225)$ gives $4k-3E_{12}/(H+D)>0$ and the bounds for $A_t/(C_0k)$. The coefficient on the ray is $(\lambda_*-\lambda)(-A_w)$. For a nonzero coefficient, choose the uniform first-order error bound smaller than half its absolute value times $t$. At the cancelling slope, the linear term vanishes and the same estimate gives $o(t)$.
+
+The complete proof is checked by the Lean kernel.
+:::
+
+The cutoff secant determines the difference between the quadratic terms at two cutoff levels. The quadratic term at a single cutoff on the cancelling ray requires the second variation of the volume along that ray.
+
 ## The deficit before saturation
 
 ::: {.theorem #thm-app-m-nyman-contact-ellipse-deficit title="Exact weighted ellipse deficit" lean="D5/S3/Analytic/ShiftedXiPoisson/AnchoredSampling/Curvature/MovingCapWeakGap/ContactProfileEllipseDeficit.contact_profile_ellipse_deficit"}
