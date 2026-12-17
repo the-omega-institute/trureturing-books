@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Extending observations of the same plateau through lag $724$ rules out a $1458$-tick word. Finite fields give the constructions. For shorter candidate periods, real Fourier nonnegativity and integral norm conditions constrain the same cyclic autocorrelation. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Extending observations of the same plateau through lag $723$ rules out a $1458$-tick word. Finite fields give the constructions. For shorter candidate periods, real Fourier nonnegativity and integral norm conditions constrain the same cyclic autocorrelation. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -12,7 +12,7 @@ In $R=\mathbb F_2[z]/(z^{2M}-1)$ let $z^*=z^{-1}$. The required representation i
 
 At $y=1$ the norm of $u+\epsilon v$ is $u^2=u$. Substituting $z=1+\epsilon$ shows that the $\epsilon$ coefficient of $A$ is $A'(1)=a_M$, since the other symmetric pairs cancel in the derivative. This factor requires exactly $a_M=0$.
 
-On each other self-reciprocal factor, inversion is a nontrivial field automorphism of order two, since an element of odd order that equals its inverse must be one. Write $A=a+\epsilon b$. Symmetry puts $a$ and $b$ in the fixed field. If $A=(u+\epsilon v)(u+\epsilon v)^*$ and $a=0$, then $u=0$ and hence $b=0$. The zero target is the norm of zero. For $a\ne0$, choose $uu^*=a$ and $t+t^*=b/a$, then set $v=ut$. If the fixed field has $q$ elements, the norm $u\mapsto u^{q+1}$ is onto its nonzero elements by cyclicity of the multiplicative group. The trace $t\mapsto t+t^*$ has kernel equal to the fixed field and image contained in it, hence is onto. The resulting norm is $a+\epsilon b$. The gcd exponent in this component is zero, one or two according as $a+\epsilon b$ is a unit, a nonzero multiple of $\epsilon$ or zero. The condition therefore excludes exponent one.
+On each other self-reciprocal factor, inversion is a nontrivial field automorphism of order two, since an element of odd order that equals its inverse must be one. Write $A=a+\epsilon b$. Symmetry puts $a$ and $b$ in the fixed field. If $A=(u+\epsilon v)(u+\epsilon v)^*$ and $a=0$, then $u=0$ and hence $b=0$. The zero target is the norm of zero. For $a\ne0$, choose $uu^*=a$ and $t+t^*=b/a$, then set $v=ut$. If the fixed field has $q$ elements, the norm $u\mapsto u^{q+1}$ is onto its nonzero elements by cyclicity of the multiplicative group. The trace $t\mapsto t+t^*$ has kernel equal to the fixed field and image contained in it, hence is onto. The resulting norm is $a+\epsilon b$. In this component the other factors are units, so the factor generates the same ideal as $z^M-1=\epsilon$. The gcd exponent is zero, one or two according as $a+\epsilon b$ is a unit, a nonzero multiple of $\epsilon$ or zero. The condition therefore excludes exponent one.
 
 Inversion exchanges the remaining factors in pairs. If $\sigma$ is the inversion isomorphism from the second ring to the first, an invariant pair has the form $(a,\sigma^{-1}(a))$ and is the norm of $(a,1)$. The Chinese remainder theorem assembles $X$ from the components. When $2^r\equiv-1\bmod M$, the relation $y^{-1}=y^{2^r}$ preserves every field factor, giving the square test.
 
@@ -21,9 +21,11 @@ Inversion exchanges the remaining factors in pairs. If $\sigma$ is the inversion
 **ARGUED.** Set $P=729$ and prescribe the mismatch fractions $q_j=2U_j/P$, where $U_j=14\min(j,1)+2\min(j,7)$. A binary word of length $2P$ cannot realize all observations at $0\le j\le724$.
 
 At length $2P$, the required half-counts are $2U_j$. Complement the word if necessary so that $56\le w=56+c\le729$. Reflection leaves only the nine values at $P-4,\ldots,P+4$ unspecified. The reference profile fills these with the plateau value $56$. Its half-count sum is $56\cdot2P-224$. The deficit $224$ consists of $56$ at lag zero and $4(7-j)$ at each of the positive and negative lags $1,\ldots,6$. The actual sum is $w(2P-w)$, so the total deviation of the missing values from the plateau satisfies
+
 $$
 \Delta_c=c(1346-c)-2912,\qquad -504\le\Delta_c\le9c.
 $$
+
 The lower bound excludes $c=0,1$. For $3\le c\le673$, the concave function $\Delta_c-9c=c(1337-c)-2912$ is positive at both endpoints, excluding this entire range. Thus $c=2$. The nine missing overlaps are nonnegative with total $9c-\Delta_c=242$.
 
 Write $|j|$ for circular distance. The reference autocorrelation is $2+4(7-|j|)_++28\mathbf 1_{j=0}$. Its Fourier value at a nonzero frequency $k$ is $R_k=56+8\sum_{i=1}^6(7-i)\cos(\pi ki/P)$. Choose the positive weights in the table and set $G_s=\sum_k\lambda_k(-1)^k\cos(\pi ks/P)$ for $0\le s\le4$.
@@ -33,13 +35,17 @@ Write $|j|$ for circular distance. The reference autocorrelation is $2+4(7-|j|)_
 | $\lambda_k$ | 649 | 167 | 89 | 65 | 30 |
 
 Each Fourier value of an actual autocorrelation is the squared modulus of the word polynomial at the corresponding root of unity. Removing the reference value two at each missing lag and bounding the missing contribution by its mass times the greatest $G_s$ gives the following upper bound on the weighted sum of the five squared moduli.
+
 $$
 \sum_k\lambda_k R_k-2\left(G_0+2\sum_{s=1}^4G_s\right)+242\max_{0\le s\le4}G_s.
 $$
+
 The sign can be checked with rational arithmetic. Reduce each cosine index modulo $1458$ and up to reflection to $t\in[0,P]$. Set $\pi_0=314159265/10^8$ and replace $\cos(\pi t/P)$ by
+
 $$
 C_t=10^{-6}\left\lfloor 10^6\sum_{j=0}^{10}\frac{(-1)^j(\pi_0t/P)^{2j}}{(2j)!}\right\rfloor .
 $$
+
 In Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$, alternating sums of lengths six and seven, and three and four, respectively, give $0<\pi-\pi_0<10^{-8}$. The Taylor remainder is at most $4^{21}/21!$, so after rounding each replacement has error below $2\cdot10^{-6}$. After multiplication by $10^6$, the approximated weighted reference term is $116682578496$ and the five $G_s$ values are $(-536000000,-534263392,-535330005,-535034191,-535066380)$. The upper bound has rational approximation $-2978386496/10^6$. Its error is below $(168+18+242)1000\cdot2\cdot10^{-6}=0.856$, so the weighted sum of squared moduli is strictly negative. This is impossible.
 
 ## Integral norm conditions with one fewer observation {#sec-waist-lag-723-integral-norm}
@@ -49,11 +55,40 @@ At horizon $723$, take $w=58$ and set $A(P+s)$ for $s=0,\ldots,5$ to $(38,22,26,
 The completion also has a nonnegative full spectrum. Set $x=\cos(\pi k/P)$ and define the Chebyshev polynomials by $T_0=1$, $T_1=x$, $T_{i+1}=2xT_i-T_{i-1}$. At a nonzero frequency its Fourier value is $R(x)+(-1)^k B(x)$ where $R=56+8\sum_{i=1}^6(7-i)T_i$ and $B=36+2(20T_1+24T_2+19T_3+21T_4+10T_5)$. On the $16$ equal subintervals of $[-1,1]$, the minimum Bernstein coefficients of $(R-B)/(1-x)$ and $R+B$ are $21/80$ and $4777/3072$, respectively. For an interval $[l,h]$, expand $F(l+(h-l)t)=\sum_{j=0}^d b_jt^j$ and compute each Bernstein coefficient as $\sum_{j=0}^i b_j\binom{i}{j}/\binom{d}{j}$. The resulting nonnegativity also covers $x=1$, where $R-B=0$. The zero-frequency value is $w^2$.
 
 **ARGUED.** This completion cannot be the cyclic autocorrelation of an integer word. In $(\mathbb Z/2809\mathbb Z)[z]/(z^2-1708z+1)$, write $S_j=z^j+z^{-j}$. The recurrence $S_0=2$, $S_1=1708$, $S_{j+1}=1708S_j-S_{j-1}$ gives $S_9=1$. Thus $z^9$ satisfies $u^2-u+1=0$, and multiplication by $u+1$ gives $z^{27}=-1$. In particular $z^{1458}=1$ and $z^{729}=-1$. The discriminant modulo $53$ is $34$, and $34^{26}\equiv-1\bmod53$, so the quotient modulo $53$ is a field. The element $z-1$ is a unit in the original ring, and the constant reference term sums to zero. Evaluation of the autocorrelation polynomial gives
+
 $$
 56+4\sum_{i=1}^{6}(7-i)S_i-(36+20S_1+24S_2+19S_3+21S_4+10S_5)
 \equiv2067=53\cdot39\bmod2809.
 $$
-If $A(z)=X(z)X(z^{-1})$, its vanishing modulo $53$ would force one factor to vanish. Inversion $z\mapsto z^{-1}$ would force the other factor to vanish as well. Their product would be zero modulo $53^2$, contrary to the residue $2067$. Realizability of other completions at horizon $723$ remains open.
+
+If $A(z)=X(z)X(z^{-1})$, its vanishing modulo $53$ would force one factor to vanish. Inversion $z\mapsto z^{-1}$ would force the other factor to vanish as well. Their product would be zero modulo $53^2$, contrary to the residue $2067$. The next section uses binary occupancies to constrain every completion.
+
+## Folded occupancies exclude every completion at lag 723 {#sec-waist-folded-occupancy-obstruction}
+
+**ARGUED.** For the same target, observations through lag $723$ already exclude length $1458$. Suppose a realizing word exists. The missing half-counts are now at $P-5,\ldots,P+5$. Complement again so that $w=56+c\le729$. The total deviation formula at lag $724$ still holds, now with $-616\le\Delta_c\le11c$. The lower bound excludes $c=0,1$. On $3\le c\le673$, the concave function $\Delta_c-11c$ is positive at both endpoints. Thus $c=2$ and $w=58$. Put $a_s=A(P+s)=A(P-s)$. Then $a_0+2\sum_{s=1}^5a_s=246$.
+
+Fold the two halves of the binary word into the length-$P$ occupancy sequence $n_i=x_i+x_{i+P}$. Expanding the product gives its autocorrelation $F(j)=\sum_{i\bmod P}n_i n_{i+j}=A(j)+A(P+j)$. At circular distances $7,\ldots,364$ both lags lie on the observed plateau after reflection, so $F(j)=4$. At lag one, $F(1)=26+a_1$. Each double site contributes two to $a_0$, so the number of single sites is $m_1=58-a_0$.
+
+Let $p$ and $q$ count double sites with an occupied right or left neighbor, respectively, and let $E$ count adjacent pairs of single sites. Counting adjacency by the two occupancies gives $F(1)=2(p+q)+E$. In the set counted by $p$, two sites at distance at least seven would contribute at least four at that lag from the double sites and at least one from their occupied right neighbors, contradicting the plateau value four. The same holds for $q$. Lift either set to $[-6,6]$ about one of its elements. The extreme separation is at most twelve, so it equals the circular distance and is at most six. Each set thus fits in seven consecutive sites and $p,q\le7$.
+
+If every consecutive triple has total occupancy at most four, two sites counted by $p$ cannot have separation one or two. Either separation puts two double sites and an occupied neighbor in a triple of sum at least five. Reflection gives the same separation for $q$. Thus $p,q\le3$. Since $E\le m_1$, we obtain $a_0+a_1\le44$.
+
+Otherwise fix a triple of total occupancy at least five. A triple with occupancy $(1,1,1)$ must start within circular distance six of that fixed start, since a larger shift would contribute at least five to $F$. The fixed triple contains at least two double sites. Each forbids the three starts that cover that site, and their union has at least four of the thirteen candidate starts. There are at most nine triples of type $(1,1,1)$. A single site with two single neighbors is the center of one such triple. It follows that $2E\le m_1+9$, which together with $p,q\le7$ gives $a_0/2+a_1\le71/2$.
+
+Two weighted Fourier inequalities exclude these cases. For each row use the modes $k$ and weights $\lambda_k$ given there, and put $R=\sum_k\lambda_k R_k$, $G_s=\sum_k\lambda_k(-1)^k\cos(\pi ks/P)$ and $d=(1,2,2,2,2,2)$. Use the displayed $b_0,b_1$ and set the other $b_s=0$. The weighted Fourier sum is at most $V+\sum_s d_sa_sb_s$, where
+
+$$
+V=R-2\sum_s d_sG_s+246\max_s(G_s-b_s).
+$$
+
+This removes the reference contributions at the missing lags and bounds the $G_s-b_s$ contribution by the nonnegative mass $246$. With the same rational cosine approximations as for lag $724$, the error of $10^6V$ is below $2(168+22+246)\sum_k\lambda_k$.
+
+| Modes $k$ | Weights $\lambda_k$ | $b_0,b_1$ | Approximate $10^6V$ | Error bound for $10^6V$ |
+|---|---|---|---:|---:|
+| 212, 430, 728 | 471, 219, 18 | 1000, 500 | -48041771094 | 617376 |
+| 212, 438, 617 | 325, 80, 123 | 500, 500 | -36474122714 | 460416 |
+
+In the first case the first row bounds the scaled Fourier sum by $-4041153718$. In the second case the second row bounds it by $-973662298$. Both contradict Fourier nonnegativity, completing the exclusion at lag $723$. The length-$1458$ question at lag $722$ remains open.
 
 ## Period constructions on the original observation window {#sec-waist-prime-power-period-witnesses}
 
