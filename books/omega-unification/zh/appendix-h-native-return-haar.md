@@ -6,6 +6,8 @@ H.7.5 已在 $1$ 处给出不对易的回路。原书附录 A 证明了不加回
 
 ## 1. 观测量与定理
 
+本节沿用原文[定理（第 1 节）](https://github.com/the-omega-institute/trureturing-books/blob/afd5c032ccbe13a836952fa6d13130c9d047736e/books/omega-unification/zh/appendix-h-native-return-haar.md#L47-L56)与[完整证明（第 2–5 节及附录 A、B）](https://github.com/the-omega-institute/trureturing-books/blob/afd5c032ccbe13a836952fa6d13130c9d047736e/books/omega-unification/zh/appendix-h-native-return-haar.md#L58-L281)的编号。
+
 采用 Hamilton 四元数，约定 $ij=k$，共轭为 $x\mapsto\bar x$，平方范数为 $N(x)=x\bar x$，内积为 $x\cdot y=\operatorname{Re}(x\bar y)$。用下式把单位球面与 $\mathrm{SU}(2)$ 等同起来。
 
 $$
@@ -44,7 +46,8 @@ $$
 
 令 $\mathcal O$ 标记黎曼 zeta 函数全部非平凡零点 $1/2+i\gamma_\ell$ 的出现项，正负两个符号分别保留，按解析重数逐项编号。采用第 2 节给出的 H.7.1 概率律，先验为 $p$，增益为 $\kappa$。用 $\mathcal L_{q,\ell}$ 表示给定起点和固定标记的概率律，$\mathcal L_q$ 表示给定起点且隐去持久标记后的概率律，$\mathcal L_q^{\,0}$ 表示从该点出发的诊断链概率律。
 
-**定理。** 对每个 $q\in Q$、每个满足所有 $\ell\in\mathcal O$ 均有 $p_\ell>0$ 的概率分布 $p$，以及每个 $0<\kappa<\infty$，在上述各概率律下，几乎必然所有 $\sigma_n$ 同时有限。对每个 $\ell$，都有
+::: {.theorem #thm-ou-apph-native-return-haar title="原生链带符号回返时的 Haar 极限" status="written-proof" proof="pf-ou-apph-native-return-haar" repository="https://github.com/the-omega-institute/trureturing-books" source="Native signed-return Haar theorem, §1" request="https://github.com/the-omega-institute/trureturing-requests/issues/2242"}
+对每个 $q\in Q$、每个满足所有 $\ell\in\mathcal O$ 均有 $p_\ell>0$ 的概率分布 $p$，以及每个 $0<\kappa<\infty$，在上述各概率律下，几乎必然所有 $\sigma_n$ 同时有限。对每个 $\ell$，都有
 
 $$
 \mathcal L_{q,\ell}(U_n),\qquad
@@ -54,8 +57,10 @@ $$
 $$
 
 这里的弱收敛指对 $\mathrm{SU}(2)$ 上每个连续函数的积分收敛。在任一正的有限回返次数，三种分布都有第 3 节确定的同一个可数稠密原子集。以事件概率差的绝对值的上确界定义全变差距离，则在每个有限次数，包括零次，各分布到 $m_H$ 的全变差距离都等于一。
+:::
 
-## 2. 两种指令时刻概率律与常返性
+::: {.proof #pf-ou-apph-native-return-haar}
+**2. 两种指令时刻概率律与常返性**
 
 先明确写出 H.7.1 的制备方式。文末附录 A、B 分别推导其中两个归一化结论。将 $x\in Q$ 写成 $P/d$，其中 $d$ 为最小正公分母。以 $\nu_p$ 表示非零有理数的素数赋值，令 $m=\nu_3(d)$，$d_0=d/(2^{\nu_2(d)}3^m)$。两侧各取一个 Hurwitz 可逆元（八个带符号的坐标单位四元数和十六个各坐标为 $\pm1/2$ 的单位四元数），同时变号的两对视为同一个双侧作用，所得群记为 $G$。以 $h$ 表示 $Gx$ 上的最小分母，令
 
@@ -116,7 +121,7 @@ $L$ 的逆行对称性给出 $\mu$ 的不变性。诊断链用的是权重 $F$ �
 
 **回返时刻有限。** 固定一个标记，或取诊断链，记相应的核为 $K$，不变概率为 $\lambda$。给定初态后，每个有限合法地址词的概率为相继各步 $K$ 值的乘积，严格为正。在平稳初始分布下，对每个 $j\ge0$，第 $j$ 时刻访问 $q$ 且以后再也不访问的事件具有概率 $\lambda(q)\Pr_q(\sigma_1=\infty)$。这是平稳性和条件转移规则的推论，对有限时段内不访问的事件取递减极限即可。这些事件随 $j$ 不同而互斥，故共同概率只能为零。因 $\lambda(q)>0$，从 $q$ 出发几乎必然回返。若计入初态在内仅有有限次访问，就必有最后一次访问。上述零概率事件的可数并在给定正概率事件 $q_0=q$ 后仍为零概率。因此所有回返时刻同时有限，无须假设整条链在 $Q$ 上不可约。以 $\pi_q$ 平均这些零概率，就得到隐去持久标记的结论。
 
-## 3. 首次回返的全部原子
+**3. 首次回返的全部原子**
 
 记 $\mathcal V$ 为 $v_b$ 生成的单位四元数子群。每个字母的逆仍为字母。因 $\sqrt{12}=2\sqrt3$，偶数长度的词具有有理坐标，奇数长度的词的坐标都在 $\{t/\sqrt3:t\in\mathbb Q\}$ 中。对单位四元数，两种情况互斥，故词长模二定义了 $\mathcal V$ 上的同态 $\epsilon$。对每个 $l$，写 $r=\bar q l q$，考虑
 
@@ -148,7 +153,7 @@ $$
 
 所有这些词在每个条件核和诊断核下都有正概率。反过来，首次回返几乎必然由可数多个有限词之一实现。故原子集的断言成立，按后验混合后仍成立。特别地，因 $v_b$ 的角为 $\pi/6$，有 $-1=v_b^6\in\mathcal S_q$，对所有 $q$ 都成立。$I_2$ 和 $-I_2$ 都是原子。
 
-## 4. 每个有理基点处的稠密性
+**4. 每个有理基点处的稠密性**
 
 **按素数三作范数递降。** 记 $\mathcal R=\mathbb Z[1/3]+\mathbb Z[1/3]i+\mathbb Z[1/3]j+\mathbb Z[1/3]k$。这个环中每个范数为一的元素都属于 $\mathcal V$ 的偶长部分。我们直接证明所需的这个方向，无须选择素元类的代表。
 
@@ -194,7 +199,7 @@ $$
 
 $1,e,f,ef$ 构成标准正交基。给定单位四元数 $z_1+z_2 f$，其中 $z_i\in\mathbb R+\mathbb R e$，可取 $v\in[0,\pi/2]$ 配出两个模长，再令 $u+w,u-w$ 分别等于两个辐角并解出 $u,w$，零分量的辐角可任选。因此闭包为整个球面。特别地，首次回返分布的拓扑支撑为整个 $\mathrm{SU}(2)$，能区分相反提升的邻域也有正质量。
 
-## 5. 从回返段到 Haar 分布
+**5. 从回返段到 Haar 分布**
 
 先固定 $q$，取固定标记的条件链或诊断链。以 $\mathcal W_q$ 表示从 $q$ 出发、终点为 $q$ 且在此前的正时刻没有访问 $q$ 的所有非空合法地址词。对 $w\in\mathcal W_q$，记相继各步的转移概率之积为 $a_K(w)$。由第 2 节，这些互斥的首次回返柱集总概率为一。任取 $w_1,\ldots,w_n\in\mathcal W_q$，前 $n$ 个回返段恰为这些词的事件，就是它们依次拼接所得词的柱集。各段分界由访问时刻确定，每个新词都从 $q$ 出发并使用同一个核。因此联合概率为 $\prod_{j=1}^n a_K(w_j)$。由于词集可数，这就证明了各段独立同分布，其中也包括它们的随机长度。
 
@@ -226,7 +231,7 @@ $$
 
 **有限次数。** 在每个有限次数，包括 $U_0=I_2$，可数子群 $H(\mathcal S_q)$ 都承载全部质量。它是 Borel 集，Haar 测度为零，因为由不变性，各单点质量相同，而在无限群上这一共同质量只能为零。用该集合检验，$\sup_B|\Pr(U_n\in B)-m_H(B)|$ 达到上界一。定理得证。
 
-## 附录 A. 高度与各地址的行和
+**附录 A. 高度与各地址的行和**
 
 这里给出“Recovering the height law at one prescribed tilt”在带符号球面上的论证。Hurwitz 可逆元组成三个陪集 $Q_8 s_0^a$，$0\le a\le2$，其中 $Q_8$ 由带符号的坐标单位四元数组成，$s_0$ 如第 4 节所定义。直接相乘可知，$s_0$ 的共轭作用循环置换 $i,j,k$，$s_0^3=-1$，且 $s_0,s_0^2$ 都不是坐标单位四元数。因此三个陪集的并构成群，后两个陪集恰好穷尽十六个半整数单位四元数。相应的双侧作用至多有 $24^2/2=288$ 个元素，正逆两个方向的矩阵元分母均为二的幂，故保持分母中所有奇素数的指数。
 
@@ -260,7 +265,7 @@ $$
 
 乘以 $c(x)$ 恰得 $\mu(x)$。
 
-## 附录 B. 可数集上的缩放
+**附录 B. 可数集上的缩放**
 
 这里给出“Preserving both marginals”和“Unique scaling and common weights for the native half-step flow”中的双边缘缩放论证。令 $J_{s\ell}=s^{z_\ell}$。分别用递增的非空有限集穷尽两个指标集，将 $r,p$ 的限制分别除以保留的质量 $R_n,P_n$。在每个有限矩形上，在满足这两个边缘分布的非负数组中极小化 $\sum X_{s\ell}\log(X_{s\ell}/J_{s\ell})$，约定零处取值为零。可行集闭且有界，包含两个边缘分布的正乘积数组，故此连续函数取得最小值。若极小点有零元，则朝乘积数组移动比例 $t\downarrow0$ 后，这些零元的贡献改变 $b t\log t+O(t)$，其中 $b>0$ 是它们在乘积数组中的总质量。其余正元的总变化为 $O(t)$，与极小性矛盾。在正极小点，对任意二行二列子矩形，沿两条对角线分别加减同一微量，正反两个方向均保持边缘分布。求导得 $\log(X/J)$ 的交错和为零，故逐元商的所有二阶子式都为零。
 
@@ -279,12 +284,13 @@ $$
 $$
 
 是非负项之和。等式来自将第一部分按行求和、第二部分按列求和，换序由 $\phi$ 有界及 $\sum|T'-T|\le2$ 保证。严格单调性迫使处处有 $x_s=y_\ell$，所余自由度恰为一对互逆的常数倍。实际转移律始终采用完整数组。
+:::
 
 ## 结论范围与来源
 
 本文给出指定制备方式下的书面证明，未声称已有对应的冻结版 Lean 验证。趋于无穷的是带符号回返的次数。证明没有给出统一收敛速率、固定实耗时间下的分布、不同链路的乘积 Haar 分布或完整规范群 $G_6$ 的动力学。端点比值沿回路相消为单位元，切空间平行输运则使用另一联络。出现项先验及增益的物理选择仍待解决。H.7.6 的四项第一性原理要求仍全部开放，涉及共同作用量对尺度与耦合的预言、三代手征粒子与局域相互作用测度、同一真空中的味动力学与质子保护，以及洛伦兹引力极限与宇宙学常数。
 
-以下来源均对应 [*Omega Unification* 的固定版本 997331ffe7189f00fef256d96a6a73a7100a2ea0](https://github.com/the-omega-institute/trureturing-books/tree/997331ffe7189f00fef256d96a6a73a7100a2ea0/books/omega-unification/en)。
+以下四项背景材料均引自 [*Omega Unification* 的固定版本 997331ffe7189f00fef256d96a6a73a7100a2ea0](https://github.com/the-omega-institute/trureturing-books/tree/997331ffe7189f00fef256d96a6a73a7100a2ea0/books/omega-unification/en)。
 
 1. [H.7.1、H.7.2 及 H.7.5–6](https://github.com/the-omega-institute/trureturing-books/blob/997331ffe7189f00fef256d96a6a73a7100a2ea0/books/omega-unification/en/appendix-h-native-gauge-higgs-preparation.md) 给出概率律、弱相互作用词、回路例子与物理范围。
 2. [Paths, Clocks, and Stationary Laws after Halving the Factors of a Native Gate](https://github.com/the-omega-institute/trureturing-books/blob/997331ffe7189f00fef256d96a6a73a7100a2ea0/books/omega-unification/en/appendix-a-native-factor-halving.md) 的“From the generated group to legal words”给出合法指令对的方法及两条轴，“Recovering the height law at one prescribed tilt”给出高度计数，“One zero for the entire path”给出零点前提，“Preserving both marginals”给出缩放的存在性。

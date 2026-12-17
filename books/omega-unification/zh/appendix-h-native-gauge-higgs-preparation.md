@@ -545,6 +545,8 @@ $$
 
 H.7.2 的空间链路不使用这项切向输运。
 
+**回到同一个旋子时，弱输运还剩多少自由度？** 让 H.7.1 的历史继续运行，每次精确回到初始有理旋子 $q$ 时读出累积左因子。条件 $l=q r\bar q$ 仍允许[首次回返输运](appendix-h-native-return-haar.md#thm-ou-apph-native-return-haar)在 $\mathrm{SU}(2)$ 中稠密。依赖于 $q$ 的同余条件使两条不同轴上的旋转幂满足共轭约束，逐步选取合法地址又能避开提前回返。固定零点标记后，各回返段独立同分布，其输运每次从左边乘入。对所有满支撑出现项先验和有限正增益，累积输运随回返次数增加弱收敛到 Haar 概率。按起点后验 $\Pi(q,\ell)/\mu(q)$ 混合各固定标记的结果，以及直接使用诊断链，都得到同一极限。
+
 ## H.7.6 判据的边界与物理输入 {#sec-ou-apph-native-scope}
 
 [H.6.7 的边界](appendix-h-h16-spectral-higgs.md#sec-ou-apph-h16-spectral-scope)在这里仍适用。
