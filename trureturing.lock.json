@@ -21149,6 +21149,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_dvd_of_eight_dvd_normSq": {
+      "module": "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality",
+      "name": "D5.S3.Geometry.Rotations.QuaternionRotationTwoIntegrality.two_dvd_of_eight_dvd_normSq",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec422c413f6ea6531bf39d7ab7093e96541639dfb34e42ceb0428e76a1f8776",
+      "line": 76,
+      "signature": "theorem two_dvd_of_eight_dvd_normSq {a b c d : ℤ} (h : 8 ∣ normSq a b c d) : 2 ∣ a ∧ 2 ∣ b ∧ 2 ∣ c ∧ 2 ∣ d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_col": {
+      "module": "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality",
+      "name": "D5.S3.Geometry.Rotations.QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_col",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec422c413f6ea6531bf39d7ab7093e96541639dfb34e42ceb0428e76a1f8776",
+      "line": 224,
+      "signature": "theorem two_pow_dvd_normSq_iff_col (a b c d : ℤ) (k : ℕ) (j : Fin 3) : 2 ^ k ∣ normSq a b c d ↔ ∀ i, 2 ^ k ∣ rotNum a b c d i j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_row": {
+      "module": "D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality",
+      "name": "D5.S3.Geometry.Rotations.QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_row",
+      "kind": "theorem",
+      "statement_id": "sha256:7ec422c413f6ea6531bf39d7ab7093e96541639dfb34e42ceb0428e76a1f8776",
+      "line": 216,
+      "signature": "theorem two_pow_dvd_normSq_iff_row (a b c d : ℤ) (k : ℕ) (i : Fin 3) : 2 ^ k ∣ normSq a b c d ↔ ∀ j, 2 ^ k ∣ rotNum a b c d i j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff": {
       "module": "D5/S3/Geometry/Rotations/TwoAxisPaidRotation",
       "name": "D5.S3.Geometry.Rotations.TwoAxisPaidRotation.aba_iff",

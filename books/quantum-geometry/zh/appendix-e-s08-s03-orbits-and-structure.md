@@ -653,12 +653,50 @@ $$
 
 $M=1$ 时方括号就是 $B(z,z')$。两个 $g(-1)$ 给出 $A=(1-8M)/9$，所以 $A=0$ 恰在 $M=\tfrac18$。让一对单态中的一个胞与一个完全混合的胞作一次不读出的比较，$M$ 减半。连做三次，$M$ 依次是 $1,\tfrac12,\tfrac14,\tfrac18$，两个 $g(-1)$ 留下的相干因子依次是 $-\tfrac79,-\tfrac13,-\tfrac19,0$。三对单态再加一个赫维茨门制备的寄存器里，出现的 $M$ 只有 $-\tfrac13,0,\tfrac19,\tfrac29,\tfrac13,\tfrac49,\tfrac23,1$，没有 $\tfrac18$。一般的 $z,z'$ 与一般的寄存器是手工推导，程序在 $13800$ 种情形上精确核对。
 
-**门数。** 设写入用 $L_D$ 个 $g(-1)$，寄存器内部另用 $L_H$ 个赫维茨门，$L=L_D+L_H$。$3^{L_D}9^{L_H}A$ 是 $\mathbb{Z}[\sqrt{-2}]$ 中的非零元，所以 $\lvert A\rvert\ge3^{-L_D}9^{-L_H}$，比上文的 $\lvert A\rvert^2\ge81^{-L}$ 更细。$L\ge2$ 时由此得 $\lvert A\rvert\ge9^{-(L-1)}$。$L_D\ge2$ 时这是因为 $3^{-L_D}\ge9^{-(L_D-1)}$。$L_D=1$ 时，寄存器门保持寄存器的总自旋为零，胞 $a$ 的约化态完全混合，由第二步的式子 $A=-\tfrac13$，与寄存器态无关。$L_D=0$ 时没有写入，$\lvert A\rvert=1$。三对寄存器、$L\le5$ 的全部门字穷举，最小的 $\lvert A\rvert$ 恰是 $9^{-(L-1)}$；对一切 $L$ 都取到，没有证明。
+**门数。** 设写入用 $L_D$ 个 $g(-1)$，寄存器内部另用 $L_H$ 个赫维茨门，$L=L_D+L_H$。$3^{L_D}9^{L_H}A$ 是 $\mathbb{Z}[\sqrt{-2}]$ 中的非零元，所以 $\lvert A\rvert\ge3^{-L_D}9^{-L_H}$，比上文的 $\lvert A\rvert^2\ge81^{-L}$ 更细。$L\ge2$ 时由此得 $\lvert A\rvert\ge9^{-(L-1)}$。$L_D\ge2$ 时这是因为 $3^{-L_D}\ge9^{-(L_D-1)}$。$L_D=1$ 时，寄存器门保持寄存器的总自旋为零，胞 $a$ 的约化态完全混合，由第二步的式子 $A=-\tfrac13$，与寄存器态无关。$L_D=0$ 时没有写入，$\lvert A\rvert=1$。三对寄存器、$L\le5$ 的全部门字穷举，最小的 $\lvert A\rvert$ 恰是 $9^{-(L-1)}$；$L=6,7,8$ 各有一个显式的门字取到 $9^{-(L-1)}$，复算只核对这三个门字。对一切 $L$ 是否都取到，没有证明。
 
-**在 $2$ 处的整性。** 上面几处缺口不为零，用的是同一件事：有理射线上的门保持“在 $2$ 上方的素理想处是整的”。完整的记录需要 $\lvert b\rvert^2=\tfrac12$，CHSH 取到 $2\sqrt2$ 需要关联 $1/\sqrt2$，两者在 $2$ 上方的素理想处都不是整的。整四元数的转动矩阵分母为奇数，所以共同门也保持这一点；这一条对分量绝对值不超过 $9$ 的 $121280$ 个本原四元数逐一核对。不读出的比较不保持这一点，随机抽样里每次至多损失一个因子 $2$；上面的 $M=\tfrac18$ 由三次比较得到。 [复算](https://github.com/the-omega-institute/trureturing-experiments/tree/059432c0a1a6dfb5c8d0a0a248e78d73bd56ce22/experiments/ch39-omega-research/replay/ch39-background-free-records) 中，`two_gate_bound.py` 对应两个门的下界，`medium_law.py` 对应单态含量，`gate_count.py` 对应门数，`two_adic.py` 对应 $2$ 处的整性。
+**在 $2$ 处的整性。** 上面几处缺口不为零，用的是同一件事：有理射线上的门保持“在 $2$ 上方的素理想处是整的”。完整的记录需要 $\lvert b\rvert^2=\tfrac12$，CHSH 取到 $2\sqrt2$ 需要关联 $1/\sqrt2$，两者在 $2$ 上方的素理想处都不是整的。整四元数的转动矩阵写成既约分数时分母都是奇数（由本注记之后的 [@thm-appe-quaternion-rotation-two-power-row] 得到），所以共同门也保持这一点。不读出的比较不保持这一点，随机抽样里每次至多损失一个因子 $2$；上面的 $M=\tfrac18$ 由三次比较得到。 [复算](https://github.com/the-omega-institute/trureturing-experiments/tree/5eda9b35f18f3a520d478a9cc30bf587bcbde9e9/experiments/ch39-omega-research/replay/ch39-background-free-records) 中，`two_gate_bound.py` 对应两个门的下界，`medium_law.py` 对应单态含量，`gate_count.py` 对应门数，`two_adic.py` 对应 $2$ 处的整性。
 
 **归类。** 以上各条是标准量子力学在三胞模型上的推论，对同一构造两者给出相同的数。它们改变的是 [@rem-ch39-world-operator-model-inputs] 最后一行的形状。若要求记录与连续的共同门协变，读出基底与捏合规则只剩关系胞上的一条轴，比较一对胞时即选哪一对。强度由无背景门的复数 $z$ 给出。门与 $z$ 没有由其余输入推出。三个胞里这份记录没有第二处可以存放；多一个胞时，存放处是另一对胞的单态，强度是门的 $\sin^2\theta$。保持 $S_{12}$ 的无背景门写入的统计与它在胞 $(1,2)$ 上的信道，只依赖角 $\theta$ 与这一对自身的一次部分交换；系数取实数时，门的生成元只能是两份手性之和。两对的读数必然一致要求 $\sin^2\theta=1$。连续的手性门四个就能取到这个值；门取母模型在有理射线上的门的有限乘积时取不到，只取赫维茨门时，$L$ 个门与 $S_{12}$ 对易所留下的缺口至少是 $9^{-L}$。记录改存到任意多对胞的单态里、写入的门都与 $S_{12}$ 对易时，同样取不到；每对各用一个门时，$m$ 对留下的缺口不小于 $9^{-m}$，$m$ 个 $g(-1)$ 恰好取到。缺口没有只依赖门数的下界：两个门 $D_3(z)$、$D_4(\bar z)$ 抄同一对胞，$z$ 在高度为 $N$ 的有理射线上，留下 $\lvert A\rvert\ge\tfrac{2}{81N}$，沿一族射线 $9N\lvert A\rvert$ 趋于 $1$；两个门不成共轭一对时有 $\lvert A\rvert\ge\tfrac{1}{6561\,NN'}$；射线的高度有上界时才有正的下界。门取哪一类、射线的高度有没有上界，都没有由其余输入推出。四个及更多胞的构造只用母模型在各三胞组上的门，不在 [§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-3) 定出三层所用的全部次序差与整体迹读法之内；这里胞的个数是另加的输入。第 39 章的固定基捏合使用计算基，它在赫维茨门中只与 $Q_8$ 的门协变，在连续共同门中只与保持 $Z$ 轴的门协变，也不能由无背景的操作从种子得到，仍按该行列出的选择给定。 [精确构造与复算](https://github.com/the-omega-institute/trureturing-experiments/blob/a799b67342b8c741427260e263ce046aaec2b9b5/experiments/ch39-omega-research/replay/ch39-background-free-records/README.md)
 :::
+
+[@rem-appe-background-free-records] 中“整四元数的转动矩阵在 $2$ 处是整的”一步已在所钉仓库冻结，陈述如下。对整数 $a,b,c,d$，记 $N=a^2+b^2+c^2+d^2$，并记 $R$ 为下面的整数矩阵：
+
+$$
+R=\begin{pmatrix}
+a^2+b^2-c^2-d^2 & 2(bc-ad) & 2(bd+ac)\\
+2(bc+ad) & a^2-b^2+c^2-d^2 & 2(cd-ab)\\
+2(bd-ac) & 2(cd+ab) & a^2-b^2-c^2+d^2
+\end{pmatrix}.
+$$
+
+$N\ne0$ 时，$R/N$ 是四元数 $q=a+bi+cj+dk$ 的转动 $v\mapsto qvq^{-1}$ 的矩阵。
+
+::: {.lemma #lem-appe-quaternion-norm-eight-even title="四个平方之和被 $8$ 整除时四个数都是偶数" lean="D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_dvd_of_eight_dvd_normSq"}
+设 $a,b,c,d$ 是整数。若 $8$ 整除 $a^2+b^2+c^2+d^2$，则 $a,b,c,d$ 都是偶数。
+:::
+
+::: proof
+整数的平方模 $8$ 只取 $0$、$1$、$4$，奇数的平方模 $8$ 余 $1$。$4$ 整除这个和时，四个数的奇偶相同；若四个都是奇数，和模 $8$ 余 $4$，与 $8$ 整除它矛盾。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-quaternion-rotation-two-power-row title="转动分子的每一行与 $N$ 含同样多的因子 $2$" lean="D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_row"}
+设 $a,b,c,d$ 是整数，$N$ 与 $R$ 如上。对每个自然数 $k$ 与每个行指标 $i\in\{1,2,3\}$，$2^k$ 整除 $N$，当且仅当 $2^k$ 整除 $R$ 第 $i$ 行的三个元素。
+:::
+
+::: proof
+正向：$2$ 或 $4$ 整除 $N$ 时，逐个检查九个元素即得；$8$ 整除 $N$ 时，由 [@lem-appe-quaternion-norm-eight-even] 四个数都是偶数，各自减半后 $N$ 与 $R$ 的每个元素都除以 $4$，于是归结到较小的 $k$。反向：每一行三个元素的平方和等于 $N^2$，所以 $2^k$ 整除一行的三个元素时，$2^{2k}$ 整除 $N^2$，$2^k$ 整除 $N$。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-appe-quaternion-rotation-two-power-col title="转动分子的每一列与 $N$ 含同样多的因子 $2$" lean="D5/S3/Geometry/Rotations/QuaternionRotationTwoIntegrality.two_pow_dvd_normSq_iff_col"}
+设 $a,b,c,d$ 是整数，$N$ 与 $R$ 如上。对每个自然数 $k$ 与每个列指标 $j\in\{1,2,3\}$，$2^k$ 整除 $N$，当且仅当 $2^k$ 整除 $R$ 第 $j$ 列的三个元素。
+:::
+
+::: proof
+与逐行的情形相同，反向用每一列三个元素的平方和等于 $N^2$。完整证明由 Lean 内核检查。
+:::
+
+由此得到一步手工推导：取 $2^k$ 为整除 $N$ 的 $2$ 的最高次幂，[@thm-appe-quaternion-rotation-two-power-row] 说 $R$ 的每个元素都被 $2^k$ 整除，所以 $q\ne0$ 时 $R/N$ 写成既约分数，分母都是奇数。[@lem-appe-quaternion-norm-eight-even] 还说明，分量不全为偶数时 $N$ 至多被 $4$ 整除。本原四元数的同一结论见 Goswick、Kiss、Moussong 与 Simányi，“Sums of squares and orthogonal integral vectors”，*J. Number Theory* **132**(1)，37–53，2012，[10.1016/j.jnt.2011.07.001](https://doi.org/10.1016/j.jnt.2011.07.001) 的定理 3.3 与引理 3.4（编号据预印本 arXiv:0806.3943v2，未与期刊版对照）；以及 M. Baake，“Solution of the coincidence problem in dimensions $d\le4$”，载 R. V. Moody 编 *The Mathematics of Long-Range Aperiodic Order*，Kluwer，1997，9–44 页，[10.1007/978-94-015-8784-6_2](https://doi.org/10.1007/978-94-015-8784-6_2) 的命题 3.2：$R(q)$ 的分母是 $\lvert q\rvert^2$ 的奇数部分。上面两条冻结定理对一切整数 $a,b,c,d$ 成立，不要求本原，并且逐行、逐列给出 $2$ 的幂的等价。
 
 ::: {.remark #rem-appe-generator-reading-dictionary title="生成元—读数词典存在，当且仅当中心里有直角比较（手工推导与数值核验）"}
 **手工推导。** 称实线性双射 $\Phi:\operatorname{Skew}(\mathcal{A})\to\operatorname{Sa}(\mathcal{A})$ 为**协变词典**，若对一切 $u\in U(\mathcal{A})$ 与 $x\in\operatorname{Skew}(\mathcal{A})$ 有 $\Phi(uxu^*)=u\,\Phi(x)\,u^*$。以下四条等价：
