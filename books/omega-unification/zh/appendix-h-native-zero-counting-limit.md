@@ -569,6 +569,8 @@ $$
 
 ## 10. 仍待选定的物理输入 {#sec-ou-apph-native-zero-scope}
 
+式 (19) 逐条历史判断是否越阈。若先把 (14) 中各背景的普通迹 $Z_M$ 平均，再取对数，两种探针的四阶系数同为 $3K_M/4$。[平均物质迹的分离定理](appendix-h-native-counting-annealed-law.md#thm-ou-apph-native-counting-annealed-law)改看 $0\to5\to4\to1$ 的绕行。在指令时刻，对 $10^9\le\lambda\le\infty$，沿此路的平均对齐度在持续律下严格较低。因此在该定理的非退化物质数据下，除竖直在先的单片外，两种探针在 $\log E Z_M$ 上的六阶系数均在持续律下严格较大，精确演化也如此。[原始钟下](appendix-h-native-counting-annealed-law.md#ou-counting-annealed-limits)须在平均前按 $\tau_0/\bar\tau$ 加权，四阶系数仍为 $3K_M/4$。式 (20) 的越阈概率差不能判定两种时钟下的平均迹响应是否相同。
+
 给定边流后，计数律确定一族数学模型。固定正增益属于乘积趋于无穷的情形。对于[第十五章问题一的共同权重](ch15-unified-verdict-and-open-roadmap.md#ou-ch15-native-zero-counting-limit)，仅给各出现项等权，既不能选定这样的增益标度，也不能选定唯一的联合制备。这里的论证是模型内的书面推导，没有新增内核验证或数值复算。沿一条持久路径反复观测不能抽样标记总体。
 
 [AF-GUT 主联络](https://github.com/the-omega-institute/trureturing-books/blob/22147658cbd8893a4089bbcfe8dba2ae27ba8f36/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#L26-L51)、其[开放问题](https://github.com/the-omega-institute/trureturing-books/blob/22147658cbd8893a4089bbcfe8dba2ae27ba8f36/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#L351-L359)和[序言](README.md#sec-ou-0-1)的账目仍为 **4/4 项具有 MODEL 见证，0/4 项从第一性原理完整导出**。目标是由一个主泛函统一极小圆弧胞腔、横向规范链路、纵向希格斯与手征物质桥以及 Regge 铰链亏角。主泛函的相位含有铰链求和 $\sum_h N_h\delta_h/(8\pi)$，其中 $N_h$ 是载荷，$\delta_h$ 是亏角。在圆弧尺度，规范生成元 $X_A$ 的共用刚度关系 $g_A^{-2}=\kappa_{\rm arc}\operatorname{Tr}_{\rm Weyl}(X_A^2)$ 仍为公设。其系数与 (1) 中的增益是不同的量。普通静态热迹与该振荡求和之间没有由此得到的等同关系。先验、增益、分块、空间关联、弱群嵌入、半径、能量与时钟换算、物理动力学和共同真空仍待选定。

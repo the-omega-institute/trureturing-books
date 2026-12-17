@@ -1,10 +1,12 @@
-# 按零点计数后，先平均物质迹还能看出单次标记吗？
+# 按零点计数后，先平均物质迹还能看出单次标记吗？ {#sec-ou-apph-native-counting-annealed-law}
 
-能。保持同一条原生边流，把一次抽到的零点标记用于整条历史，或每步用源点后验重新混合，两者在第一条键上的平均对齐度都是 $3/4$。但沿左方格另三条边绕行时，截断高度与增益的乘积趋于无穷会使前者的平均对齐度**严格更小**。因此，在先平均再取对数的原物质迹中，两种混合探针都能读出差异。证明要把两次带符号的回返检验放在一起算，还要控制所有分母和重叠值的总贡献。
+能。保持同一条原生边流，把一次抽到的零点标记用于整条历史，或每步用源点后验重新混合，两者在第一条键上的平均对齐度都是 $3/4$。但沿左方格另三条边绕行时，截断高度与增益的乘积趋于无穷会使前者的平均对齐度**严格更小**。因此，在先平均再取对数的原物质迹中，除竖直匹配在先的单片外，两种混合探针都能在六阶读出差异。证明要把两次带符号的回返检验放在一起算，还要控制所有分母和重叠值的总贡献。
 
-## 1. 问题与定理
+## 1. 问题与定理 {#sec-ou-apph-counting-annealed-theorem}
 
-本文的引用均以 [Books 的这一版](https://github.com/the-omega-institute/trureturing-books/tree/13ff624588c011397bd9cda531ff7b1769835210/books/omega-unification)为准。用[零点计数定理 §§1–4](appendix-h-native-zero-counting-limit.md#sec-ou-apph-native-zero-experiment)的重标定律 $P^\lambda$，$\lambda=\lim T\kappa_T$，以及源点后验诊断律 $P_\star$。在指令时刻用 [H.7.2](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-box) 的 $22$ 步制备和 [H.8.1](appendix-h-native-annealed-response.md#sec-ou-apph-annealed-theorem) 的原读数。记
+下文沿用[原文的问题与定理](https://github.com/the-omega-institute/trureturing-books/blob/9c96d603246682f3a0492ff3e78660c885d1456b/books/omega-unification/zh/appendix-h-native-counting-annealed-law.md#L5-L57)和[完整证明](https://github.com/the-omega-institute/trureturing-books/blob/9c96d603246682f3a0492ff3e78660c885d1456b/books/omega-unification/zh/appendix-h-native-counting-annealed-law.md#L59-L655)的节号与式号。
+
+前置结果见 [Books 的这一版](https://github.com/the-omega-institute/trureturing-books/tree/13ff624588c011397bd9cda531ff7b1769835210/books/omega-unification)。用[零点计数定理 §§1–4](appendix-h-native-zero-counting-limit.md#sec-ou-apph-native-zero-experiment)的重标定律 $P^\lambda$，$\lambda=\lim T\kappa_T$，以及源点后验诊断律 $P_\star$。在指令时刻用 [H.7.2](appendix-h-native-gauge-higgs-preparation.md#sec-ou-apph-native-box) 的 $22$ 步制备和 [H.8.1](appendix-h-native-annealed-response.md#sec-ou-apph-annealed-theorem) 的原读数。记
 
 $$
 \begin{aligned}
@@ -28,7 +30,8 @@ $$
 
 > 对每个实际的正极限乘积（含无穷）、每组允许的固定物质数据、每个允许的匹配次序以及每个正整数切片数或精确演化，两种探针在 $\beta=0$ 附近都满足 $\mathcal R\log E_{P^\lambda}Z_M=\mathcal R\log E_{P_\star}Z_M$。
 
-**定理。** 此断言为假。令 $\mathcal H$ 为 $24$ 个 Hurwitz 单位，$\mu$ 为原生源点边缘，则
+::: {.theorem #thm-ou-apph-native-counting-annealed-law title="零点计数律在平均物质迹中的分离" status="written-proof" proof="pf-ou-apph-native-counting-annealed-law" repository="https://github.com/the-omega-institute/trureturing-books" source="§1, Question and theorem, lines 5–57" request="https://github.com/the-omega-institute/trureturing-requests/issues/2350"}
+此断言为假。令 $\mathcal H$ 为 $24$ 个 Hurwitz 单位，$\mu$ 为原生源点边缘，则
 
 $$
 D(\infty)<-\mu(\mathcal H)/25000 .
@@ -56,9 +59,15 @@ $$
 
 例如，取非空的右闭等计数截断，$\kappa_T=1$，$\rho=g=t=1$，$\mu_{\rm M}=0$，$y_e=1$，其余 Yukawa 参数为零。取水平在先的一片，$m_1=1$，$d_1=1/16$。两种原读数之差在极限的六阶系数都严格大于 $\mu(\mathcal H)/400000$。下文也证明有限截断向这个结论的传递。即使只问有限正乘积，取 $\kappa_T=10^9/T$ 也给出两种六阶系数都严格大于 $\mu(\mathcal H)/800000$ 的反例。
 
+在非空的实际截断上，以 $P_T$ 替代 (1) 中的 $P^\lambda$。若 $T\kappa_T\ge10^9$ 且 $\eta=\sup_{0\le x\le1}|N(Tx)/N(T)-x|\le10^{-9}$，则同样有 $\delta E Y<-\mu(\mathcal H)/50000$。对本例的物质数据，在这些截断上及 $10^9\le\lambda\le\infty$ 的极限律下，只要 $0<\beta\le10^{-39}$，除竖直在先的单片外，所有次序和片数（含精确演化）的两种读数之差都严格大于 $\beta^6\mu(\mathcal H)/(128\cdot100000)$。
+:::
+
+::: {.proof #pf-ou-apph-native-counting-annealed-law}
 证明先把绕行损失拆为一项回返差与一项非负的桥方差。对无穷乘积，最小重叠在单位群上的贡献与诊断读数很接近。严格余量来自同时算入经过分母三再回到单位的两类路径，并对其余部分作双侧控制。最后再把这个符号送入原迹。
 
-## 2. 两个边缘、一个标记与两次接合
+<a id="ou-counting-annealed-law"></a>
+
+**2. 两个边缘、一个标记与两次接合**
 
 在带符号的 $Q=S^3\cap\mathbb Q^4$ 上用 Hamilton 四元数。$\alpha,b$ 各取八个虚符号三元组 $\pm i\pm j\pm k$，$64$ 个有序地址 $a=(\alpha,b)$ 分别计数，后继重合也保留。逐步取
 
@@ -85,7 +94,7 @@ $$
 
 非法槽质量为零。[分母与重叠计数](appendix-a-native-factor-halving.md#ou-factor-half-height)在此用偶层 $2m$，因为本原分子的范数为分母平方。它给出 $\sum_a F=D_F$（只和合法槽），$0<Z_0<\infty$。逆地址 $(-\alpha,-b)$ 保持 $s,d_0$，故 $L$ 可逆，源点边缘为 $\mu$。
 
-经典 RH 只提供 $1/2+i\gamma_\ell$ 的位置。[零点计数定理 §2](appendix-h-native-zero-counting-limit.md#ou-native-zero-rank)另用共轭重数相同、无零纵坐标，以及按解析重数的正纵坐标右闭计数
+经典 RH [@thm-ou-ch03-imported-rh]（Levent Alpöge 的证明出处见[序言第 0.2 节](README.md#sec-ou-0-2)）只提供 $1/2+i\gamma_\ell$ 的位置。[零点计数定理 §2](appendix-h-native-zero-counting-limit.md#ou-native-zero-rank)另用共轭重数相同、无零纵坐标，以及按解析重数的正纵坐标右闭计数
 
 $$
 N(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right)+\frac78+O(\log T).
@@ -147,7 +156,9 @@ $$
 
 诊断律改用 $\mu,K_\star$。求和保留全部合法记录。有限时每条合法记录有正质量，无穷时恰有恒重叠的合法记录有正质量。一个元组只要有一条正质量原像就有正质量，其余保留零权。计数定理的有限窗口全变差收敛直接给出 (8) 的收敛。
 
-## 3. 两座桥与六步旋转
+<a id="ou-counting-annealed-bridges"></a>
+
+**3. 两座桥与六步旋转**
 
 固定一列或用诊断律。把源点质量记为 $\pi$，行记为 $K$，可以在闭合部分上用未归一化质量。令 $r=\sqrt3/2$。同时反转两个三元组的符号保持行权，故给定过去，下一步左右因子的均值均为 $r$。依次从最后一步取期望，普通 $n$ 步右乘积的条件均值为 $r^n$，特别是 $E X=r^2$。逐词则有 $\operatorname{Re}(v_{b'}v_b)=(9-b'\cdot b)/12\in[1/2,1]$。
 
@@ -213,7 +224,9 @@ $$
 
 末步用 $Q_b^{28}\preceq r^{12} Q_b^{16}$。对 $P^2$ 在 $\mathbf e_x$ 的谱测度用 Hölder 得 $p_4\le p_2^{6/7}p_{16}^{1/7}$。令 $w=p_{16}/p_2$，则 $A_x/p_2\ge w/2-r^6 w^{4/7}\ge-(3/8)(27/56)^{7/3}>-0.07$，其中极小值由求导得到。可逆正行保证 $p_2>0$。这证明了 (12)。
 
-## 4. 分母分层与重合的后继
+<a id="ou-counting-annealed-levels"></a>
+
+**4. 分母分层与重合的后继**
 
 以下至 §6 把质量都除以 $\mu(\mathcal H)$，即令 $d_0=1,m=0$ 的总质量为一。每个 $d_0$ 独立封闭。在诊断律中，$m$ 的转移为
 
@@ -274,7 +287,9 @@ $$
 
 给定同层移动，权重以 $1/16$ 为单位。无删槽时后继重数的平方和至多 $16+2+2$，有删槽时为 $12+2\cdot4$。同层每点质量相等，故回返概率用平方和。加上经上一层的界即得 (14)。
 
-## 5. 单位群部分与诊断律
+<a id="ou-counting-annealed-units"></a>
+
+**5. 单位群部分与诊断律**
 
 以下先限 $d_0=1$。零层正是 $\mathcal H$。在单位 $x$ 上，$s=1/2$ 的八个槽各有 $\alpha=-xb\bar x$，后继为 $x\bar u_b$。其余合法槽为 $2/3,5/6$ 各 $24$ 个，均升一层。无穷乘积下最小重叠的单位部分质量为 $a_0$。用 $W$ 表示在单位上均匀右乘八个 $\bar u_b$ 的转移，$\mathcal U f(x)=xf(x)$。此部分的 (10) 为
 
@@ -366,7 +381,9 @@ $$
 \tag{20}
 $$
 
-## 6. 经过分母三的两类桥与全混合的符号
+<a id="ou-counting-annealed-sign"></a>
+
+**6. 经过分母三的两类桥与全混合的符号**
 
 固定 $s=2/3$ 或 $5/6$，仍取 $d_0=1$。因 $e=1$，按 §4 的表及其证明，这一层边流只在单位与 $m=1$ 之间往返。每个单位有 $24$ 个这样的槽。另一侧的每点有四个回到单位的槽，按 $\alpha\mapsto-\alpha$ 配对后每种重叠两个，因为单位侧只有这两种升层重叠。故该侧点数为单位数的 $12$ 倍。每侧的源点质量均为 $1/150$，各侧内等权。这两个侧面都要算入。
 
@@ -475,7 +492,9 @@ $$
 
 由 §4，$\mu(\mathcal H)\ge60/(61\cdot1.00256)>0.97$。当 $\Lambda\ge10^9,\ \eta\le10^{-9}$ 时上式小于 $\mu(\mathcal H)/50000$。结合 (23) 得定理的有限界，也得到同样条件下实际截断的界。计数定理式 (2) 给出 $\eta\to0$，这里没有指定达到该误差的有效截断高度。
 
-## 7. 把符号送入先平均再取对数的迹
+<a id="ou-counting-annealed-trace"></a>
+
+**7. 把符号送入先平均再取对数的迹**
 
 **原迹和界。** 严格沿用 [H.6.1–4](appendix-h-h16-spectral-higgs.md#sec-ou-apph-h16-spectral-slots) 的十六槽、两个自旋、配对矩阵、链表示和门。在六点的外代数上写 $\tau=2^{-192}\operatorname{Tr}$。$V_i$ 保留 $-g(A_i+A_i^\dagger)$、配对产生及湮灭和复惰性 Majorana 数据。七条边各存一次，用该处的 $h_e$。恒等时间链下
 
@@ -585,7 +604,9 @@ $$
 
 从八阶起的尾部小于六阶项的一半。所以 $10^9\le\lambda\le\infty$ 时，除竖直在先的单片外，两种原差均大于 $\beta^6\mu(\mathcal H)/(128\cdot100000)$。§6 中满足乘积与计数误差界的实际截断也有同一结论。这只是保证分离的数学区间。
 
-## 8. 有限乘积的解析性、零点与极限
+<a id="ou-counting-annealed-limits"></a>
+
+**8. 有限乘积的解析性、零点与极限**
 
 **直接反演边缘方程。** 对有限实中心 $\lambda_0\ge0$，记 $p_s(u)$ 为 (5) 的中心列。由核在 $[2^{-\lambda_0},1]$ 和行边缘可知 $p_s(u)/r_s$ 一致有正下界和有限上界。让 $\zeta$ 为复增量，对有界复序列 $w$ 令
 
@@ -654,9 +675,11 @@ $$
 
 用 $E$ 表示任一律在指令时刻的期望，原始钟下的平均迹即为 $E(\tau_0 Z_M)/\bar\tau$。给定第一步及所保留的秩（若有），由 §3，第二个右因子的条件均值为 $r$，第一个的实部也为 $r$。故 $E(\tau_0 X)/\bar\tau=r^2=3/4$。由 §7，$f_2$ 与背景无关，故上述平均迹的对数在四阶的系数为 $E(\tau_0 f_4)/\bar\tau$。逐元组用 $\mathcal R f_4=K_M X$，两种探针的四阶系数仍为 $3K_M/4$。单凭采样测度的变化，不能断定任一探针在两种时钟下的读数有别。
 
-## 9. 物理问题的边界
+:::
 
-先平均的原读数保留了实际联合律的一部分差别。它没有给[第 15 章问题一](ch15-unified-verdict-and-open-roadmap.md#ou-ch15-native-zero-counting-limit)选出物理先验、增益、作用量、分块、空间关联、弱嵌入、半径、能量尺度、时钟或真空。这里是书面推导，没有新的内核验证。[主联络](https://github.com/the-omega-institute/trureturing-books/blob/13ff624588c011397bd9cda531ff7b1769835210/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#L26-L51)把极小弧胞、水平规范链、竖直 Higgs 与手征物质桥以及 Regge 铰亏角放在同一个振荡泛函中，
+## 9. 物理问题的边界 {#sec-ou-apph-counting-annealed-scope}
+
+先平均的原读数保留了实际联合律的一部分差别。它没有给[第 15 章问题一](ch15-unified-verdict-and-open-roadmap.md#ou-ch15-native-zero-counting-limit)选出物理先验、增益、作用量、分块、空间关联、弱嵌入、半径、能量尺度、时钟或真空。这里是书面推导，没有新的内核验证。[主联络](https://github.com/the-omega-institute/trureturing-books/blob/13ff624588c011397bd9cda531ff7b1769835210/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#L26-L51)把极小弧胞、水平规范链、竖直 Higgs 与手征物质桥以及 Regge 铰亏角放在同一个振荡泛函中，
 
 $$
 \begin{aligned}
@@ -672,9 +695,9 @@ $$
 
 $N_h$ 为负载，$\delta_h$ 为亏角。弧尺度的共同刚度 $g_A^{-2}(\mu_{\rm arc})=\kappa_{\rm arc}\operatorname{Tr}_{\rm Weyl}(X_A^2)$ 仍是公设，$\kappa_{\rm arc}$ 与计数增益分属两个定义。有限盒的正热迹并未被识别为这一泛函。
 
-[四个原问题](https://github.com/the-omega-institute/trureturing-books/blob/13ff624588c011397bd9cda531ff7b1769835210/books/quantum-geometry/en/ch39-s11-af-gut-arc-field-grand-unification.md#L351-L359)与[序章](README.md#sec-ou-0-1)的状态仍为 **4/4 MODEL，0/4 第一性原理**。同一个作用量还须在无事后拟合条件下完成以下任务。
+[四个原问题](https://github.com/the-omega-institute/trureturing-books/blob/13ff624588c011397bd9cda531ff7b1769835210/books/quantum-geometry/zh/ch39-s11-af-gut-arc-field-grand-unification.md#L351-L359)与[序章](README.md#sec-ou-0-1)的状态仍为 **4/4 MODEL，0/4 第一性原理**。同一个作用量还须在无事后拟合条件下完成以下任务。
 
-1. 决定绝对尺度、格点到连续及重粒子阈值、高圈规范项和 Planck 胞引力算子。在 $10^{13}$ 至 $10^{17}\,\mathrm{GeV}$ 闭合逆耦合差约 $3.664$，解释弱混合角平方从无阈值的 $0.2076$ 到 $0.23129$ 的匹配，导出 Higgs 四次耦合约 $0.129$、质量约 $125.2\,\mathrm{GeV}/c^2$ 和 $v_{\rm EW}/M_P\sim10^{-17}$。
+1. 决定绝对尺度、格点到连续及重粒子阈值、高圈规范项和 Planck 胞引力算子。在 $10^{13}$ 至 $10^{17}\,\mathrm{GeV}$ 闭合逆耦合差约 $3.664$，解释弱混合角的正弦平方从无阈值的 $0.2076$ 到 $\sin^2\widehat{\theta}_W(M_Z)=0.23129$ 的匹配，导出 Higgs 四次耦合约 $0.129$、质量约 $125.2\,\mathrm{GeV}/c^2$ 和 $v_{\rm EW}/M_P\sim10^{-17}$。
 2. 在离散极小弧复形上给出应对 Nielsen–Ninomiya 倍增障碍的手征 $\mathrm{SU}(2)_L\times\mathrm U(1)_Y$ 算子，以指标或接受窗上同调等数学机制唯一选出三代，并给出严格局域、规范不变、有相互作用的四维测度和无倍增的连续极限。
 3. 在同一真空中由 $D_{\rm int}(\Phi_H)$ 导出跨五个数量级的三代 Yukawa 谱、重扇区反馈、CKM 与 PMNS 混合、CP 破坏及中微子质量算子。判定 Planck 压低的六维 $c_6 qqq\ell/M_P^2$ 是否全阶禁止，或能否给出约 $10^{45}$ 年寿命量级的极稀有质子衰变。
 4. 由 Regge 亏角与 $\nu_0$ 时钟负载导出 Lorentz 连续极限中微分同胚协变、螺旋度 $\pm2$ 的无质量自旋二传播和 $G_N$ 归一化。控制电弱势、真空能与截断依赖，在不预设宇宙视界半径的情况下非循环地导出正号和 $\Lambda_{\rm cos}\ell_P^2\sim10^{-122}$。

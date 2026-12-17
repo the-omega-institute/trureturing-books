@@ -302,6 +302,7 @@
     - [Path entropy and the choice of joint weights for native half steps](appendix-h-native-path-entropy-selection.md)
     - [Counting zeta zeros and retaining one mark on the native half-step chain](appendix-h-native-zero-counting-limit.md)
   - [H.8 Mixed Responses of the Sixteen-Slot Matter Trace after Averaging over Native Backgrounds](appendix-h-native-annealed-response.md)
+    - [Can the averaged matter trace detect a single retained mark after counting zeros?](appendix-h-native-counting-annealed-law.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
     - [I.1.1 Common prefactors and absolute scales in theta chains](appendix-i-common-prefactor-composites.md)
