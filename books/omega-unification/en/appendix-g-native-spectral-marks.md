@@ -374,3 +374,38 @@ $$
 Since $2/3<p,q<1$ and $pq=2/3$, $4/3\le p^2+q^2\le13/9$. Thus $w(p)+w(q)\ge\sqrt{5\tau/3}>1$. The denominator is at most $\sqrt{3\tau}<1.37$ and $p+q>1.6$, so the last fraction exceeds $0.23$. This contradicts $W\le\sqrt3$ since $0.618<\tau<0.619$. Hence $p=q=\sqrt{2/3}$ and $M=0$.
 
 Back in the original coordinate the inner intervals have half-length one and centers $\pm\sqrt{2/(3\tau)}$. Give their complement in $[-B,B]$ to label zero. Its mean vanishes and integrating $y^2-1$ over this complement gives zero precisely at the displayed cubic. The root exceeds $1+\sqrt{2/(3\tau)}$ and is unique there by monotonicity, proving feasibility.
+
+## Three labels favor an asymmetric partition {#ou-native-mark-three}
+
+For the [local length problem](#ou-native-mark-finite) the optimal word up to reflection and relabeling is $0102$, with
+$$
+4.11452034<L_3<4.11452037 .
+$$
+Use the [rescaled coordinate](#ou-native-mark-symmetric) with loss budget $\tau$. An independent lower certificate has consecutive endpoints
+$$
+(-1.60028796772,-0.03876172188,0.38538311482,1.45431465225,1.63632055877).
+$$
+Assign labels $2,0,1,0$. Integrating $1,y,y^2$ on each label gives all losses below $0.618788051$ and length above the claimed lower bound after division by $\sqrt\tau$. This excludes the symmetric candidate.
+
+To exclude $01210$, let the full interval have half-length $W$ and midpoint $(1-\tau)M$ for outer mean $M$. Remove the middle block of half-length $kW$ and midpoint $b$. The mean identity gives $b=(1-\tau/k)M$ and strict containment implies $\tau|M|<kW$. The variance of the remaining outer label is $W^2(1+k+k^2)/3-k(b-M)^2$ by subtraction of moments. Saturation gives
+$$
+W^2(1+k+k^2)/3=\tau+\tau M^2(\tau/k-1).
+$$
+For $k\ge\tau$ this implies $W^2\le3\tau$. Otherwise containment gives $W^2[1/3-2k/3+(1/3+1/\tau)k^2]\le\tau$. The bracket has minimum $1/3-1/[9(1/3+1/\tau)]>1/4$. In both cases the original length is less than four.
+
+It remains to optimize $2010$. Let the block $010$ have midpoint $b$ and half-length $W$, with the inner interval of mean $z$ and half-length $kW$. Its left endpoint exceeds $-1$ because the leftmost singleton has mean above $-1$. Thus $z>0$ by saturation. The [inner mean identity](#ou-native-mark-symmetric) gives the mean $M$ of label zero. Put
+$$
+s=z^{-2}-1,\quad M=z(1-2s),\qquad b=M+k(z-M),\qquad k^2W^2=3\tau sz^2 .
+$$
+The remaining label-zero variance is $W^2(1+k+k^2)/3-k(z-M)^2=\tau(1-M^2)$. Dividing by $sz^2$ yields $\tau(1+k+k^2)/k^2-4ks=\tau(5-4s)$. Hence
+$$
+s=\frac{\tau(1+k-4k^2)}{4k^2(k-\tau)},\qquad z=(1+s)^{-1/2}.
+$$
+Positivity requires $k>\tau$ and $1+k-4k^2>0$. Containment requires $W>2sz$, hence $4k^2+2k-1>3\tau$. Together these give $0.63<k<0.641$. Write $l=b-W$ for the right endpoint of label two. It satisfies $-1<l<1$. Its saturated half-length and the total original length are
+$$
+v=\frac{3\tau l+\sqrt{3\tau(1+3\tau-l^2)}}{1+3\tau},\qquad F(k)=2(W+v)/\sqrt\tau .
+$$
+
+Here are interval checks for the last maximization. On $[0.6375,0.6387]$ direct interval differentiation gives $F''<0$. At $0.63813672$ and $0.63813675$ the derivative is respectively positive and negative. The intervening root satisfies the strict containment and endpoint conditions. Substitution gives the displayed length bounds. Conversely the formulas reconstruct the saturated intervals at this root, so the maximum is attained.
+
+On both remaining intervals bisect until infeasibility or $F<4.11$ is certified. When $1+k-4k^2<0.0001$, bound $s$ above by replacing the numerator factor by $0.0001$ and use $F\le2(\sqrt3+\sqrt{3s}/k)$. For the central derivative check bisect until every second derivative interval is negative. Use the preceding curvature and variance brackets for $\tau$ and bound the root value by midpoint evaluation plus the derivative bound times the bracket width.
