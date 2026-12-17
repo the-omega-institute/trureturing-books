@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Extending observations of the same plateau through lag $721$ rules out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding reduces the autocorrelation constraints to a finite test of local occupancies. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Observations of the same plateau through lag $720$ rule out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding and the binary overlap bounds reduce the problem to a finite test of local occupancies. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -188,7 +188,46 @@ for M in 7 through 16
 | 15 | 994 | 463 |
 | 16 | 120 | 441 |
 
-The largest upper bound is $506$, below the necessary $508$. This excludes every completion at lag $721$. The length-$1458$ question through lag $720$ remains open.
+The largest upper bound is $506$, below the necessary $508$. This excludes every completion at lag $721$.
+
+## Binary overlap bounds exclude length 1458 at lag 720 {#sec-waist-lag-720-binary-interval-obstruction}
+
+**ARGUED.** With observations through lag $720$, seventeen lags are missing. The weight calculation gives $-952\le\Delta_c\le17c$. The lower bound excludes $c=0,1$, and $\Delta_c-17c=c(1329-c)-2912$ is concave and positive at $3$ and $673$. Hence $w=58$. In the folded sequence $F(d)=4$ at circular distances at least nine since $P-9=720$. The near total is now $K=\sum_{d=-8}^8 F(d)=58^2-712\cdot4=516$.
+
+For a pair of folded sites with occupancies $u,v$, translation by the lag bijects their two lifts. The number of pairs of ones contributed to $A(d)$ is at least $\max(0,u+v-2)$. This applies to each term separately because its two lifts are distinct from those of any other starting site. Here $A(d)=\max(2,30-4d)$ for $1\le d\le720$.
+
+Use the rank count from lag $721$ with nine-site windows and neighborhoods of radius eight. Write $M$ for the maximum nine-site mass. A pair at distance $9\le d\le16$ has at most $17-d$ possible center sites. They lie in a nine-site window together with the left endpoint of the pair. In a line this window exists because the right endpoint lies at least nine steps away. Thus a window mass bound $b$ gives center weight at most $\min(b-1,2(17-d))$ whenever a pair is present. If $M\le6$, even the bound without the endpoint subtraction gives $T\le168$ and $K\le6\cdot58+\lfloor(58+168)/2\rfloor=461$.
+
+If $M=7$, take the graph of the $2304$ ternary nine-site words with mass seven. Join two words if every cross count at offsets $-8,\ldots,8$ is at most four. Loop edges are impossible because a word has self-overlap at least seven at offset zero. Testing every unordered pair gives $119$ edges with $61$ nonisolated vertices. Testing each edge for a common neighbor gives zero triangles. Any three actual windows with starts pairwise at circular distance at least seventeen would give such a triangle, by applying the long bounds at every offset. A maximal set of these separated starts therefore has size at most two, and its radius-sixteen neighborhoods cover all mass-seven starts. The sites in all these windows thus lie in two intervals of at most $41$ sites each. If one such interval has mass $J$, the rank count within it gives $\binom{\max(J-7,0)+1}{2}\le4(41-9)=128$. Hence $J\le22$ and $\sum_i n_i r_i\le6\cdot58+44$. Using $T\le4\sum_{j=1}^8\min(7,2j)=188$ gives $K\le515$.
+
+For $8\le M\le18$ again rotate a maximizing window $X$ to start at zero, and let $L,R$ be its eight-site margins, in increasing cyclic order. Put $Z=LXR$ and let $C$ count the mixed pairs between $X$ and its exterior at distances at most eight. On the exterior line $E$ of mass $N=58-M$, pairs at distance at most eight have the same circular distance. For $9\le d\le16$, let $h_d=\sum_{j=0}^{24-d}Z_jZ_{j+d}$. These contributions to $F(d)$ either meet $X$ or cross between the two margins through $X$, so they are disjoint from the line pairs in $E$ at distance $d$. Thus $p_d\le4-h_d$.
+
+Define the right cap $B_R(s)$ for $9\le s\le17$ by testing all ternary nine-site $Y$ with mass at most $M$. With $Y$ at separation $s$, at offset $t=-8,\ldots,8$ the cross count $\sum_j X_jY_{j+t}$ must be at most four if $s+t\ge9$. At every offset the sum of $\max(0,X_j+Y_{j+t}-2)$ over valid indices must be at most $\max(2,30-4(s+t))$. Take the largest accepted mass. Define $B_L(s)$ by reversing $X$. These caps decrease weakly in $s$, since the upper bound for the binary sum decreases and the long test can only add restrictions. Beyond separation seventeen all offsets are long, where the cross count at most four already implies the binary lower sum at most two. Thus $G=B_R(17)=B_L(17)$ bounds windows away from both ends. Put $b=\max(B_R(9),B_L(9))$. The side caps and $G$ cover every exterior start by reflection, and $b\ge1$ since one-site occupancies pass every cross test.
+
+For each side $\sigma=L,R$, its first eight exterior entries have known total $m_\sigma=\operatorname{mass}(\sigma)$. Use cap $B_\sigma(9)$ for $r_i$ on those sites. For the next eight sites, ordered outward, the earliest windows covering them start at separations $9,\ldots,16$ in the outward direction. Thus the respective caps for $r_i$ there are $B_\sigma(9),\ldots,B_\sigma(16)$. These eight entries lie within the window starting at separation sixteen, and have combined mass at most $B_\sigma(16)$. The largest possible excess above $G$ on those entries is obtained by assigning up to two to each site in cap order, until mass $B_\sigma(16)$ is assigned. If this excess is $J_\sigma$, the rank contribution and its error are bounded by
+
+$$
+S=\min\left(Nb,\ NG+\sum_{\sigma=L,R}\bigl((B_\sigma(9)-G)m_\sigma+J_\sigma\bigr)\right),
+\qquad T=\sum_{d=9}^{16}(4-h_d)\min(b-1,2(17-d)).
+$$
+
+Then $K\le U=M^2+2C+S+\min(T,\lfloor(N+T)/2\rfloor)$. The integer enumeration uses all $3^9$ anchors of the given mass, all $3^9$ words in each cap test, and all ordered pairs of $3^8$ margins per side. Keep $Z$ if every nine-site sum is at most $M$, each margin mass is at most its side cap at separation nine, every ordinary cross-pair sum $\sum_jZ_jZ_{j+d}$ at $d\ge9$ is at most four, and every lower sum $\sum_j\max(0,Z_j+Z_{j+d}-2)$ at $1\le d\le8$ is at most $A(d)$. These are necessary tests, with all sums restricted to the indices of $Z$. Compute $C$ by counting each pair with one endpoint in $X$ and the other outside exactly once. The resulting counts and maxima are as follows.
+
+| $M$ | Retained ordered triples | Largest $U$ |
+|---:|---:|---:|
+| 8 | 3343169 | 516 |
+| 9 | 1942781 | 493 |
+| 10 | 983371 | 483 |
+| 11 | 429147 | 470 |
+| 12 | 158228 | 482 |
+| 13 | 47501 | 491 |
+| 14 | 10653 | 487 |
+| 15 | 1447 | 491 |
+| 16 | 76 | 491 |
+| 17 | 0 | — |
+| 18 | 0 | — |
+
+The same enumeration at $U=516$ gives four ordered triples. Up to reflection they all have $X=(1,2,1,2,1,0,1,0,0)$, left margin mass two, $B_L=(8,8,7,6,6,6,6,6,6)$, $B_R=(6,6,6,6,6,6,6,6,6)$, and $S=314$. Equality in $U$ requires equality in $S$. The left known margin contributes at most four units of excess, and the next eight sites have caps above $G=6$ by $(2,2,1,0,0,0,0,0)$. All ten remaining units of excess require doubles at sites $-9,-10,-11$. At lag eleven, their pairs with sites $2,1,0$ in $X$ contribute $2+4+2=8$, violating $F(11)=4$. The equality cases are therefore excluded too. The realizability question through lag $719$ remains open.
 
 ## Period constructions on the original observation window {#sec-waist-prime-power-period-witnesses}
 
