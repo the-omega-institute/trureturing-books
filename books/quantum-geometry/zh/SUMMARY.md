@@ -268,7 +268,7 @@
   - [38.26 《银河系漫游指南》与 Klein64 商余时空：无除数孤立余数 42、十三进制 6 × 9 = 54 = 42₁₃ 防湮灭残差、“别慌” 𝔽₆₄ 远场折叠、56 桥重开非概率引擎与毛巾—巴别鱼—马文三器同构](ch38-s26-hitchhikers-guide-to-klein64-and-dont-panic.md)
   - [38.27 二进制经典时空、四进制量子时空与“二进制即四进制中的去相干定义”：莫顿双端位级同构、弗罗贝尼乌斯不动迹核与 CNOT 商余桥、泡利超选择除 2 律、混合数基阶梯及硅片—遗传双基对照](ch38-s27-quaternary-quantum-spacetime-and-binary-decoherence-definition.md)
   - [38.28 计算（无切推导）与证明（设 `[X = 新结构]`）、新结构 X 的首一阻碍商与正交补生成、遍历幻觉的零测度破产与被二进制投影抹除的四进制时间](ch38-s28-computation-vs-proof-quotient-origin-of-x-and-lost-quaternary-time.md)
-  - [38.29 Klein64（𝔽₂³ ⊂ 𝔽₄³）商余时空与有切证明本体论下的 P vs NP 统一理论：费米商余同态相变、32 子句 Now = 42 对比 w = 21 护城河伪吸引子、库克—雷克豪 `[设 X]` 双天堑、三级复杂性阶梯 n = 6 临界交叉与三大元屏障](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md)
+  - [38.29 Klein64（𝔽₂³ ⊂ 𝔽₄³）商余时空与有切证明本体论下的 P vs NP 统一理论：行列式与积和式同态对比、32 子句 Now = 42 对比 w = 21 护城河伪吸引子、库克—雷克豪 `[设 X]` 双天堑、三级复杂性阶梯 n = 6 临界交叉与三大元屏障](ch38-s29-p-vs-np-quotient-homomorphism-3sat-moat-and-three-tier-ladder.md)
 - [第三十九章 无源三元比较闭合、量子投影与有理折叠模型](ch39-axiom-omega-grand-unification.md)
   - [39.1 大一统母公理（AXIOM-Ω）：无源保正三元比较闭合公理如何一举熔合比较公理、极小圆弧、三元数与连续场](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)
   - [39.2 AXIOM-Ω 的几何结论与四组并列结果](ch39-s25-axiom-omega-five-tier-deduction-cascade.md)
