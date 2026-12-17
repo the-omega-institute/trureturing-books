@@ -1,6 +1,6 @@
 # Exact Replay Periods for Rational Mismatch Data
 
-Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Extending observations of the same plateau through lag $723$ rules out a $1458$-tick word. Finite fields give the constructions. For shorter candidate periods, real Fourier nonnegativity and integral norm conditions constrain the same cyclic autocorrelation. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
+Fix a legal reversible gate edge and an effective clock. For a rational mismatch profile with denominator $729$ observed through lag $363$, there are words of least period $729$ times $21$, $32$, $43$, or any integer at least $35$. Extending observations of the same plateau through lag $722$ rules out a $1458$-tick word. Finite fields give the constructions. For the exclusion, folding the word gives a local occupancy constraint that conflicts with the nonnegativity of two cyclic convolution norms. [Exact replay on a fixed gate edge](appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-rational-knots)
 
 For a cyclic binary word $x$ of length $L$, write $w$ for its number of ones, $A_j=\sum_{i\bmod L}x_i x_{i+j}$ for its autocorrelation, and $H_j=w-A_j$ for its mismatch half-count. A cyclic shift preserves weight, so the mismatch fraction is $2H_j/L$. On the fixed edge, the expected deficit at a clock node is this fraction times the edge deficit when the initial phase is uniform.
 
@@ -88,7 +88,42 @@ This removes the reference contributions at the missing lags and bounds the $G_s
 | 212, 430, 728 | 471, 219, 18 | 1000, 500 | -48041771094 | 617376 |
 | 212, 438, 617 | 325, 80, 123 | 500, 500 | -36474122714 | 460416 |
 
-In the first case the first row bounds the scaled Fourier sum by $-4041153718$. In the second case the second row bounds it by $-973662298$. Both contradict Fourier nonnegativity, completing the exclusion at lag $723$. The length-$1458$ question at lag $722$ remains open.
+In the first case the first row bounds the scaled Fourier sum by $-4041153718$. In the second case the second row bounds it by $-973662298$. Both contradict Fourier nonnegativity, completing the exclusion at lag $723$.
+
+## Cyclic convolution bounds exclude length 1458 at lag 722 {#sec-waist-lag-722-convolution-obstruction}
+
+**ARGUED.** The same half-count profile through lag $722$ cannot be realized by a length-$1458$ binary word. Suppose a word realizes these observations. The thirteen missing lags are $P-6,\ldots,P+6$. After complementation $w=56+c\le729$, and $-728\le\Delta_c\le13c$. The same quadratic $\Delta_c$ as above excludes $c=0,1$. For $3\le c\le673$, the concave function $\Delta_c-13c=c(1333-c)-2912$ is positive at both endpoints. Thus $w=58$ and the nonnegative overlaps satisfy $a_0+2\sum_{s=1}^6 a_s=250$.
+
+Use the folded occupancies $n_i$ from the preceding proof. The two reflected lags giving $F(j)$ lie on the observed plateau whenever the circular distance is at least seven, since $P-7=722$. Thus $F=4$ on these distances. Let $D=a_0/2$ count double sites and $m=58-2D$ count singles. For $1\le h\le6$, let $p_h,q_h$ count doubles with occupied neighbors at offsets $+h,-h$, respectively, and let $E_h$ count pairs of singles at displacement $+h$. The same alignment argument at each $h$ gives $p_h,q_h\le7$. Counting pairs by occupancy gives $F(h)=2(p_h+q_h)+E_h$. The known overlaps at these six lags sum to $96$, so $\sum_{h=1}^6 F(h)=221-D$. Write $p=p_1$, $q=q_1$, and $E=E_1$.
+
+The two certificates below force $(3/4)a_0+a_1>125/4$ and $D+a_1>28$. If every consecutive triple has mass at most four, $p,q\le3$ as at lag $723$. The starts of runs of five successive singles have pairwise distance at most six. Aligning two at a larger distance would contribute at least five to $F$. There are therefore at most seven such starts. If $r$ counts maximal runs of singles, then $E=m-r$ and $m\le4r+7$, since each run of length $l$ contains $\max(l-4,0)$ five-site starts. The identities include the case $m=0$, and the whole cycle cannot be a single run because $m\le58$. Hence $26+a_1=F(1)\le12+(3m+7)/4$, contradicting the first certificate.
+
+In the other case, a triple has mass at least five. As in the lag-$723$ proof, the number $T$ of triples of singles is at most nine and $2E\le m+T$. Substituting into $F(1)$ gives $D+a_1\le3+2(p+q)+T/2$. The second certificate then forces $p+q\ge11$. Reflect if necessary so that $p\ge6$ and put its sites in $0,\ldots,6$, with the first at $0$. All seven positions are occupied. Any omitted position is unique, lies after $0$, and follows a site counted by $p$. At least six positions are double, so both triples starting at $0$ and $4$ have mass at least five. A triple of singles must start in $[-2,6]$ to be within six of both starts. Starts $-2,-1,0$ meet the double at $0$. Starts $1,\ldots,5$ each meet at least two positions of the occupied block, so each meets a double. Thus $T\le1$, which with $D+a_1>28$ gives $p+q\ge13$. One directional set has seven sites, yielding seven consecutive doubles.
+
+Rotate these doubles to $0,\ldots,6$. Each seven-site window starting at $j\in[7,722]$ has total mass at most two, since alignment with the doubles contributes twice that mass to $F(j)=4$. All singles are in $[7,728]$. For a single at $i$, the window starting at $\min(i,722)$ includes the site and its next six sites that lie before wraparound. The wrapped positions are doubles. Hence a single has at most one further single at offsets $1,\ldots,6$, and $\sum_{h=1}^6 E_h\le m$. Therefore $221-D\le6\cdot28+m=226-2D$, which gives $D\le5$ despite the seven doubles.
+
+For the certificate, set $N=2P$, use residues modulo $N$, and for each selected integer $k$ form $t_j=P-2\min(kj\bmod N,-kj\bmod N)$ and $u_j=t_j(3P^2-t_j^2)$ for $0\le j<N$. Write $C_k(s)=\sum_j u_j u_{j+s}$. Then $C_k(0)>0$ since $u_0\ne0$, and $C_k(P+s)=(-1)^kC_k(s)$ because $u_{j+P}=(-1)^k u_j$. For a row of positive weights use $L(j)=\sum_k\lambda_k C_k(j)/C_k(0)$. Expanding the squared cyclic convolution shows $\sum_j A(j)C_k(j)=\sum_j(\sum_i x_i u_{j-i})^2$, so $Q=\sum_j A(j)L(j)\ge0$.
+
+Set $G_s=L(P+s)$, $d=(1,2,2,2,2,2,2)$, $b_1=500000$ and $b_s=0$ for $s\ge2$. The reference overlap from lag $724$ gives
+
+$$
+R=\sum_k\lambda_k
+\frac{2(\sum_j u_j)^2+56C_k(0)+8\sum_{s=1}^6(7-s)C_k(s)}{C_k(0)}.
+$$
+
+Subtracting its overlap two at every missing lag and using the mass $250$ gives
+
+$$
+Q\le V+b_0a_0+1000000a_1,\qquad
+V=R-2\sum_s d_sG_s+250\max_{0\le s\le6}(G_s-b_s).
+$$
+
+| Modes $k$ | Weights $\lambda_k$ | $b_0$ | Upper cap | $\lfloor V\rfloor$ |
+|---|---|---:|---:|---:|
+| 184, 368, 370, 485, 610, 729 | 366965, 68337, 119151, 2395, 13085, 35846 | 750000 | 31250000 | -33904719 |
+| 186, 188, 382, 519, 521, 729 | 238025, 69399, 130601, 52496, 10934, 65886 | 500000 | 28000000 | -28276346 |
+
+To reproduce the last column, sum the $1458$ integer products for each $C_k(s)$, $0\le s\le6$, use $C_k(P+s)=(-1)^kC_k(s)$, and take the largest of the seven rational values defining $V$. In each row $\lfloor V\rfloor+1$ plus the upper cap is strictly negative. Therefore $b_0a_0+1000000a_1$ must exceed that cap, giving the two stated inequalities. The existence of a length-$1458$ realization through lag $721$ remains open.
 
 ## Period constructions on the original observation window {#sec-waist-prime-power-period-witnesses}
 
