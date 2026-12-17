@@ -153,3 +153,24 @@ H=32\cdot250000(1+2q^2)g(1-z^2)(1+y)^2(1+u)^2
 \left(vI-\sum_{i=1}^4w_iM_i\right).
 $$
 In all 992 cases expanding $\det(\lambda I+H)$ gives nonnegative coefficients. To reproduce the check encode $y^iu^j$ at index $i+9j$ for each power of $\lambda$ and use integer convolution in the determinant expansion. Each entry has degree at most two in each variable, so no product of four entries causes an index collision. The leading coefficient in $\lambda$ is one. Thus no positive $\lambda$ can be a root, proving positive semidefiniteness and completing the support argument.
+
+## The exact small-phase coefficient {#ou-native-mark-cap}
+
+For the [four comparisons](#ou-native-mark-four-tests) let $s=\sqrt3/2$, $m=1+s$ and let $n$ be the positive root of $n^2+(8+9\sqrt3)n-5/4=0$. With $c=|\cos\theta|$ and $s\le c\le1$,
+$$
+\delta_0(\theta)=\frac{(1-c)(c-s)}{2m+n+1}
+=\frac{1-s}{2(2m+n+1)}\theta^2+O(\theta^4)\qquad(\theta\to0).
+$$
+By sign symmetry take a positive cosine. The normal $w=(m,m,n,-1)$ has support $2m+n-1$ on the native overlap vectors. The identity and repeated rotation through $\pi/6$ give equality at $(1,1,1,1)$ and $(s,s,1,1/2)$. The target exceeds this support by $2(1-c)(c-s)$, giving the claimed lower bound after division by $2\|w\|_1$.
+
+Here are finite checks of the support and a third attaining point. Use the [symmetric matrices](#ou-native-mark-quarter) $M_i$ and put $H=(2m+n-1)I-\sum_i w_i M_i$. For every ordered pair the sums of principal minors of $H$ at each size one through four are nonnegative. Equivalently $\det(\lambda I+H)$ has nonnegative coefficients, proving $H\succeq0$. One may use the 992 residual representatives and one example of each circle and ellipse family since each family has the same support throughout. For exact arithmetic reduce in the basis $1,\sqrt3,v,v\sqrt3$ with $v=2n$ and $v^2=5-(16+18\sqrt3)v$. For opposite signs in $A+Bv$ compare $-A/B$ to the positive root using this quadratic.
+
+Choose
+$$
+2U=\begin{pmatrix}-1&-1&-1&-1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix},
+\qquad
+R=\begin{pmatrix}0&-1&0&0\\0&0&0&1\\0&0&1&0\\-1&0&0&0\end{pmatrix}.
+$$
+Here $\det H=0$ and $\operatorname{tr}(\operatorname{adj} H)>0$. The normalized adjugate is a rank-one state on the kernel. Tracing against $M_i$ gives $(a,a,f,j)$ with $0.942<a<0.943$ and $0.834<f<0.836$ by the same field arithmetic.
+
+Write $e=2(1-c)(c-s)/(2m+n+1)$. Give the kernel point weight $\alpha=e/(1-f)$, the repeated rotation weight $\beta=(1-c+e-\alpha(1-a))/(1-s)$ and the identity the rest. Since $1-a<1-f$, $\beta\ge0$. Also $e+\alpha(a-s)\le 1.5e\le c-s$, so $\alpha+\beta\le1$. The first three coordinates are $c-e,c-e,1-e$ and equality in the support forces the fourth to be $2c^2-1+e$. Thus this preparation attains the bound.
