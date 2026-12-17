@@ -233,3 +233,23 @@ $$
 0\le M(p)-\sup_{0<\gamma\le T} f(|\cos(\gamma D)|,p)=O(D^2).
 $$
 Indeed Riemann–von Mangoldt with remainder $O(\log t)$ puts an ordinate within a sufficiently large fixed distance of $\arccos(c(p))/D$. Its cosine misses by $O(D)$ and the first derivative at the maximum vanishes. The second derivative is uniformly bounded nearby.
+
+## Marks near the worst phase {#ou-native-mark-window}
+
+Keep the [moving peak](#ou-native-mark-noise) and the normalized signed Poisson law. Let $\epsilon\downarrow0$, $D=o(\sqrt\epsilon)$, $p=o(1)$ and $TD\to\infty$. Put $c_*=c(0)$ and $K=-f_{cc}(c_*,0)$. Then
+$$
+\Pr_T\{f(|\cos(\Gamma D)|,p)\ge M(p)-\epsilon\}
+\sim\frac{\sqrt{2/K}}{\pi Z(1-c_*^2)^{3/2}}\,D\log(1/D)\sqrt\epsilon .
+$$
+
+By uniqueness, compactness and uniform convergence only the analytic neighborhood contributes. Taylor expansion about $c(p)$ gives the two boundary displacements $\pm\sqrt{2\epsilon/K}(1+o(1))$. Thus on the positive phase axis the event consists of intervals about $|j\pi+\arccos c(p)|$, $j\in\mathbb Z$, of common asymptotic length
+$$
+w=2\sqrt{2\epsilon/K}/\sqrt{1-c_*^2}.
+$$
+For fixed $j$ write $t_j=|j\pi+\arccos c_*|$. Counting both signs through the positive ordinate with its full weight, Riemann–von Mangoldt gives the mass of this interval as
+$$
+(1+o(1))\frac{D\log(1/D)w}{2\pi Z t_j^2}.
+$$
+Indeed the ordinate interval has length asymptotic to $w/D\to\infty$, absorbing the logarithmic counting remainder. For every $j$, including intervals clipped by the cutoff, the count is $O((1+w/D)\log((2+|j|)/D))$ and the weight per occurrence is $O(D^2/(1+|j|)^2)$. Dividing by $D\log(1/D)w$ therefore gives a summable majorant independent of the parameters. Sum the limits and use $\sum_{j\in\mathbb Z}t_j^{-2}=\csc^2(\arccos c_*)$ from the cotangent partial fractions.
+
+Under the RH input use [Littlewood's counting remainder](ch12-shared-arithmetic-clock.md) $O(\log t/\log\log t)$. Write $B=\log\log(1/D)$. The same equivalent holds under the weaker width requirement $D/B=o(\sqrt\epsilon)$. Indeed each interval count is now bounded by $O((w/D+1/B)\log((2+|j|)/D))$ since its ordinate height is at least a constant times $1/D$. For fixed $j$ the new remainder is negligible and the same summable majorant applies. Moreover a sufficiently large fixed multiple of $1/B$ on either side of $\arccos(c(p))/D$ supplies a positive count by the main term. The preceding quadratic sampling loss therefore improves to $O(D^2/B^2)$.
