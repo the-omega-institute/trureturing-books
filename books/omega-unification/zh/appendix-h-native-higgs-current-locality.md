@@ -422,4 +422,6 @@ Auric 与 Lexa 在《OMEGA 统一》[第七章 §7.2.2 的希格斯标架构造]
 
 [第 7 章的阈值间输运](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L155-L161)和[局部色标架](https://github.com/the-omega-institute/trureturing-books/blob/82305ee98cea13b6682a831fb6445072b67ebacf/books/omega-unification/en/ch07-s02-lattice-weyl-and-taste-matching.md#L364-L370)说明了两次局域插入和标架微分的作用。这里对五步核的相对对偶取向，将这两种运算同时用于独立给定的希格斯列和链变量，得到指定截面本身的式 (6) 至 (8)。由链变量另行选择本征向量时，其空间依赖还需单独控制。
 
+哪些局部权重能保证式 (7) 的余量？对 [@thm-ou-apph-native-higgs-positive-weight] 的规范–希格斯测度，在方格截断和单位列偏差截断 $d$ 下，整个支集都可取 $d_*=d$ 和 $g=g_0-b(d)>0$，包括可达的截断边界点。见[谱隙估计及其在测度流界中的应用](appendix-h-native-higgs-positive-weight.md#pf-ou-apph-native-higgs-positive-weight)，式 (13)–(14)、(25)。
+
 这是有限矩阵的书面证明。它控制局域系数，不对广延一形式的总范数作统一断言。指数衰减不保证严格有限作用距离。这里没有取无限体积或洛伦兹连续极限。Wilson 谱隙也允许无质量 Weyl 映射有零模，此时仍需源插入。高斯投影后的态支撑、两自旋分量镜像壁的迹以及物理测度权重各有不同的定义。对于[第 7 章的问题二](ch07-chiral-three-generations.md#prob-ou-ch07-chiral-selection)，仍须由共同作用量选出希格斯场、场域、真空、截断与三代，证明镜像退耦并建立局域相互作用手征连续理论。固定的经典黎曼猜想保留其算术适用范围，未用于本文推导。[四个问题](ch15-unified-verdict-and-open-roadmap.md#sec-ch15)仍为 **4/4 MODEL，0/4 第一性原理**，规范与电弱尺度、味与质子稳定性、引力与暗能量的第一性原理要求也都保留。
