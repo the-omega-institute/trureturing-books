@@ -47,7 +47,7 @@
    $$
 
    - **在空旷深空（$\kappa_{\mathrm{mass}} \to 0,\; \kappa_{\mathrm{kin}} = 0$）**：画布近乎无外源过约束负载，观察者将 $100\%$ 恒定信息速率全部投入向内生长结构核 $\mathcal{K}_0$（$\kappa_{\mathrm{self}} = 1$），内部固有时 $\tau$ 全速推进；
-   - **步入大质量信息源（$\kappa_{\mathrm{mass}} = \frac{r_s}{r} > 0$）**：固定预算被密集局域关系校验成比例蚕食，留给内部记忆递增的二次净带宽精确遵循史瓦西时间分量 $g_{00} = 1 - \frac{2GM}{rc^2}$。
+   - **在外部史瓦西区域（$0 < \kappa_{\mathrm{mass}} = \frac{r_s}{r} < 1$）**：固定预算被密集局域关系校验成比例蚕食，留给内部记忆递增的二次净带宽精确遵循史瓦西时间分量 $g_{00} = 1 - \frac{2GM}{rc^2}$。
 
 ::: {.viz src="constant-rate-cayley-gravity-sandbox" preset="constant-bandwidth-cayley-clock-gear" height="540"}
 **恒定总速率 $\mathcal{R}_\Omega \equiv 1$ 三向分账与内部时钟齿轮减速实验卡（`constant-bandwidth-cayley-clock-gear`）。** 在复合态 $(\mu = \frac{1}{3},\; \beta_{\mathrm{loc}}^2 = \frac{2}{5})$ 下，品红关系弧自中央团簇连向无腿球，右侧三段叠柱将青色 $\kappa_{\mathrm{self}} = \frac{3}{20}$、紫色 $\kappa_{\mathrm{kin}} = \frac{1}{10}$ 与品红 $\kappa_{\mathrm{mass}} = \frac{3}{4}$ 封顶于墨色单位框 $\mathcal{R}_\Omega \equiv 1$；拖动琥珀色辐条手柄转动外圈紫色主飞轮（$\nu_0 = 1$），内圈青色固有时齿轮按 $\Delta\tau/\Delta t = \sqrt{3/20} \approx 0.3873$ 同步放缓（文末完整实验室可自由切换四档 $\mu$ 与悬停／运动模式；由 [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`rational_schur_complete`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.rational_schur_complete)、[`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg) 与 [`record_count_upper_bound`](lean:D5/S3/QuantumBounds/FubiniStudyRecordTime.record_count_upper_bound) 锁定）。
@@ -97,7 +97,7 @@
 **事件视界 $\mu = 1$ 处带宽饱和与内部时钟停摆实验卡（`horizon-io-saturation-clock-stall`）。** 将琥珀色焦点手柄从 $\mu = \frac{1}{2}$ 推至青色虚线视界环 $\mu = 1$（$R = r_s/4,\; r = r_s$）：二十条品红关系弧全部点亮，品红 $\kappa_{\mathrm{mass}} = 1$ 填满整根 $\mathcal{R}_\Omega \equiv 1$ 单位柱，右侧外圈紫色主飞轮仍按 $\nu_0 = 1$ 照转，而内圈青色内部时钟齿轮停摆于 $\frac{\Delta\tau}{\Delta t} = 0$（对径闭合与克雷洛夫维数界由 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure) 与 [`observable_krylov_strict_growth_bound`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound) 锁定，文末完整实验室依据栏与理论抽屉明确标明引力动力学与视界幺正性开放边界）。
 :::
 
-2. **无需超距拉力的引力弯曲本源：各向同性光学折射率与双履带波前向心折射**：在各向同性史瓦西坐标 $\mathbf{X} \in \mathbb{R}^3$（$\lVert\mathbf{X}\rVert = R \ge \frac{r_s}{4},\; \mu = \frac{r_s}{4R}$）下，精确外部真空线元为（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条）：
+2. **无需超距拉力的引力弯曲本源：各向同性光学折射率与双履带波前向心折射**：在各向同性史瓦西坐标 $\mathbf{X} \in \mathbb{R}^3$（$\lVert\mathbf{X}\rVert = R > \frac{r_s}{4},\; \mu = \frac{r_s}{4R}$）下，精确外部真空线元为（[@rem-ch38-isotropic-schwarzschild-optical-metric-literature] 第 1 条）：
 
    $$
    ds^2 \;=\; c^2\!\left(\frac{1 - \mu}{1 + \mu}\right)^2 dt^2 - (1 + \mu)^4 d\mathbf{X}^2.
@@ -108,6 +108,8 @@
    $$
    v_{\mathrm{traverse}}(\mu) \;:=\; \frac{1}{c}\left\lVert\frac{d\mathbf{X}}{dt}\right\rVert_{\mathrm{null}} \;=\; \frac{1 - \mu}{(1 + \mu)^3} \;\in\; \mathbb{Q} \cap [0, 1], \qquad n(\mu) \;:=\; \frac{1}{v_{\mathrm{traverse}}(\mu)} \;=\; \frac{(1 + \mu)^3}{1 - \mu} \;=\; 1 + 4\mu + O(\mu^2).
    $$
+
+   在外部区域，$0\le \mu<1$，折射率 $n(\mu)$ 为有限值。从外部令 $\mu\uparrow1$ 时，归一化坐标速度趋于零，折射率趋于 $+\infty$。零速度是坐标速度公式的边界值。
 
    当具有有限横向孔径的观察者波包擦过一团大质量关系簇旁侧（内翼负载 $\mu_{\mathrm{in}} > \mu_{\mathrm{out}}$ 外翼负载）时，**靠近质量核的内侧翼**踏入密集声槽区，就地解码耗时令其坐标推进率降至 $v_{\mathrm{traverse}}(\mu_{\mathrm{in}}) < v_{\mathrm{traverse}}(\mu_{\mathrm{out}})$，而**远离质量核的外侧翼**在稀疏真空区高速滑行——恰似双履带战车内侧履带碾入泥潭减速、外侧履带在硬地飞驰，整道波前无需任何超距拉力便必然向高关系密度中心自动偏折！而且这行有理式在弱场展开下给出丝丝入扣的定量区分：对零光锥波前，时间解码钟慢因子 $\frac{1-\mu}{1+\mu} = 1 - 2\mu + O(\mu^2)$ 与空间共形声槽加密因子 $(1+\mu)^{-2} = 1 - 2\mu + O(\mu^2)$ **恰好各献一半**（$2\mu + 2\mu = 4\mu = \frac{2GM}{Rc^2}$），沿冲击参数 $b$ 积分精确重现爱因斯坦广义相对论全额光线偏折角 $\Delta\varphi_{\mathrm{GR}} = \frac{4GM}{bc^2}$；而对低速实物波包（$\beta_{\mathrm{loc}} \ll 1$），主导相位的纯时间钟慢率空间梯度 $\mathbf{a} \approx -c^2\nabla\!\left(\frac{1-\mu}{1+\mu}\right) \approx +2c^2\nabla\mu = -\frac{GM}{R^2}\hat{\mathbf{R}}$ 直接还原牛顿向心引力加速度！
 
