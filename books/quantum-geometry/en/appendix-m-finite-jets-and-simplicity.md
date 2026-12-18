@@ -547,6 +547,275 @@ Counts agree outside the band and differ by one inside it. No additional preserv
 
 This boundary requires every real center and arbitrarily small positive heights. It is an identifiability result, not a finite query algorithm, and uses different data from the weighted-noise example on the fixed imaginary axis. Transfer to actual $\Xi$ also requires the full response identity and coordinate normalization. The comparison argument determines no actual zero multiplicity and settles no broader arithmetic GRH.
 
+## A degree bound limits stationary heat times at one height {#sec-appm-finite-heat-stationary-times}
+
+The preceding identification questions vary the spatial samples. A different experiment fixes one positive height and varies only heat time: at how many times can the same reading be stationary? A known complete finite degree supplies an exact algebraic obstruction. The following is a complete manual derivation, not separately checked in Lean; it counts stationary times of a reading, not zero multiplicities or spatial maxima.
+
+Fix $N\ge1$, $y>0$ and a real odd polynomial
+
+$$
+P(z)=\sum_{k=0}^N a_kz^{2k+1},\qquad a_N\ne0.
+$$
+
+Its forward heat flow, extended polynomially to all real times, is
+
+$$
+G_t(z)=\sum_{k=0}^N\sum_{j=0}^k
+\frac{a_k(2k+1)!}{j!(2k+1-2j)!}\,t^jz^{2k+1-2j}.
+$$
+
+This is the finite sum $\exp(t\partial_z^2)P$; for $t\ge0$ the Gaussian moment formula gives the same forward heat flow. Define real-coefficient time polynomials $A(t)=G_t(iy)/i$ and $B(t)=G_t'(iy)$. Read only where $A(t)\ne0$:
+
+$$
+J(t,y)=\operatorname{Im}\left[-\frac{G_t'(iy)}{G_t(iy)}\right]
+=\frac{B(t)}{A(t)},\qquad
+\partial_tJ(t,y)=\frac{U(t)}{A(t)^2},\qquad
+U=B'A-BA'.
+$$
+
+Here $G_t'$ is a spatial derivative, while $A',B'$ are time derivatives. Set
+
+$$
+L=\frac{a_N(2N+1)!}{N!},\qquad
+C=\frac{a_{N-1}(2N-1)!}{(N-1)!}.
+$$
+
+The top two terms of the finite heat sum give directly
+
+$$
+\begin{aligned}
+[t^N]A&=Ly,& [t^N]B&=L,\\
+[t^{N-1}]A&=Cy-\frac{LN y^3}{6},&
+[t^{N-1}]B&=C-\frac{LN y^2}{2}.
+\end{aligned}
+$$
+
+Thus $A,B$ both have exact degree $N$, and the nominal degree-$2N-1$ term of $U$ cancels. The next coefficient is
+
+$$
+\begin{aligned}
+[t^{2N-2}]U
+&=([t^N]B)([t^{N-1}]A)-([t^{N-1}]B)([t^N]A)\\
+&=\frac{NL^2y^3}{3}>0.
+\end{aligned}
+$$
+
+Hence $U$ has **exact degree $2N-2$**. The total multiplicity of the real roots of a nonzero real polynomial cannot exceed its degree. At each fixed $y>0$, there are therefore at most $2N-2$ stationary real times in the reading's domain, counted with multiplicity; the same bound holds for forward times $t\ge0$. Excluding denominator zeros can only reduce the count. No preservation of real roots by heat is assumed; in particular, this applies to every finite source $P(z)=z\prod_{j=1}^N(1-q_jz^2)$, $q_j>0$, including repeated weights. Below, the bound is attained for $N=2$, while additional heat structure improves it to two for $N=3$; attainment of the general degree bound for $N\ge4$ is not claimed.
+
+### When a quintic source has exactly two stationary times {#sec-appm-quintic-stationary-classification}
+
+A real-rooted source already shows why the stationary-time bound cannot universally improve to $N-1$. This remains a complete manual derivation, not separately checked in Lean. Fix the source and height before varying physical time: take $q_1,q_2>0$ and $y>0$, and set
+
+$$
+P(z)=z(1-q_1z^2)(1-q_2z^2)=z-az^3+bz^5,
+\qquad a=q_1+q_2,\quad b=q_1q_2,\quad a^2\ge4b.
+$$
+
+The finite heat sum and its reading polynomials are
+
+$$
+\begin{aligned}
+G_t(z)&=(1-6at+60bt^2)z+(-a+20bt)z^3+bz^5,\\
+A(t)&=y[1+ay^2+by^4-(6a+20by^2)t+60bt^2],\\
+B(t)&=1+3ay^2+5by^4-(6a+60by^2)t+60bt^2.
+\end{aligned}
+$$
+
+Set
+
+$$
+\begin{aligned}
+t_0&=\frac{a+2by^2}{20b},\\
+K&=3a^2+8b^2y^4-20b,\\
+H&=9a^2+40b^2y^4-60b=3K+16b^2y^4.
+\end{aligned}
+$$
+
+Expansion and completion of the square give the full stationarity numerator
+
+$$
+U(t)=2y^3[1200b^2(t-t_0)^2+K].
+$$
+
+On the original domain $A(t)\ne0$, the exact count of stationary real times is as follows. All these times are positive, so the forward-time count is identical.
+
+| Condition | Count | Type |
+| --- | ---: | --- |
+| $K\ge0$ | 0 | For $K=0$, the only numerator zero is excluded from the domain. |
+| $K<0,\ H\ne0$ | 2 | $t_-$ is a strict local maximum; $t_+$ is a strict local minimum. |
+| $K<0,\ H=0$ | 1 | Only the strict local maximum $t_-$ remains; $t_+$ is a double pole. |
+
+When $K<0$, the two numerator roots are
+
+$$
+t_\pm=\frac{a+2by^2\pm\sqrt{-K/3}}{20b}.
+$$
+
+Both are simple, and even the smaller one is positive: $t_0>0$ and
+
+$$
+3(a+2by^2)^2+K
+=2[3a^2+6aby^2+10b^2y^4-10b]>0,
+$$
+
+where $3a^2-10b\ge2b>0$. The signs of $U$ are successively positive, negative and positive, while $A^2>0$ on the domain. Every admissible root therefore has the extremum type in the table and stationarity multiplicity one.
+
+Denominator exclusions require their own proof. Direct calculation gives
+
+$$
+\begin{aligned}
+B-A/y&=2y^2(a+2by^2-20bt),\\
+A(t_0)&=-\frac{yK}{20b},\qquad B(t_0)=-\frac{K}{20b},\\
+A'(t_0)&=-8by^3,\qquad \operatorname{disc}_t A=4y^2H.
+\end{aligned}
+$$
+
+If $A(r)=U(r)=0$, then $B(r)A'(r)=0$: either $A,B$ share a zero or $A$ has a double zero. The first identity forces any shared zero to be $t_0$, which occurs exactly when $K=0$. Here $U$ has a double root, but $A'(t_0)\ne0$, so the original reading is undefined. With $x=t-t_0$, cancellation gives
+
+$$
+J(t,y)=\frac1y\frac{x-4y^2/5}{x-2y^2/15}.
+$$
+
+Even if one separately fills in the removable value, the derivative at $t_0$ is $75/(2y^3)>0$, so it is still not stationary. If $H=0$, then
+
+$$
+\begin{aligned}
+K&=-\frac{16}{3}b^2y^4<0,\qquad t_\pm=t_0\pm\frac{y^2}{15},\\
+A(t_+)&=A'(t_+)=0,\qquad B(t_+)=-\frac83by^4\ne0,\\
+A(t_-)&=\frac{16}{15}by^5\ne0.
+\end{aligned}
+$$
+
+The larger root is thus a genuine double pole, while the smaller one remains readable. These cases exhaust all simultaneous numerator and denominator zeros, proving the entire table.
+
+The classification also gives exact source-spacing and height thresholds. Put $\Delta=20b-3a^2$. If $\Delta\le0$, then $K>0$ at every $y>0$, and the reading is strictly increasing on each connected component of its domain. If $\Delta>0$, define
+
+$$
+y_c^4=\frac{\Delta}{8b^2},\qquad
+y_p^4=\frac{3\Delta}{40b^2}=\frac35y_c^4.
+$$
+
+For $0<y<y_c$ there are two stationary readings except at $y=y_p$, where there is one; for $y\ge y_c$ there are none. The pair disappears at a shared zero when $y=y_c$, not at an admissible degenerate stationary reading. Writing $r=q_1/q_2$, the condition $\Delta>0$ is equivalent to $3r^2-14r+3<0$, or
+
+$$
+\frac{7-2\sqrt{10}}3<r<\frac{7+2\sqrt{10}}3.
+$$
+
+Thus even a positive real-root source can have no stationary time at any positive height when its spacing is too large.
+
+Take normalized weights $q_1=1/6$ and $q_2=1/3$. Then $2(q_1+q_2)=1$, and the source has five distinct real zeros $0,\ \pm\sqrt6,\ \pm\sqrt3$. At $y=1$,
+
+$$
+a=\frac12,\qquad b=\frac1{18},\qquad
+K=-\frac{109}{324},\qquad H=-\frac{311}{324},\qquad
+t_\pm=\frac{33\pm\sqrt{327}}{60}>0.
+$$
+
+The table ensures both readings are defined, attaining the $2N-2$ bound for $N=2$. This does not assert attainment within the original short-time budget: writing $C_0=2(q_1+q_2)$, that experiment requires $c=C_0y^2<1/4$ and $t\le y^2/[8192(2+c)^2]$, whereas this example has $c=1$. Scaling source and height together preserves the corresponding dimensionless clock and cannot automatically repair the window restriction.
+
+One can also distinguish the original source from the evolved polynomial's real-rootedness. Write $d_1=1-6at+60bt^2$ and $d_3=-a+20bt$. If $G_t$ still has only real zeros, the factorization $G_t(z)/z=b(z^2-u)(z^2-v)$ with $u,v\ge0$ gives $d_1\ge0$, $d_3\le0$ and $d_3^2\ge4bd_1$. Then
+
+$$
+U=4y^3[3d_3^2-6d_3by^2+10b^2y^4-10bd_1]>0,
+$$
+
+because $3d_3^2-10bd_1\ge2bd_1\ge0$, the remaining terms are nonnegative, and $10b^2y^4>0$. Stationarity in this quintic model therefore occurs only after forward heat has lost full real-rootedness; this is not an all-degree monotonicity theorem. The source and height remain fixed throughout, only time varies, and no spatial optimization or conclusion about actual $\Xi$ simplicity is made.
+
+### Strict convexity reduces the septic bound to two {#sec-appm-septic-stationary-convexity}
+
+The general degree bound uses only the leading cancellation; it ignores the heat equation's constraints on the remaining coefficients. For every real odd source of exact degree seven and every fixed $y>0$, there are at most two stationary real times in the domain, counted with multiplicity, and hence at most two forward times. This stronger bound needs no initial real-rootedness and is attained by one fixed source with seven distinct real zeros. Here is a complete manual derivation, not separately checked in Lean.
+
+Write the current heat polynomial and coefficient equations as
+
+$$
+\begin{aligned}
+G_t(z)&=\alpha(t)z+\beta(t)z^3+\gamma(t)z^5+\delta z^7,\\
+\alpha'&=6\beta,\qquad \beta'=20\gamma,\qquad
+\gamma'=42\delta,\qquad \delta'=0,\qquad \delta\ne0.
+\end{aligned}
+$$
+
+These equations follow from $\partial_tG=\partial_z^2G$ for the finite heat sum. Put $s=y^2$, so $A/y=\alpha-\beta s+\gamma s^2-\delta s^3$ and $B=\alpha-3\beta s+5\gamma s^2-7\delta s^3$. Expand $V=U/(4y^3)$ and differentiate using the coefficient equations:
+
+$$
+\begin{aligned}
+V={}&3\beta^2-10\alpha\gamma+(42\alpha\delta-6\beta\gamma)s\\
+&+(10\gamma^2-12\beta\delta)s^2-20\gamma\delta s^3+21\delta^2s^4,\\
+V'={}&60\beta\gamma-420\alpha\delta-120\gamma^2s
++600\gamma\delta s^2-840\delta^2s^3,\\
+V''={}&1200\gamma^2-10080\gamma\delta s+25200\delta^2s^2\\
+={}&1200\left(\gamma-\frac{21}{5}\delta s\right)^2
++4032\delta^2s^2>0.
+\end{aligned}
+$$
+
+Thus $U''=4y^3V''>0$, so $U'$ is strictly increasing and has at most one real root, necessarily simple if it exists. If the distinct real roots of $U$ are $r_1<\cdots<r_k$ with multiplicities $m_1,\ldots,m_k$, then $U'$ has total multiplicity $\sum_j(m_j-1)$ at those points, and Rolle's theorem supplies another root between each adjacent pair. Hence $\sum_jm_j-1\le1$, giving total multiplicity at most two. The conclusion also holds when there are no real roots. On $A\ne0$, division by the analytic nonvanishing factor $A^2$ preserves zero multiplicities; restricting to forward time can only reduce the count.
+
+**A fixed source with simple real zeros attains the bound.** Take
+
+$$
+P(z)=z(1-z^2/12)(1-z^2/6)(1-z^2/4)
+=z-\frac{z^3}{2}+\frac{11z^5}{144}-\frac{z^7}{288}.
+$$
+
+Its seven zeros $0,\ \pm\sqrt{12},\ \pm\sqrt6,\ \pm2$ are distinct and real; its three paired weights satisfy $C_0=2\sum_jq_j=1$. Fix $y=1$. The finite heat sum gives
+
+$$
+\begin{aligned}
+A(t)&=\frac{455}{288}-\frac{673t}{144}+\frac{145t^2}{24}-\frac{35t^3}{12},\\
+B(t)&=\frac{93}{32}-\frac{133t}{16}+\frac{215t^2}{24}-\frac{35t^3}{12},\\
+U(t)&=\frac{F(t)}{6912},\\
+F(t)&=58800t^4-146720t^3+137960t^2-47080t+3111.
+\end{aligned}
+$$
+
+Only these exact rational signs are needed, without quartic radicals:
+
+$$
+\begin{aligned}
+F(0)&=3111>0,& F(1/4)&=-33589/16<0,\\
+F(1/2)&=-604<0,& F(3/4)&=33771/16>0.
+\end{aligned}
+$$
+
+The intermediate value theorem gives a root in each of $(0,1/4)$ and $(1/2,3/4)$; the upper bound excludes other real roots and forces both to be simple. The denominator is readable because
+
+$$
+A'(t)=-\frac{35}{4}\left(t-\frac{29}{42}\right)^2-\frac{253}{504}<0,
+\qquad A(3/4)=\frac{559}{2304}>0.
+$$
+
+Thus $A\ge559/2304$ throughout $[0,3/4]$. These are two admissible positive stationary times, respectively a strict local maximum and minimum of the reading. The source starts with simple real zeros; no real-root preservation for the evolved polynomial is asserted.
+
+Multiplicity and denominator conditions cannot be dropped either. At $y=1$, the two general real odd sources $P_1=2z-7z^3-z^7$ and $P_2=2z+3z^3-z^7$ both give
+
+$$
+U(t)=10080t^2(70t^2-28t+5).
+$$
+
+The quadratic factor has discriminant $-616$ and is strictly positive. For $P_1$, $A=10$ at $t=0$, giving an admissible double stationary time; for $P_2$, $A=B=0$, so the same numerator root is excluded from the domain. These two control sources are not asserted to be real-rooted.
+
+The septic witness still has $C_0y^2=1$, outside the original requirement $C_0y^2<1/4$, and its two times are not proved to satisfy the original short window $t\le y^2/[8192(2+C_0y^2)^2]$. The conclusion fixes the physical source and height before varying physical time, with no spatial optimization. The sharp septic bound two shows that a quartic numerator need not admit four real stationary times; sharp bounds in degrees nine and above remain unsettled here.
+
+### Lower-degree boundaries and an infinite-spectrum comparison {#sec-appm-stationary-degree-boundaries}
+
+The cubic boundary shows that five is the minimum nonlinear odd degree admitting such stationarity. A general cubic source $P(z)=c_1z+c_3z^3$, $c_3\ne0$, gives $U=12c_3^2y^3>0$. For example, take $P(z)=z-z^3/2$, so $G_t(z)=(1-3t)z-z^3/2$ and
+
+$$
+U(t)=3y^3,\qquad
+\partial_tJ(t,y)=\frac{3y}{(1-3t+y^2/2)^2}>0
+\quad\left(t\ne\frac{1+y^2/2}{3}\right).
+$$
+
+This realizes zero stationary times when $N=1$. The degree restriction matters: the linear source $P(z)=az$ ($a\ne0$, the excluded case $N=0$) always gives $J=1/y$, while for $\kappa>0$ the convergent heat series of the infinite real-zero source $S(z)=\sin(\kappa z)/\kappa$ gives
+
+$$
+\exp(t\partial_z^2)S=e^{-\kappa^2t}S,\qquad
+J_S(t,y)=\kappa\coth(\kappa y).
+$$
+
+The latter reading is defined and stationary at every positive height and every nonnegative time. Its source has simple real zeros but is not a finite polynomial. Finite-degree control of temporal readings supplies neither a complete finite degree bound for actual $\Xi$ nor a decision about its zero simplicity; we now return to comparison classes with arithmetic-shaped growth.
+
 ## Explicit comparison classes and the arithmetic boundary {#sec-appm-finite-jets-arithmetic-boundary}
 
 Take $F(z)=\sin(\pi z)/(\pi z)$ with removable value one at zero. The [paired sine product](https://dlmf.nist.gov/4.22.E1) gives $u_j=1/j^2$ and $m_j=1$, so the base has order one and only simple zeros. Choose integer anchors beyond both the disk and every sample modulus, and half-integers $T_n\to\infty$; set $\epsilon_n=T_n^{-2}$ and use the tail satisfying the budget. The inserted points never coincide with old zeros. If $W$ has rational coefficients, the whole compensation formula admits exact rational checking.

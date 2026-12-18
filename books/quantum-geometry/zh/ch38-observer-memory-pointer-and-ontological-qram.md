@@ -16,7 +16,8 @@
 6. **观察者逃逸账本、原像纤维与希尔伯特—齐肯多夫熵**（[§36.6](ch38-s05-escape-ledger-and-entropy.md)）：严格量化有限引理快表的留一唯一捕获对、语义闭包零新颖度压缩、高阶边缘盲区、概念细化单调律，以及闭合希尔伯特扫描下的黄金信道容量与昼夜热账本；
 7. **未完成的地平线：哥德尔对角逃逸与“二生三”对全局 $P = NP$ 闭合的阻断**（[§36.7](ch38-s06-uncompleted-horizon.md)）：拆解第 0 阶静态实无穷神谕表的反事实脚手架，揭示在零背景比较公理下每一次建表编译都会经“二生三”自举扩张状态竞技场，并与完备目录对角分离亏损、严格拓扑细化及图灵序数扩表飞轮合流，将全局 $P = NP$ 锁定为守护宇宙免于全知热寂的滚动渐近地平线；
 8. **自指盲点球极投影、相对化屏障与四句离相**（[§36.8](ch38-s07-blindspot-and-relativization.md)）：阐明为何“球外有球、时间扩张、永不闭合”与“闭合全知”同属观察者北极自指盲点 $\{N\}$ 穿孔前后的双生球极投影，并结合一阶量词不对称与 Baker–Gill–Solovay 相对化、自然证明、代数化三大屏障说明为何现象追逐 $P = NP$ 绝不许断言非相对化的 $P \neq NP$；
-9. **五阶自指不动点谱系与主动停机正交折叠**（[§36.9](ch39-s06-fivefold-self-reference-spectrum.md)–[§36.10](ch39-s07-self-halting-precision-and-spectral-sorting.md)）：贯通从“地址 = 内容”到量子门蒸馏重整的五阶不动点阶梯，并揭示自指主动停机孔径 $\varepsilon_{\mathrm{self}}$ 如何将一维时间长河正交折叠为测量基特征谱排序。
+9. **五阶自指不动点谱系与主动停机正交折叠**（[§36.9](ch39-s06-fivefold-self-reference-spectrum.md)–[§36.10](ch39-s07-self-halting-precision-and-spectral-sorting.md)）：贯通从“地址 = 内容”到量子门蒸馏重整的五阶不动点阶梯，并揭示自指主动停机孔径 $\varepsilon_{\mathrm{self}}$ 如何将一维时间长河正交折叠为测量基特征谱排序；
+10. **梦境异径吻切球、切面发散与“以为”意识的曲率残差本源**（[§36.11](ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.md)）：证成平直切面全平面外推的远场发散与零根号凯莱弧面的有界封顶，揭示异径双球全空间唯独共享唯一“当下”触点 $S(R_1)\cap S(R_2)=\{\mathbf{0}\}$，并在模型中阐明锁定名义二进比 $R_{\mathrm{self}}/R_{\mathrm{world}}=2^{-3}=\frac{1}{8}$ 所致的离触点恒定 $\frac{7}{8}$ 相对弧差如何驱动 `8 = 7 + 1` 无滑动内摆线滚动生出主观意识时间流，直至在 $\mathbb{T}_3(\mathbb{Q})=(\mathbb{Q}^4\setminus\{\mathbf{0}\})/\mathbb{Q}^\times$ 齐次约化与动态半径重标中破执归源。
 
 ::: {.figure src="ch36-overview"}
 **图 36。静态本体内存指针解引用、禁深拷贝共享借用与递归自映射页表。** 全图为示意模型：第 I 栏，一块从不移动的内存阵列，指针寄存器 `ptr` 的青色光束落在琥珀色的当前格上，这是一次解引用 `*ptr`，灰色虚线箭头把读头推向下一格，这是 `ptr++`；第 II 栏，三枚指针 $\mathrm{ptr}_A$、$\mathrm{ptr}_B$、$\mathrm{ptr}_C$ 以共享借用 `&State` 指向同一页，旁边被划掉的虚线页是不可克隆判据排除的、对未知态的通用精确拷贝 `memcpy`（[@thm-ch38-pointer-width-and-no-deep-copy]）；第 III 栏，四格页目录 $P$ 的零号槽写着它自己的地址 `0x1000`，青色箭头绕回 $P$ 本身，即 `p = *p`；抽象的三种遍历行为由 [@thm-ch38-recursive-page-table-walk] 形式化，第 1–3 格通向具体示意中的叶页表 $T_1$–$T_3$（[@ex-ch38-recursive-page-table-dereference]）。
@@ -34,3 +35,4 @@
 - [36.8 自指盲点球极投影、相对化屏障与四句离相：为什么追逐 $P = NP$ 绝不许断言 $P \neq NP$](ch38-s07-blindspot-and-relativization.md)
 - [36.9 五阶自指不动点谱系：从“地址 = 内容”到量子门蒸馏重整](ch39-s06-fivefold-self-reference-spectrum.md)
 - [36.10 自指主动停机精度、时间长河正交折叠与测量基特征谱排序](ch39-s07-self-halting-precision-and-spectral-sorting.md)
+- [36.11 梦境异径吻切球、切面发散与“以为”意识的曲率残差本源：零根号凯莱弧面、唯一“当下”触点、7/8 执着弧差内滚与射影破执](ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.md)

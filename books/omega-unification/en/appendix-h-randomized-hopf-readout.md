@@ -654,3 +654,246 @@ Use six report directions, with columns of the following table in order $012467,
 | 7 | 100400 | 004001 | 000005 | 302000 |
 
 The four axial endpoints each use their own label. Third-turn endpoints $3,6,8,9$ use $K,O$ with equal probabilities, and $4,5,7,10$ use $J,O$ with equal probabilities. Their edge unions are the complete graphs on $1247$ and $0356$ respectively. The largest half $L^1$ difference of the rows of each axial group is $1/5,1/5,0,1/5$, in order $K,J,I,O$. Each of the two mixed groups also has maximum $1/5$. The six support constraints and the row differences hold throughout $C_*<r\le C_i$. The exact four-label optimum within these bounds remains open.
+
+## One Hopf vector and a delayed sign {#ou-hopf-delayed-sign}
+
+For a sign triple $s$ let $u_s=(1+s_1i+s_2j+s_3k)/2$. Use the same unknown bilateral gate $H(q)=u_\alpha q\bar u_\beta$ twice from a known Clifford preparation $q=w+xi+yj+zk$ with $w^2+x^2=y^2+z^2=1/2$. Record $Y=h(Hq)$ and the sign of $F=i\cdot h(H^2q)$, where $h(r)=ri\bar r$. Allow independent adversarial errors strictly below a common radius in Euclidean vector norm and absolute scalar value before taking the sign. The trajectory is exact. The largest achievable radius for distinguishing all 64 gates is $1/\sqrt{18}$.
+
+Let $A,B,Q$ denote conjugation by $u_\alpha,u_\beta,q$. Since $u_s^3=-1$, we have $H^3=I$, $Y=AQB^{-1}i$ and $F=(Ai)\cdot Q(Bi)$. For $\beta=(l,m,n)$ the pair $(B^{-1}i,Bi)$ is $(mk,nj)$ if $lmn=1$ and $(-nj,-mk)$ otherwise. Replace $\beta$ by $(-l,m,-n)$ or $(-l,-m,n)$ respectively. This pairs gates with identical first readings for every preparation and opposite second scalars. Thus even repeated fresh first readings require an extra bit.
+
+The eight rotations $A$ realize both nonidentity cyclic shifts with all four sign patterns of product one per shift. This follows from the same images of $i$ and cyclic symmetry. Both signs of each input column occur, so the 32 pair labels are the two shifts of $Qj,Qk$ with all eight signs. Let $D$ be their minimum distance, counting coincidences as zero. A single bit must distinguish the mates, so even with an ideal bit a midpoint limits the radius to $D/2$. For the delayed sign the radius is exactly $\min(D/2,\min|F|)$ by nearest-label decoding and the possibility of a zero scalar at the sign boundary.
+
+Since $Q_{ii}=0$, the last two components of both columns lie on a common line perpendicular to $Qi$. Up to exchanges the magnitudes are
+$$
+X=(s,ca,cb),\quad Z=(c,sa,sb),\quad s^2+c^2=a^2+b^2=1,\quad 0\le s\le c,\quad 0\le b\le a.
+$$
+Thus $\min|F|=sb$. Compare a single sign change, aligned columns and distinct shifts of the first column to obtain
+$$
+D/2\le\min\{sb,(c-s)/\sqrt2,\sqrt{3-(s+ca+cb)^2}/2\}.
+$$
+
+If $D/2\ge1/\sqrt{18}$, then $1/3\le s<11/21$, $b\ge1/(\sqrt{18}s)$ and $s+c(a+b)\le5/3$. The sum is smallest at the lower bound on $b$ by monotonicity. There the reverse inequality follows by squaring positive sides twice from
+$$
+P(s)=(1-s^2)^2(18s^2-1)-[2s^2(8-15s+9s^2)]^2\ge0.
+$$
+Substitute $s=(1+11t)/(3+21t)$ for $t\ge0$. The polynomial $(3+21t)^8P(s)$ has zero constant and all other coefficients positive by expansion. Thus equality forces $s=1/3$, $a=b=1/\sqrt2$. A rotation attaining both bounds is
+$$
+Q=\frac13\begin{pmatrix}0&1&2\sqrt2\\-3/\sqrt2&2&-1/\sqrt2\\-3/\sqrt2&-2&1/\sqrt2\end{pmatrix}.
+$$
+Its orthonormal columns have positive orientation. The largest dot product between distinct labels is $8/9$ by enumeration in the replay. The required $c=2\sqrt2/3$ excludes rational preparations, but rational rotations of each circle from $(1/2,1/2)$ are dense and the radius is continuous.
+
+### Drift between readings {#ou-hopf-delayed-drift}
+
+After the first reading let the intermediate attitude undergo an arbitrary rotation of principal angle at most $\theta$, before the second application of the gate. The first reading is unchanged. The second Hopf vector can move anywhere in its spherical cap of radius $\theta$, since conjugation by the final rotation preserves the angle budget. Its least angular distance to the sign equator over the gates before drift is $\arcsin(sb)$. Hence a fixed preparation has common strict radius
+$$
+\min\{D/2,\sin((\arcsin(sb)-\theta)_+)\}.
+$$
+Indeed the closest mates can both reach the equator once the margin is exhausted. Since $sb\le1/2$, no positive radius survives $\theta\ge\pi/6$.
+
+Set $s=\sin(\pi/4-t)$, $c=\cos(\pi/4-t)$ for $0\le t\le\pi/4$ and define
+$$
+L(t)=\arcsin(s/\sqrt2)-t,\qquad t_0=\pi/4-\arctan((1+1/\sqrt2)/2).
+$$
+For $L(t_0)\le\theta<\pi/6$ the sharp radius is $\sin t$ at the unique solution of $L(t)=\theta$. Indeed the aligned columns bound the radius by $(c-s)/\sqrt2=\sin t$, increasing in $t$, and $b\le1/\sqrt2$ gives a decreasing scalar bound meeting it there.
+
+Take $Qj=(s,c/\sqrt2,-c/\sqrt2)$, $Qk=(c,-s/\sqrt2,s/\sqrt2)$ and $Qi=Qj\times Qk$. Within one shift of one column the half-distance is at least $s/\sqrt2$. Between shifts of a single column the smallest half-distances are $(s-c/\sqrt2)/\sqrt2$ and $(c-s/\sqrt2)/\sqrt2$, both at least $\sin t$ since $s/c\ge(1+1/\sqrt2)/2$. Across columns the largest dot products for equal and different shifts are $2sc$ and $1/\sqrt2+sc/2$ respectively. The latter is no larger since $sc\ge\sqrt2/3$. Thus the aligned bound is attained, as is the scalar bound.
+
+### A one-variable test for intermediate drift {#ou-hopf-delayed-intermediate}
+
+For $0\le\theta<\pi/6$ test a proposed positive radius $\rho\le1/\sqrt{18}$. Put $u=\sin(\theta+\arcsin\rho)$ and $H_0=1-2\rho^2$. Vary only $0<s\le1/\sqrt2$ with $c=\sqrt{1-s^2}$ and $2sc\le H_0$. Form the interval
+$$
+u/s\le b\le1/\sqrt2,\qquad s+c(a+b)\le\sqrt{3-4\rho^2},\qquad a=\sqrt{1-b^2}.
+$$
+The radius is attainable exactly when for some such $s$ the interval is nonempty and at least one endpoint satisfies
+$$
+c^2a+s^2b+scab\le H_0.
+$$
+
+Indeed take $Qj=(s,ca,-cb)$ and $Qk=(c,-sa,sb)$ with the oriented completion. Every allowed magnitude pattern is realized. The sign margin gives the lower endpoint and covers all single-coordinate flips. The sum bound controls both within-column shifts since $s+c(a+b)\ge c+s(a+b)$, and $a+b$ increases with $b$. For different columns the aligned dot product is at most $2sc$ and the larger of the two shifted maxima is the displayed left side since $(c^2-s^2)(a-b)\ge0$. Both maxima are realized by matching signs. That left side is concave in $b$ since both $a$ and $ba$ are concave. Its minimum on the interval occurs at an endpoint.
+
+At $\sin\theta=1/5$ the replay certifies $0.13912845<\rho_{\max}<0.13912846$. The lower witness uses $(s,b)=(0.601851029825,0.555573289611)$. For the upper exclusion bisect $[0,0.71]$. On each subinterval $[l,h]$ use $b\ge u/h$, $c\ge\sqrt{1-h^2}$ in the sum test and $c-s\le\sqrt{1-l^2}-l$ in the aligned test. Outward rational square-root bounds suffice to exclude every interval.
+
+### At most 40 candidate abscissae {#ou-hopf-delayed-finite}
+
+Reject $u>1/2$ immediately. Otherwise set $L=\sqrt{3-4\rho^2}$, $h=\sqrt2-1$ and use
+$$
+(s,c)=\frac{(2x,1-x^2)}{1+x^2},\qquad (b,a)=\frac{(2y,1-y^2)}{1+y^2},\qquad 0\le x,y\le h.
+$$
+Clear the positive denominators of the following four boundary expressions, in order, using factors $1$, $J$, $J$, $J^2$ with $J=(1+x^2)(1+y^2)$
+$$
+y-h,\qquad sb-u,\qquad s+c(a+b)-L,\qquad c^2a+s^2b+scab-H_0.
+$$
+Take the six pairwise resultants in $y$. At every real root $x$ in range apply the original endpoint test including the aligned constraint. This is sufficient. If feasible, minimize $x$ on the compact feasible set. Both parameters are positive. At least two displayed expressions vanish there. Otherwise one can first move $y$ slightly to make all four constraints strict. For the sum constraint decrease $y$, for the scalar constraint increase it, and for the last constraint use strict concavity in $b$ to move downhill. At the upper endpoint decrease $y$. Now decrease $x$ slightly, which relaxes the aligned constraint and contradicts minimality.
+
+The bidegrees are bounded by $(0,1),(2,2),(2,2),(4,4)$, giving degree sum at most $2+2+4+8+16+16=48$. In lexicographic pair order, direct symbolic expansion gives degrees at most $2,2,4,8,14,16$. Divide the fifth and sixth resultants by $x^2$ and $(1-x^2)^2$ respectively. The replay verifies exact polynomial division. Neither factor vanishes for $0<x\le h$, leaving degree sum at most $40$. The first three resultants are nonzero by evaluation at $x=0$ since $L>\sqrt2$ and $H_0>1/\sqrt2$. For the two other pairs involving the scalar condition use $x=1$, where $b=u$ excludes both denominator zeros and $b=H_0$ since $u\le1/2<H_0$. The sum condition there reduces to a nonzero multiple of $1+y^2$. For the last pair use $x=0$. The cleared sum excludes $y=\pm i$, and a common root would give $a=H_0$, $b=L-H_0$, impossible since $H_0^2+(L-H_0)^2\ge(8/9)^2+(2/3)^2>1$.
+
+### An aligned optimum below the drift transition {#ou-hopf-delayed-aligned}
+
+For $4/5\le r\le(1+1/\sqrt2)/2$ define
+$$
+c_r=(1+r^2)^{-1/2},\quad s_r=rc_r,\quad k=\sqrt{1+4r+r^2}-r,\quad
+b_r=(k-\sqrt{2-k^2})/2,\quad u_r=s_rb_r,
+$$
+$$
+\rho_r=(c_r-s_r)/\sqrt2,\qquad \theta_r=\arcsin u_r-\arcsin\rho_r .
+$$
+The sharp radius at $\theta_r$ is $\rho_r$. The angle increases strictly since $k$ increases from $7/5$ to $\sqrt2$, so $b_r$ increases from $3/5$ to $1/\sqrt2$. This covers approximately $15.673^\circ$ through $22.809^\circ$ and meets the large-drift formula at its upper endpoint.
+
+The proposed parameters saturate the scalar, aligned and sum tests. For the shifted cross term put $p=s_rc_r\ge20/41$. Cauchy–Schwarz bounds it by $\sqrt{1-2p^2}+p/2\le2p$ since $17p^2\ge4$.
+
+For a better radius the aligned and scalar bounds require $\sqrt2u_r\le s\le s_r$ and $b\ge u_r/s$. The smallest sum at fixed $s$ is $f(s)=s+c(a+b)$ evaluated at $b=u_r/s$. On this interval $b\ge3/5$, $a\le4/5$. Direct differentiation gives
+$$
+f''(s)=-\frac{a+b}{c^3}+\frac{2b}{c}(1-b/a)
++\frac{c}{s^2}\left(2b(1-b/a)-b^2/a^3\right)<0.
+$$
+Indeed $2b(1-b/a)\le1/2$ and $b^2/a^3\ge45/64$. Thus the minimum is at an endpoint.
+
+At the right endpoint $f(s_r)=\sqrt{3-4\rho_r^2}$. At the left endpoint $z=\sqrt2u_r$ the value is $g(z)$ for $g(x)=x+\sqrt{2-2x^2}$. If $z\ge1/\sqrt3$, monotonicity gives $g(z)\ge g(s_r)\ge f(s_r)$. Otherwise $z\ge12\sqrt2/(5\sqrt{41})>0.53$ and $r<5/6$ since $\sqrt2u_{5/6}>1/\sqrt3$. Thus $g(z)\ge g(0.53)>\sqrt{181/61}\ge f(s_r)$, using the right endpoint formula at $r=5/6$. A larger radius would require a sum strictly below both endpoint values, which is impossible.
+
+The same optimum extends down to $r=3/4$, or approximately $11.228^\circ$. On $3/4\le r\le4/5$ one has $11/20<b_r\le3/5$. For the shifted cross term divide by $s_rc_r$. The required inequality is
+$$
+a/r+rb+ab\le2.
+$$
+For fixed $b=b_r$ the expression decreases with the ratio because $b<a/r^2$. At ratio $3/4$ it is concave in $b$ with derivative $1/10$ at $b=3/5$, so its maximum on this interval is $599/300<2$.
+
+For the obstruction, $b=u_r/s\ge b_r>11/20$ gives $b^2/a^3>1/2$, so the same curvature proof applies. Write $z_r=\sqrt2u_r$ and $J(r)=\sqrt{1+4r/(1+r^2)}=f(s_r)$. The left endpoint lies on the increasing part of $g$ since $z_{4/5}<1/\sqrt3$. Both $z_r$ and $J(r)$ increase. Split at $r=77/100$ and use
+$$
+g(z_{3/4})>1.717>J(77/100),\qquad
+g(z_{77/100})>1.722>J(4/5).
+$$
+These inequalities give the same endpoint contradiction.
+
+### Symmetric preparation at small drift {#ou-hopf-delayed-symmetric}
+
+For $1/3\le z\le0.41$ put
+$$
+w=\sqrt{1-z^2},\quad R=w/2-z/\sqrt2,\quad \theta=\arcsin(z/\sqrt2)-\arcsin R.
+$$
+The angle increases from zero to about $7.290^\circ$. The sharp radius is $R$. Take $s=z$ and $a=b=1/\sqrt2$. The scalar and sum bounds are equalities. The aligned bound holds since $(w-z)/\sqrt2\ge R$. The shifted cross slack $1-2R^2-1/\sqrt2-zw/2$ is positive at $1/3$ and increasing, with derivative $(\sqrt2-1/2)(1-2z^2)/w-z>0$.
+
+A better radius requires $sb>z/\sqrt2$, hence $s>z$. For $s-z\le0.01$ minimize the column sum at $b=z/(\sqrt2s)$. Its derivative in $s$ with $z$ fixed is
+$$
+1-(s/c)(a+b)-(c/s)b(1-b/a)>0,
+$$
+since $s/c<0.47$, $c/s<3$, $b\ge1/(1.03\sqrt2)$ and $b/a>0.93$. Thus even this minimum exceeds $z+\sqrt2w$, contradicting the sum bound.
+
+For the rest the replay visits 20929 nodes by bisecting a longest side of the enclosing box for $(z,s,b)$ on a grid of step $10^{-9}$. It discards boxes covered by the derivative argument or outside the parameter range, then tests the scalar, aligned, shifted cross and sum inequalities. Each positive product on a lower bound uses lower endpoints, with square roots rounded down by integer square root. Upper bounds round in the other direction. For $1-2R^2$ use the lower bound on $R$ at the largest $z$. All leaves are excluded before the grid limit.
+
+### The two interior transitions {#ou-hopf-delayed-transitions}
+
+Use the aligned parameter $r$ and radius $\rho_r$ above. Take the interval ending at $r=3/4$ and starting where $z=0.41$, with
+$$
+z=(\sqrt{3-4\rho_r^2}-2\sqrt2\rho_r)/3,\quad
+B=z/(\sqrt2s_r),\quad K=b_r,\quad
+G(r,b)=a/r+rb+ab-2 .
+$$
+Thus the symmetric formula at $z$ gives this same radius. Here $0.71<r\le0.75$, $0.41\le z<0.437$. Let $r_1,r_2$ be the respective zeros of $G(r,B)$ and $G(r,K)$. The largest possible scalar margin $sb$ subject to vector radius at least $\rho_r$ is
+$$
+U(r)=s_r\begin{cases}
+B&r\le r_1,\\
+b\text{ with }G(r,b)=0,\ B\le b\le K&r_1<r<r_2,\\
+K&r\ge r_2 .
+\end{cases}
+$$
+
+The symmetric choice attains $s_rB$ by the same slack estimates through $z=0.437$. Any improvement needs $sb>z/\sqrt2$. For $s\le0.55$ repeat the symmetric exclusion on $0.41\le z\le0.437$. The near-endpoint derivative stays positive with $s/c<0.51$, and the replay checks the remaining boxes in 19541 nodes. Thus $0.55<s\le s_r\le0.60$ by the aligned test. Here $0.48<b<0.56$. The lower bound follows from the scalar requirement. At $b=0.56$ the column sum exceeds $\sqrt{73/25}$ at both ends of the interval in $s$, hence everywhere by concavity. This exceeds or equals the allowed sum.
+
+Increase $s$ to $s_r$ at fixed $sb$. Throughout this move $0.48<b<0.56$, $0.65<s/c\le0.75$. The column sum decreases by the derivative above since $1-0.65(1.35)-(4/3)0.48(0.32)<0$. The shifted cross term decreases too. Its partial derivative in $s$ is $-2s(a-b)+(1-2s^2)ab/c<0$ by $a>0.828$, $c\ge0.8$. Its partial derivative in $b$ has the sign of $G_b(s/c,b)>0$. Thus at the endpoint the two remaining tests are exactly $b\le K$ and $G(r,b)\le0$.
+
+For $0.65\le t\le0.75$ and $0.48\le b\le0.56$ direct bounds give
+$$
+0<G_b(t,b)=t-b/(ta)+a-b^2/a<0.65,\qquad G_t(t,b)=b-a/t^2<-0.9.
+$$
+Both $B,K$ are in this strip. Differentiating the symmetric radius gives $0<z'<0.75$ since $|\rho_r'|<0.68$ and $1/\sqrt2+z/(2\sqrt{1-z^2})>0.92$. Thus $B'<0.75/(\sqrt2\cdot0.578)<1$. Also $0<K'=k'a/(a-K)<1$ at $b=K$ since $0<k'<0.31$ and $K<0.56$. Hence both boundary functions decrease strictly. Exact substitution brackets their zeros by
+$$
+0.7173737202<r_1<0.7173737203,\qquad
+0.7302856254<r_2<0.7302856255 .
+$$
+
+Before the first zero no larger margin is possible. Between zeros the increasing function of $b$ crosses zero between $B$ and $K$. After the second zero $K$ is feasible and exceeds $B$ since $K>0.535$ and $B<0.437/(\sqrt2\cdot0.589)<0.525$. This proves the formula. The optimal radius is $\rho_r$ at $\theta=\arcsin U(r)-\arcsin\rho_r$. Indeed $U$ is continuous and increasing by the derivative signs, and increasing the radius requires a larger scalar margin while tightening the vector constraint. The transitions occur near $7.6774^\circ$ and $9.5735^\circ$.
+
+### Multiplicity at the two interior transitions {#ou-hopf-delayed-multiplicity}
+
+At $r_1$ there are exactly two optimal sorted pairs $(s,b)$, namely $(z,1/\sqrt2)$ and $(s_r,B)$. At $r_2$ only $(s_r,K)$ is optimal. Indeed any optimal preparation must have $sb=U(r)$ by the scalar bound and maximality of the margin. For $s\le0.55$ the box exclusions use strict violations, hence also apply at equality. The near-endpoint derivative excludes every $s>z$ there. At $s=z$ one needs $b=1/\sqrt2$, possible only at the first transition because $K>B$ at the second.
+
+For $s>0.55$ the shift to $s_r$ at fixed margin strictly decreases the shifted cross term whenever $s<s_r$. At both transitions the endpoint already satisfies $G=0$, so any such move would have started with a violation. This leaves only the stated endpoint preparations.
+
+In fixed coordinates the column with smaller first magnitude can be chosen in two ways. Choose both first signs and the signs of the other two entries in that column independently. Its last two magnitudes admit two orders if $a>b$, one if $a=b$. The other column's last two entries are then forced by collinearity and orthogonality, and the cross product fixes the remaining column. Since all magnitudes are positive and $s<c$, these choices are distinct. The symmetric count is $2\cdot2^4=32$ and the asymmetric count is $2\cdot2^4\cdot2=64$. Thus there are $32+64=96$ rotations at the first transition and $64$ at the second, with $192$ and $128$ unit quaternion lifts respectively.
+
+### Optimal preparations and the forced jump {#ou-hopf-delayed-jump}
+
+Write $\theta_1,\theta_2$ for the two interior transitions and $\theta_3=L(t_0)$ for the start of the large-drift formula. For $0\le\theta<\pi/6$ the fixed-coordinate rotation count is
+$$
+N(\theta)=\begin{cases}
+32&0\le\theta<\theta_1,\\
+96&\theta=\theta_1,\\
+64&\theta_1<\theta<\theta_3,\\
+32&\theta_3\le\theta<\pi/6.
+\end{cases}
+$$
+Indeed the symmetric exclusion also rules out ties for $s>z$ in its range. On the interior branches the fixed-margin move strictly decreases both the column sum and the shifted cross term. At least one binds at the asymmetric endpoint, so no other asymmetric optimum occurs. Before the first transition the shifted test already fails at that endpoint for margin $s_rB$. For $r\ge3/4$ on the aligned branch, strict concavity excludes all interior ties. The left endpoint comparison is strict unless the two endpoints coincide, since $g$ decreases strictly beyond its maximum. At the right endpoint the sum constraint forces $b=b_r$. Finally the two opposing large-drift bounds force both their intersection and $b=1/\sqrt2$. This proves the count by the preceding sign enumeration.
+
+At $r_1$ set $\delta=\arcsin s_r-\arcsin z$ and $\epsilon=\pi/4-\arcsin B$. The least principal rotation angle between the two sets of limiting optimizers is
+$$
+2\arccos\big(\cos(\delta/2)\cos(\epsilon/2)\big)\approx18.5814^\circ.
+$$
+Indeed write the first row and column tails as unit vectors $v,u$ in the plane. With $J$ the positive quarter turn the remaining block is $-(Ju)(Jv)^T$ by orientation. For two rotations the relative trace is therefore $p+q+pq$ where $p,q$ are the respective row and column inner products. It is increasing in each, and matching sorted magnitudes and signs attains their maxima $\cos\delta,\cos\epsilon$ simultaneously. The trace formula gives the angle. Hence no continuous selection of optimal attitudes crosses the first transition. At the second the two parameter formulas meet, so keeping the signs fixed gives a continuous selection.
+
+### Cost of continuous calibration {#ou-hopf-delayed-continuous}
+
+On $[0,\theta_2]$ let $P$ be the pointwise optimal radius and $S$ the radius along the continued symmetric formula with fixed signs. Among continuous calibrated rotations with achieved radius $A$, one has
+$$
+\min_Q\max_\theta(P-A)=P(\theta_2)-S(\theta_2)\in(0.010023,0.010025).
+$$
+The symmetric path attains this. Up to $\theta_1$ the loss vanishes. Afterwards $U'>1$ since $b'=-G_r/G_b>0.9/0.65$, $s_r>0.578$ and $s_r'>0.512$. Thus $|dP/d\theta|<0.68/(1+0.68)<0.41$ by differentiating the angle. Meanwhile $|dS/d\theta|>0.5$ since $|R'|>0.92$, $(\arcsin(z/\sqrt2))'<0.75$ and $1/\sqrt{1-R^2}<1.02$ there. Both radii decrease. Comparing sines of the angles at the two rational bounds for $r_2$ brackets the terminal symmetric parameter in $(0.433554,0.433555)$, giving the displayed bounds.
+
+For necessity suppose the loss never exceeds $0.0101$. The sorted parameter $s$ is continuous even at a change of column order. It starts below $1/2$ and cannot equal $1/2$. Here are reproducible details of the exclusion. Require vector radius at least $P-0.0101$ and scalar margin at least $U-0.0105$, using $U=\sin(\theta+\arcsin P)$ throughout since $0.0101/\sqrt{1-1/18}<0.0105$. Test three boxes with $0\le b\le0.708$.
+
+* Initially use $0.5\le s\le0.708$ and $P=U=1/\sqrt{18}$.
+* At $s=1/2$ before the switch use $1/3\le z\le0.414013$, $P=R$, $U=z/\sqrt2$.
+* At $s=1/2$ afterwards use $0.717373\le r\le0.730286$, $P=\rho_r$ and the lower bound $U\ge0.414/\sqrt2+r-0.717374$ from the derivative and the bracket for $r_1$.
+
+Bisect a longest side on the same integer grid, breaking ties in parameter, $s$, $b$ order. Use the right parameter endpoint for the lower radius and the left for the lower margin. Apply the earlier outward product tests for the scalar, aligned, shifted and squared sum bounds, discarding also boxes wholly beyond the sorted range. All three boxes close in 279 nodes altogether. Hence at the terminal angle $s<1/2$. The restricted symmetric exclusion through $z=0.437$ already rules out any improvement over $S$ there for $s\le0.55$. This proves necessity.
+
+### Across the full drift range {#ou-hopf-delayed-global}
+
+For continuous calibrated rotations on $[0,\pi/6]$ the worst additive loss satisfies
+$$
+0.01612\le\inf_Q\max_\theta(P-A)\le0.01613 .
+$$
+Use $r$ as a clock by setting $P=\rho_r$ and $\theta=\arcsin U-\arcsin P$ with the corresponding optimal scalar margin on each branch. Extend the symmetric formula back to $r=0.605$ (negative angle) for interval bounds only. The angle increases and the radius decreases. For loss budget $d$ and $p=P-d>0$ test
+$$
+sb\ge\sin(\theta+\arcsin p),\quad 2sc\le1-2p^2,\quad
+(s+c(a+b))^2\le3-4p^2,\quad c^2a+s^2b+scab\le1-2p^2 .
+$$
+
+Even with $d=0.01613$ at zero drift, the tests exclude $s\ge0.5135$. At $r=0.82$ the required scalar margin exceeds $0.5135/\sqrt2$. Thus every path within budget crosses $s=0.5135$ between these times. With $d=0.01612$ the tests exclude the entire crossing section. This proves the lower bound independently of how often the path changes direction.
+
+For the upper bound linearly interpolate $(s,b)$ in $r$ with the following triples scaled by $10^{-8}$, replacing the final star by $b_{3/4}$ after scaling. Keep signs fixed, restrict to nonnegative angles and continue from $r=3/4$ along the exact aligned and large-drift optima up to their limiting rotation.
+
+```
+60500000 33333300 70710600
+70000000 40000000 70710600
+71300000 41600000 68000000
+71700000 46000000 61200000
+71800000 47000000 60100000
+72081878 48000000 59497150
+72215180 48500000 59230310
+72339688 49000000 58963640
+72455330 49500000 58697090
+72562057 50000000 58430620
+72659848 50500000 58164200
+72748710 51000000 57897780
+72828675 51500000 57631320
+72899800 52000000 57364790
+72962160 52500000 57098150
+73015852 53000000 56831350
+73089866 53500000 56564350
+73159538 54000000 56297120
+73200000 55000000 55800000
+73300000 57000000 55100000
+74000000 59000000 55100000
+75000000 60000000 *
+```
+
+Here are details of the interval certificate. Use 128-bit Arb balls. On each clock interval use the left angle and right radius for exclusion, reversing the endpoints for sufficiency. Evaluate the intermediate root by 42 bisections of $[0.48,0.56]$ using the sign of $G$. The earlier transition brackets separate every evaluated grid endpoint. For exclusion bisect $b$ on $[0,0.708]$ until one inequality fails on each box, allowing depth 12 initially and 28 at the crossing. If undecided, bisect the outer variable, initially $s\in[0.5135,0.708]$ and at the crossing $r\in[0.605,0.82]$. For sufficiency enclose each interpolated coordinate by its endpoint hull and bisect the clock interval until all four inequalities hold throughout. Outer splits round the midpoint down on the $10^{-8}$ grid. The crossing and path calculations close in 79 and 15673 outer nodes respectively.

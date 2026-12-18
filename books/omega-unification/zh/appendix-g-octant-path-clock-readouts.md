@@ -334,11 +334,16 @@ $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 
 **一个门和两个门可以有同一端点，只凭端点能以多大把握猜对走了哪条路？** 前一读数允许控制地址位。现在保持门词可复位，只改变输入方向。比较一步与指定的 $d\ge2$ 步，两者先验各半；各步独立地从全部 $64$ 门中等概率抽取一门。每个抽到的门都作为有理旋子作用。若用整数寄存器实现，将每个输入的整数代表先乘 $4^d$，中间各步保持所得尺度。每个基本门矩阵的分母均整除四，因此较长门词的每一步都通过整除触发。同一次实验的各次输入都经过已抽定的同一门词，使用同一副已标定标架，每次记下完整的射影输出方向。这样可以改变输入，继续观察同一条隐藏路线。记 $T\simeq A_4$ 为十二个射影正四面体旋转，$V=\{1,i,j,k\}$ 取射影类，$S=T\setminus V$ 为八个卦旋子。
 
-::: {.proposition #prop-ou-hexagram-depth-inputs title="用端点判别一次通过和较长路线" status="written-proof" proof="pf-ou-hexagram-depth-inputs" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Endpoint depth from projective readouts" request="https://github.com/the-omega-institute/trureturing-requests/issues/1626"}
-令 $p=(1+2(-1/2)^d)/3$。取一个 $T$ 中的输入，最佳猜中率为 $L_d=1/2+p(2-3p)/4$。取两个原生输入 $u,v$，若 $vu^{-1}$ 为三阶元，最佳猜中率仍为 $L_d$；若为二阶元，猜中率升至 $U_d=1-(1-p)^2/2$，达到已知完整端点算子的上限。判别一步与两步时，这两个值为 $9/16$ 和 $7/8$。取一个由互素整数四元组 $(2,1,0,0)$ 表示的射影方向，一次读数便能达到 $U_d$。
+::: {.proposition #prop-ou-hexagram-depth-inputs title="用端点判别一次通过和较长路线" lean="D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout.word_native_single_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/OrderThreeReadout.word_native_third_turn_pair_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativePreparations.word_native_half_turn_pair_attains D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum.shared_word_full_endpoint_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/NormFiveOptimum.norm_five_word_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/RealSingleProbeOptimum.word_real_single_probe_optimum D5/S3/Quantum/AURICOmega/ProjectiveDepth/SharpPrimitiveHeight.sharp_primitive_height"}
+令 $p=(1+2(-1/2)^d)/3$。取一个 $T$ 中的输入，最佳猜中率为 $L_d=1/2+p(2-3p)/4$。取两个原生输入 $u,v$，若 $vu^{-1}$ 为三阶元，最佳猜中率仍为 $L_d$；若为二阶元，猜中率升至 $U_d=1-(1-p)^2/2$，达到已知完整端点算子的上限。判别一步与两步时，这两个值为 $9/16$ 和 $7/8$。取一个由互素整数四元组 $(2,1,0,0)$ 表示的射影方向，一次读数便能达到 $U_d$。 对任意非零实四元数 $q$，公共射影侧群 $T\cap q^{-1}Tq$ 的阶为 $1$、$2$、$3$ 或 $12$。用 $q$ 作一次读数，群阶为 $1$ 或 $2$ 时最优猜中率为 $U_d$，为 $3$ 或 $12$ 时为 $L_d$。在能以一次读数达到 $U_d$ 的本原整数代表中，最小平方范数为 $5$。
 :::
 
 ::: {.proof #pf-ou-hexagram-depth-inputs}
+两种深度的似然由门的两侧剩余类决定。单个原生读数可以区分单位陪集，三阶相对转动的双输入仍把这些剩余类混在一起。二阶相对转动的双输入可以恢复两侧剩余类，探针 $(2,1,0,0)$ 的输出射影线也能做到这一点。 对每个实探针，证明构造一个有理探针，使两条路线在实探针下读数相等恰好等价于在有理探针下读数相等。因此两个探针有相同的最优猜中率。按公共侧群分情形计算得到两种最优值。平方范数至多为四的本原整数探针均只能达到较低的最优值。
+
+完整证明由 Lean 内核检查。
+:::
+
 本节的原始推导与复算由 loning 贡献。
 
 端点对 $(a,b)$ 的每一侧都在 $T/V\simeq C_3$ 上行走，单步等概率选取两个非零剩余类。第 $d$ 步剩余类为零的概率满足 $p_1=0$、$p_{d+1}=(1-p_d)/2$，解得上式的 $p$。每一陪集内部均匀。一步时两侧剩余类必均非零，$d$ 步时此事件的概率为 $(1-p)^2$。在该事件下，两种深度在 $S^2$ 上有相同的均匀条件分布。因此只要知道两侧剩余类即可达到 $U_d$。
@@ -348,14 +353,14 @@ $$\|x\|_\infty\le C\max_{p\in S}\|T_{p,n}x\|_\infty$$
 取 $x=vu^{-1}$，第二次读数剥去已知左因子 $h$ 后为 $bxb^{-1}$。若 $x$ 为二阶元，因商群 $C_3$ 循环置换 $V$ 中的三个非恒等元，可从此读数得到 $b$ 的剩余类，再用 $h$ 求出 $a$ 的剩余类。若 $x$ 为三阶元，映射 $b\mapsto bxb^{-1}$ 的每一条纤维都是三阶中心化子的陪集，在每个剩余类中恰取一个元素。给定 $h$ 和两侧剩余类，第二次的四种读数在两种深度下都等概率。于是这次观测对判断步数的增益恰为零。
 
 取 $q=(2,1,0,0)$，其共轭固定 $i$ 轴，在 $j,k$ 平面的旋转余弦为 $3/5$、正弦为 $4/5$；它也不把任何体对角线送到另一条或原来那条体对角线上，故 $T\cap q^{-1}Tq=\{1,i\}$。射影类中 $aqb^{-1}=a'qb'^{-1}$ 蕴含 $b^{-1}b'$ 属于此交集且 $a^{-1}a'=q(b^{-1}b')q^{-1}$。因此同一读数的两侧剩余类相同，足以达到 $U_d$。这些猜中率以指定先验为准。若两段历史具有相同的端点作用，要辨认实际步数，还需要[中点读数](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)一类的观测。[似然计算与全部原生输入对的精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/projective-depth.md)
-:::
+
 
 <a id="ou-prime-clock-hexagram-depth"></a>
 
 **同一个黎曼零点能同时产生一道门的左右两个卦吗？** 对正虚部 $\gamma$ 和素数 $r$，读出 $j_r(\gamma)=\lfloor 8\{\gamma\log(r)/(2\pi)\}\rfloor$。三位符号按 $-$ 先于 $+$ 的字典序编号。每一步从高度 $H$ 以内的正虚部中按重数等概率抽取一个，各步独立有放回。变更输入时仍重放原来的门词。同一步的左右标签均来自刚抽到的同一个零点。
 
-::: {.proposition #prop-ou-prime-clock-hexagram-depth title="用同一零点的两个素数相位标定双侧门" status="written-proof" proof="pf-ou-prime-clock-hexagram-depth" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Bilateral gates from two prime clocks" request="https://github.com/the-omega-institute/trureturing-requests/issues/1628"}
-$(j_2,j_3)$ 的分布趋向全部 $64$ 个地址的均匀分布，$(j_2,j_2)$ 的分布趋向八个对角地址的均匀分布。若一步与两步等先验，已知完整射影端点算子的极限最佳猜中率依次为 $7/8$ 和 $3/4$。先输入恒等元，再复位输入射影类 $i$，即可分别达到这两个极限。
+::: {.proposition #prop-ou-prime-clock-hexagram-depth title="用同一零点的两个素数相位标定双侧门" lean="D5/S3/Quantum/AURICOmega/NativeClock/ZetaPrimePairEndpoint.zeta_sameOrdinate_label_limits D5/S3/Quantum/AURICOmega/NativeClock/ZetaPrimePairEndpoint.zeta_sameOrdinate_endpoint_limits"}
+$(j_2,j_3)$ 的分布趋向全部 $64$ 个地址的均匀分布，$(j_2,j_2)$ 的分布趋向八个对角地址的均匀分布。若一步与两步等先验，已知完整射影端点算子的极限最佳猜中率依次为 $7/8$ 和 $3/4$。先输入恒等元，再复位输入射影类 $i$，即可分别达到这两个极限。在这两种设定中，同一个固定的复位判别规则在所有充分大的高度 $H$ 上都达到完整端点算子的最佳猜中率。
 :::
 
 ::: {.proof #pf-ou-prime-clock-hexagram-depth}
@@ -365,15 +370,17 @@ $(j_2,j_3)$ 的分布趋向全部 $64$ 个地址的均匀分布，$(j_2,j_2)$ �
 
 独立双侧情形由[前一端点计算](#ou-hexagram-depth-inputs)给出 $7/8$。重复时钟所得门只用一个乘积 $a$ 作共轭。单门在 $T/V$ 中的剩余类非零。两个门的乘积以 $1/2$ 概率落入零类，在非零类上与单门具有相同的条件分布。恒等输入的读数固定，而 $i$ 的像能读出剩余类，故猜中率为 $3/4$。
 
-取前一万个正虚部，底数 $(2,3)$ 与 $(2,2)$ 的完整算子最佳猜中率分别恰为 $0.87499748$ 与 $0.749996$。复算时给每个表列虚部取半径 $3\cdot10^{-9}$ 的区间，核定 $\lfloor4\gamma\log(r)/\pi\rfloor\bmod8$；再按地址次数统计一步输出及两步有序乘积的重数。对每种读数取两种深度中较大的先验加权质量，最后求和。所有区间均能唯一判定标签，复位再输入 $i$ 也达到这两个有限表数值。这里的概率对应从该表有放回独立抽取的实验。[零点数据表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [区间核验与整数计数](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/prime-phase-depth.md)
+完整证明由 Lean 内核检查。
 :::
+
+取前一万个正虚部，底数 $(2,3)$ 与 $(2,2)$ 的完整算子最佳猜中率分别恰为 $0.87499748$ 与 $0.749996$。复算时给每个表列虚部取半径 $3\cdot10^{-9}$ 的区间，核定 $\lfloor4\gamma\log(r)/\pi\rfloor\bmod8$；再按地址次数统计一步输出及两步有序乘积的重数。对每种读数取两种深度中较大的先验加权质量，最后求和。所有区间均能唯一判定标签，复位再输入 $i$ 也达到这两个有限表数值。这里的概率对应从该表有放回独立抽取的实验。[零点数据表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [区间核验与整数计数](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/prime-phase-depth.md)
 
 <a id="ou-quantum-depth-queries"></a>
 
 **一个量子信号能带出多少步数信息？** 在前文双素数时钟的极限实验中，比较一步与指定的 $d\ge2$ 步，给两者相等先验。每一步独立等概率抽取一个双侧门 $T_{a,b}(q)=aqb^{-1}$，共 $64$ 种。装置将所得实正交矩阵 $U$ 作用在复四能级信号上。一次查询对一个信号施门，并行查询重放已抽定的同一门词。观察者可联合制备输入并测量联合输出。此处实际获得的是可供测量的量子态，前面的端点实验则在每次读取时给出完整的输出方向。
 
-::: {.proposition #prop-ou-quantum-depth-queries title="对同一双侧门词作一次与两次量子查询" status="written-proof" proof="pf-ou-quantum-depth-queries" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Parallel quantum queries for a hidden route" request="https://github.com/the-omega-institute/trureturing-requests/issues/1633"}
-一次查询的最佳猜中率为 $1/2$，即使可配备任意量子参考系也是如此。两次并行查询可达 $U_d=1-(1-p_d)^2/2$，其中 $p_d=(1+2(-1/2)^d)/3$。判别一步与两步时，猜中率为 $7/8$。若只用这两个信号，达到 $U_d$ 的纯输入态恰有九条射影线。
+::: {.proposition #prop-ou-quantum-depth-queries title="对同一双侧门词作一次与两次量子查询" lean="D5/S3/Quantum/AURICOmega/QuantumDepth/OneCall.physical_positive_depth_one_call D5/S3/Quantum/AURICOmega/QuantumDepth/OneCall.one_call_success D5/S3/Quantum/AURICOmega/QuantumDepth/ResidueLaw.residue_experiment_optimal_probe D5/S3/Quantum/AURICOmega/QuantumDepth/EndpointBound.arbitrary_endpoint_strategy_upper D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallDensities.physicalWordOutput_eq_sharedWordOutput D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallOptimum.physical_two_call_optimal_lines D5/S3/Quantum/AURICOmega/QuantumDepth/TwoCallOptimum.physical_two_call_upper D5/S3/Quantum/AURICOmega/QuantumDepth/OptimalEntanglement.exact_depth_two D5/S3/Quantum/AURICOmega/QuantumDepth/OptimalEntanglement.optimal_pure_input_entanglement"}
+以相同先验判别深度 $1$ 与指定的深度 $d\ge2$。一次查询的最佳猜中率为 $1/2$，即使可配备任意量子参考系也是如此。两次并行查询的最优猜中率为 $U_d=1-(1-p_d)^2/2$，其中 $p_d=(1+2(-1/2)^d)/3$。判别一步与两步时，猜中率为 $7/8$。若只用这两个信号，达到 $U_d$ 的纯输入态恰有九条射影线。 这九条射影线上的态均有四阶 Schmidt 秩。
 :::
 
 ::: {.proof #pf-ou-quantum-depth-queries}
@@ -383,10 +390,10 @@ $(j_2,j_3)$ 的分布趋向全部 $64$ 个地址的均匀分布，$(j_2,j_2)$ �
 
 在两个信号上制备 $\operatorname{vec}(T_{i,i})/2$，其中 $i$ 是一根已知的四元数虚轴。因 $U$ 为实矩阵，$U\otimes U$ 的输出是 $UT_{i,i}U^\top$ 保持相同归一的向量化，其矩阵等于 $T_{aia^{-1},bib^{-1}}$。两根输出轴忽略符号后各为 $i,j,k$ 之一，九个向量两两正交，所以两侧模 $V$ 的剩余类都可无误读出。这已达到前文已知完整端点算子时的上限 $U_d$。
 
-为刻画所有最优输入，取 $16$ 个基矢 $\operatorname{vec}(T_{u,v})/2$，其中 $u,v\in\{1,i,j,k\}$。四个射影轴单位的共轭作用在单侧四个标签上给出四个不同的符号特征标。固定两侧剩余类后，对左右独立均匀的 $V$ 因子取平均便消去这组基中的所有非对角项。剩余类循环置换各自的三个非恒等标签，固定标签 $1$。设输入的基支撑集为 $C$，用 $sC$ 表示剩余类对 $s$ 作用后的像。完整算子在 $E=(C_3\setminus\{0\})^2$ 上判作一步，在其补集上判作较长门词，两处的似然比较均严格。要取得同一成绩，从两类决定分别得到的 $sC$ 的并集就必须不交。含恒等标签的坐标会隐去该侧的剩余类，使两个并集相交。在余下九个胞上，作用自由且传递。若有两个不同的胞被占，其非零位移必须把 $E$ 平移到自身，但两侧的 $C_3\setminus\{0\}$ 都没有非零平移对称。因此最优纯态只占一个轴对胞。相应的九个矩阵都是信号空间的正交算子，各自产生一个最大纠缠的双信号输入。[完整论证与整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/quantum-depth-query.md)
+为刻画所有最优输入，取 $16$ 个基矢 $\operatorname{vec}(T_{u,v})/2$，其中 $u,v\in\{1,i,j,k\}$。四个射影轴单位的共轭作用在单侧四个标签上给出四个不同的符号特征标。固定两侧剩余类后，对左右独立均匀的 $V$ 因子取平均便消去这组基中的所有非对角项。剩余类循环置换各自的三个非恒等标签，固定标签 $1$。设输入的基支撑集为 $C$，用 $sC$ 表示剩余类对 $s$ 作用后的像。完整算子在 $E=(C_3\setminus\{0\})^2$ 上判作一步，在其补集上判作较长门词，两处的似然比较均严格。要取得同一成绩，从两类决定分别得到的 $sC$ 的并集就必须不交。含恒等标签的坐标会隐去该侧的剩余类，使两个并集相交。在余下九个胞上，作用自由且传递。若有两个不同的胞被占，其非零位移必须把 $E$ 平移到自身，但两侧的 $C_3\setminus\{0\}$ 都没有非零平移对称。因此最优纯态只占一个轴对胞。相应的九个矩阵都是信号空间的正交算子，各自产生一个最大纠缠的双信号输入。[完整论证与整数复算](https://github.com/the-omega-institute/trureturing-experiments/blob/448cc098bee4cd2d0d6b2b617d548f8f70d6e5c1/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/quantum-depth-query.md) 完整证明由 Lean 内核检查。
 :::
 
-若装置以概率 $\alpha$ 重放同一门词，其余时候在同一深度独立重抽，则猜中率超出 $1/2$ 的部分为 $\alpha(U_d-1/2)$，因为重抽分支使两个信道独立地完全去极化。若施门后每个信号还以概率 $\eta$ 独立替换为 $I_4/4$，只要迹掉其中一个，输出便与门词深度无关。此时只有同词重放且两信号都保留的分支贡献辨识增益，结果为 $\alpha(1-\eta)^2(U_d-1/2)$。
+若装置以概率 $\alpha$ 重放同一门词，其余时候在同一深度独立重抽，则猜中率超出 $1/2$ 的部分为 $\alpha(U_d-1/2)$，因为重抽分支使两个信道独立地完全去极化。若施门后每个信号还以概率 $\eta$ 独立替换为 $I_4/4$，只要迹掉其中一个，输出便与门词深度无关。此时只有同词重放且两信号都保留的分支贡献辨识增益，结果为 $\alpha(1-\eta)^2(U_d-1/2)$。 交换两个信号并应用共同输出的对称性，可知仅替换第二个信号也得到上述与深度无关的输出。 [独立重抽](lean:D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement.redraw_output) · [替换第一信号](lean:D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement.replace_first_eq_redraw) · [共同输出的交换对称性](lean:D5/S3/Quantum/AURICOmega/QuantumDepth/Replacement.common_output_swap) · [重抽与替换并存时的最优猜中率](lean:D5/S3/Quantum/AURICOmega/QuantumDepth/NoisyOptimum.noisy_two_call_optimum)
 
 [有限零点表与卦门频矩](appendix-g-finite-trigram-channel-moments.md)
 

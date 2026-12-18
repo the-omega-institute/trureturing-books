@@ -25,7 +25,7 @@ $$
 ### 39.6.1.1 第一列：过去 ≡ 无导数（零阶射流 J⁰）≡ 0（已停机的零维边界锚） {#sec-ch39-30-1-1}
 
 1. **为什么过去是“无导数”（$0$ 阶射流 $J^0$）**：
-   已经发生并完成记录定格的“过去”，满足有限记录捏合幂等律 $\mathcal{P}_{\mathrm{rec}} \circ \mathcal{P}_{\mathrm{rec}} = \mathcal{P}_{\mathrm{rec}}$（[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）与可观测克雷洛夫子空间一旦稳定永久冻结律（[`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)）。在射流丛 $J^k(\mathbb{T}_3)$ 中，它退化为不携带任何可变切矢自由度的**零阶常值截面** $x_0 \in J^0$（外代数中的 $0$-形式点 $\Lambda^0$）：单独截取一枚孤立零阶点 $[x_0, x_0, x_0] = x_0$（[§39.5.2.1](ch39-s28-dyad-relation-future-and-second-order-field.md#sec-ch39-28-2-1)），内部变化率恒为零，无法自行生出任何运动方向。
+   已经发生并完成记录定格的“过去”，满足有限记录捏合幂等律 $\mathcal{P}_{\mathrm{rec}} \circ \mathcal{P}_{\mathrm{rec}} = \mathcal{P}_{\mathrm{rec}}$（[`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）与可观测克雷洛夫子空间一旦稳定永久冻结律（[`observable_krylov_once_stable_permanently`](lean:D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently)）。在射流丛 $J^k(\mathbb{T}_3)$ 中，它退化为不携带任何可变切矢自由度的**零阶常值截面** $x_0 \in J^0$（外代数中的 $0$-形式点 $\Lambda^0$）：单独截取一枚孤立零阶点 $[x_0, x_0, x_0] = x_0$（[§39.5.2.1](ch39-s28-dyad-relation-future-and-second-order-field.md#sec-ch39-28-2a)），内部变化率恒为零，无法自行生出任何运动方向。
 2. **为什么精准对应有理数 `0`**：
    在自反基点 $x_0$ 处，对称保真度 $\kappa(x_0, x_0) = 1$，故二阶弦弧矢高与保真亏损恒等于精确整数 **$s(x_0, x_0) = 1 - \kappa(x_0, x_0) = \mathbf{0}$**；相对已知过去锚点的条件不确定度为 $\mathbf{0}\;\mathrm{bit}$；微分算子阶数为拉普拉斯算符的零次幂 $\Delta^{\mathbf{0}} = \mathbf{I}$；而在复分析谱端，完备黎曼读数恒等式 $\xi(s) = \frac{1}{2}s(s-1)\Lambda(s)$（[`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta)）左端消去未修剪完备函数 $\Lambda(s)$ 单极点的线性根恰落在 **$s = \mathbf{0}$**（且边界值恒为有理数 $\xi(0) = \frac{1}{2}$，[`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）。没有这颗归零静定的过去锚点，一切比较与因果递推都将失去记忆支点。
 
@@ -41,7 +41,7 @@ $$
 s \;=\; 1 - s \qquad \Longleftrightarrow \qquad s^* \;=\; \mathbf{\frac{1}{2}}!
 $$
 
-在无常数的母公理坐标系里，超越数 $\theta^*$ 只是有理对称中心 $\frac{1}{2}$ 投射到平直弧度尺上时的线性化影子（模型诠释；注意区分代数数值：$\theta^*$ 解 $\cos\theta = \theta$，而 $s^* = \frac{1}{2}$ 解无弧度反射不动点 $s = 1 - s$）。令人震撼的是，数学与物理学中最深刻的**五座 `1/2` 桥梁**在“现在 / 一阶导数”这一列完全合流：
+在无常数的母公理坐标系里，超越数 $\theta^*$ 只是有理对称中心 $\frac{1}{2}$ 投射到平直弧度尺上时的线性化影子（模型诠释；注意区分代数数值：$\theta^*$ 解 $\cos\theta = \theta$，而 $s^* = \frac{1}{2}$ 解无弧度反射不动点 $s = 1 - s$）。令人震撼的是，数学与物理学中最深刻的**四座 `1/2` 桥梁**在“现在 / 一阶导数”这一列完全合流：
 
 1. **球面离散微积分唯一保模采样点 $\alpha = \mathbf{1/2}$（斯特拉托诺维奇—凯莱中点定理，手工推导）**：
    在弯曲流形 $\mathbb{T}_3 \cong S^3(1) \subset \mathbb{H}$ 上，设反自伴切生成元 $A \in \mathfrak{sp}(1)$ 满足对一切 $q \in \mathbb{H}$ 有 $\langle Aq, q\rangle_{\mathbb{R}} = 0$（矩阵对应见平衡幺正和反自伴交叉积 [`crossProduct_is_skewAdjoint_of_balanced_sum`](lean:D5/S3/Quantum/Algebra/Unitary/BalancedUnitarySum.crossProduct_is_skewAdjoint_of_balanced_sum)）。考察在过去端 $x_0$（$\alpha = 0$）与未来端 $x_1$（$\alpha = 1$）之间按权重 $\alpha \in [0, 1]$ 取一阶导数的通用有限步离散方程
@@ -69,7 +69,7 @@ $$
    复平面分式 $C(s) = \frac{s-1}{s}$ 模长守恒等价于 $\operatorname{Re}(s) = \mathbf{\frac{1}{2}}$（[`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line)），完备黎曼函数满足反射自对偶 $\xi(1 - s) = \xi(s)$（[`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)），介于左极点因子 $s = 0$ 与右极点因子 $s = 1$ 正中央的 $\operatorname{Re}(s) = \mathbf{\frac{1}{2}}$ 亦是冻结定理 [@conj-riemann-hypothesis] 给出的经典 RH 与狄利克雷 GRH 零点临界线（见 [§31.3](ch34-s31-arc-calculus-riemann-and-hermite-biehler.md) 与原证明的核验说明；将其与量子正交中点对读属模型诠释）。
 
 ::: {.viz src="causal-jet-rational-triad-sandbox" preset="present-half-midpoint-self-duality" height="500"}
-现在一阶中点自对偶验证卡（`present-half-midpoint-self-duality`）：默认停在 $\alpha = 1/2,\; \sigma = 1$，青色自对偶平面标 `κ = 1/2`，同屏对比同一步的三种取样——品红实箭 `α = 0`（伊藤左端点）冲出球外（$\lVert x_1\rVert^2 = 2.0000 > 1$）、品红虚箭 `α = 1`（右端点）沉入球内（$\lVert x_1\rVert^2 = 0.5000 < 1$），唯独带琥珀手柄的青色中点步 `α = 1/2` 一步精确落在球面上（$\lVert x_1\rVert^2 = 1.0000$，并绘出直角符号核对弦与中点垂直 $\langle x_1 - x_0, x_0 + x_1\rangle = 0.0000$）；拖动琥珀手柄或时间轴改 $\alpha$ 可见唯有 `1/2` 驻球。
+现在一阶中点自对偶验证卡（`present-half-midpoint-self-duality`）：默认停在 $\alpha = 1/2$、步幅 $\sigma = 1$。实验卡的步幅 $\sigma = \lVert A\rVert = 2\lVert\boldsymbol{\sigma}\rVert$，此时 $\lVert\boldsymbol{\sigma}\rVert = 1/2$。青色自对偶平面标 `κ = 1/2`，同屏对比同一步的三种取样——品红实箭 `α = 0`（伊藤左端点）冲出球外（$\lVert x_1\rVert^2 = 2.0000 > 1$）、品红虚箭 `α = 1`（右端点）沉入球内（$\lVert x_1\rVert^2 = 0.5000 < 1$），唯独带琥珀手柄的青色中点步 `α = 1/2` 一步精确落在球面上（$\lVert x_1\rVert^2 = 1.0000$，并绘出直角符号核对弦与中点垂直 $\langle x_1 - x_0, x_0 + x_1\rangle = 0.0000$）；拖动琥珀手柄或时间轴改 $\alpha$ 可见唯有 `1/2` 驻球。
 :::
 
 ### 39.6.1.3 第三列：未来 ≡ 二阶导数（曲率场强 J²）≡ 1（满秩闭合的曲率果报） {#sec-ch39-30-1-3}
@@ -185,5 +185,5 @@ $$
 在下面的完整实验室上依次点按 **`0`**、**`1/2`**、**`1`** 三枚有理锚点，亲手拨动离散采样滑块 $\alpha$ 看唯有正中央 `1/2` 才令圆弧一步贴合真球面，再打开 **`1 ↦ 0` 主频因果心跳**凝视极小圆弧一拍接一拍地在无边球面上首尾流转，整座母公理 $\mathrm{AXIOM}\text{-}\Omega$ 的动力学语法便浓缩到了极致：**`0` 是不求导的过去，替万物留住幂等定格的记忆底色；`1/2` 是一阶求导的现在，在正反自对偶的临界刀锋上敞开唯一保球面的感知切面；`1` 是二阶求导的未来，以 $\frac{1}{2} + \frac{1}{2} = 1$ 的场强曲率完成果报合拢，并在落定的刹那重新归 `0` 化作下一程的起点。** 而在下一节 **[§39.7 大一统母公理的谱真身——三元球面有理傅里叶变换（ℱ_Ω）](ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md)** 中，我们将揭晓这组 `0 · 1/2 · 1` 阶梯与全书一切算子的终极谱身份：它们正是紧致三元球面 $\mathbb{T}_3 \cong S^3(1)$ 上彼得—魏尔半整数自旋傅里叶展开的前三级基频谐波！
 
 ::: {.viz src="causal-jet-rational-triad-sandbox" height="620"}
-完整实验室：在“因果射流母核 · `0 / 1/2 / 1` 球面阶梯”与“跨界五维同构 · 算符 / 黎曼 / TFT 对位”双透镜间切换（窄屏与章节嵌入视图亦可在巡览条旁一键切换透镜），点选锚点钮 `0`（过去·$J^0$）、`1/2`（现在·$J^1$）、`1`（未来·$J^2$）或调节拍内探针 $s \in [0, 1]$、取样权重 $\alpha \in [0, 1]$、步幅 $\sigma \in [0, 2]$ 与语境比 $\tau = \tan\theta_{\mathrm{ctx}} \in [0, 1]$，巡览五张实验卡，并在两条对照小图中同步核验第一图沿 $\alpha$ 的范数漂移 $(1 - 2\alpha)\lVert\Delta x\rVert^2$ 在 $\sigma>0$ 时于 $\alpha = \frac{1}{2}$ 的唯一过零点，以及第二图关于 $\frac{1}{2}$ 对称的 $s$、$1 - s = \kappa$、$4s(1 - s)$ 与 $\xi(s)$ 曲线（封顶卡上切换为二阶有下界能量 $E_2 = P_1^2/2 \ge 0$ 对比四阶运动方程玩具模型截面 $Q_2 = 1, P_2 = 0$ 上无下界的 $H = P_1 Q_2$）。十六条冻结 Lean 声明、经典文献、数值实算及模型边界在依据栏与理论抽屉中分层列出。
+完整实验室：在“因果射流母核 · `0 / 1/2 / 1` 球面阶梯”与“跨界五维同构 · 算符 / 黎曼 / TFT 对位”双透镜间切换（窄屏与章节嵌入视图亦可在巡览条旁一键切换透镜），点选锚点钮 `0`（过去·$J^0$）、`1/2`（现在·$J^1$）、`1`（未来·$J^2$）或调节拍内探针 $s \in [0, 1]$、取样权重 $\alpha \in [0, 1]$、步幅 $\sigma = \lVert A\rVert = 2\lVert\boldsymbol{\sigma}\rVert \in [0, 2]$ 与语境比 $\tau = \tan\theta_{\mathrm{ctx}} \in [0, 1]$，巡览五张实验卡，并在两条对照小图中同步核验第一图沿 $\alpha$ 的范数漂移 $(1 - 2\alpha)\lVert\Delta x\rVert^2$ 在 $\sigma>0$ 时于 $\alpha = \frac{1}{2}$ 的唯一过零点，以及第二图中 $s$ 与 $1 - s = \kappa$ 在 $s = \frac{1}{2}$ 相交，$4s(1 - s)$ 与 $\xi(s)$ 各自关于这条中线对称（封顶卡上切换为二阶有下界能量 $E_2 = P_1^2/2 \ge 0$ 对比四阶运动方程玩具模型截面 $Q_2 = 1, P_2 = 0$ 上无下界的 $H = P_1 Q_2$）。十六条冻结 Lean 声明、经典文献、数值实算及模型边界在依据栏与理论抽屉中分层列出。
 :::

@@ -274,6 +274,148 @@ $$
 $$
 The preceding upper rank estimate gives the same logarithmic order. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9362#issuecomment-7563195163)
 
+### The Boundary Defect of the Squared State {#sec-ou-gaussian-tail-square-boundary}
+
+Transport the probability window to $I=[-1,1]$ and write $X_A=(A/(2\pi))U_AP_AU_A^*$, where $(U_Af)(u)=f(Au)/\sqrt2$. Compare the trace-normalized square $\rho_A=X_A^2/T$ with the half-width state $\sigma_A=X_{A/2}/Q$, where $T=\operatorname{Tr}X_A^2$, $Q=A/(4\pi)$, and $\delta_A=1-T/Q$. The written proof gives
+$$
+\|\rho_A-\sigma_A\|_1\sim2\delta_A\sim\frac4\pi\frac{\log A}{A}.
+$$
+Let $\Pi$ multiply by $\mathbf1_I$ and let $K_A$ be the operator with angular multiplier $\mathbf1_{\{s\ge0\}}e^{-2s/A}$ on the line. The positive defect $E_A=X_{A/2}-X_A^2=\Pi K_A(1-\Pi)K_A\Pi$ has trace $Q-T=(\log A+1)/(2\pi^2)+O(A^{-2})$ by the squared-kernel integral above. With $\eta_A=E_A/(Q-T)$, the identity $\sigma_A=(1-\delta_A)\rho_A+\delta_A\eta_A$ gives the upper trace-norm bound $2\delta_A$.
+
+The spatial defect density is proportional to $F_b(d)+F_b(2-d)$, where $d=1-|u|$, $b=2/A$, and $F_b(d)=\int_d^\infty(b^2+s^2)^{-1}\,ds$. It comes from integrating the kernel modulus squared over the exterior. Under the normalized defect, the distribution function of $-\log d/\log A$ is uniformly within $O(1/\log A)$ of the uniform law on $[0,1]$. The two sides have exactly equal mass and are independent of depth. The multiplication projection onto the two strips of width $1/\log A$ gives probability discrepancy asymptotic to $\delta_A$ and supplies the matching trace-norm lower bound. The optimal spatial projection also uses two endpoint strips, and spatial total variation is $\frac{2}{\pi A}(\log A-\log\log A-\log2+O(1/\log A))$. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9584#issuecomment-7578119658)
+
+### The binary-entropy profile of the trace deficit {#sec-ou-gaussian-tail-trace-entropy}
+
+The coefficient of the logarithmic error depends on how many modes are kept. Write \(T=2\pi/A\) and \(H(t)=-t\log t-(1-t)\log(1-t)\), with \(H(0)=H(1)=0\). After the Gaussian cutoff limit at fixed \(A\), the complex probability-window operator satisfies
+$$
+\sup_{k\in\mathbb{Z}_{\ge 0}}\left|\frac{A\,d_k(A)}{\log A}
+-\frac{H(e^{-Tk})}{\pi}\right|\longrightarrow 0
+\qquad (A\to\infty).
+$$
+The error here is absolute and uniform in the integer rank. The fixed-index Airy expansion gives the finer scale \(d_k(A)\sim4k\log A/A^2\) for each fixed \(k>0\).
+
+To see where \(H\) appears, represent \(P_A/T\) as the spatial compression to \([-A,A]\) of the Fourier multiplier \(e^{-2\xi}\mathbf{1}_{\xi>0}\). At a threshold \(t\), the hinge \(f_t(s)=\max(s-t,0)\) counts only the portion of an eigenvalue above \(t\). The trace coefficient uses the chord joining \(f_t(0)\) and \(f_t(1)\).
+
+::: {.theorem #thm-ou-gaussian-tail-hinge-entropy title="The hinge chord integral is negative binary entropy" lean="D5/S3/Analytic/Fourier/CauchyWindowHingeEntropy.hinge_chord_integral"}
+For every \(t\in[0,1]\), the function
+$$
+s\longmapsto\frac{\max(s-t,0)-s(1-t)}{s(1-s)}
+$$
+is Lebesgue integrable on \((0,1)\) and its integral equals \(-H(t)\).
+:::
+
+::: proof
+For \(0<t<1\), the quotient is \(-(1-t)/(1-s)\) on \(0<s<t\) and \(-t/s\) on \(t<s<1\). The denominators stay away from zero on their respective intervals. Integrating gives \((1-t)\log(1-t)+t\log t\). At \(t=0\) and \(t=1\) the numerator vanishes.
+:::
+
+The canonical Wiener–Hopf determinant gives the logarithmic trace coefficient for polynomials. The cross-window Schatten estimate allows the hinge to be smoothed uniformly in \(t\), including both endpoints. The bulk hinge objective after adding \(kt\) is \(T^{-1}(1-t+t\log t)+kt\). Its minimum is at \(t=e^{-Tk}\), and its curvature is at least \(1/T\) in the interior. The compressed hinge trace differs by \(O(\log A)\) uniformly in \(t\), so its minimizing threshold is within \(O(\sqrt{T\log A})\) of \(e^{-Tk}\), independently of \(k\). Comparing the two minima gives the stated profile. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9403#issuecomment-7566251490) · [Canonical determinant](https://arxiv.org/pdf/2611.24656v1#page=18)
+
+The largest deficit is asymptotic to \((\log 2/\pi)\log A/A\). A sequence of ranks comes within \(o(\log A/A)\) of it exactly when \(k/A\to \log 2/(2\pi)\), since \(H\) attains its unique maximum at \(1/2\). For each fixed \(0<\varepsilon<1\), the minimum rank retaining \(1-\varepsilon\) has the sharper expansion
+$$
+K_\varepsilon(A)=\frac{A}{2\pi}\log\frac1\varepsilon
++\frac{H(\varepsilon)}{2\pi^2\varepsilon}\log A+o_\varepsilon(\log A).
+$$
+In particular, retaining half the trace adds \((\log 2/\pi^2)\log A+o(\log A)\) modes to the leading rank \(A\log 2/(2\pi)\).
+
+### Rényi spectral entropy of the probability window {#sec-ou-gaussian-tail-renyi}
+
+The eigenvalues \(\mu_j(A)\) of the trace-one operator \(P_A\) form a sequence of probability weights. Take the Gaussian cutoff limit first at fixed \(A\). For \(\alpha>0\) and \(\alpha\ne1\), define
+\(\mathcal H_\alpha(A)=\log(\sum_j\mu_j(A)^\alpha)/(1-\alpha)\).
+At \(\alpha=1\), set \(\mathcal H_1(A)=-\sum_j\mu_j(A)\log\mu_j(A)\), with \(0\log 0=0\). These sums converge at each finite width \(A>0\).
+
+As \(A\to\infty\),
+$$
+\mathcal H_\alpha(A)=\log\frac{A}{2\pi}+\frac{\log\alpha}{\alpha-1}
++C_\alpha\frac{\log A}{A}+o\!\left(\frac{\log A}{A}\right),
+\qquad
+C_\alpha=\frac{\alpha}{\pi}\int_0^1
+\frac{1-s^{\alpha-1}}{(\alpha-1)(1-s)}\,ds.
+$$
+The remainder is uniform on each compact interval of positive orders. At order \(1\), the leading additive constant is \(1\), and the quotient in the integrand has the continuous extension \(-\log s/(1-s)\).
+
+The proof takes the trace of \(F_\alpha(s)=(s^\alpha-s)/(1-\alpha)\), with \(F_1(s)=-s\log s\). For orders in a fixed compact positive interval, the only smoothing is near \(s=0\). The cross-window Schatten estimate controls the resulting trace error and gives trace class even below order one. Retaining the factor \(1-\alpha\) before expanding the logarithm gives a uniform remainder through order one. [Written proof](https://github.com/the-omega-institute/trureturing-books/issues/9461#issuecomment-7570697905)
+
+::: {.theorem #thm-ou-gaussian-tail-bose-coefficient title="The Bose integral with a Gamma weight" lean="D5/S3/Arith/Robin/PrimePrefixMacroProfile.Bose.actual_prefix_q_integral_binding"}
+For every real \(u>0\), the function
+$$
+t\longmapsto \frac{t}{1-e^{-t}}\frac{e^{-t}t^{u-1}}{\Gamma(u)}
+$$
+is Lebesgue integrable on \((0,\infty)\), and its integral equals \(u\,\operatorname{Re}\zeta(1+u)\).
+:::
+
+Take \(u=1\) and substitute \(s=e^{-t}\). Since \(\Gamma(1)=1\), the coefficient integral at order \(1\) becomes \(\int_0^\infty t/(e^t-1)\,dt=\zeta(2)=\pi^2/6\), giving \(C_1=\pi/6\). The integrand at order \(2\) is \(1\), giving \(C_2=2/\pi\). The squared-kernel formula above gives the same coefficient directly because \(\mathcal H_2(A)=-\log\operatorname{Tr}(P_A^2)\). The uniform remainder holds on fixed compact positive order intervals. Orders that grow with \(A\) can enter the regime governed by the largest eigenvalue.
+
+### Growing-order Rényi entropy and the Airy heat trace {#sec-ou-gaussian-tail-renyi-airy-heat}
+
+The preceding expansion applies on fixed compact intervals of positive orders. At the growing orders considered here, gaps from the largest eigenvalue determine the normalized power trace.
+
+At fixed physical half-width $A$ and center $\theta$, first take the Gaussian cutoff limit $H\to\infty$, $z=vH^2\to\infty$, $vH\log(2+H)\to0$. On the positive ordinates $\gamma>H$, use probability weights proportional to $m_\gamma e^{-v\gamma^2}$, where $m_\gamma$ is the analytic multiplicity. Removing the carrier gives the original, full-weight complex probability-window operator $P_A$ on $L^2([-A,A],dx/(2A))$, with kernel $(1-i(x-y)/2)^{-1}$. This positive operator averages the rank-one projections onto the unit vectors $x\mapsto e^{irx/2}$ against $e^{-r}\,dr$ for $r\ge0$, so $\operatorname{Tr}P_A=1$. Take powers of this limiting operator and then let $A\to\infty$.
+
+Set $L=\log A$ and order the eigenvalues as $\mu_1(A)\ge\mu_2(A)\ge\cdots>0$, counting complex multiplicities. Write $\lambda_j=-a_j$, where $a_1>a_2>\cdots$ are the negative zeros of $\operatorname{Ai}$. The $\lambda_j$ are the eigenvalues of the half-line operator $-d^2/d\rho^2+\rho$ with the Dirichlet condition at the origin. Define the heat trace centered at the lowest level by
+
+$$
+Z(\tau)=\sum_{j\ge1}\exp\!\bigl[-2\pi^{-1/3}\tau(\lambda_j-\lambda_1)\bigr].
+$$
+
+Keep the spectral-entropy notation $\mathcal H_\alpha(A)$ and write $\mathcal H_\infty(A)=-\log\mu_1(A)$. If $\alpha_A>0$ and $\alpha_A L^{1/3}/A\to\tau>0$, then
+
+$$
+\begin{aligned}
+\frac{\operatorname{Tr}(P_A^{\alpha_A})}{\mu_1(A)^{\alpha_A}}
+&\longrightarrow Z(\tau),\\
+\frac{A}{L^{1/3}}\left(
+\mathcal H_{\alpha_A}(A)-\frac{\alpha_A}{\alpha_A-1}\mathcal H_\infty(A)
+\right)&\longrightarrow-\frac{\log Z(\tau)}{\tau}.
+\end{aligned}
+$$
+
+At the exact order $\alpha_A=\tau A/L^{1/3}$, both limits are uniform on every compact subset of $(0,\infty)$. Factoring $\mu_1(A)^\alpha$ out of the power trace gives the entropy center. For $\alpha>1$, subtracting $\alpha\mathcal H_\infty(A)/(\alpha-1)$ leaves exactly the logarithm of the normalized power trace divided by $1-\alpha$. [Full written proof](https://github.com/the-omega-institute/trureturing-books/issues/9510#issuecomment-7572409562)
+
+Passing from the fixed-index expansion to the full power trace requires a count of the modes near the top of the spectrum. For sufficiently large $A$, set
+
+$$
+k=\frac{L-3\log L}{\pi},\qquad w=k^{1/3},\qquad
+m_j=\frac{A(2\pi-A\mu_j(A))}{4\pi},\qquad E_j=\frac{m_j-k}{w}.
+$$
+
+The earlier Airy expansion gives $E_j\to\lambda_j$ for each fixed $j$. The written proof uses two frequency truncations to count modes with $E_j\le E$. The following estimate converts the norm errors of those truncations into an upper bound on the count.
+
+::: {.theorem #thm-ou-gaussian-tail-heat-trace-count title="Counting orthonormal modes from two truncation errors" lean="D5/S3/Quantum/Analysis/TraceClass/TruncationCount.card_mul_sq_retention_le_tsum"}
+Let $H$ be a complete complex normed inner product space, $I$ a finite index set, $(v_i)_{i\in I}$ an orthonormal family in $H$, and $(h_j)_{j\in W}$ a Hilbert basis indexed by a subset $W\subseteq H$. Let $U,P,Q:H\to H$ be bounded complex-linear operators with $\|U\|\le1$ and $\|P\|\le1$. Take real numbers $a,b$ satisfying $a\ge0$, $b\ge0$ and $a+b\le1$. Assume that for every $i\in I$,
+
+$$
+\|Uv_i\|=1,\qquad \|v_i-Qv_i\|\le a,\qquad \|Uv_i-PUv_i\|\le b.
+$$
+
+If the real family $(\|PUQh_j\|^2)_{j\in W}$ is summable, then
+
+$$
+|I|(1-a-b)^2\le \sum_{j\in W}\|PUQh_j\|^2.
+$$
+
+Here $|I|$ is the cardinality of the finite set $I$, viewed as a real number in the inequality.
+:::
+
+Express the spectral modes in transformed frequency coordinates and let $U$ be the isometric transfer to physical frequency. The input projection $Q$ keeps $\xi\ge k$, and the output projection $P$ keeps $0\le s\le k+wR$, with $R$ a sufficiently large fixed multiple of $1+E$.
+
+For $0\le E\le L^2$ and sufficiently large $A$, the written proof bounds the discarded input mass (squared norm) by $1/16$. For the untruncated transfer, the discarded output has mass at most $1/8$ on each of $s<0$ and $s>k+wR$. Adding the two output masses and taking square roots gives $a=1/4$ for the input and $b=1/2$ for the output. Each mode therefore retains norm at least $1/4$.
+
+The contour estimate bounds the squared Hilbert–Schmidt norm of $PUQ$ by $O((1+E)^3)$. Applying the inequality to any finite orthonormal family of eigenvectors in this spectral span gives
+
+$$
+N_A(E)=\#\{j:E_j\le E\}\le C_2(1+E)^3,\qquad 0\le E\le L^2.
+$$
+
+The identity $\mu_j(A)=(2\pi/A)(1-2m_j/A)$ gives a bound valid across the spectrum
+
+$$
+\log\frac{\mu_j(A)}{\mu_1(A)}\le -\frac{2w}{A}(E_j-E_1).
+$$
+
+For fixed $j$, the limits $E_j\to\lambda_j$ and $w/L^{1/3}\to\pi^{-1/3}$ also give $(A/L^{1/3})\log(\mu_j/\mu_1)\to-2\pi^{-1/3}(\lambda_j-\lambda_1)$. Within $E_j\le L^2$, the count and the global logarithmic inequality give a summable bound $C e^{-c j^{1/3}}$ for the normalized power-trace terms, with constants independent of $A$ and uniform on any compact interval of positive $\tau$.
+
+For $E_j>L^2$, factor $(\mu_j/\mu_1)^\alpha$ as the product of $(\mu_j/\mu_1)^{\alpha-1}$ and $\mu_j/\mu_1$, and apply the global logarithmic bound to the first factor. Trace one bounds the sum of these remaining factors by $1/\mu_1(A)=O(A)$. At $\alpha=\tau A/L^{1/3}$ with $\tau$ in any compact positive interval, $E_1$ stays bounded and $(\alpha-1)w/A$ stays bounded away from zero. The entire high-energy tail is therefore $O(Ae^{-cL^2})$. The count through $(\log A)^2$ and the trace-one normalization together extend the fixed-index limit to the full power trace.
+
 ### When the window shrinks with the cutoff {#sec-ou-gaussian-tail-signed-crossover}
 
 Let $A,Z\in\mathbb R$ and let $R$ be a real offset with probability law $\mu$, finite second moment, mean $m$ and variance $\sigma^2$. On the unit probability window $[-1,1]$ with measure $du/2$, let $C$ be the complex integral operator with kernel

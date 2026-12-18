@@ -165,6 +165,67 @@ $$
 选一个垂直于 $\vv{u}$ 的单位向量，与 $\vv{u}$ 作适当的单位线性组合，即可实现 $[-1,1]$ 内任意点积。因此 $[0,\lambda]$ 内每个 $t$ 都可实现。由 [@thm-two-pulse-order-geometry]，对每对轴，初态给出的最大弦长平方为 $16t(1-t)$。该二次函数在 $t=1/2$ 前递增，之后递减，故最优参数为 $m$，并得到所述等号条件。完整证明由 Lean 内核检查。
 :::
 
+### 重复两种脉冲次序
+
+将先 $A$ 后 $B$ 重复 $n$ 轮，再与先 $B$ 后 $A$ 重复同样轮数的输出比较。两种提升分别是 $P^n$ 与 $Q^n$。单轮提升有相同的实部
+$$
+a=\cos(\alpha/2)\cos(\beta/2)-(\vv{u}\cdot\vv{v})\sin(\alpha/2)\sin(\beta/2).
+$$
+
+::: {.theorem #thm-repeated-two-pulse-geometry title="任意重复轮数下的布洛赫球尖锐间距" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.repeated_order_geometry D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.repeated_order_phase"}
+若 $a=\pm1$，则 $P=Q=a$，任意轮数的两种输出映射都相同。若 $-1<a<1$，记 $\theta=\arccos a$、$\gamma=t/(1-a^2)$。重复 $n$ 轮后，对单位初态取到的最大弦长平方为
+$$
+F_n=16\tau_n(1-\tau_n),\qquad \tau_n=\gamma\sin^2(n\theta),\qquad 0\le\gamma\le1.
+$$
+任一垂直于 $\overline{P^n}Q^n$ 虚部的单位初态都达到这个值。
+:::
+
+::: proof
+$P$ 与 $Q$ 的虚部长度同为 $\sin\theta$，并且 $4t=\norm{Q-P}^2$。因此 $\gamma$ 是两个单位虚部方向之间半弦的长度平方。四元数幂公式将各自的虚部乘上 $\sin(n\theta)/\sin\theta$，所以 $\norm{Q^n-P^n}^2=4\tau_n$，相对提升的实部为 $1-2\tau_n$。由 [@thm-two-pulse-order-geometry] 的交换子计算得到尖锐弦长界。
+:::
+
+::: {.theorem #thm-repeated-two-pulse-horizons title="重复脉冲的重合轮数与取值范围" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.phase_amplitude_eq_one_iff D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.rational_agreement_horizons D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.rational_maximal_chord_range D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_agreement_iff D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_maximal_chord_closure D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_maximal_chord_attainment"}
+第 $n$ 轮后，任意初态的两种输出都相同，当且仅当 $\tau_n\in\{0,1\}$。若 $\gamma=0$，任意轮数都满足，首次正轮数重合出现在第一轮。若 $0<\gamma<1$，条件是 $n\theta$ 为 $\pi$ 的整数倍。若 $\gamma=1$，条件变为 $n\theta$ 是 $\pi/2$ 的整数倍。振幅为一时，两个单轮提升的虚部方向相反。在脉冲模型中，这等价于两次脉冲都绕互不平行的轴转半圈。
+
+若 $\theta/\pi=p/q$ 为最简分数，则令 $\tau_n$ 取遍 $\gamma\sin^2(j\pi/q)$，其中 $j=0,\ldots,q-1$，即可得到 $F_n$ 的全部取值。模 $q$ 乘以 $p$ 会置换这些剩余类。当 $\gamma>0$ 时，若 $\gamma<1$，首次在第 $q$ 轮后全体重合。若 $\gamma=1$，首次在第 $q/\gcd(q,2)$ 轮后全体重合。
+
+若 $\theta/\pi$ 无理，则相位在模 $\pi$ 的圆周上稠密。由连续性，最大弦长平方随轮数变化的取值闭包为 $[0,16m(1-m)]$，其中 $m=\min(\gamma,1/2)$。当 $\gamma>0$ 时，每个正轮数的最大值都为正。若 $0<\gamma\le1/2$，达到上端点需要 $\sin^2(n\theta)=1$，这会使 $\theta/\pi$ 成为有理数。若 $1/2<\gamma<1$，达到上端点的充要条件是 $\sin^2(n\theta)=1/(2\gamma)$，且至多发生一次。若 $\gamma=1$，取等要求 $n\theta$ 是 $\pi/4$ 的奇数倍，所以也无法达到上端点。
+:::
+
+::: proof
+半转条件来自提升的几何。两虚部之和是下式的两倍
+$$
+\cos(\beta/2)\sin(\alpha/2)\vv{u}+\cos(\alpha/2)\sin(\beta/2)\vv{v}.
+$$
+当 $\gamma=1$ 时，两个正弦因子非零，转轴线性无关，因此两个余弦因子都为零。
+
+弦长公式在 $\tau_n=0$ 或 $1$ 时为零。振幅为正时，第一个根要求 $n\theta$ 是 $\pi$ 的整数倍。第二个根要求振幅为一，且 $n\theta$ 为 $\pi/2$ 的奇数倍。最简有理相位的轨道遍历分母对应的整张网格。无理相位的稠密轨道经连续函数 $\sin^2$ 映入 $[0,1]$，且像仍然稠密。二次式 $16\tau(1-\tau)$ 在 $[0,\gamma]$ 的唯一最大点是 $m$。正振幅下，两个不同轮数若都达到上端点，它们的和或差乘以 $\theta$ 必为 $\pi$ 的整数倍。
+:::
+
+本节的两次正交四分之一转满足 $a=1/2$、$\gamma=1/3$。从零轮起，最大弦长平方按 $0,3,3$ 循环。取 $\alpha=\beta=\pi$ 及 $\vv{u}\cdot\vv{v}=-1/\sqrt2$，则 $\theta=\pi/4$、$\gamma=1$。第一轮存在弦长平方为 $4$ 的初态。第二轮的两个提升互为相反数，每个初态的两种输出都重合。
+
+轮数未知时，也可以在实验开始前选定初态。写 $P=a+\vv{p}$、$Q=a+\vv{q}$，其中 $\vv{p},\vv{q}$ 为两个提升的虚部。每个轮数的取等条件都是一个过原点的正交约束。把这些约束合在一起，就能判定同一个探针何时在每轮都最优。
+
+::: {.theorem #thm-repeated-two-pulse-common-probe title="两轮判定共用最优探针" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_iff D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_classification"}
+一个单位纯探针在每个轮数都达到该轮的最大弦长，当且仅当它在第 $1$ 和第 $2$ 轮都达到最大值。等价地，它同时垂直于 $a(\vv{q}-\vv{p})$ 和 $\vv{p}\times\vv{q}$。
+
+若 $\vv{p}=\vv{q}$，或 $a=0$ 且 $\vv{p}=-\vv{q}$，所有单位探针都满足条件。其余情形中，若 $a=0$ 或 $\vv{p}\times\vv{q}=0$，满足条件的探针形成垂直于第一轮法向的大圆，只需第一轮。若 $a$ 和 $\vv{p}\times\vv{q}$ 都非零，满足条件的探针恰为 $\vv{p}+\vv{q}$ 方向上的两个对跖点，任一单独轮次都不足以判定。
+:::
+
+::: {.proof #pf-repeated-two-pulse-common-probe}
+将两种提升的幂写成 $c_n+s_n\vv{p}$ 和 $c_n+s_n\vv{q}$。相对提升的虚部是 $c_ns_n(\vv{q}-\vv{p})-s_n^2(\vv{p}\times\vv{q})$。第二轮的法向减去第一轮法向的 $4a^2$ 倍，给出 $-2a(\vv{q}-\vv{p})$，再用第一轮即可恢复叉积约束。两虚部等长，所以其和同时垂直于差与叉积。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #thm-repeated-two-pulse-universal-rounds title="唯一通用的两轮选择" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.universally_certifying_pair_iff"}
+给定两个非负整数轮数 $m<n$。在第 $m$ 和第 $n$ 轮取等能推出每轮取等，这一蕴含对所有允许的脉冲和单位纯探针都成立，当且仅当 $m=1$ 且 $n=2$。
+:::
+
+::: {.proof #pf-repeated-two-pulse-universal-rounds}
+当 $a$ 和 $\vv{p}\times\vv{q}$ 非零时，[两轮判据](lean:D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.pair_certifies_iff)表明，两轮法向恰在 $P^m$、$P^n$ 和 $P^{n-m}$ 的虚部都非零时恢复两个约束。对任意 $n\ge3$，可选用正交轴与相同的脉冲面积，使 $a=\cos(\pi/n)$，且两个约束仍独立。此时 $P^n=-1$，第 $n$ 轮的所有探针都取等。第零轮同样对所有探针取等。完整证明由 Lean 内核检查。
+:::
+
+本节的两次正交四分之一转因此有一对可以预先选定的共用探针，方向为 $\pm(\vv{e}_1+\vv{e}_2)/\sqrt{2}$。
+
 为了在严格的数学分析层面刻画三段有序脉冲积分核与理想三矩阵乘积迹 $\Tr(ABC)$ 之间的定量偏差，Lean 模块 `OrderedThreePulseTrace` 针对有限指标集 $I$ 上的任意复方阵 $X \in M_I(\mathbb{C})$ 与实步长参数 $s \in \mathbb{R}$，定义了积分脉冲核 `pulse0`：
 
 $$

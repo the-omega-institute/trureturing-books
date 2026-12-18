@@ -121,7 +121,7 @@ class FilemapTests(unittest.TestCase):
             image = "ghcr.io/example/book@sha256:" + "a" * 64
             pin.write_text(image + "\n")
             with patch.object(check.subprocess, "run") as run:
-                check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library", ["./tbook", "test"])
+                check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library", ["./tbook", "test"], prepare_publishing=True)
                 calls = [invocation.args[0] for invocation in run.call_args_list]
                 self.assertEqual(calls[1][-1], f"{'b' * 40}:refs/heads/base")
                 self.assertEqual(calls[2][-1], f"{'c' * 40}:refs/heads/book")
@@ -134,7 +134,7 @@ class FilemapTests(unittest.TestCase):
                 self.assertEqual(argv[-4:], ["c" * 40, "https://github.com/owner/library.git", "./tbook", "test"])
                 self.assertIn('git remote set-url origin "$2"', argv[argv.index("-c") + 1])
                 with self.assertRaisesRegex(ValueError, "public GitHub"):
-                    check.fixed_book_command(root, "b" * 40, "c" * 40, "token@example.com/owner/library", ["node"])
+                    check.fixed_book_command(root, "b" * 40, "c" * 40, "token@example.com/owner/library", ["node"], prepare_publishing=True)
                 self.assertEqual(argv.count("--volume"), 1)
                 self.assertTrue(argv[argv.index("--volume") + 1].endswith("/source.git:/source:ro"))
                 self.assertNotIn(str(root), " ".join(argv))
@@ -145,8 +145,17 @@ class FilemapTests(unittest.TestCase):
                 self.assertTrue(all(entry.kwargs["check"] for entry in run.call_args_list))
                 pin.write_text("ghcr.io/example/book:latest")
                 with self.assertRaisesRegex(ValueError, "pinned by SHA-256"):
-                    check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library", ["./tbook", "test"])
+                    check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library", ["./tbook", "test"], prepare_publishing=True)
                 self.assertEqual(run.call_count, 4)
+                self.assertIn('/container/prepare.py', argv[argv.index("-c") + 1])
+                pin.write_text(image + "\n")
+                check.fixed_book_command(root, "b" * 40, "c" * 40, "owner/library",
+                                         ["./tbook", "template", "list", "--json"], prepare_publishing=False)
+                inspect = run.call_args.args[0]
+                script = inspect[inspect.index("-c") + 1]
+                self.assertIn('git rev-parse HEAD', script)
+                self.assertNotIn('/container/prepare.py', script)
+                self.assertEqual(inspect[-4:], ["./tbook", "template", "list", "--json"])
 
     def test_registered_actions_restore_the_repository_used_for_template_checks(self):
         base, head = "a" * 40, "b" * 40
@@ -162,6 +171,7 @@ class FilemapTests(unittest.TestCase):
                                                     "--book-action", "inspect"]),
                   patch.object(check.os, "chdir")):
                 check.main()
+                self.assertFalse(command.call_args.kwargs["prepare_publishing"])
                 args = command.call_args.args
                 self.assertEqual(args[:4], (check.ROOT, base, head, repo))
                 self.assertEqual(args[4][-4:], ["./tbook", "template", "list", "--json"])
@@ -236,7 +246,7 @@ class FilemapTests(unittest.TestCase):
                         self.assertIn(f"{base}..{merge}", output.call_args.args[0])
                         self.assertIn("Check", output.call_args.args[0])
                     else:
-                        command.assert_called_once_with(root, base, merge, repo, ["./tbook", "test", "--base", base])
+                        command.assert_called_once_with(root, base, merge, repo, ["./tbook", "test", "--base", base], prepare_publishing=True)
 
             for reported_merge in (merge, None, "d" * 40):
                 pr["merge_commit_sha"] = reported_merge
@@ -521,6 +531,51 @@ class FilemapTests(unittest.TestCase):
 
 
 class AcceptanceTests(unittest.TestCase):
+    def test_covering_pages_can_recover_only_a_failed_deploy_after_successful_assembly(self):
+        repo, landed, deployed = "owner/books", "a" * 40, "b" * 40
+        host = json.dumps({"repository": repo, "base": "main", "required_checks": []})
+        pr = {"merged": True, "base": {"ref": "main", "repo": {"full_name": repo}},
+              "merge_commit_sha": landed, "html_url": "pr", "head": {"sha": "c" * 40}}
+        original = {"id": 10, "run_attempt": 2, "status": "completed", "conclusion": "failure",
+                    "html_url": "original"}
+
+        def job(name, conclusion, failing_step=None):
+            steps = [] if failing_step is None else [
+                {"name": failing_step, "status": "completed", "conclusion": "failure"}]
+            return {"name": name, "head_sha": landed, "status": "completed",
+                    "conclusion": conclusion, "steps": steps}
+
+        good_jobs = [job("Build the site", "success"),
+                     job("Deploy", "failure", "Deploy to GitHub Pages"),
+                     job("Confirm deployment coverage", "failure", "Require planned assembly and deployment")]
+        cases = [(good_jobs, True),
+                 ([job("Build the site", "failure", "Build everything"), *good_jobs[1:]], False),
+                 ([good_jobs[0], job("Deploy", "failure", "Recheck the live revision"), good_jobs[2]], False),
+                 ([*good_jobs, job("Prepare publication films (1)", "failure", "Build films")], False)]
+        for jobs, recover in cases:
+            with (self.subTest(jobs=jobs), patch.object(accept.Path, "read_text", return_value=host),
+                  patch.object(accept.sys, "argv", ["harness-accept", "--pr", "7", "--pages-sha", deployed]),
+                  patch.object(accept, "gh_json", return_value=pr),
+                  patch.object(accept, "push_run", return_value=original),
+                  patch.object(accept.subprocess, "check_output", return_value=json.dumps([{"jobs": jobs}])) as gh,
+                  patch.object(accept, "verify_covering_tree") as tree,
+                  patch.object(accept, "verify_run", return_value="success") as verify,
+                  patch("builtins.print") as printed):
+                if recover:
+                    accept.main()
+                    tree.assert_called_once_with(landed, deployed, release=False)
+                    verify.assert_called_once_with(repo, "main", deployed, "pages.yml", "Deploy",
+                                                   "Deploy to GitHub Pages", coverage=True, run_id=None)
+                    self.assertEqual(json.loads(printed.call_args.args[0])["original_pages"],
+                                     {"url": "original", "conclusion": "failure"})
+                else:
+                    with self.assertRaisesRegex(ValueError, "original Pages run is completed/failure"):
+                        accept.main()
+                    tree.assert_not_called()
+                    verify.assert_not_called()
+                gh.assert_called_once_with(["gh", "api", "--paginate", "--slurp",
+                                            "repos/owner/books/actions/runs/10/attempts/2/jobs?per_page=100"])
+
     def test_pr_acceptance_checks_deployment_and_registered_native_jobs(self):
         repo, sha = "owner/books", "a" * 40
         pr = {"merged": True, "base": {"ref": "main", "repo": {"full_name": repo}},
@@ -539,6 +594,56 @@ class AcceptanceTests(unittest.TestCase):
                     accept.main()
                 verify.assert_called_once_with(repo, "main", sha, "file-checks.yml", "check",
                                                "Require native result and assigned shard jobs")
+
+    def test_selected_pages_run_keeps_canceled_same_commit_push_in_receipt(self):
+        repo, sha = "owner/books", "a" * 40
+        host = json.dumps({"repository": repo, "base": "main", "required_checks": ["check"]})
+        pr = {"merged": True, "base": {"ref": "main", "repo": {"full_name": repo}},
+              "merge_commit_sha": sha, "html_url": "pr", "head": {"sha": "b" * 40}}
+        original = {"html_url": "original-page", "conclusion": "cancelled"}
+        with (patch.object(accept.Path, "read_text", return_value=host),
+              patch.object(accept.sys, "argv", ["harness-accept", "--pr", "7", "--pages-run", "321"]),
+              patch.object(accept, "gh_json", return_value=pr),
+              patch.object(accept, "push_run", return_value=original) as push,
+              patch.object(accept, "verify_run", side_effect=["file-check", "deployed"]) as verify,
+              patch("builtins.print") as output):
+            accept.main()
+        push.assert_called_once_with(repo, "main", sha, "pages.yml")
+        verify.assert_called_with(repo, "main", sha, "pages.yml", "Deploy", "Deploy to GitHub Pages",
+                                  coverage=False, run_id=321)
+        receipt = json.loads(output.call_args.args[0])
+        self.assertEqual(receipt["original_pages"], {"url": "original-page", "conclusion": "cancelled"})
+        self.assertEqual((receipt["file_checks"], receipt["pages"]), ("file-check", "deployed"))
+
+    def test_explicit_pages_run_checks_the_returned_run_and_its_exact_attempt(self):
+        repo, sha = "owner/books", "a" * 40
+        run = {"id": 321, "run_attempt": 2, "head_sha": sha, "event": "schedule",
+               "html_url": "https://github.com/owner/books/actions/runs/321"}
+        jobs = [{"name": "Deploy", "conclusion": "success"}]
+        with (patch.object(accept, "gh_json", return_value=run) as read,
+              patch.object(accept, "judge") as judge,
+              patch.object(accept.subprocess, "check_output",
+                           return_value=json.dumps([{"jobs": jobs}]).encode()) as command):
+            result = accept.verify_run(repo, "main", sha, "pages.yml", "Deploy",
+                                       "Deploy to GitHub Pages", run_id=321)
+            self.assertEqual(result, run["html_url"] + "/attempts/2")
+            read.assert_called_once_with(f"repos/{repo}/actions/runs/321")
+            command.assert_called_once_with(["gh", "api", "--paginate", "--slurp",
+                                             f"repos/{repo}/actions/runs/321/attempts/2/jobs?per_page=100"])
+            self.assertEqual(judge.call_args_list, [
+                call("template-run-v1", dict(repository=repo, branch="main", sha=sha,
+                                             workflow="pages.yml", run=run)),
+                call("template-acceptance-v1", dict(sha=sha, jobs=jobs, required_jobs=["Deploy"],
+                                                    step="Deploy to GitHub Pages")),
+            ])
+            judge.reset_mock()
+            command.reset_mock()
+            read.return_value = dict(run, id=322)
+            with self.assertRaisesRegex(ValueError, "different run"):
+                accept.verify_run(repo, "main", sha, "pages.yml", "Deploy",
+                                  "Deploy to GitHub Pages", run_id=321)
+            judge.assert_not_called()
+            command.assert_not_called()
 
     def test_wrong_installed_version_stops_before_release_lookup(self):
         with patch.object(accept, "file_at", return_value=b'[template]\nrepo="test/books"\nversion="1.0.0"'):
@@ -596,6 +701,339 @@ class AcceptanceTests(unittest.TestCase):
             verify(merged.replace("Before.", "Also edited."), live)
         with self.assertRaisesRegex(ValueError, path):
             verify(merged, live, release=True)
+
+    def test_covering_pages_preserves_exact_chapter_paragraph_edits(self):
+        prior = ("# Chapter\n\nOpening context.\n\nFollowing context.\n\n"
+                 "Older conclusion.\n\nClosing context.\n\n## Other section\n\nEarlier text.\n")
+        merged = prior.replace(
+            "Opening context.\n\n",
+            "Opening context.\n\nFirst finding.\n\n第二项结果。\n\nThird finding.\n\n"
+        ).replace("Older conclusion.", "Revised conclusion.")
+        live = merged.replace("Earlier text.", "Later text.").replace(
+            "# Chapter\n\n", "# Chapter\n\nNew introduction.\n\n")
+        self.assertTrue(accept.covers_prose_edits(prior, merged, live))
+        for bad in (
+            live.replace("第二项结果。\n\n", ""),
+            live.replace("Revised conclusion.", "Older conclusion."),
+            live.replace("First finding.", "Changed finding."),
+            live + "\nFirst finding.\n",
+            live.replace("Opening context.", "Changed context."),
+            live.replace("First finding.\n\n第二项结果。", "第二项结果。\n\nFirst finding."),
+            live.replace("# Chapter", "# Different chapter"),
+            "~~~markdown\n" + live + "~~~\n",
+            "<!--\n" + live + "-->\n",
+            "<div hidden>\n\n" + live + "\n</div>\n",
+        ):
+            with self.subTest(deployed=bad):
+                self.assertFalse(accept.covers_prose_edits(prior, merged, bad))
+        self.assertFalse(accept.covers_prose_edits(prior, prior, live))
+
+    def test_covering_pages_retains_prose_after_adjacent_insertions(self):
+        prior = "## Heading\n\nBefore.\n\nAfter.\n\nOther.\n"
+        merged = prior.replace("After.", "Landed.\n\nAfter.")
+        live = merged.replace("After.", "Later.\n\nAfter.")
+        self.assertTrue(accept.covers_prose_edits(prior, merged, live))
+        subsection = live.replace("After.", "### New subsection {#new-subsection}\n\nAfter.")
+        self.assertTrue(accept.covers_prose_edits(prior, merged, subsection))
+        for bad in (
+            live.replace("Landed.", "Altered."),
+            live.replace("Landed.\n\n", ""),
+            live.replace("Landed.", "Landed.\n\nLanded."),
+            live.replace("Before.\n\nLanded.", "Landed.\n\nBefore."),
+            live.replace("Later.", "## Another section\n\nLater."),
+            live.replace("Later.", "~~~text\nLater.\n~~~"),
+            live.replace("Later.", "Later. <span id=\"other\">Opaque HTML.</span>"),
+            live.replace("Landed.\n\nLater.", "Landed.\nLater."),
+            subsection.replace("After.\n\n", "## Different section\n\nAfter.\n\n"),
+        ):
+            with self.subTest(deployed=bad):
+                self.assertFalse(accept.covers_prose_edits(prior, merged, bad))
+
+    def test_covering_pages_retains_prose_before_the_next_explicit_heading(self):
+        prior = ("# Appendix {#appendix}\n\n"
+                 "## Previous section {#previous}\n\nOld context.\n\n"
+                 "## Results {#results}\n\nBefore.\n\n"
+                 "## Next section {#next}\n\nAfter.\n")
+        merged = prior.replace("## Next section", "Landed.\n\n## Next section")
+        live = merged.replace("## Next section", "Later.\n\n## Next section")
+        self.assertTrue(accept.covers_prose_edits(prior, merged, live))
+        for bad in (
+            live.replace("{#results}", "{#different}"),
+            live.replace("{#next}", "{#different}"),
+            live.replace("{#next}", "{#results}"),
+            live.replace("{#previous}", "{#results}"),
+            live.replace("## Previous section {#previous}", "## Next"),
+            live.replace("{#results}", "{#results .class}"),
+            live.replace("{#results}", "{#other #results}"),
+            live.replace("## Previous section {#previous}", "## Results\n\n## Results").replace(
+                "{#results}", "{#results-1}"
+            ),
+            live.replace("Old context.", 'Old context. <span id="results">Duplicate.</span>'),
+            live.replace("Landed.\n\n", "").replace("After.", "Landed.\n\nAfter."),
+        ):
+            with self.subTest(deployed=bad):
+                self.assertFalse(accept.covers_prose_edits(prior, merged, bad))
+
+    def test_covering_pages_keeps_prose_under_the_same_setext_heading(self):
+        landed, deployed = "a" * 40, "b" * 40
+        path = "books/example/zh/chapter.md"
+        block = "Left anchor.\n\nNew claim.\n\nRight anchor.\n\n"
+
+        for positive, negative, newline, unambiguous in (
+            ("Positive results\n---", "Negative results\n---", "\n", True),
+            ("Positive results\n---", "Negative results\n---", "\r\n", True),
+            ("Positive results\n  ---  ", "  ## Negative results", "\n", True),
+            ("Positive results\n===\n\n## Results", "Negative results\n===\n\n## Results", "\n", True),
+            ("Positive\nresults\n---", "Negative\nresults\n---", "\n", False),
+            ("Results\n---", "Results\n---", "\n", False),
+        ):
+            merged = f"# Chapter\n\n{positive}\n\n{block}Other text.\n\n{negative}\n\nEarlier text.\n"
+            prior = merged.replace("New claim.", "Old claim.")
+            moved = merged.replace(block, "").replace("Earlier text.", block + "Earlier text.")
+            unrelated = merged.replace("Earlier text.", "Later text.")
+
+            def verify(covering, *, release=False):
+                with (patch.object(accept.subprocess, "run", return_value=SimpleNamespace(returncode=0)),
+                      patch.object(accept.subprocess, "check_output", side_effect=[
+                          f"{path}\0".encode(), f"{path}\0".encode(),
+                          *(text.replace("\n", newline).encode() for text in (prior, merged, covering)),
+                      ])):
+                    accept.verify_covering_tree(landed, deployed, release=release)
+
+            with self.subTest(positive=positive, negative=negative, newline=newline, edit="move"):
+                with self.assertRaisesRegex(ValueError, path):
+                    verify(moved)
+            if unambiguous:
+                with self.subTest(positive=positive, negative=negative, newline=newline, edit="unrelated"):
+                    verify(unrelated)
+                    with self.assertRaisesRegex(ValueError, path):
+                        verify(unrelated, release=True)
+
+    def test_covering_pages_respects_rendered_section_boundaries(self):
+        landed, deployed = "a" * 40, "b" * 40
+        path = "books/example/zh/chapter.md"
+        block = "Left anchor.\n\nNew claim.\n\nRight anchor.\n\n"
+        fixtures = [
+            ("list_top_level",
+             "# Positive\n\n- Note.\n\n  Shared label\n  ===\n\n{block}Other text.\n\n# Negative\n\nLater text.\n",
+             "# Positive\n\nOther text.\n\n# Negative\n\n- Note.\n\n  Shared label\n  ===\n\n{block}Later text.\n",
+             False),
+            ("repeated_sections",
+             "# Chapter\n\n Results\n---\n\n{block}First section text.\n\nResults\n---\n\nSecond section text.\n",
+             "# Chapter\n\nResults\n---\n\nFirst section text.\n\n Results\n---\n\n{block}Second section text.\n",
+             False),
+            ("thematic_break",
+             "# Chapter\n\n- Note.\n---\n\n{block}Other text.\n\n## Negative\n\nEarlier text.\n",
+             "# Chapter\n\n- Note.\n---\n\n{block}Other text.\n\n## Negative\n\nLater text.\n",
+             True),
+        ]
+        _, merged, live, covers = fixtures[1]
+        fixtures.append(("repeated_sections_mixed_atx_setext", merged.replace(" Results\n---", "## Results"),
+                         live.replace(" Results\n---", "## Results"), covers))
+        _, merged, _, _ = fixtures[0]
+        fixtures.append(("list_heading_retains_outer_section", merged,
+                         merged.replace("Later text.", "Unrelated change."), True))
+        fixtures.extend([
+            ("same_rendered_title_with_entity",
+             "# Chapter\n\n## Résultats\n\n{block}First section text.\n\n## R&eacute;sultats\n\nSecond section text.\n",
+             "# Chapter\n\n## R&eacute;sultats\n\nFirst section text.\n\n## Résultats\n\n{block}Second section text.\n",
+             False),
+            ("thematic_break_after_link_definition",
+             "# Chapter\n\n## Positive\n\n[note]: https://example.org\n---\n\n{block}Other text.\n\n## Negative\n\nLater text.\n",
+             "# Chapter\n\n## Positive\n\nOther text.\n\n## Negative\n\n[note]: https://example.org\n---\n\n{block}Later text.\n",
+             False),
+        ])
+        _, merged, _, _ = fixtures[-1]
+        unrelated = merged.replace("Later text.", "Unrelated change.")
+        fixtures.append(("link_definition_break_retains_section", merged, unrelated, True))
+        fixtures.append(("unique_rendered_entity_title", merged.replace("Positive", "R&eacute;sultats"),
+                         unrelated.replace("Positive", "R&eacute;sultats"), True))
+        fixtures.append(("unmodelled_inline_heading", merged.replace("Positive", "Positive *results*"),
+                         unrelated.replace("Positive", "Positive *results*"), False))
+        definition = '[note]: https://example.org "Multi\nline title"'
+        fixtures.append(("unmodelled_link_definition", merged.replace("[note]: https://example.org", definition),
+                         unrelated.replace("[note]: https://example.org", definition), False))
+        # mdBook 0.5.4 drops smart dashes, ellipses and quotes from automatic ids.
+        # In particular, every run of two or more literal hyphens becomes Unicode
+        # dashes, whereas a single ASCII hyphen remains part of the id.
+        collisions = [
+            ("same_rendered_title_with_smart_punctuation", "## Results --- follow-up",
+             "## Results &mdash; follow-up"),
+            ("smart_en_dash", "## Results -- follow-up", "Results &ndash; follow-up\n---"),
+            ("smart_dash_without_spaces", "## Follow---up", "## Followup"),
+            ("smart_ellipsis", "## Results ... follow-up", "## Results &hellip; follow-up"),
+            ("smart_double_quotes", '## Results "positive"', "## Results &ldquo;positive&rdquo;"),
+            ("smart_single_quotes", "## Results 'positive'", "## Results &lsquo;positive&rsquo;"),
+            ("smart_apostrophe", "## Author's results", "## Author&rsquo;s results"),
+        ]
+        # All residue classes of pulldown-cmark's long dash runs.
+        collisions.extend((f"smart_dash_run_{count}", f"## Results {'-' * count} follow-up",
+                           "## Results — follow-up") for count in range(4, 10))
+        for name, first, second in collisions:
+            fixtures.append((name,
+                             f"# Chapter\n\n{first}\n\n{{block}}First section text.\n\n{second}\n\nSecond section text.\n",
+                             f"# Chapter\n\n{second}\n\nFirst section text.\n\n{first}\n\n{{block}}Second section text.\n",
+                             False))
+        for name, heading, other, covers in (
+            ("single_hyphen_remains_distinct", "Results - follow-up", "Results -- follow-up", True),
+            ("unique_smart_dash_title", "Results --- follow-up", "Other results", True),
+            ("unique_smart_quotes_ellipsis", 'Results "positive" ...', "Other results", True),
+            ("smart_dash_next_to_entity", "Results --&mdash;- follow-up", "Results -- follow-up", True),
+            ("escaped_dash_requires_exact", r"Results \--- follow-up", "Other results", False),
+            ("numeric_dash_entity_requires_exact", "Results &#45;&#45; follow-up", "Other results", False),
+            ("code_dash_requires_exact", "Results `---` follow-up", "Other results", False),
+        ):
+            merged = f"# Chapter\n\n## {heading}\n\n{{block}}First section text.\n\n## {other}\n\nSecond section text.\n"
+            fixtures.append((name, merged, merged.replace("Second section text.", "Unrelated change."), covers))
+        merged = ("# Chapter\n\n## Positive\n\n{block}First section text.\n\n"
+                  "## Results --- follow-up\n\nOther text.\n\n## Results &mdash; follow-up\n\nLater text.\n")
+        fixtures.append(("unrelated_smart_dash_duplicates", merged,
+                         merged.replace("Later text.", "Unrelated change."), True))
+        for name, merged_template, live_template, covers in fixtures:
+            merged, live = (template.format(block=block) for template in (merged_template, live_template))
+            prior = merged.replace("New claim.", "Old claim.")
+
+            def verify(*, release=False, exact=False):
+                reads = {
+                    ("git", "diff", "--no-renames", "--name-only", "-z", landed + "^1", landed, "--"): f"{path}\0",
+                    ("git", "diff", "--no-renames", "--name-only", "-z", landed, deployed, "--"):
+                        "" if exact else f"{path}\0",
+                    ("git", "show", f"{landed}^1:{path}"): prior,
+                    ("git", "show", f"{landed}:{path}"): merged,
+                    ("git", "show", f"{deployed}:{path}"): merged if exact else live,
+                }
+                with (patch.object(accept.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as ancestry,
+                      patch.object(accept.subprocess, "check_output",
+                                   side_effect=lambda argv: reads[tuple(argv)].encode()) as git_read):
+                    try:
+                        accept.verify_covering_tree(landed, deployed, release=release)
+                    finally:
+                        ancestry.assert_called_once_with(["git", "merge-base", "--is-ancestor", landed, deployed])
+                        if release or exact:
+                            self.assertEqual(git_read.call_args_list, [
+                                call(list(args)) for args in reads if args[1] == "diff"
+                            ])
+
+            with self.subTest(fixture=name, release=False):
+                if covers:
+                    verify()
+                else:
+                    with self.assertRaisesRegex(ValueError, path):
+                        verify()
+            with self.subTest(fixture=name, release=True):
+                with self.assertRaisesRegex(ValueError, path):
+                    verify(release=True)
+            with self.subTest(fixture=name, exact=True):
+                verify(exact=True)
+
+    def test_covering_chapter_retains_a_citation_and_its_rewritten_proof_together(self):
+        path = "books/example/en/chapter.md"
+        prefix = "# Chapter\n\nAn earlier paragraph.\n\n"
+        suffix = "## Next section\n\nA later paragraph.\n"
+        before = prefix + (
+            '::: {.theorem #one status="written-proof" proof="pf-one" request="https://example.org/1"}\n'
+            "The conclusion.\n:::\n\n"
+            "::: {.proof #pf-one}\nThe original derivation.\n:::\n\n"
+        ) + suffix
+        landed = prefix + (
+            '::: {.theorem #one lean="D5/Example.one"}\n'
+            "The conclusion.\n:::\n\n"
+            "::: {.proof #pf-one}\nA short outline.\n:::\n\n"
+            "The original derivation, with a corrected cross-reference.\n\n"
+        ) + suffix
+        deployed = (landed.replace("An earlier paragraph.", "An updated paragraph.")
+                    .replace("A later paragraph.", "A further revision."))
+
+        def covered(original, accepted, live):
+            reads = {f"landed^1:{path}": original, f"landed:{path}": accepted,
+                     f"deployed:{path}": live}
+            with patch.object(accept.subprocess, "check_output",
+                              side_effect=lambda argv: reads[argv[2]].encode()):
+                return accept.covers_chapter_changes("landed", "deployed", path)
+
+        self.assertTrue(covered(before, landed, deployed))
+        for invalid in (
+            deployed.replace("D5/Example.one", "D5/Example.other"),
+            deployed.replace("A short outline.", "An unrelated outline."),
+            deployed.replace("with a corrected cross-reference", "with a different cross-reference"),
+            deployed.replace("## Next section", "## Renamed boundary"),
+            deployed + '\n::: {.theorem #one lean="D5/Example.one"}\nDuplicate.\n:::\n',
+        ):
+            with self.subTest(deployed=invalid):
+                self.assertFalse(covered(before, landed, invalid))
+        self.assertFalse(covered(before, landed.replace("A later paragraph.", "Accepted change."),
+                                 deployed))
+
+    def test_covering_chapter_retains_exact_proof_block_edits(self):
+        before = ("# Chapter\n\n<a id=\"earlier-result\"></a>\n\n"
+                  "::: {.proof}\nAn unlabelled proof.\n:::\n\n"
+                  "::: {.proof #pf-one}\nThe two cases exhaust the choices.\n:::\n\n"
+                  "## Another section\n\nAn earlier paragraph.\n")
+        landed = before.replace("exhaust the choices.",
+                                "exhaust the choices. [Cases](lean:D5/Example.cases)")
+        deployed = landed.replace("An earlier paragraph.", "A revised paragraph.")
+        path = "books/example/en/chapter.md"
+
+        def covered(original, accepted, live):
+            reads = {f"landed^1:{path}": original, f"landed:{path}": accepted,
+                     f"deployed:{path}": live}
+            with patch.object(accept.subprocess, "check_output",
+                              side_effect=lambda argv: reads[argv[2]].encode()):
+                return accept.covers_chapter_changes("landed", "deployed", path)
+
+        self.assertTrue(covered(before, landed, deployed))
+        for invalid in (
+            deployed.replace("D5/Example.cases", "D5/Example.other"),
+            deployed.replace("The two", "The three"),
+            deployed + "\n::: {.proof #pf-one}\nDuplicate.\n:::\n",
+            "~~~markdown\n" + deployed + "~~~\n",
+            "<!--\n" + deployed + "-->\n",
+            "<div hidden>\n\n" + deployed + "\n</div>\n",
+        ):
+            with self.subTest(deployed=invalid):
+                self.assertFalse(covered(before, landed, invalid))
+        self.assertFalse(covered(before, landed.replace("# Chapter", "# Edited"), deployed))
+        self.assertFalse(covered(before, landed.replace("An unlabelled proof.", "Changed."), deployed))
+
+    def test_covering_pages_checks_prose_before_the_preserved_lock(self):
+        landed, deployed = "a" * 40, "b" * 40
+        path = "books/example/zh/chapter.md"
+        prior = "# Chapter\n\nBefore.\n\nAfter.\n\n## Other\n\nLater.\n"
+        merged = prior.replace("Before.\n\n", "Before.\n\nNew finding.\n\n")
+        live = merged.replace("Later.", "Elsewhere.")
+        identity = dict(schema="trureturing-books.lock.v1", repo="test/math", branch="dev",
+                        commit="c" * 40, declarations={})
+        accepted_lock = dict(identity, declarations={"added": {"kind": "theorem"}})
+        live_lock = dict(identity, declarations={**accepted_lock["declarations"], "later": {}})
+        paths = (path + "\0trureturing.lock.json\0").encode()
+
+        def verify(chapter, lock, *, release=False):
+            def git(args):
+                if args[1] == "diff":
+                    return paths
+                self.assertEqual(args[1], "show")
+                documents = {
+                    f"{landed}^1:{path}": prior,
+                    f"{landed}:{path}": merged,
+                    f"{deployed}:{path}": chapter,
+                    f"{landed}^1:trureturing.lock.json": json.dumps(identity),
+                    f"{landed}:trureturing.lock.json": json.dumps(accepted_lock),
+                    f"{deployed}:trureturing.lock.json": json.dumps(lock),
+                }
+                return documents[args[2]].encode()
+
+            with patch.object(accept.subprocess, "run") as ancestor, \
+                 patch.object(accept.subprocess, "check_output", side_effect=git):
+                ancestor.return_value.returncode = 0
+                accept.verify_covering_tree(landed, deployed, release=release)
+
+        verify(live, live_lock)
+        with self.assertRaisesRegex(ValueError, path):
+            verify(live.replace("New finding.", "Different finding."), live_lock)
+        with self.assertRaisesRegex(ValueError, "trureturing.lock.json"):
+            verify(live, identity)
+        with self.assertRaisesRegex(ValueError, path):
+            verify(live, live_lock, release=True)
 
     def test_covering_pages_keeps_the_landed_lock_declaration_changes(self):
         landed, deployed = "a" * 40, "b" * 40

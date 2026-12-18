@@ -288,7 +288,7 @@ $$
 
 **零点的哪些频数偏移能穿过一次查询？** 把[附录 G 的八格符号函数](appendix-g-finite-trigram-channel-moments.md#prop-ou-trigram-query-moments)的 Walsh 特征记为 $h_A(x)$，按字典序排列三个符号，掩码的第 $1,2,4$ 位依次指定它们。以 $h_{A,M}$ 表示 Fejér 和，频率 $|j|\le M$ 的权重为 $1-|j|/(M+1)$。令 $x_p=\gamma\log(p)/(2\pi)$。频数除以高度 $H$ 可看见除以零点总数时消失的次阶偏移。
 
-::: {.proposition #prop-ou-landau-trigram-modes title="两只素数钟中保留的六个兰道偏移" status="written-proof" proof="pf-ou-landau-trigram-modes" repository="https://github.com/the-omega-institute/trureturing-experiments" source="First-order Landau bias of the bilateral trigram measurements" request="https://github.com/the-omega-institute/trureturing-requests/issues/1636"}
+::: {.proposition #prop-ou-landau-trigram-modes title="两只素数钟中保留的六个兰道偏移" lean="D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.twoClock_classification D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.base_three_mask_three"}
 对 $(A,B)\ne(0,0)$，先固定分辨率 $M$，取高度极限，再移去平滑，定义
 $$
 D_{AB}=\lim_{M\to\infty}\lim_{H\to\infty}\frac1H\sum_{0<\gamma\le H} h_{A,M}(x_2)h_{B,M}(x_3).
@@ -302,6 +302,8 @@ $$
 -\frac{\log p}{2\pi}\int_0^1 h_A(x)\frac{1-r^2}{1-2r\cos(2\pi x)+r^2}\,dx .
 $$
 几何衰减使上述顺序下的级数绝对收敛。反射 $x\mapsto1-x$ 同时翻转三符号，积分核为偶，故奇数个位被选中的掩码全消失。掩码 $3,6$ 在格端点外分别为 $\cos(2\pi x)$、$\cos(4\pi x)$ 的符号，求和奇次谐波得到积分 $4\arctan(r)/\pi$、$4\arctan(r^2)/\pi$。掩码 $5$ 在前半圈的四格上为 $+,-,+,-$，由于核在那里严格递减，两个相邻格差的积分均为正。对称补上后半圈即得全部符号。最后 $\arctan(1/\sqrt3)=\pi/6$ 给出所述常数。前一万个零点的原始掩码 $3$ 计数差为 $-1146$，除以末高度约为 $-0.116018$。上述平滑极限约为 $-0.116566$。未平滑计数的同阶极限还需控制随高度变化的傅里叶尾项。[推导与分格复算](https://github.com/the-omega-institute/trureturing-experiments/blob/4174af4fc38cb200b4ac02b9e2bacf8f67a0695a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/landau-query-modes.md)
+
+[不同素数的有序偏移](lean:D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.joint_ordered_correction) · [平滑八分箱掩码的反射](lean:D5/S3/Quantum/AURICOmega/NativeClock/PrimeClockLandauBias.octantShutter_reflect)
 :::
 
 **六个算术偏移能使实际判别改善多少？** 对每个零点，两只钟的八个格指示函数分别取 $M$ 阶 Fejér 平均。核非负且保持常数，八个权重构成概率分布。给定同一虚部后，左右标签按各自权重独立抽取。每一步从高度 $H$ 内按重数所计的 $N(H)$ 个正虚部均匀、有放回地重抽。令 $P(H,M,d)$ 为一个观察者携带任意参考、调用一次信道时，判别等先验深度一与固定深度 $d\ge2$ 的最佳猜中率。
@@ -356,7 +358,7 @@ $$
 
 **把正负零点配对后，怎样看出走了一步还是两步？** 在同一条正虚部记录 $\gamma$ 上读取基数 $p=2,3$ 的素数钟，并以等概率同时把两钟的输入换成 $-\gamma$。硬分箱取 $j_p=\lfloor8\{\gamma\log p/(2\pi)\}\rfloor$，按负号在前的字典序将 $0,\ldots,7$ 编为三符号 $s,t$。硬分箱要求避开边界。使用前文的 Fejér 平滑分箱时，给定同一带符号记录独立抽取两侧标签，可包含边界。每一步重新独立抽样。记 $R_s$ 为单位四元数 $(1,s)/2$ 共轭诱导的三维旋转，置 $L=\mathbb E R_s$、$R=\mathbb E R_t$ 和 $K=\mathbb E(R_s\otimes R_t)$。
 
-::: {.proposition #prop-ou-paired-ordinate-returns title="正负零点配对后的两种回返测量" status="written-proof" proof="pf-ou-paired-ordinate-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Paired zeta ordinates and the spectrum of one and two independent gates" request="https://github.com/the-omega-institute/trureturing-requests/issues/1641"}
+::: {.proposition #prop-ou-paired-ordinate-returns title="正负零点配对后的两种回返测量" lean="D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/RotationBlocks.physical_paired_return_formulas D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/RotationBlocks.physical_real_detects_joint D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns/Depolarization.physical_bell_detects_nondepolarization D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_terminal_returns D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_return_limits D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateSmoothedReturns.signed_clock_bell_limit_interval D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.observed_table_certified D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.physical_histogram_matches_certificate D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.finite_return_values D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.left_histogram_negative_count D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.right_histogram_negative_count D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.joint_histogram_negative_count"}
 用四维信号与参考系的最大纠缠态作输入，在末端投影回同一态，记深度 $d$ 的回返概率为 $T_B(d)$。另从四条坐标射线与八条 $(1,s)$ 实四元数射线中均匀选取输入，末端投影回原射线，记平均回返概率为 $T_R(d)$。一步回返分别为 $1/16$ 与 $1/4$。记 $\Delta T=T(2)-T(1)$，则
 $$
 \Delta T_B=\frac{\|L\|_F^2+\|R\|_F^2+\|K\|_F^2}{16},\qquad
@@ -378,12 +380,16 @@ $$
 
 十二条实射线的单位代表满足 $\mathbb E x_i^4=1/8$、$\mathbb E x_i^2x_j^2=1/24$（$i\ne j$），含奇数重数的四次单项式均值为零。将四阶矩与输入、输出投影收缩得 $T_R(d)=1/4+\operatorname{tr}(K^d)/12$，因为九维无迹实对称算子恰承载 $K$。对有限样本，以 $3\cdot10^{-9}$ 为每个表值的误差半径，用 128 位区间算术确定全部箱号。由有理门矩阵得到 $\|L\|_F^2=208663/25000000$、$\|R\|_F^2=62521/5000000$、$\|K\|_F^2=341/5000000$。对各块特征多项式作 Sturm 计数即给出所述负根数。
 
+[零点虚部区间](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.observed_table_certified) · [反射后的分箱计数](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.physical_histogram_matches_certificate) · [精确回返差值](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.finite_return_values) · [左边缘负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.left_histogram_negative_count) · [右边缘负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.right_histogram_negative_count) · [关联块负惯性](lean:D5/S3/Quantum/AURICOmega/NativeClock/PairedOrdinateFiniteReturns.joint_histogram_negative_count)
+
 固定 $M$ 时，固定底数兰道公式使 $K/\epsilon$ 中全部混合谐波趋零。两侧边缘上，移除平滑后的极限矩阵均为零对角，对应掩码 $3,5,6$ 的非对角元各为 $b_p(m)/2$，每个值出现两次。代入两个回返差值即得二次尺度及其区间。[源文、分箱与特征值证书](https://github.com/the-omega-institute/trureturing-experiments/blob/4cdc1987326fafd6c74a2d36c32432e095337b64/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/paired-ordinate-return-spectrum.md)
+
+完整证明由 Lean 内核检查。
 :::
 
 **两步之间保留一个反射符号，哪些终端读数仍能辨别深度？** 沿用上一命题的一万条正记录与同一条记录上的双素数钟。每一步独立重抽正记录。符号 $\sigma,\tau\in\{-1,1\}$ 与正记录独立，各自等概率，并同时决定当步两只钟的方向。令 $c=\mathbb E(\sigma\tau)\in[-1,1]$，故两步同号的概率为 $(1+c)/2$。无论符号如何相关，一步的边缘分布相同。
 
-::: {.proposition #prop-ou-reflection-memory-returns title="带反射记忆的回返与一位制备标签" status="written-proof" proof="pf-ou-reflection-memory-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Which readout equates a one-step route and a two-step route with reflection memory?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1642"}
+::: {.proposition #prop-ou-reflection-memory-returns title="带反射记忆的回返与一位制备标签" lean="D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.bell_difference D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.ray_mean_difference D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.only_average_cancellation D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.experiment_two_class_optimum D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.experiment_full_label_optimum D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.advantages_at_cancellation"}
 在上述硬分箱样本上，记 $\Delta T$ 为两步减一步的回返概率差。最大纠缠态与十二条实射线的等权平均分别给出
 $$
 \Delta T_B(c)=\frac{522973-2155c}{400000000},\qquad
@@ -404,13 +410,15 @@ $$
 令 $T_{ij}$ 为作用 $x\mapsto e_ix\bar e_j$ 的九个实对称矩阵（$i,j=1,2,3$），$v(q)_{ij}=q^\top T_{ij}q/(q^\top q)$。对单条射线，在关联块上置 $x_q=v(q)^\top(S^2-S)v(q)/4$，$y_q=-v(q)^\top D^2v(q)/4$，其回返差即 $x_q-cy_q$。用认证箱号的有理矩阵逐项代入得到全部十二条射线皆满足 $|x_q|>y_q>0$，且 $x_q>0$ 的编号恰为所列六个。因而每个差值在整个区间保持同一严格符号。例如在 $c_*$ 处，$e_0$ 的回返差为 $83801927/45475000000$。
 
 深度先验相等时，完整编号连同回返位给出的优势为 $\sum_q|x_q-cy_q|/24$。正类回返或负类未回返就判为两步，其余判为一步。该决策只需要编号的符号类。若一类混入两个相反符号，有符号差相加后取绝对值会严格损失优势。对十二个绝对值求和即得上式。在平滑分箱的先高度、后分辨率极限中，所有反对称块除以 $H/N(H)$ 后趋于零，故对 $|c|\le1$，两种平均差在二次兰道尺度的极限仍由上一命题给出。[完整推导与十二条射线逐项复算](https://github.com/the-omega-institute/trureturing-experiments/blob/aef15d6e7ded2cc9fced2d5ce8bdffdb3c63950a/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/reflected-sign-memory.md)
+
+[表述反射后的平均](lean:D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.reflected_means) · [十二条射线的回返差](lean:D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.rayGap_of_table) · [回返证书的正确性](lean:D5/S3/Quantum/AURICOmega/NativeClock/ReflectionMemoryReturns.checkCertificate_sound)
 :::
 
 **同一条匿名射线能否留下门深度的信息？** 在前述十二射线实验中，等概率抽取一条射线 $q$，制备两个独立信号。两者使用同一条射线、同一隐藏深度 $j\in\{1,2\}$，各自重新抽取门历史。在每个二步历史内，两个反射符号的相关系数为 $c\in[-1,1]$。观察者只收到两个回返位 $X_1,X_2$。以下概率均使用前述一万个正零点记录的离散分箱。[十二射线的反射记忆](#prop-ou-reflection-memory-returns)
 
 两种“等价”可由制备和读出规程直接区分。固定门满足 $G_{65}\circ G_{14}=G_{910}$，对每一个带符号输入给出同一输出。又因 $14\cdot65=910$，固定同一零点纵坐标 $\gamma$ 时，两步的复相位乘积等于直接路径的相位。只读这个固定门的输出，重复制备仍给出相同的输出分布。十二射线实验则每次抽取随机门历史，在 $c_*$ 相等的是对射线取平均后的一次回返率。复用射线使二次报告得以测到条件回返率的二阶矩。这里的深度计数的是所施门数；比较固有时还需指定沿路径累计的时钟量。[固定门的正交拼接与相位](appendix-g-prototile-reference-clocks.md#mirror-arc-qomega-native-arcs-splice)
 
-::: {.proposition #prop-ou-shared-preparation-returns title="共享匿名射线时两次回返的极小极大判别" status="written-proof" proof="pf-ou-shared-preparation-returns" repository="https://github.com/the-omega-institute/trureturing-experiments" source="Can repeated preparations reveal the hidden depth without a ray label?" request="https://github.com/the-omega-institute/trureturing-requests/issues/1643"}
+::: {.proposition #prop-ou-shared-preparation-returns title="共享匿名射线时两次回返的极小极大判别" lean="D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.minimax_experiment D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.mean_at_cancellation D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.single_return_minimax D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.redraw_equal_at_cancellation D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.repeated_error_le D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.repeated_error_tends_to_zero"}
 取两种深度的先验概率各半。两位相同猜一步、相异猜两步，在 $c\in[-1,1]$ 上的最坏成功概率为
 $$
 \frac12+\frac{5354042867}{5000000000000000}.
@@ -427,6 +435,8 @@ $$
 在整个区间内 $G'(c)>0$，且 $G(1)=-5354042867/2500000000000000$。所述规则的成功概率为 $(1-G(c))/2$，在 $c=1$ 取到最小值。此时单次回返均值的两步减一步之差为 $m=-114/300000000$。联合结果 $11,00$ 的概率差分别为 $G(1)/2+m$ 和 $G(1)/2-m$，均为负。结果 $01,10$ 的概率差均为 $-G(1)/2>0$。因此在 $c=1$，该规则对每个结果都选择似然较大的深度，给出了所有规则最坏成功概率的上界。
 
 在 $c_*$，每次重抽射线使各报告独立且均值同为 $1/4$。复用一条射线时，$11$ 的概率改由条件回返率的二阶矩给出，两步减一步为 $-41717226411968879/33087610000000000000000$。取两个深度的条件回返率集合，其最小跨集距离为 $\delta=1584953/11368750000>0$。将 $n$ 次回返的经验频率判给最近的集合，出错需频率偏离其条件均值至少 $\delta/2$。条件方差至多为 $1/(4n)$，切比雪夫不等式给出对每条射线都成立的误差上界 $1/(n\delta^2)$。[十二条射线的推导及精确复算](https://github.com/the-omega-institute/trureturing-experiments/blob/3d448f49132fed0c62eae847b96f65c4cca660e2/experiments/ch39-omega-research/replay/route-readout-certificates/query-notes/shared-preparation.md)
+
+[物理回返率](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.physical_rates) · [一致概率差](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.agreement_gap) · [概率差的单调性](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.agreement_gap_increases) · [二阶矩之差](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.shared_pair_second_moment) · [最小回返率间距](lean:D5/S3/Quantum/AURICOmega/NativeClock/SharedPreparationReturns.separation_is_minimum)
 :::
 
 **胜出三维码中的最优量子态是否唯一？** 回到前文的一次调用兰道优势。固定 $L=\{0,1,4,5\}$ 的一个联合本征态，将信号限制到它的三维正交补。去掉哪个本征态可用 Pauli 平移互换。以下把缺失字符平移为平凡字符，其余三条字符按 $1,2,3$ 排列。

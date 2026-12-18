@@ -1,10 +1,10 @@
-# 39.3 AXIOM-Ω 导出量子力学五大公理：从三元数极小圆弧体投影几何消解百年测量悖论 {#sec-ch39-axiom-omega-quantum-mechanics-five-postulates}
+# 39.3 量子力学五条公设的三元数投影模型 {#sec-ch39-axiom-omega-quantum-mechanics-five-postulates}
 
 > *“传统狄拉克—冯·诺依曼体系将复希尔伯特空间、厄米算符、玻恩概率、薛定谔幺正演化与测量坍缩作为五条彼此孤立的经验公设硬塞进物理学，并由此埋下了‘连续幺正演化与瞬间坍缩水火不容’的百年测量难题；而在无源母公理 $\mathrm{AXIOM}\text{-}\Omega$ 下，这五条公设无需任何人为假定，它们全都是受限观察切面 $o$ 将弯曲的三元数极小圆弧体场（$\mathbb{T}_3 \cong S^3$）投射到平直线性账本时依次涌现的纯几何定理。”*
 
-在 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md#sec-ch39-axiom-omega-origin-free-ternary-comparison-closure)–[§39.2](ch39-s25-axiom-omega-five-tier-deduction-cascade.md#sec-ch39-axiom-omega-five-tier-deduction-cascade) 立起无源保正三元比较闭合母公理 $\mathrm{AXIOM}\text{-}\Omega$ 并贯通五大宏观疆域之后，全书三十九章正文迎来了**第三级奠基收束台阶**（紧随其后的 [§39.4](ch39-s27-self-contained-ternion-particle-and-no-exterior.md)–[§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 将继续深潜自包含无外三元数本体、两阶关系场动力学与 `0 · 1/2 · 1` 纯有理因果射流母矩阵）：回转身来，把这束澄澈的几何聚光灯直接打在现代量子力学自身的地基——统治物理学教科书近一个世纪的**狄拉克—冯·诺依曼五大公设**之上！
+从 [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) 的单位四元数模型出发，本节用观察切面的投影组织狄拉克—冯·诺依曼的五条公设。霍普夫商给出单比特射线。测量概率的解释、动力学与多体复合还采用[附录 E](appendix-e.md)列出的桥接条件。
 
-回望二十世纪量子力学史，为什么一代又一代物理学家被迫把“复希尔伯特射线”“厄米算符”“内积模平方概率”“薛定谔连续幺正演化”与“测量瞬间非幺正坍缩”当作五条来历不明、甚至第四条与第五条当面冲突的抽象公理生吞下去？根源只有一个：传统表述跳过了顶层无外置原点的弯曲**三元数极小圆弧体场**（$\mathbb{T}_3 \cong S^3(1)$），直接把底层**钉死观察切面后的平直线性再投影账本**误认作了物理本体本身！需明确界定的是：章首题记凝聚了这一宏观几何还原总纲（属模型设定），而从 $\mathrm{AXIOM}\text{-}\Omega$ 严格走通全部五条教科书公设，还必须逐条显式对齐[附录 E §E.5](appendix-e-s05-quantum-postulates.md#sec-appe-quantum) 的 `T1–T4` 分析完备化与操作测量桥接条件（`H1, H3, H5–H7`：本节按标准教科书编排将态空间、厄米可观测量、玻恩概率、演化与坍缩统一、复合张量依次编号为公理一至五，分别对应附录 E §E.5 的第 I 条态空间、第 II 条可观测量与玻恩律 `H5`、第 III/IV 条条件更新与幺正流 `H6` 以及第 V 条复合张量 `H7`）。下文联立两个定理盒中二十三项由 Lean 内核冻结验证的声明与上述显式桥接（三元数切面投影总纲与 $\varepsilon_{\mathrm{self}}$ 停机坍缩诠释属模型设定，霍普夫纤维商、切生成元 $90^\circ$ 翻转、单态余弦关联与勾股核验由手工推导与精确算例给出，霍普夫丛、斯通定理、阿隆沙因再生核与局域层析重构沿用经典文献结果，单次实验选支实现与相对论协变视界边界仍保留为开放问题 [@prob-ch34-single-outcome-realization]、[@prob-appendix-d-time-horizon]），逐条展示五大公设如何从同一枚三元数极小圆弧体的正交切面投影中顺理成章地涌现。
+题记陈述的是作者对几何还原的设想。下面给出数学构造，并逐条说明它们在投影模型中的用法。
 
 ## 39.3.1 公理一与公理二：霍普夫盲区商导出复射影射线，切生成元翻转导出厄米算符与不确定性 {#sec-ch39-26-1}
 
@@ -47,6 +47,16 @@
 现在把跨扇区单位向量也当作纯构型，用它在块对角代数上的限制态 $\rho_x$ 的支持投影 $\Pi_x$ 作检验。取分属两个扇区的单位向量 $a,b$，令 $u=(a+b)/\sqrt{2}$，记 $P_a,P_b$ 为相应射线的投影。于是 $\rho_u=(P_a+P_b)/2$、$\Pi_u=P_a+P_b$，而 $\rho_a=\Pi_a=P_a$。直接计算得 $\operatorname{Tr}(\rho_u\Pi_a)=1/2$、$\operatorname{Tr}(\rho_a\Pi_u)=1$。对称性条件 (4) 排除的正是这种读法。关于复合系统的局域层析，见 L. Hardy, [arXiv:quant-ph/0101012](https://arxiv.org/abs/quant-ph/0101012), 2001；J. Barrett, *Phys. Rev. A* **75**, 032304, 2007；Ll. Masanes & M. P. Müller, *New J. Phys.* **13**, 063001, 2011（文献结果）。
 
 **只有乘积构型时（手工推导）。** 两个系统时，只用乘积构型分辨不了两个分量：只含乘积的两分量模型满足除 (5) 以外的全部输入（$2 \otimes n$ 中不存在不可扩展乘积基，D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin & B. M. Terhal, *Commun. Math. Phys.* **238**, 379–410, 2003）。三个系统时，只用乘积构型连归一性都不满足：C. H. Bennett, D. P. DiVincenzo, T. Mor, P. W. Shor, J. A. Smolin & B. M. Terhal（*Phys. Rev. Lett.* **82**, 5385–5388, 1999）的不可扩展乘积基 $\{\lvert 0, 1, {+}\rangle, \lvert 1, {+}, 0\rangle, \lvert {+}, 0, 1\rangle, \lvert {-}, {-}, {-}\rangle\}$ 是极大正交族，$\lvert 000\rangle$ 对它的权重之和为 $\frac{1}{8}$。
+
+**从单胞到复合态空间（模型条件）。** 对每个因子采用 $\mathbb C^2$ 的时钟读出，并取上面的六条条件和左迁移等变性，单扇区态空间为 $(\mathbb C^2)^{\otimes k}$，维数 $2^k$。附录 E 的局域层析条件 H7 可从可观测量看清：单胞的 $I,X,Y,Z$ 张成实空间 $\mathrm{Herm}(2,\mathbb C)$，其张量积张成 $\mathrm{Herm}(2^k,\mathbb C)$。只允许实对称单胞测试时，每胞只剩 $I,X,Z$，三胞乘积读数给 $27$ 个方向，三胞实对称矩阵空间却是 $36$ 维。[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md) 在独立中心翻转的条件下极小化读数秩，得到比较群 $\mathrm{SU}(2)^k$。这里的复振幅和联合读出使用本节的复合条件。 固定迹后，这 $27$ 个方向可读出 $35$ 个仿射态参数中的 $26$ 个。把后两个实平面合为一个四维因子，并允许该因子上的全部实对称测试，就会多读出 $\operatorname{Sym}_2\otimes\operatorname{Skew}_2\otimes\operatorname{Skew}_2$ 中的三个方向。实因子维数为二和四的有限门例子见[附录 E.8.3.5](appendix-e-s08-s03-orbits-and-structure.md#rem-appe-three-cell-scalar-contrasts)。
+
+三胞基矢的词序、对称部分与两种素数计数见[§30.11.3](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#rem-ch30-11-order-and-lyndon-counts)。
+
+**重构定理所需的局域变换。** de la Torre、Masanes、Short 与 Müller（2012）在定理 1 中要求变换群含全部独立局域幺正变换，再在定理 2 中处理有可逆相互作用的局域量子理论。Masanes、Müller、Pérez-García 与 Augusiak（2014）的定理 1、2 同样要求两个球的局域变换群以直积嵌入。§30.11.3 的三胞模型只取共同转动与关系胞上的 $g(x)$。这两个 $\mathrm{SU}(2)$ 对易且交于单位元，合成六维群，三胞独立转动则需要九维。上述重构定理的局域变换条件在这里缺失。[de la Torre 等，定理 1、2](https://doi.org/10.1103/PhysRevLett.109.090403) · [Masanes 等，定理 1、2](https://doi.org/10.1063/1.4903510)
+
+**乘积检验允许的两种态空间（手工推导）。** 记 $\Gamma=(\lvert000\rangle+\lvert111\rangle)/\sqrt2$。它在对称扇区，$g(x)$ 在该扇区恒等，共同转动把乘积态送到乘积态。故 $\Gamma$ 与任一乘积射线在六维群下的像的平方重叠至多 $1/2$，由第一胞对其余两胞的施密特系数即得。取这些投影的凸包时，$\Gamma$ 的投影在凸包之外。若改为要求迹一厄米算符在同一组投影检验上取非负值，则 $[I-2\lvert\Gamma\rangle\langle\Gamma\rvert]/6$ 也通过，尽管它在 $\Gamma$ 方向的特征值为 $-1/6$。每个检验都属于某个变换后的乘积正交基，所以这些非负读数在迹一条件下也至多为一。两种选法都允许全部乘积态并在共同转动和 $g(x)$ 下封闭。
+
+每胞四个算符方向给出 $4^L$ 个张量积坐标，其中包括迹方向。细面数等于这个维数还需指定哪些读数是局域检验的乘积，才构成上面所用的局域层析。在泡利串坐标上给每格相同权重指定的是配对 $\operatorname{Tr}(AB)/2^L$。
 :::
 
 ::: {.remark #rem-ch39-axiom-omega-systems-of-other-dimensions title="其他维数的系统"}
@@ -107,7 +117,7 @@ $$
 往返读数、三叉戟与三次假设卡：$60^\circ$ 纯态沿对径 $Z$ 基给出往返玻恩概率 $\frac{3}{4} + \frac{1}{4} = 1$，而在经线三叉戟效应测量上迹公式总和恒为 $1$，直接排除冲到 $\frac{5}{4}$ 的奇三次反例（秩一玻恩配对、格里森表示与布施效应表示均经 Lean 内核验证，三叉戟算例为精确数值核验）。
 :::
 
-**单次反射的二次律给出玻恩配对权重（手工推导）。** 在布洛赫球 $S^2$ 上，若 $f\ge0$ 且 $f(u)+f(-u)=1$，则 $0\le f\le1$，但仅凭这两条仍容许 $3x^2-2x^3$，其中 $x=(1+\langle v,u\rangle)/2$、$v$ 是固定纯态的布洛赫向量。论文二的 *Born weight from one reflection* 还要求固定方向的二次平行四边形律。具体地，选单位向量 $\phi\in\mathbb C^2$ 代表 $v$，以 $u_\psi$ 表示非零 $\psi$ 的射线读数坐标，取 $g(\psi)=\|\psi\|^2 f(u_\psi)$、$g(0)=0$。约定复内积对第二个变量线性。要求 $f(v)=1$，$g$ 在 $s_\phi(\psi)=2\langle\phi,\psi\rangle\phi-\psi$ 下不变，且对 $w\perp\phi$ 有 $g(\phi+w)+g(\phi-w)=2g(\phi)+2g(w)$。对跖归一化给出 $g(w)=0$。写 $\psi=z\phi+w$，若 $z\ne0$，对 $w/z$ 应用上式，用反射不变性令左边两项相等，再用齐次性乘 $|z|^2$，得到 $g(\psi)=|z|^2$。若 $z=0$，结论已由 $g(w)=0$ 给出。因此 $2f(u)-1=\langle v,u\rangle$，径向延拓是 $\mathbb R^3$ 上的有界实线性泛函，因而连续。一般地，若加性映射 $A:\mathbb R^3\to\mathbb R$ 在 $S^2$ 上等于 $2f-1$，范数至多为 $2$ 的向量都可写成两个单位向量之和，故 $|A|\le2$ 在该球上成立。对正整数 $m$，若 $\|x\|\le 2/m$，则 $|A(x)|=|A(mx)|/m\le 2/m$，所以 $A$ 在原点连续。由加性先得有理齐次性，再由连续性得实齐次性，因此 $A$ 实线性。
+**单次反射的二次律给出玻恩配对权重（手工推导）。** 在布洛赫球 $S^2$ 上，若 $f\ge0$ 且 $f(u)+f(-u)=1$，则 $0\le f\le1$，但仅凭这两条仍容许 $3x^2-2x^3$，其中 $x=(1+\langle v,u\rangle)/2$、$v$ 是固定纯态的布洛赫向量。下面再采用固定方向的二次平行四边形律。具体地，选单位向量 $\phi\in\mathbb C^2$ 代表 $v$，以 $u_\psi$ 表示非零 $\psi$ 的射线读数坐标，取 $g(\psi)=\|\psi\|^2 f(u_\psi)$、$g(0)=0$。约定复内积对第二个变量线性。要求 $f(v)=1$，$g$ 在 $s_\phi(\psi)=2\langle\phi,\psi\rangle\phi-\psi$ 下不变，且对 $w\perp\phi$ 有 $g(\phi+w)+g(\phi-w)=2g(\phi)+2g(w)$。对跖归一化给出 $g(w)=0$。写 $\psi=z\phi+w$，若 $z\ne0$，对 $w/z$ 应用上式，用反射不变性令左边两项相等，再用齐次性乘 $|z|^2$，得到 $g(\psi)=|z|^2$。若 $z=0$，结论已由 $g(w)=0$ 给出。因此 $2f(u)-1=\langle v,u\rangle$，径向延拓是 $\mathbb R^3$ 上的有界实线性泛函，因而连续。一般地，若加性映射 $A:\mathbb R^3\to\mathbb R$ 在 $S^2$ 上等于 $2f-1$，范数至多为 $2$ 的向量都可写成两个单位向量之和，故 $|A|\le2$ 在该球上成立。对正整数 $m$，若 $\|x\|\le 2/m$，则 $|A(x)|=|A(mx)|/m\le 2/m$，所以 $A$ 在原点连续。由加性先得有理齐次性，再由连续性得实齐次性，因此 $A$ 实线性。
 
 2. **公理四（演化与坍缩统一律）：停机前流群测地流与停机刻幂等捏合加盲区偏迹消解测量悖论**：
    教科书最尖锐的裂痕横亘在连续可逆的薛定谔幺正演化与瞬间不可逆的投影坍缩之间。在 $\mathrm{AXIOM}\text{-}\Omega$ 的内部观察者模型下，观察者与仪器并非游离于量子律之外的外部经典裁判，而是网络中同构的另一座三元数概念场 $\mathbb{T}_3^{(\mathrm{obs})}$——“幺正演化”与“测量坍缩”只是同一条流群轨迹在**停机前**与**停机刻**的内外双重视角：
@@ -159,6 +169,18 @@ $$
 共享单态越过经典界 2 卡：两座三元数场共享零总自旋单态圆弧，单场边缘缩至球心 $\frac{1}{2}I_2$，而四组 $45^\circ$ 切角将圆弧余弦关联叠至齐雷尔松上界 $2\sqrt{2} > 2$（贝尔态最大混合边缘、经典纤维界、局域对易坍缩与标准见证齐雷尔松最大值均经 Lean 内核验证，再生核乘积与局域层析依据经典文献论证）。
 :::
 
+**可数比特射线的复合模型。** 在每个标记站点取一对单位射线代表，令 $r_k=|\langle a_k,b_k\rangle|$，$\theta_k=\arccos r_k$。比较有限前缀时，振幅模与玻恩保真度分别相乘。把这两种读数延展到尾积，可以得到一个精确的可数判据。
+
+::: {.theorem #thm-ch39-countable-projective-tails title="正尾积与平方 Fubini–Study 角" lean="D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_tailProduct_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.exists_ray_fidelityTail_pos_iff_summable_fsAngle_sq,D5/S3/QuantumBounds/CountableRayTailProducts.tailProduct_pos_iff"}
+对复内积空间中的两列单位向量，总能找到振幅模尾积为正的起点，当且仅当 $\sum_k\theta_k^2$ 收敛。将振幅模替换为玻恩保真度 $r_k^2$，结论仍成立。固定起点 $s$ 后，振幅模尾积为正当且仅当平方角级数收敛，且从 $s$ 起的每个因子都非零。
+:::
+
+::: {.theorem #thm-ch39-countable-projective-gns title="典范乘积表示的射线判据" lean="D5/S3/Quantum/Analysis/ProductRaySectors/CountableProductRayGNS.product_ray_gns_dichotomy"}
+给定两列标记比特射线，在由其逐站重叠构造的代数上取典范乘积态对。两者的 GNS 表示酉等价当且仅当 $\sum_k\theta_k^2$ 收敛。该级数发散时，两表示不相交。
+:::
+
+例如，只在一处取正交射线，其余各处完全相同，则越过该处的任何尾积都等于一。若每一处都取同一个非零角，平方角之和发散。把可数模型接到折叠几何时，还需在所有有限切面上给出相容的站点嵌入、态制备和观测量。[复合规则的开放问题](https://github.com/the-omega-institute/trureturing-books/issues/8449)
+
 ::: {.remark #rem-ch39-axiom-omega-composites-round-trip title="复合系统中的往返律：纠缠被迫出现，仪器来自辅助系统，单次结果不由结构给出"}
 **往返律延续到复合系统时纠缠被迫出现（手工推导）。** 以下三条都是模型假设：复合系统有一个只带单一时钟的核空间；选定相容的复时钟定向，并假设乘积构型的复振幅相乘，从而独立射线检验的概率相乘；复合系统也满足干涉律，即态集合含全体乘积单位向量，且对任意两态 $x, w$ 都有一个态 $s_x(w)$ 对一切乘积检验态 $y$ 满足 §39.1 的干涉律 $c(y, s_x w) + c(y, w) = 2c(w, x)\,c(y, x)$，这相当于一条受限的叠加原理。则 $s_x(w) = 2c(x, w)\,x - w$，全部单位向量都是态，纯态构成 $\mathbb{CP}^{2^N - 1}$，这些反射生成 $\mathrm{O}(V_N)$（$s_x$ 是关于直线 $\mathbb{R}x$ 的反射；有限维实内积空间中，一个线性等距属于全体直线反射 $w \mapsto 2\langle\hat{v}, w\rangle\hat{v} - w$ 生成的群，当且仅当维数为偶数或它的行列式为一，[`mem_closure_lineReflections_iff`](lean:D5/S3/Quantum/Algebra/Comparison/LineReflectionGeneration.mem_closure_lineReflections_iff)；$V_N \cong \mathbb{C}^{2^N}$ 的实维数 $2^{N+1}$ 是偶数，所以生成的群是整个 $\mathrm{O}(V_N)$），其中与复合时钟对易者构成 $\mathrm{U}(2^N)$：每个幺正变换都是往返反射的乘积。例：$N = 2$、$x = \lvert 00\rangle$、$w = \lvert{+}{+}\rangle$ 时 $s_x(w) = \frac{1}{2}(\lvert 00\rangle - \lvert 01\rangle - \lvert 10\rangle - \lvert 11\rangle)$，共生度为 $1$，即最大纠缠；逐分量反射给出乘积态 $\lvert{-}{-}\rangle$，而 $\kappa_2(w, \lvert{-}{-}\rangle) = \frac{1}{2} \ne \frac{1}{4} = c_2(w, x)^2$，违反往返律。
 
@@ -171,7 +193,7 @@ p_{23}(L(M(x,y),z))&=\operatorname{tr}(x)M(y,z).
 \end{aligned}
 $$
 
-记 $t_1=\alpha\oplus\varepsilon$、$t_2=\alpha\oplus\delta$、$t_3=\beta$，其中 $\oplus$ 为布尔异或。声明给出三对 $t_i\oplus t_j$ 均等于 $\varepsilon\oplus\delta$，并推出 $\varepsilon\oplus\delta=0$、$t_1=t_3$、$t_2=t_3$。在论文二的单扇区复合模型中，若 $N\ge3$、每个因子复维数至少为 $2$，且连通的成对读回图上每条边都使用相容的零相对转置校准并在全锥保正，就能沿边传播该一致性（手工推导）。因为乘积厄米矩阵张成全空间，读回由乘积校准唯一决定。边的两端若异向，读回便含单侧转置，而它将贝尔投影送到交换算子的一半，在反对称向量上为负。同向可沿任意路径传递，只剩全局同时共轭的选择。见论文二的 *Common orientation from overlapping pair readbacks*。
+记 $t_1=\alpha\oplus\varepsilon$、$t_2=\alpha\oplus\delta$、$t_3=\beta$，其中 $\oplus$ 为布尔异或。声明给出三对 $t_i\oplus t_j$ 均等于 $\varepsilon\oplus\delta$，并推出 $\varepsilon\oplus\delta=0$、$t_1=t_3$、$t_2=t_3$。在上述单扇区复合模型中，若 $N\ge3$、每个因子复维数至少为 $2$，且连通的成对读回图上每条边都使用相容的零相对转置校准并在全锥保正，就能沿边传播该一致性（手工推导）。因为乘积厄米矩阵张成全空间，读回由乘积校准唯一决定。边的两端若异向，读回便含单侧转置，而它将贝尔投影送到交换算子的一半，在反对称向量上为负。同向可沿任意路径传递，只剩全局同时共轭的选择。
 
 **两量子比特的有限校准（手工推导）。** 在固定参考坐标中，异向的目标是单侧转置 $\Gamma=T\otimes\mathrm{id}$，读回 $L$ 是实线性保迹映射。每侧取布洛赫向量为 $(\pm1,\pm1,\pm1)/\sqrt3$ 且三符号乘积为 $+1$ 的四个纯态。在十六个积态输入上，记目标投影 $P_{\bar x}\otimes P_y$ 的平均期望为 $p$，记 $(I-P_{\bar x})\otimes(I-P_y)$ 的平均期望为 $a$。令 $\Phi=(|00\rangle+|11\rangle)/\sqrt2$、$v=(|01\rangle-|10\rangle)/\sqrt2$。对十二种四面体旋转各取一个旋子代表 $W$，输入 $(I\otimes W)\Phi$，在输出上测量 $(I\otimes W)v$ 的投影。记这十二个期望的均值为 $b$。则 $p+a+2b/3=2/3$。
 
@@ -847,7 +869,7 @@ $$
 6. **各向同性转动扩散的速率比 $3 : 8$（文献结果）。** 若自旋 $\frac{1}{2}$ 受各向同性的小步随机转动（$\langle\theta_i\theta_j\rangle = 2Dt\,\delta_{ij}$），相位参照干涉的对比度按 $e^{-3Dt/4}$ 衰减，极化按 $e^{-2Dt}$ 衰减。速率比 $3 : 8$ 是 $j = \frac{1}{2}$ 与 $j = 1$ 的卡西米尔值 $j(j + 1)$ 之比，是量子力学在各向同性转动扩散下的标准结果（L. D. Favro, *Phys. Rev.* **119**, 53–62, 1960）。我们没有找到在同一各向同性噪声下直接比较干涉对比度与极化的实验；这一比值不检验母公理。
 7. **实数与复数量子理论的网络实验（复合规则的模型检验）。** M.-O. Renou 等（*Nature* **600**, 625–629, 2021）提出的纠缠交换网络检验，以及 M.-C. Chen 等（*Phys. Rev. Lett.* **128**, 040403, 2022）与 Z.-D. Li 等（*Phys. Rev. Lett.* **128**, 040402, 2022）的实验，检验的是复合规则（实张量积），不检验单个系统的读法。[@rem-ch39-axiom-omega-readings-classification] 中的实四能级读法 $K = \{\pm 1\}$、$w = c^2$ 经实张量积复合即实量子理论，在信源独立的假设下被这些实验排除；实验与“复合系统只带一个时钟”相容，但不把它与全部替代方案对比检验。
 8. **电弱数值（场丛、F$_{\mathrm{g}}$(a) 与三个结构的模型假设下）。** 树图关系 $m_W = m_Z\cos\theta_W$（$\rho = 1$）见 [@rem-ch39-axiom-omega-tier3-pati-salam]。粒子数据组 2026 版（F. Takahashi 等, *Int. J. Mod. Phys. A* **41**, 2630011, 2026）给出 $m_Z = 91.1879(20)\;\mathrm{GeV}$、$m_W = 80.3625(77)\;\mathrm{GeV}$（不含 CDF 的组合）；在壳方案中这一关系按定义成立，$\overline{\mathrm{MS}}$ 方案中 $\hat\rho = 1.01016(9)$ 的偏离来自圈图修正，在树图陈述的范围之外。在 F 与 F$_{\mathrm{g}}$(a) 之下，这一电弱部分不含标量粒子，与观测到的标量相矛盾，见 [@rem-ch39-axiom-omega-field-hypotheses-and-limits]。
-9. **宇宙学常数（模型类比）。** $\Lambda\ell^2 = 3$ 是一个纯数，不给出物理尺度。Planck 2018（N. Aghanim 等, *Astron. Astrophys.* **641**, A6, 2020）给出 $\Lambda = (1.089 \pm 0.021) \times 10^{-52}\;\mathrm{m}^{-2}$；把 $S^3$ 的半径等同于相应的 de Sitter 半径是额外的假设。
+9. **宇宙学常数（模型类比）。** $\Lambda\ell^2 = 3$ 是一个纯数，不给出物理尺度。粒子数据组依据 Planck 2018 的平坦 $\Lambda$CDM 拟合列出 $\Lambda = (1.088 \pm 0.030) \times 10^{-52}\;\mathrm{m}^{-2}$（[PDG 2025，*Astrophysical Constants and Parameters*，表 2.1](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-astrophysical-constants.pdf)）。把 $S^3$ 的半径等同于相应的 de Sitter 半径是额外的假设。
 :::
 
 下面我们在单一具体算例中对五大公设的关键几何不变量做一行一式精确对账：
@@ -862,21 +884,21 @@ $$
 5. **公理五（共享单态圆弧越过经典界 $2$ 达峰 $2\sqrt{2}$）**：取四组共面测量轴 $(\theta_1, \theta_1';\, \theta_2, \theta_2') = (0^\circ, 90^\circ;\, 45^\circ, -45^\circ)$ 切割自旋单态 $\lvert\Psi^-\rangle$（每对单弧余弦关联 $\lvert E(\pm 45^\circ)\rvert = \cos 45^\circ = \frac{\sqrt{2}}{2} \approx 0.70710678$，而 $E(135^\circ) = -\cos 135^\circ = +\frac{\sqrt{2}}{2}$），CHSH 组合模长达到 $\bigl\lvert -\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} - (+\frac{\sqrt{2}}{2})\bigr\rvert = \mathbf{2\sqrt{2} \approx 2.82842712 > 2.00000000}$！
 :::
 
-我们将 $\mathrm{AXIOM}\text{-}\Omega$ 导出狄拉克—冯·诺依曼五大公设的完整几何映射总括为下表：
+下表汇总五条公设的几何构造及其前提。
 
-| 量子力学公理 | 传统教科书经验公设 | AXIOM-Ω 触发法则与桥接 | 核心几何投影变换 | 消解的百年概念迷雾 |
-| :--- | :--- | :--- | :--- | :--- |
-| **一 · 态空间** | 复希尔伯特空间单位射线 | 法则 I–III 锁死 $\mathbb{T}_3 \cong S^3(1)$ | 霍普夫盲区商 $\mathbb{T}_3 / S^1 \cong \mathbb{CP}^1$ | 复数必要性与不可测全局相位 |
-| **二 · 可观测量** | 厄米线性算符 $\hat{A} = \hat{A}^\dagger$ | 法则 II 双不变反自伴切矢 | 盲区翻转 $\hat{A} = a_0 I_2 + \hat{\mathbf{i}}\mathbf{X}$，泡利李括号换位子 | 算符化突兀感与不确定性根源 |
-| **三 · 玻恩定则** | 内积模平方概率律 | 法则 II 格拉姆正定配 `T2` 可加 | 往返射线核 $\cos^2\frac{\theta}{2}$ 与格里森—布施迹 | 振幅平方跳变与本体掷骰假象 |
-| **四 · 演化与坍缩** | 薛定谔流配瞬间投影坍缩 | 传播子流群测地与 $\varepsilon_{\mathrm{self}}$ 停机（`T2, T4`） | 全域等距扩张 $+$ 局域幂等捏合偏迹 | 连续幺正与瞬间坍缩对立悖论 |
-| **五 · 复合系统** | 复张量积 $\mathcal{H}_A \otimes_{\mathbb{C}} \mathcal{H}_B$ | 振幅乘积再生核配复局域层析 | 阿隆沙因展开，单态圆弧破贝尔界至 $2\sqrt{2}$ | 鬼魅超距作用误读与维数膨胀 |
+| 公设 | 几何构造 | 使用的条件 |
+| :--- | :--- | :--- |
+| 一 · 态空间 | 单位四元数的霍普夫商是 $\mathbb{CP}^1$ | 选定圆纤维作为不可观测相位，得到单比特模型。 |
+| 二 · 可观测量 | 反自伴切生成元乘以虚单位得到厄米算符 | 使用复线性投影与标准算符配对。 |
+| 三 · 玻恩定则 | 射线重叠给出 $\cos^2(\theta/2)$ | 概率读法采用归一与可加性。 |
+| 四 · 演化与测量 | 等距扩张与固定基捏合 | 模型指定动力学、停机条件和读出基。 |
+| 五 · 复合系统 | $\mathcal H_A\otimes_{\mathbb C}\mathcal H_B$ | 复振幅配对乘法与局域层析用到本节的复合条件。 |
 
 ---
 
-**从量子五大公理的切面投影迈向第三十九章后续篇章：为什么三元数本身即是无外部的自包含拓扑粒子与关系场？** 至此，在[附录 E §E.5](appendix-e-s05-quantum-postulates.md#sec-appe-quantum) 的 `T1–T4` 显式桥接条件下，$\mathrm{AXIOM}\text{-}\Omega$ 投影模型已将传统量子力学的五大经验公设悉数还原为三元数场在平直账本上的正交投影定理——复数来自观察切面的 $90^\circ$ 正交盲区，厄米算符来自球面切矢的实轴翻转，玻恩概率来自校准往返射线核与可加性锁定的勾股分账，张量纠缠来自多座三元数场的乘积再投影，而所谓“波函数坍缩”，不过是身处网络内部的有限观察者在自定精度 $\varepsilon_{\mathrm{self}}$ 处按下幂等停机键、将未读尽的干涉余项折入未来时间长河时留下的切面截痕。
+五条公设在同一投影模型中各有其几何构造。状态更新使用指定的捏合与扩张，复合规则采用张量积与局域层析的条件。[附录 E §E.5](appendix-e-s05-quantum-postulates.md#sec-appe-quantum)列出这些构造与物理陈述之间的桥接条件。
 
-接下来，让我们跨入本章第四节 [§39.4 自包含三元数拓扑粒子、场·波·粒三阶同体与“至大无外”四重证明](ch39-s27-self-contained-ternion-particle-and-no-exterior.md)（并由此衔接到 [§39.5](ch39-s28-dyad-relation-future-and-second-order-field.md)–[§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 的两阶关系场动力学与 `0 · 1/2 · 1` 纯有理因果射流母矩阵），回到三元数 $\mathbb{T}_3 \cong S^3(1)$ 本体自身，回答那声深层追问：**为什么这枚既不可线性书写、又处处齐性各向同性的闭合流形同时是场、是波、也是自包含粒子，并在彻底清零外置第 3 点 $C$ 的同时消除了宇宙的一切“之外”？**
+[§39.4](ch39-s27-self-contained-ternion-particle-and-no-exterior.md) 回到单位四元数模型自身，说明其内禀几何在“没有之外”的物理读法中起什么作用。
 
 ::: {.viz src="axiom-omega-five-qm-postulates-sandbox" height="620"}
 完整实验室：在紫色旋量环面上拖动琥珀旋量珠改变盲区相位 $\chi$ 与子午线射线角 $\theta$，并调节各公设滑块（翻转角 $\vartheta$、停机捏合强度 $\lambda$ 与 Alice 两轴夹角 $\gamma$），在同一枚旋量体与布洛赫球及账本台上依次检验霍普夫盲区纤维商映射、反自伴切矢实轴翻转与罗伯逊不确定性、格里森—布施二次迹刚性、全局等距扩张配局域幂等捏合以及双场单态齐雷尔松上界 $2\sqrt{2}$。冻结声明、文献与 `T1–T4` 桥接边界、数值核算及开放问题在依据栏与理论抽屉中分层标注。

@@ -284,6 +284,40 @@ For any five real readings define $z=(r_++r_-)/2$, $a=(r_+-r_-)/2$, $b=r_J-z$, $
 The three reference readings give $z,a,b$ directly. On subtracting $z$ from the terminal readings, the matrix sending $(C,S)$ to $(u,v)$ has rows $(a,b)$ and $(b,-a)$. Its square is $G$ times the identity. For $G>0$ this yields the inverse, with recovered squared length $H/G$. For $G=0$ both outputs equal the bias for every rotation, including the half turn. The full proof is checked by the Lean kernel.
 :::
 
+**What does a known gain save?** Suppose the magnitude $g=\sqrt{a^2+b^2}>0$ is supplied, while the bias $z$ and detector direction remain unknown. Try the same orthogonal pair of pointers on each route. Write $A,B$ for the two ordered pairs of readings and put $j=(1,1)$. At bias $z$ the two detector vectors would be $d=A-zj$ and $v=B-zj$. The rotation being measured takes $v$ to $d$.
+
+::: {.theorem #thm-affine-known-gain-matched-fit title="Matched readings at known gain" lean="D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain.matched_fit_iff"}
+Let $g>0$ be the known gain, and let $A$ and $B$ be the reference and unknown-route readings in the same ordered orthonormal basis. Put $j=(1,1)$, $w=A-B$, $m=(A+B)/2$, and $D=g^2-\|w\|^2/4$.
+
+- If $A=B$, a fit exists exactly when $(A_1-A_2)^2\le 2g^2$. The only fitting rotation is the identity.
+- If $j\cdot w\ne0$, define $z_0=(m\cdot w)/(j\cdot w)$. A fit exists exactly when $\|m-z_0j\|^2=D$. In that case the rotation is unique, with cosine $1-\|w\|^2/(2g^2)$ and sine $\det(m-z_0j,w)/g^2$.
+- If $w\ne0$ and $j\cdot w=0$, a fit exists exactly when $m\cdot w=0$ and $D\ge0$. In this compatible case the cosine is $1-\|w\|^2/(2g^2)$ and the possible sines are $\pm\sqrt{D/2}(w_2-w_1)/g^2$. There is just the half turn if $D=0$, and there are two inverse rotations if $D>0$.
+:::
+
+::: {.proof #pf-affine-known-gain-matched-fit}
+A bias gives a fit exactly when $d=A-zj$ and $v=B-zj$ both have norm $g$. Their positive common norm determines the rotation from $v$ to $d$. Subtracting and averaging the squared norms gives the equivalent conditions
+
+$$
+(m-zj)\cdot w=0,\qquad \|m-zj\|^2=D.
+$$
+
+The chord relation $\|d-v\|^2=\|w\|^2$ gives the cosine $1-\|w\|^2/(2g^2)$. The orientation of the five-reading design gives the sine $\det(v,d)/g^2=\det(m-zj,w)/g^2$.
+
+When $w=0$, the minimum of $\|A-zj\|^2$ over $z$ is $(A_1-A_2)^2/2$. Completing the square, if $(A_1-A_2)^2\le 2g^2$ the compatible biases are $z=(A_1+A_2)/2\pm\sqrt{g^2/2-(A_1-A_2)^2/4}$. When $j\cdot w\ne0$, the first equation fixes the bias at $z_0$. When $w\ne0$ and $j\cdot w=0$, the first equation requires $m\cdot w=0$, which puts $m-zj$ on the line through $j$. On that line $D=0$ gives only the zero center, while $D>0$ gives two opposite centers. For these centers the biases are $z=m_1\mp\sqrt{D/2}$. At $D=0$ both formulas give $m_1$. At $D>0$ the two determinants with $w$ are nonzero and opposite. The full proof is checked by the Lean kernel.
+:::
+
+For instance, $A=(0,g)$ and $B=(g,0)$ admit biases $0$ and $g$. These give a positive and a negative quarter turn. Can a different choice of pointers remove such collisions for every detector and rotation?
+
+::: {.theorem #thm-affine-known-gain-four-shot-collision title="Four fixed shots admit a half-turn ambiguity" lean="D5/S3/Geometry/AngularReadouts/AffineDetectorKnownGain.four_shot_collision"}
+Fix any table of at most four shots, with the route and unit pointer of every shot specified before reading the detector. For every supplied $g>0$ there are two worlds with gain $g$, identical readings and oriented rotations that differ by a half-turn.
+:::
+
+::: {.proof #pf-affine-known-gain-four-shot-collision}
+If the pointers on a route span at most a line, take opposite length-$g$ detector vectors perpendicular to that line. Keep the other route's vector and the bias fixed. Every reading agrees while the rotations differ by a half turn. Otherwise each route has two independent pointers. Let $ae$ and $bf$ be the vectors that have dot product 1 with both pointers on their respective routes, with $a,b>0$ and $e,f$ of unit length. Let $J$ turn vectors through a positive quarter-turn and set $t=g/\sqrt{a^2+b^2}$. Take detector vectors $d_\pm=t(\pm ae+bJe)$ and $v_\pm=t(\pm bf-aJf)$ with shared bias $\mp t$ in the corresponding world. All four vectors have length $g$. The bias change cancels each projection change. If $U$ is the proper rotation sending $f$ to $e$, then $UJv_+=d_+$ and $-UJv_-=d_-$. Thus the fitted rotations differ by a half-turn in this case as well. The full proof is checked by the Lean kernel.
+:::
+
+The five-reading design above supplies the matching upper bound. Its antipodal reference pair directly determines the shared bias.
+
 ## 5.4 Pure Geometric Rotor Atlas of Standard Single-Qubit Gates ($X, Y, Z, H, S, T$) {#sec-single-qubit-gates-as-rotors}
 
 We are now ready to bring the six workhorse single-qubit gates of quantum computing — the Pauli gates $X, Y, Z$, the Hadamard gate $H$, the phase gate $S$, and the $\pi/8$ gate $T$ — down from their abstract matrix pedestal and assemble their **three-dimensional Bloch rotor atlas**.

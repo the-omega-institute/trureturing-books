@@ -30,6 +30,12 @@
 第 3 款对 `Hurwitz.Core` 与 `S5.Generator` 的有限构造子逐项核验模方 $4$ 与 $1^2 + (\pm 2)^2 = 5$ 及六阶切比雪夫—赫克递推迹；第 4 款对有限顶点链结构归纳消去内部中继顶点并在首尾同取 `base` 时归零，再由显式顶点锥同伦 $e(x, y) := F(\mathrm{base}, x, y)$ 配合 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 无选择公理地完成充要互推。完整证明由 Lean 内核检查。
 :::
 
+::: {.remark #rem-ch31-hurwitz-prime-metacommutation title="赫维茨素旋子的元交换"}
+**文献结果，未在本书形式化。** 取范数分别为不同素数 $p,q$ 的赫维茨素旋子 $P,Q$。交换范数的次序时，乘积 $PQ$ 可改写为 $Q'P'$，范数依次为 $q,p$。两因子之间可移入单位元及其逆。固定 $Q$，在左乘单位的等价类上，$P\mapsto P'$ 是一个置换。对奇素数 $p$，它置换 $p+1$ 个类，符号是勒让德符号 $\left(\frac{q}{p}\right)$。见 [H. Cohn、A. Kumar，*Metacommutation of Hurwitz Primes*（2015），定理 1.1](https://doi.org/10.1090/S0002-9939-2014-12358-6)。
+
+用 [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) 的六个素数检验这条结论。令 $p\in\{3,5,7,11,13\}$、$q\in\{2,3,5,7,11,13\}$ 且 $q\ne p$。对这 $25$ 个有序对，枚举范数为 $q$ 的赫维茨整数，以 $v\mapsto Q^{-1}vQ$ 计算在 $\mathbb F_p$ 上的射影零模方方向所受的置换。全部 $4{,}344$ 个置换的符号都与二次特征一致（有限计算，计算方法见同文定理 3.1）。这里先给定寄存器的素数与赫维茨整数环。细分规则、模型输入与第三层恰取最小六个素数的结论各有自己的依据。
+:::
+
 现在将 [§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md) 原初极小圆弧时空体 $\mathcal{B}_\Omega$ 在因果轴向区间 $u \in [0, 1]$ 上的双圆弧方程，与完备化黎曼函数 $\xi(s) = \operatorname{xiReading}(s)$ 在临界带实部区间 $\operatorname{Re}(s) \in [0, 1]$ 上的解析对称性并列对照（`MODEL` + `手工推导` + `LEAN ✓`）：
 
 $$

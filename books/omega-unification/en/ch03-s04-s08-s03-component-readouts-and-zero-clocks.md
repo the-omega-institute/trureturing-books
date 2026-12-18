@@ -207,7 +207,7 @@ Let $M<N+1$ unit complex contacts $z_r$ have weights $a_r>0$, and let $\omega$ b
 The analysis matrix $C$ maps $N+1$ inputs into $M$ outputs. Its kernel has dimension at least $N+1-M$. On this kernel the shifted matrix acts by $\omega$. In every direction its quadratic form exceeds or equals $\omega$ times the squared norm because the remaining term is $\|Cx\|^2$. The full proof is checked by the Lean kernel.
 :::
 
-::: {.proposition #prop-ou-klein64-spectral-visibility title="Recovery of signed visibility from consecutive harmonics" status="written-proof" proof="pf-ou-klein64-spectral-visibility" source="Issue #6142, comment 7433931778" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1573"}
+::: {.proposition #prop-ou-klein64-spectral-visibility title="Recovery of signed visibility from consecutive harmonics" lean="D5/S3/Observer/Tomography/CosineVisibility.recover_visibility_as_negative_median D5/S3/Observer/Tomography/CosineVisibility.visibilityEstimate_error D5/S3/Observer/Tomography/CosineVisibility.visibility_minimax_lower D5/S3/Observer/Tomography/CosineVisibility.visibility_first_gains_collision"}
 Index a symmetric matrix $A$ from $0$ through $4m$. Set its diagonal to zero and its off-diagonal entries to $y_{|i-j|}$. Then $u=-\operatorname{median}\lambda(A)$. If each mean has absolute error at most $\epsilon\ge0$, the smallest possible worst-case absolute estimation error is $\min(4m\epsilon,1)$. The first $4m-1$ positive gains can give identical noiseless means for opposite unit visibilities.
 :::
 
@@ -215,6 +215,8 @@ Index a symmetric matrix $A$ from $0$ through $4m$. Set its diagonal to zero and
 Write $G_{ij}=\sum_\ell w_\ell\cos((i-j)\theta_\ell)$. The addition formula expresses each phase contribution as two outer products, from the vectors with entries $\cos(j\theta_\ell)$ and $\sin(j\theta_\ell)$. Hence $G$ has rank at most $2m$ and diagonal one. Since $A=u(G-I)$, at least $2m+1$ of its $4m+1$ eigenvalues equal $-u$, including when $u=0$. Under noise the absolute row sums of the perturbation are at most $4m\epsilon$. This bounds its spectral norm and therefore the displacement of the middle eigenvalue. Clip the recovered value to $[-1,1]$ if $4m\epsilon<1$, and return zero otherwise.
 
 To see sharpness, split the nontrivial $(4m+1)$-st roots of unity into two groups of $m$ conjugate pairs each. Give each pair weight $1/m$ within its group. For every $1\le k\le4m$ the sum of the $k$-th powers over both groups is $-1$. Taking cosines counts each pair once, so the reading on the first group with visibility $+h$ minus the reading on the second with visibility $-h$ is $-h/(2m)$ in every coordinate. At $h=\min(4m\epsilon,1)$ their midpoint obeys the noise bound for both, forcing absolute error at least $h$ for one. For the noiseless obstruction use the $4m$ roots of $z^{4m}=-1$ and the same grouping. Their power sums vanish for $1\le k<4m$, giving the claimed collision.
+
+The full proof is checked by the Lean kernel.
 :::
 
 `ARGUED` If $|u|\ge v_0>0$, the sign is uniformly recoverable precisely for $\epsilon<v_0/(4m)$, with $v_0\le1$. At equality the midpoint construction applies with $h=v_0$. In the book's classical RH setting at fixed $t\ne0$, Landau's formula bounds each fixed nonconstant Fourier sum over the positive zero ordinates through height $H$ by $O_{k,t}(H)$. The zero count grows as $\Theta(H\log H)$, so Weyl's criterion gives dense phases $\gamma t$ modulo $2\pi$. A source free to choose its atoms and weights from these phases can approximate the extremizers. The prescribed infinite [zero-spectrum Gram matrix](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram) requires separate rank or tail control. The observable here measures transport relative to the reference. Comparing the routes' proper times requires an independent clock reading. [@thm-ou-ch03-imported-rh]
@@ -840,7 +842,7 @@ The table allows freely chosen rational retention labels $R=1/2+x/8$. Requiring 
 
 **Which moments can a given address base reproduce with one native clock speed per address?** The freely chosen rational labels of [@thm-ou-klein64-quadrature-exact-degree-seven] match through degree seven on 64 addresses. Keep the same uniform target and require each label to be the first coordinate of a rational point on the unit circle. As the address count grows through powers of the base, the attainable degree is determined by the prime divisors of that base.
 
-::: {.theorem #thm-ou-native-circle-radix status="written-proof" proof="pf-ou-native-circle-radix" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7432621902 and 7432558528" request="https://github.com/the-omega-institute/trureturing-requests/issues/1562" title="Exact native-circle moments by address base"}
+::: {.theorem #thm-ou-native-circle-radix lean="D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix.exact_native_circle_radix" title="Exact native-circle moments by address base"}
 Let $X$ be uniform on $I=[(4-\sqrt7)/8,(4+\sqrt7)/8]$. Each equally probable address carries one speed $r_i=C(\nu_i)=(1-\nu_i^2)/(1+\nu_i^2)$, with $\nu_i\in\mathbb Q\cap[0,1]$ and $r_i$ strictly inside $I$. Speeds may repeat. For each integer $d\ge0$, let $\mathcal N_d$ be the set of positive address counts $N$ for which there are speeds satisfying
 
 $$
@@ -863,6 +865,12 @@ Thus the prime divisors of $g_d$ are exactly the primes with $d(p)\le d$. For an
 :::
 
 ::: {.proof #pf-ou-native-circle-radix}
+First determine when each prime divides every admissible count. For $2$ and $3$, the low-order moments and explicit configurations give the thresholds. For split primes, choose rational native speeds with prescribed negative $p$-adic valuations while preserving positive quadrature weights. For inert primes, a finite-field polynomial gives the divisibility condition, and a construction below that degree shows it is sharp. The radix criterion for the additive semigroup of counts then gives the condition on feasible depths.
+
+The full proof is checked by the Lean kernel.
+
+:::
+
 Write $X=(4+\sqrt7\,u)/8$ with $u$ uniform on $[-1,1]$. The odd powers of $u$ average to zero, giving
 
 $$
@@ -908,7 +916,6 @@ $$
 The numerator factors have coefficients integral at $p$. The scalar denominators have inverses integral at $p$ since $v_p(y_j/y_k)=a_k-a_j\ne0$. Hence $\ell_j$ has zero constant term and coefficients of valuation at least $a_j>L$. The weight $\mathbb E\ell_j(Y)$ has positive valuation, and the remaining weight $1-\sum_{j>0}\mathbb E\ell_j(Y)$ is a unit. All weights are strictly positive and can be cleared with a denominator coprime to $p$. This works at every fixed degree. [Split-prime construction and radix criterion](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902)
 
 Positive rational quadrature gives a nonempty $\mathcal N_d$. Concatenating lists adds their moment sums, so $\mathcal N_d\cup\{0\}$ is closed under addition. Choose finitely many admissible counts with gcd $g_d$ and divide them by $g_d$. Fix one of the normalized counts $a$. The nonnegative sums of the normalized counts form a subgroup modulo $a$, since a submonoid of a finite group is a subgroup. Their gcd is one, so they reach every residue. Choose one sum for each residue and add copies of $a$ to cover all sufficiently large integers. It follows that every sufficiently large multiple of $g_d$ is admissible. If all its prime divisors divide $B$, then $g_d\mid B^h$ for all large enough $h$. A missing prime rules out every positive power.
-:::
 
 Base $64$ lacks $3$, so its exactness stops at degree one. Base $6$ lacks $7$ and reaches degree four. Base $42$ lacks $11$ and reaches degree six. Base $462$ lacks $19$ and reaches degree ten. Each bound is attained at sufficiently large depths.
 

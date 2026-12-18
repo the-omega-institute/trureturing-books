@@ -332,3 +332,655 @@ An adaptive policy reads the first prefix. Outside the two regions, the compleme
 The scalar edges $(1,1),(3,2),(10,3)$ each have normalized gap below $1852$ throughout the band. With capacity factors $p_1+p_2$ on the left and $p_1$ on the right, their endpoints are disjoint and can carry $p_1^2,p_1p_2,(p_1+p_2)p_{10}$ respectively. Writing $S_j=\gamma_j^2+1/4$, the two nontrivial capacity comparisons are $S_1+S_2>S_3$ and $(S_1+S_2)S_3<S_2S_{10}$. The widened Platt ordinate intervals verify both inequalities and give $(p_1+p_2)p_{10}/2>0.0027$. Hence the adaptive policy improves on the entire family above by more than $0.0027$ in the short-arc limit. [First ten Platt ordinates](https://www.lmfdb.org/zeros/zeta/list?N=1&limit=10&format=plain)
 
 A lower bound on the unrestricted value keeps the full two-read continuation. For any budget $N\ge2$, couple a mass $J_L$ of the first draws along joint edges. On that mass, fix a common report at each address and use it on every read of the first draw. Conditional on any matched pair, the two routes still have equal weights and the fresh samples have their original independent law. Simulating all reads of the first draw leaves at most $N-1$ reads on fresh samples. The adversary can use a separate continuation for each pair, obtaining $V_L^{(N)}\ge J_LV_L^{(N-1)}$. This argument also applies by taking finite joint flows with masses approaching $J_L$. In particular the third-plateau unrestricted three-read risk is bounded below by $(p_1+p_3)[F_L(U,p_1)+p_3]/2+O(r_L)$.
+
+## Fixed endpoints, clock imbalance and relative transport {#ou-right-corner-holonomy-clock-fiber}
+
+`MODEL / ARGUED` Work on the unit round spinor sphere $S^3$. Fix signed endpoints $P,R$ with $c=P\cdot R\in(0,1)$, and a positive acute right join through $Q$. Write $u=P\cdot Q=\cos a$, $v=Q\cdot R=\cos b$. Orthogonality at $Q$ gives $uv=c$. In the logarithmic overlap calibration $A=-K\log u$, $B=-K\log v$ with $K>0$, the direct and broken clock totals coincide at $S=-K\log c=A+B$. Every positive split of this fixed total is possible with continuous geometric waypoints. To see it, put $e=(R-cP)/\sqrt{1-c^2}$ and choose any unit $w$ perpendicular to $P,R$. For the desired $u,v$ define
+
+$$
+Q=uP+\frac{v(1-u^2)}{\sqrt{1-c^2}}e
++\sqrt{\frac{(1-u^2)(1-v^2)}{1-c^2}}\,w .
+$$
+
+Its norm is one and its two endpoint inner products are $u,v$. The tangent dot product at $Q$ is proportional to $c-uv=0$. Thus all positive time splits are attained with the same fixed endpoints by this calibration. Conversely the endpoint inner products determine the two displayed in-plane coefficients, leaving precisely the choice of $w$ on the transverse unit circle.
+
+The relative round parallel transport has principal rotation angle $\mathcal E$ equal to the spherical excess of the right triangle in the totally geodesic two-sphere spanned by $P,Q,R$. Let $\delta=|A-B|$. Then
+
+$$
+\boxed{\displaystyle
+\cos\mathcal E=\frac{u+v}{1+c}
+=\frac{\cosh(\delta/(2K))}{\cosh(S/(2K))}.}
+$$
+
+Indeed the right spherical triangle gives $\tan(\mathcal E/2)=\tan(a/2)\tan(b/2)$, so its square is $(1-u)(1-v)/((1+u)(1+v))$. The cosine of twice the arctangent yields $(u+v)/(1+uv)$. Substituting the exponential overlaps gives the hyperbolic expression. This uses the round holonomy calibration of the preceding sections. In particular the relative angle is strictly positive for positive legs and is largest for equal legs.
+
+Given the endpoints and the relative transport angle, the unordered pair of overlaps is the root pair of $X^2-(1+c)\cos\mathcal E\,X+c=0$. Equivalently the inner signed-clock radius is
+$$
+\delta=2K\operatorname{arcosh}\!\bigl(\cos\mathcal E\cosh(S/(2K))\bigr).
+$$
+Viewing relative transport as a rotation at $P$, it fixes the normal to the plane $\operatorname{span}(e,w)\subset T_PS^3$. The rotation on that plane has angle $\mathcal E$ with sign fixed by the chosen orientation of the loop. Its action on $e$ is $\cos\mathcal E\,e\pm\sin\mathcal E\,w$. Thus the full oriented relative transport recovers $w$ through the nonzero sine. The sign is fixed for all positive splits with that orientation, by continuity without degeneracy. The two possible orders of the root pair then give the only possible intermediate points, coalescing for equal legs. Recording the first leg's length resolves the order.
+
+The inverse has sharp square-root sensitivity at the equal-leg configuration. For two possible imbalances $\delta_1,\delta_2$, at the same total,
+$$
+|\delta_1-\delta_2|
+\le 2K\sqrt{2\cosh(S/(2K))\,|\cos\mathcal E_1-\cos\mathcal E_2|}.
+$$
+This follows from $\cosh x-\cosh y\ge(x^2-y^2)/2\ge(x-y)^2/2$ for $x\ge y\ge0$. At $\delta=0$ the change of cosine is asymptotic to $\delta^2/(8K^2\cosh(S/(2K)))$, so the exponent $1/2$ is sharp. On $\delta\ge\delta_0>0$ the inverse is Lipschitz with constant $2K\cosh(S/(2K))/\sinh(\delta_0/(2K))$ in the cosine variable.
+
+If one also fixes the total angular length $L=a+b$ at constant arc-length speed, its compatibility with the endpoint enforces
+$$
+\cos(a-b)=2c-\cos L,\qquad
+\arccos c<L\le2\arccos\sqrt c .
+$$
+The lower inequality is the strict geodesic triangle inequality. The upper bound follows from $2c-\cos L\le1$, attained by equal lengths. Every intervening value occurs by continuity of the positive splits, with $L\to\arccos c$ at a vanishing leg. Thus imposing this additional measured total fixes the unordered angular and logarithmic lengths. If only the logarithmic total is held fixed, each imbalance $0\le\delta<S$ is possible. Combined with the [signed native spin preparation](appendix-a-observed-clock-composition.md#ou-signed-clock-stochastic-order), any broken-law even increment distribution supported in $[-S,S]$ can be obtained at the same endpoints when the corner is a continuous waypoint and the sign gate is mounted independently. At the radius $S$ one uses an aligned sign gate with positive legs.
+
+### Finite waypoint orbits give a finite prime-mean inverse {#ou-fixed-orbit-finite-prime-inverse}
+
+If the intermediate point must belong to the fixed start's orbit under products of native Hurwitz letters, the allowed waypoint set is finite because every product is a bilateral Hurwitz action. This restricts the possible imbalances to a finite catalogue. The aligned branch adds the outer total radius. Let $r_1,\ldots,r_N$ be the distinct known radii, all in $[0,h]$ with $h<\log(3/2)/2$. The unknown even law is $\sum_i p_i U_{r_i}$. First, $N$ sufficiently narrow prime-two means suffice to identify all weights. Use the normalized inverse-variance probes from the finite-mean theorem, with $j=J,J+1,\ldots,J+N-1$. Put $y_i=\exp(-r_i^2/h^2)$, $a_*=e^{-1}$, $b_*=\exp[-(\log(3/2)/h-1)^2]<a_*$ and $w_2=\log2/\sqrt2$. The response matrix has entries
+
+$$
+C_{k,i}=w_2y_i^{J+k}+E_{k,i},\qquad |E_{k,i}|\le C_0 b_*^{J+k-1},\qquad 0\le k<N .
+$$
+
+The remainder follows by the separated prime branches and the uniformly finite first weighted moment of their pushforward. Divide each column by $w_2y_i^J$. The resultant matrix converges to the Vandermonde $V_{k,i}=y_i^k$, since the error entries are bounded by $C_1(b_*/a_*)^{J-1}$. Distinct radii give distinct $y_i$, hence invertibility for sufficiently large $J$. More explicitly for $N\ge2$ put $\Delta_y=\min_{i\ne j}|y_i-y_j|$. Lagrange interpolation bounds $\|V^{-1}\|_\infty\le(2/\Delta_y)^{N-1}$, because each row is the coefficient vector of a Lagrange basis polynomial with monomial coefficient sum bounded by the product of $(1+y_j)/|y_i-y_j|$. Choose $J$ such that $NC_1(b_*/a_*)^{J-1}(2/\Delta_y)^{N-1}\le1/2$. A Neumann series then gives
+
+$$
+\|C^{-1}\|_\infty\le\frac{2}{w_2a_*^J}(2/\Delta_y)^{N-1}.
+$$
+
+For one radius its weight is already fixed by probability normalization. For larger catalogues this yields an explicit finite-data error bound on the weights. This argument keeps all prime-power contributions, including reflected centers. The conditioning depends on the known radii and the required variance scale. [Normalized prime-mean design](appendix-a-native-observer-prime-residues.md#native-prime-finite-mean-matching-upper)
+
+Probability normalization removes one query, giving the sharp exact count $N-1$ in the unrestricted probability simplex on these radii. Order the $y_i$ so $y_N$ is the smallest and eliminate $p_N=1-\sum_{i<N}p_i$. Take $J,J+1,\ldots,J+N-2$. In the resulting square matrix of differences $C_{k,i}-C_{k,N}$, divide column $i<N$ by $w_2y_i^J$. Its target part is $y_i^k-(y_N/y_i)^Jy_N^k$, and the non-target errors again tend uniformly to zero. Since each $y_N/y_i<1$, the matrix tends to the Vandermonde on the remaining $N-1$ points, which is invertible. Conversely for any deterministic adaptive protocol using fewer than $N-1$ exact scalar means, run it on the uniform weights. The resulting transcript fixes its probe rows. There is a nonzero vector annihilating those rows and the all-ones normalization row, by dimension. Small positive and negative perturbations of the uniform weights along this vector stay in the simplex and produce the same sequential transcript. Thus no such protocol identifies every law on the catalogue.
+
+## A strict trace gap for one and two joins with the full product clock {#ou-product-clock-trace-obstruction}
+
+`MODEL / ARGUED` Consider a two-leg and a three-leg round route with positive acute legs. Impose the cosine product rule on every contiguous subpath of each route. Suppose they have the same signed endpoints with overlap $c\in(0,1)$, and the same total logarithmic clock $S=-K\log c$. Write $s_i=\cos a_i$ for the leg overlaps. Close each route by the same direct short return arc, and let $M_m=\operatorname{tr}F_m/3$ be the normalized tangent transport trace for $m$ legs. The positive scalar part $w_m$ of the corresponding short-loop Spin lift satisfies
+
+$$
+w_m^2=\frac{\prod_{i=1}^m(1+s_i)}{2^{m-1}(1+c)}
+=\frac{\prod_{i=1}^m\cosh(A_i/(2K))}{\cosh(S/(2K))},
+\qquad M_m=\frac{4w_m^2-1}{3},\quad m=2,3 ,
+$$
+
+where $A_i=-K\log s_i$. For two legs this is the preceding right-triangle holonomy formula. For three legs choose an orthonormal basis with $q_0=e_0$, $q_1=s_1 q_0+\sqrt{1-s_1^2}e_1$, $q_2=s_2 q_1+\sqrt{1-s_2^2}e_2$, and $q_3=s_3 q_2+\sqrt{1-s_3^2}e_3$. Such a basis exists by the full Gram product rule. Split the closed loop along the shared diagonal $q_0q_2$ into triangles $012$ and $023$. Each is right. Their holonomies based at $q_0$ have perpendicular axes, since the first has normal $e_3$ and the second lies in the tangent plane generated by $e_3$ and the projection of $q_2$. The direct diagonal transports cancel in the composition. The scalar part of the product of the two Spin lifts equals the product of the scalar parts because their axes are perpendicular. Their squared scalars are $(1+s_1)(1+s_2)/(2(1+s_1s_2))$ and $(1+s_1s_2)(1+s_3)/(2(1+c))$, respectively. This proves the formula.
+
+At fixed $S>0$ alone the possible squared scalar values for each $m$ fill the interval
+$$
+\left[\frac{\cosh^m(S/(2mK))}{\cosh(S/(2K))},1\right).
+$$
+The lower endpoint follows by strict convexity of $\log\cosh$ and occurs exactly at equal logarithmic times. The supremum follows by concentrating all time in one leg, with the remaining positive legs tending to zero. The positive simplex is connected, and the value is strictly less than one at every interior point because $\cosh(x+y)>\cosh x\cosh y$ for positive $x,y$. The three-leg minimum is strictly below the two-leg minimum since $x\mapsto\log\cosh x/x$ increases strictly on the positive axis. Consequently at fixed endpoints and logarithmic clock, every two-leg trace can also be produced by some three-leg route.
+
+### Recording the common total angular length eliminates trace equality
+
+Suppose the two routes also have the same total angular length $L$. Denote the two-leg angles by $A,B$ and three-leg angles by $a,b,d$. Put
+$$
+p=\tan(A/2),\quad q=\tan(B/2),\quad P=pq,
+\qquad x=\tan(a/2),\quad y=\tan(b/2),\quad z=\tan(d/2),
+$$
+$$
+Q=xy+xz+yz,\qquad E=(xy)^2+(xz)^2+(yz)^2,
+\qquad B_*=Q^2-E=2xyz(x+y+z)>0.
+$$
+Since the acute two-leg route has $L<\pi$, all of $P,Q$ are in $(0,1)$ by the half-angle cosine formula for the common $L$. Let $D_2=(1+p^2)(1+q^2)$ and $D_3=(1+x^2)(1+y^2)(1+z^2)$. Adding the numerator and denominator of the product of the leg cosines gives
+$$
+D_2(1+c)=2(1+P^2),\qquad D_3(1+c)=2(1+E).
+$$
+The squared cosine of half the common total gives $(1-P)^2/D_2=(1-Q)^2/D_3$. Consequently, with $R=2\cos^2(L/2)/(1+c)$ and $f(t)=(1-t)^2/(1+t^2)$,
+$$
+R=f(P)=\frac{(1-Q)^2}{1+E}>\frac{(1-Q)^2}{1+Q^2}=f(Q).
+$$
+The function $f$ decreases strictly on $[0,1)$, hence $Q>P$. Using $w_2^2=R/(1-P)^2$ and $w_3^2=R/(1-Q)^2$ yields the strict transport trace separation
+$$
+\boxed{\displaystyle M_3-M_2=\frac{4(P^2-E)}{3(1+P^2)(1+E)}>0.}
+$$
+Thus the three-leg rotation is strictly smaller in principal angle whenever the total angular length and full product-rule clock both agree. For a fixed such pair, absolute trace error strictly below half the gap on each route guarantees discrimination, and midpoint reports attain the threshold.
+
+The gap has a uniform small-angle law, including positive legs collapsing at unequal rates. As $L\downarrow0$, $Q=O(L^2)$, $P<Q$ and
+$$
+f(P)-f(Q)=\frac{(1-Q)^2 B_*}{(1+E)(1+Q^2)}=O(B_*).
+$$
+Since $f'$ is bounded away from zero near zero, $Q-P=O(B_*)$. Thus $P^2-E=B_*-(Q-P)(Q+P)=B_*(1+O(L^2))$. Each half-angle tangent equals half its angle times $1+O(L^2)$ uniformly for positive angles bounded by $L$. It follows that
+$$
+M_3-M_2=\frac{abdL}{6}(1+O(L^2)).
+$$
+The bound depends on the three positive leg lengths and remains a relative asymptotic when one of those lengths is much smaller than the others. This gives an additional scalar invariant for the full product-rule preparations with matched physical length. [Full contiguous Gram rule and its equal-length preparations](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+## Exact clock defect required for a local-right trace coincidence {#ou-local-corner-trace-clock-defect}
+
+`MODEL / ARGUED` Let a three-leg route have positive acute angles $a,b,d$ and two local right joins, and put $L=a+b+d<\pi$. Write $s_1=\cos a,s_2=\cos b,s_3=\cos d$, $g_0=s_1s_2s_3$, and let the endpoint overlap be $g=g_0+r>0$. The local-right condition permits exactly $|r|\le\sin a\sin d$ by the endpoint residual circle. Compare the route to a two-leg right route of the same total length $L$, signed endpoints and direct return arc. Define
+$$
+x=\tan(a/2),\quad y=\tan(b/2),\quad z=\tan(d/2),\quad
+t=xz,\quad s=x+z,\quad Q=t+ys,
+$$
+$$
+U=(1+s_1)(1+s_3),\qquad \xi=-r/U .
+$$
+The feasibility range for $\xi$ is $[-t,t]$.
+
+The squared Spin scalar of the three-leg closed-loop transport is
+$$
+w_3^2=\frac{(1+s_1)(1+s_2)(1+s_3)}{4(1+g)}(1+r/U)^2 .
+$$
+For verification expand the product $(1+q_0q_3)(1+q_3q_2)(1+q_2q_1)(1+q_1q_0)$ of the four short-arc lift numerators. The scalar part of four vectors $a_1a_2a_3a_4$ is $(a_1\cdot a_2)(a_3\cdot a_4)-(a_1\cdot a_3)(a_2\cdot a_4)+(a_1\cdot a_4)(a_2\cdot a_3)$. The local-right products $q_0\cdot q_2=s_1s_2$ and $q_1\cdot q_3=s_2s_3$ reduce the sixteen scalar terms to $2(1+s_2)[(1+s_1)(1+s_3)+r]$. Dividing by the four short-arc divisors gives the formula. Its scalar is positive because $|r|<U$. The two-leg formula from the preceding section is $w_2^2=2/[(1+g)D_2]$, where $D_2=(1+p^2)(1+q^2)$ for the two half-angle tangents $p,q$. Put $P=pq$, $E=(xy)^2+(xz)^2+(yz)^2$, and $D_3=(1+x^2)(1+y^2)(1+z^2)$. Then $D_3(1+g_0)=2(1+E)$ and $U D_3=4(1+y^2)$.
+
+Common $L$ gives $(1-P)^2/D_2=(1-Q)^2/D_3$. Both $1-P,1-Q$ are positive since $L<\pi$. Equality of the transport traces is equality of the positive scalars, hence
+$$
+1-Q=(1-P)(1+r/U).
+$$
+The relation $D_2(1+g)=2(1+P^2)$ and the preceding identities then yield, with $v=r/U$,
+$$
+v^2+(Q-y^2)v+ty(s+y)=0 .
+$$
+Indeed $1+E+2(1+y^2)v=(1+P^2)(1+v)^2$ and $Q=P-(1-P)v$. Subtracting gives $Q^2-E=2v(y^2-Q-v)$, and $Q^2-E=2ty(s+y)$. For $0\le v\le t$ the quadratic equals $v^2+tv+ys(v+t)+y^2(t-v)>0$. Thus every coincident trace has $r<0$. Writing $v=-\xi$ gives exactly
+$$
+\boxed{(t-\xi)(\xi-ys)=y^2(t+\xi),\qquad ys<\xi<t.}
+$$
+In particular the four vertices span four dimensions at every feasible trace coincidence. The equality also implies $\xi>y(s+y)$ since $\xi(t+ys-y^2-\xi)=ty(s+y)$ and the positive factor multiplying $\xi$ is strictly less than $t$.
+
+The allowed algebraic trace coincidences have an explicit threshold on the middle half-angle. Put $\lambda=y/\sqrt t$, $\kappa=s/\sqrt t\ge2$, $\alpha=\kappa\lambda$ and $\beta=\lambda^2$. For $u=\xi/t$, the equation is $(1-u)(u-\alpha)=\beta(1+u)$ on $\alpha<u<1$. Such roots exist exactly when
+$$
+\boxed{\lambda+\sqrt{1+\kappa\lambda}\le\sqrt2.}
+$$
+To see this, for $\alpha<1$ the maximum of $(1-u)(u-\alpha)/(1+u)$ on the interval is $(\sqrt2-\sqrt{1+\alpha})^2$. Its derivative is $-1+2(1+\alpha)/(1+u)^2$, so the maximum is attained uniquely at $u=\sqrt{2(1+\alpha)}-1$. For $\alpha\ge1$ the feasible interval is empty. Consequently there are two distinct roots under strict inequality, and one double root at equality. In terms of $\kappa$ the threshold is
+$$
+\lambda_* =\frac{2}{\kappa+2\sqrt2+\sqrt{(\kappa+2\sqrt2)^2-4}} .
+$$
+For equal outer legs this reduces to $\lambda_*+\lambda_*^{-1}=2+2\sqrt2$.
+
+Conversely for each root $\xi$ define the endpoint overlap $g=g_0-U\xi$ and retain the candidate if $g>0$. The residual circle realizes the corresponding three-leg route. The desired product of the two half-angle tangents is $P=(Q-\xi)/(1-\xi)$. It lies in $(0,1)$ and is less than $P_0=t/(1-ys)$, because $Q<1$ and $\xi>ys$. Put $T=\tan(L/2)=(s+y(1-t))/(1-t-ys)$. At $P_0$,
+$$
+T^2(1-P_0)^2\ge4P_0
+$$
+by $(s+y(1-t))^2\ge4t(1-ys)$. The inequality remains true for $P<P_0$ since the left side grows and the right side decreases. Thus the equation $p+q=T(1-P),\ pq=P$ has positive real roots. Their half-angle sum is $L/2$. The identities above give the cosine product $g$ and the same transport trace. Since the angle sum is less than $\pi$ and $g>0$, the two angles are acute. If $L\le\pi/2$, positivity of the resulting endpoint overlap is automatic from the two positive angles with that sum. This proves necessity and sufficiency including feasibility of the matching two-leg route.
+
+The direct endpoint logarithmic clock must exceed the sum of the three leg clocks by
+$$
+D_T=-K\log(g/g_0)>\frac{K U y(s+y)}{g_0}.
+$$
+The bound uses $g=g_0-U\xi>0$, $-\log(1-u)\ge u$ and $\xi>y(s+y)$. As $L\downarrow0$, the lower bound is $K bL(1+O(L^2))$ uniformly even for a positive collapsing middle leg. The leading constant is attained asymptotically by taking equal outer angles tending to zero and a middle angle of smaller order, with the smaller root. In that regime $\lambda\to0$, $\xi/t\to0$ and $\xi/[y(s+y)]\to1$ by the quadratic, so the logarithmic defect has the stated asymptotic. Thus a trace coincidence with common angular length requires a positive, leading-order endpoint-clock defect. The vanishing-defect full product rule excludes these coincidences. [Local-right residual circle and equal-outer trace discriminant](appendix-a-native-gate-calibration-and-clocks.md)
+
+### Joint clock and trace resolution, uniform for collapsing legs {#ou-local-corner-joint-trace-clock}
+
+Keep the local-right notation and common angular length and endpoints. Put $v=r/U$, $F(v)=v^2+(Q-y^2)v+ty(s+y)$, and let $P$ be the product of the two-leg half-angle tangents. Define $P_0=(Q+v)/(1+v)$, which lies in $(0,1)$ since $|v|\le t$, $Q>t$ and $Q<1$. Set $A=1+E+2(1+y^2)v=D_3(1+g)/2$ and $A_0=(1+v)^2+(Q+v)^2$. Both are positive. The equality of total lengths implies
+
+$$
+f(P)=\frac{(1-Q)^2}{A},\qquad f(P_0)=\frac{(1-Q)^2}{A_0},
+\qquad A_0-A=2F(v),\qquad f(t)=\frac{(1-t)^2}{1+t^2}.
+$$
+
+Since $f$ is strictly decreasing on $[0,1)$, $P_0-P$ has the sign of $F(v)$. The ratio of the scalar parts is $w_3/w_2=(1-P)/(1-P_0)$, so the exact normalized trace difference is
+
+$$
+M_3-M_2=\frac43 w_2^2\frac{(P_0-P)(2-P-P_0)}{(1-P_0)^2}.
+$$
+
+In particular its sign is the sign of the quadratic $F(v)$ throughout the feasible family. As $L\downarrow0$, all $P,P_0,Q,v=O(L^2)$ uniformly. Using $f'(t)=-2(1-t^2)/(1+t^2)^2$ and the mean value theorem in the first identity gives
+
+$$
+M_3-M_2=\tfrac83 F(v)(1+O(L^2)),\qquad D_T/K=-4v(1+O(L^2)).
+$$
+
+Both estimates are relative with uniform error factors, including arbitrarily small positive legs and points approaching exact trace coincidence. At $v=0$ the first becomes the full-product trace law. Since $|F(v)-F(0)|\le C L^2|v|$ and $F(0)=ty(s+y)=abdL(1+O(L^2))/16$, every compatible pair has
+
+$$
+\boxed{\displaystyle
+\max\{|D_T|/K,|M_3-M_2|\}\ \ge\ \frac{abdL}{6}(1-O(L^2)).}
+$$
+
+Indeed when the dimensionless clock gap is less than $8F(0)/3$, the clock relation forces $|v|=O(F(0))$. Consequently the trace gap retains the indicated leading term. Otherwise the clock alone exceeds the claimed lower bound. In every family in which the zero-defect product route admits a matching two-leg route of common length, choosing that overlap attains the lower bound to relative order $O(L^2)$. This shows sharp joint resolution in those families. With a closed coordinate error bound on each route in both dimensionless clock and normalized trace, the common-report threshold for a fixed pair is exactly half the displayed maximum, by taking coordinatewise midpoints.
+
+At an actual positive zero ordinate $\gamma$, under the chapter's RH input the normalized phase factor for a real time $T$ is $e^{i\gamma T}$. On the small-angle calibration $a,b,d=O(1/\gamma)$ and fixed $K$, the two clock times are $O(K/\gamma^2)$ and $|\gamma D_T|=O(1/\gamma)$. The complex phase contrast is therefore $2|\sin(\gamma D_T/2)|=\gamma|D_T|(1+O(1/\gamma^2))$. In particular an exact transport-trace coincidence forces a phase contrast at least $K\gamma bL(1-O(1/\gamma^2))$. For positive limiting leg proportions at the Cayley scale, this contrast has a lower scale $1/\gamma$, whereas the joint trace resolution with full product clock has scale $1/\gamma^4$. This uses actual critical-line phases and the stated geometric clock calibration, with the phase origin shared by the two routes. [Cayley-calibrated zero-height corners](ch03-s04-s02-four-leg-orthogonal-routes.md)
+
+## A finite-scale trace obstruction for original native letters {#ou-native-elementary-trace-alias-obstruction}
+
+`ARGUED` Suppose a positive acute three-leg round route with two local right joins is generated by three original native letters on the signed sphere $S^3$. If its total angular length satisfies $L\le 2^{-16}$, it cannot have the same endpoint, length and closed-return transport trace as any two-leg round right route with positive acute legs. The finite bound concerns one original bilateral Hurwitz gate per leg.
+
+Let $G_1,G_2,G_3$ be the three native letters and $p_0$ the starting spinor. Each letter displaces $p_0$ by at most $2L$, by applying its isometry to the comparison with its own starting vertex. Its inverse gives the same displacement. The group $H$ generated by these letters has at most $288$ signed bilateral actions, and every group element can be represented using at most $287$ generators or inverses along a shortest Cayley graph path. Telescoping the displacements gives $|hp_0-p_0|\le574L$ for every $h\in H$. The group average of $p_0$ is therefore nonzero and its normalization is a unit fixed point $q_*$. Write the vertices in the form
+$$
+p_j=q_*(\cos\rho+\sin\rho\,v_j),\qquad |v_j|=1,\quad r=\sin\rho>0 .
+$$
+This representation follows because a letter $p\mapsto a p\bar b$ fixing $q_*$ becomes $x\mapsto b x\bar b$ after left translation by $q_*^{-1}$. The original right trigrams $b=(1\pm i\pm j\pm k)/2$ act as tetrahedral rotations of angle magnitude $2\pi/3$ around body-diagonal lines. Put $C_j=|v_j-v_{j-1}|$. The round chord is exactly $r C_j$, while the half-angle tangent of that leg is $rC_j/\sqrt{4-r^2C_j^2}$.
+
+Suppose a trace coincidence occurs. By the preceding exact local-right theorem, with $x,y,z$ the three half-angle tangents, it requires
+$$
+\frac{y}{\sqrt{xz}}\le\lambda_*(2)<\frac{109}{500},
+\qquad \frac{y(x+z)}{xz}<1.
+$$
+The upper bound follows by evaluating $\lambda+\sqrt{1+2\lambda}$ at $109/500$, where it exceeds $\sqrt2$. In particular the first and third axes are each distinct from the middle axis line. Otherwise the two adjacent rotations of magnitude $2\pi/3$ about the same line would have equal chord lengths, since distance to the line is preserved, giving $x=y$ or $z=y$ and violating the second inequality. Converting the first inequality to chords gives
+$$
+C_2\le\frac{109}{500}\frac{\sqrt{C_1C_3}}{\cos(L/2)}
+<\frac{11}{25},
+$$
+where $C_1,C_3\le2$ and $\cos(L/2)>109/110$ on the stated domain.
+
+Choose the nearest unit body diagonal $n$ on the middle axis line to $v_1$. If its angle to $v_1$ is $\theta\le\pi/2$, the middle chord is $C_2=\sqrt3\sin\theta$. The angle to $v_2$ is the same. Every other body-diagonal axis $m$ has $|m\cdot n|=1/3$, so
+$$
+|m\cdot v_j|\le\frac13+\frac{2\sqrt2}3\sin\theta
+<\frac13+\frac{22\sqrt{2/3}}{75}<\frac{23}{40},\qquad j=1,2 .
+$$
+For the last strict inequality one may use $\sqrt{2/3}<41/50$. A rotation by $2\pi/3$ about axis $m$ displaces a unit vector $v$ by chord length $\sqrt3\sqrt{1-(m\cdot v)^2}$. The first rotation preserves its own axis component from $v_0$ to $v_1$, and the last acts on $v_2$. The two outer chords therefore each exceed $\sqrt{3213}/40$. Since each physical round angle exceeds or equals its chord,
+$$
+L\ge r(C_1+C_3)>r\sqrt{3213}/20,
+\qquad \frac{|p_3-p_0|}{L}<\frac{40}{\sqrt{3213}}.
+$$
+For any two positive acute legs of angles $A,B$ and a right join with $A+B=L$, its signed endpoint chord has square $2(1-\cos A\cos B)\ge1-\cos L$. Its ratio to $L$ is therefore at least $(1-L^2/24)/\sqrt2$, using the sine Taylor bound. On $0<L\le2^{-16}$ this strictly exceeds $40/\sqrt{3213}$, as is checked by squaring positive quantities. Thus the endpoints cannot agree. The finite bound combines the continuous trace-coincidence constraint with the exact native stabilizer geometry. [Native small-route stabilizer reduction](appendix-g-matched-clock-prime-readouts.md)
+
+## Classification of short composite Hurwitz trace coincidences {#ou-native-composite-trace-alias-classification}
+
+`ARGUED` Now allow any finite product of the original native letters as the action of each leg. For a sufficiently short positive three-leg local-right route, equality of endpoint, length and transport trace to a continuous two-leg right route forces one of two analytic families with a coordinate half-turn on the middle leg. In both families the two outer leg angles are equal. Both families exist. If the two-leg counterpart is also required to use composite native actions, the coincidences are excluded for all sufficiently small positive total lengths.
+
+Use the same group average as in the original-letter obstruction, with $L\le2^{-16}$. After the fixed-point translation every positive leg is a nonidentity tetrahedral rotation about a body diagonal with angle magnitude $2\pi/3$, or a half-turn about a coordinate axis. Write each vertex as $q_*(\sqrt{1-R}+\sqrt R\,v_j)$ where $|v_j|=1$, $R=r^2>0$. The average bound gives $r\le1148L$. As before let $C_j=|v_j-v_{j-1}|$, and put $B=C_2<11/25$ from the necessary continuous trace condition. Adjacent rotations around the same axis line have equal chord magnitudes and are excluded by that condition.
+
+If the middle rotation has angle magnitude $2\pi/3$, its nearest axis direction $n$ has angle $\theta$ to $v_1,v_2$ with $\sin\theta=B/\sqrt3$. For a different diagonal outer axis its projective angle to $n$ is $\arccos(1/3)$, giving an outer chord lower bound $\sqrt{8/3}\cos\theta-B/3$. For a coordinate half-turn axis it is $\arccos(1/\sqrt3)$, giving $\sqrt{8/3}\cos\theta-2B/3$. Both follow by the spherical triangle inequality for distance to the unoriented axis followed by the chord formula. Thus
+$$
+C_1+B+C_3\ge2\sqrt{8/3}\sqrt{1-B^2/3}-B/3>1097/375>2\sqrt2 .
+$$
+Here $\sqrt{8/3}>8/5$ and $\sqrt{1-(11/25)^2/3}>24/25$. This bounds the signed endpoint chord divided by total angle above by $750/1097$, below $(1-L^2/24)/\sqrt2$, the two-leg lower bound. Thus the middle rotation is a coordinate half-turn.
+
+In that case $\sin\theta=B/2<11/50$, so $\cos\theta>97/100$ and the distance of $v_1,v_2$ to their nearest middle axis direction $n$ is less than $2/9$. An outer coordinate half-turn about a distinct axis gives chord at least $2\cos\theta$ and an outer diagonal rotation gives at least $\sqrt2\cos\theta-B/2$. Even one outer half-turn gives total tangent chord length at least $(2+\sqrt2)\cos\theta+B/2$, too large for endpoint chord at most two and the two-leg lower bound. Both outer rotations are therefore diagonal rotations. If the outer limiting coordinate directions $n_0=G_1^{-1}n$ and $n_3=G_3n$ are not antipodal, the endpoint tangent chord is at most $\sqrt2+4/9$ while the total is at least $2\sqrt2\cos\theta$, giving ratio below $7/10$, again excluding a match. The antipodal case permits a signed permutation of coordinates putting $n=e_1,n_0=e_2,n_3=-e_2$.
+
+Write
+$$
+v_1=(u,v,w),\quad v_2=(u,-v,-w),\quad
+v_0=(\sigma w,u,\sigma v),\quad v_3=(\tau w,-u,-\tau v),
+\qquad \sigma,\tau\in\{-1,1\}.
+$$
+These are all the signed cyclic permutations on the two outer legs with the indicated limiting directions. Put $D=v^2+w^2$, $A_\sigma=1-uv-\sigma w(u+v)$, $A_\tau=1-uv-\tau w(u+v)$. The two exact local-right equations are
+$$
+v(u+\sigma w)=D(1-RA_\sigma),\qquad
+v(u+\tau w)=D(1-RA_\tau).
+$$
+Indeed each right join enforces $1-RD_{02}=(1-RD_{01})(1-RD_{12})$ in chord deficit coordinates $D_{ij}=1-v_i\cdot v_j$, and substitution gives the equations. Positive middle length and $u>97/100$ exclude $w=0$, since that would require $u=v(1-RA_\sigma)$ with $|v|<11/50$. If $\sigma\ne\tau$, subtracting the equations gives $v=RD(u+v)$, and substitution gives $1-RA_\sigma=R(u+v)(u+\sigma w)$. By Cauchy–Schwarz the right side has magnitude at most $2R$ and the left side is at least $1-2R$. But $R\le(1148L)^2<1/4$. Thus $\sigma=\tau$, and a signed change of the third coordinate gives $\sigma=\tau=1$.
+
+### Exhaustive small-scale branches
+
+In this normal form set $u=\sqrt{1-v^2-w^2}$ and $A=1-uv-w(u+v)$. The local equation is $v(u+w)=D(1-RA)$. The outer overlaps are both $s_a=1-RA$, the middle is $s_b=1-2RD$, and the endpoint overlap is $g=1-2R(1-w^2)$. With $g_0=s_a^2s_b$ and $r_{\rm def}=g-g_0$, the local equation gives $A=1-D-uw+RAD$ and
+$$
+-r_{\rm def}=2Rw(u-w)+R^2(A^2+2AD)-2R^3A^2D\le2R\sqrt D+8R^2.
+$$
+The outer chord lower bound above gives $A>1/2$, and $U=(2-RA)^2>3$. Writing the half-angle tangents as $x$ on each outer leg and $y$ on the middle, we have $2x\ge\sqrt R$ and $y\ge\sqrt{RD}$. The preceding necessary trace-coincidence defect bound then gives $-r_{\rm def}>Uy(2x+y)>3R\sqrt D$. Hence $\sqrt D<8R$ for any short coincidence.
+
+The local equation has a unique analytic solution $v=v(R,w)$ near the origin by the implicit function theorem, since its derivative with respect to $v$ at $w=v=0$ is one. Its expansion is $v(R,w)=(1-R)w^2+O(w^3)$ with $v(R,0)=0$. Put $w=Rz$. The bound just proved ensures $z$ is bounded, and the expansions are
+$$
+A=1-Rz+O(R^2),\quad s_a=1-R+R^2z+O(R^3),\quad s_b=1-2R^3z^2+O(R^5),\quad
+g=1-2R+2R^3z^2,
+$$
+$$
+\eta:=r_{\rm def}/U=-R^2(1+2z)/4+O(R^3),\qquad
+x=\sqrt{R/2}(1+O(R)),\quad y=R^{3/2}|z|(1+O(R^2)).
+$$
+The last expansion is uniform for bounded $z$ because the analytic solution has the factor $w^2$. The trace-coincidence quadratic from the local-right theorem, now with equal outer half angles, is $F(\eta)=\eta^2+(x^2+2xy-y^2)\eta+x^2y(2x+y)=0$. Dividing gives the uniform limit
+$$
+R^{-3}F(\eta)\longrightarrow -\frac{1+2z}{8}+\frac{|z|}{\sqrt2}.
+$$
+There are exactly two simple roots
+$$
+z_+=\frac1{4\sqrt2-2},\qquad z_-=-\frac1{4\sqrt2+2}.
+$$
+On a neighborhood of either fixed-sign root, factor the half tangents as $x=\sqrt R X(R,z)$, $y=R^{3/2}|z|Y(R,z)$ with positive analytic $X,Y$. Also $\eta$ has an analytic factor $R^2$. Consequently $F/R^3$ extends analytically there through $R=0$. Its derivative in $z$ is nonzero at each root, so the implicit function theorem gives unique analytic branches $z=z_\pm(R)$ with these limits. Their middle legs are positive, their overlaps are positive, and the trace quadratic and residual conditions give continuous acute two-leg counterparts of exactly the same total angle and endpoint. The rotations in the displayed normal form are tetrahedral rotations, hence are generated by the original trigrams and can be mounted as bilateral conjugations with left and right words equal. This realizes both families. Conversely every shrinking sequence has bounded $z$ and every limit solves the displayed two-root equation. It eventually lies in the implicit-function neighborhoods, proving exhaustiveness at sufficiently small scales.
+
+### Exclusion when both paths use native composite actions
+
+Suppose both matched paths were native along a sequence $L\to0$. In the initial average include the generators from both paths, which retain the same displacement bound and finite group. This gives a common $q_*$ and tangent orbit. In the normal form the three-leg initial and final directions tend to $e_2,-e_2$. A native midpoint direction $m$ of the two-leg route tends to a coordinate axis on a fixed-action subsequence. In fact it must tend to one perpendicular to $e_2$. The endpoint chord divided by $\sqrt R$ tends to two and total length divided by $\sqrt R$ tends to $2\sqrt2$. The local right join gives, at leading order, the sum of squared two tangent leg chords equal to four. Together with the sum of the two chord lengths tending to $2\sqrt2$, this forces each to tend to $\sqrt2$.
+
+The exact right overlap equation of the two-leg counterpart is
+$$
+2w(w-m_1)=R(1-v_0\cdot m)(1-v_3\cdot m).
+$$
+It follows by expanding $g=(1-R(1-v_0\cdot m))(1-R(1-v_3\cdot m))$ and using $v_0+v_3=(2w,0,0)$. Divide by $R$ and pass to a limit on either branch. This requires $-2z_\pm\lim m_1=1$. The limit component belongs to $\{-1,0,1\}$ and neither $|z_+|$ nor $|z_-|$ is $1/2$. The contradiction proves that no both-native composite trace coincidence exists below some positive total-angle threshold. The explicit $2^{-16}$ reduction used above applies to every hypothetical sufficiently short pair, and the final exclusion uses the limiting analytic classification.
+
+### Explicit exclusion radius for composite actions on both paths {#ou-native-composite-explicit-trace-exclusion}
+
+The limiting two-native exclusion can be strengthened to the same explicit radius $0<L\le2^{-16}$ as the finite stabilizer reduction. In the common normal form obtained above, $R\le(1148L)^2<1/3000$ and $\sqrt D<8R$. Hence $u>99/100$ and $|A-1|\le16R+64R^2<1/100$. We have
+$$
+U=(2-RA)^2>39/10,\qquad
+2x\ge\sqrt{2RA}>(7/5)\sqrt R,\qquad y\ge\sqrt{RD}.
+$$
+The trace coincidence requires $-r_{\rm def}>Uy(2x+y)>(273/50)R\sqrt D$. But the exact normal-form defect bound can now be sharpened using $A^2+2AD<21/20$ to give $-r_{\rm def}<2R\sqrt D+(21/20)R^2$. Together these imply
+$$
+\frac{\sqrt D}{R}<\frac{105}{346}.
+$$
+
+Include the generators of both routes in the initial group average. The two-leg native midpoint direction $m$ is a signed coordinate permutation of $v_0=(w,u,v)$ and therefore has one large component $\pm u$. If this component is along $e_2$, then $m$ lies within $12R$ of one of $e_2,-e_2$. The respective endpoint directions $v_0,v_3$ are also within $12R$ of these two directions because their squared distance is $2D/(1+u)$ and $\sqrt D<8R$. Thus the tangent chord sum of the two-leg route is at most $2+24R$. Its total round angle divided by $\sqrt R$ is at most $(2+24R)/\sqrt{1-R}<21/10$, using $\arcsin t\le t/\sqrt{1-t^2}$. However the three-leg angle divided by $\sqrt R$ is greater than $2(\sqrt2u-\sqrt D)>27/10$ by the outer chord bound. This contradicts equal total angle.
+
+Otherwise $|m_2|\le8R$ and $|v_0\cdot m|,|v_3\cdot m|\le20R$, since $|v|+|w|\le\sqrt{2D}<12R$. The exact two-leg right overlap equation gives
+$$
+2w(w-m_1)=R(1-v_0\cdot m)(1-v_3\cdot m)
+\quad\Longrightarrow\quad
+\frac{|w|}{R}\ge\frac{(1-20R)^2}{2(1+8R)}>\frac{12}{25}.
+$$
+This contradicts $|w|/R\le\sqrt D/R<105/346$. All numerical inequalities used here reduce to rational comparisons at $R=1/3000$, with positive quantities squared when required. Hence for any two- and three-leg signed composite-native round paths of positive acute legs, local right joins, and total angle at most $2^{-16}$, exact equality of endpoint, total angle and closed-loop transport trace is impossible.
+
+### Rational overlap excludes the critical trace alias for arbitrary outer legs {#ou-native-rational-critical-trace}
+
+`ARGUED` Keep the local-right trace equation above. Suppose the three positive acute leg cosines and the signed endpoint overlap are rational. Then every exact trace coincidence forces $x/y$, $z/y$ and $xz$ to be rational. In particular the critical double root of the middle-leg threshold is impossible, even for unequal outer legs.
+
+Indeed put $X=x^2$, $Y=y^2$, $Z=z^2$. These and $\xi$ are rational by the half-angle and residual-overlap formulas. Expanding the trace equation gives
+$$
+ (\xi-Y)xz+(\xi-Z)xy+(\xi-X)yz=\xi(\xi+Y),
+ \qquad y(x+z)<\xi<xz.
+$$
+If $X,Y,Z$ have distinct square classes in $\mathbb Q_{>0}^\times/(\mathbb Q^\times)^2$, then $xz,xy,yz$ are the three nontrivial square roots in a biquadratic extension. Together with one they are linearly independent over $\mathbb Q$, contradicting the strictly positive right side. If precisely two classes agree, the irrational part must vanish. For $X,Z$ in the same class that part is $y(x+z)(\xi-xz)$, strictly negative. For $X,Y$ in the same class it is $z(x+y)(\xi-xy)$, strictly positive. For $Y,Z$ in the same class it is $x(y+z)(\xi-yz)$, also strictly positive. All three classes therefore agree, so the pairwise products and ratios of $x,y,z$ are rational.
+
+Write $A=y/x$, $B=y/z$, $\alpha=A+B$, $\beta=AB$, and $u=\xi/(xz)$. The feasibility inequality gives $A,B>0$ and $A+B<u<1$. The quadratic $(1-u)(u-\alpha)=\beta(1+u)$ has discriminant
+$$
+ \Delta=(1+\alpha-\beta)^2-4(\alpha+\beta)
+       =[(1-A)(1-B)]^2-8AB.
+$$
+Its root $u$ is rational, hence $\Delta$ is a rational square. If $\Delta=0$, the equation $[(1-A)(1-B)]^2=8AB$, considered as a quadratic in $B$, has discriminant $32A(1+A^2)$. Since $B$ is rational and $0<A<1$, there is a positive rational $w$ with $w^2=2A(1+A^2)$. Set $P=2A$, $Q=2w$. Then $0<P<2$ and $Q^2=P^3+4P$. The rational substitution
+$$
+ U=P+4/P>4,\qquad V=Q(P^2-4)/P^2\ne0
+$$
+gives $V^2=U^3-16U$ by direct multiplication. Hence
+$$
+ \ell=\frac{U^2-16}{|V|},\qquad r=\frac{8U}{|V|},\qquad h=\frac{U^2+16}{|V|}
+$$
+are positive rational numbers with $\ell^2+r^2=h^2$ and $\ell r/2=4$. Dividing each by two yields a rational right triangle of area one. Fermat's right-triangle theorem excludes this. For completeness, clearing denominators and dividing out the common integer factor would yield a primitive integer right triangle with square area. Its legs have the form $2mn,m^2-n^2$, where $m>n>0$ are coprime and of opposite parity. The four factors $m,n,m+n,m-n$ of the area are pairwise coprime, so each is a square. Write $m=r_0^2,n=s_0^2,m+n=t_0^2,m-n=u_0^2$. The odd squares $t_0^2,u_0^2$ differ by $2s_0^2$, so $s_0$ is even. The positive integer legs $(t_0+u_0)/2,(t_0-u_0)/2$ have hypotenuse $r_0$ and square area $(s_0/2)^2$, giving a triangle of strictly smaller hypotenuse. Repeating contradicts the least positive integer hypotenuse. Thus $\Delta>0$.
+
+If $n_A,n_B$ are the reduced denominators of $A,B$, the nonzero square $\Delta$ has denominator dividing $(n_A n_B)^2$. In particular $\sqrt\Delta\ge1/(n_A n_B)$. The two algebraic endpoint-overlap candidates differ by exactly
+$$
+ \sin a\sin d\sqrt\Delta
+ \ge\frac{\sin a\sin d}{n_A n_B}.
+$$
+If both are feasible, reading their endpoint overlaps with error strictly below half this gap separates the two candidates. With all three cosine denominators at most $H$, the half-angle ratios satisfy $n_A^2<2H^2$ and $n_B^2<2H^2$ by writing $A^2=Y/X$ and $B^2=Y/Z$ in terms of the reduced rational cosines. Thus the gap is at least $\sin a\sin d/(2H^2)$.
+
+Every finite signed bilateral Hurwitz word is a rational orthogonal matrix. From a common rational projective seed, division by the common squared seed norm makes all signed endpoint and leg overlaps rational. This theorem excludes the continuous critical locus for every such route with the stated local-right and acute geometry. For roots of positive discriminant, further orbit and oriented-volume conditions may be needed. The result uses the exact route equation and arithmetic descent, independently of the prime spectral evaluation.
+
+For an example of the remaining arithmetic requirement, choose equal outer half-angle tangents $x=z=1/5$ and $y=3/70$. Then $A=B=3/14$, $\Delta=(23/196)^2$, and the two roots are $u=3/4$ and $u=31/49$. The positive rational overlaps are $g=2449041/3318484$ and $g=30706421/40651429$, respectively. The angular total is below $\pi/2$, so the local residual circle and matching two-leg construction realize both continuous routes. However their oriented four-volume magnitudes, obtained from $\sin^2 a\sin b\sqrt{1-u^2}$, are $2625\sqrt7/829621$ and $18000\sqrt{10}/5807347$. A common rational projective seed forces rational oriented four-volume as well, since each of the four rational numerator vectors is divided by the same square root of the squared seed norm. Both candidates therefore fail that native-reachability condition. All displayed rational values and radicals are verified by exact arithmetic.
+
+### Density of rational simple trace coincidences and rational-volume realization {#ou-native-rational-simple-trace}
+
+For each rational $0<A<1$, set $c=1-A$, $k_0=c+4A/c$ and $k_* = k_0+\sqrt{k_0^2-c^2}$. For rational $k$ in $(k_0,k_*)$ put
+$$
+ B=\frac{2c(k-k_0)}{k^2-c^2},\qquad \delta=c-kB.
+$$
+Direct substitution gives $\delta^2=[(1-A)(1-B)]^2-8AB$. Moreover $B$ increases strictly from zero to the critical positive root $B_*(A)$ on this interval, since its derivative has the sign of $-k^2+2k_0k-c^2$. At $k_*$, $\delta=0$. The discriminant decreases strictly in $B$ on $[0,1]$, and its value at $B=1-A$ is negative, so $B_*(A)<1-A$. For $0<B<B_*(A)$ the discriminant is positive, and both roots of the normalized alias equation lie in $(A+B,1)$ by the threshold theorem. Rational choices of $k$ therefore give rational simple roots dense in this interval of middle-to-outer ratios. Varying rational $A$ gives density in the strict feasible ratio region.
+
+For each of these rational ratio pairs and either rational root $u$, fix any positive rational $r$ and choose
+$$
+ C=1-u^2,\qquad x=\sqrt C\,r,\qquad y=A x,\qquad z=(A/B)x.
+$$
+All three leg cosines and $\xi=u xz$ are rational. By taking $r$ sufficiently small, the angular total is below $\pi/2$, so the preceding converse realizes both continuous routes. The oriented four-volume magnitude $\sin a\sin b\sin d\sqrt{1-u^2}$ is rational: each sine belongs to $\sqrt C\,\mathbb Q$ and the product has the factor $C^2$. Hence the rational oriented-volume obstruction can be removed by choosing the common half-angle square class appropriately.
+
+A stronger rational-coordinate realization is available when $C=s_1^2+s_2^2$ for rational $s_1,s_2$. Take orthonormal vectors in $\mathbb R^4$ given by
+$$
+ e_0=(1,0,0,0),\quad e_1=(0,s_1,s_2,0)/\sqrt C,\quad
+ e_2=(0,-s_2,s_1,0)/\sqrt C,\quad e_3=(0,0,0,1).
+$$
+Let $q_0=e_0$, $q_1=\cos a\,e_0+\sin a\,e_1$, $q_2=\cos b\,q_1+\sin b\,e_2$ and $n=-\sin a\,e_0+\cos a\,e_1$. Put
+$$
+ q_3=\cos d\,q_2+\sin d\,(u n+\sqrt C\,e_3).
+$$
+The displayed vectors are rational unit vertices. The tangent along each incoming arc is orthogonal to the chosen outgoing tangent at both joins. The endpoint overlap is $g=g_0-u\sin a\sin d$, as required by the trace equation. For example $A=B=3/14$ and $u=31/49$ give $C=(12/49)^2+(36/49)^2$, so the rational realization holds at arbitrarily small positive total angle. These vertices realize the local-right three-leg route and have a continuous two-leg counterpart with exactly the same total angle, endpoint and transport trace. The previously proved exclusion for two fully native composite routes applies at small angles, so common membership of these vertex sets in a native orbit is a further constraint. The construction also leaves rational coordinate realization of the two-leg counterpart as an additional condition.
+
+### An exact pair and triple with rational unit vertices
+
+Both routes can also have rational vertices at once. Set $C=8/9$, $u=1/3$, and choose the three half-angle tangents and the two half-angle tangents as follows:
+$$
+ (x,y,z)=\sqrt C\,(1/20,1/120,1/15),\qquad
+ (p,q)=\sqrt C\,(5/56,207/5780).
+$$
+The ratio pair is $A=1/6,B=1/8$. It satisfies $(1-u)(u-A-B)=AB(1+u)=1/36$. Since $C=(2/3)^2+(2/3)^2$, use the preceding rational three-leg construction with $s_1=s_2=2/3$. Its endpoint overlap is $g=14612025367/14854421483$. For the two-leg route, take the initial midpoint $m=\cos(2\arctan p)e_0+\sin(2\arctan p)e_1$ and endpoint $q'_3=\cos(2\arctan q)m+\sin(2\arctan q)e_2$. The cosine product is exactly $g$. Both are rational unit vectors. If $q'_3\ne q_3$, the rational orthogonal reflection in the hyperplane normal to $q'_3-q_3$ fixes $e_0$ and maps $q'_3$ to $q_3$. Apply it to $m$ to get the desired two-leg midpoint. The local right condition is preserved.
+
+Equality of total angle follows from the addition formula for the half angles. Canceling their common factor $\sqrt C$ gives the exact equality
+$$
+ \frac{1/20+1/120+1/15-C/(20\cdot120\cdot15)}{1-C(1/(20\cdot120)+1/(20\cdot15)+1/(120\cdot15))}
+ =\frac{5/56+207/5780}{1-C(5/56)(207/5780)}.
+$$
+Both denominators are positive, and both totals are less than $1/4$ by the short-angle bound for the triple and the injectivity of tangent on $(0,\pi/2)$. The exact normalized common trace is $196440863/196442979$, obtained independently from the two Spin scalar formulas as well as the alias equation. Thus all five vertices, both corner conditions, the common endpoint, angular total and normalized trace admit simultaneous rational realization. The signed endpoint clock defect of the triple remains positive. The exact rational-coordinate construction includes no native orbit assumption.
+
+### A uniform finite-radius stabilizer bound for native routes {#ou-native-stabilizer-plane-bound}
+
+`ARGUED` For every finite collection of signed native composite paths from the same starting spinor, each with total round angular length at most $L\le1/4$, their cumulative actions have a common unit fixed point $q_*$. The squared transverse radius $R$ of every vertex around this point is bounded by
+$$
+ R\le \frac53 L^2 .
+$$
+In particular, every exact local-right three-leg native trace coincidence with a continuous two-leg right counterpart at the same endpoint and total angle $L\le1/4$ has equal outer leg angles. If both routes are composite-native, no such exact coincidence exists for $0<L\le1/72$.
+
+For the finite group of signed bilateral Hurwitz actions, compute the rational matrix $Q_G=(I-G)^{\mathsf T}(I-G)$ for each action. The exact replay enumerates all 288 matrices using the 24 doubled Hurwitz units on each side. The identity is the sole zero. For the 205 nonsingular matrices, $Q_G>I/4$ in the positive-definite order. Each of the remaining 82 nonidentity matrices satisfies $Q_G=k E$ for $k=3$ or $4$, where $E$ is the orthogonal projection onto the complement of its two-dimensional fixed plane. There are 50 distinct such planes. For the 721 disjoint pairs their projection complements satisfy $E_i+E_j>I/18$. For every pair of distinct intersecting planes, the positive spectrum of $E_i+E_j$ is at least $2/5$. For the 696 triples whose planes intersect pairwise but have trivial collective intersection, $E_i+E_j+E_k>I/6$. These are exact rational comparisons. The certificate checks positive definiteness by leading principal minors, and the positive-spectrum estimate by nonnegativity of the principal minors of $(E_i+E_j)^2-(2/5)(E_i+E_j)$.
+
+Write every vertex as $h p_0$ for a cumulative action $h$ of its own path, where $p_0$ is the common start. Its Euclidean displacement from $p_0$ is at most its round distance, and hence at most $L$. All nonidentity $h$ must have fixed planes since $L\le1/4$. For such a plane with complement projection $E$, $\|Ep_0\|^2\le L^2/3$. Any two disjoint planes would give a sum of squared projection distances greater than $1/18$, whereas $2L^2/3\le1/24$. Any three pairwise-intersecting planes with trivial common intersection give a sum greater than $1/6$, whereas $L^2\le1/16$. Consequently all planes share a nonzero subspace. In fact, two distinct planes share a line, and any further plane must contain that line by the triple condition. For two such planes the positive-spectrum bound gives the squared distance from $p_0$ to their line at most $(5/2)(2L^2/3)$. For a single distinct plane the bound is at most $L^2/3$. In either case the projection of $p_0$ onto the common subspace is nonzero. Normalize it to obtain $q_*$. Each cumulative action fixes $q_*$, so after left translation it acts by a tetrahedral conjugation, and $R$ is identical at all vertices.
+
+The discrete normal-form argument in the earlier composite trace theorem up to equality of the two outer overlaps now applies for $L\le1/4$. Indeed $\cos(L/2)\ge127/128>109/110$, giving the same middle chord bound $C_2<11/25$. The two-leg endpoint lower ratio $(1-L^2/24)/\sqrt 2$ still exceeds $7/10>750/1097$, which preserves the axis and limiting-direction exclusions. The two local-right equations in the resulting signed cyclic normal form force the two signs to agree when $R<1/4$, guaranteed by $R\le5/48$. Thus the outer overlaps are exactly equal. The unequal outer angles of the exhibited rational five-vertex trace coincidence at total angle below $1/4$ rule out native reachability of its triple even after changing the common frame.
+
+For $L\le1/72$, the stronger bound $R\le5/15552<1/3000$ satisfies every remaining small-transverse-radius comparison in the explicit composite-native exclusion. That result therefore applies with the improved angular radius $1/72$. No approximation to the finite-group matrices or their spectrum is used in the certificate or the exclusion.
+
+### The endpoint-axis observation separates every local-right trace coincidence {#ou-local-right-trace-axial-obstruction}
+
+Let the closed three-leg round route have vertices $p_0,p_1,p_2,p_3$ and return by the direct minor arc. Write $s_i=p_{i-1}\cdot p_i$, $g=p_0\cdot p_3$, $c=p_0\cdot p_2$, and $D=\det(p_0,p_1,p_2,p_3)$ in an oriented ambient frame. Assume the joins use short arcs, $0<g<1$ and $c>-1$. In an oriented tangent basis at $p_0$, put $v_i=p_i-(p_i\cdot p_0)p_0$ and $k=v_3/\sqrt{1-g^2}$. If the Spin lift of the closed transport is $(w,j)$ with the convention obtained by positive short-arc transport around the fan triangles, then
+$$
+ j\cdot k=\frac{D}{2\sqrt{(1-g)(1+s_1)(1+s_2)(1+s_3)}}.
+$$
+To verify this, close the first two legs via $p_2\to p_0$, then transport around the triangle $p_0,p_2,p_3$. The two unit-quaternion numerators are $(A_1,v_1\times v_2)$ and $(A_2,v_2\times v_3)$ with $A_1=1+s_1+s_2+c$, $A_2=1+c+s_3+g$. Their respective squared normalization factors are $N_1^2=2(1+s_1)(1+s_2)(1+c)$ and $N_2^2=2(1+c)(1+s_3)(1+g)$. In the chronological product the imaginary numerator is
+$$
+ A_2(v_1\times v_2)+A_1(v_2\times v_3)+(v_2\times v_3)\times(v_1\times v_2).
+$$
+Taking its dot product with $v_3$ gives $D(A_2-v_2\cdot v_3)=D(1+c)(1+g)$, since the double cross product is $-Dv_2$. Division by $N_1N_2\sqrt{1-g^2}$ proves the formula.
+
+For two local right joins let $r=g-s_1s_2s_3$ and $U=(1+s_1)(1+s_3)$. If $H$ is the closed rotation matrix, the axial vector of $(H-H^{\mathsf T})/2$ is $2wj$. The earlier scalar formula therefore gives the exact signed endpoint-axis observation
+$$
+ \chi=2w(j\cdot k)=\frac{D(1+r/U)}{2\sqrt{1-g^2}}.
+$$
+In every feasible trace coincidence, $r/U=-\xi$ with $y(x+z)<\xi<xz<1$. The local-right residual circle gives $|D|=\sin a\sin b\sin d\sqrt{1-(\xi/(xz))^2}>0$. Hence $\chi\ne0$. A closed two-leg right route has axis perpendicular to the endpoint direction, so its $\chi$ is zero, including after any rotation of the tangent reference about $k$. This proves that a common fixed endpoint direction always distinguishes the full rotations in these local-right trace coincidences. The common-frame trace forgets precisely the additional endpoint-axis information used here. For the exact five-rational-vertex example, direct transport of all three tangent basis vectors confirms $\chi^2=8381499392/35712761343802173$ for the triple and zero for the pair.
+
+### Uniform tilt threshold in collapsing trace coincidences {#ou-local-right-trace-axis-tilt}
+
+For a local-right trace coincidence retain $X=x^2,Y=y^2,Z=z^2,t=xz$, $u=\xi/t$, $\alpha=y(x+z)/t$, and $P=t(1+\alpha-u)/(1-tu)$, the product of the matching two half-angle tangents. Denote the absolute latitude of the three-leg rotation axis relative to the plane perpendicular to the endpoint direction by $\Lambda\in(0,\pi/2]$. Since the two-leg right triangle has Spin scalar squared $1/(1+P^2)$, its common three-leg counterpart has imaginary part squared $P^2/(1+P^2)$. The endpoint-axis formula above and the exact local-right Gram determinant give
+$$
+ \sin^2\Lambda=\frac{(1+P^2)(1-tu)^2Y(1-u^2)}{(1+\alpha-u)^2[X+Y+Z+XYZ+2(1+Y)tu]}.
+$$
+Indeed $D^2=64t^2Y(1-u^2)/D_3^2$, $\prod_i(1+s_i)=8/D_3$ and $D_3(1-g)=2[X+Y+Z+XYZ+2(1+Y)tu]$, where $D_3=(1+X)(1+Y)(1+Z)$. The difference terms $XYZ+2Ytu$ are bounded by $O(L^2)(X+Y+Z+2tu)$. The prefactor $(1+P^2)(1-tu)^2=1+O(L^2)$ is uniform. Consequently
+$$
+ \sin^2\Lambda=\frac{Y(1-u^2)}{(1+\alpha-u)^2(X+Y+Z+2tu)}(1+O(L^2))
+$$
+uniformly as the total angular length $L\downarrow0$, even for legs collapsing at unequal rates.
+
+For equal outer legs put $\lambda=y/x$. In the joint limit $L\to0,\lambda\to0$ the lower root satisfies $u_{\rm low}\sim2\lambda$, and the upper root satisfies $1-u_{\rm high}\sim2\lambda^2$, from $(1-u)(u-2\lambda)=\lambda^2(1+u)$. Their latitudes obey
+$$
+ \Lambda_{\rm low}\sim\lambda/\sqrt2,\qquad
+ \Lambda_{\rm high}\sim\lambda/2.
+$$
+If each readhead independently may tilt by at most $\eta$, with free azimuth and roll, the two possible axis sets intersect for the first time at $\eta=\Lambda/2$. The spherical latitude has Lipschitz constant one for angular distance, and the matching axes on a common meridian attain the threshold. The equal rotation angle then gives equality of the entire observed rotation, including the native gate readings derived from it. A common synchronous frame rotation preserves relative axis separation and has no such effect.
+
+In the two native composite three-leg analytic branches of the earlier classification, $w=Rz_\pm(R)$ and $\lambda\sim\sqrt2|z_\pm(0)|R$. The residual parameter $u=\xi/t$ tends to zero, so both branches use the lower trace root. The total length satisfies $L^2\sim8R$. The corresponding sharp independent tilt threshold therefore has the common quadratic scale
+$$
+ \eta_*\sim\frac{|z_\pm(0)|}{16}L^2,
+ \qquad z_+(0)=\frac1{4\sqrt2-2},\quad z_-(0)=-\frac1{4\sqrt2+2}.
+$$
+This is a threshold for a native triple and its continuous two-leg counterpart under endpoint-referenced independent observer tilts.
+
+## Induced geodesics with equal endpoint-registered transport orbits {#ou-induced-full-endpoint-roll-equivalence}
+
+`MODEL / ARGUED` The thin induced-geodesic matching construction gives a stronger equivalence after adjusting the middle length at a different scale. For some fixed positive $a<1-1/\sqrt2$ there are continuous two- and three-leg induced-geodesic routes with common signed endpoints, physical lengths, normal reset clocks and relative transport angles, and the same signed axial component of the rotation about the common endpoint direction. Consequently their positive-scalar Spin lifts agree after an appropriate roll of the registered observation frame about that direction. All forward legs are positive, and all joins are right in both the normal and induced-geodesic metrics as in the underlying construction.
+
+Use the [analytic matching family](appendix-g-matched-clock-prime-readouts.md) with parameters $(\epsilon,b)$. The three normal leg angles are $\epsilon a,\epsilon b,\epsilon$, and the three matching parameters of the two-leg route and the meridian orientation are analytic in $(\epsilon,b)$ near $(0,0)$. Keep the notation $N_1,V,E_2,E_3$, $K=\cos\alpha V+\sin\alpha E_3$, and $J=-\sin\alpha V+\cos\alpha E_3$. Let $n$ be the unit normal-sphere direction from the shared start to the shared finish. Define $\chi_m$ to be the signed projection of the skew vector $\sin\Omega_m\,\widehat n_m$ of the actual closed transport on $n$ in an oriented tangent frame.
+
+At $b=0$ all three-route vertices are in the subspace spanned by $N_1,V,E_3$, which contains the meridian axis. Reflection in the remaining direction $E_2$ is an induced-metric isometry and fixes every short geodesic between these vertices. Their Gauss-normal path also lies in that subspace, so transport fixes $E_2$ and $\chi_3(\epsilon,0)=0$. The normal full-product transport formula, with matching orientation, gives
+$$
+\chi_{3,\rm round}=\frac{\sin(\epsilon a)\sin(\epsilon b)\sin\epsilon}{2\sqrt{1-H_0^2}},
+\qquad H_0=\cos(\epsilon a)\cos(\epsilon b)\cos\epsilon .
+$$
+The analytic comparison between physical and round geodesics from the matching construction gives a transport error $O(\epsilon^4)$ uniformly for $b$ near zero. The unit endpoint direction is analytic after division of its numerator and norm by $\epsilon$. Therefore the axial difference between actual and round three-route transports is analytic, divisible by $\epsilon^4$, and vanishes at $b=0$. It has the factor $\epsilon^4 b$. Hence
+$$
+\chi_3=\epsilon^2b\,A(\epsilon,b),\qquad
+A(0,0)=\frac{a}{2\sqrt{1+a^2}}>0.
+$$
+The normal two-leg return has zero axial skew identically, and the same comparison gives $\chi_2=\epsilon^4 B(\epsilon,b)$ with analytic $B$. We compute its value at the base of the matching family.
+
+### The leading intrinsic correction to the pair's axial skew
+
+At the waist use coordinates $(\lambda,h)$ where $\lambda$ is normal latitude and $h$ are angular normal coordinates in the unit two-sphere perpendicular to $K$, centered at $N_1$. The induced and round metrics are $D^2 d\lambda^2+f(\lambda)^2g_{S^2}$ and $d\lambda^2+\cos^2\lambda g_{S^2}$, with $D=1/\sqrt2$, $f(\lambda)=D\cos\lambda-1/2$, and $r=f(0)$. Both Christoffel arrays vanish at the chart origin. Their linear difference, evaluated on an arbitrary tangent displacement $d=d_K K+d_h$, is
+$$
+\Delta\Gamma(\lambda,h)(d,d)
+=-\lambda\bigl(c_1|d_h|^2K+2c_2d_Kd_h\bigr),
+\qquad c_1=1/(2D),\quad c_2=1/(2r).
+$$
+Indeed the meridional array has angular entries $-ff'/D^2$ in the induced metric and $\cos\lambda\sin\lambda$ in the round metric. The mixed angular entries are $f'/f$ and $-\tan\lambda$. The intrinsic angular Christoffel arrays are common. Taylor expansion gives the stated formula.
+
+For a segment with leading scaled endpoints $P,Q$ and $d=Q-P$, the coordinate difference between its physical geodesic and its round geodesic is $\epsilon^3 z(t)+O(\epsilon^4)$ on $0\le t\le1$, with the same estimate for first derivatives. The geodesic equation and common boundary values give
+$$
+z''(t)=-\Delta\Gamma(P+td)(d,d),\qquad z(0)=z(1)=0.
+$$
+Thus $\int_0^1 z(t)\,dt=\Delta\Gamma((P+Q)/2)(d,d)/12$, because the Dirichlet Green weight in this integral is $t(1-t)/2$ and the forcing is affine.
+
+The body tangent connection transported through the Gauss map is the spherical tangent connection. In a radial parallel frame the connection has linear term given by one half of the unit sphere curvature tensor applied to the coordinate position. Consequently the leading difference of the skew vectors of the two closed returns is, up to the fixed orientation convention, the first variation of the Euclidean area vector $\tfrac12\oint x\times dx$ in the chart. Terms of connection order at least two contribute $O(\epsilon^5)$ to this difference, and the commutator terms in the transport composition contribute $O(\epsilon^6)$ because each leading transport increment is $O(\epsilon^2)$ and its change is $O(\epsilon^4)$. On one segment the first area variation is $\epsilon^4\int_0^1 z\times d\,dt$, by integration by parts using the zero boundary values. Thus its coefficient, before a common orientation sign, equals
+$$
+\frac1{12}\lambda_{\rm mid}
+(2c_2d_K^2-c_1|d_h|^2)K\times d_h.
+$$
+
+At $\epsilon=b=0$ the leading scaled start and finish are $-aV,E_3$. Put $u=\cos\alpha$, $v=\sin\alpha$, $Z=au+v$, $H=u-av>0$. Their difference is $ZK+HJ$. The first pair displacement $U$ is horizontal, of length $a$, with $U\cdot(HJ)=a^2$. Consequently it has $J$ component $j=a^2/H$ and $E_2$ component $k=\pm\sqrt{a^2-j^2}$. Both bearings belong to the original matching construction because the intersection with the horizontal plane is transverse. The return segment has zero $E_2$ displacement. On the first forward segment the meridional midpoint is $-au$, the meridional displacement is zero, and $|d_h|=a$. On the second these quantities are $(v-au)/2,Z$, and $|d_h|^2=H^2-a^2$. Taking the axial projection of the area expression gives, in absolute value,
+$$
+|B(0,0)|=\frac{H|k|}{12\sqrt{1+a^2}}|F_1-F_2|,
+$$
+$$
+F_1=c_1a^3u,\qquad F_2=\frac{v-au}{2}\bigl(2c_2Z^2-c_1(H^2-a^2)\bigr).
+$$
+
+This coefficient is nonzero for all sufficiently small fixed $a>0$. To verify this, the simple angle root of the length equation at $b=0$ extends continuously to $a=0$ using the function $f_a$ in the matching proof. At $a=0$ it obeys $uB_1=v(A_1+1)$, where $A_1=\sqrt{1+C u^2}$, $B_1=\sqrt{1+C v^2}$ and $C=5+4\sqrt2$. The root is in $(0,\pi/4)$. At $v=1/3$, $u=\sqrt8/3$, one has $(A_1+1)^2-8B_1^2=2A_1-6>0$ since $C>9$. The strict decrease of the root function gives $0<v<1/3$ at $a=0$. There the bracket in $F_2$ is strictly less than $(2c_2-8c_1)/9=(2-2\sqrt2)/9<0$. Thus $F_2<0$ while $F_1=0$ in the limit. It follows by continuity that $F_1-F_2>0$ for sufficiently small fixed positive $a$. Also $k\ne0$ by $a<H$. Reflecting the pair bearing across the plane spanned by $K,J$ reverses its axial skew sign at $b=0$ while the rest of this limiting geometry is fixed. Choose the bearing that gives $B(0,0)>0$.
+
+### Exact equivalence at a cubic middle length
+
+The equality of signed axial skews within the matched family now reduces to the analytic equation
+$$
+b A(\epsilon,b)-\epsilon^2 B(\epsilon,b)=0 .
+$$
+Its $b$ derivative at the origin equals $A(0,0)>0$. The implicit function theorem gives an analytic choice
+$$
+b(\epsilon)=\epsilon^2\frac{B(0,0)}{A(0,0)}+O(\epsilon^3)>0
+$$
+for sufficiently small positive $\epsilon$. The middle normal angle and physical waist length are respectively $\epsilon b(\epsilon)$ and $r\epsilon b(\epsilon)$, both of order $\epsilon^3$. All three matching equations remain exact along this choice, so the principal transport angle, induced length and normal reset clock coincide. The signed axial skew also coincides. For small nonzero $\epsilon$, the common rotation has positive-scalar lift $(w,\mathbf v)$ with $w>0$ and $\sin\Omega\,\widehat n=2w\mathbf v$. Hence both routes have the same $w$ and the same $\mathbf v\cdot n$. These two numbers determine the orbit under rotations fixing $n$, since the length of the transverse component follows from unit norm. The returns therefore have identical transport in suitably rolled endpoint-registered frames. At any common subluminal constant speed the physical lengths also give equal elapsed time and proper time. This produces exact equivalence in the specified observation quotient using the continuous induced geodesics, with the middle leg retained at every positive scale.
+
+### Required roll and common-frame distance
+
+The same family has a strictly positive limiting roll between its two equivalent endpoint-registered frames. Keep the base parameters $u,v,H,Z,j,k$ above. At $b=0$ the leading three-leg Euclidean area vector is $aV\times E_3/2=aK\times J/2$. The two-leg area is $U\times(S-U)/2=U\times S/2$, where $U=jJ+kE_2$ and $S=ZK+HJ$. Since $|U|=a$, $|S-U|=1$ and these displacements are perpendicular, the two area vectors have the common norm $a/2$. The limiting oriented axes consequently have inner product $-jZ/a=-aZ/H$, obtained by taking the $E_2$ component of $U\times S$. The fixed orientation convention of the closed transport multiplies both area vectors by the same sign. The principal angle between the limiting axes is
+$$
+\beta_0=\arccos(-aZ/H)\in(\pi/2,\pi).
+$$
+Strictness follows from $Z>0$ and $k\ne0$. Along the cubic-middle equivalence branch let $t$ be the common axial component of the unit rotation axes relative to $n$. It is $O(\epsilon^2)$ by the just-derived axial skew and the rotation magnitude of order $\epsilon^2$. Then the least magnitude of a relative roll about $n$ aligning the two axes is exactly
+$$
+\beta(\epsilon)=\arccos\frac{\widehat n_2\cdot\widehat n_3-t^2}{1-t^2}
+=\beta_0+O(\epsilon).
+$$
+
+Let the common positive Spin scalar be $w$ and imaginary radius $\sigma=a\epsilon^2/4+O(\epsilon^3)$. With a single fixed frame the two relative tangent rotations $F_2,F_3$ have operator distance
+$$
+\|F_3-F_2\|_{\rm op}=2\sqrt{1-M^2}
+=a\epsilon^2\sqrt{\frac{1+aZ/H}{2}}+O(\epsilon^3),
+\qquad M=w^2+\sigma^2\widehat n_2\cdot\widehat n_3.
+$$
+The exact equality uses the principal rotation of the quotient of their signed Spin lifts, whose scalar inner product is positive here. More generally suppose each mounting may independently roll about the common endpoint direction by an angle of magnitude at most $\delta\ge0$ from the shared fixed frame. The attainable difference of rolls covers the interval $[-2\delta,2\delta]$ modulo $2\pi$. The shortest residual azimuth separation is therefore $\beta_\delta=\max(\beta(\epsilon)-2\delta,0)$. Taking the two transverse components to their closest attainable directions gives the exact minimum operator distance
+$$
+2\sqrt{1-M_\delta^2},\qquad
+M_\delta=1-\sigma^2(1-t^2)(1-\cos\beta_\delta).
+$$
+The positive scalar inner product of every mounted pair ensures that maximizing the inner product minimizes the rotation distance. In the unconstrained matrix-report error model with a closed operator-norm error radius on each route, half this minimum is the exact common-report threshold, attained at the midpoint of closest mounted matrices. With exact readouts, equivalence under the permitted rolls first occurs at $\delta=\beta(\epsilon)/2$, which tends to a value strictly larger than $\pi/4$. The shared clock and same endpoint-registered transport orbit thus coexist with a definite required observation-frame change.
+
+### A concrete parameter and geodesic shooting diagnostic
+
+The nonzero axial coefficient also holds at the explicit $a=7/25$, which lies in $(0,1-1/\sqrt2)$. The simple angle root of the length equation satisfies $1/5<v<1/4$. Indeed $213/20<C<533/50$. At $v=1/5$ we have $u>97/100$, $B_1>119/100$, $A_1<34/10$, so $u(B_1-a)> (97/100)(91/100)> (1/5)(44/10)>v(A_1+1)$. At $v=1/4$ the bounds $u<1$, $B_1<13/10$, $A_1>33/10$ give the opposite inequality. The monotonicity of the length-root function proves the claimed bracket. Consequently $u>24/25$, $v-au<0$, $Z>9/20$ and $H<1$. Since $c_2>12/5$ and $c_1<3/4$, the bracket in $F_2$ is strictly positive, bounded below by $(24/5)(9/20)^2-3/4>0$. Thus $F_2<0<F_1$ at this explicit choice. The same analytic existence proof applies.
+
+A floating-point geodesic shooting replay at $a=7/25$ solves all four divided matching equations directly, using the actual induced metric and projected transport equations. At $\epsilon=0.04,0.02,0.01$ respectively, it gives $b/\epsilon^2=0.00495710825,0.00495683749,0.00495677018$, approaching the analytic coefficient $0.00495674751$. The required roll angles in degrees are $98.46819846,98.46993495,98.47036904$, approaching $98.47051373$. The largest of the scaled numerical residuals is below $5\cdot10^{-11}$. These computations check the analytic construction and its leading coefficient numerically.
+
+### Projectively rational approximations with exact normal clocks
+
+The continuous matching family admits projectively rational waypoint approximations preserving all normal overlap identities exactly. For fixed $a=7/25$, let $0<\delta\ll\epsilon^3$ be a desired waypoint error. There are projectively rational marked two- and three-leg routes with common signed normal endpoints and all contiguous normal products, whose corresponding unit normals differ from the continuous family by $O(\delta)$. Their physical length difference is $O(\delta)$, physical right-angle errors are $O(\delta/\epsilon^3)$, and the operator difference of their actual closed transports after endpoint-frame roll is $O(\epsilon\delta)$.
+
+For the three-leg route use its orthonormal residual frame and approximate it by a rational orthogonal matrix within $O(\delta)$. Rational orthogonal matrices are dense because rational tangent-half-angle plane rotations approximate arbitrary plane rotations. Approximate each of the three half-angle tangents by a rational with error at most $\delta$, and express sine and cosine by the usual rational tangent-half-angle formulas. Recursively applying the Gram product construction then gives rational unit vertices $p_0,p_1,p_2,p_3$ with exact contiguous overlap products and the required accuracy, including a positive middle angle because $\delta\ll\epsilon^3$.
+
+For the two-leg intermediate point, fix these rational endpoints and put $g=p_0\cdot p_3$. The homogeneous quadric
+$$
+F(X)=(p_0\cdot X)(p_3\cdot X)-g|X|^2=0
+$$
+is exactly the right-corner condition after normalizing $X$. Its rational point $p_0$ provides a secant parametrization. Write $B$ for its polar form, so $2B(p_0,d)=(p_3-gp_0)\cdot d$. Let $Q_*$ be the continuous two-leg intermediate normal before approximation and $d_*=Q_*-p_{0,*}$ the vector from its original start. For the unperturbed quadratic and overlap $g_*=p_{0,*}\cdot p_{3,*}$, we have $F_*(d_*)=-2B_*(p_{0,*},d_*)=-(v-g_*u)$, where $u=p_{0,*}\cdot Q_*$, $v=p_{3,*}\cdot Q_*$ and $uv=g_*$. Thus $v-g_*u=g_*(1/u-u)$ has order $\epsilon^2$ with positive leading coefficient, since the first pair leg is asymptotic to $a\epsilon$. Approximate $d_*$ by a rational vector $d$ within $\delta$. The point
+$$
+X=p_0-\frac{2B(p_0,d)}{F(d)}d
+$$
+is rational and satisfies $F(X)=0$ by quadratic polarization. Both the numerator and denominator of the secant ratio change by $O(\epsilon\delta)$ from their unperturbed values because $|d_*|=O(\epsilon)$ and the vector $p_{3,*}-g_*p_{0,*}$ has order $\epsilon$. Hence the coefficient $-2B(p_0,d)/F(d)$ differs from one by $O(\delta/\epsilon)$. Multiplying by $|d|=O(\epsilon)$ gives $X=Q_*+O(\delta)$. Normalizing produces the projectively rational intermediate normal with exact overlap product and positive acute legs. Both marked routes therefore have exactly the same signed endpoints and reset normal clock.
+
+For an explicit height bound take $\delta=1/q$ for an integer $q$ with $q^{-1}\ll\epsilon^3$. Approximate the residual frame in a fixed rational Cayley chart near its limiting orthogonal frame. After one fixed rational orthogonal multiplication it has the form $(I-C)(I+C)^{-1}$ for a bounded skew matrix $C$. Rounding the independent entries of $C$ to denominator $q$ gives a rational frame with common denominator $O(q^4)$ by the four-dimensional determinant formula. The three half-angle approximations with denominator $q$ have sine and cosine denominators $O(q^2)$, so all three-route vertices have common denominator $D=O(q^{10})$. Write $p_0=P/D$, $p_3=T/D$ and $d=W/q$ with integer vectors. The cleared coordinates of the secant point are
+$$
+NP-MW,\qquad N=(P\cdot W)(T\cdot W)-(P\cdot T)|W|^2,\quad
+M=(D^2T-(P\cdot T)P)\cdot W .
+$$
+Their absolute magnitudes are $O(D^3q^2)=O(q^{32})$. Clearing common factors can only reduce the projective coordinate height.
+
+The body inverse Gauss map and the short induced-geodesic boundary-value maps are analytic in a common regular neighborhood. Lengths vary by $O(\delta)$, and initial and final geodesic velocities in a unit parameter interval vary by $O(\delta)$. Dividing by the original positive leg lengths, whose minimum has order $\epsilon^3$, gives the stated normalized tangent and right-angle error. In a radial tangent frame the spherical connection coefficients along these curves are $O(\epsilon)$. The curves and their derivatives vary by $O(\delta)$, so their transport equation coefficients vary by $O(\epsilon\delta)$ and the loop transport matrices have the same variation bound. The common endpoint direction changes by $O(\delta/\epsilon)$, and changing the roll axis by that amount changes the conjugation of a loop matrix of the form $I+O(\epsilon^2)$ by $O(\epsilon\delta)$. Thus the original exact relative roll still gives the asserted approximate equivalence at the new endpoint direction. In particular choosing $\delta=O(\epsilon^N)$ for any $N>3$ retains exact normal clocks while the remaining physical and transport errors decrease at the corresponding arbitrarily high algebraic orders.
+
+At $\epsilon=0.04$ the rational construction has also been replayed using exact rational arithmetic for the frame, every triple overlap and the pair quadric. With approximation denominators $q=2^{28},2^{32},2^{36}$ the maximum waypoint errors were approximately $3.44\cdot10^{-9},2.98\cdot10^{-10},2.28\cdot10^{-11}$. The corresponding numerical physical length differences were $6.24\cdot10^{-10},2.11\cdot10^{-11},5.44\cdot10^{-12}$ and the rolled transport differences were $9.37\cdot10^{-11},2.56\cdot10^{-12},3.93\cdot10^{-13}$. All exact normal product checks passed. The length, physical angle and transport errors were calculated by induced-geodesic shooting.
+
+## Rational prefix marks on the actual matched paths {#ou-actual-rational-prefix-realization}
+
+`ARGUED` Use the [terminal-matched induced-geodesic family](appendix-g-closed-gate-errors.md#ou-actual-geodesic-one-two-all-clock-equivalence) off the waist. The two paths have one and two right joins. They share the endpoint, physical length $L$, signed transport and total reset clock. Mark both paths at the same fraction $s=1/6$ of the physical length. There are arbitrarily short matched paths on which both prefix normals are rational, with either the same or different prescribed exact Hopf classes. The base can move on a fixed regular latitude. At a fixed rational base one can instead prescribe the full three-leg prefix normal jointly with the two-leg scalar overlap.
+
+In the limiting chord frame set $C=1-A$ and $D=\sqrt{A^2+C^2}$. The meridional direction $U$ satisfies $U\cdot h=0$ and $U\cdot k=\eta$. Vary $A$ and $\eta$ near $2/3$ and $1/\sqrt2$. Keep the sign of $U\cdot n$ that gives a positive middle leg. The limit first directions for the three-leg and two-leg paths are
+
+$$
+e=\frac{Ah+Ck}{D},\qquad E=\frac{Ch+Ak}{D}.
+$$
+
+The matched construction extends smoothly in these parameters since its implicit matching Jacobian stays nonsingular. Its initial two outer fractions stay above $s$. A rotation of the mounting about $U$ rotates the nonzero angular projection of the actual first direction $T$ of the three-leg path. Its limiting meridional component is $C\eta/D$, with nonzero derivative in $\eta$. The two mount parameters therefore give local coordinates on $T$. At fixed base, the marked point of that path is $\exp_p(sLT)$. Thus its normal $N_3$ gives local coordinates on $(L,T)$ at positive length.
+
+Let $\mu=U\cdot T$ and let $R_j=(1+N_0\cdot N_j)/2$ be the scalar prefix reading for path $j$, where $N_0$ is the initial normal. The normal metric is $K_tI+(2-K_t)U\otimes U$. Holding $L,T$ fixed gives
+
+$$
+R_2=1-\frac{s^2L^2}{4}\left[K_t+(2-K_t)\left(\frac{A}{C}\right)^2\mu^2\right]+O(L^3).
+$$
+
+The $A$ derivative of the displayed quadratic coefficient is nonzero since $d(A/C)^2/dA=2A/C^3$. The smooth remainder has the same order after differentiation. The map from the matched parameters to $(N_3,R_2)$ is therefore locally invertible. Choose $N_3$ rational in any prescribed [exact Hopf class](appendix-a-rational-observer-frames.md#ou-hopf-exact-eighty-four-classes), and independently choose $R_2$ rational in its open scalar interval. Every exact class is dense, and rational scalars integral at seven in any specified residue are dense. With rational $N_0$, the other scalar $R_3$ is automatically rational. It can have a different residue from $R_2$ modulo seven. This prescription is valid at the fixed base.
+
+To prescribe both full normals, fix the base latitude $\lambda_0$ and allow its angular position to move. Write $N_j=(\sin\lambda_j,\cos\lambda_j\,\omega_j)$ and put $b=1/\sqrt2$, $\rho_0=b\cos\lambda_0-1/2$ and $\delta=\|\omega_2-\omega_3\|$. The leading changes are
+
+$$
+\lambda_2-\lambda_0=\frac{sLA\eta}{bD}+O(L^2),\qquad
+\lambda_3-\lambda_0=\frac{sLC\eta}{bD}+O(L^2),\qquad
+\delta=\frac{sL(A-C)\sqrt{2-\eta^2}}{\rho_0D}+O(L^2).
+$$
+
+The chord formula uses the angular part of $E-e=(A-C)(k-h)/D$. Set $I=(\lambda_2-\lambda_0)+(\lambda_3-\lambda_0)$ and take the invariant outputs $(\frac{\lambda_2-\lambda_0}{\lambda_3-\lambda_0},I,\delta/I)$. They extend smoothly to the collapse. Their limiting values are $A/C$, $0$ and $b(A-C)\sqrt{2-\eta^2}/(\rho_0\eta)$. The determinant in $(A,L,\eta)$ at the collapse is
+
+$$
+-\frac{2s(A-C)}{\rho_0 C^2D\eta\sqrt{2-\eta^2}},
+$$
+
+which is nonzero. The two latitudes and angular separation can therefore be independently prescribed on an open set for small positive $L$. The common angular $SO(3)$ action supplies the other three local coordinates of a distinct nonantipodal ordered pair of angular unit vectors. The two prefix normals thus range over a product neighborhood on the sphere. Choose two rational normals in the desired exact classes and use the inverse chart to obtain the matched paths. The shared initial normal depends on these marks in this version. A pair with equal marks in the 84-class record gives the same prefix label despite the different join counts.
+
+### A native gate between the marked normals
+
+Take $h=(1+i+j+k)/2$ and $g(q)=h(qi^{-1})h^{-1}i$. This is the ordered native pair of trigrams with imaginary signs $(+,+,+)$ and $(+,-,-)$. Its fixed plane is $F=\{(x+y(i+j+k))i:x,y\in\mathbb R\}$. The rational normal $q_0=(-4-11i+4j-4k)/13$ lies in $F$. Fix the base latitude by $\sin\lambda_0=-4/13$ and allow its angular position to move. Then arbitrarily short terminal-matched paths at this latitude can have rational marks $N_2=g(N_3)$.
+
+To construct them, put $W=F^\perp$, let $U_N$ be the unit meridional tangent at $q_0$, and choose $A=2/3,\eta=1/4$. The squared norm of the projection of $U_N$ to $W$ is $338/459$. Indeed the scalar axis has squared projection $1/3$ to $F$, and its tangent projection to the normal sphere divides the remaining squared norm by $1-16/169$. Write $\alpha=1/b$ and $\beta=\cos\lambda_0/\rho_0>\alpha$. The desired leading difference of the marked normals has meridional component $m=s\alpha(A-C)\eta/D$ and angular magnitude $z=s\beta(A-C)\sqrt{2-\eta^2}/D$. The ratio $m^2/(m^2+z^2)$ is less than $1/31$. Thus a vector in $W$ can have length $\sqrt{m^2+z^2}$ and meridional component $m$. Solve $(g-I)v$ equal to this vector using the invertible restriction of $g-I$ to $W$. Add a tangent vector on the fixed line $F\cap q_0^\perp$ to make $U_N\cdot v=s\alpha C\eta/D$. This line has a nonzero meridional projection. Now $(v,gv)$ has the prescribed first-order latitude increments and angular separation.
+
+Choose rational $N_3$ in the desired exact class within $O(\epsilon^2)$ of the normalization of $q_0+\epsilon v$, and set $N_2=g(N_3)$. The divided shape invariants from the preceding proof tend to their collapse values and have positive latitude sum. The inverse chart supplies exact matched paths with these marks and $L/\epsilon\to1$. Here the real common angular rotation contributes to the realized base orientation. The gate maps the split-denominator carrier to itself, since conjugation by $h$ cycles the imaginary axes and the axial factors preserve that carrier.
+
+Exactly 24 basic gates can occur between such split-denominator marks. When the two sign triples differ in an odd number of positions, their dyadic cyclic exponents are different. The output exponent is the input exponent plus the left exponent minus the right, making the output nonintegral at two for these inputs. Equal triples form a conjugation and preserve the scalar coordinate, whereas the two marked latitudes differ. The remaining 24 pairs differ in two signs. The proper signed permutations of the angular coordinate axes act freely and transitively on these pairs and preserve the body metric and latitude. Applying each permutation to the constructed configuration realizes its gate. At any fixed base on the nondegenerate chart, the finite Hurwitz action can only relate two arbitrarily close marks if it fixes that base. Such an action preserves the initial-normal overlap, whose two values already differ at quadratic order.
+
+### Keeping a gate tag in the RH prefix experiment
+
+Choose $N_3$ with a nonzero dyadic label, zero ternary label and coordinate mod-seven frame. The gate cycles the nonzero dyadic labels and preserves the latter two entries. Rotate this one matched configuration by each of the 24 proper signed permutations. All configurations have the same physical length and scalar prefix overlaps. Each of the six ordered pairs of distinct dyadic labels occurs four times. A uniform admissible gate gives equal marginal label distributions when the gate is erased. Choose the reference dyadic label with zero on the $i$-axis. The unique coordinate where the two trigrams agree then gives the zero axis of the three-leg label. Keeping this three-valued tag identifies the route from one exact prefix. A binary tag has optimal equal-prior success $5/6$. In one tag bin let $d$ be its source counts minus target counts at the three labels. The other bin has difference $-d$, so the total variation is $\sum|d|/24$. At most eight gates cross a proper cut in one direction. Therefore $\sum|d|\le16$, attained by putting the eight gates of one source label in the first bin.
+
+Use the [one-letter zero law](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) with the imported critical-line input. Conditioning the six-prime signs on admissibility accepts with probability $3/8+O(1/\log T)$. The conditional ordered-pair probabilities are $1/6+O(1/\log T)$. This gives equal-prior success $1/2+O(1/\log T)$ with the gate erased, $5/6+O(1/\log T)$ with an optimal binary tag, and one with the three-valued tag. Under independent shrinking Fejér offsets each of the six signs is balanced in the four gates for a fixed ordered pair. Thus all single-prime Fourier coefficients vanish and the [six-prime Landau window](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-narrow-arc-parity) sharpens the pair-probability error to $O(T^{-3/4}\log^7(3T))$. An optimal tag may be chosen constant on each ordered pair, for each fixed decision rule, so the sharpened error also applies to the optimal binary success.
+
+## Minimum fidelity rank on the exact rational heap refinements {#ou-hopf-minimum-rational-fidelity-rank}
+
+`ARGUED` Keep the mod-seven frame and the dyadic and ternary labels. A heap equivalence on a group comes from a normal subgroup, since specializing the middle entry of $[x,y,z]=xy^{-1}z$ yields multiplication. The largest normal subgroup contained in the frame stabilizer modulo seven is the center $\{\pm1\}$. Indeed, the action on the seven frames is faithful up to sign. The coordinate frame together with the two frames conjugated by $s=1+3i+6j+5k$ and $s^2$ has stabilizer $\{\pm1\}$. The latter frames have unique axes with a zero coordinate, along $(0,5,2)$ and $(5,2,0)$, respectively. Any signed coordinate permutation preserving both must be diagonal, and the two equal-sign constraints on these axes force the identity rotation.
+
+Thus the split-denominator refinement is $X=(C_2^2\times C_3)\times P$, with $P=\mathrm{PSL}_2(\mathbb F_7)$ of order $168$. The corresponding refinement on spinors integral at three and seven is $Y=(A_4\times C_3)\times P$. The $A_4=C_2^2\rtimes C_3$ factor extends the dyadic bits by the cyclic action of a half-unit. The dyadic exponent is the unique power of the half-unit that makes the spinor integral at two after division. It acts by cyclic permutation of the dyadic bits. Multiplication by this half-unit supplies the three dyadic exponents, while the split-denominator witnesses can still freely specify the bits, the ternary label and the frame rotation. On these fixed groups, the minimum rational Gram ranks for Law II are $21$ and $30$, respectively.
+
+The conjugacy classes of $P$ have orders $1,2,3,4,7,7$ and sizes $1,21,56,42,24,24$. The sum $F$ of its two conjugate degree-three characters takes values $(6,-2,0,2,-1,-1)$ on these classes. The individual degree-three rows have field $\mathbb Q(\sqrt{-7})$. The other character degrees are $1,6,7,8$. The finite replay verifies the six central convolution projections and their ranks $1,9,9,36,49,64$ from quaternion multiplication.
+
+Write $B(t)=2$ at the identity of $C_3$ and $-1$ elsewhere. For $X$ with coordinates $(u,v,t,g)$, put
+
+$$
+\phi_X(u,v,t,g)=\frac{8+(-1)^u F(g)+(-1)^v B(t)}{16}.
+$$
+
+For $Y$ let $D$ be the degree-three tetrahedral rotation character, with values $3,-1,0$ at the identity, involutions and three-cycles, respectively. Use
+
+$$
+\phi_Y(a,t,g)=\frac{4+D(a)+B(t)+F(g)}{15}.
+$$
+
+Each fidelity $\kappa(x,y)=\phi(x^{-1}y)$ is a nonnegative central combination of characters with positive weights on its support. It preserves simultaneous left and right translations and gives a positive semidefinite Gram matrix. The maxima occur only at the identity, and the displayed constants make the attained minimum zero. The support ranks are $1+18+2$ and $1+9+2+18$.
+
+For the lower bound, any allowed Gram matrix acts by scalars on the irreducible character blocks. The constant block contributes one because the fidelity is normalized and nonnegative. An active nontrivial $P$ block costs at least $36$ ranks when its degree is at least six. The paired degree-three rows cost at least $18$. Twisting them by a nontrivial external $C_3$ character costs at least $36$ because $\mathbb Q(\sqrt{-7})$ and $\mathbb Q(\sqrt{-3})$ are distinct quadratic fields, giving a Galois orbit of size four. The external $C_3$ must be seen by some active block, since otherwise distinct records would have fidelity one. Below rank $36$ it therefore costs at least two extra ranks. This proves $21$ on $X$. On $Y$ the normal Klein four subgroup of $A_4$ also must be seen. The one-dimensional characters erase it. The degree-three $A_4$ block costs at least nine ranks, and tensoring it with a nontrivial $P$ block costs at least $81$. If it carries the external $C_3$ as well, its conjugate pair costs eighteen. This gives the lower bound of $30$ on $Y$. Both records inherit the group heap and retain outer-slot noncommutativity.

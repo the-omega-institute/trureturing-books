@@ -30,9 +30,64 @@ $$
 条件 $\langle a, b\rangle_{\mathbb{R}}^2 < \norm{a}^2 \norm{b}^2$ 保证 $a, b$ 线性无关，张成 $\mathbb{R}^3$ 的一个二维平面且两单位轴方向夹角 $\alpha \in (0, \pi)$ 满足 $\sin\alpha > 0$。在源码中，首先利用绕轴 $a$ 与绕轴 $b$ 的连续旋转可以调整向量在轴向上的投影高度（广义欧拉角分解）：因为每一步允许从完整连续圆群 $\mathrm{axisCircle}(a)$ 或 $\mathrm{axisCircle}(b)$ 中选取**任意连续实角度**，通过交替绕 $a$ 与 $b$ 的有限次旋转即可将轴 $a$ 搬运到球面上任意目标方向 $R(a)$，最后再补乘一个属于 $\mathrm{axisCircle}(a)$ 的轴向旋转对齐垂直平面方向，从而以有限字乘积 $l.\mathrm{prod}$ 精确拼出任意满足 $\mathrm{determinant}(R) = 1$ 的三维旋转 $R$。完整证明由 Lean 内核检查。
 :::
 
-**关键警示：切勿把 [@prop-two-axis-finite-word] 的“连续两轴有限字精确可达”误当作离散量子门 $\{H, T\}$ 的性质！**
+在连续角度的分解中，还可以数清第二个转动圆需要用几次。设 $a,b$ 是不共线的单位轴，$A,B$ 是对应的转动圆，并记
+\[
+\delta=\arccos|\langle a,b\rangle|,\qquad \beta=\arccos\langle a,Ra\rangle .
+\]
+每个因子都按选用的转动圆标记，恒等因子也一样。
 
-在 [@prop-two-axis-finite-word] 中，每一个字母都可以从无穷连续圆 $\mathrm{axisCircle}(a)$ 或 $\mathrm{axisCircle}(b)$ 中任选连续实角度，而且定理没有对字长或离散化误差给出定量约束。与此相反，在离散量子门编译中，我们必须严格采用与上面连续字群不同的记号，直面**有限字长 $L$ 下的离散轨道与刘徽三维割圆术几何**（见图 16 面板 II）：
+::: {.theorem #thm-two-axis-exact-aba title="一次第二轴转动的精确判据" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff"}
+设 $R$ 保向。存在 $T,U\in A$ 和 $S\in B$ 使 $R=TSU$，当且仅当
+\[
+\langle a,Ra\rangle\ge 2\langle a,b\rangle^2-1,
+\]
+也就是 $\beta\le 2\delta$。
+:::
+
+::: {.proof #pf-two-axis-exact-aba}
+选取 $b$ 的方向使 $c=\langle a,b\rangle\ge0$，这保留同一个转动圆 $B$。写 $a=cb+v$，其中 $v\perp b$。若 $S$ 将 $b^\perp$ 转过 $\theta$，内积 $\langle a,Sa\rangle=c^2+(1-c^2)\cos\theta$ 可取从 $2c^2-1$ 到 $1$ 的任意值。$A$ 可在关于 $a$ 的每条纬线上将任一点移到另一点。若 $Ra$ 在上述球冠内，依次选 $S$ 和 $T\in A$ 使 $TSa=Ra$，于是 $U=(TS)^{-1}R$ 固定 $a$。反过来，$U$ 固定 $a$，$T$ 保持该纬度，所以 $R=TSU$ 时内积仍在同一范围。
+:::
+
+::: {.theorem #thm-two-axis-second-axis-minimum title="第二轴字母的最少次数" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.second_axis_count"}
+分解 $R$ 所需的最少 $B$ 标签数为
+\[
+n=\left\lceil \frac{\beta}{2\delta}\right\rceil .
+\]
+达到下界的分解有 $n$ 个 $B$ 标签和 $n+1$ 个 $A$ 标签位置，其中允许恒等因子。
+:::
+
+::: {.proof #pf-two-axis-second-axis-minimum}
+一个 $B$ 字母使到 $a$ 的角距离至多改变 $2\delta$。固定 $b$ 的转动使 $a$ 自身移动至多 $2\delta$，这由经过 $b$ 的球面三角不等式得到。一个 $A$ 字母保持到 $a$ 的角距离。跟随初始方向 $a$ 到终点 $Ra$，可得 $\beta\le 2n\delta$。构造等号时，沿子午线走 $n$ 步，每步角长度至多 $2\delta$，并对每步的子午线转动使用上面的分解。相邻的 $A$ 因子可以合并，剩余的固定 $a$ 的转动并入最后一个 $A$ 位置。若 $\beta=0$，$R$ 本身就在 $A$ 中。
+:::
+
+如果两个转动圆每用一次都计一，最短字可以取成两轴交替的形式，因为同轴的相邻两个因子可以合并。给单位轴选取方向，使它们的夹角为 $\delta\in(0,\pi/2]$。按实际作用次序排列交替轴，设首轴为 $x$，末轴为 $y$，长度为 $\ell$。
+
+::: {.theorem #thm-two-axis-alternating-length title="指定交替轴序列的判据" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff"}
+当 $\ell\ge3$ 时，保向转动 $R$ 可以按给定轴序列分解，当且仅当
+\[
+\angle(y,Rx)\le(\ell-1)\delta.
+\]
+两个位置的判据是 $\angle(y,Rx)=\delta$。一个位置要求 $Rx=x$，空字表示恒等转动。
+:::
+
+::: {.proof #pf-two-axis-alternating-length}
+从 $x$ 出发，跟踪运动点与当前转轴的夹角。第一次转动固定 $x$，每换一次轴就给[指定轴序列的纬度带](lean:D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word)添一条长度为 $\delta$ 的边。若 $\ell\ge3$，边长表 $0,\delta,\ldots,\delta$ 恰好给出关于 $y$ 的全部夹角，从 $0$ 到 $\min\{\pi,(\ell-1)\delta\}$。两个位置只给出夹角 $\delta$。若按给定序列组成的 $S$ 把 $x$ 送到 $Rx$，则 $S^{-1}R$ 固定 $x$。把这个剩余转动并入最先作用的因子，原轴序列就能给出 $R$。
+:::
+
+对每个奇数长度，只需比较两个同轴首尾角。对每个偶数长度，只需比较两个异轴首尾角。再单独检查短字，便能确定给定转动的最短字长。
+
+::: {.theorem #thm-two-axis-uniform-length title="Lowenthal 的最优统一字长" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.uniform_word_length"}
+令 $n=\lceil\pi/\delta\rceil$。每个保向转动都能用至多 $n+1$ 个字母写出，并且有转动恰需 $n+1$ 个字母。
+:::
+
+::: {.proof #pf-two-axis-uniform-length}
+因为 $n\delta\ge\pi$，$n+1$ 个交替位置可以到达每条纬线。要证明上界可取到，若 $n$ 为奇数，就取绕 $a,b$ 所在平面法线的半转，使两轴都变为各自的反向。若 $n$ 为偶数，就取绕 $a-b$ 的半转，把 $a,b$ 分别送到 $-b,-a$。这两种情形下，若正长度 $\ell\le n$ 与 $n$ 同奇偶，所需首尾角为 $\pi$。若奇偶相反，所需首尾角为 $\pi-\delta$，同时 $\ell\le n-1$。由 $(n-1)\delta<\pi$，两种长度都无法满足夹角上界。半转也无法由空字给出。
+:::
+
+Lowenthal 在 1971 年证明了统一字长公式。Hamada 在引理 6 的式 (48)–(49) 给出指定首尾轴的最短长度，并在定理 1 和附录 F 给出统一界。
+[Lowenthal，《Uniform Finite Generation of the Rotation Group》](https://doi.org/10.1216/RMJ-1971-1-4-575) · [Hamada，《The Minimum Number of Rotations About Two Axes for Constructing an Arbitrarily Fixed Rotation》](https://arxiv.org/pdf/1401.0153v2)
+
+上面的长度界适用于任意连续角度。现在固定门字母表 $\{H,T\}$，考察给定初态的**有限字长 $L$ 下的离散轨道与刘徽三维割圆术几何**（见图 16 面板 II）：
 
 1. **门算子群 $\mathrm{SU}(2)/\mathrm{PU}(2)$ 与单比特状态球面 $S^2$ 的拓扑区分**：单比特 Hadamard 门与 $T$ 门定义为
 
@@ -154,6 +209,30 @@ $$
 
 ::: proof
 零至三步的带符号支撑余量为负，四步时为零，五步时为正。随着门长预算增加，凸包相互嵌套，因此原点进入凸包或者其内部后，该性质持续成立。
+:::
+
+::: {.theorem #thm-gate-orbit-plateau-directions title="六、七、八字母预算下的全部最坏方向" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.plateau_minimizers"}
+记 $R=\sqrt{5-2d}$。下表中，在每个预算 $L$ 下，满足 $h_L(u)=1/R$ 的单位方向恰是缩放坐标 $Ru$ 出现在该行的方向。这三个预算的最小支撑高度都是 $1/R$。
+
+| 预算 $L$ | 全部最坏方向的缩放坐标 $Ru$ |
+| --- | --- |
+| 6 | $(-1,\pm b,\pm1)$、$(1,b,-1)$、$(\pm b,1,-1)$ |
+| 7 | $(-1,-b,1)$、$(-1,b,-1)$、$(-1,-b,-1)$ |
+| 8 | $(-1,-b,-1)$ |
+
+$(-1,\pm b,\pm1)$ 中的两个符号独立取值。
+:::
+
+::: {.proof #pf-gate-orbit-plateau-directions}
+置 $q=Ru$。支撑裕量单调不减，且 $m_6=1/R$，所以高度等于 $1/R$ 当且仅当对每个 $s\in S_L$ 都有 $q\cdot s\le1$。两极和赤道八边形要求 $|q_z|\le1$、$|q_x|,|q_y|\le1$ 和 $|q_x|+|q_y|\le d$。当 $\|q\|=R$ 时，等号要求 $|q_z|=1$，横向坐标的绝对值必须是 $1,b$，顺序任意。将十六个候选代入 $S_6$ 另外九个点给出的不等式，留下七个。每增加一个字母，候选向量及其两个转置像都必须满足上一预算的不等式。这来自 $q\cdot Gs=(G^{\mathsf T}q)\cdot s$，而两个转置都保持 $\|q\|$。筛选两次后，七字母预算下剩三个方向，八字母预算下剩一个。
+:::
+
+::: {.theorem #thm-gate-orbit-first-improvement title="六字母之后的首次严格改善" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.margin_plateau D5/S3/Geometry/FiniteGateOrbit/Covering.margin_strict"}
+当 $6\le L\le8$ 时，最小支撑高度为 $1/R$。所有 $L\ge9$ 的最小支撑高度都严格大于 $1/R$。六字母之后，覆盖半径在九字母预算时首次变小。
+:::
+
+::: {.proof #pf-gate-orbit-first-improvement}
+前三个预算都存在达到下界 $1/R$ 的方向。到九字母预算时，八字母预算唯一留下的缩放向量 $q=(-1,-b,-1)$ 无法通过转置条件，因为 $H^{\mathsf T}q=(-1,b,-1)$ 不在八字母的候选行中。紧致球面上必定取得最小值，因此 $m_9>1/R$。轨道随预算扩大，所以更大的预算也满足这个严格界。$\arccos$ 在 $[-1,1]$ 上严格递减，支撑裕量增大使覆盖半径缩小。
 :::
 
 5. **刘徽“三维割圆术”的教学类比与单态/全门误差区分**：公元三世纪中国数学家刘徽在《九章算术注》中创立“割圆术”，用内接正多边形的平直弦段逼近圆周（“割之弥细，所失弥少，割之又割，以至于不可割”）。在三维量子门编译中，随着门字预算 $L$ 递增，有限顶点层 $\mathcal{S}_L$、内接平直弦面层 $P_L$ 与外包光滑球面层 $S^2$ 构成了鲜明的**三维割圆术**图像（注：这纯粹是“用越来越细的离散弦面逼近光滑曲面”的几何教学类比，绝非声称古代割圆术已证明现代量子编译或给出 Solovay–Kitaev 误差指数）。最后务必牢记：单态球面覆盖误差 $\varepsilon_L$ 会放过绕初态 $\vv{r}_0$ 旋转的稳定子相位，因此不能直接代替整个门算子在 $\mathrm{PU}(2)/\mathrm{SU}(2)$ 上的算子范数编译误差 $\delta(U, V) = \min_{\varphi \in \mathbb{R}}\norm{U - e^{i\varphi}V}_{\mathrm{op}}$。

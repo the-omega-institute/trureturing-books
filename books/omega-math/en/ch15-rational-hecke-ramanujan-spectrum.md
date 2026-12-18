@@ -160,6 +160,63 @@ More quantitatively, for $T>0$, an independently certified upper bound $\varepsi
 
 The same sequence of full-space trial errors connects localization and simplicity through two rate thresholds (manual consequence). Let integers $N_j\ge2$ tend to infinity, with $v_j\in V_{N_j}$ and $U_j\ge\|\chi-v_j\|_{L^2(0,\infty)}^2$. The condition $\liminf_jU_j\log N_j<\infty$ alone already forces RH localization: any right-half-strip zero would impose a fixed positive lower bound on every $d_N^2$, making this product tend to infinity; reflection then excludes the left half-strip. The stronger bound $\liminf_jU_j\log N_j\le2\lambda_1$ also eliminates the multiplicity cost and forces every zero to be simple. The [same companion appendix](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/appendix-m.md#rem-appm-burnol-li-multiplicity-penalty) gives the full lower-limit argument. The argument is independent of the critical-line theorem. Constructing trial upper bounds that retain the error on the entire half-line remains necessary.
 
+A single vector's spectral measure can also miss an entire eigenspace. The following bridge between bosonic occupations and finite permutations gives a calculation we can check term by term. It supplies a finite spectral model for positivity methods while exposing information that an arithmetic application must retain.
+
+**Bosonic Occupations and Star Transpositions: What Does the Vacuum See?**
+**Manual derivation, not formalized in Lean.** Fix an integer $N\ge1$. Write a partition $\lambda$ as occupation numbers $(m_j)_{j\ge1}$, with $|\lambda|=\sum_jjm_j\le N$. Give the mutually orthogonal monomials $p_\lambda=\prod_jp_j^{m_j}$ squared norms $z_\lambda=\prod_jj^{m_j}m_j!$. Let $P_N$ be the orthogonal projection deleting monomials of weighted degree greater than $N$, and define
+
+$$
+J_N=P_N\left(\sum_{j=1}^N\left(p_j+j\frac{\partial}{\partial p_j}\right)\right)P_N,
+\qquad \Omega=p_\varnothing=1.
+$$
+
+Here $p_j$ denotes multiplication, and the two summands are adjoints. In the orthonormal occupation basis, creating one particle in mode $j$ has coefficient $\sqrt{j(m_j+1)}$; the factorial for repeated occupations must remain. For example, at $N=2$,
+
+$$
+\begin{aligned}
+J_2 1&=p_1+p_2,&J_2p_1&=1+p_1^2,\\
+J_2p_1^2&=2p_1,&J_2p_2&=2.
+\end{aligned}
+$$
+
+**How the same operator becomes a sum of transpositions.** In the group algebra $\mathbb C[S_{N+1}]$, make the permutations an orthonormal basis and distinguish the symbol $0$. The subgroup fixing $0$ acts by conjugation. Let $O_\lambda$ be the orbit whose cycles not containing $0$ have lengths $\lambda$; its cycle containing $0$ has length $N+1-|\lambda|$. The stabilizer has size $z_\lambda$, so $|O_\lambda|=N!/z_\lambda$, and
+
+$$
+U(p_\lambda)=\frac{z_\lambda}{\sqrt{N!}}\sum_{\sigma\in O_\lambda}\sigma
+$$
+
+is an isometry onto the orbit-invariant subspace. Left multiplication by the star-transposition sum $J=\sum_{i=1}^N(0\,i)$ preserves this subspace. There are $jm_j$ transpositions merging an external $j$-cycle into the cycle containing $0$. Splitting a $j$-cycle from the latter has exactly one choice for each $1\le j\le N-|\lambda|$. The ratio of target and source orbit sizes converts these counts into $j\,\partial/\partial p_j$ and multiplication by $p_j$, respectively. Thus $UJ_N=JU$. In particular, $U\Omega$ is the normalized class sum of all $(N+1)$-cycles, rather than a single permutation.
+
+**The exact vacuum law.** Write $\delta_a$ for unit mass at $a$. The spectral measure of $J_N$ at the unit vector $\Omega$ is exactly
+
+$$
+\mu_N=\sum_{k=1}^N\frac{k}{N(N+1)}(\delta_k+\delta_{-k}).
+$$
+
+The proof uses two classical representation-theoretic inputs: Vershik and Okounkov, *A New Approach to the Representation Theory of the Symmetric Groups. II* (2005, [arXiv:math/0503040v3](https://arxiv.org/abs/math/0503040v3)), Theorem 5.8 (p. 22) for branching and contents, and Theorem 8.1 (p. 27) for the full-cycle character formula. These remain literature results here. Finite-group Plancherel gives the normalized full-cycle class vector total mass $|\chi_\rho(c)|^2/(N+1)$ in an irreducible representation $\rho$: its Fourier matrix is $\sqrt{N!}\chi_\rho(c)I/\dim\rho$, and substitution into the weight $\dim\rho/(N+1)!$ gives that mass.
+
+Only hooks $(N+1-r,1^r)$, $0\le r\le N$, have nonzero full-cycle character, equal to $(-1)^r$. Each hook therefore has total mass $1/(N+1)$. Its dimension is $\binom Nr$. Removing the last box gives contents $N-r$ or $-r$, with respective dimensions $\binom{N-1}r$ or $\binom{N-1}{r-1}$. Nonexistent corners give zero terms. Dividing by $\binom Nr$ gives proportions $(N-r)/N$ and $r/N$; summing over hooks proves the formula. Its total mass is $2\sum_{k=1}^Nk/[N(N+1)]=1$. At $N=2$, each of $\pm1$ has mass $1/6$ and each of $\pm2$ has mass $1/3$, giving second moment $3=\|J_2\Omega\|^2$.
+
+**A direction invisible to the vacuum.** At $N=3$, put $q=3p_1-3p_2-p_1^3+p_3$. Substitution into the same truncated operator gives
+
+$$
+\begin{aligned}
+J_3q&=3(1+p_1^2+p_1p_2)-3(2+p_1p_2)-3p_1^2+3=0,\\
+\|q\|^2&=9+18+6+3=36,\qquad \langle\Omega,q\rangle=0.
+\end{aligned}
+$$
+
+Thus $0$ is an eigenvalue of $J_3$ but is absent from the support of $\mu_3$. For every $k\ge1$, self-adjointness also gives $\langle J_3^k\Omega,q\rangle=\langle\Omega,J_3^kq\rangle=0$, so the vacuum is not cyclic for the whole space.
+
+The vacuum measures after scaling to $J_N/N$ satisfy, for every $h\in C([-1,1])$,
+
+$$
+\frac1{N(N+1)}\sum_{k=1}^Nk\bigl(h(k/N)+h(-k/N)\bigr)
+\longrightarrow\int_{-1}^1h(x)|x|\,dx.
+$$
+
+This is weak convergence of probability measures by ordinary Riemann sums; it requires neither RH nor the prime number theorem. Identifying the limit with a continuum Fock operator's vacuum law requires a separate construction and moment-limit proof. Applying it to the native Weil prime operator further requires an exact correspondence preserving arithmetic weights, every prime power, and one vacuum shared by both arms. None of those steps, operator-norm convergence, or zero simplicity is proved here. Nor does this calculation identify Alpöge's theta-lift covolume mechanism with Weil positivity as the same proof.
+
 ::: {.problem #prob-ch15-post-grh-simplicity title="After Critical-Line Localization: Are All Nontrivial Zeros Simple?"}
 For every $\rho$ with $0<\operatorname{Re}\rho<1$ and $\zeta(\rho)=0$, prove $\zeta'(\rho)\ne0$, or $m(\rho)=1$. Classical RH and Dirichlet GRH locate zeros without resolving this problem. The positivity and self-adjointness examples above show that these abstract properties alone do not exclude multiplicity.
 :::

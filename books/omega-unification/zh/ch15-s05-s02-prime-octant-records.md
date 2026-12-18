@@ -842,7 +842,7 @@ $$
 
 **如果只用原生的十二个方向，要几次端点读数才能辨认门址？** 采用前文的七次测量译码，以素数 $17$ 的读数填入第一寄存器，便可选遍 $64$ 个有序地址。观察者知道这个候选集合，固定其中一个未知地址，在各次复位后改变输入。计算平均次数与猜中率时，给这 $64$ 个地址等先验。沿用 §38.18 的双侧旋子和 §39.11 的射影约定，读出同一实验室标架中的完整四元数射线。一次读数指给出这条射线；用有限次抽样估计它所需的次数另计。记 $T\simeq A_4$ 为正四面体的十二个射影旋转，$V=\{1,i,j,k\}$ 为其中的克莱因四元子群（均取射影类），$S=T\setminus V$ 为八个卦旋子。地址 $(a,b)\in S^2$ 作用为 $G(q)=aqb^{-1}$。
 
-::: {.proposition #prop-ou-native-hexagram-input-cost title="从射影端点辨认六十四门所需的输入" status="written-proof" proof="pf-ou-native-hexagram-input-cost" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comment 7437830448" request="https://github.com/the-omega-institute/trureturing-requests/issues/1624"}
+::: {.proposition #prop-ou-native-hexagram-input-cost title="从射影端点辨认六十四门所需的输入" lean="D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/AdaptiveCost.sharp_native_cost D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/AdaptiveCost.sharp_two_reading_guess_count D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/PolicyTransport.any_first_worst_and_total D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/PolicyTransport.any_first_correct_guesses_le D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation.rationalUnit_separates D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation.sharp_identifying_integer_norm D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/IntegerSeparation.rationalUnit_gaps D5/S3/Quantum/AURICOmega/ProjectiveDepth/NativeGateProbe/SingleProbeCount.real_common_group_distinct_outputs"}
 输入限制于 $T$ 时，即使能根据前一次结果选择输入，精确辨址的最坏次数也是 $3$。若门址等概率，精确辨址的最小平均次数为 $5/2$，至多两次读数的最佳猜中率为 $3/4$。允许任意有理射影输入时，一个方向便可分开所有门。这样的方向以互素整数表示，其最小平方范数为 $9$。
 :::
 
@@ -853,7 +853,7 @@ $$
 
 对一般射影输入 $q$，令 $K=T\cap q^{-1}Tq$。与 $(a,b)$ 给出同一输出的地址恰为 $(a(qkq^{-1}),bk)$，其中 $k\in K$ 且两因子仍属 $S$。若 $|K|=1,2,3,12$，依次有 $64,32,48,12$ 种输出。二阶元使每一地址配对。三阶群的两个非恒等元各给出 $4\cdot4$ 个有序碰撞，每一地址至多有一个伙伴。若 $K=T$，共轭只重排八个旋子，回到首个原生实验。其余阶数均可排除：若 $K$ 含两个不同的二阶元，$q$ 必置换三根坐标轴，从而正规化 $T$；而两个不同的三阶子群或同时出现二阶和三阶元都生成 $A_4$。
 
-最后在 $[-\lfloor\sqrt N\rfloor,\lfloor\sqrt N\rfloor]^4$ 枚举平方范数为 $N$ 的互素整数四元组，认同相反号。对每组用整数 Hamilton 乘法计算 $(1,\boldsymbol\epsilon)q(1,-\boldsymbol\delta)$，两组三分量符号独立取遍。$N=1,\ldots,7$ 时每个输入所得射线数依次为 $12,12,48,12,32,48,48$；$N=8$ 无互素代表。$N=9$ 的有理单位输入 $(2,2,1,0)/3$ 给出 $64$ 条射线，两条不同输出间最大的平方保真度为 $289/324$。这里最小化的是输入方向的互素代表范数。[中点处范数 $18$ 的实验](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)另要求实际整数载荷通过全部整除门并能识别空拍；要在整数寄存器上实施本段的射影测试，可先将代表乘四以清除门矩阵的分母。[群论证明与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7437830448)
+最后在 $[-\lfloor\sqrt N\rfloor,\lfloor\sqrt N\rfloor]^4$ 枚举平方范数为 $N$ 的互素整数四元组，认同相反号。对每组用整数 Hamilton 乘法计算 $(1,\boldsymbol\epsilon)q(1,-\boldsymbol\delta)$，两组三分量符号独立取遍。$N=1,\ldots,7$ 时每个输入所得射线数依次为 $12,12,48,12,32,48,48$；$N=8$ 无互素代表。$N=9$ 的有理单位输入 $(2,2,1,0)/3$ 给出 $64$ 条射线，两条不同输出间最大的平方保真度为 $289/324$。这里最小化的是输入方向的互素代表范数。[中点处范数 $18$ 的实验](appendix-g-s-arc-common-native-readout.md#mirror-arc-octant-midpoint-rational-marker)另要求实际整数载荷通过全部整除门并能识别空拍；要在整数寄存器上实施本段的射影测试，可先将代表乘四以清除门矩阵的分母。 完整证明由 Lean 内核检查。
 :::
 
 <a id="ou-optimal-hexagram-line-gap"></a>

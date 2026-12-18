@@ -30,6 +30,12 @@ Clauses 1 and 2 reduce directly to exact integer cross-multiplication under `Int
 Clause 3 checks squared norms $4$ and $1^2 + (\pm 2)^2 = 5$ across the finite constructors of `Hurwitz.Core` and `S5.Generator` together with the six-degree Chebyshev–Hecke trace recurrence; Clause 4 inducts structurally on finite vertex chains to cancel interior vertices at `first = last = base`, and witnesses two-cochain exactness without choice via the explicit vertex-cone homotopy $e(x, y) := F(\mathrm{base}, x, y)$ and $d_1 H_2 + H_3 d_2 = \mathrm{id}$. The full proof is checked by the Lean kernel.
 :::
 
+::: {.remark #rem-ch31-hurwitz-prime-metacommutation title="Metacommutation of Hurwitz prime rotors"}
+**Literature result, not formalized in this book.** Let $P,Q$ be Hurwitz prime rotors of distinct prime norms $p,q$. Swapping the order of the norms rewrites $PQ$ as $Q'P'$, with norms $q,p$. A unit and its inverse may be inserted between the two factors. For fixed $Q$, the map $P\mapsto P'$ permutes the classes modulo left multiplication by units. For odd $p$, there are $p+1$ classes and the permutation has sign equal to the Legendre symbol $\left(\frac{q}{p}\right)$. See [H. Cohn and A. Kumar, *Metacommutation of Hurwitz Primes* (2015), Theorem 1.1](https://doi.org/10.1090/S0002-9939-2014-12358-6).
+
+The six primes in [§30.11.2](ch30-s11-lmax-three-halting-prime-gap-and-klein-throat-renormalization.md#sec-ch30-11-2) give $25$ ordered pairs with $p\in\{3,5,7,11,13\}$, $q\in\{2,3,5,7,11,13\}$, and $q\ne p$. For each pair, enumerate the Hurwitz integers of norm $q$ and compute the permutation of projective norm-zero directions over $\mathbb F_p$ under $v\mapsto Q^{-1}vQ$. All $4{,}344$ permutations have the sign given by the quadratic character (finite computation, using Theorem 3.1 of the same paper). The calculation takes the register primes and the Hurwitz integers as inputs. The subdivision rule, model inputs, and the occurrence of the six smallest primes at depth three require their own arguments.
+:::
+
 Now place side by side the dual-arc meridian locus of the primordial minimal circular-arc spacetime body $\mathcal{B}_\Omega$ over $u \in [0, 1]$ ([§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)) and the analytic reflection structure of completed $\xi(s) = \operatorname{xiReading}(s)$ across the critical strip $\operatorname{Re}(s) \in [0, 1]$ (`MODEL` + `manual derivation` + `LEAN ✓`):
 
 $$

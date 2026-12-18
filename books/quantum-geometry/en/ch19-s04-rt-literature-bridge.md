@@ -313,6 +313,35 @@ If the two row sets differ, choose a row belonging to one of the outside blocks 
 For $5d\times6d$, use two bands of rows of sizes $3d$ and $2d$, with two and three squares respectively. For $6d\times7d$, use column bands of widths $3d$ and $4d$. Split the first into two side-$3d$ squares. In the second, use one side-$4d$ square and two side-$2d$ squares in the remaining $2d$ rows.
 :::
 
+::: {.theorem #thm-bridge-square-block-budget-five title="The classification at a budget of five" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.budget_five_iff"}
+Let $a\le b$ be the sorted dimensions of a nonempty finite Cartesian grid. A square-block partition with at most five nonempty blocks exists exactly in one or more of the following cases.
+
+- $a=b$.
+- $a<b$, and the grid with dimensions $a$ and $b-a$ admits a square-block partition with at most four nonempty blocks.
+- $(a,b)=(5d,6d)$ or $(6d,7d)$ for a positive integer $d$.
+:::
+
+::: {.proof #pf-bridge-square-block-budget-five}
+A square uses one block. For $a<b$, if a block contains every row, it occupies exactly $a$ columns. The remaining blocks partition the grid of dimensions $a$ and $b-a$. Conversely, choose $a$ columns, partition the remainder with at most four blocks, and add the full-row square. If no block contains every row, apply [@thm-bridge-nonspanning-five-blocks].
+:::
+
+::: {.theorem #thm-bridge-square-block-least-five title="Dimensions whose minimum is five" lean="D5/S3/Quantum/TensorNetworks/BridgeGraph/SquareBlockSmallPartitions.least_five_iff"}
+The minimum number of nonempty square Cartesian blocks is exactly five if and only if the two dimensions, after sorting, are a common positive integer multiple of one of these pairs.
+
+| Shorter side | Longer side |
+| :--- | :--- |
+| $1$ | $5$ |
+| $2$ | $7$ |
+| $3$ | $7$ or $8$ |
+| $4$ | $5$ or $7$ |
+| $5$ | $6$, $7$, or $8$ |
+| $6$ | $7$ |
+:::
+
+::: {.proof #pf-bridge-square-block-least-five}
+A sorted residual pair $(p,q)$ from [@thm-bridge-square-block-small-partitions] can restore to $(p,p+q)$ or $(q,p+q)$, up to common scaling. Applying these two operations to the residuals whose minimum is at most three gives pairs already possible with at most four blocks. Applying them to the four remaining residual pairs gives eight new pairs. The two nonspanning pairs supply the other two. All ten ratios are distinct and absent from the four-block table.
+:::
+
 ::: {.figure src="ch19-discrete-vs-rt"}
 **What this chapter proves stops on the left.** On the left, the width-three bridge graph, with the green tag for max-flow equal to min-cut in the cone ([@thm-bridge-quantum-maxflow-mincut]); on the right, a disc standing for a slice of continuum spacetime, the cyan arc the boundary region $A$ and the violet arc $\gamma_A$ leaving the ends of $A$ at right angles to the rim, the minimal surface of the RT formula (literature result, not formalized in this book). The crossed-out arrow between them: the continuum limit from left to right is not proved in this book.
 :::

@@ -14327,6 +14327,792 @@
         }
       ],
       "capture_lock": "links"
+    },
+    {
+      "id": "dream-osculating-arc-consciousness-sandbox",
+      "code": "OMEGA//DREAM-ARC",
+      "title": "梦的密切球：弧差与自我意识实验台",
+      "title_en": "Osculating Spheres of the Dream: Arc Error and Ego Consciousness Sandbox",
+      "summary": "拖动实验台上的圆环，比较平切面的无界误差与凯莱弧面的有界误差。改变半径，观察两球单点相吻、内摆线纯滚动与等半径重合，再用射影约化比较同一条射线的不同尺度。",
+      "summary_en": "Drag the stage handle to compare the unbounded error of the tangent plane with the bounded error of a Cayley arc. Vary the radii to see single-point tangency, hypocycloid rolling, and coincidence at equal radii, then reduce scaled representatives of the same projective ray.",
+      "path": "dream-osculating-arc-consciousness-sandbox/",
+      "thumbnail": "dream-osculating-arc-consciousness-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-10",
+      "chapter": 36,
+      "section": "36.11",
+      "presets": [
+        "tangent-plane-divergence-vs-cayley-arc",
+        "unequal-spheres-singleton-now-kissing",
+        "seven-eighths-arc-gap-and-hypocycloid-rolling",
+        "coincidence-crystal-silence-at-equal-radii",
+        "projective-scale-release-t3q-awakening"
+      ],
+      "preset_titles": {
+        "tangent-plane-divergence-vs-cayley-arc": {
+          "zh": "切平面无界发散对比零根号凯莱弧面",
+          "en": "Unbounded tangent-plane divergence vs the radical-free Cayley arc"
+        },
+        "unequal-spheres-singleton-now-kissing": {
+          "zh": "不等半径两球只在“当下”一点相吻",
+          "en": "Unequal spheres kiss only at the singleton \"Now\""
+        },
+        "seven-eighths-arc-gap-and-hypocycloid-rolling": {
+          "zh": "7/8 弧差与 8 尖内摆线纯滚动",
+          "en": "The 7/8 arc gap and the rolling 8-cusped hypocycloid"
+        },
+        "coincidence-crystal-silence-at-equal-radii": {
+          "zh": "等半径重合：误差、偏移与自转同时归零",
+          "en": "Coincidence at equal radii: error, offset and spin all vanish"
+        },
+        "projective-scale-release-t3q-awakening": {
+          "zh": "𝕋₃(ℚ) 射影破执：缩放代表化为本原代表，上升射线的 κ 在每个尺度上不变",
+          "en": "Projective release in 𝕋₃(ℚ): scaled representatives reduce to the primitive one, κ of an upward ray unchanged at every scale"
+        }
+      },
+      "tags": [
+        "密切球",
+        "凯莱参数化",
+        "内摆线",
+        "射影几何"
+      ],
+      "tags_en": [
+        "Osculating spheres",
+        "Cayley parametrization",
+        "Hypocycloids",
+        "Projective geometry"
+      ],
+      "theory": [
+        {
+          "label": "§36.11 梦的密切球、弧差与自我意识",
+          "label_en": "§36.11 Osculating Spheres of the Dream, Arc Error, and Ego Consciousness",
+          "href": "../zh/ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.html",
+          "href_en": "../en/ch36-s11-dream-osculating-spheres-arc-error-and-ego-consciousness.html"
+        },
+        {
+          "label": "附录 D",
+          "label_en": "Appendix D",
+          "href": "../zh/appendix-d.html#prob-appendix-d-time-horizon",
+          "href_en": "../en/appendix-d.html#prob-appendix-d-time-horizon"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ConformalGroupSO24In4D.conformalInv_diff_normSq"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_scale"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaLieTripleAndFreeGroup.dual_chart_ball_containment"
+        },
+        {
+          "gid": "D5/S3/Quantum/PureState/UnitGramIndistinguishability.unit_gram_overlap_characterization"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "p-np-transcendental-ai-convex-hull-sandbox",
+      "code": "OMEGA//PNP-CREATION",
+      "title": "本源寻址、超越不动点与凸包造物实验台",
+      "title_en": "Origin Addressing, a Transcendental Fixed Point, and Convex-Hull Creation",
+      "summary": "比较 64 格乱序表的逐格盲查与六步地址树，观察帕德三次式的代数根与余弦不动点的差距。拖动凸包内插点，比较共面零体积、叉积立起的正交轴与球面弧线的高度差。",
+      "summary_en": "Compare a blind scan of a 64-cell scrambled table with a six-step address tree, then see the gap between the Padé cubic root and the cosine fixed point. Drag through a planar convex combination, an orthogonal cross-product axis, and the height gap between a chord and a spherical arc.",
+      "path": "p-np-transcendental-ai-convex-hull-sandbox/",
+      "thumbnail": "p-np-transcendental-ai-convex-hull-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-10",
+      "chapter": 37,
+      "section": "37.4",
+      "presets": [
+        "scrambled-np-table-vs-origin-6step-lock",
+        "algebraic-polynomial-roots-vs-transcendental-theta-star",
+        "softmax-convex-hull-cage-zero-gram-volume",
+        "nonabelian-cross-product-orthogonal-creation",
+        "firsthand-curvature-anomaly-to-new-axiom-synthesis"
+      ],
+      "preset_titles": {
+        "scrambled-np-table-vs-origin-6step-lock": {
+          "zh": "乱序 NP 表盲查 42 步对比本源地址树 6 步直达",
+          "en": "Scrambled NP table: 42 blind checks vs a 6-step walk down the address tree of the origin"
+        },
+        "algebraic-polynomial-roots-vs-transcendental-theta-star": {
+          "zh": "代数多项式之根对比超越不动点 θ* = cos θ*：帕德三次式没有有理根",
+          "en": "Algebraic roots vs the transcendental fixed point θ* = cos θ*: the Padé cubic has no rational root"
+        },
+        "softmax-convex-hull-cage-zero-gram-volume": {
+          "zh": "Softmax 输出锁在语料凸包里：z = 0、x + y ≤ 3、格拉姆体积为零",
+          "en": "Softmax outputs stay in the corpus hull: z = 0, x + y ≤ 3 and zero Gram volume"
+        },
+        "nonabelian-cross-product-orthogonal-creation": {
+          "zh": "不交换的叉积凭空立维：c₁ × c₂ = −(c₂ × c₁)，格拉姆行列式 0 → 16",
+          "en": "The noncommutative cross product erects an axis: c₁ × c₂ = −(c₂ × c₁), Gram determinant 0 → 16"
+        },
+        "firsthand-curvature-anomaly-to-new-axiom-synthesis": {
+          "zh": "从第一现场的弧差 Δz 到新公理：二手内插、球面弧差与正交立轴的全链路",
+          "en": "From a first-hand arc gap Δz to a new axiom: interpolation, the arc gap on the sphere and the orthogonal axis"
+        }
+      },
+      "tags": [
+        "本源寻址",
+        "超越不动点",
+        "凸包",
+        "叉积",
+        "球面曲率"
+      ],
+      "tags_en": [
+        "Origin addressing",
+        "Transcendental fixed point",
+        "Convex hull",
+        "Cross product",
+        "Spherical curvature"
+      ],
+      "theory": [
+        {
+          "label": "§37.4 · P/NP 本源锁靶、超越脱表与凸包之外的正交造物",
+          "label_en": "37.4 - Origin Target-Locking, Transcendental Table-Escape, and Orthogonal Creation Beyond the Convex Hull",
+          "href": "../zh/ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.html#sec-ch37-p-np-transcendental-origin-and-ai-convex-hull-breakthrough",
+          "href_en": "../en/ch37-s04-p-np-transcendental-origin-and-ai-convex-hull-breakthrough.html#sec-ch37-p-np-transcendental-origin-and-ai-convex-hull-breakthrough"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/DefinitionEscapeAdjudication/RetrospectiveLookupFailure.lookup_copy_zero_loss_and_nonanticipating_failure"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/Quantum/Tomography/DiagonalPhaseBlindness.diagonal_prime_observables_cannot_recover_relative_phase"
+        },
+        {
+          "gid": "D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/FiniteLayerProjectionEscape.finite_layer_projection_escape"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "lawvere-quotient-remainder-ontology-sandbox",
+      "code": "OMEGA//QUOTIENT-REM",
+      "title": "五重自指与商余本体",
+      "title_en": "Fivefold Self-Reference and the Quotient–Remainder Ontology",
+      "summary": "拖动三维舞台，观察劳维尔对角棱镜的局部不动点、精确多项式商余分解和 64 = 7 × 8 + 8 的正余分裂。逐拍执行装载首字节族中的自吐程序，再用独立双重编译检出可疑编译器的寄生余数。",
+      "summary_en": "Drag through the local fixed points of a Lawvere diagonal prism, exact polynomial division, and the positive-remainder split 64 = 7 × 8 + 8. Step through the self-printing program in the loader-first family, then compare a suspect compiler with an independently rebuilt reference.",
+      "path": "lawvere-quotient-remainder-ontology-sandbox/",
+      "thumbnail": "lawvere-quotient-remainder-ontology-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.21",
+      "presets": [
+        "lawvere-fivefold-self-reference-prism",
+        "polynomial-ideal-quotient-remainder-slicer",
+        "octarcon-shifted-division-64-eq-7x8-plus-8",
+        "reflexive-bytecode-quine-fixed-point-stepper",
+        "thompson-parasitic-residue-vs-ddc-clean-bootstrap"
+      ],
+      "preset_titles": {
+        "lawvere-fivefold-self-reference-prism": {
+          "zh": "劳维尔对角与局部不动点棱镜：对角核 eval(p, p) 与五道定义切面的不动点在 MODEL 层并置，翻转 ¬x 逃出求值表",
+          "en": "Lawvere's diagonal and local fixed-point prism: the diagonal core eval(p, p) set beside the fixed points of five definition slices at MODEL scope, and the flip ¬x escapes the table"
+        },
+        "polynomial-ideal-quotient-remainder-slicer": {
+          "zh": "多项式理想带余切割：对 (2X − 1)、(η³)、(3x³ − 1)、(1) 精确长除 P = Q · D + R，零理想 (0) 无非零除式而不折叠",
+          "en": "Polynomial-ideal slicer: exact long division by (2X − 1), (η³), (3x³ − 1) and (1), P = Q · D + R; the zero ideal (0) has no nonzero divisor and folds nothing"
+        },
+        "octarcon-shifted-division-64-eq-7x8-plus-8": {
+          "zh": "正余移位除法：8 × 8 世界算符分成 56 座非对角桥与 8 个对角槽，对比 64 = 8 × 8 + 0 与 FRACTRAN 65/6",
+          "en": "Shifted division: the 8 × 8 world operator splits into 56 off-diagonal bridges and 8 diagonal slots, against 64 = 8 × 8 + 0 and FRACTRAN 65/6"
+        },
+        "reflexive-bytecode-quine-fixed-point-stepper": {
+          "zh": "两段自引字节码虚拟机逐拍执行：装载首字节族 [0, d, b] 中只有 [0, 99, 99] 吐出自己，失配候选留下余差或长度差",
+          "en": "A two-part self-quoting bytecode VM, step by step: in the loader-first family [0, d, b] only [0, 99, 99] prints itself, and mismatched candidates leave a residual or a length deficit"
+        },
+        "thompson-parasitic-residue-vs-ddc-clean-bootstrap": {
+          "zh": "汤普森木马的寄生不动点对比惠勒 DDC：(64, 404) 自编译不变，独立种子 (1, 0) 两步建出参考核 (64, 0)，坐标差 (0, +404) 检出并拒斥 (64, 404)",
+          "en": "The parasitic fixed point of the Thompson trojan against Wheeler DDC: (64, 404) stays fixed under its own compilation, an independent seed (1, 0) builds the reference (64, 0) in two stages, and the difference (0, +404) detects and rejects (64, 404)"
+        }
+      },
+      "tags": [
+        "劳维尔对角",
+        "不动点",
+        "多项式理想",
+        "正余移位除法",
+        "自吐程序",
+        "异构双重编译"
+      ],
+      "tags_en": [
+        "Lawvere diagonal",
+        "Fixed points",
+        "Polynomial ideals",
+        "Shifted division",
+        "Quine",
+        "Diverse double-compiling"
+      ],
+      "theory": [
+        {
+          "label": "§38.21 · 五重自指与商余本体",
+          "label_en": "38.21 - Fivefold Self-Reference and the Quotient–Remainder Ontology",
+          "href": "../zh/ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.html#sec-ch38-fivefold-self-reference-and-quotient-remainder-ontology",
+          "href_en": "../en/ch38-s21-fivefold-self-reference-and-quotient-remainder-ontology.html#sec-ch38-fivefold-self-reference-and-quotient-remainder-ontology"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates"
+        },
+        {
+          "gid": "D5/S0/Computability/CodeFixedPoint.code_fixed_point"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "spacetime-quotient-remainder-crt-euclid-sandbox",
+      "code": "OMEGA//SPACETIME-QR",
+      "title": "时空的商余创生 · 中国剩余晶格、欧几里得时钟与质量余数喉道",
+      "title_en": "Quotient–Remainder Spacetime · CRT Lattice, Euclidean Clock and Mass-Remainder Throat",
+      "summary": "比较互素模铺满的余数晶格与非互素模留下的空格，转动投影切刀观察复合次序造成的余数差。沿欧几里得递推逐拍除法，再查看凯莱参数如何分配单位被除数，以及质量余数与引力时间商的 64 槽示意。",
+      "summary_en": "Compare the full lattice for coprime moduli with the empty cells for non-coprime moduli, and tilt a projection blade to see how composition order changes the remainder. Step through the Euclidean recurrence, split a unit dividend using the Cayley parameter, and explore a 64-slot model of the mass remainder and gravitational time quotient.",
+      "path": "spacetime-quotient-remainder-crt-euclid-sandbox/",
+      "thumbnail": "spacetime-quotient-remainder-crt-euclid-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.22",
+      "presets": [
+        "crt-coprime-60-spatial-remainder-lattice",
+        "commuting-orthogonal-vs-tilted-45deg-slices",
+        "euclidean-continued-fraction-55-34-clock",
+        "sr-constant-dividend-cayley-budget",
+        "gr-mass-congestion-and-klein-throat-flip"
+      ],
+      "preset_titles": {
+        "crt-coprime-60-spatial-remainder-lattice": {
+          "zh": "两两互素的余数晶格：60 个 u 落进 60 格；非互素 (2, 4, 6) 只剩 12 格、36 格无解",
+          "en": "The pairwise-coprime remainder lattice: 60 values of u fill 60 cells; non-coprime (2, 4, 6) keeps 12 cells and leaves 36 empty"
+        },
+        "commuting-orthogonal-vs-tilted-45deg-slices": {
+          "zh": "正交切刀两种次序都余 (0, 0, 3)；斜切 45° 后余数差 ΔR = (−1, 1, 0)",
+          "en": "Orthogonal blades leave (0, 0, 3) in either order; tilted by 45° they leave ΔR = (−1, 1, 0)"
+        },
+        "euclidean-continued-fraction-55-34-clock": {
+          "zh": "辗转相除时钟：(55, 34) 一拍一拍走满 8 拍，余数逐拍升为除数",
+          "en": "The Euclidean clock: (55, 34) runs all 8 beats, each remainder becoming the next divisor"
+        },
+        "sr-constant-dividend-cayley-budget": {
+          "zh": "恒定被除数：凯莱参数 u 把单位被除数分给固有时的商与空间位移的余",
+          "en": "A constant dividend: the Cayley parameter u splits the unit dividend into a proper-time quotient and a spatial remainder"
+        },
+        "gr-mass-congestion-and-klein-throat-flip": {
+          "zh": "质量余数挤占时间商带宽，余核 8 穿过喉道展开为 8 × 8 = 64（MODEL）",
+          "en": "The mass remainder crowds out the time quotient, and the core 8 crosses the throat into 8 × 8 = 64 (MODEL)"
+        }
+      },
+      "tags": [
+        "中国剩余定理",
+        "正交投影",
+        "辗转相除",
+        "凯莱分账",
+        "史瓦西喉道"
+      ],
+      "tags_en": [
+        "Chinese remainder theorem",
+        "Orthogonal projection",
+        "Euclidean algorithm",
+        "Cayley split",
+        "Schwarzschild throat"
+      ],
+      "theory": [
+        {
+          "label": "§38.22 · 时空的商余创生",
+          "label_en": "§38.22 · Quotient–Remainder Spacetime",
+          "href": "../zh/ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.html#sec-ch38-spacetime-as-quotient-remainder-crt-and-euclidean-clock",
+          "href_en": "../en/ch38-s22-spacetime-as-quotient-remainder-crt-and-euclidean-clock.html#sec-ch38-spacetime-as-quotient-remainder-crt-and-euclidean-clock"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Arith/ChineseRemainder.chinese_remainder_bijective"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities"
+        },
+        {
+          "gid": "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.bezout_identity"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_coprime"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S0/Certificates/MinkowskiNullConeRigidity.null_cone_spatial_rigidity"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "past-definition-future-quantum-hourglass-sandbox",
+      "code": "OMEGA//PAST-FUTURE",
+      "title": "过去即定义、未来即量子的诺特沙漏",
+      "title_en": "The Noetherian Hourglass: Past as Definition, Future as Quantum",
+      "summary": "逐步收紧定义理想，观察 64 个候选态如何在商环中留下 8 态或单态。比较四元数历史的词序与世界算符的纯度账本，再检验克莱因喉道的模型重置和双端目标锁定。",
+      "summary_en": "Advance the defining ideal one cut at a time and see how the quotient retains eight or one of 64 continuations. Reverse the order of quaternion histories, track the world operator’s purity, and explore the model’s Klein-throat reset and two-ended goal lock.",
+      "path": "past-definition-future-quantum-hourglass-sandbox/",
+      "thumbnail": "past-definition-future-quantum-hourglass-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-15",
+      "chapter": 38,
+      "section": "38.23",
+      "presets": [
+        "noetherian-past-chain-64-conservation",
+        "nonabelian-history-order-cone-tilt",
+        "gr-past-qm-future-unity-ledger",
+        "klein-throat-lemma-encapsulation-reopen",
+        "dual-ended-goal-42-timeline-lock"
+      ],
+      "preset_titles": {
+        "noetherian-past-chain-64-conservation": {
+          "zh": "诺特过去定义升链：允许延续态逐刀减半，c₄、c₅ 被吸收，2k × 26−k ≡ 64",
+          "en": "The Noetherian chain of past definitions: the permitted continuations halve cut by cut, c₄ and c₅ are absorbed, 2k × 26−k ≡ 64"
+        },
+        "nonabelian-history-order-cone-tilt": {
+          "zh": "历史的次序倾转准入平面：终态 λ = 1 时，同一个 qcand 在 A → B 下内积 0，在 B → A 下 −2",
+          "en": "The order of history tilts the admission plane: at λ = 1, the same qcand has inner product 0 under A → B and −2 under B → A"
+        },
+        "gr-past-qm-future-unity-ledger": {
+          "zh": "同一个世界算符的过去—未来账本：η = 0、1/3、1/2、1 处 0 + 1、35/72 + 37/72、21/32 + 11/32、7/8 + 1/8",
+          "en": "The past–future ledger of one world operator: 0 + 1, 35/72 + 37/72, 21/32 + 11/32 and 7/8 + 1/8 at η = 0, 1/3, 1/2, 1"
+        },
+        "klein-throat-lemma-encapsulation-reopen": {
+          "zh": "克莱因喉道：触发前提都成立时，标签 2 = 010₂ 封进父帧头，6 个新比特重置 64 个候选态",
+          "en": "The Klein throat: when the triggers hold, the tag 2 = 010₂ goes into the parent header and 6 fresh bits reset 64 candidate states"
+        },
+        "dual-ended-goal-42-timeline-lock": {
+          "zh": "双端锁线：过去理想留下 8 条支路，加上未来目标理想只剩 42 = 101010₂",
+          "en": "The two-ended lock: the past ideal leaves 8 branches, and adding the future goal ideal leaves only 42 = 101010₂"
+        }
+      },
+      "tags": [
+        "诺特升链",
+        "布尔商环",
+        "四元数词序",
+        "量子纯度",
+        "克莱因喉道",
+        "双端目标"
+      ],
+      "tags_en": [
+        "Noetherian chains",
+        "Boolean quotient rings",
+        "Quaternion order",
+        "Quantum purity",
+        "Klein throat",
+        "Two-ended goals"
+      ],
+      "theory": [
+        {
+          "label": "§38.23 · 过去即定义、未来即量子",
+          "label_en": "38.23 - The Past as Definition, the Future as Quantum",
+          "href": "../zh/ch38-s23-past-as-definition-and-future-as-quantum.html#sec-ch38-past-as-definition-and-future-as-quantum",
+          "href_en": "../en/ch38-s23-past-as-definition-and-future-as-quantum.html#sec-ch38-past-as-definition-and-future-as-quantum"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovGrowthBound.observable_krylov_strict_growth_bound"
+        },
+        {
+          "gid": "D5/S3/ObserverMemory/Dynamics/ObservableKrylovPermanentStability.observable_krylov_once_stable_permanently"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/NullConeANECandQFC.qfc_implies_gsl"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "recursive-2cubed-in-4cubed-hypercube-sandbox",
+      "code": "OMEGA//CUBE-2IN4",
+      "title": "经典 2³ 嵌在量子 4³ 中心",
+      "title_en": "Classical 2³ at the Centre of Quantum 4³",
+      "summary": "折叠 8 × 8 槽位得到 4³ 晶格，比较同心四壳与八个陪集，探索双向递归，并检查 u64 十代槽位。",
+      "summary_en": "Fold the 8 × 8 slots into a 4³ lattice, compare four shells with eight cosets, explore two-way recursion, and inspect the ten slots of a u64.",
+      "path": "recursive-2cubed-in-4cubed-hypercube-sandbox/",
+      "thumbnail": "recursive-2cubed-in-4cubed-hypercube-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-16",
+      "chapter": 38,
+      "section": "38.24",
+      "presets": [
+        "f2cubed-in-f4cubed-involution-bijection",
+        "concentric-four-shell-8-24-24-8-explosion",
+        "f4-quotient-1-plus-7-parallel-coset-worlds",
+        "bidirectional-fractal-zoom-169-over-512",
+        "u64-ten-generation-q3d3-slot-inspector"
+      ],
+      "preset_titles": {
+        "f2cubed-in-f4cubed-involution-bijection": {
+          "zh": "平方对合不动核：8 × 8 板折进 4 × 4 × 4 晶格，8 个主对角槽留在中心，56 个副对角槽成 28 对转置对",
+          "en": "The fixed core of the squaring involution: the 8 × 8 board folds into the 4 × 4 × 4 lattice, the 8 diagonal slots stay at the centre and the 56 off-diagonal slots form 28 transpose pairs"
+        },
+        "concentric-four-shell-8-24-24-8-explosion": {
+          "zh": "同心四壳爆炸：模方 3、11、19、27，𝒞Q 全格互换，ℐ₉ 只在内外八角上整格互换",
+          "en": "The four concentric shells burst apart: norm² 3, 11, 19, 27; 𝒞Q swaps on the whole grid, ℐ₉ stays on the grid only between the inner and outer corners"
+        },
+        "f4-quotient-1-plus-7-parallel-coset-worlds": {
+          "zh": "商群 1 + 7 陪集世界：πω 把 64 态分成中心的 C₀₀₀ 与 7 个 ω 偏移的 2³ 立方体",
+          "en": "The 1 + 7 coset worlds of the quotient: πω splits the 64 states into the central C₀₀₀ and 7 ω-shifted 2³ cubes"
+        },
+        "bidirectional-fractal-zoom-169-over-512": {
+          "zh": "双向分形缩放：推开一个经典格看见 8 + 56 的子 4³，账本柱在 L = 3 给出 169/512",
+          "en": "Two-way fractal zoom: opening one classical cell shows a child 4³ of 8 + 56, and the ledger column gives 169/512 at L = 3"
+        },
+        "u64-ten-generation-q3d3-slot-inspector": {
+          "zh": "u64 十代 [q₃ | d₃] 槽塔：wcore 与 Q10 按位与得 0，wddq 得 0x8",
+          "en": "The ten-generation [q₃ | d₃] slot tower of a u64: wcore AND Q10 gives 0, wddq gives 0x8"
+        }
+      },
+      "theory": [
+        {
+          "label": "§38.24 · 经典 2³ 嵌在量子 4³ 中心",
+          "label_en": "§38.24 · Classical 2³ at the Centre of Quantum 4³",
+          "href": "../zh/ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.html#sec-ch38-classical-2cubed-in-quantum-4cubed-and-recursive-nesting",
+          "href_en": "../en/ch38-s24-classical-2cubed-in-quantum-4cubed-and-recursive-nesting.html#sec-ch38-classical-2cubed-in-quantum-4cubed-and-recursive-nesting"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/Analysis/NullConeGravity/DeSitterGravitonModes.graviton_polarizations_three_four_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/FiniteDimensional.qubit_weyl_star"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_hilbert_schmidt_pythagorean"
+        },
+        {
+          "gid": "D5/S3/QuantumChannels/PinchingProjection.pinching_discarded_coherence_mass"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/UnreadProjectiveComposition.walsh_eight_channel_and_choi"
+        },
+        {
+          "gid": "D5/S3/Quantum/Measurement/Dephasing/FlatBasisDephasingDiscrimination.walsh_eight_optimal_success"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/Klein64/PhysicalReadoutPermutations.fixed_cell_count"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.quarterDepth_integer_sound"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "past-goal-intersection-now-42-sandbox",
+      "code": "OMEGA//NOW-42",
+      "title": "过去与目标的交集即现在 42",
+      "title_en": "Past ∩ Goal = Now = 42",
+      "summary": "合拢四进制正交平面，筛出无相邻 11 的字，拆分 1/42 缺口积木，沿戴克路径遍历括号树，并检查余弦不动点的度数界与三立方的精确对消。",
+      "summary_en": "Bring the orthogonal base-4 planes together, filter words with no adjacent ones, split the unit-fraction block, trace Dyck paths, and check the fixed-point degree bounds and exact three-cube cancellation.",
+      "path": "past-goal-intersection-now-42-sandbox/",
+      "thumbnail": "past-goal-intersection-now-42-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-16",
+      "chapter": 38,
+      "section": "38.25",
+      "presets": [
+        "base4-orthogonal-planes-now-42-lock",
+        "horizon-complement-pauli-no11-ceiling-42",
+        "prime-2-3-7-hurwitz-gap-one-fortysecond",
+        "catalan-c5-dyck-parenthesization-tree-42",
+        "dottie-42deg-and-bigint-three-cubes-42"
+      ],
+      "preset_titles": {
+        "base4-orthogonal-planes-now-42-lock": {
+          "zh": "逐轴四进制正交平面：青色过去零基 2³ 平面与品红目标全一 2³ 平面合进 4 × 4 × 4 晶格，只焊亮一个字 42，对径伴侣 21",
+          "en": "Orthogonal base-4 planes: the cyan zero-past 2³ plane and the magenta unit-goal 2³ plane close into the 4 × 4 × 4 lattice and weld a single word, 42, whose antipode is 21"
+        },
+        "horizon-complement-pauli-no11-ceiling-42": {
+          "zh": "视界 [q₃ | d₃] 互补与泡利 No-11 上确界：21 座青色塔、8 根紫色互补柱只剩 21 与 42，q > d 锁定 42",
+          "en": "The horizon [q₃ | d₃] complement and the Pauli No-11 ceiling: 21 cyan towers, 8 violet complement pillars of which only 21 and 42 pass, and q > d locks 42"
+        },
+        "prime-2-3-7-hurwitz-gap-one-fortysecond": {
+          "zh": "素数 2、3、7 与最小缺口：2 × 3 × 7 = 42 块拆成 21 + 14 + 6，剩下的一块就是 1/42",
+          "en": "The primes 2, 3, 7 and the least gap: the 2 × 3 × 7 = 42 block splits into 21 + 14 + 6, and the one brick left over is 1/42"
+        },
+        "catalan-c5-dyck-parenthesization-tree-42": {
+          "zh": "六因子括号树：按根部分裂位分成五座塔，选中的一棵树与它的十步戴克路径同步走完",
+          "en": "Bracket trees of six factors: five towers by the split at the root, and the chosen tree walks its ten-step Dyck path"
+        },
+        "dottie-42deg-and-bigint-three-cubes-42": {
+          "zh": "θ* 的 42° 整数基底（360° 度制）与 51 位三立方对消：前 49 位全部抵消，剩下 66 − 24 = 42",
+          "en": "The 42° floor of θ* (360° convention) and the cancelling 51-digit cubes: the first 49 digits cancel and 66 − 24 = 42 remains"
+        }
+      },
+      "theory": [
+        {
+          "label": "§38.25 · 过去与目标的交集即现在 42",
+          "label_en": "§38.25 · Past ∩ Goal = Now = 42",
+          "href": "../zh/ch38-s25-past-goal-intersection-is-now-42.html#sec-ch38-past-goal-intersection-is-now-42",
+          "href_en": "../en/ch38-s25-past-goal-intersection-is-now-42.html#sec-ch38-past-goal-intersection-is-now-42"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S0/Automata/BinaryZeckendorfLanguage.base_success_iff_noAdjacentOnes"
+        },
+        {
+          "gid": "D5/S0/Tower/DBonacci/Names.dbonacci_name_card"
+        },
+        {
+          "gid": "D5/S3/Observer/GoldenCoding/ZeckendorfRealThread.zeckendorf_real_thread_injective"
+        },
+        {
+          "gid": "D5/S1/Scale/Fibonacci.fib_cassini_from_golden_norm"
+        },
+        {
+          "gid": "D5/S3/Factorization/FreeCommMonoid.pnat_free_comm_monoid_on_primes"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto"
+        },
+        {
+          "gid": "D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint"
+        },
+        {
+          "gid": "D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection"
+        },
+        {
+          "gid": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent"
+        },
+        {
+          "gid": "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/TargetContinuityFactorization.target_factors_iff_continuous_partition"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        }
+      ],
+      "capture_lock": "links"
     }
   ]
 }

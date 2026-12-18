@@ -105,7 +105,7 @@ $$
 f(\theta) = c + a\cos\theta + b\sin\theta.
 $$
 
-对这个纯正余弦一阶谐波求导，利用诱导公式 $\cos(\theta + \frac{\pi}{2}) - \cos(\theta - \frac{\pi}{2}) = -2\sin\theta$ 与 $\sin(\theta + \frac{\pi}{2}) - \sin(\theta - \frac{\pi}{2}) = 2\cos\theta$，导数化为左右各移位 $\pm\frac{\pi}{2}$（正交 $90^\circ$）的有限差商——即**参数位移律（parameter-shift rule）**（Schuld et al., 2019；出处详见 [@rem-mbqc-gradients-literature]）：
+对这个纯正余弦一阶谐波求导，利用诱导公式 $\cos(\theta + \frac{\pi}{2}) - \cos(\theta - \frac{\pi}{2}) = -2\sin\theta$ 与 $\sin(\theta + \frac{\pi}{2}) - \sin(\theta - \frac{\pi}{2}) = 2\cos\theta$，导数化为左右各移位 $\pm\frac{\pi}{2}$（各偏离中心 $90^\circ$）的有限差商——即**参数位移律（parameter-shift rule）**（Schuld et al., 2019；出处详见 [@rem-mbqc-gradients-literature]）：
 
 $$
 \partial_\theta f(\theta) = -a\sin\theta + b\cos\theta = \frac{1}{2}\Bigl[f\Bigl(\theta + \frac{\pi}{2}\Bigr) - f\Bigl(\theta - \frac{\pi}{2}\Bigr)\Bigr].
@@ -114,7 +114,29 @@ $$
 （职责边界：[@prop-measurement-gradient-flow] 经 Lean 内核验证的是无穷小对易子导数公式与纯实性；上述两采样点有限位移恒等式额外依赖“参数 $\theta$ 仅在单扇对合泡利门 $e^{-i\theta P_{\mathrm{gen}}/2}$ 中出现一次”的二能级频率结构，作为手算与文献结果列入 [@ex-cluster-shift-and-gradient] 与 [@rem-mbqc-gradients-literature]。）
 :::
 
-两个取值点一旦不隔 $90^\circ$ 而只隔小步长 $\pm h$，差分在斜率非零处就不再精确：对 $f = \cos\theta$，$\theta \pm h$ 两点连成的弦，斜率是切线斜率的 $\sin h / h$ 倍，$h = 30^\circ$ 时幅度短约 $4.5\%$，驻点处则两者同为零；$h$ 取小，这一截偏差按 $h^2$ 缩小，散粒噪声却被 $2h$ 除得更大（本章开头的对照）。
+左右各转四分之一圈时，若执行机构给两个设定角都加上同一个未知偏移 $\delta$，两次读数仍相隔半圈。以想求导的角度为坐标原点，写 $f(x)=c+a\cos x+b\sin x$ 和 $g(x)=f(x+\delta)$。目标斜率为 $b=f'(0)$，半差 $y=(g(\pi/2)-g(-\pi/2))/2$ 读到的是执行中心的斜率 $f'(\delta)=-a\sin\delta+b\cos\delta$。在系数平面上，将第一个投影方向转过 $\delta$ 就得到第二个方向，转角按 $2\pi$ 取模。
+
+::: {.theorem #thm-pauli-shared-offset-minimax title="共同角度偏移下的最优估计" lean="D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.uniform_error_is_least D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.calibrated_error_is_greatest"}
+设 $a^2+b^2\le R^2$、$|\delta|\le\varepsilon$，其中 $R,\varepsilon\ge0$。在所有可读取完整响应 $g$ 的确定性估计量中，对 $b$ 的最小一致绝对误差为 $R\sin d$，其中 $d=\min(\varepsilon,\pi/2)$。只取上述两次读数，输出 $y\cos d$，就能达到这个界。
+:::
+
+取 $f(x)=R\cos(x-d)$ 和 $f(x)=R\cos(x+d)$，分别给它们加上偏移 $d$ 和 $-d$。两个完整响应都是 $R\cos x$，而目标斜率分别为 $\pm R\sin d$。这给出了误差下界。若把 $g$ 的余弦系数记作 $A$，则 $A^2+y^2=a^2+b^2$ 且 $b=A\sin\delta+y\cos\delta$。当 $\varepsilon\le\pi/2$ 时，误差系数的平方长度至多为 $\sin^2 d$。当 $\varepsilon\ge\pi/2$ 时，输出为零，误差至多为 $R$。
+
+::: {.theorem #thm-pauli-shared-offset-slope-interval title="给定两次读数时的斜率区间" lean="D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.compatible_slopes_nonempty_iff D5/S3/Quantum/Dynamics/PulseControl/PauliShiftCalibration.compatible_slopes_eq_Icc"}
+在同样的半径与偏移约束下，给定半差 $y$ 有相容斜率当且仅当 $|y|\le R$。此时令 $e=\min(\varepsilon,\pi)$、$h=\sqrt{R^2-y^2}$。所有相容的 $b$ 恰为闭区间 $[-U(-y),U(y)]$，其中
+
+$$
+U(y)=
+\begin{cases}
+R,& y\ge R\cos e,\\
+y\cos e+h\sin e,& y<R\cos e.
+\end{cases}
+$$
+:::
+
+例如 $R=1$、$\varepsilon=\pi/2$、$y=-1$ 时，相容区间为 $[-1,0]$。这里读数完全精确，区间宽度只来自共同偏移。图中的重复采样考察的则是每次测量的散粒噪声。
+
+若两个取值点改为 $\theta\pm h$，其中 $0<h<\pi/2$，中心差分在斜率非零处会低估其幅度。对 $f=\cos\theta$，$\theta\pm h$ 两点连成的弦，斜率是切线斜率的 $\sin h/h$ 倍。取 $h=30^\circ$ 时，幅度短约 $4.5\%$。驻点处两个斜率同为零。减小 $h$ 会使相对偏差按 $h^2$ 缩小，也会用更小的 $2h$ 除散粒噪声，与章首的对照相同。
 
 ::: {.viz src="parameter-shift" preset="step" height="500"}
 **小步长的差分总差一截。** 同一条 $f = \cos\theta$，琥珀色的点在 $\theta = 60^\circ$；$\pm 30^\circ$ 两点连成的品红的弦比虚线切线缓，量尺上品红的条比切线短 $4.5\%$（$\sin h / h = 0.955$），青色的条（左右各 $90^\circ$ 两值之差的一半）停在切线上。
@@ -185,6 +207,111 @@ $$
 当 $\eta>2$ 时，这一因子在负纬度上严格递增，并在 $c$ 处归零。在该纬度，归一化把垂直于 $p$ 的分量变号。
 反过来，若两点互换，它们和对方的内积相等，因而两次归一化因子相同。代回两步的高度公式可知两点的高度相同，于是非平凡二周期只能位于 $c$。
 完整证明由 Lean 内核检查。
+:::
+
+单步高度比较给出了升降方向。要确定整条轨道，记到南极的角距离为 $r=\arccos(-\langle p,x\rangle)$。在每条子午线上，一步朝南极转过 $A(r)=\arctan(\eta\sin r)$。若转角大于 $r$，这一步便越过南极，走到同一子午线的另一侧。Graldi、Orvieto 和 Koloskova 在命题 2.2 中给出归一化转角，在附录 D 中讨论小步长下球冠内的线性高度目标。 [Graldi、Orvieto 和 Koloskova，命题 2.2 与命题 D.1](https://arxiv.org/html/2611.29579v1)
+
+::: {.theorem #thm-spherical-height-forward-basins title="球面高度迭代的吸引域" lean="D5/S3/Geometry/Riemannian/SphericalHeightBasin.step_meridian D5/S3/Geometry/Riemannian/SphericalHeightBasin.radialStep_lt_self D5/S3/Geometry/Riemannian/SphericalHeightBasin.tendsto_south D5/S3/Geometry/Riemannian/SphericalHeightBasin.outerStep_bijective D5/S3/Geometry/Riemannian/SphericalHeightBasin.arrivalRadius_increases D5/S3/Geometry/Riemannian/SphericalHeightBasin.first_inner_entry D5/S3/Geometry/Riemannian/SphericalHeightBasin.first_south_iff D5/S3/Geometry/Riemannian/SphericalHeightBasin.supercritical_basin"}
+取单位高度轴 $p$、单位起点与步长 $\eta>0$。南北两极都固定。当 $0<\eta\le2$ 时，除北极 $p$ 以外，每个起点都收敛到南极 $-p$。
+
+对任意 $\eta>1$，令 $r_*=\arccos(1/\eta)$，并在 $[r_*,\pi]$ 上取 $H(r)=r-A(r)$。这个分支严格递增，并双射到 $[0,\pi]$。由 $b_0=0$ 和 $b_{j+1}=H^{-1}(b_j)$ 得到一列递增至 $\pi$ 的角距离，且 $b_1=r_*$。非极点能在有限步到达南极，当且仅当其初始角距离为某个 $b_j$（$j\ge1$），首次到达恰在第 $j$ 步。
+
+初始角距离在 $(b_j,b_{j+1})$ 时，轨道在第 $j$ 步进入 $(0,r_*)$，此后每一步都换到子午线的另一侧。若 $\eta>2$，取上面的临界高度 $c=\operatorname{criticalHeight}(\eta)$，设 $u$ 为起点的单位横向方向，则偶数步和奇数步分别收敛到
+\[
+cp+(-1)^j\sqrt{1-c^2}\,u,\qquad cp-(-1)^j\sqrt{1-c^2}\,u .
+\]
+:::
+
+::: {.proof #pf-spherical-height-forward-basins}
+在选定的子午线上，把一点写成 $-\cos r\,p+\sin r\,u$。切向增量长为 $\eta\sin r$，方向朝南极。沿径向归一化后，新角距离就是 $|r-A(r)|$。当 $\eta\le2$ 时，它在每个非极点都小于 $r$，所以角距离的极限只能是固定值零。若 $\eta>1$，恰在 $(0,r_*)$ 内有 $A(r)>r$，且 $A$ 在那里一直增到 $r_*$。映射 $A(r)-r$ 将这个区间送回自身。在区间之外，$H$ 严格递增，并使内点的角距离变小。沿这个分支逐次取零的原像，就得到有限步到达南极的纬线，以及具有相同进入时刻的开区间。
+
+步长大于 2 时，记 $q=\arccos(-c)$。进入换侧区间后，高度比较给出 $A(r)-r$ 朝 $q$ 移动的方向。$A$ 的严格递增性还能控制越过 $q$ 的幅度，因为
+\[
+|A(r)-r-q|^2-|r-q|^2=(A(r)-2r)(A(r)-2q).
+\]
+除 $q$ 和南极外，两因子异号。若某一步的角距离 $r_N$ 落到 $(0,q)$，记 $d=q-r_N$。因为 $2q=A(q)<A(r_*)=r_*$，随后各步都留在紧区间 $[q-d,q+d]\subset(0,r_*)$。到 $q$ 的距离递减至某个极限。取一条角距离收敛到 $v$ 的子列。由连续性，这条子列的下一步收敛到 $A(v)-v$。两条子列到 $q$ 的距离有同一个极限，而离开 $q$ 时距离严格缩小，因此 $v=q$，整个距离序列的极限为零。若角距离一直在 $q$ 或其上方，它就递减到这一范围内唯一的固定角距离 $q$。进入换侧区间前，$H(r)>0$，所以第 $j$ 步的横向方向仍为 $u$。此后第 $m$ 步的符号为 $(-1)^{m-j}$。结合子午线坐标中的正弦、余弦连续性，便得到所述两个极限。
+:::
+
+对于收敛到南极的轨道，步长还决定了收敛速度。记第 $n$ 步到南极的距离为 $e_n=\|x_n+p\|$。
+
+::: {.theorem #thm-spherical-height-convergence-rates title="趋向南极的精确收敛速度" lean="D5/S3/Geometry/Riemannian/SphericalHeightRates.south_convergence_rates"}
+在实内积空间中，取单位高度轴 $p$、单位起点 $x_0\ne p$，并按上文的归一化更新使用固定步长 $0<\eta\le2$。若轨道在有限步到达 $-p$，此后误差始终为零。若轨道始终未到达 $-p$，
+\[
+\begin{aligned}
+\lim_{n\to\infty}\frac{e_{n+1}}{e_n}&=|1-\eta|,
+  &&0<\eta\le2,\\
+\lim_{n\to\infty}\frac{e_{n+1}}{e_n^3}&=\frac12,
+  &&\eta=1,\\
+\lim_{n\to\infty}n e_n^2&=\frac16,
+  &&\eta=2.
+\end{aligned}
+\]
+:::
+
+::: {.proof #pf-spherical-height-convergence-rates}
+记 $h=1+\langle p,x\rangle=e^2/2$、$u=1-h$、$q=1-u^2$。归一化前的向量沿南极方向的分量为 $B=u+\eta q$，范数为 $D=\sqrt{1+\eta^2q}$。下一步的高度误差是 $h^+=1-B/D$。到达南极的轨道此后保持在固定点 $-p$。其余轨道满足 $h_n>0$，且 $D+B$ 趋于 $2$。因此步数充分大时，恒等式 $D^2-B^2=q(1-\eta u)^2$ 给出
+\[
+\frac{h^+}{h}=\frac{(2-h)(1-\eta+\eta h)^2}{D(D+B)}.
+\]
+吸引域定理给出 $h_n\to0$，分母趋于 $2$，取非负平方根就得到相邻范数误差之比的极限。若 $\eta=1$，分子的平方因子就是 $h^2$，所以 $h^+/h^3\to1$。代入 $e^2=2h$ 即得三次收敛的常数。
+
+当 $\eta=2$ 时，由 $D-1=4h(2-h)/(D+1)$ 可将高度误差的下降量写成
+\[
+\frac{h-h^+}{h^2}
+=\frac{2(2-h)}{D(D+1)}
+ \left(2+\frac{4(2-h)}{D+1}\right)\longrightarrow12.
+\]
+又因 $h^+/h\to1$，相邻两步倒数之差 $1/h_{n+1}-1/h_n$ 趋于 $12$。把这些差相加并除以 $n$，得到 $1/(nh_n)\to12$，所以 $ne_n^2\to1/6$。
+:::
+
+当步长从下方趋近临界值 2 时，收敛率怎样改变？取 $T_n=n+N$，设第 $n$ 步为 $\eta_n=2-c/T_n$。参数 $c$ 控制接近 2 的速度。
+
+::: {.theorem #thm-spherical-height-harmonic-rates title="调和步长下的三个南极收敛率" lean="D5/S3/Geometry/Riemannian/SphericalHeightHarmonicBasin.south_basin D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates.south_convergence_rates D5/S3/Geometry/Riemannian/SphericalHeightHarmonicRates.exists_small_coefficient"}
+取单位高度轴 $p$ 和单位初值 $x_0$，令 $c\ge0$、$N>c$。用上述归一化更新逐步迭代 $x_{n+1}=F_{\eta_n}(x_n)$。轨道收敛到南极 $-p$，当且仅当 $x_0\ne p$。若某一步抵达南极，此后恒在南极。对从北极之外出发且从未抵达南极的轨道，记 $e_n=\lVert x_n+p\rVert$，则
+
+$$
+\begin{aligned}
+T_n e_n^2&\longrightarrow (1-2c)/6 && (0\le c<1/2),\\
+T_n\log(T_n)e_n^2&\longrightarrow 1/6 &&(c=1/2),\\
+T_n^c e_n&\longrightarrow C>0 &&(c>1/2).
+\end{aligned}
+$$
+
+在第三种情形，若存在垂直于 $p$ 的单位向量，则固定同一 $c,N$，可以选到从未抵达南极的初值，使正系数 $C$ 任意小。
+:::
+
+::: {.proof #pf-spherical-height-harmonic-rates}
+由 [@thm-spherical-height-fixed-step]，每一步都固定北极。角距离按 $r_{n+1}=|r_n-\arctan(\eta_n\sin r_n)|$ 更新。每个非极点的角距离都下降。把极限代入步长为 2 的更新，区间 $[0,\pi)$ 内只有零角距离可以保持不变。初始角距离小于 $\pi$，极限也在该区间内。对从北极之外出发且从未抵达南极的轨道，化简精确高度关系可得
+
+$$
+y_{n+1}=(1-c/T_n)^{-2}y_n+\beta_n,\qquad y_n=e_n^{-2},\quad\beta_n\longrightarrow 6 .
+$$
+
+用乘积 $P_0=1$、$P_{n+1}=(1-c/T_n)^{-2}P_n$ 除去线性项。对数差的余项可求和，故极限 $K=\lim P_n/T_n^{2c}$ 存在且为正。$y_n/P_n$ 的增量满足 $\beta_n/P_{n+1}\sim (6/K)T_n^{-2c}$。累加后，若 $2c<1$，则 $y_n/P_n\sim 6T_n^{1-2c}/[K(1-2c)]$；若 $2c=1$，则 $y_n/P_n\sim (6/K)\log T_n$。若 $2c>1$，增量可求和且最终为正，故 $y_n/P_n$ 趋于有限的正数。乘回 $P_n$ 并用 $e_n=y_n^{-1/2}$，得到三个收敛率。
+
+给定一个单位垂直方向，就能选取任意 $0<r_0<b_0$，其中 $b_n=\arccos(1/\eta_n)$。若 $0<r_n<b_n$，则 $\eta_n\cos r_n>1$，转动角 $\arctan(\eta_n\sin r_n)$ 大于 $r_n$，又小于 $\eta_n r_n$。因此 $0<r_{n+1}<(\eta_n-1)r_n\le r_n<b_n\le b_{n+1}$。轨道每步转到南极的另一侧，下一步继续满足同一条件。迭代可得 $e_n\le r_n\le r_0/\sqrt{P_n}$。在第三种情形中取极限，得到 $C\le r_0/\sqrt{K}$。完整证明由 Lean 内核检查。
+:::
+
+当 $c=0$，步长恒为 2，第一条极限给回 [@thm-spherical-height-convergence-rates] 的常数 $1/6$。恰在 $c=1/2$ 时，误差的衰减尺度多出因子 $(\log T_n)^{-1/2}$。
+
+步长大于 2 时，趋近二周期的速度也随步长改变。在一个特殊步长下，角距离误差二次收敛，而固定奇偶子序列的范数误差四次收敛。
+
+::: {.theorem #thm-spherical-height-two-cycle-rates title="球面高度二周期附近的精确收敛率" lean="D5/S3/Geometry/Riemannian/SphericalHeightTwoCycleRate.supercritical_orbit_rate"}
+取单位高度轴 $p$、单位起点 $x_0\ne p$ 与固定步长 $\eta>2$。假设初始角距离落在吸引域分类的一个开区间 $(b_k,b_{k+1})$ 内。记 $r_n$ 为 $x_n$ 到南极的角距离，$e_n=r_n-q$ 为相对临界角距离 $q$ 的带符号误差。
+
+若某一步满足 $r_N=q$，则 $x_{N+1}\ne x_N$、$x_{N+2}=x_N$，且此后各步的角距离均为 $q$。否则，令
+\[
+s=\frac{1+\sqrt{1+2\eta^2}}{2},\qquad m(\eta)=\frac{s}{(s-1)^2}-1.
+\]
+则 $e_{n+1}/e_n\to m(\eta)$。乘子随 $\eta>2$ 严格递减，取值在 $(-1,1)$ 内，唯一零点为步长 $\eta_*=\sqrt{4+2\sqrt5}$。记 $\varphi=(1+\sqrt5)/2$、$K=\sqrt\varphi\bigl(1+1/(2\varphi^2)\bigr)$。在 $\eta_*$ 处有更精确的极限 $e_{n+1}/e_n^2\to-K$。
+
+对始终未到达 $q$ 的轨道，取 $j\in\{0,1\}$，令 $d_n$ 为 $x_{2n+j}$ 到二周期上对应极限点的范数距离。对任一固定奇偶性，若 $\eta\ne\eta_*$，则 $d_{n+1}/d_n\to m(\eta)^2$。若 $\eta=\eta_*$，则 $d_{n+1}/d_n^4\to K^3$。
+:::
+
+::: {.proof #pf-spherical-height-two-cycle-rates}
+在 $q$ 邻域，径向更新为 $A(r)-r$，其中 $A(r)=\arctan(\eta\sin r)$。在 $q$ 处有 $\eta\cos q=s$、$\eta^2=2s(s-1)$ 和 $1+\eta^2\sin^2q=(s-1)^2$。更新映射的一阶导数就是 $m(\eta)$。当 $\eta$ 增大时，$s$ 从 $2$ 开始递增，而 $s/(s-1)^2$ 从 $2$ 递减到 $0$。它在 $s=\varphi^2$ 时等于 $1$，给出 $\eta_*$。此时的二阶泰勒系数 $A''(q)/2$ 等于 $-K$。
+
+有限步到达 $q$ 后，迭代点进入精确的二周期。对其余轨道，角距离收敛到 $q$，代入泰勒展开便得到相邻误差的比值极限。连续应用两次展开，得到一阶的带符号系数 $m(\eta)^2$ 与四阶的带符号系数 $-K^3$。固定奇偶性后，子序列充分靠后的点具有同一子午线方向。该子午线上的弦长为 $2|\sin((r_{2n+j}-q)/2)|$，它与 $|r_{2n+j}-q|$ 之比趋于一，从而得到两条子序列的正范数系数。
 :::
 
 ## 12.4 赤道集中与贫瘠高原的条件 {#sec-equator-concentration-limits}
@@ -275,6 +402,67 @@ $$
 令 $k$ 为一次抽样里满足 $y_i\ge t$ 的坐标数，$q=\sum_i y_i^2$。置换不变性给出 $\mathbb E k=d\,\Pr(X_i^2\ge t)$ 及 $\mathbb E q=c$。从 $k\ge1$ 个计入的坐标中各减去 $t$，把剩下的质量集中到一个坐标，就得到固定 $k$ 的最大 $q$。当 $t>1/d$ 时，把未计入坐标的质量均分，并令计入的坐标恰好等于 $t$，就得到最小 $q=L_k$。由这些端点得到对 $k$ 的分段仿射界。对相邻端点的实现向量取平方根，作带符号置换平均，再按所需的 $c$ 混合，界便可达到。
 
 以三维为例，取 $a=1/5$ 与 $t=1/2$，于是 $c=3/5$。以 $4/5$ 的概率选平方坐标为 $(1/2,1/2,0)$ 的轨道，以 $1/5$ 的概率选坐标轴轨道。第一种有两个坐标达到闭阈值，第二种有一个，因此尾概率为 $(\frac45\cdot2+\frac15\cdot1)/3=3/5$。二阶和四阶 Markov 界分别给出 $2/3$ 和 $4/5$。
+
+单坐标尾概率描述某个指定坐标达标的机会。要计算两个不同坐标同时达标的概率，可先令 $N_t$ 为满足 $X_i^2\ge t$ 的坐标数。达标坐标组成 $N_t(N_t-1)$ 个有序对。坐标置换不变性使每个指定有序对的概率相同。
+
+::: {.theorem #thm-spherical-fourth-pair-tail title="固定四阶矩下两个球面坐标同时达标的最优上界" lean="D5/S3/Topology/Measures/SphericalFourthPairTail.sharp_closed_pair_tail"}
+设 $d\ge2$、$0<t\le1$，且 $c=d\,\mathbb E X_i^4\in[1/d,1]$。沿用单坐标定理中的闭尾计数上限 $K$ 以及节点 $L_j$、$m$ 和 $U$。记 $W_j=j(j-1)$。两个指定的不同坐标同时达标的最大概率为 $G(c)/(d(d-1))$。若 $K=1$，则处处有 $G(c)=0$。对 $K\ge2$，公式如下。
+
+- 当 $t>1/d$ 时，令 $J=\min(K,\lfloor d/2\rfloor+1)$。$G$ 的递增段从 $(1/d,0)$ 直接连到 $(L_J,W_J)$，此后把相邻的 $(L_j,W_j)$ 和 $(L_{j+1},W_{j+1})$ 连起来，其中 $J\le j<K$。
+- 当 $m\le c\le U$ 时，$G(c)=W_K$。若 $t\le1/d$，这一段就是起始段，且 $m=1/d$。
+- 当 $U\le c\le1$ 时，$G(c)=K(1-c)/(2t-Kt^2)$。
+
+当 $t>1/d$、$d$ 为偶数且 $K\ge d/2+1$ 时，计数为 $d/2$ 的下方节点也落在第一条弦上。在 $t>1/d$ 的情形，恰当 $K\ge\lfloor d/2\rfloor+2$ 时才有斜率不同的后续线段。若 $t=1/k$ 且 $2\le k\le d$，能量均分给 $k$ 个坐标的构型达到计数上限。这 $k$ 个坐标恰好等于阈值，平台缩为一个点。当 $c=1/d$ 时，$t\le1/d$ 给出最优值一，$t>1/d$ 给出最优值零。当 $c=1$ 时，最优值为零。
+
+每个线段上的最优值都能达到。分别取两端构型的带符号置换轨道分布，再按所需的四阶矩混合即可。
+
+:::
+
+::: {.proof #pf-spherical-fourth-pair-tail}
+第一条弦由均匀构型出发的斜率决定。令 $A=(dt-1)^2/d$，对 $1\le j\le K$，到第 $j$ 个下方节点的斜率为 $(j-1)(d-j)/A$，在允许的计数范围内于 $J$ 取最大值。对 $J\le j<K$，通过相邻两个下方节点的直线位于所有下方节点之上，在 $0\le k\le K$ 的节点 $k$ 处，差为 $(k-j)(k-j-1)(k+2j-d)/(d-k)\ge0$。这些直线的斜率为正，所以能量高于相应下方节点时，界仍成立。末段把单坐标的支撑不等式 $(N_t-1)(2t-Kt^2)\le1-\sum_i X_i^4$ 乘以 $N_t$，再用 $N_t\le K$。取期望即得到各段对有序对计数的界。
+
+:::
+
+取 $d=6$、$t=1/5$、$c=17/100$。以权重 $3/4$ 取均匀平方坐标构型，以权重 $1/4$ 取 $(1/5,1/5,1/5,1/5,1/10,1/10)$。第二个构型的四阶能量为 $9/50$，每次抽到它就有十二个达标有序对。混合后的平均有序对数为三，所以一个指定坐标对的最大达标概率为 $3/30=1/10$。
+
+当闭尾最优分布在阈值上有正概率时，严格阈值可能改变答案。仍取上例的 $d=3$、$c=3/5$ 与 $t=1/2$。每次抽样至多有一个坐标平方严格大于 $1/2$。阈值取 $3/5$ 时，闭尾最优分布达到 $1/3$，而该闭事件包含于阈值为 $1/2$ 的严格事件。因此严格尾概率的最大值为 $1/3$。
+
+::: {.theorem #thm-spherical-fourth-strict-tail title="固定四阶矩下严格坐标尾概率的最优上界与取等" lean="D5/S3/Topology/Measures/SphericalFourthStrictTail.isLUB_strict_tail D5/S3/Topology/Measures/SphericalFourthStrictTail.sharp_strict_tail D5/S3/Topology/Measures/SphericalFourthStrictTail.isGreatest_strict_tail_iff"}
+沿用上面的球面分布与固定四阶矩假设。对 $0<t<1$，$\Pr(X_i^2>t)$ 的上确界等于闭尾最优值从右侧趋近阈值 $t$ 时的极限。$t=1$ 时严格事件为空。
+
+对 $0<t<1$，取 $K$ 为满足 $jt<1$ 的最大整数 $0\le j\le d$。特别地，若 $t=1/k$ 且 $2\le k\le d$，则 $K=k-1$。将这个 $K$ 代入上面的 $U$ 公式。若 $t>1/d$，沿用节点 $L_j$，并取 $m=L_K$。若 $t\le1/d$，取 $m=1/d$。严格尾概率的上确界等于下列计数除以 $d$。
+
+- 当 $c=1/d$ 且 $t<1/d$ 时，计数为 $d$。当 $c=1/d$ 且 $t\ge1/d$ 时，计数为零。
+- 当 $c>1/d$ 且 $t>1/d$ 时，对每个 $0\le j<K$，在 $L_j<c\le L_{j+1}$ 上将计数从 $j$ 到 $j+1$ 作线性插值。
+- 当 $m<c<U$ 时计数为 $K$。当 $U\le c\le1$ 时计数为 $1+(1-c)/(2t-Kt^2)$。
+
+当 $0<t<1$ 时，存在取到上确界的分布，当且仅当 $c=1/d$、$c=1$ 或 $m<c<U$。$t=1$ 时，每个符合条件的分布都取到零。
+:::
+
+::: {.proof #pf-spherical-fourth-strict-tail}
+固定一个符合条件的分布，让较高阈值递减到 $t$。相应的闭事件递增到严格事件。从下连续性表明，严格尾概率不超过闭尾最优值的极限。每个较高阈值的闭尾最优分布在 $t$ 处的严格尾概率至少等于它在较高阈值处的闭尾概率，由此得到反向不等式。在 $t$ 的充分小右邻域内，闭尾计数上限为 $K$。对各仿射段取极限就得到公式。$t=c=1/d$ 时，最小四阶矩迫使每个坐标平方都等于 $1/d$，所以严格计数为零。
+
+均匀平方坐标和坐标轴上的分布分别在两个四阶矩端点取等。平台内部可取充分接近的较高阈值，使闭尾的最优计数仍为 $K$，相应分布就在严格尾概率中取等。在 $1/d$ 以上的递增段，只要严格计数为正，下方支撑不等式就是严格的。若一个分布实现正的最优平均计数，严格计数为正的构型必有正概率，因此积分后无法取等。在 $c<1$ 的末段，只要 $\sum_i X_i^4<1$，上方支撑不等式就是严格的。由于 $\mathbb{E}\sum_i X_i^4=c<1$，这些构型也有正概率。这排除了其余的取等情形。
+:::
+
+固定四阶矩时，最小达标概率也取决于是否把恰好位于阈值的坐标计入。
+
+::: {.theorem #thm-spherical-fourth-lower-tails title="固定四阶矩下球面坐标达标概率的尖锐下界" lean="D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema.boundary_exists D5/S3/Topology/Measures/SphericalFourthLowerTailExtrema.sharp_lower_tails"}
+沿用实单位球面上的坐标置换不变概率律，设 $0<t\le1$，且 $c=d\,\mathbb E X_i^4\in[1/d,1]$。记 $u=1/d$，设 $d\ge2$。令 $R_\ge$ 和 $R_>$ 分别为满足 $X_i^2\ge t$ 与 $X_i^2>t$ 的坐标计数期望的下确界。指定坐标概率的相应下确界为 $R_\ge/d$ 和 $R_>/d$。
+
+- 若 $0<t<u$，取节点 $L_j=jt^2+(1-jt)^2/(d-j)$，$0\le j<d$。两个下界均在 $(L_j,d-j)$ 间作线性插值，在 $[L_{d-1},1]$ 上等于一。严格阈值的下界处处可达。闭阈值的下界当且仅当 $c=u$ 或 $c>L_{d-1}$ 时可达。
+- 若 $t=u$，严格阈值的最小计数期望为 $(c-u)/(1-u)$。闭阈值在 $c=u$ 时为 $d$，在 $c>u$ 时为一。两者均可达。
+- 若 $u<t<1$，沿用闭尾计数上限 $K=\lfloor1/t\rfloor$，记 $M=Kt^2+(1-Kt)^2$。两个计数下界均为 $\max(0,(c-M)/(1-M))$。严格阈值的下界处处可达。闭阈值的下界当且仅当 $c<M$ 或 $c=1$ 时可达。
+- 若 $t=1$，严格阈值的最小计数期望为零。闭阈值在 $c<1$ 时为零，在 $c=1$ 时为一。两者均可达。若 $d=1$，唯一的平方坐标恒为一，因此闭计数恒为一，严格计数在 $t<1$ 时为一，在 $t=1$ 时为零。
+:::
+
+::: {.proof #pf-spherical-fourth-lower-tails}
+阈值低于 $u$ 时，若有 $k\ge1$ 个达标坐标，其偏差 $y_i-t$ 之和至少为 $1-dt$。由柯西–施瓦茨不等式得 $\sum_i y_i^2\ge 2t-dt^2+(1-dt)^2/k=L_{d-k}$。通过相邻节点的直线给出计数的仿射下界，可以在指定的平均能量处取期望。对严格阈值，取 $d-k$ 个值为 $t$ 的坐标和 $k$ 个值为 $(1-(d-k)t)/k$ 的坐标，即可达到节点。对闭事件，把 $j$ 个原本等于 $t$ 的坐标改为 $s<t$，再把减少的质量均分给其余坐标。计数仍为 $d-j$，四阶能量为 $L_j(s)$。若 $L_j(t)<c\le L_{j+1}(t)$，取足够接近 $t$ 的 $s$，使 $L_j(s)<c\le L_{j+1}(s)$。混合两个扰动构型的轨道分布，给上端节点的权重为 $(c-L_j(s))/(L_{j+1}(s)-L_j(s))$。每次混合的四阶矩都精确等于 $c$，期望计数趋于所述下界。若 $c>L_{d-1}(t)$，混合能量低于 $c$ 的扰动计数一轨道与坐标轴轨道，即可达到最小值。在闭计数小于 $d$ 时，上述不等式为严格不等式。
+
+若 $u<t<1$，所有坐标不超过 $t$ 时的最大能量为 $M$。设有两个值严格介于零和 $t$，把较小的值转移给较大的值，直到较小者变为零或较大者达到 $t$。每次这样的转移都增加平方和。最终构型有 $K$ 个值为 $t$ 的坐标，余量为正时另加一个坐标。闭计数为零要求所有坐标严格小于 $t$，因此能量严格小于 $M$。对每次抽样均有 $\sum_i y_i^2\le M+(1-M)k$。混合均匀、上述极端或坐标轴构型，可以达到严格阈值下界。对闭阈值，用均匀构型和极端构型的凸组合逼近极端构型，再调整轨道分布的混合权重，使 $c$ 精确固定。排除构型上的严格不等式给出不能达到下界的区间。
+:::
+
+若 $t=u$，均匀构型的严格计数为零，坐标轴构型的严格计数为一。取 $d=3$、$c=2/3$，给这两种构型的轨道分布各 $1/2$ 的权重。严格事件概率达到 $1/6$，而闭事件的最小概率为 $1/3$。可见在相同的四阶矩下，两种阈值约定可能具有不同的概率下端点。
 
 与上述均匀球面测度集中和随机电路梯度定律**完全独立**，在算子层析与时频集中分析中还有另一类常被对比的数学问题：**当一个非负实数列 $\lambda : \mathbb{N} \to \mathbb{R}$ 可和且满足有限迹恒等式 $\sum_{j=0}^\infty \lambda_j = \frac{R W}{\pi}$ 时，如何从上界控制它超过给定阈值 $\tau > 0$ 的模式个数？** 在 Lean 模块 `FiniteRankConcentrationModeBound` 中，下面的冻结推论给出了这一**充分计数上界**：任何超过正阈值 $\tau > 0$ 的超水平集 $S_\tau = \{j \in \mathbb{N} \mid \tau \le \lambda_j\}$ 必然是有限集，且其基数受显式上界 $\frac{R W}{\pi \tau}$ 控制。（请务必注意边界：该定理只是一个关于非负可和序列的**充分计数上界**，既不是超水平集有限的必要条件——例如不可和的调和序列 $\lambda_j = \frac{1}{j+1}$ 总和发散，但对每个正阈值 $\tau > 0$ 同样只有有限项满足 $\lambda_j \ge \tau$——也不提供逃离贫瘠高原或保证电路梯度非零的机制，因为有限维密度矩阵天然迹为 $1$，且有限迹预算丝毫不能阻止常数目标函数的梯度恒为零。）
 

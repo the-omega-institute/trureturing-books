@@ -48,4 +48,97 @@ The same holds when the two start apart. The curve $x = \cos y$ along which A re
 **Different starts, a single meeting point.** A starts at 1.5, B at 0: the cyan curves $x = \cos y$ and $y = \cos x$ meet only at $(\theta^*, \theta^*)$ on the diagonal, and the hollow rings close in on it, A's reading from above and B's from below.
 :::
 
+## Synchronous readings on a finite cycle
+
+The cosine example uses a continuous response with a unique equilibrium. To isolate what follows from order alone, take $k$ nonempty finite chains $C_i$ arranged in a directed cycle. In one synchronous tick each site receives the new value $f_i(x_i)$ from its predecessor. Each response is monotone or order reversing. An even number of reversals allows the order on selected chains to be reversed so that all responses are monotone in the chosen orders.
+
+::: {.theorem #thm-finite-chain-mutual-periodic title="Periodic states of synchronous readings" lean="D5/S1/FixedPoints/CyclicFiniteChains.periodic_iff_round_fixed"}
+For a synchronous cycle of $k$ finite chains with order-preserving responses, a state is periodic under $T$ if and only if $T^k$ fixes it.
+:::
+
+::: {.proof #pf-finite-chain-mutual-periodic}
+After $k$ ticks, each coordinate has completed one turn. The resulting return map on its chain is monotone. Starting from any value, the first comparison with its return determines whether successive returns are nondecreasing or nonincreasing. This sequence becomes stationary because the chain is finite. A periodic sequence of returns is therefore stationary from its first value.
+
+The edge maps restrict to bijections between the fixed points of consecutive returns. For the inverse, apply the other $k-1$ edges. The composite is a full return, which acts as the identity at a fixed point. Thus each fixed coordinate carries an equilibrium label. A periodic state puts one such label at each site, and one tick rotates these labels. Constant words give the equilibria. To obtain minimal period $p\mid k$ when there are two labels, repeat a block of length $p$ with one marked label. When there is only one label, the only periodic state is the equilibrium.
+:::
+
+On the periodic states, each coordinate carries an equilibrium label. One tick rotates the length-$k$ word of labels. Every minimal period divides $k$. If there are at least two labels, each divisor of $k$ occurs. A unique equilibrium is reached from every initial state. [Rotation](lean:D5/S1/FixedPoints/CyclicFiniteChains.periodicWord_tick) · [Periods](lean:D5/S1/FixedPoints/CyclicFiniteChains.period_spectrum) · [Unique-equilibrium convergence](lean:D5/S1/FixedPoints/CyclicFiniteChains.unique_equilibrium_settles)
+
+For any system with order-preserving responses and $r$ equilibria, every initial state is periodic by tick $k(m-r)+L$. The order reflection transports the bound and the witness to any prescribed even reversal pattern. [Acceptance bound](lean:D5/S1/FixedPoints/CyclicFiniteChains.synchronous_acceptance) · [Even-sign conjugacy](lean:D5/S1/FixedPoints/CyclicFiniteChains.even_sign_reorientation)
+
+::: {.theorem #thm-finite-chain-mutual-sharp-lag title="Exact maximum time to enter a periodic orbit" lean="D5/S1/FixedPoints/CyclicFiniteChains.synchronous_sharpness"}
+Let $m=\min_i |C_i|$, and let $L$ be the longest cyclic run of sites with $|C_i|>m$. Take $L=0$ when all chains have size $m$. For each integer $1\le r\le m$, there is a system with order-preserving responses and exactly $r$ equilibria whose first periodic state occurs at tick $k(m-r)+L$.
+:::
+
+::: {.proof #pf-finite-chain-mutual-sharp-lag}
+Follow a single initial value as it travels through the cycle. Once the current value equals its value one full turn later, that equality persists at all subsequent sites. At a site $j$, the first visit occurs after the forward distance to $j$. The return map there has $r$ fixed points. Before reaching one of them, successive visits use distinct nonfixed values, at most $|C_j|-r$ of them. The first site on the path of size $m$ is at most $L$ ticks away. Each travelling value therefore reaches a return fixed point by tick $k(m-r)+L$.
+
+For equality, number each chain in increasing order and reserve its largest $r-1$ ranks. Every edge sends these ranks to their counterparts. It sends the remaining ranks by the identity capped at the largest remaining rank of the next chain, with one exception. The edge entering the start of a longest run first increments the rank and then caps it. Each full return on the remaining ranks has exactly one fixed point, since it increments once subject to a cap. Start at that chosen site with rank zero. At tick $sk+j$, where $0\le j<k$, the travelling rank is $s$ up to its first visit at rank $m-r$ to a smallest chain. Before that visit the rank remains strictly below the rank one turn ahead. In the last partial turn, the larger chains at offsets below $L$ can still carry rank $m-r+1$ in the next turn. At the smallest chain, rank $m-r$ is fixed by the full return. The travelling value therefore reaches a return fixed point at exactly tick $k(m-r)+L$.
+:::
+
+For two observers with two reversing responses, the sharp time is $2(m-r)$ when the chains have equal sizes and $2(m-r)+1$ when their sizes differ. Two distinct equilibria let the observers exchange their equilibrium labels on alternate ticks. A unique equilibrium forces both labels to agree after finitely many ticks.
+
+### An odd number of reversals
+
+With an odd number of order-reversing responses, changing the orders of selected chains can put the reversal on any one edge. The other edges preserve order. The coordinate reflection conjugates each synchronous tick. [Lean reorientation theorem](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.odd_sign_reorientation)
+
+::: {.theorem #thm-odd-finite-chain-periods title="Periodic states with odd reversal parity" lean="D5/S1/FixedPoints/OddCyclicFiniteChains.period_spectrum"}
+Let $r$ be the common number of periodic ranks of a full return at each site of a cycle of length $k$. A positive least period occurs exactly in the following cases. Period one occurs when $r$ is odd. When $r\ge 2$, every positive divisor of $2k$ that does not divide $k$ occurs as a least period.
+:::
+
+::: {.proof #pf-odd-finite-chain-periods}
+A full return reverses order, so its square preserves order. The only periodic points of an order-preserving self-map of a finite chain are its fixed points. Each site therefore has the periodic ranks fixed by its double return. An edge transports these ranks bijectively, since going around the rest of the cycle and undoing the full return supplies an inverse. The numbers of periodic ranks agree at all sites.
+
+A full return on these $r$ ordered ranks is the reversal $J(a)=r-1-a$. Identifying the ranks along the cycle gives one label at each site. One tick rotates the labels and applies $J$ to the one crossing the reversing edge. Extend the word of labels by the rule $w_{i+k}=J(w_i)$. The least tick period is the least shift that fixes this doubled word. If that period divides $k$, all labels are fixed by $J$. This gives one equilibrium when $r$ is odd. If $p$ divides $2k$ and does not divide $k$, then $k$ is congruent to $p/2$ modulo $p$. Take a label with $a\ne J(a)$ and repeat a block consisting of $p/2$ copies of $a$ followed by $p/2$ copies of $J(a)$. This word has least period $p$.
+:::
+
+One equilibrium is present for odd $r$ and none for even $r$. For two sites with one reversing response, the only possible nonconstant least period is four. When $r=1$, every trajectory reaches the sole equilibrium. [Periodic-state equivalence](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.periodic_iff_two_rounds) · [Label rotation](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.periodic_word_tick) · [Equilibrium count](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.equilibrium_count)
+
+::: {.theorem #thm-odd-finite-chain-sharp-lag title="Exact transient with odd reversal parity" lean="D5/S1/FixedPoints/OddCyclicFiniteChainsSharpness.synchronous_sharpness"}
+For the given positive chain sizes, let $m$ be the smallest and $L$ the longest cyclic run of sites with size above $m$. For each integer $1\le r\le m$, there is a single-reversal cycle with $r$ periodic ranks per site and an initial state that first enters a periodic orbit at tick $k(m-r)+L$.
+:::
+
+::: {.proof #pf-odd-finite-chain-sharp-lag}
+A travelling coordinate first reaches a smallest site within $L$ ticks. Revisiting it every $k$ ticks samples its full return. The nonperiodic ranks along these visits are distinct. There are at most $m-r$ of them. Periodic membership then propagates along the edges. Applying this to every initial coordinate gives the upper bound. [Lean upper bound](lean:D5/S1/FixedPoints/OddCyclicFiniteChains.synchronous_acceptance)
+
+To attain equality, set $h=m-r$. Put $r$ recurrent ranks in the center. Put transient ranks $u_0,u_1,\ldots,u_h$ around them, with the even indices below the center in increasing order and the odd indices above it in decreasing order. Start at the beginning of a longest run of larger sites. The first $L$ sites have room for all these ranks. At the other sites omit $u_h$. Each ordinary edge preserves these symbols whenever the target has room. When the target omits $u_h$, send it to the neighboring recurrent rank. The reversing edge entering the start reverses the recurrent ranks and sends $u_j$ to $u_{j+1}$, using the same endpoint rule when needed. Every chosen edge has the stated order behavior.
+
+Starting with $u_0$, the travelling value first reaches a recurrent rank after $h$ circuits and the additional $L$ ticks. The other initial coordinates can start among recurrent ranks. If $h=L=0$, take a recurrent start and attain zero. Reflecting the orders transfers the bound and the witness to any prescribed odd sign pattern.
+:::
+
+### How many periodic states have each period?
+
+Let $F(t)$ be the number of valid periodic states fixed after $t$ ticks. In particular $F(0)$ counts the whole periodic restriction. Let $r$ be the size of the common periodic alphabet, with the ordinary rotation for even reversal parity and the reversing seam for odd reversal parity.
+
+::: {.theorem #thm-finite-chain-fixed-iterate-count title="The number of periodic states fixed by an iterate" lean="D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts.even_fixed_iterate_count D5/S1/FixedPoints/CyclicFiniteChainOrbitCounts.odd_fixed_iterate_count"}
+Set $g=\gcd(k,t)$ and let $f_r=1$ for odd $r$ and $f_r=0$ for even $r$. The even and odd counts are
+$$
+F_{\mathrm{even}}(t)=r^g,\qquad
+F_{\mathrm{odd}}(t)=
+\begin{cases}
+ r^g & \text{if }t/g\text{ is even},\\
+ f_r & \text{if }t/g\text{ is odd}.
+\end{cases}
+$$
+At $t=0$ both counts are $r^k$.
+:::
+
+::: {.proof #pf-finite-chain-fixed-iterate-count}
+The coordinate permutation given by a shift of $t$ sites has $g$ cycles. An ordinary word fixed by this shift is constant along each cycle, giving one free label per cycle. With a reversing seam, each coordinate cycle traverses the seam $t/g$ times before returning. An even number of traversals permits any initial label and determines the others. An odd number requires the label to be fixed by $a\mapsto r-1-a$. There is exactly one such label for odd $r$, and there are none for even $r$. The conjugacy from the preceding sections transfers both word counts to the periodic states of the finite chains.
+:::
+
+::: {.theorem #thm-finite-chain-exact-period-count title="The numbers of states and orbits of least period h" lean="D5/S1/FixedPoints/CyclicFiniteChainExactPeriods.even_exact_period_count D5/S1/FixedPoints/CyclicFiniteChainExactPeriods.odd_exact_period_count"}
+For either parity, let $N_h$ count states of least positive period $h$. With $\mu$ the Möbius function,
+$$
+ N_h=\sum_{d\mid h}\mu(h/d)F(d).
+$$
+There are exactly $N_h/h$ orbits of length $h$.
+:::
+
+::: {.proof #pf-finite-chain-exact-period-count}
+A state of least period $d$ is fixed by the $h$-th iterate exactly when $d$ divides $h$. Partitioning the fixed states by their least periods gives $F(h)=\sum_{d\mid h}N_d$. Möbius inversion gives the displayed formula. Each class of states on the same periodic orbit has exactly $h$ elements when its least period is $h$.
+:::
+
+With two sites, three periodic labels and one reversing edge, one state is fixed after two ticks and all nine are fixed after four. There is one equilibrium and there are two orbits of length four.
+
 ---

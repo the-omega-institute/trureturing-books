@@ -246,3 +246,47 @@ The translation cancels when taking the difference of the two output vectors. Th
 :::
 
 In the example above, $T=2/5$, so the chord with one endpoint at the north pole attains the smallest output distance. For $a=1/2$, the two squared output distances are $17/200$ and $1/8$. The unconstrained equatorial optimum appears in the signal-state analysis of Oleynik et al. (2024, §V-A, eq. 23) give the equatorial antipodal optimum for unconstrained input states. [Oleynik et al., journal article](https://orbilu.uni.lu/bitstream/10993/62343/1/Variational_Estimation_of_Optimal_Signal_States_for_Quantum_Channels.pdf#page=6)
+
+If each state has its own excitation budget, the chord can have a positive minimum tilt. Let the two endpoint heights be at least $c_1$ and $c_2$, with $0\le c_1,c_2\le1$. These floors cap the excited-state populations at $(1-c_1)/2$ and $(1-c_2)/2$. Put $h=\max(c_1,c_2)$, $b=\min(c_1,c_2)$, and $R(x)=\sqrt{1-x^2}$.
+
+Write $a\in[0,1]$ for the retention coefficient, $d$ for the input trace distance, $t=|v_z|$ for the absolute axial half-chord coordinate, and $D$ for the output trace distance. For fixed $(d,t)$, put $q=d^2$, $C=\max(h-t,b+t)$, and $F(t)=\sqrt{ad^2-a(1-a)t^2}$.
+
+::: {.theorem #thm-individual-excitation-joint-criterion title="Joint attainability under individual excitation caps" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_joint_iff"}
+A pair respecting its two excitation caps attains $(d,t,D)$ exactly when $0\le d\le1$, $0\le t\le d$, $D=F(t)$, and
+$$
+C\le1-t,\qquad t\le q\ \Longrightarrow\ qC^2\le(1-q)(q-t^2).
+$$
+This criterion uses no division by $d$ or $1-d^2$ and also holds at $d=0$ and $d=1$.
+:::
+
+::: proof
+Assign the stricter floor to the higher endpoint. If it was assigned to the lower one, both heights already meet that floor, so the assignments can be exchanged and the constructed endpoints put back in their labeled order. The two caps are equivalent to a midpoint height $m_z\ge C$. The preceding theorem's proof gives the maximum attainable midpoint height in each chord orientation. Requiring it to be at least $C$ gives the inequalities above. The low-tilt branch can be squared because $C\ge b+t\ge0$. At $d=0$ the inputs coincide. At $d=1$ the midpoint is zero and both floors must vanish, so equatorial antipodes give a witness.
+:::
+
+::: {.theorem #thm-individual-excitation-caps title="Exact chord orientations under individual excitation caps" lean="D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_chord_iff D5/S3/QuantumChannels/ContractionGeometry/AmplitudeDampingIndividualCaps.amplitude_damping_individual_distance_interval"}
+At input trace distance $d\ge0$, the two caps are feasible exactly when
+$$
+  2d^2\le 1-bh+R(b)R(h).
+$$
+On this domain, the attainable absolute axial half-chord coordinates $t=|v_z|$ form the closed interval $[L,U]$, with
+$$
+\begin{aligned}
+ L&=\max\{0,\ d^2h-dR(d)R(h)\},\\
+ U&=\begin{cases}
+   \min\{d,(1-b)/2\}, & b+2d^2\le 1,\\
+   dR(d)R(b)-d^2b, & 1<b+2d^2.
+ \end{cases}
+\end{aligned}
+$$
+The attainable output distances form $[F(U),F(L)]$. For $0<a<1$, the output distance equals $F(U)$ exactly when $t=U$ and equals $F(L)$ exactly when $t=L$. At $a=0$ all admissible pairs give zero, and at $a=1$ they give $d$.
+:::
+
+::: {.proof #pf-individual-excitation-caps}
+At heights $u$ and $v$, the transverse disks have radii $R(u)$ and $R(v)$. The farthest endpoints lie in opposite transverse directions, and their squared separation is $2(1-uv+R(u)R(v))$. This expression is nonincreasing in each nonnegative height. The farthest endpoints therefore occur at the two floors. Moving both toward the north pole by the same affine interpolation realizes every shorter distance.
+
+Let $M(t)$ be the largest midpoint height attainable at the prescribed orientation. The joint criterion is equivalent to $h\le M(t)+t$ and $b\le M(t)-t$. For $0<d<1$, the derivative of $M(t)$ on the low-tilt branch $[0,d^2]$ decreases from $0$ to $-1$, so the first right side increases and the second decreases. Beyond $d^2$ the two right sides are $1$ and $1-2t$. Solving the inequalities gives $L$ and $U$, and a midpoint at height $M(t)$ realizes every admitted orientation. The cases $d=0,1$ follow from coincident endpoints and antipodal endpoints, respectively. The damping formula reverses the order of the orientations under partial damping.
+:::
+
+For example, let $h=1$, $b=0$ and $d=1/2$. Pair the north pole with $(-\sqrt{3}/2,0,1/2)$ to get $t=1/4$, or with the origin to get $t=1/2$. At $a=1/2$ the output distances run from $1/4$ to $\sqrt{7}/8$. An average budget with the same two floors would permit a horizontal chord at this distance. The individual budget fixes the preparation with floor $1$ at the pole.
+
+With a common energy cap on each state, Huber, König, and Tomamichel (2020, §IV-B, eq. 26) define the energy-constrained Dobrushin curve by taking the supremum of the output distance under an upper bound on the input distance. [Huber et al., paper](https://arxiv.org/pdf/1808.03182v1#page=14)

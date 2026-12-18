@@ -1,0 +1,150 @@
+/* OMEGA//PNP-CREATION：版式与颜色由共享主题提供；这里只放本页自己的东西：舞台指针、琥珀手柄、双透镜开关、舞台右上角的
+   当前场景选择（乱序表、多项式、权重、叉积次序、总览模式）、右栏的场景按钮、巡览条里的时钟按钮、读数与舞台标签的颜色角色、
+   无公理 LEAN ✓ 的蓝色小标、抽屉里克隆的依据框。
+   颜色只来自令牌（var(--cyan) 之类），不写色值，也不调色；舞台与条带小图的颜色由脚本在每一帧从同一组令牌读取。
+   五种舞台角色：青 = 留在里面的（地址树路径与命中格、多项式带与它的代数根、语料凸包与 Softmax 输出、平面里的两个向量）；
+   品红 = 逃出去的（盲查过的格、蛛网与 θ*、叉积新轴、弧差 Δz）；紫 = 表的方柱、余弦曲线与候选柱、语料锚点、墙、
+   平行六面体与现实半球；墨 = 尺子、框线与说明；琥珀只给当前选择：激活的实验卡、透镜的激活半段、舞台上按下的选择、
+   时间轴与可拖的 #stageHandle。
+   红色只出现在依据栏与抽屉的 OPEN 框里，绿色只给 LEAN ✓ 框，蓝色（axiom-free 令牌）只标锁文件里不依赖任何公理的 LEAN ✓。 */
+#stage { container-type: inline-size; }
+/* 只有活舞台接管指针；静态图（封面、引用图）让触摸直接滚过 */
+.stage:not(.still) #cv { cursor: grab; touch-action: none; }
+.stage:not(.still) #cv:active { cursor: grabbing; }
+.stage.still #cv { cursor: default; touch-action: auto; }
+
+/* 琥珀只给“当前”：标语、抽屉粗体与舞台标题用别的颜色 */
+.logo span { color: var(--cyan); font-weight: 700; }
+.tagline em, .sheet li b { color: var(--cyan); }
+.hud-tl .big { color: var(--sigma); }
+.hud-tl .big, .hud-tl .sub, .strip .head h2, .strip .head span, .tau, .preset .code { text-transform: none; }
+.hud-tl .sub { line-height: 1.4; color: var(--ink); }
+.preset .code sub, .preset .code sup, .tour .what b sub { text-transform: none; }
+/* ‖ 在正文字体里落到全宽后备字形，用数据字体写 */
+.nm { font-family: var(--font-data); font-weight: 400; }
+
+/* 舞台右上角：当前场景的选择。每个场景一组，只显示当前一组；按下的一枚是当前选择，用琥珀；静态图里不出现 */
+.hud-tr .grp { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.hud-tr .grp[hidden] { display: none; }
+.hud-tr .chip { text-transform: none; letter-spacing: 0; font-family: var(--font-data); }
+.hud-tr .chip[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--on-accent); }
+.stage.still .hud-tr { display: none; }
+
+/* 双透镜开关：上段是复杂性与凸几何透镜，下段是本源与造物读法；当前选中的一段用琥珀。左栏较窄，两段上下排列 */
+.lens-toggle { display: flex; flex-direction: column; width: 100%; margin: 0 0 10px; padding: 0; border: 1px solid var(--line-hot);
+  background: none; cursor: pointer; font: inherit; color: var(--ink); }
+.lens-toggle .seg { flex: 1 1 auto; min-width: 0; padding: 7px 8px; font-size: 11.5px; line-height: 1.35; text-align: left; color: var(--dim); overflow-wrap: anywhere; }
+.lens-toggle .seg.on { border-top: 1px solid var(--line-hot); }
+.lens-toggle[aria-pressed="false"] .seg.off, .lens-toggle[aria-pressed="true"] .seg.on { background: var(--amber); color: var(--on-accent); font-weight: 600; }
+.lens-toggle:hover { border-color: var(--cyan); }
+.lens-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* 右栏：理论按钮在最上面，然后是场景与进度、读数与依据 */
+.side > #infoBtn { flex: none; align-self: stretch; text-align: center; padding: 7px 9px; }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 8px; }
+.ctl .lab { flex: 1 0 100%; font-size: 12px; color: var(--dim); }
+.ctl .chips { margin: 0; flex-wrap: wrap; gap: 4px; }
+.ctl .chip { text-transform: none; letter-spacing: 0; padding: 4px 7px; line-height: 1.3; }
+#ctlPanel .field { margin-bottom: 8px; }
+
+/* 舞台上的手柄：当前的量；它是按钮，所以拖它不会转动相机。淡琥珀填充是一层不透明度 12%（拖动时 28%）的纯琥珀 */
+.handle { position: absolute; z-index: 3; width: 30px; height: 30px; padding: 0; margin: 0; border: 2px solid var(--amber); border-radius: 50%;
+  background: none; transform: translate(-50%, -50%); cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none; box-shadow: var(--glow-amber); }
+.handle::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--amber); opacity: 0.12; pointer-events: none; }
+.handle:active, .handle.dragging { cursor: grabbing; }
+.handle:active::before, .handle.dragging::before { opacity: 0.28; }
+.handle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.handle[hidden] { display: none; }
+.stage.still .handle { pointer-events: none; }
+:root[data-thumb-mode] .handle, :root[data-shot] .handle { display: none; }
+
+/* 巡览条：◀ 与（引用图里）⏮ ▷ 在左，卡名居中，▶ 在右。时钟按钮只在被引用的图里出现，那里时间轴不再重复它们 */
+.tour .tour-l { grid-column: 1; grid-row: 1; display: flex; gap: 4px; }
+.tour .tour-clock { display: none; }
+:root[data-embed][data-figure] .tour .tour-clock { display: inline-grid; }
+:root[data-embed][data-figure] footer.rail #rew, :root[data-embed][data-figure] footer.rail #play { display: none; }
+/* 窄的引用图（手机上的正文）：卡名需要整行宽度，时钟按钮回到时间轴；舞台只留主角，不放选择按钮 */
+@media (max-width: 480px) {
+  :root[data-embed][data-figure] .tour .tour-clock { display: none; }
+  :root[data-embed][data-figure] footer.rail #rew, :root[data-embed][data-figure] footer.rail #play { display: inline-grid; }
+  :root[data-embed][data-figure] .stage .hud-tr { display: none; }
+}
+
+/* 时间轴右侧：一行提示、一行公式 */
+.keys #hint, .keys #formula { display: block; }
+.keys #formula { font-family: var(--font-data); color: var(--ink); font-size: 10.5px; margin-top: 2px; }
+
+/* 读数按角色着色：品红 = 单端盲查，青 = 留在表里与凸包里的，紫 = 盒子体积与新轴；主读数与舞台标题同用 sigma。
+   琥珀只给当前选择与可拖手柄，普通数值读数不用它 */
+dl.ro .c dd { color: var(--cyan); }
+dl.ro .m dd { color: var(--magenta); }
+dl.ro .v dd { color: var(--violet); }
+dl.ro .key dd output { color: var(--sigma); }
+dl.ro dd output { font: inherit; color: inherit; }
+dl.ro dd { overflow-wrap: anywhere; }
+
+/* 依据栏：前三条 LEAN ✓ 在锁文件里不依赖任何公理，徽章改用蓝色（axiom-free 令牌，书中无公理定理框的同一颜色），
+   框线保留主题的线色、左缘加一道蓝；徽章写作「LEAN ✓ · 无公理」。窄的右栏里「无公理」另起一行；抽屉里宽，排在同一行 */
+.lean .ok:has(.af) { color: var(--tr-axiom-free, var(--ok)); }
+.lean:has(.ok .af) { border-color: var(--line-hot); border-left: 2px solid var(--tr-axiom-free, var(--ok)); }
+#basis .lean .ok .af { display: block; }
+#basis .lean .ok .af .sep { display: none; }
+#basis .lean, #drawer .lean { overflow-wrap: anywhere; }
+/* MODEL 框：共享主题给它的徽章与边框着琥珀色，本页的琥珀只留给当前选择，所以改用中性的墨色；类名照旧是标准的 .lean.model */
+.lean.model { border-color: var(--line-hot); }
+.lean.model .ok { color: var(--ink); }
+
+/* 抽屉：说明之后附上依据栏的全部依据框（启动时克隆） */
+.drawer-evidence { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.drawer-evidence:empty { display: none; }
+
+/* 舞台标签保留大小写（w*、θ*、c₁、Δz）；颜色只用这几种角色，不用红色与绿色 */
+.stage .tag.raw { text-transform: none; text-align: center; white-space: nowrap; }
+.stage .tag.c-vi { color: var(--violet); }
+.stage .tag.c-cy { color: var(--cyan); }
+.stage .tag.c-mg { color: var(--magenta); }
+.stage .tag.c-ik { color: var(--ink); }
+.stage .tag.c-dm { color: var(--dim); }
+.stage .tag.small { font-size: 10.5px; }
+
+/* 宽舞台：标题块给右上角的选择按钮留出位置，选择按钮不越过这一栏 */
+@container (min-width: 621px) {
+  .hud-tl { max-width: calc(100% - 320px); }
+  .hud-tr { max-width: 308px; }
+}
+
+@container (max-width: 620px) {
+  .hud-tr { gap: 3px; right: 12px; }
+  .hud-tr .grp { gap: 3px; }
+  .hud-tr .chip { padding: 3px 5px; font-size: 9.5px; }
+  .hud-tl { left: 12px; max-width: calc(100% - 24px); }
+  .hud-tl .big { font-size: 12px; }
+  .hud-tl .sub { font-size: 10.5px; line-height: 1.35; }
+  .hud-bl { left: 12px; right: 12px; bottom: 9px; gap: 2px 10px; font-size: 10px; }
+  .stage .tag.raw { font-size: 10.5px; }
+  .stage .tag.small { font-size: 9.5px; }
+  .handle { width: 26px; height: 26px; }
+}
+
+/* 正文里嵌入的完整实验室（?embed=1，不带 preset）：条带随内容长高，它排在舞台与巡览条之后，第一屏不受影响 */
+:root[data-embed]:not([data-figure]) .lab .strip { height: auto; }
+
+/* 桌面整页与宽于 1080px 的完整实验室嵌入：条带随标题长高，小图的画布至少留 132px */
+@media (min-width: 1081px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .strip { height: auto; }
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .strip canvas,
+  :root[data-embed]:not([data-figure]) .lab .strip canvas { flex: 1 0 132px; min-height: 132px; }
+}
+
+/* 单栏的整页（窄窗口、短屏）：给舞台一个更高的高度，页面照常向下滚动 */
+@media (max-width: 1080px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .center { grid-template-rows: minmax(min-content, max(460px, 66vh)) auto auto; }
+}
+/* 手机：舞台仍至少 440px，巡览条留在 390 × 844 的第一屏里 */
+@media (max-width: 520px) {
+  :root:not([data-embed]):not([data-thumb-mode]):not([data-shot]) .lab .center { grid-template-rows: minmax(min-content, max(440px, 58vh)) auto auto; }
+  .status .pill { white-space: normal; }
+  #basis .lean { display: block; }
+  #basis .lean .ok { float: left; margin-right: 8px; }
+}

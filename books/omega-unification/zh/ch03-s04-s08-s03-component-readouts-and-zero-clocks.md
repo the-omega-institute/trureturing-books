@@ -207,7 +207,7 @@ $$
 分析矩阵 $C$ 将 $N+1$ 维输入映入 $M$ 维输出，其核的维数至少为 $N+1-M$。在核上，平移后的矩阵恰为数乘 $\omega$。任一方向上的二次型都至少为 $\omega$ 乘以该向量的模方，因为余项为 $\|Cx\|^2$。完整证明由 Lean 内核检查。
 :::
 
-::: {.proposition #prop-ou-klein64-spectral-visibility title="由连续谐波恢复带符号可见度" status="written-proof" proof="pf-ou-klein64-spectral-visibility" source="Issue #6142, comment 7433931778" repository="https://github.com/the-omega-institute/trureturing-books" request="https://github.com/the-omega-institute/trureturing-requests/issues/1573"}
+::: {.proposition #prop-ou-klein64-spectral-visibility title="由连续谐波恢复带符号可见度" lean="D5/S3/Observer/Tomography/CosineVisibility.recover_visibility_as_negative_median D5/S3/Observer/Tomography/CosineVisibility.visibilityEstimate_error D5/S3/Observer/Tomography/CosineVisibility.visibility_minimax_lower D5/S3/Observer/Tomography/CosineVisibility.visibility_first_gains_collision"}
 将对称矩阵 $A$ 的行列从 $0$ 编到 $4m$，令对角元为零，非对角元为 $y_{|i-j|}$。则 $u=-\operatorname{median}\lambda(A)$。若各均值的绝对误差至多为 $\epsilon\ge0$，所有估计方法中最小的最坏绝对误差为 $\min(4m\epsilon,1)$。只给前 $4m-1$ 个正增益时，正负两种单位可见度能产生完全相同的无噪声读数。
 :::
 
@@ -215,6 +215,8 @@ $$
 写 $G_{ij}=\sum_\ell w_\ell\cos((i-j)\theta_\ell)$。由余弦差角公式，每个相位贡献两个外积，分别由分量为 $\cos(j\theta_\ell)$ 与 $\sin(j\theta_\ell)$ 的向量给出。因此 $G$ 的秩至多为 $2m$，对角元全为一。由 $A=u(G-I)$，它的 $4m+1$ 个特征值中至少有 $2m+1$ 个等于 $-u$，对 $u=0$ 亦然。加入噪声后，扰动矩阵每行元素的绝对值之和至多为 $4m\epsilon$，其谱范数和中间特征值的位移均受此数控制。若 $4m\epsilon<1$，将恢复值截到 $[-1,1]$ 内。否则直接估计为零。
 
 为证明误差界可达，将除一以外的 $(4m+1)$ 次单位根分为两组，每组 $m$ 对共轭根，在本组内每对权重为 $1/m$。对所有 $1\le k\le4m$，两组根的 $k$ 次幂总和为 $-1$。每对根只取一次余弦，所以第一组取可见度 $+h$、第二组取 $-h$ 时，前者减后者的每个读数都等于 $-h/(2m)$。取 $h=\min(4m\epsilon,1)$，两组读数的中点与两者均相容，任何估计在其中一组上的绝对误差至少为 $h$。考察无噪声情形时，改用 $z^{4m}=-1$ 的全部 $4m$ 个根，依旧分组。对 $1\le k<4m$，它们的幂和为零，故两种相反符号给出相同的读数。
+
+完整证明由 Lean 内核检查。
 :::
 
 `ARGUED` 若已知 $|u|\ge v_0>0$ 且 $v_0\le1$，保证辨清符号的精确条件为 $\epsilon<v_0/(4m)$。取等号时，令 $h=v_0$ 即得上述中点歧义。在本书引入的经典 RH 下，固定 $t\ne0$，由兰道公式，到高度 $H$ 为止，正零点纵坐标的每个固定非零谐波之和为 $O_{k,t}(H)$。零点数的量级为 $\Theta(H\log H)$，因此韦尔判据给出相位 $\gamma t$ 模 $2\pi$ 的稠密性。若实验允许从这些相位中选取原子并指定权重，即可任意逼近上述极端配置。对权重已定的无穷[零点谱格拉姆矩阵](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-frame-phase-gram)，还须控制秩或谱尾。此处测得输运相对于参考位的符号。要比较两条路径的固有时，还需独立的时钟读数。 [@thm-ou-ch03-imported-rh]
@@ -823,7 +825,7 @@ $$
 
 **每个地址只用一个原生钟速时，给定进制能精确复现哪些矩？** [@thm-ou-klein64-quadrature-exact-degree-seven] 的自由有理标签可以在 64 个地址上匹配到七阶。沿用同一个均匀目标，把每个标签限定为一个有理单位圆点的第一坐标。此时，地址数随进制的幂增大，精确阶数的上限由进制所含的素因子决定。
 
-::: {.theorem #thm-ou-native-circle-radix status="written-proof" proof="pf-ou-native-circle-radix" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue #6142, comments 7432621902 and 7432558528" request="https://github.com/the-omega-institute/trureturing-requests/issues/1562" title="原生圆钟的精确矩与地址进制"}
+::: {.theorem #thm-ou-native-circle-radix lean="D5/S3/Quantum/AURICOmega/NativeClock/NativeCircleRadix.exact_native_circle_radix" title="原生圆钟的精确矩与地址进制"}
 令 $X$ 均匀分布在 $I=[(4-\sqrt7)/8,(4+\sqrt7)/8]$ 上。每个等概率地址取一个速度 $r_i=C(\nu_i)=(1-\nu_i^2)/(1+\nu_i^2)$，其中 $\nu_i\in\mathbb Q\cap[0,1]$，且 $r_i$ 严格位于 $I$ 内。速度可以重复。对整数 $d\ge0$，令 $\mathcal N_d$ 为能满足
 
 $$
@@ -846,6 +848,12 @@ $$
 :::
 
 ::: {.proof #pf-ou-native-circle-radix}
+先确定每个素数何时整除所有地址数。对 $2$ 和 $3$，直接用低阶矩与达到界限的配置。对分裂素数，选取具有指定的负 $p$-进赋值的有理原生速度，同时保持求积权重为正。对惰性素数，用有限域多项式证明整除条件，再用低于该次数的构造证明界限恰好达到。把这些结果代入地址数加法半群的进制判据，就得到可行深度的条件。
+
+完整证明由 Lean 内核检查。
+
+:::
+
 用 $X=(4+\sqrt7\,u)/8$ 表示目标，其中 $u$ 在 $[-1,1]$ 上均匀分布。展开后奇次项相消，得到
 
 $$
@@ -891,7 +899,6 @@ $$
 分子因子的系数在 $p$ 处整，分母因子的倒数也在 $p$ 处整，因为 $v_p(y_j/y_k)=a_k-a_j\ne0$。因此 $\ell_j$ 无常数项，各系数的赋值至少为 $a_j>L$。权重 $\mathbb E\ell_j(Y)$ 具有正赋值，余下的权重 $1-\sum_{j>0}\mathbb E\ell_j(Y)$ 是单位。所有权重都严格为正，可用与 $p$ 互素的公分母分配地址。这对任意固定阶数成立。[分裂素数构造与进制判据](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7432621902)
 
 正有理求积保证 $\mathcal N_d$ 非空。拼接两组地址时，各阶幂和相加，故 $\mathcal N_d\cup\{0\}$ 对加法封闭。取有限个可行地址数，其最大公因数已等于 $g_d$，并各除以 $g_d$。选其中一个商 $a$。这些商的非负整数和在模 $a$ 下构成有限群的子群，又因最大公因数为 $1$ 而遍及所有剩余类。每类选一个这样的和，再加上任意倍数的 $a$，就覆盖了所有充分大的整数。因此所有充分大的 $g_d$ 的倍数都可行。如果 $g_d$ 的素因子都整除 $B$，则 $g_d\mid B^h$ 对所有充分大的 $h$ 成立。缺少任一素因子时，任何正次幂都不可行。
-:::
 
 基数 $64$ 缺少素因子 $3$，最高只能匹配到一阶。基数 $6$ 缺少 $7$，最高到四阶。基数 $42$ 缺少 $11$，最高到六阶。基数 $462$ 缺少 $19$，最高到十阶。每个上限都可在充分深的地址上达到。
 

@@ -28,9 +28,64 @@ $$
 The strict inequality $\langle a, b\rangle_{\mathbb{R}}^2 < \norm{a}^2 \norm{b}^2$ ensures that $a$ and $b$ are linearly independent in $\mathbb{R}^3$. Because each letter may be chosen with an **arbitrary continuous rotation angle** from the full circle $\mathrm{axisCircle}(a)$ or $\mathrm{axisCircle}(b)$, alternating a finite number of rotations around $a$ and $b$ (generalized Euler-angle factorization) transports the axis $a$ to $R(a)$ and then aligns the orthogonal plane via a final rotation in $\mathrm{axisCircle}(a)$, yielding $l.\mathrm{prod} = R$ exactly. The full proof is checked by the Lean kernel.
 :::
 
-**Crucial distinction: never confuse continuous two-axis generation ([@prop-two-axis-finite-word]) with discrete $\{H, T\}$ gate compilation!**
+For the continuous factorization, we can count how many times the second circle is used. Let $a,b$ be nonparallel unit vectors, let $A$ and $B$ be their axis circles, and put
+\[
+\delta=\arccos|\langle a,b\rangle|,\qquad \beta=\arccos\langle a,Ra\rangle .
+\]
+Each letter is labeled by the circle selected for that factor, including any factor equal to the identity.
 
-In [@prop-two-axis-finite-word], each step chooses any continuous angle from $\mathrm{axisCircle}(a)$ or $\mathrm{axisCircle}(b)$, giving no bound on word length $L$ or discretization error $\varepsilon$. For a finite discrete gate set $\{H, T\}$, we use distinct notation to formulate **the finite-$L$ state orbit and Liu Hui's three-dimensional *gēyuánshù* (*circle-cutting* polytope approximation)** (Figure 16, Panel II):
+::: {.theorem #thm-two-axis-exact-aba title="Exactly when one second-axis rotation suffices" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.aba_iff"}
+For a proper rotation $R$, there exist $T,U\in A$ and $S\in B$ with $R=TSU$ if and only if
+\[
+\langle a,Ra\rangle\ge 2\langle a,b\rangle^2-1,
+\]
+or equivalently $\beta\le 2\delta$.
+:::
+
+::: {.proof #pf-two-axis-exact-aba}
+Orient $b$ so $c=\langle a,b\rangle\ge0$. This leaves $B$ unchanged. Write $a=cb+v$ with $v\perp b$. As $S$ rotates $b^\perp$ by angle $\theta$, the inner product $\langle a,Sa\rangle=c^2+(1-c^2)\cos\theta$ ranges from $2c^2-1$ to $1$. The circle $A$ is transitive on each latitude about $a$. If $Ra$ is within the stated cap, choose $S$ and then $T\in A$ with $TSa=Ra$. The rotation $U=(TS)^{-1}R$ fixes $a$. Conversely $U$ fixes $a$ and $T$ preserves its latitude, so $R=TSU$ gives the same range.
+:::
+
+::: {.theorem #thm-two-axis-second-axis-minimum title="The minimum number of second-axis letters" lean="D5/S3/Geometry/Rotations/TwoAxisPaidRotation.second_axis_count"}
+The minimum number of letters labeled $B$ in a word for $R$ is
+\[
+n=\left\lceil \frac{\beta}{2\delta}\right\rceil .
+\]
+An attaining word has $n$ letters labeled $B$ and $n+1$ slots labeled $A$, including any identity factors.
+:::
+
+::: {.proof #pf-two-axis-second-axis-minimum}
+One $B$-letter changes the angular distance to $a$ by at most $2\delta$. Indeed a rotation fixing $b$ moves $a$ itself by at most $2\delta$, by the spherical triangle inequality through $b$. A letter from $A$ preserves the angular distance to $a$. Following $a$ under the word from its start to $Ra$ therefore gives $\beta\le 2n\delta$. For the other direction, move from $a$ to $Ra$ along a meridian in $n$ steps of angular length at most $2\delta$. The meridian rotation in each step admits the factorization above. Adjacent $A$-factors combine. Any residual rotation fixing $a$ fits in the final $A$-slot. If $\beta=0$, the rotation already lies in $A$.
+:::
+
+If both axis circles cost one per use, a shortest word can alternate between them. Two adjacent factors from the same circle combine into one. Choose the signs of the unit axes so their angle is $\delta\in(0,\pi/2]$. Write an alternating schedule in the order in which the rotations act. Let $x$ be its first axis, $y$ its last axis and $\ell$ its length.
+
+::: {.theorem #thm-two-axis-alternating-length title="A prescribed alternating schedule" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.alternating_schedule_iff"}
+For $\ell\ge 3$, a proper rotation $R$ fits this schedule exactly when
+\[
+\angle(y,Rx)\le(\ell-1)\delta.
+\]
+For two slots the criterion is $\angle(y,Rx)=\delta$. A single slot requires $Rx=x$, and the empty word represents the identity.
+:::
+
+::: {.proof #pf-two-axis-alternating-length}
+Start at $x$ and track the angle to the axis in use. The first rotation fixes $x$. A change of axis accounts for one side of length $\delta$ in the [prescribed-axis latitude band](lean:D5/S3/Geometry/Rotations/AxisWordLatitude.prescribed_axis_word). For $\ell\ge3$ the side list $0,\delta,\ldots,\delta$ gives exactly the angles from $0$ to $\min\{\pi,(\ell-1)\delta\}$ about $y$. For two slots the band is the singleton $\{\delta\}$. If a product $S$ with the prescribed slots sends $x$ to $Rx$, then $S^{-1}R$ fixes $x$. Multiply this residual into the first rotation to obtain $R$ with the same schedule.
+:::
+
+For each odd length only the two same-axis endpoint angles are needed. For each even length only the two crossed endpoint angles are needed. Testing the small lengths separately gives the minimum for an individual rotation.
+
+::: {.theorem #thm-two-axis-uniform-length title="Lowenthal's sharp uniform length" lean="D5/S3/Geometry/Rotations/TwoAxisUniformRotation.uniform_word_length"}
+With $n=\lceil\pi/\delta\rceil$, every proper rotation has a word of length at most $n+1$, and some proper rotation needs $n+1$.
+:::
+
+::: {.proof #pf-two-axis-uniform-length}
+An alternating schedule of $n+1$ slots reaches every latitude because $n\delta\ge\pi$. For sharpness, if $n$ is odd, take the half-turn about the normal to the plane of $a,b$. It sends each axis to its negative. If $n$ is even, take the half-turn about $a-b$. It sends $a$ to $-b$ and $b$ to $-a$. In each case a positive length $\ell\le n$ of the same parity as $n$ would need endpoint angle $\pi$. A length of the other parity would need $\pi-\delta$ and satisfies $\ell\le n-1$. Both cases contradict the angular bound because $(n-1)\delta<\pi$. The half-turn is nonidentity, so zero slots also fail.
+:::
+
+Lowenthal proved the uniform formula in 1971. Hamada gives the endpoint minima in Lemma 6, equations (48)–(49), and the uniform bound in Theorem 1 and Appendix F.
+[Lowenthal, *Uniform Finite Generation of the Rotation Group*](https://doi.org/10.1216/RMJ-1971-1-4-575) · [Hamada, *The Minimum Number of Rotations About Two Axes for Constructing an Arbitrarily Fixed Rotation*](https://arxiv.org/pdf/1401.0153v2)
+
+The length bound above uses arbitrary continuous angles. We now fix the gate alphabet $\{H,T\}$ and describe **the finite-$L$ state orbit and Liu Hui's three-dimensional *gēyuánshù* (*circle-cutting* polytope approximation)** (Figure 16, Panel II):
 
 1. **Operator groups $\mathrm{SU}(2)/\mathrm{PU}(2)$ versus the Bloch sphere $S^2$**: Let $H = (X + Z)/\sqrt{2}$ and $T = \operatorname{diag}(1, e^{i\pi/4})$. Modulo global phase, $[H], [T] \in \mathrm{PU}(2) \cong \mathrm{SO}(3)$; in $\mathrm{SU}(2)$, we take unimodular lifts $\tilde{H} = i H$ and $\tilde{T} = e^{-i\pi/8} T$ with $\det\tilde{H} = \det\tilde{T} = 1$. Recall that $\mathrm{SU}(2) \to \mathrm{SO}(3)$ is a $2$-to-$1$ cover with $\mathrm{SU}(2) \cong S^3$ and $\mathrm{SO}(3) \cong \mathbb{R}\mathrm{P}^3$ — neither $3$-dimensional group manifold equals the $2$-sphere $S^2$!
 2. **The finite-word reachable orbit $\mathcal{S}_L \subset S^2$ of a fixed initial state**: Fix an initial Bloch vector $\vv{r}_0 \in S^2$ (e.g., $\vv{r}_0 = \vv{e}_z$). For each word-length budget $L \in \mathbb{N}$, define the word set $\mathcal{W}_L = \{w \in \{H, T\}^* : |w| \le L\}$ (including the empty word) and the reachable state orbit
@@ -133,6 +188,30 @@ $$
 
 ::: proof
 At budgets zero through three the signed support margin is negative. At budget four it is zero, and at budget five it is positive. The hulls are nested under increasing word budget, so containment and interior containment persist.
+:::
+
+::: {.theorem #thm-gate-orbit-plateau-directions title="Worst directions at budgets six, seven and eight" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.plateau_minimizers"}
+Let $R=\sqrt{5-2d}$. At each budget $L$ below, the unit directions with $h_L(u)=1/R$ are exactly those for which $Ru$ occurs in the corresponding row. For these budgets $1/R$ is the minimum height.
+
+| Budget $L$ | All scaled worst directions $Ru$ |
+| --- | --- |
+| 6 | $(-1,\pm b,\pm1)$, $(1,b,-1)$, $(\pm b,1,-1)$ |
+| 7 | $(-1,-b,1)$, $(-1,b,-1)$, $(-1,-b,-1)$ |
+| 8 | $(-1,-b,-1)$ |
+
+The two signs in $(-1,\pm b,\pm1)$ vary independently.
+:::
+
+::: {.proof #pf-gate-orbit-plateau-directions}
+Write $q=Ru$. Since the margins are nondecreasing and $m_6=1/R$, the height equals $1/R$ exactly when $q\cdot s\le1$ for every $s\in S_L$. The poles and the equatorial octagon force $|q_z|\le1$, $|q_x|,|q_y|\le1$ and $|q_x|+|q_y|\le d$. With $\|q\|=R$, equality requires $|q_z|=1$ and absolute horizontal coordinates $1,b$ in either order. Checking those sixteen candidates against the other nine points of $S_6$ leaves seven. For each new budget the vector and both transpose images must satisfy the preceding budget's inequalities. Indeed $q\cdot Gs=(G^{\mathsf T}q)\cdot s$ for either gate and the transposes preserve $\|q\|$. Applying this criterion to the seven candidates leaves three at budget seven and one at budget eight.
+:::
+
+::: {.theorem #thm-gate-orbit-first-improvement title="The first strict improvement after six letters" lean="D5/S3/Geometry/FiniteGateOrbit/Covering.margin_plateau D5/S3/Geometry/FiniteGateOrbit/Covering.margin_strict"}
+The minimum support height is $1/R$ for $6\le L\le8$ and strictly greater for every $L\ge9$. The covering radius first decreases at budget nine after budget six.
+:::
+
+::: {.proof #pf-gate-orbit-first-improvement}
+A direction in each of the first three rows attains the lower bound $1/R$. At budget nine the sole remaining scaled direction $q=(-1,-b,-1)$ fails the transpose criterion because $H^{\mathsf T}q=(-1,b,-1)$ is absent from the budget-eight row. The minimum is attained on the compact sphere, so $m_9>1/R$. Nesting preserves that strict bound at larger budgets. Since $\arccos$ strictly decreases on $[-1,1]$, a larger margin gives a smaller covering radius.
 :::
 
 5. **Liu Hui's three-dimensional *gēyuánshù* analogy and state versus operator error**: Just as Liu Hui's third-century *circle-cutting method* (*gēyuánshù*) approximates a smooth circle by inscribed flat chords, increasing $L$ refines the inscribed chordal polytope $P_L$ inside $S^2$ (with three distinct layers in Figure 16, Panel II: finite vertices $\mathcal{S}_L$, flat chordal faces of $P_L$, and the sphere $S^2$). This is a pedagogical geometric analogy, not a historical claim about quantum compilation or the Solovay–Kitaev exponent. Finally, because the stabilizer circle of $\vv{r}_0$ hides one rotation angle around $\vv{r}_0$, the single-state covering error $\varepsilon_L$ on $S^2$ cannot replace the full operator compilation error $\delta(U, V) = \min_{\varphi}\norm{U - e^{i\varphi}V}_{\mathrm{op}}$ on $\mathrm{PU}(2)/\mathrm{SU}(2)$.

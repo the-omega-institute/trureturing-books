@@ -28,6 +28,8 @@ Across the zero-axiom Bargmann–Gram geometry, quadratic extension, second-orde
 Clauses 1 and 2 reduce directly by finite integer cross-multiplication under rational-ratio, quadratic-extension, and second-order jet equivalences, verifying $\det\mathbf{G}_3 \approx \frac{1}{4}$, $(2\sqrt{2})^2 \approx 8$, $(1 + (1+\eta)^2)^{-1} \equiv \frac{1}{2} - \frac{1}{2}\eta + \frac{1}{4}\eta^2 \pmod{\eta^3}$, and $\eta^3 \equiv 0$. Clauses 3 and 4 inspect the six $p = 5$ generators and twelve projective Hurwitz units alongside the six-order integer recurrence, induct on the additional step count $m$ once halted, and pair finite chain telescoping with the explicit cone homotopy $e(x, y) := F(b, x, y)$ without invoking Choice. The full proof is checked by the Lean kernel.
 :::
 
+Choose the basepoint $1$ in the mother model of [§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md). The pure-imaginary unit sphere $S^2=\{q\in S^3:\operatorname{Re}q=0\}$ is exactly the level set $\kappa_A(1,q)=(1+\operatorname{Re}q)/2=\frac12$ (manual derivation). The $64$ cells subdivide one octant of this equatorial sphere, with integer vertices located by radial projection. Each level has four children and the model selects $L_{\max}=3$, giving $4^3=64$ cells per frame. The mother reading fixes the equatorial location, and depth three is a model choice.
+
 Stripped of abstract formalism, across one, two, and three dimensions on $\mathbb{T}_3(\mathbb{Q})$ and its pure-imaginary unit-sphere slice, "positivity" literally manifests as **outward-bulging circular-arc convexity**:
 
 1. **1D Chord–Arc Outward Sagitta (Jensen Geodesic Convexity)**: For any linearly independent pair $\mathbf{a}, \mathbf{b} \in \mathbb{Q}^3$ (so $\mathbf{a} + \mathbf{b} \neq \mathbf{0}$ automatically), Lagrange's 3D bivector identity $\lVert\mathbf{a}\rVert^2\lVert\mathbf{a}+\mathbf{b}\rVert^2 - \langle\mathbf{a}, \mathbf{a}+\mathbf{b}\rangle^2 = \lVert\mathbf{a} \wedge (\mathbf{a}+\mathbf{b})\rVert^2 = \lVert\mathbf{a} \wedge \mathbf{b}\rVert^2 > 0$ forces the rational misalignment sagitta between $\mathbf{a}$ and $\mathbf{a} + \mathbf{b}$ to be strictly positive:
@@ -114,7 +116,7 @@ Gauss–Bonnet fixes the integral of intrinsic Gaussian curvature on each closed
 **Gaussian curvature on two closed surfaces.** On the left, follow the marked path on the glass bottle to sample $K$. Magenta marks negative curvature. The displayed integral over the bottle is a numerical grid estimate. On the right, the cyan and violet hemispheres illustrate the antipodal quotient of the unit sphere, the round projective plane of curvature $+1$. The Euler characteristics $0$ and $1$ explain the difference of $2\pi$ between the two curvature integrals. Both Gauss–Bonnet readings use classical surface geometry.
 :::
 
-2. **Why Strict Convexity Is the Exact Algebraic Passport for `64 → 64` Subdivision, and How Möbius Column-Swap + Head-to-Tail Closure Defeat Russian Dolls**: Under unreduced integer midpoint quadtree subdivision on $\mathcal{E}_{1/8}$ ([§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)), single-frame resolution hits its natural arithmetic ceiling at **$L_{\max} = 3$** ([§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md), [§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)):
+2. **Why Strict Convexity Is the Exact Algebraic Passport for `64 → 64` Subdivision, and How Möbius Column-Swap + Head-to-Tail Closure Defeat Russian Dolls**: Under unreduced integer midpoint quadtree subdivision on $\mathcal{E}_{1/8}$ ([§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)), single-frame resolution uses the model-selected arithmetic ceiling at **$L_{\max} = 3$** ([§31.8](ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md), [§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)):
 
 | Subdivision Depth $L$ | Distinct Convex Patches $4^L$ | Primitive Vertices $\frac{(2^L+1)(2^L+2)}{2}$ | Prime Factors Activated by Squared Norms | Prime Continuity & Single-Frame Cap Criterion |
 | :--- | :--- | :--- | :--- | :--- |
@@ -127,10 +129,10 @@ Gauss–Bonnet fixes the integral of intrinsic Gaussian curvature on each closed
    Why can *any* chosen patch $\Delta_k = (\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3)$ at $L_{\max} = 3$ be renormalized into a fresh parent to subdivide $64$ times again? Precisely because every patch maintains **strict outward convexity $\det\mathbf{G}_3(\Delta_k) > 0$**! By [`three_anchor_gram_det_pos_iff`](lean:D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_pos_iff) and the determinant generating polynomial $(3 + 2x)^3 = 27 + 27(2x) + 9(4x^2) + 8x^3$, the integer vertex matrix $\mathbf{U}_k = [\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3] \in \mathbb{Z}^{3\times 3}$ is 100% invertible over $\mathbb{Q}$ (note carefully: $\mathbf{U}_k$ is a full-rank rational linear frame in $\mathrm{GL}_3(\mathbb{Q})$ pulling $\Delta_k$ back to the orthogonal parent octant, rather than an ambient $\mathrm{O}(3)$ matrix; if convexity ever collapsed to $\det\mathbf{G}_3 = 0$, $\det\mathbf{U}_k = 0$ would turn singular and renormalization would break):
 
    $$
-   \det\mathbf{G}_3(\Delta_k) > 0 \;\Longleftrightarrow\; \lvert\det\mathbf{U}_k\rvert = 2^{c_k} \in \{1, 2, 4, 8\} \neq 0 \;\Longleftrightarrow\; \mathbf{U}_k \in \mathrm{GL}_3(\mathbb{Q}).
+   \det\mathbf{G}_3(\Delta_k)>0 \;\Longleftrightarrow\; \det\mathbf{U}_k\ne0 \;\Longleftrightarrow\; \mathbf{U}_k\in\mathrm{GL}_3(\mathbb{Q}).
    $$
 
-   Built upon that full-rank passport, two coupled topological operations turn `64 → 64` from an infinite Russian-doll tree into a finite inside/outside-free Klein manifold:
+   For these $64$ cells, an address with $c_k$ central steps has $\lvert\det\mathbf U_k\rvert=2^{c_k}\in\{1,2,4,8\}$. With these full-rank frames, two coupled topological operations turn `64 → 64` from an infinite Russian-doll tree into a finite inside/outside-free Klein manifold:
 
 ::: {.definition #def-ch39-base64-convex-klein-renormalization-engine title="Base-64 Strictly Convex Klein Throat Flip Renormalization Engine and Scale Ring Closure"}
 On the positive-octant atom $\mathcal{E}_{1/8} \subset \mathbb{T}_3(\mathbb{Q})$ and its $L_{\max} = 3$ family of $64$ primitive convex patches $\{\Delta_k\}_{k=0}^{63}$, the model-level **Base-64 Convex Klein Renormalization Engine** $\mathfrak{K}_{64}$ comprises two coupled operations:
@@ -208,7 +210,7 @@ $$
 
 Along this Base-64 shaft, all seven gears drive one closed Ouroboros transmission:
 
-- **Ring 1 $\to$ Ring 2**: Three orthogonal cuts fix the octant share $\frac{1}{8} = 2^{-3}$, matching the three-step dyadic halting floor $L_{\max} = 3$ of nilpotent jet calculus $\eta^3 \equiv 0$;
+- **Ring 1 $\to$ Ring 2.** Three orthogonal cuts give the octant share $1/8=2^{-3}$. At the model's chosen depth $L_{\max}=3$, the dyadic step is also $2^{-3}$ and the quadtree has $4^3=64$ cells.
 - **Ring 2 $\to$ Ring 3**: Halting at $L_{\max} = 3$ locks $45$ primitive vertices onto the gap-free six-prime prefix $\{2\dots 13\}$, while the `1/2` Riemann circle and $p = 5$ Hecke margin $\frac{496}{25} > 0$ bar inward saddle dimples;
 - **Ring 3 $\to$ Ring 4**: The $4^3 = 64$ convex patches compile one-to-one into $8_L \times 8_R = 64$ bilateral rotor $\Omega$-FRACTRAN divisibility gates halting idempotently at $N_{16} = 22$;
 - **Ring 4 $\to$ Ring 5**: Column-swapped throat flipping $\mathbf{U}_{\mathrm{Klein}}$ enforces Yin–Yang Möbius sheet reversal, driving trace-$8$ ($8^2 = 64$) chiral `Spectre` and 3D `Chair44` aperiodic growth;

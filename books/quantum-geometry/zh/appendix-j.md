@@ -17,12 +17,14 @@
 
 箭头 $b\to a$ 对应矩阵单位 $E_{ab}$。复合满足 $E_{ab}E_{cd}=\delta_{bc}E_{ad}$，恒等元是 $\sum_a E_{aa}$，箭头反向对应转置。由此得到局部代数 $M_8(\mathbb Q)$。左右乘法共同生成 $M_{64}(\mathbb Q)$，因为算子 $X\mapsto E_{ab}XE_{cd}$ 把 $E_{bc}$ 送到 $E_{ad}$，其余基元都送到零。绕路输运时，单值群 $S_4$ 同时置换两个四面体的角标，通过共轭搬运矩阵单位；曲面定向是否翻转则由该路的定向特征决定。一个锥点的子午环固定 $M_4(\mathbb Q)^2$（维数 $32$），可跨越全部锥点的最大平坦子系统的纤维是 $M_2(\mathbb Q)^4$（维数 $16$），全局平行算子组成 $M_2(\mathbb Q)^2$（维数 $8$）。在四个锥点都简单分歧的二重覆盖上，完整局部代数可以延拓。[三种交换子的 Lean 坐标](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#thm-klein64-commutant-coordinates) · [延拓与曲率代价](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#thm-klein64-flat-curvature)
 
-::: {.theorem #thm-klein64-global-slot-masses title="平行算子的乘法与六类选胞概率" status="written-proof" proof="pf-klein64-global-slot-masses" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436851456" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.theorem #thm-klein64-global-slot-masses title="平行算子的乘法与六类选胞概率" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts.orbit_basis_with_multiplication D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_frame_invariant D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.six_masses_affine_span"}
 令 $J_4$ 为全一矩阵，$K=J_4-I_4$。八个全局轨道和 $E_{st}\otimes I_4,E_{st}\otimes K$（$s,t\in\{+,-\}$）构成平行代数的一组基，且 $K^2=3I_4+2K$。选定正交归一的地址基，对密度矩阵 $\rho$ 取 $p_{ab}=|\rho_{ab}|^2/\operatorname{tr}(\rho^2)$。两端同在正四面体、同在负四面体、或分属两者，各按角标相同或不同分成两类。跨四面体时计入两个方向。这六类的概率与输运标架无关。即使只取有理正定态，它们的仿射包也恰为归一化超平面，维数为五。
 :::
 
 ::: {.proof #pf-klein64-global-slot-masses}
-固定 $s,t$ 后，共同置换在相等角标对上可迁，在不等角标对上也可迁。交换算子在每个轨道上取常值。连续换角两次，若回到原角，中间角有三种，若到达另一角，中间角有两种，故得 $K$ 的乘法式。投影 $(I_4+K)/4$ 和 $(3I_4-K)/4$ 给出两个矩阵代数直和项。输运仅重排 $p_{ab}$，而厄米性给出 $p_{ab}=p_{ba}$。若六类质量满足 $\sum_C t_C p(C)=c$，用有理正定态趋近每个基向量的投影，两种对角类的系数必为 $c$。对其余每类取代表 $a\ne b$，令 $\rho=I_8/8+z(E_{ab}+E_{ba})$，其中 $z$ 为有理数且 $0<|z|<1/8$。相对于 $I_8/8$，加权平方和增加 $2t_Cz^2$，纯度增加 $2z^2$，故 $t_C=c$。归一化遂给出全部仿射等式。
+固定 $s,t$ 后，共同置换在相等角标对上可迁，在不等角标对上也可迁。交换算子在每个轨道上取常值。连续换角两次，若回到原角，中间角有三种，若到达另一角，中间角有两种，故得 $K$ 的乘法式。投影 $(I_4+K)/4$ 和 $(3I_4-K)/4$ 给出两个矩阵代数直和项。输运仅重排 $p_{ab}$，而厄米性给出 $p_{ab}=p_{ba}$。若六类质量满足 $\sum_C t_C p(C)=c$，用有理正定态趋近每个基向量的投影，两种对角类的系数必为 $c$。对其余每类取代表 $a\ne b$，令 $\rho=I_8/8+z(E_{ab}+E_{ba})$，其中 $z$ 为有理数且 $0<|z|<1/8$。相对于 $I_8/8$，加权平方和增加 $2t_Cz^2$，纯度增加 $2z^2$，故 $t_C=c$。归一化遂给出全部仿射等式。 [六类质量的输运不变性](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.combine_transport) · [有理正定态读出的仿射包](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.six_masses_affine_span)
+
+[轨道和基与乘积坐标](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/ParallelOperatorProducts.orbit_basis_with_multiplication) · [六类读出的标架不变性](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixCellReadout.address_masses_frame_invariant)
 :::
 
 ::: {.theorem #thm-klein64-support-rank-covers title="用选胞概率的支撑判定密度秩" status="written-proof" proof="pf-klein64-support-rank-covers" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439862778" request="https://github.com/the-omega-institute/trureturing-requests/issues/1551"}
@@ -47,7 +49,7 @@
 在 $C_4$ 上，取一个纯态支撑与一个秩至多二的支撑的并，已覆盖全部 $264$ 种记录。$C_3,S_3$ 各有四个对角轨道。对正则 $V_4$，要求两侧分别恰有两种非零角差，跨侧质量全为零。四元群的角标子集只能给出零种、一种或三种非零差，因此两侧各需至少二维，且互相正交。对单个双换位，把四个同步互换对记作 $A,B,C,D$。要求 $B,C,D$ 各有正内部边且三组互相正交，$A$ 与各组之间只有匹配边为正。这就迫使三个互相正交的平面；在三平面各取不正交的基，再把三组对偶基的对应向量相加作为 $A$ 的两列，即可实现。代入各群的曲率代价和覆盖塔定理得到上述最小值。 [证明与计数](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7439862778) · [整数见证与复算程序](https://github.com/the-omega-institute/trureturing-experiments/tree/5f9ab447786fe59cb6fc8ca27809ddeb4ee361ed/experiments/klein64-address-supports)
 :::
 
-::: {.theorem #thm-klein64-six-mass-purity title="六类读数的粗投影与纯态检验" status="written-proof" proof="pf-klein64-six-mass-purity" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7436993940" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.theorem #thm-klein64-six-mass-purity title="六类读数的粗投影与纯态检验" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassPureCorners.pure_concentrated_readings_iff"}
 将六类概率合并为两端同在正侧、同在负侧、分居两侧的质量 $x,y,z$，跨侧包含两个方向。它们的可达域恰为 $x,y,z\ge0$、$x+y+z=1$、$z^2\le4xy$。设 $x,y,z>0$，在这三类内分别记角标相等的份额为 $\alpha,\beta,\gamma$。若 $\alpha=1$，则六个质量能由纯态产生，当且仅当 $z=2\sqrt{xy}$ 且
 $$
 \gamma^2+(1-\gamma)^2/3\le\beta\le\gamma^2+(1-\gamma)^2.
@@ -62,6 +64,8 @@ $$
 纯态恰要求 $z=2\sqrt{xy}$ 并存在四维概率向量 $p,q$，使 $\alpha=\sum p_i^2$、$\beta=\sum q_i^2$、$\gamma=\sum p_iq_i$。这是两侧的条件布居；反向取实振幅 $x^{1/4}\sqrt{p_i},y^{1/4}\sqrt{q_i}$ 即可。减去均匀布居再用柯西不等式，得 $(\gamma-1/4)^2\le(\alpha-1/4)(\beta-1/4)$。两组布居沿均匀点到同一顶点的射线可达到 $\gamma$ 的上端。$\alpha=1$ 时 $p$ 集中在一角，$q$ 在对应角的分量就是 $\gamma$。另三个分量总和为 $1-\gamma$，其平方和在均分与集中之间连续取遍，给出所述充要区间。若只有一侧有质量，纯态在该侧的同角份额可取 $[1/4,1]$。
 
 取每侧两个成对角标，在这四维上令 $\rho=\tfrac14\begin{pmatrix}I&U\\ U^T&I\end{pmatrix}$，其余方向为零。取实旋转 $U$ 的余弦、正弦为 $3/5,4/5$。此态秩二，两个非零特征值均为 $1/2$。依次按正侧同角、异角，负侧同角、异角，跨侧同角、异角排列，六个概率为 $(1/4,0,1/4,0,9/50,8/25)$。所以 $\alpha=\beta=1$ 而 $\gamma=9/25$，上式排除纯态，实现这些读数的最小秩恰为二。[可达域与有理见证的证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7436993940)
+
+[三类合并质量的可达区域](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/CoarseMassRegion.coarse_region_iff) · [单角集中的纯态充要条件](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassPureCorners.pure_concentrated_readings_iff)
 :::
 
 ::: {.theorem #thm-klein64-interior-boundaries title="六类地址读数的混态可达边界" status="written-proof" proof="pf-klein64-interior-boundaries" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7439387361" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
@@ -187,7 +191,7 @@ $$
 
 例如 $I_8/8$ 在两个对角类上各给出 $1/2$。上述读出选用正交地址基；十二副本相干编码的物理伴随由其 Gram 矩阵决定。若实验目标是报出具体有序胞，让两个端点各提供七个同受未知旋转的信号。在零误报且每个胞成功率均为正的条件下，$14,15,16$ 个参考量子比特分别至少需要 $36,8,1$ 种接收方可见、独立于输入的制备标签，且都可达到。[完整地址的读出与证明](appendix-j-s08-heralded-cube-conversions.md#sec-klein64-full-ordered-readout)
 
-::: {.corollary #cor-klein64-overlap-endpoint-ranks title="六类概率在重合度端点确定哪些秩" status="written-proof" proof="pf-klein64-overlap-endpoint-ranks" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438353650" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.corollary #cor-klein64-overlap-endpoint-ranks title="六类概率在重合度端点确定哪些秩" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability/CentredOverlapEndpointRanks.centred_overlap_endpoint_density_ranks"}
 设 $x,y>0$ 且 $z=2\sqrt{xy}$。用 $\alpha,\beta,\gamma$ 表示三类质量中角标相等的份额，令 $r=\sqrt{\alpha-1/4}$、$s=\sqrt{\beta-1/4}$。若可实现的读数满足 $|\gamma-1/4|=rs$，则整体密度矩阵的秩如下。
 
 | 读数 | 可实现的全部秩 |
@@ -203,6 +207,8 @@ $$
 把密度矩阵写成 Gram 矩阵。粗界取等使两侧的四个列外积可以分别缩放为 $\sum_i S_i=\sum_i T_i=H$，取 $\operatorname{tr}(H^2)=1$。各项秩至多一，$H$ 的像空间由两侧的列共同张成，故其秩就是整体密度秩，至多为四。三份额分别是 $\sum_i\operatorname{tr}(S_i^2)$、$\sum_i\operatorname{tr}(T_i^2)$、$\sum_i\operatorname{tr}(S_iT_i)$。两组四元组各减去 $H/4$ 后用 Hilbert–Schmidt 柯西不等式，得到所述两端。若 $r=0$，则每个 $S_i=H/4$，故秩为一；$s=0$ 同理。余下取等要求 $T_i=(1-\lambda)H/4+\lambda S_i$，其中 $\lambda=\pm s/r$。正系数且 $\lambda\ne1$ 时，必要时互换两侧可得 $0<\lambda<1$，从而 $T_i$ 控制 $H$ 的正倍数，迫使 $H$ 秩一。负系数时 $H$ 的正倍数分解成两个秩至多一的正项，故秩至多二。在秩二支撑上，用 $H^{-1/2}$ 双侧乘得到 $E_i,F_i$。由 $F_i=(1-\lambda)I/4+\lambda E_i$ 的秩至多一，每个 $E_i$ 的非零特征值都等于 $(1-\lambda)/(-4\lambda)$。四项的迹之和等于二，给出 $\lambda=-1$。
 
 上端 $\gamma=a$ 取 $T_i=S_i$。布居平方和为 $a$ 的任意四元分布给出秩一。对 $d=2,3,4$，选秩 $d$、迹一的正对角 $H$，使 $P=\operatorname{tr}(H^2)>1/(4a)$。将 $\sqrt H$ 用零列补成四列。在右侧乘归一化四阶实 Hadamard 矩阵，各列的平方范数均成为 $1/4$。调整一列符号以取行列式一，再用旋转连续连接到单位阵。各列平方范数的平方和除以 $P$，从 $1/(4P)$ 连续达到 $1$，故可取 $a$。下端要求 $a\le1/2$。秩一时取两种布居，各有两个 $1/4+u$ 与两个 $1/4-u$，两侧互换这两对，$u=\sqrt{a-1/4}/2$。秩二时选迹一的 $H$ 使 $P=1/(4a)$，在其特征基中取沿 $(1,1)$、$(1,-1)$ 的正交投影各两次，记为 $P_i$。令 $S_i=\sqrt H P_i\sqrt H/2$、$T_i=\sqrt H(I-P_i)\sqrt H/2$。各项的迹均为 $1/4$，且 $S_i+T_i=H/2$。按 $P$ 归一化得到 $\alpha=\beta=a$、$\gamma=1/2-a$。这些外积分解给出实际 Gram 态，两侧分别缩放即可取得指定的粗质量比。[端点分类与构造](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438353650)
+
+完整证明由 Lean 内核检查。
 :::
 
 ::: {.theorem #thm-klein64-six-mass-stability title="由有误差的六个地址读数估计最大本征值" status="written-proof" proof="pf-klein64-six-mass-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438486537" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
@@ -215,12 +221,12 @@ $$
 :::
 
 ::: {.proof #pf-klein64-six-mass-stability}
-取 Gram 分解中两侧各四个行向量的外积，分别缩放每一组，使两组的和 $A=\sum S_i$、$B=\sum T_i$ 具有单位 Hilbert–Schmidt 范数。由此 $\operatorname{tr}(AB)=c$、$\|A-B\|_F=d$。两族在居中前的内积为 $c\gamma$，故四元组 $(T_i-B/4)-t(S_i-A/4)$ 的范数平方为 $D$。其中至少一项范数不超过 $\sqrt D/2$。对该指标，秩至多一的 $T_i$ 到 $tS_i+(1-t)A/4$ 的距离至多为 $\sqrt D/2+d/4$，而后者在算子序下大于等于 $(1-t)A/4$。利用本征值的单调性和 Frobenius 范数下的最佳秩一逼近，$A$ 除最大本征值外的谱尾范数至多为 $(2\sqrt D+d)/(1-t)$。物理谱来自 $H=\sqrt x A+\sqrt y B$ 的迹归一化。$H$ 的 Frobenius 范数为一，到 $(\sqrt x+\sqrt y)A$ 的距离至多为 $\sqrt y\,d$。故其谱尾范数至多为 $e$，维数至多为八使谱尾之和至多为 $\sqrt7\,e$；最大本征值至少为 $\sqrt{1-e^2}$。迹归一化即得所述界。密度矩阵到首本征向量投影的迹距离为 $1-\lambda_{\max}$，对任一候选纯态测量其投影可知这是最小值。数值例中有 $e\le(4+5\sqrt2)/1000$。
+取 Gram 分解中两侧各四个行向量的外积，分别缩放每一组，使两组的和 $A=\sum S_i$、$B=\sum T_i$ 具有单位 Hilbert–Schmidt 范数。由此 $\operatorname{tr}(AB)=c$、$\|A-B\|_F=d$。两族在居中前的内积为 $c\gamma$，故四元组 $(T_i-B/4)-t(S_i-A/4)$ 的范数平方为 $D$。其中至少一项范数不超过 $\sqrt D/2$。对该指标，秩至多一的 $T_i$ 到 $tS_i+(1-t)A/4$ 的距离至多为 $\sqrt D/2+d/4$，而后者在算子序下大于等于 $(1-t)A/4$。利用本征值的单调性和 Frobenius 范数下的最佳秩一逼近，$A$ 除最大本征值外的谱尾范数至多为 $(2\sqrt D+d)/(1-t)$。物理谱来自 $H=\sqrt x A+\sqrt y B$ 的迹归一化。$H$ 的 Frobenius 范数为一，到 $(\sqrt x+\sqrt y)A$ 的距离至多为 $\sqrt y\,d$。故其谱尾范数至多为 $e$，维数至多为八使谱尾之和至多为 $\sqrt7\,e$；最大本征值至少为 $\sqrt{1-e^2}$。迹归一化即得所述界。密度矩阵到首本征向量投影的迹距离为 $1-\lambda_{\max}$，对任一候选纯态测量其投影可知这是最小值。数值例中有 $e\le(4+5\sqrt2)/1000$。 [六项读数的谱界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability.largest_eigenvalue_from_six_readings) · [交换两侧后的界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability.largest_eigenvalue_from_six_readings_swapped) · [参数取二分之一时的数值证书](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassSpectralStability.half_parameter_certificate) · [最近纯态的投影](lean:D5/S3/Quantum/PureState/TraceDistance.top_projection_minimizes_trace_distance) · [局部迹距离界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassLocalStability.local_trace_distance_bound)
 
 六项依次为第一侧、第二侧、跨侧的角标相同和不同质量。在 $m_0$，取 $t=1/2$ 有 $1-c=D=0$。三组质量为正时各函数光滑，故附近 $1-c,D=O(\delta)$。为证明最优性，取 $u=(0,1,-1,0)/\sqrt2$。令 $p_1=3/4-\varepsilon/8$、$q_1=1/2-\varepsilon/16$，并把两侧各自的余量均分到另外三个角。八个二维 Gram 向量分别为 $(\sqrt{p_i},\sqrt\varepsilon\,u_i)$ 与 $(\sqrt{q_i},\sqrt{\varepsilon/8}\,u_i)$。两侧外积之和分别为 $\operatorname{diag}(1,\varepsilon)$、$\operatorname{diag}(1,\varepsilon/8)$，故迹归一化密度矩阵的第二本征值为 $9\varepsilon/(16+9\varepsilon)$。三组质量的分子是 $1+\varepsilon^2$、$1+\varepsilon^2/64$、$2+\varepsilon^2/4$，公分母为 $4+(9\varepsilon/8)^2$。三组同角标质量的分子依次为 $\sum(p_i+\varepsilon u_i^2)^2$、$\sum(q_i+\varepsilon u_i^2/8)^2$、$2\sum(\sqrt{p_iq_i}+\varepsilon u_i^2/\sqrt8)^2$。六个读数的一次项都消失，二次项系数依次为 $(1289,811,-268,-656,-202,-974)/12288$。因此 $\delta=\Theta(\varepsilon^2)$，到最近纯态的迹距离则为 $\Theta(\varepsilon)$。[稳定性界与六读数见证](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438486537)
 :::
 
-::: {.corollary #cor-klein64-six-mass-testing title="检验六质量见证的观测数与副本数" status="written-proof" proof="pf-klein64-six-mass-testing" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438535632" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}
+::: {.corollary #cor-klein64-six-mass-testing title="检验六质量见证的观测数与副本数" lean="D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.six_readings_categorical_upper D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.six_readings_categorical_lower D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.six_readings_copy_upper D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.six_readings_collective_copy_lower"}
 区分 $m=m_0$ 与 $1-\lambda_{\max}(\rho)\ge\eta$，要求两种错误的概率各不超过 $0<\xi\le1/4$，其中 $\eta>0$ 充分小。若每次独立按归一化的六个概率返回一个类别，最优样本数为 $\Theta(\eta^{-4}\log(1/\xi))$。若可对独立制备的量子副本做联合测量，最优副本数为 $\Theta(\eta^{-1}\log(1/\xi))$。
 :::
 
@@ -228,6 +234,8 @@ $$
 由稳定性界，每个备择态的六概率与 $m_0$ 的最大坐标差均至少为常数乘 $\eta^2$，固定邻域外的备择态也满足此界。以该间距的一半为阈值检验六个经验频率，由 Hoeffding 不等式得到样本上界。在上文的两列见证中取 $\varepsilon=16\eta/[9(1-\eta)]$。因 $m_0$ 各项严格为正，单次观测的相对熵至多为 $\sum_i(m_i-m_{0i})^2/m_{0i}=O(\eta^4)$。独立样本的相对熵相加，而压缩到二元判决仍至少为 $(1-2\xi)\log((1-\xi)/\xi)$，故得下界。
 
 在两个物理副本上，每个类别都包含端点交换后的地址，故六个类别的投影 $P_j$ 与交换算子 $F$ 对易。测量 $P_j(I\pm F)/2$ 同时返回类别和符号。每类中正负两种概率之差给出该类未经归一化的矩阵元模方权重，除以六个差的总和即得 $m_j$。检验时第一次出现负号就拒绝。在纯态原假设下其概率为零；在备择态下，由 $\operatorname{tr}(\rho^2)\le\lambda_{\max}$，每对独立副本出现负号的概率至少为 $\eta/2$。反过来，任选一个原假设纯态 $\psi$，以权重 $\eta$ 混入与之正交的纯态。在 $n$ 个副本中，全为 $\psi$ 的分量权重是 $(1-\eta)^n$，任何测量接受这个备择态的概率都至少为 $(1-\eta)^n(1-\xi)$。由此得到也适用于集体测量的副本数下界。[两种观测模型与证明](https://github.com/the-omega-institute/trureturing-books/issues/7351#issuecomment-7438535632)
+
+[六读数的分离界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.reading_separation) · [单次观测的相对熵上界](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCategoricalTesting.kl_le_quartic) · [由交换测量恢复物理读数](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.signed_class_recovers_readout) · [交换测量的拒绝概率](lean:D5/S3/Geometry/UnitQuaternions/ConeAddressBranchedCover/SixMassCopyTesting.reject_probability)
 :::
 
 ::: {.corollary #cor-klein64-six-mass-boundary-stability title="精确粗质量边界上的线性稳定性" status="written-proof" proof="pf-klein64-six-mass-boundary-stability" repository="https://github.com/the-omega-institute/trureturing-books" source="Issue 7351, comment 7438747589" request="https://github.com/the-omega-institute/trureturing-requests/issues/1536"}

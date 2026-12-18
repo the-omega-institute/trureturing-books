@@ -7,7 +7,7 @@ In the [previous chapter](ch17-lorentz-geometry.md), we saw how vanishing on the
 1. **Why can a massive free Dirac fermion not decouple into independent left- and right-chiral Weyl modes like a massless chiral fermion, and how does the off-diagonal mass term $m$ couple left- and right-chiral components into massive Dirac energy eigenstates (producing chiral oscillations when initialized in a definite-chirality state or Zitterbewegung when positive- and negative-energy components are superposed)?**
 2. **Why is a gauge interaction — electromagnetic or Yang–Mills — geometrically neither Newtonian action at a distance nor an isolated phase on an unanchored open edge, but an invariant phase captured by closed plaquette loops (and root-to-anchor transport between fixed reference vertices) that no allowed gauge transformation can erase?**
 
-The opening epigraph points to the common geometric thread linking both questions: when one-dimensional idempotent lines (particles) and two-dimensional bivector phase rotations (waves and areas) are placed on a network, chiral spinor coupling and gauge curvature emerge as two facets of a field. Following our three-tier epistemological contract, this chapter begins with the Lean-verified two-dimensional anticommuting Weyl pair ([@lemma-qubit-clifford-pair]) and the algebraic covariant commutator identity ([@prop-covariant-commutator]), then proves the exact spanning-tree phase transport theorem ([@thm-tree-phase-transport]) and anchored loop-phase classification theorem ([@cor-anchored-phase-classification]) for abelian $U(1)$ (`Circle`) gauge fields on named graphs, while keeping four-dimensional Dirac Zitterbewegung and continuum non-abelian gauge theory within explicitly demarcated literature remarks.
+The opening epigraph points to the common geometric thread linking both questions: when one-dimensional idempotent lines (particles) and two-dimensional bivector phase rotations (waves and areas) are placed on a network, chiral spinor coupling and gauge curvature emerge as two facets of a field. Following our three-tier epistemological contract, this chapter begins with the Lean-verified two-dimensional anticommuting Weyl pair ([@lemma-qubit-clifford-pair]) and the algebraic covariant commutator identity ([@prop-covariant-commutator]), and recovers constant connection parameters from three rectangle readings ([@thm-constant-su2-three-rectangle-inverse]). It then proves the exact spanning-tree phase transport theorem ([@thm-tree-phase-transport]) and anchored loop-phase classification theorem ([@cor-anchored-phase-classification]) for abelian $U(1)$ (`Circle`) gauge fields on named graphs, while keeping four-dimensional Dirac Zitterbewegung and continuum non-abelian gauge theory within explicitly demarcated literature remarks.
 
 ::: {.figure src="ch18-overview"}
 **Figure 18.** A map of the chapter. Panel I: the two components of the two-component chiral model $H = pZ + mX$, the blue upper component $Z = +1$ and the orange, striped lower component $Z = -1$, each carry only their diagonal term $\pm p$, and the mass $m$ is the only link between them. Panel II: on a $3 \times 3$ lattice the cyan spanning tree is the three rows and the left column, the other $4 = m + 1 - n$ vertical edges are chords, and the magenta chord closes, through the tree, the magenta fundamental loop. Panel III: the single square of the worked example under the violet gauge $g = (1, i, -1, -i)$; the phase pointers at the edge midpoints read $(i, i, i, -1)$, and the magenta loop phase at the centre is still $i$ ([@cor-anchored-phase-classification]).
@@ -309,6 +309,49 @@ Thus when $s=0$ or $t=0$, the forward and reverse edges cancel exactly, giving $
 **Literature and scope.** Theorem 8 of R. L. Karp, F. Mansouri, and J. S. Rno, `hep-th/9903221v1` (DOI: [10.48550/arXiv.hep-th/9903221](https://doi.org/10.48550/arXiv.hep-th/9903221)), gives an ordered curvature surface-integral relation, rather than the literal uniform cubic bound stated here. Its Eq. (48) gives $-F$ under $(A_1,A_0)=(-A_\mu,-A_\nu)$; the indices and path ordering in Eqs. (49)–(50) must be read with the paper's conventions, whereas the ODE and edge order above fix our sign directly. Equation (1.1) of [arXiv:2004.04700v2](https://arxiv.org/abs/2004.04700v2) (DOI: [10.1088/1361-6382/abb874](https://doi.org/10.1088/1361-6382/abb874)) gives only a square-loop $o(\varepsilon^2)$ asymptotic, not this uniform cubic estimate in two side lengths. The quantitative bound here is the manual application written out above; neither these papers nor generic estimates supply formal verification of this inference. In the physical-potential convention, $-stF=(iq/\hbar)stF^{\mathrm{phys}}_{\mu\nu}(x)$, consistent with the phase and orientation in the preceding remark. The scope remains actual parallel transport of one smooth skew-Hermitian matrix connection in a fixed neighborhood. The constants are local; the argument supplies no global uniform bound, physical verification, or continuum limit for an arbitrary lattice model.
 :::
 
+**Recovering connection parameters from finite rectangles.** The small-loop estimate explains how curvature enters transport. With constant $\mathfrak{su}(2)$ connection coefficients in two coordinate directions, three finite loops also recover some of the connection parameters. In the transport equation above, take the coefficients to be $-\alpha u$ and $-\beta v$, where $\alpha,\beta\ge0$ and $u,v$ are unit pure quaternions. For positive side lengths $s,t$, the accumulated angles are $a=s\alpha$ and $b=t\beta$. The angle bounds below apply to these accumulated angles. The positive-edge transports are $A=\cos a+u\sin a$ and $B=\cos b+v\sin b$. The transport equation above gives $B^{-1}A^{-1}BA$ for the positively oriented loop. Subtract its normalized trace from one, or equivalently subtract the scalar part of the unit quaternion from one. Denote the readings for the full rectangle and the two rectangles with one side halved by $R,P,Q$, with $P$ corresponding to the first side.
+
+::: {.theorem #thm-constant-su2-three-rectangle-inverse title="Three rectangle readings recover the parameters" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_readings D5/S3/Quantum/Gauge/ConstantSU2Plaquette.positive_image"}
+If $0<a,b<\pi$ and $\kappa=1-(u\cdot v)^2>0$, then the three readings are positive and
+
+$$
+x=\frac{R}{2P}-1=\cos a,\qquad y=\frac{R}{2Q}-1=\cos b,\qquad
+\kappa=\frac{R}{D(x,y)},\qquad D(x,y)=2(1-x^2)(1-y^2).
+$$
+
+A positive triple is realizable on this branch exactly when $x,y\in(-1,1)$ and $R\le D(x,y)$. The angles $\arccos x,\arccos y$ attain it.
+:::
+
+::: {.proof #pf-constant-su2-three-rectangle-inverse}
+A unit quaternion $U$ has $1-\operatorname{Re}U=\|U-1\|^2/2$. Multiplying the group commutator minus one by unit factors preserves its norm and gives the difference $BA-AB$. For pure axes, $uv-vu=2u\times v$ and $\|u\times v\|^2=1-(u\cdot v)^2$. Hence $R=2\kappa\sin^2a\sin^2b$. The formulas for $P$ and $Q$ replace the appropriate angle by its half. The half-angle identity gives the two cosines, followed by $\kappa=R/D(x,y)$. For a positive triple satisfying the stated inequalities, take $a=\arccos x$, $b=\arccos y$ and unit axes with dot product $\sqrt{1-\kappa}$. The forward formulas give all three readings.
+
+The full proof is checked by the Lean kernel.
+:::
+
+On this angle branch, the known side lengths give the coefficient magnitudes $\alpha=a/s$ and $\beta=b/t$. The readings also determine the squared dot product of the axes.
+
+::: {.theorem #thm-constant-su2-rectangle-omission title="Zero readings and incomplete readouts on the short-angle branch" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.blind_iff D5/S3/Quantum/Gauge/ConstantSU2Plaquette.short_image D5/S3/Quantum/Gauge/ConstantSU2Plaquette.omission_fibers"}
+For $0\le a,b\le\pi/2$, all three readings vanish exactly when $a=0$, $b=0$ or the axes are collinear. The short-angle image consists of the zero triple and the positive triples satisfying the preceding image conditions with $x,y\ge0$. Now consider a positive short-angle triple with $0<x,y<1$ and $R<D(x,y)$. Each omitted reading can vary throughout a small open interval while the other two stay fixed. All three perturbations are realizable and every nonzero change gives a different recovered $(x,y,\kappa)$.
+:::
+
+::: {.proof #pf-constant-su2-rectangle-omission}
+On $[0,\pi/2]$, the sine vanishes only at zero, and the product formula for $R$ forces one zero angle or $\kappa=0$. Each such case also zeros $P$ and $Q$. The strict image inequalities persist under small perturbations by continuity, and substituting the recovered parameters into the forward formula recovers the three perturbed readings.
+
+The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-constant-su2-rectangle-stability title="Stability of the three-reading inverse" lean="D5/S3/Quantum/Gauge/ConstantSU2Plaquette.inverse_stable"}
+For two positive short-angle triples with full readings $R,R'$ and $\max(R,R')\ge\rho>0$, let $\varepsilon$ be their maximum absolute difference between corresponding readings. The two cosines differ by at most $10\varepsilon/\rho$, and the two $\kappa$ values differ by at most $(1/\rho+40/\rho^2)\varepsilon$.
+:::
+
+::: {.proof #pf-constant-su2-rectangle-stability}
+Choose the order so $R\ge\rho$. Subtract $2P(1+x)=R$ and $2P'(1+x')=R'$ to obtain $2P(x-x')=(R-R')-2(1+x')(P-P')$. Since $P\ge\rho/4$, the first cosine bound follows, and the formula for $Q$ gives the second. On $[0,1]^2$ the absolute partial derivatives of $D$ sum to at most $4$, which bounds $|D-D'|$ by $40\varepsilon/\rho$. Finally $D(\kappa-\kappa')=R-R'-\kappa'(D-D')$, with $D\ge R\ge\rho$ and $0<\kappa'\le1$.
+
+The full proof is checked by the Lean kernel.
+:::
+
+The next section uses $U(1)$ edge phases as the direct inputs of a graph model.
+
 ## 18.3 Phase transport on a selected spanning tree {#sec-tree-gauge-transport}
 
 Let us now analyze abelian $U(1)$ gauge fields on an arbitrary graph completely, without a single continuum approximation.
@@ -452,6 +495,40 @@ Choose each observed difference in $[-\tfrac12,\tfrac12]$. Multiplication by $B$
 For $(p,p+q)$ the inverse sends $(u,v)$ to $(u,v-u)$. Its second row has absolute sum $2$. With observed errors $(-\varepsilon,\varepsilon)$ and $0<\varepsilon<\tfrac14$, the recovered error in $q$ is exactly $2\varepsilon$. This example also explains why the metric is on phase coordinates of the gauge class. The coordinate section realizes an error between classes without having to pick a norm on gauge-dependent edge phases.
 
 > Phase along an unanchored tree branch can be ironed flat by local gauge choices; the fundamental closed-loop phases and the root-to-anchor tree phases between fixed reference vertices are the exact invariants that no anchored gauge transformation can erase.
+
+### Redundant readings of one loop phase
+
+Suppose a loop phase $x\in\mathbb T$ is observed as two winding phases $px$ and $qx$, where $p,q$ are positive and coprime. The difference between any two input phases reduces to the difference from zero by translation. Write $\|x\|_{\mathbb T}=d_{\mathbb T}(x,0)$ and use the larger of the observed phase distances.
+
+::: {.theorem #thm-two-integer-phase-readouts title="Sharp Recovery from Two Coprime Phase Readings" lean="D5/S3/Geometry/AngularReadouts/RedundantIntegerPhaseReadout.coprime_pair_sharp_inverse_factor"}
+The least recovery factor is the smallest $C=|u|+|v|$ over integer coefficients with $pu+qv=1$. The input $x=[C/(p+q)]$ has distance $C/(p+q)$ from zero, and both observed distances are $1/(p+q)$.
+:::
+
+::: proof
+Any Bézout row gives $x=u(px)+v(qx)$, so the circle triangle inequality gives the upper bound. Shift a Bézout pair by multiples of $(q,-p)$ until its difference $s=u-v$ lies in $[-(p+q)/2,(p+q)/2]$. The two coefficients have opposite signs or one is zero because the multipliers are positive and their weighted sum is one. Thus $|s|=|u|+|v|$. The identities $ps=1-(p+q)v$ and $qs=(p+q)u-1$ send $[s/(p+q)]$ to opposite phases at distance $1/(p+q)$ from zero. The centered lift has distance $|s|/(p+q)$, which forces its row cost to be minimal. Taking the negative of the phase preserves the distances.
+:::
+
+**Three consecutive odd windings.** With $m\ge1$ an integer, let the windings be $2m-1,2m+1,2m+3$. For a phase difference $z\in\mathbb T$, write $D_m(z)$ for the largest of the three observed phase distances from zero.
+
+::: {.theorem #thm-three-integer-phase-readouts title="Sharp recovery from three consecutive odd windings" lean="D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.sharp_inverse_factor D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.extremal_phase_readings D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.phase_eq_iff_of_two_le D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.unit_winding_phase_eq_iff"}
+The least constant in $\|z\|_{\mathbb T}\le C D_m(z)$ is $C=m$. At $z=[m/(2m+1)]$ the observed distances are $1/(2m+1),0,1/(2m+1)$. For $m\ge2$, equality occurs precisely at $0$ and $\pm[m/(2m+1)]$. For $m=1$, equality holds at the radii $\|z\|_{\mathbb T}\in\{0,\tfrac14\}\cup[\tfrac13,\tfrac12]$.
+:::
+
+::: {.proof #pf-three-integer-phase-readouts}
+Use a nonnegative representative $r\in[0,\tfrac12]$ after negating the phase if needed. If $m\ge2$, $0<r<\tfrac12$, and $D_m(z)\le r/m$, the nearest integers to the three lifted readings form an arithmetic progression. Their integer second difference has absolute value at most $4D_m(z)<1$. Their common difference lies between $2r-2D_m(z)$ and $2r+2D_m(z)$. This interval is contained in $(0,2)$, so the difference is $1$. The maximum error is now the absolute error at the center plus $1-2r$. Thus $r\ge m/(2m+1)$, and the center error is at least $(2m+1)r-m$. Together these force $r=m/(2m+1)$, which gives the stated witness by substitution. At $r=\tfrac12$ all three readings have distance $\tfrac12$. When $m=1$, the first reading is $r$ and the other two lie within $r$ of integers precisely at the stated radii. The full proof is checked by the Lean kernel.
+:::
+
+A fixed integer row recovers the phase by combining its three readings modulo one. Its cost is the sum of the absolute coefficients, which bounds the factor by the circle triangle inequality.
+
+::: {.theorem #thm-consecutive-odd-winding-integer-row-cost title="Minimum cost of a fixed integer reconstruction" lean="D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.minimum_integer_row_cost D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.odd_minimizing_row D5/S3/Geometry/AngularReadouts/ConsecutiveOddPhaseReadout.even_minimizing_rows"}
+Among rows with $(2m-1)u+(2m+1)v+(2m+3)w=1$, the least cost is $2\lfloor m/2\rfloor+1$. For $m=2h+1$ the only minimizing row is $(h+1,0,-h)$. For $m=2h>0$ the minimizing rows are $(h,1,-h)$, $(h+1,-1,1-h)$ and $(-h-1,0,h)$.
+:::
+
+::: {.proof #pf-consecutive-odd-winding-integer-row-cost}
+Set $S=u+v+w$ and $T=w-u$. The row equation reads $(2m+1)S+2T=1$, so $S$ and the cost are odd. For a row of cost at most $m+1$, the bound $|T|\le m+1$ gives only $(S,T)=(1,-m)$ and $(-1,m+1)$. Both require cost at least $m$. For odd $m$, cost $m$ forces the first pair and $v=0$, yielding the displayed row. For even $m$, the cost is at least $m+1$. With the first pair, $|v|\le1$ and $v$ is odd because $u+w$ is even. The two choices $v=1,-1$ give the first two rows. With the second pair, the bound on $|T|$ is saturated, so $v=0$ and the third row follows. Each displayed row has the stated cost and satisfies the row equation. The full proof is checked by the Lean kernel.
+:::
+
+At $m=2$ the winding triple is $(3,5,7)$. The optimal factor on the image is $2$, although each fixed integer reconstruction has cost at least $3$. The same one-unit gap occurs for all even $m$.
 
 ::: {.viz src="lattice-gauge-loop" preset="tree" height="500"}
 **Iron the spanning tree flat: tree edges become 1 and only loop phases are left on the chords.** On four squares, the rail turns every corner by the inverse of its tree transport phase: all 8 cyan tree edges turn to $1$, and the 4 chords keep the phases of their fundamental loops — a chord in the middle column equals the square to its left, a chord in the right column the product of the two squares in its row. This is exactly the shape of the section $\sigma$ ([@cor-anchored-phase-classification]).

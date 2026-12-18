@@ -1,14 +1,20 @@
 # 有理四元数射线的原生等变集合记录 {#ou-rational-equivariant-set-records}
 
-`ARGUED` 若记录只须与每个原生四元数更新相容，而不要求保持堆复合，最少需要多少个值？
+`ARGUED` 设记录映射是满射，对每个原生四元数更新都等变，且原生变换群在整个目标集合上忠实作用。
+若不要求记录保持堆复合，最少需要多少个值？
 在全部非零有理 Hamilton 射线上，答案恰为九：一个不动点，加上分别检测左、右原生因子的两个四点轨道。
 下面分类达到此界的全部映射及其在原射线源上的相等关系，并证明不存在最大的有限忠实集合关系。
-这说明仅保持更新与保持三元复合给出不同的信息要求。
+若去掉忠实性要求，把所有射线映到同一个不动点就得到一个到单点集的等变满射。
+在忠实作用下，是否还要保持三元复合，决定了记录须保留哪些信息。
 
 [标架页的记录选择](appendix-a-rational-observer-frames.md#ou-rational-frame-readout-decision)区分各项任务。
 本页给出集合范畴的完整证明；[堆商页](appendix-a-rational-projective-heap-quotients.md#ou-projective-heap-minimum)保留二十四状态的最粗忠实堆商，
 [最大核页](appendix-a-rational-minimum-kernel-uniqueness.md#ou-minimum-kernel-statement)保留任意正规核所需的完整证明。
 九状态记录与那个实际堆记录的源关系不可比较，两个方向都没有与源映射交换的因子。
+
+这里的忠实性比较词在全部输入上是否给出同一变换。若还须在每条固定射线处精确保留任意两词的输出是否相等，
+则使用[逐输入原生词相等记录](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-result)：该任务的精确最小值为三百三十六。
+其[实际九、二十四状态比较](appendix-a-rational-native-word-equality.md#ou-rational-native-word-equality-comparison)给出原词见证及源交换因子的完整判据。
 
 ## 源、记录范畴与九状态结论 {#ou-set-record-statement}
 

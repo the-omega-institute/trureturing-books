@@ -165,6 +165,67 @@ If $\lambda=0$, every axis and input pair attains the maximum. If $0<\lambda\le 
 Given a unit vector perpendicular to $\vv{u}$, a normalized linear combination with $\vv{u}$ realizes any dot product in $[-1,1]$. Thus every $t$ in $[0,\lambda]$ occurs. The maximum over inputs for each axis pair is $16t(1-t)$ by [@thm-two-pulse-order-geometry]. This quadratic increases up to $t=1/2$ and decreases afterward, giving $t=m$ and the stated equality conditions. The full proof is checked by the Lean kernel.
 :::
 
+### Repeating the two orders
+
+Repeat $A$ then $B$ for $n$ rounds, and compare with repeating $B$ then $A$ for the same number of rounds. The two lifts are $P^n$ and $Q^n$. Their single-round lifts have the same real part
+$$
+a=\cos(\alpha/2)\cos(\beta/2)-(\vv{u}\cdot\vv{v})\sin(\alpha/2)\sin(\beta/2).
+$$
+
+::: {.theorem #thm-repeated-two-pulse-geometry title="Sharp Bloch Separation at Every Pulse Horizon" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.repeated_order_geometry D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.repeated_order_phase"}
+If $a=\pm 1$, then $P=Q=a$ and the two output maps agree every round. If $-1<a<1$, set $\theta=\arccos a$ and $\gamma=t/(1-a^2)$. The maximum squared chord over unit inputs after $n$ rounds is
+$$
+F_n=16\tau_n(1-\tau_n),\qquad \tau_n=\gamma\sin^2(n\theta),\qquad 0\le\gamma\le1.
+$$
+It is attained by any unit input perpendicular to the imaginary part of $\overline{P^n}Q^n$.
+:::
+
+::: proof
+The imaginary parts of $P$ and $Q$ have equal norm $\sin\theta$, and $4t=\norm{Q-P}^2$. Thus $\gamma$ is the square of half the chord between their normalized imaginary directions. The power formula in each quaternion plane multiplies its imaginary part by $\sin(n\theta)/\sin\theta$. This gives $\norm{Q^n-P^n}^2=4\tau_n$. The relative lift then has real part $1-2\tau_n$. The commutator calculation in [@thm-two-pulse-order-geometry] gives the sharp chord formula.
+:::
+
+::: {.theorem #thm-repeated-two-pulse-horizons title="Agreement and the Range Across Repetition Counts" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.phase_amplitude_eq_one_iff D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.rational_agreement_horizons D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.rational_maximal_chord_range D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_agreement_iff D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_maximal_chord_closure D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseOrder.irrational_maximal_chord_attainment"}
+The outputs coincide for every input after $n$ rounds exactly when $\tau_n\in\{0,1\}$. If $\gamma=0$, this holds for every $n$, so the first positive coincidence occurs at one round. When $0<\gamma<1$, it holds exactly when $n\theta$ is an integer multiple of $\pi$. At $\gamma=1$ it holds when $n\theta$ is an integer multiple of $\pi/2$. At unit amplitude the imaginary directions of the two single-round lifts are opposite. For the pulse lifts this occurs exactly when both pulses are half-turns and the two axes are nonparallel.
+
+If $\theta/\pi=p/q$ in lowest terms, the exact values of $F_n$ are obtained by substituting $\gamma\sin^2(j\pi/q)$ for $\tau_n$ with $j=0,\ldots,q-1$. Multiplication by $p$ permutes these residues. For $\gamma>0$, the first positive coincidence occurs at $q$ when $\gamma<1$ and at $q/\gcd(q,2)$ when $\gamma=1$.
+
+If $\theta/\pi$ is irrational, the phases are dense modulo $\pi$. Continuity gives the whole interval $[0,16m(1-m)]$ as the closure of the squared chord maxima, with $m=\min(\gamma,1/2)$. When $\gamma>0$, every positive round count gives a nonzero maximum. For $0<\gamma\le1/2$ the upper endpoint would require $\sin^2(n\theta)=1$, which would make $\theta/\pi$ rational. For $1/2<\gamma<1$ the upper endpoint occurs precisely at $\sin^2(n\theta)=1/(2\gamma)$, at most once. When $\gamma=1$, the equality would force $n\theta$ to be an odd multiple of $\pi/4$, so the endpoint is unattained.
+:::
+
+::: proof
+The half-turn condition follows from the geometry. The sum of the imaginary parts is twice
+$$
+\cos(\beta/2)\sin(\alpha/2)\vv{u}+\cos(\alpha/2)\sin(\beta/2)\vv{v}.
+$$
+At $\gamma=1$ both sine factors are nonzero and the axes are linearly independent, so both cosine factors must vanish.
+
+The chord formula vanishes at $\tau_n=0$ or $1$. For positive amplitude, the first root is a multiple of $\pi$ in the phase $n\theta$. The second root occurs at unit amplitude and an odd multiple of $\pi/2$. For a reduced rational phase the rotation visits the entire denominator grid. For an irrational phase the continuous function $\sin^2$ sends the dense orbit to a dense subset of $[0,1]$. The parabola $16\tau(1-\tau)$ has its unique maximum on $[0,\gamma]$ at $m$. At positive amplitude an endpoint equality at two distinct counts would force their sum or difference times $\theta$ to be a multiple of $\pi$.
+:::
+
+The chapter’s perpendicular quarter-turns give $a=1/2$ and $\gamma=1/3$. Their largest squared chords repeat as $0,3,3$, beginning with zero rounds. For a shorter coincidence relative to the denominator, take pulse areas $\alpha=\beta=\pi$ and axes with $\vv{u}\cdot\vv{v}=-1/\sqrt2$. Then $\theta=\pi/4$ and $\gamma=1$. One round gives squared separation $4$ at a maximizing probe. After two rounds the lifts are opposite and the outputs agree at every probe.
+
+When the repetition count is unknown, the probe can still be chosen in advance. Write $P=a+\vv{p}$ and $Q=a+\vv{q}$, where $\vv{p},\vv{q}$ are their imaginary parts. Equality at each round imposes an orthogonality condition through the origin. Taken together, these conditions determine when one probe is optimal at every round.
+
+::: {.theorem #thm-repeated-two-pulse-common-probe title="Two Rounds Determine the Common Optimal Probes" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_iff D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.common_probe_classification"}
+A unit pure probe attains the maximum chord at every repetition count exactly when it does so after both one and two rounds. Equivalently, it is perpendicular to both $a(\vv{q}-\vv{p})$ and $\vv{p}\times\vv{q}$.
+
+If $\vv{p}=\vv{q}$, or if $a=0$ and $\vv{p}=-\vv{q}$, every unit probe qualifies. In the remaining cases with $a=0$ or $\vv{p}\times\vv{q}=0$, the probes form the great circle perpendicular to the first-round normal, and the first round suffices. If both $a$ and $\vv{p}\times\vv{q}$ are nonzero, the only probes are the two opposite directions along $\vv{p}+\vv{q}$. Each single round admits additional probes.
+:::
+
+::: {.proof #pf-repeated-two-pulse-common-probe}
+Write the two lift powers as $c_n+s_n\vv{p}$ and $c_n+s_n\vv{q}$. The imaginary part of their relative lift is $c_ns_n(\vv{q}-\vv{p})-s_n^2(\vv{p}\times\vv{q})$. Subtracting $4a^2$ times the first-round normal from the second gives $-2a(\vv{q}-\vv{p})$. The first-round normal then recovers the cross-product condition. The imaginary parts have equal length, so their sum is perpendicular to both their difference and their cross product. The full proof is checked by the Lean kernel.
+:::
+
+::: {.theorem #thm-repeated-two-pulse-universal-rounds title="The Unique Pair of Rounds That Works for Every Pulse Pair" lean="D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.universally_certifying_pair_iff"}
+Choose two nonnegative integer repetition counts $m<n$. The implication from optimality at both chosen counts to optimality at every count holds for all pulse pairs and unit pure probes if and only if $m=1$ and $n=2$.
+:::
+
+::: {.proof #pf-repeated-two-pulse-universal-rounds}
+When $a$ and $\vv{p}\times\vv{q}$ are nonzero, the [two-round criterion](lean:D5/S3/Quantum/Dynamics/PulseControl/RepeatedTwoPulseCommonProbe.pair_certifies_iff) gives both constraints exactly when the imaginary parts of $P^m$, $P^n$ and $P^{n-m}$ are all nonzero. For any $n\ge3$, orthogonal axes with equal pulse areas can give $a=\cos(\pi/n)$ while keeping the constraints independent. Then $P^n=-1$ and every probe is optimal at round $n$. Every probe is also optimal at round zero. The full proof is checked by the Lean kernel.
+:::
+
+For this section’s perpendicular quarter-turns, the two common probes can therefore be chosen in advance. Their directions are $\pm(\vv{e}_1+\vv{e}_2)/\sqrt{2}$.
+
 In the Lean module `OrderedThreePulseTrace`, for a finite decidable index type $I$, a complex matrix $X \in M_I(\mathbb{C})$, and real parameter $s \in \mathbb{R}$, define the integrated kernel
 
 $$

@@ -97,9 +97,9 @@ section: "Part I · theorems"
 ---
 
 <div class="body">
-  <p class="kicker">Theorem 2.4 · Theorem 3.3</p>
+  <p class="kicker">Theorem 2.8 · Theorem 3.3</p>
   <h2 class="t">The Born weight is a <em>squared overlap</em>; unread fixed points are <em>block-diagonal</em></h2>
-<TheoremCard class="compact mt-s" label="Theorem 2.4" title="Squared-modulus reduction of record weights" gid="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction" cite="thm-born-modulus-square">
+<TheoremCard class="compact mt-s" label="Theorem 2.8" title="Squared-modulus reduction of record weights" gid="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction" cite="thm-born-modulus-square">
 
 Let $\phi, \psi \in \mathbb{C}^n$. If $P_k = \lvert\phi\rangle\langle\phi\rvert$ and $\rho = \lvert\psi\rangle\langle\psi\rvert$, the record weight of that branch is $\operatorname{recordWeight}(P, \rho, k) = \lvert\langle\phi\mid\psi\rangle\rvert^2$.
 
@@ -246,14 +246,14 @@ section: "Part III · theorems"
 ---
 
 <div class="body">
-  <p class="kicker">Theorem 9.2 · Theorem 10.7</p>
+  <p class="kicker">Theorem 9.2 · Theorem 10.12</p>
   <h2 class="t">Two axes reach every rotation; the Gram matrix <em>fixes all relative geometry</em></h2>
 <TheoremCard class="compact mt-s" label="Theorem 9.2" title="Finite rotation words from two noncollinear axes" gid="D5/S3/Geometry/TwoAxisFiniteRotation.two_axis_finite_word" cite="thm-two-axis-finite-word">
 
 Let $a, b \in \mathbb{R}^3$ satisfy $\langle a, b\rangle^2 < \lVert a\rVert^2 \lVert b\rVert^2$. Then every orthogonal map $R$ of determinant $1$ is the product of a finite word of rotations about the axes $a$ and $b$.
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="Theorem 10.7" title="Ambient unitary reconstruction from equal complex Gram matrices" gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" cite="thm-gram-unitary-reconstruction">
+<TheoremCard class="compact mt-s" label="Theorem 10.12" title="Ambient unitary reconstruction from equal complex Gram matrices" gid="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq" cite="thm-gram-unitary-reconstruction">
 
 For complex matrices $A, B \in M_{m\times n}(\mathbb{C})$, if $B^*B = A^*A$, there is a unitary $U$ with $B = UA$.
 
@@ -320,14 +320,13 @@ section: "Part IV · theorems"
 ---
 
 <div class="body">
-  <p class="kicker">Theorem 13.11 · Corollary 13.9</p>
   <h2 class="t">Classical models cap at <em>2</em>, the CHSH operator at <em>2√2</em></h2>
-<TheoremCard class="compact mt-s" label="Theorem 13.13" title="The CHSH bound of finite deterministic fiber models is exactly 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
+<TheoremCard class="compact mt-s" label="Theorem 13.25" title="The CHSH bound of finite deterministic fiber models is exactly 2" gid="D5/S3/QuantumBounds/ClassicalFiberBound.classical_chsh_bound_is_exact" cite="thm-classical-chsh-bound-exact">
 
 For a nonnegative normalized weight $\mu$ on a finite fiber, every deterministic fiber model has $\lvert\operatorname{classicalCHSH}(\mu, \mathrm{model})\rvert \le 2$, and $2$ is the greatest of these values.
 
 </TheoremCard>
-<TheoremCard class="compact mt-s" label="Corollary 13.11" title="The fixed two-qubit CHSH operator has maximum expectation 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
+<TheoremCard class="compact mt-s" label="Corollary 13.23" title="The fixed two-qubit CHSH operator has maximum expectation 2√2" gid="D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest" cite="cor-fixed-chsh-tsirelson">
 
 Over all two-qubit states $\rho$, the values of $\operatorname{Re}\operatorname{Tr}(\rho \cdot \mathrm{chshOperator})$ have greatest element $2\sqrt2$: some state attains it, none exceeds it.
 
@@ -424,7 +423,7 @@ section: "Part V · warrant"
       <p>The entanglement entropy of a boundary region is the area of a minimal bulk surface over <Tex t="4G_N" />. The book proves only the discrete width-three max-flow min-cut; the continuum formula and its scope are cited.</p>
     </div>
     <div>
-      <TheoremCard class="compact" label="Conjecture 20.7" title="Complexity equals volume" status="open" cite="conj-complexity-equals-volume">
+      <TheoremCard class="compact" label="Conjecture 20.8" title="Complexity equals volume" status="open" cite="conj-complexity-equals-volume">
         <p>The circuit complexity of the boundary state at time <Tex t="t" /> is proportional to the renormalized volume of the maximal spacelike slice anchored at that time.</p>
       </TheoremCard>
       <p class="lead mt-s">The same chapter states two more open conjectures, <span class="hl-warn">ER=EPR</span> and <span class="hl-warn">P≠NP</span>, neither with a Lean reference.</p>

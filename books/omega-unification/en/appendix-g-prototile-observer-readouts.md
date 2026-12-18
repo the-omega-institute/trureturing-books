@@ -49,9 +49,9 @@ For example, $[1:0]\to[1:1]\to[0:1]$. With a positive lift and short-arc interpo
 
 <a id="mirror-arc-qomega-native-half-gap"></a>
 
-A §38.18 word acts as $H(x)=u x\bar v$ with both factors among the $24$ Hurwitz units. The gates preserve norms. For a rational input the fidelity is the square of the rational number $x^\top Hx/(x^\top x)$ and cannot attain $1/2$. The chapter's half share in each coordinate plane is a separate reading. Even the weaker requirement that $H^2x$ be orthogonal to every starting $x$ forces $H^2$ to be skew by polarization, hence $H^4=-I$. The orders of both factors divide $12$, giving $H^{12}=I$ and contradicting that requirement.
+A §38.18 word acts as $H(x)=u x\bar v$ with both factors among the $24$ Hurwitz units. The gates preserve norms. For a rational input the fidelity is the square of the rational number $x^\top Hx/(x^\top x)$ and cannot attain $1/2$. The chapter's half share in each coordinate plane is a separate reading. Even the weaker requirement that $H^2x$ be orthogonal to every starting $x$ forces $H^2$ to be skew by polarization, hence $H^4=-I$. The orders of both factors divide $12$, giving $H^{12}=I$ and contradicting that requirement. [Lean verification of the twelfth iterate](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_word_twelfth) · [Lean verification of the second-iterate obstruction](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_word_second_nonorthogonal)
 
-For a fixed word, measure error by the supremum over rational inputs of the absolute deviation from half fidelity. The smallest such error is $1/4$. At input $1$ the output is a Hurwitz unit, with fidelity $0,1/4$ or $1$. One-sided multiplication by a unit with scalar part $\pm1/2$ gives constant fidelity $1/4$. If the two scalar parts are $\alpha,\beta$, the signed overlap on the real unit sphere ranges over the interval centered at $\alpha\beta$ with half-width $\sqrt{(1-\alpha^2)(1-\beta^2)}$. When both factors are noncentral the interval includes zero. Density of rational rays then gives supremal error $1/2$. The $32$ optimal signed operators each take exactly two native instructions. Identifying overall signs leaves $16$ projective operators. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407651273)
+For a fixed word, measure error by the supremum over rational inputs of the absolute deviation from half fidelity. The smallest such error is $1/4$. At input $1$ the output is a Hurwitz unit, with fidelity $0,1/4$ or $1$. One-sided multiplication by a unit with scalar part $\pm1/2$ gives constant fidelity $1/4$. If the two scalar parts are $\alpha,\beta$, the signed overlap on the real unit sphere ranges over the interval centered at $\alpha\beta$ with half-width $\sqrt{(1-\alpha^2)(1-\beta^2)}$. When both factors are noncentral the interval includes zero. Density of rational rays then gives supremal error $1/2$. The $32$ optimal signed operators each take exactly two native instructions. Identifying overall signs leaves $16$ projective operators. [Derivation and replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7407651273) [Lean verification of the optimum](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.native_minimax) · [Lean verification of the signed overlap interval](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzRealOverlap.signed_overlap_interval) · [Lean classification of the optimal operators](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.optimal_native_operators) · [Lean verification of their shortest words](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.optimal_native_length_two) · [Lean verification of the projective classes](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.projective_operator_iff) [Noncentral supremum](lean:D5/S3/Quantum/AURICOmega/Hurwitz/NativeHurwitzMinimax.noncentral_error_isLUB)
 
 <a id="mirror-arc-qomega-real-clock-twist"></a>
 
@@ -367,6 +367,125 @@ With a final-frame pointer, apply an additional phase $e^{i\theta}$ to the words
 Two addresses $g,h$ give the same reading precisely when $\bar h g$ commutes with $n$. All 64 output rotors are projectively distinct at this preparation. Each pair thus contributes one exceptional pole line $\mathbb R\,\operatorname{Im}(\bar h g)$.
 
 `CERT` For this rational preparation, reducing integer coordinates for all 2016 address pairs gives 367 exceptional pole lines. On 272 of them the instrument distinguishes 60 outputs, on 88 it distinguishes 56, and on seven it distinguishes 32. Along $(1,1,0)$ every row and every column resolves its own eight addresses, yet eight pairs remain ambiguous when both labels are hidden. Along $(1,2,0)$ all 64 addresses are distinguishable in one reading. Their minimum squared chord distance on the unit sphere is $2/375$. Coupling such records to proper time or gravity requires a separate dynamical law. [Exact replay](https://github.com/the-omega-institute/trureturing-books/issues/6142#issuecomment-7397249297)
+
+**How far apart can two rotors be if their oriented Hopf readings are close?** `MODEL / ARGUED` At the pole $p=(i+2j)/\sqrt5$ just used, the rational unit rotors $1$ and $(2+i+2j)/3$ both commute with $p$, so both readings are $p$. A different pole can distinguish every rational unit rotor up to sign. Even then, a single pole admits a pair at maximum distance within any positive tolerance. The distance between states tends uniformly to zero with the discrepancy between readings exactly when at least two poles are nonparallel.
+
+Take $Q=S^3\cap\mathbb Q^4$ and identify just $q$ and $-q$. Let $P=(p_1,\ldots,p_m)$ be any finite list with $m\ge1$. Each pole is a real unit vector in three dimensions, viewed as a pure imaginary quaternion. Record $\Phi_P(q)=(q p_j\bar q)_{j=1}^m$, retaining the sign of each vector. With Euclidean norms, define for $q,r\in Q$ and real $\varepsilon\ge0$
+
+$$
+\begin{aligned}
+d(q,r)&=\min\{\|q-r\|,\|q+r\|\},\\
+\delta_P(q,r)^2&=\sum_{j=1}^m\|q p_j\bar q-r p_j\bar r\|^2,\\
+\omega_P(\varepsilon)&=\sup\{d(q,r)\mid q,r\in Q,\ \delta_P(q,r)\le\varepsilon\}.
+\end{aligned}
+$$
+
+Here $\delta_P\ge0$. Each channel counts with unit weight, including each occurrence of repeated or antipodal poles. The ambiguity modulus $\omega_P$ compares two readings from $Q$. It gives no estimator for arbitrary noisy reports.
+
+Project the imaginary part of the relative rotor onto the plane perpendicular to each pole. Twice the length of this projection gives the chord length in that channel. Put $A=\sum_{j=1}^m(I_3-p_jp_j^\top)$, let $\lambda$ be its least eigenvalue with eigenspace $E$, and write $K=\ker A$. Set $\tau=2\sqrt\lambda$ and $D(t)=\sqrt{2-2\sqrt{1-t^2}}$ for $0\le t\le1$. The exact modulus is
+
+$$
+\omega_P(\varepsilon)=
+\begin{cases}
+0 & \varepsilon=0,\ K\cap\mathbb Q^3=\{0\},\\
+\sqrt2 & \varepsilon=0,\ K\cap\mathbb Q^3\ne\{0\},\\
+D(\varepsilon/\tau) & 0<\varepsilon\le\tau,\\
+\sqrt2 & \varepsilon>\tau.
+\end{cases}
+$$
+
+The third case is empty when $\tau=0$. Whether the supremum is attained depends on which directions admit rational vectors of the required length.
+
+**Both distances from one relative rotor.** In the notation of *Omega Math* §§3.2 and 5.3, a nonzero rational quaternion $b$ acts by $\operatorname{Ad}(b)x=bx\bar b/N(b)$, where $N(b)=b\bar b=\|b\|^2$. The quotient of two representatives of the same action commutes with $i,j,k$. Its imaginary part therefore vanishes, so it is a nonzero rational scalar. Scaling $b$ to unit length requires the factor $\pm1/\sqrt{N(b)}$. The two lifts $\pm b/\sqrt{N(b)}$ belong to $Q$ precisely when $N(b)$ is a rational square. For example, $N(1+i)=2$ excludes that ray from $Q/\{\pm1\}$.
+
+Hamilton multiplication gives $N(xy)=xy\bar y\bar x=N(x)N(y)$ even over the reals. Multiplication by a unit thus preserves distances. Products and conjugation also preserve rationality. Fix any $r\in Q$ and write $h=\bar r q=a+v\in Q$ with scalar part $a$ and imaginary part $v$. Conversely every $h\in Q$ gives $q=rh\in Q$. Since $a=\langle r,q\rangle$ and $a^2+\|v\|^2=1$, we have $d^2=2-2|a|$, or $d=D(\|v\|)$. Changing the sign of one lift reverses the sign of $h$.
+
+Conjugate the difference of readings by $\bar r$ and multiply on the right by $h$. For pure imaginary vectors $xy=-x\cdot y+x\times y$, giving
+
+$$
+\begin{aligned}
+\|q p_j\bar q-r p_j\bar r\|&=\|h p_j-p_j h\|=2\|v\times p_j\|,\\
+\delta_P^2&=4v^\top A v\ge \tau^2\|v\|^2.
+\end{aligned}
+$$
+
+Indeed $x^\top A x=\sum_j\|x\times p_j\|^2$, so $A$ is positive semidefinite and $K=\bigcap_j\mathbb R p_j$. In an orthonormal eigenbasis of the real symmetric matrix $A$, the quadratic form weights the squared coordinates by the corresponding eigenvalues. Thus equality holds exactly for $v\in E$, even when the least eigenvalue is repeated. In particular $\lambda=0$ precisely when all poles lie on one line, as happens for a single pole.
+
+This recovers the [two-probe reconstruction of C.7.2](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-rational-quarter-turn-parity). Conjugation by a unit preserves products and hence cross products. The images of two nonparallel poles determine the image of their cross product and hence the rotation on a basis. For exactly two poles put $z=p_1\cdot p_2$. If they are nonparallel, $p_1\pm p_2$ are eigenvectors of $2I_3-A$ with eigenvalues $1\pm z$, respectively, and the common normal has eigenvalue $0$. Thus $\lambda=1-|z|$, which also holds for parallel poles.
+
+**Fibers at zero tolerance.** The rotors with the same reading as $r$ are exactly $rh$ with $h=a+v\in Q$ and $v\in K$. On the real unit sphere, if $K$ is a line, the relative rotors form a whole circle. A pure imaginary unit on the line attains the diameter $\sqrt2$. On $Q$, if $K\cap\mathbb Q^3=\{0\}$, just $\pm r$ remain and the maximum distance is zero. For example, on the line of the single pole $(1,\sqrt2,0)/\sqrt3$ every nonzero vector has an irrational ratio of second to first coordinate.
+
+If $K$ contains a nonzero rational vector, clear denominators to write $K=\mathbb R b$ with $b$ a nonzero integer vector. Put $B=\|b\|^2$. Comparing one nonzero coordinate of $b$ gives $v=c b$ with $c\in\mathbb Q$. The following parametrization gives every rational solution of $a^2+Bc^2=1$ except $h=-1$, as substitution and the inverse $u=c/(1+a)$ show.
+
+$$
+h(u)=\frac{1-Bu^2+2u b}{1+Bu^2},\qquad u\in\mathbb Q.
+$$
+
+As $u$ tends through rational values to $1/\sqrt B$, we have $a\to0$ and the distance tends to $\sqrt2$ while the readings agree exactly. Attaining the diameter is equivalent to $a=0$, hence to $v=\pm b/\sqrt B$. This is possible exactly for square $B$, since a rational square root of an integer has denominator one in lowest terms.
+
+**Approximating within a positive tolerance.** Rational points are dense in $S^k$ for $k=2,3$. Consider the map
+
+$$
+x\longmapsto \frac{(1-\|x\|^2,2x)}{1+\|x\|^2},\qquad x\in\mathbb R^k.
+$$
+
+The identity $(1-z)^2+4z=(1+z)^2$ with $z=\|x\|^2$ puts the image on the unit sphere, and rational parameters give rational points. Apart from $(-1,0)$, itself rational, each $(s,y)$ has preimage $y/(1+s)$. Approximate that preimage coordinatewise by rationals and use continuity of the map.
+
+Choose a real unit vector $e$ in $E$. For $0<\varepsilon\le\tau$ put $t=\varepsilon/\tau$. The bound $\delta_P\ge\tau\|v\|$ gives $\|v\|\le t$, so $d\le D(t)$ by strict increase of $D$. The real rotor $\sqrt{1-t^2}+te$ attains this bound.
+
+To stay within tolerance, first take $t_n=(1-1/n)t$ for $n\ge2$. The real rotor $\sqrt{1-t_n^2}+t_ne$ gives discrepancy $\tau t_n<\varepsilon$. Since the squared discrepancy is a continuous quadratic form, we can choose $h_n\in Q$ within $1/n$ of each such rotor while keeping the strict inequality. Then $d(rh_n,r)\to D(t)$ even at the endpoint $t=1$.
+
+For $\varepsilon>\tau$, including the case $\lambda=0$, choose a rational unit vector $v$ on $S^2$ sufficiently close to $e$, since $4e^\top A e=4\lambda<\varepsilon^2$. Taking $h=v$ attains the diameter. Conversely the diameter requires $a=0$, so the maximizers are exactly the rational unit vectors $v$ with $4v^\top A v\le\varepsilon^2$.
+
+**When is the bound attained at or below the positive threshold?** Suppose $0<\varepsilon\le\tau$ and $t=\varepsilon/\tau$. To attain $d=D(t)$ we need $\|v\|=t$. Then $\varepsilon\ge\delta_P\ge\tau t=\varepsilon$ forces $v\in E$. Conversely each such $v$ together with $a=\pm\sqrt{1-t^2}$ gives a real maximizer. On $Q$ the necessary and sufficient conditions are
+
+$$
+\sqrt{1-t^2}\in\mathbb Q,\qquad
+t^2=\left\|\sum_{\ell=1}^k c_\ell b_\ell\right\|^2,\quad c_\ell\in\mathbb Q,
+$$
+
+where $b_1,\ldots,b_k$ is any basis of $E\cap\mathbb Q^3$ over the rationals. Every rational maximizer has its $v$ in this span, and conversely we can take $v=\sum_\ell c_\ell b_\ell$. For $k=0$ the supremum is only approached. For $k=1$ the length condition says that $t^2/\|b_1\|^2$ is a rational square. At $\varepsilon=\tau$ the criterion reduces to the existence of a rational unit vector in $E$.
+
+Even when the least eigenspace is the whole space, the length condition matters. Take the three coordinate unit vectors as poles, so $A=2I_3$. At $\varepsilon=\sqrt{30}/2$ we have $t^2=15/16$ and the required $|a|=1/4$ is rational. If a suitable rational $v$ existed, writing $4v$ as $(X,Y,Z)/H$ with a common denominator would give $X^2+Y^2+Z^2=15H^2$. For even $H$, reduction modulo $4$ forces all three numerators to be even. Divide all four integers by two until $H$ is odd. The right side is now $7$ modulo $8$, but the square residues modulo $8$ are $0,1,4$, and no three of them sum to $7$ in that modulus.
+
+**A finite test for the length.** Given this basis and the scalar condition, we know that $t^2$ is rational. We assume no procedure for finding all rational relations in arbitrary real input. For $k>0$, orthogonalize the basis by Gram–Schmidt. The projection coefficients are rational, being ratios of inner products to squared lengths. Leave the orthogonal vectors unnormalized. The squared length is then a sum of squared coordinates weighted by the squared lengths of these vectors. Write the coordinates as $x/H$ and multiply the weights and $t^2$ by a common denominator to obtain
+
+$$
+x^\top Lx=B_0 H^2,\qquad x\in\mathbb Z^k,\quad H\in\mathbb Z_{>0},
+$$
+
+where $L$ is a positive definite diagonal integer matrix and $B_0$ is a positive integer. Choose a positive integer $M$ with $M^2>\operatorname{tr} L$. If a solution exists, the least $H$ is at most $M^k$, and the equation then bounds every numerator.
+
+Suppose the least $H$ were larger. Place the coordinatewise fractional parts of $jx/H$ for $0\le j\le M^k$ in the $M^k$ half-open cubes of side $1/M$ partitioning the unit cube. Two fall in the same cube. Subtraction gives an integer $1\le d_0\le M^k<H$ and $y\in\mathbb Z^k$ such that each coordinate of $z=y-d_0x/H$ has magnitude less than $1/M$. If $z=0$, the pair $(y,d_0)$ already lowers the denominator. Otherwise $0<z^\top Lz<\operatorname{tr}(L)/M^2<1$.
+
+Write $C=\operatorname{diag}(L,-B_0)$, $F(X)=X^\top CX$, $X=(x,H)$ and $Y=(y,d_0)$. Put $W=F(Y)X-2(X^\top CY)Y$. Expansion gives $F(W)=F(Y)^2 F(X)=0$. The last coordinate of the integer vector $W$ is
+
+$$
+HF(Y)-2d_0 X^\top CY=H z^\top Lz,
+$$
+
+using $x^\top Lx=B_0 H^2$. It lies strictly between $0$ and $H$, contradicting minimality.
+
+**The boundary of stability.** If $\lambda=0$, every $\varepsilon>0$ allows the diameter at any fixed $r$. In particular, if the common line has no nonzero rational direction, taking $\varepsilon=1/n$ shows that the exact inverse on the image, though well defined up to sign, is discontinuous everywhere.
+
+For $\lambda>0$, rationalizing gives $D(t)/t=\sqrt{2/(1+\sqrt{1-t^2})}$ for $t>0$, hence
+
+$$
+\lim_{\varepsilon\downarrow0}\frac{\omega_P(\varepsilon)}{\varepsilon}
+=\frac{1}{2\sqrt\lambda}.
+$$
+
+The sharp global constant follows from $\|v\|^2=(1-|a|)(1+|a|)$, since
+
+$$
+\delta_P^2\ge 2\lambda(1+|a|)d^2\ge 2\lambda d^2.
+$$
+
+For $d>0$, equality in $d\le\delta_P/\sqrt{2\lambda}$ holds precisely when $h$ is a pure imaginary rational unit in $E$. Taking pure imaginary rational units tending to a real unit vector of $E$ gives $d=\sqrt2$ and $\delta_P\to\tau$, so the constant cannot be improved even when equality is impossible.
+
+**Returning to the calibrated pole.** The $64$ representatives $g$ above have $N(g)=30$ because both gate factors are units. Their rays have no rational unit lifts. Yet fixing one representative $f$ gives $\bar f g/30\in Q$. This rotates all readings by the same $\operatorname{Ad}(\bar f)$, so this finite set of rational units retains the minimum squared chord distance $2/375$ reported by `CERT`. On all of $Q$ with just $p=(i+2j)/\sqrt5$, we have $B=5$, so the zero-tolerance supremum is $\sqrt2$ and is unattained.
+
+Now take $P=(p,p,e_3)$ with $e_3=(0,0,1)$. The matrix $A=3I_3-2pp^\top-e_3e_3^\top$ has eigenvalues $1,2,3$ along $p,e_3,p\times e_3$, respectively. Thus $\tau=2$ and $E=\mathbb R p$. At $\varepsilon=2\sqrt5/3$ the opening example $h=(2+i+2j)/3$ attains the bound with irrational length $\|v\|=\sqrt5/3$. At $\varepsilon=2$ the diameter is only approached, since that line contains no rational unit vector. So far we have identified opposite rotors. Identifying opposite output vectors as well changes the criterion for equal readings.
 
 <a id="mirror-arc-qomega-bilateral-ray-readout"></a>
 
