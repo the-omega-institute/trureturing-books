@@ -239,3 +239,5 @@ $$
 $$
 
 这没有假定不可约 Artin 因子的全纯性。$K$ 是两个 Hecke 函数的乘积，不是单个线性角色的 Hecke 函数；这里也没有导子或运行时间的比较。当 $k=\mathbb Q$ 时，冻结的 [经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供基域输入。$F$ 的正规闭包为 $M$，因为单群 $A_5$ 中 $C_5$ 的核交平凡；所以“在十二次域上循环”不把这两个新输入变成有理 Dirichlet 家族。$U,V$ 的零点控制仍为 `OPEN`；一般 Dedekind、Hecke、Artin GRH、临界线上的 Artin 极点、零点单重性与独立完整的人类 RH 证明仍各有其边界。
+
+[I.2.5](appendix-i-a5-orders-and-pick-tests.md) 给出锐利的阶数范围，以及精确与带噪的极点检验。
