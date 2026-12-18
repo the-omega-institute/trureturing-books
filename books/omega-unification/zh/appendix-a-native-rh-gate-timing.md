@@ -167,7 +167,14 @@ $$
 
 分部积分采用严格下端点，即使 $G$ 是零点纵坐标，$W_s(G)$ 也排除该处质量。Brent、Platt 和 Trudgian 的定理 1 与引理 3 采用端点半权重。参考律的尾矩渐近式由无条件计数推出。下面的恢复率还取决于可行律的权重约束与存活误差。 [Brent、Platt 与 Trudgian，定理 1、引理 3](https://arxiv.org/abs/2009.13791v1)
 
-当 $s>2$ 时，把读出截到 $F_s(G)$ 得到上界。用同一纵坐标作耦合，将每条读出律替换为截断律的代价至多为 $q_+\int_{u>G} F_s(u)\,dP_0(u)$。若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。两条律的截断代价具有所求量级。
+当 $s>2$ 时，把读出截到 $R=F_s(G)$。记 $p_1,p_2$ 为两条纵坐标律相对于 $P_0$ 的密度。两条读出律共享参考律 $(F_s)_\#P_0$。由于 $F_s$ 严格递增，读出密度在其像集上等于 $p_j\circ F_s^{-1}$。参考读出的一阶矩有限。共同参考律的截断定理把原距离控制在截断后距离与下列罚项之和以内
+$$
+ \int_{u>G}\! |p_1(u)-p_2(u)|[F_s(u)-F_s(G)]\,dP_0(u)
+ \le (q_+-q_-)\int_{u>G}[F_s(u)-F_s(G)]\,dP_0(u).
+$$
+密度之差体现两条律共有质量的相消。截断定理中积分前的系数能在两点分布及其共同参考律上取到。[共同参考测度下的截断估计](lean:D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference)
+
+若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。共同参考律下的罚项由严格尾矩估计控制在所求量级。
 
 为得下界，沿用上文对 $\eta$ 与 $m$ 的取法，将质量从 $(4G,\infty)$ 上的归一化参考限制移到 $(G,2G]$ 上的归一化参考限制。两段参考质量均为 $\log G/G$ 阶。转移满足权重比例，存活误差为 $O(\log G/G^3)$。对 $u>4G$，纵坐标严格上尾差的绝对值恰为 $\kappa P_0((u,\infty))$，其中 $\kappa=m/P_0((4G,\infty))$ 有与 $G$ 无关的正下界。读出阈值在 $F_s(4G)$ 以上的尾差积分为
 $$
@@ -182,6 +189,34 @@ $$
 这里的扩展距离取所有耦合的绝对距离成本下确界，允许值为无穷。附加项非负且有限。 [有序质量转移的精确成本](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
 
 对充分大的 $G$，$F_s(G^2)\ge 2F_s(4G)$，所以上式中的参考超额矩至少为 $G^2$ 以上严格参考矩的一半。当 $s\le 2$ 时，该矩发散，因而每个耦合的成本都是无穷。当 $s>2$ 时取 $G=\epsilon^{-1/2}$，在充分小的 $\epsilon$ 下满足存活误差容许量。此时 $\log(G^2)=\log(1/\epsilon)$ 给出同阶下界。从参考尾矩和精确转移成本推出这些恢复率所用的截断、比值及渐近估计为书面推导。
+
+#### 固定权重界下的精确常数 {#ou-rh-log-ordinate-sharp-constant}
+
+固定 $s>2$，记 $\mathcal E_s(\epsilon)$ 为上述概率律对在生存函数容差 $\epsilon$ 下的读出 $W_1$ 上确界。令 $L=\log(1/\epsilon)$、$\Delta=q_+-q_-$、$C_s=\Delta 3^{s-2}/(\pi M(s-2))$。当 $\epsilon$ 趋于零时，
+$$
+\mathcal E_s(\epsilon)
+=C_s L^{2-s}+C_s(2-s)L^{1-s}\log L+O(L^{1-s}).
+$$
+余项中的常数可以依赖固定模型参数、权重界和 $F_s$ 的延拓。
+
+上界取 $G=(L/\epsilon)^{1/3}$。以 $v=\sqrt u$ 为变量，截断读出 $F_s(\min(v^2,G))$ 的 Lipschitz 常数为 $O(\sqrt G/(\log G)^s)$。在固定有界区间上使用读出的 Lipschitz 延拓。在高纵坐标区间，截断前的导数绝对值至多为 $2v/(\log(v^2))^s$，此上界在 $\log(v^2)>2s$ 后单调增加。超过 $\sqrt G$ 后函数为常数，故全域仍满足该界。平方根读出的恢复估计给出截断距离上界
+$$
+O\left(\frac{\sqrt G}{(\log G)^s}\epsilon^{1/6}L^{5/6}\right)=O(L^{1-s}).
+$$
+共同参考律的截断界至多再加 $\Delta W_s(G)$。该上界对所有可容许律对统一成立。
+
+下界取 $H=(G,\infty)$ 和 $J=(cG,2cG]$，其中 $0<c<1/2$ 固定。记 $m=P_0(H)$、$n=P_0(J)$、$k=m/n$、$\alpha=1-q_-$、$b_0=q_+-1$。可将 $c$ 取得足够小，使所有充分大的 $G$ 都满足 $kb_0\le\alpha$ 和 $k\alpha\le b_0$。事实上，累积零点计数和参考权重给出 $P_0(H)\le C\log G/G$，以及充分大的 $x$ 上 $P_0((x,2x])\ge c_0\log x/x$，其中 $C,c_0$ 为与 $G$ 无关的正数。取 $x=cG$，最终有 $m/n\le 2Cc/c_0$。
+
+令两条律在 $H$ 上的密度分别为 $q_-$ 和 $q_+$，在 $J$ 上分别为 $1+k\alpha$ 和 $1-kb_0$，其余处均为一。质量平衡保证两条律均为概率律，关于 $k$ 的两条不等式保证所给权重界。它们的差将质量 $\Delta m$ 从 $J$ 的归一化限制迁移至 $H$ 的归一化限制。Lean 构造给出共同部分和等质量的两个剩余部分。 [非对称权重界的达到构造](lean:D5/S3/Geometry/ProbabilityTransport/AsymmetricBandSaturation.asymmetric_band_saturation)
+
+迁移涉及的扇区时间均在 $a$ 与 $w(cG)$ 之间。对任意阈值，生存核在此区间的取值幅度至多为 $(w(cG)-a)/a$。因而生存函数之差为 $O(mG^{-2})=O(\log G/G^3)$。取 $G=K(L/\epsilon)^{1/3}$，其中固定的 $K$ 足够大，即可保证差至多为 $\epsilon$。读出保留两区间的次序。在 $F_s(G)$ 处应用有序质量迁移的精确代价，得到读出距离下界
+$$
+\Delta\int_H [F_s(u)-F_s(G)]\,dP_0(u)
+=\Delta W_s(G)-O((\log G)^{1-s}),
+$$
+其中 $m F_s(G)=O((\log G)^{1-s})$。较低区间产生的另一项为非负。 [有序质量迁移的精确代价](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
+
+两处所取的 $G$ 均满足 $\log G=(L+\log L)/3+O(1)$。严格参考尾矩给出 $W_s(G)=(\log G)^{2-s}/(\pi M(s-2))+O(L^{1-s})$。展开首项幂即得到所示两个系数。余项界留下 $L^{1-s}$ 的系数待定。Lean 核验了参考尾矩估计、截断不等式、概率律构造和有序迁移恒等式。匹配的截断尺度和上确界展开由上述书面推导给出。
 
 ### 每次用一个时间戳估计坐标曲率
 

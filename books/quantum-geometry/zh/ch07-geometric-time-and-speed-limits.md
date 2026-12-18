@@ -15,6 +15,8 @@
 1. **量子时间是二向量有向面积**：连续幺正演化 $U(t) = \exp\bigl((-it/\hbar)H_{\mathrm{op}}\bigr)$ 的无穷小生成元 $G = -(i/\hbar)H_{\mathrm{op}}$ 必为**反自伴算子**（$G^* = -G$），哈密顿量 $H_{\mathrm{op}} = i\hbar G$ 所度量的，恰恰是量子态在单位时间内扫过的**二向量旋转面积率**；
 2. **经典时间是一维幂等投影线**：只有当观察者用幂等投影尺 $P^2 = P$ 去拦截这片旋转面积、每一次翻越 $90^\circ$ 正交墙（$\langle m_0, m_1\rangle = 0$）落下一枚不可混淆的离散记录时，连续扫掠的二维量子面积才被切分成了“滴答、滴答”的一维经典时间刻度！（这两句是本书的读法，不是某条 Lean 定理的结论；下文的记录时间下界也以两条位移界为前提。）
 
+当多条记录从同一个锚态出发时，它们的夹角预算还必须共同满足一个标量判据，见[第 7.2 节](#sec-quantum-speed-limit)。
+
 ::: {.figure src="ch07-overview"}
 **图 7。** 本章地图：第 I 栏，琥珀色的箭头从 $m_0$ 转到与它垂直的 $m_1$，扫过一块品红的四分之一圆，两个端点是两声滴答；第 II 栏，横轴是转角 $\omega t$，灰色虚线是不看时留在 $\lvert 0\rangle$ 的概率，青色的线是测 $4$ 次时的概率，到 $180^\circ$ 还剩 $0.531$；第 III 栏，记账余量 $D_{\mathrm{freeze}} = \Delta E_{\mathrm{pass}} - \Delta S/\beta$ 随逆温度 $\beta$ 变化，在 $\beta_c$ 左边是品红的负余量，右边是青色的正余量。
 :::
@@ -217,6 +219,34 @@ $$
 **不等权叠加：到不了墙。** 权重角 $\alpha = 30^\circ$：左边长 $0.75$、短 $0.25$ 的两支青色箭头怎么转也抵消不完，琥珀色的点离品红的圆心最近 $0.5 = \lvert\cos 2\alpha\rvert$；右边夹角最多升到 $2\alpha = 60^\circ$，碰不到品红的墙。
 :::
 
+### 7.2.1 不同角度预算何时能同时满足 {#sec-unequal-record-angle-budgets}
+
+两条记录的三角不等式约束的是一对角度预算。三条两两正交的记录已显示出不同的限制。若锚态在这三个方向上的内积模至少为 $4/5$、$3/5$ 和 $1/5$，三个模的平方和就超过一。任取两条都能满足各自的下界。障碍来自三个投影必须出自同一个单位向量。
+
+::: {.theorem #thm-unequal-record-angle-budgets title="多个记录的角度预算判据" lean="D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.record_overlap_feasibility"}
+设 $n$ 为非负整数，$c_i\in[0,1]$（$1\le i\le n$），且 $0\le\gamma<1$。角度上限 $\alpha_i\in[0,\pi/2]$ 对应的内积模下界为 $c_i=\cos\alpha_i$。记 $d=1-\gamma$，$(x)_+=\max(x,0)$。方程 $dt=\gamma\sum_i(c_i-t)_+$ 在 $[0,1]$ 内有唯一解 $t$。取该截断值，则不等式
+$$
+Q=\frac{1}{d}\sum_i c_i(c_i-t)_+\le1
+$$
+成立，当且仅当在复欧氏空间 $\mathbb C^{\max(1,n)}$ 中存在一个单位锚态 $a$ 和 $n$ 个单位记录态 $m_i$，使得每个 $i$ 都满足 $\lvert\langle a,m_i\rangle\rvert\ge c_i$，且任意 $i\ne j$ 都满足 $\lvert\langle m_i,m_j\rangle\rvert\le\gamma$。记录族为空时，$t=Q=0$，只需在一维空间中选取单位锚态。
+:::
+
+::: proof
+截断方程左边随 $t$ 严格递增，右边不增，两边都连续。在 $0$ 处左边不大于右边，在 $1$ 处左边不小于右边，所以存在唯一截断值。令 $w_i=(c_i-t)_+/d$。把每条记录的相位对齐到锚态，再作实权和 $x=\sum_i w_i m_i$。平方范数的对角项为 $\sum_i w_i^2$，其余项之和至多为 $\gamma\sum_{i\ne j}w_iw_j$。由柯西–施瓦茨不等式得 $Q\le\|x\|$，因而
+$$
+Q^2\le\|x\|^2\le d\sum_i w_i^2+\gamma\Bigl(\sum_i w_i\Bigr)^2
+=\sum_i w_i(dw_i+t)=Q.
+$$
+最后一个等号来自每个正权重都满足 $dw_i+t=c_i$。由于 $Q\ge0$，可得 $Q\le1$。
+
+为实现可行预算，选取 Gram 矩阵为 $dI+\gamma\mathbf{1}\mathbf{1}^{\mathsf T}$ 的记录。在 $m=\max(1,n)$ 维中取 $m_i=\sqrt d\,e_i+\beta\mathbf{1}$，其中 $\beta=(\sqrt{d+m\gamma}-\sqrt d)/m$。此时 $x$ 的平方范数为 $Q$，它与第 $i$ 条记录的内积为 $\max(c_i,t)$。当 $0<Q\le1$ 时，将 $x$ 归一化即可得到满足所有下界的锚态。当 $Q=0$ 时，各下界均为零，任一单位锚态皆可。完整证明由 Lean 内核检查。
+:::
+
+在任意复内积空间中，满足相同内积模约束的单位锚态和单位记录态也必须有 $Q\le1$。取上述截断权重 $w_i$，上式中的二次型等于 $Q$，由[加权重叠界](lean:D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.weighted_record_overlap_bound)可得 $Q^2\le Q$。
+
+若 $\gamma=0$，判据化为正交投影预算 $\sum_i c_i^2\le1$。若 $\gamma=1$，令记录和锚态重合即可满足任意预算。当 $n\ge1$ 且所有 $c_i=c$ 时，判据化为 $n(c^2-\gamma)\le1-\gamma$。只看两条记录也能看到不同预算的效果。取 $\gamma=1/2$ 和 $(c_1,c_2)=(1,0)$，可得 $t=1/2$、$Q=1$。锚态可取第一条记录，它与第二条记录的内积模为 $1/2$。判据中的正部反映了第二条记录可以超过自己的下界。
+
+共同锚态约束了哪些记录构型可以实现。下一节跟踪一个演化中的状态，考察反复测量如何改变它的轨迹。
 
 ## 7.3 量子芝诺效应：被高频“内积丈量”强行冻结的“外积面积演化” {#sec-quantum-zeno-effect}
 

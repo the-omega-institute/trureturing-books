@@ -267,6 +267,8 @@ $$
 
 每个子列都能再取到上述同一极限，故整列依 $\ell^1$ 收敛。乘上有界的 $\tau_s/D$ 再取边缘，也给出全局原始钟下的表与标记律在全变差下的相应收敛。极限表上仍有 $p_\ell>0$，每列归一后的平均时长仍严格为正。它等于 $\log 2$ 恰好要求该列的全部质量都落在 $s=1/2$ 行。乘以时长不改变零格，无须在零格上取条件律。
 
+**若先验也随截断改变。** 上面固定了两个边缘。[高斯约束态一文附录 A.2](appendix-h-native-gauss-finite-energy.md#ou-apph-native-gauss-scaling)允许全支撑的先验序列在 $\ell^1$ 中收敛，要求增益趋于有限值。对 $0<|\gamma_\ell|\le T$ 内的带符号出现项等分质量时，每个固定有限标签集的质量都趋于零，因而没有这样的概率极限。[零点计数的条件列证明](appendix-h-native-zero-counting-limit.md#ou-native-zero-columns)固定 $r$，每次重新缩放，把各列放在同一秩区间上。即使 $T\kappa_T\to\infty$，也能先按秩选出一个重叠值，再只在有正源点质量的行上归一，得到[全程保留同一标记的平稳历史律](appendix-h-native-zero-counting-limit.md#ou-native-zero-history)。
+
 ### 所有正增益下的尾部比较
 
 固定有限正增益，写 $f_\ell(s)=T_\kappa(s,\ell)/p_\ell$。同高给出相同的条件时长律。若 $Y_\ell<Y_j$，则

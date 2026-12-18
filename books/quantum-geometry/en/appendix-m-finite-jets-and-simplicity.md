@@ -246,6 +246,8 @@ $$
 
 This also holds for every $F_n$, however large the inserted $M$. Finitely many shifted-function readings can also be included as extra samples in $W$. Neither the strict Hermite–Biehler inequality nor finite positive definite kernels alone require the unshifted zeros to be simple.
 
+The companion chapter on [Pick matrices and zero localization](appendix-m-pick-localization.md) gives exact finite tests under a complete degree or mass bound and explains what can be inferred from all orders above a known strip.
+
 ## When infinitely many exact readings determine every multiplicity {#sec-appm-infinite-pick-uniqueness}
 
 The finite-sampling obstruction does not imply that infinite sampling also fails. Continue with the paired-product class above, write $a_j=u_j^{-1/2}$, and normalize the two functions being compared by $F(0)=G(0)=1$. Put

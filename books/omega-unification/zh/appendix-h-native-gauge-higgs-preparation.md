@@ -100,6 +100,8 @@ $$
 
 这就是以 $F$ 为权的零倾斜行。反向配对保证平稳。两律忘掉标记后，整个 $(q_i,a_i,q_{i+1})$ 同分布，包括由它决定的半步因子和时长。混合用的是**起点后验** $\pi_q$，每步重抽无条件先验通常会改变它。
 
+**若让零点按出现次数等权，能选定整条历史吗？** 在 $0<|\gamma_\ell|\le T$ 内保留两种符号，按解析重数逐项等分。每次截断都固定 $L$ 及其重叠边缘 $r$，用当次先验和有限正增益 $\kappa_T$ 重新标定共用权。[零点计数极限定理](appendix-h-native-zero-counting-limit.md#thm-ou-apph-native-zero-counting-limit)说明，隐去一次抽取的标记后，平稳历史律弱收敛当且仅当 $T\kappa_T$ 在 $[0,\infty]$ 中收敛。零极限给出这里的诊断律。有限正极限保留每个合法地址，无穷极限下整条路径只用一个重叠值，因而会出现[带符号回返的六环分量](appendix-h-native-zero-counting-limit.md#ou-native-zero-cycle)。三种情形的单边律相同，下面的 $22$ 步制备却能用[第一条键完全对齐的概率](appendix-h-native-zero-counting-limit.md#ou-native-zero-preparation)把它们区分开。
+
 ## H.7.2 一条历史给出六个格点和七条链路 {#sec-ou-apph-native-box}
 
 对实坐标取

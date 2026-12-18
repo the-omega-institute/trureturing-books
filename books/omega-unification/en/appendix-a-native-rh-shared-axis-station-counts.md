@@ -337,3 +337,78 @@ The chosen parity kills constants. The finite Gram construction transfers the re
 Twelve stations attain the same gain. Use two repeated pairs and four singletons in each target row. The six grouped arguments have multidegree $(2,2,2,2,4,4)$. Keep the same two projections, with even parity at the four repeats and odd parity at the eight singletons. The common-direction reference multiplier is $4681/500$. The corrected top tensor again uses the polarized balanced witness plus a sum of three-by-three Gram minor products. The replay gives its coefficients in thousandths. As before, these minors preserve both the planar restriction and the target-block raw values, and inverting the moment map produces the mass-zero functional in the selected parity.
 
 The eight compulsory singleton powers now allow up to eight additional powers. Enumerating their distributions and row splits with the same projection formula gives 111,332 raw representatives. The exact maximum remains $1$ in the target block, and the maximum outside it is $389/875<1/2$. Hence twelve is an upper bound on the minimum station count for attaining the unrestricted gain.
+
+## Symmetric repeated-pair certificates at degree sixteen {#ou-rh-axis-symmetric-station-certificates}
+
+Eight stations suffice to attain the unrestricted degree-sixteen gain $2835/221$. In the eight-station design every station appears twice, with four stations in each target row. The same verification covers the designs with nine through eleven stations. The exact maxima in the table exclude the target block, whose maximum is one. [Unrestricted gain](#ou-rh-axis-balanced-station-minimum) · [Stationwise projection formulas](#ou-rh-axis-thirteen-stations)
+
+| Stations | Repeated pairs by row | Distinct collateral tests | Exact collateral maximum |
+| ---: | :---: | ---: | ---: |
+| 11 | $(3,2)$ | 89,559 | $141021/245000$ |
+| 10 | $(3,3)$ | 192,892 | $2421899/2970000$ |
+| 9 | $(4,3)$ | 103,820 | $1112891/1260000$ |
+| 8 | $(4,4)$ | 32,448 | $36841/40500$ |
+
+### Reduction by station permutations
+
+Keep the constant and degree-two spherical harmonics at each repeated station and the linear harmonics at each singleton. All admissible tests through degree sixteen in the chosen station parity are obtained by distributing the remaining degree budget in steps of two, then distributing each station's powers between the two axes. For $t$ repeated pairs the compulsory singleton powers have total degree $16-2t$. The repeated stations in each target row may be permuted, as may the singletons in each target row. Average the tensor over the permutations of the repeated stations, and polarize the two grouped singleton arguments separately. This leaves the balanced witness invariant and permits sorting each target group's repeated-station assignments by total degree and second-axis degree.
+
+Write an invariant polynomial as a sum of orbit averages of Gram monomials. Its coordinates in this basis are sums of ordinary monomial coefficients over the respective orbits. A product of a three-by-three Gram minor and a Gram monomial of the required residual multidegree vanishes on planar tuples. Averaging this product over the permutations preserves that property. The rational correction in the replay uses only these averaged products.
+
+For each projected term, let $f$ specify which repeated arguments are traced and how the remaining slots split between the raw axes. Its evaluation $E_f$ satisfies
+$$
+E_f\left(\frac{1}{|\Gamma|}\sum_{\gamma\in\Gamma}\gamma m\right)
+=\frac{1}{|\Gamma f|}\sum_{f'\in\Gamma f} E_{f'}(m),
+$$
+where $m$ is a Gram monomial and $\Gamma$ is the group of repeated-station permutations. The equality follows by moving the permutation from the monomial to the trace and row assignment. The number of terms in the orbit is the product, over the two groups, of the multinomial counts for the feature labels. The labels distinguish traces from both row allocations and mixed allocations. This formula evaluates an averaged monomial using a single representative and the exact rational orbit-size factor.
+
+### Exact certificate
+
+Start with the degree-eight/eight polar biform of the balanced witness. Add the correction from the embedded rational list, and subtract the target-block tensor of the common-direction reference. The reference multipliers for the four rows of the table are $-3083/1000$, $7589/1000$, $8671/1000$, and $3281/250$. Treat the difference as the moment tensor of a polynomial signed density in the prescribed harmonic spaces. The moment map in these spaces is invertible on the product of spheres. Add the parity projection of the reference functional back after this step. The resulting top tensor therefore equals the balanced witness plus the planar-vanishing correction.
+
+For each collateral test apply the stationwise projection formulas. The projected norm-square factors trace the relevant arguments. For the remaining factors, expand the Gram monomial using the two raw directions and divide by the row-assignment binomial factors. The dot product of independent uniform raw axes is uniform on $[-1,1]$. Its $j$th power has average $1/(j+1)$ if $j$ is even and zero otherwise. The exact replay computes the contractions, the orbit averages and these integrals over the rationals and verifies the table. In the target block, the planar correction has zero contribution. The prescribed biform has maximum raw absolute value one and attains $2835/221$ on the orthogonal target.
+
+When singletons are present their odd parity gives zero total mass. For eight stations all parities are even, so the constant functional is the full trace of the top tensor. One averaged minor product with nonzero full trace has its coefficient chosen to make that trace exactly zero. The rational replay verifies the trace equality and the raw bounds with this coefficient in place. The finite Gram realization on a small acute cap then turns each functional into a scaled difference of probability laws with the same gain.
+
+### Four uses of one station obstruct equality
+
+The eight-station certificate gives an upper bound on the minimum. There is also a universal lower bound of six stations. At degree sixteen the balanced inverse at each distance from the target has strictly alternating coefficients, all nonzero. The replay verifies these coefficients by direct tilt integration. Equality after normalizing the full raw maximum to one therefore forces every eight-slot row assignment $S$ to have raw value $\sigma(S)=(-1)^{|S\cap J|}$, up to the common sign of the target. Here $J$ is the second target row. Repeated copies of a station in opposite target rows would make two identical raw tests require opposite values. Thus a station can occur in only one target row at equality.
+
+Suppose four labelled slots of one target row are assigned to the same station. Give each balanced assignment weight $\tau_h$ according to the number $h$ of those slots in its second row. In the classes $h\in\{0,4\}$, $h\in\{1,3\}$, and $h=2$, take the respective weights $1/42$, $-1/105$, and $1/140$. For a fixed Wick matching, let $j$ count the edges internal to the four marked slots. The numbers of balanced assignments in the three classes are
+$$
+\begin{array}{c|rrr}
+j& h\in\{0,4\}&h\in\{1,3\}&h=2\\
+0&2&32&36\\
+1&10&40&20\\
+2&30&0&40
+\end{array}
+$$
+Choose four of the eight edges for the second row. Among the eight edges, $j$ contribute two marks each, $4-2j$ contribute one, and $4+j$ contribute zero. The table follows from these counts. Its weighted row sums are zero, zero, and one. When both marked pairs are internal, their inner products equal one and there are three possible matchings of the four marked slots. The weighted balanced raw sum is therefore $3(13)!!/(9!!)^2$ times the single-axis raw moment on the remaining twelve slots.
+
+Under the forced signs, the three signed assignment counts are $(-34,-64,168)$. To compute them choose $h$ of the four marked slots, then choose the remaining locations from the four unmarked slots in that target row and the eight slots in the opposite target row, giving a factor $(-1)^b$ for $b$ choices in the opposite row. Their weighted sum is one. Consequently the degree-twelve raw moment must have magnitude $(9!!)^2/(3(13)!!)=315/143>1$. This contradicts the full raw bound. The same reasoning applies if a station appears more than four times, by marking any four of its copies.
+
+Hence an attaining station occurs at most three times in its target row. Each eight-slot row needs at least three distinct stations and the two rows use disjoint station sets. The minimum therefore lies between six and eight. The remaining six- and seven-station patterns contain two stations used three times in at least one row.
+
+### Contraction at an arbitrary even multiplicity
+
+The same obstruction has a formula at balanced degree $4r$. Suppose that an attaining station occupies $2t$ marked slots in one target row, with $1\le t\le r$. Put $b_{2r}=\mathbb E\|g\|^{2r}=(2r+1)!!$ for a standard three-dimensional Gaussian $g$. The single-axis raw value on the other $4r-2t$ slots, after normalizing the full raw maximum to one and choosing the positive target sign, is forced to equal
+$$
+(-1)^{r+t}\frac{((2r+1)!!)^2}{(2t-1)!!(4r-2t+1)!!}.
+$$
+To see this, the balanced Gaussian raw slice uniquely determines the full common-$O(2)$-invariant Gaussianized row tensor. In the Schur sector $(\det)^j\otimes\operatorname{Sym}^{4r-2j}$ the invariant line exists only for even $j$. Its symmetric-power component is $(x^2+y^2)^{2r-j}$, and the coefficient of $x^{2r-j}y^{2r-j}$ is nonzero. After including the determinant weight, this is the balanced component. Thus restriction to the balanced slice is injective on each invariant line. The alternating balanced saturation values force the circular-product witness of the equal-row inverse.
+
+Assign the marked slots to a standard Gaussian $h$ and all other slots to an independent standard Gaussian $g$. The circular-product tensor assigns this coordinate $(-1)^{r+t}b_{2r}^2$. On the other hand, within the $h$ row all marked station vectors coincide. Its Gaussian expectation is $(2t-1)!!$ because the station is a unit vector. Radial separation in the $g$ row gives its single-axis raw value multiplied by $(4r-2t+1)!!$. Equating the two expressions proves the formula. At degree twenty, taking $r=5$ and $t=2$ forces magnitude $231/221>1$. So an attaining station at that degree appears at most three times. As the two target rows contain ten slots each and use disjoint station sets, at least eight stations are required at degree twenty.
+
+### Range of the single-station contraction bound
+
+Let $Q_{r,t}$ be the absolute value in the repeated-station formula, and let $t_r$ be the least $t\in\{1,\ldots,r\}$ with $Q_{r,t}>1$. Such a $t$ exists since $Q_{r,r}=2r+1$. The ratio of successive values in $t$ is $(4r-2t+1)/(2t+1)>1$ for $t<r$. Thus an attaining design has at most $2t_r-1$ copies of each station in its target row. Its station count is at least
+$$
+N_r=2\left\lceil \frac{2r}{2t_r-1}\right\rceil .
+$$
+At $r=1,\dots,10$ the exact bounds are $4,8,12,6,8,6,4,6,4,6$, respectively.
+
+The same estimate gives $N_r=4$ for every $r\ge11$. To see this, $N_r>4$ is equivalent to $Q_{r,\lfloor r/2\rfloor}>1$. For fixed $t\le r$ the ratio
+$$
+\frac{Q_{r+1,t}}{Q_{r,t}}=\frac{(2r+3)^2}{(4r-2t+3)(4r-2t+5)}<1 .
+$$
+Along the even subsequence $r=2m$, the ratio of $Q_{2m+2,m+1}$ to $Q_{2m,m}$ has numerator $(4m+3)^2(4m+5)^2$ and denominator $(2m+1)(6m+3)(6m+5)(6m+7)$. Put $z=m-2$. The denominator minus the numerator is $176z^4+1680z^3+5744z^2+8124z+3776$, which is positive for $m\ge2$. Now $Q_{11,5}=96577/202275$ and $Q_{12,6}=2414425/3293037$ are both below one. The even-subsequence ratio handles all even $r\ge12$, and the fixed-$t$ ratio bounds the subsequent odd $r$ by the preceding even value. Any improvement beyond four stations at these degrees requires a constraint other than the contraction of repeated copies at a single station.

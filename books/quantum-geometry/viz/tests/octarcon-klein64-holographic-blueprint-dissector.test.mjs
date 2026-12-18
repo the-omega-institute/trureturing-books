@@ -306,9 +306,9 @@ const proven = await page.evaluate(async () => {
   if (!response.ok) throw new Error('The resolved Lean lock is unavailable');
   return (await response.json()).declarations;
 });
-equal('Evidence: 26 distinct frozen declarations, with 10 empty axiom records and 16 general records',
+equal('Evidence: 26 distinct frozen declarations, with 11 empty axiom records and 15 general records',
   [new Set(evidence.axioms.map(({ gid }) => gid)).size, evidence.axioms.filter(({ empty }) => empty).length,
-    evidence.axioms.filter(({ empty }) => !empty).length], [26, 10, 16]);
+    evidence.axioms.filter(({ empty }) => !empty).length], [26, 11, 15]);
 for (const { gid, empty } of evidence.axioms) {
   const declaration = proven[gid];
   check(`Frozen evidence ${gid} matches its axiom badge`,

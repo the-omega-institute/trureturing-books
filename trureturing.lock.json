@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "63ac29c0b5b1f284e0df76f54c5c92bf9679476c",
-  "pinned_at": "2026-12-18T20:02:50Z",
+  "commit": "08d0c70166cd137f526276cea13edf4170b50094",
+  "pinned_at": "2026-12-18T21:24:00Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -24,7 +24,12 @@
       "kind": "theorem",
       "statement_id": "sha256:87b15f790efca613794d25fe2bc822ee2420eb2ab847760e509a3059c25a8f17",
       "line": 45,
-      "signature": "theorem base_success_iff_noAdjacentOnes (word : List (Fin 2)) : (∃ state, binaryZeckendorfBase.eval word = some state) ↔ NoAdjacentOnes word"
+      "signature": "theorem base_success_iff_noAdjacentOnes (word : List (Fin 2)) : (∃ state, binaryZeckendorfBase.eval word = some state) ↔ NoAdjacentOnes word",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Carrier/GoldenRatio.golden_ratio_spec": {
       "module": "D5/S0/Carrier/GoldenRatio",
@@ -134,7 +139,12 @@
       "kind": "theorem",
       "statement_id": "sha256:fdb3d06f468e263fb3dedde86e8fff8b4c5e726076ba1dc547fb3aeac07b4b22",
       "line": 62,
-      "signature": "theorem eq_smul_minkowski_of_null {d : Nat} (S : QuadraticForm Real (Space d)) (hnull : forall v, minkowski d v = 0 -> S v = 0) : S = S (1, 0) • minkowski d"
+      "signature": "theorem eq_smul_minkowski_of_null {d : Nat} (S : QuadraticForm Real (Space d)) (hnull : forall v, minkowski d v = 0 -> S v = 0) : S = S (1, 0) • minkowski d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Certificates/MinkowskiNullConeRigidity.exists_smul_minkowski_of_null": {
       "module": "D5/S0/Certificates/MinkowskiNullConeRigidity",
@@ -142,7 +152,12 @@
       "kind": "theorem",
       "statement_id": "sha256:fdb3d06f468e263fb3dedde86e8fff8b4c5e726076ba1dc547fb3aeac07b4b22",
       "line": 74,
-      "signature": "theorem exists_smul_minkowski_of_null {d : Nat} (S : QuadraticForm Real (Space d)) (hnull : forall v, minkowski d v = 0 -> S v = 0) : exists f : Real, S = f • minkowski d"
+      "signature": "theorem exists_smul_minkowski_of_null {d : Nat} (S : QuadraticForm Real (Space d)) (hnull : forall v, minkowski d v = 0 -> S v = 0) : exists f : Real, S = f • minkowski d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Certificates/MinkowskiNullConeRigidity.null_cone_spatial_rigidity": {
       "module": "D5/S0/Certificates/MinkowskiNullConeRigidity",
@@ -150,7 +165,12 @@
       "kind": "theorem",
       "statement_id": "sha256:fdb3d06f468e263fb3dedde86e8fff8b4c5e726076ba1dc547fb3aeac07b4b22",
       "line": 42,
-      "signature": "theorem null_cone_spatial_rigidity {d : Nat} (S : QuadraticForm Real (Space d)) (hnull : forall v, minkowski d v = 0 -> S v = 0) (w : EuclideanSpace Real (Fin d)) : S (0, w) = -S (1, 0) * ‖w‖ ^ 2 ∧ QuadraticMap.polar S (1, 0) (0, w) = 0"
+      "signature": "theorem null_cone_spatial_rigidity {d : Nat} (S : QuadraticForm Real (Space d)) (hnull : forall v, minkowski d v = 0 -> S v = 0) (w : EuclideanSpace Real (Fin d)) : S (0, w) = -S (1, 0) * ‖w‖ ^ 2 ∧ QuadraticMap.polar S (1, 0) (0, w) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Certificates/Quandles/BraidColoringTransport.crossing_yang_baxter": {
       "module": "D5/S0/Certificates/Quandles/BraidColoringTransport",
@@ -182,7 +202,12 @@
       "kind": "theorem",
       "statement_id": "sha256:44b08179423f586806940d8d533a016a959e7fb4da1b2ef82649afac5bb3302a",
       "line": 22,
-      "signature": "theorem code_fixed_point {F : Code → Code} (hF : Computable F) : ∃ e : Code, eval e = eval (F e)"
+      "signature": "theorem code_fixed_point {F : Code → Code} (hF : Computable F) : ∃ e : Code, eval e = eval (F e)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Computability/Coding/TwoWordCode.injective_iff_noncommuting": {
       "module": "D5/S0/Computability/Coding/TwoWordCode",
@@ -190,7 +215,12 @@
       "kind": "theorem",
       "statement_id": "sha256:b492c1cae2c2945e343264ef842c60a8cc064ca38b4a4d4f26755abd36219ea6",
       "line": 97,
-      "signature": "theorem injective_iff_noncommuting {α : Type u} (a b : List α) : Function.Injective (fun s : List Bool => s.flatMap (fun t => if t then b else a)) ↔ a ++ b ≠ b ++ a"
+      "signature": "theorem injective_iff_noncommuting {α : Type u} (a b : List α) : Function.Injective (fun s : List Bool => s.flatMap (fun t => if t then b else a)) ↔ a ++ b ≠ b ++ a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Computability/DescriptionComplexity/LookupProgramUpperBound.lookup_program_upper_bound": {
       "module": "D5/S0/Computability/DescriptionComplexity/LookupProgramUpperBound",
@@ -198,7 +228,12 @@
       "kind": "theorem",
       "statement_id": "sha256:0076683db329909e7855327da56533173c6437ef0fc6bbf573cabfca2df1e52e",
       "line": 47,
-      "signature": "theorem lookup_program_upper_bound {Record TotalProgram : Type*} {consistent : TotalProgram -> Record -> Prop} {programCost : TotalProgram -> Nat} {recordComplexity : Record -> Nat} {overhead : Nat} (compiler : LookupCompiler Record TotalProgram consistent programCost recordComplexity overhead) (record : Record) : spectrumBottom compiler record <= recordComplexity record + overhead"
+      "signature": "theorem lookup_program_upper_bound {Record TotalProgram : Type*} {consistent : TotalProgram -> Record -> Prop} {programCost : TotalProgram -> Nat} {recordComplexity : Record -> Nat} {overhead : Nat} (compiler : LookupCompiler Record TotalProgram consistent programCost recordComplexity overhead) (record : Record) : spectrumBottom compiler record <= recordComplexity record + overhead",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct": {
       "module": "D5/S0/Computability/PhysicalDivider/Positive",
@@ -206,7 +241,12 @@
       "kind": "theorem",
       "statement_id": "sha256:fa09ccd021983ff7cfe6429d3cfcaad6d777c9176c187311a81b10fdd7d771af",
       "line": 35,
-      "signature": "theorem divMachine_positive_correct (w a d : ℕ) (ha : a < 2 ^ w) (hd0 : 0 < d) (hd : d < 2 ^ w) : ((fun o : Option divMachine.Cfg => o.bind divMachine.step)^[ divPositiveRunTime w]) (some (divInitialCfg (fixedBits w a).reverse (fixedBits (w + 1) d) (fixedBits (w + 1) 0))) = some (divDoneCfg true (fixedBits (w + 1) d) (fixedBits (w + 1) (a % d)) (fixedBits w (a / d)))"
+      "signature": "theorem divMachine_positive_correct (w a d : ℕ) (ha : a < 2 ^ w) (hd0 : 0 < d) (hd : d < 2 ^ w) : ((fun o : Option divMachine.Cfg => o.bind divMachine.step)^[ divPositiveRunTime w]) (some (divInitialCfg (fixedBits w a).reverse (fixedBits (w + 1) d) (fixedBits (w + 1) 0))) = some (divDoneCfg true (fixedBits (w + 1) d) (fixedBits (w + 1) (a % d)) (fixedBits w (a / d)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Diagonal/EscapeCount.IsEscaped": {
       "module": "D5/S0/Diagonal/EscapeCount",
@@ -254,7 +294,8 @@
       "kind": "theorem",
       "statement_id": "sha256:f4f9c8f7bbe3d674e020788a338506fda2a7e7512386a5142bec282841247c0e",
       "line": 48,
-      "signature": "theorem self_application_fragment_package (f : Y → Y) (g : A → A → Y) : (∀ a : A, diagonal f g a = f (g a a)) ∧ (IsEscaped f g ↔ diagonal f g ∉ Set.range g) ∧ ((∀ y, f y ≠ y) → ∀ h : A → A → Y, IsEscaped f h) ∧ (∃ (f₀ : Bool → Bool) (g₀ : Unit → Unit → Bool), ¬ IsEscaped f₀ g₀)"
+      "signature": "theorem self_application_fragment_package (f : Y → Y) (g : A → A → Y) : (∀ a : A, diagonal f g a = f (g a a)) ∧ (IsEscaped f g ↔ diagonal f g ∉ Set.range g) ∧ ((∀ y, f y ≠ y) → ∀ h : A → A → Y, IsEscaped f h) ∧ (∃ (f₀ : Bool → Bool) (g₀ : Unit → Unit → Bool), ¬ IsEscaped f₀ g₀)",
+      "axioms": []
     },
     "D5/S0/Diagonal/RecursivePageTable.recursive_page_table_walk": {
       "module": "D5/S0/Diagonal/RecursivePageTable",
@@ -433,7 +474,12 @@
       "kind": "theorem",
       "statement_id": "sha256:8f3d7f6f38b35c7ea7a601c4a037d90dfd0d926ef07ed37a99d441624715f24a",
       "line": 245,
-      "signature": "theorem dbonacci_name_card (d Q : Nat) : Fintype.card (DBonacciName d Q) = dbonacci d (Q + 2)"
+      "signature": "theorem dbonacci_name_card (d Q : Nat) : Fintype.card (DBonacciName d Q) = dbonacci d (Q + 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Tower/DBonacci/Names.dbonacci_name_card_of_lt": {
       "module": "D5/S0/Tower/DBonacci/Names",
@@ -441,7 +487,12 @@
       "kind": "theorem",
       "statement_id": "sha256:8f3d7f6f38b35c7ea7a601c4a037d90dfd0d926ef07ed37a99d441624715f24a",
       "line": 227,
-      "signature": "theorem dbonacci_name_card_of_lt (d Q : Nat) (hlength : Q < d) : Fintype.card (DBonacciName d Q) = 2 ^ Q"
+      "signature": "theorem dbonacci_name_card_of_lt (d Q : Nat) (hlength : Q < d) : Fintype.card (DBonacciName d Q) = 2 ^ Q",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Tower/DBonacci/PerronRoot.dbonacciPerronRoot_strictMonoOn": {
       "module": "D5/S0/Tower/DBonacci/PerronRoot",
@@ -1003,7 +1054,11 @@
       "kind": "theorem",
       "statement_id": "sha256:751177242ed35f6038442f34be0329f08c8b2dc1ddcc1dafc85cddc43dcf9266",
       "line": 37,
-      "signature": "theorem fib_cassini_from_golden_norm (n : ℕ) : (Nat.fib n : ℤ) * (Nat.fib (n + 2) : ℤ) - (Nat.fib (n + 1) : ℤ) ^ 2 = (-1 : ℤ) ^ (n + 1)"
+      "signature": "theorem fib_cassini_from_golden_norm (n : ℕ) : (Nat.fib n : ℤ) * (Nat.fib (n + 2) : ℤ) - (Nat.fib (n + 1) : ℤ) ^ 2 = (-1 : ℤ) ^ (n + 1)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Scale/MinkowskiModelSet.minkowski_model_set_spec": {
       "module": "D5/S1/Scale/MinkowskiModelSet",
@@ -1040,7 +1095,12 @@
       "kind": "theorem",
       "statement_id": "sha256:14243135706bf0bd3412b243b45d2ec46ce3ba16d1342b8569f2b2b50ff4fc12",
       "line": 19,
-      "signature": "theorem three_lift_difference_cocycle {U : Type*} (sAlpha sBeta sGamma : U → UniversalSolenoid) (hAlphaBeta : UniversalSolenoid.projection ∘ sAlpha = UniversalSolenoid.projection ∘ sBeta) (hBetaGamma : UniversalSolenoid.projection ∘ sBeta = UniversalSolenoid.projection ∘ sGamma) : ∃ kAlphaBeta kBetaGamma kAlphaGamma : U → UniversalSolenoid, ((∀ u, UniversalSolenoid.projection (kAlphaBeta u) = 0) ∧ (∀ u, sBeta u = sAlpha u + kAlphaBeta u) ∧ ∀ k : U → UniversalSolenoid, ((∀ u, UniversalSolenoid.projection (k u) = 0) ∧ (∀ u, sBeta u = sAlpha u + k u)) → k = kAlphaBeta) ∧ ((∀ u, UniversalSolenoid."
+      "signature": "theorem three_lift_difference_cocycle {U : Type*} (sAlpha sBeta sGamma : U → UniversalSolenoid) (hAlphaBeta : UniversalSolenoid.projection ∘ sAlpha = UniversalSolenoid.projection ∘ sBeta) (hBetaGamma : UniversalSolenoid.projection ∘ sBeta = UniversalSolenoid.projection ∘ sGamma) : ∃ kAlphaBeta kBetaGamma kAlphaGamma : U → UniversalSolenoid, ((∀ u, UniversalSolenoid.projection (kAlphaBeta u) = 0) ∧ (∀ u, sBeta u = sAlpha u + kAlphaBeta u) ∧ ∀ k : U → UniversalSolenoid, ((∀ u, UniversalSolenoid.projection (k u) = 0) ∧ (∀ u, sBeta u = sAlpha u + k u)) → k = kAlphaBeta) ∧ ((∀ u, UniversalSolenoid.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S1/Words/AdmissibleWords/FIBCycleRelaxation.cycle_completion_iff": {
       "module": "D5/S1/Words/AdmissibleWords/FIBCycleRelaxation",
@@ -2953,7 +3013,12 @@
       "kind": "def",
       "statement_id": "sha256:68009262b75a20a6159bd6c19332bbca23a4eaacdf08c25178433927d0eef42c",
       "line": 29,
-      "signature": "def alpha (n : ℕ) : ℚ"
+      "signature": "def alpha (n : ℕ) : ℚ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/PowerSeries/DottieInverseSeries.arcsine": {
       "module": "D5/S3/Analytic/PowerSeries/DottieInverseSeries",
@@ -2961,7 +3026,12 @@
       "kind": "def",
       "statement_id": "sha256:68009262b75a20a6159bd6c19332bbca23a4eaacdf08c25178433927d0eef42c",
       "line": 34,
-      "signature": "def arcsine : ℚ⟦X⟧"
+      "signature": "def arcsine : ℚ⟦X⟧",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/PowerSeries/DottieInverseSeries.forward": {
       "module": "D5/S3/Analytic/PowerSeries/DottieInverseSeries",
@@ -2969,7 +3039,12 @@
       "kind": "def",
       "statement_id": "sha256:68009262b75a20a6159bd6c19332bbca23a4eaacdf08c25178433927d0eef42c",
       "line": 36,
-      "signature": "def forward : ℚ⟦X⟧"
+      "signature": "def forward : ℚ⟦X⟧",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/PowerSeries/DottieInverseSeries.inverse": {
       "module": "D5/S3/Analytic/PowerSeries/DottieInverseSeries",
@@ -2977,7 +3052,12 @@
       "kind": "def",
       "statement_id": "sha256:68009262b75a20a6159bd6c19332bbca23a4eaacdf08c25178433927d0eef42c",
       "line": 38,
-      "signature": "def inverse : ℚ⟦X⟧"
+      "signature": "def inverse : ℚ⟦X⟧",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint": {
       "module": "D5/S3/Analytic/PowerSeries/DottieInverseSeries",
@@ -2985,7 +3065,12 @@
       "kind": "theorem",
       "statement_id": "sha256:68009262b75a20a6159bd6c19332bbca23a4eaacdf08c25178433927d0eef42c",
       "line": 545,
-      "signature": "theorem rational_inverse_endpoint : ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ Real.cos θ = θ ∧ (∀ t : ℝ, 0 < t → Real.cos t = t → t = θ) ∧ Summable (fun n : ℕ => |((PowerSeries.coeff n inverse : ℚ) : ℝ)| * Real.pi ^ n) ∧ HasSum (fun n : ℕ => ((PowerSeries.coeff n inverse : ℚ) : ℝ) * Real.pi ^ n) θ"
+      "signature": "theorem rational_inverse_endpoint : ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ Real.cos θ = θ ∧ (∀ t : ℝ, 0 < t → Real.cos t = t → t = θ) ∧ Summable (fun n : ℕ => |((PowerSeries.coeff n inverse : ℚ) : ℝ)| * Real.pi ^ n) ∧ HasSum (fun n : ℕ => ((PowerSeries.coeff n inverse : ℚ) : ℝ) * Real.pi ^ n) θ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/PowerSeries/DottieIteration.cos_iterate_tendsto": {
       "module": "D5/S3/Analytic/PowerSeries/DottieIteration",
@@ -2993,7 +3078,12 @@
       "kind": "theorem",
       "statement_id": "sha256:ed227e8cd03bd1656ff1b56d0fe464acbe14908a8f967764e6b7d546dc59fff1",
       "line": 160,
-      "signature": "theorem cos_iterate_tendsto : ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ (∀ t : ℝ, Real.cos t = t ↔ t = θ) ∧ ∀ x : ℝ, Tendsto (fun n : ℕ => Real.cos^[n] x) atTop (𝓝 θ) ∧ (∀ n : ℕ, |Real.cos^[n + 2] x - θ| ≤ Real.sin 1 ^ n * (1 - θ)) ∧ ((∀ n : ℕ, Real.cos^[n] x ≠ θ) → Tendsto (fun n : ℕ => (Real.cos^[n + 1] x - θ) / (Real.cos^[n] x - θ)) atTop (𝓝 (-Real.sin θ)))"
+      "signature": "theorem cos_iterate_tendsto : ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ (∀ t : ℝ, Real.cos t = t ↔ t = θ) ∧ ∀ x : ℝ, Tendsto (fun n : ℕ => Real.cos^[n] x) atTop (𝓝 θ) ∧ (∀ n : ℕ, |Real.cos^[n + 2] x - θ| ≤ Real.sin 1 ^ n * (1 - θ)) ∧ ((∀ n : ℕ, Real.cos^[n] x ≠ θ) → Tendsto (fun n : ℕ => (Real.cos^[n + 1] x - θ) / (Real.cos^[n] x - θ)) atTop (𝓝 (-Real.sin θ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/PowerSeries/DottieNewton.sharp_newton_error": {
       "module": "D5/S3/Analytic/PowerSeries/DottieNewton",
@@ -3014,7 +3104,12 @@
       "kind": "theorem",
       "statement_id": "sha256:369d551681fb9eb49c9804b16f59db3a2af85bf2976ab734fed19f41ecf95f4c",
       "line": 509,
-      "signature": "theorem birkhoff_pointwise_ergodic {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ] {T : α → α} (hT : Ergodic T μ) {g : α → ℝ} (hg : Integrable g μ) : ∀ᵐ x ∂μ, Filter.Tendsto (fun n => birkhoffAverage ℝ T g n x) Filter.atTop (nhds (∫ y, g y ∂μ))"
+      "signature": "theorem birkhoff_pointwise_ergodic {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ] {T : α → α} (hT : Ergodic T μ) {g : α → ℝ} (hg : Integrable g μ) : ∀ᵐ x ∂μ, Filter.Tendsto (fun n => birkhoffAverage ℝ T g n x) Filter.atTop (nhds (∫ y, g y ∂μ))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/Probability/StrictQuantileCoupling.quantile_strict_ae": {
       "module": "D5/S3/Analytic/Probability/StrictQuantileCoupling",
@@ -6662,7 +6757,12 @@
       "kind": "theorem",
       "statement_id": "sha256:046a0b8984ed57e930343d57f66270c94f40b1aef0ff725c6f0be7a03082bda4",
       "line": 15,
-      "signature": "theorem chinese_remainder_bijective (m n : ℕ) (h : Nat.Coprime m n) : Function.Bijective (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n))"
+      "signature": "theorem chinese_remainder_bijective (m n : ℕ) (h : Nat.Coprime m n) : Function.Bijective (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/Coding/HorizontalCompletenessDepth.residue_reading_injOn_iff_primorial_gt": {
       "module": "D5/S3/Arith/Coding/HorizontalCompletenessDepth",
@@ -14365,6 +14465,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.coordinate_symmetry_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph",
+      "name": "FourPhaseGraph.coordinate_symmetry_count",
+      "kind": "theorem",
+      "statement_id": "sha256:0e08af9d66322d59645a9cc173b5f256322788658a58477f68e9dfe99f12d714",
+      "line": 166,
+      "signature": "theorem coordinate_symmetry_count : Nat.card (Set.range (coordinateSymmetry (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.neighbor_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph",
+      "name": "FourPhaseGraph.neighbor_count",
+      "kind": "theorem",
+      "statement_id": "sha256:0e08af9d66322d59645a9cc173b5f256322788658a58477f68e9dfe99f12d714",
+      "line": 78,
+      "signature": "theorem neighbor_count [Finite ι] (x : ι → ZMod 4) : Nat.card ((graph ι).neighborSet x) = 2 * Nat.card ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.ordered_edge_transitive": {
+      "module": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph",
+      "name": "FourPhaseGraph.ordered_edge_transitive",
+      "kind": "theorem",
+      "statement_id": "sha256:0e08af9d66322d59645a9cc173b5f256322788658a58477f68e9dfe99f12d714",
+      "line": 176,
+      "signature": "theorem ordered_edge_transitive {x y u v : ι → ZMod 4} (hxy : (graph ι).Adj x y) (huv : (graph ι).Adj u v) : ∃ (σ : Equiv.Perm ι) (flip : ι → Bool) (t : ι → ZMod 4) (f : (ι → ZMod 4) ≃ (ι → ZMod 4)), (∀ z j, f z j = t j + (if flip j then -z (σ.symm j) else z (σ.symm j))) ∧ (∀ a b, (graph ι).Adj (f a) (f b) ↔ (graph ι).Adj a b) ∧ f x = u ∧ f y = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result": {
       "module": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane",
       "name": "D5.S3.Geometry.FiniteGeometry.SingerTracePlane.result",
@@ -14372,6 +14511,19 @@
       "statement_id": "sha256:d18a7bad569b5e394c32d765c07e7ae6f05147272a7c793dee2ebcc783b07c15",
       "line": 364,
       "signature": "theorem result (α : GaloisField p 3) (hα : orderOf α = p ^ 3 - 1) : (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0).card = p + 1 ∧ (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (2 * i.val)) = 0).card = p + 1 ∧ (∀ r : Fin (p ^ 2 + p + 1), r ≠ 0 → (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0 ∧ Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (i + r).val) = 0).card = 1) ∧ (∀ i : Fin (p ^ 2 + p + 1), Algebra.trace (ZMod p) (Galo"
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar",
+      "name": "SphericalSimplexPolar.self_polar_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:49ed003505857ede252bdf1b1bca2669b65f9a49438f7b892c2d61a0252de100",
+      "line": 54,
+      "signature": "theorem self_polar_iff (b : Module.Basis ι ℝ E) (n : ι → E) (hb : ∀ i, ‖b i‖ = 1) (hn : ∀ i, ‖n i‖ = 1) (hz : ∀ i j, j ≠ i → ⟪n i, b j⟫_ℝ = 0) (hp : ∀ i, 0 < ⟪n i, b i⟫_ℝ) : polar (simplex n) = simplex n ↔ (∀ i, n i = b i) ∧ Orthonormal ℝ b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/FixedPoint/Brouwer.Brouwer": {
       "module": "D5/S3/Geometry/FixedPoint/Brouwer",
@@ -20823,6 +20975,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/ProbabilityTransport/AsymmetricBandSaturation.asymmetric_band_saturation": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/AsymmetricBandSaturation",
+      "name": "CostTransport.asymmetric_band_saturation",
+      "kind": "theorem",
+      "statement_id": "sha256:a710bfe87914319a8255bff2f8b9c7a8de438e868f118a992acb2b5981789c2b",
+      "line": 33,
+      "signature": "theorem asymmetric_band_saturation {X : Type*} [MeasurableSpace X] (P remainder low high : Measure X) [IsProbabilityMeasure P] [IsFiniteMeasure remainder] [IsFiniteMeasure low] [IsFiniteMeasure high] (hsplit : remainder + low + high = P) (a b k : ℝ≥0) (ha : a ≤ 1) (hdown : k * b ≤ a) (hup : k * a ≤ b) (hbalance : (k : ℝ) * low.real univ = high.real univ) : ∃ common : Measure X, IsFiniteMeasure common ∧ common = remainder + (1 - k * b) • low + (1 - a) • high ∧ let down",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProbabilityTransport/ClockCertificateCover.disjoint_box_has_two_interval_certificates": {
       "module": "D5/S3/Geometry/ProbabilityTransport/ClockCertificateCover",
       "name": "D5.S3.Geometry.ProbabilityTransport.ClockCertificateCover.disjoint_box_has_two_interval_certificates",
@@ -20999,6 +21164,19 @@
       "statement_id": "sha256:947180cbb89bd620c04a81b82ad367476c6f3809388e5632bb756ca4ae039b59",
       "line": 291,
       "signature": "theorem paired_certificate_iff_candidates {I : Type*} [Fintype I] {n : ℕ} (rate : Fin n → ℝ) (b : ℝ) (cmd : I → Fin n × Fin 2) (w readings : I → ℝ) (τ l r : ℝ) (hl : -b ≤ l) (hr : r ≤ b) (hlr : l ≤ r) (hb : 0 < b) (hpos : ∀ i, 0 < rate i) (hgap : ∀ i j, i < j → 4 * b ≤ activation rate j - activation rate i) : (∀ u ∈ Icc l r, Separates (fun j i => coeff rate (pairedCommand rate b (cmd i)) u j) readings w τ) ↔ ∀ (j : Fin n) u, u ∈ Icc l r → EndpointOrCritical (signedParts rate b cmd w j).1 (signedParts rate b cmd w j).2 (rate j) l r u → expScore (signedParts rate b cmd w j).1 (signedParts rate b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/DensityClippingCost",
+      "name": "CostTransport.coupling_clipping_density_difference",
+      "kind": "theorem",
+      "statement_id": "sha256:5e8858649fe372905b8d2ac66d2a26c6c21bd65ec04ad0c5d550bded16495777",
+      "line": 143,
+      "signature": "theorem coupling_clipping_density_difference (P : Measure ℝ) [IsProbabilityMeasure P] (hm : Integrable (fun x : ℝ => |x|) P) (p q : ℝ → ℝ) (R B : ℝ) (hp : Measurable p) (hq : Measurable q) (hp0 : ∀ x, 0 ≤ p x) (hq0 : ∀ x, 0 ≤ q x) (hpb : ∀ᵐ x ∂P, |p x| ≤ B) (hqb : ∀ᵐ x ∂P, |q x| ≤ B) [IsProbabilityMeasure (P.withDensity (fun x => ENNReal.ofReal (p x)))] [IsProbabilityMeasure (P.withDensity (fun x => ENNReal.ofReal (q x)))] : let μ",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -29392,7 +29570,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Products.TensorReadingFeatureRank.tensorReading_least_feature_rank",
       "kind": "theorem",
       "statement_id": "sha256:6c4cb238f4e9f5f2d6c672419a2127bfe780c4b4c4d20d1036cc3717a7f0dab4",
-      "line": 197,
+      "line": 196,
       "signature": "theorem tensorReading_least_feature_rank {N : ℕ} (hN : 1 ≤ N) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, tensorReading N x y = ⟪φ x, φ y⟫_ℝ} (1 + 4 ^ N)",
       "axioms": [
         "Classical.choice",
@@ -29418,7 +29596,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_eq_one_iff_of_lt_one",
       "kind": "theorem",
       "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
-      "line": 171,
+      "line": 170,
       "signature": "theorem reading_eq_one_iff_of_lt_one {ε : ℝ} (hε : ε < 1) (x y : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x y = 1 ↔ y = x",
       "axioms": [
         "Classical.choice",
@@ -29431,7 +29609,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_isLeast",
       "kind": "theorem",
       "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
-      "line": 98,
+      "line": 97,
       "signature": "theorem reading_isLeast (ε : ℝ) : IsLeast (Set.range fun p : (unitary ℍ[ℝ] × unitary ℍ[ℝ]) × (unitary ℍ[ℝ] × unitary ℍ[ℝ]) => reading ε p.1 p.2) (min 0 ε)",
       "axioms": [
         "Classical.choice",
@@ -29444,7 +29622,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_fst",
       "kind": "theorem",
       "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
-      "line": 79,
+      "line": 78,
       "signature": "theorem reading_neg_fst (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (-x.1, x.2) = 0",
       "axioms": [
         "Classical.choice",
@@ -29457,7 +29635,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_neg",
       "kind": "theorem",
       "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
-      "line": 70,
+      "line": 69,
       "signature": "theorem reading_neg_neg (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (-x.1, -x.2) = ε",
       "axioms": [
         "Classical.choice",
@@ -29470,7 +29648,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_snd",
       "kind": "theorem",
       "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
-      "line": 88,
+      "line": 87,
       "signature": "theorem reading_neg_snd (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (x.1, -x.2) = 0",
       "axioms": [
         "Classical.choice",
@@ -29483,7 +29661,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_one_eq_one_iff",
       "kind": "theorem",
       "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
-      "line": 200,
+      "line": 199,
       "signature": "theorem reading_one_eq_one_iff (x y : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading 1 x y = 1 ↔ y = x ∨ y = (-x.1, -x.2)",
       "axioms": [
         "Classical.choice",
@@ -29496,7 +29674,7 @@
       "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_zero_set_of_pos",
       "kind": "theorem",
       "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
-      "line": 141,
+      "line": 140,
       "signature": "theorem reading_zero_set_of_pos {ε : ℝ} (hε : 0 < ε) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : {y | reading ε x y = 0} = {(x.1, -x.2), (-x.1, x.2)} ∧ ((x.1, -x.2) : unitary ℍ[ℝ] × unitary ℍ[ℝ]) ≠ (-x.1, x.2)",
       "axioms": [
         "Classical.choice",
@@ -29989,7 +30167,7 @@
       "module": "D5/S3/Quantum/AURICOmega/QuaternionModelMaximality",
       "name": "D5.S3.Quantum.AURICOmega.QuaternionModelMaximality.bijective_of_hasFeatureRank_five_of_kappa",
       "kind": "theorem",
-      "statement_id": "sha256:7662e7b2a31a1e1f99aeb7f07611140ea1e0e626cf4859239901fd94afc65433",
+      "statement_id": "sha256:f6d387bbfb137826d2317f68da445a1d4ca318e9ee0c626c3f99143e9a6645bf",
       "line": 342,
       "signature": "theorem bijective_of_hasFeatureRank_five_of_kappa {M : Type*} (C : TernaryComparison M) (hr : C.HasFeatureRank 5) (j : unitary ℍ[ℝ] → M) (hjk : ∀ x y, C.kappa (j x) (j y) = quaternionModel.kappa x y) : Function.Bijective j"
     },
@@ -29997,7 +30175,7 @@
       "module": "D5/S3/Quantum/AURICOmega/QuaternionModelMaximality",
       "name": "D5.S3.Quantum.AURICOmega.QuaternionModelMaximality.bijective_of_hasFeatureRank_le_eight",
       "kind": "theorem",
-      "statement_id": "sha256:7662e7b2a31a1e1f99aeb7f07611140ea1e0e626cf4859239901fd94afc65433",
+      "statement_id": "sha256:f6d387bbfb137826d2317f68da445a1d4ca318e9ee0c626c3f99143e9a6645bf",
       "line": 189,
       "signature": "theorem bijective_of_hasFeatureRank_le_eight {M : Type*} (C : TernaryComparison M) {r : ℕ} (hr : C.HasFeatureRank r) (hr8 : r ≤ 8) (j : unitary ℍ[ℝ] → M) (hjt : ∀ x y z, j (quaternionModel.tri x y z) = C.tri (j x) (j y) (j z)) (hjk : ∀ x y, C.kappa (j x) (j y) = quaternionModel.kappa x y) : Function.Bijective j"
     },
@@ -30005,7 +30183,7 @@
       "module": "D5/S3/Quantum/AURICOmega/QuaternionModelMaximality",
       "name": "D5.S3.Quantum.AURICOmega.QuaternionModelMaximality.forall_bijective_iff_le_eight",
       "kind": "theorem",
-      "statement_id": "sha256:7662e7b2a31a1e1f99aeb7f07611140ea1e0e626cf4859239901fd94afc65433",
+      "statement_id": "sha256:f6d387bbfb137826d2317f68da445a1d4ca318e9ee0c626c3f99143e9a6645bf",
       "line": 521,
       "signature": "theorem forall_bijective_iff_le_eight (r : ℕ) : (∀ (M : Type) (C : TernaryComparison M) (j : unitary ℍ[ℝ] → M), C.HasFeatureRank r → (∀ x y z, j (quaternionModel.tri x y z) = C.tri (j x) (j y) (j z)) → (∀ x y, C.kappa (j x) (j y) = quaternionModel.kappa x y) → Function.Bijective j) ↔ r ≤ 8"
     },
@@ -31064,7 +31242,7 @@
       "module": "D5/S3/Quantum/AURICOmega/TernaryComparisonProduct",
       "name": "D5.S3.Quantum.AURICOmega.TernaryComparisonProduct.prod_hasFeatureRank",
       "kind": "theorem",
-      "statement_id": "sha256:8769c878230a5f8b153f9c58211c6afce862a4775a19d4f753d22b64d0b5a19c",
+      "statement_id": "sha256:44174e329d5e2869cc25663ffe5a50a2626c563306cf6c8ae0b6e08bdd7209f9",
       "line": 104,
       "signature": "theorem prod_hasFeatureRank {r s : ℕ} (hC : C.HasFeatureRank r) (hD : D.HasFeatureRank s) : (prod C D).HasFeatureRank (r * s)"
     },
@@ -48647,6 +48825,32 @@
       "statement_id": "sha256:1578904958bbda38f619d5d78268fce5f429b5a679843566634600182858f31b",
       "line": 340,
       "signature": "theorem result {m : ℕ} (hm : 3 ≤ m) : (∃ (n : ℕ) (U : Matrix (Fin 3) (Fin m) ℤ), 0 < n ∧ (∀ j, ∑ i, U i j ^ 2 = (n : ℤ)) ∧ (3 : ℤ) • (U * U.transpose) = ((m : ℤ) * (n : ℤ)) • (1 : Matrix (Fin 3) (Fin 3) ℤ)) ↔ m≠5 ∧ m≠7 ∧ m≠10 ∧ m≠13",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.record_overlap_feasibility": {
+      "module": "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility",
+      "name": "D5.S3.QuantumBounds.FubiniStudyRecordFeasibility.record_overlap_feasibility",
+      "kind": "theorem",
+      "statement_id": "sha256:b8ff5d52171f38f5e683c689c15201d55ac5ac72139f5612516f8a72b0bd3bd1",
+      "line": 188,
+      "signature": "theorem record_overlap_feasibility {n : ℕ} (γ : ℝ) (c : Fin n → ℝ) (hγ₀ : 0 ≤ γ) (hγ₁ : γ < 1) (hc : ∀ i, c i ∈ Set.Icc (0 : ℝ) 1) : ∃! t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 ∧ (1 - γ) * t = γ * ∑ i, max (c i - t) 0 ∧ ((∑ i, c i * (max (c i - t) 0 / (1 - γ))) ≤ 1 ↔ ∃ (a : EuclideanSpace ℂ (Fin (max 1 n))) (v : Fin n → EuclideanSpace ℂ (Fin (max 1 n))), ‖a‖ = 1 ∧ (∀ i, ‖v i‖ = 1) ∧ (∀ i, c i ≤ ‖inner ℂ a (v i)‖) ∧ ∀ i j, i ≠ j → ‖inner ℂ (v i) (v j)‖ ≤ γ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.weighted_record_overlap_bound": {
+      "module": "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility",
+      "name": "D5.S3.QuantumBounds.FubiniStudyRecordFeasibility.weighted_record_overlap_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b8ff5d52171f38f5e683c689c15201d55ac5ac72139f5612516f8a72b0bd3bd1",
+      "line": 47,
+      "signature": "theorem weighted_record_overlap_bound (γ : ℝ) (c w : ι → ℝ) (a : E) (v : ι → E) (ha : ‖a‖ = 1) (hv : ∀ i, ‖v i‖ = 1) (hc : ∀ i, 0 ≤ c i) (hbudget : ∀ i, c i ≤ ‖inner ℂ a (v i)‖) (hw : ∀ i, 0 ≤ w i) (hcap : ∀ i j, i ≠ j → ‖inner ℂ (v i) (v j)‖ ≤ γ) : (∑ i, c i * w i) ^ 2 ≤ (1 - γ) * (∑ i, w i ^ 2) + γ * (∑ i, w i) ^ 2",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
