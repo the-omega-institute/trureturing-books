@@ -211,6 +211,7 @@
     - [实际测地线的直角接合与等钟](appendix-a-induced-geodesic-orthogonal-clocks.md)
       - [有理等时腰圆路径的亏格一族](appendix-a-waist-genus-one.md)
       - [短腰面匹配与有理障碍](appendix-a-waist-short-matches.md)
+      - [三段至五段回返的有理移动目标](appendix-a-waist-three-five-moving-section.md)
       - [等时路线三次 Bell 读数的误差界](appendix-a-waist-bell-error.md)
       - [两种单直角粗化与标架输运](appendix-a-two-coarsenings-clock-and-frame.md)
         - [固定基点的前缀几何](appendix-a-fixed-base-prefix-geometry.md)
