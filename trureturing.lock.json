@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "1cd91485c1f498438a7a01d043dfcb469dd32fc6",
-  "pinned_at": "2026-12-18T18:52:32Z",
+  "commit": "0764474dd666dcb0f9646fead5a8ca1ea3d12584",
+  "pinned_at": "2026-12-18T19:43:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -214,7 +214,8 @@
       "kind": "def",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 25,
-      "signature": "def IsEscaped (f : Y → Y) (g : A → A → Y) : Prop"
+      "signature": "def IsEscaped (f : Y → Y) (g : A → A → Y) : Prop",
+      "axioms": []
     },
     "D5/S0/Diagonal/EscapeCount.diagonal": {
       "module": "D5/S0/Diagonal/EscapeCount",
@@ -222,7 +223,8 @@
       "kind": "def",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 22,
-      "signature": "def diagonal (f : Y → Y) (g : A → A → Y) : A → Y"
+      "signature": "def diagonal (f : Y → Y) (g : A → A → Y) : A → Y",
+      "axioms": []
     },
     "D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed": {
       "module": "D5/S0/Diagonal/EscapeCount",
@@ -230,7 +232,8 @@
       "kind": "theorem",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 28,
-      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀"
+      "signature": "theorem diagonal_landing_fixed {f : Y → Y} {g : A → A → Y} {a₀ : A} : g a₀ = diagonal f g → f (g a₀ a₀) = g a₀ a₀",
+      "axioms": []
     },
     "D5/S0/Diagonal/EscapeCount.escaped_listing_card": {
       "module": "D5/S0/Diagonal/EscapeCount",
@@ -238,7 +241,12 @@
       "kind": "theorem",
       "statement_id": "sha256:14c5e871019d250bbba8a1cfb0c399fd2e9a89049951d338ff133e02d61c38ba",
       "line": 140,
-      "signature": "theorem escaped_listing_card [Fintype A] [Fintype Y] (f : Y → Y) : Nat.card {g : A → A → Y // IsEscaped f g} = (Fintype.card Y ^ Fintype.card A - Nat.card {y : Y // f y = y}) ^ Fintype.card A"
+      "signature": "theorem escaped_listing_card [Fintype A] [Fintype Y] (f : Y → Y) : Nat.card {g : A → A → Y // IsEscaped f g} = (Fintype.card Y ^ Fintype.card A - Nat.card {y : Y // f y = y}) ^ Fintype.card A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package": {
       "module": "D5/S0/Diagonal/Lawvere/QualitativeEscape",
@@ -351,7 +359,12 @@
       "kind": "def",
       "statement_id": "sha256:c190651c86d391a700607d15e9ef7c3380a9bd16dc6b538e4c6769da0badbe3a",
       "line": 28,
-      "signature": "def fixedPolynomial (m : BinaryFractionalMap) (x : Rat) : Rat"
+      "signature": "def fixedPolynomial (m : BinaryFractionalMap) (x : Rat) : Rat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates": {
       "module": "D5/S0/Diagonal/SelfApplicationFates",
@@ -359,7 +372,12 @@
       "kind": "theorem",
       "statement_id": "sha256:c190651c86d391a700607d15e9ef7c3380a9bd16dc6b538e4c6769da0badbe3a",
       "line": 65,
-      "signature": "theorem self_application_four_fates (m : BinaryFractionalMap) (hm : Nondegenerate m) : (∃! fate, HasFate m fate) ∧ (HasFate m .live ↔ IsPhiFamily m) ∧ (HasFate m .live → fixedCoefficients m = (1, -1, -1) ∨ fixedCoefficients m = (1, 1, -1)) ∧ (HasFate m .live → discriminant m = 1 ^ 2 + 4)"
+      "signature": "theorem self_application_four_fates (m : BinaryFractionalMap) (hm : Nondegenerate m) : (∃! fate, HasFate m fate) ∧ (HasFate m .live ↔ IsPhiFamily m) ∧ (HasFate m .live → fixedCoefficients m = (1, -1, -1) ∨ fixedCoefficients m = (1, 1, -1)) ∧ (HasFate m .live → discriminant m = 1 ^ 2 + 4)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S0/Observation/BoundedPowerTraceCRTRecovery.power_trace_unique_of_crt_image": {
       "module": "D5/S0/Observation/BoundedPowerTraceCRTRecovery",
@@ -14347,6 +14365,45 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.coordinate_symmetry_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph",
+      "name": "FourPhaseGraph.coordinate_symmetry_count",
+      "kind": "theorem",
+      "statement_id": "sha256:0e08af9d66322d59645a9cc173b5f256322788658a58477f68e9dfe99f12d714",
+      "line": 166,
+      "signature": "theorem coordinate_symmetry_count : Nat.card (Set.range (coordinateSymmetry (ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.neighbor_count": {
+      "module": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph",
+      "name": "FourPhaseGraph.neighbor_count",
+      "kind": "theorem",
+      "statement_id": "sha256:0e08af9d66322d59645a9cc173b5f256322788658a58477f68e9dfe99f12d714",
+      "line": 78,
+      "signature": "theorem neighbor_count [Finite ι] (x : ι → ZMod 4) : Nat.card ((graph ι).neighborSet x) = 2 * Nat.card ι",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph.FourPhaseGraph.ordered_edge_transitive": {
+      "module": "D5/S3/Geometry/FiniteGeometry/FourPhaseGraph",
+      "name": "FourPhaseGraph.ordered_edge_transitive",
+      "kind": "theorem",
+      "statement_id": "sha256:0e08af9d66322d59645a9cc173b5f256322788658a58477f68e9dfe99f12d714",
+      "line": 176,
+      "signature": "theorem ordered_edge_transitive {x y u v : ι → ZMod 4} (hxy : (graph ι).Adj x y) (huv : (graph ι).Adj u v) : ∃ (σ : Equiv.Perm ι) (flip : ι → Bool) (t : ι → ZMod 4) (f : (ι → ZMod 4) ≃ (ι → ZMod 4)), (∀ z j, f z j = t j + (if flip j then -z (σ.symm j) else z (σ.symm j))) ∧ (∀ a b, (graph ι).Adj (f a) (f b) ↔ (graph ι).Adj a b) ∧ f x = u ∧ f y = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/FiniteGeometry/SingerTracePlane.result": {
       "module": "D5/S3/Geometry/FiniteGeometry/SingerTracePlane",
       "name": "D5.S3.Geometry.FiniteGeometry.SingerTracePlane.result",
@@ -14354,6 +14411,19 @@
       "statement_id": "sha256:d18a7bad569b5e394c32d765c07e7ae6f05147272a7c793dee2ebcc783b07c15",
       "line": 364,
       "signature": "theorem result (α : GaloisField p 3) (hα : orderOf α = p ^ 3 - 1) : (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0).card = p + 1 ∧ (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (2 * i.val)) = 0).card = p + 1 ∧ (∀ r : Fin (p ^ 2 + p + 1), r ≠ 0 → (Finset.univ.filter fun i : Fin (p ^ 2 + p + 1) => Algebra.trace (ZMod p) (GaloisField p 3) (α ^ i.val) = 0 ∧ Algebra.trace (ZMod p) (GaloisField p 3) (α ^ (i + r).val) = 0).card = 1) ∧ (∀ i : Fin (p ^ 2 + p + 1), Algebra.trace (ZMod p) (Galo"
+    },
+    "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar.SphericalSimplexPolar.self_polar_iff": {
+      "module": "D5/S3/Geometry/FiniteGeometry/SphericalSimplexPolar",
+      "name": "SphericalSimplexPolar.self_polar_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:49ed003505857ede252bdf1b1bca2669b65f9a49438f7b892c2d61a0252de100",
+      "line": 54,
+      "signature": "theorem self_polar_iff (b : Module.Basis ι ℝ E) (n : ι → E) (hb : ∀ i, ‖b i‖ = 1) (hn : ∀ i, ‖n i‖ = 1) (hz : ∀ i j, j ≠ i → ⟪n i, b j⟫_ℝ = 0) (hp : ∀ i, 0 < ⟪n i, b i⟫_ℝ) : polar (simplex n) = simplex n ↔ (∀ i, n i = b i) ∧ Orthonormal ℝ b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/FixedPoint/Brouwer.Brouwer": {
       "module": "D5/S3/Geometry/FixedPoint/Brouwer",
@@ -51685,8 +51755,8 @@
       "module": "D5/S3/Weil/ZetaTail/PositiveOrdinateLaw",
       "name": "D5.S3.Weil.ZetaTail.PositiveOrdinateLaw.referenceLaw_logMomentTail",
       "kind": "theorem",
-      "statement_id": "sha256:143b3f0b81537588bd8e7715b441a0ec2f4cf94dd483607c451cefa39a315d83",
-      "line": 333,
+      "statement_id": "sha256:cbf9c0ce6dd2ebae67db14f72fa9166c039ae73505d10c66f01fc15ad19b72ac",
+      "line": 338,
       "signature": "theorem referenceLaw_logMomentTail : (RiemannHypothesis → IsProbabilityMeasure referenceLaw) ∧ ∃ G : ℝ, 2 ≤ G ∧ ∀ g : ℝ, G ≤ g → ∀ s : ℝ, 0 ≤ s → let tail",
       "axioms": [
         "Classical.choice",
