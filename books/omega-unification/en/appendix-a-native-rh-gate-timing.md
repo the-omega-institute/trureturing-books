@@ -12,6 +12,28 @@ S(t)=\Pr(T>t)=\int(1-t/w)_+\,dQ(w),\qquad t\ge0.
 $$
 In distributions on $(0,\infty)$, $S''(dw)=dQ(w)/w$. This follows by differentiating the piecewise linear function $(1-t/w)_+$ twice and integrating against $Q$. Extend $S$ by zero beyond $b$ when reconstructing an atom at $b$. Thus one exact survival curve on $[0,b]$ determines $Q$, and the relation $\Gamma=\beta/\sqrt{W^2-a^2}$ recovers the full proper-time spectral law. The reconstruction uses actual changes of the native address and their coordinate timestamps. It applies to the original proper-time spectral laws that agree on a finite window of Gram data.
 
+### Recovery with a uniform survival error
+
+::: {.theorem #thm-ou-first-transition-stability title="Sector-time law stability from first-transition survival" lean="D5/S3/Analytic/Interpolation/FirstTransitionStability.tail_area_le"}
+Let $Q_1,Q_2$ be laws of the sector time on the same interval $[a,b]$, where $0<a\le b$. Write $T_i(t)=Q_i((t,\infty))$. If the survival curves satisfy $\sup_{t\in[a,b]}|S_1(t)-S_2(t)|\le\epsilon$, then
+$$
+\int_a^b|T_1(t)-T_2(t)|\,dt
+\le (b-a)\epsilon+b\sqrt{\frac{2(b-a)\epsilon}{a}}.
+$$
+:::
+
+The left side is the one-dimensional $1$-Wasserstein distance between the sector-time laws. [Vallender](https://doi.org/10.1137/1118101)
+
+Set $d\nu(w)=w^{-1}\,d(Q_1-Q_2)(w)$ and $H(t)=\nu((t,\infty))$. Integrating the product of two upper-tail indicators in $t$ gives the kernel $\min(w,w')$. Since $\int w\,d\nu(w)=0$, the identity $\min(w,w')=w'-(w'-w)_+$ gives
+$$
+\int_0^b H(t)^2\,dt=-\int_a^b (S_1-S_2)(w)\,d\nu(w)\le 2\epsilon/a.
+$$
+The strict upper-tail difference is $S_1(t)-S_2(t)+tH(t)$. Integrating this bound and applying Cauchy–Schwarz yields the claimed error estimate.
+
+The exponent $1/2$ is sharp for arbitrary compactly supported sector-time laws. Fix $a<a'<b'\le b$, a positive integer $N$, and $h=(b'-a')/(2N)$. For each cell beginning at $x_i=a'+2ih$, use the weighted signed atoms $c(\delta_{x_i}-2\delta_{x_i+h}+\delta_{x_i+2h})$, with $c=1/[N(a'+b')]$. Multiplying each atom by its location gives a difference of two probability laws. Their survival difference vanishes outside the cells and forms a triangle of height $ch$ on each cell. Their strict tail difference is $-cx_i$ on the first half of the cell and $c(x_i+2h)$ on the second. Thus the survival error is $ch$ and the tail area is $h$. All these sector times correspond to finite proper-time ordinates. Sharpness on a fixed arithmetic support remains open.
+
+Transferring the area bound to the law of the proper-time ordinate requires control near $a$, where $w\mapsto \beta/\sqrt{w^2-a^2}$ is singular. The finite synchronization coefficient has the separate instability described below.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives

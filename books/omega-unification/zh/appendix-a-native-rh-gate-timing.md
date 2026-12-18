@@ -12,6 +12,28 @@ S(t)=\Pr(T>t)=\int(1-t/w)_+\,dQ(w),\qquad t\ge0.
 $$
 在 $(0,\infty)$ 上按分布求导两次，得到 $S''(dw)=dQ(w)/w$。这是因为折线函数 $(1-t/w)_+$ 的二阶导数为位于 $w$、质量为 $1/w$ 的原子。恢复 $b$ 处的原子时，把 $S$ 在 $b$ 之后延为零。因此 $[0,b]$ 上的一条精确生存曲线确定 $Q$，再由 $\Gamma=\beta/\sqrt{W^2-a^2}$ 恢复完整固有时谱分布。观测用到原生门的地址变化及其坐标时间戳，也能区分在有限固有时窗口内 Gram 数据一致的正谱。
 
+### 存活曲线有一致误差时的恢复
+
+::: {.theorem #thm-ou-first-transition-stability title="由首跳存活曲线控制扇区时间分布误差" lean="D5/S3/Analytic/Interpolation/FirstTransitionStability.tail_area_le"}
+设两个扇区时间分布 $Q_1,Q_2$ 均支撑于 $[a,b]$，其中 $0<a\le b$。记 $T_i(t)=Q_i((t,\infty))$。若两个存活曲线在该区间上满足 $\sup_{t\in[a,b]}|S_1(t)-S_2(t)|\le\epsilon$，则
+$$
+\int_a^b|T_1(t)-T_2(t)|\,dt
+\le (b-a)\epsilon+b\sqrt{\frac{2(b-a)\epsilon}{a}}.
+$$
+:::
+
+左端是一维扇区时间分布的 $1$-Wasserstein 距离。 [Vallender](https://doi.org/10.1137/1118101)
+
+令 $d\nu(w)=w^{-1}\,d(Q_1-Q_2)(w)$，$H(t)=\nu((t,\infty))$。对两个上尾指示函数的乘积作 $t$ 积分，得到核 $\min(w,w')$。由 $\int w\,d\nu(w)=0$ 及 $\min(w,w')=w'-(w'-w)_+$，可得
+$$
+\int_0^b H(t)^2\,dt=-\int_a^b (S_1-S_2)(w)\,d\nu(w)\le2\epsilon/a.
+$$
+普通严格上尾之差为 $S_1(t)-S_2(t)+tH(t)$。积分并应用 Cauchy–Schwarz 不等式即得所述误差界。
+
+当 $a<b$ 时，在支撑于 $[a,b]$ 的扇区时间分布类上，误差界的指数 $1/2$ 是锐利的。固定 $a<a'<b'\le b$ 和正整数 $N$，令 $h=(b'-a')/(2N)$。在起点为 $x_i=a'+2ih$ 的每个小区间内，取加权带符号原子 $c(\delta_{x_i}-2\delta_{x_i+h}+\delta_{x_i+2h})$，其中 $c=1/[N(a'+b')]$。将每个原子的质量乘以其位置，即得到两个概率分布之差。存活曲线之差在这些小区间之外为零，在每个小区间内形成高度为 $ch$ 的三角形。严格上尾之差在左半区间为 $-cx_i$，在右半区间为 $c(x_i+2h)$。因此存活误差为 $ch$，上尾面积为 $h$。这些扇区时间均对应有限的固有时谱参数。固定算术支撑上的锐性仍是开放问题。
+
+将面积误差界迁移到固有时谱分布，还需控制靠近 $a$ 的质量，因为映射 $w\mapsto \beta/\sqrt{w^2-a^2}$ 在该端点奇异。有限同步系数的不稳定性见下文。
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得
