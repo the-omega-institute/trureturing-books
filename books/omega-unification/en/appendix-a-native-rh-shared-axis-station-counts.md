@@ -192,3 +192,76 @@ $$
 L(y)=-3,\quad L(yz^2)=-21,\quad L(y^3)=22,\quad L(xz)=9,\quad L(x^2y)=10
 $$
 give the two raw values $1$ and $-1$ and satisfy all the other degree-six raw bounds in the exact replay. The witness and the exhaustive upper certificates prove that a third station already increases the full-data worst gain at degree six.
+
+## Minimum station counts for the fourth, eighth, and twelfth degrees {#ou-rh-axis-balanced-station-minimum}
+
+In the full-data problem the minimum station counts attaining the unrestricted gains are four at degree four, eight at degree eight, and twelve at degree twelve. The respective exact gains are $9/5$, $25/7$, and $980/143$. At degrees eight and twelve, every design with fewer stations has gain at most $74/21$ and $23515/3432$, respectively. [Equal-row gain and distinct-station attainment](appendix-a-native-rh-shared-axis-recovery.md#ou-rh-axis-entrywise-balanced) · [Finite gains with two to four stations](#ou-rh-axis-fixed-station-finite)
+
+### A contraction identity for a repeated station
+
+Fix an ordered block of $4r$ labelled slots and a plane target whose second row uses a set $J$ of $2r$ slots. For each $2r$-subset $S$ let $R_S$ be the raw test assigning its slots to row two and its complement to row one. Suppose the slots in the pair $P$ are occupied by the same unit station. Let $R_*$ be the single-axis raw test on the remaining $4r-2$ slots. Then
+$$
+\sum_{|S|=2r}\tau(S)R_S
+=-\binom{2r}{r}\frac{(4r-1)!!}{((2r+1)!!)^2}R_*,
+\qquad
+\tau(S)=
+\begin{cases}
+(r-1)/r & |S\cap P|=1,\\
+-1 & |S\cap P|\in\{0,2\}.
+\end{cases}
+$$
+For fixed stations the product of the two Gaussian pairing sums counts perfect matchings of the $4r$ labels whose edges stay within rows, with the normalization $((2r+1)!!)^2$. For a matching that pairs the repeated slots together, the pair contributes inner product one. All $\binom{2r}{r}$ row assignments of its edges have weight $-1$. If the repeated slots lie on separate edges, the numbers of assignments placing them in separate and equal rows are $2\binom{2r-2}{r-1}$ and $2\binom{2r-2}{r-2}$. Use the convention that the second count is zero at $r=1$. Their weighted contributions cancel. The remaining matchings give the pairing sum for $R_*$, which has normalization $(4r-1)!!$. The identity therefore holds on individual tuples, on probability laws, and on differences of laws.
+
+### Loss in an attaining row
+
+Normalize the full raw moment difference to have maximum absolute value one. Reverse the difference if necessary to make the target nonnegative. Put $\sigma(S)=(-1)^{|S\cap J|}$. The balanced inverse uses each $R_S$ with sign $\sigma(S)$ and a strictly positive absolute coefficient. The absolute coefficients sum to $g_r$, and let $\mu_r$ be the smallest per-subset absolute coefficient. Put $d_S=1-\sigma(S)R_S$. The loss from $g_r$ is at least $\mu_r\sum_S d_S$.
+
+If the repeated slots lie in opposite target rows, choose $S$ containing exactly one of them. Swapping the repeated slots leaves the raw test unchanged and reverses $\sigma(S)$. The same applies to the complementary pair of subsets, which is distinct. The four deficits sum to four.
+
+If the repeated slots lie in the same target row, exchange the target rows if necessary so the pair lies outside $J$. The signed sum in the contraction identity becomes
+$$
+\sum_S \tau(S)\sigma(S)
+=[x^{2r}]\left(2\frac{r-1}{r}x-(1+x^2)\right)(1+x)^{2r-2}(1-x)^{2r}
+=(-1)^r\binom{2r}{r}.
+$$
+The first factor records the split or unsplit pair. To obtain the last value, factor out $(1-x^2)^{2r-2}$ and read the coefficient from the even part of the remaining polynomial. Thus balanced saturation forces the lower-degree raw value to have magnitude
+$$
+T_r=\frac{((2r+1)!!)^2}{(4r-1)!!}.
+$$
+When $T_r>1$, using $|R_*|\le1$ and $|\tau(S)|\le1$ gives
+$$
+\sum_S d_S\ge \left|\sum_S\tau(S)\sigma(S)d_S\right|
+\ge\binom{2r}{r}(1-1/T_r).
+$$
+These two cases give a loss of at least $\mu_r\min(4,\binom{2r}{r}(1-1/T_r))$ for any repeated station when $T_r>1$. The argument applies to each repeated pair on its own, with arbitrary identifications among the remaining slots.
+
+### Evaluation in the three degrees
+
+Let the signed weights on row-distance averages be listed in order of distance $a$ from $J$. At $r=1,2,3$ these weights are respectively
+$$
+\begin{aligned}
+& (3/5,-3/5,3/5),\\
+& (115/168,-5/6,15/28,-5/6,115/168),\\
+& (10675/13728,-1645/1144,4375/4576,-875/1716,
+     4375/4576,-1645/1144,10675/13728).
+\end{aligned}
+$$
+Each signed weight is divided by $\binom{2r}{a}^2$ to get its per-subset coefficient. The replay checks these inverse identities directly. It expands the raw tilt integral on a basis of the invariant plane biforms, with the two target groups symmetrized. The resulting per-subset minima are $3/20$, $5/336$, and $35/27456$. The values of $T_r$ are $3$, $15/7$, and $35/33$. The corresponding upper bounds for a repeated-station balanced target are $8/5$, $74/21$, and $23515/3432$.
+
+For each degree in the statement, targets outside its balanced block are bounded by earlier inverses. At degree four the one-row target has gain at most $1$. At degree eight the triangular bound for smaller row size at most two gives $2$ and covers the nonbalanced or lower-degree targets. At degree twelve the triangular bound for smaller row size at most four gives $9/2$ and covers these targets. Hence the repeated-station bounds suffice for the full problem through each degree. With $4r$ distinct stations the all-odd functional attains $g_r$ while satisfying all raw moment bounds through that degree. This proves each minimum. The ratio $T_{r+1}/T_r=(2r+3)^2/((4r+3)(4r+1))$ is less than one for $r\ge1$, and $T_4<1$. Beyond degree twelve this contraction alone allows the forced raw value.
+
+### Attainment with one repeated pair from degree sixteen
+
+For every $r\ge4$, a balanced target attains $g_r$ with $4r-1$ stations. The argument uses the converse direction of the contraction condition. Choose the repeated pair in the first target group. Collect its two slots in one dual vector $P$, use $X$ for the other $2r-2$ slots in that group, and use $Y$ for the $2r$ second-group slots. The circular-product witness gives a plane tensor whose balanced raw values are $\sigma(S)$ and whose entire raw block has maximum one. Extend its invariant two-group biform to three dimensions and polarize the two slots in $P$. This gives a lift $U_0(P,X,Y)$ of degrees $(2,2r-2,2r)$. Polarization in the remaining slots will make them distinct singletons.
+
+Contraction of the two $P$ slots is $\frac12\Delta_P$. The matching identity applies to the lift as a tensor identity with this contraction, since matchings of the repeated pair trace its two indices. It fixes the aligned contraction value at $X=Y$ a unit vector as $s=(-1)^{r+1}T_r$. To choose the entire contraction, let $V(X,Y)$ be $s(4r-1)$ times the biform of a uniform real unit vector occupying all $4r-2$ remaining slots. Then $V$ has the required aligned value $s$. Write $a=X\cdot X$, $b=Y\cdot Y$, and $c=X\cdot Y$. The difference $V-\frac12\Delta_P U_0$ is a two-vector invariant biform of even degrees. Its terms have the shape $a^{r-1-j}b^{r-j}c^{2j}$ for $0\le j\le r-1$. Its aligned value is zero, so replacing $c^2$ by $ab$ annihilates it. Thus it is divisible by $ab-c^2$.
+
+Let $D(P,X,Y)$ be the determinant of the Gram matrix of these three real-vector arguments. It equals $(P\cdot(X\times Y))^2$. Hence $D$ vanishes on every planar triple and $\frac12\Delta_P D=ab-c^2$. Correct the lift by
+$$
+U=U_0+D\,\frac{V-\frac12\Delta_P U_0}{ab-c^2}.
+$$
+This is a polynomial with the same plane restriction and contraction $V$. By polarization it yields a tensor for the repeated pair and the other distinct stations.
+
+To impose the full raw bounds, restrict to the station parity even at $P$ and odd at every singleton. Begin with the signed functional of mass $s(4r-1)$ obtained by putting all stations at the same uniform vector and projecting to this parity. On all its tests through degree $4r$ the normalized raw value at row degrees $p,q$ has absolute value at most $|s|$. Indeed the only possible total degrees in this parity are $4r-2$ and $4r$, and for even $p,q$ the absolute raw value is $|s|(4r-1)/((p+1)(q+1))$. This is bounded by $|s|$ since $(p+1)(q+1)\ge p+q+1\ge4r-1$. Other parities and odd rows vanish. Now replace the tensor in the block with two $P$ occurrences by $U$. Its difference from the initial tensor is traceless in $P$ and linear in every singleton. Such a tensor changes exactly this block through degree $4r$. For instance, pair it with the corresponding station monomial to get a signed density on the product of uniform spheres. Orthogonality to constants in $P$ eliminates all the other blocks in this parity. Normalization of the sphere moment map recovers the tensor, since the second-degree traceless factor has nonzero multiplier $2/15$ and each linear factor has multiplier $1/3$. The functional has zero mass and can be realized up to scale on an arbitrarily small acute cap by the finite Gram construction. The replaced block is bounded by one, and $|s|=T_r<1$ in the other blocks. This proves attainment with one repeated pair.
+
+At degrees sixteen and twenty the balanced values are $2835/221$ and $7623/323$. They exceed the triangular bounds $10$ and $175/8$ for all other rows and lower degrees. Consequently the full unrestricted gains are attained with fifteen and nineteen stations, respectively. The replay checks the trace correction and every raw row of the prescribed block exactly at both degrees.
