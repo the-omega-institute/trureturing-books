@@ -63,6 +63,26 @@ The first identity follows from $M_{02}^{-1}u=u-(u\cdot Q_0)(Q_2+Q_0)/(1+Q_0\cdo
 
 Each correction has signed half-angle $O(L^2)$. Its closed normal-sphere loop has length $O(L)$ in an $O(L)$ ball, and the connection coefficients in a radial frame are $O(L)$. On a cube of such small half-angles the derivative of the vector logarithm of the ordered three-factor product differs from the axis matrix by $O(L^2)$. Integrating along segments gives a lower difference bound $cL$ times the angle difference. The inverse is unique on the cube and amplifies absolute errors by at most order $1/L$. This factor is sharp locally because some unit direction has derivative gain $O(L)$. If $H$ were algebraic, its ordered product identity would give an isolated real solution of polynomial equations over the real algebraic numbers for the three cosine and sine pairs. Such a solution has algebraic coordinates. The two prefix sides are mixed and have distinct endpoint radii. The one-leg azimuth theorem makes their Clairaut momenta transcendental when the endpoint normals are algebraic. Algebraic transport would make $c=\cos\int\sin\lambda\,d\varphi$ algebraic in the algebraic endpoint latitude and azimuth frames. The relation $p^2=(R_0R_1)^2(1-c^2)/(R_0^2+R_1^2-2R_0R_1c)$ would then make $p^2$ algebraic. Its denominator is positive for the distinct radii here. This contradiction makes the individual prefix corrections nonalgebraic and rules out algebraic $H$. [One-leg azimuth theorem and transport formula](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-oblique-geodesic-transcendence)
 
+### The cubic transport difference on the connector
+
+Compare the actual edge and the round minor arc between the same two marks in a regular section. Both edges must sweep the same azimuth, so each has its own Clairaut momentum. Put $f(a)=b\cos a-1/2$ and write $k_{b,f}(a,P)=bP/[f(a)\sqrt{f(a)^2-P^2}]$ for the azimuth rate with respect to latitude on the regular branch. The round rate is $k_{1,\cos}$. Let $s$ be the shrinking prefix scale and $u$ the other shape parameters in a real normed space.
+
+Fix an integer $n\ge1$ and two marks $(a_j,w_j)$ near $(0,u_0)$, where $w_j$ are pure imaginary unit quaternions. Suppose $a_0,w_0,\sigma,V$ are $C^n$ there and $a_1-a_0=s\sigma$, $w_1-w_0=sV$, with $\sigma,V$ both nonzero at collapse. For $a=a_0(0,u_0)$, assume $b>0$, $f(a)>0$, $\sin a\ne0$, $b\cos a\le1$, and $(\|V(0,u_0)\|/\sigma(0,u_0))^2>(b/f(a))^2$.
+
+There exist physical and round momenta $P,R$ such that, at nearby positive scales, the azimuth integrals $\int_{a_0}^{a_1}k_{b,f}(t,P)\,dt$ and $\int_{a_0}^{a_1}k_{1,\cos}(t,R)\,dt$ both equal $2\arcsin(\|w_1-w_0\|/2)$. Define
+$$
+\theta=\int_{a_0}^{a_1}\sin t\,[k_{b,f}(t,P)-k_{1,\cos}(t,R)]\,dt,\quad
+N_0=\sin a_0+\cos a_0\,w_0,\quad d=\operatorname{Im}(w_0w_1).
+$$
+There are jointly $C^n$ functions $F,A,Q$ with $F(0,u_0)\ne0$ and $Q(0,u_0)=F(0,u_0)A(0,u_0)/2$. At sufficiently small positive scales, $A=-\bar N_0d/\|d\|$ is a pure imaginary unit quaternion and
+$$
+\theta=s^3F,\qquad \cos(\theta/2)+\sin(\theta/2)A=1+s^3Q .
+$$
+
+[Lean source for the connector formula](https://github.com/the-omega-institute/trureturing/blob/625ae3663d9ef83b8d6ab37e76eaacaf29144e20/D5/S3/Geometry/Clairaut/GaussPrefixConnector.lean#L243)
+
+The azimuth integrals agree, so we may subtract the interval mean from the weight $\sin t$ in their transport difference. The leading term comes from the first variation of the weight paired with the first variation of the difference of the azimuth rates. The axis uses the latitude and positive azimuth orientation at the starting mark. The quaternion product of the two unit tangents after left translation gives $A$. The theorem takes a common smooth family of endpoints as input. Realizing that family with the prefixes of two terminal-matched routes and controlling the ordered product of all three edge rotations are separate geometric obligations.
+
 ## A fourth-order reading at the fourth positive zero {#ou-fixed-base-triangle-fourth-zero}
 
 In a side's two-dimensional section, put $b=1/\sqrt2$ and $f=b\cos\lambda-1/2$. The physical and round metrics are $b^2d\lambda^2+f^2d\varphi^2$ and $d\lambda^2+\cos^2\lambda d\varphi^2$. For a physical unit-speed departure with meridional fraction $\mu=b\dot\lambda$ and positive azimuth speed, the wedge of its round velocity with its round covariant acceleration is
