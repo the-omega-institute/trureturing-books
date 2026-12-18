@@ -147,3 +147,48 @@ $$
 \frac{\binom aj\binom bj j!(a-j-1)!!(b-j-1)!!}{(a+b+1)!!}.
 $$
 The coefficient counts the $j$ cross pairs and the within-station pairs in a Gaussian pairing. Substitution in the products $R_{a,b}R_{d,e}$ with $a+b+d+e\le8$ gives the stated finite bound, checked by exact rational enumeration in the replay. The same Gram construction realizes this functional by acute pair laws.
+
+## Exact gains through degree ten at two, three, and four stations {#ou-rh-axis-fixed-station-finite}
+
+Use all the raw moments through degree $k$ and take the largest coordinatewise gain over plane targets through the same degree. The following values hold for laws supported on arbitrarily close, acute station configurations.
+
+| $k$ | Two stations | Three stations | Four stations |
+| --- | ---: | ---: | ---: |
+| $4$ | $1$ | $1$ | $9/5$ |
+| $6$ | $1$ | $9/7$ | $2$ |
+| $8$ | $57/56$ | $41/28$ | $73/21$ |
+| $10$ | $97/77$ | $1264/693$ | $4$ |
+
+With four stations the unrestricted gain is attained at degree six. The smaller even row degree is at most two, so triangular inversion has gain at most $2$. At degree eight the unrestricted gain is $25/7$ by the equal-row formula, since rows of smaller even degree have gain at most $2$. Thus four stations cannot attain the unrestricted value at degree eight. [Equal-row inversion](appendix-a-native-rh-shared-axis-recovery.md#ou-rh-axis-entrywise-balanced) · [Two-station asymptotic](#ou-rh-axis-two-station-joint)
+
+### Raw and plane moment polynomials
+
+Write $g_{ij}=A_i\cdot A_j$ for unit stations $A_i$, and use vectors of station powers $\mathbf a,\mathbf b$ for the two rows. Let $W_{\mathbf a}$ be the Gaussian pairing sum for the corresponding station slots, with weight $g_{ij}$ for an edge between stations $i,j$. The single-axis row is $R_{\mathbf a}=W_{\mathbf a}/(|\mathbf a|+1)!!$ for even row degree. The raw test is $R_{\mathbf a}R_{\mathbf b}$. Both raw and orthogonal rows vanish if either row degree is odd.
+
+For the plane target $P_{\mathbf a,\mathbf b}$, condition on the first axis $u$ and average the second over the perpendicular circle. With $h=|\mathbf b|/2$, the exact polynomial is
+$$
+P_{\mathbf a,\mathbf b}
+=\frac{1}{2^h h!}
+\sum_{\substack{0\le\mathbf d\le\mathbf b\\|\mathbf d|\ {\rm even}}}
+(-1)^{|\mathbf d|/2} (|\mathbf d|-1)!!
+\binom{\mathbf b}{\mathbf d} W_{\mathbf b-\mathbf d} R_{\mathbf a+\mathbf d}.
+$$
+Here $\binom{\mathbf b}{\mathbf d}=\prod_i\binom{b_i}{d_i}$ and $(-1)!!=1$. The denominator is the Gaussian radial moment in two dimensions. Each projected pairing has weight $g_{ij}-(u\cdot A_i)(u\cdot A_j)$. Choosing the slots for the negative terms gives the binomial factor, and pairing those slots gives the double factorial. This calculation uses the unit-sphere radial moment in $R_{\mathbf a+\mathbf d}$.
+
+### Exact finite certificates and their realizability
+
+For two or three stations the off-diagonal Gram entries range over an open set, so their monomials are independent. For four stations use the quotient by $\det(g_{ij})$. To check that this is the complete relation, regard the determinant as a quadratic in $g_{34}$, with leading coefficient $-(1-g_{12}^2)$. Its content in the other five variables is one. Neither factor $g_{12}\pm1$ divides its constant term, as seen by setting $g_{13}\ne0$ and the other off-diagonal entries except $g_{12}$ to zero. On an open set of the other five entries, choose a positive definite Gram matrix for the first three stations. The two choices of unit fourth station with prescribed projections on the first two yield distinct values of $g_{34}$ generically. A polynomial vanishing on the unit configurations vanishes at both roots. Division over the fraction field and Gauss's lemma give divisibility by the determinant. A relation valid on any open acute cap holds on all unit configurations by real analytic continuation on the connected product of spheres. With the lexicographic order on the entries $g_{12},g_{13},g_{14},g_{23},g_{24},g_{34}$, the leading term of the determinant is $g_{12}^2g_{34}^2$, so reduction preserves the degree bound.
+
+After removing constants the problem is a finite linear program on moment differences in each station sign parity. A station flip acts on the Gram variables by $g_{ij}\mapsto s_i s_jg_{ij}$ with $s_i\in\{-1,1\}$. Every row and target has the character given by its total station powers. The determinant respects every such parity. A witness for one parity can be extended by zero on the others. Its realizability does not require the acute cap to be invariant under station flips. Instead, choose a reference probability with positive density on a closed neighborhood inside the cap, and use the positive definite Gram matrix of the restricted polynomial basis to solve for a bounded density representing the functional. The functional kills constants. Adding and subtracting a sufficiently small multiple of the density gives two probability laws and preserves the ratio.
+
+The replay enumerates targets up to station permutation and exchange of the two rows, together with all degree-bounded raw polynomials. For each of the 1,110 target polynomials across the table it verifies an exact rational linear combination of raw polynomials modulo constants. The sum of absolute coefficients is an upper certificate. For each table entry it verifies a rational functional obeying all raw bounds and attaining that entry. The numerical linear program supplies candidate supports and the rational identities and inequalities are checked independently.
+
+For the six-degree three-station value, put $x=g_{12}$, $y=g_{13}$, and $z=g_{23}$. Take the target with first-row powers $(0,1,3)$ and second-row powers $(1,1,0)$. The conditional circle formula gives
+$$
+P=\frac9{14}\left(\frac{xz}{9}-\frac{y(1+2z^2)}{45}\right).
+$$
+The two terms in parentheses are raw tests, giving the upper certificate $9/7$. In the target parity the monomial values
+$$
+L(y)=-3,\quad L(yz^2)=-21,\quad L(y^3)=22,\quad L(xz)=9,\quad L(x^2y)=10
+$$
+give the two raw values $1$ and $-1$ and satisfy all the other degree-six raw bounds in the exact replay. The witness and the exhaustive upper certificates prove that a third station already increases the full-data worst gain at degree six.
