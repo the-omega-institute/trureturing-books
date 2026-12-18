@@ -16,14 +16,14 @@ In this concluding chapter of *[Forge and Sanctuary](sanctuary.md)*, we audit fo
 
 In [Chapter 1](ch01-measurement.md) and [Chapter 2](ch02-born-rule.md), we saw that when both the state $\rho = \lvert\psi\rangle\langle\psi\rvert$ and the projector $P_k = \lvert\phi\rangle\langle\phi\rvert$ have rank one, the trace pairing $\Tr(\rho P_k)$ collapses to the squared modulus of the inner product $\lvert\langle\phi \mid \psi\rangle\rvert^2$. Let us open `D5/S3/Observer/BornReduction.lean:27` and inspect the exact Lean 4 proof (Panel I of the chapter overview figure).
 
-For a finite index type $n$ (`[Fintype n]`) and vectors $\phi, \psi : n \to \mathbb{C}$, the rank-one outer product is `Matrix.vecMulVec psi (star psi)` with $(i, j)$ entry $\psi_i \overline{\psi_j}$, the Hermitian inner product is the dot product `star phi ⬝ᵥ psi` $= \sum_{i \in n} \overline{\phi_i}\psi_i$, and the outcome weight is
+For a finite index type $n$ and vectors $\phi, \psi : n \to \mathbb{C}$, the rank-one outer product `Matrix.vecMulVec` has $(i, j)$ entry $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)_{ij} = \psi_i \overline{\psi_j}$, the Hermitian inner product is the dot product $\operatorname{star}\phi \bullet_{v} \psi = \sum_{i \in n} \overline{\phi_i}\psi_i$, and the outcome weight is
 
 $$
 \operatorname{recordWeight}(P, \rho, k) = \operatorname{bornProbability}(\rho, P_k) = \Tr(\rho \cdot P_k) \in \mathbb{C}.
 $$
 
 ::: {.theorem #thm-audit-rank-one-born title="Rank-One Pure-State Born Modulus-Squared Reduction (Kernel Audit)" lean="D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction"}
-Let $n$ be a finite index type (`[Fintype n]`), let $\kappa$ be an outcome index type, let $P : \kappa \to M_n(\mathbb{C})$ be an operator family, let $\rho \in M_n(\mathbb{C})$ be a square complex matrix, let $k \in \kappa$ be an outcome, and let $\phi, \psi : n \to \mathbb{C}$ be complex vectors. Suppose
+Let $n$ be a finite index type, let $\kappa$ be an outcome index type, let $P : \kappa \to M_n(\mathbb{C})$ be an operator family, let $\rho \in M_n(\mathbb{C})$ be a square complex matrix, let $k \in \kappa$ be an outcome, and let $\phi, \psi : n \to \mathbb{C}$ be complex vectors. Suppose
 
 $$
 P_k = \operatorname{Matrix.vecMulVec}\bigl(\phi,\, \operatorname{star}\phi\bigr), \qquad \rho = \operatorname{Matrix.vecMulVec}\bigl(\psi,\, \operatorname{star}\psi\bigr).
@@ -37,14 +37,14 @@ $$
 :::
 
 ::: proof
-In `D5/S3/Observer/BornReduction.lean:27`, the frozen kernel proof simplifies the left-hand side through a single ten-lemma `rw` chain and closes via `simpa` with the conjugate-product norm-squared identity; tracing those ten rewrites and final folding step by step:
+In `D5/S3/Observer/BornReduction.lean:27`, the frozen kernel proof simplifies the left-hand side through a single ten-lemma equational chain and closes with the conjugate-product norm-squared identity; tracing those ten rewrites and final folding step by step:
 
-1. `recordWeight` and `bornProbability` unfold the left-hand side to $\Tr(\rho \cdot P_k)$;
-2. `hPureState` and `hProjection` substitute $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)$ and $\operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$;
+1. Unfolding `recordWeight` and `bornProbability` rewrites the left-hand side as $\Tr(\rho \cdot P_k)$;
+2. Substituting the rank-one pure-state and rank-one projection hypotheses replaces $\rho$ and $P_k$ with $\operatorname{vecMulVec}(\psi, \operatorname{star}\psi)$ and $\operatorname{vecMulVec}(\phi, \operatorname{star}\phi)$;
 3. `Matrix.vecMulVec_mul_vecMulVec` contracts the product of outer products into $(\operatorname{star}\psi \bullet_{v} \phi) \bullet \operatorname{vecMulVec}(\psi, \operatorname{star}\phi)$;
 4. `Matrix.trace_vecMulVec` and `dotProduct_smul` evaluate the trace of the outer product as $(\operatorname{star}\psi \bullet_{v} \phi) \bullet (\operatorname{star}\phi \bullet_{v} \psi)$;
-5. `dotProduct_comm psi (star phi)`, `Matrix.star_dotProduct`, and `smul_eq_mul` rewrite the first factor as the complex conjugate $\operatorname{star}(\operatorname{star}\phi \bullet_{v} \psi)$, producing $\overline{z} \cdot z$ for $z = \operatorname{star}\phi \bullet_{v} \psi$;
-6. Finally, `Complex.normSq_eq_conj_mul_self.symm` and `Complex.normSq_eq_norm_sq` fold $\overline{z} z$ into `((‖star phi ⬝ᵥ psi‖ ^ 2 : ℝ) : ℂ)`.
+5. `dotProduct_comm`, `Matrix.star_dotProduct`, and `smul_eq_mul` rewrite the first factor as the complex conjugate $\operatorname{star}(\operatorname{star}\phi \bullet_{v} \psi)$, producing $\overline{z} \cdot z$ for $z = \operatorname{star}\phi \bullet_{v} \psi$;
+6. Finally, applying `Complex.normSq_eq_conj_mul_self` in reverse together with `Complex.normSq_eq_norm_sq` folds $\overline{z} z$ into $\bigl(\norm{\operatorname{star}\phi \bullet_{v} \psi}^2 : \mathbb{R}\bigr)$ embedded into $\mathbb{C}$.
 
 The full proof is checked by the Lean kernel.
 :::
@@ -53,10 +53,10 @@ The full proof is checked by the Lean kernel.
 **The rank-one reduction is a chain of six rewrites.** Read from the top; beside each arrow is the lemma the proof uses for that step. The trace is first split into the two outer products $\lvert\psi\rangle\langle\psi\rvert$ and $\lvert\phi\rangle\langle\phi\rvert$; multiplying them contracts out one inner product, taking the trace contracts out another, the two are complex conjugates of each other, and their product is the cyan $\lvert z\rvert^2$ with $z = \langle\phi\mid\psi\rangle$. The chain ends in the green [@thm-audit-rank-one-born].
 :::
 
-Next, `D5/S3/Observer/Conditioning/RankOneBornPairingWeight.lean:36` links this single-branch modulus-squared identity to the trace pairing and the full weighted ensemble decomposition of `unreadState P rho` (upper-middle panel of the chapter overview figure).
+Next, `D5/S3/Observer/Conditioning/RankOneBornPairingWeight.lean:36` links this single-branch modulus-squared identity to the trace pairing and the full weighted ensemble decomposition of $\operatorname{unreadState}(P, \rho)$ (upper-middle panel of the chapter overview figure).
 
 ::: {.lemma #lemma-audit-born-pairing-weight title="Three-Conjunct Bridge for Rank-One Born Pairing and Unread Ensemble Decomposition (Kernel Audit)" lean="D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight"}
-Let $n$ be a finite index type with decidable equality (`[Fintype n] [DecidableEq n]`), let $\kappa$ be a finite outcome type (`[Fintype kappa]`), let $P : \kappa \to M_n(\mathbb{C})$ satisfy `hP : IsRecordMeasurement P`, and let $\rho \in M_n(\mathbb{C})$ satisfy `hState : rho.PosSemidef ∧ Matrix.trace rho = 1`. Given $k \in \kappa$ and vectors $\phi, \psi : n \to \mathbb{C}$ satisfying
+Let $n$ be a finite index type with decidable equality, let $\kappa$ be a finite outcome type, let $P : \kappa \to M_n(\mathbb{C})$ satisfy $\operatorname{IsRecordMeasurement}(P)$, and let $\rho \in M_n(\mathbb{C})$ satisfy positive semidefiniteness $\rho \succeq 0$ and unit trace $\Tr(\rho) = 1$. Given $k \in \kappa$ and vectors $\phi, \psi : n \to \mathbb{C}$ satisfying
 
 $$
 P_k = \operatorname{Matrix.vecMulVec}\bigl(\phi,\, \operatorname{star}\phi\bigr), \qquad \rho = \operatorname{Matrix.vecMulVec}\bigl(\psi,\, \operatorname{star}\psi\bigr),
@@ -73,33 +73,35 @@ all three identities hold simultaneously:
 :::
 
 ::: proof
-In `RankOneBornPairingWeight.lean:36`, `refine ⟨?_, ?_, ?_⟩` splits the goal into three conjuncts:
+In `RankOneBornPairingWeight.lean:36`, the proof splits the conjunction into three subgoals:
 
-- Conjunct 1 applies `rank_one_pure_state_modulus_square_reduction P rho k phi psi hProjection hPureState`;
-- Conjunct 2 holds by definitional reflexivity `rfl`;
-- Conjunct 3 invokes `unread_eq_weighted_ensemble hP hState.1` from `Conditioning.lean:189`. For each outcome $j \in \kappa$, the proof splits by `by_cases hk : recordWeight P rho j = 0`:
-  - When $w_j \neq 0$, `smul_smul` and `mul_inv_cancel₀ hk` simplify $w_j \bullet (w_j^{-1} \bullet (P_j \rho P_j)) = P_j \rho P_j$;
-  - When $w_j = 0$, the left-hand side is $0 \bullet \operatorname{conditionalState}(P, \rho, j) = 0$, while on the right-hand side `compressed_eq_zero_of_recordWeight_eq_zero` proves $P_j \rho P_j = 0$ by combining positive semidefiniteness `(P j * rho * P j).PosSemidef` with $\Tr(P_j \rho P_j) = w_j = 0$ and applying Mathlib's `PosSemidef.trace_eq_zero_iff.mp` (**a positive-semidefinite matrix with zero trace is identically the zero matrix**).
+- Conjunct 1 applies `rank_one_pure_state_modulus_square_reduction`;
+- Conjunct 2 holds directly by definitional reflexivity;
+- Conjunct 3 invokes `unread_eq_weighted_ensemble` from `Conditioning.lean:189`. For each outcome $j \in \kappa$, the proof branches on whether the weight $w_j = \operatorname{recordWeight}(P, \rho, j)$ vanishes:
+  - When $w_j \neq 0$, `smul_smul` and right-inverse cancellation `mul_inv_cancel₀` simplify $w_j \bullet (w_j^{-1} \bullet (P_j \rho P_j)) = P_j \rho P_j$;
+  - When $w_j = 0$, the left-hand side is $0 \bullet \operatorname{conditionalState}(P, \rho, j) = 0$, while on the right-hand side `compressed_eq_zero_of_recordWeight_eq_zero` proves $P_j \rho P_j = 0$ by combining positive semidefiniteness $P_j \rho P_j \succeq 0$ with $\Tr(P_j \rho P_j) = w_j = 0$ and applying Mathlib's `PosSemidef.trace_eq_zero_iff` (**a positive-semidefinite matrix with zero trace is identically the zero matrix**).
 
-Lines 57–91 of `RankOneBornPairingWeight.lean` also include three anonymous `example` probes (at lines 57, 72, and 88): Probe 1 (`line 57`) projects `.2.1` (the trace-pairing identity $\operatorname{recordWeight}(P, \rho, k) = \Tr(\rho P_k)$), Probe 2 (`line 72`) projects `.2.2` (the weighted-ensemble reconstruction $\operatorname{unreadState}(P, \rho) = \sum_j \operatorname{recordWeight}(P, \rho, j)\bullet\operatorname{conditionalState}(P, \rho, j)$), and Probe 3 (`line 88`) proves `Matrix.trace (0 : Matrix n n ℂ) ≠ 1` ($\Tr(0) \neq 1$), verifying that the zero matrix $\rho = 0$ is excluded by the trace-one state hypothesis $\Tr(\rho) = 1$. The full proof is checked by the Lean kernel.
+Lines 57–91 of `RankOneBornPairingWeight.lean` also include three anonymous verification probes (at lines 57, 72, and 88): Probe 1 (line 57) extracts the second conjunct (the trace-pairing identity $\operatorname{recordWeight}(P, \rho, k) = \Tr(\rho P_k)$), Probe 2 (line 72) extracts the third conjunct (the weighted-ensemble reconstruction $\operatorname{unreadState}(P, \rho) = \sum_j \operatorname{recordWeight}(P, \rho, j)\bullet\operatorname{conditionalState}(P, \rho, j)$), and Probe 3 (line 88) proves that the zero matrix in $M_n(\mathbb{C})$ has trace $\Tr(0) \neq 1$, verifying that $\rho = 0$ is excluded by the trace-one state hypothesis $\Tr(\rho) = 1$. The full proof is checked by the Lean kernel.
 :::
 
 ::: {.figure src="ch28-bridge-skeleton"}
-**The three-conjunct bridge: one conjunct borrows the previous theorem, one holds by definition, one splits each term into two cases.** The green "① rank one" is [@thm-audit-rank-one-born]; ② is `rfl`; ③ is `unread_eq_weighted_ensemble`, which branches for each $j$ on whether $w_j$ vanishes — if not, the scalar factors cancel; if so, the dashed hypothesis $\rho \succeq 0$ forces $P_j \rho P_j = 0$. All three meet in the green [@lemma-audit-born-pairing-weight]; in the figure $\rho_j$ stands for $\operatorname{conditionalState}(P, \rho, j)$.
+**The three-conjunct bridge: one conjunct borrows the previous theorem, one holds by definition, one splits each term into two cases.** The green "① rank one" is [@thm-audit-rank-one-born]; ② holds directly by definitional reflexivity; ③ is `unread_eq_weighted_ensemble`, which branches for each $j$ on whether $w_j$ vanishes — if not, the scalar factors cancel; if so, the dashed hypothesis $\rho \succeq 0$ forces $P_j \rho P_j = 0$. All three meet in the green [@lemma-audit-born-pairing-weight]; in the figure $\rho_j$ stands for $\operatorname{conditionalState}(P, \rho, j)$.
 :::
 
 ## Lüders Conditional State Validity and the Unread Fixed-Point Equivalence {#sec-audit-conditional-state-and-fixed-point}
 
-We now turn to lines 108 and 143 of `D5/S3/Observer/Conditioning.lean` (lower-middle and right panels of the chapter overview figure). Given an outcome $k \in \kappa$, the **Lüders conditional state** is defined at `Conditioning.lean:137` as
+We now turn to lines 108 and 143 of `D5/S3/Observer/Conditioning.lean` to audit the two central theorems of observer conditioning (lower-middle and right panels of the chapter overview figure).
+
+At `Conditioning.lean:137`, given an outcome $k \in \kappa$, the **Lüders conditional state** is defined as
 
 $$
 \operatorname{conditionalState}(P, \rho, k) = \bigl(\operatorname{recordWeight}(P, \rho, k)\bigr)^{-1} \bullet (P_k \rho P_k).
 $$
 
-Because division and inversion in Lean's `ℂ` are total (`0⁻¹ = 0`), the definition of `conditionalState` requires no nonzero proof argument; however, proving that the resulting matrix is a valid physical state (positive semidefinite with unit trace) requires the explicit hypothesis `hk : recordWeight P rho k ≠ 0`.
+Because multiplicative inversion on $\mathbb{C}$ in Mathlib is total with default value $0^{-1} = 0$, the definition of `conditionalState` requires no nonzero proof argument; however, proving that the resulting matrix is a valid physical state (positive semidefinite with unit trace) requires the explicit nonzero-weight hypothesis $\operatorname{recordWeight}(P, \rho, k) \neq 0$.
 
 ::: {.proposition #prop-audit-conditional-state title="Positive Semidefiniteness and Unit Trace of Lüders Conditional States (Kernel Audit)" lean="D5/S3/Observer/Conditioning.conditionalState_isState"}
-Let $n$ be a finite index type with decidable equality (`[Fintype n] [DecidableEq n]`), let $\kappa$ be a finite outcome type (`[Fintype kappa]`), let $P : \kappa \to M_n(\mathbb{C})$ satisfy `hP : IsRecordMeasurement P`, and let $\rho \in M_n(\mathbb{C})$ satisfy `hRho : rho.PosSemidef` and `hTr : Matrix.trace rho = 1`. For any outcome $k \in \kappa$ with nonzero weight (`hk : recordWeight P rho k ≠ 0`),
+Let $n$ be a finite index type with decidable equality, let $\kappa$ be a finite outcome type, let $P : \kappa \to M_n(\mathbb{C})$ satisfy $\operatorname{IsRecordMeasurement}(P)$, and let $\rho \in M_n(\mathbb{C})$ satisfy $\rho \succeq 0$ and $\Tr(\rho) = 1$. For any outcome $k \in \kappa$ with nonzero weight $\operatorname{recordWeight}(P, \rho, k) \neq 0$,
 
 $$
 \bigl(\operatorname{conditionalState}(P, \rho, k)\bigr).\operatorname{PosSemidef} \qquad\land\qquad \Tr\bigl(\operatorname{conditionalState}(P, \rho, k)\bigr) = 1.
@@ -107,17 +109,17 @@ $$
 :::
 
 ::: proof
-In `D5/S3/Observer/Conditioning.lean:143` (prefixed with `omit decEqKappa in`), the proof proceeds in four steps:
+In `D5/S3/Observer/Conditioning.lean:143` (explicitly omitting decidable equality on $\kappa$ since no comparison between distinct outcomes is needed), the proof proceeds in four steps:
 
-1. **Positive semidefiniteness of the compressed numerator (`hCompressed`)**: Rewriting `hP.selfAdjoint k` as `(P k)ᴴ = P k` and applying `hRho.mul_mul_conjTranspose_same (P k)` establishes `(P k * rho * P k).PosSemidef`;
-2. **Trace of the compressed numerator (`hTraceCompressed`)**: Using `Matrix.trace_mul_cycle`, `hP.idempotent k`, and `Matrix.trace_mul_comm`, a `calc` chain proves
+1. **Positive semidefiniteness of the compressed numerator $P_k \rho P_k$**: Self-adjointness $P_k^* = P_k$ together with `mul_mul_conjTranspose_same` directly establishes $P_k \rho P_k \succeq 0$;
+2. **Trace of the compressed numerator**: Using `Matrix.trace_mul_cycle`, projection idempotence $P_k^2 = P_k$, and `Matrix.trace_mul_comm`, a four-step trace identity proves
    $$
    \Tr(P_k \rho P_k) = \Tr(P_k P_k \rho) = \Tr(P_k \rho) = \Tr(\rho P_k) = \operatorname{recordWeight}(P, \rho, k);
    $$
-3. **Nonnegativity of the weight and its inverse**: Applying `(born_probability_skeleton rho hRho hTr).2.2 (P k) (hP.selfAdjoint k) (hP.idempotent k)` yields `hWeightNonneg : 0 ≤ recordWeight P rho k`, so `inv_nonneg.mpr hWeightNonneg` gives `0 ≤ (recordWeight P rho k)⁻¹`;
+3. **Nonnegativity of the weight and its inverse**: Applying the third conjunct of `born_probability_skeleton` to $P_k$ (using $P_k^* = P_k$ and $P_k^2 = P_k$) yields $0 \le \operatorname{recordWeight}(P, \rho, k)$, so `inv_nonneg` gives $0 \le (\operatorname{recordWeight}(P, \rho, k))^{-1}$;
 4. **Concluding both conjuncts**:
-   - Positive semidefiniteness follows from `hCompressed.smul (inv_nonneg.mpr hWeightNonneg)`;
-   - Unit trace follows from `Matrix.trace_smul`, `hTraceCompressed`, and left inverse cancellation `inv_mul_cancel₀ hk`: $w_k^{-1} \cdot w_k = 1$.
+   - Positive semidefiniteness follows from closure of the positive-semidefinite cone under nonnegative scalar multiplication `PosSemidef.smul`;
+   - Unit trace follows from `Matrix.trace_smul`, the compressed-trace equality from Step 2, and left inverse cancellation `inv_mul_cancel₀`: $w_k^{-1} \cdot w_k = 1$.
 
 The full proof is checked by the Lean kernel.
 :::
@@ -133,7 +135,7 @@ Finally, we audit `unreadState_fixed_iff` at `D5/S3/Observer/Conditioning.lean:1
 :::
 
 ::: {.corollary #cor-audit-unread-fixed-iff title="Necessary and Sufficient Off-Diagonal Block Criterion for Unread Measurement Fixed Points (Kernel Audit)" lean="D5/S3/Observer/Conditioning.unreadState_fixed_iff"}
-Let $n$ be a finite index type with decidable equality (`[Fintype n] [DecidableEq n]`), let $\kappa$ be a finite outcome type (`[Fintype kappa]`), let $P : \kappa \to M_n(\mathbb{C})$ satisfy `hP : IsRecordMeasurement P`, and let $\rho \in M_n(\mathbb{C})$ be any square complex matrix. Then $\rho$ is a fixed point of the unread measurement map if and only if all off-diagonal projection blocks vanish:
+Let $n$ be a finite index type with decidable equality, let $\kappa$ be a finite outcome type, let $P : \kappa \to M_n(\mathbb{C})$ satisfy $\operatorname{IsRecordMeasurement}(P)$, and let $\rho \in M_n(\mathbb{C})$ be any square complex matrix. Then $\rho$ is a fixed point of the unread measurement map if and only if all off-diagonal projection blocks vanish:
 
 $$
 \operatorname{unreadState}(P, \rho) = \rho \;\Longleftrightarrow\; \forall k, l \in \kappa,\; k \neq l \longrightarrow P_k \rho P_l = 0.
@@ -143,15 +145,18 @@ $$
 ::: proof
 In `D5/S3/Observer/Conditioning.lean:108`:
 
-1. **Forward implication (`→`)**: Assume `hFixed : unreadState P rho = rho` and take $k, l \in \kappa$ with `hkl : k ≠ l`. Rewriting the central $\rho$ in $P_k \rho P_l$ via `← hFixed` and applying `left_project_unread hP rho k` (`P k * unreadState P rho = P k * rho * P k`) transforms the expression into
+1. **Forward implication ($\Rightarrow$)**: Assume $\operatorname{unreadState}(P, \rho) = \rho$ and take distinct outcomes $k, l \in \kappa$ ($k \neq l$). Replacing the central $\rho$ in $P_k \rho P_l$ by $\operatorname{unreadState}(P, \rho)$ and applying left-projection absorption `left_project_unread` ($P_k \cdot \operatorname{unreadState}(P, \rho) = P_k \rho P_k$) transforms the expression into
    $$
    (P_k \rho P_k) P_l = P_k \rho (P_k P_l).
    $$
-   Pairwise orthogonality `hP.orthogonal k l hkl : P k * P l = 0` immediately yields $P_k \rho \cdot 0 = 0$.
-2. **Converse implication (`←`)**: Assume `hOffDiagonal : ∀ k l, k ≠ l → P k * rho * P l = 0`. First, the helper identity `hRow (k : kappa) : P k * rho = P k * rho * P k` is proved by inserting the completeness resolution `1 = ∑ l, P l` (`hP.complete`) on the right of $P_k \rho$, distributing multiplication across the sum via `Matrix.mul_sum`, and collapsing $\sum_{l \in \kappa} P_k \rho P_l$ to the single term $l = k$ via `Finset.sum_eq_single k` and `hOffDiagonal`. Summing `hRow k` over all $k \in \kappa$ and using completeness a second time gives
-   $$
-   \operatorname{unreadState}(P, \rho) = \sum_{k \in \kappa} P_k \rho P_k = \sum_{k \in \kappa} P_k \rho = \Bigl(\sum_{k \in \kappa} P_k\Bigr)\rho = 1 \cdot \rho = \rho.
-   $$
+   Pairwise orthogonality $P_k P_l = 0$ immediately yields $P_k \rho \cdot 0 = 0$.
+2. **Converse implication ($\Leftarrow$)**: Assume $P_k \rho P_l = 0$ for all $k \neq l$. First establish the row-absorption identity $P_k \rho = P_k \rho P_k$ for every $k \in \kappa$:
+   - Insert the completeness resolution $\sum_{l \in \kappa} P_l = 1$ on the right of $P_k \rho$ and distribute multiplication via `Matrix.mul_sum` to obtain $P_k \rho \cdot 1 = P_k \rho \bigl(\sum_{l \in \kappa} P_l\bigr) = \sum_{l \in \kappa} P_k \rho P_l$;
+   - Apply single-index sum elimination `Finset.sum_eq_single`: for every $l \neq k$, off-diagonal block vanishing forces $P_k \rho P_l = 0$, collapsing the entire sum to $P_k \rho P_k$;
+   - Sum over all $k \in \kappa$ and apply completeness $\sum_{k \in \kappa} P_k = 1$ a second time:
+     $$
+     \operatorname{unreadState}(P, \rho) = \sum_{k \in \kappa} P_k \rho P_k = \sum_{k \in \kappa} P_k \rho = \Bigl(\sum_{k \in \kappa} P_k\Bigr)\rho = 1 \cdot \rho = \rho.
+     $$
 
 The full proof is checked by the Lean kernel.
 :::
@@ -164,7 +169,7 @@ Completing the audit table begun in [Inside the Lean 4 Axiom Sanctuary (Part I):
 | :---------: | ---------------------------- | ---------------------------- | :------------------: | ----------------------------------------------------- |
 | Ch 2 / Forge and Sanctuary · Inside the Lean 4 Axiom Sanctuary (Part II) | [`D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction`](lean:D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction) | [{source}](lean:D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction) | [{statement_id}](lean:D5/S3/Observer/BornReduction.rank_one_pure_state_modulus_square_reduction) | $\operatorname{recordWeight}(P,\rho,k)=\norm{\operatorname{star}\phi\bullet_{v}\psi}^2$ for rank-one $P_k$ and $\rho$ |
 | Ch 2 / Forge and Sanctuary · Inside the Lean 4 Axiom Sanctuary (Part II) | [`D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight`](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight) | [{source}](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight) | [{statement_id}](lean:D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight) | Three-conjunct bridge: modulus squared, trace pairing, and weighted ensemble sum |
-| Ch 3 / Forge and Sanctuary · Inside the Lean 4 Axiom Sanctuary (Part II) | [`D5/S3/Observer/Conditioning.conditionalState_isState`](lean:D5/S3/Observer/Conditioning.conditionalState_isState) | [{source}](lean:D5/S3/Observer/Conditioning.conditionalState_isState) | [{statement_id}](lean:D5/S3/Observer/Conditioning.conditionalState_isState) | Nonzero weight $w_k \neq 0$ preserves `PosSemidef` and unit trace on `conditionalState` |
+| Ch 3 / Forge and Sanctuary · Inside the Lean 4 Axiom Sanctuary (Part II) | [`D5/S3/Observer/Conditioning.conditionalState_isState`](lean:D5/S3/Observer/Conditioning.conditionalState_isState) | [{source}](lean:D5/S3/Observer/Conditioning.conditionalState_isState) | [{statement_id}](lean:D5/S3/Observer/Conditioning.conditionalState_isState) | Nonzero weight $w_k \neq 0$ preserves positive semidefiniteness and unit trace on `conditionalState` |
 | Ch 3 / Forge and Sanctuary · Inside the Lean 4 Axiom Sanctuary (Part II) | [`D5/S3/Observer/Conditioning.unreadState_fixed_iff`](lean:D5/S3/Observer/Conditioning.unreadState_fixed_iff) | [{source}](lean:D5/S3/Observer/Conditioning.unreadState_fixed_iff) | [{statement_id}](lean:D5/S3/Observer/Conditioning.unreadState_fixed_iff) | $\operatorname{unreadState}(P,\rho)=\rho \iff \forall k\neq l,\; P_k\rho P_l = 0$ |
 | Ch 13 | [`D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal`](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal) | [{source}](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal) | [{statement_id}](lean:D5/S3/Quantum/Entanglement/BellPureStateMixedMarginal.bell_pure_state_has_maximally_mixed_marginal) | Partial trace marginal of the Bell pure state equals $\frac{1}{2}I_2$ |
 | Ch 13 | [`D5/S3/QuantumBounds/LandauIdentity.landau_identity`](lean:D5/S3/QuantumBounds/LandauIdentity.landau_identity) | [{source}](lean:D5/S3/QuantumBounds/LandauIdentity.landau_identity) | [{statement_id}](lean:D5/S3/QuantumBounds/LandauIdentity.landau_identity) | Algebraic Landau identity $S^2 = 4I - [A_0,A_1][B_0,B_1]$ for involutory observables |
@@ -190,12 +195,12 @@ Completing the audit table begun in [Inside the Lean 4 Axiom Sanctuary (Part I):
 | Ch 22 | [`D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_conj`](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_conj) | [{source}](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_conj) | [{statement_id}](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_conj) | $\xi(\overline{s}) = \overline{\xi(s)}$ for all $s \in \mathbb{C}$ |
 | Ch 22 | [`D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj`](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj) | [{source}](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj) | [{statement_id}](lean:D5/S3/Zeros/Symmetry/ZetaConjugationCovariance.xi_reading_one_sub_conj) | $\xi(1-\overline{s}) = \overline{\xi(s)}$ for all $s \in \mathbb{C}$ |
 | Ch 22 | [`D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) | [{source}](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) | [{statement_id}](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) | $\norm{(s-1)/s} = 1 \iff \operatorname{Re}(s) = \tfrac12$ for all $s \in \mathbb{C}$ |
-| Ch 22 | [`D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion`](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | [{source}](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | [{statement_id}](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | `RiemannHypothesis` is equivalent to zero logarithmic radial defect at every nontrivial zero (a restatement, not a proof) |
+| Ch 22 | [`D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion`](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | [{source}](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | [{statement_id}](lean:D5/S3/Midline/Cayley/CayleyCriticalLineZetaCriterion.cayley_critical_line_zeta_criterion) | The Riemann Hypothesis statement is equivalent to zero logarithmic radial defect at every nontrivial zero (a restatement, not a proof) |
 | Ch 22 | [`D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization`](lean:D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization) | [{source}](lean:D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization) | [{statement_id}](lean:D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.full_symmetry_not_fixed_line_localization) | For $\delta,\gamma \ne 0$ the off-critical quartic is entire, has full $\zeta$ symmetry and exactly four zeros, none on the critical line |
 | Ch 23 | [`D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm`](lean:D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm) | [{source}](lean:D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm) | [{statement_id}](lean:D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm) | Equality between the range of $a^2-ab+b^2$ and the norm image of $\mathbb{Z}[\omega]$ |
 | Ch 24 | [`D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize`](lean:D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize) | [{source}](lean:D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize) | [{statement_id}](lean:D5/S1/FixedPoints/FiniteContractingStability.finite_contracting_updates_stabilize) | Deletion-only set updates $U(S)\subseteq S$ on finite $X$ stabilize within $(S_0).\mathrm{ncard}$ steps |
 | Ch 24 | [`D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique`](lean:D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique) | [{source}](lean:D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique) | [{statement_id}](lean:D5/S1/FixedPoints/Algebraic/GoldenFixedPoint.golden_fixed_point_unique) | Positivity ($0<\varphi$), fixed-point equation $\varphi=1+1/\varphi$ ($\varphi^2=\varphi+1$), and uniqueness on $(0,\infty)$ |
-| Ch 24 | [`D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates`](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | [{source}](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | [{statement_id}](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | A nondegenerate binary fractional map has exactly one self-application fate; `live` iff it lies in the $\varphi$-family |
+| Ch 24 | [`D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates`](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | [{source}](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | [{statement_id}](lean:D5/S0/Diagonal/SelfApplicationFates.self_application_four_fates) | A nondegenerate binary fractional map has exactly one self-application fate; the persistent live branch holds iff it lies in the $\varphi$-family |
 | Ch 24 | [`D5/S3/Constants/PentagonCosines.pentagon_golden_cosines`](lean:D5/S3/Constants/PentagonCosines.pentagon_golden_cosines) | [{source}](lean:D5/S3/Constants/PentagonCosines.pentagon_golden_cosines) | [{statement_id}](lean:D5/S3/Constants/PentagonCosines.pentagon_golden_cosines) | $2\cos\frac{\pi}{5} = \varphi$, $2\cos\frac{2\pi}{5} = \varphi^{-1}$, their sum is $\sqrt{5}$, and the latter is irrational |
 | Ch 24 | [`D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed`](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) | [{source}](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) | [{statement_id}](lean:D5/S0/Diagonal/EscapeCount.diagonal_landing_fixed) | $g\ a_0 = \operatorname{diagonal} f\ g \Rightarrow f(g\ a_0\ a_0) = g\ a_0\ a_0$ |
 | Ch 24 | [`D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package`](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package) | [{source}](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package) | [{statement_id}](lean:D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package) | A fixed-point-free twist escapes every listing (no finiteness assumption), and the hypothesis cannot be dropped |
