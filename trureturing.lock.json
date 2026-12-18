@@ -48831,6 +48831,32 @@
         "propext"
       ]
     },
+    "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.record_overlap_feasibility": {
+      "module": "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility",
+      "name": "D5.S3.QuantumBounds.FubiniStudyRecordFeasibility.record_overlap_feasibility",
+      "kind": "theorem",
+      "statement_id": "sha256:b8ff5d52171f38f5e683c689c15201d55ac5ac72139f5612516f8a72b0bd3bd1",
+      "line": 188,
+      "signature": "theorem record_overlap_feasibility {n : ℕ} (γ : ℝ) (c : Fin n → ℝ) (hγ₀ : 0 ≤ γ) (hγ₁ : γ < 1) (hc : ∀ i, c i ∈ Set.Icc (0 : ℝ) 1) : ∃! t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 ∧ (1 - γ) * t = γ * ∑ i, max (c i - t) 0 ∧ ((∑ i, c i * (max (c i - t) 0 / (1 - γ))) ≤ 1 ↔ ∃ (a : EuclideanSpace ℂ (Fin (max 1 n))) (v : Fin n → EuclideanSpace ℂ (Fin (max 1 n))), ‖a‖ = 1 ∧ (∀ i, ‖v i‖ = 1) ∧ (∀ i, c i ≤ ‖inner ℂ a (v i)‖) ∧ ∀ i j, i ≠ j → ‖inner ℂ (v i) (v j)‖ ≤ γ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility.weighted_record_overlap_bound": {
+      "module": "D5/S3/QuantumBounds/FubiniStudyRecordFeasibility",
+      "name": "D5.S3.QuantumBounds.FubiniStudyRecordFeasibility.weighted_record_overlap_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:b8ff5d52171f38f5e683c689c15201d55ac5ac72139f5612516f8a72b0bd3bd1",
+      "line": 47,
+      "signature": "theorem weighted_record_overlap_bound (γ : ℝ) (c w : ι → ℝ) (a : E) (v : ι → E) (ha : ‖a‖ = 1) (hv : ∀ i, ‖v i‖ = 1) (hc : ∀ i, 0 ≤ c i) (hbudget : ∀ i, c i ≤ ‖inner ℂ a (v i)‖) (hw : ∀ i, 0 ≤ w i) (hcap : ∀ i j, i ≠ j → ‖inner ℂ (v i) (v j)‖ ≤ γ) : (∑ i, c i * w i) ^ 2 ≤ (1 - γ) * (∑ i, w i ^ 2) + γ * (∑ i, w i) ^ 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/QuantumBounds/FubiniStudyRecordTime.fsAngle": {
       "module": "D5/S3/QuantumBounds/FubiniStudyRecordTime",
       "name": "D5.S3.QuantumBounds.FubiniStudyRecordTime.fsAngle",
