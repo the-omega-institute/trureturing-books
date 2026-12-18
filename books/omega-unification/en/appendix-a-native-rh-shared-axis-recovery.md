@@ -89,3 +89,43 @@ The two laws $\mu_\pm$ have common mean $I$. For small $\xi>0$ the residual $(G_
 Let $N$ have columns $n_i$ and let $B$ have the three sampled axes as rows. Almost surely $B$ is invertible. The observed matrix $BN$ then gives the row space $S$ of $N$ exactly, and $S$ is the range of $G=N^{\mathsf T}N$. Use the joint law of $S$ and the reports to condition on $S$. The axes remain independent of the latent vectors given $S$, since $S$ depends only on those vectors.
 
 For each $s\in S$, the conditional report moments give every moment of $s^{\mathsf T}Gs$ as before. Joint moments of up to three such quadratic forms, each using one of the three report rows, follow from conditional independence given $G$. Every positive semidefinite operator on $S$ is a sum of at most three outer products $ss^{\mathsf T}$ because $\dim S\le3$. Therefore the conditional joint reports determine every moment of $\operatorname{tr}(GC)$ on the full positive definite cone of operators $C$ on $S$. This cone is open in the symmetric operators on $S$, so the moment polynomials determine all joint Gram moments there. Compact support determines the conditional law of $G$, and averaging over the observable $S$ determines the full law. One may first use rational test vectors in $\mathbb R^m$ on a common set of conditional probability one, then extend to all vectors by continuity. The proof includes rank one and rank two.
+
+## Two-axis Gram recovery on acute configurations {#ou-rh-acute-two-axis-gram}
+
+Let $n_1,\ldots,n_m$ be a finite random tuple of unit vectors in $\mathbb R^3$ with $m\ge2$. Suppose $n_1\cdot n_j>0$ almost surely for every $j\ge2$. Draw two independent uniform shared axes, use both on the same tuple, and retain their signed reports. Their complete joint law determines the law of the Gram matrix. In particular this holds on every pairwise acute ensemble, including tuples with arbitrarily small pair angles. On that class the sharp axis count is one for $2\le m\le3$ and two for every $m\ge4$, by the acute four-vector null perturbation and its higher-vector extension. [One-axis results](#ou-rh-shared-axis-gram-threshold)
+
+### Recovering the orthogonal-plane reports
+
+Write $N$ for the $3\times m$ matrix of the latent vectors. Multiply each observed row by an independent chi random variable with three degrees of freedom. The resulting random matrix has the law of $Z=BN$, where $B$ is a $2\times3$ matrix of independent standard Gaussian entries, independent of $N$. Almost surely the row-polar factorization is
+$$
+B=C A,\qquad C=(BB^{\mathsf T})^{1/2}>0,\qquad AA^{\mathsf T}=I_2 .
+$$
+Right orthogonal invariance of $B$ leaves $C$ fixed and makes $A$ a uniform orthonormal pair independent of $C$. Indeed multiplying $A$ on the right by an independent Haar orthogonal matrix gives that uniform law for every fixed initial pair. Let $Y=AN$ be the orthogonal-plane report. Then $Z=CY$ with $C$ independent of $Y$.
+
+Group matrix coordinates by rows and write $y=\operatorname{vec}(Y)$ and $z=\operatorname{vec}(Z)$. For degree $k$,
+$$
+\mathbb E z^{\otimes k}
+=\mathbb E\!\left[(C\otimes I_m)^{\otimes k}\right]\mathbb E y^{\otimes k}.
+$$
+The operator on the right is finite and positive definite. Each tensor power inside the expectation is positive definite, so its quadratic form at every nonzero tensor has strictly positive expectation. In particular all degrees can be inverted. Quantitatively its least eigenvalue is at least $\mathbb E[\sigma_{\min}(B)^k]>0$. Since $Y$ has compact support, its recovered mixed moments determine its law. The two independent axes thus give access to the full orthogonal-plane report law without observing their mutual angle.
+
+### An event with exact Gram decoding
+
+Let $p_i$ be column $i$ of an orthogonal-plane report and set $r_i=\sqrt{1-\|p_i\|^2}$. Consider the observable event
+$$
+E=\{\,|p_1\cdot p_j|<r_1r_j\quad\text{for all }j\ge2\,\}.
+$$
+On $E$ every $r_i$ is positive. With $z_i$ the signed normal coordinate of $n_i$, one has $|z_i|=r_i$ and $g_{1j}=p_1\cdot p_j+z_1z_j>0$. The opposite signs for $z_1,z_j$ would make that overlap negative, so all the normal coordinates have the same sign. Hence on this event the Gram matrix is the deterministic report function
+$$
+G=Y^{\mathsf T}Y+rr^{\mathsf T}.
+$$
+
+For a fixed latent tuple the event has positive probability. At the plane normal $n_1$, column $p_1$ is zero and $r_1r_j=g_{1j}>0$, so the inequalities hold on an open set of normals. The probability $w(G)$ depends only on $G$ because two tuples with that Gram are related by a common orthogonal map. Decode the orthogonal-plane law restricted to $E$. The resulting subprobability measure is $w(G)\,d\mu(G)$, where $\mu$ is the Gram law. Division by the known positive weight recovers $\mu$ on the stated support. An explicit formula draws $W\sim N(0,G)$ and independently $D\sim\chi^2_{3-\operatorname{rank}G}$, with $D=0$ at rank three. Then $w(G)$ is the probability of $2W_1W_j>g_{1j}(W^{\mathsf T}G^\dagger W+D)$ for every $j\ge2$. In fact $W$ consists of projections of a three-dimensional standard Gaussian. The quadratic form with the Gram pseudoinverse is its squared length in the latent span, and $D$ is its squared perpendicular length.
+
+If $g_{1j}\ge\gamma>0$ almost surely for all $j\ge2$, let $\delta=\tfrac12\arcsin\gamma$. Both caps of angular radius $\delta$ around the two normals $\pm n_1$ are contained in the event up to their boundaries. To see this, the event condition for a pair with $g=g_{1j}>0$ is equivalent to $z_1z_j>g/2$. For a normal at angle $\theta<\delta$ to $n_1$,
+$$
+z_1z_j\ \ge\ g\cos^2\theta-\sqrt{1-g^2}\sin\theta\cos\theta\ >\ g/2 .
+$$
+The last inequality follows from $2\theta<\arcsin g$. Therefore $w(G)\ge1-\cos\delta\ge\gamma^2/8$. In total variation, restriction and decoding are contractions, so the distance between two such Gram laws is at most $(1-\cos\delta)^{-1}$ times the distance between their orthogonal-plane report laws.
+
+For calibrated short RH station ensembles inside this acute support, the two-axis report can therefore distinguish different latent Gram laws even at the same expected Gram. Both laws in the unrestricted five-vector example give positive probability to negative anchor overlaps. [Unrestricted axis count](#ou-rh-gram-axis-count)
