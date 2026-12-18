@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "458ba9b37ba1f61cc96b5d54e14fec77bbe6179c",
-  "pinned_at": "2026-12-18T07:15:35Z",
+  "commit": "2003ce265621add92c247d28a1ef9ffc57eb8853",
+  "pinned_at": "2026-12-18T08:55:38Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -2386,9 +2386,22 @@
       "module": "D5/S3/Analytic/Interpolation/FirstTransitionStability",
       "name": "D5.S3.Analytic.Interpolation.FirstTransitionStability.tail_area_le",
       "kind": "theorem",
-      "statement_id": "sha256:60880afaecb861ff8b96f18d6a170b38c15df5f19596a4b2ec5bf7090d7a506b",
+      "statement_id": "sha256:e2fbacc409d3c1c9d9d1a39a5200969500e15e409294df03256ea56c338e6744",
       "line": 340,
       "signature": "theorem tail_area_le {a b ε : ℝ} (ha : 0 < a) (hab : a ≤ b) (he : 0 ≤ ε) (μ ν : Measure (Icc a b)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hobs : ∀ t ∈ Icc a b, |survival μ t - survival ν t| ≤ ε) : (∫ t in Icc a b, |tail μ t - tail ν t|) ≤ (b - a) * ε + b * Real.sqrt (2 * (b - a) * ε / a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/ProperTimeMomentStability.proper_time_tail_distance_le": {
+      "module": "D5/S3/Analytic/Interpolation/ProperTimeMomentStability",
+      "name": "D5.S3.Analytic.Interpolation.ProperTimeMomentStability.proper_time_tail_distance_le",
+      "kind": "theorem",
+      "statement_id": "sha256:0a26a9fb318cdeaa24f9c4db0666c298ae545135b3dbf82c7a8fd7268964b9f9",
+      "line": 924,
+      "signature": "theorem proper_time_tail_distance_le {a b β M p : ℝ} (ha : 0 < a) (hab : a < b) (hβ : 0 ≤ β) (hM : 0 ≤ M) (hp : 1 / 2 < p) (hp₂ : p < 2) : ∃ C : ℝ, 0 ≤ C ∧ ∀ ε, 0 ≤ ε → ∀ (Q₁ Q₂ : Measure (Icc a b)) [IsProbabilityMeasure Q₁] [IsProbabilityMeasure Q₂], (∀ t ∈ Icc a b, |survival Q₁ t - survival Q₂ t| ≤ ε) → (∀ᵐ w ∂Q₁, a < w.1) → (∀ᵐ w ∂Q₂, a < w.1) → Integrable (fun w => (w.1 - a) ^ (-p)) Q₁ → Integrable (fun w => (w.1 - a) ^ (-p)) Q₂ → (∫ w, (w.1 - a) ^ (-p) ∂Q₁) ≤ M → (∫ w, (w.1 - a) ^ (-p) ∂Q₂) ≤ M → IntegrableOn (properTimeTailDistanceDensity β Q₁ Q₂) (Ioc 0 (b - a)) ∧ (∫ x in Ioc 0 (b - a),",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

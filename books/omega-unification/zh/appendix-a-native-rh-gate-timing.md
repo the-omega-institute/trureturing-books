@@ -34,6 +34,32 @@ $$
 
 将面积误差界迁移到固有时谱分布，还需控制靠近 $a$ 的质量，因为映射 $w\mapsto \beta/\sqrt{w^2-a^2}$ 在该端点奇异。有限同步系数的不稳定性见下文。
 
+### 负阶矩条件下的固有时谱稳定性
+
+::: {.theorem #thm-ou-proper-time-negative-moment title="从首跳存活曲线恢复固有时谱的误差上界" lean="D5/S3/Analytic/Interpolation/ProperTimeMomentStability.proper_time_tail_distance_le"}
+设 $0<a<b$、$\beta>0$、$1/2<p<2$。两条扇区时间分布 $Q_i$ 支撑于 $(a,b]$，并满足 $\int(w-a)^{-p}\,dQ_i(w)\le M$。若 $\sup_{[a,b]}|S_1-S_2|\le\epsilon$ 且 $\epsilon\ge0$，则对 $\gamma(w)=\beta/\sqrt{w^2-a^2}$，存在只依赖于 $a,b,\beta,p,M$ 的非负常数 $C$，使得
+$$
+ \int_a^b |T_1(w)-T_2(w)|\,|\gamma'(w)|\,dw
+ \le C\epsilon^{(p-1/2)/(p+1)}.
+$$
+:::
+
+误差至少为一时，负阶矩直接给出带权尾积分的一致上界。零误差时，两条恢复律相同。两条推前律都有有限一阶矩，因为 $\gamma(a+x)\le\beta(2a)^{-1/2}(b-a)^{p-1/2}x^{-p}$。一维 Wasserstein 公式与单调换元将左端识别为 $W_1(\gamma_\#Q_1,\gamma_\#Q_2)$。递减换元中的非严格尾函数与严格尾函数只在可数个原子处有差别。 [Vallender](https://doi.org/10.1137/1118101) · [Peyré 和 Cuturi，式 (2.37)](https://arxiv.org/abs/1803.00567v4)
+
+写 $D=S_1-S_2$、$d\nu=d(Q_1-Q_2)/w$、$H(t)=\nu((t,b])$。两条逆权测度的一阶矩均为 $1$，所以 $D(a)=-a\nu((a,b])$。在 $a\le l\le r\le b$ 上，截断最小值核给出
+$$
+ \int_l^r H(t)^2\,dt=D(l)H(l)-D(r)H(r)-\int_{(l,r]}D\,d\nu .
+$$
+区间 $(l,r]$ 保留右端原子。负阶矩条件给出 $Q_i((a,a+x])\le Mx^p$，故右端至多 $\epsilon(2\epsilon/a+6M(r-a)^p/a)$。
+
+设 $x=w-a$。由 $|\gamma'(a+x)|\le[\beta b/(2a)^{3/2}]x^{-3/2}$，在 $x\le\delta$ 上直接积分尾差的矩上界，贡献至多为常数乘 $\delta^{p-1/2}$。对其余区域采用 $h=2^j\delta$ 的壳层 $h\le x\le\min(2h,b-a)$。利用 $T_1-T_2=D+tH$ 和 Cauchy–Schwarz，每层的贡献至多为常数乘
+$$
+ \epsilon h^{-1/2}+\epsilon h^{-1}+\sqrt{\epsilon}\,h^{p/2-1}.
+$$
+当 $p<2$，这三个壳层和都是几何和。取 $\delta=\min(b-a,\epsilon^{1/(p+1)})$，得到定理中的指数。
+
+若 $M>(b-a)^{-p}$，在任意扇区时间分布的模型类中该指数是尖锐的。固定 $0<k<M-(b-a)^{-p}$，对充分小的 $x>0$，两条分布都在 $b$ 保留质量 $1-kx^p$，剩余质量 $kx^p$ 分别放在 $a+x$ 和 $a+2x$。两条负阶矩都至多为 $(b-a)^{-p}+k$。精确存活误差在 $a+x$ 达到 $kx^{p+1}/(a+2x)$，两条谱律的距离为 $kx^p[\gamma(a+x)-\gamma(a+2x)]$，量级为 $x^{p-1/2}$。取 $x=(a\epsilon/k)^{1/(p+1)}$ 即得匹配下界。该下界为书面推导。固定算术支撑上的尖锐性和 $p=2$ 的最优速率仍开放。
+
 ### 每次用一个时间戳估计坐标曲率
 
 由 $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$ 和生存函数公式可得
