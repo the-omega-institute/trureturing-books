@@ -52,3 +52,15 @@ $$
 Use the large-argument formula for $\mathcal K_0$ and $\mathcal K_2$ uniformly over the compact range of shifts. These examples compare nearby positive spectral laws which share finite observations. The arithmetic identification of one law uses the complete prime formula.
 
 The constants multiplying $D$ are also optimal when the uniform distance may vary. Choose instead even smooth cutoffs supported in $|t|>R$ with maximum one and tending pointwise to one there. Use each cutoff in the same Fourier inversion and the same atom replacement, choosing a sufficiently small positive coefficient for each pair. Divide the two changes by the uniform kernel distance and apply dominated convergence to the positive lag weights. Both constants are attained in the limit.
+
+### Unequal clock curvature for the same finite window
+
+::: {.theorem #thm-ou-native-cosine-window-weighted-gap title="A weighted gap beyond a finite cosine window" lean="D5/S3/Analytic/Fourier/CosineWindowWeightedGap.cosine_window_near_weighted_gap"}
+Fix a finite positive measure $\mu_0$, a probability measure $\rho$, and $w>0$. For every $R\ge 0$ and $\epsilon>0$, there are two positive measures $\mu_+$ and $\mu_-$ of the same mass as $\mu_0+w\rho$. Their cosine kernels are each within $\epsilon$ of the background kernel at every lag and agree for $|t|\le R$. Both measures have the form $\mu_0+u\rho+\eta_\pm$ with the same $0\le u\le w$ and positive additions $\eta_\pm$ of finite absolute moments of every nonnegative integer order.
+
+In the angular-frequency convention, the kernel of $\mu_+$ minus that of $\mu_-$ is a positive multiple of a nonnegative smooth bump centered at $R+1$ plus its reflection, with outer radius $1/2$. For this same pair, every continuous weight on $\mathbb R$ that is strictly positive on $(R+1/2,R+3/2)$ gives a strictly positive integral of the kernel difference over positive lags.
+:::
+
+If $\rho$ has finite support, the removed part also has finite absolute moments of every order. The weight $e^{-Bt}$ detects a difference for every $B>0$. With the common subtraction and the curvature formula above, the curvature of $\mu_+$ is strictly smaller than that of $\mu_-$. Identifying the actual arithmetic kernel uses the complete prime formula.
+
+Reweighting within the actual zero support has its own hypotheses and proof. [Finite observations on the actual zero support](appendix-a-native-rh-actual-zero-support.md)
