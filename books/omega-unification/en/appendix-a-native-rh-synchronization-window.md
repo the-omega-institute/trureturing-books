@@ -21,7 +21,14 @@ $$
 $$
 Tonelli's theorem allows integration in $t$ first because the weight integrand is nonnegative. That integration cancels $\sqrt{B^2+u^2}$, and $u=B\sinh v$ gives $\mathcal K_1$. The tail equivalent uses the fixed-order leading coefficient at order one.
 
-For every fixed real order $\nu$, the integral $\mathcal K_\nu(z)=\int_0^\infty e^{-z\cosh v}\cosh(\nu v)\,dv$ satisfies $\sqrt z\,e^z\mathcal K_\nu(z)\to\sqrt{\pi/2}$ as $z\to+\infty$. With $v=y/\sqrt z$, the rescaled kernel tends to $e^{-y^2/2}$. For $z\ge1$ and $y>0$, the inequalities $\cosh v\ge1+v^2/2$ and $|\nu|y\le y^2/4+\nu^2$ give the integrable bound $e^{\nu^2-y^2/4}$. Dominated convergence gives the half-line Gaussian integral. [DLMF §10.40(i), Eq. 10.40.2](https://dlmf.nist.gov/10.40.E2)
+::: {.theorem #thm-ou-native-fixed-bessel-leading title="Leading coefficient of the modified Bessel integral" lean="D5/S3/Analytic/Bessel/FixedOrderAsymptotic.fixed_order_besselK_leading"}
+For every fixed real order $\nu$, the integral $\mathcal K_\nu(z)=\int_0^\infty e^{-z\cosh v}\cosh(\nu v)\,dv$ satisfies
+$$
+\lim_{z\to+\infty}\sqrt z\,e^z\mathcal K_\nu(z)=\sqrt{\pi/2}.
+$$
+:::
+
+With $v=y/\sqrt z$, the rescaled kernel tends to $e^{-y^2/2}$. For $z\ge1$ and $y>0$, the inequalities $\cosh v\ge1+v^2/2$ and $|\nu|y\le y^2/4+\nu^2$ give the integrable bound $e^{\nu^2-y^2/4}$. Dominated convergence gives the half-line Gaussian integral. [DLMF §10.40(i), Eq. 10.40.2](https://dlmf.nist.gov/10.40.E2)
 
 Two kernels that agree for $|t|\le R$ and satisfy $\|\Delta K\|_\infty\le D$ obey
 $$

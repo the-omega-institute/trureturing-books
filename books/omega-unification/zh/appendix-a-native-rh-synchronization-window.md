@@ -21,7 +21,14 @@ $$
 $$
 权重的被积函数非负，由 Tonelli 定理可以先对 $t$ 积分。这一步消去 $\sqrt{B^2+u^2}$，再代入 $u=B\sinh v$ 即得 $\mathcal K_1$。尾积分的渐近等价式使用固定一阶的首项系数。
 
-对每个固定实阶 $\nu$，积分 $\mathcal K_\nu(z)=\int_0^\infty e^{-z\cosh v}\cosh(\nu v)\,dv$ 在 $z\to+\infty$ 时满足 $\sqrt z\,e^z\mathcal K_\nu(z)\to\sqrt{\pi/2}$。作代换 $v=y/\sqrt z$ 后，重标度的积分核趋于 $e^{-y^2/2}$。当 $z\ge1$、$y>0$ 时，由 $\cosh v\ge1+v^2/2$ 与 $|\nu|y\le y^2/4+\nu^2$ 得到可积控制函数 $e^{\nu^2-y^2/4}$。应用控制收敛即得半直线高斯积分。 [DLMF §10.40(i)，式 10.40.2](https://dlmf.nist.gov/10.40.E2)
+::: {.theorem #thm-ou-native-fixed-bessel-leading title="修正贝塞尔积分的渐近首项系数" lean="D5/S3/Analytic/Bessel/FixedOrderAsymptotic.fixed_order_besselK_leading"}
+对每个固定实阶 $\nu$，积分 $\mathcal K_\nu(z)=\int_0^\infty e^{-z\cosh v}\cosh(\nu v)\,dv$ 满足
+$$
+\lim_{z\to+\infty}\sqrt z\,e^z\mathcal K_\nu(z)=\sqrt{\pi/2}.
+$$
+:::
+
+作代换 $v=y/\sqrt z$ 后，重标度的积分核趋于 $e^{-y^2/2}$。当 $z\ge1$、$y>0$ 时，由 $\cosh v\ge1+v^2/2$ 与 $|\nu|y\le y^2/4+\nu^2$ 得到可积控制函数 $e^{\nu^2-y^2/4}$。应用控制收敛即得半直线高斯积分。 [DLMF §10.40(i)，式 10.40.2](https://dlmf.nist.gov/10.40.E2)
 
 若两个核在 $|t|\le R$ 上一致，且 $\|\Delta K\|_\infty\le D$，则
 $$
