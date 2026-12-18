@@ -67,6 +67,7 @@ Each correction has signed half-angle $O(L^2)$. Its closed normal-sphere loop ha
 
 Compare the actual edge and the round minor arc between the same two marks in a regular section. Both edges must sweep the same azimuth, so each has its own Clairaut momentum. Put $f(a)=b\cos a-1/2$ and write $k_{b,f}(a,P)=bP/[f(a)\sqrt{f(a)^2-P^2}]$ for the azimuth rate with respect to latitude on the regular branch. The round rate is $k_{1,\cos}$. Let $s$ be the shrinking prefix scale and $u$ the other shape parameters in a real normed space.
 
+::: {.theorem #thm-ou-gauss-prefix-cubic-connector title="Cubic Spin correction from the same Gauss marks" lean="D5/S3/Geometry/Clairaut/GaussPrefixConnector.actual_gauss_prefix_connector"}
 Fix an integer $n\ge1$ and two marks $(a_j,w_j)$ near $(0,u_0)$, where $w_j$ are pure imaginary unit quaternions. Suppose $a_0,w_0,\sigma,V$ are $C^n$ there and $a_1-a_0=s\sigma$, $w_1-w_0=sV$, with $\sigma,V$ both nonzero at collapse. For $a=a_0(0,u_0)$, assume $b>0$, $f(a)>0$, $\sin a\ne0$, $b\cos a\le1$, and $(\|V(0,u_0)\|/\sigma(0,u_0))^2>(b/f(a))^2$.
 
 There exist physical and round momenta $P,R$ such that, at nearby positive scales, the azimuth integrals $\int_{a_0}^{a_1}k_{b,f}(t,P)\,dt$ and $\int_{a_0}^{a_1}k_{1,\cos}(t,R)\,dt$ both equal $2\arcsin(\|w_1-w_0\|/2)$. Define
@@ -78,8 +79,7 @@ There are jointly $C^n$ functions $F,A,Q$ with $F(0,u_0)\ne0$ and $Q(0,u_0)=F(0,
 $$
 \theta=s^3F,\qquad \cos(\theta/2)+\sin(\theta/2)A=1+s^3Q .
 $$
-
-[Lean source for the connector formula](https://github.com/the-omega-institute/trureturing/blob/625ae3663d9ef83b8d6ab37e76eaacaf29144e20/D5/S3/Geometry/Clairaut/GaussPrefixConnector.lean#L243)
+:::
 
 The azimuth integrals agree, so we may subtract the interval mean from the weight $\sin t$ in their transport difference. The leading term comes from the first variation of the weight paired with the first variation of the difference of the azimuth rates. The axis uses the latitude and positive azimuth orientation at the starting mark. The quaternion product of the two unit tangents after left translation gives $A$. The theorem takes a common smooth family of endpoints as input. Realizing that family with the prefixes of two terminal-matched routes and controlling the ordered product of all three edge rotations are separate geometric obligations.
 
