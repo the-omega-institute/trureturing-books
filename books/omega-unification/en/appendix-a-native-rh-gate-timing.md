@@ -237,6 +237,15 @@ since $m F_s(G)=O((\log G)^{1-s})$. The other contribution, from the lower band,
 
 At both choices of $G$ we have $\log G=(L+\log L)/3+O(1)$. The strict reference moment gives $W_s(G)=(\log G)^{2-s}/(\pi M(s-2))+O(L^{1-s})$. Expanding the leading power yields the two displayed coefficients. The error bound leaves the coefficient of $L^{1-s}$ undetermined. Lean verifies the reference tail estimate, clipping inequality, probability construction and ordered transport identity. The matching cutoff and the expansion for the supremum are the written derivation above.
 
+The remaining optimization can be written in terms of a single signed density. Let $h=p_1-p_2$, with both densities measured against $P_0$, and let $\Delta=q_+-q_-$. The exact feasibility conditions are
+$$
+\int h\,dP_0=0,\qquad |h|\le\Delta\quad P_0\text{-almost everywhere},
+\qquad \int \max(h,0)\,dP_0\le \min(1-q_-,q_+-1).
+$$
+Indeed, the positive part is bounded by each of $p_1-q_-$ and $q_+-p_2$. Conversely, write $m=\int\max(h,0)\,dP_0$. A common part constrained almost everywhere to $[q_-,q_+-|h|]$ can have any integral from $q_-$ to $q_+-2m$, by taking a constant fraction of the width. The last inequality puts $1-m$ in that interval of integrals. Add the positive and negative parts of $h$ to the common part to obtain the two densities. [Joint normalization under common bounds](lean:D5/S3/Geometry/ProbabilityTransport/BoundedDensityDifference.exists_bounded_density_difference_iff)
+
+If $h$ is supported on $(G,\infty)$, its positive mass is at most $\Delta P_0((G,\infty))$. With the fixed strict bounds $q_-<1<q_+$, the positive-mass budget is positive. The strict tail mass tends to zero, so for all sufficiently large $G$ every such measurable profile with mean zero and $|h|\le\Delta$ has a realization. The survival tolerance still constrains the transform of $h\,dP_0$. The optimization of that transform and the transport integral at order $L^{1-s}$ remains open.
+
 ### Coordinate curvature from one timestamp per run
 
 Since $m_2(B)=\beta^2\int w^{-2}\,dQ(w)$, the survival formula gives
