@@ -10680,6 +10680,45 @@
       "line": 539,
       "signature": "theorem rooted_reconstruction (q : {q : Perm X // (∀ x, q x ≠ x) ∧ ∀ c ∈ q.cycleFactorsFinset, Even c.support.card}) : forward (recover q) = q ∧ ∀ x, (recover q).1.val x = (if cyclePhase q.val x then q.val x else q.val⁻¹ x) ∧ (recover q).2.val x = (if cyclePhase q.val x then q.val⁻¹ x else q.val x)"
     },
+    "D5/S3/Combinatorics/Polycubes/BareChair.BareChair.lattice_tiling": {
+      "module": "D5/S3/Combinatorics/Polycubes/BareChair",
+      "name": "BareChair.lattice_tiling",
+      "kind": "theorem",
+      "statement_id": "sha256:891af8f5f46e6143ee4d9ac46ff0f8f6c232f8b6bf1bc6e599a7767025f025a4",
+      "line": 323,
+      "signature": "theorem lattice_tiling (p : ℤ × ℤ × ℤ) : ∃! a : (ℤ × ℤ × ℤ) × (ℤ × ℤ × ℤ), a.1 ∈ shifts ∧ cell 1 a.2 ∧ a.1 + a.2 = p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/BareChair.BareChair.periods": {
+      "module": "D5/S3/Combinatorics/Polycubes/BareChair",
+      "name": "BareChair.periods",
+      "kind": "theorem",
+      "statement_id": "sha256:891af8f5f46e6143ee4d9ac46ff0f8f6c232f8b6bf1bc6e599a7767025f025a4",
+      "line": 355,
+      "signature": "theorem periods : let translate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Polycubes/BareChair.BareChair.subdivision": {
+      "module": "D5/S3/Combinatorics/Polycubes/BareChair",
+      "name": "BareChair.subdivision",
+      "kind": "theorem",
+      "statement_id": "sha256:891af8f5f46e6143ee4d9ac46ff0f8f6c232f8b6bf1bc6e599a7767025f025a4",
+      "line": 259,
+      "signature": "theorem subdivision (s : ℤ) (p : ℤ × ℤ × ℤ) : cell (2 * s) p ↔ ∃! a : Fin 8 × (ℤ × ℤ × ℤ), cell s a.2 ∧ place s a.1 a.2 = p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Combinatorics/Probability/BinaryEndpointLaw.mass_eq_uniform_iff_span": {
       "module": "D5/S3/Combinatorics/Probability/BinaryEndpointLaw",
       "name": "D5.S3.Combinatorics.Probability.BinaryEndpointLaw.mass_eq_uniform_iff_span",
