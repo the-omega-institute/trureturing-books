@@ -174,6 +174,25 @@ $$
 $$
 The density difference accounts for the cancellation of mass shared by the two laws. The factor in front of the integral in the general clipping theorem is sharp, as witnessed by two point masses and their common reference. [Clipping with a common reference measure](lean:D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference)
 
+The strict reference mass also has two terms. With $M$ as above, for sufficiently large $G$,
+$$
+P_0((G,\infty))=\frac{\log(G/(2\pi))+1}{\pi M G}
+  +O\left(\frac{(\log G)^2}{G^2}\right).
+$$
+To see the role of the endpoint, integrate $u^{-2}=\int_u^\infty 2t^{-3}\,dt$ over the counting measure restricted to $u>G$. Interchanging the two nonnegative integrals gives the strict-window count $N(0,t)-N(0,G)$ against $2t^{-3}\,dt$. The smooth part gives $(\log(G/(2\pi))+1)/(2\pi G)$. The cumulative counting error at $t$ and $G$ gives the stated remainder after multiplication by $2/M$. The difference between $u^{-2}$ and $(u^2+1/4)^{-1}$ is bounded by $u^{-2}/(4G^2)$ for $u>G$. [Strict tail mass of the corrected law](lean:D5/S3/Weil/ZetaTail/PositiveOrdinateStrictMass.referenceLaw_strictMass_twoTerms)
+
+For fixed $s>2$, subtract $F_s(G)P_0((G,\infty))$ from $W_s(G)$. The excess that appears in the clipping penalty is
+$$
+\begin{aligned}
+\int_{u>G}[F_s(u)-F_s(G)]\,dP_0(u)
+={}&\frac{1}{\pi M}\left[
+  \frac{(\log G)^{2-s}}{s-2}
+  -\left(1+\frac{\log(2\pi)}{s-1}\right)(\log G)^{1-s}
+  +(\log(2\pi)-1)(\log G)^{-s}\right]\\
+&+O\left(\frac{(\log G)^{2-s}}{G}\right).
+\end{aligned}
+$$
+
 If $L$ is a Lipschitz constant of $F_s$, the map $v\mapsto F_s(\min(v^2,G))$ on $v\ge0$ is $2L\sqrt G$-Lipschitz. The preceding square-root recovery bound therefore controls the clipped distance by $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$. At $G=\epsilon^{-1/6}$ this term is smaller than $(\log(1/\epsilon))^{2-s}$ for every fixed $s>2$. The common-reference penalty has the required order by the strict tail estimate.
 
 For the lower bound, move mass from the normalized reference restriction to $(4G,\infty)$ into the one on $(G,2G]$, with the same choice of $\eta$ and $m$ as above. Both reference masses are of order $\log G/G$. This keeps the ratios and the survival discrepancy is $O(\log G/G^3)$. For $u>4G$ the strict ordinate-tail discrepancy is exactly $\kappa P_0((u,\infty))$, where $\kappa=m/P_0((4G,\infty))$ is bounded below by a positive constant independent of $G$. Its integrated readout discrepancy above $F_s(4G)$ is

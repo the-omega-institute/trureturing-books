@@ -174,6 +174,25 @@ $$
 $$
 密度之差体现两条律共有质量的相消。截断定理中积分前的系数能在两点分布及其共同参考律上取到。[共同参考测度下的截断估计](lean:D5/S3/Geometry/ProbabilityTransport/DensityClippingCost.coupling_clipping_density_difference)
 
+参考律的严格尾质量也有两项渐近式。沿用上文的 $M$，对充分大的 $G$，
+$$
+P_0((G,\infty))=\frac{\log(G/(2\pi))+1}{\pi M G}
+  +O\left(\frac{(\log G)^2}{G^2}\right).
+$$
+将 $u^{-2}=\int_u^\infty 2t^{-3}\,dt$ 在限制于 $u>G$ 的计数测度上积分。交换两个非负积分后，对 $2t^{-3}\,dt$ 积分的是严格窗口计数 $N(0,t)-N(0,G)$。光滑部分给出 $(\log(G/(2\pi))+1)/(2\pi G)$。在 $t$ 和 $G$ 处的累积计数误差乘以归一化因子 $2/M$ 后给出所示余项。当 $u>G$ 时，$u^{-2}$ 与 $(u^2+1/4)^{-1}$ 之差至多为 $u^{-2}/(4G^2)$。 [修正参考律的严格尾质量](lean:D5/S3/Weil/ZetaTail/PositiveOrdinateStrictMass.referenceLaw_strictMass_twoTerms)
+
+对固定 $s>2$，从 $W_s(G)$ 减去 $F_s(G)P_0((G,\infty))$，得到截断罚项中的参考超额
+$$
+\begin{aligned}
+\int_{u>G}[F_s(u)-F_s(G)]\,dP_0(u)
+={}&\frac{1}{\pi M}\left[
+  \frac{(\log G)^{2-s}}{s-2}
+  -\left(1+\frac{\log(2\pi)}{s-1}\right)(\log G)^{1-s}
+  +(\log(2\pi)-1)(\log G)^{-s}\right]\\
+&+O\left(\frac{(\log G)^{2-s}}{G}\right).
+\end{aligned}
+$$
+
 若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。共同参考律下的罚项由严格尾矩估计控制在所求量级。
 
 为得下界，沿用上文对 $\eta$ 与 $m$ 的取法，将质量从 $(4G,\infty)$ 上的归一化参考限制移到 $(G,2G]$ 上的归一化参考限制。两段参考质量均为 $\log G/G$ 阶。转移满足权重比例，存活误差为 $O(\log G/G^3)$。对 $u>4G$，纵坐标严格上尾差的绝对值恰为 $\kappa P_0((u,\infty))$，其中 $\kappa=m/P_0((4G,\infty))$ 有与 $G$ 无关的正下界。读出阈值在 $F_s(4G)$ 以上的尾差积分为
