@@ -28,7 +28,7 @@
    - **炸穿无矛盾防线与外部审计**：Lean 内核无条件采信每一条 `axiom`。一旦手工公理漏掉某个非退化边界条件——例如在未排除零四元组 $o_{\mathrm{zero}} = (0,0,0,0)$ 的原始载体上草率声明 `axiom kappa_refl : ∀ x : ProjTernion, kappa x x = ⟨1, 1⟩`，代入 $x = (0,0,0,0)$ 便会与计算值 `kappa 0 0 = ⟨0, 1⟩` 碰撞，三行之内推出 `⟨0, 1⟩ = ⟨1, 1⟩` 进而证出 `False`（空真爆炸）！同时，`#print axioms` 以及 `lean4lean`、`nanoda`、`con-leche`、`comparator` 等独立内核检查器都会对一切非标准自定义 `axiom` 亮起最高级别审计红灯；
    - **彻底阻断内核 $\iota$-归约**：`axiom` 只是没有归约规则的僵死符号常量，任何包含它的项在内核求值时都会卡在未化简的中性项上，彻底丧失“证明即程序、归约即实验”的构造性威力。
 
-给整数坐标换一个共同的单位，射影读数应当保持原值。这个例子也说明书中“无公理”标记的含义：它取自冻结声明记录的传递公理闭包。用官方库或 OmegaMath 写出的证明都可以得到这个标记。
+给整数坐标换一个共同的单位，射影读数应当保持原值。该冻结声明在常规后端编译下的官方传递公理闭包仅含标准命题外延 `propext`（不含 `Classical.choice` 与 `Quot.sound`，配绿色 `LEAN ✓` 徽章）；书中“无公理”标记则专授官方 `declarations[<gid>].axioms` 为空列表 `[]` 的冻结声明（如 §32.8.3 所引的 `orthogonal_triad_excess_quarter` 与 `kappa_jet_one`）。
 
 ::: {.theorem #thm-ch32-projective-overlap-positive-scaling title="正整数缩放保持射影读数" lean="D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale"}
 设 $p,q,k$ 为自然数，$s=k+1$。以 $\kappa(p,q)$ 表示分子 $q^2$、分母 $p^2+q^2$ 的读数，分母为零时取未定义值。则 $\kappa(ps,qs)$ 与 $\kappa(p,q)$ 在 `Omega.Ratio.Equivalent` 下等价。
@@ -117,15 +117,15 @@ $$
 
 ## 32.8.3 基于标准 `Init` 的零公理可执行算术规范与三步演进路线 {#sec-ch39-lean4-zero-axiom-executable-prototype}
 
-仅依赖标准 `Init` 中的 `Int`、`Nat` 与 `Nat.gcd` 可判定算术，零公理核心层由五项规范组件构成，其中有限合取总检定理 `omega_zero_axiom_master_check` 仅凭内核可判定归约 `decide` 一次证毕，公理闭包审计返回空集（**`does not depend on any axioms`**）：
+仅依赖标准 `Init` 中的 `Int`、`Nat` 与 `Nat.gcd` 可判定算术，零公理原型核心层由五项规范组件构成（其中 `omega_zero_axiom_master_check` 为八合取原型设计基准规格［`MODEL` / `NUM`，非 `trureturing.lock.json` 冻结 GID］，其在上游锁文件中的零公理冻结对应定理［`declarations[<gid>].axioms = []`］为 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) 与 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)，并配 §32.8.4 所链独立零导入 Lean `v4.35.0` 归档核验脚本 [`omega_math_extensions_check.lean`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/omega-math-extensions/omega_math_extensions_check.lean) 与 [@ex-ch39-lean4-zero-axiom-step-by-step-trace] 的手算账本）：
 
 | 核心组件 | 规范表示载体与运算契约 | 零公理规避机制与内核检验输出 |
 | :--- | :--- | :--- |
-| **`QRat`** | 有序对 $(n, d) \in \mathbb{Z} \times \mathbb{N}$，经 $\gcd(\lvert n\rvert, d)$ 约分并固定正分母（零分母或零分子映为 $(0, 1)$），支持四则运算与有理求逆 | 具备构造性 `DecidableEq`，绕开标准有理数类型内嵌的商与经典证明项 |
-| **`ProjTernion`** | 原始整四元组 $(w, x, y, z) \in \mathbb{Z}^4$，除以四元最大公约数并令首个非零分量为正，配备四元数乘法、共轭、无源三元合成 $[a, b, c] = \operatorname{normalize}(a\bar{b}c)$ 与无根号玻恩核 $\kappa(a, b) = \langle a, b\rangle^2 / (\lVert a\rVert^2 \lVert b\rVert^2)$ | 以每条射线的唯一整规范代表元取代等价类商构造，免除 `Quot.sound` |
+| **`QRat`** | 原始结构对 $(n, d) \in \mathbb{Z} \times \mathbb{N}$（具备构造性结构 `DecidableEq`），正规化构造子 `mkNorm` 除以 $\gcd(\lvert n\rvert, d)$ 并固定正分母（$d = 0$ 或 $n = 0$ 映为 $(0, 1)$），四则运算与求逆均输出正规化结果（域代数律成立于 `mkNorm` 规范代表元而非 $(1,1)$ 与 $(2,2)$ 等未约分原始对） | 以构造性规范代表元子类型与 `DecidableEq` 绕开标准有理数类型内嵌的商与经典证明项 |
+| **`ProjTernion`** | 原始整四元组 $(w, x, y, z) \in \mathbb{Z}^4$，射线正规化算子将 $(0,0,0,0)$ 映为 $(1,0,0,0)$、将非零四元组除以四元 $\gcd$ 并令首非零分量为正（子类型 `CanonProjTernion` 刻画规范非零射影射线），配四元数乘法、共轭、无源三元合成 $[a, b, c] = \operatorname{normalize}(a\bar{b}c)$ 与无根号玻恩核 $\kappa(a, b) = \langle a, b\rangle^2 / (\lVert a\rVert^2 \lVert b\rVert^2)$ | 以每条非零射影射线的唯一整规范代表元取代等价类商构造，免除 `Quot.sound` |
 | **`Jet2Rat`** | 三元有理系数 $(j_0, j_1, j_2)$ 表示商环 $\mathbb{Q}[\eta]/(\eta^3)$，截断乘法保留至 $\eta^2$，当 $j_0 \neq 0$ 时具备两项精确代数逆 $(j_0^{-1},\, -j_1 j_0^{-2},\, (j_1^2 - j_0 j_2)j_0^{-3})$ | 免除无穷泰勒级数与 $\lim$ 极限滤子，在 $x_0 = 1$ 处直接算出 $(1 + x^2)^{-1}$ 的二阶射流 $(\frac{1}{2}, -\frac{1}{2}, \frac{1}{4})$ |
 | **`OmegaSpace`** | 承载三元搬运 $\operatorname{triad} : M^3 \to M$ 与保真度 $\kappa : M^2 \to \mathrm{QRat}$ 的类型类接口，约束左右幂等、五元三元结合律及自反、对称、伴随保核六条等式 | 将第三十九章无源比较母公理直接编码为无背景坐标的一阶代数签名 |
-| **`omega_zero_axiom_master_check`** | 在 `p0` $=(1,0,0,0)$、`pHalf` $=(1,1,0,0)$、`pInf` $=(0,1,0,0)$、`qHalf` $=(1,0,1,0)$ 与 `g120` $=(1,1,1,1)$ 上合取核验保真度 $\{1, \frac{1}{2}, 0, \frac{1}{4}\}$、三拍归位、幂等消元、次序非对易与二阶射流 | 由 `decide` 在内核一步归约通过，公理依赖集合严格为空集 $\varnothing$ |
+| **`omega_zero_axiom_master_check`** | 八合取原型基准规格（`MODEL` / `NUM`）：在 $p_0=(1,0,0,0)$、$p_{\mathrm{Half}}=(1,1,0,0)$、$p_{\mathrm{Inf}}=(0,1,0,0)$、$q_{\mathrm{Half}}=(1,0,1,0)$ 与 $g_{120}=(1,1,1,1)$ 上合取核验保真度 $\{1, \frac{1}{2}, 0, \frac{1}{4}\}$、三拍归位、幂等消元、次序非对易与二阶射流 | 对应上游锁文件零公理定理（`axioms = []`）[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)、[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 及 [@ex-ch39-lean4-zero-axiom-step-by-step-trace] 手算核验 |
 
 落到具体的形式化工程演进路线图上，整套 `OmegaMath` 体系分三步梯次推进（`MODEL` 工程路线）：
 
@@ -157,11 +157,11 @@ $$
 
 1. **归纳构造演算（CIC）与 Lean 4 类型论内核**：归纳构造演算源于 T. Coquand 与 C. Paulin-Mohring（*COLOG-88*, LNCS **417**, 50–66, 1990）；Lean 4 的编译与内核架构见 L. de Moura 与 S. Ullrich（*CADE-28*, LNCS **12699**, 625–635, 2021），Lean 元理论与三大标准公理 `{propext, Classical.choice, Quot.sound}` 的形式刻画见 M. Carneiro（*The Type Theory of Lean*, Master's thesis, CMU, 2019）；
 2. **赫德伯格定理与免除商公理的规范子类型**：任何具备构造性可判定相等性（`DecidableEq`）的类型均无需附加公理即自动满足相等证明唯一性（UIP），见 M. Hedberg（*J. Funct. Program.* **8**(4), 413–436, 1998）。它适用于规范子类型上的相等证明，运算定律另须上文的代数推导；
-3. **逐声明读取公理闭包。** 在本书所钉提交 [{commit}](trureturing:) 上，`BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound` 的冻结声明行缺少官方 `axioms` 字段。官方依赖以许可集合 `{propext, Classical.choice, Quot.sound}` 为上界，确切子集须对这条声明测量。本节的 `QRat` 原型另有独立测量，在 Lean `v4.35.0` 上，`#print axioms omega_zero_axiom_master_check` 返回空清单。
+3. **逐声明读取公理闭包与外部零导入归档边界。** 在本书所钉提交 [{commit}](trureturing:) 上，`BurnolRationalDepthBudget.rationalQuarterDepth_integer_sound` 的冻结声明行缺少官方 `axioms` 字段；官方依赖以许可集合 `{propext, Classical.choice, Quot.sound}` 为上界，确切子集须对该声明单独测量。相对照地，`AURICOmega` 零公理核心声明（如 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)、[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube) 与 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)）在锁文件中的官方 `declarations[<gid>].axioms` 严格为空列表 `[]`；本节 `omega_zero_axiom_master_check` 为原型基准规格（非锁文件 GID，不计入 `LEAN ✓` 计数），其算术轨迹由 [@ex-ch39-lean4-zero-axiom-step-by-step-trace] 手算核实，配套独立零导入 Lean `v4.35.0` 脚本归档于 §32.8.4 所链实验仓固定提交 [`omega_math_extensions_check.lean`](https://github.com/the-omega-institute/trureturing-experiments/blob/217664695225c1af028b4f5fafb7879bab257933/experiments/quantum-geometry/archives/omega-math-extensions/omega_math_extensions_check.lean)（提交 `217664695225`）。
 :::
 
-::: {.example #ex-ch39-lean4-zero-axiom-step-by-step-trace title="定量核验：`omega_zero_axiom_master_check` 逐拍整数轨迹、整正交旋子非对易合成与有理舒尔补实算"}
-我们将 Lean `v4.35.0` 内核在 `by decide` 中执行的每一步整数与分数归约摊开手算核对（`手工推导` / `NUM`）：
+::: {.example #ex-ch39-lean4-zero-axiom-step-by-step-trace title="定量核验：`omega_zero_axiom_master_check` 原型基准逐拍整数轨迹、整正交旋子非对易合成与有理舒尔补实算"}
+我们将 `omega_zero_axiom_master_check` 原型基准规格与冻结有理预算桥所覆盖的每一步整数与分数归约全部摊开手算核对（`手工推导` / `NUM`）：
 
 1. **`(1,1,1,1)` 三拍射影闭合与无 $\sqrt{2}$ 伴随旋转**：
    取 `p0 = (1,0,0,0)`、`g120 = (1,1,1,1)`（$\lVert g_{120}\rVert^2 = 4$，$\kappa(p_0, g_{120}) = \frac{1^2}{1 \times 4} = \mathbf{\frac{1}{4}}$）：
