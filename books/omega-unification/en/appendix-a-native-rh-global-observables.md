@@ -946,3 +946,48 @@ The same balancing sharpens the preceding continuous-data bound. Let $H_0=1+\log
 For $m$ increasing speeds, the exact ambiguity around the Mangoldt coefficients can be supported on the target index $q$ and $m$ larger indices. Choose a permitted sign $s$ at $q$. For large integer $T$, take $n_i$ in $[T^i,2T^i]$ for $1\le i\le m$. Choose a prime when $-s(-1)^{i-1}$ is negative, and a multiple of six when it is positive. Bertrand's postulate supplies the primes, and every sufficiently large interval contains a multiple of six.
 
 For the matrix with columns $v_{n_i}=(\kappa_{n_i}(B_j))_j$, the large-index asymptotic gives each entry, after positive column scaling, as $T^{-iB_j}$ times a positive factor bounded above and below as $T$ increases. The reverse permutation uniquely minimizes $\sum_j B_j i_j$ over permutations $(i_j)_j$, by the rearrangement inequality. Its determinant term therefore dominates all others. In a Cramer numerator with $v_q$ replacing column $i$, move that column first. It has exponent zero, and the remaining exponents are strictly increasing. The sorted numerator again has the sign of the reverse permutation. Undoing the move gives the sign $(-1)^{i-1}$ for the corresponding coefficient of $v_q$ in this basis. Thus the corrections realizing $-sv_q$ have precisely the chosen permitted signs. Multiply the target change and the corrections by a sufficiently small positive number to stay within the coefficient bounds. The responses agree exactly at the $m$ given speeds.
+
+## Which speed readings determine the zero weights
+
+`ARGUED` Take symmetric positive laws of the same mass $M$ on the actual zero ordinates. Let $\{B_n\}$ be a set of distinct positive speeds with $B_n\to\infty$. Exact readings of the coordinate curvature $m_2(B_n)$ determine the law if and only if $\sum_n B_n^{-1}=\infty$. In the convergent case there are positive reweightings arbitrarily close to the actual law with the same zero support, the same curvature at every measured speed, and the same proper-time kernel on any prescribed finite window. A bounded infinite set of distinct speeds also determines the law.
+
+### Uniqueness
+
+Let $\nu$ be the signed difference of two laws of the same mass, $k(t)=\int\cos(t\gamma)d\nu(\gamma)$, and $h(b)=\int\gamma^2/(\gamma^2+b^2)d\nu(\gamma)$. The curvature difference at $B$ is $B^2h(B)/M$. For real $b>0$, cancellation of the common mass gives
+$$
+\frac{h(b)}b=-\int_0^\infty e^{-bt}k(t)\,dt .
+$$
+The right side is holomorphic on $\operatorname{Re}b>0$ and bounded by $\|\nu\|_{\rm TV}/\delta$ on $\operatorname{Re}b>\delta$. Map the latter half-plane to the unit disk by $z=(b-\delta-1)/(b-\delta+1)$. The images of all sufficiently large $B_n$ satisfy $1-|z_n|=2/(B_n-\delta+1)$. When $\sum B_n^{-1}=\infty$, these zeros violate the Blaschke condition for a nonzero bounded holomorphic function. Hence equality at the measured speeds gives $h\equiv0$. Laplace and Fourier uniqueness give $\nu=0$.
+
+A bounded infinite set of speeds has an accumulation point. If it is positive, apply the identity theorem directly. If it is zero, use the lowest positive actual ordinate $\gamma_{\min}>0$. The function $h$ extends across zero on $|b|<\gamma_{\min}$ by the power series for $(1+b^2/\gamma^2)^{-1}$.
+
+### Positive reweightings with the same sparse readings
+
+Suppose $\sum B_n^{-1}<\infty$. From the preceding construction choose a nonzero rapidly decaying signed change $\nu$ on the actual support whose transform $\phi$ vanishes on $[-A-1,A+1]$. Select a frequency $\gamma_*$ at which its weight is nonzero. Choose $N$ so that $\sum_{n>N}4/B_n<\min(1,\pi/(2|\gamma_*|))$. For $n>N$ let $u_n$ be the uniform probability on $[-2/B_n,2/B_n]$. For $m>N$ form
+$$
+\phi_m=\prod_{j=1}^{m}(1-B_j^{-2}\partial_t^2)
+  \left(\phi * (u_{N+1}*u_{N+1})*\cdots*(u_m*u_m)\right).
+$$
+The convolutions enlarge the support by at most $\sum_{n>N}4/B_n$, so $\phi_m$ vanishes on $[-A,A]$. All derivatives are bounded. Integration by parts on the positive half-line multiplies its Laplace transform by $1-b^2/B_j^2$ for each differential factor, since the function and all its derivatives vanish at zero. The transform is therefore zero at every $B_j$ with $j\le m$.
+
+At frequency $\gamma$ the multiplier of $\nu$ is
+$$
+\prod_{j=1}^N(1+\gamma^2/B_j^2)
+ \prod_{n=N+1}^m(1+\gamma^2/B_n^2)\operatorname{sinc}^2(2\gamma/B_n),
+\qquad \operatorname{sinc}(x)=\frac{\sin x}{x}.
+$$
+Each factor of the second product lies in $[0,1]$. To check this, if $|x|\ge1/\sqrt3$, use $\operatorname{sinc}^2(2x)\le1/(4x^2)$. Otherwise the alternating Taylor estimate gives $0\le\operatorname{sinc}(2x)\le1-(28/45)x^2\le(1+x^2)^{-1/2}$. The last inequality follows from the tangent lower bound for the convex function $(1+y)^{-1/2}$ at $y=0$. The infinite product thus converges at each frequency. At $\gamma_*$ every tail factor is positive by the choice of $N$, and each differs from one by $O_{\gamma_*}(B_n^{-2})$, making its limit positive.
+
+The finite polynomial in the first product preserves summability with all absolute weights because $\nu$ decays rapidly. Dominated convergence yields a nonzero signed limit on the actual support, with convergence in total variation and uniform convergence of the transforms. This limit vanishes on the prescribed window and its Laplace transform vanishes at every $B_n$. Its mass is zero and its weight ratio to the actual law is bounded. Adding an arbitrarily small nonzero multiple keeps all weights strictly positive and preserves the curvature readings.
+
+The construction also preserves any finite list of additional finite-part readings. Choose $N$ with $\sum_{n>N}6/B_n<1$ and replace the widths $2/B_n$ by $c/B_n$ for a common $c\in[2,3]$. Avoid the countable set of $c$ at which a sinc factor vanishes at an actual ordinate. The factor bound still holds by monotonicity of sinc on $[0,\sqrt3]$ and the same large-argument bound. The limiting multiplier is then positive at every actual ordinate. There is an infinite-dimensional space of initial signed changes because the finite-frequency exclusion in the synthesis construction imposes only finitely many linear conditions. A common dilation of the smooth compactly supported convolution can avoid its Fourier zeros at all selected ordinates, leaving that space infinite dimensional. The tail multiplier is injective on this space. Each additional finite-part reading imposes one linear condition, so an admissible nonzero limit survives any finite list.
+
+### Readings of the renormalized coefficient
+
+For laws whose difference satisfies $\int|\gamma|d|\nu|<\infty$, the same uniqueness argument applies to the renormalized readings $C_B/B$ on a bounded infinite speed set or an unbounded set with $\sum B_n^{-1}=\infty$. The difference of the readings is
+$$
+j(B)=\int\frac{\gamma^2}{\sqrt{\gamma^2+B^2}}d\nu(\gamma).
+$$
+Use the principal square root on $\operatorname{Re}B>0$. On $\operatorname{Re}B>\delta$, for $|\gamma|\le2|B|$ the absolute integrand is at most $2|B||\gamma|/\delta$, using $|\gamma^2+B^2|=|B+i\gamma||B-i\gamma|$. For $|\gamma|>2|B|$ it is at most $2|\gamma|$. Consequently $j(B)/(1+B)$ is bounded and holomorphic on each shifted half-plane. The positive frequency gap again permits an extension across zero. Apply Blaschke or the identity theorem to obtain $j\equiv0$.
+
+The integral for $z^{-1/2}$ writes $j(B)$ as the Laplace transform in $B^2$ of $q^{-1/2}\int\gamma^2e^{-q\gamma^2}d\nu/\sqrt\pi$. Absolute convergence follows from $\int|\gamma|d|\nu|<\infty$. Laplace uniqueness gives $\int\gamma^2e^{-q\gamma^2}d\nu=0$ for every $q>0$. For each $q_0>0$, push $\gamma^2e^{-q_0\gamma^2}d\nu$ to $x=\gamma^2$ and apply Laplace uniqueness again to that finite measure. Symmetry and the positive frequency gap give $\nu=0$. The converse construction above concerns curvature readings.

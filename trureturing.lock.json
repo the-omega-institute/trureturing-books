@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "6c5b302f6e395a916d3c7247b8cac6692a4f570b",
-  "pinned_at": "2026-12-17T17:28:58Z",
+  "commit": "458ba9b37ba1f61cc96b5d54e14fec77bbe6179c",
+  "pinned_at": "2026-12-18T07:15:35Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1375,6 +1375,32 @@
       "line": 211,
       "signature": "theorem prime_versine_phases : (∀ σ : ℝ, 0 ≤ σ → (Summable (fun p : Nat.Primes => 1 - Real.cos ((p : ℝ) ^ (-σ))) ↔ 1 / 2 < σ)) ∧ (∀ σ : ℝ, (Summable (fun p : Nat.Primes => 1 - Real.cos ((p : ℝ) ^ (-σ)) - (p : ℝ) ^ (-(2 * σ)) / 2) ↔ 1 / 4 < σ)) ∧ (∀ σ : ℝ, σ ≤ 1 / 4 → Tendsto (fun x : ℝ => primeVersineSum σ x - ∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (p : ℝ) ^ (-(2 * σ)) / 2) atTop atBot) ∧ ∀ x : ℝ, (∑' p : Nat.Primes, (1 / (2 * (p : ℝ)) - (1 - Real.cos ((p : ℝ) ^ (-(1 / 2 : ℝ)))))) - 1 / (12 * ((⌊x⌋₊ : ℝ) + 1)) ≤ (∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, 1 / (2 * (p : ℝ))) - primeVersineSum (1 / 2)"
     },
+    "D5/S3/Analytic/Bessel/FixedOrderAsymptotic.fixed_order_besselK_leading": {
+      "module": "D5/S3/Analytic/Bessel/FixedOrderAsymptotic",
+      "name": "D5.S3.Analytic.Bessel.FixedOrderAsymptotic.fixed_order_besselK_leading",
+      "kind": "theorem",
+      "statement_id": "sha256:b7b84052807a718f9cf4c646a5b876ff7ed7c86c1d3ca52b6888d9dab17ad9d9",
+      "line": 120,
+      "signature": "theorem fixed_order_besselK_leading (ν : ℝ) : Tendsto (fun z : ℝ => √z * exp z * besselK ν z) atTop (𝓝 (√(π / 2)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Bessel/SynchronizationWeightTail.synchronizationWeight_tail": {
+      "module": "D5/S3/Analytic/Bessel/SynchronizationWeightTail",
+      "name": "D5.S3.Analytic.Bessel.SynchronizationWeightTail.synchronizationWeight_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:571058575969b40cf4ba7ee47877ece048b52776b23bc8b10b7b5802f372453e",
+      "line": 122,
+      "signature": "theorem synchronizationWeight_tail {B R : ℝ} (hB : 0 < B) (hR : 0 < R) : IntegrableOn (synchronizationWeight B) (Ioi R) ∧ (∫ t in Ioi R, synchronizationWeight B t) = (2 * B / π) * besselK 1 (B * R)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Characterizations/GoldenInverseBranchFixedPoint.golden_inverse_branch_positive_fixed_point_iff": {
       "module": "D5/S3/Analytic/Characterizations/GoldenInverseBranchFixedPoint",
       "name": "D5.S3.Analytic.Characterizations.GoldenInverseBranchFixedPoint.golden_inverse_branch_positive_fixed_point_iff",
@@ -2162,6 +2188,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/Fourier/CosineWindowWeightedGap.cosine_window_near_weighted_gap": {
+      "module": "D5/S3/Analytic/Fourier/CosineWindowWeightedGap",
+      "name": "D5.S3.Analytic.Fourier.CosineWindowWeightedGap.cosine_window_near_weighted_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:0ac263744e55f0c0eb7196667ba26fddd17d96f0691960600b4ae215b22ba1b1",
+      "line": 405,
+      "signature": "theorem cosine_window_near_weighted_gap (base ρ : Measure ℝ) [IsFiniteMeasure base] [IsProbabilityMeasure ρ] {w : ℝ≥0} (hw : 0 < w) {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 < ε) : ∃ (c : ContDiffBump (R+1)) (a : ℝ) (positive negative : Measure ℝ), c.rOut = 1/2 ∧ 0 < a ∧ (∀ t, spectralCosine positive t - spectralCosine negative t = a*(c t + c (-t))) ∧ positive Set.univ = (base + (w : ℝ≥0∞) • ρ) Set.univ ∧ negative Set.univ = positive Set.univ ∧ (∀ t, |spectralCosine positive t - spectralCosine (base + (w : ℝ≥0∞) • ρ) t| < ε ∧ |spectralCosine negative t - spectralCosine (base + (w : ℝ≥0∞) • ρ) t| < ε) ∧ (",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/Fourier/GaussianParityTrialGap.abs_trial_gap_sub_quadratic_le": {
       "module": "D5/S3/Analytic/Fourier/GaussianParityTrialGap",
       "name": "D5.S3.Analytic.Fourier.GaussianParityTrialGap.abs_trial_gap_sub_quadratic_le",
@@ -2337,6 +2376,19 @@
       "statement_id": "sha256:a9514b71b6d691a2c5633c74771d131e4324736fe6234198e739d1f2c9aec30e",
       "line": 155,
       "signature": "theorem central_elementary_ne_zero {R : Type*} [CommRing R] [IsDomain R] [CharZero R] (hunit : ¬ IsUnit (2:R)) (d : ℕ) (u : Fin (2*d) → R) : ∑ S ∈ (univ : Finset (Fin (2*d))).powersetCard d, (∏ i ∈ S, (1 + 4*u i)) ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/Interpolation/FirstTransitionStability.tail_area_le": {
+      "module": "D5/S3/Analytic/Interpolation/FirstTransitionStability",
+      "name": "D5.S3.Analytic.Interpolation.FirstTransitionStability.tail_area_le",
+      "kind": "theorem",
+      "statement_id": "sha256:60880afaecb861ff8b96f18d6a170b38c15df5f19596a4b2ec5bf7090d7a506b",
+      "line": 340,
+      "signature": "theorem tail_area_le {a b ε : ℝ} (ha : 0 < a) (hab : a ≤ b) (he : 0 ≤ ε) (μ ν : Measure (Icc a b)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (hobs : ∀ t ∈ Icc a b, |survival μ t - survival ν t| ≤ ε) : (∫ t in Icc a b, |tail μ t - tail ν t|) ≤ (b - a) * ε + b * Real.sqrt (2 * (b - a) * ε / a)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -13755,6 +13807,19 @@
       "statement_id": "sha256:1c05fc7bddec088202fb9af7d1fcc0a5f58c9ba1086a320bcefa0b18d1af68f1",
       "line": 527,
       "signature": "theorem finite_codebook_upper_bound (n : ℕ) (hn : 0 < n) {L ε : ℝ} (hL : 0 < L) (hε : 0 < ε) : ∃ C : Finset (Fin n → ℝ), Adequate n L ε C ∧ C.card ≤ (⌈L * n / (2 * ε)⌉₊) ^ n ∧ (L = 2 * Real.pi → FixedDecoderAdequate n ε C)"
+    },
+    "D5/S3/Geometry/Clairaut/GaussPrefixConnector.actual_gauss_prefix_connector": {
+      "module": "D5/S3/Geometry/Clairaut/GaussPrefixConnector",
+      "name": "D5.S3.Geometry.Clairaut.actual_gauss_prefix_connector",
+      "kind": "theorem",
+      "statement_id": "sha256:4f4391759bcd858a57b2d1806489f771a788bb3d87d36e113a4808d5719086e2",
+      "line": 243,
+      "signature": "theorem actual_gauss_prefix_connector {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {a₀ a₁ span : ℝ × E → ℝ} {w₀ w₁ direction : ℝ × E → ℍ[ℝ]} {b : ℝ} {p : E} {n : ℕ} (hn : 0 < n) (hb : 0 < b) (hf : 0 < warpedRadius b (a₀ (0,p))) (hOff : Real.sin (a₀ (0,p)) ≠ 0) (hCap : b*Real.cos (a₀ (0,p)) ≤ 1) (ha₀ : ContDiffAt ℝ n a₀ (0,p)) (hw₀ : ContDiffAt ℝ n w₀ (0,p)) (hSpan : ContDiffAt ℝ n span (0,p)) (hDir : ContDiffAt ℝ n direction (0,p)) (hSpan₀ : span (0,p) ≠ 0) (hDir₀ : direction (0,p) ≠ 0) (hRange : (b/warpedRadius b (a₀ (0,p)))^2 < (‖direction (0,p)‖/span (0,p))^2) (hMarks : ∀ᶠ z in 𝓝 (0,",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/ColourfulCaratheodory.colourful_caratheodory": {
       "module": "D5/S3/Geometry/ColourfulCaratheodory",
@@ -29535,7 +29600,12 @@
       "kind": "theorem",
       "statement_id": "sha256:6fc22d13766d1778c435d1945df0f65ed3c6e4db76266e6b370cca2ed6a6a048",
       "line": 402,
-      "signature": "theorem coherence_numerator_iff (r : ℚ) (n p q : ℕ) (hp : 0 < p) (hq : 0 < q) (cop : p.Coprime q) (effective : r^(n+1) = (p:ℚ)/q) (strict : Bool) (B : ℕ) (a : ℤ) : let k"
+      "signature": "theorem coherence_numerator_iff (r : ℚ) (n p q : ℕ) (hp : 0 < p) (hq : 0 < q) (cop : p.Coprime q) (effective : r^(n+1) = (p:ℚ)/q) (strict : Bool) (B : ℕ) (a : ℤ) : let k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_horizontal_tips_sharp": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution",
@@ -29543,7 +29613,12 @@
       "kind": "theorem",
       "statement_id": "sha256:6bdde3e63598a216c01b09492824dc7bd767920f68a6a015bb8d86bf121dfa3d",
       "line": 140,
-      "signature": "theorem physical_horizontal_tips_sharp (H : ℕ) (hH : 0 < H) : let m"
+      "signature": "theorem physical_horizontal_tips_sharp (H : ℕ) (hH : 0 < H) : let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution.physical_output_resolution": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64CoherenceResolution",
@@ -29551,7 +29626,12 @@
       "kind": "theorem",
       "statement_id": "sha256:6bdde3e63598a216c01b09492824dc7bd767920f68a6a015bb8d86bf121dfa3d",
       "line": 96,
-      "signature": "theorem physical_output_resolution (r : ℚ) (n : ℕ) : let m"
+      "signature": "theorem physical_output_resolution (r : ℚ) (n : ℕ) : let m",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank.opposite_axis_least_ranks": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64ExactPurityRank",
@@ -29585,7 +29665,12 @@
       "kind": "theorem",
       "statement_id": "sha256:0551cffa0ecb812494e683550e723ca680d3a31a6045850c15ee487c0819db01",
       "line": 187,
-      "signature": "theorem exact_height (D : ℕ) (hd : 0 < D) (a b : ℤ) (prim : ∃ u v w : ℤ, a*u + b*v + (D:ℤ)*w = 1) : let h"
+      "signature": "theorem exact_height (D : ℕ) (hd : 0 < D) (a b : ℤ) (prim : ∃ u v w : ℤ, a*u + b*v + (D:ℤ)*w = 1) : let h",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage.pure_image_classification": {
       "module": "D5/S3/Quantum/AURICOmega/RationalPreparation/Klein64PayloadGramImage",
@@ -44192,7 +44277,12 @@
       "kind": "theorem",
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 573,
-      "signature": "theorem cycle_realization_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) {n : ℕ} : (∃ v : Fin 4 → EuclideanSpace ℂ (Fin n), let G"
+      "signature": "theorem cycle_realization_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) {n : ℕ} : (∃ v : Fin 4 → EuclideanSpace ℂ (Fin n), let G",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_forall_posDef_iff": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
@@ -44200,7 +44290,12 @@
       "kind": "theorem",
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 435,
-      "signature": "theorem equal_modulus_forall_posDef_iff {r : ℝ} : (∀ z : ℂ, ‖z‖ = 1 → (cycleGram r r r r z).PosDef) ↔ |r| < 1 / 2"
+      "signature": "theorem equal_modulus_forall_posDef_iff {r : ℝ} : (∀ z : ℂ, ‖z‖ = 1 → (cycleGram r r r r z).PosDef) ↔ |r| < 1 / 2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.equal_modulus_iff": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
@@ -44208,7 +44303,12 @@
       "kind": "theorem",
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 375,
-      "signature": "theorem equal_modulus_iff {r : ℝ} {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram r r r r z).PosSemidef ↔ r ^ 2 * (2 + ‖1 + z‖) ≤ 1"
+      "signature": "theorem equal_modulus_iff {r : ℝ} {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram r r r r z).PosSemidef ↔ r ^ 2 * (2 + ‖1 + z‖) ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.lower_degree_ambiguity": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
@@ -44216,7 +44316,12 @@
       "kind": "theorem",
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 453,
-      "signature": "theorem lower_degree_ambiguity {a b c d : ℝ} {z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) : let G"
+      "signature": "theorem lower_degree_ambiguity {a b c d : ℝ} {z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1) : let G",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_exists_iff": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
@@ -44224,7 +44329,12 @@
       "kind": "theorem",
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 156,
-      "signature": "theorem phase_exists_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) : (∃ z : ℂ, ‖z‖ = 1 ∧ (cycleGram a b c d z).PosSemidef) ↔ a ^ 2 + b ^ 2 ≤ 1 ∧ c ^ 2 + d ^ 2 ≤ 1 ∧ (a * d - b * c) ^ 2 ≤ (1 - a ^ 2 - b ^ 2) * (1 - c ^ 2 - d ^ 2)"
+      "signature": "theorem phase_exists_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) : (∃ z : ℂ, ‖z‖ = 1 ∧ (cycleGram a b c d z).PosSemidef) ↔ a ^ 2 + b ^ 2 ≤ 1 ∧ c ^ 2 + d ^ 2 ≤ 1 ∧ (a * d - b * c) ^ 2 ≤ (1 - a ^ 2 - b ^ 2) * (1 - c ^ 2 - d ^ 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.phase_ranges": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
@@ -44232,7 +44342,12 @@
       "kind": "theorem",
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 344,
-      "signature": "theorem phase_ranges {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hx : a ^ 2 + b ^ 2 ≤ 1) (hy : c ^ 2 + d ^ 2 ≤ 1) {z : ℂ} (hz : ‖z‖ = 1) : let T"
+      "signature": "theorem phase_ranges {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) (hx : a ^ 2 + b ^ 2 ≤ 1) (hy : c ^ 2 + d ^ 2 ≤ 1) {z : ℂ} (hz : ‖z‖ = 1) : let T",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_cases": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
@@ -44240,7 +44355,12 @@
       "kind": "theorem",
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 244,
-      "signature": "theorem rank_cases {a b c d : ℝ} {z : ℂ} (hz : ‖z‖ = 1) (h : (cycleGram a b c d z).PosSemidef) : let x"
+      "signature": "theorem rank_cases {a b c d : ℝ} {z : ℂ} (hz : ‖z‖ = 1) (h : (cycleGram a b c d z).PosSemidef) : let x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram.rank_two_iff": {
       "module": "D5/S3/Quantum/Information/GramGeometry/FourStateCycleGram",
@@ -44248,7 +44368,12 @@
       "kind": "theorem",
       "statement_id": "sha256:40d8949eb409f74f4caf9531ad95d0ff3b9ac888b2fa2ab06d9866d7a7351c15",
       "line": 265,
-      "signature": "theorem rank_two_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram a b c d z).rank = 2 ↔ a = c ∧ b = d ∧ a ^ 2 + b ^ 2 = 1 ∧ z = -1"
+      "signature": "theorem rank_two_iff {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) {z : ℂ} (hz : ‖z‖ = 1) : (cycleGram a b c d z).rank = 2 ↔ a = c ∧ b = d ∧ a ^ 2 + b ^ 2 = 1 ∧ z = -1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/Information/GramGeometry/RankFiveProjection.sharp_normalized_flat_five_by_five_projection": {
       "module": "D5/S3/Quantum/Information/GramGeometry/RankFiveProjection",

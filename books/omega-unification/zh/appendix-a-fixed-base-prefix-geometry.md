@@ -63,6 +63,26 @@ $$
 
 每个修正的带符号半角为 $O(L^2)$。对应的法向球闭路长度为 $O(L)$，位于半径 $O(L)$ 的球内，径向架中联络系数为 $O(L)$。在这样的小半角立方体内，三个因子有序积的向量对数的导数与三轴矩阵相差 $O(L^2)$。沿参数线段积分，下界为半角差乘 $cL$。逆映射唯一，绝对误差放大率至多为 $1/L$ 阶。由于存在一个单位方向的导数增益为 $O(L)$，该阶在局部最坏情形下可达。若 $H$ 代数，修正因子的三个余弦和正弦对会给出代数数域上多项式方程的孤立实解，故其坐标均代数。但两条前缀边均为混合方向，且起止半径不同。法向端点代数时，单边方位定理给出超越的 Clairaut 动量。若输运代数，在代数纬方架中 $c=\cos\int\sin\lambda\,d\varphi$ 也代数。由 $p^2=(R_0R_1)^2(1-c^2)/(R_0^2+R_1^2-2R_0R_1c)$ 便得 $p^2$ 代数。此处半径不同，分母严格为正。矛盾排除了单条前缀的代数修正，也排除了代数的 $H$。[单边方位定理与输运公式](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-oblique-geodesic-transcendence)
 
+### 连接边的三次回转差
+
+在正则截面上，比较连接同一对标记的实际边与圆球短弧。两条边都须走过同一方位角，因此要各自选择 Clairaut 动量。令 $f(a)=b\cos a-1/2$，并写 $k_{b,f}(a,P)=bP/[f(a)\sqrt{f(a)^2-P^2}]$。它是正则分支上的方位对纬度变化率。圆球用 $k_{1,\cos}$。设 $s$ 为随前缀缩小的尺度，$u$ 为实赋范参数空间中的其余形状参数。
+
+::: {.theorem #thm-ou-gauss-prefix-cubic-connector title="同一对 Gauss 标记给出的三次 Spin 修正" lean="D5/S3/Geometry/Clairaut/GaussPrefixConnector.actual_gauss_prefix_connector"}
+取整数 $n\ge1$，并在 $(0,u_0)$ 的邻域给出两对标记 $(a_j,w_j)$，其中 $w_j$ 为纯虚单位四元数。设 $a_0,w_0,\sigma,V$ 在该点为 $C^n$，且 $a_1-a_0=s\sigma$、$w_1-w_0=sV$，塌缩点处 $\sigma,V$ 均非零。记 $a=a_0(0,u_0)$，假设 $b>0$、$f(a)>0$、$\sin a\ne0$、$b\cos a\le1$ 和 $(\|V(0,u_0)\|/\sigma(0,u_0))^2>(b/f(a))^2$。
+
+存在实际和圆球动量 $P,R$，使正尺度附近的两个方位积分 $\int_{a_0}^{a_1}k_{b,f}(t,P)\,dt$ 与 $\int_{a_0}^{a_1}k_{1,\cos}(t,R)\,dt$ 都等于 $2\arcsin(\|w_1-w_0\|/2)$。令
+$$
+\theta=\int_{a_0}^{a_1}\sin t\,[k_{b,f}(t,P)-k_{1,\cos}(t,R)]\,dt,\quad
+N_0=\sin a_0+\cos a_0\,w_0,\quad d=\operatorname{Im}(w_0w_1).
+$$
+存在联合 $C^n$ 的 $F,A,Q$，其中 $F(0,u_0)\ne0$，且 $Q(0,u_0)=F(0,u_0)A(0,u_0)/2$。对足够接近该点的正尺度，$A=-\bar N_0d/\|d\|$ 是纯虚单位四元数，并有
+$$
+\theta=s^3F,\qquad \cos(\theta/2)+\sin(\theta/2)A=1+s^3Q .
+$$
+:::
+
+两条边的方位总量相同，所以在回转差中可从 $\sin t$ 扣去其区间均值。余下积分的首项来自权重的一阶变化与两条边方位率的一阶差。转轴的符号按起点的纬度、正方位切架取向，其中左移后的纬度单位切向量和正方位单位切向量的四元数乘积给出 $A$。该定理以共同的光滑端点族为输入。把两条终端匹配路径的实际前缀放进同一个端点族，以及控制三条边的有序回转积，是接下来的几何义务。
+
 ## 第四个正零点的四阶读数 {#ou-fixed-base-triangle-fourth-zero}
 
 在一条边的二维截面上令 $b=1/\sqrt2$、$f=b\cos\lambda-1/2$。实际度量和圆球度量分别为 $b^2d\lambda^2+f^2d\varphi^2$ 和 $d\lambda^2+\cos^2\lambda d\varphi^2$。对于正方位速率、子午分量 $\mu=b\dot\lambda$ 的实际单位速率出发，圆球速度与圆球协变加速度的外积为
