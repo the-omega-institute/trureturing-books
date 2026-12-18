@@ -295,3 +295,45 @@ The polarization used to form the right-hand side starts with the basis $(A\cdot
 Use station parity even at the two repeated stations and odd at each of the $k-4$ singletons. The common-direction reference functional has mass multiplier $s(k-1)$ before parity projection. For a raw test in the selected parity with even row degrees $p,q$, its value has magnitude $|s|(k-1)/((p+1)(q+1))$. Since $p+q\ge k-4$, this is bounded by $|s|(k-1)/(k-3)<1$.
 
 The tensor $U_0+C-V$ is traceless in each of $P,Q$ and linear in every singleton after polarization. As a density against independent uniform spheres it has zero pairing with tests that omit either repeated station. Every test through degree $k$ which has the selected parity and uses both repeated stations belongs to the target block. Scaling the density by the inverse spherical moment multipliers therefore changes that entire block from $V$ to $U_0+C$. The raw values there equal those of the planar witness, because each raw pair of axes lies in a common plane and $C$ vanishes on it. Other parity components and constants have zero pairing. The finite Gram construction realizes the resulting mass-zero functional on arbitrarily small acute caps, up to a common positive scale. This proves attainment under the complete raw moment bounds.
+
+## Twelve and thirteen stations at degree sixteen {#ou-rh-axis-thirteen-stations}
+
+Thirteen stations attain the unrestricted degree-sixteen gain $2835/221$ under all raw moment bounds through degree sixteen. Three stations occur twice and ten occur once. Two repeated pairs lie in the first target row, with four singletons. The other pair lies in the second target row, with six singletons. [Unrestricted gain](#ou-rh-axis-balanced-station-minimum) · [Two-pair construction](#ou-rh-axis-two-pair-lift)
+
+### Stationwise spherical projection
+
+Fix two real unit raw axes $u,v$ with $c=u\cdot v$. Write $R_{p,q}(c)=\mathbb E[(u\cdot w)^p(v\cdot w)^q]$ for a uniform sphere point $w$. The Gaussian pairing formula gives this polynomial with the sphere normalization. A negative exponent is used only with zero multiplier and the corresponding term is omitted. For a station test $f(w)=(u\cdot w)^p(v\cdot w)^q$ put $d=p+q$.
+
+For a singleton with odd $d$, its projection onto the linear functions of a station argument $z$ is
+$$
+\Pi_1 f(z)=\frac{3}{d+2}
+\big[p R_{p-1,q}(c)(u\cdot z)+q R_{p,q-1}(c)(v\cdot z)\big].
+$$
+Indeed the vector coefficient is $3\mathbb E[w f(w)]$, and the sphere version of Gaussian integration by parts gives the formula. For a repeated station with even $d$, keep the constant and the harmonic degree-two parts, writing their sum as a homogeneous quadratic:
+$$
+(\Pi_0+\Pi_2)f(z)
+=\frac{6-3d}{2(d+3)}R_{p,q}(c)\|z\|^2
++\frac{15}{2(d+1)(d+3)}
+\left[
+p(p-1)R_{p-2,q}(c)(u\cdot z)^2+
+2pqR_{p-1,q-1}(c)(u\cdot z)(v\cdot z)+
+q(q-1)R_{p,q-2}(c)(v\cdot z)^2
+\right].
+$$
+The quadratic harmonic projection is given by the traceless part of $\mathbb E[ww^\mathsf T f(w)]$ multiplied by $15/2$. Two integrations by parts for standard Gaussians and separation of the radial variable give the displayed coefficients. At degrees $1$ for a singleton and $2$ for a repeat the projection is the original test. At degree zero for a repeated station the homogeneous quadratic representative is $\|z\|^2$.
+
+### Exact witness and full raw bounds
+
+Let $U_0$ be the polarized balanced witness at multidegree $(2,2,2,4,6)$, gathering the ten singleton slots into their two target groups for purposes of calculation. Choose $C$ from the replay's finite list of products of three-by-three Gram minors with residual Gram monomials. The coefficients are exact multiples of $1/100$. Since all the minors vanish on a plane, $U=U_0+C$ has the same plane restriction and the same target-block raw values as the balanced witness.
+
+Start with the signed functional formed by placing all stations on one uniform unit vector with mass multiplier $1321/100$, and project it to parity even at the three repeats and odd at all singletons. Its tensor in the target block is denoted by $V$. Add the unique product-sphere density in the tensor product of the linear singleton spaces and the constant-plus-quadratic-harmonic repeat spaces whose target-block tensor is $U-V$. This moment map is invertible because the tensor polynomial restricted to the product of unit spheres is injective on those spaces. Equivalently, its Gram matrix is positive definite. The correction at an arbitrary raw test can be evaluated against the projections above. Multiplication by $\|z\|^2$ as a test in a repeated argument uses a trace of $U-V$.
+
+For fixed $c$, calculate each trace and row assignment by expanding the Gram entries of vectors in the two raw directions. Every edge whose endpoints go to different rows contributes a power of $c$. Integrating a power $c^j$ gives zero for odd $j$ and $1/(j+1)$ for even $j$. Add the common-direction reference value, which for even row degrees $a,b$ is $(1321/100)/((a+1)(b+1))$ in the selected station parity. At most six powers can be added to the ten compulsory singleton powers. The replay enumerates those degree distributions and all their row splits, identifying permutations within each singleton group. It checks exactly 17,795 raw representatives. The maximum absolute value is $1$ in the target block, and the maximum over the remaining representatives is $801/1750<1/2$. The candidate coefficients are embedded in the replay and the verification uses exact arithmetic without solving an optimization problem.
+
+The chosen parity kills constants. The finite Gram construction transfers the resulting mass-zero functional to a scaled difference of probability laws on arbitrarily small acute caps. Its target is $2835/221$ before the common scaling.
+
+### Four repeated pairs
+
+Twelve stations attain the same gain. Use two repeated pairs and four singletons in each target row. The six grouped arguments have multidegree $(2,2,2,2,4,4)$. Keep the same two projections, with even parity at the four repeats and odd parity at the eight singletons. The common-direction reference multiplier is $4681/500$. The corrected top tensor again uses the polarized balanced witness plus a sum of three-by-three Gram minor products. The replay gives its coefficients in thousandths. As before, these minors preserve both the planar restriction and the target-block raw values, and inverting the moment map produces the mass-zero functional in the selected parity.
+
+The eight compulsory singleton powers now allow up to eight additional powers. Enumerating their distributions and row splits with the same projection formula gives 111,332 raw representatives. The exact maximum remains $1$ in the target block, and the maximum outside it is $389/875<1/2$. Hence twelve is an upper bound on the minimum station count for attaining the unrestricted gain.

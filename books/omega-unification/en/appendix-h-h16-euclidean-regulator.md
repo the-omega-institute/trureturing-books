@@ -535,6 +535,12 @@ The frame equations make an equivariant isomorphism from the trivial scalar line
 
 :::
 
+**What if we also fix a weak doublet?**
+
+The center fixes every link but multiplies a nonzero weak vector by $t^3$. Only the elements with $t^3=1$ still fix every pair. With the periodic numerical inputs above and the second weak vector $e_2$, both magnetic fields have pair stabilizer $(A,\operatorname{diag}((\det A)^{-1},1))$ with $A\in U(3)$. Subtracting the fourth exponent from a color exponent gives $50-150=-100$ and $75-75=0$, respectively. Even with link charge $300$ in the second field, the parallel doublet supplies the phase through the hundredth power of its common rotation.
+
+Exchanging the magnetic entries on axes three and four of the first field gives periodic central charge $-425$, nonzero modulo three. The [proof for pairs](appendix-h-native-higgs-weyl-line.md#pf-ou-apph-native-higgs-weyl-line) extends this test to every spin structure using the sixteen sign fields. The obstruction holds on an open set of positive product Haar and round measure. Yet if the largest transport error $\delta$ of the unit Higgs columns in the four coordinate directions satisfies $8\delta\le\Delta$, where $\Delta>0$ is the smaller absolute gap of the two kernels, [@thm-ou-apph-native-higgs-weyl-line] gives a smooth equivariant unit volume along a gapped path. This construction is independent of the numerical inertia table.
+
 **What else does a chiral measure require?**
 
 For a joint theory one would need a common action and background map with boundary conditions, fifth path, masses and source fields specified, and a factorization with the actual light projectors, zero-mode insertions and Jacobians. A compensating line would need reciprocal $\tau,\alpha$ up to frame changes. Evaluation then trivializes the tensor product, even though neither factor can have an equivariant unit on a charged component. Decoupling that leaves a standalone smooth local Weyl measure requires more than a nonzero paired amplitude.

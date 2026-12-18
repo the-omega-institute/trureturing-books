@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "a6f65d04d898136256c54a2d6890fa34093fb05d",
-  "pinned_at": "2026-12-18T20:15:57Z",
+  "commit": "da434b635a7c1aa3c73311ae9f8b153db9b4cbca",
+  "pinned_at": "2026-12-18T20:51:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -29399,6 +29399,149 @@
       "statement_id": "sha256:feecee6fb6ca869decbc2919975606584855f700794c03835772dbdb1190839c",
       "line": 77,
       "signature": "theorem least_feature_rank (n : ℕ) : IsLeast {r : ℕ | ∃ φ : (Fin n → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, productReading n x y = ⟪φ x, φ y⟫_ℝ} (5^n)"
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TensorReadingFeatureRank.tensorReading_least_feature_rank": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TensorReadingFeatureRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TensorReadingFeatureRank.tensorReading_least_feature_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:6c4cb238f4e9f5f2d6c672419a2127bfe780c4b4c4d20d1036cc3717a7f0dab4",
+      "line": 197,
+      "signature": "theorem tensorReading_least_feature_rank {N : ℕ} (hN : 1 ≤ N) : IsLeast {r : ℕ | ∃ φ : (Fin N → unitary ℍ[ℝ]) → EuclideanSpace ℝ (Fin r), ∀ x y, tensorReading N x y = ⟪φ x, φ y⟫_ℝ} (1 + 4 ^ N)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellComparison.exists_ternaryComparison_reading_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellComparison",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellComparison.exists_ternaryComparison_reading_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:007c688bfe5aaea683d89254d7e2acb9a006e489c8cf55b049d2c115958d8c4c",
+      "line": 65,
+      "signature": "theorem exists_ternaryComparison_reading_iff (ε : ℝ) : (∃ C : TernaryComparison (unitary ℍ[ℝ] × unitary ℍ[ℝ]), C.kappa = reading ε) ↔ 0 ≤ ε ∧ ε < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_eq_one_iff_of_lt_one": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_eq_one_iff_of_lt_one",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 171,
+      "signature": "theorem reading_eq_one_iff_of_lt_one {ε : ℝ} (hε : ε < 1) (x y : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x y = 1 ↔ y = x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_isLeast": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_isLeast",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 98,
+      "signature": "theorem reading_isLeast (ε : ℝ) : IsLeast (Set.range fun p : (unitary ℍ[ℝ] × unitary ℍ[ℝ]) × (unitary ℍ[ℝ] × unitary ℍ[ℝ]) => reading ε p.1 p.2) (min 0 ε)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_fst": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_fst",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 79,
+      "signature": "theorem reading_neg_fst (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (-x.1, x.2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_neg": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_neg",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 70,
+      "signature": "theorem reading_neg_neg (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (-x.1, -x.2) = ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_neg_snd": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_neg_snd",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 88,
+      "signature": "theorem reading_neg_snd (ε : ℝ) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading ε x (x.1, -x.2) = 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_one_eq_one_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_one_eq_one_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 200,
+      "signature": "theorem reading_one_eq_one_iff (x y : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : reading 1 x y = 1 ↔ y = x ∨ y = (-x.1, -x.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReading.reading_zero_set_of_pos": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReading",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReading.reading_zero_set_of_pos",
+      "kind": "theorem",
+      "statement_id": "sha256:499ed9e51113338e5feb55fc4c92b6b9c53c01d8d9cdba810dc0a476e0d638de",
+      "line": 141,
+      "signature": "theorem reading_zero_set_of_pos {ε : ℝ} (hε : 0 < ε) (x : unitary ℍ[ℝ] × unitary ℍ[ℝ]) : {y | reading ε x y = 0} = {(x.1, -x.2), (-x.1, x.2)} ∧ ((x.1, -x.2) : unitary ℍ[ℝ] × unitary ℍ[ℝ]) ≠ (-x.1, x.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank.gram_nonneg_iff": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReadingFeatureRank.gram_nonneg_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:22035bad254a480ccb8bebb51bac1c2020d84681b56f55f4bb703281895375fe",
+      "line": 108,
+      "signature": "theorem gram_nonneg_iff (ε : ℝ) : (∀ (n : ℕ) (x : Fin n → unitary ℍ[ℝ] × unitary ℍ[ℝ]) (c : Fin n → ℝ), 0 ≤ ∑ i, ∑ j, c i * c j * reading ε (x i) (x j)) ↔ -1 ≤ ε ∧ ε ≤ 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank.least_feature_rank": {
+      "module": "D5/S3/Quantum/AURICOmega/Products/TwoCellReadingFeatureRank",
+      "name": "D5.S3.Quantum.AURICOmega.Products.TwoCellReadingFeatureRank.least_feature_rank",
+      "kind": "theorem",
+      "statement_id": "sha256:22035bad254a480ccb8bebb51bac1c2020d84681b56f55f4bb703281895375fe",
+      "line": 302,
+      "signature": "theorem least_feature_rank {ε : ℝ} (hε₁ : -1 ≤ ε) (hε₂ : ε ≤ 1) : IsLeast {r : ℕ | ∃ φ : unitary ℍ[ℝ] × unitary ℍ[ℝ] → EuclideanSpace ℝ (Fin r), ∀ x y, reading ε x y = ⟪φ x, φ y⟫_ℝ} (if ε = -1 then 8 else if ε = 1 then 17 else 25)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum.shared_word_full_endpoint_optimum": {
       "module": "D5/S3/Quantum/AURICOmega/ProjectiveDepth/FullEndpointOptimum",
