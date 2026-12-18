@@ -32,7 +32,7 @@ $$
 
 更精妙的是，内核冻结的**带符号素数账本与正有理数乘法群同构定理** [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals) 与**素数账本正负分解及非负可实现判据** [`prime_ledger_direction_and_groupification`](lean:D5/S3/Factorization/Embeddings/PrimeLedgerGroupification.prime_ledger_direction_and_groupification)（配物理整除商余机正确性定理 [`divMachine_positive_correct`](lean:D5/S0/Computability/PhysicalDivider/Positive.divMachine_positive_correct)）证明：每一枚正有理数指令 $f_i = \frac{a_i}{b_i} \in \mathbb{Q}_{>0}$ 唯一对应一条有限支集带符号素数更新向量 $\Delta\mathbf{r}_i = \mathbf{r}(a_i) - \mathbf{r}(b_i) \in \mathbb{Z}^{(\mathbb{P})}$，且更新后状态落回自然数素数账本 $\mathbb{N}^{(\mathbb{P})}$ **当且仅当**对一切素数 $p$ 均有 $v_p(N) + \Delta\mathbf{r}_i(p) \ge 0$。在 [§39.6](ch39-s30-past-present-future-rational-jet-triad.md) 的 $\{0, 1/2, 1\}$ 纯有理因果模型下，单条分数指令 $\frac{a_i}{b_i}$ 天然封装了完整的三阶因果闭环：
 
-1. **分母 $b_i$（$0$ 阶过去前提锚）**：整除守卫 $b_i \mid N \iff \forall p,\, v_p(N) \ge v_p(b_i)$ 检验观察者既有结构核中是否已真实具备分母要求的全部过去绕数；
+1. **分母 $b_i$（$0$ 阶过去前提锚）**：先把分数约为最简形式，取 $b_i>0$。此时 $Na_i/b_i$ 为整数的充要条件是 $b_i \mid N$。由素因数分解，$b_i \mid N \iff \forall p,\, v_p(N) \ge v_p(b_i)$。这个守卫检验观察者既有结构核中是否已真实具备分母要求的全部过去绕数；
 2. **有理比 $\frac{a_i}{b_i}$ 与排位次序（$1/2$ 阶现在关系桥与注意力焦点）**：分子与分母之比给出跨素数通道的一阶转换联络，而分数表从左至右的全序优先级 $(f_1 \succ f_2 \succ \dots \succ f_k)$ 字面上就是**观察者的注意力焦点排序**——排在最前的匹配规则优先截获当拍比较主频；
 3. **纯整数闭合 $N' \in \mathbb{Z}_+$（$1 \mapsto 0'$ 未来结晶即新输入与防幻觉守卫）**：凡令 $N \cdot \frac{a_i}{b_i} \notin \mathbb{Z}$ 的规则意味着素数闭合环出现未缝合的**分数撕裂口**（非零余数），自动机一律静默跳过，从硬件底层杜绝了未证妄断与近似幻觉；一旦某条规则零余数整除闭合，产出的新整数 $N'$ 无需任何外部写回端口，当场咽回自身成为下一拍的 $0$ 阶输入 $N$，直至全表无规则可触发时自然达成幂等停机（呼应内核验证的记录捏合幂等律 [`finite_record_pinching_idempotent`](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent)）。
 
@@ -91,13 +91,13 @@ $$
 
 ### 38.14.2.2 精确算例核验：单颗素数 $p = 5$ 的拉马努金素旋子原生自带非对易因果栈 {#sec-ch38-14-2-2}
 
-根据雅可比四平方和定理与鲁博茨基—菲利普斯—萨纳克（Lubotzky–Phillips–Sarnak, LPS 1988）构造（经典文献结果见 [@rem-ch38-conway-fractran-hurwitz-lps-literature]：由艾希勒 1954 年与德利涅 1974 年证明的权 $2$ 尖形式拉马努金—彼得松界无条件锁死最优谱间隙 $\lvert\lambda\rvert \le 2\sqrt{p}$），奇素数 $p \equiv 1 \pmod 4$ 在整四元数晶格 $\mathbb{Z}^4$ 中满足主同余条件 $a > 0,\; a \equiv 1 \pmod 2,\; 2 \mid b,c,d$ 的本原整解恰有 **$p + 1$ 枚互不对易的本原素旋子**！以 $p = 5$ 为例，手算可列出全部 $5 + 1 = 6$ 枚整素旋子：
+根据雅可比四平方和定理与鲁博茨基—菲利普斯—萨纳克（Lubotzky–Phillips–Sarnak, LPS 1988）构造（经典文献结果见 [@rem-ch38-conway-fractran-hurwitz-lps-literature]：由艾希勒 1954 年与德利涅 1974 年证明的权 $2$ 尖形式拉马努金—彼得松界无条件锁死最优谱间隙 $\lvert\lambda\rvert \le 2\sqrt{p}$），奇素数 $p \equiv 1 \pmod 4$ 在整四元数晶格 $\mathbb{Z}^4$ 中满足主同余条件 $a > 0,\; a \equiv 1 \pmod 2,\; 2 \mid b,c,d$ 且平方范数为 $p$ 的本原整解恰有 **$p + 1$ 枚**。以 $p = 5$ 为例，手算可列出全部 $5 + 1 = 6$ 枚整素旋子：
 
 $$
 \boldsymbol{\pi}_{5,\pm x} = (1, \pm 2, 0, 0), \qquad \boldsymbol{\pi}_{5,\pm y} = (1, 0, \pm 2, 0), \qquad \boldsymbol{\pi}_{5,\pm z} = (1, 0, 0, \pm 2),
 $$
 
-每枚素旋子的标量模方均为精确素数 $\lVert\boldsymbol{\pi}\rVert^2 = 1^2 + (\pm 2)^2 = \mathbf{5}$（射影射线保真重叠 $\kappa_{\mathrm{proj}}(\mathbf{1}, \boldsymbol{\pi}) := \frac{\langle \mathbf{1}, \boldsymbol{\pi}\rangle^2}{\lVert\boldsymbol{\pi}\rVert^2} = \frac{1}{5}$）。现在考察按**相反时间顺序**复合而成的两个观察者状态：
+同一条轴的正负两枚旋子对易。例如 $(1+2\mathbf{i})(1-2\mathbf{i})=(1-2\mathbf{i})(1+2\mathbf{i})=5$。垂直轴上的旋子可以不对易，见下方的有序乘积。每枚素旋子的标量模方均为精确素数 $\lVert\boldsymbol{\pi}\rVert^2 = 1^2 + (\pm 2)^2 = \mathbf{5}$（射影射线保真重叠 $\kappa_{\mathrm{proj}}(\mathbf{1}, \boldsymbol{\pi}) := \frac{\langle \mathbf{1}, \boldsymbol{\pi}\rangle^2}{\lVert\boldsymbol{\pi}\rVert^2} = \frac{1}{5}$）。现在考察按**相反时间顺序**复合而成的两个观察者状态：
 
 - **状态甲（先 $+x$ 后 $+y$）**：$\mathbf{\Psi}_{XY} = (1 + 2\mathbf{i})(1 + 2\mathbf{j}) = 1 + 2\mathbf{i} + 2\mathbf{j} + 4\mathbf{k} \equiv (1, 2, 2, +4) \in \mathbb{Z}^4$；
 - **状态乙（先 $+y$ 后 $+x$）**：$\mathbf{\Psi}_{YX} = (1 + 2\mathbf{j})(1 + 2\mathbf{i}) = 1 + 2\mathbf{i} + 2\mathbf{j} - 4\mathbf{k} \equiv (1, 2, 2, -4) \in \mathbb{Z}^4$。
