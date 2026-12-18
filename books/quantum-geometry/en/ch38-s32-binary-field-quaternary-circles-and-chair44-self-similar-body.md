@@ -49,6 +49,12 @@ Building on these zero-axiom anchors, we unpack by elementary linear algebra the
 
    Geometrically realizing $\operatorname{Tr}(\mathbf{I}_3 - \mathbf{n}\mathbf{n}^\top) = 3 - \operatorname{Tr}(\mathbf{n}^\top\mathbf{n}) = 2$ and $\operatorname{Tr}(\mathbf{n}\mathbf{n}^\top) = 1$, each axis separately satisfies $(1 - n_i^2) + n_i^2 = 1$, while rotating the binary viewing direction $\mathbf{n}$ redistributes transverse squared screen lengths among the three axes with their total locked at $\mathcal{L}_{\mathrm{lines}}(\mathbf{n}) \equiv 2$ and independently redistributes longitudinal squared depths among the three axes with their total locked at $\mathcal{P}_{\mathrm{point}}(\mathbf{n}) \equiv 1$—exhibiting exact rotational conservation across every inevitably partial binary view!
 
+::: {.theorem #thm-ch38-sightline-coordinate-projection title="Orthogonal sightline projection, principal-axis collapse, and visible signed axes" lean="D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.principal_axis D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.projection_laws D5/S3/Geometry/ProjectionRange/SightProjection.SightProjection.visible_count"}
+Let $\mathbf v\ne0$ be a sightline in a finite coordinate frame and set $S=\sum_j v_j^2$. The screen vector of the $i$th unit axis is $\mathbf e_i-v_i\mathbf v/S$. It is orthogonal to $\mathbf v$ and has squared length $1-v_i^2/S$. The longitudinal weights $v_i^2/S$ sum to $1$, and the transverse weights sum to the number of axes minus $1$. In three dimensions this gives $2+1=3$ in (38.32.1), and the screen cannot preserve the unit length of every axis simultaneously.
+
+The $i$th screen vector vanishes exactly when $\mathbf v$ is a nonzero multiple of $\mathbf e_i$. Along a principal axis, the other two unit axes retain their original vectors. The open half-space $\mathbf v\cdot\mathbf x>0$ contains one signed half-axis for each nonzero coordinate and zero for each zero coordinate.
+:::
+
 ---
 
 ## 38.32.2 Fourteen General Frozen Anchors, Quaternary 4 × 3 = 12 Three Orthogonal Circles With 64-Hexagram Eight-Field Isotropy, and Boundary–Bulk Self-Duality on ℰ_{1/8} {#sec-ch38-32-2}
