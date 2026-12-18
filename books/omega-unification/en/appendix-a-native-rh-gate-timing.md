@@ -142,7 +142,7 @@ At $r=1$ the positive lower reference ratio forces each ordinate law to have inf
 
 ### Recovery of logarithmically damped ordinates {#ou-rh-log-ordinate-recovery}
 
-Keep the same reference law and fixed two-sided weight ratios. For fixed $s>0$, set $F_s(u)=u/(\log u)^s$ for $u\ge \exp(s+1)$ and choose a nonnegative, strictly increasing Lipschitz extension below that cutoff. For $s>2$ the worst $W_1$ error between the $F_s$ readout laws is of order $(\log(1/\epsilon))^{2-s}$ as the survival tolerance $\epsilon$ decreases to zero. For $0<s\le 2$ each admissible readout has infinite first moment, and at every positive tolerance some admissible pair has infinite integral of the absolute difference of readout tails. Zero survival error determines the law by the exact inversion above.
+Keep the same reference law and fixed two-sided weight ratios. For fixed $s>0$, set $F_s(u)=u/(\log u)^s$ for $u\ge \exp(s+1)$ and choose a nonnegative, strictly increasing Lipschitz extension below that cutoff. For $s>2$ the worst $W_1$ error between the $F_s$ readout laws is of order $(\log(1/\epsilon))^{2-s}$ as the survival tolerance $\epsilon$ decreases to zero. For $0<s\le 2$ each admissible readout has infinite first moment, and at every positive tolerance some admissible pair has both infinite integrated absolute readout-tail discrepancy and infinite extended $W_1$. Zero survival error determines the law by the exact inversion above.
 
 Let $\nu$ count positive ordinates with analytic multiplicity. For $0\le x\le y$, its mass on $(x,y]$ is the zero count $N(x,y)$. The reference law $P_0$ weights $\nu$ by the density $2/[M(u^2+1/4)]$, where the paired normalization constant $M$ is twice the first Li coefficient. The frozen $\texttt{riemannHypothesis}$ gives real part $1/2$ for the counted zeros, so the order-zero Li kernel identity over positive ordinates gives $P_0$ total mass one. [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
@@ -154,7 +154,15 @@ For the lower bound, move mass from the normalized reference restriction to $(4G
 $$
  \kappa\int_{u>4G} [F_s(u)-F_s(4G)]\,dP_0(u).
 $$
-This identity follows by integrating the strict tails of the nonnegative excess above $F_s(4G)$. For all sufficiently large $G$, $F_s(G^2)\ge 2 F_s(4G)$, so the integral is at least half the strict reference moment above $G^2$. It diverges when $s\le2$. For $s>2$ take $G=\epsilon^{-1/2}$ to satisfy the survival tolerance for small $\epsilon$. Then $\log(G^2)=\log(1/\epsilon)$ gives the matching lower order. The actual logarithmic tail moment and finite band transfer are Lean results. Clipping, transfer from the infinite tail, and the readout distance estimates here are written derivations.
+Integrating the strict tails of the nonnegative excess above $F_s(4G)$ gives this identity.
+
+Let $L,H$ be the normalized reference restrictions to the lower and higher bands and set $C=P_0-mH$. The weight constraints make $C$ finite and nonnegative. The laws before and after the transfer are $C+mH$ and $C+mL$. Push all three components forward by the same $F_s$ and take $c=F_s(4G)$ as the cut on the readout axis. Readouts under $L$ lie below $c$, and those under $H$ lie above it. The ordered mass transfer theorem gives the exact extended $W_1$ distance between the readout laws. It equals the displayed tail discrepancy plus
+$$
+ m\int [F_s(4G)-F_s(u)]\,dL(u).
+$$
+The extended distance is the infimum of absolute-distance costs over all couplings and can take the value infinity. The additional term is finite and nonnegative. [Exact cost of ordered mass transfer](lean:D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost)
+
+For all sufficiently large $G$, $F_s(G^2)\ge 2 F_s(4G)$, so the reference excess moment in the first integral is at least half the strict reference moment above $G^2$. For $s\le2$ the moment diverges, and every coupling has infinite cost. For $s>2$ take $G=\epsilon^{-1/2}$ to satisfy the survival tolerance for small $\epsilon$. Then $\log(G^2)=\log(1/\epsilon)$ gives the matching lower order. The clipping, ratio and asymptotic estimates connecting the reference moment and exact transfer cost to the recovery rates are written derivations.
 
 ### Coordinate curvature from one timestamp per run
 

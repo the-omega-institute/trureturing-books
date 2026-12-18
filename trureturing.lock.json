@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "28c72ff8e45ae8f15d46d9fecc3cd71a9d659970",
-  "pinned_at": "2026-12-18T17:58:19Z",
+  "commit": "1cd91485c1f498438a7a01d043dfcb469dd32fc6",
+  "pinned_at": "2026-12-18T18:22:05Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -21098,6 +21098,19 @@
       "statement_id": "sha256:bc404d0c6540e07d698495434bb63145cb61fff3542bc622203518c11ff046fc",
       "line": 301,
       "signature": "theorem exists_late_uniform_stable_schedule (rate : Fin n → ℝ) (hpos : ∀ i, 0 < rate i) (hr : Function.Injective rate) (b : ℝ) : ∃ T C : ℝ, 0 < C ∧ ∀ (p q : Fin n → ℝ) (x y η : ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → (∑ i, q i) = 1 → |x| ≤ b → |y| ≤ b → (∀ i : Fin n, |finiteMean rate p x (lateCommand T i) - finiteMean rate q y (lateCommand T i)| ≤ η) → |x - y| ≤ C * η ∧ ∀ i, |p i - q i| ≤ C * η",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost.ordered_transfer_cost": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/OrderedTransferCost",
+      "name": "CostTransport.ordered_transfer_cost",
+      "kind": "theorem",
+      "statement_id": "sha256:f90dbc0b35c3bdbc537dfcb72f340babf1ac55dc4329af1a2965f0b4abce37dc",
+      "line": 169,
+      "signature": "theorem ordered_transfer_cost (C L H : Measure ℝ) [IsFiniteMeasure C] [IsProbabilityMeasure L] [IsProbabilityMeasure H] (m : ℝ≥0) (c : ℝ) (hL : ∀ᵐ x ∂L, x ≤ c) (hH : ∀ᵐ y ∂H, c ≤ y) : CostTransport.wassersteinCostCoupling (fun x y : ℝ => |x - y|) (C + m • L) (C + m • H) = (m : ℝ≥0∞) * ((∫⁻ x, ENNReal.ofReal (c - x) ∂L) + ∫⁻ y, ENNReal.ofReal (y - c) ∂H)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
