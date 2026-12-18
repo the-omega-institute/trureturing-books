@@ -144,7 +144,9 @@ $$
 
 沿用参考律和固定的双边权重比例。固定 $s>0$，当 $u\ge \exp(s+1)$ 时令 $F_s(u)=u/(\log u)^s$，在此阈值以下取非负、严格递增的 Lipschitz 延拓。当 $s>2$ 时，存活误差容许量 $\epsilon$ 趋于零时，$F_s$ 读出律之间的最坏 $W_1$ 误差为 $(\log(1/\epsilon))^{2-s}$ 阶。当 $0<s\le2$ 时，每条可行读出律的一阶矩都发散，且任意正的误差容许量下都存在一对可行律，其读出上尾差绝对值的积分为无穷。存活误差为零时，上文的精确反演确定原概率律。
 
-记 $\nu$ 为按重数计入的纵坐标计数测度。冻结定理 $\texttt{riemannHypothesis}$ 将计数涉及的临界带零点放在临界线上。对充分大的 $x$，$(x,2x]$ 上的计数为 $\Theta(x\log x)$。每次出现的参考质量为 $2/[M(u^2+1/4)]$，故参考律在 $u>G$ 上的 $F_s$ 矩，夹在 $1/[u(\log u)^s]$ 对 $\nu$ 的严格尾积分的两个正倍数之间。由二进带定理，$s>2$ 时该积分为 $(\log G)^{2-s}$ 阶，$s\le2$ 时发散。权重比例下界把发散传给每条可行律。 [二进带矩估计](lean:D5/S3/Weil/ZetaTail/DyadicLogMoment.logMomentTail_of_dyadic_count) · [累积计数](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.cumulative_rvm_error) · [冻结临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+记 $\nu$ 为正纵坐标上的计数测度。对 $0\le x\le y$，在半开区间 $(x,y]$ 上，$\nu$ 的质量等于零点计数 $N(x,y)$，包含解析重数。以密度 $2/[M(u^2+1/4)]$ 对 $\nu$ 加权得到 $P_0$，其中 $M$ 是配对归一化常数，即第一 Li 系数的两倍。冻结定理 $\texttt{riemannHypothesis}$ 给出这些零点的实部为 $1/2$，从而可用正纵坐标上零阶 Li 核的求和恒等式，把 $P_0$ 的总质量算为 $1$。 [冻结临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+对充分大的 $G$，实际谱测度定理给出 $\int_{u>G} F_s(u)\,dP_0(u)$ 的上下界。当 $s>2$ 时，两界同为 $(\log G)^{2-s}$ 阶。当 $s\le 2$ 时，严格尾矩发散。尾矩结论由无条件零点计数和密度估计得到。权重比例下界把发散传给每条可行律。 [实际谱测度的归一化与尾矩](lean:D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail)
 
 当 $s>2$ 时，把读出截到 $F_s(G)$ 得到上界。用同一纵坐标作耦合，将每条读出律替换为截断律的代价至多为 $q_+\int_{u>G} F_s(u)\,dP_0(u)$。若 $L$ 为 $F_s$ 的 Lipschitz 常数，则 $v\mapsto F_s(\min(v^2,G))$ 在 $v\ge0$ 上的 Lipschitz 常数至多为 $2L\sqrt G$。因此上文的平方根恢复率把两条截断律的距离控制在 $O(\sqrt G\,\epsilon^{1/6}(\log(1/\epsilon))^{5/6})$。取 $G=\epsilon^{-1/6}$，对每个固定 $s>2$，这一项比 $(\log(1/\epsilon))^{2-s}$ 低阶。两条律的截断代价具有所求量级。
 
@@ -152,7 +154,7 @@ $$
 $$
  \kappa\int_{u>4G} [F_s(u)-F_s(4G)]\,dP_0(u).
 $$
-这个等式来自对超出 $F_s(4G)$ 的非负部分积分其严格上尾。对充分大的 $G$，有 $F_s(G^2)\ge 2F_s(4G)$，所以上式的积分至少为 $G^2$ 以上严格参考矩的一半。当 $s\le2$ 时它发散。当 $s>2$ 时取 $G=\epsilon^{-1/2}$，在充分小的 $\epsilon$ 下满足存活误差容许量。此时 $\log(G^2)=\log(1/\epsilon)$ 给出同阶下界。二进带矩估计和有限带转移由 Lean 核验。谱权重比较、截断和读出估计为书面推导。
+这个等式来自对超出 $F_s(4G)$ 的非负部分积分其严格上尾。对充分大的 $G$，有 $F_s(G^2)\ge 2F_s(4G)$，所以上式的积分至少为 $G^2$ 以上严格参考矩的一半。当 $s\le2$ 时它发散。当 $s>2$ 时取 $G=\epsilon^{-1/2}$，在充分小的 $\epsilon$ 下满足存活误差容许量。此时 $\log(G^2)=\log(1/\epsilon)$ 给出同阶下界。实际谱的对数尾矩和有限带转移由 Lean 核验。这里的截断、无穷尾转移和读出距离估计由书面推导给出。
 
 ### 每次用一个时间戳估计坐标曲率
 

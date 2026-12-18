@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "bfed35efa55620326d9340b0b5bb0e1f2b5ce0e6",
-  "pinned_at": "2026-12-18T15:25:53Z",
+  "commit": "53173d328bc1a391f8db82c5af68556dc6af3a03",
+  "pinned_at": "2026-12-18T17:22:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -51553,13 +51553,13 @@
         "propext"
       ]
     },
-    "D5/S3/Weil/ZetaTail/DyadicLogMoment.logMomentTail_of_dyadic_count": {
-      "module": "D5/S3/Weil/ZetaTail/DyadicLogMoment",
-      "name": "D5.S3.Weil.ZetaTail.DyadicLogMoment.logMomentTail_of_dyadic_count",
+    "D5/S3/Weil/ZetaTail/PositiveOrdinateLaw.referenceLaw_logMomentTail": {
+      "module": "D5/S3/Weil/ZetaTail/PositiveOrdinateLaw",
+      "name": "D5.S3.Weil.ZetaTail.PositiveOrdinateLaw.referenceLaw_logMomentTail",
       "kind": "theorem",
-      "statement_id": "sha256:a08ca0965f0c17bfa68e66ef41165bf71a824de9b8c7f5e857119a5c6c08fe86",
-      "line": 315,
-      "signature": "theorem logMomentTail_of_dyadic_count (ν : Measure ℝ) {s G c C : ℝ} (hs : 0 ≤ s) (hG : 2 ≤ G) (hc : 0 < c) (hcount : ∀ j : ℕ, let x",
+      "statement_id": "sha256:143b3f0b81537588bd8e7715b441a0ec2f4cf94dd483607c451cefa39a315d83",
+      "line": 333,
+      "signature": "theorem referenceLaw_logMomentTail : (RiemannHypothesis → IsProbabilityMeasure referenceLaw) ∧ ∃ G : ℝ, 2 ≤ G ∧ ∀ g : ℝ, G ≤ g → ∀ s : ℝ, 0 ≤ s → let tail",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
