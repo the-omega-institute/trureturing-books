@@ -670,3 +670,64 @@ $$
 J(L)+J(1-L)=\frac{\pi(3-8L(1-L))}{4(L(1-L))^{5/2}}.
 $$
 At $L=2/9$ the squared constant is $2578473/(17920\pi\sqrt{10})$. Eventual symmetric dominance makes this the full inverse constant.
+
+## Exact noise amplification after imposing the plane symmetry {#ou-rh-axis-invariant-inverse}
+
+The orthogonal-plane moment tensors are invariant under a common left $O(2)$ action on the two rows. Let $\Pi_k$ be the Euclidean orthogonal projection onto that invariant row space, with any station indices left intact. The reconstruction operator that projects its recovered moments is $\Pi_k Q_k^{-1}D_k$. In odd degree it is zero. In even degree $k=2m$, put $h=\lfloor m/2\rfloor$. Its exact Euclidean norm is
+$$
+\|\Pi_{2m}Q_{2m}^{-1}D_{2m}\|_{2\to2}
+=\frac{2}{\sqrt{\pi}}\frac{\Gamma(h+3/2)}{\Gamma(h+1)}
+=(2h+1)\frac{\binom{2h}{h}}{4^h}.
+$$
+Along even degrees this is asymptotic to $\sqrt{k/\pi}$. The same norm holds on the raw input subspace defined by the plane-row consistency condition. [Unrestricted row inverse](#ou-rh-raw-axis-full-exponent)
+
+### The invariant weights
+
+Rotation invariance in the Schur block $(\det)^j\otimes\operatorname{Sym}^{k-2j}$ requires zero circular weight. Thus $p=q=m-j$ in even degree. Reflection exchanges the two circular basis directions and multiplies the determinant factor by $(-1)^j$. The balanced circular vector is therefore invariant precisely when $j$ is even, giving a single invariant line in each such copy. In odd degree the common half-turn itself negates the tensor. These conditions hold for the actual moment tensors since the orthonormal plane axes have left $O(2)$ invariance independent of the sampled tuple.
+
+Write $\ell=m-j$ and let $P_\ell$ be the Legendre polynomial of degree $\ell$. Its binomial expansion gives
+$$
+\sum_{r=0}^{\ell}\binom{\ell}{r}^2x^r
+=(1-x)^\ell P_\ell\!\left(\frac{1+x}{1-x}\right).
+$$
+Insert this in the row-polar spectrum formula and substitute $u=(1-x)/(1+x)$. Equivalently put $v=1/u$. The balanced eigenvalue is
+$$
+\lambda_{j,\ell,\ell}
+=\Gamma(m+3)\int_1^\infty v^{-m-3}P_\ell(v)\,dv
+=\frac{2^{m+1}}{\sqrt\pi}
+\Gamma(j/2+1)\Gamma(m-j/2+3/2).
+$$
+For the second equality use the Rodrigues formula and integrate by parts $\ell$ times. The factors $(v^2-1)^\ell$ remove the boundary terms at one, while $\ell\le m$ gives decay at infinity. The remaining integral is $(m+3)_\ell/(2^\ell\ell!)$ times the integral of $v^{-m-3-\ell}(v^2-1)^\ell$. The change of variable $1/v^2$ gives half the beta integral with arguments $(m+2-\ell)/2$ and $\ell+1$. Gamma duplication gives the displayed evaluation.
+
+### Maximizing the row gain
+
+In the real basis of this block the radial multipliers are $b_{j+r}b_{2m-j-r}$ for $0\le r\le2\ell$. Log convexity of the moments $b_a$ gives the largest multiplier at the two endpoint weights, with value $b_j b_{2m-j}$. Projecting the inverse output onto the invariant line thus gives a norm at most
+$$
+\frac{b_j b_{2m-j}}{\lambda_{j,\ell,\ell}}
+=\frac2{\sqrt\pi}\frac{\Gamma(j/2+3/2)}{\Gamma(j/2+1)}.
+$$
+This increases with $j$ by the increasing logarithmic derivative of Gamma. The largest admissible $j$ is $2h$. If $m$ is even, $\ell=0$ there and the block is a determinant line. If $m$ is odd, $\ell=1$ and the balanced circular vector is the normalized sum of the two real endpoint vectors in $\operatorname{Sym}^2$. In both cases $D_{2m}$ acts on the invariant vector by the endpoint multiplier, so the upper bound is attained. The Schur copies combine by orthogonal direct sum. The formula and its asymptotic follow.
+
+The row-consistent raw subspace is $D_k^{-1}\operatorname{ran}\Pi_k$, since $Q_k$ is invertible on the invariant row space. The vectors that attain the bound also lie in this raw subspace because $D_k$ acts on them by a scalar. For actual station moment recovery, the projection preserves the true tensor and gives this Euclidean gain on arbitrary measurement errors in the row indices.
+
+### Attainment by four stations in a selected row block
+
+For $k=2m\ge2$, prescribe station multiplicities $(m-1,m-1,1,1)$ at four stations. In the plane, use dual column variables $A,B,C,D$. For even $m$ the polynomial $\det(A,B)^{m-1}\det(C,D)$ gives a nonzero tensor in the top determinant block after symmetrizing the repeated positions. For odd $m$ use $\det(A,B)^{m-1}(C\cdot D)$, which gives a tensor in the top invariant $\operatorname{Sym}^2$ block. Both are saturating tensors. They lift to rotationally invariant polynomials in three dimensions by replacing $\det(A,B)^2$ with $(A\cdot A)(B\cdot B)-(A\cdot B)^2$, and $\det(A,B)\det(C,D)$ with $(A\cdot C)(B\cdot D)-(A\cdot D)(B\cdot C)$. Their multihomogeneous coefficients define the desired three-dimensional moment tensor.
+
+Take a rotation-invariant probability reference where the three non-anchor stations range over an open acute cap about the anchor. Multihomogeneous polynomials of the prescribed degree, together with the constant, have linearly independent restrictions on this support. Indeed a polynomial relation on the open set extends to all unit tuples by analyticity. The constant separates by oddness in $C$, and the homogeneous part then vanishes on all vectors by radial scaling. The finite Gram matrix of the polynomial tests in the reference inner product is positive definite. Solve its linear equations to prescribe the chosen moment tensor and zero mass using a bounded polynomial density. Averaging over $O(3)$ preserves the prescriptions. Multiplying by a sufficiently small positive constant lets the positive and negative density perturbations be added to the reference to form two probabilities. On the selected station block their recovered moment difference is the specified plane tensor. Raw and plane differences in that block attain the exact Euclidean ratio above.
+
+### An inversion for entrywise moment errors
+
+Couple the two raw axes as $u$ and $c u+\sqrt{1-c^2}\,v$, where $(u,v)$ is a Haar orthonormal frame and $c$ is independent and uniform on $[-1,1]$. Fix the ordered station slots, write $r_J$ for the raw moment with second-row set $J$, and $y_J$ for the corresponding plane moment. Row reflections kill odd row degrees. For even $q=|J|$ the binomial expansion in these distinct slots and a beta integral give
+$$
+2\Gamma(q/2+3/2)r_J=
+\sum_{\substack{S\subseteq J\\ |S|\ {\rm even}}}
+\Gamma((q-|S|+1)/2)\Gamma(|S|/2+1)y_S .
+$$
+The exponential generating series of the subset coefficients is $\sqrt\pi\exp(z^2/4)$. Its reciprocal changes the even coefficients by the factor $(-1)^{a/2}/\pi$ at degree $a$. Inverting the subset convolution and summing absolute coefficients at fixed $q=2r$ gives
+$$
+\frac{2}{\pi r!}\sum_{\ell=0}^r
+\binom{2r}{2\ell}\Gamma(r-\ell+1/2)\Gamma(\ell+3/2)
+=(r+1)2^r\frac{\binom{2r}{r}}{4^r}.
+$$
+The last identity follows by inserting the two half-integer Gamma formulas and summing $(2\ell+1)\binom r\ell$. One may exchange the two row labels so that $q\le k/2$. Thus a raw entrywise error bound $\eta$ yields a plane entrywise error at most $C\sqrt{k+1}\,2^{k/4}\eta$ by this particular triangular inversion.
