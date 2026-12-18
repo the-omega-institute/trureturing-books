@@ -319,6 +319,8 @@ $$
 
 本论证使用精确指令记录、带符号相等检验和给定 $p,\kappa$ 所确定的相对权重。斜率读数本身用到权重比，转换为绝对纵坐标还要用到增益。若放开公共权重的标定，仅在条件行的公式中同时以 $z+t$ 和 $w(s)s^{-t}$ 替换 $z,w(s)$ 就能保持各概率不变，前提是新参数仍在允许范围内。这项代数恒等式不保证另一套 H.7.1 零点制备存在。上述判决是对精确概率的数学构造，带噪仪器的性能、有限精度可计算性及物理计时换算均需另外的依据。
 
+固定权重让倾斜参数趋于无穷时，每行选择最大的合法重叠值。改为在各高度截断内等权计数并重新标定，若 $T\kappa_T\to\infty$，则秩为整条历史选定一个重叠值，[它甚至可以是 $1/2$](appendix-h-native-zero-counting-limit.md#ou-native-zero-cycle)。缺失的合法槽使这一极限与所有有限乘积极限可分。要[比较两个有限乘积极限](appendix-h-native-zero-counting-limit.md#ou-native-zero-identification)，可以同时恢复整条合法轨道上的经验行。若两套行相同，式 (10) 中两个变换的指数增长率就迫使倾斜参数的支撑宽度相等。这一宽度恰为乘积极限。即使如此，同一标定下的等高符号与重数槽仍不可分辨。
+
 一条持久标记路径中的经验行趋于所抽类的行。它不能代替[第 15.2 节的多次独立制备](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/ch15-unified-verdict-and-open-roadmap.md#L58-L70)来测定总体的物质响应频率，也不给出选择先验、增益或联合权重的物理原理。这里给出指定模型内的书面证明，未增加形式内核验证结论。[H.7.6 的四项要求](https://github.com/the-omega-institute/trureturing-books/blob/b8d8683e9641cae19e7f604679b110afe044e3b1/books/omega-unification/en/appendix-h-native-gauge-higgs-preparation.md#L560-L564)仍是 **4/4 MODEL 见证，0/4 第一性原理推导**。
 
 1. 共同作用量须在不事后拟合的条件下决定规范耦合与重阈值匹配、绝对尺度、Higgs 质量及电弱层级。
